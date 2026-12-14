@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #14a — liczby statystyk niżej)
+- Paweł: „14a dalej lekko za wysoko ale reszta okej” (#7.2 i #8a przyjęte). Liczby na kartach statystyk EQ obniżone: `StatValue` Position Y 0,2 → 0,27 w `src/gui/EquipmentPanel.model.json` i `tools/eq_candy_build_gui.py`; w Studio zmienione tylko położenie (z punktem cofania). Sprawdzone w Play (świeży Wojownik): cyfry na jednej linii z nazwami.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#14a).
+
 ## 2026-12-14 noc · Claude Code u Pawła (nowa miniatura gry v3)
 - Paweł dał nową miniaturę („dodaj jako nową miniaturkę”): LVL 1 — kot z kamiennym młotkiem, strzałka przez kowadło do LVL 999 — kot w zbroi z mieczem w błyskawicach, plakietka SSS, oszołomiony troll, rybki i moneta. Źródło: obraz z Gemini od Pawła (1344 × 756).
 - Zapisane jako `assets/makiety/miniatura/miniatura_lvl1_lvl999_v3.jpg` (oryginał) i `…_v3_1920.jpg` (1920 × 1080 dla Creator Hub, powiększenie z wyostrzeniem). Dopisana do listy miniatur do testu A/B w [[Zadania]]. Do Robloxa nie wgrywano — na tym komputerze nie ma klucza Open Cloud, miniatury wgrywa Paweł w Creator Hub.
