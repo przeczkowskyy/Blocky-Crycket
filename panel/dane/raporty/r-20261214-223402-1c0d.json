@@ -1,0 +1,20 @@
+{
+ "id": "r-20261214-223402-1c0d",
+ "tytul": "Playtest #14a: liczby statystyk w EQ niżej",
+ "opis_md": "Uwaga #14a — poprawka po „14a dalej lekko za wysoko”.\n\n**Co zrobiłem:** liczby na kartach statystyk (STR, CON, INT, DEX, LUCK, ARM) obniżone: StatValue Position Y 0,2 → 0,27. Cyfry z obrysem rysowały się optycznie wyżej niż nazwa, mimo równego środka ramek.\n\n**Jak działa:** zmienione tylko położenie liczb; kolor, wyśrodkowanie i odstęp od obwódki bez zmian.\n\n**Dowód ze Studio:** świeży Wojownik w Play — cyfry stoją na jednej linii z nazwami (zbliżenie na zrzucie). Commit f2d8074e.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T22:34:02+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui/EquipmentPanel",
+   "etykieta": "Okno EQ"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
