@@ -7,6 +7,13 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **Wielka optymalizacja po pracach z Pawłem** (Karol, czat 14.12, wieczór) · Karol, Paweł, agent: Karol · #wysoki #gra/bc
+  - **Statystyki ×10:** „przeskalowanie wszystkich statystyk razy 10, bo… podczas upgradera bez sensu było przechodzenie… z F do D do C, bo… damage się w ogóle zmieniał z 2 na 2 na 2” — każda ocena ma dawać widoczną zmianę liczb.
+  - **Upgrader:** „te upgrade'y bardzo mało kosztują, a czasem naprawdę dużo dają” — koszt i zysk ulepszeń do przeliczenia.
+  - **Tempo gry — symulacja się myli:** „twoje obliczenie 6 godzin… jest błędne… 2 testerów… przeszli w około godzinę tą grę… do 3. biomu dżungli, pokonali bossa”. Model agenta (`swiat/przejscie_gry`) zaniżał siłę gracza ok. 6 razy — do sprawdzenia przyczyna (m.in. 1000 Diamentów na start — w nowym zapisie od B8 — i drzewko kupione od razu, czego model nie zakłada) i nowa kalibracja na pomiarze z gry, nie na samym modelu.
+  - **Więcej questów** (Karol: „mieliśmy też wprowadzić więcej questów”).
+- [ ] **Start gry bez przedmiotów** (Karol 14.12: „żaden gracz nie miał żadnego przedmiotu na sam początek… pierwszy item po pierwszym forge'u… pierwszą broń tylko”; pierwszy pet po pierwszym wykuciu) — zestaw startowy kowala pusty, pierwsze wykucie w poradniku zawsze bronią · agent: Karol (+ Paweł: kuźnia) · #wysoki #gra/bc
+
 - [ ] Paweł: ocenić pięć petów lasu na próbę `Workspace/PetyLasuProbaPodglad` (i sowę `PetSowaProbaPodglad`) — które wchodzą do gry w miejsce dzisiejszych, co poprawić · Paweł · #mały #gra/bc
 - [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc
