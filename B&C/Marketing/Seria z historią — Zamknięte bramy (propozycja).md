@@ -9,7 +9,41 @@ tags: [marketing, seria, lore, klipy, ai]
 > Krótkie odcinki filmowe (12–25 s) o świecie gry: mały rudy kot, zamknięte bramy krain i Strażnicy, którzy ich pilnują. Poważny lektor, filmowa muzyka i puenta z humorem. Obraz powstaje z prawdziwych zrzutów i renderów gry, więc wygląda jak nasza gra. Tytuł roboczy serii: **THE LOCKED GATE**. Fabuła jest propozycją marketingową — **nie jest kanonem gry**, dopóki nie zatwierdzą jej Karol i Paweł.
 
 ## Powrót do serii (Karol 14.12.2026)
-Seria wraca jako pierwszy z dwóch nurtów marketingu: historia świata opowiadana odcinek po odcinku, w pełni generowana, z tym samym lektorem co odcinek 1 (głos „Arthur”). Fabułę i pierwszą scenę poda Karol — do tego czasu agent nie pisze własnej. Generujemy z nowego konta Higgsfield (plan Plus).
+Seria wraca jako pierwszy z dwóch nurtów marketingu: historia świata opowiadana odcinek po odcinku, w pełni generowana, z tym samym lektorem co odcinek 1 (głos „Arthur”). Fabułę podaje Karol; historię odcinka 1 podał 14.12 (sekcja niżej). Generujemy z nowego konta Higgsfield (plan Plus).
+
+## Odcinek 1 — nowa wersja: historia Karola (14.12.2026)
+> [!quote] Karol na czacie 14.12.2026
+> „Na pewno musimy się na niego bardzo postarać, bo będzie stanowił nasze pierwsze wrażenie… Ten filmik będzie się łączył z poradnikiem, jaki będzie do naszej gry.” · „Ta scena musi nam wyjść za pierwszym razem, to nie może być żadnego błędu.”
+
+**Przebieg według Karola**
+1. **Komiks** — „ciemną, mocną kreską komiksową, typu Spider-Man”: kadry, dymki i ostre czarne kreski pojawiają się jeden po drugim i opowiadają tło: kotkę króla („kocica”, „księżniczka”) porywa zły czarnoksiężnik-kocur.
+2. **Płynne przejście** z ostatniego kadru komiksu do stylu 3D z pilota („to, co miałeś na samym początku”, brama i „for 100 years”).
+3. **Scena 3D:** rudy bohater (ikona gry) wbiega do sali tronowej czarnego maga-kota; obok widać porwaną kotkę króla; mag jednym potężnym atakiem wygrywa i teleportuje bohatera do głównego miasteczka.
+4. **Od zera:** w miasteczku król daje klucz; kolejne odcinki idą kraina po krainie — „od zera z powrotem do bohatera”.
+
+**Co jest w grze, a czego nie ma** (odpowiedź sesji budującej grę, 14.12)
+- Zbudowana jest tylko scenka „król daje klucz” przy Bramie Leśnej (`swiat/brama_klodka`): król rzuca klucz, kot łapie, brama się otwiera, przelot nad Lasem. Kwestie z gry: król „TAKE THIS KEY!”, kot „GOT IT!”, król „GOOD LUCK!”.
+- Przegrana walka na starcie jest tylko opisana ([[Poradnik — pierwsze minuty gracza (propozycja)]], D-209): kot w najlepszym zestawie przegrywa od jednego ciosu z bossem ostatniej krainy, zbroja się rozsypuje, kot budzi się w miasteczku przed królem. Nie jest zbudowana.
+- Czarnoksiężnika-kocura, jego sali tronowej i porwanej kotki króla **nie ma** w grze ani w sejfie — to nowa fabuła (propozycja D-274 w [[Rejestr decyzji]], pytanie 223 w [[Pytania otwarte]]).
+- Król w grze jest człowiekiem (model `npc_krol`: biała broda, złota korona, czerwona szata, berło). Zasada „same koty” dotyczy postaci gracza; dla postaci z miasteczka nie ma decyzji.
+- Miasteczko nie ma własnej nazwy (w teleporcie „TOWN”). Znaki rozpoznawcze: okrągły portal z turkusowym wirem i gniazdem na klejnot, plac z jasnoniebieskiego bruku, domy z szachulcem w jasnych kolorach z czerwonymi, fioletowymi i niebieskimi dachami, chorągiewki, fontanna, Brama Leśna z kłódką, zielone pagórki. Wzory obrazu: `panel/dane/raporty/r-20261210-110931-4d59/zrzut_1.jpg`, `panel/dane/raporty/r-20261210-093850-b705/` (trzy zrzuty), `swiat/brama_klodka/klatki/`.
+- Bohater: rudy pręgowany kot w białej koszulce i niebieskich spodenkach (strój domyślny). Najlepsze zestawy: `swiat/postacie/wynik/klaty_nowe/_zbiorcza_legendy.jpg` i `_zbiorcza_unique.jpg`.
+
+**Jak to zrobić bez pomyłki** (propozycja agenta)
+- Kolejność z bramkami: wygląd postaci → scenorys ze stopklatek (każdy kadr komiksu i każde ujęcie 3D jako obraz) → akceptacja Karola → jedno ujęcie próbne w ruchu → pozostałe ujęcia → montaż. Ruch nie rusza przed akceptacją stopklatek.
+- Litery w dymkach i ramkach komiksu dodaje montaż, nie generator obrazu (generator myli litery).
+- Przejście komiks → 3D: ten sam kadr w dwóch wersjach (tusz i 3D) jako pierwsza i ostatnia klatka jednego ujęcia.
+- Lektor ten sam co w pilocie (głos „Arthur”), po angielsku; tekst pisze agent, zatwierdza Karol.
+- Szacunek kosztu: stopklatki ok. 60 kredytów, ruch 150–250 (zależnie od modelu i powtórek), dźwięk ok. 10. Razem do ok. 300 kredytów — ponad limit 100 na tydzień, więc dopiero po zgodzie Karola.
+- Szkice koncepcyjne z 14.12 (8 kredytów, katalog marketingu poza repozytorium, `kadry/ep01n/`): strona komiksu, sala tronowa, czarnoksiężnik z kotką, lądowanie w miasteczku.
+
+**Uwagi agenta (D-114)**
+- Zgoda co do osi: przegrana na starcie i droga „od zera do bohatera” to ta sama obietnica, co w poradniku, i gotowy powód do kolejnych odcinków.
+- Ryzyko pierwsze: film obiecuje historię, której gracz w grze nie znajdzie (czarnoksiężnik, kotka, sala tronowa). Najtaniej: przed publikacją jedno zdanie króla o porwanej kotce w scence z kluczem; pełny prolog później.
+- Ryzyko drugie: początek. Wstęp w rodzaju „dawno temu…” w krótkim filmie przegrywa z kciukiem. Pierwszy kadr komiksu musi uderzyć od pierwszej klatki, a cały komiks zmieścić się w ok. 9 sekundach.
+- „Typu Spider-Man” czytam jako rodzaj kreski (gruby tusz, czarne cienie, raster), bez cudzych postaci i znaków.
+
+**Pytania do Karola** (zadane na czacie 14.12; odpowiedzi dopisać tutaj): zbroja bohatera w sali tronowej, król człowiek czy kot, kim jest porwana kotka, imiona, gdzie kończy się odcinek, długość, kolory komiksu, ton, co z brakiem tej historii w grze, budżet.
 
 ## Założenia serii
 - **Bohater:** rudy pręgowany kot w białej koszuli i niebieskich spodenkach, z drewnianym mieczem (wygląd z gry). Mały, zadziorny, nie czyta tabliczek ostrzegawczych.
@@ -27,6 +61,8 @@ Seria wraca jako pierwszy z dwóch nurtów marketingu: historia świata opowiada
 6. **Koszt odcinka z trzech ujęć:** ok. 32 kr. (3 kadry, 3 ujęcia, dźwięk). Przy budżecie 100 kr. na tydzień: dwa odcinki i zapas na reakcje.
 
 ## Odcinek 1 — „Didn't get the memo” (pilot)
+> Pilot z 1.12 zostaje wzorem stylu. Założenie agenta (do potwierdzenia przez Karola): nie wychodzi jako odcinek 1 nowej historii; może wrócić później jako odcinek o Strażniku Gaju.
+
 | Czas | Obraz | Lektor | Napis na ekranie |
 |---|---|---|---|
 | 0–4 s | kot stoi tyłem przed ogromną bramą z kłódką; powolny najazd, świetliki | „For a hundred years… no one opened this gate.” | „100 YEARS. NOBODY GOT THROUGH.” |

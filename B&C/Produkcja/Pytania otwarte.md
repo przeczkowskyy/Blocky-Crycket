@@ -2372,3 +2372,13 @@ Gra: bc
 
 Szczegóły: `swiat/teleport_chmury/testy/proba_portalu.py` 8/8 (gem, baner „FOREST GEM! Bring it to the portal in town”, wskazówka do gniazda, „PORTAL UNLOCKED!”, teleport do Lasu). Paweł poszedł do Bagna pieszo i kroku nie zauważył — nowy gracz też może. Zdanie agenta: (a) z komunikatem przy kliknięciu TELEPORT („Put the Forest Gem in the portal in town”) i strzałką do gniazda po wyjściu z Lasu.
 **Odpowiedź:**
+
+## 223. Karol, Paweł: czarnoksiężnik i porwana kotka króla — także w grze?
+- Karol 14.12: odcinek 1 serii filmowej to porwanie kotki króla przez złego czarnoksiężnika-kocura i przegrana bohatera w jego sali tronowej (D-274). W grze tych postaci i tego miejsca nie ma.
+- (a) film teraz, a w grze na razie jedno zdanie króla o porwanej kotce; pełny prolog później (poleca agent);
+- (b) najpierw prolog w grze (czarnoksiężnik, sala tronowa), dopiero potem publikacja odcinka;
+- (c) historia zostaje tylko w rolkach, gra jej nie opowiada.
+Gra: bc
+
+Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]] (sekcja o nowej wersji odcinka 1), [[Poradnik — pierwsze minuty gracza (propozycja)]]. Król w grze jest człowiekiem — osobno do ustalenia, czy tak zostaje.
+**Odpowiedź:**

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Karola (marketing: historia odcinka 1 od Karola, fakty z gry, szkice koncepcyjne)
+- **Skąd:** Karol na czacie podał fabułę pierwszego odcinka serii i poprosił o pytania doprecyzowujące („ta scena musi nam wyjść za pierwszym razem”): kadry komiksu grubą czarną kreską (porwanie kotki króla przez złego czarnoksiężnika-kocura) → płynne przejście do stylu 3D z pilota → rudy bohater wbiega do sali tronowej, przegrywa od jednego ataku i ląduje w miasteczku → król daje klucz, dalej kraina po krainie.
+- **Fakty z gry** (odpowiedź sesji budującej grę): zbudowana jest tylko scenka króla z kluczem przy Bramie Leśnej; przegrana na starcie jest tylko opisana (D-209); czarnoksiężnika, sali tronowej i porwanej kotki w grze nie ma; król jest człowiekiem; miasteczko nie ma nazwy.
+- **Sejf:** nowa sekcja w [[Seria z historią — Zamknięte bramy (propozycja)]] (słowa Karola, fakty z gry, sposób produkcji z bramkami, szacunek do ok. 300 kredytów, uwagi agenta); propozycja D-274 w [[Rejestr decyzji]] (bez podpisu w części o grze); pytanie 223 w [[Pytania otwarte]] (czy ta historia wchodzi też do gry); zadanie w [[Zadania]].
+- **Higgsfield (nowe konto):** cztery szkice koncepcyjne, 8 kredytów, w limicie tygodniowym — strona komiksu, sala tronowa, czarnoksiężnik z porwaną kotką, lądowanie w miasteczku. Pliki poza repozytorium (katalog marketingu, `kadry/ep01n/`). Ruchu nie generowano.
+- **Dalej:** odpowiedzi Karola na pytania z czatu → scenorys ze stopklatek do akceptacji → dopiero potem ruch i montaż.
+
 ## 2026-12-14 wieczór · Claude Code u Karola (powrót do marketingu: zasada rolek generowanych, nowe konto Higgsfield)
 - **Skąd:** Karol na czacie: gra jest na wykończeniu, wracamy do marketingu; rolki „na pewno nie czysto z gry”, filmowe jak odcinek 1, z tym samym lektorem; dwa nurty (historia odcinek po odcinku i śmieszne rolki); rozgrywka 1:1 tylko u influencera AI; konta ogólne dla wszystkich naszych gier; nowe konto Higgsfield do generowania. Konkretnej rolki jeszcze nie planujemy — Karol opowie historię i pierwszą scenę.
 - **Decyzja:** D-273 ✅ (zdecydował: Karol 2026-12-14). Zmienia kierunek z 1.12 (D-216) w części o samodzielnych klipach z rozgrywki.
