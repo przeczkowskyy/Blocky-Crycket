@@ -57,6 +57,7 @@ gra: bc
 - [ ] **26. Scenka wyklucia peta w stylu Candy** (Paweł 14.12: „poprawienie tych efektów oraz podpowiedzi, którą widzisz pod jajkiem, na nasz styl”; zrzut: Cattail, COMMON, „AGAIN!”). Do poprawy: kolczasty komiksowy wybuch „AGAIN!” (ten sam typ gwiazdy, który Paweł odrzucił w scenie sakwy 12.12), napis rzadkości COMMON wchodzi na jajko, a podpowiedź pod jajkiem („Pet copy: Cattail (Common) — +3% Strength”) to zwykły ciemny pasek w domyślnej czcionce. Plan: efekty jak w scenie sakwy (miękkie światło, fala, iskry jak żar, napis rzadkości w barwie i z awansem), podpowiedź jako karta Candy (ramka rzadkości, nazwa peta, premia z ikonką statystyki jak w EQ, czy to nowy pet, czy kopia). Przed pracą sprawdzić, czyja jest scenka jajek (serwer `PetyProba`), żeby nie wejść w cudzą robotę.
 - [ ] **27. Efekty trafienia rzadkich petów** (Paweł 14.12: „tak samo efekty trafiania rzadkich petów ulepszyć trzeba na nasz styl, dopracować bardziej”). Plan: stopniowanie jak w scenie sakwy — Rare lekko, Epic słup światła i dzwonki, Legendary dłuższe napięcie, złoty słup, fala i fanfara, Unique tęcza i chwila zwolnienia; napis rzadkości z awansem, konfetti od Epic. Bez kolczastych gwiazdek. Robione razem z #26 (ta sama scenka jajek).
 - [ ] **28. Premie petów mają naprawdę działać** (Paweł 14.12: „żeby bonusy petów rzeczywiście działały, dawały coś”). Plan: sprawdzić łańcuch od założonego peta do walki (serwer `PetyProba` → Modyfikatory → serwer walki i podgląd bohatera): czy np. „+3% Strength” zmienia STR w karcie bohatera i obrażenia w walce, czy kopie i ulepszenia się sumują, czy premie nie giną w zaokrągleniu (por. pytanie 211 — drzewko). Jeśli działają, ale są za małe, żeby je poczuć — propozycja większych liczb do decyzji. Wynik pokazać liczbami: statystyki bez peta i z petem.
+- [ ] **29. Podwójne i potrójne otwieranie jajka z drzewka widać w scenie** (Paweł 14.12: „jak mamy w drzewku podwójne otwieranie jajka oraz potrójne, żeby się pokazywały rzeczywiście tyle modeli i animacja działała na każdym”). Plan: przy x2 / x3 w scenie pojawiają się 2 albo 3 jajka obok siebie, każde pęka i wykluwa swojego peta z własną animacją i efektem swojej rzadkości (najrzadszy na końcu albo w środku, z największym efektem), na końcu jedna karta z wszystkimi wynikami. Sprawdzić też, czy serwer naprawdę daje 2–3 pety (czy premia z drzewka działa — por. #7.1, #28). Robione razem z #26 i #27.
 
 ### Sklep i ekonomia
 - [ ] **10. Prawdziwy sklep za Robuxy** zamiast atrap, zgodny z grą. Duża rzecz — nic nie budujemy przed decyzją. → [[Pytania otwarte]] #217.
@@ -66,7 +67,7 @@ gra: bc
 1. Błędy blokujące: #13 (teleport), #28 (premie petów), #6, #1 i #24 (wygląd postaci kontra EQ, ikony w slotach), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
-4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26 + #27.
+4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26 + #27 + #29.
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
