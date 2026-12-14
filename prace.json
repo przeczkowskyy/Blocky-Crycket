@@ -2,8 +2,26 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-14T22:45:22+01:00",
+ "aktualizacja": "2026-12-14T23:25:55+01:00",
  "prace": [
+  {
+   "id": "drzewko-d276",
+   "tytul": "Drzewko po audycie: poziomy umiejetnosci, wezly lupu",
+   "stan": "w_toku",
+   "start": "2026-12-14T23:25:55+01:00",
+   "koniec_szacowany": "2026-12-15T01:25:55+01:00",
+   "aktualizacja": "2026-12-14T23:25:55+01:00",
+   "obszary": [
+    "src/shared/SkillTreeData.luau",
+    "src/server/SkillTree.server.luau",
+    "src/server/SkillSloty.server.luau",
+    "src/server/Walka",
+    "swiat/stan_gracza",
+    "src/client/SkillTreeClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
