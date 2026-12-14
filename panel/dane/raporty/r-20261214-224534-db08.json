@@ -1,0 +1,26 @@
+{
+ "id": "r-20261214-224534-db08",
+ "tytul": "Playtest #22 i #31: ekran walki i ceny w Rybkach",
+ "opis_md": "**#22 — ekran walki** (plik Karola, D-275)\n- Nazwa zeszła niżej, a plakietki LV / BOSS wyżej, więc litery „HUMAN WARRIOR” i „GROVE GUARDIAN” są całe.\n- Okno VICTORY! / DEFEAT zaczyna się pod kartami walczących, więc widać paski życia, VS i TURN. Gdy u góry jest pasek Roblox, okno lekko maleje.\n- Dowód: walka Wojownika LV 10 z Grove Guardianem w Play, zrzuty przed i po.\n\n**#31 — ceny w Rybkach**\n- FORGE u kowala i ENCHANT u maga pokazują cenę z rybką. Liczby pochodzą z serwera, z tej samej tabeli, z której pobiera on opłatę.\n- Przy za małej liczbie Rybek cena jest czerwona. Koło ocen też dostało czerwoną cenę przy braku.\n- Dowód: FORGE „100” (czerwone przy 0 Rybek, białe przy 500), wykucie pobrało dokładnie 100; ENCHANT „150”.\n\n**Nowa sprawa:** nazwa wykutej broni u maga jest po polsku („POGRZEBACZ Z KOMINKA”).\n\nCommit 5d429a9e.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T22:45:34+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2",
+   "etykieta": "Ekran walki"
+  },
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/OknoKuzniClient",
+   "etykieta": "Okno kowala"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
