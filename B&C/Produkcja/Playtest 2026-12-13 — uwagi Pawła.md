@@ -7,7 +7,7 @@ gra: bc
 # Playtest 2026-12-13 — uwagi Pawła
 
 > [!info] Dla kogo i jak czytać
-> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera, w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
+> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera (13.12) i dopiski z 14.12 (od #21; numer 20 wolny), w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
 
 ## Uwagi
 
@@ -50,15 +50,16 @@ gra: bc
 - [ ] **8. Modele jaj** do przerysowania pod styl Candy Sky (dziś realistyczna kora z żyłkami). W repo leży niezapisany folder `swiat/jajko_dzungli_candy/` — przed pracą sprawdzić, czyj, żeby nie dublować.
 - [ ] **8a (obserwacja agenta).** Napisy przy jajku po polsku („JAJKO KOROWE”, „KUP JAJKO”), a reszta podpowiedzi po angielsku.
 
-### Sklep
+### Sklep i ekonomia
 - [ ] **10. Prawdziwy sklep za Robuxy** zamiast atrap, zgodny z grą. Duża rzecz — nic nie budujemy przed decyzją. → [[Pytania otwarte]] #217.
+- [ ] **21. Diamenty także z walk** (Paweł 14.12: „powinno się ich może dostawać trochę z walk też, bo sam level bardzo długo schodzi, robienie drzewka”). Dziś Diamenty przychodzą głównie z poziomów, więc drzewko rośnie za wolno. Plan: sprawdzić, skąd dziś są Diamenty i ile kosztuje drzewko, policzyć tempo kalkulatorem balansu i zaproponować mały, rzadki drop z walk (np. tylko Strażnicy i elity albo mała szansa z każdej walki). Uwaga: Diamenty to waluta premium (D-031: droppery dają „bardzo mało Kryształów”) i są sprzedawane za Robuxy (#10), więc liczby muszą nie podcinać sklepu — do decyzji z liczbami przed wdrożeniem.
 
 ## Kolejność na jutro (propozycja agenta)
 1. Błędy blokujące: #13 (teleport), #6 i #1 (wygląd postaci kontra EQ), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
 4. Większe: #7 + #7.1 (drzewko), #16a, #9, #15, #2, #8.
-5. Po decyzjach: #3b, #10, #11, #12, #16b.
+5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
 - [[Zadania]] · [[Pytania otwarte]] · [[Biżuteria — szkatułki, lista i łączenie duplikatów]] · [[Przegląd gry 2026-11-30 — błędy, poprawki i ocena]]
