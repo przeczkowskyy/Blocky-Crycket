@@ -131,8 +131,10 @@ def czesc1(n, ziarno, wyjscie):
     for k in D["klasy"]:
         lista = list(warianty(D))
         if D["klasy"][k]["tarcza"]:
-            tarcza = next(pid for pid in D["klasy"][k]["podstawowe"] if D["przedmioty"][pid]["slot"] == "OffHand")
-            lista.append(("podstawowy bez tarczy", lambda kk, t=tarcza: zestaw(D, kk, 0, True, bez=(t,))))
+            # 14.12.2026: zestaw podstawowy bez tarczy (playtest #30), a potem pusty (Karol) — wariant tylko, gdy tarcza jest
+            tarcza = next((pid for pid in D["klasy"][k]["podstawowe"] if D["przedmioty"][pid]["slot"] == "OffHand"), None)
+            if tarcza:
+                lista.append(("podstawowy bez tarczy", lambda kk, t=tarcza: zestaw(D, kk, 0, True, bez=(t,))))
         for nazwa, f in lista:
             stan = f(k)
             wiersz = []

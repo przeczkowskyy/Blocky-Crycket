@@ -536,7 +536,22 @@ local function listaModow(gracz: Player)
 	end
 	-- „szczęście początkującego”: do pierwszej wygranej sześć statystyk ×(1 + D.poczatek.procent) — pierwsza walka
 	-- praktycznie pewna; atrybut kontenera D.poczatek.atrybut_wylacznika = false albo procent 0 wyłącza
-	if p.walki.wygrane == 0 and D.poczatek.procent > 0 and kontener:GetAttribute(D.poczatek.atrybut_wylacznika) ~= false then
+	-- 15.12.2026 (pusty start, Karol 14.12: „pierwszy item po pierwszym forge'u”): przy D.poczatek.do_pierwszej_broni
+	-- wzmocnienie trwa też po pierwszej wygranej, dopóki gracz nie ma broni ze źródła sprzętu (kowal, kuźnia) — bez
+	-- broni i bez poradnika gracz inaczej utknąłby na slime'ach przed pierwszym wykuciem (2. poziom: 7–28% wygranych)
+	local bezBroni = false
+	if D.poczatek.do_pierwszej_broni then
+		bezBroni = true
+		local zrodlaSprzetu = (D.modyfikatory.sprzet or {}).zrodla or {}
+		for _, w in m.lista do
+			for _, z in zrodlaSprzetu do
+				if w.zrodlo == z and type(w.mod) == "table" and (tonumber(w.mod.bron) or 0) > 0 then
+					bezBroni = false
+				end
+			end
+		end
+	end
+	if (p.walki.wygrane == 0 or bezBroni) and D.poczatek.procent > 0 and kontener:GetAttribute(D.poczatek.atrybut_wylacznika) ~= false then
 		local procent = {}
 		for _, s in D.statystyki do
 			procent[D.atrybuty_statystyk[s]] = D.poczatek.procent

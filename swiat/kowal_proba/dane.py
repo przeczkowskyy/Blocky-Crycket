@@ -223,10 +223,11 @@ def przedmioty(U, KS, KS_nowy=None, angielskie=False):
             if i not in wynik or wynik[i]["klasa"] != k:
                 raise BladDanych("podstawowe.%s: %s spoza przedmiotów klasy" % (k, i))
         sl = [wynik[i]["slot"] for i in lista_podst]
-        # 14.12.2026 (Paweł, playtest #30: „postać powinna być goła na początku, tylko broń początkowa”; tarcza też zdjęta
-        # na jego decyzję tego samego dnia): w zestawie sama broń — strój i tarczę gracz zdobywa w walkach i w kuźni
-        if sl != ["Weapon"]:
-            raise BladDanych("klasa %s: podstawowy zestaw — sama broń startowa" % k)
+        # 14.12.2026 (Paweł, playtest #30: „postać powinna być goła na początku, tylko broń początkowa”); tego samego dnia
+        # Karol: „nie chcemy, żeby żaden gracz nie miał żadnego przedmiotu na sam początek… pierwszy item po pierwszym
+        # forge'u” — zestaw PUSTY: pierwszy przedmiot daje kuźnia
+        if sl:
+            raise BladDanych("klasa %s: podstawowy zestaw ma być pusty (start bez przedmiotów, Karol 14.12.2026)" % k)
         for i in wszystkie:
             wynik[i]["startowy"] = i in ids
         kl[k] = {"przedmioty": ids, "podstawowe": [i for i in wszystkie if i in lista_podst],
@@ -446,7 +447,10 @@ def podstawa():
                 "wlaczony": U["lup"].get("wlaczony", True) is not False,
                 # D-235 (10.12.2026): wygrana z sygnału wyniku walki zamiast z przyrostu tokenów krain
                 "kontenery": list(U["lup"].get("kontenery_walk") or []), "sygnal": U["lup"].get("sygnal") or "WynikWalki",
-                "atrybutPokazu": U["lup"].get("atrybut_pokazu") or "XP"},
+                "atrybutPokazu": U["lup"].get("atrybut_pokazu") or "XP",
+                # 14.12.2026 (start bez przedmiotów): atrybut gracza, który wstrzymuje łup z walk (poradnik — pierwszy
+                # przedmiot z kuźni); "" = bez wstrzymania
+                "wstrzymanie": U["lup"].get("wstrzymanie_atrybut") or ""},
         "statystyki": [{"id": a, "nazwa": b} for a, b in U["statystyki"]],
         "nazwyStatystyk": {a: b for a, b in U["statystyki"]},
         "sloty": dict(U["sloty"]),

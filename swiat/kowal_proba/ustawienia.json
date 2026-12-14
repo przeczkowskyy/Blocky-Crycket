@@ -49,6 +49,8 @@
   "kontenery_walk": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
   "sygnal": "WynikWalki",
   "atrybut_pokazu": "XP",
+  "wstrzymanie_atrybut": "PoradnikTrwa",
+  "_wstrzymanie_atrybut": "14.12.2026 (Karol: „pierwszy item po pierwszym forge'u”): póki gracz ma ten atrybut = true (poradnik v2, swiat/poradnik — trwa od króla do pożegnania), walki nie dają przedmiotów kowala — pierwszy przedmiot daje kuźnia. Nagroda „przedmiot” u mistrza gier idzie haczykiem „lup” i działa dalej. Pusty napis = bez wstrzymania. Czy wstrzymać łup do pierwszego wykucia u wszystkich — pytanie do Karola (notatka poradnika).",
   "_kontenery_walk": "D-235 (10.12.2026): wygraną poznajemy po Sygnaly/WynikWalki serwerów potworów krain (wynik, straznik, rzadki), nie po przyroście tokenów — tokeny mogą zniknąć z łupu. Losowanie czeka do pokazania łupu (zmiana atrybutu gracza XP od StanGracza) albo najpóźniej do końca pokazu walki (info.koniec). Bez podłączonego sygnału (testy offline, stary układ) zostaje dawna droga z przyrostu tokenów."
  },
  "statystyki": [
@@ -66,10 +68,11 @@
  "_przedmioty": "5.12.2026 (Karol: „finalnie wyczyścić z gry stare bronie”): dawny stopień startowy ludzkich bohaterów (18 przedmiotów z liczbami w tym pliku) i przedmioty stopni D-106 nie trafiają już do gry; zapisane w profilach zamienia dane.py (tabela zamienników) na najbliższy aktualny przedmiot tej samej klasy i slotu.",
  "podstawowe": {
   "_opis": "Podstawowy zestaw klasy (raz na klasę, za darmo, przy pierwszym wyborze klasy): przedmioty puli Lv 1 na kota — sama broń. Liczby i ceny z katalogów puli. 14.12.2026 (Paweł, playtest #30: „postać powinna być goła na początku, tylko broń początkowa”; tego samego dnia „zdejmijmy” tarczę Wojownika): bez zbroi i bez tarczy na start (Wojownik bez bloku tarczy, dopóki jej nie zdobędzie) — strój zdobywa się w walkach i w kuźni; kto wybrał klasę wcześniej, zachowuje swoje przedmioty.",
-  "_wojownik": "D-240 (Paweł 6.12.2026): bronią startową jest Kamień na Kijku (tylko w tym zestawie — nie wypada z walk ani z kuźni); Miecz ze Sztachety zostaje bronią Lv 1 do wykucia. Zestaw dostają nowi gracze — kto wybrał klasę wcześniej, zachowuje swoje przedmioty.",
-  "wojownik": ["kot_rycerz_kamien_na_kijku"],
-  "zwiadowca": ["zwiad_proca_z_galezi"],
-  "mag": ["mag_rozdzka_z_patyka"]
+  "_wojownik": "D-240 (Paweł 6.12.2026): bronią startową był Kamień na Kijku (tylko w tym zestawie — nie wypada z walk ani z kuźni); Miecz ze Sztachety zostaje bronią Lv 1 do wykucia. Zestaw dostają nowi gracze — kto wybrał klasę wcześniej, zachowuje swoje przedmioty.",
+  "_pusty": "14.12.2026 (Karol: „nie chcemy, żeby żaden gracz nie miał żadnego przedmiotu na sam początek… pierwszy item po pierwszym forge'u… pierwszą broń tylko”): zestaw PUSTY dla każdej klasy — nowy gracz bez broni, tarczy i stroju; pierwszy przedmiot daje pierwsze wykucie w kuźni (w poradniku zawsze broń klasy). Kamień na Kijku, Proca z Gałęzi i Różdżka z Patyka zostają w katalogu (tylko_start), ale nikt ich już nie dostaje. dane.py pilnuje pustej listy. Walka ze slime'em gołymi łapami na 1. poziomie: ze szczęściem początkującego (do pierwszej wygranej) slime 1.–2. poziomu 99–100%, 3. poziomu 89–95%; po pierwszej wygranej bez broni slime 2. poziomu tylko 7–28% (symulacja 800 walk na klasę i poziom, swiat/poradnik/README.md).",
+  "wojownik": [],
+  "zwiadowca": [],
+  "mag": []
  },
  "start": {"_opis": "Lista startowa klasy (łup z walk, okno kowala): zwykłe przedmioty stopnia leśnego do tego poziomu (dawniej stopień startowy).", "stopien": "las", "poziom_maks": 1},
  "kuznia": {

@@ -12,7 +12,8 @@ swiat/test_walki2/testy/sesja_play.py zatrzymuje go zawsze). Zrzuty bez listy gr
 do plików), wynik bez nazw kont.
   K00 Edit: kontenery i skrót danych = lokalny
   K01 gotowość: serwer i klient kowala, zgodność logiki, podpowiedź E, stan gracza podłączony, kowal animowany
-  K02 start: podstawowy zestaw klasy, strój w przymierzalni, wpis „kowal” w Modyfikatory, bohater = wzór poziomu
+  K02 start: podstawowy zestaw klasy PUSTY (Karol 14.12.2026: start bez przedmiotów), strój w przymierzalni, wpis „kowal”
+      w Modyfikatory, bohater = wzór poziomu
   K03 kuźnia z kilku stron (zrzuty: przód, ¾ z lewej i prawej, od drzwi zbrojowni, kowal przy kowadle)
   K04 prawdziwe E przy kowalu otwiera okno (zrzut); lista przedmiotów klasy. Od 26.11.2026, gdy stoi okno kowala Pawła
       (OknoKowala): po E tylko jego okno (okno próbne się nie otwiera), widok serwera z przedmiotami klasy, zamknięcie X.
@@ -401,7 +402,9 @@ def main(argv):
             # 11.12.2026 (etap 2 balansu): z samego poziomu gracz ma broń 8 + 2 × poziom i pancerz 3 + 0,75 × poziom
             # (tools/walka/wzorcowe.bron_z_poziomu / pancerz_z_poziomu — te same liczby co „wzor” w DaneStanu)
             bron_L, panc_L = WZ.bron_z_poziomu(L), WZ.pancerz_z_poziomu(L)
-            ok = (g0.get("dostepne") == ",".join(podst) and g0.get("stroj") is not None and "kowal" in m["mod"].get("zrodla", [])
+            # 14.12.2026 (Karol: „nie chcemy, żeby żaden gracz nie miał żadnego przedmiotu na sam początek”): zestaw pusty
+            ok = (podst == [] and (g0.get("dostepne") or "") == "" and g0.get("stroj") is not None
+                  and "kowal" in m["mod"].get("zrodla", [])
                   and abs(b["bron"]["obrazenia"] - (bron_L + X_SPRZETU * extra)) < 1e-6)
             punkt("K02", bool(ok), "klasa %s, dostępne %s, strój %s, źródła %s, broń %s / pancerz %s (z poziomu L%d: %d + %d z zestawu / %.2f)"
                   % (k, g0.get("dostepne"), g0.get("stroj"), m["mod"].get("zrodla"), b["bron"]["obrazenia"],
@@ -473,7 +476,8 @@ def main(argv):
         k = g0["klasa"]
         lista = D["klasy"][k]["przedmioty"]
         # 7.12.2026: nowy przedmiot z łupu zakłada się sam tylko w pusty slot albo w miejsce słabszego (L.czyZalozyc;
-        # SerwerKowala zalozNowy). Od 6.12 (D-240) slot broni Wojownika zajmuje Kamień na Kijku z zestawu podstawowego
+        # SerwerKowala zalozNowy). 14.12.2026: zestaw podstawowy pusty, więc pierwszy przedmiot listy zakłada się od razu.
+        # Od 6.12 (D-240) do 14.12 slot broni Wojownika zajmował Kamień na Kijku z zestawu podstawowego
         # (Lv 1 jak Miecz ze Sztachety), więc pierwszy przedmiot spoza zestawu — miecz — zostaje w zapasie; bierzemy
         # pierwszy, który gra założy na zestaw podstawowy (6.12 rano był to hełm)
         nowy = next(p for p in lista if not D["przedmioty"][p]["podstawowy"]
@@ -546,7 +550,10 @@ def main(argv):
             # 7.12.2026: zapas = duplikat przedmiotu z zestawu podstawowego, który może wypaść z łupu — od 6.12 (D-240)
             # Kamień na Kijku (pierwszy w zestawie Wojownika) „nie wypada z walk” (Dziennik zmian „Kamień na Kijku w grze”),
             # więc bierzemy pierwszy przedmiot zestawu z listy łupu
-            podst = next(p for p in D["klasy"][k]["podstawowe"] if p in lista)
+            # 14.12.2026: zestaw podstawowy pusty — duplikatem jest przedmiot z łupu K05 (bez K05 najpierw haczyk „daj”)
+            podst = nowy
+            if podst not in ((js(KOD["stan_kowala"], "Server").get("dane") or {}).get("przedmioty") or {}):
+                hak("daj", json.dumps(podst))
             hak("lup", '"zwykly"', "%.4f" % ((lista.index(podst) + 0.5) / len(lista)))
             przy_kowalu()
             # wskazówka celu „kowal” (swiat/wskazowki_gry, krok g): po wygranej (K06), z zapasem, przed 1. ulepszeniem
@@ -570,7 +577,10 @@ def main(argv):
                      wsk.get("tekst"), wsk.get("znacznik")))
         # ------------------------------------------------------------------ K08 ulepszenie prawdziwym kliknięciem
         if chce("K08"):
-            pid = D["klasy"][k]["podstawowe"][0]
+            # 14.12.2026: zestaw podstawowy pusty — ulepszamy przedmiot z łupu K05 (bez K05 najpierw haczyk „daj”)
+            pid = nowy
+            if pid not in ((js(KOD["stan_kowala"], "Server").get("dane") or {}).get("przedmioty") or {}):
+                hak("daj", json.dumps(pid))
             st = js(KOD["stan_kowala"], "Server")
             poz = st["dane"]["przedmioty"][pid]["poziom"]
             kosz = LK.koszt(D, pid, poz)
@@ -594,7 +604,9 @@ def main(argv):
                   % (pid, poz, poz + 1 if ok else "?", g8.get("zloto"), g8.get("materialy"), bool(klip)))
         # ------------------------------------------------------------------ K09 odmowy serwera
         if chce("K09"):
-            pid = D["klasy"][k]["podstawowe"][0]
+            pid = nowy   # 14.12.2026: zestaw podstawowy pusty — przedmiot z łupu K05
+            if pid not in ((js(KOD["stan_kowala"], "Server").get("dane") or {}).get("przedmioty") or {}):
+                hak("daj", json.dumps(pid))
             przy_kowalu()
             sp.luau(KOD["ustaw_atr"] % ("Gold", "0"), "Server")
             hak("materialy", "20")

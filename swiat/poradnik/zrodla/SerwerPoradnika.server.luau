@@ -15,12 +15,20 @@
 		                        OstatnieZaklecie, Bizuteria.OstatnieOtwarcie); „ponow” (pudło koła) = bon wraca;
 		walka                 — wygrana z gatunkiem D.walka.gatunek (LasPasGra/Sygnaly/WynikWalki); po niej składniki
 		                        do D.kuznia.ile_skladnika haczykiem kuźni „daj_skladniki” (działa tylko w Studio);
+		pakiet                — zmiana podpisu pól pakietu profilu (questy: śledzone i odebrane; sprawdzane co obieg pętli);
 		klient                — zgłoszenie klienta („plansza”, „pozegnanie”).
+	„bez_nil” przy atrybut_gracza_zmiana: liczy się tylko zmiana jednej wartości na inną (MistrzPole nil → 1 to nie rzut).
+	„potem” = nazwany haczyk po końcu kroku (pierwsza_bron: broń klasy po pierwszym wykuciu, założona).
+	Przeniesienie (D.skok, Karol 14.12: „żebym się teleportował… zamiast chodzić”): klient po kroku czeka na koniec
+	scenek, okien i wyskoków, ściemnia ekran i wysyła "skok"; serwer stawia postać przy celu kroku przodem do niego
+	(RequestStreamAroundAsync, potem PivotTo — jak swiat/teleport_chmury), raz na wejście w krok, tylko gdy gracz jest
+	dalej niż D.skok.min_odl. Krok „krol”: położenie króla od klienta, przyjęte tylko blisko bramy.
 	Stan w profilu: Sygnaly/DanePakietu StanGracza, pakiet D.pakiet = { v, krok, koniec }. Atrybut kontenera
 	PoradnikOdNowa = true: każde wejście od zera (brama zamknięta tylko w pamięci serwera bramy — atrybut gracza
 	BramaOdNowa). Na czas poradnika atrybut gracza PoradnikTrwa = true (wskazówki celu swiat/wskazowki_gry milkną).
-	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol } · "nagroda", { ile } · "rada", id
-	· "koniec"; klient → serwer "gotowy" · "plansza" · "pozegnanie" (każde najwyżej co D.czasy.odstep_zdarzen_s).
+	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok } · "nagroda", { ile } · "rada", id
+	· "skok", { ok, powod?, krok } · "koniec"; klient → serwer "gotowy" · "plansza" · "pozegnanie" (każde najwyżej co
+	D.czasy.odstep_zdarzen_s) · "skok", położenie króla? (raz na krok).
 	Haczyk testowy Sygnaly/SterowanieSerwera: ("stan", gracz?) · ("zdarzenie", gracz?, nazwa) · ("krok", gracz?, krok)
 	· ("start", gracz?) — tylko w próbach.
 ]]
@@ -203,7 +211,14 @@ local function cel(klucz)
 	end
 	local p = punkt(sciezka(C.sciezka))
 	local krolCf = nil
-	if C.stoisko and C.kier then
+	if C.krol_jak then
+		-- król stoi tam, gdzie przy innym celu (karczma: karczmarz i mistrz gier) — zostaje na miejscu
+		local _, k = cel(C.krol_jak)
+		krolCf = k
+		if not p and C.stoisko then
+			p = Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
+		end
+	elseif C.stoisko and C.kier then
 		local st = Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
 		local kier = poziomo(Vector3.new(C.kier[1], 0, C.kier[3]))
 		local baza = if C.baza then Vector3.new(C.baza[1], C.baza[2], C.baza[3]) else st
@@ -220,13 +235,152 @@ local function cel(klucz)
 	return p, krolCf
 end
 
+-- miejsce przeniesienia przy celu: stoisko ze znacznika miasteczka (tam staje gracz przy E) albo skok_odl przed celem
+-- od strony „od” (jajko: od bramy); → punkt, na co patrzeć | nil
+local function miejsceSkoku(klucz)
+	local C = klucz and D.cele[klucz]
+	if not C then
+		return nil, nil
+	end
+	local p = punkt(sciezka(C.sciezka))
+	if C.stoisko then
+		local st = Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
+		local patrz = p or (if C.kier then st - Vector3.new(C.kier[1], 0, C.kier[3]) else st + Vector3.zAxis)
+		return st, patrz
+	elseif C.od and p then
+		local q = punkt(sciezka(C.od))
+		local kier = if q then poziomo(q - p) else Vector3.xAxis
+		return p + kier * (C.skok_odl or 6), p
+	end
+	return nil, nil
+end
+
+local function czySkok(krok)
+	if krok == D.kroki[1] then
+		return true -- krok „krol”: klient sam ocenia odległość od króla
+	end
+	local e = D.etapy[krok]
+	return e ~= nil and e.cel ~= nil and e.swiat ~= false
+end
+
 local function wyslij(gracz, w)
 	local e = D.etapy[w.st.krok] or {}
 	local p, krolCf = cel(e.cel)
 	if e.swiat == false then
 		p = nil
 	end
-	zdarzenia:FireClient(gracz, "krok", { id = w.st.krok, nr = L.numer(D, w.st.krok), razem = D.widoczne, cel = p, krol = krolCf })
+	local skok = czySkok(w.st.krok) and not (w.skoki and w.skoki[w.st.krok])
+	local skokDo = if skok and e.cel then miejsceSkoku(e.cel) else nil
+	zdarzenia:FireClient(gracz, "krok", { id = w.st.krok, nr = L.numer(D, w.st.krok), razem = D.widoczne, cel = p, krol = krolCf,
+		skok = skok, skokDo = skokDo })
+end
+
+------------------------------------------------------------------ przeniesienie (D.skok)
+local function wolneMiejsce(poz, korzen)
+	local op = OverlapParams.new()
+	op.FilterType = Enum.RaycastFilterType.Exclude
+	local postacie = {}
+	for _, g in Players:GetPlayers() do
+		if g.Character then
+			table.insert(postacie, g.Character)
+		end
+	end
+	op.FilterDescendantsInstances = postacie
+	op.RespectCanCollide = true
+	local wys = korzen.Size.Y * 2.2
+	return #workspace:GetPartBoundsInBox(CFrame.new(poz + Vector3.new(0, wys * 0.12, 0)), Vector3.new(2.2, wys * 0.8, 2.2), op) == 0
+end
+
+-- punkt na ziemi przy celu (środek, potem pierścienie D.skok.pierscienie) z wolnym miejscem na postać
+local function naZiemi(cel, hum, korzen)
+	local S = D.skok
+	local par = parametryPromienia()
+	local h = if hum.RigType == Enum.HumanoidRigType.R15 then hum.HipHeight + korzen.Size.Y / 2 else 3
+	local proby = { Vector3.zero }
+	for _, r in S.pierscienie do
+		for i = 0, 7 do
+			local a = math.rad(i * 45)
+			table.insert(proby, Vector3.new(math.cos(a) * r, 0, math.sin(a) * r))
+		end
+	end
+	for _, d in proby do
+		local q = cel + d
+		local g = workspace:Raycast(q + UP * 4, -UP * 14, par)
+		if g then
+			local poz = Vector3.new(q.X, g.Position.Y + h + S.zapas_y, q.Z)
+			if wolneMiejsce(poz, korzen) then
+				return poz
+			end
+		end
+	end
+	return nil
+end
+
+local function przenies(gracz, w, krolPoz)
+	local S = D.skok
+	local krok = w.st.krok
+	if w.skoki[krok] then
+		return { ok = false, powod = "juz" }
+	end
+	local postac = gracz.Character
+	local hum = postac and postac:FindFirstChildOfClass("Humanoid")
+	local korzen = postac and postac:FindFirstChild("HumanoidRootPart")
+	if not (hum and korzen and korzen:IsA("BasePart") and hum.Health > 0) then
+		return { ok = false, powod = "brak_postaci" }
+	end
+	if korzen.Anchored then
+		return { ok = false, powod = "postac_zajeta" } -- scenka innego pakietu
+	end
+	local cel, patrz
+	if krok == D.kroki[1] then
+		local brama = punkt(sciezka(D.brama.punkt))
+		if typeof(krolPoz) ~= "Vector3" or not brama or (krolPoz - brama).Magnitude > S.krol_od_bramy then
+			return { ok = false, powod = "zly_krol" }
+		end
+		if (korzen.Position - krolPoz).Magnitude <= S.krol_min then
+			w.skoki[krok] = true
+			return { ok = false, powod = "blisko" }
+		end
+		cel, patrz = krolPoz + poziomo(korzen.Position - krolPoz) * S.krol_przed, krolPoz
+	else
+		if not czySkok(krok) then
+			return { ok = false, powod = "bez_celu" }
+		end
+		cel, patrz = miejsceSkoku(D.etapy[krok].cel)
+		if not cel then
+			return { ok = false, powod = "brak_miejsca" }
+		end
+	end
+	local p0 = korzen.Position
+	if Vector3.new(p0.X - cel.X, 0, p0.Z - cel.Z).Magnitude <= S.min_odl then
+		w.skoki[krok] = true
+		return { ok = false, powod = "blisko" }
+	end
+	local poz = naZiemi(cel, hum, korzen)
+	if not poz then
+		return { ok = false, powod = "brak_ziemi" }
+	end
+	w.skoki[krok] = true
+	pcall(function()
+		gracz:RequestStreamAroundAsync(poz, S.strumien_s)
+	end)
+	if postac.Parent == nil or gracz.Character ~= postac or hum.Health <= 0 then
+		return { ok = false, powod = "brak_postaci" }
+	end
+	if hum.SeatPart then
+		hum.Sit = false
+		task.wait()
+	end
+	local naWprost = Vector3.new(patrz.X, poz.Y, patrz.Z)
+	if (naWprost - poz).Magnitude < 0.1 then
+		naWprost = poz - Vector3.zAxis
+	end
+	postac:PivotTo(CFrame.lookAt(poz, naWprost))
+	korzen.AssemblyLinearVelocity = Vector3.zero
+	korzen.AssemblyAngularVelocity = Vector3.zero
+	kontener:SetAttribute("Skokow", (kontener:GetAttribute("Skokow") or 0) + 1)
+	kontener:SetAttribute("OstatniSkok", krok)
+	return { ok = true }
 end
 
 local zdarzenie -- (gracz, nazwa) — niżej
@@ -284,10 +438,33 @@ local function maBronDoZaklecia(gracz, DK)
 	return false
 end
 
--- okno kuźni (plik Pawła) losuje przy rodzaju WEAPON slot broni albo drugiej ręki — co drugi gracz wykuwa tarczę,
--- której mag nie zaklnie. Wtedy król daje broń: darmowe wykucie broni haczykiem kuźni „wykuj_ziarno” (tylko Studio,
--- jak „daj_skladniki”; do wydania potrzebny zwykły sygnał kuźni albo wymuszenie broni w pierwszym wykuciu)
-function PRZYGOTUJ.bron_maga(gracz)
+-- okno kuźni (plik Pawła) losuje przy rodzaju WEAPON slot broni albo drugiej ręki — u Wojownika co drugie wykucie
+-- to tarcza (Mag i Zwiadowca nie mają puli drugiej ręki, więc u nich zawsze broń). Wtedy król daje broń: darmowe
+-- wykucie broni haczykiem kuźni „wykuj_ziarno” (tylko Studio, jak „daj_skladniki”; do wydania potrzebne wymuszenie
+-- broni w pierwszym wykuciu u Pawła). → egzemplarz | nil
+local function wykujBron(gracz, DK, w)
+	local K = D.kuznia
+	PRZYGOTUJ.skladniki_i_zeton(gracz)
+	if w then
+		w.bezOdnowy = true -- pętla nie zdejmie bonu wykucia w trakcie (krok z „ponow” odnawia bony co chwilę)
+	end
+	local f = sygnal(SG.kontener, SG.sterowanie)
+	local b = D.etapy.kowal.bon
+	wolaj(f, "bon", gracz, { zrodlo = b.zrodlo, cel = b.cel, s = D.bon_s }) -- dokłada bon (bon kroku zostaje)
+	local r = kuznia("wykuj_ziarno", gracz, math.random(1, 999), K.kraina, DK.enchanter.sloty[1],
+		{ [K.skladnik] = D.okna.minimum_kuzni })
+	if w then
+		w.bezOdnowy = false
+	end
+	if type(r) == "table" and r.ok == true and type(r.przedmiot) == "table" then
+		kontener:SetAttribute("DarBroni", (kontener:GetAttribute("DarBroni") or 0) + 1)
+		return r.przedmiot
+	end
+	warn(P .. "dar broni nie wyszedł: " .. tostring(type(r) == "table" and (r.powod or r.tekst) or r))
+	return nil
+end
+
+function PRZYGOTUJ.bron_maga(gracz, w)
 	local DK = modul(workspace:FindFirstChild(D.kuznia.kontener), "DaneKuzni")
 	if not (DK and DK.przedmioty and DK.enchanter and DK.enchanter.sloty) then
 		return -- nie wiadomo — krok zostaje (lepiej czekać niż pominąć)
@@ -296,20 +473,57 @@ function PRZYGOTUJ.bron_maga(gracz)
 	if ma ~= false then
 		return
 	end
-	local K = D.kuznia
-	PRZYGOTUJ.skladniki_i_zeton(gracz)
-	local f = sygnal(SG.kontener, SG.sterowanie)
-	local b = D.etapy.kowal.bon
-	wolaj(f, "bon", gracz, { zrodlo = b.zrodlo, cel = b.cel, s = D.bon_s }) -- dokłada bon (bon maga zostaje)
-	local w = kuznia("wykuj_ziarno", gracz, math.random(1, 999), K.kraina, DK.enchanter.sloty[1],
-		{ [K.skladnik] = D.okna.minimum_kuzni })
-	if type(w) == "table" and w.ok == true then
-		kontener:SetAttribute("DarBroni", (kontener:GetAttribute("DarBroni") or 0) + 1)
+	if wykujBron(gracz, DK, w) then
 		zdarzenia:FireClient(gracz, "rada", "bron")
 		return
 	end
-	warn(P .. "dar broni nie wyszedł: " .. tostring(type(w) == "table" and (w.powod or w.tekst) or w))
 	task.defer(zdarzenie, gracz, "pominiety")
+end
+
+------------------------------------------------------------------ haczyki po końcu kroku (nazwane w D.etapy[krok].potem)
+local PO = {}
+
+-- pierwsze wykucie ma dać broń klasy (Karol 14.12: „pierwszy item po pierwszym forge'u… pierwszą broń tylko”):
+-- gdy wyszła tarcza, król dokuwa broń; broń od razu założona (start bez przedmiotów — bez niej gracz bije gołymi łapami)
+function PO.pierwsza_bron(gracz, w)
+	task.wait(0.4) -- wejście w następny krok (bon ulepszenia) najpierw
+	local DK = modul(workspace:FindFirstChild(D.kuznia.kontener), "DaneKuzni")
+	if not (DK and DK.przedmioty and DK.enchanter and DK.enchanter.sloty) then
+		return
+	end
+	local s = kuznia("stan", gracz)
+	local dane = type(s) == "table" and s.dane
+	if type(dane) ~= "table" or type(dane.egzemplarze) ~= "table" then
+		return
+	end
+	local slot = DK.enchanter.sloty[1]
+	local zalozone = type(dane.zalozone) == "table" and dane.zalozone or {}
+	if zalozone[slot] ~= nil then
+		return -- broń już w ręku (np. poradnik od nowa na profilu z bronią)
+	end
+	local bron = nil
+	for _, e in dane.egzemplarze do
+		local p = type(e) == "table" and DK.przedmioty[e.id]
+		if p and p.slot == slot then
+			bron = e -- najnowsza (lista rośnie z każdym wykuciem)
+		end
+	end
+	local rada = "pierwsza_bron"
+	if not bron then
+		bron = wykujBron(gracz, DK, w)
+		rada = "dar_broni"
+	end
+	if not bron then
+		return
+	end
+	local z = kuznia("zaloz", gracz, bron.uid)
+	if type(z) ~= "table" or z.ok ~= true then
+		warn(P .. "założenie pierwszej broni nie wyszło: " .. tostring(type(z) == "table" and z.powod or z))
+	end
+	kontener:SetAttribute("PierwszaBron", rada)
+	if gracz.Parent == Players then
+		zdarzenia:FireClient(gracz, "rada", rada)
+	end
 end
 
 -- dar Diamentów dokładnie na pierwszy węzeł drzewka (raz na przebieg poradnika): nagroda stanu gracza ze źródła Poradnik
@@ -347,12 +561,15 @@ local function wejscie(gracz, w)
 	local k = e.koniec
 	if k and (k.rodzaj == "atrybut_gracza_rosnie" or k.rodzaj == "atrybut_gracza_zmiana") then
 		w.przed = gracz:GetAttribute(k.atrybut)
+	elseif k and k.rodzaj == "pakiet" then
+		w.przed = L.podpisPakietu(wolaj(sygnal(SG.kontener, SG.dane), "czytaj", gracz, k.pakiet), k.pola)
 	end
 end
 
 local function ustawKrok(gracz, w, nowy)
 	local stary = w.st.krok
 	w.st.krok = nowy
+	w.skoki[nowy] = nil
 	if nowy == D.kroki[#D.kroki] then
 		w.st.koniec = true
 	end
@@ -361,6 +578,14 @@ local function ustawKrok(gracz, w, nowy)
 	local stare = D.etapy[stary]
 	if stare and stare.rada then
 		zdarzenia:FireClient(gracz, "rada", stare.rada)
+	end
+	if stare and stare.potem and PO[stare.potem] then
+		task.spawn(function()
+			local ok, blad = pcall(PO[stare.potem], gracz, w)
+			if not ok then
+				warn(P .. "haczyk po kroku " .. stare.potem .. ": " .. tostring(blad))
+			end
+		end)
 	end
 	if w.st.koniec then
 		w.aktywny = false
@@ -402,16 +627,20 @@ local function sluchajGracza(gracz)
 			atrybuty[k.atrybut] = true
 		end
 	end
+	local poprzednie = {} -- ostatnia wartość atrybutu (warunek „bez_nil”)
 	for atr in atrybuty do
+		poprzednie[atr] = gracz:GetAttribute(atr)
 		gracz:GetAttributeChangedSignal(atr):Connect(function()
+			local v = gracz:GetAttribute(atr)
+			local stara = poprzednie[atr]
+			poprzednie[atr] = v
 			local w, k = warunek(gracz)
 			if not (k and k.atrybut == atr) then
 				return
 			end
-			local v = gracz:GetAttribute(atr)
 			if (k.rodzaj == "atrybut_gracza" and v == true)
 				or (k.rodzaj == "atrybut_gracza_rosnie" and type(v) == "number" and v > (tonumber(w.przed) or 0))
-				or (k.rodzaj == "atrybut_gracza_zmiana" and v ~= w.przed) then
+				or (k.rodzaj == "atrybut_gracza_zmiana" and L.koniecZmiany(k, w.przed, stara, v)) then
 				zdarzenie(gracz, k.zdarzenie)
 			end
 		end)
@@ -499,7 +728,7 @@ local function aktywuj(gracz, wymus)
 		kontener:SetAttribute("OstatniaOdmowa", r[2])
 		return
 	end
-	local w = { st = st, aktywny = true, odNowa = odNowa, ostatnie = 0, dary = {} }
+	local w = { st = st, aktywny = true, odNowa = odNowa, ostatnie = 0, dary = {}, skoki = {}, skokTrwa = false }
 	stany[gracz] = w
 	gracz:SetAttribute(A.trwa, true)
 	gracz:SetAttribute(A.krok, st.krok)
@@ -529,9 +758,28 @@ Players.PlayerRemoving:Connect(function(g)
 	stany[g] = nil
 end)
 
-zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj)
+zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj, arg)
 	local w = stany[gracz]
 	if not w or not w.aktywny then
+		return
+	end
+	if rodzaj == "skok" then
+		-- osobno od limitu zdarzeń: raz na wejście w krok (w.skoki) i nie dwa naraz
+		if w.skokTrwa then
+			return
+		end
+		w.skokTrwa = true
+		local krok = w.st.krok
+		local ok, r = pcall(przenies, gracz, w, arg)
+		w.skokTrwa = false
+		if not ok then
+			warn(P .. "przeniesienie: " .. tostring(r))
+			r = { ok = false, powod = "blad" }
+		end
+		r.krok = krok
+		if gracz.Parent == Players then
+			zdarzenia:FireClient(gracz, "skok", r)
+		end
 		return
 	end
 	local t = os.clock()
@@ -556,8 +804,16 @@ task.spawn(function()
 			-- krok z „ponow” (koło ocen): bon odnawiany co chwilę — pudło niczego nie kosztuje, także gdy dwa pudła z rzędu
 			-- dają ten sam napis atrybutu (wtedy atrybut się nie zmienia i słuchacz nie dostaje zdarzenia)
 			local odnow = if k and k.ponow then 1.5 else D.bon_s / 2
-			if w.aktywny and g.Parent == Players and L.bon(D, w.st.krok) and os.clock() - (w.bonCzas or 0) > odnow then
+			if w.aktywny and g.Parent == Players and L.bon(D, w.st.krok) and not w.bezOdnowy
+				and os.clock() - (w.bonCzas or 0) > odnow then
 				ustawBon(g, w.st.krok)
+			end
+			-- warunek „pakiet” (questy): podpis pól pakietu profilu inny niż przy wejściu w krok
+			if w.aktywny and g.Parent == Players and k and k.rodzaj == "pakiet" then
+				local teraz = L.podpisPakietu(wolaj(sygnal(SG.kontener, SG.dane), "czytaj", g, k.pakiet), k.pola)
+				if w.przed ~= nil and teraz ~= w.przed then
+					zdarzenie(g, k.zdarzenie)
+				end
 			end
 		end
 		task.wait(D.czasy.petla_serwera_s)

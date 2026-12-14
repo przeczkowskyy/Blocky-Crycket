@@ -162,7 +162,12 @@ return {
 		komunikat_brak = "No points left — level up to get more",
 		licznik = "Points to spend: %d",
 	},
-	poczatek = { procent = 1.75, zrodlo = "szczescie_poczatkujacego", atrybut_wylacznika = "SzczesciePoczatkujacego" },
+	poczatek = {
+		procent = 1.75,
+		zrodlo = "szczescie_poczatkujacego",
+		do_pierwszej_broni = true,
+		atrybut_wylacznika = "SzczesciePoczatkujacego",
+	},
 	gemy = {
 		za_poziom = 10,
 		za_straznika = 100,
@@ -2699,5 +2704,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "c96c14e5ef90",
+	skrot = "9e62d9ea4611",
 }

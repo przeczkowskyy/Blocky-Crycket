@@ -1,12 +1,12 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c0c60094755a).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c0285defb193).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 1,
 	kontener = "Poradnik",
 	prefiks = "[Poradnik] ",
 	pakiet = "poradnik",
-	kroki = { "krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "koniec", "gotowe" },
-	widoczne = 9,
+	kroki = { "krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "karczmarz", "mistrz", "koniec", "gotowe" },
+	widoczne = 11,
 	przejscia = {
 		krol = {
 			brama_otwarta = "slime",
@@ -35,7 +35,13 @@ return {
 			plansza = "drzewko",
 		},
 		drzewko = {
-			drzewko = "koniec",
+			drzewko = "karczmarz",
+		},
+		karczmarz = {
+			quest = "mistrz",
+		},
+		mistrz = {
+			rzut = "koniec",
 		},
 		koniec = {
 			pozegnanie = "gotowe",
@@ -71,6 +77,7 @@ return {
 				atrybut = "OstatnieWykucie",
 				zdarzenie = "wykucie",
 			},
+			potem = "pierwsza_bron",
 		},
 		ulepszenie = {
 			cel = "kowal",
@@ -148,14 +155,49 @@ return {
 			},
 			rada = "drzewko",
 		},
+		karczmarz = {
+			cel = "karczmarz",
+			koniec = {
+				rodzaj = "pakiet",
+				pakiet = "questy",
+				pola = { "sledzone" },
+				zdarzenie = "quest",
+			},
+			rada = "questy",
+		},
+		mistrz = {
+			cel = "mistrz",
+			bon = {
+				zrodlo = "MistrzGier",
+				cel = "rzut",
+			},
+			koniec = {
+				rodzaj = "atrybut_gracza_zmiana",
+				atrybut = "MistrzPole",
+				bez_nil = true,
+				zdarzenie = "rzut",
+			},
+		},
 		koniec = {
-			cel = "zagroda",
+			cel = "mistrz",
 			swiat = false,
 			koniec = {
 				rodzaj = "klient",
 				zdarzenie = "pozegnanie",
 			},
 		},
+	},
+	skok = {
+		min_odl = 9.0,
+		krol_min = 25.0,
+		krol_od_bramy = 45.0,
+		krol_przed = 8.0,
+		ciemno_s = 0.22,
+		jasno_s = 0.4,
+		czekaj_s = 5.0,
+		strumien_s = 3.0,
+		zapas_y = 0.1,
+		pierscienie = { 2.5, 5.0, 7.5 },
 	},
 	atrybuty = {
 		konto = "TylkoDlaGracza",
@@ -244,6 +286,7 @@ return {
 			od = "MiasteczkoBazarGra/Punkty/E brama_lesna",
 			krol_odl = 7.0,
 			krol_bok = 4.5,
+			skok_odl = 6.0,
 		},
 		zagroda = {
 			sciezka = "MiasteczkoBazarGra/Punkty/E zagroda_petow",
@@ -252,6 +295,21 @@ return {
 			krol_przod = 3.0,
 			stoisko = { 930.8, 0.3, -710.6 },
 			kier = { 0.0, 0.0, 1.0 },
+		},
+		karczmarz = {
+			sciezka = "MiasteczkoBazarGra/Punkty/E karczma",
+			znacznik = "karczma",
+			krol_bok = -5.3,
+			krol_przod = 1.0,
+			stoisko = { 957.483, 0.5, -732.085 },
+			kier = { 0.0698, 0.0, 0.9976 },
+		},
+		mistrz = {
+			sciezka = "MiasteczkoBazarGra/Punkty/E mistrz_gier",
+			znacznik = "mistrz_gier",
+			krol_jak = "karczmarz",
+			stoisko = { 968.125, 0.5, -730.423 },
+			kier = { 0.0698, 0.0, 0.9976 },
 		},
 	},
 	krol = {
@@ -272,6 +330,8 @@ return {
 			jajko = "Hatch your first egg",
 			zagroda = "Visit the Pet Pen",
 			drzewko = "Unlock your first skill",
+			karczmarz = "Take your first quest",
+			mistrz = "Roll the dice",
 			koniec = "Say goodbye to the King",
 		},
 		znacznik = {
@@ -284,6 +344,8 @@ return {
 			bizuteria = "WIZARD",
 			jajko = "EGG",
 			zagroda = "PET PEN",
+			karczmarz = "QUESTS",
+			mistrz = "GAME MASTER",
 			blisko_slime = "FIGHT IT!",
 			blisko_jajko = "HATCH IT!",
 		},
@@ -297,6 +359,8 @@ return {
 			jajko = "Hatch this egg. A friend for the road!",
 			zagroda = "Your pets live here. Let me show you!",
 			drzewko = "Here are Diamonds. Unlock a skill!",
+			karczmarz = "The Innkeeper has quests. Take one!",
+			mistrz = "Play with the Game Master. Roll!",
 			koniec = "You're ready, hero. Please, save my cat!",
 		},
 		nagroda_tytul = "+%d SLIME GOO",
@@ -313,6 +377,18 @@ return {
 			bron = {
 				tytul = "A GIFT FROM THE KING!",
 				tekst = "A new weapon to enchant. Shields can't take spells.",
+			},
+			pierwsza_bron = {
+				tytul = "WEAPON EQUIPPED!",
+				tekst = "Your first weapon. Now you hit harder!",
+			},
+			dar_broni = {
+				tytul = "A GIFT FROM THE KING!",
+				tekst = "Your first weapon. It's equipped!",
+			},
+			questy = {
+				tytul = "QUESTS!",
+				tekst = "Finish quests, then claim rewards here.",
 			},
 		},
 		plansza = {
@@ -336,9 +412,9 @@ return {
 		koniec_opis = "Now it's up to you.",
 	},
 	okna = {
-		lista = { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree" },
+		lista = { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree", "OknoQuestow", "MistrzGier3D" },
 		holder = "Holder",
-		zamknij = "CloseButton",
+		zamknij = { "CloseButton", "LeaveButton" },
 		hud = "HUD",
 		licznik_kuzni = "^(%d+) / %d+",
 		minimum_kuzni = 4,
@@ -497,6 +573,40 @@ return {
 						hud = "Skills",
 					},
 					napis = "OPEN SKILLS",
+				},
+			},
+			karczmarz = {
+				{
+					okno = "OknoQuestow",
+					szukaj = {
+						tekst = "CLAIM",
+					},
+					napis = "CLAIM YOUR REWARD!",
+				},
+				{
+					okno = "OknoQuestow",
+					warunek = "tekst_widoczny",
+					tekst = "TRACKED 3/3",
+					szukaj = {
+						tekst = "UNTRACK",
+					},
+					napis = "UNTRACK ONE",
+				},
+				{
+					okno = "OknoQuestow",
+					szukaj = {
+						tekst = "TRACK",
+					},
+					napis = "TRACK A QUEST",
+				},
+			},
+			mistrz = {
+				{
+					okno = "MistrzGier3D",
+					szukaj = {
+						nazwa = "RollButton",
+					},
+					napis = "ROLL! IT'S FREE",
 				},
 			},
 		},
@@ -889,12 +999,32 @@ return {
 		{
 			f = "nastepny",
 			a = { "drzewko", "drzewko" },
-			w = "koniec",
+			w = "karczmarz",
 		},
 		{
 			f = "nastepny",
 			a = { "drzewko", "plansza" },
 			w = "drzewko",
+		},
+		{
+			f = "nastepny",
+			a = { "karczmarz", "quest" },
+			w = "mistrz",
+		},
+		{
+			f = "nastepny",
+			a = { "karczmarz", "rzut" },
+			w = "karczmarz",
+		},
+		{
+			f = "nastepny",
+			a = { "mistrz", "rzut" },
+			w = "koniec",
+		},
+		{
+			f = "nastepny",
+			a = { "mistrz", "quest" },
+			w = "mistrz",
 		},
 		{
 			f = "nastepny",
@@ -1028,6 +1158,29 @@ return {
 			f = "bon",
 			a = { "drzewko" },
 			w = false,
+		},
+		{
+			f = "numer",
+			a = { "karczmarz" },
+			w = 10,
+		},
+		{
+			f = "bon",
+			a = { "karczmarz" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "mistrz" },
+			w = 11,
+		},
+		{
+			f = "bon",
+			a = { "mistrz" },
+			w = {
+				zrodlo = "MistrzGier",
+				cel = "rzut",
+			},
 		},
 		{
 			f = "numer",
@@ -1252,6 +1405,196 @@ return {
 			a = { "x" },
 			w = false,
 		},
+		{
+			f = "podpisPakietu",
+			a = {
+				{
+					sledzone = { "d_walki", "d_jajka" },
+					odebrane = {
+						d_drzewko = true,
+						x = false,
+					},
+				},
+				{ "sledzone" },
+			},
+			w = "sledzone=d_jajka,d_walki",
+		},
+		{
+			f = "podpisPakietu",
+			a = {
+				{
+					sledzone = { "d_jajka", "d_walki" },
+					odebrane = {
+						d_drzewko = true,
+					},
+				},
+				{ "sledzone" },
+			},
+			w = "sledzone=d_jajka,d_walki",
+		},
+		{
+			f = "podpisPakietu",
+			a = {
+				{
+					sledzone = {  },
+				},
+				{ "sledzone" },
+			},
+			w = "sledzone=",
+		},
+		{
+			f = "podpisPakietu",
+			a = {
+				{
+				},
+				{ "sledzone" },
+			},
+			w = "sledzone=",
+		},
+		{
+			f = "podpisPakietu",
+			a = {
+				"x",
+				{ "sledzone" },
+			},
+			w = "sledzone=",
+		},
+		{
+			f = "podpisPakietu",
+			a = {
+				nil,
+				{ "sledzone" },
+			},
+			w = "sledzone=",
+		},
+		{
+			f = "podpisPakietu",
+			a = {
+				{
+					sledzone = { "d_kostka", 5 },
+					odebrane = {  },
+				},
+				{ "sledzone" },
+			},
+			w = "sledzone=d_kostka",
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "MistrzPole",
+					bez_nil = true,
+					zdarzenie = "rzut",
+				},
+				nil,
+				nil,
+				1,
+			},
+			w = false,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "MistrzPole",
+					bez_nil = true,
+					zdarzenie = "rzut",
+				},
+				nil,
+				1,
+				4,
+			},
+			w = true,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "MistrzPole",
+					bez_nil = true,
+					zdarzenie = "rzut",
+				},
+				1,
+				4,
+				4,
+			},
+			w = false,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "MistrzPole",
+					bez_nil = true,
+					zdarzenie = "rzut",
+				},
+				nil,
+				4,
+				nil,
+			},
+			w = false,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "MistrzPole",
+					bez_nil = true,
+					zdarzenie = "rzut",
+				},
+				3,
+				3,
+				9,
+			},
+			w = true,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "SkillTree",
+					zdarzenie = "drzewko",
+				},
+				nil,
+				nil,
+				"{}",
+			},
+			w = true,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "SkillTree",
+					zdarzenie = "drzewko",
+				},
+				"{}",
+				"{}",
+				"{}",
+			},
+			w = false,
+		},
+		{
+			f = "koniecZmiany",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_zmiana",
+					atrybut = "SkillTree",
+					zdarzenie = "drzewko",
+				},
+				"{}",
+				"{}",
+				"{a}",
+			},
+			w = true,
+		},
 	},
-	skrot = "c0c60094755a",
+	skrot = "c0285defb193",
 }

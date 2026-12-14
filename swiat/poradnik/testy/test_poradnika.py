@@ -86,7 +86,7 @@ class TestDanych(unittest.TestCase):
             e = D["etapy"][k]
             self.assertIn(e["koniec"]["zdarzenie"], D["przejscia"][k], k)
             self.assertIn(e["koniec"]["rodzaj"], ("atrybut_gracza", "atrybut_gracza_rosnie", "atrybut_gracza_zmiana",
-                                                  "atrybut_kontenera", "walka", "klient"), k)
+                                                  "atrybut_kontenera", "walka", "pakiet", "klient"), k)
             if e.get("cel"):
                 self.assertIn(e["cel"], D["cele"], k)
         for k in D["okna"]["wskazowki"]:
@@ -231,7 +231,7 @@ class TestZrodel(unittest.TestCase):
         # klient nie zmienia cudzych przycisków (strzałki i ramki są jego własne)
         self.assertNotRegex(k, r"\bb\.(Visible|Position|Size|Text|Image)\s*=[^=]")
         for z in set(re.findall(r'FireServer\("(\w+)"', k)):
-            self.assertIn(z, ("gotowy", "plansza", "pozegnanie"), z)
+            self.assertIn(z, ("gotowy", "plansza", "pozegnanie", "skok"), z)
 
     def test_3e_budowa_nie_wypisuje_numeru_konta(self):
         kod = ZB.wszystkie_kody(D)["start"]
@@ -282,12 +282,30 @@ class TestStykow(unittest.TestCase):
         drz = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
         self.assertIn("SkillTreeData.%s = " % D["drzewko"]["koszt"], drz)
         self.assertIn('"%s"' % D["drzewko"]["wezel_startowy"], drz)
+        # druga runda 14.12: questy (pakiet profilu), mistrz gier (atrybut pionka, płatny rzut przez WydajZloto),
+        # pierwsza broń (haczyki kuźni), łup kowala wstrzymany na czas poradnika
+        kq = D["etapy"]["karczmarz"]["koniec"]
+        q = czytaj(REPO, "src", "server", "Questy.server.luau")
+        self.assertIn('local PAKIET = "%s"' % kq["pakiet"], q)
+        for pole in kq["pola"]:
+            self.assertIn("%s = " % pole, q, pole)
+        mg = czytaj(REPO, "src", "server", "MistrzGier.server.luau")
+        self.assertIn('SetAttribute("%s"' % D["etapy"]["mistrz"]["koniec"]["atrybut"], mg)
+        b = D["etapy"]["mistrz"]["bon"]
+        self.assertIn('zrodlo = "%s", cel = "%s"' % (b["zrodlo"], b["cel"]), mg)
+        for h in ('"wykuj_ziarno"', '"zaloz"', '"stan"'):
+            self.assertIn('polecenie == %s' % h, kuz, h)
+        kow = json.loads(czytaj(REPO, "swiat", "kowal_proba", "ustawienia.json"))
+        self.assertEqual(kow["lup"]["wstrzymanie_atrybut"], D["atrybuty"]["trwa"])
+        self.assertEqual({k: v for k, v in kow["podstawowe"].items() if not k.startswith("_")},
+                         {"wojownik": [], "zwiadowca": [], "mag": []}, "start bez przedmiotów (Karol 14.12)")
 
     def test_4c_okna_pawla_maja_te_nazwy_i_napisy(self):
         src = {n: czytaj(REPO, "src", "client", n) for n in ("OknoKuzniClient.client.luau", "OknoUlepszania.luau",
                                                              "OknoEnchanteraClient.client.luau", "StronaBizuterii.luau",
                                                              "OknoPetowClient.client.luau", "SkillTreeClient.client.luau",
-                                                             "CandyRama.luau")}
+                                                             "CandyRama.luau", "OknoQuestowClient.client.luau",
+                                                             "MistrzGier3DClient.client.luau")}
         wszystko = "\n".join(src.values()) + czytaj(REPO, "src", "gui", "OknoPetow.model.json") + czytaj(REPO, "src", "gui", "HUD.model.json")
         for reg in D["okna"]["wskazowki"].values():
             for r in reg:
@@ -308,10 +326,16 @@ class TestStykow(unittest.TestCase):
                     if r.get(pole):
                         self.assertIn('"%s"' % r[pole], wszystko, r[pole])
                 if r.get("tekst"):
-                    self.assertIn('"%s"' % r["tekst"], wszystko, r["tekst"])
+                    # napis z liczbami bywa składany w kodzie (string.format("TRACKED %d/%d", …))
+                    wz = re.sub(r"\d+", "%d", r["tekst"])
+                    self.assertTrue('"%s"' % r["tekst"] in wszystko or '"%s"' % wz in wszystko, r["tekst"])
         O = D["okna"]
         self.assertIn('"%s"' % O["holder"], wszystko)
-        self.assertIn('"%s"' % O["zamknij"], wszystko)
+        for n in O["zamknij"]:
+            self.assertIn('"%s"' % n, wszystko, n)
+        # okna z listy: ScreenGui o tej nazwie (Rojo src/gui albo nazwa nadana w kodzie klienta)
+        for n in O["lista"]:
+            self.assertTrue(os.path.exists(os.path.join(REPO, "src", "gui", n + ".model.json")) or '"%s"' % n in wszystko, n)
         self.assertIn('string.format("%d / %d  (min %d)"', src["OknoKuzniClient.client.luau"])
         self.assertIn('"%s" .. rd.nazwa' % O["rodzaj_kuzni"], src["OknoKuzniClient.client.luau"])
         self.assertIn('nazwa = "%s"' % O["rodzaj_broni"], czytaj(REPO, "src", "shared", "KuzniaDane.luau"))

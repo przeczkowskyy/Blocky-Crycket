@@ -39,8 +39,11 @@ USTAWIENIA = {
     # kroki po kolei: przebieg Karola 14.12 + jego dopisek z tego samego dnia („Dodaj jeszcze poradnik drzewka,
     # naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie”) — ulepszenie oceny zaraz po wykuciu (ta sama kuźnia),
     # biżuteria zaraz po zaklęciu (ten sam mag), drzewko po zagrodzie; „koniec” = pożegnanie króla, „gotowe” = ukończony
-    "kroki": ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "koniec", "gotowe"],
-    "widoczne": 9,                             # STEP n/9 — kroki z numerem
+    # Druga runda 14.12.2026 (Karol po próbie o 23:00: „Zapomnieliśmy tylko o questach, karczmarzu i mistrzu gier, żeby
+    # też tam przeprowadzić”): karczmarz (pierwszy quest) i mistrz gier (jeden darmowy rzut) po drzewku, przed pożegnaniem
+    "kroki": ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "karczmarz",
+              "mistrz", "koniec", "gotowe"],
+    "widoczne": 11,                            # STEP n/11 — kroki z numerem
     "przejscia": {
         "krol": {"brama_otwarta": "slime"},
         "slime": {"wygrana": "kowal"},
@@ -50,7 +53,9 @@ USTAWIENIA = {
         "bizuteria": {"sakwa": "jajko"},
         "jajko": {"wyklucie": "zagroda"},
         "zagroda": {"plansza": "drzewko"},
-        "drzewko": {"drzewko": "koniec"},
+        "drzewko": {"drzewko": "karczmarz"},
+        "karczmarz": {"quest": "mistrz"},
+        "mistrz": {"rzut": "koniec"},
         "koniec": {"pozegnanie": "gotowe"},
     },
     # JEDNA mechanika kroku (serwer i klient czytają to samo): cel w świecie (klucz z „cele” albo brak), czy za darmo,
@@ -58,9 +63,11 @@ USTAWIENIA = {
     "etapy": {
         "krol": {"cel": None, "koniec": {"rodzaj": "atrybut_gracza", "atrybut": "BramaOtwarta", "zdarzenie": "brama_otwarta"}},
         "slime": {"cel": None, "koniec": {"rodzaj": "walka", "zdarzenie": "wygrana"}, "po": "skladniki"},
+        # „potem” = nazwany haczyk po końcu kroku: pierwsze wykucie ma dać broń klasy (Karol: „pierwszą broń tylko”) —
+        # okno kuźni Pawła losuje u Wojownika broń albo tarczę, więc po tarczy król dokuwa broń; broń od razu założona
         "kowal": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "wykucie"}, "przygotuj": "skladniki_i_zeton",
                   "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieWykucie",
-                             "zdarzenie": "wykucie"}},
+                             "zdarzenie": "wykucie"}, "potem": "pierwsza_bron"},
         # koło ocen: jedna rolka (najbliższa ocena) — pudło nie kończy kroku, a bon wraca, więc następna też darmowa
         "ulepszenie": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "ulepszenie"}, "przygotuj": "przedmiot_kuzni",
                        "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieUlepszenie",
@@ -79,8 +86,24 @@ USTAWIENIA = {
         "drzewko": {"cel": "zagroda", "swiat": False, "dar": "gemy_wezla",
                     "koniec": {"rodzaj": "atrybut_gracza_zmiana", "atrybut": "SkillTree", "zdarzenie": "drzewko"},
                     "rada": "drzewko"},
-        "koniec": {"cel": "zagroda", "swiat": False, "koniec": {"rodzaj": "klient", "zdarzenie": "pozegnanie"}},
+        # karczmarz: tablica questów Pawła (src/server/Questy) — koniec, gdy w pakiecie profilu „questy” zmieni się lista
+        # śledzonych (TRACK; pakiet zapisuje on sam co ok. 1 s). CLAIM gotowego daily „STUDENT” (po drzewku) to tylko
+        # nagroda po drodze — „pierwszy quest” to przypięty quest
+        "karczmarz": {"cel": "karczmarz", "koniec": {"rodzaj": "pakiet", "pakiet": "questy", "pola": ["sledzone"],
+                                                     "zdarzenie": "quest"}, "rada": "questy"},
+        # mistrz gier (src/server/MistrzGier): pierwszy rzut jest darmowy, kolejne płatne przez WydajZloto — bon na rzut;
+        # koniec = ruch pionka (atrybut MistrzPole; „bez_nil”: nil → 1 przy pierwszym otwarciu planszy to nie rzut)
+        "mistrz": {"cel": "mistrz", "bon": {"zrodlo": "MistrzGier", "cel": "rzut"},
+                   "koniec": {"rodzaj": "atrybut_gracza_zmiana", "atrybut": "MistrzPole", "bez_nil": True, "zdarzenie": "rzut"}},
+        "koniec": {"cel": "mistrz", "swiat": False, "koniec": {"rodzaj": "klient", "zdarzenie": "pozegnanie"}},
     },
+    # przeniesienie zamiast chodzenia (Karol 14.12: „Spraw, żebym się teleportował do tych danych lokacji zamiast chodzić…
+    # Zależy nam na szybkim, pierwszym dobrym wrażeniu”): po kroku klient czeka na koniec scenek, okien i wyskoków,
+    # ściemnia ekran, serwer stawia postać przy celu następnego kroku (przodem do celu), klient rozjaśnia. Tylko gdy
+    # gracz stoi dalej niż min_odl od miejsca. Krok „krol”: gdy król jest dalej niż krol_min od gracza — krol_przed
+    # studów przed królem (położenie króla przysyła klient; serwer przyjmuje je tylko blisko bramy: krol_od_bramy)
+    "skok": {"min_odl": 9.0, "krol_min": 25.0, "krol_od_bramy": 45.0, "krol_przed": 8.0, "ciemno_s": 0.22, "jasno_s": 0.4,
+             "czekaj_s": 5.0, "strumien_s": 3.0, "zapas_y": 0.1, "pierscienie": [2.5, 5.0, 7.5]},
     # atrybuty: kontenera (konto, od nowa, zezwolenie próby) i gracza (trwa, krok — dla wskazówek celu i prób)
     "atrybuty": {"konto": "TylkoDlaGracza", "od_nowa": "PoradnikOdNowa", "w_probie": "PoradnikWProbie",
                  "trwa": "PoradnikTrwa", "krok": "PoradnikKrok", "brama_od_nowa": "BramaOdNowa",
@@ -106,9 +129,14 @@ USTAWIENIA = {
         "mag": {"sciezka": "MiasteczkoBazarGra/Punkty/E sklep_magiczny", "znacznik": "sklep_magiczny",
                 "wejscie": "wejscie_SklepMagiczny", "krol_bok": 8.5, "krol_przod": 2.5},
         "jajko": {"sciezka": "JajkoKorowePodglad/Jajko korowe", "od": "MiasteczkoBazarGra/Punkty/E brama_lesna",
-                  "krol_odl": 7.0, "krol_bok": 4.5},
+                  "krol_odl": 7.0, "krol_bok": 4.5, "skok_odl": 6.0},
         "zagroda": {"sciezka": "MiasteczkoBazarGra/Punkty/E zagroda_petow", "znacznik": "zagroda",
                     "krol_bok": 5.0, "krol_przod": 3.0},
+        # karczma: stoiska karczmarza i mistrza gier dzieli ok. 11 st — król stoi między nimi (ujemny bok = w stronę
+        # mistrza) i zostaje na miejscu przy obu krokach i przy pożegnaniu („krol_jak”)
+        "karczmarz": {"sciezka": "MiasteczkoBazarGra/Punkty/E karczma", "znacznik": "karczma", "krol_bok": -5.3,
+                      "krol_przod": 1.0},
+        "mistrz": {"sciezka": "MiasteczkoBazarGra/Punkty/E mistrz_gier", "znacznik": "mistrz_gier", "krol_jak": "karczmarz"},
     },
     "krol": {"skala": 1.12, "mowi_z": 30.0, "wita_z": 16.0, "widac_z": 400.0},
     "teksty": {
@@ -116,11 +144,12 @@ USTAWIENIA = {
             "krol": "Talk to the King", "krol_klucz": "Unlock the Forest Gate", "slime": "Defeat a Forest Slime",
             "kowal": "Forge your first item", "ulepszenie": "Upgrade your item", "mag": "Enchant your weapon",
             "bizuteria": "Open a jewelry pouch", "jajko": "Hatch your first egg", "zagroda": "Visit the Pet Pen",
-            "drzewko": "Unlock your first skill", "koniec": "Say goodbye to the King",
+            "drzewko": "Unlock your first skill", "karczmarz": "Take your first quest", "mistrz": "Roll the dice",
+            "koniec": "Say goodbye to the King",
         },
         "znacznik": {"krol": "KING", "krol_klucz": "GATE", "slime": "LV 1", "kowal": "BLACKSMITH", "ulepszenie": "BLACKSMITH",
-                     "mag": "WIZARD", "bizuteria": "WIZARD", "jajko": "EGG", "zagroda": "PET PEN", "blisko_slime": "FIGHT IT!",
-                     "blisko_jajko": "HATCH IT!"},
+                     "mag": "WIZARD", "bizuteria": "WIZARD", "jajko": "EGG", "zagroda": "PET PEN", "karczmarz": "QUESTS",
+                     "mistrz": "GAME MASTER", "blisko_slime": "FIGHT IT!", "blisko_jajko": "HATCH IT!"},
         "krok": "STEP %d/%d",
         "za_darmo": "FREE",
         "krol_mowi": {
@@ -131,6 +160,8 @@ USTAWIENIA = {
             "jajko": "Hatch this egg. A friend for the road!",
             "zagroda": "Your pets live here. Let me show you!",
             "drzewko": "Here are Diamonds. Unlock a skill!",
+            "karczmarz": "The Innkeeper has quests. Take one!",
+            "mistrz": "Play with the Game Master. Roll!",
             "koniec": "You're ready, hero. Please, save my cat!",
         },
         "nagroda_tytul": "+%d SLIME GOO",
@@ -139,6 +170,9 @@ USTAWIENIA = {
             "bizuteria": {"tytul": "NEW JEWELRY!", "tekst": "Find it in COLLECTION, tap it and press EQUIP."},
             "drzewko": {"tytul": "SKILL UNLOCKED!", "tekst": "Level up to earn more Diamonds for skills."},
             "bron": {"tytul": "A GIFT FROM THE KING!", "tekst": "A new weapon to enchant. Shields can't take spells."},
+            "pierwsza_bron": {"tytul": "WEAPON EQUIPPED!", "tekst": "Your first weapon. Now you hit harder!"},
+            "dar_broni": {"tytul": "A GIFT FROM THE KING!", "tekst": "Your first weapon. It's equipped!"},
+            "questy": {"tytul": "QUESTS!", "tekst": "Finish quests, then claim rewards here."},
         },
         "plansza": [
             {"tytul": "PETS HELP YOU", "tekst": "Your pet follows you and gives a bonus in every fight."},
@@ -155,8 +189,9 @@ USTAWIENIA = {
     # | hud (przycisk HUD), plansza: [od, do] — tylko te karty planszy petów. Otwarte okno bez pasującej reguły →
     # strzałka na jego X (CLOSE).
     "okna": {
-        "lista": ["OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree"],
-        "holder": "Holder", "zamknij": "CloseButton", "hud": "HUD",
+        "lista": ["OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree", "OknoQuestow", "MistrzGier3D"],
+        # X okna: CandyRama ma CloseButton, plansza mistrza gier — LeaveButton
+        "holder": "Holder", "zamknij": ["CloseButton", "LeaveButton"], "hud": "HUD",
         "licznik_kuzni": "^(%d+) / %d+", "minimum_kuzni": 4, "rodzaj_kuzni": "FORGING: RANDOM ", "rodzaj_broni": "WEAPON",
         "wskazowki": {
             "kowal": [
@@ -189,6 +224,17 @@ USTAWIENIA = {
             "drzewko": [
                 {"okno": "SkillTree", "szukaj": {"koncowka": "_Root", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK"},
                 {"okno": "", "szukaj": {"hud": "Skills"}, "napis": "OPEN SKILLS"},
+            ],
+            # tablica questów (OknoQuestowClient Pawła): po drzewku daily „STUDENT” bywa gotowy — wtedy najpierw CLAIM
+            # (konto z trzema przypiętymi questami: TRACK nie przejdzie — strzałka na UNTRACK, zmiana listy też kończy krok)
+            "karczmarz": [
+                {"okno": "OknoQuestow", "szukaj": {"tekst": "CLAIM"}, "napis": "CLAIM YOUR REWARD!"},
+                {"okno": "OknoQuestow", "warunek": "tekst_widoczny", "tekst": "TRACKED 3/3", "szukaj": {"tekst": "UNTRACK"},
+                 "napis": "UNTRACK ONE"},
+                {"okno": "OknoQuestow", "szukaj": {"tekst": "TRACK"}, "napis": "TRACK A QUEST"},
+            ],
+            "mistrz": [
+                {"okno": "MistrzGier3D", "szukaj": {"nazwa": "RollButton"}, "napis": "ROLL! IT'S FREE"},
             ],
         },
     },
@@ -247,7 +293,7 @@ def znaczniki():
     for s in Z["sklepy"]:
         wpisy[s["id"]] = s
     wynik = {k: {"stoisko": [round(float(x), 3) for x in w["stoisko"]], "kier": [round(float(x), 4) for x in w["kier"]]}
-             for k, w in wpisy.items() if k in ("kuznia", "zagroda", "sklep_magiczny")}
+             for k, w in wpisy.items() if k in ("kuznia", "zagroda", "sklep_magiczny", "karczma", "mistrz_gier")}
     for w in Z["wejscia"]:
         wynik[w["id"]] = {"baza": [round(float(x), 3) for x in w["swiat"]]}
     return wynik

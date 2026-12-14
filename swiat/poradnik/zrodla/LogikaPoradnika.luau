@@ -9,6 +9,7 @@
 		bon(D, krok) → { zrodlo, cel } | nil      ileDolozyc(D, ma) → liczba składników do dołożenia
 		czyje(napis, nazwa) → bool                wygranaSlime(D, info) → bool
 		koniecZAtrybutu(war, napis, nazwa) → "koniec" | "ponow" | nil
+		podpisPakietu(wpis, pola) → napis         koniecZmiany(war, przed, stara, nowa) → bool
 	Bez Roblox API (sprawdza się w luau_mini); kontener i tak działa tylko w Studio (strażnik serwera i klienta).
 ]]
 local L = {}
@@ -132,6 +133,50 @@ function L.wygranaSlime(D, info): boolean
 	return type(info) == "table" and info.gatunek == D.walka.gatunek and info.wynik == D.walka.wygrana
 end
 
+-- warunek „pakiet” (questy): podpis pól pakietu profilu — lista → jej napisy, słownik → klucze z true; posortowane
+function L.podpisPakietu(wpis, pola): string
+	if type(pola) ~= "table" then
+		return ""
+	end
+	if type(wpis) ~= "table" then
+		wpis = {} -- brak pakietu = pusty pakiet
+	end
+	local czesci = {}
+	for _, pole in pola do
+		local v = if type(pole) == "string" then wpis[pole] else nil
+		local el = {}
+		if type(v) == "table" then
+			for k, x in v do
+				if type(k) == "number" and type(x) == "string" then
+					table.insert(el, x)
+				elseif type(k) == "string" and x == true then
+					table.insert(el, k)
+				end
+			end
+		end
+		-- sortowanie przez wstawianie (luau_mini testów offline nie ma table.sort; listy są krótkie)
+		for i = 2, #el do
+			local x = el[i]
+			local j = i - 1
+			while j >= 1 and el[j] > x do
+				el[j + 1] = el[j]
+				j = j - 1
+			end
+			el[j + 1] = x
+		end
+		table.insert(czesci, tostring(pole) .. "=" .. table.concat(el, ","))
+	end
+	return table.concat(czesci, ";")
+end
+
+-- warunek „atrybut_gracza_zmiana”: wartość inna niż przy wejściu; z „bez_nil” tylko zmiana jednej wartości na inną
+function L.koniecZmiany(war, przed, stara, nowa): boolean
+	if type(war) == "table" and war.bez_nil == true then
+		return stara ~= nil and nowa ~= nil and nowa ~= stara
+	end
+	return nowa ~= przed
+end
+
 ------------------------------------------------------------------ zgodność z lustrem
 local function rowne(a, b): boolean
 	if type(a) ~= type(b) then
@@ -175,6 +220,10 @@ function L.wywolaj(D, f, a)
 		return L.wygranaSlime(D, a[1])
 	elseif f == "koniecZAtrybutu" then
 		return L.koniecZAtrybutu(a[1], a[2], a[3])
+	elseif f == "podpisPakietu" then
+		return L.podpisPakietu(a[1], a[2])
+	elseif f == "koniecZmiany" then
+		return L.koniecZmiany(a[1], a[2], a[3], a[4])
 	end
 	return "nieznana funkcja"
 end

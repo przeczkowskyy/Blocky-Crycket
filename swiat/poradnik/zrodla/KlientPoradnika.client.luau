@@ -11,9 +11,12 @@
 		3. w oknach (kuźnia, mag, pety, HUD) strzałka i ramka na właściwym przycisku z krótkim podpisem;
 		4. król (rig NPC z pakietu bramy) czeka przy kolejnym celu — macha, gdy gracz podchodzi, i mówi jedno zdanie
 		   w dymku; nie chodzi za graczem; po kroku zagrody żegna się i znika w iskrach;
-		5. po wygranej ze slime'em wyskok „+6 SLIME GOO”, w zagrodzie plansza petów (3 karty) ze strzałkami po oknie petów.
+		5. po wygranej ze slime'em wyskok „+6 SLIME GOO”, w zagrodzie plansza petów (3 karty) ze strzałkami po oknie petów;
+		6. przejście do następnego celu (druga runda 14.12, Karol: „żebym się teleportował… zamiast chodzić”): po kroku,
+		   gdy nie ma scenek, okien ani wyskoków, zasłona się ściemnia, serwer stawia postać przy celu (przodem do niego),
+		   kamera staje za plecami, zasłona się rozjaśnia. Krok „krol”: tylko gdy król jest dalej niż D.skok.krol_min.
 	Wszystko chowa się na czas scenek i walk (kamera nie Custom, ekran walki, wybór klasy, pasy kinowe bramy) i gdy HUD
-	jest schowany. Klient → serwer: "gotowy", "plansza", "pozegnanie".
+	jest schowany. Klient → serwer: "gotowy", "plansza", "pozegnanie", "skok" (położenie króla przy kroku „krol”).
 	Haczyk testowy Sygnaly/SterowanieKlienta: ("stan") → opis tego, co widać (próba w Play).
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -216,6 +219,11 @@ local baner = nowy("Frame", { Name = "Koniec", AnchorPoint = Vector2.new(0.5, 0.
 local skalaBanera = skala(baner)
 napis(baner, T.koniec, { Size = UDim2.new(1, 0, 0, 74), TextColor3 = ZOLTY, ZIndex = 61 }, 5)
 napis(baner, T.koniec_opis, { Position = UDim2.fromOffset(0, 82), Size = UDim2.new(1, 0, 0, 38), ZIndex = 61 }, 3)
+
+-- 7. zasłona przejścia (przeniesienie do następnego celu, Karol 14.12: „żebym się teleportował… zamiast chodzić”)
+local zaslona = nowy("Frame", { Name = "Przejscie", Size = UDim2.fromScale(1, 1), BackgroundColor3 = GRANAT,
+	BackgroundTransparency = 1, BorderSizePixel = 0, Visible = false, ZIndex = 100 }, gui)
+nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(46, 74, 140), Color3.fromRGB(20, 30, 70)) }, zaslona)
 
 local function dopasuj()
 	local s = skalaEkranu()
@@ -636,8 +644,13 @@ local function celOkna()
 		end
 	end
 	if otwarte then
-		local x = otwarte:FindFirstChild(O.zamknij, true)
-		return if x and widoczny(x) then x else nil, T.zamknij
+		for _, n in O.zamknij do
+			local x = otwarte:FindFirstChild(n, true)
+			if x and widoczny(x) then
+				return x, T.zamknij
+			end
+		end
+		return nil, T.zamknij
 	end
 	return nil
 end
@@ -942,6 +955,94 @@ local function pozegnanie()
 	baner.Visible = false
 end
 
+------------------------------------------------------------------ przeniesienie do celu kroku (D.skok)
+local SK = D.skok
+local skokCzeka = nil -- id kroku, po którym czeka przeniesienie
+local skokTrwa = false
+local skokOdp = nil -- odpowiedź serwera { ok, powod, krok }
+local skokow = 0
+
+local function krolBramy()
+	local f = workspace:FindFirstChild(D.brama.krol)
+	local m = f and (if f:IsA("Model") then f else f:FindFirstChildWhichIsA("Model"))
+	return if m then m:GetPivot().Position else nil
+end
+
+-- spokój: bez scenek i walk, bez otwartych okien, wyskoków, planszy petów i pożegnania
+local function gotowyDoSkoku()
+	return not zajety() and oknoOtwarte() == nil and #nagrody == 0 and not nagroda.Visible and not pozegnanieTrwa
+		and not (stronaPlanszy >= 1 and stronaPlanszy <= #T.plansza) and korzen() ~= nil
+end
+
+local function zaslon(do_, czas)
+	zaslona.Visible = true
+	local tw = TweenService:Create(zaslona, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ BackgroundTransparency = do_ })
+	tw:Play()
+	tw.Completed:Wait()
+	if do_ >= 1 then
+		zaslona.Visible = false
+	end
+end
+
+local function przejscie()
+	local id = skokCzeka
+	local r = korzen()
+	if not id or not r or not biezacy or biezacy.id ~= id then
+		skokCzeka = nil
+		return
+	end
+	-- najpierw sprawdzamy odległość (bez zasłony, gdy gracz już stoi przy celu)
+	local arg = nil
+	if id == D.kroki[1] then
+		arg = krolBramy()
+		if not arg then
+			return -- król jeszcze nie stanął — spróbujemy w następnym obiegu
+		end
+		if (r.Position - arg).Magnitude <= SK.krol_min then
+			skokCzeka = nil
+			return
+		end
+	else
+		local cel = biezacy.skokDo
+		if typeof(cel) ~= "Vector3" or Vector3.new(r.Position.X - cel.X, 0, r.Position.Z - cel.Z).Magnitude <= SK.min_odl then
+			skokCzeka = nil
+			return
+		end
+	end
+	skokTrwa = true
+	zaslona.BackgroundTransparency = 1
+	zaslon(0, SK.ciemno_s)
+	skokOdp = nil
+	zdarzenia:FireServer("skok", arg)
+	local t0 = os.clock()
+	while skokOdp == nil and os.clock() - t0 < SK.czekaj_s do
+		task.wait(0.05)
+	end
+	if skokOdp and skokOdp.ok then
+		skokow += 1
+		RunService.Heartbeat:Wait()
+		local r2 = korzen()
+		local kam = workspace.CurrentCamera
+		if r2 and kam and kam.CameraType == Enum.CameraType.Custom then
+			-- kamera za plecami, przodem do celu (moduł kamery bierze kierunek z bieżącej klatki)
+			local l = r2.CFrame.LookVector
+			local f = Vector3.new(l.X, 0, l.Z)
+			f = if f.Magnitude > 1e-3 then f.Unit else Vector3.zAxis
+			kam.CFrame = CFrame.lookAt(r2.Position - f * 12 + UP * 5, r2.Position + f * 6)
+		end
+		if r2 then
+			iskry(CFrame.new(r2.Position - UP * 2.5), 22)
+		end
+	end
+	kontener:SetAttribute("KlientSkok", string.format("%s:%s", id, if skokOdp then (if skokOdp.ok then "ok" else tostring(skokOdp.powod)) else "brak odpowiedzi"))
+	if skokCzeka == id then
+		skokCzeka = nil
+	end
+	zaslon(1, SK.jasno_s)
+	skokTrwa = false
+end
+
 ------------------------------------------------------------------ wiadomości z serwera
 zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 	if rodzaj == "krok" and type(dane) == "table" then
@@ -949,6 +1050,7 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 		biezacy = dane
 		kontener:SetAttribute("KlientKrok", dane.id)
 		if dane.id ~= stary then
+			skokCzeka = if dane.skok == true then dane.id else nil
 			puls = os.clock()
 			if not (D.etapy[dane.id] or {}).plansza then
 				stronaPlanszy = 0
@@ -978,6 +1080,8 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 		table.insert(nagrody, dane)
 	elseif rodzaj == "rada" and type(dane) == "string" and T.rady[dane] then
 		table.insert(nagrody, { rada = dane })
+	elseif rodzaj == "skok" and type(dane) == "table" then
+		skokOdp = dane
 	elseif rodzaj == "koniec" then
 		koniec = true
 		usunKrola(false)
@@ -997,9 +1101,17 @@ task.spawn(function()
 			warn(D.prefiks .. "odświeżenie: " .. tostring(blad))
 			task.wait(1)
 		end
-		if #nagrody > 0 and not scenka() then
+		if #nagrody > 0 and not scenka() and not skokTrwa then
 			local n = table.remove(nagrody, 1)
 			pokazNagrode(n)
+		end
+		if skokCzeka and not skokTrwa and gotowyDoSkoku() then
+			local okS, bladS = pcall(przejscie)
+			if not okS then
+				warn(D.prefiks .. "przejście: " .. tostring(bladS))
+				skokTrwa, skokCzeka = false, nil
+				zaslona.Visible = false
+			end
 		end
 		task.wait(CZ.odswiez_s)
 	end
@@ -1030,6 +1142,8 @@ sterowanie.OnInvoke = function(polecenie)
 			celSwiata = if wyswietlane.cel then { wyswietlane.cel.X, wyswietlane.cel.Y, wyswietlane.cel.Z } else nil,
 			koniec = koniec, krolMiejsce = if krol then { krol.cf.X, krol.cf.Y, krol.cf.Z } else nil,
 			cel = if biezacy and typeof(biezacy.cel) == "Vector3" then { biezacy.cel.X, biezacy.cel.Y, biezacy.cel.Z } else nil,
+			skokCzeka = skokCzeka, skokTrwa = skokTrwa, skokow = skokow, zaslona = zaslona.Visible,
+			gotowyDoSkoku = gotowyDoSkoku(),
 		}
 	elseif polecenie == "plansza" then
 		-- próba: kolejna karta planszy jak kliknięcie guzika

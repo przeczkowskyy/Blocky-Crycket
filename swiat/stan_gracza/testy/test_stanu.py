@@ -1296,8 +1296,11 @@ class TestSerweraOffline(unittest.TestCase):
         # przegrana nie zdejmuje wzmocnienia
         self.lup(czas=0.0, wynik="przegrana", zloto=0, tokeny_krainy=0, doswiadczenie=2)
         self.assertIn("pet", self.wywolaj("Bohater", self.g.t))
-        # pierwsza wygrana — koniec
+        # pierwsza wygrana bez broni — wzmocnienie zostaje (15.12.2026, pusty start: do pierwszej broni)
         self.lup(czas=0.0)
+        self.assertIn("pet", self.wywolaj("Bohater", self.g.t))
+        # broń ze źródła sprzętu (kowal) po wygranej — koniec
+        self.assertEqual(self.mody("ustaw", "kowal", {"bron": 2}), {"ok": True})
         opis2 = self.wywolaj("Bohater", self.g.t)
         self.assertNotIn("pet", opis2)
         self.assertNotIn(D["poczatek"]["zrodlo"], self.mody("czytaj")["zrodla"])
@@ -1319,13 +1322,13 @@ class TestSerweraOffline(unittest.TestCase):
         with open(os.path.join(REPO, "swiat", "postacie", "bronie_klas_sklep.json"), encoding="utf-8") as f:
             bronie = {x["id"]: x for x in json.load(f)["przedmioty"] if x["slot"] == "Weapon"}
         los = random.Random(41)
-        poziom_slime = 3 if TRYB == "wzorcowe" else 1
+        poziom_slime = 2 if TRYB == "wzorcowe" else 1   # gołe łapy: slime 3. poziomu 89–95% (swiat/poradnik/README.md)
         for k in D["klasy"]:
             st = LS.rozdziel(D, ROZKLADY_GRY[k], 30)
             o = LS.opis_bohatera(D, k, 1, st)
+            # 15.12.2026: pusty zestaw startowy (Karol 14.12) — nowy gracz walczy gołymi łapami
             startowa = [bronie[i] for i in podstawowe[k] if i in bronie]
-            self.assertEqual(len(startowa), 1, "klasa %s: jedna broń w podstawowym zestawie" % k)
-            o["bron"]["obrazenia"] += startowa[0]["baza"]["bron"]
+            self.assertEqual(startowa, [], "klasa %s: pusty zestaw startowy" % k)
             o["pet"] = {s: p for s in D["statystyki"]}
             wyg = sum(silnik.symuluj(o, {"potwor": "lesny_slime", "poziom": poziom_slime}, los.randrange(1, 2 ** 31 - 1))
                       ["wynik"] == "wygrana" for _ in range(600))

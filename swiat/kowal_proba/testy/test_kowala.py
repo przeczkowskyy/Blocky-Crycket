@@ -196,7 +196,9 @@ class TestDanych(unittest.TestCase):
         self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (125, 0))
         kamien = "kot_rycerz_kamien_na_kijku"
         self.assertTrue(D["przedmioty"][kamien].get("tylkoStart"))
-        self.assertIn(kamien, D["klasy"]["wojownik"]["podstawowe"])
+        # 14.12.2026 (Karol: start bez przedmiotów): zestaw podstawowy pusty — Kamień zostaje w katalogu, nikt go nie dostaje
+        self.assertNotIn(kamien, D["klasy"]["wojownik"]["podstawowe"])
+        self.assertEqual({k: Kl["podstawowe"] for k, Kl in D["klasy"].items()}, {k: [] for k in D["klasy"]})
         self.assertNotIn(kamien, D["klasy"]["wojownik"]["przedmioty"], "nie wypada z walk")
         self.assertNotIn("kot_rycerz_podworkowy_miecz", D["klasy"]["wojownik"]["podstawowe"])
         self.assertNotIn(kamien, D["zamienniki"].values(), "dawne zapisy nie dostają broni startowej")
@@ -212,8 +214,8 @@ class TestDanych(unittest.TestCase):
             sloty = [D["przedmioty"][i]["slot"] for i in Kl["przedmioty"]]
             self.assertEqual(len(sloty), len(set(sloty)), k)
             podst = {D["przedmioty"][i]["slot"] for i in Kl["podstawowe"]}
-            # 14.12.2026 (Paweł, playtest #30): start bez stroju i bez tarczy — w zestawie sama broń
-            self.assertEqual(podst, {"Weapon"}, k)
+            # 14.12.2026 (Paweł, playtest #30): start bez stroju i bez tarczy; tego samego dnia Karol: bez żadnego przedmiotu
+            self.assertEqual(podst, set(), k)
             for i in Kl["podstawowe"]:
                 self.assertEqual(D["przedmioty"][i]["poziom"], 1, "podstawowy %s z puli Lv 1" % i)
 
@@ -841,7 +843,8 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         # etap 2 balansu (11.12.2026): premia Broń katalogu ×5 — broń Lv 1 daje +5
         # D-272 (14.12.2026): złożenie w stanie gracza ma wpis kowala × mnożnik sprzętu (2,5): broń 5 → 12,5
         self.assertEqual(m["bron"], X_SPRZETU * sum(D["przedmioty"][p]["baza"].get("bron", 0) for p in podst))
-        self.assertEqual(m["bron"], 12.5)
+        # 14.12.2026 (Karol: „pierwszy item po pierwszym forge'u”): zestaw pusty — start bez broni (było 12,5)
+        self.assertEqual(m["bron"], 0)
         # 14.12.2026 (playtest #30): bez tarczy na start — wpis kowala zdejmuje blok tarczy ze wzoru
         self.assertAlmostEqual(m["tarcza"], -D["blokTarczy"])
         self.assertEqual(self.bohater_stanu()["tarcza"]["blok"], 0)
@@ -959,7 +962,10 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
 
     def test_5d_ulepszenie_zloto_i_materialy(self):
         self.uruchom(zloto=0)
-        miecz = next(i for i in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][i]["slot"] == "Weapon")
+        # 14.12.2026: zestaw podstawowy pusty — broń do ulepszenia gracz dostaje haczykiem „daj” i zakłada w przymierzalni
+        miecz = next(i for i in D["klasy"]["wojownik"]["przedmioty"] if D["przedmioty"][i]["slot"] == "Weapon")
+        self.assertTrue(self.hak("daj", self.gracz.t, miecz)["ok"])
+        self.assertTrue(self.stroj("zaloz", "wojownik", miecz)["ok"])
         self.postaw()
         k = LK.koszt(D, miecz, 0)
         r = self.kuznia_("ulepsz", miecz)

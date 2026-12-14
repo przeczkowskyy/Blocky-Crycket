@@ -47,6 +47,7 @@ gra: bc
   - **Co zmieniłem:** `swiat/kowal_proba/ustawienia.json` → `podstawowe` bez zbroi; `dane.py` sprawdza teraz „sama broń (i tarcza)”; dane kowala wygenerowane na nowo, testy kowala 39/39, wdrożone do `Workspace/KowalProba`. Zbroje z zestawu zostają zwykłymi przedmiotami Lv 1 (wypadają z walk). Zapisy graczy, którzy już wybrali klasę, bez zmian.
   - **Tarcza Wojownika też zdjęta** (Paweł 14.12: „zdejmijmy”): Wieko Beczki wypada teraz z walk jak inne przedmioty Lv 1; dopóki Wojownik jej nie zdobędzie, nie ma bloku tarczy. Testy kowala 39/39, dowód w Play: świeży Wojownik ma w EQ tylko Kamień na Kijku.
   - **Paweł zaakceptował 14.12** (razem z #6).
+  - **Dalej (Karol 14.12 wieczorem):** start bez żadnego przedmiotu, także bez broni — zestaw kowala pusty, pierwszą broń daje pierwsze wykucie (w poradniku zawsze broń klasy). Szczegóły i liczby walki gołymi łapami: [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]].
   - **Dowód ze Studio:** świeży Orc‑Mag — w EQ tylko różdżka, na modelu brak folderu stroju; świeży Goblin‑Zwiadowca — serwer: założona tylko proca.
 
 ### Kuźnia i kowal

@@ -2,7 +2,7 @@
 """Lustro w Pythonie czystej logiki zrodla/LogikaPoradnika.luau (poradnik v2 — przebieg Karola z 14.12.2026).
 
 Poradnik to łańcuch kroków (D["kroki"]): krol → slime → kowal → ulepszenie → mag → bizuteria → jajko → zagroda →
-drzewko → koniec → gotowe. Każdy krok opisuje ta sama struktura D["etapy"] (cel, bon, dar, warunek końca, rada). Krok
+drzewko → karczmarz → mistrz → koniec → gotowe (karczmarz i mistrz gier — druga runda 14.12.2026). Każdy krok opisuje ta sama struktura D["etapy"] (cel, bon, dar, warunek końca, rada). Krok
 zmienia tylko zdarzenie z tabeli D["przejscia"]; zdarzenie spoza tabeli nic nie zmienia. W profilu gracza leży wpis `pakiety.poradnik = {v, krok, koniec}`
 (Sygnaly/DanePakietu pakietu StanGracza). Przypadki wzorcowe liczy to lustro; serwer przy starcie i test offline
 sprawdzają, że LogikaPoradnika.luau daje to samo.
@@ -117,6 +117,34 @@ def wygrana_slime(D, info):
     return isinstance(info, dict) and info.get("gatunek") == W["gatunek"] and info.get("wynik") == W["wygrana"]
 
 
+def podpis_pakietu(wpis, pola):
+    """Podpis pól pakietu profilu (warunek końca „pakiet”, np. questy: śledzone i odebrane): lista → jej napisy, słownik →
+    klucze z wartością true; posortowane. Zmiana podpisu = gracz coś zrobił w oknie (TRACK, UNTRACK, CLAIM). Brak pakietu
+    = pusty pakiet (pierwszy zapis pustej listy to nie zmiana)."""
+    if not isinstance(pola, list):
+        return ""
+    if not isinstance(wpis, dict):
+        wpis = {}
+    czesci = []
+    for pole in pola:
+        v = wpis.get(pole) if isinstance(pole, str) else None
+        el = []
+        if isinstance(v, list):
+            el = [x for x in v if isinstance(x, str)]
+        elif isinstance(v, dict):
+            el = [k for k, x in v.items() if isinstance(k, str) and x is True]
+        czesci.append("%s=%s" % (pole, ",".join(sorted(el, key=lambda t: t.encode("utf-8")))))
+    return ";".join(czesci)
+
+
+def koniec_zmiany(war, przed, stara, nowa):
+    """Warunek „atrybut_gracza_zmiana”: zwykle wartość inna niż przy wejściu w krok (przed); z „bez_nil” — tylko zmiana
+    jednej wartości na inną (nil → 1 przy pierwszym otwarciu planszy mistrza gier to nie rzut)."""
+    if isinstance(war, dict) and war.get("bez_nil") is True:
+        return stara is not None and nowa is not None and nowa != stara
+    return nowa != przed
+
+
 def przypadki(D):
     """Przypadki wzorcowe: {f, a: [argumenty po D], w: wynik}. None w wyniku → False (jak u innych pakietów)."""
     def nil(v):
@@ -141,7 +169,8 @@ def przypadki(D):
     for krok, z in (("krol", "brama_otwarta"), ("krol", "wygrana"), ("slime", "wygrana"), ("kowal", "wykucie"),
                     ("kowal", "zaklecie"), ("ulepszenie", "ulepszenie"), ("ulepszenie", "pominiety"), ("mag", "zaklecie"),
                     ("mag", "pominiety"), ("bizuteria", "sakwa"), ("jajko", "wyklucie"), ("zagroda", "plansza"),
-                    ("drzewko", "drzewko"), ("drzewko", "plansza"), ("koniec", "pozegnanie"), ("gotowe", "pozegnanie"),
+                    ("drzewko", "drzewko"), ("drzewko", "plansza"), ("karczmarz", "quest"), ("karczmarz", "rzut"),
+                    ("mistrz", "rzut"), ("mistrz", "quest"), ("koniec", "pozegnanie"), ("gotowe", "pozegnanie"),
                     ("nie_ma", "wygrana"), ("slime", None), ("slime", 5)):
         dodaj("nastepny", [krok, z], nastepny(D, krok, z))
     for krok in D["kroki"] + ["nie_ma"]:
@@ -161,4 +190,15 @@ def przypadki(D):
     for info in ({"gatunek": "lesny_slime", "wynik": "wygrana"}, {"gatunek": "lesny_slime", "wynik": "przegrana"},
                  {"gatunek": "cierniowy_wilk", "wynik": "wygrana"}, "x"):
         dodaj("wygranaSlime", [info], wygrana_slime(D, info))
+    pola = D["etapy"]["karczmarz"]["koniec"]["pola"]
+    for wpis in ({"sledzone": ["d_walki", "d_jajka"], "odebrane": {"d_drzewko": True, "x": False}},
+                 {"sledzone": ["d_jajka", "d_walki"], "odebrane": {"d_drzewko": True}}, {"sledzone": []}, {}, "x", None,
+                 {"sledzone": ["d_kostka", 5], "odebrane": []}):
+        dodaj("podpisPakietu", [wpis, pola], podpis_pakietu(wpis, pola))
+    war = D["etapy"]["mistrz"]["koniec"]
+    for przed, stara, nowa in ((None, None, 1), (None, 1, 4), (1, 4, 4), (None, 4, None), (3, 3, 9)):
+        dodaj("koniecZmiany", [war, przed, stara, nowa], koniec_zmiany(war, przed, stara, nowa))
+    war = D["etapy"]["drzewko"]["koniec"]
+    for przed, stara, nowa in ((None, None, "{}"), ("{}", "{}", "{}"), ("{}", "{}", "{a}")):
+        dodaj("koniecZmiany", [war, przed, stara, nowa], koniec_zmiany(war, przed, stara, nowa))
     return P

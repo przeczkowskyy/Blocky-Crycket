@@ -17,6 +17,7 @@
 	potem L.lup (Random serwera). Dawna droga — przyrost atrybutu TokenyKrainy_<kraina> 1..D.lup.progi.maks → ranga — działa
 	tylko, gdy żaden sygnał wyniku nie jest podłączony (testy offline, miejsce bez krain); inaczej tokeny są tylko śledzone.
 	D.lup.wlaczony = false (ustawienia.json → lup.wlaczony, D-214) wyłącza ten łup.
+	Atrybut gracza D.lup.wstrzymanie (PoradnikTrwa) = true wstrzymuje łup z walk (start bez przedmiotów, 14.12.2026).
 	Nowy przedmiot od razu zakładamy w przymierzalni (gdy jest), zapas czeka na rozbiórkę.
 
 	Zdalne/Kuznia (RemoteFunction): InvokeServer(akcja, id?) → { ok, powod?, tekst?, widok? }
@@ -297,6 +298,9 @@ local function oproznijKolejke(gracz, doCzasu)
 	if D.lup.wlaczony == false then
 		return -- D-214: łup przedmiotów wyłączony w ustawieniach (z potworów składniki kuźni, swiat/kuznia)
 	end
+	if D.lup.wstrzymanie ~= "" and gracz:GetAttribute(D.lup.wstrzymanie) == true then
+		return -- 14.12.2026: poradnik trwa — pierwszy przedmiot daje kuźnia (ustawienia.json → lup.wstrzymanie_atrybut)
+	end
 	for _, ranga in gotowe do
 		losuj(gracz, ranga, los:NextNumber(), los:NextNumber())
 	end
@@ -363,7 +367,8 @@ local function zmianaTokenow(gracz, nazwa)
 	if stare == nil and roznica > D.lup.progi.maks then
 		return -- wczytanie albo zbiór wielu walk: punkt wyjścia bez losowania
 	end
-	if D.lup.wlaczony == false or sygnalWynikuCzynny() then
+	if D.lup.wlaczony == false or sygnalWynikuCzynny()
+		or (D.lup.wstrzymanie ~= "" and gracz:GetAttribute(D.lup.wstrzymanie) == true) then
 		return -- D-214: łup wyłączony; D-235: wygrane liczy sygnał wyniku walki (tokeny tylko śledzone)
 	end
 	local ranga = L.ranga(D, roznica)

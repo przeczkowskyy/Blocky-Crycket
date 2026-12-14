@@ -7,14 +7,18 @@
 Play przez tools/studio_mcp.py (znacznik próby: stan gracza bez prawdziwego zapisu, świeży gracz). Przed Play próba
 ustawia na kontenerze Workspace/Poradnik atrybut PoradnikWProbie = true (poradnik ruszy mimo znacznika próby), po Stop
 go zdejmuje. Gracz idzie za strzałkami poradnika: w oknach klika dokładnie przycisk, który wskazuje strzałka (środek
-z haczyka klienta), w świecie jest przestawiany obok celu. Nazwy kont w zapisanych wynikach są maskowane.
-Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P02 scenka króla ze zdaniem o kotce, brama ·
-P03 slime (strzałka, walka, +6 składników) · P04 kowal (wykucie za 0 Rybek) · P05 ulepszenie oceny · P06 mag ·
-P07 biżuteria · P08 jajko · P09 zagroda (plansza, okno petów) · P10 drzewko (dar Diamentów, węzeł) · P11 pożegnanie,
-profil (koniec), wskazówki wracają · P12 konsola bez błędów poradnika.
+z haczyka klienta). Do celów kroków poradnik sam przenosi postać (druga runda 14.12.2026) — próba to sprawdza i nie
+przestawia gracza (poza slime'em, do którego gracz idzie sam). Nazwy kont w zapisanych wynikach są maskowane.
+Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P01b przeniesienie do króla · P02 scenka króla ze
+zdaniem o kotce, brama · P03 slime (strzałka, walka, +6 składników) · P04 kowal (przeniesienie, wykucie za 0 Rybek,
+pierwsza broń w ręku) · P05 ulepszenie oceny · P06 mag (przeniesienie) · P07 biżuteria · P08 jajko (przeniesienie) ·
+P09 zagroda (przeniesienie, plansza, okno petów) · P10 drzewko (dar Diamentów, węzeł) · P11 karczmarz (przeniesienie,
+quest) · P12 mistrz gier (przeniesienie, rzut za 0 Rybek) · P13 pożegnanie, profil (koniec), wskazówki wracają ·
+P14 konsola bez błędów poradnika.
 """
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -59,6 +63,11 @@ KOD = {
     "krol": H + ('local K = workspace:FindFirstChild("BramaKlodka") local kr = K and K.Sygnaly.SterowanieKlienta:Invoke("krol") '
                  'return H:JSONEncode(kr or {})'),
     "etap": 'local K = workspace:FindFirstChild("BramaKlodka") return tostring(K and K:GetAttribute("KrolScena"))',
+    # dziennik etapów scenki króla (klient): przeniesienie do króla zaczyna scenkę od razu, zanim próba zacznie ją śledzić
+    "etapy_log": ('local K = workspace:WaitForChild("BramaKlodka", 20) if not K then return "brak" end local log = {} '
+                  'K:GetAttributeChangedSignal("KrolScena"):Connect(function() table.insert(log, tostring(K:GetAttribute("KrolScena"))) '
+                  'K:SetAttribute("KrolScenaLog", table.concat(log, ">")) end) return "ok"'),
+    "etapy_czytaj": 'local K = workspace:FindFirstChild("BramaKlodka") return tostring(K and K:GetAttribute("KrolScenaLog") or "")',
     # gracz w punkcie p, przodem do q (serwer przenosi postać)
     "ustaw": GR + ('local p = Vector3.new(%f, %f, %f) local q = Vector3.new(%f, p.Y, %f) '
                    'gracz.Character:PivotTo(CFrame.lookAt(p, q)) gracz.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.zero '
@@ -89,11 +98,26 @@ KOD = {
     "jajko_e": ('local m = workspace:FindFirstChild("JajkoKorowePodglad") local pp = m and m:FindFirstChild("PodpowiedzJajka", true) '
                 'if not pp then return "brak" end pp:InputHoldBegin() task.wait(0.2) pp:InputHoldEnd() return "ok"'),
     "okna": H + ('local pg = game:GetService("Players").LocalPlayer.PlayerGui local w = {} '
-                 'for _, n in { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree" } do local g = pg:FindFirstChild(n) w[n] = g ~= nil and g.Enabled end '
+                 'for _, n in { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree", "OknoQuestow", "MistrzGier3D" } do '
+                 'local g = pg:FindFirstChild(n) local h = g and g:FindFirstChild("Holder") '
+                 'w[n] = g ~= nil and g.Enabled and (h == nil or not h:IsA("GuiObject") or h.Visible) end '
                  'return H:JSONEncode(w)'),
     "konsola_bez": GR + 'return "ok"',
+    # położenie postaci gracza (serwer)
+    "poz": H + GR + ('local r = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart") '
+                     'return H:JSONEncode(if r then { r.Position.X, r.Position.Y, r.Position.Z } else {})'),
+    "skok_klienta": PK + 'return tostring(P and P:GetAttribute("KlientSkok"))',
+    # kuźnia: założona broń i wykute egzemplarze (haczyk serwera kuźni, tylko odczyt)
+    "kuznia": H + GR + ('local K = workspace:FindFirstChild("Kuznia") local s = K and K.Sygnaly.SterowanieSerwera:Invoke("stan", gracz) '
+                        'local d = type(s) == "table" and s.dane or {} local e = {} '
+                        'for _, x in d.egzemplarze or {} do table.insert(e, x.id) end '
+                        'local P = workspace:FindFirstChild("Poradnik") '
+                        'return H:JSONEncode({ bron = (d.zalozone or {}).Weapon or false, egzemplarze = e, '
+                        'pierwsza = P and P:GetAttribute("PierwszaBron") or false, dar = P and P:GetAttribute("DarBroni") or 0 })'),
+    "okno_miejsca": 'game:GetService("ReplicatedStorage"):WaitForChild("OknoMiejsca"):Fire("%s") return "ok"',
 }
-CEL_KROKOW = ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "koniec", "gotowe"]
+CEL_KROKOW = ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "karczmarz", "mistrz",
+              "koniec", "gotowe"]
 
 
 def log(*a):
@@ -215,23 +239,40 @@ def main():
 
         zrobione = set()
 
-        def czekaj_rade(nazwa, limit=40):
+        def czekaj_rade(nazwa, limit=40, rady=None):
             """Rada po kroku pokazuje się, gdy skończy się scenka okna — po drodze klikamy OK karty wyniku."""
             t0 = time.time()
-            rada = nazwa.split("_")[-1]
+            rady = rady or [nazwa.split("_")[-1]]
             while time.time() - t0 < limit:
-                if klient().get("nagroda"):
+                ostatni = luau(PK + 'return tostring(P:GetAttribute("OstatniWyskok"))', "Client").strip('"')
+                if klient().get("nagroda") and ostatni in rady:
                     time.sleep(0.5)
                     zrzut(nazwa)
-                    return True
-                if luau(PK + 'return tostring(P:GetAttribute("OstatniWyskok"))', "Client").strip('"') == rada:
-                    return True  # wyskok już był (np. w trakcie przytrzymania heksa drzewka)
+                    return ostatni
+                if ostatni in rady:
+                    return ostatni  # wyskok już był (np. w trakcie przytrzymania heksa drzewka)
                 ok = js(KOD["ok"], "Client")
                 if isinstance(ok, list) and len(ok) == 2:
                     time.sleep(1.0)
                     klik(ok)
                 time.sleep(0.5)
             return False
+
+        def poz():
+            v = js(KOD["poz"], "Server")
+            return v if isinstance(v, list) and len(v) == 3 else None
+
+        def odl(a, b):
+            if not a or not b:
+                return 1e9
+            return math.hypot(a[0] - b[0], a[2] - b[2])
+
+        def czekaj_skok(krok, limit=30):
+            """Przeniesienie po kroku: klient wpisuje KlientSkok = "<krok>:ok" (albo powód). → (napis, położenie)"""
+            w = czekaj(lambda: (lambda t: t if t.strip('"').startswith(krok + ":") else None)(luau(KOD["skok_klienta"], "Client")),
+                       limit, 0.3)
+            time.sleep(1.0)  # zasłona się rozjaśnia
+            return (w or "").strip('"'), poz()
 
         def zrzut_raz(nazwa, czekaj_s=0.6):
             if nazwa in zrobione:
@@ -274,6 +315,34 @@ def main():
                 time.sleep(0.7)
             return slad, krok_serwera()
 
+        def zamknij_okna(nazwa, limit=25):
+            """Klika strzałkę CLOSE poradnika, aż żadne okno nie jest otwarte (karty wyniku — OK)."""
+            t0 = time.time()
+            while time.time() - t0 < limit:
+                if not any(js(KOD["okna"], "Client").values()):
+                    return True
+                kl = klient()
+                if kl.get("oknoTekst") == "CLOSE" and kl.get("oknoSrodek"):
+                    zrzut_raz(nazwa)
+                    klik(kl["oknoSrodek"])
+                    time.sleep(1.0)
+                    continue
+                ok = js(KOD["ok"], "Client")
+                if isinstance(ok, list) and len(ok) == 2:
+                    klik(ok)
+                    time.sleep(1.0)
+                    continue
+                time.sleep(0.5)
+            return False
+
+        def otworz(okno, miejsce):
+            """E przy celu jak gracz; gdy okno się nie otworzy — zdarzenie miejsca (ReplicatedStorage.OknoMiejsca)."""
+            klawisz("E")
+            if czekaj(lambda: js(KOD["okna"], "Client").get(okno), 4):
+                return "E"
+            luau(KOD["okno_miejsca"] % miejsce, "Client")
+            return "zdarzenie" if czekaj(lambda: js(KOD["okna"], "Client").get(okno), 6) else None
+
         stan = call("get_studio_state")["text"]
         if "Current Studio Mode: Edit" not in stan:
             sys.exit("Studio nie jest w trybie Edit — nie zaczynam (może to czyjś Play)")
@@ -283,6 +352,8 @@ def main():
         log("Play:", call("start_stop_play", {"is_start": True})["text"][:80])
         try:
             czekaj(lambda: "true" == luau('local p = game:GetService("Players").LocalPlayer return tostring(p ~= nil and p.Character ~= nil)', "Client"), 60)
+            poz0 = poz()  # miejsce startu (przed wyborem klasy — poradnik jeszcze nie przenosi)
+            log("dziennik scenki króla:", luau(KOD["etapy_log"], "Client"))
             nazwa = luau('return game:GetService("Players"):GetPlayers()[1].Name', "Server").strip('"')
             maski.extend([nazwa, luau('return tostring(game:GetService("Players"):GetPlayers()[1].UserId)', "Server").strip('"')])
             # wybór klasy i rasy jak gracz (Enter), w razie czego zdalne zdarzenia
@@ -300,24 +371,34 @@ def main():
             luau(KOD["ukryj"], "Client")
             # P01 start
             sv = czekaj(lambda: (lambda w: w if w.get("aktywny") else None)(serwer()), 60)
-            time.sleep(2.0)
-            kl = klient()
+            kl = czekaj(lambda: (lambda w: w if w.get("pasek") else None)(klient()), 10) or klient()
+            sk_krol, pz_krol = czekaj_skok("krol", 25)
+            # zdanie o kotce zaraz po przeniesieniu (scenka rusza, gdy gracz staje przed królem)
+            if czekaj(lambda: luau(KOD["etap"], "Client").strip('"') == "kotka", 8, 0.15):
+                zrzut_raz("03_krol_zdanie_o_kotce", 1.6)
             wsk = js(KOD["wskazowki"], "Client")
             zapisz("start", {"serwer": sv, "klient": kl, "wskazowki": wsk})
             zrzut("01_start_linijka_celu")
-            punkt("P01", bool(sv and str(sv.get("zgodnosc", "")).startswith("OK") and sv.get("krok") == "krol" and sv.get("trwa")
-                              and kl.get("pasek") and kl.get("tekst") == "TALK TO THE KING" and not wsk.get("widoczne")),
+            # krok „slime”: przeniesienie do króla i jego scenka mogły się skończyć, zanim próba odpytała serwer
+            punkt("P01", bool(sv and str(sv.get("zgodnosc", "")).startswith("OK") and sv.get("krok") in ("krol", "slime") and sv.get("trwa")
+                              # linijka celu bywa już schowana: przeniesienie stawia gracza przed królem i jego scenka
+                              # (pasy kinowe) rusza, zanim próba odpyta klienta — napis i numer kroku zostają
+                              and (kl.get("pasek") or kl.get("kino")) and kl.get("tekst") == "TALK TO THE KING"
+                              and kl.get("numer") == "STEP 1/11" and not wsk.get("widoczne")),
                   "logika %s, krok %s, linijka „%s” %s, wskazówki gry widoczne: %s" % (
                       sv and sv.get("zgodnosc"), sv and sv.get("krok"), kl.get("tekst"), kl.get("numer"), wsk.get("widoczne")))
-            # P02 król: podejście, scenka ze zdaniem o kotce, brama
+            # P01b przeniesienie do króla (gdy stał dalej niż D.skok.krol_min od miejsca startu)
             kr = czekaj(lambda: (lambda w: w if w.get("jest") else None)(js(KOD["krol"], "Client")), 20) or {}
             m = kr.get("miejsce") or [1047, 0.5, -706]
             if isinstance(m, dict):
                 m = [m.get("X", 0), m.get("Y", 0), m.get("Z", 0)]
-            ustaw((m[0] - 22, m[1], m[2] + 4), m)
-            time.sleep(1.5)
-            zrzut("02_przy_krolu_strzalka")
-            ustaw((m[0] - 9, m[1], m[2] + 1.5), m)
+            zapisz("krol_przeniesienie", {"start": poz0, "skok": sk_krol, "po": pz_krol, "krol": m})
+            daleko = odl(poz0, m) > 25
+            punkt("P01b", (sk_krol == "krol:ok" and odl(pz_krol, m) < 13) if daleko else not sk_krol.endswith(":ok"),
+                  "start %.0f st od króla; przejście %s; po nim %.1f st od króla" % (odl(poz0, m), sk_krol or "brak", odl(pz_krol, m)))
+            # P02 król: scenka ze zdaniem o kotce, brama (po przeniesieniu gracz stoi przed królem)
+            if not czekaj(lambda: luau(KOD["etapy_czytaj"], "Client").strip('"') or None, 6, 0.3):
+                ustaw((m[0] - 9, m[1], m[2] + 1.5), m)
             etapy, t0 = [], time.time()
             while time.time() - t0 < 110:
                 e = luau(KOD["etap"], "Client").strip('"')
@@ -333,6 +414,10 @@ def main():
                 time.sleep(0.15)
             czekaj(lambda: js(KOD["kamera"], "Client").get("typ") == "Custom", 30)
             time.sleep(1.5)
+            # pełna lista etapów z dziennika klienta (próba mogła zacząć śledzenie w trakcie scenki)
+            dz = [x for x in luau(KOD["etapy_czytaj"], "Client").strip('"').split(">") if x and x != "nil"]
+            if dz:
+                etapy = dz
             sv = serwer()
             punkt("P02", "kotka" in etapy and etapy[-1:] == ["koniec"] and sv.get("otwarta") and sv.get("krok") == "slime",
                   "etapy scenki: %s; brama otwarta %s; krok %s" % (" → ".join(etapy), sv.get("otwarta"), sv.get("krok")))
@@ -384,27 +469,28 @@ def main():
                   "walki (poziom slime'a, krok po walce): %s; wyskok nagrody %s; krok %s" % (proby, bool(nag), sv.get("krok")))
             if do_kroku == "slime":
                 return
-            # P04 kowal: strzałka w świecie i król przy kuźni, potem okno i strzałki w oknie
-            time.sleep(3.5)
+            # P04 kowal: przeniesienie do kuźni po wygranej, król, okno i strzałki w oknie, pierwsza broń w ręku
+            sk, pz = czekaj_skok("kowal", 45)
             kl = klient()
             c = kl.get("cel") or [1044.5, 3.7, -727.7]
-            ustaw((c[0] + 2, c[1] - 3, c[2] + 24), c)
+            zapisz("kowal_przeniesienie", {"skok": sk, "poz": pz, "klient": kl})
+            skok_kowal = sk == "kowal:ok" and odl(pz, c) < 10
+            zrzut("09_kowal_po_przeniesieniu")
             time.sleep(1.5)
-            zrzut("09_kowal_krol_i_strzalka")
-            zapisz("kowal_daleko", klient())
-            ustaw((c[0] + 0.6, c[1] - 3, c[2] + 6.5), c)
-            time.sleep(2.0)
             zrzut("10_kowal_dymek_krola")
-            zapisz("kowal_blisko", klient())
             zloto0 = serwer().get("zloto")
             luau(KOD["hud"] % "Forge", "Client")
             time.sleep(1.5)
             slad, k = idz_za_strzalka("kowal", 120, {"TAP SLIME GOO": "11_kuznia_strzalka_skladnik",
                                                      "PRESS FORGE! IT'S FREE": "12_kuznia_strzalka_forge"})
             sv = serwer()
-            zapisz("kowal", {"slad": slad, "serwer": sv})
-            punkt("P04", k == "ulepszenie" and sv.get("zloto") == zloto0,
-                  "strzałki w oknie: %s; krok %s; Rybki przed %s, po %s (wydatek %s)" % (slad, k, zloto0, sv.get("zloto"), sv.get("wydatek")))
+            kz = czekaj(lambda: (lambda w: w if w.get("pierwsza") and w.get("bron") else None)(js(KOD["kuznia"], "Server")), 20) or {}
+            rada_b = czekaj_rade("12b_rada_pierwsza_bron", 30, ["pierwsza_bron", "dar_broni"])
+            zapisz("kowal", {"slad": slad, "serwer": sv, "kuznia": kz})
+            punkt("P04", skok_kowal and k == "ulepszenie" and sv.get("zloto") == zloto0 and bool(kz.get("bron")) and bool(rada_b),
+                  "przejście %s (%.1f st od E); strzałki w oknie: %s; krok %s; Rybki przed %s, po %s (wydatek %s); pierwsza broń: "
+                  "%s, założona %s, wykute %s, wyskok %s" % (sk, odl(pz, c), slad, k, zloto0, sv.get("zloto"), sv.get("wydatek"),
+                                                             kz.get("pierwsza"), bool(kz.get("bron")), kz.get("egzemplarze"), rada_b))
             if do_kroku == "kowal":
                 return
             # P05 ulepszenie oceny
@@ -420,15 +506,13 @@ def main():
             if do_kroku == "ulepszenie":
                 return
             # P06 mag
-            slad0, _ = idz_za_strzalka("mag", 25, {"CLOSE": "16_kuznia_zamknij"}, pomin=())
-            time.sleep(1.0)
+            zamknij_okna("16_kuznia_zamknij")
+            sk, pz = czekaj_skok("mag", 30)
             kl = klient()
             c = kl.get("cel") or [1022.9, 5.1, -737.0]
-            ustaw((c[0] - 2, c[1] - 4.6, c[2] + 22), c)
-            time.sleep(1.5)
-            zrzut("17_mag_krol_i_strzalka")
-            ustaw((c[0], c[1] - 4.6, c[2] + 6.5), c)
-            time.sleep(1.5)
+            skok_mag = sk == "mag:ok" and odl(pz, c) < 10
+            zrzut("17_mag_po_przeniesieniu")
+            slad0 = []
             zloto0 = serwer().get("zloto")
             luau(KOD["hud"] % "Enchanter", "Client")
             time.sleep(1.5)
@@ -436,8 +520,9 @@ def main():
                                                    "PRESS ENCHANT! IT'S FREE": "19_mag_strzalka_enchant"})
             sv = serwer()
             zapisz("mag", {"slad": slad0 + slad, "serwer": sv})
-            punkt("P06", k == "bizuteria" and sv.get("zloto") == zloto0,
-                  "strzałki: %s; krok %s; Rybki przed %s, po %s" % (slad, k, zloto0, sv.get("zloto")))
+            punkt("P06", skok_mag and k == "bizuteria" and sv.get("zloto") == zloto0,
+                  "przejście %s (%.1f st od E); strzałki: %s; krok %s; Rybki przed %s, po %s"
+                  % (sk, odl(pz, c), slad, k, zloto0, sv.get("zloto")))
             # P07 biżuteria
             zloto0 = sv.get("zloto")
             slad, k = idz_za_strzalka("bizuteria", 150, {"OPEN JEWELRY": "20_bizuteria_zakladka",
@@ -450,16 +535,12 @@ def main():
             if do_kroku == "bizuteria":
                 return
             # P08 jajko
-            idz_za_strzalka("jajko", 25, {"CLOSE": "23_mag_zamknij"})
-            time.sleep(1.0)
+            zamknij_okna("23_mag_zamknij")
+            sk, pz = czekaj_skok("jajko", 30)
             kl = klient()
             c = kl.get("cel") or [1127.3, 1.1, -680]
-            ustaw((c[0] - 24, c[1], c[2] - 3), c)
-            time.sleep(1.5)
-            zrzut("24_jajko_krol_i_strzalka")
-            ustaw((c[0] - 6, c[1], c[2]), c)
-            time.sleep(1.5)
-            zrzut("25_jajko_blisko")
+            skok_jajko = sk == "jajko:ok" and odl(pz, c) < 9
+            zrzut("24_jajko_po_przeniesieniu")
             sv0 = serwer()
             log("jajko E:", luau(KOD["jajko_e"], "Client"))
             time.sleep(2.0)
@@ -469,15 +550,16 @@ def main():
             czekaj(lambda: js(KOD["kamera"], "Client").get("typ") == "Custom", 40, 1.0)
             time.sleep(2.0)
             sv = serwer()
-            punkt("P08", sv.get("krok") == "zagroda" and (sv.get("pety") or 0) > (sv0.get("pety") or 0) and sv.get("zloto") == sv0.get("zloto"),
-                  "pety %s → %s; krok %s; Rybki przed %s, po %s" % (sv0.get("pety"), sv.get("pety"), sv.get("krok"), sv0.get("zloto"), sv.get("zloto")))
+            punkt("P08", skok_jajko and sv.get("krok") == "zagroda" and (sv.get("pety") or 0) > (sv0.get("pety") or 0)
+                  and sv.get("zloto") == sv0.get("zloto"),
+                  "przejście %s (%.1f st od jajka); pety %s → %s; krok %s; Rybki przed %s, po %s"
+                  % (sk, odl(pz, c), sv0.get("pety"), sv.get("pety"), sv.get("krok"), sv0.get("zloto"), sv.get("zloto")))
             # P09 zagroda: strzałka, plansza, okno petów
+            sk, pz = czekaj_skok("zagroda", 40)
             kl = klient()
             c = kl.get("cel") or [931.4, 4.9, -714.6]
-            ustaw((c[0] + 3, c[1] - 4.6, c[2] + 26), c)
-            time.sleep(1.5)
-            zrzut("26_zagroda_strzalka")
-            ustaw((c[0] + 1, c[1] - 4.6, c[2] + 9), c)
+            skok_zagroda = sk == "zagroda:ok" and odl(pz, c) < 10
+            zrzut("26_zagroda_po_przeniesieniu")
             pl = czekaj(lambda: (lambda w: w if w.get("plansza") == 1 else None)(klient()), 10, 0.3)
             zrzut("27_plansza_1")
             klik_plansza = lambda: js(PK + ('local H = game:GetService("HttpService") local g = game:GetService("Players").LocalPlayer.PlayerGui.Poradnik.Plansza.Dalej '
@@ -505,8 +587,9 @@ def main():
             time.sleep(1.5)
             sv = serwer()
             zapisz("zagroda", {"slad": slad, "serwer": sv, "plansza": pl})
-            punkt("P09", bool(pl) and sv.get("krok") == "drzewko" and "EQUIP / UNEQUIP" in slad,
-                  "plansza %s; strzałki: %s; krok %s" % (bool(pl), slad, sv.get("krok")))
+            punkt("P09", skok_zagroda and bool(pl) and sv.get("krok") == "drzewko" and "EQUIP / UNEQUIP" in slad,
+                  "przejście %s (%.1f st od E); plansza %s; strzałki: %s; krok %s"
+                  % (sk, odl(pz, c), bool(pl), slad, sv.get("krok")))
             # P10 drzewko
             gemy0 = sv.get("gemy")
             time.sleep(1.0)
@@ -516,15 +599,52 @@ def main():
             rada = czekaj_rade("34_rada_drzewko")
             sv = serwer()
             zapisz("drzewko", {"slad": slad, "serwer": sv})
-            punkt("P10", k == "koniec" and bool(rada), "strzałki: %s; krok %s; rada %s; Diamenty %s → %s (dar i zakup)"
+            punkt("P10", k == "karczmarz" and bool(rada), "strzałki: %s; krok %s; rada %s; Diamenty %s → %s (dar i zakup)"
                   % (slad, k, bool(rada), gemy0, sv.get("gemy")))
-            # P11 pożegnanie
-            # okno drzewka: strzałka na X — zamykamy (pożegnanie czeka na spokój)
+            if do_kroku == "drzewko":
+                return
+            # P11 karczmarz: przeniesienie do karczmy, E, strzałka na TRACK (albo CLAIM), rada o questach
+            zamknij_okna("35_drzewko_zamknij")
+            sk, pz = czekaj_skok("karczmarz", 30)
+            kl = klient()
+            c = kl.get("cel") or [957.1, 5.1, -738.1]
+            zapisz("karczmarz_start", {"skok": sk, "poz": pz, "klient": kl})
+            skok_k = sk == "karczmarz:ok" and odl(pz, c) < 10
+            zrzut("36_karczma_po_przeniesieniu")
+            jak = otworz("OknoQuestow", "tablica")
+            time.sleep(1.0)
+            slad, k = idz_za_strzalka("karczmarz", 60, {"TRACK A QUEST": "37_questy_track", "CLAIM YOUR REWARD!": "37_questy_claim"})
+            rada = czekaj_rade("38_rada_questy", 30, ["questy"])
+            sv = serwer()
+            zapisz("karczmarz", {"slad": slad, "serwer": sv, "otwarcie": jak})
+            punkt("P11", skok_k and k == "mistrz" and bool(rada),
+                  "przejście %s (%.1f st od E); okno przez %s; strzałki: %s; krok %s; rada %s; profil questów %s"
+                  % (sk, odl(pz, c), jak, slad, k, bool(rada), ((sv.get("profil") or {}) and "jest") or "-"))
+            # P12 mistrz gier: przeniesienie, E, ROLL za darmo
+            zamknij_okna("39_questy_zamknij")
+            sk, pz = czekaj_skok("mistrz", 30)
+            kl = klient()
+            c = kl.get("cel") or [967.6, 4.9, -738.0]
+            skok_m = sk == "mistrz:ok" and odl(pz, c) < 11
+            zrzut("40_mistrz_po_przeniesieniu")
+            zloto0 = serwer().get("zloto") or 0
+            jak = otworz("MistrzGier3D", "mistrz_gier")
+            time.sleep(2.0)
+            slad, k = idz_za_strzalka("mistrz", 60, {"ROLL! IT'S FREE": "41_mistrz_roll"})
+            time.sleep(3.0)
+            zrzut("42_mistrz_po_rzucie")
+            sv = serwer()
+            zapisz("mistrz", {"slad": slad, "serwer": sv, "otwarcie": jak})
+            punkt("P12", skok_m and k == "koniec" and (sv.get("zloto") or 0) >= zloto0,
+                  "przejście %s (%.1f st od E); plansza przez %s; strzałki: %s; krok %s; Rybki przed %s, po %s"
+                  % (sk, odl(pz, c), jak, slad, k, zloto0, sv.get("zloto")))
+            # P13 pożegnanie
+            # okno mistrza gier: strzałka na LEAVE — zamykamy (pożegnanie czeka na spokój)
             t0 = time.time()
             while time.time() - t0 < 20:
                 kl = klient()
                 if kl.get("oknoTekst") and kl.get("oknoSrodek"):
-                    zrzut_raz("35_drzewko_zamknij")
+                    zrzut_raz("43_mistrz_wyjdz")
                     klik(kl["oknoSrodek"])
                     time.sleep(1.0)
                     continue
@@ -534,17 +654,17 @@ def main():
             dym = czekaj(lambda: (lambda w: w if w.get("krolDymek") else None)(klient()), 15, 0.3)
             if dym:
                 time.sleep(0.8)
-                zrzut("36_pozegnanie_krola")
+                zrzut("44_pozegnanie_krola")
             ban = czekaj(lambda: (lambda w: w if w.get("baner") else None)(klient()), 15, 0.3)
             if ban:
                 time.sleep(0.5)
-                zrzut("37_tutorial_complete")
+                zrzut("45_tutorial_complete")
             koniec = czekaj(lambda: (lambda w: w if w.get("krok") == "gotowe" else None)(serwer()), 20)
             time.sleep(1.5)
             wsk = js(KOD["wskazowki"], "Client")
             zapisz("koniec", {"serwer": koniec, "wskazowki": wsk})
             prof = (koniec or {}).get("profil") or {}
-            punkt("P11", bool(koniec) and prof.get("koniec") is True and not (koniec or {}).get("trwa") and bool(dym) and bool(ban),
+            punkt("P13", bool(koniec) and prof.get("koniec") is True and not (koniec or {}).get("trwa") and bool(dym) and bool(ban),
                   "dymek %s, baner %s, profil %s, PoradnikTrwa %s, wskazówki gry %s" % (bool(dym), bool(ban), prof, (koniec or {}).get("trwa"), wsk))
         finally:
             kons = ""
@@ -555,7 +675,7 @@ def main():
             zle = [l for l in kons.splitlines() if ("Poradnik" in l or "KrolBramy" in l)
                    and any(x in l.lower() for x in ("error", "błąd", "stack", "nie wyszedł", "nie wszedł"))]
             zapisz("konsola", zle[:40])
-            punkt("P12", not zle, "konsola: %d wpisów poradnika z błędem" % len(zle))
+            punkt("P14", not zle, "konsola: %d wpisów poradnika z błędem" % len(zle))
             log("Stop:", call("start_stop_play", {"is_start": False})["text"][:80])
             czekaj(lambda: "Current Studio Mode: Edit" in call("get_studio_state")["text"], 40, 0.5)
             try:

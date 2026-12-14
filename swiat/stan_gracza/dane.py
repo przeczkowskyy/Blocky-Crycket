@@ -297,7 +297,7 @@ def podstawa():
         "punkty": {"na_poziom": PUNKTY_DO_ROZDANIA, "auto_na_poziom": PUNKTY_SAMO_NA_POZIOM,
                    "atrybut": "PunktyDoRozdania", "atrybut_wylacznika": "PunktyStatystyk",
                    "komunikat_brak": "No points left — level up to get more", "licznik": "Points to spend: %d"},
-        "poczatek": {"procent": SZCZESCIE_POCZATKUJACEGO, "zrodlo": "szczescie_poczatkujacego",
+        "poczatek": {"procent": SZCZESCIE_POCZATKUJACEGO, "zrodlo": "szczescie_poczatkujacego", "do_pierwszej_broni": True,
                      "atrybut_wylacznika": "SzczesciePoczatkujacego"},
         "gemy": {"za_poziom": GEMY_ZA_POZIOM, "za_straznika": GEMY_ZA_STRAZNIKA, "prefiks_straznika": PREFIKS_STRAZNIKA,
                  "komunikat_straznika": "+%d Gems for beating the Guardian for the first time!"},
