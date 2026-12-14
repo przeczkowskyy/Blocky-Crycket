@@ -8,9 +8,11 @@ Common); zbroje z rachunku na prawdziwych katalogach z 10.12.2026 (pancerz ok. 0
 Styl gracza jak w balans_v5.py („typowy”: znane walki w tempie ×2, połowa pomijana).
 
 Użycie:  python -B swiat/przejscie_gry/dlugosc_z_plikow.py [graczy_na_klasę=6] [--kolo F|S|SSS] [--bez-ocen]
-                                                           [--przed-etapem2] [--pakiety bez,starter]
+                                                           [--przed-etapem2] [--pakiety bez,starter] [--bez-kuzni]
   --kolo           do jakiej oceny typowy gracz kręci kołem ocen (F = nie kręci wcale; domyślnie S)
   --bez-ocen       stan sprzed D-269: wszystkie przedmioty z oceną F, bez mnożnika ciosu i bez koła
+  --bez-kuzni      gracz nie kuje i nie wraca do miasta — same walki od startu do Strażnika Dżungli (14.12.2026,
+                   uwaga Pawła: „przeszedł całą grę bez wykucia ani jednego przedmiotu, spamił walki”); bez petów i drzewka
   --przed-etapem2  do porównania: liczby sprzed etapu 2 balansu (11.12.2026) — premia broni pięć razy mniejsza,
                    obrażenia z poziomu 8 + 4 × poziom, pancerz z poziomu 3 + 1,5 × poziom
 Wynik to symulacja na silniku walki, nie pomiar na graczach.
@@ -38,20 +40,27 @@ def oceny_z_kuzni():
     """Liczby ocen z ustawień kuźni (plik Pawła — tylko czytany)."""
     with open(os.path.join(REPO, "swiat", "kuznia", "ustawienia.json"), encoding="utf-8") as f:
         u = json.load(f)["oceny"]
-    if u.get("start") != "F":
-        raise SystemExit("koło ocen startuje od „%s” — ten rachunek zna tylko start od F" % u.get("start"))
+    start = u.get("start", "F")
+    if start not in ("F", "obecna"):
+        raise SystemExit("koło ocen startuje od „%s” — ten rachunek zna start od F albo od obecnej oceny" % start)
     kol, wagi = u["kolejnosc"], u["wagiWykucia"]
     suma = float(sum(wagi.values()))
-    # średnia liczba rolek, żeby dojść od F do oceny: każda próba zaczyna od F, pierwsze pudło ją kończy
+    # średnia liczba rolek, żeby dojść od F do oceny: „F” — każda próba zaczyna od F, pierwsze pudło ją kończy;
+    # „obecna” (ustawienie Pawła od 12–13.12) — koło startuje od oceny przedmiotu, pudło niczego nie zabiera,
+    # więc każdy stopień kosztuje średnio 1 / szansa rolek
     rolki, p, e = {kol[0]: 0.0}, 1.0, 0.0
     for a, b in zip(kol, kol[1:]):
+        if start == "obecna":
+            e += 1.0 / u["szansaAwansu"][a]
+            rolki[b] = e
+            continue
         e += p
         p *= u["szansaAwansu"][a]
         rolki[b] = e / p
     return {"oceny": dict(u["mnoznik"]), "cios_oceny": dict(u["mnoznikCiosu"]),
             "oceny_przy_wykuciu": {o: wagi[o] / suma for o in kol}, "rolki_do": rolki, "rolka": dict(u["kosztRolki"]),
             "rozrzut_broni": (u["rozrzutBroni"]["min"], u["rozrzutBroni"]["max"]), "rolek_na_slot": ROLEK_NA_SLOT,
-            "kolo_od_F": True}
+            "kolo_od_F": start == "F"}
 
 
 def bron_z_katalogu():
@@ -97,9 +106,19 @@ def main(argv):
     bez_ocen, przed = "--bez-ocen" in argv, "--przed-etapem2" in argv
     p = liczby(bez_ocen, kolo, przed)
     B.STYL["ocena_maks"] = kolo
+    bez_kuzni = "--bez-kuzni" in argv
+    if "--sufit" in argv:                               # np. --sufit las=12,bagno=26,dzungla=45 (propozycja 14.12)
+        p["sufit_krainy"] = {k: int(v) for k, v in (x.split("=") for x in argv[argv.index("--sufit") + 1].split(","))}
+        p["ponad_sufit_xp"] = float(argv[argv.index("--ponad") + 1]) if "--ponad" in argv else 0.1
+    if bez_kuzni:
+        B.STYL["wsad"] = 10 ** 9                      # wsadu nigdy nie ma → ani wykucia, ani wizyt w mieście
     opis = "bez ocen" if bez_ocen else ("oceny, koło do %s" % kolo if kolo != "F" else "oceny, bez koła")
     if przed:
         opis += ", PRZED ETAPEM 2"
+    if bez_kuzni:
+        opis = "BEZ KUŹNI (same walki)"
+    if "sufit_krainy" in p:
+        opis += ", sufit %s" % p["sufit_krainy"]
     print("bohater z poziomu: broń %(bron_baza)s + %(bron_na_poziom)s × poziom, pancerz %(pancerz_baza)s + "
           "%(pancerz_na_poziom)s × poziom" % p["bohater"], "| premia broni z katalogu: %s + %s × poziom przedmiotu"
           % tuple(p["przedmioty"]["bron"]))

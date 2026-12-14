@@ -18,8 +18,9 @@ Co powstaje (tylko w Workspace/BramaKlodka z atrybutem Wygenerowane = true; cudz
   Moduly/DaneBramy, Moduly/LogikaBramy, Moduly/ScenkaBramy   ModuleScript
   Moduly/KrolBramy, Moduly/RigKrola                          ModuleScript — król i scenka „król daje klucz”
   Moduly/RigNpc, Moduly/LogikaNpc                            kopie z swiat/npc_gra/zrodla (składanie i ruch rigu NPC)
-  atrybut ScenkaZawsze = true (tryb próby w Studio: scenka króla przy każdym wejściu, bez zapisu w profilu);
-  przy --publikacja atrybut = false (a poza Studio tryb próby i tak się nie włącza)
+  atrybut ScenkaZawsze = false — od 14.12.2026 (Karol: „król do bram pojawia się za każdym razem, jak wchodzę do gry”)
+  brama w Studio działa jak w grze: scenka króla raz, stan bramy z profilu; tryb próby (scenka przy każdym wejściu,
+  bez zapisu w profilu, życzenie Pawła z 29.11) tylko z flagą --scenka-zawsze; poza Studio tryb próby się nie włącza
   SerwerBramy (RunContext = Server), KlientBramy (RunContext = Client)
   Zdalne/ZdarzeniaBramy          RemoteEvent (serwer → klient: klucz, scenka, odmowa; klient → serwer: otworz)
   Sygnaly/SterowanieSerwera, SterowanieKlienta   BindableFunction — haczyki testowe
@@ -222,6 +223,8 @@ def main():
     ap.add_argument("--skrypty", action="store_true", help="tylko moduły i skrypty do istniejącego kontenera")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/BramaKlodka")
     ap.add_argument("--publikacja", action="store_true", help="bez strażnika Studio (do opublikowania gry)")
+    ap.add_argument("--scenka-zawsze", action="store_true",
+                    help="tryb próby w Studio: scenka króla przy każdym wejściu, stan bramy bez zapisu (dawny domyślny)")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
     ap.add_argument("--scenka-pawla", action="store_true", help="tylko porównanie skryptów scenki Pawła (Studio vs repo)")
     ap.add_argument("--usun-scenke-pawla", action="store_true",
@@ -280,13 +283,13 @@ def main():
                         'then return "STOP: brak kontenera — zbuduj całość" end '
                         'game:GetService("ChangeHistoryService"):SetWaypoint("%s: przed wymianą skryptów") '
                         'f:SetAttribute("Skrot", "%s") f:SetAttribute("ScenkaZawsze", %s) return "OK"'
-                        % (KONTENER, KONTENER, D["skrot"], "false" if a.publikacja else "true"))
+                        % (KONTENER, KONTENER, D["skrot"], "true" if a.scenka_zawsze and not a.publikacja else "false"))
                 skrypty()
                 print("  wydanie:", wykonaj(PUB.kod_kontenera("BramaKlodka", "brama_klodka", a.publikacja)))
                 print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace("__PUNKT__", "skrypty wymienione")), time.time() - t0))
                 return
             wynik = wykonaj(kod_start(a.usun, time.strftime("%Y-%m-%dT%H:%M:%S"), "" if a.usun else D["skrot"],
-                                      proba=not a.publikacja))
+                                      proba=a.scenka_zawsze and not a.publikacja))
             print("start:", wynik)
             if a.usun:
                 return

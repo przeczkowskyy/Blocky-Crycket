@@ -2353,3 +2353,20 @@ Gra: bc
 
 Szczegóły: punkt #11 w [[Playtest 2026-12-13 — uwagi Pawła]]. Pas Lasu i jego dane są Karola; agent sprawdzi czas odrodzenia w danych i porówna z innymi potworami, ale liczby nie zmieni bez odpowiedzi.
 **Odpowiedź:**
+
+## 221. Karol, Paweł: próg poziomu w krainie, żeby kuźnia była konieczna?
+- Paweł 13.12 (przez Karola 14.12): przeszedł całą grę bez wykucia ani jednego przedmiotu, samymi walkami.
+- Symulacja na plikach gry (14.12): bez kuźni ok. 15 h i 2 500 walk (koniec na 59. poziomie), z kuźnią 5,9 h i 680 walk — da się, tylko dłużej.
+- (a) miękki próg: powyżej Las 12 / Bagno 26 / Dżungla 45 potwory dają 10% doświadczenia, z komunikatem „wykuj lepszy sprzęt”; (b) zostawić; (c) inne progi.
+Gra: bc
+
+Szczegóły: wariant (a) w symulacji — bez kuźni nikt nie kończy gry, gracz z kuźnią bez zmian (5,9 h, 12 z 12 kończy, nikt nie dochodzi do progu). Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 4 --bez-kuzni --sufit las=12,bagno=26,dzungla=45` (bez `--bez-kuzni` — gracz z kuźnią). Zdanie agenta (D-114): (a) — kuźnia to główna pętla (D-214), a grind zamiast niej daje 15 godzin bez nagrody i nudę („bez awansu” do 26 minut); próg musi iść z komunikatem, bo bez niego gracz poczuje ścianę bez wyjaśnienia. Zmienię zdanie, jeśli prawdziwi gracze w teście nie dochodzą do progu — wtedy (b). Wdrożenie (a): ok. 1–2 h agenta Karola (doświadczenie z łupu w pakietach krain, komunikat, próba w Play).
+**Odpowiedź:**
+
+## 222. Karol: teleport po Strażniku — zostawić klejnot w gnieździe?
+- Paweł 13.12 (#13): „teleport nie działa po Grove Guardianie”. Próba 14.12: działa, gdy gracz włoży Forest Gem w gniazdo portalu w miasteczku (D-205, Twoja propozycja z 30.11).
+- (a) zostawić klejnot i dodać wyraźniejszy komunikat przy zablokowanym TELEPORT; (b) teleport otwiera się sam po Strażniku.
+Gra: bc
+
+Szczegóły: `swiat/teleport_chmury/testy/proba_portalu.py` 8/8 (gem, baner „FOREST GEM! Bring it to the portal in town”, wskazówka do gniazda, „PORTAL UNLOCKED!”, teleport do Lasu). Paweł poszedł do Bagna pieszo i kroku nie zauważył — nowy gracz też może. Zdanie agenta: (a) z komunikatem przy kliknięciu TELEPORT („Put the Forest Gem in the portal in town”) i strzałką do gniazda po wyjściu z Lasu.
+**Odpowiedź:**

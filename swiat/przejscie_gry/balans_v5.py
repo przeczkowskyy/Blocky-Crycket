@@ -633,7 +633,11 @@ def przejscie(G, P, klasa, ziarno, pakiet="bez", sledz=None):
             lup = r["lup"]
             dod = LS.premia_lupu(Ds, lup, premia)
             L0 = L
-            L, xp, awanse = LS.awans(Ds, L, xp, int(round((lup["doswiadczenie"] + dod["doswiadczenie"]) * X.get("xp_x", 1.0))))
+            zysk = int(round((lup["doswiadczenie"] + dod["doswiadczenie"]) * X.get("xp_x", 1.0)))
+            suf = (P.get("sufit_krainy") or {}).get(kraina)     # 14.12.2026: propozycja miękkiego sufitu poziomu krainy
+            if suf and L >= suf:
+                zysk = int(round(zysk * P.get("ponad_sufit_xp", 0.1)))
+            L, xp, awanse = LS.awans(Ds, L, xp, zysk)
             if awanse:
                 gemy += P["gemy"]["za_poziom"] * awanse
                 R["gemy_zdobyte"] += P["gemy"]["za_poziom"] * awanse

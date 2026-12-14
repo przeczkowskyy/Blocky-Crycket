@@ -43,6 +43,7 @@ USTAWIENIA = {
     "klucz": {"zasieg": 34.0, "odstep_s": 2.0},
     # tryb próby w Studio (życzenie Pawła 29.11): scenka króla przy każdym wejściu, stan bramy tylko w pamięci serwera
     # (bez zapisu w profilu); wyłączenie: atrybut kontenera ScenkaZawsze = false; poza Studio zawsze wyłączony
+    # 14.12.2026: domyślnie wyłączony także w Studio (zbuduj.py; włączenie flagą --scenka-zawsze) — Karol: król wracał przy każdym wejściu
     "tryb_proby": {"atrybut": "ScenkaZawsze"},
     # król przy bramie (swiat/postacie/npc_krol.py → zrodla/RigKrola.luau przez dane_krola.py); położenia względem
     # ramki bramy (x w bok, z ku miasteczku), bez liczb świata w kodzie

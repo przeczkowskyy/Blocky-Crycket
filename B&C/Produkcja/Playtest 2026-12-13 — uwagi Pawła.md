@@ -36,11 +36,11 @@ gra: bc
 - [ ] **9. Zakładka zakładania umiejętności w oknie drzewka** — odblokowane umiejętności zakładane według dotychczasowych zasad drzewka (sloty odblokowywane w drzewku). Dziś lista umiejętności siedzi tymczasowo w plecaku EQ. Plan: przeczytać zasady w sejfie, pokazać układ przed budową.
 
 ### Świat i walka (teren Karola)
-- [ ] **3a. Napis „TOWN (E)” nad kamieniem powrotu** — usunąć; zostaje podpowiedź „RETURN STONE / Return to town”.
+- [x] **3a. Napis „TOWN (E)” nad kamieniem powrotu** — usunąć; zostaje podpowiedź „RETURN STONE / Return to town”. — 14.12 agent Karola: usunięty w `swiat/las_pas_gra/zbuduj.py` (Las, Bagno, Dżungla), wdrożony w Studio.
 - [ ] **3b. Sekretny kamień** za kamieniem powrotu: po obejściu „???”, przytrzymanie E → sekretne miejsce ze skrzynią z sekretnym przedmiotem. → [[Pytania otwarte]] #218.
 - [ ] **11. Długi respawn leśnego trolla** — celowo? → [[Pytania otwarte]] #220.
-- [ ] **12. Scenka otwierania bramy Lasu** — postać blokuje się o ścianę. Scenka to świeża robota Karola (13.12, próba 16/16) — poprawka w porozumieniu z nim.
-- [ ] **13. Teleport nie działa po pokonaniu Grove Guardiana** mimo przejścia do nowej krainy. **Wysoki priorytet** (blokuje postęp). Sprawdzić flagę pokonania i odczyt w teleporcie; wykluczyć wpływ trybu próby bez zapisu.
+- [x] **12. Scenka otwierania bramy Lasu** — postać blokuje się o ścianę. Scenka to świeża robota Karola (13.12, próba 16/16) — poprawka w porozumieniu z nim. — 14.12 agent Karola (Karol wie): w korytarzu od wrót do polany stała latarnia z wyglądu Candy (11.12) — rekwizyty Candy z kolizją mają teraz zakaz w korytarzu (`styl_candy.json` → `korytarz`, test bramy 6b); kot, który utknie na przeszkodzie w biegu pod kłódkę, przebiega przez nią (kolizja zdjęta tylko u gracza i tylko na czas biegu). Próba bramy 16/16.
+- [ ] **13. Teleport nie działa po pokonaniu Grove Guardiana** mimo przejścia do nowej krainy. **Wysoki priorytet** (blokuje postęp). Sprawdzić flagę pokonania i odczyt w teleporcie; wykluczyć wpływ trybu próby bez zapisu. — 14.12 agent Karola: to nie błąd kodu — po Strażniku gracz dostaje Forest Gem i musi włożyć go w gniazdo portalu w miasteczku (D-205); próba `proba_portalu.py` 8/8 (gem, baner, wskazówka, gniazdo, PORTAL UNLOCKED!, teleport do Lasu). Krok łatwo przeoczyć — decyzja w [[Pytania otwarte]] #222.
 
 ### Okna i grafiki
 - [ ] **2. Karta podpowiedzi przy jajkach z petami** — dalej stara, do wygenerowania na nowo.

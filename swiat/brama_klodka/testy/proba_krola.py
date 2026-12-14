@@ -476,7 +476,10 @@ def main():
             czekaj(lambda: "true" == luau('local p = game:GetService("Players").LocalPlayer return tostring(p ~= nil and p.Character ~= nil)', "Client"), 60)
             sv = czekaj(lambda: (lambda w: w if w.get("gotowa") else None)(js(KOD["serwer"], "Server")), 60)
             zapisz("serwer_start", sv)
-            punkt("K01", bool(sv and sv.get("gotowy") and str(sv.get("zgodnosc", "")).startswith("OK") and sv.get("proba")
+            # 14.12.2026: tryb próby bramy jest w Studio domyślnie wyłączony (zbuduj.py, Karol: król wracał przy każdym
+            # wejściu) — próba i tak startuje od świeżego gracza (znacznik próby: bez prawdziwego zapisu), więc tryb
+            # nie jest warunkiem; liczy się zamknięta brama bez klucza
+            punkt("K01", bool(sv and sv.get("gotowy") and str(sv.get("zgodnosc", "")).startswith("OK")
                               and not sv.get("klucz") and not sv.get("otwarta")),
                   "pakiet gotowy, %s, tryb próby %s, brama zamknięta bez klucza" % (sv and sv.get("zgodnosc"), sv and sv.get("proba")))
             # ekran wyboru klasy i rasy: Enter jak gracz (ClassSelectClient trzyma kamerę, dopóki ekran jest otwarty);
