@@ -10,6 +10,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - Paweł dał nową miniaturę („dodaj jako nową miniaturkę”): LVL 1 — kot z kamiennym młotkiem, strzałka przez kowadło do LVL 999 — kot w zbroi z mieczem w błyskawicach, plakietka SSS, oszołomiony troll, rybki i moneta. Źródło: obraz z Gemini od Pawła (1344 × 756).
 - Zapisane jako `assets/makiety/miniatura/miniatura_lvl1_lvl999_v3.jpg` (oryginał) i `…_v3_1920.jpg` (1920 × 1080 dla Creator Hub, powiększenie z wyostrzeniem). Dopisana do listy miniatur do testu A/B w [[Zadania]]. Do Robloxa nie wgrywano — na tym komputerze nie ma klucza Open Cloud, miniatury wgrywa Paweł w Creator Hub.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #24: 30 ikon Wojownika Lasu w grze)
+- **Paweł:** „dobra dawaj dalej, wgraj ikony” — akceptacja zdjęcia tarczy i #36 oraz zgoda na wgranie.
+- 30 ikon (wycięte z arkuszy Pawła z 24–25.11) wgrane przez Studio, rejestr `assets/processed/IkonyWojownikaLas/obrazy.json`; nowe numery w `src/shared/IkonyPrzedmiotow.luau` i `swiat/postacie/pula_wojownika_sklep.json`; dopisek ostrzegawczy w `swiat/postacie/pula_wojownika_ikony.py`. Wdrożone; dowód w Play (plecak EQ). Notatka: [[Playtest 2026-12-13 — uwagi Pawła]] #24.
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest: start bez tarczy, #36 slot tarczy w EQ, ikony #24 gotowe, #34/#35 dla Karola)
 - **Paweł zaakceptował #30 i #6** i kazał zdjąć tarczę Wojownikowi na start: `swiat/kowal_proba/ustawienia.json` (`podstawowe` = sama broń), walidacja `dane.py`, dane na nowo, testy `testy/test_kowala.py` (tarcza do testów bloku z listy łupu) 39/39, `PROJEKT.md`; wdrożone do `Workspace/KowalProba`. Wojownik bez bloku tarczy, dopóki jej nie zdobędzie.
 - **#36 (nowa uwaga Pawła):** Mag i Zwiadowca bez slotu tarczy w EQ, broń na środku — `src/client/EquipmentPanelClient.client.luau`, wdrożone; dowód w Play (Wojownik ma slot, Zwiadowca nie).

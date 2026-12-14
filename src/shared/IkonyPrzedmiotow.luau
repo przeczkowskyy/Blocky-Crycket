@@ -2,6 +2,8 @@
 -- swiat/postacie/sklep_przedmioty.json -> "rbxassetid://…". Ikony wyrenderowane w Blenderze (Karol), przycięte do 256 px
 -- (tools/indeks_dane.py, assets/processed/IkonyPrzedmiotow/) i wgrane 26.11.2026 po „tak” Pawła. ID też w assets/manifest.json
 -- (klucze Ikona_<id>). Przedmiot bez ikony: okna rysują kolorowy kafelek stopnia z nazwą.
+-- 14.12.2026 (playtest Pawła #24): 30 przedmiotów leśnych zestawów Wojownika (kot_rycerz_*) ma ikony 2D wycięte z arkuszy
+-- Pawła z 24–25.11 zamiast renderów z Blendera — rejestr assets/processed/IkonyWojownikaLas/obrazy.json.
 
 return {
 	rycerz_helm = "rbxassetid://74656600176942",
@@ -292,31 +294,31 @@ return {
 	dzungla_papuzi_kostur = "rbxassetid://115654964529174",
 	dzungla_pierzasta_szabla = "rbxassetid://117583096104106",
 	dzungla_teczowy_luk = "rbxassetid://135072666030727",
-	kot_rycerz_giermek_buty = "rbxassetid://107552804944138",
-	kot_rycerz_giermek_helm = "rbxassetid://72843024744628",
-	kot_rycerz_giermek_pas = "rbxassetid://82700036024027",
-	kot_rycerz_giermek_rekawice = "rbxassetid://122769246757560",
-	kot_rycerz_giermek_zbroja = "rbxassetid://99805311907812",
-	kot_rycerz_kuchenny_buty = "rbxassetid://124151288569685",
-	kot_rycerz_kuchenny_helm = "rbxassetid://83551247747979",
-	kot_rycerz_kuchenny_pas = "rbxassetid://86076108694612",
-	kot_rycerz_kuchenny_rekawice = "rbxassetid://113543997746626",
-	kot_rycerz_kuchenny_zbroja = "rbxassetid://103118501229175",
-	kot_rycerz_mleczarz_buty = "rbxassetid://77090443095698",
-	kot_rycerz_mleczarz_helm = "rbxassetid://83344888529559",
-	kot_rycerz_mleczarz_pas = "rbxassetid://124506297177033",
-	kot_rycerz_mleczarz_rekawice = "rbxassetid://125737662139185",
-	kot_rycerz_mleczarz_zbroja = "rbxassetid://124971004746966",
-	kot_rycerz_podworkowy_buty = "rbxassetid://70886354226549",
-	kot_rycerz_podworkowy_helm = "rbxassetid://111482410273870",
-	kot_rycerz_podworkowy_pas = "rbxassetid://73843788027644",
-	kot_rycerz_podworkowy_rekawice = "rbxassetid://116190632940250",
-	kot_rycerz_podworkowy_zbroja = "rbxassetid://87671722046193",
-	kot_rycerz_targowy_buty = "rbxassetid://100339048671198",
-	kot_rycerz_targowy_helm = "rbxassetid://133909161707738",
-	kot_rycerz_targowy_pas = "rbxassetid://121011059609090",
-	kot_rycerz_targowy_rekawice = "rbxassetid://87124000034272",
-	kot_rycerz_targowy_zbroja = "rbxassetid://103913638342882",
+	kot_rycerz_giermek_buty = "rbxassetid://97259880437856",
+	kot_rycerz_giermek_helm = "rbxassetid://129875560833568",
+	kot_rycerz_giermek_pas = "rbxassetid://78187700762075",
+	kot_rycerz_giermek_rekawice = "rbxassetid://72289604538265",
+	kot_rycerz_giermek_zbroja = "rbxassetid://122604405046313",
+	kot_rycerz_kuchenny_buty = "rbxassetid://86835381189285",
+	kot_rycerz_kuchenny_helm = "rbxassetid://77738192299272",
+	kot_rycerz_kuchenny_pas = "rbxassetid://102847764474829",
+	kot_rycerz_kuchenny_rekawice = "rbxassetid://94923959709983",
+	kot_rycerz_kuchenny_zbroja = "rbxassetid://101390785026876",
+	kot_rycerz_mleczarz_buty = "rbxassetid://77280736882200",
+	kot_rycerz_mleczarz_helm = "rbxassetid://108546333540156",
+	kot_rycerz_mleczarz_pas = "rbxassetid://101400027083085",
+	kot_rycerz_mleczarz_rekawice = "rbxassetid://109413311140494",
+	kot_rycerz_mleczarz_zbroja = "rbxassetid://81662841201487",
+	kot_rycerz_podworkowy_buty = "rbxassetid://113802568434461",
+	kot_rycerz_podworkowy_helm = "rbxassetid://106507236896997",
+	kot_rycerz_podworkowy_pas = "rbxassetid://138913063631490",
+	kot_rycerz_podworkowy_rekawice = "rbxassetid://111823587101810",
+	kot_rycerz_podworkowy_zbroja = "rbxassetid://107257965435487",
+	kot_rycerz_targowy_buty = "rbxassetid://80931693461587",
+	kot_rycerz_targowy_helm = "rbxassetid://85448560282548",
+	kot_rycerz_targowy_pas = "rbxassetid://113347002587646",
+	kot_rycerz_targowy_rekawice = "rbxassetid://123998222649177",
+	kot_rycerz_targowy_zbroja = "rbxassetid://83691518909884",
 	mag_filcowe_buty = "rbxassetid://129947272813512",
 	mag_kamizelka_alchemika = "rbxassetid://77479542618705",
 	mag_kapcie_z_pomponem = "rbxassetid://129150219589015",
@@ -359,11 +361,11 @@ return {
 	zwiad_trampki_wiewiorki = "rbxassetid://93811294216306",
 	-- 10.12.2026 (Paweł: przedmioty bez ikon w oknach): ikony były wgrane 2–3.12, brakowało ich tylko w tym rejestrze;
 	-- obrazy z swiat/postacie/ikony_pula_wojownika.json (miecze Wojownika) i bronie_efekty_ikony.json (Unique, tarcza)
-	kot_rycerz_podworkowy_miecz = "rbxassetid://73418482930933", -- Picket Fence Sword
-	kot_rycerz_targowy_miecz = "rbxassetid://125177147648754", -- Butcher Bob's Cleaver
-	kot_rycerz_kuchenny_miecz = "rbxassetid://119746184616394", -- Fireplace Poker
-	kot_rycerz_mleczarz_miecz = "rbxassetid://93998583205871", -- Rusty Cutlass
-	kot_rycerz_giermek_miecz = "rbxassetid://117306248842230", -- Squire's Sword
+	kot_rycerz_podworkowy_miecz = "rbxassetid://114765253048783", -- Picket Fence Sword
+	kot_rycerz_targowy_miecz = "rbxassetid://107844754088946", -- Butcher Bob's Cleaver
+	kot_rycerz_kuchenny_miecz = "rbxassetid://122677540930082", -- Fireplace Poker
+	kot_rycerz_mleczarz_miecz = "rbxassetid://78066438015897", -- Rusty Cutlass
+	kot_rycerz_giermek_miecz = "rbxassetid://136911362770737", -- Squire's Sword
 	tarcza_skrzydlo_smoka = "rbxassetid://75676347314669", -- Storm Dragon Wing
 	unique_arcykot = "rbxassetid://121232220554907", -- Black Hole Staff
 	unique_ninja = "rbxassetid://102873605806687", -- New Moon Bow

@@ -21,6 +21,10 @@ kopia pliku na czas wysyłki w wynik/_ikony_pula_wojownika, numer operacji zapis
 nigdy drugi raz, prawo „Use” dla gry). Zgoda: Karol 29.11.2026 (tekstury i ikony do gry wgrywane bez pytania) i 2.12
 („Tak, proszę zrób to”). Obrazów nie podpinamy do okien (pliki Pawła) — numery idą do rejestru i katalogu kowala
 (pula_wojownika_sklep.json, pole ikona_roblox; miecze: bronie_klas_sklep.json zostaje bez zmian).
+
+14.12.2026 (playtest Pawła #24: „czemu tutaj przedmioty nie mają ikon, tylko są modele”): w grze są już ikony 2D wycięte
+z arkuszy Pawła (assets/processed/IkonyWojownikaLas, rejestr obrazy.json), a ikona_roblox w pula_wojownika_sklep.json
+wskazuje na nie. Nie uruchamiaj „obrob”/„wgraj” tego narzędzia bez zgody Pawła — wróciłyby rendery.
 """
 import argparse
 import json
