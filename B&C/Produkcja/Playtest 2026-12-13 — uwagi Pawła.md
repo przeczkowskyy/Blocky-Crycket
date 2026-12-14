@@ -60,6 +60,7 @@ gra: bc
 - [ ] **27. Efekty trafienia rzadkich petów** (Paweł 14.12: „tak samo efekty trafiania rzadkich petów ulepszyć trzeba na nasz styl, dopracować bardziej”). Plan: stopniowanie jak w scenie sakwy — Rare lekko, Epic słup światła i dzwonki, Legendary dłuższe napięcie, złoty słup, fala i fanfara, Unique tęcza i chwila zwolnienia; napis rzadkości z awansem, konfetti od Epic. Bez kolczastych gwiazdek. Robione razem z #26 (ta sama scenka jajek).
 - [ ] **28. Premie petów mają naprawdę działać** (Paweł 14.12: „żeby bonusy petów rzeczywiście działały, dawały coś”). Plan: sprawdzić łańcuch od założonego peta do walki (serwer `PetyProba` → Modyfikatory → serwer walki i podgląd bohatera): czy np. „+3% Strength” zmienia STR w karcie bohatera i obrażenia w walce, czy kopie i ulepszenia się sumują, czy premie nie giną w zaokrągleniu (por. pytanie 211 — drzewko). Jeśli działają, ale są za małe, żeby je poczuć — propozycja większych liczb do decyzji. Wynik pokazać liczbami: statystyki bez peta i z petem.
 - [ ] **29. Podwójne i potrójne otwieranie jajka z drzewka widać w scenie** (Paweł 14.12: „jak mamy w drzewku podwójne otwieranie jajka oraz potrójne, żeby się pokazywały rzeczywiście tyle modeli i animacja działała na każdym”). Plan: przy x2 / x3 w scenie pojawiają się 2 albo 3 jajka obok siebie, każde pęka i wykluwa swojego peta z własną animacją i efektem swojej rzadkości (najrzadszy na końcu albo w środku, z największym efektem), na końcu jedna karta z wszystkimi wynikami. Sprawdzić też, czy serwer naprawdę daje 2–3 pety (czy premia z drzewka działa — por. #7.1, #28). Robione razem z #26 i #27.
+- [ ] **32. Cała scenka jajek pod nasz styl** (Paweł 14.12: „popraw ogólnie efekty dropienia, animacje jajek pod nasz styl”). Ogólny przegląd całej sekwencji, nie tylko wyklucia: pojawienie się jajka po kupnie, kołysanie i pękanie (rytm i napięcie jak w scenie sakwy), skorupki i dym, wyskok peta, jego przelot do gracza albo do listy petów oraz efekty przy zdobyciu (drop). Wszystko w miękkim stylu Candy Sky (światło, fala, iskry jak żar, bez kolczastych komiksowych gwiazd), stopniowane rzadkością. Jedna wspólna praca z #26, #27 i #29 — najpierw krótki film obecnej scenki z rozpisaniem, co zmieniamy, potem przebudowa i film „po”.
 
 ### Sklep i ekonomia
 - [ ] **10. Prawdziwy sklep za Robuxy** zamiast atrap, zgodny z grą. Duża rzecz — nic nie budujemy przed decyzją. → [[Pytania otwarte]] #217.
@@ -69,7 +70,7 @@ gra: bc
 1. Błędy blokujące: #13 (teleport), #28 (premie petów), #6, #1, #24 i #30 (wygląd postaci kontra EQ, ikony w slotach, goła postać na start), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #31, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
-4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26 + #27 + #29.
+4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26 + #27 + #29 + #32 (cała scenka jajek).
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
