@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-14T23:41:04+01:00",
+ "aktualizacja": "2026-12-14T23:48:45+01:00",
  "prace": [
   {
    "id": "drzewko-d276-pety",
@@ -16,23 +16,6 @@
     "src/shared/SkillTreeData.luau",
     "src/server/SkillTree.server.luau",
     "src/client/SkillTreeClient.client.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "drzewko-d276-walka",
-   "tytul": "Poziomy umiejetnosci w walce, wezel lupu",
-   "stan": "w_toku",
-   "start": "2026-12-14T23:26:39+01:00",
-   "koniec_szacowany": "2026-12-15T01:26:39+01:00",
-   "aktualizacja": "2026-12-14T23:26:39+01:00",
-   "obszary": [
-    "src/server/SkillSloty.server.luau",
-    "src/server/Walka",
-    "swiat/stan_gracza",
-    "swiat/kuznia",
-    "swiat/test_walki2"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
