@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-210023-ecbe",
+ "tytul": "Playtest #1: czerwone V w łapce (gumka procy) — naprawione",
+ "opis_md": "Gumka procy (Beamy) zostawała widoczna, gdy broń jest schowana w świecie (D-244). Teraz chowają się też Beamy, cząsteczki i światła broni — dotyczy wszystkich ras, także cięciwy łuku i efektów legend. Sprawdzone w Play na koncie próbnym (Goblin + Scout).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-14T21:00:23+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/KotRasySwiatClient",
+   "etykieta": "Kot w świecie"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

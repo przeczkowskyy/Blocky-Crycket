@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (poprawki z playtestu po kolei: #1)
+- **Skąd:** Paweł: „zacznijmy od listy zadań, po kolei robić, podsumowanie pod każdym poleceniem: co zrobiłeś i jak, jak działa, dowody ze Studio”. Podsumowania są pod każdą uwagą w [[Playtest 2026-12-13 — uwagi Pawła]].
+- **#1 czerwone piksele w łapce:** gumka procy (Beamy) zostawała włączona, gdy broń jest schowana w świecie (D-244); to samo groziło cięciwie łuku i efektom legend. `src/client/KotRasySwiatClient.client.luau` chowa teraz też Beamy, cząsteczki, smugi i światła broni. Sprawdzone w Play (konto próbne, Goblin + Scout): przed `Enabled=true` i czerwone „V”, po `Enabled=false` i pusta łapka.
+
 ## 2026-12-14 wieczór · Claude Code u Karola (marketing: gotowy odcinek 1 „Zero to Hero”)
 - **Skąd:** Karol odpowiedział na pytania do historii odcinka 1 i napisał „Leć. Tylko pospieszmy się trochę z czasem” (król człowiek, porwana biała kotka króla w koronie, bez imion, zbroja rozsypuje się przy upadku, koniec na kluczu od króla, muzyka przez cały film, lektor i mocny ruch kamery; o grze: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane”).
 - **Film:** 38 s, 1080 × 1920 — ruchomy komiks (trzy kadry i plansza z bohaterem), przejście tusz → 3D, czarnoksiężnik, szarża, jeden cios, lądowanie w miasteczku ze zbroją w kawałkach, król z kluczem, bohater przed bramą. Lektor „Arthur” (dziewięć kwestii), muzyka, efekty, napisy czcionką gry, plakietka „AI”. W kolejce zakładki Marketing jako `klip-20261214-201222-1fed`, czeka na akceptację. Pliki poza repozytorium (katalog marketingu).

@@ -412,6 +412,11 @@ local function dajBron(s: any, klasa: string, gracz: Player?)
 			end
 			table.insert(czesci, d)
 			table.insert(s.czesci, d)
+		elseif d:IsA("Beam") or d:IsA("ParticleEmitter") or d:IsA("Trail") or d:IsA("Light") then
+			-- agent Pawła, 14.12 (playtest #1): gumka procy i cięciwa łuku to Beamy, efekty legend to cząsteczki
+			-- i światła — chowanie samej przezroczystości brył zostawiało w pustej łapie czerwone „V” gumki
+			d:SetAttribute("KotRasyE0", d.Enabled)
+			table.insert(czesci, d)
 		end
 	end
 	b.Parent = s.model
@@ -634,7 +639,11 @@ local function klatka(gracz: Player, s: any, dt: number)
 	if s.bronCzesci and wyjeta ~= s.bronWidac then
 		s.bronWidac = wyjeta
 		for _, p in ipairs(s.bronCzesci) do
-			p.Transparency = if wyjeta then (p:GetAttribute("KotRasyT0") or 0) else 1
+			if p:IsA("BasePart") then
+				p.Transparency = if wyjeta then (p:GetAttribute("KotRasyT0") or 0) else 1
+			else
+				(p :: any).Enabled = wyjeta and p:GetAttribute("KotRasyE0") ~= false
+			end
 		end
 	end
 	-- skrypt przejął awatara (jego Animate jest wyłączony — scenka kłódki): kot powtarza pozę stawów awatara

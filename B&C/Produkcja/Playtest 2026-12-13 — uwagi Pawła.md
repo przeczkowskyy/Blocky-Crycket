@@ -12,7 +12,11 @@ gra: bc
 ## Uwagi
 
 ### Postać i ekwipunek
-- [ ] **1. Czerwone piksele w łapce.** Goblin-zwiadowca (może też inne rasy) ma w łapce coś czerwonego, czego nie powinno tam być. Plan: sprawdzić rasy × klasy, skąd ta część (broń, akcesorium rasy, resztka modelu).
+- [x] **1. Czerwone piksele w łapce.** Goblin-zwiadowca (może też inne rasy) ma w łapce coś czerwonego, czego nie powinno tam być. — **zrobione 14.12 (agent Pawła)**
+  - **Co to było:** Zwiadowca zaczyna z procą. W świecie broń jest schowana (D-244: poza walką nie widać jej w łapie), ale skrypt kota w świecie chował tylko bryły (przezroczystość). Gumka procy to dwa Beamy w kolorze 217,54,44 — zostawały włączone i rysowały czerwone „V” przy pustej łapce. Ten sam błąd dotyczył cięciwy łuku i efektów legend (cząsteczki, światła) — u każdej rasy, nie tylko goblina.
+  - **Co zmieniłem:** `src/client/KotRasySwiatClient.client.luau` — przy zakładaniu broni kot zapamiętuje też Beamy, cząsteczki, smugi i światła broni; przy chowaniu wyłącza je (`Enabled = false`), przy wyjęciu (przymiarka admina) przywraca stan pierwotny. Walka ma osobnego aktora i swoją cięciwę — bez zmian.
+  - **Dowód ze Studio (Play, konto próbne, Goblin + Scout):** przed: `Guma_Gorna/Guma_Dolna Enabled=true` przy `Handle T=1` i czerwone „V” na zrzucie; po wdrożeniu: `Enabled=false`, łapka pusta, konsola bez błędów. Skrypt w Studio = kopia robocza (porównanie sum).
+  - **Przy okazji (do #30):** świeży Zwiadowca ma od startu założoną kurtkę `zwiad_kurtka_z_kory` (slot Chest), a kowal zgłasza `zwiadowca: 2 przedm.` — to źródło „ubranej” postaci na starcie.
 - [ ] **6. Hełm znikąd.** Po kilku walkach goblin dostał szary hełm z żółtymi oczami (i chyba strój na tułowiu), a w EQ go nie ma. Wygląd postaci rozjeżdża się ze stanem EQ. Plan: sprawdzić przymierzalnię kowala, łup i automatyczne zakładanie po walce; możliwe wspólne źródło z #1.
 - [ ] **14a. Karta statystyk w EQ.** Liczby STR, CON, INT, DEX, LUCK, ARM źle ułożone (dosunięte do prawej, przy obwódce), wszystkie w jednym kolorze zamiast turkusu.
 - [ ] **14b. Podpowiedź siły.** Pokazuje średni przedział obrażeń (za ile gracz uderza).
