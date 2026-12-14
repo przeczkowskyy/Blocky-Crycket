@@ -18,6 +18,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Pytania Pawła:** „czemu po dodaniu thumbnaila do Roblox Creator Hub nie odświeża się na Robloxie” i „zaproponuj zmianę nazwy gry w kontekście thumbnail”.
 - **Miniatura:** publiczne API Roblox 14.12 zwraca dla gry `[TITLE UNAVAILABLE]`, domyślną ikonę i miniaturę oraz pustą listę zatwierdzonych miniatur — gra jest prywatna albo grafiki czekają na moderację (odpowiedź na czacie, nic nie zmieniano w Creator Hub).
 - **Nazwa:** cztery propozycje tytułu z pomiarem wyszukiwarki Roblox w [[Nazwa gry — propozycje z „Cat” (propozycja)]] (sekcja z 14.12), dopisek pod pytaniem 97. Rekomendacja: „Forge SSS Loot! 🐾 CatCraftia”. Nic nie jest zatwierdzone.
+- **Druga runda (Paweł: „daj jeszcze inne propozycje, przeszukaj dostępne źródła”):** osiem nowych tytułów w trzech grupach (hak, postęp z miniatury, kocia marka) z pomiarem kolejnych haseł w wyszukiwarce Roblox i przeglądem źródeł o tytułach, w tej samej notatce. Do testu: „Forge SSS Loot! 🐾 CatCraftia” i „Noob Cat to SSS Legend! 🐾”.
 
 ## 2026-12-14 noc · Claude Code u Pawła (pięć petów leśnego jajka na próbę w stylu próbnej sowy)
 - **Polecenie Pawła:** „spróbuj pod ten styl zrobić tak z każdym petem lasu” (przy otwartej makiecie karty jajka `assets/makiety/candy-sky/29_jajko_karta.jpg`), potem „pokaż mi każdy model z osobna”.

@@ -35,6 +35,25 @@ Paweł 14.12: „zaproponuj zmianę nazwy gry w kontekście thumbnail itp.”. P
 - Tytuł zmienia się w każdej chwili, więc decyzja jest tania: wybrać nr 1, a po kilku dniach ruchu porównać z nr 3 (ta sama ikona, te same miniatury, po 3 dni na wariant).
 - Zmienię zdanie, jeśli test pokaże, że tytuł z marką z przodu (nr 2) ma wyższy odsetek wejść z kafelka.
 
+**Druga runda 14.12 (Paweł: „daj jeszcze inne propozycje, przeszukaj dostępne źródła”).** Pomiar wyszukiwarki Roblox ok. 22:00 [liczba graczy w chwili sprawdzenia] i przegląd sieci:
+- **Kowalstwo:** „blacksmith”, „anvil”, „rng forge” prowadzą do The Forge [SKILLS] (10,7 tys.) i [🛡️CLANS] Ability Craft (15,5 tys.); małe gry: [🎄] Blacksmith 0,4 tys., Blocksmith 0,5 tys., Forge the Sword ⚔️ 58 graczy. The Forge miała szczyt 870 tys. w grudniu 2025 i według tekstów z lipca 2026 traci przez powtarzalny grind ([RoWatcher](https://rowatcher.com/games/7671049560/the-forge-skills), [Roonby](https://roonby.com/2026/07/10/9-roblox-games-that-are-big-and-flop-downfalls-of-the-most-popular-games/)) — gracze znają hasło „forge”, a nasza kuźnia z oceną SSS to inna obietnica.
+- **Łup:** „loot rpg” — [🎅CHRISTMAS] Poly Loot⚔️ 0,7 tys., [V13] Blox Loot 1,1 tys., [👑UPD!] Blade Loot RPG 35; nisza bez lidera.
+- **Kot:** „cat rpg”, „meow”, „cat knights” zajmują Warrior Cats (6,2 tys.), [W4🌍] +1 Cat Evolution (16,6 tys.), Kitten Game 🐾 (4,3 tys.), Cat Battles 🐾 (1,7 tys.). Zajęte tytuły: „Purrfect!”, „Slay Monsters”, „[UPD Zone 2 ❄️] Noob to Legend”. Wolne: „Pawsmith”, „Meowforge”.
+- **Wzory z hitów:** „Roll Knights to Fight” 4,7 tys. (czasownik + rzecz + „to Fight”), „Hammer Million Nails 🔩” 8 tys. (liczba w tytule), „Be a … Legend” (sport).
+- **Źródła o tytułach** (blogi i DevForum, bez twardych danych z 2026): tytuł działa jak wyszukiwarka, nie tylko marka ([RoWatcher](https://rowatcher.com/news/why-roblox-game-titles-are-a-search-engine-not-a-brand)); 2–4 słowa, do ok. 40 znaków, żeby nie ucinało ([RoLearn](https://rolearn.dev/guidance/roblox-game-seo-title-description-tags)); słowo wspólne z popularną grą tego gatunku pomaga ([DevForum](https://devforum.roblox.com/t/naming-your-game-and-presenting-it-to-the-public/1189366)); WIELKIE LITERY przyciągają wzrok ([DevForum](https://devforum.roblox.com/t/capitalization-is-the-key-to-attention/3569204)).
+
+**Nowe propozycje** (A — hak jak w hitach, B — postęp z miniatury LVL 1 → 999, C — marka na kocim żarcie):
+- A1 **Forge SSS Gear to Fight! 🐾** — wzór „Roll Knights to Fight”: czynność, nagroda, cel.
+- A2 **Smash Monsters, Forge SSS! 🐾** — cała pętla (walka → łup → kuźnia) w czterech słowach.
+- A3 **Hammer Until SSS! 🔨🐾** — sam moment z bębna kuźni; najkrótsza obietnica.
+- B1 **Noob Cat to SSS Legend! 🐾** — wzór „noob to pro” i dokładnie miniatura LVL 1 → LVL 999; „Noob to Legend” istnieje (0 graczy), więc z kotem i SSS.
+- B2 **Level 1 Cat → LVL 999! 🐾** — dosłownie napis z miniatury; obietnica 999 poziomów musi być prawdziwa.
+- C1 **Pawsmith 🐾 Forge & Fight** — kot + kowal (blacksmith) w jednym słowie; nazwa wolna, łatwa do wyszukania po klipie.
+- C2 **Meowforge: SSS Loot RPG** — marka z „meow”, gatunek po dwukropku.
+- C3 **CatCraftia: Forge • Upgrade • Fight** — dokładnie logo z ekranu ładowania; najsłabsza na kafelek, bo marka nic nie mówi nowemu graczowi.
+
+**Zdanie agenta (D-114):** dalej rekomenduję wzór „hak + marka na końcu”. Najmocniejsze dwa do testu: **Forge SSS Loot! 🐾 CatCraftia** (miniatura z kuźnią) i **Noob Cat to SSS Legend! 🐾** (miniatura LVL 1 → 999) — każdy z tą miniaturą, której napis powtarza. Marki „Pawsmith” czy „Meowforge” są zgrabniejsze od „CatCraftia”, ale zmiana marki oznacza nowe logo i ekran ładowania (D-268) — warto tylko, jeśli Paweł i Karol i tak nie są do „CatCraftia” przywiązani.
+
 ## Aktualizacja 2026-12-01
 > [!warning] Słowo „Training” odpada
 > Sesja 30.11 wycięła trening z gry (D-192), a 1.12 sercem gry stała się kuźnia z bębnem rzadkości (D-214). Propozycje z „Training” niżej są nieaktualne. Karol 1.12 poprosił o nową nazwę „wpisującą się w obecny trend na Robloxie i opisującą grę w paru słowach”.
