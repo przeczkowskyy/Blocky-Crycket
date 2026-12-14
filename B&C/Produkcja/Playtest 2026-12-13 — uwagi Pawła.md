@@ -44,6 +44,7 @@ gra: bc
 - [ ] **11. Długi respawn leśnego trolla** — celowo? → [[Pytania otwarte]] #220.
 - [x] **12. Scenka otwierania bramy Lasu** — postać blokuje się o ścianę. Scenka to świeża robota Karola (13.12, próba 16/16) — poprawka w porozumieniu z nim. — 14.12 agent Karola (Karol wie): w korytarzu od wrót do polany stała latarnia z wyglądu Candy (11.12) — rekwizyty Candy z kolizją mają teraz zakaz w korytarzu (`styl_candy.json` → `korytarz`, test bramy 6b); kot, który utknie na przeszkodzie w biegu pod kłódkę, przebiega przez nią (kolizja zdjęta tylko u gracza i tylko na czas biegu). Próba bramy 16/16.
 - [ ] **13. Teleport nie działa po pokonaniu Grove Guardiana** mimo przejścia do nowej krainy. **Wysoki priorytet** (blokuje postęp). Sprawdzić flagę pokonania i odczyt w teleporcie; wykluczyć wpływ trybu próby bez zapisu. — 14.12 agent Karola: to nie błąd kodu — po Strażniku gracz dostaje Forest Gem i musi włożyć go w gniazdo portalu w miasteczku (D-205); próba `proba_portalu.py` 8/8 (gem, baner, wskazówka, gniazdo, PORTAL UNLOCKED!, teleport do Lasu). Krok łatwo przeoczyć — decyzja w [[Pytania otwarte]] #222.
+- [ ] **25. Kryształ Strażnika Lasu jako prawdziwy przedmiot** (Paweł 14.12: „dodaj jeszcze faktyczną ikonę oraz model kryształu, który dropi ze strażnika lasu, oraz opis, co daje: »służy do odpalenia bramy teleportu«, i daj, że jak go pokonamy, to wyświetla się w liście dropów po walce z nim, ale tylko za 1 razem”). Plan: ikona Candy i model 3D kryształu; opis (po angielsku w grze, np. „Activates the teleport gate”); kryształ w liście nagród po walce z Grove Guardianem tylko przy pierwszym zwycięstwie (flaga w stanie gracza, przy kolejnych walkach nie wypada). Związane z #13 (teleport po pokonaniu Strażnika nie działa) — kryształ ma być widocznym znakiem, że brama jest odblokowana. Mapa ma już punkt `Workspace/LasPas/Punkty/FilarKrysztal`. Pas Lasu i łup Strażnika są Karola — w porozumieniu z nim.
 - [ ] **22. Ekran walki: źle ułożone plakietki na górze** (Paweł 14.12, zrzut z porażki z Grove Guardianem). Plakietki LV 6 / BOSS / LV 10 siedzą na górnej krawędzi pasków z imionami i zasłaniają litery („GOBLIN WARRIOR”, „GROVE GUARDIAN”); przy okazji napis DEFEAT zakrywa paski życia i znak VS. Ekran walki jest Karola (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`) — poprawka w porozumieniu z nim.
 
 ### Okna i grafiki
@@ -62,7 +63,7 @@ gra: bc
 1. Błędy blokujące: #13 (teleport), #6, #1 i #24 (wygląd postaci kontra EQ, ikony w slotach), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
-4. Większe: #7 + #7.1 (drzewko), #16a, #23, #9, #15, #2, #8.
+4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8.
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
