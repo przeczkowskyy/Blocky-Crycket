@@ -131,6 +131,7 @@ gra: bc
 ### Sklep i ekonomia
 - [ ] **10. Prawdziwy sklep za Robuxy** zamiast atrap, zgodny z grą. Duża rzecz — nic nie budujemy przed decyzją. → [[Pytania otwarte]] #217.
 - [ ] **21. Diamenty także z walk** (Paweł 14.12: „powinno się ich może dostawać trochę z walk też, bo sam level bardzo długo schodzi, robienie drzewka”). Dziś Diamenty przychodzą głównie z poziomów, więc drzewko rośnie za wolno. Plan: sprawdzić, skąd dziś są Diamenty i ile kosztuje drzewko, policzyć tempo kalkulatorem balansu i zaproponować mały, rzadki drop z walk (np. tylko Strażnicy i elity albo mała szansa z każdej walki). Uwaga: Diamenty to waluta premium (D-031: droppery dają „bardzo mało Kryształów”) i są sprzedawane za Robuxy (#10), więc liczby muszą nie podcinać sklepu — do decyzji z liczbami przed wdrożeniem.
+  - **Analiza 15.12 (agent Pawła, bez wdrożenia):** dziś ok. 810 Diamentów za grę przy drzewku 6,9–7,6 tys. (11%); trzy warianty dropu (rekomendacja W2: 10% na 2 / 4 / 6 z każdej wygranej i pewne 5 / 8 / 12 z elit — ok. 1 300 za grę, po grze ×2,8) — [[Diamenty z walk — liczby (propozycja)]]; czeka na wybór w [[Pytania otwarte]] #226.
 
 ## Kolejność na jutro (propozycja agenta)
 1. Błędy blokujące: #13 (teleport), #28 (premie petów), #6, #1, #24 i #30 (wygląd postaci kontra EQ, ikony w slotach, goła postać na start), #17 (kowal).

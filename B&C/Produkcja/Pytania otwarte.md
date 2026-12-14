@@ -2403,3 +2403,12 @@ Gra: bc
 
 Szczegóły: [[Sprzedaż przedmiotów — cennik (propozycja)]] (model ekonomii drugiej sesji, 15.12: sprzedaż w każdym wariancie traci Rybki względem kucia; przez całą grę daje ok. 4 / 7 / 12% zarobku z walk). Najpierw kuźnia, potem ewentualnie biżuteria; potwierdzenie przy Epic i wyżej sprawdza serwer.
 **Odpowiedź:**
+
+## 226. Paweł: ile Diamentów z walk — który wariant?
+- Playtest #21: dziś ok. 810 Diamentów za całą grę (prawie tylko poziomy i Strażnicy), drzewko kosztuje 6,9–7,6 tys., czyli 11%.
+- (W2, rekomendacja) każda wygrana: 10% na 2 / 4 / 6 (Las / Bagno / Dżungla) i elity zawsze 5 / 8 / 12 → ok. 1 300 za grę, po grze ×2,8.
+- (W1) tylko elity i ponowny Strażnik → ok. 1 040; (W3) jednorazowo za pierwszą wygraną z każdym gatunkiem → ok. 1 040.
+Gra: bc
+
+Szczegóły: [[Diamenty z walk — liczby (propozycja)]] (model `dlugosc_z_plikow.py`, mediany 6 przejść; porównanie ze sklepem: W2 dokłada za grę mniej więcej jedną paczkę 500 / 49 R$, darmowy gracz po grze ma 17% drzewka). Zdanie agenta (D-114): W2 — Paweł prosił o Diamenty z walk, a nie z rzadkich wydarzeń, a drop rosnący z krainą nie opłaca się farmić w Lesie. Zmienię zdanie, jeśli wielkości paczek w sklepie (pytanie 217) spadną tak, że 1 300 darmowych Diamentów będzie warte więcej niż jedna mała paczka. Pliki danych potworów i silnika są Karola (D-275 pozwala agentowi Pawła). Wdrożenie: ok. 1–1,5 h.
+**Odpowiedź:**
