@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-214128-717a",
+ "tytul": "Playtest #30 i #6: start tylko z bronią, EQ zgodne z modelem po łupie",
+ "opis_md": "**#30 Start bez stroju:** nowa postać dostaje od kowala tylko broń (Wojownik też tarczę). Zbroje z dawnego zestawu wypadają teraz z walk jak zwykłe przedmioty Lv 1. Zapisy graczy bez zmian.\n\n**#6 Hełm znikąd:** łup z walki zakładał się na model, a EQ dowiadywał się o nim dopiero po ponownym wejściu. Teraz EQ odświeża się sam, gdy serwer coś da albo założy.\n\n**Dowód (Play ze znacznikiem próby):** Orc‑Mag na starcie ma w EQ tylko różdżkę i model bez stroju. Goblin‑Zwiadowca po 3 łupach ma te same 3 rzeczy w EQ i na modelu. Testy kowala 39/39, konsola czysta.\n\n**Pytanie:** zdjąć też tarczę Wojownikowi na start? Dziś zostaje, bo daje blok w walce.\n\n**#24:** stare rendery zamiast ikon Candy ma tylko 5 leśnych zestawów Wojownika (30 ikon). Naprawa to jeden arkusz Higgsfield — czeka na Twoje „tak”.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T21:41:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/KowalProba",
+   "etykieta": "Kowal"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
