@@ -17,6 +17,7 @@ gra: bc
 - [ ] **14a. Karta statystyk w EQ.** Liczby STR, CON, INT, DEX, LUCK, ARM źle ułożone (dosunięte do prawej, przy obwódce), wszystkie w jednym kolorze zamiast turkusu.
 - [ ] **14b. Podpowiedź siły.** Pokazuje średni przedział obrażeń (za ile gracz uderza).
 - [ ] **19. Podpowiedzi statystyk z walki.** *(14.12 agent Karola: od D-272 stan gracza mnoży wpisy `kowal` i `kuznia` × `D.modyfikatory.sprzet.mnoznik` (2,5) przy złożeniu bohatera — podpowiedzi i karta przedmiotu muszą to uwzględnić, patrz zadanie w [[Zadania]].)* Po najechaniu na statystykę w karcie bohatera: prawdziwe HP w walce (CON), szansa na krytyk i unik w % (DEX, LUCK), % blokowanych obrażeń (ARM), przedział obrażeń (STR, razem z 14b). Liczby z tego samego wzoru co serwer walki (podgląd bohatera), nie z przybliżenia.
+- [ ] **23. Sprzedaż przedmiotów z menu kołowego w EQ** (Paweł 14.12: „zrobienie możliwości sprzedawania przedmiotów tym menu kołowym, na razie jest coming soon”). Dziś prawy przycisk na przedmiocie daje SELL z podpisem SOON (`EquipmentPanelClient`, D-197: sprzedaż wymaga serwera). Plan: sprzedaż za Rybki przez serwer (kuźnia dla wykutych egzemplarzy, serwer biżuterii dla biżuterii, kowal dla jego przedmiotów), cena zależna od rzadkości, krainy i ocen, potwierdzenie przy Epic i wyżej, bez sprzedaży założonych i broni startowej. Ceny do pokazania przed wdrożeniem (żeby sprzedaż nie stała się lepszym źródłem Rybek niż walka).
 
 ### Kuźnia i kowal
 - [ ] **14c. Plakietki ocen na karcie YOU GOT po wykuciu.** Ten sam wiersz co biżuteria (plakietka, skrót, liczba, ikonka).
@@ -60,7 +61,7 @@ gra: bc
 1. Błędy blokujące: #13 (teleport), #6 i #1 (wygląd postaci kontra EQ), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
-4. Większe: #7 + #7.1 (drzewko), #16a, #9, #15, #2, #8.
+4. Większe: #7 + #7.1 (drzewko), #16a, #23, #9, #15, #2, #8.
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
