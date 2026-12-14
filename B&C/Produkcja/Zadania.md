@@ -611,7 +611,8 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] [[Panel zespołu|Panel]]: podgląd tylko wybranej gry — po wyborze gry zakładka podglądu ma nie pokazywać starych gier; Karol na sesji 21.11 mówił o osobnym serwerze lokalnym na grę i dodał „nieistotne teraz” ([[Sesja główna 2026-11-21 — zapis ustaleń]]) · #niski
 
 ## 🎨 Assety do stworzenia
-- [ ] Miniatura strony gry „LVL 1 → LVL 999” (propozycja z 2026-12-14, `assets/makiety/miniatura/miniatura_lvl1_lvl999_v1_1920.jpg`): ocena Pawła, potem wgranie w Creator Hub (Places → Thumbnails) razem z wersją ze zrzutu gry i włączenie personalizacji miniatur (test A/B Roblox); ikona gry osobno · Paweł, agent · #wysoki #gra/bc
+- [x] 2026-12-14: Miniatura strony gry „LVL 1 → LVL 999” v1 i ikona gry v1 ustawione na stronie CatCraftia (Paweł wybrał v1; obie po moderacji) · agent Pawła · #gra/bc
+- [ ] Personalizacja miniatur na stronie głównej Roblox (test A/B, do 5): v1, v2, „FORGE SSS LOOT!” i wersja ze zrzutu gry — włączyć przy publikacji gry · Paweł, agent · #średni #gra/bc
 - [x] Biżuteria (D-271): 3 arkusze ikon (33 sztuki) w Higgsfield, wgrane z sakwami krain; okno złożone z gotowych części Candy (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): modele szkatułki i woreczka, dwie scenki do wyboru (Blender); Paweł wybrał sakwę, model i animacja dopracowane (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): serwer (katalog, losowanie, łączenie) i zakładka JEWELRY u maga, próba w Play (2026-12-11) · agent Pawła · #gra/bc
