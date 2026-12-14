@@ -18,6 +18,8 @@ local UIS = game:GetService("UserInputService")
 local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local Players = game:GetService("Players")
 
 local CandyRama = {}
 
@@ -100,6 +102,47 @@ function CandyRama.sprezyna(b: GuiButton)
 	end)
 end
 
+--[[ Licznik Rybek gracza (Paweł 14.12.2026: „dodaj w prawym rogu tam przed X w oknach ile rybek ma gracz”): ta sama
+	pigułka z „+”, co licznik Diamentów w sklepie (Kit.Okna.Sklep.Licznik, 409 × 120), z rybką z HUD (Kit.Menu.Rybka) na
+	lewym końcu i liczbą przez Liczby.skrot. Liczba z atrybutu gracza Gold (z niego serwer pobiera opłaty kuźni i maga),
+	odświeżana od razu przy zmianie. „+” woła naPlus (okna: zamknij i otwórz sklep — tam 2X GOLD). Rozmiar i położenie
+	podaje okno w props (Position, Size w pikselach panelu: szerokość 250, wysokość 250 × 120 / 409). ]]
+function CandyRama.licznikRybek(parent: Instance, props: { [string]: any }, naPlus: (() -> ())?): ImageLabel
+	local S = Kit.Okna.Sklep
+	local p: { [string]: any } = { Name = "Rybki", BackgroundTransparency = 1, Image = S.Licznik[1], AnchorPoint = Vector2.new(0.5, 0.5),
+		ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }
+	for k, v in pairs(props) do
+		p[k] = v
+	end
+	local licznik = new("ImageLabel", p, parent)
+	local z = licznik.ZIndex
+	new("ImageLabel", { Name = "Rybka", BackgroundTransparency = 1, Image = Kit.Menu.Rybka, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.005, 0.47), Size = UDim2.fromScale(0.3, 1.05), ScaleType = Enum.ScaleType.Fit, ZIndex = z + 1 }, licznik)
+	local liczba = CandyRama.napis(licznik, "0", { Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.47, 0.5),
+		Size = UDim2.fromScale(0.5, 0.6), ZIndex = z + 1 }, 32, 3)
+	local plus = new("ImageButton", { Name = "Plus", BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.865, 0.5), Size = UDim2.fromScale(0.25, 1.15), Image = "", ZIndex = z + 2 }, licznik)
+	if naPlus then
+		plus.Activated:Connect(naPlus)
+	end
+	local gracz = Players.LocalPlayer
+	local function odswiez()
+		local g = gracz:GetAttribute("Gold")
+		liczba.Text = Liczby.skrot(if type(g) == "number" then g else 0)
+	end
+	gracz:GetAttributeChangedSignal("Gold"):Connect(odswiez)
+	odswiez()
+	return licznik
+end
+
+-- otwarcie sklepu z „+” licznika Rybek: ten sam sygnał co przycisk Shop w HUD (SklepRobuxClient go słucha)
+function CandyRama.otworzSklep()
+	local e = RS:FindFirstChild("HUDButtonPressed")
+	if e and e:IsA("BindableEvent") then
+		(e :: BindableEvent):Fire("Shop")
+	end
+end
+
 export type Rama = {
 	panel: Frame,
 	wnetrze: Frame,
@@ -111,7 +154,8 @@ export type Rama = {
 	zamknijPrzycisk: ImageButton,
 }
 
-function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu: (() -> ())?, czyMozna: (() -> boolean)? }): Rama
+function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu: (() -> ())?, czyMozna: (() -> boolean)?,
+	licznikRybek: boolean? }): Rama
 	local O = Kit.Okna
 	gui.Enabled = false
 	gui.IgnoreGuiInset = true
@@ -187,6 +231,17 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 	end
 	zamknijPrzycisk.Activated:Connect(zamknij)
 	backdrop.Activated:Connect(zamknij)
+	-- licznik Rybek przed X (14.12.2026, Paweł) — w miejscu licznika Diamentów sklepu; okna włączają go opcją licznikRybek
+	if opcje.licznikRybek then
+		CandyRama.licznikRybek(panel, { Position = P(1530, 143), Size = UDim2.fromOffset(250, 250 * Kit.Okna.Sklep.Licznik[3] / Kit.Okna.Sklep.Licznik[2]) },
+			function()
+				if opcje.czyMozna and not opcje.czyMozna() then
+					return
+				end
+				zamknij()
+				CandyRama.otworzSklep()
+			end)
+	end
 	UIS.InputBegan:Connect(function(input, przetworzone)
 		if otwarteF and not przetworzone and input.KeyCode == Enum.KeyCode.Escape then
 			zamknij()

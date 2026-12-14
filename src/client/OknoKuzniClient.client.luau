@@ -59,7 +59,7 @@ local stan: any = nil
 local zajete = false
 
 ------------------------------------------------------------ rama i strony
-local r = Rama.zbuduj(gui, { tytul = "FORGE", czyMozna = function()
+local r = Rama.zbuduj(gui, { tytul = "FORGE", licznikRybek = true, czyMozna = function()
 	return not zajete
 end })
 local panel, P = r.panel, r.P

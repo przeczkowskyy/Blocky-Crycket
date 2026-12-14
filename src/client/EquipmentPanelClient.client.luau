@@ -835,6 +835,17 @@ end
 bounce(panel.CloseButton, close)
 backdrop.Activated:Connect(close)
 
+-- licznik Rybek przed X (Paweł 14.12.2026: „dodaj w prawym rogu tam przed X w oknach ile rybek ma gracz”) — ta sama
+-- pigułka co w oknach Candy (CandyRama.licznikRybek); panel EQ 1620 × 872, X na (1489, 76) o boku 92 → licznik 250 × 73
+-- z prawym brzegiem 14 px przed X. „+”: zamyka EQ i otwiera sklep.
+do
+	local CandyRama = require(script.Parent:WaitForChild("CandyRama")) :: any
+	CandyRama.licznikRybek(panel, { Position = UDim2.fromOffset(1304, 76), Size = UDim2.fromOffset(250, math.round(250 * 120 / 409)) }, function()
+		close()
+		CandyRama.otworzSklep()
+	end)
+end
+
 hudPressed.Event:Connect(function(name)
 	if name == "Equipment" then
 		if isOpen then

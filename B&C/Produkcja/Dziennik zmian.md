@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (licznik Rybek przed X w oknach — uwaga #37)
+- Paweł: „dodaj w prawym rogu tam przed X w oknach ile rybek ma gracz”. Pigułka z rybką, liczbą (`Liczby.skrot`) i „+” (otwiera sklep) w kuźni, u maga, na tablicy questów i w EQ; wspólna funkcja `CandyRama.licznikRybek`. Pliki: `src/client/CandyRama.luau`, `OknoKuzniClient.client.luau`, `OknoEnchanteraClient.client.luau`, `OknoQuestowClient.client.luau`, `EquipmentPanelClient.client.luau`. Sprawdzone w Play. Notatka: [[Playtest 2026-12-13 — uwagi Pawła]] (#37).
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #22 ekran walki, #31 ceny w Rybkach u kowala i maga)
 - #22 (D-275 — plik Karola): plakietki LV / BOSS nie zasłaniają już nazw (nazwa niżej, pigułki wyżej), okno VICTORY! / DEFEAT pod kartami walczących — paski życia i VS widoczne. `swiat/test_walki2/zrodla/InterfejsWalki2.luau`, wdrożone `zbuduj.py --skrypty`.
 - #31 (druga sesja + wdrożenie): FORGE i ENCHANT z ceną w Rybkach z serwera, czerwona przy braku Rybek; koło ocen czerwone przy braku. `src/client/KuzniaSerwer.luau`, `OknoKuzniClient.client.luau`, `OknoEnchanteraClient.client.luau`, `OknoUlepszania.luau`.

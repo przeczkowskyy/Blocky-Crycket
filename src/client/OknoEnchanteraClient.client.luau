@@ -52,7 +52,7 @@ local zajete = false
 local przedmioty: { any } = {}
 
 ------------------------------------------------------------ rama
-local r = Rama.zbuduj(gui, { tytul = "ENCHANTER", czyMozna = function()
+local r = Rama.zbuduj(gui, { tytul = "ENCHANTER", licznikRybek = true, czyMozna = function()
 	return not zajete
 end })
 local panel, P = r.panel, r.P

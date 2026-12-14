@@ -70,6 +70,7 @@ okna:SetAttribute("tablica", true)
 ------------------------------------------------------------ okno (układ z makiety 25, piksele ekranu 1920 × 1080)
 local r = Rama.zbuduj(gui, {
 	tytul = "QUEST BOARD",
+	licznikRybek = true, -- Rybki gracza przed X (Paweł 14.12.2026)
 	przyZamknieciu = function()
 		otwarte = false
 	end,
