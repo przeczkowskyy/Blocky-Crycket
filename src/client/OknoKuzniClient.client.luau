@@ -493,7 +493,33 @@ forgeBtn.Activated:Connect(function()
 		L.rzadkieTrafienie(scena, rz.kolor, rz.nazwa .. "!", stopien, true)
 		-- karta wyniku chwilę później, żeby było widać przedmiot wyłaniający się z chmurki na kowadle (Paweł 5.12)
 		task.delay(stopien >= 3 and 2.3 or 1.5, function()
-			-- statystyki jak na karcie przedmiotu: skrót, liczba, ikonka (D-252)
+			-- statystyki jak na karcie przedmiotu (D-252), wiersz jak w biżuterii (playtest #14c): plakietka oceny, skrót,
+			-- liczba, ikonka — wyśrodkowane w wierszu karty
+			local oceny = w.przedmiot.oceny or {}
+			local function wiersz(ocena: string?, skrot: string, liczba: string, wy: any): any
+				return { zbuduj = function(row: Frame, h: number)
+					local px = math.floor(h * 0.8)
+					local z = row.ZIndex + 1
+					new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+						VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, math.floor(px * 0.22)), SortOrder = Enum.SortOrder.LayoutOrder }, row)
+					local pl = KZ.Ocena and KZ.Ocena[ocena or ""]
+					if pl then
+						local hp = px * 1.15
+						new("ImageLabel", { BackgroundTransparency = 1, Image = pl[1], ScaleType = Enum.ScaleType.Fit, LayoutOrder = 1,
+							Size = UDim2.fromOffset(math.floor(hp * pl[2] / pl[3]), math.floor(hp)), ZIndex = z }, row)
+					end
+					local function tekst(t: string, kolor: Color3, font: Font, obrys: number, nr: number)
+						Rama.napis(row, t, { FontFace = font, TextScaled = false, TextSize = px, AutomaticSize = Enum.AutomaticSize.X,
+							Size = UDim2.fromOffset(0, px * 1.2), TextColor3 = kolor, LayoutOrder = nr, ZIndex = z }, px, obrys)
+					end
+					tekst(skrot, Rama.GRANAT, Rama.FREDOKA, 0, 2)
+					tekst(liczba, Color3.new(1, 1, 1), Rama.LG, math.max(1.5, px * 0.08), 3)
+					if wy and wy.obraz then
+						new("ImageLabel", { BackgroundTransparency = 1, Image = wy.obraz, ImageRectOffset = wy.wycinek, ImageRectSize = wy.rozmiar,
+							ScaleType = Enum.ScaleType.Fit, LayoutOrder = 4, Size = UDim2.fromOffset(math.floor(px * 1.1), math.floor(px * 1.1)), ZIndex = z }, row)
+					end
+				end }
+			end
 			local linie = {}
 			local od, doo = nil, nil
 			if Podpowiedz and w.przedmiot.staty and w.przedmiot.slot == "Weapon" then
@@ -503,9 +529,7 @@ forgeBtn.Activated:Connect(function()
 				od, doo = Podpowiedz.obrazeniaPrzedmiotu(w.przedmiot.id)
 			end
 			if od then
-				local wy = Podpowiedz.wygladStatystyki("bron")
-				table.insert(linie, { tekst = "DMG  " .. Liczby.skrot(od) .. "-" .. Liczby.skrot(doo), kolor = wy and Color3.fromHex(wy.hex) or nil,
-					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
+				table.insert(linie, wiersz(oceny.bron, "DMG", Liczby.skrot(od) .. "-" .. Liczby.skrot(doo), Podpowiedz.wygladStatystyki("bron")))
 			end
 			local SKROT = { bron = "DMG", pancerz = "ARM", tarcza = "BLOCK", Strength = "STR", Constitution = "CON", Intelligence = "INT",
 				Dexterity = "DEX", Luck = "LUCK" }
@@ -516,8 +540,7 @@ forgeBtn.Activated:Connect(function()
 				local wy = Podpowiedz and Podpowiedz.wygladStatystyki(s.id or s.nazwa)
 				local v = if type(s.wartosc) == "number" and Podpowiedz then Liczby.skrot(if s.id == "tarcza" then s.wartosc else math.floor(Podpowiedz.wWalce(s.id or "", s.wartosc) + 0.5))
 					elseif type(s.wartosc) == "number" then Liczby.skrot(s.wartosc) else tostring(s.wartosc)
-				table.insert(linie, { tekst = (SKROT[s.id] or string.upper(s.nazwa)) .. "  " .. v, kolor = wy and Color3.fromHex(wy.hex) or nil,
-					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
+				table.insert(linie, wiersz(oceny[s.id], SKROT[s.id] or string.upper(tostring(s.nazwa)), v, wy))
 			end
 			L.karta(scena, nil, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = rz.nazwa, kolor = rz.kolor, rzadkosc = rz.id,
 				linie = linie, nowy = w.nowy }, function()

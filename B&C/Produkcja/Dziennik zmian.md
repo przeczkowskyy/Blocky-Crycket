@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (playtest #14c — plakietki ocen na karcie YOU GOT kuźni)
+- Karta wyniku wykucia: wiersz statystyki jak w biżuterii — plakietka oceny (`Kit.Kuznia.Ocena`, ocena z `oceny` egzemplarza), skrót (DMG, ARM, BLOCK, STR…), liczba, ikonka, wyśrodkowane. Wcześniej był sam skrót i liczba bez oceny.
+- Dowód w Play: Pokrywka od Garnka (Epic) — D BLOCK 5%, S CON 5, SSS LUCK 10; konsola bez nowych błędów.
+- Plik: `src/client/OknoKuzniClient.client.luau`. Notatka: [[Playtest 2026-12-13 — uwagi Pawła]] (#14c odhaczone).
+
 ## 2026-12-15 · Claude Code u Pawła (playtest #16a — AUTO w upgraderze, wdrożone i sprawdzone w Play)
 - Okno UPGRADE: obok węższego UPGRADE niebieska pigułka AUTO (`CandyMale`, bez nowych grafik). Kod napisała druga sesja, sesja główna przejrzała, wdrożyła i sprawdziła w Play.
 - Poprawka Pawła z 15.12 („koło nie znika, póki nie rolnie tego, co gracz chce, ewentualnie przycisk STOP”): okienko koła otwiera się raz na całą serię AUTO. Po pudle koło woła `auto.nastepna` → kolejne „ulepsz” na serwerze → żeton wraca na start i kręci dalej („AUTO - TRY n”, Rybki sumują się). Koniec: cel, czerwony STOP na okienku (bieżące kręcenie dokręca się do końca), za mało Rybek na pełną próbę, odmowa serwera, zamknięte okno. Serwer kuźni bez zmian.
