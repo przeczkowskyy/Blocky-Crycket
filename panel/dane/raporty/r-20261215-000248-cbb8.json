@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-000248-cbb8",
+ "tytul": "#16a Upgrader AUTO: koło kręci aż do celu, STOP",
+ "opis_md": "**#16a — AUTO w upgraderze (koło ocen).** Obok UPGRADE stoi niebieska pigułka AUTO.\n\n- Po wciśnięciu AUTO okienko koła otwiera się **raz na całą serię**. Po pudle żeton wraca na start i koło od razu kręci następną próbę. Na dole okienka jest napis „AUTO - TRY n”, a licznik Rybek sumuje całą serię.\n- Seria kończy się, gdy:\n  - wypadnie wybrana ocena (fanfara i komunikat, np. „Grade C after 1 try - 15 fish”);\n  - gracz wciśnie czerwony **STOP** na okienku; bieżące kręcenie dokręca się do końca, a napis zmienia się na STOPPING;\n  - zabraknie Rybek na pełną próbę;\n  - serwer odmówi;\n  - gracz zamknie okno.\n- Przy okazji koło pokazuje liczby z mnożnikiem sprzętu, tak samo jak karta. Wcześniej koło pokazywało DMG 14, a karta 35.\n- Próba w Play:\n  - cel S: 4 próby w jednym okienku, potem STOP; poszło 165 Rybek;\n  - cel C: trafione za pierwszym razem, przedmiot ma C.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T00:02:48+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer.StarterPlayerScripts.Client.OknoUlepszania",
+   "etykieta": "Okno UPGRADE"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
