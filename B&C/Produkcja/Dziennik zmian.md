@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (pięć petów leśnego jajka na próbę w stylu próbnej sowy)
+- **Polecenie Pawła:** „spróbuj pod ten styl zrobić tak z każdym petem lasu” (przy otwartej makiecie karty jajka `assets/makiety/candy-sky/29_jajko_karta.jpg`), potem „pokaż mi każdy model z osobna”.
+- **Co powstało:** `Workspace/PetyLasuProbaPodglad` — rząd pięciu modeli od zera (x 992–1040, z −466), ta sama technika co próbna sowa („chunky toy”), wygląd według ikon z karty jajka: Acorny (peleryna z liścia, drewniany miecz, ząbki), Mossy Snail (gogle, muszla jak koło, grzybek, flaga w szachownicę), Leaf Fox (opaska i kryza z liści, puszysty ogon), Glow Owl (kapelusz czarodzieja z latarenką, monokl, trzy świetliki), Grove Fawn (kryształowe poroże, korona, kryza z liści). 42 / 40 / 48 / 75 / 65 brył. Źródło: `tools/studio/pety_lasu_proba.luau`.
+- **Pod pipeline:** grupy każdego modelu mają atrybut `Kosc` z nazwą kości peta z gry, więc przeniesienie nie zmienia klipów. Świecą tylko latarenka i świetliki sowy oraz czubki poroża jelonka.
+- **Bez generacji** — żadnych obrazków wzorcowych poza makietą karty, którą Paweł miał otwartą.
+- **Po drodze:** pierwszy rząd stanął w tle lasu (na wschód od x 1085) — przeniesiony na wolny pas; poprawione odstające rzęsy i rumieniec jelonka, uszy lisa wyższe z ciemnymi czubkami, usunięty węzeł peleryny z czoła Acorny.
+- **Sprawdzone:** zrzuty każdego modelu z przodu i ze skosu (pięć w raporcie panelu); pokaz kamerą w Play na prośbę Pawła. Tyłów nie oglądałem. **Uwaga:** przy pierwszej próbie podglądu w Play przestawiłem Pawłowi kamerę w trakcie walki — bezczynność postaci i myszy to za mało, przed ruszeniem kamery sprawdzam teraz atrybut `BlokadaWalki`.
+- **Nie rusza:** petów w grze ani starszych podglądów (`PetLasuPodglad`, `PetAcornyV2Podglad`, `PetSowaProbaPodglad`).
+
 ## 2026-12-14 noc · Claude Code u Pawła (miniatura strony gry „LVL 1 → LVL 999”)
 - **Polecenie Pawła:** miniatura gry „catchy”, która mówi, co się robi w grze, z naszymi postaciami; potem: „LVL 1 → LVL 999… kotek bez niczego i potem kotek w unique secie… zaprojektuj coś świetnego w Higgsfieldzie, korzystając z jednej generacji Nano Banana 2.1”.
 - **Wynik (propozycja, czeka na ocenę Pawła):** `assets/makiety/miniatura/miniatura_lvl1_lvl999_v1.jpg` (2752 × 1536) i `…_v1_1920.jpg` (1920 × 1080 do Creator Hub). Po lewej kot rasy Human z bronią startową („LVL 1”), w środku kowadło kuźni ze strzałką, po prawej ten sam kot w secie Unique Smoczy Rycerz Burzy z Mieczem Gromu, odznaka SSS, oszołomiony Leśny Troll, rybki i monety („LVL 999” — prawdziwy limit poziomu w `swiat/stan_gracza/dane.py`). Czytelne w podglądzie 480 × 270.
