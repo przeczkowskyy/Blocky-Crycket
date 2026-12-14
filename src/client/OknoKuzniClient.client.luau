@@ -536,6 +536,7 @@ forgeBtn.Activated:Connect(function()
 end)
 
 ------------------------------------------------------------ strona UPGRADE (OknoUlepszania) i przełączanie stron
+local naUlepszaniu = false
 local Ulepszanie = require(script.Parent:WaitForChild("OknoUlepszania")).zbuduj({
 	strona = stronaUlepszania, Q = Q, scena = scena, L = L, Dane = Dane,
 	dostawca = function()
@@ -548,8 +549,11 @@ local Ulepszanie = require(script.Parent:WaitForChild("OknoUlepszania")).zbuduj(
 		end
 		return zajete
 	end,
+	-- AUTO na stronie UPGRADE kończy się, gdy okno się zamknie albo gracz wróci na FORGE (playtest #16a)
+	widoczna = function(): boolean
+		return r.otwarte() and naUlepszaniu
+	end,
 })
-local naUlepszaniu = false
 local PRZEJSCIE = TweenInfo.new(0.42, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut)
 local function przelacz(ulepszanie: boolean, natychmiast: boolean?)
 	if zajete or naUlepszaniu == ulepszanie then

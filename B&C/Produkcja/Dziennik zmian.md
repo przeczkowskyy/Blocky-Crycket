@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (playtest #16a — AUTO w upgraderze, wdrożone i sprawdzone w Play)
+- Okno UPGRADE: obok węższego UPGRADE niebieska pigułka AUTO (`CandyMale`, bez nowych grafik). Kod napisała druga sesja, sesja główna przejrzała, wdrożyła i sprawdziła w Play.
+- Poprawka Pawła z 15.12 („koło nie znika, póki nie rolnie tego, co gracz chce, ewentualnie przycisk STOP”): okienko koła otwiera się raz na całą serię AUTO. Po pudle koło woła `auto.nastepna` → kolejne „ulepsz” na serwerze → żeton wraca na start i kręci dalej („AUTO - TRY n”, Rybki sumują się). Koniec: cel, czerwony STOP na okienku (bieżące kręcenie dokręca się do końca), za mało Rybek na pełną próbę, odmowa serwera, zamknięte okno. Serwer kuźni bez zmian.
+- Przy okazji: koło pokazuje liczby statystyki z mnożnikiem sprzętu D-272 (jak karta i lista) — wcześniej DMG 14 na kole przy 35 na karcie.
+- Próba w Play: cel S — 4 próby w jednym okienku, STOP, 165 Rybek; cel C — trafione za 1. razem, przedmiot ma C; konsola bez nowych błędów.
+- Pliki: `src/client/OknoUlepszania.luau` (`daneKola`, `proba`, `autoPetla`), `src/client/KoloOcen.luau` (tryb serii: `zagraj`, `odNowa`), `src/client/OknoKuzniClient.client.luau` (`ctx.widoczna`). Notatka: [[Playtest 2026-12-13 — uwagi Pawła]] (#16a odhaczone).
+
 ## 2026-12-14 noc · Claude Code u Pawła (D-276 wdrożone: poziomy umiejętności w walce, węzły Rybek, LUCKY FIND, EGG DEAL i FISH FEAST, napis HOLD TO UPGRADE)
 - Silnik walki: nowe pole `poziomy_umiejetnosci`, stałe `premia_poziomu_umiejetnosci` 0,1 i `poziom_umiejetnosci_maks` 5 (`tools/walka/dane_walki.json` → `src/server/Walka/Dane.luau`), `Statystyki.luau`, `Umiejetnosci.luau`, lustro `tools/walka/silnik.py`, testy i wzorce (624/624 zgodnych, stare 592 walki bez zmian). Pakiety krain i TestWalki2 przebudowane (`--skrypty`); kopia w `ServerScriptService.Server.Walka` (podgląd bohatera) była z 17.11 — uaktualniona.
 - `src/server/SkillSloty.server.luau` (atrybut `SkillLoadoutPoziomy`), `swiat/stan_gracza/zrodla/SerwerStanu.server.luau` (poziomy do opisu bohatera), `swiat/kuznia/zrodla/SerwerKuzni.server.luau` (LUCKY FIND: dodatkowy składnik).

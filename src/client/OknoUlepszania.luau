@@ -11,9 +11,18 @@
 	Wynik losuje SERWER kuźni (swiat/kuznia: „ulepszenie” → plany, „ulepsz” → przebieg rolek); okno tylko go odgrywa
 	na kole (KoloOcen.pokaz) w warstwie scenki.
 
+	AUTO (playtest #16a, Paweł 13.12.2026): niebieska pigułka obok UPGRADE powtarza próby do wybranego celu. Serwer
+	przyjmuje „ulepsz” na JEDNĄ próbę (pudło kończy próbę bez zmian w przedmiocie), więc serię prowadzi klient. Okienko
+	koła otwiera się raz na całą serię (Paweł 14.12: „koło nie znika, póki nie rolnie tego, co gracz chce”): po pudle
+	koło woła auto.nastepna → kolejne „ulepsz” → żeton wraca na start i koło kręci dalej, w tempie AUTO_TEMPO. Limit
+	serwera pilnuje KuzniaSerwer (odstęp 0,27 s między zapytaniami). Na okienku koła stoi czerwony STOP. Koniec: cel
+	osiągnięty, za mało Rybek na pełną próbę (atrybut Gold < kosztMaks), odmowa serwera, STOP (bieżące kręcenie
+	dokręca się do końca) albo zamknięte okno / strona FORGE. Materiałów ulepszenie dziś nie pobiera — gdy serwer
+	zacznie je pobierać, ich brak zatrzyma AUTO jako odmowa serwera.
+
 	M.zbuduj(ctx) → { odswiez = fn }
 	ctx = { strona, Q = fn(x, y) → UDim2 (punkt makiety na stronie), scena, L, Dane, dostawca = fn, ekwipunek, podpowiedz,
-	        say = fn, zajete = fn(bool?) }
+	        say = fn, zajete = fn(bool?), widoczna = fn() → bool (okno otwarte i na stronie UPGRADE; opcjonalne) }
 ]]
 local TS = game:GetService("TweenService")
 local RS = game:GetService("ReplicatedStorage")
@@ -22,6 +31,7 @@ local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local KoloOcen = require(script.Parent:WaitForChild("KoloOcen")) :: any
 
 local M = {}
@@ -32,6 +42,14 @@ local SRODEK = Vector2.new(0.5, 0.5)
 local ZIELONY = Color3.fromRGB(98, 208, 110)
 local NIEB = Rama.NIEB_TXT
 local GRANAT = Rama.GRANAT
+local CZERWONY_CENY = Color3.fromRGB(255, 90, 90)
+local SZARY_GUZIK = Color3.fromRGB(175, 185, 195)
+local AUTO_TEMPO = 1.6 -- koło w AUTO kręci się szybciej niż przy ręcznym UPGRADE
+
+local Players = game:GetService("Players")
+local function zloto(): number
+	return tonumber(Players.LocalPlayer:GetAttribute("Gold")) or 0
+end
 
 local function rozm(w: number, h: number): UDim2
 	return UDim2.fromOffset(w, h)
@@ -152,13 +170,20 @@ function M.zbuduj(ctx: any): any
 	local sumOpis = Rama.tresc(karta, "", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(234, 76), Size = rozm(420, 24), ZIndex = 5 }, 21)
 	local sumElem = { sumIkona, sumNazwa, sumTeraz, sumWart, sumCel, sumPotem }
 
-	local upBtn = L.zielonyGuzik(strona, "", { Name = "Upgrade", AnchorPoint = SRODEK, Position = Q(1474, 778), Size = rozm(436, 96), ZIndex = 4 }, 50)
-	local upLbl = Rama.napis(upBtn, "UPGRADE", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(46, 46), Size = rozm(230, 54),
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 6 }, 50, 4)
-	local cenaLbl = Rama.napis(upBtn, "", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(366, 48), Size = rozm(100, 44),
-		TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 6 }, 40, 3)
+	-- UPGRADE węższy niż na makiecie (304 zamiast 436), żeby obok zmieścił się AUTO (playtest #16a)
+	local upBtn = L.zielonyGuzik(strona, "", { Name = "Upgrade", AnchorPoint = SRODEK, Position = Q(1396, 778), Size = rozm(304, 96), ZIndex = 4 }, 50)
+	local upLbl = Rama.napis(upBtn, "UPGRADE", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(26, 46), Size = rozm(142, 50),
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 6 }, 42, 4)
+	local cenaLbl = Rama.napis(upBtn, "", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(244, 48), Size = rozm(70, 40),
+		TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 6 }, 36, 3)
 	new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Menu.Rybka, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
-		Position = UDim2.fromOffset(396, 48), Size = rozm(50, 50), ZIndex = 6 }, upBtn)
+		Position = UDim2.fromOffset(272, 48), Size = rozm(44, 44), ZIndex = 6 }, upBtn)
+	-- AUTO: pigułka małych elementów Candy (CandyMale, Kit.Male.Pigulka) — niebieska AUTO, w trakcie czerwona STOP
+	local autoBtn = Male.pigulka(strona, "Niebieska", { Name = "Auto", AnchorPoint = SRODEK, Position = Q(1627, 778), Size = rozm(142, 84), ZIndex = 4 },
+		"ImageButton")
+	local autoLbl = Rama.napis(autoBtn, "AUTO", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.74, 0.56),
+		ZIndex = 6 }, 38, 3.5)
+	Rama.sprezyna(autoBtn)
 
 	-- miętowa pigułka podpowiedzi z arkusza (KuzInfo)
 	local zasada = Rama.plytka(strona, KZ.Info, { Position = Q(760, 868), Size = rozm(936, 48), ZIndex = 4 }, nil, 48 / KZ.Info[3])
@@ -171,6 +196,26 @@ function M.zbuduj(ctx: any): any
 	local plan: any = nil -- odpowiedź serwera „ulepszenie” dla wybranego przedmiotu
 	local stat: string? = nil
 	local cel: string? = nil
+	-- trwające AUTO: { uid, stat, cel, prob = liczba prób, wydane = Rybki, stop = bool } albo nil
+	local auto: any = nil
+
+	-- okno otwarte i na stronie UPGRADE (bez ctx.widoczna: ScreenGui włączony i strona na swoim miejscu)
+	local function widoczna(): boolean
+		if ctx.widoczna then
+			return ctx.widoczna() == true
+		end
+		local sg = strona:FindFirstAncestorOfClass("ScreenGui")
+		if sg and not sg.Enabled then
+			return false
+		end
+		return math.abs(strona.Position.X.Scale) < 0.01
+	end
+	-- zmiana przedmiotu, statystyki albo celu w trakcie AUTO zatrzymuje je (bieżące koło dokręca się do końca)
+	local function zatrzymajAuto()
+		if auto then
+			auto.stop = true
+		end
+	end
 
 	local function planStatystyki(id: string?): any
 		for _, s in ipairs(plan and plan.statystyki or {}) do
@@ -241,6 +286,7 @@ function M.zbuduj(ctx: any): any
 				if #(s.cele or {}) == 0 then
 					return ctx.say("This stat is at the top grade")
 				end
+				zatrzymajAuto()
 				stat = s.id
 				local pierwszy = s.cele[1]
 				cel = pierwszy and pierwszy.ocena or nil
@@ -305,16 +351,25 @@ function M.zbuduj(ctx: any): any
 			sumOpis.TextColor3 = GRANAT
 			cenaLbl.Text = Liczby.skrot(c.kosztMaks)
 			-- za mało Rybek na wszystkie rolki — cena czerwona, jak na FORGE i ENCHANT (playtest #31, Paweł 14.12.2026)
-			local ma = tonumber(game:GetService("Players").LocalPlayer:GetAttribute("Gold")) or 0
-			cenaLbl.TextColor3 = if ma < c.kosztMaks then Color3.fromRGB(255, 90, 90) else Color3.new(1, 1, 1)
+			cenaLbl.TextColor3 = if zloto() < c.kosztMaks then CZERWONY_CENY else Color3.new(1, 1, 1)
 		else
 			sumOpis.Text = if wybrany then (if plan then "Pick a stat and a goal" else "The forge server is needed") else "Pick an item on the left"
 			sumOpis.TextColor3 = NIEB
 			cenaLbl.Text = ""
 		end
+		if auto then
+			-- między próbami AUTO karta mówi, która to próba i ile Rybek już poszło
+			sumOpis.Text = string.format("AUTO to %s  -  try %d  -  %s fish spent", tostring(auto.cel), auto.prob, Liczby.skrot(auto.wydane))
+			sumOpis.TextColor3 = GRANAT
+		end
 		local gotowe = c ~= nil
-		upBtn.ImageColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(175, 185, 195)
-		upLbl.TextColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
+		upBtn.ImageColor3 = if gotowe and not auto then Color3.new(1, 1, 1) else SZARY_GUZIK
+		upLbl.TextColor3 = if gotowe and not auto then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
+		-- AUTO / STOP (po wciśnięciu STOP szary, aż bieżąca próba się skończy)
+		Male.ustawKolor(autoBtn, if auto then "Czerwona" else "Niebieska")
+		autoLbl.Text = if auto then "STOP" else "AUTO"
+		autoBtn.ImageColor3 = if (auto and not auto.stop) or (not auto and gotowe) then Color3.new(1, 1, 1) else SZARY_GUZIK
+		autoLbl.TextColor3 = if (auto and not auto.stop) or (not auto and gotowe) then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
 		local start = if plan and plan.start and plan.start ~= "obecna" then tostring(plan.start) else "your grade"
 		zasadaLbl.Text = if plan and koszt > 0
 			then string.format("Each roll starts at %s and costs %s fish  -  a miss ends the try  -  your item is never lost", start,
@@ -393,6 +448,7 @@ function M.zbuduj(ctx: any): any
 				if ctx.zajete() then
 					return
 				end
+				zatrzymajAuto()
 				wybrany = p
 				L.sound("tick", 0.3, 1.2)
 				wczytajPlan()
@@ -433,6 +489,7 @@ function M.zbuduj(ctx: any): any
 			if not celPlanu(s, st.o) then
 				return ctx.say(if indeks(st.o) <= indeks(s.ocena) then "Pick a grade above the current one" else "Not available")
 			end
+			zatrzymajAuto()
 			cel = st.o
 			L.sound("tick", 0.3, 0.9 + indeks(st.o) * 0.06)
 			rysujWybrany()
@@ -440,7 +497,168 @@ function M.zbuduj(ctx: any): any
 	end
 
 	------------------------------------------------------------ UPGRADE → serwer losuje, koło odgrywa
+	-- liczba statystyki tak, jak liczy ją walka (D-272: × mnożnik sprzętu; blok tarczy bez zmian) — koło pokazuje
+	-- te same liczby co karta i lista statystyk
+	local function wWalce(id: string, v: any): any
+		if type(v) ~= "number" or id == "tarcza" or not (okPodp and Podpowiedz and Podpowiedz.wWalce) then
+			return v
+		end
+		return Podpowiedz.wWalce(id, v)
+	end
+	-- dane dla KoloOcen.pokaz z odpowiedzi serwera „ulepsz” (w) dla statystyki s i celu c
+	local function daneKola(s: any, c: any, w: any, autoDane: any?): any
+		-- wartość statystyki przy każdej ocenie, do której koło dojdzie (z planów celów)
+		local wartosci = {}
+		for _, x in ipairs(s.cele or {}) do
+			wartosci[x.ocena] = wWalce(s.id, x.potem)
+		end
+		local wy = wyglad(s.id)
+		return {
+			przebieg = w.przebieg or {},
+			cel = c.ocena,
+			obecna = w.obecna or s.ocena,
+			sukces = w.sukces == true,
+			nazwa = SKROT[s.id] or s.id,
+			skrot = SKROT[s.id] or s.id,
+			kolor = if wy then Color3.fromHex(wy.hex) else nil,
+			ikonaStat = wy,
+			teraz = wWalce(s.id, w.teraz or s.wartosc),
+			potem = wWalce(s.id, w.potem or c.potem),
+			wartosci = wartosci,
+			procent = s.id == "tarcza",
+			kosztRolki = w.kosztRolki or (plan and plan.kosztRolki),
+			ikony = { KuzniaPoswiata = L.Icons.KuzniaPoswiata, KuzniaRozblysk = L.Icons.KuzniaRozblysk, Rybka = Kit.Menu.Rybka },
+			tempo = if autoDane then AUTO_TEMPO else nil,
+			auto = autoDane,
+		}
+	end
+
+	-- Ręczne UPGRADE: „ulepsz” na serwerze, koło odgrywa przebieg, okno się odświeża.
+	-- Wstrzymuje wątek do końca animacji i odświeżenia. → odpowiedź serwera albo nil i tekst odmowy.
+	local function proba(uid: string, s: any, c: any): (any?, string?)
+		local D = ctx.dostawca()
+		if not D.ulepsz then
+			return nil, "Upgrading needs the forge server"
+		end
+		ctx.zajete(true)
+		local w = D.ulepsz(uid, s.id, c.ocena)
+		if not w.ok then
+			ctx.zajete(false)
+			return nil, w.tekst or "Cannot upgrade"
+		end
+		local ok, blad = pcall(KoloOcen.pokaz, ctx.scena, daneKola(s, c, w, nil))
+		if not ok then
+			warn("[OknoUlepszania] " .. tostring(blad))
+		end
+		-- serwer już zapisał wynik — egzemplarz trafia do EQ także wtedy, gdy animacja się wywróciła
+		if w.sukces and w.przedmiot and ctx.ekwipunek then
+			ctx.ekwipunek.zKuzni(w.przedmiot)
+		end
+		ctx.zajete(false)
+		odswiez()
+		return w, nil
+	end
+
 	upBtn.Activated:Connect(function()
+		if ctx.zajete() or not wybrany or auto then
+			return
+		end
+		local s = planStatystyki(stat)
+		local c = celPlanu(s, cel)
+		if not s or not c then
+			return
+		end
+		local uid = wybrany.uid
+		task.spawn(function()
+			local _, tekst = proba(uid, s, c)
+			if tekst then
+				ctx.say(tekst)
+			end
+		end)
+	end)
+
+	------------------------------------------------------------ AUTO: próby do wybranego celu (playtest #16a)
+	-- Paweł 14.12.2026: „koło nie znika, póki nie rolnie tego, co gracz chce, ewentualnie przycisk STOP”. Okienko koła
+	-- otwiera się raz na całą serię: po pudle koło samo prosi o następną próbę (auto.nastepna), żeton wraca na start
+	-- i kręci dalej. Koniec: cel osiągnięty, STOP (bieżące kręcenie dokręca się do końca), za mało Rybek na pełną próbę,
+	-- odmowa serwera albo zamknięte okno.
+	local function autoPetla(a: any)
+		local koniec: string? = nil
+		local s = planStatystyki(a.stat)
+		local c = celPlanu(s, a.cel)
+		local D = ctx.dostawca()
+		local function ile(n: number): string
+			return string.format("%d tr%s  -  %s fish", n, if n == 1 then "y" else "ies", Liczby.skrot(a.wydane))
+		end
+		-- jedna próba na serwerze; nil, gdy seria ma się skończyć (powód w `koniec`)
+		local function zapytaj(): any?
+			if a.stop then
+				koniec = "AUTO stopped after " .. ile(a.prob)
+				return nil
+			end
+			if not widoczna() then
+				return nil -- okno zamknięte albo strona FORGE: bez komunikatu
+			end
+			if zloto() < c.kosztMaks then
+				koniec = string.format("AUTO stopped: not enough fish (a try needs %s)", Liczby.skrot(c.kosztMaks))
+				return nil
+			end
+			local w = D.ulepsz(a.uid, s.id, c.ocena)
+			if not w.ok then
+				koniec = w.tekst or "AUTO stopped"
+				return nil
+			end
+			a.prob += 1
+			a.wydane += tonumber(w.koszt) or 0
+			if w.sukces then
+				-- serwer już zapisał wynik — egzemplarz trafia do EQ od razu
+				if w.przedmiot and ctx.ekwipunek then
+					ctx.ekwipunek.zKuzni(w.przedmiot)
+				end
+				koniec = string.format("Grade %s after %s", tostring(a.cel), ile(a.prob))
+			end
+			return w
+		end
+		ctx.zajete(true)
+		if s and c and D.ulepsz then
+			local w = zapytaj()
+			if w then
+				local ok, blad = pcall(KoloOcen.pokaz, ctx.scena, daneKola(s, c, w, {
+					proba = a.prob,
+					stop = function()
+						a.stop = true
+					end,
+					nastepna = function(): any?
+						local w2 = zapytaj()
+						return if w2 then { przebieg = w2.przebieg or {}, proba = a.prob } else nil
+					end,
+				}))
+				if not ok then
+					warn("[OknoUlepszania] " .. tostring(blad))
+				end
+			end
+		else
+			koniec = "AUTO stopped"
+		end
+		ctx.zajete(false)
+		auto = nil
+		odswiez()
+		rysujPodsumowanie()
+		if koniec then
+			ctx.say(koniec)
+		end
+	end
+
+	autoBtn.Activated:Connect(function()
+		if auto then
+			-- STOP między próbami (w trakcie próby okno zasłania koło — tam jest jego własny STOP)
+			if not auto.stop then
+				auto.stop = true
+				L.sound("tick", 0.3, 0.8)
+				rysujPodsumowanie()
+			end
+			return
+		end
 		if ctx.zajete() or not wybrany then
 			return
 		end
@@ -449,51 +667,17 @@ function M.zbuduj(ctx: any): any
 		if not s or not c then
 			return
 		end
-		local D = ctx.dostawca()
-		if not D.ulepsz then
+		if not ctx.dostawca().ulepsz then
 			return ctx.say("Upgrading needs the forge server")
 		end
-		ctx.zajete(true)
-		local w = D.ulepsz(wybrany.uid, s.id, c.ocena)
-		if not w.ok then
-			ctx.zajete(false)
-			return ctx.say(w.tekst or "Cannot upgrade")
+		if zloto() < c.kosztMaks then
+			return ctx.say(string.format("Not enough fish (a try needs %s)", Liczby.skrot(c.kosztMaks)))
 		end
-		-- wartość statystyki przy każdej ocenie, do której koło dojdzie (z planów celów)
-		local wartosci = {}
-		for _, x in ipairs(s.cele or {}) do
-			wartosci[x.ocena] = x.potem
-		end
-		local wy = wyglad(s.id)
-		task.spawn(function()
-			local ok, blad = pcall(KoloOcen.pokaz, ctx.scena, {
-				przebieg = w.przebieg or {},
-				cel = c.ocena,
-				obecna = w.obecna or s.ocena,
-				sukces = w.sukces == true,
-				nazwa = SKROT[s.id] or s.id,
-				skrot = SKROT[s.id] or s.id,
-				kolor = if wy then Color3.fromHex(wy.hex) else nil,
-				ikonaStat = wy,
-				teraz = w.teraz or s.wartosc,
-				potem = w.potem or c.potem,
-				wartosci = wartosci,
-				procent = s.id == "tarcza",
-				kosztRolki = w.kosztRolki or plan.kosztRolki,
-				ikony = { KuzniaPoswiata = L.Icons.KuzniaPoswiata, KuzniaRozblysk = L.Icons.KuzniaRozblysk, Rybka = Kit.Menu.Rybka },
-			}, function()
-				if w.sukces and w.przedmiot and ctx.ekwipunek then
-					ctx.ekwipunek.zKuzni(w.przedmiot)
-				end
-				ctx.zajete(false)
-				odswiez()
-			end)
-			if not ok then
-				warn("[OknoUlepszania] " .. tostring(blad))
-				ctx.zajete(false)
-				odswiez()
-			end
-		end)
+		local a = { uid = wybrany.uid, stat = s.id, cel = c.ocena, prob = 0, wydane = 0, stop = false }
+		auto = a
+		L.sound("tick", 0.3, 1.3)
+		rysujPodsumowanie()
+		task.spawn(autoPetla, a)
 	end)
 
 	return { odswiez = odswiez }

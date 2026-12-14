@@ -22,7 +22,11 @@
 	M.pokaz(warstwa, dane, poKoncu?)                        odgrywa losowanie; WSTRZYMUJE wątek do końca animacji
 		dane = { przebieg, cel, obecna, sukces, nazwa = "Intelligence", kolor = Color3 (barwa statystyki),
 		         teraz = 2, potem = 5, wartosci = { [ocena] = liczba }? (wartość statystyki przy danej ocenie),
-		         procent = true?, kosztRolki = 15, ikony = { KuzniaPoswiata, KuzniaRozblysk, Rybka }, tempo = 1 }
+		         procent = true?, kosztRolki = 15, ikony = { KuzniaPoswiata, KuzniaRozblysk, Rybka }, tempo = 1,
+		         auto = { proba = 3, stop = fn, nastepna = fn() → { przebieg, proba }? }? (AUTO, playtest #16a: zamiast
+		         pigułek zasad numer próby i czerwony STOP. Okienko zostaje na całą serię: po pudle koło woła
+		         auto.nastepna (wstrzymuje wątek na zapytanie do serwera); tabela = kolejna próba w tym samym okienku
+		         (żeton wraca na start), nil = koniec serii. STOP woła auto.stop — bieżące kręcenie dokręca się do końca) }
 ]]
 local TS = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
@@ -208,15 +212,43 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	end
 	napis(tytul, "UPGRADING " .. string.upper(tostring(d.skrot or d.nazwa or "STAT")), { AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(if d.ikonaStat then 0.56 else 0.5, 0.46), Size = UDim2.fromScale(0.7, 0.54), ZIndex = Z + 9 }, 3.5)
-	-- pigułki zasad na dole: trafienie podnosi ocenę, pudło kończy próbę, przedmiot zostaje
-	for i, z in ipairs({ { "HIT = GRADE UP", Kit.Okna.Sklep.Kup }, { "MISS = ROLL ENDS, ITEM SAFE", Kit.Kuznia.Pigulka } }) do
+	-- pigułki zasad na dole: trafienie podnosi ocenę, pudło kończy próbę, przedmiot zostaje. W AUTO (playtest #16a):
+	-- z lewej numer próby, z prawej czerwony STOP (okno kuźni jest wtedy zasłonięte, więc STOP musi być tutaj)
+	local A = d.auto
+	local dol = if A then { { "AUTO  -  TRY " .. tostring(A.proba or 1), Kit.Kuznia.Pigulka } }
+		else { { "HIT = GRADE UP", Kit.Okna.Sklep.Kup }, { "MISS = ROLL ENDS, ITEM SAFE", Kit.Kuznia.Pigulka } }
+	if A then
+		-- czerwona pigułka małych elementów Candy (CandyMale: kawałki ImageRect, bo 9-slice ucina dół niskich pigułek)
+		local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
+		local stop = Male.pigulka(okno, "Czerwona", { Name = "Stop", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(602, OK_H - 66),
+			Size = UDim2.fromOffset(300, 60), ZIndex = Z + 8 }, "ImageButton")
+		local stopNapis = napis(stop, "STOP", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.56),
+			ZIndex = Z + 9 }, 3)
+		stop.Activated:Connect(function()
+			if not stop.Active then
+				return
+			end
+			stop.Active = false
+			stop.ImageColor3 = Color3.fromRGB(175, 185, 195)
+			stopNapis.Text = "STOPPING"
+			dzwiek("tick", 0.3, 0.8)
+			if A.stop then
+				A.stop()
+			end
+		end)
+	end
+	local napisProby: TextLabel? = nil -- „AUTO - TRY n”, zmienia się przy każdej próbie serii
+	for i, z in ipairs(dol) do
 		local cz = z[2]
 		local pg = new("ImageLabel", { BackgroundTransparency = 1, Image = cz[1], ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Rect.new(cz[3] // 2 - 2, cz[3] // 2 - 2, cz[2] - cz[3] // 2 + 2, cz[3] // 2 + 2), SliceScale = 52 / cz[3],
 			-- nad dolną krawędzią okienka, nie na niej (glitch z podglądu 9.12)
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(if i == 1 then 230 else 602, OK_H - 66), Size = UDim2.fromOffset(350, 52),
 			ZIndex = Z + 8 }, okno)
-		napis(pg, z[1], { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.5), ZIndex = Z + 9 }, 2.5)
+		local t = napis(pg, z[1], { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.5), ZIndex = Z + 9 }, 2.5)
+		if A and i == 1 then
+			napisProby = t
+		end
 	end
 
 	------------------------------------------------------------ scena koła
@@ -547,10 +579,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end)
 		Debris:AddItem(t, 0.95)
 	end
-	local function wynikNapis(tekst: string, barwa: Color3)
+	local function wynikNapis(tekst: string, barwa: Color3): TextLabel
 		local t = napis(kolo, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(128)), Size = UDim2.fromOffset(px(760), px(150)),
 			TextColor3 = barwa, Rotation = -4, ZIndex = Z + 9 }, px(10))
 		podskok(new("UIScale", {}, t), 0.2, 0.4)
+		return t
 	end
 
 	barwaLuku(start)
@@ -558,6 +591,41 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 
 	------------------------------------------------------------ rolki
 	local kier = 1
+	local smieci: { Instance } = {} -- napisy po pudle (MISS!, ITEM KEEPS), sprzątane przed następną próbą serii AUTO
+	-- AUTO: koło wraca do stanu startu próby (przedmiot po pudle się nie zmienił, więc start, cel i liczby te same)
+	local function odNowa(nowy: { any })
+		for _, o in ipairs(smieci) do
+			o:Destroy()
+		end
+		table.clear(smieci)
+		przebieg = nowy
+		kier = 1
+		zeton.ImageColor3 = BIALY
+		zeton.ImageTransparency = 0
+		zeton.Rotation = 0
+		zeton.Position = UDim2.fromOffset(C, ZY)
+		ustawZeton(start)
+		zeton.Size = UDim2.fromOffset(0, ZWYS)
+		TS:Create(zeton, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Size = UDim2.fromOffset(szerZetonu(start), ZWYS) }):Play()
+		napisGrade.Visible = true
+		szansaNapis.Text = ""
+		szansaNapis.Visible, szansaPodpis.Visible = true, true
+		for o, sz in pairs(szczeble) do
+			M.ustaw(sz.plakietka, o)
+			M.przygas(sz.plakietka, sz.nr ~= 0)
+			sz.skala.Scale = if sz.nr == 0 then 1.25 else 1
+		end
+		postep.Size = UDim2.fromOffset(0, 22)
+		postep.Visible = true
+		lukH.Value = 0
+		barwaLuku(start)
+		TS:Create(blask, TweenInfo.new(0.3), { ImageColor3 = kolor, ImageTransparency = 0.62 }):Play()
+		promienie.ImageColor3 = kolor
+		iPiguly, biezaca = iOb, d.teraz
+	end
+
+	-- jedna próba: rolki po kolei aż do pudła albo celu, potem finał → true, gdy doszło do celu
+	local function zagraj(): boolean
 	local dotarl, pudlo = false, false
 	for nr, p in ipairs(przebieg) do
 		local kNa = M.KOLORY[p.na] or BIALY
@@ -725,7 +793,7 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end
 		postep.Visible = false
 		task.wait(0.5)
-		wynikNapis("MISS!", CZERWONY)
+		table.insert(smieci, wynikNapis("MISS!", CZERWONY))
 		-- statystyka wraca do stanu sprzed próby
 		if iPiguly ~= iOb then
 			M.ustaw(pigOcena, obecna)
@@ -742,10 +810,30 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 			TextColor3 = NIEB_TXT, ZIndex = Z + 6 }, px(5))
 		local stara = M.plakietka(kolo, tostring(d.obecna or start), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(540)),
 			Size = UDim2.fromOffset(px(240), px(130)), ZIndex = Z + 6 }, px(8))
+		table.insert(smieci, info)
+		table.insert(smieci, stara)
 		podskok(new("UIScale", {}, stara), 0.1, 0.35)
 		podskok(new("UIScale", {}, info), 0.1, 0.35)
 		podskok(pigSkala, 1.1, 0.35)
-		task.wait(1.7 / tempo)
+		-- w serii AUTO krótsza pauza po pudle: zaraz kręci następna próba
+		task.wait((if A and A.nastepna then 1.0 else 1.7) / tempo)
+	end
+	return dotarl
+	end
+
+	-- AUTO: po pudle następna próba w tym samym okienku, aż do celu, STOP albo końca serii
+	local dotarl = zagraj()
+	while not dotarl and A and A.nastepna do
+		local nowy = A.nastepna()
+		if type(nowy) ~= "table" or type(nowy.przebieg) ~= "table" or #nowy.przebieg == 0 then
+			break
+		end
+		odNowa(nowy.przebieg)
+		if napisProby then
+			napisProby.Text = "AUTO  -  TRY " .. tostring(nowy.proba or "")
+		end
+		task.wait(0.4 / tempo)
+		dotarl = zagraj()
 	end
 
 	for _, c in ipairs(polaczenia) do
