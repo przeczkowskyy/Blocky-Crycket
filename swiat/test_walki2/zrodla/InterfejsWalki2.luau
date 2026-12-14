@@ -772,9 +772,9 @@ function Interfejs:_przelicz()
 			zajete = wstawka.Height * f
 		end
 	end
-	-- 10.12: pigułki LV / rangi stoją na górnej krawędzi karty (wystają ok. 0,026 kadru nad nią) — pod paskiem
-	-- Roblox karty schodzą o tyle niżej, żeby zakładki nie wchodziły na pasek (0,032 = 34 z 216 jednostek karty × 0,2)
-	self.gornyMargines = math.max(0.045, (zajete + 4) / kadrWys + (if zajete > 0 then 0.032 else 0))
+	-- 10.12: pigułki LV / rangi stoją na górnej krawędzi karty (wystają nad nią) — pod paskiem Roblox karty schodzą
+	-- o tyle niżej, żeby zakładki nie wchodziły na pasek (14.12, #22: 0,041 = 44 z 216 jednostek karty × 0,2)
+	self.gornyMargines = math.max(0.045, (zajete + 4) / kadrWys + (if zajete > 0 then 0.041 else 0))
 	for strona, p in self.paski do
 		p.tabliczka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines)
 	end
@@ -796,6 +796,16 @@ function Interfejs:_przelicz()
 		-- 10.12: końce wstęgi Candy wystają ok. 0,9 jej wysokości — na dole wstęga węższa, żeby nie sięgała przycisków
 		self.umiejetnosc.Position = UDim2.fromScale(if self.wstegaNaDole then 0.235 else 0.5, if self.wstegaNaDole then 0.905 else 0.3)
 		self.umiejetnosc.Size = UDim2.fromScale(if self.wstegaNaDole then 0.36 else 0.4, if self.wstegaNaDole then 0.08 else 0.07)
+	end
+	-- 14.12.2026 (Paweł, playtest #22: „napis DEFEAT zakrywa paski życia i znak VS”): okno wyniku zaczyna się pod
+	-- kartami walczących i pigułką TURN (dół kart = górny margines + 0,2 kadru; zmierzone w Play: karty do 168 px, TURN do
+	-- 170 px, wstęga od 179 px przy kadrze 682 px); wstęga tytułu ma górę na 0,04 wysokości okna, dół okna najwyżej
+	-- 0,975 kadru. Gdy miejsca brak (pasek Roblox u góry), okno maleje (z 0,76 kadru).
+	if self.wynik and self.wynik.uchwyt then
+		local gora = self.gornyMargines + 0.215
+		local wys = math.min(0.76, (0.975 - gora) / 0.96)
+		self.wynik.uchwyt.Size = UDim2.fromScale(0.9, wys)
+		self.wynik.uchwyt.Position = UDim2.fromScale(0.5, gora + 0.46 * wys)
 	end
 	-- napisy nad postaciami nie wchodzą na tabliczki ani na wstęgę
 	self.gornaGranicaNapisow = math.max(0.35, self.gornyMargines + 0.31)
@@ -846,7 +856,10 @@ local KOLOR_RANGI = { rzadki = "Niebieska", straznik = "Fioletowa", pojedynek = 
 local TAB_W, TAB_H = 778, 216
 local PROPORCJE_TABLICZKI = TAB_W / TAB_H
 local WYS_TABLICZKI = 0.2 -- ułamek wysokości kadru
-local NAGLOWEK = { x = 222, xMaks = 764, y = 24, h = 64, yPig = -34, pigH = 66, odstep = 10, szerLv = 150, szerRangi = 150 }
+-- 14.12.2026 (Paweł, playtest #22: „plakietki LV / BOSS zasłaniają litery GOBLIN WARRIOR, GROVE GUARDIAN”): nazwa
+-- zeszła niżej (y 24 → 32, wysokość 64 → 58, dół 90 — tor paska od 100), pigułki wyżej (yPig −34 → −44, dół 22), między
+-- nimi 10 jednostek odstępu; pigułki wystają teraz 44 z 216 jednostek nad tabliczkę (0,041 kadru)
+local NAGLOWEK = { x = 222, xMaks = 764, y = 32, h = 58, yPig = -44, pigH = 66, odstep = 10, szerLv = 150, szerRangi = 150 }
 
 -- prostokąt w pikselach karty (od zewnętrznej krawędzi) → Position, Size w ułamkach tabliczki
 local function prostokat(lewa: boolean, x: number, y: number, w: number, h: number): (UDim2, UDim2)

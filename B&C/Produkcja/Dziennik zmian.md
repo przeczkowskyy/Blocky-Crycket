@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #22 ekran walki, #31 ceny w Rybkach u kowala i maga)
+- #22 (D-275 — plik Karola): plakietki LV / BOSS nie zasłaniają już nazw (nazwa niżej, pigułki wyżej), okno VICTORY! / DEFEAT pod kartami walczących — paski życia i VS widoczne. `swiat/test_walki2/zrodla/InterfejsWalki2.luau`, wdrożone `zbuduj.py --skrypty`.
+- #31 (druga sesja + wdrożenie): FORGE i ENCHANT z ceną w Rybkach z serwera, czerwona przy braku Rybek; koło ocen czerwone przy braku. `src/client/KuzniaSerwer.luau`, `OknoKuzniClient.client.luau`, `OknoEnchanteraClient.client.luau`, `OknoUlepszania.luau`.
+- Sprawdzone w Play (próba bez zapisu). Nowa sprawa: nazwy broni z kuźni po polsku w oknie maga. Notatki: [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #14a — liczby statystyk niżej)
 - Paweł: „14a dalej lekko za wysoko ale reszta okej” (#7.2 i #8a przyjęte). Liczby na kartach statystyk EQ obniżone: `StatValue` Position Y 0,2 → 0,27 w `src/gui/EquipmentPanel.model.json` i `tools/eq_candy_build_gui.py`; w Studio zmienione tylko położenie (z punktem cofania). Sprawdzone w Play (świeży Wojownik): cyfry na jednej linii z nazwami.
 - Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#14a).

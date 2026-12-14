@@ -6,7 +6,7 @@
 	- Lewy panel: WEAPONS / ARMOR (ARMOR otwiera menu kołowe z rodzajami zbroi) i katalog rodzaju — zdobyte w ramce
 	  najlepszej wykutej rzadkości, niezdobyte jako kontur pod „?”; pod spodem „Found x / y”.
 	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), pasek szczęścia
-	  z koniczyną, szanse rzadkości, licznik, zielony FORGE i niebieski „?” z prawdziwymi szansami.
+	  z koniczyną, szanse rzadkości, licznik, zielony FORGE z ceną w Rybkach (od 14.12) i niebieski „?” z prawdziwymi szansami.
 	- Prawy panel LOOT: składniki gracza (+szczęście, xN); kliknięcie wrzuca sztukę, kliknięcie gniazda ją oddaje.
 	- FORGE: okno znika, gra scenka kowala, bęben z rzadkościami, mocniejsza animacja przy Epic i wyżej, karta wyniku.
 	Dane z serwera kuźni (swiat/kuznia, KuzniaSerwer), a gdy go nie ma — z atrapy. Otwieranie: HUD „Forge”, E przy
@@ -196,8 +196,34 @@ for i, rz in ipairs(Dane.Rzadkosci) do
 	szanseLbl[rz.id] = p:FindFirstChild("Napis") :: TextLabel
 end
 local licznik = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(945, 766), Size = rozm(400, 30), TextColor3 = NIEB, ZIndex = 4 }, 24)
-local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(905, 848), Size = rozm(330, 88), ZIndex = 4 }, 52)
+-- 14.12.2026: guzik szerszy o 50 px w lewo (prawa krawędź bez zmian), żeby obok napisu zmieściła się cena
+local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(880, 848), Size = rozm(380, 88), ZIndex = 4 }, 52)
 local forgeLbl = forgeBtn:FindFirstChild("Napis") :: TextLabel
+-- Cena wykucia w Rybkach na guziku (Paweł 14.12.2026, playtest #31: „u kowala nie pokazuje rybek oraz u maga tak samo,
+-- ile trzeba za wykucie, enchant”): napis FORGE w lewo, z prawej liczba (Liczby.skrot) i rybka z HUD (Kit.Menu.Rybka).
+-- Cena z serwera (KuzniaSerwer.kosztWykucia — tabela koszty.wykucie z odpowiedzi „stan”, kraina wsadu jak na serwerze);
+-- pusty wsad albo atrapa — sam napis FORGE. Za mało Rybek (atrybut Gold, z którego serwer pobiera opłatę) — liczba czerwona.
+local forgeCena = Rama.napis(forgeBtn, "", { Name = "Cena", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.8, 0.47),
+	Size = UDim2.fromScale(0.3, 0.5), TextXAlignment = Enum.TextXAlignment.Right, Visible = false, ZIndex = 6 }, 40, 3)
+local forgeRybka = new("ImageLabel", { Name = "Rybka", BackgroundTransparency = 1, Image = Kit.Menu.Rybka, ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = SRODEK, Position = UDim2.fromScale(0.88, 0.48), Size = UDim2.fromScale(0.13, 0.62), Visible = false, ZIndex = 6 }, forgeBtn)
+local CZERWONY_CENY = Color3.fromRGB(255, 90, 90)
+local kosztForge: number? = nil
+local function ustawCeneForge(koszt: number?)
+	kosztForge = koszt
+	local jest = koszt ~= nil
+	forgeCena.Visible, forgeRybka.Visible = jest, jest
+	forgeLbl.Position = if jest then UDim2.fromScale(0.29, 0.46) else UDim2.fromScale(0.5, 0.46)
+	forgeLbl.Size = if jest then UDim2.fromScale(0.42, 0.6) else UDim2.fromScale(0.8, 0.6)
+	if koszt then
+		forgeCena.Text = Liczby.skrot(koszt)
+		local ma = tonumber(player:GetAttribute("Gold")) or 0
+		forgeCena.TextColor3 = if ma < koszt then CZERWONY_CENY else Color3.new(1, 1, 1)
+	end
+end
+player:GetAttributeChangedSignal("Gold"):Connect(function()
+	ustawCeneForge(kosztForge)
+end)
 local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = KZ.GuzikNiebieski[1], ScaleType = Enum.ScaleType.Fit,
 	AutoButtonColor = false, AnchorPoint = SRODEK, Position = Q(1138, 848), Size = rozm(78, 78), ZIndex = 4 }, stronaKuzni)
 Rama.napis(pytajnik, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.6, 0.6), ZIndex = 5 }, 46, 3)
@@ -257,6 +283,8 @@ local function rysujSrodek()
 	local gotowe = sztuk >= Dane.MIN
 	forgeBtn.ImageColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(175, 185, 195)
 	forgeLbl.TextColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
+	-- cena wykucia (playtest #31): kraina wsadu wybiera stawkę, więc cena pojawia się od pierwszej sztuki w gniazdach
+	ustawCeneForge(if sztuk > 0 and Dostawca.kosztWykucia then (Dostawca.kosztWykucia(w)) else nil)
 	local rd = Dane.RodzajPoId[rodzaj]
 	-- miecz-sylwetka z grafiki Candy dla broni; dla zbroi — sylwetka rodzaju, rozjaśniona do błękitu
 	if rodzaj == "Weapon" then

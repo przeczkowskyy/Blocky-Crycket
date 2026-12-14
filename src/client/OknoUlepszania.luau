@@ -295,6 +295,9 @@ function M.zbuduj(ctx: any): any
 			sumOpis.Text = string.format("%d roll%s in a row  -  %s to reach %s", c.rolek, if c.rolek == 1 then "" else "s", procent(c.szansa), c.ocena)
 			sumOpis.TextColor3 = GRANAT
 			cenaLbl.Text = Liczby.skrot(c.kosztMaks)
+			-- za mało Rybek na wszystkie rolki — cena czerwona, jak na FORGE i ENCHANT (playtest #31, Paweł 14.12.2026)
+			local ma = tonumber(game:GetService("Players").LocalPlayer:GetAttribute("Gold")) or 0
+			cenaLbl.TextColor3 = if ma < c.kosztMaks then Color3.fromRGB(255, 90, 90) else Color3.new(1, 1, 1)
 		else
 			sumOpis.Text = if wybrany then (if plan then "Pick a stat and a goal" else "The forge server is needed") else "Pick an item on the left"
 			sumOpis.TextColor3 = NIEB

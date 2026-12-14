@@ -4,7 +4,8 @@
 
 	- Lewy panel YOUR WEAPONS: bronie gracza w ramkach rzadkości (ikonka zaklęcia w rogu), puste kafle do 12,
 	  pod spodem „WEAPONS ONLY · N owned”. Kliknięcie kładzie broń na stół; prawy przycisk / przytrzymanie — menu kołowe.
-	- Środek: fioletowa scena ze stołem i kręgiem runicznym (EncScena), broń unosi się nad kręgiem, nazwa i ENCHANT.
+	- Środek: fioletowa scena ze stołem i kręgiem runicznym (EncScena), broń unosi się nad kręgiem, nazwa i ENCHANT
+	  (od 14.12 z ceną w Rybkach broni na stole).
 	- Prawa strona: CURRENT SPELL (ikona, nazwa z tierem, rzadkość, opis, „a new spell replaces it”) i SPELL CHANCES
 	  (szanse rzadkości zaklęcia), pod nimi ODDS (prawdziwe szanse, makieta 30: karty WHICH SPELL i WHICH TIER, monety
 	  tierów, karta o szczęściu) i SPELLS (księga zaklęć, makieta 31: dwie kolumny kart z paskiem rzadkości i monetami).
@@ -123,6 +124,31 @@ local guzik = new("ImageButton", { Name = "Enchant", BackgroundTransparency = 1,
 	AnchorPoint = SRODEK, Position = P(1004, 812), Size = rozm(460, 460 * EG[3] / EG[2]), ZIndex = 5 }, panel)
 local guzikLbl = Rama.napis(guzik, "ENCHANT", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.62, 0.6), ZIndex = 6 }, 56, 4.5)
 Rama.sprezyna(guzik)
+-- Cena zaklęcia w Rybkach na guziku (Paweł 14.12.2026, playtest #31: „u kowala nie pokazuje rybek oraz u maga tak samo,
+-- ile trzeba za wykucie, enchant”): napis ENCHANT w lewo, z prawej liczba (Liczby.skrot) i rybka z HUD (Kit.Menu.Rybka).
+-- Cena to `koszt` broni z odpowiedzi „stan” serwera enchantera (L.planZaklecia — ta sama stawka koszty.zaklecie, którą
+-- serwer pobiera); bez broni na stole albo w atrapie — sam napis. Za mało Rybek (atrybut Gold) — liczba czerwona.
+local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local guzikCena = Rama.napis(guzik, "", { Name = "Cena", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.83, 0.47),
+	Size = UDim2.fromScale(0.2, 0.52), TextXAlignment = Enum.TextXAlignment.Right, Visible = false, ZIndex = 6 }, 40, 3)
+local guzikRybka = new("ImageLabel", { Name = "Rybka", BackgroundTransparency = 1, Image = Kit.Menu.Rybka, ScaleType = Enum.ScaleType.Fit,
+	AnchorPoint = SRODEK, Position = UDim2.fromScale(0.89, 0.47), Size = UDim2.fromScale(0.11, 0.62), Visible = false, ZIndex = 6 }, guzik)
+local kosztZaklecia: number? = nil
+local function ustawCeneZaklecia(koszt: number?)
+	kosztZaklecia = koszt
+	local jest = koszt ~= nil
+	guzikCena.Visible, guzikRybka.Visible = jest, jest
+	guzikLbl.Position = if jest then UDim2.fromScale(0.38, 0.46) else UDim2.fromScale(0.5, 0.46)
+	guzikLbl.Size = if jest then UDim2.fromScale(0.5, 0.6) else UDim2.fromScale(0.62, 0.6)
+	if koszt then
+		guzikCena.Text = Liczby.skrot(koszt)
+		local ma = tonumber(player:GetAttribute("Gold")) or 0
+		guzikCena.TextColor3 = if ma < koszt then Color3.fromRGB(255, 90, 90) else Color3.new(1, 1, 1)
+	end
+end
+player:GetAttributeChangedSignal("Gold"):Connect(function()
+	ustawCeneZaklecia(kosztZaklecia)
+end)
 
 ------------------------------------------------------------ prawa strona: obecne zaklęcie, szanse, ODDS, SPELLS
 local function karta(y0: number, y1: number, naglowek: string): GuiObject
@@ -321,6 +347,7 @@ local function rysuj()
 	nazwaLbl.TextColor3 = if rzp then rzp.kolor:Lerp(Color3.new(1, 1, 1), 0.2) else Color3.new(1, 1, 1)
 	guzik.ImageColor3 = if p then Color3.new(1, 1, 1) else Color3.fromRGB(175, 185, 195)
 	guzikLbl.TextColor3 = if p then Color3.new(1, 1, 1) else Color3.fromRGB(225, 228, 232)
+	ustawCeneZaklecia(if p and type(p.koszt) == "number" then p.koszt else nil) -- cena zaklęcia tej broni (playtest #31)
 
 	-- CURRENT SPELL
 	for _, c in ipairs(zakIkona:GetChildren()) do

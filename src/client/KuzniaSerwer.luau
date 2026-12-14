@@ -17,6 +17,7 @@
 
 	K.dostepny(czekaj?) -> boolean
 	K.stan() / K.wykuj(rodzaj, wsad) / K.zaloz(uid) / K.zdejmij(uid)       — kuźnia
+	K.kosztWykucia(wsad) -> koszt?, kraina?                                — cena wykucia w Rybkach (z odpowiedzi „stan”)
 	K.ulepszenie(uid) / K.ulepsz(uid, statystyka, ocena)                  — oceny statystyk na kole (D-245)
 	K.enchanter.stan() / .zaklnij(indeks) / .cenaSprzedazy(p) / .sprzedaj(i) — enchanter
 	K.synchronizujEkwipunek(Stan) — wczytuje egzemplarze z serwera do EQ i pilnuje zakładania/zdejmowania
@@ -210,6 +211,42 @@ function K.stan(): any
 	end
 	return { ok = true, katalog = katalog, skladniki = skladniki, przedmioty = przedmioty, rybki = w.rybki, tokeny = w.tokeny,
 		koszty = w.koszty, zalozone = w.zalozone }
+end
+
+-- Cena wykucia w Rybkach dla wsadu (Paweł 14.12.2026, playtest #31: „u kowala nie pokazuje rybek […] ile trzeba za
+-- wykucie”). Liczby z ostatniej odpowiedzi „stan” serwera: koszty = D.koszty.wykucie (ta sama tabela, z której
+-- L.ocena bierze opłatę), kraina składnika z listy składników serwera, kolejność krain z jego `krainy` (nr). Kraina
+-- wybierana jak L.krainaWykucia: najwięcej sztuk, remis — wcześniejsza kraina. Pusty wsad albo brak serwera → nil.
+function K.kosztWykucia(wsad: { [string]: number }): (number?, string?)
+	local st = K.ostatniStan
+	if type(st) ~= "table" or type(st.koszty) ~= "table" then
+		return nil, nil
+	end
+	local krainaSkl: { [string]: string } = {}
+	for _, s in ipairs(st.skladniki or {}) do
+		krainaSkl[s.id] = s.kraina
+	end
+	local ile: { [string]: number } = {}
+	for id, n in pairs(wsad) do
+		local sk = Dane.SkladnikPoId[id]
+		local k = krainaSkl[id] or (sk and sk.kraina)
+		if k and type(n) == "number" and n > 0 then
+			ile[k] = (ile[k] or 0) + n
+		end
+	end
+	local nrKrainy = type(st.krainy) == "table" and st.krainy or Dane.NrKrainy
+	local best, bestn, bestnr = nil, 0, math.huge
+	for k, n in pairs(ile) do
+		local nr = tonumber(nrKrainy[k]) or 99
+		if n > bestn or (n == bestn and nr < bestnr) then
+			best, bestn, bestnr = k, n, nr
+		end
+	end
+	local koszt = best and st.koszty[best]
+	if type(koszt) ~= "number" then
+		return nil, best
+	end
+	return koszt, best
 end
 
 local function szanseOkna(sz: any): { [string]: number }
