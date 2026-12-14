@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-231824-b0c8",
+ "tytul": "Playtest #14b i #19: podpowiedzi statystyk z walki",
+ "opis_md": "Playtest #14b i #19 zrobione.\n\n**Podpowiedzi statystyk w EQ** zaczynają się prawdziwą liczbą z walki (ten sam silnik co serwer, z przedmiotami, drzewkiem i petami):\n- STR: przedział ciosu (np. 39-47)\n- CON: HP w walce\n- INT: ile magii pochłania na cios + moc umiejętności\n- DEX: unik %\n- LUCK: krytyk % i mnożnik krytyka\n- ARM: ile fizycznych obrażeń pochłania na cios + szansa bloku\n\n**Karta przedmiotu** (też karta wyniku FORGE i okno UPGRADE) pokazuje broń, pancerz i statystyki sprzętu x2,5 (mnożnik sprzętu D-272 Karola), czyli tyle, ile przedmiot daje w walce. Biżuteria bez zmian.\n\nDowód: karta założonej broni 19-24 = broń 21,5 z serwera x rozrzut 0,9-1,1; pancerz katalogowy 4 -> 10.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T23:18:24+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui/EquipmentPanel",
+   "etykieta": "Okno EQ"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
