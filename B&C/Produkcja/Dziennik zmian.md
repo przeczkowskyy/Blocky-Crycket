@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 noc · Claude Code u Karola (publikacja wersji 1325: pusty start, szczęście do pierwszej broni)
+- **Szczęście początkującego do pierwszej broni** (`swiat/stan_gracza`, zastrzeżenie agenta wg D-114 do pustego startu): przy pustym zestawie startowym gracz bez poradnika po pierwszej wygranej tracił szczęście i bez broni wygrywał ze slime'em 2. poziomu tylko 7–28% walk. Teraz wzmocnienie trwa, dopóki gracz nie ma broni ze źródła sprzętu (kowal, kuźnia); flaga `poczatek.do_pierwszej_broni` w `dane.py`, warunek w `SerwerStanu.server.luau` (`listaModow`), test 8r w `test_stanu.py` (62/62).
+- **Dane walki Bagna i Dżungli** przeliczone po zmianie drzewka Pawła (D-276) i wdrożone. Pułapka: `generuj_dane.py --sprawdz` porównuje bajty, więc przywrócenie pliku przez git (inne końce linii) daje „NIEAKTUALNE”; trzeba uruchomić generator jeszcze raz.
+- **Sprawdzone:** próba kowala w Play 13 OK, 0 błędów; `publikacja_bc --sprawdz` 24/24.
+- **Opublikowane:** wersja 1325 ze znacznikiem `2026-12-15 00:45:51 wydanie, publikacja`, potem próby przywrócone (kontrola w Studio zgodna). W wydaniu: D-272, pusty start, szczęście do pierwszej broni, tarcza, król przy bramie z jednym zdaniem o porwanym kocie, zmiany Pawła do #14c i #16a. Poradnik v2 poza wydaniem (tylko u Karola w Studio).
+- Uwaga dla Pawła: publikacja o 0:46 objęła stan Studio z tej chwili; jeśli Twoi agenci wdrożyli już coś z D-277–D-279, to weszło. Po skończeniu budowy warto opublikować jeszcze raz.
+- Notatki: [[Zadania]], raport dnia w panelu.
+
 ## 2026-12-15 · Claude Code u Pawła (playtest #17 zamknięty)
 - Paweł 15.12: „17 odznacz” — uwaga #17 (kowal: 5 wykuć dało ten sam przedmiot) zamknięta; sprawdzenie z 14.12 wykazało pech, nie błąd losowania.
 - Notatki: [[Playtest 2026-12-13 — uwagi Pawła]].
