@@ -35,6 +35,8 @@
    "z_sr": -700.0,
    "pole": 30.0,
    "rekwizyty_wzoru": true,
+   "korytarz": {"x": [1059.5, 1114.0], "z": [-706.2, -693.8], "y_max": 7.0},
+   "_opis_korytarz": "14.12.2026: przejście pieszo z miasteczka do Lasu (D-170) — od wrót Bramy Leśnej do polany przybycia, oś z -700, pół szerokości 6,2 (jak test 6b w swiat/brama_klodka/testy/test_brama.py). Nowe części Candy z kolizją nie mogą tu stać — latarnia z 11.12 stała w korytarzu (playtest Pawła 13.12: postać blokuje się w scenie bramy).",
    "_opis_rekwizyty_wzoru": "Donice i drogowskaz przy wejściu — te same miejsca co w podglądzie Pawła (odcinek podglądu to dokładnie ten kawałek mapy gry). Sznury chorągiewek Pawła wisiały nad polanami walki, więc kraina dostaje własne (choragiewki_krainy: tylko tam, gdzie wszystkie części przechodzą zasady pasa)."
   },
   "bagno": {"wlaczony": true, "kontener": "BagnoPas", "z_sr": -700.0, "pole": 30.0, "rekwizyty_wzoru": false},

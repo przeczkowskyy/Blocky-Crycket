@@ -359,25 +359,8 @@ pp.RequiresLineOfSight = false
 pp.ClickablePrompt = true
 pp.Enabled = false
 pp.Parent = k
-local etykieta = Instance.new("BillboardGui")
-etykieta.Name = "Tabliczka"
-etykieta.Size = UDim2.fromOffset(190, 44)
-etykieta.StudsOffset = Vector3.new(0, 4, 0)
-etykieta.MaxDistance = 60
-etykieta.AlwaysOnTop = false
-etykieta.Parent = k
-local et = Instance.new("TextLabel")
-et.Size = UDim2.fromScale(1, 1)
-et.BackgroundColor3 = Color3.fromRGB(27, 24, 38)
-et.BackgroundTransparency = 0.2
-et.TextColor3 = Color3.fromRGB(190, 255, 170)
-et.Font = Enum.Font.FredokaOne
-et.TextScaled = true
-et.Text = "TOWN  (E)"
-et.Parent = etykieta
-local rr = Instance.new("UICorner")
-rr.CornerRadius = UDim.new(0, 10)
-rr.Parent = et
+-- 14.12.2026: bez napisu „TOWN (E)” nad kamieniem (playtest Pawła 13.12, uwaga 3a) — zostaje podpowiedź E
+-- „Return Stone / Return to town” (ProximityPrompt wyżej); stary BillboardGui „Tabliczka” zdejmuje przebudowa kontenera
 local n = 0
 for _, d in f:GetDescendants() do
 	if d:IsA("BasePart") then n += 1 end

@@ -277,7 +277,19 @@ def zastosuj(cz, biom, S=None, naruszenia=None):
 
     # globalne wartości odcinka w module Pawła → kraina (DZ = 0: mapa gry stoi na swoim miejscu)
     GJ.X0, GJ.X1, GJ.DZ, GJ.Z_SR, GJ.POLE = x0, x1, 0.0, z_sr, pole
+    korytarz = B.get("korytarz")                                    # przejście pieszo z miasteczka (brama_klodka test 6b)
+
+    def w_korytarzu(c):
+        if not korytarz or (len(c) > 15 and int(c[15]) & 1):          # tylko części z kolizją
+            return False
+        from swiat.las_pas.zasady import aabb
+        lo, hi = aabb(c)
+        (x0k, x1k), (z0k, z1k) = korytarz["x"], korytarz["z"]
+        return lo[0] < x1k and hi[0] > x0k and lo[2] < z1k and hi[2] > z0k and lo[1] < korytarz["y_max"] and hi[1] > 0.65
+
     def zle(c, g):
+        if "/Candy/" in g and w_korytarzu(c):
+            return True
         if not naruszenia:
             return False
         n = naruszenia(c, g)

@@ -406,6 +406,39 @@ function K.graj(D, b, krol, opcje)
 		hum:MoveTo(cel)
 		local tm = os.clock()
 		local zaKotem = poziomo(cel - hrp.Position)
+		-- 14.12.2026 (playtest Pawła 13.12, uwaga 12: „postać blokuje się o ścianę”): kot, który utknął na przeszkodzie
+		-- między sobą a kłódką (rekwizyt, róg muru, król), dawniej wpychał się w nią do końca limitu 3 s, a potem
+		-- przeskakiwał pod bramę. Teraz po ok. 0,45 s bez ruchu daleko od celu części na linii biegu tracą kolizję —
+		-- tylko u tego gracza (postać jest fizyką klienta) i tylko na czas biegu — i kot biegnie dalej.
+		local zdjete = {}
+		local probowano = false
+		local function zdejmijPrzeszkody(h: Vector3)
+			local params = RaycastParams.new()
+			params.FilterType = Enum.RaycastFilterType.Exclude
+			local pomin = { hrp.Parent }
+			if zamek and zamek.dziurka then
+				table.insert(pomin, zamek.dziurka)
+			end
+			params.FilterDescendantsInstances = pomin
+			local kier = Vector3.new(cel.X - h.X, 0, cel.Z - h.Z)
+			if kier.Magnitude < 0.1 then
+				return
+			end
+			for _, dy in { -1.2, 0, 1.2 } do
+				for _ = 1, 4 do
+					local r = workspace:Raycast(h + UP * dy, kier, params)
+					local c = r and r.Instance
+					if not (c and c:IsA("BasePart")) then
+						break
+					end
+					params:AddToFilter(c)
+					if c.CanCollide and c.Size.Magnitude < 80 then
+						table.insert(zdjete, { czesc = c, bylo = true })
+						c.CanCollide = false
+					end
+				end
+			end
+		end
 		while os.clock() - tm < 3.0 do
 			local h = hrp.Position
 			local reszta = (Vector3.new(h.X, 0, h.Z) - Vector3.new(cel.X, 0, cel.Z)).Magnitude
@@ -415,10 +448,22 @@ function K.graj(D, b, krol, opcje)
 			-- 5. płynnie za kotem w biegu, kadr dalej i wyżej; cel ujęcia = kłódka przed kotem
 			ujecie(CFrame.lookAt(h - zaKotem * 9.5 + zaKotem:Cross(UP) * 3.5 + UP * 5, h + zaKotem * 5 + UP * 2.6), 4, 55)
 			local v = hrp.AssemblyLinearVelocity
-			if reszta < 1.5 or (os.clock() - tm > 0.6 and Vector3.new(v.X, 0, v.Z).Magnitude < 1 and reszta < 4) then
+			local wPoziomie = Vector3.new(v.X, 0, v.Z).Magnitude
+			if not probowano and os.clock() - tm > 0.45 and wPoziomie < 2 and reszta > 3 then
+				probowano = true
+				zdejmijPrzeszkody(h)
+				kont:SetAttribute("ScenkaPrzeszkody", #zdjete)
+				hum:MoveTo(cel)
+			end
+			if reszta < 1.5 or (os.clock() - tm > 0.6 and wPoziomie < 1 and reszta < 4) then
 				break
 			end
 			RunService.Heartbeat:Wait()
+		end
+		for _, z in zdjete do
+			if z.czesc.Parent then
+				z.czesc.CanCollide = z.bylo
+			end
 		end
 		hum.WalkSpeed = predkosc
 		hum:MoveTo(hrp.Position)
