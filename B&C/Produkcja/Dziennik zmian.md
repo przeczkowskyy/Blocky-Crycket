@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (playtest #23 — cennik sprzedaży przedmiotów, analiza bez wdrożenia)
+- Nowa notatka [[Sprzedaż przedmiotów — cennik (propozycja)]] (status propozycja). Zawiera: skąd gracz ma przedmioty i który serwer jest ich właścicielem (kuźnia, biżuteria, kowal, łup z walk) oraz zarobek z walk na krainę z modelu `dlugosc_z_plikow.py` (Las ok. 57 Rybek na walkę, Bagno ok. 157, Dżungla ok. 350; ok. 160 tys. na przejście, ok. 90 tys. zostaje). Do tego trzy warianty cennika jako ułamek kosztu wykucia lub ceny sakwy z mnożnikiem ocen (rekomendacja B: średnio ok. 24%, przez całą grę ok. 7% zarobku z walk) i projekt wdrożenia w 8 punktach.
+- Najważniejsze ustalenie: plecak kuźni (80 egzemplarzy) zapełnia się w Dżungli przy ok. 140 wykuciach na przejście, więc bez sprzedaży kuźnia zaczyna odmawiać.
+- Kod gry bez zmian, Studio nieużywane. Dopisek pod #23 w [[Playtest 2026-12-13 — uwagi Pawła]]. Pytanie do Pawła (wariant cennika, biżuteria, łup kowala) jest w notatce, w rozdziale „Do ustalenia”.
+
 ## 2026-12-15 · Claude Code u Pawła (playtest #14c — plakietki ocen na karcie YOU GOT kuźni)
 - Karta wyniku wykucia: wiersz statystyki jak w biżuterii — plakietka oceny (`Kit.Kuznia.Ocena`, ocena z `oceny` egzemplarza), skrót (DMG, ARM, BLOCK, STR…), liczba, ikonka, wyśrodkowane. Wcześniej był sam skrót i liczba bez oceny.
 - Dowód w Play: Pokrywka od Garnka (Epic) — D BLOCK 5%, S CON 5, SSS LUCK 10; konsola bez nowych błędów.

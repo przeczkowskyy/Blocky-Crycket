@@ -2394,3 +2394,12 @@ Gra: bc
 
 Szczegóły: punkt #34 w [[Playtest 2026-12-13 — uwagi Pawła]] (symulacja agenta Pawła; mieszanka walk 85/12/3 zwykłe/rzadkie/Strażnik to założenie). Propozycja agenta: (f), najtańsza zmiana to (g) — jedna tabela w `swiat/kuznia/ustawienia.json`. Przy okazji do poprawy: okno kuźni (`src/shared/KuzniaDane.luau`) liczy LUCK bez połówki za składnik z niższej krainy, a serwer ją stosuje — gracz widzi wyższe szanse niż prawdziwe.
 **Odpowiedź:**
+
+## 225. Paweł: cennik sprzedaży przedmiotów — który wariant wdrożyć?
+- Playtest #23: SELL w EQ dziś „SOON”; plecak kuźni (80) zapełnia się w ok. ¼ Dżungli i kuźnia odmawia.
+- (B, rekomendacja) ok. 24% kosztu wykucia: Common z Lasu 15, Legendary z Dżungli 540 Rybek; (A) ok. 13%, jak pety; (C) ok. 38%.
+- Biżuteria w pierwszej wersji: tak czy nie (agent: później)? Łup kowala: wyłączyć zamiast sprzedawać zapasy (agent: wyłączyć)?
+Gra: bc
+
+Szczegóły: [[Sprzedaż przedmiotów — cennik (propozycja)]] (model ekonomii drugiej sesji, 15.12: sprzedaż w każdym wariancie traci Rybki względem kucia; przez całą grę daje ok. 4 / 7 / 12% zarobku z walk). Najpierw kuźnia, potem ewentualnie biżuteria; potwierdzenie przy Epic i wyżej sprawdza serwer.
+**Odpowiedź:**
