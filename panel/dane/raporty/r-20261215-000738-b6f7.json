@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-000738-b6f7",
+ "tytul": "#14c Karta YOU GOT kuźni: plakietki ocen",
+ "opis_md": "**#14c — plakietki ocen na karcie YOU GOT po wykuciu.** Każda statystyka na karcie wyniku ma teraz ten sam wiersz co w biżuterii: plakietkę oceny, skrót, liczbę i ikonkę. DMG broni pokazuje ocenę obrażeń.\n\nDowód z Play: Pokrywka od Garnka (Epic) ma D BLOCK 5%, S CON 5 i SSS LUCK 10.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T00:07:38+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer.StarterPlayerScripts.Client.OknoKuzniClient",
+   "etykieta": "Karta wyniku kuźni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
