@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (sowa na próbę w naszym stylu, bez referencji)
+- **Polecenie Pawła:** „spróbuj na próbę zrobić nowy model peta sowy w naszym stylu, bez referencji, tylko w naszym stylu”.
+- **Co powstało:** `Workspace/PetSowaProbaPodglad` (x 1052, z −438, obok Acorny v2) — „Moon Owl”: 56 brył, głowa ok. połowy wysokości, kremowa maska w kształcie serca, duże złote oczy, grube piórka uszne i skrzydła, jeden akcent — złoty półksiężyc na obroży. Jedna paleta, SmoothPlastic, bez Neonu; grupy pod kości sowy z gry (Glowa, Tulow, SkrzydloL/P, PiorkoL/P). Źródło: `tools/studio/pet_sowa_proba.luau`.
+- **Bez generacji:** żadnego obrazka wzorcowego ani Higgsfield — zasady z `tools/studio/pet_acorny_v2.luau` („chunky toy”).
+- **Nie rusza:** sowy z gry (`swiat/postacie/swietlikowka.py`) ani jej podglądu w `PetLasuPodglad`. To poglądówka do oceny, nie pet w grze.
+- **Sprawdzone:** dwa zrzuty z gry (przód i skos) w raporcie panelu. Tyłu i boku nie oglądałem.
+
 ## 2026-12-14 noc · Claude Code u Pawła (poprawki z playtestu po kolei: #1)
 - **Skąd:** Paweł: „zacznijmy od listy zadań, po kolei robić, podsumowanie pod każdym poleceniem: co zrobiłeś i jak, jak działa, dowody ze Studio”. Podsumowania są pod każdą uwagą w [[Playtest 2026-12-13 — uwagi Pawła]].
 - **#1 czerwone piksele w łapce:** gumka procy (Beamy) zostawała włączona, gdy broń jest schowana w świecie (D-244); to samo groziło cięciwie łuku i efektom legend. `src/client/KotRasySwiatClient.client.luau` chowa teraz też Beamy, cząsteczki, smugi i światła broni. Sprawdzone w Play (konto próbne, Goblin + Scout): przed `Enabled=true` i czerwone „V”, po `Enabled=false` i pusta łapka.

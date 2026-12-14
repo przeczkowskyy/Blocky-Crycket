@@ -1,0 +1,25 @@
+{
+ "id": "r-20261214-210717-2f7b",
+ "tytul": "Pet: sowa na próbę w naszym stylu (Moon Owl, bez referencji)",
+ "opis_md": "**Co zobaczysz**\n- W Studio stoi `Workspace/PetSowaProbaPodglad` (obok Acorny v2): nowa sowa „Moon Owl” zbudowana od zera, bez obrazka wzorcowego.\n- Zasady naszego stylu: głowa ok. połowy wysokości, grube bryły bez cienkich elementów, jedna paleta, jeden akcent (złoty półksiężyc na obroży), ciemny obrys.\n- Grupy modelu odpowiadają kościom sowy z gry, więc da się ją przenieść do petów bez zmiany animacji.\n\n**Do oceny**\n- Czy w tym kierunku robimy kolejne pety i co poprawić (kolory, oczy, akcent).\n\n**Czego to nie zmienia**\n- Sowa z gry zostaje bez zmian — to tylko poglądówka. Tyłu i boku modelu nie oglądałem.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-14T21:07:17+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/PetSowaProbaPodglad",
+   "etykieta": "Sowa na próbę"
+  },
+  {
+   "typ": "plik",
+   "cel": "tools/studio/pet_sowa_proba.luau",
+   "etykieta": "Źródło modelu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

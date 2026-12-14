@@ -7,6 +7,7 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Paweł: ocenić próbną sowę `Workspace/PetSowaProbaPodglad` (Moon Owl, bez referencji) — czy w tym kierunku robimy kolejne pety · Paweł · #mały #gra/bc
 - [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): sloty umiejętności w oknie ekwipunku — dziś 3 sloty wybiera się w drzewku (D-232); Karol: „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też są zakładane” · Paweł · #wysoki #gra/bc
