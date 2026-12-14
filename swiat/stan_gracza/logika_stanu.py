@@ -256,6 +256,42 @@ def czysty_wydatek(D, info):
     return {"ile": int(ile), "zrodlo": info["zrodlo"], "cel": info["cel"]}, "ok"
 
 
+def czysty_bon(D, info):
+    """Bon poradnika (14.12.2026, swiat/poradnik — prototyp u Karola): SterowanieSerwera("bon", gracz, {zrodlo, cel, s})
+    → kopia albo (None, powód). Jedna darmowa akcja: następny wydatek gracza z tego źródła na ten cel przechodzi z kwotą
+    0. Źródło z listy D["wydatki"]["zrodla"], cel = nazwa, s = całkowite sekundy ważności 1..D["bony"]["maks_s"];
+    maks (opcjonalnie) = największa kwota, którą bon pokrywa (np. jedna sakwa, nie dziesięć)."""
+    if not isinstance(info, dict):
+        return None, "zly_bon"
+    if not isinstance(info.get("zrodlo"), str) or info["zrodlo"] not in D["wydatki"]["zrodla"]:
+        return None, "zle_zrodlo"
+    if not nazwa_ok(D, info.get("cel")):
+        return None, "zly_cel"
+    s = info.get("s")
+    if not _calkowita(s, D["bony"]["maks_s"]) or s < 1:
+        return None, "zly_czas"
+    w = {"zrodlo": info["zrodlo"], "cel": info["cel"], "s": int(s)}
+    maks = info.get("maks")
+    if maks is not None:
+        if not _calkowita(maks, D["wydatki"]["kwota_maks"]) or maks < 1:
+            return None, "zla_kwota"
+        w["maks"] = int(maks)
+    return w, "ok"
+
+
+def bon_pasuje(bon, wydatek, teraz):
+    """Czy bon {zrodlo, cel, wazny_do, maks?} pokrywa wydatek {zrodlo, cel, ile} w chwili teraz (zegar jak wazny_do)."""
+    if not isinstance(bon, dict) or not isinstance(wydatek, dict):
+        return False
+    do_kiedy = bon.get("wazny_do")
+    if not _liczba(do_kiedy) or not _liczba(teraz):
+        return False
+    maks = bon.get("maks")
+    if maks is not None and (not _liczba(wydatek.get("ile")) or wydatek["ile"] > maks):
+        return False
+    return bon.get("zrodlo") == wydatek.get("zrodlo") and bon.get("cel") == wydatek.get("cel") and teraz <= do_kiedy
+
+
 def czysty_przychod(D, info):
     """Sygnał Pety "przychod" (25.11.2026, zagroda petów): {ile, zrodlo, cel} → kopia albo (None, powód). Bez zaufania
     do wołającego: kwota całkowita 1..kwota_maks, źródło z listy D["przychody"]["zrodla"], cel = nazwa z liter, cyfr

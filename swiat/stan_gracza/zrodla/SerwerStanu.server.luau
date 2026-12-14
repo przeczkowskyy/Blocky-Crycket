@@ -65,6 +65,9 @@
 		                            gatunek, poziom }) → { ok = true } | { ok = false, powod }
 		SterowanieSerwera:Invoke("stan", gracz?) | ("zgodnosc") | ("publikuj", gracz?) | ("bohater", gracz?)
 		                  | ("przyznaj", gracz, lup) — testy (przyznaj pokazuje łup od razu)
+		                  | ("bon", gracz, { zrodlo, cel, s, maks? } | nil) — 14.12.2026, bon poradnika (swiat/poradnik, prototyp
+		                    tylko u Karola): następny wydatek gracza z tego źródła na ten cel (WydajZloto albo Pety "kup")
+		                    przechodzi z kwotą 0, a bon znika; nil zdejmuje bony gracza; bon tylko w pamięci, najwyżej s s
 		                  | ("nagroda", gracz, lup, zrodlo) — nagroda spoza walki (zrodlo z D.nagrody.zrodla, np. „Questy”):
 		                    bez premii peta i Kowala i bez liczników walk (30.11.2026)
 		ZapisAdmina:Invoke("kopie" | "nowa_gra" | "przywroc", gracz) — 5.12.2026, panel admina (swiat/panel_admina):
@@ -135,7 +138,8 @@ end
 kontener:SetAttribute("SerwerStanuGotowy", false)
 for _, n in { "LicznikLupow", "LicznikPokazan", "LicznikAwansow", "LicznikBohaterow", "LicznikOdmow",
 	"LicznikWydatkow", "LicznikPetow", "LicznikKar", "LicznikModyfikatorow", "LicznikDanychPakietow",
-	"LicznikPrzyznanychPunktow", "LicznikRozdanychPunktow", "LicznikCofnietychPunktow", "LicznikGemowStraznika" } do
+	"LicznikPrzyznanychPunktow", "LicznikRozdanychPunktow", "LicznikCofnietychPunktow", "LicznikGemowStraznika",
+	"LicznikBonow" } do
 	kontener:SetAttribute(n, 0)
 end
 
@@ -790,6 +794,21 @@ local function publikujPety(gracz: Player)
 	gracz:SetAttribute(D.pety.atrybut_aktywnego, p.pety.aktywny)
 end
 
+-- bon poradnika (14.12.2026, swiat/poradnik — prototyp tylko u Karola): [gracz] = { [zrodlo/cel] = bon } — jedna
+-- darmowa akcja; bon pasujący do wydatku znika przy pierwszym wydatku (przeterminowany też znika, ale nie obniża kwoty)
+local bony = {}
+
+local function zuzyjBon(gracz: any, w: any): boolean
+	local lista = bony[gracz]
+	local klucz = w.zrodlo .. "/" .. w.cel
+	local bon = lista and lista[klucz]
+	if bon == nil then
+		return false
+	end
+	lista[klucz] = nil
+	return L.bonPasuje(bon, w, os.time())
+end
+
 local function wydajZloto(gracz: any, info: any)
 	if not graczOk(gracz) then
 		return { ok = false, powod = "zly_gracz" }
@@ -797,6 +816,10 @@ local function wydajZloto(gracz: any, info: any)
 	local w, powod = L.czystyWydatek(D, info)
 	if not w then
 		return { ok = false, powod = powod }
+	end
+	if zuzyjBon(gracz, w) then
+		w.ile = 0
+		dolicz("LicznikBonow")
 	end
 	-- łup zakończonej walki najpierw do atrybutów: gracz wydaje to, co widzi w HUD
 	publikuj(gracz, true, D.publikacja.min_s)
@@ -1541,6 +1564,7 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	modyfikatory[gracz] = nil
 	znane[gracz] = nil
 	ostatniePokaz[gracz] = nil
+	bony[gracz] = nil
 end)
 
 -- zamknięcie serwera: ostatni zapis i zwolnienie sesji wszystkich graczy (ponowienia jak przy wyjściu), najwyżej
@@ -1767,6 +1791,27 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 			publikuj(g, true, 0)
 		end
 		return w
+	elseif polecenie == "bon" then
+		-- bon poradnika (14.12.2026): tylko ten gracz (bez „pierwszego gracza” zamiast niego) i tylko w pamięci serwera
+		if typeof(a) ~= "Instance" or g ~= a then
+			return { ok = false, powod = "zly_gracz" }
+		end
+		if b == nil then
+			bony[g] = nil
+			return { ok = true, bony = 0 }
+		end
+		local bon, powod = L.czystyBon(D, b)
+		if not bon then
+			return { ok = false, powod = powod }
+		end
+		local lista = bony[g] or {}
+		bony[g] = lista
+		lista[bon.zrodlo .. "/" .. bon.cel] = { zrodlo = bon.zrodlo, cel = bon.cel, wazny_do = os.time() + bon.s, maks = bon.maks }
+		local ile = 0
+		for _ in lista do
+			ile += 1
+		end
+		return { ok = true, bony = ile }
 	end
 	warn(P .. "SterowanieSerwera: nieznane polecenie " .. tostring(polecenie))
 	return nil

@@ -10,6 +10,8 @@
 
 	Przebieg (wszystko lokalnie u gracza, jedno ujęcie po drugim):
 		1. gracz podchodzi do króla z wykrzyknikiem (D.krol.zasieg_startu) — sterowanie i kamera przechodzą na scenkę;
+		1b. (14.12.2026, D-274) król z bliska mówi jedno zdanie o porwanej kotce — napis w dolnym pasie kinowym
+		   (D.teksty.krol_kotka, D.krol.kotka_s; pusty tekst = bez tego ujęcia);
 		2. król odwraca się do kota, sięga za plecy, pokazuje klucz (dymek TAKE THIS KEY!), bierze zamach i rzuca;
 		3. klucz leci łukiem, kot łapie go obiema łapami (GOT IT!) — w tej chwili klient prosi serwer o klucz
 		   („kluczOdKrola”: klucz przyznaje król, nie serwer po 5 s); kot unosi klucz i biegnie pod kłódkę;
@@ -192,6 +194,54 @@ function K.odleglosc(krol)
 	return (Vector3.new(hrp.Position.X, 0, hrp.Position.Z) - Vector3.new(krol.cf.Position.X, 0, krol.cf.Position.Z)).Magnitude
 end
 
+-- napis w dolnym pasie kinowym (14.12.2026, zdanie króla o porwanej kotce — D-274): litery wchodzą po kolei, po czasie
+-- napis gaśnie; bez pasów (kino nil) — na dole ekranu w osobnym ScreenGui
+local function podpis(kino, tekst, czas)
+	local rodzic = kino and kino.gui
+	local wlasny = nil
+	if not (rodzic and rodzic.Parent) then
+		local pg = gracz:FindFirstChildOfClass("PlayerGui")
+		if not pg then
+			return
+		end
+		wlasny = Instance.new("ScreenGui")
+		wlasny.Name = "BramaPodpis"
+		wlasny.IgnoreGuiInset = true
+		wlasny.DisplayOrder = 46
+		wlasny.ResetOnSpawn = false
+		wlasny.Parent = pg
+		rodzic = wlasny
+	end
+	local l = Instance.new("TextLabel")
+	l.Name = "Podpis"
+	l.BackgroundTransparency = 1
+	l.AnchorPoint = Vector2.new(0.5, 0.5)
+	l.Position = UDim2.fromScale(0.5, 1 - Kot.PASEK / 2)
+	l.Size = UDim2.fromScale(0.86, Kot.PASEK * 0.62)
+	l.TextScaled = true
+	l.FontFace = FONT
+	l.TextColor3 = Color3.fromRGB(255, 246, 224)
+	l.Text = tekst
+	l.MaxVisibleGraphemes = 0
+	l.ZIndex = 5
+	local o = Instance.new("UIStroke")
+	o.Thickness, o.Color = 2, TUSZ
+	o.Parent = l
+	l.Parent = rodzic
+	local n = utf8.len(tekst) or #tekst
+	TweenService:Create(l, TweenInfo.new(math.min(1.1, czas * 0.4), Enum.EasingStyle.Linear), { MaxVisibleGraphemes = n }):Play()
+	task.delay(czas, function()
+		local tw = TweenService:Create(l, TweenInfo.new(0.25), { TextTransparency = 1 })
+		tw:Play()
+		TweenService:Create(o, TweenInfo.new(0.25), { Transparency = 1 }):Play()
+		tw.Completed:Wait()
+		l:Destroy()
+		if wlasny then
+			wlasny:Destroy()
+		end
+	end)
+end
+
 ------------------------------------------------------------------ efekty
 local function iskry(rodzic, ile, kolor, rozmiar, predkosc)
 	local e = Instance.new("ParticleEmitter")
@@ -323,6 +373,17 @@ function K.graj(D, b, krol, opcje)
 			RigNpc.ustaw(u, krol.cf)
 		end)
 		znacz("zwrot")
+		-- 1b. (14.12.2026, D-274) jedno zdanie o porwanej kotce: król z bliska, napis w dolnym pasie kinowym
+		local zdanie = D.teksty.krol_kotka
+		if type(zdanie) == "string" and zdanie ~= "" then
+			etap(kont, "kotka")
+			local lice0 = poziomo(P - krol.cf.Position)
+			local bok0 = lice0:Cross(UP)
+			ujecie(CFrame.lookAt(krol.cf.Position + lice0 * 8.2 - bok0 * 3.6 + UP * 4.4, glowaKrola - UP * 1.3), nil, 46, true)
+			podpis(kino, zdanie, KR.kotka_s or 3)
+			czekaj(KR.kotka_s or 3, nil)
+			znacz("kotka")
+		end
 		-- 2. rzut: sięga za plecy, pokazuje klucz, zamach, krok i rzut
 		etap(kont, "rzut")
 		local Z = RIG.zdarzenia

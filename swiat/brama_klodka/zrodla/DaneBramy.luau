@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/brama_klodka/dane.py — nie edytować ręcznie (skrót 6b54df94570c).
+-- WYGENEROWANY przez swiat/brama_klodka/dane.py — nie edytować ręcznie (skrót 65e33043194c).
 -- Ustawienia pakietu Brama Leśna z kłódką i kluczem (D-170) + przypadki wzorcowe logiki.
 return {
 	wersja = 1,
@@ -36,6 +36,7 @@ return {
 	},
 	tryb_proby = {
 		atrybut = "ScenkaZawsze",
+		atrybut_gracza = "BramaOdNowa",
 	},
 	krol = {
 		miejsce = { -10.5, 0.0, 6.0 },
@@ -48,6 +49,7 @@ return {
 		rola = "Forest Gate",
 		lot_klucza_s = 0.8,
 		wysokosc_lotu = 4.2,
+		kotka_s = 3.4,
 	},
 	modele = {
 		kontener = "KluczeBram",
@@ -156,6 +158,7 @@ return {
 		krol_klucz = "TAKE THIS KEY!",
 		kot_klucz = "GOT IT!",
 		krol_pa = "GOOD LUCK!",
+		krol_kotka = "An evil wizard stole my beloved cat! Please, help me.",
 	},
 	dymek = {
 		obraz = "rbxassetid://105383434661458",
@@ -641,5 +644,5 @@ return {
 			},
 		},
 	},
-	skrot = "6b54df94570c",
+	skrot = "65e33043194c",
 }

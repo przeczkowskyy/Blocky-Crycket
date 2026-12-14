@@ -76,6 +76,7 @@
     "bonk": "osobna gra (własny --publikacja); kontener usunięty z miejsca B&C 26.11",
     "ewolucja": "osobna gra (Monster Evolution, własny --publikacja); kontenera nie ma w miejscu B&C",
     "trening_proba": "odłożone do szuflady 30.11 (trening wypadł z gry)",
+    "poradnik": "prototyp poradnika v2 tylko u Karola (14.12.2026, decyzja autorów: najpierw rozmowa na sesji głównej) — kontener Workspace/Poradnik działa tylko w Studio (strażnik: poza Studio serwer usuwa kontener) i tylko dla konta z atrybutu kontenera TylkoDlaGracza; korzysta z haczyków testowych (kuźnia daj_skladniki i daj_tokeny, bon stanu gracza, brama BramaOdNowa) — przed wydaniem zamienić je na zwykłe sygnały i wpisać pakiet do listy wyżej",
     "zabawki": "osobna gra",
     "podglady": "kontenery *Podglad — nie są częścią gry. 10.12.2026 (zgoda Karola): sześć podglądów Pawła (LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad) leży w ServerStorage/Podglady — tam nie idą do graczy, a ich skrypty nie działają. W Workspace zostają: JajkaBiomowPodglad i JajkoKorowePodglad (mimo nazwy to jajka gry — czytają je skrypty jajek) oraz podglądy stojące ponad 5 000 studów od miasta (MiasteczkoJasnePodglad, EnchantCandyPodglad, KucieCandyPodglad). Nowy podgląd przed publikacją przenieść do ServerStorage/Podglady (decyzja autorów)",
     "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 wieczór · Claude Code u Karola (poradnik v2 — prototyp tylko w Studio i tylko u Karola)
+- **Polecenie Karola:** „to musi być najlepsze, bo to pierwsze wrażenie całej gry… zaprogramuj, zaprojektuj… na razie lokalnie tylko u mnie” oraz dopisek tego dnia: „Dodaj jeszcze poradnik drzewka, naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie”. Nic nie poszło na GitHub (Karol chce najpierw rozmowy).
+- **Nowy pakiet `swiat/poradnik`** (kontener `Workspace/Poradnik`): król → slime → kowal → ulepszenie oceny → mag → sakwa biżuterii → jajko → zagroda (plansza petów) → drzewko → pożegnanie króla. Jedna mechanika kroku w danych (cel, bon, dar, warunek końca, rada) i reguły strzałek w oknach Pawła (tylko odczyt ich przycisków). Linijka celu u góry, strzałka nad celem i przy krawędzi ekranu, król z dymkiem przy kolejnych celach, wyskok „+6 SLIME GOO”, plansza petów, baner końca.
+- **Tylko u Karola:** strażnik Studio, konto z atrybutu kontenera `TylkoDlaGracza` (numer nie trafia do repozytorium ani do logów), wyłączony w próbach gry ze znacznikiem próby, poza listą wydania (`tools/publikacja_bc.json` → `poza_wydaniem`). Od zera: atrybut `PoradnikOdNowa = true` (domyślny).
+- **Zmiany w pakietach Karola:** `swiat/stan_gracza` — „bon” poradnika (jedna akcja ze źródła i na cel za 0 Rybek, opcjonalnie do ceny jednej sakwy) i źródło nagrody „Poradnik” (dar Diamentów na pierwszy węzeł drzewka), z lustrem w Pythonie i testami; `swiat/brama_klodka` — zdanie króla o porwanej kotce w dolnym pasie kinowym przed „TAKE THIS KEY!” (dla wszystkich) i atrybut gracza `BramaOdNowa` (brama zamknięta tylko w pamięci przy „od nowa”); `swiat/wskazowki_gry` — milkną przy atrybucie gracza `PoradnikTrwa`.
+- **Sprawdzone:** testy offline (poradnik 18, stan gracza 62 + zapis 30, brama 26, wskazówki 26), `tools/publikacja_bc.py --sprawdz` (wszystkie pakiety), próba w Play `swiat/poradnik/testy/proba_play.py` — cały poradnik za strzałkami 12/12, wszystkie płatne akcje za 0 Rybek; próba bramy `proba_krola.py --bramy-krain` 16/16. Zrzuty kroków poza repo (Obrazy Karola, folder „Poradnik v2 — próba 2026-12-14”).
+- Notatki: [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]] (dopisane kroki, stan implementacji, czego brakuje do wydania), [[Zadania]] (poradnik), `DOKUMENTACJA.md`.
+
 ## 2026-12-14 noc · Claude Code u Pawła (filtry JEWELRY jako zakładki Candy, liczby statystyk EQ białe)
 - Paweł: „#18 popraw jeszcze napisy ALL NECK RING TRINKET… słabo docięte zakładki” — filtry na błyszczących zakładkach Candy (`Kit.Questy.Zakladka*`), aktywny żółty. „Statystyki może zróbmy na biało z czarną obwódką” — liczby STR…ARM białe. Pliki: `src/client/StronaBizuterii.luau`, `src/client/EquipmentPanelClient.client.luau`, `src/gui/EquipmentPanel.model.json`, `tools/eq_candy_build_gui.py`. Sprawdzone w Play.
 

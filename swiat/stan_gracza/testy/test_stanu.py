@@ -362,6 +362,16 @@ class TestLuau(unittest.TestCase):
             zn, brak = LS.wydaj(D, z, ile)
             self.assertGreaterEqual(zn, 0, "Złoto nigdy poniżej zera")
             self.assertTrue(brak == 0 or zn == LS.wydaj(D, z, 0)[0], "za mało Złota — bez zmiany")
+            bon = {"zrodlo": los.choice(["Kuznia", "PetyProba", "Haker", None]), "cel": los.choice(["wykucie", "a b", None]),
+                   "s": los.choice([1, 60, 3600, 3601, 0, 2.5, "9", None])}
+            bon = {k: v for k, v in bon.items() if v is not None}
+            w, powod = LS.czysty_bon(D, bon)
+            wl = self.wolaj("czystyBon", self.Dl, bon)
+            self.assertEqual((wl[0] if wl[0] is not None else None, wl[1]), (w, powod), bon)
+            b = {"zrodlo": "Kuznia", "cel": los.choice(["wykucie", "zaklecie"]), "wazny_do": los.choice([100, 200, "1"])}
+            wy = {"zrodlo": los.choice(["Kuznia", "PetyProba"]), "cel": "wykucie", "ile": 5}
+            teraz = los.choice([99, 100, 101, 250])
+            self.assertEqual(self.wolaj("bonPasuje", b, wy, teraz)[0], LS.bon_pasuje(b, wy, teraz), (b, wy, teraz))
             pr = {"zloto": los.choice([0, 0.05, 0.2, 0.5, 0.51, -0.1, "x"]), "doswiadczenie": los.choice([0, 0.08, 0.5])}
             w, powod = LS.czysta_premia(D, pr)
             wl = self.wolaj("czystaPremia", self.Dl, pr)
@@ -964,6 +974,50 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.wydaj(30, zrodlo="KowalProba", cel="zakup_przedmiotu")["zloto"], 0)
         self.assertEqual(self.wydaj(1, zrodlo="KowalProba", cel="ulepszenie")["powod"], "za_malo")
         self.assertEqual(self.k.atrybuty["LicznikWydatkow"], 5)
+        self.assertEqual(self.ostrzezenia(), [])
+
+    def test_8i2_bon_poradnika(self):
+        """14.12.2026 (swiat/poradnik, prototyp u Karola): bon na jedną akcję — wydatek z tego źródła na ten cel za 0,
+        drugi już płatny; bon innego celu nie działa; przeterminowany nie obniża kwoty; Pety "kup" też korzysta."""
+        self.uruchom()
+        self.g.ustaw("Gold", 0)
+        bon = lambda **z: self.wywolaj("SterowanieSerwera", "bon", self.g.t, dict({"zrodlo": "Kuznia", "cel": "wykucie", "s": 60}, **z))
+        self.assertEqual(bon(), {"ok": True, "bony": 1})
+        self.assertEqual(bon(zrodlo="Haker")["powod"], "zle_zrodlo")
+        self.assertEqual(bon(s=0)["powod"], "zly_czas")
+        # inny cel tego samego źródła — płatny (za mało Rybek), bon zostaje
+        self.assertEqual(self.wydaj(80, zrodlo="Kuznia", cel="zaklecie")["powod"], "za_malo")
+        self.assertEqual(self.wydaj(50, zrodlo="Kuznia", cel="wykucie"), {"ok": True, "zloto": 0, "ile": 0, "licznik": 1})
+        self.assertEqual(self.k.atrybuty["LicznikBonow"], 1)
+        self.assertEqual(self.wydaj(50, zrodlo="Kuznia", cel="wykucie")["powod"], "za_malo")      # drugi raz już płatny
+        # przeterminowany: znika, kwota bez zmian
+        self.assertTrue(bon(s=5)["ok"])
+        self.sw.krok(6)
+        self.assertEqual(self.wydaj(50, zrodlo="Kuznia", cel="wykucie")["powod"], "za_malo")
+        self.assertEqual(self.wydaj(50, zrodlo="Kuznia", cel="wykucie")["powod"], "za_malo")
+        # jajko przez Pety "kup" (to samo wydajZloto)
+        self.assertTrue(bon(zrodlo="PetyProba", cel="jajko_lesne")["ok"])
+        w = self.pety("kup", {"ile": 300, "zrodlo": "PetyProba", "cel": "jajko_lesne", "pet": "zoledziak",
+                              "premia": {"zloto": 0.05, "doswiadczenie": 0}})
+        self.assertTrue(w["ok"], w)
+        self.assertEqual((w["ile"], w["zloto"]), (0, 0))
+        # nil zdejmuje bony; bon dla „pierwszego gracza” zamiast podanego — odmowa
+        self.assertTrue(bon()["ok"])
+        self.assertEqual(self.wywolaj("SterowanieSerwera", "bon", self.g.t, None), {"ok": True, "bony": 0})
+        self.assertEqual(self.wydaj(50, zrodlo="Kuznia", cel="wykucie")["powod"], "za_malo")
+        self.assertEqual(self.wywolaj("SterowanieSerwera", "bon", "nie-gracz", {"zrodlo": "Kuznia", "cel": "wykucie", "s": 9})["powod"],
+                         "zly_gracz")
+        # maks: bon na jedną sakwę nie pokrywa dziesięciu (wydatek za 1200 płatny, bon znika), a jedną tak
+        self.g.ustaw("Gold", 0)
+        self.assertTrue(bon(zrodlo="Bizuteria", cel="sakwa", maks=120)["ok"])
+        self.assertEqual(self.wydaj(1200, zrodlo="Bizuteria", cel="sakwa")["powod"], "za_malo")
+        self.assertTrue(bon(zrodlo="Bizuteria", cel="sakwa", maks=120)["ok"])
+        self.assertEqual(self.wydaj(120, zrodlo="Bizuteria", cel="sakwa")["ile"], 0)
+        # dar poradnika: nagroda ze źródła „Poradnik” (Diamenty na pierwszy węzeł drzewka)
+        gemy = self.atr("Gems") or 0
+        lup = {"zloto": 0, "doswiadczenie": 0, "tokeny_krainy": 0, "gemy": 10, "shard_ewolucji": 0, "kraina": ""}
+        self.assertTrue(self.wywolaj("SterowanieSerwera", "nagroda", self.g.t, lup, "Poradnik")["ok"])
+        self.assertEqual(self.atr("Gems"), gemy + 10)
         self.assertEqual(self.ostrzezenia(), [])
 
     def pety(self, polecenie, info=None):

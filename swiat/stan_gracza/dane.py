@@ -246,10 +246,16 @@ def podstawa():
         # nagrody spoza walki (30.11.2026, przegląd gry): questy i plansza Mistrza Gier płaciły haczykiem testowym
         # „przyznaj”, który udaje wygraną walkę (premia peta i Kowala, licznik walk, koniec szczęścia początkującego);
         # SterowanieSerwera("nagroda", gracz, lup, zrodlo) dopisuje Rybki, Gemy i XP bez tego — tylko z tych źródeł
-        "nagrody": {"zrodla": ["Questy", "MistrzGier"]},
+        # 14.12.2026: + "Poradnik" (swiat/poradnik, prototyp u Karola) — jednorazowy dar Diamentów dokładnie na pierwszy
+        # węzeł drzewka (drzewko Pawła płaci Gems wprost z atrybutu, bon stanu gracza go nie obejmuje)
+        "nagrody": {"zrodla": ["Questy", "MistrzGier", "Poradnik"]},
         # wydawanie Złota (Sygnaly/WydajZloto i Sygnaly/Pety "kup", 17.11.2026): kto może wydawać (nazwy kontenerów
         # pakietów) i największa jedna kwota; licznik wydatków na cel (np. kupione jajka) jest w profilu
         "wydatki": {"zrodla": list(PAKIETY_WYDATKOW), "kwota_maks": 1000000},
+        # bon poradnika (14.12.2026, swiat/poradnik — prototyp tylko u Karola): SterowanieSerwera("bon", gracz,
+        # {zrodlo, cel, s}) — następny wydatek gracza z tego źródła na ten cel przechodzi z kwotą 0; bon żyje w pamięci
+        # serwera najwyżej maks_s sekund (nie w profilu)
+        "bony": {"maks_s": 3600},
         # przychody spoza walki (Sygnaly/Pety "przychod", 25.11.2026 — zagroda petów): kto może dopisać Złoto i
         # największa jedna kwota (naliczanie co kilka sekund — setki, nie tysiące); bez premii i bez licznika walk
         "przychody": {"zrodla": list(PAKIETY_PRZYCHODOW), "kwota_maks": 100000},
@@ -442,6 +448,26 @@ def przypadki(D):
                  dict(dobry_s, cel="sprzedaz petow"), "x"):
         w, powod = LS.czysta_sprzedaz(D, info)
         P["sprzedaz"].append({"info": info, "wynik": nil(w), "powod": powod})
+    # bon poradnika (14.12.2026, swiat/poradnik): jedna darmowa akcja
+    P["bon"] = []
+    dobry_b = {"zrodlo": "Kuznia", "cel": "wykucie", "s": 1200}
+    for info in (dobry_b, dict(dobry_b, zrodlo="PetyProba", cel="jajko_lesne"), dict(dobry_b, zrodlo="Haker"),
+                 dict(dobry_b, cel="wy kucie"), dict(dobry_b, s=0), dict(dobry_b, s=2.5), dict(dobry_b, s=D["bony"]["maks_s"] + 1),
+                 dict(dobry_b, s="60"), {"zrodlo": "Kuznia", "cel": "zaklecie"}, "x",
+                 dict(dobry_b, zrodlo="Bizuteria", cel="sakwa", maks=120), dict(dobry_b, maks=0), dict(dobry_b, maks=1.5)):
+        w, powod = LS.czysty_bon(D, info)
+        P["bon"].append({"info": info, "wynik": nil(w), "powod": powod})
+    P["bon_pasuje"] = []
+    bon = {"zrodlo": "Kuznia", "cel": "wykucie", "wazny_do": 1000}
+    for b, w_, teraz in ((bon, {"zrodlo": "Kuznia", "cel": "wykucie", "ile": 50}, 999),
+                         (bon, {"zrodlo": "Kuznia", "cel": "wykucie", "ile": 50}, 1000),
+                         (bon, {"zrodlo": "Kuznia", "cel": "wykucie", "ile": 50}, 1001),
+                         (bon, {"zrodlo": "Kuznia", "cel": "zaklecie", "ile": 50}, 10),
+                         (bon, {"zrodlo": "PetyProba", "cel": "wykucie", "ile": 50}, 10),
+                         (dict(bon, wazny_do="1000"), {"zrodlo": "Kuznia", "cel": "wykucie", "ile": 50}, 10),
+                         (dict(bon, maks=120), {"zrodlo": "Kuznia", "cel": "wykucie", "ile": 120}, 10),
+                         (dict(bon, maks=120), {"zrodlo": "Kuznia", "cel": "wykucie", "ile": 1080}, 10)):
+        P["bon_pasuje"].append({"bon": b, "wydatek": w_, "teraz": teraz, "wynik": LS.bon_pasuje(b, w_, teraz)})
     P["wydaj"] = [{"zloto": z, "ile": i, "wynik": list(LS.wydaj(D, z, i))}
                   for z, i in ((500, 300), (300, 300), (299, 300), (0, 300), (-40, 10), (12.7, 12), (None, 5), ("9", 5))]
     P["premia"] = []

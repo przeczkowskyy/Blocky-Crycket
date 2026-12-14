@@ -1,0 +1,1257 @@
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c0c60094755a).
+-- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
+return {
+	wersja = 1,
+	kontener = "Poradnik",
+	prefiks = "[Poradnik] ",
+	pakiet = "poradnik",
+	kroki = { "krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "koniec", "gotowe" },
+	widoczne = 9,
+	przejscia = {
+		krol = {
+			brama_otwarta = "slime",
+		},
+		slime = {
+			wygrana = "kowal",
+		},
+		kowal = {
+			wykucie = "ulepszenie",
+		},
+		ulepszenie = {
+			ulepszenie = "mag",
+			pominiety = "mag",
+		},
+		mag = {
+			zaklecie = "bizuteria",
+			pominiety = "bizuteria",
+		},
+		bizuteria = {
+			sakwa = "jajko",
+		},
+		jajko = {
+			wyklucie = "zagroda",
+		},
+		zagroda = {
+			plansza = "drzewko",
+		},
+		drzewko = {
+			drzewko = "koniec",
+		},
+		koniec = {
+			pozegnanie = "gotowe",
+		},
+	},
+	etapy = {
+		krol = {
+			cel = nil,
+			koniec = {
+				rodzaj = "atrybut_gracza",
+				atrybut = "BramaOtwarta",
+				zdarzenie = "brama_otwarta",
+			},
+		},
+		slime = {
+			cel = nil,
+			koniec = {
+				rodzaj = "walka",
+				zdarzenie = "wygrana",
+			},
+			po = "skladniki",
+		},
+		kowal = {
+			cel = "kowal",
+			bon = {
+				zrodlo = "Kuznia",
+				cel = "wykucie",
+			},
+			przygotuj = "skladniki_i_zeton",
+			koniec = {
+				rodzaj = "atrybut_kontenera",
+				kontener = "Kuznia",
+				atrybut = "OstatnieWykucie",
+				zdarzenie = "wykucie",
+			},
+		},
+		ulepszenie = {
+			cel = "kowal",
+			bon = {
+				zrodlo = "Kuznia",
+				cel = "ulepszenie",
+			},
+			przygotuj = "przedmiot_kuzni",
+			koniec = {
+				rodzaj = "atrybut_kontenera",
+				kontener = "Kuznia",
+				atrybut = "OstatnieUlepszenie",
+				zdarzenie = "ulepszenie",
+				sukces = ":ok:",
+				ponow = ":pudlo:",
+			},
+		},
+		mag = {
+			cel = "mag",
+			bon = {
+				zrodlo = "Kuznia",
+				cel = "zaklecie",
+			},
+			przygotuj = "bron_maga",
+			koniec = {
+				rodzaj = "atrybut_kontenera",
+				kontener = "Kuznia",
+				atrybut = "OstatnieZaklecie",
+				zdarzenie = "zaklecie",
+			},
+		},
+		bizuteria = {
+			cel = "mag",
+			bon = {
+				zrodlo = "Bizuteria",
+				cel = "sakwa",
+				maks_sakwa = "las",
+			},
+			koniec = {
+				rodzaj = "atrybut_kontenera",
+				kontener = "Bizuteria",
+				atrybut = "OstatnieOtwarcie",
+				zdarzenie = "sakwa",
+			},
+			rada = "bizuteria",
+		},
+		jajko = {
+			cel = "jajko",
+			bon = {
+				zrodlo = "PetyProba",
+				cel = "jajko_lesne",
+			},
+			koniec = {
+				rodzaj = "atrybut_gracza_rosnie",
+				atrybut = "PetyLiczba",
+				zdarzenie = "wyklucie",
+			},
+		},
+		zagroda = {
+			cel = "zagroda",
+			plansza = true,
+			koniec = {
+				rodzaj = "klient",
+				zdarzenie = "plansza",
+			},
+		},
+		drzewko = {
+			cel = "zagroda",
+			swiat = false,
+			dar = "gemy_wezla",
+			koniec = {
+				rodzaj = "atrybut_gracza_zmiana",
+				atrybut = "SkillTree",
+				zdarzenie = "drzewko",
+			},
+			rada = "drzewko",
+		},
+		koniec = {
+			cel = "zagroda",
+			swiat = false,
+			koniec = {
+				rodzaj = "klient",
+				zdarzenie = "pozegnanie",
+			},
+		},
+	},
+	atrybuty = {
+		konto = "TylkoDlaGracza",
+		od_nowa = "PoradnikOdNowa",
+		w_probie = "PoradnikWProbie",
+		trwa = "PoradnikTrwa",
+		krok = "PoradnikKrok",
+		brama_od_nowa = "BramaOdNowa",
+		zgodnosc = "ZgodnoscLogiki",
+		gotowy = "SerwerPoradnikaGotowy",
+		klient = "KlientPoradnikaGotowy",
+	},
+	stan_gracza = {
+		kontener = "StanGracza",
+		dane = "DanePakietu",
+		sterowanie = "SterowanieSerwera",
+		wczytany = "StanGraczaWczytany",
+		proba_do = "ZapisProbaDo",
+		czekaj_s = 6.0,
+		maks_s = 90.0,
+		zrodlo_daru = "Poradnik",
+		zloto = "Gold",
+	},
+	brama = {
+		kontener = "BramaKlodka",
+		klucz = "BramaKlucz",
+		otwarta = "BramaOtwarta",
+		gotowa = "BramaGotowa",
+		krol = "BramaKrol",
+		kino = "BramaKino",
+		punkt = "MiasteczkoBazarGra/Punkty/E brama_lesna",
+	},
+	walka = {
+		kontener = "LasPasGra",
+		sygnal = "WynikWalki",
+		stan = "Stan",
+		gatunek = "lesny_slime",
+		wygrana = "wygrana",
+		ekran = "TestWalki2Cutscenka",
+		pozycja = "Pozycja",
+		poziom = "Poziom",
+		atr_gatunku = "Gatunek",
+		straznik = "Straznik",
+	},
+	kuznia = {
+		kontener = "Kuznia",
+		sterowanie = "SterowanieSerwera",
+		skladnik = "kula_slime",
+		ile_skladnika = 6,
+		kraina = "las",
+		tokenow = 1,
+		ikona = "KuzniaSklKulaSlime",
+		dolozenie_po_s = 1.5,
+	},
+	bizuteria = {
+		kontener = "Bizuteria",
+		dane = "DaneBizuterii",
+	},
+	drzewko = {
+		dane = "SkillTreeData",
+		koszt = "ROOT_COST",
+		wezel_startowy = "_Root",
+	},
+	bon_s = 1800,
+	cele = {
+		kowal = {
+			sciezka = "KowalProba/Kuznia/E",
+			znacznik = "kuznia",
+			krol_bok = 6.0,
+			krol_przod = 4.5,
+			stoisko = { 1045.106, 0.3, -725.355 },
+			kier = { -0.0523, 0.0, 0.9986 },
+		},
+		mag = {
+			sciezka = "MiasteczkoBazarGra/Punkty/E sklep_magiczny",
+			znacznik = "sklep_magiczny",
+			wejscie = "wejscie_SklepMagiczny",
+			krol_bok = 8.5,
+			krol_przod = 2.5,
+			stoisko = { 1022.303, 0.5, -731.052 },
+			kier = { -0.1045, 0.0, 0.9945 },
+			baza = { 1021.257, 0.3, -721.107 },
+		},
+		jajko = {
+			sciezka = "JajkoKorowePodglad/Jajko korowe",
+			od = "MiasteczkoBazarGra/Punkty/E brama_lesna",
+			krol_odl = 7.0,
+			krol_bok = 4.5,
+		},
+		zagroda = {
+			sciezka = "MiasteczkoBazarGra/Punkty/E zagroda_petow",
+			znacznik = "zagroda",
+			krol_bok = 5.0,
+			krol_przod = 3.0,
+			stoisko = { 930.8, 0.3, -710.6 },
+			kier = { 0.0, 0.0, 1.0 },
+		},
+	},
+	krol = {
+		skala = 1.12,
+		mowi_z = 30.0,
+		wita_z = 16.0,
+		widac_z = 400.0,
+	},
+	teksty = {
+		cel = {
+			krol = "Talk to the King",
+			krol_klucz = "Unlock the Forest Gate",
+			slime = "Defeat a Forest Slime",
+			kowal = "Forge your first item",
+			ulepszenie = "Upgrade your item",
+			mag = "Enchant your weapon",
+			bizuteria = "Open a jewelry pouch",
+			jajko = "Hatch your first egg",
+			zagroda = "Visit the Pet Pen",
+			drzewko = "Unlock your first skill",
+			koniec = "Say goodbye to the King",
+		},
+		znacznik = {
+			krol = "KING",
+			krol_klucz = "GATE",
+			slime = "LV 1",
+			kowal = "BLACKSMITH",
+			ulepszenie = "BLACKSMITH",
+			mag = "WIZARD",
+			bizuteria = "WIZARD",
+			jajko = "EGG",
+			zagroda = "PET PEN",
+			blisko_slime = "FIGHT IT!",
+			blisko_jajko = "HATCH IT!",
+		},
+		krok = "STEP %d/%d",
+		za_darmo = "FREE",
+		krol_mowi = {
+			kowal = "Forge your first item here. It's on me!",
+			ulepszenie = "Now make it stronger. Spin the wheel!",
+			mag = "The Wizard will enchant your weapon. Free!",
+			bizuteria = "Jewelry gives bonuses too. Open a pouch!",
+			jajko = "Hatch this egg. A friend for the road!",
+			zagroda = "Your pets live here. Let me show you!",
+			drzewko = "Here are Diamonds. Unlock a skill!",
+			koniec = "You're ready, hero. Please, save my cat!",
+		},
+		nagroda_tytul = "+%d SLIME GOO",
+		nagroda_opis = "Take it to the Blacksmith!",
+		rady = {
+			bizuteria = {
+				tytul = "NEW JEWELRY!",
+				tekst = "Find it in COLLECTION, tap it and press EQUIP.",
+			},
+			drzewko = {
+				tytul = "SKILL UNLOCKED!",
+				tekst = "Level up to earn more Diamonds for skills.",
+			},
+			bron = {
+				tytul = "A GIFT FROM THE KING!",
+				tekst = "A new weapon to enchant. Shields can't take spells.",
+			},
+		},
+		plansza = {
+			{
+				tytul = "PETS HELP YOU",
+				tekst = "Your pet follows you and gives a bonus in every fight.",
+			},
+			{
+				tytul = "EQUIP",
+				tekst = "Open PETS, tap a pet and press EQUIP.",
+			},
+			{
+				tytul = "UNEQUIP",
+				tekst = "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!",
+			},
+		},
+		zamknij = "CLOSE",
+		dalej = "NEXT",
+		rozumiem = "GOT IT!",
+		koniec = "TUTORIAL COMPLETE!",
+		koniec_opis = "Now it's up to you.",
+	},
+	okna = {
+		lista = { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree" },
+		holder = "Holder",
+		zamknij = "CloseButton",
+		hud = "HUD",
+		licznik_kuzni = "^(%d+) / %d+",
+		minimum_kuzni = 4,
+		rodzaj_kuzni = "FORGING: RANDOM ",
+		rodzaj_broni = "WEAPON",
+		wskazowki = {
+			kowal = {
+				{
+					okno = "OknoKuzni",
+					strona = "StronaUlepszania",
+					szukaj = {
+						tekst = "FORGE",
+						nie_w = "Strony",
+					},
+					napis = "OPEN FORGE",
+				},
+				{
+					okno = "OknoKuzni",
+					strona = "StronaKuzni",
+					warunek = "rodzaj_nie_bron",
+					szukaj = {
+						tekst = "WEAPONS",
+					},
+					napis = "PICK WEAPONS",
+				},
+				{
+					okno = "OknoKuzni",
+					strona = "StronaKuzni",
+					warunek = "licznik_kuzni",
+					szukaj = {
+						sciezka = "Lup/kula_slime",
+					},
+					napis = "TAP SLIME GOO",
+				},
+				{
+					okno = "OknoKuzni",
+					strona = "StronaKuzni",
+					szukaj = {
+						nazwa = "Forge",
+					},
+					napis = "PRESS FORGE! IT'S FREE",
+				},
+			},
+			ulepszenie = {
+				{
+					okno = "OknoKuzni",
+					strona = "StronaKuzni",
+					szukaj = {
+						tekst = "UPGRADE",
+						nie_w = "Strony",
+					},
+					napis = "OPEN UPGRADE",
+				},
+				{
+					okno = "OknoKuzni",
+					strona = "StronaUlepszania",
+					warunek = "tekst_widoczny",
+					tekst = "Pick an item",
+					szukaj = {
+						pierwszy_w = "Lista",
+					},
+					napis = "TAP YOUR ITEM",
+				},
+				{
+					okno = "OknoKuzni",
+					strona = "StronaUlepszania",
+					szukaj = {
+						nazwa = "Upgrade",
+					},
+					napis = "PRESS UPGRADE! IT'S FREE",
+				},
+			},
+			mag = {
+				{
+					okno = "OknoEnchantera",
+					strona = "StronaBizuterii",
+					szukaj = {
+						tekst = "ENCHANT",
+						nie_w = "Enchant",
+					},
+					napis = "OPEN ENCHANT",
+				},
+				{
+					okno = "OknoEnchantera",
+					warunek = "tekst_widoczny",
+					tekst = "PUT A WEAPON HERE",
+					szukaj = {
+						pierwszy_w = "Przedmioty",
+					},
+					napis = "TAP YOUR WEAPON",
+				},
+				{
+					okno = "OknoEnchantera",
+					szukaj = {
+						nazwa = "Enchant",
+					},
+					napis = "PRESS ENCHANT! IT'S FREE",
+				},
+			},
+			bizuteria = {
+				{
+					okno = "OknoEnchantera",
+					nie_strona = "StronaBizuterii",
+					szukaj = {
+						tekst = "JEWELRY",
+					},
+					napis = "OPEN JEWELRY",
+				},
+				{
+					okno = "OknoEnchantera",
+					strona = "StronaBizuterii",
+					szukaj = {
+						nazwa = "X1",
+					},
+					napis = "OPEN ONE! IT'S FREE",
+				},
+			},
+			zagroda = {
+				{
+					okno = "OknoPetow",
+					plansza = { 2, 3 },
+					szukaj = {
+						sciezka = "Panel/Card/EquipButton",
+					},
+					napis = "EQUIP / UNEQUIP",
+				},
+				{
+					okno = "OknoPetow",
+					plansza = { 2, 3 },
+					szukaj = {
+						sciezka = "Panel/Backpack/Pet01",
+					},
+					napis = "TAP YOUR PET",
+				},
+				{
+					okno = "",
+					plansza = { 2, 3 },
+					szukaj = {
+						hud = "Pets",
+					},
+					napis = "OPEN PETS",
+				},
+			},
+			drzewko = {
+				{
+					okno = "SkillTree",
+					szukaj = {
+						koncowka = "_Root",
+						dziecko = "Hit",
+					},
+					napis = "HOLD TO UNLOCK",
+				},
+				{
+					okno = "",
+					szukaj = {
+						hud = "Skills",
+					},
+					napis = "OPEN SKILLS",
+				},
+			},
+		},
+	},
+	ui = {
+		czcionka = "rbxasset://fonts/families/LuckiestGuy.json",
+		czcionka_tresci = "rbxasset://fonts/families/FredokaOne.json",
+		kolejnosc = 60,
+		tusz = "140E12",
+		granat = "1A2C58",
+		zolty = "FFD640",
+		zielony = "3AA848",
+		bialy = "FFFFFF",
+		pasek_y = 10,
+		pasek_wys = 54,
+		pasek_tekst = 26,
+		pasek_maks = 620,
+		telefon_wys = 500,
+		telefon_skala = 0.78,
+		strzalka_px = 74,
+		strzalka_ruch = 12,
+		brzeg_px = 70,
+		znacznik_px = 96,
+		znacznik_nad = 6.5,
+		znacznik_ruch = 0.9,
+		napis_wys = 40,
+		znacznik_zasieg = 5000,
+	},
+	czasy = {
+		odswiez_s = 0.2,
+		nagroda_s = 3.2,
+		rada_s = 4.0,
+		pozegnanie_s = 4.2,
+		plansza_zasieg = 18.0,
+		odstep_zdarzen_s = 0.5,
+		petla_serwera_s = 1.0,
+		blisko_st = 14.0,
+	},
+	przypadki = {
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					dla = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { false, "nie_studio" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { false, "brak_konta" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 0,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { false, "brak_konta" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 7,
+					dla = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { false, "inne_konto" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					proba_do = 1500,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { false, "proba_gry" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					proba_do = 900,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					proba_do = 1500,
+					teraz = 1000,
+					w_probie = true,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = true,
+					od_nowa = false,
+				},
+			},
+			w = { false, "ukonczony" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = true,
+					od_nowa = true,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = "42",
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					od_nowa = false,
+				},
+			},
+			w = { false, "brak_konta" },
+		},
+		{
+			f = "czyUruchomic",
+			a = { "x" },
+			w = { false, "zle_dane" },
+		},
+		{
+			f = "zProfilu",
+			a = {
+				nil,
+			},
+			w = {
+				krok = "krol",
+				koniec = false,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+				},
+			},
+			w = {
+				krok = "krol",
+				koniec = false,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "kowal",
+				},
+			},
+			w = {
+				krok = "kowal",
+				koniec = false,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "nie_ma",
+				},
+			},
+			w = {
+				krok = "krol",
+				koniec = false,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = 5,
+				},
+			},
+			w = {
+				krok = "krol",
+				koniec = false,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "mag",
+					koniec = true,
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = { "x" },
+			w = {
+				krok = "krol",
+				koniec = false,
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "gotowe",
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = false,
+			},
+		},
+		{
+			f = "doProfilu",
+			a = {
+				{
+					krok = "jajko",
+					koniec = false,
+				},
+			},
+			w = {
+				v = 1,
+				krok = "jajko",
+				koniec = false,
+			},
+		},
+		{
+			f = "doProfilu",
+			a = {
+				{
+					krok = "gotowe",
+					koniec = true,
+				},
+			},
+			w = {
+				v = 1,
+				krok = "gotowe",
+				koniec = true,
+			},
+		},
+		{
+			f = "nastepny",
+			a = { "krol", "brama_otwarta" },
+			w = "slime",
+		},
+		{
+			f = "nastepny",
+			a = { "krol", "wygrana" },
+			w = "krol",
+		},
+		{
+			f = "nastepny",
+			a = { "slime", "wygrana" },
+			w = "kowal",
+		},
+		{
+			f = "nastepny",
+			a = { "kowal", "wykucie" },
+			w = "ulepszenie",
+		},
+		{
+			f = "nastepny",
+			a = { "kowal", "zaklecie" },
+			w = "kowal",
+		},
+		{
+			f = "nastepny",
+			a = { "ulepszenie", "ulepszenie" },
+			w = "mag",
+		},
+		{
+			f = "nastepny",
+			a = { "ulepszenie", "pominiety" },
+			w = "mag",
+		},
+		{
+			f = "nastepny",
+			a = { "mag", "zaklecie" },
+			w = "bizuteria",
+		},
+		{
+			f = "nastepny",
+			a = { "mag", "pominiety" },
+			w = "bizuteria",
+		},
+		{
+			f = "nastepny",
+			a = { "bizuteria", "sakwa" },
+			w = "jajko",
+		},
+		{
+			f = "nastepny",
+			a = { "jajko", "wyklucie" },
+			w = "zagroda",
+		},
+		{
+			f = "nastepny",
+			a = { "zagroda", "plansza" },
+			w = "drzewko",
+		},
+		{
+			f = "nastepny",
+			a = { "drzewko", "drzewko" },
+			w = "koniec",
+		},
+		{
+			f = "nastepny",
+			a = { "drzewko", "plansza" },
+			w = "drzewko",
+		},
+		{
+			f = "nastepny",
+			a = { "koniec", "pozegnanie" },
+			w = "gotowe",
+		},
+		{
+			f = "nastepny",
+			a = { "gotowe", "pozegnanie" },
+			w = "gotowe",
+		},
+		{
+			f = "nastepny",
+			a = { "nie_ma", "wygrana" },
+			w = "nie_ma",
+		},
+		{
+			f = "nastepny",
+			a = {
+				"slime",
+				nil,
+			},
+			w = "slime",
+		},
+		{
+			f = "nastepny",
+			a = { "slime", 5 },
+			w = "slime",
+		},
+		{
+			f = "numer",
+			a = { "krol" },
+			w = 1,
+		},
+		{
+			f = "bon",
+			a = { "krol" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "slime" },
+			w = 2,
+		},
+		{
+			f = "bon",
+			a = { "slime" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "kowal" },
+			w = 3,
+		},
+		{
+			f = "bon",
+			a = { "kowal" },
+			w = {
+				zrodlo = "Kuznia",
+				cel = "wykucie",
+			},
+		},
+		{
+			f = "numer",
+			a = { "ulepszenie" },
+			w = 4,
+		},
+		{
+			f = "bon",
+			a = { "ulepszenie" },
+			w = {
+				zrodlo = "Kuznia",
+				cel = "ulepszenie",
+			},
+		},
+		{
+			f = "numer",
+			a = { "mag" },
+			w = 5,
+		},
+		{
+			f = "bon",
+			a = { "mag" },
+			w = {
+				zrodlo = "Kuznia",
+				cel = "zaklecie",
+			},
+		},
+		{
+			f = "numer",
+			a = { "bizuteria" },
+			w = 6,
+		},
+		{
+			f = "bon",
+			a = { "bizuteria" },
+			w = {
+				zrodlo = "Bizuteria",
+				cel = "sakwa",
+			},
+		},
+		{
+			f = "numer",
+			a = { "jajko" },
+			w = 7,
+		},
+		{
+			f = "bon",
+			a = { "jajko" },
+			w = {
+				zrodlo = "PetyProba",
+				cel = "jajko_lesne",
+			},
+		},
+		{
+			f = "numer",
+			a = { "zagroda" },
+			w = 8,
+		},
+		{
+			f = "bon",
+			a = { "zagroda" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "drzewko" },
+			w = 9,
+		},
+		{
+			f = "bon",
+			a = { "drzewko" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "koniec" },
+			w = 0,
+		},
+		{
+			f = "bon",
+			a = { "koniec" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "gotowe" },
+			w = 0,
+		},
+		{
+			f = "bon",
+			a = { "gotowe" },
+			w = false,
+		},
+		{
+			f = "numer",
+			a = { "nie_ma" },
+			w = 0,
+		},
+		{
+			f = "bon",
+			a = { "nie_ma" },
+			w = false,
+		},
+		{
+			f = "ileDolozyc",
+			a = { 0 },
+			w = 6,
+		},
+		{
+			f = "ileDolozyc",
+			a = { 1 },
+			w = 5,
+		},
+		{
+			f = "ileDolozyc",
+			a = { 2 },
+			w = 4,
+		},
+		{
+			f = "ileDolozyc",
+			a = { 6 },
+			w = 0,
+		},
+		{
+			f = "ileDolozyc",
+			a = { 9 },
+			w = 0,
+		},
+		{
+			f = "ileDolozyc",
+			a = { -3 },
+			w = 6,
+		},
+		{
+			f = "ileDolozyc",
+			a = { 2.5 },
+			w = 4,
+		},
+		{
+			f = "ileDolozyc",
+			a = {
+				nil,
+			},
+			w = 6,
+		},
+		{
+			f = "ileDolozyc",
+			a = { "4" },
+			w = 6,
+		},
+		{
+			f = "czyje",
+			a = { "Karol:miecz:rare", "Karol" },
+			w = true,
+		},
+		{
+			f = "czyje",
+			a = { "Karolina:x", "Karol" },
+			w = false,
+		},
+		{
+			f = "czyje",
+			a = { "Karol", "Karol" },
+			w = false,
+		},
+		{
+			f = "czyje",
+			a = { "x", "" },
+			w = false,
+		},
+		{
+			f = "czyje",
+			a = {
+				nil,
+				"Karol",
+			},
+			w = false,
+		},
+		{
+			f = "czyje",
+			a = { "Gracz1:jajko_lesne:ognik:0z", "Gracz1" },
+			w = true,
+		},
+		{
+			f = "koniecZAtrybutu",
+			a = {
+				{
+					rodzaj = "atrybut_kontenera",
+					kontener = "Kuznia",
+					atrybut = "OstatnieUlepszenie",
+					zdarzenie = "ulepszenie",
+					sukces = ":ok:",
+					ponow = ":pudlo:",
+				},
+				"Karol:u1:Strength:F>D:ok:1 rolek:0 rybek",
+				"Karol",
+			},
+			w = "koniec",
+		},
+		{
+			f = "koniecZAtrybutu",
+			a = {
+				{
+					rodzaj = "atrybut_kontenera",
+					kontener = "Kuznia",
+					atrybut = "OstatnieUlepszenie",
+					zdarzenie = "ulepszenie",
+					sukces = ":ok:",
+					ponow = ":pudlo:",
+				},
+				"Karol:u1:Strength:F>D:pudlo:1 rolek:0 rybek",
+				"Karol",
+			},
+			w = "ponow",
+		},
+		{
+			f = "koniecZAtrybutu",
+			a = {
+				{
+					rodzaj = "atrybut_kontenera",
+					kontener = "Kuznia",
+					atrybut = "OstatnieUlepszenie",
+					zdarzenie = "ulepszenie",
+					sukces = ":ok:",
+					ponow = ":pudlo:",
+				},
+				"Inny:u1:Strength:F>D:ok:1 rolek:0 rybek",
+				"Karol",
+			},
+			w = false,
+		},
+		{
+			f = "koniecZAtrybutu",
+			a = {
+				{
+					rodzaj = "atrybut_kontenera",
+					kontener = "Kuznia",
+					atrybut = "OstatnieUlepszenie",
+					zdarzenie = "ulepszenie",
+					sukces = ":ok:",
+					ponow = ":pudlo:",
+				},
+				nil,
+				"Karol",
+			},
+			w = false,
+		},
+		{
+			f = "koniecZAtrybutu",
+			a = {
+				{
+					rodzaj = "atrybut_kontenera",
+					kontener = "Kuznia",
+					atrybut = "OstatnieWykucie",
+					zdarzenie = "wykucie",
+				},
+				"Karol:miecz:rare:las:L4",
+				"Karol",
+			},
+			w = "koniec",
+		},
+		{
+			f = "wygranaSlime",
+			a = {
+				{
+					gatunek = "lesny_slime",
+					wynik = "wygrana",
+				},
+			},
+			w = true,
+		},
+		{
+			f = "wygranaSlime",
+			a = {
+				{
+					gatunek = "lesny_slime",
+					wynik = "przegrana",
+				},
+			},
+			w = false,
+		},
+		{
+			f = "wygranaSlime",
+			a = {
+				{
+					gatunek = "cierniowy_wilk",
+					wynik = "wygrana",
+				},
+			},
+			w = false,
+		},
+		{
+			f = "wygranaSlime",
+			a = { "x" },
+			w = false,
+		},
+	},
+	skrot = "c0c60094755a",
+}

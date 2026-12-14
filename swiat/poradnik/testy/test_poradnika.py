@@ -1,0 +1,335 @@
+# -*- coding: utf-8 -*-
+"""Testy offline pakietu swiat/poradnik (bez Studio):  python -B swiat/poradnik/testy/test_poradnika.py
+
+1. dane: generator deterministyczny i aktualny; kroki, przejścia i etapy spójne; napisy po angielsku i krótkie;
+2. logika: LogikaPoradnika.luau w luau_mini zgodna z lustrem (przypadki wzorcowe, zepsuty przypadek wykryty, losowe
+   wywołania); przebieg wszystkich kroków po kolei;
+3. źródła Luau: parsują się, strażnik Studio, bez zakazanych wywołań, bez liczb świata i numerów kont, cudze instancje
+   tylko czytane (SetAttribute tylko na kontenerze i graczu), Luau budowy zwraca tylko „konto ustawione: tak/nie”;
+4. styki z innymi pakietami (tylko odczyt plików): bony = źródła i cele wydatków kuźni, jajek i biżuterii; dar ze źródła
+   „Poradnik” w stanie gracza; atrybuty bramy i wskazówek; nazwy instancji i napisy okien Pawła, przyciski HUD;
+5. wydanie: pakiet poza listą wydania (tools/publikacja_bc.json), zbuduj.py --publikacja odrzucone, --sucho przechodzi.
+"""
+import copy
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+TU = os.path.dirname(os.path.abspath(__file__))
+PAKIET = os.path.dirname(TU)
+REPO = os.path.dirname(os.path.dirname(PAKIET))
+for _s in (os.path.join(REPO, "tools", "walka"), PAKIET):
+    if _s not in sys.path:
+        sys.path.insert(0, _s)
+import dane as DANE  # noqa: E402
+import logika_poradnika as LP  # noqa: E402
+import zbuduj as ZB  # noqa: E402
+
+try:
+    import luau_mini as LM  # noqa: E402
+except Exception:  # noqa: BLE001
+    LM = None
+
+ZR = os.path.join(PAKIET, "zrodla")
+D = DANE.dane_z_przypadkami()
+SERWER, KLIENT = "SerwerPoradnika.server.luau", "KlientPoradnika.client.luau"
+
+
+def czytaj(*czesci):
+    with open(os.path.join(*czesci), encoding="utf-8-sig") as f:
+        return f.read().replace("\r\n", "\n")
+
+
+def bez_komentarzy(t):
+    t = re.sub(r"--\[=*\[.*?\]=*\]", "", t, flags=re.S)
+    return re.sub(r"--[^\n]*", "", t)
+
+
+def bez_napisow(t):
+    return re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', t)
+
+
+# ====================================================================================== 1. dane
+class TestDanych(unittest.TestCase):
+    def test_1a_generator_deterministyczny_i_aktualny(self):
+        skrypt = os.path.join(PAKIET, "dane.py")
+        tresci = []
+        with tempfile.TemporaryDirectory() as tmp:
+            for nr in (1, 2):
+                folder = os.path.join(tmp, str(nr))
+                r = subprocess.run([sys.executable, "-B", skrypt, "--wyjscie", folder], capture_output=True)
+                self.assertEqual(r.returncode, 0, r.stdout.decode("utf-8", "replace"))
+                with open(os.path.join(folder, DANE.PLIK_LUAU), "rb") as f:
+                    tresci.append(f.read())
+        self.assertEqual(tresci[0], tresci[1])
+        self.assertNotIn(b"\r", tresci[0])
+        r = subprocess.run([sys.executable, "-B", skrypt, "--sprawdz"], capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stdout.decode("utf-8", "replace"))
+
+    def test_1b_kroki_przejscia_i_etapy_spojne(self):
+        kroki = D["kroki"]
+        self.assertEqual(kroki[0], "krol")
+        self.assertEqual(kroki[-2:], ["koniec", "gotowe"])
+        self.assertEqual(D["widoczne"], len(kroki) - 2)
+        # przejścia prowadzą krok po kroku przez całą listę (bez skoków wstecz)
+        for i, k in enumerate(kroki[:-1]):
+            self.assertIn(k, D["przejscia"], k)
+            for z, n in D["przejscia"][k].items():
+                self.assertEqual(n, kroki[i + 1], "%s --%s--> %s" % (k, z, n))
+            self.assertIn(k, D["etapy"], k)
+            e = D["etapy"][k]
+            self.assertIn(e["koniec"]["zdarzenie"], D["przejscia"][k], k)
+            self.assertIn(e["koniec"]["rodzaj"], ("atrybut_gracza", "atrybut_gracza_rosnie", "atrybut_gracza_zmiana",
+                                                  "atrybut_kontenera", "walka", "klient"), k)
+            if e.get("cel"):
+                self.assertIn(e["cel"], D["cele"], k)
+        for k in D["okna"]["wskazowki"]:
+            self.assertIn(k, kroki)
+        # kolejność z dopisku Karola: ulepszenie zaraz po wykuciu, biżuteria po zaklęciu, drzewko po zagrodzie
+        for a, b in (("kowal", "ulepszenie"), ("mag", "bizuteria"), ("zagroda", "drzewko")):
+            self.assertEqual(kroki.index(b), kroki.index(a) + 1)
+
+    def test_1c_napisy_po_angielsku_i_krotkie(self):
+        T = D["teksty"]
+        wszystkie = []
+
+        def zbierz(v):
+            if isinstance(v, str):
+                wszystkie.append(v)
+            elif isinstance(v, dict):
+                for x in v.values():
+                    zbierz(x)
+            elif isinstance(v, list):
+                for x in v:
+                    zbierz(x)
+        zbierz(T)
+        for reg in D["okna"]["wskazowki"].values():
+            for r in reg:
+                wszystkie.append(r["napis"])
+        for s in wszystkie:
+            self.assertRegex(s, r"^[A-Za-z0-9 !?.,'%/+-]+$", s)
+            self.assertLessEqual(len(s), 72, s)
+        for k in D["kroki"][:D["widoczne"]]:
+            self.assertIn(k, T["cel"])
+            self.assertLessEqual(len(T["cel"][k]), 26, "linijka celu na telefonie: " + T["cel"][k])
+
+    def test_1d_polozenia_z_znacznikow_nie_recznie(self):
+        for k, c in D["cele"].items():
+            if c.get("znacznik"):
+                self.assertIn("stoisko", c, k)
+                self.assertIn("kier", c, k)
+        dane_py = bez_komentarzy(czytaj(PAKIET, "dane.py").replace("#", "--"))
+        ust = bez_napisow(dane_py.split("USTAWIENIA = {", 1)[1].split("\n}\n", 1)[0])
+        m = re.search(r"\b(9\d\d|1\d\d\d)\.\d", ust)  # współrzędne miasteczka i lasu (X 900–1999)
+        self.assertIsNone(m, "liczba świata w USTAWIENIA: %s" % (m.group(0) if m else ""))
+
+
+# ====================================================================================== 2. logika
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
+class TestLuau(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.it = LM.Interpreter()
+        cls.L = cls.it.wykonaj(czytaj(ZR, "LogikaPoradnika.luau"), "LogikaPoradnika.luau")[0]
+        cls.Dl = cls.it.wykonaj(czytaj(ZR, DANE.PLIK_LUAU), DANE.PLIK_LUAU)[0]
+
+    def wolaj(self, nazwa, *argi):
+        return self.it.wywolaj(self.L.get(nazwa), [LM.do_luau(a) if isinstance(a, (dict, list)) else
+                                                    (float(a) if isinstance(a, (int, float)) and not isinstance(a, bool) else a)
+                                                    for a in argi])
+
+    def test_2a_przypadki_wzorcowe(self):
+        ok, n, bledy = self.it.wywolaj(self.L.get("sprawdzPrzypadki"), [self.Dl])
+        self.assertTrue(ok, LM.z_luau(bledy))
+        self.assertEqual(int(n), len(D["przypadki"]))
+        self.assertGreaterEqual(len(D["przypadki"]), 60)
+
+    def test_2b_zepsuty_przypadek_wykryty(self):
+        Dz = copy.deepcopy(D)
+        Dz["przypadki"][0]["w"] = [True, "inne"]
+        ok, _, bledy = self.wolaj("sprawdzPrzypadki", Dz)
+        self.assertFalse(ok)
+
+    def test_2c_losowe_wywolania_jak_lustro(self):
+        los = random.Random(14)
+        for _ in range(200):
+            krok = los.choice(D["kroki"] + ["x", None])
+            zd = los.choice(["wygrana", "wykucie", "ulepszenie", "pominiety", "sakwa", "plansza", "drzewko", "pozegnanie", None])
+            w = self.wolaj("nastepny", D, krok, zd)
+            self.assertEqual(w[0] if w else None, LP.nastepny(D, krok, zd), (krok, zd))
+            war = {"sukces": los.choice([":ok:", None]), "ponow": los.choice([":pudlo:", None])}
+            war = {k: v for k, v in war.items() if v}
+            napis = los.choice(["Karol:a:ok:b", "Karol:a:pudlo:b", "Karolina:ok:", "Karol", None, "Karol:"])
+            w = self.wolaj("koniecZAtrybutu", war, napis, "Karol")
+            self.assertEqual(w[0] if w else None, LP.koniec_z_atrybutu(war, napis, "Karol"), (war, napis))
+
+    def test_2d_caly_przebieg_po_kolei(self):
+        st = LP.z_profilu(D, None)
+        kroki = [st["krok"]]
+        while st["krok"] != "gotowe":
+            e = D["etapy"][st["krok"]]
+            st["krok"] = LP.nastepny(D, st["krok"], e["koniec"]["zdarzenie"])
+            kroki.append(st["krok"])
+        self.assertEqual(kroki, D["kroki"])
+        # zdarzenie nie w porę nic nie zmienia (np. wykucie przed wygraną ze slime'em)
+        self.assertEqual(LP.nastepny(D, "slime", "wykucie"), "slime")
+        self.assertEqual(LP.z_profilu(D, {"krok": "mag", "koniec": True}), {"krok": "gotowe", "koniec": True})
+
+
+# ====================================================================================== 3. źródła
+class TestZrodel(unittest.TestCase):
+    PLIKI = ("DanePoradnika.luau", "LogikaPoradnika.luau", SERWER, KLIENT)
+
+    def test_3a_parsuja_sie(self):
+        if LM is None:
+            self.skipTest("brak luau_mini")
+        for plik in self.PLIKI:
+            LM.Parser(czytaj(ZR, plik), plik, LM.Interpreter()).program()
+        for nazwa, kod in ZB.wszystkie_kody(D).items():
+            LM.Parser(ZB.NAGLOWEK + kod, nazwa, LM.Interpreter()).program()
+
+    def test_3b_straznik_i_zakazane(self):
+        for plik in (SERWER, KLIENT):
+            kod = bez_komentarzy(czytaj(ZR, plik)).lstrip()
+            self.assertTrue(kod.startswith('if not game:GetService("RunService"):IsStudio() then'), plik)
+        self.assertIn("script.Parent:Destroy()", bez_komentarzy(czytaj(ZR, SERWER)))
+        for plik in self.PLIKI:
+            kod = bez_komentarzy(czytaj(ZR, plik))
+            for z in ("loadstring", "getfenv", "setfenv", "InvokeClient", "Lighting", "DataStoreService",
+                      "MarketplaceService", "TeleportService", "HttpService:Get", "PostAsync"):
+                self.assertNotIn(z, kod, "%s: %s" % (plik, z))
+            self.assertNotRegex(kod, r"(?<![\w.:])(wait|spawn|delay)\(", plik)
+
+    def test_3c_bez_liczb_swiata_i_numerow_kont(self):
+        for plik in (SERWER, KLIENT, "LogikaPoradnika.luau"):
+            kod = bez_napisow(bez_komentarzy(czytaj(ZR, plik)))
+            for m in re.finditer(r"(?<![\w.])(\d+\.?\d*)(?![\w.])", kod):
+                self.assertLess(float(m.group(1)), 1000.0, "%s: liczba %s" % (plik, m.group(1)))
+        for nazwa in os.listdir(ZR) + ["dane.py", "zbuduj.py", "logika_poradnika.py"]:
+            sciezka = os.path.join(ZR, nazwa) if os.path.isfile(os.path.join(ZR, nazwa)) else os.path.join(PAKIET, nazwa)
+            if nazwa.startswith("DanePoradnika"):
+                continue  # dane mają skrót (hex) i przypadki z małymi liczbami
+            tekst = czytaj(sciezka).replace(str(ZB.MIEJSCE), "")  # numer miejsca gry jest jawny (jak w innych pakietach)
+            m = re.search(r"(?<![\w.])\d{7,}(?![\w.])", tekst)
+            self.assertIsNone(m, "długa liczba (numer konta?) w " + nazwa)
+
+    def test_3d_cudze_instancje_tylko_czytane(self):
+        s = bez_komentarzy(czytaj(ZR, SERWER))
+        self.assertEqual(set(re.findall(r"([\w.]+):Destroy\(\)", s)), {"script.Parent"})
+        for m in re.finditer(r"([\w.]+):SetAttribute\(", s):
+            self.assertIn(m.group(1), ("kontener", "gracz"), m.group(0))
+        k = bez_komentarzy(czytaj(ZR, KLIENT))
+        for m in re.finditer(r"([\w.]+):SetAttribute\(", k):
+            self.assertEqual(m.group(1), "kontener", m.group(0))
+        self.assertNotIn("FireAllClients", s)
+        # klient nie zmienia cudzych przycisków (strzałki i ramki są jego własne)
+        self.assertNotRegex(k, r"\bb\.(Visible|Position|Size|Text|Image)\s*=[^=]")
+        for z in set(re.findall(r'FireServer\("(\w+)"', k)):
+            self.assertIn(z, ("gotowy", "plansza", "pozegnanie"), z)
+
+    def test_3e_budowa_nie_wypisuje_numeru_konta(self):
+        kod = ZB.wszystkie_kody(D)["start"]
+        self.assertIn("StudioService", kod)
+        self.assertIn('"tak"', kod)
+        zwroty = [w for w in kod.split("\n") if w.strip().startswith("return")]
+        for w in zwroty:
+            self.assertNotIn("konto ..", w)
+            self.assertNotIn("GetUserId", w)
+
+
+# ====================================================================================== 4. styki z innymi pakietami
+class TestStykow(unittest.TestCase):
+    def test_4a_bony_to_wydatki_innych_pakietow(self):
+        stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "DaneStanu.luau")
+        kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "DaneKuzni.luau")
+        biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "DaneBizuterii.luau")
+        pety = czytaj(REPO, "swiat", "pety_proba", "zrodla", "SerwerPetow.server.luau")
+        for k, e in D["etapy"].items():
+            b = e.get("bon")
+            if not b:
+                continue
+            self.assertIn('"%s"' % b["zrodlo"], stan, k)
+        self.assertIn('celWykucia = "wykucie"', kuz)
+        self.assertIn('celZaklecia = "zaklecie"', kuz)
+        self.assertIn('celWydatku = "ulepszenie"', kuz)
+        self.assertIn('celWydatku = "sakwa"', biz)
+        self.assertIn("zrodlo = D.kontener, cel = j.id", pety)
+        self.assertIn('"Poradnik"', stan)  # dar Diamentów: źródło nagród stanu gracza
+        self.assertIn('polecenie == "bon"', czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau"))
+
+    def test_4b_atrybuty_kontenerow_i_sygnaly(self):
+        kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "SerwerKuzni.server.luau")
+        biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "SerwerBizuterii.server.luau")
+        for e in D["etapy"].values():
+            k = e["koniec"]
+            if k["rodzaj"] == "atrybut_kontenera":
+                zrodlo = kuz if k["kontener"] == "Kuznia" else biz
+                self.assertIn('SetAttribute("%s", string.format("%%s:' % k["atrybut"], zrodlo, k["atrybut"])
+        self.assertIn('"daj_skladniki"', kuz)
+        self.assertIn('"daj_tokeny"', kuz)
+        self.assertIn(":%s:" % "ok", D["etapy"]["ulepszenie"]["koniec"]["sukces"])
+        self.assertIn('if sukces then "ok" else "pudlo"', kuz)
+        brama = czytaj(REPO, "swiat", "brama_klodka", "dane.py")
+        self.assertIn('"atrybut_gracza": "%s"' % D["atrybuty"]["brama_od_nowa"], brama)
+        wsk = json.loads(czytaj(REPO, "swiat", "wskazowki_gry", "ustawienia.json"))
+        self.assertEqual(wsk["zrodla"]["atrybut_poradnika"], D["atrybuty"]["trwa"])
+        drz = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
+        self.assertIn("SkillTreeData.%s = " % D["drzewko"]["koszt"], drz)
+        self.assertIn('"%s"' % D["drzewko"]["wezel_startowy"], drz)
+
+    def test_4c_okna_pawla_maja_te_nazwy_i_napisy(self):
+        src = {n: czytaj(REPO, "src", "client", n) for n in ("OknoKuzniClient.client.luau", "OknoUlepszania.luau",
+                                                             "OknoEnchanteraClient.client.luau", "StronaBizuterii.luau",
+                                                             "OknoPetowClient.client.luau", "SkillTreeClient.client.luau",
+                                                             "CandyRama.luau")}
+        wszystko = "\n".join(src.values()) + czytaj(REPO, "src", "gui", "OknoPetow.model.json") + czytaj(REPO, "src", "gui", "HUD.model.json")
+        for reg in D["okna"]["wskazowki"].values():
+            for r in reg:
+                S = r["szukaj"]
+                for pole in ("nazwa", "pierwszy_w", "dziecko", "hud"):
+                    if S.get(pole):
+                        m = re.match(r"^([A-Za-z]+)(\d+)$", S[pole])
+                        # nazwy składane w kodzie: "X" .. ile (sakwy x1…x10)
+                        wzor = r'"%s"|"%s" \.\. ' % (re.escape(S[pole]), re.escape(m.group(1))) if m else r'"%s"' % re.escape(S[pole])
+                        self.assertRegex(wszystko, wzor, "%s: %s" % (pole, S[pole]))
+                if S.get("tekst"):
+                    self.assertIn('"%s"' % S["tekst"], wszystko, S["tekst"])
+                if S.get("sciezka"):
+                    for cz in S["sciezka"].split("/"):
+                        if cz != D["kuznia"]["skladnik"]:
+                            self.assertIn('"%s"' % cz, wszystko, cz)
+                for pole in ("strona", "nie_strona"):
+                    if r.get(pole):
+                        self.assertIn('"%s"' % r[pole], wszystko, r[pole])
+                if r.get("tekst"):
+                    self.assertIn('"%s"' % r["tekst"], wszystko, r["tekst"])
+        O = D["okna"]
+        self.assertIn('"%s"' % O["holder"], wszystko)
+        self.assertIn('"%s"' % O["zamknij"], wszystko)
+        self.assertIn('string.format("%d / %d  (min %d)"', src["OknoKuzniClient.client.luau"])
+        self.assertIn('"%s" .. rd.nazwa' % O["rodzaj_kuzni"], src["OknoKuzniClient.client.luau"])
+        self.assertIn('nazwa = "%s"' % O["rodzaj_broni"], czytaj(REPO, "src", "shared", "KuzniaDane.luau"))
+
+
+# ====================================================================================== 5. wydanie
+class TestWydania(unittest.TestCase):
+    def test_5a_poza_wydaniem(self):
+        P = json.loads(czytaj(REPO, "tools", "publikacja_bc.json"))
+        self.assertNotIn("poradnik", [p["pakiet"] for p in P["pakiety"]])
+        self.assertIn("poradnik", P["poza_wydaniem"])
+
+    def test_5b_zbuduj_sucho_i_bez_publikacji(self):
+        r = subprocess.run([sys.executable, "-B", os.path.join(PAKIET, "zbuduj.py"), "--sucho"], capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stdout.decode("utf-8", "replace")[-800:])
+        r = subprocess.run([sys.executable, "-B", os.path.join(PAKIET, "zbuduj.py"), "--sucho", "--publikacja"], capture_output=True)
+        self.assertNotEqual(r.returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

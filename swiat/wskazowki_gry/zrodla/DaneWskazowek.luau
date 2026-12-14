@@ -1,7 +1,7 @@
 --[[
 	DaneWskazowek — WYGENEROWANE przez swiat/wskazowki_gry/dane.py z ustawienia.json. Nie edytuj
 	ręcznie: zmień ustawienia i uruchom dane.py.
-	Skrót danych: 9591378d665d
+	Skrót danych: e4bfea486140
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -102,6 +102,7 @@ return {
 		atrybut_ziarna = "OstatnieZiarno",
 		stan_gracza_gotowy = "SerwerStanuGotowy",
 		chmury_trwa = "Trwa",
+		atrybut_poradnika = "PoradnikTrwa",
 		pety = "PetyProba",
 		atrybut_zlota = "Gold",
 		kowal = "KowalProba",
@@ -1130,5 +1131,5 @@ return {
 			{ x = 1500, z = -700, brama = 2034, wynik = "miasto" },
 		},
 	},
-	skrot = "9591378d665d",
+	skrot = "e4bfea486140",
 }

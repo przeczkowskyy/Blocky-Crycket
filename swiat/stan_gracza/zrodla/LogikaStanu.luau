@@ -385,6 +385,52 @@ function L.czystyWydatek(D, info)
 	return { ile = ile, zrodlo = info.zrodlo, cel = info.cel }, "ok"
 end
 
+-- bon poradnika (14.12.2026, swiat/poradnik — prototyp u Karola): jedna darmowa akcja { zrodlo, cel, s }; następny
+-- wydatek gracza z tego źródła na ten cel przechodzi z kwotą 0 (SerwerStanu, wydajZloto)
+function L.czystyBon(D, info)
+	if type(info) ~= "table" then
+		return nil, "zly_bon"
+	end
+	local znane = false
+	for _, z in D.wydatki.zrodla do
+		if info.zrodlo == z then
+			znane = true
+		end
+	end
+	if type(info.zrodlo) ~= "string" or not znane then
+		return nil, "zle_zrodlo"
+	end
+	if not L.nazwaOk(D, info.cel) then
+		return nil, "zly_cel"
+	end
+	local s = info.s
+	if not calkowita(s, D.bony.maks_s) or s < 1 then
+		return nil, "zly_czas"
+	end
+	local w = { zrodlo = info.zrodlo, cel = info.cel, s = s }
+	-- maks (opcjonalnie): największa kwota, którą bon pokrywa (np. jedna sakwa, nie dziesięć)
+	if info.maks ~= nil then
+		if not calkowita(info.maks, D.wydatki.kwota_maks) or info.maks < 1 then
+			return nil, "zla_kwota"
+		end
+		w.maks = info.maks
+	end
+	return w, "ok"
+end
+
+function L.bonPasuje(bon, wydatek, teraz): boolean
+	if type(bon) ~= "table" or type(wydatek) ~= "table" then
+		return false
+	end
+	if not liczba(bon.wazny_do) or not liczba(teraz) then
+		return false
+	end
+	if bon.maks ~= nil and (not liczba(wydatek.ile) or wydatek.ile > bon.maks) then
+		return false
+	end
+	return bon.zrodlo == wydatek.zrodlo and bon.cel == wydatek.cel and teraz <= bon.wazny_do
+end
+
 function L.czystaSprzedaz(D, info)
 	if type(info) ~= "table" then
 		return nil, "zla_sprzedaz"
@@ -1173,6 +1219,13 @@ function L.sprawdzPrzypadki(D)
 	for i, c in P.sprzedaz or {} do
 		local w, powod = L.czystaSprzedaz(D, c.info)
 		sprawdz("sprzedaz", i, L.rowne(falsz(w), c.wynik) and powod == c.powod)
+	end
+	for i, c in P.bon or {} do
+		local w, powod = L.czystyBon(D, c.info)
+		sprawdz("bon", i, L.rowne(falsz(w), c.wynik) and powod == c.powod)
+	end
+	for i, c in P.bon_pasuje or {} do
+		sprawdz("bon_pasuje", i, L.bonPasuje(c.bon, c.wydatek, c.teraz) == c.wynik)
 	end
 	for i, c in P.wydaj do
 		local z, brak = L.wydaj(D, c.zloto, c.ile)

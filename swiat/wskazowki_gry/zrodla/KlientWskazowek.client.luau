@@ -13,7 +13,7 @@
 		   położenie (prostokąty biomów z ich danych: las-pas, Bagno), stan gracza (swiat/stan_gracza: poziomy), a nie ze
 		   sztywnego scenariusza. Bez StanGracza kroki o poziomach się nie pokazują (30.11.2026: treningu w grze nie ma).
 		4. Schowane, gdy trwa walka, przelot, chmury, mini-gra, wybór klasy albo gdy HUD jest schowany — nie zasłania
-		   HUD-u ani ekranu walki.
+		   HUD-u ani ekranu walki; od 14.12.2026 także na czas poradnika (atrybut gracza PoradnikTrwa, swiat/poradnik).
 	Źródła (tylko odczyt): atrybuty gracza Class, Level, PokonalStraznikaLasu; atrybuty klienta kontenerów
 	lasu (OstatniWynik, OstatnieZiarno, KlientOstatniaWalka — ustawia je odtwarzacz walki); moduł DanePasa lasu-pasa;
 	Stan potworów lasu; punkt E Kamienia Powrotu; StanGracza (SerwerStanuGotowy);
@@ -185,6 +185,10 @@ local function ukryte()
 	end
 	local chmury = workspace:FindFirstChild(Z.chmury)
 	if chmury and chmury:GetAttribute(Z.chmury_trwa) == true then
+		return true
+	end
+	-- 14.12.2026: na czas poradnika (swiat/poradnik, prototyp u Karola) wskazówki milkną — atrybut gracza od serwera poradnika
+	if gracz:GetAttribute(Z.atrybut_poradnika) == true then
 		return true
 	end
 	return false

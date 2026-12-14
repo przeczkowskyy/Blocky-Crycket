@@ -16,6 +16,9 @@
 		6. tryb próby (tylko w Studio, życzenie Pawła 29.11 „raz na sesję”): przy atrybucie kontenera ScenkaZawsze ≠ false
 		   każde wejście zaczyna od zamkniętej bramy bez klucza (scenka króla od nowa), a stan bramy żyje tylko w pamięci
 		   serwera — nic nie jest zapisywane w profilu. Poza Studio tryb jest zawsze wyłączony (stan z profilu, scenka raz).
+		   14.12.2026 (swiat/poradnik, prototyp u Karola): to samo dla jednego gracza — atrybut gracza
+		   D.tryb_proby.atrybut_gracza (BramaOdNowa = true; ustawia go serwer poradnika przy „poradnik od nowa”, zanim
+		   wczyta się profil) daje mu zamkniętą bramę bez klucza tylko w pamięci, a zapis bramy w jego profilu zostaje.
 	Teleport do Lasu (punkt E „Brama Leśna — do Lasu” w swiat/miasteczko_bazar_gra) działa bez zmian i od bramy nie zależy.
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -40,6 +43,11 @@ local stany = {} -- gracz → { st = stan, wejscie = os.clock(), ostatnia = nil,
 -- tryb próby: tylko w Studio i tylko, gdy atrybut kontenera nie jest wyłączony
 local function trybProby()
 	return game:GetService("RunService"):IsStudio() and kontener:GetAttribute(D.tryb_proby.atrybut) ~= false
+end
+-- tryb próby jednego gracza (14.12.2026, poradnik od nowa — swiat/poradnik): tylko w Studio
+local function odNowa(gracz)
+	return game:GetService("RunService"):IsStudio() and D.tryb_proby.atrybut_gracza ~= nil
+		and gracz:GetAttribute(D.tryb_proby.atrybut_gracza) == true
 end
 local ile = { klucze = 0, otwarcia = 0, odmowy = 0 }
 
@@ -97,7 +105,7 @@ local function czytajProfil(gracz)
 end
 
 local function zapiszProfil(gracz, st)
-	if trybProby() then
+	if trybProby() or odNowa(gracz) then
 		return true -- tryb próby: stan bramy tylko w pamięci serwera
 	end
 	local f = sygnalProfilu()
@@ -156,7 +164,7 @@ local function obsluzGracza(gracz)
 	if not czekajNaProfil(gracz) then
 		return
 	end
-	wpis.st = if trybProby() then L.nowyStan() else L.zProfilu(czytajProfil(gracz))
+	wpis.st = if trybProby() or odNowa(gracz) then L.nowyStan() else L.zProfilu(czytajProfil(gracz))
 	wpis.gotowy = true
 	publikuj(gracz, wpis.st)
 	gracz:SetAttribute("BramaGotowa", true)

@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Dane pakietu „Poradnik v2” (przebieg Karola z 14.12.2026) → zrodla/DanePoradnika.luau (wygenerowany, nie edytować).
+
+    python -B swiat/poradnik/dane.py              # zapisuje zrodla/DanePoradnika.luau
+    python -B swiat/poradnik/dane.py --sprawdz    # kod 1, gdy plik jest nieaktualny (nic nie zapisuje)
+    python -B swiat/poradnik/dane.py --wyjscie DIR   # zapis do innego folderu (testy determinizmu)
+
+Tu leży wszystko: kroki i przejścia, teksty dla gracza (po angielsku, krótkie — telefon), nazwy instancji innych
+pakietów (tylko do odczytu), bony na darmowe akcje, wygląd. Położenia celów NIE są wpisane ręcznie: serwer bierze je
+z instancji w Workspace, a miejsca, gdzie staje gracz i kierunek frontu budynku (dla króla obok celu), czyta ten skrypt
+ze znaczników miasteczka (swiat/miasteczko_bazar/znaczniki.json). Numeru konta Karola tu nie ma — ustawia go zbuduj.py
+w Studio w atrybucie kontenera.
+Do danych dopisywane są przypadki wzorcowe logiki (logika_poradnika.przypadki).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+
+sys.dont_write_bytecode = True
+TU = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(TU))
+if not sys.path or sys.path[0] != TU:  # własny folder pierwszy (w repo jest kilka dane.py i zbuduj.py)
+    sys.path.insert(0, TU)
+import logika_poradnika as LP  # noqa: E402
+
+ZRODLA = os.path.join(TU, "zrodla")
+PLIK_LUAU = "DanePoradnika.luau"
+ZNACZNIKI = os.path.join(REPO, "swiat", "miasteczko_bazar", "znaczniki.json")
+
+USTAWIENIA = {
+    "wersja": 1,
+    "kontener": "Poradnik",
+    "prefiks": "[Poradnik] ",
+    "pakiet": "poradnik",                      # Sygnaly/DanePakietu → profil.pakiety.poradnik = {v, krok, koniec}
+    # kroki po kolei: przebieg Karola 14.12 + jego dopisek z tego samego dnia („Dodaj jeszcze poradnik drzewka,
+    # naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie”) — ulepszenie oceny zaraz po wykuciu (ta sama kuźnia),
+    # biżuteria zaraz po zaklęciu (ten sam mag), drzewko po zagrodzie; „koniec” = pożegnanie króla, „gotowe” = ukończony
+    "kroki": ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "koniec", "gotowe"],
+    "widoczne": 9,                             # STEP n/9 — kroki z numerem
+    "przejscia": {
+        "krol": {"brama_otwarta": "slime"},
+        "slime": {"wygrana": "kowal"},
+        "kowal": {"wykucie": "ulepszenie"},
+        "ulepszenie": {"ulepszenie": "mag", "pominiety": "mag"},
+        "mag": {"zaklecie": "bizuteria", "pominiety": "bizuteria"},
+        "bizuteria": {"sakwa": "jajko"},
+        "jajko": {"wyklucie": "zagroda"},
+        "zagroda": {"plansza": "drzewko"},
+        "drzewko": {"drzewko": "koniec"},
+        "koniec": {"pozegnanie": "gotowe"},
+    },
+    # JEDNA mechanika kroku (serwer i klient czytają to samo): cel w świecie (klucz z „cele” albo brak), czy za darmo,
+    # bon na wydatek (swiat/stan_gracza), dar, przygotowanie (nazwany haczyk), warunek końca, rada po kroku
+    "etapy": {
+        "krol": {"cel": None, "koniec": {"rodzaj": "atrybut_gracza", "atrybut": "BramaOtwarta", "zdarzenie": "brama_otwarta"}},
+        "slime": {"cel": None, "koniec": {"rodzaj": "walka", "zdarzenie": "wygrana"}, "po": "skladniki"},
+        "kowal": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "wykucie"}, "przygotuj": "skladniki_i_zeton",
+                  "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieWykucie",
+                             "zdarzenie": "wykucie"}},
+        # koło ocen: jedna rolka (najbliższa ocena) — pudło nie kończy kroku, a bon wraca, więc następna też darmowa
+        "ulepszenie": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "ulepszenie"}, "przygotuj": "przedmiot_kuzni",
+                       "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieUlepszenie",
+                                  "zdarzenie": "ulepszenie", "sukces": ":ok:", "ponow": ":pudlo:"}},
+        "mag": {"cel": "mag", "bon": {"zrodlo": "Kuznia", "cel": "zaklecie"}, "przygotuj": "bron_maga",
+                "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieZaklecie",
+                           "zdarzenie": "zaklecie"}},
+        # sakwa leśna x1: bon tylko do ceny jednej sakwy (x10 dalej płatne)
+        "bizuteria": {"cel": "mag", "bon": {"zrodlo": "Bizuteria", "cel": "sakwa", "maks_sakwa": "las"},
+                      "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Bizuteria", "atrybut": "OstatnieOtwarcie",
+                                 "zdarzenie": "sakwa"}, "rada": "bizuteria"},
+        "jajko": {"cel": "jajko", "bon": {"zrodlo": "PetyProba", "cel": "jajko_lesne"},
+                  "koniec": {"rodzaj": "atrybut_gracza_rosnie", "atrybut": "PetyLiczba", "zdarzenie": "wyklucie"}},
+        "zagroda": {"cel": "zagroda", "plansza": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"}},
+        # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — zamiast bonu jednorazowy dar króla na pierwszy węzeł
+        "drzewko": {"cel": "zagroda", "swiat": False, "dar": "gemy_wezla",
+                    "koniec": {"rodzaj": "atrybut_gracza_zmiana", "atrybut": "SkillTree", "zdarzenie": "drzewko"},
+                    "rada": "drzewko"},
+        "koniec": {"cel": "zagroda", "swiat": False, "koniec": {"rodzaj": "klient", "zdarzenie": "pozegnanie"}},
+    },
+    # atrybuty: kontenera (konto, od nowa, zezwolenie próby) i gracza (trwa, krok — dla wskazówek celu i prób)
+    "atrybuty": {"konto": "TylkoDlaGracza", "od_nowa": "PoradnikOdNowa", "w_probie": "PoradnikWProbie",
+                 "trwa": "PoradnikTrwa", "krok": "PoradnikKrok", "brama_od_nowa": "BramaOdNowa",
+                 "zgodnosc": "ZgodnoscLogiki", "gotowy": "SerwerPoradnikaGotowy", "klient": "KlientPoradnikaGotowy"},
+    "stan_gracza": {"kontener": "StanGracza", "dane": "DanePakietu", "sterowanie": "SterowanieSerwera",
+                    "wczytany": "StanGraczaWczytany", "proba_do": "ZapisProbaDo", "czekaj_s": 6.0, "maks_s": 90.0,
+                    "zrodlo_daru": "Poradnik", "zloto": "Gold"},
+    "brama": {"kontener": "BramaKlodka", "klucz": "BramaKlucz", "otwarta": "BramaOtwarta", "gotowa": "BramaGotowa",
+              "krol": "BramaKrol", "kino": "BramaKino", "punkt": "MiasteczkoBazarGra/Punkty/E brama_lesna"},
+    "walka": {"kontener": "LasPasGra", "sygnal": "WynikWalki", "stan": "Stan", "gatunek": "lesny_slime",
+              "wygrana": "wygrana", "ekran": "TestWalki2Cutscenka", "pozycja": "Pozycja", "poziom": "Poziom",
+              "atr_gatunku": "Gatunek", "straznik": "Straznik"},
+    "kuznia": {"kontener": "Kuznia", "sterowanie": "SterowanieSerwera", "skladnik": "kula_slime", "ile_skladnika": 6,
+               "kraina": "las", "tokenow": 1, "ikona": "KuzniaSklKulaSlime", "dolozenie_po_s": 1.5},
+    "bizuteria": {"kontener": "Bizuteria", "dane": "DaneBizuterii"},
+    "drzewko": {"dane": "SkillTreeData", "koszt": "ROOT_COST", "wezel_startowy": "_Root"},
+    "bon_s": 1800,
+    # cele: instancja w Workspace (serwer czyta jej położenie) + znacznik miasteczka (gdzie staje gracz, front)
+    # i miejsce króla obok celu: bok (w prawo od frontu, ujemne = w lewo) i przod (w stronę ulicy), w studach
+    "cele": {
+        "kowal": {"sciezka": "KowalProba/Kuznia/E", "znacznik": "kuznia", "krol_bok": 6.0, "krol_przod": 4.5},
+        # stoisko maga leży ok. 10 st w głębi sklepu — król stoi na ulicy, obok wejścia (znacznik wejścia budynku)
+        "mag": {"sciezka": "MiasteczkoBazarGra/Punkty/E sklep_magiczny", "znacznik": "sklep_magiczny",
+                "wejscie": "wejscie_SklepMagiczny", "krol_bok": 8.5, "krol_przod": 2.5},
+        "jajko": {"sciezka": "JajkoKorowePodglad/Jajko korowe", "od": "MiasteczkoBazarGra/Punkty/E brama_lesna",
+                  "krol_odl": 7.0, "krol_bok": 4.5},
+        "zagroda": {"sciezka": "MiasteczkoBazarGra/Punkty/E zagroda_petow", "znacznik": "zagroda",
+                    "krol_bok": 5.0, "krol_przod": 3.0},
+    },
+    "krol": {"skala": 1.12, "mowi_z": 30.0, "wita_z": 16.0, "widac_z": 400.0},
+    "teksty": {
+        "cel": {
+            "krol": "Talk to the King", "krol_klucz": "Unlock the Forest Gate", "slime": "Defeat a Forest Slime",
+            "kowal": "Forge your first item", "ulepszenie": "Upgrade your item", "mag": "Enchant your weapon",
+            "bizuteria": "Open a jewelry pouch", "jajko": "Hatch your first egg", "zagroda": "Visit the Pet Pen",
+            "drzewko": "Unlock your first skill", "koniec": "Say goodbye to the King",
+        },
+        "znacznik": {"krol": "KING", "krol_klucz": "GATE", "slime": "LV 1", "kowal": "BLACKSMITH", "ulepszenie": "BLACKSMITH",
+                     "mag": "WIZARD", "bizuteria": "WIZARD", "jajko": "EGG", "zagroda": "PET PEN", "blisko_slime": "FIGHT IT!",
+                     "blisko_jajko": "HATCH IT!"},
+        "krok": "STEP %d/%d",
+        "za_darmo": "FREE",
+        "krol_mowi": {
+            "kowal": "Forge your first item here. It's on me!",
+            "ulepszenie": "Now make it stronger. Spin the wheel!",
+            "mag": "The Wizard will enchant your weapon. Free!",
+            "bizuteria": "Jewelry gives bonuses too. Open a pouch!",
+            "jajko": "Hatch this egg. A friend for the road!",
+            "zagroda": "Your pets live here. Let me show you!",
+            "drzewko": "Here are Diamonds. Unlock a skill!",
+            "koniec": "You're ready, hero. Please, save my cat!",
+        },
+        "nagroda_tytul": "+%d SLIME GOO",
+        "nagroda_opis": "Take it to the Blacksmith!",
+        "rady": {
+            "bizuteria": {"tytul": "NEW JEWELRY!", "tekst": "Find it in COLLECTION, tap it and press EQUIP."},
+            "drzewko": {"tytul": "SKILL UNLOCKED!", "tekst": "Level up to earn more Diamonds for skills."},
+            "bron": {"tytul": "A GIFT FROM THE KING!", "tekst": "A new weapon to enchant. Shields can't take spells."},
+        },
+        "plansza": [
+            {"tytul": "PETS HELP YOU", "tekst": "Your pet follows you and gives a bonus in every fight."},
+            {"tytul": "EQUIP", "tekst": "Open PETS, tap a pet and press EQUIP."},
+            {"tytul": "UNEQUIP", "tekst": "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!"},
+        ],
+        "zamknij": "CLOSE", "dalej": "NEXT", "rozumiem": "GOT IT!", "koniec": "TUTORIAL COMPLETE!",
+        "koniec_opis": "Now it's up to you.",
+    },
+    # okna Pawła — TYLKO odczyt (nazwy instancji i napisy z jego plików src/client, src/gui). Wskazówki w oknach:
+    # dla każdego kroku lista reguł, pierwsza pasująca wygrywa. Reguła: okno (ScreenGui; "" = żadne okno otwarte),
+    # strona / nie_strona (część okna na ekranie albo nie), warunek (nazwany: licznik_kuzni, rodzaj_nie_bron,
+    # tekst_widoczny), szukaj: nazwa | tekst (+ nie_w: przodek do pominięcia) | sciezka | pierwszy_w | koncowka (+ dziecko)
+    # | hud (przycisk HUD), plansza: [od, do] — tylko te karty planszy petów. Otwarte okno bez pasującej reguły →
+    # strzałka na jego X (CLOSE).
+    "okna": {
+        "lista": ["OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree"],
+        "holder": "Holder", "zamknij": "CloseButton", "hud": "HUD",
+        "licznik_kuzni": "^(%d+) / %d+", "minimum_kuzni": 4, "rodzaj_kuzni": "FORGING: RANDOM ", "rodzaj_broni": "WEAPON",
+        "wskazowki": {
+            "kowal": [
+                {"okno": "OknoKuzni", "strona": "StronaUlepszania", "szukaj": {"tekst": "FORGE", "nie_w": "Strony"}, "napis": "OPEN FORGE"},
+                {"okno": "OknoKuzni", "strona": "StronaKuzni", "warunek": "rodzaj_nie_bron", "szukaj": {"tekst": "WEAPONS"}, "napis": "PICK WEAPONS"},
+                {"okno": "OknoKuzni", "strona": "StronaKuzni", "warunek": "licznik_kuzni", "szukaj": {"sciezka": "Lup/kula_slime"}, "napis": "TAP SLIME GOO"},
+                {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"nazwa": "Forge"}, "napis": "PRESS FORGE! IT'S FREE"},
+            ],
+            "ulepszenie": [
+                {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"tekst": "UPGRADE", "nie_w": "Strony"}, "napis": "OPEN UPGRADE"},
+                {"okno": "OknoKuzni", "strona": "StronaUlepszania", "warunek": "tekst_widoczny", "tekst": "Pick an item",
+                 "szukaj": {"pierwszy_w": "Lista"}, "napis": "TAP YOUR ITEM"},
+                {"okno": "OknoKuzni", "strona": "StronaUlepszania", "szukaj": {"nazwa": "Upgrade"}, "napis": "PRESS UPGRADE! IT'S FREE"},
+            ],
+            "mag": [
+                {"okno": "OknoEnchantera", "strona": "StronaBizuterii", "szukaj": {"tekst": "ENCHANT", "nie_w": "Enchant"}, "napis": "OPEN ENCHANT"},
+                {"okno": "OknoEnchantera", "warunek": "tekst_widoczny", "tekst": "PUT A WEAPON HERE",
+                 "szukaj": {"pierwszy_w": "Przedmioty"}, "napis": "TAP YOUR WEAPON"},
+                {"okno": "OknoEnchantera", "szukaj": {"nazwa": "Enchant"}, "napis": "PRESS ENCHANT! IT'S FREE"},
+            ],
+            "bizuteria": [
+                {"okno": "OknoEnchantera", "nie_strona": "StronaBizuterii", "szukaj": {"tekst": "JEWELRY"}, "napis": "OPEN JEWELRY"},
+                {"okno": "OknoEnchantera", "strona": "StronaBizuterii", "szukaj": {"nazwa": "X1"}, "napis": "OPEN ONE! IT'S FREE"},
+            ],
+            "zagroda": [
+                {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"sciezka": "Panel/Card/EquipButton"}, "napis": "EQUIP / UNEQUIP"},
+                {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"sciezka": "Panel/Backpack/Pet01"}, "napis": "TAP YOUR PET"},
+                {"okno": "", "plansza": [2, 3], "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"},
+            ],
+            "drzewko": [
+                {"okno": "SkillTree", "szukaj": {"koncowka": "_Root", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK"},
+                {"okno": "", "szukaj": {"hud": "Skills"}, "napis": "OPEN SKILLS"},
+            ],
+        },
+    },
+    "ui": {
+        "czcionka": "rbxasset://fonts/families/LuckiestGuy.json",
+        "czcionka_tresci": "rbxasset://fonts/families/FredokaOne.json",
+        "kolejnosc": 60, "tusz": "140E12", "granat": "1A2C58", "zolty": "FFD640", "zielony": "3AA848", "bialy": "FFFFFF",
+        "pasek_y": 10, "pasek_wys": 54, "pasek_tekst": 26, "pasek_maks": 620, "telefon_wys": 500, "telefon_skala": 0.78,
+        "strzalka_px": 74, "strzalka_ruch": 12, "brzeg_px": 70, "znacznik_px": 96, "znacznik_nad": 6.5,
+        "znacznik_ruch": 0.9, "napis_wys": 40, "znacznik_zasieg": 5000,
+    },
+    "czasy": {"odswiez_s": 0.2, "nagroda_s": 3.2, "rada_s": 4.0, "pozegnanie_s": 4.2, "plansza_zasieg": 18.0,
+              "odstep_zdarzen_s": 0.5, "petla_serwera_s": 1.0, "blisko_st": 14.0},
+}
+
+
+def luau_napis(s):
+    return '"' + (s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")) + '"'
+
+
+_SLOWA = {"and", "or", "not", "end", "nil", "do", "if", "in", "for", "then", "else", "local", "function", "repeat", "until",
+          "while", "return", "break", "true", "false", "elseif", "continue", "type", "export"}
+
+
+def luau_wartosc(v, wc=0):
+    tab = "\t" * (wc + 1)
+    kon = "\t" * wc
+    if v is None:
+        return "nil"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, float):
+        return repr(v)
+    if isinstance(v, str):
+        return luau_napis(v)
+    if isinstance(v, (list, tuple)):
+        if all(isinstance(x, (int, float, str, bool)) for x in v):
+            return "{ " + ", ".join(luau_wartosc(x) for x in v) + " }"
+        return "{\n" + "".join(tab + luau_wartosc(x, wc + 1) + ",\n" for x in v) + kon + "}"
+    if isinstance(v, dict):
+        pozycje = []
+        for k, x in v.items():
+            klucz = k if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", k) and k not in _SLOWA else "[%s]" % luau_napis(k)
+            pozycje.append(tab + "%s = %s,\n" % (klucz, luau_wartosc(x, wc + 1)))
+        return "{\n" + "".join(pozycje) + kon + "}"
+    raise TypeError(type(v))
+
+
+def znaczniki():
+    """Gdzie staje gracz (stoisko) i front budynku (kier) dla celów ze znacznikiem — ze znaczników miasteczka."""
+    with open(ZNACZNIKI, encoding="utf-8") as f:
+        Z = json.load(f)
+    wpisy = {"kuznia": Z["kuznia"], "zagroda": Z["zagroda"]["punkt_e"]}
+    for s in Z["sklepy"]:
+        wpisy[s["id"]] = s
+    wynik = {k: {"stoisko": [round(float(x), 3) for x in w["stoisko"]], "kier": [round(float(x), 4) for x in w["kier"]]}
+             for k, w in wpisy.items() if k in ("kuznia", "zagroda", "sklep_magiczny")}
+    for w in Z["wejscia"]:
+        wynik[w["id"]] = {"baza": [round(float(x), 3) for x in w["swiat"]]}
+    return wynik
+
+
+def dane_z_przypadkami():
+    D = json.loads(json.dumps(USTAWIENIA))
+    Z = znaczniki()
+    for c in D["cele"].values():
+        if c.get("znacznik"):
+            c.update(Z[c["znacznik"]])
+        if c.get("wejscie"):
+            c.update(Z[c["wejscie"]])  # król obok wejścia budynku, nie obok stoiska w środku
+    D["przypadki"] = LP.przypadki(D)
+    return D
+
+
+def tresc_luau():
+    D = dane_z_przypadkami()
+    skrot = hashlib.sha256(luau_wartosc(D).encode("utf-8")).hexdigest()[:12]
+    D["skrot"] = skrot
+    naglowek = ("-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót %s).\n"
+                "-- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.\n" % skrot)
+    return D, naglowek + "return " + luau_wartosc(D) + "\n"
+
+
+def zapisz(folder=ZRODLA):
+    _, tekst = tresc_luau()
+    os.makedirs(folder, exist_ok=True)
+    sciezka = os.path.join(folder, PLIK_LUAU)
+    with open(sciezka, "w", encoding="utf-8", newline="\n") as f:
+        f.write(tekst)
+    return sciezka
+
+
+def aktualny():
+    """(zgodny, D) — czy zrodla/DanePoradnika.luau jest zgodny z tym, co dałby generator."""
+    D, tekst = tresc_luau()
+    try:
+        with open(os.path.join(ZRODLA, PLIK_LUAU), encoding="utf-8-sig", newline="") as f:
+            istnieje = f.read().replace("\r\n", "\n")
+    except OSError:
+        istnieje = None
+    return istnieje == tekst, D
+
+
+def main():
+    for st in (sys.stdout, sys.stderr):
+        if hasattr(st, "reconfigure"):
+            st.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sprawdz", action="store_true")
+    ap.add_argument("--wyjscie", default=None)
+    a = ap.parse_args()
+    if a.sprawdz:
+        ok, D = aktualny()
+        print("DanePoradnika.luau %s (skrót %s, przypadków %d)" % ("aktualny" if ok else "NIEAKTUALNY", D["skrot"],
+                                                                 len(D["przypadki"])))
+        sys.exit(0 if ok else 1)
+    sciezka = zapisz(a.wyjscie or ZRODLA)
+    print("zapisano", os.path.relpath(sciezka, REPO).replace("\\", "/"))
+
+
+if __name__ == "__main__":
+    main()

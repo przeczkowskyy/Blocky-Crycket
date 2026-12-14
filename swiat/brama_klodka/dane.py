@@ -44,13 +44,16 @@ USTAWIENIA = {
     # tryb próby w Studio (życzenie Pawła 29.11): scenka króla przy każdym wejściu, stan bramy tylko w pamięci serwera
     # (bez zapisu w profilu); wyłączenie: atrybut kontenera ScenkaZawsze = false; poza Studio zawsze wyłączony
     # 14.12.2026: domyślnie wyłączony także w Studio (zbuduj.py; włączenie flagą --scenka-zawsze) — Karol: król wracał przy każdym wejściu
-    "tryb_proby": {"atrybut": "ScenkaZawsze"},
+    # 14.12.2026 (swiat/poradnik): atrybut_gracza = to samo dla jednego gracza (ustawia serwer poradnika, tylko w Studio)
+    "tryb_proby": {"atrybut": "ScenkaZawsze", "atrybut_gracza": "BramaOdNowa"},
     # król przy bramie (swiat/postacie/npc_krol.py → zrodla/RigKrola.luau przez dane_krola.py); położenia względem
     # ramki bramy (x w bok, z ku miasteczku), bez liczb świata w kodzie
     "krol": {
         "miejsce": [-10.5, 0.0, 6.0], "patrz": [-2.0, 0.0, 26.0], "skala": 1.12, "zasieg_startu": 11.0,
         "widac_z": 160.0, "rusza_z": 60.0, "imie": "King Acorn", "rola": "Forest Gate",
         "lot_klucza_s": 0.8, "wysokosc_lotu": 4.2,
+        # 14.12.2026 (D-274, poradnik v2 Karola): ujęcie ze zdaniem o porwanej kotce przed „TAKE THIS KEY!”
+        "kotka_s": 3.4,
     },
     # modele z Blendera (swiat/postacie/klucze_bram.py → ReplicatedStorage/KluczeBram); bez nich — klocki jak dawniej
     "modele": {"kontener": "KluczeBram", "klucz": "klucz_las", "klodka": "klodka_las", "ogniwo": "ogniwo_las",
@@ -78,6 +81,9 @@ USTAWIENIA = {
         "obiekt": "Forest Gate", "akcja": "Unlock",
         "klucz_tytul": "Forest Gate Key", "klucz_opis": "You found a key!", "klucz_podpowiedz": "Hold E at the gate",
         "dymek": "OPEN!", "krol_klucz": "TAKE THIS KEY!", "kot_klucz": "GOT IT!", "krol_pa": "GOOD LUCK!",
+        # 14.12.2026 (D-274 — propozycja, część o grze bez podpisu; poradnik v2 Karola): jedno zdanie króla o porwanej
+        # kotce, w dolnym pasie kinowym przed „TAKE THIS KEY!”; pusty napis = scenka jak dawniej
+        "krol_kotka": "An evil wizard stole my beloved cat! Please, help me.",
     },
     "dymek": {"obraz": "rbxassetid://105383434661458", "kolor": "E8452C", "proporcje": 1.3154},   # DymekKomiks (grafika Pawła)
     # scenka (sekundy od naciśnięcia E po przytrzymaniu) — jedna oś czasu, wszystko w ScenkaBramy.luau
