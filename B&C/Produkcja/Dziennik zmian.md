@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #18 i #18.1 — okno JEWELRY)
+- Kolekcja: filtry wyśrodkowane, kafelki w studni z krawędzią, pasek przewijania obok kafelków. EPIC+ w panelu, RULES jedną wielkością w jednej linii (bez Rybek — są w liczniku #37), zakładki ENCHANT / JEWELRY i FORGE / UPGRADE 10 px wyżej. Zakładki krain nietknięte do decyzji #33. Pliki: `src/client/StronaBizuterii.luau`, `OknoEnchanteraClient.client.luau`, `OknoKuzniClient.client.luau`, `CandyRama.luau` (licznik też wyżej). Sprawdzone w Play. Notatka: [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-14 noc · Claude Code u Pawła (licznik Rybek przed X w oknach — uwaga #37)
 - Paweł: „dodaj w prawym rogu tam przed X w oknach ile rybek ma gracz”. Pigułka z rybką, liczbą (`Liczby.skrot`) i „+” (otwiera sklep) w kuźni, u maga, na tablicy questów i w EQ; wspólna funkcja `CandyRama.licznikRybek`. Pliki: `src/client/CandyRama.luau`, `OknoKuzniClient.client.luau`, `OknoEnchanteraClient.client.luau`, `OknoQuestowClient.client.luau`, `EquipmentPanelClient.client.luau`. Sprawdzone w Play. Notatka: [[Playtest 2026-12-13 — uwagi Pawła]] (#37).
 

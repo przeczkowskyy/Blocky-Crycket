@@ -132,8 +132,9 @@ local function ustawZakladke(b: ImageButton, wybrana: boolean)
 end
 
 -- FORGE / UPGRADE na płycie okna, nad polem (makieta 21)
-local tabForge = zakladkaGuzik(panel, "FORGE", P(242, 143), 214, 60, 32)
-local tabUpgrade = zakladkaGuzik(panel, "UPGRADE", P(474, 143), 214, 60, 32)
+-- 14.12.2026: zakładki 10 px wyżej (y 143 → 133), jak u maga (#18.1: „przyklejone do ramki”)
+local tabForge = zakladkaGuzik(panel, "FORGE", P(242, 133), 214, 60, 32)
+local tabUpgrade = zakladkaGuzik(panel, "UPGRADE", P(474, 133), 214, 60, 32)
 ustawZakladke(tabForge, true)
 
 ------------------------------------------------------------ FORGE: lewy panel — zakładki i katalog

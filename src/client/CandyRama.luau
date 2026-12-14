@@ -233,7 +233,7 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 	backdrop.Activated:Connect(zamknij)
 	-- licznik Rybek przed X (14.12.2026, Paweł) — w miejscu licznika Diamentów sklepu; okna włączają go opcją licznikRybek
 	if opcje.licznikRybek then
-		CandyRama.licznikRybek(panel, { Position = P(1530, 143), Size = UDim2.fromOffset(250, 250 * Kit.Okna.Sklep.Licznik[3] / Kit.Okna.Sklep.Licznik[2]) },
+		CandyRama.licznikRybek(panel, { Position = P(1530, 133), Size = UDim2.fromOffset(250, 250 * Kit.Okna.Sklep.Licznik[3] / Kit.Okna.Sklep.Licznik[2]) },
 			function()
 				if opcje.czyMozna and not opcje.czyMozna() then
 					return

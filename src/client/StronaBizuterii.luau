@@ -91,9 +91,11 @@ function M.zbuduj(ctx: any): any
 	Rama.plytka(strona, KZ.Panel, { Position = P(196, 236), Size = rozm(454, 696), ZIndex = 3 }, 40, 0.7)
 	Rama.napis(strona, "COLLECTION", { AnchorPoint = SRODEK, Position = P(423, 272), Size = rozm(400, 46), ZIndex = 4 }, 40, 3.5)
 	local filtry = {}
+	-- 14.12.2026 (Paweł, playtest #18): filtry wyśrodkowane nad kolekcją (środek panelu x 423; dawniej od 240 — ALL
+	-- wystawało poza panel), pod nimi „studnia” kolekcji z wyraźną krawędzią — kafelki przewijają się w niej, a nie pod filtrami
 	for i, f in ipairs({ "ALL", "Amulet", "Ring", "Trinket" }) do
 		local napis = if f == "ALL" then "ALL" elseif f == "Amulet" then "NECK" else string.upper(f)
-		local b = L.pigulkaKolor(strona, napis, NIEB, { AnchorPoint = SRODEK, Position = P(240 + (i - 1) * 104, 322), Size = rozm(98, 36), ZIndex = 5 }, 18)
+		local b = L.pigulkaKolor(strona, napis, NIEB, { AnchorPoint = SRODEK, Position = P(267 + (i - 1) * 104, 322), Size = rozm(98, 36), ZIndex = 5 }, 18)
 		local klik = new("TextButton", { Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 7 }, b)
 		Rama.sprezyna(klik)
 		filtry[f] = b
@@ -103,11 +105,16 @@ function M.zbuduj(ctx: any): any
 			M._rysujKolekcje()
 		end)
 	end
-	local lista = new("ScrollingFrame", { Name = "Kolekcja", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(208, 352),
-		Size = rozm(436, 508), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
-		ScrollBarImageColor3 = NIEB, ZIndex = 4 }, strona)
+	local studnia = new("Frame", { Name = "Studnia", BackgroundColor3 = Color3.fromRGB(214, 233, 251), BorderSizePixel = 0, Position = P(206, 352),
+		Size = rozm(440, 510), ZIndex = 4 }, strona)
+	new("UICorner", { CornerRadius = UDim.new(0, 16) }, studnia)
+	new("UIStroke", { Color = Color3.fromRGB(150, 190, 230), Thickness = 2 }, studnia)
+	-- pasek przewijania poza kafelkami (#18.1): płótno kończy się przed paskiem (VerticalScrollBarInset)
+	local lista = new("ScrollingFrame", { Name = "Kolekcja", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(208, 356),
+		Size = rozm(436, 502), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+		VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar, ScrollBarImageColor3 = NIEB, ZIndex = 5 }, strona)
 	new("UIGridLayout", { CellSize = rozm(96, 96), CellPadding = rozm(11, 11), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
-	new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, lista)
+	new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, lista)
 	local stopka = Rama.plytka(strona, KZ.Info, { Position = P(226, 874), Size = rozm(394, 46), ZIndex = 4 }, nil, 46 / KZ.Info[3])
 	local stopkaLbl = Rama.tresc(stopka, "", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -40, 0, 26),
 		TextColor3 = Color3.fromRGB(40, 120, 50), ZIndex = 5 }, 22)
@@ -162,7 +169,8 @@ function M.zbuduj(ctx: any): any
 		if ile == 10 then
 			local N = KZ.Naklejka
 			local zn = new("ImageLabel", { BackgroundTransparency = 1, Image = N[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
-				Position = UDim2.new(0.98, 0, 0, -22), Size = rozm(100, 66), Rotation = 8, ZIndex = 9 }, b)
+				-- 14.12 (#18.1): naklejka wewnątrz fioletowego panelu, nad prawą częścią guzika (dawniej wystawała poza panel)
+				Position = UDim2.new(0.72, 0, 0, -22), Size = rozm(92, 60), Rotation = 8, ZIndex = 9 }, b)
 			Rama.napis(zn, "EPIC+", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.74, 0.5), Rotation = 6,
 				TextColor3 = Color3.fromRGB(240, 200, 255), ZIndex = 10 }, 24, 2.5)
 			TS:Create(zn, TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Rotation = -2 }):Play()
@@ -196,19 +204,18 @@ function M.zbuduj(ctx: any): any
 	end
 	karta(602, 920, "RULES")
 	local zasady = {
-		{ "x10 = pay 9, one EPIC+ guaranteed", Color3.fromRGB(150, 80, 220) },
+		{ "x10: pay 9, 1 EPIC+ guaranteed", Color3.fromRGB(150, 80, 220) },
 		{ "Same jewel = merge +1 (max +5)", GRANAT },
 		{ "Every + adds 10% to its stats", GRANAT },
 		{ "Better land = stronger stats", GRANAT },
 	}
+	-- 14.12.2026 (#18.1: „napisy w RULES ściśnięte i różnej wielkości”): jedna stała wielkość (bez TextScaled), wiersze
+	-- rozłożone na całą kartę; Rybki gracza zniknęły z karty — są w liczniku przed X (uwaga #37)
 	for i, z in ipairs(zasady) do
-		Rama.tresc(strona, z[1], { AnchorPoint = SRODEK, Position = P(1539, 640 + (i - 1) * 52), Size = rozm(320, 46), TextWrapped = true,
-			TextColor3 = z[2], ZIndex = 5 }, 21)
+		Rama.tresc(strona, z[1], { AnchorPoint = SRODEK, Position = P(1539, 670 + (i - 1) * 70), Size = rozm(330, 66), TextWrapped = true,
+			TextScaled = false, TextSize = 24, TextColor3 = z[2], ZIndex = 5 }, 24)
 	end
-	new("ImageLabel", { BackgroundTransparency = 1, Image = RYBKA, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = P(1440, 872),
-		Size = rozm(52, 52), ZIndex = 5 }, strona)
-	local rybkiLbl = Rama.napis(strona, "", { AnchorPoint = Vector2.new(0, 0.5), Position = P(1476, 872), Size = rozm(220, 44),
-		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(255, 200, 60), ZIndex = 5 }, 38, 3)
+	local rybkiLbl = Rama.napis(strona, "", { Visible = false }, 38, 3)
 
 	------------------------------------------------------------ rysowanie
 	local function procent(p: number): string

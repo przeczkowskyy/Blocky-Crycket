@@ -210,8 +210,9 @@ local function zakladkaGuzik(tekst: string, pos: UDim2): ImageButton
 	Rama.sprezyna(b)
 	return b
 end
-local tabEnchant = zakladkaGuzik("ENCHANT", P(242, 143))
-local tabJewelry = zakladkaGuzik("JEWELRY", P(474, 143))
+-- 14.12.2026 (#18.1: „zakładki ENCHANT / JEWELRY przyklejone do ramki”): 10 px wyżej (y 143 → 133), jak w kuźni
+local tabEnchant = zakladkaGuzik("ENCHANT", P(242, 133))
+local tabJewelry = zakladkaGuzik("JEWELRY", P(474, 133))
 local naBizuterii = false
 local tytulLbl = panel:FindFirstChild("Title") :: TextLabel?
 local function ustawStrone(bizuteria: boolean)
