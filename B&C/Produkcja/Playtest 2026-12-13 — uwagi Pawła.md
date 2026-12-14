@@ -55,6 +55,7 @@ gra: bc
 - [ ] **8. Modele jaj** do przerysowania pod styl Candy Sky (dziś realistyczna kora z żyłkami). W repo leży niezapisany folder `swiat/jajko_dzungli_candy/` — przed pracą sprawdzić, czyj, żeby nie dublować.
 - [ ] **8a (obserwacja agenta).** Napisy przy jajku po polsku („JAJKO KOROWE”, „KUP JAJKO”), a reszta podpowiedzi po angielsku.
 - [ ] **26. Scenka wyklucia peta w stylu Candy** (Paweł 14.12: „poprawienie tych efektów oraz podpowiedzi, którą widzisz pod jajkiem, na nasz styl”; zrzut: Cattail, COMMON, „AGAIN!”). Do poprawy: kolczasty komiksowy wybuch „AGAIN!” (ten sam typ gwiazdy, który Paweł odrzucił w scenie sakwy 12.12), napis rzadkości COMMON wchodzi na jajko, a podpowiedź pod jajkiem („Pet copy: Cattail (Common) — +3% Strength”) to zwykły ciemny pasek w domyślnej czcionce. Plan: efekty jak w scenie sakwy (miękkie światło, fala, iskry jak żar, napis rzadkości w barwie i z awansem), podpowiedź jako karta Candy (ramka rzadkości, nazwa peta, premia z ikonką statystyki jak w EQ, czy to nowy pet, czy kopia). Przed pracą sprawdzić, czyja jest scenka jajek (serwer `PetyProba`), żeby nie wejść w cudzą robotę.
+- [ ] **27. Efekty trafienia rzadkich petów** (Paweł 14.12: „tak samo efekty trafiania rzadkich petów ulepszyć trzeba na nasz styl, dopracować bardziej”). Plan: stopniowanie jak w scenie sakwy — Rare lekko, Epic słup światła i dzwonki, Legendary dłuższe napięcie, złoty słup, fala i fanfara, Unique tęcza i chwila zwolnienia; napis rzadkości z awansem, konfetti od Epic. Bez kolczastych gwiazdek. Robione razem z #26 (ta sama scenka jajek).
 
 ### Sklep i ekonomia
 - [ ] **10. Prawdziwy sklep za Robuxy** zamiast atrap, zgodny z grą. Duża rzecz — nic nie budujemy przed decyzją. → [[Pytania otwarte]] #217.
@@ -64,7 +65,7 @@ gra: bc
 1. Błędy blokujące: #13 (teleport), #6, #1 i #24 (wygląd postaci kontra EQ, ikony w slotach), #17 (kowal).
 2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
-4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26.
+4. Większe: #7 + #7.1 (drzewko), #16a, #23, #25 (razem z #13), #9, #15, #2, #8, #26 + #27.
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
 
 ## Powiązane
