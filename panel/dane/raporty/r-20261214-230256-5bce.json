@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-230256-5bce",
+ "tytul": "Playtest #18 i #18.1: okno JEWELRY",
+ "opis_md": "Playtest #18 i #18.1 — okno JEWELRY.\n\n**Co zrobiłem:** filtry ALL…TRINKET na środku nad kolekcją; kafelki w „studni” z wyraźną krawędzią (przy przewijaniu chowają się za jej brzegiem, nie pod filtrami); pasek przewijania obok kafelków; EPIC+ w środku panelu, nie na ×10; RULES jedną wielkością, każda zasada w jednej linii; Rybki z karty RULES przeniesione do licznika przed X; zakładki ENCHANT / JEWELRY i FORGE / UPGRADE 10 px wyżej.\n\n**Czeka:** zakładki FOREST / SWAMP / JUNGLE (licznik „1”) — zależą od #33 (jedna sakwa).\n\n**Dowód ze Studio:** zrzut przed / po w Play. Commit 06d86844.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T23:02:56+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/StronaBizuterii",
+   "etykieta": "Okno JEWELRY"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
