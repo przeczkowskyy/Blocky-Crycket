@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-004917-4b37",
+ "tytul": "Dzień 14–15.12: opublikowana wersja 1325 (pusty start, sprzęt ×2,5) i poradnik v2 u Karola",
+ "opis_md": "## Dzień 14–15.12 — podsumowanie (Claude u Karola)\n\n**Opublikowane dla wszystkich graczy (wersja 1325, 15.12 o 0:46):**\n- **Sprzęt waży dużo więcej niż poziom (decyzja Karola z 14.12):** broń, pancerz i statystyki od kowala i z kuźni ×2,5; część z poziomu o połowę mniejsza. Symulacja: z kuźnią ok. 5,4 h do końca, samym poziomem ok. 127 h. Bez komunikatu „wykuj lepszy sprzęt”.\n- **Pusty start:** nowy gracz nie dostaje żadnego przedmiotu; pierwsza broń dopiero z pierwszego wykucia albo z łupu.\n- **Szczęście początkującego trwa do pierwszej broni** (nie tylko do pierwszej wygranej), bo bez broni gracz utknąłby na slime'ach 2. poziomu (wygrywa tylko 7–28% walk). Z tym szczęściem slime 1.–2. poziomu ok. 99–100%.\n- **Tarcza** trzymana na przedramieniu, nie przy głowie.\n- **Król przy bramie** nie wraca przy każdym wejściu (tryb testowy był włączony domyślnie). Mówi teraz jedno zdanie o porwanym kocie: „An evil wizard stole my beloved cat! Please, help me.”\n- Zmiany Pawła z tej nocy (AUTO w ulepszaniu, plakietki ocen na karcie YOU GOT, poziomy umiejętności w walce).\n\n**Tylko u Karola w Studio (poradnik v2, do omówienia):**\n14 kroków. Król → slime 1. poziomu (6 składników) → kowal (pierwsza broń) → ulepszanie oceny → mag (zaklęcie) → naszyjniki → jajko → zagroda z petami → drzewko → karczmarz (questy) → mistrz gier → pożegnanie króla.\n- Wszystko za darmo, bez Rybek.\n- Między celami gracz jest przenoszony, nie musi chodzić.\n- Strzałki wskazują przycisk, który trzeba kliknąć.\n- Próba w Play od zera: 14 z 15 kroków. Jeden błąd był tylko w samej próbie i jest poprawiony.\n\n**Sprawdzone:**\n- Próba kowala w Play: 13 OK, 0 błędów.\n- Brama: 16 z 16.\n- Testy stanu gracza: 62 z 62.\n- Sprawdzenie przed wydaniem: wszystkie 24 pakiety OK.\n\n**Do rozmowy (Karol, Paweł):**\n- Czy przed pierwszym wykuciem zablokować jajka i łup u kowala dla wszystkich graczy, jak w poradniku?\n- Poradnik do wydania wymaga dwóch rzeczy po stronie kuźni Pawła:\n  - sygnału zamiast haczyków testowych;\n  - pierwszego wykucia zawsze jako broni.\n  Do tego przycisk „pomiń” i próba na telefonie.\n- Przeskalowanie statystyk ×10 i droższe ulepszenia: zapisane w zadaniach na dużą optymalizację. Testerzy przeszli grę do bossa Dżungli w ok. 1 h, więc moje 6 h było błędne.\n\n_Uwaga dla Pawła: publikacja o 0:46 objęła stan Studio z tej chwili; jeśli Twoi agenci wdrożyli już coś ze sprzedaży, Diamentów W2 albo zakładki SKILLS, to weszło. Po skończeniu budowy opublikuj jeszcze raz._",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-15T00:49:17+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Poradnik v2 — przebieg Karola z 14.12 (propozycja).md",
+   "etykieta": "Poradnik v2"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
