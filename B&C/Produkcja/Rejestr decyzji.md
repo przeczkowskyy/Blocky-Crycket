@@ -1810,3 +1810,14 @@ Gra: wspolne
 - **Co:** Paweł i jego agent zmieniają każdy element gry jak własny — pakiety Karola w `swiat/` (stan gracza, kowal, krainy, bramy, teleport, walka…), jego pliki w `src/` i `tools/` oraz jego kontenery w Studio. Zasada z `CLAUDE.md` „nie zmieniaj cudzych elementów w Studio” ma dla Pawła ten wyjątek.
 - **Co zostaje:** rejestr prac (`panel/narzedzia/praca.py` z obszarami) — przy kolizji z trwającą pracą Karola stop i rozmowa (pliki binarne, mapy i kontenery w trakcie przebudowy nie dadzą się połączyć); wpis w [[Dziennik zmian]]; zasady sekretów, publicznego repo, podpisów i publikacji bez zmian.
 - **Dotyczy kierunku Paweł → elementy Karola.** Agent Karola nadal nie zmienia plików Pawła bez polecenia (Karol tego nie zmieniał).
+
+### D-276 Drzewko umiejętności po audycie #7.1: poziomy umiejętności działają w walce, węzły Rybek, heksy petów, TREASURE i nowy węzeł łupu
+✅ zatwierdzona · gra / drzewko umiejętności · 2026-12-14 · źródło: Paweł na czacie z agentem 14.12, odpowiedź na pytania A–E audytu drzewka (playtest #7.1): „A - b, B - b, C - a, D - a i dodaj b jako nowe w drzewku, E - a” · zdecydował: Paweł 2026-12-14
+Gra: bc
+- **A (b):** poziomy 2–5 umiejętności aktywnych (Power Slash, Crushing Blow, Stone Skin, Dive Strike, Fireball, Barrier i reszta) mają działać w walce — poziom idzie do silnika walki razem z umiejętnością, siła rośnie tak, jak obiecuje opis. Bez zwrotu Diamentów.
+- **B (b):** węzły dochodu nazywają się FISH LOOT I, FISH LOOT II i BIG CATCH (zamiast GOLD I/II i TREASURE); opisy mówią o Rybkach (D-146), „EXP” → „XP”.
+- **C (a):** w zakładce PETS podpiąć Fish Feast i Egg Deal, a Lucky Eggs, Auto Hatch, Pet Slot i Bigger Pen schować. Przy szansach jajek pokazywane % muszą uwzględniać premię (płatny los).
+- **D (a) + nowy węzeł:** BIG CATCH zostaje premią do Rybek i XP z walki; osobny **nowy węzeł** daje szansę na przedmiot albo składnik z walki (wymaga kodu w łupie walki).
+- **E (a):** ALL STATS zostaje bez zmian.
+- Pełny audyt: notatka [[Playtest 2026-12-13 — uwagi Pawła]] (#7.1).
+- Uwaga agenta (D-114): **zgadzam się** — (b) przy A dotrzymuje obietnicy węzłów, za które gracze już zapłacili, i zostawia Diamentom sens; ryzyko to balans (umiejętność na 5 poziomie może przeskoczyć potwory), więc liczby poziomów sprawdzam w symulatorze walki przed wydaniem. Nowy węzeł łupu dokłada przedmioty poza kuźnią — trzymać szansę małą, żeby nie podkopać kuźni (D-214, D-272).

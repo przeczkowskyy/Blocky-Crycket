@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (EQ: licznik rybek w ramie, mniejsze cyfry statystyk; decyzje drzewka D-276)
+- Paweł: „licznik rybek wychodzi poza okno… lekko mniejsze statystyki” — licznik niżej i mniejszy (`src/client/EquipmentPanelClient.client.luau`), cyfry StatValue wysokość 0,5 (`src/gui/EquipmentPanel.model.json`, `tools/eq_candy_build_gui.py`). Sprawdzone w Play.
+- Audyt drzewka #7.1 zapisany jako [[Audyt drzewka umiejętności 2026-12-14]]; Paweł odpowiedział na A–E → D-276 w [[Rejestr decyzji]] (zdecydował: Paweł 2026-12-14); zadanie wdrożenia w [[Zadania]].
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #14b i #19 — podpowiedzi statystyk z walki, karta przedmiotu × mnożnik sprzętu)
 - Podpowiedzi kart STR/CON/INT/DEX/LUCK/ARM w EQ zaczynają się liczbą z podglądu bohatera (przedział ciosu, HP, pochłanianie magii i moc umiejętności, unik, krytyk i jego mnożnik, pochłanianie fizyczne i blok).
 - Karta przedmiotu, karta wyniku FORGE i okno UPGRADE pokazują wartości sprzętu kowala i kuźni × `DaneStanu.modyfikatory.sprzet.mnoznik` (D-272), z zaokrągleniem jak `LogikaStanu.sprzetZeSkala`; biżuteria bez mnożnika. Zadanie z [[Zadania]] (karta przedmiotu po D-272) odhaczone.

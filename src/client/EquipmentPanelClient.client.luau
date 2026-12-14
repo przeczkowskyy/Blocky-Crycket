@@ -842,7 +842,9 @@ backdrop.Activated:Connect(close)
 -- z prawym brzegiem 14 px przed X. „+”: zamyka EQ i otwiera sklep.
 do
 	local CandyRama = require(script.Parent:WaitForChild("CandyRama")) :: any
-	CandyRama.licznikRybek(panel, { Position = UDim2.fromOffset(1304, 76), Size = UDim2.fromOffset(250, math.round(250 * 120 / 409)) }, function()
+	-- Paweł 14.12: „licznik rybek wychodzi poza okno” — środek niżej (rama okna zaczyna się ok. 50 px od góry panelu),
+	-- trochę mniejszy, cały wewnątrz ramy i z lewej strony X
+	CandyRama.licznikRybek(panel, { Position = UDim2.fromOffset(1318, 102), Size = UDim2.fromOffset(220, math.round(220 * 120 / 409)) }, function()
 		close()
 		CandyRama.otworzSklep()
 	end)

@@ -117,7 +117,7 @@ def statystyki():
                     ImageRectOffset=[ox, oy], ImageRectSize=[128, 128]),
             # nazwa ma pole na swoją szerokość, liczba resztę kafla — duża liczba sama maleje (D-255)
             C.tresc("StatName", (nx / w, 0.22, szer_nazwy / w, 0.56), skrot, 25, C.CIEMNY, "Left", 4),
-            C.napis("StatValue", ((nx + szer_nazwy + 5) / w, 0.27, (w - nx - szer_nazwy - 5 - 16) / w, 0.6), "0", 23, kolor="FFFFFF", wyrown="Center", z=4),  # agent Pawła, 14.12 (playtest #14a): liczba wyśrodkowana, biała z czarną obwódką (Paweł), margines 16 px, 0.27 od góry (Paweł: „lekko za wysoko”)
+            C.napis("StatValue", ((nx + szer_nazwy + 5) / w, 0.32, (w - nx - szer_nazwy - 5 - 16) / w, 0.5), "0", 23, kolor="FFFFFF", wyrown="Center", z=4),  # agent Pawła, 14.12 (playtest #14a): liczba wyśrodkowana, biała z czarną obwódką (Paweł), margines 16 px, środek na 0.57 wysokości (Paweł: „lekko za wysoko”), wysokość 0.5 (Paweł: „lekko mniejsze”)
         ]))
     return [node("Stats", "Frame", {**ud(0, 0, 1, 1), "BackgroundTransparency": 1, "ZIndex": 3}, karty)]
 
