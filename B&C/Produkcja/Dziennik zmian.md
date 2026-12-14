@@ -10,6 +10,12 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - Paweł dał nową miniaturę („dodaj jako nową miniaturkę”): LVL 1 — kot z kamiennym młotkiem, strzałka przez kowadło do LVL 999 — kot w zbroi z mieczem w błyskawicach, plakietka SSS, oszołomiony troll, rybki i moneta. Źródło: obraz z Gemini od Pawła (1344 × 756).
 - Zapisane jako `assets/makiety/miniatura/miniatura_lvl1_lvl999_v3.jpg` (oryginał) i `…_v3_1920.jpg` (1920 × 1080 dla Creator Hub, powiększenie z wyostrzeniem). Dopisana do listy miniatur do testu A/B w [[Zadania]]. Do Robloxa nie wgrywano — na tym komputerze nie ma klucza Open Cloud, miniatury wgrywa Paweł w Creator Hub.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest: start bez tarczy, #36 slot tarczy w EQ, ikony #24 gotowe, #34/#35 dla Karola)
+- **Paweł zaakceptował #30 i #6** i kazał zdjąć tarczę Wojownikowi na start: `swiat/kowal_proba/ustawienia.json` (`podstawowe` = sama broń), walidacja `dane.py`, dane na nowo, testy `testy/test_kowala.py` (tarcza do testów bloku z listy łupu) 39/39, `PROJEKT.md`; wdrożone do `Workspace/KowalProba`. Wojownik bez bloku tarczy, dopóki jej nie zdobędzie.
+- **#36 (nowa uwaga Pawła):** Mag i Zwiadowca bez slotu tarczy w EQ, broń na środku — `src/client/EquipmentPanelClient.client.luau`, wdrożone; dowód w Play (Wojownik ma slot, Zwiadowca nie).
+- **#24:** druga sesja wycięła 30 ikon leśnych zestawów Wojownika z arkuszy 2D z 24–25.11 (bez generacji, 0 kredytów) → `assets/processed/IkonyWojownikaLas/`; czeka na „tak” na wgranie.
+- **#34 i #35:** Paweł zostawia decyzję Karolowi przy optymalizacji — [[Pytania otwarte]] #224 (szczęście kuźni) i dopisek pod #219 (upgrader).
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #30 i #6: start bez stroju, EQ zgodne z modelem po łupie; analiza #24; uwaga #35)
 - **#30 (Paweł: „postać powinna być goła na początku, tylko broń początkowa”):** zestaw podstawowy kowala bez zbroi — `swiat/kowal_proba/ustawienia.json` (`podstawowe`), walidacja w `swiat/kowal_proba/dane.py`, dane `zrodla/DaneKowala.luau` wygenerowane na nowo, testy `testy/test_kowala.py` dostosowane (39/39), `PROJEKT.md`. Wdrożone do `Workspace/KowalProba` (D-275; praca `playtest-kowal-start` w `praca.py`). Tarcza Wojownika zostaje (blok tarczy) — pytanie do Pawła w raporcie. Zapisy graczy bez zmian.
 - **#6 (hełm znikąd):** łup kowala z walki zakładał się na model, ale EQ znał przedmioty kowala tylko z oferty przy wejściu — `src/client/ShopClient.client.luau` odświeża ofertę po zmianie `KowalDostepne` / `StrojProba_<klasa>`.

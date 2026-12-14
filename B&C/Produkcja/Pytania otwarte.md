@@ -2345,6 +2345,7 @@ Szczegóły: punkt #3b w [[Playtest 2026-12-13 — uwagi Pawła]]. Kamień powro
 Gra: bc
 
 Szczegóły: punkt #16b w [[Playtest 2026-12-13 — uwagi Pawła]]. D-270 (Karol 11.12) przyjął te liczby jako propozycję do strojenia w zadaniu balansu Karola (`swiat/kuznia/ustawienia.json`, sekcja `oceny`). Zdanie agenta (D-114): (b) — oceny do A to codzienny postęp i nie powinny frustrować, SS i SSS mają zostać trofeum; przy AUTO (#16a) ostre szanse bolą mniej, bo gracz nie klika każdej rolki. Zmienię zdanie, jeśli kalkulator balansu pokaże, że A→S kosztuje więcej niż dzień grania.
+- **Dopisek 14.12 — dla Karola przy optymalizacji (Paweł: „zostaw Karolowi przy optymalizacji”):** Paweł dopisał uwagę #35 — „droższe upgrady, ale więcej dają, żeby najmniej dawał za ulepszenie +1”. Symulacja agenta Pawła: dziś do S średnio 8,7 rzutu (ok. 3 walki w Lesie), część kliknięć pusta; główny powód „mało daje” to zaokrąglenie statystyki (w Lesie bazy 1–5, więc 3–4 z 5 stopni do S nie zmieniają liczby). Warianty: W2 — każde kliknięcie na pewno +1 stopień, 20% na +2, cena rosnąca z oceną (4, 4, 6, 6, 10, 16, 24 × dzisiejszy rzut) → ok. 8–10 walk do S, 4 kliknięcia zamiast 9; albo minimum +1 do liczby za każdy stopień (`LogikaKuzni.luau`, ryzyko: Common przegoni Rare). Liczby i warianty: punkty #35 i #16b w [[Playtest 2026-12-13 — uwagi Pawła]].
 **Odpowiedź:**
 
 ## 220. Karol: leśny troll odradza się długo — celowo?
@@ -2383,4 +2384,13 @@ Gra: bc
 
 Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]] (sekcja o nowej wersji odcinka 1), [[Poradnik — pierwsze minuty gracza (propozycja)]]. Król w grze jest człowiekiem — osobno do ustalenia, czy tak zostaje.
 Karol 14.12.2026 na czacie z agentem: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane.” oraz „Król człowiek.” Film jest gotowy i czeka na akceptację w zakładce Marketing; część o grze zostaje otwarta do sesji głównej.
+**Odpowiedź:**
+
+## 224. Karol: szczęście (LUCK) kuźni — który wariant przy optymalizacji?
+- Paweł 14.12 (playtest #34): szanse są za trudne; decyzję zostawił Karolowi przy optymalizacji.
+- Dziś pierwszy Legendary średnio po ok. 383 walkach (ok. 3 h gry); Epic szybko dzięki ochronie.
+- (f) +5% za każdą sztukę ponad 4 we wsadzie + łagodniejsza tabela Legendary 1/3/6/10/15% → ok. 84 walki; (g) sama tabela → ok. 92 walki; (a) mnożnik krain ×1/×2/×4; (c) zostaje.
+Gra: bc
+
+Szczegóły: punkt #34 w [[Playtest 2026-12-13 — uwagi Pawła]] (symulacja agenta Pawła; mieszanka walk 85/12/3 zwykłe/rzadkie/Strażnik to założenie). Propozycja agenta: (f), najtańsza zmiana to (g) — jedna tabela w `swiat/kuznia/ustawienia.json`. Przy okazji do poprawy: okno kuźni (`src/shared/KuzniaDane.luau`) liczy LUCK bez połówki za składnik z niższej krainy, a serwer ją stosuje — gracz widzi wyższe szanse niż prawdziwe.
 **Odpowiedź:**

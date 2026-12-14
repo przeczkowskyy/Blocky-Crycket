@@ -73,6 +73,8 @@ SERWER = czytaj(ZRODLA, "SerwerKowala.server.luau")
 
 # D-272 (14.12.2026): mnożnik sprzętu z danych stanu gracza (wpisy kowala i kuźni przy złożeniu bohatera)
 X_SPRZETU = _modul("dane_stanu_x_sprzetu", os.path.join(STAN, "dane.py")).MNOZNIK_SPRZETU
+# 14.12.2026 (playtest #30): zestaw podstawowy to sama broń — tarcza Wojownika do testów bloku = pierwsza z listy łupu
+TARCZA_W = next(p for p in D["klasy"]["wojownik"]["przedmioty"] if D["przedmioty"][p]["slot"] == "OffHand")
 
 
 def _stan():
@@ -210,10 +212,8 @@ class TestDanych(unittest.TestCase):
             sloty = [D["przedmioty"][i]["slot"] for i in Kl["przedmioty"]]
             self.assertEqual(len(sloty), len(set(sloty)), k)
             podst = {D["przedmioty"][i]["slot"] for i in Kl["podstawowe"]}
-            # 14.12.2026 (Paweł, playtest #30): start bez stroju — w zestawie sama broń (u Wojownika z tarczą)
-            self.assertIn("Weapon", podst, k)
-            self.assertTrue(podst <= {"Weapon", "OffHand"}, k)
-            self.assertEqual("OffHand" in podst, Kl["tarcza"], k)
+            # 14.12.2026 (Paweł, playtest #30): start bez stroju i bez tarczy — w zestawie sama broń
+            self.assertEqual(podst, {"Weapon"}, k)
             for i in Kl["podstawowe"]:
                 self.assertEqual(D["przedmioty"][i]["poziom"], 1, "podstawowy %s z puli Lv 1" % i)
 
@@ -369,7 +369,7 @@ class TestBalansu(unittest.TestCase):
             self.assertEqual(czysty, m)
 
     def test_2c_bez_tarczy_bez_bloku(self):
-        tarcza = next(p for p in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][p]["slot"] == "OffHand")
+        tarcza = TARCZA_W
         s = _zestaw("wojownik", 0, True, bez=(tarcza,))
         self.assertAlmostEqual(LK.mod(D, "wojownik", s, LK.zalozone(D, "wojownik", s, None))["tarcza"], -D["blokTarczy"])
         self.assertEqual(self.bohater("wojownik", 5, s)["tarcza"]["blok"], 0)
@@ -842,8 +842,9 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         # D-272 (14.12.2026): złożenie w stanie gracza ma wpis kowala × mnożnik sprzętu (2,5): broń 5 → 12,5
         self.assertEqual(m["bron"], X_SPRZETU * sum(D["przedmioty"][p]["baza"].get("bron", 0) for p in podst))
         self.assertEqual(m["bron"], 12.5)
-        self.assertAlmostEqual(m["tarcza"], 0.02)
-        self.assertAlmostEqual(self.bohater_stanu()["tarcza"]["blok"], D["blokTarczy"] + 0.02)
+        # 14.12.2026 (playtest #30): bez tarczy na start — wpis kowala zdejmuje blok tarczy ze wzoru
+        self.assertAlmostEqual(m["tarcza"], -D["blokTarczy"])
+        self.assertEqual(self.bohater_stanu()["tarcza"]["blok"], 0)
         self.assertEqual(self.sw.ostrzezenia, [])
         self.assertGreater(n, 100)
 
@@ -935,7 +936,9 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         # przedmiot z listy łupu, który gracz już ma (tarcza z zestawu podstawowego; od D-240 bronią startową jest
         # Kamień na Kijku spoza łupu, więc pierwszy na liście Miecz ze Sztachety nie jest posiadany) → zapas
         lista = D["klasy"]["wojownik"]["przedmioty"]
-        miecz = next(i for i in lista if i in D["klasy"]["wojownik"]["podstawowe"])
+        # 14.12.2026 (playtest #30): zestaw podstawowy bez tarczy — gracz dostaje ją najpierw z haczyka „daj”
+        miecz = TARCZA_W
+        self.assertTrue(self.hak("daj", self.gracz.t, miecz)["ok"])
         self.losy = [0.0, (lista.index(miecz) + 0.5) / len(lista)]
         self.wygrana(1)
         self.assertEqual(self.od_serwera("lup")[-1][2], False)
@@ -1007,6 +1010,10 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
 
     def test_5g_zdjeta_tarcza_i_przymierzalnia_tylko_posiadane(self):
         self.uruchom()
+        # 14.12.2026 (playtest #30): start bez tarczy — Wojownik bez bloku tarczy, dopóki jej nie zdobędzie
+        self.assertAlmostEqual(self.mody()["tarcza"], -D["blokTarczy"])
+        self.assertTrue(self.hak("daj", self.gracz.t, TARCZA_W)["ok"])
+        self.assertTrue(self.stroj("zaloz", "wojownik", TARCZA_W)["ok"])
         r = self.stroj("zdejmij", "wojownik", "OffHand")
         self.assertTrue(r["ok"], r)
         self.assertAlmostEqual(self.mody()["tarcza"], -D["blokTarczy"])
@@ -1024,7 +1031,7 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertTrue(r["ok"], r)
         self.assertNotIn(helm, r["stroj"].split(","))
         self.assertNotIn("rycerz_nogawice", r["stroj"].split(","), "dawnej części zbroi nikt już nie ma")
-        tarcza = next(p for p in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][p]["slot"] == "OffHand")
+        tarcza = TARCZA_W
         r = self.stroj("zaloz", "wojownik", tarcza)
         self.assertTrue(r["ok"], r)
         self.assertAlmostEqual(self.mody()["tarcza"], 0.02, msg="tarcza znowu założona")

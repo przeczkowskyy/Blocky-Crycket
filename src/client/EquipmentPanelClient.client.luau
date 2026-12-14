@@ -459,6 +459,30 @@ local function renderAll()
 	end
 end
 
+-- agent Pawła, 14.12 (playtest #36: „mag i zwiadowca nie mają mieć slota tarczy w EQ”): tarcze ma tylko Wojownik —
+-- u innych klas slot drugiej ręki znika, a slot broni staje na środku pod portretem
+do
+	local tarcza = equipFolder:FindFirstChild("Slot_OffHand") :: GuiObject?
+	local bron = equipFolder:FindFirstChild("Slot_Weapon") :: GuiObject?
+	local portret = panel.Character:FindFirstChild("Portrait") :: GuiObject?
+	if tarcza and bron then
+		local pozBroni = bron.Position
+		local function odswiezSlotTarczy()
+			local klasa = player:GetAttribute("Class")
+			local zTarcza = klasa == nil or klasa == "Warrior"
+			tarcza.Visible = zTarcza
+			if zTarcza or not portret then
+				bron.Position = pozBroni
+			else
+				local srodek = portret.Position.X.Scale + portret.Size.X.Scale / 2
+				bron.Position = UDim2.new(srodek - bron.Size.X.Scale / 2, 0, pozBroni.Y.Scale, pozBroni.Y.Offset)
+			end
+		end
+		odswiezSlotTarczy()
+		player:GetAttributeChangedSignal("Class"):Connect(odswiezSlotTarczy)
+	end
+end
+
 local function fitsEquip(slot, id)
 	local d = Stan.definicja(id)
 	return id == nil or (d ~= nil and (d.slot == "Any" or "Slot_" .. d.slot == slot.Name))
