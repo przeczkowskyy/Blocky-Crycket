@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (D-276 wdrożone: poziomy umiejętności w walce, węzły Rybek, LUCKY FIND, EGG DEAL i FISH FEAST, napis HOLD TO UPGRADE)
+- Silnik walki: nowe pole `poziomy_umiejetnosci`, stałe `premia_poziomu_umiejetnosci` 0,1 i `poziom_umiejetnosci_maks` 5 (`tools/walka/dane_walki.json` → `src/server/Walka/Dane.luau`), `Statystyki.luau`, `Umiejetnosci.luau`, lustro `tools/walka/silnik.py`, testy i wzorce (624/624 zgodnych, stare 592 walki bez zmian). Pakiety krain i TestWalki2 przebudowane (`--skrypty`); kopia w `ServerScriptService.Server.Walka` (podgląd bohatera) była z 17.11 — uaktualniona.
+- `src/server/SkillSloty.server.luau` (atrybut `SkillLoadoutPoziomy`), `swiat/stan_gracza/zrodla/SerwerStanu.server.luau` (poziomy do opisu bohatera), `swiat/kuznia/zrodla/SerwerKuzni.server.luau` (LUCKY FIND: dodatkowy składnik).
+- Druga sesja: `src/shared/SkillTreeData.luau`, `src/server/SkillTree.server.luau`, `src/client/SkillTreeClient.client.luau` (nazwy, opisy, ukryte węzły, LUCKY FIND, napis HOLD A HEX TO UPGRADE), `swiat/pety_proba/` (EGG DEAL, FISH FEAST, testy, PROJEKT.md) — pakiet Karola, D-275.
+- Sprawdzone w Play: POWER SLASH 5 → moc ×1,4; SHIELD BLOCK 3 → blok 9,2% → 10,04%; LUCKY FIND 10% → 36 dodatkowych na 400 wygranych; EGG DEAL 5/5 → jajko leśne 300 → 270. #7 i #13 (Paweł: „13 działa”) odhaczone. Notatki: [[Okno drzewka umiejętności]], [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-14 noc · Claude Code u Pawła (EQ: licznik rybek w ramie, mniejsze cyfry statystyk; decyzje drzewka D-276)
 - Paweł: „licznik rybek wychodzi poza okno… lekko mniejsze statystyki” — licznik niżej i mniejszy (`src/client/EquipmentPanelClient.client.luau`), cyfry StatValue wysokość 0,5 (`src/gui/EquipmentPanel.model.json`, `tools/eq_candy_build_gui.py`). Sprawdzone w Play.
 - Audyt drzewka #7.1 zapisany jako [[Audyt drzewka umiejętności 2026-12-14]]; Paweł odpowiedział na A–E → D-276 w [[Rejestr decyzji]] (zdecydował: Paweł 2026-12-14); zadanie wdrożenia w [[Zadania]].

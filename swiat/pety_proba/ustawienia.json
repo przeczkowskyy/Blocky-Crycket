@@ -320,5 +320,12 @@
     "sygnal_danych": "DanePakietu",
     "atrybut_wczytania": "StanGraczaWczytany"
   },
-  "atrybuty_gracza": {"czeka": "PetCzeka"}
+  "atrybuty_gracza": {"czeka": "PetCzeka"},
+  "drzewko": {
+    "_opis": "14.12.2026 (D-276 C, Paweł): węzły zakładki PETS drzewka umiejętności (src/shared/SkillTreeData.luau, serwer src/server/SkillTree.server.luau publikuje sumy jako atrybuty gracza ST_<stat>). EGG DEAL: atrybut_rabatu = procent taniej za każde jajko (2% na poziom, najwyżej rabat_maks). FISH FEAST: atrybut_premii_zagrody = procent więcej Rybek na sekundę z petów stojących w zagrodzie (5% na poziom, najwyżej premia_maks). Brak atrybutu = 0.",
+    "atrybut_rabatu": "ST_EggDiscount",
+    "rabat_maks": 50,
+    "atrybut_premii_zagrody": "ST_FishIncome",
+    "premia_maks": 100
+  }
 }

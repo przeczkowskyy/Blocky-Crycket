@@ -1216,6 +1216,41 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertLess(reszta, 1)
         self.assertEqual(self.sw.ostrzezenia, [])
 
+    def test_5r_drzewko_egg_deal_i_fish_feast(self):
+        """D-276 C (14.12.2026): EGG DEAL z drzewka umiejętności (atrybut gracza ST_EggDiscount, %) od razu obniża cenę
+        każdego jajka (atrybut ceny) i cenę przy zakupie; FISH FEAST (ST_FishIncome, %) podnosi Rybki/s zagrody,
+        napis przychodu i naliczanie."""
+        DR, Z = D["drzewko"], D["zagroda"]
+        self.uruchom(zloto=5000)
+        las = D["jajka"][0]
+        c = las["cena"]["stala"]
+        self.gracz.ustaw(DR["atrybut_rabatu"], 10)
+        c10 = LP.cena_z_drzewkiem(D, c, 10)
+        self.assertEqual(c10, int(c * 0.9 + 0.5))
+        for j in D["jajka"]:
+            self.assertEqual(self.atr(j["atrybuty"]["cena"]), LP.cena_z_drzewkiem(D, j["cena"]["stala"], 10), j["id"])
+        zl = self.atr("Gold")
+        self.assertTrue(self.e_jajka()["ok"])
+        info = self.od_serwera("wyklucie")[-1][1]
+        self.assertEqual((info["cena"], info["nastepna"]), (c10, c10))
+        self.assertEqual(self.atr("Gold"), zl - c10)
+        self.gracz.ustaw(DR["atrybut_rabatu"], None)
+        self.assertEqual(self.atr(las["atrybuty"]["cena"]), c, "bez węzła cena wraca")
+        # FISH FEAST: dwa pety w zagrodzie, +25% Rybek/s
+        self.hak("zwolnij", self.gracz.t)
+        self.kup_las(0.95, 0.99)
+        s = self.zagroda()["stan"]["stawka_s"]
+        self.assertGreater(s, 0)
+        self.gracz.ustaw(DR["atrybut_premii_zagrody"], 25)
+        st = self.zagroda()["stan"]
+        self.assertAlmostEqual(st["stawka_s"], s * 1.25)
+        self.assertEqual(st["opis"], LP.opis_przychodu(D, s * 1.25))
+        zloto0 = self.atr("Gold")
+        self.sw.krok(Z["tik_s"])
+        self.sw.krok(Z["tik_s"] * 12)
+        self.assertEqual(self.atr("Gold") - zloto0, int(s * 1.25 * Z["tik_s"] * 12 + 1e-9))
+        self.assertEqual(self.sw.ostrzezenia, [])
+
     def test_5k_miejsca_ulepszenie_za_rybki(self):
         """Więcej miejsc u opiekunki: cena z poziomu, Rybki przez WydajZloto (licznik ulepszeń = poziom), za mało =
         odmowa z kwotą bez zmian, najwyższy poziom = odmowa; z daleka — odmowa; pety ponad miejsca nic nie dają."""

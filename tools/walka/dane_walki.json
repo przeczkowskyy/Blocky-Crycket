@@ -14,6 +14,8 @@
     "statystyka_maks": 1000000,
     "premia_maks": 10,
     "maks_slotow": 3,
+    "poziom_umiejetnosci_maks": 5,
+    "premia_poziomu_umiejetnosci": 0.1,
     "maks_tur": 1000,
     "zycie_baza": 66,
     "zycie_na_poziom": 40,

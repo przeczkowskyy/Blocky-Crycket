@@ -953,6 +953,13 @@ local function lupZWalki(gracz, info)
 	if not id then
 		return nil
 	end
+	-- D-276 (Paweł 14.12.2026): węzeł drzewka LUCKY FIND — atrybut gracza "DrzewkoZnalezisko" (procent, pisze
+	-- src/server/SkillTree.server.luau) to szansa na jeden dodatkowy składnik po wygranej walce
+	local znal = gracz:GetAttribute("DrzewkoZnalezisko")
+	if type(znal) == "number" and znal > 0 and los:NextNumber() < math.min(znal, 50) / 100 then
+		ile += 1
+		dolicz("LicznikZnalezisk")
+	end
 	local st = zaladuj(gracz)
 	if not st then
 		return nil

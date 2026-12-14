@@ -934,6 +934,38 @@ class TestPasywki(unittest.TestCase):
         self.assertEqual(b["zycie"], silnik.zaokraglij(surowe * (1 + m["zycie"])))
         self.assertGreater(b["zycie"], a["zycie"])
 
+    def test_poziomy_umiejetnosci_d276(self):
+        # D-276: poziom 1 = sila bazowa; kazdy poziom wyzej +10% (pasywka w slocie: modyfikatory, aktywna: moc)
+        f = silnik.STALE["premia_poziomu_umiejetnosci"]
+        self.assertEqual(f, 0.1)
+        baza = wzorcowe.postac("wojownik", 10, umiejetnosci=["ciecie", "mur_tarczy", "furia"])
+        a = silnik.wartosci_postaci(baza)
+        p1 = copy.deepcopy(baza)
+        p1["poziomy_umiejetnosci"] = {"ciecie": 1, "mur_tarczy": 1, "furia": 1}
+        self.assertEqual(silnik.wartosci_postaci(p1)["blok"], a["blok"])
+        self.assertEqual(silnik.wartosci_postaci(p1)["moc_umiejetnosci"], {})
+        p5 = copy.deepcopy(baza)
+        p5["poziomy_umiejetnosci"] = {"ciecie": 5, "mur_tarczy": 5, "furia": 3}
+        b = silnik.wartosci_postaci(p5)
+        mur = silnik.PASYWNE["mur_tarczy"]["modyfikatory"]
+        furia = silnik.PASYWNE["furia"]["modyfikatory"]
+        self.assertAlmostEqual(b["blok"] - a["blok"], mur["blok"] * 4 * f)
+        self.assertAlmostEqual(b["cios_zwykly"] - a["cios_zwykly"], furia["cios_zwykly"] * 2 * f)
+        self.assertAlmostEqual(b["moc_umiejetnosci"]["ciecie"], 1 + 4 * f)
+        # ta sama walka, wyzszy poziom ciecia: obrazenia ciecia rosna, a pierwsze uzycie bije dokladnie x1,4
+        przeciwnik = {"potwor": silnik.PRZECIWNICY_LISTA[0]["id"], "poziom": 10}
+        g1 = copy.deepcopy(baza)
+        g1["umiejetnosci"] = ["ciecie"]
+        g5 = copy.deepcopy(g1)
+        g5["poziomy_umiejetnosci"] = {"ciecie": 5}
+        for z in (1, 2, 3):
+            w1 = silnik.symuluj(g1, przeciwnik, z)
+            w5 = silnik.symuluj(g5, przeciwnik, z)
+            u1 = [e for e in w1["dziennik"] if e["umiejetnosc"] == "ciecie" and e["typ"] == "umiejetnosc" and e["kto"] == "gracz"]
+            u5 = [e for e in w5["dziennik"] if e["umiejetnosc"] == "ciecie" and e["typ"] == "umiejetnosc" and e["kto"] == "gracz"]
+            if u1 and u5 and not u1[0]["krytyk"] and not u5[0]["krytyk"]:
+                self.assertGreater(u5[0]["obrazenia"], u1[0]["obrazenia"])
+
     def test_pasywka_broni_ognista_rozdzka_wydluza_podpalenie(self):
         dod = silnik.PASYWKI_BRONI["ognista_rozdzka"]["modyfikatory"]["trwanie_podpalenia"]
         self.assertEqual(dod, 2)
@@ -1470,7 +1502,8 @@ class TestZrodlaLuau(unittest.TestCase):
             tekst = f.read()
         bojowe = tekst[tekst.index("function Statystyki.zbierzModyfikatory"):tekst.index("function Statystyki.wartosciPostaci")]
         for m in re.finditer(r"for\s+[^\n]*\bin\s+([^\n]+?)\s+do", bojowe):
-            self.assertIn(m.group(1), ("Dane.modyfikatory", "zrodla", "pasywne"), m.group(1))
+            # aktywne: lista z podzielUmiejetnosci (D-276, czynnik poziomu aktywnych umiejetnosci)
+            self.assertIn(m.group(1), ("Dane.modyfikatory", "zrodla", "pasywne", "aktywne"), m.group(1))
 
     def test_statystyki_luau_umiejetnosci_tylko_jako_lista(self):
         with open(os.path.join(REPO, "src", "server", "Walka", "Statystyki.luau"), encoding="utf-8") as f:

@@ -49,6 +49,11 @@ local okPortrety, Portrety = pcall(function()
 end)
 local D = Kit.Drzewko
 local HEKS = D.Heks
+-- ikony węzłów spoza SkillTreeIcons (D-276 B: BIG CATCH = rybka Rybek z menu kołowego Candy, bez nowej grafiki)
+local IKONY_KIT = { KitRybka = Kit.Menu and Kit.Menu.Rybka or nil }
+local function ikonaWezla(nazwa: string): string
+	return Icons[nazwa] or IKONY_KIT[nazwa] or ""
+end
 
 ------------------------------------------------------------ stałe
 local HW = 150 -- szerokość kafla (px projektu mapy)
@@ -87,8 +92,11 @@ local SOON_TINT = Color3.fromRGB(226, 232, 242)
 local STAT_ARKUSZ = "rbxassetid://129908412953196"
 local STAT_KOMORKA = { HexStr = { 0, 0 }, HexCon = { 128, 0 }, HexInt = { 256, 0 }, HexDex = { 384, 0 }, HexLuck = { 0, 128 },
 	HexArmor = { 128, 128 } }
--- skróty nazw statystyk na heksach (D-252, D-256)
-local SKROTY = { STRENGTH = "STR", CONSTITUTION = "CON", INTELLIGENCE = "INT", DEXTERITY = "DEX" }
+-- skróty nazw statystyk na heksach (D-252, D-256; ARMOR → ARM — D-276)
+local SKROTY = { STRENGTH = "STR", CONSTITUTION = "CON", INTELLIGENCE = "INT", DEXTERITY = "DEX", ARMOR = "ARM" }
+-- statystyka węzła -> skrót w linii „TREE TOTAL +N STR” (atrybut STP_<stat> = płaskie punkty z całego drzewka, D-267)
+local STAT_SKROT = { Strength = "STR", Constitution = "CON", Intelligence = "INT", Dexterity = "DEX", Luck = "LUCK",
+	Armor = "ARM" }
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local FONT_MALY = Font.new("rbxasset://fonts/families/FredokaOne.json")
 local GRANAT = Color3.fromRGB(38, 58, 100)
@@ -148,8 +156,8 @@ end
 
 -- "own" kupiony · "open" dostępny · "soon" widoczny, niekupowalny · "hid" zakryty „?” · nil niewidoczny
 local function stateOf(node): string?
-	-- Paweł 5.12: gałąź umiejętności według klasy — węzły innej klasy niewidoczne
-	if not Data.forClass(node, player:GetAttribute("Class")) then
+	-- Paweł 5.12: gałąź umiejętności według klasy — węzły innej klasy niewidoczne; D-276 C: węzły schowane (hidden)
+	if node.hidden or not Data.forClass(node, player:GetAttribute("Class")) then
 		return nil
 	end
 	if lvl(node.id) >= 1 then
@@ -167,7 +175,7 @@ end
 
 local function canBuy(node): (boolean, number)
 	local l = lvl(node.id)
-	if node.soon or l >= node.max or not Data.isAvailable(node, levels)
+	if node.soon or node.hidden or l >= node.max or not Data.isAvailable(node, levels)
 		or not Data.forClass(node, player:GetAttribute("Class")) then
 		return false, 0
 	end
@@ -222,6 +230,14 @@ local hint = label(outer, UIS.TouchEnabled and not UIS.MouseEnabled and "DRAG TO
 	{ Name = "Hint", AnchorPoint = Vector2.new(1, 0.5), Position = P(D.Mapa[3] - 40, D.Mapa[4] - 40), Size = UDim2.fromOffset(700, 26),
 		TextSize = 24, TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(120, 160, 212), ZIndex = 5 }, 0)
 hint:FindFirstChildOfClass("UIStroke"):Destroy()
+-- Paweł 14.12: „napis, który informuje, żeby ulepszyć — przytrzymaj” — stała wskazówka na mapie (nie tylko w karcie heksa)
+local hintHold = label(outer, "HOLD A HEX TO UPGRADE",
+	{ Name = "HintHold", AnchorPoint = Vector2.new(0, 0.5), Position = P(D.Mapa[1] + 40, D.Mapa[4] - 40), Size = UDim2.fromOffset(520, 30),
+		TextSize = 28, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.new(1, 1, 1), ZIndex = 5 }, 2)
+local holdStroke = hintHold:FindFirstChildOfClass("UIStroke")
+if holdStroke then
+	holdStroke.Color = GRANAT
+end
 
 -- tytuł na banerze
 local bx, by = (D.Baner[1] + D.Baner[3]) / 2, (D.Baner[2] + D.Baner[4]) / 2
@@ -371,6 +387,12 @@ local function placeTooltip()
 	tipDesc.Position, tipDesc.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h1 + 2)
 	y += h1 + 6
 	tipNow.Text = parts[2] and string.upper(parts[2]) or ""
+	-- statystyka (D-267): ile punktów daje teraz całe drzewko (to samo widać w oknie ekwipunku)
+	local skrot = node.stat and STAT_SKROT[node.stat]
+	local razem = skrot and player:GetAttribute("STP_" .. node.stat)
+	if tipNow.Text ~= "" and typeof(razem) == "number" and razem > 0 then
+		tipNow.Text ..= "\nTREE TOTAL +" .. Liczby.skrot(razem) .. " " .. skrot
+	end
 	tipNow.Visible = tipNow.Text ~= ""
 	if tipNow.Visible then
 		local h2 = wysTekstu(tipNow.Text, 16, szer)
@@ -918,7 +940,7 @@ local function render(animate: string?, pulseId: string?)
 				label(g, "?", { Position = UDim2.fromOffset(0, HH * (FACE_CY - 0.27)), Size = UDim2.fromOffset(HW, HH * 0.54), TextScaled = true,
 					TextColor3 = Color3.new(1, 1, 1), ZIndex = 5 }, 4)
 			else
-				local ikona = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[node.icon] or "", ScaleType = Enum.ScaleType.Fit,
+				local ikona = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = ikonaWezla(node.icon), ScaleType = Enum.ScaleType.Fit,
 					AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, HH * FACE_CY - HW * 0.13),
 					Size = UDim2.fromOffset(HW * 0.46, HW * 0.46), ImageTransparency = st == "soon" and 0.45 or 0, ZIndex = 5 }, g)
 				local komorka = STAT_KOMORKA[node.icon]
@@ -943,7 +965,8 @@ local function render(animate: string?, pulseId: string?)
 				end
 				local nazwa = node.name
 				for pelna, skrot in pairs(SKROTY) do
-					if string.sub(nazwa, 1, #pelna) == pelna then
+					-- tylko węzły statystyk (ARMOR RENDER z gałęzi umiejętności zostaje pełną nazwą)
+					if node.stat and STAT_SKROT[node.stat] and string.sub(nazwa, 1, #pelna) == pelna then
 						nazwa = skrot .. string.sub(nazwa, #pelna + 1)
 					end
 				end
@@ -1207,6 +1230,9 @@ task.spawn(function()
 		if type(id) == "string" then
 			table.insert(list, new("ImageLabel", { Image = id }, holder))
 		end
+	end
+	for _, id in pairs(IKONY_KIT) do
+		table.insert(list, new("ImageLabel", { Image = id }, holder))
 	end
 	holder.Parent = gui
 	pcall(function()

@@ -6,7 +6,11 @@
 --   1. atrybuty "ST_<stat>" (suma z węzłów) — czytają je okno ekwipunku (statystyki), jajka i okno petów;
 --   2. statystyki i łup w walce: Workspace/StanGracza/Sygnaly/Modyfikatory, źródło "drzewko"
 --      (procent do sześciu statystyk, lup.zloto / lup.doswiadczenie) — bez zmian w plikach stanu gracza;
---   3. zapis: StanGracza/Sygnaly/DanePakietu, pakiet "drzewko" ({ poziomy = { id = poziom } }), po wczytaniu profilu.
+--   3. zapis: StanGracza/Sygnaly/DanePakietu, pakiet "drzewko" ({ poziomy = { id = poziom } }), po wczytaniu profilu;
+--   4. LUCKY FIND (D-276 D): atrybut gracza "DrzewkoZnalezisko" = suma statu "Find" w procentach (np. 6) albo nil —
+--      czyta go łup walki w kuźni (szansa na dodatkowy składnik albo przedmiot po wygranej).
+--   EGG DEAL i FISH FEAST (D-276 C) działają przez atrybuty ST_EggDiscount i ST_FishIncome w pakiecie petów
+--   (swiat/pety_proba, SerwerPetow).
 -- Bez kontenera StanGracza (gołe miejsce) drzewko działa w pamięci sesji, jak dawniej.
 
 local Players = game:GetService("Players")
@@ -28,6 +32,7 @@ local BEZ_STANU_S = 15 -- tyle czekamy na kontener StanGracza (potem tylko pami�
 local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez zapisu (próba w Studio)
 local STATS = { "Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor" }
 local PROCENT_MAKS, LUP_MAKS = 1, 0.5 -- granice jednego źródła w StanGracza (D.modyfikatory)
+local ATR_ZNALEZISKO = "DrzewkoZnalezisko" -- LUCKY FIND (D-276 D): % szansy na dodatkowy łup po wygranej walce
 
 local last: { [Player]: number } = {}
 local loaded: { [Player]: boolean } = {}
@@ -115,6 +120,9 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 		end
 	end
 	opublikowane[player] = jest
+	-- LUCKY FIND (D-276 D): suma w procentach dla łupu walki (kuźnia); 0 = brak atrybutu
+	local znalezisko = sums.Find or 0
+	player:SetAttribute(ATR_ZNALEZISKO, if znalezisko > 0 then znalezisko else nil)
 
 	-- walka: premia do statystyk i do łupu jako źródło "drzewko" w stanie gracza.
 	-- Paweł 10.12 (pytanie 211, wariant b): procent ginął w zaokrągleniu silnika (12 CON × 1,02 = 12,24 → 12), więc
@@ -240,8 +248,8 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 	end
 
 	local node = Data.Nodes[id]
-	if not node or (node :: any).soon or Data.HiddenTabs[node.tab] then
-		return -- nieznany węzeł, węzeł „wkrótce” albo wyłączona zakładka
+	if not node or (node :: any).soon or (node :: any).hidden or Data.HiddenTabs[node.tab] then
+		return -- nieznany węzeł, węzeł „wkrótce”, węzeł schowany z okna (D-276 C) albo wyłączona zakładka
 	end
 	if not Data.forClass(node, player:GetAttribute("Class")) then
 		return -- węzeł innej klasy (Paweł 5.12: gałąź umiejętności według klasy)

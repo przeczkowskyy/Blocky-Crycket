@@ -355,6 +355,15 @@ def podstawa():
         raise BladDanych("zagroda.tablica_limitu: atrybut_w_zagrodzie i atrybut_miejsc są wymagane (3.12.2026: PETS n / 5)")
     if U["zagroda"]["poziomy"][-1]["miejsc"] > 5:
         raise BladDanych("zagroda.poziomy: najwyżej 5 miejsc (rozmowa z przewodnikiem 2.12.2026: „najwyżej 5 petów”)")
+    # 14.12.2026 (D-276 C): EGG DEAL i FISH FEAST z drzewka umiejętności (atrybuty ST_<stat> gracza)
+    DR = U.get("drzewko") or {}
+    for k in ("atrybut_rabatu", "atrybut_premii_zagrody"):
+        if not (isinstance(DR.get(k), str) and DR[k]):
+            raise BladDanych("drzewko.%s: brak nazwy atrybutu gracza" % k)
+    if not (isinstance(DR.get("rabat_maks"), (int, float)) and 0 <= DR["rabat_maks"] < 100):
+        raise BladDanych("drzewko.rabat_maks musi być liczbą w 0…99 (jajko nigdy za darmo)")
+    if not (isinstance(DR.get("premia_maks"), (int, float)) and 0 <= DR["premia_maks"] <= 500):
+        raise BladDanych("drzewko.premia_maks musi być liczbą w 0…500")
     LC = U["licznik_ceny"]
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))
@@ -387,6 +396,7 @@ def podstawa():
         "ukrycie": U["ukrycie"],
         "stan_gracza": U["stan_gracza"],
         "atrybuty_gracza": U["atrybuty_gracza"],
+        "drzewko": {k: v for k, v in DR.items() if not k.startswith("_")},
         "polozenia": polozenia(U),
     }
     return D

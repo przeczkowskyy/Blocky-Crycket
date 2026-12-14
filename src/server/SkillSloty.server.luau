@@ -44,17 +44,30 @@ end
 
 -- Paweł 5.12: wybór trafia do walki — atrybut "SkillLoadoutSilnik" (JSON: [id silnika, …], tylko zajęte sloty) czyta
 -- serwer stanu gracza (swiat/stan_gracza, funkcja bohater): niepusta lista zastępuje domyślne umiejętności klasy.
+-- D-276 (Paweł 14.12): poziomy wybranych umiejętności z drzewka — atrybut "SkillLoadoutPoziomy" (JSON { id silnika:
+-- poziom }, tylko poziomy powyżej 1); serwer stanu gracza przekazuje je walce (pole poziomy_umiejetnosci), gdzie
+-- każdy poziom powyżej 1 to +10% siły umiejętności.
 local function silnik(gracz: Player, w: { string })
 	local ids = {}
+	local lv = poziomy(gracz)
+	local poz = {}
 	for _, id in ipairs(w) do
 		local node = Data.Nodes[id]
 		if node and node.engine then
 			table.insert(ids, node.engine)
+			local n = lv[id]
+			if type(n) == "number" and n > 1 then
+				poz[node.engine] = math.min(math.floor(n), node.max or n)
+			end
 		end
 	end
 	local napis = HttpService:JSONEncode(ids)
 	if gracz:GetAttribute("SkillLoadoutSilnik") ~= napis then
 		gracz:SetAttribute("SkillLoadoutSilnik", napis)
+	end
+	local napisPoz = if next(poz) then HttpService:JSONEncode(poz) else nil
+	if gracz:GetAttribute("SkillLoadoutPoziomy") ~= napisPoz then
+		gracz:SetAttribute("SkillLoadoutPoziomy", napisPoz)
 	end
 end
 

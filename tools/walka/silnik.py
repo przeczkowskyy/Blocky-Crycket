@@ -47,7 +47,7 @@ WERSJA_DZIENNIKA = 3
 NIESKONCZONOSC = float("inf")
 # zamkniete listy pol wejscia (te same w Statystyki.luau i Przeciwnicy.luau)
 POLA_POSTACI = ["nazwa", "klasa", "poziom", "statystyki", "bron", "pancerz_przedmiotow", "tarcza", "umiejetnosci",
-                "pasywki", "pet", "premie"]
+                "pasywki", "pet", "premie", "poziomy_umiejetnosci"]
 POLA_BRONI = ["obrazenia", "zaklecie", "pasywka", "rozrzut"]  # rozrzut: D-269, wlasny rozrzut wykutej broni
 POLA_TARCZY = ["blok"]
 POLA_PRZECIWNIKA = ["potwor", "poziom", "postac"]
@@ -203,6 +203,18 @@ def sprawdz_postac(p, strona):
             for j in range(i):
                 if um[j] == um[i]:
                     blad("umiejetnosc %s dwa razy u strony %s" % (um[i], strona))
+    # D-276 (Pawel 14.12.2026): poziomy umiejetnosci z drzewka { id: 1..poziom_umiejetnosci_maks } — tylko dla
+    # umiejetnosci w slotach tej strony
+    pu = p.get("poziomy_umiejetnosci")
+    if pu is not None:
+        if not isinstance(pu, dict):
+            blad("poziomy umiejetnosci strony %s musza byc tabela" % strona)
+        w_slotach = um or []
+        for k, v in pu.items():
+            if not isinstance(k, str) or k not in w_slotach:
+                blad("poziom umiejetnosci spoza slotow strony %s" % strona)
+            if not calkowita(v) or v < 1 or v > STALE["poziom_umiejetnosci_maks"]:
+                blad("zly poziom umiejetnosci %s strony %s" % (k, strona))
     sprawdz_premie(p.get("pasywki"), "pasywki", strona)
     sprawdz_premie(p.get("pet"), "premie peta", strona)
     sprawdz_modyfikatory(p.get("premie"), strona)
@@ -237,15 +249,37 @@ def podziel_umiejetnosci(um):
     return lista, aktywne, pasywne
 
 
-def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blok_tarczy, zrodla, um):
+def czynnik_poziomu(poziomy, id_um):
+    """D-276: kazdy poziom umiejetnosci powyzej 1 to +premia_poziomu_umiejetnosci jej sily (poziom 1 = sila bazowa)."""
+    if not poziomy:
+        return 1
+    lv = poziomy.get(id_um)
+    if lv is None or lv <= 1:
+        return 1
+    return 1 + STALE["premia_poziomu_umiejetnosci"] * (lv - 1)
+
+
+def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blok_tarczy, zrodla, um, poziomy=None):
     """Wspolny wzor dla gracza, postaci-przeciwnika i potwora: efektywne statystyki + przedmioty + modyfikatory
-    -> wartosci bojowe. `zrodla` to lista tabel modyfikatorow (bez pasywek ze slotow — te dokladamy tu)."""
+    -> wartosci bojowe. `zrodla` to lista tabel modyfikatorow (bez pasywek ze slotow — te dokladamy tu).
+    `poziomy` (D-276): { id umiejetnosci: poziom } — pasywka w slocie ma modyfikatory x czynnik poziomu,
+    aktywna moc x czynnik poziomu (moc_umiejetnosci)."""
     lista, aktywne, pasywne = podziel_umiejetnosci(um)
     wszystkie = []
     for z in zrodla:
         wszystkie.append(z)
     for u in pasywne:
-        wszystkie.append(PASYWNE[u]["modyfikatory"])
+        f = czynnik_poziomu(poziomy, u)
+        if f == 1:
+            wszystkie.append(PASYWNE[u]["modyfikatory"])
+        else:
+            zr = PASYWNE[u]["modyfikatory"]
+            wszystkie.append({spec["id"]: zr[spec["id"]] * f for spec in MODYFIKATORY if spec["id"] in zr})
+    moc_um = {}
+    for u in aktywne:
+        f = czynnik_poziomu(poziomy, u)
+        if f != 1:
+            moc_um[u] = f
     m = zbierz_modyfikatory(wszystkie)
     # wskrzeszenie (legendarna pasywka, propozycja D-094) — TYLKO ze slotu: nie ma go wsrod modyfikatorow,
     # wiec nie da go ani pasywka broni, ani premia z przedmiotow czy drzewka
@@ -281,6 +315,7 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
         "koszt_many": m["koszt_many"],
         "mana_start": miedzy(zaokraglij(m["mana_startowa"]), 0, STALE["mana_maks"]),
         "wskrzeszenie": wsk,
+        "moc_umiejetnosci": moc_um,
         "mod": m,
         "efektywne": e,
     }
@@ -306,7 +341,7 @@ def wartosci_postaci(p):
         zrodla.append(PASYWKI_BRONI[bron["pasywka"]]["modyfikatory"])
     um = p.get("umiejetnosci") or []
     w = bojowe(klasa, poziom, e, bron["obrazenia"], bron.get("zaklecie") or "", p.get("pancerz_przedmiotow") or 0,
-               tarcza["blok"] if tarcza is not None else 0, zrodla, um)
+               tarcza["blok"] if tarcza is not None else 0, zrodla, um, p.get("poziomy_umiejetnosci"))
     w["nazwa"] = p.get("nazwa") or klasa["nazwa"]
     w["rodzaj"] = "postac"
     w["id"] = p["klasa"]
@@ -595,6 +630,8 @@ def zwykly_cios(w, kto, cel):
 def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
     U = UMIEJETNOSCI[id_um]
     A = w["strony"][kto]
+    # D-276: moc tej umiejetnosci = moc postaci x czynnik jej poziomu z drzewka (poziom 1 i potwory: x1)
+    moc = A["moc"] * (A.get("moc_umiejetnosci") or {}).get(id_um, 1)
     # zawsze cztery rzuty + jeden na kazdy efekt, w tej samej kolejnosci
     r_rozrzut, r_unik, r_blok, r_kryt = w["los"](), w["los"](), w["los"](), w["los"]()
     r_efekty = []
@@ -605,7 +642,7 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
         for i in range(len(U["efekty"])):
             wpis = U["efekty"][i]
             if r_efekty[i] < wpis["szansa"]:
-                naloz_efekt(w, kto, kto, wpis["efekt"], A["moc"], 0)
+                naloz_efekt(w, kto, kto, wpis["efekt"], moc, 0)
         return
     D = w["strony"][cel]
     # umiejetnosc na przeciwnika to atak jak kazdy inny: mozna jej uniknac i przyjac ja na blok
@@ -616,7 +653,7 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
     obrazenia, pochloniete, krytyk = 0, 0, False
     if U["mnoznik"] > 0:
         rozrzut = A.get("rozrzut_min", STALE["rozrzut_min"]) + A.get("rozrzut_zakres", STALE["rozrzut_zakres"]) * r_rozrzut
-        surowe = A["cios"] * U["mnoznik"] * A["moc"] * rozrzut * wzmocnienie(w["stan"][kto])
+        surowe = A["cios"] * U["mnoznik"] * moc * rozrzut * wzmocnienie(w["stan"][kto])
         krytyk = not zablokowana and r_kryt < A["krytyk"] + U["premia_krytyka"]
         if krytyk:
             surowe = surowe * A["mnoznik_krytyka"]
@@ -630,7 +667,7 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
         for i in range(len(U["efekty"])):
             wpis = U["efekty"][i]
             if r_efekty[i] < wpis["szansa"]:
-                naloz_efekt(w, kto, cel, wpis["efekt"], A["moc"], obrazenia)
+                naloz_efekt(w, kto, cel, wpis["efekt"], moc, obrazenia)
 
 
 def koszt_umiejetnosci(walczacy, id_um):

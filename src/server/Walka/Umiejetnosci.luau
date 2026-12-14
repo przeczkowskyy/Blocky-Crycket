@@ -311,6 +311,8 @@ end
 local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt: number)
 	local U = Dane.umiejetnosci[idUm]
 	local A = w.strony[kto]
+	-- D-276: moc tej umiejętności = moc postaci × czynnik jej poziomu z drzewka (poziom 1 i potwory: ×1)
+	local moc = A.moc * ((A.moc_umiejetnosci and A.moc_umiejetnosci[idUm]) or 1)
 	-- zawsze cztery rzuty + jeden na każdy efekt, w tej samej kolejności
 	local rRozrzut = w.los()
 	local rUnik = w.los()
@@ -325,7 +327,7 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 		for i = 1, #U.efekty do
 			local wpis = U.efekty[i]
 			if rEfekty[i] < wpis.szansa then
-				nalozEfekt(w, kto, kto, wpis.efekt, A.moc, 0)
+				nalozEfekt(w, kto, kto, wpis.efekt, moc, 0)
 			end
 		end
 		return
@@ -340,7 +342,7 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 	local obrazenia, pochloniete, krytyk = 0, 0, false
 	if U.mnoznik > 0 then
 		local rozrzut = (A.rozrzut_min or STALE.rozrzut_min) + (A.rozrzut_zakres or STALE.rozrzut_zakres) * rRozrzut
-		local surowe = A.cios * U.mnoznik * A.moc * rozrzut * wzmocnienie(w.stan[kto])
+		local surowe = A.cios * U.mnoznik * moc * rozrzut * wzmocnienie(w.stan[kto])
 		krytyk = not zablokowana and rKryt < A.krytyk + U.premia_krytyka
 		if krytyk then
 			surowe = surowe * A.mnoznik_krytyka
@@ -361,7 +363,7 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 		for i = 1, #U.efekty do
 			local wpis = U.efekty[i]
 			if rEfekty[i] < wpis.szansa then
-				nalozEfekt(w, kto, cel, wpis.efekt, A.moc, obrazenia)
+				nalozEfekt(w, kto, cel, wpis.efekt, moc, obrazenia)
 			end
 		end
 	end

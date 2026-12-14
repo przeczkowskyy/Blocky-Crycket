@@ -118,6 +118,27 @@ function L.cena(D, j, kupione, tryb): number
 	return math.min(c.maks, c.start + c.krok * n)
 end
 
+-- EGG DEAL z drzewka (D-276 C, 14.12.2026): cena jajka po rabacie `rabat` procent (atrybut gracza
+-- D.drzewko.atrybut_rabatu; śmieci i ujemne = 0, najwyżej rabat_maks), do całej Rybki, co najmniej 1
+function L.cenaZDrzewkiem(D, c, rabat): number
+	if not liczba(c) then
+		return c
+	end
+	local r = if liczba(rabat) and rabat > 0 then math.min(rabat, D.drzewko.rabat_maks) else 0
+	if r <= 0 then
+		return c
+	end
+	return math.max(1, math.floor(c * (100 - r) / 100 + 0.5))
+end
+
+-- FISH FEAST z drzewka (D-276 C): Rybki na sekundę zagrody z premią `premia` procent (atrybut gracza
+-- D.drzewko.atrybut_premii_zagrody; śmieci i ujemne = 0, najwyżej premia_maks)
+function L.premiaZagrody(D, s, premia): number
+	local st = if liczba(s) and s > 0 then s else 0
+	local p = if liczba(premia) and premia > 0 then math.min(premia, D.drzewko.premia_maks) else 0
+	return if p > 0 then st * (1 + p / 100) else st
+end
+
 -- odmiana przy liczbie: formy = { 1, 2–4, 5+ }; 0 i 12–14 jak 5+, 22–24, 32–34… jak 2–4
 function L.forma(formy, n: number)
 	n = math.floor(math.abs(n))
@@ -801,6 +822,13 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, c in P.sprzedaz or {} do
 		sprawdz("sprzedaz", i, L.rowne(L.sprzedaz(D, c.kopie, c.aktywny, c.stoja, c.lista), c.wynik))
+	end
+	-- drzewko umiejętności (D-276 C, 14.12.2026): EGG DEAL i FISH FEAST
+	for i, c in P.cena_drzewka or {} do
+		sprawdz("cena_drzewka", i, L.cenaZDrzewkiem(D, c.c, c.rabat) == c.wynik)
+	end
+	for i, c in P.premia_zagrody or {} do
+		sprawdz("premia_zagrody", i, L.rowne(L.premiaZagrody(D, c.s, c.premia), c.wynik))
 	end
 	return #bledy == 0, n, bledy
 end

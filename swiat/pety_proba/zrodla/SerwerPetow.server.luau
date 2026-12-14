@@ -37,6 +37,9 @@
 		   StanGracza/Sygnaly/Pety("sprzedaj"); najwyżej raz na D.sprzedaz.odstep_s na gracza, jedna sprzedaż naraz.
 		   Odpowiedź: { ok, powod, tekst (EN, HUD), tekst_pl, suma, sztuk, zloto, wyniki = { { pet, ile, ok, powod,
 		   cena, tekst, tekst_pl } } }.
+		7. Drzewko umiejętności, zakładka PETS (D-276 C, 14.12.2026): EGG DEAL — cena każdego jajka po rabacie
+		   (atrybut gracza D.drzewko.atrybut_rabatu = ST_EggDiscount, %; LogikaPetow.cenaZDrzewkiem), FISH FEAST —
+		   Rybki/s zagrody z premią (D.drzewko.atrybut_premii_zagrody = ST_FishIncome, %; LogikaPetow.premiaZagrody).
 	Stan petów żyje w profilu StanGracza (jeden właściciel, pod przyszły zapis). Bez StanGracza: zakup odmawia
 	z komunikatem, zagroda pokazuje „brak”, żadnych błędów. Atrybuty gracza tego pakietu: dla każdego jajka
 	jajko.atrybuty.cena (cena następnego jajka — napis przy E i wskazówki celu) i jajko.atrybuty.kupione (ile takich
@@ -181,10 +184,23 @@ local function wydatki(st)
 	return if st and type(st.wydatki) == "table" then st.wydatki else {}
 end
 
--- atrybuty każdego jajka: cena następnego (licznik osobny albo wspólny) i ile takich jajek gracz kupił
+-- węzły PETS drzewka umiejętności (D-276 C, 14.12.2026): src/server/SkillTree.server.luau publikuje sumy poziomów jako
+-- atrybuty gracza ST_<stat> — EGG DEAL (D.drzewko.atrybut_rabatu, % taniej) i FISH FEAST (atrybut_premii_zagrody,
+-- % więcej Rybek z zagrody). Brak atrybutu = 0.
+local function zDrzewka(gracz: Player, atrybut: string): number
+	local v = gracz:GetAttribute(atrybut)
+	return if type(v) == "number" then v else 0
+end
+
+-- cena jajka dla gracza: cena z danych (L.cena) po rabacie EGG DEAL
+local function cenaJajka(gracz: Player, j, wyd): number
+	return L.cenaZDrzewkiem(D, L.cena(D, j, L.kupione(D, j, wyd)), zDrzewka(gracz, D.drzewko.atrybut_rabatu))
+end
+
+-- atrybuty każdego jajka: cena następnego (licznik osobny albo wspólny, po rabacie z drzewka) i ile takich jajek gracz kupił
 local function ustawCeny(gracz: Player, wyd)
 	for _, j in D.jajka do
-		gracz:SetAttribute(j.atrybuty.cena, L.cena(D, j, L.kupione(D, j, wyd)))
+		gracz:SetAttribute(j.atrybuty.cena, cenaJajka(gracz, j, wyd))
 		gracz:SetAttribute(j.atrybuty.kupione, L.kupione(D, j, wyd, "osobny"))
 	end
 end
@@ -226,7 +242,7 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 		return odmowa(gracz, "brak_stanu", D.teksty.brak_stanu)
 	end
 	local wyd = wydatki(st)
-	local cena = L.cena(D, j, L.kupione(D, j, wyd))
+	local cena = cenaJajka(gracz, j, wyd)
 	local r = if type(wymuszoneR) == "number" and wymuszoneR >= 0 and wymuszoneR < 1 then wymuszoneR else los:NextNumber()
 	local pet = L.losuj(D, j, r)
 	local w = wolajPety("kup", gracz, { ile = cena, zrodlo = D.kontener, cel = j.id, pet = pet,
@@ -244,7 +260,7 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 	end
 	poZakupie[j.id] = if type(w.licznik) == "number" then w.licznik else L.kupione(D, j, wyd, "osobny") + 1
 	ustawCeny(gracz, poZakupie)
-	local nastepna = L.cena(D, j, L.kupione(D, j, poZakupie))
+	local nastepna = cenaJajka(gracz, j, poZakupie)
 	local info = { jajko = j.id, pet = pet, nowy = w.nowy == true, kopie = w.kopie, aktywny = w.aktywny, cena = cena,
 		nastepna = nastepna, zloto = w.zloto, bezPokazu = bezPokazu == true }
 	zdarzenia:FireClient(gracz, "wyklucie", info)
@@ -269,8 +285,15 @@ local function naWyprawie(_gracz: Player): any
 	return nil
 end
 
+-- FISH FEAST (D-276 C): stawka zagrody z premią drzewka — z niej idzie naliczanie (tik) i napis „+N fish/min” w oknach
 local function stanZagrody(gracz: Player, st)
-	return L.stanZagrody(D, st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz))
+	local z = L.stanZagrody(D, st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz))
+	local premia = zDrzewka(gracz, D.drzewko.atrybut_premii_zagrody)
+	if premia > 0 then
+		z.stawka_s = L.premiaZagrody(D, z.stawka_s, premia)
+		z.opis = L.opisPrzychodu(D, z.stawka_s)
+	end
+	return z
 end
 
 -- wybór gracza z profilu (Sygnaly/DanePakietu); bez sygnału (starszy stan gracza) — tylko w pamięci serwera
@@ -709,6 +732,13 @@ local ATR_WCZYTANIA = S.atrybut_wczytania
 
 local function nowyGracz(gracz: Player)
 	ustawCeny(gracz, {})
+	-- EGG DEAL kupiony (albo wczytany z profilu) — nowa cena przy jajkach od razu (D-276 C)
+	gracz:GetAttributeChangedSignal(D.drzewko.atrybut_rabatu):Connect(function()
+		if graczOk(gracz) then
+			local st = if gracz:GetAttribute(ATR_WCZYTANIA) ~= false and sygnalPetow() then wolajPety("stan", gracz) else nil
+			ustawCeny(gracz, wydatki(if st and st.ok then st else nil))
+		end
+	end)
 	gracz:GetAttributeChangedSignal(ATR_WCZYTANIA):Connect(function()
 		if gracz:GetAttribute(ATR_WCZYTANIA) == true and graczOk(gracz) and sygnalPetow() then
 			zProfilu(gracz)

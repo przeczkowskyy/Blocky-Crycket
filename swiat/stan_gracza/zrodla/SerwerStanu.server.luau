@@ -1107,6 +1107,35 @@ local function umiejetnosciZDrzewka(gracz: any, klasa: string): { string }?
 	return if #w > 0 then w else nil
 end
 
+-- D-276 (Paweł 14.12.2026): poziomy wybranych umiejętności z drzewka — atrybut "SkillLoadoutPoziomy" (JSON { id silnika:
+-- poziom }, pisze src/server/SkillSloty.server.luau); do walki idą tylko umiejętności z listy, poziom 2..5 (silnik
+-- walki: każdy poziom powyżej 1 to +10% siły). Zły atrybut = brak poziomów (siła bazowa), nigdy błąd walki.
+local POZIOM_UMIEJETNOSCI_MAKS = 5
+local function poziomyUmiejetnosci(gracz: any, lista: { string }): { [string]: number }?
+	local a = gracz:GetAttribute("SkillLoadoutPoziomy")
+	if type(a) ~= "string" or #a < 3 or #a > 400 then
+		return nil
+	end
+	local ok, t = pcall(function()
+		return game:GetService("HttpService"):JSONDecode(a)
+	end)
+	if not ok or type(t) ~= "table" then
+		return nil
+	end
+	local w, jest = {}, false
+	for _, id in lista do
+		local n = t[id]
+		if type(n) == "number" and n == n then
+			n = math.clamp(math.floor(n), 1, POZIOM_UMIEJETNOSCI_MAKS)
+			if n > 1 then
+				w[id] = n
+				jest = true
+			end
+		end
+	end
+	return if jest then w else nil
+end
+
 local function bohater(gracz: any)
 	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or gracz.Parent ~= Players
 		or gracz:GetAttribute("StanGraczaWczytany") == false then
@@ -1133,6 +1162,7 @@ local function bohater(gracz: any)
 	local wybrane = umiejetnosciZDrzewka(gracz, klasa)
 	if wybrane then
 		opis.umiejetnosci = wybrane
+		opis.poziomy_umiejetnosci = poziomyUmiejetnosci(gracz, wybrane)
 	end
 	return L.opisZModyfikatorami(D, opis, (zlozenie(gracz)))
 end

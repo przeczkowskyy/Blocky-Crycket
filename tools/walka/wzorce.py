@@ -76,6 +76,13 @@ def postacie_i_przeciwnicy():
     postacie.append(wzorcowe.postac("mag", 10, umiejetnosci=["bariera", "lodowy_pocisk", "przeplyw_many"],
                                     zaklecie="podpalenie", pasywka_broni="ognista_rozdzka",
                                     premie={"unik": 0.03, "blok": 0.02, "krytyk": 0.04, "pancerz": 0.1}))
+    # D-276: poziomy umiejetnosci z drzewka — aktywne (moc x czynnik) i pasywki w slocie (modyfikatory x czynnik)
+    p = wzorcowe.postac("wojownik", 5, umiejetnosci=["ciecie", "mur_tarczy", "furia"])
+    p["poziomy_umiejetnosci"] = {"ciecie": 5, "mur_tarczy": 3, "furia": 4}
+    postacie.append(p)
+    p = wzorcowe.postac("mag", 5, umiejetnosci=["kula_ognia", "bariera"], zaklecie="podpalenie")
+    p["poziomy_umiejetnosci"] = {"kula_ognia": 2, "bariera": 5}
+    postacie.append(p)
     for L in POZIOMY:
         for p in silnik.PRZECIWNICY_LISTA:
             przeciwnicy.append({"potwor": p["id"], "poziom": L})
@@ -187,6 +194,15 @@ ZLE_WEJSCIA = [
     {"opis": "premie: NaN", "baza": "mag", "strona": "gracz", "sciezka": ["premie"], "wartosc": {"specjalna": "nan_w_premii"}},
     {"opis": "umiejetnosci jako liczba", "baza": "mag", "strona": "gracz", "sciezka": ["umiejetnosci"], "wartosc": 3},
     {"opis": "nazwa jako liczba", "baza": "zwiadowca", "strona": "gracz", "sciezka": ["nazwa"], "wartosc": 7},
+    # D-276: poziomy umiejetnosci
+    {"opis": "poziom umiejetnosci spoza slotow", "baza": "wojownik", "strona": "gracz", "sciezka": ["poziomy_umiejetnosci"],
+     "wartosc": {"kula_ognia": 2}},
+    {"opis": "poziom umiejetnosci za wysoki", "baza": "wojownik", "strona": "gracz", "sciezka": ["poziomy_umiejetnosci"],
+     "wartosc": {"ciecie": 6}},
+    {"opis": "poziom umiejetnosci zero", "baza": "mag", "strona": "gracz", "sciezka": ["poziomy_umiejetnosci"],
+     "wartosc": {"kula_ognia": 0}},
+    {"opis": "poziom umiejetnosci ulamkowy", "baza": "mag", "strona": "gracz", "sciezka": ["poziomy_umiejetnosci"],
+     "wartosc": {"lodowy_pocisk": 2.5}},
 ]
 
 

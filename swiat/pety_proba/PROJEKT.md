@@ -600,6 +600,21 @@ python -B swiat/pety_proba/zbuduj.py --usun              # wyłącznik: gra wrac
   - Pety w zagrodzie nie wychodzą poza płot.
   - Tablica: 0 → 5 / 50 po zakupach, a przy `ST_PetStorage` +10 pokazuje 5 / 60.
 
+## EGG DEAL i FISH FEAST z drzewka umiejętności (D-276 C, 14.12.2026)
+
+Węzły zakładki PETS drzewka (`src/shared/SkillTreeData.luau`) działają w tym pakiecie. Serwer drzewka publikuje sumy
+poziomów jako atrybuty gracza; nazwy i granice są w `ustawienia.json` → `drzewko`.
+- **EGG DEAL** (`ST_EggDiscount`, 2% na poziom, do 10%): cena każdego jajka po rabacie
+  (`LogikaPetow.cenaZDrzewkiem`, do całej Rybki, co najmniej 1, rabat najwyżej `rabat_maks`).
+  - Działa przy zakupie, w atrybucie ceny jajka (napis przy E, info scenki jajka) i w polu `nastepna`.
+  - Zmiana atrybutu od razu przelicza ceny. Przykład: jajko leśne 300 → 270 przy 5/5.
+- **FISH FEAST** (`ST_FishIncome`, 5% na poziom, do 25%): Rybki/s petów stojących w zagrodzie z premią
+  (`LogikaPetow.premiaZagrody`, najwyżej `premia_maks`).
+  - Ta sama stawka idzie do naliczania (tik) i do napisu „+N fish/min” (haczyki `stan`, `zagroda`, okno PETS).
+  - Liczba na kafelku peta (`rybki_s`) zostaje bez premii.
+- Lustro w Pythonie: `cena_z_drzewkiem`, `premia_zagrody`; przypadki wzorcowe `cena_drzewka`, `premia_zagrody`;
+  test serwera `test_5r_drzewko_egg_deal_i_fish_feast`.
+
 ## Zmiany w innych pakietach (małe, w osobnych miejscach)
 
 - `swiat/stan_gracza`: sygnały `Sygnaly/WydajZloto` i `Sygnaly/Pety` (`zbuduj.py` → `INNE`); `dane.py` (`wydatki`,

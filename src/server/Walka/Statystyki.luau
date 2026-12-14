@@ -73,6 +73,7 @@ Statystyki.POLA_POSTACI = {
 	"pasywki",
 	"pet",
 	"premie",
+	"poziomy_umiejetnosci",
 }
 -- rozrzut (D-269, Paweł 10.12.2026): własny rozrzut ciosu wykutej broni, cios × (1 ± rozrzut); brak = stały rozrzut
 local POLA_BRONI = { "obrazenia", "zaklecie", "pasywka", "rozrzut" }
@@ -234,6 +235,26 @@ function Statystyki.sprawdzPostac(p: any, strona: string)
 			end
 		end
 	end
+	-- D-276 (Paweł 14.12.2026): poziomy umiejętności z drzewka { id = 1..poziom_umiejetnosci_maks } — tylko dla
+	-- umiejętności w slotach tej strony
+	local pu = p.poziomy_umiejetnosci
+	if pu ~= nil then
+		if type(pu) ~= "table" then
+			Los.blad("poziomy umiejętności strony " .. strona .. " muszą być tabelą")
+		end
+		local wSlotach = {}
+		for _, u in um or {} do
+			wSlotach[u] = true
+		end
+		for k, v in pu do
+			if type(k) ~= "string" or not wSlotach[k] then
+				Los.blad("poziom umiejętności spoza slotów strony " .. strona)
+			end
+			if not Los.calkowita(v) or v < 1 or v > STALE.poziom_umiejetnosci_maks then
+				Los.blad("zły poziom umiejętności " .. tostring(k) .. " strony " .. strona)
+			end
+		end
+	end
 	sprawdzPremie(p.pasywki, "pasywki", strona)
 	sprawdzPremie(p.pet, "premie peta", strona)
 	sprawdzModyfikatory(p.premie, strona)
@@ -273,8 +294,22 @@ function Statystyki.podzielUmiejetnosci(um)
 	return lista, aktywne, pasywne
 end
 
+-- D-276: każdy poziom umiejętności powyżej 1 to +premia_poziomu_umiejetnosci jej siły (poziom 1 = siła bazowa)
+local function czynnikPoziomu(poziomy, idUm: string): number
+	if poziomy == nil then
+		return 1
+	end
+	local lv = poziomy[idUm]
+	if lv == nil or lv <= 1 then
+		return 1
+	end
+	return 1 + STALE.premia_poziomu_umiejetnosci * (lv - 1)
+end
+
 -- Wspólny wzór dla gracza, postaci-przeciwnika i potwora: efektywne statystyki + przedmioty + modyfikatory →
 -- wartości bojowe. `zrodla` to lista tabel modyfikatorów (bez pasywek ze slotów — te dokładamy tu).
+-- `poziomy` (D-276): { [id umiejętności] = poziom } — pasywka w slocie ma modyfikatory × czynnik poziomu,
+-- aktywna moc × czynnik poziomu (moc_umiejetnosci).
 function Statystyki.bojowe(
 	klasa,
 	poziom: number,
@@ -284,7 +319,8 @@ function Statystyki.bojowe(
 	pancerzPrzedmiotow: number,
 	blokTarczy: number,
 	zrodla,
-	um
+	um,
+	poziomy
 )
 	local lista, aktywne, pasywne = Statystyki.podzielUmiejetnosci(um)
 	local wszystkie = {}
@@ -292,7 +328,27 @@ function Statystyki.bojowe(
 		table.insert(wszystkie, z)
 	end
 	for _, u in pasywne do
-		table.insert(wszystkie, Dane.pasywne[u].modyfikatory)
+		local f = czynnikPoziomu(poziomy, u)
+		if f == 1 then
+			table.insert(wszystkie, Dane.pasywne[u].modyfikatory)
+		else
+			local zr = Dane.pasywne[u].modyfikatory
+			local kopia = {}
+			for _, spec in Dane.modyfikatory do
+				local v = zr[spec.id]
+				if v ~= nil then
+					kopia[spec.id] = v * f
+				end
+			end
+			table.insert(wszystkie, kopia)
+		end
+	end
+	local mocUm = {}
+	for _, u in aktywne do
+		local f = czynnikPoziomu(poziomy, u)
+		if f ~= 1 then
+			mocUm[u] = f
+		end
 	end
 	local m = Statystyki.zbierzModyfikatory(wszystkie)
 	-- wskrzeszenie (legendarna pasywka, propozycja D-094) — TYLKO ze slotu: nie ma go wśród modyfikatorów,
@@ -335,6 +391,7 @@ function Statystyki.bojowe(
 		koszt_many = m.koszt_many,
 		mana_start = Los.miedzy(Los.zaokraglij(m.mana_startowa), 0, STALE.mana_maks),
 		wskrzeszenie = wsk,
+		moc_umiejetnosci = mocUm,
 		mod = m,
 		efektywne = e,
 	}
@@ -375,7 +432,8 @@ function Statystyki.wartosciPostaci(p: any)
 		p.pancerz_przedmiotow or 0,
 		if tarcza ~= nil then tarcza.blok else 0,
 		zrodla,
-		um
+		um,
+		p.poziomy_umiejetnosci
 	)
 	w.nazwa = if type(p.nazwa) == "string" and p.nazwa ~= "" then p.nazwa else klasa.nazwa
 	w.rodzaj = "postac"

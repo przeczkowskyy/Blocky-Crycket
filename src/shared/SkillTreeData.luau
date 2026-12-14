@@ -9,6 +9,8 @@
 -- x, y = środek heksa w jednostkach promienia heksa (klient mnoży przez piksele).
 -- Stan gracza: atrybut "SkillTree" (JSON {id = poziom}); premie: atrybuty "ST_<stat>" (suma), liczy je serwer.
 -- `soon = true`: węzeł widać, ale nie da się go kupić — jego działanie czeka na inny system (lista w notatce UI).
+-- `hidden = true` (lista HIDDEN): węzeł zostaje w danych (id, zapis), ale okno go nie rysuje i nie da się go kupić
+-- (D-276 C, Paweł 14.12: LUCKY EGGS, AUTO HATCH, PET SLOT, BIGGER PEN schowane z zakładki PETS).
 
 local SkillTreeData = {}
 
@@ -30,6 +32,7 @@ export type Node = {
 	label: string?,
 	desc: string?,
 	soon: boolean?,
+	hidden: boolean?, -- schowany z okna (HIDDEN), dane zostają
 	engine: string?, -- id umiejętności albo pasywki w silniku walki (gałąź Skills)
 	klasa: string?, -- "Warrior" | "Scout" | "Mage" (atrybut Class); nil = węzeł każdej klasy
 }
@@ -58,11 +61,16 @@ local TABS = {
 			{
 				id = "Income",
 				nodes = {
-					{ "Gold1", 1, -1, "", "HexGold", "GOLD I", "Gold", 3, 5 },
-					{ "Exp1", 1, 0, "", "HexExp", "EXP I", "Exp", 3, 5 },
-					{ "Loot", 2, -1, "Gold1", "HexTreasure", "TREASURE", "Loot", 2, 5, "Gold and EXP from fights" },
-					{ "Gold2", 2, -2, "Gold1", "HexGold", "GOLD II", "Gold", 4, 5 },
-					{ "Exp2", 2, 0, "Exp1", "HexExp", "EXP II", "Exp", 4, 5 },
+					-- D-276 B (Paweł 14.12): Rybki zamiast Złota (D-146), XP zamiast EXP; id (klucze zapisu graczy) bez zmian
+					{ "Gold1", 1, -1, "", "HexFish", "FISH LOOT I", "Gold", 3, 5 },
+					{ "Exp1", 1, 0, "", "HexExp", "XP I", "Exp", 3, 5 },
+					{ "Loot", 2, -1, "Gold1", "KitRybka", "BIG CATCH", "Loot", 2, 5, "Fish and XP from fights" },
+					{ "Gold2", 2, -2, "Gold1", "HexFish", "FISH LOOT II", "Gold", 4, 5 },
+					{ "Exp2", 2, 0, "Exp1", "HexExp", "XP II", "Exp", 4, 5 },
+					-- D-276 D (Paweł 14.12): szansa na dodatkowy składnik albo przedmiot po wygranej walce; serwer drzewka
+					-- publikuje sumę jako atrybut gracza DrzewkoZnalezisko (%), łup losuje kuźnia
+					{ "Find", 3, -1, "Loot", "HexTreasure", "LUCKY FIND", "Find", 2, 5,
+						"Chance for a bonus ingredient after a won fight" },
 				},
 			},
 			{
@@ -70,6 +78,8 @@ local TABS = {
 				-- wspólne; węzeł z klasą widzi i kupuje tylko ta klasa — klasy dzielą heksy (każda ma swoją warstwę).
 				-- Pole 11: id w silniku walki (src/server/Walka/Dane.luau: umiejetnosci / pasywne), pole 12: klasa.
 				-- Pasywki (max 1) wkłada się do slotu jak umiejętność; silnik przyjmuje w slotach dowolną mieszankę.
+				-- D-276 A (Paweł 14.12): umiejętność z max 5 — poziom 1 = siła z silnika, każdy poziom wyżej +`per`% (10)
+				-- siły (poziom 5 = +40%); SHIELD BLOCK i WAR CRY tak samo mnożą wszystkie swoje modyfikatory (BAZA_SKILLI).
 				id = "Skills", -- nazwa gałęzi czytana przez SkillSloty.server (umiejętności gracza)
 				nodes = {
 					{ "Slot1", 0, 1, "", "HexSkillSlot", "SKILL SLOT I", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
@@ -77,10 +87,10 @@ local TABS = {
 					{ "Slot3", 0, 4, "Slot2", "HexSkillSlot", "SKILL SLOT III", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
 					-- Wojownik
 					{ "Slash", 0, 2, "Slot1", "HexPowerSlash", "POWER SLASH", "PowerSlash", 10, 5, "Power Slash damage", false, "ciecie", "Warrior" },
-					{ "Block", 1, 1, "Slot1", "HexShieldBlock", "SHIELD BLOCK", "ShieldBlock", 2, 5, "Shield block chance", false, "mur_tarczy", "Warrior" },
+					{ "Block", 1, 1, "Slot1", "HexShieldBlock", "SHIELD BLOCK", "ShieldBlock", 10, 5, "Shield Block", false, "mur_tarczy", "Warrior" },
 					{ "Crush", -1, 2, "Slot1", "HexCrushingBlow", "CRUSHING BLOW", "CrushingBlow", 10, 5, "Crushing Blow damage", false, "miazdzacy_cios", "Warrior" },
 					{ "Stone", 1, 2, "Block", "HexStoneSkin", "STONE SKIN", "StoneSkin", 10, 5, "Stone Skin shield strength", false, "kamienna_skora", "Warrior" },
-					{ "Cry", -1, 3, "Crush", "HexWarCry", "WAR CRY", "WarCry", 5, 5, "War Cry damage boost", false, "furia", "Warrior" },
+					{ "Cry", -1, 3, "Crush", "HexWarCry", "WAR CRY", "WarCry", 10, 5, "War Cry", false, "furia", "Warrior" },
 					{ "Colossus", 2, 1, "Block", "HexColossus", "COLOSSUS", "P_kolos", 1, 1, "Passive: more life and damage all fight", false, "kolos", "Warrior" },
 					{ "Render", -2, 3, "Cry", "HexRender", "ARMOR RENDER", "P_rozdzieracz", 1, 1, "Passive: strips 12% enemy Armor at start", false, "rozdzieracz", "Warrior" },
 					{ "Rhythm", 1, 3, "Stone", "HexBattleRhythm", "BATTLE RHYTHM", "P_bitewny_rytm", 1, 1, "Passive: faster mana", false, "bitewny_rytm", "Warrior" },
@@ -115,6 +125,7 @@ local TABS = {
 					{ "Fast", 1, -1, "", "HexEggFast", "FAST HATCH", "EggSpeed", 1, 3, "-1 click to crack an egg" },
 					{ "Double", 1, 0, "", "HexEggDouble", "DOUBLE HATCH", "EggMulti", 1, 1, "Open 2 eggs with one buy" },
 					{ "Triple", 2, 0, "Double", "HexEggTriple", "TRIPLE HATCH", "EggMulti", 1, 1, "Open 3 eggs with one buy" },
+					-- LUCKY EGGS i AUTO HATCH, PET SLOT i BIGGER PEN: schowane z okna (D-276 C) — dane zostają (HIDDEN niżej)
 					{ "Lucky", 2, -1, "Fast", "HexEggLucky", "LUCKY EGGS", "EggLuck", 2, 5, "Better egg odds", true },
 					{ "Auto", 2, -2, "Fast", "HexEggAuto", "AUTO HATCH", "EggAuto", 1, 1, "Keeps opening eggs for you", true },
 				},
@@ -131,20 +142,38 @@ local TABS = {
 			{
 				id = "Income",
 				nodes = {
-					{ "Fish1", 0, 1, "", "HexFish", "FISH FEAST", "FishIncome", 5, 5, "Fish per second from the Pet Pen", true },
-					{ "Cheap", 0, 2, "Fish1", "HexEggDeal", "EGG DEAL", "EggDiscount", 2, 5, "Cheaper eggs", true },
+					-- D-276 C (Paweł 14.12): działają w pakiecie petów (swiat/pety_proba, SerwerPetow): FISH FEAST = % więcej
+					-- Rybek na sekundę z zagrody (atrybut ST_FishIncome), EGG DEAL = % taniej każde jajko (ST_EggDiscount)
+					{ "Fish1", 0, 1, "", "HexFish", "FISH FEAST", "FishIncome", 5, 5, "Fish per second from the Pet Pen" },
+					{ "Cheap", 0, 2, "Fish1", "HexEggDeal", "EGG DEAL", "EggDiscount", 2, 5, "Egg price" },
 				},
 			},
 		},
 	},
 }
 
--- czytelne nazwy statystyk do opisu „+2% Strength”
+-- węzły schowane z okna (D-276 C): dane i id zostają (zapis graczy), klient ich nie rysuje, serwer nie sprzedaje
+local HIDDEN = { Pets_Lucky = true, Pets_Auto = true, Pets_Slot = true, Pets_House = true }
+
+-- czytelne nazwy statystyk do opisu „+3% Fish from fights” (D-146: Rybki zamiast Złota; XP zamiast EXP — D-276 B)
 local LABELS = {
-	Strength = "Strength", Constitution = "Constitution", Armor = "Armor", Dexterity = "Dexterity",
-	Luck = "Luck", Intelligence = "Intelligence", AllStats = "all stats", Gold = "Gold from fights",
-	Exp = "EXP from fights",
+	Strength = "STR", Constitution = "CON", Armor = "ARM", Dexterity = "DEX", Luck = "LUCK", Intelligence = "INT",
+	AllStats = "all stats", Gold = "Fish from fights", Exp = "XP from fights",
 }
+
+-- statystyki postaci (skróty D-252): premia drzewka to punkty max(liczba rang, baza × %) — D-267, SkillTree.server
+local STATY = { Strength = true, Constitution = true, Armor = true, Dexterity = true, Luck = true, Intelligence = true }
+
+-- SHIELD BLOCK i WAR CRY: modyfikatory pasywki silnika na poziomie 1 (swiat/stan_gracza/zrodla/DaneStanu.luau →
+-- pasywki_silnika mur_tarczy / furia, src/server/Walka/Dane.luau); w opisie × (1 + per% × (poziom − 1)) — D-276 A.
+-- Zmiana liczb w silniku = zmiana tutaj (opis ma mówić prawdę).
+local BAZA_SKILLI = {
+	ShieldBlock = { { v = 4.2, co = "block chance" }, { v = 15.7, co = "Armor" } },
+	WarCry = { { v = 10.8, co = "basic attack damage" } },
+}
+
+-- statystyki, których węzeł obniża wartość (opis z minusem): EGG DEAL = taniej jajko
+local MINUS = { EggDiscount = true }
 
 -- statystyki liczone w sztukach, nie w procentach: opis węzła mówi wszystko
 local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true, EggSpeed = true,
@@ -203,6 +232,7 @@ for _, tab in ipairs(TABS) do
 				q = q, r = r, x = 1.5 * q, y = SQRT3 * (r + q / 2), depth = hexDistance(q, r),
 				icon = n[5], name = n[6], stat = stat, per = n[8], max = n[9],
 				label = LABELS[stat], desc = n[10], soon = n[11] == true, engine = n[12], klasa = n[13],
+				hidden = HIDDEN[id] == true,
 			}
 			cells[klucz] = id
 			table.insert(order, id)
@@ -228,16 +258,54 @@ function SkillTreeData.cost(node: Node, nextLevel: number): number
 	return (10 + 5 * node.depth) * nextLevel
 end
 
--- opis efektu: „+2% Strength per level” / opis specjalny
+-- liczba procentów do opisu: najwyżej jedno miejsce po kropce, bez „.0” (4.62 → „4.6”, 22.0 → „22”)
+local function proc(v: number): string
+	local s = string.format("%.1f", v)
+	return if string.sub(s, -2) == ".0" then string.sub(s, 1, -3) else s
+end
+
+-- opis efektu: „opis  ·  now …” (klient dzieli po „  ·  ”: pierwsza część to opis, druga linia NOW)
+--   umiejętność z poziomami (D-276 A): poziom 1 = siła z silnika, każdy wyższy +per% siły (NOW = per × (poziom − 1));
+--   statystyka (D-267): „+2% STR per level (at least +1)”; ALL STATS: „+1 to all stats per level”;
+--   reszta: „opis: +N% per level” / „+N% etykieta per level”; sztuki i pasywki — sam opis węzła.
 function SkillTreeData.describe(node: Node, level: number): string
 	if node.depth == 0 or (node.stat and (COUNTS[node.stat] or string.sub(node.stat, 1, 2) == "P_")) then
 		return node.desc or ""
 	end
-	local s = if node.desc
-		then string.format("%s: +%d%% per level", node.desc, node.per)
-		else string.format("+%d%% %s per level", node.per, node.label or node.stat or "")
+	local stat = node.stat or ""
+	local s: string, now: string = "", ""
+	if node.branch == "Skills" and node.engine then
+		local premia = node.per * math.max(0, level - 1)
+		local baza = BAZA_SKILLI[stat]
+		if baza then
+			local opis, teraz = {}, {}
+			for _, m in baza do
+				table.insert(opis, "+" .. proc(m.v) .. "% " .. m.co)
+				table.insert(teraz, "+" .. proc(m.v * (1 + premia / 100)) .. "% " .. m.co)
+			end
+			s = string.format("%s, %d%% stronger per level above 1", table.concat(opis, " and "), node.per)
+			now = "now " .. table.concat(teraz, ", ")
+		else
+			s = string.format("%s +%d%% per level above 1", node.desc or node.name, node.per)
+			now = if level <= 1 then "now base power" else string.format("now +%d%%", premia)
+		end
+	elseif STATY[stat] then
+		s = string.format("+%d%% %s per level (at least +1)", node.per, node.label or stat)
+		now = string.format("now +%d%% (at least +%d %s)", node.per * level, level, node.label or stat)
+	elseif stat == "AllStats" then
+		s = "+1 to all stats per level"
+		now = string.format("now +%d to all stats", level)
+	elseif MINUS[stat] then
+		s = string.format("%s -%d%% per level", node.desc or node.label or stat, node.per)
+		now = string.format("now -%d%%", node.per * level)
+	else
+		s = if node.desc
+			then string.format("%s: +%d%% per level", node.desc, node.per)
+			else string.format("+%d%% %s per level", node.per, node.label or stat)
+		now = string.format("now +%d%%", node.per * level)
+	end
 	if level > 0 then
-		s ..= string.format("  ·  now +%d%%", node.per * level)
+		s ..= "  ·  " .. now
 	end
 	return s
 end
@@ -273,7 +341,7 @@ function SkillTreeData.sums(levels: { [string]: number }): { [string]: number }
 	local sums: { [string]: number } = {}
 	for id, lvl in pairs(levels) do
 		local node = SkillTreeData.Nodes[id]
-		if node and node.stat and not node.soon and type(lvl) == "number" and lvl > 0 then
+		if node and node.stat and not node.soon and not node.hidden and type(lvl) == "number" and lvl > 0 then
 			sums[node.stat] = (sums[node.stat] or 0) + node.per * math.min(lvl, node.max)
 		end
 	end

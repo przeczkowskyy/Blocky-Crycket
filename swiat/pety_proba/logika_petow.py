@@ -81,6 +81,26 @@ def cena(D, j, kupione, tryb=None):
     return min(c["maks"], c["start"] + c["krok"] * int(n))
 
 
+def cena_z_drzewkiem(D, c, rabat):
+    """EGG DEAL z drzewka (D-276 C, 14.12.2026): cena jajka po rabacie `rabat` procent (atrybut gracza
+    D["drzewko"]["atrybut_rabatu"]; śmieci i ujemne = 0, najwyżej rabat_maks). Zaokrąglenie do całej Rybki, co
+    najmniej 1. Bez rabatu cena wraca bez zmian."""
+    if not _skonczona(c):
+        return c
+    r = min(rabat, D["drzewko"]["rabat_maks"]) if _skonczona(rabat) and rabat > 0 else 0
+    if r <= 0:
+        return c
+    return max(1, int(math.floor(c * (100 - r) / 100.0 + 0.5)))
+
+
+def premia_zagrody(D, stawka_s, premia):
+    """FISH FEAST z drzewka (D-276 C): Rybki na sekundę zagrody z premią `premia` procent (atrybut gracza
+    D["drzewko"]["atrybut_premii_zagrody"]; śmieci i ujemne = 0, najwyżej premia_maks)."""
+    s = stawka_s if _skonczona(stawka_s) and stawka_s > 0 else 0.0
+    p = min(premia, D["drzewko"]["premia_maks"]) if _skonczona(premia) and premia > 0 else 0
+    return s * (1 + p / 100.0) if p > 0 else s
+
+
 def forma(formy, n):
     """Odmiana przy liczbie: formy = [1, 2–4, 5+]; 0 i 12–14 jak 5+, 22–24, 32–34… jak 2–4."""
     n = int(abs(n))
@@ -678,3 +698,10 @@ def przypadki_zagrody(D, P):
             ({}, None, None, [ids[0]])):
         P["sprzedaz"].append(_bez_none({"kopie": kopie, "aktywny": akt, "stoja": stoja, "lista": lista,
                                         "wynik": sprzedaz(D, kopie, akt, stoja, lista)}))
+    # drzewko umiejętności (D-276 C, 14.12.2026): EGG DEAL (rabat ceny jajka) i FISH FEAST (premia zagrody)
+    P["cena_drzewka"] = [_bez_none({"c": c, "rabat": r, "wynik": cena_z_drzewkiem(D, c, r)})
+                         for c in [j["cena"]["stala"] for j in D["jajka"]] + [1, 7]
+                         for r in (None, 0, 2, 4, 6, 10, 2.5, -5, 99, "10")]
+    P["premia_zagrody"] = [_bez_none({"s": s, "premia": p, "wynik": premia_zagrody(D, s, p)})
+                           for s in (0, 0.0375, 0.25, 1.3, -1)
+                           for p in (None, 0, 5, 15, 25, 7.5, -10, 1000, "5")]
