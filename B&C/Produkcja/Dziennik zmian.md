@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (nowa miniatura gry v3)
+- Paweł dał nową miniaturę („dodaj jako nową miniaturkę”): LVL 1 — kot z kamiennym młotkiem, strzałka przez kowadło do LVL 999 — kot w zbroi z mieczem w błyskawicach, plakietka SSS, oszołomiony troll, rybki i moneta. Źródło: obraz z Gemini od Pawła (1344 × 756).
+- Zapisane jako `assets/makiety/miniatura/miniatura_lvl1_lvl999_v3.jpg` (oryginał) i `…_v3_1920.jpg` (1920 × 1080 dla Creator Hub, powiększenie z wyostrzeniem). Dopisana do listy miniatur do testu A/B w [[Zadania]]. Do Robloxa nie wgrywano — na tym komputerze nie ma klucza Open Cloud, miniatury wgrywa Paweł w Creator Hub.
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #30 i #6: start bez stroju, EQ zgodne z modelem po łupie; analiza #24; uwaga #35)
 - **#30 (Paweł: „postać powinna być goła na początku, tylko broń początkowa”):** zestaw podstawowy kowala bez zbroi — `swiat/kowal_proba/ustawienia.json` (`podstawowe`), walidacja w `swiat/kowal_proba/dane.py`, dane `zrodla/DaneKowala.luau` wygenerowane na nowo, testy `testy/test_kowala.py` dostosowane (39/39), `PROJEKT.md`. Wdrożone do `Workspace/KowalProba` (D-275; praca `playtest-kowal-start` w `praca.py`). Tarcza Wojownika zostaje (blok tarczy) — pytanie do Pawła w raporcie. Zapisy graczy bez zmian.
 - **#6 (hełm znikąd):** łup kowala z walki zakładał się na model, ale EQ znał przedmioty kowala tylko z oferty przy wejściu — `src/client/ShopClient.client.luau` odświeża ofertę po zmianie `KowalDostepne` / `StrojProba_<klasa>`.

@@ -612,7 +612,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 
 ## 🎨 Assety do stworzenia
 - [x] 2026-12-14: Miniatura strony gry „LVL 1 → LVL 999” v1 i ikona gry v1 ustawione na stronie CatCraftia (Paweł wybrał v1; obie po moderacji) · agent Pawła · #gra/bc
-- [ ] Personalizacja miniatur na stronie głównej Roblox (test A/B, do 5): v1, v2, „FORGE SSS LOOT!” i wersja ze zrzutu gry — włączyć przy publikacji gry · Paweł, agent · #średni #gra/bc
+- [ ] Personalizacja miniatur na stronie głównej Roblox (test A/B, do 5): v1, v2, v3 (LVL 1 → kowadło → LVL 999, 14.12), „FORGE SSS LOOT!” i wersja ze zrzutu gry — włączyć przy publikacji gry · Paweł, agent · #średni #gra/bc
 - [x] Biżuteria (D-271): 3 arkusze ikon (33 sztuki) w Higgsfield, wgrane z sakwami krain; okno złożone z gotowych części Candy (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): modele szkatułki i woreczka, dwie scenki do wyboru (Blender); Paweł wybrał sakwę, model i animacja dopracowane (2026-12-11) · agent Pawła · #gra/bc
 - [x] Biżuteria (D-271): serwer (katalog, losowanie, łączenie) i zakładka JEWELRY u maga, próba w Play (2026-12-11) · agent Pawła · #gra/bc
