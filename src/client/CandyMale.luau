@@ -42,7 +42,17 @@ local function uloz(s: Plastry)
 	local k = H / h
 	local fl, fp = math.min(s.l * k / W, 0.5), math.min(s.p * k / W, 0.5)
 	local ft, fb = s.t / h, s.b / h
-	local kol = { { 0, s.l, 0, fl }, { s.l, w - s.p, fl, 1 - fp }, { w - s.p, w, 1 - fp, 1 } }
+	-- agent Pawła, 14.12 (playtest #4: pionowy pasek przez środek ×1 / ×2 / ×4): przy krótkiej pigułce cały środek
+	-- obrazka (ok. 400 px z połyskiem) był ściskany do kilku pikseli i rysował pas. Gdy na środek jest mniej miejsca
+	-- niż w obrazku, bierzemy z niego tylko wąski kawałek ze środka w tej samej skali co końce (bez ściskania).
+	local s0, s1 = s.l, w - s.p
+	local miejsce = W * (1 - fl - fp) / k
+	if miejsce < s1 - s0 then
+		local sr = (s0 + s1) / 2
+		local pol = math.max(1, miejsce) / 2
+		s0, s1 = math.floor(sr - pol), math.ceil(sr + pol)
+	end
+	local kol = { { 0, s.l, 0, fl }, { s0, s1, fl, 1 - fp }, { w - s.p, w, 1 - fp, 1 } }
 	local wie = { { 0, s.t, 0, ft }, { s.t, h - s.b, ft, 1 - fb }, { h - s.b, h, 1 - fb, 1 } }
 	local i = 0
 	for rz, r in ipairs(wie) do

@@ -60,7 +60,10 @@ gra: bc
   - **Jak działa:** `src/client/JajkoKoroweClient.client.luau` (`zbudujTablice`, `odswiezTablice`) — karta jest projektem 640 × 900 px w BillboardGui, UIScale dopasowuje go do odległości, więc rogi ramy i pigułek się nie rozjeżdżają. Dane (pety, szanse, cena, opisy) dalej z serwera (`info`), nic nie wpisane na sztywno. Stara grafika KartaPetowJajka nie jest już używana.
   - **Dowód ze Studio (Play, konto próbne):** karta przy jajku leśnym: FOREST EGG, ACORNY 50% / MOSSY SNAIL 25% / LEAF FOX 15% / GLOW OWL 8% / GROVE FAWN 2%, HATCH 300; podgląd z bliska i zrzut w świecie na planszy; konsola bez błędów; skrypt w Studio = kopia robocza.
   - **Przy okazji:** w jednym starcie serwer petów zgłosił `stan gracza BRAK (zakup odmawia)` (wyścig przy starcie, w drugim starcie było OK) — sprawdzę przy #28.
-- [ ] **4. Przyciski ×1 / ×2 / ×4** (prędkość) — przez środek każdego idzie pionowy pasek (źle pocięty obrazek).
+- [x] **4. Przyciski ×1 / ×2 / ×4** (prędkość) — przez środek każdego idzie pionowy pasek (źle pocięty obrazek). — **zrobione 14.12 (agent Pawła)**
+  - **Co to było:** przyciski tempa to prawie kwadratowe pigułki Candy składane z obrazka długiej pigułki (końce + środek). Przy szerokości ok. 1,1 × wysokość cały środek obrazka (ok. 400 px z połyskiem) był ściskany do kilku pikseli — rysował pionowy pas.
+  - **Co zmieniłem:** składanie pigułek w `swiat/test_walki2/zrodla/CandyWalki.luau` (ekran walki, pakiet Karola — zmiana za D-275) i tak samo w `src/client/CandyMale.luau` (pigułki okien): gdy na środek jest mniej miejsca niż w obrazku, bierze się wąski kawałek ze środka obrazka w tej samej skali co końce, bez ściskania. Długie pigułki (SKIP, HATCH, paski) wyglądają jak dotąd.
+  - **Dowód ze Studio (Play, konto próbne):** te same trzy pigułki przed i po (pas zniknął), długie pigułki bez zmian, oraz prawdziwa walka z Forest Slime — ×1 / ×2 / ×4 czyste. Konsola bez błędów; moduły w Studio = kopia robocza.
 - [ ] **5a. Okno nagród po walce:** stara ikonka rybki → nowa z HUD.
 - [ ] **5b. Okno nagród po walce:** ikonka EXP i dropu z potwora krzywo w kafelku.
 - [ ] **8. Modele jaj** do przerysowania pod styl Candy Sky (dziś realistyczna kora z żyłkami). W repo leży niezapisany folder `swiat/jajko_dzungli_candy/` — przed pracą sprawdzić, czyj, żeby nie dublować.

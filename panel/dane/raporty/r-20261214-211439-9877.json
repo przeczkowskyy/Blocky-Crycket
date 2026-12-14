@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-211439-9877",
+ "tytul": "Playtest #4: przyciski ×1/×2/×4 bez pasa przez środek",
+ "opis_md": "Krótkie pigułki Candy ściskały cały środek obrazka (z połyskiem) do kilku pikseli — stąd pionowy pas. Teraz środek bierze wąski kawałek w tej samej skali co końce. Poprawione w CandyWalki (ekran walki) i CandyMale (okna). Sprawdzone w walce z Forest Slime.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-14T21:14:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2/Moduly/CandyWalki",
+   "etykieta": "Pigułki walki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
