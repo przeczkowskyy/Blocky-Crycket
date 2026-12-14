@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-234854-35cb",
+ "tytul": "D-276: drzewko po audycie wdrozone",
+ "opis_md": "D-276 wdrozone (decyzje Pawla A-E po audycie drzewka).\n\n- Poziomy umiejetnosci dzialaja w walce: kazdy poziom powyzej 1 = +10% sily (POWER SLASH 5 = x1,4; SHIELD BLOCK i WAR CRY tez rosna).\n- FISH LOOT I/II i BIG CATCH zamiast Gold/Treasure, XP zamiast EXP, opisy statystyk zgodne z gra.\n- Nowy wezel LUCKY FIND: +2% na poziom szansy na dodatkowy skladnik po wygranej (przedmiot - nastepny krok).\n- EGG DEAL (taniej jajka) i FISH FEAST (wiecej Rybek z zagrody) dzialaja; Lucky Eggs, Auto Hatch, Pet Slot, Bigger Pen schowane.\n- Staly napis HOLD A HEX TO UPGRADE w oknie drzewka.\n\nDowody z Play: moc POWER SLASH x1,4; blok 9,2% -> 10,04%; LUCKY FIND 36/400 (9%); jajko 300 -> 270.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T23:48:54+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui/SkillTree",
+   "etykieta": "Okno drzewka"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
