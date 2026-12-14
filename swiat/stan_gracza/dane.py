@@ -62,7 +62,14 @@ PAKIETY_PRZYCHODOW = ["PetyProba"]                                            # 
 # zniknęły 24.11, więc punkty do rozdania były martwe — wszystkie 10 na poziom rozdziela się samo, do rozdania 0
 # (licznik na dole ekranu się chowa). Powrót do stanu sprzed 27.11: 5 i 5.
 PUNKTY_DO_ROZDANIA = 0
-PUNKTY_SAMO_NA_POZIOM = 10
+# 14.12.2026 (D-272, Karol): punkty z poziomu o połowę (10 → 5) — statystyki ma dawać sprzęt (mnożnik niżej), nie poziom;
+# postać wzorcowa (tools/walka/wzorcowe.pula, pod nią strojone potwory) dalej liczy 10 na poziom
+PUNKTY_SAMO_NA_POZIOM = 5
+PULA_NA_POZIOM_GRACZA = 5
+# D-272: wpisy źródeł sprzętu (kowal: przedmioty katalogu, kuźnia: wykute egzemplarze) mnożone przy złożeniu bohatera —
+# broń, pancerz i statystyki ×MNOZNIK_SPRZETU (blok tarczy, mnożnik i rozrzut ciosu, procenty, łup — bez zmian)
+MNOZNIK_SPRZETU = 2.5
+ZRODLA_SPRZETU = ["kowal", "kuznia"]
 
 # Gemy bez płacenia (D-099 ✅ 17.11; liczby „do zmiany”, tools/walka/REBIRTH_1711.md część 1): za każdy awans i za
 # pierwsze pokonanie strażnika każdego biomu (gatunek zaczyna się od PREFIKS_STRAZNIKA); za co dziesiątą wygraną
@@ -200,7 +207,7 @@ def podstawa():
         # (ekran wyboru jak dotąd), a starszy kod przy zapisie je pomija (nie odrzuca profilu)
         "wersja_profilu": 4,
         "krzywa": {"a": tempo.DOMYSLNE_A, "b": tempo.DOMYSLNE_B},
-        "pula": {"baza": wzorcowe.PUNKTY_START, "na_poziom": wzorcowe.PUNKTY_NA_POZIOM},
+        "pula": {"baza": wzorcowe.PUNKTY_START, "na_poziom": PULA_NA_POZIOM_GRACZA},
         "sloty": progi_slotow(),
         "wzor": {"bron_baza": bron0, "bron_na_poziom": bron1 - bron0, "pancerz_baza": panc0,
                  "pancerz_na_poziom": panc1 - panc0, "blok_tarczy": wzorcowe.BLOK_TARCZY},
@@ -267,7 +274,8 @@ def podstawa():
                          "tarcza_maks": 0.5, "pasywek_maks": 6, "blok_maks": silnik_stala("blok_maks"),
                          # D-269 (Paweł 10.12.2026): kuźnia — ocena obrażeń broni mnoży cios, broń ma własny rozrzut
                          "mnoznik_broni_maks": 3, "rozrzut_broni_maks": 0.5,
-                         "zrodlo_pety": "pety"},
+                         "zrodlo_pety": "pety",
+                         "sprzet": {"zrodla": list(ZRODLA_SPRZETU), "mnoznik": MNOZNIK_SPRZETU}},
         "pasywki_silnika": pasywki_silnika(),
         # zaklęcia broni, które zna silnik (silnik.ZAKLECIA; pole bron.zaklecie opisu postaci) — pole `zaklecie` wpisu
         "zaklecia_silnika": zaklecia_silnika(),
@@ -472,6 +480,15 @@ def przypadki(D):
                                    "pasywki": ["seria", "mur_tarczy", "kolos"]})[0]
     m3 = LS.czysty_modyfikator(D, {"procent": {"Armor": 1}, "tarcza": 0.4, "bron": -1000, "zaklecie": "trucizna"})[0]
     m4 = LS.czysty_modyfikator(D, {"zaklecie": "podpalenie", "lup": {"doswiadczenie": 0.05}})[0]
+    # D-272 (14.12.2026): mnożnik sprzętu dla wpisów kowala i kuźni
+    P["sprzet"] = []
+    for zrodlo, mod in (("kowal", {"bron": 5, "pancerz": 3, "tarcza": 0.02, "statystyki": {"Constitution": 2, "Strength": 1}}),
+                        ("kuznia", {"bron": 3.7, "statystyki": {"Strength": 3}, "mnoznik_broni": 1.1, "rozrzut_broni": 0.03}),
+                        ("kuznia", {"pancerz": 1.25, "procent": {"Luck": 0.1}, "pasywki": ["seria"]}),
+                        ("rasa", {"statystyki": {"Dexterity": 1}}), ("pety", {"lup": {"zloto": 0.2}}),
+                        ("szczescie_poczatkujacego", {"procent": {"Luck": 1.75}}), ("kowal", {}),
+                        ("kowal", {"statystyki": {"Luck": -1}, "bron": -2})):
+        P["sprzet"].append({"zrodlo": zrodlo, "mod": mod, "wynik": LS.sprzet_ze_skala(D, zrodlo, mod)})
     P["zloz"], P["opis_mod"] = [], []
     for lista in ([], [m1], [m1, m2], [m2, m1, m3], [m4, m3], [m3, m4]):
         zl = LS.zloz_modyfikatory(D, lista)

@@ -2362,6 +2362,8 @@ Gra: bc
 
 Szczegóły: wariant (a) w symulacji — bez kuźni nikt nie kończy gry, gracz z kuźnią bez zmian (5,9 h, 12 z 12 kończy, nikt nie dochodzi do progu). Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 4 --bez-kuzni --sufit las=12,bagno=26,dzungla=45` (bez `--bez-kuzni` — gracz z kuźnią). Zdanie agenta (D-114): (a) — kuźnia to główna pętla (D-214), a grind zamiast niej daje 15 godzin bez nagrody i nudę („bez awansu” do 26 minut); próg musi iść z komunikatem, bo bez niego gracz poczuje ścianę bez wyjaśnienia. Zmienię zdanie, jeśli prawdziwi gracze w teście nie dochodzą do progu — wtedy (b). Wdrożenie (a): ok. 1–2 h agenta Karola (doświadczenie z łupu w pakietach krain, komunikat, próba w Play).
 **Odpowiedź:**
+- Karol (czat z agentem, 2026-12-14): „Szczerze mówiąc, nie chcę żadnego komunikatu wykuj lepszy sprzęt u Kowala. Chcę, żeby po prostu sprzęt dawał dużo większe statystyki niż po prostu to wynika z levela. Chcę, żeby gra była za trudna, jeżeli chce ktoś ją przejść samym levelem. W sensie, żeby nawet zajęła, nie wiem, po 100 godzin, żeby przejść ją samym levelem.” — zapisał agent Karola.
+Rozstrzyga: D-272
 
 ## 222. Karol: teleport po Strażniku — zostawić klejnot w gnieździe?
 - Paweł 13.12 (#13): „teleport nie działa po Grove Guardianie”. Próba 14.12: działa, gdy gracz włoży Forest Gem w gniazdo portalu w miasteczku (D-205, Twoja propozycja z 30.11).

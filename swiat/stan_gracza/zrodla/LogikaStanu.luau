@@ -28,6 +28,7 @@
 	czystyModyfikator(D, mod), czysteDanePakietu(D, v) → kopia albo nil, powód   (18.11.2026, Sygnaly/Modyfikatory
 	                                            i Sygnaly/DanePakietu)
 	zlozModyfikatory(D, mody)                 → złożenie wpisów wszystkich źródeł
+	sprzetZeSkala(D, zrodlo, mod)             → wpis sprzętu (kowal, kuźnia) × mnożnik sprzętu (D-272, 14.12.2026)
 	opisZModyfikatorami(D, opis, z)           → opis bohatera dla silnika z modyfikatorami (bez nich — ten sam)
 	pulaSama(D, poziom, punktyWlaczone)       → punkty rozdzielane samo rozkładem klasy (18.11.2026, D-097)
 	czyStraznik(D, gatunek)                   → strażnik biomu (Gemy za pierwsze pokonanie, D-099)
@@ -641,6 +642,40 @@ function L.czystyModyfikator(D, mod)
 	return w, "ok"
 end
 
+-- D-272 (Karol 14.12.2026): wpis źródła sprzętu (D.modyfikatory.sprzet.zrodla — kowal, kuźnia) z bronią, pancerzem
+-- i statystykami × mnożnik sprzętu; inne pola i inne źródła bez zmian (lustro: logika_stanu.sprzet_ze_skala)
+function L.sprzetZeSkala(D, zrodlo, mod)
+	local S = D.modyfikatory.sprzet or {}
+	local m = S.mnoznik or 1
+	local jest = false
+	for _, z in S.zrodla or {} do
+		if z == zrodlo then
+			jest = true
+		end
+	end
+	if m == 1 or type(mod) ~= "table" or not jest then
+		return mod
+	end
+	local w = {}
+	for k, v in mod do
+		w[k] = v
+	end
+	for _, pole in { "bron", "pancerz" } do
+		local v = w[pole]
+		if type(v) == "number" and v == v then
+			w[pole] = math.floor(v * m * 100 + 0.5) / 100
+		end
+	end
+	if type(w.statystyki) == "table" then
+		local st = {}
+		for a, v in w.statystyki do
+			st[a] = math.floor(v * m + 0.5)
+		end
+		w.statystyki = st
+	end
+	return w
+end
+
 function L.zlozModyfikatory(D, mody)
 	local G = D.modyfikatory
 	local w = { statystyki = {}, procent = {}, lup = { zloto = 0, doswiadczenie = 0 }, bron = 0, pancerz = 0, tarcza = 0,
@@ -1154,6 +1189,9 @@ function L.sprawdzPrzypadki(D)
 	for i, c in P.mod do
 		local w, powod = L.czystyModyfikator(D, c.mod)
 		sprawdz("mod", i, L.rowne(falsz(w), c.wynik) and powod == c.powod)
+	end
+	for i, c in P.sprzet or {} do
+		sprawdz("sprzet", i, L.rowne(L.sprzetZeSkala(D, c.zrodlo, c.mod), c.wynik))
 	end
 	for i, c in P.zloz do
 		sprawdz("zloz", i, L.rowne(L.zlozModyfikatory(D, c.mody), c.wynik))

@@ -97,6 +97,12 @@ Karol 11.12: „tak, leć dalej”. Kierunek zatwierdza decyzja o przedmiotach z
 - **Powrót:** `MNOZNIK_BRONI` w `swiat/postacie/bronie_klas_sklep.py`, `bron_z_poziomu` i `pancerz_z_poziomu` w `tools/walka/wzorcowe.py`, potem generatory danych (stan gracza, kowal, kuźnia, okno Index).
 - Narzędzie: `python -B swiat/przejscie_gry/dlugosc_z_plikow.py 6 --kolo S` (stan sprzed zmiany: `--przed-etapem2`).
 
+### D-272 w grze (14.12.2026) — sprzęt zamiast poziomu
+- **Skąd:** Paweł przeszedł grę bez wykucia ani jednego przedmiotu; symulacja na plikach: bez kuźni ok. 15 h (2 500 walk), z kuźnią 5,9 h. Karol (D-272): bez komunikatu i bez progu doświadczenia — sprzęt ma dawać dużo więcej niż poziom, przejście samym poziomem ok. 100 h.
+- **Co w grze:** z samego poziomu połowa przyrostu (broń `8 + 1 × poziom`, pancerz `3 + 0,375 × poziom`, punkty statystyk 5 na poziom zamiast 10), a wpisy sprzętu (`kowal`, `kuznia`) — broń, pancerz, statystyki — × 2,5 przy złożeniu bohatera (`swiat/stan_gracza`: `modyfikatory.sprzet`, `LogikaStanu.sprzetZeSkala`). Postać wzorcowa i potwory bez zmian.
+- **Symulacja** (`dlugosc_z_plikow.py`, czyta mnożnik z danych stanu): z kuźnią (koło do S) ok. 5,4 h; bez kuźni ok. 127 h (3 z 3 graczy kończy, ok. 19 tys. walk); warianty sprawdzone: poziom ×0,25–0,5 i sprzęt ×1,7–3,0 (poziom ×0,4 + sprzęt ×3: 5,7 h / 183 h).
+- **Ryzyko:** gracz, który nie odkryje kuźni, utknie w Lesie (bez kuźni sam Las ok. 10 h) — ratuje go poradnik i wskazówki celu przy kowalu.
+
 ## Wynik w skrócie
 - **Dziś gra kończy się po 72–93 minutach** (trzy krainy, gracz, który gra sprawnie). Karol chce „z dobre 8 godzin”.
 - **Po zmianie główna ścieżka trwa 6 h 25 min – 6 h 50 min**: Las ok. 1 h 15 min, Bagno ok. 2 h 10 min, Dżungla ok. 3 h 15 min. Gracz w modelu nie błądzi i nie czyta opisów, więc prawdziwy gracz dojdzie do ok. 8 godzin (założenie: 15–30% wolniej; do sprawdzenia na testerach).

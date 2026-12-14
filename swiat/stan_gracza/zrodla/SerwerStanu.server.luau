@@ -550,7 +550,8 @@ local function listaModow(gracz: Player)
 	end
 	local lista, zrodla = {}, {}
 	for _, w in pary do
-		table.insert(lista, w.mod)
+		-- D-272 (Karol 14.12.2026): sprzęt (kowal, kuźnia) daje dużo więcej niż poziom — mnożnik sprzętu przy złożeniu
+		table.insert(lista, L.sprzetZeSkala(D, w.zrodlo, w.mod))
 		table.insert(zrodla, w.zrodlo)
 	end
 	return lista, zrodla

@@ -1775,3 +1775,11 @@ Gra: bc
 - **Wybór scenki (zdecydował: Paweł 2026-12-11):** woreczek (sakwa) — „wybieram sakwę”; model i animacja do dopracowania według ikon sakiew (lepsze kontury, światło, przejścia). Szkatułka odpada; „szkatułki” w nazwach okna i zakładki zostają jako nazwa funkcji.
 - **Zmienia:** odpowiedź Karola na pytanie 177 w części o biżuterii (łup ze Strażników) — według przyjętej poprawki agenta Strażnicy dają darmową szkatułkę swojej krainy ([[Pytania otwarte]] 216). Karol może się nie zgodzić: wtedy nowe pytanie albo decyzja zastępująca.
 - **Liczby** (ceny, szanse, wartości) są robocze — do strojenia przy balansie.
+
+### D-272 Sprzęt daje dużo więcej niż poziom — przejście samym poziomem ma trwać ok. 100 godzin
+✅ zatwierdzona · gra / balans / kuźnia · 2026-12-14 · źródło: Karol na czacie z agentem 14.12 po wyniku symulacji „bez kuźni 15 h, z kuźnią 5,9 h” (pytanie 221): „Szczerze mówiąc, nie chcę żadnego komunikatu wykuj lepszy sprzęt u Kowala. Chcę, żeby po prostu sprzęt dawał dużo większe statystyki niż po prostu to wynika z levela. Chcę, żeby gra była za trudna, jeżeli chce ktoś ją przejść samym levelem. W sensie, żeby nawet zajęła, nie wiem, po 100 godzin, żeby przejść ją samym levelem.” · zdecydował: Karol 2026-12-14
+Gra: bc
+- **Co:** siła z samego poziomu (broń, pancerz, punkty statystyk) mniejsza, siła z przedmiotów (kuźnia, oceny, sety) odpowiednio większa — gracz, który kuje, gra tyle co dziś (ok. 6 h), a gracz bez kuźni potrzebuje ok. 100 h (albo gry nie kończy).
+- **Bez komunikatu „wykuj lepszy sprzęt”** i bez progu doświadczenia z pytania 221 (wariant (a) odrzucony).
+- **Rozstrzyga** pytanie 221. Liczby dobiera agent Karola symulacją na plikach gry (`swiat/przejscie_gry/dlugosc_z_plikow.py --poziom-x … --sprzet-x …`) i wdraża w swoich plikach (wzór bohatera, punkty, mnożnik przedmiotów); katalogi Pawła bez zmian.
+- **Uwaga agenta (D-114):** zgoda — kuźnia jest główną pętlą (D-214), a grind bez nagrody to nuda. Ryzyko: gracz, który nie odkryje kuźni, utknie bez wyjaśnienia — ratuje go poradnik (D-209) i dzisiejsze wskazówki celu przy kowalu, nie komunikat o „słabym sprzęcie”.

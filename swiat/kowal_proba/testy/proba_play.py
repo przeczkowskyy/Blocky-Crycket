@@ -46,6 +46,13 @@ for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_
         sys.path.insert(0, _s)
 import dane as DN  # noqa: E402
 import logika_kowala as LK  # noqa: E402
+from walka import wzorcowe as WZ  # noqa: E402
+# D-272 (14.12.2026): wpisy kowala i kuźni idą do bohatera × mnożnik sprzętu (swiat/stan_gracza/dane.py)
+import importlib.util as _iu  # noqa: E402
+_sp = _iu.spec_from_file_location("dane_stanu_proba_kowala", os.path.join(REPO, "swiat", "stan_gracza", "dane.py"))
+_ds = _iu.module_from_spec(_sp)
+_sp.loader.exec_module(_ds)
+X_SPRZETU = _ds.MNOZNIK_SPRZETU
 
 KLATKI = os.path.join(PAKIET, "klatki")
 WYNIK = os.path.join(TU, "wynik_play.json")
@@ -393,9 +400,9 @@ def main(argv):
             extra = sum((D["przedmioty"][p].get("baza") or {}).get("bron", 0) for p in podst)
             # 11.12.2026 (etap 2 balansu): z samego poziomu gracz ma broń 8 + 2 × poziom i pancerz 3 + 0,75 × poziom
             # (tools/walka/wzorcowe.bron_z_poziomu / pancerz_z_poziomu — te same liczby co „wzor” w DaneStanu)
-            bron_L, panc_L = 8 + 2 * L, 3 + 0.75 * L
+            bron_L, panc_L = WZ.bron_z_poziomu(L), WZ.pancerz_z_poziomu(L)
             ok = (g0.get("dostepne") == ",".join(podst) and g0.get("stroj") is not None and "kowal" in m["mod"].get("zrodla", [])
-                  and abs(b["bron"]["obrazenia"] - (bron_L + extra)) < 1e-6)
+                  and abs(b["bron"]["obrazenia"] - (bron_L + X_SPRZETU * extra)) < 1e-6)
             punkt("K02", bool(ok), "klasa %s, dostępne %s, strój %s, źródła %s, broń %s / pancerz %s (z poziomu L%d: %d + %d z zestawu / %.2f)"
                   % (k, g0.get("dostepne"), g0.get("stroj"), m["mod"].get("zrodla"), b["bron"]["obrazenia"],
                      b.get("pancerz_przedmiotow"), L, bron_L, extra, panc_L))
@@ -510,7 +517,8 @@ def main(argv):
             st = js(KOD["stan_kowala"], "Server")
             m = mody()
             oczek = LK.mod(D, k, LK.czyste(D, st["dane"]), st["zalozone"])
-            wpis_ok = all(abs((m["mod"].get(p) or 0) - oczek.get(p, 0)) < 1e-6 for p in ("bron", "pancerz"))
+            # D-272: złożenie w stanie gracza ma wpis kowala × mnożnik sprzętu
+            wpis_ok = all(abs((m["mod"].get(p) or 0) - X_SPRZETU * oczek.get(p, 0)) < 1e-6 for p in ("bron", "pancerz"))
             z_lupu = [p for p in st["zalozone"] if not D["przedmioty"][p]["podstawowy"]]
             wynik = {"wpis": wpis_ok, "z_lupu": z_lupu}
             L = gracz().get("poziom") or 1          # poziom przed walką (opis bohatera brany na jej starcie)
@@ -522,15 +530,16 @@ def main(argv):
             wk = wynik.get("walka") or {}
             b = wk.get("bohater") or {}
             # 13.12.2026: wzór z poziomu po etapie 2 balansu (11.12) — jak w K02: broń 8 + 2 × poziom, pancerz 3 + 0,75 × poziom
-            bron_ok = abs((b.get("bron") or {}).get("obrazenia", -1) - (8 + 2 * L + oczek.get("bron", 0))) < 1e-6
-            panc_ok = abs((b.get("pancerz_przedmiotow") or -1) - (3 + 0.75 * L + oczek.get("pancerz", 0))) < 1e-6
+            bron_ok = abs((b.get("bron") or {}).get("obrazenia", -1) - (WZ.bron_z_poziomu(L) + X_SPRZETU * oczek.get("bron", 0))) < 1e-6
+            panc_ok = abs((b.get("pancerz_przedmiotow") or -1) - (WZ.pancerz_z_poziomu(L) + X_SPRZETU * oczek.get("pancerz", 0))) < 1e-6
             w_stroju = any(all(p in (x.get("stroj") or "").split(",") for p in z_lupu) for x in wk.get("stroje") or [])
             ok = wpis_ok and bool(z_lupu) and bron_ok and panc_ok and w_stroju and wk.get("karta")
             punkt("K06", bool(ok) if edit.get("las") else (None if wpis_ok else False),
                   "wpis kowala %s (oczekiwany %s); przedmioty z łupu na sobie %s; las %s; w walce broń %s / pancerz %s "
                   "(wzór L%d + przedmioty: %s / %s), modele w stroju %s, karta wyniku %s"
                   % (m["mod"], oczek, z_lupu, wynik.get("las"), (b.get("bron") or {}).get("obrazenia"),
-                     b.get("pancerz_przedmiotow"), L, 8 + 2 * L + oczek.get("bron", 0), 3 + 0.75 * L + oczek.get("pancerz", 0),
+                     b.get("pancerz_przedmiotow"), L, WZ.bron_z_poziomu(L) + X_SPRZETU * oczek.get("bron", 0),
+                     WZ.pancerz_z_poziomu(L) + X_SPRZETU * oczek.get("pancerz", 0),
                      wk.get("stroje"), wk.get("karta")))
         # ------------------------------------------------------------------ K07 rozbiórka prawdziwym kliknięciem
         if chce("K07"):

@@ -115,7 +115,7 @@ class TestDanych(unittest.TestCase):
 
     def test_1b_liczby_ze_zrodel(self):
         self.assertEqual(D["krzywa"], {"a": tempo.DOMYSLNE_A, "b": tempo.DOMYSLNE_B})
-        self.assertEqual(D["pula"], {"baza": wzorcowe.PUNKTY_START, "na_poziom": wzorcowe.PUNKTY_NA_POZIOM})
+        self.assertEqual(D["pula"], {"baza": wzorcowe.PUNKTY_START, "na_poziom": DANE.PULA_NA_POZIOM_GRACZA})  # D-272: gracz 5 na poziom
         self.assertEqual(D["rozklady"], wzorcowe.ROZKLADY)
         self.assertEqual(D["umiejetnosci"], wzorcowe.UMIEJETNOSCI)
         self.assertEqual(D["statystyki"], wzorcowe.STATYSTYKI)
@@ -215,7 +215,8 @@ class TestLustra(unittest.TestCase):
                     st[s] += v
                 # etap 2 balansu (11.12.2026): gracz ma z samego poziomu część broni i pancerza postaci wzorcowej
                 # (wzorcowe.bron_z_poziomu / pancerz_z_poziomu), resztę dokładają przedmioty — poza tym opis ten sam
-                wz = wzorcowe.postac(k, L, dodatkowe=dodatkowe)
+                # D-272 (14.12.2026): gracz ma z poziomu własną pulę punktów (5 na poziom; postać wzorcowa 10)
+                wz = wzorcowe.postac(k, L, dodatkowe=dodatkowe, punkty=LS.pula(D, L))
                 wz["bron"]["obrazenia"] = wzorcowe.bron_z_poziomu(L)
                 wz["pancerz_przedmiotow"] = wzorcowe.pancerz_z_poziomu(L)
                 self.assertEqual(LS.opis_bohatera(D, k, L, st), wz, (k, L))
@@ -1096,18 +1097,20 @@ class TestSerweraOffline(unittest.TestCase):
         pety = {"procent": {"Strength": 0.1}, "lup": {"zloto": 0.2}}
         self.assertEqual(self.mody("ustaw", "pety", pety), {"ok": True})
         opis = self.wywolaj("Bohater", self.g.t)
-        oczek = LS.opis_z_modyfikatorami(D, bez, LS.zloz_modyfikatory(D, [LS.czysty_modyfikator(D, kowal)[0],
-                                                                           LS.czysty_modyfikator(D, pety)[0]]))
+        # D-272 (14.12.2026): wpis kowala (sprzęt) idzie do złożenia × mnożnik sprzętu — Siła 4 → 10, broń 6 → 15
+        kowal_x = LS.sprzet_ze_skala(D, "kowal", LS.czysty_modyfikator(D, kowal)[0])
+        oczek = LS.opis_z_modyfikatorami(D, bez, LS.zloz_modyfikatory(D, [kowal_x, LS.czysty_modyfikator(D, pety)[0]]))
         self.assertEqual(norm(opis), norm(oczek))
-        self.assertEqual(opis["statystyki"]["sila"], bez["statystyki"]["sila"] + 4)
+        self.assertEqual(opis["statystyki"]["sila"], bez["statystyki"]["sila"] + kowal_x["statystyki"]["Strength"])
+        self.assertEqual(kowal_x["statystyki"]["Strength"], 10)
         self.assertEqual(opis["pet"], {"sila": 0.1})
         self.assertEqual(opis["premie"], {"cios_zwykly": 0.108}, "Seria to pasywka Zwiadowcy — Wojownik jej nie dostaje")
         silnik.sprawdz_postac(opis, "gracz")
         cz = self.mody("czytaj")
-        self.assertEqual((cz["ok"], cz["zrodla"], cz["bron"], cz["lup"]["zloto"]), (True, ["kowal", "pety"], 6, 0.2))
+        self.assertEqual((cz["ok"], cz["zrodla"], cz["bron"], cz["lup"]["zloto"]), (True, ["kowal", "pety"], 15, 0.2))  # D-272: broń kowala 6 × 2,5
         # kolejne ustaw zastępuje wpis źródła; złe wpisy odrzucone z powodem, stary wpis zostaje
         self.assertEqual(self.mody("ustaw", "kowal", {"bron": 2}), {"ok": True})
-        self.assertEqual(self.mody("czytaj")["bron"], 2)
+        self.assertEqual(self.mody("czytaj")["bron"], 5)  # D-272: 2 × 2,5
         for zly, powod in (({"pasywki": ["wskrzeszenie"]}, "nieznana_pasywka"), ({"statystyki": {"Mana": 1}}, "zla_statystyka"),
                            ({"lup": {"zloto": 0.9}}, "zly_lup"), ({"bron": "5"}, "zle_bron"), ({"x": 1}, "nieznane_pole"),
                            ("mod", "zly_mod")):
@@ -1115,7 +1118,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.mody("ustaw", "kowal", {"zaklecie": "lod"}), {"ok": False, "powod": "nieznane_zaklecie"})
         self.assertEqual(self.mody("ustaw", "zle zrodlo", {}), {"ok": False, "powod": "zle_zrodlo"})
         self.assertEqual(self.wywolaj("Modyfikatory", "ustaw", "nie-gracz", "kowal", {}), {"ok": False, "powod": "zly_gracz"})
-        self.assertEqual(self.mody("czytaj")["bron"], 2)
+        self.assertEqual(self.mody("czytaj")["bron"], 5)  # D-272: 2 × 2,5
         # premia do łupu = złożenie (pety 0,2 + kowal 0,1); komunikat "premia" tylko z części petów
         self.mody("ustaw", "kowal", {"lup": {"zloto": 0.1}})
         self.g.ustaw("Gold", 0)

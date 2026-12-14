@@ -86,6 +86,12 @@ def liczby(bez_ocen=False, kolo="S", przed_etapem2=False):
     p = dict(B.DZIS, nazwa="gra z plików", krzywa={"a": kr["a"], "b": kr["b"]}, bohater=bohater,
              przedmioty=dict(ZBROJE, bron=bron_z_katalogu()),
              zagroda=dict(B.V5["zagroda"], poziomy=[{"miejsc": 5, "cena": 0}], stawki_mnoznik=1.0, mnozniki_jajek=None))
+    # D-272 (14.12.2026): stan gracza mnoży wpisy kowala i kuźni (broń, pancerz, statystyki) przy złożeniu bohatera
+    xs = (Ds.get("modyfikatory", {}).get("sprzet") or {}).get("mnoznik", 1)
+    if xs != 1:
+        I = p["przedmioty"]
+        I["bron"] = [I["bron"][0] * xs, I["bron"][1] * xs]
+        I["pancerz_na_poziom"], I["staty_na_poziom"] = I["pancerz_na_poziom"] * xs, I["staty_na_poziom"] * xs
     if not bez_ocen:
         p.update(oceny_z_kuzni())
         if kolo == "F":
@@ -107,6 +113,20 @@ def main(argv):
     p = liczby(bez_ocen, kolo, przed)
     B.STYL["ocena_maks"] = kolo
     bez_kuzni = "--bez-kuzni" in argv
+    # 14.12.2026 (Karol: „sprzęt ma dawać dużo większe statystyki niż poziom… samym levelem po 100 godzin”):
+    # --poziom-x F mnoży przyrost siły z poziomu (broń, pancerz, punkty statystyk na poziom), --sprzet-x G mnoży siłę
+    # z przedmiotów (premia broni, pancerz i statystyki zbroi), --limit-h H wydłuża limit przebiegu (domyślnie 25 h)
+    def _liczba(flaga, dom):
+        return float(argv[argv.index(flaga) + 1]) if flaga in argv else dom
+    fx, gx = _liczba("--poziom-x", 1.0), _liczba("--sprzet-x", 1.0)
+    B.CZAS["limit_min"] = _liczba("--limit-h", 25.0) * 60.0
+    if fx != 1.0:
+        for k in ("bron_na_poziom", "pancerz_na_poziom", "pula_na_poziom"):
+            p["bohater"][k] = p["bohater"][k] * fx
+    if gx != 1.0:
+        I = p["przedmioty"]
+        I["bron"] = [I["bron"][0] * gx, I["bron"][1] * gx]
+        I["pancerz_na_poziom"], I["staty_na_poziom"] = I["pancerz_na_poziom"] * gx, I["staty_na_poziom"] * gx
     if "--sufit" in argv:                               # np. --sufit las=12,bagno=26,dzungla=45 (propozycja 14.12)
         p["sufit_krainy"] = {k: int(v) for k, v in (x.split("=") for x in argv[argv.index("--sufit") + 1].split(","))}
         p["ponad_sufit_xp"] = float(argv[argv.index("--ponad") + 1]) if "--ponad" in argv else 0.1
@@ -117,6 +137,8 @@ def main(argv):
         opis += ", PRZED ETAPEM 2"
     if bez_kuzni:
         opis = "BEZ KUŹNI (same walki)"
+    if fx != 1.0 or gx != 1.0:
+        opis += ", poziom ×%s, sprzęt ×%s" % (fx, gx)
     if "sufit_krainy" in p:
         opis += ", sufit %s" % p["sufit_krainy"]
     print("bohater z poziomu: broń %(bron_baza)s + %(bron_na_poziom)s × poziom, pancerz %(pancerz_baza)s + "

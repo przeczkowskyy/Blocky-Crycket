@@ -444,6 +444,24 @@ def czysty_modyfikator(D, mod):
     return w, "ok"
 
 
+def sprzet_ze_skala(D, zrodlo, mod):
+    """D-272 (Karol 14.12.2026): wpis źródła sprzętu (D["modyfikatory"]["sprzet"]["zrodla"] — kowal, kuźnia) z broną,
+    pancerzem i statystykami × mnożnik sprzętu; inne pola i inne źródła bez zmian. Broń i pancerz do 0,01,
+    statystyki do całości (zaokrąglenie połówek w górę, jak w Luau). Wpis już czysty (czysty_modyfikator)."""
+    S = D["modyfikatory"].get("sprzet") or {}
+    m = S.get("mnoznik", 1)
+    if m == 1 or zrodlo not in (S.get("zrodla") or []) or not isinstance(mod, dict):
+        return mod
+    w = dict(mod)
+    for pole in ("bron", "pancerz"):
+        v = w.get(pole)
+        if _liczba(v):
+            w[pole] = math.floor(v * m * 100 + 0.5) / 100
+    if isinstance(w.get("statystyki"), dict):
+        w["statystyki"] = {a: math.floor(v * m + 0.5) for a, v in w["statystyki"].items()}
+    return w
+
+
 def zloz_modyfikatory(D, mody):
     """Lista wpisów (czystych, w kolejności źródeł) → jedno złożenie: sumy pól, przycięte do granic złożenia;
     pasywki bez powtórzeń w kolejności pierwszego wystąpienia."""

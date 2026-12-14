@@ -16,7 +16,7 @@ gra: bc
 - [ ] **6. Hełm znikąd.** Po kilku walkach goblin dostał szary hełm z żółtymi oczami (i chyba strój na tułowiu), a w EQ go nie ma. Wygląd postaci rozjeżdża się ze stanem EQ. Plan: sprawdzić przymierzalnię kowala, łup i automatyczne zakładanie po walce; możliwe wspólne źródło z #1.
 - [ ] **14a. Karta statystyk w EQ.** Liczby STR, CON, INT, DEX, LUCK, ARM źle ułożone (dosunięte do prawej, przy obwódce), wszystkie w jednym kolorze zamiast turkusu.
 - [ ] **14b. Podpowiedź siły.** Pokazuje średni przedział obrażeń (za ile gracz uderza).
-- [ ] **19. Podpowiedzi statystyk z walki.** Po najechaniu na statystykę w karcie bohatera: prawdziwe HP w walce (CON), szansa na krytyk i unik w % (DEX, LUCK), % blokowanych obrażeń (ARM), przedział obrażeń (STR, razem z 14b). Liczby z tego samego wzoru co serwer walki (podgląd bohatera), nie z przybliżenia.
+- [ ] **19. Podpowiedzi statystyk z walki.** *(14.12 agent Karola: od D-272 stan gracza mnoży wpisy `kowal` i `kuznia` × `D.modyfikatory.sprzet.mnoznik` (2,5) przy złożeniu bohatera — podpowiedzi i karta przedmiotu muszą to uwzględnić, patrz zadanie w [[Zadania]].)* Po najechaniu na statystykę w karcie bohatera: prawdziwe HP w walce (CON), szansa na krytyk i unik w % (DEX, LUCK), % blokowanych obrażeń (ARM), przedział obrażeń (STR, razem z 14b). Liczby z tego samego wzoru co serwer walki (podgląd bohatera), nie z przybliżenia.
 
 ### Kuźnia i kowal
 - [ ] **14c. Plakietki ocen na karcie YOU GOT po wykuciu.** Ten sam wiersz co biżuteria (plakietka, skrót, liczba, ikonka).

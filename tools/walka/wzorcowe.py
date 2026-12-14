@@ -71,12 +71,16 @@ def pancerz_przedmiotow(poziom):
 # strojone sa potwory, tabele balansu i proby, wiec sie nie zmienia. Gracz dostaje z samego poziomu tylko czesc
 # (funkcje nizej, swiat/stan_gracza: pole wzor); reszte dokladaja zalozone przedmioty: bron z katalogu
 # (swiat/postacie/bronie_klas_sklep.py, premia Bron ×5) i pancerz zbroi (katalogi zbroi: ok. 0,9 × poziom).
+# D-272 (Karol 14.12.2026: „sprzęt ma dawać dużo większe statystyki niż poziom… samym levelem po 100 godzin”):
+# przyrost z samego poziomu jeszcze o połowę mniejszy (broń 2 → 1 na poziom, pancerz 0,75 → 0,375), a przedmioty
+# kowala i kuźni mnoży swiat/stan_gracza (modyfikatory.sprzet, ×2,5). Symulacja na plikach gry: z kuźnią ok. 5,4 h,
+# bez kuźni ok. 127 h (swiat/przejscie_gry/dlugosc_z_plikow.py --bez-kuzni).
 def bron_z_poziomu(poziom):
-    return 8 + 2 * poziom
+    return 8 + 1 * poziom
 
 
 def pancerz_z_poziomu(poziom):
-    return 3 + 0.75 * poziom
+    return 3 + 0.375 * poziom
 
 
 def postac(klasa, poziom, rozklad=None, ile_slotow=None, zaklecie=None, tarcza=True, dodatkowe=None,

@@ -71,6 +71,10 @@ LOGIKA = czytaj(ZRODLA, "LogikaKowala.luau")
 SERWER = czytaj(ZRODLA, "SerwerKowala.server.luau")
 
 
+# D-272 (14.12.2026): mnożnik sprzętu z danych stanu gracza (wpisy kowala i kuźni przy złożeniu bohatera)
+X_SPRZETU = _modul("dane_stanu_x_sprzetu", os.path.join(STAN, "dane.py")).MNOZNIK_SPRZETU
+
+
 def _stan():
     DS = _modul("dane_stanu_test_kowala", os.path.join(STAN, "dane.py"))
     LS = _modul("logika_stanu", os.path.join(STAN, "logika_stanu.py"))
@@ -327,6 +331,8 @@ class TestBalansu(unittest.TestCase):
         m = LK.mod(D, k, stan, LK.zalozone(D, k, stan, None))
         czysty, powod = self.LS.czysty_modyfikator(self.Ds, m)
         self.assertIsNotNone(czysty, "%s %s" % (powod, m))
+        # D-272 (14.12.2026): serwer stanu mnoży wpis kowala (sprzęt) przy złożeniu bohatera — tak samo tutaj
+        czysty = self.LS.sprzet_ze_skala(self.Ds, "kowal", czysty)
         return self.LS.opis_z_modyfikatorami(self.Ds, o, self.LS.zloz_modyfikatory(self.Ds, [czysty]))
 
     def test_2a_podstawowy_zestaw_jak_dzis(self):
@@ -392,7 +398,9 @@ class TestBalansu(unittest.TestCase):
                 for i in range(240):
                     L = 8 + i % 3
                     o = self.bohater(k, L, s)
-                    r = silnik.symuluj(o, {"potwor": ("lesny_troll", "straznik_lasu")[i % 2], "poziom": L + 1},
+                    # D-272 (14.12.2026): sam poziom i zestaw +0 nie biją elity o poziom wyżej (0–2%), więc różnicę
+                    # „dziś” kontra „+0” widać dopiero na przeciwnikach o poziom niżej (troll 8–14%)
+                    r = silnik.symuluj(o, {"potwor": ("lesny_troll", "straznik_lasu")[i % 2], "poziom": L - 1},
                                        los.randrange(1, 2 ** 31 - 1))
                     w += r["wynik"] == "wygrana"
                 wyniki[(k, nazwa)] = w / 240.0
@@ -829,8 +837,9 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertIn("kowal", m["zrodla"])
         # 5.12.2026: podstawowy zestaw z puli Lv 1 (Miecz ze Sztachety, Wieko Beczki, zbroja Podwórkowa);
         # etap 2 balansu (11.12.2026): premia Broń katalogu ×5 — broń Lv 1 daje +5
-        self.assertEqual(m["bron"], sum(D["przedmioty"][p]["baza"].get("bron", 0) for p in podst))
-        self.assertEqual(m["bron"], 5)
+        # D-272 (14.12.2026): złożenie w stanie gracza ma wpis kowala × mnożnik sprzętu (2,5): broń 5 → 12,5
+        self.assertEqual(m["bron"], X_SPRZETU * sum(D["przedmioty"][p]["baza"].get("bron", 0) for p in podst))
+        self.assertEqual(m["bron"], 12.5)
         self.assertAlmostEqual(m["tarcza"], 0.02)
         self.assertAlmostEqual(self.bohater_stanu()["tarcza"]["blok"], D["blokTarczy"] + 0.02)
         self.assertEqual(self.sw.ostrzezenia, [])
@@ -968,7 +977,7 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertEqual(self.atr("KowalMaterialy"), 5 - k["materialy"])
         self.assertEqual(self.hak("stan", self.gracz.t)["dane"]["przedmioty"][miecz]["poziom"], 1)
         self.assertEqual(self.atr("KowalUlepszen"), 1, "po pierwszym ulepszeniu wskazówka „kowal” znika")
-        self.assertEqual(self.bohater_stanu()["bron"]["obrazenia"], przed + D["przedmioty"][miecz]["krok"]["bron"])
+        self.assertEqual(self.bohater_stanu()["bron"]["obrazenia"], przed + X_SPRZETU * D["przedmioty"][miecz]["krok"]["bron"])
         self.assertEqual(self.od_serwera("ulepszono")[-1], ["ulepszono", miecz, 1])
         w = r["widok"]
         wiersz = next(x for x in w["wiersze"] if x["id"] == miecz)
@@ -1085,8 +1094,8 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         st = self.hak("stan", self.gracz.t)
         self.assertIn(helm, st["zalozone"])
         zbroja = next(p for p in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][p]["slot"] == "Chest")
-        self.assertEqual(self.mody()["pancerz"], D["przedmioty"][helm]["baza"]["pancerz"]
-                         + D["przedmioty"][zbroja]["baza"]["pancerz"])
+        self.assertEqual(self.mody()["pancerz"], X_SPRZETU * (D["przedmioty"][helm]["baza"]["pancerz"]
+                         + D["przedmioty"][zbroja]["baza"]["pancerz"]))
 
 
 # ------------------------------------------------------------------------------------------------ 6. narzędzia
