@@ -180,6 +180,10 @@ do
 end
 
 ------------------------------------------------ statystyki
+-- agent Pawła, 14.12 (playtest #14a): liczby statystyk turkusowe — bazowy kolor z okna (EquipmentPanel StatValue) i ten sam
+-- turkus przy premii (prawie każda statystyka ma premię z rasy albo sprzętu, więc osobny kolor zalałby całą kartę)
+local KOLOR_PREMII = Color3.fromRGB(138, 240, 255)
+
 local function pop(obj, peak)
 	local sc = obj:FindFirstChildWhichIsA("UIScale")
 	if not sc then
@@ -242,13 +246,13 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 			local zWalki = podglad and podglad.statystyki and podglad.statystyki[stat]
 			if type(zWalki) == "number" then
 				-- wartość z walki; błękit = podniesiona premią (drzewko, pet, przedmiot)
-				valueLbl.TextColor3 = if zWalki > baza then Color3.fromRGB(138, 240, 255) else bazowyKolor
+				valueLbl.TextColor3 = if zWalki > baza then KOLOR_PREMII else bazowyKolor
 				valueLbl.Text = Liczby.skrot(zWalki)
 				if subLbl then
 					subLbl.Text = if PODPISY[stat] then PODPISY[stat](podglad) else subLbl.Text
 				end
 			else
-				valueLbl.TextColor3 = if procent > 0 then Color3.fromRGB(138, 240, 255) else bazowyKolor
+				valueLbl.TextColor3 = if procent > 0 then KOLOR_PREMII else bazowyKolor
 				valueLbl.Text = Liczby.skrot(v)
 				if subLbl and DERIVED[stat] then
 					subLbl.Text = DERIVED[stat](v)

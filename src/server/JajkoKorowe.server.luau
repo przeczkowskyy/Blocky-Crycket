@@ -65,6 +65,10 @@ local function stanowisko(): Model?
 end
 
 -- podpowiedź E na modelu i wyłączenie pokazu klipów z kontenera (klipy gra klient)
+-- agent Pawła, 14.12 (playtest #8a: napisy przy jajku po polsku, reszta gry po angielsku): teksty widoczne dla gracza
+-- po angielsku, nazwy jak na karcie jajka (JajkoKoroweClient: FOREST EGG / SWAMP EGG / JUNGLE EGG)
+local NAZWY_EN = { jajko_lesne = "Forest Egg", jajko_bagienne = "Swamp Egg", jajko_dzungli = "Jungle Egg" }
+
 local function podepnij(st: Stanowisko)
 	local m = st.model
 	stanowiska[st.id] = st
@@ -86,8 +90,8 @@ local function podepnij(st: Stanowisko)
 	if not (punkt :: BasePart):FindFirstChild("PodpowiedzJajka") then
 		local pp = Instance.new("ProximityPrompt")
 		pp.Name = "PodpowiedzJajka"
-		pp.ActionText = "Kup jajko"
-		pp.ObjectText = if st.id == JAJKO then "Jajko korowe" else m.Name
+		pp.ActionText = "Buy Egg"
+		pp.ObjectText = NAZWY_EN[st.id] or "Egg"
 		pp.KeyboardKeyCode = Enum.KeyCode.E
 		pp.HoldDuration = 0
 		pp.MaxActivationDistance = 12
@@ -225,18 +229,18 @@ end
 
 kup = function(gracz: Player, n: number, st: Stanowisko): any
 	if zajety[gracz] then
-		return { ok = false, tekst = "Jajko już pęka…" }
+		return { ok = false, tekst = "The egg is already hatching…" }
 	end
 	local D, haczyk = pety()
 	if not D or not haczyk then
-		return { ok = false, tekst = "Jajka nieczynne (brak serwera petów Karola)" }
+		return { ok = false, tekst = "Eggs are unavailable right now" }
 	end
 	local j = jajko(D, st.id)
 	if not j then
-		return { ok = false, tekst = if st.id == JAJKO then "Brak jajka leśnego w danych" else "Brak jajka w danych: " .. st.id }
+		return { ok = false, tekst = "Egg data unavailable" }
 	end
 	if not przyJajku(gracz, st) then
-		return { ok = false, tekst = "Podejdź do jajka" }
+		return { ok = false, tekst = "Walk up to the egg" }
 	end
 	local ile = math.clamp(math.floor(n), 1, 3)
 	-- magazyn petów (D-203): baza + ulepszenia Pet Bag z drzewka (ST_PetStorage); liczymy wszystkie kopie gracza
@@ -258,7 +262,7 @@ kup = function(gracz: Player, n: number, st: Stanowisko): any
 			return haczyk:Invoke("kup", gracz, st.id, { bezPokazu = true })
 		end)
 		if not ok or type(w) ~= "table" or not w.ok then
-			tekst = if ok and type(w) == "table" and type(w.tekst) == "string" then w.tekst else "Nie udało się kupić"
+			tekst = if ok and type(w) == "table" and type(w.tekst) == "string" then w.tekst else "Could not buy the egg"
 			break
 		end
 		local o = opisPeta(D, w.pet)
@@ -298,16 +302,16 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, idJajka: any)
 	local o = ostatnie[gracz] or {}
 	ostatnie[gracz] = o
 	if o[id] and t - o[id] < LIMIT then
-		return { ok = false, tekst = "Za szybko" }
+		return { ok = false, tekst = "Too fast" }
 	end
 	o[id] = t
 	local D = pety()
 	if not D then
-		return { ok = false, tekst = "Jajka nieczynne (brak PetyProba)" }
+		return { ok = false, tekst = "Eggs are unavailable right now" }
 	end
 	local j = jajko(D, id)
 	if not j then
-		return { ok = false, tekst = if id == JAJKO then "Brak jajka leśnego w danych" else "Brak jajka w danych: " .. id }
+		return { ok = false, tekst = "Egg data unavailable" }
 	end
 	local cena = gracz:GetAttribute(j.atrybuty.cena)
 	if akcja == "info" then

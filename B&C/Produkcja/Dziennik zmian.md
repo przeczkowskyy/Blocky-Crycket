@@ -10,6 +10,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - Paweł dał nową miniaturę („dodaj jako nową miniaturkę”): LVL 1 — kot z kamiennym młotkiem, strzałka przez kowadło do LVL 999 — kot w zbroi z mieczem w błyskawicach, plakietka SSS, oszołomiony troll, rybki i moneta. Źródło: obraz z Gemini od Pawła (1344 × 756).
 - Zapisane jako `assets/makiety/miniatura/miniatura_lvl1_lvl999_v3.jpg` (oryginał) i `…_v3_1920.jpg` (1920 × 1080 dla Creator Hub, powiększenie z wyostrzeniem). Dopisana do listy miniatur do testu A/B w [[Zadania]]. Do Robloxa nie wgrywano — na tym komputerze nie ma klucza Open Cloud, miniatury wgrywa Paweł w Creator Hub.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #14a, #7.2, #8a — szybkie poprawki okien)
+- **Druga sesja** przygotowała poprawki w plikach klienta, główna sesja przejrzała, poprawiła #8a u źródła, wdrożyła i sprawdziła w Play.
+- **#14a:** liczby statystyk w EQ turkusowe i wyśrodkowane — `src/gui/EquipmentPanel.model.json`, `tools/eq_candy_build_gui.py` (w Studio tylko właściwości `StatValue`), komentarz w `src/client/EquipmentPanelClient.client.luau`.
+- **#7.2:** wypełnienie heksów drzewka od dolnej krawędzi — `src/client/SkillTreeClient.client.luau`.
+- **#8a:** podpowiedź i odmowy przy jajkach po angielsku — `src/server/JajkoKorowe.server.luau`.
+- Notatka: [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #24: 30 ikon Wojownika Lasu w grze)
 - **Paweł:** „dobra dawaj dalej, wgraj ikony” — akceptacja zdjęcia tarczy i #36 oraz zgoda na wgranie.
 - 30 ikon (wycięte z arkuszy Pawła z 24–25.11) wgrane przez Studio, rejestr `assets/processed/IkonyWojownikaLas/obrazy.json`; nowe numery w `src/shared/IkonyPrzedmiotow.luau` i `swiat/postacie/pula_wojownika_sklep.json`; dopisek ostrzegawczy w `swiat/postacie/pula_wojownika_ikony.py`. Wdrożone; dowód w Play (plecak EQ). Notatka: [[Playtest 2026-12-13 — uwagi Pawła]] #24.

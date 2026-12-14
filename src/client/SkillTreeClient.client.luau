@@ -57,6 +57,12 @@ local R = 0.535 * HW -- promień siatki: środki sąsiadów co 1,5·R w poziomie
 local FACE_TOP, FACE_BOT = HEKS.LicoGora, HEKS.LicoDol -- lico kafla (bez dolnej wargi) w ułamkach wysokości
 local FACE_CY = (FACE_TOP + FACE_BOT) / 2
 local FACE_H = (FACE_BOT - FACE_TOP) * HH
+-- agent Pawła, 14.12 (playtest #7.2): ciecz ma sięgać dolnej krawędzi całego kafla, razem z dolną wargą (pod licem, 15,6% wysokości obrazu),
+-- a nie tylko dołu lica; warga wchodzi płynnie przy pierwszych 4 px poziomu, żeby pusty heks nie miał koloru na dole
+local WARGA = (1 - FACE_BOT) * HH
+local function wysCieczy(wys: number): number
+	return wys + WARGA * math.clamp(wys / 4, 0, 1)
+end
 local MAP_W = D.Mapa[3] - D.Mapa[1]
 -- szerokość pola mapy w jednostkach projektu: przy zoomie 1,2 kafel ma na ekranie 146 px makiety (jak na makiecie 05)
 local DESIGN_W = HW * MAP_W * 1.2 / 146
@@ -667,7 +673,7 @@ cancelHold = function(id: string?)
 		local u = math.clamp((os.clock() - t0) / 0.28, 0, 1)
 		local lv = from + (target - from) * (1 - (1 - u) ^ 2)
 		for i, col in ipairs(h.cols) do
-			col.clip.Size = UDim2.fromOffset(COL_W + 1, math.max(0, lv + math.sin(os.clock() * 14 + i) * 3 * (1 - u)))
+			col.clip.Size = UDim2.fromOffset(COL_W + 1, wysCieczy(math.max(0, lv + math.sin(os.clock() * 14 + i) * 3 * (1 - u)))) -- agent Pawła, 14.12 (playtest #7.2)
 		end
 		if u >= 1 then
 			conn:Disconnect()
@@ -781,9 +787,9 @@ local function slupkiCieczy(g: Frame, obraz: string, wys: number, ile: number): 
 	local w = HW / ile
 	for i = 0, ile - 1 do
 		local clip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.fromOffset(i * w, FACE_BOT * HH), Size = UDim2.fromOffset(w + 1, wys), ZIndex = 3 }, liquid)
+			Position = UDim2.fromOffset(i * w, HH), Size = UDim2.fromOffset(w + 1, wysCieczy(wys)), ZIndex = 3 }, liquid) -- agent Pawła, 14.12 (playtest #7.2): dół słupka na dolnej krawędzi kafla (było: dół lica)
 		new("ImageLabel", { BackgroundTransparency = 1, Image = obraz, AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.new(0, -i * w, 1, (1 - FACE_BOT) * HH), Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, clip)
+			Position = UDim2.new(0, -i * w, 1, 0), Size = UDim2.fromOffset(HW, HH), ZIndex = 3 }, clip)
 		-- jasna krawędź powierzchni: pasek białego kafla, 4 px od góry słupka
 		local topClip = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.new(1, 0, 0, 4), ZIndex = 4 }, clip)
 		local topImg = new("ImageLabel", { BackgroundTransparency = 1, Image = HEKS.Bialy, ImageColor3 = Color3.new(1, 1, 1),
@@ -828,7 +834,7 @@ local function startHold(id: string)
 		local amp = 2.2 + 2.6 * p + 4 * h.splash
 		for i, col in ipairs(cols) do
 			local hgt = math.max(0, h.level + amp * math.sin(now * 9 + i * 0.85) + amp * 0.5 * math.sin(now * 15 - i * 1.6))
-			col.clip.Size = UDim2.fromOffset(COL_W + 1, hgt)
+			col.clip.Size = UDim2.fromOffset(COL_W + 1, wysCieczy(hgt)) -- agent Pawła, 14.12 (playtest #7.2)
 			col.topImg.Position = UDim2.fromOffset(col.x, -(FACE_BOT * HH - hgt))
 		end
 		rec.sc.Scale = 1.07 + 0.07 * p + math.sin(now * 46) * 0.012 * p

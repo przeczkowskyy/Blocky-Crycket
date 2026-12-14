@@ -1,0 +1,13 @@
+{
+ "id": "r-20261214-222908-5ca4",
+ "tytul": "Playtest #14a, #7.2, #8a: statystyki EQ, heksy drzewka, napisy przy jajku",
+ "opis_md": "**#14a:** liczby statystyk w EQ są turkusowe i wyśrodkowane, z luzem od obwódki.\n\n**#7.2:** wypełnienie heksów w drzewku zaczyna się od samej dolnej krawędzi.\n\n**#8a:** podpowiedź E przy jajkach jest po angielsku: Forest, Swamp i Jungle Egg oraz „Buy Egg”. Komunikaty odmowy też są po angielsku.\n\nWszystko sprawdzone w Play ze znacznikiem próby, konsola czysta.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T22:29:08+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -3436,7 +3436,7 @@
                     "Size": {
                       "UDim2": [
                         [
-                          0.3258426966292135,
+                          0.297753,
                           0
                         ],
                         [
@@ -3448,8 +3448,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      1.0,
-                      1.0,
+                      0.5412,
+                      0.9412,
                       1.0
                     ],
                     "FontFace": {
@@ -3460,7 +3460,7 @@
                       }
                     },
                     "TextScaled": true,
-                    "TextXAlignment": "Right",
+                    "TextXAlignment": "Center",
                     "TextYAlignment": "Center",
                     "Active": false,
                     "ZIndex": 4
@@ -3649,7 +3649,7 @@
                     "Size": {
                       "UDim2": [
                         [
-                          0.29213483146067415,
+                          0.264045,
                           0
                         ],
                         [
@@ -3661,8 +3661,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      1.0,
-                      1.0,
+                      0.5412,
+                      0.9412,
                       1.0
                     ],
                     "FontFace": {
@@ -3673,7 +3673,7 @@
                       }
                     },
                     "TextScaled": true,
-                    "TextXAlignment": "Right",
+                    "TextXAlignment": "Center",
                     "TextYAlignment": "Center",
                     "Active": false,
                     "ZIndex": 4
@@ -3862,7 +3862,7 @@
                     "Size": {
                       "UDim2": [
                         [
-                          0.3595505617977528,
+                          0.331461,
                           0
                         ],
                         [
@@ -3874,8 +3874,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      1.0,
-                      1.0,
+                      0.5412,
+                      0.9412,
                       1.0
                     ],
                     "FontFace": {
@@ -3886,7 +3886,7 @@
                       }
                     },
                     "TextScaled": true,
-                    "TextXAlignment": "Right",
+                    "TextXAlignment": "Center",
                     "TextYAlignment": "Center",
                     "Active": false,
                     "ZIndex": 4
@@ -4075,7 +4075,7 @@
                     "Size": {
                       "UDim2": [
                         [
-                          0.3146067415730337,
+                          0.286517,
                           0
                         ],
                         [
@@ -4087,8 +4087,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      1.0,
-                      1.0,
+                      0.5412,
+                      0.9412,
                       1.0
                     ],
                     "FontFace": {
@@ -4099,7 +4099,7 @@
                       }
                     },
                     "TextScaled": true,
-                    "TextXAlignment": "Right",
+                    "TextXAlignment": "Center",
                     "TextYAlignment": "Center",
                     "Active": false,
                     "ZIndex": 4
@@ -4288,7 +4288,7 @@
                     "Size": {
                       "UDim2": [
                         [
-                          0.24719101123595505,
+                          0.219101,
                           0
                         ],
                         [
@@ -4300,8 +4300,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      1.0,
-                      1.0,
+                      0.5412,
+                      0.9412,
                       1.0
                     ],
                     "FontFace": {
@@ -4312,7 +4312,7 @@
                       }
                     },
                     "TextScaled": true,
-                    "TextXAlignment": "Right",
+                    "TextXAlignment": "Center",
                     "TextYAlignment": "Center",
                     "Active": false,
                     "ZIndex": 4
@@ -4501,7 +4501,7 @@
                     "Size": {
                       "UDim2": [
                         [
-                          0.30337078651685395,
+                          0.275281,
                           0
                         ],
                         [
@@ -4513,8 +4513,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      1.0,
-                      1.0,
+                      0.5412,
+                      0.9412,
                       1.0
                     ],
                     "FontFace": {
@@ -4525,7 +4525,7 @@
                       }
                     },
                     "TextScaled": true,
-                    "TextXAlignment": "Right",
+                    "TextXAlignment": "Center",
                     "TextYAlignment": "Center",
                     "Active": false,
                     "ZIndex": 4
