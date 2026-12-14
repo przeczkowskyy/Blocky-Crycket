@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-211948-d32c",
+ "tytul": "Playtest #5: okno nagród po walce — rybka z HUD, ikony nad liczbami",
+ "opis_md": "Kafel Rybek ma nową rybkę z HUD (CandyMenuRybka). Ikony EXP i łupu nie nachodzą już na liczby — wszystkie ikony w górnej części kafla, liczby w dolnej. Sprawdzone w walce z Forest Slime.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-14T21:19:48+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2/Moduly/InterfejsWalki2",
+   "etykieta": "Okno wyniku walki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -29,11 +29,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Nie rusza:** sowy z gry (`swiat/postacie/swietlikowka.py`) ani jej podglądu w `PetLasuPodglad`. To poglądówka do oceny, nie pet w grze.
 - **Sprawdzone:** dwa zrzuty z gry (przód i skos) w raporcie panelu. Tyłu i boku nie oglądałem.
 
-## 2026-12-14 noc · Claude Code u Pawła (poprawki z playtestu po kolei: #1, #2, #4)
+## 2026-12-14 noc · Claude Code u Pawła (poprawki z playtestu po kolei: #1, #2, #4, #5)
 - **Skąd:** Paweł: „zacznijmy od listy zadań, po kolei robić, podsumowanie pod każdym poleceniem: co zrobiłeś i jak, jak działa, dowody ze Studio”. Podsumowania są pod każdą uwagą w [[Playtest 2026-12-13 — uwagi Pawła]].
 - **#1 czerwone piksele w łapce:** gumka procy (Beamy) zostawała włączona, gdy broń jest schowana w świecie (D-244); to samo groziło cięciwie łuku i efektom legend. `src/client/KotRasySwiatClient.client.luau` chowa teraz też Beamy, cząsteczki, smugi i światła broni. Sprawdzone w Play (konto próbne, Goblin + Scout): przed `Enabled=true` i czerwone „V”, po `Enabled=false` i pusta łapka.
 - **#2 karta szans przy jajkach:** nowa karta w stylu Candy według makiety 29 (`src/client/JajkoKoroweClient.client.luau`) — z części już wgranych (płyta okna, pigułki, ramki rzadkości, ikony 2D petów, klawisz E, rybka), bez generacji i wgrywania; sprawdzona w Play przy jajku leśnym.
 - **#4 pas przez przyciski ×1/×2/×4:** krótkie pigułki Candy nie ściskają już całego środka obrazka (`swiat/test_walki2/zrodla/CandyWalki.luau` — pakiet Karola, zmiana za D-275; `src/client/CandyMale.luau`); sprawdzone na próbnych pigułkach i w walce z Forest Slime.
+- **#5 okno nagród po walce:** rybka z HUD zamiast GoldFish, ikony nagród nad liczbami (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`, pakiet Karola — za D-275); sprawdzone w walce z Forest Slime.
+- **Druga sesja (Paweł: „dodaj sobie drugą sesję, która będzie równolegle wykonywać polecenia”):** równolegle bada w kodzie #17, #28 i #7.1 bez dotykania Studio i gita (Studio jest jedno); wdrożenie i test robi pierwsza sesja.
 
 ## 2026-12-14 wieczór · Claude Code u Karola (marketing: gotowy odcinek 1 „Zero to Hero”)
 - **Skąd:** Karol odpowiedział na pytania do historii odcinka 1 i napisał „Leć. Tylko pospieszmy się trochę z czasem” (król człowiek, porwana biała kotka króla w koronie, bez imion, zbroja rozsypuje się przy upadku, koniec na kluczu od króla, muzyka przez cały film, lektor i mocny ruch kamery; o grze: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane”).

@@ -274,7 +274,8 @@ local GRAFIKI = {
 	KafelSzary = { id = "rbxassetid://71973708550534", rect = { 9, 9, 387, 389 } },
 	-- okno 492 × 104 px rozciągane w 9 częściach (narożniki ze złotymi nitami zostają ostre)
 	Okno = { id = "rbxassetid://136347037249225", rect = { 10, 204, 492, 104 }, srodek = { 26, 24, 466, 80 } },
-	Rybka = { id = "rbxassetid://76704302626777" }, -- GoldFish (Rybki = atrybut Gold, D-146), jak okna Pawła
+	-- agent Pawła, 14.12 (playtest #5a): rybka z HUD (CandyMenuRybka) zamiast starej GoldFish 76704302626777
+	Rybka = { id = "rbxassetid://140692028894580" }, -- Rybki = atrybut Gold, D-146
 	Diament = { id = "rbxassetid://130974323293639" }, -- Gem
 	-- ikony nagród z sesji głównej 28.11 (assets/processed/WalkaUI/ikony_nagrod.json; wgrane za zgodą Karola)
 	IkonaXP = { id = "rbxassetid://138150693141293" }, -- Karol 28.11: gwiazda z napisem EXP (WalkaIkonaEXP)
@@ -1500,12 +1501,14 @@ function Interfejs:_zbudujWynik()
 			ZIndex = 62,
 		}, 22)
 		local skala = self:_nowy("UIScale", { Scale = 1 }, kafel)
+		-- agent Pawła, 14.12 (playtest #5b: ikona EXP i łupu krzywo, nachodziła na liczbę): ikona w górnej części kafla
+		-- (0,12–0,6), liczba w dolnej (0,67–0,93) — odstęp między nimi, każda ikona na tej samej osi
 		local ikona = self:_obraz(kafel, opis.obraz, {
-			Name = "Ikona", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromScale(0.6, 0.52),
+			Name = "Ikona", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(0.56, 0.48),
 			ScaleType = Enum.ScaleType.Fit, ZIndex = 63,
 		})
 		local wartosc = self:_tekst(kafel, {
-			Name = "Wartosc", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.79), Size = UDim2.fromScale(0.84, 0.28),
+			Name = "Wartosc", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.8), Size = UDim2.fromScale(0.84, 0.26),
 			Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 64,
 		}, 3)
 		-- podpis pod kaflem (makieta 36): nazwa nagrody, Fredoka niebieska
