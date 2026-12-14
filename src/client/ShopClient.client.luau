@@ -736,6 +736,33 @@ task.spawn(function()
 	end
 end)
 
+-- agent Pawła, 14.12 (playtest #6: „po kilku walkach goblin dostał szary hełm, a w EQ go nie ma”): łup kowala z walki
+-- (i każdy przedmiot dany przez serwer) zakłada się sam w pusty slot przez przymierzalnię — model kota go pokazywał,
+-- ale EQ znał przedmioty kowala tylko z oferty pobranej przy wejściu albo przy otwarciu sklepu (sklepy wycofane).
+-- Teraz oferta odświeża się, gdy serwer zmieni posiadane przedmioty kowala (KowalDostepne) albo strój klasy
+-- (StrojProba_<klasa>) — wtedy EQ pokazuje to samo, co ma na sobie kot.
+do
+	local zaplanowane = false
+	local function odswiezOferte()
+		if zaplanowane then
+			return
+		end
+		zaplanowane = true
+		task.delay(0.4, function()
+			while czeka do
+				task.wait(0.2)
+			end
+			zaplanowane = false
+			prosba("oferta")
+		end)
+	end
+	player.AttributeChanged:Connect(function(nazwa)
+		if nazwa == "KowalDostepne" or string.sub(nazwa, 1, 11) == "StrojProba_" then
+			odswiezOferte()
+		end
+	end)
+end
+
 ------------------------------------------------------------ kliknięcie na sprzedawcę
 local function sklepZModelu(inst: Instance?): string?
 	local bazar = workspace:FindFirstChild("MiasteczkoBazar")

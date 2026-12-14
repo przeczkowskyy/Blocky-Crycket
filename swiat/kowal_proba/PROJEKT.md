@@ -27,7 +27,7 @@ Działa tylko w Studio (strażnik `RunService:IsStudio()`; poza Studio serwer us
 1. Każdy z 18 całych przedmiotów bohaterów z katalogu (`swiat/postacie/przedmioty.json`; nogawice i spodnie to części
    zbroi, więc razem 20) ma statystyki i poziom ulepszenia +0…+5, a do walki liczą się przedmioty **założone**
    w przymierzalni (`swiat/stroje_proba`) — przez `StanGracza/Sygnaly/Modyfikatory`, źródło „kowal”.
-2. Gracz zaczyna z **podstawowym zestawem** klasy (broń i zbroja, Wojownik także tarcza), który liczy się dokładnie jak
+2. Gracz zaczyna z **podstawowym zestawem** klasy (sama broń, Wojownik także tarcza — od 14.12.2026 bez zbroi, playtest #30 Pawła), który liczy się dokładnie jak
    dzisiejszy wzór poziomu, a resztę przedmiotów dostaje **z łupu walk** (zwykły potwór 10%, rzadki 30%, strażnik 50%;
    najpóźniej co 10. wygrana daje przedmiot na pewno).
 3. Przedmiot, który gracz już ma, wypada jako **zapas** — u kowala rozbiera się go na **3 materiały**; własnego

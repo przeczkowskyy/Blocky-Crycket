@@ -210,7 +210,9 @@ class TestDanych(unittest.TestCase):
             sloty = [D["przedmioty"][i]["slot"] for i in Kl["przedmioty"]]
             self.assertEqual(len(sloty), len(set(sloty)), k)
             podst = {D["przedmioty"][i]["slot"] for i in Kl["podstawowe"]}
-            self.assertTrue({"Weapon", "Chest"} <= podst, k)
+            # 14.12.2026 (Paweł, playtest #30): start bez stroju — w zestawie sama broń (u Wojownika z tarczą)
+            self.assertIn("Weapon", podst, k)
+            self.assertTrue(podst <= {"Weapon", "OffHand"}, k)
             self.assertEqual("OffHand" in podst, Kl["tarcza"], k)
             for i in Kl["podstawowe"]:
                 self.assertEqual(D["przedmioty"][i]["poziom"], 1, "podstawowy %s z puli Lv 1" % i)
@@ -1093,9 +1095,8 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertTrue(self.hak("daj", self.gracz.t, helm)["ok"])
         st = self.hak("stan", self.gracz.t)
         self.assertIn(helm, st["zalozone"])
-        zbroja = next(p for p in D["klasy"]["wojownik"]["podstawowe"] if D["przedmioty"][p]["slot"] == "Chest")
-        self.assertEqual(self.mody()["pancerz"], X_SPRZETU * (D["przedmioty"][helm]["baza"]["pancerz"]
-                         + D["przedmioty"][zbroja]["baza"]["pancerz"]))
+        # 14.12.2026 (playtest #30): zestaw podstawowy bez zbroi — pancerz liczy się z samego hełmu
+        self.assertEqual(self.mody()["pancerz"], X_SPRZETU * D["przedmioty"][helm]["baza"]["pancerz"])
 
 
 # ------------------------------------------------------------------------------------------------ 6. narzędzia

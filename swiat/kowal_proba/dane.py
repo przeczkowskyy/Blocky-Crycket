@@ -223,8 +223,9 @@ def przedmioty(U, KS, KS_nowy=None, angielskie=False):
             if i not in wynik or wynik[i]["klasa"] != k:
                 raise BladDanych("podstawowe.%s: %s spoza przedmiotów klasy" % (k, i))
         sl = [wynik[i]["slot"] for i in lista_podst]
-        if len(set(sl)) != len(sl) or not {"Weapon", "Chest"} <= set(sl):
-            raise BladDanych("klasa %s: podstawowy zestaw — po jednym przedmiocie na slot, z bronią i zbroją" % k)
+        # 14.12.2026 (Paweł, playtest #30): nowa postać startuje bez stroju — w zestawie broń (u Wojownika z tarczą)
+        if len(set(sl)) != len(sl) or "Weapon" not in sl or not set(sl) <= {"Weapon", "OffHand"}:
+            raise BladDanych("klasa %s: podstawowy zestaw — po jednym przedmiocie na slot, sama broń (i tarcza)" % k)
         if tarcze.get(k) and "OffHand" not in sl:
             raise BladDanych("klasa %s: podstawowy zestaw bez tarczy (blok tarczy ze wzoru należy do tarczy)" % k)
         for i in wszystkie:

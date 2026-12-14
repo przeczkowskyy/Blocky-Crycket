@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #30 i #6: start bez stroju, EQ zgodne z modelem po łupie; analiza #24; uwaga #35)
+- **#30 (Paweł: „postać powinna być goła na początku, tylko broń początkowa”):** zestaw podstawowy kowala bez zbroi — `swiat/kowal_proba/ustawienia.json` (`podstawowe`), walidacja w `swiat/kowal_proba/dane.py`, dane `zrodla/DaneKowala.luau` wygenerowane na nowo, testy `testy/test_kowala.py` dostosowane (39/39), `PROJEKT.md`. Wdrożone do `Workspace/KowalProba` (D-275; praca `playtest-kowal-start` w `praca.py`). Tarcza Wojownika zostaje (blok tarczy) — pytanie do Pawła w raporcie. Zapisy graczy bez zmian.
+- **#6 (hełm znikąd):** łup kowala z walki zakładał się na model, ale EQ znał przedmioty kowala tylko z oferty przy wejściu — `src/client/ShopClient.client.luau` odświeża ofertę po zmianie `KowalDostepne` / `StrojProba_<klasa>`.
+- **Dowód:** Play ze znacznikiem próby — świeży Orc‑Mag: w EQ tylko różdżka, model bez stroju; Goblin‑Zwiadowca po 3 łupach: EQ i model pokazują te same kurtkę, rękawiczki i trampki. Konsola bez błędów.
+- **#24 (analiza):** rendery z Blendera zamiast ikon Candy mają tylko 5 leśnych zestawów Wojownika (30 ikon); reszta ma ikony Candy. Naprawa wymaga jednego arkusza Higgsfield — czeka na zgodę Pawła.
+- **#35 dopisana** (upgrader: droższe ulepszenia, każde co najmniej +1). Druga sesja liczy warianty #35 i #34; wyniki poprzedniej (#17, #28, #7.1) czekają na przejrzenie.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-14 noc · Claude Code u Pawła (propozycje tytułu gry pod miniatury; dlaczego miniatura się nie pokazuje)
 - **Pytania Pawła:** „czemu po dodaniu thumbnaila do Roblox Creator Hub nie odświeża się na Robloxie” i „zaproponuj zmianę nazwy gry w kontekście thumbnail”.
 - **Miniatura:** publiczne API Roblox 14.12 zwraca dla gry `[TITLE UNAVAILABLE]`, domyślną ikonę i miniaturę oraz pustą listę zatwierdzonych miniatur — gra jest prywatna albo grafiki czekają na moderację (odpowiedź na czacie, nic nie zmieniano w Creator Hub).
