@@ -1,0 +1,17 @@
+{
+ "id": "r-20261214-220547-02c4",
+ "tytul": "Karol: szczęście kuźni (#34) i upgrader (#35) do optymalizacji",
+ "opis_md": "Paweł zostawia Ci te dwie rzeczy do decyzji przy optymalizacji kuźni:\n\n- **#34 szczęście (LUCK):** pierwszy Legendary dziś średnio po ok. 383 walkach. Warianty z symulacją są w pytaniu 224.\n- **#35 upgrader:** „droższe upgrady, ale każde daje co najmniej +1”. Warianty są w dopisku pod pytaniem 219.\n\nPrzy okazji: okno kuźni pokazuje LUCK bez połówki za składnik z niższej krainy, a serwer ją stosuje — gracz widzi wyższe szanse niż prawdziwe.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T22:05:47+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Pytania otwarte.md",
+   "etykieta": "Pytania 219 i 224"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
