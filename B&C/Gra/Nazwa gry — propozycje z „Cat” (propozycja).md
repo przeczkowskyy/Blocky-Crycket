@@ -11,6 +11,30 @@ Oznaczenia: **[fakt]** = ze źródła (podane), **[ocena]** = moje zdanie, **[po
 
 ---
 
+## Aktualizacja 2026-12-14 — tytuł w Roblox pod miniatury i ikonę
+Paweł 14.12: „zaproponuj zmianę nazwy gry w kontekście thumbnail itp.”. Punkt wyjścia: marka **CATCRAFTIA** jest już na logo i ekranie ładowania (D-268), a gotowe są ikona (kot w hełmie z paszczą, miecz z błyskawicami) i dwie miniatury: **LVL 1 → LVL 999** (kot z kamieniem przed trollem / kot w pełnym sprzęcie SSS) oraz **FORGE SSS LOOT!** (kot przy kowadle, miecz, plakietka SSS, ramki rzadkości).
+
+**Pomiar wyszukiwarki Roblox 14.12 ok. 21:40** [liczba graczy w chwili sprawdzenia]:
+- „forge”: The Forge [SKILLS] 10,8 tys., [🛡️CLANS] Ability Craft 15,4 tys., [🎄XMAS] Create Swords! 2,5 tys., [❄️] +1 Gun Forge 1,8 tys., +1 Loot To Forge 0,5 tys., [🎄] +1 Forge Blade Loot 0,2 tys.; tytuł **„Forge Loot” już istnieje** (0 graczy).
+- „sss”: same gry o szybkości (Sonic Speed Simulator) — słowo nie niesie ruchu z wyszukiwarki, działa tylko jako hak na obrazku.
+- „cat sword”: [W4🌍] +1 Cat Evolution 16,7 tys., Cat Battles 🐾 1,7 tys.
+- Wzór tytułów hitów: krótki tytuł z czasownikiem i wykrzyknikiem, przed nim tag aktualizacji w nawiasie ([🎄], [UPD], [W4]); „+1 …” to osobny gatunek (statystyka rośnie co sekundę) — u nas byłby mylący.
+
+**Zasada:** tytuł, miniatura i ikona mówią to samo zdanie. Dziecko widzi kafelek (miniatura albo ikona) i tytuł obok siebie; gdy słowa z tytułu są na obrazku, obietnica czyta się od razu. Dlatego tytuł powtarza napis z miniatury, a marka stoi na końcu (logo i ekran ładowania już ją budują).
+
+**Propozycje (tytuł w Roblox, do 50 znaków):**
+1. **Forge SSS Loot! 🐾 CatCraftia** — rekomendacja. Słowo w słowo napis z miniatury nr 2, czasownik „forge” (gorące hasło), marka na końcu; od „The Forge” różni się wyraźnie. Na święta z tagiem: **[🎄] Forge SSS Loot! 🐾 CatCraftia**.
+2. **CatCraftia: Forge SSS Loot!** — marka z przodu (łatwiej znaleźć po klipie z TikToka), hasło po dwukropku. Słabsza na kafelku: pierwsze słowo nic nie mówi nowemu graczowi.
+3. **Forge Your Cat to LVL 999! 🐾** — pasuje do miniatury nr 1 (LVL 1 → LVL 999). Ryzyko: obietnica poziomu 999 musi być prawdziwa w grze, inaczej to mylące dane (zasady Roblox, tabela niżej).
+4. **Forge Legendary Cat Gear! 🐾** — bezpieczna, opisowa, bez „SSS”; mniej charakteru.
+
+**Do miniatur:** obie wgrać naraz i włączyć personalizację miniatur (Roblox sam pokazuje częściej tę z lepszym odsetkiem wejść). Przy tytule nr 1 miniatura „FORGE SSS LOOT!” powinna stać pierwsza. Ikona dziś nie pokazuje kuźni — jeśli test wypadnie słabo, następna wersja ikony może mieć kota z mieczem nad kowadłem.
+
+**Zastrzeżenia agenta (D-114):**
+- Nazwa nie naprawi widoczności: 14.12 publiczne API Roblox pokazuje grę jako `[TITLE UNAVAILABLE]` z domyślną ikoną i miniaturą — gra jest prywatna albo grafiki czekają na moderację. Najpierw publiczna gra, potem test tytułów.
+- Tytuł zmienia się w każdej chwili, więc decyzja jest tania: wybrać nr 1, a po kilku dniach ruchu porównać z nr 3 (ta sama ikona, te same miniatury, po 3 dni na wariant).
+- Zmienię zdanie, jeśli test pokaże, że tytuł z marką z przodu (nr 2) ma wyższy odsetek wejść z kafelka.
+
 ## Aktualizacja 2026-12-01
 > [!warning] Słowo „Training” odpada
 > Sesja 30.11 wycięła trening z gry (D-192), a 1.12 sercem gry stała się kuźnia z bębnem rzadkości (D-214). Propozycje z „Training” niżej są nieaktualne. Karol 1.12 poprosił o nową nazwę „wpisującą się w obecny trend na Robloxie i opisującą grę w paru słowach”.
