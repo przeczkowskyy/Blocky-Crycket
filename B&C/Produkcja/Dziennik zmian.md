@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (playtest #14b i #19 — podpowiedzi statystyk z walki, karta przedmiotu × mnożnik sprzętu)
+- Podpowiedzi kart STR/CON/INT/DEX/LUCK/ARM w EQ zaczynają się liczbą z podglądu bohatera (przedział ciosu, HP, pochłanianie magii i moc umiejętności, unik, krytyk i jego mnożnik, pochłanianie fizyczne i blok).
+- Karta przedmiotu, karta wyniku FORGE i okno UPGRADE pokazują wartości sprzętu kowala i kuźni × `DaneStanu.modyfikatory.sprzet.mnoznik` (D-272), z zaokrągleniem jak `LogikaStanu.sprzetZeSkala`; biżuteria bez mnożnika. Zadanie z [[Zadania]] (karta przedmiotu po D-272) odhaczone.
+- Pliki: `src/client/EquipmentPanelClient.client.luau`, `src/client/PodpowiedzPrzedmiotu.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/OknoUlepszania.luau`. Sprawdzone w Play (karta broni 19–24 = serwer 21,5 × rozrzut). Notatka: [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-14 wieczór · Claude Code u Karola (poradnik v2 — prototyp tylko w Studio i tylko u Karola)
 - **Polecenie Karola:** „to musi być najlepsze, bo to pierwsze wrażenie całej gry… zaprogramuj, zaprojektuj… na razie lokalnie tylko u mnie” oraz dopisek tego dnia: „Dodaj jeszcze poradnik drzewka, naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie”. Nic nie poszło na GitHub (Karol chce najpierw rozmowy).
 - **Nowy pakiet `swiat/poradnik`** (kontener `Workspace/Poradnik`): król → slime → kowal → ulepszenie oceny → mag → sakwa biżuterii → jajko → zagroda (plansza petów) → drzewko → pożegnanie króla. Jedna mechanika kroku w danych (cel, bon, dar, warunek końca, rada) i reguły strzałek w oknach Pawła (tylko odczyt ich przycisków). Linijka celu u góry, strzałka nad celem i przy krawędzi ekranu, król z dymkiem przy kolejnych celach, wyskok „+6 SLIME GOO”, plansza petów, baner końca.

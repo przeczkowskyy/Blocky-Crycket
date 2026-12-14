@@ -37,6 +37,12 @@ local function rozm(w: number, h: number): UDim2
 	return UDim2.fromOffset(w, h)
 end
 
+-- D-272: egzemplarz z kuźni daje w walce statystyki × mnożnik sprzętu — okno pokazuje te same liczby co karta
+-- przedmiotu i walka (PodpowiedzPrzedmiotu.wWalce; Paweł, playtest #19)
+local okPodp, Podpowiedz = pcall(function()
+	return require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu", 10)) :: any
+end)
+
 -- wartość statystyki do pokazania: blok w procentach, reszta skrótem liczby (D-252)
 local function wartosc(stat: string, v: any): string
 	if type(v) ~= "number" then
@@ -44,6 +50,9 @@ local function wartosc(stat: string, v: any): string
 	end
 	if stat == "tarcza" then
 		return tostring(math.floor(v * 100 + 0.5)) .. "%"
+	end
+	if okPodp and Podpowiedz and Podpowiedz.wWalce then
+		v = Podpowiedz.wWalce(stat, v)
 	end
 	return Liczby.skrot(math.floor(v + 0.5))
 end

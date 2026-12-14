@@ -19,7 +19,8 @@
 			opcje = { cena: number?, ulepszenie: number?, zalozony: boolean? }
 		P.pokaz(id, opcje?), P.schowaj()
 		P.porownanie: boolean, P.ustawPorownanie(bool), P.Zmiana (BindableEvent: przełączono porównanie)
-		P.staty(id, ulepszenie?) -> { [stat]: number }
+		P.staty(id, ulepszenie?) -> { [stat]: number }   -- liczby, jakie przedmiot daje w walce (sprzęt × mnożnik D-272)
+		P.mnoznikSprzetu(id?) -> number, P.wWalce(stat, v, m?) -> number   -- ten sam mnożnik dla innych okien
 		P.podepnijUmiejetnosc(gui, () -> info?), P.pokazUmiejetnosc(info) -- umiejętności (lista umiejętności, pas slotów)
 ]]
 local Players = game:GetService("Players")
@@ -480,7 +481,52 @@ local function dopasujSkale(wys: number)
 end
 
 ------------------------------------------------------------------ statystyki
-function P.staty(id: string?, ulepszenie: number?): { [string]: number }
+-- D-272 (Karol 14.12.2026): stan gracza mnoży wpisy kowala i kuźni (broń, pancerz, statystyki) × D.modyfikatory.sprzet.mnoznik
+-- przy złożeniu bohatera (swiat/stan_gracza LogikaStanu.sprzetZeSkala). Karta ma pokazywać to, co przedmiot daje w walce
+-- (Paweł, playtest #19), więc liczby katalogu i egzemplarzy kuźni mnożymy tak samo; biżuteria (źródło „bizuteria”) bez zmian.
+local MNOZNIK_SPRZETU = 2.5
+local sprzetWczytany = false
+local function mnoznikSprzetuStanu(): number
+	if not sprzetWczytany then
+		sprzetWczytany = true
+		pcall(function()
+			local m = workspace:FindFirstChild("StanGracza")
+			m = m and m:FindFirstChild("Moduly")
+			m = m and m:FindFirstChild("DaneStanu")
+			if m and m:IsA("ModuleScript") then
+				local D = (require :: any)(m)
+				local s = type(D.modyfikatory) == "table" and D.modyfikatory.sprzet
+				if type(s) == "table" and type(s.mnoznik) == "number" then
+					MNOZNIK_SPRZETU = s.mnoznik
+				end
+			end
+		end)
+	end
+	return MNOZNIK_SPRZETU
+end
+
+function P.mnoznikSprzetu(id: string?): number
+	local d: any = id and Stan.definicja(id)
+	if d and d.bizuteria then
+		return 1
+	end
+	return mnoznikSprzetuStanu()
+end
+
+-- wartość statystyki w walce, zaokrąglona jak w LogikaStanu.sprzetZeSkala: broń i pancerz do setnych, statystyki do
+-- całości, szansa bloku tarczy bez mnożnika
+function P.wWalce(stat: string, v: number, m: number?): number
+	local k = m or mnoznikSprzetuStanu()
+	if k == 1 or type(v) ~= "number" or stat == "tarcza" then
+		return v
+	end
+	if stat == "bron" or stat == "pancerz" then
+		return math.floor(v * k * 100 + 0.5) / 100
+	end
+	return math.floor(v * k + 0.5)
+end
+
+local function surowe(id: string?, ulepszenie: number?): { [string]: number }
 	local w: { [string]: number } = {}
 	-- egzemplarz z kuźni (EkwipunekStan.zKuzni): statystyki wylosowane przy wykuciu zamiast bazowych z katalogu
 	local def = id and Stan.definicja(id)
@@ -496,6 +542,17 @@ function P.staty(id: string?, ulepszenie: number?): { [string]: number }
 		local v = (p.baza[s.id] or 0) + lvl * (p.krok[s.id] or 0)
 		if v ~= 0 then
 			w[s.id] = v
+		end
+	end
+	return w
+end
+
+function P.staty(id: string?, ulepszenie: number?): { [string]: number }
+	local w = surowe(id, ulepszenie)
+	local m = P.mnoznikSprzetu(id)
+	if m ~= 1 then
+		for k, v in w do
+			w[k] = P.wWalce(k, v, m)
 		end
 	end
 	return w

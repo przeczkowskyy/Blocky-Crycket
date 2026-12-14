@@ -309,7 +309,8 @@ do
 		local w: { [string]: number } = {}
 		for _, id in pairs(Stan.equip) do
 			local d = Stan.definicja(id)
-			local st = if d and d.staty then d.staty elseif okP and PodpowiedzS.staty then PodpowiedzS.staty(id) else nil
+			-- PodpowiedzPrzedmiotu.staty: liczby w walce (sprzęt × mnożnik D-272), jak liczy serwer
+			local st = if okP and PodpowiedzS.staty then PodpowiedzS.staty(id) elseif d and d.staty then d.staty else nil
 			for _, k in ipairs(GLOWNE) do
 				local v = st and st[k]
 				if type(v) == "number" then
@@ -872,11 +873,69 @@ local OPIS_STATYSTYK = {
 	Luck = { "Critical hit chance: from 5% up to 65% (75% at most)." },
 	Armor = { "Physical defense: every point blocks 1.4 physical damage per hit.", "Defense never stops more than 75% of a hit." },
 }
+local function proc(x: number?): string
+	return string.format("%d%%", math.floor((x or 0) * 100 + 0.5))
+end
+local LICZBA_Z_WALKI: { [string]: (any) -> { string }? } = {
+	Strength = function(p)
+		if not p.ciosOd then return nil end
+		return { "Your hit: " .. Liczby.skrot(p.ciosOd) .. "-" .. Liczby.skrot(p.ciosDo) .. " damage (before enemy defense)." }
+	end,
+	Constitution = function(p)
+		if not p.zycie then return nil end
+		return { "Your health in battle: " .. Liczby.skrot(math.floor(p.zycie + 0.5)) .. " HP." }
+	end,
+	Intelligence = function(p)
+		if not p.odpornosc then return nil end
+		local l = { "You block " .. Liczby.skrot(math.floor(p.odpornosc + 0.5)) .. " magic damage per hit." }
+		if type(p.moc) == "number" and p.moc > 1 then
+			table.insert(l, "Your skills hit " .. proc(p.moc - 1) .. " harder.")
+		end
+		return l
+	end,
+	Dexterity = function(p)
+		if not p.unik then return nil end
+		return { "Your dodge chance: " .. proc(p.unik) .. "." }
+	end,
+	Luck = function(p)
+		if not p.krytyk then return nil end
+		local l = { "Your critical hit chance: " .. proc(p.krytyk) .. "." }
+		if type(p.mnoznikKrytyka) == "number" then
+			local x = string.format("%.2f", p.mnoznikKrytyka)
+			x = (string.gsub(x, "0+$", ""))
+			x = (string.gsub(x, "%.$", ""))
+			table.insert(l, "A critical hit deals x" .. x .. " damage.")
+		end
+		return l
+	end,
+	Armor = function(p)
+		if not p.pancerz then return nil end
+		local l = { "You block " .. Liczby.skrot(math.floor(p.pancerz + 0.5)) .. " physical damage per hit." }
+		if type(p.blok) == "number" and p.blok > 0 then
+			table.insert(l, "Your chance to block a hit: " .. proc(p.blok) .. ".")
+		end
+		return l
+	end,
+}
 for _, card in ipairs(panel.Stats:GetChildren()) do
 	local stat = card.Name:match("^Card_(.+)$")
 	if stat and OPIS_STATYSTYK[stat] and card:IsA("GuiObject") then
 		Podpowiedz.podepnijUmiejetnosc(card, function()
-			local linie = table.clone(OPIS_STATYSTYK[stat])
+			-- Paweł, playtest #14b i #19: najpierw prawdziwa liczba z walki (podgląd bohatera z serwera — ten sam silnik,
+			-- te same premie przedmiotów, drzewka i petów), potem co daje punkt statystyki
+			local linie = {}
+			local w = podglad
+			if w and w.ok ~= false then
+				local tekst = LICZBA_Z_WALKI[stat] and LICZBA_Z_WALKI[stat](w)
+				if tekst then
+					for _, l in ipairs(tekst) do
+						table.insert(linie, l)
+					end
+				end
+			end
+			for _, l in ipairs(OPIS_STATYSTYK[stat]) do
+				table.insert(linie, l)
+			end
 			-- unik, krytyk i moc umiejętności rosną z malejącym przyrostem (punkty / (punkty + połowa drogi))
 			if stat == "Dexterity" or stat == "Luck" or stat == "Intelligence" then
 				table.insert(linie, "Each point gives a bit less the closer you get to the limit.")

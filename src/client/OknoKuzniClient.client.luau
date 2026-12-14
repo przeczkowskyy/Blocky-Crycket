@@ -497,7 +497,8 @@ forgeBtn.Activated:Connect(function()
 			local linie = {}
 			local od, doo = nil, nil
 			if Podpowiedz and w.przedmiot.staty and w.przedmiot.slot == "Weapon" then
-				od, doo = Podpowiedz.obrazeniaBroni(w.przedmiot.staty.bron)
+				-- D-272: broń z kuźni bije w walce premią × mnożnik sprzętu (karta pokazuje to samo co walka, Paweł #19)
+				od, doo = Podpowiedz.obrazeniaBroni(Podpowiedz.wWalce("bron", w.przedmiot.staty.bron or 0))
 			elseif Podpowiedz and Podpowiedz.obrazeniaPrzedmiotu then
 				od, doo = Podpowiedz.obrazeniaPrzedmiotu(w.przedmiot.id)
 			end
@@ -513,7 +514,8 @@ forgeBtn.Activated:Connect(function()
 					continue -- premia do obrażeń jest już w wierszu DMG
 				end
 				local wy = Podpowiedz and Podpowiedz.wygladStatystyki(s.id or s.nazwa)
-				local v = if type(s.wartosc) == "number" then Liczby.skrot(s.wartosc) else tostring(s.wartosc)
+				local v = if type(s.wartosc) == "number" and Podpowiedz then Liczby.skrot(if s.id == "tarcza" then s.wartosc else math.floor(Podpowiedz.wWalce(s.id or "", s.wartosc) + 0.5))
+					elseif type(s.wartosc) == "number" then Liczby.skrot(s.wartosc) else tostring(s.wartosc)
 				table.insert(linie, { tekst = (SKROT[s.id] or string.upper(s.nazwa)) .. "  " .. v, kolor = wy and Color3.fromHex(wy.hex) or nil,
 					obraz = wy and wy.obraz, wycinek = wy and wy.wycinek, rozmiar = wy and wy.rozmiar })
 			end
