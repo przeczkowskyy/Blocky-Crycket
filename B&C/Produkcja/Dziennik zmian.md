@@ -52,6 +52,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-14 19:50 · Claude Code u Karola (publikacja z D-272 i tarczą; raport przeliczeń dla Pawła)
+- **Karol (czat):** „Publikuj grę, tak aby Paweł mógł zobaczyć wszystkie przeliczenia”. Automatyczne Alt+P nie przeszło (okno Studio nie wyszło na wierzch, Karol pracował na komputerze). Karol kliknął Alt+P sam, ale za wcześnie — wersja 1275 poszła z wersji do prób (bez znacznika wydania, prototypy poza Studio się wyłączają); po przygotowaniu wydania drugie Alt+P Karola dało **wersję 1277 ze znacznikiem** „2026-12-14 19:43:11 wydanie, publikacja reczna” (19:46), potem Studio z powrotem w wersji do prób. W grze: D-272, tarcza na przedramieniu, korytarz Bramy Leśnej, bez „TOWN (E)”, klaty Unique.
+- **Raport dla Pawła** w panelu: wszystkie warianty przeliczeń D-272 (poziom ×0,25–0,5, sprzęt ×1,7–3,0), wybrane liczby, co się zmieniło i jedna linia po jego stronie (karta przedmiotu).
+
 ## 2026-12-14 19:15 · Claude Code u Karola (tarcza kota w świecie trzymana na przedramieniu)
 - **Karol (czat, 14.12, zrzut):** „Tarcza też jest źle trzymana” — Wieko Beczki sterczało kantem przy biodrze, uchwyty na zewnątrz.
 - **Przyczyna:** kot w świecie dostawał tarczę z korektą chwytu z pozy walki (`KotPos`/`KotRot`, łapa wysunięta), a w świecie łapa wisi przy boku — tarcza obracała się kantem za kota.
