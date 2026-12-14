@@ -1,0 +1,20 @@
+{
+ "id": "r-20261214-225607-a2d6",
+ "tytul": "Licznik Rybek przed X w oknach (#37)",
+ "opis_md": "Uwaga #37 — licznik Rybek przed X w oknach (Paweł 14.12).\n\n**Co zrobiłem:** pigułka jak licznik Diamentów w sklepie: rybka, liczba ze skrótem (12.45K) i „+”, w kuźni (FORGE / UPGRADE), u maga (ENCHANT / JEWELRY), na tablicy questów i w EQ.\n\n**Jak działa:** liczba z Rybek gracza (atrybut Gold, z niego serwer pobiera opłaty), odświeża się od razu; „+” zamyka okno i otwiera sklep. Sklep (ma licznik Diamentów) i Index (pasek FOUND) bez zmian.\n\n**Dowód ze Studio:** 12 450 Rybek → „12.45K” w kuźni, u maga i w EQ; „+” w EQ otworzył sklep. Commit c3dec893.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T22:56:07+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/CandyRama",
+   "etykieta": "Ramka okien Candy"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
