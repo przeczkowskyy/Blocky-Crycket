@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-230943-95d4",
+ "tytul": "Filtry JEWELRY jako zakładki, białe liczby statystyk",
+ "opis_md": "Poprawki po uwagach Pawła 14.12.\n\n**Filtry JEWELRY (#18):** ALL / NECK / RING / TRINKET na błyszczących zakładkach Candy jak ENCHANT / JEWELRY; aktywny żółty, z odstępem od ramki kolekcji. Sprawdzone: NECK przełącza kolor i pokazuje 11 naszyjników.\n\n**Statystyki EQ (#14a):** liczby białe z czarną obwódką.\n\nDowód: zrzuty z Play. Commit 50f1a3a5.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-14T23:09:43+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui/EquipmentPanel",
+   "etykieta": "Okno EQ"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
