@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T00:02:59+01:00",
+ "aktualizacja": "2026-12-15T00:05:56+01:00",
  "prace": [
+  {
+   "id": "karta-kuzni-oceny",
+   "tytul": "Karta YOU GOT kuzni: plakietki ocen 14c",
+   "stan": "w_toku",
+   "start": "2026-12-15T00:05:56+01:00",
+   "koniec_szacowany": "2026-12-15T00:35:56+01:00",
+   "aktualizacja": "2026-12-15T00:05:56+01:00",
+   "obszary": [
+    "src/client/OknoKuzniClient.client.luau",
+    "studio:StarterPlayerScripts"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
