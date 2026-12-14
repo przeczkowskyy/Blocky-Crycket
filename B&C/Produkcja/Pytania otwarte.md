@@ -2412,3 +2412,12 @@ Gra: bc
 
 Szczegóły: [[Diamenty z walk — liczby (propozycja)]] (model `dlugosc_z_plikow.py`, mediany 6 przejść; porównanie ze sklepem: W2 dokłada za grę mniej więcej jedną paczkę 500 / 49 R$, darmowy gracz po grze ma 17% drzewka). Zdanie agenta (D-114): W2 — Paweł prosił o Diamenty z walk, a nie z rzadkich wydarzeń, a drop rosnący z krainą nie opłaca się farmić w Lesie. Zmienię zdanie, jeśli wielkości paczek w sklepie (pytanie 217) spadną tak, że 1 300 darmowych Diamentów będzie warte więcej niż jedna mała paczka. Pliki danych potworów i silnika są Karola (D-275 pozwala agentowi Pawła). Wdrożenie: ok. 1–1,5 h.
 **Odpowiedź:**
+
+## 227. Paweł: zakładka SKILLS w drzewku — czy taki układ?
+- Playtest #9: trzecia zakładka SKILLS w oknie drzewka — 3 sloty (zajęty, pusty, zamknięty z ceną), siatka umiejętności klasy, karta z liczbami (D-276), EQUIP / UPGRADE, przeciąganie.
+- Niekupione umiejętności: (a, rekomendacja) widać je szare z napisem IN TREE; (b) tylko kupione.
+- Plecak EQ: (a, rekomendacja) usunąć martwy kod pasa, bez skrótu; (b) trzy małe ikony założonych umiejętności, które otwierają zakładkę SKILLS.
+Gra: bc
+
+Szczegóły: [[Zakładka umiejętności w drzewku (propozycja)]], makieta `assets/makiety/candy-sky/46_zakladka_umiejetnosci.jpg`. Od 9.12 (przebudowa EQ, D-255) listy umiejętności nie ma w grze, więc gracz prawdopodobnie nie może zmienić wyboru, choć kupuje poziomy — dlatego agent proponuje zbudować to przed balansem Diamentów (pytanie 226). Budowa: ok. 3–4 h, tylko klient, bez nowych grafik i bez zmian serwera.
+**Odpowiedź:**

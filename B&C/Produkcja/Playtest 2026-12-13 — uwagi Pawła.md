@@ -92,6 +92,7 @@ gra: bc
   - **Co zmieniłem:** `src/client/SkillTreeClient.client.luau` — słupek zakotwiczony na dole kafla, wysokość + warga (dodawana płynnie w pierwszych pikselach, żeby pusty heks nie miał koloru na dole); także w animacji napełniania i wygaszania.
   - **Dowód ze Studio:** po kupnie STR I i CON I (1/5) niebieskie wypełnienie sięga dolnej krawędzi heksa.
 - [ ] **9. Zakładka zakładania umiejętności w oknie drzewka** — odblokowane umiejętności zakładane według dotychczasowych zasad drzewka (sloty odblokowywane w drzewku). Dziś lista umiejętności siedzi tymczasowo w plecaku EQ. Plan: przeczytać zasady w sejfie, pokazać układ przed budową.
+  - *15.12, druga sesja agenta Pawła: układ do akceptacji (makieta `46_zakladka_umiejetnosci.jpg`) w [[Zakładka umiejętności w drzewku (propozycja)]], pytanie 227 w [[Pytania otwarte]]. Uwaga: od 9.12 listy nie ma już w EQ, więc w grze prawdopodobnie nie da się dziś zmienić umiejętności.*
 
 ### Świat i walka (teren Karola)
 - [x] **3a. Napis „TOWN (E)” nad kamieniem powrotu** — usunąć; zostaje podpowiedź „RETURN STONE / Return to town”. — 14.12 agent Karola: usunięty w `swiat/las_pas_gra/zbuduj.py` (Las, Bagno, Dżungla), wdrożony w Studio.
