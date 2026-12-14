@@ -37,6 +37,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-13 22:50 · Claude Code u Karola (klaty Unique nową metodą — seria 44 z 44)
+- **Na polecenie Karola** („leć dalej”, 13.12), zadanie D-251: agent (Opus — Unique zawsze mocniejszy model) zbudował klaty trzech Unique w `swiat/postacie/klaty_nowe_unique.py` — Zbroja Smoczego Rycerza Burzy (łby smoka jako naramienniki, świecące pęknięcia), Strój Ninja Księżycowego Cienia (gi, obi z sierpem księżyca, kusazuri), Szata Kosmicznego Arcykota (mgławice, gwiazdozbiór kota). Pliki Pawła bez zmian, efekty Unique zachowane.
+- **Kontrola:** spoczynek czysty na 7 rasach; w ruchu Smok 0,08 (stara 0,19), Ninja 0,06 (0,14), Arcykot 0,22 (jak stara). Próba zbroi w Play 22:00 OK. Zasoby w `swiat/postacie/zbroje_gladkie_zasoby.json`, wstawione do `ReplicatedStorage/ZbrojeKota`. Raport `r-20261213-225037-96bb`. **Wszystkie 44 klaty są w grze nową metodą**; do poprawki zostaje lista końca serii w [[Zadania]]. Zapisane w repo 14.12 (sesja agenta skończyła się przed commitem).
+
 ## 2026-12-13 20:20 · Claude Code u Karola (klaty legend nową metodą — 5/5 w grze)
 - **Na polecenie Karola** („Puść następne prace… leć dalej”, 13.12) i według zadania D-251 (Karol 7.12: „Jest super, kontynuuj”): agent (Opus) zbudował nowe klaty pięciu legend w `swiat/postacie/klaty_nowe_legendy.py` — Kirys Króla Topieli, Strój Łowcy Błędnych Ogników, Szata Arcydruida Pradawnej Ropuchy, Kirys Pancernika Ruin, Peleryna Jaguara Cienia. Pliki Pawła bez zmian.
 - **Kontrola:** spoczynek czysty na 7 rasach; w ruchu każda nie gorsza od starej klaty (Jaguar 0,06 zamiast 0,19, Łowca 0,10 zamiast 0,15). Naramienniki niższe — w spoczynku już nie wchodzą w hełmy. Efekty legend zachowane. Próba zbroi w Play (`zbroje_gladkie_proba_play.py`) OK.

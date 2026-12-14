@@ -1,0 +1,29 @@
+{
+ "unique_smok_helm": {
+  "Helm": 7352,
+  "Swiec_Oczy": 240,
+  "Swiec_Gromy": 252
+ },
+ "unique_smok_klata": {
+  "Klata": 4462,
+  "Swiec_Pekniecia": 1952,
+  "Naramiennik": 1494,
+  "Swiec_OczyNaramiennika": 160,
+  "Skrzydlo_L": 948,
+  "Swiec_Zyly_L": 240,
+  "Skrzydlo_P": 948,
+  "Swiec_Zyly_P": 240
+ },
+ "unique_smok_rekawice": {
+  "Rekawica": 1376
+ },
+ "unique_smok_pas": {
+  "Pas": 1060,
+  "Swiec_Krysztal": 128,
+  "Swiec_Serce": 16
+ },
+ "unique_smok_buty": {
+  "But_Golen": 864,
+  "But_Stopa": 1340
+ }
+}

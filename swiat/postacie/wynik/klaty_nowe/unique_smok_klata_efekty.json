@@ -1,0 +1,88 @@
+{
+ "id": "unique_smok_klata",
+ "nazwa": "Zbroja Smoczego Rycerza Burzy",
+ "set": "Smoczy Rycerz Burzy",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "4FC3FF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "aura,luki,puls,krytyk,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0462,
+    1.3336,
+    0.7946
+   ],
+   "opis": "tarcza na środku kirysu: iskry z pęknięć"
+  },
+  "Efekt_Luk0": {
+   "pos": [
+    0.7063,
+    1.6001,
+    0.4888
+   ],
+   "opis": "łuk 1: lewa pierś, koniec pęknięcia"
+  },
+  "Efekt_Luk1": {
+   "pos": [
+    -0.8093,
+    1.3029,
+    0.1896
+   ],
+   "opis": "łuk 1: prawy bok"
+  },
+  "Efekt_Luk2": {
+   "pos": [
+    0.6673,
+    1.6228,
+    -0.5303
+   ],
+   "opis": "łuk 2 (plecy): lewa łopatka"
+  },
+  "Efekt_Luk3": {
+   "pos": [
+    -0.7815,
+    1.45,
+    -0.3407
+   ],
+   "opis": "łuk 2 (plecy): prawy bok"
+  }
+ },
+ "czesci": {
+  "Swiec_Pekniecia": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true
+  },
+  "Swiec_OczyNaramiennika": {
+   "neon": "5FD3FF",
+   "puls": 0.8
+  },
+  "Skrzydlo_L": {
+   "ruch": "skrzydło macha zależnie od ruchu kota: stoi ±6° co 2,2 s, biegnie ±13° co 0,55 s, uniesione o 8°"
+  },
+  "Swiec_Zyly_L": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true,
+   "ruch": "żyły idą ze skrzydłem"
+  },
+  "Skrzydlo_P": {
+   "ruch": "skrzydło macha zależnie od ruchu kota: stoi ±6° co 2,2 s, biegnie ±13° co 0,55 s, uniesione o 8°"
+  },
+  "Swiec_Zyly_P": {
+   "neon": "5FD3FF",
+   "puls": 0.9,
+   "migotanie": true,
+   "ruch": "żyły idą ze skrzydłem"
+  }
+ },
+ "slowa": "słowa jak w swiat/efekty_broni/README.md (gra je klient efektów broni): puls, luki, aura, pyl, krytyk, pryzmat; własne zbroi: chmura (StrojeKotaSiatki)",
+ "budzet_czasteczek": {
+  "cala_zbroja_spoczynek": 13,
+  "cala_zbroja_ruch": 19,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ }
+}

@@ -1,0 +1,1947 @@
+{
+ "cialo": {
+  "pokrycie": {
+   "czlowiek": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "polbog": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "goblin": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "elf": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "ork": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ],
+   "demon": [
+    [
+     "unique_smok_helm",
+     "Head",
+     0.076
+    ],
+    [
+     "unique_smok_helm",
+     "Head",
+     0.034
+    ],
+    [
+     "unique_smok_klata",
+     "LeftUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_klata",
+     "RightUpperArm",
+     -0.101
+    ],
+    [
+     "unique_smok_pas",
+     "LowerTorso",
+     0.071
+    ]
+   ]
+  },
+  "spoczynek": {
+   "czlowiek": [],
+   "polbog": [],
+   "goblin": [],
+   "mroczny_elf": [],
+   "elf": [],
+   "ork": [],
+   "demon": [
+    [
+     "zamierzone",
+     "Head/Rog L3",
+     "unique_smok_helm/Helm",
+     0.112
+    ],
+    [
+     "zamierzone",
+     "Head/Rog P3",
+     "unique_smok_helm/Helm",
+     0.112
+    ]
+   ]
+  },
+  "ruch": {
+   "czlowiek": [
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.219,
+     "skok:12"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Prega reka 1",
+     0.217,
+     "skok:9"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LeftLowerArm/Prega reka 0",
+     0.199,
+     "bieg:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon srodek",
+     0.197,
+     "idle:18"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Tail/Ogon pasek",
+     0.196,
+     "skok:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Tail/Ogon nasada",
+     0.195,
+     "skok:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon koncowka",
+     0.192,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Ogon koncowka",
+     0.172,
+     "chod:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.171,
+     "atak:9"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Prega reka 0",
+     0.167,
+     "skok:9"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon pasek 1",
+     0.165,
+     "atak:3"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon pasek 2",
+     0.143,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 0",
+     0.101,
+     "atak:15"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.099,
+     "chod:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightLowerArm/Prega reka 1",
+     0.094,
+     "atak:15"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "LeftLowerArm/Prega reka 1",
+     0.084,
+     "atak:9"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.079,
+     "chod:3"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "polbog": [
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.219,
+     "skok:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon srodek",
+     0.197,
+     "idle:18"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Tail/Ogon nasada",
+     0.195,
+     "skok:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon koncowka",
+     0.192,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Ogon koncowka",
+     0.172,
+     "chod:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.171,
+     "atak:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.099,
+     "chod:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.079,
+     "chod:3"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "goblin": [
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.219,
+     "skok:12"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Ogon kepka 0",
+     0.2,
+     "atak:21"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Ogon kepka 2",
+     0.2,
+     "atak:3"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon kepka 0",
+     0.199,
+     "idle:3"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Head/Mordka",
+     0.198,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon kepka 2",
+     0.194,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon kepka 1",
+     0.192,
+     "idle:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon c",
+     0.152,
+     "idle:51"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon kepka 2",
+     0.142,
+     "chod:18"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon kepka 0",
+     0.136,
+     "idle:48"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Ogon kepka 1",
+     0.134,
+     "atak:18"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon kepka 1",
+     0.126,
+     "atak:18"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.121,
+     "atak:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon c",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Lata bok L1",
+     0.108,
+     "skok:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon b",
+     0.103,
+     "chod:15"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon b",
+     0.1,
+     "skok:15"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "LeftLowerArm/Lata reka",
+     0.093,
+     "atak:12"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon c",
+     0.081,
+     "skok:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightLowerArm/Lata reka",
+     0.074,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "Head/Lata bok L1",
+     0.072,
+     "spadanie:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Lata bok L2",
+     0.071,
+     "skok:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LeftLowerArm/Lata reka",
+     0.068,
+     "atak:15"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.066,
+     "chod:3"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.219,
+     "skok:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Plomyk",
+     0.197,
+     "idle:21"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Plomyk",
+     0.195,
+     "atak:24"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Plomyk jezyk 1",
+     0.195,
+     "bieg:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Plomyk",
+     0.125,
+     "idle:36"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Plomyk srodek",
+     0.117,
+     "atak:21"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Plomyk srodek",
+     0.115,
+     "idle:36"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Plomyk jezyk 1",
+     0.113,
+     "skok:15"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.108,
+     "atak:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 0",
+     0.103,
+     "chod:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Plomyk",
+     0.101,
+     "atak:24"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Plomyk jezyk 1",
+     0.094,
+     "chod:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Plomyk srodek",
+     0.093,
+     "chod:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 0",
+     0.086,
+     "atak:9"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "LeftLowerArm/Runa 1",
+     0.08,
+     "atak:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.078,
+     "chod:15"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightLowerArm/Runa 1",
+     0.076,
+     "atak:9"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "LeftLowerArm/Runa 1",
+     0.075,
+     "atak:15"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.062,
+     "atak:21"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "elf": [
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.219,
+     "skok:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Kita czubek",
+     0.2,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Kita czubek",
+     0.197,
+     "bieg:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Tail/Ogon nasada",
+     0.196,
+     "skok:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.189,
+     "atak:9"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Kita zabek",
+     0.188,
+     "idle:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Kita zabek 2",
+     0.171,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Kita zabek 2",
+     0.166,
+     "chod:15"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Kita zabek",
+     0.132,
+     "idle:48"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Kita czubek",
+     0.127,
+     "idle:36"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Kita",
+     0.11,
+     "chod:15"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Kita",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Kita zabek 2",
+     0.109,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.093,
+     "chod:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.089,
+     "chod:3"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Kita",
+     0.088,
+     "bieg:6"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Kita czubek",
+     0.078,
+     "skok:3"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Kita zabek",
+     0.07,
+     "chod:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "ork": [
+    [
+     "unique_smok_helm/Helm",
+     "LeftLowerArm/Futro przedramie",
+     0.219,
+     "skok:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon srodek",
+     0.197,
+     "idle:18"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Tail/Ogon pasek",
+     0.196,
+     "skok:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "Tail/Ogon nasada",
+     0.195,
+     "skok:15"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon koncowka",
+     0.192,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_klata/Swiec_Zyly_L",
+     "TailTip/Ogon koncowka",
+     0.172,
+     "chod:12"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.171,
+     "atak:9"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon pasek 1",
+     0.165,
+     "atak:3"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "TailTip/Ogon pasek 2",
+     0.143,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon koncowka",
+     0.13,
+     "idle:30"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.117,
+     "atak:3"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon pasek 2",
+     0.117,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon pasek 1",
+     0.108,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon srodek",
+     0.108,
+     "bieg:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Ogon pasek 2",
+     0.106,
+     "chod:15"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.099,
+     "chod:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "Head/Glowa",
+     0.098,
+     "skok:0"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon koncowka",
+     0.085,
+     "chod:12"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon pasek 0",
+     0.085,
+     "skok:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Pas",
+     0.081,
+     "atak:12"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "Tail/Ogon nasada",
+     0.079,
+     "chod:3"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "demon": [
+    [
+     "unique_smok_klata/Klata",
+     "LowerTorso/Ogon u nasady",
+     0.117,
+     "atak:9"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Rekaw",
+     0.111,
+     "atak:6"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica",
+     "TailTip/Grot ogona",
+     0.101,
+     "chod:12"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "RightUpperArm/Futro ramie",
+     0.098,
+     "atak:3"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "RightUpperArm/Rekaw",
+     0.085,
+     "atak:18"
+    ],
+    [
+     "unique_smok_pas/Pas",
+     "TailTip/Ogon srodek",
+     0.068,
+     "atak:21"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "LowerTorso/Ogon u nasady",
+     0.063,
+     "chod:3"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ]
+  },
+  "ruchome": {
+   "unique_smok_helm/Swiec_Gromy": {
+    "cialo": [
+     -0.158,
+     "polbog",
+     "Head/Aureola 13",
+     3.56
+    ],
+    "zbroja": [
+     0.0,
+     "",
+     0.0
+    ],
+    "klipy": [
+     -2.2,
+     "ork",
+     "LeftLowerArm/Futro przedramie",
+     "skok:9"
+    ]
+   },
+   "unique_smok_klata/Skrzydlo_L": {
+    "cialo": [
+     -0.247,
+     "czlowiek",
+     "Head/Glowa",
+     3.61
+    ],
+    "zbroja": [
+     0.015,
+     "unique_smok_klata/Klata",
+     13.05
+    ],
+    "klipy": [
+     -0.101,
+     "ork",
+     "Head/Glowa",
+     "spadanie:12"
+    ]
+   },
+   "unique_smok_klata/Swiec_Zyly_L": {
+    "cialo": [
+     -0.971,
+     "elf",
+     "TailTip/Kita czubek",
+     4.98
+    ],
+    "zbroja": [
+     0.0,
+     "unique_smok_klata/Skrzydlo_L",
+     25.25
+    ],
+    "klipy": [
+     -0.754,
+     "goblin",
+     "TailTip/Ogon kepka 1",
+     "spadanie:0"
+    ]
+   },
+   "unique_smok_klata/Skrzydlo_P": {
+    "cialo": [
+     -0.247,
+     "czlowiek",
+     "Head/Glowa",
+     3.61
+    ],
+    "zbroja": [
+     0.014,
+     "unique_smok_klata/Klata",
+     13.05
+    ],
+    "klipy": [
+     -0.101,
+     "ork",
+     "Head/Glowa",
+     "spadanie:12"
+    ]
+   },
+   "unique_smok_klata/Swiec_Zyly_P": {
+    "cialo": [
+     -1.097,
+     "demon",
+     "Head/Glowa",
+     39.15
+    ],
+    "zbroja": [
+     0.0,
+     "unique_smok_klata/Skrzydlo_P",
+     25.25
+    ],
+    "klipy": [
+     -0.827,
+     "ork",
+     "Head/Glowa",
+     "spadanie:12"
+    ]
+   },
+   "unique_smok_pas/Swiec_Serce": {
+    "cialo": [
+     -0.232,
+     "ork",
+     "LowerTorso/Klamra",
+     20.26
+    ],
+    "zbroja": [
+     0.0,
+     "",
+     0.0
+    ],
+    "klipy": [
+     -0.396,
+     "czlowiek",
+     "LeftUpperLeg/Nogawka",
+     "bieg:9"
+    ]
+   }
+  },
+  "ruch_potwierdzone": {
+   "czlowiek": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "polbog": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "goblin": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "Head/Lata bok L1",
+     0.072,
+     "spadanie:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "mroczny_elf": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "elf": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "ork": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Pas",
+     0.081,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ],
+   "demon": [
+    [
+     "unique_smok_klata/Naramiennik",
+     "LowerTorso/Spodenki",
+     0.061,
+     "atak:9"
+    ]
+   ]
+  }
+ },
+ "warstwy": {
+  "czlowiek": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.143,
+     "spadanie:8"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "unique_smok_klata/Klata",
+     0.09,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "unique_smok_buty/But_Stopa",
+     0.066,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  },
+  "polbog": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.143,
+     "spadanie:8"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "unique_smok_klata/Klata",
+     0.09,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "unique_smok_buty/But_Stopa",
+     0.066,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  },
+  "goblin": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.143,
+     "spadanie:8"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "unique_smok_klata/Klata",
+     0.09,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "unique_smok_buty/But_Stopa",
+     0.066,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  },
+  "mroczny_elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.143,
+     "spadanie:8"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "unique_smok_klata/Klata",
+     0.09,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "unique_smok_buty/But_Stopa",
+     0.066,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  },
+  "elf": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.143,
+     "spadanie:8"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "unique_smok_klata/Klata",
+     0.09,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "unique_smok_buty/But_Stopa",
+     0.066,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  },
+  "ork": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.143,
+     "spadanie:8"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_buty/But_Stopa",
+     "unique_smok_klata/Klata",
+     0.09,
+     "skok:0"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Klata",
+     "unique_smok_buty/But_Stopa",
+     0.066,
+     "skok:16"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  },
+  "demon": {
+   "spoczynek": [],
+   "ruch": [
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_helm/Helm",
+     0.215,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_helm/Helm",
+     0.189,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik",
+     "unique_smok_klata/Klata",
+     0.166,
+     "atak:16"
+    ],
+    [
+     "unique_smok_rekawice/Rekawica (P)",
+     "unique_smok_klata/Naramiennik (P)",
+     0.159,
+     "atak:6"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik",
+     0.13,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika (P)",
+     "unique_smok_helm/Helm",
+     0.127,
+     "atak:10"
+    ],
+    [
+     "unique_smok_helm/Helm",
+     "unique_smok_klata/Naramiennik (P)",
+     0.125,
+     "atak:8"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_helm/Helm",
+     0.098,
+     "atak:4"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_rekawice/Rekawica (P)",
+     0.09,
+     "atak:6"
+    ],
+    [
+     "unique_smok_klata/Swiec_OczyNaramiennika",
+     "unique_smok_klata/Klata",
+     0.079,
+     "atak:12"
+    ],
+    [
+     "unique_smok_klata/Naramiennik (P)",
+     "unique_smok_klata/Klata",
+     0.07,
+     "atak:6"
+    ]
+   ],
+   "zamierzone": {
+    "ręka przy boku": 0.218
+   }
+  }
+ }
+}

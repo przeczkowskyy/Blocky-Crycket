@@ -33,12 +33,24 @@
   },
   "unique_ninja_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_klata.glb",
-    "sha256": "11d8b65c2f7603e2e2a582c1c03efc515b64a3128cb3039a95085a63d59876c9",
-    "czas": "2026-12-04 19:48",
-    "operacja": "60c71e28-7eee-4848-9484-b60ff0f3b49c",
-    "asset": "97851718585393",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/unique_ninja_klata.glb",
+    "sha256": "4394410c4fbab414f97ee9a4b8b8b2fe689133f9a7fc5598772bcc39c51ee62a",
+    "czas": "2026-12-13 21:10",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_ninja_klata.glb",
+        "sha256": "11d8b65c2f7603e2e2a582c1c03efc515b64a3128cb3039a95085a63d59876c9",
+        "czas": "2026-12-04 19:48",
+        "operacja": "60c71e28-7eee-4848-9484-b60ff0f3b49c",
+        "asset": "97851718585393",
+        "moderacja": "Approved"
+      }
+    ],
+    "operacja": "270c65df-fa4e-47fd-a60e-447c2c13f1e4",
+    "asset": "113706848580263",
+    "moderacja": "Approved",
+    "use": true
   },
   "unique_ninja_rekawice": {
     "etap": "zasob",
@@ -78,12 +90,34 @@
   },
   "unique_arcykot_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_klata.glb",
-    "sha256": "7c594b079333589b9f627bad419f3bceaabb8c6f67c909178342ec405b317716",
-    "czas": "2026-12-04 19:50",
-    "operacja": "15c0015e-8128-4f2f-93c5-d5e0c0509846",
-    "asset": "74942415983377",
-    "moderacja": "Approved"
+    "plik": "swiat/postacie/wynik/klaty_nowe/unique_arcykot_klata.glb",
+    "sha256": "c838c726358d52fbb12fffbc5ef73db66178b59250f67b049dc15003b544efda",
+    "czas": "2026-12-13 22:44",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_arcykot_klata.glb",
+        "sha256": "7c594b079333589b9f627bad419f3bceaabb8c6f67c909178342ec405b317716",
+        "czas": "2026-12-04 19:50",
+        "operacja": "15c0015e-8128-4f2f-93c5-d5e0c0509846",
+        "asset": "74942415983377",
+        "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/klaty_nowe/unique_arcykot_klata.glb",
+        "sha256": "ab9203491253e8fdcfe61a1d70e65f9c885ebac02bff63832fab73c82fa99c11",
+        "czas": "2026-12-13 21:59",
+        "operacja": "d7036170-7aac-4ef7-8930-e88c391baf30",
+        "asset": "137529944757257",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "fcbc5697-866a-4ddc-a44d-55e264222e24",
+    "asset": "89797643577562",
+    "moderacja": "Approved",
+    "use": true
   },
   "unique_arcykot_rekawice": {
     "etap": "zasob",
@@ -495,9 +529,9 @@
   },
   "unique_smok_klata": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_klata.glb",
-    "sha256": "e80d2caa0a9a8f84bb7d1ecac418c11fb839d7cc90e54e1bd2f9bebf62549bba",
-    "czas": "2026-12-04 22:19",
+    "plik": "swiat/postacie/wynik/klaty_nowe/unique_smok_klata.glb",
+    "sha256": "2c1ed277716d8bf084d85fb20b11657dff5106f6ab0139e83d504a2d1e0682ae",
+    "czas": "2026-12-13 21:42",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -507,11 +541,21 @@
         "operacja": "56d48ec4-c55e-45e2-bd6e-e39dd7354001",
         "asset": "123029426432700",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_smok_klata.glb",
+        "sha256": "e80d2caa0a9a8f84bb7d1ecac418c11fb839d7cc90e54e1bd2f9bebf62549bba",
+        "czas": "2026-12-04 22:19",
+        "operacja": "09094812-2e01-471c-b2a2-8d3dea409784",
+        "asset": "112247487009688",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "09094812-2e01-471c-b2a2-8d3dea409784",
-    "asset": "112247487009688",
-    "moderacja": "Approved"
+    "operacja": "d4bf9644-9b3b-4343-9f09-5b283b59cc48",
+    "asset": "139230922999987",
+    "moderacja": "Approved",
+    "use": true
   },
   "unique_smok_rekawice": {
     "etap": "zasob",
