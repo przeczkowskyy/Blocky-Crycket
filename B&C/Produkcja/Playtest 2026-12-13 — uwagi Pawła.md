@@ -7,7 +7,7 @@ gra: bc
 # Playtest 2026-12-13 — uwagi Pawła
 
 > [!info] Dla kogo i jak czytać
-> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera (13.12) i dopiski z 14.12 (#20 i #21), w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
+> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera (13.12) i dopiski z 14.12 (od #20), w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
 
 ## Uwagi
 
@@ -42,6 +42,7 @@ gra: bc
 - [ ] **11. Długi respawn leśnego trolla** — celowo? → [[Pytania otwarte]] #220.
 - [x] **12. Scenka otwierania bramy Lasu** — postać blokuje się o ścianę. Scenka to świeża robota Karola (13.12, próba 16/16) — poprawka w porozumieniu z nim. — 14.12 agent Karola (Karol wie): w korytarzu od wrót do polany stała latarnia z wyglądu Candy (11.12) — rekwizyty Candy z kolizją mają teraz zakaz w korytarzu (`styl_candy.json` → `korytarz`, test bramy 6b); kot, który utknie na przeszkodzie w biegu pod kłódkę, przebiega przez nią (kolizja zdjęta tylko u gracza i tylko na czas biegu). Próba bramy 16/16.
 - [ ] **13. Teleport nie działa po pokonaniu Grove Guardiana** mimo przejścia do nowej krainy. **Wysoki priorytet** (blokuje postęp). Sprawdzić flagę pokonania i odczyt w teleporcie; wykluczyć wpływ trybu próby bez zapisu. — 14.12 agent Karola: to nie błąd kodu — po Strażniku gracz dostaje Forest Gem i musi włożyć go w gniazdo portalu w miasteczku (D-205); próba `proba_portalu.py` 8/8 (gem, baner, wskazówka, gniazdo, PORTAL UNLOCKED!, teleport do Lasu). Krok łatwo przeoczyć — decyzja w [[Pytania otwarte]] #222.
+- [ ] **22. Ekran walki: źle ułożone plakietki na górze** (Paweł 14.12, zrzut z porażki z Grove Guardianem). Plakietki LV 6 / BOSS / LV 10 siedzą na górnej krawędzi pasków z imionami i zasłaniają litery („GOBLIN WARRIOR”, „GROVE GUARDIAN”); przy okazji napis DEFEAT zakrywa paski życia i znak VS. Ekran walki jest Karola (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`) — poprawka w porozumieniu z nim.
 
 ### Okna i grafiki
 - [ ] **2. Karta podpowiedzi przy jajkach z petami** — dalej stara, do wygenerowania na nowo.
@@ -57,7 +58,7 @@ gra: bc
 
 ## Kolejność na jutro (propozycja agenta)
 1. Błędy blokujące: #13 (teleport), #6 i #1 (wygląd postaci kontra EQ), #17 (kowal).
-2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #7.2, #8a.
+2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #22, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
 4. Większe: #7 + #7.1 (drzewko), #16a, #9, #15, #2, #8.
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
