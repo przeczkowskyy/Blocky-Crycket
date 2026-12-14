@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (playtest #17 zamknięty)
+- Paweł 15.12: „17 odznacz” — uwaga #17 (kowal: 5 wykuć dało ten sam przedmiot) zamknięta; sprawdzenie z 14.12 wykazało pech, nie błąd losowania.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]].
+
 ## 2026-12-15 · Claude Code u Pawła (decyzje D-277, D-278, D-279 po odpowiedziach na 225–227)
 - Paweł 15.12: „23 - B, dodaj od razu też możliwość sprzedaży biżuterii… MULTI SELL… cancel… rybki lecą animacją”, „21 - W2”, „buduj zakładkę skills tylko popraw położenie ikonek… sloty mają się odblokowywać w drzewku, więc zamiast diamentów… SKILL TREE”.
 - [[Rejestr decyzji]]: D-277 (sprzedaż, cennik B, biżuteria od razu, MULTI SELL w EQ), D-278 (Diamenty z walk wariant W2), D-279 (zakładka SKILLS w drzewku z poprawkami), wszystkie ✅ zdecydował: Paweł 2026-12-15.
