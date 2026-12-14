@@ -7,7 +7,7 @@ gra: bc
 # Playtest 2026-12-13 — uwagi Pawła
 
 > [!info] Dla kogo i jak czytać
-> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera (13.12) i dopiski z 14.12 (od #21; numer 20 wolny), w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
+> Dla Pawła (powrót jutro) i Karola. 19 uwag z gry od zera (13.12) i dopiski z 14.12 (#20 i #21), w kolejności zgłaszania, z planem agenta. **Nic z tej listy nie jest jeszcze zrobione** — Paweł: „na razie nic nie rób z tych uwag, zajmiemy się tym jutro”. Postęp samej rozgrywki nie został zapisany: próba szła na świeżym graczu bez zapisu (D-110), więc jutro gra znowu startuje od zera. Zrzuty Pawła były tylko w czacie, opisy niżej je zastępują.
 
 ## Uwagi
 
@@ -28,6 +28,7 @@ gra: bc
 ### Biżuteria u maga (strona agenta Pawła)
 - [ ] **18. Nagłówek kolekcji** (COLLECTION + filtry ALL / NECK / RING / TRINKET) źle docięty: kafelki wchodzą pod filtry i są ucięte od góry.
 - [ ] **18.1. Całe okno JEWELRY do przejścia:** licznik „1” na zakładce FOREST wystaje i jest ucięty, naklejka EPIC+ wychodzi poza panel i nachodzi na ×10, napisy w RULES ściśnięte i różnej wielkości, pasek przewijania na kafelkach, zakładki ENCHANT / JEWELRY przyklejone do ramki. Sprawdzić na telefonie i PC.
+- [ ] **20. Źle wycięte grafiki** (Paweł 14.12: „niektóre rzeczy są źle wycięte, np. ikonki biżuterii czy worek w menu jewelry”). Plan: przejrzeć 33 ikony biżuterii i 3 sakwy krain (wycięcie tła, obwódka, przycięte krawędzie, zapas wokół) w `assets/processed/` i w grze; złe sztuki wyciąć na nowo z oryginałów (bez nowych generacji, jeśli oryginał jest dobry) i wgrać po Twoim „tak”. Przy okazji sprawdzić resztę grafik z tej serii Candy (przyciski, ramki) pod kątem tego samego błędu.
 
 ### Drzewko umiejętności
 - [ ] **7. Gold I / Gold II i Treasure** mówią o złocie, a w grze są Rybki — nowe nazwy, opisy i ikony (arkusz Higgsfield, pokazany przed wgraniem).
@@ -56,7 +57,7 @@ gra: bc
 
 ## Kolejność na jutro (propozycja agenta)
 1. Błędy blokujące: #13 (teleport), #6 i #1 (wygląd postaci kontra EQ), #17 (kowal).
-2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #7.2, #8a.
+2. Szybkie poprawki okien: #3a, #4, #5, #14a, #18, #18.1, #20, #7.2, #8a.
 3. Podpowiedzi z prawdziwymi liczbami: #14b, #19, #14c.
 4. Większe: #7 + #7.1 (drzewko), #16a, #9, #15, #2, #8.
 5. Po decyzjach: #3b, #10, #11, #12, #16b, #21 (liczby Diamentów z walk).
