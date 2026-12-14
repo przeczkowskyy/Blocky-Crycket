@@ -180,9 +180,10 @@ do
 end
 
 ------------------------------------------------ statystyki
--- agent Pawła, 14.12 (playtest #14a): liczby statystyk turkusowe — bazowy kolor z okna (EquipmentPanel StatValue) i ten sam
--- turkus przy premii (prawie każda statystyka ma premię z rasy albo sprzętu, więc osobny kolor zalałby całą kartę)
-local KOLOR_PREMII = Color3.fromRGB(138, 240, 255)
+-- agent Pawła, 14.12 (playtest #14a): bazowy kolor liczb z okna (EquipmentPanel StatValue) i ten sam kolor przy premii
+-- (prawie każda statystyka ma premię z rasy albo sprzętu, więc osobny kolor zalałby całą kartę). Paweł 14.12: „statystyki
+-- może zróbmy na biało z czarną obwódką” — biel (obwódka 16, 14, 20 z okna)
+local KOLOR_PREMII = Color3.new(1, 1, 1)
 
 local function pop(obj, peak)
 	local sc = obj:FindFirstChildWhichIsA("UIScale")

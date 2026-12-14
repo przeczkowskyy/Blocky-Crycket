@@ -95,7 +95,13 @@ function M.zbuduj(ctx: any): any
 	-- wystawało poza panel), pod nimi „studnia” kolekcji z wyraźną krawędzią — kafelki przewijają się w niej, a nie pod filtrami
 	for i, f in ipairs({ "ALL", "Amulet", "Ring", "Trinket" }) do
 		local napis = if f == "ALL" then "ALL" elseif f == "Amulet" then "NECK" else string.upper(f)
-		local b = L.pigulkaKolor(strona, napis, NIEB, { AnchorPoint = SRODEK, Position = P(267 + (i - 1) * 104, 322), Size = rozm(98, 36), ZIndex = 5 }, 18)
+		-- 14.12 (Paweł: „napisy ALL NECK RING TRINKET… widać pasek, że są słabo docięte zakładki”): zamiast płaskiej
+		-- plakietki — błyszczące zakładki Candy jak ENCHANT / JEWELRY (Kit.Questy.Zakladka*, 405 × 120, 9-polowo);
+		-- aktywny filtr żółty, reszta niebieska (_rysujKolekcje); 2 px wyżej, dalej od krawędzi studni
+		local Z = Kit.Questy.ZakladkaNiebieska
+		local b = Rama.plytka(strona, Z, { AnchorPoint = SRODEK, Position = P(267 + (i - 1) * 104, 320), Size = rozm(100, 40), ZIndex = 5 }, 58, 40 / Z[3])
+		Rama.napis(b, napis, { Name = "Napis", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.56),
+			ZIndex = 6 }, 20, 2)
 		local klik = new("TextButton", { Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 7 }, b)
 		Rama.sprezyna(klik)
 		filtry[f] = b
@@ -254,7 +260,7 @@ function M.zbuduj(ctx: any): any
 			end
 		end
 		for f, b in pairs(filtry) do
-			b.ImageColor3 = if f == filtr then Color3.fromRGB(255, 190, 60) else NIEB
+			b.Image = if f == filtr then Kit.Questy.ZakladkaZolta[1] else Kit.Questy.ZakladkaNiebieska[1]
 		end
 		if not stan then
 			return

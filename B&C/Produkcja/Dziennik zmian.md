@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-14 noc · Claude Code u Pawła (filtry JEWELRY jako zakładki Candy, liczby statystyk EQ białe)
+- Paweł: „#18 popraw jeszcze napisy ALL NECK RING TRINKET… słabo docięte zakładki” — filtry na błyszczących zakładkach Candy (`Kit.Questy.Zakladka*`), aktywny żółty. „Statystyki może zróbmy na biało z czarną obwódką” — liczby STR…ARM białe. Pliki: `src/client/StronaBizuterii.luau`, `src/client/EquipmentPanelClient.client.luau`, `src/gui/EquipmentPanel.model.json`, `tools/eq_candy_build_gui.py`. Sprawdzone w Play.
+
 ## 2026-12-14 noc · Claude Code u Pawła (playtest #18 i #18.1 — okno JEWELRY)
 - Kolekcja: filtry wyśrodkowane, kafelki w studni z krawędzią, pasek przewijania obok kafelków. EPIC+ w panelu, RULES jedną wielkością w jednej linii (bez Rybek — są w liczniku #37), zakładki ENCHANT / JEWELRY i FORGE / UPGRADE 10 px wyżej. Zakładki krain nietknięte do decyzji #33. Pliki: `src/client/StronaBizuterii.luau`, `OknoEnchanteraClient.client.luau`, `OknoKuzniClient.client.luau`, `CandyRama.luau` (licznik też wyżej). Sprawdzone w Play. Notatka: [[Playtest 2026-12-13 — uwagi Pawła]].
 

@@ -3448,8 +3448,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      0.5412,
-                      0.9412,
+                      1.0,
+                      1.0,
                       1.0
                     ],
                     "FontFace": {
@@ -3661,8 +3661,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      0.5412,
-                      0.9412,
+                      1.0,
+                      1.0,
                       1.0
                     ],
                     "FontFace": {
@@ -3874,8 +3874,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      0.5412,
-                      0.9412,
+                      1.0,
+                      1.0,
                       1.0
                     ],
                     "FontFace": {
@@ -4087,8 +4087,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      0.5412,
-                      0.9412,
+                      1.0,
+                      1.0,
                       1.0
                     ],
                     "FontFace": {
@@ -4300,8 +4300,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      0.5412,
-                      0.9412,
+                      1.0,
+                      1.0,
                       1.0
                     ],
                     "FontFace": {
@@ -4513,8 +4513,8 @@
                     "BackgroundTransparency": 1,
                     "Text": "0",
                     "TextColor3": [
-                      0.5412,
-                      0.9412,
+                      1.0,
+                      1.0,
                       1.0
                     ],
                     "FontFace": {
