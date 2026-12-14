@@ -1,0 +1,19 @@
+{
+ "id": "r-20261214-211047-3430",
+ "tytul": "Playtest #2: karta szans przy jajkach w stylu Candy (makieta 29)",
+ "opis_md": "Karta nad jajkiem (Forest/Swamp/Jungle) złożona z gotowych części Candy: rama okna, żółta pigułka z nazwą, ramki rzadkości z ikonami 2D petów zamiast modeli 3D, E i zielony HATCH z ceną. Bez nowych generacji i wgrywania. Sprawdzone w Play.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-14T21:10:47+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayer/StarterPlayerScripts/Client/JajkoKoroweClient",
+   "etykieta": "Karta jajka"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -55,7 +55,11 @@ gra: bc
 - [ ] **22. Ekran walki: źle ułożone plakietki na górze** (Paweł 14.12, zrzut z porażki z Grove Guardianem). Plakietki LV 6 / BOSS / LV 10 siedzą na górnej krawędzi pasków z imionami i zasłaniają litery („GOBLIN WARRIOR”, „GROVE GUARDIAN”); przy okazji napis DEFEAT zakrywa paski życia i znak VS. Ekran walki jest Karola (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`) — poprawka w porozumieniu z nim.
 
 ### Okna i grafiki
-- [ ] **2. Karta podpowiedzi przy jajkach z petami** — dalej stara, do wygenerowania na nowo.
+- [x] **2. Karta podpowiedzi przy jajkach z petami** — dalej stara, do wygenerowania na nowo. — **zrobione 14.12 (agent Pawła)**
+  - **Co zrobiłem:** karta szans nad jajkiem (Forest, Swamp i Jungle Egg) przebudowana według przyjętej makiety Candy `assets/makiety/candy-sky/29_jajko_karta.jpg`. Bez nowych generacji i bez wgrywania — złożona z części, które już są w grze: rama z płyty okna Candy (kawałki ImageRect czterech kafli), tytuł na żółtej pigułce, kafle w ramkach rzadkości z **ikonami 2D petów** zamiast modeli 3D, nazwa peta w kolorze rzadkości, szansa po prawej, na dole klawisz E i zielony HATCH z ceną (przez `Liczby.skrot`) i rybką.
+  - **Jak działa:** `src/client/JajkoKoroweClient.client.luau` (`zbudujTablice`, `odswiezTablice`) — karta jest projektem 640 × 900 px w BillboardGui, UIScale dopasowuje go do odległości, więc rogi ramy i pigułek się nie rozjeżdżają. Dane (pety, szanse, cena, opisy) dalej z serwera (`info`), nic nie wpisane na sztywno. Stara grafika KartaPetowJajka nie jest już używana.
+  - **Dowód ze Studio (Play, konto próbne):** karta przy jajku leśnym: FOREST EGG, ACORNY 50% / MOSSY SNAIL 25% / LEAF FOX 15% / GLOW OWL 8% / GROVE FAWN 2%, HATCH 300; podgląd z bliska i zrzut w świecie na planszy; konsola bez błędów; skrypt w Studio = kopia robocza.
+  - **Przy okazji:** w jednym starcie serwer petów zgłosił `stan gracza BRAK (zakup odmawia)` (wyścig przy starcie, w drugim starcie było OK) — sprawdzę przy #28.
 - [ ] **4. Przyciski ×1 / ×2 / ×4** (prędkość) — przez środek każdego idzie pionowy pasek (źle pocięty obrazek).
 - [ ] **5a. Okno nagród po walce:** stara ikonka rybki → nowa z HUD.
 - [ ] **5b. Okno nagród po walce:** ikonka EXP i dropu z potwora krzywo w kafelku.

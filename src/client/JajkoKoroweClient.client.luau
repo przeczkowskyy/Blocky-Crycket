@@ -57,7 +57,6 @@ local LESNE = { id = "jajko_lesne", kontener = "JajkoKorowePodglad", model = "Ja
 local BIOMY = "JajkaBiomowPodglad" -- kontener jajek Bagna i Dżungli (swiat/jajka_biomow)
 local TYTULY = { jajko_lesne = "FOREST EGG", jajko_bagienne = "SWAMP EGG", jajko_dzungli = "JUNGLE EGG" }
 local RYBKA = "rbxassetid://140692028894580" -- CandyMenuRybka (Candy Sky)
-local KARTA = "rbxassetid://84906898270329" -- KartaPetowJajka (1723 × 2274)
 local DYMEK = "rbxassetid://105383434661458" -- DymekKomiks (grafika Pawła, 855 × 650)
 -- Dźwięki scenki — darmowe zasoby z biblioteki Robloxa (Pro Sound Effects, APM Music, Daily Sounds), nic własnego:
 -- trzaski skorupy przy kliknięciach, pyknięcie dymka, narastanie i bicie serca (napięcie przed legendarnym),
@@ -493,130 +492,156 @@ end
 
 ------------------------------------------------------------------ karta petów (układ tablicy Karola)
 -- jedna karta na jajko w świecie (id jajka → karta nad jego punktem E)
-type Karta = { id: string, gui: BillboardGui, etykiety: { [string]: TextLabel }, widoki: { ViewportFrame },
-	pokazane: { [number]: string } }
+type Karta = { id: string, gui: BillboardGui, etykiety: { [string]: TextLabel }, ikony: { ImageLabel },
+	ramki: { ImageLabel } }
 local karty: { [string]: Karta } = {}
-local RZEDY = { 0.2, 0.32, 0.442, 0.565, 0.685 } -- góra ramki peta w każdym rzędzie (ułamki grafiki)
+
+--[[ Karta szans nad jajkiem w stylu Candy Sky (makieta 29_jajko_karta, playtest Pawła #2, 14.12): złożona z części
+	już wgranych — rama z płyty okna (Kit.Okna.Plyta, kawałki ImageRect), tytuł na żółtej pigułce, kafle w ramkach
+	rzadkości z ikonami 2D petów (Shared.IkonyPetow) zamiast modeli 3D, klawisz E i zielony HATCH z ceną.
+	Układ w pikselach projektu 640 × 900; UIScale dopasowuje go do rozmiaru billboardu (skala w studach). ]]
+local Kit = require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+local IkonyPetow = require(RS:WaitForChild("Shared"):WaitForChild("IkonyPetow")) :: any
+local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
+local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
+local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local KW, KH = 640, 900 -- projekt karty
+local RZ_KIT = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
+local RZEDY_Y = { 126, 240, 354, 468, 582 } -- góra każdego rzędu
+local RZAD_H = 110
+local BIEL = Color3.fromRGB(248, 254, 255)
+
+-- jeden kawałek płyty okna (ImageRect w pikselach kafla) położony w pikselach projektu
+local function kawalekPlyty(rodzic: Instance, kafel: number, x0: number, y0: number, x1: number, y1: number,
+	px: number, py: number, pw: number, ph: number)
+	local im = Instance.new("ImageLabel")
+	im.BackgroundTransparency, im.BorderSizePixel, im.ScaleType = 1, 0, Enum.ScaleType.Stretch
+	im.Image = Kit.Okna.Plyta[kafel]
+	im.ImageRectOffset, im.ImageRectSize = Vector2.new(x0, y0), Vector2.new(x1 - x0, y1 - y0)
+	im.Position, im.Size = UDim2.fromOffset(px, py), UDim2.fromOffset(pw + 1, ph + 1)
+	im.ZIndex = 1
+	im.Parent = rodzic
+end
+
+-- rama karty: rogi z czterech kafli płyty, boki rozciągnięte, środek biały (kafle 992 × 575, pod limitem 1024 px)
+local function ramaKarty(rodzic: Instance, x: number, y: number, w: number, h: number)
+	local s = 0.55
+	local lw, rw, th, bh = 110 * s, 110 * s, 133 * s, 123 * s
+	local srodek = Instance.new("Frame")
+	srodek.BackgroundColor3, srodek.BorderSizePixel, srodek.ZIndex = BIEL, 0, 1
+	srodek.Position, srodek.Size = UDim2.fromOffset(x + lw - 4, y + th - 4), UDim2.fromOffset(w - lw - rw + 8, h - th - bh + 8)
+	srodek.Parent = rodzic
+	kawalekPlyty(rodzic, 1, 0, 58, 110, 191, x, y, lw, th) -- lewy górny róg
+	kawalekPlyty(rodzic, 1, 200, 58, 420, 191, x + lw, y, w - lw - rw, th) -- góra (przed banerem płyty)
+	kawalekPlyty(rodzic, 2, 883, 58, 993, 191, x + w - rw, y, rw, th) -- prawy górny róg
+	kawalekPlyty(rodzic, 1, 0, 300, 110, 500, x, y + th, lw, h - th - bh) -- lewy bok
+	kawalekPlyty(rodzic, 2, 883, 300, 993, 500, x + w - rw, y + th, rw, h - th - bh) -- prawy bok
+	kawalekPlyty(rodzic, 3, 0, 452, 110, 575, x, y + h - bh, lw, bh) -- lewy dolny róg
+	kawalekPlyty(rodzic, 3, 300, 452, 520, 575, x + lw, y + h - bh, w - lw - rw, bh) -- dół
+	kawalekPlyty(rodzic, 4, 883, 452, 993, 575, x + w - rw, y + h - bh, rw, bh) -- prawy dolny róg
+end
 
 local function napisKarty(k: Karta, rodzic: Instance, nazwa: string, x: number, y: number, w: number, h: number,
-	kolor: string, mx: number, gruby: boolean, wyrownanie: Enum.TextXAlignment?): TextLabel
-	local t = Instance.new("TextLabel")
-	t.Name = nazwa
-	t.BackgroundTransparency = 1
-	t.Position = UDim2.fromScale(x, y)
-	t.Size = UDim2.fromScale(w, h)
-	t.Text = ""
-	t.TextScaled = true
-	t.TextColor3 = Color3.fromHex(kolor)
-	t.TextXAlignment = wyrownanie or Enum.TextXAlignment.Center
-	t.FontFace = if gruby
-		then Font.new("rbxasset://fonts/families/LuckiestGuy.json")
-		else Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)
-	t.ZIndex = 4
-	local c = Instance.new("UITextSizeConstraint")
-	c.MaxTextSize = mx
-	c.Parent = t
-	t.Parent = rodzic
+	kolor: Color3, px: number, gruby: boolean, obrys: number, wyrownanie: Enum.TextXAlignment?): TextLabel
+	local t = Rama.napis(rodzic, "", {
+		Name = nazwa,
+		Position = UDim2.fromOffset(x, y),
+		Size = UDim2.fromOffset(w, h),
+		TextColor3 = kolor,
+		TextXAlignment = wyrownanie or Enum.TextXAlignment.Center,
+		FontFace = if gruby then Rama.LG else Rama.FREDOKA,
+		ZIndex = 4,
+	}, px, obrys)
 	k.etykiety[nazwa] = t
 	return t
 end
 
-local function obrys(t: TextLabel, grubosc: number)
-	local s = Instance.new("UIStroke")
-	s.Thickness = grubosc
-	s.Color = Color3.fromRGB(26, 20, 16)
-	s.Parent = t
-end
-
 local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	local b = Instance.new("BillboardGui")
-	local k: Karta = { id = id, gui = b, etykiety = {}, widoki = {}, pokazane = {} }
+	local k: Karta = { id = id, gui = b, etykiety = {}, ikony = {}, ramki = {} }
 	b.Name = "SzanseJajka"
-	b.Size = UDim2.fromScale(4.4, 5.8) -- proporcje grafiki 0,7577
-	b.StudsOffset = Vector3.new(4.6, 1.2, 0)
+	b.Size = UDim2.fromScale(4.4, 4.4 * KH / KW)
+	b.StudsOffset = Vector3.new(4.6, 1.5, 0)
 	b.MaxDistance = 28
 	b.LightInfluence = 0
 	b.Adornee = punkt
-	local f = Instance.new("ImageLabel")
+	local f = Instance.new("Frame")
+	f.Name = "Projekt"
 	f.BackgroundTransparency = 1
-	f.Size = UDim2.fromScale(1, 1)
-	f.Image = KARTA
-	f.ScaleType = Enum.ScaleType.Stretch
-	f.ZIndex = 1
+	f.Size = UDim2.fromOffset(KW, KH)
 	f.Parent = b
-	obrys(napisKarty(k, f, "Tytul", 0.285, 0.024, 0.43, 0.072, "FCE3B0", 80, true), 2.5)
-	k.etykiety["Tytul"].Text = tytul
-	for i, y in ipairs(RZEDY) do
-		-- zwierzak w ramce (model 3D z klocków Karola), obok: szansa, nazwa i umiejętność — jak na tablicy Karola
-		local v = Instance.new("ViewportFrame")
-		v.Name = "Pet" .. i .. "Widok"
-		v.BackgroundTransparency = 1
-		v.Position = UDim2.fromScale(0.127, y + 0.008)
-		v.Size = UDim2.fromScale(0.116, 0.084)
-		v.Ambient = Color3.fromRGB(200, 200, 200)
-		v.LightColor = Color3.new(1, 1, 1)
-		v.ZIndex = 3
-		v.Parent = f
-		k.widoki[i] = v
-		napisKarty(k, f, "Szansa" .. i, 0.28, y + 0.01, 0.15, 0.05, "2B2118", 60, true, Enum.TextXAlignment.Left)
-		napisKarty(k, f, "Pet" .. i, 0.43, y + 0.009, 0.45, 0.052, "2B2118", 60, false, Enum.TextXAlignment.Left)
+	local skala = Instance.new("UIScale")
+	skala.Parent = f
+	local function dopasuj()
+		skala.Scale = math.max(0.01, b.AbsoluteSize.X / KW)
+	end
+	b:GetPropertyChangedSignal("AbsoluteSize"):Connect(dopasuj)
+	dopasuj()
+	ramaKarty(f, 0, 38, KW, KH - 38)
+	-- tytuł na żółtej pigułce, nachodzi na górną krawędź ramy (jak w makiecie)
+	local pig = Male.pigulka(f, "Zolta", { Name = "Tytul", Position = UDim2.fromOffset(KW / 2 - 205, 0),
+		Size = UDim2.fromOffset(410, 88), ZIndex = 3 })
+	napisKarty(k, pig, "Tytul", 30, 10, 350, 64, Color3.new(1, 1, 1), 54, true, 4).Text = tytul
+	for i, y in ipairs(RZEDY_Y) do
+		-- kafel w ramce rzadkości z ikoną peta
+		local ramka = Instance.new("ImageLabel")
+		ramka.Name = "Ramka" .. i
+		ramka.BackgroundTransparency, ramka.ScaleType = 1, Enum.ScaleType.Fit
+		ramka.Image = Kit.Ramka.common
+		ramka.Position, ramka.Size = UDim2.fromOffset(70, y + 6), UDim2.fromOffset(100, 100)
+		ramka.ZIndex = 2
+		ramka.Parent = f
+		k.ramki[i] = ramka
+		local ik = Instance.new("ImageLabel")
+		ik.Name = "Ikona"
+		ik.BackgroundTransparency, ik.ScaleType = 1, Enum.ScaleType.Fit
+		ik.AnchorPoint, ik.Position, ik.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.78, 0.78)
+		ik.ZIndex = 3
+		ik.Parent = ramka
+		k.ikony[i] = ik
+		napisKarty(k, f, "Pet" .. i, 186, y + 12, 280, 44, Color3.new(1, 1, 1), 40, true, 3.5, Enum.TextXAlignment.Left)
 		-- umiejętność: do dwóch linijek (długie opisy epickich i legendarnych nie kurczą się do nieczytelnych)
-		local sk = napisKarty(k, f, "Skill" .. i, 0.28, y + 0.056, 0.6, 0.042, "6B4A2E", 40, false, Enum.TextXAlignment.Left)
+		local sk = napisKarty(k, f, "Skill" .. i, 188, y + 58, 290, 46, Rama.GRANAT, 22, false, 0, Enum.TextXAlignment.Left)
 		sk.TextWrapped = true
 		sk.TextYAlignment = Enum.TextYAlignment.Top
+		napisKarty(k, f, "Szansa" .. i, 466, y + 30, 112, 52, Color3.new(1, 1, 1), 46, true, 4, Enum.TextXAlignment.Right)
+		if i < #RZEDY_Y then
+			local linia = Instance.new("Frame")
+			linia.BackgroundColor3, linia.BorderSizePixel = Color3.fromRGB(200, 222, 240), 0
+			linia.Position, linia.Size = UDim2.fromOffset(70, y + RZAD_H + 1), UDim2.fromOffset(505, 3)
+			linia.ZIndex = 2
+			linia.Parent = f
+		end
 	end
-	napisKarty(k, f, "PrzyciskE", 0.115, 0.856, 0.105, 0.068, "4A2E1A", 80, true).Text = "E"
-	obrys(napisKarty(k, f, "Cena", 0.29, 0.86, 0.42, 0.06, "FFD65A", 80, true), 2.5)
-	local ryb = Instance.new("ImageLabel")
-	ryb.BackgroundTransparency = 1
-	ryb.Image = RYBKA
-	ryb.ScaleType = Enum.ScaleType.Fit
-	ryb.Position = UDim2.fromScale(0.785, 0.852)
-	ryb.Size = UDim2.fromScale(0.1, 0.074)
-	ryb.ZIndex = 4
-	ryb.Parent = f
-	local kom = napisKarty(k, f, "Komunikat", 0.08, 0.787, 0.84, 0.032, "8A1F1F", 40, false)
+	local kom = napisKarty(k, f, "Komunikat", 70, 704, 505, 34, Color3.fromHex("C8322A"), 28, false, 0)
 	kom.ZIndex = 5
+	-- dół: klawisz E i zielony HATCH z ceną w Rybkach
+	local kl = Instance.new("ImageLabel")
+	kl.Name = "KlawiszE"
+	kl.BackgroundTransparency, kl.ScaleType = 1, Enum.ScaleType.Fit
+	kl.Image = Kit.Male.Klawisz[1]
+	kl.Position, kl.Size = UDim2.fromOffset(72, 744), UDim2.fromOffset(84, 85)
+	kl.ZIndex = 3
+	kl.Parent = f
+	napisKarty(k, kl, "PrzyciskE", 12, 10, 60, 60, Rama.INK, 52, true, 0).Text = "E"
+	local guz = Male.pigulka(f, "Zielona", { Name = "Hatch", Position = UDim2.fromOffset(176, 744),
+		Size = UDim2.fromOffset(402, 86), ZIndex = 3 })
+	napisKarty(k, guz, "Hatch", 30, 18, 150, 50, Color3.new(1, 1, 1), 44, true, 4, Enum.TextXAlignment.Left).Text = "HATCH"
+	napisKarty(k, guz, "Cena", 196, 18, 114, 50, Color3.new(1, 1, 1), 44, true, 4, Enum.TextXAlignment.Right)
+	local ryb = Instance.new("ImageLabel")
+	ryb.Name = "Rybka"
+	ryb.BackgroundTransparency, ryb.ScaleType = 1, Enum.ScaleType.Fit
+	ryb.Image = RYBKA
+	ryb.Position, ryb.Size = UDim2.fromOffset(318, 13), UDim2.fromOffset(62, 60)
+	ryb.ZIndex = 5
+	ryb.Parent = guz
 	b.Parent = player:WaitForChild("PlayerGui")
 	karty[id] = k
 	return k
 end
 
--- zwierzak w ramce: model z klocków z danych Karola (PetyProba/Moduly: RigPetow.zbuduj + Rig_<pet>), bez zmian u niego
-local function pokazPeta(v: ViewportFrame, petId: string)
-	for _, x in ipairs(v:GetChildren()) do
-		x:Destroy()
-	end
-	local k = workspace:FindFirstChild("PetyProba")
-	local mod = k and k:FindFirstChild("Moduly")
-	local rig = mod and mod:FindFirstChild("RigPetow")
-	local dane = mod and mod:FindFirstChild("Rig_" .. petId, true)
-	if not (rig and rig:IsA("ModuleScript") and dane and dane:IsA("ModuleScript")) then
-		return
-	end
-	local ok, model = pcall(function()
-		local R = require(rig) :: any
-		local m = R.zbuduj(require(dane), 1, "Podglad " .. petId)
-		return m
-	end)
-	if not ok or typeof(model) ~= "Instance" then
-		return
-	end
-	local m = model :: Model
-	m.Parent = v
-	local cf, rozmiar = m:GetBoundingBox()
-	local przod = m:GetPivot().LookVector
-	local bok = m:GetPivot().RightVector
-	local cam = Instance.new("Camera")
-	cam.FieldOfView = 30
-	local odl = math.max(rozmiar.X, rozmiar.Y, rozmiar.Z) * 2.3
-	cam.CFrame = CFrame.lookAt(cf.Position + (przod * 0.9 + bok * 0.45).Unit * odl + Vector3.new(0, rozmiar.Y * 0.2, 0), cf.Position)
-	cam.Parent = v
-	v.CurrentCamera = cam
-end
-
 local function odswiezTablice(k: Karta)
-	local etykiety, widoki, pokazane = k.etykiety, k.widoki, k.pokazane
+	local etykiety = k.etykiety
 	local ok, w = pcall(function()
 		return F:InvokeServer("info", k.id)
 	end)
@@ -627,16 +652,16 @@ local function odswiezTablice(k: Karta)
 	for _, sz in ipairs(w.szanse) do
 		local i = kolejnosc[sz.rzadkosc]
 		if i then
+			local rz = RZ_KIT[sz.rzadkosc] or "common"
 			etykiety["Szansa" .. i].Text = string.format("%g%%", math.floor(sz.szansa * 1000 + 0.5) / 10)
-			etykiety["Pet" .. i].Text = sz.nazwa
+			etykiety["Pet" .. i].Text = wielkie(sz.nazwa or "")
+			etykiety["Pet" .. i].TextColor3 = Color3.fromHex(Kit.Kolor[rz] or "808A98")
 			etykiety["Skill" .. i].Text = (string.gsub(string.gsub(sz.skill or "", "Złota", "Rybek"), "Złoto", "Rybki"))
-			if pokazane[i] ~= sz.pet and widoki[i] then
-				pokazane[i] = sz.pet
-				pokazPeta(widoki[i], sz.pet)
-			end
+			k.ramki[i].Image = Kit.Ramka[rz] or Kit.Ramka.common
+			k.ikony[i].Image = IkonyPetow[sz.pet] or ""
 		end
 	end
-	etykiety["Cena"].Text = if type(w.cena) == "number" then tostring(w.cena) else ""
+	etykiety["Cena"].Text = if type(w.cena) == "number" then Liczby.skrot(w.cena) else ""
 end
 
 local function komunikat(t: string, id: string?)
