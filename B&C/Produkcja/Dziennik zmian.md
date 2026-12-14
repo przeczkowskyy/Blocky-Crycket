@@ -37,6 +37,11 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play (znacznik próby):** Legendary, Unique, Epic, Rare; konsola czysta. Film wysłany Pawłowi.
 - Notatki: [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
 
+## 2026-12-14 19:15 · Claude Code u Karola (tarcza kota w świecie trzymana na przedramieniu)
+- **Karol (czat, 14.12, zrzut):** „Tarcza też jest źle trzymana” — Wieko Beczki sterczało kantem przy biodrze, uchwyty na zewnątrz.
+- **Przyczyna:** kot w świecie dostawał tarczę z korektą chwytu z pozy walki (`KotPos`/`KotRot`, łapa wysunięta), a w świecie łapa wisi przy boku — tarcza obracała się kantem za kota.
+- **Poprawka** (`src/client/KotRasySwiatClient.client.luau`, `dajTarcze` — część agenta Karola z 3.12): w świecie tarcza jest przyspawana do lewego przedramienia, na jego zewnętrznej stronie, pionowo, licem na zewnątrz i 15° do przodu, uchwytami przy łapie. Walka (aktorzy) ma własny chwyt — bez zmian. Wgrane do Studio (kompilacja sprawdzona), próba w Play ze zdjęciami z trzech stron: tarcza na przedramieniu.
+
 ## 2026-12-14 19:10 · Claude Code u Karola (D-272: sprzęt daje dużo więcej niż poziom)
 - **Karol (czat, 14.12):** „nie chcę żadnego komunikatu wykuj lepszy sprzęt u Kowala. Chcę, żeby po prostu sprzęt dawał dużo większe statystyki niż po prostu to wynika z levela… żeby nawet zajęła po 100 godzin, żeby przejść ją samym levelem” → decyzja D-272 (zdecydował: Karol 2026-12-14), odpowiedź pod pytaniem 221.
 - **Liczby z symulacji na plikach gry** (`swiat/przejscie_gry/dlugosc_z_plikow.py`, nowe `--bez-kuzni`, `--poziom-x`, `--sprzet-x`, `--limit-h`; koło ocen od obecnej oceny): sprawdzone warianty poziom ×0,25–0,5 i sprzęt ×1,7–3,0; wybrany poziom ×0,5, sprzęt ×2,5 — z kuźnią ok. 5,4 h (było 5,9), bez kuźni ok. 127 h (było 15 h).

@@ -445,11 +445,23 @@ local function dajTarcze(s: any, klasa: string, gracz: Player?)
 		end
 	end
 	h.Anchored, h.CanCollide, h.CanQuery, h.CanTouch, h.Massless = false, false, false, false, true
+	local czesc0: BasePart = cel.Parent
 	local c0 = cel.CFrame * korekta * zaczepTarczy.CFrame:Inverse()
-	h.CFrame = cel.Parent.CFrame * c0
+	-- agent Karola, 14.12.2026 (Karol: „Tarcza też jest źle trzymana” — zrzut: Wieko Beczki kantem przy biodrze, uchwyty
+	-- na zewnątrz): korekta KotPos/KotRot jest z pozy walki (łapa wysunięta), a w świecie łapa wisi przy boku, więc tarcza
+	-- obracała się kantem za kota. W świecie tarcza siedzi na zewnętrznej stronie lewego przedramienia: lico (−Z uchwytu)
+	-- na zewnątrz i lekko do przodu, góra (+Y) wzdłuż przedramienia, uchwyty (+Z) przy łapie. Walka ma własny chwyt.
+	local przedramie = s.model:FindFirstChild("LeftLowerArm", true)
+	if przedramie and przedramie:IsA("BasePart") then
+		local osie = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, 0, -1), Vector3.new(0, 1, 0), Vector3.new(1, 0, 0))
+		local x = -(przedramie.Size.X / 2 + uchwyt.Size.Z * 0.28)
+		czesc0 = przedramie
+		c0 = CFrame.new(x, -0.08, 0) * CFrame.Angles(0, math.rad(-15), 0) * osie
+	end
+	h.CFrame = czesc0.CFrame * c0
 	local w = Instance.new("Weld")
 	w.Name = "SpawTarczy"
-	w.Part0, w.Part1, w.C0 = cel.Parent, h, c0
+	w.Part0, w.Part1, w.C0 = czesc0, h, c0
 	w.Parent = h
 	h.Parent = s.model
 	table.insert(s.czesci, h)
