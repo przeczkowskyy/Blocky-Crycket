@@ -1461,7 +1461,7 @@ class TestKontroli(unittest.TestCase):
         bledy, parser = SLP.sprawdz_pliki(SLP.pliki_pakietu(), wypisz=lambda *_: None)
         self.assertTrue(parser)
         self.assertEqual(bledy, [])
-        self.assertEqual(len(SLP.pliki_pakietu()), 6 + len(U["pety"]))   # od 26.11.2026 bez rigów jajek, od 15.12 EfektyPetow
+        self.assertEqual(len(SLP.pliki_pakietu()), 7 + len(U["pety"]))   # od 26.11.2026 bez rigów jajek, od 15.12 EfektyPetow i PopisWyklucia
 
     def test_7b_kontrola_wykrywa_bledy(self):
         zly = 'if not game:GetService("RunService"):IsStudio() then\n\treturn {}\nend\nlocal L = {}\nlocal x = workspace\nreturn L\n'

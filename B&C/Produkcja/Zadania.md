@@ -20,11 +20,12 @@ tags: [produkcja, zadania]
   - [x] Paweł (kuźnia, jego pliki): pierwsze wykucie bez broni w ręku najpierw w slot broni (dziś okno losuje broń albo tarczę) i pierwsza wykuta broń zakłada się sama — bez tego gracz bez poradnika bije gołymi łapami · Paweł · #wysoki #gra/bc · ✅ 2026-12-15 (agent Karola w plikach Pawła w porozumieniu, D-280: serwer kuźni kieruje pierwsze wykucie bez broni w slot broni i sam ją zakłada — dla wszystkich graczy)
   - [x] Karol: jajko i łup kowala przed pierwszym wykuciem — rozstrzygnięte 2026-12-15 (D-282, Karol): jajka bez blokady, łup kowala odpada, bo poradnik jest obowiązkowy; szczęście początkującego do pierwszej broni zostaje jak jest (wersja 1325) · Karol · #wysoki #gra/bc
 
-- [ ] Paweł: ocenić pięć petów lasu na próbę `Workspace/PetyLasuProbaPodglad` (i sowę `PetSowaProbaPodglad`) — które wchodzą do gry w miejsce dzisiejszych, co poprawić · Paweł · #mały #gra/bc
+- [x] Paweł: ocenić pięć petów lasu na próbę `Workspace/PetyLasuProbaPodglad` (i sowę `PetSowaProbaPodglad`) — które wchodzą do gry w miejsce dzisiejszych, co poprawić · Paweł · #mały #gra/bc · ✅ 2026-12-15 (D-284: nowe pety zamiast starych)
   - 2026-12-15: na polecenie Pawła powstała pełna wersja Candy Sky (modele, animacje, efekty epickiego i legendarnego) i stoi w grze w Studio zamiast dawnych petów lasu — do obejrzenia w Play; opis: [[Pety leśnego jajka — arkusze obrotów (propozycja)]]
   - [ ] Sprawdzić nowe pety lasu na telefonie (płynność przy kilku graczach z jelonkiem) i w scence wyklucia jajka · agent Pawła · #średni #gra/bc
 - [x] Pety Bagna i Dżungli w stylu Candy Sky, jak pety lasu: modele, animacje, efekty epickich i legendarnych · agent Pawła · #średni #gra/bc · ✅ 2026-12-15 (w Studio, niewydane; [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]])
-  - [ ] Paweł: obejrzeć dziesięć petów w grze i ocenić wygląd oraz wielkość · Paweł · #mały #gra/bc
+  - [x] Paweł: obejrzeć dziesięć petów w grze i ocenić wygląd oraz wielkość · Paweł · #mały #gra/bc · ✅ 2026-12-15 (D-284)
+  - [ ] Popis po wykluciu (D-284): sprawdzić w nowej scence jajek Candy w Play, gdy wejdzie (moduł `PopisWyklucia` gotowy) · agent Pawła · #średni #gra/bc
   - [ ] Sprawdzić je na telefonie (Jaguar Cub najcięższy) i w scence wyklucia; filmy w `swiat/jajka_candy` mają jeszcze stare modele · agent Pawła · #średni #gra/bc
 - [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc

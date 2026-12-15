@@ -3,6 +3,7 @@
 tools/studio_mcp.py — znacznik próby chroni prawdziwy zapis gracza), niczego nie zapisuje ani nie publikuje.
 
     python -B swiat/pety_proba/testy/film_petow.py <folder wyników POZA repo> las|bagno|dzungla [pet …]
+    … --wyklucie    moduł PopisWyklucia: pet zeskakuje z wysokości skorupy na ziemię i robi popis (sprawdza też czasy)
 
 Wynik: <folder>/<pet>.mp4 (surowe nagranie Studio) i <pet>.json (kiedy zaczął się który klip, klatki na sekundę).
 """
@@ -125,6 +126,40 @@ return HS:JSONEncode({ znaki = zn, fps = n / (os.clock() - t0), gest = gest })
 '''
 
 
+# zeskok i popis po wykluciu (Moduly/PopisWyklucia) — ten sam moduł, który woła scenka jajka
+WYKLUCIE = r'''
+local ID, P = "%(id)s", Vector3.new(%(x)f, %(y)f, %(z)f)
+local HS, RS = game:GetService("HttpService"), game:GetService("RunService")
+local lp = game.Players.LocalPlayer
+local M = workspace.PetyProba.Moduly
+local Rig, Popis, dane = require(M.RigPetow), require(M.PopisWyklucia), require(M.Rigi["Rig_" .. ID])
+workspace.PetyProba.Sygnaly.SterowanieKlienta:Invoke("pokaz_usun")
+local H = lp:GetAttribute("FilmH")
+lp:SetAttribute("ProbaKam", CFrame.lookAt(P + Vector3.new(-H * 0.65, H * 1.5, -H * 4.1), P + Vector3.new(0, H * 0.95, 0)))
+local m, u = Rig.zbuduj(dane, 1.2, "Proba wyklucia")
+m.Parent = workspace
+local w = { stany = {} }
+local t0 = os.clock()
+local p = Popis.nowy({ u = u, pet = ID, ziemia = CFrame.new(P), skad = CFrame.new(P + Vector3.new(0, 4.5, 4)),
+	naUderzenie = function() w.uderzenie = os.clock() - t0 end })
+w.czas, w.plan, w.klip, w.dymek = p.czas, p.uderzenieOd, p.klip, p.dymek
+local ost, n = nil, 0
+while os.clock() - t0 < p.czas + 0.8 do
+	local dt = RS.RenderStepped:Wait()
+	local ok, s = pcall(Popis.krok, p, dt)
+	if not ok then w.blad = tostring(s) break end
+	if s ~= ost then ost = s table.insert(w.stany, { s, os.clock() - t0, u.klip }) end
+	n += 1
+end
+w.wKadrzeKoniec = u.klip
+Popis.zgas(p)
+w.efektZgaszony = m:FindFirstChild("EfektRzadkosci") == nil
+w.fps = n / (os.clock() - t0)
+m:Destroy()
+return HS:JSONEncode(w)
+'''
+
+
 def bez_ruchu():
     """Ile sekund nikt nie ruszał myszy ani klawiatury (Windows)."""
     class Wejscie(ctypes.Structure):
@@ -136,9 +171,11 @@ def bez_ruchu():
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    out, pety = sys.argv[1], JAJKA[sys.argv[2]][1]
-    if len(sys.argv) > 3:
-        pety = [p for p in pety if p in sys.argv[3:]]
+    wyklucie = "--wyklucie" in sys.argv
+    arg = [a for a in sys.argv[1:] if a != "--wyklucie"]
+    out, pety = arg[0], JAJKA[arg[1]][1]
+    if len(arg) > 2:
+        pety = [p for p in pety if p in arg[2:]]
     os.makedirs(out, exist_ok=True)
     with StudioMCP() as s:
         s.studios(wait=15)
@@ -182,7 +219,7 @@ def main():
                 if r["is_error"]:
                     print("  nagranie nie ruszyło:", r["text"][:300])
                     continue
-                w = luau(GRAJ % m, timeout=90)
+                w = luau((WYKLUCIE if wyklucie else GRAJ) % m, timeout=90)
                 r = s.call("video_capture", {"is_start": False, "datamodel_type": "Client", "studio_id": sid}, timeout=300)
                 try:
                     shutil.copyfile(json.loads(r["text"])["artifacts"]["video"], os.path.join(out, pid + ".mp4"))

@@ -32,7 +32,8 @@ Paweł 15.12.2026: „przerób też resztę petów zgodnie z tymi kryteriami co 
 - W grze: Studio, `Workspace/PetyProba` (od 15.12.2026, jeszcze niewydane). Próby w Play dla obu jajek przeszły bez błędów w konsoli.
 
 ## Do zrobienia
-- Ocena Pawła w grze, także wielkości petów.
+- Wygląd przyjęty przez Pawła 15.12.2026 (D-284). Wielkość petów do oceny w grze.
+- Popis po wykluciu: moduł `PopisWyklucia` gotowy, czeka na nową scenkę jajek Candy.
 - Sprawdzenie płynności na telefonie. Jaguar Cub jest najcięższy: 145 części modelu i ok. 95 części efektu.
 - Filmy wyklucia w `swiat/jajka_candy` pokazują jeszcze stare modele tych dziesięciu petów.
 

@@ -1882,3 +1882,10 @@ Gra: bc
 - **Przepisy specjalne — później:** „jeżeli jakaś zostanie zrobiona kombinacja, to zostanie wykuty… specjalny item… o przepisach powiemy później”. Do osobnej rozmowy.
 - **Wykonanie:** agent Karola teraz, w plikach kuźni Pawła w porozumieniu (jak D-280): najpierw tabela „składnik → przedmiot” i symulacja, potem kod, okno szans i próby. Zmienia część D-214 (szczęście wsadu). Rozstrzyga: pytanie 224.
 - **Uwaga agenta (D-114), zgoda z poprawką:** model czytelniejszy niż szczęście ze składników i łatwiejszy do strojenia (rzadkość i siła przedmiotu osobno); poprawka — pokazać procent Unique (przyjęta). Do pilnowania: słabe składniki później nie mogą być bezużyteczne (sprzedaż albo inne użycie).
+
+### D-284 Nowe pety Candy Sky zastępują stare; pet robi popis po wykluciu z jajka
+✅ zatwierdzona · gra / pety / animacje · 2026-12-15 · źródło: Paweł na czacie z agentem 15.12, po obejrzeniu filmów z gry („Dobra wgraj pety podmieniając stare i może ustawmy że PET wykonuje popis po wykluciu się z jajka jako animacja jakoś to tam wdrożmy bo inaczej nie widzę sensu kiedy ten popis miał by działać”) · zdecydował: Paweł 2026-12-15
+Gra: bc
+- **Pety:** piętnaście petów z jajek Lasu, Bagna i Dżungli w nowym wyglądzie wchodzi w miejsce starych ([[Pety leśnego jajka — arkusze obrotów (propozycja)]], [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]]).
+- **Popis po wykluciu:** epicki i legendarny pet po wyskoczeniu z jajka ląduje przed nim i robi swój popis z efektami.
+- **Robocze (agent):** zwykłe pety bez popisu robią w tym miejscu krótką psotę; popis epickich i legendarnych w spoczynku przy graczu (co 7–15 s) zostaje jak był.

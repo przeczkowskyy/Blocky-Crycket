@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 22:50 · Claude Code u Pawła (D-284: nowe pety zamiast starych, popis po wykluciu)
+- **Paweł (czat):** „Dobra wgraj pety podmieniając stare i może ustawmy że PET wykonuje popis po wykluciu się z jajka jako animacja”. Zapisane jako D-284.
+- **Pety:** piętnaście petów Candy Sky stoi w Studio w miejsce starych (`Workspace/PetyProba`). Gry nie publikowaliśmy.
+- **Popis po wykluciu:** nowy moduł `PetyProba/Moduly/PopisWyklucia` — pet ląduje na ziemi i robi popis z efektami (epicki, legendarny) albo psotę (reszta). Woła go nowa scenka jajek Candy (`src/client/WyklucieCandy.luau`, praca `jajka-candy` innej sesji Pawła, w toku). **Gracz zobaczy popis z efektami dopiero, gdy ta scenka wejdzie.** Stara scenka bez zmian.
+- **Próba modułu w Play:** 15 petów bez błędów; całość z zeskokiem trwa 2,8–4,0 s (zwykłe), 4,8–4,9 s (epickie), 5,2 s (legendarne). Próby w samej scence jajka jeszcze nie było.
+- Pliki: `swiat/pety_proba` (`zrodla/PopisWyklucia.luau`, `zbuduj.py`, `testy/film_petow.py --wyklucie`, `testy/test_petow.py`, PROJEKT.md). Notatki: [[Rejestr decyzji]], [[Zadania]], [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]].
+
 ## 2026-12-15 ok. 22:35 · Claude Code u Karola (D-283 wdrożona: składnik wybiera przedmiot, stałe szanse)
 - **Reguła w kodzie:** składniki nie dają szczęścia; rzadkość ze stałych szans Common 63,5 / Rare 25 / Epic 8,5 / Legendary 2,5 / Unique 0,5 % (liczby robocze z symulacji). Ochrona bez zmian. Najlepszy składnik wsadu (najdalsza kraina, potem pozycja 1–5 w krainie: trzy zwykłe gatunki w kolejności stref, rzadki potwór, Strażnik) wskazuje krainę i szczebel drabiny przedmiotów puli. Każda sztuka ponad 4 dodaje +4 % na następny szczebel (najwyżej 48 %). Poziom gracza jest górną granicą, także dla Unique (wariant A, przełącznik `drabina.uniqueBezLimitu`). Haczyk drzewka `DrzewkoKuzni_<rzadkość>` jest gotowy, ale węzłów jeszcze nie ma. Przepisy specjalne: pusta lista w ustawieniach.
 - **Symulacja** (`swiat/kuznia/symulacja_d283.py`, plansza `plansza_d283.py`): pierwszy Legendary po ok. 92 walkach (mediana). Wcześniej było ok. 383, a wariant (g) z pytania 224 dawał ok. 92. Pierwszy Epic po ok. 26 walkach. Rzut Legendary daje przedmiot legendarnego stopnia w ok. 40 % przypadków, bo pozostałe blokuje limit poziomu.

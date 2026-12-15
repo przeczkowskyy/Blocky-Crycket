@@ -13,7 +13,7 @@ kontenerem (zostaje tylko to, co niżej).
 
 Co powstaje (tylko w Workspace/PetyProba z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia —
 mapę bazaru tylko czyta promieniem w dół, żeby postawić tablicę zagrody na gruncie):
-  Moduly/DanePetow, Moduly/LogikaPetow, Moduly/RigPetow, Moduly/EfektyPetow, Moduly/Rigi/*   ModuleScript (zrodla/; dane i rigi
+  Moduly/DanePetow, Moduly/LogikaPetow, Moduly/RigPetow, Moduly/EfektyPetow, Moduly/PopisWyklucia, Moduly/Rigi/*   ModuleScript (zrodla/; dane i rigi
                                                                           wygenerowane przez dane_petow.py)
   SerwerPetow (RunContext = Server), KlientPetow (RunContext = Client)
   Zdalne/ZdarzeniaPetow             RemoteEvent ("wyklucie", "odmowa", "lista", "wybrany", "okno" do klienta;
@@ -59,6 +59,7 @@ SKRYPTY_STALE = [
     ("LogikaPetow.luau", "ModuleScript", "Moduly/LogikaPetow", None),
     ("RigPetow.luau", "ModuleScript", "Moduly/RigPetow", None),
     ("EfektyPetow.luau", "ModuleScript", "Moduly/EfektyPetow", None),
+    ("PopisWyklucia.luau", "ModuleScript", "Moduly/PopisWyklucia", None),
     ("SerwerPetow.server.luau", "Script", "SerwerPetow", "Server"),
     ("KlientPetow.client.luau", "Script", "KlientPetow", "Client"),
 ]
