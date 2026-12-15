@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 wieczór · Claude Code u Karola (publikacja wersji 1365: poradnik dla nowych graczy, questy, scenki na telefonie)
+- **Opublikowane:** wersja 1365 ze znacznikiem `2026-12-15 19:04:37 wydanie, publikacja`, potem próby przywrócone (kontrola w Studio zgodna). `publikacja_bc --sprawdz`: wszystkie pakiety gotowe; 22 zmienione skrypty `src/` w Studio zgodne z HEAD (porównanie przed wydaniem).
+- **W wydaniu:**
+  - poradnik v2 dla każdego nowego gracza (SKIP TUTORIAL, zapis w profilu, powrót po ponownym wejściu);
+  - pierwsze wykucie bez broni daje broń klasy (dla wszystkich);
+  - 21 nowych questów z roboczymi nagrodami;
+  - scenki i ekran walki na telefonie;
+  - prace Pawła do tej chwili (sprzedaż D-277, Diamenty W2 D-278, SKILLS D-279, jedna sakwa D-281, sekretny kamień #3b, Forest Gem #25 i in.).
+- **Pierwsza próba o 18:55 nie opublikowała:** skrypt Alt+P szukał okna Studio po nazwie „Blocky&Crycket”, a tytuł gry jest teraz „CatCraftia 🐾 Stwórz łupy SSS!” (zmiana Pawła przy nazwie i miniaturze; to ten sam numer miejsca). Okno szukane teraz po obu nazwach.
+- **Do decyzji Karola** (raport agenta poradnika `r-20261215-184136-47d6`):
+  - blokada jajek przed pierwszym wykuciem;
+  - łup kowala przed pierwszym wykuciem u graczy bez poradnika;
+  - szczęście początkującego do pierwszej broni;
+  - imię króla.
+
 ## 2026-12-15 wieczór · Claude Code u Pawła (pety Bagna i Dżungli w stylu Candy Sky)
 - **Paweł (czat):** „przerób też resztę petów zgodnie z tymi kryteriami co pety lasu, raportuj na telefon”. Wygląd, animacje i efekty to **propozycja** — Paweł jeszcze ich nie ocenił.
 - **Dziesięć petów** ma nowe modele według ikon z gry i nowe animacje: postój, chód, radość, wyklucie oraz psota (common, uncommon, rare) albo popis (epic, legendary). Wzrost petów i liczby w danych gry bez zmian.
