@@ -2,19 +2,23 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T19:28:58+01:00",
+ "aktualizacja": "2026-12-15T19:34:55+01:00",
  "prace": [
   {
    "id": "jajka-candy",
-   "tytul": "Jajka petow w stylu Candy: modele, potem scenka",
+   "tytul": "Jajka petow w stylu Candy: modele i scenka wyklucia",
    "stan": "w_toku",
-   "etap": "zgoda Pawla: wgranie modeli i scenka w Studio",
-   "start": "2026-12-15T00:51:11+01:00",
-   "koniec_szacowany": "2026-12-16T00:28:58+01:00",
-   "aktualizacja": "2026-12-15T19:28:58+01:00",
+   "start": "2026-12-15T19:34:55+01:00",
+   "koniec_szacowany": "2026-12-16T00:34:55+01:00",
+   "aktualizacja": "2026-12-15T19:34:55+01:00",
    "obszary": [
     "swiat/jajka_candy/**",
-    "studio:JajkaCandyPodglad"
+    "swiat/jajka_biomow/**",
+    "src/client/JajkoKoroweClient.client.luau",
+    "src/client/WyklucieCandy.luau",
+    "src/server/JajkoKorowe.server.luau",
+    "studio:JajkoKorowePodglad",
+    "studio:JajkaBiomowPodglad"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
@@ -54,9 +58,10 @@
    "id": "pustynia-szkic",
    "tytul": "Pustynia: szkic pasa offline",
    "stan": "w_toku",
+   "etap": "plan gotowy, generator w budowie",
    "start": "2026-12-15T19:23:10+01:00",
    "koniec_szacowany": "2026-12-15T22:23:10+01:00",
-   "aktualizacja": "2026-12-15T19:23:10+01:00",
+   "aktualizacja": "2026-12-15T19:31:02+01:00",
    "obszary": [
     "swiat/pustynia_pas"
    ],
