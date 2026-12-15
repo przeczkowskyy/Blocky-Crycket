@@ -19,6 +19,8 @@ tags: [produkcja, zadania]
   - [ ] Karol: jajko i łup kowala przed pierwszym wykuciem — blokować u wszystkich? (pytania w notatce poradnika); szczęście początkującego do pierwszej broni agent włączył 15.12 jako zabezpieczenie pustego startu (flaga `poczatek.do_pierwszej_broni` w `swiat/stan_gracza/dane.py`, wersja 1325) — do potwierdzenia albo wyłączenia · Karol · #wysoki #gra/bc
 
 - [ ] Paweł: ocenić pięć petów lasu na próbę `Workspace/PetyLasuProbaPodglad` (i sowę `PetSowaProbaPodglad`) — które wchodzą do gry w miejsce dzisiejszych, co poprawić · Paweł · #mały #gra/bc
+  - 2026-12-15: na polecenie Pawła powstała pełna wersja Candy Sky (modele, animacje, efekty epickiego i legendarnego) i stoi w grze w Studio zamiast dawnych petów lasu — do obejrzenia w Play; opis: [[Pety leśnego jajka — arkusze obrotów (propozycja)]]
+  - [ ] Sprawdzić nowe pety lasu na telefonie (płynność przy kilku graczach z jelonkiem) i w scence wyklucia jajka · agent Pawła · #średni #gra/bc
 - [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): sloty umiejętności w oknie ekwipunku — dziś 3 sloty wybiera się w drzewku (D-232); Karol: „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też są zakładane” · Paweł · #wysoki #gra/bc

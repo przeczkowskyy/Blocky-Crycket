@@ -41,6 +41,7 @@ local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DanePetow"))
 local L = require(moduly:WaitForChild("LogikaPetow"))
 local Rig = require(moduly:WaitForChild("RigPetow"))
+local Efekty = require(moduly:WaitForChild("EfektyPetow")) -- motywy efektów (15.12.2026): sowa i jelonek z lasu
 local folderRigow = moduly:WaitForChild("Rigi")
 local zdarzenia: RemoteEvent = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaPetow")
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
@@ -219,13 +220,28 @@ end
 -- dalej niż efekty_rzadkosci.zasieg od kamery folder wypada z miejsca (koszt na telefonie).
 local ER = D.efekty_rzadkosci
 local efekty = {} -- [uchwyt rigu] = efekt
-local POPIS_TRWA = { radosc = true, popis = true }
+local POPIS_TRWA = { radosc = true, popis = true, psota = true }
 
 local function trwaPopis(u): boolean -- jednorazowy klip (radość, popis) jeszcze leci — marsz go nie przerywa w miejscu
 	return POPIS_TRWA[u.klip] == true and not u.koniec
 end
 
-local function losZ(przedzial, domyslnie: number): number
+local losZ
+-- „psota”: krótki gest peta bez efektów (pety niższych rzadkości), co kilka–kilkanaście sekund w spoczynku
+local function krokPsoty(u, teraz: number)
+	if not u.dane.klipy.psota or u.klip ~= "spoczynek" then
+		return
+	end
+	local co = type(ER) == "table" and ER.psota_co_s or nil
+	if not u.psotaOd then
+		u.psotaOd = teraz + losZ(co, 12) * (0.3 + 0.7 * math.random())
+	elseif teraz >= u.psotaOd then
+		u.psotaOd = teraz + losZ(co, 12)
+		Rig.graj(u, "psota", 1, "spoczynek")
+	end
+end
+
+function losZ(przedzial, domyslnie: number): number
 	if type(przedzial) ~= "table" then
 		return domyslnie
 	end
@@ -282,6 +298,14 @@ local function nowyEfekt(u, petId: string, unoszenie: number?)
 	local r = L.rzadkosc(D, p.rzadkosc)
 	local kol = kolor(wl.kolor or (r and r.kolor) or "FFFFFF")
 	local H = (u.dane.wysokosc or 2.4) * u.skala
+	-- pet z własnym motywem (EfektyPetow): tu zostaje tylko rytm popisów, obraz robi moduł
+	local motyw = Efekty.nowy(wl.motyw, u, H)
+	if motyw then
+		local m = { u = u, H = H, ue = ue, wl = wl, motyw = motyw, orbity = {}, dymki = {}, widoczny = true, unoszenie = unoszenie or 0, uderzenie = -math.huge,
+			bylUderz = false, nastepny = os.clock() + losZ(ue.popis_co_s, 10) * 0.5 }
+		efekty[u] = m
+		return m
+	end
 	local folder = Instance.new("Folder")
 	folder.Name = "EfektRzadkosci"
 	folder.Parent = u.model
@@ -341,7 +365,10 @@ local function krokEfektu(e, teraz: number)
 	local ziemia = u.korzen.CFrame * CFrame.new(-h[1] * s, -h[2] * s - e.unoszenie, -h[3] * s)
 	local kamera = workspace.CurrentCamera
 	local widac = kamera == nil or (kamera.CFrame.Position - ziemia.Position).Magnitude < (ER.zasieg or 110)
-	if widac ~= e.widoczny then
+	if e.motyw then
+		e.widoczny = widac
+		Efekty.pokaz(e.motyw, widac)
+	elseif widac ~= e.widoczny then
 		e.widoczny = widac
 		e.folder.Parent = if widac then u.model else nil
 	end
@@ -357,6 +384,14 @@ local function krokEfektu(e, teraz: number)
 			e.bylUderz = true
 			e.uderzenie = teraz
 		end
+	end
+	if e.motyw then
+		local przed = nil
+		if u.klip == "popis" and not e.bylUderz then
+			przed = math.max((e.wl.uderzenie or 0.5) * Rig.dlugosc(u.dane, "popis") - u.t, 0)
+		end
+		Efekty.krok(e.motyw, { teraz = teraz, ziemia = ziemia, od = teraz - e.uderzenie, przed = przed, chod = u.klip == "chod" })
+		return
 	end
 	if not widac then
 		return
@@ -1510,6 +1545,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 	end
 	for u in animowane do
 		if u.model.Parent then
+			krokPsoty(u, t)
 			Rig.krok(u, dt)
 		end
 	end

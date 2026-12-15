@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (pety lasu w stylu Candy Sky: modele, animacje, efekty, skill)
+- Paweł: „ogarnijmy pety lasu w naszym nowym stylu candy sky dodając animacje / efekty, np. tym epickim i legendarnym… wypracuj sobie skilla”. Wygląd i liczby to **propozycja** (Paweł jeszcze nie ocenił), w Studio wdrożone, gra nieopublikowana.
+- **Modele i ruch:** pięć petów leśnego jajka zbudowanych na nowo według ikon 2D (`swiat/postacie/pety_lasu_candy.py`, 60–101 części); mrugają, mają nowe kości (kapelusz i latarenka sowy, korona jelonka, peleryna i głowa żołędzia, koło i flaga ślimaka). Żołądź, ślimak i lis robią w spoczynku „psotę” bez efektów.
+- **Efekty:** nowy moduł `swiat/pety_proba/zrodla/EfektyPetow.luau`. Glow Owl (Epic): świetliki ze smugami, latarenka, popis z falą i rojem. Grove Fawn (Legendary): wstęgi, łuna, kwiaty za kopytkami, popis z kryształami, dwiema falami, słupem światła i liśćmi. Pozostałe epickie i legendarne pety bez zmian.
+- **Kontrola:** 55 z 57 testów; dwa błędy nie wynikają z tej zmiany (brak plików GLB na komputerze Pawła; `test_4c`: liczby z silnika walki). Próba w Play (`testy/proba_efektow.py`): pokaz, popisy, marsz za graczem, konsola bez błędów PetyProba. Nie mierzone: FPS na telefonie. Nie sprawdzone w Play: scenka wyklucia z nowymi modelami.
+- **Test:** limit kości peta 12 → 13, klip `psota` i szósty moduł dopisane do `test_petow.py`. Pliki `wynik/` z Blendera (plansze, GLB) są sprzed zmiany.
+- **Skill** `.claude/skills/animacje-i-efekty/` (zasady, przepisy z liczbami, pułapki, źródła). Cofnięcie: `git revert` tego commita i `python -B swiat/pety_proba/zbuduj.py --skrypty`.
+- Praca Karola (`swiat/pety_proba`, `swiat/postacie`) zmieniona na podstawie D-275. Notatki: [[Pety leśnego jajka — arkusze obrotów (propozycja)]], [[Skille Claude do Roblox]], [[Zadania]].
+
 ## 2026-12-15 · Claude Code u Pawła (#33 / D-281 jedna sakwa — wdrożone)
 - Okno JEWELRY: jedna sakwa „Jewel Pouch” bez zakładek krain; nad sakwą „JEWELS FROM: FOREST (+ SWAMP + JUNGLE)” i warunek następnej krainy; cena = najwyższa odblokowana kraina (120 / 300 / 550); kraina sztuki losowana z odblokowanych; model w scence losowany z trzech; darmowa sakwa od Strażników to ta sama sakwa; stary zapis darmowych sakiew krain sumowany.
 - Krainy odblokowane z atrybutów `PokonalStraznikaLasu` / `PokonalStraznikaBagna` (te same co teleport, test zgodności z `teleport_chmury/krainy.json`).

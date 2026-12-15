@@ -1,0 +1,21 @@
+{
+ "id": "r-20261215-182145-0451",
+ "tytul": "Pety lasu w stylu Candy Sky: modele, animacje, efekty",
+ "opis_md": "Pięć petów z leśnego jajka ma nowe modele według ikon z gry, żywsze animacje i efekty. W grze w Studio, jeszcze nieopublikowane.\n\n**Co zobaczysz**\n- **Acorny, Mossy Snail, Leaf Fox:** mrugają, a co kilkanaście sekund robią psotę (miecz, buksujące koło, gonienie ogona). Bez efektów świetlnych.\n- **Glow Owl (Epic):** świetliki ze smugami. W popisie rozkłada skrzydła, kapelusz podskakuje, idzie fala światła.\n- **Grove Fawn (Legendary):** wstęgi i kwiaty za kopytkami. W popisie tupie, a z ziemi wyrastają kryształy, jest słup światła i liście.\n\n**Jak obejrzeć:** Play w Studio, kup leśne jajko i postój chwilę z petem. Popis jest co 7–15 sekund.\n\n**Czego nie sprawdziłem:** płynności na telefonie i sceny wyklucia z nowymi modelami.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-15T18:21:45+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pety leśnego jajka — arkusze obrotów (propozycja).md",
+   "etykieta": "Pety lasu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Czy w tym samym stylu robimy pety Bagna i Dżungli?",
+ "gra": "bc"
+}

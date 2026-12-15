@@ -20,6 +20,8 @@ tags: [technika, skille, claude]
 
 Pełne skróty commitów i teksty licencji są w `.claude/skills/LICENCJE-OBCE.md`.
 
+**Własny skill `animacje-i-efekty` (15.12.2026, polecenie Pawła):** klipy postaci i efekty w stylu Candy Sky — rytm efektu, drabina rzadkości, przepisy z liczbami, pułapki z naszych prób, podgląd w Studio bez Play. Wzorzec: pety lasu, [[Pety leśnego jajka — arkusze obrotów (propozycja)]].
+
 **Uwagi do używania:**
 - Kalkulator tempa ekonomii (`balance.luau`) i jego testy wymagają Lune. Nie mamy go zainstalowanego, a w [[Narzędzia i skille do Roblox]] ma status „PÓŹNIEJ”. Skill zawiera zdanie „zainstaluj Lune”, więc Claude ma najpierw zapytać. Bez Lune działają wzory, wzorce kodu serwera i sam `economy_math.luau` (czysty Luau, działa w Studio).
 - Skille wspominają siostrzane skille, których nie instalowaliśmy (`roblox-security`, `roblox-input`, `roblox-analytics`, `roblox-luau-patterns`, `roblox-datastores`, `roblox-ui`). To tylko odsyłacze. Zamienniki: `roblox-networking` zamiast `roblox-security`, `roblox-data` zamiast `roblox-datastores`, `roblox-gui` zamiast `roblox-ui`.

@@ -335,14 +335,16 @@ class TestModeli(unittest.TestCase):
             # 29.11.2026 (Paweł: animacje rzadkich petów): epickie i legendarne mają też „popis” (bez pętli) — gra
             # puszcza go co kilka sekund w spoczynku razem z efektem rzadkości (efekty_rzadkosci w ustawieniach)
             rzadki = p["rzadkosc"] in ("epicki", "legendarny")
-            self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie"} | ({"popis"} if rzadki else set()),
-                             p["id"])
+            # 15.12.2026 (pety lasu w stylu Candy Sky): niższe rzadkości z lasu mają „psotę” — gest bez efektów
+            psotny = p["id"] in ("zoledziak", "mchowy_slimak", "lisciolis")
+            self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie"} | ({"popis"} if rzadki else set())
+                             | ({"psota"} if psotny else set()), p["id"])
             self.assertTrue(R["klipy"]["spoczynek"]["petla"] and R["klipy"]["chod"]["petla"])
             self.assertFalse(R["klipy"]["wyklucie"]["petla"] or R["klipy"]["radosc"]["petla"])
             if rzadki:
                 self.assertFalse(R["klipy"]["popis"]["petla"], p["id"])
             self.assertLessEqual(len(R["czesci"]), LIMIT_CZESCI_PETA, "%s: za dużo części dla peta przy graczu" % p["id"])
-            self.assertLessEqual(len(R["kosci"]), 12, p["id"])
+            self.assertLessEqual(len(R["kosci"]), 13, p["id"])        # 13 od 15.12.2026: powieki i latarenka / korona
             self.assertIsNotNone(R["glowa"], p["id"])
             self.assertTrue(1.4 <= R["wysokosc"] <= 3.4, (p["id"], R["wysokosc"]))
         # 26.11.2026: rigów jajek z klocków nie ma (jajka mają scenkę Pawła) — tylko pety
@@ -1456,7 +1458,7 @@ class TestKontroli(unittest.TestCase):
         bledy, parser = SLP.sprawdz_pliki(SLP.pliki_pakietu(), wypisz=lambda *_: None)
         self.assertTrue(parser)
         self.assertEqual(bledy, [])
-        self.assertEqual(len(SLP.pliki_pakietu()), 5 + len(U["pety"]))   # od 26.11.2026 bez rigów jajek
+        self.assertEqual(len(SLP.pliki_pakietu()), 6 + len(U["pety"]))   # od 26.11.2026 bez rigów jajek, od 15.12 EfektyPetow
 
     def test_7b_kontrola_wykrywa_bledy(self):
         zly = 'if not game:GetService("RunService"):IsStudio() then\n\treturn {}\nend\nlocal L = {}\nlocal x = workspace\nreturn L\n'

@@ -21,6 +21,7 @@ według nazwy i położenia części, bez efektów rzadkości z podglądu, któr
 import json
 import os
 
+from swiat.postacie import pety_lasu_candy
 from swiat.postacie.biblioteka.postac import Postac, macierz_obrotu
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -51,34 +52,8 @@ PETY = {
         ("LapaPrzodL", "Tulow", (1.0, 2.5, 1.5)), ("LapaTylL", "Tulow", (1.0, 2.5, -1.7)),
         ("LapaPrzodP", "Tulow", (-1.0, 2.5, 1.5)), ("LapaTylP", "Tulow", (-1.0, 2.5, -1.7)),
         ("Ogon", "Tulow", (0, 4.0, -2.5)), ("OgonKoniec", "Ogon", (0.3, 6.8, -4.1))]},
-    # --- jajko Lasu (29.11.2026, Karol: „niechaj wgra wszystkie te pety…”; podgląd Pawła tools/studio/pet_lasu_podglad.luau,
-    # „wersja 1”; dane: tools/pety_przebudowa_eksport.py las). Kości i klipy jak w dotychczasowych modelach.
-    "zoledziak": {"wysokosc": 2.4, "glowa": "Czapka", "kosci": [
-        ("Tulow", "Root", (0, 1.3, 0)), ("Czapka", "Tulow", (0, 4.9, 0)), ("Ogonek", "Czapka", (0.25, 6.7, 0)),
-        ("RekaL", "Tulow", (1.85, 3.75, 0.25)), ("NogaL", "Tulow", (0.8, 1.35, 0)),
-        ("RekaP", "Tulow", (-1.85, 3.65, 0.4)), ("NogaP", "Tulow", (-0.8, 1.35, 0))]},
-    "mchowy_slimak": {"wysokosc": 2.6, "glowa": "Muszla", "kosci": [
-        ("Cialo", "Root", (0, 0.6, 0)), ("Glowa", "Cialo", (0, 2.6, 2.1)),
-        ("CzulekL", "Glowa", (0.95, 5.2, 2.2)), ("CzulekP", "Glowa", (-0.95, 5.2, 2.2)),
-        ("Muszla", "Cialo", (0, 1.3, -0.9)), ("Grzybek", "Muszla", (0.4, 5.3, -1.5))]},
-    "lisciolis": {"wysokosc": 2.55, "glowa": "Glowa", "kosci": [
-        ("Tulow", "Root", (0, 2.2, 0)), ("Glowa", "Tulow", (0, 3.7, 1.4)),
-        ("UchoL", "Glowa", (1.25, 6.4, 1.5)), ("LapaPrzodL", "Tulow", (0.95, 1.9, 1.25)),
-        ("LapaTylL", "Tulow", (0.95, 1.9, -1.25)), ("UchoP", "Glowa", (-1.25, 6.4, 1.5)),
-        ("LapaPrzodP", "Tulow", (-0.95, 1.9, 1.25)), ("LapaTylP", "Tulow", (-0.95, 1.9, -1.25)),
-        ("Ogon", "Tulow", (0, 2.9, -1.9)), ("OgonLisc", "Ogon", (0, 5.0, -4.1))]},
-    "swietlikowka": {"wysokosc": 3.3, "glowa": "Glowa", "kosci": [
-        ("Tulow", "Root", (0, 1.2, 0)), ("Glowa", "Tulow", (0, 3.8, 0)),
-        ("PiorkoL", "Glowa", (1.65, 6.6, 0)), ("SkrzydloL", "Tulow", (1.5, 3.3, -0.4)),
-        ("PiorkoP", "Glowa", (-1.65, 6.6, 0)), ("SkrzydloP", "Tulow", (-1.5, 3.3, -0.4)),
-        ("Swietlik1", "Tulow", (0, 4.0, 0.3)), ("Swietlik2", "Tulow", (0, 4.0, 0.3)),
-        ("Swietlik3", "Tulow", (0, 4.0, 0.3))]},
-    "jelonek_gaju": {"wysokosc": 3.25, "glowa": "Poroze", "kosci": [
-        ("Tulow", "Root", (0, 3.6, 0)), ("Szyja", "Tulow", (0, 4.8, 1.3)), ("Glowa", "Szyja", (0, 6.3, 2.1)),
-        ("UchoL", "Glowa", (1.7, 7.95, 2.1)), ("NogaPrzodL", "Tulow", (0.8, 3.3, 1.35)),
-        ("NogaTylL", "Tulow", (0.8, 3.3, -1.35)), ("UchoP", "Glowa", (-1.7, 7.95, 2.1)),
-        ("NogaPrzodP", "Tulow", (-0.8, 3.3, 1.35)), ("NogaTylP", "Tulow", (-0.8, 3.3, -1.35)),
-        ("Poroze", "Glowa", (0, 8.8, 2.2)), ("Ogonek", "Tulow", (0, 4.5, -2.0))]},
+    # --- jajko Lasu: od 15.12.2026 (Paweł: „pety lasu w naszym nowym stylu candy sky”) bryły, kości i klipy z jednego
+    # pliku pety_lasu_candy.py (dopisane niżej); wcześniej podgląd tools/studio/pet_lasu_podglad.luau z 29.11
     # --- jajko Bagna (29.11.2026; podgląd Pawła według arkuszy assets/refs/pety_bagno/, tools/studio/pety_bagna_podglad.luau;
     # dane: tools/pety_przebudowa_eksport.py bagno). Ręce pałkusia na tułowiu (w arkuszu wyrastają z zielonego ciała),
     # liść lilii żółwika na głowie (Kwiat → Glowa) — reszta kości i rodziców jak dotąd.
@@ -107,6 +82,9 @@ PETY = {
         ("LapaP", "Tulow", (-1.8, 4.4, 0.4)), ("NogaP", "Tulow", (-0.85, 1.3, 0.05)),
         ("Ogon", "Tulow", (-0.7, 1.0, -0.9)), ("Ogon2", "Ogon", (-3.3, 1.7, -0.5)), ("Perla", "Tulow", (0, 3.3, 2.15))]},
 }
+
+for _id, _o in pety_lasu_candy.PETY.items():
+    PETY[_id] = {k: _o[k] for k in ("wysokosc", "glowa", "kosci")}
 
 
 def plik(pet_id):
@@ -176,6 +154,9 @@ def zbuduj(pet_id, nazwa, klipy, paleta=None):
     tulow = opis["kosci"][0][0]
     p.zaczep("RootAttachment", tulow, (0, -stawy[tulow][1], 0))
     p.zaczep("GlowaAttachment", opis["glowa"], (0, opis["wysokosc"] + 0.25 - stawy[opis["glowa"]][1], 0))
-    klipy(p)
+    if pet_id in pety_lasu_candy.KLIPY:
+        pety_lasu_candy.KLIPY[pet_id](p, sk)      # klipy pod nowe kości (stare _klipy zostają dla starych klocków)
+    else:
+        klipy(p)
     p.ustaw_poze_renderu("spoczynek", 12)
     return p

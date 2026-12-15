@@ -420,6 +420,7 @@ return {
 	},
 	rozmiar_w_swiecie = { mnoznik = 1.3 },
 	efekty_rzadkosci = {
+		psota_co_s = { 9, 16 },
 		zasieg = 110,
 		dymek_obraz = "rbxassetid://105383434661458",
 		epicki = {
@@ -453,10 +454,10 @@ return {
 			popis_co_s = { 7, 11 },
 		},
 		pety = {
-			swietlikowka = { kolor = "D6FF6E", uderzenie = 0.43 },
+			swietlikowka = { kolor = "FFE27A", uderzenie = 0.42, motyw = "swietliki" },
 			ognik = { kolor = "7EECAA", uderzenie = 0.38 },
 			posazek = { kolor = "40E0D6", uderzenie = 0.62 },
-			jelonek_gaju = { kolor = "FFE282", uderzenie = 0.33 },
+			jelonek_gaju = { kolor = "FFD257", uderzenie = 0.56, motyw = "krysztaly" },
 			perlowa_wydra = { kolor = "FFC8DC", uderzenie = 0.33 },
 			jaguarek = {
 				kolor = "6EECD6",
@@ -2970,5 +2971,5 @@ return {
 			{ s = -1, premia = "5", wynik = 0 },
 		},
 	},
-	skrot = "8353b6ee96a2",
+	skrot = "51e51c86b2f9",
 }

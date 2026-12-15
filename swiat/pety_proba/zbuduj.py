@@ -13,7 +13,7 @@ kontenerem (zostaje tylko to, co niżej).
 
 Co powstaje (tylko w Workspace/PetyProba z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia —
 mapę bazaru tylko czyta promieniem w dół, żeby postawić tablicę zagrody na gruncie):
-  Moduly/DanePetow, Moduly/LogikaPetow, Moduly/RigPetow, Moduly/Rigi/*   ModuleScript (zrodla/; dane i rigi
+  Moduly/DanePetow, Moduly/LogikaPetow, Moduly/RigPetow, Moduly/EfektyPetow, Moduly/Rigi/*   ModuleScript (zrodla/; dane i rigi
                                                                           wygenerowane przez dane_petow.py)
   SerwerPetow (RunContext = Server), KlientPetow (RunContext = Client)
   Zdalne/ZdarzeniaPetow             RemoteEvent ("wyklucie", "odmowa", "lista", "wybrany", "okno" do klienta;
@@ -58,6 +58,7 @@ SKRYPTY_STALE = [
     ("DanePetow.luau", "ModuleScript", "Moduly/DanePetow", None),
     ("LogikaPetow.luau", "ModuleScript", "Moduly/LogikaPetow", None),
     ("RigPetow.luau", "ModuleScript", "Moduly/RigPetow", None),
+    ("EfektyPetow.luau", "ModuleScript", "Moduly/EfektyPetow", None),
     ("SerwerPetow.server.luau", "Script", "SerwerPetow", "Server"),
     ("KlientPetow.client.luau", "Script", "KlientPetow", "Client"),
 ]
@@ -73,12 +74,12 @@ INNE = [
 
 def skrypty():
     """Lista (plik względem zrodla/, klasa, ścieżka w kontenerze, RunContext) — stałe + jeden moduł na rig."""
-    w = list(SKRYPTY_STALE[:3])
+    w = list(SKRYPTY_STALE[:4])
     rigi = sorted(os.listdir(os.path.join(ZRODLA, "rigi"))) if os.path.isdir(os.path.join(ZRODLA, "rigi")) else []
     for plik in rigi:
         if plik.endswith(".luau"):
             w.append(("rigi/" + plik, "ModuleScript", "Moduly/Rigi/" + plik[:-5], None))
-    return w + list(SKRYPTY_STALE[3:])
+    return w + list(SKRYPTY_STALE[4:])
 
 
 NAGLOWEK_MIEJSCA = ('if game.PlaceId ~= __MIEJSCE__ then return "STOP: inne miejsce (PlaceId " .. tostring(game.PlaceId) .. ")" end\n'

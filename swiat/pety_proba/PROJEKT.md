@@ -141,6 +141,13 @@ i — u jaguara — dymek „ROAR!”, po nim „mew”. Ten sam popis pet robi 
 (`src/client/JajkoKoroweClient.client.luau`). Pospolite, zwykłe i rzadkie pety — tylko ruch. Dalej niż 110 studów
 od kamery efekt się chowa.
 
+**Motywy efektów (15.12.2026, Paweł: pety lasu w stylu Candy Sky, propozycja):** pet z polem `motyw`
+w `efekty_rzadkosci.pety` dostaje własny zestaw z `zrodla/EfektyPetow.luau` zamiast kręgu i kulek: `swietliki`
+(Glow Owl), `krysztaly` (Grove Fawn). Rytm popisów dalej trzyma `KlientPetow`. Pety z klipem `psota` (Acorny, Mossy
+Snail, Leaf Fox) robią go w spoczynku co `psota_co_s` sekund, bez efektów. Modele, kości i klipy pięciu petów lasu:
+`swiat/postacie/pety_lasu_candy.py`. Podgląd w Edit: `podglad_candy.py`, `plansza_klipow.py`; próba w Play:
+`testy/proba_efektow.py`. Jak robić następne: skill `.claude/skills/animacje-i-efekty/SKILL.md`.
+
 ## Skille petów (D-101): różne premie i żywioły (18.11, liczby — propozycja)
 
 **D-101** (zatwierdzona w rejestrze: Karol, potwierdził Paweł, 17.11): pety dają różne premie — doświadczenie, Złoto,
@@ -545,7 +552,7 @@ a zagroda pokazuje ten sam napis — bez błędów.
 | `ustawienia.json` | jedyne źródło: pety, skille, rzadkości, **jajka** (pula, cena, model, stanowisko, punkt E, atrybuty), licznik ceny, teksty, czasy |
 | `dane_petow.py` | generator `zrodla/DanePetow.luau` i `zrodla/rigi/*.luau` (rigi petów z modeli `swiat/postacie`, szanse i cena z kalkulatora, zagroda z mapy bazaru, ceny sprzedaży ze sprawdzeniem zwrotu; od 26.11 bez inkubatorów); `--sprawdz` |
 | `logika_petow.py` | lustro `zrodla/LogikaPetow.luau` (cena, licznik osobny / wspólny, losowanie, jajko peta i biomu, teksty, zagroda, decyzja serwera, sprzedaż i napis Rybek/s) |
-| `zrodla/SerwerPetow.server.luau`, `KlientPetow.client.luau`, `RigPetow.luau` | serwer, klient, budowa petów z klocków i klipy przez Motor6D |
+| `zrodla/SerwerPetow.server.luau`, `KlientPetow.client.luau`, `RigPetow.luau`, `EfektyPetow.luau` | serwer, klient, budowa petów z klocków i klipy przez Motor6D, motywy efektów |
 | `ekonomia_jajek.py` | kiedy gracz kupi kolejne jajka (tabele wyżej; `--biom bagno`) |
 | `skille_petow.py` | wpływ skilli petów (D-101) na walki: szansa wygranej ze strażnikami (Gaj, Topiel, Wąż Stu Lian), czas przejścia trzech biomów, Złoto na minutę |
 | `swiat/postacie/ananasik.py`, `leniwczyk.py`, `tukanik.py`, `posazek.py`, `jaguarek.py`, `jajko_dzungli.py` | modele Dżungli (jajko + inkubator: totem ruin, tablica) |

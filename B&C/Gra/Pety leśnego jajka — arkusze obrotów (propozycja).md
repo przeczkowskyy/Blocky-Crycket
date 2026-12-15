@@ -30,5 +30,20 @@ Folder `assets/refs/pety_las/`:
 - **Świetlikówka:** latarenka to lampion zawieszony na brzuszku (dziś świecący brzuszek), świetliki po bokach.
 - **Jelonek Gaju:** kryształowe poroże w kwiatkach, wianek z zielonym klejnotem, złote kopytka, białe cętki na grzbiecie.
 
+## Wersja Candy Sky (15.12.2026, propozycja, wdrożona w Studio)
+Polecenie Pawła z 15.12. Wzorem są teraz ikony 2D z okien gry (`assets/processed/PetyIkony2D`), nie arkusze powyżej.
+
+| Pet | Rzadkość | Charakter | Efekt |
+|---|---|---|---|
+| Acorny | Common | walczy z powietrzem drewnianym mieczem | brak |
+| Mossy Snail | Uncommon | buksuje kołem i rusza z piskiem | brak |
+| Leaf Fox | Rare | goni własny ogon | brak |
+| Glow Owl | Epic | popis „Firefly Glow”: rozkłada skrzydła, kapelusz podskakuje | świetliki ze smugami, latarenka, fala i rój |
+| Grove Fawn | Legendary | popis „Crystal Bloom”: staje dęba i tupie | wstęgi, łuna, kwiaty w marszu, kryształy, dwie fale, słup światła, liście |
+
+- Modele i klipy: `swiat/postacie/pety_lasu_candy.py`. Efekty: `swiat/pety_proba/zrodla/EfektyPetow.luau`, ustawienia `efekty_rzadkosci` w `swiat/pety_proba/ustawienia.json`.
+- Zrzuty: `swiat/pety_proba/klatki/candy_popis_jelonka.jpg`, `candy_jelonek_za_graczem.jpg`.
+- Do zrobienia: ocena Pawła, sprawdzenie na telefonie, scenka wyklucia z nowymi modelami.
+
 ## Powiązane
 - [[Pety]] · [[Pytania otwarte]] · [[Dziennik zmian]]
