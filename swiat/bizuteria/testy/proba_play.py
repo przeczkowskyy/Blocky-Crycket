@@ -5,9 +5,10 @@ zapis postępu nietknięty, gracz świeży w pamięci).
 
     python -B swiat/bizuteria/testy/proba_play.py [--studio <id>]
 
-B01 start serwera (ZgodnoscLogiki, ReplicatedStorage/Bizuteria) · B02 klient „stan” · B03 złe wejścia i daleko od maga
-B04 x10 w Lesie przy magu (gwarancja Epic, Rybki zabrane = koszt) · B05 „zaloz” → wpis Modyfikatory źródła bizuteria
-B06 darmowa sakwa od Strażnika · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
+B01 start serwera (ZgodnoscLogiki, ReplicatedStorage/Bizuteria) · B02 klient „stan” (D-281: jedna sakwa, świeży gracz
+— pula tylko Las, cena leśna) · B03 złe wejścia (stary kształt z krainą) i daleko od maga · B04 x10 przy magu (gwarancja
+Epic, Rybki zabrane = koszt, sztuki z puli) · B05 „zaloz” → wpis Modyfikatory źródła bizuteria · B06 darmowa sakwa od
+Strażnika · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
 """
 import argparse
 import json
@@ -44,11 +45,14 @@ end
 return js({ ok = false })''',
     "stan": KL + '''
 local s = w("stan")
-return js({ ok = s.ok, katalog = s.katalog and #s.katalog, krainy = s.krainy, szanse = s.szanse and #s.szanse,
-	rybki = s.rybki, egz = s.egzemplarze and #s.egzemplarze })''',
+local otwarte = {}
+for _, k in (s.sakwa and s.sakwa.krainy) or {} do if k.odblokowana then table.insert(otwarte, k.id) end end
+return js({ ok = s.ok, katalog = s.katalog and #s.katalog, sakwa = s.sakwa, otwarte = otwarte, szanse = s.szanse and #s.szanse,
+	rybki = s.rybki, egz = s.egzemplarze and #s.egzemplarze, lasu = g:GetAttribute("PokonalStraznikaLasu"),
+	bagna = g:GetAttribute("PokonalStraznikaBagna") })''',
     "zle": KL + '''
-return js({ daleko = w("otworz", "las", 1), zlaKraina = w("otworz", "mars", 1), zleIle = w("otworz", "las", 3),
-	zlaAkcja = w("kradnij"), nadmiar = w("otworz", "las", 1, "legendary") })''',
+return js({ daleko = w("otworz", 1), staryKsztalt = w("otworz", "las", 1), zleIle = w("otworz", 3),
+	zlaAkcja = w("kradnij"), nadmiar = w("otworz", 1, "legendary"), darmowaZKraina = w("darmowa", "las") })''',
     "przygotuj": H + '''
 local B = workspace.Bizuteria
 local M = require(B.Moduly.DaneBizuterii).mag
@@ -64,10 +68,10 @@ task.wait(0.5)
 return js({ ok = true, nagroda = n, rybki = g:GetAttribute("Gold"), punkt = tostring(p) })''',
     "x10": KL + '''
 local przed = g:GetAttribute("Gold")
-local r = w("otworz", "las", 10)
+local r = w("otworz", 10)
 task.wait(0.3)
 local wyn = {}
-for _, x in r.wyniki or {} do table.insert(wyn, x.rzadkosc .. ":" .. x.id .. ":+" .. tostring(x.plus)) end
+for _, x in r.wyniki or {} do table.insert(wyn, x.rzadkosc .. ":" .. x.id .. ":+" .. tostring(x.plus) .. ":" .. tostring(x.kraina)) end
 return js({ ok = r.ok, powod = r.powod, tekst = r.tekst, koszt = r.koszt, zwrot = r.zwrot, przed = przed,
 	po = g:GetAttribute("Gold"), rybkiOdp = r.rybki, wyniki = wyn, pierwszy = r.wyniki and r.wyniki[1] })''',
     "zaloz": KL + '''
@@ -85,10 +89,10 @@ local B = workspace.Bizuteria.Sygnaly.SterowanieSerwera
 return js(B:Invoke("daj_darmowa", g, "straznik_lasu"))''',
     "darmowa": KL + '''
 local przed = g:GetAttribute("Gold")
-local r = w("darmowa", "las")
+local r = w("darmowa")
 local s = w("stan")
 return js({ ok = r.ok, powod = r.powod, koszt = r.koszt, darmowe = r.darmowe, przed = przed, po = g:GetAttribute("Gold"),
-	wynik = r.wyniki and r.wyniki[1] and r.wyniki[1].id, krainy = s.krainy })''',
+	wynik = r.wyniki and r.wyniki[1] and r.wyniki[1].id, sakwa = s.sakwa })''',
 }
 
 
@@ -138,18 +142,26 @@ def main():
             if not c.get("ok"):
                 raise RuntimeError("serwer biżuterii nie wstał")
             sn = luau("stan", "Client")
-            ocen("B02 stan", sn.get("ok") and sn.get("katalog") == 33 and len(sn.get("krainy") or []) == 3
-                 and sn.get("szanse") == 5, json.dumps(sn, ensure_ascii=False))
+            # pula zależy od atrybutów gracza w tej próbie (świeży gracz: tylko Las)
+            pula = ["las"] + (["bagno"] if sn.get("lasu") is True else []) + (["dzungla"] if sn.get("bagna") is True else [])
+            ceny = {"las": 120, "bagno": 300, "dzungla": 550}
+            sak = sn.get("sakwa") or {}
+            ocen("B02 stan", sn.get("ok") and sn.get("katalog") == 33 and len(sak.get("krainy") or []) == 3
+                 and sn.get("otwarte") == pula and sak.get("cena") == ceny[pula[-1]] and sn.get("szanse") == 5,
+                 json.dumps(sn, ensure_ascii=False))
             zl = luau("zle", "Client")
-            oczek = {"daleko": "za_daleko_mag", "zlaKraina": "zle_argumenty", "zleIle": "zle_argumenty",
-                     "zlaAkcja": "zla_akcja", "nadmiar": "zle_argumenty"}
+            oczek = {"daleko": "za_daleko_mag", "staryKsztalt": "zle_argumenty", "zleIle": "zle_argumenty",
+                     "zlaAkcja": "zla_akcja", "nadmiar": "zle_argumenty", "darmowaZKraina": "zle_argumenty"}
             pw = {k: (zl.get(k) or {}).get("powod") for k in oczek}
             ocen("B03 złe wejścia", pw == oczek, json.dumps(pw))
             pr = luau("przygotuj", "Server")
             x = luau("x10", "Client")
             rz = [w.split(":")[0] for w in x.get("wyniki") or []]
+            kr = [w.split(":")[3] for w in x.get("wyniki") or []]
             ocen("B04 x10", x.get("ok") and len(rz) == 10 and any(r in ("epic", "legendary", "unique") for r in rz)
-                 and x.get("koszt") == 1080 - (x.get("zwrot") or 0) and (x.get("przed") or 0) - (x.get("po") or 0) == x.get("koszt"),
+                 and all(k in pula for k in kr)
+                 and x.get("koszt") == 9 * ceny[pula[-1]] - (x.get("zwrot") or 0)
+                 and (x.get("przed") or 0) - (x.get("po") or 0) == x.get("koszt"),
                  json.dumps({k: x.get(k) for k in ("koszt", "zwrot", "przed", "po", "wyniki", "powod", "tekst")}, ensure_ascii=False)
                  + " | rybki po nagrodzie: %s" % pr.get("rybki"))
             zz = luau("zaloz", "Client")

@@ -34,6 +34,8 @@ except Exception:  # noqa: BLE001
 
 D = DANE.podstawa()
 ZRODLA = os.path.join(PAKIET, "zrodla")
+KR = D["kolejnoscKrain"]
+LAS, LAS_BAGNO, WSZYSTKIE = KR[:1], KR[:2], list(KR)   # pule sakwy (D-281)
 
 
 def czytaj(n):
@@ -60,9 +62,9 @@ class TestDanych(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(REPO, "assets", "processed", "Bizuteria", p["id"] + ".png")), p["id"])
 
     def test_ceny(self):
-        self.assertEqual(L.koszt(D, "las", 1), 120)
-        self.assertEqual(L.koszt(D, "las", 10), 1080)
-        self.assertEqual(L.koszt(D, "dzungla", 2), 1100)
+        self.assertEqual(L.koszt(D, LAS, 1), 120)
+        self.assertEqual(L.koszt(D, LAS, 10), 1080)
+        self.assertEqual(L.koszt(D, WSZYSTKIE, 2), 1100)
 
 
 class TestRegul(unittest.TestCase):
@@ -77,11 +79,11 @@ class TestRegul(unittest.TestCase):
     def test_gwarancja_x10(self):
         r = random.Random(2)
         for _ in range(3000):
-            _d, w, _z = L.otworz(D, L.nowe(D), "las", 10, [r.random() for _ in range(50)], 0)
+            _d, w, _z = L.otworz(D, L.nowe(D), r.choice((LAS, LAS_BAGNO, WSZYSTKIE)), 10, [r.random() for _ in range(60)], 0)
             self.assertTrue(any(x["rzadkosc"] in ("epic", "legendary", "unique") for x in w))
 
     def test_laczenie(self):
-        d, w, z = L.otworz(D, L.nowe(D), "las", 10, [0.01] * 50, 0)
+        d, w, z = L.otworz(D, L.nowe(D), LAS, 10, [0.01] * 60, 0)
         e = L.egzemplarzId(d, "BizN01")
         self.assertEqual(e["plus"], 5)
         self.assertEqual(z, 3 * 60)  # trzy duplikaty po +5 = 3 × połowa ceny
@@ -89,14 +91,14 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(len({x["id"] for x in d["egzemplarze"]}), len(d["egzemplarze"]))
 
     def test_lepszy_zostaje(self):
-        d, _w, _z = L.otworz(D, L.nowe(D), "las", 1, [0.01, 0.01, 0.0, 0.0, 0.0], 0)
-        d, _w, _z = L.otworz(D, d, "dzungla", 1, [0.01, 0.01, 0.999, 0.0, 0.0], 0)
+        d, _w, _z = L.otworz(D, L.nowe(D), LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.5], 0)
+        d, _w, _z = L.otworz(D, d, WSZYSTKIE, 1, [0.01, 0.01, 0.999, 0.0, 0.0, 0.999], 0)
         e = L.egzemplarzId(d, "BizN01")
         self.assertEqual((e["kraina"], e["oceny"]["LUCK"], e["plus"]), ("dzungla", "SSS", 1))
         self.assertEqual(L.wartosci(D, e)[0]["wartosc"], 18)  # 9 × 1 × 2
 
     def test_mod(self):
-        d, _w, _z = L.otworz(D, L.nowe(D), "dzungla", 1, [0.999, 0.99, 0.0, 0.0, 0.0], 0)  # Unique talizman
+        d, _w, _z = L.otworz(D, L.nowe(D), WSZYSTKIE, 1, [0.999, 0.99, 0.0, 0.0, 0.0, 0.999], 0)  # Unique talizman
         e = d["egzemplarze"][0]
         self.assertEqual(e["id"], "BizT11")
         ok, d = L.zaloz(D, d, e["uid"])
@@ -112,7 +114,120 @@ class TestRegul(unittest.TestCase):
                          "zalozone": {"Ring": "a", "Amulet": "a"}, "darmowe": {"las": 999}})
         self.assertEqual(len(c["egzemplarze"]), 1)
         self.assertEqual(c["zalozone"], {"Ring": "a"})
-        self.assertEqual(c["darmowe"]["las"], D["limity"]["darmoweMaks"])
+        self.assertEqual(c["darmowe"], D["limity"]["darmoweMaks"])
+
+
+# ------------------------------------------------------------------------------------------------ jedna sakwa (D-281)
+class TestJednejSakwy(unittest.TestCase):
+    A_BAGNO = D["krainy"][KR[1]]["atrybut"]
+    A_DZUNGLA = D["krainy"][KR[2]]["atrybut"]
+
+    def test_odblokowane_z_atrybutow(self):
+        self.assertEqual((self.A_BAGNO, self.A_DZUNGLA), ("PokonalStraznikaLasu", "PokonalStraznikaBagna"))
+        self.assertEqual(L.odblokowane(D, {}), ["las"])
+        self.assertEqual(L.odblokowane(D, {self.A_BAGNO: True}), ["las", "bagno"])
+        self.assertEqual(L.odblokowane(D, {self.A_BAGNO: True, self.A_DZUNGLA: True}), ["las", "bagno", "dzungla"])
+        self.assertEqual(L.odblokowane(D, {self.A_BAGNO: 1, self.A_DZUNGLA: "true"}), ["las"])  # tylko true
+        self.assertEqual(L.odblokowane(D, None), ["las"])
+
+    def test_to_samo_zrodlo_co_teleport(self):
+        """Atrybut odblokowania każdej krainy = odblokowanie.atrybut_gracza teleportu (jedno źródło prawdy)."""
+        import json
+        with open(os.path.join(REPO, "swiat", "teleport_chmury", "krainy.json"), encoding="utf-8") as f:
+            tp = {k["id"]: k for k in json.load(f)["krainy"]}
+        for k in KR:
+            K, T = D["krainy"][k], tp[k]
+            if T.get("od_poczatku"):
+                self.assertNotIn("atrybut", K, k)
+            else:
+                self.assertEqual(K.get("atrybut"), T["odblokowanie"]["atrybut_gracza"], k)
+
+    def test_cena_najwyzszej_krainy(self):
+        ceny = {k: D["krainy"][k]["cena"] for k in KR}
+        self.assertEqual([L.cenaSakwy(D, p) for p in (LAS, LAS_BAGNO, WSZYSTKIE)], [ceny["las"], ceny["bagno"], ceny["dzungla"]])
+        self.assertEqual(L.cenaSakwy(D, ["las", "dzungla"]), ceny["dzungla"])
+        for p in (LAS, LAS_BAGNO, WSZYSTKIE):
+            for ile in D["otwarcia"]["ile"]:
+                self.assertEqual(L.koszt(D, p, ile), L.cenaSakwy(D, p) * D["otwarcia"]["placone"][str(ile)], (p, ile))
+        self.assertEqual(L.koszt(D, LAS_BAGNO, 10), 9 * 300)
+
+    def test_pula_rosnie_z_krainami(self):
+        r = random.Random(281)
+        for p in (LAS, LAS_BAGNO, WSZYSTKIE):
+            n = {k: 0 for k in KR}
+            for _ in range(300):
+                _d, wy, _z = L.otworz(D, L.nowe(D), p, 10, [r.random() for _ in range(60)], 0)
+                for x in wy:
+                    n[x["kraina"]] += 1
+                    self.assertIn(x["kraina"], p)
+            for k in KR:
+                if k in p:  # wagi 1 → po równo (3000 sztuk, ±5 pp.)
+                    self.assertAlmostEqual(n[k] / 3000.0, 1.0 / len(p), delta=0.05, msg=(p, k))
+                else:
+                    self.assertEqual(n[k], 0, (p, k))
+
+    def test_szanse_rzadkosci_bez_zmian(self):
+        """Te same losy → te same rzadkości i sztuki niezależnie od puli krain (D-281: szanse bez zmian)."""
+        r = random.Random(2811)
+        for _ in range(200):
+            ile = r.choice(D["otwarcia"]["ile"])
+            losy = [r.random() for _ in range(6 * ile)]
+            a = [(x["rzadkosc"], x["id"]) for x in L.otworz(D, L.nowe(D), LAS, ile, losy, 0)[1]]
+            b = [(x["rzadkosc"], x["id"]) for x in L.otworz(D, L.nowe(D), WSZYSTKIE, ile, losy, 0)[1]]
+            self.assertEqual(a, b)
+
+    def test_zwrot_po_maks_z_ceny_sakwy(self):
+        d = L.nowe(D)
+        for _ in range(5):
+            d = L.otworz(D, d, LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.0], 0)[0]
+        self.assertEqual(L.egzemplarzId(d, "BizN01")["plus"], 4)
+        d = L.otworz(D, d, LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.0], 0)[0]
+        _d, _w, zw = L.otworz(D, d, WSZYSTKIE, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.0], 0)  # duplikat leśny w puli 3 krain
+        self.assertEqual(zw, D["krainy"]["dzungla"]["cena"] // 2)
+
+    def test_darmowa_jedna_i_stary_zapis(self):
+        d = L.nowe(D)
+        self.assertEqual(d["darmowe"], 0)
+        self.assertEqual(L.uzyjDarmowej(D, d), (False, "brak_darmowej"))
+        d = L.dodajDarmowa(D, L.dodajDarmowa(D, d))
+        self.assertEqual(d["darmowe"], 2)
+        ok, d2 = L.uzyjDarmowej(D, d)
+        self.assertEqual((ok, d2["darmowe"], d["darmowe"]), (True, 1, 2))
+        maks = D["limity"]["darmoweMaks"]
+        for _ in range(maks + 3):
+            d = L.dodajDarmowa(D, d)
+        self.assertEqual(d["darmowe"], maks)
+        # stary zapis: sakwy krain { kraina: n } → suma (z limitem), reszta pól bez zmian
+        stary = {"egzemplarze": [{"uid": "b1", "id": "BizN01", "kraina": "bagno", "oceny": {"LUCK": "A"}, "plus": 2}],
+                 "zalozone": {"Amulet": "b1"}, "odkryte": {"BizN01": True}, "darmowe": {"las": 1, "bagno": 2, "dzungla": 1},
+                 "otwarc": 7, "nastepny": 2}
+        c = L.czyste(D, stary)
+        self.assertEqual((c["darmowe"], c["otwarc"], c["nastepny"], c["zalozone"]), (4, 7, 2, {"Amulet": "b1"}))
+        self.assertEqual(c["egzemplarze"][0]["kraina"], "bagno")
+        self.assertEqual(L.czyste(D, {"darmowe": {"las": maks, "bagno": 5}})["darmowe"], maks)
+        self.assertEqual(L.czyste(D, {"darmowe": 3})["darmowe"], 3)
+        for zle in (-1, 1.5, "2", True, [1, 2], None):
+            self.assertEqual(L.czyste(D, {"darmowe": zle})["darmowe"], 0, zle)
+        # nowy zapis przechodzi przez czyste bez zmian
+        self.assertEqual(L.czyste(D, c), c)
+
+    def test_serwer_i_okno(self):
+        s = czytaj("SerwerBizuterii.server.luau")
+        self.assertIn("local function krainyGracza(gracz)", s)
+        self.assertIn("gracz:GetAttribute(a) == true", s)
+        self.assertIn("L.otworz(D, dane, pula, ile, losy, os.time())", s)
+        self.assertIn("L.koszt(D, pula, ile)", s)
+        self.assertIn("for i = 1, 6 * ile do", s)
+        self.assertNotIn("D.krainy[a]", s)
+        self.assertIn("L.dodajDarmowa(D, st.dane)", s)
+        with open(os.path.join(REPO, "src", "client", "StronaBizuterii.luau"), encoding="utf-8") as f:
+            okno = f.read()
+        kod = re.sub(r"--[^\n]*", "", okno)
+        self.assertIn('wolaj("otworz", ile)', kod)
+        self.assertIn('wolaj("darmowa")', kod)
+        self.assertNotIn("tabyKrain", kod)
+        self.assertNotRegex(kod, r'"(FOREST|SWAMP|JUNGLE)"')  # nazwy krain z serwera, bez zakładek
+        self.assertIn("Liczby.skrot(", kod)
 
 
 @unittest.skipIf(LM is None, "brak luau_mini")
@@ -135,9 +250,9 @@ class TestLustra(unittest.TestCase):
         r = random.Random(7)
         dane = L.nowe(D)
         for i in range(60):
-            k = r.choice(D["kolejnoscKrain"])
+            k = KR[:r.randint(1, len(KR))]
             ile = r.choice(D["otwarcia"]["ile"])
-            losy = [r.random() for _ in range(5 * ile)]
+            losy = [r.random() for _ in range(6 * ile)]
             p = L.otworz(D, dane, k, ile, losy, i)
             l = self.wolaj("otworz", dane, k, ile, losy, i)
             self.assertTrue(rowne(list(p), l), (i, k, ile))
@@ -224,18 +339,19 @@ class TestSprzedazy(unittest.TestCase):
         sr = sum(sz[r] / 100 * self.SP["udzial"][r] for r in D["rzadkosci"]["kolejnosc"]) * em
         self.assertLess(sr, 0.4)
         los = random.Random(2771)
-        for kr in D["kolejnoscKrain"]:
+        for n in range(1, len(KR) + 1):
+            kr = KR[:n]                                      # D-281: pula sakwy po n odblokowanych krainach
             for ile in D["otwarcia"]["ile"]:
                 wydane, wart = 0, 0
                 for _ in range(300):
-                    _d, wy, zw = L.otworz(D, L.nowe(D), kr, ile, [los.random() for _ in range(5 * ile)], 0)
+                    _d, wy, zw = L.otworz(D, L.nowe(D), kr, ile, [los.random() for _ in range(6 * ile)], 0)
                     wydane += L.koszt(D, kr, ile) - zw
                     wart += sum(L.cenaSprzedazy(D, dict(x, uid="x", plus=0, kiedy=0)) for x in wy)
                 self.assertLess(wart, wydane, (kr, ile))
             d, wydane = L.nowe(D), 0
             for _ in range(150):                             # długa gra: łączenie duplikatów do +5 i zwroty
                 ile = los.choice(D["otwarcia"]["ile"])
-                d, _w, zw = L.otworz(D, d, kr, ile, [los.random() for _ in range(5 * ile)], 0)
+                d, _w, zw = L.otworz(D, d, kr, ile, [los.random() for _ in range(6 * ile)], 0)
                 wydane += L.koszt(D, kr, ile) - zw
             wart = sum(L.cenaSprzedazy(D, e) for e in d["egzemplarze"])
             self.assertLess(wart, wydane * 0.5, kr)
@@ -267,7 +383,7 @@ class TestSprzedazy(unittest.TestCase):
         self.assertEqual(L.sprzedaz(D, dane, "b1", True)["sprzedane"], [])
         # sprzedana sztuka może wrócić z sakwy jako nowy egzemplarz (plus 0, nowy uid)
         d2 = L.sprzedaz(D, dane, ["b1"], True)["dane"]
-        d3, wy, _z = L.otworz(D, d2, "las", 1, [0.01, 0.01, 0.0, 0.0, 0.0], 0)
+        d3, wy, _z = L.otworz(D, d2, LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.0], 0)
         self.assertEqual((wy[0]["id"], wy[0]["nowy"], wy[0]["uid"]), ("BizN01", True, "b7"))
 
     def test_serwer_i_stan(self):

@@ -3,6 +3,8 @@
 
     python -B swiat/bizuteria/dane.py            # zapisuje
     python -B swiat/bizuteria/dane.py --sprawdz  # kod 1, gdy plik jest nieaktualny
+    python -B swiat/bizuteria/dane.py --bez-ikon # tylko DaneBizuterii.luau (IkonyBizuterii.luau bez zmian — np. gdy
+                                                 # manifest czeka na wgranie nowych wersji ikon)
 """
 import hashlib
 import json
@@ -59,6 +61,7 @@ def podstawa():
     D = {
         "kontener": U["kontener"], "zdalna": U["zdalna"], "prefiks": U["prefiks"], "stan": dict(U["stan"]),
         "mag": dict(U["mag"]), "limity": dict(U["limity"]), "krainy": kr, "kolejnoscKrain": list(U["krainy"]["kolejnosc"]),
+        "sakwa": {k: v for k, v in U["sakwa"].items() if not k.startswith("_")},
         "otwarcia": {"ile": list(U["otwarcia"]["ile"]), "placone": dict(U["otwarcia"]["placone"]),
                      "gwarancja": dict(U["otwarcia"]["gwarancjaEpic"])},
         "rzadkosci": {"kolejnosc": list(R["kolejnosc"]), "szanse": dict(R["szanse"]), "mnoznik": dict(R["mnoznik"]),
@@ -70,8 +73,15 @@ def podstawa():
         "straznicy": {k: v for k, v in U["straznicy"].items() if not k.startswith("_")},
         "teksty": dict(U["teksty"]),
     }
-    for k in D["kolejnoscKrain"]:
+    for i, k in enumerate(D["kolejnoscKrain"]):
         D["krainy"][k] = {x: v for x, v in D["krainy"][k].items() if not x.startswith("_")}
+        K = D["krainy"][k]
+        if K.get("waga", 1) <= 0:
+            raise BladDanych("kraina %s: waga ≤ 0" % k)
+        if i == 0 and "atrybut" in K:
+            raise BladDanych("pierwsza kraina (%s) musi być otwarta od początku — bez pola atrybut" % k)
+        if i > 0 and (not isinstance(K.get("atrybut"), str) or not K.get("warunek")):
+            raise BladDanych("kraina %s: brak atrybut / warunek odblokowania" % k)
     for ile in D["otwarcia"]["ile"]:
         if str(ile) not in D["otwarcia"]["placone"]:
             raise BladDanych("brak ceny dla x%d" % ile)
@@ -113,13 +123,23 @@ def przypadki(D):
         dodaj("losujRzadkosc", x)
     for r in D["rzadkosci"]["kolejnosc"]:
         dodaj("losujPrzedmiot", r, 0.61)
+    # D-281: pula krain z atrybutów gracza (las od początku, bagno po Strażniku Lasu, dżungla po Strażniku Bagna)
+    KR = D["kolejnoscKrain"]
+    a_bagno, a_dzungla = D["krainy"][KR[1]]["atrybut"], D["krainy"][KR[2]]["atrybut"]
+    for atr in ({}, {a_bagno: True}, {a_bagno: True, a_dzungla: True}, {a_dzungla: True}, {a_bagno: 1}, "zle"):
+        dodaj("odblokowane", atr)
+    for kr in (KR[:1], KR[:2], KR):
+        dodaj("cenaSakwy", kr)
+        for x in (0.0, 0.4, 0.6, 0.999):
+            dodaj("losujKraine", kr, x)
     dane = L.nowe(D)
-    for i, (k, ile) in enumerate((("las", 1), ("las", 10), ("bagno", 5), ("dzungla", 2), ("las", 10), ("dzungla", 10))):
-        losy = [round(los.random(), 6) for _ in range(5 * ile)]
+    for i, (n, ile) in enumerate(((1, 1), (1, 10), (2, 5), (3, 2), (1, 10), (3, 10))):
+        kr = KR[:n]
+        losy = [round(los.random(), 6) for _ in range(6 * ile)]
         if i == 1:
-            losy = [0.01] * (5 * ile)  # same Common → gwarancja Epic i łączenie duplikatów
-        dodaj("otworz", dane, k, ile, losy, 1000 + i)
-        dane = L.otworz(D, dane, k, ile, losy, 1000 + i)[0]
+            losy = [0.01] * (6 * ile)  # same Common → gwarancja Epic i łączenie duplikatów
+        dodaj("otworz", dane, kr, ile, losy, 1000 + i)
+        dane = L.otworz(D, dane, kr, ile, losy, 1000 + i)[0]
     for e in dane["egzemplarze"][:6]:
         dodaj("wartosci", e)
     ok, z = L.zaloz(D, dane, dane["egzemplarze"][0]["uid"])
@@ -132,10 +152,15 @@ def przypadki(D):
     dodaj("czyste", {"egzemplarze": [{"uid": "x", "id": "BizN01", "kraina": "las", "oceny": {"LUCK": "Z"}, "plus": 9},
                                      {"uid": "y", "id": "BizN01", "kraina": "las"}, {"uid": "z", "id": "Nope"}],
                      "darmowe": {"las": 3, "zz": 2}, "zalozone": {"Amulet": "x", "Ring": "x"}})
-    dodaj("dodajDarmowa", z, "bagno")
-    dodaj("uzyjDarmowej", L.dodajDarmowa(D, z, "bagno"), "bagno")
-    dodaj("uzyjDarmowej", z, "las")
-    dodaj("koszt", "dzungla", 10)
+    # D-281: darmowe sakwy — stary zapis krain (suma, limit), nowy (liczba), śmieci
+    for dar in ({"las": 2, "bagno": 1, "dzungla": 4}, {"las": 999}, {"bagno": -1, "las": 1.5}, 4, 999, -2, 2.5, "3", True):
+        dodaj("czyste", {"darmowe": dar})
+    dodaj("dodajDarmowa", z)
+    dodaj("uzyjDarmowej", L.dodajDarmowa(D, z))
+    dodaj("uzyjDarmowej", z)
+    for kr in (KR[:1], KR[:2], KR):
+        dodaj("koszt", kr, 10)
+        dodaj("koszt", kr, 1)
     # sprzedaż (D-277): ceny i potwierdzenie (ocena, plus, rzadkość), blokady, limit uid
     for e in dane["egzemplarze"][:8]:
         dodaj("cenaSprzedazy", e)
@@ -218,8 +243,8 @@ def tekst_ikon():
 
 
 def main(argv):
-    ti = tekst_ikon()
-    if "--sprawdz" not in argv:
+    ti = None if "--bez-ikon" in argv else tekst_ikon()
+    if ti is not None and "--sprawdz" not in argv:
         with open(PLIK_IKON, "w", encoding="utf-8", newline="\n") as f:
             f.write(ti)
         print("IkonyBizuterii.luau zapisane")

@@ -1,7 +1,9 @@
 --!strict
 --[[ LogikaBizuterii — czysta logika biżuterii z sakiew (D-271). Lustro swiat/bizuteria/logika_bizuterii.py:
 	te same wyniki dla tych samych losów (sprawdza to L.sprawdzPrzypadki z przypadkami wzorcowymi z DaneBizuterii).
-	Statystyk nie zapisujemy — liczy je L.wartosci z katalogu, krainy, ocen i plusa. ]]
+	Statystyk nie zapisujemy — liczy je L.wartosci z katalogu, krainy, ocen i plusa.
+	D-281 (Paweł 15.12.2026): jedna sakwa — pula to sztuki odblokowanych krain (L.odblokowane), cena = najwyższa cena
+	odblokowanej krainy (L.cenaSakwy), darmowe sakwy to jedna liczba (stary zapis { [kraina] = n } sumuje L.czyste). ]]
 local L = {}
 
 local function liczba(v: any): boolean
@@ -30,7 +32,7 @@ local function indeks(lista: { any }, v: any): number?
 end
 
 function L.nowe(D: any): any
-	return { egzemplarze = {}, zalozone = {}, odkryte = {}, darmowe = {}, otwarc = 0, nastepny = 1 }
+	return { egzemplarze = {}, zalozone = {}, odkryte = {}, darmowe = 0, otwarc = 0, nastepny = 1 }
 end
 
 function L.egzemplarz(dane: any, uid: any): any
@@ -105,13 +107,22 @@ function L.czyste(D: any, v: any): any
 			w.odkryte[pid] = true
 		end
 	end
-	local dar = if type(v.darmowe) == "table" then v.darmowe else {}
-	for _, k in D.kolejnoscKrain do
-		local n = dar[k]
+	-- D-281: jedna liczba; stary zapis (sakwy krain { [kraina] = n }) — suma
+	local stare = {}
+	if type(v.darmowe) == "table" then
+		for _, k in D.kolejnoscKrain do
+			table.insert(stare, v.darmowe[k] or false)
+		end
+	else
+		stare = { v.darmowe }
+	end
+	local suma = 0
+	for _, n in stare do
 		if liczba(n) and n == math.floor(n) and n > 0 then
-			w.darmowe[k] = math.min(n, D.limity.darmoweMaks)
+			suma = suma + n
 		end
 	end
+	w.darmowe = math.min(suma, D.limity.darmoweMaks)
 	for _, pole in { "otwarc", "nastepny" } do
 		local n = v[pole]
 		if liczba(n) and n == math.floor(n) and n >= 0 then
@@ -189,16 +200,60 @@ function L.wynikEgzemplarza(D: any, e: any): number
 	return ki * 1000 + suma
 end
 
-function L.koszt(D: any, kraina: string, ile: number): number
-	return D.krainy[kraina].cena * D.otwarcia.placone[tostring(ile)]
+-- D-281: krainy w puli sakwy (kolejność krain). atrybuty = { [nazwa] = wartość } atrybutów gracza; kraina bez pola
+-- atrybut jest otwarta od początku, reszta, gdy atrybut == true (PokonalStraznika…, to samo źródło co teleport)
+function L.odblokowane(D: any, atrybuty: any): { string }
+	local out = {}
+	for _, k in D.kolejnoscKrain do
+		local a = D.krainy[k].atrybut
+		if a == nil or (type(atrybuty) == "table" and atrybuty[a] == true) then
+			table.insert(out, k)
+		end
+	end
+	if #out == 0 then
+		table.insert(out, D.kolejnoscKrain[1])
+	end
+	return out
 end
 
--- otwiera `ile` sakiew krainy; losy: 5 liczb 0..1 na sakwę (rzadkość, przedmiot, 3 oceny) → nowe dane, wyniki, zwrot
-function L.otworz(D: any, dane: any, kraina: string, ile: number, losy: { number }, kiedy: number): (any, { any }, number)
+-- cena jednej sakwy = najwyższa cena spośród krain w puli (D-281, robocze)
+function L.cenaSakwy(D: any, krainy: { string }): number
+	local c = 0
+	for _, k in krainy do
+		c = math.max(c, D.krainy[k].cena)
+	end
+	return c
+end
+
+-- kraina sztuki z puli, z wagą D.krainy[k].waga (brak = 1)
+function L.losujKraine(D: any, krainy: { string }, los: number): string
+	local suma = 0
+	for _, k in krainy do
+		suma = suma + (D.krainy[k].waga or 1)
+	end
+	local x = los * suma
+	local dotad = 0
+	for _, k in krainy do
+		dotad = dotad + (D.krainy[k].waga or 1)
+		if x < dotad then
+			return k
+		end
+	end
+	return krainy[#krainy]
+end
+
+function L.koszt(D: any, krainy: { string }, ile: number): number
+	return L.cenaSakwy(D, krainy) * D.otwarcia.placone[tostring(ile)]
+end
+
+-- otwiera `ile` sakiew (D-281: jedna sakwa, pula = krainy); losy: 6 liczb 0..1 na sakwę (rzadkość, przedmiot, 3 oceny,
+-- kraina) → nowe dane, wyniki, zwrot
+function L.otworz(D: any, dane: any, krainy: { string }, ile: number, losy: { number }, kiedy: number): (any, { any }, number)
 	local w = kopia(dane)
+	local cena = L.cenaSakwy(D, krainy)
 	local rz = {}
 	for i = 1, ile do
-		rz[i] = L.losujRzadkosc(D, losy[5 * (i - 1) + 1])
+		rz[i] = L.losujRzadkosc(D, losy[6 * (i - 1) + 1])
 	end
 	local gw = D.otwarcia.gwarancja[tostring(ile)]
 	if gw ~= nil then
@@ -217,20 +272,21 @@ function L.otworz(D: any, dane: any, kraina: string, ile: number, losy: { number
 	local zwrot = 0
 	local LACZ = D.laczenie
 	for i = 1, ile do
-		local b = 5 * (i - 1)
+		local b = 6 * (i - 1)
 		local pid = L.losujPrzedmiot(D, rz[i], losy[b + 2])
 		local P = D.przedmioty[pid]
 		local oc = {}
 		for j, s in P.stat do
 			oc[s] = L.ocenaZLosu(D, losy[b + 2 + j])
 		end
+		local kraina = L.losujKraine(D, krainy, losy[b + 6])
 		local nowy = { uid = "b" .. tostring(w.nastepny), id = pid, kraina = kraina, oceny = oc, plus = 0, kiedy = kiedy }
 		local stary = L.egzemplarzId(w, pid)
 		local wyn: any = { id = pid, rzadkosc = rz[i], kraina = kraina, oceny = kopia(oc), nowy = stary == nil,
 			polaczono = false, zwrot = 0 }
 		if stary == nil then
 			if #w.egzemplarze >= D.limity.egzemplarzeMaks then
-				wyn.zwrot = math.floor(D.krainy[kraina].cena * LACZ.zwrotPoMaks)
+				wyn.zwrot = math.floor(cena * LACZ.zwrotPoMaks)
 			else
 				table.insert(w.egzemplarze, nowy)
 				w.nastepny = w.nastepny + 1
@@ -241,7 +297,7 @@ function L.otworz(D: any, dane: any, kraina: string, ile: number, losy: { number
 			if L.wynikEgzemplarza(D, nowy) > L.wynikEgzemplarza(D, stary) then
 				stary.kraina, stary.oceny = nowy.kraina, nowy.oceny
 			end
-			wyn.zwrot = math.floor(D.krainy[kraina].cena * LACZ.zwrotPoMaks)
+			wyn.zwrot = math.floor(cena * LACZ.zwrotPoMaks)
 			wyn.uid = stary.uid
 			wyn.plus = stary.plus
 		else
@@ -261,23 +317,19 @@ function L.otworz(D: any, dane: any, kraina: string, ile: number, losy: { number
 	return w, wyniki, zwrot
 end
 
-function L.uzyjDarmowej(D: any, dane: any, kraina: string): (boolean, any)
-	local n = dane.darmowe[kraina] or 0
+function L.uzyjDarmowej(D: any, dane: any): (boolean, any)
+	local n = dane.darmowe or 0
 	if n < 1 then
 		return false, "brak_darmowej"
 	end
 	local w = kopia(dane)
-	if n == 1 then
-		w.darmowe[kraina] = nil
-	else
-		w.darmowe[kraina] = n - 1
-	end
+	w.darmowe = n - 1
 	return true, w
 end
 
-function L.dodajDarmowa(D: any, dane: any, kraina: string): any
+function L.dodajDarmowa(D: any, dane: any): any
 	local w = kopia(dane)
-	w.darmowe[kraina] = math.min(D.limity.darmoweMaks, (w.darmowe[kraina] or 0) + 1)
+	w.darmowe = math.min(D.limity.darmoweMaks, (w.darmowe or 0) + 1)
 	return w
 end
 

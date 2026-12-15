@@ -1,36 +1,36 @@
 {
- "kiedy": "2026-12-11 19:24",
+ "kiedy": "2026-12-15 18:02",
  "zaliczone": "7/7",
  "oceny": [
   {
    "krok": "B01 start",
    "ok": true,
-   "opis": "{\"ok\": true, \"zgodnosc\": \"ok 36\", \"rf\": \"RemoteFunction\"}"
+   "opis": "{\"ok\": true, \"zgodnosc\": \"ok 112\", \"rf\": \"RemoteFunction\"}"
   },
   {
    "krok": "B02 stan",
    "ok": true,
-   "opis": "{\"ok\": true, \"katalog\": 33, \"szanse\": 5, \"egz\": 0, \"rybki\": 0, \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest Pouch\", \"darmowe\": 0, \"cena\": 120}, {\"id\": \"bagno\", \"nazwa\": \"Swamp Pouch\", \"darmowe\": 0, \"cena\": 300}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle Pouch\", \"darmowe\": 0, \"cena\": 550}]}"
+   "opis": "{\"ok\": true, \"bagna\": false, \"lasu\": false, \"sakwa\": {\"cena\": 120, \"najwyzsza\": \"las\", \"darmowe\": 0, \"nazwa\": \"Jewel Pouch\", \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest\", \"odblokowana\": true}, {\"id\": \"bagno\", \"nazwa\": \"Swamp\", \"warunek\": \"Defeat the Forest Guardian\", \"odblokowana\": false}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle\", \"warunek\": \"Defeat the Swamp Guardian\", \"odblokowana\": false}]}, \"katalog\": 33, \"szanse\": 5, \"egz\": 0, \"rybki\": 0, \"otwarte\": [\"las\"]}"
   },
   {
    "krok": "B03 złe wejścia",
    "ok": true,
-   "opis": "{\"daleko\": \"za_daleko_mag\", \"zlaKraina\": \"zle_argumenty\", \"zleIle\": \"zle_argumenty\", \"zlaAkcja\": \"zla_akcja\", \"nadmiar\": \"zle_argumenty\"}"
+   "opis": "{\"daleko\": \"za_daleko_mag\", \"staryKsztalt\": \"zle_argumenty\", \"zleIle\": \"zle_argumenty\", \"zlaAkcja\": \"zla_akcja\", \"nadmiar\": \"zle_argumenty\", \"darmowaZKraina\": \"zle_argumenty\"}"
   },
   {
    "krok": "B04 x10",
    "ok": true,
-   "opis": "{\"koszt\": 1080, \"zwrot\": 0, \"przed\": 4000, \"po\": 2920, \"wyniki\": [\"epic:BizP09:+0\", \"common:BizT01:+0\", \"common:BizP01:+0\", \"common:BizN03:+0\", \"common:BizT03:+0\", \"common:BizP01:+1\", \"common:BizN02:+0\", \"rare:BizN06:+0\", \"common:BizN01:+0\", \"rare:BizP06:+0\"], \"powod\": null, \"tekst\": null} | rybki po nagrodzie: 4000"
+   "opis": "{\"koszt\": 1080, \"zwrot\": 0, \"przed\": 4000, \"po\": 2920, \"wyniki\": [\"rare:BizP05:+0:las\", \"rare:BizN05:+0:las\", \"rare:BizT07:+0:las\", \"rare:BizP06:+0:las\", \"common:BizT02:+0:las\", \"common:BizP02:+0:las\", \"common:BizT03:+0:las\", \"legendary:BizN10:+0:las\", \"rare:BizN06:+0:las\", \"rare:BizN07:+0:las\"], \"powod\": null, \"tekst\": null} | rybki po nagrodzie: 4000"
   },
   {
    "krok": "B05 zaloz + Modyfikatory",
    "ok": true,
-   "opis": "{\"zaloz\": {\"ok\": true, \"uid\": \"b1\", \"statystyki\": [{\"wartosc\": 5, \"plus\": 0, \"s\": \"INT\", \"ocena\": \"D\"}, {\"wartosc\": 2, \"plus\": 0, \"s\": \"DEX\", \"ocena\": \"D\"}], \"typ\": \"Ring\", \"zalozone\": {\"Ring\": \"b1\"}}, \"mod\": {\"biz\": {\"ok\": true, \"mod\": {\"statystyki\": {\"Intelligence\": 5, \"Dexterity\": 2}}, \"napis\": \"{\\\"statystyki\\\":{\\\"Intelligence\\\":5,\\\"Dexterity\\\":2}}\"}, \"statystyki\": {\"Dexterity\": 2, \"Intelligence\": 5, \"Constitution\": 1}, \"zrodla\": [\"bizuteria\", \"kowal\", \"szczescie_poczatkujacego\"]}}"
+   "opis": "{\"zaloz\": {\"ok\": true, \"uid\": \"b1\", \"statystyki\": [{\"wartosc\": 4, \"plus\": 0, \"s\": \"DEX\", \"ocena\": \"D\"}], \"typ\": \"Ring\", \"zalozone\": {\"Ring\": \"b1\"}}, \"mod\": {\"biz\": {\"ok\": true, \"mod\": {\"statystyki\": {\"Dexterity\": 4}}, \"napis\": \"{\\\"statystyki\\\":{\\\"Dexterity\\\":4}}\"}, \"statystyki\": {\"Dexterity\": 4}, \"zrodla\": [\"bizuteria\", \"kowal\", \"szczescie_poczatkujacego\"]}}"
   },
   {
    "krok": "B06 darmowa sakwa",
    "ok": true,
-   "opis": "{\"ok\": true, \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest Pouch\", \"darmowe\": 0, \"cena\": 120}, {\"id\": \"bagno\", \"nazwa\": \"Swamp Pouch\", \"darmowe\": 0, \"cena\": 300}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle Pouch\", \"darmowe\": 0, \"cena\": 550}], \"przed\": 2920, \"wynik\": \"BizT07\", \"darmowe\": 0, \"po\": 2920, \"koszt\": 0}"
+   "opis": "{\"ok\": true, \"sakwa\": {\"cena\": 120, \"najwyzsza\": \"las\", \"darmowe\": 0, \"nazwa\": \"Jewel Pouch\", \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest\", \"odblokowana\": true}, {\"id\": \"bagno\", \"nazwa\": \"Swamp\", \"warunek\": \"Defeat the Forest Guardian\", \"odblokowana\": false}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle\", \"warunek\": \"Defeat the Swamp Guardian\", \"odblokowana\": false}]}, \"przed\": 2920, \"wynik\": \"BizP05\", \"darmowe\": 0, \"po\": 2920, \"koszt\": 0}"
   },
   {
    "krok": "B07 konsola",
@@ -41,38 +41,48 @@
  "dane": {
   "czekaj": {
    "ok": true,
-   "zgodnosc": "ok 36",
+   "zgodnosc": "ok 112",
    "rf": "RemoteFunction"
   },
   "stan": {
    "ok": true,
+   "bagna": false,
+   "lasu": false,
+   "sakwa": {
+    "cena": 120,
+    "najwyzsza": "las",
+    "darmowe": 0,
+    "nazwa": "Jewel Pouch",
+    "krainy": [
+     {
+      "id": "las",
+      "nazwa": "Forest",
+      "odblokowana": true
+     },
+     {
+      "id": "bagno",
+      "nazwa": "Swamp",
+      "warunek": "Defeat the Forest Guardian",
+      "odblokowana": false
+     },
+     {
+      "id": "dzungla",
+      "nazwa": "Jungle",
+      "warunek": "Defeat the Swamp Guardian",
+      "odblokowana": false
+     }
+    ]
+   },
    "katalog": 33,
    "szanse": 5,
    "egz": 0,
    "rybki": 0,
-   "krainy": [
-    {
-     "id": "las",
-     "nazwa": "Forest Pouch",
-     "darmowe": 0,
-     "cena": 120
-    },
-    {
-     "id": "bagno",
-     "nazwa": "Swamp Pouch",
-     "darmowe": 0,
-     "cena": 300
-    },
-    {
-     "id": "dzungla",
-     "nazwa": "Jungle Pouch",
-     "darmowe": 0,
-     "cena": 550
-    }
+   "otwarte": [
+    "las"
    ]
   },
   "zle": {
-   "zlaKraina": {
+   "darmowaZKraina": {
     "ok": false,
     "powod": "zle_argumenty",
     "tekst": "Something went wrong."
@@ -83,6 +93,11 @@
     "tekst": "Come closer to the mage."
    },
    "nadmiar": {
+    "ok": false,
+    "powod": "zle_argumenty",
+    "tekst": "Something went wrong."
+   },
+   "staryKsztalt": {
     "ok": false,
     "powod": "zle_argumenty",
     "tekst": "Something went wrong."
@@ -112,41 +127,35 @@
     "kraina": "las",
     "statystyki": [
      {
-      "wartosc": 5,
-      "plus": 0,
-      "s": "INT",
-      "ocena": "D"
-     },
-     {
-      "wartosc": 2,
+      "wartosc": 4,
       "plus": 0,
       "s": "DEX",
       "ocena": "D"
      }
     ],
-    "id": "BizP09",
+    "id": "BizP05",
     "typ": "Ring",
     "uid": "b1",
     "plus": 0,
     "polaczono": false,
-    "nazwa": "Spark Ring",
+    "nazwa": "Nimble Paw Ring",
     "nowy": true,
-    "rzadkosc": "epic",
+    "rzadkosc": "rare",
     "zwrot": 0
    },
    "przed": 4000,
    "rybkiOdp": 2920,
    "wyniki": [
-    "epic:BizP09:+0",
-    "common:BizT01:+0",
-    "common:BizP01:+0",
-    "common:BizN03:+0",
-    "common:BizT03:+0",
-    "common:BizP01:+1",
-    "common:BizN02:+0",
-    "rare:BizN06:+0",
-    "common:BizN01:+0",
-    "rare:BizP06:+0"
+    "rare:BizP05:+0:las",
+    "rare:BizN05:+0:las",
+    "rare:BizT07:+0:las",
+    "rare:BizP06:+0:las",
+    "common:BizT02:+0:las",
+    "common:BizP02:+0:las",
+    "common:BizT03:+0:las",
+    "legendary:BizN10:+0:las",
+    "rare:BizN06:+0:las",
+    "rare:BizN07:+0:las"
    ],
    "po": 2920,
    "koszt": 1080,
@@ -157,13 +166,7 @@
    "uid": "b1",
    "statystyki": [
     {
-     "wartosc": 5,
-     "plus": 0,
-     "s": "INT",
-     "ocena": "D"
-    },
-    {
-     "wartosc": 2,
+     "wartosc": 4,
      "plus": 0,
      "s": "DEX",
      "ocena": "D"
@@ -179,16 +182,13 @@
     "ok": true,
     "mod": {
      "statystyki": {
-      "Intelligence": 5,
-      "Dexterity": 2
+      "Dexterity": 4
      }
     },
-    "napis": "{\"statystyki\":{\"Intelligence\":5,\"Dexterity\":2}}"
+    "napis": "{\"statystyki\":{\"Dexterity\":4}}"
    },
    "statystyki": {
-    "Dexterity": 2,
-    "Intelligence": 5,
-    "Constitution": 1
+    "Dexterity": 4
    },
    "zrodla": [
     "bizuteria",
@@ -198,34 +198,37 @@
   },
   "darmowa_daj": {
    "ok": true,
-   "darmowe": {
-    "las": 1
-   }
+   "darmowe": 1
   },
   "darmowa": {
    "ok": true,
-   "krainy": [
-    {
-     "id": "las",
-     "nazwa": "Forest Pouch",
-     "darmowe": 0,
-     "cena": 120
-    },
-    {
-     "id": "bagno",
-     "nazwa": "Swamp Pouch",
-     "darmowe": 0,
-     "cena": 300
-    },
-    {
-     "id": "dzungla",
-     "nazwa": "Jungle Pouch",
-     "darmowe": 0,
-     "cena": 550
-    }
-   ],
+   "sakwa": {
+    "cena": 120,
+    "najwyzsza": "las",
+    "darmowe": 0,
+    "nazwa": "Jewel Pouch",
+    "krainy": [
+     {
+      "id": "las",
+      "nazwa": "Forest",
+      "odblokowana": true
+     },
+     {
+      "id": "bagno",
+      "nazwa": "Swamp",
+      "warunek": "Defeat the Forest Guardian",
+      "odblokowana": false
+     },
+     {
+      "id": "dzungla",
+      "nazwa": "Jungle",
+      "warunek": "Defeat the Swamp Guardian",
+      "odblokowana": false
+     }
+    ]
+   },
    "przed": 2920,
-   "wynik": "BizT07",
+   "wynik": "BizP05",
    "darmowe": 0,
    "po": 2920,
    "koszt": 0

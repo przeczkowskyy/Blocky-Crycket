@@ -1,0 +1,21 @@
+{
+ "id": "r-20261215-180538-af4b",
+ "tytul": "#33 jedna sakwa biżuterii (D-281) wdrożona",
+ "opis_md": "**#33 / D-281 — jedna sakwa biżuterii: wdrożone.**\n\n- Okno JEWELRY nie ma zakładek krain. Jest jedna sakwa „Jewel Pouch”, a nad nią „JEWELS FROM: FOREST (+ SWAMP + JUNGLE)” i podpowiedź, jak dodać następną krainę.\n- Pula rośnie z krainami: Las od startu, Bagno po Strażniku Lasu, Dżungla po Strażniku Bagna (te same flagi co teleport).\n- Cena to cena najwyższej odblokowanej krainy: 120 / 300 / 550. x10 kosztuje 9 sakiew i daje gwarancję Epic.\n- W scence losuje się jeden z trzech modeli sakwy. Darmowa sakwa od Strażników to ta sama sakwa.\n- Próba w Play 7/7. Zrzuty: świeży gracz (FOREST, 120), po Strażniku Lasu (FOREST + SWAMP, 300), scenka otwarcia.\n- **Pytanie 231:** czy nowsze krainy mają wypadać częściej (wagi 1/2/4)? Dziś losują się po równo, więc po Dżungli sakwa drożeje szybciej, niż rośnie jej wartość.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T18:05:38+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/StronaBizuterii.luau",
+   "etykieta": "Okno JEWELRY"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

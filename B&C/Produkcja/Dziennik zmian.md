@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#33 / D-281 jedna sakwa — wdrożone)
+- Okno JEWELRY: jedna sakwa „Jewel Pouch” bez zakładek krain; nad sakwą „JEWELS FROM: FOREST (+ SWAMP + JUNGLE)” i warunek następnej krainy; cena = najwyższa odblokowana kraina (120 / 300 / 550); kraina sztuki losowana z odblokowanych; model w scence losowany z trzech; darmowa sakwa od Strażników to ta sama sakwa; stary zapis darmowych sakiew krain sumowany.
+- Krainy odblokowane z atrybutów `PokonalStraznikaLasu` / `PokonalStraznikaBagna` (te same co teleport, test zgodności z `teleport_chmury/krainy.json`).
+- Pliki: `swiat/bizuteria/` (ustawienia, logika Python ↔ Luau, serwer, dane, testy 27/27, próba Play 7/7, README), `src/client/StronaBizuterii.luau`. Wdrożone w Studio (`zbuduj.py --skrypty`, `deploy_gui.py --moduly StronaBizuterii`); zrzuty: świeży gracz (FOREST, 120) i po Strażniku Lasu (FOREST + SWAMP, 300), scenka otwarcia.
+- Nowe pytanie 231 (wagi puli). Notatki: [[Playtest 2026-12-13 — uwagi Pawła]], [[Pytania otwarte]].
+
 ## 2026-12-15 · Claude Code u Pawła (changelog dla Karola)
 - Paweł: „zrób mi z tego changeloga plik md i podeślij Karolowi, jego agentowi”. Nowa notatka [[Raport dla Karola 2026-12-15 — zmiany u Pawła]] (14–15.12: playtest, zmiany w pakietach Karola przy D-275, wpływ na ekonomię D-280, kolizja `teleport_chmury`); zadanie dla Karola w [[Zadania]]; raport w panelu.
 

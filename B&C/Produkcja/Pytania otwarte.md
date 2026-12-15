@@ -2452,3 +2452,12 @@ Gra: bc
 
 Szczegóły: liczby z silnika walki (wojownik, rozkład klasy; „z bronią” = broń +25), rozpisane w [[Playtest 2026-12-13 — uwagi Pawła]] #28. Przyrost ciosu przy +X% STR na 10. poziomie: 3% → +1,8% (z bronią +1,1%), 10% → +5,5% (+3,4%), 20% → +10,9% (+6,8%), 25% → +14,5% (+9,1%), 40% → +21,8% (+13,6%), 50% → +29,1% (+18,1%). HP przy +X% CON: 3% → +1,3%, 15% → +6,6%, 30% → +14,4%, 50% → +23,6%. Działa tylko jeden aktywny pet, a kopie się nie sumują (łączenie w gwiazdki to pytanie 207). Granica jednego źródła w stanie gracza to 100%, więc wszystkie warianty się w niej mieszczą. Liczby są w `swiat/pety_proba/ustawienia.json` (`skill.mod.procent`) i w strażniku `MALA_PREMIA_MAKS = 0.03` w `dane_petow.py`; po zmianie trzeba przegenerować `DanePetow.luau` (`zbuduj.py`). Zdanie agenta (D-114): (a). Pogoń za legendą to haczyk na kupowanie jajek, a różnica 5% → 50% widać od razu na karcie STR. Zwykłe pety zostają małe, zgodnie z D-101. Zmienię zdanie, jeśli kalkulator przejścia pokaże, że legenda +50% skraca grę o więcej niż ok. 10%. Wtedy (a) z legendą 35%.
 **Odpowiedź:**
+
+## 231. Paweł: jedna sakwa — nowsze krainy częściej w puli?
+- D-281 działa: pula rośnie z krainami, a cena sakwy to cena najwyższej krainy (120 / 300 / 550).
+- Kraina sztuki losuje się dziś po równo, więc po Dżungli gracz płaci 550 za średnią bazę 6 (dawna sakwa dżunglowa: 9). Cena rośnie 1,83 raza, wartość 1,33 raza.
+- (a) wagi 1/2/4: najnowsza kraina najczęściej; (b) cena jako średnia cen puli; (c) zostaje po równo.
+Gra: bc
+
+Szczegóły: jedna liczba w `swiat/bizuteria/ustawienia.json` (`krainy.*.waga` albo sposób liczenia ceny). Zdanie agenta (D-114): (a) — gracz po nowej krainie ma czuć, że sakwa się poprawiła, a stare sztuki dalej wypadają. Zmienię zdanie, jeśli przy balansie D-280 sakwa okaże się za mocnym źródłem statystyk.
+**Odpowiedź:**

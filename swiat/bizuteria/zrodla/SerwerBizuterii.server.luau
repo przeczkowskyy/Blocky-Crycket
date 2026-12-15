@@ -4,14 +4,20 @@
 	odmowa płatności = nic się nie zmienia. Duplikat po +5 obniża cenę otwarcia o połowę ceny swojej sakwy.
 	Walka: Sygnaly/Modyfikatory ("ustaw", gracz, D.stan.zrodloModyfikatorow) — statystyki założonych sztuk (z plusem)
 	i premie do łupu (Rybki, XP). Premie ⚙ (obrażenia, krytyk, unik, mana) czekają na silnik walki.
-	Strażnicy: Sygnaly/WynikWalki serwerów potworów — wygrana ze Strażnikiem krainy = darmowa sakwa tej krainy.
+	Strażnicy: Sygnaly/WynikWalki serwerów potworów — wygrana ze Strażnikiem krainy = jedna darmowa sakwa.
+	D-281 (Paweł 15.12.2026): JEDNA sakwa zamiast sakiew krain. Pula = sztuki odblokowanych krain: Las od początku,
+	reszta, gdy gracz ma atrybut D.krainy[k].atrybut == true (PokonalStraznikaLasu → Bagno, PokonalStraznikaBagna →
+	Dżungla — to samo źródło co teleport, swiat/teleport_chmury/krainy.json; atrybuty ustawiają serwery pasów krain
+	i przywraca je zapis postępu przed StanGraczaWczytany). Kraina sztuki losowana z puli (L.losujKraine), cena sakwy
+	= najwyższa cena odblokowanej krainy (L.cenaSakwy, robocze).
 
 	ReplicatedStorage/Bizuteria (RemoteFunction, tworzy ten skrypt):
-		InvokeServer("stan")                 → widok: katalog, kolekcja, egzemplarze, ceny, szanse, darmowe, rybki
-		InvokeServer("otworz", kraina, ile)  → { ok, wyniki = { {uid?, id, nazwa, typ, rzadkosc, kraina, plus, nowy,
+		InvokeServer("stan")                 → widok: katalog, kolekcja, egzemplarze, sakwa = { nazwa, cena, darmowe,
+		                                        krainy = { {id, nazwa, odblokowana, warunek?} } }, szanse, rybki
+		InvokeServer("otworz", ile)          → { ok, wyniki = { {uid?, id, nazwa, typ, rzadkosc, kraina, plus, nowy,
 		                                        polaczono, zwrot, statystyki} }, koszt, zwrot, rybki, darmowe } | odmowa
 		                                        ile ∈ D.otwarcia.ile; tylko przy magu
-		InvokeServer("darmowa", kraina)      → jak "otworz" dla jednej darmowej sakwy (od Strażnika)
+		InvokeServer("darmowa")              → jak "otworz" dla jednej darmowej sakwy (od Strażnika)
 		InvokeServer("zaloz", uid) / ("zdejmij", uid | slot) → { ok, zalozone, egzemplarze }
 		InvokeServer("sprzedaj", uidy, potwierdzam?) → { ok, zloto, sprzedane = { uid }, odmowy = { [uid] = powod },
 		                                        tekst?, rybki? } — D-277 (Paweł 15.12.2026): sprzedaż wielu sztuk naraz,
@@ -155,6 +161,19 @@ local function publikujMod(gracz)
 	end
 end
 
+------------------------------------------------------------------ pula sakwy (D-281)
+-- krainy odblokowane dla gracza: atrybuty z D.krainy[k].atrybut (PokonalStraznika…) → L.odblokowane
+local function krainyGracza(gracz)
+	local atr = {}
+	for _, k in D.kolejnoscKrain do
+		local a = D.krainy[k].atrybut
+		if type(a) == "string" then
+			atr[a] = gracz:GetAttribute(a) == true
+		end
+	end
+	return L.odblokowane(D, atr)
+end
+
 ------------------------------------------------------------------ widoki dla okna
 local function widokPremii(Pz)
 	if Pz.premia == nil then
@@ -189,11 +208,19 @@ local function widok(gracz, st)
 		table.insert(katalog, { id = pid, nazwa = Pz.nazwa, typ = Pz.typ, rzadkosc = Pz.rzadkosc, stat = Pz.stat,
 			premia = widokPremii(Pz), odkryty = st.dane.odkryte[pid] == true })
 	end
+	local pula = krainyGracza(gracz)
+	local otwarte = {}
+	for _, k in pula do
+		otwarte[k] = true
+	end
 	local krainy = {}
 	for _, k in D.kolejnoscKrain do
 		local K = D.krainy[k]
-		table.insert(krainy, { id = k, nazwa = K.nazwa, cena = K.cena, darmowe = st.dane.darmowe[k] or 0 })
+		table.insert(krainy, { id = k, nazwa = K.nazwa, odblokowana = otwarte[k] == true,
+			warunek = if otwarte[k] then nil else K.warunek })
 	end
+	local sakwa = { nazwa = D.sakwa.nazwa, cena = L.cenaSakwy(D, pula), darmowe = st.dane.darmowe, krainy = krainy,
+		najwyzsza = pula[#pula] }
 	local egz = {}
 	for _, e in st.dane.egzemplarze do
 		table.insert(egz, widokEgzemplarza(st, e))
@@ -202,7 +229,7 @@ local function widok(gracz, st)
 	for _, r in D.rzadkosci.kolejnosc do
 		table.insert(szanse, { rzadkosc = r, procent = D.rzadkosci.szanse[r] })
 	end
-	return { ok = true, rybki = rybki(gracz), krainy = krainy, ile = D.otwarcia.ile, placone = D.otwarcia.placone,
+	return { ok = true, rybki = rybki(gracz), sakwa = sakwa, ile = D.otwarcia.ile, placone = D.otwarcia.placone,
 		gwarancja = D.otwarcia.gwarancja, szanse = szanse, katalog = katalog, egzemplarze = egz,
 		zalozone = st.dane.zalozone, laczenie = { maks = D.laczenie.maks, procent = D.laczenie.procentNaPoziom },
 		sloty = D.sloty, otwarc = st.dane.otwarc,
@@ -243,10 +270,7 @@ local function przyMagu(gracz)
 end
 
 ------------------------------------------------------------------ otwieranie sakiew
-local function otworz(gracz, st, kraina, ile, darmowa, ziarno)
-	if type(kraina) ~= "string" or D.krainy[kraina] == nil then
-		return odmowa("zle_argumenty")
-	end
+local function otworz(gracz, st, ile, darmowa, ziarno)
 	local dozw = false
 	for _, n in D.otwarcia.ile do
 		if n == ile then
@@ -258,19 +282,20 @@ local function otworz(gracz, st, kraina, ile, darmowa, ziarno)
 	end
 	local r = if ziarno ~= nil then Random.new(ziarno) else los
 	local losy = {}
-	for i = 1, 5 * ile do
+	for i = 1, 6 * ile do
 		losy[i] = r:NextNumber()
 	end
 	local dane = st.dane
 	if darmowa then
-		local okD, w = L.uzyjDarmowej(D, dane, kraina)
+		local okD, w = L.uzyjDarmowej(D, dane)
 		if not okD then
 			return odmowa("zle_argumenty")
 		end
 		dane = w
 	end
-	local nowe, wyniki, zwrot = L.otworz(D, dane, kraina, ile, losy, os.time())
-	local koszt = if darmowa then 0 else math.max(0, L.koszt(D, kraina, ile) - zwrot)
+	local pula = krainyGracza(gracz)
+	local nowe, wyniki, zwrot = L.otworz(D, dane, pula, ile, losy, os.time())
+	local koszt = if darmowa then 0 else math.max(0, L.koszt(D, pula, ile) - zwrot)
 	local zostalo = rybki(gracz)
 	if koszt > 0 then
 		local okW, w = wolaj(sygnalStanu(S.wydaj), gracz, { ile = koszt, zrodlo = S.zrodloWydatku, cel = S.celWydatku })
@@ -305,9 +330,9 @@ local function otworz(gracz, st, kraina, ile, darmowa, ziarno)
 	dolicz(if darmowa then "LicznikDarmowych" else "LicznikOtwarc", ile)
 	-- D-280 (15.12.2026): quest „Open a jewelry pouch” — src/server/Questy.server.luau (ServerStorage.QuestPostep)
 	pcall(function() game:GetService("ServerStorage").QuestPostep:Fire(gracz, "sakwy", ile) end)
-	kontener:SetAttribute("OstatnieOtwarcie", string.format("%s:%s:x%d:%d", gracz.Name, kraina, ile, koszt))
+	kontener:SetAttribute("OstatnieOtwarcie", string.format("%s:%s:x%d:%d", gracz.Name, pula[#pula], ile, koszt))
 	publikujMod(gracz)
-	return { ok = true, wyniki = wid, koszt = koszt, zwrot = zwrot, rybki = zostalo, darmowe = nowe.darmowe[kraina] or 0 }
+	return { ok = true, wyniki = wid, koszt = koszt, zwrot = zwrot, rybki = zostalo, darmowe = nowe.darmowe }
 end
 
 local function napisOk(v, maks)
@@ -429,19 +454,17 @@ local function prosba(gracz, akcja, a, b, c)
 	st.zajety = true
 	local ok, w = pcall(function()
 		if akcja == "otworz" or akcja == "darmowa" then
-			if not napisOk(a, 16) or c ~= nil or (akcja == "darmowa" and b ~= nil) then
+			-- D-281: ("otworz", ile) / ("darmowa") — bez krainy (stary kształt z krainą = zle_argumenty)
+			if b ~= nil or c ~= nil or (akcja == "darmowa" and a ~= nil) then
 				return odmowa("zle_argumenty")
 			end
-			if akcja == "otworz" and (type(b) ~= "number" or b ~= math.floor(b) or D.otwarcia.placone[tostring(b)] == nil) then
-				return odmowa("zle_argumenty")
-			end
-			if D.krainy[a] == nil then
+			if akcja == "otworz" and (type(a) ~= "number" or a ~= math.floor(a) or D.otwarcia.placone[tostring(a)] == nil) then
 				return odmowa("zle_argumenty")
 			end
 			if not przyMagu(gracz) then
 				return odmowa("za_daleko_mag")
 			end
-			return otworz(gracz, st, a, if akcja == "darmowa" then 1 else b, akcja == "darmowa", nil)
+			return otworz(gracz, st, if akcja == "darmowa" then 1 else a, akcja == "darmowa", nil)
 		end
 		if akcja == "sprzedaj" then
 			-- (uidy, potwierdzam?) — nic więcej; cena i blokady tylko z profilu; sprzedaż w dowolnym miejscu
@@ -505,7 +528,7 @@ rf.OnServerInvoke = function(gracz, akcja, a, b, c)
 	return w
 end
 
------------------------------------------------------------------- Strażnicy: darmowa sakwa krainy
+------------------------------------------------------------------ Strażnicy: darmowa sakwa (D-281: jedna, ta sama)
 local function wygranaStraznika(gracz, info)
 	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or type(info) ~= "table" then
 		return
@@ -527,7 +550,7 @@ local function wygranaStraznika(gracz, info)
 		end
 		task.wait(0.1)
 	end
-	if zapisz(gracz, st, L.dodajDarmowa(D, st.dane, kraina)) then
+	if zapisz(gracz, st, L.dodajDarmowa(D, st.dane)) then
 		kontener:SetAttribute("OstatniaDarmowa", gracz.Name .. ":" .. kraina)
 	end
 end
@@ -575,12 +598,12 @@ if sterowanie and sterowanie:IsA("BindableFunction") then
 		end
 		if polecenie == "stan" then
 			return widok(gracz, st)
-		elseif polecenie == "otworz_ziarno" then -- (gracz, ziarno, kraina, ile) bez sprawdzania odległości
+		elseif polecenie == "otworz_ziarno" then -- (gracz, ziarno, ile) bez sprawdzania odległości; pula z atrybutów gracza
 			if st.zajety then
 				return { ok = false, powod = "zajety" }
 			end
 			st.zajety = true
-			local ok, w = pcall(otworz, gracz, st, b, c, false, a)
+			local ok, w = pcall(otworz, gracz, st, b, false, a)
 			st.zajety = false
 			return if ok then w else { ok = false, powod = tostring(w) }
 		elseif polecenie == "daj_darmowa" then

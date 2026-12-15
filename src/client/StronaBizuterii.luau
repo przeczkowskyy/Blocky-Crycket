@@ -4,8 +4,10 @@
 	- Lewy panel COLLECTION: 33 sztuki (naszyjniki, pierścienie, talizmany) w ramkach rzadkości; znalezione w kolorze,
 	  nieznalezione jako cień z „?”. Róg: najlepszy plus (+N), znaczek założonej. Klik — karta sztuki z egzemplarzami,
 	  statystykami (STAT N (+P), ocena) i przyciskiem EQUIP / UNEQUIP. Filtry ALL / NECK / RING / TRINKET.
-	- Środek: zakładki krain (FOREST / SWAMP / JUNGLE), sakwa krainy unosi się nad kręgiem, przyciski x1 / x2 / x5 / x10
-	  z ceną w Rybkach (x10 w cenie 9 i z gwarancją Epic), FREE — darmowe sakwy od Strażników.
+	- Środek (D-281, Paweł 15.12.2026): JEDNA sakwa (bez zakładek krain) unosi się nad kręgiem; nad nią pula („JEWELS
+	  FROM: FOREST + SWAMP”) i warunek następnej krainy; przyciski x1 / x2 / x5 / x10 z ceną w Rybkach (cena sakwy
+	  z serwera = najwyższa odblokowana kraina; x10 w cenie 9 i z gwarancją Epic), FREE — darmowe sakwy od Strażników.
+	  W scenie otwierania model sakwy losowany z trzech (leśna, bagienna, dżunglowa).
 	- Prawa strona: CHANCES (prawdziwe szanse rzadkości) i RULES (x10, łączenie duplikatów +1…+5, Rybki gracza).
 	- Otwarcie: okno znika, sakwa spada, trzęsie się coraz mocniej, świeci barwą najlepszej sztuki, wybucha; potem
 	  karta wyniku (jedna sakwa) albo plansza wszystkich sztuk (x2–x10).
@@ -51,7 +53,9 @@ local function kolorRz(r: string?): Color3
 	return Color3.fromHex(h)
 end
 local NAZWA_TYPU = { Amulet = "NECKLACE", Ring = "RING", Trinket = "TRINKET" }
-local NAZWA_KRAINY = { las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE" }
+-- D-281: modele sakwy do scenki otwierania (ReplicatedStorage/SakwyBizuterii/<id>, ikony Shared.IkonyBizuterii.Sakwy)
+local MODELE_SAKWY = { "las", "bagno", "dzungla" }
+local losModelu = Random.new()
 
 local M = {}
 
@@ -84,8 +88,16 @@ function M.zbuduj(ctx: any): any
 	local strona = new("Frame", { Name = "StronaBizuterii", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 3 }, panel)
 
 	local stan: any = nil
-	local kraina = "las"
 	local filtr = "ALL"
+	-- nazwa krainy egzemplarza dla gracza (z serwera: stan.sakwa.krainy), np. „FOREST”
+	local function nazwaKrainy(id: string?): string
+		for _, k in ipairs(stan and stan.sakwa and stan.sakwa.krainy or {}) do
+			if k.id == id then
+				return string.upper(k.nazwa or k.id)
+			end
+		end
+		return string.upper(id or "")
+	end
 
 	------------------------------------------------------------ lewy panel: kolekcja
 	Rama.plytka(strona, KZ.Panel, { Position = P(196, 236), Size = rozm(454, 696), ZIndex = 3 }, 40, 0.7)
@@ -131,24 +143,13 @@ function M.zbuduj(ctx: any): any
 	local scenaImg = new("ImageLabel", { BackgroundTransparency = 1, Image = SC[1], ScaleType = Enum.ScaleType.Stretch, Position = UDim2.fromOffset(14, 14),
 		Size = rozm(644, 644 * SC[3] / SC[2]), ImageColor3 = Color3.fromRGB(230, 215, 255), ZIndex = 3 }, fiolet)
 	new("UICorner", { CornerRadius = UDim.new(0, 24) }, scenaImg)
-	local tabyKrain = {}
-	for i, k in ipairs({ "las", "bagno", "dzungla" }) do
-		local b = new("ImageButton", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaNiebieska, ScaleType = Enum.ScaleType.Fit,
-			AutoButtonColor = false, AnchorPoint = SRODEK, Position = P(800 + (i - 1) * 204, 290), Size = rozm(196, 58), ZIndex = 6 }, strona)
-		Rama.napis(b, NAZWA_KRAINY[k], { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.78, 0.56), ZIndex = 7 }, 28, 3)
-		local licznik = new("ImageLabel", { Name = "Darmowe", BackgroundTransparency = 1, Image = Kit.Drzewko.Licznik or "", ScaleType = Enum.ScaleType.Fit,
-			AnchorPoint = SRODEK, Position = UDim2.new(1, -14, 0, 8), Size = rozm(50, 50), Visible = false, ZIndex = 8 }, b)
-		Rama.napis(licznik, "", { Name = "Napis", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.6, 0.56), ZIndex = 9 }, 26, 2)
-		Rama.sprezyna(b)
-		tabyKrain[k] = b
-		b.Activated:Connect(function()
-			if kraina ~= k then
-				kraina = k
-				L.sound("tick", 0.3, 1.1)
-				M._rysujSrodek(true)
-			end
-		end)
-	end
+	-- D-281 (Paweł 15.12.2026): jedna sakwa — zamiast zakładek krain pula i warunek następnej krainy (fiolet: x 668–1340,
+	-- y 236–932; pula y 255–289, warunek y 289–315 — nad poświatą i sakwą, w panelu na każdym ekranie, bo całe okno
+	-- skaluje jeden UIScale z ekranu 1920 × 1080)
+	local pulaLbl = Rama.napis(strona, "", { Name = "Pula", AnchorPoint = SRODEK, Position = P(1004, 272), Size = rozm(600, 34),
+		TextColor3 = Color3.fromRGB(255, 240, 200), ZIndex = 6 }, 28, 2.5)
+	local warunekLbl = Rama.tresc(strona, "", { Name = "Warunek", AnchorPoint = SRODEK, Position = P(1004, 302), Size = rozm(600, 26),
+		TextColor3 = Color3.fromRGB(225, 210, 255), ZIndex = 6 }, 22)
 	-- poświata i sakwa unosząca się nad kręgiem
 	local poswiata = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.KuzniaPoswiata or "", ImageColor3 = Color3.fromRGB(255, 220, 140),
 		ImageTransparency = 0.5, AnchorPoint = SRODEK, Position = P(1004, 480), Size = rozm(330, 330), ZIndex = 4 }, strona)
@@ -213,7 +214,7 @@ function M.zbuduj(ctx: any): any
 		{ "x10: pay 9, 1 EPIC+ guaranteed", Color3.fromRGB(150, 80, 220) },
 		{ "Same jewel = merge +1 (max +5)", GRANAT },
 		{ "Every + adds 10% to its stats", GRANAT },
-		{ "Better land = stronger stats", GRANAT },
+		{ "New lands add stronger jewels", GRANAT },
 	}
 	-- 14.12.2026 (#18.1: „napisy w RULES ściśnięte i różnej wielkości”): jedna stała wielkość (bez TextScaled), wiersze
 	-- rozłożone na całą kartę; Rybki gracza zniknęły z karty — są w liczniku przed X (uwaga #37)
@@ -243,14 +244,8 @@ function M.zbuduj(ctx: any): any
 		return out
 	end
 	local function cena(ile: number): number
-		local K
-		for _, k in ipairs(stan and stan.krainy or {}) do
-			if k.id == kraina then
-				K = k
-			end
-		end
 		local platne = stan and stan.placone and stan.placone[tostring(ile)] or ile
-		return (K and K.cena or 0) * platne
+		return (stan and stan.sakwa and stan.sakwa.cena or 0) * platne
 	end
 
 	function M._rysujKolekcje()
@@ -315,27 +310,29 @@ function M.zbuduj(ctx: any): any
 	end
 
 	function M._rysujSrodek(pop: boolean?)
-		sakwa.Image = Ikony.Sakwy[kraina] or ""
+		local S = stan and stan.sakwa or {}
+		-- ikona i barwa poświaty: sakwa najwyższej odblokowanej krainy (pula rośnie z krainami)
+		local naj = S.najwyzsza or "las"
+		sakwa.Image = Ikony.Sakwy[naj] or Ikony.Sakwy.las or ""
 		if pop then
 			sakwaSkala.Scale = 0.7
 			TS:Create(sakwaSkala, L.POP, { Scale = 1 }):Play()
 		end
-		local darm = 0
-		for _, k in ipairs(stan and stan.krainy or {}) do
-			if k.id == kraina then
-				nazwaSakwy.Text = string.upper(k.nazwa)
-				darm = k.darmowe or 0
-			end
-			local tab = tabyKrain[k.id]
-			if tab then
-				tab.Image = if k.id == kraina then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
-				local lic = tab:FindFirstChild("Darmowe") :: ImageLabel
-				lic.Visible = (k.darmowe or 0) > 0;
-				(lic:FindFirstChild("Napis") :: TextLabel).Text = tostring(k.darmowe or 0)
+		nazwaSakwy.Text = string.upper(S.nazwa or "Jewel Pouch")
+		local darm = S.darmowe or 0
+		local otwarte, warunek = {}, ""
+		for _, k in ipairs(S.krainy or {}) do
+			if k.odblokowana then
+				table.insert(otwarte, string.upper(k.nazwa or k.id))
+			elseif warunek == "" and k.warunek then
+				warunek = k.warunek .. " to add " .. string.upper(k.nazwa or k.id) .. " jewels"
 			end
 		end
+		pulaLbl.Text = if #otwarte > 0 then "JEWELS FROM: " .. table.concat(otwarte, " + ") else ""
+		warunekLbl.Text = warunek
+		warunekLbl.Visible = warunek ~= ""
 		local tonKrainy = { las = Color3.fromRGB(170, 255, 150), bagno = Color3.fromRGB(150, 230, 210), dzungla = Color3.fromRGB(255, 220, 120) }
-		poswiata.ImageColor3 = tonKrainy[kraina] or BIALY
+		poswiata.ImageColor3 = tonKrainy[naj] or BIALY
 		local rybki = stan and stan.rybki or 0
 		for ile, b in pairs(guzikiIle) do
 			local c = cena(ile);
@@ -471,7 +468,7 @@ function M.zbuduj(ctx: any): any
 		local WR = KZ.Wiersz
 		for i, e in ipairs(egz) do
 			local rzad = Rama.plytka(sc, WR, { LayoutOrder = i, Size = rozm(580, 120), ZIndex = 54 }, 44, 0.5)
-			L.pigulkaKolor(rzad, NAZWA_KRAINY[e.kraina] or string.upper(e.kraina), Color3.fromRGB(110, 190, 120),
+			L.pigulkaKolor(rzad, nazwaKrainy(e.kraina), Color3.fromRGB(110, 190, 120),
 				{ AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 22, 0, 30), Size = rozm(130, 32), ZIndex = 55 }, 16)
 			if (e.plus or 0) > 0 then
 				Rama.napis(rzad, "+" .. e.plus, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 164, 0, 30), Size = rozm(70, 34),
@@ -576,7 +573,7 @@ function M.zbuduj(ctx: any): any
 			end
 			return "MERGED  -  NOW +" .. (x.plus or 0)
 		end
-		return string.upper(x.rzadkosc) .. "  -  " .. (NAZWA_KRAINY[x.kraina] or "")
+		return string.upper(x.rzadkosc) .. "  -  " .. nazwaKrainy(x.kraina)
 	end
 
 	-- plansza wszystkich sztuk z otwarcia x2–x10: pojawiają się po kolei, najlepsze z promieniami
@@ -634,7 +631,7 @@ function M.zbuduj(ctx: any): any
 			return
 		end
 		ctx.ustawZajete(true)
-		local w = if darmowa then wolaj("darmowa", kraina) else wolaj("otworz", kraina, ile)
+		local w = if darmowa then wolaj("darmowa") else wolaj("otworz", ile)
 		if not w.ok then
 			ctx.ustawZajete(false)
 			return say(w.tekst or "Something went wrong.")
@@ -647,7 +644,8 @@ function M.zbuduj(ctx: any): any
 		local naj = najlepsza(wyniki)
 		local kolor = kolorRz(naj.rzadkosc)
 		local stopien = STOPIEN[naj.rzadkosc] or 1
-		local kr = kraina
+		-- D-281 (Paweł 14.12: „losowy się wybierał z puli modeli”): model sakwy w scence losowany z trzech
+		local kr = MODELE_SAKWY[losModelu:NextInteger(1, #MODELE_SAKWY)]
 		ctx.pokazOkno(false)
 		local function koniec()
 			ctx.ustawZajete(false)

@@ -3,8 +3,10 @@
 
 Dane gracza (pakiet `bizuteria` w profilu): {
   egzemplarze = [ {uid, id, kraina, oceny = {STAT: ocena}, plus, kiedy} ],   # każda sztuka najwyżej raz (duplikaty łączą się)
-  zalozone = {Amulet: uid, Ring: uid, Trinket: uid}, odkryte = {id: true}, darmowe = {kraina: n}, otwarc, nastepny }
+  zalozone = {Amulet: uid, Ring: uid, Trinket: uid}, odkryte = {id: true}, darmowe = n, otwarc, nastepny }
 Statystyki NIE są zapisywane — liczy je `wartosci` z katalogu, krainy, ocen i plusa (zmiana balansu działa od razu).
+D-281 (Paweł 15.12.2026): jedna sakwa — pula to sztuki odblokowanych krain (`odblokowane`), cena = najwyższa cena
+odblokowanej krainy (`cenaSakwy`), darmowe sakwy to jedna liczba (stary zapis {kraina: n} sumuje `czyste`).
 """
 import math
 
@@ -22,7 +24,7 @@ def kopia(t):
 
 
 def nowe(D):
-    return {"egzemplarze": [], "zalozone": {}, "odkryte": {}, "darmowe": {}, "otwarc": 0, "nastepny": 1}
+    return {"egzemplarze": [], "zalozone": {}, "odkryte": {}, "darmowe": 0, "otwarc": 0, "nastepny": 1}
 
 
 def _liczba(v):
@@ -70,11 +72,14 @@ def czyste(D, v):
     for pid in D["kolejnoscPrzedmiotow"]:
         if odk.get(pid) is True or pid in ids:
             w["odkryte"][pid] = True
-    dar = v.get("darmowe") if isinstance(v.get("darmowe"), dict) else {}
-    for k in D["kolejnoscKrain"]:
-        n = dar.get(k)
+    # D-281: jedna liczba; stary zapis (sakwy krain {kraina: n}) — suma
+    dar = v.get("darmowe")
+    stare = [dar.get(k) for k in D["kolejnoscKrain"]] if isinstance(dar, dict) else [dar]
+    suma = 0
+    for n in stare:
         if _liczba(n) and n == math.floor(n) and n > 0:
-            w["darmowe"][k] = int(min(n, D["limity"]["darmoweMaks"]))
+            suma = suma + int(n)
+    w["darmowe"] = int(min(suma, D["limity"]["darmoweMaks"]))
     for pole in ("otwarc", "nastepny"):
         n = v.get(pole)
         if _liczba(n) and n == math.floor(n) and n >= 0:
@@ -156,17 +161,53 @@ def wynikEgzemplarza(D, e):
     return ki * 1000 + suma
 
 
-def koszt(D, kraina, ile):
-    return D["krainy"][kraina]["cena"] * D["otwarcia"]["placone"][str(ile)]
+def odblokowane(D, atrybuty):
+    """D-281: krainy w puli sakwy (kolejność krain). atrybuty = {nazwa: wartość} atrybutów gracza; kraina bez pola
+    `atrybut` jest otwarta od początku, reszta, gdy atrybut == True (PokonalStraznika…, jak teleport)."""
+    out = []
+    for k in D["kolejnoscKrain"]:
+        a = D["krainy"][k].get("atrybut")
+        if a is None or (isinstance(atrybuty, dict) and atrybuty.get(a) is True):
+            out.append(k)
+    if not out:
+        out.append(D["kolejnoscKrain"][0])
+    return out
 
 
-def otworz(D, dane, kraina, ile, losy, kiedy):
-    """Otwiera `ile` sakiew krainy. losy: 5 liczb 0..1 na sakwę (rzadkość, przedmiot, 3 oceny).
-    → (nowe dane, wyniki, zwrot) — zwrot = Rybki za duplikaty po +5 (odejmowane od ceny)."""
+def cenaSakwy(D, krainy):
+    """Cena jednej sakwy = najwyższa cena spośród krain w puli (D-281, robocze)."""
+    c = 0
+    for k in krainy:
+        c = max(c, D["krainy"][k]["cena"])
+    return c
+
+
+def losujKraine(D, krainy, los):
+    """Kraina sztuki z puli, z wagą D.krainy[k].waga (brak = 1)."""
+    suma = 0
+    for k in krainy:
+        suma = suma + D["krainy"][k].get("waga", 1)
+    x = los * suma
+    dotad = 0
+    for k in krainy:
+        dotad = dotad + D["krainy"][k].get("waga", 1)
+        if x < dotad:
+            return k
+    return krainy[-1]
+
+
+def koszt(D, krainy, ile):
+    return cenaSakwy(D, krainy) * D["otwarcia"]["placone"][str(ile)]
+
+
+def otworz(D, dane, krainy, ile, losy, kiedy):
+    """Otwiera `ile` sakiew (D-281: jedna sakwa, pula = krainy). losy: 6 liczb 0..1 na sakwę (rzadkość, przedmiot,
+    3 oceny, kraina). → (nowe dane, wyniki, zwrot) — zwrot = Rybki za duplikaty po +5 (odejmowane od ceny)."""
     w = kopia(dane)
+    cena = cenaSakwy(D, krainy)
     rz = []
     for i in range(ile):
-        rz.append(losujRzadkosc(D, losy[5 * i]))
+        rz.append(losujRzadkosc(D, losy[6 * i]))
     gw = D["otwarcia"]["gwarancja"].get(str(ile))
     if gw is not None:
         prog = D["rzadkosci"]["kolejnosc"].index(gw)
@@ -176,18 +217,19 @@ def otworz(D, dane, kraina, ile, losy, kiedy):
     zwrot = 0
     LACZ = D["laczenie"]
     for i in range(ile):
-        pid = losujPrzedmiot(D, rz[i], losy[5 * i + 1])
+        pid = losujPrzedmiot(D, rz[i], losy[6 * i + 1])
         P = D["przedmioty"][pid]
         oc = {}
         for j, s in enumerate(P["stat"]):
-            oc[s] = ocenaZLosu(D, losy[5 * i + 2 + j])
+            oc[s] = ocenaZLosu(D, losy[6 * i + 2 + j])
+        kraina = losujKraine(D, krainy, losy[6 * i + 5])
         nowy = {"uid": "b%d" % w["nastepny"], "id": pid, "kraina": kraina, "oceny": oc, "plus": 0, "kiedy": kiedy}
         stary = egzemplarzId(w, pid)
         wyn = {"id": pid, "rzadkosc": rz[i], "kraina": kraina, "oceny": dict(oc), "nowy": stary is None,
                "polaczono": False, "zwrot": 0}
         if stary is None:
             if len(w["egzemplarze"]) >= D["limity"]["egzemplarzeMaks"]:
-                wyn["zwrot"] = _floor(D["krainy"][kraina]["cena"] * LACZ["zwrotPoMaks"])
+                wyn["zwrot"] = _floor(cena * LACZ["zwrotPoMaks"])
             else:
                 w["egzemplarze"].append(nowy)
                 w["nastepny"] = w["nastepny"] + 1
@@ -196,7 +238,7 @@ def otworz(D, dane, kraina, ile, losy, kiedy):
         elif stary["plus"] >= LACZ["maks"]:
             if wynikEgzemplarza(D, nowy) > wynikEgzemplarza(D, stary):
                 stary["kraina"], stary["oceny"] = nowy["kraina"], nowy["oceny"]
-            wyn["zwrot"] = _floor(D["krainy"][kraina]["cena"] * LACZ["zwrotPoMaks"])
+            wyn["zwrot"] = _floor(cena * LACZ["zwrotPoMaks"])
             wyn["uid"] = stary["uid"]
             wyn["plus"] = stary["plus"]
         else:
@@ -213,21 +255,18 @@ def otworz(D, dane, kraina, ile, losy, kiedy):
     return w, wyniki, zwrot
 
 
-def uzyjDarmowej(D, dane, kraina):
-    n = dane["darmowe"].get(kraina, 0)
+def uzyjDarmowej(D, dane):
+    n = dane["darmowe"]
     if n < 1:
         return False, "brak_darmowej"
     w = kopia(dane)
-    if n == 1:
-        del w["darmowe"][kraina]
-    else:
-        w["darmowe"][kraina] = n - 1
+    w["darmowe"] = n - 1
     return True, w
 
 
-def dodajDarmowa(D, dane, kraina):
+def dodajDarmowa(D, dane):
     w = kopia(dane)
-    w["darmowe"][kraina] = min(D["limity"]["darmoweMaks"], w["darmowe"].get(kraina, 0) + 1)
+    w["darmowe"] = min(D["limity"]["darmoweMaks"], w["darmowe"] + 1)
     return w
 
 

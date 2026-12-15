@@ -11,12 +11,13 @@
   },
   "mag": {"_komentarz": "jak enchanter w swiat/kuznia (punkt E sklepu magicznego z bazaru)", "kontener": "MiasteczkoBazar", "grupa": "SklepMagiczny", "czesc": "Podpowiedź E sklep_magiczny", "zapas": [1022.93, 5.1, -737.019], "odlegloscSt": 16},
   "limity": {"odstepS": 0.3, "egzemplarzeMaks": 40, "darmoweMaks": 20},
+  "sakwa": {"_komentarz": "D-281 (Paweł 15.12.2026): jedna sakwa zamiast sakiew krain; cena = cena najwyższej odblokowanej krainy (robocze)", "nazwa": "Jewel Pouch"},
   "krainy": {
-    "_komentarz": "cena sakwy w Rybkach; baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa (Epic i wyżej) przy ocenie F",
+    "_komentarz": "kraina = poziom wartości sztuki (baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa Epic+ przy ocenie F). D-281: jedna sakwa — pula to sztuki odblokowanych krain (atrybut gracza, to samo źródło co teleport: swiat/teleport_chmury/krainy.json → odblokowanie.atrybut_gracza; brak atrybutu = od początku); kraina sztuki losowana z wagą `waga` spośród odblokowanych; cena sakwy = najwyższa `cena` spośród odblokowanych; `cena` krainy egzemplarza liczy też sprzedaż (D-277) i zwrot po +5. `warunek` = podpowiedź dla gracza przy zamkniętej krainie",
     "kolejnosc": ["las", "bagno", "dzungla"],
-    "las": {"nazwa": "Forest Pouch", "cena": 120, "baza": 3, "dodatkowa": 2},
-    "bagno": {"nazwa": "Swamp Pouch", "cena": 300, "baza": 6, "dodatkowa": 4},
-    "dzungla": {"nazwa": "Jungle Pouch", "cena": 550, "baza": 9, "dodatkowa": 6}
+    "las": {"nazwa": "Forest", "cena": 120, "baza": 3, "dodatkowa": 2, "waga": 1},
+    "bagno": {"nazwa": "Swamp", "cena": 300, "baza": 6, "dodatkowa": 4, "waga": 1, "atrybut": "PokonalStraznikaLasu", "warunek": "Defeat the Forest Guardian"},
+    "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 1, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"}
   },
   "otwarcia": {
     "_komentarz": "ile sakiew naraz i ile kosztują (w sztukach ceny): x10 w cenie 9 i gwarantuje co najmniej jeden Epic",
@@ -37,7 +38,7 @@
     "potwierdzPlusOd": 1
   },
   "laczenie": {
-    "_komentarz": "duplikat (ta sama sztuka) daje +1 do lepszego egzemplarza (wyższa kraina, potem suma ocen), najwyżej +5; każdy poziom +10% wartości bez oceny (co najmniej +1); po +5 duplikat = połowa ceny jego sakwy w Rybkach (odejmowana od ceny otwarcia)",
+    "_komentarz": "duplikat (ta sama sztuka) daje +1 do lepszego egzemplarza (wyższa kraina, potem suma ocen), najwyżej +5; każdy poziom +10% wartości bez oceny (co najmniej +1); po +5 duplikat (albo sztuka przy pełnym pudełku) = połowa ceny sakwy w Rybkach (D-281: cena jednej sakwy przy tym otwarciu; odejmowana od ceny otwarcia)",
     "maks": 5, "procentNaPoziom": 0.1, "zwrotPoMaks": 0.5
   },
   "statystyki": {"STR": "Strength", "CON": "Constitution", "INT": "Intelligence", "DEX": "Dexterity", "LUCK": "Luck", "ARM": "Armor"},
@@ -83,7 +84,7 @@
     {"id": "BizT11", "typ": "Trinket", "rzadkosc": "unique", "nazwa": "Royal Rattle", "pl": "Królewska Grzechotka", "stat": ["ARM", "CON", "LUCK"], "premia": {"tekst": "+10% Fish and +10% XP from battles", "lup": {"zloto": 0.1, "doswiadczenie": 0.1}}}
   ],
   "straznicy": {
-    "_komentarz": "wygrana ze Strażnikiem krainy = darmowa sakwa tej krainy (pytanie 216, D-271); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",
+    "_komentarz": "wygrana ze Strażnikiem krainy = jedna darmowa sakwa (pytanie 216, D-271; D-281: ta sama jedna sakwa, gatunki → kraina tylko do napisu OstatniaDarmowa); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",
     "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
     "sygnal": "WynikWalki",
     "gatunki": {"straznik_lasu": "las", "straznik_topieli": "bagno", "waz_stu_lian": "dzungla"}
