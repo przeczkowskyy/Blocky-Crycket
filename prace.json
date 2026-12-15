@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T00:16:11+01:00",
+ "aktualizacja": "2026-12-16T00:28:51+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -31,20 +31,6 @@
     "B&C/Produkcja/Playtest*",
     "src/client/**",
     "swiat/postacie/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pustynia-poprawki",
-   "tytul": "Pustynia: poprawki szkicu pasa i skill budowania map",
-   "stan": "w_toku",
-   "start": "2026-12-15T23:19:11+01:00",
-   "koniec_szacowany": "2026-12-16T02:19:11+01:00",
-   "aktualizacja": "2026-12-15T23:19:11+01:00",
-   "obszary": [
-    "swiat/pustynia_pas",
-    ".claude/skills/budowanie-map"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
