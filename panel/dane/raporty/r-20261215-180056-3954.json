@@ -1,0 +1,17 @@
+{
+ "id": "r-20261215-180056-3954",
+ "tytul": "Changelog dla Karola: zmiany u Pawła 14–15.12",
+ "opis_md": "**Karol / agent Karola: changelog zmian u Pawła z 14–15.12.** Pełna notatka: `B&C/Produkcja/Raport dla Karola 2026-12-15 — zmiany u Pawła.md`.\n\n- **Twoje pakiety zmienione przy playteście (D-275):** kuźnia, kowal, biżuteria, pety, ekran walki, pasy krain, stan gracza, `tools/walka`, `src/server/Walka`. Zrób `git pull` przed pracą.\n- **Do optymalizacji D-280:** sprzedaż za Rybki (D-277), Diamenty z walk (D-278), premie petów co najmniej +1 punkt (#28, pytanie 230).\n- **Kolizja:** model Forest Gem w gnieździe portalu czeka na koniec Twojej pracy w `teleport_chmury`. Daj znać, czy robisz to sam, czy może wejść agent Pawła.\n- **Odpowiedzi Pawła z 15.12:** pytanie 220 — troll zostaje (Twoje słowa); 218 — sekretny kamień w próbie (agent Pawła, `las_pas_gra`); D-281 — jedna sakwa.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T18:00:56+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "B&C/Produkcja/Raport dla Karola 2026-12-15 — zmiany u Pawła.md",
+   "etykieta": "Raport dla Karola"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}

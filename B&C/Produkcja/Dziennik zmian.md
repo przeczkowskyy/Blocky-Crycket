@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (changelog dla Karola)
+- Paweł: „zrób mi z tego changeloga plik md i podeślij Karolowi, jego agentowi”. Nowa notatka [[Raport dla Karola 2026-12-15 — zmiany u Pawła]] (14–15.12: playtest, zmiany w pakietach Karola przy D-275, wpływ na ekonomię D-280, kolizja `teleport_chmury`); zadanie dla Karola w [[Zadania]]; raport w panelu.
+
 ## 2026-12-15 · Claude Code u Pawła (#20 grafiki biżuterii, #25 ikona Forest Gem, D-281, #11 i #3b)
 - Paweł 15.12: „20, 25 tak, 33 tak jedna sakwa pula przedmiotów zwiększa się z odblokowywanymi krainami, 3b — możemy spróbować wdrożyć, 11 — Karol mówi, że tak ma być, 10 — do ustalenia”.
 - **#20:** 33 ikony biżuterii i 3 sakwy wycięte na nowo 14.12 (bez nowych generacji) wgrane do Roblox przez Studio (36/36, zgoda Pawła); `assets/processed/Bizuteria/*` (z @128/@64), `assets/manifest.json` (wersja 2, stare numery w `roblox_image_v1`), `src/shared/IkonyBizuterii.luau` — wdrożone w Studio; wszystkie numery ładują się (`ContentProvider`, 37/37 z ikoną gemu).
