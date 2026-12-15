@@ -353,11 +353,20 @@ local function usunKrola(efekt)
 	end
 end
 
+-- dymek króla w pikselach ekranu: na telefonie mniejszy (15.12.2026, Galaxy A06 poziomo: 330 px zasłaniały pół ekranu
+-- razem z licznikami HUD), tekst i tak skaluje się do chmury
+local function skalaDymku()
+	local kam = workspace.CurrentCamera
+	local h = if kam then kam.ViewportSize.Y else 800
+	return if h < U.telefon_wys then math.clamp(h / 480, 0.6, 1) else skalaEkranu() -- 338 px wysokości → 0,7
+end
+
 local function dymek(k, tekst)
 	local glowa = k.u.kosci[RIG.glowa]
 	local bb = nowy("BillboardGui", { Name = "PoradnikDymek", Adornee = glowa,
 		AlwaysOnTop = kontener:GetAttribute("ZrzutyBezNaWierzchu") ~= true, LightInfluence = 0,
-		ResetOnSpawn = false, Size = UDim2.fromOffset(330, 112), StudsOffsetWorldSpace = Vector3.new(0, 3.2 * D.krol.skala, 0),
+		ResetOnSpawn = false, Size = UDim2.fromOffset(330 * skalaDymku(), 112 * skalaDymku()),
+		StudsOffsetWorldSpace = Vector3.new(0, 3.2 * D.krol.skala, 0),
 		MaxDistance = 200, Enabled = false }, k.folder)
 	local wn = nowy("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, bb)
 	local s = nowy("UIScale", { Scale = 0.2 }, wn)
@@ -502,9 +511,17 @@ local function kameraTrzymana(k)
 			return true
 		end
 	end
-	if ekran(W.ekran) or ekran("TestWalki2Przejscie") or ekran("ClassSelect") or ekran("MistrzGier3D") or ekran("Freecam")
-		or ekrany:FindFirstChild(D.brama.kino) then
+	if ekran(W.ekran) or ekran("TestWalki2Przejscie") or ekran("ClassSelect") or ekrany:FindFirstChild(D.brama.kino) then
 		return true
+	end
+	-- okna ze stałym kadrem (plansza mistrza gier): ScreenGui bywa włączony cały czas, otwarte = widoczny Holder
+	-- (Freecam pominięty celowo: w Studio jego ScreenGui jest zawsze włączony, a strażnik nie działałby wcale)
+	for _, n in { "MistrzGier3D" } do
+		local g = ekran(n)
+		local h = g and g:FindFirstChild(O.holder)
+		if g and (not h or not h:IsA("GuiObject") or h.Visible) then
+			return true
+		end
 	end
 	local pasy = ekran("KinoPasy") -- pasy kina kuźni i maga (src/client/KinoLosowania): wysunięte = scenka trwa
 	if pasy then
@@ -860,8 +877,9 @@ local function odswiez()
 	local schowaj = zajety()
 	local okno = oknoOtwarte()
 	local p, podpis, zaDarmo, tekst = celSwiata(r)
-	-- linijka celu
-	if schowaj then
+	-- linijka celu; przy otwartym oknie gry schowana (15.12.2026, próba na telefonie: zasłaniała baner i nagłówek okna,
+	-- a podpis strzałki w oknie wchodził na nią) — w oknie prowadzi strzałka z podpisem
+	if schowaj or okno ~= nil then
 		pasek.Visible = false
 	else
 		pokazPasek(tekst or "", biezacy.nr, biezacy.razem, zaDarmo)
@@ -962,6 +980,10 @@ RunService.Heartbeat:Connect(function(dt)
 		local hStrz = U.strzalka_px * STRZALKA_PROP * s
 		local ruch = math.abs(math.sin(t * 5)) * U.strzalka_ruch * s
 		local srodekX = poz.X + roz.X / 2
+		-- podpis w całości na ekranie (15.12.2026, telefon: „OPEN SKILLS” przy lewej krawędzi był ucięty)
+		local polowa = wskazPodpis.AbsoluteSize.X / 2
+		local ekranX = gui.AbsoluteSize.X
+		local podpisX = if ekranX > 2 * polowa + 8 then math.clamp(srodekX, polowa + 4, ekranX - polowa - 4) else srodekX
 		local gora = poz.Y + roz.Y * 0.3
 		local dol = gora - hStrz - 70 * s < 0
 		if dol then
@@ -970,13 +992,13 @@ RunService.Heartbeat:Connect(function(dt)
 			wskazStrzalka.Rotation = 180
 			wskazStrzalka.Position = UDim2.fromOffset(srodekX, spod + ruch)
 			wskazPodpis.AnchorPoint = Vector2.new(0.5, 0)
-			wskazPodpis.Position = UDim2.fromOffset(srodekX, spod + hStrz + 6 * s)
+			wskazPodpis.Position = UDim2.fromOffset(podpisX, spod + hStrz + 6 * s)
 		else
 			wskazStrzalka.AnchorPoint = Vector2.new(0.5, 1)
 			wskazStrzalka.Rotation = 0
 			wskazStrzalka.Position = UDim2.fromOffset(srodekX, gora - ruch)
 			wskazPodpis.AnchorPoint = Vector2.new(0.5, 1)
-			wskazPodpis.Position = UDim2.fromOffset(srodekX, gora - hStrz - 6 * s)
+			wskazPodpis.Position = UDim2.fromOffset(podpisX, gora - hStrz - 6 * s)
 		end
 		wskazStrzalka.Visible = true
 		wskazPodpis.Visible = (wyswietlane.oknoTekst or "") ~= ""

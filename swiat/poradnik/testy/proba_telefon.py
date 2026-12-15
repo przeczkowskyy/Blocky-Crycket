@@ -37,9 +37,10 @@ local function wid(o)
 	end
 	return o ~= nil and o.Enabled
 end
+local g0 = g.AbsolutePosition -- ekran z IgnoreGuiInset zaczyna się nad paskiem Robloxa (Y ujemne): liczymy od jego rogu
 local function prost(o)
 	if not o or not wid(o) then return nil end
-	local a, s = o.AbsolutePosition, o.AbsoluteSize
+	local a, s = o.AbsolutePosition - g0, o.AbsoluteSize
 	return { math.floor(a.X), math.floor(a.Y), math.floor(s.X), math.floor(s.Y) }
 end
 local function napisy(o)
@@ -47,7 +48,7 @@ local function napisy(o)
 	if not o or not wid(o) then return w end
 	for _, d in o:GetDescendants() do
 		if d:IsA("TextLabel") and d.Text ~= "" and wid(d) then
-			table.insert(w, { t = d.Text, h = math.floor(d.TextBounds.Y), fits = d.TextFits, a = prost(d) })
+			table.insert(w, { t = d.Text, h = math.floor(d.TextBounds.Y), bw = math.floor(d.TextBounds.X), a = prost(d) })
 		end
 	end
 	return w
@@ -123,8 +124,9 @@ def ocen(geo):
             uw.append("strzałka zasłania przycisk")
     for grupa, lista in geo.get("napisy", {}).items():
         for t in lista:
-            if not t.get("fits"):
-                uw.append("%s: napis „%s” ucięty" % (grupa, t["t"][:40]))
+            r = t.get("a")
+            if r and (t.get("bw", 0) > r[2] + 3 or t.get("h", 0) > r[3] + 3):
+                uw.append("%s: napis „%s” ucięty (%d×%d w %d×%d)" % (grupa, t["t"][:40], t.get("bw", 0), t.get("h", 0), r[2], r[3]))
             if t.get("h", 99) and t["h"] < 11:
                 uw.append("%s: napis „%s” mały (%d px)" % (grupa, t["t"][:40], t["h"]))
     return uw
@@ -290,6 +292,12 @@ def main(argv):
                         luau(KOD["hud"] % okno[1], "Client")
                     else:
                         luau(KOD["okno_miejsca"] % okno[1], "Client")
+                    nazwa_okna = {"Forge": "OknoKuzni", "Enchanter": "OknoEnchantera", "Pets": "OknoPetow", "Skills": "SkillTree",
+                                  "tablica": "OknoQuestow", "mistrz_gier": "MistrzGier3D"}[okno[1]]
+                    if not czekaj(lambda: js(KOD["okna"], "Client").get(nazwa_okna), 3, 0.4):
+                        # okno zamknięte wcześniej przez Enabled = false nie otwiera się zdarzeniem — włączamy je wprost
+                        luau('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("%s") '
+                             'if g then g.Enabled = true end return "ok"' % nazwa_okna, "Client")
                     czekaj(lambda: (lambda k: k if k.get("oknoTekst") else None)(klient()), 8, 0.4)
                     time.sleep(1.0)
                     sprawdz("T%02d" % nr, "t%02d_%s_okno" % (nr, krok), "krok %s, okno" % krok)

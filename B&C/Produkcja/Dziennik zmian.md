@@ -13,6 +13,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Poprawki z prób:** wyskok „+6 SLIME GOO” nie ginie; strażnik kamery „bez właściciela” w kliencie poradnika (w Studio typ kamery czasem sam wraca na Scriptable tuż po scenkach kucia — poradnik chował wtedy linijkę celu, SKIP i wyskoki).
 - **Wydanie:** pakiet na liście `tools/publikacja_bc.json` (zdjęty z `poza_wydaniem`), `publikacja_bc.py --sprawdz` — poradnik OK. Gry nie publikowaliśmy.
 - **Próby:** testy offline 18/18; cały poradnik od zera 14/15 (błąd poprawiony), ponowne wejście i SKIP 9/9. Nowa próba telefonu `testy/proba_telefon.py` (Device Simulator, geometria każdego kroku — na symulowanym telefonie narzędzia Studio nie klikają).
+- **Telefon (Galaxy A06 poziomo, `testy/proba_telefon.py`) 20/20 po poprawkach:** linijka celu schowana przy otwartym oknie gry (zasłaniała nagłówki okien, wchodził na nią podpis strzałki — teraz także na komputerze), podpis strzałki zawsze w całości na ekranie, dymek króla na telefonie mniejszy, strażnik kamery działa też w Studio. Pełna próba na komputerze po wszystkich poprawkach **15/15** (w tym krok biżuterii po D-281 — jedna sakwa za 0 Rybek).
 - Pliki: `swiat/poradnik` (dane, logika, serwer, klient, zbuduj, testy, README), `tools/publikacja_bc.json`. Notatki: [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[Zadania]].
 
 ## 2026-12-15 wieczór · Claude Code u Karola (scenki i ekran walki na telefonie)
