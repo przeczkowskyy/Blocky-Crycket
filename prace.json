@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T01:50:24+01:00",
+ "aktualizacja": "2026-12-15T01:59:43+01:00",
  "prace": [
   {
    "id": "jajka-candy",
@@ -46,20 +46,6 @@
     "swiat/kuznia",
     "src/client/OknoKuzniClient.client.luau",
     "src/client/MenuKolowe.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pety-premie-28",
-   "tytul": "Premie petow w walce (#28)",
-   "stan": "w_toku",
-   "start": "2026-12-15T01:45:35+01:00",
-   "koniec_szacowany": "2026-12-15T03:15:35+01:00",
-   "aktualizacja": "2026-12-15T01:45:35+01:00",
-   "obszary": [
-    "swiat/pety_proba/**",
-    "src/server/Walka/Statystyki.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
