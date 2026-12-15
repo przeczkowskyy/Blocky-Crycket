@@ -70,14 +70,14 @@ Tworzy go serwer kuźni w Play (z dzieckiem `Scenka`, RemoteEvent na scenki z et
 | Wywołanie | Odpowiedź |
 |---|---|
 | `("stan")` | `{ ok, klasa, klasaKatalogu, rybki, tokeny = {las, bagno, dzungla}, katalog = { {id, nazwa, slot, kraina, poziom, odkryty, ikona} }, skladniki = { {id, nazwa, ile, pozycja, kraina, ranga} }, granice = {min, max, sloty, stos}, koszty = {las, bagno, dzungla}, szanse = {common, rare, epic, legendary, unique} (procenty: stałe z premią drzewka i ochroną), unique (procent), gwarancja = "rare" \| "epic" \| nil, pozycji = 5, wyzej = {odSztuk, naSztuke, maks}, poziom, krainy = {las = 1, bagno = 2, dzungla = 3}, egzemplarze = { {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, zaklecie, ikona, poziom, kiedy, zalozony} }, zalozone = {slot = uid} }` |
-| `("szanse", kraina?, wsad, slot?)` | `{ ok, kraina, koszt, szanse = {common, rare, epic, legendary, unique}, unique, gwarancja?, skladnik, pozycja, razem, szansaWyzej, podglad? }` — szanse w procentach, z gwarancją; ze slotem `podglad = {id, nazwa, ikona, poziom, ile, szczebel, szczebli, szansaWyzej, nastepny?, nazwaNastepnego?}` (D-283: co wskazuje wsad przy rzucie Common, z limitem poziomu) |
+| `("szanse", kraina?, wsad, slot?)` | `{ ok, kraina, koszt, szanse = {common, rare, epic, legendary, unique}, unique, gwarancja?, skladnik, pozycja, razem, szansaWyzej, podglad? }` — szanse w procentach, z gwarancją; ze slotem `podglad = {id, nazwa, ikona, poziom, ile, szczebel, szczebli, szansaWyzej, nastepny?, nazwaNastepnego?}` (D-283: co wskazuje wsad przy rzucie Common, z limitem poziomu); slot zakładki WEAPONS (`Weapon`, `OffHand`) — też `podglady = { podglad + slot, szansaSlotu }` dla każdego slotu, który może wypaść (Karol 16.12: okno losuje broń albo tarczę po równo, gracz bez broni w ręku dostaje broń) |
 | `("wykuj", kraina?, slot, wsad)` | `{ ok, przedmiot = {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, ikona, poziom, …}, nowy, rybki, tokeny, koszt, pozycja, szansaWyzej, gwarancja? }`; tylko przy kowalu (≤ 16 st od punktu E kuźni) |
 | `("zaloz", uid)` | `{ ok, zalozone, przedmiot }` — egzemplarz wchodzi do walki |
 | `("zdejmij", uid \| slot)` | `{ ok, zalozone }` |
 
 `wsad = { [idSkładnika] = ile }` (najwyżej 4 rodzaje, stos ≤ 16 — Paweł 2.12.2026, wcześniej 4 — razem 4–16). Kraina wykucia
 = kraina najlepszego składnika (D-283); `kraina` = nil wybiera ją sama, inna niż ta kraina → odmowa `zla_kraina`.
-Podgląd przedmiotu liczy serwer (`szanse` ze slotem; okno pyta 0,35 s po zmianie wsadu). `statystyki` egzemplarza mają klucze statystyk kowala: `bron`, `pancerz`, `tarcza` (ułamek bloku),
+Podgląd przedmiotu liczy serwer (`szanse` ze slotem; okno pyta 0,35 s po zmianie wsadu). Od 16.12 (Karol, noc) okno w zakładce WEAPONS pokazuje oba możliwe przedmioty z szansą slotu („50% <miecz>”, „50% <tarcza>”) — dawniej „LIKELY: <miecz>”, a wypadała też tarcza. **Nazwy po angielsku:** `nazwa` przedmiotu w każdej odpowiedzi to `nazwa_en` z katalogów `swiat/postacie` (te same co w oknie Index), `nazwa` składnika — `nazwa_en` z `ustawienia.json` (polskie zostają tylko w danych). `statystyki` egzemplarza mają klucze statystyk kowala: `bron`, `pancerz`, `tarcza` (ułamek bloku),
 `Strength`, `Constitution`, `Intelligence`, `Dexterity`, `Luck`.
 
 ## Styk enchantera — `ReplicatedStorage/Enchanter` (RemoteFunction, etap 2)

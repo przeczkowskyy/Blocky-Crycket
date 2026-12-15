@@ -23,7 +23,9 @@
 		                                              ile, szczebel, szczebli, nastepny?, nazwaNastepnego?, szansaWyzej } }
 		                                              | odmowa — D-283 (Karol 15.12.2026): bez szczęścia; najlepszy składnik
 		                                              wsadu wskazuje krainę (token i koszt) i przedmiot w puli, `podglad`
-		                                              (gdy podany slot) = co wypada przy rzucie Common (okno: „LIKELY”)
+		                                              (gdy podany slot) = co wypada przy rzucie Common (okno: „LIKELY”);
+		                                              slot zakładki WEAPONS → też `podglady` = { podglad + slot,
+		                                              szansaSlotu } dla każdego slotu, który może wypaść (Karol 16.12)
 		InvokeServer("wykuj", kraina, slot, wsad)  → { ok, przedmiot = { uid, id, nazwa, slot, kraina, rzadkosc,
 		                                              statystyki, ikona … }, nowy, rybki, tokeny } | odmowa
 		InvokeServer("zaloz", uid) / ("zdejmij", uid | slot) → { ok, zalozone, przedmiot? } | odmowa
@@ -1046,12 +1048,34 @@ local function prosba(gracz, akcja, a, b, c)
 			skladnik = o.skladnik, pozycja = o.pozycja, razem = o.razem, szansaWyzej = o.szansaWyzej }
 		-- D-283: podgląd przedmiotu dla okna (slot opcjonalny; zły slot = bez podglądu, nie odmowa)
 		if napisOk(c, 16) and table.find(D.sloty, c) then
-			local pg = L.podglad(D, klasaGracza(gracz), c, a, b, liczbaAtrybutu(gracz, S.atrybutPoziomu, 1))
-			if pg then
+			local klasa, poziom = klasaGracza(gracz), liczbaAtrybutu(gracz, S.atrybutPoziomu, 1)
+			local function widokPodgladu(slot)
+				local pg = L.podglad(D, klasa, slot, a, b, poziom)
+				if not pg then
+					return nil
+				end
 				local Pd = D.przedmioty[pg.przedmiot]
-				w.podglad = { id = pg.przedmiot, nazwa = Pd.nazwa, ikona = ikona(pg.przedmiot), poziom = Pd.poziom, ile = pg.ile,
-					szczebel = pg.szczebel, szczebli = pg.szczebli, szansaWyzej = pg.szansaWyzej, nastepny = pg.nastepny,
-					nazwaNastepnego = pg.nastepny and D.przedmioty[pg.nastepny].nazwa or nil }
+				return { id = pg.przedmiot, slot = slot, nazwa = Pd.nazwa, ikona = ikona(pg.przedmiot), poziom = Pd.poziom,
+					ile = pg.ile, szczebel = pg.szczebel, szczebli = pg.szczebli, szansaWyzej = pg.szansaWyzej,
+					nastepny = pg.nastepny, nazwaNastepnego = pg.nastepny and D.przedmioty[pg.nastepny].nazwa or nil }
+			end
+			w.podglad = widokPodgladu(c)
+			-- Karol 16.12, noc: zakładka WEAPONS — okno losuje slot (broń albo druga ręka, po równo; pusta pula → drugi
+			-- slot), a gracz bez broni w ręku dostaje zawsze broń (D-280, wykuj niżej). `podglady` = każdy przedmiot, który
+			-- może wypaść przy rzucie Common, z szansą slotu w procentach — u Wojownika miecz i tarcza (okno: „50% …”)
+			if table.find(D.zakladki.WEAPONS, c) then
+				local lista = {}
+				for _, s in (if bezBroniWReku(gracz, st) then { SLOT_BRONI } else D.zakladki.WEAPONS) do
+					local v = widokPodgladu(s)
+					if v then
+						table.insert(lista, v)
+					end
+				end
+				for _, v in lista do
+					v.szansaSlotu = math.floor(10000 / #lista + 0.5) / 100
+				end
+				w.podglady = lista
+				w.podglad = lista[1] or w.podglad
 			end
 		end
 		return w

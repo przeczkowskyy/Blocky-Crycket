@@ -212,19 +212,22 @@ USTAWIENIA = {
     # dla każdego kroku lista reguł, pierwsza pasująca wygrywa. Reguła: okno (ScreenGui; "" = żadne okno otwarte),
     # strona / nie_strona (część okna na ekranie albo nie), warunek (nazwany: licznik_kuzni, rodzaj_nie_bron,
     # tekst_widoczny), szukaj: nazwa | tekst (+ nie_w: przodek do pominięcia) | sciezka | pierwszy_w | koncowka (+ dziecko)
-    # | hud (przycisk HUD), plansza: [od, do] — tylko te karty planszy petów. Otwarte okno bez pasującej reguły →
-    # strzałka na jego X (CLOSE).
+    # | hud (przycisk HUD), plansza: [od, do] — tylko te karty planszy petów, dymek: "lewo" — strzałka z lewej strony
+    # przycisku (poziomo), podpis obok niej albo pod nią (Karol 16.12.2026, noc: nad FORGE zasłaniała pigułki szans
+    # kuźni). Otwarte okno bez pasującej reguły → strzałka na jego X (CLOSE).
     "okna": {
         "lista": ["OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree", "OknoQuestow", "MistrzGier3D"],
+        # rodzaj_kuzni: od D-283 (15.12) okno pisze „FORGING: WEAPON” zamiast „FORGING: RANDOM WEAPON” (Karol 16.12, noc)
         # X okna: CandyRama ma CloseButton, plansza mistrza gier — LeaveButton
         "holder": "Holder", "zamknij": ["CloseButton", "LeaveButton"], "hud": "HUD",
-        "licznik_kuzni": "^(%d+) / %d+", "minimum_kuzni": 4, "rodzaj_kuzni": "FORGING: RANDOM ", "rodzaj_broni": "WEAPON",
+        "licznik_kuzni": "^(%d+) / %d+", "minimum_kuzni": 4, "rodzaj_kuzni": "FORGING: ", "rodzaj_broni": "WEAPON",
         "wskazowki": {
             "kowal": [
                 {"okno": "OknoKuzni", "strona": "StronaUlepszania", "szukaj": {"tekst": "FORGE", "nie_w": "Strony"}, "napis": "OPEN FORGE"},
                 {"okno": "OknoKuzni", "strona": "StronaKuzni", "warunek": "rodzaj_nie_bron", "szukaj": {"tekst": "WEAPONS"}, "napis": "PICK WEAPONS"},
                 {"okno": "OknoKuzni", "strona": "StronaKuzni", "warunek": "licznik_kuzni", "szukaj": {"sciezka": "Lup/kula_slime"}, "napis": "TAP SLIME GOO"},
-                {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"nazwa": "Forge"}, "napis": "PRESS FORGE! IT'S FREE"},
+                {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"nazwa": "Forge"}, "napis": "PRESS FORGE! IT'S FREE",
+                 "dymek": "lewo"},
             ],
             "ulepszenie": [
                 {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"tekst": "UPGRADE", "nie_w": "Strony"}, "napis": "OPEN UPGRADE"},

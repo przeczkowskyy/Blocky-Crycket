@@ -50,23 +50,25 @@ end
 -- składnik = łup jednego gatunku potwora. D-283, Karol 15.12: składniki NIE dają szczęścia — pozycja składnika w krainie
 -- (kolejność na liście w swojej krainie: zwykłe potwory po strefach, rzadki, Strażnik = 1…5) wskazuje przedmiot w puli
 -- krainy; liczy serwer (swiat/kuznia, L.podglad), okno tylko pokazuje.
+-- Karol 16.12, noc: nazwy po angielsku (gra jest po angielsku; EQ, karta wyniku walki i okno kuźni pokazują je graczowi) —
+-- te same co nazwa_en w swiat/kuznia/ustawienia.json; polskie zostają tylko tam.
 Dane.KolorRangi = { zwykly = Color3.fromRGB(150, 156, 170), rzadki = Color3.fromRGB(84, 164, 255), straznik = Color3.fromRGB(255, 178, 44) }
 Dane.Skladniki = {
-	{ id = "kula_slime", nazwa = "Kula slime'a", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklKulaSlime" },
-	{ id = "grzybek_muchomornika", nazwa = "Grzybek muchomornika", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklGrzybek" },
-	{ id = "kiel_wilka", nazwa = "Kieł wilka", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklKielWilka" },
-	{ id = "mech_trolla", nazwa = "Mech trolla", kraina = "las", ranga = "rzadki", ikona = "KuzniaSklMechTrolla" },
-	{ id = "serce_gaju", nazwa = "Serce gaju", kraina = "las", ranga = "straznik", ikona = "KuzniaSklSerceGaju" },
-	{ id = "pecherz_rechotka", nazwa = "Pęcherz rechotka", kraina = "bagno", ranga = "zwykly", ikona = "KuzniaSklPecherz" },
-	{ id = "zarodnik_bulgotnika", nazwa = "Zarodnik bulgotnika", kraina = "bagno", ranga = "zwykly", ikona = "KuzniaSklZarodnik" },
-	{ id = "kora_klodoklapa", nazwa = "Kora kłodokłapa", kraina = "bagno", ranga = "zwykly", ikona = "KuzniaSklKora" },
-	{ id = "komin_ropuchy", nazwa = "Komin ropuchy", kraina = "bagno", ranga = "rzadki", ikona = "KuzniaSklKomin" },
-	{ id = "perla_topieli", nazwa = "Perła topieli", kraina = "bagno", ranga = "straznik", ikona = "KuzniaSklPerla" },
-	{ id = "lisc_zwijogona", nazwa = "Liść zwijogona", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklLisc" },
-	{ id = "pylek_gebokwiatu", nazwa = "Pyłek gębokwiatu", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklPylek" },
-	{ id = "lupina_kokosa", nazwa = "Łupina kokosa", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklLupina" },
-	{ id = "plyta_pancernika", nazwa = "Płyta pancernika", kraina = "dzungla", ranga = "rzadki", ikona = "KuzniaSklPlyta" },
-	{ id = "luska_weza", nazwa = "Łuska węża", kraina = "dzungla", ranga = "straznik", ikona = "KuzniaSklLuskaWeza" },
+	{ id = "kula_slime", nazwa = "Slime Goo", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklKulaSlime" },
+	{ id = "grzybek_muchomornika", nazwa = "Shroomling Cap", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklGrzybek" },
+	{ id = "kiel_wilka", nazwa = "Thorn Wolf Fang", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklKielWilka" },
+	{ id = "mech_trolla", nazwa = "Troll Moss", kraina = "las", ranga = "rzadki", ikona = "KuzniaSklMechTrolla" },
+	{ id = "serce_gaju", nazwa = "Grove Heart", kraina = "las", ranga = "straznik", ikona = "KuzniaSklSerceGaju" },
+	{ id = "pecherz_rechotka", nazwa = "Croaker Bladder", kraina = "bagno", ranga = "zwykly", ikona = "KuzniaSklPecherz" },
+	{ id = "zarodnik_bulgotnika", nazwa = "Bubbler Spore", kraina = "bagno", ranga = "zwykly", ikona = "KuzniaSklZarodnik" },
+	{ id = "kora_klodoklapa", nazwa = "Log Snapper Bark", kraina = "bagno", ranga = "zwykly", ikona = "KuzniaSklKora" },
+	{ id = "komin_ropuchy", nazwa = "Hut Toad Chimney", kraina = "bagno", ranga = "rzadki", ikona = "KuzniaSklKomin" },
+	{ id = "perla_topieli", nazwa = "Mire Pearl", kraina = "bagno", ranga = "straznik", ikona = "KuzniaSklPerla" },
+	{ id = "lisc_zwijogona", nazwa = "Curltail Leaf", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklLisc" },
+	{ id = "pylek_gebokwiatu", nazwa = "Chomp Flower Pollen", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklPylek" },
+	{ id = "lupina_kokosa", nazwa = "Coconut Shell", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklLupina" },
+	{ id = "plyta_pancernika", nazwa = "Armadillo Plate", kraina = "dzungla", ranga = "rzadki", ikona = "KuzniaSklPlyta" },
+	{ id = "luska_weza", nazwa = "Serpent Scale", kraina = "dzungla", ranga = "straznik", ikona = "KuzniaSklLuskaWeza" },
 }
 Dane.SkladnikPoId = {} :: { [string]: any }
 local pozycjaWKrainie: { [string]: number } = {}

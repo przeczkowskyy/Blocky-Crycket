@@ -18,7 +18,8 @@
 	K.dostepny(czekaj?) -> boolean
 	K.stan() / K.wykuj(rodzaj, wsad) / K.zaloz(uid) / K.zdejmij(uid)       — kuźnia
 	K.kosztWykucia(wsad) -> koszt?, kraina?                                — cena wykucia w Rybkach (z odpowiedzi „stan”)
-	K.podglad(rodzaj, wsad) -> { ok, szanse, podglad?, kraina, koszt }      — D-283: stałe szanse i przedmiot wskazany wsadem
+	K.podglad(rodzaj, wsad) -> { ok, szanse, podglad?, podglady, kraina, koszt } — D-283: stałe szanse i przedmiot wskazany
+	                                                                          wsadem (podglady: każdy możliwy, z szansaSlotu)
 	K.ulepszenie(uid) / K.ulepsz(uid, statystyka, ocena)                  — oceny statystyk na kole (D-245)
 	K.enchanter.stan() / .zaklnij(indeks) / .cenaSprzedazy(p) / .sprzedaj(i) — enchanter
 	K.synchronizujEkwipunek(Stan) — wczytuje egzemplarze z serwera do EQ i pilnuje zakładania/zdejmowania
@@ -276,14 +277,32 @@ function K.podglad(rodzaj: string, wsad: { [string]: number }): any
 	if not w.ok then
 		return w
 	end
-	local pg = w.podglad
-	if type(pg) == "table" then
+	local function popraw(pg: any): any
+		if type(pg) ~= "table" then
+			return nil
+		end
 		pg.ikona = if type(pg.ikona) == "string" and pg.ikona ~= "" then pg.ikona else IkonyPrzedmiotow[pg.id]
 		pg.ikonaNastepnego = if pg.nastepny then IkonyPrzedmiotow[pg.nastepny] else nil
 		pg.nazwa = nazwaAng(pg.id, pg.nazwa)
 		pg.nazwaNastepnego = if pg.nastepny then nazwaAng(pg.nastepny, pg.nazwaNastepnego) else nil
+		return pg
 	end
-	return { ok = true, szanse = szanseOkna(w.szanse), podglad = if type(pg) == "table" then pg else nil, kraina = w.kraina,
+	-- Karol 16.12, noc: zakładka WEAPONS — serwer podaje każdy przedmiot, który może wypaść (broń albo druga ręka, slot
+	-- losuje K.wykuj niżej), z szansą slotu `szansaSlotu`; okno pokazuje wtedy oba zamiast samego miecza
+	local lista = {}
+	if type(w.podglady) == "table" then
+		for _, pg in ipairs(w.podglady) do
+			local v = popraw(pg)
+			if v then
+				table.insert(lista, v)
+			end
+		end
+	end
+	local pg = popraw(w.podglad)
+	if #lista == 0 and pg then
+		lista = { pg }
+	end
+	return { ok = true, szanse = szanseOkna(w.szanse), podglad = pg, podglady = lista, kraina = w.kraina,
 		koszt = w.koszt, szansaWyzej = w.szansaWyzej, gwarancja = w.gwarancja }
 end
 

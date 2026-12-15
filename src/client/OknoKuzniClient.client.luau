@@ -190,18 +190,28 @@ local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodgladNapis", AnchorPo
 	Size = rozm(450, 46), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 40, 3)
 local wyzejLbl = Rama.napis(stronaKuzni, "", { Name = "WyzejNapis", AnchorPoint = Vector2.new(0, 0.5), Position = Q(766, 664),
 	Size = rozm(450, 38), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = ZIELONY_TXT, ZIndex = 5 }, 36, 2.5)
+-- Karol 16.12, noc: zakładka WEAPONS u Wojownika — okno losuje broń albo tarczę, więc podgląd pokazuje oba przedmioty
+-- (dwa wiersze „50% <przedmiot>”, każdy z małą ramką); druga ramka tylko w tym trybie
+local podgladDrugi = L.ramkaPrzedmiotu(stronaKuzni, "Common", Color3.new(), nil,
+	{ Name = "PodgladDrugi", AnchorPoint = SRODEK, Position = Q(738, 664), Size = rozm(44, 44), Visible = false, ZIndex = 5 })
 -- stałe szanse rzadkości: cztery pigułki z procentem w rzędzie (Common … Legendary), pod nimi różowa „UNIQUE x%” (sam
--- przedmiot Unique to niespodzianka „???”) i licznik sztuk; pigułki wyższe niż dawniej, żeby procent był czytelny na telefonie
+-- przedmiot Unique to niespodzianka „???”) i licznik sztuk.
+-- Karol 16.12, noc: procent w pigułce ≥ 14 pt na telefonie — Galaxy A06 ma skalę okna ok. 0,31 (iPhone 14 ok. 0,36),
+-- więc litery 46 px projektu w polu 0,9 × 0,86 pigułki 130 × 54 (było 34 px w 128 × 50, ok. 12 pt); UNIQUE i licznik
+-- w drugim rzędzie, FORGE i „?” 6 px niżej
+local SZANSA_PX = 46
 local szanseLbl: { [string]: TextLabel } = {}
 for i, rz in ipairs(Dane.RzadkosciKuzni) do
-	local props = if rz.id == "Unique" then { AnchorPoint = SRODEK, Position = Q(790, 768), Size = rozm(220, 46), ZIndex = 4 }
-		else { AnchorPoint = SRODEK, Position = Q(945 + (i - 2.5) * 136, 716), Size = rozm(128, 50), ZIndex = 4 }
-	local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, props, 34)
-	szanseLbl[rz.id] = p:FindFirstChild("Napis") :: TextLabel
+	local props = if rz.id == "Unique" then { Name = "SzansaUnique", AnchorPoint = SRODEK, Position = Q(860, 774), Size = rozm(330, 54), ZIndex = 4 }
+		else { Name = "Szansa" .. rz.id, AnchorPoint = SRODEK, Position = Q(945 + (i - 2.5) * 138, 715), Size = rozm(130, 54), ZIndex = 4 }
+	local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, props, SZANSA_PX)
+	local n = p:FindFirstChild("Napis") :: TextLabel
+	n.Size = UDim2.fromScale(0.9, 0.86)
+	szanseLbl[rz.id] = n
 end
-local licznik = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(1060, 768), Size = rozm(300, 34), TextColor3 = NIEB, ZIndex = 4 }, 30)
+local licznik = Rama.tresc(stronaKuzni, "", { Name = "Licznik", AnchorPoint = SRODEK, Position = Q(1124, 774), Size = rozm(190, 34), TextColor3 = NIEB, ZIndex = 4 }, 30)
 -- 14.12.2026: guzik szerszy o 50 px w lewo (prawa krawędź bez zmian), żeby obok napisu zmieściła się cena
-local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(880, 848), Size = rozm(380, 88), ZIndex = 4 }, 52)
+local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(880, 854), Size = rozm(380, 88), ZIndex = 4 }, 52)
 local forgeLbl = forgeBtn:FindFirstChild("Napis") :: TextLabel
 -- Cena wykucia w Rybkach na guziku (Paweł 14.12.2026, playtest #31: „u kowala nie pokazuje rybek oraz u maga tak samo,
 -- ile trzeba za wykucie, enchant”): napis FORGE w lewo, z prawej liczba (Liczby.skrot) i rybka z HUD (Kit.Menu.Rybka).
@@ -229,7 +239,7 @@ player:GetAttributeChangedSignal("Gold"):Connect(function()
 	ustawCeneForge(kosztForge)
 end)
 local pytajnik = new("ImageButton", { Name = "Pytajnik", BackgroundTransparency = 1, Image = KZ.GuzikNiebieski[1], ScaleType = Enum.ScaleType.Fit,
-	AutoButtonColor = false, AnchorPoint = SRODEK, Position = Q(1138, 848), Size = rozm(78, 78), ZIndex = 4 }, stronaKuzni)
+	AutoButtonColor = false, AnchorPoint = SRODEK, Position = Q(1138, 854), Size = rozm(78, 78), ZIndex = 4 }, stronaKuzni)
 Rama.napis(pytajnik, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.6, 0.6), ZIndex = 5 }, 46, 3)
 Rama.sprezyna(pytajnik)
 
@@ -261,7 +271,11 @@ local function procent(p: number): string
 	if p <= 0 then
 		return "0%" -- D-283: Common przy ochronie pierwszego wykucia (zamiast „0.00%”)
 	end
-	return string.format(p >= 10 and "%.0f%%" or (p >= 1 and "%.1f%%" or "%.2f%%"), p)
+	if p < 1 then -- Karol 16.12, noc: „UNIQUE 0.5%” zamiast „0.50%” (krótszy napis — większe litery na telefonie)
+		local t = string.gsub(string.gsub(string.format("%.2f", p), "0+$", ""), "%.$", "")
+		return t .. "%"
+	end
+	return string.format(p >= 10 and "%.0f%%" or "%.1f%%", p)
 end
 
 -- D-283: stałe szanse (z serwera — odpowiedź „stan” i podgląd; z ochroną pierwszego wykucia i Epica po 10) i podgląd
@@ -273,7 +287,26 @@ local function pokazSzanse()
 		szanseLbl[rz.id].Text = if rz.id == "Unique" then "UNIQUE " .. t else t
 	end
 end
-local function pokazPodglad(pg: any, sztuk: number)
+-- ramka podglądu: ikona przedmiotu, położenie i wielkość (tryb jednego przedmiotu albo dwóch wierszy)
+local function ustawRamke(ramka: GuiObject, ikona: string?, x: number, y: number, bok: number)
+	ramka.Visible = true
+	ramka.Position, ramka.Size = Q(x, y), rozm(bok, bok)
+	local ik = ramka:FindFirstChild("Ikona") :: ImageLabel?
+	if ik then
+		ik.Image = ikona or ""
+		ik.ImageColor3, ik.ImageTransparency = Color3.new(1, 1, 1), 0
+	end
+end
+local function nazwaPodgladu(pg: any): string
+	return if (tonumber(pg.ile) or 1) > 1 then string.format("1 OF %d LV %s ITEMS", pg.ile, tostring(pg.poziom or "?"))
+		else string.upper(tostring(pg.nazwa or "?"))
+end
+-- lista = podglady z serwera (KuzniaSerwer.podglad): jeden przedmiot — „LIKELY: …” i szansa na lepszy; dwa (broń albo
+-- tarcza w zakładce WEAPONS, Karol 16.12, noc) — dwa wiersze „50% <przedmiot>” z ramkami, bez wiersza „BETTER”
+-- (zasadę „więcej sztuk = lepszy przedmiot” tłumaczy „?”)
+local function pokazPodglad(lista: any, sztuk: number)
+	local pg = type(lista) == "table" and lista[1] or nil
+	podgladDrugi.Visible = false
 	if sztuk < Dane.MIN or type(pg) ~= "table" then
 		podgladRamka.Visible = false
 		podgladLbl.Text = if sztuk > 0 then string.format("ADD %d+ INGREDIENTS", Dane.MIN) else "PUT INGREDIENTS IN"
@@ -281,15 +314,18 @@ local function pokazPodglad(pg: any, sztuk: number)
 		wyzejLbl.Text = if sztuk > 0 then "" else "FARTHER LOOT = BETTER ITEM"
 		return
 	end
-	podgladRamka.Visible = true
-	local ik = podgladRamka:FindFirstChild("Ikona") :: ImageLabel?
-	if ik then
-		ik.Image = pg.ikona or ""
-		ik.ImageColor3, ik.ImageTransparency = Color3.new(1, 1, 1), 0
+	local drugi = lista[2]
+	if type(drugi) == "table" then
+		ustawRamke(podgladRamka, pg.ikona, 738, 620, 44)
+		ustawRamke(podgladDrugi, drugi.ikona, 738, 664, 44)
+		podgladLbl.TextColor3, wyzejLbl.TextColor3 = Color3.new(1, 1, 1), Color3.new(1, 1, 1)
+		podgladLbl.Text = procent(tonumber(pg.szansaSlotu) or 50) .. " " .. nazwaPodgladu(pg)
+		wyzejLbl.Text = procent(tonumber(drugi.szansaSlotu) or 50) .. " " .. nazwaPodgladu(drugi)
+		return
 	end
+	ustawRamke(podgladRamka, pg.ikona, 716, 638, 84)
 	podgladLbl.TextColor3 = Color3.new(1, 1, 1)
-	podgladLbl.Text = if (tonumber(pg.ile) or 1) > 1 then string.format("LIKELY: 1 OF %d LV %s ITEMS", pg.ile, tostring(pg.poziom or "?"))
-		else "LIKELY: " .. string.upper(tostring(pg.nazwa or "?"))
+	podgladLbl.Text = "LIKELY: " .. nazwaPodgladu(pg)
 	wyzejLbl.TextColor3 = ZIELONY_TXT
 	if pg.nastepny and (tonumber(pg.szansaWyzej) or 0) > 0 then
 		wyzejLbl.Text = string.format("+%s BETTER: %s", procent(tonumber(pg.szansaWyzej) or 0), string.upper(tostring(pg.nazwaNastepnego or "?")))
@@ -323,7 +359,7 @@ local function zamowPodglad(w: { [string]: number }, sztuk: number)
 				szanseTeraz = odp.szanse
 				pokazSzanse()
 			end
-			pokazPodglad(odp.podglad, sztuk)
+			pokazPodglad(odp.podglady or { odp.podglad }, sztuk)
 		else
 			pokazPodglad(nil, sztuk)
 			if odp and odp.tekst and odp.powod ~= "za_szybko" and odp.powod ~= "zajety" then

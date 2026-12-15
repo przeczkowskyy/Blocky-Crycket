@@ -38,6 +38,12 @@ Drabina zwykłego stopnia ma 5 szczebli: Miecz ze Sztachety (poz. 1) … Miecz G
 ### Okno kuźni (wdrożone 15.12)
 Pod gniazdami: ikona i napis **„LIKELY: <przedmiot>”** (gdy szczebel ma kilka przedmiotów — „1 OF 3 LV 11 ITEMS”), pod nim zielone **„+X% BETTER: <następny>”** albo „MORE INGREDIENTS = BETTER ITEM” / „LEVEL UP FOR BETTER ITEMS” / „BEST ITEM OF THIS LAND”. Cztery pigułki ze stałymi szansami Common–Legendary i różowa **„UNIQUE 0.5%”**; plakietka składnika w LOOT pokazuje jego pozycję (I–V) w kolorze krainy; „?” pokazuje stałe szanse (Unique jako „???”) i regułę w trzech zdaniach. Podgląd liczy serwer (wywołanie `szanse` ze slotem, 0,35 s po zmianie wsadu).
 
+**Poprawki 16.12 (noc, agent Karola):**
+- Zakładka WEAPONS u Wojownika: okno losuje broń albo tarczę po równo, a podgląd pokazywał sam miecz. Teraz pokazuje oba przedmioty w dwóch wierszach „50% <miecz>” i „50% <tarcza>”, każdy z własną ramką. Gracz bez broni w ręku widzi tylko broń, bo dostaje broń (D-280). Wiersz „+X% BETTER” jest w tym trybie schowany, regułę tłumaczy „?”.
+- Pigułki szans mają większe litery: 46 px projektu w pigułce 130 × 54. Na telefonie to co najmniej 14 pt (Galaxy A06 ma skalę okna ok. 0,31). „UNIQUE 0.5%” i licznik sztuk są w drugim rzędzie, FORGE i „?” przesunięte 6 px niżej.
+- Poradnik, krok kuźni: strzałka „PRESS FORGE! IT'S FREE” wskazuje FORGE z lewej strony, poziomo (reguła `dymek: "lewo"`). Nad przyciskiem zasłaniała pigułki szans.
+- Nazwy przedmiotów i składników po angielsku u źródła: karta wyniku kucia, EQ, sprzedaż i podgląd biorą `nazwa_en` z katalogów (składniki np. Slime Goo, Troll Moss, Grove Heart).
+
 ## Symulacja
 Narzędzie: `swiat/kuznia/symulacja_d283.py` (plansza: `swiat/kuznia/plansza_d283.py`, raport w panelu). Założenia: 3 krainy × 250 walk, łup 85 % zwykłe / 12 % rzadkie / 3 % Strażnik, poziom gracza Las 1→10, Bagno 10→25, Dżungla 26→45, 2000 przejść na wariant. Gracz kuje, gdy ma 4 sztuki i token; Rybki pominięte (to osobna optymalizacja D-280).
 

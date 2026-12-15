@@ -71,20 +71,22 @@
     "dzungla": {"nr": 3, "nazwa": "Dżungla", "stopien": "dzungla"}
   },
   "skladniki": [
-    {"id": "kula_slime", "nazwa": "Kula slime'a", "gatunek": "lesny_slime", "kraina": "las", "ranga": "zwykly"},
+    {"id": "kula_slime", "nazwa": "Kula slime'a", "nazwa_en": "Slime Goo", "gatunek": "lesny_slime", "kraina": "las", "ranga": "zwykly"},
     {
       "id": "grzybek_muchomornika",
       "nazwa": "Grzybek muchomornika",
+      "nazwa_en": "Shroomling Cap",
       "gatunek": "muchomornik",
       "kraina": "las",
       "ranga": "zwykly"
     },
-    {"id": "kiel_wilka", "nazwa": "Kieł wilka", "gatunek": "cierniowy_wilk", "kraina": "las", "ranga": "zwykly"},
-    {"id": "mech_trolla", "nazwa": "Mech trolla", "gatunek": "lesny_troll", "kraina": "las", "ranga": "rzadki"},
-    {"id": "serce_gaju", "nazwa": "Serce gaju", "gatunek": "straznik_lasu", "kraina": "las", "ranga": "straznik"},
+    {"id": "kiel_wilka", "nazwa": "Kieł wilka", "nazwa_en": "Thorn Wolf Fang", "gatunek": "cierniowy_wilk", "kraina": "las", "ranga": "zwykly"},
+    {"id": "mech_trolla", "nazwa": "Mech trolla", "nazwa_en": "Troll Moss", "gatunek": "lesny_troll", "kraina": "las", "ranga": "rzadki"},
+    {"id": "serce_gaju", "nazwa": "Serce gaju", "nazwa_en": "Grove Heart", "gatunek": "straznik_lasu", "kraina": "las", "ranga": "straznik"},
     {
       "id": "pecherz_rechotka",
       "nazwa": "Pęcherz rechotka",
+      "nazwa_en": "Croaker Bladder",
       "gatunek": "rechotek",
       "kraina": "bagno",
       "ranga": "zwykly"
@@ -92,6 +94,7 @@
     {
       "id": "zarodnik_bulgotnika",
       "nazwa": "Zarodnik bulgotnika",
+      "nazwa_en": "Bubbler Spore",
       "gatunek": "bulgotnik",
       "kraina": "bagno",
       "ranga": "zwykly"
@@ -99,6 +102,7 @@
     {
       "id": "kora_klodoklapa",
       "nazwa": "Kora kłodokłapa",
+      "nazwa_en": "Log Snapper Bark",
       "gatunek": "klodoklap",
       "kraina": "bagno",
       "ranga": "zwykly"
@@ -106,6 +110,7 @@
     {
       "id": "komin_ropuchy",
       "nazwa": "Komin ropuchy",
+      "nazwa_en": "Hut Toad Chimney",
       "gatunek": "ropucha_z_chatka",
       "kraina": "bagno",
       "ranga": "rzadki"
@@ -113,14 +118,16 @@
     {
       "id": "perla_topieli",
       "nazwa": "Perła topieli",
+      "nazwa_en": "Mire Pearl",
       "gatunek": "straznik_topieli",
       "kraina": "bagno",
       "ranga": "straznik"
     },
-    {"id": "lisc_zwijogona", "nazwa": "Liść zwijogona", "gatunek": "zwijogon", "kraina": "dzungla", "ranga": "zwykly"},
+    {"id": "lisc_zwijogona", "nazwa": "Liść zwijogona", "nazwa_en": "Curltail Leaf", "gatunek": "zwijogon", "kraina": "dzungla", "ranga": "zwykly"},
     {
       "id": "pylek_gebokwiatu",
       "nazwa": "Pyłek gębokwiatu",
+      "nazwa_en": "Chomp Flower Pollen",
       "gatunek": "gebokwiat",
       "kraina": "dzungla",
       "ranga": "zwykly"
@@ -128,6 +135,7 @@
     {
       "id": "lupina_kokosa",
       "nazwa": "Łupina kokosa",
+      "nazwa_en": "Coconut Shell",
       "gatunek": "kokosowy_silacz",
       "kraina": "dzungla",
       "ranga": "zwykly"
@@ -135,11 +143,12 @@
     {
       "id": "plyta_pancernika",
       "nazwa": "Płyta pancernika",
+      "nazwa_en": "Armadillo Plate",
       "gatunek": "pancernik_ruin",
       "kraina": "dzungla",
       "ranga": "rzadki"
     },
-    {"id": "luska_weza", "nazwa": "Łuska węża", "gatunek": "waz_stu_lian", "kraina": "dzungla", "ranga": "straznik"}
+    {"id": "luska_weza", "nazwa": "Łuska węża", "nazwa_en": "Serpent Scale", "gatunek": "waz_stu_lian", "kraina": "dzungla", "ranga": "straznik"}
   ],
   "_gatunki_komentarz": "Pole gatunek = identyfikator z danych potworów (swiat/las_pas_gra, bagno_pas_gra, dzungla_pas_gra; stary las LasPotwory ma te same id). dane.py sprawdza zgodność z DanePotworow*.luau (1.12.2026: las poprawiony na lesny_slime, cierniowy_wilk, lesny_troll, straznik_lasu).",
   "sloty": ["Weapon", "OffHand", "Helmet", "Chest", "Gloves", "Boots", "Belt"],

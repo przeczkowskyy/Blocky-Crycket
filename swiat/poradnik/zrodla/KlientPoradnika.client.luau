@@ -604,7 +604,7 @@ local nagrody = {} -- kolejka wyskoków
 local stronaPlanszy = 0 -- 0 = jeszcze nie przy zagrodzie, 1…3 = karta planszy, 4 = przeklikana
 local pozegnanieTrwa = false
 local koniec = false
-local wyswietlane = { cel = nil, okno = nil, krawedz = false, znacznik = false, tekst = nil, oknoTekst = nil }
+local wyswietlane = { cel = nil, okno = nil, krawedz = false, znacznik = false, tekst = nil, oknoTekst = nil, oknoDymek = nil }
 
 local function korzen()
 	local c = gracz.Character
@@ -811,7 +811,7 @@ local function celOkna()
 		if pasuje then
 			local b = znajdz(korzen, R.szukaj)
 			if b and widoczny(b) then
-				return b, R.napis .. dopisek
+				return b, R.napis .. dopisek, R.dymek
 			end
 		end
 	end
@@ -919,15 +919,16 @@ local function odswiez()
 	end
 	znacznik.Enabled = pokazSwiat
 	-- wskaźnik w oknie
-	local b, bTekst = nil, nil
+	local b, bTekst, bDymek = nil, nil, nil
 	if not schowaj or okno ~= nil then
-		b, bTekst = celOkna()
+		b, bTekst, bDymek = celOkna()
 	end
 	if b and not widoczny(b) then
 		b = nil
 	end
 	wyswietlane.okno = b
 	wyswietlane.oknoTekst = bTekst
+	wyswietlane.oknoDymek = bDymek
 	wskazTekst.Text = bTekst or ""
 end
 
@@ -990,7 +991,35 @@ RunService.Heartbeat:Connect(function(dt)
 		local podpisX = if ekranX > 2 * polowa + 8 then math.clamp(srodekX, polowa + 4, ekranX - polowa - 4) else srodekX
 		local gora = poz.Y + roz.Y * 0.3
 		local dol = gora - hStrz - 70 * s < 0
-		if dol then
+		-- Karol 16.12, noc (reguła dymek = "lewo"): strzałka poziomo z lewej strony przycisku, grot na jego krawędzi,
+		-- podpis z lewej strony strzałki, a gdy się tam nie mieści — pod nią (albo nad nią przy dolnej krawędzi ekranu).
+		-- Nad FORGE strzałka i podpis zasłaniały pigułki stałych szans kuźni.
+		local szerStrz = U.strzalka_px * s
+		local zLewej = wyswietlane.oknoDymek == "lewo" and poz.X - hStrz - 8 * s > 0
+		if zLewej then
+			local srodekY = poz.Y + roz.Y / 2
+			local xStrz = poz.X + 2 * s - hStrz / 2 - ruch -- środek obróconej strzałki: grot na lewej krawędzi przycisku
+			wskazStrzalka.AnchorPoint = Vector2.new(0.5, 0.5)
+			wskazStrzalka.Rotation = -90
+			wskazStrzalka.Position = UDim2.fromOffset(xStrz, srodekY)
+			local lewaStrz = poz.X + 2 * s - hStrz - U.strzalka_ruch * s
+			local szerP = wskazPodpis.AbsoluteSize.X
+			local wysP = wskazPodpis.AbsoluteSize.Y
+			if lewaStrz - 6 * s - szerP >= 4 then
+				wskazPodpis.AnchorPoint = Vector2.new(1, 0.5)
+				wskazPodpis.Position = UDim2.fromOffset(lewaStrz - 6 * s, srodekY)
+			else
+				local x = if ekranX > szerP + 8 then math.clamp(xStrz, szerP / 2 + 4, ekranX - szerP / 2 - 4) else xStrz
+				local podY = srodekY + szerStrz / 2 + 4 * s
+				if podY + wysP > gui.AbsoluteSize.Y - 2 then
+					wskazPodpis.AnchorPoint = Vector2.new(0.5, 1)
+					wskazPodpis.Position = UDim2.fromOffset(x, srodekY - szerStrz / 2 - 4 * s)
+				else
+					wskazPodpis.AnchorPoint = Vector2.new(0.5, 0)
+					wskazPodpis.Position = UDim2.fromOffset(x, podY)
+				end
+			end
+		elseif dol then
 			local spod = poz.Y + roz.Y * 0.7
 			wskazStrzalka.AnchorPoint = Vector2.new(0.5, 0)
 			wskazStrzalka.Rotation = 180

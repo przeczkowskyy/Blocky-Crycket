@@ -158,7 +158,7 @@ bilansTokenow = { las = -1, dzungla = 2 },
 		w = {
 {
 id = "kula_slime",
-nazwa = "Kula slime'a",
+nazwa = "Slime Goo",
 gatunek = "lesny_slime",
 kraina = "las",
 ranga = "zwykly",
@@ -172,7 +172,7 @@ pozycja = 1,
 		w = {
 {
 id = "serce_gaju",
-nazwa = "Serce gaju",
+nazwa = "Grove Heart",
 gatunek = "straznik_lasu",
 kraina = "las",
 ranga = "straznik",
@@ -186,7 +186,7 @@ pozycja = 5,
 		w = {
 {
 id = "pecherz_rechotka",
-nazwa = "Pęcherz rechotka",
+nazwa = "Croaker Bladder",
 gatunek = "rechotek",
 kraina = "bagno",
 ranga = "zwykly",
@@ -200,7 +200,7 @@ pozycja = 1,
 		w = {
 {
 id = "pylek_gebokwiatu",
-nazwa = "Pyłek gębokwiatu",
+nazwa = "Chomp Flower Pollen",
 gatunek = "gebokwiat",
 kraina = "dzungla",
 ranga = "zwykly",
@@ -216,7 +216,7 @@ pozycja = 2,
 		w = {
 {
 id = "grzybek_muchomornika",
-nazwa = "Grzybek muchomornika",
+nazwa = "Shroomling Cap",
 gatunek = "muchomornik",
 kraina = "las",
 ranga = "zwykly",

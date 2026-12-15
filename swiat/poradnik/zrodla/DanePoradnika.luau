@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 164712ae5938).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c44e6b06ffc7).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -440,7 +440,7 @@ return {
 		hud = "HUD",
 		licznik_kuzni = "^(%d+) / %d+",
 		minimum_kuzni = 4,
-		rodzaj_kuzni = "FORGING: RANDOM ",
+		rodzaj_kuzni = "FORGING: ",
 		rodzaj_broni = "WEAPON",
 		wskazowki = {
 			kowal = {
@@ -478,6 +478,7 @@ return {
 						nazwa = "Forge",
 					},
 					napis = "PRESS FORGE! IT'S FREE",
+					dymek = "lewo",
 				},
 			},
 			ulepszenie = {
@@ -2374,5 +2375,5 @@ return {
 			w = true,
 		},
 	},
-	skrot = "164712ae5938",
+	skrot = "c44e6b06ffc7",
 }

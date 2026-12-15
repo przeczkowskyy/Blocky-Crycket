@@ -144,7 +144,9 @@ def podstawa():
     U = ustawienia()
     DK = kowal()
     UK = DK.ustawienia()
-    P, _czesci, _klasy = DK.przedmioty(UK, DK.katalog(), DK.katalog_sklepu())
+    # Karol 16.12.2026 (noc): gra jest po angielsku — nazwy przedmiotów z pola nazwa_en katalogów (te same co w oknie
+    # Index, IndeksPrzedmioty); polskie zostają tylko w katalogach swiat/postacie
+    P, _czesci, _klasy = DK.przedmioty(UK, DK.katalog(), DK.katalog_sklepu(), angielskie=True)
     krainy = U["krainy"]
     kolejnosc_krain = sorted(krainy, key=lambda k: krainy[k]["nr"])
     if [krainy[k]["nr"] for k in kolejnosc_krain] != list(range(1, len(krainy) + 1)):
@@ -162,7 +164,8 @@ def podstawa():
             raise BladDanych("składnik %s: gatunek %s nie istnieje w danych potworów" % (s["id"], s["gatunek"]))
     # D-283 (Karol 15.12.2026): pozycja składnika w krainie zamiast szczęścia — zwykłe potwory w kolejności listy
     # (= kolejność stref), potem rzadki, na końcu Strażnik; sprawdzane z poziomami stref w danych potworów
-    skladniki = [{"id": s["id"], "nazwa": s["nazwa"], "gatunek": s["gatunek"], "kraina": s["kraina"],
+    # Karol 16.12.2026 (noc): nazwa składnika po angielsku (nazwa_en w ustawieniach; polska zostaje w ustawieniach)
+    skladniki = [{"id": s["id"], "nazwa": s.get("nazwa_en") or s["nazwa"], "gatunek": s["gatunek"], "kraina": s["kraina"],
                   "ranga": s["ranga"]} for s in sk]
     skladniki.sort(key=lambda s: (krainy[s["kraina"]]["nr"], RANGI.index(s["ranga"])))
     strefy = poziomy_stref()
@@ -207,7 +210,7 @@ def podstawa():
         for k in gdzie:
             if k not in krainy:
                 raise BladDanych("zbroja gładka %s: kraina %s" % (pid, k))
-        przedmioty[pid] = {"id": pid, "nazwa": z["nazwa"], "slot": z["slot"], "klasa": z["klasa"],
+        przedmioty[pid] = {"id": pid, "nazwa": z.get("nazwa_en") or z["nazwa"], "slot": z["slot"], "klasa": z["klasa"],
                            "kraina": gdzie[-1], "poziom": z["poziom"], "baza": dict(z["baza"]), "stopien": st}
         for k in gdzie:
             pule.setdefault(z["klasa"], {}).setdefault(z["slot"], {}).setdefault(k, []).append(pid)
