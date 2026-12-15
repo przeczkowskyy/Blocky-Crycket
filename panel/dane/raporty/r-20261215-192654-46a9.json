@@ -1,0 +1,23 @@
+{
+ "id": "r-20261215-192654-46a9",
+ "tytul": "Filmy: animacje petów Bagna i Dżungli",
+ "opis_md": "Filmy z gry (Play w Studio). Każdy pet po kolei: spoczynek, psota albo popis, radość, marsz. W rogu podpis, co właśnie robi.\n\n- **Film 1:** pety z jajka Swamp.\n- **Film 2:** pety z jajka Jungle.\n\nOpis petów i lista rzeczy niesprawdzonych są w raporcie „Pety Bagna i Dżungli w stylu Candy Sky”.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-15T19:26:54+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pety Bagna i Dżungli — wersja Candy Sky (propozycja).md",
+   "etykieta": "Pety Bagna i Dżungli"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

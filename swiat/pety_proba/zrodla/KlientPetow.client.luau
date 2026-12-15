@@ -22,7 +22,7 @@
 		5. Premia peta przy łupie: komunikat "premia" od StanGracza → krótki napis „+N Rybek od peta: …”.
 	Haczyk testowy: Sygnaly/SterowanieKlienta ("stan" | "okno" | "zamknij" | "wybierz", id | "do_zagrody", id
 	| "z_zagrody", id | "ulepsz" | "najrzadsze" (jak przyciski okna, 25.11.2026) | "wyklucie", pet, nowy (sam napis)
-	| "pokaz", pet, Vector3 | "pokaz_usun").
+	| "pokaz", pet, Vector3 | "pokaz_graj", pet, klip (klip pokazanego peta od razu, do nagrań) | "pokaz_usun").
 	Sygnał lokalny (tworzy go ten skrypt): Sygnaly/PokazWyklucia (BindableEvent) — "odsloniety" | "koniec", Vector3? —
 	woła go scenka jajka w świecie przy zakupie „bez pokazu” (niżej, przy wyklucie).
 ]]
@@ -1766,6 +1766,22 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		Rig.graj(u, "spoczynek")
 		pcall(nowyEfekt, u, a, 0)
 		table.insert(pokazowe, m)
+	elseif polecenie == "pokaz_graj" and type(a) == "string" and type(b) == "string" then
+		for u in animowane do
+			if u.dane.id == a and u.model.Name == "Pokaz " .. a and u.dane.klipy[b] then
+				local e = efekty[u]
+				if b == "popis" and e then
+					Rig.graj(u, "spoczynek")
+					e.nastepny = 0 -- krokEfektu sam zagra popis razem z efektami
+				elseif b == "chod" or b == "spoczynek" then
+					Rig.graj(u, b)
+				else
+					Rig.graj(u, b, 1, "spoczynek")
+				end
+				return true
+			end
+		end
+		return false
 	elseif polecenie == "pokaz_usun" then
 		for _, m in pokazowe do
 			m:Destroy()

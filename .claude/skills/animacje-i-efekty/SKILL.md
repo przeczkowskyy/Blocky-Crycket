@@ -8,7 +8,7 @@ description: Animacje i efekty w Roblox w stylu Candy Sky (BLOCKY & CRYCKET) —
 Wypracowane 15.12.2026 na piętnastu petach (polecenia Pawła). Wzorcowe pliki:
 - `swiat/postacie/pety_lasu_candy.py`, `pety_bagna_candy.py`, `pety_dzungli_candy.py` — bryły, kości i klipy (jedno źródło);
 - `swiat/pety_proba/zrodla/EfektyPetow.luau` — motywy efektów (`swietliki`, `krysztaly`, `ogniki`, `runy`, `przyplyw`, `dzungla`);
-- `swiat/pety_proba/podglad_candy.py`, `plansza_klipow.py` — podgląd w Edit; `testy/proba_efektow.py` — próba w Play.
+- `swiat/pety_proba/podglad_candy.py`, `plansza_klipow.py` — podgląd w Edit; `testy/proba_efektow.py` — próba w Play; `testy/film_petow.py` — filmy petów z Play.
 
 Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.md). Źródła: [references/zrodla.md](references/zrodla.md).
 
@@ -78,6 +78,7 @@ python -B swiat/pety_proba/podglad_candy.py --efekt <id>:popis --odstep 10    # 
 python -B swiat/pety_proba/zbuduj.py --sucho && python -B swiat/pety_proba/testy/test_petow.py
 python -B swiat/pety_proba/zbuduj.py --skrypty                                # Studio w Edit
 python -B swiat/pety_proba/testy/proba_efektow.py <folder poza repo> bagno    # Play: tylko gdy nikt nie gra
+python -B swiat/pety_proba/testy/film_petow.py <folder poza repo> bagno       # filmy; okno Studio w tle daje ok. 15 kl./s
 python -B swiat/pety_proba/podglad_candy.py --usun                            # podgląd nie może zostać w Workspace
 ```
 Luau musi przejść nasz parser: bez `...` na poziomie pliku i bez rzutowania `::`.
