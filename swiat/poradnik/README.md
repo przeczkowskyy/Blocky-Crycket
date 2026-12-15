@@ -88,12 +88,12 @@ kroku do próby zabezpieczenia) i `Sygnaly/SterowanieProbyKlienta` (klient: `sta
 | `zbuduj.py` | budowa w Studio: `--sucho`, `--skrypty`, `--od-nowa`, `--bez-od-nowa`, `--usun`, `--publikacja` |
 | `testy/test_poradnika.py` | testy offline (dane, logika w luau_mini, źródła, styki z innymi pakietami, wydanie) |
 | `testy/proba_play.py` | próba w Play: cały poradnik za strzałkami, zrzut każdego kroku (folder poza repo); `--do <krok> --ponownie` — ponowne wejście w połowie; `--samo` — ciche zabezpieczenie (kowal, biżuteria, jajko: czas kroku przez haczyk `czas`), ponowne wejście po nim i profil „pominiety” z 1365 |
-| `testy/proba_telefon.py` | próba na telefonie (Device Simulator, domyślnie Galaxy A06 poziomo): kroki ustawiane haczykiem, okna otwierane zdarzeniami gry, zrzut i geometria każdego kroku (wszystko na ekranie, nic z poradnika nie zasłania wskazanego przycisku, napisy nie ucięte). Bez klikania — kliknięcia z narzędzi Studio nie trafiają w symulowany ekran |
+| `testy/proba_telefon.py` | próba na telefonie (Device Simulator, domyślnie Galaxy A06 poziomo): kroki ustawiane haczykiem, okna otwierane zdarzeniami gry, zrzut i geometria każdego kroku (wszystko na ekranie, nic z poradnika nie zasłania wskazanego przycisku, napisy nie ucięte, plansza petów nie zasłania przycisków otwartego okna — D-282). Bez klikania — kliknięcia z narzędzi Studio nie trafiają w symulowany ekran |
 
 ```
 python -B swiat/poradnik/dane.py
 python -B swiat/poradnik/testy/test_poradnika.py
 python -B swiat/poradnik/zbuduj.py [--skrypty]
 python -B swiat/poradnik/testy/proba_play.py <folder poza repo> [--do <krok>] [--ponownie] [--samo]
-python -B swiat/poradnik/testy/proba_telefon.py <folder poza repo> [--urzadzenie samsung_galaxy_a06]
+python -B swiat/poradnik/testy/proba_telefon.py <folder poza repo> [--urzadzenie samsung_galaxy_a06|iphone_14] [--tylko zagroda]
 ```

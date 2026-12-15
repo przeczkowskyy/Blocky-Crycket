@@ -6,6 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 21:10 · Claude Code u Karola (D-282: poradnik obowiązkowy — zrobione i sprawdzone w Play)
+- **Bez SKIP TUTORIAL:** przycisk, okno potwierdzenia i obsługa pominięcia u serwera usunięte; w wydaniu serwer nie przyjmie pominięcia od klienta (haczyk próby `pomin` zostaje tylko w blokach prób, wydanie je wycina — test offline to sprawdza). Gracze, którzy w wersji 1365 nacisnęli SKIP, zostają z ukończonym poradnikiem.
+- **Ciche zabezpieczenie kroku:** krok, który przez 5,5 min czasu w grze (slime 7,5 min) się nie kończy, kończy się sam na serwerze. Gracz dostaje to, co dałby krok: kuźnia — broń klasy w ręku, biżuteria — sztuka, jajko — pet. Bez przycisku i bez napisu. Czas kroku jest w profilu, więc ponowne wejście go nie zeruje. Dar najwyżej raz. Pomiar: profil `samo`, atrybut gracza `PoradnikSamo`, liczniki `Samoczynnych` i `OstatnieSamo` na kontenerze. Ustawienia w `swiat/poradnik/dane.py` → `samo`.
+- **Kuźnia Pawła (w porozumieniu wg D-280):** w `swiat/kuznia/zrodla/SerwerKuzni.server.luau` nowa akcja `bron` w sygnale `Poradnik` (oznaczona D-282). Broń już w ręku — nic; wykuta broń w plecaku — zakłada ją; inaczej wykucie broni Lasu ze składników gracza za darmo. Sprzedaży ani innych akcji nie ruszałem.
+- **Telefon — plansza petów:** przy otwartym oknie stoi obok panelu okna, a na małym telefonie u góry, na pasie tytułu okna. Nie zasłania już przycisków okna petów (wcześniej stała w prawym dolnym rogu na karcie peta i SELL).
+- **Próby:**
+  - offline 21/21;
+  - w Play cały poradnik od zera 15/15;
+  - ponowne wejście i zabezpieczenie 11/11;
+  - Galaxy A06 21/21, iPhone 14 21/21;
+  - konsola bez błędów poradnika.
+  Gry nie publikowałem.
+- Pliki: `swiat/poradnik/` (dane, logika i lustro, serwer, klient, testy, README), `swiat/kuznia/zrodla/SerwerKuzni.server.luau`, `tools/publikacja_bc.json` (uwagi). Notatki: [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[Zadania]].
+
 ## 2026-12-15 ok. 20:40 · Claude Code u Karola (telefon dalej)
 - Zlecenie Karola z 15.12: „Tak optymalizuj telefon również”. Sprawdzone w Device Simulator na Galaxy A06, iPhone 14 i iPad 9. Zmiany są w Studio i na GitHubie (commity 2ed4f802 i f91a84bc), jeszcze nie w wydaniu.
 - **Wynik walki** (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`): gdy podpisy nagród wyszłyby poniżej 14,5 pkt, okno rośnie w bezpiecznym obszarze. Na Galaxy A06 podpisy mają 14 pkt (wcześniej 9–11), przyciski NEXT i CLOSE 44 pkt. iPad i komputer bez zmian. Próba `telefon.py` przeszła poza znanymi drobnymi napisami w panelu wyboru prototypu (dotyczą tylko prób).

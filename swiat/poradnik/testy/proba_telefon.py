@@ -1,7 +1,7 @@
 """Próba poradnika v2 na ekranie telefonu (Device Simulator Studio) — zrzut i geometria każdego kroku.
 
     python -B swiat/poradnik/testy/proba_telefon.py <folder wyników poza repo> [--urzadzenie samsung_galaxy_a06]
-                                                    [--studio <id>]
+                                                    [--studio <id>] [--tylko zagroda,drzewko]
 
 Na symulowanym telefonie kliknięcia z narzędzia Studio nie trafiają w ekran telefonu (user_mouse_input działa na oknie
 Studio, a VirtualInputManager z execute_luau nie ma uprawnień), więc ta próba NIE klika: kroki ustawia haczykiem
@@ -125,7 +125,9 @@ def ocen(geo):
     if geo.get("brak"):
         return ["brak ekranu poradnika"]
     W, Hh = geo["ekran"]
-    e = geo["e"]
+    e = geo.get("e") or {}
+    if not isinstance(e, dict):  # pusta tabela Luau przychodzi jako [] — nic z poradnika nie jest widoczne
+        return ["nic z poradnika nie jest widoczne"]
     for n, r in e.items():
         if r and (r[0] < -2 or r[1] < -2 or r[0] + r[2] > W + 2 or r[1] + r[3] > Hh + 2) and n != "Brzeg":
             uw.append("%s poza ekranem %s" % (n, r))
@@ -145,7 +147,7 @@ def ocen(geo):
                 uw.append("%s zasłania wskazany przycisk (%d%%)" % (n, round(100 * p / (cel[2] * cel[3]))))
         if e.get("WskazStrzalka") and przeciecie(e["WskazStrzalka"], cel) > 0.5 * cel[2] * cel[3]:
             uw.append("strzałka zasłania przycisk")
-    for grupa, lista in geo.get("napisy", {}).items():
+    for grupa, lista in (geo.get("napisy") if isinstance(geo.get("napisy"), dict) else {}).items():
         for t in lista:
             r = t.get("a")
             if r and (t.get("bw", 0) > r[2] + 3 or t.get("h", 0) > r[3] + 3):
@@ -166,6 +168,8 @@ def main(argv):
         sys.exit("Folder wyników leży w repozytorium — podaj folder poza repo")
     urz = argv[argv.index("--urzadzenie") + 1] if "--urzadzenie" in argv else "samsung_galaxy_a06"
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
+    tylko = argv[argv.index("--tylko") + 1].split(",") if "--tylko" in argv else None  # np. --tylko zagroda (zrzut „przed”)
+    plan = [x for x in PLAN if not tylko or x[0] in tylko]
     os.makedirs(wyj, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
     from studio_mcp import StudioMCP, StudioError  # noqa: E402
@@ -293,7 +297,7 @@ def main(argv):
             punkt("T00", st.get("typ") == "Custom" and st.get("straz") == 1,
                   "strażnik kamery: po powrocie Scriptable kamera %s, oddań %s" % (st.get("typ"), st.get("straz")))
             nr = 2
-            for krok, okno, wykuj in PLAN:
+            for krok, okno, wykuj in plan:
                 if wykuj:
                     log("wykucie haczykiem:", maskuj(js(WYKUJ, "Server")))
                 r = js(KROK % krok, "Server")
