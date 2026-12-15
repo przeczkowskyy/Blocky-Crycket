@@ -262,6 +262,10 @@ def main():
                         args = json.load(f)
                 elif a.args:
                     args = json.loads(a.args)
+                if a.name != "list_roblox_studios":
+                    # 16.12.2026: nowy mostek widzi Studio dopiero po chwili — bez tego open_cloud_invoke i inne
+                    # narzędzia od razu po starcie odpowiadały „No Roblox Studio instances are connected”
+                    s.studios()
                 r = s.call(a.name, args)
                 if a.raw:
                     raw = dict(r["raw"] or {})
