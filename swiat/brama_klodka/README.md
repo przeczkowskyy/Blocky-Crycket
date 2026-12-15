@@ -143,3 +143,21 @@ Haczyk próby: atrybut kontenera `ScenaPauza` (liczba) zatrzymuje zegar scenki w
 - Dymek to `BillboardGui` w świecie (`AlwaysOnTop = false`, bo narzędzie zrzutów pomija AlwaysOnTop); obraz `rbxassetid://105383434661458` (grafika Pawła, zgodność z `JajkoKoroweClient` pilnuje test 1d).
 - Nie sprawdzono: gamepad i dotyk (podpowiedź standardowa), telefon (wyskok z kluczem ma ograniczenie szerokości, ale nie oglądałem go na małym ekranie), wielu graczy naraz (stan jest per gracz w atrybutach, scenka lokalna).
 - Pakiet w Studio: `Workspace/BramaKlodka` (z atrybutem Wygenerowane; poza Studio usuwa się sam — strażnik, do publikacji `zbuduj.py --publikacja`). Miejsce nie zostało zapisane ani opublikowane.
+
+## Telefon: pasy kinowe, napisy i kąt kamery (15.12.2026)
+
+Zrzut Karola z telefonu z wcięciem: górny pas nie sięgał lewej krawędzi, dolny wisiał nad dołem ekranu. Przyczyna:
+`ScreenGui.IgnoreGuiInset = true` sam daje `ScreenInsets = DeviceSafeInsets`, więc wszystko w nim kończy się na
+obszarze bezpiecznym (wcięcie z boku, pasek gestów na dole). Zasady od teraz:
+
+- **Pasy, przyciemnienia, błyski — `ScreenInsets.None`** (od krawędzi do krawędzi). `Kot.kino()` tworzy dwa GUI:
+  `BramaKino` (None, same pasy) i `BramaKinoNapisy` (DeviceSafeInsets, napisy scenek — zdanie króla w dolnym pasie,
+  czcionka 14–40 px). Pas = 9% wysokości ekranu + dolna wstawka obszaru bezpiecznego (atrybut GUI `WstawkaDol`).
+- **Teksty i przyciski zostają w obszarze bezpiecznym** (nic pod wcięciem ani pod paskiem Robloxa).
+- **Kąt kamery według proporcji ekranu:** ujęcia są ustawione pod 16:9; `Kot.katUjecia(fov, kino)` na ekranie węższym
+  (tablet 4:3) poszerza pionowy kąt tak, żeby w poziomie było widać tyle co na 16:9 — postacie z boku nie wypadają
+  z kadru; szerszy ekran (telefon, 21:9) zostaje przy kącie z danych. Używają go KrolBramy, ScenkaBramy, ScenkaKrainy.
+- **Zasoby przed scenką:** `S.wczytaj(D, kontener)` (ScenkaBramy) wczytuje w tle dźwięki, grafikę dymka i modele kluczy
+  (`ContentProvider:PreloadAsync`), gdy król staje przy bramie albo kłódka krainy na bramie.
+- Próba: `testy/proba_krola.py <wyniki> --zrzuty-scenki [--bramy-krain]` z Device Simulatorem ustawionym przed próbą
+  (iPhone 14: 8/8, iPad 9: 16/16 OK, 15.12.2026).

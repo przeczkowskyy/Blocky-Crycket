@@ -1594,3 +1594,15 @@ napisy tak, jak gra; przy dużych skokach między klatkami arkusza napis może w
   klatce. Kałuża slime'a przeskakuje ze schowka przed niego w jednej klatce klipu (kl. 30 → 31), więc rozprysk kwasu
   czytany z `Punkt_Plusk` w chwili trafienia wypadał przy slimie albo w pół drogi. Rozbłysk stylu `w_klipie` stoi
   teraz w miejscu policzonym z zasięgu klipu i wydłużenia (`ev.zasiegEfektu`), nie z punktu.
+
+## Telefon z wcięciem i cele dotyku (15.12.2026)
+
+- GUI walki ma `IgnoreGuiInset` (obszar bezpieczny, jak `Camera.ViewportSize`) i `ClipToDeviceSafeArea = false`: układ
+  (kadr, karty, przyciski) zostaje w obszarze bezpiecznym, a pasy kadru, zasłona i przyciemnienie wyniku wychodzą poza
+  niego o `ZAPAS_TLA` (400 px) — czerń sięga krawędzi ekranu. Czerń przejścia po zamknięciu: `ScreenInsets.None`.
+- Rząd przycisków (×1 ×2 ×4, dźwięk, SKIP) i NEXT / CLOSE: najmniej 44 pkt (`MIN_DOTYK`); na iPhonie 14 CLOSE miał ok.
+  33 pkt.
+- Próba na prawdziwym Device Simulatorze: `testy/telefon.py --urzadzenie iphone_14,samsung_galaxy_a06,ipad_9th_generation,hd_1080
+  --wyj <folder poza repo>` (kilka urządzeń w jednym Play, cele dotyku i tła w raporcie).
+- Zostaje: karta wyniku na małym telefonie jest niska (zaczyna się pod kartami walczących, #22), więc podpisy i liczby
+  nagród mają 9–11 pkt (Galaxy A06) — do decyzji, czy na telefonie karta może zasłonić karty walczących.

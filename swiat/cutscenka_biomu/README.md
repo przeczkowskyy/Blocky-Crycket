@@ -214,3 +214,11 @@ losowych przebiegów bez pozostawionej blokady); zgodność Luau z lustrem w Pyt
 - Tabliczki poziomu potworów (`POZ. 18`) prześwitują pod planszą z nazwą biomu — to napisy świata z pakietu potworów.
 - Uchwyty przenoszenia pasa nie wiedzą o nowej cutscence: inny skrypt serwera mógłby przenieść gracza w jej trakcie
   (gracz sam tego nie wywoła — ma schowany interfejs i wyłączone podpowiedzi E).
+
+## Telefon z wcięciem (15.12.2026)
+
+`CutscenkaBiomuTlo` (pasy i zasłona) ma `ScreenInsets.None` — czerń od krawędzi do krawędzi, także pod wcięciem i paskiem
+gestów (wcześniej `IgnoreGuiInset` dawał obszar bezpieczny i z boku prześwitywała gra); napisy i POMIŃ zostają
+w `CutscenkaBiomuNapisy` (DeviceSafeInsets). Kąt kamery trasy jest ustawiony pod 16:9: na węższym ekranie (tablet 4:3)
+`katEkranu` poszerza pionowy kąt, żeby w poziomie było widać tyle co na 16:9. `BramaKinoNapisy` (napisy scenki bramy)
+też nie jest chowany z HUD-em.
