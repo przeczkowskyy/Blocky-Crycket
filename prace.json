@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-15T17:26:05+01:00",
+ "aktualizacja": "2026-12-15T17:44:23+01:00",
  "prace": [
   {
    "id": "poradnik-wydanie",
@@ -17,6 +17,23 @@
     "swiat/kuznia",
     "src/server/Questy.server.luau",
     "studio:Poradnik"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "scenki-telefon",
+   "tytul": "Scenki i walka na telefonie",
+   "stan": "w_toku",
+   "start": "2026-12-15T17:44:23+01:00",
+   "koniec_szacowany": "2026-12-15T20:44:23+01:00",
+   "aktualizacja": "2026-12-15T17:44:23+01:00",
+   "obszary": [
+    "swiat/brama_klodka",
+    "swiat/bramy_krain",
+    "swiat/cutscenka_biomu",
+    "swiat/teleport_chmury",
+    "swiat/test_walki2"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
