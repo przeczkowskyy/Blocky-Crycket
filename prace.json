@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-15T17:17:43+01:00",
+ "aktualizacja": "2026-12-15T17:26:05+01:00",
  "prace": [
   {
    "id": "poradnik-wydanie",
    "tytul": "Poradnik do wydania i nowe questy",
    "stan": "w_toku",
+   "etap": "poradnik gotowy offline; teraz nowe questy",
    "start": "2026-12-15T17:03:32+01:00",
-   "koniec_szacowany": "2026-12-15T21:03:32+01:00",
-   "aktualizacja": "2026-12-15T17:03:32+01:00",
+   "koniec_szacowany": "2026-12-15T20:26:05+01:00",
+   "aktualizacja": "2026-12-15T17:26:05+01:00",
    "obszary": [
     "swiat/poradnik",
     "swiat/kuznia",
