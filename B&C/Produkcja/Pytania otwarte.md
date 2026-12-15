@@ -2471,3 +2471,4 @@ Gra: bc
 
 Szczegóły: Zdanie agenta (D-114): (a) — wydanie trzech krain (D-280, ok. 6 h) jest w przygotowaniu, a nowa kraina tuż po starcie to sprawdzony powód powrotu graczy; (c) można zacząć od razu, bo nic nie blokuje. Zmienię zdanie, jeśli testerzy przechodzą trzy krainy szybciej niż w 3 h — wtedy (b).
 **Odpowiedź:**
+- Paweł (czat z agentem, 2026-12-15): „testerzy przeszli 3 krainy w ok. 1,5 h bez pakietów za Robux, więc uważamy, że na starcie powinno być więcej krain … zróbmy szkic pasa pustyni” — kierunek (b): Pustynia w grze od startu, najpierw szkic pasa (offline, model Fable na prośbę Pawła). Warunek zmiany zdania agenta spełniony (< 3 h). Zapisał agent.
