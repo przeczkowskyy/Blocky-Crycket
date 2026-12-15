@@ -1,9 +1,13 @@
 --[[
 	SerwerPoradnika — poradnik v2 (przebieg Karola z 14.12.2026 + jego dopisek tego dnia: ulepszanie oceny, biżuteria,
-	drzewko; propozycja; Script, RunContext = Server, w kontenerze Workspace/Poradnik; budowa: swiat/poradnik/zbuduj.py).
-	PROTOTYP TYLKO U KAROLA: działa tylko w Studio (poza Studio usuwa cały kontener), tylko dla konta z atrybutu kontenera
-	TylkoDlaGracza (ustawia go zbuduj.py w Studio, numeru nie ma w repozytorium) i nie w próbach gry ze znacznikiem próby
-	StanGracza (ZapisProbaDo), chyba że kontener ma PoradnikWProbie = true. Inni gracze w Team Create nie dostają niczego.
+	drzewko; Script, RunContext = Server, w kontenerze Workspace/Poradnik; budowa: swiat/poradnik/zbuduj.py).
+	OD 15.12.2026 (D-280) DO WYDANIA: poradnik dostaje każdy nowy gracz (kto — L.czyUruchomic: bez wpisu poradnika
+	w profilu i bez postępu; nie po ukończeniu ani po SKIP TUTORIAL; nie w próbach gry ze znacznikiem próby StanGracza
+	ZapisProbaDo, chyba że kontener ma PoradnikWProbie = true). Strażnik Studio niżej zdejmuje tools/publikacja_bc.py
+	w wersji do wydania. Kuźnia: tylko jej wydawalny sygnał Sygnaly/Poradnik ("stan", "dar" — plik Pawła, D-280), bez
+	haczyków testowych; pierwszą broń (slot broni, założona) daje sama kuźnia każdemu graczowi bez broni w ręku.
+	Ponowne wejście: krok z profilu (pakiet poradnika), dary (składniki, Diamenty) najwyżej raz na profil; pierwsza
+	wiadomość "krok" po starcie ma wejscie = true (klient zaczyna krok od nowa — także przeniesienie do celu).
 
 	JEDNA mechanika kroku (D.etapy[krok]): cel w świecie (D.cele), bon na darmowy wydatek (Sygnaly/SterowanieSerwera
 	StanGracza, „bon” — opcjonalnie do ceny jednej sakwy), dar (Diamenty dokładnie na pierwszy węzeł drzewka — drzewko
@@ -14,23 +18,26 @@
 		atrybut_kontenera     — atrybut „<gracz>:…” kontenera innego pakietu (Kuznia.OstatnieWykucie / OstatnieUlepszenie /
 		                        OstatnieZaklecie, Bizuteria.OstatnieOtwarcie); „ponow” (pudło koła) = bon wraca;
 		walka                 — wygrana z gatunkiem D.walka.gatunek (LasPasGra/Sygnaly/WynikWalki); po niej składniki
-		                        do D.kuznia.ile_skladnika haczykiem kuźni „daj_skladniki” (działa tylko w Studio);
+		                        do D.kuznia.ile_skladnika i token (kuźnia, Sygnaly/Poradnik "dar" — raz na profil);
 		pakiet                — zmiana podpisu pól pakietu profilu (questy: śledzone i odebrane; sprawdzane co obieg pętli);
 		klient                — zgłoszenie klienta („plansza”, „pozegnanie”).
 	„bez_nil” przy atrybut_gracza_zmiana: liczy się tylko zmiana jednej wartości na inną (MistrzPole nil → 1 to nie rzut).
-	„potem” = nazwany haczyk po końcu kroku (pierwsza_bron: broń klasy po pierwszym wykuciu, założona).
+	„potem” = nazwany haczyk po końcu kroku (pierwsza_bron: wyskok „WEAPON EQUIPPED!”, gdy kuźnia założyła pierwszą broń).
 	Przeniesienie (D.skok, Karol 14.12: „żebym się teleportował… zamiast chodzić”): klient po kroku czeka na koniec
 	scenek, okien i wyskoków, ściemnia ekran i wysyła "skok"; serwer stawia postać przy celu kroku przodem do niego
 	(RequestStreamAroundAsync, potem PivotTo — jak swiat/teleport_chmury), raz na wejście w krok, tylko gdy gracz jest
 	dalej niż D.skok.min_odl. Krok „krol”: położenie króla od klienta, przyjęte tylko blisko bramy.
-	Stan w profilu: Sygnaly/DanePakietu StanGracza, pakiet D.pakiet = { v, krok, koniec }. Atrybut kontenera
-	PoradnikOdNowa = true: każde wejście od zera (brama zamknięta tylko w pamięci serwera bramy — atrybut gracza
-	BramaOdNowa). Na czas poradnika atrybut gracza PoradnikTrwa = true (wskazówki celu swiat/wskazowki_gry milkną).
-	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok } · "nagroda", { ile } · "rada", id
-	· "skok", { ok, powod?, krok } · "koniec"; klient → serwer "gotowy" · "plansza" · "pozegnanie" (każde najwyżej co
-	D.czasy.odstep_zdarzen_s) · "skok", położenie króla? (raz na krok).
-	Haczyk testowy Sygnaly/SterowanieSerwera: ("stan", gracz?) · ("zdarzenie", gracz?, nazwa) · ("krok", gracz?, krok)
-	· ("start", gracz?) — tylko w próbach.
+	Stan w profilu: Sygnaly/DanePakietu StanGracza, pakiet D.pakiet = { v, krok, koniec, pominiety, dary }. Atrybut
+	kontenera PoradnikOdNowa = true: w Studio konto z atrybutu D.atrybuty.konto zaczyna od zera przy każdym wejściu
+	(brama zamknięta tylko w pamięci serwera bramy — atrybut gracza BramaOdNowa); poza Studio nic nie znaczy. Na czas
+	poradnika atrybut gracza PoradnikTrwa = true (wskazówki celu swiat/wskazowki_gry milkną, łup kowala czeka, kuźnia
+	przyjmuje "dar").
+	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok, skokDo, wejscie } · "nagroda",
+	{ ile } · "rada", id · "skok", { ok, powod?, krok } · "koniec", { pominiety }; klient → serwer "gotowy" · "plansza" ·
+	"pozegnanie" · "pomin" (SKIP TUTORIAL po potwierdzeniu; każde najwyżej co D.czasy.odstep_zdarzen_s) · "skok",
+	położenie króla? (raz na krok).
+	Haczyk testowy Sygnaly/SterowanieProby: ("stan", gracz?) · ("zdarzenie", gracz?, nazwa) · ("krok", gracz?, krok)
+	· ("start", gracz?) · ("ponownie", gracz?) — jak ponowne wejście: stan z profilu · ("pomin", gracz?) — tylko w próbach.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -46,7 +53,7 @@ local D = require(moduly:WaitForChild("DanePoradnika"))
 local L = require(moduly:WaitForChild("LogikaPoradnika"))
 local zdarzenia = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaPoradnika")
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
-local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera")
+local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieProby") -- = dane.py → proby.serwer
 -- @/proby
 
 local A = D.atrybuty
@@ -149,7 +156,7 @@ local function modul(korzen, nazwa)
 end
 
 ------------------------------------------------------------------ stan graczy
-local stany = {} -- [gracz] = { st = { krok, koniec }, aktywny, odNowa, przed, bonCzas, ostatnie, dary }
+local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary }, aktywny, odNowa, przed, bonCzas, ostatnie, skoki }
 local SG = D.stan_gracza
 
 local function zapiszProfil(gracz, w)
@@ -175,8 +182,9 @@ local function czekajNaProfil(gracz)
 	return gracz.Parent == Players
 end
 
-local function kuznia(a, b, c, d, e, g)
-	return wolaj(sygnal(D.kuznia.kontener, D.kuznia.sterowanie), a, b, c, d, e, g)
+-- kuźnia (plik Pawła): wydawalny sygnał Sygnaly/Poradnik — "stan" (egzemplarze, broń w ręku) i "dar" (D-280)
+local function kuznia(a, b, c)
+	return wolaj(sygnal(D.kuznia.kontener, D.kuznia.sygnal), a, b, c)
 end
 
 -- bon na darmową akcję kroku (stan gracza); maks_sakwa = cena jednej sakwy krainy z danych biżuterii
@@ -271,8 +279,10 @@ local function wyslij(gracz, w)
 	end
 	local skok = czySkok(w.st.krok) and not (w.skoki and w.skoki[w.st.krok])
 	local skokDo = if skok and e.cel then miejsceSkoku(e.cel) else nil
+	-- wejscie: pierwsza wiadomość po starcie poradnika (ponowne wejście) — klient zaczyna krok od nowa
 	zdarzenia:FireClient(gracz, "krok", { id = w.st.krok, nr = L.numer(D, w.st.krok), razem = D.widoczne, cel = p, krol = krolCf,
-		skok = skok, skokDo = skokDo })
+		skok = skok, skokDo = skokDo, wejscie = w.wejscie == true })
+	w.wejscie = false
 end
 
 ------------------------------------------------------------------ przeniesienie (D.skok)
@@ -388,28 +398,40 @@ local zdarzenie -- (gracz, nazwa) — niżej
 ------------------------------------------------------------------ przygotowania kroków (nazwane w D.etapy[krok].przygotuj)
 local PRZYGOTUJ = {}
 
--- kowal: żeton krainy, gdy go brak (kucie go wymaga), i składniki do D.kuznia.ile_skladnika
-function PRZYGOTUJ.skladniki_i_zeton(gracz)
-	local K = D.kuznia
+-- czy broń była w ręku przed wykuciem — wyskok „WEAPON EQUIPPED!” tylko, gdy założyła ją kuźnia
+local function bronPrzedKowalem(gracz, w)
 	local s = kuznia("stan", gracz)
-	if type(s) ~= "table" then
-		return
+	w.bronPrzed = type(s) == "table" and s.ok == true and s.bronWReku == true
+end
+
+-- kowal: składnik pierwszej krainy do D.kuznia.ile_skladnika i token krainy (kucie go wymaga) — kuźnia "dar", raz na
+-- profil (w.st.dary.skladniki; kuźnia sama pilnuje też „raz na sesję” i atrybutu PoradnikTrwa)
+function PRZYGOTUJ.skladniki(gracz, w)
+	if not w then
+		return false
 	end
-	local tok = type(s.tokeny) == "table" and s.tokeny[K.kraina] or 0
-	if type(tok) ~= "number" or tok < K.tokenow then
-		kuznia("daj_tokeny", gracz, K.kraina, K.tokenow)
+	bronPrzedKowalem(gracz, w)
+	-- po wygranej ze slime'em dar idzie z opóźnieniem (najpierw łup z walki) i z wyskokiem „+6” — wejście w krok
+	-- kowala (przygotowanie) go nie uprzedza; przygotowanie kowala daje dar tylko po ponownym wejściu
+	if w.st.dary.skladniki or w.skladnikiPoWalce then
+		return false
 	end
-	local ma = type(s.dane) == "table" and type(s.dane.skladniki) == "table" and s.dane.skladniki[K.skladnik] or 0
-	local dolozyc = L.ileDolozyc(D, ma)
-	if dolozyc > 0 then
-		kuznia("daj_skladniki", gracz, { [K.skladnik] = dolozyc })
+	local K = D.kuznia
+	local r = kuznia("dar", gracz, { skladnik = K.skladnik, ile = K.ile_skladnika, kraina = K.kraina })
+	if type(r) == "table" and (r.ok == true or r.powod == "juz") then
+		w.st.dary.skladniki = true
+		zapiszProfil(gracz, w)
+		kontener:SetAttribute("OstatniDarKuzni", string.format("+%s, token %s", tostring(r.dodano or 0), tostring(r.token)))
+		return true
 	end
+	warn(P .. "dar kuźni nie wszedł: " .. tostring(type(r) == "table" and r.powod or r))
+	return false
 end
 
 -- ulepszenie: bez wykutego przedmiotu nie ma czego ulepszać — krok przechodzi sam
 function PRZYGOTUJ.przedmiot_kuzni(gracz)
 	local s = kuznia("stan", gracz)
-	if type(s) == "table" and type(s.dane) == "table" and type(s.dane.egzemplarze) == "table" and #s.dane.egzemplarze == 0 then
+	if type(s) == "table" and s.ok == true and s.egzemplarzy == 0 then
 		task.defer(zdarzenie, gracz, "pominiety")
 	end
 	-- koło ocen kuźni sprawdza Rybki na rolkę PRZED bonem (plik kuźni, nie zmieniamy) — zapisujemy, gdy gracz ich nie ma
@@ -421,114 +443,38 @@ function PRZYGOTUJ.przedmiot_kuzni(gracz)
 	end
 end
 
--- mag: bez broni do zaklęcia krok przechodzi sam
--- (egzemplarze z profilu kuźni i sloty z jej danych — widok enchantera przez BindableFunction gubił listę)
-local function maBronDoZaklecia(gracz, DK)
+-- mag: bez broni do zaklęcia (tarcze i zbroje zaklęć nie biorą) krok przechodzi sam; od D-280 kuźnia daje broń przy
+-- pierwszym wykuciu, więc to tylko zabezpieczenie (np. gracz wykuł z zakładki ARMOR)
+function PRZYGOTUJ.bron_maga(gracz)
 	local s = kuznia("stan", gracz)
-	local lista = type(s) == "table" and type(s.dane) == "table" and s.dane.egzemplarze
-	if type(lista) ~= "table" then
-		return nil
-	end
-	for _, e in lista do
-		local p = type(e) == "table" and DK.przedmioty[e.id]
-		if p and table.find(DK.enchanter.sloty, p.slot) then
-			return true
-		end
-	end
-	return false
-end
-
--- okno kuźni (plik Pawła) losuje przy rodzaju WEAPON slot broni albo drugiej ręki — u Wojownika co drugie wykucie
--- to tarcza (Mag i Zwiadowca nie mają puli drugiej ręki, więc u nich zawsze broń). Wtedy król daje broń: darmowe
--- wykucie broni haczykiem kuźni „wykuj_ziarno” (tylko Studio, jak „daj_skladniki”; do wydania potrzebne wymuszenie
--- broni w pierwszym wykuciu u Pawła). → egzemplarz | nil
-local function wykujBron(gracz, DK, w)
-	local K = D.kuznia
-	PRZYGOTUJ.skladniki_i_zeton(gracz)
-	if w then
-		w.bezOdnowy = true -- pętla nie zdejmie bonu wykucia w trakcie (krok z „ponow” odnawia bony co chwilę)
-	end
-	local f = sygnal(SG.kontener, SG.sterowanie)
-	local b = D.etapy.kowal.bon
-	wolaj(f, "bon", gracz, { zrodlo = b.zrodlo, cel = b.cel, s = D.bon_s }) -- dokłada bon (bon kroku zostaje)
-	local r = kuznia("wykuj_ziarno", gracz, math.random(1, 999), K.kraina, DK.enchanter.sloty[1],
-		{ [K.skladnik] = D.okna.minimum_kuzni })
-	if w then
-		w.bezOdnowy = false
-	end
-	if type(r) == "table" and r.ok == true and type(r.przedmiot) == "table" then
-		kontener:SetAttribute("DarBroni", (kontener:GetAttribute("DarBroni") or 0) + 1)
-		return r.przedmiot
-	end
-	warn(P .. "dar broni nie wyszedł: " .. tostring(type(r) == "table" and (r.powod or r.tekst) or r))
-	return nil
-end
-
-function PRZYGOTUJ.bron_maga(gracz, w)
-	local DK = modul(workspace:FindFirstChild(D.kuznia.kontener), "DaneKuzni")
-	if not (DK and DK.przedmioty and DK.enchanter and DK.enchanter.sloty) then
+	if type(s) ~= "table" or s.ok ~= true then
 		return -- nie wiadomo — krok zostaje (lepiej czekać niż pominąć)
 	end
-	local ma = maBronDoZaklecia(gracz, DK)
-	if ma ~= false then
-		return
+	if s.bronDoZaklecia ~= true then
+		task.defer(zdarzenie, gracz, "pominiety")
 	end
-	if wykujBron(gracz, DK, w) then
-		zdarzenia:FireClient(gracz, "rada", "bron")
-		return
-	end
-	task.defer(zdarzenie, gracz, "pominiety")
 end
 
 ------------------------------------------------------------------ haczyki po końcu kroku (nazwane w D.etapy[krok].potem)
 local PO = {}
 
--- pierwsze wykucie ma dać broń klasy (Karol 14.12: „pierwszy item po pierwszym forge'u… pierwszą broń tylko”):
--- gdy wyszła tarcza, król dokuwa broń; broń od razu założona (start bez przedmiotów — bez niej gracz bije gołymi łapami)
+-- pierwsze wykucie daje broń klasy (Karol 14.12: „pierwszy item po pierwszym forge'u… pierwszą broń tylko”) — od D-280
+-- robi to sama kuźnia dla każdego gracza bez broni w ręku (slot broni, broń założona); tu tylko wyskok
 function PO.pierwsza_bron(gracz, w)
 	task.wait(0.4) -- wejście w następny krok (bon ulepszenia) najpierw
-	local DK = modul(workspace:FindFirstChild(D.kuznia.kontener), "DaneKuzni")
-	if not (DK and DK.przedmioty and DK.enchanter and DK.enchanter.sloty) then
-		return
-	end
 	local s = kuznia("stan", gracz)
-	local dane = type(s) == "table" and s.dane
-	if type(dane) ~= "table" or type(dane.egzemplarze) ~= "table" then
+	if type(s) ~= "table" or s.ok ~= true or s.bronWReku ~= true or w.bronPrzed then
 		return
 	end
-	local slot = DK.enchanter.sloty[1]
-	local zalozone = type(dane.zalozone) == "table" and dane.zalozone or {}
-	if zalozone[slot] ~= nil then
-		return -- broń już w ręku (np. poradnik od nowa na profilu z bronią)
-	end
-	local bron = nil
-	for _, e in dane.egzemplarze do
-		local p = type(e) == "table" and DK.przedmioty[e.id]
-		if p and p.slot == slot then
-			bron = e -- najnowsza (lista rośnie z każdym wykuciem)
-		end
-	end
-	local rada = "pierwsza_bron"
-	if not bron then
-		bron = wykujBron(gracz, DK, w)
-		rada = "dar_broni"
-	end
-	if not bron then
-		return
-	end
-	local z = kuznia("zaloz", gracz, bron.uid)
-	if type(z) ~= "table" or z.ok ~= true then
-		warn(P .. "założenie pierwszej broni nie wyszło: " .. tostring(type(z) == "table" and z.powod or z))
-	end
-	kontener:SetAttribute("PierwszaBron", rada)
+	kontener:SetAttribute("PierwszaBron", "pierwsza_bron")
 	if gracz.Parent == Players then
-		zdarzenia:FireClient(gracz, "rada", rada)
+		zdarzenia:FireClient(gracz, "rada", "pierwsza_bron")
 	end
 end
 
 -- dar Diamentów dokładnie na pierwszy węzeł drzewka (raz na przebieg poradnika): nagroda stanu gracza ze źródła Poradnik
 local function darGemow(gracz, w)
-	if w.dary.gemy then
+	if w.st.dary.gemy then
 		return
 	end
 	local DT = modul(RS:FindFirstChild("Shared"), D.drzewko.dane)
@@ -536,7 +482,8 @@ local function darGemow(gracz, w)
 	if type(koszt) ~= "number" or koszt < 1 then
 		return
 	end
-	w.dary.gemy = true
+	w.st.dary.gemy = true
+	zapiszProfil(gracz, w)
 	local lup = { zloto = 0, doswiadczenie = 0, tokeny_krainy = 0, gemy = math.floor(koszt), shard_ewolucji = 0, kraina = "" }
 	local r = wolaj(sygnal(SG.kontener, SG.sterowanie), "nagroda", gracz, lup, SG.zrodlo_daru)
 	if type(r) ~= "table" or r.ok ~= true then
@@ -591,7 +538,7 @@ local function ustawKrok(gracz, w, nowy)
 		w.aktywny = false
 		wolaj(sygnal(SG.kontener, SG.sterowanie), "bon", gracz, nil)
 		gracz:SetAttribute(A.trwa, false)
-		zdarzenia:FireClient(gracz, "koniec")
+		zdarzenia:FireClient(gracz, "koniec", { pominiety = false })
 		kontener:SetAttribute("Ukonczonych", (kontener:GetAttribute("Ukonczonych") or 0) + 1)
 		return
 	end
@@ -618,8 +565,19 @@ local function warunek(gracz)
 	return w, e and e.koniec
 end
 
--- atrybuty gracza (wszystkie rodzaje „atrybut_gracza*” z danych) — podłączane raz na gracza
+-- atrybuty gracza (wszystkie rodzaje „atrybut_gracza*” z danych) — podłączane raz na start poradnika (stare rozłączane)
+local polaczenia = {} -- [gracz] = { RBXScriptConnection }
+local function rozlacz(gracz)
+	for _, c in polaczenia[gracz] or {} do
+		c:Disconnect()
+	end
+	polaczenia[gracz] = nil
+end
+
 local function sluchajGracza(gracz)
+	rozlacz(gracz)
+	local lista = {}
+	polaczenia[gracz] = lista
 	local atrybuty = {}
 	for _, e in D.etapy do
 		local k = e.koniec
@@ -630,7 +588,7 @@ local function sluchajGracza(gracz)
 	local poprzednie = {} -- ostatnia wartość atrybutu (warunek „bez_nil”)
 	for atr in atrybuty do
 		poprzednie[atr] = gracz:GetAttribute(atr)
-		gracz:GetAttributeChangedSignal(atr):Connect(function()
+		table.insert(lista, gracz:GetAttributeChangedSignal(atr):Connect(function()
 			local v = gracz:GetAttribute(atr)
 			local stara = poprzednie[atr]
 			poprzednie[atr] = v
@@ -643,7 +601,7 @@ local function sluchajGracza(gracz)
 				or (k.rodzaj == "atrybut_gracza_zmiana" and L.koniecZmiany(k, w.przed, stara, v)) then
 				zdarzenie(gracz, k.zdarzenie)
 			end
-		end)
+		end))
 	end
 end
 
@@ -684,10 +642,15 @@ local function podlaczKontenery()
 			if kw and kw.rodzaj == "walka" and L.wygranaSlime(D, info) then
 				local e = D.etapy[w.st.krok]
 				if e.po == "skladniki" then
+					w.skladnikiPoWalce = true
 					task.spawn(function()
 						task.wait(D.kuznia.dolozenie_po_s) -- najpierw zwykły łup kuźni z tej walki
-						PRZYGOTUJ.skladniki_i_zeton(gracz)
-						if gracz.Parent == Players then
+						local wt = stany[gracz]
+						if wt then
+							wt.skladnikiPoWalce = nil
+						end
+						local dano = PRZYGOTUJ.skladniki(gracz, wt)
+						if dano and gracz.Parent == Players then
 							zdarzenia:FireClient(gracz, "nagroda", { ile = D.kuznia.ile_skladnika })
 						end
 					end)
@@ -699,36 +662,57 @@ local function podlaczKontenery()
 end
 
 ------------------------------------------------------------------ start poradnika dla gracza
+-- wygrane walki z profilu stanu gracza (SterowanieSerwera "stan" — haczyk gry, zostaje w wydaniu); nil = nie wiadomo
+local function wygraneGracza(gracz)
+	local r = wolaj(sygnal(SG.kontener, SG.sterowanie), "stan", gracz)
+	local wk = type(r) == "table" and r.walki
+	return if type(wk) == "table" and type(wk.wygrane) == "number" then wk.wygrane else nil
+end
+
 local function aktywuj(gracz, wymus)
 	local kSG = workspace:FindFirstChild(SG.kontener)
-	local odNowa = kontener:GetAttribute(A.od_nowa) == true
 	local info = {
 		studio = game:GetService("RunService"):IsStudio(), user_id = gracz.UserId, dla = kontener:GetAttribute(A.konto),
 		proba_do = kSG and kSG:GetAttribute(SG.proba_do), teraz = os.time(),
-		w_probie = kontener:GetAttribute(A.w_probie) == true, koniec = false, od_nowa = odNowa,
+		w_probie = kontener:GetAttribute(A.w_probie) == true, od_nowa = kontener:GetAttribute(A.od_nowa) == true,
 	}
 	if wymus then
-		info.dla, info.proba_do = gracz.UserId, nil
+		-- haczyk prób „start”: od zera, mimo znacznika próby
+		info.dla, info.proba_do, info.od_nowa = gracz.UserId, nil, true
 	end
+	-- przed profilem: tylko znacznik próby i „od nowa” (konto Karola w Studio)
 	local r = L.czyUruchomic(D, info)
 	if not r[1] then
 		kontener:SetAttribute("OstatniaOdmowa", r[2])
 		return
 	end
-	if odNowa then
+	local odZera = r[2] == "od_nowa"
+	if odZera then
 		gracz:SetAttribute(A.brama_od_nowa, true) -- przed wczytaniem profilu: serwer bramy zacznie od zamkniętej bramy
 	end
 	if not czekajNaProfil(gracz) then
 		return
 	end
-	local st = if odNowa then L.zProfilu(D, nil) else L.zProfilu(D, czytajProfil(gracz))
-	info.koniec = st.koniec
+	local wpis = if odZera then nil else czytajProfil(gracz)
+	local st = L.zProfilu(D, wpis)
+	info.koniec, info.pominiety, info.nowy = st.koniec, st.pominiety, wpis == nil
+	if info.nowy and not odZera then
+		-- D-280: gracz z postępem bez wpisu poradnika (grał przed wydaniem poradnika) — bez poradnika
+		local poz = gracz:GetAttribute(D.weteran.atrybut_poziomu)
+		info.poziom = if type(poz) == "number" then poz else nil
+		if not (info.poziom and info.poziom > D.weteran.poziom_maks) then
+			info.wygrane = wygraneGracza(gracz)
+		end
+	end
 	r = L.czyUruchomic(D, info)
 	if not r[1] then
 		kontener:SetAttribute("OstatniaOdmowa", r[2])
 		return
 	end
-	local w = { st = st, aktywny = true, odNowa = odNowa, ostatnie = 0, dary = {}, skoki = {}, skokTrwa = false }
+	if gracz.Parent ~= Players then
+		return
+	end
+	local w = { st = st, aktywny = true, odNowa = odZera, ostatnie = 0, skoki = {}, skokTrwa = false, wejscie = true }
 	stany[gracz] = w
 	gracz:SetAttribute(A.trwa, true)
 	gracz:SetAttribute(A.krok, st.krok)
@@ -746,6 +730,25 @@ local function aktywuj(gracz, wymus)
 		zdarzenie(gracz, k.zdarzenie)
 	end
 	kontener:SetAttribute("Aktywnych", (kontener:GetAttribute("Aktywnych") or 0) + 1)
+	kontener:SetAttribute("OstatniStart", (if wpis == nil then "nowy:" else "z profilu:") .. st.krok)
+end
+
+-- SKIP TUTORIAL (D-280, Karol 15.12): koniec poradnika na życzenie gracza — gracz zostaje z tym, co ma; profil
+-- { koniec, pominiety } — poradnik już nie wraca
+local function pominPoradnik(gracz, w)
+	if not w.aktywny then
+		return
+	end
+	local krok = w.st.krok
+	w.st = L.pomin(D, w.st)
+	w.aktywny = false
+	gracz:SetAttribute(A.krok, w.st.krok)
+	zapiszProfil(gracz, w)
+	wolaj(sygnal(SG.kontener, SG.sterowanie), "bon", gracz, nil)
+	gracz:SetAttribute(A.trwa, false)
+	zdarzenia:FireClient(gracz, "koniec", { pominiety = true })
+	kontener:SetAttribute("Pominietych", (kontener:GetAttribute("Pominietych") or 0) + 1)
+	kontener:SetAttribute("OstatniePominiecie", krok)
 end
 
 Players.PlayerAdded:Connect(function(g)
@@ -756,6 +759,7 @@ for _, g in Players:GetPlayers() do
 end
 Players.PlayerRemoving:Connect(function(g)
 	stany[g] = nil
+	rozlacz(g)
 end)
 
 zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj, arg)
@@ -790,6 +794,8 @@ zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj, arg)
 	local k = (D.etapy[w.st.krok] or {}).koniec
 	if rodzaj == "gotowy" then
 		wyslij(gracz, w)
+	elseif rodzaj == "pomin" then
+		pominPoradnik(gracz, w)
 	elseif k and k.rodzaj == "klient" and rodzaj == k.zdarzenie then
 		zdarzenie(gracz, rodzaj)
 	end
@@ -830,7 +836,8 @@ sterowanie.OnInvoke = function(polecenie, g, a)
 	local w = stany[gracz]
 	if polecenie == "stan" then
 		return { ok = true, aktywny = w ~= nil and w.aktywny, krok = w and w.st.krok, koniec = w and w.st.koniec,
-			odNowa = w and w.odNowa, odmowa = kontener:GetAttribute("OstatniaOdmowa"), profil = czytajProfil(gracz) }
+			odNowa = w and w.odNowa, odmowa = kontener:GetAttribute("OstatniaOdmowa"), profil = czytajProfil(gracz),
+			pominiety = w and w.st.pominiety, dary = w and w.st.dary }
 	elseif polecenie == "zdarzenie" then
 		zdarzenie(gracz, a)
 		return { ok = true, krok = w and w.st.krok }
@@ -843,8 +850,31 @@ sterowanie.OnInvoke = function(polecenie, g, a)
 		ustawKrok(gracz, w, a)
 		return { ok = true, krok = w.st.krok }
 	elseif polecenie == "start" then
+		if w then
+			w.aktywny = false
+		end
+		stany[gracz] = nil
 		task.spawn(aktywuj, gracz, true)
 		return { ok = true }
+	elseif polecenie == "ponownie" then
+		-- jak ponowne wejście gracza: pamięć serwera od zera, krok i dary z profilu (bez „od nowa”)
+		if w then
+			w.aktywny = false
+		end
+		stany[gracz] = nil
+		local poprzednie = kontener:GetAttribute(A.od_nowa)
+		kontener:SetAttribute(A.od_nowa, false)
+		task.spawn(function()
+			aktywuj(gracz)
+			kontener:SetAttribute(A.od_nowa, poprzednie)
+		end)
+		return { ok = true }
+	elseif polecenie == "pomin" then
+		if not w then
+			return { ok = false, powod = "brak" }
+		end
+		pominPoradnik(gracz, w)
+		return { ok = true, krok = w.st.krok, profil = czytajProfil(gracz) }
 	end
 	return { ok = false, powod = "nieznane" }
 end

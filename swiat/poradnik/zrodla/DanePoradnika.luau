@@ -1,7 +1,7 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c0285defb193).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót e90d56a5d0a5).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
-	wersja = 1,
+	wersja = 2,
 	kontener = "Poradnik",
 	prefiks = "[Poradnik] ",
 	pakiet = "poradnik",
@@ -70,7 +70,7 @@ return {
 				zrodlo = "Kuznia",
 				cel = "wykucie",
 			},
-			przygotuj = "skladniki_i_zeton",
+			przygotuj = "skladniki",
 			koniec = {
 				rodzaj = "atrybut_kontenera",
 				kontener = "Kuznia",
@@ -200,7 +200,8 @@ return {
 		pierscienie = { 2.5, 5.0, 7.5 },
 	},
 	atrybuty = {
-		konto = "TylkoDlaGracza",
+		konto = "OdNowaDlaGracza",
+		stare_konto = "TylkoDlaGracza",
 		od_nowa = "PoradnikOdNowa",
 		w_probie = "PoradnikWProbie",
 		trwa = "PoradnikTrwa",
@@ -244,13 +245,17 @@ return {
 	},
 	kuznia = {
 		kontener = "Kuznia",
-		sterowanie = "SterowanieSerwera",
+		sygnal = "Poradnik",
 		skladnik = "kula_slime",
 		ile_skladnika = 6,
 		kraina = "las",
-		tokenow = 1,
 		ikona = "KuzniaSklKulaSlime",
 		dolozenie_po_s = 1.5,
+	},
+	weteran = {
+		poziom_maks = 1,
+		wygrane_maks = 0,
+		atrybut_poziomu = "Level",
 	},
 	bizuteria = {
 		kontener = "Bizuteria",
@@ -374,17 +379,9 @@ return {
 				tytul = "SKILL UNLOCKED!",
 				tekst = "Level up to earn more Diamonds for skills.",
 			},
-			bron = {
-				tytul = "A GIFT FROM THE KING!",
-				tekst = "A new weapon to enchant. Shields can't take spells.",
-			},
 			pierwsza_bron = {
 				tytul = "WEAPON EQUIPPED!",
 				tekst = "Your first weapon. Now you hit harder!",
-			},
-			dar_broni = {
-				tytul = "A GIFT FROM THE KING!",
-				tekst = "Your first weapon. It's equipped!",
 			},
 			questy = {
 				tytul = "QUESTS!",
@@ -405,6 +402,12 @@ return {
 				tekst = "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!",
 			},
 		},
+		pomin = "SKIP TUTORIAL",
+		pomin_tytul = "SKIP TUTORIAL?",
+		pomin_tekst = "You keep everything you have now.",
+		pomin_tak = "SKIP",
+		pomin_nie = "KEEP GOING",
+		pominiety = "TUTORIAL SKIPPED",
 		zamknij = "CLOSE",
 		dalej = "NEXT",
 		rozumiem = "GOT IT!",
@@ -634,6 +637,10 @@ return {
 		znacznik_ruch = 0.9,
 		napis_wys = 40,
 		znacznik_zasieg = 5000,
+		pomin_wys = 34,
+		pomin_tekst = 18,
+		pomin_odstep = 8,
+		okno_pomin = { 430, 230 },
 	},
 	czasy = {
 		odswiez_s = 0.2,
@@ -650,13 +657,34 @@ return {
 			f = "czyUruchomic",
 			a = {
 				{
-					studio = true,
+					studio = false,
 					user_id = 42,
-					dla = 42,
 					teraz = 1000,
 					w_probie = false,
 					koniec = false,
+					pominiety = false,
 					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
 			w = { true, "ok" },
@@ -667,71 +695,15 @@ return {
 				{
 					studio = false,
 					user_id = 42,
-					dla = 42,
-					teraz = 1000,
-					w_probie = false,
-					koniec = false,
-					od_nowa = false,
-				},
-			},
-			w = { false, "nie_studio" },
-		},
-		{
-			f = "czyUruchomic",
-			a = {
-				{
-					studio = true,
-					user_id = 42,
-					teraz = 1000,
-					w_probie = false,
-					koniec = false,
-					od_nowa = false,
-				},
-			},
-			w = { false, "brak_konta" },
-		},
-		{
-			f = "czyUruchomic",
-			a = {
-				{
-					studio = true,
-					user_id = 42,
-					dla = 0,
-					teraz = 1000,
-					w_probie = false,
-					koniec = false,
-					od_nowa = false,
-				},
-			},
-			w = { false, "brak_konta" },
-		},
-		{
-			f = "czyUruchomic",
-			a = {
-				{
-					studio = true,
-					user_id = 7,
-					dla = 42,
-					teraz = 1000,
-					w_probie = false,
-					koniec = false,
-					od_nowa = false,
-				},
-			},
-			w = { false, "inne_konto" },
-		},
-		{
-			f = "czyUruchomic",
-			a = {
-				{
-					studio = true,
-					user_id = 42,
-					dla = 42,
 					proba_do = 1500,
 					teraz = 1000,
 					w_probie = false,
 					koniec = false,
+					pominiety = false,
 					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
 			w = { false, "proba_gry" },
@@ -740,14 +712,17 @@ return {
 			f = "czyUruchomic",
 			a = {
 				{
-					studio = true,
+					studio = false,
 					user_id = 42,
-					dla = 42,
 					proba_do = 900,
 					teraz = 1000,
 					w_probie = false,
 					koniec = false,
+					pominiety = false,
 					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
 			w = { true, "ok" },
@@ -756,14 +731,17 @@ return {
 			f = "czyUruchomic",
 			a = {
 				{
-					studio = true,
+					studio = false,
 					user_id = 42,
-					dla = 42,
 					proba_do = 1500,
 					teraz = 1000,
 					w_probie = true,
 					koniec = false,
+					pominiety = false,
 					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
 			w = { true, "ok" },
@@ -772,13 +750,176 @@ return {
 			f = "czyUruchomic",
 			a = {
 				{
-					studio = true,
+					studio = false,
 					user_id = 42,
-					dla = 42,
 					teraz = 1000,
 					w_probie = false,
 					koniec = true,
+					pominiety = false,
 					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
+				},
+			},
+			w = { false, "ukonczony" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = true,
+					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
+				},
+			},
+			w = { false, "pominiety" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = true,
+					poziom = 2,
+					wygrane = 0,
+				},
+			},
+			w = { false, "weteran" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = true,
+					poziom = 1,
+					wygrane = 1,
+				},
+			},
+			w = { false, "weteran" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = false,
+					poziom = 7,
+					wygrane = 0,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = false,
+					poziom = 1,
+					wygrane = 3,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = true,
+					poziom = "5",
+					wygrane = 0,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = false,
+					nowy = true,
+				},
+			},
+			w = { true, "ok" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = false,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = true,
+					pominiety = false,
+					od_nowa = true,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
+				},
+			},
+			w = { false, "ukonczony" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = true,
+					pominiety = false,
+					od_nowa = true,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
 			w = { false, "ukonczony" },
@@ -793,10 +934,72 @@ return {
 					teraz = 1000,
 					w_probie = false,
 					koniec = true,
+					pominiety = false,
 					od_nowa = true,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
-			w = { true, "ok" },
+			w = { true, "od_nowa" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = true,
+					nowy = true,
+					poziom = 9,
+					wygrane = 0,
+				},
+			},
+			w = { true, "od_nowa" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 7,
+					teraz = 1000,
+					w_probie = false,
+					koniec = true,
+					pominiety = false,
+					od_nowa = true,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
+				},
+			},
+			w = { false, "ukonczony" },
+		},
+		{
+			f = "czyUruchomic",
+			a = {
+				{
+					studio = true,
+					user_id = 42,
+					dla = 42,
+					proba_do = 1500,
+					teraz = 1000,
+					w_probie = false,
+					koniec = false,
+					pominiety = false,
+					od_nowa = true,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
+				},
+			},
+			w = { false, "proba_gry" },
 		},
 		{
 			f = "czyUruchomic",
@@ -808,10 +1011,14 @@ return {
 					teraz = 1000,
 					w_probie = false,
 					koniec = false,
-					od_nowa = false,
+					pominiety = true,
+					od_nowa = true,
+					nowy = true,
+					poziom = 1,
+					wygrane = 0,
 				},
 			},
-			w = { false, "brak_konta" },
+			w = { false, "pominiety" },
 		},
 		{
 			f = "czyUruchomic",
@@ -826,6 +1033,9 @@ return {
 			w = {
 				krok = "krol",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -837,6 +1047,9 @@ return {
 			w = {
 				krok = "krol",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -849,6 +1062,9 @@ return {
 			w = {
 				krok = "kowal",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -861,6 +1077,9 @@ return {
 			w = {
 				krok = "krol",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -873,6 +1092,9 @@ return {
 			w = {
 				krok = "krol",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -886,6 +1108,9 @@ return {
 			w = {
 				krok = "gotowe",
 				koniec = true,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -894,6 +1119,9 @@ return {
 			w = {
 				krok = "krol",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -906,6 +1134,80 @@ return {
 			w = {
 				krok = "gotowe",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "jajko",
+					pominiety = true,
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = true,
+				dary = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "slime",
+					dary = {
+						skladniki = true,
+						x = 1,
+					},
+				},
+			},
+			w = {
+				krok = "slime",
+				koniec = false,
+				pominiety = false,
+				dary = {
+					skladniki = true,
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "mag",
+					dary = "x",
+				},
+			},
+			w = {
+				krok = "mag",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					koniec = true,
+					dary = {
+						gemy = true,
+					},
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = false,
+				dary = {
+					gemy = true,
+				},
 			},
 		},
 		{
@@ -917,9 +1219,12 @@ return {
 				},
 			},
 			w = {
-				v = 1,
+				v = 2,
 				krok = "jajko",
 				koniec = false,
+				pominiety = false,
+				dary = {
+				},
 			},
 		},
 		{
@@ -931,9 +1236,110 @@ return {
 				},
 			},
 			w = {
-				v = 1,
+				v = 2,
 				krok = "gotowe",
 				koniec = true,
+				pominiety = false,
+				dary = {
+				},
+			},
+		},
+		{
+			f = "doProfilu",
+			a = {
+				{
+					krok = "kowal",
+					koniec = false,
+					dary = {
+						skladniki = true,
+						x = false,
+					},
+				},
+			},
+			w = {
+				v = 2,
+				krok = "kowal",
+				koniec = false,
+				pominiety = false,
+				dary = {
+					skladniki = true,
+				},
+			},
+		},
+		{
+			f = "doProfilu",
+			a = {
+				{
+					krok = "gotowe",
+					koniec = true,
+					pominiety = true,
+					dary = {
+					},
+				},
+			},
+			w = {
+				v = 2,
+				krok = "gotowe",
+				koniec = true,
+				pominiety = true,
+				dary = {
+				},
+			},
+		},
+		{
+			f = "pomin",
+			a = {
+				{
+					krok = "mag",
+					koniec = false,
+					pominiety = false,
+					dary = {
+						skladniki = true,
+					},
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = true,
+				dary = {
+					skladniki = true,
+				},
+			},
+		},
+		{
+			f = "pomin",
+			a = {
+				{
+					krok = "gotowe",
+					koniec = true,
+					pominiety = false,
+					dary = {
+					},
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = false,
+				dary = {
+				},
+			},
+		},
+		{
+			f = "pomin",
+			a = {
+				{
+					krok = "krol",
+					koniec = false,
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = true,
+				dary = {
+				},
 			},
 		},
 		{
@@ -1596,5 +2002,5 @@ return {
 			w = true,
 		},
 	},
-	skrot = "c0285defb193",
+	skrot = "e90d56a5d0a5",
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Buduje w Roblox Studio kontener Workspace/Poradnik — poradnik v2 (przebieg Karola z 14.12.2026, propozycja).
-PROTOTYP TYLKO U KAROLA: działa tylko w Studio i tylko dla konta, na którym otwarte jest Studio przy budowie.
+"""Buduje w Roblox Studio kontener Workspace/Poradnik — poradnik v2 (przebieg Karola z 14.12.2026).
+Od 15.12.2026 (D-280) do wydania: poradnik dostaje każdy nowy gracz; konto, na którym otwarte jest Studio przy budowie,
+dostaje tylko „od nowa” w Studio (PoradnikOdNowa).
 
     python -B swiat/poradnik/zbuduj.py --sucho        # bez Studio: dane, źródła, plan budowy
     python -B swiat/poradnik/zbuduj.py                # buduje / odbudowuje kontener (Studio w trybie Edit)
@@ -10,21 +11,25 @@ PROTOTYP TYLKO U KAROLA: działa tylko w Studio i tylko dla konta, na którym ot
     python -B swiat/poradnik/zbuduj.py --bez-od-nowa  # PoradnikOdNowa = false (postęp z profilu, poradnik raz)
     python -B swiat/poradnik/zbuduj.py --usun         # usuwa Workspace/Poradnik (gra wraca do stanu sprzed pakietu)
     python -B swiat/poradnik/zbuduj.py --studio <studio_id>
+    python -B swiat/poradnik/zbuduj.py --skrypty --publikacja   # wersja do wydania (robi to tools/publikacja_bc.py)
 
 Co powstaje (tylko Workspace/Poradnik z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia):
   Moduly/DanePoradnika, Moduly/LogikaPoradnika      ModuleScript (DanePoradnika wygenerowany przez dane.py)
   Moduly/RigKrola, Moduly/RigNpc, Moduly/LogikaNpc  kopie z swiat/brama_klodka i swiat/npc_gra (król przy celach)
   SerwerPoradnika (RunContext = Server), KlientPoradnika (RunContext = Client)
-  Zdalne/ZdarzeniaPoradnika (RemoteEvent), Sygnaly/SterowanieSerwera i SterowanieKlienta (BindableFunction — próby)
-Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, PoradnikOdNowa i TylkoDlaGracza — numer konta zalogowanego
-w Studio (StudioService:GetUserId() w Luau wysłanym przez MCP, który działa jak wtyczka). Numer NIE przechodzi przez ten
-skrypt: Luau ustawia atrybut i odpowiada tylko „konto ustawione: tak/nie” — nie ma go w repozytorium ani w logach.
-Pakiet NIE wchodzi do wydania (tools/publikacja_bc.json → poza_wydaniem): --publikacja jest odrzucane.
+  Zdalne/ZdarzeniaPoradnika (RemoteEvent), Sygnaly/SterowanieProby i SterowanieProbyKlienta (BindableFunction — próby;
+  w wydaniu usunięte)
+Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, PoradnikOdNowa i OdNowaDlaGracza — numer konta zalogowanego
+w Studio (StudioService:GetUserId() w Luau wysłanym przez MCP, który działa jak wtyczka); dawny TylkoDlaGracza budowa
+zdejmuje. Numer NIE przechodzi przez ten skrypt: Luau ustawia atrybut i odpowiada tylko „konto ustawione: tak/nie” — nie
+ma go w repozytorium ani w logach. --publikacja (tools/publikacja_bc.json): źródła bez strażnika Studio i bez bloków
+prób, bez haczyków testowych, bez numeru konta (atrybut zdjęty; --skrypty bez --publikacja ustawia go z powrotem).
 
 Zasady (wspólne miejsce Team Create): KAŻDY wysyłany kod sprawdza game.PlaceId i tryb Edit; obiekt o tej nazwie bez
 atrybutu Wygenerowane → STOP; punkty historii przed i po; nic nie jest zapisywane ani publikowane, Lighting nietknięty.
 """
 import argparse
+import importlib.util
 import os
 import sys
 import time
@@ -35,6 +40,18 @@ REPO = os.path.dirname(os.path.dirname(TU))
 if not sys.path or sys.path[0] != TU:
     sys.path.insert(0, TU)
 import dane as DANE  # noqa: E402
+
+
+def _modul(nazwa, sciezka):
+    spec = importlib.util.spec_from_file_location(nazwa, sciezka)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[nazwa] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+PUB = _modul("publikacja_bc", os.path.join(REPO, "tools", "publikacja_bc.py"))
+PRZ = DANE.USTAWIENIA["proby"]
 
 MIEJSCE = 129485428021967
 KONTENER = DANE.USTAWIENIA["kontener"]
@@ -56,8 +73,8 @@ SKRYPTY = [
 FOLDERY = ["Moduly", "Zdalne", "Sygnaly"]
 INNE = [
     ("RemoteEvent", "Zdalne/ZdarzeniaPoradnika"),
-    ("BindableFunction", "Sygnaly/SterowanieSerwera"),
-    ("BindableFunction", "Sygnaly/SterowanieKlienta"),
+    ("BindableFunction", "Sygnaly/" + PRZ["serwer"]),
+    ("BindableFunction", "Sygnaly/" + PRZ["klient"]),
 ]
 
 NAGLOWEK = ('if game.PlaceId ~= %d then return "STOP: inne miejsce (PlaceId " .. tostring(game.PlaceId) .. ")" end\n'
@@ -71,6 +88,13 @@ if okK and type(konto) == "number" and konto > 0 then
 	f:SetAttribute("__ATR_KONTA__", konto)
 end
 local ustawione = type(f:GetAttribute("__ATR_KONTA__")) == "number"
+f:SetAttribute("__ATR_STAREGO__", nil)
+'''
+# wydanie: bez numeru konta w opublikowanym miejscu („od nowa” i tak działa tylko w Studio)
+KONTO_WYDANIE = r'''
+f:SetAttribute("__ATR_KONTA__", nil)
+f:SetAttribute("__ATR_STAREGO__", nil)
+local ustawione = false
 '''
 
 START = r'''
@@ -201,11 +225,13 @@ def sprawdz_offline(zrodla):
     return D
 
 
-def podstaw(kod, D, usun=False, od_nowa=None, czas="", skrot=""):
+def podstaw(kod, D, usun=False, od_nowa=None, czas="", skrot="", publikacja=False):
     A = D["atrybuty"]
     on = "nil" if od_nowa is None else ("true" if od_nowa else "false")
-    return (kod.replace("__KONTO__", KONTO).replace("__KONTENER__", KONTENER).replace("__USUN__", "true" if usun else "false")
+    return (kod.replace("__KONTO__", KONTO_WYDANIE if publikacja else KONTO).replace("__KONTENER__", KONTENER)
+            .replace("__USUN__", "true" if usun else "false")
             .replace("__OD_NOWA__", on).replace("__ATR_OD_NOWA__", A["od_nowa"]).replace("__ATR_KONTA__", A["konto"])
+            .replace("__ATR_STAREGO__", A["stare_konto"])
             .replace("__ZRODLO__", ZRODLO).replace("__CZAS__", czas).replace("__SKROT__", skrot)
             .replace("__FOLDERY__", ", ".join(luau_napis(x) for x in FOLDERY))
             .replace("__INNE__", ", ".join("{%s, %s}" % (luau_napis(k), luau_napis(p)) for k, p in INNE)))
@@ -221,6 +247,8 @@ def wszystkie_kody(D):
     """Kod wysyłany do Studio (bez skryptów) — do testu parsowania."""
     return {"start": podstaw(START, D, czas="x", skrot="x"), "usun": podstaw(START, D, usun=True),
             "atrybuty": podstaw(ATRYBUTY, D, od_nowa=True, czas="x", skrot="x"),
+            "atrybuty_wydanie": podstaw(ATRYBUTY, D, czas="x", skrot="x", publikacja=True),
+            "wydanie": PUB.kod_kontenera(KONTENER, "poradnik", True),
             "koniec": KONIEC.replace("__KONTENER__", KONTENER).replace("__PUNKT__", "zbudowano")}
 
 
@@ -228,24 +256,23 @@ def main():
     for strumien in (sys.stdout, sys.stderr):
         if hasattr(strumien, "reconfigure"):
             strumien.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description="Buduje kontener Workspace/Poradnik w Roblox Studio (prototyp u Karola)")
+    ap = argparse.ArgumentParser(description="Buduje kontener Workspace/Poradnik w Roblox Studio (poradnik v2)")
     ap.add_argument("--sucho", action="store_true", help="bez Studio: sprawdź dane i źródła, pokaż plan")
     ap.add_argument("--skrypty", action="store_true", help="tylko moduły i skrypty do istniejącego kontenera")
     ap.add_argument("--usun", action="store_true", help="usuń Workspace/Poradnik")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--od-nowa", action="store_true", help="PoradnikOdNowa = true (każde wejście od zera)")
     g.add_argument("--bez-od-nowa", action="store_true", help="PoradnikOdNowa = false (postęp z profilu)")
-    ap.add_argument("--publikacja", action="store_true", help=argparse.SUPPRESS)
+    PUB.dodaj_flage(ap)
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
     a = ap.parse_args()
-    if a.publikacja:
-        sys.exit("Poradnik to prototyp tylko u Karola — nie wchodzi do wydania (tools/publikacja_bc.json → poza_wydaniem).")
     od_nowa = True if a.od_nowa else (False if a.bez_od_nowa else None)
 
     zrodla, D = [], DANE.dane_z_przypadkami()
     if not a.usun:
         zrodla = zrodla_pakietu()
-        D = sprawdz_offline(zrodla)
+        D = sprawdz_offline(zrodla)  # strażnik Studio sprawdzany w oryginale, przed wersją do wydania
+        zrodla = PUB.wydanie(zrodla, "poradnik", a.publikacja, tekst=3, nazwa=4)
         print("Kontener: Workspace/%s · placeId %d · skryptów i modułów: %d" % (KONTENER, MIEJSCE, len(zrodla)))
         for sciezka, klasa, kontekst, tekst, plik in zrodla:
             print("  %-26s → %s%s, %s (%d znaków)" % (sciezka, klasa, " [RunContext=%s]" % kontekst if kontekst else "", plik, len(tekst)))
@@ -283,13 +310,16 @@ def main():
             t0 = time.time()
             czas = time.strftime("%Y-%m-%dT%H:%M:%S")
             if a.skrypty:
-                print("atrybuty:", wykonaj(podstaw(ATRYBUTY, D, od_nowa=od_nowa, czas=czas, skrot=D["skrot"])))
+                print("atrybuty:", wykonaj(podstaw(ATRYBUTY, D, od_nowa=od_nowa, czas=czas, skrot=D["skrot"],
+                                                   publikacja=a.publikacja)))
             else:
-                print("start:", wykonaj(podstaw(START, D, usun=a.usun, od_nowa=od_nowa, czas=czas, skrot="" if a.usun else D["skrot"])))
+                print("start:", wykonaj(podstaw(START, D, usun=a.usun, od_nowa=od_nowa, czas=czas,
+                                                skrot="" if a.usun else D["skrot"], publikacja=a.publikacja)))
                 if a.usun:
                     return
             for sciezka, klasa, kontekst, tekst, plik in zrodla:
                 print("  skrypt:", wykonaj(kod_skryptu(sciezka, klasa, kontekst, tekst)))
+            print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "poradnik", a.publikacja)))
             print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace(
                 "__PUNKT__", "skrypty wymienione" if a.skrypty else "zbudowano")), time.time() - t0))
     except StudioError as e:

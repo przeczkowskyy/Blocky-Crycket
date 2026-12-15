@@ -8,7 +8,9 @@
    tylko czytane (SetAttribute tylko na kontenerze i graczu), Luau budowy zwraca tylko „konto ustawione: tak/nie”;
 4. styki z innymi pakietami (tylko odczyt plików): bony = źródła i cele wydatków kuźni, jajek i biżuterii; dar ze źródła
    „Poradnik” w stanie gracza; atrybuty bramy i wskazówek; nazwy instancji i napisy okien Pawła, przyciski HUD;
-5. wydanie: pakiet poza listą wydania (tools/publikacja_bc.json), zbuduj.py --publikacja odrzucone, --sucho przechodzi.
+5. wydanie (od 15.12.2026, D-280): pakiet na liście wydania (tools/publikacja_bc.json) z haczykami prób, zbuduj.py
+   --sucho i --sucho --publikacja przechodzą, w wersji do wydania bez numeru konta; kuźnia daje wydawalny sygnał
+   Poradnik (stan, dar), a poradnik nie woła jej haczyków testowych.
 """
 import copy
 import json
@@ -179,7 +181,24 @@ class TestLuau(unittest.TestCase):
         self.assertEqual(kroki, D["kroki"])
         # zdarzenie nie w porę nic nie zmienia (np. wykucie przed wygraną ze slime'em)
         self.assertEqual(LP.nastepny(D, "slime", "wykucie"), "slime")
-        self.assertEqual(LP.z_profilu(D, {"krok": "mag", "koniec": True}), {"krok": "gotowe", "koniec": True})
+        self.assertEqual(LP.z_profilu(D, {"krok": "mag", "koniec": True}),
+                         {"krok": "gotowe", "koniec": True, "pominiety": False, "dary": {}})
+        # SKIP TUTORIAL: koniec i pominiety, dary zostają; z profilu po pominięciu — krok „gotowe”
+        po = LP.pomin(D, {"krok": "jajko", "koniec": False, "pominiety": False, "dary": {"skladniki": True}})
+        self.assertEqual(po, {"krok": "gotowe", "koniec": True, "pominiety": True, "dary": {"skladniki": True}})
+        self.assertEqual(LP.z_profilu(D, LP.do_profilu(D, po))["krok"], "gotowe")
+        # kto dostaje poradnik (D-280): nowy gracz tak, gracz z postępem bez wpisu nie, gracz w trakcie poradnika tak
+        baza = {"studio": False, "teraz": 1000, "nowy": True, "poziom": 1, "wygrane": 0}
+        self.assertEqual(LP.czy_uruchomic(D, baza), [True, "ok"])
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, poziom=3)), [False, "weteran"])
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, wygrane=2)), [False, "weteran"])
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, nowy=False, poziom=3, wygrane=5)), [True, "ok"])
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, pominiety=True)), [False, "pominiety"])
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, proba_do=2000)), [False, "proba_gry"])
+        # „od nowa” tylko w Studio i tylko dla konta z atrybutu
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, koniec=True, od_nowa=True, user_id=5, dla=5)), [False, "ukonczony"])
+        self.assertEqual(LP.czy_uruchomic(D, dict(baza, koniec=True, od_nowa=True, studio=True, user_id=5, dla=5)),
+                         [True, "od_nowa"])
 
 
 # ====================================================================================== 3. źródła
@@ -231,7 +250,8 @@ class TestZrodel(unittest.TestCase):
         # klient nie zmienia cudzych przycisków (strzałki i ramki są jego własne)
         self.assertNotRegex(k, r"\bb\.(Visible|Position|Size|Text|Image)\s*=[^=]")
         for z in set(re.findall(r'FireServer\("(\w+)"', k)):
-            self.assertIn(z, ("gotowy", "plansza", "pozegnanie", "skok"), z)
+            self.assertIn(z, ("gotowy", "plansza", "pozegnanie", "skok", "pomin"), z)
+        self.assertIn('rodzaj == "pomin"', s)
 
     def test_3e_budowa_nie_wypisuje_numeru_konta(self):
         kod = ZB.wszystkie_kody(D)["start"]
@@ -271,8 +291,15 @@ class TestStykow(unittest.TestCase):
             if k["rodzaj"] == "atrybut_kontenera":
                 zrodlo = kuz if k["kontener"] == "Kuznia" else biz
                 self.assertIn('SetAttribute("%s", string.format("%%s:' % k["atrybut"], zrodlo, k["atrybut"])
-        self.assertIn('"daj_skladniki"', kuz)
-        self.assertIn('"daj_tokeny"', kuz)
+        # D-280: wydawalny sygnał kuźni (plik Pawła) zamiast haczyków testowych
+        self.assertIn('sygnalPoradnika.Name = "%s"' % D["kuznia"]["sygnal"], kuz)
+        for pol in ('polecenie == "stan"', 'polecenie == "dar"'):
+            self.assertIn(pol, kuz[kuz.index("sygnalPoradnika.OnInvoke"):], pol)
+        self.assertIn('local ATR_PORADNIKA = "%s"' % D["atrybuty"]["trwa"], kuz)
+        self.assertIn("pierwszaBron and D.przedmioty[e.id].slot == SLOT_BRONI", kuz)
+        serw = bez_komentarzy(czytaj(ZR, SERWER))
+        for h in ("daj_skladniki", "daj_tokeny", "wykuj_ziarno", '"zaloz"'):
+            self.assertNotIn(h, serw, h)
         self.assertIn(":%s:" % "ok", D["etapy"]["ulepszenie"]["koniec"]["sukces"])
         self.assertIn('if sukces then "ok" else "pudlo"', kuz)
         brama = czytaj(REPO, "swiat", "brama_klodka", "dane.py")
@@ -293,8 +320,7 @@ class TestStykow(unittest.TestCase):
         self.assertIn('SetAttribute("%s"' % D["etapy"]["mistrz"]["koniec"]["atrybut"], mg)
         b = D["etapy"]["mistrz"]["bon"]
         self.assertIn('zrodlo = "%s", cel = "%s"' % (b["zrodlo"], b["cel"]), mg)
-        for h in ('"wykuj_ziarno"', '"zaloz"', '"stan"'):
-            self.assertIn('polecenie == %s' % h, kuz, h)
+        self.assertIn('D.kuznia.sygnal', serw)
         kow = json.loads(czytaj(REPO, "swiat", "kowal_proba", "ustawienia.json"))
         self.assertEqual(kow["lup"]["wstrzymanie_atrybut"], D["atrybuty"]["trwa"])
         self.assertEqual({k: v for k, v in kow["podstawowe"].items() if not k.startswith("_")},
@@ -343,16 +369,26 @@ class TestStykow(unittest.TestCase):
 
 # ====================================================================================== 5. wydanie
 class TestWydania(unittest.TestCase):
-    def test_5a_poza_wydaniem(self):
+    def test_5a_na_liscie_wydania(self):
         P = json.loads(czytaj(REPO, "tools", "publikacja_bc.json"))
-        self.assertNotIn("poradnik", [p["pakiet"] for p in P["pakiety"]])
-        self.assertIn("poradnik", P["poza_wydaniem"])
+        wpis = [p for p in P["pakiety"] if p["pakiet"] == "poradnik"]
+        self.assertEqual(len(wpis), 1)
+        self.assertNotIn("poradnik", P["poza_wydaniem"])
+        pr = DANE.USTAWIENIA["proby"]
+        self.assertEqual(sorted(wpis[0]["haczyki_testowe"]), sorted("Sygnaly/" + n for n in pr.values()))
+        self.assertEqual(wpis[0]["zakazane_w_wydaniu"], {D["atrybuty"]["w_probie"]: True})
+        self.assertNotIn("proby", D)  # nazwy haczyków prób nie trafiają do modułu danych
 
-    def test_5b_zbuduj_sucho_i_bez_publikacji(self):
-        r = subprocess.run([sys.executable, "-B", os.path.join(PAKIET, "zbuduj.py"), "--sucho"], capture_output=True)
-        self.assertEqual(r.returncode, 0, r.stdout.decode("utf-8", "replace")[-800:])
-        r = subprocess.run([sys.executable, "-B", os.path.join(PAKIET, "zbuduj.py"), "--sucho", "--publikacja"], capture_output=True)
-        self.assertNotEqual(r.returncode, 0)
+    def test_5b_zbuduj_sucho_i_publikacja(self):
+        for argi in (["--sucho"], ["--sucho", "--publikacja"]):
+            r = subprocess.run([sys.executable, "-B", os.path.join(PAKIET, "zbuduj.py")] + argi, capture_output=True)
+            wyj = r.stdout.decode("utf-8", "replace")
+            self.assertEqual(r.returncode, 0, wyj[-800:])
+        self.assertIn("[wydanie] poradnik", wyj)
+        self.assertTrue(wyj.strip().splitlines()[-1].startswith("sucho: OK"))
+        kody = ZB.wszystkie_kody(D)
+        self.assertNotIn("GetUserId", kody["atrybuty_wydanie"])
+        self.assertIn('SetAttribute("%s", nil)' % D["atrybuty"]["konto"], kody["atrybuty_wydanie"])
 
 
 if __name__ == "__main__":

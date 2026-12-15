@@ -10,7 +10,7 @@ Tu leży wszystko: kroki i przejścia, teksty dla gracza (po angielsku, krótkie
 pakietów (tylko do odczytu), bony na darmowe akcje, wygląd. Położenia celów NIE są wpisane ręcznie: serwer bierze je
 z instancji w Workspace, a miejsca, gdzie staje gracz i kierunek frontu budynku (dla króla obok celu), czyta ten skrypt
 ze znaczników miasteczka (swiat/miasteczko_bazar/znaczniki.json). Numeru konta Karola tu nie ma — ustawia go zbuduj.py
-w Studio w atrybucie kontenera.
+w Studio w atrybucie kontenera (tylko „od nowa” w Studio; od 15.12.2026, D-280, poradnik dostaje każdy nowy gracz).
 Do danych dopisywane są przypadki wzorcowe logiki (logika_poradnika.przypadki).
 """
 import argparse
@@ -32,10 +32,10 @@ PLIK_LUAU = "DanePoradnika.luau"
 ZNACZNIKI = os.path.join(REPO, "swiat", "miasteczko_bazar", "znaczniki.json")
 
 USTAWIENIA = {
-    "wersja": 1,
+    "wersja": 2,                               # 15.12.2026 (D-280): profil + pominiety, dary
     "kontener": "Poradnik",
     "prefiks": "[Poradnik] ",
-    "pakiet": "poradnik",                      # Sygnaly/DanePakietu → profil.pakiety.poradnik = {v, krok, koniec}
+    "pakiet": "poradnik",                      # Sygnaly/DanePakietu → profil.pakiety.poradnik = {v, krok, koniec, pominiety, dary}
     # kroki po kolei: przebieg Karola 14.12 + jego dopisek z tego samego dnia („Dodaj jeszcze poradnik drzewka,
     # naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie”) — ulepszenie oceny zaraz po wykuciu (ta sama kuźnia),
     # biżuteria zaraz po zaklęciu (ten sam mag), drzewko po zagrodzie; „koniec” = pożegnanie króla, „gotowe” = ukończony
@@ -63,9 +63,10 @@ USTAWIENIA = {
     "etapy": {
         "krol": {"cel": None, "koniec": {"rodzaj": "atrybut_gracza", "atrybut": "BramaOtwarta", "zdarzenie": "brama_otwarta"}},
         "slime": {"cel": None, "koniec": {"rodzaj": "walka", "zdarzenie": "wygrana"}, "po": "skladniki"},
-        # „potem” = nazwany haczyk po końcu kroku: pierwsze wykucie ma dać broń klasy (Karol: „pierwszą broń tylko”) —
-        # okno kuźni Pawła losuje u Wojownika broń albo tarczę, więc po tarczy król dokuwa broń; broń od razu założona
-        "kowal": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "wykucie"}, "przygotuj": "skladniki_i_zeton",
+        # „potem” = nazwany haczyk po końcu kroku: pierwsze wykucie daje broń klasy (Karol: „pierwszą broń tylko”) —
+        # od 15.12.2026 (D-280) robi to sama kuźnia dla każdego gracza bez broni w ręku (slot broni, broń założona);
+        # poradnik pokazuje tylko wyskok „WEAPON EQUIPPED!”
+        "kowal": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "wykucie"}, "przygotuj": "skladniki",
                   "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieWykucie",
                              "zdarzenie": "wykucie"}, "potem": "pierwsza_bron"},
         # koło ocen: jedna rolka (najbliższa ocena) — pudło nie kończy kroku, a bon wraca, więc następna też darmowa
@@ -105,7 +106,10 @@ USTAWIENIA = {
     "skok": {"min_odl": 9.0, "krol_min": 25.0, "krol_od_bramy": 45.0, "krol_przed": 8.0, "ciemno_s": 0.22, "jasno_s": 0.4,
              "czekaj_s": 5.0, "strumien_s": 3.0, "zapas_y": 0.1, "pierscienie": [2.5, 5.0, 7.5]},
     # atrybuty: kontenera (konto, od nowa, zezwolenie próby) i gracza (trwa, krok — dla wskazówek celu i prób)
-    "atrybuty": {"konto": "TylkoDlaGracza", "od_nowa": "PoradnikOdNowa", "w_probie": "PoradnikWProbie",
+    # „konto” (od 15.12.2026, D-280): tylko dla „od nowa” w Studio — konto Karola, przy którym każde Play zaczyna poradnik
+    # od zera; poradnik dostaje każdy nowy gracz. „stare_konto”: atrybut prototypu (bramka konta), budowa go zdejmuje
+    "atrybuty": {"konto": "OdNowaDlaGracza", "stare_konto": "TylkoDlaGracza", "od_nowa": "PoradnikOdNowa",
+                 "w_probie": "PoradnikWProbie",
                  "trwa": "PoradnikTrwa", "krok": "PoradnikKrok", "brama_od_nowa": "BramaOdNowa",
                  "zgodnosc": "ZgodnoscLogiki", "gotowy": "SerwerPoradnikaGotowy", "klient": "KlientPoradnikaGotowy"},
     "stan_gracza": {"kontener": "StanGracza", "dane": "DanePakietu", "sterowanie": "SterowanieSerwera",
@@ -116,8 +120,16 @@ USTAWIENIA = {
     "walka": {"kontener": "LasPasGra", "sygnal": "WynikWalki", "stan": "Stan", "gatunek": "lesny_slime",
               "wygrana": "wygrana", "ekran": "TestWalki2Cutscenka", "pozycja": "Pozycja", "poziom": "Poziom",
               "atr_gatunku": "Gatunek", "straznik": "Straznik"},
-    "kuznia": {"kontener": "Kuznia", "sterowanie": "SterowanieSerwera", "skladnik": "kula_slime", "ile_skladnika": 6,
-               "kraina": "las", "tokenow": 1, "ikona": "KuzniaSklKulaSlime", "dolozenie_po_s": 1.5},
+    # kuźnia (plik Pawła, D-280 15.12.2026): Sygnaly/Poradnik — "stan" i "dar" (składnik pierwszej krainy do ile_skladnika
+    # i token, raz; tylko gracz z PoradnikTrwa) zamiast haczyków testowych daj_skladniki / daj_tokeny / wykuj_ziarno / zaloz
+    "kuznia": {"kontener": "Kuznia", "sygnal": "Poradnik", "skladnik": "kula_slime", "ile_skladnika": 6,
+               "kraina": "las", "ikona": "KuzniaSklKulaSlime", "dolozenie_po_s": 1.5},
+    # kto NIE dostaje poradnika (D-280): gracz bez wpisu poradnika w profilu, który ma już postęp — poziom > poziom_maks
+    # albo wygranych > wygrane_maks (Karol 15.12: „gracze z postępem nie dostają poradnika”)
+    "weteran": {"poziom_maks": 1, "wygrane_maks": 0, "atrybut_poziomu": "Level"},
+    # haczyki tylko do prób (w wydaniu usunięte: tools/publikacja_bc.json → haczyki_testowe); tylko dla zbuduj.py —
+    # do DanePoradnika.luau nie trafiają (nazwy stoją w źródłach w blokach -- @proby, które wydanie wycina)
+    "proby": {"serwer": "SterowanieProby", "klient": "SterowanieProbyKlienta"},
     "bizuteria": {"kontener": "Bizuteria", "dane": "DaneBizuterii"},
     "drzewko": {"dane": "SkillTreeData", "koszt": "ROOT_COST", "wezel_startowy": "_Root"},
     "bon_s": 1800,
@@ -169,9 +181,7 @@ USTAWIENIA = {
         "rady": {
             "bizuteria": {"tytul": "NEW JEWELRY!", "tekst": "Find it in COLLECTION, tap it and press EQUIP."},
             "drzewko": {"tytul": "SKILL UNLOCKED!", "tekst": "Level up to earn more Diamonds for skills."},
-            "bron": {"tytul": "A GIFT FROM THE KING!", "tekst": "A new weapon to enchant. Shields can't take spells."},
             "pierwsza_bron": {"tytul": "WEAPON EQUIPPED!", "tekst": "Your first weapon. Now you hit harder!"},
-            "dar_broni": {"tytul": "A GIFT FROM THE KING!", "tekst": "Your first weapon. It's equipped!"},
             "questy": {"tytul": "QUESTS!", "tekst": "Finish quests, then claim rewards here."},
         },
         "plansza": [
@@ -179,6 +189,10 @@ USTAWIENIA = {
             {"tytul": "EQUIP", "tekst": "Open PETS, tap a pet and press EQUIP."},
             {"tytul": "UNEQUIP", "tekst": "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!"},
         ],
+        # SKIP TUTORIAL (D-280, Karol 15.12): przycisk pod linijką celu, potwierdzenie; po pominięciu gracz zostaje z tym,
+        # co ma
+        "pomin": "SKIP TUTORIAL", "pomin_tytul": "SKIP TUTORIAL?", "pomin_tekst": "You keep everything you have now.",
+        "pomin_tak": "SKIP", "pomin_nie": "KEEP GOING", "pominiety": "TUTORIAL SKIPPED",
         "zamknij": "CLOSE", "dalej": "NEXT", "rozumiem": "GOT IT!", "koniec": "TUTORIAL COMPLETE!",
         "koniec_opis": "Now it's up to you.",
     },
@@ -245,6 +259,7 @@ USTAWIENIA = {
         "pasek_y": 10, "pasek_wys": 54, "pasek_tekst": 26, "pasek_maks": 620, "telefon_wys": 500, "telefon_skala": 0.78,
         "strzalka_px": 74, "strzalka_ruch": 12, "brzeg_px": 70, "znacznik_px": 96, "znacznik_nad": 6.5,
         "znacznik_ruch": 0.9, "napis_wys": 40, "znacznik_zasieg": 5000,
+        "pomin_wys": 34, "pomin_tekst": 18, "pomin_odstep": 8, "okno_pomin": [430, 230],
     },
     "czasy": {"odswiez_s": 0.2, "nagroda_s": 3.2, "rada_s": 4.0, "pozegnanie_s": 4.2, "plansza_zasieg": 18.0,
               "odstep_zdarzen_s": 0.5, "petla_serwera_s": 1.0, "blisko_st": 14.0},
@@ -301,6 +316,7 @@ def znaczniki():
 
 def dane_z_przypadkami():
     D = json.loads(json.dumps(USTAWIENIA))
+    D.pop("proby")  # nazwy haczyków prób tylko w blokach -- @proby źródeł (wydanie sprawdza, że ich nie ma w kodzie)
     Z = znaczniki()
     for c in D["cele"].values():
         if c.get("znacznik"):

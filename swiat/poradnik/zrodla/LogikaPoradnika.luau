@@ -3,14 +3,16 @@
 	Lustro w Pythonie: swiat/poradnik/logika_poradnika.py; przypadki wzorcowe w DanePoradnika.przypadki — serwer przy
 	starcie sprawdza zgodność (atrybut kontenera ZgodnoscLogiki), test offline robi to samo w luau_mini.
 
-		czyUruchomic(D, info) → { ok, powod }    info: studio, user_id, dla, proba_do, teraz, w_probie, koniec, od_nowa
-		zProfilu(D, wpis) → { krok, koniec }      doProfilu(D, st) → { v, krok, koniec }
+		czyUruchomic(D, info) → { ok, powod }    info: studio, user_id, dla, proba_do, teraz, w_probie, od_nowa, koniec,
+		                                          pominiety, nowy, poziom, wygrane (D-280, 15.12.2026: każdy nowy gracz)
+		zProfilu(D, wpis) → { krok, koniec, pominiety, dary }   doProfilu(D, st) → { v, krok, koniec, pominiety, dary }
+		pomin(D, st) → stan po SKIP TUTORIAL
 		nastepny(D, krok, zdarzenie) → krok       numer(D, krok) → 1…D.widoczne albo 0
 		bon(D, krok) → { zrodlo, cel } | nil      ileDolozyc(D, ma) → liczba składników do dołożenia
 		czyje(napis, nazwa) → bool                wygranaSlime(D, info) → bool
 		koniecZAtrybutu(war, napis, nazwa) → "koniec" | "ponow" | nil
 		podpisPakietu(wpis, pola) → napis         koniecZmiany(war, przed, stara, nowa) → bool
-	Bez Roblox API (sprawdza się w luau_mini); kontener i tak działa tylko w Studio (strażnik serwera i klienta).
+	Bez Roblox API (sprawdza się w luau_mini).
 ]]
 local L = {}
 
@@ -22,33 +24,48 @@ function L.czyUruchomic(D, info)
 	if type(info) ~= "table" then
 		return { false, "zle_dane" }
 	end
-	if info.studio ~= true then
-		return { false, "nie_studio" }
-	end
-	local dla = info.dla
-	if not liczba(dla) or dla <= 0 then
-		return { false, "brak_konta" }
-	end
-	if info.user_id ~= dla then
-		return { false, "inne_konto" }
-	end
 	if liczba(info.proba_do) and liczba(info.teraz) and info.teraz < info.proba_do and info.w_probie ~= true then
 		return { false, "proba_gry" }
 	end
-	if info.koniec == true and info.od_nowa ~= true then
+	-- „od nowa” tylko w Studio i tylko dla konta z atrybutu kontenera (Karol: każde Play od zera)
+	local dla = info.dla
+	if info.od_nowa == true and info.studio == true and liczba(dla) and dla > 0 and info.user_id == dla then
+		return { true, "od_nowa" }
+	end
+	if info.koniec == true then
 		return { false, "ukonczony" }
+	end
+	if info.pominiety == true then
+		return { false, "pominiety" }
+	end
+	-- D-280: gracz bez wpisu poradnika, który ma już postęp (poziom albo wygrane), poradnika nie dostaje
+	local W = D.weteran
+	if info.nowy == true then
+		if (liczba(info.poziom) and info.poziom > W.poziom_maks) or (liczba(info.wygrane) and info.wygrane > W.wygrane_maks) then
+			return { false, "weteran" }
+		end
 	end
 	return { true, "ok" }
 end
 
 function L.zProfilu(D, wpis)
 	local kroki = D.kroki
-	local st = { krok = kroki[1], koniec = false }
+	local st = { krok = kroki[1], koniec = false, pominiety = false, dary = {} }
 	if type(wpis) ~= "table" then
 		return st
 	end
-	if wpis.koniec == true then
-		return { krok = kroki[#kroki], koniec = true }
+	if type(wpis.dary) == "table" then
+		for k, v in wpis.dary do
+			if type(k) == "string" and v == true then
+				st.dary[k] = true
+			end
+		end
+	end
+	if wpis.koniec == true or wpis.pominiety == true then
+		st.krok = kroki[#kroki]
+		st.koniec = true
+		st.pominiety = wpis.pominiety == true
+		return st
 	end
 	local k = wpis.krok
 	if type(k) == "string" then
@@ -61,8 +78,28 @@ function L.zProfilu(D, wpis)
 	return st
 end
 
+local function dary(t)
+	local w = {}
+	if type(t) == "table" then
+		for k, v in t do
+			if v == true then
+				w[k] = true
+			end
+		end
+	end
+	return w
+end
+
 function L.doProfilu(D, st)
-	return { v = D.wersja, krok = st.krok, koniec = st.koniec == true }
+	return { v = D.wersja, krok = st.krok, koniec = st.koniec == true, pominiety = st.pominiety == true, dary = dary(st.dary) }
+end
+
+-- SKIP TUTORIAL (D-280): krok „gotowe”, koniec i pominiety; dary zostają; ukończony bez zmian
+function L.pomin(D, st)
+	if type(st) ~= "table" or st.koniec == true then
+		return st
+	end
+	return { krok = D.kroki[#D.kroki], koniec = true, pominiety = true, dary = dary(st.dary) }
 end
 
 function L.nastepny(D, krok, zdarzenie)
@@ -206,6 +243,8 @@ function L.wywolaj(D, f, a)
 		return L.zProfilu(D, a[1])
 	elseif f == "doProfilu" then
 		return L.doProfilu(D, a[1])
+	elseif f == "pomin" then
+		return L.pomin(D, a[1])
 	elseif f == "nastepny" then
 		return L.nastepny(D, a[1], a[2])
 	elseif f == "numer" then

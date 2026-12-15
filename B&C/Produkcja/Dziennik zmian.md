@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 wieczór · Claude Code u Karola (D-280: poradnik v2 do wydania dla wszystkich nowych graczy)
+- **Poradnik dla każdego nowego gracza:** bez strażnika „tylko Studio” i bez numeru konta; dostaje go gracz bez wpisu poradnika w profilu i bez postępu (poziom 1, zero wygranych), wpis „ukończony” / „pominięty” w profilu, ponowne wejście w połowie wraca do bieżącego kroku. Znacznik próby dalej wyłącza poradnik (`PoradnikWProbie` tylko w próbach, zakazany w wydaniu).
+- **SKIP TUTORIAL:** pigułka obok linijki celu (schowana przy otwartym oknie gry) i okno potwierdzenia w stylu Candy (KEEP GOING / SKIP); gracz zostaje z tym, co ma.
+- **Kuźnia:** poradnik korzysta z wydawalnego sygnału `Workspace/Kuznia/Sygnaly/Poradnik` (stan, dar) zamiast haczyków testowych; pierwszą broń zakłada sama kuźnia (wpis niżej).
+- **Poprawki z prób:** wyskok „+6 SLIME GOO” nie ginie; strażnik kamery „bez właściciela” w kliencie poradnika (w Studio typ kamery czasem sam wraca na Scriptable tuż po scenkach kucia — poradnik chował wtedy linijkę celu, SKIP i wyskoki).
+- **Wydanie:** pakiet na liście `tools/publikacja_bc.json` (zdjęty z `poza_wydaniem`), `publikacja_bc.py --sprawdz` — poradnik OK. Gry nie publikowaliśmy.
+- **Próby:** testy offline 18/18; cały poradnik od zera 14/15 (błąd poprawiony), ponowne wejście i SKIP 9/9. Nowa próba telefonu `testy/proba_telefon.py` (Device Simulator, geometria każdego kroku — na symulowanym telefonie narzędzia Studio nie klikają).
+- Pliki: `swiat/poradnik` (dane, logika, serwer, klient, zbuduj, testy, README), `tools/publikacja_bc.json`. Notatki: [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[Zadania]].
+
 ## 2026-12-15 wieczór · Claude Code u Karola (scenki i ekran walki na telefonie)
 - Karol 15.12 (zrzut z telefonu z wcięciem, scenka króla): „Trzeba poprawić widok na telefonie i cutscenki i bardziej to zoptymalizować i dodać responsywności również”. Przyczyna: `IgnoreGuiInset = true` daje ScreenGui obszar bezpieczny (`DeviceSafeInsets`), więc pasy kończyły się przy wcięciu i nad paskiem gestów.
 - **Pasy kinowe od krawędzi do krawędzi:** `KotScenki.kino` — pasy w `ScreenInsets.None`, napisy scenek w osobnym GUI w obszarze bezpiecznym (zdanie króla 14–40 px); przelot (`KlientCutscenki`: pasy i zasłona), ekran walki (`InterfejsWalki2`: pasy kadru, zasłona, przyciemnienie wyniku wychodzą poza obszar bezpieczny), czerń przejścia po walce, przyciemnienie panelu próby walki.
