@@ -1,0 +1,20 @@
+{
+ "id": "r-20261215-184136-47d6",
+ "tytul": "Poradnik v2 gotowy do wydania: każdy nowy gracz, SKIP TUTORIAL, telefon",
+ "opis_md": "**Poradnik v2 gotowy do wydania dla każdego nowego gracza (D-280).** Gry nie publikowałem.\n\n**Co działa (sprawdzone w Play):**\n- Poradnik dostaje każdy nowy gracz (bez wpisu w profilu i bez postępu). Gracze, którzy już grali, go nie dostają. Ukończony albo pominięty nie wraca.\n- **SKIP TUTORIAL** obok linijki celu, okno potwierdzenia KEEP GOING / SKIP. Gracz zostaje z tym, co ma, król znika, wskazówki gry wracają.\n- Ponowne wejście w połowie: ten sam krok, dary nie drugi raz.\n- **Pierwsze wykucie bez broni zawsze daje broń w slocie broni i zakłada ją samo — dla wszystkich graczy** (kuźnia Pawła, w porozumieniu).\n- Kuźnia działa przez wydawalny sygnał zamiast haczyków testowych; pakiet jest na liście wydania, sprawdzenie wydania: poradnik OK.\n- Krok biżuterii działa z jedną sakwą (D-281 Pawła).\n\n**Próby:** pełny poradnik od zera 15 z 15, ponowne wejście i SKIP 9 z 9 (SKIP prawdziwym kliknięciem), telefon Galaxy A06 poziomo 20 z 20, testy offline 18 z 18, questy 7 z 7, próba kowala 12 OK, 0 błędów (2 punkty bez oceny: zrzuty pominięte, okno Pawła na telefonie nie mierzone).\n\n**Poprawki po próbach:** na telefonie linijka celu zasłaniała nagłówki okien — teraz chowa się, gdy okno gry jest otwarte (w oknie prowadzi strzałka; tak samo na komputerze). Podpis strzałki nie wychodzi za ekran, dymek króla na telefonie mniejszy. W Studio kamera czasem sama wraca w tryb scenki po kuciu — poradnik oddaje ją wtedy postaci (strażnik).\n\n**Questy:** 3 nowe dzienne i 18 osiągnięć; nagrody to liczby robocze do przeliczenia przy optymalizacji.\n\n**Do decyzji:** blokada jajek przed pierwszym wykuciem i łup kowala przed pierwszym wykuciem u graczy bez poradnika.\n\n**Nie sprawdzone:** klikanie na symulowanym telefonie (narzędzia Studio nie trafiają w jego ekran — klikanie sprawdza próba na komputerze); dymek króla po ostatniej zmianie rozmiaru (zrzut na planszy jest sprzed niej).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-15T18:41:36+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Poradnik v2 — przebieg Karola z 14.12 (propozycja)",
+   "etykieta": "Notatka poradnika"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
