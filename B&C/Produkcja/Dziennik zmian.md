@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 noc · Claude Code u Pawła (leśne jajko Candy i scenka wyklucia — podgląd z Blendera, #8 #26 #27 #29 #32)
+- **Polecenie Pawła:** „zrobisz jedno jajko z modelem i animacjami oraz to, jak by wyglądało otwieranie 2x 3x, a potem po akceptacji resztę”; przebieg według jego rozpiski dziewięciu klatek („zamiast smoka ma być nasz pet, który wtedy poleci”) i „dopaminowe efekty, napisy […] nasze, oprzyj o naszą grę”.
+- **Zrobione (podgląd, w grze i w Studio nic się nie zmieniło):** pakiet `swiat/jajka_candy/` — tekstura leśnego jajka według ikony 2D, model w Blenderze (dół skorupy, 6 kawałków czubka, gniazdo, grzybki), animacja w 9 etapach ze stopniowaniem rzadkości (energia w barwie rzadkości od etapu 4, dłuższe napięcie, więcej wyładowań, słup światła i wyrzut konfetti od Epic), nakładka z napisami z gry (pasek 5 kliknięć, zapowiedź koloru, BOOM!, WHO IS IT?!, rzadkość z prawdziwą szansą, premie peta, karta), filmy `filmy/x1_common.mp4`, `x1_legendary.mp4`, `x2.mp4`, `x3.mp4` z planszami.
+- **Ustalenia z rozmowy:** MCP Blendera nie jest podłączony i nie jest potrzebny (skrypty bez okna dają to samo); ruch z Blendera przenosi się do gry 1:1, efekty świetlne i napisy trzeba zbudować w Robloxie według filmu.
+- **Dalej:** akceptacja Pawła → jajka Bagna i Dżungli tym samym sposobem → wgranie modeli (po „tak”) i scenka w Robloxie. Druga sesja w tym czasie: zakładka SKILLS (#9) i menu kołowe kuźni (#15).
+- Notatki i pliki: [[Playtest 2026-12-13 — uwagi Pawła]] (#8, #32), `swiat/jajka_candy/PROJEKT.md`.
+
 ## 2026-12-15 · Claude Code u Pawła (#38 założone przedmioty po ponownym wejściu — poprawka w kodzie)
 - **Przyczyna:** strój przymierzalni kowala nie ma zapisu, więc po wejściu kowal zakłada w nim wszystkie posiadane przedmioty. Jego oferta („założone”) wypychała wtedy w EQ założony egzemplarz kuźni do plecaka, a synchronizacja EQ wysyłała kuźni „zdejmij”, które trafiało do zapisu. To samo działo się po łupie kowala w slocie z egzemplarzem. Do tego okna kuźni i biżuterii poddawały się po 30 s, choć wczytanie profilu po ponownym wejściu trwa nawet około 45 s.
 - **Zmiany:** `src/client/EkwipunekStan.luau` (`Stan.zKowala` nie rusza egzemplarza kuźni ani biżuterii w slocie, nowe pole `Stan.strojDoPoprawy`), `src/client/KuzniaSerwer.luau` (ponowne „zdejmij” stroju dla takiego slotu; czekanie na `StanGraczaWczytany`, najwyżej 120 s), `src/client/BizuteriaEkwipunek.luau` (próby nie liczą się, dopóki profil się wczytuje). Nowy test w Studio: `tools/studio/test_eq_ponowne_wejscie.luau`. Ta sama kolejność sprawdzona też bez Studio, interpreterem `tools/walka/luau_mini.py`: stary kod 6 błędów, nowy 0.
