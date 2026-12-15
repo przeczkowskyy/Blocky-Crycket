@@ -449,7 +449,8 @@ local function sterowanie(wlacz)
 end
 
 -- kamera scenki: płynny dojazd do ujęcia (tempo) albo cięcie (ciecie = true: od razu w kadrze, odrobinę dalej, powolny dojazd)
-local function kamera()
+-- kino: pasy scenki (KotScenki.kino) — z nich proporcje pełnego ekranu dla kąta ujęć (Kot.katUjecia, 15.12.2026)
+local function kamera(kino)
 	local kam = workspace.CurrentCamera
 	local k = { kam = kam, cel = kam.CFrame, tempo = 4, fov = 55, fov0 = kam.FieldOfView, wl = true }
 	kam.CameraType = Enum.CameraType.Scriptable
@@ -457,14 +458,14 @@ local function kamera()
 		if k.wl then
 			local a = math.min(1, dt * k.tempo)
 			kam.CFrame = kam.CFrame:Lerp(k.cel, a)
-			kam.FieldOfView += (k.fov - kam.FieldOfView) * a
+			kam.FieldOfView += (Kot.katUjecia(k.fov, kino) - kam.FieldOfView) * a
 		end
 	end)
 	function k.ujecie(cf, tempo, fov, ciecie)
 		k.cel, k.tempo, k.fov = cf, tempo or k.tempo, fov or k.fov
 		if ciecie then
 			kam.CFrame = cf * CFrame.new(0, 0, 1.1)
-			kam.FieldOfView = k.fov
+			kam.FieldOfView = Kot.katUjecia(k.fov, kino)
 			k.tempo = tempo or 0.7
 		end
 	end
@@ -524,7 +525,7 @@ function SK.otwarcie(b, Dk, o, kontener)
 	hum:MoveTo(hrp.Position)
 	local gui = Kot.schowajGui()
 	local kino = Kot.kino()
-	local k = kamera()
+	local k = kamera(kino)
 	local ruch = Kot.ruch(kontener)
 	local klucz = S.klucz(Dk, o.folder)
 	klucz.ustawPunkt(CFrame.new(0, -500, 0))

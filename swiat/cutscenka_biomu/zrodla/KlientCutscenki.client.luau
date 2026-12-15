@@ -88,6 +88,11 @@ end
 local ekranTla = nowy("ScreenGui", { Name = "CutscenkaBiomuTlo", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 60,
 	Enabled = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
 ekranTla:SetAttribute("Wygenerowane", true)
+-- 15.12.2026 (zrzut z telefonu Karola): pasy i zasłona od krawędzi do krawędzi ekranu, także pod wcięciem i paskiem
+-- gestów — IgnoreGuiInset sam daje DeviceSafeInsets (obszar bezpieczny), a wtedy z boku i u dołu prześwitywała gra
+pcall(function()
+	ekranTla.ScreenInsets = Enum.ScreenInsets.None
+end)
 local pasGora = nowy("Frame", { Name = "PasGora", BackgroundColor3 = CZARNY, BorderSizePixel = 0, ZIndex = 2 }, ekranTla)
 local pasDol = nowy("Frame", { Name = "PasDol", BackgroundColor3 = CZARNY, BorderSizePixel = 0, ZIndex = 2 }, ekranTla)
 local zaslona = nowy("Frame", { Name = "Zaslona", Size = UDim2.fromScale(1, 1), BackgroundColor3 = CZARNY,
@@ -143,6 +148,23 @@ local function ustawPasy(udzial)
 	pasDol.Position = UDim2.new(0, 0, 1, -math.floor(pas * udzial))
 	pasGora.Visible = udzial > 0
 	pasDol.Visible = udzial > 0
+end
+
+-- kąt widzenia dopasowany do proporcji ekranu (15.12.2026): trasa przelotu jest ustawiona pod 16:9; na węższym ekranie
+-- (tablet 4:3) pionowy kąt rośnie tak, żeby w poziomie było widać tyle co na 16:9 (strażnik i brzegi krainy zostają
+-- w kadrze); szerszy (telefon, 21:9) zostaje przy kącie z ustawień. Proporcje z pełnego ekranu (tło ma ScreenInsets
+-- None) — kamera rysuje cały ekran, a Camera.ViewportSize to tylko obszar bezpieczny.
+local PROPORCJE_TRASY = 16 / 9
+local function katEkranu(kat)
+	local r = ekranTla.AbsoluteSize
+	if r.X < 1 or r.Y < 1 then
+		r = workspace.CurrentCamera.ViewportSize
+	end
+	local p = if r.Y > 0 then r.X / r.Y else PROPORCJE_TRASY
+	if p >= PROPORCJE_TRASY then
+		return kat
+	end
+	return math.min(90, math.deg(2 * math.atan(math.tan(math.rad(kat) / 2) * PROPORCJE_TRASY / p)))
 end
 
 local function pokaz(o, widocznosc)
@@ -343,7 +365,7 @@ end
 -- BramaKino: czarne pasy scenki bramy (swiat/brama_klodka KotScenki.kino) — przelot po otwarciu bramy jest jej ciągiem
 -- dalszym, więc pasy zostają na ekranie bez przerwy (3.12.2026: wcześniej chowaliśmy je razem z HUD, na ok. 1,7 s ekran
 -- był bez pasów, potem wjeżdżały własne, grubsze — na filmie z próby wyglądało to jak migające czarne paski)
-local POMIJANE_GUI = { TouchGui = true, Freecam = true, LoadingScreen = true, BramaKino = true }
+local POMIJANE_GUI = { TouchGui = true, Freecam = true, LoadingScreen = true, BramaKino = true, BramaKinoNapisy = true }
 local ELEMENTY_ROBLOX = { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Chat, Enum.CoreGuiType.Backpack,
 	Enum.CoreGuiType.EmotesMenu, Enum.CoreGuiType.Health }
 
@@ -617,7 +639,7 @@ local function klatka(s, dt)
 	k.CFrame = cf
 	local postoj = math.max(0.1, tr.czas - tr.lot - O.koniec.zaciemnienie)
 	local n = math.clamp((t - tr.lot) / postoj, 0, 1)
-	k.FieldOfView = O.kat - O.straznik.najazd * n * n * (3 - 2 * n)
+	k.FieldOfView = katEkranu(O.kat - O.straznik.najazd * n * n * (3 - 2 * n))
 	-- oprawa
 	ustawPasy(math.clamp(t / O.pasyWjazd, 0, 1))
 	local wp = L.widocznosc(t, O.plansza.od, O.plansza.pelnaOd, O.plansza.pelnaDo, O.plansza.doKiedy)
@@ -661,7 +683,7 @@ local function lot(s)
 			local e = a * a * (3 - 2 * a)
 			k.CameraType = Enum.CameraType.Scriptable
 			k.CFrame = od:Lerp(cel, e)
-			k.FieldOfView = f0 + (O.kat - f0) * e
+			k.FieldOfView = f0 + (katEkranu(O.kat) - f0) * e
 			if a >= 1 then
 				break
 			end

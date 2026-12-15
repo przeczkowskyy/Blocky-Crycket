@@ -549,6 +549,8 @@ function S.odtworz(D, b, zamek, opcje)
 	kam.CameraType = Enum.CameraType.Scriptable
 	-- czarne pasy: w samodzielnej scence (podpowiedź „Unlock”) tutaj; w dalszym ciągu scenki króla pasy ma już KrolBramy
 	local kino = if (not dalej and opcje.kino ~= false) then Kot.kino() else nil
+	-- kąt ujęć dopasowany do proporcji ekranu (15.12.2026): na węższym niż 16:9 szerszy, brama i kłódka zostają w kadrze
+	local fovUjecia = Kot.katUjecia(SC.kamera.fov, kino)
 
 	-- ujęcia: K1 przed bramą z boku (z dala od kuźni po prawej), K2 — najazd na otwierające się wrota; kadr kinowy (KINO)
 	local KM = SC.kamera
@@ -585,13 +587,13 @@ function S.odtworz(D, b, zamek, opcje)
 		track(start, start + KT.kamera_s, function(a)
 			local e = wolno(a)
 			kam.CFrame = stare.cf:Lerp(K1, e)
-			kam.FieldOfView = stare.fov + (SC.kamera.fov - stare.fov) * e
+			kam.FieldOfView = stare.fov + (fovUjecia - stare.fov) * e
 		end)
 	else
 		track(SC.dojazd[1], SC.dojazd[2], function(a)
 			local e = wolno(a)
 			kam.CFrame = stare.cf:Lerp(K1, e)
-			kam.FieldOfView = stare.fov + (SC.kamera.fov - stare.fov) * e
+			kam.FieldOfView = stare.fov + (fovUjecia - stare.fov) * e
 		end)
 	end
 
@@ -751,7 +753,7 @@ function S.odtworz(D, b, zamek, opcje)
 		track(SC.powrot[1], SC.powrot[2], function(a)
 			local e = wolno(a)
 			kam.CFrame = K2:Lerp(stare.cf, e)
-			kam.FieldOfView = SC.kamera.fov + (stare.fov - SC.kamera.fov) * e
+			kam.FieldOfView = fovUjecia + (stare.fov - fovUjecia) * e
 		end)
 	end
 

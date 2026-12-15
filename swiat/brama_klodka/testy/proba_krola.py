@@ -3,7 +3,7 @@
 """Próba scenki „król daje klucz” przy Bramie Leśnej w Play (29.11.2026) + krótkie demo wideo — wyniki POZA repo.
 
     python -B swiat/brama_klodka/testy/proba_krola.py <folder wyników POZA repo> [--studio <id>] [--bez-filmu] [--kowal]
-                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]] [--film-tylko-bramy] [--bez-okna]
+                                                      [--bramy-krain [--brama bagno|dzungla|pustynia]] [--film-tylko-bramy] [--bez-okna] [--zrzuty-scenki]
 
 Play tylko przez tools/studio_mcp.py (znacznik próby: serwer stanu gracza nie czyta i nie pisze prawdziwego zapisu;
 pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebieg:
@@ -31,6 +31,8 @@ pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebi
   (cutscenka nie chowa ich z HUD-em).
   --film-tylko-bramy: film tylko scenki bramy krainy (scenka króla bez filmu).
   --bez-okna: nie wysuwa okna Studio na wierzch (zrzut i film mogą wyjść czarne, gdy okno w tle nie rysuje).
+  --zrzuty-scenki (15.12.2026): zrzuty w scenie króla — zdanie o porwanej kotce w dolnym pasie (etap kotka) i dymek
+      GOT IT! (etap zlapany); z Device Simulatorem ustawionym przed próbą pokazują pasy i napisy na telefonie.
 Film: narzędzie MCP video_capture (obraz gry z dźwiękiem), ffmpeg tnie do 1280 × 720; plansza klatek obok filmu.
 """
 import json
@@ -530,6 +532,7 @@ def main():
             # etapy scenki (co 0,15 s)
             cs0 = js(KOD_CS["gracz"], "Server")
             widziane, t0, klucz_przy, zdjecie = [], time.time(), None, False
+            zrobione_zrzuty = set()
             while time.time() - t0 < 110:
                 try:
                     e, kz = luau(KOD["etap"], "Client").strip('"').split("|")
@@ -539,6 +542,11 @@ def main():
                 if e != "nil" and (not widziane or widziane[-1][0] != e):
                     widziane.append((e, round(time.time() - t0, 2)))
                     log("  etap:", e, "klucz:", kz)
+                # --zrzuty-scenki (15.12.2026, telefon z wcięciem w Device Simulatorze): pasy kinowe z napisem króla i dymek GOT IT!
+                if "--zrzuty-scenki" in argv and e in ("kotka", "zlapany") and e not in zrobione_zrzuty:
+                    zrobione_zrzuty.add(e)
+                    time.sleep(1.3 if e == "kotka" else 0.5)
+                    zrzut("scenka_%s_1512" % e)
                 if e == "przelot" and not zdjecie and luau(KOD_CS["trwa"], "Client") == "true" and "--bramy-krain" not in argv:
                     zdjecie = True
                     time.sleep(6.0)

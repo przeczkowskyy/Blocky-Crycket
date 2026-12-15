@@ -106,7 +106,10 @@ class TestPasyKinowePrzelot(unittest.TestCase):
         self.assertIn("BramaKino = true", linia)
         # nazwa GUI pasów w KotScenki zgadza się z listą pomijanych
         kot = czytaj(REPO, "swiat", "brama_klodka", "zrodla", "KotScenki.luau")
-        self.assertIn('gui.Name = "BramaKino"', kot)
+        self.assertIn('nowyEkran("BramaKino", 45, Enum.ScreenInsets.None)', kot)
+        # 15.12.2026: napisy scenek w osobnym GUI (obszar bezpieczny) — też nie znikają z HUD-em
+        self.assertIn("BramaKinoNapisy = true", linia)
+        self.assertIn('nowyEkran("BramaKinoNapisy", 46, Enum.ScreenInsets.DeviceSafeInsets)', kot)
 
 
 if __name__ == "__main__":

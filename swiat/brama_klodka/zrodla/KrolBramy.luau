@@ -195,9 +195,11 @@ function K.odleglosc(krol)
 end
 
 -- napis w dolnym pasie kinowym (14.12.2026, zdanie króla o porwanej kotce — D-274): litery wchodzą po kolei, po czasie
--- napis gaśnie; bez pasów (kino nil) — na dole ekranu w osobnym ScreenGui
+-- napis gaśnie; bez pasów (kino nil) — na dole ekranu w osobnym ScreenGui.
+-- 15.12.2026 (telefon z wcięciem): napis w GUI obszaru bezpiecznego (kino.napisy, DeviceSafeInsets), nie w GUI pasów
+-- (cały ekran) — dolny pas sięga dna ekranu, a napis stoi w jego części nad paskiem gestów; czcionka 14–40 px
 local function podpis(kino, tekst, czas)
-	local rodzic = kino and kino.gui
+	local rodzic = kino and kino.napisy
 	local wlasny = nil
 	if not (rodzic and rodzic.Parent) then
 		local pg = gracz:FindFirstChildOfClass("PlayerGui")
@@ -206,7 +208,7 @@ local function podpis(kino, tekst, czas)
 		end
 		wlasny = Instance.new("ScreenGui")
 		wlasny.Name = "BramaPodpis"
-		wlasny.IgnoreGuiInset = true
+		wlasny.IgnoreGuiInset = true -- sam daje DeviceSafeInsets: napis nie wchodzi pod wcięcie
 		wlasny.DisplayOrder = 46
 		wlasny.ResetOnSpawn = false
 		wlasny.Parent = pg
@@ -227,6 +229,9 @@ local function podpis(kino, tekst, czas)
 	local o = Instance.new("UIStroke")
 	o.Thickness, o.Color = 2, TUSZ
 	o.Parent = l
+	local granice = Instance.new("UITextSizeConstraint")
+	granice.MinTextSize, granice.MaxTextSize = 14, 40
+	granice.Parent = l
 	l.Parent = rodzic
 	local n = utf8.len(tekst) or #tekst
 	TweenService:Create(l, TweenInfo.new(math.min(1.1, czas * 0.4), Enum.EasingStyle.Linear), { MaxVisibleGraphemes = n }):Play()
@@ -339,7 +344,7 @@ function K.graj(D, b, krol, opcje)
 		if stan.kamera then
 			local a = math.min(1, dt * stan.kamTempo)
 			kam.CFrame = kam.CFrame:Lerp(stan.kamCel, a)
-			kam.FieldOfView += (stan.fovCel - kam.FieldOfView) * a
+			kam.FieldOfView += (Kot.katUjecia(stan.fovCel, kino) - kam.FieldOfView) * a -- węższy ekran: szerszy kąt
 		end
 	end))
 	-- ujęcie: płynny dojazd (tempo) albo cięcie (ciecie = true): kamera staje od razu w kadrze, odrobinę dalej, i powoli
@@ -351,7 +356,7 @@ function K.graj(D, b, krol, opcje)
 		stan.fovCel = fov or stan.fovCel
 		if ciecie then
 			kam.CFrame = cf * CFrame.new(0, 0, 1.1)
-			kam.FieldOfView = stan.fovCel
+			kam.FieldOfView = Kot.katUjecia(stan.fovCel, kino)
 			stan.kamTempo = tempo or 0.7
 		end
 	end

@@ -13,7 +13,9 @@
 		klipy: lapie, skok, wisi, machanie; Kot.pozaKlipu(nazwa, t) → { część = CFrame } (poza klipu w chwili t)
 		Kot.W_PIESCI — klucz w pięści względem części łapy (główka wzdłuż −Z, lico wzdłuż −Y)
 		Kot.kino() → k; Kot.kinoKoniec(k) — tryb kinowy: dwa czarne pasy u góry i u dołu ekranu (jak przy otwieraniu
-		jajka, Paweł 29.11: „taki tryb kinowy… dwa paski czarne”); nazwa GUI zaczyna się od „Brama”, więc schowajGui go nie chowa
+		jajka, Paweł 29.11: „taki tryb kinowy… dwa paski czarne”); nazwa GUI zaczyna się od „Brama”, więc schowajGui go nie chowa;
+		pasy w k.gui (cały ekran, także pod wcięciem), napisy scenek w k.napisy (obszar bezpieczny) — 15.12.2026
+		Kot.katUjecia(fov, k) → kąt kamery scenki dopasowany do proporcji ekranu (ujęcia ustawione pod 16:9)
 		Kot.przelotDostepny(kraina), Kot.przelot(kraina) → przelot kamery przez krainę za bramą jako ciąg dalszy scenki
 		bramy (1.12.2026, Karol 30.11: otwarcie i przelot to jedna sekwencja; przelot gra pakiet swiat/cutscenka_biomu)
 ]]
@@ -52,20 +54,50 @@ local function zwolnij()
 	end
 end
 
+-- Telefon z wcięciem (Karol 15.12.2026, zrzut z telefonu: górny pas nie sięgał lewej krawędzi, dolny wisiał nad dołem
+-- ekranu): ScreenGui z IgnoreGuiInset = true dostaje DeviceSafeInsets, więc wszystko, co w nim jest, kończy się na
+-- obszarze bezpiecznym (wcięcie z boku, pasek gestów na dole). Dlatego dwa ScreenGui:
+--   • BramaKino — ScreenInsets None: same czarne pasy, od krawędzi do krawędzi ekranu;
+--   • BramaKinoNapisy — DeviceSafeInsets: napisy scenek (podpis króla w dolnym pasie), nic nie wchodzi pod wcięcie.
+-- Pas = PASEK wysokości ekranu + dolna wstawka obszaru bezpiecznego (pasek gestów), więc napis w dolnym pasie stoi nad
+-- paskiem gestów, a oba pasy mają tę samą grubość.
+local function nowyEkran(nazwa: string, kolejnosc: number, wstawki: Enum.ScreenInsets): ScreenGui
+	local g = Instance.new("ScreenGui")
+	g.Name = nazwa
+	g.IgnoreGuiInset = true
+	g.DisplayOrder = kolejnosc
+	g.ResetOnSpawn = false
+	pcall(function()
+		g.ScreenInsets = wstawki
+	end)
+	return g
+end
+
+-- dolna wstawka obszaru bezpiecznego w pikselach: różnica dołu ekranu pełnego i bezpiecznego (te same współrzędne —
+-- oba ScreenGui mają IgnoreGuiInset); 0, póki układ nie policzony
+local function dolnaWstawka(pelny: ScreenGui, bezpieczny: ScreenGui): number
+	local a, b = pelny.AbsoluteSize, bezpieczny.AbsoluteSize
+	if a.Y < 1 or b.Y < 1 then
+		return 0
+	end
+	local dolPelny = pelny.AbsolutePosition.Y + a.Y
+	local dolBezp = bezpieczny.AbsolutePosition.Y + b.Y
+	return math.clamp(math.floor(dolPelny - dolBezp + 0.5), 0, math.floor(a.Y * 0.12))
+end
+
 function Kot.kino()
 	local pg = gracz and gracz:FindFirstChildOfClass("PlayerGui")
 	if not pg then
 		return nil
 	end
-	local stary = pg:FindFirstChild("BramaKino")
-	if stary then
-		stary:Destroy()
+	for _, nazwa in { "BramaKino", "BramaKinoNapisy" } do
+		local stary = pg:FindFirstChild(nazwa)
+		if stary then
+			stary:Destroy()
+		end
 	end
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "BramaKino"
-	gui.IgnoreGuiInset = true
-	gui.DisplayOrder = 45
-	gui.ResetOnSpawn = false
+	local gui = nowyEkran("BramaKino", 45, Enum.ScreenInsets.None)
+	local napisy = nowyEkran("BramaKinoNapisy", 46, Enum.ScreenInsets.DeviceSafeInsets)
 	local pasy = {}
 	for _, gora in { true, false } do
 		local f = Instance.new("Frame")
@@ -78,13 +110,41 @@ function Kot.kino()
 		f.ZIndex = 3
 		f.Parent = gui
 		table.insert(pasy, f)
-		TweenService:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-			{ Size = UDim2.fromScale(1, Kot.PASEK) }):Play()
 	end
 	gui.Parent = pg
-	local k = { gui = gui, pasy = pasy, aktywne = true }
+	napisy.Parent = pg
+	local k = { gui = gui, napisy = napisy, pasy = pasy, aktywne = true, wstawka = 0, polaczenia = {} }
+	local function rozmiarPasa()
+		return UDim2.new(1, 0, Kot.PASEK, k.wstawka)
+	end
+	for _, f in pasy do
+		TweenService:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = rozmiarPasa() }):Play()
+	end
+	-- wstawka znana dopiero po ułożeniu; obrót telefonu albo zmiana okna liczy ją od nowa
+	local function przelicz()
+		local w = dolnaWstawka(gui, napisy)
+		if w ~= k.wstawka then
+			k.wstawka = w
+			gui:SetAttribute("WstawkaDol", w)
+			if k.aktywne then
+				for _, f in pasy do -- nowa animacja tej samej właściwości przerywa wjazd pasów
+					TweenService:Create(f, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = rozmiarPasa() }):Play()
+				end
+			end
+		end
+	end
+	table.insert(k.polaczenia, gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(przelicz))
+	table.insert(k.polaczenia, napisy:GetPropertyChangedSignal("AbsoluteSize"):Connect(przelicz))
+	task.defer(przelicz)
 	zablokuj()
 	gui.Destroying:Connect(function() -- zapas: pasy usunięte bez kinoKoniec (nowa scenka, błąd)
+		for _, c in k.polaczenia do
+			c:Disconnect()
+		end
+		table.clear(k.polaczenia)
+		if napisy.Parent then
+			napisy:Destroy()
+		end
 		if k.aktywne then
 			k.aktywne = false
 			zwolnij()
@@ -101,16 +161,43 @@ function Kot.kinoKoniec(k)
 	if not (k and k.gui and k.gui.Parent) then
 		return
 	end
-	local ost = nil
 	for _, f in k.pasy do
-		ost = TweenService:Create(f, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Size = UDim2.fromScale(1, 0) })
-		ost:Play()
+		TweenService:Create(f, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Size = UDim2.fromScale(1, 0) }):Play()
 	end
 	task.delay(0.32, function()
 		if k.gui then
-			k.gui:Destroy()
+			k.gui:Destroy() -- Destroying zabiera też BramaKinoNapisy i połączenia
 		end
 	end)
+end
+
+-- kąt widzenia kamery scenki dopasowany do proporcji ekranu (15.12.2026): ujęcia są ustawione pod ekran 16:9; na
+-- węższym (tablet 4:3, okno w pionie) pionowy kąt rośnie tak, żeby w poziomie było widać tyle samo co na 16:9 — postacie
+-- z boku kadru nie wypadają. Szerszy ekran (21:9, telefon) zostaje przy kącie z danych (widać więcej po bokach).
+-- Kamera rysuje pełny ekran (Camera.ViewportSize to obszar bezpieczny), więc proporcje bierzemy z ekranu pełnego, gdy
+-- jest (kino), a inaczej z ViewportSize.
+Kot.PROPORCJE_UJEC = 16 / 9
+function Kot.proporcjeEkranu(k): number
+	local r = nil
+	if k and k.gui and k.gui.Parent then
+		r = k.gui.AbsoluteSize
+	end
+	if not r or r.X < 1 or r.Y < 1 then
+		r = workspace.CurrentCamera.ViewportSize
+	end
+	if r.X < 1 or r.Y < 1 then
+		return Kot.PROPORCJE_UJEC
+	end
+	return r.X / r.Y
+end
+
+function Kot.katUjecia(fov: number, k): number
+	local p = Kot.proporcjeEkranu(k)
+	if p >= Kot.PROPORCJE_UJEC then
+		return fov
+	end
+	local t = math.tan(math.rad(fov) / 2) * Kot.PROPORCJE_UJEC / p
+	return math.min(90, math.deg(2 * math.atan(t)))
 end
 
 ------------------------------------------------------------------ kot gracza: model kota ras (Paweł) albo awatar
