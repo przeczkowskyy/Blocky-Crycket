@@ -1,0 +1,25 @@
+{
+ "id": "r-20261215-230710-824a",
+ "tytul": "Pustynia: szkic pasa w stylu Candy Sky (offline)",
+ "opis_md": "Szkic pasa Pustyni (Sunpan Dunes) w stylu Candy Sky — tylko offline, nic nie jest w Studio.\n\n- Siedem stref wg planu krainy: Arrival Oasis → Rolling Dunes → Whirl Flats → Cactus Canyon → Sphinx Ruins → Hourglass Ring → Gate to the Peaks, Karawanowy Trakt przez całość.\n- 9 348 części (po przycinarce ok. 4 907), bieg przez pas 57,5 s; kontrola: 0 błędów.\n- Słabe: powtarzalne mesy w tle, płaski Skalny Łuk, płaskie zagrody, bardzo jasne Whirl Flats.\n- Do budowy potrzebne: wpis przycinarki i gałąź stylu „pustynia” (Karol), usunięcie ZapowiedzPustyni z Dżungli, pomiar na telefonach.\n\nPytanie: najpierw dopracować słabe miejsca, czy budować w Studio razem z Karolem?",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T23:07:10+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/pustynia_pas/README.md",
+   "etykieta": "Pakiet szkicu"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/pustynia_pas/STYL_CANDY.md",
+   "etykieta": "Styl Candy Sky"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
