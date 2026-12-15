@@ -4,6 +4,10 @@
 
     python -B swiat/test_walki2/testy/telefon.py                 # 844×390 i 667×375 → klatki/telefon_*.jpg + raport
     python -B swiat/test_walki2/testy/telefon.py --rozmiary 844x390
+    python -B swiat/test_walki2/testy/telefon.py --urzadzenie iphone_14 --wyj <folder poza repo>
+        # 15.12.2026: prawdziwy Device Simulator Studio (wcięcie, obszar bezpieczny) zamiast emulacji: urządzenie
+        # ustawiane w trybie Edit przed Play, na koniec symulacja wyłączona; dodatkowo cele dotyku (przyciski ≥ 44 pkt
+        # i w obszarze bezpiecznym) oraz pasy, zasłona i przyciemnienie od krawędzi do krawędzi ekranu
 
 Studio nie daje przez MCP emulatora urządzeń, więc interfejs prototypu ma własną emulację: atrybut kontenera
 EmulacjaEkranu = Vector2 (rozmiar ekranu telefonu w punktach). Panel wyboru i interfejs walki układają się wtedy
@@ -67,7 +71,43 @@ if gui then
 		end
 	end
 end
-return game:GetService("HttpService"):JSONEncode({ ox = ox, oy = oy, sz = sz, wys = wys, f = f, vp = { vp.X, vp.Y }, napisy = lista })
+-- cele dotyku i tła (15.12.2026): przyciski widoczne (rozmiar w pkt) i pełny ekran z GUI ScreenInsets None
+local przyciski, tla = {}, {}
+if gui then
+	for _, b in gui:GetDescendants() do
+		if (b:IsA("TextButton") or b:IsA("ImageButton")) and widoczny(b) and b.AbsoluteSize.X > 1 then
+			local sciezka = string.gsub(b:GetFullName(), "^.-__GUI__%.", "")
+			table.insert(przyciski, { n = sciezka, w = math.floor(b.AbsoluteSize.X / f + 0.5), h = math.floor(b.AbsoluteSize.Y / f + 0.5),
+				x = math.floor(b.AbsolutePosition.X), y = math.floor(b.AbsolutePosition.Y) })
+		end
+	end
+	for _, nazwa in { "PasGorny", "PasDolny", "Zaslona" } do
+		local o = gui:FindFirstChild(nazwa)
+		if o then
+			table.insert(tla, { n = nazwa, x = o.AbsolutePosition.X, y = o.AbsolutePosition.Y, w = o.AbsoluteSize.X, h = o.AbsoluteSize.Y, v = o.Visible })
+		end
+	end
+	local pr = gui:FindFirstChild("Przyciemnienie", true)
+	if pr then
+		table.insert(tla, { n = "Przyciemnienie", x = pr.AbsolutePosition.X, y = pr.AbsolutePosition.Y, w = pr.AbsoluteSize.X, h = pr.AbsoluteSize.Y, v = pr.Visible })
+	end
+end
+local pelny = Instance.new("ScreenGui")
+pelny.ScreenInsets = Enum.ScreenInsets.None
+pelny.IgnoreGuiInset = true
+pelny.Parent = pg
+local bezp = Instance.new("ScreenGui")
+bezp.IgnoreGuiInset = true
+bezp.Parent = pg
+task.wait()
+local ekranPelny = { x = pelny.AbsolutePosition.X, y = pelny.AbsolutePosition.Y, w = pelny.AbsoluteSize.X, h = pelny.AbsoluteSize.Y }
+local ekranBezp = { x = bezp.AbsolutePosition.X, y = bezp.AbsolutePosition.Y, w = bezp.AbsoluteSize.X, h = bezp.AbsoluteSize.Y }
+pelny:Destroy()
+bezp:Destroy()
+local wst = game:GetService("GuiService"):GetGuiInset()
+return game:GetService("HttpService"):JSONEncode({ ox = ox, oy = oy, sz = sz, wys = wys, f = f, vp = { vp.X, vp.Y }, napisy = lista,
+	przyciski = przyciski, tla = tla, pelny = ekranPelny, bezpieczny = ekranBezp, wstawka = { wst.X, wst.Y },
+	clip = gui and gui.ClipToDeviceSafeArea, insets = gui and tostring(gui.ScreenInsets) })
 '''
 
 
@@ -93,6 +133,34 @@ def podsumuj(nazwa, p, drobne_dozwolone=()):
             "ponizej_progu": drobne, "wszystkie": napisy}
 
 
+def dotyk(p):
+    """Cele dotyku (≥ 44 pkt), obszar ekranu i tła (pasy, zasłona, przyciemnienie) — urządzenie z Device Simulatora."""
+    male = [b for b in p.get("przyciski", []) if min(b["w"], b["h"]) < 44]
+    log("  ekran pełny %s, bezpieczny %s, wstawka paska %s, GUI %s clip=%s" % (
+        p.get("pelny"), p.get("bezpieczny"), p.get("wstawka"), p.get("insets"), p.get("clip")))
+    for b in p.get("przyciski", []):
+        log("  przycisk %-60s %4d × %-4d pkt  (x %d, y %d)%s" % (b["n"][-60:], b["w"], b["h"], b["x"], b["y"],
+                                                              "  ← poniżej 44" if b in male else ""))
+    for t in p.get("tla", []):
+        log("  tło %-15s x %.0f y %.0f  %.0f × %.0f  widoczne=%s" % (t["n"], t["x"], t["y"], t["w"], t["h"], t["v"]))
+    return {"przyciski": p.get("przyciski"), "male": male, "tla": p.get("tla"), "pelny": p.get("pelny"),
+            "bezpieczny": p.get("bezpieczny"), "wstawka": p.get("wstawka")}
+
+
+def ustaw_urzadzenie(studio, urzadzenie):
+    """Device Simulator: urządzenie w trybie Edit przed Play (w Play setery nie działają); None = wyłącz symulację."""
+    from studio_mcp import StudioMCP  # noqa: E402
+    from cel_studio import wybierz_studio  # noqa: E402
+    kod = ('local s = game:GetService("StudioDeviceSimulatorService") ' + (
+        'pcall(function() s:StopSimulationAsync() end) task.wait(0.3) return "stop"' if urzadzenie is None else
+        's:SetDeviceAsync("%s") task.wait(0.4) pcall(function() s:SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft) end) '
+        'task.wait(0.3) return tostring(s:GetDeviceAsync()) .. " " .. tostring(workspace.CurrentCamera.ViewportSize)' % urzadzenie))
+    with StudioMCP(timeout=120) as m:
+        sid = wybierz_studio(m, studio)
+        r = m.call("execute_luau", {"code": kod, "datamodel_type": "Edit", "studio_id": sid}, timeout=60)
+        log("urządzenie:", r["text"][:200])
+
+
 def chwila_walki():
     """Chwila w walce pokazowej: umiejętność z nazwą na wstędze i co najmniej jeden efekt aktywny."""
     w = S.symuluj(WZ.postac(WYBOR_WALKI[0], WYBOR_WALKI[2]), {"potwor": WYBOR_WALKI[1], "poziom": WYBOR_WALKI[2]}, WYBOR_WALKI[3])
@@ -114,8 +182,15 @@ def main():
     ap.add_argument("--rozmiary", default="844x390,667x375")
     ap.add_argument("--wyj", default=os.path.join(KATALOG, "klatki"))
     ap.add_argument("--studio", default=None)
+    ap.add_argument("--urzadzenie", default=None, help="id urządzenia Device Simulatora (np. iphone_14) — bez emulacji")
     a = ap.parse_args()
     rozmiary = [tuple(int(v) for v in r.split("x")) for r in a.rozmiary.split(",")]
+    if a.urzadzenie:
+        # kilka urządzeń po przecinku: pierwsze ustawiane w Edit przed Play, kolejne w tym samym Play (setery
+        # Device Simulatora działają z modelu klienta; gdy nie — urządzenie jest pomijane z wpisem w raporcie)
+        rozmiary = a.urzadzenie.split(",")
+        os.makedirs(a.wyj, exist_ok=True)
+        ustaw_urzadzenie(a.studio, rozmiary[0])
     raport = {"prog_pkt": PROG, "data": time.strftime("%Y-%m-%d %H:%M"), "ekrany": {}}
     tau = chwila_walki()
     with SesjaPlay(a.studio) as s:
@@ -128,10 +203,25 @@ def main():
         s.przy_tablicy()
         s.luau('workspace.TestWalki2:SetAttribute("TestBezSesji", true) return "ok"', "Server")
         try:
-            for (w, h) in rozmiary:
-                klucz = "%dx%d" % (w, h)
+            for rozmiar in rozmiary:
+                if isinstance(rozmiar, str):
+                    klucz = rozmiar
+                    s.luau('workspace.TestWalki2:SetAttribute("EmulacjaEkranu", nil) return "ok"')
+                    if rozmiar != rozmiary[0]:
+                        try:
+                            log("urządzenie w Play:", s.luau(
+                                'local d = game:GetService("StudioDeviceSimulatorService") d:SetDeviceAsync("%s") task.wait(0.5) '
+                                'pcall(function() d:SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft) end) task.wait(0.5) '
+                                'return tostring(d:GetDeviceAsync()) .. " " .. tostring(workspace.CurrentCamera.ViewportSize)' % rozmiar)[:120])
+                        except Exception as e:  # noqa: BLE001
+                            log("urządzenie %s: nie da się ustawić w Play (%s)" % (rozmiar, str(e)[:120]))
+                            raport["ekrany"][klucz] = {"blad": "Device Simulator w Play: " + str(e)[:200]}
+                            continue
+                else:
+                    w, h = rozmiar
+                    klucz = "%dx%d" % (w, h)
+                    s.luau('workspace.TestWalki2:SetAttribute("EmulacjaEkranu", Vector2.new(%d, %d)) return "ok"' % (w, h))
                 log("ekran", klucz)
-                s.luau('workspace.TestWalki2:SetAttribute("EmulacjaEkranu", Vector2.new(%d, %d)) return "ok"' % (w, h))
                 wynik = {}
                 # 1) panel wyboru przy tablicy
                 s.steruj('"zamknij"')
@@ -161,12 +251,18 @@ def main():
                     # napisy nad postaciami są duże z założenia; mierzymy wszystkie, a stopka panelu wyniku (ziarno, czas)
                     # jest informacją techniczną dla testów — ją dopuszczamy jako drobną
                     wynik["walka"] = podsumuj("walka " + klucz, p)
+                    if a.urzadzenie:
+                        wynik["dotyk_walka"] = dotyk(p)
+                        im.save(os.path.join(a.wyj, "telefon_%s_walka_caly.jpg" % klucz), "JPEG", quality=88)
                     s.steruj('"przewinDo", 1000')
                     time.sleep(1.8)
                     p = zmierz(s, "TestWalki2Cutscenka")
                     im, _ = s.zrzut_odtwarzacza()
                     wytnij(im, p).save(os.path.join(a.wyj, "telefon_%s_wynik.jpg" % klucz), "JPEG", quality=88)
                     wynik["wynik"] = podsumuj("panel wyniku " + klucz, p, drobne_dozwolone=("Stopka",))
+                    if a.urzadzenie:
+                        wynik["dotyk_wynik"] = dotyk(p)
+                        im.save(os.path.join(a.wyj, "telefon_%s_wynik_caly.jpg" % klucz), "JPEG", quality=88)
                 else:
                     log("walka nie wystartowała:", st.get("OstatniStan"), st.get("OstatniaOdmowa"))
                 s.steruj('"zamknij"')
@@ -178,6 +274,8 @@ def main():
                 s.luau('workspace.TestWalki2:SetAttribute("TestBezSesji", nil) workspace.TestWalki2:SetAttribute("ZiarnoTestowe", nil) return "ok"', "Server")
             except Exception:  # noqa: BLE001
                 pass
+    if a.urzadzenie:
+        ustaw_urzadzenie(a.studio, None)
     zle = sum(len(v.get(c, {}).get("ponizej_progu", [])) for v in raport["ekrany"].values() for c in ("panel", "walka", "wynik"))
     raport["ponizej_progu_razem"] = zle
     with open(os.path.join(a.wyj, "raport_telefonu.json"), "w", encoding="utf-8") as f:

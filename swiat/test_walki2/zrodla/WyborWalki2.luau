@@ -209,8 +209,12 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	local gui = self:_nowy("ScreenGui", { Name = "TestWalki2Wybor", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 102,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
 	self.gui = gui
+	-- 15.12.2026: przyciemnienie także pod wcięciem telefonu i paskiem gestów (karta zostaje w obszarze bezpiecznym)
+	pcall(function()
+		gui.ClipToDeviceSafeArea = false
+	end)
 	self:_nowy("Frame", { Name = "Tlo", BackgroundColor3 = K.tusz, BackgroundTransparency = 0.45, BorderSizePixel = 0,
-		Size = UDim2.fromScale(1, 1), ZIndex = 1 }, gui)
+		Position = UDim2.fromOffset(-400, -400), Size = UDim2.new(1, 800, 1, 800), ZIndex = 1 }, gui)
 	local ekran = self:_nowy("Frame", { Name = "Ekran", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 1 }, gui)
 	self.ekran = ekran
 	local karta = self:_nowy("Frame", { Name = "Karta", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52),

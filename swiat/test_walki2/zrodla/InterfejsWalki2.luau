@@ -37,6 +37,9 @@ Interfejs.__index = Interfejs
 
 local PROPORCJE = 16 / 9
 local WYS_ODNIESIENIA = 720
+local ZAPAS_TLA = 400 -- px: o tyle pasy, zasłona i przyciemnienie wychodzą poza obszar bezpieczny (do krawędzi ekranu)
+local MIN_DOTYK = 44 -- pkt: najmniejszy cel dotyku (przyciski rzędu, NEXT / CLOSE)
+local WYS_PRZYCISKOW = 0.115 -- wysokość rzędu przycisków w prawym dolnym rogu (ułamek kadru; opis przy _zbudujRzadPrzyciskow)
 local kontener = script.Parent.Parent -- Workspace/TestWalki2
 
 --[[ Emulacja ekranu telefonu (tylko testy): atrybut kontenera EmulacjaEkranu = Vector2 (rozmiar ekranu w punktach,
@@ -701,6 +704,13 @@ function Interfejs.nowy(playerGui: Instance, Ustawienia: any)
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}, nil)
 	self.gui = gui
+	-- 15.12.2026 (telefon z wcięciem, zrzut Karola): GUI ma IgnoreGuiInset, czyli DeviceSafeInsets — układ (kadr, karty,
+	-- przyciski) liczy się w obszarze bezpiecznym, jak Camera.ViewportSize. Pasy kadru, zasłona i przyciemnienie wyniku
+	-- mają jednak sięgać krawędzi ekranu (pod wcięcie i pasek gestów), więc GUI nie przycina do obszaru bezpiecznego,
+	-- a te trzy tła wychodzą poza niego o ZAPAS_TLA (_przelicz). Bez tego z boku i u dołu prześwitywała gra.
+	pcall(function()
+		gui.ClipToDeviceSafeArea = false
+	end)
 	self.pasGorny = self:_nowy("Frame", { Name = "PasGorny", BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 1 }, gui)
 	self.pasDolny = self:_nowy("Frame", { Name = "PasDolny", BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0, ZIndex = 1 }, gui)
 	self.warstwaNapisow = self:_nowy("Frame", { Name = "Napisy", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, gui)
@@ -757,10 +767,22 @@ function Interfejs:_przelicz()
 	self.kadrPx = { x = ox, y = oy + pas, sz = sz, wys = kadrWys }
 	self.kadr.Position = UDim2.fromOffset(ox, oy + pas)
 	self.kadr.Size = UDim2.fromOffset(sz, kadrWys)
-	self.pasGorny.Position = UDim2.fromOffset(ox, oy)
-	self.pasGorny.Size = UDim2.fromOffset(sz, math.ceil(pas))
-	self.pasDolny.Position = UDim2.fromOffset(ox, oy + math.floor(pas + kadrWys))
-	self.pasDolny.Size = UDim2.fromOffset(sz, math.ceil(pas) + 1)
+	-- tła poza obszar bezpieczny (wcięcie, pasek gestów); w emulacji ekranu (prostokąt na środku okna) bez zapasu
+	local zapas = if f < 1 or ox > 0 or oy > 0 then 0 else ZAPAS_TLA
+	self.zapasTla = zapas
+	self.pasGorny.Position = UDim2.fromOffset(ox - zapas, oy - zapas)
+	self.pasGorny.Size = UDim2.fromOffset(sz + 2 * zapas, math.ceil(pas) + zapas)
+	self.pasDolny.Position = UDim2.fromOffset(ox - zapas, oy + math.floor(pas + kadrWys))
+	self.pasDolny.Size = UDim2.fromOffset(sz + 2 * zapas, math.ceil(pas) + 1 + zapas)
+	self.zaslona.Position = UDim2.fromOffset(-zapas, -zapas)
+	self.zaslona.Size = UDim2.new(1, 2 * zapas, 1, 2 * zapas)
+	-- rząd przycisków (×1 ×2 ×4, dźwięk, SKIP): 0,115 kadru, ale nie niżej niż cel dotyku 44 pkt (mały telefon)
+	if self.rzad then
+		self.rzad.Size = UDim2.new(0.8, 0, 0, math.floor(math.max(WYS_PRZYCISKOW * kadrWys, MIN_DOTYK * f) + 0.5))
+	end
+	for _, m in self.minDotyku or {} do
+		m.ograniczenie.MinSize = Vector2.new(math.ceil(MIN_DOTYK * m.proporcje * f), math.ceil(MIN_DOTYK * f))
+	end
 	self.pasGorny.Visible = pas > 0.5
 	self.pasDolny.Visible = pas > 0.5
 	local zajete = 0
@@ -827,8 +849,8 @@ function Interfejs:_przelicz()
 	end
 	if self.wynik and self.wynik.tlo then
 		local okno = workspace.CurrentCamera.ViewportSize
-		self.wynik.tlo.Position = UDim2.fromOffset(-(ox + 0), -(oy + pas))
-		self.wynik.tlo.Size = UDim2.fromOffset(math.max(okno.X, sz), math.max(okno.Y, wys))
+		self.wynik.tlo.Position = UDim2.fromOffset(-(ox + zapas), -(oy + pas + zapas))
+		self.wynik.tlo.Size = UDim2.fromOffset(math.max(okno.X, sz) + 2 * zapas, math.max(okno.Y, wys) + 2 * zapas)
 	end
 	for obrys, px in self.obrysy do
 		if obrys.Parent then
@@ -1230,7 +1252,6 @@ end
 --[[ Dolny prawy róg (makieta Pawła): ×1 ×2 ×4, dźwięk, SKIP w jednym rzędzie (UIListLayout od prawej). Każdy element
 	jest osobnym dzieckiem rzędu, więc ukryty (np. SKIP przy pierwszej walce z gatunkiem, D-078) nie zostawia dziury.
 	Wysokość 0,115 kadru (telefon 390 pkt: ok. 45 pkt — wygodnie pod kciuk). ]]
-local WYS_PRZYCISKOW = 0.115
 function Interfejs:_zbudujRzadPrzyciskow()
 	local rzad = self:_nowy("Frame", {
 		Name = "Przyciski", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(0.975, 0.955),
@@ -1541,12 +1562,19 @@ function Interfejs:_zbudujWynik()
 		Name = "OpisPrzedmiotu", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.672), Size = UDim2.fromScale(0.84, 0.055),
 		Font = C.FREDOKA, Text = "", TextColor3 = C.GRANAT, ZIndex = 63, Visible = false,
 	}, 0)
-	local wl = { AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromScale(0.17 * 492 / 187, 0.17), SizeConstraint = Enum.SizeConstraint.RelativeYY,
+	-- 15.12.2026 (telefon): NEXT i CLOSE nie mniejsze niż cel dotyku 44 pkt (na telefonie karta wyniku jest niska, bo
+	-- zaczyna się pod kartami walczących — 0,17 karty dawało ok. 33 pkt); środek przycisku stoi tam, gdzie dotąd, więc
+	-- powiększony rośnie po równo w górę i w dół (dół karty ma zapas 0,08)
+	local wl = { AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.17 * 492 / 187, 0.17), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 66, RozmiarNapisu = UDim2.fromScale(0.6, 0.48) }
-	wl.Position = UDim2.fromScale(0.33, 0.92)
+	wl.Position = UDim2.fromScale(0.33, 0.92 - 0.17 / 2)
 	local jeszczeUchwyt, jeszczePrzycisk = self:_przycisk(karta, "JeszczeRaz", "NEXT", "@Zolta", wl)
-	wl.Position = UDim2.fromScale(0.67, 0.92)
+	wl.Position = UDim2.fromScale(0.67, 0.92 - 0.17 / 2)
 	local zamknijUchwyt, zamknijPrzycisk = self:_przycisk(karta, "Zamknij", "CLOSE", "@Czerwona", wl)
+	self.minDotyku = self.minDotyku or {}
+	for _, u in { jeszczeUchwyt, zamknijUchwyt } do
+		table.insert(self.minDotyku, { ograniczenie = self:_nowy("UISizeConstraint", {}, u), proporcje = 492 / 187 })
+	end
 	local stopka = self:_tekst(uchwyt, {
 		Name = "Stopka", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 1.015), Size = UDim2.fromScale(0.98, 0.04),
 		Font = Enum.Font.GothamBold, Text = "", TextColor3 = K.bialy, ZIndex = 62, Visible = false,
@@ -2768,7 +2796,7 @@ function Interfejs:aktualizuj(dt: number, kamera: Camera, dtNapisow: number?)
 		end
 		local x = if proba then 0.67 else 0.5
 		if w.zamknijUchwyt.Position.X.Scale ~= x then
-			w.zamknijUchwyt.Position = UDim2.fromScale(x, 0.92)
+			w.zamknijUchwyt.Position = UDim2.fromScale(x, 0.92 - 0.17 / 2) -- środek przycisku (AnchorPoint 0,5 — 15.12.2026)
 		end
 	end
 	if w.uchwyt.Visible and #w.liczniki > 0 then

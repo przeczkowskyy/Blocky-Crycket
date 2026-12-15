@@ -3723,6 +3723,9 @@ function Sesja:zakoncz(powod: string)
 			local przejscie = Instance.new("ScreenGui")
 			przejscie.Name = "TestWalki2Przejscie"
 			przejscie.IgnoreGuiInset = true
+			pcall(function() -- 15.12.2026: czerń od krawędzi do krawędzi (także pod wcięciem telefonu i paskiem gestów)
+				przejscie.ScreenInsets = Enum.ScreenInsets.None
+			end)
 			przejscie.ResetOnSpawn = false
 			przejscie.DisplayOrder = 103
 			local czern = Instance.new("Frame")
