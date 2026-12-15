@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T17:41:11+01:00",
+ "aktualizacja": "2026-12-15T17:45:42+01:00",
  "prace": [
   {
    "id": "jajka-candy",
@@ -46,6 +46,25 @@
     "swiat/kuznia",
     "src/client/OknoKuzniClient.client.luau",
     "src/client/MenuKolowe.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "pety-lasu-candy",
+   "tytul": "Pety lasu Candy: animacje i efekty",
+   "stan": "w_toku",
+   "start": "2026-12-15T17:45:42+01:00",
+   "koniec_szacowany": "2026-12-15T20:45:42+01:00",
+   "aktualizacja": "2026-12-15T17:45:42+01:00",
+   "obszary": [
+    "model:zoledziak",
+    "model:mchowy_slimak",
+    "model:lisciolis",
+    "model:swietlikowka",
+    "model:jelonek_gaju",
+    "studio:PetyLasuCandyPodglad",
+    "swiat/pety_proba"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
