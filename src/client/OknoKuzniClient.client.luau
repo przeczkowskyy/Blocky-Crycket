@@ -258,6 +258,9 @@ end
 
 local RZYMSKIE = { "I", "II", "III", "IV", "V", "VI" }
 local function procent(p: number): string
+	if p <= 0 then
+		return "0%" -- D-283: Common przy ochronie pierwszego wykucia (zamiast „0.00%”)
+	end
 	return string.format(p >= 10 and "%.0f%%" or (p >= 1 and "%.1f%%" or "%.2f%%"), p)
 end
 

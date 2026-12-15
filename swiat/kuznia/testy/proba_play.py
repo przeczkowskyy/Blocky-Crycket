@@ -150,9 +150,10 @@ if r.ok then w("zdejmij", uid) end -- przedmiot bez wymagań poziomu: zdejmujemy
 return js({ uid = uid, poziom = s.egzemplarze[1] and s.egzemplarze[1].poziom, wynik = r })''',
     "awans": SRV + '''
 local przed = SG.Modyfikatory:Invoke("czytaj", g)
+local kw = SK:Invoke("mod", g)
 local r = SG.SterowanieSerwera:Invoke("przyznaj", g, { zloto = 0, doswiadczenie = 1000000 })
 task.wait(0.5)
-return js({ poziom = g:GetAttribute("Level"), modPrzed = przed })''',
+return js({ poziom = g:GetAttribute("Level"), modPrzed = przed, kowalPrzed = kw and kw.kowal })''',
     # D-283: po awansie (bez limitu poziomu) najlepszy składnik wybiera szczebel puli broni Lasu
     "podglad": KL + '''
 local a = w("szanse", nil, { kula_slime = 4 }, "Weapon")
@@ -164,12 +165,18 @@ local s = w("stan")
 local uid = s.egzemplarze[1].uid
 local r = w("zaloz", uid)
 local s2 = w("stan")
-return js({ uid = uid, wynik = r, zalozone = s2.zalozone, zalozony = s2.egzemplarze[1].zalozony })''',
+return js({ uid = uid, wynik = r, zalozone = s2.zalozone, zalozony = s2.egzemplarze[1].zalozony,
+	bronEgz = r.przedmiot and r.przedmiot.statystyki and r.przedmiot.statystyki.bron })''',
+    # 2,5 s: kuźnia czyta przedmioty kowala co 2 s — po zmianie stroju kowal i kuźnia przeliczają wpisy;
+    # D-272 (Karol 14.12): złożenie mnoży broń i pancerz sprzętu (kowal, kuźnia) przez mnożnik sprzętu z DaneStanu
     "modyfikatory": SRV + '''
-task.wait(0.5)
+task.wait(2.5)
 local m = SK:Invoke("mod", g)
 local z = SG.Modyfikatory:Invoke("czytaj", g)
-return js({ kuznia = m, zlozenie = z, ostatnie = workspace.Kuznia:GetAttribute("OstatnieModyfikatory") })''',
+local okD, DS = pcall(require, workspace.StanGracza.Moduly.DaneStanu)
+local sp = okD and type(DS) == "table" and DS.modyfikatory and DS.modyfikatory.sprzet
+return js({ kuznia = m, zlozenie = z, ostatnie = workspace.Kuznia:GetAttribute("OstatnieModyfikatory"),
+	mnozSprzetu = (sp and sp.mnoznik) or 1 })''',
     # D-269: walka z założoną bronią z kuźni — opis bohatera ze stanu gracza (mnożnik oceny obrażeń, rozrzut broni)
     # przechodzi przez prawdziwy silnik walki krainy (kopia w LasPasGra) bez błędu „nieznane pole”
     "walka": SRV + '''
@@ -305,9 +312,16 @@ def main():
             mk = (md.get("kuznia") or {}).get("mod") or {}
             zp = aw.get("modPrzed") or {}
             zz = md.get("zlozenie") or {}
+            # broń po założeniu = broń przed + mnożnik sprzętu (D-272) × (broń egzemplarza − broń kowala w slocie przed
+            # założeniem); dawniej (bez mnożnika) wystarczało: po − przed = wpis kuźni
+            kp = aw.get("kowalPrzed") if isinstance(aw.get("kowalPrzed"), dict) else {}
+            kw_przed = ((kp.get("Weapon") or {}).get("bron") or 0)
+            msp = md.get("mnozSprzetu") or 1
             ocen("K07 załóż → Modyfikatory", (za.get("wynik") or {}).get("ok") and za.get("zalozony") and "kuznia" in json.dumps(zz.get("zrodla"))
-                 and abs((zz.get("bron") or 0) - (zp.get("bron") or 0) - (mk.get("bron") or 0)) < 1e-9 and mk != {},
+                 and abs((zz.get("bron") or 0) - ((zp.get("bron") or 0) + msp * ((za.get("bronEgz") or 0) - kw_przed))) < 0.02
+                 and mk != {},
                  json.dumps({"poziom": aw.get("poziom"), "modKuzni": mk, "kowal": (md.get("kuznia") or {}).get("kowal"),
+                             "kowalPrzed": aw.get("kowalPrzed"), "bronEgz": za.get("bronEgz"), "mnozSprzetu": msp,
                              "bronPrzed": zp.get("bron"), "bronPo": zz.get("bron"), "zrodla": zz.get("zrodla")}, ensure_ascii=False))
             wl = luau("walka", "Server")
             mkz = (md.get("kuznia") or {}).get("mod") or {}

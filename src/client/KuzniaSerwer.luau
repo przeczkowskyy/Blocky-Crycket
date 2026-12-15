@@ -251,6 +251,21 @@ function K.kosztWykucia(wsad: { [string]: number }): (number?, string?)
 	return koszt, best
 end
 
+-- angielskie nazwy przedmiotów z katalogu okna Index (serwer kuźni ma nazwy robocze po polsku) — D-283, Karol 15.12
+local nazwyAng: { [string]: string }? = nil
+local function nazwaAng(id: any, zapas: any): any
+	if not nazwyAng then
+		local t = {}
+		for _, p in ipairs(Katalog.przedmioty or {}) do
+			if type(p.id) == "string" and type(p.nazwa) == "string" then
+				t[p.id] = p.nazwa
+			end
+		end
+		nazwyAng = t
+	end
+	return (if type(id) == "string" then (nazwyAng :: any)[id] else nil) or zapas
+end
+
 -- D-283, Karol 15.12: podgląd dla okna — stałe szanse rzadkości (z premią drzewka), procent Unique i przedmiot, który
 -- wskazuje wsad przy rzucie Common (`podglad`: nazwa, ikona, poziom, ile przedmiotów na szczeblu, następny i szansa
 -- na niego). Rodzaj „Weapon” pyta o slot broni (tarcza Wojownika ma własną drabinę). Odmowa serwera (za mało sztuk,
@@ -265,6 +280,8 @@ function K.podglad(rodzaj: string, wsad: { [string]: number }): any
 	if type(pg) == "table" then
 		pg.ikona = if type(pg.ikona) == "string" and pg.ikona ~= "" then pg.ikona else IkonyPrzedmiotow[pg.id]
 		pg.ikonaNastepnego = if pg.nastepny then IkonyPrzedmiotow[pg.nastepny] else nil
+		pg.nazwa = nazwaAng(pg.id, pg.nazwa)
+		pg.nazwaNastepnego = if pg.nastepny then nazwaAng(pg.nastepny, pg.nazwaNastepnego) else nil
 	end
 	return { ok = true, szanse = szanseOkna(w.szanse), podglad = if type(pg) == "table" then pg else nil, kraina = w.kraina,
 		koszt = w.koszt, szansaWyzej = w.szansaWyzej, gwarancja = w.gwarancja }
