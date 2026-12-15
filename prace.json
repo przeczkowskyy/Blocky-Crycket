@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T18:01:06+01:00",
+ "aktualizacja": "2026-12-15T18:13:12+01:00",
  "prace": [
   {
    "id": "jajka-candy",
@@ -65,25 +65,6 @@
     "B&C/Produkcja/Playtest*",
     "src/client/**",
     "swiat/postacie/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "sekretny-kamien",
-   "tytul": "Sekretny kamien za kamieniem powrotu",
-   "stan": "w_toku",
-   "start": "2026-12-15T17:57:53+01:00",
-   "koniec_szacowany": "2026-12-15T19:57:53+01:00",
-   "aktualizacja": "2026-12-15T17:57:53+01:00",
-   "obszary": [
-    "swiat/sekret_lasu",
-    "swiat/las_pas_gra",
-    "swiat/stan_gracza",
-    "swiat/bizuteria/zrodla/SerwerBizuterii.server.luau",
-    "tools/publikacja_bc.json",
-    "studio:SekretLasu",
-    "mapa:las"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
