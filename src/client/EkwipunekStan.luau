@@ -55,6 +55,9 @@ export type Definicja = {
 }
 
 local Stan = {}
+-- sloty (nazwa bez „Slot_”), w których kowal ma w stroju przedmiot, a EQ trzyma tam egzemplarz kuźni albo biżuterię
+-- (Stan.zKowala) — synchronizacja EQ (KuzniaSerwer) wysyła dla nich strój jeszcze raz i czyści wpis
+Stan.strojDoPoprawy = {} :: { [string]: boolean }
 
 -- Okno Candy Sky (D-255, Paweł 8.12.2026): plecak ma cztery zakładki boczne — broń, pancerz, naszyjnik (biżuteria)
 -- i torbę na resztę — każda ze STRONY stron po 18 slotów (siatka 6 × 3). Wcześniej (26.11): ITEMS i OTHERS po 25.
@@ -638,7 +641,21 @@ function Stan.zKowala(oferta: { any })
 		end
 		local gdzie, a = gdzieJest(w.id)
 		local slotEq = "Slot_" .. w.slot
-		if w.stan == "zalozone" then
+		-- playtest #38 (Paweł 15.12.2026: po ponownym wejściu „zdjęło założone przedmioty i założyło jakieś słabe”):
+		-- egzemplarz kuźni albo biżuteria w slocie wygrywa z „zalozone” kowala. Strój przymierzalni (StrojProba_<klasa>)
+		-- nie ma zapisu, więc po wejściu kowal zakłada w nim WSZYSTKIE posiadane przedmioty i oferta mówi „zalozone” także
+		-- tam, gdzie leży założony egzemplarz kuźni; to samo po łupie kowala w slocie, który w stroju był pusty (zajmował
+		-- go egzemplarz). Wypchnięty egzemplarz synchronizacja EQ zdejmowała potem na serwerze kuźni (zapis profilu).
+		-- Teraz przedmiot kowala idzie do plecaka, a slot trafia do Stan.strojDoPoprawy — KuzniaSerwer wyśle wtedy
+		-- przymierzalni jeszcze raz „zdejmij” dla tego slotu.
+		local tam0 = Stan.equip[slotEq]
+		if w.stan == "zalozone" and tam0 ~= nil and tam0 ~= w.id and (wykute[tam0] ~= nil or bizuteria[tam0] ~= nil) then
+			Stan.strojDoPoprawy[w.slot] = true
+			if gdzie == nil then
+				Stan.doPlecaka(w.id)
+			end
+			zmienione = true
+		elseif w.stan == "zalozone" then
 			if not (gdzie == "equip" and a == slotEq) then
 				wyjmij(w.id)
 				local tam = Stan.equip[slotEq]

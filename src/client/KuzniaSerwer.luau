@@ -393,10 +393,26 @@ local function gdzieWEq(Stan: any, uid: string): string?
 	return nil
 end
 
+-- Profil gracza jeszcze się wczytuje (atrybut StanGraczaWczytany = false, serwer kuźni odpowiada „nieczynna”). Po
+-- ponownym wejściu blokada poprzedniej sesji to nawet ok. 45 s z ponowieniami, a okno kuźni próbuje tylko 10 × 3 s —
+-- potem EQ ruszało bez egzemplarzy kuźni (#38). Czekamy na koniec wczytania, najwyżej CZEKAJ_NA_PROFIL s.
+local CZEKAJ_NA_PROFIL = 120
+local function profilSieWczytuje(): boolean
+	local gracz = game:GetService("Players").LocalPlayer
+	return gracz ~= nil and gracz:GetAttribute("StanGraczaWczytany") == false
+end
+
 -- wczytuje egzemplarze serwera do EQ: każdy w plecaku albo — gdy założony — w swoim slocie
 function K.wczytajDoEkwipunku(Stan: any): boolean
 	stanEq = Stan
 	local st = K.stan()
+	if not st.ok and profilSieWczytuje() then
+		local t0 = os.clock()
+		while profilSieWczytuje() and os.clock() - t0 < CZEKAJ_NA_PROFIL do
+			task.wait(1)
+		end
+		st = K.stan()
+	end
 	if not st.ok then
 		return false
 	end
@@ -497,6 +513,12 @@ function K.synchronizujEkwipunek(Stan: any, napis: ((string) -> ())?)
 				local id = Stan.equip["Slot_" .. slot]
 				local uid = if id and egzPoUid[id] then id else nil
 				local chceKowala = idKowala(id) or ""
+				-- kowal ma w stroju przedmiot, którego Stan.zKowala nie wpuścił do slotu z egzemplarzem (#38) — slot jeszcze raz
+				local doPoprawy = Stan.strojDoPoprawy
+				if doPoprawy and doPoprawy[slot] then
+					doPoprawy[slot] = nil
+					wyslanyStroj[slot] = nil
+				end
 				-- 1) strój kowala: przedmiot kowala albo pusto (egzemplarz kuźni zastępuje go w walce)
 				if klasa and wyslanyStroj[slot] ~= chceKowala then
 					local w = if chceKowala ~= "" then zmienStroj("zaloz", klasa, chceKowala) else zmienStroj("zdejmij", klasa, slot)

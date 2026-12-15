@@ -156,12 +156,20 @@ function B.start(Stan: any)
 		if not RS:WaitForChild("Bizuteria", 60) then
 			return
 		end
-		-- zapis gracza wczytuje się chwilę po wejściu: kilka prób, aż serwer odpowie
-		for _ = 1, 10 do
+		-- zapis gracza wczytuje się chwilę po wejściu: kilka prób, aż serwer odpowie. Dopóki profil się wczytuje
+		-- (StanGraczaWczytany = false; po ponownym wejściu blokada poprzedniej sesji to nawet ok. 45 s), próby się nie
+		-- liczą — najwyżej 120 s (#38: wcześniej po 10 × 3 s biżuteria w ogóle nie wracała do EQ)
+		local gracz = game:GetService("Players").LocalPlayer
+		local t0 = os.clock()
+		local proby = 0
+		while proby < 10 do
 			local w = wolaj("stan")
 			if w.ok then
 				B.zeStanu(w)
 				return
+			end
+			if not (gracz and gracz:GetAttribute("StanGraczaWczytany") == false and os.clock() - t0 < 120) then
+				proby += 1
 			end
 			task.wait(3)
 		end

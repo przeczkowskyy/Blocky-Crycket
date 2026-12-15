@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#38 założone przedmioty po ponownym wejściu — poprawka w kodzie)
+- **Przyczyna:** strój przymierzalni kowala nie ma zapisu, więc po wejściu kowal zakłada w nim wszystkie posiadane przedmioty. Jego oferta („założone”) wypychała wtedy w EQ założony egzemplarz kuźni do plecaka, a synchronizacja EQ wysyłała kuźni „zdejmij”, które trafiało do zapisu. To samo działo się po łupie kowala w slocie z egzemplarzem. Do tego okna kuźni i biżuterii poddawały się po 30 s, choć wczytanie profilu po ponownym wejściu trwa nawet około 45 s.
+- **Zmiany:** `src/client/EkwipunekStan.luau` (`Stan.zKowala` nie rusza egzemplarza kuźni ani biżuterii w slocie, nowe pole `Stan.strojDoPoprawy`), `src/client/KuzniaSerwer.luau` (ponowne „zdejmij” stroju dla takiego slotu; czekanie na `StanGraczaWczytany`, najwyżej 120 s), `src/client/BizuteriaEkwipunek.luau` (próby nie liczą się, dopóki profil się wczytuje). Nowy test w Studio: `tools/studio/test_eq_ponowne_wejscie.luau`. Ta sama kolejność sprawdzona też bez Studio, interpreterem `tools/walka/luau_mini.py`: stary kod 6 błędów, nowy 0.
+- **Wdrożone w Studio** (`EkwipunekStan`, `KuzniaSerwer`, `BizuteriaEkwipunek`, porównane z HEAD) i sprawdzone: test kolejności w Edit WSZYSTKO OK; w Play łup kowala w slocie z wykutą tarczą nie wypycha jej. Prawdziwe ponowne wejście z zapisem — do potwierdzenia na playteście.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#38).
+
 ## 2026-12-15 · Claude Code u Pawła (#23 sprzedaż za Rybki i MULTI SELL w EQ — D-277)
 - **Serwery (druga sesja):** `swiat/kuznia` i `swiat/bizuteria` — akcja `sprzedaj` (cennik B, blokady, potwierdzenie, limit 40 sztuk i 100 000 Rybek), pola `cena` i `potwierdz` w widokach, polecenie testowe kuźni `daj_przedmiot`; `swiat/stan_gracza` — źródła przychodu `Kuznia` i `Bizuteria` (w Studio podmieniony tylko moduł `DaneStanu`). Testy: kuźnia 23, biżuteria 19, stan gracza 62, poradnik 18.
 - **Okno EQ:** `src/client/SprzedazEQ.luau` (nowy) — MULTI SELL, czerwony X, suma Rybek, SELL / CONFIRM / CANCEL, lot Rybek do licznika; `EquipmentPanelClient.client.luau` (tryb zaznaczania zamiast przeciągania, SELL w menu kołowym z ceną), `EkwipunekStan.luau` (`cena`, `potwierdz`), `CandyRama.luau` (licznik Rybek prowadzony przez animację), `KuzniaSerwer.luau`.
