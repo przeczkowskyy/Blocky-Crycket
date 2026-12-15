@@ -41,6 +41,16 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Pułapka narzędzia:** `execute_luau` po zakończeniu przywraca typ kamery z chwili startu polecenia. Polecenie rozciągnięte przez koniec scenki zostawia kamerę nieruchomą — wygląda jak błąd gry, a nim nie jest (możliwe źródło zagadki ze strażnika w `KlientTeleportu`, 11.12).
 - Pliki: `src/client/WyklucieCandy.luau` (nowy), `src/client/JajkoKoroweClient.client.luau`, `src/server/JajkoKorowe.server.luau`, `swiat/jajka_candy/` (`eksport.py`, `wdroz.py`, `modele/`, `studio/`, `testy/`, PROJEKT.md), `assets/manifest.json`. Notatki: [[Playtest 2026-12-13 — uwagi Pawła]], [[Zadania]], `DOKUMENTACJA.md`.
 
+## 2026-12-16 ok. 01:00 · Claude Code u Pawła (Pustynia: poprawki struktur pasa, runda 2)
+- **Paweł (czat):** „to popraw to trzeba” — druga runda na słabe miejsca z rundy 1 (Fable, offline).
+- **Whirl Flats:** posadzki zagród to błękitne panwie solne, różowa skorupa między nimi; Trakt ΔL* 8,8 do panwi i 16,4 do skorupy; trzy miejsca z kryształami soli i kałużą solanki. **Do oceny:** błękit może się czytać jako woda lub lód.
+- **Zagrody:** krawężnik 1,0 w dwóch kolorach, większe pralinki, 45 wysokich kęp za brzegiem, znaki 1,4× większe.
+- **Piramida:** 6 stopni, bok 40, wys. 44,5 ze świątynką, rama okna z dwóch butte — wyraźny landmark z Whirl Flats i sprzed łuku.
+- **Kulisy:** pierwszy rząd w trzech wariantach skał, małe hoodoo na skraju; ujęcie wąwozu z łukiem jako ramą; Balon, Kaktus-Olbrzym i Klepsydra dopracowane.
+- **Liczby:** 9 441 → 10 369 części (limit 12 000; po przycinarce ok. 5 313), kule 3 366, walce 2 780; `sprawdz.py` 0 błędów. Plansza: `swiat/pustynia_pas/podglad/przed_po_2.jpg`.
+- **Nadal słabe:** środek zagród płaski, krawężnik z daleka cienki, „mesa rozłupana” z bliska jak pudło, 869 części ponad cel 9 500.
+- Pliki: `swiat/pustynia_pas/*`. Notatki: [[Pustynia — plan krainy (propozycja)]].
+
 ## 2026-12-16 ok. 00:10 · Claude Code u Pawła (Pustynia: skill budowania map i poprawki struktur pasa, runda 1)
 - **Paweł (czat):** „wykonaj poprawki, żeby było jak najlepiej… popraw struktury np. piramidę, skorzystaj z poradników/forów budowania map w Roblox, żeby wyrobić sobie skilla do takich map”. Pytanie Pawła „czy nie mamy 5 stref na pas, a nie 7?” — tak: 5 stref walki jak w Dżungli (Rolling Dunes, Whirl Flats, Cactus Canyon po 3 kojce, Sphinx Ruins z rzadkim, Hourglass Ring ze Strażnikiem); Oaza i przedbramie to strefy spokoju.
 - **Nowy skill `budowanie-map`** (`.claude/skills/budowanie-map/`): kompozycja pasa z oczu gracza na telefonie, przepisy na struktury z naszych brył (piramida, łuk, 5 sylwetek skał, zagroda, brama, posąg, kępy), antywzorce, budżet części, narzędzia `zblizenie.py` i `kontrast.py`, źródła (Creator Hub, DevForum, poradniki level designu).

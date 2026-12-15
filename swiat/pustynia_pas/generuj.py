@@ -35,7 +35,7 @@ from swiat.pustynia_pas import kontekst, kulisy, miejsca, plan as plan_pustyni, 
 from swiat.pustynia_pas.kontekst import D, KONTENER, PALETA, U_MAX, U_MIN, Pustynia, ZasadyPustyni  # noqa: E402
 
 LIMIT = 12000
-CEL = 9000
+CEL = 9500
 PRZEZROCZYSTE_MAX = 30
 KULE_MAX = 4500          # Dżungla miała sufit 300 PRZED stylem; tu kule są stylem (korony, kaktusy, kamyki) — patrz README
 NEON_MAX = 300
@@ -250,6 +250,7 @@ def generuj(ziarno=15):
         miejsca.kanal_i_brod(s, K, Z)
         stat["kojce"] = miejsca.kojce(s, K, Z)
         miejsca.domy(s, K, Z)
+        stat["oddechy"] = miejsca.oddechy_soli(s, K, Z)
         stat["zagrody"] = miejsca.zagrody(s, K, Z)
         miejsca.przedbramie(s, K)
         miejsca.zapowiedz_gor(s, K, Z)
@@ -288,8 +289,8 @@ def main():
           % (stat["trakt_odcinkow"], stat["detale_traktu"], stat["lampiony"], stat["drobiazgi"], stat["zmarszczki"], stat["kojce"]))
     print("WARIANTY SKAŁ KULIS (lewa potem prawa strona, wzdłuż pasa): %s; wypełniacze przerw %d, bez miejsca %d"
           % (ks.get("warianty", ""), ks.get("wypelniacz", 0), ks.get("bez_miejsca", 0)))
-    print("ZAGRODY: " + ", ".join("%s %d" % kv for kv in stat["zagrody"].items()) + "; skorupa soli %d krawędzi; Skalny Łuk: wznios spodu %s"
-          % (stat["skorupa"], getattr(K, "luk_wznios", "?")))
+    print("ZAGRODY: " + ", ".join("%s %d" % kv for kv in stat["zagrody"].items()) + "; skorupa soli %d krawędzi; oddechy soli %d (kandydatów %d); Skalny Łuk: wznios spodu %s; piramida %.1f"
+          % (stat["skorupa"], stat["oddechy"], getattr(K, "oddechy_kand", 0), getattr(K, "luk_wznios", "?"), getattr(K, "piramida_wys", 0.0)))
     print("OZDOBY PRZEGRÓD: " + ", ".join("%s %d" % kv for kv in stat["ozdoby"].items()))
     print("STYL CANDY: materiał gładki nadany %d częściom, przemalowane na kolory jasnego miasteczka: %d" % stat["wykonczenie"])
     znaczniki(s, K, os.path.join(TU, "znaczniki.json"), {"czesci": len(s.czesci), "na_odcinek": od, "na_grupe": gl})

@@ -84,9 +84,9 @@ KOLORY_PUSTYNI = {
     "pu_zloto": "FFD24A",           # złoto słońca (plan), piasek klepsydry
     "pu_czerwien": "F0605A",        # paski namiotów (jak cukierki)
     "pu_biel": "FFFFFF",            # paski namiotów, kolce-kropki kaktusów
-    "pu_sol": "EFD1CF",             # niecka solna — przyciemniona 15.12 (L* 86,2; było FDEDE6 = 94,8): Trakt L* 95,6 → ΔL* 9,4
+    "pu_sol": "C9DCEA",             # panwie solne = ziemia zagród Whirl Flats — lodowy błękit soli (runda 2; L* 86,8): Trakt L* 95,6 → ΔL* 8,8
     "pu_sol_jasna": "FDEDE6",       # jasne kry i skorupa soli na ciemniejszej niecce
-    "pu_sol_zagroda": "E8B9C2",     # ziemia zagród Whirl Flats — przygaszony róż soli, o ok. 6 L* ciemniejszy od niecki
+    "pu_sol_zagroda": "F2B3C6",     # różowa skorupa soli między panwiami i płaty skorupy w panwiach (L* 79,2; panew 86,8 → ΔL* 7,6, inna barwa)
     "pu_sol_brzeg": "E09BB0",       # zewnętrzny stopień brzegu zagród soli
     "pu_piasek_brzeg": "DCAB6E",    # zewnętrzny stopień brzegu zagród Rolling Dunes
     "pu_koral_brzeg": "E19585",     # zewnętrzny stopień brzegu zagród Cactus Canyon

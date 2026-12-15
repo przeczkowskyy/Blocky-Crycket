@@ -348,22 +348,24 @@ Razem ok. 2–3 tygodnie pracy agentów, z czego najwięcej zajmują modele. Pas
 *Stan na 15.12.2026, agent Pawła. To szkic offline do obejrzenia, nie decyzja: w Studio nic nie jest zbudowane, status notatki zostaje `propozycja`.*
 
 - **Co jest:** pakiet `swiat/pustynia_pas/` (plan, generator, kontrola, podglądy) zrobiony na wzór Dżungli-pasa. Układ to Dżungla przesunięta o 940 st (u 2814–3760), więc przycinarka Karola może go skrócić tak samo jak poprzednie krainy.
-- **Liczby:** 9 441 części (Dżungla 9 305; przed poprawkami struktur 9 348), kontrola 0 błędów i 1 ostrzeżenie (wymiary potworów to szacunek, bo modeli jeszcze nie ma). Próba skrócenia w pamięci dała 4 955 części i 25 s biegu od przybycia do bramy.
+- **Liczby:** 10 369 części (Dżungla 9 305; szkic 9 348, po rundzie 1 poprawek 9 441), kontrola 0 błędów i 1 ostrzeżenie (wymiary potworów to szacunek, bo modeli jeszcze nie ma). Próba skrócenia w pamięci dała 5 313 części i 25 s biegu od przybycia do bramy.
 - **Poprawki struktur (15.12.2026):** piramida schodkowa z gzymsami, schodami i świątynką oraz okno w kulisach, żeby było ją widać z Traktu; Skalny Łuk jako prawdziwy łuk z segmentów; kulisy w pięciu wariantach sylwetki zamiast jednakowych wież; zagrody walki ze schodkowym brzegiem, pralinkami, znakiem i płotkiem (place walki r 12 puste); ciemniejsza sól w Whirl Flats, na której widać Trakt; dopracowane Posągi Kotów i filary bramy. Przed i po: `swiat/pustynia_pas/podglad/przed_po.jpg`.
+- **Poprawki, runda 2 (16.12.2026):** Whirl Flats ma błękitne panwie solne w zagrodach i różową skorupę między nimi (strefa przestała być jedną różową plamą), trzy miejsca z kryształami soli i kałużą solanki przy Trakcie; zagrody dostały krawężnik z pralinkami, wysokie kępy za brzegiem i większe znaki; piramida jest wysoka (44,5) i ma ramę w kulisach; pierwszy rząd kulis ma skały w wariantach; dopracowane Balon, Kaktus-Olbrzym i Klepsydra. Przed i po: `swiat/pustynia_pas/podglad/przed_po_2.jpg`.
 - **Styl:** pierwsza kraina rysowana od razu w Candy Sky (pastele, kule i walce, gładki materiał), bez przeróbki po fakcie. Ściąga stylu dla następnych krain: `swiat/pustynia_pas/STYL_CANDY.md`.
 - **Podglądy:** `swiat/pustynia_pas/podglad/plansza.jpg` (wszystko na jednej planszy), `gora_strefy.jpg` (rzut z góry ze strefami) i sześć ujęć. To rysunek z brył, nie wygląd z Roblox.
 - **Potwory:** tylko miejsca (pętle, domy, plac Strażnika). Modeli, danych walki, ikon i petów ten szkic nie obejmuje.
 
 Odstępstwa od opisu wyżej:
 - **Wielka Klepsydra stoi z boku areny** (u 3728, v 27; wysokość 34), nie w jej środku, bo środek to plac walki Strażnika i musi być pusty. W środku jest płaska mozaika zegara słonecznego.
-- **Piramida jest mniejsza i bliżej** (bok 36, wysokość ok. 33 ze świątynką, lewe kulisy; w pliku planu nadal zapisane 32 × 48), bo części pasa muszą się mieścić w 90 st od osi, a przy tych proporcjach czyta się jak piramida, nie wieża. Daleka, wielka piramida wymaga dalekiego tła, które robi Karol.
+- **Piramida stoi bliżej niż w opisie** (lewe kulisy; bok 40, wysokość 44,5 ze świątynką — w pliku planu nadal zapisane 32 × 48), bo części pasa muszą się mieścić w 90 st od osi. Daleka, wielka piramida wymaga dalekiego tła, które robi Karol.
 - **Kamień Powrotu i stanowisko jajka** mają wymiary i punkty E jak w poprzednich krainach, ale własny wygląd z piaskowca.
 - **Zagrody mają kształt koniczyny**, nie fasolki: place walki wokół węzłów pętli pokrywają prawie całą zagrodę, więc brzeg i ozdoby stoją dopiero za nimi.
-- **Słabe miejsca do oceny w Roblox:** Whirl Flats jest bardzo różowa (posadzka zagród zajmuje większość pola), zagrody z oczu gracza są dość płaskie, piramida z Traktu jest niska i szeroka.
+- **Whirl Flats ma błękitne panwie solne zamiast biało-różowej soli** z opisu wyżej: biała sól nie da kontrastu z kremowym Traktem. To propozycja do oceny, nie decyzja.
+- **Słabe miejsca do oceny w Roblox:** środek zagród nadal jest płaski (plac walki musi być pusty), kryształy soli stoją w środku zagród Whirl Flats, części jest więcej niż własny cel 9 500.
 
 Przed budową w Studio (nic z tego nie jest zrobione):
 - usunąć zapowiedź Pustyni z końca Dżungli (`ZapowiedzPustyni` i grupę `Koniec` dalekiego tła),
 - dopisać Pustynię do `swiat/biomy/wymiary_pasa.json` i dać przycinarce gałąź „kraina w stylu własnym, bez stylów low poly i Candy” (pliki Karola, szkic ich nie zmienia),
-- zmierzyć na telefonie koszt 3 406 kul w długim projekcie (krótka mapa ma ich 1 616).
+- zmierzyć na telefonie koszt 3 366 kul w długim projekcie (krótka mapa ma ich 1 622).
 
 Szczegóły: `swiat/pustynia_pas/README.md`.

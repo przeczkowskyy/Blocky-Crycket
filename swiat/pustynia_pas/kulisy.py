@@ -34,23 +34,23 @@ PAL, KAK, OPU, BEZ, MES, SKA, KRY, KOL, OBE, SOS, GOR = ("palma", "kaktus", "opu
 # zestaw na odcinek: przód (rodzina, waga, skala), krok przodu, skraj (rodzina, waga), drugi rząd i głąb (rodzina, waga),
 # kolor wydm, kolory mes
 ZESTAW = {
-    "wejscie": {"przod": [(PAL, 5, (0.9, 1.15)), (MES, 1, (0.85, 1.0)), (KAK, 1, (1.2, 1.5)), (BEZ, 2, (0.8, 1.0))], "krok": 7.5,
+    "wejscie": {"przod": [(PAL, 5, (0.9, 1.15)), (MES, 2, (0.85, 1.0)), (KAK, 1, (1.2, 1.5)), (BEZ, 2, (0.8, 1.0))], "krok": 7.5,
                 "skraj": [("kwiatki", 3), ("trawa", 3), ("krzaczek", 1), ("kulka", 1)], "drugi": [(BEZ, 3), (PAL, 3), (MES, 2)],
                 "glab": [(MES, 2), (BEZ, 3)], "wydma": "pu_piasek", "mesa": rosliny.WARSTWY},
-    "kulnica": {"przod": [(BEZ, 5, (0.8, 1.05)), (KAK, 2, (1.2, 1.6)), (MES, 1, (0.85, 1.0)), (PAL, 1, (0.9, 1.05))], "krok": 7.5,
-                "skraj": [("krzaczek", 3), ("kulka", 2), ("kamyki", 2), ("kwiatki", 2), ("kula", 2)], "drugi": [(BEZ, 5), (MES, 2)],
+    "kulnica": {"przod": [(BEZ, 3, (0.8, 1.05)), (KAK, 2, (1.2, 1.6)), (MES, 3, (0.85, 1.0)), (PAL, 1, (0.9, 1.05))], "krok": 7.5,
+                "skraj": [("krzaczek", 3), ("kulka", 2), ("kamyki", 2), ("kwiatki", 2), ("kula", 2), ("hoodoo", 2)], "drugi": [(BEZ, 5), (MES, 2)],
                 "glab": [(BEZ, 3), (MES, 2)], "wydma": "pu_piasek", "mesa": rosliny.WARSTWY},
-    "wirowisko": {"przod": [(KRY, 4, (1.6, 2.6)), (BEZ, 2, (0.8, 1.0)), (MES, 1, (0.85, 1.0))], "krok": 7.5,
-                  "skraj": [("krysztalek", 3), ("kamyki_soli", 2), ("krzaczek_soli", 1), ("kwiatki", 1)], "drugi": [(KRY, 2), (BEZ, 3), (MES, 1)],
-                  "glab": [(MES, 2), (BEZ, 2)], "wydma": "pu_sol", "mesa": ("pu_sol_roz", "pu_lila_jasna", "pu_sol_roz_ciemny", "pu_smietana", "pu_lila")},
+    "wirowisko": {"przod": [(KRY, 3, (1.6, 2.6)), (BEZ, 1, (0.8, 1.0)), (MES, 3, (0.85, 1.0))], "krok": 7.5,
+                  "skraj": [("krysztalek", 3), ("kamyki_soli", 2), ("krzaczek_soli", 1), ("kwiatki", 1), ("hoodoo", 2)], "drugi": [(KRY, 2), (BEZ, 3), (MES, 1)],
+                  "glab": [(MES, 2), (BEZ, 2)], "wydma": "pu_sol_jasna", "mesa": ("pu_sol_roz", "pu_lila_jasna", "pu_sol_roz_ciemny", "pu_smietana", "pu_lila")},
     "wawoz": {"przod": [(KAK, 3, (1.1, 1.5)), (OPU, 2, (1.0, 1.3)), (SKA, 2, (0.8, 1.1))], "krok": 9.0,
-              "skraj": [("kulka", 3), ("kwiatki", 2), ("kamyki", 2), ("trawa_mieta", 1)], "drugi": [(MES, 5), (BEZ, 1)],
+              "skraj": [("kulka", 3), ("kwiatki", 2), ("kamyki", 2), ("trawa_mieta", 1), ("hoodoo", 1)], "drugi": [(MES, 5), (BEZ, 1)],
               "glab": [(MES, 4), (BEZ, 1)], "wydma": "pu_koral_jasny", "mesa": rosliny.WARSTWY},
     "ruiny": {"przod": [(KOL, 3, (1.3, 1.7)), (OBE, 1, (0.9, 1.2)), (PAL, 2, (0.9, 1.1)), (MES, 1, (0.85, 1.0)), (SKA, 1, (0.9, 1.2))], "krok": 7.5,
               "skraj": [("kwiatki", 2), ("kamyki", 2), ("trawa", 2), ("urna", 1)], "drugi": [(MES, 2), (BEZ, 2), (KOL, 1)],
               "glab": [(MES, 3), (BEZ, 1)], "wydma": "pu_ochra_jasna", "mesa": ("pu_ochra", "pu_ochra_jasna", "pu_koral_jasny", "pu_kafel_krem", "pu_herbatnik")},
-    "krag": {"przod": [(OBE, 2, (0.9, 1.3)), (KOL, 1, (1.3, 1.6)), (MES, 2, (0.85, 1.0)), (BEZ, 2, (0.8, 1.0))], "krok": 7.5,
-             "skraj": [("kamyki_lila", 2), ("kwiatki", 2), ("kulka", 1)], "drugi": [(MES, 3), (BEZ, 2)], "glab": [(MES, 3), (BEZ, 1)],
+    "krag": {"przod": [(OBE, 2, (0.9, 1.3)), (KOL, 1, (1.3, 1.6)), (MES, 3, (0.85, 1.0)), (BEZ, 1, (0.8, 1.0))], "krok": 7.5,
+             "skraj": [("kamyki_lila", 2), ("kwiatki", 2), ("kulka", 1), ("hoodoo", 2)], "drugi": [(MES, 3), (BEZ, 2)], "glab": [(MES, 3), (BEZ, 1)],
              "wydma": "pu_lila_jasna", "mesa": ("pu_lila", "pu_koral_jasny", "pu_lila_jasna", "pu_koral", "pu_smietana")},
     "przedbramie": {"przod": [(PAL, 1, (0.9, 1.05)), (MES, 2, (0.85, 1.0)), (SOS, 2, (1.0, 1.3)), (BEZ, 1, (0.8, 1.0))], "krok": 7.5,
                     "skraj": [("kwiatki", 2), ("kamyki", 1), ("trawa", 1)], "drugi": [(MES, 2), (BEZ, 2), (SOS, 1)], "glab": [(MES, 2), (GOR, 1)],
@@ -62,7 +62,7 @@ ZESTAW = {
 STREFA = {
     "wejscie": (("pu_ochra", "pu_koral_jasny"), 12.0, "pu_smietana", [(PAL, 3), (BEZ, 2)]),
     "kulnica": (("pu_ochra", "pu_koral"), 12.5, "pu_smietana", [(BEZ, 1)]),
-    "wirowisko": (("pu_sol_roz", "pu_lila"), 13.0, "pu_biel", [(KRY, 2), (BEZ, 2)]),
+    "wirowisko": (("pu_sol_roz_ciemny", "pu_sol_jasna"), 13.0, "pu_lila", [(KRY, 2), (BEZ, 2)]),
     "wawoz": (("pu_koral", "pu_lila"), 19.0, "pu_smietana", [(BEZ, 1)]),
     "ruiny": (("pu_herbatnik", "pu_ochra_jasna"), 14.0, "pu_turkus_jasny", [(KOL, 2), (BEZ, 1), (PAL, 1)]),
     "krag": (("pu_lila", "pu_koral_jasny"), 15.0, "pu_smietana", [(BEZ, 2), (OBE, 1)]),
@@ -75,7 +75,7 @@ for _o, (_para, _hb, _akc, _wyp) in STREFA.items():
 # M mała (przed drugim rzędem), H grupa hoodoo, „-” przerwa 12–14 st (piasek, najwyżej niska wydma) — (rola, krok dalej)
 RYTM = (("D", 18.0), ("S", 13.0), ("M", 9.0), ("-", 14.0), ("H", 15.0), ("S", 13.0), ("-", 12.0), ("D", 18.0), ("H", 15.0), ("M", 9.0),
         ("-", 14.0), ("S", 13.0))
-PIRAMIDA_BOK, PIRAMIDA_WYS, PIRAMIDA_RY = 36.0, 25.0, -20.0
+PIRAMIDA_BOK, PIRAMIDA_WYS, PIRAMIDA_RY, PIRAMIDA_DV = 40.0, 31.0, -14.0, -1.5
 OKNO_PIRAMIDY = 50.0          # |u − u piramidy| po lewej: nic w kulisach wyższego niż połowa piramidy
 ZAMIAST = {"kanal_oazy": "wejscie", "solny_brod": "wirowisko", "skalny_luk": "wawoz", "schody_swiatyni": "ruiny", "brama_kotow": "ruiny",
            "brama_dzungli": "wejscie"}
@@ -114,16 +114,22 @@ def rzecz(s, rnd, rodzina, pos, k, z, lekka=False, rzad=0):
         return r
     if rodzina == MES:                                        # przód: mała skała z nawisem albo pojedynczy hoodoo
         ku = 1.0 if pos[2] < 0 else -1.0
-        if rnd.random() < 0.5:
+        if rnd.random() < 0.34:
             wys = rnd.uniform(7.0, 10.0) * k
             struktury.skala_nawis(s, rnd, pos, wys * 0.8, wys, z["para"], ku=ku, kolizja=True, krople=not lekka)
             return wys * 0.6
-        wys = rnd.uniform(8.0, 12.0) * k
-        struktury.hoodoo(s, rnd, pos, wys / 7.0, wys, z["para"], kolizja=True)
-        return wys / 4.5
-    if rodzina == SKA:
-        rosliny.skala_tort(s, rnd, pos, k, ry)
-        return 2.6 * k
+        if rnd.random() < 0.5:
+            wys = rnd.uniform(8.0, 12.0) * k
+            struktury.hoodoo(s, rnd, pos, wys / 7.0, wys, z["para"], kolizja=True)
+            return wys / 4.5
+        wys = rnd.uniform(7.5, 10.5) * k
+        struktury.butte_schodki(s, rnd, pos, wys * 0.33, wys, z["para"], ku=ku, akcent=z["akcent"], kolizja=True)
+        return wys * 0.4
+    if rodzina == SKA:                                        # mały butte-schodki zamiast starej skały-tortu
+        ku = 1.0 if pos[2] < 0 else -1.0
+        wys = rnd.uniform(5.5, 8.0) * k
+        struktury.butte_schodki(s, rnd, pos, wys * 0.36, wys, z["para"], ku=ku, akcent=z["akcent"], kolizja=True)
+        return wys * 0.42
     if rodzina == KRY:
         kk = k * (1.0, 1.25, 1.5)[rzad]
         rosliny.krysztal_soli(s, rnd, pos, kk, n=4, neon=(not lekka) and rnd.random() < 0.3)
@@ -183,20 +189,21 @@ def _grupa(strona, u, rodzaj="Kulisy"):
 
 # =========================================================================== duże bryły kulis
 def piramida(s, K):
-    """Pastelowa Piramida w lewych kulisach (plan: tlo_punkty → u, v) według przepisu skilla budowanie-map
-    (struktury.piramida_candy): bok 36, pięć stopni do 25, ze świątynką ok. 33 — proporcja piramidy, nie wieży (plan
-    krainy mówi „bok 32, wys. 48”: przy podeście ≥ 0,7 × stopień tak smukła być nie może). Front ze schodami obrócony
-    o 20° ku wejściu do wąwozu (i przycinarka jej nie ściska). Ma „okno”: ściana wąwozu ma przed nią przerwę, a kulisy
-    po lewej w promieniu 50 st są niskie (kulisy._rytm, tlo). Bez kolizji."""
+    """Pastelowa Piramida w lewych kulisach (plan: tlo_punkty → u, v; odsunięta o 1,5 st w głąb, żeby róg podstawy nie
+    wchodził w pole gry) według przepisu skilla budowanie-map (struktury.piramida_candy), w rundzie 2 jako wysoka
+    sylwetka-landmark: bok 40, sześć stopni do 31, ze świątynką ok. 44,5 (plan krainy: „bok 32, wys. 48”). Front ze
+    schodami obrócony o 14° ku wejściu do wąwozu (i przycinarka jej nie ściska). Ma „okno”: ściana wąwozu ma przed nią
+    przerwę, kulisy po lewej w promieniu 50 st są niskie (kulisy._rytm, tlo), a końce przerwy zamykają dwa wysokie
+    butte-schodki — rama, która kadruje piramidę z Traktu. Bez kolizji."""
     t = K.P["tlo_punkty"][0]
-    u, v = t["u"], t["v"]
+    u, v = t["u"], t["v"] + PIRAMIDA_DV
     rnd = K.rnd_punkty
     with s.grupa("Tlo/Piramida"), s.uklad(pos=(u, 0.0, v), obrot=(0, PIRAMIDA_RY, 0)):
         wys, _, zf = struktury.piramida_candy(s, rnd, PIRAMIDA_BOK, PIRAMIDA_WYS)
     K.piramida_wys = wys
     K.zajmij(u, v, PIRAMIDA_BOK * 0.74)
     sn, cs = math.sin(math.radians(PIRAMIDA_RY)), math.cos(math.radians(PIRAMIDA_RY))
-    for d in (17.0, 21.0, 25.0):
+    for d in (19.0, 23.0):
         K.zajmij(u + d * sn, v + d * cs, 7.0)
     # styk z gruntem: kępy kaktusów-kulek i kamyki przy rogach frontu
     with s.grupa("Tlo/Piramida"), s.cechy(kolizja=False):
@@ -205,6 +212,15 @@ def piramida(s, K):
             pu, pv = u + x * cs + z_ * sn, v - x * sn + z_ * cs
             if abs(pv) > 38.8:
                 rosliny.kaktus_kulka(s, rnd, (pu, 0.0, pv), 0.9, male=2)
+    # rama okna: dwa wysokie butte-schodki na końcach przerwy w ścianie wąwozu
+    with s.grupa("Tlo/Piramida/Rama"):
+        for kand, H in ((((-31.0, -46.0), (-33.0, -47.5), (-29.0, -48.5), (-35.0, -46.5)), 20.0),
+                        (((30.0, -46.0), (32.0, -47.5), (28.0, -48.5), (34.0, -46.5)), 23.0)):
+            for du, vv in kand:
+                if K.wolne(u + du, vv, 4.0):
+                    struktury.butte_schodki(s, rnd, (u + du, 0.0, vv), 4.4, H, ("pu_koral", "pu_lila"), ku=1.0, akcent="pu_smietana")
+                    K.zajmij(u + du, vv, 5.2)
+                    break
 
 
 def sciany_wawozu(s, K, Z):
@@ -274,7 +290,7 @@ def mosty_linowe(s, K, Z):
         def bud(u=u, v1=v1, v2=v2, h=h, z=z, zn=zn):
             with s.grupa(_grupa(zn, u) + "/Most"), s.cechy(kolizja=False):
                 for uu, vv in ((u - 10.0, v1), (u + 10.0, v2)):
-                    rosliny.mesa_tort(s, rnd, (uu, 0.0, vv), 4.0, h - 0.8, 4, z["mesa"])
+                    struktury.butte_schodki(s, rnd, (uu, 0.0, vv), 4.6, h - 1.2, z["para"], 0.07, ku=-zn, akcent=z["akcent"], ozdoba=False)
                 a, b = (u - 7.0, h, v1), (u + 7.0, h, v2)
                 pts = []
                 for i in range(4):
@@ -368,9 +384,13 @@ def kulisy(s, K, Z):
             rodz = _losuj(rnd, z["skraj"])[0]
             v = zn * rnd.uniform(36.4, 39.8)
             if K.wolne(u, v, 0.9) and K.otwarcie_w(u, v, 1.0) is None:
-                def bud(u=u, v=v, rodz=rodz, zn=zn):
+                def bud(u=u, v=v, rodz=rodz, zn=zn, z=z):
                     with s.grupa(_grupa(zn, u)), s.cechy(kolizja=False):
-                        drobne(s, rnd, rodz, (u, 0.0, v))
+                        if rodz == "hoodoo":                 # mały hoodoo-grzyb (2,6–3,8) — sylwetka na samym skraju
+                            struktury.hoodoo(s, rnd, (u, 0.0, zn * max(abs(v), 37.9)), rnd.uniform(0.5, 0.7), rnd.uniform(2.6, 3.8),
+                                             z["para"], czubek=False)
+                        else:
+                            drobne(s, rnd, rodz, (u, 0.0, v))
                 if postaw(s, Z, bud):
                     K.zajmij(u, v, 0.9)
                     stat["skraj"] += 1
@@ -479,9 +499,15 @@ def _rytm(s, K, Z, zn, stat):
             wym = H * rnd.uniform(0.75, 0.9)
             v, rr, t = zn * (rnd.uniform(48.5, 53.0) + dalej), wym * 0.75, 0.07
         uu = None
-        for du, dv in ((0.0, 0.0), (5.0, 0.0), (0.0, 3.5), (-4.0, 2.0), (5.0, 4.5), (9.0, 1.5)):
-            if abs(v + zn * dv) + rr * 0.6 < 67.5 and not K.w_wodzie(u + du, rr * 0.5) and K.wolne(u + du, v + zn * dv, rr * 0.62):
-                uu, v = u + du, v + zn * dv
+        for sk in (1.0, 0.72, 0.55):                          # brak miejsca na pełną formę → ta sama sylwetka mniejsza
+            for du, dv in ((0.0, 0.0), (5.0, 0.0), (0.0, 3.5), (-4.0, 2.0), (5.0, 4.5), (9.0, 1.5), (-8.0, 0.5), (12.0, 0.0), (-6.0, 5.0),
+                           (12.0, 4.0), (0.0, 7.0), (-11.0, 3.0), (15.0, 2.0)):
+                if abs(v + zn * dv) + rr * sk * 0.6 < 67.5 and not K.w_wodzie(u + du, rr * sk * 0.5) \
+                        and K.wolne(u + du, v + zn * dv, rr * sk * 0.62):
+                    uu, v = u + du, v + zn * dv
+                    break
+            if uu is not None:
+                H, wym, rr = H * sk, wym * sk, rr * sk
                 break
         if uu is None:
             stat["bez_miejsca"] = stat.get("bez_miejsca", 0) + 1
@@ -555,7 +581,7 @@ def tlo(s, K, Z):
                     elif war == "A":
                         struktury.mesa_stol(s, rnd, p, wym, H, z["para"], 0.4, lekka=True, ku=-zn)
                     elif war == "B":
-                        struktury.butte_schodki(s, rnd, p, wym, H, z["para"], 0.4, lekka=True, ku=-zn)
+                        struktury.butte_schodki(s, rnd, p, wym, H, z["para"], 0.4, ku=-zn, akcent=z["akcent"], ozdoba=False)
                     elif war == "D":
                         struktury.mesa_rozlupana(s, rnd, p, wym, H, z["para"], 0.4, lekka=True, ku=-zn)
                     else:
