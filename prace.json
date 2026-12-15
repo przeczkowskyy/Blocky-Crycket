@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-15T18:42:22+01:00",
- "prace": []
+ "aktualizacja": "2026-12-15T20:13:25+01:00",
+ "prace": [
+  {
+   "id": "poradnik-obowiazkowy",
+   "tytul": "Poradnik obowiązkowy (D-282)",
+   "stan": "w_toku",
+   "start": "2026-12-15T20:13:25+01:00",
+   "koniec_szacowany": "2026-12-15T21:53:25+01:00",
+   "aktualizacja": "2026-12-15T20:13:25+01:00",
+   "obszary": [
+    "swiat/poradnik",
+    "B&C/Gra/Poradnik v2*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
