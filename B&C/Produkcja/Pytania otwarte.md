@@ -2318,7 +2318,9 @@ Gra: bc
 Szczegóły: cała propozycja (33 sztuki, liczby, łączenie duplikatów +1…+5 także dla broni, dwie wersje scenki) w [[Biżuteria — szkatułki, lista i łączenie duplikatów]]. Zdanie agenta (D-114): (b) — zostaje pomysł Pawła i powód Karola, żeby wracać do Strażników. Waluta szkatułek tylko Rybki; za Diamenty albo Robux to płatne losowanie (`PolicyService`, osobna decyzja). Zmienię zdanie, jeśli Strażnicy dostaną inny stały łup, który wystarczy jako powód powrotu.
 **Odpowiedź:**
 - Paweł (czat z agentem, 2026-12-11): przyjął całą propozycję z poprawkami agenta („dobra akcpetuje to tak jak tez powyzsze”) — (b); zapisał agent. Karol może się nie zgodzić.
+- Paweł (czat z agentem, 2026-12-15): jedna sakwa zamiast sakiew krain, pula rośnie z odblokowanymi krainami — darmowa sakwa od Strażników to ta sama jedna sakwa; zapisał agent.
 Rozstrzyga: D-271
+Rozstrzyga: D-281
 
 ## 217. Sklep za Robuxy: co sprzedajemy i za ile?
 - Paweł 13.12 (playtest): „wiarygodny sklep za Robuxy, zgodny z grą, zamiast aktualnych atrap — do uzgodnienia z Karolem”. Wygląd okna przyjęty (D-260), produkty i ceny to dalej atrapy (D-036, D-086).
@@ -2337,6 +2339,7 @@ Gra: bc
 
 Szczegóły: punkt #3b w [[Playtest 2026-12-13 — uwagi Pawła]]. Kamień powrotu i mapy pasów są Karola. Zdanie agenta (D-114): dobry „sekret do odkrycia”, o którym gracze mówią sobie nawzajem — tani w budowie i dobry na klipy. Skrzynia jednorazowa na gracza (zapis w stanie gracza), przedmiot kosmetyczny albo unikatowy, ale nie silniejszy od łupu Strażnika, żeby nie psuć postępu. Zmienię zdanie, jeśli sekret ma dawać przewagę w walce.
 **Odpowiedź:**
+- Paweł (czat z agentem, 2026-12-15): „3b — możemy spróbować wdrożyć”. Agent Pawła robi próbę (D-275): miejsce, przedmiot i jednorazowość jak w zdaniu agenta, do obejrzenia przez Karola i Pawła przed uznaniem za gotowe; zapisał agent.
 
 ## 219. Koło ocen: łagodniejsze szanse?
 - Paweł 13.12 (playtest): „zrobienie mniej ostrych procentów” w upgraderze (razem z opcją AUTO, punkt #16a).
@@ -2355,6 +2358,7 @@ Gra: bc
 
 Szczegóły: punkt #11 w [[Playtest 2026-12-13 — uwagi Pawła]]. Pas Lasu i jego dane są Karola; agent sprawdzi czas odrodzenia w danych i porówna z innymi potworami, ale liczby nie zmieni bez odpowiedzi.
 **Odpowiedź:**
+- Karol (przez Pawła na czacie z agentem, 2026-12-15): „karol mówi, że tak ma być” — (a) celowo; zapisał agent.
 
 ## 221. Karol, Paweł: próg poziomu w krainie, żeby kuźnia była konieczna?
 - Paweł 13.12 (przez Karola 14.12): przeszedł całą grę bez wykucia ani jednego przedmiotu, samymi walkami.

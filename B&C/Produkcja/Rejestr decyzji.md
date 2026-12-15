@@ -1853,3 +1853,11 @@ Gra: bc
 - **Pliki Pawła** (kuźnia, koło ocen, questy) agent Karola zmienia w tej pracy w porozumieniu z Pawłem: praca w `praca.py` z obszarami, stop przy kolizji z jego pracą, każda zmiana w [[Dziennik zmian]].
 - Równolegle: poradnik v2 do wydania (przycisk „pomiń”, telefon) i więcej questów.
 - **Wstrzymane 15.12 ok. 17:20 (Karol):** „Niech nie liczy pełnej ekonommi i optymalizacji, bo możliwe że jeszcze zostanie wtrakcie pozmieniane pare rzeczy”. Cel 6 h zostaje zapisany, ale agent nie liczy teraz pełnej ekonomii ani optymalizacji; liczenie ruszy, gdy zmiany się ustabilizują. Poradnik i questy idą dalej.
+
+### D-281 Biżuteria: jedna sakwa, pula przedmiotów rośnie z odblokowanymi krainami
+✅ zatwierdzona · gra / przedmioty / mag · 2026-12-15 · źródło: Paweł na czacie z agentem 15.12 („33 tak jedna sakwa pula przedmiotow zwieszka sie z odblokowywanymi krainami”), odpowiedź na uwagę #33 z [[Playtest 2026-12-13 — uwagi Pawła]] · zdecydował: Paweł 2026-12-15
+Gra: bc
+- **Co:** okno JEWELRY u maga ma jedną sakwę zamiast zakładek FOREST / SWAMP / JUNGLE. W scenie otwierania model sakwy losuje się z trzech istniejących (leśna, bagienna, dżunglowa).
+- **Pula:** na start sztuki Lasu; po odblokowaniu Bagna dochodzą sztuki Bagna, po Dżungli — Dżungli. Szanse rzadkości bez zmian (D-271).
+- **Zmienia:** szczegół D-271 (szkatułki krain). Reszta D-271 zostaje (33 sztuki, oceny, łączenie duplikatów).
+- **Robocze, do strojenia przy balansie:** cena (propozycja agenta: cena najwyższej odblokowanej krainy z dzisiejszej tabeli) i darmowa sakwa od Strażników (pytanie 216) — jedna, ta sama sakwa.
