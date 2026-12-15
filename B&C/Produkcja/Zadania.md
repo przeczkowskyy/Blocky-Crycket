@@ -646,6 +646,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Ikony czarów i umiejętności w stylu Candy Sky — jeden arkusz Higgsfield (gruby granatowy obrys, połysk, jasne kolory; dziś np. Fireball malowany w ciemnej ramce odstaje) — propozycja agenta 10.12, czeka na zgodę Pawła albo Karola (pytanie 214) #gra/bc
 
 ## ✅ Zrobione
+- [x] 2026-12-15: Premie petów działają w walce i na karcie (playtest #28) — łańcuch sprawdzony, małe premie nie giną w zaokrągleniu (co najmniej +1 punkt, jak D-267); większe liczby do decyzji w pytaniu 230 · agent Pawła · #gra/bc
 - [x] 2026-12-15: EQ po ponownym wejściu nie traci założonych egzemplarzy kuźni (playtest #38) — „założone” u kowala nie wypycha egzemplarza ani biżuterii ze slotu, wczytanie EQ czeka na profil gracza (do 120 s) · agent Pawła · #gra/bc
 - [x] 2026-12-15: Sprzedaż przedmiotów za Rybki i MULTI SELL w EQ (D-277, playtest #23) — serwery kuźni i biżuterii (`sprzedaj`, cennik B, potwierdzenie cennych), okno EQ: zaznaczanie czerwonym X, suma Rybek, SELL / CONFIRM / CANCEL, lot Rybek do licznika, SELL w menu kołowym · agent Pawła · #gra/bc
 - [x] 2026-12-05: Proce z gumką i koszyczkiem (Karol po pierwszym przejeździe: „lekko poprawić proce”) — Proca z Gałęzi gładka z ikony zamiast klockowego patyka, Proca z Wyrzuconego Drewna z siateczkowym koszyczkiem; chwyt ≥ +0,05 studa, w Studio w trybie Edit, próba Play w nocnej regresji · agent Karola · #gra/bc

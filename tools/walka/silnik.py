@@ -331,7 +331,12 @@ def wartosci_postaci(p):
     e = {}
     for nazwa in STATYSTYKI:
         # pasywki z drzewka i pet tylko mnoza statystyki (D-055, D-059)
-        e[nazwa] = zaokraglij(st[nazwa] * (1 + pasywki.get(nazwa, 0)) * (1 + pet.get(nazwa, 0)))
+        z_pasywka = st[nazwa] * (1 + pasywki.get(nazwa, 0))
+        v = zaokraglij(z_pasywka * (1 + pet.get(nazwa, 0)))
+        # playtest #28 (15.12.2026), jak D-267: dodatnia premia peta daje co najmniej +1 punkt, gdy statystyka > 0
+        if pet.get(nazwa, 0) > 0 and st[nazwa] > 0:
+            v = max(v, zaokraglij(z_pasywka) + 1)
+        e[nazwa] = v
     bron = p["bron"]
     tarcza = p.get("tarcza")
     zrodla = []

@@ -996,6 +996,20 @@ class TestPasywki(unittest.TestCase):
         strony = {e["kto"] for e in w["dziennik"]} | {e["cel"] for e in w["dziennik"]}
         self.assertTrue(strony <= {"gracz", "wrog"})
 
+    def test_premia_peta_co_najmniej_jeden_punkt(self):
+        # playtest #28 (15.12.2026), jak D-267: +3% przy 8 STR to 8,24 -> 8, czyli premia ginela w zaokragleniu
+        p = wzorcowe.postac("wojownik", 1)
+        p["statystyki"].update({"sila": 8, "zrecznosc": 0})
+        p["pet"] = {"sila": 0.03, "zrecznosc": 0.5}
+        e = silnik.wartosci_postaci(p)["efektywne"]
+        self.assertEqual(e["sila"], 9)  # co najmniej +1
+        self.assertEqual(e["zrecznosc"], 0)  # z zera nic nie rosnie
+        p["pet"] = {"sila": 0.5}
+        self.assertEqual(silnik.wartosci_postaci(p)["efektywne"]["sila"], 12)  # duza premia liczona jak dotad
+        p["pasywki"] = {"sila": 0.1}
+        p["pet"] = {"sila": 0.01}
+        self.assertEqual(silnik.wartosci_postaci(p)["efektywne"]["sila"], 10)  # 8 x 1,1 = 8,8 -> 9, pet +1
+
     def test_potwory_maja_klasy_i_ten_sam_wzor(self):
         # potwor = postac z klasa i punktami: wartosci_potwora to ten sam wzor co wartosci_postaci
         for p in silnik.PRZECIWNICY_LISTA:

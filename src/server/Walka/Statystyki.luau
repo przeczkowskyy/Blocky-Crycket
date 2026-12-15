@@ -22,7 +22,8 @@
 		przechodzi po cichu).
 
 	Wzory (liczby w Dane.stale i Dane.klasy, do strojenia; m = suma modyfikatorów):
-		statystyka efektywna = zaokrąglij(punkty × (1 + pasywka) × (1 + premia peta))
+		statystyka efektywna = zaokrąglij(punkty × (1 + pasywka) × (1 + premia peta)); premia peta > 0 przy punktach > 0
+		                       daje co najmniej +1 ponad zaokrąglij(punkty × (1 + pasywka)) (playtest #28, jak D-267)
 		polowa      = polowa_baza + polowa_na_poziom × poziom      -- ile punktów daje połowę drogi do limitu
 		życie       = mnożnik życia klasy × (zycie_baza + zycie_na_poziom × poziom + zycie_za_kondycje × Kondycja) × (1 + m.zycie)
 		cios        = mnożnik ciosu klasy × (obrażenia broni + sila_za_punkt × Siła) × (1 + m.cios)
@@ -407,7 +408,15 @@ function Statystyki.wartosciPostaci(p: any)
 	local e = {}
 	for _, nazwa in Dane.statystyki do
 		-- pasywki z drzewka i pet tylko mnożą statystyki (D-055, D-059)
-		e[nazwa] = Los.zaokraglij(st[nazwa] * (1 + (pasywki[nazwa] or 0)) * (1 + (pet[nazwa] or 0)))
+		local zPasywka = st[nazwa] * (1 + (pasywki[nazwa] or 0))
+		local v = Los.zaokraglij(zPasywka * (1 + (pet[nazwa] or 0)))
+		-- playtest #28 (15.12.2026), ta sama reguła co D-267 dla drzewka: dodatnia premia peta (pole pet = procent
+		-- ze stanu gracza: pet, komplety kuźni) daje co najmniej +1 punkt, gdy statystyka > 0 — bez tego +3% przy
+		-- 8 STR ginęło w zaokrągleniu (8 × 1,03 = 8,24 → 8)
+		if (pet[nazwa] or 0) > 0 and st[nazwa] > 0 then
+			v = math.max(v, Los.zaokraglij(zPasywka) + 1)
+		end
+		e[nazwa] = v
 	end
 	local bron = p.bron
 	local tarcza = p.tarcza
