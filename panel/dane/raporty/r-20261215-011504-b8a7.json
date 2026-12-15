@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-011504-b8a7",
+ "tytul": "Kuznia runda 2 i Diamenty z walk W2",
+ "opis_md": "Kuźnia, druga runda: jeden pytajnik na sylwetce zbroi, całe plakietki +n nad składnikami, wykuty Rare ma niebieską ramkę. Diamenty z walk W2 (D-278) wdrożone: zwykły potwór 10% na 2/4/6, elita i Strażnik 5/8/12.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T01:15:04+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayerScripts.Client.OknoKuzniClient",
+   "etykieta": "Okno kuzni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
