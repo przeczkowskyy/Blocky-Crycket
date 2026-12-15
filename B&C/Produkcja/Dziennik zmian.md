@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#40 składniki z bossów z rzadkością w EQ)
+- Paweł: „itemy z bossa do wykuwania mają common rarity”. `src/client/EkwipunekStan.luau` (`Stan.zeSkladnikow`): ranga składnika → rzadkość (zwykły Common, rzadki Rare, strażnik Legendary), jak w oknie kuźni. Wdrożone w Studio, sprawdzone w Play (ramki i podpis LEGENDARY).
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#40).
+
 ## 2026-12-15 popołudnie · Claude Code u Karola (optymalizacja ekonomii wstrzymana)
 - Karol ok. 17:20: „Niech nie liczy pełnej ekonommi i optymalizacji, bo możliwe że jeszcze zostanie wtrakcie pozmieniane pare rzeczy”. Agent od ekonomii zatrzymany po kilku minutach; jego niedokończone zmiany w `swiat/przejscie_gry` (kalibracja symulatora) cofnięte, praca `optymalizacja-etap1` zamknięta. Dopisek pod D-280 w [[Rejestr decyzji]] i pod wielką optymalizacją w [[Zadania]]. Poradnik do wydania i nowe questy idą dalej.
 

@@ -681,6 +681,10 @@ end
 	rodzaj składnika z liczbą sztuk. Składnika nie da się założyć (slot „Skladnik” nie pasuje do żadnego slotu).
 	Zwraca true, gdy coś się zmieniło (wołający robi wtedy Stan.zmieniono()).
 ]]
+-- ranga składnika (dane kuźni) → rzadkość ramki w EQ; ta sama zamiana co RAMKA_RANGI w oknie kuźni (Paweł 15.12.2026:
+-- „itemy z bossa do wykuwania mają common rarity” — składnik ze Strażnika ma ramkę i podpis Legendary, z elity Rare)
+local RZADKOSC_RANGI: { [string]: string } = { zwykly = "common", rzadki = "rare", straznik = "legendary" }
+
 function Stan.zeSkladnikow(lista: { any }): boolean
 	local zmiana = false
 	local sa: { [string]: boolean } = {}
@@ -689,6 +693,7 @@ function Stan.zeSkladnikow(lista: { any }): boolean
 			local id = "skladnik_" .. s.id
 			sa[id] = true
 			local d = skladniki[id]
+			local rz = RZADKOSC_RANGI[tostring(s.ranga)] or "common"
 			if not d then
 				skladniki[id] = {
 					name = tostring(s.nazwa or s.id),
@@ -698,12 +703,19 @@ function Stan.zeSkladnikow(lista: { any }): boolean
 					kolor = Color3.fromRGB(120, 170, 110),
 					ile = s.ile,
 					skladnik = true,
+					rzadkosc = rz,
 				}
 				Stan.doPlecaka(id)
 				zmiana = true
-			elseif d.ile ~= s.ile then
-				d.ile = s.ile
-				zmiana = true
+			else
+				if d.ile ~= s.ile then
+					d.ile = s.ile
+					zmiana = true
+				end
+				if d.rzadkosc ~= rz then
+					d.rzadkosc = rz
+					zmiana = true
+				end
 			end
 		end
 	end
