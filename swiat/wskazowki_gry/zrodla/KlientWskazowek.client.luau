@@ -28,6 +28,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local GuiService = game:GetService("GuiService")
+local TextService = game:GetService("TextService")
 
 local gracz = Players.LocalPlayer
 local kontener = script.Parent
@@ -202,47 +203,131 @@ gui.DisplayOrder = U.kolejnosc_wyswietlania
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 gui.Parent = ekrany
 
-local pasek = Instance.new("Frame")
-pasek.Name = "Cel"
-pasek.AnchorPoint = Vector2.new(0.5, 0)
-pasek.Position = UDim2.new(0.5, 0, 0, U.y_px)
-pasek.Size = UDim2.fromOffset(0, U.wys_px)
-pasek.AutomaticSize = Enum.AutomaticSize.X
-pasek.BackgroundColor3 = kolor(U.tlo)
-pasek.BackgroundTransparency = U.tlo_przezroczystosc
-pasek.Visible = false
-pasek.Parent = gui
-local rog = Instance.new("UICorner")
-rog.CornerRadius = UDim.new(0.5, 0)
-rog.Parent = pasek
-local obrys = Instance.new("UIStroke")
-obrys.Color = kolor(U.akcent)
-obrys.Thickness = 2
-obrys.Parent = pasek
-local uklad = Instance.new("UIListLayout")
-uklad.FillDirection = Enum.FillDirection.Horizontal
-uklad.VerticalAlignment = Enum.VerticalAlignment.Center
-uklad.Padding = UDim.new(0, math.floor(U.margines_px / 2))
-uklad.Parent = pasek
-local wciecie = Instance.new("UIPadding")
-wciecie.PaddingLeft = UDim.new(0, U.margines_px)
-wciecie.Parent = pasek
+-- 15.12.2026 (Paweł: „wszystkie takie podpowiedzi … w naszym stylu”): wygląd Candy Sky z gotowych części gry — moduł
+-- CandyMale Pawła (src/client → StarterPlayerScripts.Client; części Shared.CandyKit.Male, te same co podpowiedzi E
+-- i etykiety teleportu): granatowa pigułka, żółta plakietka GOAL, biały tekst z obrysem, czerwone kółko z X, żółta
+-- strzałka przy TELEPORT i nad celem w świecie. Bez modułu (miejsce bez skryptów Pawła) zostaje dawny ciemny pasek.
+local C = nil
+do
+	local ps = gracz:WaitForChild("PlayerScripts", 5)
+	local folder = ps and ps:WaitForChild(U.candy_folder, 5)
+	local m = folder and folder:WaitForChild(U.candy_modul, 5)
+	if m and m:IsA("ModuleScript") then
+		local ok, w = pcall(require, m)
+		if ok and type(w) == "table" and type(w.pigulka) == "function" then
+			C = w
+		end
+	end
+end
 
-local napis = Instance.new("TextLabel")
+local pasek, napis, plakietka
+local napisPlakietki = nil
+if C then
+	pasek = C.pigulka(gui, U.candy_tlo, { Name = "Cel", AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, U.y_px), Size = UDim2.fromOffset(U.maks_szer_px, U.wys_px), Visible = false })
+	plakietka = C.pigulka(pasek, U.candy_plakietka, { Name = "Plakietka", AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.new(0, U.candy_wciecie_px, 0.5, 0), Size = UDim2.fromOffset(60, U.wys_px - 2 * U.candy_wciecie_px),
+		ZIndex = 2 })
+	napisPlakietki = C.napis(plakietka, U.etykieta, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+		Size = UDim2.fromScale(0.86, 0.7), TextColor3 = kolor(U.candy_tekst_plakietki), ZIndex = 3 }, U.candy_plakietka_px, 0)
+	napis = Instance.new("TextLabel")
+	napis.Font = Enum.Font[U.candy_czcionka]
+	napis.TextColor3 = kolor(U.candy_tekst)
+	napis.TextXAlignment = Enum.TextXAlignment.Left
+	napis.AnchorPoint = Vector2.new(0, 0.5)
+	napis.ZIndex = 2
+	local obrysNapisu = Instance.new("UIStroke")
+	obrysNapisu.Color = kolor(U.candy_obrys)
+	obrysNapisu.Thickness = U.candy_obrys_px
+	obrysNapisu.LineJoinMode = Enum.LineJoinMode.Round
+	obrysNapisu.Parent = napis
+else
+	pasek = Instance.new("Frame")
+	pasek.Name = "Cel"
+	pasek.AnchorPoint = Vector2.new(0.5, 0)
+	pasek.Position = UDim2.new(0.5, 0, 0, U.y_px)
+	pasek.Size = UDim2.fromOffset(0, U.wys_px)
+	pasek.AutomaticSize = Enum.AutomaticSize.X
+	pasek.BackgroundColor3 = kolor(U.tlo)
+	pasek.BackgroundTransparency = U.tlo_przezroczystosc
+	pasek.Visible = false
+	pasek.Parent = gui
+	local rog = Instance.new("UICorner")
+	rog.CornerRadius = UDim.new(0.5, 0)
+	rog.Parent = pasek
+	local obrys = Instance.new("UIStroke")
+	obrys.Color = kolor(U.akcent)
+	obrys.Thickness = 2
+	obrys.Parent = pasek
+	local uklad = Instance.new("UIListLayout")
+	uklad.FillDirection = Enum.FillDirection.Horizontal
+	uklad.VerticalAlignment = Enum.VerticalAlignment.Center
+	uklad.Padding = UDim.new(0, math.floor(U.margines_px / 2))
+	uklad.Parent = pasek
+	local wciecie = Instance.new("UIPadding")
+	wciecie.PaddingLeft = UDim.new(0, U.margines_px)
+	wciecie.Parent = pasek
+	napis = Instance.new("TextLabel")
+	napis.Font = CZCIONKA
+	napis.TextColor3 = kolor(U.tekst)
+	napis.Size = UDim2.fromOffset(0, U.wys_px)
+	napis.AutomaticSize = Enum.AutomaticSize.X
+	napis.LayoutOrder = 1
+end
 napis.Name = "Tekst"
 napis.BackgroundTransparency = 1
-napis.Size = UDim2.fromOffset(0, U.wys_px)
-napis.AutomaticSize = Enum.AutomaticSize.X
-napis.Font = CZCIONKA
 napis.TextSize = U.tekst_px
-napis.TextColor3 = kolor(U.tekst)
 napis.Text = ""
-napis.LayoutOrder = 1
+napis.TextTruncate = Enum.TextTruncate.AtEnd
 napis.Parent = pasek
 local ograniczenie = Instance.new("UISizeConstraint")
 ograniczenie.MaxSize = Vector2.new(U.maks_szer_px, U.wys_px)
-ograniczenie.Parent = napis
-napis.TextTruncate = Enum.TextTruncate.AtEnd
+if not C then
+	ograniczenie.Parent = napis
+end
+
+local zamknij = Instance.new("TextButton")
+zamknij.Name = "Zamknij"
+zamknij.BackgroundTransparency = 1
+zamknij.Size = UDim2.fromOffset(U.zamknij_px, U.zamknij_px)
+zamknij.Text = ""
+zamknij.LayoutOrder = 2
+zamknij.Parent = pasek
+if C then
+	-- cel dotyku zostaje 40 px, widać czerwone kółko z X
+	zamknij.AnchorPoint = Vector2.new(1, 0.5)
+	zamknij.Position = UDim2.new(1, -2, 0.5, 0)
+	zamknij.ZIndex = 2
+	local kolko = C.pigulka(zamknij, U.candy_zamknij, { Name = "Kolko", AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(U.candy_zamknij_px, U.candy_zamknij_px), ZIndex = 3 })
+	C.napis(kolko, "X", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.52, 0.47),
+		Size = UDim2.fromScale(0.62, 0.62), ZIndex = 4 }, U.candy_zamknij_px * 0.6, 2)
+else
+	zamknij.Font = CZCIONKA
+	zamknij.TextSize = U.zamknij_tekst_px
+	zamknij.TextColor3 = kolor(U.akcent)
+	zamknij.Text = U.zamknij_tekst
+end
+
+-- szerokość pigułki Candy liczona z tekstu (kawałki CandyMale nie lubią AutomaticSize)
+local function rozmiarCandy(maks: number)
+	if not C then
+		return
+	end
+	local w = U.candy_wciecie_px
+	local px = napis.TextSize
+	local plakW = TextService:GetTextSize(U.etykieta, U.candy_plakietka_px, Enum.Font.LuckiestGuy, Vector2.new(U.maks_szer_px, U.wys_px)).X
+		+ U.wys_px * 0.7
+	plakietka.Size = UDim2.fromOffset(plakW, U.wys_px - 2 * w)
+	local lewa = w + plakW + U.margines_px * 0.6
+	local prawa = U.zamknij_px + 6
+	local tekstW = TextService:GetTextSize(napis.Text, px, napis.Font, Vector2.new(math.huge, U.wys_px)).X + 2 * U.candy_obrys_px
+	tekstW = math.max(10, math.min(tekstW, maks)) -- jak dawniej: sam tekst do maks, pigułka o plakietkę i X szersza
+	napis.Position = UDim2.new(0, lewa, 0.5, 0)
+	napis.Size = UDim2.fromOffset(tekstW, U.wys_px)
+	pasek.Size = UDim2.fromOffset(math.floor(lewa + tekstW + prawa), U.wys_px)
+end
+
 -- telefon (przegląd 30.11.2026): pasek do ok. 55% szerokości ekranu i mniejszy tekst — przy 844 px długie wskazówki
 -- (ok. 670 px) wchodziły na panel gracza i przycisk TELEPORT
 local function dopasujDoEkranu()
@@ -251,36 +336,37 @@ local function dopasujDoEkranu()
 		return
 	end
 	local vp = kam.ViewportSize
-	ograniczenie.MaxSize = Vector2.new(math.min(U.maks_szer_px, math.floor(vp.X * U.telefon_szer_ulamek)), U.wys_px)
+	local maks = math.min(U.maks_szer_px, math.floor(vp.X * U.telefon_szer_ulamek))
+	ograniczenie.MaxSize = Vector2.new(maks, U.wys_px)
 	napis.TextSize = if vp.Y < U.telefon_wys_px then U.telefon_tekst_px else U.tekst_px
+	rozmiarCandy(maks)
 end
 dopasujDoEkranu()
 if workspace.CurrentCamera then
 	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(dopasujDoEkranu)
 end
 
-local zamknij = Instance.new("TextButton")
-zamknij.Name = "Zamknij"
-zamknij.BackgroundTransparency = 1
-zamknij.Size = UDim2.fromOffset(U.zamknij_px, U.zamknij_px)
-zamknij.Font = CZCIONKA
-zamknij.TextSize = U.zamknij_tekst_px
-zamknij.TextColor3 = kolor(U.akcent)
-zamknij.Text = U.zamknij_tekst
-zamknij.LayoutOrder = 2
-zamknij.Parent = pasek
-
-local strzalka = Instance.new("TextLabel")
+local strzalka
+if C then
+	-- żółta strzałka z zestawu obrócona w lewo (na przycisk TELEPORT)
+	strzalka = Instance.new("Frame")
+	strzalka.BackgroundTransparency = 1
+	strzalka.Size = UDim2.fromOffset(U.candy_strzalka_px, U.candy_strzalka_px)
+	C.obraz(strzalka, "StrzalkaDol", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1), Rotation = 90 })
+else
+	strzalka = Instance.new("TextLabel")
+	strzalka.BackgroundTransparency = 1
+	strzalka.Size = UDim2.fromOffset(U.strzalka_px, U.strzalka_px)
+	-- „◀” w GothamBold rysuje się zastępczą, malutką czcionką (wspólna próba 17.11.2026) — zwykły znak w grubej czcionce
+	strzalka.Font = Enum.Font[U.czcionka_znakow]
+	strzalka.TextSize = U.strzalka_px
+	strzalka.TextColor3 = kolor(U.akcent)
+	strzalka.TextStrokeTransparency = 0.2
+	strzalka.Text = U.strzalka
+end
 strzalka.Name = "Strzalka"
-strzalka.BackgroundTransparency = 1
 strzalka.AnchorPoint = Vector2.new(0, 0.5)
-strzalka.Size = UDim2.fromOffset(U.strzalka_px, U.strzalka_px)
--- „◀” w GothamBold rysuje się zastępczą, malutką czcionką (wspólna próba 17.11.2026) — zwykły znak w grubej czcionce
-strzalka.Font = Enum.Font[U.czcionka_znakow]
-strzalka.TextSize = U.strzalka_px
-strzalka.TextColor3 = kolor(U.akcent)
-strzalka.TextStrokeTransparency = 0.2
-strzalka.Text = U.strzalka
 strzalka.Visible = false
 strzalka.Parent = gui
 
@@ -305,19 +391,26 @@ znacznik.MaxDistance = U.znacznik_zasieg
 znacznik.Size = UDim2.fromOffset(U.znacznik_px, U.znacznik_px)
 znacznik.Enabled = false
 znacznik.Parent = ekrany
--- znacznik: obrócony kwadrat (romb) zamiast znaku „▼”, którego czcionka gry nie ma
-local grot = Instance.new("Frame")
-grot.Name = "Grot"
-grot.AnchorPoint = Vector2.new(0.5, 0.5)
-grot.Position = UDim2.fromScale(0.5, 0.5)
-grot.Size = UDim2.fromScale(0.6, 0.6)
-grot.Rotation = 45
-grot.BackgroundColor3 = kolor(U.akcent)
-grot.Parent = znacznik
-local obrysGrotu = Instance.new("UIStroke")
-obrysGrotu.Color = kolor(U.znacznik_obrys)
-obrysGrotu.Thickness = 3
-obrysGrotu.Parent = grot
+if C then
+	-- znacznik: żółta strzałka w dół z zestawu Candy (ta sama co nad krainą w oknie teleportu)
+	znacznik.Size = UDim2.fromOffset(U.candy_znacznik_px, U.candy_znacznik_px)
+	C.obraz(znacznik, "StrzalkaDol", { Name = "Grot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1) })
+else
+	-- znacznik: obrócony kwadrat (romb) zamiast znaku „▼”, którego czcionka gry nie ma
+	local grot = Instance.new("Frame")
+	grot.Name = "Grot"
+	grot.AnchorPoint = Vector2.new(0.5, 0.5)
+	grot.Position = UDim2.fromScale(0.5, 0.5)
+	grot.Size = UDim2.fromScale(0.6, 0.6)
+	grot.Rotation = 45
+	grot.BackgroundColor3 = kolor(U.akcent)
+	grot.Parent = znacznik
+	local obrysGrotu = Instance.new("UIStroke")
+	obrysGrotu.Color = kolor(U.znacznik_obrys)
+	obrysGrotu.Thickness = 3
+	obrysGrotu.Parent = grot
+end
 
 ------------------------------------------------------------------ cele
 -- D-096: w zasięgu najpierw potwór o poziomie najbliższym poziomowi gracza (w scalonych zagrodach chodzą różne
@@ -501,6 +594,7 @@ local function odswiez()
 	end
 	if not biezacy or biezacy.id ~= k.id or biezacy.tekst ~= k.tekst then
 		napis.Text = k.tekst
+		dopasujDoEkranu()
 		if biezacy then
 			puls()
 		end

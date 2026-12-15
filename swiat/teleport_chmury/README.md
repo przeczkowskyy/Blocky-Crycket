@@ -28,6 +28,9 @@ skrypt serwera usuwa cały kontener, tak samo jak `LasTeleport` i `LasPotwory`.
 
 ## Przebieg
 
+> 16.12.2026 (Paweł): linijka na dole w czasie wyboru krainy („Click a realm…” / „Tap a realm…”) to granatowa pigułka
+> Candy Sky z modułu `CandyMale` (jak „PICK A LAND TO TRAVEL”); bez modułu zostaje dawny ciemny pasek.
+
 1. **A — wejście w chmury (1,1 s).** Kamera wznosi się pionowo nad swoim miejscem i obraca w dół na gracza. Przelatuje
    przez kolumnę kłębów nad graczem, a zasłona chmur przy kamerze zamyka obraz do pełnej bieli.
 2. **Przeskok w bieli.** Kamera przenosi się nad makietę pasa. W tym czasie serwer podaje, co gracz ma odblokowane, a

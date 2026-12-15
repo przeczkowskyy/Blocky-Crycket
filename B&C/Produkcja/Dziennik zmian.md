@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 00:45 · Claude Code u Pawła (podpowiedzi celu w stylu Candy Sky)
+- **Paweł (czat, ze zrzutem paska „Walk up to a monster and press E”):** „fajnie też, jakbyśmy wszystkie takie podpowiedzi zrobili też w naszym stylu”.
+- **Wskazówki celu (`WskazowkiGry`, wszystkie 38 tekstów):** zamiast ciemnego paska granatowa pigułka Candy Sky z żółtą plakietką GOAL, białym tekstem z obrysem i czerwonym kółkiem z X. Strzałka przy TELEPORT i znacznik nad celem w świecie to żółta strzałka z zestawu. Użyte tylko gotowe części z gry (moduł `CandyMale`, te same co w podpowiedziach E), bez nowych grafik i bez wgrywania.
+- **Podpowiedź wyboru krainy w chmurach** („Click a realm…”): ta sama granatowa pigułka.
+- **Próba w Play:** pasek celu i podpowiedź teleportu widać na zrzutach, bez błędów. Znacznik nad celem według stanu gry działa (obrazek wczytany, 60 px), ale na zrzutach z Play nie widać żadnych znaczników nad obiektami, więc obrazem go nie potwierdziliśmy. Telefonu nie sprawdzaliśmy. Gry nie publikowaliśmy.
+- **Bez zmian:** ciemne komunikaty petów, przegranej, licznika punktów i dymek portalu (to nie podpowiedzi; do decyzji, czy też je przerobić).
+- Pliki: `swiat/wskazowki_gry` (`zrodla/KlientWskazowek.client.luau`, `ustawienia.json`, `zrodla/DaneWskazowek.luau`, README), `swiat/teleport_chmury` (`zrodla/KlientTeleportu.client.luau`, README), `DOKUMENTACJA.md`. Notatki: [[Zadania]].
+
 ## 2026-12-15 ok. 23:40 · Claude Code u Pawła (lis biega na czterech łapach)
 - **Paweł (czat):** „lisek nie biega na 4 łapach, tylko na siedząco, poprawmy to”.
 - **Lis (Leaf Fox):** w biegu tułów się wydłuża, zad idzie do tyłu, a tylne łapy stają pod nim; lis galopuje na czterech łapach. Siad, psota i radość bez zmian. Doszły trzy ruchome kości (zad i dwie tylne stopy), więc lis ma ich 14, a limit w teście dla niego jednego podniesiony z 13 na 14.

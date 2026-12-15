@@ -1,7 +1,7 @@
 --[[
 	DaneWskazowek — WYGENEROWANE przez swiat/wskazowki_gry/dane.py z ustawienia.json. Nie edytuj
 	ręcznie: zmień ustawienia i uruchom dane.py.
-	Skrót danych: e4bfea486140
+	Skrót danych: 7805070c4dfc
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -123,7 +123,7 @@ return {
 	},
 	ui = {
 		y_px = 56,
-		wys_px = 40,
+		wys_px = 44,
 		tekst_px = 18,
 		maks_szer_px = 640,
 		telefon_wys_px = 500,
@@ -150,6 +150,22 @@ return {
 		znacznik_ruch = 0.8,
 		znacznik_zasieg = 600,
 		puls_s = 0.35,
+		candy_folder = "Client",
+		candy_modul = "CandyMale",
+		candy_tlo = "Granatowa",
+		candy_plakietka = "Zolta",
+		candy_zamknij = "Czerwona",
+		etykieta = "GOAL",
+		candy_tekst_plakietki = "1A2C58",
+		candy_plakietka_px = 17,
+		candy_czcionka = "FredokaOne",
+		candy_tekst = "FFFFFF",
+		candy_obrys = "14101A",
+		candy_obrys_px = 1.5,
+		candy_wciecie_px = 6,
+		candy_zamknij_px = 30,
+		candy_strzalka_px = 58,
+		candy_znacznik_px = 60,
 	},
 	czasy = { odswiez_s = 0.2, potwor_promien = 160 },
 	przypadki = {
@@ -1131,5 +1147,5 @@ return {
 			{ x = 1500, z = -700, brama = 2034, wynik = "miasto" },
 		},
 	},
-	skrot = "e4bfea486140",
+	skrot = "7805070c4dfc",
 }

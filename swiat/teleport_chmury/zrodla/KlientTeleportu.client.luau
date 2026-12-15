@@ -667,6 +667,39 @@ local function pokazPodpowiedzWyboru(teksty: any?): ScreenGui?
 	g.Name = "TeleportChmuryPodpowiedz"
 	g.ResetOnSpawn = false
 	g.DisplayOrder = 5
+	-- 16.12.2026 (Paweł: „wszystkie takie podpowiedzi … w naszym stylu”): granatowa pigułka Candy Sky z modułu CandyMale
+	-- Pawła (StarterPlayerScripts.Client), ta sama co „PICK A LAND TO TRAVEL”; bez modułu zostaje dawny ciemny pasek
+	local folderKlienta = gracz:FindFirstChild("PlayerScripts") and gracz.PlayerScripts:FindFirstChild("Client")
+	local modulCandy = folderKlienta and folderKlienta:FindFirstChild("CandyMale")
+	local okC, C = false, nil
+	if modulCandy and modulCandy:IsA("ModuleScript") then
+		okC, C = pcall(require, modulCandy)
+	end
+	if okC and type(C) == "table" and type(C.pigulka) == "function" then
+		local px = if dotyk then 17 else 20
+		local szer = game:GetService("TextService"):GetTextSize(tekst, px, Enum.Font.FredokaOne, Vector2.new(math.huge, 44)).X
+		local pig = C.pigulka(g, "Granatowa", { Name = "Podpowiedz", AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.new(0.5, 0, 1, -24), Size = UDim2.fromOffset(szer + 52, 46) })
+		local l = Instance.new("TextLabel")
+		l.Name = "Tekst"
+		l.BackgroundTransparency = 1
+		l.AnchorPoint = Vector2.new(0.5, 0.5)
+		l.Position = UDim2.fromScale(0.5, 0.5)
+		l.Size = UDim2.new(1, -40, 1, 0)
+		l.Font = Enum.Font.FredokaOne
+		l.TextSize = px
+		l.TextColor3 = Color3.new(1, 1, 1)
+		l.Text = tekst
+		l.ZIndex = 2
+		local o = Instance.new("UIStroke")
+		o.Color = Color3.fromHex("14101A")
+		o.Thickness = 1.5
+		o.LineJoinMode = Enum.LineJoinMode.Round
+		o.Parent = l
+		l.Parent = pig
+		g.Parent = ekrany
+		return g
+	end
 	local napis = Instance.new("TextLabel")
 	napis.Name = "Podpowiedz"
 	napis.AnchorPoint = Vector2.new(0.5, 1)

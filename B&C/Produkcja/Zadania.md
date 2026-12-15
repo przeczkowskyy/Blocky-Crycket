@@ -29,6 +29,8 @@ tags: [produkcja, zadania]
   - [x] Popis po wykluciu (D-284): sprawdzić w nowej scence jajek Candy w Play, gdy wejdzie (moduł `PopisWyklucia` gotowy) · agent Pawła · #średni #gra/bc · ✅ 2026-12-15 (popis gra w scence, także przy ×2 i ×3)
   - [ ] Nowa scenka wyklucia jajek (`WyklucieCandy`): sprawdzić na telefonie czytelność napisów i płynność przy ×3 · agent Pawła · #średni #gra/bc
   - [ ] Sprawdzić je na telefonie (Jaguar Cub najcięższy) i w scence wyklucia; filmy w `swiat/jajka_candy` mają jeszcze stare modele · agent Pawła · #średni #gra/bc
+- [x] Podpowiedzi celu i podpowiedź wyboru krainy w stylu Candy Sky (Paweł, czat 16.12) · agent Pawła · #mały #gra/bc · ✅ 2026-12-16 (w Studio, niewydane)
+  - [ ] Sprawdzić na telefonie czytelność pigułki GOAL i znacznik nad celem · agent Pawła · #mały #gra/bc
 - [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): sloty umiejętności w oknie ekwipunku — dziś 3 sloty wybiera się w drzewku (D-232); Karol: „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też są zakładane” · Paweł · #wysoki #gra/bc

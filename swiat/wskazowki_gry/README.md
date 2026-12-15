@@ -39,7 +39,13 @@ Biomy (las-pas, Bagno) są w `ustawienia.json` → `zrodla.biomy`: kontener, mod
 Powrotu, atrybut pokonanego Strażnika. Biom rozpoznaje się po prostokącie `wejscie` z jego danych (Bagno ma
 pierwszeństwo — jego początek leży w prostokącie lasu za bramą). Liczniki walk są osobne dla każdego biomu, więc
 w Bagnie kroki zaczynają się od „potwora”, choć w lesie gracz już wygrywał.
-Znaki: strzałka przy TELEPORT to „<” w GothamBlack (84 px), a znacznik w świecie to romb z ramki — znaki „◀” i „▼”
+**Wygląd Candy Sky (16.12.2026, Paweł: „wszystkie takie podpowiedzi … w naszym stylu”):** linijka celu to granatowa
+pigułka z żółtą plakietką GOAL, białym tekstem Fredoka z ciemnym obrysem i czerwonym kółkiem z X (cel dotyku 40 px).
+Strzałka przy TELEPORT i znacznik nad celem to żółta strzałka z zestawu (w lewo / w dół). Części bierze z modułu Pawła
+`CandyMale` (`StarterPlayerScripts.Client`, `Shared.CandyKit.Male`) — tak samo jak podpowiedzi E. Szerokość pigułki
+liczy się z tekstu (`TextService`). Ustawienia: `ui.candy_*` i `ui.etykieta`. Bez modułu zostaje dawny wygląd opisany niżej.
+
+Znaki (dawny wygląd): strzałka przy TELEPORT to „<” w GothamBlack (84 px), a znacznik w świecie to romb z ramki — znaki „◀” i „▼”
 gra rysowała zastępczą, malutką czcionką (wspólna próba 17.11.2026).
 
 W mieście kroki (c)–(e) mają wersję z „TELEPORT → Las” i strzałką przy przycisku. Kroki (d) „trening” i (c)
