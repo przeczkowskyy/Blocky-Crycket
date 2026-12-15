@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#3b sekretny kamień — wdrożony jako próba)
+- Paweł: „3b — możemy spróbować wdrożyć” (pytanie 218, D-275). Nowy pakiet `swiat/sekret_lasu/` (kontener `Workspace/SekretLasu`, `Wygenerowane`, 133 części): kamyk „???” za głazem Kamienia Powrotu (przytrzymanie E 1,5 s) → polanka Candy wysoko nad Lasem (1180, 400, −340) → skrzynia raz na gracza (flaga `SekretSkrzyniaLasu` w profilu, przedrostek „Sekret” w `swiat/stan_gracza/dane.py`) → Forest Spirit Totem (BizT06, Rare) przez nowy haczyk `Bizuteria/Sygnaly/Dar` (`SerwerBizuterii`) → „Back to the forest” obok głazu. `tools/publikacja_bc.json`: wpisy wydania.
+- Testy: sekret 25/25, zapis 31/31, stan 62/62, biżuteria 27/27, pas Lasu 45/45, `publikacja_bc --sprawdz` OK. Play: cała droga, jedna nagroda, konsola czysta. Poprawka po próbie: kamyk bez `RequiresLineOfSight` (niewidzialna ściana pasa za kamykiem zasłaniała kamerę).
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#3b), [[Pytania otwarte]] (218).
+
 ## 2026-12-15 · Claude Code u Pawła (pety lasu w stylu Candy Sky: modele, animacje, efekty, skill)
 - Paweł: „ogarnijmy pety lasu w naszym nowym stylu candy sky dodając animacje / efekty, np. tym epickim i legendarnym… wypracuj sobie skilla”. Wygląd i liczby to **propozycja** (Paweł jeszcze nie ocenił), w Studio wdrożone, gra nieopublikowana.
 - **Modele i ruch:** pięć petów leśnego jajka zbudowanych na nowo według ikon 2D (`swiat/postacie/pety_lasu_candy.py`, 60–101 części); mrugają, mają nowe kości (kapelusz i latarenka sowy, korona jelonka, peleryna i głowa żołędzia, koło i flaga ślimaka). Żołądź, ślimak i lis robią w spoczynku „psotę” bez efektów.

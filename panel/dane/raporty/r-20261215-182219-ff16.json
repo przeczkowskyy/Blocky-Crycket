@@ -1,0 +1,20 @@
+{
+ "id": "r-20261215-182219-ff16",
+ "tytul": "#3b sekretny kamień i polanka w Lesie (próba)",
+ "opis_md": "**#3b — sekretny kamień w Lesie, wdrożony jako próba (do obejrzenia przez Karola i Pawła).**\n\n- **Wejście:** za głazem Kamienia Powrotu, od strony przeciwnej niż ścieżka, stoi mały kamyk. Po obejściu głazu pokazuje się „???”, a przytrzymanie E przez 1,5 s przenosi na sekretną polankę Candy wysoko nad Lasem.\n- **Skrzynia:** otwiera się raz na gracza (flaga w profilu). Daje Forest Spirit Totem (Rare, bez premii, więc nie mocniejszy niż łup Strażnika). Pokazuje się karta „SECRET FOUND!”.\n- **Powrót:** „Back to the forest” przy kamieniu na polance.\n- **Próba w Play:** przeszła cała droga, nagroda wypadła raz, flaga jest zapisana, konsola bez błędów.\n- **Poprawka po próbie:** „???” by się nie pokazywało, bo za kamykiem stoi niewidzialna ściana pasa, która zasłaniała kamerę. Kamyk nie wymaga już widoczności; od strony ścieżki i tak go nie widać, bo pilnuje tego zasięg.\n- **Do oceny:** wybór przedmiotu, miejsce polanki (z Lasu może być widoczna jako wyspa na niebie) i czas przytrzymania E.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T18:22:19+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/SekretLasu",
+   "etykieta": "Sekret Lasu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

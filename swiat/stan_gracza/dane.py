@@ -315,7 +315,8 @@ def podstawa():
                   "pola": ["wersja", "klasa", "idKlasy", "idRasy", "poziom", "xp", "zloto", "gemy", "tokeny", "shardy",
                            "wytrenowane", "walki", "awanse", "pety", "wydatki", "pakiety", "punkty", "straznicy", "atrybuty"],
                   # Paweł 5.12: wybór umiejętności ze slotów (SkillLoadout i SkillLoadoutSilnik) zostaje między sesjami
-                  "atrybuty_prefiksy": ["WidzialPrzelot", "PokonalStraznika", "StrojProba_", "SkillLoadout"],
+                  # 15.12 (#3b, swiat/sekret_lasu): „Sekret…” — skrzynie sekretów raz na gracza (SekretSkrzyniaLasu)
+                  "atrybuty_prefiksy": ["WidzialPrzelot", "PokonalStraznika", "StrojProba_", "SkillLoadout", "Sekret"],
                   "limity": {"wartosci_maks": 70000, "glebokosc_maks": 10, "napis_maks": 200, "bajty_maks": 3000000},
                   # 5.12 (B3): blokada cudzej sesji — krótsze kroki czekania (3 s × 15 ≈ 45 s; razem z ponowieniami
                   # wczytanie kończy się przed 90 s, po których bramy i teleport przestają czekać na profil);

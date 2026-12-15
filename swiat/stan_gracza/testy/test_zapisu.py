@@ -749,6 +749,25 @@ class TestZapisuB3(unittest.TestCase):
         stary = dict(D, pakiety=dict(D["pakiety"], wartosci_maks=2000))
         self.assertEqual(LS.czyste_dane_pakietu(stary, kuznia)[1], "za_duzo", "przed 5.12 zapis kuźni by przepadał")
 
+    def test_b11_skrzynia_sekretu_raz_na_gracza(self):
+        # 15.12 (#3b, swiat/sekret_lasu): flaga skrzyni sekretu (przedrostek „Sekret”) wraca z profilu na innym
+        # serwerze, więc skrzynia odmawia drugi raz („juz” w LogikaSekretu.decyzjaSkrzyni)
+        self.assertIn("Sekret", G["atrybuty_prefiksy"])
+        m = AR.Magazyn()
+        a = Serwer(m)
+        g = a.dolacz()
+        self.assertIsNone(g.atrybuty.get("SekretSkrzyniaLasu"), "nowy gracz: skrzynia zamknięta")
+        g.ustaw("SekretSkrzyniaLasu", True)
+        a.wyjdz(g)
+        self.assertIs(m.rekordy[klucz(101)]["profil"]["atrybuty"].get("SekretSkrzyniaLasu"), True)
+        b = Serwer(m)
+        g2 = b.dolacz()
+        self.assertEqual(b.atr(g2, "StanGraczaWczytany"), True)
+        self.assertIs(b.atr(g2, "SekretSkrzyniaLasu"), True, "po wejściu flaga jest, zanim skrzynia dostanie E")
+        g3 = b.dolacz(uid=202)
+        self.assertIsNone(g3.atrybuty.get("SekretSkrzyniaLasu"), "flaga na gracza, nie na serwer")
+        self.assertEqual(b.ostrzezenia(), [])
+
 
 def klucz_kopii(uid):
     return G["kopie"]["klucz"] + str(uid)

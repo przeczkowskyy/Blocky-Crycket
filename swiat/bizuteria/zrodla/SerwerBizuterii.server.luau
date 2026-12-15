@@ -581,6 +581,88 @@ Players.PlayerRemoving:Connect(function(gracz)
 	ostatnie[gracz] = nil
 end)
 
+------------------------------------------------------------------ dar: jedna sztuka z katalogu od innego serwera
+-- Sygnaly/Dar (BindableFunction, tylko serwer; zostaje w wydaniu — haczyk gry, nie prób). 15.12.2026 (#3b): woła go
+-- swiat/sekret_lasu (skrzynia za Kamieniem Powrotu, raz na gracza — flagę pilnuje tamten serwer).
+--   Invoke("sztuka", gracz, { id, kraina }) → { ok = true, uid, id, nazwa, rzadkosc, nowy, plus } | odmowa
+-- Sztuka jak z sakwy: oceny losowe, duplikat = +1 (najwyżej D.laczenie.maks), pełna szkatułka → odmowa pelny_plecak.
+local function darSztuki(gracz, a)
+	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or type(a) ~= "table" then
+		return odmowa("zle_argumenty")
+	end
+	local pid, kraina = a.id, a.kraina
+	local Pz = if type(pid) == "string" then D.przedmioty[pid] else nil
+	if Pz == nil or type(kraina) ~= "string" or D.krainy[kraina] == nil then
+		return odmowa("zle_argumenty")
+	end
+	local st = zaladuj(gracz)
+	if not st then
+		return odmowa("nieczynna")
+	end
+	for _ = 1, 50 do
+		if not st.zajety then
+			break
+		end
+		task.wait(0.1)
+	end
+	if st.zajety then
+		return odmowa("zajety")
+	end
+	local dane = L.kopia(st.dane)
+	local oc = {}
+	for _, s in Pz.stat do
+		oc[s] = L.ocenaZLosu(D, los:NextNumber())
+	end
+	local stary = L.egzemplarzId(dane, pid)
+	local w = { ok = true, id = pid, nazwa = Pz.nazwa, rzadkosc = Pz.rzadkosc, nowy = stary == nil, plus = 0 }
+	if stary == nil then
+		if #dane.egzemplarze >= D.limity.egzemplarzeMaks then
+			return odmowa("pelny_plecak")
+		end
+		local uid = "b" .. tostring(dane.nastepny)
+		table.insert(dane.egzemplarze, { uid = uid, id = pid, kraina = kraina, oceny = oc, plus = 0, kiedy = os.time() })
+		dane.nastepny = dane.nastepny + 1
+		w.uid = uid
+	else
+		if stary.plus < D.laczenie.maks then
+			stary.plus = stary.plus + 1
+		end
+		w.uid, w.plus = stary.uid, stary.plus
+	end
+	dane.odkryte[pid] = true
+	st.zajety = true
+	local ok = zapisz(gracz, st, dane)
+	st.zajety = false
+	if not ok then
+		return odmowa("blad")
+	end
+	dolicz("LicznikDarow")
+	kontener:SetAttribute("OstatniDar", gracz.Name .. ":" .. pid .. ":" .. tostring(a.zrodlo or "?"))
+	publikujMod(gracz)
+	return w
+end
+
+do
+	local sy = kontener:WaitForChild("Sygnaly")
+	local dar = sy:FindFirstChild("Dar")
+	if not dar or not dar:IsA("BindableFunction") then
+		dar = Instance.new("BindableFunction")
+		dar.Name = "Dar"
+		dar.Parent = sy
+	end
+	dar.OnInvoke = function(polecenie, gracz, a)
+		if polecenie ~= "sztuka" then
+			return odmowa("zla_akcja")
+		end
+		local ok, w = pcall(darSztuki, gracz, a)
+		if not ok then
+			warn(P .. "dar: " .. tostring(w))
+			return odmowa("blad")
+		end
+		return w
+	end
+end
+
 -- @proby
 local sterowanie = kontener:FindFirstChild("Sygnaly") and kontener.Sygnaly:FindFirstChild("SterowanieSerwera")
 if sterowanie and sterowanie:IsA("BindableFunction") then

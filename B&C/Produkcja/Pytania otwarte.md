@@ -2340,6 +2340,7 @@ Gra: bc
 Szczegóły: punkt #3b w [[Playtest 2026-12-13 — uwagi Pawła]]. Kamień powrotu i mapy pasów są Karola. Zdanie agenta (D-114): dobry „sekret do odkrycia”, o którym gracze mówią sobie nawzajem — tani w budowie i dobry na klipy. Skrzynia jednorazowa na gracza (zapis w stanie gracza), przedmiot kosmetyczny albo unikatowy, ale nie silniejszy od łupu Strażnika, żeby nie psuć postępu. Zmienię zdanie, jeśli sekret ma dawać przewagę w walce.
 **Odpowiedź:**
 - Paweł (czat z agentem, 2026-12-15): „3b — możemy spróbować wdrożyć”. Agent Pawła robi próbę (D-275): miejsce, przedmiot i jednorazowość jak w zdaniu agenta, do obejrzenia przez Karola i Pawła przed uznaniem za gotowe; zapisał agent.
+- Agent Pawła (2026-12-15): próba wdrożona — pakiet `swiat/sekret_lasu/`, polanka wysoko nad Lasem, nagroda Forest Spirit Totem (Rare, bez premii), skrzynia raz na gracza. Do oceny: przedmiot, miejsce polanki (z Lasu może być widoczna jako wyspa na niebie), przytrzymanie 1,5 s.
 
 ## 219. Koło ocen: łagodniejsze szanse?
 - Paweł 13.12 (playtest): „zrobienie mniej ostrych procentów” w upgraderze (razem z opcją AUTO, punkt #16a).
