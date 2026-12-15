@@ -441,7 +441,8 @@ task.spawn(function()
 	end
 end)
 
--- haczyki testowe: "stan" → opis; "prompt" → ProximityPrompt kłódki (albo nil); "wcisnij" → przytrzymanie E jak u gracza
+-- haczyki testowe: "stan" → opis; "prompt" → ProximityPrompt kłódki (albo nil); "wcisnij" → przytrzymanie E jak u gracza;
+-- "reset" → skrzydła zamknięte po resecie bramy u serwera (16.12.2026)
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 sterowanie.OnInvoke = function(co)
 	if co == "stan" then
@@ -464,6 +465,15 @@ sterowanie.OnInvoke = function(co)
 	elseif co == "krolStart" then
 		task.spawn(scenkaKrola)
 		return stan.krol ~= nil
+	elseif co == "reset" then
+		-- 16.12.2026: po haczyku serwera „reset” (brama od nowa w pamięci) skrzydła wracają do zamkniętych — odswiez()
+		-- tylko je otwiera, więc w drugim przebiegu scenki próby (proba_krola.py --pomin) lewe skrzydło stało otwarte
+		local b = S.brama(D)
+		if b then
+			S.ustawOtwarta(b, false)
+		end
+		odswiez()
+		return b ~= nil
 	elseif co == "krolPomin" then -- 15.12.2026: jak dotknięcie SKIP (false = nie ma przycisku / nie wolno)
 		return KR.pomin()
 	elseif co == "krolPrzycisk" then

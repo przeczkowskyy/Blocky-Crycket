@@ -699,7 +699,7 @@ local KOLORY_NAPISOW = { "E8452C", "F08A1D", "2F9BE8", "3FAE4F" }
 local MIEJSCA = { { 0.24, 0.34 }, { 0.76, 0.3 }, { 0.22, 0.62 }, { 0.78, 0.6 }, { 0.5, 0.2 } }
 
 type Kino = { typ: Enum.CameraType, cf: CFrame, fov: number, gui: ScreenGui, hud: boolean, sterowanie: any,
-	ukryte: { BasePart }, klik: BindableEvent, zachecacz: Frame? }
+	ukryte: { BasePart }, klik: BindableEvent, zachecacz: Frame?, tlo: ScreenGui, wierzch: ScreenGui }
 
 -- komiksowy dymek: grafika Pawła (wybuch z ogonkiem) + napis w środku
 local function dymek(rodzic: Instance, napisT: string, x: number, y: number, kolor: string, rozmiar: number, trwaly: boolean?): Frame
@@ -805,7 +805,8 @@ local function kinoStart(j: Jajko, bezPasow: boolean?): Kino?
 	local hudGui = pg:FindFirstChild("HUD")
 	local k: Kino = { typ = cam.CameraType, cf = cam.CFrame, fov = cam.FieldOfView, gui = Instance.new("ScreenGui"),
 		hud = if hudGui and hudGui:IsA("ScreenGui") then hudGui.Enabled else false, sterowanie = nil,
-		ukryte = doUkrycia(j), klik = Instance.new("BindableEvent"), zachecacz = nil }
+		ukryte = doUkrycia(j), klik = Instance.new("BindableEvent"), zachecacz = nil,
+		tlo = Instance.new("ScreenGui"), wierzch = Instance.new("ScreenGui") }
 	if hudGui and hudGui:IsA("ScreenGui") then
 		hudGui.Enabled = false
 	end
@@ -819,6 +820,26 @@ local function kinoStart(j: Jajko, bezPasow: boolean?): Kino?
 	k.gui.IgnoreGuiInset = true
 	k.gui.DisplayOrder = 50
 	k.gui.ResetOnSpawn = false
+	-- Karol 16.12, noc, telefon: IgnoreGuiInset daje obszar bezpieczny (DeviceSafeInsets), więc pasy i ściemnienia kończyły
+	-- się przed wcięciem i paskiem gestów. Tła na cały ekran (ScreenInsets None): KinoJajkaTlo pod napisami (pasy, cień,
+	-- linie skupienia, konfetti, winieta i błysk scenki Candy) i KinoJajkaWierzch nad nimi (biały błysk pęknięcia).
+	-- Napisy, dymki i pole kliknięć zostają w KinoJajka, w obszarze bezpiecznym.
+	local function tloEkranu(g: ScreenGui, nazwa: string, kolejnosc: number)
+		g.Name = nazwa
+		g.IgnoreGuiInset = true
+		g.DisplayOrder = kolejnosc
+		g.ResetOnSpawn = false
+		pcall(function()
+			g.ScreenInsets = Enum.ScreenInsets.None
+		end)
+		g.Parent = pg
+	end
+	tloEkranu(k.tlo, "KinoJajkaTlo", 49)
+	tloEkranu(k.wierzch, "KinoJajkaWierzch", 51)
+	k.gui.Destroying:Connect(function() -- tła znikają razem z kinem (także po błędzie scenki)
+		k.tlo:Destroy()
+		k.wierzch:Destroy()
+	end)
 	local pole = Instance.new("TextButton") -- kliknięcia na całym ekranie (mysz i dotyk)
 	pole.Name = "Klik"
 	pole.BackgroundTransparency = 1
@@ -838,7 +859,7 @@ local function kinoStart(j: Jajko, bezPasow: boolean?): Kino?
 		f.Position = UDim2.fromScale(0, if gora then 0 else 1)
 		f.Size = UDim2.fromScale(1, 0)
 		f.ZIndex = 3
-		f.Parent = k.gui
+		f.Parent = k.tlo -- Karol 16.12, noc, telefon: od krawędzi do krawędzi
 		TS:Create(f, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.fromScale(1, 0.09) }):Play()
 	end
 	k.gui.Parent = pg
@@ -1053,7 +1074,7 @@ local function przyciemnij(k: Kino): Frame
 	f.BorderSizePixel = 0
 	f.Size = UDim2.fromScale(1, 1)
 	f.ZIndex = 1
-	f.Parent = k.gui
+	f.Parent = k.tlo -- Karol 16.12, noc, telefon: cały ekran
 	TS:Create(f, TweenInfo.new(0.5), { BackgroundTransparency = 0.45 }):Play()
 	return f
 end
@@ -1066,7 +1087,7 @@ local function blysk(k: Kino, kolor: Color3, start: number, czas: number)
 	f.BorderSizePixel = 0
 	f.Size = UDim2.fromScale(1, 1)
 	f.ZIndex = 9
-	f.Parent = k.gui
+	f.Parent = k.wierzch -- Karol 16.12, noc, telefon: cały ekran, nad napisami jak dotąd
 	local t = TS:Create(f, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 })
 	t:Play()
 	t.Completed:Once(function()
@@ -1083,8 +1104,8 @@ local function linieSkupienia(k: Kino, kolor: Color3, ile: number, czas: number)
 	pole.Position = UDim2.fromScale(0.5, 0.5)
 	pole.Size = UDim2.fromScale(1.25, 1.35)
 	pole.ZIndex = 4
-	pole.Parent = k.gui
-	local ab = k.gui.AbsoluteSize
+	pole.Parent = k.tlo -- Karol 16.12, noc, telefon: kreski od krawędzi całego ekranu
+	local ab = k.tlo.AbsoluteSize
 	local polX, polY = ab.X * 1.25 / 2, ab.Y * 1.35 / 2
 	local linie: { { f: Frame, a: number, promien: number } } = {}
 	for i = 1, ile do
@@ -1376,7 +1397,7 @@ local function konfetti(k: Kino, kolor: Color3, ile: number, czas: number)
 		st.Thickness = 1.5
 		st.Color = Color3.fromRGB(26, 20, 16)
 		st.Parent = f
-		f.Parent = k.gui
+		f.Parent = k.tlo -- Karol 16.12, noc, telefon: konfetti spada przez cały ekran
 		table.insert(kawalki, { f = f, x = math.random(), y = -0.05 - math.random() * 0.9, vy = 0.35 + math.random() * 0.4,
 			faza = math.random() * 6.28, obr = (math.random() - 0.5) * 720 })
 	end
@@ -1637,7 +1658,7 @@ local NARZEDZIA = {
 		if k then
 			local schowane = {}
 			for _, g in ipairs(player:WaitForChild("PlayerGui"):GetChildren()) do
-				if g:IsA("ScreenGui") and g ~= k.gui and g.Enabled then
+				if g:IsA("ScreenGui") and g ~= k.gui and g ~= k.tlo and g ~= k.wierzch and g.Enabled then
 					g.Enabled = false
 					table.insert(schowane, g)
 				end

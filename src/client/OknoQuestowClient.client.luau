@@ -170,6 +170,46 @@ local function maksNapisu(t: TextLabel, px: number)
 	end
 end
 
+-- Karol 16.12, noc, telefon: lewa kolumna (kafle DAILY / GOALS, TRACKED n/3, „New quests in …”) miała na telefonie
+-- 10–13 pkt. Kolumna ma tam tylko ok. 100 pkt szerokości, więc napisy dostają wyższe pola (granice w punktach ekranu,
+-- jak w wierszach), a TRACKED i licznik doby łamią się na dwa wiersze. iPad i komputer — układ z makiety.
+local function ulozKolumne()
+	local tel = naTelefonie()
+	local s = math.max(0.05, skalaPanelu())
+	local function px(pkt: number): number
+		return pkt / s
+	end
+	for _, b in { tabDaily, tabGoals } do
+		local l = b:FindFirstChild("Label") :: TextLabel?
+		if l then
+			if tel then
+				l.Position, l.Size = UDim2.fromOffset(130, 156), UDim2.fromOffset(244, math.min(px(19), 60))
+				maksNapisu(l, 18)
+			else
+				l.Position, l.Size = UDim2.fromOffset(130, 152), UDim2.fromOffset(208, 44)
+				maksNapisu(l, 42)
+			end
+		end
+	end
+	if tel then
+		local th = math.min(px(42), 125)
+		trackedP.Position, trackedP.Size = P(212, 678), UDim2.fromOffset(286, th)
+		trackedL.Size, trackedL.TextWrapped = UDim2.fromScale(0.88, 0.78), true
+		maksNapisu(trackedL, 17)
+		local rh = math.min(px(36), 110)
+		resetL.Position, resetL.Size = P(355, 678 + th + 9 + rh / 2), UDim2.fromOffset(290, rh)
+		resetL.TextWrapped = true
+		maksNapisu(resetL, 16)
+	else
+		trackedP.Position, trackedP.Size = P(225, 690), UDim2.fromOffset(260, 60)
+		trackedL.Size, trackedL.TextWrapped = UDim2.fromScale(0.86, 0.58), false
+		maksNapisu(trackedL, 30)
+		resetL.Position, resetL.Size = P(355, 800), UDim2.fromOffset(270, 34)
+		resetL.TextWrapped = false
+		maksNapisu(resetL, 26)
+	end
+end
+
 -- położenie elementów wiersza o wysokości h (te same proporcje co w podglądzie)
 local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 	w.ramka.Position = UDim2.fromOffset(0, (i - 1) * krok)
@@ -274,6 +314,7 @@ local function widoczne(): { any }
 end
 
 local function rysuj()
+	ulozKolumne() -- Karol 16.12, noc, telefon
 	-- wybrana karta żółta, druga niebieska (makieta 25)
 	tabDaily.Image = (if karta == "dzienne" then Q.ZakladkaZolta else Q.ZakladkaNiebieska)[1]
 	tabGoals.Image = (if karta == "osiagniecia" then Q.ZakladkaZolta else Q.ZakladkaNiebieska)[1]

@@ -34,7 +34,8 @@ pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebi
       (atrybut BramaKrolWidzial); P02 brama od nowa (haczyk serwera „reset”), druga scenka rusza — przycisk SKIP widać,
       co najmniej 44 pkt, w obszarze bezpiecznym (GUI BramaKinoNapisy); P03 SKIP (haczyk „krolPomin” = dotknięcie)
       kończy scenkę w kilka sekund: etap „pominieta”, brama otwarta, król zniknął, kamera Custom, postać wolna, bez
-      przelotu; P04 konsola bez błędów pakietu; zrzut scenka_pomin_1512 (z Device Simulatorem: telefon).
+      przelotu; P04 konsola bez błędów pakietu; zrzut scenka_pomin_1512 (z Device Simulatorem: telefon); P05 (16.12.2026)
+      reset próby zamyka skrzydła u klienta (haczyk klienta „reset”) — druga scenka gra przy zamkniętych wrotach.
   --bez-okna: nie wysuwa okna Studio na wierzch (zrzut i film mogą wyjść czarne, gdy okno w tle nie rysuje).
   --zrzuty-scenki (15.12.2026): zrzuty w scenie króla — zdanie o porwanej kotce w dolnym pasie (etap kotka) i dymek
       GOT IT! (etap zlapany); z Device Simulatorem ustawionym przed próbą pokazują pasy i napisy na telefonie.
@@ -100,6 +101,13 @@ KOD = {
                       'if g then g.Enabled = false end local hud = lp.PlayerGui:FindFirstChild("HUD") if hud then hud.Enabled = true end '
                       'return "ok"'),
     # gracz w zasięgu startu scenki (9 st od króla), przodem do króla — scenka rusza sama
+    # 16.12.2026: obrót skrzydeł u klienta (kąt w stopniach wokół pionu, pierwsza część każdego skrzydła)
+    "skrzydla": H + ('local m = workspace.MiasteczkoBazar:FindFirstChild("BramaLesna") '
+                     'local function kat(n) local w = m and m:FindFirstChild(n) local g = w and w:FindFirstChild("Wrota") '
+                     'local p = g and (if g:IsA("BasePart") then g else g:FindFirstChildWhichIsA("BasePart", true)) '
+                     'if not p then return false end local l = p.CFrame.LookVector '
+                     'return math.floor(math.deg(math.atan2(l.X, l.Z)) * 10 + 0.5) / 10 end '
+                     'return H:JSONEncode({ lewe = kat("WrotaLewe"), prawe = kat("WrotaPrawa") })'),
     "blisko": GR + ('local k = Vector3.new(%f, %f, %f) local r = gracz.Character.HumanoidRootPart '
                     'local d = Vector3.new(r.Position.X - k.X, 0, r.Position.Z - k.Z).Unit local s = k + d * 9 + Vector3.new(0, 3.5, 0) '
                     'r.CFrame = CFrame.lookAt(s, Vector3.new(k.X, s.Y, k.Z)) return "ok"'),
@@ -223,6 +231,7 @@ def kowal_e(call, luau, js, czekaj, punkt, zapisz, zrzut):
         time.sleep(0.5)
 
 
+SKRZYDLA = {}  # obrót skrzydeł przed pierwszą scenką (zamknięte) — P05
 ETAPY_BRAMY = ["klucz", "podnosi", "marsz", "skok", "wisi", "obrot", "pekniecie", "wrota", "przelot", "koniec"]
 
 
@@ -237,6 +246,19 @@ def pominiecie(call, luau, js, czekaj, punkt, zapisz, zrzut, m):
     # brama od nowa (stan w pamięci serwera; znacznik próby — bez prawdziwego zapisu), król wraca, druga scenka
     r = luau(H + GR + K + 'return H:JSONEncode(K.Sygnaly.SterowanieSerwera:Invoke("reset", gracz))', "Server")
     log("  reset bramy:", r[:120])
+    # 16.12.2026: haczyk serwera zamyka bramę tylko w stanie gracza — skrzydła u klienta zostawały otwarte po pierwszej
+    # scence (w ujęciu ze zdaniem o kotce skrzydło zasłaniało lewą część kadru); haczyk klienta „reset” je zamyka
+    czekaj(lambda: luau(GR + 'return tostring(gracz:GetAttribute("BramaOtwarta"))', "Server") != "true" or None, 5)
+    otwarte = js(KOD["skrzydla"], "Client")
+    rk = js(sterK % "reset", "Client")
+    skrz = js(KOD["skrzydla"], "Client")
+    zapisz("pomin_reset", {"klient": rk, "przed_scenka": SKRZYDLA.get("przed"), "po_scence": otwarte, "po_resecie": skrz})
+
+    def blisko_kata(a, b):
+        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs((a - b + 180) % 360 - 180) < 1.0
+    przed = SKRZYDLA.get("przed") or {}
+    punkt("P05", rk is True and all(blisko_kata(skrz.get(n), przed.get(n)) for n in ("lewe", "prawe")),
+          "reset próby zamyka skrzydła u klienta: przed scenką %s, po scence %s, po resecie %s" % (przed, otwarte, skrz))
     luau(KOD["ustaw"] % (m[0] - 30, m[1], m[2], m[0], m[1], m[2]), "Server")
     kr = czekaj(lambda: (lambda w: w if (w.get("krol") or {}).get("jest") else None)(js(KOD["klient"], "Client")), 20)
     luau(KOD["blisko"] % (m[0], m[1], m[2]), "Server")
@@ -581,7 +603,8 @@ def main():
                 kl = czekaj(lambda: (lambda w: w if (w.get("krol") or {}).get("jest") else None)(js(KOD["klient"], "Client")), 15)
                 kr = (kl or {}).get("krol") or {}
             sv = js(KOD["serwer"], "Server")
-            zapisz("przed_scenka", {"klient": kl, "serwer": sv})
+            SKRZYDLA["przed"] = js(KOD["skrzydla"], "Client")  # zamknięte — wzór dla P05 (16.12.2026)
+            zapisz("przed_scenka", {"klient": kl, "serwer": sv, "skrzydla": SKRZYDLA["przed"]})
             punkt("K03", bool(kr.get("jest") and not sv.get("klucz")),
                   "król stoi przy bramie (%s), klucza brak po %.0f s gry" % (kr.get("miejsce"), 0))
             m = kr.get("miejsce") or [0, 0, 0]

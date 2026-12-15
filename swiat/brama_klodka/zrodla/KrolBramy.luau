@@ -283,6 +283,8 @@ end
 
 ------------------------------------------------------------------ efekty
 local function iskry(rodzic, ile, kolor, rozmiar, predkosc)
+	-- 16.12.2026 (telefon): na małym ekranie mniej i mniejsze iskry (Kot.skalaCzastek; komputer i tablet bez zmian)
+	ile, rozmiar = Kot.ileCzastek(ile), rozmiar * Kot.rozmiarCzastek()
 	local e = Instance.new("ParticleEmitter")
 	e.Texture = ISKRY
 	e.Rate = 0
@@ -837,11 +839,12 @@ function K.graj(D, b, krol, opcje)
 		local dym = Instance.new("ParticleEmitter")
 		dym.Texture, dym.Rate, dym.Lifetime = DYM, 0, NumberRange.new(0.5, 0.9)
 		dym.Speed, dym.SpreadAngle = NumberRange.new(3, 6), Vector2.new(180, 180)
-		dym.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 2), NumberSequenceKeypoint.new(1, 4) })
+		local rd = Kot.rozmiarCzastek() -- 16.12.2026 (telefon): mniejszy i rzadszy dym na małym ekranie
+		dym.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 2 * rd), NumberSequenceKeypoint.new(1, 4 * rd) })
 		dym.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(1, 1) })
 		dym.Color = ColorSequence.new(Color3.fromRGB(255, 248, 230))
 		dym.Parent = kot
-		dym:Emit(14)
+		dym:Emit(Kot.ileCzastek(14))
 		krol.model.WorldPivot = krol.cf
 		local baza = krol.cf
 		czekaj(0.5, function(a)

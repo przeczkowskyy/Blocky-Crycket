@@ -16,6 +16,7 @@
 		jajka, Paweł 29.11: „taki tryb kinowy… dwa paski czarne”); nazwa GUI zaczyna się od „Brama”, więc schowajGui go nie chowa;
 		pasy w k.gui (cały ekran, także pod wcięciem), napisy scenek w k.napisy (obszar bezpieczny) — 15.12.2026
 		Kot.katUjecia(fov, k) → kąt kamery scenki dopasowany do proporcji ekranu (ujęcia ustawione pod 16:9)
+		Kot.skalaCzastek(), Kot.ileCzastek(n), Kot.rozmiarCzastek() → mniej i mniejsze iskry na telefonie (16.12.2026)
 		Kot.przelotDostepny(kraina), Kot.przelot(kraina) → przelot kamery przez krainę za bramą jako ciąg dalszy scenki
 		bramy (1.12.2026, Karol 30.11: otwarcie i przelot to jedna sekwencja; przelot gra pakiet swiat/cutscenka_biomu)
 ]]
@@ -198,6 +199,29 @@ function Kot.katUjecia(fov: number, k): number
 	end
 	local t = math.tan(math.rad(fov) / 2) * Kot.PROPORCJE_UJEC / p
 	return math.min(90, math.deg(2 * math.atan(t)))
+end
+
+-- cząsteczki scenek na małym ekranie (16.12.2026, Karol: „optymalizuj telefon”): ta sama chmura iskier na telefonie
+-- zasłania klucz i kota, a słaby telefon liczy każdą cząsteczkę. Mnożnik według krótszego boku ekranu: od ok. 600 pkt
+-- (tablet, komputer) 1 — bez zmian; telefon w poziomie (ok. 360–390 pkt) ok. 0,6–0,65; nigdy mniej niż MIN_CZASTEK.
+-- Liczbę i częstość iskier mnożymy przez niego, rozmiar przez Kot.rozmiarCzastek() (łagodniej, żeby iskry nie znikły).
+Kot.EKRAN_CZASTEK = 600
+Kot.MIN_CZASTEK = 0.55
+function Kot.skalaCzastek(): number
+	local cam = workspace.CurrentCamera
+	local v = if cam then cam.ViewportSize else Vector2.new(1920, 1080)
+	local krotszy = math.min(v.X, v.Y)
+	if krotszy < 2 then
+		return 1
+	end
+	return math.clamp(krotszy / Kot.EKRAN_CZASTEK, Kot.MIN_CZASTEK, 1)
+end
+function Kot.rozmiarCzastek(): number
+	return 0.4 + 0.6 * Kot.skalaCzastek()
+end
+-- ile cząsteczek wypuścić (co najmniej 1)
+function Kot.ileCzastek(ile: number): number
+	return math.max(1, math.floor(ile * Kot.skalaCzastek() + 0.5))
 end
 
 ------------------------------------------------------------------ kot gracza: model kota ras (Paweł) albo awatar

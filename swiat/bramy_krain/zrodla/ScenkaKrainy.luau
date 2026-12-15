@@ -67,7 +67,18 @@ local function czekaj(czas, krok)
 	end
 end
 
+-- 16.12.2026 (telefon): na małym ekranie mniej i mniejsze iskry (Kot.skalaCzastek z KotScenki; komputer i tablet
+-- bez zmian). Zapas na starszy KotScenki bez tych funkcji: mnożnik 1.
+local function skalaCzastek(): number
+	return if Kot.skalaCzastek then Kot.skalaCzastek() else 1
+end
+local function rozmiarCzastek(): number
+	return if Kot.rozmiarCzastek then Kot.rozmiarCzastek() else 1
+end
+
 local function iskry(rodzic, ile, kolor, rozmiar, predkosc)
+	ile = math.max(1, math.floor(ile * skalaCzastek() + 0.5))
+	rozmiar *= rozmiarCzastek()
 	local e = Instance.new("ParticleEmitter")
 	e.Texture = ISKRY
 	e.Rate = 0
@@ -188,11 +199,11 @@ local function blaskKlucza(klucz, kolor)
 	end
 	local e = Instance.new("ParticleEmitter")
 	e.Texture = ISKRY
-	e.Rate = 22
+	e.Rate = 22 * skalaCzastek() -- 16.12.2026 (telefon): rzadziej i mniejsze na małym ekranie
 	e.Lifetime = NumberRange.new(0.35, 0.7)
 	e.Speed = NumberRange.new(0.5, 1.5)
 	e.SpreadAngle = Vector2.new(180, 180)
-	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 0) })
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55 * rozmiarCzastek()), NumberSequenceKeypoint.new(1, 0) })
 	e.Color = ColorSequence.new(kolor)
 	e.LightEmission = 1
 	e.Parent = cz

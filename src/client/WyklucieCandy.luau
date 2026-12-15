@@ -893,7 +893,8 @@ local function winieta(sc: any)
 	end
 	sc.winieta = {}
 	for i, w in { { 0, 0, 1, 0.22, 90 }, { 0, 0.78, 1, 0.22, 270 }, { 0, 0, 0.14, 1, 0 }, { 0.86, 0, 0.14, 1, 180 } } do
-		local f = ramka(sc.gui, { Name = "Winieta", BackgroundColor3 = sc.energia, Position = UDim2.fromScale(w[1], w[2]), Size = UDim2.fromScale(w[3], w[4]),
+		-- Karol 16.12, noc, telefon: winieta w tle kina na cały ekran (sc.tlo, ScreenInsets None), napisy zostają w obszarze bezpiecznym
+		local f = ramka(sc.tlo or sc.gui, { Name = "Winieta", BackgroundColor3 = sc.energia, Position = UDim2.fromScale(w[1], w[2]), Size = UDim2.fromScale(w[3], w[4]),
 			ZIndex = 1, BackgroundTransparency = 1 })
 		local g = Instance.new("UIGradient")
 		g.Rotation = w[5]
@@ -913,7 +914,8 @@ local function blyskEkranu(sc: any, moc: number, czas: number)
 	if not sc.gui then
 		return
 	end
-	local f = ramka(sc.gui, { Name = "Blysk", BackgroundColor3 = BIEL, BackgroundTransparency = 1 - moc, Size = UDim2.fromScale(1, 1), ZIndex = 4 })
+	-- Karol 16.12, noc, telefon: błysk na cały ekran (sc.tlo)
+	local f = ramka(sc.tlo or sc.gui, { Name = "Blysk", BackgroundColor3 = BIEL, BackgroundTransparency = 1 - moc, Size = UDim2.fromScale(1, 1), ZIndex = 4 })
 	local t = TS:Create(f, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 })
 	t.Completed:Once(function()
 		f:Destroy()
@@ -1447,6 +1449,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 		if moje then
 			sc.kino = N.kinoStart(j)
 			sc.gui = sc.kino and sc.kino.gui
+			sc.tlo = sc.kino and (sc.kino :: any).tlo -- Karol 16.12, noc, telefon: tła na cały ekran (JajkoKoroweClient)
 		end
 		local naSrodek = if ile == 2 then (przes[1] - przes[2]) / 2 else Vector3.zero
 		local function kadr(b: number): CFrame

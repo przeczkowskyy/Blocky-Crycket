@@ -703,11 +703,17 @@ function S.odtworz(D, b, zamek, opcje)
 		kablak.bl.rot = zamek.k0 - zamek.k0.Position
 		korpus = { bl = balistyka(zamek.k0.Position, b.przod * 3.2 - b.bok * 1.2 + Vector3.new(0, 6, 0), Vector3.new(1.5, 1, -3.2)) }
 		korpus.bl.rot = zamek.k0 - zamek.k0.Position
+		-- 16.12.2026 (telefon): na małym ekranie mniej iskier (Kot.ileCzastek); losowania jak dotąd, żeby reszta scenki
+		-- (zrzuty prób) wyglądała tak samo
+		local ileIskier = if Kot.ileCzastek then Kot.ileCzastek(22) else 22
 		for i = 1, 22 do
-			local p = czesc(folder, "Iskra", Vector3.new(0.3, 0.3, 0.3), CFrame.new(zamek.dziurka.Position),
-				if i % 2 == 0 then Color3.fromRGB(255, 244, 190) else ZLOTO, Enum.Material.Neon)
 			local kier = (b.przod * rnd:NextNumber(0.2, 1.2) + b.bok * rnd:NextNumber(-1, 1) + Vector3.new(0, rnd:NextNumber(0.2, 1.4), 0)).Unit
-			table.insert(iskry, { part = p, bl = balistyka(zamek.dziurka.Position, kier * rnd:NextNumber(7, 14), Vector3.new(0, 0, 0)) })
+			local v = kier * rnd:NextNumber(7, 14)
+			if i <= ileIskier then
+				local p = czesc(folder, "Iskra", Vector3.new(0.3, 0.3, 0.3), CFrame.new(zamek.dziurka.Position),
+					if i % 2 == 0 then Color3.fromRGB(255, 244, 190) else ZLOTO, Enum.Material.Neon)
+				table.insert(iskry, { part = p, bl = balistyka(zamek.dziurka.Position, v, Vector3.new(0, 0, 0)) })
+			end
 		end
 		if opcje.naPekniecie then
 			task.spawn(opcje.naPekniecie)
