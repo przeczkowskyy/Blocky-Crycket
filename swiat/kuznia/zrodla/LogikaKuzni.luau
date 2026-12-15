@@ -10,15 +10,19 @@
 		  zalozone = { [slot] = uid }, odkryte = { [id] = true }, wykuc, bezEpika, nastepny, bilansTokenow = { [kraina] = n } }
 	Funkcje zmieniające zwracają NOWĄ tabelę — serwer podmienia swoją po udanym zapisie. Losy podaje serwer:
 	losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] ocena i-tej statystyki z D.statystyki, losy[3 + #D.statystyki]
-	dodatkowa statystyka (Epic i wyżej), losy[4 + #D.statystyki] jej ocena, gdy przedmiot nie ma jej w bazie.
+	dodatkowa statystyka (Epic i wyżej), losy[4 + #D.statystyki] jej ocena, gdy przedmiot nie ma jej w bazie,
+	losy[6 + 2·#D.statystyki] skok na następny szczebel puli (D-283).
 
 	L.nowe(D) · L.czyste(D, v) · L.lupSkladnikow(D, gatunek, wynik, los) → id, ile | nil, 0
 	L.dodajSkladniki(D, dane, wsad) → dane · L.tokenyDostepne(D, atrybuty, dane) → { las, bagno, dzungla }
 	L.sprawdzWsad(D, wsad) → ok, powod, razem · L.krainaWykucia(D, kraina | nil, wsad) → kraina | nil
-	L.szczescie(D, kraina, wsad) · L.szanseZTabeli(D, L) · L.gwarancja(D, dane) · L.szanseZGwarancja(D, szanse, gw)
-	L.losujRzadkosc(D, szanse, los) · L.pula(D, klasa, slot, kraina) · L.pulaRzadkosci(D, pula, r) · L.rzutStatystyk(D, id, rzadkosc, kraina, losy)
-	L.ocena(D, dane, kraina, wsad) → true, { kraina, szczescie, koszt, szanse, gwarancja? } | false, powod
-	L.plan(D, dane, klasa, kraina, slot, wsad, tokeny) → true, ocena + { slot, pula } | false, powod
+	D-283 (Karol 15.12.2026, bez szczęścia): L.najlepszySkladnik(D, wsad) · L.szanseStale(D, premia?) · L.szansaWyzej(D, razem)
+	L.gwarancja(D, dane) · L.szanseZGwarancja(D, szanse, gw) · L.losujRzadkosc(D, szanse, los) · L.pula(D, klasa, slot, kraina)
+	L.drabina(D, pula, grupa) · L.szczebel(D, n, pozycja) · L.celWPuli(D, pula, r, pozycja, razem, poziom)
+	L.podglad(D, klasa, slot, kraina, wsad, poziom) · L.rzutStatystyk(D, id, rzadkosc, kraina, losy)
+	L.ocena(D, dane, kraina, wsad, premia?) → true, { kraina, skladnik, pozycja, razem, szansaWyzej, koszt, szanse,
+	  gwarancja? } | false, powod
+	L.plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom, premia?) → true, ocena + { slot, pula, poziom } | false, powod
 	L.wykonaj(D, dane, plan, wsad, losy, kiedy) → dane, egzemplarz, nowy
 	L.zaloz(D, dane, klasa, poziom, uid) / L.zdejmij(D, dane, uid | slot) → true, dane | false, powod
 	L.mod(D, dane, klasa, kowalSloty, kowalBezTarczy, blok) → wpis Modyfikatory (egzemplarz zastępuje przedmiot kowala
@@ -307,80 +311,77 @@ function L.sprawdzWsad(D, wsad)
 	return true, "ok", razem
 end
 
-function L.krainaWykucia(D, kraina, wsad)
-	if type(kraina) == "string" then
-		return if D.krainy[kraina] ~= nil then kraina else nil
-	end
-	if kraina ~= nil then
-		return nil
-	end
-	local ile = {}
+-- D-283 (Karol 15.12.2026): składniki nie dają szczęścia. Najlepszy składnik wsadu (dalsza kraina, potem dalsza
+-- pozycja w krainie: zwykłe potwory po kolei stref, rzadki, Strażnik) wskazuje KRAINĘ wykucia i SZCZEBEL w puli
+-- tej krainy; więcej sztuk we wsadzie (także słabszych) daje szansę na następny szczebel. Szanse rzadkości stałe
+-- (D.szanse.stale), podnosi je tylko premia z drzewka gracza. Lustro najlepszy_skladnik … podglad z logika_kuzni.py.
+function L.najlepszySkladnik(D, wsad)
+	local best = nil
 	for i = 1, #D.skladniki do
 		local S = D.skladniki[i]
-		local n = wsad[S.id]
-		if n ~= nil then
-			ile[S.kraina] = (ile[S.kraina] or 0) + n
-		end
-	end
-	local best, bestn = nil, 0
-	for i = 1, #D.kolejnoscKrain do
-		local k = D.kolejnoscKrain[i]
-		if (ile[k] or 0) > bestn then
-			best, bestn = k, ile[k]
+		local n = if type(wsad) == "table" then wsad[S.id] else nil
+		if liczba(n) and n >= 1 then
+			if best == nil or D.krainy[S.kraina].nr > D.krainy[best.kraina].nr
+				or (S.kraina == best.kraina and S.pozycja > best.pozycja) then
+				best = S
+			end
 		end
 	end
 	return best
 end
 
-function L.szczescie(D, kraina, wsad)
-	local nr = D.krainy[kraina].nr
-	local suma = 0
-	for i = 1, #D.skladniki do
-		local S = D.skladniki[i]
-		local n = wsad[S.id]
-		if n ~= nil then
-			local v = S.szczescie
-			if D.krainy[S.kraina].nr < nr then
-				v = v * D.mnoznikNizszejKrainy
-			end
-			suma = suma + n * v
-		end
+-- kraina wykucia = kraina najlepszego składnika (token i koszt tej krainy); podana kraina musi się z nią zgadzać
+function L.krainaWykucia(D, kraina, wsad)
+	if kraina ~= nil and (type(kraina) ~= "string" or D.krainy[kraina] == nil) then
+		return nil
 	end
-	return suma
+	local S = L.najlepszySkladnik(D, wsad)
+	if S == nil then
+		return nil
+	end
+	if kraina ~= nil and kraina ~= S.kraina then
+		return nil
+	end
+	return S.kraina
 end
 
-function L.szanseZTabeli(D, x)
-	local T = D.szanse.tabela
-	local n = #T
-	local w
-	if x <= T[1][1] then
-		w = { T[1][2], T[1][3], T[1][4], T[1][5] }
-	elseif x >= T[n][1] then
-		w = { T[n][2], T[n][3], T[n][4], T[n][5] }
-	else
-		w = { T[1][2], T[1][3], T[1][4], T[1][5] }
-		for i = 1, n - 1 do
-			local a, b = T[i], T[i + 1]
-			if a[1] <= x and x < b[1] then
-				local t = (x - a[1]) / (b[1] - a[1])
-				w = {}
-				for j = 2, 5 do
-					w[j - 1] = a[j] + (b[j] - a[j]) * t
-				end
-				break
+-- stałe szanse (procenty) + premia z drzewka { [rzadkość] = punkty procentowe } (najwyżej D.szanse.drzewko.maks
+-- na rzadkość), zabrana z pierwszej rzadkości (Common)
+function L.szanseStale(D, premia)
+	local T = D.szanse.stale
+	local K = D.rzadkosci.kolejnosc
+	local w = {}
+	for i = 1, #K do
+		w[K[i]] = T[K[i]] or 0
+	end
+	if type(premia) == "table" then
+		local maks = D.szanse.drzewko.maks
+		local dodane = 0
+		for i = 2, #K do
+			local p = premia[K[i]]
+			if liczba(p) and p > 0 then
+				p = math.min(p, maks)
+				w[K[i]] = w[K[i]] + p
+				dodane = dodane + p
 			end
 		end
+		w[K[1]] = math.max(0, w[K[1]] - dodane)
 	end
-	local c, r, e, l = w[1], w[2], w[3], w[4]
-	local u = 0
-	local U = D.szanse.unique
-	if U.aktywne and x >= U.od then
-		u = U.procent
-		c = math.max(0, c - u)
+	local suma = 0
+	for i = 1, #K do
+		suma = suma + w[K[i]]
 	end
-	local suma = c + r + e + l + u
-	return { common = c * 100 / suma, rare = r * 100 / suma, epic = e * 100 / suma, legendary = l * 100 / suma,
-		unique = u * 100 / suma }
+	local out = {}
+	for i = 1, #K do
+		out[K[i]] = w[K[i]] * 100 / suma
+	end
+	return out
+end
+
+-- szansa (procent) na następny szczebel puli: za każdą sztukę ponad odSztuk + naSztuke, najwyżej maks
+function L.szansaWyzej(D, razem)
+	local W = D.drabina.wyzej
+	return math.max(0, math.min(W.maks, (razem - W.odSztuk) * W.naSztuke))
 end
 
 function L.ranga(D, r)
@@ -449,26 +450,110 @@ function L.pula(D, klasa, slot, kraina)
 	return if P then kopia(P) else {}
 end
 
--- Q166 (b), Paweł 5.12: przedmiot setu wypada tylko przy rzadkości jego stopnia (lustro pula_rzadkosci)
-function L.pulaRzadkosci(D, p, r)
-	local grupy = D.stopnieRzadkosci[r] or {}
-	for g = 1, #grupy do
-		local grupa = grupy[g]
-		local w = {}
-		for i = 1, #p do
-			local st = D.przedmioty[p[i]].stopien
-			for j = 1, #grupa do
-				if grupa[j] == st then
-					table.insert(w, p[i])
-					break
-				end
+local STOPIEN_KOLEJ = { zwykly = 1, epicki = 2, legendary = 3, unique = 4 }
+
+-- szczeble puli p dla grupy stopni (D-283; nil = wszystkie): przedmioty od najsłabszego (poziom, stopień, kolejność
+-- w puli); ten sam poziom i stopień = jeden szczebel (wybór losowy). Sortowanie przez wstawianie (luau_mini bez table.sort).
+function L.drabina(D, p, grupa)
+	local lista = {}
+	for i = 1, #p do
+		local P = D.przedmioty[p[i]]
+		if grupa == nil or naLiscie(grupa, P.stopien) then
+			local x = { poziom = P.poziom, stopien = STOPIEN_KOLEJ[P.stopien] or 9, i = i, id = p[i] }
+			local j = #lista
+			while j >= 1 and (lista[j].poziom > x.poziom or (lista[j].poziom == x.poziom
+				and (lista[j].stopien > x.stopien or (lista[j].stopien == x.stopien and lista[j].i > x.i)))) do
+				lista[j + 1] = lista[j]
+				j -= 1
 			end
-		end
-		if #w > 0 then
-			return w
+			lista[j + 1] = x
 		end
 	end
-	return kopia(p)
+	local w, ost = {}, nil
+	for i = 1, #lista do
+		local x = lista[i]
+		if ost ~= nil and ost.poziom == x.poziom and ost.stopien == x.stopien then
+			table.insert(w[#w], x.id)
+		else
+			table.insert(w, { x.id })
+			ost = x
+		end
+	end
+	return w
+end
+
+-- pozycja składnika (1 … D.pozycji) → szczebel 1 … n: równo po drabinie, w dół (najwyższy tylko ze Strażnika albo skoku)
+function L.szczebel(D, n, pozycja)
+	local P = D.pozycji
+	if n <= 1 or P <= 1 then
+		return 1
+	end
+	return math.min(n, 1 + math.floor((pozycja - 1) * (n - 1) / (P - 1)))
+end
+
+local function celZDrabiny(D, dr, dozw, pozycja, razem)
+	local s = L.szczebel(D, #dr, pozycja)
+	local w = { drabina = dr, szczebel = math.min(s, dozw), szansaWyzej = 0 }
+	if s + 1 <= dozw then
+		w.nastepny = s + 1
+		w.szansaWyzej = L.szansaWyzej(D, razem)
+	end
+	return w
+end
+
+-- gdzie w puli p celuje wsad przy rzadkości r (D-230: stopnie wg rzadkości; D-283: szczebel ze składnika, poziom
+-- gracza jako górna granica) → { drabina, szczebel, nastepny?, szansaWyzej }; lustro cel_w_puli
+function L.celWPuli(D, p, r, pozycja, razem, poziom)
+	local lim = D.drabina.limitPoziomu and not (r == "unique" and D.drabina.uniqueBezLimitu)
+	local pierwsza = nil
+	local grupy = D.stopnieRzadkosci[r] or {}
+	for g = 1, #grupy do
+		local dr = L.drabina(D, p, grupy[g])
+		if #dr > 0 then
+			if pierwsza == nil then
+				pierwsza = dr
+			end
+			local dozw = #dr
+			if lim then
+				dozw = 0
+				for i = 1, #dr do
+					if D.przedmioty[dr[i][1]].poziom <= poziom then
+						dozw += 1
+					end
+				end
+			end
+			if dozw > 0 then
+				return celZDrabiny(D, dr, dozw, pozycja, razem)
+			end
+		end
+	end
+	if pierwsza == nil then
+		pierwsza = L.drabina(D, p, nil)
+	end
+	return celZDrabiny(D, pierwsza, 1, pozycja, razem)
+end
+
+-- okno (D-283): co wskazuje wsad przy rzucie Common → { kraina, skladnik, pozycja, przedmiot, ile, szczebel,
+-- szczebli, szansaWyzej, nastepny? } | nil
+function L.podglad(D, klasa, slot, kraina, wsad, poziom)
+	local ok, _powod, razem = L.sprawdzWsad(D, wsad)
+	if not ok then
+		return nil
+	end
+	local k = L.krainaWykucia(D, kraina, wsad)
+	local p = if k ~= nil then L.pula(D, klasa, slot, k) else {}
+	if #p == 0 then
+		return nil
+	end
+	local S = L.najlepszySkladnik(D, wsad)
+	local c = L.celWPuli(D, p, D.rzadkosci.kolejnosc[1], S.pozycja, razem, poziom)
+	local sz = c.drabina[c.szczebel]
+	local w = { kraina = k, skladnik = S.id, pozycja = S.pozycja, przedmiot = sz[1], ile = #sz, szczebel = c.szczebel,
+		szczebli = #c.drabina, szansaWyzej = c.szansaWyzej }
+	if c.nastepny ~= nil then
+		w.nastepny = c.drabina[c.nastepny][1]
+	end
+	return w
 end
 
 ------------------------------------------------------------------ oceny statystyk (D-245, Paweł 7.12.2026)
@@ -649,8 +734,8 @@ function L.rzutStatystyk(D, pid, r, kraina, losy)
 	return { statystyki = w, oceny = oc, dod = dod, bazy = bazy, rozrzut = rozrzut }
 end
 
-function L.ocena(D, dane, kraina, wsad)
-	local ok, powod = L.sprawdzWsad(D, wsad)
+function L.ocena(D, dane, kraina, wsad, premia)
+	local ok, powod, razem = L.sprawdzWsad(D, wsad)
 	if not ok then
 		return false, powod
 	end
@@ -658,21 +743,21 @@ function L.ocena(D, dane, kraina, wsad)
 	if k == nil then
 		return false, "zla_kraina"
 	end
-	local x = L.szczescie(D, k, wsad)
+	local S = L.najlepszySkladnik(D, wsad)
 	local gw = L.gwarancja(D, dane)
-	local w = { kraina = k, szczescie = x, koszt = D.koszty.wykucie[k],
-		szanse = L.szanseZGwarancja(D, L.szanseZTabeli(D, x), gw) }
+	local w = { kraina = k, skladnik = S.id, pozycja = S.pozycja, razem = razem, szansaWyzej = L.szansaWyzej(D, razem),
+		koszt = D.koszty.wykucie[k], szanse = L.szanseZGwarancja(D, L.szanseStale(D, premia), gw) }
 	if gw ~= nil then
 		w.gwarancja = gw
 	end
 	return true, w
 end
 
-function L.plan(D, dane, klasa, kraina, slot, wsad, tokeny)
+function L.plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom, premia)
 	if type(klasa) ~= "string" or D.pule[klasa] == nil then
 		return false, "zla_klasa"
 	end
-	local ok, o = L.ocena(D, dane, kraina, wsad)
+	local ok, o = L.ocena(D, dane, kraina, wsad, premia)
 	if not ok then
 		return false, o
 	end
@@ -699,6 +784,7 @@ function L.plan(D, dane, klasa, kraina, slot, wsad, tokeny)
 	end
 	o.slot = slot
 	o.pula = p
+	o.poziom = if liczba(poziom) then poziom else 1
 	return true, o
 end
 
@@ -716,7 +802,14 @@ function L.wykonaj(D, dane, pl, wsad, losy, kiedy)
 	local b = (w.bilansTokenow[k] or 0) - D.granice.tokenNaWykucie
 	w.bilansTokenow[k] = if b ~= 0 then b else nil
 	local r = L.losujRzadkosc(D, pl.szanse, losy[1])
-	local p = L.pulaRzadkosci(D, pl.pula, r)
+	-- D-283: szczebel ze składnika, skok na następny szczebel (losy[6 + 2n]; brak losu = bez skoku), przedmiot z szczebla
+	local c = L.celWPuli(D, pl.pula, r, pl.pozycja, pl.razem, pl.poziom)
+	local s = c.szczebel
+	local xs = losy[6 + 2 * #D.statystyki]
+	if c.nastepny ~= nil and xs ~= nil and xs * 100 < c.szansaWyzej then
+		s = c.nastepny
+	end
+	local p = c.drabina[s]
 	local pid = p[math.min(#p, math.floor(losy[2] * #p) + 1)]
 	local rz = L.rzutStatystyk(D, pid, r, k, losy)
 	local e = { uid = string.format("K%d", w.nastepny), id = pid, rzadkosc = r,
@@ -1152,7 +1245,8 @@ function L.sprawdzPrzypadki(D, przypadki)
 		local fn = L[c.f]
 		local ok = false
 		if fn ~= nil then
-			local r1, r2, r3 = fn(D, arg(a[1]), arg(a[2]), arg(a[3]), arg(a[4]), arg(a[5]), arg(a[6]), arg(a[7]))
+			local r1, r2, r3 = fn(D, arg(a[1]), arg(a[2]), arg(a[3]), arg(a[4]), arg(a[5]), arg(a[6]), arg(a[7]),
+				arg(a[8]), arg(a[9]))
 			local r = { r1, r2, r3 }
 			ok = true
 			for j = 1, #c.w do

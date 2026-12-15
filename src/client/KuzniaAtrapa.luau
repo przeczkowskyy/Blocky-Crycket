@@ -63,14 +63,14 @@ function A.stan()
 	end
 	local lup = {}
 	for _, s in ipairs(Dane.Skladniki) do
-		table.insert(lup, { id = s.id, nazwa = s.nazwa, ikona = s.ikona, ile = skladniki[s.id] or 0, szczescie = s.szczescie, ranga = s.ranga,
+		table.insert(lup, { id = s.id, nazwa = s.nazwa, ikona = s.ikona, ile = skladniki[s.id] or 0, pozycja = s.pozycja, ranga = s.ranga,
 			kraina = s.kraina })
 	end
 	return { ok = true, katalog = katalog, skladniki = lup, przedmioty = egzemplarze }
 end
 
 function A.wykuj(rodzaj: string, wsad: { [string]: number })
-	local szczescie, sztuk = Dane.szczescieWsadu(wsad)
+	local sztuk = Dane.sztukWsadu(wsad) -- D-283, Karol 15.12: bez szczęścia, stałe szanse
 	if sztuk < Dane.MIN or sztuk > Dane.MAX then
 		return { ok = false, tekst = "Add " .. Dane.MIN .. " to " .. Dane.MAX .. " ingredients" }
 	end
@@ -86,7 +86,8 @@ function A.wykuj(rodzaj: string, wsad: { [string]: number })
 	for id, ile in pairs(wsad) do
 		skladniki[id] -= ile
 	end
-	local szanse = Dane.szanse(szczescie)
+	local szanse = Dane.szanseStale()
+	szanse.Unique = nil -- atrapa nie ma przedmiotów Unique
 	local rz = Dane.losuj(szanse, KOLEJNOSC, rng)
 	local stopien = Dane.StopienRzadkosci[rz]
 	local p = pula[rng:NextInteger(1, #pula)]
@@ -106,7 +107,7 @@ function A.wykuj(rodzaj: string, wsad: { [string]: number })
 	local egz = { id = p.id, nazwa = p.nazwa, rodzaj = rodzaj, rzadkosc = rz, statystyki = staty, ikona = IkonyPrzedmiotow[p.id], zaklecie = nil,
 		rzadkoscZaklecia = nil }
 	table.insert(egzemplarze, 1, egz)
-	return { ok = true, przedmiot = egz, szanse = szanse, szczescie = szczescie, nowy = nowy }
+	return { ok = true, przedmiot = egz, szanse = szanse, nowy = nowy }
 end
 
 -- sprzedaż (D-197: za Rybki) — w atrapie tylko podgląd: cena robocza z rzadkości i krainy, przedmiot znika z listy

@@ -273,32 +273,69 @@ class TestRegul(unittest.TestCase):
     ids = [s["id"] for s in D["skladniki"]]
 
     def test_4a_tabela_szans(self):
-        T = D["szanse"]["tabela"]
-        U = D["szanse"]["unique"]
-        for wiersz in T[1:]:
-            s = LK.szanse_z_tabeli(D, wiersz[0])
-            u = U["procent"] if U["aktywne"] and wiersz[0] >= U["od"] else 0  # Unique zabiera z Common
-            self.assertAlmostEqual(s["common"], wiersz[1] - u, places=6)
-            self.assertAlmostEqual(s["unique"], u, places=6)
-            self.assertAlmostEqual(s["legendary"], wiersz[4], places=6)
-        s = LK.szanse_z_tabeli(D, 32)  # w pół drogi 16 → 48
-        self.assertAlmostEqual(s["epic"], (11.5 + 26) / 2, places=6)
-        self.assertEqual(LK.szanse_z_tabeli(D, 1000), LK.szanse_z_tabeli(D, 192))
-        for x in (4, 7.5, 16, 50, 192):
-            self.assertAlmostEqual(sum(LK.szanse_z_tabeli(D, x).values()), 100, places=6)
-        # Q166 (b), Paweł 5.12: Unique bardzo rzadkie — tylko od progu szczęścia, poniżej zero
-        self.assertEqual(LK.szanse_z_tabeli(D, U["od"] - 1)["unique"], 0)
-        self.assertLessEqual(LK.szanse_z_tabeli(D, 192)["unique"], 1)
+        """D-283 (Karol 15.12): szanse stałe — ta sama tabela dla każdego wsadu; premia z drzewka tylko w górę, najwyżej
+        maks na rzadkość, zabrana z Common; Unique stałe, małe (≤ 1%) i niezerowe (widoczne w oknie)."""
+        T = D["szanse"]["stale"]
+        K = D["rzadkosci"]["kolejnosc"]
+        s = LK.szanse_stale(D, None)
+        for r in K:
+            self.assertAlmostEqual(s[r], T[r], places=6)
+        self.assertAlmostEqual(sum(s.values()), 100, places=6)
+        self.assertGreater(s["unique"], 0)
+        self.assertLessEqual(s["unique"], 1)
+        for w in ({"kula_slime": 4}, {"serce_gaju": 16}, {"luska_weza": 4, "kula_slime": 12}):
+            ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=3), None, w)
+            self.assertTrue(ok)
+            self.assertEqual(o["szanse"], s)                    # składnik nie zmienia rzadkości
+        maks = D["szanse"]["drzewko"]["maks"]
+        p = LK.szanse_stale(D, {"legendary": 1.5, "epic": 999, "rare": -5, "x": 4})
+        self.assertAlmostEqual(p["legendary"], T["legendary"] + 1.5, places=6)
+        self.assertAlmostEqual(p["epic"], T["epic"] + maks, places=6)
+        self.assertAlmostEqual(p["rare"], T["rare"], places=6)
+        self.assertAlmostEqual(p["common"], T["common"] - 1.5 - maks, places=6)
+        self.assertAlmostEqual(sum(p.values()), 100, places=6)
 
-    def test_4b_polowa_z_nizszej_krainy(self):
-        serce, luska = "serce_gaju", "luska_weza"
-        self.assertEqual(LK.szczescie(D, "las", {serce: 4}), 48)
-        self.assertEqual(LK.szczescie(D, "dzungla", {serce: 4}), 24)
-        self.assertEqual(LK.szczescie(D, "las", {luska: 4}), 48)  # wyższa kraina niż token — pełne
-        self.assertEqual(LK.szczescie(D, "bagno", {"kula_slime": 3}), 1.5)
-        self.assertEqual(LK.szczescie(D, "las", {"kula_slime": 4}), 4)
-        self.assertEqual(LK.szczescie(D, "dzungla", {serce: 4, luska: 4, "perla_topieli": 4, "plyta_pancernika": 4}),
-                         24 + 48 + 24 + 16)
+    def test_4b_skladnik_wybiera_przedmiot(self):
+        """D-283: najlepszy składnik wskazuje krainę i szczebel puli (Strażnik — najwyższy), więcej sztuk = szansa na
+        następny, poziom gracza jako górna granica, składnik z niższej krainy to tylko wypełniacz."""
+        self.assertEqual(LK.kraina_wykucia(D, None, {"kula_slime": 12, "pecherz_rechotka": 1}), "bagno")
+        self.assertIsNone(LK.kraina_wykucia(D, "las", {"kula_slime": 3, "pecherz_rechotka": 1}))
+        self.assertEqual(LK.najlepszy_skladnik(D, {"kula_slime": 3, "serce_gaju": 1})["id"], "serce_gaju")
+        p = LK.pula(D, "wojownik", "Weapon", "las")
+        poziomy = []
+        for S in [s for s in D["skladniki"] if s["kraina"] == "las"]:
+            c = LK.cel_w_puli(D, p, "common", S["pozycja"], 4, 99)
+            poziomy.append(D["przedmioty"][c["drabina"][c["szczebel"] - 1][0]]["poziom"])
+            self.assertEqual(c["szansaWyzej"], 0 if S["pozycja"] == D["pozycji"] else LK.szansa_wyzej(D, 4))
+        self.assertEqual(poziomy, sorted(poziomy))              # dalszy składnik — nie słabszy przedmiot
+        self.assertLess(poziomy[0], poziomy[-1])
+        c = LK.cel_w_puli(D, p, "common", D["pozycji"], 16, 99)
+        self.assertEqual(c["szczebel"], len(c["drabina"]))      # Strażnik — najwyższy szczebel
+        self.assertEqual(LK.szansa_wyzej(D, 4), 0)
+        self.assertGreater(LK.szansa_wyzej(D, 16), LK.szansa_wyzej(D, 8))
+        # granica poziomu: Strażnik przy 3. poziomie gracza → najlepszy przedmiot do 3. poziomu
+        c = LK.cel_w_puli(D, p, "common", D["pozycji"], 16, 3)
+        self.assertLessEqual(D["przedmioty"][c["drabina"][c["szczebel"] - 1][0]]["poziom"], 3)
+        self.assertNotIn("nastepny", c)
+        # Legendary Bagna (L20) poniżej 20. poziomu → zapasowa grupa stopni; Unique (L30) poniżej 30. — też zapas
+        pb = LK.pula(D, "wojownik", "Weapon", "bagno")
+        for r, poziom in (("legendary", 15), ("unique", 25)):
+            c = LK.cel_w_puli(D, pb, r, D["pozycji"], 16, poziom)
+            pid = c["drabina"][c["szczebel"] - 1][0]
+            self.assertLessEqual(D["przedmioty"][pid]["poziom"], poziom)
+        c = LK.cel_w_puli(D, pb, "legendary", 1, 4, 20)
+        self.assertEqual(D["przedmioty"][c["drabina"][c["szczebel"] - 1][0]]["stopien"], "legendary")
+        # skok na następny szczebel w wykonaj: mały los 6 + 2n → następny, duży → bez zmian
+        pelne = LK.dodaj_skladniki(D, LK.nowe(D), {"kula_slime": 16, "grzybek_muchomornika": 16})
+        tok = {"las": 9}
+        w = {"kula_slime": 15, "grzybek_muchomornika": 1}
+        ok, pl = LK.plan(D, dict(pelne, wykuc=4), "wojownik", None, "Weapon", w, tok, 30)
+        self.assertTrue(ok)
+        n = len(D["statystyki"])
+        los = [0.0] + [0.0] * (4 + 2 * n)
+        _d, e1, _ = LK.wykonaj(D, dict(pelne, wykuc=4), pl, w, los + [0.99], 0)
+        _d, e2, _ = LK.wykonaj(D, dict(pelne, wykuc=4), pl, w, los + [0.0], 0)
+        self.assertLess(D["przedmioty"][e1["id"]]["poziom"], D["przedmioty"][e2["id"]]["poziom"])
 
     def test_4c_wejscie(self):
         s = self.ids
@@ -313,7 +350,8 @@ class TestRegul(unittest.TestCase):
         self.assertTrue(LK.sprawdz_wsad(D, {s[0]: 4, s[1]: 4, s[2]: 4, s[3]: 4})[0])
         pelne = LK.dodaj_skladniki(D, LK.nowe(D), {i: 4 for i in s})
         tok = {"las": 1, "bagno": 0, "dzungla": 0}
-        self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[0]: 4}, tok), (False, "brak_tokenu"))
+        self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[5]: 4}, tok), (False, "brak_tokenu"))
+        self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[0]: 4}, tok), (False, "zla_kraina"))
         self.assertEqual(LK.plan(D, LK.nowe(D), "wojownik", "las", "Weapon", {s[0]: 4}, tok), (False, "brak_skladnikow"))
         self.assertTrue(LK.plan(D, pelne, "wojownik", "las", "Weapon", {s[0]: 4}, tok)[0])
 
@@ -335,7 +373,8 @@ class TestRegul(unittest.TestCase):
         for r in rz[1:]:
             bez = 0 if r in ("epic", "legendary", "unique") else bez + 1
             self.assertLessEqual(bez, 10)
-        self.assertGreater(rz.count("common") / len(rz), 0.6)  # L = 4: 85% Common (minus ochrona)
+        self.assertGreater(rz.count("common") / len(rz), 0.5)  # D-283: stałe 63,5% Common (minus ochrona)
+        self.assertLess(rz.count("common") / len(rz), 0.7)
 
     def test_4e_statystyki(self):
         pid = "dzungla_kij_do_selfie"      # 6.12.2026: dawny rycerz_dzungla_miecz wypadł z puli (propozycja Karola 5.12)
@@ -581,27 +620,27 @@ class TestSprzedazy(unittest.TestCase):
         K = D["oceny"]["kolejnosc"]
         W = D["oceny"]["wagiWykucia"]
         em = sum(W[o] * self.SP["mnoznikOcen"][o] for o in K) / sum(W[o] for o in K)
-        sz = LK.szanse_z_tabeli(D, L)
+        sz = LK.szanse_stale(D, L)
         return sum(sz[r] / 100 * self.SP["udzial"][r] for r in D["rzadkosci"]["kolejnosc"]) * em
 
     def test_5b_zwrot_mniejszy_niz_koszt(self):
-        """Paweł: wykucie i sprzedaż zawsze tracą Rybki — dla każdego wiersza tabeli szczęścia (i z Unique od progu)."""
-        T = D["szanse"]["tabela"]
-        progi = sorted({w[0] for w in T} | {D["szanse"]["unique"]["od"], 0, 1000})
-        zwroty = {L: self._oczekiwany_zwrot(L) for L in progi}
+        """Paweł: wykucie i sprzedaż zawsze tracą Rybki — przy stałych szansach (D-283) i z największą premią drzewka."""
+        maks = D["szanse"]["drzewko"]["maks"]
+        premie = (None, {"rare": maks, "epic": maks, "legendary": maks, "unique": maks})
+        zwroty = {i: self._oczekiwany_zwrot(p) for i, p in enumerate(premie)}
         for L, z in zwroty.items():
-            self.assertLess(z, 0.7, (L, z))                     # z zapasem: najlepszy wsad ok. 51% (notatka)
-        self.assertAlmostEqual(zwroty[T[-1][0]], 0.51, delta=0.03)
+            self.assertLess(z, 0.7, (L, z))
         # losowo przez prawdziwe wykucie (L.rzut_statystyk z ocenami i statystyką dodatkową) — zgodnie ze wzorem
         los = random.Random(277)
-        for L in (T[0][0], T[-1][0]):
-            sz = LK.szanse_z_tabeli(D, L)
+        for L, pr in enumerate(premie):
+            sz = LK.szanse_stale(D, pr)
             suma, n = 0, 3000
             for _ in range(n):
                 r = LK.losuj_rzadkosc(D, sz, los.random())
                 kr = los.choice(D["kolejnoscKrain"])
                 pula = [p_ for p_ in D["pule"]["wojownik"]["Chest"][kr]]
-                pid = LK.pula_rzadkosci(D, pula, r)[0] if LK.pula_rzadkosci(D, pula, r) else pula[0]
+                c = LK.cel_w_puli(D, pula, r, los.randint(1, D["pozycji"]), 8, 99)
+                pid = c["drabina"][c["szczebel"] - 1][0]
                 rz = LK.rzut_statystyk(D, pid, r, kr, [los.random() for _ in range(5 + 2 * len(D["statystyki"]))])
                 e = {"uid": "X", "id": pid, "rzadkosc": r, "kraina": kr, "kiedy": 0, **rz}
                 suma += LK.cena_sprzedazy(D, e) / D["koszty"]["wykucie"][kr]

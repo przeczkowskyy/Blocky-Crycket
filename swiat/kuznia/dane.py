@@ -76,6 +76,23 @@ def gatunki_potworow():
     return wynik
 
 
+def poziomy_stref():
+    """D-283: gatunek → najniższy poziom jego strefy (strefy = { … gatunek = "x", … poziomy = { a, b } …) — sprawdza,
+    że pozycje składników w krainie idą po kolei stref (dalej w krainie = dalsza pozycja)."""
+    wynik = {}
+    for p in POTWORY:
+        ostatni = None
+        with open(p, encoding="utf-8") as f:
+            for linia in f:
+                m = re.match(r'\s*gatunek = "([a-z_]+)"', linia)
+                if m:
+                    ostatni = m.group(1)
+                m = re.match(r"\s*poziomy = \{ (\d+), (\d+) \}", linia)
+                if m and ostatni and ostatni not in wynik:
+                    wynik[ostatni] = int(m.group(1))
+    return wynik
+
+
 # stopień przedmiotu (grade setu) z katalogów → klucz reguły szanse.stopnie_wg_rzadkosci
 STOPNIE = {None: "zwykly", "zwykly": "zwykly", "common": "zwykly", "epicki": "epicki", "epic": "epicki",
            "legendary": "legendary", "legendarny": "legendary", "unique": "unique"}
@@ -143,9 +160,24 @@ def podstawa():
             raise BladDanych("składnik %s: kraina albo ranga spoza ustawień" % s["id"])
         if s["gatunek"] not in znane:
             raise BladDanych("składnik %s: gatunek %s nie istnieje w danych potworów" % (s["id"], s["gatunek"]))
+    # D-283 (Karol 15.12.2026): pozycja składnika w krainie zamiast szczęścia — zwykłe potwory w kolejności listy
+    # (= kolejność stref), potem rzadki, na końcu Strażnik; sprawdzane z poziomami stref w danych potworów
     skladniki = [{"id": s["id"], "nazwa": s["nazwa"], "gatunek": s["gatunek"], "kraina": s["kraina"],
-                  "ranga": s["ranga"], "szczescie": U["szczescie"][s["ranga"]]} for s in sk]
+                  "ranga": s["ranga"]} for s in sk]
     skladniki.sort(key=lambda s: (krainy[s["kraina"]]["nr"], RANGI.index(s["ranga"])))
+    strefy = poziomy_stref()
+    pozycji = None
+    for k in krainy:
+        lista = [s for s in skladniki if s["kraina"] == k]
+        for i, s in enumerate(lista):
+            s["pozycja"] = i + 1
+        if pozycji is None:
+            pozycji = len(lista)
+        if len(lista) != pozycji or pozycji < 2:
+            raise BladDanych("składniki: każda kraina ma tyle samo składników (pozycje 1..n)")
+        prog = [strefy.get(s["gatunek"]) for s in lista]
+        if None in prog or prog != sorted(prog):
+            raise BladDanych("składniki %s: pozycje nie idą po kolei stref potworów (%s)" % (k, prog))
     # pula: przedmioty kowala stopni krain, klasa × slot × kraina
     przedmioty, pule, katalog = {}, {}, {}
     stopnie = stopnie_katalogow()
@@ -184,10 +216,16 @@ def podstawa():
     for s in U["dodatkowa"]["statystyki"]:
         if s not in staty:
             raise BladDanych("dodatkowa statystyka %s spoza statystyk kowala" % s)
-    T = U["szanse"]["tabela"]
-    for i in range(1, len(T)):
-        if T[i][0] <= T[i - 1][0]:
-            raise BladDanych("szanse.tabela: szczęście rośnie")
+    SS = U["szanse"]["stale"]
+    if sorted(k for k in SS if not k.startswith("_")) != sorted(U["rzadkosci"]["kolejnosc"]) or \
+            any(SS[r] < 0 for r in U["rzadkosci"]["kolejnosc"]) or \
+            abs(sum(SS[r] for r in U["rzadkosci"]["kolejnosc"]) - 100) > 1e-9:
+        raise BladDanych("szanse.stale: procent dla każdej rzadkości, ≥ 0, suma 100")
+    DR = U["drabina"]
+    if not (DR["wyzej"]["odSztuk"] >= 0 and 0 <= DR["wyzej"]["naSztuke"] <= 100 and 0 <= DR["wyzej"]["maks"] <= 100):
+        raise BladDanych("drabina.wyzej: odSztuk ≥ 0, naSztuke i maks 0..100")
+    if not (0 <= U["szanse"]["drzewko"]["maks"] <= 100):
+        raise BladDanych("szanse.drzewko.maks 0..100")
     for k in krainy:
         if U["koszty"]["wykucie"].get(k, 0) < 1:
             raise BladDanych("koszty.wykucie.%s ≥ 1" % k)
@@ -201,8 +239,10 @@ def podstawa():
         "kontenery": list(U["kontenery_walk"]["kontenery"]), "sygnalWyniku": U["kontenery_walk"]["sygnal"],
         "granice": dict(U["granice"]),
         "lup": {r: dict(U["lup"][r]) for r in RANGI},
-        "szczescie": dict(U["szczescie"]),
-        "mnoznikNizszejKrainy": U["mnoznik_nizszej_krainy"],
+        "pozycji": pozycji,
+        "drabina": {"wyzej": {k: v for k, v in U["drabina"]["wyzej"].items() if not k.startswith("_")},
+                    "limitPoziomu": bool(U["drabina"]["limitPoziomu"]),
+                    "uniqueBezLimitu": bool(U["drabina"]["uniqueBezLimitu"])},
         "krainy": {k: {"nr": v["nr"], "nazwa": v["nazwa"]} for k, v in krainy.items()},
         "kolejnoscKrain": kolejnosc_krain,
         "skladniki": skladniki,
@@ -227,7 +267,8 @@ def podstawa():
         "testy": dict(U["testy"]),
         "teksty": dict(U["teksty"]),
     }
-    D["szanse"] = {"tabela": U["szanse"]["tabela"], "unique": dict(U["szanse"]["unique"])}
+    D["szanse"] = {"stale": {r: U["szanse"]["stale"][r] for r in R["kolejnosc"]},
+                   "drzewko": {k: v for k, v in U["szanse"]["drzewko"].items() if not k.startswith("_")}}
     D["stopnieRzadkosci"] = {r: [list(g) for g in grupy] for r, grupy in U["szanse"]["stopnie_wg_rzadkosci"].items()
                              if not r.startswith("_")}
     for r in R["kolejnosc"]:
@@ -373,9 +414,10 @@ def _nil(v):
 FUNKCJE = {
     "czyste": LK.czyste, "lupSkladnikow": LK.lup_skladnikow, "dodajSkladniki": LK.dodaj_skladniki,
     "tokenyDostepne": LK.tokeny_dostepne, "sprawdzWsad": LK.sprawdz_wsad, "krainaWykucia": LK.kraina_wykucia,
-    "szczescie": LK.szczescie, "szanseZTabeli": LK.szanse_z_tabeli, "gwarancja": LK.gwarancja,
+    "najlepszySkladnik": LK.najlepszy_skladnik, "szanseStale": LK.szanse_stale, "szansaWyzej": LK.szansa_wyzej,
+    "gwarancja": LK.gwarancja,
     "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
-    "pulaRzadkosci": LK.pula_rzadkosci,
+    "drabina": LK.drabina, "szczebel": LK.szczebel, "celWPuli": LK.cel_w_puli, "podglad": LK.podglad,
     "rzutStatystyk": LK.rzut_statystyk, "ocena": LK.ocena, "plan": LK.plan, "wykonaj": LK.wykonaj,
     "zaloz": LK.zaloz, "zdejmij": LK.zdejmij, "mod": LK.mod,
     "planZaklecia": LK.plan_zaklecia, "losujZaklecie": LK.losuj_zaklecie, "zaklnij": LK.zaklnij,
@@ -427,64 +469,92 @@ def przypadki(D):
     for k in ("las", "bagno", "dzungla", "pustynia", None):
         for w in ({las[0]: 2, bag[0]: 2}, {dz[4]: 4, las[4]: 4}, {bag[1]: 3, dz[0]: 3, las[0]: 1}):
             dodaj("krainaWykucia", k, w)
-    for k in ("las", "bagno", "dzungla"):
-        for w in ({las[4]: 4, bag[4]: 4, dz[4]: 4, dz[3]: 4}, {las[0]: 4}, {bag[3]: 4, las[3]: 4}):
-            dodaj("szczescie", k, w)
-    for x in (0, 4, 5, 10, 16, 30, 48, 72.5, 96, 150, 192, 400):
-        dodaj("szanseZTabeli", x)
+    # D-283: najlepszy składnik, stałe szanse z premią drzewka (w tym za dużą i błędną), szansa na następny szczebel
+    for w in ({las[0]: 4}, {las[0]: 3, las[4]: 1}, {bag[0]: 2, las[4]: 6}, {dz[1]: 1, dz[0]: 9, bag[4]: 3}, {}, "x",
+              {las[2]: 0, las[1]: 4}):
+        dodaj("najlepszySkladnik", w)
+    for pr in (None, {}, {"legendary": 1.5}, {"rare": 5, "epic": 3, "legendary": 99, "unique": 0.5}, {"epic": -4, "x": 3},
+               {"rare": 70, "epic": 10, "legendary": 10}):
+        dodaj("szanseStale", pr)
+    for x in (0, 3, 4, 5, 8, 12, 16, 30):
+        dodaj("szansaWyzej", x)
     for st in ({"wykuc": 0, "bezEpika": 0}, {"wykuc": 3, "bezEpika": 9}, {"wykuc": 12, "bezEpika": 10}):
         dodaj("gwarancja", dict(nowe, **st))
-    s16 = LK.szanse_z_tabeli(D, 16)
+    s16 = LK.szanse_stale(D, None)
     for gw in (None, "rare", "epic"):
         dodaj("szanseZGwarancja", s16, gw)
     for x in (0, 0.5, 0.66, 0.7, 0.8799, 0.88, 0.99, 0.999999):
         dodaj("losujRzadkosc", s16, x)
     dodaj("losujRzadkosc", LK.szanse_z_gwarancja(D, s16, "epic"), 0.1)
-    # Q166 (b): pula filtrowana stopniem setu (bagno ma zwykłe, epickie i legendy; Unique w każdej krainie)
-    for kl, sl, k in (("wojownik", "Helmet", "bagno"), ("mag", "Weapon", "dzungla")):
+    # D-283: szczeble puli (Q166 b / D-230 — grupy stopni wg rzadkości), pozycja → szczebel, cel w puli z granicą
+    # poziomu gracza (Unique L30 poniżej 30. poziomu → zapas), podgląd okna
+    for kl, sl, k in (("wojownik", "Helmet", "bagno"), ("mag", "Weapon", "dzungla"), ("wojownik", "Weapon", "las")):
         p = LK.pula(D, kl, sl, k)
-        for r in D["rzadkosci"]["kolejnosc"]:
-            dodaj("pulaRzadkosci", p, r)
+        dodaj("drabina", p, None)
+        dodaj("drabina", p, ["epicki", "zwykly"])
+    p = LK.pula(D, "wojownik", "Weapon", "bagno")       # zwykłe, epicki, legenda (L20) i Unique (L30)
+    for r in D["rzadkosci"]["kolejnosc"]:
+        for poz, razem, poziom in ((1, 4, 1), (3, 9, 14), (5, 16, 50)):
+            dodaj("celWPuli", p, r, poz, razem, poziom)
+    p = LK.pula(D, "mag", "Chest", "dzungla")          # trzy sety L21 = jeden szczebel
+    for r, poz, razem, poziom in (("common", 5, 16, 26), ("epic", 4, 12, 26), ("unique", 2, 6, 29)):
+        dodaj("celWPuli", p, r, poz, razem, poziom)
+    for n in (1, 2, 3, 5):
+        for poz in (1, 2, 3, 4, 5):
+            dodaj("szczebel", n, poz)
+    for kl, sl, kr, w, poziom in (("wojownik", "Weapon", None, {las[0]: 4}, 1), ("wojownik", "Weapon", None, {las[4]: 1, las[0]: 7}, 5),
+                                  ("mag", "Chest", None, {bag[4]: 2, las[0]: 14}, 30), ("zwiadowca", "Weapon", "bagno", {bag[2]: 8}, 12),
+                                  ("zwiadowca", "OffHand", None, {las[0]: 4}, 5), ("wojownik", "Weapon", "las", {bag[0]: 4}, 9),
+                                  ("wojownik", "Weapon", None, {las[0]: 2}, 9), ("nikt", "Weapon", None, {las[0]: 4}, 9)):
+        dodaj("podglad", kl, sl, kr, w, poziom)
     for kl in D["pule"]:
         for slot in D["sloty"]:
             dodaj("pula", kl, slot, "las")
     dodaj("pula", "nikt", "Weapon", "las")
     pids = sorted(D["przedmioty"])
-    for i in range(24):
+    for i in range(16):   # D-283: 16 zamiast 24 (limit Source 200 000 znaków)
         pid = pids[(i * 7) % len(pids)]
         r = D["rzadkosci"]["kolejnosc"][i % 5]
         losy = [los.random() for _ in range(5 + 2 * len(D["statystyki"]))]
         dodaj("rzutStatystyk", pid, r, D["kolejnoscKrain"][i % 3], losy)
-    # ocena, plan, wykonaj
+    # ocena, plan, wykonaj (D-283: kraina z najlepszego składnika; podana inna kraina → zla_kraina; premia drzewka)
     dodaj("ocena", nowe, "las", {las[0]: 4})
     dodaj("ocena", pelne, "dzungla", {las[4]: 4, dz[4]: 4})
+    dodaj("ocena", pelne, "las", {las[4]: 4, dz[4]: 4})
+    dodaj("ocena", pelne, None, {las[0]: 12, bag[1]: 1}, {"legendary": 2})
     dodaj("ocena", pelne, "pustynia", {las[4]: 4})
     dodaj("ocena", pelne, "las", {las[4]: 3})
     kl = sorted(D["pule"])[0]
     proby = [
-        (pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok),
-        (pelne, kl, "dzungla", "Helmet", {dz[4]: 4, las[4]: 4, bag[4]: 2}, tok),
-        (nowe, kl, "las", "Weapon", {las[0]: 4}, tok),
-        (pelne, kl, "las", "Nogi", {las[0]: 4}, tok),
-        (pelne, kl, "bagno", "Weapon", {las[0]: 4}, {"las": 1}),
-        (pelne, "nikt", "las", "Weapon", {las[0]: 4}, tok),
-        (pelne, kl, "las", "Weapon", {las[0]: 2}, tok),
+        (pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok, 10, None),
+        (pelne, kl, "dzungla", "Helmet", {dz[4]: 4, las[4]: 4, bag[4]: 2}, tok, 30, {"epic": 2}),
+        (pelne, kl, None, "Weapon", {bag[3]: 4, las[4]: 8}, tok, 12, None),
+        (nowe, kl, "las", "Weapon", {las[0]: 4}, tok, 1, None),
+        (pelne, kl, "las", "Nogi", {las[0]: 4}, tok, 1, None),
+        (pelne, kl, "bagno", "Weapon", {las[0]: 4}, {"las": 1}, 1, None),
+        (pelne, kl, None, "Weapon", {bag[0]: 4}, {"las": 1}, 1, None),
+        (pelne, "nikt", "las", "Weapon", {las[0]: 4}, tok, 1, None),
+        (pelne, kl, "las", "Weapon", {las[0]: 2}, tok, 1, None),
     ]
-    for dane, k_, kr, slot, w, t in proby:
-        dodaj("plan", dane, k_, kr, slot, w, t)
-    for i, (kr, slot, w) in enumerate([("las", "Weapon", {las[0]: 4, las[3]: 4}),
-                                       ("dzungla", "Chest", {dz[4]: 4, dz[3]: 4, las[4]: 4, bag[4]: 4}),
-                                       ("bagno", "Belt", {bag[0]: 4, bag[1]: 1})]):
-        for dane in (pelne, dict(pelne, wykuc=5, bezEpika=10, nastepny=7), dict(pelne, wykuc=2, bezEpika=1)):
-            ok, pl = LK.plan(D, dane, kl, kr, slot, w, tok)
+    for dane, k_, kr, slot, w, t, poziom, pr in proby:
+        dodaj("plan", dane, k_, kr, slot, w, t, poziom, pr)
+    # wykonaj: losy z losem skoku (6 + 2n) — małym (skok, gdy jest następny szczebel) i bez niego (krótsza lista)
+    for i, (kr, slot, w, poziom) in enumerate([("las", "Weapon", {las[0]: 4, las[3]: 4}, 10),
+                                               ("dzungla", "Chest", {dz[4]: 4, dz[3]: 4, las[4]: 4, bag[4]: 4}, 45),
+                                               ("bagno", "Belt", {bag[0]: 4, bag[1]: 1}, 11),
+                                               (None, "Weapon", {bag[2]: 1, las[0]: 8, las[1]: 7}, 30)]):
+        for j, dane in enumerate((pelne, dict(pelne, wykuc=5, bezEpika=10, nastepny=7), dict(pelne, wykuc=2, bezEpika=1))[:2 if kr is None else 3]):
+            ok, pl = LK.plan(D, dane, kl, kr, slot, w, tok, poziom)
             if not ok:
                 raise BladDanych("przypadek wykonaj: plan odrzucony (%s)" % pl)
             losy = [los.random() for _ in range(5 + 2 * len(D["statystyki"]))]
+            if j < 2:
+                losy.append(0.01 if j == 0 else 0.99)
             dodaj("wykonaj", dane, pl, w, losy, 1764600000 + i)
     # zakładanie i walka
-    ok, pl = LK.plan(D, pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok)
+    ok, pl = LK.plan(D, pelne, kl, "las", "Weapon", {las[0]: 4, las[3]: 4}, tok, 10)
     d1, e1, _n = LK.wykonaj(D, pelne, pl, {las[0]: 4, las[3]: 4}, [0.95, 0.2] + [0.5] * 9, 1)
-    ok, pl = LK.plan(D, d1, kl, "las", "OffHand", {las[1]: 4}, tok)
+    ok, pl = LK.plan(D, d1, kl, "las", "OffHand", {las[1]: 4}, tok, 10)
     if ok:
         d1, e2, _n = LK.wykonaj(D, d1, pl, {las[1]: 4}, [0.99, 0.0] + [0.9] * 9, 2)
     for poziom in (1, 50):
@@ -537,7 +607,7 @@ def przypadki(D):
     # na pierwszej i na ostatniej rolce, egzemplarz założony i sprzed ocen, ocena najwyższa
     s1 = sorted(e1["statystyki"])[0]
     for s in list(D["statystyki"]) + ["Nic", None, 5]:
-        for cel in ("D", "A", "SSS"):
+        for cel in (("D", "SSS") if s in D["statystyki"] else ("A",)):   # D-283: mniej celów (limit 200 000 znaków)
             dodaj("planUlepszenia", z1, e1["uid"], s, cel)
     for cel in D["oceny"]["kolejnosc"] + ["E", None, 7]:
         dodaj("planUlepszenia", z1, e1["uid"], s1, cel)

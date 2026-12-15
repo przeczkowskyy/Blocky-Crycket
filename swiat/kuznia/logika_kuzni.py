@@ -8,7 +8,8 @@ StanGracza (Sygnaly/DanePakietu):
     { wersja, skladniki = {id: n}, egzemplarze = [ {uid, id, rzadkosc, statystyki, kraina, kiedy, zaklecie?} ],
       zalozone = {slot: uid}, odkryte = {id: True}, wykuc, bezEpika, nastepny, bilansTokenow = {kraina: n} }
 Funkcje zmieniające zwracają NOWĄ tabelę (serwer podmienia swoją po udanym zapisie). Losy podaje serwer (Random):
-losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] rzut i-tej statystyki z D["statystyki"], losy[3 + len] dodatkowa.
+losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] rzut i-tej statystyki z D["statystyki"], losy[3 + len] dodatkowa,
+losy[6 + 2·len] skok na następny szczebel puli (D-283; numeracja od 1 jak w Luau).
 """
 import json
 import math
@@ -197,60 +198,59 @@ def sprawdz_wsad(D, wsad):
     return True, "ok", razem
 
 
-def kraina_wykucia(D, kraina, wsad):
-    if isinstance(kraina, str):
-        return kraina if kraina in D["krainy"] else None
-    if kraina is not None:
-        return None
-    ile = {}
+# D-283 (Karol 15.12.2026): składniki nie dają szczęścia. Najlepszy składnik wsadu (dalsza kraina, potem dalsza
+# pozycja w krainie: zwykłe potwory po kolei stref, rzadki, Strażnik) wskazuje KRAINĘ wykucia i SZCZEBEL w puli tej
+# krainy; więcej sztuk we wsadzie (także słabszych) daje szansę na następny szczebel. Szanse rzadkości są stałe
+# (D["szanse"]["stale"]), podnosi je tylko premia z drzewka gracza.
+def najlepszy_skladnik(D, wsad):
+    best = None
     for S in D["skladniki"]:
-        n = wsad.get(S["id"])
-        if n is not None:
-            ile[S["kraina"]] = ile.get(S["kraina"], 0) + n
-    best, bestn = None, 0
-    for k in D["kolejnoscKrain"]:
-        if ile.get(k, 0) > bestn:
-            best, bestn = k, ile[k]
+        n = wsad.get(S["id"]) if isinstance(wsad, dict) else None
+        if _liczba(n) and n >= 1:
+            if best is None or D["krainy"][S["kraina"]]["nr"] > D["krainy"][best["kraina"]]["nr"] or (
+                    S["kraina"] == best["kraina"] and S["pozycja"] > best["pozycja"]):
+                best = S
     return best
 
 
-def szczescie(D, kraina, wsad):
-    nr = D["krainy"][kraina]["nr"]
-    L = 0
-    for S in D["skladniki"]:
-        n = wsad.get(S["id"])
-        if n is not None:
-            v = S["szczescie"]
-            if D["krainy"][S["kraina"]]["nr"] < nr:
-                v = v * D["mnoznikNizszejKrainy"]
-            L = L + n * v
-    return L
+def kraina_wykucia(D, kraina, wsad):
+    """Kraina wykucia = kraina najlepszego składnika (token i koszt tej krainy). Podana kraina musi się z nią zgadzać."""
+    if kraina is not None and (not isinstance(kraina, str) or kraina not in D["krainy"]):
+        return None
+    S = najlepszy_skladnik(D, wsad)
+    if S is None:
+        return None
+    if kraina is not None and kraina != S["kraina"]:
+        return None
+    return S["kraina"]
 
 
-def szanse_z_tabeli(D, L):
-    T = D["szanse"]["tabela"]
-    n = len(T)
-    if L <= T[0][0]:
-        w = list(T[0][1:5])
-    elif L >= T[n - 1][0]:
-        w = list(T[n - 1][1:5])
-    else:
-        w = list(T[0][1:5])
-        for i in range(n - 1):
-            a, b = T[i], T[i + 1]
-            if a[0] <= L < b[0]:
-                t = (L - a[0]) / (b[0] - a[0])
-                w = [a[j] + (b[j] - a[j]) * t for j in range(1, 5)]
-                break
-    c, r, e, l = w
-    u = 0
-    U = D["szanse"]["unique"]
-    if U["aktywne"] and L >= U["od"]:
-        u = U["procent"]
-        c = max(0, c - u)
-    suma = c + r + e + l + u
-    return {"common": c * 100 / suma, "rare": r * 100 / suma, "epic": e * 100 / suma, "legendary": l * 100 / suma,
-            "unique": u * 100 / suma}
+def szanse_stale(D, premia):
+    """Stałe szanse rzadkości (procenty) + premia z drzewka: {rzadkość: punkty procentowe} (najwyżej
+    D.szanse.drzewko.maks na rzadkość), zabrane z pierwszej rzadkości (Common). Bez premii — sama tabela."""
+    T = D["szanse"]["stale"]
+    K = D["rzadkosci"]["kolejnosc"]
+    w = {r: T.get(r, 0) for r in K}
+    if isinstance(premia, dict):
+        maks = D["szanse"]["drzewko"]["maks"]
+        dodane = 0
+        for r in K[1:]:
+            p = premia.get(r)
+            if _liczba(p) and p > 0:
+                p = min(p, maks)
+                w[r] = w[r] + p
+                dodane = dodane + p
+        w[K[0]] = max(0, w[K[0]] - dodane)
+    suma = 0
+    for r in K:
+        suma = suma + w[r]
+    return {r: w[r] * 100 / suma for r in K}
+
+
+def szansa_wyzej(D, razem):
+    """Szansa (procent) na następny szczebel puli: za każdą sztukę ponad odSztuk + naSztuke, najwyżej maks."""
+    W = D["drabina"]["wyzej"]
+    return max(0, min(W["maks"], (razem - W["odSztuk"]) * W["naSztuke"]))
 
 
 def ranga(D, r):
@@ -300,15 +300,89 @@ def pula(D, klasa, slot, kraina):
     return list(S.get(kraina, [])) if S else []
 
 
-def pula_rzadkosci(D, p, r):
-    """Q166 (b), Paweł 5.12: przedmiot setu wypada tylko przy rzadkości jego stopnia. D["stopnieRzadkosci"][r] to lista
-    grup stopni próbowanych po kolei (np. legendary: [["legendary"], ["epicki", "zwykly"]]); pierwsza niepusta grupa
-    wygrywa, a gdy wszystkie puste — cała pula (kuźnia nigdy nie zostaje bez przedmiotu)."""
+STOPIEN_KOLEJ = {"zwykly": 1, "epicki": 2, "legendary": 3, "unique": 4}
+
+
+def drabina(D, p, grupa):
+    """Szczeble puli `p` dla grupy stopni (D-283): przedmioty o stopniu z `grupa` (None = wszystkie), od najsłabszego
+    (poziom, stopień, kolejność w puli); przedmioty o tym samym poziomie i stopniu (np. trzy sety Bagna L11) to jeden
+    szczebel — wybór między nimi losowy."""
+    lista = []
+    for i in range(len(p)):
+        P = D["przedmioty"][p[i]]
+        if grupa is None or P["stopien"] in grupa:
+            lista.append((P["poziom"], STOPIEN_KOLEJ.get(P["stopien"], 9), i, p[i]))
+    lista.sort()
+    w = []
+    for poz, st, _i, pid in lista:
+        if w and w[-1]["poziom"] == poz and w[-1]["stopien"] == st:
+            w[-1]["przedmioty"].append(pid)
+        else:
+            w.append({"poziom": poz, "stopien": st, "przedmioty": [pid]})
+    return [s["przedmioty"] for s in w]
+
+
+def szczebel(D, n, pozycja):
+    """Pozycja składnika w krainie (1 … D.pozycji) → szczebel 1 … n: równo po drabinie, w dół (najwyższy szczebel
+    tylko z najlepszego składnika — Strażnika — albo ze skoku „więcej sztuk”)."""
+    P = D["pozycji"]
+    if n <= 1 or P <= 1:
+        return 1
+    return min(n, 1 + math.floor((pozycja - 1) * (n - 1) / (P - 1)))
+
+
+def cel_w_puli(D, p, r, pozycja, razem, poziom):
+    """Gdzie w puli `p` celuje wsad przy rzadkości `r` (Q166 b / D-230: stopnie wg rzadkości; D-283: szczebel ze
+    składnika, poziom gracza jako górna granica). Grupy stopni D.stopnieRzadkosci[r] próbowane po kolei — wygrywa
+    pierwsza z szczeblem, który gracz już założy (poziom przedmiotu ≤ poziom gracza); gdy żadna — najniższy szczebel
+    pierwszej niepustej grupy; gdy wszystkie puste — cała pula. → {drabina, szczebel, nastepny?, szansaWyzej}."""
+    lim = D["drabina"]["limitPoziomu"] and not (r == "unique" and D["drabina"]["uniqueBezLimitu"])
+    pierwsza = None
     for grupa in D["stopnieRzadkosci"].get(r, []):
-        w = [pid for pid in p if D["przedmioty"][pid]["stopien"] in grupa]
-        if w:
-            return w
-    return list(p)
+        dr = drabina(D, p, grupa)
+        if dr:
+            if pierwsza is None:
+                pierwsza = dr
+            dozw = len(dr)
+            if lim:
+                dozw = 0
+                for s in dr:
+                    if D["przedmioty"][s[0]]["poziom"] <= poziom:
+                        dozw = dozw + 1
+            if dozw > 0:
+                return _cel(D, dr, dozw, pozycja, razem)
+    if pierwsza is None:
+        pierwsza = drabina(D, p, None)
+    return _cel(D, pierwsza, 1, pozycja, razem)
+
+
+def _cel(D, dr, dozw, pozycja, razem):
+    s = szczebel(D, len(dr), pozycja)
+    w = {"drabina": dr, "szczebel": min(s, dozw), "szansaWyzej": 0}
+    if s + 1 <= dozw:
+        w["nastepny"] = s + 1
+        w["szansaWyzej"] = szansa_wyzej(D, razem)
+    return w
+
+
+def podglad(D, klasa, slot, kraina, wsad, poziom):
+    """Okno (D-283): co wskazuje wsad przy rzucie Common — przedmiot szczebla (pierwszy z szczebla i ile ich tam jest),
+    następny przedmiot i szansa na niego (procent). None, gdy wsad, kraina albo pula nie pasują."""
+    ok, _powod, razem = sprawdz_wsad(D, wsad)
+    if not ok:
+        return None
+    k = kraina_wykucia(D, kraina, wsad)
+    p = pula(D, klasa, slot, k) if k is not None else []
+    if not p:
+        return None
+    S = najlepszy_skladnik(D, wsad)
+    c = cel_w_puli(D, p, D["rzadkosci"]["kolejnosc"][0], S["pozycja"], razem, poziom)
+    sz = c["drabina"][c["szczebel"] - 1]
+    w = {"kraina": k, "skladnik": S["id"], "pozycja": S["pozycja"], "przedmiot": sz[0], "ile": len(sz),
+         "szczebel": c["szczebel"], "szczebli": len(c["drabina"]), "szansaWyzej": c["szansaWyzej"]}
+    if c.get("nastepny") is not None:
+        w["nastepny"] = c["drabina"][c["nastepny"] - 1][0]
+    return w
 
 
 # ------------------------------------------------------------------------------------------------ oceny statystyk
@@ -443,26 +517,27 @@ def rzut_statystyk(D, pid, r, kraina, losy):
 
 
 # ------------------------------------------------------------------------------------------------ wykucie
-def ocena(D, dane, kraina, wsad):
-    ok, powod, _razem = sprawdz_wsad(D, wsad)
+def ocena(D, dane, kraina, wsad, premia=None):
+    ok, powod, razem = sprawdz_wsad(D, wsad)
     if not ok:
         return False, powod
     k = kraina_wykucia(D, kraina, wsad)
     if k is None:
         return False, "zla_kraina"
-    L = szczescie(D, k, wsad)
+    S = najlepszy_skladnik(D, wsad)
     gw = gwarancja(D, dane)
-    w = {"kraina": k, "szczescie": L, "koszt": D["koszty"]["wykucie"][k],
-         "szanse": szanse_z_gwarancja(D, szanse_z_tabeli(D, L), gw)}
+    w = {"kraina": k, "skladnik": S["id"], "pozycja": S["pozycja"], "razem": razem,
+         "szansaWyzej": szansa_wyzej(D, razem), "koszt": D["koszty"]["wykucie"][k],
+         "szanse": szanse_z_gwarancja(D, szanse_stale(D, premia), gw)}
     if gw is not None:
         w["gwarancja"] = gw
     return True, w
 
 
-def plan(D, dane, klasa, kraina, slot, wsad, tokeny):
+def plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom=1, premia=None):
     if not isinstance(klasa, str) or klasa not in D["pule"]:
         return False, "zla_klasa"
-    ok, o = ocena(D, dane, kraina, wsad)
+    ok, o = ocena(D, dane, kraina, wsad, premia)
     if not ok:
         return False, o
     if not isinstance(slot, str) or slot not in D["sloty"]:
@@ -481,6 +556,7 @@ def plan(D, dane, klasa, kraina, slot, wsad, tokeny):
         return False, "pelno"
     o["slot"] = slot
     o["pula"] = p
+    o["poziom"] = poziom if _liczba(poziom) else 1
     return True, o
 
 
@@ -501,7 +577,13 @@ def wykonaj(D, dane, pl, wsad, losy, kiedy):
     else:
         w["bilansTokenow"].pop(k, None)
     r = losuj_rzadkosc(D, pl["szanse"], losy[0])
-    p = pula_rzadkosci(D, pl["pula"], r)
+    # D-283: szczebel ze składnika, skok na następny szczebel (los 6 + 2n; brak losu = bez skoku), przedmiot z szczebla
+    c = cel_w_puli(D, pl["pula"], r, pl["pozycja"], pl["razem"], pl["poziom"])
+    ix = 5 + 2 * len(D["statystyki"])
+    s = c["szczebel"]
+    if c.get("nastepny") is not None and ix < len(losy) and losy[ix] * 100 < c["szansaWyzej"]:
+        s = c["nastepny"]
+    p = c["drabina"][s - 1]
     pid = p[min(len(p), math.floor(losy[1] * len(p)) + 1) - 1]
     rz = rzut_statystyk(D, pid, r, k, losy)
     e = {"uid": "K%d" % w["nastepny"], "id": pid, "rzadkosc": r, "statystyki": rz["statystyki"],

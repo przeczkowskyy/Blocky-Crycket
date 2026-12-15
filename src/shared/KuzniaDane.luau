@@ -1,33 +1,38 @@
 --!strict
 -- Kuźnia i enchanter (D-214, zatwierdzona przez Karola 1.12.2026 na propozycję Pawła): dane wspólne okien.
 -- LICZBY POCHODZĄ Z swiat/kuznia/ustawienia.json (wersjaDanych 1, agent Karola) — składniki przypisane do potworów,
--- wartości szczęścia, tabela szans, zaklęcia. To ręczna kopia na czas atrapy: gdy powstanie pakiet swiat/kuznia,
--- okna wezmą dane z serwera, a ten plik zniknie albo będzie generowany z tamtego źródła.
--- Ta sama funkcja `szanse` liczy losowanie atrapy i tabelę pod przyciskiem „?”.
+-- stałe szanse rzadkości (D-283, Karol 15.12: bez szczęścia ze składników), zaklęcia. To ręczna kopia na czas atrapy
+-- i pierwszego rysowania okna; prawdziwe szanse i podgląd przedmiotu podaje serwer kuźni (KuzniaSerwer).
 
 local Dane = {}
 
 export type Rzadkosc = { id: string, nazwa: string, kolor: Color3 }
 
 -- D-194: rzadkość losuje się dla EGZEMPLARZA (ten sam przedmiot może wypaść jako Common albo Legendary).
--- Unique jest w danych Karola wyłączone (szanse.unique.aktywne = false) — zostaje na liście dla kolorów.
 Dane.Rzadkosci = {
 	{ id = "Common", nazwa = "COMMON", kolor = Color3.fromRGB(196, 202, 212) },
 	{ id = "Rare", nazwa = "RARE", kolor = Color3.fromRGB(84, 164, 255) },
 	{ id = "Epic", nazwa = "EPIC", kolor = Color3.fromRGB(194, 104, 255) },
 	{ id = "Legendary", nazwa = "LEGENDARY", kolor = Color3.fromRGB(255, 178, 44) },
 } :: { Rzadkosc }
+-- D-283, Karol 15.12: Unique ma stałą, małą szansę w kuźni (okno pokazuje procent, przedmiot jako „???”). Poza listą
+-- Rzadkosci (enchanter i inne okna rysują z niej swoje pigułki), ale znane po id — egzemplarz Unique nie udaje Common.
+Dane.Unique = { id = "Unique", nazwa = "UNIQUE", kolor = Color3.fromHex("E24896") } :: Rzadkosc
 Dane.RzadkoscPoId = {} :: { [string]: Rzadkosc }
 Dane.StopienRzadkosci = {} :: { [string]: number }
 for i, r in ipairs(Dane.Rzadkosci) do
 	Dane.RzadkoscPoId[r.id] = r
 	Dane.StopienRzadkosci[r.id] = i
 end
+Dane.RzadkoscPoId.Unique = Dane.Unique
+Dane.StopienRzadkosci.Unique = #Dane.Rzadkosci + 1
+-- wszystkie rzadkości kuźni (bęben i szanse okna kuźni): cztery z listy + Unique
+Dane.RzadkosciKuzni = table.clone(Dane.Rzadkosci)
+table.insert(Dane.RzadkosciKuzni, Dane.Unique)
 
 -- granice: najmniej 4, najwyżej 16 składników na jedno wykucie; cztery sloty, w każdym stos jednego składnika
 -- do 16 sztuk (Paweł 1.12: „można dać 16 itemów jednego rodzaju, ale ogólnie na forge maks 16”) — było 4 na slot
 Dane.MIN, Dane.MAX, Dane.SLOTY, Dane.NA_SLOT = 4, 16, 4, 16
-Dane.SZCZESCIE_MAKS = 192 -- 16 sztuk łupu strażnika (12) — ostatni wiersz tabeli szans
 
 -- krainy: przedmiot należy do krainy przez swój stopień w katalogu (IndeksPrzedmioty.stopien)
 Dane.Krainy = {
@@ -42,8 +47,9 @@ for i, k in ipairs(Dane.Krainy) do
 	Dane.NrKrainy[k.id] = i
 end
 
--- składnik = łup jednego gatunku potwora; szczęście sztuki zależy od rangi potwora
-Dane.SzczescieRangi = { zwykly = 1, rzadki = 4, straznik = 12 }
+-- składnik = łup jednego gatunku potwora. D-283, Karol 15.12: składniki NIE dają szczęścia — pozycja składnika w krainie
+-- (kolejność na liście w swojej krainie: zwykłe potwory po strefach, rzadki, Strażnik = 1…5) wskazuje przedmiot w puli
+-- krainy; liczy serwer (swiat/kuznia, L.podglad), okno tylko pokazuje.
 Dane.KolorRangi = { zwykly = Color3.fromRGB(150, 156, 170), rzadki = Color3.fromRGB(84, 164, 255), straznik = Color3.fromRGB(255, 178, 44) }
 Dane.Skladniki = {
 	{ id = "kula_slime", nazwa = "Kula slime'a", kraina = "las", ranga = "zwykly", ikona = "KuzniaSklKulaSlime" },
@@ -63,8 +69,10 @@ Dane.Skladniki = {
 	{ id = "luska_weza", nazwa = "Łuska węża", kraina = "dzungla", ranga = "straznik", ikona = "KuzniaSklLuskaWeza" },
 }
 Dane.SkladnikPoId = {} :: { [string]: any }
+local pozycjaWKrainie: { [string]: number } = {}
 for _, s in ipairs(Dane.Skladniki) do
-	(s :: any).szczescie = Dane.SzczescieRangi[s.ranga]
+	pozycjaWKrainie[s.kraina] = (pozycjaWKrainie[s.kraina] or 0) + 1;
+	(s :: any).pozycja = pozycjaWKrainie[s.kraina]
 	Dane.SkladnikPoId[s.id] = s
 end
 
@@ -82,55 +90,36 @@ for _, r in ipairs(Dane.Rodzaje) do
 	Dane.RodzajPoId[r.id] = r
 end
 
--- tabela szans: { szczęście, Common %, Rare %, Epic %, Legendary % }; między wierszami liniowo, poza tabelą skrajne
-local TABELA = {
-	{ 4, 85, 12, 3, 0.03 },
-	{ 16, 66, 22, 11.5, 0.5 },
-	{ 48, 39, 33, 26, 2 },
-	{ 96, 22, 33, 40, 5 },
-	{ 192, 10, 30, 52, 8 },
-}
-Dane.ProgiSzczescia = { 16, 48, 96, 192 }
-
-function Dane.szanse(szczescie: number): { [string]: number }
-	local a, b = TABELA[1], TABELA[#TABELA]
-	local t = 0
-	if szczescie >= b[1] then
-		a, t = b, 0
-	elseif szczescie > a[1] then
-		for i = 1, #TABELA - 1 do
-			if szczescie <= TABELA[i + 1][1] then
-				a, b = TABELA[i], TABELA[i + 1]
-				t = (szczescie - a[1]) / (b[1] - a[1])
-				break
-			end
-		end
-	else
-		b = a
-	end
-	local w, suma = {}, 0
-	for i, r in ipairs(Dane.Rzadkosci) do
-		local v = a[i + 1] + (b[i + 1] - a[i + 1]) * t
-		w[r.id] = v
-		suma += v
-	end
-	for id, v in pairs(w) do
-		w[id] = v / suma
-	end
-	return w
+-- D-283, Karol 15.12: szanse rzadkości STAŁE (ułamki; ta sama tabela przy każdym wykuciu, podnosi je tylko drzewko
+-- gracza). Prawdziwe liczby przychodzą z serwera (odpowiedź „stan” / „szanse”) — ta kopia z swiat/kuznia/ustawienia.json
+-- (szanse.stale, liczby robocze) służy atrapie i pierwszemu rysowaniu okna, zanim serwer odpowie.
+Dane.SZANSE_STALE = { Common = 0.635, Rare = 0.25, Epic = 0.085, Legendary = 0.025, Unique = 0.005 }
+function Dane.szanseStale(): { [string]: number }
+	return table.clone(Dane.SZANSE_STALE)
 end
 
--- suma szczęścia wsadu { [idSkładnika] = ile } i liczba sztuk
-function Dane.szczescieWsadu(wsad: { [string]: number }): (number, number)
-	local suma, sztuk = 0, 0
+-- liczba sztuk wsadu { [idSkładnika] = ile }
+function Dane.sztukWsadu(wsad: { [string]: number }): number
+	local sztuk = 0
 	for id, ile in pairs(wsad) do
-		local s = Dane.SkladnikPoId[id]
-		if s and ile > 0 then
-			suma += s.szczescie * ile
+		if Dane.SkladnikPoId[id] and ile > 0 then
 			sztuk += ile
 		end
 	end
-	return suma, sztuk
+	return sztuk
+end
+
+-- najlepszy składnik wsadu (dalsza kraina, potem dalsza pozycja) — jak L.najlepszySkladnik na serwerze
+function Dane.najlepszySkladnik(wsad: { [string]: number }): any
+	local best = nil
+	for _, s in ipairs(Dane.Skladniki) do
+		local n = wsad[s.id]
+		if n and n > 0 and (best == nil or Dane.NrKrainy[s.kraina] > Dane.NrKrainy[best.kraina]
+			or (s.kraina == best.kraina and s.pozycja > best.pozycja)) then
+			best = s
+		end
+	end
+	return best
 end
 
 -- ZAKLĘCIA — PROPOZYCJA PAWŁA z 1.12.2026 dla agenta Karola (pytanie 148), RÓŻNA od swiat/kuznia/ustawienia.json:

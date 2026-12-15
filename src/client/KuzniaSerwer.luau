@@ -9,7 +9,7 @@
 	- rzadkości serwera są małymi literami („epic”) → id okien („Epic”);
 	- statystyki egzemplarza to słownik { Strength = 12 } → lista { { id, nazwa, wartosc } } dla karty wyniku;
 	- okno wybiera RODZAJ (Weapon = broń albo druga ręka), serwer chce SLOTU → losujemy slot rodzaju, a gdy pula pusta,
-	  próbujemy następnego; krainę wybiera serwer sam (najwięcej składników z danej krainy);
+	  próbujemy następnego; krainę wybiera serwer sam (D-283, Karol 15.12: kraina najlepszego składnika wsadu);
 	- zaklęcia: serwer losuje jedno z zaklęć, które zna silnik walki (dziś Jad i Ogień), i jego rzadkość; okno ma
 	  własną listę z tierami (pytanie 148) — pokazujemy zaklęcie z listy okna, z rzadkością serwera i PRAWDZIWĄ
 	  szansą z walki w opisie; tier wynika z rzadkości (common I, rare II, epic/legendary III).
@@ -18,6 +18,7 @@
 	K.dostepny(czekaj?) -> boolean
 	K.stan() / K.wykuj(rodzaj, wsad) / K.zaloz(uid) / K.zdejmij(uid)       — kuźnia
 	K.kosztWykucia(wsad) -> koszt?, kraina?                                — cena wykucia w Rybkach (z odpowiedzi „stan”)
+	K.podglad(rodzaj, wsad) -> { ok, szanse, podglad?, kraina, koszt }      — D-283: stałe szanse i przedmiot wskazany wsadem
 	K.ulepszenie(uid) / K.ulepsz(uid, statystyka, ocena)                  — oceny statystyk na kole (D-245)
 	K.enchanter.stan() / .zaklnij(indeks) / .cenaSprzedazy(p) / .sprzedaj(i) — enchanter
 	K.synchronizujEkwipunek(Stan) — wczytuje egzemplarze z serwera do EQ i pilnuje zakładania/zdejmowania
@@ -84,6 +85,21 @@ local function rzadkosc(r: any): string
 	end
 	local id = string.upper(string.sub(r, 1, 1)) .. string.lower(string.sub(r, 2))
 	return if Dane.RzadkoscPoId[id] then id else "Common"
+end
+
+-- szanse serwera { common = 63.5, … } (procenty) → { Common = 0.635, … } (ułamki, id okien)
+local function szanseOkna(sz: any): { [string]: number }?
+	if type(sz) ~= "table" then
+		return nil
+	end
+	local out = {}
+	for k, v in pairs(sz) do
+		if type(v) == "number" then
+			local id = rzadkosc(k)
+			out[id] = (out[id] or 0) + v / 100
+		end
+	end
+	return out
 end
 
 local TIER = { common = 1, rare = 2, epic = 3, legendary = 3, unique = 3 }
@@ -202,7 +218,7 @@ function K.stan(): any
 	end
 	local skladniki = {}
 	for _, s in ipairs(Dane.Skladniki) do
-		table.insert(skladniki, { id = s.id, nazwa = s.nazwa, ikona = s.ikona, ile = ile[s.id] or 0, szczescie = s.szczescie,
+		table.insert(skladniki, { id = s.id, nazwa = s.nazwa, ikona = s.ikona, ile = ile[s.id] or 0, pozycja = s.pozycja,
 			ranga = s.ranga, kraina = s.kraina })
 	end
 	local przedmioty = {}
@@ -214,38 +230,20 @@ function K.stan(): any
 		stanEq.zmieniono()
 	end
 	return { ok = true, katalog = katalog, skladniki = skladniki, przedmioty = przedmioty, rybki = w.rybki, tokeny = w.tokeny,
-		koszty = w.koszty, zalozone = w.zalozone }
+		koszty = w.koszty, zalozone = w.zalozone, szanse = szanseOkna(w.szanse), poziom = w.poziom }
 end
 
 -- Cena wykucia w Rybkach dla wsadu (Paweł 14.12.2026, playtest #31: „u kowala nie pokazuje rybek […] ile trzeba za
 -- wykucie”). Liczby z ostatniej odpowiedzi „stan” serwera: koszty = D.koszty.wykucie (ta sama tabela, z której
--- L.ocena bierze opłatę), kraina składnika z listy składników serwera, kolejność krain z jego `krainy` (nr). Kraina
--- wybierana jak L.krainaWykucia: najwięcej sztuk, remis — wcześniejsza kraina. Pusty wsad albo brak serwera → nil.
+-- L.ocena bierze opłatę). D-283, Karol 15.12: kraina wykucia = kraina NAJLEPSZEGO składnika wsadu (dalsza kraina,
+-- potem dalsza pozycja — jak L.krainaWykucia na serwerze). Pusty wsad albo brak serwera → nil.
 function K.kosztWykucia(wsad: { [string]: number }): (number?, string?)
 	local st = K.ostatniStan
 	if type(st) ~= "table" or type(st.koszty) ~= "table" then
 		return nil, nil
 	end
-	local krainaSkl: { [string]: string } = {}
-	for _, s in ipairs(st.skladniki or {}) do
-		krainaSkl[s.id] = s.kraina
-	end
-	local ile: { [string]: number } = {}
-	for id, n in pairs(wsad) do
-		local sk = Dane.SkladnikPoId[id]
-		local k = krainaSkl[id] or (sk and sk.kraina)
-		if k and type(n) == "number" and n > 0 then
-			ile[k] = (ile[k] or 0) + n
-		end
-	end
-	local nrKrainy = type(st.krainy) == "table" and st.krainy or Dane.NrKrainy
-	local best, bestn, bestnr = nil, 0, math.huge
-	for k, n in pairs(ile) do
-		local nr = tonumber(nrKrainy[k]) or 99
-		if n > bestn or (n == bestn and nr < bestnr) then
-			best, bestn, bestnr = k, n, nr
-		end
-	end
+	local S = Dane.najlepszySkladnik(wsad)
+	local best = S and S.kraina
 	local koszt = best and st.koszty[best]
 	if type(koszt) ~= "number" then
 		return nil, best
@@ -253,15 +251,23 @@ function K.kosztWykucia(wsad: { [string]: number }): (number?, string?)
 	return koszt, best
 end
 
-local function szanseOkna(sz: any): { [string]: number }
-	local out = {}
-	for k, v in pairs(type(sz) == "table" and sz or {}) do
-		if type(v) == "number" then
-			local id = rzadkosc(k)
-			out[id] = (out[id] or 0) + v / 100
-		end
+-- D-283, Karol 15.12: podgląd dla okna — stałe szanse rzadkości (z premią drzewka), procent Unique i przedmiot, który
+-- wskazuje wsad przy rzucie Common (`podglad`: nazwa, ikona, poziom, ile przedmiotów na szczeblu, następny i szansa
+-- na niego). Rodzaj „Weapon” pyta o slot broni (tarcza Wojownika ma własną drabinę). Odmowa serwera (za mało sztuk,
+-- zajęty, limit zapytań) → { ok = false, … } — okno zostawia wtedy ostatnie stałe szanse.
+function K.podglad(rodzaj: string, wsad: { [string]: number }): any
+	local slot = if rodzaj == "Weapon" then "Weapon" else rodzaj
+	local w = wolaj("Kuznia", "szanse", nil, wsad, slot)
+	if not w.ok then
+		return w
 	end
-	return out
+	local pg = w.podglad
+	if type(pg) == "table" then
+		pg.ikona = if type(pg.ikona) == "string" and pg.ikona ~= "" then pg.ikona else IkonyPrzedmiotow[pg.id]
+		pg.ikonaNastepnego = if pg.nastepny then IkonyPrzedmiotow[pg.nastepny] else nil
+	end
+	return { ok = true, szanse = szanseOkna(w.szanse), podglad = if type(pg) == "table" then pg else nil, kraina = w.kraina,
+		koszt = w.koszt, szansaWyzej = w.szansaWyzej, gwarancja = w.gwarancja }
 end
 
 function K.wykuj(rodzaj: string, wsad: { [string]: number }): any
@@ -289,7 +295,7 @@ function K.wykuj(rodzaj: string, wsad: { [string]: number }): any
 	if not w or not w.ok then
 		return w or { ok = false, tekst = "Cannot forge" }
 	end
-	return { ok = true, przedmiot = egzemplarzOkna(w.przedmiot), szanse = szanseOkna(sz.szanse), nowy = w.nowy == true,
+	return { ok = true, przedmiot = egzemplarzOkna(w.przedmiot), szanse = szanseOkna(sz.szanse) or {}, nowy = w.nowy == true,
 		koszt = w.koszt, rybki = w.rybki }
 end
 

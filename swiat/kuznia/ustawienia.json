@@ -54,9 +54,17 @@
     "straznik": {"sztuk": 3, "szansaDrugiej": 0, "min": 3, "max": 6},
     "przegrana": 0
   },
-  "szczescie": {"zwykly": 1, "rzadki": 4, "straznik": 12},
-  "mnoznik_nizszej_krainy": 0.5,
-  "_mnoznik_komentarz": "Dopisek pod pytaniem 146 (1.12.2026): składnik z krainy NIŻSZEJ niż token liczy połowę szczęścia (Las < Bagno < Dżungla); szczęście może być ułamkiem i wchodzi do tabeli szans bez zaokrąglania.",
+  "_d283_komentarz": "D-283 (Karol 15.12.2026): składniki NIE dają szczęścia (usunięte: szczescie, mnoznik_nizszej_krainy, tabela szans po szczęściu, unique.od). Pozycja składnika w krainie = kolejność na liście poniżej w swojej krainie (zwykłe potwory po kolei stref, potem rzadki, na końcu Strażnik — dane.py sprawdza to z poziomami stref potworów). Najlepszy składnik wsadu (dalsza kraina, potem dalsza pozycja) wskazuje krainę wykucia (token i koszt tej krainy) i szczebel w puli tej krainy (drabina); pozostałe sztuki — także z niższych krain — liczą się do szansy na następny szczebel (drabina.wyzej). Opis i symulacja: B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md.",
+  "drabina": {
+    "_komentarz": "D-283. Pula klasy × slotu × krainy dzielona na szczeble: przedmioty grupy stopni rzadkości (szanse.stopnie_wg_rzadkosci, D-230) od najsłabszego (poziom, stopień); ten sam poziom i stopień = jeden szczebel (np. trzy sety Bagna L11 — wybór losowy). Pozycja składnika p (1..5) → szczebel 1 + floor((p−1)·(n−1)/4): Strażnik zawsze najwyższy, słabsze niżej. wyzej: szansa na następny szczebel = (sztuk − odSztuk) × naSztuke %, najwyżej maks (liczby robocze). limitPoziomu: szczebel z przedmiotem o poziomie wyższym niż poziom gracza odpada — wtedy najlepszy, który gracz założy (gdy w grupie stopni żaden — następna grupa, jak przy pustej puli). uniqueBezLimitu: true = przedmiot Unique wypada także poniżej swojego poziomu (dziś false: rzut Unique poniżej L30 daje przedmiot drabiny w rzadkości Unique).",
+    "wyzej": {"odSztuk": 4, "naSztuke": 4, "maks": 48},
+    "limitPoziomu": true,
+    "uniqueBezLimitu": false
+  },
+  "przepisy": {
+    "_komentarz": "D-283: przepisy specjalne (kombinacja składników → konkretny przedmiot specjalny) — NIE teraz, do osobnej rozmowy z Karolem. Miejsce na listę: {id, skladniki: {idSkładnika: ile}, przedmiot, kraina}. dane.py i logika jeszcze jej nie czytają.",
+    "lista": []
+  },
   "krainy": {
     "las": {"nr": 1, "nazwa": "Las", "stopien": "las"},
     "bagno": {"nr": 2, "nazwa": "Bagno", "stopien": "bagno"},
@@ -163,10 +171,13 @@
     }
   },
   "szanse": {
-    "_komentarz": "Wiersze [szczęście L, Common %, Rare %, Epic %, Legendary %]; między wierszami liniowo; poniżej pierwszego i powyżej ostatniego — wartości skrajne.",
-    "tabela": [[4, 85, 12, 3, 0.03], [16, 66, 22, 11.5, 0.5], [48, 39, 33, 26, 2], [96, 22, 33, 40, 5], [192, 10, 30, 52, 8]],
-    "unique": {"aktywne": true, "od": 96, "procent": 0.5},
-    "_unique_komentarz": "Q166 (b), Paweł 5.12.2026: Unique tylko przy szczęściu ≥ 96 i z bardzo małą szansą (0,5% zabrane z Common); liczby robocze do balansu.",
+    "_komentarz": "D-283 (Karol 15.12.2026): szanse rzadkości STAŁE — ta sama tabela przy każdym wykuciu, niezależnie od składników (liczby robocze, status propozycja; symulacja w notatce D-283). Unique: stała mała szansa, widoczna w oknie jako procent, przedmiot jako „???”. Ochrona (pierwsze wykucie Rare, Epic po 10 bez Epica) działa jak dotąd.",
+    "stale": {"common": 63.5, "rare": 25, "epic": 8.5, "legendary": 2.5, "unique": 0.5},
+    "drzewko": {
+      "_komentarz": "Punkt zaczepienia na drzewko gracza (D-283: „chyba że zostaną te szanse ulepszone w drzewku gracza”). Dziś drzewko (src/shared/SkillTreeData.luau) nie ma węzłów szans kuźni — premia = 0. Serwer czyta atrybuty gracza <atrybut><rzadkość> (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego Legendary), każdy najwyżej maks, dodane punkty zabiera Common. Węzeł drzewka ma tylko publikować taki atrybut (jak DrzewkoZnalezisko).",
+      "atrybut": "DrzewkoKuzni_",
+      "maks": 10
+    },
     "stopnie_wg_rzadkosci": {
       "_komentarz": "Q166 (b), Paweł 5.12.2026: przedmiot setu wypada tylko przy rzadkości swojego stopnia. Dla rzutu rzadkości lista grup stopni próbowanych po kolei; pierwsza niepusta grupa w puli wygrywa, przy pustych — cała pula.",
       "common": [["zwykly"], ["epicki"]],

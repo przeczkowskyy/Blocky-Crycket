@@ -7,17 +7,23 @@ propozycję Pawła (`B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchan
 uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. Jedyne źródło liczb dla kodu:
 `ustawienia.json` (liczby robocze, pytanie 146).
 
+**D-283 (Karol 15.12.2026) — składnik wybiera przedmiot, rzadkość ze stałych szans.** Składniki nie dają już
+szczęścia: rzadkość losuje się ze stałych szans (te same przy każdym wykuciu, podnieść je może tylko drzewko gracza),
+a najlepszy składnik wsadu wskazuje przedmiot w puli swojej krainy. Reguła, tabela i symulacja:
+`B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md` (symulacja `symulacja_d283.py`, plansza `plansza_d283.py`).
+
 ## Pliki
 | Plik | Co to |
 |---|---|
-| `ustawienia.json` | liczby i teksty (składniki, szanse, koszty, ochrona, rzut statystyk, `mnoznik_nizszej_krainy` = 0,5; `oceny` — D-269: mnożniki F–SSS, `mnoznikCiosu` (ocena obrażeń mnoży cios broni w walce), `rozrzutBroni` (własny rozrzut ciosu wykutej broni), wagi przy wykuciu, szanse na kole, `losoweStatystyki` (które statystyki dodatkowe dostaje egzemplarz, losuje się przy wykuciu, bez powtórzeń; egzemplarz pamięta je w `bazy`)) |
+| `ustawienia.json` | liczby i teksty (składniki, stałe szanse `szanse.stale` i haczyk drzewka `szanse.drzewko`, `drabina` — D-283: szansa na następny przedmiot za każdą sztukę ponad 4, limit poziomu gracza, `uniqueBezLimitu`; pusta lista `przepisy` na przyszłość, koszty, ochrona, rzut statystyk; `oceny` — D-269: mnożniki F–SSS, `mnoznikCiosu` (ocena obrażeń mnoży cios broni w walce), `rozrzutBroni` (własny rozrzut ciosu wykutej broni), wagi przy wykuciu, szanse na kole, `losoweStatystyki` (które statystyki dodatkowe dostaje egzemplarz, losuje się przy wykuciu, bez powtórzeń; egzemplarz pamięta je w `bazy`)) |
 | `dane.py` | generator `zrodla/DaneKuzni.luau` i `zrodla/DaneKuzniPrzypadki.luau` (przypadki wzorcowe osobno — Source jednego skryptu ma limit 200 000 znaków) z ustawień i katalogu kowala (pula = przedmioty stopni las/bagno/dzungla), `--sprawdz`; sprawdza gatunki z danymi potworów krain |
-| `logika_kuzni.py` + `zrodla/LogikaKuzni.luau` | czysta logika z lustrem: szczęście wsadu, kraina z tokenu, szanse (interpolacja), losowanie rzadkości i przedmiotu, rzut statystyk, ochrona, wejście, zakładanie, wpis Modyfikatory |
+| `logika_kuzni.py` + `zrodla/LogikaKuzni.luau` | czysta logika z lustrem: najlepszy składnik wsadu (kraina i pozycja), stałe szanse z premią drzewka, drabina puli i szczebel (D-283), losowanie rzadkości i przedmiotu, rzut statystyk, ochrona, wejście, zakładanie, wpis Modyfikatory |
 | `zrodla/SerwerKuzni.server.luau` | zdalne funkcje `Kuznia` i `Enchanter`, łup składników, płatność, egzemplarze, zaklęcia, Modyfikatory, zdarzenie `Scenka`, haczyki testowe |
 | `zrodla/KlientScenekKuzni.client.luau` | klient: scenki kuźni (sylwetka, iskry, błysk rzadkości) i maga (krąg runiczny, gest maga), dźwięki z katalogu gry |
 | `zbuduj.py` | budowa kontenera `Workspace/Kuznia` (`--sucho`, `--skrypty`, `--usun`) |
 | `testy/test_kuzni.py` | testy bez Studio (dane, kontrola Luau, lustro Python ↔ Luau, reguły i balans) |
-| `testy/proba_play.py` | celowana próba w Play (K01–K09), wynik w `testy/wynik_play.json` |
+| `testy/proba_play.py` | celowana próba w Play (K01–K09, z K07d — składnik wybiera przedmiot), wynik w `testy/wynik_play.json` |
+| `symulacja_d283.py`, `plansza_d283.py` | symulacja tempa D-283 (3 krainy × 250 walk, trzy sposoby wsadu, `--tabele` porównuje stałe szanse) i plansza PNG z jej wynikami |
 | `testy/proba_play_enchanter.py` | próba etapu 2 w Play (E01–E11: enchanter, odmowy, Modyfikatory, scenki), wynik w `testy/wynik_play_enchanter.json` |
 
 ## Jak to działa (serwer rozstrzyga wszystko)
@@ -35,6 +41,22 @@ uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. J
   statystyki egzemplarza minus statystyki przedmiotu kowala założonego w tym slocie (+ blok tarczy, gdy kowal odjął go
   za brak tarczy). Przedmioty kowala czytamy jego modułami (tylko odczyt), co 2 s i po każdym założeniu.
   Założyć można egzemplarz własnej klasy przy poziomie ≥ wymaganego poziomu przedmiotu.
+- **Wykucie (D-283, Karol 15.12.2026):**
+  - *Rzadkość* — stałe szanse `szanse.stale` (Common 63,5 / Rare 25 / Epic 8,5 / Legendary 2,5 / Unique 0,5 %), takie
+    same przy każdym wsadzie. Drzewko gracza może je podnieść: atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty
+    procentowe, najwyżej `szanse.drzewko.maks` = 10 na rzadkość, zabierane z Common). Węzłów drzewka, które to piszą,
+    jeszcze nie ma — haczyk czeka (premia 0). Ochrona bez zmian: pierwsze wykucie Rare, Epic najpóźniej po 10 bez Epica.
+  - *Przedmiot* — składnik ma `pozycja` 1–5 w swojej krainie (trzy zwykłe gatunki w kolejności stref, rzadki potwór,
+    Strażnik; `dane.py` sprawdza kolejność ze strefami potworów). Najlepszy składnik wsadu = najdalsza kraina, potem
+    najwyższa pozycja; wyznacza krainę wykucia (token i koszt tej krainy). Drabina = przedmioty puli krainy w grupie
+    stopnia wylosowanej rzadkości (`stopnie_wg_rzadkosci`, D-230), ułożone poziomem; ten sam poziom i stopień = jeden
+    szczebel (np. trzy sety zbroi Bagna na poz. 11 — przedmiot w szczeblu losowy). Szczebel = 1 + ⌊(pozycja − 1)(n − 1) / 4⌋.
+  - *Więcej sztuk* — szansa na następny szczebel: (sztuk − 4) × 4 %, najwyżej 48 % (`drabina.wyzej`). Rzadkości to nie zmienia.
+  - *Limit poziomu* — liczą się tylko szczeble z przedmiotami o poziomie ≤ poziomu gracza; gdy wskazany jest wyżej,
+    wypada najlepszy, który gracz może nosić. Dotyczy też Unique (`drabina.uniqueBezLimitu` = false — wariant A).
+  - *Unique* — mała stała szansa widoczna w oknie jako „UNIQUE x%”; sam przedmiot to niespodzianka „???”.
+  - *Słabe składniki* — liczą się do sztuk wsadu (szansa na następny przedmiot), druga droga to sprzedaż (D-277).
+  - *Przepisy specjalne* — NIE teraz: w ustawieniach czeka pusta lista `przepisy.lista`, nic jej jeszcze nie czyta.
 - **Dawny łup przedmiotów** z walk działa bez zmian; wyłącza go `swiat/kowal_proba/ustawienia.json → lup.wlaczony =
   false` (potem `dane.py` i `zbuduj.py --skrypty` kowala) — razem z wygaszeniem sklepów.
 
@@ -47,15 +69,15 @@ Tworzy go serwer kuźni w Play (z dzieckiem `Scenka`, RemoteEvent na scenki z et
 
 | Wywołanie | Odpowiedź |
 |---|---|
-| `("stan")` | `{ ok, klasa, klasaKatalogu, rybki, tokeny = {las, bagno, dzungla}, katalog = { {id, nazwa, slot, kraina, poziom, odkryty, ikona} }, skladniki = { {id, nazwa, ile, szczescie, kraina, ranga} }, granice = {min, max, sloty, stos}, koszty = {las, bagno, dzungla}, tabelaSzans = { {L, common, rare, epic, legendary} }, gwarancja = "rare" \| "epic" \| nil, unique = {aktywne, od, procent}, mnoznikNizszejKrainy, krainy = {las = 1, bagno = 2, dzungla = 3}, egzemplarze = { {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, zaklecie, ikona, poziom, kiedy, zalozony} }, zalozone = {slot = uid} }` |
-| `("szanse", kraina, wsad)` | `{ ok, kraina, szczescie, koszt, szanse = {common, rare, epic, legendary, unique}, gwarancja? }` — szanse w procentach, z gwarancją |
-| `("wykuj", kraina, slot, wsad)` | `{ ok, przedmiot = {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, ikona, poziom, …}, nowy, rybki, tokeny, koszt, szczescie, gwarancja? }`; tylko przy kowalu (≤ 16 st od punktu E kuźni) |
+| `("stan")` | `{ ok, klasa, klasaKatalogu, rybki, tokeny = {las, bagno, dzungla}, katalog = { {id, nazwa, slot, kraina, poziom, odkryty, ikona} }, skladniki = { {id, nazwa, ile, pozycja, kraina, ranga} }, granice = {min, max, sloty, stos}, koszty = {las, bagno, dzungla}, szanse = {common, rare, epic, legendary, unique} (procenty: stałe z premią drzewka i ochroną), unique (procent), gwarancja = "rare" \| "epic" \| nil, pozycji = 5, wyzej = {odSztuk, naSztuke, maks}, poziom, krainy = {las = 1, bagno = 2, dzungla = 3}, egzemplarze = { {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, zaklecie, ikona, poziom, kiedy, zalozony} }, zalozone = {slot = uid} }` |
+| `("szanse", kraina?, wsad, slot?)` | `{ ok, kraina, koszt, szanse = {common, rare, epic, legendary, unique}, unique, gwarancja?, skladnik, pozycja, razem, szansaWyzej, podglad? }` — szanse w procentach, z gwarancją; ze slotem `podglad = {id, nazwa, ikona, poziom, ile, szczebel, szczebli, szansaWyzej, nastepny?, nazwaNastepnego?}` (D-283: co wskazuje wsad przy rzucie Common, z limitem poziomu) |
+| `("wykuj", kraina?, slot, wsad)` | `{ ok, przedmiot = {uid, id, nazwa, slot, kraina, rzadkosc, statystyki, ikona, poziom, …}, nowy, rybki, tokeny, koszt, pozycja, szansaWyzej, gwarancja? }`; tylko przy kowalu (≤ 16 st od punktu E kuźni) |
 | `("zaloz", uid)` | `{ ok, zalozone, przedmiot }` — egzemplarz wchodzi do walki |
 | `("zdejmij", uid \| slot)` | `{ ok, zalozone }` |
 
-`wsad = { [idSkładnika] = ile }` (najwyżej 4 rodzaje, stos ≤ 16 — Paweł 2.12.2026, wcześniej 4 — razem 4–16). Szczęście liczy okno lokalnie:
-składnik z krainy niższej niż token liczy `mnoznikNizszejKrainy` (0,5) swojej wartości; tabela szans liniowo między
-wierszami. `statystyki` egzemplarza mają klucze statystyk kowala: `bron`, `pancerz`, `tarcza` (ułamek bloku),
+`wsad = { [idSkładnika] = ile }` (najwyżej 4 rodzaje, stos ≤ 16 — Paweł 2.12.2026, wcześniej 4 — razem 4–16). Kraina wykucia
+= kraina najlepszego składnika (D-283); `kraina` = nil wybiera ją sama, inna niż ta kraina → odmowa `zla_kraina`.
+Podgląd przedmiotu liczy serwer (`szanse` ze slotem; okno pyta 0,35 s po zmianie wsadu). `statystyki` egzemplarza mają klucze statystyk kowala: `bron`, `pancerz`, `tarcza` (ułamek bloku),
 `Strength`, `Constitution`, `Intelligence`, `Dexterity`, `Luck`.
 
 ## Styk enchantera — `ReplicatedStorage/Enchanter` (RemoteFunction, etap 2)
@@ -118,3 +140,6 @@ python -B swiat/kuznia/testy/proba_play_enchanter.py   # próba etapu 2 (enchant
 4. ~~Enchanter~~ i 5. ~~Scenki~~ — etap 2 (wyżej). Zostało z nich: szansa zaklęcia według rzadkości w silniku (opis
 wyżej), klip maga z różdżką (dziś `gest` z kosturem), „radość” kowala na koniec scenki (polecenie w KlientKowala). 6. Wygaszenie sklepów (E zbrojmistrza, sklep maga → enchanter, `sklep_proba --usun`,
 `lup.wlaczony = false` u kowala, dawne przedmioty → egzemplarze Common). Ulepszanie (D-187) jako druga czynność kuźni.
+7. D-283 — do decyzji ludzi (notatka D-283): ceny wsadu w Rybkach (dziś najtańszy wsad 4 sztuk daje najwięcej
+Legendary), różne poziomy setów zbroi Bagna i Dżungli albo set wskazany składnikiem, węzły drzewka piszące
+`DrzewkoKuzni_<rzadkość>`, przepisy specjalne (`przepisy.lista`).

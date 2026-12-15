@@ -10,11 +10,16 @@ Warunki (tryb Edit): zbudowane Workspace/Kuznia, StanGracza, KowalProba, LasPasG
   K02 łup: sygnał WynikWalki lasu-pasa (wygrana, Leśny Slime) → Kula slime'a w profilu (DanePakietu „kuznia”);
       przegrana → nic
   K03 haczyki: składniki, token Lasu; Rybki zbite poniżej kosztu (WydajZloto próby)
-  K04 klient "stan": katalog, składniki, tabela szans (5 wierszy), gwarancja „rare”, tokeny
-  K05 złe wejścia od klienta: 3 składniki, 17, brak tokenu, za mało Rybek, „rzadkosc” we wsadzie,
-      daleko od kowala — wszystkie odrzucone, składniki nietknięte
+  K04 klient "stan": katalog, składniki z pozycją w krainie (1–5), STAŁE szanse rzadkości (5 rzadkości z Unique,
+      suma 100; D-283, Karol 15.12), gwarancja „rare”, tokeny
+  K05 złe wejścia od klienta: 3 składniki, 17, brak tokenu (składnik Dżungli), kraina inna niż kraina najlepszego
+      składnika (D-283), za mało Rybek, „rzadkosc” we wsadzie, daleko od kowala — wszystkie odrzucone, składniki
+      nietknięte; "szanse" ze slotem zwraca podgląd przedmiotu (D-283)
   K06 klient "wykuj" (Las, broń; piąty argument „legendary” ignorowany): składniki, token i Rybki zabrane,
-      egzemplarz z rzadkością ≥ Rare (ochrona pierwszego) i statystykami, odkrycie w katalogu, egzemplarz w "stan"
+      egzemplarz z rzadkością ≥ Rare (ochrona pierwszego) i statystykami, odkrycie w katalogu, egzemplarz w "stan";
+      D-283: pozycja najlepszego składnika i szansa na lepszy przedmiot w odpowiedzi, poziom przedmiotu ≤ poziom gracza
+  K07d (po awansie) składnik wybiera przedmiot (D-283): Kula slime'a (pozycja 1) → pierwszy szczebel puli broni Lasu,
+      Serce gaju (Strażnik, pozycja 5) → ostatni; 12 sztuk → 32 % na następny
   K07 zakładanie: bez wymogu poziomu (D-255); K07c walka z bronią z kuźni (D-269: mnożnik i rozrzut); po awansie "zaloz" → wpis Modyfikatory źródła „kuznia” = egzemplarz minus
       przedmiot kowala w slocie, złożenie modyfikatorów walki zmienione o ten wpis; "zdejmij" → wpis znika
   K08 haczyk „wykuj z ziarnem” (Bagno, hełm) → egzemplarz
@@ -85,7 +90,7 @@ if zl > 50 then
 	zbite = SG.WydajZloto:Invoke(g, { ile = zl - 50, zrodlo = "Kuznia", cel = "proba_kuzni" })
 end
 local a = SK:Invoke("daj_skladniki", g, { kula_slime = 10, mech_trolla = 4, serce_gaju = 4, kiel_wilka = 4, grzybek_muchomornika = 4,
-	komin_ropuchy = 4, pecherz_rechotka = 4 })
+	komin_ropuchy = 4, pecherz_rechotka = 4, lisc_zwijogona = 4 })
 local b = SK:Invoke("daj_tokeny", g, "las", 2)
 local c = SK:Invoke("daj_tokeny", g, "bagno", 1)
 local E = workspace.KowalProba.Kuznia.E
@@ -95,19 +100,21 @@ return js({ skladniki = a.skladniki, tokeny = c.tokeny, rybki = g:GetAttribute("
     "stan": KL + '''
 local s = w("stan")
 return js({ ok = s.ok, katalog = #(s.katalog or {}), odkryte = (function() local n = 0 for _, k in s.katalog or {} do if k.odkryty then n += 1 end end return n end)(),
-	przyklad = s.katalog and s.katalog[1], skladniki = s.skladniki, tabela = s.tabelaSzans, gwarancja = s.gwarancja,
+	przyklad = s.katalog and s.katalog[1], skladniki = s.skladniki, szanse = s.szanse, unique = s.unique, gwarancja = s.gwarancja,
 	tokeny = s.tokeny, rybki = s.rybki, koszty = s.koszty, granice = s.granice, egzemplarze = #(s.egzemplarze or {}),
-	klasa = s.klasa, klasaKatalogu = s.klasaKatalogu, mnoznik = s.mnoznikNizszejKrainy })''',
+	klasa = s.klasa, klasaKatalogu = s.klasaKatalogu, pozycji = s.pozycji, wyzej = s.wyzej, poziomGracza = s.poziom })''',
     "zle": KL + '''
 local r = {}
 r.trzy = w("wykuj", "las", "Weapon", { kula_slime = 3 })
 r.siedemnascie = w("wykuj", "las", "Weapon", { kula_slime = 4, mech_trolla = 4, serce_gaju = 4, kiel_wilka = 4, grzybek_muchomornika = 1 })
-r.brakTokenu = w("wykuj", "dzungla", "Weapon", { kula_slime = 4 })
+r.brakTokenu = w("wykuj", nil, "Weapon", { lisc_zwijogona = 4 })
+r.zlaKraina = w("wykuj", "dzungla", "Weapon", { kula_slime = 4 }) -- D-283: kraina = kraina najlepszego składnika
 r.rybki = w("wykuj", "las", "Weapon", { kula_slime = 4, mech_trolla = 4 })
 r.rzadkosc = w("wykuj", "las", "Weapon", { kula_slime = 4, rzadkosc = "legendary" })
 r.zlaAkcja = w("daj", "kula_slime")
 r.szanse = w("szanse", "las", { kula_slime = 4, mech_trolla = 4 })
 r.szanseDz = w("szanse", "dzungla", { serce_gaju = 4 })
+r.podglad = w("szanse", nil, { kula_slime = 4, mech_trolla = 4 }, "Weapon")
 local s = w("stan")
 r.poSkladniki = s.skladniki
 r.poTokeny = s.tokeny
@@ -146,6 +153,12 @@ local przed = SG.Modyfikatory:Invoke("czytaj", g)
 local r = SG.SterowanieSerwera:Invoke("przyznaj", g, { zloto = 0, doswiadczenie = 1000000 })
 task.wait(0.5)
 return js({ poziom = g:GetAttribute("Level"), modPrzed = przed })''',
+    # D-283: po awansie (bez limitu poziomu) najlepszy składnik wybiera szczebel puli broni Lasu
+    "podglad": KL + '''
+local a = w("szanse", nil, { kula_slime = 4 }, "Weapon")
+local b = w("szanse", nil, { serce_gaju = 4 }, "Weapon")
+local c = w("szanse", nil, { kula_slime = 12 }, "Weapon")
+return js({ slime = a.podglad, serce = b.podglad, slime12 = c.podglad, okA = a.ok, okB = b.ok, pozA = a.pozycja, pozB = b.pozycja })''',
     "zaloz": KL + '''
 local s = w("stan")
 local uid = s.egzemplarze[1].uid
@@ -233,16 +246,23 @@ def main():
             ocen("K03 haczyki", (hk.get("rybki") or 0) < 100 and (hk.get("tokeny") or {}).get("las", 0) >= 2,
                  json.dumps({k: hk.get(k) for k in ("rybki", "tokeny", "dzungla")}, ensure_ascii=False))
             sn = luau("stan", "Client")
-            ocen("K04 stan", sn.get("ok") and sn.get("katalog", 0) > 10 and len(sn.get("tabela") or []) == 5
-                 and sn.get("gwarancja") == "rare" and len(sn.get("skladniki") or []) >= 7,
-                 json.dumps({k: sn.get(k) for k in ("katalog", "gwarancja", "tokeny", "rybki", "klasaKatalogu")}, ensure_ascii=False))
+            sz = sn.get("szanse") or {}
+            ocen("K04 stan", sn.get("ok") and sn.get("katalog", 0) > 10 and len(sz) == 5 and abs(sum(sz.values()) - 100) < 0.1
+                 and (sn.get("unique") or 0) > 0 and sn.get("gwarancja") == "rare" and len(sn.get("skladniki") or []) >= 7
+                 and all(1 <= (x.get("pozycja") or 0) <= (sn.get("pozycji") or 5) for x in sn.get("skladniki") or []),
+                 json.dumps({k: sn.get(k) for k in ("katalog", "szanse", "unique", "gwarancja", "tokeny", "rybki", "klasaKatalogu",
+                                                     "wyzej", "poziomGracza")}, ensure_ascii=False))
             zl = luau("zle", "Client")
-            oczek = {"trzy": "za_malo", "siedemnascie": "za_duzo", "brakTokenu": "brak_tokenu",
+            oczek = {"trzy": "za_malo", "siedemnascie": "za_duzo", "brakTokenu": "brak_tokenu", "zlaKraina": "zla_kraina",
                      "rybki": "za_malo_rybek", "rzadkosc": "nieznany_skladnik", "zlaAkcja": "zla_akcja"}
             powody = {k: (zl.get(k) or {}).get("powod") for k in oczek}
+            pg = (zl.get("podglad") or {}).get("podglad") or {}
             ocen("K05 złe wejścia", all(powody[k] == v and (zl.get(k) or {}).get("ok") is False for k, v in oczek.items())
-                 and (zl.get("szanse") or {}).get("ok") and sn.get("skladniki") == zl.get("poSkladniki"),
-                 json.dumps({"powody": powody, "szanse": zl.get("szanse"), "szanseDz": zl.get("szanseDz")}, ensure_ascii=False))
+                 and (zl.get("szanse") or {}).get("ok") and (zl.get("szanseDz") or {}).get("powod") == "zla_kraina"
+                 and (zl.get("podglad") or {}).get("ok") and (zl.get("podglad") or {}).get("kraina") == "las" and pg.get("nazwa")
+                 and sn.get("skladniki") == zl.get("poSkladniki"),
+                 json.dumps({"powody": powody, "szanse": zl.get("szanse"), "szanseDz": zl.get("szanseDz"), "podglad": zl.get("podglad")},
+                            ensure_ascii=False))
             luau("daleko", "Server")
             zd = luau("zleDaleko", "Client")
             ocen("K05b daleko od kowala", zd.get("powod") == "za_daleko", json.dumps(zd, ensure_ascii=False))
@@ -260,7 +280,9 @@ def main():
                  and pr.get("tokeny", {}).get("las", 0) - po.get("tokeny", {}).get("las", 0) == 1
                  and pr.get("rybki", 0) - po.get("rybki", 0) == 100 and wk.get("jestWStanie") and wk.get("odkryty")
                  and po.get("gwarancja") is None
-                 and prz.get("oceny") and (prz.get("slot") != "Weapon" or prz.get("rozrzut") is not None),  # D-269
+                 and prz.get("oceny") and (prz.get("slot") != "Weapon" or prz.get("rozrzut") is not None)  # D-269
+                 and wy.get("pozycja") in (1, 2, 3, 4, 5) and wy.get("szansaWyzej") == 16  # D-283: 8 sztuk → (8 − 4) × 4 %
+                 and (prz.get("poziom") or 0) <= max(1, c.get("poziom") or 1),
                  json.dumps({"przedmiot": prz, "nowy": wy.get("nowy"), "rybki": [pr.get("rybki"), po.get("rybki")],
                                                               "blisko": bl}, ensure_ascii=False))
             zn = luau("zalozNisko", "Client")
@@ -270,6 +292,14 @@ def main():
             ocen("K07a bez wymogu poziomu", wynik_n.get("ok") is True,
                  json.dumps(zn, ensure_ascii=False))
             aw = luau("awans", "Server")
+            pd = luau("podglad", "Client")
+            pa, pb, pc = pd.get("slime") or {}, pd.get("serce") or {}, pd.get("slime12") or {}
+            ocen("K07d składnik wybiera przedmiot", pd.get("okA") and pd.get("okB") and pd.get("pozA") == 1 and pd.get("pozB") == 5
+                 and pa.get("szczebel") == 1 and pb.get("szczebel") == pb.get("szczebli") and (pb.get("szczebli") or 0) > 1
+                 and pa.get("id") != pb.get("id") and pc.get("szansaWyzej") == 32 and pc.get("nastepny"),
+                 json.dumps({k: {x: (pd.get(k) or {}).get(x) for x in ("nazwa", "poziom", "szczebel", "szczebli", "szansaWyzej",
+                                                                        "nazwaNastepnego")}
+                             for k in ("slime", "serce", "slime12")}, ensure_ascii=False))
             za = luau("zaloz", "Client")
             md = luau("modyfikatory", "Server")
             mk = (md.get("kuznia") or {}).get("mod") or {}

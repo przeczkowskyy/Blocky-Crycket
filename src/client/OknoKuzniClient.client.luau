@@ -5,9 +5,12 @@
 
 	- Lewy panel: WEAPONS / ARMOR (ARMOR otwiera menu kołowe z rodzajami zbroi) i katalog rodzaju — zdobyte w ramce
 	  najlepszej wykutej rzadkości, niezdobyte jako kontur pod „?”; pod spodem „Found x / y”.
-	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), pasek szczęścia
-	  z koniczyną, szanse rzadkości, licznik, zielony FORGE z ceną w Rybkach (od 14.12) i niebieski „?” z prawdziwymi szansami.
-	- Prawy panel LOOT: składniki gracza (+szczęście, xN); kliknięcie wrzuca sztukę, kliknięcie gniazda ją oddaje.
+	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), podgląd „LIKELY:”
+	  (D-283, Karol 15.12: najlepszy składnik wskazuje przedmiot w puli krainy, więcej sztuk = szansa na następny; liczy
+	  serwer), STAŁE szanse rzadkości z procentem Unique (przedmiot Unique to niespodzianka „???”), licznik, zielony FORGE
+	  z ceną w Rybkach (od 14.12) i niebieski „?” z prawdziwymi szansami.
+	- Prawy panel LOOT: składniki gracza (pozycja w krainie I–V w kolorze krainy, xN); kliknięcie wrzuca sztukę, kliknięcie
+	  gniazda ją oddaje.
 	- FORGE: okno znika, gra scenka kowala, bęben z rzadkościami, mocniejsza animacja przy Epic i wyżej, karta wyniku.
 	Dane z serwera kuźni (swiat/kuznia, KuzniaSerwer), a gdy go nie ma — z atrapy. Otwieranie: HUD „Forge”, E przy
 	kowalu, w Studio klawisz K. Zamykanie: X, Esc, kliknięcie tła (nie w trakcie kucia).
@@ -178,29 +181,25 @@ for i = 1, Dane.SLOTY do
 	Rama.sprezyna(b)
 	gniazdaUI[i] = { b = b, kafel = kafel, ik = ik, n = n }
 end
--- pasek szczęścia: tor z grafiki, zielone wypełnienie (pigułka krainy Las), kreski progów tabeli szans, koniczyna
-local TOR_W, TOR_H = 400, 50
-local tor = Rama.plytka(stronaKuzni, KZ.Tor, { AnchorPoint = SRODEK, Position = Q(966, 650), Size = rozm(TOR_W, TOR_H), ZIndex = 4 }, nil, TOR_H / KZ.Tor[3])
-local LAS = Kit.Okna.Indeks.KrainaLas
-local pasekFill = Rama.plytka(tor, LAS, { Position = UDim2.fromOffset(3, 3), Size = rozm(0, TOR_H - 6), Visible = false, ZIndex = 5 }, nil, (TOR_H - 6) / LAS[3])
-for _, prog in ipairs(Dane.ProgiSzczescia) do -- progi tabeli szans (16, 48, 96, 192)
-	if prog < Dane.SZCZESCIE_MAKS then
-		new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.5, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0, 3 + (TOR_W - 6) * prog / Dane.SZCZESCIE_MAKS, 0.5, 0), Size = rozm(3, TOR_H - 18), ZIndex = 6 }, tor)
-	end
-end
-local pasekLbl = Rama.napis(stronaKuzni, "LUCK 0", { AnchorPoint = SRODEK, Position = Q(980, 650), Size = rozm(300, 32), ZIndex = 7 }, 28, 3)
-local koniczyna = new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Koniczyna[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
-	Position = Q(768, 648), Size = rozm(86, 86), ZIndex = 8 }, stronaKuzni)
-local koniczynaSkala = new("UIScale", {}, koniczyna)
--- szanse rzadkości
+-- D-283, Karol 15.12: zamiast paska szczęścia (LUCK) — podgląd przedmiotu, który wskazuje wsad: najlepszy składnik wybiera
+-- przedmiot w puli krainy, więcej sztuk daje szansę na następny (liczy serwer, KuzniaSerwer.podglad). Napisy duże na
+-- telefon (okno ma skalę ok. 0,36 na telefonie: 40 px projektu ≈ 14 pt).
+local podgladRamka = L.ramkaPrzedmiotu(stronaKuzni, "Common", Color3.new(), nil,
+	{ Name = "Podglad", AnchorPoint = SRODEK, Position = Q(716, 638), Size = rozm(84, 84), Visible = false, ZIndex = 5 })
+local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodgladNapis", AnchorPoint = Vector2.new(0, 0.5), Position = Q(766, 622),
+	Size = rozm(450, 46), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 40, 3)
+local wyzejLbl = Rama.napis(stronaKuzni, "", { Name = "WyzejNapis", AnchorPoint = Vector2.new(0, 0.5), Position = Q(766, 664),
+	Size = rozm(450, 38), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = ZIELONY_TXT, ZIndex = 5 }, 36, 2.5)
+-- stałe szanse rzadkości: cztery pigułki z procentem w rzędzie (Common … Legendary), pod nimi różowa „UNIQUE x%” (sam
+-- przedmiot Unique to niespodzianka „???”) i licznik sztuk; pigułki wyższe niż dawniej, żeby procent był czytelny na telefonie
 local szanseLbl: { [string]: TextLabel } = {}
-for i, rz in ipairs(Dane.Rzadkosci) do
-	local x = 945 + (i - (#Dane.Rzadkosci + 1) / 2) * 124
-	local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, { AnchorPoint = SRODEK, Position = Q(x, 716), Size = rozm(112, 38), ZIndex = 4 }, 22)
+for i, rz in ipairs(Dane.RzadkosciKuzni) do
+	local props = if rz.id == "Unique" then { AnchorPoint = SRODEK, Position = Q(790, 768), Size = rozm(220, 46), ZIndex = 4 }
+		else { AnchorPoint = SRODEK, Position = Q(945 + (i - 2.5) * 136, 716), Size = rozm(128, 50), ZIndex = 4 }
+	local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, props, 34)
 	szanseLbl[rz.id] = p:FindFirstChild("Napis") :: TextLabel
 end
-local licznik = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(945, 766), Size = rozm(400, 30), TextColor3 = NIEB, ZIndex = 4 }, 24)
+local licznik = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(1060, 768), Size = rozm(300, 34), TextColor3 = NIEB, ZIndex = 4 }, 30)
 -- 14.12.2026: guzik szerszy o 50 px w lewo (prawa krawędź bez zmian), żeby obok napisu zmieściła się cena
 local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(880, 848), Size = rozm(380, 88), ZIndex = 4 }, 52)
 local forgeLbl = forgeBtn:FindFirstChild("Napis") :: TextLabel
@@ -257,15 +256,84 @@ local function wsad(): { [string]: number }
 	return w
 end
 
+local RZYMSKIE = { "I", "II", "III", "IV", "V", "VI" }
 local function procent(p: number): string
 	return string.format(p >= 10 and "%.0f%%" or (p >= 1 and "%.1f%%" or "%.2f%%"), p)
 end
 
-local ostatnieSzczescie = 0
+-- D-283: stałe szanse (z serwera — odpowiedź „stan” i podgląd; z ochroną pierwszego wykucia i Epica po 10) i podgląd
+local szanseTeraz: { [string]: number } = Dane.szanseStale()
+local podgladNr = 0
+local function pokazSzanse()
+	for _, rz in ipairs(Dane.RzadkosciKuzni) do
+		local t = procent((szanseTeraz[rz.id] or 0) * 100)
+		szanseLbl[rz.id].Text = if rz.id == "Unique" then "UNIQUE " .. t else t
+	end
+end
+local function pokazPodglad(pg: any, sztuk: number)
+	if sztuk < Dane.MIN or type(pg) ~= "table" then
+		podgladRamka.Visible = false
+		podgladLbl.Text = if sztuk > 0 then string.format("ADD %d+ INGREDIENTS", Dane.MIN) else "PUT INGREDIENTS IN"
+		podgladLbl.TextColor3 = NIEB
+		wyzejLbl.Text = if sztuk > 0 then "" else "FARTHER LOOT = BETTER ITEM"
+		return
+	end
+	podgladRamka.Visible = true
+	local ik = podgladRamka:FindFirstChild("Ikona") :: ImageLabel?
+	if ik then
+		ik.Image = pg.ikona or ""
+		ik.ImageColor3, ik.ImageTransparency = Color3.new(1, 1, 1), 0
+	end
+	podgladLbl.TextColor3 = Color3.new(1, 1, 1)
+	podgladLbl.Text = if (tonumber(pg.ile) or 1) > 1 then string.format("LIKELY: 1 OF %d LV %s ITEMS", pg.ile, tostring(pg.poziom or "?"))
+		else "LIKELY: " .. string.upper(tostring(pg.nazwa or "?"))
+	wyzejLbl.TextColor3 = ZIELONY_TXT
+	if pg.nastepny and (tonumber(pg.szansaWyzej) or 0) > 0 then
+		wyzejLbl.Text = string.format("+%s BETTER: %s", procent(tonumber(pg.szansaWyzej) or 0), string.upper(tostring(pg.nazwaNastepnego or "?")))
+	elseif pg.nastepny then
+		wyzejLbl.Text = "MORE INGREDIENTS = BETTER ITEM"
+	elseif (tonumber(pg.szczebel) or 0) >= (tonumber(pg.szczebli) or 0) then
+		wyzejLbl.TextColor3 = Dane.RzadkoscPoId.Legendary.kolor
+		wyzejLbl.Text = "BEST ITEM OF THIS LAND"
+	else
+		wyzejLbl.Text = "LEVEL UP FOR BETTER ITEMS"
+	end
+end
+-- pyta serwer o podgląd chwilę po ostatniej zmianie wsadu (limit zapytań kuźni: 1 / 0,25 s)
+local function zamowPodglad(w: { [string]: number }, sztuk: number)
+	podgladNr += 1
+	local nr = podgladNr
+	if sztuk < Dane.MIN or not Dostawca.podglad then
+		pokazPodglad(nil, sztuk)
+		return
+	end
+	task.delay(0.35, function()
+		if nr ~= podgladNr or zajete then
+			return
+		end
+		local odp = Dostawca.podglad(rodzaj, w)
+		if nr ~= podgladNr then
+			return
+		end
+		if odp and odp.ok then
+			if type(odp.szanse) == "table" then
+				szanseTeraz = odp.szanse
+				pokazSzanse()
+			end
+			pokazPodglad(odp.podglad, sztuk)
+		else
+			pokazPodglad(nil, sztuk)
+			if odp and odp.tekst and odp.powod ~= "za_szybko" and odp.powod ~= "zajety" then
+				wyzejLbl.TextColor3 = Color3.fromRGB(255, 150, 130)
+				wyzejLbl.Text = string.upper(tostring(odp.tekst))
+			end
+		end
+	end)
+end
+
 local function rysujSrodek()
 	local w = wsad()
-	local szczescie, sztuk = Dane.szczescieWsadu(w)
-	local szanse = Dane.szanse(szczescie)
+	local sztuk = Dane.sztukWsadu(w)
 	for i = 1, Dane.SLOTY do
 		local g, ui = gniazda[i], gniazdaUI[i]
 		local s = g and Dane.SkladnikPoId[g.id]
@@ -273,18 +341,8 @@ local function rysujSrodek()
 		ui.kafel.Visible = g ~= nil
 		ui.n.Text = g and ("x" .. g.ile) or ""
 	end
-	local frac = math.clamp(szczescie / Dane.SZCZESCIE_MAKS, 0, 1)
-	pasekFill.Visible = frac > 0
-	TS:Create(pasekFill, L.QUICK, { Size = rozm(math.max(TOR_H - 6, (TOR_W - 6) * frac), TOR_H - 6) }):Play()
-	pasekLbl.Text = "LUCK " .. szczescie .. " / " .. Dane.SZCZESCIE_MAKS
-	if szczescie > ostatnieSzczescie then
-		koniczynaSkala.Scale = 1.25
-		TS:Create(koniczynaSkala, L.POP, { Scale = 1 }):Play()
-	end
-	ostatnieSzczescie = szczescie
-	for _, rz in ipairs(Dane.Rzadkosci) do
-		szanseLbl[rz.id].Text = procent((szanse[rz.id] or 0) * 100)
-	end
+	pokazSzanse()
+	zamowPodglad(w, sztuk)
 	licznik.Text = string.format("%d / %d  (min %d)", sztuk, Dane.MAX, Dane.MIN)
 	local gotowe = sztuk >= Dane.MIN
 	forgeBtn.ImageColor3 = if gotowe then Color3.new(1, 1, 1) else Color3.fromRGB(175, 185, 195)
@@ -300,7 +358,7 @@ local function rysujSrodek()
 		znakSylwetki.Visible = false
 		sylwetka.Image, sylwetka.ImageColor3, sylwetka.ImageTransparency = Icons[rd.sylwetka] or "", Color3.fromRGB(150, 190, 235), 0.25
 	end
-	rodzajLbl.Text = "FORGING: RANDOM " .. rd.nazwa
+	rodzajLbl.Text = "FORGING: " .. rd.nazwa -- D-283, Karol 15.12: przedmiot wskazuje składnik, losowa zostaje rzadkość
 end
 
 local RAMKA_STOPNIA = { zwykly = "Common", epicki = "Epic", legendary = "Legendary", unique = "Unique" }
@@ -308,6 +366,9 @@ local KOLEJ_STOPNIA = { zwykly = 1, epicki = 3, legendary = 4, unique = 5 }
 local KOLEJ_RZ = { common = 1, rare = 2, epic = 3, legendary = 4, unique = 5 }
 local function rysujListy()
 	stan = Dostawca.stan()
+	if type(stan.szanse) == "table" and next(stan.szanse) ~= nil then
+		szanseTeraz = stan.szanse -- D-283: stałe szanse z serwera (z ochroną i premią drzewka)
+	end
 	wyczysc(katalog)
 	wyczysc(lup)
 	-- katalog rodzaju ułożony rzadkością przedmiotu od Common do Unique, w każdej rzadkości krainami (Las → Bagno → Dżungla);
@@ -344,8 +405,10 @@ local function rysujListy()
 			ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1), ImageTransparency = if jest then 0 else 0.45, ZIndex = 5 }, b)
 		new("ImageLabel", { BackgroundTransparency = 1, Image = Icons[s.ikona] or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.66, 0.66), ImageTransparency = if jest then 0 else 0.55, ZIndex = 6 }, ramka)
-		Rama.napis(b, "+" .. s.szczescie, { Position = UDim2.fromScale(-0.08, -0.08), Size = UDim2.fromScale(0.5, 0.26), TextXAlignment = Enum.TextXAlignment.Left,
-			TextColor3 = ZIELONY_TXT, ZIndex = 8 }, 22, 2.5)
+		-- D-283: zamiast „+szczęście” pozycja składnika w krainie (I zwykły z początku krainy … V Strażnik) w kolorze krainy
+		local kr = Dane.KrainaPoId[s.kraina or ""]
+		Rama.napis(b, RZYMSKIE[s.pozycja or 0] or "", { Position = UDim2.fromScale(-0.08, -0.08), Size = UDim2.fromScale(0.5, 0.26),
+			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = if kr then kr.kolor else ZIELONY_TXT, ZIndex = 8 }, 24, 2.5)
 		Rama.napis(b, "x" .. Liczby.skrot(s.ile), { AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1.06, 1.04), Size = UDim2.fromScale(0.6, 0.26),
 			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 8 }, 22, 2.5)
 		Rama.sprezyna(b)
@@ -355,7 +418,7 @@ local function rysujListy()
 			end
 			-- ile sztuk tego składnika leży już w gniazdach
 			local w = wsad()
-			local _, sztuk = Dane.szczescieWsadu(w)
+			local sztuk = Dane.sztukWsadu(w)
 			if s.ile - (w[s.id] or 0) <= 0 then
 				return say("No more " .. s.nazwa)
 			end
@@ -449,31 +512,19 @@ for i, ui in ipairs(gniazdaUI) do
 	end)
 end
 
------------------------------------------------------------- „?”: prawdziwe szanse przy obecnym szczęściu
+------------------------------------------------------------ „?”: prawdziwe szanse (D-283: stałe) i jak składnik wybiera przedmiot
 pytajnik.Activated:Connect(function()
 	if not stan then
 		return
 	end
-	local szczescie = Dane.szczescieWsadu(wsad())
-	local szanse = Dane.szanse(szczescie)
-	local ile = 0
-	for _, p in ipairs(stan.katalog) do
-		if p.rodzaj == rodzaj then
-			ile += 1
-		end
+	local wiersze: { any } = { { tekst = "Same odds for every forge", opis = true }, { tekst = "RARITY OF THE ITEM" } }
+	for _, rz in ipairs(Dane.RzadkosciKuzni) do
+		table.insert(wiersze, { tekst = if rz.id == "Unique" then "UNIQUE — ???" else rz.nazwa, procent = szanseTeraz[rz.id] or 0, kolor = rz.kolor })
 	end
-	local wiersze: { any } = { { tekst = "Your luck now: " .. szczescie .. " / " .. Dane.SZCZESCIE_MAKS, opis = true },
-		{ tekst = "RARITY OF THE ITEM" } }
-	for _, rz in ipairs(Dane.Rzadkosci) do
-		table.insert(wiersze, { tekst = rz.nazwa, procent = szanse[rz.id], kolor = rz.kolor })
-	end
-	if ile > 0 then
-		table.insert(wiersze, { tekst = string.format("WHICH %s (%d)", Dane.RodzajPoId[rodzaj].nazwa, ile) })
-		table.insert(wiersze, { tekst = "One chosen item", procent = 1 / ile })
-		table.insert(wiersze, { tekst = "Chosen as Epic+", procent = ((szanse.Epic or 0) + (szanse.Legendary or 0)) / ile, kolor = Dane.RzadkoscPoId.Epic.kolor })
-		table.insert(wiersze, { tekst = "Chosen as Legendary", procent = (szanse.Legendary or 0) / ile, kolor = Dane.RzadkoscPoId.Legendary.kolor })
-	end
-	table.insert(wiersze, { tekst = "Loot luck: monster +1, rare monster +4, guardian +12", opis = true })
+	table.insert(wiersze, { tekst = "WHICH ITEM" })
+	table.insert(wiersze, { tekst = "Your best ingredient picks the item: loot from farther in a land (and its guardian) gives a better one", opis = true })
+	table.insert(wiersze, { tekst = "Each ingredient over 4 adds a chance for the next, better item", opis = true })
+	table.insert(wiersze, { tekst = "Never above your level — then the best item you can wear", opis = true })
 	L.tabelaSzans(scena, nil, "REAL ODDS", wiersze)
 end)
 
@@ -482,7 +533,7 @@ forgeBtn.Activated:Connect(function()
 	if zajete then
 		return
 	end
-	local _, sztuk = Dane.szczescieWsadu(wsad())
+	local sztuk = Dane.sztukWsadu(wsad())
 	if sztuk < Dane.MIN then
 		return say("Add at least " .. Dane.MIN .. " ingredients")
 	end
@@ -496,14 +547,14 @@ forgeBtn.Activated:Connect(function()
 	-- SCENKA: okno znika, w świecie gra animacja kowala (sygnał ScenkaLosowania, KinoLosowania), bęben kręci się z boku
 	pokazOkno(false)
 	local kolory = {}
-	for i, rz in ipairs(Dane.Rzadkosci) do
+	for i, rz in ipairs(Dane.RzadkosciKuzni) do
 		if i > 1 then
 			table.insert(kolory, rz.kolor)
 		end
 	end
 	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, slot = w.przedmiot.slot, gui = gui, kolory = kolory })
 	local pula = {}
-	for _, rz in ipairs(Dane.Rzadkosci) do
+	for _, rz in ipairs(Dane.RzadkosciKuzni) do -- D-283: z Unique (bęben może na nim stanąć)
 		table.insert(pula, { id = rz.id, tekst = rz.nazwa, kolor = rz.kolor, ikona = KZ.Rzadkosc and KZ.Rzadkosc[string.lower(rz.id)] or nil })
 	end
 	local pola, wynik = L.polaBebna(pula, w.szanse, w.przedmiot.rzadkosc, 26)

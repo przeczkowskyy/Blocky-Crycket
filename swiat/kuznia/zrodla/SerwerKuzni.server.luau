@@ -15,9 +15,15 @@
 	(zwykły 1 + drugi z szansą, rzadki 2, strażnik 3), przegrana nic. Kodu walk nie zmieniamy.
 
 	ReplicatedStorage/Kuznia (RemoteFunction, tworzy ten skrypt; dziecko Scenka — RemoteEvent na scenki, etap 5):
-		InvokeServer("stan")                       → widok (katalog, składniki, granice, koszty, tabelaSzans, gwarancja,
-		                                              egzemplarze, tokeny, rybki …) — okno liczy szanse lokalnie
-		InvokeServer("szanse", kraina | nil, wsad) → { ok, kraina, szczescie, koszt, szanse, gwarancja? } | odmowa
+		InvokeServer("stan")                       → widok (katalog, składniki z pozycją, granice, koszty, szanse = stałe
+		                                              szanse z premią drzewka, unique %, gwarancja, poziom, egzemplarze,
+		                                              tokeny, rybki …)
+		InvokeServer("szanse", kraina | nil, wsad, slot?) → { ok, kraina, koszt, szanse, unique, gwarancja?, skladnik,
+		                                              pozycja, razem, szansaWyzej, podglad? = { id, nazwa, ikona, poziom,
+		                                              ile, szczebel, szczebli, nastepny?, nazwaNastepnego?, szansaWyzej } }
+		                                              | odmowa — D-283 (Karol 15.12.2026): bez szczęścia; najlepszy składnik
+		                                              wsadu wskazuje krainę (token i koszt) i przedmiot w puli, `podglad`
+		                                              (gdy podany slot) = co wypada przy rzucie Common (okno: „LIKELY”)
 		InvokeServer("wykuj", kraina, slot, wsad)  → { ok, przedmiot = { uid, id, nazwa, slot, kraina, rzadkosc,
 		                                              statystyki, ikona … }, nowy, rybki, tokeny } | odmowa
 		InvokeServer("zaloz", uid) / ("zdejmij", uid | slot) → { ok, zalozone, przedmiot? } | odmowa
@@ -222,6 +228,22 @@ end
 local function liczbaAtrybutu(gracz, nazwa, domyslna)
 	local v = gracz:GetAttribute(nazwa)
 	return if type(v) == "number" and v == v then math.floor(v) else domyslna
+end
+
+-- D-283 (Karol 15.12.2026): punkt zaczepienia drzewka gracza — atrybuty <D.szanse.drzewko.atrybut><rzadkość>
+-- (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego). Dziś drzewko ich nie pisze, więc premia = 0 (nil).
+local function premiaDrzewka(gracz)
+	local A = D.szanse.drzewko.atrybut
+	local w, jest = {}, false
+	for i = 2, #D.rzadkosci.kolejnosc do
+		local r = D.rzadkosci.kolejnosc[i]
+		local v = gracz:GetAttribute(A .. r)
+		if type(v) == "number" and v == v and v > 0 then
+			w[r] = v
+			jest = true
+		end
+	end
+	return if jest then w else nil
 end
 
 local function tokeny(gracz, st)
@@ -522,14 +544,11 @@ local function widok(gracz, st)
 	for _, Sk in D.skladniki do
 		local n = st.dane.skladniki[Sk.id]
 		if n then
-			table.insert(skladniki, { id = Sk.id, nazwa = Sk.nazwa, ile = n, szczescie = Sk.szczescie, kraina = Sk.kraina,
+			table.insert(skladniki, { id = Sk.id, nazwa = Sk.nazwa, ile = n, pozycja = Sk.pozycja, kraina = Sk.kraina,
 				ranga = Sk.ranga })
 		end
 	end
-	local tabela = {}
-	for _, w in D.szanse.tabela do
-		table.insert(tabela, { L = w[1], common = w[2], rare = w[3], epic = w[4], legendary = w[5] })
-	end
+	local szanse = L.szanseZGwarancja(D, L.szanseStale(D, premiaDrzewka(gracz)), L.gwarancja(D, st.dane))
 	local egzemplarze = {}
 	for _, e in st.dane.egzemplarze do
 		table.insert(egzemplarze, widokEgzemplarza(st, e))
@@ -544,8 +563,9 @@ local function widok(gracz, st)
 		rybki = liczbaAtrybutu(gracz, S.atrybutZlota, 0), tokeny = tokeny(gracz, st),
 		katalog = katalog, skladniki = skladniki,
 		granice = { min = G.min, max = G.max, sloty = G.sloty, stos = G.stos },
-		koszty = L.kopia(D.koszty.wykucie), tabelaSzans = tabela, gwarancja = L.gwarancja(D, st.dane),
-		unique = L.kopia(D.szanse.unique), mnoznikNizszejKrainy = D.mnoznikNizszejKrainy, krainy = krainy,
+		koszty = L.kopia(D.koszty.wykucie), szanse = okragle(szanse), unique = okragle(szanse).unique,
+		gwarancja = L.gwarancja(D, st.dane), pozycji = D.pozycji, wyzej = L.kopia(D.drabina.wyzej),
+		poziom = liczbaAtrybutu(gracz, S.atrybutPoziomu, 1), krainy = krainy,
 		egzemplarze = egzemplarze, zalozone = L.kopia(st.dane.zalozone),
 		sprzedaz = { maksNaRaz = D.sprzedaz.maksNaRaz, potwierdzOd = D.sprzedaz.potwierdzOd,
 			potwierdzOcenaOd = D.sprzedaz.potwierdzOcenaOd },
@@ -671,7 +691,8 @@ local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 	if pierwszaBron and slot ~= SLOT_BRONI and table.find(D.zakladki.WEAPONS, slot) then
 		slot = SLOT_BRONI
 	end
-	local ok, pl = L.plan(D, st.dane, klasa, kraina, slot, wsad, tokeny(gracz, st))
+	local ok, pl = L.plan(D, st.dane, klasa, kraina, slot, wsad, tokeny(gracz, st),
+		liczbaAtrybutu(gracz, S.atrybutPoziomu, 1), premiaDrzewka(gracz))
 	if not ok then
 		return odmowa(pl)
 	end
@@ -688,7 +709,7 @@ local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 	end
 	local r = if ziarno ~= nil then Random.new(ziarno) else los
 	local losy = {}
-	for i = 1, 5 + 2 * #D.statystyki do -- + losy statystyk dodatkowych i rozrzutu broni (Paweł 10.12.2026, D-269)
+	for i = 1, 6 + 2 * #D.statystyki do -- + losy statystyk dodatkowych i rozrzutu broni (D-269) i skoku szczebla (D-283)
 		losy[i] = r:NextNumber()
 	end
 	local nowe, e, nowy = L.wykonaj(D, st.dane, pl, wsad, losy, os.time())
@@ -703,15 +724,15 @@ local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 		samo = zalozSamo(gracz, st, e.uid)
 	end
 	questPostep(gracz, "wykucia", 1) -- D-280: questy
-	kontener:SetAttribute("OstatnieWykucie", string.format("%s:%s:%s:%s:L%s", gracz.Name, e.id, e.rzadkosc, e.kraina,
-		tostring(pl.szczescie)))
+	kontener:SetAttribute("OstatnieWykucie", string.format("%s:%s:%s:%s:P%s", gracz.Name, e.id, e.rzadkosc, e.kraina,
+		tostring(pl.pozycja)))
 	local okS, bladS = pcall(scenka, gracz, { miejsce = "kuznia", rzadkosc = e.rzadkosc, slot = D.przedmioty[e.id].slot },
 		punktKowala())
 	if not okS then
 		warn(P .. "scenka kuźni: " .. tostring(bladS))
 	end
 	return { ok = true, przedmiot = widokEgzemplarza(st, e), nowy = nowy, rybki = w.zloto, tokeny = tokeny(gracz, st),
-		koszt = pl.koszt, szczescie = pl.szczescie, gwarancja = pl.gwarancja, zalozonoSamo = samo }
+		koszt = pl.koszt, pozycja = pl.pozycja, szansaWyzej = pl.szansaWyzej, gwarancja = pl.gwarancja, zalozonoSamo = samo }
 end
 
 local function zaloz(gracz, st, uid)
@@ -1016,12 +1037,24 @@ local function prosba(gracz, akcja, a, b, c)
 		if a ~= nil and not napisOk(a, 16) then
 			return odmowa("zla_kraina")
 		end
-		local ok, o = L.ocena(D, st.dane, a, b)
+		local ok, o = L.ocena(D, st.dane, a, b, premiaDrzewka(gracz))
 		if not ok then
 			return odmowa(o)
 		end
-		return { ok = true, kraina = o.kraina, szczescie = o.szczescie, koszt = o.koszt, szanse = okragle(o.szanse),
-			gwarancja = o.gwarancja }
+		local sz = okragle(o.szanse)
+		local w = { ok = true, kraina = o.kraina, koszt = o.koszt, szanse = sz, unique = sz.unique, gwarancja = o.gwarancja,
+			skladnik = o.skladnik, pozycja = o.pozycja, razem = o.razem, szansaWyzej = o.szansaWyzej }
+		-- D-283: podgląd przedmiotu dla okna (slot opcjonalny; zły slot = bez podglądu, nie odmowa)
+		if napisOk(c, 16) and table.find(D.sloty, c) then
+			local pg = L.podglad(D, klasaGracza(gracz), c, a, b, liczbaAtrybutu(gracz, S.atrybutPoziomu, 1))
+			if pg then
+				local Pd = D.przedmioty[pg.przedmiot]
+				w.podglad = { id = pg.przedmiot, nazwa = Pd.nazwa, ikona = ikona(pg.przedmiot), poziom = Pd.poziom, ile = pg.ile,
+					szczebel = pg.szczebel, szczebli = pg.szczebli, szansaWyzej = pg.szansaWyzej, nastepny = pg.nastepny,
+					nazwaNastepnego = pg.nastepny and D.przedmioty[pg.nastepny].nazwa or nil }
+			end
+		end
+		return w
 	elseif akcja == "wykuj" then
 		if a ~= nil and not napisOk(a, 16) then
 			return odmowa("zla_kraina")
