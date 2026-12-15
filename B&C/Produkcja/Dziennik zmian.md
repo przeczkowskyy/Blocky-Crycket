@@ -23,6 +23,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Pułapka narzędzia:** `execute_luau` po zakończeniu przywraca typ kamery z chwili startu polecenia. Polecenie rozciągnięte przez koniec scenki zostawia kamerę nieruchomą — wygląda jak błąd gry, a nim nie jest (możliwe źródło zagadki ze strażnika w `KlientTeleportu`, 11.12).
 - Pliki: `src/client/WyklucieCandy.luau` (nowy), `src/client/JajkoKoroweClient.client.luau`, `src/server/JajkoKorowe.server.luau`, `swiat/jajka_candy/` (`eksport.py`, `wdroz.py`, `modele/`, `studio/`, `testy/`, PROJEKT.md), `assets/manifest.json`. Notatki: [[Playtest 2026-12-13 — uwagi Pawła]], [[Zadania]], `DOKUMENTACJA.md`.
 
+## 2026-12-16 ok. 00:10 · Claude Code u Pawła (Pustynia: skill budowania map i poprawki struktur pasa, runda 1)
+- **Paweł (czat):** „wykonaj poprawki, żeby było jak najlepiej… popraw struktury np. piramidę, skorzystaj z poradników/forów budowania map w Roblox, żeby wyrobić sobie skilla do takich map”. Pytanie Pawła „czy nie mamy 5 stref na pas, a nie 7?” — tak: 5 stref walki jak w Dżungli (Rolling Dunes, Whirl Flats, Cactus Canyon po 3 kojce, Sphinx Ruins z rzadkim, Hourglass Ring ze Strażnikiem); Oaza i przedbramie to strefy spokoju.
+- **Nowy skill `budowanie-map`** (`.claude/skills/budowanie-map/`): kompozycja pasa z oczu gracza na telefonie, przepisy na struktury z naszych brył (piramida, łuk, 5 sylwetek skał, zagroda, brama, posąg, kępy), antywzorce, budżet części, narzędzia `zblizenie.py` i `kontrast.py`, źródła (Creator Hub, DevForum, poradniki level designu).
+- **Poprawki szkicu (Fable, offline):** piramida od nowa (5 stopni z gzymsami, schody, portal, świątynka), Skalny Łuk jako półelipsa z 9 segmentów, 5 wariantów skał w kulisach, zagrody z obrzeżem (koniczyna), Whirl Flats przyciemnione (kontrast Traktu ΔL* 0,8 → 9,4), dopracowane Posągi Kotów, Iglica Soli, Kapliczka, filary Bramy. Nowy plik `swiat/pustynia_pas/struktury.py`.
+- **Liczby:** 9 348 → 9 441 części, kule 3 992 → 3 406; `sprawdz.py` 0 błędów. Plansza przed/po: `swiat/pustynia_pas/podglad/przed_po.jpg`.
+- Pliki: `swiat/pustynia_pas/*`, `.claude/skills/budowanie-map/*`. Notatki: [[Pustynia — plan krainy (propozycja)]].
+
 ## 2026-12-15 ok. 23:10 · Claude Code u Pawła (szkic pasa Pustyni w stylu Candy Sky — offline)
 - **Paweł (czat):** testerzy przeszli 3 krainy w ok. 1,5 h bez pakietów za Robux, więc na starcie ma być więcej krain; „ogarnij poradniki stylu map Candy Sky i zróbmy szkic pasa pustyni”, praca na modelu Fable.
 - **Styl:** zasady wyglądu map Candy Sky zebrane w `swiat/pustynia_pas/STYL_CANDY.md` (pastele, warstwowe mesy, okrągłe kępy, jasna droga, czytelne strefy).

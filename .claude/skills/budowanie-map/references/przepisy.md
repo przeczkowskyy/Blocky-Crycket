@@ -122,7 +122,7 @@ przed skalą:
   (B/E), grupa hoodoo albo nic — i **przerwa** (sam piasek + kępy) 10–20 st. Rytm linii nieba: wysoko–nisko–nisko–średnio.
 - **Duży–średni–mały = 1 : 0,6 : 0,35** w każdej grupie; grupy po 3 albo 5, ustawione w trójkąt, nie w linię równoległą do Traktu.
 - **Skala wysokości:** przód 0,6–1,0, drugi rząd 0,9–1,3, głąb 1,2–1,6 × wysokość bazowa — rośnie ku tyłowi i jest **jaśniejsza
-  i mniej nasycona** ku tyłowi (perspektywa powietrzna: `ton(s, kolor, f)` z f ≈ 0,7 w tle).
+  i mniej nasycona** ku tyłowi (perspektywa powietrzna: `mgla(s, kolor, t)` z `swiat/pustynia_pas/struktury.py`, t ≈ 0,3 w tle; `ton` przyciemnia).
 - **Kolor strefy:** każda strefa ma 2 dominujące kolory warstw (np. Dunes: ochra + koral; Canyon: koral + lila; Ruins:
   herbatnik + turkus jako akcent), nie całą tęczę `WARSTWY` w każdej mesie.
 - Kanciaste (bloki) i okrągłe (walce) mieszaj w proporcji ok. 1 : 2 — same walce wyglądają jak stos ciastek z puszki.

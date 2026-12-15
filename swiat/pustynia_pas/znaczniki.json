@@ -2567,38 +2567,39 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 9348,
+  "czesci": 9441,
   "na_odcinek": {
-   "Cactus Canyon": 2128,
-   "Arrival Oasis": 677,
-   "Rolling Dunes": 1726,
-   "Whirl Flats": 1645,
-   "Skalny Łuk": 108,
-   "Sphinx Ruins": 1133,
-   "Hourglass Ring": 815,
-   "przedbramie i Gate to the Peaks": 342,
-   "zapowiedź Gór (u 3756–3786)": 192,
-   "Kanał Oazy": 176,
-   "Solny Bród": 159,
-   "Schody Świątyni": 108,
-   "Brama Kotów": 139
+   "Cactus Canyon": 2145,
+   "Arrival Oasis": 660,
+   "Rolling Dunes": 1725,
+   "Whirl Flats": 1762,
+   "Skalny Łuk": 122,
+   "Sphinx Ruins": 1092,
+   "Hourglass Ring": 813,
+   "przedbramie i Gate to the Peaks": 333,
+   "zapowiedź Gór (u 3756–3786)": 201,
+   "Kanał Oazy": 168,
+   "Solny Bród": 153,
+   "Schody Świątyni": 105,
+   "Brama Kotów": 162
   },
   "na_grupe": {
-   "Teren": 503,
-   "Przejscia": 476,
+   "Teren": 738,
+   "Przejscia": 481,
    "Wejscie": 205,
-   "Punkty": 235,
+   "Punkty": 267,
    "Arena": 116,
-   "BramaGor": 96,
+   "BramaGor": 102,
    "Sciezka": 424,
    "Kojce": 247,
    "Domy": 167,
+   "Zagrody": 628,
    "Przedbramie": 38,
    "ZapowiedzGor": 99,
-   "Tlo": 298,
-   "Kulisy": 3479,
-   "Ozdoby": 1751,
-   "Detale": 1214
+   "Tlo": 483,
+   "Kulisy": 3135,
+   "Ozdoby": 1566,
+   "Detale": 745
   }
  }
 }

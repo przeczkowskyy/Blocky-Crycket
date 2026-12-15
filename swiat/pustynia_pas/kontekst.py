@@ -84,7 +84,12 @@ KOLORY_PUSTYNI = {
     "pu_zloto": "FFD24A",           # złoto słońca (plan), piasek klepsydry
     "pu_czerwien": "F0605A",        # paski namiotów (jak cukierki)
     "pu_biel": "FFFFFF",            # paski namiotów, kolce-kropki kaktusów
-    "pu_sol": "FDEDE6",             # niecka solna — różowawa biel (ciemniejsza od nieba)
+    "pu_sol": "EFD1CF",             # niecka solna — przyciemniona 15.12 (L* 86,2; było FDEDE6 = 94,8): Trakt L* 95,6 → ΔL* 9,4
+    "pu_sol_jasna": "FDEDE6",       # jasne kry i skorupa soli na ciemniejszej niecce
+    "pu_sol_zagroda": "E8B9C2",     # ziemia zagród Whirl Flats — przygaszony róż soli, o ok. 6 L* ciemniejszy od niecki
+    "pu_sol_brzeg": "E09BB0",       # zewnętrzny stopień brzegu zagród soli
+    "pu_piasek_brzeg": "DCAB6E",    # zewnętrzny stopień brzegu zagród Rolling Dunes
+    "pu_koral_brzeg": "E19585",     # zewnętrzny stopień brzegu zagród Cactus Canyon
     "pu_sol_roz": "F9CFDA",         # kryształy soli różowe
     "pu_sol_roz_ciemny": "F2A7BE",
     "pu_solanka": "F7B9CF",         # różowa solanka Solnego Brodu
@@ -231,6 +236,10 @@ class Pustynia(Pas):
         if pole_gry and abs(v) + r > self.pol + 1.5:
             return False
         if wys > 1.4 and self.min_pole("d_wezel", u, v, r) < PLAC_R + 0.6:
+            return False
+        # plac walki r 12 zostaje PUSTY (skill budowanie-map: najwyżej płaskie wzory) — także niskie drobiazgi (kępki,
+        # kwiatki, kamyki ≥ 0,5) stoją poza nim; płaskie łaty (kry, ślady wirów: wys < 0,5) mogą leżeć
+        if wys >= 0.5 and self.min_pole("d_wezel", u, v, r) < PLAC_R + 0.3:
             return False
         if wys > 0.45 and self.min_pole("d_sciezka", u, v, r) < sciezka_zapas:
             return False

@@ -30,7 +30,7 @@ czyta się w tym kadrze w 1 s, nie istnieje.
 - **Trzy plany, każdy innym językiem:**
   - przód (pole gry + skraj kulis): najwięcej detalu, ciepłe, nasycone pastele, małe rzeczy w skali gracza;
   - środek (drugi rząd kulis): średnie bryły, mniej drobiazgu, sylwetki wyraźne;
-  - tło (|v| 66–80 i dalekie tło): same sylwetki, jaśniejsze i mniej nasycone (perspektywa powietrzna, `ton(..., f≈0,7)`),
+  - tło (|v| 66–80 i dalekie tło): same sylwetki, jaśniejsze i mniej nasycone (perspektywa powietrzna: `mgla(s, kolor, t≈0,3)` z `swiat/pustynia_pas/struktury.py` — `ton` przyciemnia, nie rozjaśnia),
     bez cienia i kolizji.
 - **Rytm gęsto–pusto.** Na każde 2–3 gęste miejsca jedno „oddechowe” (czysty grunt, nisko). Pusta przestrzeń jest
   częścią kompozycji — bez niej detal się zlewa. Detal skupiaj **przy ścieżce, przejściach i landmarkach**, nie

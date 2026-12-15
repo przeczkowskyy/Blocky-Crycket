@@ -242,7 +242,7 @@ def generuj(ziarno=15):
         miejsca.kapliczka_sfinksa(s, K)
         miejsca.krag_klepsydry(s, K)
         miejsca.wielka_klepsydra(s, K)
-        miejsca.skalny_luk(s, K)
+        miejsca.skalny_luk(s, K, Z)
         miejsca.schody_swiatyni(s, K)
         miejsca.brama_kotow(s, K)
         miejsca.brama_gor(s, K)
@@ -250,6 +250,7 @@ def generuj(ziarno=15):
         miejsca.kanal_i_brod(s, K, Z)
         stat["kojce"] = miejsca.kojce(s, K, Z)
         miejsca.domy(s, K, Z)
+        stat["zagrody"] = miejsca.zagrody(s, K, Z)
         miejsca.przedbramie(s, K)
         miejsca.zapowiedz_gor(s, K, Z)
         kulisy.piramida(s, K)
@@ -263,6 +264,7 @@ def generuj(ziarno=15):
         stat["detale_traktu"], stat["lampiony"] = kulisy.detale_traktu(s, K, Z)
         stat["drobiazgi"] = kulisy.drobiazgi(s, K, Z)
         stat["zmarszczki"] = teren.zmarszczki(s, K)
+        stat["skorupa"] = teren.skorupa_soli(s, K)
     stat["wykonczenie"] = wykoncz_candy(s)
     return s, K, Z, P, stat
 
@@ -284,6 +286,10 @@ def main():
                                                        stat["tlo"], stat["sciany_wawozu"], stat["mosty"], stat["latawce"], stat["chmurki"]))
     print("DETALE: Trakt %d odcinków, przy Trakcie %d, lampiony %d par, w polu gry %d, zmarszczki %d, przegródki kojców %d"
           % (stat["trakt_odcinkow"], stat["detale_traktu"], stat["lampiony"], stat["drobiazgi"], stat["zmarszczki"], stat["kojce"]))
+    print("WARIANTY SKAŁ KULIS (lewa potem prawa strona, wzdłuż pasa): %s; wypełniacze przerw %d, bez miejsca %d"
+          % (ks.get("warianty", ""), ks.get("wypelniacz", 0), ks.get("bez_miejsca", 0)))
+    print("ZAGRODY: " + ", ".join("%s %d" % kv for kv in stat["zagrody"].items()) + "; skorupa soli %d krawędzi; Skalny Łuk: wznios spodu %s"
+          % (stat["skorupa"], getattr(K, "luk_wznios", "?")))
     print("OZDOBY PRZEGRÓD: " + ", ".join("%s %d" % kv for kv in stat["ozdoby"].items()))
     print("STYL CANDY: materiał gładki nadany %d częściom, przemalowane na kolory jasnego miasteczka: %d" % stat["wykonczenie"])
     znaczniki(s, K, os.path.join(TU, "znaczniki.json"), {"czesci": len(s.czesci), "na_odcinek": od, "na_grupe": gl})

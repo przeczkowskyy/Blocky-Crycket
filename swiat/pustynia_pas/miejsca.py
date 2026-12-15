@@ -19,7 +19,7 @@ if _REPO not in sys.path:
 
 from swiat.biom_las.lokacje import wspolne  # noqa: E402
 from swiat.las_pas.zasady import postaw  # noqa: E402
-from swiat.pustynia_pas import rosliny  # noqa: E402
+from swiat.pustynia_pas import rosliny, struktury  # noqa: E402
 from swiat.pustynia_pas.kontekst import D, ton  # noqa: E402
 from swiat.pustynia_pas.teren import Y_BRZEG, Y_POLANKA, Y_WODA, krazek, y_gruntu  # noqa: E402
 
@@ -445,7 +445,9 @@ def iglica_soli(s, K):
     rnd = K.rnd_punkty
     with s.grupa("Punkty/IglicaSoli"), s.uklad(pos=(u, 0.0, v)):
         with s.cechy(kolizja=False, cien=False):
-            krazek(s, "Kra soli", 0, Y_POLANKA + 0.04, 0, 5.0, 0.1, "pu_biel", ry=19.0)
+            krazek(s, "Kra soli", 0, Y_POLANKA + 0.04, 0, 5.6, 0.1, "pu_biel", ry=19.0)
+            s.walec("Iglica cokół", (0, 0.35, 0), 4.6, 0.9, "pu_sol_roz_ciemny", os="y", rot=(0, 23, 0))
+            s.walec("Iglica cokół", (0, 1.0, 0), 3.5, 0.7, "pu_sol_jasna", os="y", rot=(0, 51, 0))
         s.blok("Kryształ soli", (0, 9.6, 0), (2.8, 20.0, 2.8), "pu_sol_roz", rot=(0, 45, 0))
         with s.cechy(kolizja=False):
             with s.cechy(cien=False):
@@ -522,6 +524,9 @@ def kapliczka_sfinksa(s, K):
                 for q in (-1, 1):
                     s.kula("Posąg kota oko", (q * 0.85, 13.0, zn * 1.45), 0.7, "pu_turkus_jasny", "Neon")
                 s.kula("Posąg kota nos", (0, 12.3, zn * 1.6), 0.45, "pu_rozowy")
+                for q in (-1, 1):
+                    s.kula("Pralinka", (q * 3.6, 8.9, zn * 2.9), 1.1, "pu_rozowy")
+                    s.kula("Lukier kropla", (q * 1.9, 7.95, zn * 3.0), 0.9, "pu_smietana")
                 s.walec("Kapliczka słońce", (0, 16.2, -zn * 0.4), 0.9, 0.3, "pu_zloto", os="z")
                 s.blok("Kapliczka wejście", (0, 4.2, zn * 2.5), (2.6, 4.2, 0.5), "pu_jama")
                 s.blok("Znak słońca", (0, 7.2, zn * 2.65), (1.0, 1.0, 0.1), "neon_okno", "Neon", rot=(0, 0, 45))
@@ -645,27 +650,28 @@ def kanal_i_brod(s, K, Z):
         postaw(s, Z, bud)
 
 
-def skalny_luk(s, K):
-    """Skalny Łuk (u 3300–3316): dwa filary z warstw jak tort przy krawędziach otwarcia (|v| 16,5–24,7; 13,6 wys.),
-    na nich łuk z siedmiu skalnych segmentów nad Traktem (spód ≥ 13 — nad otwarciem i pod przelotem kamery), z kremową
-    polewą; od filarów ku ścianom i w kulisy warstwowe skały 6,5–13."""
+def skalny_luk(s, K, Z=None):
+    """Skalny Łuk (u 3300–3316) według przepisu skilla budowanie-map: półelipsa z 9 segmentów (rozpiętość 41, wznios
+    spodu ok. 13,6 → 0,33; spód nad całym otwarciem ≥ 12, zwornik ≥ 2 st pod torem kamery — wznios dobierany próbą na
+    zasadach), segmenty grubsze i szersze u stóp, kremowa polewa i krople lukru od strony nadchodzącego; stopy wrastają
+    w NIERÓWNE filary z przesuniętych warstw (lewy 4 warstwy, prawy 5) z nawisem i wspornikiem, u stóp rumosz; od
+    filarów ku ścianom skrzydła skał — lewe niższe (nad nim widać Pastelową Piramidę), prawe rośnie schodkami."""
     t = K.przejscia["skalny_luk"]
     rnd = K.rnd_przejscia
     uc = (t["u_od"] + t["u_do"]) / 2.0
-    warstwy = ((7.4, 3.2, "pu_koral"), (6.8, 2.8, "pu_ochra"), (7.0, 2.6, "pu_lila"), (6.2, 2.6, "pu_koral_jasny"), (6.6, 2.4, "pu_ochra_jasna"))
+    fil = {-1: ((7.2, 3.2, "pu_koral"), (7.0, 2.6, "pu_ochra"), (6.8, 2.4, "pu_koral_jasny"), (7.6, 2.2, "pu_lila")),
+           1: ((7.2, 3.0, "pu_koral"), (7.0, 2.8, "pu_lila"), (6.8, 2.4, "pu_ochra"), (7.4, 2.4, "pu_koral_jasny"), (7.8, 2.2, "pu_ochra_jasna"))}
     with s.grupa("Przejscia/SkalnyLuk"):
         for zn in (-1, 1):
-            vc = zn * 20.6
-            y = 0.0
-            for i, (w, h, kol) in enumerate(warstwy):
-                with s.cechy(kolizja=i < 3):
-                    s.blok("Skała warstwa", (uc + rnd.uniform(-0.3, 0.3), y + h / 2.0 - (0.4 if i == 0 else 0.0), vc),
-                           (9.0 - 0.5 * i, h + (0.8 if i == 0 else 0.06), w), kol, rot=(0, rnd.uniform(-5, 5), 0))
-                y += h
-            v = 24.0
+            struktury.filar_luku(s, rnd, uc, zn * 22.4, zn, fil[zn])
+            v = 26.6
+            k = 0
             while v < 46.0:
                 w = rnd.uniform(4.0, 5.4)
-                h = rnd.uniform(6.5, 9.5) if v < 38.0 else rnd.uniform(9.0, 13.0)
+                if zn < 0:
+                    h = rnd.uniform(5.6, 7.4) if v < 38.0 else rnd.uniform(7.0, 9.0)
+                else:
+                    h = min(13.0, 6.4 + 0.3 * (v - 26.0) + rnd.uniform(-0.8, 0.8))
                 kol = rnd.sample(("pu_koral", "pu_ochra", "pu_lila", "pu_koral_jasny"), 2)
                 vv = zn * (v + w / 2.0)
                 with s.cechy(kolizja=v < 39.0):
@@ -676,20 +682,23 @@ def skalny_luk(s, K):
                            rot=(0, rnd.uniform(-6, 6), 0))
                     with s.cechy(cien=False):
                         s.blok("Skała czapa", (uc, h + 0.2, vv), (7.6, 0.5, w * 0.98), "pu_smietana", rot=(0, rnd.uniform(-6, 6), 0))
-                        if rnd.random() < 0.5:
+                        if k % 2 == 0:
                             s.kula("Kaktus kula", (uc + rnd.uniform(-2, 2), h + 0.9, vv), rnd.uniform(1.2, 1.8), "pu_mieta")
                 v += w * 0.97
-        pts = [(-20.6, 14.4), (-13.5, 16.2), (-6.0, 17.2), (0.0, 17.5), (6.0, 17.2), (13.5, 16.2), (20.6, 14.4)]
-        kol = ("pu_koral", "pu_ochra", "pu_koral_jasny", "pu_koral_jasny", "pu_ochra", "pu_koral")
-        with s.cechy(kolizja=False):
-            for i, ((v1, y1), (v2, y2)) in enumerate(zip(pts, pts[1:])):
-                s.belka("Skała łuk", (uc, y1, v1), (uc, y2, v2), 2.6, kol[i], "SmoothPlastic", szer=7.0 - 0.4 * (i % 2))
-                with s.cechy(cien=False):
-                    s.belka("Skała czapa", (uc, y1 + 1.4, v1), (uc, y2 + 1.4, v2), 0.4, "pu_smietana", "SmoothPlastic", szer=7.3)
-            with s.cechy(cien=False):
-                for vv, d in ((5.5, 1.5), (9.0, 1.1), (17.0, 1.3)):
-                    s.kula("Kaktus kula", (uc + rnd.uniform(-1.5, 1.5), 18.2 - 0.02 * vv * vv, vv), d, "pu_mieta")
-                s.kula("Kwiat kaktusa", (uc, 19.05 - 0.02 * 5.5 * 5.5 + 0.2, 5.5), 0.6, "pu_rozowy")
+                k += 1
+        a, b = 20.5, 13.6
+        for b in (13.6, 13.2, 12.8, 12.4):
+            n0 = len(s.czesci)
+            szczyt = struktury.luk_skalny(s, rnd, uc, a=a, y_stopa=5.0, b=b)
+            if Z is None or Z.ok(s, n0):
+                break
+            del s.czesci[n0:]
+        K.luk_wznios = b
+        with s.cechy(kolizja=False, cien=False):
+            for vv, d in ((3.5, 1.6), (9.5, 1.1)):
+                y = 5.0 + b * math.sqrt(1.0 - (vv / a) ** 2) + 2.7 + 0.7
+                s.kula("Kaktus kula", (uc + rnd.uniform(-1.0, 1.0), y + d * 0.3, vv), d, "pu_mieta")
+            s.kula("Kwiat kaktusa", (uc, szczyt + 1.25, 3.5), 0.6, "pu_rozowy")
     for zn in (-1, 1):
         for v in range(18, 47, 4):
             K.zajmij(uc, zn * v, 5.2)
@@ -747,8 +756,25 @@ def brama_kotow(s, K):
     uc = (t["u_od"] + t["u_do"]) / 2.0
     with s.grupa("Punkty/PosagiKotow"):
         for pu, pv in t["posagi"]:
+            zn = 1 if pv > 0 else -1
             posag_kota(s, rnd, (pu, 0.0, pv), 1.0, 180.0)
-            K.zajmij(pu, pv, 3.0)
+            # cokół dwustopniowy (dolny stopień dłuższy wzdłuż pasa — w poprzek ogranicza go otwarcie przejścia) z gzymsem
+            s.blok("Posąg cokół", (pu, 0.45, pv + zn * 0.1), (6.4, 0.8, 4.1), "pu_herbatnik")
+            with s.cechy(kolizja=False, cien=False):
+                s.blok("Posąg gzyms", (pu, 2.02, pv + zn * 0.1), (4.5, 0.3, 4.2), "pu_smietana")
+                # para nie-kopia: lewy kot trzyma berło ze złotym słońcem, prawy pilnuje turkusowej kuli na postumencie
+                if zn < 0:
+                    s.walec("Posąg berło", (pu - 1.9, 5.4, pv + zn * 2.6), 0.22, 9.2, "pu_karmel", os="y")
+                    s.walec("Posąg słońce", (pu - 1.9, 10.6, pv + zn * 2.6), 1.3, 0.35, "pu_zloto", os="x")
+                    s.kula("Posąg słońce", (pu - 2.1, 10.6, pv + zn * 2.6), 1.0, "pu_zolty")
+                else:
+                    s.walec("Posąg postument", (pu - 2.2, 1.2, pv + zn * 2.7), 0.8, 2.4, "pu_kafel_krem", os="y")
+                    s.walec("Posąg postument", (pu - 2.2, 2.5, pv + zn * 2.7), 1.0, 0.3, "pu_turkus", os="y")
+                    s.kula("Posąg kula", (pu - 2.2, 3.5, pv + zn * 2.7), 1.9, "pu_turkus_jasny")
+                rosliny.kwiatki(s, rnd, (pu - 3.9, 0.0, pv + zn * 1.0), "pu_rozowy")
+            lampion(s, (pu - 4.2, 0.0, pv + zn * 3.4), 3.6)
+            K.zajmij(pu, pv, 3.4)
+            K.zajmij(pu - 3.6, pv + zn * 2.6, 2.2)
     with s.grupa("Przejscia/BramaKotow"):
         for zn in (-1, 1):
             murek(s, rnd, uc, 18.6, 38.0, zn, 1.2)
@@ -853,9 +879,9 @@ def domy(s, K, Z):
                         with s.cechy(kolizja=False, cien=False):
                             for r, y, kol in ((3.0, 0.33, "pu_sol_roz_ciemny"), (2.2, 0.35, "pu_biel"), (1.4, 0.37, "pu_sol_roz"), (0.6, 0.39, "pu_turkus_jasny")):
                                 krazek(s, "Krąg wiru", u, y, v, r, 0.06, kol, ry=0.0)
-                        for a in (40, 160, 280):
-                            aa = math.radians(a + rnd.uniform(-15, 15))
-                            rosliny.krysztal_soli(s, rnd, (u + 3.3 * math.cos(aa), 0.0, v + 3.3 * math.sin(aa)), 0.36, n=2, czubki=(a == 40), neon=True)
+                        for a in (0, 75, -75):                       # kryształki od strony ściany — poza placem walki r 12
+                            aa = math.radians(zn * 90 + a + rnd.uniform(-8, 8))
+                            rosliny.krysztal_soli(s, rnd, (u + 3.3 * math.cos(aa), 0.0, v + 3.3 * math.sin(aa)), 0.36, n=2, czubki=(a == 0), neon=True)
                     elif st["potwor"] == "Thorntail Scorpion":
                         with s.cechy(kolizja=False, cien=False):
                             krazek(s, "Jama otwór", u, 0.34, v - zn * 1.3, 1.3, 0.06, "pu_jama", ry=0.0)
@@ -876,6 +902,114 @@ def domy(s, K, Z):
                 with s.grupa("Domy/%s/%d" % (st["id"], i + 1)), s.cechy(kolizja=False, cien=False):
                     krazek(s, "Jama otwór", u, 0.34, v, 1.2, 0.06, "pu_jama", ry=0.0)
             K.zajmij(u, v, 4.2)
+
+
+# =========================================================================== zagrody: brzeg, kępy, płotek, znak
+def zagrody(s, K, Z):
+    """Wykończenie zagród walki (przepis skilla budowanie-map; krążki kładzie teren.polanki). Wszystko stoi POZA
+    placami walki r 12 (plac zostaje pusty): na brzegu płatów — 13,2 od węzłów — pierścień pralinek co 7–9 st (kule
+    i makaroniki na przemian, ≤ 1,2) z przerwami ok. 10 st tam, gdzie wchodzi Trakt; 4–5 kęp (≤ 1,5) w pasie 15–22 od
+    węzłów albo w środku zagrody przy Trakcie; poza brzegiem, pod ścianą po stronie dalszej od Traktu, płotek z 5
+    słupków-cukierków ze sznurem (wierzch 1,45) zakończony znakiem zagrody (7–9 wys., każda zagroda inny: totem /
+    chorągiew / tarcza z godłem potwora). Zwraca liczby."""
+    from swiat.pustynia_pas.kontekst import na_sciezce, v_sciezki
+    rnd = K.rnd_kojce
+    stat = {"pralinki": 0, "kepy": 0, "slupki": 0, "znaki": 0}
+    kol_pr = {"kulnica": ("pu_herbatnik", "pu_smietana", "pu_koral_jasny", "pu_herbatnik_jasny"),
+              "wirowisko": ("pu_biel", "pu_sol_roz_ciemny", "pu_lila_jasna", "pu_sol_jasna"),
+              "wawoz": ("pu_lila_jasna", "pu_smietana", "pu_ochra_jasna", "pu_mieta_jasna")}
+    kol_pl = {"kulnica": ("pu_czerwien", "pu_biel"), "wirowisko": ("pu_sol_roz_ciemny", "pu_biel"), "wawoz": ("pu_mieta", "pu_biel")}
+    typ0 = {"kulnica": 0, "wirowisko": 1, "wawoz": 2}
+    nr_w = {}
+    for st in K.strefy:
+        platy = getattr(K, "zagrody", {}).get(st["id"])
+        if not platy:
+            continue
+        pb = st["podbiom"]
+        cu, cv = st["srodek"]
+        g = "Zagrody/%s" % st["id"]
+        wezly = platy[1:]
+
+        def poza(u, v, zapas):
+            return all(math.hypot(u - qu, v - qv) >= qr + zapas for qu, qv, qr in wezly)
+        # --- pralinki na brzegu
+        i = 0
+        for pu, pv, r in wezly:
+            rr = r + 0.5
+            krok = rnd.uniform(6.8, 8.8) / rr
+            a = rnd.uniform(0, krok)
+            while a < 2 * math.pi - krok * 0.5:
+                u, v = pu + rr * math.cos(a), pv + rr * math.sin(a)
+                a += krok * rnd.uniform(0.9, 1.1)
+                if math.hypot(u - cu, v - cv) < 13.0 or any(math.hypot(u - qu, v - qv) < qr + 0.45 for qu, qv, qr in wezly if (qu, qv) != (pu, pv)):
+                    continue
+                if abs(v) > 35.3 or (na_sciezce(u) and abs(v - v_sciezki(u)) < 5.2) or not K.wolne(u, v, 0.9):
+                    continue
+
+                def bud(u=u, v=v, i=i):
+                    with s.grupa(g + "/Brzeg"), s.cechy(kolizja=False, cien=False):
+                        struktury.pralinka(s, rnd, (u, 0.2, v), i, kol_pr[pb])
+                if postaw(s, Z, bud):
+                    K.zajmij(u, v, 0.8)
+                    i += 1
+        stat["pralinki"] += i
+        # --- kępy: poza placami (≥ 12,6 od węzłów) i poza stopniami brzegu
+        wybrane = []
+        for _ in range(260):
+            if len(wybrane) >= 5:
+                break
+            u, v = rnd.uniform(cu - 31.0, cu + 31.0), rnd.uniform(-34.8, 34.8)
+            d = K.min_pole("d_wezel", u, v, 1.2)
+            if not 12.6 <= d <= 22.0 or any(math.hypot(u - a_, v - b_) < 9.0 for a_, b_ in wybrane):
+                continue
+            if not (poza(u, v, 2.6) or math.hypot(u - cu, v - cv) < 7.5):
+                continue
+            if not K.miejsce_ok(u, v, 1.3, 1.35, sciezka_zapas=1.0):
+                continue
+
+            def bud(u=u, v=v):
+                with s.grupa(g + "/Kepy"):
+                    struktury.kepa(s, rnd, (u, y_gruntu(K, u, v), v), pb)
+            if postaw(s, Z, bud):
+                K.zajmij(u, v, 1.4)
+                wybrane.append((u, v))
+        stat["kepy"] += len(wybrane)
+        # --- znak zagrody i płotek pod ścianą, poza brzegiem i placami
+        nr = nr_w.get(pb, 0)
+        nr_w[pb] = nr + 1
+        typ = (typ0[pb] + nr) % 3
+        zn0 = -1 if v_sciezki(cu) > 0 else 1
+        stoi = False
+        for zn in (zn0, -zn0):
+            for su in (-zn, zn):
+                zu, zv = cu + su * 27.8, zn * 32.6
+                if stoi or not poza(zu, zv, 3.2) or not K.miejsce_ok(zu, zv, 2.3, 9.0, kolizja=True):
+                    continue
+
+                def bud(zu=zu, zv=zv, zn=zn):
+                    with s.grupa(g + "/Znak"):
+                        struktury.znak_zagrody(s, rnd, (zu, 0.0, zv), typ, pb, ku=-zn)
+                if not postaw(s, Z, bud):
+                    continue
+                stoi = True
+                K.zajmij(zu, zv, 2.4)
+                stat["znaki"] += 1
+                slupki = []
+                for j in range(5):
+                    pu, pv = cu + su * (23.6 - 3.1 * j), zn * 34.8
+                    if poza(pu, pv, 2.0) and K.min_pole("d_wezel", pu, pv, 0.5) >= 12.3 and K.wolne(pu, pv, 0.7):
+                        slupki.append((pu, pv))
+                    elif slupki:
+                        break
+                if len(slupki) >= 2:
+                    def bud_p(slupki=slupki):
+                        with s.grupa(g + "/Plotek"):
+                            struktury.plotek(s, slupki, kol_pl[pb])
+                    if postaw(s, Z, bud_p):
+                        for pu, pv in slupki:
+                            K.zajmij(pu, pv, 0.8)
+                        stat["slupki"] += len(slupki)
+    return stat
 
 
 # =========================================================================== rekwizyty przegród
@@ -942,9 +1076,9 @@ def ozdoby(s, K, Z):
     n = _rozstaw(s, K, Z, rnd, g, 12, zu, 2.2, 5.0, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(1.0, 1.7), n=4, neon=rnd.random() < 0.35),
                  sciany=True)
     n += _rozstaw(s, K, Z, rnd, g, 16, zu, 0.9, 1.35, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(0.28, 0.36), n=3, czubki=rnd.random() < 0.5))
-    n += _rozstaw(s, K, Z, rnd, g, 16, zu, 1.6, 0.5, lambda p: krazek(s, "Kra soli", p[0], 0.31 + rnd.uniform(0, 0.03), p[2], rnd.uniform(1.0, 2.2), 0.06,
+    n += _rozstaw(s, K, Z, rnd, g, 16, zu, 1.6, 0.46, lambda p: krazek(s, "Kra soli", p[0], 0.31 + rnd.uniform(0, 0.03), p[2], rnd.uniform(1.0, 2.2), 0.06,
                                                                          rnd.choice(("pu_biel", "pu_smietana")), ry=rnd.uniform(5, 85)), zapas=1.0)
-    n += _rozstaw(s, K, Z, rnd, g, 10, zu, 2.4, 0.5, lambda p: _wir(s, rnd, p[0], p[2]), zapas=1.2)
+    n += _rozstaw(s, K, Z, rnd, g, 10, zu, 2.4, 0.46, lambda p: _wir(s, rnd, p[0], p[2]), zapas=1.2)
     n += _rozstaw(s, K, Z, rnd, g, 12, zu, 0.8, 0.5, lambda p: R.kamyki(s, rnd, p, 3, 1.0, ("pu_biel", "pu_sol_roz", "pu_sol_roz_ciemny")))
     n += _rozstaw(s, K, Z, rnd, g, 8, zu, 1.0, 1.3, lambda p: R.krzaczek(s, rnd, p, rnd.uniform(0.7, 1.0), ("pu_sol_roz", "pu_biel", "pu_koral_jasny")))
     n += _rozstaw(s, K, Z, rnd, g, 10, zu, 0.8, 0.9, lambda p: R.kwiatki(s, rnd, p, "pu_rozowy"))
@@ -1069,6 +1203,10 @@ def brama_gor(s, K):
                 s.blok("Filar bramy", (u, 14.9, zn * (pol + 1.2)), (3.6, 0.8, 3.0), "pu_turkus")
                 s.kula("Śnieg na murze", (u, 16.3, zn * (pol + 1.2)), 3.0, "pu_snieg")
                 s.blok("Filar pas", (u, 5.0, zn * (pol + 1.2)), (3.15, 0.7, 2.55), "pu_turkus_jasny")
+                s.blok("Filar cokół", (u, 1.2, zn * (pol + 1.5)), (4.0, 2.2, 2.9), "pu_ochra")
+                with s.cechy(cien=False):
+                    s.blok("Filar gzyms", (u, 2.5, zn * (pol + 1.6)), (4.4, 0.4, 3.1), "pu_smietana")
+                    s.blok("Kryształ lodu", (u, 18.3, zn * (pol + 1.2)), (1.3, 1.3, 1.3), "pu_turkus_jasny", "Neon", rot=(35, 45, 0))
                 lampion(s, (u - 2.6, 0.0, zn * (pol + 2.2)), 5.2)
         with s.cechy(kolizja=False):
             s.blok("Nadproże", (u, 13.6, 0.0), (2.6, 1.8, 2 * pol + 5.4), "pu_gora")

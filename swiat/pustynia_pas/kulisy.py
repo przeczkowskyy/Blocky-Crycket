@@ -23,7 +23,7 @@ if _REPO not in sys.path:
 from swiat.las_pas.kontekst import SZER_SCIEZKI, WIDOCZNA_SCIANA  # noqa: E402
 from swiat.las_pas.kulisy import ODCIEN, _losuj, bez_kolizji  # noqa: E402
 from swiat.las_pas.zasady import postaw  # noqa: E402
-from swiat.pustynia_pas import miejsca, rosliny  # noqa: E402
+from swiat.pustynia_pas import miejsca, rosliny, struktury  # noqa: E402
 from swiat.pustynia_pas.kontekst import D, ODCINKI_SCIEZKI, U_MAX, U_MIN, U_SCIANY, v_sciezki  # noqa: E402
 from swiat.pustynia_pas.teren import y_gruntu  # noqa: E402
 
@@ -58,6 +58,25 @@ ZESTAW = {
     "gory": {"przod": [(SOS, 1, (1.0, 1.4))], "krok": 7.0, "skraj": [], "drugi": [(SOS, 2), (BEZ, 1)], "glab": [(GOR, 1)],
              "wydma": "pu_snieg", "mesa": ("pu_gora", "pu_gora_lila", "pu_lod")},
 }
+# dwa dominujące kolory warstw skał na strefę (para), wysokość bazowa skał kulis (hb), akcent półek, wypełniacz przerw
+STREFA = {
+    "wejscie": (("pu_ochra", "pu_koral_jasny"), 12.0, "pu_smietana", [(PAL, 3), (BEZ, 2)]),
+    "kulnica": (("pu_ochra", "pu_koral"), 12.5, "pu_smietana", [(BEZ, 1)]),
+    "wirowisko": (("pu_sol_roz", "pu_lila"), 13.0, "pu_biel", [(KRY, 2), (BEZ, 2)]),
+    "wawoz": (("pu_koral", "pu_lila"), 19.0, "pu_smietana", [(BEZ, 1)]),
+    "ruiny": (("pu_herbatnik", "pu_ochra_jasna"), 14.0, "pu_turkus_jasny", [(KOL, 2), (BEZ, 1), (PAL, 1)]),
+    "krag": (("pu_lila", "pu_koral_jasny"), 15.0, "pu_smietana", [(BEZ, 2), (OBE, 1)]),
+    "przedbramie": (("pu_lila_jasna", "pu_ochra_jasna"), 13.0, "pu_smietana", [(SOS, 2), (BEZ, 1)]),
+    "gory": (("pu_gora", "pu_gora_lila"), 14.0, "pu_snieg", [(SOS, 1)]),
+}
+for _o, (_para, _hb, _akc, _wyp) in STREFA.items():
+    ZESTAW[_o].update(para=_para, hb=_hb, akcent=_akc, wypelniacz=_wyp, mesa=(_para[0], _para[1], _para[0], _para[1]))
+# rytm drugiego rzędu i głębi: D duża (A mesa-stół / D rozłupana, głąb), S średnia (B butte / E nawis, drugi rząd),
+# M mała (przed drugim rzędem), H grupa hoodoo, „-” przerwa 12–14 st (piasek, najwyżej niska wydma) — (rola, krok dalej)
+RYTM = (("D", 18.0), ("S", 13.0), ("M", 9.0), ("-", 14.0), ("H", 15.0), ("S", 13.0), ("-", 12.0), ("D", 18.0), ("H", 15.0), ("M", 9.0),
+        ("-", 14.0), ("S", 13.0))
+PIRAMIDA_BOK, PIRAMIDA_WYS, PIRAMIDA_RY = 36.0, 25.0, -20.0
+OKNO_PIRAMIDY = 50.0          # |u − u piramidy| po lewej: nic w kulisach wyższego niż połowa piramidy
 ZAMIAST = {"kanal_oazy": "wejscie", "solny_brod": "wirowisko", "skalny_luk": "wawoz", "schody_swiatyni": "ruiny", "brama_kotow": "ruiny",
            "brama_dzungli": "wejscie"}
 
@@ -93,11 +112,15 @@ def rzecz(s, rnd, rodzina, pos, k, z, lekka=False, rzad=0):
         r = (rnd.uniform(3.2, 4.2), rnd.uniform(5.0, 8.0), rnd.uniform(8.0, 12.0))[rzad] * (k if rzad == 0 else 1.0)
         rosliny.beza(s, rnd, pos, r, r * rnd.uniform(0.55, 0.85), z["wydma"], f)
         return r
-    if rodzina == MES:
-        r = (rnd.uniform(3.0, 3.7), rnd.uniform(4.4, 6.4), rnd.uniform(6.0, 9.0))[rzad] * (k if rzad == 0 else 1.0)
-        wys = (rnd.uniform(8.0, 13.0), rnd.uniform(12.0, 20.0), rnd.uniform(18.0, 30.0))[rzad]
-        rosliny.mesa_tort(s, rnd, pos, r, wys, warstwy=(3, 4, 4)[rzad] + (1 if wys > 22 else 0), kolory=z["mesa"], f=f, ozdoba=not lekka)
-        return r
+    if rodzina == MES:                                        # przód: mała skała z nawisem albo pojedynczy hoodoo
+        ku = 1.0 if pos[2] < 0 else -1.0
+        if rnd.random() < 0.5:
+            wys = rnd.uniform(7.0, 10.0) * k
+            struktury.skala_nawis(s, rnd, pos, wys * 0.8, wys, z["para"], ku=ku, kolizja=True, krople=not lekka)
+            return wys * 0.6
+        wys = rnd.uniform(8.0, 12.0) * k
+        struktury.hoodoo(s, rnd, pos, wys / 7.0, wys, z["para"], kolizja=True)
+        return wys / 4.5
     if rodzina == SKA:
         rosliny.skala_tort(s, rnd, pos, k, ry)
         return 2.6 * k
@@ -160,27 +183,28 @@ def _grupa(strona, u, rodzaj="Kulisy"):
 
 # =========================================================================== duże bryły kulis
 def piramida(s, K):
-    """Pastelowa Piramida schodkowa w głębi lewych kulis (plan: tlo_punkty): sześć stopni w pastelach z kremowymi
-    gzymsami, złoty szczyt, pasek schodów od frontu. Obrócona o 18° wokół pionu (przycinarka jej nie ściska).
-    Bez kolizji i cienia. 18 części."""
+    """Pastelowa Piramida w lewych kulisach (plan: tlo_punkty → u, v) według przepisu skilla budowanie-map
+    (struktury.piramida_candy): bok 36, pięć stopni do 25, ze świątynką ok. 33 — proporcja piramidy, nie wieży (plan
+    krainy mówi „bok 32, wys. 48”: przy podeście ≥ 0,7 × stopień tak smukła być nie może). Front ze schodami obrócony
+    o 20° ku wejściu do wąwozu (i przycinarka jej nie ściska). Ma „okno”: ściana wąwozu ma przed nią przerwę, a kulisy
+    po lewej w promieniu 50 st są niskie (kulisy._rytm, tlo). Bez kolizji."""
     t = K.P["tlo_punkty"][0]
-    u, v, wys, bok = t["u"], t["v"], t["wys"], t["bok"]
-    kol = ("pu_ochra_jasna", "pu_koral_jasny", "pu_lila_jasna", "pu_turkus_jasny", "pu_kafel_krem", "pu_rozowy")
-    n = 6
-    h = (wys - 4.0) / n
-    with s.grupa("Tlo/Piramida"), s.uklad(pos=(u, 0.0, v), obrot=(0, 18.0, 0)), s.cechy(kolizja=False, cien=False):
-        for i in range(n):
-            w = bok * (1.0 - i / float(n)) if i else bok
-            w = bok - (bok - 5.0) * i / (n - 1.0)
-            s.blok("Piramida stopień", (0, h * (i + 0.5) - (0.4 if i == 0 else 0), 0), (w, h + (0.8 if i == 0 else 0.06), w), kol[i])
-            s.blok("Piramida gzyms", (0, h * (i + 1) - 0.2, 0), (w + 0.9, 0.5, w + 0.9), "pu_smietana")
-        s.ostroslup("Piramida szczyt", (0, h * n, 0), 2.0, 2.0, 4.0, "pu_zloto")
-        s.blok("Piramida schody", (0, h * n / 2.0, bok * 0.29), (3.0, 0.5, math.hypot(h * n, bok / 2.0 - 2.5) + 1.0), "pu_smietana",
-               rot=(math.degrees(math.atan2(h * n, bok / 2.0 - 2.5)), 0, 0))
-    K.zajmij(u, v, bok * 0.72)
-    for du in (-10.0, 0.0, 10.0):
-        for dv in (-10.0, 0.0, 10.0):
-            K.zajmij(u + du, v + dv, 9.0)
+    u, v = t["u"], t["v"]
+    rnd = K.rnd_punkty
+    with s.grupa("Tlo/Piramida"), s.uklad(pos=(u, 0.0, v), obrot=(0, PIRAMIDA_RY, 0)):
+        wys, _, zf = struktury.piramida_candy(s, rnd, PIRAMIDA_BOK, PIRAMIDA_WYS)
+    K.piramida_wys = wys
+    K.zajmij(u, v, PIRAMIDA_BOK * 0.74)
+    sn, cs = math.sin(math.radians(PIRAMIDA_RY)), math.cos(math.radians(PIRAMIDA_RY))
+    for d in (17.0, 21.0, 25.0):
+        K.zajmij(u + d * sn, v + d * cs, 7.0)
+    # styk z gruntem: kępy kaktusów-kulek i kamyki przy rogach frontu
+    with s.grupa("Tlo/Piramida"), s.cechy(kolizja=False):
+        for q in (-1, 1):
+            x, z_ = q * (PIRAMIDA_BOK / 2.0 + 1.0), PIRAMIDA_BOK / 2.0 + 1.5
+            pu, pv = u + x * cs + z_ * sn, v - x * sn + z_ * cs
+            if abs(pv) > 38.8:
+                rosliny.kaktus_kulka(s, rnd, (pu, 0.0, pv), 0.9, male=2)
 
 
 def sciany_wawozu(s, K, Z):
@@ -189,20 +213,27 @@ def sciany_wawozu(s, K, Z):
     ścianą). Zwraca liczbę segmentów."""
     rnd = K.rnd_kulisy
     q = K.przegrody["wawoz"]
+    pir = K.P["tlo_punkty"][0]
     n = 0
     for zn in (-1, 1):
         u = q["u_od"] + 5.0
         while u < q["u_do"] - 4.0:
             dl = rnd.uniform(7.6, 9.2)
             v = zn * (43.6 + rnd.uniform(-0.8, 1.2))
+            if zn < 0 and pir["u"] - 27.0 < u < pir["u"] + 26.0:      # okno: przed piramidą ściany nie ma
+                u += dl * 0.5
+                continue
             if not K.wolne(u, v + zn * 1.6, 3.2):
                 u += dl * 0.5
                 continue
+            okno = zn < 0 and abs(u - pir["u"]) < OKNO_PIRAMIDY
             hh = [rnd.uniform(5.5, 7.0), rnd.uniform(4.5, 6.0), rnd.uniform(3.5, 5.5)]
-            if rnd.random() < 0.3:
+            if okno:
+                hh = [h * 0.86 for h in hh]                           # rama okna niższa niż połowa piramidy
+            elif rnd.random() < 0.3:
                 hh[2] += rnd.uniform(2.0, 4.0)
             i0 = rnd.randint(0, 2)
-            kol = (("pu_koral", "pu_ochra", "pu_lila"), ("pu_ochra", "pu_koral_jasny", "pu_koral"), ("pu_lila", "pu_koral", "pu_ochra_jasna"))[i0]
+            kol = (("pu_koral", "pu_lila", "pu_koral_jasny"), ("pu_lila", "pu_koral", "pu_lila_jasna"), ("pu_koral", "pu_koral_jasny", "pu_lila"))[i0]
 
             def bud(u=u, v=v, dl=dl, hh=hh, kol=kol, zn=zn):
                 with s.grupa(_grupa(zn, u) + "/Sciana"), s.cechy(kolizja=False):
@@ -213,8 +244,7 @@ def sciany_wawozu(s, K, Z):
                         y += h
                     with s.cechy(cien=False):
                         s.blok("Ściana polewa", (u, y + 0.2, v + zn * 1.0), (dl - 0.4, 0.5, 6.4), "pu_smietana", rot=(0, rnd.uniform(-4, 4), 0))
-                        for j in range(2):
-                            s.kula("Mesa kropla", (u + rnd.uniform(-0.4, 0.4) * dl, y - 0.2, v - zn * 1.9), rnd.uniform(1.3, 2.0), "pu_smietana")
+                        s.kula("Mesa kropla", (u + rnd.uniform(-0.4, 0.4) * dl, y - 0.2, v - zn * 1.9), rnd.uniform(1.3, 2.0), "pu_smietana")
                         if rnd.random() < 0.6:
                             d = rnd.uniform(1.6, 2.6)
                             s.kula("Kaktus kula", (u + rnd.uniform(-2, 2), y + 0.4 + d * 0.36, v + zn * rnd.uniform(0.0, 2.0)), d,
@@ -344,62 +374,197 @@ def kulisy(s, K, Z):
                 if postaw(s, Z, bud):
                     K.zajmij(u, v, 0.9)
                     stat["skraj"] += 1
-            u += rnd.uniform(4.2, 6.8)
-        # --- drugi rząd (|v| 47–55) i głąb (|v| 57–64): większe bryły bez kolizji
-        for nazwa, rzad, v0, v1, krok in (("srodek", 1, 47.0, 55.0, 10.5), ("glab", 2, 57.5, 64.0, 15.0)):
-            u = U_KULIS + rnd.uniform(0, 6)
-            while u < U_MAX - 9.0:
-                o, z = zestaw(K, u)
-                rodzina = _losuj(rnd, z["drugi" if rzad == 1 else "glab"])[0]
-                v = zn * rnd.uniform(v0, v1)
-                rr = {BEZ: (6.5, 10.0), MES: (5.4, 7.5), GOR: (5.8, 7.8)}.get(rodzina, (2.6, 2.6))[rzad - 1]
-                if (K.w_wodzie(u, rr * 0.6) and rodzina != PAL) or not K.wolne(u, v, rr * 0.8):
-                    u += krok * 0.5
-                    continue
-
-                def bud(u=u, v=v, rodzina=rodzina, z=z, zn=zn, rzad=rzad):
-                    n0 = len(s.czesci)
-                    with s.grupa(_grupa(zn, u)):
-                        rzecz(s, rnd, rodzina, (u, 0.0, v), rnd.uniform(1.0, 1.3), z, lekka=True, rzad=rzad)
-                    bez_kolizji(s, n0)
-                if postaw(s, Z, bud):
-                    K.zajmij(u, v, rr * 0.85)
-                    stat[nazwa] += 1
-                u += krok * rnd.uniform(0.8, 1.25)
+            u += rnd.uniform(5.4, 8.6)
+        # --- drugi rząd i głąb: skały w pięciu wariantach sylwetki, w rytmie z przerwami
+        _rytm(s, K, Z, zn, stat)
     return stat
 
 
+def _rytm(s, K, Z, zn, stat):
+    """Drugi rząd (|v| 46–56) i głąb (|v| 57–62) po jednej stronie: skały kulis w pięciu wariantach sylwetki
+    (struktury: A mesa-stół, B butte-schodki, C grupa hoodoo, D mesa rozłupana, E skała z nawisem) ustawiane w rytmie
+    RYTM — duża w głębi, średnia w drugim rzędzie, mała przed nią (trójkąt 1 : 0,6 : 0,35), grupa hoodoo, przerwa.
+    Dwa takie same warianty nigdy nie stoją obok siebie; kolory = para strefy; im dalej, tym jaśniej (mgła t 0,07 /
+    0,16). W oknie Pastelowej Piramidy skały są niskie. Bez kolizji."""
+    rnd = K.rnd_kulisy
+    pir = K.P["tlo_punkty"][0]
+    ku = -float(zn)
+    i = 0 if zn < 0 else 5
+    u = U_KULIS + rnd.uniform(2.0, 8.0)
+    ost, duza, sred, nh = None, rnd.choice("AD"), rnd.choice("BE"), 0
+    inny = {"A": "D", "D": "A", "B": "E", "E": "B"}
+    while u < U_MAX - 10.0:
+        rola, krok = RYTM[i % len(RYTM)]
+        i += 1
+        o, z = zestaw(K, u)
+        para, hb, akcent = z["para"], z["hb"], z["akcent"]
+        okno = zn < 0 and abs(u - pir["u"]) < OKNO_PIRAMIDY
+        if okno:
+            hb = min(hb, 10.5)
+        if o == "gory":
+            rodzina = GOR if rola in "DS" else SOS
+            v = zn * rnd.uniform(47.0, 62.0)
+            if K.wolne(u, v, 4.5):
+                def bud(u=u, v=v, rodzina=rodzina, z=z):
+                    n0 = len(s.czesci)
+                    with s.grupa(_grupa(zn, u)):
+                        rzecz(s, rnd, rodzina, (u, 0.0, v), rnd.uniform(1.0, 1.3), z, lekka=True, rzad=1)
+                    bez_kolizji(s, n0)
+                if postaw(s, Z, bud):
+                    K.zajmij(u, v, 4.5)
+                    stat["srodek"] += 1
+            u += krok * 0.7
+            continue
+        if rola == "-" or (rola == "M" and o == "wawoz"):
+            ile = 2 if o == "kulnica" else 1                  # Rolling Dunes: wydmy są tematem strefy
+            for j in range(ile):
+                rodzina = _losuj(rnd, z["wypelniacz"])[0]
+                rzad = 1 + j
+                uu = u + rnd.uniform(-3.0, 3.0) + 7.0 * j
+                v = zn * (rnd.uniform(47.5, 54.0) if rzad == 1 else rnd.uniform(57.5, 62.0))
+                rr = {BEZ: (6.5, 9.5)}.get(rodzina, (2.6, 2.6))[rzad - 1]
+                if (K.w_wodzie(uu, rr * 0.6) and rodzina != PAL) or not K.wolne(uu, v, rr * 0.8) or rnd.random() < 0.25:
+                    continue
+
+                def bud(uu=uu, v=v, rodzina=rodzina, z=z, rzad=rzad):
+                    n0 = len(s.czesci)
+                    with s.grupa(_grupa(zn, uu)):
+                        rzecz(s, rnd, rodzina, (uu, 0.0, v), rnd.uniform(1.0, 1.25), z, lekka=True, rzad=rzad)
+                    bez_kolizji(s, n0)
+                if postaw(s, Z, bud):
+                    K.zajmij(uu, v, rr * 0.85)
+                    stat["wypelniacz"] = stat.get("wypelniacz", 0) + 1
+            u += krok * rnd.uniform(0.9, 1.15)
+            continue
+        if rola == "D":
+            kand = [inny[duza], duza]
+        elif rola == "S":
+            kand = [inny[sred], sred]
+        elif rola == "M":
+            kand = [inny[sred], sred]
+        else:
+            kand = ["C", inny[sred], sred]                    # dwie grupy hoodoo obok siebie → zamiast drugiej skała średnia
+        war = next((c for c in kand if c != ost), kand[0])
+        if rola == "H" and war != "C":
+            rola = "S"
+        if rola == "D":
+            duza = war
+        elif rola == "S":
+            sred = war
+        dalej = 4.5 if o == "wawoz" else 0.0                  # za ścianą wąwozu skały stoją głębiej
+        if war == "A":
+            H = hb * rnd.uniform(0.95, 1.15)
+            wym = H * rnd.uniform(1.6, 1.9)
+            v, rr, t = zn * rnd.uniform(56.5, 59.5), wym * 0.36, 0.16
+        elif war == "D":
+            H = hb * rnd.uniform(1.35, 1.6)
+            wym = H * rnd.uniform(0.36, 0.42)
+            v, rr, t = zn * rnd.uniform(56.5, 59.5), wym * 1.25, 0.16
+        elif war == "C":
+            H = hb * rnd.uniform(0.95, 1.25)
+            wym = H / rnd.uniform(7.0, 9.0)
+            nh += 1
+            ile = 5 if nh % 3 == 0 else 3
+            v, rr, t = zn * (rnd.uniform(49.5, 53.5) + dalej), wym * (4.6 if ile == 5 else 3.0), 0.07
+        elif rola == "M":
+            H = hb * rnd.uniform(0.42, 0.52)
+            wym = H * (0.5 if war == "B" else 1.0)
+            v, rr, t = zn * rnd.uniform(45.5, 48.0), max(2.4, wym * 0.9), 0.05
+        elif war == "B":
+            H = hb * rnd.uniform(1.0, 1.3)
+            wym = H * rnd.uniform(0.36, 0.44)
+            v, rr, t = zn * (rnd.uniform(48.5, 53.0) + dalej), wym * 1.15, 0.07
+        else:
+            H = hb * rnd.uniform(0.8, 1.0)
+            wym = H * rnd.uniform(0.75, 0.9)
+            v, rr, t = zn * (rnd.uniform(48.5, 53.0) + dalej), wym * 0.75, 0.07
+        uu = None
+        for du, dv in ((0.0, 0.0), (5.0, 0.0), (0.0, 3.5), (-4.0, 2.0), (5.0, 4.5), (9.0, 1.5)):
+            if abs(v + zn * dv) + rr * 0.6 < 67.5 and not K.w_wodzie(u + du, rr * 0.5) and K.wolne(u + du, v + zn * dv, rr * 0.62):
+                uu, v = u + du, v + zn * dv
+                break
+        if uu is None:
+            stat["bez_miejsca"] = stat.get("bez_miejsca", 0) + 1
+            u += krok * 0.6
+            continue
+
+        def bud(uu=uu, v=v, war=war, rola=rola, H=H, wym=wym, t=t, para=para, akcent=akcent, ile=(ile if war == "C" else 0)):
+            with s.grupa(_grupa(zn, uu)):
+                p = (uu, 0.0, v)
+                if war == "A":
+                    struktury.mesa_stol(s, rnd, p, wym, H, para, t, ku=ku, krople=False)
+                elif war == "D":
+                    struktury.mesa_rozlupana(s, rnd, p, wym, H, para, t, ku=ku)
+                elif war == "C":
+                    struktury.hoodoo_grupa(s, rnd, p, wym, H, para, t, n=ile, ku=ku)
+                elif war == "B":
+                    struktury.butte_schodki(s, rnd, p, wym, H, para, t, lekka=(rola == "M"), ku=ku, akcent=akcent)
+                else:
+                    struktury.skala_nawis(s, rnd, p, wym, H, para, t, ku=ku, krople=(rola != "M"))
+        if postaw(s, Z, bud):
+            K.zajmij(uu, v, rr * 0.75)
+            stat["glab" if rola == "D" else "srodek"] += 1
+            stat["warianty"] = stat.get("warianty", "") + war
+            ost = war
+        u += krok * rnd.uniform(0.9, 1.15)
+
+
 def tlo(s, K, Z):
-    """Sylwetki za kulisami (|v| 66–79), bez kolizji i cienia: wyblakłe mesy (same warstwy i polewa) i wielkie wydmy
-    w kolorach jaśniejących ku horyzontowi — z przelotu kamery nie widać pustki za pasem. Zwraca liczbę."""
+    """Sylwetki za kulisami (|v| 66–87), bez kolizji i cienia, w wersji „lekkiej” (same bryły): na przemian mesa-stół,
+    wydma, butte-schodki i mesa rozłupana — nigdy dwie takie same obok siebie; kolory = para strefy zmieszana w 40 %
+    z mgłą nieba (tło jaśniejsze i mniej nasycone niż kulisy). W oknie Pastelowej Piramidy same wydmy. Zwraca liczbę."""
     rnd = K.rnd_tlo
+    pir = K.P["tlo_punkty"][0]
+    cykl = ("A", "W", "B", "D", "W", "A", "B", "W", "D")
     n = 0
-    kolory_mes = (("pu_tlo_koral", "pu_tlo_ochra", "pu_tlo_lila"), ("pu_tlo_lila", "pu_tlo_koral", "pu_niebo_2"),
-                  ("pu_tlo_ochra", "pu_niebo_1", "pu_tlo_koral"))
     for zn in (-1, 1):
         u = U_KULIS + rnd.uniform(0, 8)
+        i = 0 if zn < 0 else 4
         while u < U_MAX - 12.0:
-            o, _ = zestaw(K, u)
-            mesa = rnd.random() < (0.75 if o in ("wawoz", "ruiny", "krag") else 0.45)
-            r = rnd.uniform(7.0, 10.0) if mesa else rnd.uniform(10.0, 14.0)
+            o, z = zestaw(K, u)
+            war = cykl[i % len(cykl)]
+            i += 1
+            if zn < 0 and abs(u - pir["u"]) < OKNO_PIRAMIDY - 6.0:
+                war = "W"
+            if war == "A":
+                H = rnd.uniform(15.0, 20.0)
+                wym = H * rnd.uniform(1.7, 2.0)
+                r = wym * 0.36
+            elif war == "B":
+                H = rnd.uniform(24.0, 34.0)
+                wym = r = rnd.uniform(6.5, 8.5)
+            elif war == "D":
+                H = rnd.uniform(22.0, 30.0)
+                wym = rnd.uniform(6.5, 8.0)
+                r = wym * 1.25
+            else:
+                H, wym = 0.0, rnd.uniform(10.0, 14.0)
+                r = wym
+            if o == "gory":
+                r = rnd.uniform(7.0, 10.0)
             v = zn * rnd.uniform(66.0, 87.0 - r - 1.5)
             if not K.wolne(u, v, r * 0.7):
                 u += 8.0
                 continue
 
-            def bud(u=u, v=v, r=r, mesa=mesa, o=o, zn=zn):
+            def bud(u=u, v=v, r=r, war=war, H=H, wym=wym, o=o, z=z, zn=zn):
                 with s.grupa(_grupa(zn, u, "Tlo")), s.cechy(kolizja=False, cien=False):
+                    p = (u, 0.0, v)
                     if o == "gory":
-                        miejsca.gora_lody(s, rnd, (u, 0.0, v), r, r * rnd.uniform(2.6, 3.4))
-                    elif mesa:
-                        rosliny.mesa_tort(s, rnd, (u, 0.0, v), r, rnd.uniform(24.0, 38.0), 4, rnd.choice(kolory_mes), tlo=True)
+                        miejsca.gora_lody(s, rnd, p, r, r * rnd.uniform(2.6, 3.4))
+                    elif war == "A":
+                        struktury.mesa_stol(s, rnd, p, wym, H, z["para"], 0.4, lekka=True, ku=-zn)
+                    elif war == "B":
+                        struktury.butte_schodki(s, rnd, p, wym, H, z["para"], 0.4, lekka=True, ku=-zn)
+                    elif war == "D":
+                        struktury.mesa_rozlupana(s, rnd, p, wym, H, z["para"], 0.4, lekka=True, ku=-zn)
                     else:
-                        rosliny.beza(s, rnd, (u, 0.0, v), r, r * rnd.uniform(0.6, 0.9),
-                                     rnd.choice(("pu_niebo_1", "pu_tlo_ochra", "pu_niebo_2")) if o != "wirowisko" else "pu_sol", czubek=False)
+                        rosliny.beza(s, rnd, p, wym, wym * rnd.uniform(0.6, 0.9),
+                                     rnd.choice(("pu_niebo_1", "pu_tlo_ochra", "pu_niebo_2")) if o != "wirowisko" else "pu_sol_jasna", czubek=False)
             if postaw(s, Z, bud):
                 K.zajmij(u, v, r * 0.8)
                 n += 1
-            u += rnd.uniform(15.0, 24.0)
+            u += rnd.uniform(16.0, 24.0)
     return n
 
 
@@ -472,7 +637,7 @@ def detale_traktu(s, K, Z):
     return n, nl
 
 
-def drobiazgi(s, K, Z, ile=185):
+def drobiazgi(s, K, Z, ile=120):
     """Kępki, kwiatki, kamyki i małe krzaczki w polu gry (poza Traktem i pętlami; niskie, więc mogą stać przy placach
     walki). Dobór według przegrody. Zwraca liczbę."""
     rnd = K.rnd_drobiazgi

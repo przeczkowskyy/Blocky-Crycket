@@ -46,8 +46,9 @@ PLAMY = [
     (1850.0 + D, 1880.0 + D, "Plama piasku", "pu_piasek", "pu_piasek_cien"),        # przedbramie
     (1880.0 + D, 1906.0 + D, "Plama śniegu", "pu_snieg", "pu_lod"),                 # zapowiedź Gór
 ]
-POLANKI = {"kulnica": ("pu_piasek_cien", "pu_piasek_ciemny"), "wirowisko": ("pu_sol_roz", "pu_sol_roz_ciemny"),
-           "wawoz": ("pu_koral_jasny", "pu_koral")}
+# zagrody: (ziemia — o ton ciemniejsza od gruntu strefy, ΔL* ≥ 5; brzeg; zewnętrzny stopień brzegu — najciemniejszy)
+POLANKI = {"kulnica": ("pu_piasek_cien", "pu_piasek_ciemny", "pu_piasek_brzeg"), "wirowisko": ("pu_sol_zagroda", "pu_sol_roz_ciemny", "pu_sol_brzeg"),
+           "wawoz": ("pu_koral_jasny", "pu_koral", "pu_koral_brzeg")}
 TROPY = {"kulnica": "pu_piasek_ciemny", "wirowisko": "pu_sol_roz_ciemny", "wawoz": "pu_koral", "ruiny": "pu_ochra_ciemna"}
 
 
@@ -125,31 +126,38 @@ def wody(s, K):
             if abs(v) < 7.5:
                 continue
             krazek(s, "Kra soli", rnd.uniform(a - 1.0, b + 1.0), Y_WODA + 0.1, v, rnd.uniform(0.9, 2.2), 0.08,
-                   rnd.choice(("pu_biel", "pu_sol", "pu_smietana")), ry=rnd.uniform(5, 85))
+                   rnd.choice(("pu_biel", "pu_sol_jasna", "pu_smietana")), ry=rnd.uniform(5, 85))
 
 
 def polanki(s, K):
-    """Polanki pod kojcami: okrągła wyspa r 27 z ciemniejszym brzegiem (krążki) i dwoma–trzema „bąblami” na obwodzie —
-    piasek w cieniu pod skarabeuszami, różowa sól pod wirami, koral pod skorpionami; pod Sfinksem posadzka ruin.
-    Oaza i przedbramie mają plamę trawy / jasnego piasku."""
+    """Zagrody pod kojcami (przepis „zagroda / plac walki” ze skilla budowanie-map). Obrys to „koniczyna”: po jednym
+    krążku na każdy węzeł pętli (r ≥ 12,7 — cały plac walki r 12 leży NA ziemi zagrody, a brzeg tuż za nim) i krążek
+    środka; dwa płaty na skosach są większe (r 14–15), w każdej zagrodzie inne — obrys nierówny, nie koło. Każdy płat
+    to trzy krążki schodkowo (r + 1,6 / + 0,8 / r, wierzchy 0,12 / 0,20 / 0,28) w kolorach coraz ciemniejszych ku
+    zewnątrz — widać krawędź zagrody; ziemia zagrody ciemniejsza od gruntu strefy (ΔL* ≥ 5). Pod Sfinksem posadzka
+    ruin. Oaza i przedbramie mają plamę trawy / jasnego piasku. Płaty zapisane w K.zagrody[id] (pierwszy = środek) —
+    pralinki, kępy, płotek i znak dokłada miejsca.zagrody."""
     rnd = K.rnd_teren
-    for st in K.strefy:
+    K.zagrody = {}
+    for nr, st in enumerate(K.strefy):
         cu, cv = st["srodek"]
         if st["podbiom"] == "ruiny":
             posadzka_ruin(s, K, st)
             continue
-        k_w, k_b = POLANKI[st["podbiom"]]
+        k_w, k_b, k_z = POLANKI[st["podbiom"]]
+        skosy = [i for i, (wu, wv) in enumerate(st["trasa"]) if abs(wu - cu) > 6.0 and abs(wv - cv) > 6.0]
+        duze = (skosy[nr % len(skosy)], skosy[(nr + 1 + nr // 2) % len(skosy)]) if skosy else ()
+        platy = [(cu, cv, 12.5)]
+        for i, (wu, wv) in enumerate(st["trasa"]):
+            r = rnd.uniform(14.2, 15.0) if i in duze else rnd.uniform(12.7, 13.2)
+            r = min(r, 35.9 - abs(wv), 32.0 - abs(wu - cu))
+            platy.append((wu, wv, r))
+        K.zagrody[st["id"]] = platy
         with s.grupa("Teren/Polanki/%s" % st["id"]), s.cechy(kolizja=False, cien=False):
-            krazek(s, "Polanka brzeg", cu, Y_BRZEG, cv, 28.6, 0.2, k_b, ry=rnd.uniform(8, 80))
-            krazek(s, "Polanka", cu, Y_POLANKA, cv, 27.0, 0.2, k_w, ry=rnd.uniform(8, 80))
-            _zapisz_krazek(K, cu, cv, 27.0, Y_POLANKA)
-            for i in range(3):
-                a = math.radians(rnd.choice((35, 145, 215, 325)) + rnd.uniform(-12, 12))
-                r = rnd.uniform(5.0, 8.0)
-                u, v = cu + 25.0 * math.cos(a), cv + 25.0 * math.sin(a)
-                v = max(-36.0 + r, min(36.0 - r, v))
-                krazek(s, "Polanka brzeg", u, Y_BRZEG, v, r + 1.3, 0.2, k_b, ry=rnd.uniform(8, 80))
-                krazek(s, "Polanka", u, Y_POLANKA, v, r, 0.2, k_w, ry=rnd.uniform(8, 80))
+            for dr, y, kol in ((1.6, 0.12, k_z), (0.8, 0.20, k_b), (0.0, Y_POLANKA, k_w)):
+                for u, v, r in (platy if not dr else platy[1:]):
+                    krazek(s, "Polanka brzeg" if dr else "Polanka", u, y, v, r + dr, y - 0.02, kol, ry=rnd.uniform(8, 80))
+            for u, v, r in platy:
                 _zapisz_krazek(K, u, v, r, Y_POLANKA)
     with s.grupa("Teren/Polanki/wejscie"), s.cechy(kolizja=False, cien=False):
         # trawa oazy: zielone krążki wokół stawu, namiotu i stanowiska jajka
@@ -216,8 +224,9 @@ def trakt(s, K, Z):
                 szer = SZER_SCIEZKI + rnd.uniform(0.2, 0.6)
                 pa, pb = (u0 - 0.6, y, v_sciezki(u0)), (u1 + 0.6, y, v_sciezki(u1))
                 kamien = u0 >= u_plyty
+                sol = (u0 + u1) / 2.0 > 1206.0 + D and (u0 + u1) / 2.0 < 1424.0 + D     # Solny Bród i Whirl Flats: szersze obrzeże
                 with s.cechy(kolizja=False, cien=False):
-                    wstega(s, "Trakt obrzeże", (pa[0], Y_OBRZEZE, pa[2]), (pb[0], Y_OBRZEZE, pb[2]), szer + 1.4, 0.3,
+                    wstega(s, "Trakt obrzeże", (pa[0], Y_OBRZEZE, pa[2]), (pb[0], Y_OBRZEZE, pb[2]), szer + (2.6 if sol else 1.4), 0.3,
                            "pu_ochra_ciemna" if kamien else "pu_piasek_ciemny")
                 with s.cechy(cien=False):
                     wstega(s, "Trakt płyty" if kamien else "Trakt", pa, pb, szer, 0.3,
@@ -286,11 +295,11 @@ def tropy(s, K):
                 krazek(s, "Bruzda", a[0], Y_TROP - 0.002, a[1], 1.2, 0.06, kol, ry=0.0)
 
 
-def zmarszczki(s, K, ile=56):
+def zmarszczki(s, K, ile=44):
     """Zmarszczki piasku: płaskie łukowate kreski z dwóch odcinków, w poprzek wiatru (wzdłuż v), na piasku pola gry —
     najwięcej w Rolling Dunes; w niecce solnej zamiast nich pęknięcia soli (jasne kreski w trzy strony). Zwraca liczbę."""
     rnd = K.rnd_teren
-    wagi = {"kulnica": 3.0, "wawoz": 1.6, "wejscie": 1.2, "wirowisko": 2.2, "krag": 0.8}
+    wagi = {"kulnica": 3.0, "wawoz": 1.6, "wejscie": 1.2, "krag": 0.8}      # niecka solna: skorupa_soli zamiast zmarszczek
     n = 0
     with s.grupa("Teren/Zmarszczki"), s.cechy(kolizja=False, cien=False):
         for _ in range(ile * 8):
@@ -316,4 +325,44 @@ def zmarszczki(s, K, ile=56):
                 wstega(s, "Zmarszczka", (u, Y_ZMARSZCZKA, v - dl), (u + wyg, Y_ZMARSZCZKA, v), 0.3, 0.26, kol)
                 wstega(s, "Zmarszczka", (u + wyg, Y_ZMARSZCZKA, v), (u, Y_ZMARSZCZKA, v + dl), 0.3, 0.26, kol)
             n += 1
+    return n
+
+
+def skorupa_soli(s, K, ile=8):
+    """Sześciokątne pęknięcia skorupy solnej w Whirl Flats: `ile` łat po 3–4 sześciokąty o boku 3,4–4,6 ze wspólnymi
+    krawędziami (jasne grzbiety soli na przyciemnionej niecce, ΔL* ≈ 9), płaskie (wierzch 0,30), bez kolizji i cienia;
+    krawędzie na Trakcie pominięte. Łaty rozłożone równo wzdłuż przegrody (po dwie na kojec, po obu stronach Traktu).
+    Zwraca liczbę krawędzi."""
+    rnd = K.rnd_teren
+    q = K.przegrody["wirowisko"]
+    n = 0
+    s3 = math.sqrt(3.0)
+    with s.grupa("Teren/SkorupaSoli"), s.cechy(kolizja=False, cien=False):
+        for k in range(ile):
+            a = rnd.uniform(3.4, 4.6)
+            u = q["u_od"] + (q["u_do"] - q["u_od"]) * (k + 0.5) / ile + rnd.uniform(-6.0, 6.0)
+            v = (1 if k % 2 else -1) * rnd.uniform(11.0, 27.0)
+            obr = math.radians(rnd.uniform(0, 60))
+            srodki = [(0.0, 0.0), (s3 * a * math.cos(math.radians(30)), s3 * a * math.sin(math.radians(30))),
+                      (s3 * a * math.cos(math.radians(-30)), s3 * a * math.sin(math.radians(-30)))]
+            if k % 3 == 0:
+                srodki.append((3.0 * a, 0.0))
+            kraw = {}
+            for cx, cz in srodki:
+                w = [(cx + a * math.cos(math.radians(60 * j)), cz + a * math.sin(math.radians(60 * j))) for j in range(6)]
+                for p1, p2 in zip(w, w[1:] + w[:1]):
+                    klucz = tuple(sorted(((round(p1[0], 2), round(p1[1], 2)), (round(p2[0], 2), round(p2[1], 2)))))
+                    kraw[klucz] = (p1, p2)
+            for p1, p2 in kraw.values():
+                pp = []
+                for x, z in (p1, p2):
+                    x -= 1.5 * a
+                    pp.append((u + x * math.cos(obr) - z * math.sin(obr), v + x * math.sin(obr) + z * math.cos(obr)))
+                (x1, z1), (x2, z2) = pp
+                xm, zm = (x1 + x2) / 2.0, (z1 + z2) / 2.0
+                if max(abs(z1), abs(z2)) > 36.0 or K.min_pole("d_sciezka", xm, zm, a / 2.0 + 0.3) < 0.9 or K.w_wodzie(xm, 1.0) \
+                        or not (q["u_od"] + 1.0 < xm < q["u_do"] - 1.0):
+                    continue
+                wstega(s, "Skorupa soli", (x1, Y_ZMARSZCZKA, z1), (x2, Y_ZMARSZCZKA, z2), 0.3, 0.2, "pu_sol_jasna")
+                n += 1
     return n

@@ -40,7 +40,7 @@ Wzór użycia: `swiat/pustynia_pas/` (pierwsza kraina rysowana od razu w tym sty
 
 ## Budżet i zasady pasa (sprawdza `sprawdz.py`)
 - Ok. 9 000 części w długim projekcie (twardo 12 000), ok. 4 900–5 200 w krótkiej mapie; kolizja ≤ 25 % części;
-  półprzezroczyste ≤ 30. Kule: styl potrzebuje ich dużo (Pustynia 3 992) — do zmierzenia na telefonie.
+  półprzezroczyste ≤ 30. Kule: styl potrzebuje ich dużo (Pustynia 3 406 po poprawkach struktur, wcześniej 3 992) — do zmierzenia na telefonie.
 - Plac walki: nic wyższego niż 1,6 w promieniu 12 od węzła; ścieżka: nic na wys. 0,6–7; otwarcie przejścia: nic
   powyżej jego progu aż do 12; pętla potworów: 2 st luzu; tor kamery: 2 st luzu; części w |v| ≤ 90, spód ≥ −4.
 - Grunt płaski (wierzch 0), różne kolory na płaszczyznach co najmniej 0,02 od siebie (migotanie).
