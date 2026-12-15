@@ -182,5 +182,20 @@ obszarze bezpiecznym (wcięcie z boku, pasek gestów na dole). Zasady od teraz:
 - Próba: `testy/proba_krola.py <wyniki> --bez-filmu --pomin --zrzuty-scenki` — P01 pierwsza scenka bez SKIP i potem
   „widział”, P02 druga scenka: SKIP ≥ 44 pkt w obszarze bezpiecznym, P03 SKIP kończy scenkę w ok. 1 s (brama otwarta,
   król zniknął, kamera Custom, postać wolna, bez przelotu), P04 konsola czysta. 15.12.2026: iPhone 14 12/12 OK,
-  Galaxy A06 12/12 OK. (W próbie druga scenka gra przy otwartych już wrotach — haczyk „reset” nie zamyka skrzydeł — więc
+  Galaxy A06 12/12 OK. (W próbie druga scenka gra przy otwartych już wrotach — haczyk „reset” nie zamykał skrzydeł, naprawione 16.12.2026, punkt P05 — więc
   w ujęciu ze zdaniem o kotce skrzydło zasłania lewą część kadru; u gracza scenka gra tylko przy zamkniętej bramie.)
+
+## Telefon: cząsteczki i reset próby (16.12.2026, noc)
+
+- **Cząsteczki na małym ekranie:** `KotScenki` liczy mnożnik z krótszego boku ekranu (`Kot.skalaCzastek()`:
+  `ViewportSize` / 600, najmniej 0,55, od 600 pkt — tablet, komputer — 1, czyli bez zmian). Telefon w poziomie
+  (ok. 340–390 pkt) dostaje ok. 0,57–0,65: tyle razy mniej iskier (`Kot.ileCzastek(n)`) i mniejsze o ok. 15–25 %
+  (`Kot.rozmiarCzastek()` = 0,4 + 0,6 × mnożnik — łagodniej, żeby iskry nie zniknęły). Dotyczy iskier i dymu króla
+  (`KrolBramy`: klucz w dłoni, złapany klucz, dziurka kłódki, znikanie króla), iskier pękającej kłódki (`ScenkaBramy`,
+  22 części — losowania zostają te same, mniej części powstaje) i scenek bram krain (`swiat/bramy_krain`, kopia
+  `KotScenki`). Cel: mniej przesłoniętego klucza i kota na 6-calowym ekranie i mniej rysowania na słabym telefonie.
+- **Haczyk próby „reset” zamyka skrzydła:** haczyk serwera zamykał bramę tylko w stanie gracza, a `odswiez()` u klienta
+  skrzydła wyłącznie otwiera — w drugim przebiegu scenki (`proba_krola.py --pomin`) lewe skrzydło stało otwarte.
+  Nowy haczyk klienta `SterowanieKlienta` „reset” (tylko w blokach prób) ustawia skrzydła na zamknięte i odświeża
+  bramę; `proba_krola.py` woła go po resecie serwera i sprawdza w nowym punkcie **P05** (kąt obu skrzydeł = kąt sprzed
+  pierwszej scenki).

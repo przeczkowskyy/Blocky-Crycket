@@ -2489,3 +2489,12 @@ Gra: bc
 
 Szczegóły: [[Kuźnia — składnik wybiera przedmiot (D-283)]]. Dotyczy danych setów Pawła (katalogi zbroi, premie setów). Zdanie agenta (D-114): (a) — prosta zmiana danych, a gracz widzi postęp w krainie także w zbroi. Zmienię zdanie, jeśli sety mają różnić się stylem, a nie siłą — wtedy (b).
 **Odpowiedź:**
+
+## 235. Paweł: karty petów ×2 i ×3 na telefonie za drobne?
+- Po wykluciu ×2 i ×3 karty petów mają na telefonie 8–11 pkt (Galaxy A06) i 10–13 pkt (iPhone 14). Za drobne są premia i pigułka „CHANCE”.
+- Pojedyncza karta jest już na telefonie o 1/3 większa (14–19 pkt). Trzy karty w rzędzie nie mają miejsca, żeby urosnąć.
+- (a) na telefonie przy ×2 i ×3 karta bez premii i bez „CHANCE”, tylko nazwa i rzadkość (premię widać w oknie petów); (b) karty po kolei, jedna duża na raz; (c) zostaje.
+Gra: bc
+
+Szczegóły: pomiar w Device Simulator, noc 16.12.2026 (`src/client/WyklucieCandy.luau` → `karta()`; zrzut w raporcie panelu „Telefon — noc”). Zdanie agenta (D-114): (a) — w tej chwili gracz patrzy na pety, a nazwa i rzadkość czytają się od razu; (b) wydłuża scenkę ×3 o kilka sekund przy każdym otwarciu. Zmienię zdanie, jeśli Paweł chce, żeby premia była widoczna od razu w scence — wtedy (b).
+**Odpowiedź:**

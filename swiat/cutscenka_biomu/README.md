@@ -222,3 +222,8 @@ gestów (wcześniej `IgnoreGuiInset` dawał obszar bezpieczny i z boku prześwit
 w `CutscenkaBiomuNapisy` (DeviceSafeInsets). Kąt kamery trasy jest ustawiony pod 16:9: na węższym ekranie (tablet 4:3)
 `katEkranu` poszerza pionowy kąt, żeby w poziomie było widać tyle co na 16:9. `BramaKinoNapisy` (napisy scenki bramy)
 też nie jest chowany z HUD-em.
+
+## Cząsteczki (16.12.2026, noc)
+
+Przelot nie tworzy własnych cząsteczek (tylko kamera, pasy, napisy, mgła pasa i ryk strażnika) — zmniejszanie iskier
+na telefonie dotyczy scenek bram (`swiat/brama_klodka`, `swiat/bramy_krain`), które go poprzedzają.

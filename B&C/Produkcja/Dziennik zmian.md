@@ -6,6 +6,25 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 00:45 · Claude Code u Karola (noc: telefon — jajko, questy, cząsteczki)
+- Zlecenie Karola z 15.12: „Tak optymalizuj telefon również” — reszta uwag po „Telefon dalej”. Sprawdzone w Device Simulator (Galaxy A06, iPhone 14, iPad 9). Zmiany są w Studio i na GitHubie, jeszcze nie w wydaniu.
+- **Pliki Pawła w porozumieniu (D-280, komentarze „Karol 16.12, noc, telefon”).** Przed zmianą sprawdzona historia i prace: Paweł ostatnio zmieniał je 15.12 o 23:47 (jajka Candy), jego praca „jajka-candy” była zamknięta.
+- **Scenka jajka:**
+  - pasy, ściemnienie, linie skupienia, konfetti, winieta i błysk sięgają krawędzi ekranu, także pod wcięciem. Nowe GUI `KinoJajkaTlo` i `KinoJajkaWierzch` mają `ScreenInsets None`; napisy, dymki i pole kliknięć zostają w obszarze bezpiecznym;
+  - pojedyncza karta peta po wykluciu jest na telefonie o 1/3 większa, w tych samych proporcjach. Na Galaxy A06 premia ma 14 pkt (było 11), pigułki 17 (było 13); na iPhone 14 premia 17, pigułki 19. iPad i komputer bez zmian;
+  - przebieg scenki się nie zmienił. Pasek HATCHING i hasła mają 18–40 pkt;
+  - **zostaje:** karty przy ×2 i ×3 mają na telefonie 8–13 pkt i nie mają miejsca, żeby urosnąć — pytanie 235 do Pawła.
+- **Okno questów, lewa kolumna na telefonie:** DAILY i GOALS mają 18 pkt (było 13). TRACKED i „New quests in” mają 15–16 pkt w dwóch wierszach (wcześniej ok. 8). iPad i komputer mają układ z makiety.
+- **Cząsteczki w scenkach bram:** na ekranie, którego krótszy bok ma mniej niż 600 pkt, iskier jest mniej i są mniejsze (Galaxy A06 0,56, iPhone 14 0,65 liczby; rozmiar 0,74–0,79). Dotyczy iskier i dymu króla, iskier kłódki i scenek bram krain. Komputer (okno Studio 748 pkt wysokości) i tablet bez zmian. Przelot krainy (`swiat/cutscenka_biomu`) nie ma własnych cząsteczek.
+- **Próba króla:** haczyk „reset” zamyka teraz skrzydła bramy u klienta — w drugim przebiegu skrzydło nie stoi już otwarte (nowy punkt P05).
+- **Próby:**
+  - jajko ×1 i ×3 oraz questy: Galaxy A06 i iPhone 14, a jajko także na iPadzie 9; konsola bez błędów;
+  - `proba_krola.py --pomin` na iPhone 14: 13/13;
+  - `proba_krola.py --bramy-krain` na iPhone 14: 16/16;
+  - `test_brama.py` 26/26, `test_bramy_krain.py` 8/8.
+  Gry nie publikowałem.
+- Pliki: `src/client/JajkoKoroweClient.client.luau`, `src/client/WyklucieCandy.luau`, `src/client/OknoQuestowClient.client.luau`, `swiat/brama_klodka` (`KotScenki`, `KrolBramy`, `ScenkaBramy`, `KlientBramy`, `testy/proba_krola.py`, README), `swiat/bramy_krain` (`ScenkaKrainy`, README), `swiat/cutscenka_biomu/README.md`. Notatki: [[Zadania]], [[Pytania otwarte]] (235).
+
 ## 2026-12-16 ok. 00:30 · Claude Code u Karola (noc: kuźnia po wczorajszej zmianie — podgląd, pigułki, strzałka, angielskie nazwy)
 - **Zlecenie (Karol, noc):** dopracować kuźnię po wczorajszej zmianie „składnik wybiera przedmiot”. Pliki Pawła zmienione w porozumieniu (D-280, D-283), z dopiskiem „Karol 16.12, noc”.
 - **Podgląd przy zakładce WEAPONS:** u Wojownika serwer losuje broń albo tarczę, a okno obiecywało tylko miecz. Teraz są dwa wiersze z ikonami, np. „50% PICKET FENCE SWORD” i „50% BARREL LID”. Gdy gracz nie ma jeszcze broni w ręku, zostaje jeden wiersz z bronią, bo pierwsze wykucie zawsze daje broń. Serwer w odpowiedzi `szanse` podaje teraz listę `podglady`.

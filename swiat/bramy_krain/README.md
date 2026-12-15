@@ -110,3 +110,10 @@ po prawdziwej walce scenka zaczyna się dopiero po powrocie kamery do krainy.
 - czy w pakietach krain zastąpić znikanie wrót tą sekwencją na stałe (dziś to nakładka, którą można zdjąć jednym kontenerem).
 - (klucz od strażnika: wg ustalenia Karola z sesji 30.11 — propozycja D-205 — klucza nie ma, brama otwiera się sama
   po strażniku, razem z przelotem krainy; ten przebieg jest wdrożony od 1.12.2026.)
+
+## Telefon: cząsteczki (16.12.2026, noc)
+
+Iskry scenki (`ScenkaKrainy.iskry`: klucz wypada ze strażnika, ląduje, łapa, dziurka, otwarcie) i blask klucza w locie
+(`blaskKlucza`, 22 na s) na małym ekranie: mniej i mniejsze według `Kot.skalaCzastek()` z `KotScenki`
+(`swiat/brama_klodka/README.md`, „Telefon: cząsteczki i reset próby”); od 600 pkt krótszego boku (tablet, komputer) bez
+zmian. Przy starszej kopii `KotScenki` bez tych funkcji mnożnik 1.
