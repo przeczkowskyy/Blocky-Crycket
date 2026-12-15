@@ -1861,3 +1861,12 @@ Gra: bc
 - **Pula:** na start sztuki Lasu; po odblokowaniu Bagna dochodzą sztuki Bagna, po Dżungli — Dżungli. Szanse rzadkości bez zmian (D-271).
 - **Zmienia:** szczegół D-271 (szkatułki krain). Reszta D-271 zostaje (33 sztuki, oceny, łączenie duplikatów).
 - **Robocze, do strojenia przy balansie:** cena (propozycja agenta: cena najwyższej odblokowanej krainy z dzisiejszej tabeli) i darmowa sakwa od Strażników (pytanie 216) — jedna, ta sama sakwa.
+
+### D-282 Poradnik obowiązkowy dla nowych graczy; jajka bez blokady przed kuźnią; król „King Acorn”
+✅ zatwierdzona · gra / poradnik / pierwsze minuty · 2026-12-15 · źródło: Karol na czacie z agentem 15.12 ok. 20:05, odpowiedź na pytania agenta po wydaniu 1365 · zdecydował: Karol 2026-12-15
+Gra: bc
+- **Poradnik obowiązkowy:** „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze przedmioty, misje i pety właśnie na nim zdobywa.” Przycisk SKIP TUTORIAL znika z gry. Zmienia część D-280 („przycisk pomiń”).
+- **Jajka bez blokady:** „gracz może mieć pety przed pierwszym wykuciem. Czemu nie, skoro taki jego play style.” Ogólnej blokady jajek przed pierwszym wykuciem nie ma.
+- **Imię króla:** „Imie króla git” — król przy bramie zostaje „King Acorn” (wyjątek od postaci bez imion z D-274).
+- **Łup kowala przed pierwszym wykuciem:** pytanie odpada — każdy nowy gracz przechodzi poradnik, a w nim łup kowala jest wstrzymany do kuźni.
+- **Uwaga agenta (D-114), zgoda z poprawką:** bez przycisku pominięcia błąd jednego kroku zamknąłby nowego gracza na zawsze, więc poradnik dostaje ciche zabezpieczenie: krok, który długo się nie kończy, kończy się sam z nagrodą i poradnik idzie dalej (bez przycisku dla gracza). Zmienię zdanie, jeśli pomiar lejka po wydaniu pokaże, że nikt nie utyka.

@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 20:15 · Claude Code u Karola (D-282: poradnik obowiązkowy; dalej telefon)
+- Karol po wydaniu 1365: „gracz może miec pety przed pierwszym wykuciem… Poradnik jest obowiązowy, nie da się go pominąć… Imie króla git. Tak optymalizuj telefon również.” Zapisane jako **D-282** (zdecydował: Karol 2026-12-15): bez SKIP TUTORIAL, jajka bez blokady przed kuźnią, król „King Acorn”, pytanie o łup kowala przed kuźnią odpada. Uwaga agenta (D-114): ciche zabezpieczenie kroku, który się zaciął.
+- [[Zadania]]: zamknięte pytanie o jajko i łup przed kuźnią (szczęście początkującego zostaje jak jest); dwa nowe zadania — poradnik obowiązkowy i telefon dalej. [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]]: trzy pytania zamknięte.
+- Od Pawła od wydania: pety Bagna i Dżungli w stylu Candy Sky (w Studio zgodne z repozytorium, pójdą w następnym wydaniu), filmy petów, plan Pustyni i pytanie 232 (Paweł: testerzy przeszli trzy krainy w ok. 1,5 h, Pustynia od startu, najpierw szkic pasa).
+
 ## 2026-12-15 · Claude Code u Pawła (plan Pustyni — propozycja)
 - Paweł: „zaprojektuj kolejną krainę, pustynię — nic nie buduj, tylko opis…”. Nowa notatka [[Pustynia — plan krainy (propozycja)]]: Sunpan Dunes (robocza „Piaski Pod Patelnią”), 6 stref pasa, 5 potworów (Scarab Roller, Sandwhirl, Thorntail Scorpion, rzadki Sandstone Sphinx, Hourglass Guardian z fazami klepsydry) z umiejętnościami silnika, klipami walki (atak, umiejętność, trafienie, unik, upadek, wiwat) i łupem; bronie, tarcze, legendy, zbroje, składniki, pety Desert Egg, struktury i budżet, kolejność prac. Nic nie zbudowane. Pytanie 232 (kiedy budować); link w [[Biomy — zarys siedmiu kolejnych]].
 
