@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T18:56:16+01:00",
+ "aktualizacja": "2026-12-15T19:03:25+01:00",
  "prace": [
   {
    "id": "jajka-candy",
@@ -31,31 +31,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pety-bagna-dzungli-candy",
-   "tytul": "Pety Bagna i Dzungli w stylu Candy Sky",
-   "stan": "w_toku",
-   "etap": "modele i efekty gotowe, czekam na koniec wydania przed wgraniem",
-   "start": "2026-12-15T18:33:46+01:00",
-   "koniec_szacowany": "2026-12-15T19:50:00+01:00",
-   "aktualizacja": "2026-12-15T18:56:16+01:00",
-   "obszary": [
-    "model:palkus",
-    "model:nenufarek",
-    "model:wazeczka",
-    "model:ognik",
-    "model:perlowa_wydra",
-    "model:ananasik",
-    "model:leniwczyk",
-    "model:tukanik",
-    "model:posazek",
-    "model:jaguarek",
-    "studio:PetyLasuCandyPodglad",
-    "swiat/pety_proba"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
