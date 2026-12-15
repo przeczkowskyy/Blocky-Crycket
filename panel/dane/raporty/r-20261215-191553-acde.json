@@ -1,0 +1,17 @@
+{
+ "id": "r-20261215-191553-acde",
+ "tytul": "Pustynia — plan czwartej krainy (propozycja)",
+ "opis_md": "**Plan czwartej krainy — Pustynia „Sunpan Dunes” (propozycja, nic nie zbudowane).** Pełny plan: `B&C/Gra/Pustynia — plan krainy (propozycja).md`.\n\n- **Strefy:** Arrival Oasis (jajko, Kamień Powrotu) → Rolling Dunes → Whirl Flats → Cactus Canyon → Sphinx Ruins → Hourglass Ring → Brama do Gór. Poziomy 45–65.\n- **Potwory:**\n  - Scarab Roller (Wojownik, pancerz, toczy kulę piasku);\n  - Sandwhirl (Mag, podpala, bariera);\n  - Thorntail Scorpion (Zwiadowca, trucizna i ogłuszenie);\n  - rzadki Sandstone Sphinx (kot-posąg, który się budzi);\n  - Strażnik Klepsydry (dwie fazy po przekręceniu klepsydry).\n  - Każdy ma pełny zestaw animacji walki, umiejętności z obecnego silnika i łup.\n- **Przedmioty:** 12 broni, tarcze, 3 legendy, zbroje, 5 składników, Sun Gem do portalu, pety Desert Egg (Cactuskin, Fennec Pup, Camel Calf, Sun Scarab, Little Sphinx).\n- **Pytanie 232:** kiedy budować. Agent poleca „Update 1” po wydaniu. Budowa to ok. 2–3 tygodnie pracy agentów.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T19:15:53+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "B&C/Gra/Pustynia — plan krainy (propozycja).md",
+   "etykieta": "Plan Pustyni"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}

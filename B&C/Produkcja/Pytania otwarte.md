@@ -2462,3 +2462,12 @@ Gra: bc
 
 Szczegóły: jedna liczba w `swiat/bizuteria/ustawienia.json` (`krainy.*.waga` albo sposób liczenia ceny). Zdanie agenta (D-114): (a) — gracz po nowej krainie ma czuć, że sakwa się poprawiła, a stare sztuki dalej wypadają. Zmienię zdanie, jeśli przy balansie D-280 sakwa okaże się za mocnym źródłem statystyk.
 **Odpowiedź:**
+
+## 232. Paweł, Karol: Pustynia przed wydaniem czy jako Update 1?
+- Plan czwartej krainy gotowy: [[Pustynia — plan krainy (propozycja)]] (strefy, 5 potworów z animacjami walki, łup, przedmioty, pety, struktury).
+- Budowa to ok. 2–3 tygodnie pracy agentów (najwięcej: modele).
+- (a) jako „Update 1: Desert” po wydaniu; (b) przed wydaniem; (c) najpierw tylko plan pasa i pilot jednego potwora.
+Gra: bc
+
+Szczegóły: Zdanie agenta (D-114): (a) — wydanie trzech krain (D-280, ok. 6 h) jest w przygotowaniu, a nowa kraina tuż po starcie to sprawdzony powód powrotu graczy; (c) można zacząć od razu, bo nic nie blokuje. Zmienię zdanie, jeśli testerzy przechodzą trzy krainy szybciej niż w 3 h — wtedy (b).
+**Odpowiedź:**

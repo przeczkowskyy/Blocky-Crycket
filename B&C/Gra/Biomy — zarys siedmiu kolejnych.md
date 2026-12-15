@@ -29,6 +29,7 @@ Bagno: Rechotek (Zwiadowca), Bulgotnik (Mag), Kłodokłap (Wojownik), rzadka Rop
 - Odpowiedzi zbiera raport w panelu „Bagno jako pas — plan do akceptacji”.
 
 ## Powiązane
+- [[Pustynia — plan krainy (propozycja)]] — pełny plan Pustyni (15.12.2026)
 - [[Biom Las]]
 - [[Rejestr decyzji]] (D-059, D-060, D-061, D-069, D-075, D-076, D-077)
 - [[Klocki — Blender i Roblox]]

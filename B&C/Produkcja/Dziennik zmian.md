@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (plan Pustyni — propozycja)
+- Paweł: „zaprojektuj kolejną krainę, pustynię — nic nie buduj, tylko opis…”. Nowa notatka [[Pustynia — plan krainy (propozycja)]]: Sunpan Dunes (robocza „Piaski Pod Patelnią”), 6 stref pasa, 5 potworów (Scarab Roller, Sandwhirl, Thorntail Scorpion, rzadki Sandstone Sphinx, Hourglass Guardian z fazami klepsydry) z umiejętnościami silnika, klipami walki (atak, umiejętność, trafienie, unik, upadek, wiwat) i łupem; bronie, tarcze, legendy, zbroje, składniki, pety Desert Egg, struktury i budżet, kolejność prac. Nic nie zbudowane. Pytanie 232 (kiedy budować); link w [[Biomy — zarys siedmiu kolejnych]].
+
 ## 2026-12-15 wieczór · Claude Code u Karola (publikacja wersji 1365: poradnik dla nowych graczy, questy, scenki na telefonie)
 - **Opublikowane:** wersja 1365 ze znacznikiem `2026-12-15 19:04:37 wydanie, publikacja`, potem próby przywrócone (kontrola w Studio zgodna). `publikacja_bc --sprawdz`: wszystkie pakiety gotowe; 22 zmienione skrypty `src/` w Studio zgodne z HEAD (porównanie przed wydaniem).
 - **W wydaniu:**
