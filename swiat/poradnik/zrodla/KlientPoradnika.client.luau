@@ -15,12 +15,12 @@
 		6. przejście do następnego celu (druga runda 14.12, Karol: „żebym się teleportował… zamiast chodzić”): po kroku,
 		   gdy nie ma scenek, okien ani wyskoków, zasłona się ściemnia, serwer stawia postać przy celu (przodem do niego),
 		   kamera staje za plecami, zasłona się rozjaśnia. Krok „krol”: tylko gdy król jest dalej niż D.skok.krol_min.
-	7. SKIP TUTORIAL (D-280, Karol 15.12): mały przycisk pod linijką celu, okno potwierdzenia (KEEP GOING / SKIP); po
-	   SKIP serwer kończy poradnik (gracz zostaje z tym, co ma), a król znika.
+	Bez SKIP TUTORIAL (D-282, Karol 15.12: „Poradnik jest obowiązowy, nie da się go pominąć”); krok, który bardzo długo
+	się nie kończy, kończy po cichu serwer (ciche zabezpieczenie) — klient dostaje po prostu następny krok.
 	Wszystko chowa się na czas scenek i walk (kamera nie Custom, ekran walki, wybór klasy, pasy kinowe bramy) i gdy HUD
-	jest schowany. Klient → serwer: "gotowy", "plansza", "pozegnanie", "pomin", "skok" (położenie króla przy kroku „krol”).
-	Haczyk testowy Sygnaly/SterowanieProbyKlienta: ("stan") → opis tego, co widać (próba w Play) · ("pomin", "otworz" |
-	"tak" | "nie") — jak kliknięcie.
+	jest schowany. Klient → serwer: "gotowy", "plansza", "pozegnanie", "skok" (położenie króla przy kroku „krol”).
+	Haczyk testowy Sygnaly/SterowanieProbyKlienta: ("stan") → opis tego, co widać (próba w Play) · ("plansza") — następna
+	karta planszy petów jak kliknięcie.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return
@@ -194,7 +194,8 @@ local plansza = nowy("Frame", { Name = "Plansza", AnchorPoint = Vector2.new(0.5,
 rog(plansza, UDim.new(0, 26))
 obrys(plansza, 4)
 nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(222, 238, 255)) }, plansza)
-local skalaPlanszy = skala(plansza)
+-- skala planszy poza wspólną listą skal: liczy ją ulozPlansze (przy otwartym oknie mniejsza, obok panelu okna)
+local skalaPlanszy = nowy("UIScale", {}, plansza)
 local planszaIkona = nowy("Frame", { Position = UDim2.fromOffset(18, 23), Size = UDim2.fromOffset(104, 104), BackgroundColor3 = ZOLTY,
 	ZIndex = 51 }, plansza)
 rog(planszaIkona)
@@ -228,70 +229,17 @@ local zaslona = nowy("Frame", { Name = "Przejscie", Size = UDim2.fromScale(1, 1)
 	BackgroundTransparency = 1, BorderSizePixel = 0, Visible = false, ZIndex = 100 }, gui)
 nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(46, 74, 140), Color3.fromRGB(20, 30, 70)) }, zaslona)
 
--- 8. SKIP TUTORIAL (D-280, Karol 15.12): przycisk obok linijki celu (po prawej; gdy brak miejsca — pod nią) i okno
--- potwierdzenia (styl Candy Sky jak plansza petów); przy otwartym oknie gry schowany (nie zasłania banera okna)
-local CZERWONY = Color3.fromRGB(232, 74, 74)
-local pominGuzik = nowy("TextButton", { Name = "Pomin", AnchorPoint = Vector2.new(0, 0.5), BackgroundColor3 = BIALY,
-	Size = UDim2.fromOffset(0, U.pomin_wys), AutomaticSize = Enum.AutomaticSize.X, Text = "", AutoButtonColor = false,
-	Visible = false, ZIndex = 6 }, gui)
-rog(pominGuzik)
-obrys(pominGuzik, 2.5)
-nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 222, 245)) }, pominGuzik)
-nowy("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }, pominGuzik)
-nowy("TextLabel", { Name = "Tekst", BackgroundTransparency = 1, FontFace = FONT, TextSize = U.pomin_tekst, TextColor3 = GRANAT,
-	Text = T.pomin, Size = UDim2.fromOffset(0, U.pomin_wys), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 7 }, pominGuzik)
-local skalaPomin = skala(pominGuzik)
-
-local pominTlo = nowy("TextButton", { Name = "PominTlo", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-	BackgroundTransparency = 0.45, BorderSizePixel = 0, Text = "", AutoButtonColor = false, Visible = false, ZIndex = 90 }, gui)
-local pominOkno = nowy("Frame", { Name = "PominOkno", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromOffset(U.okno_pomin[1], U.okno_pomin[2]), BackgroundColor3 = BIALY, ZIndex = 91 }, pominTlo)
-rog(pominOkno, UDim.new(0, 26))
-obrys(pominOkno, 4)
-nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(222, 238, 255)) }, pominOkno)
-local skalaOknaPomin = skala(pominOkno)
-napis(pominOkno, T.pomin_tytul, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 18),
-	Size = UDim2.new(1, -40, 0, 46), TextColor3 = ZOLTY, ZIndex = 92 }, 3.5)
-nowy("TextLabel", { BackgroundTransparency = 1, FontFace = FONT_T, TextWrapped = true, TextSize = 22, TextColor3 = GRANAT,
-	Text = T.pomin_tekst, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 72),
-	Size = UDim2.new(1, -48, 0, 56), ZIndex = 92 }, pominOkno)
-local function guzikOkna(nazwa, tekst, kolorGory, kolorDolu, x)
-	local g = nowy("TextButton", { Name = nazwa, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(x, 0, 1, -20),
-		Size = UDim2.fromOffset(176, 62), BackgroundColor3 = BIALY, Text = "", AutoButtonColor = false, ZIndex = 92 }, pominOkno)
-	rog(g)
-	obrys(g, 3)
-	nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(kolorGory, kolorDolu) }, g)
-	napis(g, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.82, 0.6),
-		ZIndex = 93 }, 3)
-	return g
-end
-local pominNie = guzikOkna("Dalej", T.pomin_nie, Color3.fromRGB(150, 235, 110), Color3.fromRGB(60, 170, 70), 0.28)
-local pominTak = guzikOkna("Pomin", T.pomin_tak, Color3.fromRGB(255, 150, 130), CZERWONY, 0.72)
-
+-- (D-282, Karol 15.12: poradnik obowiązkowy — przycisk SKIP TUTORIAL i okno potwierdzenia usunięte)
 local function dopasuj()
 	local s = skalaEkranu()
 	for _, o in skale do
 		o.Scale = s
-	end
-	-- przycisk SKIP po prawej od linijki celu, na jej wysokości; gdy się nie mieści — pod linijką, na środku
-	local o, pa, ps = gui.AbsolutePosition, pasek.AbsolutePosition, pasek.AbsoluteSize
-	local szer = pominGuzik.AbsoluteSize.X
-	local x = pa.X - o.X + ps.X + U.pomin_odstep * s
-	local ekranX = gui.AbsoluteSize.X
-	if ps.X > 0 and x + szer + 8 <= ekranX then
-		pominGuzik.AnchorPoint = Vector2.new(0, 0.5)
-		pominGuzik.Position = UDim2.fromOffset(x, U.pasek_y + U.pasek_wys * s / 2)
-	else
-		pominGuzik.AnchorPoint = Vector2.new(0.5, 0)
-		pominGuzik.Position = UDim2.new(0.5, 0, 0, U.pasek_y + (U.pasek_wys + U.pomin_odstep) * s)
 	end
 end
 dopasuj()
 if workspace.CurrentCamera then
 	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(dopasuj)
 end
-pasek:GetPropertyChangedSignal("AbsoluteSize"):Connect(dopasuj) -- linijka rośnie z tekstem kroku
-pominGuzik:GetPropertyChangedSignal("AbsoluteSize"):Connect(dopasuj)
 
 ------------------------------------------------------------------ świat: kotwica znacznika, król
 local lokalne = nowy("Folder", { Name = "PoradnikLokalne" }, workspace)
@@ -457,6 +405,73 @@ local function prostokat(o)
 	return o.AbsolutePosition - gui.AbsolutePosition, o.AbsoluteSize
 end
 
+-- plansza petów przy otwartym oknie gry (D-282, telefon: w prawym dolnym rogu zasłaniała dół okna petów — przyciski
+-- i kartę peta): obok panelu okna (pod, nad, z prawej, z lewej) w największej skali do U.plansza_okno × skala ekranu;
+-- gdy obok nie mieści się nawet w U.plansza_min tej skali — u góry ekranu, na środku, na pasie tytułu okna (tam nie
+-- ma przycisków potrzebnych w poradniku). Bez okna — u dołu ekranu jak dotąd.
+local PLANSZA = Vector2.new(620, 150) -- = rozmiar ramki planszy (niżej przy tworzeniu)
+local function panelOkna(g)
+	-- największy widoczny element okna, który nie jest tłem na cały ekran (OknoPetow: Panel; Backdrop pominięty)
+	local ekr = gui.AbsoluteSize
+	local naj, najPole = nil, 0
+	for _, c in g:GetChildren() do
+		if c:IsA("GuiObject") and c.Visible then
+			local s = c.AbsoluteSize
+			if not (s.X >= ekr.X * 0.95 and s.Y >= ekr.Y * 0.95) and s.X * s.Y > najPole then
+				naj, najPole = c, s.X * s.Y
+			end
+		end
+	end
+	return naj
+end
+
+local planszaUklad = ""
+local planszaSkala = 1
+local planszaTween = nil -- wejście planszy (skala); zmiana układu je przerywa
+local function ulozPlansze(okno)
+	local s = skalaEkranu()
+	local kotw, poz, k = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -96), s
+	if okno then
+		local ekr = gui.AbsoluteSize
+		local m = U.plansza_odstep
+		local kMax = s * U.plansza_okno
+		local panel = panelOkna(okno)
+		local najK, najSrodek = 0, nil
+		if panel then
+			local a, r = prostokat(panel)
+			for _, p in {
+				{ 0, a.Y + r.Y, ekr.X, ekr.Y - a.Y - r.Y }, -- pod panelem
+				{ 0, 0, ekr.X, a.Y }, -- nad panelem
+				{ a.X + r.X, 0, ekr.X - a.X - r.X, ekr.Y }, -- z prawej
+				{ 0, 0, a.X, ekr.Y }, -- z lewej
+			} do
+				local kk = math.min(kMax, (p[3] - 2 * m) / PLANSZA.X, (p[4] - 2 * m) / PLANSZA.Y)
+				if kk > najK then
+					najK, najSrodek = kk, Vector2.new(p[1] + p[3] / 2, p[2] + p[4] / 2)
+				end
+			end
+		end
+		if najSrodek and najK >= kMax * U.plansza_min then
+			kotw, poz, k = Vector2.new(0.5, 0.5), UDim2.fromOffset(math.floor(najSrodek.X), math.floor(najSrodek.Y)), najK
+		else
+			k = math.min(kMax, (ekr.X - 2 * m) / PLANSZA.X)
+			kotw, poz = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, m)
+		end
+	end
+	planszaSkala = k
+	local uklad = string.format("%s|%d,%d|%.3f", tostring(okno ~= nil), poz.X.Offset, poz.Y.Offset, k)
+	if uklad ~= planszaUklad then
+		planszaUklad = uklad
+		if planszaTween then
+			planszaTween:Cancel()
+			planszaTween = nil
+		end
+		plansza.AnchorPoint = kotw
+		plansza.Position = poz
+		skalaPlanszy.Scale = k
+	end
+end
+
 local function oknoOtwarte()
 	for _, n in O.lista do
 		local g = ekran(n)
@@ -589,8 +604,6 @@ local nagrody = {} -- kolejka wyskoków
 local stronaPlanszy = 0 -- 0 = jeszcze nie przy zagrodzie, 1…3 = karta planszy, 4 = przeklikana
 local pozegnanieTrwa = false
 local koniec = false
-local pominOtwarte = false -- okno potwierdzenia SKIP TUTORIAL
-local pominWyslane = false
 local wyswietlane = { cel = nil, okno = nil, krawedz = false, znacznik = false, tekst = nil, oknoTekst = nil }
 
 local function korzen()
@@ -827,9 +840,11 @@ local function ustawPlansze()
 	planszaGuzikTekst.Text = if stronaPlanszy == #T.plansza then T.rozumiem else T.dalej
 	if not plansza.Visible then
 		plansza.Visible = true
-		skalaPlanszy.Scale = skalaEkranu() * 0.6
-		TweenService:Create(skalaPlanszy, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-			{ Scale = skalaEkranu() }):Play()
+		ulozPlansze(oknoOtwarte())
+		skalaPlanszy.Scale = planszaSkala * 0.6
+		planszaTween = TweenService:Create(skalaPlanszy, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Scale = planszaSkala })
+		planszaTween:Play()
 	end
 end
 
@@ -847,7 +862,6 @@ planszaGuzik.Activated:Connect(function()
 end)
 
 local puls = 0
-local planszaWRogu = false -- plansza petów przy otwartym oknie: mniejsza, w prawym dolnym rogu
 local function pokazPasek(tekst, nr, razem, zaDarmo)
 	tekst = string.upper(tekst) -- jak reszta UI Candy Sky (LuckiestGuy ma dziwne małe litery)
 	local zmiana = tytul.Text ~= tekst
@@ -868,11 +882,6 @@ local function odswiez()
 		return
 	end
 	gui.Enabled = true
-	-- SKIP TUTORIAL: okno potwierdzenia chowa się (i zamyka) w scenkach i walkach
-	if pominOtwarte and zajety() then
-		pominOtwarte = false
-	end
-	pominTlo.Visible = pominOtwarte and not pominWyslane
 	local r = korzen()
 	local schowaj = zajety()
 	local okno = oknoOtwarte()
@@ -884,8 +893,6 @@ local function odswiez()
 	else
 		pokazPasek(tekst or "", biezacy.nr, biezacy.razem, zaDarmo)
 	end
-	pominGuzik.Visible = pasek.Visible and not pozegnanieTrwa and not pominWyslane and not pominOtwarte
-		and biezacy.id ~= "koniec" and okno == nil
 	-- plansza petów przy zagrodzie
 	local etap = D.etapy[biezacy.id] or {}
 	if etap.plansza and not schowaj and stronaPlanszy == 0 and r and p
@@ -894,11 +901,8 @@ local function odswiez()
 		ustawPlansze()
 	end
 	plansza.Visible = plansza.Visible and not schowaj and stronaPlanszy >= 1 and stronaPlanszy <= #T.plansza
-	if plansza.Visible and (okno ~= nil) ~= planszaWRogu then
-		planszaWRogu = okno ~= nil
-		plansza.AnchorPoint = if planszaWRogu then Vector2.new(1, 1) else Vector2.new(0.5, 1)
-		plansza.Position = if planszaWRogu then UDim2.new(1, -12, 1, -12) else UDim2.new(0.5, 0, 1, -96)
-		skalaPlanszy.Scale = skalaEkranu() * (if planszaWRogu then 0.62 else 1)
+	if plansza.Visible then
+		ulozPlansze(okno) -- D-282: przy oknie obok panelu albo u góry, nie na przyciskach okna
 	end
 	if not schowaj and stronaPlanszy >= 1 and stronaPlanszy <= #T.plansza and etap.plansza and not plansza.Visible then
 		ustawPlansze()
@@ -1214,37 +1218,6 @@ local function przejscie()
 	skokTrwa = false
 end
 
------------------------------------------------------------------- SKIP TUTORIAL (D-280)
-local function pokazPomin(tak)
-	pominOtwarte = tak == true and not koniec and not pominWyslane
-	pominTlo.Visible = pominOtwarte
-	if pominOtwarte then
-		skalaOknaPomin.Scale = 0.2
-		TweenService:Create(skalaOknaPomin, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-			{ Scale = skalaEkranu() }):Play()
-	end
-	kontener:SetAttribute("KlientPomin", if pominOtwarte then "okno" else "zamkniete")
-end
-
-local function pominTeraz()
-	if koniec or pominWyslane then
-		return
-	end
-	pominWyslane = true
-	pokazPomin(false)
-	zdarzenia:FireServer("pomin")
-	kontener:SetAttribute("KlientPomin", "wyslane")
-end
-
-pominGuzik.Activated:Connect(function()
-	pokazPomin(true)
-end)
-pominNie.Activated:Connect(function()
-	pokazPomin(false)
-end)
-pominTak.Activated:Connect(pominTeraz)
-pominTlo.Activated:Connect(function() end) -- tło okna łapie kliknięcia (nic pod nim się nie klika)
-
 ------------------------------------------------------------------ wiadomości z serwera
 zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 	if rodzaj == "krok" and type(dane) == "table" then
@@ -1287,8 +1260,7 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 		skokOdp = dane
 	elseif rodzaj == "koniec" then
 		koniec = true
-		pokazPomin(false)
-		-- po SKIP TUTORIAL król znika w iskrach od razu (bez pożegnania)
+		-- profil „pominiety” (tylko haczyk prób — SKIP był w wersji 1365): król znika w iskrach od razu (bez pożegnania)
 		usunKrola(type(dane) == "table" and dane.pominiety == true)
 		odswiez()
 		kontener:SetAttribute("KlientKoniec", if type(dane) == "table" and dane.pominiety == true then "pominiety" else "ukonczony")
@@ -1325,25 +1297,7 @@ end)
 
 ------------------------------------------------------------------ haczyk testowy
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
-local function srodekGuzika(g)
-	if not (g and g.Parent and g.Visible) then
-		return nil
-	end
-	local poz, roz = g.AbsolutePosition, g.AbsoluteSize
-	return { math.floor(poz.X + roz.X / 2), math.floor(poz.Y + roz.Y / 2) }
-end
-
-sterowanie.OnInvoke = function(polecenie, a)
-	if polecenie == "pomin" then
-		if a == "otworz" then
-			pokazPomin(true)
-		elseif a == "tak" then
-			pominTeraz()
-		else
-			pokazPomin(false)
-		end
-		return kontener:GetAttribute("KlientPomin")
-	end
+sterowanie.OnInvoke = function(polecenie)
 	if polecenie == "stan" then
 		local b = wyswietlane.okno
 		local srodek = nil
@@ -1368,9 +1322,7 @@ sterowanie.OnInvoke = function(polecenie, a)
 			cel = if biezacy and typeof(biezacy.cel) == "Vector3" then { biezacy.cel.X, biezacy.cel.Y, biezacy.cel.Z } else nil,
 			skokCzeka = skokCzeka, skokTrwa = skokTrwa, skokow = skokow, zaslona = zaslona.Visible,
 			gotowyDoSkoku = gotowyDoSkoku(),
-			pomin = pominGuzik.Visible and gui.Enabled, pominOkno = pominTlo.Visible,
-			pominSrodek = srodekGuzika(pominGuzik), pominTakSrodek = srodekGuzika(pominTak),
-			pominNieSrodek = srodekGuzika(pominNie),
+			planszaUklad = planszaUklad,
 		}
 	elseif polecenie == "plansza" then
 		-- próba: kolejna karta planszy jak kliknięcie guzika

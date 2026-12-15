@@ -1,25 +1,42 @@
 ---
 status: propozycja
 ---
-# Poradnik v2 — dla wszystkich nowych graczy (wydanie od 15.12.2026, D-280)
+# Poradnik v2 — obowiązkowy dla wszystkich nowych graczy (wydanie od 15.12.2026, D-280; D-282)
 
 Projekt i przebieg: `B&C/Gra/Poradnik v2 — przebieg Karola z 14.12 (propozycja).md`. Kontener `Workspace/Poradnik`
 (atrybut `Wygenerowane`). **Na liście wydania** (`tools/publikacja_bc.json`, pakiet `poradnik`): w grze dostaje go każdy
-nowy gracz. Kto nie dostaje: gracz z zapisem poradnika `koniec` albo `pominiety` (profil, pakiet `poradnik`) oraz gracz
-z postępem bez wpisu poradnika — poziom > 1 albo choć jedna wygrana (`weteran` w `dane.py`). Ponowne wejście w trakcie
+nowy gracz. Kto nie dostaje: gracz z zapisem poradnika `koniec` albo `pominiety` (profil, pakiet `poradnik`; „pominiety”
+mają tylko gracze, którzy w wersji 1365 nacisnęli SKIP — poradnik im nie wraca) oraz gracz z postępem bez wpisu
+poradnika — poziom > 1 albo choć jedna wygrana (`weteran` w `dane.py`). Ponowne wejście w trakcie
 wraca do kroku z profilu (przeniesienie do celu kroku); dary poradnika (składniki po slime'ie, Diamenty na węzeł
 drzewka) są zapisane w profilu (`dary`), więc nie powtarzają się. W próbach gry ze znacznikiem próby (`ZapisProbaDo`)
 poradnik się nie włącza, chyba że kontener ma `PoradnikWProbie = true` (ustawia to tylko `testy/proba_play.py`;
 w wydaniu ten atrybut jest zakazany).
 
-**SKIP TUTORIAL** — biała pigułka pod linijką celu; okno potwierdzenia w stylu Candy („SKIP TUTORIAL?”, „You keep
-everything you have now.”, KEEP GOING / SKIP). Po SKIP: profil `{ koniec, pominiety }`, gracz zostaje ze wszystkim,
-co ma, bon wygasa, wskazówki celu gry wracają; poradnik już nie wraca.
+**Obowiązkowy (D-282, Karol 15.12.2026):** „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze
+przedmioty, misje i pety właśnie na nim zdobywa.” Przycisku SKIP TUTORIAL i okna potwierdzenia nie ma, a serwer nie
+przyjmuje pominięcia od klienta (zdarzenie `pomin` jest pomijane).
+
+**Ciche zabezpieczenie (uwaga agenta w D-282):** serwer liczy czas w grze w bieżącym kroku (`sek` w profilu, zapis co
+30 s — ponowne wejście nie zeruje licznika). Krok, który przez `samo.limit_s` (330 s; walka ze slime'em 450 s) się nie
+kończy, kończy serwer: najpierw dar kroku, potem zwykłe zdarzenie końca kroku. Dary: **kowal** — broń klasy w ręku
+(kuźnia, `Sygnaly/Poradnik "bron"`: broń już w ręku → nic; wykuta broń w plecaku → zakłada; inaczej wykucie broni
+pierwszej krainy ze składników daru, za darmo z bonem kroku), **biżuteria** — sztuka jak z sakwy (`Bizuteria/Sygnaly/Dar`,
+losowa „common”, kraina las), **jajko** — pet z jajka kroku (`PetyProba/Sygnaly/SterowanieSerwera "kup"`, za darmo
+z bonem). Pozostałe kroki przechodzą dalej bez daru (ulepszenie, zaklęcie i rzut to losowania bez gwarancji; składniki
+po slime'ie i Diamenty drzewka daje samo wejście w następny krok). Dary biżuterii i jajka raz na profil (`dary`),
+broń — kuźnia nic nie robi przy broni w ręku. Pomiar lejka: profil `samo` (kroki zakończone same), atrybut gracza
+`PoradnikSamo` (ostatni taki krok), liczniki kontenera `Samoczynnych` i `OstatnieSamo` („krok:wynik”). Gracz nie widzi
+przycisku ani napisu — dostaje po prostu następny krok.
+
+**Plansza petów przy otwartym oknie** (D-282, telefon): liczona obok panelu okna (pod, nad, z prawej, z lewej) w skali do
+0,62 skali ekranu; gdy obok nie mieści się co najmniej 0,75 tej wielkości (mały telefon), stoi u góry ekranu na pasie
+tytułu okna — nie zasłania przycisków okna petów (wcześniej w prawym dolnym rogu zasłaniała kartę peta i UNEQUIP).
 
 **Kuźnia (plik Pawła, w porozumieniu, D-280):** wydawalny sygnał serwera `Workspace/Kuznia/Sygnaly/Poradnik`
 (BindableFunction, tylko serwer): `"stan"` → `{ egzemplarzy, bronWReku, bronDoZaklecia, skladniki, tokeny }`,
 `"dar"` → dołożenie składnika pierwszej krainy do `ile_skladnika` i token — tylko gracz z `PoradnikTrwa = true`, raz na
-sesję serwera. Dla wszystkich graczy: pierwsze wykucie bez broni w ręku idzie w slot broni (zakładka WEAPONS),
+sesję serwera; `"bron"` (D-282) → broń klasy w ręku dla cichego zabezpieczenia (wyżej). Dla wszystkich graczy: pierwsze wykucie bez broni w ręku idzie w slot broni (zakładka WEAPONS),
 a wykuta broń zakłada się sama (`zalozonoSamo` w odpowiedzi; klient okna kuźni przenosi ją do slotu EQ).
 
 ## Kroki (jedna mechanika: `dane.py` → `etapy`)
@@ -57,7 +74,8 @@ nie znaczy, a budowa do wydania (`--publikacja`) zdejmuje atrybut konta. `python
 --skrypty --od-nowa | --bez-od-nowa`.
 
 Haczyki prób (w wydaniu wycięte i usunięte): `Sygnaly/SterowanieProby` (serwer: `stan`, `zdarzenie`, `krok`, `start`,
-`ponownie` — jak ponowne wejście, `pomin`) i `Sygnaly/SterowanieProbyKlienta` (klient: `stan`, `pomin`, `plansza`, …).
+`ponownie` — jak ponowne wejście, `pomin` — profil „pominiety” jak po SKIP z wersji 1365, `czas` — czas w bieżącym
+kroku do próby zabezpieczenia) i `Sygnaly/SterowanieProbyKlienta` (klient: `stan`, `plansza`).
 
 ## Pliki
 
@@ -69,13 +87,13 @@ Haczyki prób (w wydaniu wycięte i usunięte): `Sygnaly/SterowanieProby` (serwe
 | `zrodla/KlientPoradnika.client.luau` | klient: linijka celu, strzałki w świecie / przy krawędzi / w oknach, król przy celach, plansza petów, wyskoki, zasłona przejścia, pożegnanie |
 | `zbuduj.py` | budowa w Studio: `--sucho`, `--skrypty`, `--od-nowa`, `--bez-od-nowa`, `--usun`, `--publikacja` |
 | `testy/test_poradnika.py` | testy offline (dane, logika w luau_mini, źródła, styki z innymi pakietami, wydanie) |
-| `testy/proba_play.py` | próba w Play: cały poradnik za strzałkami, zrzut każdego kroku (folder poza repo); `--do <krok> --ponownie --pomin` — ponowne wejście w połowie i SKIP TUTORIAL |
+| `testy/proba_play.py` | próba w Play: cały poradnik za strzałkami, zrzut każdego kroku (folder poza repo); `--do <krok> --ponownie` — ponowne wejście w połowie; `--samo` — ciche zabezpieczenie (kowal, biżuteria, jajko: czas kroku przez haczyk `czas`), ponowne wejście po nim i profil „pominiety” z 1365 |
 | `testy/proba_telefon.py` | próba na telefonie (Device Simulator, domyślnie Galaxy A06 poziomo): kroki ustawiane haczykiem, okna otwierane zdarzeniami gry, zrzut i geometria każdego kroku (wszystko na ekranie, nic z poradnika nie zasłania wskazanego przycisku, napisy nie ucięte). Bez klikania — kliknięcia z narzędzi Studio nie trafiają w symulowany ekran |
 
 ```
 python -B swiat/poradnik/dane.py
 python -B swiat/poradnik/testy/test_poradnika.py
 python -B swiat/poradnik/zbuduj.py [--skrypty]
-python -B swiat/poradnik/testy/proba_play.py <folder poza repo> [--do <krok>] [--ponownie] [--pomin]
+python -B swiat/poradnik/testy/proba_play.py <folder poza repo> [--do <krok>] [--ponownie] [--samo]
 python -B swiat/poradnik/testy/proba_telefon.py <folder poza repo> [--urzadzenie samsung_galaxy_a06]
 ```

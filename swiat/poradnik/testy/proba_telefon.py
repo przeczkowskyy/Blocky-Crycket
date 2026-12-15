@@ -6,9 +6,11 @@
 Na symulowanym telefonie kliknięcia z narzędzia Studio nie trafiają w ekran telefonu (user_mouse_input działa na oknie
 Studio, a VirtualInputManager z execute_luau nie ma uprawnień), więc ta próba NIE klika: kroki ustawia haczykiem
 testowym poradnika (SterowanieProby "krok"), okna otwiera zdarzeniami gry (HUDButtonPressed, OknoMiejsca), a pierwszą
-broń wykuwa haczykiem kuźni. Przy każdym kroku zapisuje zrzut i geometrię elementów poradnika (linijka celu, SKIP,
+broń wykuwa haczykiem kuźni. Przy każdym kroku zapisuje zrzut i geometrię elementów poradnika (linijka celu,
 strzałka, podpis i ramka na wskazanym przycisku, plansza, wyskok) i sprawdza: wszystko na ekranie, nic z poradnika nie
-zasłania wskazanego przycisku, napisy nie ucięte i nie mniejsze niż ok. 11 px. Klikanie przechodzi próba na komputerze
+zasłania wskazanego przycisku, plansza petów nie zasłania żadnego przycisku otwartego okna (D-282: w rogu zasłaniała
+dół okna petów — przy zagrodzie sprawdzane są wszystkie trzy karty przy otwartym oknie), napisy nie ucięte i nie
+mniejsze niż ok. 11 px. SKIP TUTORIAL nie ma (D-282, poradnik obowiązkowy). Klikanie przechodzi próba na komputerze
 (proba_play.py). Play jak w proba_play.py: znacznik próby (świeży gracz, bez prawdziwego zapisu), PoradnikWProbie na
 czas próby; po Stop telefon wyłączony. D-280, 15.12.2026.
 """
@@ -54,19 +56,31 @@ local function napisy(o)
 	return w
 end
 local e = {}
-for _, n in { "Cel", "Pomin", "Ramka", "WskazStrzalka", "WskazPodpis", "Plansza", "Nagroda", "Brzeg", "PominOkno", "Koniec" } do
+for _, n in { "Cel", "Ramka", "WskazStrzalka", "WskazPodpis", "Plansza", "Nagroda", "Brzeg", "Koniec" } do
 	e[n] = prost(g:FindFirstChild(n))
 end
-local okna = {}
+local okna, guziki = {}, {}
+local ekr = g.AbsoluteSize
 for _, n in { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree", "OknoQuestow", "MistrzGier3D" } do
 	local o = pg:FindFirstChild(n)
-	if o and o.Enabled then table.insert(okna, n) end
+	if o and o.Enabled then
+		table.insert(okna, n)
+		-- przyciski okna (bez teł na cały ekran i blokad na cały panel)
+		for _, d in o:GetDescendants() do
+			if d:IsA("GuiButton") and wid(d) then
+				local s = d.AbsoluteSize
+				if s.X > 8 and s.Y > 8 and s.X * s.Y < 0.25 * ekr.X * ekr.Y then
+					table.insert(guziki, { n = d.Name, r = prost(d) })
+				end
+			end
+		end
+	end
 end
 return H:JSONEncode({ ekran = { math.floor(g.AbsoluteSize.X), math.floor(g.AbsoluteSize.Y) }, e = e,
 	napisy = { cel = napisy(g:FindFirstChild("Cel")), podpis = napisy(g:FindFirstChild("WskazPodpis")),
-		plansza = napisy(g:FindFirstChild("Plansza")), nagroda = napisy(g:FindFirstChild("Nagroda")),
-		pomin = napisy(g:FindFirstChild("Pomin")), pominOkno = napisy(g:FindFirstChild("PominOkno")) },
-	okna = okna, vp = { math.floor(workspace.CurrentCamera.ViewportSize.X), math.floor(workspace.CurrentCamera.ViewportSize.Y) } })
+		plansza = napisy(g:FindFirstChild("Plansza")), nagroda = napisy(g:FindFirstChild("Nagroda")) },
+	okna = okna, guziki = guziki, pomin = g:FindFirstChild("Pomin", true) ~= nil,
+	vp = { math.floor(workspace.CurrentCamera.ViewportSize.X), math.floor(workspace.CurrentCamera.ViewportSize.Y) } })
 '''
 
 ZAMKNIJ_OKNA = ('local pg = game:GetService("Players").LocalPlayer.PlayerGui local z = {} '
@@ -76,6 +90,7 @@ ZAMKNIJ_OKNA = ('local pg = game:GetService("Players").LocalPlayer.PlayerGui loc
                 'return table.concat(z, ",")')
 
 KROK = H + GR + PK + 'return H:JSONEncode(P.Sygnaly.SterowanieProby:Invoke("krok", gracz, "%s") or {})'
+PLANSZA_DALEJ = PK + 'return tostring(P.Sygnaly.SterowanieProbyKlienta:Invoke("plansza"))'
 WYKUJ = H + GR + ('local K = workspace:FindFirstChild("Kuznia") local S = K and K.Sygnaly:FindFirstChild("SterowanieSerwera") '
                   'if not S then return H:JSONEncode({ brak = true }) end '
                   'S:Invoke("daj_skladniki", gracz, { kula_slime = 4 }) S:Invoke("daj_tokeny", gracz, "las", 1) '
@@ -114,9 +129,17 @@ def ocen(geo):
     for n, r in e.items():
         if r and (r[0] < -2 or r[1] < -2 or r[0] + r[2] > W + 2 or r[1] + r[3] > Hh + 2) and n != "Brzeg":
             uw.append("%s poza ekranem %s" % (n, r))
+    if geo.get("pomin"):
+        uw.append("przycisk SKIP TUTORIAL jest na ekranie (D-282: ma go nie być)")
+    pl = e.get("Plansza")
+    if pl:
+        for gz in geo.get("guziki") or []:
+            r = gz.get("r")
+            if r and przeciecie(pl, r) > 0.15 * r[2] * r[3]:
+                uw.append("plansza zasłania przycisk okna %s (%d%%)" % (gz.get("n"), round(100 * przeciecie(pl, r) / (r[2] * r[3]))))
     cel = e.get("Ramka")
     if cel:
-        for n in ("Cel", "Pomin", "WskazPodpis", "Plansza", "Nagroda"):
+        for n in ("Cel", "WskazPodpis", "Plansza", "Nagroda"):
             p = przeciecie(cel, e.get(n))
             if p > 0.15 * cel[2] * cel[3]:
                 uw.append("%s zasłania wskazany przycisk (%d%%)" % (n, round(100 * p / (cel[2] * cel[3]))))
@@ -227,7 +250,7 @@ def main(argv):
             zrzut(nazwa)
             uw = ocen(geo)
             zapisz(nazwa, {"geometria": geo, "klient": {k: kl.get(k) for k in ("krok", "tekst", "numer", "oknoTekst", "okno",
-                                                                                "pasek", "pomin", "kamera", "zajety")}})
+                                                                                "pasek", "plansza", "planszaUklad", "kamera", "zajety")}})
             wskaz = kl.get("oknoTekst") or kl.get("podpis") or ""
             punkt(kod, not uw, "%s: linijka „%s”, wskazuje „%s”, okna %s, ekran %s%s" % (
                 opis_kroku, kl.get("tekst"), wskaz, geo.get("okna"), geo.get("ekran"),
@@ -269,12 +292,7 @@ def main(argv):
                     'return H:JSONEncode({ typ = k.CameraType.Name, straz = (P:GetAttribute("StrazKamery") or 0) - n0 })', "Client")
             punkt("T00", st.get("typ") == "Custom" and st.get("straz") == 1,
                   "strażnik kamery: po powrocie Scriptable kamera %s, oddań %s" % (st.get("typ"), st.get("straz")))
-            # SKIP: guzik i okno potwierdzenia
-            luau(KOD["proby_klient"] % "otworz", "Client")
-            time.sleep(0.6)
-            sprawdz("T02", "t02_skip_okno", "okno SKIP TUTORIAL")
-            luau(KOD["proby_klient"] % "nie", "Client")
-            nr = 3
+            nr = 2
             for krok, okno, wykuj in PLAN:
                 if wykuj:
                     log("wykucie haczykiem:", maskuj(js(WYKUJ, "Server")))
@@ -302,6 +320,13 @@ def main(argv):
                     time.sleep(1.0)
                     sprawdz("T%02d" % nr, "t%02d_%s_okno" % (nr, krok), "krok %s, okno" % krok)
                     nr += 1
+                    if krok == "zagroda":
+                        # D-282: plansza petów przy otwartym oknie petów — karty 2 i 3 (EQUIP / UNEQUIP)
+                        for karta in (2, 3):
+                            log("plansza:", luau(PLANSZA_DALEJ, "Client"))
+                            time.sleep(1.2)
+                            sprawdz("T%02d" % nr, "t%02d_%s_okno_karta%d" % (nr, krok, karta), "krok %s, okno, karta %d" % (krok, karta))
+                            nr += 1
                     log("zamknięte:", luau(ZAMKNIJ_OKNA, "Client"))
                     time.sleep(1.0)
         finally:

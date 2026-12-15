@@ -32,10 +32,12 @@ PLIK_LUAU = "DanePoradnika.luau"
 ZNACZNIKI = os.path.join(REPO, "swiat", "miasteczko_bazar", "znaczniki.json")
 
 USTAWIENIA = {
-    "wersja": 2,                               # 15.12.2026 (D-280): profil + pominiety, dary
+    "wersja": 3,                               # 15.12.2026: D-280 profil + pominiety, dary; D-282 sek, samo
     "kontener": "Poradnik",
     "prefiks": "[Poradnik] ",
-    "pakiet": "poradnik",                      # Sygnaly/DanePakietu → profil.pakiety.poradnik = {v, krok, koniec, pominiety, dary}
+    # Sygnaly/DanePakietu → profil.pakiety.poradnik = {v, krok, koniec, pominiety, dary, sek, samo}; „pominiety” zostaje
+    # tylko dla graczy, którzy w wersji 1365 nacisnęli SKIP TUTORIAL (D-282: poradnik obowiązkowy, przycisku już nie ma)
+    "pakiet": "poradnik",
     # kroki po kolei: przebieg Karola 14.12 + jego dopisek z tego samego dnia („Dodaj jeszcze poradnik drzewka,
     # naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie”) — ulepszenie oceny zaraz po wykuciu (ta sama kuźnia),
     # biżuteria zaraz po zaklęciu (ten sam mag), drzewko po zagrodzie; „koniec” = pożegnanie króla, „gotowe” = ukończony
@@ -130,9 +132,22 @@ USTAWIENIA = {
     # haczyki tylko do prób (w wydaniu usunięte: tools/publikacja_bc.json → haczyki_testowe); tylko dla zbuduj.py —
     # do DanePoradnika.luau nie trafiają (nazwy stoją w źródłach w blokach -- @proby, które wydanie wycina)
     "proby": {"serwer": "SterowanieProby", "klient": "SterowanieProbyKlienta"},
-    "bizuteria": {"kontener": "Bizuteria", "dane": "DaneBizuterii"},
+    "bizuteria": {"kontener": "Bizuteria", "dane": "DaneBizuterii", "dar": "Dar"},
     "drzewko": {"dane": "SkillTreeData", "koszt": "ROOT_COST", "wezel_startowy": "_Root"},
     "bon_s": 1800,
+    # D-282 (Karol 15.12.2026: „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze przedmioty, misje
+    # i pety właśnie na nim zdobywa.”) — ciche zabezpieczenie (uwaga agenta w D-282): krok, który przez limit_s sekund
+    # czasu w grze się nie kończy (limity: osobno dla kroków dłuższych), kończy serwer — gracz dostaje to, co dałby krok
+    # (nazwana akcja z „akcje”), a poradnik idzie dalej. Bez przycisku i bez napisu dla gracza. Czas kroku liczy serwer
+    # (do profilu co zapis_s — ponowne wejście nie zeruje licznika); który krok skończył się sam: profil „samo” i atrybut
+    # gracza „atrybut” (pomiar lejka). Akcje: kowal → broń klasy w ręku (kuźnia, Sygnaly/Poradnik "bron"; „czekaj”, gdy
+    # kuźnia akurat kuje — najwyżej czekaj_s dłużej), bizuteria → sztuka jak z sakwy (Bizuteria/Sygnaly/Dar), jajko →
+    # pet z jajka kroku (PetyProba "kup", za darmo z bonem kroku). Pozostałe kroki tylko przechodzą dalej: ulepszenie,
+    # zaklęcie i rzut to losowania bez gwarancji, składniki po slime'ie i Diamenty drzewka daje samo wejście w krok
+    "samo": {"limit_s": 330, "limity": {"slime": 450}, "zapis_s": 30, "czekaj_s": 60, "atrybut": "PoradnikSamo",
+             "akcje": {"kowal": "bron", "bizuteria": "sztuka", "jajko": "jajko"},
+             "kuznia": "bron", "sztuka": {"rzadkosc": "common", "kraina": "las"}},
+    "pety": {"kontener": "PetyProba", "sygnal": "SterowanieSerwera", "kup": "kup"},
     # cele: instancja w Workspace (serwer czyta jej położenie) + znacznik miasteczka (gdzie staje gracz, front)
     # i miejsce króla obok celu: bok (w prawo od frontu, ujemne = w lewo) i przod (w stronę ulicy), w studach
     "cele": {
@@ -189,10 +204,7 @@ USTAWIENIA = {
             {"tytul": "EQUIP", "tekst": "Open PETS, tap a pet and press EQUIP."},
             {"tytul": "UNEQUIP", "tekst": "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!"},
         ],
-        # SKIP TUTORIAL (D-280, Karol 15.12): przycisk pod linijką celu, potwierdzenie; po pominięciu gracz zostaje z tym,
-        # co ma
-        "pomin": "SKIP TUTORIAL", "pomin_tytul": "SKIP TUTORIAL?", "pomin_tekst": "You keep everything you have now.",
-        "pomin_tak": "SKIP", "pomin_nie": "KEEP GOING", "pominiety": "TUTORIAL SKIPPED",
+        # bez SKIP TUTORIAL (D-282, Karol 15.12: poradnik obowiązkowy — przycisk i okno potwierdzenia usunięte)
         "zamknij": "CLOSE", "dalej": "NEXT", "rozumiem": "GOT IT!", "koniec": "TUTORIAL COMPLETE!",
         "koniec_opis": "Now it's up to you.",
     },
@@ -259,7 +271,11 @@ USTAWIENIA = {
         "pasek_y": 10, "pasek_wys": 54, "pasek_tekst": 26, "pasek_maks": 620, "telefon_wys": 500, "telefon_skala": 0.78,
         "strzalka_px": 74, "strzalka_ruch": 12, "brzeg_px": 70, "znacznik_px": 96, "znacznik_nad": 6.5,
         "znacznik_ruch": 0.9, "napis_wys": 40, "znacznik_zasieg": 5000,
-        "pomin_wys": 34, "pomin_tekst": 18, "pomin_odstep": 8, "okno_pomin": [430, 230],
+        # plansza petów przy otwartym oknie gry (D-282, telefon: w rogu zasłaniała dół okna petów): obok panelu okna
+        # (pod, nad, z boku) w skali do plansza_okno × skala ekranu — gdy obok mieści się co najmniej plansza_min tej
+        # wielkości; inaczej u góry ekranu, na pasie tytułu okna (tam nie ma przycisków potrzebnych w poradniku);
+        # odstęp od brzegów plansza_odstep px
+        "plansza_okno": 0.62, "plansza_min": 0.75, "plansza_odstep": 6,
     },
     "czasy": {"odswiez_s": 0.2, "nagroda_s": 3.2, "rada_s": 4.0, "pozegnanie_s": 4.2, "plansza_zasieg": 18.0,
               "odstep_zdarzen_s": 0.5, "petla_serwera_s": 1.0, "blisko_st": 14.0},

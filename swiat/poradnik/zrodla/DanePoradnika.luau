@@ -1,7 +1,7 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót e90d56a5d0a5).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 164712ae5938).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
-	wersja = 2,
+	wersja = 3,
 	kontener = "Poradnik",
 	prefiks = "[Poradnik] ",
 	pakiet = "poradnik",
@@ -260,6 +260,7 @@ return {
 	bizuteria = {
 		kontener = "Bizuteria",
 		dane = "DaneBizuterii",
+		dar = "Dar",
 	},
 	drzewko = {
 		dane = "SkillTreeData",
@@ -267,6 +268,30 @@ return {
 		wezel_startowy = "_Root",
 	},
 	bon_s = 1800,
+	samo = {
+		limit_s = 330,
+		limity = {
+			slime = 450,
+		},
+		zapis_s = 30,
+		czekaj_s = 60,
+		atrybut = "PoradnikSamo",
+		akcje = {
+			kowal = "bron",
+			bizuteria = "sztuka",
+			jajko = "jajko",
+		},
+		kuznia = "bron",
+		sztuka = {
+			rzadkosc = "common",
+			kraina = "las",
+		},
+	},
+	pety = {
+		kontener = "PetyProba",
+		sygnal = "SterowanieSerwera",
+		kup = "kup",
+	},
 	cele = {
 		kowal = {
 			sciezka = "KowalProba/Kuznia/E",
@@ -402,12 +427,6 @@ return {
 				tekst = "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!",
 			},
 		},
-		pomin = "SKIP TUTORIAL",
-		pomin_tytul = "SKIP TUTORIAL?",
-		pomin_tekst = "You keep everything you have now.",
-		pomin_tak = "SKIP",
-		pomin_nie = "KEEP GOING",
-		pominiety = "TUTORIAL SKIPPED",
 		zamknij = "CLOSE",
 		dalej = "NEXT",
 		rozumiem = "GOT IT!",
@@ -637,10 +656,9 @@ return {
 		znacznik_ruch = 0.9,
 		napis_wys = 40,
 		znacznik_zasieg = 5000,
-		pomin_wys = 34,
-		pomin_tekst = 18,
-		pomin_odstep = 8,
-		okno_pomin = { 430, 230 },
+		plansza_okno = 0.62,
+		plansza_min = 0.75,
+		plansza_odstep = 6,
 	},
 	czasy = {
 		odswiez_s = 0.2,
@@ -1036,6 +1054,9 @@ return {
 				pominiety = false,
 				dary = {
 				},
+				sek = 0,
+				samo = {
+				},
 			},
 		},
 		{
@@ -1049,6 +1070,9 @@ return {
 				koniec = false,
 				pominiety = false,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1065,6 +1089,9 @@ return {
 				pominiety = false,
 				dary = {
 				},
+				sek = 0,
+				samo = {
+				},
 			},
 		},
 		{
@@ -1080,6 +1107,9 @@ return {
 				pominiety = false,
 				dary = {
 				},
+				sek = 0,
+				samo = {
+				},
 			},
 		},
 		{
@@ -1094,6 +1124,9 @@ return {
 				koniec = false,
 				pominiety = false,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1111,6 +1144,9 @@ return {
 				pominiety = false,
 				dary = {
 				},
+				sek = 0,
+				samo = {
+				},
 			},
 		},
 		{
@@ -1121,6 +1157,9 @@ return {
 				koniec = false,
 				pominiety = false,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1137,6 +1176,9 @@ return {
 				pominiety = false,
 				dary = {
 				},
+				sek = 0,
+				samo = {
+				},
 			},
 		},
 		{
@@ -1152,6 +1194,9 @@ return {
 				koniec = true,
 				pominiety = true,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1173,6 +1218,9 @@ return {
 				dary = {
 					skladniki = true,
 				},
+				sek = 0,
+				samo = {
+				},
 			},
 		},
 		{
@@ -1188,6 +1236,9 @@ return {
 				koniec = false,
 				pominiety = false,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1208,6 +1259,96 @@ return {
 				dary = {
 					gemy = true,
 				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "kowal",
+					sek = 125.7,
+					samo = {
+						krol = true,
+						slime = 1,
+					},
+				},
+			},
+			w = {
+				krok = "kowal",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 125,
+				samo = {
+					krol = true,
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "kowal",
+					sek = -4,
+				},
+			},
+			w = {
+				krok = "kowal",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "kowal",
+					sek = "9",
+					samo = "x",
+				},
+			},
+			w = {
+				krok = "kowal",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					krok = "jajko",
+					koniec = true,
+					sek = 40,
+					samo = {
+						kowal = true,
+					},
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = false,
+				dary = {
+				},
+				sek = 0,
+				samo = {
+					kowal = true,
+				},
 			},
 		},
 		{
@@ -1219,11 +1360,14 @@ return {
 				},
 			},
 			w = {
-				v = 2,
+				v = 3,
 				krok = "jajko",
 				koniec = false,
 				pominiety = false,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1236,11 +1380,14 @@ return {
 				},
 			},
 			w = {
-				v = 2,
+				v = 3,
 				krok = "gotowe",
 				koniec = true,
 				pominiety = false,
 				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1257,12 +1404,15 @@ return {
 				},
 			},
 			w = {
-				v = 2,
+				v = 3,
 				krok = "kowal",
 				koniec = false,
 				pominiety = false,
 				dary = {
 					skladniki = true,
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1278,11 +1428,61 @@ return {
 				},
 			},
 			w = {
-				v = 2,
+				v = 3,
 				krok = "gotowe",
 				koniec = true,
 				pominiety = true,
 				dary = {
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "doProfilu",
+			a = {
+				{
+					krok = "kowal",
+					koniec = false,
+					sek = 61.9,
+					samo = {
+						slime = true,
+						x = false,
+					},
+				},
+			},
+			w = {
+				v = 3,
+				krok = "kowal",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 61,
+				samo = {
+					slime = true,
+				},
+			},
+		},
+		{
+			f = "doProfilu",
+			a = {
+				{
+					krok = "mag",
+					koniec = false,
+					sek = -1,
+				},
+			},
+			w = {
+				v = 3,
+				krok = "mag",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1304,6 +1504,9 @@ return {
 				pominiety = true,
 				dary = {
 					skladniki = true,
+				},
+				sek = 0,
+				samo = {
 				},
 			},
 		},
@@ -1340,7 +1543,176 @@ return {
 				pominiety = true,
 				dary = {
 				},
+				sek = 0,
+				samo = {
+				},
 			},
+		},
+		{
+			f = "pomin",
+			a = {
+				{
+					krok = "jajko",
+					koniec = false,
+					dary = {
+					},
+					sek = 70,
+					samo = {
+						kowal = true,
+					},
+				},
+			},
+			w = {
+				krok = "gotowe",
+				koniec = true,
+				pominiety = true,
+				dary = {
+				},
+				sek = 0,
+				samo = {
+					kowal = true,
+				},
+			},
+		},
+		{
+			f = "limitKroku",
+			a = { "krol" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "slime" },
+			w = 450,
+		},
+		{
+			f = "limitKroku",
+			a = { "kowal" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "ulepszenie" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "mag" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "bizuteria" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "jajko" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "zagroda" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "drzewko" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "karczmarz" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "mistrz" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "koniec" },
+			w = 330,
+		},
+		{
+			f = "limitKroku",
+			a = { "gotowe" },
+			w = 0,
+		},
+		{
+			f = "limitKroku",
+			a = { "nie_ma" },
+			w = 0,
+		},
+		{
+			f = "limitKroku",
+			a = {
+				nil,
+			},
+			w = 0,
+		},
+		{
+			f = "limitKroku",
+			a = { 5 },
+			w = 0,
+		},
+		{
+			f = "czySamo",
+			a = { "kowal", 0 },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "kowal", 329 },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "kowal", 330 },
+			w = true,
+		},
+		{
+			f = "czySamo",
+			a = { "kowal", 830 },
+			w = true,
+		},
+		{
+			f = "czySamo",
+			a = { "slime", 330 },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "slime", 450 },
+			w = true,
+		},
+		{
+			f = "czySamo",
+			a = { "gotowe", 99999 },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "nie_ma", 99999 },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = {
+				"kowal",
+				nil,
+			},
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "kowal", "999" },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "koniec", 330 },
+			w = true,
 		},
 		{
 			f = "nastepny",
@@ -2002,5 +2374,5 @@ return {
 			w = true,
 		},
 	},
-	skrot = "e90d56a5d0a5",
+	skrot = "164712ae5938",
 }

@@ -3,7 +3,7 @@
 """Próba poradnika v2 w Play — cały przebieg krok po kroku, zrzut każdego kroku (wyniki POZA repo).
 
     python -B swiat/poradnik/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--do <krok>]
-                                                  [--ponownie] [--pomin]
+                                                  [--ponownie] [--samo]
 
 Play przez tools/studio_mcp.py (znacznik próby: stan gracza bez prawdziwego zapisu, świeży gracz). Przed Play próba
 ustawia na kontenerze Workspace/Poradnik atrybut PoradnikWProbie = true (poradnik ruszy mimo znacznika próby), po Stop
@@ -17,9 +17,9 @@ P09 zagroda (przeniesienie, plansza, okno petów) · P10 drzewko (dar Diamentów
 quest) · P12 mistrz gier (przeniesienie, rzut za 0 Rybek) · P13 pożegnanie, profil (koniec), wskazówki wracają ·
 P14 konsola bez błędów poradnika.
 Po --do <krok> (D-280, 15.12.2026): --ponownie — P15 ponowne wejście w połowie (haczyk "ponownie": pamięć serwera od zera,
-krok i dary z profilu; ten sam krok, bez drugiego daru składników) · --pomin — P16 SKIP TUTORIAL (guzik pod linijką
-celu, okno potwierdzenia: najpierw KEEP GOING, potem SKIP; gracz zostaje z tym, co ma; profil pominiety, wskazówki
-gry wracają) i P17 po pominięciu poradnik nie wraca przy ponownym wejściu.
+krok i dary z profilu; ten sam krok, bez drugiego daru składników) · --samo (D-282: poradnik obowiązkowy, bez SKIP
+TUTORIAL) — P16–P16c ciche zabezpieczenie kroków kowala, biżuterii i jajka (czas kroku haczykiem „czas”, dar kroku),
+P17 ponowne wejście po nim (bez drugiego daru), P18 profil „pominiety” z wersji 1365 — poradnik nie wraca.
 Telefon: testy/proba_telefon.py (Device Simulator; tam kliknięcia z narzędzi Studio nie trafiają w ekran telefonu, a
 VirtualInputManager z execute_luau nie ma uprawnień — próba telefonu ustawia kroki haczykiem i sprawdza geometrię).
 """
@@ -144,8 +144,11 @@ KOD = {
                         'tokeny = ps.tokeny, samo = K and K:GetAttribute("LicznikPierwszychBroni") or 0, '
                         'pierwsza = P and P:GetAttribute("PierwszaBron") or false })'),
     "proby_serwer": H + GR + PK + 'return H:JSONEncode(P.Sygnaly.SterowanieProby:Invoke("%s", gracz) or {})',
-    "proby_klient": PK + 'return tostring(P.Sygnaly.SterowanieProbyKlienta:Invoke("pomin", "%s"))',
-    "atrybuty_poradnika": H + PK + ('return H:JSONEncode({ pomin = P:GetAttribute("KlientPomin"), koniec = P:GetAttribute("KlientKoniec"), '
+    "krok_haczyk": H + GR + PK + 'return H:JSONEncode(P.Sygnaly.SterowanieProby:Invoke("krok", gracz, "%s") or {})',
+    "czas": H + GR + PK + 'return H:JSONEncode(P.Sygnaly.SterowanieProby:Invoke("czas", gracz, %d) or {})',
+    "bizuteria": H + ('local B = workspace:FindFirstChild("Bizuteria") '
+                      'return H:JSONEncode({ darow = B and B:GetAttribute("LicznikDarow") or 0, ostatni = B and B:GetAttribute("OstatniDar") })'),
+    "atrybuty_poradnika": H + PK + ('return H:JSONEncode({ koniec = P:GetAttribute("KlientKoniec"), '
                                     'pominietych = P:GetAttribute("Pominietych"), odmowa = P:GetAttribute("OstatniaOdmowa"), '
                                     'start = P:GetAttribute("OstatniStart") })'),
     "okno_miejsca": 'game:GetService("ReplicatedStorage"):WaitForChild("OknoMiejsca"):Fire("%s") return "ok"',
@@ -155,7 +158,7 @@ CEL_KROKOW = ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko
 
 
 class Dosc(Exception):
-    """Koniec przebiegu na kroku z --do (dalej ewentualnie --ponownie / --pomin)."""
+    """Koniec przebiegu na kroku z --do (dalej ewentualnie --ponownie / --samo)."""
 
 
 def log(*a):
@@ -174,7 +177,7 @@ def main():
         sys.exit("Folder wyników leży w repozytorium — podaj folder poza repo")
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     do_kroku = argv[argv.index("--do") + 1] if "--do" in argv else "gotowe"
-    ponownie, pomin = "--ponownie" in argv, "--pomin" in argv
+    ponownie, samo = "--ponownie" in argv, "--samo" in argv
     os.makedirs(wyj, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
     from studio_mcp import StudioMCP, StudioError  # noqa: E402
@@ -409,71 +412,118 @@ def main():
                   % (sv0.get("krok"), sv.get("krok"), at.get("start"), kl.get("tekst"), kl.get("numer"), sv.get("dary"),
                      kz0.get("skladniki"), kz.get("skladniki"), sv0.get("zloto"), sv.get("zloto")))
 
-        def test_pomin():
-            """P16: SKIP TUTORIAL jak gracz (guzik, KEEP GOING, guzik, SKIP); P17: po pominięciu nie wraca."""
-            zamknij_okna("52_przed_pominieciem")
-            kl = czekaj(lambda: (lambda w: w if w.get("pomin") and w.get("pominSrodek") else None)(klient()), 30, 0.4) or klient()
+        def test_samo():
+            """D-282 ciche zabezpieczenie: czas kroku przez haczyk „czas” (limit − 2 s), krok kończy się sam z darem.
+            P16 kowal (broń klasy w ręku, za 0 Rybek, wyskok WEAPON EQUIPPED!) · P16b biżuteria (sztuka) · P16c jajko (pet) ·
+            P17 ponowne wejście po zabezpieczeniu (krok i „samo” z profilu, bez drugiego daru; kowal drugi raz — broń
+            już w ręku, nic nowego) · P18 profil „pominiety” jak po SKIP z wersji 1365 — poradnik nie wraca."""
+            def czas_do_limitu():
+                sv = serwer()
+                lim = int(sv.get("limit") or 330)
+                return js(KOD["czas"] % max(0, lim - 2), "Server")
+
+            def czekaj_krok(k, limit=25):
+                return czekaj(lambda: (lambda w: w if w.get("krok") == k else None)(serwer()), limit, 0.4)
+
+            def ustaw_krok(k):
+                r = js(KOD["krok_haczyk"] % k, "Server")
+                czekaj_skok(k, 20)
+                zamknij_okna("6x_" + k)
+                return r
+
+            zamknij_okna("60_przed_zabezpieczeniem")
             sv0, kz0 = serwer(), js(KOD["kuznia"], "Server")
-            zrzut("53_guzik_skip")
-            kroki = []
-            # 1) guzik → okno → KEEP GOING (poradnik trwa)
-            if kl.get("pominSrodek"):
-                klik(kl["pominSrodek"])
-            ok_okno = czekaj(lambda: (lambda w: w if w.get("pominOkno") else None)(klient()), 6, 0.3)
-            kroki.append("okno po kliknięciu: %s" % bool(ok_okno))
-            klik_ok = bool(ok_okno)
-            if not ok_okno:
-                luau(KOD["proby_klient"] % "otworz", "Client")
-                ok_okno = czekaj(lambda: (lambda w: w if w.get("pominOkno") else None)(klient()), 4, 0.3)
-                kroki.append("okno haczykiem: %s" % bool(ok_okno))
-            time.sleep(0.6)
-            zrzut("54_okno_skip_potwierdzenie")
-            kl = klient()
-            if kl.get("pominNieSrodek"):
-                klik(kl["pominNieSrodek"])
-            time.sleep(1.2)
-            kl, sv1 = klient(), serwer()
-            dalej = (not kl.get("pominOkno")) and bool(sv1.get("aktywny")) and sv1.get("krok") == sv0.get("krok")
-            kroki.append("KEEP GOING: okno zamknięte %s, poradnik trwa %s" % (not kl.get("pominOkno"), bool(sv1.get("aktywny"))))
-            # 2) guzik → okno → SKIP
-            if kl.get("pominSrodek"):
-                klik(kl["pominSrodek"])
-            ok2 = czekaj(lambda: (lambda w: w if w.get("pominOkno") else None)(klient()), 6, 0.3)
-            if not ok2:
-                luau(KOD["proby_klient"] % "otworz", "Client")
-                ok2 = czekaj(lambda: (lambda w: w if w.get("pominOkno") else None)(klient()), 4, 0.3)
-            kl = klient()
-            if kl.get("pominTakSrodek"):
-                klik(kl["pominTakSrodek"])
-            sv = czekaj(lambda: (lambda w: w if not w.get("aktywny") and (w.get("profil") or {}).get("pominiety") else None)(serwer()), 15, 0.4)
-            if not sv:
-                kroki.append("SKIP kliknięciem nie przeszło — haczyk klienta")
-                luau(KOD["proby_klient"] % "tak", "Client")
-                sv = czekaj(lambda: (lambda w: w if not w.get("aktywny") else None)(serwer()), 10, 0.4)
-            sv = sv or serwer()
-            time.sleep(2.0)
-            kl, wsk, kz = klient(), js(KOD["wskazowki"], "Client"), js(KOD["kuznia"], "Server")
-            at = js(KOD["atrybuty_poradnika"], "Client")
-            zrzut("55_po_pominieciu")
+            if sv0.get("krok") != "kowal":
+                ustaw_krok("kowal")
+                sv0, kz0 = serwer(), js(KOD["kuznia"], "Server")
+            time.sleep(1.0)
+            zrzut("61_kowal_przed_zabezpieczeniem")
+            cz = czas_do_limitu()
+            t0 = time.time()
+            sv = czekaj_krok("ulepszenie", 30) or serwer()
+            po_s = round(time.time() - t0, 1)
+            kz = czekaj(lambda: (lambda w: w if w.get("bron") else None)(js(KOD["kuznia"], "Server")), 15) or js(KOD["kuznia"], "Server")
+            rada_b = czekaj_rade("62_samo_rada_pierwsza_bron", 25, ["pierwsza_bron"])
             prof = sv.get("profil") or {}
-            zapisz("pomin", {"przed": sv0, "po": sv, "klient": kl, "wskazowki": wsk, "kuznia_przed": kz0, "kuznia_po": kz,
-                             "atrybuty": at, "kroki": kroki})
-            punkt("P16", klik_ok and dalej and not sv.get("aktywny") and prof.get("pominiety") is True and prof.get("koniec") is True
-                  and not sv.get("trwa") and not kl.get("pasek") and not kl.get("pomin") and at.get("koniec") == "pominiety"
-                  and kz.get("egzemplarze") == kz0.get("egzemplarze") and kz.get("bron") == kz0.get("bron")
-                  and sv.get("zloto") == sv0.get("zloto") and bool(wsk.get("widoczne")),
-                  "%s; profil %s; PoradnikTrwa %s; linijka %s, guzik %s; przedmioty %s → %s, broń %s; Rybki %s → %s; wskazówki gry %s"
-                  % ("; ".join(kroki), prof, sv.get("trwa"), kl.get("pasek"), kl.get("pomin"), kz0.get("egzemplarze"),
-                     kz.get("egzemplarze"), bool(kz.get("bron")), sv0.get("zloto"), sv.get("zloto"), wsk))
-            # P17: ponowne wejście po pominięciu — poradnik nie rusza
+            zapisz("samo_kowal", {"przed": sv0, "po": sv, "czas": cz, "kuznia_przed": kz0, "kuznia_po": kz})
+            punkt("P16", sv.get("krok") == "ulepszenie" and bool(kz.get("bron")) and not kz0.get("bron")
+                  and len(kz.get("egzemplarze") or []) == len(kz0.get("egzemplarze") or []) + 1 and sv.get("zloto") == sv0.get("zloto")
+                  and (prof.get("samo") or {}).get("kowal") is True and sv.get("samoAtr") == "kowal" and bool(rada_b),
+                  "kowal: czas %s/%s s, krok po %.1f s → %s (%s); broń w ręku %s → %s; przedmioty %s → %s; Rybki %s → %s; "
+                  "profil samo %s; atrybut %s; wyskok %s" % (
+                      cz.get("sek"), cz.get("limit"), po_s, sv.get("krok"), sv.get("samoOstatnie"), bool(kz0.get("bron")),
+                      kz.get("bron"), kz0.get("egzemplarze"), kz.get("egzemplarze"), sv0.get("zloto"), sv.get("zloto"),
+                      prof.get("samo"), sv.get("samoAtr"), rada_b))
+            # P16b biżuteria
+            ustaw_krok("bizuteria")
+            bz0, sv0 = js(KOD["bizuteria"], "Server"), serwer()
+            cz = czas_do_limitu()
+            sv = czekaj_krok("jajko", 30) or serwer()
+            bz = js(KOD["bizuteria"], "Server")
+            rada = czekaj_rade("63_samo_rada_bizuteria", 25, ["bizuteria"])
+            prof = sv.get("profil") or {}
+            zapisz("samo_bizuteria", {"przed": sv0, "po": sv, "biz_przed": bz0, "biz_po": bz})
+            punkt("P16b", sv.get("krok") == "jajko" and (bz.get("darow") or 0) == (bz0.get("darow") or 0) + 1
+                  and (prof.get("dary") or {}).get("sztuka") is True and (prof.get("samo") or {}).get("bizuteria") is True
+                  and sv.get("zloto") == sv0.get("zloto"),
+                  "biżuteria: krok → %s (%s); darów biżuterii %s → %s (%s); dary %s; rada %s; Rybki %s → %s" % (
+                      sv.get("krok"), sv.get("samoOstatnie"), bz0.get("darow"), bz.get("darow"), bz.get("ostatni"),
+                      prof.get("dary"), bool(rada), sv0.get("zloto"), sv.get("zloto")))
+            # P16c jajko
+            czekaj_skok("jajko", 20)
+            zamknij_okna("64_jajko_przed")
+            sv0 = serwer()
+            cz = czas_do_limitu()
+            sv = czekaj_krok("zagroda", 30) or serwer()
+            time.sleep(2.0)
+            zrzut("65_samo_jajko_pet")
+            sv = serwer()
+            prof = sv.get("profil") or {}
+            zapisz("samo_jajko", {"przed": sv0, "po": sv})
+            punkt("P16c", sv.get("krok") == "zagroda" and (sv.get("pety") or 0) == (sv0.get("pety") or 0) + 1
+                  and (prof.get("dary") or {}).get("jajko") is True and (prof.get("samo") or {}).get("jajko") is True
+                  and sv.get("zloto") == sv0.get("zloto"),
+                  "jajko: krok → %s (%s); pety %s → %s; dary %s; samo %s; Rybki %s → %s" % (
+                      sv.get("krok"), sv.get("samoOstatnie"), sv0.get("pety"), sv.get("pety"), prof.get("dary"),
+                      prof.get("samo"), sv0.get("zloto"), sv.get("zloto")))
+            # P17 ponowne wejście po zabezpieczeniu: krok z profilu, bez drugiego daru; kowal drugi raz — broń już w ręku
+            zamknij_okna("66_przed_ponownym")
+            sv0, kz0, bz0 = serwer(), js(KOD["kuznia"], "Server"), js(KOD["bizuteria"], "Server")
+            js(KOD["proby_serwer"] % "ponownie", "Server")
+            time.sleep(1.0)
+            sv = czekaj(lambda: (lambda w: w if w.get("aktywny") else None)(serwer()), 40) or serwer()
+            kl = czekaj(lambda: (lambda w: w if w.get("pasek") and w.get("krok") == sv0.get("krok") else None)(klient()), 25) or klient()
+            zrzut("67_po_ponownym_wejsciu")
+            ustaw_krok("kowal")
+            czas_do_limitu()
+            sv2 = czekaj_krok("ulepszenie", 30) or serwer()
+            kz, bz = js(KOD["kuznia"], "Server"), js(KOD["bizuteria"], "Server")
+            zapisz("samo_ponownie", {"przed": sv0, "po": sv, "klient": kl, "kowal_drugi": sv2, "kuznia_przed": kz0, "kuznia_po": kz})
+            punkt("P17", bool(sv.get("aktywny")) and sv.get("krok") == sv0.get("krok") and set(sv.get("samo") or {}) >= {"kowal", "bizuteria", "jajko"}
+                  and (sv.get("dary") or {}).get("jajko") is True and (sv.get("dary") or {}).get("sztuka") is True
+                  and sv.get("pety") == sv0.get("pety") and bz.get("darow") == bz0.get("darow")
+                  and sv2.get("krok") == "ulepszenie" and str(sv2.get("samoOstatnie")) == "kowal:juz"
+                  and kz.get("egzemplarze") == kz0.get("egzemplarze") and kz.get("bron") == kz0.get("bron"),
+                  "krok przed %s, po ponownym wejściu %s (linijka „%s”); samo %s; dary %s; pety %s → %s; darów biżuterii %s → %s; "
+                  "kowal drugi raz: %s, przedmioty %s → %s" % (
+                      sv0.get("krok"), sv.get("krok"), kl.get("tekst"), sv.get("samo"), sv.get("dary"), sv0.get("pety"), sv.get("pety"),
+                      bz0.get("darow"), bz.get("darow"), sv2.get("samoOstatnie"), len(kz0.get("egzemplarze") or []),
+                      len(kz.get("egzemplarze") or [])))
+            # P18 profil „pominiety” (SKIP z wersji 1365): poradnik nie wraca
+            zamknij_okna("68_przed_pominietym")
             luau(PK + 'P:SetAttribute("OstatniaOdmowa", nil) return "ok"', "Server")
+            js(KOD["proby_serwer"] % "pomin", "Server")
+            time.sleep(1.0)
             js(KOD["proby_serwer"] % "ponownie", "Server")
             # serwer czeka na wczytanie profilu (w próbie bez atrybutu wczytania: SG.czekaj_s = 6 s), więc do 20 s
             czekaj(lambda: js(KOD["atrybuty_poradnika"], "Client").get("odmowa"), 20, 0.5)
             sv2, at2 = serwer(), js(KOD["atrybuty_poradnika"], "Client")
-            zapisz("pomin_ponownie", {"serwer": sv2, "atrybuty": at2})
-            punkt("P17", not sv2.get("aktywny") and at2.get("odmowa") in ("ukonczony", "pominiety") and not sv2.get("trwa"),
-                  "po ponownym wejściu: aktywny %s, odmowa %s" % (sv2.get("aktywny"), at2.get("odmowa")))
+            zapisz("pominiety_1365", {"serwer": sv2, "atrybuty": at2})
+            # profil „pominiety” ma też koniec = true — logika odmawia już na „ukonczony”
+            punkt("P18", not sv2.get("aktywny") and at2.get("odmowa") in ("ukonczony", "pominiety") and not sv2.get("trwa")
+                  and (sv2.get("profil") or {}).get("pominiety") is True,
+                  "profil „pominiety” (SKIP z 1365) → po ponownym wejściu: aktywny %s, odmowa %s, PoradnikTrwa %s"
+                  % (sv2.get("aktywny"), at2.get("odmowa"), sv2.get("trwa")))
 
         stan = call("get_studio_state")["text"]
         if "Current Studio Mode: Edit" not in stan:
@@ -805,8 +855,8 @@ def main():
                 pass
             if ponownie:
                 test_ponownie()
-            if pomin:
-                test_pomin()
+            if samo:
+                test_samo()
         finally:
             try:
                 zapisz("kamera", js('return game:GetService("HttpService"):JSONEncode(_G.PoradnikDiagKamery or {})', "Client"))

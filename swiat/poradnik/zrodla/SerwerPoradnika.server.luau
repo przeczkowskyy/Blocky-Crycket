@@ -2,8 +2,9 @@
 	SerwerPoradnika — poradnik v2 (przebieg Karola z 14.12.2026 + jego dopisek tego dnia: ulepszanie oceny, biżuteria,
 	drzewko; Script, RunContext = Server, w kontenerze Workspace/Poradnik; budowa: swiat/poradnik/zbuduj.py).
 	OD 15.12.2026 (D-280) DO WYDANIA: poradnik dostaje każdy nowy gracz (kto — L.czyUruchomic: bez wpisu poradnika
-	w profilu i bez postępu; nie po ukończeniu ani po SKIP TUTORIAL; nie w próbach gry ze znacznikiem próby StanGracza
-	ZapisProbaDo, chyba że kontener ma PoradnikWProbie = true). Strażnik Studio niżej zdejmuje tools/publikacja_bc.py
+	w profilu i bez postępu; nie po ukończeniu ani po SKIP TUTORIAL z wersji 1365; nie w próbach gry ze znacznikiem próby
+	StanGracza ZapisProbaDo, chyba że kontener ma PoradnikWProbie = true). D-282 (Karol 15.12): poradnik obowiązkowy —
+	SKIP TUTORIAL usunięty, serwer nie przyjmuje pominięcia od klienta; zamiast tego ciche zabezpieczenie (niżej, „samo”). Strażnik Studio niżej zdejmuje tools/publikacja_bc.py
 	w wersji do wydania. Kuźnia: tylko jej wydawalny sygnał Sygnaly/Poradnik ("stan", "dar" — plik Pawła, D-280), bez
 	haczyków testowych; pierwszą broń (slot broni, założona) daje sama kuźnia każdemu graczowi bez broni w ręku.
 	Ponowne wejście: krok z profilu (pakiet poradnika), dary (składniki, Diamenty) najwyżej raz na profil; pierwsza
@@ -23,21 +24,28 @@
 		klient                — zgłoszenie klienta („plansza”, „pozegnanie”).
 	„bez_nil” przy atrybut_gracza_zmiana: liczy się tylko zmiana jednej wartości na inną (MistrzPole nil → 1 to nie rzut).
 	„potem” = nazwany haczyk po końcu kroku (pierwsza_bron: wyskok „WEAPON EQUIPPED!”, gdy kuźnia założyła pierwszą broń).
+	Ciche zabezpieczenie (D-282, D.samo): serwer liczy czas w grze w bieżącym kroku (w.st.sek, do profilu co
+	D.samo.zapis_s); po L.limitKroku krok kończy się sam — najpierw nazwana akcja (SAMO niżej: broń klasy w ręku z kuźni,
+	sztuka biżuterii, pet z jajka; dar najwyżej raz — dary w profilu, kuźnia nic nie robi, gdy broń już w ręku), potem
+	zdarzenie końca kroku. Który krok skończył się sam: profil „samo”, atrybut gracza D.samo.atrybut, licznik kontenera
+	Samoczynnych. Gracz nie widzi przycisku ani napisu.
 	Przeniesienie (D.skok, Karol 14.12: „żebym się teleportował… zamiast chodzić”): klient po kroku czeka na koniec
 	scenek, okien i wyskoków, ściemnia ekran i wysyła "skok"; serwer stawia postać przy celu kroku przodem do niego
 	(RequestStreamAroundAsync, potem PivotTo — jak swiat/teleport_chmury), raz na wejście w krok, tylko gdy gracz jest
 	dalej niż D.skok.min_odl. Krok „krol”: położenie króla od klienta, przyjęte tylko blisko bramy.
-	Stan w profilu: Sygnaly/DanePakietu StanGracza, pakiet D.pakiet = { v, krok, koniec, pominiety, dary }. Atrybut
+	Stan w profilu: Sygnaly/DanePakietu StanGracza, pakiet D.pakiet = { v, krok, koniec, pominiety, dary, sek, samo }. Atrybut
 	kontenera PoradnikOdNowa = true: w Studio konto z atrybutu D.atrybuty.konto zaczyna od zera przy każdym wejściu
 	(brama zamknięta tylko w pamięci serwera bramy — atrybut gracza BramaOdNowa); poza Studio nic nie znaczy. Na czas
 	poradnika atrybut gracza PoradnikTrwa = true (wskazówki celu swiat/wskazowki_gry milkną, łup kowala czeka, kuźnia
 	przyjmuje "dar").
 	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok, skokDo, wejscie } · "nagroda",
 	{ ile } · "rada", id · "skok", { ok, powod?, krok } · "koniec", { pominiety }; klient → serwer "gotowy" · "plansza" ·
-	"pozegnanie" · "pomin" (SKIP TUTORIAL po potwierdzeniu; każde najwyżej co D.czasy.odstep_zdarzen_s) · "skok",
-	położenie króla? (raz na krok).
+	"pozegnanie" (każde najwyżej co D.czasy.odstep_zdarzen_s) · "skok", położenie króla? (raz na krok). Innych zdarzeń
+	klienta serwer nie przyjmuje (D-282: także "pomin" — przycisku już nie ma).
 	Haczyk testowy Sygnaly/SterowanieProby: ("stan", gracz?) · ("zdarzenie", gracz?, nazwa) · ("krok", gracz?, krok)
-	· ("start", gracz?) · ("ponownie", gracz?) — jak ponowne wejście: stan z profilu · ("pomin", gracz?) — tylko w próbach.
+	· ("start", gracz?) · ("ponownie", gracz?) — jak ponowne wejście: stan z profilu · ("pomin", gracz?) — profil
+	„pominiety” jak po SKIP z wersji 1365 · ("czas", gracz?, sek) — czas w bieżącym kroku (próba zabezpieczenia) — tylko
+	w próbach.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -156,7 +164,8 @@ local function modul(korzen, nazwa)
 end
 
 ------------------------------------------------------------------ stan graczy
-local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary }, aktywny, odNowa, przed, bonCzas, ostatnie, skoki }
+local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary, sek, samo }, aktywny, odNowa, przed, bonCzas, ostatnie,
+-- skoki, zapisSek, samoTrwa }
 local SG = D.stan_gracza
 
 local function zapiszProfil(gracz, w)
@@ -516,6 +525,7 @@ end
 local function ustawKrok(gracz, w, nowy)
 	local stary = w.st.krok
 	w.st.krok = nowy
+	w.st.sek = 0 -- D-282: czas w nowym kroku od zera
 	w.skoki[nowy] = nil
 	if nowy == D.kroki[#D.kroki] then
 		w.st.koniec = true
@@ -733,22 +743,117 @@ local function aktywuj(gracz, wymus)
 	kontener:SetAttribute("OstatniStart", (if wpis == nil then "nowy:" else "z profilu:") .. st.krok)
 end
 
--- SKIP TUTORIAL (D-280, Karol 15.12): koniec poradnika na życzenie gracza — gracz zostaje z tym, co ma; profil
--- { koniec, pominiety } — poradnik już nie wraca
-local function pominPoradnik(gracz, w)
-	if not w.aktywny then
+------------------------------------------------------------------ ciche zabezpieczenie (D-282)
+-- Karol 15.12: „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze przedmioty, misje i pety właśnie
+-- na nim zdobywa.” Krok, który przez L.limitKroku sekund czasu w grze się nie kończy, kończy serwer: akcja z
+-- D.samo.akcje (to, co dałby krok), potem zdarzenie końca kroku. Akcja → "dano" | "juz" | "czekaj" (spróbuj w następnym
+-- obiegu, najwyżej D.samo.czekaj_s po limicie) | "blad:…" (krok i tak idzie dalej — gracz nie utyka)
+local SAMO = {}
+
+-- kowal: broń klasy w ręku (kuźnia, plik Pawła — Sygnaly/Poradnik "bron", D-282: nic, gdy broń już w ręku; wykuta broń
+-- w plecaku → zakłada; inaczej wykucie broni pierwszej krainy ze składników daru, za darmo z bonem kroku)
+function SAMO.bron(gracz)
+	local r = kuznia(D.samo.kuznia, gracz)
+	if type(r) ~= "table" then
+		return "blad:brak_kuzni"
+	end
+	if r.ok == true then
+		return if r.juz then "juz" else "dano"
+	end
+	return if r.powod == "zajety" then "czekaj" else "blad:" .. tostring(r.powod)
+end
+
+-- biżuteria: jedna sztuka jak z sakwy pierwszej krainy (losowa z rzadkości D.samo.sztuka.rzadkosc) — Bizuteria/Sygnaly/Dar
+-- (haczyk gry, zostaje w wydaniu); raz na profil (dary.sztuka zapisane przed wywołaniem)
+function SAMO.sztuka(gracz, w)
+	if w.st.dary.sztuka then
+		return "juz"
+	end
+	local B, S = D.bizuteria, D.samo.sztuka
+	local f = sygnal(B.kontener, B.dar)
+	local DB = modul(workspace:FindFirstChild(B.kontener), B.dane)
+	if not (f and DB and type(DB.przedmioty) == "table" and type(DB.kolejnoscPrzedmiotow) == "table") then
+		return "blad:brak_bizuterii"
+	end
+	local lista = {}
+	for _, id in DB.kolejnoscPrzedmiotow do
+		local p = DB.przedmioty[id]
+		if type(p) == "table" and p.rzadkosc == S.rzadkosc then
+			table.insert(lista, id)
+		end
+	end
+	if #lista == 0 then
+		return "blad:pusta_pula"
+	end
+	w.st.dary.sztuka = true
+	zapiszProfil(gracz, w)
+	local r = wolaj(f, "sztuka", gracz, { id = lista[Random.new():NextInteger(1, #lista)], kraina = S.kraina,
+		zrodlo = SG.zrodlo_daru })
+	if type(r) == "table" and r.ok == true then
+		return "dano"
+	end
+	w.st.dary.sztuka = nil
+	zapiszProfil(gracz, w)
+	return "blad:" .. tostring(type(r) == "table" and r.powod or r)
+end
+
+-- jajko: pet z jajka kroku (PetyProba/Sygnaly/SterowanieSerwera "kup" — haczyk gry, zostaje w wydaniu; za darmo z bonem
+-- kroku); bez pokazu w świecie: napis „Hatched…” i pet przy graczu; raz na profil (dary.jajko)
+function SAMO.jajko(gracz, w)
+	if w.st.dary.jajko then
+		return "juz"
+	end
+	local f = sygnal(D.pety.kontener, D.pety.sygnal)
+	local b = D.etapy.jajko and D.etapy.jajko.bon
+	if not (f and b) then
+		return "blad:brak_petow"
+	end
+	w.st.dary.jajko = true
+	zapiszProfil(gracz, w)
+	local r = wolaj(f, D.pety.kup, gracz, b.cel)
+	if type(r) == "table" and r.ok == true then
+		return "dano"
+	end
+	w.st.dary.jajko = nil
+	zapiszProfil(gracz, w)
+	return "blad:" .. tostring(type(r) == "table" and r.powod or r)
+end
+
+local function samoKoniec(gracz, w)
+	local krok = w.st.krok
+	local e = D.etapy[krok]
+	if not (w.aktywny and e and e.koniec) then
 		return
 	end
-	local krok = w.st.krok
-	w.st = L.pomin(D, w.st)
-	w.aktywny = false
-	gracz:SetAttribute(A.krok, w.st.krok)
-	zapiszProfil(gracz, w)
-	wolaj(sygnal(SG.kontener, SG.sterowanie), "bon", gracz, nil)
-	gracz:SetAttribute(A.trwa, false)
-	zdarzenia:FireClient(gracz, "koniec", { pominiety = true })
-	kontener:SetAttribute("Pominietych", (kontener:GetAttribute("Pominietych") or 0) + 1)
-	kontener:SetAttribute("OstatniePominiecie", krok)
+	-- zapis „sam” przed akcją: akcja może skończyć krok sama (atrybut kuźni, liczba petów) — pomiar lejka
+	if not w.st.samo[krok] then
+		w.st.samo[krok] = true
+		gracz:SetAttribute(D.samo.atrybut, krok)
+		kontener:SetAttribute("Samoczynnych", (kontener:GetAttribute("Samoczynnych") or 0) + 1)
+	end
+	local akcja = D.samo.akcje[krok]
+	local wynik = "dalej"
+	if akcja and SAMO[akcja] then
+		local ok, r = pcall(SAMO[akcja], gracz, w)
+		wynik = if ok then tostring(r) else "blad"
+		if not ok then
+			warn(P .. "zabezpieczenie " .. akcja .. ": " .. tostring(r))
+		end
+	end
+	kontener:SetAttribute("OstatnieSamo", krok .. ":" .. wynik)
+	if wynik == "czekaj" and w.st.sek < L.limitKroku(D, krok) + D.samo.czekaj_s then
+		return -- kuźnia akurat kuje (gracz może sam skończyć krok) — następny obieg pętli
+	end
+	if stany[gracz] ~= w or not w.aktywny or w.st.krok ~= krok then
+		return -- krok już przeszedł (akcja albo gracz)
+	end
+	if string.sub(wynik, 1, 4) == "blad" then
+		warn(P .. "krok " .. krok .. " skończył się sam bez daru: " .. wynik)
+	end
+	zdarzenie(gracz, e.koniec.zdarzenie)
+	if w.st.krok == krok then
+		zapiszProfil(gracz, w)
+	end
 end
 
 Players.PlayerAdded:Connect(function(g)
@@ -762,6 +867,8 @@ Players.PlayerRemoving:Connect(function(g)
 	rozlacz(g)
 end)
 
+-- D-282: klient może zgłosić tylko "gotowy", "skok" i zdarzenie końca kroku „klient” (plansza, pożegnanie); "pomin"
+-- (SKIP TUTORIAL z wersji 1365) i wszystko inne serwer pomija
 zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj, arg)
 	local w = stany[gracz]
 	if not w or not w.aktywny then
@@ -794,18 +901,38 @@ zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj, arg)
 	local k = (D.etapy[w.st.krok] or {}).koniec
 	if rodzaj == "gotowy" then
 		wyslij(gracz, w)
-	elseif rodzaj == "pomin" then
-		pominPoradnik(gracz, w)
 	elseif k and k.rodzaj == "klient" and rodzaj == k.zdarzenie then
 		zdarzenie(gracz, rodzaj)
 	end
 end)
 
--- pętla: podłączenia (kontenery mogą dojść później) i odnowienie bonu przed wygaśnięciem
+-- pętla: podłączenia (kontenery mogą dojść później), odnowienie bonu przed wygaśnięciem, czas w kroku i ciche
+-- zabezpieczenie (D-282)
 task.spawn(function()
+	local poprzedni = os.clock()
 	while kontener.Parent do
 		podlaczKontenery()
+		local zegar = os.clock()
+		local dt = math.clamp(zegar - poprzedni, 0, 5) -- długa przerwa serwera nie liczy się jako czas gracza
+		poprzedni = zegar
 		for g, w in stany do
+			if w.aktywny and g.Parent == Players then
+				w.st.sek = (w.st.sek or 0) + dt
+				if zegar - (w.zapisSek or 0) > D.samo.zapis_s then
+					w.zapisSek = zegar
+					zapiszProfil(g, w)
+				end
+				if not w.samoTrwa and L.czySamo(D, w.st.krok, w.st.sek) then
+					w.samoTrwa = true
+					task.spawn(function()
+						local ok, blad = pcall(samoKoniec, g, w)
+						if not ok then
+							warn(P .. "zabezpieczenie kroku: " .. tostring(blad))
+						end
+						w.samoTrwa = false
+					end)
+				end
+			end
 			local k = (D.etapy[w.st.krok] or {}).koniec
 			-- krok z „ponow” (koło ocen): bon odnawiany co chwilę — pudło niczego nie kosztuje, także gdy dwa pudła z rzędu
 			-- dają ten sam napis atrybutu (wtedy atrybut się nie zmienia i słuchacz nie dostaje zdarzenia)
@@ -828,6 +955,24 @@ end)
 
 ------------------------------------------------------------------ haczyk testowy
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
+-- stan „pominiety” — tylko w próbach (gracze, którzy w wersji 1365 nacisnęli SKIP TUTORIAL; D-282: przycisku już nie
+-- ma, a serwer nie przyjmuje pominięcia od klienta); profil { koniec, pominiety } — poradnik już nie wraca
+local function pominPoradnik(gracz, w)
+	if not w.aktywny then
+		return
+	end
+	local krok = w.st.krok
+	w.st = L.pomin(D, w.st)
+	w.aktywny = false
+	gracz:SetAttribute(A.krok, w.st.krok)
+	zapiszProfil(gracz, w)
+	wolaj(sygnal(SG.kontener, SG.sterowanie), "bon", gracz, nil)
+	gracz:SetAttribute(A.trwa, false)
+	zdarzenia:FireClient(gracz, "koniec", { pominiety = true })
+	kontener:SetAttribute("Pominietych", (kontener:GetAttribute("Pominietych") or 0) + 1)
+	kontener:SetAttribute("OstatniePominiecie", krok)
+end
+
 sterowanie.OnInvoke = function(polecenie, g, a)
 	local gracz = if typeof(g) == "Instance" and g:IsA("Player") then g else Players:GetPlayers()[1]
 	if not gracz then
@@ -837,7 +982,9 @@ sterowanie.OnInvoke = function(polecenie, g, a)
 	if polecenie == "stan" then
 		return { ok = true, aktywny = w ~= nil and w.aktywny, krok = w and w.st.krok, koniec = w and w.st.koniec,
 			odNowa = w and w.odNowa, odmowa = kontener:GetAttribute("OstatniaOdmowa"), profil = czytajProfil(gracz),
-			pominiety = w and w.st.pominiety, dary = w and w.st.dary }
+			pominiety = w and w.st.pominiety, dary = w and w.st.dary, sek = w and w.st.sek, samo = w and w.st.samo,
+			limit = w and L.limitKroku(D, w.st.krok), samoAtr = gracz:GetAttribute(D.samo.atrybut),
+			samoOstatnie = kontener:GetAttribute("OstatnieSamo") }
 	elseif polecenie == "zdarzenie" then
 		zdarzenie(gracz, a)
 		return { ok = true, krok = w and w.st.krok }
@@ -875,6 +1022,13 @@ sterowanie.OnInvoke = function(polecenie, g, a)
 		end
 		pominPoradnik(gracz, w)
 		return { ok = true, krok = w.st.krok, profil = czytajProfil(gracz) }
+	elseif polecenie == "czas" then
+		-- próba zabezpieczenia (D-282): czas w bieżącym kroku jak po tylu sekundach gry
+		if not (w and w.aktywny and type(a) == "number" and a >= 0) then
+			return { ok = false, powod = "brak" }
+		end
+		w.st.sek = a
+		return { ok = true, krok = w.st.krok, sek = w.st.sek, limit = L.limitKroku(D, w.st.krok) }
 	end
 	return { ok = false, powod = "nieznane" }
 end

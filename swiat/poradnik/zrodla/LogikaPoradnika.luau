@@ -5,8 +5,10 @@
 
 		czyUruchomic(D, info) → { ok, powod }    info: studio, user_id, dla, proba_do, teraz, w_probie, od_nowa, koniec,
 		                                          pominiety, nowy, poziom, wygrane (D-280, 15.12.2026: każdy nowy gracz)
-		zProfilu(D, wpis) → { krok, koniec, pominiety, dary }   doProfilu(D, st) → { v, krok, koniec, pominiety, dary }
-		pomin(D, st) → stan po SKIP TUTORIAL
+		zProfilu(D, wpis) → { krok, koniec, pominiety, dary, sek, samo }
+		doProfilu(D, st) → { v, krok, koniec, pominiety, dary, sek, samo }
+		pomin(D, st) → stan „pominiety” (SKIP z wersji 1365; od D-282 bez przycisku — tylko haczyk prób)
+		limitKroku(D, krok) → sekundy (0 = bez limitu)   czySamo(D, krok, sek) → bool   (ciche zabezpieczenie, D-282)
 		nastepny(D, krok, zdarzenie) → krok       numer(D, krok) → 1…D.widoczne albo 0
 		bon(D, krok) → { zrodlo, cel } | nil      ileDolozyc(D, ma) → liczba składników do dołożenia
 		czyje(napis, nazwa) → bool                wygranaSlime(D, info) → bool
@@ -48,22 +50,35 @@ function L.czyUruchomic(D, info)
 	return { true, "ok" }
 end
 
+-- słownik flag z profilu: tylko klucze-napisy z wartością true
+local function flagi(t)
+	local w = {}
+	if type(t) == "table" then
+		for k, v in t do
+			if type(k) == "string" and v == true then
+				w[k] = true
+			end
+		end
+	end
+	return w
+end
+
+-- sek: sekundy czasu w grze w bieżącym kroku (D-282); samo: kroki zakończone przez ciche zabezpieczenie
 function L.zProfilu(D, wpis)
 	local kroki = D.kroki
-	local st = { krok = kroki[1], koniec = false, pominiety = false, dary = {} }
+	local st = { krok = kroki[1], koniec = false, pominiety = false, dary = {}, sek = 0, samo = {} }
 	if type(wpis) ~= "table" then
 		return st
 	end
-	if type(wpis.dary) == "table" then
-		for k, v in wpis.dary do
-			if type(k) == "string" and v == true then
-				st.dary[k] = true
-			end
-		end
+	st.dary = flagi(wpis.dary)
+	st.samo = flagi(wpis.samo)
+	if liczba(wpis.sek) and wpis.sek >= 0 then
+		st.sek = math.floor(wpis.sek)
 	end
 	if wpis.koniec == true or wpis.pominiety == true then
 		st.krok = kroki[#kroki]
 		st.koniec = true
+		st.sek = 0
 		st.pominiety = wpis.pominiety == true
 		return st
 	end
@@ -91,15 +106,31 @@ local function dary(t)
 end
 
 function L.doProfilu(D, st)
-	return { v = D.wersja, krok = st.krok, koniec = st.koniec == true, pominiety = st.pominiety == true, dary = dary(st.dary) }
+	return { v = D.wersja, krok = st.krok, koniec = st.koniec == true, pominiety = st.pominiety == true, dary = dary(st.dary),
+		sek = if liczba(st.sek) and st.sek >= 0 then math.floor(st.sek) else 0, samo = dary(st.samo) }
 end
 
--- SKIP TUTORIAL (D-280): krok „gotowe”, koniec i pominiety; dary zostają; ukończony bez zmian
+-- stan „pominiety” (SKIP TUTORIAL był tylko w wersji 1365 — D-282: poradnik obowiązkowy; profil zostaje takim graczom,
+-- a odtwarza go tylko haczyk prób): krok „gotowe”, koniec i pominiety; dary i samo zostają; ukończony bez zmian
 function L.pomin(D, st)
 	if type(st) ~= "table" or st.koniec == true then
 		return st
 	end
-	return { krok = D.kroki[#D.kroki], koniec = true, pominiety = true, dary = dary(st.dary) }
+	return { krok = D.kroki[#D.kroki], koniec = true, pominiety = true, dary = dary(st.dary), sek = 0, samo = dary(st.samo) }
+end
+
+-- ciche zabezpieczenie (D-282): po ilu sekundach czasu w grze krok kończy się sam; kroki spoza łańcucha → 0 (bez limitu)
+function L.limitKroku(D, krok): number
+	if type(krok) ~= "string" or D.przejscia[krok] == nil then
+		return 0
+	end
+	local v = D.samo.limity[krok]
+	return if liczba(v) and v > 0 then v else D.samo.limit_s
+end
+
+function L.czySamo(D, krok, sek): boolean
+	local lim = L.limitKroku(D, krok)
+	return lim > 0 and liczba(sek) and sek >= lim
 end
 
 function L.nastepny(D, krok, zdarzenie)
@@ -245,6 +276,10 @@ function L.wywolaj(D, f, a)
 		return L.doProfilu(D, a[1])
 	elseif f == "pomin" then
 		return L.pomin(D, a[1])
+	elseif f == "limitKroku" then
+		return L.limitKroku(D, a[1])
+	elseif f == "czySamo" then
+		return L.czySamo(D, a[1], a[2])
 	elseif f == "nastepny" then
 		return L.nastepny(D, a[1], a[2])
 	elseif f == "numer" then

@@ -10,7 +10,11 @@
    „Poradnik” w stanie gracza; atrybuty bramy i wskazówek; nazwy instancji i napisy okien Pawła, przyciski HUD;
 5. wydanie (od 15.12.2026, D-280): pakiet na liście wydania (tools/publikacja_bc.json) z haczykami prób, zbuduj.py
    --sucho i --sucho --publikacja przechodzą, w wersji do wydania bez numeru konta; kuźnia daje wydawalny sygnał
-   Poradnik (stan, dar), a poradnik nie woła jej haczyków testowych.
+   Poradnik (stan, dar, bron), a poradnik nie woła jej haczyków testowych;
+6. D-282 (Karol 15.12.2026, poradnik obowiązkowy): bez SKIP TUTORIAL (klient bez przycisku i bez "pomin", serwer nie
+   przyjmuje pominięcia od klienta, w wersji do wydania nie ma ani haczyków prób, ani „pomin”); ciche zabezpieczenie —
+   limity kroków, akcje (broń klasy z kuźni, sztuka biżuterii, pet z jajka) przez wydawalne sygnały innych pakietów,
+   przebieg „wszystkie kroki same” w lustrze; plansza petów przy oknie liczona obok panelu okna.
 """
 import copy
 import json
@@ -182,11 +186,15 @@ class TestLuau(unittest.TestCase):
         # zdarzenie nie w porę nic nie zmienia (np. wykucie przed wygraną ze slime'em)
         self.assertEqual(LP.nastepny(D, "slime", "wykucie"), "slime")
         self.assertEqual(LP.z_profilu(D, {"krok": "mag", "koniec": True}),
-                         {"krok": "gotowe", "koniec": True, "pominiety": False, "dary": {}})
-        # SKIP TUTORIAL: koniec i pominiety, dary zostają; z profilu po pominięciu — krok „gotowe”
+                         {"krok": "gotowe", "koniec": True, "pominiety": False, "dary": {}, "sek": 0, "samo": {}})
+        # profil „pominiety” (SKIP z wersji 1365 — D-282: przycisku już nie ma): koniec i pominiety, dary zostają;
+        # z profilu po pominięciu — krok „gotowe”, a poradnik nie wraca
         po = LP.pomin(D, {"krok": "jajko", "koniec": False, "pominiety": False, "dary": {"skladniki": True}})
-        self.assertEqual(po, {"krok": "gotowe", "koniec": True, "pominiety": True, "dary": {"skladniki": True}})
+        self.assertEqual(po, {"krok": "gotowe", "koniec": True, "pominiety": True, "dary": {"skladniki": True}, "sek": 0,
+                              "samo": {}})
         self.assertEqual(LP.z_profilu(D, LP.do_profilu(D, po))["krok"], "gotowe")
+        self.assertEqual(LP.czy_uruchomic(D, {"studio": False, "teraz": 1000, "nowy": False, "pominiety": True}),
+                         [False, "pominiety"])
         # kto dostaje poradnik (D-280): nowy gracz tak, gracz z postępem bez wpisu nie, gracz w trakcie poradnika tak
         baza = {"studio": False, "teraz": 1000, "nowy": True, "poziom": 1, "wygrane": 0}
         self.assertEqual(LP.czy_uruchomic(D, baza), [True, "ok"])
@@ -199,6 +207,47 @@ class TestLuau(unittest.TestCase):
         self.assertEqual(LP.czy_uruchomic(D, dict(baza, koniec=True, od_nowa=True, user_id=5, dla=5)), [False, "ukonczony"])
         self.assertEqual(LP.czy_uruchomic(D, dict(baza, koniec=True, od_nowa=True, studio=True, user_id=5, dla=5)),
                          [True, "od_nowa"])
+
+
+    def test_2e_zabezpieczenie_kazdy_krok_konczy_sie_sam(self):
+        """D-282: gracz, który nic nie robi, i tak przechodzi cały poradnik (każdy krok ma limit, czas zapisany
+        w profilu przeżywa ponowne wejście, nowy krok liczy od zera)."""
+        S = D["samo"]
+        st = LP.z_profilu(D, None)
+        kroki, czas = [st["krok"]], 0
+        while st["krok"] != "gotowe":
+            lim = LP.limit_kroku(D, st["krok"])
+            self.assertGreater(lim, 0, st["krok"])
+            self.assertFalse(LP.czy_samo(D, st["krok"], lim - 1))
+            self.assertTrue(LP.czy_samo(D, st["krok"], lim))
+            # ponowne wejście w połowie limitu: czas z profilu zostaje
+            st["sek"] = lim / 2
+            st = LP.z_profilu(D, LP.do_profilu(D, st))
+            self.assertEqual(st["sek"], int(lim / 2))
+            czas += lim
+            st["samo"][st["krok"]] = True
+            st["krok"] = LP.nastepny(D, st["krok"], D["etapy"][st["krok"]]["koniec"]["zdarzenie"])
+            st["sek"] = 0
+            kroki.append(st["krok"])
+        self.assertEqual(kroki, D["kroki"])
+        self.assertEqual(set(st["samo"]), set(D["kroki"][:-1]))
+        self.assertLessEqual(czas, 75 * 60, "najdłuższy możliwy poradnik")
+        self.assertEqual(LP.limit_kroku(D, "gotowe"), 0)
+        self.assertFalse(LP.czy_samo(D, "gotowe", 10 ** 6))
+        # limit ok. 5–6 min (dłuższy dla walki), akcje tylko dla kroków z darem i tylko znane
+        self.assertTrue(300 <= S["limit_s"] <= 360, S["limit_s"])
+        for k, v in S["limity"].items():
+            self.assertIn(k, D["przejscia"])
+            self.assertGreaterEqual(v, S["limit_s"])
+        self.assertEqual(S["akcje"], {"kowal": "bron", "bizuteria": "sztuka", "jajko": "jajko"})
+        self.assertLess(S["zapis_s"], S["limit_s"] / 4)
+        # Luau: to samo co lustro dla losowych czasów
+        los = random.Random(282)
+        for _ in range(120):
+            krok = los.choice(D["kroki"] + ["x", None])
+            sek = los.choice([0, 1, S["limit_s"] - 1, S["limit_s"], 449, 450, 10 ** 6, -5, None, "x"])
+            w = self.wolaj("czySamo", D, krok, sek)
+            self.assertEqual(bool(w[0]) if w else False, LP.czy_samo(D, krok, sek), (krok, sek))
 
 
 # ====================================================================================== 3. źródła
@@ -250,8 +299,50 @@ class TestZrodel(unittest.TestCase):
         # klient nie zmienia cudzych przycisków (strzałki i ramki są jego własne)
         self.assertNotRegex(k, r"\bb\.(Visible|Position|Size|Text|Image)\s*=[^=]")
         for z in set(re.findall(r'FireServer\("(\w+)"', k)):
-            self.assertIn(z, ("gotowy", "plansza", "pozegnanie", "skok", "pomin"), z)
-        self.assertIn('rodzaj == "pomin"', s)
+            self.assertIn(z, ("gotowy", "plansza", "pozegnanie", "skok"), z)
+
+    def test_3f_bez_skip_tutorial(self):
+        """D-282: przycisku SKIP i okna potwierdzenia nie ma, klient nie wysyła "pomin", serwer go nie przyjmuje;
+        stan „pominiety” robi tylko haczyk prób (blok -- @proby, w wydaniu wycięty)."""
+        k = bez_komentarzy(czytaj(ZR, KLIENT))
+        for z in ("pominGuzik", "pominTlo", "PominOkno", "SKIP", '"pomin"', "T.pomin", "U.pomin", "okno_pomin"):
+            self.assertNotIn(z, k, z)
+        T, U = D["teksty"], D["ui"]
+        for klucz in list(T) + list(U):
+            self.assertFalse(klucz.startswith("pomin"), klucz)
+        self.assertNotIn("SKIP", json.dumps(T, ensure_ascii=False).upper())
+        s = bez_komentarzy(czytaj(ZR, SERWER))
+        zdarzenia = s.split("zdarzenia.OnServerEvent:Connect", 1)[1].split("\nend)", 1)[0]
+        self.assertNotIn("pomin", zdarzenia)
+        # w wersji do wydania (wycięte bloki prób) nie ma ani haczyków prób, ani pominięcia
+        PUB = ZB.PUB
+        for plik in (SERWER, KLIENT):
+            tekst, _ = PUB.wydanie_zrodla(czytaj(ZR, plik), plik, PUB.haczyki_testowe("poradnik"), skladnia=False)
+            kod = bez_komentarzy(tekst)
+            self.assertNotIn("SterowanieProby", kod, plik)
+            self.assertNotIn("IsStudio() then", kod, plik)  # strażnik Studio zdjęty
+            self.assertNotIn('"czas"', kod, plik)
+            self.assertNotIn("pomin", kod.replace("pominiety", "").replace("pominięty", ""), plik)
+
+    def test_3g_zabezpieczenie_w_serwerze(self):
+        s = bez_komentarzy(czytaj(ZR, SERWER))
+        for akcja in set(D["samo"]["akcje"].values()):
+            self.assertIn("function SAMO.%s(" % akcja, s, akcja)
+        self.assertIn("L.czySamo(D, w.st.krok, w.st.sek)", s)
+        self.assertIn("w.st.sek = 0", s.split("local function ustawKrok", 1)[1].split("\nend\n", 1)[0])
+        # dar najwyżej raz: flaga w profilu zapisana przed wywołaniem cudzego sygnału
+        for akcja, flaga in (("sztuka", "sztuka"), ("jajko", "jajko")):
+            cialo = s.split("function SAMO.%s(" % akcja, 1)[1].split("\nend\n", 1)[0]
+            self.assertLess(cialo.index("w.st.dary.%s = true" % flaga), cialo.index("wolaj(f"), akcja)
+        # plansza petów przy oknie: liczona obok panelu okna (bez starego prawego dolnego rogu)
+        k = bez_komentarzy(czytaj(ZR, KLIENT))
+        self.assertIn("ulozPlansze(okno)", k)
+        self.assertNotIn("UDim2.new(1, -12, 1, -12)", k)
+        self.assertIn("Vector2.new(620, 150)", k)
+        self.assertIn("Size = UDim2.fromOffset(620, 150)", k)
+
+
+# ====================================================================================== 4. styki z innymi pakietami
 
     def test_3e_budowa_nie_wypisuje_numeru_konta(self):
         kod = ZB.wszystkie_kody(D)["start"]
@@ -263,7 +354,6 @@ class TestZrodel(unittest.TestCase):
             self.assertNotIn("GetUserId", w)
 
 
-# ====================================================================================== 4. styki z innymi pakietami
 class TestStykow(unittest.TestCase):
     def test_4a_bony_to_wydatki_innych_pakietow(self):
         stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "DaneStanu.luau")
@@ -293,8 +383,28 @@ class TestStykow(unittest.TestCase):
                 self.assertIn('SetAttribute("%s", string.format("%%s:' % k["atrybut"], zrodlo, k["atrybut"])
         # D-280: wydawalny sygnał kuźni (plik Pawła) zamiast haczyków testowych
         self.assertIn('sygnalPoradnika.Name = "%s"' % D["kuznia"]["sygnal"], kuz)
-        for pol in ('polecenie == "stan"', 'polecenie == "dar"'):
+        for pol in ('polecenie == "stan"', 'polecenie == "dar"', 'polecenie == "%s"' % D["samo"]["kuznia"]):
             self.assertIn(pol, kuz[kuz.index("sygnalPoradnika.OnInvoke"):], pol)
+        # D-282: broń dla poradnika tylko z PoradnikTrwa, nic przy broni w ręku, wykucie tą samą drogą co okno
+        bron = kuz.split("local function bronDlaPoradnika", 1)[1].split("\nend\n", 1)[0]
+        for kawalek in ("GetAttribute(ATR_PORADNIKA) ~= true", "bezBroniWReku(gracz, st)", "juz = true",
+                        "zalozSamo(gracz, st, e.uid)", "pcall(wykuj, gracz, st, kraina, SLOT_BRONI, wsad, nil)", "zwolnij(gracz, st)"):
+            self.assertIn(kawalek, bron, kawalek)
+        # biżuteria i pety: wydawalne haczyki gry (nie testowe) z tymi poleceniami
+        P = json.loads(czytaj(REPO, "tools", "publikacja_bc.json"))
+        wpisy = {p["pakiet"]: p for p in P["pakiety"]}
+        self.assertIn("Sygnaly/%s" % D["bizuteria"]["dar"], wpisy["bizuteria"]["haczyki_gry"])
+        self.assertNotIn("Sygnaly/%s" % D["bizuteria"]["dar"], wpisy["bizuteria"]["haczyki_testowe"])
+        self.assertIn("Sygnaly/%s" % D["pety"]["sygnal"], wpisy["pety_proba"]["haczyki_gry"])
+        self.assertNotIn("Sygnaly/%s" % D["pety"]["sygnal"], wpisy["pety_proba"]["haczyki_testowe"])
+        biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "SerwerBizuterii.server.luau")
+        self.assertIn('if polecenie ~= "sztuka" then', biz)
+        dbiz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "DaneBizuterii.luau")
+        self.assertIn('rzadkosc = "%s"' % D["samo"]["sztuka"]["rzadkosc"], dbiz)
+        pety = czytaj(REPO, "swiat", "pety_proba", "zrodla", "SerwerPetow.server.luau")
+        self.assertIn('if polecenie == "%s" then' % D["pety"]["kup"], pety)
+        self.assertIn('"%s"' % D["etapy"]["jajko"]["bon"]["cel"], czytaj(REPO, "swiat", "pety_proba", "zrodla", "DanePetow.luau")
+                      if os.path.exists(os.path.join(REPO, "swiat", "pety_proba", "zrodla", "DanePetow.luau")) else pety)
         self.assertIn('local ATR_PORADNIKA = "%s"' % D["atrybuty"]["trwa"], kuz)
         self.assertIn("pierwszaBron and D.przedmioty[e.id].slot == SLOT_BRONI", kuz)
         serw = bez_komentarzy(czytaj(ZR, SERWER))

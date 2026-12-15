@@ -9,8 +9,10 @@ sprawdzają, że LogikaPoradnika.luau daje to samo.
 
 Kto dostaje poradnik (od 15.12.2026, D-280 — poradnik do wydania): każdy nowy gracz. Nie dostaje go: gracz w próbie gry
 ze znacznikiem próby (chyba że próba poradnika sama to zezwoli), gracz, który poradnik ukończył albo pominął (SKIP
-TUTORIAL), i gracz bez wpisu poradnika w profilu, który ma już postęp (poziom > D["weteran"]["poziom_maks"] albo wygranych
-> D["weteran"]["wygrane_maks"]). „Od nowa” (każde wejście od zera, mimo ukończenia) działa tylko w Studio i tylko dla
+TUTORIAL był tylko w wersji 1365 — od D-282 poradnik jest obowiązkowy, a wpis „pominiety” zostaje tym graczom), i gracz
+bez wpisu poradnika w profilu, który ma już postęp (poziom > D["weteran"]["poziom_maks"] albo wygranych
+> D["weteran"]["wygrane_maks"]).
+Ciche zabezpieczenie (D-282): czas w kroku (`sek`, w profilu) i limit kroku (D["samo"]) — limit_kroku, czy_samo. „Od nowa” (każde wejście od zera, mimo ukończenia) działa tylko w Studio i tylko dla
 konta z atrybutu kontenera (numer ustawia zbuduj.py w Studio — nie ma go w repozytorium).
 """
 import math
@@ -45,18 +47,26 @@ def czy_uruchomic(D, info):
     return [True, "ok"]
 
 
+def _flagi(t):
+    """Słownik flag z profilu: tylko klucze-napisy z wartością true."""
+    return {k: True for k, v in t.items() if isinstance(k, str) and v is True} if isinstance(t, dict) else {}
+
+
 def z_profilu(D, wpis):
-    """Wpis profilu → stan {krok, koniec, pominiety, dary}. Brak wpisu, śmieci i nieznany krok = pierwszy krok; koniec
-    albo pominięcie ⇒ krok „gotowe”. dary: tylko klucze z wartością true (dar dany raz na profil)."""
+    """Wpis profilu → stan {krok, koniec, pominiety, dary, sek, samo}. Brak wpisu, śmieci i nieznany krok = pierwszy krok;
+    koniec albo pominięcie ⇒ krok „gotowe”. dary i samo: tylko klucze z wartością true (dar dany raz na profil; kroki
+    zakończone przez ciche zabezpieczenie, D-282). sek: sekundy czasu w grze w bieżącym kroku (liczba ≥ 0, w dół)."""
     kroki = D["kroki"]
-    st = {"krok": kroki[0], "koniec": False, "pominiety": False, "dary": {}}
+    st = {"krok": kroki[0], "koniec": False, "pominiety": False, "dary": {}, "sek": 0, "samo": {}}
     if not isinstance(wpis, dict):
         return st
-    dary = wpis.get("dary")
-    if isinstance(dary, dict):
-        st["dary"] = {k: True for k, v in dary.items() if isinstance(k, str) and v is True}
+    st["dary"] = _flagi(wpis.get("dary"))
+    st["samo"] = _flagi(wpis.get("samo"))
+    s = wpis.get("sek")
+    if _liczba(s) and s >= 0:
+        st["sek"] = int(math.floor(s))
     if wpis.get("koniec") is True or wpis.get("pominiety") is True:
-        st["krok"], st["koniec"] = kroki[-1], True
+        st["krok"], st["koniec"], st["sek"] = kroki[-1], True, 0
         st["pominiety"] = wpis.get("pominiety") is True
         return st
     k = wpis.get("krok")
@@ -66,15 +76,36 @@ def z_profilu(D, wpis):
 
 
 def do_profilu(D, st):
+    s = st.get("sek")
     return {"v": D["wersja"], "krok": st["krok"], "koniec": st["koniec"] is True, "pominiety": st.get("pominiety") is True,
-            "dary": {k: True for k, v in (st.get("dary") or {}).items() if v is True}}
+            "dary": {k: True for k, v in (st.get("dary") or {}).items() if v is True},
+            "sek": int(math.floor(s)) if _liczba(s) and s >= 0 else 0,
+            "samo": {k: True for k, v in (st.get("samo") or {}).items() if v is True}}
 
 
 def pomin(D, st):
-    """SKIP TUTORIAL: stan po pominięciu (krok „gotowe”, koniec, pominiety; dary zostają). Ukończony zostaje bez zmian."""
+    """Stan „pominiety” (SKIP TUTORIAL z wersji 1365; od D-282 bez przycisku — tylko haczyk prób odtwarza taki profil):
+    krok „gotowe”, koniec, pominiety; dary i samo zostają. Ukończony zostaje bez zmian."""
     if not isinstance(st, dict) or st.get("koniec") is True:
         return st
-    return {"krok": D["kroki"][-1], "koniec": True, "pominiety": True, "dary": dict(st.get("dary") or {})}
+    return {"krok": D["kroki"][-1], "koniec": True, "pominiety": True, "dary": dict(st.get("dary") or {}), "sek": 0,
+            "samo": dict(st.get("samo") or {})}
+
+
+def limit_kroku(D, krok):
+    """Ciche zabezpieczenie (D-282): po ilu sekundach czasu w grze krok kończy się sam. Kroki spoza łańcucha (i „gotowe”)
+    → 0 (bez limitu)."""
+    S = D["samo"]
+    if not isinstance(krok, str) or krok not in D["przejscia"]:
+        return 0
+    v = S["limity"].get(krok)
+    return v if _liczba(v) and v > 0 else S["limit_s"]
+
+
+def czy_samo(D, krok, sek):
+    """Czy krok ma się skończyć sam (czas w kroku ≥ limit kroku)."""
+    lim = limit_kroku(D, krok)
+    return lim > 0 and _liczba(sek) and sek >= lim
 
 
 def nastepny(D, krok, zdarzenie):
@@ -191,15 +222,27 @@ def przypadki(D):
     dodaj("czyUruchomic", ["x"], czy_uruchomic(D, "x"))
     for wpis in (None, {}, {"krok": "kowal"}, {"krok": "nie_ma"}, {"krok": 5}, {"krok": "mag", "koniec": True}, "x",
                  {"krok": "gotowe"}, {"krok": "jajko", "pominiety": True}, {"krok": "slime", "dary": {"skladniki": True, "x": 1}},
-                 {"krok": "mag", "dary": "x"}, {"koniec": True, "dary": {"gemy": True}}):
+                 {"krok": "mag", "dary": "x"}, {"koniec": True, "dary": {"gemy": True}},
+                 {"krok": "kowal", "sek": 125.7, "samo": {"krol": True, "slime": 1}}, {"krok": "kowal", "sek": -4},
+                 {"krok": "kowal", "sek": "9", "samo": "x"}, {"krok": "jajko", "koniec": True, "sek": 40, "samo": {"kowal": True}}):
         dodaj("zProfilu", [wpis], z_profilu(D, wpis))
     for st in ({"krok": "jajko", "koniec": False}, {"krok": "gotowe", "koniec": True},
                {"krok": "kowal", "koniec": False, "dary": {"skladniki": True, "x": False}},
-               {"krok": "gotowe", "koniec": True, "pominiety": True, "dary": {}}):
+               {"krok": "gotowe", "koniec": True, "pominiety": True, "dary": {}},
+               {"krok": "kowal", "koniec": False, "sek": 61.9, "samo": {"slime": True, "x": False}},
+               {"krok": "mag", "koniec": False, "sek": -1}):
         dodaj("doProfilu", [st], do_profilu(D, st))
     for st in ({"krok": "mag", "koniec": False, "pominiety": False, "dary": {"skladniki": True}},
-               {"krok": "gotowe", "koniec": True, "pominiety": False, "dary": {}}, {"krok": "krol", "koniec": False}):
+               {"krok": "gotowe", "koniec": True, "pominiety": False, "dary": {}}, {"krok": "krol", "koniec": False},
+               {"krok": "jajko", "koniec": False, "dary": {}, "sek": 70, "samo": {"kowal": True}}):
         dodaj("pomin", [st], pomin(D, st))
+    for krok in D["kroki"] + ["nie_ma", None, 5]:
+        dodaj("limitKroku", [krok], limit_kroku(D, krok))
+    lim = D["samo"]["limit_s"]
+    for krok, sek in (("kowal", 0), ("kowal", lim - 1), ("kowal", lim), ("kowal", lim + 500), ("slime", lim),
+                      ("slime", D["samo"]["limity"]["slime"]), ("gotowe", 99999), ("nie_ma", 99999), ("kowal", None),
+                      ("kowal", "999"), ("koniec", lim)):
+        dodaj("czySamo", [krok, sek], czy_samo(D, krok, sek))
     for krok, z in (("krol", "brama_otwarta"), ("krol", "wygrana"), ("slime", "wygrana"), ("kowal", "wykucie"),
                     ("kowal", "zaklecie"), ("ulepszenie", "ulepszenie"), ("ulepszenie", "pominiety"), ("mag", "zaklecie"),
                     ("mag", "pominiety"), ("bizuteria", "sakwa"), ("jajko", "wyklucie"), ("zagroda", "plansza"),

@@ -65,6 +65,11 @@
 	  · ("dar", gracz, { skladnik, ile, kraina }) → { ok, dodano, token } — składnik pierwszej krainy uzupełniony do
 	  `ile` (najwyżej DAR_PORADNIKA_MAKS) i jeden token tej krainy, gdy go brak; tylko gracz z atrybutem PoradnikTrwa =
 	  true (pisze go tylko serwer poradnika) i najwyżej raz na gracza w sesji serwera;
+	  D-282 (15.12.2026, agent Karola w porozumieniu wg D-280 — poradnik obowiązkowy, ciche zabezpieczenie):
+	  ("bron", gracz) → { ok, juz? | zalozono? | wykuto? } — krok kuźni, który długo się nie kończy, kończy serwer
+	  poradnika, a gracz ma mieć broń klasy w ręku: broń już w ręku → nic (juz); wykuta broń w plecaku → zakłada ją;
+	  inaczej wykucie broni pierwszej krainy z jego składników tej krainy (ta sama droga co okno: plan, wydatek — poradnik
+	  trzyma bon na wykucie, zapis, OstatnieWykucie, samo założenie); tylko gracz z PoradnikTrwa = true;
 	• questy (src/server/Questy.server.luau): ServerStorage.QuestPostep — "wykucia", "ocena_<ocena>" (udane ulepszenie),
 	  "zaklecia", "sprzedaz" (sztuk).
 ]]
@@ -1306,6 +1311,52 @@ local function darDlaPoradnika(gracz, st, a)
 	return { ok = true, dodano = dodac, token = token, tokeny = tokeny(gracz, st) }
 end
 
+-- D-282 (15.12.2026, agent Karola w porozumieniu wg D-280): ciche zabezpieczenie poradnika (swiat/poradnik) — krok
+-- kuźni, który długo się nie kończy, kończy serwer poradnika, a gracz ma skończyć z bronią klasy w ręku. Tylko gracz
+-- z PoradnikTrwa; broń już w ręku → nic; wykuta broń w plecaku → zakłada ją; inaczej wykucie broni pierwszej krainy
+-- z jego składników tej krainy tą samą drogą co okno (plan, wydatek z bonem poradnika, zapis, OstatnieWykucie).
+-- Odporne na powtórzenie: drugie wywołanie zastaje broń w ręku.
+local function bronDlaPoradnika(gracz, st)
+	if gracz:GetAttribute(ATR_PORADNIKA) ~= true then
+		return { ok = false, powod = "bez_poradnika" }
+	end
+	if st.zajety then
+		return { ok = false, powod = "zajety" }
+	end
+	if not bezBroniWReku(gracz, st) then
+		return { ok = true, juz = true }
+	end
+	for _, e in st.dane.egzemplarze do
+		local Pd = D.przedmioty[e.id]
+		if Pd and Pd.slot == SLOT_BRONI and zalozSamo(gracz, st, e.uid) then
+			return { ok = true, zalozono = true }
+		end
+	end
+	local kraina = D.kolejnoscKrain[1]
+	local G = D.granice
+	local wsad, razem, kluczy = {}, 0, 0
+	for _, s in D.skladniki do
+		local n = math.min(st.dane.skladniki[s.id] or 0, G.stos, G.max - razem)
+		if s.kraina == kraina and n >= 1 and kluczy < G.sloty then
+			wsad[s.id] = n
+			razem += n
+			kluczy += 1
+		end
+	end
+	st.zajety = true
+	local ok, w = pcall(wykuj, gracz, st, kraina, SLOT_BRONI, wsad, nil)
+	zwolnij(gracz, st)
+	if not ok then
+		warn(P .. "broń dla poradnika: " .. tostring(w))
+		return { ok = false, powod = "blad" }
+	end
+	if type(w) ~= "table" or w.ok ~= true then
+		return { ok = false, powod = if type(w) == "table" then w.powod else "blad" }
+	end
+	dolicz("LicznikBroniPoradnika")
+	return { ok = true, wykuto = true, zalozono = w.zalozonoSamo == true }
+end
+
 sygnalPoradnika.OnInvoke = function(polecenie, gracz, a)
 	if not graczZ(gracz) then
 		return { ok = false, powod = "zly_gracz" }
@@ -1319,6 +1370,8 @@ sygnalPoradnika.OnInvoke = function(polecenie, gracz, a)
 			return stanDlaPoradnika(gracz, st)
 		elseif polecenie == "dar" then
 			return darDlaPoradnika(gracz, st, a)
+		elseif polecenie == "bron" then
+			return bronDlaPoradnika(gracz, st) -- D-282
 		end
 		return { ok = false, powod = "nieznane_polecenie" }
 	end)
