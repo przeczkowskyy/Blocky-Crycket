@@ -50,6 +50,7 @@ local SoundService = game:GetService("SoundService")
 local ContentProvider = game:GetService("ContentProvider")
 
 local player = Players.LocalPlayer
+local WyklucieCandy = require(script.Parent:WaitForChild("WyklucieCandy")) :: any -- scenka jajek Candy Sky (15.12)
 
 local KOLOR_ZYL = Color3.fromRGB(83, 232, 154) -- leśne (jajka biomów: atrybut KolorZyl modelu)
 local KOLOR_BLASKU = Color3.fromHex("E6FFF0") -- leśne (atrybut KolorBlasku)
@@ -78,6 +79,7 @@ type Jajko = {
 	kolorBlasku: Color3,
 	wlasnyRuch: boolean, -- leśne: ruch w spoczynku też tutaj; jajka biomów — JajkaBiomowSpoczynek
 	zajete: boolean,
+	candy: any, -- jajko Candy Sky (atrybut modelu Candy): scenkę gra WyklucieCandy
 	pokazany: PokazPeta?,
 	-- stan ruchu jaja (ustawiany przez scenkę, czytany co klatkę)
 	kolysanie: number, -- amplituda spoczynkowa (radiany)
@@ -196,7 +198,7 @@ local function przygotuj(m: Model, id: string, wlasnyRuch: boolean): Jajko?
 	local skala = m:GetScale()
 	local kz, kb = m:GetAttribute("KolorZyl"), m:GetAttribute("KolorBlasku")
 	local j: Jajko = { id = id, kolorZyl = if typeof(kz) == "Color3" then kz else KOLOR_ZYL,
-		kolorBlasku = if typeof(kb) == "Color3" then kb else KOLOR_BLASKU, wlasnyRuch = wlasnyRuch, zajete = false,
+		kolorBlasku = if typeof(kb) == "Color3" then kb else KOLOR_BLASKU, wlasnyRuch = wlasnyRuch, zajete = false, candy = nil,
 		pokazany = nil, kolysanie = 0.012, trzesienie = 0.0, szarpniecie = -10.0, blask = 0.55,
 		model = m, korzen = korzen, jajo = jajo, dom = jajo.CFrame, kawalki = {}, domy = {}, blaski = {},
 		rdzen = neon("Rdzen", Enum.PartType.Ball, m), slup = neon("Slup swiatla", Enum.PartType.Cylinder, m),
@@ -236,6 +238,12 @@ local function przygotuj(m: Model, id: string, wlasnyRuch: boolean): Jajko?
 	j.swiatlo.Range = 14
 	j.swiatlo.Brightness = 0
 	j.swiatlo.Parent = j.rdzen
+	if m:GetAttribute("Candy") == true then
+		j.candy = WyklucieCandy.nowe(m)
+		if j.candy then
+			return j -- ma własny obrys w siatkach
+		end
+	end
 	local h = Instance.new("Highlight")
 	h.Name = "ObrysKomiksowy"
 	h.FillTransparency = 1
@@ -493,7 +501,7 @@ end
 ------------------------------------------------------------------ karta petów (układ tablicy Karola)
 -- jedna karta na jajko w świecie (id jajka → karta nad jego punktem E)
 type Karta = { id: string, gui: BillboardGui, etykiety: { [string]: TextLabel }, ikony: { ImageLabel },
-	ramki: { ImageLabel } }
+	ramki: { ImageLabel }, szanse: any }
 local karty: { [string]: Karta } = {}
 
 --[[ Karta szans nad jajkiem w stylu Candy Sky (makieta 29_jajko_karta, playtest Pawła #2, 14.12): złożona z części
@@ -648,6 +656,7 @@ local function odswiezTablice(k: Karta)
 	if not (ok and type(w) == "table" and w.ok) then
 		return
 	end
+	k.szanse = w.szanse
 	local kolejnosc = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5 }
 	for _, sz in ipairs(w.szanse) do
 		local i = kolejnosc[sz.rzadkosc]
@@ -787,7 +796,7 @@ local function kamera(cf: CFrame, czas: number, styl: Enum.EasingStyle?)
 	end
 end
 
-local function kinoStart(j: Jajko): Kino?
+local function kinoStart(j: Jajko, bezPasow: boolean?): Kino?
 	local cam = workspace.CurrentCamera
 	if not cam then
 		return nil
@@ -821,7 +830,7 @@ local function kinoStart(j: Jajko): Kino?
 	pole.Activated:Connect(function()
 		k.klik:Fire()
 	end)
-	for _, gora in ipairs({ true, false }) do
+	for _, gora in ipairs(if bezPasow then {} else { true, false }) do
 		local f = Instance.new("Frame")
 		f.BackgroundColor3 = Color3.new(0, 0, 0)
 		f.BorderSizePixel = 0
@@ -851,7 +860,7 @@ local function kinoKoniec(k: Kino)
 		local t = TS:Create(cam, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { CFrame = k.cf, FieldOfView = k.fov })
 		t:Play()
 		t.Completed:Wait()
-		cam.CameraType = k.typ
+		cam.CameraType = if k.typ == Enum.CameraType.Scriptable then Enum.CameraType.Custom else k.typ
 	end
 	for _, c in ipairs(k.ukryte) do
 		if c.Parent then
@@ -1619,7 +1628,88 @@ local function finalWyklucia(j: Jajko, wynik: any, kolor: Color3, kino: Kino?)
 	task.wait(0.55)
 end
 
+-- narzędzia dla scenki Candy Sky (src/client/WyklucieCandy.luau): kino, kliknięcia, dźwięki i karta szans są wspólne
+local NARZEDZIA = {
+	dzwiek = dzwiek, wstrzas = wstrzas, konfetti = konfetti, kliki = kliki, sygnal = sygnalPetow,
+	-- scenka Candy zajmuje cały ekran: wszystkie okna i paski gry (nie tylko HUD) znikają i wracają po niej
+	kinoStart = function(c: any): Kino?
+		local k = kinoStart(c, true)
+		if k then
+			local schowane = {}
+			for _, g in ipairs(player:WaitForChild("PlayerGui"):GetChildren()) do
+				if g:IsA("ScreenGui") and g ~= k.gui and g.Enabled then
+					g.Enabled = false
+					table.insert(schowane, g)
+				end
+			end
+			(k :: any).schowane = schowane
+		end
+		return k
+	end,
+	kinoKoniec = function(k: Kino)
+		kinoKoniec(k)
+		for _, g in ipairs((k :: any).schowane or {}) do
+			if g.Parent then
+				g.Enabled = true
+			end
+		end
+	end,
+	naKlik = function(k: Kino, f: () -> ()): () -> ()
+		local c1 = k.klik.Event:Connect(f)
+		local c2 = UIS.InputBegan:Connect(function(input)
+			if input.KeyCode == Enum.KeyCode.Space or input.KeyCode == Enum.KeyCode.ButtonA then
+				f()
+			end
+		end)
+		return function()
+			c1:Disconnect()
+			c2:Disconnect()
+		end
+	end,
+	-- prawdziwa szansa i opis premii z danych jajka (te same, które pokazuje karta nad jajkiem)
+	szansa = function(idJajka: string, pet: string): any
+		local k = karty[idJajka or LESNE.id]
+		for _, sz in ipairs(k and k.szanse or {}) do
+			if sz.pet == pet then
+				return { szansa = sz.szansa, skill = (string.gsub(string.gsub(sz.skill or "", "Złota", "Rybek"), "Złoto", "Rybki")) }
+			end
+		end
+		return nil
+	end,
+	-- dokąd leci pet na końcu scenki
+	cel = function(moje: boolean): Vector3?
+		local hrp = moje and player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		return if hrp and hrp:IsA("BasePart") then hrp.Position + Vector3.new(0, 1.5, 0) else nil
+	end,
+}
+
+-- jajko Candy: wszystkie pety z jednego zakupu w jednej scence (×2 i ×3 obok siebie)
+local function wyklucieCandy(j: Jajko, wyniki: { any }, moje: boolean)
+	if j.zajete then
+		return
+	end
+	j.zajete = true
+	j.model:SetAttribute("Wyklucie", true)
+	local ok, blad = pcall(WyklucieCandy.graj, j.candy, wyniki, NARZEDZIA, moje)
+	if not ok then
+		warn("[JajkoKorowe] scenka Candy: " .. tostring(blad))
+	end
+	j.model:SetAttribute("Wyklucie", nil)
+	if moje then
+		local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		sygnalPetow("koniec", if hrp and hrp:IsA("BasePart") then hrp.Position + hrp.CFrame.RightVector * 3 else j.korzen.Position)
+		pcall(function()
+			Z:FireServer("koniec")
+		end)
+	end
+	j.zajete = false
+end
+
 local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
+	if j.candy then
+		wyklucieCandy(j, { wynik }, zKinem == true)
+		return
+	end
 	if j.zajete then
 		return
 	end
@@ -1769,11 +1859,32 @@ task.spawn(function()
 	end
 end)
 
+local grupy: { [string]: { any } } = {} -- wyniki jednego zakupu zbierane do wspólnej scenki (serwer dopisuje nr i ile)
+
 Z.OnClientEvent:Connect(function(rodzaj, a, b)
 	if rodzaj == "wyklucie" and type(b) == "table" then
 		local id = if type(b.jajko) == "string" then b.jajko else LESNE.id
 		local j = jajkoPoId(id)
-		if j then
+		if j and j.candy then
+			local moje = a == player.UserId
+			local klucz = tostring(a) .. id
+			local g = if (tonumber(b.nr) or 1) <= 1 then {} else (grupy[klucz] or {})
+			table.insert(g, b)
+			grupy[klucz] = g
+			if #g >= (tonumber(b.ile) or 1) then
+				grupy[klucz] = nil
+				task.spawn(function()
+					local t0 = os.clock()
+					while j.zajete and os.clock() - t0 < 60 do
+						if moje then
+							WyklucieCandy.przerwij(j.candy) -- cudza scenka nie każe mi czekać na moje jajko
+						end
+						task.wait()
+					end
+					wyklucieCandy(j, g, moje)
+				end)
+			end
+		elseif j then
 			-- kilka jajek jednym zakupem (Double / Triple Hatch): kolejne scenki czekają, aż jajo skończy poprzednią
 			task.spawn(function()
 				local t0 = os.clock()
@@ -1808,7 +1919,7 @@ workspace:GetAttributeChangedSignal("JajkoTestPokazu"):Connect(function()
 	if type(v) ~= "string" or v == "" then
 		return
 	end
-	local idJ, idP = string.match(v, "^([%w_]+):([%w_]+)$")
+	local idJ, idP = string.match(v, "^([%w_]+):([%w_,]+)$") -- kilka petów po przecinku = ×2 albo ×3 (tylko jajka Candy)
 	local j = if idJ then jajkoPoId(idJ) else nil
 	if not (j and idJ and idP) then
 		warn("[JajkoKorowe] próba pokazu: nie ma takiego jajka w świecie — " .. v)
@@ -1818,6 +1929,21 @@ workspace:GetAttributeChangedSignal("JajkoTestPokazu"):Connect(function()
 		return F:InvokeServer("info", idJ)
 	end)
 	if not (ok and type(w) == "table" and w.ok) then
+		return
+	end
+	if j.candy then
+		local lista = {}
+		for pet in string.gmatch(idP, "[^,]+") do
+			for _, sz in ipairs(w.szanse) do
+				if sz.pet == pet then
+					table.insert(lista, { pet = sz.pet, nazwa = sz.nazwa, rzadkosc = sz.rzadkosc, rzadkoscNazwa = sz.rzadkoscNazwa,
+						kolor = sz.kolor, nowy = #lista ~= 1, kopie = if #lista == 1 then 4 else 1, jajko = idJ })
+				end
+			end
+		end
+		if #lista > 0 then
+			task.spawn(wyklucieCandy, j, lista, workspace:GetAttribute("JajkoTestObcy") ~= true)
+		end
 		return
 	end
 	for _, sz in ipairs(w.szanse) do
@@ -1834,7 +1960,7 @@ end)
 RunService.RenderStepped:Connect(function(dt)
 	local t = os.clock()
 	for m, j in pairs(jajka) do
-		if not m.Parent or (not j.wlasnyRuch and m:GetAttribute("Wyklucie") ~= true) then
+		if not m.Parent or (not j.wlasnyRuch and m:GetAttribute("Wyklucie") ~= true) or (j.candy and j.zajete) then
 			continue
 		end
 		-- żyły

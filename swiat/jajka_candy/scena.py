@@ -266,8 +266,11 @@ def ksztalt_2d(nazwa, punkty, grubosc, mat):
     return ob
 
 
+KROKI_LISCIA = 24                    # eksport.py bierze mniej (telefony)
+
+
 def lisc(nazwa, dl, szer, mat, zgiecie=-30):
-    n = 24
+    n = KROKI_LISCIA
     pr = [(szer * (math.sin(math.pi * i / n) ** 0.85) * (1.0 - 0.3 * i / n), dl * i / n) for i in range(1, n)]
     pkt = [(0.0, 0.0)] + pr + [(0.0, dl)] + [(-x, y) for x, y in reversed(pr)]
     ob = ksztalt_2d(nazwa, pkt, 0.045, mat)
@@ -1285,4 +1288,5 @@ def main():
     print("ok klatek:", len(lista), "wybuchy:", wybuchy, "koniec:", koniec)
 
 
-main()
+if __name__ == "__main__":
+    main()

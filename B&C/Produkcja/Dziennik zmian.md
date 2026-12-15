@@ -13,6 +13,16 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Próba w Play:** lis nagrany w spoczynku, psocie, radości i biegu. Wgrane do Studio, gry nie publikowaliśmy. Telefonu nie sprawdzaliśmy.
 - Pliki: `swiat/postacie/pety_lasu_candy.py`, `swiat/postacie/przebudowa_dane/lisciolis.json`, `swiat/pety_proba` (`zrodla/RigPetow.luau`, `zrodla/rigi/Rig_lisciolis.luau`, `testy/test_petow.py`, PROJEKT.md). Notatki: [[Zadania]], [[Pety leśnego jajka — arkusze obrotów (propozycja)]].
 
+## 2026-12-15 ok. 23:45 · Claude Code u Pawła (jajka Candy Sky i nowa scenka wyklucia w Studio)
+- **Paweł (czat):** „tak, wgraj modele jajek i buduj scenke w studio”. Zamyka uwagi #8, #26, #27, #29 i #32 z playtestu. Gry nie publikowaliśmy.
+- **Jajka:** modele Lasu, Bagna i Dżungli z `swiat/jajka_candy` (3 modele i 3 maski blasku wgrane do Robloxa) stoją na miejscach starych, z tymi samymi nazwami i atrybutami. Stare leżą w `ServerStorage/JajkaPrzedCandy` — cofnięcie to przeniesienie ich z powrotem. Gniazda stoją na krawędzi drewnianej skrzyni z mapy; mapy nie zmienialiśmy.
+- **Scenka:** nowy moduł `WyklucieCandy` — 5 kliknięć, pęknięcia, zapowiedź rzadkości kolorem, wybuch, sylwetka, odsłona, karta peta, popis (D-284) i lot do gracza. Przy ×2 i ×3 wszystkie jajka są w jednej scence, każde na własnym podeście.
+- **Poprawki Pawła w trakcie:** podesty pod dodatkowymi jajkami, szary Common, oddalenie kamery przy wyskoku, lądowanie przed podestem, popis przy ×2 i ×3; kamera po wyskoku cofa się jeszcze dalej, kliknięcia przyspieszają popis zamiast go ucinać, a ozdoby mapy stojące w kadrze znikają na czas scenki u kupującego.
+- **Serwer:** wynik zakupu niesie numer i liczbę jajek (`nr`, `ile`); ceny, losowanie i zapis bez zmian.
+- **Próby w Play:** zakup E ×1, ×2, ×3, widok innego gracza, powrót kamery, HUD i prędkości — bez błędów; przy ×3 ok. 58 klatek na sekundę na komputerze Pawła. Telefonu nie sprawdzaliśmy.
+- **Pułapka narzędzia:** `execute_luau` po zakończeniu przywraca typ kamery z chwili startu polecenia. Polecenie rozciągnięte przez koniec scenki zostawia kamerę nieruchomą — wygląda jak błąd gry, a nim nie jest (możliwe źródło zagadki ze strażnika w `KlientTeleportu`, 11.12).
+- Pliki: `src/client/WyklucieCandy.luau` (nowy), `src/client/JajkoKoroweClient.client.luau`, `src/server/JajkoKorowe.server.luau`, `swiat/jajka_candy/` (`eksport.py`, `wdroz.py`, `modele/`, `studio/`, `testy/`, PROJEKT.md), `assets/manifest.json`. Notatki: [[Playtest 2026-12-13 — uwagi Pawła]], [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-15 ok. 23:10 · Claude Code u Pawła (szkic pasa Pustyni w stylu Candy Sky — offline)
 - **Paweł (czat):** testerzy przeszli 3 krainy w ok. 1,5 h bez pakietów za Robux, więc na starcie ma być więcej krain; „ogarnij poradniki stylu map Candy Sky i zróbmy szkic pasa pustyni”, praca na modelu Fable.
 - **Styl:** zasady wyglądu map Candy Sky zebrane w `swiat/pustynia_pas/STYL_CANDY.md` (pastele, warstwowe mesy, okrągłe kępy, jasna droga, czytelne strefy).

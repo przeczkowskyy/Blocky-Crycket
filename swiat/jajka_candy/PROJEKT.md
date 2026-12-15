@@ -5,7 +5,7 @@ status: propozycja
 
 Zlecenie Pawła z 15.12.2026 (uwagi #8, #26, #27, #29, #32 z playtestu): „zrobisz jedno jajko z modelem i animacjami
 oraz to, jak by wyglądało otwieranie 2x 3x, a potem po akceptacji resztę”; przebieg animacji według jego rozpiski
-dziewięciu klatek, napisy „dopaminowe” oparte o to, jak działa nasza gra. **Propozycja — gra tego jeszcze nie używa.**
+dziewięciu klatek, napisy „dopaminowe” oparte o to, jak działa nasza gra. **Od 15.12.2026 stoi w Studio (gra niewydana) — opis niżej, „W grze”.**
 
 Druga runda, wieczór 15.12 (Paweł: „dobra dawaj dalej rozwijajmy jajo”): jajka Bagna i Dżungli, pety 3D z gry zamiast
 ikon, podskok jajka przy każdym kliknięciu, odjazd kamery przy odsłonie, krótsza scenka dla zwykłych petów.
@@ -49,3 +49,18 @@ Przy ×2 i ×3 (premie z drzewka) jajka stoją obok siebie, etapy 1–4 idą raz
 - **Do zbudowania narzędziami Robloxa według filmu:** światło, promienie, pioruny, fale, iskry, kurz, wstęgi, konfetti,
   przygaszenie świata (lokalne, tylko u gracza), napisy i karta (UI), ruch kamery.
 - **W grze tempo etapów 1–4 nadaje gracz kliknięciami** — długości z filmu dotyczą odstępów, gdy klika bez przerwy.
+
+## W grze (Studio, 15.12.2026)
+
+- **Modele:** `eksport.py` (Blender → `modele/*.glb`) → `wdroz.py wgraj` (zasoby w `studio/zasoby.json`) → `wdroz.py wstaw`
+  (`studio/ustaw.luau`): nowe jajko przejmuje miejsce, nazwę i atrybuty starego, stare trafia do `ServerStorage/JajkaPrzedCandy`.
+- **Scenka:** `src/client/WyklucieCandy.luau`, wołana z `JajkoKoroweClient`, gdy model ma atrybut `Candy`.
+- **×2 i ×3:** klony jajka i podestu z mapy tylko u klienta, wyskakują z ziemi i chowają się po scence.
+- **Kolory:** napisy i karta zawsze w kolorze rzadkości (Common szary); kolor jajka tylko w światłach i iskrach.
+- **Kadr:** przy wyskoku kamera się oddala, pet ląduje na ziemi przed podestem; ozdoby mapy (do 9 studów) między kamerą a jajkami znikają
+  na czas scenki u kupującego.
+- **Popis:** `PetyProba/Moduly/PopisWyklucia` (D-284); przy ×2 i ×3 efekty gra tylko najrzadszy pet, od Epic. Kliknięcia przyspieszają popis.
+- **Próby (Play, same go włączają i wyłączają):**
+
+      python -B swiat/jajka_candy/testy/proba_scenki.py <folder poza repo> [nazwa=jajko:pet,pet]   # filmy
+      python -B swiat/jajka_candy/testy/proba_zakupu.py                                            # prawdziwe E ×1, ×2, ×3

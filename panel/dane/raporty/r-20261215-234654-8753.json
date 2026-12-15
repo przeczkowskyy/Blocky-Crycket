@@ -1,0 +1,28 @@
+{
+ "id": "r-20261215-234654-8753",
+ "tytul": "Jajka Candy Sky i nowa scenka wyklucia w Studio",
+ "opis_md": "**Wyklucie jajek jest w Studio w nowej wersji.** Gry nie publikowaliśmy.\n\n- **Jajka:** Las, Bagno i Dżungla w stylu Candy Sky stoją na miejscach starych. Stare są schowane w `ServerStorage/JajkaPrzedCandy`.\n- **Scenka:** 5 kliknięć, pęknięcia, kolor zapowiada rzadkość, wybuch, odsłona, karta peta, popis i lot do gracza.\n- **×2 i ×3:** wszystkie jajka w jednej scence, każde na własnym podeście.\n- **Poprawki Pawła:** szary Common, kamera cofa się przy wyskoku, pet ląduje przed podestem.\n\n**Sprawdzone w Play:** zakup ×1, ×2, ×3 i widok innego gracza, bez błędów. Przy ×3 ok. 58 klatek na sekundę na komputerze.\n\n**Niesprawdzone:** telefon (czytelność napisów i płynność przy ×3).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-15T23:46:54+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/WyklucieCandy.luau",
+   "etykieta": "Scenka wyklucia"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/jajka_candy/PROJEKT.md",
+   "etykieta": "Opis jajek i scenki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

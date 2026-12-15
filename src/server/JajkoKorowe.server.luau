@@ -23,7 +23,7 @@
 	Zdalne: ReplicatedStorage.JajkoKorowe (RemoteFunction) — "info", idJajka? (bez id — leśne) → { ok, cena,
 	        szanse = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, szansa } } }
 	        ReplicatedStorage.JajkoKoroweZdarzenia (RemoteEvent, serwer → klienci) — "wyklucie", userId kupującego, wynik
-	        { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, nowy, kopie, jajko } (do wszystkich: jajko w świecie pęka
+	        { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, nowy, kopie, jajko, nr, ile } (do wszystkich: jajko w świecie pęka
 	        u każdego; jajko = id jajka, które pęka); "odmowa", tekst, idJajka (tylko do kupującego).
 
 	10.12.2026 (agent Karola, na polecenie Karola): zdjęty strażnik „tylko Studio” — pakiet petów jest w wydaniu od 3.12,
@@ -107,7 +107,8 @@ local function podepnij(st: Stanowisko)
 			zdarzenia:FireClient(gracz, "odmowa", w.tekst or "…", st.id)
 			return
 		end
-		for _, wynik in ipairs(w.wyniki) do
+		for nr, wynik in ipairs(w.wyniki) do
+			wynik.nr, wynik.ile = nr, #w.wyniki -- jajka Candy Sky pokazują cały zakup w jednej scence (15.12.2026)
 			zdarzenia:FireAllClients("wyklucie", gracz.UserId, wynik)
 		end
 	end)
