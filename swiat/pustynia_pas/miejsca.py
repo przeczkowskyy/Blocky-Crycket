@@ -430,6 +430,12 @@ def balon_karawany(s, K):
             for dy in (-3.3, 3.3):
                 s.walec("Balon pas", (u, 19.0 + dy, v), 4.98, 1.3, "pu_zolty", os="y")
             s.kula("Balon gałka", (u, 24.9, v), 1.6, "pu_zloto")
+            with s.cechy(cien=False):
+                # runda 2: palnik (jedyny Neon balonu) i falbana z kropli lukru pod dolnym pasem czaszy
+                s.kula("Balon płomień", (u, 12.2, v), 1.3, "pu_zolty", "Neon")
+                for i in range(8):
+                    a = math.radians(45 * i + 22)
+                    s.kula("Lukier kropla", (u + 4.3 * math.cos(a), 15.0, v + 4.3 * math.sin(a)), 1.5, "pu_smietana")
         skrzynka(s, rnd, (u - 4.0, 0.0, v + 1.6), 1.0, 30.0)
         skrzynka(s, rnd, (u + 4.2, 0.0, v - 0.6), 0.85, -25.0)
         with s.cechy(kolizja=False, cien=False):
@@ -491,7 +497,15 @@ def kaktus_olbrzym(s, K):
                 for i in range(6):
                     a = math.radians(60 * i)
                     s.kula("Kwiat kaktusa", (1.5 * math.cos(a), 21.6, 1.5 * math.sin(a)), 1.7, "pu_rozowy")
-                s.kula("Kwiat środek", (0, 22.3, 0), 1.6, "pu_zolty")
+                s.kula("Kwiat środek", (0, 22.3, 0), 1.6, "pu_zolty", "Neon")       # runda 2: akcent Neon w koronie
+                for yy in (6.4, 13.2):
+                    s.walec("Kaktus pierścień", (0, yy, 0), 2.38, 0.55, "pu_mieta_jasna", os="y")
+                s.walec("Kaktus donica rant", (0, 1.25, 0), 3.9, 0.45, "pu_smietana", os="y", rot=(0, 20, 0))
+                for i in range(5):
+                    a = math.radians(72 * i + 10)
+                    s.kula("Lukier kropla", (3.85 * math.cos(a), 1.0, 3.85 * math.sin(a)), 1.0, "pu_smietana")
+            s.walec("Kaktus donica", (0, 0.5, 0), 3.6, 1.1, "pu_koral", os="y", rot=(0, 20, 0))
+            with s.cechy(cien=False):
                 for i in range(10):
                     a = math.radians(36 * i + rnd.uniform(-10, 10))
                     s.kula("Kaktus kolec", (2.3 * math.cos(a), 2.0 + 1.6 * i, 2.3 * math.sin(a)), 0.5, "pu_biel")
@@ -557,6 +571,14 @@ def wielka_klepsydra(s, K):
                     s.kula("Klepsydra gałka", (5.0 * math.cos(a), 17.5, 5.0 * math.sin(a)), 1.5, "pu_zloto")
             s.walec("Klepsydra płyta", (0, 31.0, 0), 5.6, 1.0, "pu_zloto", os="y", rot=(0, 25, 0))
             s.kula("Klepsydra szczyt", (0, 32.7, 0), 2.6, "pu_turkus_jasny")
+            with s.cechy(cien=False):
+                # runda 2: zwieńczenie — złote słońce z jarzącym się klejnotem, lukier pod górną płytą, pralinki na cokole
+                s.walec("Klepsydra słońce", (0, 35.0, 0), 1.3, 0.4, "pu_zloto", os="x")
+                s.blok("Klepsydra klejnot", (0.3, 35.0, 0), (0.7, 0.7, 0.7), "pu_rozowy", "Neon", rot=(35, 45, 0))
+                for i in range(6):
+                    a = math.radians(60 * i)
+                    s.kula("Lukier kropla", (5.5 * math.cos(a), 30.4, 5.5 * math.sin(a)), 1.3, "pu_smietana")
+                    s.kula("Pralinka", (6.6 * math.cos(a + 0.5), 2.75, 6.6 * math.sin(a + 0.5)), 1.3, "pu_rozowy" if i % 2 else "pu_turkus_jasny")
             s.kula("Klepsydra piasek", (0, 8.6, 0), 8.0, "pu_zloto")
             s.kula("Klepsydra piasek", (0, 23.2, 0), 6.4, "pu_zloto")
             s.walec("Klepsydra szyjka", (0, 17.5, 0), 1.0, 2.6, "pu_turkus", os="y")
@@ -932,10 +954,32 @@ def zagrody(s, K, Z):
 
         def poza(u, v, zapas):
             return all(math.hypot(u - qu, v - qv) >= qr + zapas for qu, qv, qr in wezly)
-        # --- pralinki na brzegu
+        # --- krawężnik: niski murek (1,0) w dwa kolory na obrysie koniczyny — krawędź zagrody widać z oczu gracza
+        k_kr = {"kulnica": ("pu_piasek_brzeg", "pu_smietana"), "wirowisko": ("pu_sol_brzeg", "pu_biel"),
+                "wawoz": ("pu_koral_brzeg", "pu_smietana")}[pb]
+        kraw = []
+        for pu, pv, r in wezly:
+            rr = r + 1.05
+            nseg = max(8, int(round(2 * math.pi * rr / 4.1)))
+            da = 2 * math.pi / nseg
+            for j in range(nseg):
+                a = (j + 0.5) * da
+                u, v = pu + rr * math.cos(a), pv + rr * math.sin(a)
+                if any(math.hypot(u - qu, v - qv) < qr + 1.0 for qu, qv, qr in platy if (qu, qv) != (pu, pv)):
+                    continue
+                if abs(v) > 37.2 or (na_sciezce(u) and abs(v - v_sciezki(u)) < 6.4) or not K.wolne(u, v, 0.5):
+                    continue
+
+                def bud(u=u, v=v, a=a, dl=2 * rr * math.sin(da / 2.0) + 0.15, j=j):
+                    with s.grupa(g + "/Krawedz"), s.cechy(kolizja=False, cien=False):
+                        s.blok("Krawężnik", (u, 0.52, v), (dl, 1.0, 1.1), k_kr[j % 2], rot=(0, 90.0 - math.degrees(a), 0))
+                if postaw(s, Z, bud):
+                    kraw.append((u, v))
+        stat["krawedz"] = stat.get("krawedz", 0) + len(kraw)
+        # --- pralinki na krawężniku
         i = 0
         for pu, pv, r in wezly:
-            rr = r + 0.5
+            rr = r + 1.05
             krok = rnd.uniform(6.8, 8.8) / rr
             a = rnd.uniform(0, krok)
             while a < 2 * math.pi - krok * 0.5:
@@ -948,7 +992,7 @@ def zagrody(s, K, Z):
 
                 def bud(u=u, v=v, i=i):
                     with s.grupa(g + "/Brzeg"), s.cechy(kolizja=False, cien=False):
-                        struktury.pralinka(s, rnd, (u, 0.2, v), i, kol_pr[pb])
+                        struktury.pralinka(s, rnd, (u, 1.0, v), i, kol_pr[pb], k=1.35)
                 if postaw(s, Z, bud):
                     K.zajmij(u, v, 0.8)
                     i += 1
@@ -981,18 +1025,18 @@ def zagrody(s, K, Z):
         zn0 = -1 if v_sciezki(cu) > 0 else 1
         stoi = False
         for zn in (zn0, -zn0):
-            for su in (-zn, zn):
-                zu, zv = cu + su * 27.8, zn * 32.6
-                if stoi or not poza(zu, zv, 3.2) or not K.miejsce_ok(zu, zv, 2.3, 9.0, kolizja=True):
+            for su, odl_u, odl_v in [(q_, a_, b_) for q_ in (-zn, zn) for a_, b_ in ((27.8, 32.6), (30.2, 32.8), (25.4, 33.0), (31.6, 30.6), (22.6, 33.2), (33.0, 27.5), (19.5, 33.4))]:
+                zu, zv = cu + su * odl_u, zn * odl_v
+                if stoi or not poza(zu, zv, 3.7) or not K.miejsce_ok(zu, zv, 2.6, 13.0, kolizja=True):
                     continue
 
                 def bud(zu=zu, zv=zv, zn=zn):
-                    with s.grupa(g + "/Znak"):
-                        struktury.znak_zagrody(s, rnd, (zu, 0.0, zv), typ, pb, ku=-zn)
+                    with s.grupa(g + "/Znak"), s.uklad(pos=(zu, 0.0, zv), skala=1.4):      # 1,4× — czytelny w sylwetce (10–13 wys.)
+                        struktury.znak_zagrody(s, rnd, (0.0, 0.0, 0.0), typ, pb, ku=-zn)
                 if not postaw(s, Z, bud):
                     continue
                 stoi = True
-                K.zajmij(zu, zv, 2.4)
+                K.zajmij(zu, zv, 3.0)
                 stat["znaki"] += 1
                 slupki = []
                 for j in range(5):
@@ -1009,6 +1053,31 @@ def zagrody(s, K, Z):
                         for pu, pv in slupki:
                             K.zajmij(pu, pv, 0.8)
                         stat["slupki"] += len(slupki)
+        for u, v in kraw:
+            K.zajmij(u, v, 0.8)
+        # --- wysokie kępy tuż za krawężnikiem (2,8–4,6 wys.) — sylwetka zagrody z oczu gracza; poza placami walki
+        wys_k = []
+        for _ in range(500):
+            if len(wys_k) >= 5:
+                break
+            pu, pv, r = wezly[rnd.randrange(len(wezly))]
+            a = rnd.uniform(0, 2 * math.pi)
+            d = r + rnd.uniform(2.9, 4.6)
+            u, v = pu + d * math.cos(a), pv + d * math.sin(a)
+            if abs(v) > 35.4 or not poza(u, v, 2.7) or math.hypot(u - cu, v - cv) < 15.5:
+                continue
+            if any(math.hypot(u - a_, v - b_) < 8.0 for a_, b_ in wys_k):
+                continue
+            if not K.miejsce_ok(u, v, 1.5, 4.8, sciezka_zapas=1.6):
+                continue
+
+            def bud(u=u, v=v):
+                with s.grupa(g + "/KepyWysokie"):
+                    struktury.kepa_wysoka(s, rnd, (u, y_gruntu(K, u, v), v), pb)
+            if postaw(s, Z, bud):
+                K.zajmij(u, v, 1.6)
+                wys_k.append((u, v))
+        stat["kepy_wysokie"] = stat.get("kepy_wysokie", 0) + len(wys_k)
     return stat
 
 
@@ -1265,3 +1334,57 @@ def zapowiedz_gor(s, K, Z):
             postaw(s, Z, bud)
         with s.cechy(cien=False):
             s.blok("Niewidzialna ściana", (U_SC, 40.0, 0.0), (2.0, 80.0, 120.0), "pu_biel", alfa=1.0)
+
+
+def oddechy_soli(s, K, Z):
+    """Trzy „oddechy” Whirl Flats przy Trakcie — po jednym na zagrodę, w kieszeni między placami walki (środek
+    zagrody leży ≥ 18 st od węzłów pętli, więc tuż przy Trakcie zostaje skrawek poza kołami r 12): kępa kryształów soli
+    z jarzącym się klejnotem i druga, mniejsza, a obok płaska kałuża różowej solanki w białym brzegu soli (dwa płaty)
+    z krami soli. Kryształy stoją ≥ 12,7 od węzłów i poza Traktem; kałuża jest płaska (≤ 0,42), może leżeć na placu.
+    Wołane PRZED miejsca.zagrody (kępy zagród omijają oddechy). Zwraca liczbę."""
+    from swiat.pustynia_pas.kontekst import v_sciezki
+    rnd = K.rnd_kojce
+    q = K.przegrody["wirowisko"]
+    n = 0
+    kand = []
+    u = q["u_od"] + 3.0
+    while u < q["u_do"] - 3.0:
+        for zn in (1, -1):
+            for odl in (7.5, 8.5, 9.5, 11.0, 13.0, 15.0, 17.0, 19.5, 22.0, 24.5, 27.0):
+                kv = v_sciezki(u) + zn * odl
+                if abs(kv) > 33.0 or K.min_pole("d_wezel", u, kv, 2.0) < 12.7:
+                    continue
+                if K.miejsce_ok(u, kv, 1.8, 6.0, sciezka_zapas=2.0):
+                    kand.append((odl, u, kv, zn))
+                    break
+        u += 2.0
+    kand.sort()
+    K.oddechy_kand = len(kand)
+    wybrane = []
+    for odl, u, kv, zn in kand:
+        if len(wybrane) < 3 and all(abs(u - w[0]) >= 40.0 for w in wybrane):
+            wybrane.append((u, kv, zn))
+    for u, kv, zn in wybrane:
+        q_ = -1 if K.wolne(u - 3.4, kv, 1.4) else 1
+
+        def bud(u=u, kv=kv, zn=zn, q_=q_):
+            with s.grupa("Punkty/OddechSoli"), s.cechy(kolizja=False, cien=False):
+                r = rnd.uniform(2.2, 2.5)
+                u1, v1 = u + q_ * 3.3, kv
+                u2, v2, r2 = u + q_ * (3.3 + r * 0.95), kv + zn * 0.9, r * 0.62
+                krazek(s, "Solanka brzeg", u1, 0.34, v1, r + 0.55, 0.1, "pu_sol_jasna", ry=rnd.uniform(8, 80))
+                krazek(s, "Solanka brzeg", u2, 0.34, v2, r2 + 0.5, 0.1, "pu_sol_jasna", ry=rnd.uniform(8, 80))
+                krazek(s, "Solanka", u1, 0.38, v1, r, 0.1, "pu_solanka", ry=rnd.uniform(8, 80))
+                krazek(s, "Solanka", u2, 0.38, v2, r2, 0.1, "pu_solanka", ry=rnd.uniform(8, 80))
+                krazek(s, "Kra soli", u1 + q_ * 0.5, 0.42, v1 - zn * 0.6, 0.8, 0.08, "pu_biel", ry=rnd.uniform(8, 80))
+                krazek(s, "Kra soli", u2, 0.42, v2 + zn * 0.1, 0.5, 0.08, "pu_sol_jasna", ry=rnd.uniform(8, 80))
+            with s.grupa("Punkty/OddechSoli"):
+                rosliny.krysztal_soli(s, rnd, (u, 0.0, kv), 1.5, n=4, neon=True)
+                rosliny.krysztal_soli(s, rnd, (u - q_ * 1.3, 0.0, kv + zn * 1.0), 0.8, n=3)
+                with s.cechy(kolizja=False, cien=False):
+                    s.kula("Bryłka soli", (u + q_ * 0.9, 0.3, kv - zn * 1.5), 1.0, "pu_biel")
+        if postaw(s, Z, bud):
+            K.zajmij(u, kv, 2.4)
+            K.zajmij(u + q_ * 3.6, kv, 3.0)
+            n += 1
+    return n

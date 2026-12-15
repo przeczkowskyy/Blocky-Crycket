@@ -64,23 +64,27 @@ def lukier(s, rnd, krawedz, y_spod, d=(0.7, 1.4), kolor="pu_smietana", sople=0.3
 
 
 # =========================================================================== 1. Pastelowa Piramida
-PIRAMIDA_KOLORY = ("pu_koral", "pu_ochra_jasna", "pu_lila", "pu_sol_roz", "pu_turkus")   # sąsiednie ΔL* ≥ 5
+PIRAMIDA_KOLORY = ("pu_koral", "pu_ochra_jasna", "pu_lila", "pu_sol_roz", "pu_turkus", "pu_ochra_jasna")   # sąsiednie ΔL* ≥ 5
 
 
-def piramida_candy(s, rnd, bok=36.0, wys=25.0, kolory=PIRAMIDA_KOLORY):
-    """Piramida schodkowa Candy (front ze schodami = +Z): 5 stopni o malejącej wysokości (1,15…0,8), podest
-    0,7 × wysokość stopnia (zarys ok. 55°), kremowe gzymsy z pralinkami na rogach, fazki na dwóch dolnych podestach,
-    schody frontowe z klina z poprzeczkami stopni i balustradami, portal z dwóch słupków-cukierków u stóp schodów,
-    na szczycie świątynka (walec, złoty daszek, JEDYNY Neon — różowa „wisienka”), lukier na froncie i dwa sznury
-    proporczyków. Bez kolizji. Ok. 105 części. Zwraca (wysokość całości, bok szczytu, zasięg schodów w +Z)."""
+def piramida_candy(s, rnd, bok=40.0, wys=31.0, kolory=PIRAMIDA_KOLORY, podest=0.5):
+    """Piramida schodkowa Candy (front ze schodami = +Z), wysoka sylwetka-landmark: tyle stopni, ile kolorów (6),
+    o malejącej wysokości (1,2…0,78), podest = `podest` × wysokość stopnia (0,5 → zarys ok. 63°, smukła jak świątynie
+    Majów; 0,7 → klasyczne 55°), kremowe gzymsy z pralinkami na rogach, fazki na dwóch dolnych podestach, schody
+    frontowe z klina z poprzeczkami stopni i balustradami, portal z dwóch słupków-cukierków u stóp schodów, na
+    szczycie dwustopniowa świątynka (cokół, walec z wnęką, złoty daszek, JEDYNY Neon — różowa „wisienka”), lukier na
+    froncie i dwa sznury proporczyków. Bez kolizji. Ok. 135 części. Zwraca (wysokość całości, bok szczytu, zasięg
+    schodów w +Z)."""
     from swiat.pustynia_pas import miejsca
-    wsp = (1.15, 1.05, 1.0, 0.9, 0.8)
+    wsp = (1.2, 1.1, 1.0, 0.92, 0.85, 0.78, 0.72)[:len(kolory)]
+    n = len(wsp)
     hb = wys / sum(wsp)
     hs = [hb * k for k in wsp]
     ws, w = [], bok
     for h in hs:
         ws.append(w)
-        w -= 2 * 0.7 * h
+        w -= 2 * podest * h
+    top = ws[-1]
     tops, y = [], 0.0
     with s.cechy(kolizja=False):
         for i, (w, h) in enumerate(zip(ws, hs)):
@@ -88,27 +92,29 @@ def piramida_candy(s, rnd, bok=36.0, wys=25.0, kolory=PIRAMIDA_KOLORY):
             y += h
             tops.append(y)
             with s.cechy(cien=False):
-                s.blok("Piramida gzyms", (0, y - 0.2, 0), (w + 0.9, 0.5, w + 0.9), "pu_smietana")
+                s.blok("Piramida gzyms", (0, y - 0.25, 0), (w + 1.0, 0.6, w + 1.0), "pu_smietana")
         with s.cechy(cien=False):
             # fazki: miękki cokół następnego stopnia na dwóch dolnych podestach
             for i in (0, 1):
-                fazka_obwodu(s, ws[i + 1] + 3.0, ws[i + 1] + 3.0, tops[i] + 0.05, 1.3, 1.5, ton(s, kolory[i + 1], 0.95))
+                tf = min(1.5, podest * hs[i] * 0.45)
+                fazka_obwodu(s, ws[i + 1] + 2 * tf, ws[i + 1] + 2 * tf, tops[i] + 0.05, 1.3, tf, ton(s, kolory[i + 1], 0.95))
             # pralinki na rogach gzymsów: dwa dolne stopnie 4 rogi, wyższe tylko front
             for i, w in enumerate(ws):
-                d = 1.7 - 0.16 * i
+                d = 1.9 - 0.16 * i
                 for qx, qz in ((-1, 1), (1, 1)) + (((-1, -1), (1, -1)) if i < 2 else ()):
                     s.kula("Pralinka", (qx * (w / 2.0 + 0.1), tops[i] + 0.05 + d * 0.3, qz * (w / 2.0 + 0.1)), d,
                            ("pu_rozowy", "pu_turkus_jasny", "pu_zolty")[i % 3])
             # schody frontowe: klin od szczytu do ziemi, poprzeczki stopni, balustrady z pralinkami
             sw = bok * 0.2
-            zt = ws[4] / 2.0 + 0.45
-            m = min((wys - tops[i]) / (ws[i] / 2.0 - ws[4] / 2.0) for i in range(4))
+            zt = top / 2.0 + 0.45
+            m = min((wys - tops[i]) / (ws[i] / 2.0 - top / 2.0) for i in range(n - 1))
             hk = wys + 0.35
             dk = hk / m
             zf = zt + dk
             s.klin("Piramida schody", (0, hk / 2.0, zt + dk / 2.0), (sw, hk, dk), "pu_smietana", rot=(0, 180, 0))
-            for j in range(1, 9):
-                yj = hk * j / 9.0
+            ns = 12
+            for j in range(1, ns + 1):
+                yj = hk * j / (ns + 1.0)
                 s.blok("Piramida schodek", (0, yj + 0.05, zf - yj / m + 0.3), (sw - 0.4, 0.5, 1.15),
                        "pu_ochra_jasna" if j % 2 else "pu_koral_jasny")
             for q in (-1, 1):
@@ -120,32 +126,41 @@ def piramida_candy(s, rnd, bok=36.0, wys=25.0, kolory=PIRAMIDA_KOLORY):
             zp = zf - 1.4
             for q in (-1, 1):
                 xp = q * (sw / 2.0 + 1.7)
-                s.walec("Portal słupek", (xp, 3.2, zp), 0.75, 6.8, "pu_kafel_krem", os="y")
-                for yy in (1.8, 4.4):
-                    s.walec("Portal pasek", (xp, yy, zp), 0.82, 0.7, "pu_rozowy", os="y")
-                s.kula("Pralinka", (xp, 8.4, zp), 1.7, "pu_turkus_jasny")
-            s.blok("Portal nadproże", (0, 6.9, zp), (sw + 5.2, 1.0, 1.5), "pu_koral")
-            s.blok("Portal gzyms", (0, 7.6, zp), (sw + 6.0, 0.4, 2.1), "pu_smietana")
-            s.walec("Portal słońce", (0, 8.6, zp), 1.0, 0.4, "pu_zloto", os="z")
-            # świątynka na szczycie — „wisienka” widoczna z daleka
-            rt = ws[4] * 0.3
-            s.walec("Świątynka", (0, wys + 1.8, 0), rt, 3.7, "pu_kafel_krem", os="y", rot=(0, 25, 0))
-            s.blok("Świątynka wnęka", (0, wys + 1.5, rt - 0.1), (1.5, 2.8, 0.4), "pu_jama")
-            s.walec("Świątynka gzyms", (0, wys + 3.85, 0), rt + 0.6, 0.5, "pu_smietana", os="y", rot=(0, 25, 0))
-            s.ostroslup("Świątynka daszek", (0, wys + 4.1, 0), rt * 0.95, rt * 0.95, 3.0, "pu_zloto")
-            s.kula("Świątynka wisienka", (0, wys + 7.5, 0), 1.7, "pu_rozowy", "Neon")
+                s.walec("Portal słupek", (xp, 3.6, zp), 0.8, 7.6, "pu_kafel_krem", os="y")
+                for yy in (2.0, 4.9):
+                    s.walec("Portal pasek", (xp, yy, zp), 0.88, 0.8, "pu_rozowy", os="y")
+                s.kula("Pralinka", (xp, 9.3, zp), 1.9, "pu_turkus_jasny")
+            s.blok("Portal nadproże", (0, 7.7, zp), (sw + 5.2, 1.1, 1.5), "pu_koral")
+            s.blok("Portal gzyms", (0, 8.45, zp), (sw + 6.0, 0.4, 2.1), "pu_smietana")
+            s.walec("Portal słońce", (0, 9.6, zp), 1.15, 0.4, "pu_zloto", os="z")
+            # świątynka na szczycie — „wisienka” widoczna z daleka: cokół, walec z wnęką, gzyms, złoty daszek, Neon
+            ck = top * 0.74
+            s.blok("Świątynka cokół", (0, wys + 0.95, 0), (ck, 1.9, ck), "pu_kafel_krem")
+            s.blok("Świątynka gzyms", (0, wys + 2.05, 0), (ck + 0.8, 0.4, ck + 0.8), "pu_smietana")
+            for qx, qz in ((-1, 1), (1, 1), (-1, -1), (1, -1)):
+                s.kula("Pralinka", (qx * ck / 2.0, wys + 2.6, qz * ck / 2.0), 1.3, "pu_rozowy" if qz > 0 else "pu_turkus_jasny")
+            rt = top * 0.25
+            y0 = wys + 2.2
+            s.walec("Świątynka", (0, y0 + 2.5, 0), rt, 5.0, "pu_sol_roz", os="y", rot=(0, 25, 0))
+            s.walec("Świątynka pas", (0, y0 + 3.9, 0), rt + 0.12, 0.7, "pu_turkus_jasny", os="y", rot=(0, 25, 0))
+            s.blok("Świątynka wnęka", (0, y0 + 1.7, rt - 0.1), (1.7, 3.2, 0.4), "pu_jama")
+            s.walec("Świątynka gzyms", (0, y0 + 5.25, 0), rt + 0.7, 0.5, "pu_smietana", os="y", rot=(0, 25, 0))
+            s.ostroslup("Świątynka daszek", (0, y0 + 5.5, 0), rt * 1.05, rt * 1.05, 4.2, "pu_zloto")
+            s.kula("Świątynka wisienka", (0, y0 + 10.3, 0), 2.0, "pu_rozowy", "Neon")
             # lukier pod gzymsami od frontu (poza pasem schodów)
-            for i, n in ((0, 4), (1, 3), (2, 2), (3, 2)):
+            for i, ile in ((0, 4), (1, 3), (2, 3), (3, 2), (4, 2)):
+                if i >= n - 1:
+                    break
                 w = ws[i]
                 kr = []
-                for j in range(n):
+                for j in range(ile):
                     q = -1 if j % 2 == 0 else 1
-                    kr.append((q * rnd.uniform(sw / 2.0 + 1.6, w / 2.0 - 0.8), w / 2.0 + 0.45))
-                lukier(s, rnd, kr, tops[i] - 0.45, d=(0.9, 1.5), sople=0.4)
+                    kr.append((q * rnd.uniform(sw / 2.0 + 1.6, w / 2.0 - 0.8), w / 2.0 + 0.5))
+                lukier(s, rnd, kr, tops[i] - 0.55, d=(0.9, 1.5), sople=0.4)
             # dwa sznury proporczyków ze szczytu na rogi trzeciego stopnia
             for q in (-1, 1):
-                miejsca.proporczyki(s, rnd, (q * 0.6, wys + 3.6, rt), (q * (ws[2] / 2.0), tops[2] + 0.9, ws[2] / 2.0), 6, 1.4)
-    return wys + 8.4, ws[4], zf + 0.6
+                miejsca.proporczyki(s, rnd, (q * 0.6, y0 + 5.0, rt), (q * (ws[2] / 2.0), tops[2] + 0.9, ws[2] / 2.0), 8, 1.4)
+    return y0 + 11.3, top, zf + 0.6
 
 
 # =========================================================================== 2. Skalny Łuk
@@ -393,16 +408,16 @@ def skala_nawis(s, rnd, pos, W, wys, kol, t=0.0, lekka=False, ku=1.0, kolizja=Fa
 
 
 # =========================================================================== 4. zagroda: pralinki, kępy, płotek, znak
-def pralinka(s, rnd, pos, i, kolory):
-    """Pralinka brzegu zagrody: na przemian kula (d 1,0–1,5, wpół w ziemi) i płaski makaronik (walec). ≤ 1,2 wys. 1 część."""
+def pralinka(s, rnd, pos, i, kolory, k=1.0):
+    """Pralinka brzegu zagrody: na przemian kula (d 1,0–1,5 × k, wpół w podłożu) i płaski makaronik (walec). 1 część."""
     x, y, z = pos
     kol = kolory[i % len(kolory)]
     if i % 2 == 0:
-        d = rnd.uniform(1.0, 1.5)
+        d = rnd.uniform(1.0, 1.5) * k
         s.kula("Pralinka", (x, y + d * 0.3, z), d, kol)
     else:
-        r = rnd.uniform(0.55, 0.78)
-        h = rnd.uniform(0.5, 0.75)
+        r = rnd.uniform(0.55, 0.78) * k
+        h = rnd.uniform(0.5, 0.75) * k
         s.walec("Pralinka", (x, y + h / 2.0 - 0.05, z), r, h, kol, os="y")
 
 
@@ -436,6 +451,54 @@ def kepa(s, rnd, pos, rodzaj):
                {"kulnica": "pu_koral_jasny", "wirowisko": "pu_smietana", "wawoz": "pu_lila_jasna"}[rodzaj],
                rot=(rnd.uniform(-10, 10), rnd.uniform(0, 90), rnd.uniform(-10, 10)))
     return 1.5, 1.2
+
+
+def kepa_wysoka(s, rnd, pos, rodzaj):
+    """Wysoka kępa TUŻ ZA brzegiem zagrody (2,8–4,6 wys.; nigdy na placu walki): „kulnica” — trawa pampasowa (4 źdźbła,
+    dwie kremowe kity, kula piasku), „wirowisko” — trzy kryształy soli z turkusowym klejnotem i bryłka soli, „wawoz” —
+    mały kaktus kolumnowy z ramieniem, kwiatem i kulką. 6–7 części, bez kolizji i cienia. Zwraca (wysokość, promień)."""
+    x, y, z = pos
+    a0 = rnd.uniform(0, 360)
+    with s.cechy(kolizja=False, cien=False):
+        if rodzaj == "wirowisko":
+            h0 = rnd.uniform(3.4, 4.4)
+            s.blok("Kryształ soli", (x, y + h0 / 2.0 - 0.15, z), (0.95, h0 + 0.3, 0.95), "pu_sol_roz_ciemny", rot=(0, 45, 0))
+            for i, (h, g, kol) in enumerate(((2.4, 0.75, "pu_biel"), (1.8, 0.62, "pu_lila_jasna"), (1.3, 0.55, "pu_sol_roz"))):
+                a = math.radians(a0 + 120 * i)
+                s.blok("Kryształ soli", (x + 0.85 * math.cos(a), y + h / 2.0 - 0.15, z + 0.85 * math.sin(a)), (g, h + 0.3, g), kol,
+                       rot=(rnd.uniform(10, 20) * math.sin(a), 45, -rnd.uniform(10, 20) * math.cos(a)))
+            s.blok("Kryształ czubek", (x, y + h0 + 0.32, z), (0.7, 0.7, 0.7), "pu_turkus_jasny", rot=(35, 45, 0))
+            a = math.radians(a0 + 60)
+            s.kula("Bryłka soli", (x + 1.3 * math.cos(a), y + 0.3, z + 1.3 * math.sin(a)), 1.0, "pu_biel")
+            return h0 + 0.7, 1.5
+        if rodzaj == "kulnica":
+            hm = 0.0
+            for i, kol in enumerate(("pu_palma", "pu_ochra_jasna", "pu_palma_jasna", "pu_ochra_jasna")):
+                a = math.radians(a0 + 90 * i)
+                h = rnd.uniform(2.6, 3.6) if i < 2 else rnd.uniform(1.6, 2.2)
+                r = 0.0 if i == 0 else 0.5
+                px, pz = x + r * math.cos(a), z + r * math.sin(a)
+                s.naroznik("Kępka trawy", (px, y + h / 2.0, pz), (0.6, h, 0.5), kol,
+                           rot=(rnd.uniform(-8, 8), rnd.uniform(0, 360), rnd.uniform(-8, 8)))
+                if i < 2:
+                    s.kula("Kita trawy", (px, y + h + 0.2, pz), 0.8, "pu_smietana")
+                hm = max(hm, h)
+            a = math.radians(a0 + 200)
+            s.kula("Kula piasku", (x + 1.2 * math.cos(a), y + 0.35, z + 1.2 * math.sin(a)), 1.2, "pu_piasek_ciemny")
+            return hm + 0.6, 1.5
+        h0 = rnd.uniform(3.2, 4.2)
+        s.walec("Kaktus", (x, y + h0 / 2.0, z), 0.6, h0, "pu_mieta", os="y")
+        s.kula("Kaktus kula", (x, y + h0, z), 1.2, "pu_mieta")
+        a = math.radians(a0)
+        ax, az = x + 1.0 * math.cos(a), z + 1.0 * math.sin(a)
+        hr = h0 * 0.55
+        s.walec("Kaktus ramię", (ax, y + hr + 0.7, az), 0.42, 1.4, "pu_mieta_jasna", os="y")
+        s.kula("Kaktus kula", (ax, y + hr + 1.4, az), 0.84, "pu_mieta_jasna")
+        s.kula("Kaktus kula", ((x + ax) / 2.0, y + hr, (z + az) / 2.0), 0.9, "pu_mieta_jasna")
+        s.kula("Kwiat kaktusa", (x, y + h0 + 0.65, z), 0.6, "pu_rozowy")
+        a = math.radians(a0 + 160)
+        s.kula("Kaktus kula", (x + 1.3 * math.cos(a), y + 0.4, z + 1.3 * math.sin(a)), 1.1, "pu_mieta_jasna")
+        return h0 + 1.0, 1.5
 
 
 def plotek(s, slupki, kolory=("pu_czerwien", "pu_biel")):
@@ -486,7 +549,7 @@ def znak_zagrody(s, rnd, pos, typ, rodzaj, ku=1.0):
         with s.cechy(kolizja=False, cien=False):
             s.walec("Znak maszt", (x, y + 6.7, z), 0.3, 3.6, A, os="y")
             s.blok("Znak chorągiew", (x + 1.75, y + 6.9, z), (3.2, 2.4, 0.14), B)
-            s.blok("Znak chorągiew pas", (x + 1.75, y + 6.9, z + ku * 0.03), (3.2, 0.7, 0.14), "pu_smietana")
+            s.blok("Znak chorągiew pas", (x + 1.75, y + 6.9, z), (3.3, 0.7, 0.24), "pu_smietana")
             s.kula("Znak gałka", (x, y + 8.8, z), 0.9, "pu_zloto")
         godlo(x, y + 1.6, z + ku * 1.2, 0.7)
         return 9.2

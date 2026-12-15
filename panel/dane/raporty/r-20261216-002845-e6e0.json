@@ -1,0 +1,25 @@
+{
+ "id": "r-20261216-002845-e6e0",
+ "tytul": "Pustynia: poprawki struktur pasa (2 rundy) i skill budowania map",
+ "opis_md": "Pustynia — poprawki struktur pasa (2 rundy, offline, nic w Studio). Nowy skill budowanie-map (poradniki Roblox / level design).\n\n- Piramida: 6 stopni z gzymsami, schody, świątynka, wys. 44,5 — landmark z Whirl Flats.\n- Skalny Łuk: prawdziwy łuk z 9 segmentów; kulisy w 5 sylwetkach skał.\n- Zagrody: krawężnik, pralinki, wysokie kępy, większe znaki.\n- Whirl Flats: błękitne panwie solne i różowa skorupa; Trakt czytelny (kontrast 8,8 / 16,4).\n- 10 369 części (limit 12 000), kontrola 0 błędów.\n\nPytanie: czy błękitne panwie solne zostają, czy wolisz różowo-kremowe (błękit może wyglądać jak woda/lód)?",
+ "kto": "agent Pawła",
+ "czas": "2026-12-16T00:28:45+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/pustynia_pas/README.md",
+   "etykieta": "Pakiet szkicu"
+  },
+  {
+   "typ": "plik",
+   "cel": ".claude/skills/budowanie-map/SKILL.md",
+   "etykieta": "Skill budowanie-map"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

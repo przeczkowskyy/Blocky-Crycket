@@ -47,7 +47,7 @@ KADRY = {
     "oczy_przybycie": ((954.0 + D, 6.1, 0.0), (1030.0 + D, 4.0, 0.0), 62.0, "z oczu gracza na kaflach przybycia (Arrival Oasis)"),
     "oaza": ((946.0 + D, 30.0, -12.0), (1070.0 + D, 0.0, 6.0), 54.0, "Arrival Oasis, Kanał Oazy i Rolling Dunes z Balonem Karawany"),
     "wirowisko": ((1196.0 + D, 30.0, 14.0), (1330.0 + D, 0.0, -2.0), 52.0, "Solny Bród i Whirl Flats z Iglicą Soli"),
-    "wawoz": ((1400.0 + D, 32.0, 12.0), (1540.0 + D, 2.0, -4.0), 54.0, "Skalny Łuk, Cactus Canyon, Pastelowa Piramida i Kaktus-Olbrzym"),
+    "wawoz": ((1384.0 + D, 12.0, 8.0), (1520.0 + D, 10.0, -16.0), 58.0, "Skalny Łuk, Cactus Canyon, Pastelowa Piramida i Kaktus-Olbrzym"),
     "ruiny_krag": ((1630.0 + D, 34.0, 14.0), (1800.0 + D, 4.0, -2.0), 52.0,
                    "Schody Świątyni, Sphinx Ruins, Brama Kotów, Hourglass Ring z Wielką Klepsydrą i brama do Gór"),
     "oczy_krag": ((1722.0 + D, 5.6, 0.0), (1814.0 + D, 8.0, 3.0), 62.0, "z oczu gracza przed Bramą Kotów — Hourglass Ring"),

@@ -38,7 +38,7 @@ PLAMY = [
     (936.0 + D, 966.0 + D, "Plama piasku", "pu_piasek", "pu_piasek_cien"),          # za bramą Dżungli (na łące Dżungli)
     (966.0 + D, 1004.0 + D, "Plama piasku", "pu_piasek", "pu_piasek_cien"),         # Oaza Przybycia
     (1016.0 + D, 1208.0 + D, "Plama piasku", "pu_piasek", "pu_piasek_cien"),        # Rolling Dunes
-    (1228.0 + D, 1420.0 + D, "Plama soli", "pu_sol", "pu_sol_roz"),                 # Whirl Flats — niecka solna
+    (1228.0 + D, 1420.0 + D, "Plama soli", "pu_sol_zagroda", "pu_sol_roz"),                 # Whirl Flats — niecka solna
     (1420.0 + D, 1436.0 + D, "Plama piasku", "pu_koral_jasny", "pu_koral"),         # Skalny Łuk
     (1436.0 + D, 1628.0 + D, "Plama piasku", "pu_piasek", "pu_koral_jasny"),        # Cactus Canyon
     (1628.0 + D, 1756.0 + D, "Plama piaskowca", "pu_ochra_jasna", "pu_ochra"),      # Schody, Sphinx Ruins, Brama Kotów
@@ -47,7 +47,7 @@ PLAMY = [
     (1880.0 + D, 1906.0 + D, "Plama śniegu", "pu_snieg", "pu_lod"),                 # zapowiedź Gór
 ]
 # zagrody: (ziemia — o ton ciemniejsza od gruntu strefy, ΔL* ≥ 5; brzeg; zewnętrzny stopień brzegu — najciemniejszy)
-POLANKI = {"kulnica": ("pu_piasek_cien", "pu_piasek_ciemny", "pu_piasek_brzeg"), "wirowisko": ("pu_sol_zagroda", "pu_sol_roz_ciemny", "pu_sol_brzeg"),
+POLANKI = {"kulnica": ("pu_piasek_cien", "pu_piasek_ciemny", "pu_piasek_brzeg"), "wirowisko": ("pu_sol", "pu_sol_roz_ciemny", "pu_sol_brzeg"),
            "wawoz": ("pu_koral_jasny", "pu_koral", "pu_koral_brzeg")}
 TROPY = {"kulnica": "pu_piasek_ciemny", "wirowisko": "pu_sol_roz_ciemny", "wawoz": "pu_koral", "ruiny": "pu_ochra_ciemna"}
 
@@ -336,6 +336,7 @@ def skorupa_soli(s, K, ile=8):
     rnd = K.rnd_teren
     q = K.przegrody["wirowisko"]
     n = 0
+    n_plat = 0
     s3 = math.sqrt(3.0)
     with s.grupa("Teren/SkorupaSoli"), s.cechy(kolizja=False, cien=False):
         for k in range(ile):
@@ -347,6 +348,13 @@ def skorupa_soli(s, K, ile=8):
                       (s3 * a * math.cos(math.radians(-30)), s3 * a * math.sin(math.radians(-30)))]
             if k % 3 == 0:
                 srodki.append((3.0 * a, 0.0))
+            # płaty różowej skorupy na błękitnej panwi: dwa pierwsze sześciokąty łaty wypełnione płaskim krążkiem
+            for cx, cz in srodki[:2]:
+                x = cx - 1.5 * a
+                px, pz = u + x * math.cos(obr) - cz * math.sin(obr), v + x * math.sin(obr) + cz * math.cos(obr)
+                if abs(pz) < 34.0 and K.min_pole("d_sciezka", px, pz, a * 0.75) > 1.2 and q["u_od"] + 3.0 < px < q["u_do"] - 3.0:
+                    krazek(s, "Skorupa płat", px, 0.292, pz, a * 0.74, 0.05, "pu_sol_zagroda", ry=rnd.uniform(8, 80))
+                    n_plat += 1
             kraw = {}
             for cx, cz in srodki:
                 w = [(cx + a * math.cos(math.radians(60 * j)), cz + a * math.sin(math.radians(60 * j))) for j in range(6)]
