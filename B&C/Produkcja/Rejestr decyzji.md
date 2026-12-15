@@ -1852,3 +1852,4 @@ Gra: bc
 - **Kolejność:** najpierw sprawdzenie, czemu symulator dawał ok. 5 h, a testerzy skończyli w ok. 1 h, potem jedna tabela liczb do akceptacji Karola, dopiero potem wdrożenie.
 - **Pliki Pawła** (kuźnia, koło ocen, questy) agent Karola zmienia w tej pracy w porozumieniu z Pawłem: praca w `praca.py` z obszarami, stop przy kolizji z jego pracą, każda zmiana w [[Dziennik zmian]].
 - Równolegle: poradnik v2 do wydania (przycisk „pomiń”, telefon) i więcej questów.
+- **Wstrzymane 15.12 ok. 17:20 (Karol):** „Niech nie liczy pełnej ekonommi i optymalizacji, bo możliwe że jeszcze zostanie wtrakcie pozmieniane pare rzeczy”. Cel 6 h zostaje zapisany, ale agent nie liczy teraz pełnej ekonomii ani optymalizacji; liczenie ruszy, gdy zmiany się ustabilizują. Poradnik i questy idą dalej.

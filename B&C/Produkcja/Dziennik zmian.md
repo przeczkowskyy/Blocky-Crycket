@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 popołudnie · Claude Code u Karola (optymalizacja ekonomii wstrzymana)
+- Karol ok. 17:20: „Niech nie liczy pełnej ekonommi i optymalizacji, bo możliwe że jeszcze zostanie wtrakcie pozmieniane pare rzeczy”. Agent od ekonomii zatrzymany po kilku minutach; jego niedokończone zmiany w `swiat/przejscie_gry` (kalibracja symulatora) cofnięte, praca `optymalizacja-etap1` zamknięta. Dopisek pod D-280 w [[Rejestr decyzji]] i pod wielką optymalizacją w [[Zadania]]. Poradnik do wydania i nowe questy idą dalej.
+
 ## 2026-12-15 popołudnie · Claude Code u Karola (D-280: cel 6 h na trzy krainy, start optymalizacji i poradnika do wydania)
 - Karol po powrocie wybrał z pytań agenta: dwie prace naraz (optymalizacja ekonomii oraz poradnik do wydania z nowymi questami), długość gry z kuźnią ok. 6 h na Las, Bagno i Dżunglę, pliki Pawła (kuźnia, koło ocen, questy) zmieniane w tej pracy w porozumieniu z Pawłem.
 - [[Rejestr decyzji]]: D-280 ✅ zdecydował: Karol 2026-12-15. Usługi po restarcie: panel i Studio uruchomione ponownie.
