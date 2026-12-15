@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-014506-4f48",
+ "tytul": "EQ: założone przedmioty nie znikają po ponownym wejściu (#38)",
+ "opis_md": "**#38: po ponownym wejściu gracz tracił założone przedmioty — poprawione.**\n\n- **Przyczyna:** strój kowala nie ma zapisu, więc po wejściu kowal „zakładał” w nim wszystkie swoje przedmioty. Okno EQ wkładało wtedy słabszy przedmiot kowala do slotu, wypychało wykuty egzemplarz do plecaka i zapisywało go w kuźni jako zdjęty. To samo działo się w trakcie gry przy łupie kowala.\n- **Poprawka:** założony egzemplarz kuźni albo biżuteria ma pierwszeństwo; przedmiot kowala idzie do plecaka. Wczytanie EQ czeka na profil gracza do 120 s (wcześniej poddawało się po 30 s, a po ponownym wejściu profil czeka nawet ok. 45 s).\n- **Próba:** test kolejności w Edit — wszystko OK. W Play: wykuta tarcza założona, potem kowal daje tarczę — wykuta zostaje w slocie, tarcza kowala w plecaku.\n- **Do potwierdzenia na playteście:** prawdziwe wyjście i wejście z zapisem (w sesji próbnej profil się nie zapisuje).",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T01:45:06+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "EquipmentPanel",
+   "etykieta": "Slot_OffHand"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
