@@ -143,9 +143,10 @@ od kamery efekt się chowa.
 
 **Motywy efektów (15.12.2026, Paweł: pety lasu w stylu Candy Sky, propozycja):** pet z polem `motyw`
 w `efekty_rzadkosci.pety` dostaje własny zestaw z `zrodla/EfektyPetow.luau` zamiast kręgu i kulek: `swietliki`
-(Glow Owl), `krysztaly` (Grove Fawn). Rytm popisów dalej trzyma `KlientPetow`. Pety z klipem `psota` (Acorny, Mossy
-Snail, Leaf Fox) robią go w spoczynku co `psota_co_s` sekund, bez efektów. Modele, kości i klipy pięciu petów lasu:
-`swiat/postacie/pety_lasu_candy.py`. Podgląd w Edit: `podglad_candy.py`, `plansza_klipow.py`; próba w Play:
+(Glow Owl), `krysztaly` (Grove Fawn), `ogniki` (Wisp), `runy` (Ruin Idol), `przyplyw` (Pearl Otter), `dzungla`
+(Jaguar Cub; dymki „ROAR!” i „mew” zostają). Rytm popisów dalej trzyma `KlientPetow`. Pospolite, zwykłe i rzadkie
+pety mają klip `psota`: robią go w spoczynku co `psota_co_s` sekund, bez efektów. Modele, kości i klipy:
+`swiat/postacie/pety_lasu_candy.py`, `pety_bagna_candy.py`, `pety_dzungli_candy.py`. Podgląd w Edit: `podglad_candy.py`, `plansza_klipow.py`; próba w Play:
 `testy/proba_efektow.py`. Jak robić następne: skill `.claude/skills/animacje-i-efekty/SKILL.md`.
 
 ## Skille petów (D-101): różne premie i żywioły (18.11, liczby — propozycja)

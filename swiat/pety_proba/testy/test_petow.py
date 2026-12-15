@@ -336,13 +336,16 @@ class TestModeli(unittest.TestCase):
             # puszcza go co kilka sekund w spoczynku razem z efektem rzadkości (efekty_rzadkosci w ustawieniach)
             rzadki = p["rzadkosc"] in ("epicki", "legendarny")
             # 15.12.2026 (pety lasu w stylu Candy Sky): niższe rzadkości z lasu mają „psotę” — gest bez efektów
-            psotny = p["id"] in ("zoledziak", "mchowy_slimak", "lisciolis")
+            psotny = not rzadki     # od 15.12.2026 (Paweł) wszystkie pety niższych rzadkości mają psotę zamiast popisu
             self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie"} | ({"popis"} if rzadki else set())
                              | ({"psota"} if psotny else set()), p["id"])
             self.assertTrue(R["klipy"]["spoczynek"]["petla"] and R["klipy"]["chod"]["petla"])
             self.assertFalse(R["klipy"]["wyklucie"]["petla"] or R["klipy"]["radosc"]["petla"])
             if rzadki:
                 self.assertFalse(R["klipy"]["popis"]["petla"], p["id"])
+                motyw = U["efekty_rzadkosci"]["pety"][p["id"]]["motyw"]             # każdy rzadki pet ma własny efekt w module
+                with open(os.path.join(ZR, "EfektyPetow.luau"), encoding="utf-8") as f:
+                    self.assertIn("%s = %s" % (motyw, motyw), f.read().split("local MOTYWY = {")[1].split("}")[0], p["id"])
             self.assertLessEqual(len(R["czesci"]), LIMIT_CZESCI_PETA, "%s: za dużo części dla peta przy graczu" % p["id"])
             self.assertLessEqual(len(R["kosci"]), 13, p["id"])        # 13 od 15.12.2026: powieki i latarenka / korona
             self.assertIsNotNone(R["glowa"], p["id"])

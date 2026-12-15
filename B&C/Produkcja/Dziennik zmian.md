@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 wieczór · Claude Code u Pawła (pety Bagna i Dżungli w stylu Candy Sky)
+- **Paweł (czat):** „przerób też resztę petów zgodnie z tymi kryteriami co pety lasu, raportuj na telefon”. Wygląd, animacje i efekty to **propozycja** — Paweł jeszcze ich nie ocenił.
+- **Dziesięć petów** ma nowe modele według ikon z gry i nowe animacje: postój, chód, radość, wyklucie oraz psota (common, uncommon, rare) albo popis (epic, legendary). Wzrost petów i liczby w danych gry bez zmian.
+- **Efekty czterech rzadkich:** Wisp (płomienie i ogniki z bagna), Ruin Idol (krzyżyki z run i fala), Pearl Otter (przypływ: bańki, korona wody, kręgi w marszu), Jaguar Cub („ROAR!”, liście i kwiaty z ziemi, ślady łap). Same grafiki już wgrane do Roblox albo wbudowane, nic nowego nie wysyłano.
+- **Wdrożone w Studio** do `Workspace/PetyProba` (Skrot `dd39069b7d88`), na podstawie D-275. Gry nie publikowaliśmy; wydanie przygotowane o 18:54 jest sprzed tej zmiany.
+- **Sprawdzone:** dwie próby w Play (po pięć petów obok siebie, epicki i legendarny w marszu) bez błędów pakietu w konsoli; sucha próba wydania pakietu OK. Testy petów offline: 57, w tym 2 czerwone, te same co przy petach lasu (`test_4c_skille_w_walce`, `test_2c_plansze…` — brak plików GLB).
+- **Niesprawdzone:** płynność na telefonie i scenka wyklucia z nowymi modelami. Filmy w `swiat/jajka_candy` pokazują jeszcze stare modele tych petów.
+- Pliki: `swiat/postacie/pety_bagna_candy.py`, `pety_dzungli_candy.py`, `pety_lasu_candy.py`, `przebudowa_pawla.py`, `przebudowa_dane/`, `swiat/pety_proba` (rigi, DanePetow, EfektyPetow, KlientPetow, ustawienia, podgląd, testy, PROJEKT.md), skill `animacje-i-efekty`. Notatki: [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]], [[Zadania]].
+
 ## 2026-12-15 wieczór · Claude Code u Karola (D-280: poradnik v2 do wydania dla wszystkich nowych graczy)
 - **Poradnik dla każdego nowego gracza:** bez strażnika „tylko Studio” i bez numeru konta; dostaje go gracz bez wpisu poradnika w profilu i bez postępu (poziom 1, zero wygranych), wpis „ukończony” / „pominięty” w profilu, ponowne wejście w połowie wraca do bieżącego kroku. Znacznik próby dalej wyłącza poradnik (`PoradnikWProbie` tylko w próbach, zakazany w wydaniu).
 - **SKIP TUTORIAL:** pigułka obok linijki celu (schowana przy otwartym oknie gry) i okno potwierdzenia w stylu Candy (KEEP GOING / SKIP); gracz zostaje z tym, co ma.

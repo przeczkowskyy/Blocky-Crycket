@@ -14,6 +14,13 @@ Wartości sprawdzone na petach lasu (`EfektyPetow.luau`). Rozmiary zapisuj w uł
 | Kryształy | 2 × `CornerWedge` (duży i mały odłamek); wyrastanie 0,24 s z przestrzeleniem; opóźnienia po 0,018 s; chowanie 0,4 s |
 | Kwiat | 2 spłaszczone elipsoidy na krzyż + środek Neon; pula 12; w marszu co 0,24 s, żyje 1,5 s |
 | Wstęga | `Trail`; szerokość 0,07–0,09 H; 0,5 s; `FaceCamera`; `WidthScale` 1 → 0; dwa kolory |
+| Płomyki | `VelocityParallel` + `Squash −0,7`, przyspieszenie w górę 1,3 H; 14 sztuk w popisie |
+| Krąg run | 6 krzyżyków z 2 bloków Neon; wstają 1,3 s przed uderzeniem, po nim rozjeżdżają się 0,98 → 1,73 H w 0,55 s |
+| Korona wody | 12 elipsoid po paraboli `4·h·x·(1−x)`, 0,95 s; długość rośnie z prędkością, na szczycie jest kroplą |
+| Bańki | grafika pierścienia zamiast kuli, emisja 0,55 (przy 0,1 wychodzą szare) |
+| Kręgi ryku | 3 pionowe płytki z pierścieniem co 0,13 s; 0,25 → 1,4 H, lecą 1,35 H przed siebie; naklejka też od spodu, żeby było widać zza pleców |
+| Kępy liści | 8 × 3 elipsoidy; fala od przodu do tyłu (opóźnienie do 0,22 s) |
+| Ślad w marszu | kwiat, krąg na wodzie albo łapa; co 0,22–0,26 s, żyje 1–1,5 s |
 | Płomień latarenki | jasność = suma dwóch sinusoid o niewspółmiernych częstościach (7,3 i 12,1), nie losowanie |
 
 ## ParticleEmitter — co warto pamiętać

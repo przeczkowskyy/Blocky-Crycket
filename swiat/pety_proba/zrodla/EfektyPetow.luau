@@ -11,6 +11,15 @@
 		                                     kwiaty wyrastające za kopytkami w marszu; popis „Crystal Bloom”: światło
 		                                     ściąga do poroża → tupnięcie → dwie fale, słup światła, krąg kryształów
 		                                     i kwiatów z ziemi, deszcz liści
+		ogniki     (epicki, Wisp)          — płomienie z latarni, wstęgi iskier; popis „Will-o'-Wisp”: płomyk wyskakuje
+		                                     z latarni, a z bagna wychodzą małe ogniki i tańczą dookoła
+		runy       (epicki, Ruin Idol)     — krążące kamyki z runą; popis „Rune Awakening”: krąg świecących krzyżyków
+		                                     wstaje z ziemi, gdy posążek wisi w kawałkach → uderzenie, fala i kurz
+		przyplyw   (legendarny, Pearl Otter) — poświata perły, perełki na orbitach, bańki, kręgi na wodzie w marszu;
+		                                     popis „Pearl Tide”: perła rozbłyska nad głową → słup księżycowego światła,
+		                                     dwie fale i korona wody z ziemi
+		dzungla    (legendarny, Jaguar Cub)  — płatki i liść na orbitach, świecące ślady łap w marszu; popis „Jungle
+		                                     Roar”: kręgi ryku lecą przed siebie, dookoła wyrastają kępy liści i kwiaty
 
 		nowy(motyw, u, H)  → e albo nil   — u = uchwyt RigPetow, H = wysokość peta w studach
 		krok(e, stan)                     — co klatkę; stan = { teraz, ziemia = CFrame pod petem, od = s od uderzenia
@@ -186,6 +195,65 @@ local function podstawa(e, kol: Color3, kol2: Color3)
 	e.zbiorIle = 0
 end
 
+-- trzy drobiazgi na pochylonych orbitach wokół peta legendarnego, każdy ze wstęgą; lista = { { część, kolor, kolor końca wstęgi } }
+local function orbity(e, lista)
+	e.orbity = {}
+	for i, w in lista do
+		wstega(e, w[1], Vector3.zero, 0.09 * e.H, 0.55, barwy({ 0, w[2], 1, w[3] }))
+		e.orbity[i] = w[1]
+	end
+end
+
+-- w zbieraniu ciaśniej, szybciej i wyżej (do głowy), po uderzeniu szeroko; zwraca moc zbierania i siłę odlotu (0–1)
+local function krokOrbit(e, s): (number, number)
+	local H, t = e.H, s.t
+	local moc = if s.przed then 1 - math.clamp(s.przed / 0.9, 0, 1) else 0
+	local odlot = math.exp(-math.max(s.od, 0) * 2.2) * (if s.od >= 0 then 1 else 0)
+	e.katOrbit = (e.katOrbit or 0) + s.dt * (1.5 + 7 * moc + 5 * odlot)
+	for i, c in e.orbity do
+		local f = (i - 1) * 2 * math.pi / #e.orbity
+		local r = H * (0.86 - 0.5 * moc + 0.7 * odlot)
+		local lok = CFrame.Angles(0, f, 0) * CFrame.Angles(math.rad(24) * (1 - moc), 0, 0)
+			* CFrame.new(math.sin(e.katOrbit + f) * r, 0.05 * H * math.sin(t * 1.9 + f), math.cos(e.katOrbit + f) * r)
+		c.CFrame = CFrame.new(s.ziemia.Position + Vector3.new(0, H * (0.56 + 0.34 * moc), 0)) * lok * CFrame.Angles(0, t * 2, 0.35)
+	end
+	return moc, odlot
+end
+
+-- słup światła popisu: dwie belki, szersza kolorowa i wąska jasna
+local function slupSwiatla(e, kol: Color3, jasny: Color3, gora: Color3)
+	local H = e.H
+	e.slup = czesc(e, "Slup", Enum.PartType.Block, Vector3.new(0.1, 0.1, 0.1), kol, Enum.Material.SmoothPlastic)
+	e.slup.Transparency = 1
+	e.belki = {}
+	for j, w in { { 1.5, 0.45, kol }, { 0.7, 0.1, jasny } } do
+		local b = Instance.new("Beam")
+		b.Attachment0 = punkt(e.slup, Vector3.zero)
+		b.Attachment1 = punkt(e.slup, Vector3.new(0, 3.2 * H, 0))
+		b.FaceCamera, b.LightEmission, b.LightInfluence, b.Segments = true, 0.5, 0, 6
+		b.Color = barwy({ 0, w[3], 1, gora })
+		b.Transparency = ciag({ 0, w[2], 0.5, 0.5 + w[2] / 2, 1, 1 })
+		b.Enabled = false
+		b.Parent = e.slup
+		e.belki[j] = { b = b, szer = w[1] * H }
+	end
+end
+
+-- szeroki w pierwszym mgnieniu, potem zwęża się do zera
+local function krokSlupa(e, od: number, cf: CFrame)
+	local slup = od >= 0 and od < 0.75
+	for _, b in e.belki do
+		b.b.Enabled = slup
+		if slup then
+			local szer = b.szer * wyjscie(od / 0.1) * (1 - wejscie(od / 0.75))
+			b.b.Width0, b.b.Width1 = szer, szer * 0.55
+		end
+	end
+	if slup then
+		e.slup.CFrame = cf
+	end
+end
+
 ------------------------------------------------------------------ MOTYW: świetliki (epicki)
 local function swietliki(e)
 	local u, H = e.u, e.H
@@ -307,7 +375,7 @@ local function krysztaly(e)
 			Transparency = ciag({ 0, 1, 0.5, 0.35, 1, 1 }), Color = barwy({ 0, TUR, 1, BIALY }), Brightness = 1.6 })
 	end
 	-- trzy kryształy na pochylonych orbitach, każdy ze wstęgą
-	e.orbity = {}
+	local lista = {}
 	for i = 1, 3 do
 		local kol = ({ TUR, ZL, ROZ })[i]
 		local c = czesc(e, "Krysztal orbita", Enum.PartType.Block, Vector3.new(0.075, 0.17, 0.075) * H, kol, Enum.Material.Neon)
@@ -315,9 +383,9 @@ local function krysztaly(e)
 		sm.MeshType = Enum.MeshType.Sphere
 		sm.Scale = Vector3.new(1, 1.15, 1)
 		sm.Parent = c
-		wstega(e, c, Vector3.zero, 0.09 * H, 0.55, barwy({ 0, kol, 1, ({ ZL, ROZ, TUR })[i] }))
-		e.orbity[i] = c
+		lista[i] = { c, kol, ({ ZL, ROZ, TUR })[i] }
 	end
+	orbity(e, lista)
 	e.kwiaty, e.kwiatNr, e.sladCzas, e.sladBok = {}, 0, 0, 1
 	for i = 1, ILE_KWIATOW do
 		e.kwiaty[i] = nowyKwiat(e, i)
@@ -333,21 +401,7 @@ local function krysztaly(e)
 			a = czesc(e, "Krysztal ziemi", Enum.PartType.CornerWedge, Vector3.one * 0.1, kol:Lerp(BIALY, 0.35), Enum.Material.SmoothPlastic),
 			b = czesc(e, "Krysztal ziemi", Enum.PartType.CornerWedge, Vector3.one * 0.1, kol, Enum.Material.SmoothPlastic) }
 	end
-	e.slup = czesc(e, "Slup", Enum.PartType.Block, Vector3.new(0.1, 0.1, 0.1), ZL, Enum.Material.SmoothPlastic)
-	e.slup.Transparency = 1
-	local belki = {}
-	for j, w in { { 1.5, 0.45, ZL }, { 0.7, 0.1, hex("FFF6D2") } } do
-		local b = Instance.new("Beam")
-		b.Attachment0 = punkt(e.slup, Vector3.zero)
-		b.Attachment1 = punkt(e.slup, Vector3.new(0, 3.2 * H, 0))
-		b.FaceCamera, b.LightEmission, b.LightInfluence, b.Segments = true, 0.5, 0, 6
-		b.Color = barwy({ 0, w[3], 1, TUR })
-		b.Transparency = ciag({ 0, w[2], 0.5, 0.5 + w[2] / 2, 1, 1 })
-		b.Enabled = false
-		b.Parent = e.slup
-		belki[j] = { b = b, szer = w[1] * H }
-	end
-	e.belki = belki
+	slupSwiatla(e, ZL, hex("FFF6D2"), TUR)
 	e.iskry = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3,
 		Speed = NumberRange.new(3 * H, 5 * H), Drag = 5, Acceleration = Vector3.new(0, -0.5 * H, 0),
 		Lifetime = NumberRange.new(0.7, 1.3), Size = ciag({ 0, 0.22 * H, 0.2, 0.16 * H, 1, 0 }),
@@ -378,17 +432,7 @@ local function krysztaly(e)
 		local t, od = s.t, s.od
 		local srodek = s.ziemia.Position
 		poloz(e.obrecz, srodek, 0.04, H * (1.5 + 0.08 * math.sin(t * 1.9)), 0.3 + 0.12 * math.sin(t * 1.9 + 1))
-		local moc = if s.przed then 1 - math.clamp(s.przed / 0.9, 0, 1) else 0
-		-- orbity: w zbieraniu ciaśniej, szybciej i wyżej (do poroża), po uderzeniu szeroko
-		local odlot = math.exp(-math.max(od, 0) * 2.2) * (if od >= 0 then 1 else 0)
-		e.katOrbit = (e.katOrbit or 0) + s.dt * (1.5 + 7 * moc + 5 * odlot)
-		for i, c in e.orbity do
-			local f = (i - 1) * 2 * math.pi / 3
-			local r = H * (0.86 - 0.5 * moc + 0.7 * odlot)
-			local lok = CFrame.Angles(0, f, 0) * CFrame.Angles(math.rad(24) * (1 - moc), 0, 0)
-				* CFrame.new(math.sin(e.katOrbit + f) * r, 0.05 * H * math.sin(t * 1.9 + f), math.cos(e.katOrbit + f) * r)
-			c.CFrame = CFrame.new(srodek + Vector3.new(0, H * (0.56 + 0.34 * moc), 0)) * lok * CFrame.Angles(0, t * 2, 0.35)
-		end
+		local moc, odlot = krokOrbit(e, s)
 		if e.lampaPoroza then
 			e.lampaPoroza.Brightness = 0.7 + 0.2 * math.sin(t * 2.1) + 2.6 * wejscie(moc) + 1.5 * odlot
 			if moc > 0.15 and s.teraz >= (e.zaplonCzas or 0) then
@@ -425,22 +469,385 @@ local function krysztaly(e)
 				k.a.CFrame, k.b.CFrame = UKRYTE, UKRYTE
 			end
 		end
-		-- słup światła: szeroki w pierwszym mgnieniu, potem zwęża się do zera
-		local slup = od >= 0 and od < 0.75
-		for _, b in e.belki do
-			b.b.Enabled = slup
-			if slup then
-				local szer = b.szer * wyjscie(od / 0.1) * (1 - wejscie(od / 0.75))
-				b.b.Width0, b.b.Width1 = szer, szer * 0.55
-			end
+		krokSlupa(e, od, krag)
+	end
+end
+
+------------------------------------------------------------------ MOTYW: ogniki (epicki, Wisp)
+local function kropla(e, nazwa: string, rozmiar: Vector3, kol: Color3): Part -- elipsoida: blok z kulistą siatką (dowolne proporcje)
+	local p = czesc(e, nazwa, Enum.PartType.Block, rozmiar, kol, Enum.Material.SmoothPlastic)
+	local sm = Instance.new("SpecialMesh")
+	sm.MeshType = Enum.MeshType.Sphere
+	sm.Parent = p
+	return p
+end
+
+local ILE_OGNIKOW = 5
+
+local function ogniki(e)
+	local u, H = e.u, e.H
+	local ZIE, JAS, CIE = hex("2BE07A"), hex("B6FF8A"), hex("0FA862")
+	podstawa(e, ZIE, CIE)
+	e.lunaSred, e.lunaPrzezr = 1.9, 0.4
+	for i = 1, 2 do
+		local cz = u.model:FindFirstChild("Iskra" .. i)
+		if cz then
+			wstega(e, cz, Vector3.zero, 0.09 * H, 0.55, barwy({ 0, JAS, 0.3, ZIE, 1, CIE }))
 		end
-		if slup then
-			e.slup.CFrame = krag
+	end
+	local ogon = u.model:FindFirstChild("Smuga2")
+	if ogon then
+		wstega(e, ogon, Vector3.zero, 0.2 * H, 0.4, barwy({ 0, ZIE, 1, CIE }))
+	end
+	local pl = u.model:FindFirstChild("Plomien")
+	if pl then
+		e.plomien = swiatlo(pl, ZIE, H * 2)
+		-- języki ognia z czubka płomyka: krótkie smugi w górę
+		emiter(e, punkt(pl, Vector3.new(0, 0.12 * H, 0)), { Rate = 7, Speed = NumberRange.new(0.45 * H, 0.75 * H), SpreadAngle = Vector2.new(16, 16),
+			Lifetime = NumberRange.new(0.35, 0.6), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = NumberSequence.new(-0.7),
+			Size = ciag({ 0, 0.2 * H, 0.4, 0.15 * H, 1, 0 }), Transparency = ciag({ 0, 0.5, 0.3, 0.15, 1, 1 }), Color = barwy({ 0, JAS, 0.4, ZIE, 1, CIE }) })
+	end
+	-- wybuch płomyków po wyskoku z latarni
+	e.roj = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(2 * H, 3.2 * H), Drag = 4.5,
+		Acceleration = Vector3.new(0, 1.3 * H, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = NumberSequence.new(-0.7),
+		Lifetime = NumberRange.new(0.8, 1.4), Size = ciag({ 0, 0.22 * H, 0.2, 0.17 * H, 1, 0 }), Transparency = ciag({ 0, 0, 0.6, 0.1, 1, 1 }),
+		Color = barwy({ 0, JAS, 0.3, ZIE, 1, CIE }) })
+	-- małe ogniki, które wychodzą z ziemi i tańczą dookoła
+	e.male = {}
+	for i = 1, ILE_OGNIKOW do
+		e.male[i] = { a = kropla(e, "Maly ognik", Vector3.one, hex("49EE8C")), b = kropla(e, "Maly ognik srodek", Vector3.one, JAS), widac = false }
+	end
+	e.zbiorTempo = 34
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		e.blysk:Emit(1)
+		pusc(e, 1, s, 0, 2.9, 0.55)
+		e.roj:Emit(14)
+	end
+	e.ruch = function(s)
+		if e.plomien then
+			e.plomien.Brightness = 0.9 + 0.2 * math.sin(s.t * 6.7) + 0.14 * math.sin(s.t * 11.3) + 2.2 * math.exp(-math.max(s.od, 0) * 3)
+		end
+		for i, m in e.male do
+			local w = s.od - 0.06 * i
+			if w > 0 and w < 1.7 then
+				m.widac = true
+				local sk = math.max(sprezyscie(w / 0.3) * (1 - wejscie((w - 1.3) / 0.4)), 0.02) * H
+				local k = i * 2 * math.pi / ILE_OGNIKOW + 1.5 * w
+				local cf = krag * CFrame.new(math.sin(k) * 1.02 * H, (0.12 + 0.2 * wyjscie(w / 0.5) + 0.35 * wejscie((w - 1.2) / 0.5)) * H + 0.04 * H * math.sin(s.t * 5 + i), math.cos(k) * 1.02 * H)
+				local drga = 1 + 0.12 * math.sin(s.t * 14 + i * 2)
+				m.a.Size = Vector3.new(0.17, 0.27 * drga, 0.17) * sk
+				m.b.Size = Vector3.new(0.12, 0.17 * drga, 0.2) * sk
+				m.a.CFrame, m.b.CFrame = cf, cf * CFrame.new(0, -0.04 * sk, 0)
+			elseif m.widac then
+				m.widac = false
+				m.a.CFrame, m.b.CFrame = UKRYTE, UKRYTE
+			end
 		end
 	end
 end
 
-local MOTYWY = { swietliki = swietliki, krysztaly = krysztaly }
+------------------------------------------------------------------ MOTYW: runy (epicki, Ruin Idol)
+local ILE_RUN = 6
+
+local function runy(e)
+	local u, H = e.u, e.H
+	local CY, NIEB, JAS = hex("19CFEA"), hex("1C86C8"), hex("9DF4FF")
+	podstawa(e, CY, NIEB)
+	e.lunaSred, e.lunaPrzezr = 1.9, 0.42
+	for i = 1, 2 do
+		local cz = u.model:FindFirstChild("Kamien" .. i)
+		if cz then
+			wstega(e, cz, Vector3.zero, 0.07 * H, 0.5, barwy({ 0, JAS, 0.3, CY, 1, NIEB }))
+		end
+	end
+	local glowa = u.model:FindFirstChild("Glowa")
+	if glowa then
+		e.oczy = swiatlo(glowa, CY, H * 1.7)
+	end
+	emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, Rate = 2.5, Lifetime = NumberRange.new(1.4, 2.2), Speed = NumberRange.new(0),
+		Acceleration = Vector3.new(0, 0.26 * H, 0), Size = ciag({ 0, 0, 0.2, 0.1 * H, 0.7, 0.07 * H, 1, 0 }),
+		Transparency = ciag({ 0, 1, 0.2, 0.1, 1, 1 }), Color = barwy({ 0, JAS, 0.4, CY, 1, NIEB }) })
+	-- krzyżyki z opaski posążka: wstają z ziemi, gdy się rozpada, i rozjeżdżają się po uderzeniu
+	e.runy = {}
+	for i = 1, ILE_RUN do
+		e.runy[i] = { kat = i * 2 * math.pi / ILE_RUN, widac = false, a = czesc(e, "Runa", Enum.PartType.Block, Vector3.one * 0.1, CY, Enum.Material.Neon),
+			b = czesc(e, "Runa", Enum.PartType.Block, Vector3.one * 0.1, CY, Enum.Material.Neon) }
+	end
+	e.kurz = emiter(e, e.baza, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(82, 82), Speed = NumberRange.new(1.8 * H, 2.8 * H), Drag = 4.5,
+		LightEmission = 0, LightInfluence = 0.5, Lifetime = NumberRange.new(0.5, 0.9), Size = ciag({ 0, 0.16 * H, 0.4, 0.3 * H, 1, 0.36 * H }),
+		Transparency = ciag({ 0, 0.25, 0.5, 0.55, 1, 1 }), Color = barwy({ 0, hex("D9CDB4"), 1, hex("A89C86") }) })
+	e.iskry = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(2.2 * H, 3.4 * H), Drag = 4.5,
+		Lifetime = NumberRange.new(0.6, 1.1), Size = ciag({ 0, 0.16 * H, 0.2, 0.12 * H, 1, 0 }), Transparency = ciag({ 0, 0, 0.7, 0.1, 1, 1 }),
+		Color = barwy({ 0, JAS, 0.3, CY, 1, NIEB }) })
+	e.zbiorTempo = 30
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		pusc(e, 1, s, 0, 3, 0.55)
+		e.kurz:Emit(11)
+		e.iskry:Emit(9)
+	end
+	e.ruch = function(s)
+		local moc = if s.przed then 1 - math.clamp(s.przed / 1.2, 0, 1) else 0
+		if e.oczy then
+			e.oczy.Brightness = 0.7 + 0.15 * math.sin(s.t * 2) + 2 * moc + 2 * math.exp(-math.max(s.od, 0) * 4)
+		end
+		for i, r in e.runy do
+			local po = s.od >= 0 and s.od < 0.55
+			local x = if s.przed then sprezyscie((1.35 - s.przed - 0.05 * i) / 0.35) else 0
+			if po or (s.przed and s.przed < 1.35 - 0.05 * i) then
+				r.widac = true
+				local d = math.max(if po then 1 - wejscie(s.od / 0.55) else x, 0.02) * 0.24 * H
+				local prom = (if po then 0.98 + 0.75 * wyjscie(s.od / 0.5) else 0.98) * H
+				local wys = if po then 0.3 * (1 - wyjscie(s.od / 0.2)) + 0.06 else 0.3 * math.clamp(x, 0, 1.2) + 0.02 * math.sin(s.t * 5 + i)
+				local cf = (if po then krag else s.ziemia) * CFrame.Angles(0, r.kat + (if po then 0 else 0.9 * moc), 0) * CFrame.new(0, wys * H + d / 2, -prom)
+				r.a.Size, r.b.Size = Vector3.new(d, d * 0.3, 0.035 * H), Vector3.new(d * 0.3, d, 0.035 * H)
+				r.a.CFrame, r.b.CFrame = cf, cf
+			elseif r.widac then
+				r.widac = false
+				r.a.CFrame, r.b.CFrame = UKRYTE, UKRYTE
+			end
+		end
+	end
+end
+
+------------------------------------------------------------------ MOTYW: przypływ (legendarny, Pearl Otter)
+local ILE_STRUG = 12
+
+local function przyplyw(e)
+	local u, H = e.u, e.H
+	local BLE, ROZ, LIL, JAS = hex("2F9DF4"), hex("FF7DB8"), hex("B48CFF"), hex("CFEBFF")
+	podstawa(e, ROZ, BLE)
+	e.lunaSred, e.lunaPrzezr = 2.4, 0.25
+	e.obrecz = plytka(e, FALA, BLE)
+	-- bańki: pierścień zamiast kuli światła
+	emiter(e, e.klatka, { Texture = FALA, LightEmission = 0.55, Shape = Enum.ParticleEmitterShape.Sphere, Rate = 5, Lifetime = NumberRange.new(1.4, 2.3), Speed = NumberRange.new(0),
+		Acceleration = Vector3.new(0, 0.3 * H, 0), Size = ciag({ 0, 0, 0.2, 0.13 * H, 0.9, 0.17 * H, 1, 0.24 * H }),
+		Transparency = ciag({ 0, 1, 0.15, 0.1, 0.88, 0.2, 1, 1 }), Color = barwy({ 0, BLE, 0.6, LIL, 1, ROZ }) })
+	local perla = u.model:FindFirstChild("Perla")
+	if perla then
+		e.lampaPerly = swiatlo(perla, hex("FFD9EE"), H * 2)
+		emiter(e, punkt(perla, Vector3.zero), { Rate = 3, Speed = NumberRange.new(0), LockedToPart = true, Lifetime = NumberRange.new(1),
+			Size = ciag({ 0, 0.55 * H, 0.5, 0.72 * H, 1, 0.55 * H }), Transparency = ciag({ 0, 1, 0.5, 0.6, 1, 1 }), Color = ColorSequence.new(ROZ), ZOffset = -0.5 })
+		e.blyskPerly = emiter(e, punkt(perla, Vector3.zero), { Speed = NumberRange.new(0), LockedToPart = true, Lifetime = NumberRange.new(0.34),
+			Size = ciag({ 0, 0.4 * H, 0.22, 1.5 * H, 1, 0.9 * H }), Transparency = ciag({ 0, 0.2, 0.22, 0.4, 1, 1 }), Color = barwy({ 0, BIALY, 1, ROZ }), LightEmission = 1, ZOffset = 0.4 })
+		wstega(e, perla, Vector3.zero, 0.22 * H, 0.3, barwy({ 0, hex("FFD3EA"), 1, LIL }))
+	end
+	orbity(e, {
+		{ kropla(e, "Perelka", Vector3.one * 0.13 * H, hex("FFD3EA")), ROZ, LIL },
+		{ kropla(e, "Perelka", Vector3.one * 0.11 * H, JAS), BLE, ROZ },
+		{ kropla(e, "Perelka", Vector3.one * 0.12 * H, hex("E2D0FF")), LIL, BLE },
+	})
+	slupSwiatla(e, ROZ, hex("FFF3FB"), BLE)
+	-- popis: korona wody z ziemi i bańki na wszystkie strony
+	e.strugi = {}
+	for i = 1, ILE_STRUG do
+		e.strugi[i] = { kat = i * 2 * math.pi / ILE_STRUG, widac = false, p = kropla(e, "Struga", Vector3.one, if i % 2 == 0 then hex("3AA8F8") else hex("8AD4FF")) }
+		e.strugi[i].p.Transparency = 0.15
+	end
+	e.banki = emiter(e, e.klatka, { Texture = FALA, LightEmission = 0.55, Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(2.4 * H, 4.2 * H), Drag = 4.5,
+		Acceleration = Vector3.new(0, 0.6 * H, 0), Lifetime = NumberRange.new(0.9, 1.6), Size = ciag({ 0, 0.06 * H, 0.2, 0.2 * H, 0.9, 0.24 * H, 1, 0.34 * H }),
+		Transparency = ciag({ 0, 0, 0.8, 0.2, 1, 1 }), Color = barwy({ 0, JAS, 0.3, BLE, 1, ROZ }) })
+	-- marsz: kręgi na wodzie pod łapkami
+	e.kregi, e.kragNr, e.sladCzas = {}, 0, 0
+	for i = 1, 4 do
+		e.kregi[i] = { pl = plytka(e, FALA, if i % 2 == 0 then BLE else LIL), start = -math.huge, poz = Vector3.zero }
+	end
+	e.zbiorTempo = 60
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		if e.blyskPerly then
+			e.blyskPerly:Emit(1)
+		end
+		pusc(e, 2, s, 0, 3.9, 0.7)
+		pusc(e, 1, s, 0.14, 3, 0.62)
+		e.banki:Emit(22)
+	end
+	e.ruch = function(s)
+		local t, od = s.t, s.od
+		poloz(e.obrecz, s.ziemia.Position, 0.04, H * (1.5 + 0.08 * math.sin(t * 1.9)), 0.3 + 0.12 * math.sin(t * 1.9 + 1))
+		local moc, odlot = krokOrbit(e, s)
+		if e.lampaPerly then
+			e.lampaPerly.Brightness = 0.6 + 0.15 * math.sin(t * 2.1) + 2 * wejscie(moc) + 2.4 * odlot
+		end
+		for i, st in e.strugi do
+			local w = od - 0.02 - 0.03 * (i % 3)
+			local czas = 0.95
+			if w > 0 and w < czas then
+				st.widac = true
+				local x = w / czas
+				local wys = (0.75 + 0.3 * (i % 2)) * H
+				local g = 0.2 * H * (1 - 0.7 * wejscie(x))
+				st.p.Size = Vector3.new(g, math.max(g, 2.4 * g * math.abs(1 - 2 * x)), g) -- rozciąga się w ruchu, na szczycie jest kroplą
+				st.p.CFrame = krag * CFrame.Angles(0, st.kat, 0) * CFrame.new(0, 4 * wys * x * (1 - x), -(0.85 + 0.6 * x) * H) * CFrame.Angles(-0.5 * (1 - 2 * x), 0, 0)
+			elseif st.widac then
+				st.widac = false
+				st.p.CFrame = UKRYTE
+			end
+		end
+		if s.chod and s.teraz >= e.sladCzas then
+			e.sladCzas = s.teraz + 0.26
+			e.kragNr = e.kragNr % #e.kregi + 1
+			e.kregi[e.kragNr].start, e.kregi[e.kragNr].poz = s.teraz, s.ziemia.Position
+		end
+		for _, k in e.kregi do
+			local w = s.teraz - k.start
+			if w < 1 then
+				poloz(k.pl, k.poz, 0.045, H * (0.25 + 0.85 * wyjscie(w)), 0.1 + 0.9 * wejscie(w))
+			elseif k.pl.d.Transparency < 1 then
+				k.pl.d.Transparency = 1
+				k.pl.p.CFrame = UKRYTE
+			end
+		end
+		krokSlupa(e, od, krag)
+	end
+end
+
+------------------------------------------------------------------ MOTYW: dżungla (legendarny, Jaguar Cub)
+local ILE_KEP = 8
+local ILE_LAP = 5
+
+local function dzungla(e)
+	local u, H = e.u, e.H
+	local POM, ZIE, ROZ, ZL = hex("FF8A1F"), hex("22B866"), hex("FF5C9E"), hex("FFC93A")
+	podstawa(e, POM, ZIE)
+	e.lunaSred, e.lunaPrzezr = 2.4, 0.25
+	e.obrecz = plytka(e, FALA, POM)
+	emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, Rate = 6, Lifetime = NumberRange.new(1.3, 2.1), Speed = NumberRange.new(0),
+		Acceleration = Vector3.new(0, 0.34 * H, 0), Size = ciag({ 0, 0, 0.2, 0.13 * H, 0.7, 0.08 * H, 1, 0 }), Transparency = ciag({ 0, 1, 0.2, 0.05, 1, 1 }),
+		Color = barwy({ 0, ZL, 0.5, POM, 1, ZIE }) })
+	orbity(e, { -- płatki i liść zamiast kryształów
+		{ kropla(e, "Platek orbita", Vector3.new(0.12, 0.04, 0.2) * H, ROZ), ROZ, ZL },
+		{ kropla(e, "Lisc orbita", Vector3.new(0.12, 0.04, 0.22) * H, hex("5BD13C")), hex("5BD13C"), ZIE },
+		{ kropla(e, "Platek orbita", Vector3.new(0.12, 0.04, 0.2) * H, hex("B36AF0")), hex("B36AF0"), ROZ },
+	})
+	-- popis: kręgi ryku lecące z pyszczka, liście, iskry i kępy dżungli z kwiatami
+	e.ryk = {}
+	for i = 1, 3 do
+		local pl = plytka(e, FALA, if i == 2 then ZL else POM)
+		local tyl = pl.d:Clone() -- krąg widać też zza pleców gracza
+		tyl.Face = Enum.NormalId.Bottom
+		tyl.Parent = pl.p
+		e.ryk[i] = { pl = pl, tyl = tyl, widac = false }
+	end
+	e.kepy = {}
+	for i = 1, ILE_KEP do
+		local k = { kat = (i - 0.5) * 2 * math.pi / ILE_KEP, widac = false, l = {} }
+		for j = 1, 3 do
+			k.l[j] = kropla(e, "Lisc dzungli", Vector3.one, ({ hex("2E9E3A"), hex("4FC43C"), hex("1F7F3A") })[j])
+		end
+		e.kepy[i] = k
+	end
+	e.kwiaty, e.kwiatNr = {}, 0
+	for i = 1, ILE_KEP do
+		e.kwiaty[i] = nowyKwiat(e, i)
+	end
+	e.iskry = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(3 * H, 5 * H), Drag = 5,
+		Acceleration = Vector3.new(0, -0.5 * H, 0), Lifetime = NumberRange.new(0.7, 1.3), Size = ciag({ 0, 0.22 * H, 0.2, 0.16 * H, 1, 0 }),
+		Transparency = ciag({ 0, 0, 0.7, 0.1, 1, 1 }), Color = barwy({ 0, ZL, 0.4, POM, 1, ROZ }) })
+	e.liscie = emiter(e, e.klatka, { Texture = LISC, LightEmission = 0, LightInfluence = 0.4, EmissionDirection = Enum.NormalId.Top,
+		Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.4, Speed = NumberRange.new(2 * H, 3.4 * H), Drag = 2.6,
+		Acceleration = Vector3.new(0, -1.5 * H, 0), Lifetime = NumberRange.new(1.4, 2.1), Rotation = NumberRange.new(0, 360),
+		RotSpeed = NumberRange.new(-220, 220), Size = ciag({ 0, 0.03 * H, 0.1, 0.14 * H, 0.8, 0.12 * H, 1, 0 }), Transparency = ciag({ 0, 0, 0.8, 0, 1, 1 }) })
+	-- marsz: świecące ślady łap
+	e.lapy, e.lapaNr, e.sladCzas, e.sladBok = {}, 0, 0, 1
+	for i = 1, ILE_LAP do
+		local l = { start = -math.huge, cf = UKRYTE, widac = false, p = {} }
+		for j = 1, 4 do
+			l.p[j] = kropla(e, "Slad lapy", Vector3.one, if i % 2 == 0 then ZL else POM)
+			l.p[j].Material = Enum.Material.Neon
+		end
+		e.lapy[i] = l
+	end
+	e.zbiorTempo = 60
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		pusc(e, 1, s, 0, 3.9, 0.65)
+		pusc(e, 2, s, 0.12, 3.1, 0.6)
+		e.iskry:Emit(20)
+		e.liscie:Emit(16)
+		for i, k in e.kepy do
+			posadz(e, krag * CFrame.Angles(0, k.kat + 0.3, 0) * CFrame.new(0, 0, -(if i % 2 == 0 then 0.88 else 1.45) * H), 1.3, s.teraz + 0.2 + 0.03 * i, 1.8)
+		end
+	end
+	e.ruch = function(s)
+		local t, od = s.t, s.od
+		poloz(e.obrecz, s.ziemia.Position, 0.04, H * (1.5 + 0.08 * math.sin(t * 1.9)), 0.3 + 0.12 * math.sin(t * 1.9 + 1))
+		krokOrbit(e, s)
+		-- ryk: trzy pierścienie jeden za drugim, rosną i odlatują przed siebie
+		for i, r in e.ryk do
+			local w = od - 0.13 * (i - 1)
+			if w > 0 and w < 0.6 then
+				r.widac = true
+				local x = w / 0.6
+				local d = H * (0.25 + 1.15 * wyjscie(x))
+				r.pl.p.Size = Vector3.new(d, 0.05, d)
+				r.pl.p.CFrame = krag * CFrame.new(0, (0.85 + 0.1 * x) * H, -(0.55 + 1.35 * x) * H) * CFrame.Angles(-math.pi / 2, 0, 0)
+				r.pl.d.Transparency = 0.05 + 0.95 * wejscie(x)
+				r.tyl.Transparency = r.pl.d.Transparency
+			elseif r.widac then
+				r.widac = false
+				r.pl.d.Transparency, r.tyl.Transparency = 1, 1
+				r.pl.p.CFrame = UKRYTE
+			end
+		end
+		-- kępy liści: wyrastają falą od przodu (skąd poszedł ryk) do tyłu
+		for i, k in e.kepy do
+			local zPrzodu = math.abs(((k.kat + math.pi) % (2 * math.pi)) - math.pi) / math.pi
+			local w = od - 0.04 - 0.22 * zPrzodu
+			if w > 0 and w < 1.9 then
+				k.widac = true
+				local sk = math.max(sprezyscie(w / 0.28) * (1 - wejscie((w - 1.5) / 0.4)), 0.02) * H
+				local cf = krag * CFrame.Angles(0, k.kat, 0) * CFrame.new(0, -0.02 * H, -1.15 * H)
+				local wiatr = 0.08 * math.sin(t * 4 + i)
+				for j, l in k.l do
+					local dl = (if j == 2 then 0.62 else 0.46) * sk
+					l.Size = Vector3.new(0.17 * sk, dl, 0.05 * sk)
+					l.CFrame = cf * CFrame.Angles(-0.28, 0, (j - 2) * 0.62 + wiatr) * CFrame.new(0, dl * 0.46, 0)
+				end
+			elseif k.widac then
+				k.widac = false
+				for _, l in k.l do
+					l.CFrame = UKRYTE
+				end
+			end
+		end
+		for _, k in e.kwiaty do
+			krokKwiatu(k, H, s.teraz)
+		end
+		if s.chod and s.teraz >= e.sladCzas then
+			e.sladCzas = s.teraz + 0.22
+			e.sladBok = -e.sladBok
+			e.lapaNr = e.lapaNr % ILE_LAP + 1
+			local l = e.lapy[e.lapaNr]
+			l.start, l.cf = s.teraz, s.ziemia * CFrame.new(e.sladBok * 0.17 * H, 0.02, 0.3 * H)
+		end
+		for _, l in e.lapy do
+			local w = s.teraz - l.start
+			if w < 1 then
+				l.widac = true
+				local sk = math.max(sprezyscie(w / 0.2) * (1 - wejscie((w - 0.55) / 0.45)), 0.02) * H
+				l.p[1].Size = Vector3.new(0.16, 0.025, 0.13) * sk
+				l.p[1].CFrame = l.cf
+				for j = 2, 4 do
+					l.p[j].Size = Vector3.new(0.065, 0.025, 0.08) * sk
+					l.p[j].CFrame = l.cf * CFrame.new((j - 3) * 0.08 * sk, 0, -(if j == 3 then 0.125 else 0.1) * sk)
+				end
+			elseif l.widac then
+				l.widac = false
+				for _, p in l.p do
+					p.CFrame = UKRYTE
+				end
+			end
+		end
+	end
+end
+
+local MOTYWY = { swietliki = swietliki, krysztaly = krysztaly, ogniki = ogniki, runy = runy, przyplyw = przyplyw, dzungla = dzungla }
 
 ------------------------------------------------------------------ API
 function E.nowy(motyw: string?, u, H: number)

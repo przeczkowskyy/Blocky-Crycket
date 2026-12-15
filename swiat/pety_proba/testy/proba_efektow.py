@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Próba modeli, klipów i efektów petów lasu w Play (moduł EfektyPetow). Sama włącza i wyłącza Play (przez
+"""Próba modeli, klipów i efektów petów jednego jajka w Play (moduł EfektyPetow). Sama włącza i wyłącza Play (przez
 tools/studio_mcp.py — znacznik próby chroni prawdziwy zapis gracza), niczego nie zapisuje ani nie publikuje.
 
-    python -B swiat/pety_proba/testy/proba_efektow.py <folder wyników POZA repo>
+    python -B swiat/pety_proba/testy/proba_efektow.py <folder wyników POZA repo> [las|bagno|dzungla]
 
-1. pięć petów obok siebie (haczyk "pokaz"): seria zrzutów, w niej popisy sowy i jelonka oraz psoty;
-2. sowa i jelonek kupione haczykiem, ustawione jako aktywne, marsz postacią: ślad kwiatów, smugi;
+1. pięć petów obok siebie (haczyk "pokaz"): seria zrzutów, w niej popisy epickiego i legendarnego oraz psoty;
+2. epicki i legendarny kupione haczykiem, ustawione jako aktywne, marsz postacią: ślad kwiatów, smugi;
 3. konsola: błędy z PetyProba; licznik klatek z petami i bez (tylko orientacyjnie, Studio).
 """
 import os
@@ -20,7 +20,12 @@ for _s in (os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_walki_
 from cel_studio import wybierz_studio  # noqa: E402
 from studio_mcp import StudioMCP  # noqa: E402
 
-PETY = ["zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju"]
+# pula jajka od najczęstszego: czwarty = epicki, piąty = legendarny (oba idą w marszu za graczem)
+JAJKA = {
+    "las": ("jajko_lesne", ["zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju"]),
+    "bagno": ("jajko_bagienne", ["palkus", "nenufarek", "wazeczka", "ognik", "perlowa_wydra"]),
+    "dzungla": ("jajko_dzungli", ["ananasik", "leniwczyk", "tukanik", "posazek", "jaguarek"]),
+}
 FPS = ('local n, t0 = 0, os.clock() while os.clock() - t0 < 2 do game:GetService("RunService").RenderStepped:Wait() n += 1 end '
        'return string.format("%.0f", n / 2)')
 
@@ -28,6 +33,7 @@ FPS = ('local n, t0 = 0, os.clock() while os.clock() - t0 < 2 do game:GetService
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     out = sys.argv[1]
+    jajko, PETY = JAJKA[sys.argv[2] if len(sys.argv) > 2 else "las"]
     os.makedirs(out, exist_ok=True)
     with StudioMCP() as s:
         s.studios(wait=15)
@@ -101,15 +107,15 @@ def main():
             print("stan:", klient('"stan"')[:900])
             klient('"pokaz_usun"')
             luau('game.Players:GetPlayers()[1]:SetAttribute("Gold", 100000) return "ok"', "Server")
-            for pid, r in (("swietlikowka", None), ("jelonek_gaju", 0.9999)):
-                if r is None:      # sowa = przedostatnia w puli: szukamy losu, który ją daje
+            for pid, r in ((PETY[3], None), (PETY[4], 0.9999)):
+                if r is None:      # epicki = przedostatni w puli: szukamy losu, który ją daje
                     for r in (0.97, 0.95, 0.98, 0.93, 0.99):
-                        w = serwer('"kup", nil, "jajko_lesne", %f' % r)
+                        w = serwer('"kup", nil, "%s", %f' % (jajko, r))
                         serwer('"zwolnij"')
                         if pid in w:
                             break
                 else:
-                    w = serwer('"kup", nil, "jajko_lesne", %f' % r)
+                    w = serwer('"kup", nil, "%s", %f' % (jajko, r))
                     serwer('"zwolnij"')
                 print(pid, "kup:", w[:160], "| wybierz:", serwer('"wybierz", nil, "%s", true' % pid)[:80])
                 time.sleep(6)
@@ -119,7 +125,7 @@ def main():
                     'local h = p.PlayerGui:FindFirstChild("HUD") table.insert(w, "HUD=" .. tostring(h and h.Enabled)) '
                     'table.insert(w, "proba=" .. tostring(workspace.PetyProba:GetAttribute("TestKameraProby"))) return table.concat(w, " ")',
                     "Client"), "|", re.sub(r'"zagroda".*?\}', "", klient('"stan"'))[:420])
-                kier = 1 if pid == "swietlikowka" else -1
+                kier = 1 if pid == PETY[3] else -1
                 luau('task.spawn(function() local h = game.Players.LocalPlayer.Character.Humanoid local r = h.RootPart.Position '
                      'local t = os.clock() while os.clock() - t < 7 do h:Move(Vector3.new(' + str(kier) + ', 0, 0)) '
                      'game:GetService("RunService").RenderStepped:Wait() end end) return "ok"', "Client")

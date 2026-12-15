@@ -21,6 +21,9 @@ tags: [produkcja, zadania]
 - [ ] Paweł: ocenić pięć petów lasu na próbę `Workspace/PetyLasuProbaPodglad` (i sowę `PetSowaProbaPodglad`) — które wchodzą do gry w miejsce dzisiejszych, co poprawić · Paweł · #mały #gra/bc
   - 2026-12-15: na polecenie Pawła powstała pełna wersja Candy Sky (modele, animacje, efekty epickiego i legendarnego) i stoi w grze w Studio zamiast dawnych petów lasu — do obejrzenia w Play; opis: [[Pety leśnego jajka — arkusze obrotów (propozycja)]]
   - [ ] Sprawdzić nowe pety lasu na telefonie (płynność przy kilku graczach z jelonkiem) i w scence wyklucia jajka · agent Pawła · #średni #gra/bc
+- [x] Pety Bagna i Dżungli w stylu Candy Sky, jak pety lasu: modele, animacje, efekty epickich i legendarnych · agent Pawła · #średni #gra/bc · ✅ 2026-12-15 (w Studio, niewydane; [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]])
+  - [ ] Paweł: obejrzeć dziesięć petów w grze i ocenić wygląd oraz wielkość · Paweł · #mały #gra/bc
+  - [ ] Sprawdzić je na telefonie (Jaguar Cub najcięższy) i w scence wyklucia; filmy w `swiat/jajka_candy` mają jeszcze stare modele · agent Pawła · #średni #gra/bc
 - [ ] Uwagi Karola po długiej grze 11.12 (czat; „animacje są super, optymalizacja zadziała fantastycznie… grało się całkiem przyjemnie, UI jest fajne”) — do rozdzielenia i zrobienia · Karol, Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): pety — wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku (Karol: „bardzo niewygodne było odkładanie i zakładanie petów… chcę, żeby to było na pewno wyraźnie pokazane”); pety przeciągane jak przedmioty · Paweł · #wysoki #gra/bc
   - [ ] Paweł (okna): sloty umiejętności w oknie ekwipunku — dziś 3 sloty wybiera się w drzewku (D-232); Karol: „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też są zakładane” · Paweł · #wysoki #gra/bc

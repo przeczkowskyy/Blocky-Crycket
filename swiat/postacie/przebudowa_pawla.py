@@ -21,7 +21,7 @@ według nazwy i położenia części, bez efektów rzadkości z podglądu, któr
 import json
 import os
 
-from swiat.postacie import pety_lasu_candy
+from swiat.postacie import pety_bagna_candy, pety_dzungli_candy, pety_lasu_candy
 from swiat.postacie.biblioteka.postac import Postac, macierz_obrotu
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -83,8 +83,12 @@ PETY = {
         ("Ogon", "Tulow", (-0.7, 1.0, -0.9)), ("Ogon2", "Ogon", (-3.3, 1.7, -0.5)), ("Perla", "Tulow", (0, 3.3, 2.15))]},
 }
 
-for _id, _o in pety_lasu_candy.PETY.items():
-    PETY[_id] = {k: _o[k] for k in ("wysokosc", "glowa", "kosci")}
+# od 15.12.2026 wszystkie piętnaście petów w stylu Candy Sky: bryły, kości i klipy z jednego pliku na jajko
+KLIPY = {}
+for _m in (pety_lasu_candy, pety_bagna_candy, pety_dzungli_candy):
+    KLIPY.update(_m.KLIPY)
+    for _id, _o in _m.PETY.items():
+        PETY[_id] = {k: _o[k] for k in ("wysokosc", "glowa", "kosci")}
 
 
 def plik(pet_id):
@@ -154,8 +158,8 @@ def zbuduj(pet_id, nazwa, klipy, paleta=None):
     tulow = opis["kosci"][0][0]
     p.zaczep("RootAttachment", tulow, (0, -stawy[tulow][1], 0))
     p.zaczep("GlowaAttachment", opis["glowa"], (0, opis["wysokosc"] + 0.25 - stawy[opis["glowa"]][1], 0))
-    if pet_id in pety_lasu_candy.KLIPY:
-        pety_lasu_candy.KLIPY[pet_id](p, sk)      # klipy pod nowe kości (stare _klipy zostają dla starych klocków)
+    if pet_id in KLIPY:
+        KLIPY[pet_id](p, sk)      # klipy pod nowe kości (stare _klipy zostają dla starych klocków)
     else:
         klipy(p)
     p.ustaw_poze_renderu("spoczynek", 12)

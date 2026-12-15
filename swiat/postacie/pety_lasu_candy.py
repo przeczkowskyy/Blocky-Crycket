@@ -121,6 +121,35 @@ class Bryly:
         self.k(kosc, nazwa, (szer, dl, grub), sr, kolor, rot)
         self.k(kosc, nazwa + " zylka", (szer * 0.16, dl * 0.8, grub * 1.16), sr, zylka, rot)
 
+    def platek(self, kosc, nazwa, p, az, t, dl, szer, grub, kolor, m="zwykly", zylka=None):
+        """Płatek / pióro / liść korony: p = NASADA, rośnie w górę odchylony o t stopni w stronę azymutu az (0 = przód)."""
+        r = (t, az, 0)
+        o = macierz_obrotu(*r)
+        sr = tuple(p[i] + o[i][1] * dl * 0.46 for i in range(3))
+        self._dodaj(kosc, nazwa, "kula", (szer, dl, grub), sr, kolor, r, m)
+        if zylka:
+            self._dodaj(kosc, nazwa + " zylka", "kula", (szer * 0.18, dl * 0.78, grub * 1.2), sr, zylka, r, m)
+
+    def kwiat(self, kosc, nazwa, p, rx, ry, r, kolor, srodek, ile=5, m_srodka="zwykly"):
+        """Kwiatek zwrócony przodem w stronę (rx, ry): płatki wokół środka, r = promień."""
+        o = macierz_obrotu(rx, ry, 0)
+        for i in range(ile):
+            a = 2 * math.pi * i / ile
+            x, y = math.sin(a) * r * 0.56, math.cos(a) * r * 0.56
+            sr = tuple(p[j] + o[j][0] * x + o[j][1] * y for j in range(3))
+            self._dodaj(kosc, nazwa, "kula", (r * 0.78, r * 1.0, r * 0.36), sr, kolor, (rx, ry, -math.degrees(a)), "zwykly")
+        self._dodaj(kosc, nazwa + " srodek", "kula", (r * 0.62, r * 0.62, r * 0.5), tuple(p[j] + o[j][2] * r * 0.12 for j in range(3)),
+                    srodek, (rx, ry, 0), m_srodka)
+
+    def miejsce(self, el, x, y, wysun=0.0):
+        """Punkt na przodzie elipsoidy i kąty (rx, ry) jej normalnej — do kwiat() i dodatków stojących na głowie."""
+        (cx, cy, cz), (sx, sy, sz) = el
+        u = ((x - cx) / (sx / 2)) ** 2 + ((y - cy) / (sy / 2)) ** 2
+        pt = (x, y, cz + sz / 2 * math.sqrt(max(0.0, 1.0 - u)))
+        n = self._normalna(el, pt)
+        return (tuple(pt[i] + n[i] * wysun for i in range(3)), -math.degrees(math.asin(max(-1.0, min(1.0, n[1])))),
+                math.degrees(math.atan2(n[0], n[2])))
+
 
 MRUG = 1.05                    # o tyle w przód (jednostki robocze) powieka wysuwa się przy mrugnięciu; w spoczynku jest w głębi głowy
 
@@ -767,14 +796,14 @@ KLIPY = {"zoledziak": klipy_zoledziak, "mchowy_slimak": klipy_mchowy_slimak, "li
          "swietlikowka": klipy_swietlikowka, "jelonek_gaju": klipy_jelonek_gaju}
 
 
-def zapisz():
-    for pid, o in PETY.items():
+def zapisz(pety=None, zrodlo="swiat/postacie/pety_lasu_candy.py"):
+    for pid, o in (pety or PETY).items():
         b = o["buduj"]()
         obce = {c["kosc"] for c in b.czesci} - {k[0] for k in o["kosci"]}
         if obce:
             raise ValueError("%s: nieznane kości %s" % (pid, obce))
         with open(os.path.join(DANE, pid + ".json"), "w", encoding="utf-8", newline="\n") as f:
-            f.write('{"nazwa": %s, "zrodlo": "swiat/postacie/pety_lasu_candy.py", "czesci": [\n' % json.dumps(o["nazwa"]))
+            f.write('{"nazwa": %s, "zrodlo": "%s", "czesci": [\n' % (json.dumps(o["nazwa"]), zrodlo))
             f.write(",\n".join(" " + json.dumps(c, ensure_ascii=False, sort_keys=True) for c in b.czesci))
             f.write("\n]}\n")
         print("%-14s %3d części" % (pid, len(b.czesci)))

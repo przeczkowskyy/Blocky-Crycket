@@ -46,4 +46,4 @@ Polecenie Pawła z 15.12. Wzorem są teraz ikony 2D z okien gry (`assets/process
 - Do zrobienia: ocena Pawła, sprawdzenie na telefonie, scenka wyklucia z nowymi modelami.
 
 ## Powiązane
-- [[Pety]] · [[Pytania otwarte]] · [[Dziennik zmian]]
+- [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]] · [[Pety]] · [[Pytania otwarte]] · [[Dziennik zmian]]

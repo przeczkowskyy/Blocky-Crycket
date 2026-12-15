@@ -224,7 +224,7 @@
     "odstep_czekaj_s": 0.4
   },
   "efekty_rzadkosci": {
-    "_opis": "29.11.2026 (zadanie Pawła dla agenta Karola: animacje rzadkich petów — klipy w modelach i efekty rzadkości przy pecie w grze; „legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”; PROPOZYCJA, liczby robocze). Efekt przy pecie idącym za graczem i w zagrodzie, tylko obraz u każdego gracza (KlientPetow, części lokalne, bez kolizji). Wzór: RuchPetow (tools/studio/pety_dzungli_podglad.luau) i RuchPeta (tools/studio/pet_lasu_podglad.luau). Rozmiary w ułamkach wysokości peta. krag: średnica świecącego kręgu pod łapami; orbity: ile świecących kulek krąży (promień, wysokość, obroty na sekundę, rozmiar); iskry: iskry w górę na sekundę (0 = bez); fala: średnica fali światła w chwili „uderzenia” popisu; swiatlo: [zasięg w studach, moc] lampki w kręgu; popis_co_s: co ile sekund pet w spoczynku gra klip „popis” (w marszu nie); pety.<id>.uderzenie: ułamek klipu popisu, w którym idzie fala i dymek; dymek / dymek2: napisy w komiksowym dymku (grafika Pawła DymekKomiks). motyw (15.12.2026, Paweł: pety lasu w stylu Candy Sky): własny zestaw efektów z modułu EfektyPetow zamiast wspólnego kręgu i kulek (swietliki = Glow Owl, krysztaly = Grove Fawn); psota_co_s: co ile sekund pet niższej rzadkości robi w spoczynku psotę (klip bez efektów). zasieg: dalej od kamery efekt się chowa (koszt na telefonie).",
+    "_opis": "29.11.2026 (zadanie Pawła dla agenta Karola: animacje rzadkich petów — klipy w modelach i efekty rzadkości przy pecie w grze; „legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”; PROPOZYCJA, liczby robocze). Efekt przy pecie idącym za graczem i w zagrodzie, tylko obraz u każdego gracza (KlientPetow, części lokalne, bez kolizji). Wzór: RuchPetow (tools/studio/pety_dzungli_podglad.luau) i RuchPeta (tools/studio/pet_lasu_podglad.luau). Rozmiary w ułamkach wysokości peta. krag: średnica świecącego kręgu pod łapami; orbity: ile świecących kulek krąży (promień, wysokość, obroty na sekundę, rozmiar); iskry: iskry w górę na sekundę (0 = bez); fala: średnica fali światła w chwili „uderzenia” popisu; swiatlo: [zasięg w studach, moc] lampki w kręgu; popis_co_s: co ile sekund pet w spoczynku gra klip „popis” (w marszu nie); pety.<id>.uderzenie: ułamek klipu popisu, w którym idzie fala i dymek; dymek / dymek2: napisy w komiksowym dymku (grafika Pawła DymekKomiks). motyw (15.12.2026, Paweł: pety lasu w stylu Candy Sky): własny zestaw efektów z modułu EfektyPetow zamiast wspólnego kręgu i kulek (swietliki = Glow Owl, krysztaly = Grove Fawn, ogniki = Wisp, runy = Ruin Idol, przyplyw = Pearl Otter, dzungla = Jaguar Cub); psota_co_s: co ile sekund pet niższej rzadkości robi w spoczynku psotę (klip bez efektów). zasieg: dalej od kamery efekt się chowa (koszt na telefonie).",
     "psota_co_s": [9, 16], "zasieg": 110,
     "dymek_obraz": "rbxassetid://105383434661458",
     "epicki": {"krag": 1.45, "krag_przezr": 0.82, "orbity": 2, "orbita_promien": 0.75, "orbita_wys": 0.62, "orbita_v": 0.3,
@@ -235,11 +235,11 @@
                    "popis_co_s": [7, 11]},
     "pety": {
       "swietlikowka": {"kolor": "FFE27A", "uderzenie": 0.42, "motyw": "swietliki"},
-      "ognik": {"kolor": "7EECAA", "uderzenie": 0.38},
-      "posazek": {"kolor": "40E0D6", "uderzenie": 0.62},
+      "ognik": {"kolor": "7EECAA", "uderzenie": 0.42, "motyw": "ogniki"},
+      "posazek": {"kolor": "40E0D6", "uderzenie": 0.62, "motyw": "runy"},
       "jelonek_gaju": {"kolor": "FFD257", "uderzenie": 0.56, "motyw": "krysztaly"},
-      "perlowa_wydra": {"kolor": "FFC8DC", "uderzenie": 0.33},
-      "jaguarek": {"kolor": "6EECD6", "uderzenie": 0.48, "dymek": "ROAR!", "dymek_kolor": "E8452C", "dymek2": "mew",
+      "perlowa_wydra": {"kolor": "FFC8DC", "uderzenie": 0.524, "motyw": "przyplyw"},
+      "jaguarek": {"kolor": "6EECD6", "uderzenie": 0.476, "motyw": "dzungla", "dymek": "ROAR!", "dymek_kolor": "E8452C", "dymek2": "mew",
                    "dymek2_kolor": "2F9BE8"}
     }
   },

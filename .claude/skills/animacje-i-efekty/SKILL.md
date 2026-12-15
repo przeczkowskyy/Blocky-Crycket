@@ -5,9 +5,9 @@ description: Animacje i efekty w Roblox w stylu Candy Sky (BLOCKY & CRYCKET) —
 
 # Animacje i efekty (BLOCKY & CRYCKET)
 
-Wypracowane 15.12.2026 na pięciu petach lasu (polecenie Pawła). Wzorcowe pliki:
-- `swiat/postacie/pety_lasu_candy.py` — bryły, kości i klipy (jedno źródło);
-- `swiat/pety_proba/zrodla/EfektyPetow.luau` — motywy efektów (`swietliki`, `krysztaly`);
+Wypracowane 15.12.2026 na piętnastu petach (polecenia Pawła). Wzorcowe pliki:
+- `swiat/postacie/pety_lasu_candy.py`, `pety_bagna_candy.py`, `pety_dzungli_candy.py` — bryły, kości i klipy (jedno źródło);
+- `swiat/pety_proba/zrodla/EfektyPetow.luau` — motywy efektów (`swietliki`, `krysztaly`, `ogniki`, `runy`, `przyplyw`, `dzungla`);
 - `swiat/pety_proba/podglad_candy.py`, `plansza_klipow.py` — podgląd w Edit; `testy/proba_efektow.py` — próba w Play.
 
 Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.md). Źródła: [references/zrodla.md](references/zrodla.md).
@@ -44,6 +44,9 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 - Części luźne (uszy, kapelusz, latarenka, ogon, peleryna) spóźniają się o 2–4 klatki i przechodzą poza cel.
 - **Mruganie** ożywia najtaniej: kość `Powieki` schowana w głowie wyjeżdża o `MRUG` wzdłuż Z. Pozycję schowaną licz od **zamkniętego** oka minus `MRUG` w Z, nie wzdłuż normalnej (inaczej powieka trafia obok oka).
 - Pętla: całkowita liczba cykli, pierwsza klatka równa ostatniej. Pełny obrót kończ na 360°.
+- Ta sama sztuczka działa dla otwartej paszczy (jaguarek: kość `Paszcza`), a odwrócona dla śpiocha (leniwiec: powieki w spoczynku zamknięte, klip je cofa).
+- Najmocniejsze gesty biorą się z rekwizytu postaci: dach latarni odlatuje, okulary zjeżdżają, posążek rozpada się na kości. Daj rekwizytowi własną kość.
+- Na szczycie popisu twarz ma być przodem i odsłonięta: obrót rób po szczycie, a ręce prowadź obok głowy.
 - Klip dla niskich rzadkości nazywaj `psota`, nie `popis`: scenka jajka traktuje `popis` jako znak rzadkiego peta.
 
 ## Pułapki, które już nas kosztowały
@@ -53,6 +56,8 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 - **Smuga wzdłuż lotu:** `Orientation = VelocityParallel` i **ujemny** `Squash` (−1). Dodatni spłaszcza w poprzek.
 - **Błysk ze środka:** emiter na `Attachment`. Emiter na części losuje miejsce w jej objętości.
 - **Podgląd w Edit kłamie w dwóch sprawach:** nie pokazał emiterów ciągłych (`Rate`), a cząstki były mniejsze niż w Play. Rozmiar cząstek zatwierdzaj dopiero w Play.
+- **Wydanie w toku.** Gdy `Workspace/PetyProba` ma atrybut `Publikacja`, ktoś właśnie publikuje grę. Nie wgrywaj skryptów prób i od razu usuń swój podgląd z `Workspace`, bo poszedłby do graczy. Poczekaj na powrót wersji do prób (`tools/publikacja_bc.py --stan`).
+- **Krata i łuski z płaskich bloków** odstają rogami na małej kuli. Bok poletka do ok. 1/5 średnicy, więcej rzędów, `wysun` −0,1.
 - **Efekt zasłania postać.** Na szczycie sylwetka ma być czytelna. Liście i błysk trzeba było zmniejszyć o połowę.
 
 ## Budżet (telefony)
@@ -67,11 +72,12 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 3. Sprawdź:
 ```
 python -B swiat/pety_proba/dane_petow.py
+python -B swiat/pety_proba/podglad_candy.py --jajko bagno                    # piątka jednego jajka: las | bagno | dzungla
 python -B swiat/pety_proba/podglad_candy.py --pasek <id>:popis                # klip, 8 klatek
 python -B swiat/pety_proba/podglad_candy.py --efekt <id>:popis --odstep 10    # efekt w kilku chwilach
 python -B swiat/pety_proba/zbuduj.py --sucho && python -B swiat/pety_proba/testy/test_petow.py
 python -B swiat/pety_proba/zbuduj.py --skrypty                                # Studio w Edit
-python -B swiat/pety_proba/testy/proba_efektow.py <folder poza repo>          # Play: tylko gdy nikt nie gra
+python -B swiat/pety_proba/testy/proba_efektow.py <folder poza repo> bagno    # Play: tylko gdy nikt nie gra
 python -B swiat/pety_proba/podglad_candy.py --usun                            # podgląd nie może zostać w Workspace
 ```
 Luau musi przejść nasz parser: bez `...` na poziomie pliku i bez rzutowania `::`.

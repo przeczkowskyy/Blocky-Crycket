@@ -1,0 +1,21 @@
+{
+ "id": "r-20261215-190320-02d4",
+ "tytul": "Pety Bagna i Dżungli w stylu Candy Sky: modele, animacje, efekty",
+ "opis_md": "Dziesięć petów z jajek Swamp i Jungle ma nowe modele, animacje i efekty, zrobione tak samo jak pety lasu. Stoją w grze w Studio. Wzrost petów się nie zmienił.\n\n**Co zobaczysz**\n- **Swamp:** Cattail, Lily Turtle i Dragonfly robią psoty. Wisp (Epic) wyskakuje z latarni, Pearl Otter (Legendary) robi przypływ z baniek i wody.\n- **Jungle:** Pineapplet, Lazy Sloth i Toucanet robią psoty. Ruin Idol (Epic) rozpada się i wali w ziemię, Jaguar Cub (Legendary) ryczy „ROAR!”, a z ziemi wyrastają liście i kwiaty.\n\n**Jak obejrzeć:** Play w Studio, kup jajko Swamp albo Jungle i postój chwilę z petem. Popis jest co 7–15 sekund. Nie włączaj Play, gdy ktoś przygotowuje wydanie gry.\n\n**Sprawdzone:** po jednej próbie w Play dla każdego jajka, bez błędów pakietu petów w konsoli.\n\n**Czego nie sprawdziłem:** płynności na telefonie i sceny wyklucia z nowymi modelami. Filmy wyklucia tych jajek pokazują jeszcze stare modele.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-15T19:03:20+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pety Bagna i Dżungli — wersja Candy Sky (propozycja).md",
+   "etykieta": "Pety Bagna i Dżungli"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

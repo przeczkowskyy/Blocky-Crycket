@@ -455,13 +455,14 @@ return {
 		},
 		pety = {
 			swietlikowka = { kolor = "FFE27A", uderzenie = 0.42, motyw = "swietliki" },
-			ognik = { kolor = "7EECAA", uderzenie = 0.38 },
-			posazek = { kolor = "40E0D6", uderzenie = 0.62 },
+			ognik = { kolor = "7EECAA", uderzenie = 0.42, motyw = "ogniki" },
+			posazek = { kolor = "40E0D6", uderzenie = 0.62, motyw = "runy" },
 			jelonek_gaju = { kolor = "FFD257", uderzenie = 0.56, motyw = "krysztaly" },
-			perlowa_wydra = { kolor = "FFC8DC", uderzenie = 0.33 },
+			perlowa_wydra = { kolor = "FFC8DC", uderzenie = 0.524, motyw = "przyplyw" },
 			jaguarek = {
 				kolor = "6EECD6",
-				uderzenie = 0.48,
+				uderzenie = 0.476,
+				motyw = "dzungla",
 				dymek = "ROAR!",
 				dymek_kolor = "E8452C",
 				dymek2 = "mew",
@@ -2971,5 +2972,5 @@ return {
 			{ s = -1, premia = "5", wynik = 0 },
 		},
 	},
-	skrot = "51e51c86b2f9",
+	skrot = "dd39069b7d88",
 }

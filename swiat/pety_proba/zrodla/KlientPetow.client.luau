@@ -261,6 +261,8 @@ local function czescEfektu(rodzic: Instance, nazwa: string, rozmiar: Vector3, ko
 	return c
 end
 
+local dodajDymki, krokDymkow -- komiksowe dymki popisu (ROAR!, mew) — dla petów z motywem i bez
+do
 local function dymekEfektu(e, tekst: string, kol: Color3, szer: number)
 	local kotwica = czescEfektu(e.folder, "Dymek", Vector3.new(0.1, 0.1, 0.1), kol, Enum.PartType.Block, 1)
 	local bb = Instance.new("BillboardGui")
@@ -285,6 +287,40 @@ local function dymekEfektu(e, tekst: string, kol: Color3, szer: number)
 	return { kotwica = kotwica, gui = bb, skala = sc }
 end
 
+local function pyk(f: number, a: number, b: number): number -- dymek: wyskakuje w chwili a, znika w chwili b
+	if f < a or f > b then
+		return 0
+	end
+	local w = math.min((f - a) / 0.18, 1)
+	return math.min(1.25 * w, 1 + 0.25 * (1 - w)) * math.min((b - f) / 0.15, 1)
+end
+
+function dodajDymki(e)
+	local wl = e.wl
+	if type(wl.dymek) == "string" then
+		table.insert(e.dymki, dymekEfektu(e, wl.dymek, kolor(wl.dymek_kolor or "E8452C"), 1.45 * e.H))
+		if type(wl.dymek2) == "string" then
+			table.insert(e.dymki, dymekEfektu(e, wl.dymek2, kolor(wl.dymek2_kolor or "2F9BE8"), 0.75 * e.H))
+		end
+	end
+end
+
+function krokDymkow(e, od: number, ziemia: CFrame, teraz: number)
+	if #e.dymki > 0 then
+		local glowa = ziemia.Position + Vector3.new(0, e.H * 1.15, 0) + ziemia.RightVector * (0.55 * e.H)
+		for i, dm in e.dymki do
+			local a = if i == 1 then 0.02 else 1
+			local skala = pyk(od, a, a + (if i == 1 then 0.95 else 1.15))
+			dm.gui.Enabled = skala > 0
+			if skala > 0 then
+				dm.skala.Scale = skala * (if i == 1 then 1 + 0.05 * math.sin(teraz * 16) else 1)
+				dm.kotwica.CFrame = CFrame.new(glowa + Vector3.new(0, (i - 1) * -0.25 * e.H, 0))
+			end
+		end
+	end
+end
+end
+
 local function nowyEfekt(u, petId: string, unoszenie: number?)
 	if type(ER) ~= "table" then
 		return nil
@@ -303,6 +339,8 @@ local function nowyEfekt(u, petId: string, unoszenie: number?)
 	if motyw then
 		local m = { u = u, H = H, ue = ue, wl = wl, motyw = motyw, orbity = {}, dymki = {}, widoczny = true, unoszenie = unoszenie or 0, uderzenie = -math.huge,
 			bylUderz = false, nastepny = os.clock() + losZ(ue.popis_co_s, 10) * 0.5 }
+		m.folder = motyw.folder
+		dodajDymki(m)
 		efekty[u] = m
 		return m
 	end
@@ -341,22 +379,9 @@ local function nowyEfekt(u, petId: string, unoszenie: number?)
 		end
 		table.insert(e.orbity, o)
 	end
-	if type(wl.dymek) == "string" then
-		table.insert(e.dymki, dymekEfektu(e, wl.dymek, kolor(wl.dymek_kolor or "E8452C"), 1.45 * H))
-		if type(wl.dymek2) == "string" then
-			table.insert(e.dymki, dymekEfektu(e, wl.dymek2, kolor(wl.dymek2_kolor or "2F9BE8"), 0.75 * H))
-		end
-	end
+	dodajDymki(e)
 	efekty[u] = e
 	return e
-end
-
-local function pyk(f: number, a: number, b: number): number -- dymek: wyskakuje w chwili a, znika w chwili b
-	if f < a or f > b then
-		return 0
-	end
-	local w = math.min((f - a) / 0.18, 1)
-	return math.min(1.25 * w, 1 + 0.25 * (1 - w)) * math.min((b - f) / 0.15, 1)
 end
 
 local function krokEfektu(e, teraz: number)
@@ -391,6 +416,9 @@ local function krokEfektu(e, teraz: number)
 			przed = math.max((e.wl.uderzenie or 0.5) * Rig.dlugosc(u.dane, "popis") - u.t, 0)
 		end
 		Efekty.krok(e.motyw, { teraz = teraz, ziemia = ziemia, od = teraz - e.uderzenie, przed = przed, chod = u.klip == "chod" })
+		if widac then
+			krokDymkow(e, teraz - e.uderzenie, ziemia, teraz)
+		end
 		return
 	end
 	if not widac then
@@ -425,18 +453,7 @@ local function krokEfektu(e, teraz: number)
 			* CFrame.new(math.sin(kat) * R, 0.06 * H * math.sin(t * 2.2 + i), math.cos(kat) * R)
 		o.CFrame = CFrame.new(srodek + Vector3.new(0, ue.orbita_wys * H + 0.3 * H * blysk, 0)) * lok
 	end
-	if #e.dymki > 0 then
-		local glowa = srodek + Vector3.new(0, H * 1.15, 0) + ziemia.RightVector * (0.55 * H)
-		for i, dm in e.dymki do
-			local a = if i == 1 then 0.02 else 1.6
-			local skala = pyk(od, a, a + (if i == 1 then 1.3 else 1.1))
-			dm.gui.Enabled = skala > 0
-			if skala > 0 then
-				dm.skala.Scale = skala * (if i == 1 then 1 + 0.05 * math.sin(teraz * 16) else 1)
-				dm.kotwica.CFrame = CFrame.new(glowa + Vector3.new(0, (i - 1) * -0.25 * H, 0))
-			end
-		end
-	end
+	krokDymkow(e, od, ziemia, teraz)
 end
 
 ------------------------------------------------------------------ pet przy graczu (dla każdego gracza, lokalnie)
