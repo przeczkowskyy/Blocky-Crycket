@@ -343,3 +343,24 @@ Razem ok. 2–3 tygodnie pracy agentów, z czego najwięcej zajmują modele. Pas
 - [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]]
 - [[Walka — umiejętności, efekty i przeciwnicy (zestawienie)]]
 - [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-214, D-271, D-278, D-281)
+
+## Szkic pasa (stan)
+*Stan na 15.12.2026, agent Pawła. To szkic offline do obejrzenia, nie decyzja: w Studio nic nie jest zbudowane, status notatki zostaje `propozycja`.*
+
+- **Co jest:** pakiet `swiat/pustynia_pas/` (plan, generator, kontrola, podglądy) zrobiony na wzór Dżungli-pasa. Układ to Dżungla przesunięta o 940 st (u 2814–3760), więc przycinarka Karola może go skrócić tak samo jak poprzednie krainy.
+- **Liczby:** 9 348 części (Dżungla 9 305), kontrola 0 błędów i 1 ostrzeżenie (wymiary potworów to szacunek, bo modeli jeszcze nie ma). Próba skrócenia w pamięci dała 4 907 części i 25 s biegu od przybycia do bramy.
+- **Styl:** pierwsza kraina rysowana od razu w Candy Sky (pastele, kule i walce, gładki materiał), bez przeróbki po fakcie. Ściąga stylu dla następnych krain: `swiat/pustynia_pas/STYL_CANDY.md`.
+- **Podglądy:** `swiat/pustynia_pas/podglad/plansza.jpg` (wszystko na jednej planszy), `gora_strefy.jpg` (rzut z góry ze strefami) i sześć ujęć. To rysunek z brył, nie wygląd z Roblox.
+- **Potwory:** tylko miejsca (pętle, domy, plac Strażnika). Modeli, danych walki, ikon i petów ten szkic nie obejmuje.
+
+Odstępstwa od opisu wyżej:
+- **Wielka Klepsydra stoi z boku areny** (u 3728, v 27; wysokość 34), nie w jej środku, bo środek to plac walki Strażnika i musi być pusty. W środku jest płaska mozaika zegara słonecznego.
+- **Piramida jest mniejsza i bliżej** (bok 32, wysokość 48, lewe kulisy), bo części pasa muszą się mieścić w 90 st od osi. Daleka, wielka piramida wymaga dalekiego tła, które robi Karol.
+- **Kamień Powrotu i stanowisko jajka** mają wymiary i punkty E jak w poprzednich krainach, ale własny wygląd z piaskowca.
+
+Przed budową w Studio (nic z tego nie jest zrobione):
+- usunąć zapowiedź Pustyni z końca Dżungli (`ZapowiedzPustyni` i grupę `Koniec` dalekiego tła),
+- dopisać Pustynię do `swiat/biomy/wymiary_pasa.json` i dać przycinarce gałąź „kraina w stylu własnym, bez stylów low poly i Candy” (pliki Karola, szkic ich nie zmienia),
+- zmierzyć na telefonie koszt 3 992 kul w długim projekcie (krótka mapa ma ich 1 819).
+
+Szczegóły: `swiat/pustynia_pas/README.md`.

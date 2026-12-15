@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 23:10 · Claude Code u Pawła (szkic pasa Pustyni w stylu Candy Sky — offline)
+- **Paweł (czat):** testerzy przeszli 3 krainy w ok. 1,5 h bez pakietów za Robux, więc na starcie ma być więcej krain; „ogarnij poradniki stylu map Candy Sky i zróbmy szkic pasa pustyni”, praca na modelu Fable.
+- **Styl:** zasady wyglądu map Candy Sky zebrane w `swiat/pustynia_pas/STYL_CANDY.md` (pastele, warstwowe mesy, okrągłe kępy, jasna droga, czytelne strefy).
+- **Szkic (offline, nic w Studio):** nowy pakiet `swiat/pustynia_pas/` — Sunpan Dunes jako pas za Dżunglą (u 2814–3754, układ jak Dżungla + 940). Siedem stref z planu krainy: Arrival Oasis, Rolling Dunes, Whirl Flats, Cactus Canyon, Sphinx Ruins, Hourglass Ring, Gate to the Peaks; Karawanowy Trakt przez całość.
+- **Liczby:** 9 348 części (177 grup), po przycinarce w próbie ok. 4 907; bieg od przybycia do bramy 57,5 s, przelot kamery 13,4 s. `sprawdz.py`: 0 błędów, 1 ostrzeżenie (rozmiary potworów to szacunek).
+- **Słabe miejsca do poprawy:** powtarzalne mesy w kulisach, płaski Skalny Łuk, płaskie okrągłe zagrody, bardzo jasne Whirl Flats.
+- **Do budowy w Studio trzeba:** wpisu w `wymiary_pasa.json` i gałęzi stylu „pustynia” w przycinarce (Karol), usunięcia `DzunglaPas/ZapowiedzPustyni`, pomiaru liczby kul (ok. 4 tys.) na telefonach.
+- Pliki: `swiat/pustynia_pas/*` (podglądy w `podglad/`). Notatki: [[Pustynia — plan krainy (propozycja)]] (sekcja „Szkic pasa (stan)”).
+
 ## 2026-12-15 ok. 22:50 · Claude Code u Pawła (D-284: nowe pety zamiast starych, popis po wykluciu)
 - **Paweł (czat):** „Dobra wgraj pety podmieniając stare i może ustawmy że PET wykonuje popis po wykluciu się z jajka jako animacja”. Zapisane jako D-284.
 - **Pety:** piętnaście petów Candy Sky stoi w Studio w miejsce starych (`Workspace/PetyProba`). Gry nie publikowaliśmy.
