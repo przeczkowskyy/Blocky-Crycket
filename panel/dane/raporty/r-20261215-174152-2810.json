@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-174152-2810",
+ "tytul": "Składniki z bossów z rzadkością w EQ (#40)",
+ "opis_md": "**#40: składniki z bossów mają w EQ swoją rzadkość.**\n\n- Przyczyna: torba EQ gubiła rangę składnika z kuźni, więc każdy był Common (szara ramka, podpis COMMON). Okno kuźni liczyło to dobrze.\n- Teraz jak w kuźni: zwykły → Common, z elit → Rare (niebieska), ze Strażników → Legendary (złota).\n- Próba w Play: Kula slime'a szara, Mech trolla niebieska, Serce Gaju złota z podpisem LEGENDARY.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T17:41:52+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "EquipmentPanel",
+   "etykieta": "OTHERS"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
