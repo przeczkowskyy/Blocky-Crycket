@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Obróbka klatek wyklucia leśnego jajka Candy: poświata, nakładka 2D (napisy etapów, pasek 5 kliknięć, BOOM!,
+"""Obróbka klatek wyklucia jajek Candy (Las, Bagno, Dżungla): poświata, nakładka 2D (napisy etapów, pasek 5 kliknięć, BOOM!,
 WHO IS IT?!, napis rzadkości z prawdziwą szansą, premie peta, karta peta), błysk i winieta ekranu, film MP4 i plansza.
 PODGLĄD do akceptacji (Paweł 15.12.2026) — gra tego nie używa. Napisy oparte o grę: wyklucie to 5 kliknięć, szanse
 i premie petów z swiat/pety_proba (DanePetow.luau), nazwy rzadkości i kolory z ustawienia.json.
 
-    python swiat/jajka_candy/film.py [uklad ...]      (domyślnie: x1_common x1_legendary x2 x3)
+    python swiat/jajka_candy/film.py [uklad ...]      (domyślnie: lista WSZYSTKIE)
 Wejście: klatki/<uklad>/0001.png … i rzuty.json (z scena.py). Wyjście: filmy/<uklad>.mp4, filmy/<uklad>_plansza.jpg.
 """
 import json
@@ -19,25 +19,36 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
 FONTY = os.path.join(REPO, "assets", "makiety", "candy-sky", "kod", "fonty")
-WSZYSTKIE = ["x1_common", "x1_legendary", "x2", "x3"]
+WSZYSTKIE = ["las_x1_common", "las_x1_legendary", "las_x2", "las_x3", "bagno_x1_legendary", "dzungla_x1_legendary"]
 
 RZADKOSC = {   # nazwa w grze, kolor (swiat/pety_proba/ustawienia.json), ranga
     "pospolity": ("COMMON", (184, 194, 204), 0), "zwykly": ("UNCOMMON", (107, 214, 107), 1),
     "rzadki": ("RARE", (79, 179, 255), 2), "epicki": ("EPIC", (194, 123, 255), 3),
     "legendarny": ("LEGENDARY", (255, 194, 61), 4),
 }
-PETY = {       # nazwa, szansa z jajka leśnego, „1 na ile”, umiejętność, opis, krótkie premie (DanePetow.luau)
-    "zoledziak": ("Acorny", "50%", "1 IN 2", "Gatherer", "+2% Fish from fights", ["+2% FISH"]),
-    "mchowy_slimak": ("Mossy Snail", "25%", "1 IN 4", "Shell", "+3% Armor", ["+3% ARMOR"]),
-    "lisciolis": ("Leaf Fox", "15%", "1 IN 7", "Fox Cunning", "+15% Dexterity, +15% Luck", ["+15% DEX", "+15% LUCK"]),
-    "swietlikowka": ("Glow Owl", "8%", "1 IN 12", "Firefly Glow", "+20% Intelligence, +5% XP from fights", ["+20% INT", "+5% XP"]),
-    "jelonek_gaju": ("Grove Fawn", "2%", "1 IN 50", "Crystal Antlers", "+20% Strength, +5% Fish and XP from fights",
-                     ["+20% STR", "+5% FISH & XP"]),
+PETY = {       # nazwa, umiejętność, opis, krótkie premie (DanePetow.luau); szansa zależy od rzadkości
+    "zoledziak": ("Acorny", "Gatherer", "+2% Fish from fights", ["+2% FISH"]),
+    "mchowy_slimak": ("Mossy Snail", "Shell", "+3% Armor", ["+3% ARMOR"]),
+    "lisciolis": ("Leaf Fox", "Fox Cunning", "+15% Dexterity, +15% Luck", ["+15% DEX", "+15% LUCK"]),
+    "swietlikowka": ("Glow Owl", "Firefly Glow", "+20% Intelligence, +5% XP from fights", ["+20% INT", "+5% XP"]),
+    "jelonek_gaju": ("Grove Fawn", "Crystal Antlers", "+20% Strength, +5% Fish and XP from fights", ["+20% STR", "+5% FISH & XP"]),
+    "palkus": ("Cattail", "Club", "+3% Strength", ["+3% STR"]),
+    "nenufarek": ("Lily Turtle", "Calm Waters", "+3% Constitution", ["+3% CON"]),
+    "wazeczka": ("Dragonfly", "Venom Sting", "Poisons the enemy on hit (30%)", ["POISON HITS!"]),
+    "ognik": ("Wisp", "Wandering Flame", "Sets the enemy ablaze on hit (25%)", ["FIRE HITS!"]),
+    "perlowa_wydra": ("Pearl Otter", "Pearl of the Mire", "+15% Constitution, +6% Fish and XP from fights", ["+15% CON", "+6% FISH & XP"]),
+    "ananasik": ("Pineapplet", "Sweet Juice", "+3% Dexterity", ["+3% DEX"]),
+    "leniwczyk": ("Lazy Sloth", "Sleepy Lessons", "+2% XP from fights", ["+2% XP"]),
+    "tukanik": ("Toucanet", "Hunter's Beak", "+15% Strength, +5% Luck", ["+15% STR", "+5% LUCK"]),
+    "posazek": ("Ruin Idol", "Ruin Stone", "+30% Constitution, skills come more often", ["+30% CON", "FASTER SKILLS"]),
+    "jaguarek": ("Jaguar Cub", "Call of the Jungle", "+20% Luck, +5% Fish and XP from fights", ["+20% LUCK", "+5% FISH & XP"]),
 }
+SZANSE = {"pospolity": ("50%", "1 IN 2"), "zwykly": ("25%", "1 IN 4"), "rzadki": ("15%", "1 IN 7"),
+          "epicki": ("8%", "1 IN 12"), "legendarny": ("2%", "1 IN 50")}      # te same w trzech jajkach
+ENERGIA = {"las": (110, 240, 228), "bagno": (170, 255, 80), "dzungla": (255, 140, 205)}
 # zapowiedź przed wybuchem: kolor energii zdradza rzadkość (tak będzie w grze)
 ZAPOWIEDZ = {0: "ALMOST!", 1: "ALMOST!", 2: "OOH! BLUE GLOW?!", 3: "WHOA! PURPLE GLOW?!", 4: "NO WAY! GOLD GLOW?!"}
 KONTUR = (26, 30, 58)
-TURKUS = (110, 240, 228)
 _FONTY, _NAPISY, _WINIETA = {}, {}, {}
 
 
@@ -133,7 +144,8 @@ def pigulka(tekst, kolor, rozmiar, jasny_tekst=True):
 
 def karta(pet, rzadkosc, szer=620):
     """Karta peta w stylu Candy Sky (wzór: makieta 41): nazwa, rzadkość, szansa, umiejętność, plakietka NEW!."""
-    nazwa, szansa, _, skill, opis, _ = PETY[pet]
+    nazwa, skill, opis, _ = PETY[pet]
+    szansa = SZANSE[rzadkosc][0]
     rz, kol, _ = RZADKOSC[rzadkosc]
     wys = 232
     im = Image.new("RGBA", (szer + 120, wys + 70), (0, 0, 0, 0))
@@ -174,7 +186,8 @@ def karta(pet, rzadkosc, szer=620):
 
 
 def mala_karta(pet, rzadkosc, szer=300):
-    nazwa, szansa, _, _, _, premie = PETY[pet]
+    nazwa, _, _, premie = PETY[pet]
+    szansa = SZANSE[rzadkosc][0]
     rz, kol, _ = RZADKOSC[rzadkosc]
     wys = 136
     im = Image.new("RGBA", (szer + 16, wys + 16), (0, 0, 0, 0))
@@ -255,6 +268,8 @@ def przerob(uklad):
     with open(os.path.join(kl, "rzuty.json"), encoding="utf-8") as f:
         rz = json.load(f)
     jajka, et = rz["jajka"], rz["etapy"]
+    TURKUS = ENERGIA[rz["biom"]]                     # barwa energii jajka, zanim zdradzi rzadkość
+    jasna = tuple(int(c + (255 - c) * 0.3) for c in TURKUS)
     S2, S3, S4, kliki = et["S2"], et["S3"], et["S4"], et["kliki"]
     ODS, OPA, LAD, LOT = et["odslona"], et["opadanie"], et["ladowanie"], et["lot"]
     wiele = len(jajka) > 1
@@ -282,18 +297,18 @@ def przerob(uklad):
             px, py, ex, ey = px * W, py * H, ex * W, ey * H
             m = jedn * H                      # 1 metr sceny w pikselach przy pecie
             me = ej * H
-            pet = PETY[j["pet"]]
+            pet, szansa = PETY[j["pet"]], SZANSE[j["rzadkosc"]]
             if nr < B:
                 kreski_ruchu(d, nr, ex, ey, me, 1 if nr < S2 else 2 if nr < S3 else 3)
             if not wiele:
                 # hasła etapów po bokach jajka
                 haslo(im, nr, "RUMBLE…", me * 0.36, (236, 250, 255), (ex - me * 2.3, ey - me * 0.9), 4, S2 - 2, 8)
-                haslo(im, nr, "CRACK!", me * 0.5, (150, 250, 240), (ex + me * 2.3, ey - me * 1.0), S2, S3 - 2, -9, TURKUS)
+                haslo(im, nr, "CRACK!", me * 0.5, jasna, (ex + me * 2.3, ey - me * 1.0), S2, S3 - 2, -9, TURKUS)
                 haslo(im, nr, "IT'S GLOWING!", me * 0.44, (255, 255, 255), (ex - me * 2.5, ey - me * 0.6), S3, S4 - 2, 7, TURKUS)
                 haslo(im, nr, ZAPOWIEDZ[ranga], me * (0.4 + 0.03 * ranga), kol if ranga >= 2 else (255, 255, 255),
                       (ex, ey - me * 2.05), S4, B - 1, -3, kol, 0.06 if ranga >= 2 else 0.0)
                 if ranga >= 3:
-                    haslo(im, nr, "ONLY %s CHANCE?!" % pet[1], me * 0.3, (255, 255, 255), (ex - me * 2.5, ey + me * 0.5),
+                    haslo(im, nr, "ONLY %s CHANCE?!" % szansa[0], me * 0.3, (255, 255, 255), (ex - me * 2.5, ey + me * 0.5),
                           S4 + 10, B - 1, 6, kol)
             # BOOM! przy wybuchu
             if B <= nr <= B + 16:
@@ -311,23 +326,23 @@ def przerob(uklad):
             # odsłona: napis rzadkości nad petem (pulsuje u Epic i Legendary), pod nim prawdziwa szansa
             f0 = B + ODS + 2
             lot = j.get("lot", B + LOT)
-            koniec_n = lot + 2 if wiele else B + LAD + 6
+            koniec_n = min(x.get("lot", 10 ** 6) for x in jajka) + 1 if wiele else B + LAD + 6
             if f0 <= nr <= koniec_n:
                 puls = 1.0 + (0.04 if ranga >= 3 else 0.0) * abs(((nr - B) % 16) / 8.0 - 1)
                 a = min(1.0, (koniec_n - nr) / 5.0)
                 n = napis(nazwa_rz + ("!" if ranga >= 2 else ""), m * (0.5 if wiele else 0.66), kol, kol if ranga >= 2 else None)
-                ny = max(py - m * 1.34, n.height * 0.5 + 6)
+                ny = max(py - m * (1.34 if wiele else 1.5), n.height * 0.5 + 6)
                 wklej(im, n, (px, ny), sprezyna((nr - f0) / 8.0) * puls, a, -3)
                 if nr >= f0 + 8 and not wiele:
-                    tekst = (pet[2] + "!  " + pet[1] + " CHANCE") if ranga >= 2 else (pet[1] + " CHANCE")
-                    wklej(im, pigulka(tekst, (40, 52, 110), m * 0.19, jasny_tekst=False), (px, ny + n.height * 0.5 + 8),
+                    tekst = (szansa[1] + "!  " + szansa[0] + " CHANCE") if ranga >= 2 else (szansa[0] + " CHANCE")
+                    wklej(im, pigulka(tekst, (40, 52, 110), m * 0.19, jasny_tekst=False), (px, py + m * 1.2),
                           sprezyna((nr - f0 - 8) / 7.0), a)
             # triumf: NEW PET! i prawdziwe premie peta wyskakują po kolei
-            if not wiele and B + ODS + 18 <= nr < B + OPA + 4:
-                haslo(im, nr, "NEW PET!", m * 0.46, (255, 120, 150), (px - m * 2.5, py - m * 0.35), B + ODS + 18, B + OPA + 3, 9, (255, 120, 150))
-                for k, premia in enumerate(pet[5]):
+            if not wiele and B + ODS + 12 <= nr < B + OPA + 4:
+                haslo(im, nr, "NEW PET!", m * 0.46, (255, 120, 150), (px - m * 2.5, py - m * 0.35), B + ODS + 12, B + OPA + 3, 9, (255, 120, 150))
+                for k, premia in enumerate(pet[3]):
                     haslo(im, nr, premia, m * 0.4, (150, 255, 170), (px + m * 2.55, py - m * 0.55 + k * m * 0.55),
-                          B + ODS + 26 + 9 * k, B + OPA + 3, -7, (90, 220, 120))
+                          B + ODS + 18 + 8 * k, B + OPA + 3, -7, (90, 220, 120))
             # karta peta po lądowaniu (przy ×2 / ×3 małe karty pod każdym, po ostatnim lądowaniu)
             if wiele:
                 t = (nr - ostatni - LAD - 2 - 4 * i) / 9.0
@@ -339,12 +354,12 @@ def przerob(uklad):
                 if t > 0:
                     s = sprezyna(t)
                     a = min(1.0, t * 2, (B + LOT + 4 - nr) / 5.0)
-                    wklej(im, karty[i], (W / 2 + 20, H * 0.27 + (1 - min(1.0, s)) * 60), 0.62 + 0.2 * s, a)
+                    wklej(im, karty[i], (W / 2 + 20, H * 0.205 + (1 - min(1.0, s)) * 60), 0.62 + 0.2 * s, a)
         if wiele:
             # wspólne hasła na górze i plakietka liczby jajek (premia z drzewka: podwójne / potrójne wyklucie)
             g = (W / 2, H * 0.12)
             haslo(im, nr, "%s HATCH  ×%d" % ("DOUBLE" if len(jajka) == 2 else "TRIPLE", len(jajka)), 46, (255, 232, 120), g, 3, S2 - 2, 0, (255, 170, 60))
-            haslo(im, nr, "CRACK!", 54, (150, 250, 240), g, S2, S3 - 2, -3, TURKUS)
+            haslo(im, nr, "CRACK!", 54, jasna, g, S2, S3 - 2, -3, TURKUS)
             haslo(im, nr, "THEY'RE GLOWING!", 50, (255, 255, 255), g, S3, S4 - 2, 2, TURKUS)
             haslo(im, nr, "WHAT'S INSIDE?!", 50, (255, 255, 255), g, S4, pierwszy - 1, -2, RZADKOSC[naj["rzadkosc"]][1], 0.05)
         # pasek 5 kliknięć do pierwszego wybuchu
@@ -359,7 +374,7 @@ def przerob(uklad):
                 if f0 <= nr < f0 + 7:
                     im.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(255 * moc * (1 - (nr - f0) / 7.0)))))
         d = ImageDraw.Draw(im)
-        d.text((14, 10), "podgląd z Blendera — w grze zamiast ikony wyskakuje model 3D peta", font=font("Nunito.ttf", 16),
+        d.text((14, 10), "podgląd z Blendera", font=font("Nunito.ttf", 16),
                fill=(230, 240, 250), stroke_width=2, stroke_fill=KONTUR)
         im.convert("RGB").save(os.path.join(po, p))
     ff = shutil.which("ffmpeg")
@@ -370,9 +385,9 @@ def przerob(uklad):
     wyj = os.path.join(TU, "filmy", uklad + ".mp4")
     subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(rz["fps"]), "-i", os.path.join(po, "%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", wyj], check=True)
-    kadry = [(20, "drży"), (S2 + 14, "pęknięcia"), (S3 + 14, "blask i promienie"), (pierwszy - 6, "wyładowania"),
-             (pierwszy + 3, "wybuch"), (ostatni + 20, "kto to?"), (ostatni + ODS + 12, "odsłona"),
-             (ostatni + ODS + 44, "triumf"), (ostatni + LAD + 22, "nowy pet"), (ostatni + LOT + 9, "leci do gracza")]
+    kadry = [(S2 * 2 // 3, "drży"), ((S2 * 2 + S3) // 3, "pęknięcia"), ((S3 * 2 + S4) // 3, "blask i promienie"), (pierwszy - 6, "wyładowania"),
+             (pierwszy + 3, "wybuch"), (ostatni + 20, "kto to?"), (ostatni + ODS + 14, "odsłona"),
+             (ostatni + OPA - 5, "triumf"), (ostatni + LAD + 22, "nowy pet"), (ostatni + LOT + 9, "leci do gracza")]
     w, h = 512, 288
     pl = Image.new("RGB", (w * 5, h * 2), "white")
     fo = font("Nunito.ttf", 18)

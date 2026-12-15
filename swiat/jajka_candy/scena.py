@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Blender (bez okna): leśne jajko w stylu Candy Sky i scenka wyklucia — pojedyncza oraz ×2 i ×3 — PODGLĄD do akceptacji
+"""Blender (bez okna): jajka Lasu, Bagna i Dżungli w stylu Candy Sky i scenka wyklucia — pojedyncza oraz ×2 i ×3 — PODGLĄD
 (Paweł 15.12.2026: „zrobisz jedno jajko z modelem i animacjami oraz to, jak by wyglądało otwieranie 2x 3x, a potem po
 akceptacji resztę”; uwagi #8, #26, #27, #29, #32 z playtestu). Gra tego jeszcze nie używa.
 
 Kształt jaja i podział skorupy z swiat/jajka_biomow/ksztalt.py (te same kawałki co w grze: dół, górny prawy, górny
 lewy), tekstura z tekstura_las.py. Efekty miękkie, stopniowane rzadkością (bez kolczastych gwiazd): błysk, fala po
-ziemi, żar, słup światła, promienie i konfetti od Epic. Pet w filmie to ikona 2D — w grze wyskakuje model 3D.
+ziemi, żar, słup światła, promienie i konfetti od Epic. Pety to modele 3D z gry (pety3d.py).
 
     blender -b --factory-startup --python scena.py -- <uklad> <folder_klatek> [lista klatek, np. 20,80,104]
-Układy: x1_common, x1_legendary, x2, x3 (słownik UKLADY). Obok klatek zapisuje rzuty.json (położenia petów na ekranie
+Układy: słownik UKLADY (np. las_x1_legendary, bagno_x1_legendary, dzungla_x3). Obok klatek zapisuje rzuty.json (położenia petów na ekranie
 dla nakładki 2D z film.py).
 """
 import json
@@ -25,11 +25,13 @@ from mathutils import Euler, Vector
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
 sys.path.insert(0, REPO)
+sys.path.insert(0, TU)
 from swiat.jajka_biomow import ksztalt as K  # noqa: E402
+import pety3d  # noqa: E402
 
 ZIARNO = 1512                     # to samo co w tekstura_las.py (linie podziału skorupy)
 ARG = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-UKLAD = ARG[0] if ARG else "x1_legendary"
+UKLAD = ARG[0] if ARG else "las_x1_legendary"
 WYJ = os.path.abspath(ARG[1]) if len(ARG) > 1 else os.path.join(TU, "klatki", UKLAD)
 KLATKI = [int(x) for x in ARG[2].split(",")] if len(ARG) > 2 and ARG[2] else None
 
@@ -40,6 +42,17 @@ ODSTEP_WYBUCHOW = 22                 # przy ×2 / ×3 jajka pękają po kolei, n
 # Etapy po wybuchu (klatki od wybuchu): sylwetka w skorupie → odsłona i wyskok → opadanie → siedzi → leci do gracza
 ODSLONA, OPADANIE, LADOWANIE, LOT = 30, 86, 100, 128
 BAZA_Z = 0.16
+# im zwyklejszy pet, tym krótsza scenka (ranga najrzadszego peta w układzie → mnożnik długości etapów)
+TEMPO = {0: 0.6, 1: 0.65, 2: 0.8, 3: 0.92, 4: 1.0}
+BIOM = {   # tekstura, barwa energii przed zapowiedzią rzadkości, wnętrze skorupy, odłamki, ziemia, wysokość podstawy jaja
+    "las":     dict(energia="46F0E2", wnetrze="ECFAF0", odlamek="6FF2E6", drzazga="2F7A52", skorupka="DDF3E4",
+                    ziemia="94D27C", polana="7CC067", baza=0.16, moc=0.42),
+    "bagno":   dict(energia="9BFF2E", wnetrze="F0F8DC", odlamek="A6FF5A", drzazga="4C4A92", skorupka="E6EFCF",
+                    ziemia="7FC49E", polana="62AC86", baza=0.2, moc=0.36),
+    "dzungla": dict(energia="FF6FBE", wnetrze="FCF0D8", odlamek="FF9A3C", drzazga="58B43A", skorupka="F6E8C8",
+                    ziemia="98D06A", polana="DCC585", baza=0.36, moc=0.4),
+}
+BM = BIOM["las"]
 R = random.Random(7)
 
 RANGA = {"pospolity": 0, "zwykly": 1, "rzadki": 2, "epicki": 3, "legendarny": 4}
@@ -50,17 +63,20 @@ EFEKT = {   # kolor energii (rzadkość z ustawienia.json; Common — jasny turk
     "epicki":     dict(kolor="C27BFF", etap4=28, pioruny=13, gwiazdki=18, konfetti=34, promienie=3.3, slup=5.5, blysk=1.4, drzazgi=22),
     "legendarny": dict(kolor="FFC23D", etap4=36, pioruny=18, gwiazdki=26, konfetti=60, promienie=4.0, slup=9.0, blysk=1.7, drzazgi=26),
 }
-UKLADY = {
-    "x1_common":    dict(jajka=[(0.0, "pospolity", "zoledziak")], kamera=((0, -10.2, 3.4), (0, 0, 2.15))),
-    "x1_legendary": dict(jajka=[(0.0, "legendarny", "jelonek_gaju")], kamera=((0, -10.2, 3.4), (0, 0, 2.15))),
-    "x1_epic":      dict(jajka=[(0.0, "epicki", "swietlikowka")], kamera=((0, -10.2, 3.4), (0, 0, 2.15))),
-    "x2":           dict(jajka=[(-1.75, "pospolity", "zoledziak"), (1.75, "rzadki", "lisciolis")],
-                         kamera=((0, -11.6, 3.6), (0, 0, 2.1))),
-    "x3":           dict(jajka=[(-3.3, "zwykly", "mchowy_slimak"), (0.0, "legendarny", "jelonek_gaju"),
-                                (3.3, "epicki", "swietlikowka")],
-                         kamera=((0, -14.4, 3.9), (0, 0, 2.15))),
+KAM1 = ((0, -10.2, 3.4), (0, 0, 2.15))
+KAM2 = ((0, -11.6, 3.6), (0, 0, 2.1))
+KAM3 = ((0, -14.4, 3.9), (0, 0, 2.15))
+PULA = {   # pety jajka od najczęstszego (kolejność rzadkości jak w RANGA; swiat/pety_proba/ustawienia.json)
+    "las": ("zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju"),
+    "bagno": ("palkus", "nenufarek", "wazeczka", "ognik", "perlowa_wydra"),
+    "dzungla": ("ananasik", "leniwczyk", "tukanik", "posazek", "jaguarek"),
 }
-IKONY = os.path.join(REPO, "assets", "processed", "PetyIkony2D")
+UKLADY = {}
+for _b, _p in PULA.items():
+    for _i, _n in enumerate(("common", "uncommon", "rare", "epic", "legendary")):
+        UKLADY["%s_x1_%s" % (_b, _n)] = dict(biom=_b, jajka=[(0.0, list(RANGA)[_i], _p[_i])], kamera=KAM1)
+    UKLADY[_b + "_x2"] = dict(biom=_b, jajka=[(-1.75, "pospolity", _p[0]), (1.75, "rzadki", _p[2])], kamera=KAM2)
+    UKLADY[_b + "_x3"] = dict(biom=_b, jajka=[(-3.3, "zwykly", _p[1]), (0.0, "legendarny", _p[4]), (3.3, "epicki", _p[3])], kamera=KAM3)
 
 
 def hexc(h, a=1.0):
@@ -152,34 +168,6 @@ def mat_miekki(nazwa, kolor, moc, tryb="fresnel", pot=1.5):
     return m, val.outputs[0]
 
 
-def mat_obrazek(nazwa, sciezka, sylwetka):
-    """Ikona 2D peta: świeci własnym kolorem (bez cieniowania), przezroczystość z kanału alfa. Zwraca też gniazdo
-    „odsłony”: 0 = jednolita świecąca sylwetka (kolor `sylwetka`), 1 = pełny obrazek."""
-    m = nowy_mat(nazwa)
-    nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != "OUTPUT_MATERIAL":
-            nt.nodes.remove(n)
-    wy = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0]
-    tx = nt.nodes.new("ShaderNodeTexImage")
-    tx.image = bpy.data.images.load(sciezka, check_existing=True)
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    mix.inputs[0].default_value = 0.0
-    mix.inputs[6].default_value = hexc(sylwetka)
-    nt.links.new(tx.outputs["Color"], mix.inputs[7])
-    em = nt.nodes.new("ShaderNodeEmission")
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-    mx = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(mix.outputs[2], em.inputs["Color"])
-    nt.links.new(tx.outputs["Alpha"], mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1])
-    nt.links.new(em.outputs[0], mx.inputs[2])
-    nt.links.new(mx.outputs[0], wy.inputs["Surface"])
-    przezroczysty(m)
-    return m, mix.inputs[0]
-
-
 def mat_skorupy(nazwa):
     m = nowy_mat(nazwa)
     nt = m.node_tree
@@ -190,16 +178,16 @@ def mat_skorupy(nazwa):
     except Exception:
         pass
     tk = nt.nodes.new("ShaderNodeTexImage")
-    tk.image = bpy.data.images.load(os.path.join(TU, "tekstury", "las_kolor.png"), check_existing=True)
+    tk.image = bpy.data.images.load(os.path.join(TU, "tekstury", UKLADY[UKLAD]["biom"] + "_kolor.png"), check_existing=True)
     tb = nt.nodes.new("ShaderNodeTexImage")
-    tb.image = bpy.data.images.load(os.path.join(TU, "tekstury", "las_blask.png"), check_existing=True)
+    tb.image = bpy.data.images.load(os.path.join(TU, "tekstury", UKLADY[UKLAD]["biom"] + "_blask.png"), check_existing=True)
     tb.image.colorspace_settings.name = "Non-Color"
     nt.links.new(tk.outputs["Color"], b.inputs["Base Color"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     mix.blend_type = "MULTIPLY"
     mix.inputs["Factor"].default_value = 1.0
-    mix.inputs[6].default_value = hexc("46F0E2")
+    mix.inputs[6].default_value = hexc(BM["energia"])
     nt.links.new(tb.outputs["Color"], mix.inputs[7])
     nt.links.new(mix.outputs[2], b.inputs["Emission Color"])
     b.inputs["Emission Strength"].default_value = 0.3
@@ -463,7 +451,13 @@ def stan_jaja(f, wybuch, kliki):
         roz = 0.035 * min(1.0, (f - S3) / float(S4 - S3))
     if f >= S4:
         roz = 0.035 + 0.12 * ((f - S4) / float(wybuch - S4))
-    return rx, ry, 1 + (1 - sz) * 0.6, sz, bl * (0.88 + 0.12 * math.sin(f * 1.7)), roz
+    hop = 0.0
+    for nr, p in enumerate(kliki):                    # po każdym kliknięciu jajko podskakuje (za każdym razem wyżej)
+        if p + 3 <= f <= p + 10 and f < wybuch - 7:
+            t = (f - p - 3) / 7.0
+            hop = (0.1 + 0.055 * nr) * math.sin(math.pi * t)
+            sz += 0.07 * math.sin(math.pi * t)
+    return rx, ry, 1 + (1 - sz) * 0.6, sz, bl * (0.88 + 0.12 * math.sin(f * 1.7)), roz, hop
 
 
 def stan_peta(t, LOT):
@@ -481,18 +475,18 @@ def stan_peta(t, LOT):
     if t < LADOWANIE:                                 # opada na gniazdo
         u = (t - OPADANIE) / float(LADOWANIE - OPADANIE)
         u = u * u * (3 - 2 * u)
-        return -0.2 * u, 3.05 - 2.05 * u, 1.0, 1.0
+        return -0.2 * u, 3.05 - 1.9 * u, 1.0, 1.0
     if t < LOT:                                       # siedzi: lądowanie z przysiadem, potem wesoło podskakuje
         k = t - LADOWANIE
         if k < 6:
             g = math.sin(math.pi * k / 6.0)
-            return -0.2, 1.0 - 0.06 * g, 1 + 0.12 * g, 1 - 0.14 * g
+            return -0.2, 1.15 - 0.06 * g, 1 + 0.12 * g, 1 - 0.14 * g
         if t >= LOT - 4:
             g = (t - (LOT - 4)) / 4.0
-            return -0.2, 1.0 - 0.07 * g, 1 + 0.1 * g, 1 - 0.14 * g
-        return -0.2, 1.0 + 0.1 * abs(math.sin((k - 6) * 0.42)), 1.0, 1.0
+            return -0.2, 1.15 - 0.07 * g, 1 + 0.1 * g, 1 - 0.14 * g
+        return -0.2, 1.15 + 0.1 * abs(math.sin((k - 6) * 0.42)), 1.0, 1.0
     u = min(1.0, (t - LOT) / 16.0)                    # leci do gracza (w stronę kamery, w prawo)
-    return -0.2 - 6.5 * u * u, 1.0 + 2.6 * u, 1 + 0.9 * u, 1 + 0.9 * u
+    return -0.2 - 6.5 * u * u, 1.15 + 2.45 * u, 1 + 0.9 * u, 1 + 0.9 * u
 
 
 def sprezyna(t):
@@ -598,6 +592,225 @@ def do_kamery(ob, kam):
     return ob
 
 
+def na_okregu(ob, x, az, odl, z=0.1, rot=None):
+    a = math.radians(az)
+    ob.location = (x + odl * math.cos(a), odl * math.sin(a), z)
+    ob.rotation_euler = rot or Euler((math.radians(R.uniform(-8, 8)), math.radians(R.uniform(-8, 8)), R.uniform(0, 6.28)))
+    return ob
+
+
+def wieniec(n, x, ile, mat1, mat2, dl1=(0.85, 1.1), dl2=(0.62, 0.8), z=0.12):
+    """Wieniec liści wokół jaja: dłuższe na zewnątrz, krótsze i bardziej stojące wewnątrz."""
+    liscie = []
+    for i in range(ile):
+        wewn = i % 2
+        az = 360.0 * i / ile + R.uniform(-5, 5)
+        dl = R.uniform(*dl2) if wewn else R.uniform(*dl1)
+        l = lisc(n + "Lisc%d" % i, dl, dl * 0.36, mat2 if wewn else mat1, -42 if wewn else -28)
+        a = math.radians(az)
+        odl = 0.66 if wewn else 0.86
+        l.location = (x + odl * math.cos(a), odl * math.sin(a), z + 0.08 if wewn else z)
+        l.rotation_euler = Euler((math.radians(R.uniform(34, 46) if wewn else R.uniform(10, 22)), 0, a - math.pi / 2), "ZXY")
+        liscie.append(l)
+    return liscie
+
+
+def gniazdo_las(n, x):
+    m_mech = mat_prosty(n + "Mech", "5FBF52", 0.9)
+    m_trzon = mat_prosty(n + "Trzon", "CFF7FF", 0.4, emis="7FEBFF", emis_moc=1.1)
+    m_kap = mat_prosty(n + "Kap", "49B4F2", 0.35, emis="3FA8F0", emis_moc=0.5)
+    m_kropka = mat_prosty(n + "Kropka", "FFFFFF", 0.4, emis="E8FBFF", emis_moc=0.9)
+    m_kr = mat_prosty(n + "Krysztal", BM["odlamek"], 0.25, emis="58EDE0", emis_moc=1.4)
+    obrys(kula(n + "MchoweGniazdo", 1.22, m_mech, (x, 0, 0.04), 32, (1, 1, 0.2)), 0.02)
+    liscie = wieniec(n, x, 22, mat_prosty(n + "Lisc", "1F7A45", 0.6), mat_prosty(n + "Lisc2", "37A04E", 0.6))
+    for az, odl, h, r in ((224, 1.18, 0.5, 0.4), (250, 1.42, 0.26, 0.25), (318, 1.22, 0.4, 0.34)):
+        na_okregu(grzyb(n + "Grzyb", h, r, m_trzon, m_kap, m_kropka), x, az, odl)
+    for az, odl, h in ((200, 1.55, 0.2), (282, 1.6, 0.26), (338, 1.5, 0.18), (268, 1.25, 0.16)):
+        na_okregu(krysztal(n + "Odlamek", h, h * 0.42, m_kr), x, az, odl, 0.04,
+                  Euler((math.radians(R.uniform(-25, 25)), math.radians(R.uniform(-25, 25)), R.uniform(0, 6.28))))
+    return liscie
+
+
+def rura(nazwa, punkty, grubosc, mat):
+    """Gładka rura przez punkty (zwęża się ku końcom) — korzenie i łodygi."""
+    cu = bpy.data.curves.new(nazwa, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = grubosc, 4, 8
+    sp = cu.splines.new("NURBS")
+    sp.points.add(len(punkty) - 1)
+    m = len(punkty) - 1
+    for i, p in enumerate(punkty):
+        sp.points[i].co = (p[0], p[1], p[2], 1)
+        sp.points[i].radius = 0.35 + 0.65 * math.sin(math.pi * min(1.0, 0.12 + i / float(m) * 0.88)) ** 0.7 if m > 2 else 1.0
+    sp.use_endpoint_u = True
+    sp.order_u = min(4, len(punkty))
+    ob = podlacz(bpy.data.objects.new(nazwa, cu))
+    bpy.ops.object.select_all(action="DESELECT")
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.convert(target="MESH")
+    ob = bpy.context.active_object
+    ob.data.materials.append(mat)
+    for f in ob.data.polygons:
+        f.use_smooth = True
+    obrys(ob, 0.02)
+    return ob
+
+
+def palka(n, h, m_lodyga, m_kolba, m_szpic):
+    """Pałka wodna z ikony: łodyga, brązowa kolba, szpic. Zwraca pusty obiekt-rodzica (stoi na z = 0)."""
+    rodzic = podlacz(bpy.data.objects.new(n + "Palka", None))
+    czesci = [rura(n + "Lodyga", [(0, 0, 0), (0.02, 0, h * 0.3), (0, 0, h * 0.7)], 0.035, m_lodyga)]
+    k = kula(n + "Kolba", 0.15, m_kolba, (0, 0, h * 0.83), 24, (1, 1, 1.75))
+    obrys(k, 0.022)
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.035, radius2=0.004, depth=0.24, location=(0, 0, h * 0.83 + 0.34))
+    s = bpy.context.active_object
+    s.data.materials.append(m_szpic)
+    obrys(s, 0.012)
+    pol = kula(n + "KolbaPolysk", 0.035, mat_prosty(n + "Polysk", "F0B080", 0.3), (-0.07, -0.12, h * 0.83 + 0.1), 10, (0.7, 0.5, 2.0))
+    for ob in czesci + [k, s, pol]:
+        ob.parent = rodzic
+    return rodzic
+
+
+def gniazdo_bagno(n, x):
+    obrys(kula(n + "Bloto", 1.25, mat_prosty(n + "Bloto", "3E5A58", 0.5), (x, 0, 0.02), 32, (1, 1, 0.17)), 0.02)
+    m_kor, m_kor2 = mat_prosty(n + "Korzen", "2F3F63", 0.6), mat_prosty(n + "Korzen2", "3D5078", 0.6)
+    ile = 13
+    for i in range(ile):                              # korzenie oplatają dół jaja i wychodzą na boki
+        a0 = 2 * math.pi * i / ile + R.uniform(-0.12, 0.12)
+        zn = 1 if i % 2 else -1
+        pts = []
+        for k, (odl, z, skret) in enumerate(((0.82, 0.34, -0.5), (0.95, 0.4, -0.2), (1.12, 0.22, 0.1), (1.34, 0.12, 0.32),
+                                             (1.55 + R.uniform(0, 0.25), 0.1, 0.5), (1.75 + R.uniform(0, 0.2), 0.16, 0.56))):
+            a = a0 + zn * skret
+            pts.append((x + odl * math.cos(a), odl * math.sin(a), z))
+        rura(n + "Korzen%d" % i, pts, R.uniform(0.075, 0.115), m_kor2 if i % 3 == 0 else m_kor)
+    m_tr, m_ko, m_sz = mat_prosty(n + "Lodyga", "4F8F3C", 0.6), mat_prosty(n + "KolbaB", "9A5326", 0.5), mat_prosty(n + "Szpic", "C98A4A", 0.6)
+    for az, odl, h in ((197, 1.4, 1.75), (222, 1.3, 1.5), (343, 1.42, 1.85)):
+        p = na_okregu(palka(n, h, m_tr, m_ko, m_sz), x, az, odl, 0.05)
+        p.rotation_euler = Euler((math.radians(-3), math.radians(-7 if az < 270 else 8), 0))
+    m_t1, m_t2 = mat_prosty(n + "Trawa", "3F8A38", 0.6), mat_prosty(n + "Trawa2", "67B545", 0.6)
+    liscie = []
+    for az, ile in ((204, 6), (338, 5), (20, 4), (160, 4)):
+        for i in range(ile):
+            dl = R.uniform(0.7, 1.25)
+            l = lisc(n + "Zdzblo", dl, 0.085, m_t2 if i % 2 else m_t1, -38)
+            a = math.radians(az + (i - ile / 2.0) * 7)
+            l.location = (x + 1.42 * math.cos(a), 1.42 * math.sin(a), 0.06)
+            l.rotation_euler = Euler((math.radians(R.uniform(48, 76)), 0, a - math.pi / 2 + R.uniform(-0.8, 0.8)), "ZXY")
+            liscie.append(l)
+    m_trz = mat_prosty(n + "Trzon", "EAD9B8", 0.5)
+    m_kap = mat_prosty(n + "Kap", "8E3FC4", 0.35, emis="7A2FB8", emis_moc=0.35)
+    m_kr = mat_prosty(n + "Kropka", "FFFFFF", 0.4, emis="F4E8FF", emis_moc=0.6)
+    for az, odl, h, r in ((312, 1.34, 0.46, 0.37), (291, 1.55, 0.26, 0.24), (240, 1.62, 0.2, 0.19)):
+        na_okregu(grzyb(n + "Grzyb", h, r, m_trz, m_kap, m_kr), x, az, odl, 0.06)
+    m_b = mat_prosty(n + "Babel", "B8FF6A", 0.15, emis="9BFF2E", emis_moc=0.9)
+    for az, odl, r in ((262, 1.72, 0.1), (270, 1.86, 0.06), (256, 1.9, 0.045), (325, 1.85, 0.07)):
+        a = math.radians(az)
+        obrys(kula(n + "Babel", r, m_b, (x + odl * math.cos(a), odl * math.sin(a), 0.06), 14), 0.012)
+    return liscie
+
+
+def monstera(nazwa, dl, szer, mat):
+    """Liść monstery: serce z głębokimi wcięciami po obu stronach, wzdłuż osi +Y."""
+    wc = ((0.26, 0.34), (0.44, 0.26), (0.61, 0.26), (0.77, 0.3))       # położenie i głębokość wcięć
+    prawa = []
+    m = 120
+    for i in range(1, m):
+        t = i / float(m)
+        w = szer * (math.sin(math.pi * t ** 0.72) ** 0.75) * (1.0 - 0.15 * t)
+        y = dl * t - 0.14 * dl * (w / szer) * (1 - t)          # nasada w kształcie serca; liczone przed wcięciami
+        for p, g in wc:
+            w *= 1 - (1 - g) * max(0.0, 1 - abs(t - p) / 0.03) ** 0.7
+        prawa.append((max(w, 0.012), y))
+    # pasy od nerwu do brzegu (wielokąt z wcięciami triangulował się przez szczeliny)
+    me = bpy.data.meshes.new(nazwa)
+    bm = bmesh.new()
+    nerw = [bm.verts.new((0, dl * i / float(m), 0)) for i in range(m + 1)]
+    for zn in (1, -1):
+        br = [nerw[0]] + [bm.verts.new((zn * x, y, 0)) for x, y in prawa] + [nerw[m]]
+        for i in range(m):
+            w = [v for k, v in enumerate((nerw[i], br[i], br[i + 1], nerw[i + 1])) if v not in (nerw[i], br[i], br[i + 1], nerw[i + 1])[:k]]
+            if len(w) > 2:
+                bm.faces.new(w if zn > 0 else w[::-1])
+    bm.to_mesh(me)
+    bm.free()
+    ob = podlacz(bpy.data.objects.new(nazwa, me))
+    ob.data.materials.append(mat)
+    gr = ob.modifiers.new("Grubosc", "SOLIDIFY")
+    gr.thickness, gr.offset = 0.045, 0.0
+    zg = ob.modifiers.new("Zgiecie", "SIMPLE_DEFORM")
+    zg.deform_method, zg.deform_axis, zg.angle = "BEND", "X", math.radians(-30)
+    ob.modifiers.move(len(ob.modifiers) - 1, 0)
+    obrys(ob, 0.016)
+    return ob
+
+
+def kwiat(n, r, m_pl, m_sr):
+    """Różowy kwiat z ikony: pięć szerokich płatków i żółty słupek; leży w płaszczyźnie XY, przodem do +Z."""
+    rodzic = podlacz(bpy.data.objects.new(n + "Kwiat", None))
+    for i in range(5):
+        p = lisc(n + "Platek", r, r * 0.42, m_pl, 26)
+        p.rotation_euler = Euler((math.radians(12), 0, 2 * math.pi * i / 5), "ZXY")
+        p.parent = rodzic
+    k = kula(n + "Slupek", r * 0.13, m_sr, (0, 0, r * 0.16), 14, (1, 1, 2.0))
+    obrys(k, 0.012)
+    k.parent = rodzic
+    return rodzic
+
+
+def walec(nazwa, r, h, z, mat, wierz=48, faza=0.04):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=wierz, radius=r, depth=h, location=(0, 0, z + h / 2))
+    ob = bpy.context.active_object
+    ob.name = nazwa
+    ob.data.materials.append(mat)
+    for f in ob.data.polygons:
+        f.use_smooth = len(f.vertices) == 4
+    b = ob.modifiers.new("Faza", "BEVEL")
+    b.width, b.segments = faza, 2
+    obrys(ob, 0.022)
+    return ob
+
+
+def gniazdo_dzungla(n, x):
+    m_k, m_k2 = mat_prosty(n + "Kamien", "B9AE93", 0.8), mat_prosty(n + "Kamien2", "8E8A78", 0.8)
+    m_tu, m_tj = mat_prosty(n + "Fryz", "2E9C9A", 0.6), mat_prosty(n + "FryzJ", "8FE3D4", 0.5)
+    for ob in (walec(n + "Cokol", 1.16, 0.3, 0.0, m_k2), walec(n + "CokolPas", 1.2, 0.17, 0.07, m_tu, faza=0.015),
+               walec(n + "CokolBlat", 1.22, 0.13, 0.27, m_k)):
+        ob.location.x = x
+    for i in range(22):                               # fryz z trójkątów
+        a = 2 * math.pi * i / 22
+        t = ksztalt_2d(n + "Trojkat", [(-0.12, -0.065), (0.12, -0.065), (0, 0.07)], 0.02, m_tj)
+        t.location = (x + 1.205 * math.cos(a), 1.205 * math.sin(a), 0.155)
+        t.rotation_euler = Euler((math.pi / 2, 0, a + math.pi / 2))
+    obrys(kula(n + "Mech", 0.8, mat_prosty(n + "Mech", "5DB548", 0.9), (x, 0, 0.38), 28, (1, 1, 0.14)), 0.016)
+    m1, m2 = mat_prosty(n + "Monstera", "1E8A4E", 0.5), mat_prosty(n + "Monstera2", "35A85A", 0.5)
+    liscie = []
+    # liście przodem do widza, jak na ikonie: (x, głębokość, wysokość nasady, długość, odchylenie w bok, pochylenie)
+    for i, (dx, y, z, dl, bok, poch) in enumerate(((-1.0, -0.45, 0.2, 1.5, -42, 78), (1.0, -0.45, 0.2, 1.55, 40, 78), (-1.1, 0.1, 0.1, 1.35, -74, 70),
+                                                   (1.1, 0.1, 0.1, 1.35, 76, 70), (-0.75, 0.75, 0.3, 1.5, -20, 84), (0.75, 0.75, 0.3, 1.5, 20, 84),
+                                                   (-0.95, -1.1, 0.06, 0.95, -112, 40), (0.95, -1.15, 0.06, 0.9, 116, 40))):
+        l = monstera(n + "Monstera%d" % i, dl, dl * 0.42, m2 if i in (1, 2, 5, 6) else m1)
+        l.location = (x + dx, y, z)
+        l.rotation_euler = Euler((math.radians(poch), math.radians(bok), 0))
+        liscie.append(l)
+    m_kr, m_kr2 = mat_prosty(n + "Krysztal", "FF9A2E", 0.25, emis="FF8A1E", emis_moc=0.7), mat_prosty(n + "Krysztal2", "F2683A", 0.25, emis="E8501E", emis_moc=0.6)
+    for az, odl, h, ry, m in ((226, 1.42, 0.85, -4, m_kr), (214, 1.6, 0.58, -20, m_kr2), (238, 1.58, 0.55, 12, m_kr),
+                              (250, 1.5, 0.3, 18, m_kr2), (352, 1.75, 0.3, 10, m_kr)):
+        na_okregu(krysztal(n + "Krysztal", h, h * 0.23, m), x, az, odl, 0.02, Euler((math.radians(6), math.radians(ry), R.uniform(0, 1))))
+    m_pl, m_sr = mat_prosty(n + "Platki", "F2619A", 0.5, emis="F2619A", emis_moc=0.12), mat_prosty(n + "Slupek", "FFC23D", 0.5)
+    for az, odl, r, z, pochyl in ((312, 1.48, 0.5, 0.36, 62), (334, 1.78, 0.26, 0.2, 52), (262, 1.66, 0.22, 0.14, 48)):
+        a = math.radians(az)
+        k = kwiat(n, r, m_pl, m_sr)
+        k.location = (x + odl * math.cos(a), odl * math.sin(a), z)
+        k.rotation_euler = Euler((math.radians(pochyl), 0, math.radians((az - 270) * 0.5)))
+    return liscie
+
+
+GNIAZDA = {"las": gniazdo_las, "bagno": gniazdo_bagno, "dzungla": gniazdo_dzungla}
+
+
 def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
     """Jedno jajko z ozdobami, animacją wyklucia w 9 etapach i efektami swojej rzadkości. Zwraca pusty obiekt peta."""
     ef = EFEKT[rzadkosc]
@@ -606,45 +819,17 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
     n = "J%d" % nr
     B = wybuch
     m_sk, b_sk, barwa_pekniec = mat_skorupy(n + "Skorupa")
-    m_wn = mat_prosty(n + "Wnetrze", "ECFAF0", 0.6, emis="8FF5E8", emis_moc=0.0)
+    m_wn = mat_prosty(n + "Wnetrze", BM["wnetrze"], 0.6, emis=jasniej(BM["energia"], 0.45), emis_moc=0.0)
     b_wn = m_wn.node_tree.nodes["Principled BSDF"]
-    m_mech = mat_prosty(n + "Mech", "5FBF52", 0.9)
-    m_l1, m_l2 = mat_prosty(n + "Lisc", "1F7A45", 0.6), mat_prosty(n + "Lisc2", "37A04E", 0.6)
-    m_trzon = mat_prosty(n + "Trzon", "CFF7FF", 0.4, emis="7FEBFF", emis_moc=1.1)
-    m_kap = mat_prosty(n + "Kap", "49B4F2", 0.35, emis="3FA8F0", emis_moc=0.5)
-    m_kropka = mat_prosty(n + "Kropka", "FFFFFF", 0.4, emis="E8FBFF", emis_moc=0.9)
-    m_odl = mat_prosty(n + "Odlamek", "6FF2E6", 0.25, emis="58EDE0", emis_moc=1.4)
-    m_drzazga = mat_prosty(n + "Drzazga", "2F7A52", 0.6)
-    m_skorupka = mat_prosty(n + "Skorupka", "DDF3E4", 0.6)
-    m_iskra_c = mat_prosty(n + "IskraC", "DFFFFB", 0.4, emis="7FF5EA", emis_moc=3.0)
+    m_odl = mat_prosty(n + "Odlamek", BM["odlamek"], 0.25, emis=BM["odlamek"], emis_moc=1.0)
+    m_drzazga = mat_prosty(n + "Drzazga", BM["drzazga"], 0.6)
+    m_skorupka = mat_prosty(n + "Skorupka", BM["skorupka"], 0.6)
+    m_iskra_c = mat_prosty(n + "IskraC", jasniej(BM["energia"], 0.8), 0.4, emis=jasniej(BM["energia"], 0.4), emis_moc=3.0)
     m_iskra = mat_prosty(n + "Iskra", kol_jj, 0.4, emis=kol_j, emis_moc=3.0)
     baza = Vector((x, 0.0, BAZA_Z))
     srodek = baza + Vector((0, 0, 1.35))
 
-    # ---- gniazdo z mchu, wieniec liści, grzybki, odłamki kryształu
-    mech = kula(n + "MchoweGniazdo", 1.22, m_mech, (x, 0, 0.04), 32, (1, 1, 0.2))
-    obrys(mech, 0.02)
-    liscie = []
-    for i in range(22):
-        wewn = i % 2
-        az = 360.0 * i / 22 + R.uniform(-5, 5)
-        dl = R.uniform(0.62, 0.8) if wewn else R.uniform(0.85, 1.1)
-        l = lisc(n + "Lisc%d" % i, dl, dl * 0.36, m_l2 if wewn else m_l1, -42 if wewn else -28)
-        a = math.radians(az)
-        odl = 0.66 if wewn else 0.86
-        l.location = (x + odl * math.cos(a), odl * math.sin(a), 0.2 if wewn else 0.12)
-        l.rotation_euler = Euler((math.radians(R.uniform(34, 46) if wewn else R.uniform(10, 22)), 0, a - math.pi / 2), "ZXY")
-        liscie.append(l)
-    for az, odl, h, r in ((224, 1.18, 0.5, 0.4), (250, 1.42, 0.26, 0.25), (318, 1.22, 0.4, 0.34)):
-        g = grzyb(n + "Grzyb", h, r, m_trzon, m_kap, m_kropka)
-        a = math.radians(az)
-        g.location = (x + odl * math.cos(a), odl * math.sin(a), 0.1)
-        g.rotation_euler = Euler((math.radians(R.uniform(-8, 8)), math.radians(R.uniform(-8, 8)), R.uniform(0, 6.28)))
-    for az, odl, h in ((200, 1.55, 0.2), (282, 1.6, 0.26), (338, 1.5, 0.18), (268, 1.25, 0.16)):
-        k = krysztal(n + "Odlamek", h, h * 0.42, m_odl)
-        a = math.radians(az)
-        k.location = (x + odl * math.cos(a), odl * math.sin(a), 0.04)
-        k.rotation_euler = Euler((math.radians(R.uniform(-25, 25)), math.radians(R.uniform(-25, 25)), R.uniform(0, 6.28)))
+    liscie = GNIAZDA[UKLADY[UKLAD]["biom"]](n, x)
 
     # ---- jajo: dół skorupy i sześć kawałków czubka; pusty obiekt w podstawie (drżenie, przysiad)
     jajo = podlacz(bpy.data.objects.new(n + "Jajo", None))
@@ -671,7 +856,7 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
         obrys(ob, 0.045)
         ob.parent = jajo
     dol.location = (0, 0, -K.DOL)
-    m_rdzen = mat_prosty(n + "Rdzen", "F2FFFD", 0.4, emis="DFFFFB", emis_moc=5.0)
+    m_rdzen = mat_prosty(n + "Rdzen", "FFFFFF", 0.4, emis=jasniej(BM["energia"], 0.8), emis_moc=5.0)
     rdzen = kula(n + "Rdzen", 0.62, m_rdzen, (0, 0, 0), 20, (1, 1, 1.25))
     rdzen.parent = jajo
     rdzen.location = (0, 0, 1.25)
@@ -686,18 +871,20 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
     lampa.rotation_euler = (Vector((x, 0, 1.3)) - lampa.location).to_track_quat("-Z", "Y").to_euler()
 
     # energia: turkus do etapu 3, potem barwa rzadkości (zapowiedź tego, co się wykluje)
-    for f, k in ((1, "46F0E2"), (S3, "46F0E2"), (S4, kol if ranga else "46F0E2")):
+    for f, k in ((1, BM["energia"]), (S3, BM["energia"]), (S4, kol if ranga else BM["energia"])):
         kk(barwa_pekniec, f, k)
         c = hexc(jasniej(k, 0.3))
         swiatlo.data.color = (c[0], c[1], c[2])
         swiatlo.data.keyframe_insert("color", frame=f)
     for f in range(1, B + 1):
-        rx, ry, sb, sz, bl, _ = stan_jaja(f, B, kliki)
+        rx, ry, sb, sz, bl, _, hop = stan_jaja(f, B, kliki)
+        jajo.location = baza + Vector((0, 0, hop))
+        jajo.keyframe_insert("location", frame=f)
         jajo.rotation_euler = Euler((math.radians(rx), math.radians(ry), 0))
         jajo.scale = (sb, sb, sz)
         for co in ("rotation_euler", "scale"):
             jajo.keyframe_insert(co, frame=f)
-        wk(b_sk.inputs["Emission Strength"], f, bl * 0.42)
+        wk(b_sk.inputs["Emission Strength"], f, bl * BM["moc"])
         swiatlo.data.energy = 30 * bl
         swiatlo.data.keyframe_insert("energy", frame=f)
     for f, s in ((B + 1, (1.12, 1.12, 0.9)), (B + 5, (0.96, 0.96, 1.06)), (B + 9, (1, 1, 1)), (B + OPADANIE - 4, (1, 1, 1)),
@@ -831,23 +1018,43 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
 
     # ---- etapy 6–9: pet — świecąca sylwetka w skorupie, odsłona z wyskokiem, triumf, lądowanie, odlot do gracza
     poz = podlacz(bpy.data.objects.new(n + "PetPoz", None))
-    m_pet, odslona = mat_obrazek(n + "PetIkona", os.path.join(IKONY, pet + ".png"), jasniej(kol, 0.15))
-    pet_ob = do_kamery(plaszczyzna(n + "Pet", 1.75, m_pet), kam)
+    pet_ob, kosci, odslony, glowa = pety3d.zbuduj(n + "Pet", pet, jasniej(kol, 0.15), 2.1, 2.25)
     pet_ob.parent = poz
-    wk(odslona, B + ODSLONA, 0.0)
-    wk(odslona, B + ODSLONA + 5, 1.0)
+    for g in odslony:
+        wk(g, B + ODSLONA, 0.0)
+        wk(g, B + ODSLONA + 5, 1.0)
     for f in range(B + 5, koniec + 1):
         y, z, sb, sz = stan_peta(f - B, LOT)
         dx = 8.5 * min(1.0, max(0.0, (f - B - LOT) / 16.0)) ** 2
         klucz(poz, "location", f, baza + Vector((dx, y, z)))
-        klucz(pet_ob, "scale", f, (sb, sz, 1))
+        klucz(pet_ob, "scale", f, (sb, sb, sz))
+        # obrót: w skorupie przodem, przy odsłonie jeden pełny obrót, potem lekko bokiem; w locie w stronę gracza
+        tt = f - B
+        u = min(1.0, max(0.0, (tt - ODSLONA) / 20.0))
+        yaw = math.radians(18) + 2 * math.pi * (1 - (1 - u) ** 3)
+        if OPADANIE > tt > ODSLONA + 20:
+            yaw += math.radians(14) * math.sin((tt - ODSLONA - 20) * 0.13)
+        yaw += math.radians(30) * min(1.0, max(0.0, (tt - LOT + 4) / 10.0))
+        klucz(pet_ob, "rotation_euler", f, Euler((0, 0, yaw)))
+        pety3d.poza(kosci, glowa, f, tt, ODSLONA - 4 < tt < LADOWANIE or tt >= LOT)
+    bpy.ops.object.light_add(type="AREA", location=(-1.0, -2.6, 1.3))         # światło na peta: w odsłonie świat jest ciemny
+    lp = bpy.context.active_object
+    lp.data.size = 1.6
+    lp.data.use_shadow = False
+    lp.parent = poz
+    lp.rotation_euler = (Vector((0, 0, 0)) - lp.location).to_track_quat("-Z", "Y").to_euler()
+    for f, e in ((B + ODSLONA, 0), (B + ODSLONA + 5, 150), (B + OPADANIE, 130), (B + LADOWANIE + 8, 0)):
+        lp.data.energy = e
+        lp.data.keyframe_insert("energy", frame=f)
+    os_kam = do_kamery(podlacz(bpy.data.objects.new(n + "OsKamery", None)), kam)
+    os_kam.parent = poz
     os_pet = podlacz(bpy.data.objects.new(n + "OsPeta", None))
-    os_pet.parent = pet_ob
-    os_pet.location = (0, 0, -0.3)
+    os_pet.parent = os_kam
+    os_pet.location = (0, 0, -1.1)
     m_au, a_au = mat_miekki(n + "Aura", kol_j, 1.15, "fresnel", 1.6)
     aura = kula(n + "Aura", 1.3, m_au, (0, 0, 0))
     aura.parent = os_pet
-    aura.location = (0, 0, -0.4)
+    aura.location = (0, 0, -0.9)
     for f, a in ((B + 6, 0.0), (B + 14, 0.5), (B + ODSLONA + 10, 0.3 + 0.05 * ranga), (B + LADOWANIE, 0.16), (B + LOT, 0.0)):
         wk(a_au, f, a)
     m_p, a_p = mat_miekki(n + "Promienie", kol_j, 1.2, "uv", 1.4)
@@ -863,7 +1070,7 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
     if ef["slup"] > 0:
         m_s, a_s = mat_miekki(n + "Slup", kol_j, 1.25, "pion", 1.3)
         slup = walec_od_dolu(n + "Slup", 0.75, m_s)
-        slup.location = baza + Vector((0, 0.3, 0.6))
+        slup.location = baza + Vector((0, 1.5, 0.3))
         klucz(slup, "scale", B + ODSLONA - 1, (0.5, 0.5, 0.05))
         klucz(slup, "scale", B + ODSLONA + 9, (1.0, 1.0, ef["slup"]))
         klucz(slup, "scale", B + OPADANIE, (0.8, 0.8, ef["slup"] * 1.05))
@@ -871,7 +1078,7 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
             wk(a_s, f, a)
     # wirujące wstęgi energii wokół peta (etapy 7–8)
     for i, (nach, kier_obr, r) in enumerate(((16, 1, 1.3), (-12, -1, 1.55))):
-        m_w, a_w = mat_miekki(n + "Wstega%d" % i, "BFFFF8" if not ranga else kol_jj, 1.7, "uvx", 2.2)
+        m_w, a_w = mat_miekki(n + "Wstega%d" % i, jasniej(BM["energia"], 0.65) if not ranga else kol_jj, 1.7, "uvx", 2.2)
         os_w = podlacz(bpy.data.objects.new(n + "OsWstegi%d" % i, None))
         os_w.parent = poz
         os_w.location = (0, 0, -0.35)
@@ -935,18 +1142,25 @@ def jajko(nr, x, rzadkosc, pet, wybuch, kliki, kam, koniec, LOT):
 
 
 def main():
-    global KONTUR
+    global KONTUR, BM, BAZA_Z, KLIK1, S2, S3, S4, ODSLONA, OPADANIE, LADOWANIE, LOT
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob, do_unlink=True)
     uk = UKLADY[UKLAD]
+    BM = BIOM[uk["biom"]]
+    BAZA_Z = BM["baza"]
+    tp = TEMPO[max(RANGA[j[1]] for j in uk["jajka"])]
+    KLIK1, S2, S3, S4 = (int(round(v * tp)) for v in (KLIK1, S2, S3, S4))
+    ODSLONA, OPADANIE = max(22, int(ODSLONA * tp)), int(round(OPADANIE * max(tp, 0.72)))
+    LADOWANIE = OPADANIE + 14
+    LOT = LADOWANIE + int(round(28 * max(tp, 0.8)))
     kolej = sorted(range(len(uk["jajka"])), key=lambda i: RANGA[uk["jajka"][i][1]])
     wybuchy = {}
     f = S4
     for nr, i in enumerate(kolej):
-        f += EFEKT[uk["jajka"][i][1]]["etap4"] if nr == 0 else max(ODSTEP_WYBUCHOW, EFEKT[uk["jajka"][i][1]]["etap4"] - 8)
+        f += int(round(EFEKT[uk["jajka"][i][1]]["etap4"] * max(tp, 0.75))) if nr == 0 else max(ODSTEP_WYBUCHOW, EFEKT[uk["jajka"][i][1]]["etap4"] - 8)
         wybuchy[i] = f
     pierwszy, ostatni = min(wybuchy.values()), max(wybuchy.values())
-    kliki = [KLIK1, S2, S3, S4, pierwszy - 9]
+    kliki = [KLIK1, S2, S3, S4, max(S4 + 6, pierwszy - 9)]
     koniec = ostatni + LOT + 22 + 5 * (len(kolej) - 1)
 
     sc = bpy.context.scene
@@ -993,12 +1207,12 @@ def main():
         slonce.data.keyframe_insert("energy", frame=f)
         wyp.data.keyframe_insert("energy", frame=f)
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=40.0, depth=0.1, location=(0, 0, -0.05))
-    bpy.context.active_object.data.materials.append(mat_prosty("Ziemia", "A6E08E", 0.9))
+    bpy.context.active_object.data.materials.append(mat_prosty("Ziemia", BM["ziemia"], 0.9))
     szer = max(abs(j[0]) for j in uk["jajka"]) + 2.9
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=1.0, depth=0.06, location=(0, 0, 0.0))
     polana = bpy.context.active_object
     polana.scale = (szer, 2.9, 1)
-    polana.data.materials.append(mat_prosty("Polana", "8FD07A", 0.9))
+    polana.data.materials.append(mat_prosty("Polana", BM["polana"], 0.9))
 
     bpy.ops.object.camera_add()
     kam = bpy.context.active_object
@@ -1006,21 +1220,30 @@ def main():
     kam.data.lens = 40
     poz, cel = Vector(uk["kamera"][0]), Vector(uk["kamera"][1])
 
-    def ustaw_kam(f, p, drg=0.0):
+    def ustaw_kam(f, p, drg=0.0, wyzej=0.0):
         p = Vector(p) + Vector((R.uniform(-drg, drg), 0, R.uniform(-drg, drg)))
         kam.location = p
-        kam.rotation_euler = (cel - p).to_track_quat("-Z", "Y").to_euler()
+        kam.rotation_euler = (cel + Vector((0, 0, wyzej)) - p).to_track_quat("-Z", "Y").to_euler()
         kam.keyframe_insert("location", frame=f)
         kam.keyframe_insert("rotation_euler", frame=f)
-    ustaw_kam(1, poz * 1.08)
-    ustaw_kam(S4, poz * 1.02)
-    ustaw_kam(pierwszy - 2, poz * 0.96)                       # najazd w napięciu
+    def najazd(f):                                            # najazd w napięciu
+        if f <= S4:
+            return 1.08 - 0.06 * (f - 1) / float(S4 - 1)
+        return 1.02 - 0.06 * (f - S4) / float(max(1, pierwszy - 2 - S4))
+    for k in sorted({1, S4, pierwszy - 2} | {p + d for p in kliki for d in (0, 2, 7) if p + d < pierwszy - 2}):
+        ustaw_kam(k, poz * (najazd(k) - (0.022 if any(k == p + 2 for p in kliki) else 0.0)))      # dobicie po kliknięciu
     for i in sorted(wybuchy, key=lambda k: wybuchy[k]):       # wstrząs i „uderzenie” kamery przy każdym wybuchu
         moc = 0.05 + 0.025 * RANGA[uk["jajka"][i][1]]
         ustaw_kam(wybuchy[i], poz * 0.93, moc)
         for k, f in enumerate(range(wybuchy[i] + 2, wybuchy[i] + 12, 2)):
             ustaw_kam(f, poz * (0.95 + 0.01 * k), moc * (1 - k / 5))
         ustaw_kam(wybuchy[i] + 13, poz)
+    # odsłona: kamera odjeżdża i podnosi wzrok, żeby nad petem zmieścił się napis rzadkości, potem wraca do gniazda
+    od, wys = (1.1, 0.62) if len(wybuchy) == 1 else (1.04, 0.35)
+    ustaw_kam(ostatni + ODSLONA - 4, poz)
+    ustaw_kam(ostatni + ODSLONA + 8, poz * od, 0.0, wys)
+    ustaw_kam(ostatni + OPADANIE, poz * od, 0.0, wys)
+    ustaw_kam(ostatni + LADOWANIE + 6, poz)
     ustaw_kam(koniec, poz * 1.02)
 
     pety = []
@@ -1035,7 +1258,7 @@ def main():
         for p in os.listdir(WYJ):
             if p.endswith(".png"):
                 os.remove(os.path.join(WYJ, p))
-    rzuty = {"uklad": UKLAD, "fps": FPS, "koniec": koniec, "etapy": {"S2": S2, "S3": S3, "S4": S4, "kliki": kliki,
+    rzuty = {"uklad": UKLAD, "biom": uk["biom"], "fps": FPS, "koniec": koniec, "etapy": {"S2": S2, "S3": S3, "S4": S4, "kliki": kliki,
              "odslona": ODSLONA, "opadanie": OPADANIE, "ladowanie": LADOWANIE, "lot": LOT},
              "jajka": [{"rzadkosc": rz, "pet": pet, "wybuch": wybuchy[i], "lot": wybuchy[i] + loty[i]}
                        for i, (x, rz, pet) in enumerate(uk["jajka"])],
