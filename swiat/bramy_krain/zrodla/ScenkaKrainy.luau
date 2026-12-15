@@ -320,6 +320,7 @@ local function kopia(o, p)
 end
 
 function SK.nakladka(b, Dk)
+	S.wczytaj(Dk) -- dźwięki i dymek scenki otwarcia w tle, zanim gracz pokona strażnika (15.12.2026)
 	local o = { folder = Instance.new("Folder"), schowane = {}, korpus = {}, ogniwa = {}, skrzydla = {} }
 	o.folder.Name = "BramaKrainy_" .. b.cfg.id
 	-- kłódka: model krainy (punkt = dziurka, lico ku graczowi) albo kopie oryginalnych klocków

@@ -308,6 +308,7 @@ local function odswiez()
 		local ok, k = pcall(KR.postaw, D, b)
 		if ok then
 			stan.krol = k
+			S.wczytaj(D, kontener) -- dźwięki, dymek i klucz scenki w tle, zanim gracz dojdzie do króla (15.12.2026)
 		else
 			warn(P .. "król: " .. tostring(k))
 		end

@@ -79,6 +79,47 @@ end
 
 S.wolno, S.wyjscie, S.powrot = wolno, wyjscie, powrot
 
+------------------------------------------------------------------ wczytanie zasobów przed scenką (15.12.2026, telefon)
+-- Dźwięki, grafika dymka i modele kluczy ładowały się dopiero przy pierwszym użyciu w scence — na telefonie z wolniejszym
+-- łączem dymek „OPEN!” albo „TAKE THIS KEY!” pojawiał się pusty, a pierwszy dźwięk spóźniał. S.wczytaj(D) raz na
+-- zestaw danych w tle (ContentProvider:PreloadAsync) — wołane, gdy król albo kłódka stają przy bramie, czyli zanim
+-- gracz do nich dojdzie. Atrybut kontenera WczytaneZasoby = liczba zasobów, WczytaneZasobyS = czas (do prób).
+local ContentProvider = game:GetService("ContentProvider")
+local wczytaneDane = setmetatable({}, { __mode = "k" })
+function S.wczytaj(D, kontener: Instance?)
+	if type(D) ~= "table" or wczytaneDane[D] then
+		return
+	end
+	wczytaneDane[D] = true
+	task.spawn(function()
+		local lista, byly = {}, {}
+		local function dodaj(id)
+			if id and not byly[id] then
+				byly[id] = true
+				table.insert(lista, id)
+			end
+		end
+		for _, w in D.dzwieki or {} do
+			if type(w) == "table" and w.id then
+				dodaj("rbxassetid://" .. string.format("%d", w.id))
+			end
+		end
+		dodaj(D.dymek and D.dymek.obraz)
+		local modele = ReplicatedStorage:FindFirstChild("KluczeBram")
+		if modele then
+			dodaj(modele)
+		end
+		local t0 = os.clock()
+		pcall(function()
+			ContentProvider:PreloadAsync(lista)
+		end)
+		if kontener then
+			kontener:SetAttribute("WczytaneZasoby", #lista)
+			kontener:SetAttribute("WczytaneZasobyS", math.floor((os.clock() - t0) * 100) / 100)
+		end
+	end)
+end
+
 ------------------------------------------------------------------ dźwięki (D.dzwieki: id, odcinek arkusza, głośność, tempo)
 function S.dzwiek(D, nazwa)
 	local w = D.dzwieki and D.dzwieki[nazwa]
