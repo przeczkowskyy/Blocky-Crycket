@@ -174,11 +174,22 @@ function R.zeruj(u)
 	end
 end
 
+local PRZEJSCIE = 0.16 -- s; przejście między klipami
+
 function R.graj(u, klip: string, predkosc: number?, potem: string?): boolean
 	if not u.dane.klipy[klip] then
 		return false
 	end
-	R.zeruj(u)
+	if u.klip then
+		-- poprzednia poza zostaje i w PRZEJSCIE sekund przechodzi w nowy klip (siad → bieg bez przeskoku)
+		local poza = {}
+		for i, m in u.motory do
+			poza[i] = m.Transform
+		end
+		u.poza, u.pozaT = poza, 0
+	else
+		R.zeruj(u)
+	end
 	u.klip = klip
 	u.t = 0
 	u.predkosc = predkosc or 1
@@ -219,6 +230,23 @@ function R.krok(u, dt: number)
 		local m = u.motory[ki]
 		if m then
 			m.Transform = if a < 1e-4 then r0[j] else r0[j]:Lerp(r1[j], a)
+		end
+	end
+	local poza = u.poza
+	if poza then
+		u.pozaT += dt
+		local w = math.min(u.pozaT / PRZEJSCIE, 1)
+		w = w * w * (3 - 2 * w)
+		local wKlipie = {}
+		for _, ki in kl.kosci do
+			wKlipie[ki] = true
+		end
+		for i, m in u.motory do
+			local cel = if wKlipie[i] then m.Transform else CFrame.identity
+			m.Transform = if w >= 1 then cel else poza[i]:Lerp(cel, w)
+		end
+		if w >= 1 then
+			u.poza = nil
 		end
 	end
 end

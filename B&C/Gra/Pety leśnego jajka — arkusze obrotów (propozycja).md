@@ -37,7 +37,7 @@ Polecenie Pawła z 15.12. Wzorem są teraz ikony 2D z okien gry (`assets/process
 |---|---|---|---|
 | Acorny | Common | walczy z powietrzem drewnianym mieczem | brak |
 | Mossy Snail | Uncommon | buksuje kołem i rusza z piskiem | brak |
-| Leaf Fox | Rare | goni własny ogon | brak |
+| Leaf Fox | Rare | siedzi, biega na czterech łapach, goni własny ogon | brak |
 | Glow Owl | Epic | popis „Firefly Glow”: rozkłada skrzydła, kapelusz podskakuje | świetliki ze smugami, latarenka, fala i rój |
 | Grove Fawn | Legendary | popis „Crystal Bloom”: staje dęba i tupie | wstęgi, łuna, kwiaty w marszu, kryształy, dwie fale, słup światła, liście |
 

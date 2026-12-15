@@ -22,6 +22,7 @@ tags: [produkcja, zadania]
 
 - [x] Paweł: ocenić pięć petów lasu na próbę `Workspace/PetyLasuProbaPodglad` (i sowę `PetSowaProbaPodglad`) — które wchodzą do gry w miejsce dzisiejszych, co poprawić · Paweł · #mały #gra/bc · ✅ 2026-12-15 (D-284: nowe pety zamiast starych)
   - 2026-12-15: na polecenie Pawła powstała pełna wersja Candy Sky (modele, animacje, efekty epickiego i legendarnego) i stoi w grze w Studio zamiast dawnych petów lasu — do obejrzenia w Play; opis: [[Pety leśnego jajka — arkusze obrotów (propozycja)]]
+  - [x] Lis (Leaf Fox) biega na czterech łapach zamiast na siedząco (Paweł, czat 15.12) · agent Pawła · #mały #gra/bc · ✅ 2026-12-15 (w Studio, niewydane)
   - [ ] Sprawdzić nowe pety lasu na telefonie (płynność przy kilku graczach z jelonkiem) i w scence wyklucia jajka · agent Pawła · #średni #gra/bc
 - [x] Pety Bagna i Dżungli w stylu Candy Sky, jak pety lasu: modele, animacje, efekty epickich i legendarnych · agent Pawła · #średni #gra/bc · ✅ 2026-12-15 (w Studio, niewydane; [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]])
   - [x] Paweł: obejrzeć dziesięć petów w grze i ocenić wygląd oraz wielkość · Paweł · #mały #gra/bc · ✅ 2026-12-15 (D-284)

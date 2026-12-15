@@ -347,7 +347,8 @@ class TestModeli(unittest.TestCase):
                 with open(os.path.join(ZR, "EfektyPetow.luau"), encoding="utf-8") as f:
                     self.assertIn("%s = %s" % (motyw, motyw), f.read().split("local MOTYWY = {")[1].split("}")[0], p["id"])
             self.assertLessEqual(len(R["czesci"]), LIMIT_CZESCI_PETA, "%s: za dużo części dla peta przy graczu" % p["id"])
-            self.assertLessEqual(len(R["kosci"]), 13, p["id"])        # 13 od 15.12.2026: powieki i latarenka / korona
+            # 13 od 15.12.2026: powieki i latarenka / korona; lis 14: zad i tylne stopy, żeby z siadu biegł na 4 łapach
+            self.assertLessEqual(len(R["kosci"]), 14 if p["id"] == "lisciolis" else 13, p["id"])
             self.assertIsNotNone(R["glowa"], p["id"])
             self.assertTrue(1.4 <= R["wysokosc"] <= 3.4, (p["id"], R["wysokosc"]))
         # 26.11.2026: rigów jajek z klocków nie ma (jajka mają scenkę Pawła) — tylko pety

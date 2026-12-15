@@ -41,6 +41,7 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 ## Ruch postaci
 - Zamach w przeciwną stronę → szybkie wybicie → **zawis** na szczycie (dwa klucze blisko siebie) → szybki spadek → wgniecenie → odbicie → spokój.
 - **Nasz rig nie ma skali w klipach.** Zgniecenie robi się przez nakładanie kości: głowa wjeżdża w tułów, ręce na boki. Nie opuszczaj i nie pochylaj mocno tułowia ze stopami, bo stopy wejdą w ziemię.
+- Pet, który siedzi w spoczynku, musi w marszu wstać: samo machanie łapami wygląda jak jazda na siedząco (lis, 15.12). Sposób: kość `Zad` z bryłą schowaną w tułowiu, w klipie `chod` cofnięta razem z tylnymi łapami i ogonem. Marsz oglądaj z boku.
 - Części luźne (uszy, kapelusz, latarenka, ogon, peleryna) spóźniają się o 2–4 klatki i przechodzą poza cel.
 - **Mruganie** ożywia najtaniej: kość `Powieki` schowana w głowie wyjeżdża o `MRUG` wzdłuż Z. Pozycję schowaną licz od **zamkniętego** oka minus `MRUG` w Z, nie wzdłuż normalnej (inaczej powieka trafia obok oka).
 - Pętla: całkowita liczba cykli, pierwsza klatka równa ostatniej. Pełny obrót kończ na 360°.

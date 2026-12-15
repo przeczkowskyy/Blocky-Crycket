@@ -271,6 +271,8 @@ def lisciolis():
     el_t, el_g = ((0, 1.95, -0.1), (3.2, 3.3, 3.0)), ((0, 4.75, 0.35), (5.3, 4.0, 4.2))
     b.k("Tulow", "Tulow", el_t[1], el_t[0], RU)
     b.n("Tulow", "Piers", el_t, 0, 1.9, (2.0, 2.2, 0.8), KREM, wysun=-0.18)
+    # zad: gdy lis siedzi, chowa się w tułowiu; w marszu wysuwa się do tyłu z tylnymi łapami i ogonem (klip „chod”)
+    b.k("Zad", "Zad", (2.7, 2.6, 2.6), (0, 1.75, -0.25), RU)
     b.k("Glowa", "Glowa", el_g[1], el_g[0], RU)
     for zn, _s in STRONY:
         b.k("Glowa", "Policzek", (2.5, 1.75, 1.9), (zn * 1.3, 3.95, 1.45), KREM, (0, 0, zn * 10))
@@ -299,7 +301,7 @@ def lisciolis():
             "62C23A" if i % 2 else "4FA834", (0, math.degrees(a), 0))
     for zn, s in STRONY:
         b.k("LapaTyl" + s, "Udo", (1.6, 1.9, 2.1), (zn * 1.35, 1.05, -0.2), RU)
-        b.k("LapaTyl" + s, "Lapa tylna", (1.25, 0.75, 1.7), (zn * 1.5, 0.4, 0.75), BR)
+        b.k("StopaTyl" + s, "Lapa tylna", (1.25, 0.75, 1.7), (zn * 1.5, 0.4, 0.75), BR)
         b.k("LapaPrzod" + s, "Lapa przednia", (1.0, 1.9, 1.05), (zn * 0.68, 1.15, 1.3), RU)
         b.k("LapaPrzod" + s, "Skarpetka", (1.12, 0.95, 1.3), (zn * 0.68, 0.45, 1.42), BR)
     # puszysty ogon: nasada, kita, kremowy koniec (kość OgonLisc = drugi człon, dogania ruch)
@@ -465,8 +467,10 @@ PETY = {
         ("Tulow", "Root", (0, 0.9, -0.2)), ("Glowa", "Tulow", (0, 3.2, 0.2)), ("Powieki", "Glowa", (0, 4.75, 0.35)),
         ("UchoL", "Glowa", (1.5, 6.1, 0.1)), ("UchoP", "Glowa", (-1.5, 6.1, 0.1)),
         ("LapaPrzodL", "Tulow", (0.68, 1.9, 1.15)), ("LapaPrzodP", "Tulow", (-0.68, 1.9, 1.15)),
-        ("LapaTylL", "Tulow", (1.3, 1.5, -0.4)), ("LapaTylP", "Tulow", (-1.3, 1.5, -0.4)),
-        ("Ogon", "Tulow", (0.5, 1.1, -1.2)), ("OgonLisc", "Ogon", (2.45, 2.95, -2.45))]},
+        ("Zad", "Tulow", (0, 1.75, -0.25)),
+        ("LapaTylL", "Zad", (1.3, 1.5, -0.4)), ("LapaTylP", "Zad", (-1.3, 1.5, -0.4)),
+        ("StopaTylL", "LapaTylL", (1.5, 0.55, 0.2)), ("StopaTylP", "LapaTylP", (-1.5, 0.55, 0.2)),
+        ("Ogon", "Zad", (0.5, 1.1, -1.2)), ("OgonLisc", "Ogon", (2.45, 2.95, -2.45))]},
     "swietlikowka": {"nazwa": "Glow Owl", "buduj": swietlikowka, "wysokosc": 3.6, "glowa": "Kapelusz", "kosci": [
         ("Tulow", "Root", (0, 0.5, 0)), ("Glowa", "Tulow", (0, 3.3, 0)), ("Powieki", "Glowa", (0, 4.85, 0.1)),
         ("PiorkoL", "Glowa", (2.0, 5.5, 0.3)), ("PiorkoP", "Glowa", (-2.0, 5.5, 0.3)),
@@ -629,15 +633,26 @@ def klipy_lisciolis(p, sk):
                                          (a + 8, (9, 0, zn * 10)), (a + 14, (0, 0, 0)), (90, (0, 0, 0))])
     _mrugniecia(k, (20, 56, 64), sk)
 
-    k = p.klip("chod", 18, petla=True)                                  # lekki galop: para przednia i tylna na zmianę
+    # galop na czterech łapach (Paweł 15.12.2026: „lisek nie biega na 4 łapach, tylko na siedząco”): z pozycji siedzącej
+    # tułów idzie w górę, zad wysuwa się do tyłu, tylne łapy prostują się pod zadem, głowa wychodzi do przodu
+    W, TYL = 0.8 * sk, 1.85 * sk                                        # o ile tułów w górę, zad do tyłu
+    k = p.klip("chod", 16, petla=True)
+    k.cykl("Tulow", "przes", (0, 0.1, 0), czestosc=1, srodek=(0, W + 0.1, 0), faza=0.1)
+    k.cykl("Tulow", "obrot", (8, 0, 0), czestosc=1, faza=0.35, srodek=(3, 0, 0))
+    k.cykl("Zad", "przes", (0, 0.04, 0.07), czestosc=1, srodek=(0, 0.2 * sk, -TYL), faza=0.35)
+    k.cykl("Zad", "obrot", (9, 0, 0), czestosc=1, faza=0.6)
     for s, zn in STRONY_:
-        k.cykl("LapaPrzod" + s, "obrot", (46, 0, 0), czestosc=1, faza=0.0 + 0.06 * zn)
-        k.cykl("LapaTyl" + s, "obrot", (34, 0, 0), czestosc=1, faza=0.5 + 0.06 * zn)
-        k.cykl("Ucho" + s, "obrot", (13, 0, 0), czestosc=1, faza=-0.4, srodek=(-16, 0, 0))
-    k.cykl("Tulow", "przes", (0, 0.15, 0), czestosc=1, srodek=(0, 0.15, 0), faza=0.1)
-    k.cykl("Tulow", "obrot", (8, 0, 0), czestosc=1, faza=0.35, srodek=(4, 0, 0))
+        k.cykl("LapaPrzod" + s, "przes", (0, 0.03, 0), czestosc=1, srodek=(0, -W, 0.05), faza=0.1)
+        k.cykl("LapaPrzod" + s, "obrot", (44, 0, 0), czestosc=1, faza=0.0 + 0.05 * zn)
+        k.cykl("LapaTyl" + s, "przes", (0, 0.03, 0), czestosc=1, srodek=(0, -0.3 * sk, 0), faza=0.6)
+        k.cykl("LapaTyl" + s, "obrot", (42, 0, 0), czestosc=1, faza=0.5 + 0.05 * zn, srodek=(14, 0, 0))
+        # stopa cofa się pod udo (w siadzie leży przed nim) i w połowie wyrównuje obrót uda, żeby stawała płasko
+        k.cykl("StopaTyl" + s, "przes", (0, 0, 0), czestosc=1, srodek=(0, -0.5 * sk, -0.35 * sk))
+        k.cykl("StopaTyl" + s, "obrot", (-16, 0, 0), czestosc=1, faza=0.42 + 0.05 * zn, srodek=(-12, 0, 0))
+        k.cykl("Ucho" + s, "obrot", (13, 0, 0), czestosc=1, faza=-0.4, srodek=(-18, 0, 0))
+    k.cykl("Glowa", "przes", (0, 0.03, 0), czestosc=1, srodek=(0, -0.08, 0.95 * sk), faza=-0.1)
     k.cykl("Glowa", "obrot", (-6, 0, 0), czestosc=1, faza=0.28, srodek=(-3, 0, 0))
-    k.cykl("Ogon", "obrot", (14, 7, 0), czestosc=1, faza=-0.2)
+    k.cykl("Ogon", "obrot", (14, 7, 0), czestosc=1, faza=-0.2, srodek=(-14, 22, 0))
     k.cykl("OgonLisc", "obrot", (20, 8, 0), czestosc=1, faza=-0.38)
 
     def dod(k, f):

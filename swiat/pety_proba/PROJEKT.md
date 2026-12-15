@@ -149,6 +149,8 @@ pety mają klip `psota`: robią go w spoczynku co `psota_co_s` sekund, bez efekt
 `swiat/postacie/pety_lasu_candy.py`, `pety_bagna_candy.py`, `pety_dzungli_candy.py`. Podgląd w Edit: `podglad_candy.py`, `plansza_klipow.py`; próba w Play:
 `testy/proba_efektow.py`. Filmy petów z Play: `testy/film_petow.py <folder poza repo> las|bagno|dzungla` (`--wyklucie`: zeskok
 i popis z modułu `zrodla/PopisWyklucia.luau`, D-284 — woła go scenka jajka). Jak robić następne: skill `.claude/skills/animacje-i-efekty/SKILL.md`.
+Lis siedzi w spoczynku, a w klipie `chod` wstaje i galopuje na czterech łapach (kości `Zad` i `StopaTylL/P`, schowane w siadzie).
+Między klipami `RigPetow` robi przejście 0,16 s.
 
 ## Skille petów (D-101): różne premie i żywioły (18.11, liczby — propozycja)
 

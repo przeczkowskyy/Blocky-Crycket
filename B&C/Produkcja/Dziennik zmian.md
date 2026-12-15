@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 23:40 · Claude Code u Pawła (lis biega na czterech łapach)
+- **Paweł (czat):** „lisek nie biega na 4 łapach, tylko na siedząco, poprawmy to”.
+- **Lis (Leaf Fox):** w biegu tułów się wydłuża, zad idzie do tyłu, a tylne łapy stają pod nim; lis galopuje na czterech łapach. Siad, psota i radość bez zmian. Doszły trzy ruchome kości (zad i dwie tylne stopy), więc lis ma ich 14, a limit w teście dla niego jednego podniesiony z 13 na 14.
+- **Wszystkie pety:** między klipami jest płynne przejście 0,16 s (`RigPetow`), żeby zmiana siadu na bieg nie przeskakiwała.
+- **Próba w Play:** lis nagrany w spoczynku, psocie, radości i biegu. Wgrane do Studio, gry nie publikowaliśmy. Telefonu nie sprawdzaliśmy.
+- Pliki: `swiat/postacie/pety_lasu_candy.py`, `swiat/postacie/przebudowa_dane/lisciolis.json`, `swiat/pety_proba` (`zrodla/RigPetow.luau`, `zrodla/rigi/Rig_lisciolis.luau`, `testy/test_petow.py`, PROJEKT.md). Notatki: [[Zadania]], [[Pety leśnego jajka — arkusze obrotów (propozycja)]].
+
 ## 2026-12-15 ok. 23:10 · Claude Code u Pawła (szkic pasa Pustyni w stylu Candy Sky — offline)
 - **Paweł (czat):** testerzy przeszli 3 krainy w ok. 1,5 h bez pakietów za Robux, więc na starcie ma być więcej krain; „ogarnij poradniki stylu map Candy Sky i zróbmy szkic pasa pustyni”, praca na modelu Fable.
 - **Styl:** zasady wyglądu map Candy Sky zebrane w `swiat/pustynia_pas/STYL_CANDY.md` (pastele, warstwowe mesy, okrągłe kępy, jasna droga, czytelne strefy).
