@@ -81,6 +81,10 @@ STALE = {
     # miejscu co panel starego lasu (wcześniej 48 px, pod nim, bo widać było dwa naraz)
     "PANEL_Y": 8,
     "PANEL_PREFIKS": "Forest · ",
+    # 15.12.2026 (Karol, telefon: „FOREST · YOUR HERO” widać w miasteczku): domyślny zapas 40 st wokół płyty Lasu
+    # (x 1066–1544) sięgał miasteczka przy kuźni i bramie (x 1026–1066) — panel tylko nad samą płytą Lasu
+    # (Bagno i Dżungla mają −40)
+    "PANEL_ZAPAS": 0,
 }
 
 DANE_POTWOROW_PASA = "swiat/las_pas_gra/zrodla/DanePotworowPasa.luau"

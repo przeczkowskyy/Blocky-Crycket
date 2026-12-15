@@ -195,6 +195,10 @@ end
 ------------------------------------------------------------ okno
 gui.Enabled = false
 gui.IgnoreGuiInset = true
+-- Karol 15.12, telefon: okno zostaje w obszarze bezpiecznym, a ściemnienie (Backdrop) wychodzi poza niego do krawędzi
+pcall(function()
+	(gui :: any).ClipToDeviceSafeArea = false
+end)
 for _, c in ipairs(gui:GetChildren()) do
 	c:Destroy() -- stara zawartość — okno buduje się poniżej
 end
@@ -206,8 +210,8 @@ local function P(x: number, y: number): UDim2
 	return UDim2.fromOffset(x - PX0, y - PY0)
 end
 
-local backdrop = new("TextButton", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-	BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
+local backdrop = new("TextButton", { Name = "Backdrop", Position = UDim2.fromOffset(-400, -400), Size = UDim2.new(1, 800, 1, 800),
+	BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
 backdrop:SetAttribute("BezDzwieku", true)
 -- uchwyt animacji otwierania (własny UIScale), w nim panel w pikselach projektu z UIScale dopasowania do ekranu
 local holder = new("Frame", { Name = "Holder", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),

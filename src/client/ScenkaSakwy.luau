@@ -206,16 +206,27 @@ local function ekran(): any
 	end
 	local g = nowy("ScreenGui", { Name = "SakwaEkran", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 4,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, pg)
+	-- Karol 15.12, telefon: winieta i błysk na cały ekran (ScreenInsets None, także pod wcięciem) w osobnym GUI tuż pod
+	-- SakwaEkran; napisy i przycisk zostają w obszarze bezpiecznym. Tło znika razem z SakwaEkran.
+	local tlo = nowy("ScreenGui", { Name = "SakwaTlo", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 3,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
+	pcall(function()
+		tlo.ScreenInsets = Enum.ScreenInsets.None
+	end)
+	tlo.Parent = pg
+	g.Destroying:Connect(function()
+		tlo:Destroy()
+	end)
 	-- winieta: cztery ciemne brzegi z gradientem (całość ściemnia GroupTransparency)
 	local win = nowy("CanvasGroup", { Name = "Winieta", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, GroupTransparency = 1,
-		ZIndex = 1 }, g)
+		ZIndex = 1 }, tlo)
 	for _, b in { { 0, 0, 1, 0.42, 90 }, { 0, 0.58, 1, 0.42, -90 }, { 0, 0, 0.36, 1, 0 }, { 0.64, 0, 0.36, 1, 180 } } do
 		local f = nowy("Frame", { Position = UDim2.fromScale(b[1], b[2]), Size = UDim2.fromScale(b[3], b[4]), BackgroundColor3 = Color3.new(0, 0, 0),
 			BorderSizePixel = 0 }, win)
 		nowy("UIGradient", { Rotation = b[5], Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.05),
 			NumberSequenceKeypoint.new(1, 1) }) }, f)
 	end
-	local blysk = nowy("Frame", { Name = "Blysk", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 2 }, g)
+	local blysk = nowy("Frame", { Name = "Blysk", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 2 }, tlo)
 	-- napis rzadkości nad sakwą (etapy) i wielki napis przy wybuchu
 	local baner = napis(g, "", { Name = "Baner", Position = UDim2.fromScale(0.5, 0.2), Size = UDim2.fromScale(0.62, 0.12), ZIndex = 6,
 		TextTransparency = 1 }, 5)

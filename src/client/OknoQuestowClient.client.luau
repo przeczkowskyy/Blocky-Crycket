@@ -150,11 +150,60 @@ for i = 1, WIERSZY do
 	wierszNr(i)
 end
 
+-- Karol 15.12, telefon: okno jest w pikselach projektu 1920 × 1080 i maleje z ekranem (UIScale panelu); na małym
+-- telefonie (skala ok. 0,33) opis questu miał ok. 8 pkt, a przycisk ok. 24 pkt. Na ekranie, na którym okno jest mniejsze
+-- niż SKALA_TELEFONU, wiersze są wyższe (TEL_WIERSZY na wysokość listy, reszta się przewija), opis może zająć dwa wiersze,
+-- napisy są większe (cel ok. 14 pkt), a przycisk ma co najmniej 44 pkt wysokości.
+local SKALA_TELEFONU = 0.6
+local TEL_WIERSZY = 3.4
+local function skalaPanelu(): number
+	local s = panel:FindFirstChildOfClass("UIScale")
+	return if s then s.Scale else 1
+end
+local function naTelefonie(): boolean
+	return skalaPanelu() < SKALA_TELEFONU
+end
+local function maksNapisu(t: TextLabel, px: number)
+	local c = t:FindFirstChildOfClass("UITextSizeConstraint")
+	if c then
+		c.MaxTextSize = math.max(8, math.round(px))
+	end
+end
+
 -- położenie elementów wiersza o wysokości h (te same proporcje co w podglądzie)
 local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 	w.ramka.Position = UDim2.fromOffset(0, (i - 1) * krok)
 	w.ramka.Size = UDim2.fromOffset(WW, h)
 	local cy = h / 2
+	if naTelefonie() then -- Karol 15.12, telefon (opis wyżej)
+		local s = math.max(0.05, skalaPanelu())
+		local pkt = 14 / s -- 14 pkt na ekranie w pikselach projektu
+		w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(math.min(h * 0.62, 112), math.min(h * 0.62, 112))
+		w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.15), UDim2.fromOffset(560, math.min(h * 0.24, pkt * 1.2))
+		maksNapisu(w.nazwa, pkt * 1.15)
+		w.opis.TextWrapped = true
+		w.opis.TextYAlignment = Enum.TextYAlignment.Center
+		w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.47), UDim2.fromOffset(570, math.min(h * 0.42, pkt * 2.3))
+		maksNapisu(w.opis, pkt)
+		local bh = math.max(14, h * 0.11)
+		w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.8), UDim2.fromOffset(300, bh)
+		w.minWyp.MinSize = Vector2.new(bh, 0)
+		w.liczba.Position, w.liczba.Size = UDim2.fromOffset(440, h * 0.8 + bh / 2), UDim2.fromOffset(170, math.min(h * 0.2, pkt * 1.1))
+		maksNapisu(w.liczba, pkt)
+		w.nagroda.Position, w.nagroda.Size = UDim2.fromOffset(800, cy), UDim2.fromOffset(180, math.min(h * 0.4, pkt * 1.5))
+		maksNapisu(w.nagroda, pkt * 1.4)
+		w.waluta.Position, w.waluta.Size = UDim2.fromOffset(842, cy), UDim2.fromOffset(70, 70)
+		local ph = math.min(h * 0.82, math.max(72, 46 / s)) -- cel dotyku 44 pkt
+		w.przycisk.Position, w.przycisk.Size = UDim2.fromOffset(1031, cy), UDim2.fromOffset(262, ph)
+		maksNapisu(w.napisPrz, pkt * 1.15)
+		return
+	end
+	w.opis.TextWrapped = false
+	maksNapisu(w.nazwa, 36)
+	maksNapisu(w.opis, 23)
+	maksNapisu(w.liczba, 26)
+	maksNapisu(w.nagroda, 44)
+	maksNapisu(w.napisPrz, 36)
 	w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(h * 0.8, h * 0.8)
 	w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.25), UDim2.fromOffset(560, 40)
 	w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.53), UDim2.fromOffset(560, 28)
@@ -233,6 +282,9 @@ local function rysuj()
 	end
 	local lista = widoczne()
 	local krok = math.clamp((WY_KONIEC - WY0) / math.max(1, #lista), (WY_KONIEC - WY0) / WIERSZY, 136)
+	if naTelefonie() then -- Karol 15.12, telefon: wyższe wiersze, lista się przewija
+		krok = (WY_KONIEC - WY0) / TEL_WIERSZY
+	end
 	local h = krok - 9
 	for i = 1, #lista do
 		wierszNr(i)
@@ -264,6 +316,18 @@ local function rysuj()
 		end
 	end
 	trackedL.Text = string.format("TRACKED %d/%d", #stan.sledzone, stan.maks)
+end
+
+-- Karol 15.12, telefon: zmiana skali okna (obrót, inne okno) — układ wierszy od nowa
+do
+	local s = panel:FindFirstChildOfClass("UIScale")
+	if s then
+		s:GetPropertyChangedSignal("Scale"):Connect(function()
+			if otwarte then
+				rysuj()
+			end
+		end)
+	end
 end
 
 local function rysujReset()

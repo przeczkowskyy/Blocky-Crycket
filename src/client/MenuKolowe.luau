@@ -40,10 +40,15 @@ local otwarte: any = nil
 local R_OTWOR, R_PAS = 0.2, 0.455
 local R_SRODEK_POLA = (R_OTWOR + R_PAS) / 2
 
+local ZAPAS_TLA = 400 -- Karol 15.12, telefon: o tyle ściemnienie wychodzi poza obszar bezpieczny (do krawędzi ekranu)
 local function warstwa(): ScreenGui
 	if not gui or not gui.Parent then
 		gui = new("ScreenGui", { Name = "MenuKolowe", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 60,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, player:WaitForChild("PlayerGui"))
+		-- Karol 15.12, telefon: układ w obszarze bezpiecznym, ale ściemnienie „Tlo” wychodzi poza niego (ZAPAS_TLA)
+		pcall(function()
+			(gui :: any).ClipToDeviceSafeArea = false
+		end)
 	end
 	return gui :: ScreenGui
 end
@@ -106,12 +111,15 @@ function M.otworz(opts: any): Vector2
 	local cy = math.clamp(pos.Y, R + 6, math.max(R + 6, ekran.Y - R - 6))
 	local srodek = Vector2.new(cx, cy)
 
-	local root = new("TextButton", { Name = "Tlo", Text = "", AutoButtonColor = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+	-- Karol 15.12, telefon: tło sięga krawędzi ekranu (pod wcięcie) — wychodzi o ZAPAS_TLA poza obszar bezpieczny,
+	-- więc pierścień (pozycja w obszarze bezpiecznym) przesuwa się w nim o tyle samo
+	local root = new("TextButton", { Name = "Tlo", Text = "", AutoButtonColor = false, Position = UDim2.fromOffset(-ZAPAS_TLA, -ZAPAS_TLA),
+		Size = UDim2.new(1, 2 * ZAPAS_TLA, 1, 2 * ZAPAS_TLA), BackgroundColor3 = Color3.new(0, 0, 0),
 		BackgroundTransparency = 1, BorderSizePixel = 0 }, g)
 	root:SetAttribute("BezDzwieku", true)
 	TS:Create(root, TweenInfo.new(0.15), { BackgroundTransparency = 0.55 }):Play()
 	local ring = new("ImageLabel", { Name = "Pierscien", BackgroundTransparency = 1, Image = pierscien, ScaleType = Enum.ScaleType.Fit,
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(R * 2, R * 2), Rotation = -45, ZIndex = 2 }, root)
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx + ZAPAS_TLA, cy + ZAPAS_TLA), Size = UDim2.fromOffset(R * 2, R * 2), Rotation = -45, ZIndex = 2 }, root)
 	if pierscien == "" then -- bez grafiki: ciemne koło
 		ring.BackgroundTransparency, ring.BackgroundColor3 = 0, Color3.fromRGB(28, 26, 40)
 		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ring)

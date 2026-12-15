@@ -164,6 +164,10 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 	gui.Enabled = false
 	gui.IgnoreGuiInset = true
 	gui.ResetOnSpawn = false
+	-- Karol 15.12, telefon: okno zostaje w obszarze bezpiecznym, a ściemnienie (Backdrop) wychodzi poza niego do krawędzi
+	pcall(function()
+		(gui :: any).ClipToDeviceSafeArea = false
+	end)
 	for _, c in ipairs(gui:GetChildren()) do
 		c:Destroy() -- stara zawartość z pliku GUI — okno buduje się tutaj
 	end
@@ -173,8 +177,8 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 		return UDim2.fromOffset(x - PX0, y - PY0)
 	end
 
-	local backdrop = new("TextButton", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
+	local backdrop = new("TextButton", { Name = "Backdrop", Position = UDim2.fromOffset(-400, -400), Size = UDim2.new(1, 800, 1, 800),
+		BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, BorderSizePixel = 0 }, gui)
 	backdrop:SetAttribute("BezDzwieku", true)
 	local holder = new("Frame", { Name = "Holder", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, gui)

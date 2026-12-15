@@ -343,6 +343,10 @@ local function pasy(s: any, widac: boolean)
 		n.IgnoreGuiInset = true
 		n.ResetOnSpawn = false
 		n.DisplayOrder = 5
+		-- Karol 15.12, telefon: same pasy — od krawędzi do krawędzi ekranu (także pod wcięciem i paskiem gestów)
+		pcall(function()
+			n.ScreenInsets = Enum.ScreenInsets.None
+		end)
 		for _, gora in { true, false } do
 			local f = Instance.new("Frame")
 			f.Name = if gora then "Gora" else "Dol"
