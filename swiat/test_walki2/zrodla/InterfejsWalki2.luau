@@ -1446,7 +1446,11 @@ end
 	i XP zawsze, składnik z potwora (D-235, od 5.12 zamiast żetonu krainy — żeton dalej wpada do stanu gracza dla
 	kuźni, ale karta go nie pokazuje) i odłamek ewolucji tylko, gdy walka je daje.
 	Hierarchia Kadr.Wynik.Karta.JeszczeRaz.Przycisk jak dotąd (próby w Play). ]]
+-- Playtest #25 (Paweł 14.12.2026): kafel „przedmiot” = przedmiot za pierwszą wygraną ze Strażnikiem (walka.przedmiotPierwszy
+-- z serwera potworów, las: Forest Gem) — pierwszy w rzędzie, widoczny tylko wtedy; ikona z danych (obraz), a do czasu
+-- wgrania zapasowa ikona kryształu (IkonaOdlamek); pod rzędem jedna linia opisu („Forest Gem: Activates the teleport gate.”)
 local KAFLE_WYNIKU = {
+	{ id = "przedmiot", obraz = "IkonaOdlamek", przedmiot = true, podpis = "ITEM" },
 	{ id = "rybki", obraz = "Rybka", stale = true, pole = "zloto", podpis = "FISH" },
 	{ id = "gemy", obraz = "Diament", stale = true, pole = "gemy", podpis = "DIAMONDS" },
 	{ id = "xp", obraz = "IkonaXP", stale = true, pole = "doswiadczenie", podpis = "EXP" },
@@ -1525,12 +1529,18 @@ function Interfejs:_zbudujWynik()
 			Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 64,
 		}, 3)
 		-- podpis pod kaflem (makieta 36): nazwa nagrody, Fredoka niebieska
-		self:_tekst(kafel, {
+		local podpis = self:_tekst(kafel, {
 			Name = "Podpis", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 1.04), Size = UDim2.fromScale(1.4, 0.24),
 			Font = C.FREDOKA, Text = opis.podpis, TextColor3 = C.NIEB_TXT, ZIndex = 63,
 		}, 0)
-		kafle[opis.id] = { ramka = kafel, skala = skala, wartosc = wartosc, ikona = ikona, opis = opis }
+		kafle[opis.id] = { ramka = kafel, skala = skala, wartosc = wartosc, ikona = ikona, opis = opis, podpis = podpis }
 	end
+	-- opis przedmiotu za pierwszą wygraną (#25): linia pod rzędem kafli, widoczna tylko z kaflem „przedmiot”
+	-- (wtedy rząd jest odrobinę niższy i wyżej — RZAD_Z_OPISEM — żeby linia nie wchodziła na NEXT / CLOSE)
+	local opisPrzedmiotu = self:_tekst(karta, {
+		Name = "OpisPrzedmiotu", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.672), Size = UDim2.fromScale(0.84, 0.055),
+		Font = C.FREDOKA, Text = "", TextColor3 = C.GRANAT, ZIndex = 63, Visible = false,
+	}, 0)
 	local wl = { AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromScale(0.17 * 492 / 187, 0.17), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 66, RozmiarNapisu = UDim2.fromScale(0.6, 0.48) }
 	wl.Position = UDim2.fromScale(0.33, 0.92)
@@ -1545,6 +1555,7 @@ function Interfejs:_zbudujWynik()
 		uchwyt = uchwyt, tlo = tlo, wstega = wstega, cialo = cialo, konce = konce, promienie = promienie, tytul = tytul,
 		tytulCien = tytulCien, podtytul = podtytul, kafle = kafle, jeszcze = jeszczePrzycisk, zamknij = zamknijPrzycisk,
 		jeszczeUchwyt = jeszczeUchwyt, zamknijUchwyt = zamknijUchwyt, stopka = stopka, liczniki = {},
+		rzadKafli = rzadKafli, opisPrzedmiotu = opisPrzedmiotu,
 	}
 end
 
@@ -2284,15 +2295,31 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 	if not wygrana then
 		skladnik = nil
 	end
+	-- przedmiot za pierwszą wygraną ze Strażnikiem (#25): rozstrzyga serwer potworów (flaga gracza przed sygnałem wyniku)
+	local pp = walka.przedmiotPierwszy
+	local przedmiot = if wygrana and type(pp) == "table" and type(pp.nazwa) == "string" and pp.nazwa ~= "" then pp else nil
+	w.rzadKafli.Position = UDim2.fromScale(0.5, if przedmiot then 0.39 else 0.405)
+	w.rzadKafli.Size = UDim2.fromScale(0.92, if przedmiot then 0.215 else 0.25)
+	w.opisPrzedmiotu.Visible = przedmiot ~= nil
+	w.opisPrzedmiotu.Text = if przedmiot then (przedmiot.nazwa .. ": " .. tostring(przedmiot.opis or "")) else ""
 	w.liczniki = {}
 	local nr = 0
 	for _, opis in KAFLE_WYNIKU do
 		local kafel = w.kafle[opis.id]
-		local v = if opis.skladnik then (if skladnik then skladnik.ile else 0) else (tonumber(lup[opis.pole]) or 0)
+		local v = if opis.skladnik then (if skladnik then skladnik.ile else 0)
+			elseif opis.przedmiot then (if przedmiot then 1 else 0)
+			else (tonumber(lup[opis.pole]) or 0)
 		local jest = v > 0
 		if opis.skladnik and skladnik then
 			kafel.ikona.Image = if skladnik.obraz ~= "" then skladnik.obraz else GRAFIKI.IkonaZeton.id
 			kafel.ramka:SetAttribute("Skladnik", skladnik.nazwa)
+		end
+		if opis.przedmiot and przedmiot then
+			local obraz = przedmiot.obraz
+			kafel.ikona.Image = if type(obraz) == "string" and string.find(obraz, "^rbxassetid://%d+$") then obraz
+				else GRAFIKI[opis.obraz].id
+			kafel.podpis.Text = wielkie(przedmiot.nazwa)
+			kafel.ramka:SetAttribute("Przedmiot", przedmiot.id)
 		end
 		-- składnik i odłamek tylko, gdy walka je daje; Rybki, diamenty i XP zawsze (zero = szary kafel)
 		local widoczny = jest or opis.stale == true

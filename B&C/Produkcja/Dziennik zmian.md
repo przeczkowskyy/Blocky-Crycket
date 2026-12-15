@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#25 Forest Gem na karcie wyniku — wdrożone)
+- Praca drugiej sesji (wpis niżej) wdrożona: `swiat/las_pas_gra/zbuduj.py --skrypty`, `swiat/test_walki2/zbuduj.py --skrypty`. Próba w Play: pierwsza wygrana ze Strażnikiem daje „Forest Gem” w odpowiedzi serwera, flaga `PokonalStraznikaLasu` ustawiona, gem i brama jak dotąd. Ikona czeka na „tak” Pawła.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#25).
+
+## 2026-12-15 · Claude Code u Pawła, sesja w tle (#25 Kryształ Strażnika Lasu — kod, model i ikona, niewdrożone)
+- **Polecenie Pawła (14.12):** ikona i model kryształu ze Strażnika Lasu, opis „służy do odpalenia bramy teleportu” i pokazanie go w liście nagród po walce, ale tylko za pierwszym razem. Teren Karola, praca na podstawie D-275 (zadanie `krysztal-25` w `praca.py`).
+- **Kryształ = istniejący Forest Gem** (D-205, gniazdo portalu w miasteczku), opis w grze „Activates the teleport gate.”. Pierwsza wygrana rozstrzyga serwer: `SerwerPotworow` czyta flagę `PokonalStraznikaLasu` (profil gracza) przed sygnałem `WynikWalki` i tylko bez niej dodaje `walka.przedmiotPierwszy`; karta wyniku (`InterfejsWalki2`) pokazuje pierwszy kafel FOREST GEM i linię opisu. Dane `pierwszaWygrana` tylko dla gatunku `straznik_lasu` (`swiat/las_pas_gra/generuj_dane.py` → `DanePotworowPasa.luau`; Bagno i Dżungla bez zmian).
+- **Model i ikona:** `swiat/postacie/krysztal_lasu.py` (Blender kodem: kryształ, złota obręcz z listkami, `Swiec_Czubek`; 1884 trójkąty), wynik w `swiat/postacie/wynik/krysztal_lasu/` (GLB, ikona 512 px z renderu, plansza). Bez Higgsfielda.
+- **Testy:** las-pas 63/63, test_walki2 (aktorzy, odtwarzacz, przenikanie) 60/60, sprawdzacze Luau czyste, `zbuduj.py --sucho` OK. Wcześniejsze błędy niezwiązane z tą zmianą (te same bez niej): `las_potwory` test_logiki 2 (stary `DanePotworow.luau`), test_podpowiedzi_e 1, test_styku 1, `test_walki2` test_efektow 1.
+- **Czeka na Pawła:** „tak” na wgranie ikony i modelu, potem wdrożenie i próba w Play. Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#25).
+
 ## 2026-12-15 · Claude Code u Pawła, sesja w tle (#28 premie petów w walce — poprawka w kodzie, niewdrożona)
 - **Sprawdzone:** droga od założonego peta do walki i karty EQ działa (SerwerPetow → Modyfikatory stanu gracza → pole silnika `pet` → `Sygnaly/Bohater` → walka i `PodgladBohatera`). Kopie się nie sumują, bo działa jeden aktywny pet (D-058, pytanie 207).
 - **Błąd:** małe premie ginęły w zaokrągleniu, tak jak w drzewku (pytanie 211). Wojownik 1. poziomu z Cattail +3% STR: 8,24 → 8, nic się nie zmieniało. **Poprawka jak D-267:** dodatnia premia peta daje co najmniej +1 punkt (`src/server/Walka/Statystyki.luau`, lustro `tools/walka/silnik.py`, nowy test w `tools/walka/test_walki.py`, `tools/walka/wzorce.json` odświeżone — zmienił się 1 z 624 przypadków).

@@ -310,6 +310,19 @@ def strefa(m, st, gat, zas, k=None):
     }
 
 
+# Playtest #25 (Paweł 14.12.2026): przedmiot za PIERWSZĄ wygraną ze Strażnikiem — pokazywany tylko na karcie wyniku
+# walki (kafel REWARDS + opis), przy kolejnych wygranych nie wypada. Klucz = gatunek Strażnika, więc Bagno i Dżungla
+# (kopiują KONFIG lasu) nic nie dziedziczą. „atrybut” = flaga gracza „już pokonał” (zapisana w profilu; ustawia ją
+# SerwerPasa po sygnale WynikWalki) — SerwerPotworow czyta ją PRZED sygnałem. Sam gem daje serwer teleportu (D-205,
+# atrybut GemLasu); „obraz” = rbxassetid ikony po wgraniu (pusty → klient bierze zapasową ikonę kryształu).
+LUP_PIERWSZEJ_WYGRANEJ = {
+    "straznik_lasu": {
+        "id": "forest_gem", "nazwa": "Forest Gem", "opis": "Activates the teleport gate.",
+        "atrybut": "PokonalStraznikaLasu", "obraz": "", "kolor": "3DFF8A",
+    },
+}
+
+
 def strefa_straznika(m, k=None):
     k = k or KONFIG
     s = m["plan"]["straznik"]
@@ -324,8 +337,9 @@ def strefa_straznika(m, k=None):
     if abs(kierunek - s["yaw_swiat"]) > 0.01:
         raise Blad("strażnik: plan podaje yaw %.4f, a twarzą do wejścia jest %.4f" % (s["yaw_swiat"], kierunek))
     r = s["arena"]["r"] + STRAZNIK_R_ZAPAS
-    return {
-        "id": "straznik", "podbiom": "arena", "gatunek": k["gatunki"][s["potwor"]], "wariant": False,
+    gatunek = k["gatunki"][s["potwor"]]
+    wynik = {
+        "id": "straznik", "podbiom": "arena", "gatunek": gatunek, "wariant": False,
         "poziomy": [poz, poz], "naraz": 1, "max": 1,
         "srodek": [x, y, z], "r": r, "zasiegGraczy": 0,
         "grupy": 1, "miejsc": 1, "odstepWGrupie": 0, "watahy": False,
@@ -334,6 +348,9 @@ def strefa_straznika(m, k=None):
         "domy": [{"x": x, "y": y, "z": z, "wejscie": [x, z], "wezel": 1, "s": [0]}],
         "odrodzenieStale": True, "pod": "", "pole": {"x1": k2(x - r), "x2": k2(x + r), "z1": k2(z - r), "z2": k2(z + r)},
     }
+    if gatunek in LUP_PIERWSZEJ_WYGRANEJ:
+        wynik["pierwszaWygrana"] = dict(LUP_PIERWSZEJ_WYGRANEJ[gatunek])
+    return wynik
 
 
 def dane_potworow(m, k=None):

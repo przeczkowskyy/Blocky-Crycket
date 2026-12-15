@@ -997,6 +997,17 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	p.ruszyl = false
 	zapiszAtrybuty(p)
 
+	-- Playtest #25 (Paweł 14.12.2026): przedmiot za PIERWSZĄ wygraną ze Strażnikiem (dane strefy pierwszaWygrana, las:
+	-- Forest Gem) idzie na kartę wyniku jako walka.przedmiotPierwszy — tylko gdy gracz nie ma jeszcze flagi
+	-- pierwszaWygrana.atrybut (PokonalStraznikaLasu: zapisana w profilu, ustawia ją SerwerPasa po sygnale WynikWalki
+	-- niżej, więc czytamy ją PRZED sygnałem). Kolejne wygrane go nie pokazują. Sam gem daje serwer teleportu (D-205).
+	local pw = p.strefa.d.pierwszaWygrana
+	if walka.wynik == "wygrana" and type(pw) == "table" and type(pw.atrybut) == "string" and pw.atrybut ~= ""
+		and gracz:GetAttribute(pw.atrybut) ~= true then
+		walka.przedmiotPierwszy = { id = pw.id, nazwa = pw.nazwa, opis = pw.opis, obraz = pw.obraz, kolor = pw.kolor }
+		print(P .. gracz.Name .. " — first win over the Guardian: " .. tostring(pw.nazwa) .. " on the result card")
+	end
+
 	-- Łup (walka.lup) przyznaje stan gracza (swiat/stan_gracza) — tylko bohaterowi z danych gracza; w trybie testowym T1
 	-- i bez kontenera StanGracza niczego nie zapisujemy (jak dawniej).
 	if zeStanu then
