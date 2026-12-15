@@ -1,0 +1,24 @@
+{
+ "id": "r-20261215-010442-4809",
+ "tytul": "Kuznia: menu Candy, ramki rzadkosci, Unique bronie; zakladka SKILLS",
+ "opis_md": "Kuźnia i drzewko po uwagach Pawła z 15.12:\n- #15 menu kołowe ARMOR w stylu Candy Sky (6 wgranych grafik), HELMETS zamiast HELMS, hełm nad środkiem napisu.\n- #39 lista przedmiotów kuźni: 5 pełnych rzędów, Found pod listą, zakładki niżej; ramki w kolorze rzadkości przedmiotu, kolejność Common → Unique; Index ma te same ramki.\n- Unique bronie (Miecz Gromu, Łuk Nowiu, Kostur Czarnej Dziury, Skrzydło Smoka Burzy) w kuźni na zasadach D-230; testy 17/17.\n- #9 zakładka SKILLS (D-279): sloty z napisem SKILL TREE, umiejętności IN TREE, karta; ikony wyśrodkowane w heksach.\n- Nowa uwaga #38 (utrata założonych przedmiotów po ponownym wejściu), pytanie 228 (przedmioty nie do zdobycia).",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T01:04:42+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterPlayerScripts.Client.OknoKuzniClient",
+   "etykieta": "Okno kuzni"
+  },
+  {
+   "typ": "studio",
+   "cel": "StarterPlayerScripts.Client.ZakladkaUmiejetnosci",
+   "etykieta": "Zakladka SKILLS"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
