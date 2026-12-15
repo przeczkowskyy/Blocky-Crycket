@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-013322-3280",
+ "tytul": "Sprzedaż za Rybki i MULTI SELL w EQ (#23, D-277)",
+ "opis_md": "**#23 / D-277: sprzedaż przedmiotów za Rybki i MULTI SELL w oknie EQ.**\n\n- **MULTI SELL** (czerwony, pod plecakiem): po wciśnięciu klik zaznacza przedmiot czerwonym X w rogu kafelka, nad przyciskiem rośnie suma Rybek „+N”, przycisk staje się zielonym „SELL N”, obok jest szary CANCEL.\n- **Cenne przedmioty** (Epic i wyżej, zaklęcie, ocena S+, biżuteria z plusem): SELL najpierw zmienia się w pomarańczowe CONFIRM.\n- **Po sprzedaży** Rybki lecą łukiem do licznika Rybek w EQ, a liczba rośnie, gdy dolatują.\n- **Menu kołowe:** SELL pokazuje cenę („SELL +19”) i sprzedaje jedną sztukę.\n- **Sprzedają się** wykute egzemplarze kuźni i biżuteria; założonych, ostatniej broni klasy, przedmiotów kowala i składników nie.\n- **Ceny (cennik B)** liczy tylko serwer; średnio ok. 24% kosztu wykucia, przy najlepszym wsadzie ok. 51%.\n\nPróba w Play: 2 przedmioty sprzedane za 45 Rybek (3700 → 3745), CONFIRM, CANCEL i menu kołowe działają. Testy: kuźnia 23, biżuteria OK.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T01:33:22+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "EquipmentPanel",
+   "etykieta": "MULTI SELL"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
