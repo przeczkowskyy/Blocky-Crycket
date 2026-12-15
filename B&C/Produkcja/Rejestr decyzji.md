@@ -1843,3 +1843,12 @@ Gra: bc
 - Budować zakładkę SKILLS według [[Zakładka umiejętności w drzewku (propozycja)]] (makieta 46).
 - Poprawki: ikony na środku kafelków, lepsze położenie przycisków i karty umiejętności, wszystko dopasowane do siebie; zamknięty slot pokazuje, że otwiera się w drzewku (np. „SKILL TREE”), a nie cenę w Diamentach.
 - Rozstrzyga: pytanie 227 (warianty niekupionych umiejętności i resztek listy w EQ według rekomendacji agenta: niekupione szare z IN TREE, martwy kod w EQ do usunięcia).
+
+### D-280 Przejście trzech krain z kuźnią ma trwać ok. 6 godzin; duża optymalizacja ekonomii rusza
+✅ zatwierdzona · gra / balans / ekonomia · 2026-12-15 · źródło: Karol na czacie z agentem 15.12 ok. 17:10, wybór z pytań agenta: „Optymalizacja + poradnik”, długość gry „Ok. 6 h”, pliki Pawła „Tak, w porozumieniu” (po zgłoszeniu z 14.12, że dwóch testerów przeszło grę do bossa Dżungli w ok. 1 h) · zdecydował: Karol 2026-12-15
+Gra: bc
+- **Cel:** zwykły gracz, który kuje, przechodzi Las, Bagno i Dżunglę w ok. 6 h (ok. 2 h na krainę). D-272 zostaje: gracz bez kuźni ok. 100 h.
+- **Zakres optymalizacji** (lista Karola z 14.12 w [[Zadania]] i decyzje, które Paweł zostawił Karolowi): statystyki ×10 (drobne przyrosty nie giną w zaokrągleniu), droższe ulepszenia na kole ocen, ale każde daje więcej (pytanie 219, uwaga #35), szczęście (LUCK) kuźni (pytanie 224, #34), premie petów (pytanie 230) i tempo całości.
+- **Kolejność:** najpierw sprawdzenie, czemu symulator dawał ok. 5 h, a testerzy skończyli w ok. 1 h, potem jedna tabela liczb do akceptacji Karola, dopiero potem wdrożenie.
+- **Pliki Pawła** (kuźnia, koło ocen, questy) agent Karola zmienia w tej pracy w porozumieniu z Pawłem: praca w `praca.py` z obszarami, stop przy kolizji z jego pracą, każda zmiana w [[Dziennik zmian]].
+- Równolegle: poradnik v2 do wydania (przycisk „pomiń”, telefon) i więcej questów.

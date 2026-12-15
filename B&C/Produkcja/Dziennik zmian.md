@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 popołudnie · Claude Code u Karola (D-280: cel 6 h na trzy krainy, start optymalizacji i poradnika do wydania)
+- Karol po powrocie wybrał z pytań agenta: dwie prace naraz (optymalizacja ekonomii oraz poradnik do wydania z nowymi questami), długość gry z kuźnią ok. 6 h na Las, Bagno i Dżunglę, pliki Pawła (kuźnia, koło ocen, questy) zmieniane w tej pracy w porozumieniu z Pawłem.
+- [[Rejestr decyzji]]: D-280 ✅ zdecydował: Karol 2026-12-15. Usługi po restarcie: panel i Studio uruchomione ponownie.
+
 ## 2026-12-15 · Claude Code u Pawła (#25 Forest Gem na karcie wyniku — wdrożone)
 - Praca drugiej sesji (wpis niżej) wdrożona: `swiat/las_pas_gra/zbuduj.py --skrypty`, `swiat/test_walki2/zbuduj.py --skrypty`. Próba w Play: pierwsza wygrana ze Strażnikiem daje „Forest Gem” w odpowiedzi serwera, flaga `PokonalStraznikaLasu` ustawiona, gem i brama jak dotąd. Ikona czeka na „tak” Pawła.
 - Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#25).
