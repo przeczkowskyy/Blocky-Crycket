@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T17:45:42+01:00",
+ "aktualizacja": "2026-12-15T17:52:48+01:00",
  "prace": [
   {
    "id": "jajka-candy",
@@ -15,6 +15,19 @@
    "obszary": [
     "swiat/jajka_candy/**",
     "studio:JajkaCandyPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "jedna-sakwa",
+   "tytul": "Jedna sakwa bizuterii",
+   "stan": "w_toku",
+   "start": "2026-12-15T17:52:48+01:00",
+   "koniec_szacowany": "2026-12-15T19:22:48+01:00",
+   "aktualizacja": "2026-12-15T17:52:48+01:00",
+   "obszary": [
+    "swiat/bizuteria"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
