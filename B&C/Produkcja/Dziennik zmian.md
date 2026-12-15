@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 21:45 · Claude Code u Karola (D-283: kuźnia bez szczęścia ze składników)
+- Karol głosem: składniki nie mają dawać szczęścia („nielogiczne”), tylko lepszy przedmiot z puli krainy — im dalej w krainie zdobyty składnik, tym lepszy przedmiot; szanse rzadkości stałe, podnosi je tylko drzewko; przepisy specjalne później. Z pytań agenta wybrał: procent Unique widoczny z przedmiotem „???”, poziom gracza jako górna granica, więcej sztuk = szansa na następny przedmiot w puli, wdrożenie przez agenta Karola teraz. Zapisane jako **D-283** (zdecydował: Karol 2026-12-15); pytanie 224 rozstrzygnięte; nowe zadanie w [[Zadania]].
+
 ## 2026-12-15 ok. 21:10 · Claude Code u Karola (D-282: poradnik obowiązkowy — zrobione i sprawdzone w Play)
 - **Bez SKIP TUTORIAL:** przycisk, okno potwierdzenia i obsługa pominięcia u serwera usunięte; w wydaniu serwer nie przyjmie pominięcia od klienta (haczyk próby `pomin` zostaje tylko w blokach prób, wydanie je wycina — test offline to sprawdza). Gracze, którzy w wersji 1365 nacisnęli SKIP, zostają z ukończonym poradnikiem.
 - **Ciche zabezpieczenie kroku:** krok, który przez 5,5 min czasu w grze (slime 7,5 min) się nie kończy, kończy się sam na serwerze. Gracz dostaje to, co dałby krok: kuźnia — broń klasy w ręku, biżuteria — sztuka, jajko — pet. Bez przycisku i bez napisu. Czas kroku jest w profilu, więc ponowne wejście go nie zeruje. Dar najwyżej raz. Pomiar: profil `samo`, atrybut gracza `PoradnikSamo`, liczniki `Samoczynnych` i `OstatnieSamo` na kontenerze. Ustawienia w `swiat/poradnik/dane.py` → `samo`.

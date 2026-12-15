@@ -1870,3 +1870,15 @@ Gra: bc
 - **Imię króla:** „Imie króla git” — król przy bramie zostaje „King Acorn” (wyjątek od postaci bez imion z D-274).
 - **Łup kowala przed pierwszym wykuciem:** pytanie odpada — każdy nowy gracz przechodzi poradnik, a w nim łup kowala jest wstrzymany do kuźni.
 - **Uwaga agenta (D-114), zgoda z poprawką:** bez przycisku pominięcia błąd jednego kroku zamknąłby nowego gracza na zawsze, więc poradnik dostaje ciche zabezpieczenie: krok, który długo się nie kończy, kończy się sam z nagrodą i poradnik idzie dalej (bez przycisku dla gracza). Zmienię zdanie, jeśli pomiar lejka po wydaniu pokaże, że nikt nie utyka.
+
+### D-283 Kuźnia: składnik wybiera przedmiot z puli krainy, szanse rzadkości stałe
+✅ zatwierdzona · gra / kuźnia / balans · 2026-12-15 · źródło: Karol na czacie z agentem 15.12 ok. 21:15 (głosem) i wybór z pytań agenta ok. 21:40 · zdecydował: Karol 2026-12-15
+Gra: bc
+- **Składniki nie dają szczęścia:** „im lepszy materiał, tym więcej laka daje… nie chcę, żeby to laka dawał, bo dla mnie jest to trochę nielogiczne”. Szczęście wsadu i tabela szans zależna od szczęścia znikają.
+- **Lepszy składnik = lepszy przedmiot z puli krainy:** „im dalej w krainie zostały zdobyte, tym będą dawać lepsze itemy… z samego slime'a… słaby przedmiot… pancerz… mini bossa… dużo lepszy item”. Najlepszy składnik we wsadzie wskazuje przedmiot w puli; więcej sztuk we wsadzie daje szansę na następny, lepszy przedmiot w puli (wybór Karola: „Więcej = szansa na wyższy”). Rzadkość się od tego nie zmienia.
+- **Poziom gracza jako górna granica** (wybór Karola): nie wypada przedmiot, którego gracz jeszcze nie założy — wtedy najlepszy, który założy.
+- **Szanse rzadkości stałe:** „szanse na legendarki, commony i tak dalej są zawsze stałe, chyba że zostaną te szanse ulepszone w drzewku gracza”. Liczby robocze do ustalenia przy optymalizacji (D-280).
+- **Unique w oknie kuźni:** procent widoczny, sam przedmiot jako niespodzianka „???” (wybór Karola; zgodne z zasadami Roblox o płatnych losowaniach, gdy cokolwiek w kuźni da się kupić za Robux).
+- **Przepisy specjalne — później:** „jeżeli jakaś zostanie zrobiona kombinacja, to zostanie wykuty… specjalny item… o przepisach powiemy później”. Do osobnej rozmowy.
+- **Wykonanie:** agent Karola teraz, w plikach kuźni Pawła w porozumieniu (jak D-280): najpierw tabela „składnik → przedmiot” i symulacja, potem kod, okno szans i próby. Zmienia część D-214 (szczęście wsadu). Rozstrzyga: pytanie 224.
+- **Uwaga agenta (D-114), zgoda z poprawką:** model czytelniejszy niż szczęście ze składników i łatwiejszy do strojenia (rzadkość i siła przedmiotu osobno); poprawka — pokazać procent Unique (przyjęta). Do pilnowania: słabe składniki później nie mogą być bezużyteczne (sprzedaż albo inne użycie).

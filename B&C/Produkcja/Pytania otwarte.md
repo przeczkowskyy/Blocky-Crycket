@@ -2398,7 +2398,7 @@ Karol 14.12.2026 na czacie z agentem: „Film teraz i na Main Sesji przy wprowad
 Gra: bc
 
 Szczegóły: punkt #34 w [[Playtest 2026-12-13 — uwagi Pawła]] (symulacja agenta Pawła; mieszanka walk 85/12/3 zwykłe/rzadkie/Strażnik to założenie). Propozycja agenta: (f), najtańsza zmiana to (g) — jedna tabela w `swiat/kuznia/ustawienia.json`. Przy okazji do poprawy: okno kuźni (`src/shared/KuzniaDane.luau`) liczy LUCK bez połówki za składnik z niższej krainy, a serwer ją stosuje — gracz widzi wyższe szanse niż prawdziwe.
-**Odpowiedź:**
+**Odpowiedź:** Karol 15.12 (czat z agentem): żaden wariant szczęścia — „nie chcę, żeby to laka dawał”; składnik wybiera przedmiot z puli krainy, szanse rzadkości stałe (zmienia je tylko drzewko). Rozstrzyga: D-283
 
 ## 225. Paweł: cennik sprzedaży przedmiotów — który wariant wdrożyć?
 - Playtest #23: SELL w EQ dziś „SOON”; plecak kuźni (80) zapełnia się w ok. ¼ Dżungli i kuźnia odmawia.
