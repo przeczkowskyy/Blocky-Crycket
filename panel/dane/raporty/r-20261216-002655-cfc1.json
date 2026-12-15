@@ -1,0 +1,25 @@
+{
+ "id": "r-20261216-002655-cfc1",
+ "tytul": "Kuźnia: uczciwy podgląd broń/tarcza, większe pigułki, strzałka z boku, angielskie nazwy",
+ "opis_md": "Nocne poprawki kuźni po wczorajszej zmianie „składnik wybiera przedmiot”. Wszystko jest już w Studio i na GitHubie, gry nie publikowaliśmy.\n\n**Co się zmieniło**\n- **Zakładka WEAPONS u Wojownika:** okno obiecywało „LIKELY: miecz”, a serwer losuje broń albo tarczę. Teraz są dwa wiersze z ikonami: „50% PICKET FENCE SWORD” i „50% BARREL LID”. Kto nie ma jeszcze broni w ręku, widzi jeden wiersz z bronią, bo pierwsze wykucie zawsze daje broń.\n- **Pigułki szans:** większe. Na Galaxy A06 napis ma 14 pt (dokładnie na progu), na iPhone 14 16 pt. Mieszczą się w oknie i na nic nie nachodzą.\n- **Poradnik:** strzałka „PRESS FORGE! IT'S FREE” stoi teraz z lewej strony przycisku i wskazuje w prawo. Dymek jest obok niej albo pod nią, więc pigułki zostają odkryte.\n- **Nazwy po angielsku:** przedmioty z kuźni (karta wyniku, ekwipunek, sprzedaż, scenki) mają te same angielskie nazwy co w indeksie. Składniki też są po angielsku (Slime Goo, Thorn Wolf Fang, Troll Moss…), ale te nazwy są robocze i warto je przejrzeć.\n- **Przy okazji naprawione:** od wczoraj okno pisze „FORGING: WEAPON”, a poradnik szukał „FORGING: RANDOM”. Wskazówka „PICK WEAPONS” jest znów poprawna.\n\n**Próby:** kuźnia w Play 14/14, pomiary na A06, iPhone 14 i komputerze 15/15, poradnik w Play do kroku ulepszenia 7/7 (strzałki prowadzą do darmowego wykucia), testy offline kuźni i poradnika bez błędów.\n\n**Zrzuty:** 1) przed i po na komputerze, 2) Galaxy A06 i iPhone 14 w kroku „PRESS FORGE”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T00:26:55+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md",
+   "etykieta": "Notatka o kuźni (D-283)"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/kuznia/README.md",
+   "etykieta": "README kuźni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

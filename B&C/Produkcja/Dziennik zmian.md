@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 00:30 · Claude Code u Karola (noc: kuźnia po wczorajszej zmianie — podgląd, pigułki, strzałka, angielskie nazwy)
+- **Zlecenie (Karol, noc):** dopracować kuźnię po wczorajszej zmianie „składnik wybiera przedmiot”. Pliki Pawła zmienione w porozumieniu (D-280, D-283), z dopiskiem „Karol 16.12, noc”.
+- **Podgląd przy zakładce WEAPONS:** u Wojownika serwer losuje broń albo tarczę, a okno obiecywało tylko miecz. Teraz są dwa wiersze z ikonami, np. „50% PICKET FENCE SWORD” i „50% BARREL LID”. Gdy gracz nie ma jeszcze broni w ręku, zostaje jeden wiersz z bronią, bo pierwsze wykucie zawsze daje broń. Serwer w odpowiedzi `szanse` podaje teraz listę `podglady`.
+- **Pigułki szans:** większe. Napis ma 14 pt na Galaxy A06 (dokładnie na progu), 16 pt na iPhone 14 i 32 pt na komputerze. Wszystkie mieszczą się w oknie i nie nachodzą na siebie ani na FORGE. Licznik składników i przycisk FORGE zeszły niżej.
+- **Poradnik, krok kowala:** strzałka „PRESS FORGE! IT'S FREE” stoi z lewej strony przycisku i wskazuje w prawo, a dymek jest obok niej albo pod nią. Nie zasłania już pigułek (sprawdzone na A06, iPhone 14 i komputerze). Reguła dostała pole `dymek: lewo` w `swiat/poradnik/dane.py`.
+- **Przy okazji naprawiony błąd sprzed tej nocy:** od wczoraj okno kuźni pisze „FORGING: WEAPON”, a reguła poradnika „PICK WEAPONS” szukała „FORGING: RANDOM”, więc test poradnika nie przechodził. Reguła szuka teraz samego „FORGING: ”.
+- **Nazwy po angielsku:** przedmioty z kuźni (karta wyniku, ekwipunek, sprzedaż, scenki) mają nazwę z katalogów postaci (`nazwa_en`, ta sama co w indeksie: 283 przedmioty, 0 różnic). 15 składników dostało robocze nazwy angielskie (Slime Goo, Thorn Wolf Fang, Troll Moss…) w `swiat/kuznia/ustawienia.json` i w `KuzniaDane`. Polskie nazwy zostały tylko w danych. Nazwy składników są robocze, do przejrzenia przez Pawła.
+- **Próby:** test kuźni 23/23, test poradnika 21/21, próba kuźni w Play 14/14, pomiary okna na A06, iPhone 14 i komputerze 15/15, poradnik w Play do kroku ulepszenia 7/7 (strzałki prowadzą do darmowego wykucia). Wgrane do Studio, gry nie publikowaliśmy.
+- Pliki: `swiat/kuznia` (`zrodla/SerwerKuzni.server.luau`, `dane.py`, `ustawienia.json`, `zrodla/DaneKuzni.luau`, `zrodla/DaneKuzniPrzypadki.luau`, README, `testy/wynik_play.json`), `swiat/poradnik` (`dane.py`, `zrodla/DanePoradnika.luau`, `zrodla/KlientPoradnika.client.luau`), pliki Pawła `src/client/OknoKuzniClient.client.luau`, `src/client/KuzniaSerwer.luau`, `src/shared/KuzniaDane.luau`, `DOKUMENTACJA.md`. Notatki: [[Kuźnia — składnik wybiera przedmiot (D-283)]], [[Zadania]].
+
 ## 2026-12-16 ok. 00:45 · Claude Code u Pawła (podpowiedzi celu w stylu Candy Sky)
 - **Paweł (czat, ze zrzutem paska „Walk up to a monster and press E”):** „fajnie też, jakbyśmy wszystkie takie podpowiedzi zrobili też w naszym stylu”.
 - **Wskazówki celu (`WskazowkiGry`, wszystkie 38 tekstów):** zamiast ciemnego paska granatowa pigułka Candy Sky z żółtą plakietką GOAL, białym tekstem z obrysem i czerwonym kółkiem z X. Strzałka przy TELEPORT i znacznik nad celem w świecie to żółta strzałka z zestawu. Użyte tylko gotowe części z gry (moduł `CandyMale`, te same co w podpowiedziach E), bez nowych grafik i bez wgrywania.

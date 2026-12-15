@@ -12,10 +12,10 @@
  },
  "lup": {
   "przed": 0,
-  "profil": 2,
-  "poPrzegranej": 2,
-  "po": 2,
-  "ostatni": "gracz:lesny_slime:kula_slime+2"
+  "profil": 1,
+  "poPrzegranej": 1,
+  "po": 1,
+  "ostatni": "gracz:lesny_slime:kula_slime+1"
  },
  "haczyki": {
   "tokeny": {
@@ -32,7 +32,7 @@
    "lisc_zwijogona": 4,
    "grzybek_muchomornika": 4,
    "kiel_wilka": 4,
-   "kula_slime": 12
+   "kula_slime": 11
   }
  },
  "stan": {
@@ -48,7 +48,7 @@
    "stopien": "zwykly",
    "slot": "Weapon",
    "id": "kot_rycerz_podworkowy_miecz",
-   "nazwa": "Miecz ze Sztachety",
+   "nazwa": "Picket Fence Sword",
    "ikona": "rbxassetid://114765253048783",
    "poziom": 1
   },
@@ -71,9 +71,9 @@
   "skladniki": [
    {
     "kraina": "las",
-    "ile": 12,
+    "ile": 11,
     "pozycja": 1,
-    "nazwa": "Kula slime'a",
+    "nazwa": "Slime Goo",
     "id": "kula_slime",
     "ranga": "zwykly"
    },
@@ -81,7 +81,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 2,
-    "nazwa": "Grzybek muchomornika",
+    "nazwa": "Shroomling Cap",
     "id": "grzybek_muchomornika",
     "ranga": "zwykly"
    },
@@ -89,7 +89,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 3,
-    "nazwa": "Kieł wilka",
+    "nazwa": "Thorn Wolf Fang",
     "id": "kiel_wilka",
     "ranga": "zwykly"
    },
@@ -97,7 +97,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 4,
-    "nazwa": "Mech trolla",
+    "nazwa": "Troll Moss",
     "id": "mech_trolla",
     "ranga": "rzadki"
    },
@@ -105,7 +105,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 5,
-    "nazwa": "Serce gaju",
+    "nazwa": "Grove Heart",
     "id": "serce_gaju",
     "ranga": "straznik"
    },
@@ -113,7 +113,7 @@
     "kraina": "bagno",
     "ile": 4,
     "pozycja": 1,
-    "nazwa": "Pęcherz rechotka",
+    "nazwa": "Croaker Bladder",
     "id": "pecherz_rechotka",
     "ranga": "zwykly"
    },
@@ -121,7 +121,7 @@
     "kraina": "bagno",
     "ile": 4,
     "pozycja": 4,
-    "nazwa": "Komin ropuchy",
+    "nazwa": "Hut Toad Chimney",
     "id": "komin_ropuchy",
     "ranga": "rzadki"
    },
@@ -129,7 +129,7 @@
     "kraina": "dzungla",
     "ile": 4,
     "pozycja": 1,
-    "nazwa": "Liść zwijogona",
+    "nazwa": "Curltail Leaf",
     "id": "lisc_zwijogona",
     "ranga": "zwykly"
    }
@@ -155,9 +155,9 @@
   "poSkladniki": [
    {
     "kraina": "las",
-    "ile": 12,
+    "ile": 11,
     "pozycja": 1,
-    "nazwa": "Kula slime'a",
+    "nazwa": "Slime Goo",
     "id": "kula_slime",
     "ranga": "zwykly"
    },
@@ -165,7 +165,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 2,
-    "nazwa": "Grzybek muchomornika",
+    "nazwa": "Shroomling Cap",
     "id": "grzybek_muchomornika",
     "ranga": "zwykly"
    },
@@ -173,7 +173,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 3,
-    "nazwa": "Kieł wilka",
+    "nazwa": "Thorn Wolf Fang",
     "id": "kiel_wilka",
     "ranga": "zwykly"
    },
@@ -181,7 +181,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 4,
-    "nazwa": "Mech trolla",
+    "nazwa": "Troll Moss",
     "id": "mech_trolla",
     "ranga": "rzadki"
    },
@@ -189,7 +189,7 @@
     "kraina": "las",
     "ile": 4,
     "pozycja": 5,
-    "nazwa": "Serce gaju",
+    "nazwa": "Grove Heart",
     "id": "serce_gaju",
     "ranga": "straznik"
    },
@@ -197,7 +197,7 @@
     "kraina": "bagno",
     "ile": 4,
     "pozycja": 1,
-    "nazwa": "Pęcherz rechotka",
+    "nazwa": "Croaker Bladder",
     "id": "pecherz_rechotka",
     "ranga": "zwykly"
    },
@@ -205,7 +205,7 @@
     "kraina": "bagno",
     "ile": 4,
     "pozycja": 4,
-    "nazwa": "Komin ropuchy",
+    "nazwa": "Hut Toad Chimney",
     "id": "komin_ropuchy",
     "ranga": "rzadki"
    },
@@ -213,7 +213,7 @@
     "kraina": "dzungla",
     "ile": 4,
     "pozycja": 1,
-    "nazwa": "Liść zwijogona",
+    "nazwa": "Curltail Leaf",
     "id": "lisc_zwijogona",
     "ranga": "zwykly"
    }
@@ -242,14 +242,16 @@
    "ok": true,
    "kraina": "las",
    "podglad": {
-    "szansaWyzej": 0,
-    "ile": 1,
-    "szczebli": 5,
-    "ikona": "rbxassetid://114765253048783",
+    "szansaSlotu": 100,
+    "slot": "Weapon",
     "id": "kot_rycerz_podworkowy_miecz",
-    "nazwa": "Miecz ze Sztachety",
+    "szczebli": 5,
+    "poziom": 1,
+    "ile": 1,
+    "ikona": "rbxassetid://114765253048783",
+    "nazwa": "Picket Fence Sword",
     "szczebel": 1,
-    "poziom": 1
+    "szansaWyzej": 0
    },
    "gwarancja": "rare",
    "szansaWyzej": 16,
@@ -263,8 +265,22 @@
     "unique": 0.5,
     "rare": 88.5
    },
+   "pozycja": 4,
    "koszt": 100,
-   "pozycja": 4
+   "podglady": [
+    {
+     "szansaSlotu": 100,
+     "slot": "Weapon",
+     "id": "kot_rycerz_podworkowy_miecz",
+     "szczebli": 5,
+     "poziom": 1,
+     "ile": 1,
+     "ikona": "rbxassetid://114765253048783",
+     "nazwa": "Picket Fence Sword",
+     "szczebel": 1,
+     "szansaWyzej": 0
+    }
+   ]
   },
   "szanse": {
    "ok": true,
@@ -320,7 +336,7 @@
  },
  "blisko": {
   "rybki": 2000,
-  "odl": 5.830951690673828
+  "odl": 5.598393440246582
  },
  "wykuj": {
   "odkryty": true,
@@ -337,26 +353,26 @@
    "przedmiot": {
     "kraina": "las",
     "zalozony": true,
-    "mnoznikCiosu": 1.23,
+    "mnoznikCiosu": 1.31,
     "poziom": 1,
-    "nazwa": "Miecz ze Sztachety",
+    "nazwa": "Picket Fence Sword",
     "rzadkosc": "rare",
     "mnoznik": 1,
     "statystyki": {
-     "bron": 9
+     "bron": 10
     },
     "slot": "Weapon",
     "id": "kot_rycerz_podworkowy_miecz",
-    "cena": 31,
+    "cena": 35,
     "uid": "K1",
     "ikona": "rbxassetid://114765253048783",
-    "kiedy": 1797369600,
-    "rozrzut": 0.25,
+    "kiedy": 1797376497,
+    "rozrzut": 0.34,
     "oceny": {
-     "bron": "A"
+     "bron": "S"
     },
     "ulepszen": 0,
-    "potwierdz": false
+    "potwierdz": true
    },
    "pozycja": 4,
    "nowy": true,
@@ -375,9 +391,9 @@
    "skladniki": [
     {
      "kraina": "las",
-     "ile": 8,
+     "ile": 7,
      "pozycja": 1,
-     "nazwa": "Kula slime'a",
+     "nazwa": "Slime Goo",
      "id": "kula_slime",
      "ranga": "zwykly"
     },
@@ -385,7 +401,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 2,
-     "nazwa": "Grzybek muchomornika",
+     "nazwa": "Shroomling Cap",
      "id": "grzybek_muchomornika",
      "ranga": "zwykly"
     },
@@ -393,7 +409,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 3,
-     "nazwa": "Kieł wilka",
+     "nazwa": "Thorn Wolf Fang",
      "id": "kiel_wilka",
      "ranga": "zwykly"
     },
@@ -401,7 +417,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 5,
-     "nazwa": "Serce gaju",
+     "nazwa": "Grove Heart",
      "id": "serce_gaju",
      "ranga": "straznik"
     },
@@ -409,7 +425,7 @@
      "kraina": "bagno",
      "ile": 4,
      "pozycja": 1,
-     "nazwa": "Pęcherz rechotka",
+     "nazwa": "Croaker Bladder",
      "id": "pecherz_rechotka",
      "ranga": "zwykly"
     },
@@ -417,7 +433,7 @@
      "kraina": "bagno",
      "ile": 4,
      "pozycja": 4,
-     "nazwa": "Komin ropuchy",
+     "nazwa": "Hut Toad Chimney",
      "id": "komin_ropuchy",
      "ranga": "rzadki"
     },
@@ -425,7 +441,7 @@
      "kraina": "dzungla",
      "ile": 4,
      "pozycja": 1,
-     "nazwa": "Liść zwijogona",
+     "nazwa": "Curltail Leaf",
      "id": "lisc_zwijogona",
      "ranga": "zwykly"
     }
@@ -441,9 +457,9 @@
    "skladniki": [
     {
      "kraina": "las",
-     "ile": 12,
+     "ile": 11,
      "pozycja": 1,
-     "nazwa": "Kula slime'a",
+     "nazwa": "Slime Goo",
      "id": "kula_slime",
      "ranga": "zwykly"
     },
@@ -451,7 +467,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 2,
-     "nazwa": "Grzybek muchomornika",
+     "nazwa": "Shroomling Cap",
      "id": "grzybek_muchomornika",
      "ranga": "zwykly"
     },
@@ -459,7 +475,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 3,
-     "nazwa": "Kieł wilka",
+     "nazwa": "Thorn Wolf Fang",
      "id": "kiel_wilka",
      "ranga": "zwykly"
     },
@@ -467,7 +483,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 4,
-     "nazwa": "Mech trolla",
+     "nazwa": "Troll Moss",
      "id": "mech_trolla",
      "ranga": "rzadki"
     },
@@ -475,7 +491,7 @@
      "kraina": "las",
      "ile": 4,
      "pozycja": 5,
-     "nazwa": "Serce gaju",
+     "nazwa": "Grove Heart",
      "id": "serce_gaju",
      "ranga": "straznik"
     },
@@ -483,7 +499,7 @@
      "kraina": "bagno",
      "ile": 4,
      "pozycja": 1,
-     "nazwa": "Pęcherz rechotka",
+     "nazwa": "Croaker Bladder",
      "id": "pecherz_rechotka",
      "ranga": "zwykly"
     },
@@ -491,7 +507,7 @@
      "kraina": "bagno",
      "ile": 4,
      "pozycja": 4,
-     "nazwa": "Komin ropuchy",
+     "nazwa": "Hut Toad Chimney",
      "id": "komin_ropuchy",
      "ranga": "rzadki"
     },
@@ -499,7 +515,7 @@
      "kraina": "dzungla",
      "ile": 4,
      "pozycja": 1,
-     "nazwa": "Liść zwijogona",
+     "nazwa": "Curltail Leaf",
      "id": "lisc_zwijogona",
      "ranga": "zwykly"
     }
@@ -517,26 +533,26 @@
    "przedmiot": {
     "kraina": "las",
     "zalozony": true,
-    "mnoznikCiosu": 1.23,
+    "mnoznikCiosu": 1.31,
     "poziom": 1,
-    "nazwa": "Miecz ze Sztachety",
+    "nazwa": "Picket Fence Sword",
     "rzadkosc": "rare",
     "mnoznik": 1,
     "statystyki": {
-     "bron": 9
+     "bron": 10
     },
     "slot": "Weapon",
     "id": "kot_rycerz_podworkowy_miecz",
-    "cena": 31,
+    "cena": 35,
     "uid": "K1",
     "ikona": "rbxassetid://114765253048783",
-    "kiedy": 1797369600,
-    "rozrzut": 0.25,
+    "kiedy": 1797376497,
+    "rozrzut": 0.34,
     "oceny": {
-     "bron": "A"
+     "bron": "S"
     },
     "ulepszen": 0,
-    "potwierdz": false
+    "potwierdz": true
    }
   },
   "poziom": 1
@@ -572,41 +588,47 @@
  },
  "podglad": {
   "slime12": {
-   "ikona": "rbxassetid://114765253048783",
+   "szansaSlotu": 100,
+   "slot": "Weapon",
    "id": "kot_rycerz_podworkowy_miecz",
-   "szczebel": 1,
+   "szczebli": 5,
    "poziom": 1,
    "szansaWyzej": 32,
-   "szczebli": 5,
-   "nastepny": "kot_rycerz_targowy_miecz",
-   "nazwa": "Miecz ze Sztachety",
    "ile": 1,
-   "nazwaNastepnego": "Tasak Rzeźnika Bolka"
+   "ikona": "rbxassetid://114765253048783",
+   "nastepny": "kot_rycerz_targowy_miecz",
+   "nazwa": "Picket Fence Sword",
+   "szczebel": 1,
+   "nazwaNastepnego": "Butcher Bob's Cleaver"
   },
   "okA": true,
   "pozA": 1,
   "serce": {
-   "szansaWyzej": 0,
-   "ile": 1,
-   "szczebli": 5,
-   "ikona": "rbxassetid://136911362770737",
+   "szansaSlotu": 100,
+   "slot": "Weapon",
    "id": "kot_rycerz_giermek_miecz",
-   "nazwa": "Miecz Giermka",
+   "szczebli": 5,
+   "poziom": 10,
+   "ile": 1,
+   "ikona": "rbxassetid://136911362770737",
+   "nazwa": "Squire's Sword",
    "szczebel": 5,
-   "poziom": 10
+   "szansaWyzej": 0
   },
   "pozB": 5,
   "slime": {
-   "ikona": "rbxassetid://114765253048783",
+   "szansaSlotu": 100,
+   "slot": "Weapon",
    "id": "kot_rycerz_podworkowy_miecz",
-   "szczebel": 1,
+   "szczebli": 5,
    "poziom": 1,
    "szansaWyzej": 0,
-   "szczebli": 5,
-   "nastepny": "kot_rycerz_targowy_miecz",
-   "nazwa": "Miecz ze Sztachety",
    "ile": 1,
-   "nazwaNastepnego": "Tasak Rzeźnika Bolka"
+   "ikona": "rbxassetid://114765253048783",
+   "nastepny": "kot_rycerz_targowy_miecz",
+   "nazwa": "Picket Fence Sword",
+   "szczebel": 1,
+   "nazwaNastepnego": "Butcher Bob's Cleaver"
   },
   "okB": true
  },
@@ -620,42 +642,42 @@
    "przedmiot": {
     "kraina": "las",
     "zalozony": true,
-    "mnoznikCiosu": 1.23,
+    "mnoznikCiosu": 1.31,
     "poziom": 1,
-    "nazwa": "Miecz ze Sztachety",
+    "nazwa": "Picket Fence Sword",
     "rzadkosc": "rare",
     "mnoznik": 1,
     "statystyki": {
-     "bron": 9
+     "bron": 10
     },
     "slot": "Weapon",
     "id": "kot_rycerz_podworkowy_miecz",
-    "cena": 31,
+    "cena": 35,
     "uid": "K1",
     "ikona": "rbxassetid://114765253048783",
-    "kiedy": 1797369600,
-    "rozrzut": 0.25,
+    "kiedy": 1797376497,
+    "rozrzut": 0.34,
     "oceny": {
-     "bron": "A"
+     "bron": "S"
     },
     "ulepszen": 0,
-    "potwierdz": false
+    "potwierdz": true
    }
   },
   "zalozony": true,
-  "bronEgz": 9,
+  "bronEgz": 10,
   "zalozone": {
    "Weapon": "K1"
   }
  },
  "modyfikatory": {
-  "ostatnie": "gracz:bron=9",
+  "ostatnie": "gracz:bron=10",
   "mnozSprzetu": 2.5,
   "zlozenie": {
    "ok": true,
    "statystyki": [],
-   "rozrzut_broni": 0.25,
-   "mnoznik_broni": 1.23,
+   "rozrzut_broni": 0.34,
+   "mnoznik_broni": 1.31,
    "pasywki": [],
    "procent": [],
    "lup": {
@@ -663,7 +685,7 @@
     "zloto": 0
    },
    "tarcza": -0.2828,
-   "bron": 22.5,
+   "bron": 25,
    "pancerz": 0,
    "zrodla": [
     "kowal",
@@ -673,19 +695,19 @@
   "kuznia": {
    "ok": true,
    "mod": {
-    "mnoznik_broni": 1.23,
-    "bron": 9,
-    "rozrzut_broni": 0.25
+    "mnoznik_broni": 1.31,
+    "bron": 10,
+    "rozrzut_broni": 0.34
    },
    "kowal": [],
-   "wyslany": "bron=9",
+   "wyslany": "bron=10",
    "kowalBezTarczy": true
   }
  },
  "walka": {
   "bron": {
-   "obrazenia": 95.33,
-   "rozrzut": 0.25
+   "obrazenia": 104.8,
+   "rozrzut": 0.34
   },
   "ok": true
  },
@@ -717,7 +739,7 @@
     },
     "slot": "Helmet",
     "zalozony": false,
-    "kiedy": 1797369611,
+    "kiedy": 1797376508,
     "oceny": {
      "pancerz": "C",
      "Luck": "B"
@@ -728,7 +750,7 @@
     "ulepszen": 0,
     "potwierdz": false,
     "id": "bagno_komarnik_helm",
-    "nazwa": "Hełm z Moskitierą",
+    "nazwa": "Mosquito Net Helm",
     "rzadkosc": "common",
     "mnoznik": 1
    },
@@ -763,12 +785,12 @@
   },
   "liczniki": {
    "wykuc": 2,
-   "skladnikow": 2,
+   "skladnikow": 1,
    "odmow": 9
   }
  },
  "konsola_kuznia": [],
- "po_stop": "- Current Studio Mode: Edit\n- Available DataModels: Edit\n- Focused DataModel in the viewport: Edit\n- Server memory usage: 1553MB.",
+ "po_stop": "- Current Studio Mode: Edit\n- Available DataModels: Edit\n- Focused DataModel in the viewport: Edit\n- Server memory usage: 1548MB.",
  "oceny": [
   [
    "K01 start",
@@ -778,7 +800,7 @@
   [
    "K02 łup",
    true,
-   "{\"przed\": 0, \"profil\": 2, \"poPrzegranej\": 2, \"po\": 2, \"ostatni\": \"gracz:lesny_slime:kula_slime+2\"}"
+   "{\"przed\": 0, \"profil\": 1, \"poPrzegranej\": 1, \"po\": 1, \"ostatni\": \"gracz:lesny_slime:kula_slime+1\"}"
   ],
   [
    "K03 haczyki",
@@ -793,7 +815,7 @@
   [
    "K05 złe wejścia",
    true,
-   "{\"powody\": {\"trzy\": \"za_malo\", \"siedemnascie\": \"za_duzo\", \"brakTokenu\": \"brak_tokenu\", \"zlaKraina\": \"zla_kraina\", \"rybki\": \"za_malo_rybek\", \"rzadkosc\": \"nieznany_skladnik\", \"zlaAkcja\": \"zla_akcja\"}, \"szanse\": {\"ok\": true, \"kraina\": \"las\", \"gwarancja\": \"rare\", \"szansaWyzej\": 16, \"razem\": 8, \"unique\": 0.5, \"skladnik\": \"mech_trolla\", \"szanse\": {\"legendary\": 2.5, \"common\": 0, \"epic\": 8.5, \"unique\": 0.5, \"rare\": 88.5}, \"koszt\": 100, \"pozycja\": 4}, \"szanseDz\": {\"ok\": false, \"powod\": \"zla_kraina\", \"tekst\": \"Choose a land token.\"}, \"podglad\": {\"ok\": true, \"kraina\": \"las\", \"podglad\": {\"szansaWyzej\": 0, \"ile\": 1, \"szczebli\": 5, \"ikona\": \"rbxassetid://114765253048783\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"nazwa\": \"Miecz ze Sztachety\", \"szczebel\": 1, \"poziom\": 1}, \"gwarancja\": \"rare\", \"szansaWyzej\": 16, \"razem\": 8, \"unique\": 0.5, \"skladnik\": \"mech_trolla\", \"szanse\": {\"legendary\": 2.5, \"common\": 0, \"epic\": 8.5, \"unique\": 0.5, \"rare\": 88.5}, \"koszt\": 100, \"pozycja\": 4}}"
+   "{\"powody\": {\"trzy\": \"za_malo\", \"siedemnascie\": \"za_duzo\", \"brakTokenu\": \"brak_tokenu\", \"zlaKraina\": \"zla_kraina\", \"rybki\": \"za_malo_rybek\", \"rzadkosc\": \"nieznany_skladnik\", \"zlaAkcja\": \"zla_akcja\"}, \"szanse\": {\"ok\": true, \"kraina\": \"las\", \"gwarancja\": \"rare\", \"szansaWyzej\": 16, \"razem\": 8, \"unique\": 0.5, \"skladnik\": \"mech_trolla\", \"szanse\": {\"legendary\": 2.5, \"common\": 0, \"epic\": 8.5, \"unique\": 0.5, \"rare\": 88.5}, \"koszt\": 100, \"pozycja\": 4}, \"szanseDz\": {\"ok\": false, \"powod\": \"zla_kraina\", \"tekst\": \"Choose a land token.\"}, \"podglad\": {\"ok\": true, \"kraina\": \"las\", \"podglad\": {\"szansaSlotu\": 100, \"slot\": \"Weapon\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"szczebli\": 5, \"poziom\": 1, \"ile\": 1, \"ikona\": \"rbxassetid://114765253048783\", \"nazwa\": \"Picket Fence Sword\", \"szczebel\": 1, \"szansaWyzej\": 0}, \"gwarancja\": \"rare\", \"szansaWyzej\": 16, \"razem\": 8, \"unique\": 0.5, \"skladnik\": \"mech_trolla\", \"szanse\": {\"legendary\": 2.5, \"common\": 0, \"epic\": 8.5, \"unique\": 0.5, \"rare\": 88.5}, \"pozycja\": 4, \"koszt\": 100, \"podglady\": [{\"szansaSlotu\": 100, \"slot\": \"Weapon\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"szczebli\": 5, \"poziom\": 1, \"ile\": 1, \"ikona\": \"rbxassetid://114765253048783\", \"nazwa\": \"Picket Fence Sword\", \"szczebel\": 1, \"szansaWyzej\": 0}]}}"
   ],
   [
    "K05b daleko od kowala",
@@ -803,27 +825,27 @@
   [
    "K06 wykuj",
    true,
-   "{\"przedmiot\": {\"kraina\": \"las\", \"zalozony\": true, \"mnoznikCiosu\": 1.23, \"poziom\": 1, \"nazwa\": \"Miecz ze Sztachety\", \"rzadkosc\": \"rare\", \"mnoznik\": 1, \"statystyki\": {\"bron\": 9}, \"slot\": \"Weapon\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"cena\": 31, \"uid\": \"K1\", \"ikona\": \"rbxassetid://114765253048783\", \"kiedy\": 1797369600, \"rozrzut\": 0.25, \"oceny\": {\"bron\": \"A\"}, \"ulepszen\": 0, \"potwierdz\": false}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.830951690673828}}"
+   "{\"przedmiot\": {\"kraina\": \"las\", \"zalozony\": true, \"mnoznikCiosu\": 1.31, \"poziom\": 1, \"nazwa\": \"Picket Fence Sword\", \"rzadkosc\": \"rare\", \"mnoznik\": 1, \"statystyki\": {\"bron\": 10}, \"slot\": \"Weapon\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"cena\": 35, \"uid\": \"K1\", \"ikona\": \"rbxassetid://114765253048783\", \"kiedy\": 1797376497, \"rozrzut\": 0.34, \"oceny\": {\"bron\": \"S\"}, \"ulepszen\": 0, \"potwierdz\": true}, \"nowy\": true, \"rybki\": [2000, 1900], \"blisko\": {\"rybki\": 2000, \"odl\": 5.598393440246582}}"
   ],
   [
    "K07a bez wymogu poziomu",
    true,
-   "{\"uid\": \"K1\", \"wynik\": {\"ok\": true, \"zalozone\": {\"Weapon\": \"K1\"}, \"przedmiot\": {\"kraina\": \"las\", \"zalozony\": true, \"mnoznikCiosu\": 1.23, \"poziom\": 1, \"nazwa\": \"Miecz ze Sztachety\", \"rzadkosc\": \"rare\", \"mnoznik\": 1, \"statystyki\": {\"bron\": 9}, \"slot\": \"Weapon\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"cena\": 31, \"uid\": \"K1\", \"ikona\": \"rbxassetid://114765253048783\", \"kiedy\": 1797369600, \"rozrzut\": 0.25, \"oceny\": {\"bron\": \"A\"}, \"ulepszen\": 0, \"potwierdz\": false}}, \"poziom\": 1}"
+   "{\"uid\": \"K1\", \"wynik\": {\"ok\": true, \"zalozone\": {\"Weapon\": \"K1\"}, \"przedmiot\": {\"kraina\": \"las\", \"zalozony\": true, \"mnoznikCiosu\": 1.31, \"poziom\": 1, \"nazwa\": \"Picket Fence Sword\", \"rzadkosc\": \"rare\", \"mnoznik\": 1, \"statystyki\": {\"bron\": 10}, \"slot\": \"Weapon\", \"id\": \"kot_rycerz_podworkowy_miecz\", \"cena\": 35, \"uid\": \"K1\", \"ikona\": \"rbxassetid://114765253048783\", \"kiedy\": 1797376497, \"rozrzut\": 0.34, \"oceny\": {\"bron\": \"S\"}, \"ulepszen\": 0, \"potwierdz\": true}}, \"poziom\": 1}"
   ],
   [
    "K07d składnik wybiera przedmiot",
    true,
-   "{\"slime\": {\"nazwa\": \"Miecz ze Sztachety\", \"poziom\": 1, \"szczebel\": 1, \"szczebli\": 5, \"szansaWyzej\": 0, \"nazwaNastepnego\": \"Tasak Rzeźnika Bolka\"}, \"serce\": {\"nazwa\": \"Miecz Giermka\", \"poziom\": 10, \"szczebel\": 5, \"szczebli\": 5, \"szansaWyzej\": 0, \"nazwaNastepnego\": null}, \"slime12\": {\"nazwa\": \"Miecz ze Sztachety\", \"poziom\": 1, \"szczebel\": 1, \"szczebli\": 5, \"szansaWyzej\": 32, \"nazwaNastepnego\": \"Tasak Rzeźnika Bolka\"}}"
+   "{\"slime\": {\"nazwa\": \"Picket Fence Sword\", \"poziom\": 1, \"szczebel\": 1, \"szczebli\": 5, \"szansaWyzej\": 0, \"nazwaNastepnego\": \"Butcher Bob's Cleaver\"}, \"serce\": {\"nazwa\": \"Squire's Sword\", \"poziom\": 10, \"szczebel\": 5, \"szczebli\": 5, \"szansaWyzej\": 0, \"nazwaNastepnego\": null}, \"slime12\": {\"nazwa\": \"Picket Fence Sword\", \"poziom\": 1, \"szczebel\": 1, \"szczebli\": 5, \"szansaWyzej\": 32, \"nazwaNastepnego\": \"Butcher Bob's Cleaver\"}}"
   ],
   [
    "K07 załóż → Modyfikatory",
    true,
-   "{\"poziom\": 47, \"modKuzni\": {\"mnoznik_broni\": 1.23, \"bron\": 9, \"rozrzut_broni\": 0.25}, \"kowal\": [], \"kowalPrzed\": [], \"bronEgz\": 9, \"mnozSprzetu\": 2.5, \"bronPrzed\": 0, \"bronPo\": 22.5, \"zrodla\": [\"kowal\", \"kuznia\"]}"
+   "{\"poziom\": 47, \"modKuzni\": {\"mnoznik_broni\": 1.31, \"bron\": 10, \"rozrzut_broni\": 0.34}, \"kowal\": [], \"kowalPrzed\": [], \"bronEgz\": 10, \"mnozSprzetu\": 2.5, \"bronPrzed\": 0, \"bronPo\": 25, \"zrodla\": [\"kowal\", \"kuznia\"]}"
   ],
   [
    "K07c walka z bronią z kuźni",
    true,
-   "{\"bron\": {\"obrazenia\": 95.33, \"rozrzut\": 0.25}, \"ok\": true}"
+   "{\"bron\": {\"obrazenia\": 104.8, \"rozrzut\": 0.34}, \"ok\": true}"
   ],
   [
    "K07b zdejmij",
@@ -833,7 +855,7 @@
   [
    "K08 wykuj z ziarnem",
    true,
-   "{\"przedmiot\": {\"ikona\": \"rbxassetid://95738707845816\", \"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 5, \"Luck\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"kiedy\": 1797369611, \"oceny\": {\"pancerz\": \"C\", \"Luck\": \"B\"}, \"poziom\": 11, \"cena\": 42, \"uid\": \"K2\", \"ulepszen\": 0, \"potwierdz\": false, \"id\": \"bagno_komarnik_helm\", \"nazwa\": \"Hełm z Moskitierą\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 2, \"odmow\": 9}}"
+   "{\"przedmiot\": {\"ikona\": \"rbxassetid://95738707845816\", \"kraina\": \"bagno\", \"statystyki\": {\"pancerz\": 5, \"Luck\": 5}, \"slot\": \"Helmet\", \"zalozony\": false, \"kiedy\": 1797376508, \"oceny\": {\"pancerz\": \"C\", \"Luck\": \"B\"}, \"poziom\": 11, \"cena\": 42, \"uid\": \"K2\", \"ulepszen\": 0, \"potwierdz\": false, \"id\": \"bagno_komarnik_helm\", \"nazwa\": \"Mosquito Net Helm\", \"rzadkosc\": \"common\", \"mnoznik\": 1}, \"liczniki\": {\"wykuc\": 2, \"skladnikow\": 1, \"odmow\": 9}}"
   ],
   [
    "K09 konsola",
