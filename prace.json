@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T00:16:07+01:00",
+ "aktualizacja": "2026-12-16T00:16:11+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -31,20 +31,6 @@
     "B&C/Produkcja/Playtest*",
     "src/client/**",
     "swiat/postacie/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "podpowiedz-teleportu-candy",
-   "tytul": "Podpowiedz wyboru krainy w stylu Candy",
-   "stan": "w_toku",
-   "start": "2026-12-16T00:06:00+01:00",
-   "koniec_szacowany": "2026-12-16T01:06:00+01:00",
-   "aktualizacja": "2026-12-16T00:06:00+01:00",
-   "obszary": [
-    "swiat/teleport_chmury",
-    "studio:TeleportChmury"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
