@@ -571,6 +571,10 @@ forgeBtn.Activated:Connect(function()
 				if Ekwipunek and not Ekwipunek.zKuzni(w.przedmiot) then
 					local ekran = workspace.CurrentCamera.ViewportSize
 					Menu.napis(Vector2.new(ekran.X / 2, ekran.Y * 0.4), "BACKPACK FULL!", Color3.fromRGB(255, 110, 90))
+				elseif Ekwipunek and w.przedmiot.zalozony and Dostawca.wczytajDoEkwipunku then
+					-- D-280 (15.12.2026, agent Karola w porozumieniu z Pawłem): pierwszą broń serwer zakłada sam — EQ
+					-- przenosi ją z plecaka do slotu (bez tego synchronizacja widziałaby ją w plecaku)
+					task.spawn(Dostawca.wczytajDoEkwipunku, Ekwipunek)
 				end
 				L.scenka("koniec", "kuznia")
 				zajete = false

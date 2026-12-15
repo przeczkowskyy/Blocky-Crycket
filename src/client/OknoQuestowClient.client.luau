@@ -20,6 +20,11 @@
 	Lico tablicy w świecie: u gracza (lokalnie, w czasie gry) ranking Karola na tablicy jest wyłączony i w jego miejscu
 	wisi nasz napis „QUEST BOARD”, a podpowiedź E mówi „Quests”. Pliki i obiekty Karola w Studio bez zmian — docelowo
 	powinien to przełączyć jego pakiet (pytanie w sejfie).
+
+	15.12.2026 (D-280, Karol: więcej questów; zmiana w pliku Pawła w porozumieniu, D-275): wierszy jest tyle, ile questów
+	(8 dziennych, 24 cele), w przewijanej liście „Lista” (ScrollingFrame w tym samym miejscu co dawne 6 wierszy) — przy
+	więcej niż 6 wierszach lista się przewija (palcem na telefonie). Kolejność: najpierw do odebrania (CLAIM), potem
+	w toku, na końcu odebrane (DONE).
 ]]
 
 local Players = game:GetService("Players")
@@ -38,7 +43,7 @@ local C = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Q = Kit.Questy
 local new = Rama.new
 
-local WIERSZY = 6
+local WIERSZY = 6 -- tyle wierszy mieści się bez przewijania (wysokość wiersza jak dawniej przy 6 celach)
 local IKONY = { fish = "rbxassetid://140692028894580", gems = Kit.Okna.Sklep.Diament[1] }
 local ZLOTY = Color3.fromRGB(255, 194, 61)
 local SRODEK = Vector2.new(0.5, 0.5)
@@ -96,15 +101,19 @@ local resetL = Rama.tresc(panel, "", { Name = "Reset", AnchorPoint = SRODEK, Pos
 	TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
 local msg = Rama.tresc(panel, "", { Name = "Message", AnchorPoint = SRODEK, Position = P(1122, 968), Size = UDim2.fromOffset(1100, 30), ZIndex = 4 }, 24)
 
--- wiersze questów (wysokość dopasowana do liczby questów: 5 dziennych, 6 celów)
+-- wiersze questów (wysokość dopasowana do liczby questów do WIERSZY, dalej stała i lista się przewija)
 type Wiersz = { ramka: ImageLabel, medal: ImageLabel, nazwa: TextLabel, opis: TextLabel, tor: ImageLabel, wypelnienie: ImageLabel,
 	liczba: TextLabel, nagroda: TextLabel, waluta: ImageLabel, przycisk: ImageButton, napisPrz: TextLabel, ptaszek: ImageLabel,
 	skala: UIScale, minWyp: UISizeConstraint }
 local WX, WY0, WW, WY_KONIEC = 530, 245, 1185, 933
 local wiersze: { Wiersz } = {}
-for i = 1, WIERSZY do
+-- D-280: przewijana lista wierszy (pasek przewijania po prawej, poza wierszami)
+local listaQ = new("ScrollingFrame", { Name = "Lista", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(WX, WY0),
+	Size = UDim2.fromOffset(WW + 18, WY_KONIEC - WY0), CanvasSize = UDim2.new(), ScrollingDirection = Enum.ScrollingDirection.Y,
+	ScrollBarThickness = 8, ScrollBarImageColor3 = Rama.NIEB_TXT, ZIndex = 3 }, panel)
+local function nowyWiersz(i: number)
 	-- z kawałków (C.plytka): 9-slice ze skalą rogu < 1 ucinał wierszom prawy i dolny brzeg
-	local ramka = C.plytka(panel, Q.Wiersz, { Name = "Row" .. i, Position = P(WX, WY0), Size = UDim2.fromOffset(WW, 100), ZIndex = 3,
+	local ramka = C.plytka(listaQ, Q.Wiersz, { Name = "Row" .. i, Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(WW, 100), ZIndex = 3,
 		Visible = false }, 34)
 	local w: any = { ramka = ramka }
 	w.medal = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Q.Medal[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
@@ -127,10 +136,23 @@ for i = 1, WIERSZY do
 		ZIndex = 5, Visible = false }, w.przycisk)
 	wiersze[i] = w :: Wiersz
 end
+local klik: (number) -> ()
+local function wierszNr(i: number): Wiersz
+	if not wiersze[i] then
+		nowyWiersz(i)
+		wiersze[i].przycisk.Activated:Connect(function()
+			klik(i)
+		end)
+	end
+	return wiersze[i]
+end
+for i = 1, WIERSZY do
+	wierszNr(i)
+end
 
 -- położenie elementów wiersza o wysokości h (te same proporcje co w podglądzie)
 local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
-	w.ramka.Position = P(WX, WY0 + (i - 1) * krok)
+	w.ramka.Position = UDim2.fromOffset(0, (i - 1) * krok)
 	w.ramka.Size = UDim2.fromOffset(WW, h)
 	local cy = h / 2
 	w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(h * 0.8, h * 0.8)
@@ -179,6 +201,26 @@ local function komunikat(t: string?)
 	msg.Text = t or ""
 end
 
+-- D-280: kolejność w oknie — do odebrania, w toku (kolejność serwera), odebrane
+local function widoczne(): { any }
+	local lista = if karta == "dzienne" then stan.dzienne else stan.osiagniecia
+	local t = {}
+	for i, q in ipairs(lista) do
+		table.insert(t, { q = q, i = i, grupa = if q.odebrane then 3 elseif q.gotowe then 1 else 2 })
+	end
+	table.sort(t, function(a, b)
+		if a.grupa ~= b.grupa then
+			return a.grupa < b.grupa
+		end
+		return a.i < b.i
+	end)
+	local w = {}
+	for _, x in ipairs(t) do
+		table.insert(w, x.q)
+	end
+	return w
+end
+
 local function rysuj()
 	-- wybrana karta żółta, druga niebieska (makieta 25)
 	tabDaily.Image = (if karta == "dzienne" then Q.ZakladkaZolta else Q.ZakladkaNiebieska)[1]
@@ -189,9 +231,13 @@ local function rysuj()
 		end
 		return
 	end
-	local lista = if karta == "dzienne" then stan.dzienne else stan.osiagniecia
-	local krok = math.min(136, (WY_KONIEC - WY0) / math.max(1, #lista))
+	local lista = widoczne()
+	local krok = math.clamp((WY_KONIEC - WY0) / math.max(1, #lista), (WY_KONIEC - WY0) / WIERSZY, 136)
 	local h = krok - 9
+	for i = 1, #lista do
+		wierszNr(i)
+	end
+	listaQ.CanvasSize = UDim2.fromOffset(0, #lista * krok)
 	for i, w in ipairs(wiersze) do
 		local q = lista[i]
 		w.ramka.Visible = q ~= nil
@@ -255,11 +301,11 @@ local function zapytaj(akcja: string, id: string?): any
 	return w
 end
 
-local function klik(i: number)
+klik = function(i: number)
 	if czeka or not stan then
 		return
 	end
-	local lista = if karta == "dzienne" then stan.dzienne else stan.osiagniecia
+	local lista = widoczne()
 	local q = lista[i]
 	if not q or q.odebrane then
 		return
@@ -296,14 +342,10 @@ local function zamknij()
 	end
 end
 
-for i, w in ipairs(wiersze) do
-	w.przycisk.Activated:Connect(function()
-		klik(i)
-	end)
-end
 local function ustawKarte(nazwa: string)
 	if karta ~= nazwa then
 		karta = nazwa
+		listaQ.CanvasPosition = Vector2.zero
 		komunikat("")
 		rysuj()
 		rysujReset()

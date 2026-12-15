@@ -18,6 +18,17 @@
 	  jajka     — ServerStorage.QuestPostep:Fire(gracz, "jajka", n) z src/server/JajkoKorowe.server.luau
 	Inne skrypty serwera mogą zgłaszać postęp tak samo: ServerStorage.QuestPostep:Fire(gracz, licznik, ile).
 
+	15.12.2026 (D-280, Karol: więcej questów do wydania; zmiana w pliku Pawła w porozumieniu, D-275) — nowe liczniki:
+	  walki_las / walki_bagno / walki_dzungla — wygrana w krainie (kontener serwera potworów → KRAINA_KONTENERA)
+	  straznicy — wygrana ze Strażnikiem (info.straznik z Sygnaly/WynikWalki)
+	  wykucia, zaklecia, ocena_<X> (udane ulepszenie do oceny X), sprzedaz — swiat/kuznia/zrodla/SerwerKuzni
+	  sakwy, sprzedaz — swiat/bizuteria/zrodla/SerwerBizuterii; pet_zalozony — src/server/OknoPetow.server.luau
+	Liczniki wyliczane (licznik w Def):
+	  "atr:<Atrybut>"  — 1, gdy atrybut gracza == true (z zapisu postępu: PokonalStraznika<Krainy>, WidzialPrzelot<Krainy>
+	                     — gracz, który już to zrobił przed questami, dostaje osiągnięcie od razu)
+	  "ocena>=<X>"     — suma udanych ulepszeń do oceny X albo wyższej (kolejność OCENY jak w kuźni)
+	Nagrody wszystkich questów są w jednej tabeli NAGRODY (do przeliczenia przy optymalizacji, D-280 — wstrzymana).
+
 	Stan (liczniki, odebrane, śledzone, dzień) jest w profilu gracza: StanGracza/Sygnaly/DanePakietu, pakiet „questy”
 	(30.11.2026, przegląd gry: wcześniej tylko pamięć sesji — po ponownym wejściu osiągnięcia dało się odebrać jeszcze
 	raz). Wczytanie po wczytaniu profilu (StanGraczaWczytany == true), do tego czasu odbiór czeka; zapis najwyżej co
@@ -48,33 +59,109 @@ local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez za
 local ZAPIS_CO = 1
 local PAKIET = "questy"
 local KONTENERY_WALK = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory" }
+-- D-280: kraina kontenera walk (licznik walki_<kraina>)
+local KRAINA_KONTENERA: { [string]: string } = { LasPasGra = "las", LasPotwory = "las", BagnoPasGra = "bagno", DzunglaPasGra = "dzungla" }
+-- kolejność ocen jak swiat/kuznia (D.oceny.kolejnosc) — licznik „ocena>=X”
+local OCENY = { "F", "D", "C", "B", "A", "S", "SS", "SSS" }
 
 type Def = { id: string, nazwa: string, opis: string, licznik: string, cel: number, nagroda: number, waluta: string }
 
--- liczby robocze — do kalkulatora balansu
-local DZIENNE: { Def } = {
-	{ id = "d_walki", nazwa = "FOREST PATROL", opis = "Win fights", licznik = "walki", cel = 5, nagroda = 200, waluta = "fish" },
-	{ id = "d_jajka", nazwa = "EGG HUNTER", opis = "Hatch eggs", licznik = "jajka", cel = 3, nagroda = 300, waluta = "fish" },
-	{ id = "d_kostka", nazwa = "LUCKY ROLL", opis = "Roll the dice", licznik = "kostka", cel = 5, nagroda = 150, waluta = "fish" },
-	{ id = "d_rybki", nazwa = "FISH MARKET", opis = "Earn fish", licznik = "rybki", cel = 500, nagroda = 3, waluta = "gems" },
-	{ id = "d_drzewko", nazwa = "STUDENT", opis = "Buy skill tree upgrades", licznik = "drzewko", cel = 1, nagroda = 2, waluta = "gems" },
+-- NAGRODY wszystkich questów w jednej tabeli: { ile, waluta } — do przeliczenia przy optymalizacji (D-280, wstrzymana).
+-- Stare wartości bez zmian (liczby robocze); nowe (15.12.2026) w skali dzisiejszych DZIENNE i łupu walk: walka w Lesie
+-- 20–70 Rybek (Strażnik 150), wykucie 100 / 250 / 450, sakwa 120 / 300 / 550 Rybek (Las / Bagno / Dżungla).
+local NAGRODY: { [string]: { any } } = {
+	-- dzienne
+	d_walki = { 200, "fish" },
+	d_jajka = { 300, "fish" },
+	d_kostka = { 150, "fish" },
+	d_rybki = { 3, "gems" },
+	d_drzewko = { 2, "gems" },
+	d_kuznia = { 200, "fish" }, -- nowe 15.12 (trzy)
+	d_ulepsz = { 150, "fish" },
+	d_straznik = { 3, "gems" },
+	-- osiągnięcia
+	o_kucie1 = { 100, "fish" }, -- nowe 15.12: wszystkie poza o_poziom5/10, o_walki25, o_jajka10, o_plansza, o_rybki5000
+	o_pet = { 100, "fish" },
+	o_sprzedaz = { 100, "fish" },
+	o_zaklecie = { 150, "fish" },
+	o_sakwa = { 150, "fish" },
+	o_ocenaC = { 150, "fish" },
+	o_poziom5 = { 10, "gems" },
+	o_straznik_las = { 10, "gems" },
+	o_walki25 = { 500, "fish" },
+	o_jajka10 = { 15, "gems" },
+	o_plansza = { 10, "gems" },
+	o_bagno = { 300, "fish" },
+	o_ocenaB = { 5, "gems" },
+	o_kucie25 = { 5, "gems" },
+	o_walki_las = { 500, "fish" },
+	o_poziom10 = { 25, "gems" },
+	o_straznik_bagno = { 15, "gems" },
+	o_rybki5000 = { 20, "gems" },
+	o_dzungla = { 500, "fish" },
+	o_ocenaA = { 10, "gems" },
+	o_walki_bagno = { 1000, "fish" },
+	o_jajka30 = { 20, "gems" },
+	o_straznik_dzungla = { 20, "gems" },
+	o_walki_dzungla = { 1500, "fish" },
 }
-local OSIAGNIECIA: { Def } = {
-	{ id = "o_poziom5", nazwa = "RISING STAR", opis = "Reach level", licznik = "poziom", cel = 5, nagroda = 10, waluta = "gems" },
-	{ id = "o_poziom10", nazwa = "LOCAL HERO", opis = "Reach level", licznik = "poziom", cel = 10, nagroda = 25, waluta = "gems" },
-	{ id = "o_walki25", nazwa = "MONSTER SLAYER", opis = "Win fights", licznik = "walki", cel = 25, nagroda = 500, waluta = "fish" },
-	{ id = "o_jajka10", nazwa = "PET COLLECTOR", opis = "Hatch eggs", licznik = "jajka", cel = 10, nagroda = 15, waluta = "gems" },
-	{ id = "o_plansza", nazwa = "BOARD MASTER", opis = "Finish a game master board", licznik = "plansza", cel = 1, nagroda = 10, waluta = "gems" },
-	{ id = "o_rybki5000", nazwa = "FISH TYCOON", opis = "Earn fish", licznik = "rybki", cel = 5000, nagroda = 20, waluta = "gems" },
+
+-- definicje (nagroda i waluta z NAGRODY); kolejność = kolejność w oknie (osiągnięcia mniej więcej po drodze gry)
+local DZIENNE: { any } = { -- Def bez nagroda/waluta (dopisuje przygotuj)
+	{ id = "d_walki", nazwa = "FOREST PATROL", opis = "Win fights", licznik = "walki", cel = 5 },
+	{ id = "d_jajka", nazwa = "EGG HUNTER", opis = "Hatch eggs", licznik = "jajka", cel = 3 },
+	{ id = "d_kostka", nazwa = "LUCKY ROLL", opis = "Roll the dice", licznik = "kostka", cel = 5 },
+	{ id = "d_rybki", nazwa = "FISH MARKET", opis = "Earn fish", licznik = "rybki", cel = 500 },
+	{ id = "d_drzewko", nazwa = "STUDENT", opis = "Buy skill tree upgrades", licznik = "drzewko", cel = 1 },
+	{ id = "d_kuznia", nazwa = "HOT IRON", opis = "Forge items at the forge", licznik = "wykucia", cel = 3 },
+	{ id = "d_ulepsz", nazwa = "WHETSTONE", opis = "Upgrade item grades", licznik = "ocena>=F", cel = 3 },
+	{ id = "d_straznik", nazwa = "GUARDIAN HUNT", opis = "Defeat a land guardian", licznik = "straznicy", cel = 1 },
+}
+local OSIAGNIECIA: { any } = {
+	{ id = "o_kucie1", nazwa = "FIRST FORGE", opis = "Forge your first item", licznik = "wykucia", cel = 1 },
+	{ id = "o_pet", nazwa = "BEST FRIEND", opis = "Equip a pet", licznik = "pet_zalozony", cel = 1 },
+	{ id = "o_sprzedaz", nazwa = "MERCHANT", opis = "Sell an item", licznik = "sprzedaz", cel = 1 },
+	{ id = "o_zaklecie", nazwa = "SPELLBOUND", opis = "Enchant an item at the mage", licznik = "zaklecia", cel = 1 },
+	{ id = "o_sakwa", nazwa = "TREASURE POUCH", opis = "Open a jewelry pouch", licznik = "sakwy", cel = 1 },
+	{ id = "o_ocenaC", nazwa = "SHARP EDGE", opis = "Upgrade an item to grade C", licznik = "ocena>=C", cel = 1 },
+	{ id = "o_poziom5", nazwa = "RISING STAR", opis = "Reach level", licznik = "poziom", cel = 5 },
+	{ id = "o_straznik_las", nazwa = "FOREST GUARDIAN", opis = "Defeat the Forest Guardian", licznik = "atr:PokonalStraznikaLasu", cel = 1 },
+	{ id = "o_walki25", nazwa = "MONSTER SLAYER", opis = "Win fights", licznik = "walki", cel = 25 },
+	{ id = "o_jajka10", nazwa = "PET COLLECTOR", opis = "Hatch eggs", licznik = "jajka", cel = 10 },
+	{ id = "o_plansza", nazwa = "BOARD MASTER", opis = "Finish a game master board", licznik = "plansza", cel = 1 },
+	{ id = "o_bagno", nazwa = "SWAMP EXPLORER", opis = "Enter the Swamp", licznik = "atr:WidzialPrzelotBagna", cel = 1 },
+	{ id = "o_ocenaB", nazwa = "FINE STEEL", opis = "Upgrade an item to grade B", licznik = "ocena>=B", cel = 1 },
+	{ id = "o_kucie25", nazwa = "MASTER SMITH", opis = "Forge items", licznik = "wykucia", cel = 25 },
+	{ id = "o_walki_las", nazwa = "FOREST HUNTER", opis = "Win fights in the Forest", licznik = "walki_las", cel = 50 },
+	{ id = "o_poziom10", nazwa = "LOCAL HERO", opis = "Reach level", licznik = "poziom", cel = 10 },
+	{ id = "o_straznik_bagno", nazwa = "SWAMP GUARDIAN", opis = "Defeat the Swamp Guardian", licznik = "atr:PokonalStraznikaBagna", cel = 1 },
+	{ id = "o_rybki5000", nazwa = "FISH TYCOON", opis = "Earn fish", licznik = "rybki", cel = 5000 },
+	{ id = "o_dzungla", nazwa = "JUNGLE EXPLORER", opis = "Enter the Jungle", licznik = "atr:WidzialPrzelotDzungli", cel = 1 },
+	{ id = "o_ocenaA", nazwa = "MASTERWORK", opis = "Upgrade an item to grade A", licznik = "ocena>=A", cel = 1 },
+	{ id = "o_walki_bagno", nazwa = "SWAMP HUNTER", opis = "Win fights in the Swamp", licznik = "walki_bagno", cel = 50 },
+	{ id = "o_jajka30", nazwa = "PET MASTER", opis = "Hatch eggs", licznik = "jajka", cel = 30 },
+	{ id = "o_straznik_dzungla", nazwa = "JUNGLE GUARDIAN", opis = "Defeat the Jungle Guardian", licznik = "atr:PokonalStraznikaDzungli", cel = 1 },
+	{ id = "o_walki_dzungla", nazwa = "JUNGLE HUNTER", opis = "Win fights in the Jungle", licznik = "walki_dzungla", cel = 50 },
 }
 local DEF: { [string]: Def } = {}
 local CZY_DZIENNY: { [string]: boolean } = {}
-for _, d in ipairs(DZIENNE) do
+local ATRYBUTY_QUESTOW: { string } = {} -- atrybuty gracza liczników „atr:” (zmiana = odświeżenie okna)
+local function przygotuj(d: Def)
+	local n = NAGRODY[d.id]
+	assert(n and type(n[1]) == "number" and (n[2] == "fish" or n[2] == "gems"), "[Questy] brak nagrody w NAGRODY: " .. d.id)
+	d.nagroda, d.waluta = n[1], n[2]
 	DEF[d.id] = d
+	local atr = if string.sub(d.licznik, 1, 4) == "atr:" then string.sub(d.licznik, 5) else nil
+	if atr and not table.find(ATRYBUTY_QUESTOW, atr) then
+		table.insert(ATRYBUTY_QUESTOW, atr)
+	end
+end
+for _, d in ipairs(DZIENNE) do
+	przygotuj(d)
 	CZY_DZIENNY[d.id] = true
 end
 for _, d in ipairs(OSIAGNIECIA) do
-	DEF[d.id] = d
+	przygotuj(d)
 end
 
 local function zdalny(klasa: string, nazwa: string): Instance
@@ -143,7 +230,20 @@ local function licznik(gracz: Player, s: Stan, d: Def): number
 		local lv = gracz:GetAttribute("Level")
 		return if typeof(lv) == "number" then lv else 1
 	end
+	if string.sub(d.licznik, 1, 4) == "atr:" then
+		-- D-280: osiągnięcie z atrybutu zapisu postępu (np. PokonalStraznikaLasu)
+		return if gracz:GetAttribute(string.sub(d.licznik, 5)) == true then 1 else 0
+	end
 	local t = if CZY_DZIENNY[d.id] then s.dzienne else s.stale
+	if string.sub(d.licznik, 1, 7) == "ocena>=" then
+		-- D-280: udane ulepszenia do oceny X albo wyższej
+		local od = table.find(OCENY, string.sub(d.licznik, 8)) or 1
+		local suma = 0
+		for i = od, #OCENY do
+			suma += t["ocena_" .. OCENY[i]] or 0
+		end
+		return suma
+	end
 	return t[d.licznik] or 0
 end
 
@@ -349,6 +449,12 @@ local function obserwuj(gracz: Player)
 	atrybut("Level", function()
 		s.brudny = true -- odświeżenie osiągnięć „poziom”
 	end)
+	-- D-280: osiągnięcia z atrybutów zapisu postępu — także wartość z wczytania profilu (bez warunku rozbiegu)
+	for _, nazwa in ipairs(ATRYBUTY_QUESTOW) do
+		gracz:GetAttributeChangedSignal(nazwa):Connect(function()
+			s.brudny = true
+		end)
+	end
 end
 
 local function wyplac(gracz: Player, d: Def): boolean
@@ -452,9 +558,17 @@ local function podlaczWalki()
 			e.Destroying:Connect(function()
 				podlaczone[e] = nil
 			end)
+			local kraina = KRAINA_KONTENERA[nazwa]
 			e.Event:Connect(function(gracz: any, info: any)
 				if typeof(gracz) == "Instance" and gracz:IsA("Player") and type(info) == "table" and info.wynik == "wygrana" then
 					dodaj(gracz, "walki", 1)
+					-- D-280: wygrane w krainie i ze Strażnikiem
+					if kraina then
+						dodaj(gracz, "walki_" .. kraina, 1)
+					end
+					if info.straznik == true then
+						dodaj(gracz, "straznicy", 1)
+					end
 				end
 			end)
 		end

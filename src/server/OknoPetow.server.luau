@@ -253,7 +253,10 @@ end
 	if polecenie == "stan" then
 		return stan(gracz)
 	elseif polecenie == "zaloz" then
-		return zaloz(gracz, a)
+		local w = zaloz(gracz, a)
+		-- D-280 (15.12.2026): quest „Equip a pet” — src/server/Questy.server.luau (ServerStorage.QuestPostep)
+		pcall(function() if w.ok and not w.tekst then game:GetService("ServerStorage").QuestPostep:Fire(gracz, "pet_zalozony", 1) end end)
+		return w
 	elseif polecenie == "zdejmij" then
 		return zdejmij(gracz, a)
 	elseif polecenie == "najlepsze" then

@@ -32,6 +32,31 @@ Paweł 25.11.2026: tablica ogłoszeń w miasteczku ma być **tablicą questów**
 | Board Master — ukończ planszę mistrza gier | 1 | 10 Diamentów |
 | Fish Tycoon — zarób Rybki | 5000 | 20 Diamentów |
 
+### Nowe questy z 15.12.2026 (D-280, polecenie Karola „więcej questów”; liczby robocze agenta)
+Nagrody wszystkich questów są w jednej tabeli `NAGRODY` w `src/server/Questy.server.luau` z dopiskiem „do przeliczenia przy optymalizacji (D-280, wstrzymana)”. Agent dobrał je w skali dzisiejszych dziennych i łupu walk (walka w Lesie 20–70 Rybek, Strażnik 150; wykucie 100 / 250 / 450 Rybek; sakwa 120 / 300 / 550), bez liczenia ekonomii — to nie jest decyzja.
+
+| Nowe dzienne | Cel | Nagroda |
+|---|---|---|
+| Hot Iron — wykuj przedmioty | 3 | 200 Rybek |
+| Whetstone — udane ulepszenia oceny | 3 | 150 Rybek |
+| Guardian Hunt — pokonaj Strażnika krainy | 1 | 3 Diamenty |
+
+| Nowe osiągnięcia (w oknie po kolei z resztą) | Cel | Nagroda |
+|---|---|---|
+| First Forge — pierwsze wykucie | 1 | 100 Rybek |
+| Best Friend — załóż peta (okno petów) | 1 | 100 Rybek |
+| Merchant — sprzedaj przedmiot (kuźnia albo biżuteria) | 1 | 100 Rybek |
+| Spellbound — zaklęcie u maga | 1 | 150 Rybek |
+| Treasure Pouch — otwórz sakwę biżuterii | 1 | 150 Rybek |
+| Sharp Edge / Fine Steel / Masterwork — ulepsz do oceny C / B / A (albo wyżej) | 1 | 150 Rybek / 5 / 10 Diamentów |
+| Forest / Swamp / Jungle Guardian — pokonaj Strażnika (atrybut zapisu `PokonalStraznika…`) | 1 | 10 / 15 / 20 Diamentów |
+| Swamp / Jungle Explorer — wejdź do Bagna / Dżungli (atrybut zapisu `WidzialPrzelot…`) | 1 | 300 / 500 Rybek |
+| Master Smith — wykuj przedmioty | 25 | 5 Diamentów |
+| Forest / Swamp / Jungle Hunter — wygraj walki w krainie | 50 | 500 / 1000 / 1500 Rybek |
+| Pet Master — wykluj jajka | 30 | 20 Diamentów |
+
+Źródła postępu: serwer kuźni (wykucie, zaklęcie, udane ulepszenie z oceną docelową, sprzedaż), serwer biżuterii (sakwy, sprzedaż), okno petów (założenie), wyniki walk krain (wygrana w krainie, wygrana ze Strażnikiem) — każde przez `ServerStorage.QuestPostep`. Osiągnięcia z atrybutów zapisu (Strażnik, wejście do krainy) gracz, który już to zrobił, dostaje od razu.
+
 ## Czego dziś nie ma (ograniczenia próby)
 - **Brak zapisu:** postęp, wybór i odebrane nagrody żyją do wyjścia z gry (pamięć serwera). Zapis dojdzie ze stanem gracza Karola.
 - **Postęp z obserwacji atrybutów gracza**, bez zmian w plikach Karola: „wygrane walki” to wzrost XP albo poziomu, „zarobione Rybki” to przyrost Rybek z dowolnego źródła, jajka liczy tylko leśne jajo Pawła (inkubatory Karola nie). Pierwsze 10 s po wejściu nie liczy się (wtedy wczytuje się profil).
@@ -44,6 +69,7 @@ Paweł 25.11.2026: tablica ogłoszeń w miasteczku ma być **tablicą questów**
 - [x] 2026-11-25: grafika z jednej generacji (`assets/raw/OknoQuestow/arkusz_v1.png`, `tools/okno_questow_ui.py`): okno, wiersz, dwie karty kategorii, dwa przyciski, dwie ikony — 11 plików w `assets/processed/OknoQuestow/`.
 - [x] 2026-11-25: grafika wgrana do Roblox po „tak” Pawła (11 obrazów, ID w `assets/manifest.json`) i podpięta w oknie — sprawdzone w Play.
 - [ ] Arkusz w Figmie: ramka makiety założona na stronie „HUD Buttons” (węzeł 58:130), obrazki wgrane; wiersze 2–5 i zrzut kontrolny czekają — Figma zablokowała dalsze operacje (limit planu Starter).
+- [x] 2026-12-15 (D-280, agent Karola w pliku Pawła, w porozumieniu): 3 nowe dzienne i 18 nowych osiągnięć (tabela wyżej), nagrody w jednej tabeli; okno ma przewijaną listę wierszy (8 dziennych, 24 cele; dawniej 6 stałych wierszy — siódmy quest by się nie pokazał), kolejność: do odebrania, w toku, odebrane. Próba Play `tools/proba_questow.py` 7/7: pierwsze wykucie (broń sama w ręku) → First Forge i Hot Iron 1/3; atrybuty Strażnika Lasu i wejścia do Bagna → osiągnięcia gotowe; wygrana ze Strażnikiem → Guardian Hunt, Forest Patrol 1/5, Forest Hunter 1/50; udane ulepszenie do B → Sharp Edge i Fine Steel (Masterwork nie); odebrane 5 nowych questów (+100 Rybek, +10, +3, +5 Diamentów, +300 Rybek — dokładnie nagroda); lista GOALS przewija się na dół (24 wiersze).
 - [ ] Telefon.
 
 ## Wersja Candy Sky (makieta 9.12.2026, propozycja — pytanie 199)

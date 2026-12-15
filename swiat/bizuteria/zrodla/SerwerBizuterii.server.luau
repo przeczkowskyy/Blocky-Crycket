@@ -303,6 +303,8 @@ local function otworz(gracz, st, kraina, ile, darmowa, ziarno)
 		table.insert(wid, v)
 	end
 	dolicz(if darmowa then "LicznikDarmowych" else "LicznikOtwarc", ile)
+	-- D-280 (15.12.2026): quest „Open a jewelry pouch” — src/server/Questy.server.luau (ServerStorage.QuestPostep)
+	pcall(function() game:GetService("ServerStorage").QuestPostep:Fire(gracz, "sakwy", ile) end)
 	kontener:SetAttribute("OstatnieOtwarcie", string.format("%s:%s:x%d:%d", gracz.Name, kraina, ile, koszt))
 	publikujMod(gracz)
 	return { ok = true, wyniki = wid, koszt = koszt, zwrot = zwrot, rybki = zostalo, darmowe = nowe.darmowe[kraina] or 0 }
@@ -392,6 +394,8 @@ local function sprzedaj(gracz, st, uidy, potwierdzam)
 	end
 	dolicz("LicznikSprzedazy")
 	dolicz("SprzedanychSztuk", #w.sprzedane)
+	-- D-280 (15.12.2026): quest „Sell an item” — src/server/Questy.server.luau (ServerStorage.QuestPostep)
+	pcall(function() game:GetService("ServerStorage").QuestPostep:Fire(gracz, "sprzedaz", #w.sprzedane) end)
 	kontener:SetAttribute("OstatniaSprzedaz", string.format("%s:%d szt.:+%d", gracz.Name, #w.sprzedane, w.suma))
 	local powod = pierwszaOdmowa(uidy, w.odmowy)
 	return { ok = true, zloto = w.suma, sprzedane = w.sprzedane, odmowy = w.odmowy,

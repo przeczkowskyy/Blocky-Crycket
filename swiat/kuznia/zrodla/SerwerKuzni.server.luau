@@ -56,6 +56,17 @@
 		"lup", gracz, gatunek, wynik · "zaloz" / "zdejmij", gracz, uid · "mod", gracz ·
 		"zaklnij_ziarno", gracz, ziarno, uid (bez sprawdzania odległości) · "enchanter", gracz (widok enchantera) ·
 		"daj_przedmiot", gracz, id, rzadkosc, kraina, ziarno? (egzemplarz do prób sprzedaży, bez kosztów).
+	D-280 (15.12.2026, agent Karola w porozumieniu z Pawłem — poradnik do wydania i więcej questów):
+	• pierwsza broń: gracz bez broni w ręku (pusty slot Weapon — ani egzemplarz kuźni, ani przedmiot kowala) wykuwa
+	  z zakładki WEAPONS zawsze broń (prośba o OffHand idzie w slot Weapon), a wykuta broń zakłada się sama
+	  (odpowiedź „wykuj”: przedmiot.zalozony = true, zalozonoSamo = true);
+	• Sygnaly/Poradnik (BindableFunction, tylko serwer, zostaje w wydaniu) — droga poradnika v2 (swiat/poradnik)
+	  zamiast haczyków testowych: ("stan", gracz) → { ok, egzemplarzy, bronWReku, bronDoZaklecia, skladniki, tokeny }
+	  · ("dar", gracz, { skladnik, ile, kraina }) → { ok, dodano, token } — składnik pierwszej krainy uzupełniony do
+	  `ile` (najwyżej DAR_PORADNIKA_MAKS) i jeden token tej krainy, gdy go brak; tylko gracz z atrybutem PoradnikTrwa =
+	  true (pisze go tylko serwer poradnika) i najwyżej raz na gracza w sesji serwera;
+	• questy (src/server/Questy.server.luau): ServerStorage.QuestPostep — "wykucia", "ocena_<ocena>" (udane ulepszenie),
+	  "zaklecia", "sprzedaz" (sztuk).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -611,9 +622,50 @@ local function scenka(gracz, info, punkt)
 		tostring(info.slot or info.zaklecie), n))
 end
 
+-- D-280 (15.12.2026, agent Karola w porozumieniu z Pawłem): postęp questów (src/server/Questy.server.luau) — jedno
+-- zdarzenie serwera, bez czekania na odbiorcę
+local function questPostep(gracz, licznik, ile)
+	local q = game:GetService("ServerStorage"):FindFirstChild("QuestPostep")
+	if q and q:IsA("BindableEvent") then
+		q:Fire(gracz, licznik, ile or 1)
+	end
+end
+
+-- D-280 (15.12.2026, agent Karola w porozumieniu z Pawłem; Zadania: „pierwsze wykucie bez broni w ręku najpierw
+-- w slot broni… i pierwsza wykuta broń zakłada się sama”): pusty slot broni = ani egzemplarz kuźni, ani przedmiot
+-- kowala; błąd odczytu kowala = „ma broń” (bez zmiany zachowania)
+local SLOT_BRONI = "Weapon"
+local function bezBroniWReku(gracz, st)
+	if st.dane.zalozone[SLOT_BRONI] ~= nil then
+		return false
+	end
+	local okK, sloty = pcall(kowalSloty, gracz, klasaGracza(gracz))
+	return okK and type(sloty) == "table" and sloty[SLOT_BRONI] == nil
+end
+
+local function zalozSamo(gracz, st, uid)
+	local ok, w = L.zaloz(D, st.dane, klasaGracza(gracz), liczbaAtrybutu(gracz, S.atrybutPoziomu, 1), uid)
+	if not ok or not zapisz(gracz, st, w) then
+		return false
+	end
+	dolicz("LicznikZalozen")
+	dolicz("LicznikPierwszychBroni")
+	local okM, bladM = pcall(publikujMod, gracz)
+	if not okM then
+		warn(P .. "modyfikatory pierwszej broni: " .. tostring(bladM))
+	end
+	return true
+end
+
 -- wykucie: plan (wejście, posiadanie, token, pula) → Rybki PRZED losowaniem → losowanie i zapis egzemplarza
 local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 	local klasa = klasaGracza(gracz)
+	-- D-280: bez broni w ręku zakładka WEAPONS daje broń (okno losuje Weapon albo OffHand — u Wojownika co drugie
+	-- pierwsze wykucie było tarczą, a gracz bez poradnika bił gołymi łapami)
+	local pierwszaBron = bezBroniWReku(gracz, st)
+	if pierwszaBron and slot ~= SLOT_BRONI and table.find(D.zakladki.WEAPONS, slot) then
+		slot = SLOT_BRONI
+	end
 	local ok, pl = L.plan(D, st.dane, klasa, kraina, slot, wsad, tokeny(gracz, st))
 	if not ok then
 		return odmowa(pl)
@@ -640,6 +692,12 @@ local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 		return odmowa("blad")
 	end
 	dolicz("LicznikWykuc")
+	-- D-280: pierwsza wykuta broń zakłada się sama (przed atrybutem OstatnieWykucie — poradnik czyta po nim stan broni)
+	local samo = false
+	if pierwszaBron and D.przedmioty[e.id].slot == SLOT_BRONI then
+		samo = zalozSamo(gracz, st, e.uid)
+	end
+	questPostep(gracz, "wykucia", 1) -- D-280: questy
 	kontener:SetAttribute("OstatnieWykucie", string.format("%s:%s:%s:%s:L%s", gracz.Name, e.id, e.rzadkosc, e.kraina,
 		tostring(pl.szczescie)))
 	local okS, bladS = pcall(scenka, gracz, { miejsce = "kuznia", rzadkosc = e.rzadkosc, slot = D.przedmioty[e.id].slot },
@@ -648,7 +706,7 @@ local function wykuj(gracz, st, kraina, slot, wsad, ziarno)
 		warn(P .. "scenka kuźni: " .. tostring(bladS))
 	end
 	return { ok = true, przedmiot = widokEgzemplarza(st, e), nowy = nowy, rybki = w.zloto, tokeny = tokeny(gracz, st),
-		koszt = pl.koszt, szczescie = pl.szczescie, gwarancja = pl.gwarancja }
+		koszt = pl.koszt, szczescie = pl.szczescie, gwarancja = pl.gwarancja, zalozonoSamo = samo }
 end
 
 local function zaloz(gracz, st, uid)
@@ -701,6 +759,7 @@ local function zaklnij(gracz, st, uid, ziarno)
 		return odmowa("blad")
 	end
 	dolicz("LicznikZaklec")
+	questPostep(gracz, "zaklecia", 1) -- D-280: questy
 	kontener:SetAttribute("OstatnieZaklecie", string.format("%s:%s:%s:%s", gracz.Name, uid, z.id, z.rzadkosc))
 	publikujMod(gracz)
 	local okS, bladS = pcall(scenka, gracz, { miejsce = "enchanter", rzadkosc = z.rzadkosc, zaklecie = z.id }, punktMaga())
@@ -771,6 +830,9 @@ local function ulepsz(gracz, st, uid, stat, cel, ziarno)
 	end
 	dolicz(if sukces then "LicznikUlepszen" else "LicznikPudel")
 	dolicz("LicznikRolek", #przebieg)
+	if sukces then
+		questPostep(gracz, "ocena_" .. tostring(cel), 1) -- D-280: questy (ocena docelowa udanego ulepszenia)
+	end
 	kontener:SetAttribute("OstatnieUlepszenie", string.format("%s:%s:%s:%s>%s:%s:%d rolek:%d rybek", gracz.Name, uid, stat,
 		pl.obecna, cel, if sukces then "ok" else "pudlo", #przebieg, koszt))
 	if sukces and zalozony then
@@ -916,6 +978,7 @@ local function sprzedaj(gracz, st, uidy, potwierdzam)
 	end
 	dolicz("LicznikSprzedazy")
 	dolicz("SprzedanychPrzedmiotow", #w.sprzedane)
+	questPostep(gracz, "sprzedaz", #w.sprzedane) -- D-280: questy
 	kontener:SetAttribute("OstatniaSprzedaz", string.format("%s:%d szt.:+%d", gracz.Name, #w.sprzedane, w.suma))
 	local powod = pierwszaOdmowa(uidy, w.odmowy)
 	return { ok = true, zloto = w.suma, sprzedane = w.sprzedane, odmowy = w.odmowy,
@@ -1173,6 +1236,99 @@ local function graczZ(g)
 	return typeof(g) == "Instance" and g:IsA("Player") and g.Parent == Players
 end
 
+------------------------------------------------------------------ poradnik v2 (D-280, 15.12.2026)
+-- D-280 (15.12.2026, agent Karola w porozumieniu z Pawłem): wydawalna droga poradnika (swiat/poradnik) zamiast haczyków
+-- testowych daj_skladniki / daj_tokeny / wykuj_ziarno / zaloz. Tylko serwer (BindableFunction — klient jej nie wywoła),
+-- tylko gracz z atrybutem PoradnikTrwa = true (pisze go wyłącznie serwer poradnika), dar najwyżej raz na gracza
+-- w sesji serwera (poradnik pamięta w swoim pakiecie profilu, że dar już dał); nic poza składnikiem i tokenem
+-- pierwszej krainy.
+local DAR_PORADNIKA_MAKS = 6
+local ATR_PORADNIKA = "PoradnikTrwa"
+local darPoradnika = {} -- [gracz] = true po udanym darze
+local sygnalPoradnika = kontener:WaitForChild("Sygnaly"):FindFirstChild("Poradnik")
+if not sygnalPoradnika then
+	sygnalPoradnika = Instance.new("BindableFunction")
+	sygnalPoradnika.Name = "Poradnik"
+	sygnalPoradnika.Parent = kontener:WaitForChild("Sygnaly")
+end
+
+local function stanDlaPoradnika(gracz, st)
+	local bronDoZaklecia = false
+	for _, e in st.dane.egzemplarze do
+		local Pd = D.przedmioty[e.id]
+		if Pd and table.find(D.enchanter.sloty, Pd.slot) then
+			bronDoZaklecia = true
+		end
+	end
+	return { ok = true, egzemplarzy = #st.dane.egzemplarze, bronWReku = st.dane.zalozone[SLOT_BRONI] ~= nil,
+		bronDoZaklecia = bronDoZaklecia, skladniki = L.kopia(st.dane.skladniki), tokeny = tokeny(gracz, st) }
+end
+
+local function darDlaPoradnika(gracz, st, a)
+	if gracz:GetAttribute(ATR_PORADNIKA) ~= true then
+		return { ok = false, powod = "bez_poradnika" }
+	end
+	if darPoradnika[gracz] then
+		return { ok = false, powod = "juz" }
+	end
+	local kraina = D.kolejnoscKrain[1]
+	if type(a) ~= "table" or a.kraina ~= kraina or type(a.ile) ~= "number" or a.ile < 1 then
+		return { ok = false, powod = "zle_argumenty" }
+	end
+	local Sk = nil
+	for _, s in D.skladniki do
+		if s.id == a.skladnik and s.kraina == kraina then
+			Sk = s
+		end
+	end
+	if not Sk then
+		return { ok = false, powod = "zly_skladnik" }
+	end
+	if st.zajety then
+		return { ok = false, powod = "zajety" }
+	end
+	local cel = math.min(DAR_PORADNIKA_MAKS, math.floor(a.ile))
+	local ma = st.dane.skladniki[Sk.id] or 0
+	local dodac = math.max(0, cel - ma)
+	local w = L.kopia(st.dane)
+	if dodac > 0 then
+		w = L.dodajSkladniki(D, w, { [Sk.id] = dodac })
+	end
+	local token = (tokeny(gracz, st)[kraina] or 0) < D.granice.tokenNaWykucie
+	if token then
+		w.bilansTokenow[kraina] = (w.bilansTokenow[kraina] or 0) + D.granice.tokenNaWykucie
+	end
+	if (dodac > 0 or token) and not zapisz(gracz, st, w) then
+		return { ok = false, powod = "blad" }
+	end
+	darPoradnika[gracz] = true
+	dolicz("LicznikDarowPoradnika")
+	return { ok = true, dodano = dodac, token = token, tokeny = tokeny(gracz, st) }
+end
+
+sygnalPoradnika.OnInvoke = function(polecenie, gracz, a)
+	if not graczZ(gracz) then
+		return { ok = false, powod = "zly_gracz" }
+	end
+	local st = zaladuj(gracz)
+	if not st then
+		return { ok = false, powod = "nieczynna" }
+	end
+	local ok, w = pcall(function()
+		if polecenie == "stan" then
+			return stanDlaPoradnika(gracz, st)
+		elseif polecenie == "dar" then
+			return darDlaPoradnika(gracz, st, a)
+		end
+		return { ok = false, powod = "nieznane_polecenie" }
+	end)
+	if not ok then
+		warn(P .. "Poradnik: " .. tostring(w))
+		return { ok = false, powod = "blad" }
+	end
+	return w
+end
+
 sterowanie.OnInvoke = function(polecenie, gracz, a, b, c, d)
 	if polecenie == "zgodnosc" then
 		local ok, n, zle = L.sprawdzPrzypadki(D, PRZYPADKI)
@@ -1278,6 +1434,7 @@ Players.PlayerRemoving:Connect(function(gracz)
 	stany[gracz] = nil
 	ostatnie[gracz] = nil
 	ostatnieE[gracz] = nil
+	darPoradnika[gracz] = nil -- D-280
 end)
 
 podlaczWalki()
