@@ -1,0 +1,20 @@
+{
+ "id": "r-20261215-175824-b230",
+ "tytul": "#20 grafiki biżuterii i #25 ikona Forest Gem wgrane",
+ "opis_md": "**#20 i #25 — wgrane po „tak” Pawła (15.12).**\n\n- **#20:** 33 ikony biżuterii i 3 sakwy wycięte na nowo 14.12 (bez nowych generacji: domknięta klapa sakwy, czysta poświata, białe odblaski i oczka nie są już dziurami) — wgrane przez Studio 36/36, podpięte w `IkonyBizuterii`, wdrożone. Wszystkie numery ładują się w Studio (37/37 razem z gemem).\n- **#25:** ikona Forest Gem (render modelu z Blendera) wgrana i wpisana w kartę pierwszej wygranej ze Strażnikiem Lasu; pakiet Lasu wdrożony.\n- **Wstrzymane:** model kryształu w gnieździe portalu — Karol ma teraz aktywną pracę na pakiecie portalu (`teleport_chmury`, do ok. 20:44). Zrobię po jego pracy albo za jego zgodą.\n- Decyzje z tej samej wiadomości: D-281 (jedna sakwa, pula rośnie z krainami — w pracy), #11 zamknięte (Karol: celowo), #3b w pracy, #10 do ustalenia.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T17:58:24+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/shared/IkonyBizuterii.luau",
+   "etykieta": "Ikony biżuterii"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
