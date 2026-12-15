@@ -163,6 +163,9 @@ local function egzemplarzOkna(e: any): any
 	-- D-269: broń z kuźni — ocena obrażeń mnoży cały cios, a przedział ciosu ma własny rozrzut
 	egz.rozrzut = tonumber(e.rozrzut)
 	egz.mnoznikCiosu = tonumber(e.mnoznikCiosu)
+	-- D-277: cena sprzedaży w Rybkach (liczy serwer) i czy sprzedaż wymaga potwierdzenia — tylko do podglądu
+	egz.cena = tonumber(e.cena)
+	egz.potwierdz = e.potwierdz == true
 	return egz
 end
 

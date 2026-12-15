@@ -50,6 +50,8 @@ export type Definicja = {
 	oceny: { [string]: string }?,
 	plusy: { [string]: number }?,
 	bizuteria: boolean?,
+	potwierdz: boolean?, -- sprzedaż wymaga potwierdzenia (serwer: Epic+, zaklęcie, ocena S+, plus biżuterii)
+	cena: number?, -- cena sprzedaży w Rybkach od serwera kuźni / biżuterii (D-277, MULTI SELL w EQ)
 }
 
 local Stan = {}
@@ -186,6 +188,7 @@ function Stan.zKuzni(egz: any, bezZmiany: boolean?): string?
 		staty = staty,
 		bazaId = egz.id,
 		egz = egz,
+		cena = tonumber(egz.cena), -- cena sprzedaży od serwera (D-277), suma w MULTI SELL
 	}
 	if not juzByl or Stan.gdzieJest(uid) == nil then
 		if not Stan.doPlecaka(uid) then
@@ -738,7 +741,7 @@ function Stan.zBizuterii(e: any): boolean
 	local rzadkosc = string.upper(string.sub(r, 1, 1)) .. string.lower(string.sub(r, 2))
 	local ikona = if okIkBiz and type(IkonyBiz) == "table" and IkonyBiz.Przedmioty then IkonyBiz.Przedmioty[e.id] else nil
 	table.sort(podpis)
-	local slad = table.concat(podpis, ",") .. "|" .. tostring(e.plus) .. "|" .. rzadkosc
+	local slad = table.concat(podpis, ",") .. "|" .. tostring(e.plus) .. "|" .. rzadkosc .. "|" .. tostring(e.cena) .. "|" .. tostring(e.potwierdz)
 	local stary = bizuteria[e.uid]
 	bizuteria[e.uid] = {
 		name = tostring(e.nazwa or e.id),
@@ -754,6 +757,8 @@ function Stan.zBizuterii(e: any): boolean
 		oceny = oceny,
 		bazaId = e.id,
 		bizuteria = true,
+		cena = tonumber(e.cena), -- cena sprzedaży od serwera (D-277)
+		potwierdz = if type(e.potwierdz) == "boolean" then e.potwierdz else nil,
 	}
 	;(bizuteria[e.uid] :: any).slad = slad
 	return stary == nil or (stary :: any).slad ~= slad

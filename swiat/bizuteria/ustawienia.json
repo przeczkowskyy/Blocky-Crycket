@@ -6,7 +6,8 @@
   "stan": {
     "kontener": "StanGracza", "danePakietu": "DanePakietu", "wydaj": "WydajZloto", "modyfikatory": "Modyfikatory",
     "pakiet": "bizuteria", "zrodloWydatku": "Bizuteria", "celWydatku": "sakwa", "zrodloModyfikatorow": "bizuteria",
-    "atrybutZlota": "Gold", "atrybutWczytania": "StanGraczaWczytany", "atrybutGotowosci": "SerwerStanuGotowy"
+    "atrybutZlota": "Gold", "atrybutWczytania": "StanGraczaWczytany", "atrybutGotowosci": "SerwerStanuGotowy",
+    "pety": "Pety", "zrodloPrzychodu": "Bizuteria", "celSprzedazy": "sprzedaz_bizuterii"
   },
   "mag": {"_komentarz": "jak enchanter w swiat/kuznia (punkt E sklepu magicznego z bazaru)", "kontener": "MiasteczkoBazar", "grupa": "SklepMagiczny", "czesc": "Podpowiedź E sklep_magiczny", "zapas": [1022.93, 5.1, -737.019], "odlegloscSt": 16},
   "limity": {"odstepS": 0.3, "egzemplarzeMaks": 40, "darmoweMaks": 20},
@@ -30,6 +31,11 @@
     "mnoznikDodatkowej": {"common": 1, "rare": 1, "epic": 1, "legendary": 2, "unique": 2}
   },
   "oceny": {"_komentarz": "kolejność, mnożniki i wagi przy losowaniu biorą się z swiat/kuznia/ustawienia.json (oceny) — jedno źródło z kuźnią"},
+  "sprzedaz": {
+    "_komentarz": "D-277 (Paweł 15.12.2026, cennik B; od razu także biżuteria). Udziały rzadkości, mnożniki ocen, najmniej, potwierdzOd, potwierdzOcenaOd, maksNaRaz, kwotaMaks i teksty bierze dane.py z swiat/kuznia/ustawienia.json (sprzedaz) — jedno źródło. Tu tylko to, co inne niż w kuźni: cena = cena sakwy krainy egzemplarza × udział × średni mnożnik ocen × (1 + procentPlusa × plus); potwierdzenie także od plusa potwierdzPlusOd.",
+    "procentPlusa": 0.1,
+    "potwierdzPlusOd": 1
+  },
   "laczenie": {
     "_komentarz": "duplikat (ta sama sztuka) daje +1 do lepszego egzemplarza (wyższa kraina, potem suma ocen), najwyżej +5; każdy poziom +10% wartości bez oceny (co najmniej +1); po +5 duplikat = połowa ceny jego sakwy w Rybkach (odejmowana od ceny otwarcia)",
     "maks": 5, "procentNaPoziom": 0.1, "zwrotPoMaks": 0.5

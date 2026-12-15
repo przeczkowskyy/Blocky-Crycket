@@ -32,6 +32,8 @@
 	L.rzutStatystyk(…) → { statystyki, oceny, dod? }
 	L.planUlepszenia(D, dane, uid, statystyka, cel) → true, { uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki,
 	  kosztMaks, teraz, potem } | false, powod · L.ulepsz(D, dane, plan, losy) → dane, sukces, przebieg
+	Sprzedaż (D-277): L.cenaSprzedazy(D, e) → Rybki · L.potwierdzSprzedaz(D, e) → bool
+	L.sprzedaz(D, dane, klasa, uidy, potwierdzam, broniKowala) → { dane, sprzedane, odmowy = { [uid] = powód }, suma }
 	L.sprawdzPrzypadki(D, przypadki) → ok, n, zle   (przypadki = moduł DaneKuzniPrzypadki)
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -992,6 +994,117 @@ function L.ulepsz(D, dane, pl, losy)
 		end
 	end
 	return w, false, przebieg
+end
+
+------------------------------------------------------------------ sprzedaż (D-277, Paweł 15.12.2026)
+-- Cennik B: cena = koszt wykucia krainy × udział rzadkości × średni mnożnik ocen statystyk (+ udział ceny zaklęcia
+-- krainy, gdy broń ma zaklęcie), w dół, najmniej D.sprzedaz.najmniej. Liczy tylko serwer (klient nigdy nie wysyła ceny).
+function L.cenaSprzedazy(D, e)
+	local SP = D.sprzedaz
+	local oc = L.ocenyEgzemplarza(D, e)
+	local suma, n = 0, 0
+	for i = 1, #D.statystyki do
+		local o = oc[D.statystyki[i]]
+		if o ~= nil then
+			suma = suma + SP.mnoznikOcen[o]
+			n = n + 1
+		end
+	end
+	local m = if n > 0 then suma / n else 1
+	local cena = D.koszty.wykucie[e.kraina] * SP.udzial[e.rzadkosc] * m
+	if e.zaklecie ~= nil then
+		cena = cena + D.koszty.zaklecie[e.kraina] * SP.udzialZaklecia
+	end
+	return math.max(SP.najmniej, math.floor(cena + 1e-6))
+end
+
+-- czy sprzedaż wymaga potwierdzenia: rzadkość od potwierdzOd (Epic), zaklęcie albo ocena od potwierdzOcenaOd (S)
+function L.potwierdzSprzedaz(D, e)
+	local SP = D.sprzedaz
+	if L.ranga(D, e.rzadkosc) >= L.ranga(D, SP.potwierdzOd) then
+		return true
+	end
+	if e.zaklecie ~= nil then
+		return true
+	end
+	local prog = L.indeksOceny(D, SP.potwierdzOcenaOd)
+	local oc = L.ocenyEgzemplarza(D, e)
+	for i = 1, #D.statystyki do
+		local o = oc[D.statystyki[i]]
+		if o ~= nil and L.indeksOceny(D, o) >= prog then
+			return true
+		end
+	end
+	return false
+end
+
+-- sprzedaż listy egzemplarzy → { dane, sprzedane = { uid }, odmowy = { [uid] = powód }, suma }. Kolejność listy
+-- rozstrzyga: uid ponad maksNaRaz albo ponad kwotaMaks → „za_duzo”. Powody: nie_masz, zalozony, potwierdz (bez
+-- potwierdzam == true), ostatnia_bron (po sprzedaży gracz nie miałby żadnej broni swojej klasy — liczą się egzemplarze
+-- kuźni i broniKowala = bronie klasy w pakiecie kowala). Nie-napisy i powtórzone uid pomija. Licznik uid i odkryte
+-- zostają (uid nie wraca, Index pamięta przedmiot).
+function L.sprzedaz(D, dane, klasa, uidy, potwierdzam, broniKowala)
+	local SP = D.sprzedaz
+	local sprzedane, odmowy, juz = {}, {}, {}
+	local suma, n = 0, 0
+	if type(uidy) ~= "table" then
+		return { dane = kopia(dane), sprzedane = sprzedane, odmowy = odmowy, suma = 0 }
+	end
+	local zostaje = if calkowita(broniKowala, 0) then broniKowala else 0
+	for i = 1, #dane.egzemplarze do
+		local P = D.przedmioty[dane.egzemplarze[i].id]
+		if P.klasa == klasa and P.slot == SP.slotBroni then
+			zostaje = zostaje + 1
+		end
+	end
+	for i = 1, #uidy do
+		local uid = uidy[i]
+		if type(uid) == "string" and not juz[uid] then
+			juz[uid] = true
+			n = n + 1
+			local e = L.egzemplarz(dane, uid)
+			if n > SP.maksNaRaz then
+				odmowy[uid] = "za_duzo"
+			elseif e == nil then
+				odmowy[uid] = "nie_masz"
+			else
+				local P = D.przedmioty[e.id]
+				local bron = P.klasa == klasa and P.slot == SP.slotBroni
+				if dane.zalozone[P.slot] == uid then
+					odmowy[uid] = "zalozony"
+				elseif potwierdzam ~= true and L.potwierdzSprzedaz(D, e) then
+					odmowy[uid] = "potwierdz"
+				elseif bron and zostaje <= 1 then
+					odmowy[uid] = "ostatnia_bron"
+				else
+					local c = L.cenaSprzedazy(D, e)
+					if suma + c > SP.kwotaMaks then
+						odmowy[uid] = "za_duzo"
+					else
+						suma = suma + c
+						sprzedane[#sprzedane + 1] = uid
+						if bron then
+							zostaje = zostaje - 1
+						end
+					end
+				end
+			end
+		end
+	end
+	local zbyte = {}
+	for i = 1, #sprzedane do
+		zbyte[sprzedane[i]] = true
+	end
+	local w = kopia(dane)
+	local lista = {}
+	for i = 1, #w.egzemplarze do
+		local e = w.egzemplarze[i]
+		if not zbyte[e.uid] then
+			lista[#lista + 1] = e
+		end
+	end
+	w.egzemplarze = lista
+	return { dane = w, sprzedane = sprzedane, odmowy = odmowy, suma = suma }
 end
 
 ------------------------------------------------------------------ przypadki wzorcowe (z dane.py, liczone lustrem)

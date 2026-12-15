@@ -730,3 +730,87 @@ def ulepsz(D, dane, pl, losy):
             e["ulepszen"] = e.get("ulepszen", 0) + 1
             return w, True, przebieg
     return w, False, przebieg
+
+
+# ------------------------------------------------------------------------------------------------ sprzedaż (D-277)
+# Paweł 15.12.2026: cennik B — cena = koszt wykucia krainy × udział rzadkości × średni mnożnik ocen statystyk
+# (+ udział ceny zaklęcia krainy, gdy broń ma zaklęcie), w dół, najmniej D.sprzedaz.najmniej. Liczy tylko serwer.
+def cena_sprzedazy(D, e):
+    SP = D["sprzedaz"]
+    oc = oceny_egzemplarza(D, e)
+    suma, n = 0, 0
+    for s in D["statystyki"]:
+        o = oc.get(s)
+        if o is not None:
+            suma = suma + SP["mnoznikOcen"][o]
+            n = n + 1
+    m = suma / n if n > 0 else 1
+    cena = D["koszty"]["wykucie"][e["kraina"]] * SP["udzial"][e["rzadkosc"]] * m
+    if e.get("zaklecie") is not None:
+        cena = cena + D["koszty"]["zaklecie"][e["kraina"]] * SP["udzialZaklecia"]
+    return max(SP["najmniej"], int(math.floor(cena + 1e-6)))
+
+
+def potwierdz_sprzedaz(D, e):
+    """Czy sprzedaż egzemplarza wymaga potwierdzenia gracza: rzadkość od potwierdzOd (Epic), zaklęcie albo
+    ocena którejś statystyki od potwierdzOcenaOd (S)."""
+    SP = D["sprzedaz"]
+    if ranga(D, e["rzadkosc"]) >= ranga(D, SP["potwierdzOd"]):
+        return True
+    if e.get("zaklecie") is not None:
+        return True
+    prog = indeks_oceny(D, SP["potwierdzOcenaOd"])
+    oc = oceny_egzemplarza(D, e)
+    for s in D["statystyki"]:
+        o = oc.get(s)
+        if o is not None and indeks_oceny(D, o) >= prog:
+            return True
+    return False
+
+
+def sprzedaz(D, dane, klasa, uidy, potwierdzam, broni_kowala):
+    """Sprzedaż listy egzemplarzy → {dane, sprzedane = [uid], odmowy = {uid: powód}, suma}. Kolejność listy
+    rozstrzyga: kolejne uid ponad maksNaRaz albo ponad kwotaMaks → „za_duzo”. Powody: nie_masz, zalozony, potwierdz
+    (bez potwierdzam == True), ostatnia_bron (po sprzedaży gracz nie miałby żadnej broni swojej klasy — liczą się
+    egzemplarze kuźni i broni_kowala = bronie klasy w pakiecie kowala). Nie-napisy i powtórzone uid pomija."""
+    SP = D["sprzedaz"]
+    sprzedane, odmowy, juz = [], {}, {}
+    suma, n = 0, 0
+    if not isinstance(uidy, list):
+        return {"dane": kopia(dane), "sprzedane": sprzedane, "odmowy": odmowy, "suma": 0}
+    zostaje = broni_kowala if _calkowita(broni_kowala, 0) else 0
+    for e in dane["egzemplarze"]:
+        P = D["przedmioty"][e["id"]]
+        if P["klasa"] == klasa and P["slot"] == SP["slotBroni"]:
+            zostaje = zostaje + 1
+    for uid in uidy:
+        if isinstance(uid, str) and uid not in juz:
+            juz[uid] = True
+            n = n + 1
+            e = egzemplarz(dane, uid)
+            if n > SP["maksNaRaz"]:
+                odmowy[uid] = "za_duzo"
+            elif e is None:
+                odmowy[uid] = "nie_masz"
+            else:
+                P = D["przedmioty"][e["id"]]
+                bron = P["klasa"] == klasa and P["slot"] == SP["slotBroni"]
+                if dane["zalozone"].get(P["slot"]) == uid:
+                    odmowy[uid] = "zalozony"
+                elif potwierdzam is not True and potwierdz_sprzedaz(D, e):
+                    odmowy[uid] = "potwierdz"
+                elif bron and zostaje <= 1:
+                    odmowy[uid] = "ostatnia_bron"
+                else:
+                    c = cena_sprzedazy(D, e)
+                    if suma + c > SP["kwotaMaks"]:
+                        odmowy[uid] = "za_duzo"
+                    else:
+                        suma = suma + c
+                        sprzedane.append(uid)
+                        if bron:
+                            zostaje = zostaje - 1
+    zbyte = {uid: True for uid in sprzedane}
+    w = kopia(dane)
+    w["egzemplarze"] = [e for e in w["egzemplarze"] if e["uid"] not in zbyte]  # odkryte i licznik uid zostają
+    return {"dane": w, "sprzedane": sprzedane, "odmowy": odmowy, "suma": suma}

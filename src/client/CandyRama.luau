@@ -127,10 +127,14 @@ function CandyRama.licznikRybek(parent: Instance, props: { [string]: any }, naPl
 	end
 	local gracz = Players.LocalPlayer
 	local function odswiez()
+		if licznik:GetAttribute("Recznie") then
+			return -- liczbę prowadzi animacja (np. Rybki lecące po sprzedaży w EQ); po niej atrybut znika i liczba wraca do Gold
+		end
 		local g = gracz:GetAttribute("Gold")
 		liczba.Text = Liczby.skrot(if type(g) == "number" then g else 0)
 	end
 	gracz:GetAttributeChangedSignal("Gold"):Connect(odswiez)
+	licznik:GetAttributeChangedSignal("Recznie"):Connect(odswiez)
 	odswiez()
 	return licznik
 end

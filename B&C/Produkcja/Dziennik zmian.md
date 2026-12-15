@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#23 sprzedaż za Rybki i MULTI SELL w EQ — D-277)
+- **Serwery (druga sesja):** `swiat/kuznia` i `swiat/bizuteria` — akcja `sprzedaj` (cennik B, blokady, potwierdzenie, limit 40 sztuk i 100 000 Rybek), pola `cena` i `potwierdz` w widokach, polecenie testowe kuźni `daj_przedmiot`; `swiat/stan_gracza` — źródła przychodu `Kuznia` i `Bizuteria` (w Studio podmieniony tylko moduł `DaneStanu`). Testy: kuźnia 23, biżuteria 19, stan gracza 62, poradnik 18.
+- **Okno EQ:** `src/client/SprzedazEQ.luau` (nowy) — MULTI SELL, czerwony X, suma Rybek, SELL / CONFIRM / CANCEL, lot Rybek do licznika; `EquipmentPanelClient.client.luau` (tryb zaznaczania zamiast przeciągania, SELL w menu kołowym z ceną), `EkwipunekStan.luau` (`cena`, `potwierdz`), `CandyRama.luau` (licznik Rybek prowadzony przez animację), `KuzniaSerwer.luau`.
+- **Wdrożone w Studio** (Edit, wszystko porównane z HEAD przed nadpisaniem) i sprawdzone w Play: sprzedaż 2 sztuk za 45 Rybek, CONFIRM, CANCEL, menu kołowe.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#23 odhaczone), [[Sprzedaż przedmiotów — cennik (propozycja)]] (stan implementacji), [[Zadania]].
+
 ## 2026-12-15 noc · Claude Code u Karola (publikacja wersji 1325: pusty start, szczęście do pierwszej broni)
 - **Szczęście początkującego do pierwszej broni** (`swiat/stan_gracza`, zastrzeżenie agenta wg D-114 do pustego startu): przy pustym zestawie startowym gracz bez poradnika po pierwszej wygranej tracił szczęście i bez broni wygrywał ze slime'em 2. poziomu tylko 7–28% walk. Teraz wzmocnienie trwa, dopóki gracz nie ma broni ze źródła sprzętu (kowal, kuźnia); flaga `poczatek.do_pierwszej_broni` w `dane.py`, warunek w `SerwerStanu.server.luau` (`listaModow`), test 8r w `test_stanu.py` (62/62).
 - **Dane walki Bagna i Dżungli** przeliczone po zmianie drzewka Pawła (D-276) i wdrożone. Pułapka: `generuj_dane.py --sprawdz` porównuje bajty, więc przywrócenie pliku przez git (inne końce linii) daje „NIEAKTUALNE”; trzeba uruchomić generator jeszcze raz.

@@ -26,6 +26,17 @@
 		InvokeServer("ulepsz", uid, statystyka, ocenaDocelowa) → { ok, sukces, przebieg = { { z, na, szansa, los,
 		                                   trafiona } }, koszt, rybki, przedmiot } | odmowa (D-245: oceny F–SSS na kole;
 		                                   pudło niczego nie zabiera poza Rybkami za odbyte rolki)
+		InvokeServer("sprzedaj", uidy, potwierdzam?) → { ok, zloto, sprzedane = { uid }, odmowy = { [uid] = powod }, tekst?,
+		                                   rybki? } — D-277 (Paweł 15.12.2026): sprzedaż wielu egzemplarzy naraz, w dowolnym
+		                                   miejscu; cenę liczy serwer (L.cenaSprzedazy — to samo pole `cena` ma każdy egzemplarz
+		                                   w widokach), ok = true, gdy poszła co najmniej jedna sztuka. Powody: nie_masz,
+		                                   zalozony, potwierdz (Epic+, zaklęcie albo ocena S+ bez potwierdzam == true),
+		                                   ostatnia_bron (po sprzedaży gracz nie miałby żadnej broni swojej klasy — kuźnia +
+		                                   pakiet kowala), za_duzo (ponad D.sprzedaz.maksNaRaz uid albo kwotaMaks), zajety,
+		                                   za_szybko, nieczynna, zle_argumenty, blad. Odmowa całego żądania ma ten sam kształt
+		                                   (każdy uid z listy dostaje powód). Kolejność: zapis profilu bez egzemplarzy →
+		                                   Rybki przez StanGracza/Sygnaly/Pety("przychod", źródło D.stan.zrodloPrzychodu) →
+		                                   gdy przychód się nie uda, stara tabela wraca do profilu i odmowa „nieczynna”.
 		odmowa = { ok = false, powod, tekst }. Klient wysyła tylko akcję, krainę, slot, wsad { [idSkładnika] = ile } albo
 		uid — rzadkość, przedmiot i statystyki losuje serwer (Random serwera, logika LogikaKuzni). Limit 1 zapytanie na
 		D.limity.odstepS s; „wykuj” tylko przy kowalu (≤ D.limity.odlegloscSt st od punktu E kuźni kowala).
@@ -43,7 +54,8 @@
 	Sygnaly/SterowanieSerwera (BindableFunction, haczyki testowe — tylko Studio): "zgodnosc" · "stan", gracz ·
 		"daj_skladniki", gracz, wsad · "daj_tokeny", gracz, kraina, n · "wykuj_ziarno", gracz, ziarno, kraina, slot, wsad ·
 		"lup", gracz, gatunek, wynik · "zaloz" / "zdejmij", gracz, uid · "mod", gracz ·
-		"zaklnij_ziarno", gracz, ziarno, uid (bez sprawdzania odległości) · "enchanter", gracz (widok enchantera).
+		"zaklnij_ziarno", gracz, ziarno, uid (bez sprawdzania odległości) · "enchanter", gracz (widok enchantera) ·
+		"daj_przedmiot", gracz, id, rzadkosc, kraina, ziarno? (egzemplarz do prób sprzedaży, bez kosztów).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -109,7 +121,8 @@ local stany = {}   -- [gracz] = { dane, zajety, kolejka, modNapis }
 local ostatnie = {}
 local ostatnieE = {}
 local liczniki = { LicznikWykuc = 0, LicznikSkladnikow = 0, LicznikOdmow = 0, LicznikZalozen = 0, LicznikZaklec = 0,
-	LicznikScenek = 0, LicznikUlepszen = 0, LicznikPudel = 0, LicznikRolek = 0 }
+	LicznikScenek = 0, LicznikUlepszen = 0, LicznikPudel = 0, LicznikRolek = 0, LicznikSprzedazy = 0,
+	SprzedanychPrzedmiotow = 0 }
 
 local function dolicz(nazwa, ile)
 	liczniki[nazwa] = (liczniki[nazwa] or 0) + (ile or 1) -- licznik spoza listy nie może wywrócić płatnej akcji
@@ -447,7 +460,10 @@ local function widokEgzemplarza(st, e)
 	return { uid = e.uid, id = e.id, nazwa = Pd.nazwa, slot = Pd.slot, kraina = e.kraina, rzadkosc = e.rzadkosc,
 		statystyki = L.kopia(e.statystyki), zaklecie = widokZaklecia(e.zaklecie), ikona = ikona(e.id), poziom = Pd.poziom,
 		kiedy = e.kiedy, zalozony = st.dane.zalozone[Pd.slot] == e.uid, ulepszen = e.ulepszen or 0, mnoznik = e.mnoznik or 1,
-		oceny = L.ocenyEgzemplarza(D, e), rozrzut = e.rozrzut, mnoznikCiosu = mnoznikCiosu(e) }
+		oceny = L.ocenyEgzemplarza(D, e), rozrzut = e.rozrzut, mnoznikCiosu = mnoznikCiosu(e),
+		-- D-277: cena sprzedaży w Rybkach (liczy serwer; klient tylko sumuje do podglądu) i czy sprzedaż wymaga
+		-- potwierdzenia (bez potwierdzam == true serwer odmówi powodem „potwierdz”)
+		cena = L.cenaSprzedazy(D, e), potwierdz = L.potwierdzSprzedaz(D, e) }
 end
 
 local function widokEnchantera(gracz, st)
@@ -515,6 +531,8 @@ local function widok(gracz, st)
 		koszty = L.kopia(D.koszty.wykucie), tabelaSzans = tabela, gwarancja = L.gwarancja(D, st.dane),
 		unique = L.kopia(D.szanse.unique), mnoznikNizszejKrainy = D.mnoznikNizszejKrainy, krainy = krainy,
 		egzemplarze = egzemplarze, zalozone = L.kopia(st.dane.zalozone),
+		sprzedaz = { maksNaRaz = D.sprzedaz.maksNaRaz, potwierdzOd = D.sprzedaz.potwierdzOd,
+			potwierdzOcenaOd = D.sprzedaz.potwierdzOcenaOd },
 	}
 end
 
@@ -786,7 +804,126 @@ local function napisOk(v, maks)
 	return type(v) == "string" and #v >= 1 and #v <= maks
 end
 
-local AKCJE = { stan = true, szanse = true, wykuj = true, zaloz = true, zdejmij = true, ulepszenie = true, ulepsz = true }
+------------------------------------------------------------------ sprzedaż (D-277, Paweł 15.12.2026)
+local SP = D.sprzedaz
+
+-- bronie klasy gracza w pakiecie kowala (tylko odczyt, jak kowalSloty); bez kowala albo jego profilu — 0, czyli
+-- ostrożniej: kuźnia nie sprzeda swojej ostatniej broni klasy, choć kowal mógłby mieć jeszcze jakąś
+local function broniKowala(gracz, klasa)
+	local kw = kowal()
+	if not kw then
+		return 0
+	end
+	local ok, v = wolaj(sygnalStanu(S.danePakietu), "czytaj", gracz, K.pakiet)
+	if not ok then
+		return 0
+	end
+	local okC, dane = pcall(kw.LK.czyste, kw.DK, v)
+	if not okC or type(dane) ~= "table" or type(dane.przedmioty) ~= "table" then
+		return 0
+	end
+	local n = 0
+	for id in dane.przedmioty do
+		local Pk = kw.DK.przedmioty[id]
+		if type(Pk) == "table" and Pk.klasa == klasa and Pk.slot == SP.slotBroni then
+			n += 1
+		end
+	end
+	return n
+end
+
+-- lista uid od klienta → napisy 1..16 znaków w kolejności (inne pozycje odpadają); nil = nie lista albo absurdalnie
+-- długa (wtedy całe żądanie „za_duzo”)
+local function listaUid(uidy)
+	if type(uidy) ~= "table" then
+		return nil
+	end
+	local w, n = {}, 0
+	for _, u in uidy do
+		n += 1
+		if n > 4 * SP.maksNaRaz then
+			return nil
+		end
+		if type(u) == "string" and #u >= 1 and #u <= 16 then
+			w[#w + 1] = u
+		end
+	end
+	return w
+end
+
+local function tekstSprzedazy(powod)
+	return SP.teksty[powod] or T[powod] or T.blad
+end
+
+-- odmowa całego żądania w kształcie odpowiedzi sprzedaży: każdy uid z listy dostaje ten sam powód
+local function formaSprzedazy(w, uidy)
+	local odmowy = {}
+	for _, u in listaUid(uidy) or {} do
+		odmowy[u] = w.powod
+	end
+	w.zloto = 0
+	w.sprzedane = {}
+	w.odmowy = odmowy
+	w.tekst = tekstSprzedazy(w.powod)
+	return w
+end
+
+local function pierwszaOdmowa(uidy, odmowy)
+	for _, u in uidy do
+		if odmowy[u] ~= nil then
+			return odmowy[u]
+		end
+	end
+	return nil
+end
+
+-- sprzedaż: L.sprzedaz (blokady, ceny, nowa tabela) → zapis profilu bez egzemplarzy → Rybki przez StanGracza
+-- (Pety „przychod”) → gdy przychód się nie uda, stara tabela wraca do profilu. Sprzedany egzemplarz nigdy nie jest
+-- założony, więc wpis Modyfikatory i premie setów się nie zmieniają.
+local function sprzedaj(gracz, st, uidy, potwierdzam)
+	local klasa = klasaGracza(gracz)
+	local w = L.sprzedaz(D, st.dane, klasa, uidy, potwierdzam, broniKowala(gracz, klasa))
+	if #w.sprzedane == 0 then
+		local powod = pierwszaOdmowa(uidy, w.odmowy) or "nie_masz"
+		dolicz("LicznikOdmow")
+		return { ok = false, powod = powod, tekst = tekstSprzedazy(powod), zloto = 0, sprzedane = {}, odmowy = w.odmowy }
+	end
+	local function cofnij(powod, dodatki)
+		local odmowy = w.odmowy
+		for _, u in w.sprzedane do
+			odmowy[u] = powod
+		end
+		dolicz("LicznikOdmow")
+		local o = { ok = false, powod = powod, tekst = tekstSprzedazy(powod), zloto = 0, sprzedane = {}, odmowy = odmowy }
+		for k, v in dodatki or {} do
+			o[k] = v
+		end
+		return o
+	end
+	local stare = st.dane
+	if not zapisz(gracz, st, w.dane) then
+		return cofnij("blad")
+	end
+	local okP, p = wolaj(sygnalStanu(S.pety), "przychod", gracz, { ile = w.suma, zrodlo = S.zrodloPrzychodu,
+		cel = S.celSprzedazy })
+	if not okP or type(p) ~= "table" or p.ok ~= true then
+		-- Rybki nie doszły: egzemplarze wracają do profilu (zapis starej tabeli)
+		if not zapisz(gracz, st, stare) then
+			warn(P .. string.format("%s: Rybki za sprzedaż (%d) nie doszły i nie udało się przywrócić %d egzemplarzy",
+				gracz.Name, w.suma, #w.sprzedane))
+		end
+		return cofnij("nieczynna", { powodStanu = if type(p) == "table" then p.powod else nil })
+	end
+	dolicz("LicznikSprzedazy")
+	dolicz("SprzedanychPrzedmiotow", #w.sprzedane)
+	kontener:SetAttribute("OstatniaSprzedaz", string.format("%s:%d szt.:+%d", gracz.Name, #w.sprzedane, w.suma))
+	local powod = pierwszaOdmowa(uidy, w.odmowy)
+	return { ok = true, zloto = w.suma, sprzedane = w.sprzedane, odmowy = w.odmowy,
+		tekst = if powod ~= nil then tekstSprzedazy(powod) else nil, rybki = p.zloto }
+end
+
+local AKCJE = { stan = true, szanse = true, wykuj = true, zaloz = true, zdejmij = true, ulepszenie = true, ulepsz = true,
+	sprzedaj = true }
 
 local function prosba(gracz, akcja, a, b, c)
 	local zegar = os.clock()
@@ -877,6 +1014,26 @@ local function prosba(gracz, akcja, a, b, c)
 			return odmowa("blad")
 		end
 		return w
+	elseif akcja == "sprzedaj" then
+		-- (uidy, potwierdzam?) — nic więcej; cena i blokady tylko z profilu; sprzedaż w dowolnym miejscu (D-197)
+		if c ~= nil or (b ~= nil and type(b) ~= "boolean") then
+			return odmowa("zle_argumenty")
+		end
+		local uidy = listaUid(a)
+		if uidy == nil then
+			return odmowa(if type(a) == "table" then "za_duzo" else "zle_argumenty")
+		end
+		if #uidy == 0 then
+			return odmowa("zle_argumenty")
+		end
+		st.zajety = true
+		local ok, w = pcall(sprzedaj, gracz, st, uidy, b == true)
+		zwolnij(gracz, st)
+		if not ok then
+			warn(P .. "sprzedaj: " .. tostring(w))
+			return odmowa("blad")
+		end
+		return w
 	end
 	if not napisOk(a, 16) then
 		return odmowa("nie_zalozony")
@@ -886,11 +1043,18 @@ end
 
 rf.OnServerInvoke = function(gracz, akcja, a, b, c)
 	local ok, w = pcall(prosba, gracz, akcja, a, b, c)
-	if ok then
-		return w
+	if not ok then
+		warn(P .. "Kuznia: " .. tostring(w))
+		w = { ok = false, powod = "blad", tekst = T.blad }
 	end
-	warn(P .. "Kuznia: " .. tostring(w))
-	return { ok = false, powod = "blad", tekst = T.blad }
+	-- sprzedaż: każda odmowa (za_szybko, zajety, nieczynna, zle_argumenty …) w kształcie odpowiedzi sprzedaży
+	if akcja == "sprzedaj" and type(w) == "table" and w.ok ~= true and w.odmowy == nil then
+		local okF, f = pcall(formaSprzedazy, w, a)
+		if okF then
+			w = f
+		end
+	end
+	return w
 end
 
 -- Enchanter: osobny limit zapytań (okno woła „stan” obu funkcji naraz), ta sama blokada „zajety” co kuźnia
@@ -1079,6 +1243,32 @@ sterowanie.OnInvoke = function(polecenie, gracz, a, b, c, d)
 		return if ok then w else { ok = false, powod = "blad", tekst = tostring(w) }
 	elseif polecenie == "enchanter" then
 		return widokEnchantera(gracz, st)
+	elseif polecenie == "daj_przedmiot" then
+		-- (gracz, id, rzadkosc, kraina, ziarno?) — egzemplarz do prób sprzedaży (D-277): bez Rybek, składników i tokenu;
+		-- statystyki i oceny jak przy wykuciu (L.rzutStatystyk), losy z ziarna (domyślnie 1)
+		if type(a) ~= "string" or D.przedmioty[a] == nil or type(b) ~= "string" or D.rzadkosci[b] == nil
+			or type(c) ~= "string" or D.krainy[c] == nil or (d ~= nil and type(d) ~= "number") then
+			return { ok = false, powod = "zle_argumenty" }
+		end
+		if #st.dane.egzemplarze >= D.egzemplarzeMaks then
+			return { ok = false, powod = "pelno" }
+		end
+		local r = Random.new(d or 1)
+		local losy = {}
+		for i = 1, 5 + 2 * #D.statystyki do
+			losy[i] = r:NextNumber()
+		end
+		local rz = L.rzutStatystyk(D, a, b, c, losy)
+		local w = L.kopia(st.dane)
+		local e = { uid = "K" .. tostring(w.nastepny), id = a, rzadkosc = b, kraina = c, kiedy = os.time(),
+			statystyki = rz.statystyki, oceny = rz.oceny, dod = rz.dod, bazy = rz.bazy, rozrzut = rz.rozrzut }
+		w.nastepny += 1
+		table.insert(w.egzemplarze, e)
+		w.odkryte[a] = true
+		if not zapisz(gracz, st, w) then
+			return { ok = false, powod = "blad" }
+		end
+		return { ok = true, przedmiot = widokEgzemplarza(st, e) }
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end

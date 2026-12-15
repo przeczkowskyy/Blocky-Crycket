@@ -540,6 +540,205 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(LK.czyste(D, d3)["egzemplarze"][0]["zaklecie"], z2)
 
 
+# ------------------------------------------------------------------------------------------------ 5. sprzedaż (D-277)
+def _egz(pid, r, kraina, ocena="F", uid="T1", zaklecie=None):
+    """Egzemplarz testowy: statystyki z bazy przedmiotu, każda z tą samą oceną."""
+    P = D["przedmioty"][pid]
+    st = {s: 1 for s in D["statystyki"] if P["baza"].get(s)}
+    e = {"uid": uid, "id": pid, "rzadkosc": r, "kraina": kraina, "kiedy": 0, "statystyki": st,
+         "oceny": {s: ocena for s in st}}
+    if zaklecie:
+        e["zaklecie"] = {"id": "trucizna", "rzadkosc": "common"}
+    return e
+
+
+class TestSprzedazy(unittest.TestCase):
+    SP = D["sprzedaz"]
+
+    def test_5a_cennik_b(self):
+        """Ceny przy ocenie F z notatki (wariant B) i skrajne: Legendary Dżungla SSS 972, Unique Dżungla SSS z zaklęciem."""
+        pid = D["pule"]["wojownik"]["Weapon"]["las"][0]
+        tabela = {"las": [15, 25, 50, 120, 200], "bagno": [37, 62, 125, 300, 500], "dzungla": [67, 112, 225, 540, 900]}
+        for kr, ceny in tabela.items():
+            for r, c in zip(D["rzadkosci"]["kolejnosc"], ceny):
+                self.assertEqual(LK.cena_sprzedazy(D, _egz(pid, r, kr)), c, (kr, r))
+        self.assertEqual(LK.cena_sprzedazy(D, _egz(pid, "legendary", "dzungla", "SSS")), 972)
+        self.assertEqual(LK.cena_sprzedazy(D, _egz(pid, "unique", "dzungla", "SSS", zaklecie=True)), 1690)
+        self.assertEqual(LK.cena_sprzedazy(D, _egz(pid, "common", "las", zaklecie=True)), 30)        # 15 + 10% ze 150
+        # średnia z ocen: dwie statystyki F i SSS → (1 + 1,8) / 2 = 1,4
+        e = _egz(pid, "rare", "bagno")
+        e["statystyki"] = {"bron": 5, "Luck": 2}
+        e["oceny"] = {"bron": "F", "Luck": "SSS"}
+        self.assertEqual(LK.cena_sprzedazy(D, e), math.floor(250 * 0.25 * 1.4))
+        # najtańszy i najdroższy przedmiot w puli: zawsze ≥ 1 i ≤ kwotaMaks / maksNaRaz (40 naraz mieści się w limicie)
+        najw = max(LK.cena_sprzedazy(D, _egz(pid, r, k, "SSS", zaklecie=True)) for r in D["rzadkosci"]["kolejnosc"]
+                   for k in D["kolejnoscKrain"])
+        self.assertLessEqual(najw * self.SP["maksNaRaz"], self.SP["kwotaMaks"])
+        self.assertGreaterEqual(min(LK.cena_sprzedazy(D, _egz(p_, "common", "las")) for p_ in D["przedmioty"]), 1)
+
+    def _oczekiwany_zwrot(self, L):
+        """Średnia cena sprzedaży wykucia przy szczęściu L ÷ koszt wykucia (ten sam dla każdej krainy, bez zaklęcia)."""
+        K = D["oceny"]["kolejnosc"]
+        W = D["oceny"]["wagiWykucia"]
+        em = sum(W[o] * self.SP["mnoznikOcen"][o] for o in K) / sum(W[o] for o in K)
+        sz = LK.szanse_z_tabeli(D, L)
+        return sum(sz[r] / 100 * self.SP["udzial"][r] for r in D["rzadkosci"]["kolejnosc"]) * em
+
+    def test_5b_zwrot_mniejszy_niz_koszt(self):
+        """Paweł: wykucie i sprzedaż zawsze tracą Rybki — dla każdego wiersza tabeli szczęścia (i z Unique od progu)."""
+        T = D["szanse"]["tabela"]
+        progi = sorted({w[0] for w in T} | {D["szanse"]["unique"]["od"], 0, 1000})
+        zwroty = {L: self._oczekiwany_zwrot(L) for L in progi}
+        for L, z in zwroty.items():
+            self.assertLess(z, 0.7, (L, z))                     # z zapasem: najlepszy wsad ok. 51% (notatka)
+        self.assertAlmostEqual(zwroty[T[-1][0]], 0.51, delta=0.03)
+        # losowo przez prawdziwe wykucie (L.rzut_statystyk z ocenami i statystyką dodatkową) — zgodnie ze wzorem
+        los = random.Random(277)
+        for L in (T[0][0], T[-1][0]):
+            sz = LK.szanse_z_tabeli(D, L)
+            suma, n = 0, 3000
+            for _ in range(n):
+                r = LK.losuj_rzadkosc(D, sz, los.random())
+                kr = los.choice(D["kolejnoscKrain"])
+                pula = [p_ for p_ in D["pule"]["wojownik"]["Chest"][kr]]
+                pid = LK.pula_rzadkosci(D, pula, r)[0] if LK.pula_rzadkosci(D, pula, r) else pula[0]
+                rz = LK.rzut_statystyk(D, pid, r, kr, [los.random() for _ in range(5 + 2 * len(D["statystyki"]))])
+                e = {"uid": "X", "id": pid, "rzadkosc": r, "kraina": kr, "kiedy": 0, **rz}
+                suma += LK.cena_sprzedazy(D, e) / D["koszty"]["wykucie"][kr]
+            self.assertLess(suma / n, 1)
+            self.assertAlmostEqual(suma / n, zwroty[L], delta=0.04, msg=L)
+
+    def test_5c_kolo_ocen_sie_nie_zwraca(self):
+        """Podniesienie jednej statystyki o stopień dodaje do ceny mniej niż średni koszt tej rolki (koszt ÷ szansa),
+        nawet przy jednej statystyce i Unique."""
+        G = D["oceny"]
+        K = G["kolejnosc"]
+        for kr in D["kolejnoscKrain"]:
+            for r in D["rzadkosci"]["kolejnosc"]:
+                for i in range(len(K) - 1):
+                    przyrost = D["koszty"]["wykucie"][kr] * self.SP["udzial"][r] * (
+                        self.SP["mnoznikOcen"][K[i + 1]] - self.SP["mnoznikOcen"][K[i]])
+                    koszt = G["kosztRolki"][kr] / G["szansaAwansu"][K[i]]
+                    self.assertLess(przyrost, koszt, (kr, r, K[i]))
+
+    def test_5d_blokady(self):
+        kl = "wojownik"
+        bronie = D["pule"][kl]["Weapon"]["las"]
+        zbroja = D["pule"][kl]["Chest"]["las"][0]
+        dane = LK.nowe(D)
+        dane["egzemplarze"] = [_egz(bronie[0], "common", "las", uid="W1"), _egz(bronie[0], "rare", "las", uid="W2"),
+                               _egz(zbroja, "common", "las", uid="A1"), _egz(zbroja, "epic", "bagno", uid="A2"),
+                               _egz(zbroja, "common", "las", "S", uid="A3"), _egz(bronie[0], "common", "las", uid="W3",
+                                                                                 zaklecie=True)]
+        dane["zalozone"] = {"Chest": "A1"}
+        dane["odkryte"] = {bronie[0]: True}
+        dane["nastepny"] = 9
+        w = LK.sprzedaz(D, dane, kl, ["A1", "A2", "A3", "W3", "K9", 7, "W1", "W1"], False, 0)
+        self.assertEqual(w["odmowy"], {"A1": "zalozony", "A2": "potwierdz", "A3": "potwierdz", "W3": "potwierdz",
+                                       "K9": "nie_masz"})
+        self.assertEqual(w["sprzedane"], ["W1"])
+        self.assertEqual(w["suma"], 15)
+        self.assertEqual([e["uid"] for e in w["dane"]["egzemplarze"]], ["W2", "A1", "A2", "A3", "W3"])
+        self.assertEqual((w["dane"]["odkryte"], w["dane"]["nastepny"]), (dane["odkryte"], 9))
+        self.assertEqual(len(dane["egzemplarze"]), 6)                                   # wejście nietknięte
+        # ostatnia broń klasy: trzy bronie, kowal nic → trzecia zostaje; kowal ma broń → wszystkie idą
+        w = LK.sprzedaz(D, dane, kl, ["W1", "W2", "W3"], True, 0)
+        self.assertEqual((w["sprzedane"], w["odmowy"]), (["W1", "W2"], {"W3": "ostatnia_bron"}))
+        w = LK.sprzedaz(D, dane, kl, ["W1", "W2", "W3"], True, 1)
+        self.assertEqual((w["sprzedane"], w["odmowy"]), (["W1", "W2", "W3"], {}))
+        self.assertEqual(w["suma"], 15 + 25 + 30)
+        # cudza klasa: bronie innej klasy nie blokują
+        self.assertEqual(LK.sprzedaz(D, dane, "mag", ["W1", "W2", "W3"], True, 0)["odmowy"], {})
+        # założona broń zostaje, więc ostatnia z plecaka może iść
+        d2 = dict(dane, zalozone={"Weapon": "W2"})
+        w = LK.sprzedaz(D, d2, kl, ["W1", "W3", "W2"], True, 0)
+        self.assertEqual((w["sprzedane"], w["odmowy"]), (["W1", "W3"], {"W2": "zalozony"}))
+        # limit uid na wywołanie i kwota
+        uidy = ["X%d" % i for i in range(self.SP["maksNaRaz"])] + ["W1"]
+        w = LK.sprzedaz(D, dane, kl, uidy, True, 1)
+        self.assertEqual(w["odmowy"]["W1"], "za_duzo")
+        self.assertEqual(w["sprzedane"], [])
+        Dk = dict(D, sprzedaz=dict(self.SP, kwotaMaks=40))
+        w = LK.sprzedaz(Dk, dane, kl, ["W1", "W2", "A1"], True, 1)          # 15 + 25 = 40, A1 założony
+        self.assertEqual((w["sprzedane"], w["suma"]), (["W1", "W2"], 40))
+        w = LK.sprzedaz(Dk, dane, kl, ["W2", "W3", "W1"], True, 1)           # 25 + 30 > 40 → W3 za_duzo, W1 jeszcze się mieści
+        self.assertEqual((w["sprzedane"], w["odmowy"], w["suma"]), (["W2", "W1"], {"W3": "za_duzo"}, 40))
+        self.assertEqual(LK.sprzedaz(D, dane, kl, "W1", True, 0)["sprzedane"], [])
+        # potwierdzenie: Epic+, zaklęcie, ocena od S — a ocena A i Rare bez zaklęcia nie
+        self.assertTrue(LK.potwierdz_sprzedaz(D, _egz(zbroja, "epic", "las")))
+        self.assertTrue(LK.potwierdz_sprzedaz(D, _egz(zbroja, "common", "las", "S")))
+        self.assertTrue(LK.potwierdz_sprzedaz(D, _egz(bronie[0], "common", "las", zaklecie=True)))
+        self.assertFalse(LK.potwierdz_sprzedaz(D, _egz(zbroja, "rare", "dzungla", "A")))
+
+    def test_5e_serwer_i_stan(self):
+        """Serwer: cena tylko z profilu, zapis bez egzemplarzy przed przychodem, przywrócenie przy odmowie przychodu;
+        źródło przychodu zarejestrowane w stanie gracza, kwotaMaks w jego limicie."""
+        s = czytaj(ZRODLA, "SerwerKuzni.server.luau")
+        f = s[s.index("local function sprzedaj("):s.index("local AKCJE")]
+        self.assertLess(f.index("L.sprzedaz("), f.index("zapisz(gracz, st, w.dane)"))
+        self.assertLess(f.index("zapisz(gracz, st, w.dane)"), f.index('"przychod"'))
+        self.assertLess(f.index('"przychod"'), f.index("zapisz(gracz, st, stare)"))
+        self.assertIn("cena = L.cenaSprzedazy(D, e)", s)
+        p_ = s[s.index('elseif akcja == "sprzedaj" then'):]
+        self.assertLess(p_.index("st.zajety = true"), p_.index("pcall(sprzedaj"))
+        self.assertLess(p_.index("pcall(sprzedaj"), p_.index("zwolnij(gracz, st)"))
+        self.assertNotRegex(f, r"\b[abc]\.cena\b")
+        zs = czytaj(STAN, "dane.py")
+        przychody = re.search(r"^PAKIETY_PRZYCHODOW = (\[[^\]]*\])", zs, re.M).group(1)
+        self.assertIn('"%s"' % D["stan"]["zrodloPrzychodu"], przychody)
+        self.assertEqual(D["stan"]["zrodloPrzychodu"], D["kontener"])
+        limit = int(re.search(r'"przychody": \{"zrodla": list\(PAKIETY_PRZYCHODOW\), "kwota_maks": (\d+)\}', zs).group(1))
+        self.assertLessEqual(self.SP["kwotaMaks"], limit)
+        self.assertIn('zrodla = { "PetyProba", "Kuznia", "Bizuteria" }', czytaj(STAN, "zrodla", "DaneStanu.luau"))
+        for powod in ("nie_masz", "zalozony", "potwierdz", "ostatnia_bron", "za_duzo", "zajety", "nieczynna"):
+            self.assertIn(powod, self.SP["teksty"])
+
+
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
+class TestLustraSprzedazy(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sw, cls.Dl, cls.Ll, cls.Pl = luau_logika()
+
+    def wolaj(self, nazwa, *argi):
+        w = self.sw.wolaj(self.Ll.get(nazwa), *[a if isinstance(a, LM.Tabela) else LM.do_luau(a) for a in argi])
+        return [LM.z_luau(x) for x in w]
+
+    def test_5f_losowo(self):
+        los = random.Random(2770)
+        klasy = sorted(D["pule"])
+        pids = sorted(D["przedmioty"])
+        K = D["oceny"]["kolejnosc"]
+
+        def norm(v):
+            return json.loads(json.dumps(v))
+        for i in range(120):
+            dane = LK.nowe(D)
+            for j in range(los.randint(1, 8)):
+                pid = los.choice(pids)
+                e = _egz(pid, los.choice(D["rzadkosci"]["kolejnosc"]), los.choice(D["kolejnoscKrain"]), uid="K%d" % j,
+                         zaklecie=los.random() < 0.2)
+                e["oceny"] = {s: los.choice(K) for s in e["statystyki"]}
+                if los.random() < 0.2:
+                    del e["oceny"]                                           # egzemplarz sprzed ocen
+                dane["egzemplarze"].append(e)
+            for e in dane["egzemplarze"]:
+                if los.random() < 0.3:
+                    dane["zalozone"][D["przedmioty"][e["id"]]["slot"]] = e["uid"]
+            uidy = [los.choice(["K0", "K1", "K2", "K3", "K4", "K5", "K6", "K7", "K9", 5]) for _ in range(los.randint(0, 9))]
+            if i % 10 == 0:
+                uidy = ["X%d" % n for n in range(D["sprzedaz"]["maksNaRaz"] - 1)] + uidy
+            kl = los.choice(klasy + ["inna"])
+            pot = los.choice([True, False, None])
+            bk = los.choice([0, 1, 2, None])
+            py = LK.sprzedaz(D, dane, kl, uidy, pot, bk)
+            lu = self.wolaj("sprzedaz", self.Dl, dane, kl, uidy, pot, bk)[0]
+            self.assertTrue(rowne(norm(py), lu), (i, py, lu))
+            for e in dane["egzemplarze"]:
+                self.assertEqual(LK.cena_sprzedazy(D, e), self.wolaj("cenaSprzedazy", self.Dl, e)[0])
+                self.assertEqual(LK.potwierdz_sprzedaz(D, e), self.wolaj("potwierdzSprzedaz", self.Dl, e)[0])
+
+
 if __name__ == "__main__":
     for strumien in (sys.stdout, sys.stderr):
         if hasattr(strumien, "reconfigure"):

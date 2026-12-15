@@ -444,6 +444,8 @@ local function set(slot, id)
 	end
 end
 
+local sprzedaz: any = nil -- MULTI SELL (SprzedazEQ, D-277): tworzony przy liczniku Rybek niżej
+
 local function render(slot)
 	local id = get(slot)
 	Stan.rysujIkone(slot.Icon, id)
@@ -457,6 +459,9 @@ local function render(slot)
 	local cover = slot:FindFirstChild("Cover")
 	if cover then
 		cover.Visible = id ~= nil
+	end
+	if sprzedaz then
+		sprzedaz.rysujSlot(slot, id) -- czerwony X zaznaczonych do sprzedaży
 	end
 end
 local function renderAll()
@@ -668,6 +673,13 @@ UIS.InputBegan:Connect(function(input)
 	end
 	local pos = screenPos(input)
 	local s = slotAt(pos)
+	-- tryb MULTI SELL: klik zaznacza / odznacza przedmiot, bez przeciągania i dwukliku
+	if sprzedaz and sprzedaz.aktywny() then
+		if s then
+			sprzedaz.klik(s)
+		end
+		return
+	end
 	if s and get(s) then
 		drag = { from = s, start = pos }
 	end
@@ -844,10 +856,20 @@ do
 	local CandyRama = require(script.Parent:WaitForChild("CandyRama")) :: any
 	-- Paweł 14.12: „licznik rybek wychodzi poza okno” — środek niżej (rama okna zaczyna się ok. 50 px od góry panelu),
 	-- trochę mniejszy, cały wewnątrz ramy i z lewej strony X
-	CandyRama.licznikRybek(panel, { Position = UDim2.fromOffset(1318, 102), Size = UDim2.fromOffset(220, math.round(220 * 120 / 409)) }, function()
+	local licznik = CandyRama.licznikRybek(panel, { Position = UDim2.fromOffset(1318, 102), Size = UDim2.fromOffset(220, math.round(220 * 120 / 409)) }, function()
 		close()
 		CandyRama.otworzSklep()
 	end)
+	-- MULTI SELL pod plecakiem (Paweł 15.12.2026, D-277): zaznaczanie czerwonym X, suma Rybek, SELL / CANCEL, Rybki lecą do licznika
+	local ok, Modul = pcall(function()
+		return require(script.Parent:WaitForChild("SprzedazEQ", 10)) :: any
+	end)
+	if ok and Modul then
+		sprzedaz = Modul.nowy({ panel = panel, gui = gui, sloty = allSlots, get = get, isBag = isBag, licznik = licznik,
+			pages = panel:FindFirstChild("Pages") })
+	else
+		warn("[EQ] SprzedazEQ:", Modul)
+	end
 end
 
 hudPressed.Event:Connect(function(name)
@@ -1280,8 +1302,8 @@ task.spawn(pobierzSkille, "stan")
 
 ------------------------------------------------ menu kołowe przedmiotu (Paweł 1.12.2026)
 -- Prawy przycisk myszy na przedmiocie w plecaku albo w slocie: menu kołowe SELL / CANCEL — bez ENCHANT (D-255:
--- zaklęcia ulepsza się u maga w świecie). Sprzedaż za Rybki
--- (D-197) wymaga serwera — do tego czasu SELL tylko o tym informuje.
+-- zaklęcia ulepsza się u maga w świecie). SELL sprzedaje tę jedną sztukę za Rybki przez serwer kuźni albo biżuterii
+-- (D-277, podpis = cena); Epic i wyżej przechodzi w MULTI SELL z CONFIRM. Przedmiotów kowala i składników nie sprzedaje.
 task.spawn(function()
 	local okM, Menu = pcall(function()
 		return require(script.Parent:WaitForChild("MenuKolowe", 15))
@@ -1296,9 +1318,13 @@ task.spawn(function()
 			if not d or not gui.Enabled then
 				return
 			end
+			local c = if sprzedaz then sprzedaz.cena(id) else nil
 			local pola = {
-				{ ikona = Menu.Candy.Rybka, napis = "SELL", podpis = "SOON", kat = 90, onClick = function(gdzie)
-					Menu.napis(gdzie, "SELLING ARRIVES WITH THE FORGE", Color3.fromRGB(255, 200, 110))
+				{ ikona = Menu.Candy.Rybka, napis = "SELL", podpis = if c then "+" .. Liczby.skrot(c) else "NO", kat = 90, onClick = function(gdzie)
+					local blad = if sprzedaz then sprzedaz.sprzedajJeden(s) else "SELLING IS CLOSED"
+					if blad then
+						Menu.napis(gdzie, blad, Color3.fromRGB(255, 200, 110))
+					end
 				end },
 			}
 			table.insert(pola, { ikona = Menu.Candy.Anuluj, napis = "CANCEL", kat = 270, skalaIkony = 0.62 })

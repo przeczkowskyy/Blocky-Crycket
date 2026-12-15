@@ -236,6 +236,7 @@ def podstawa():
             raise BladDanych("szanse.stopnie_wg_rzadkosci.%s: lista grup stopni %s" % (r, sorted(set(STOPNIE.values()))))
     D["enchanter"] = enchanter(U, R, krainy, sloty)
     D["oceny"] = oceny(U, krainy)
+    D["sprzedaz"] = sprzedaz(U, R, krainy)
     S = U["scenka"]
     D["scenka"] = {k: (dict(v) if isinstance(v, dict) else v) for k, v in S.items() if not k.startswith("_")}
     for r in R["kolejnosc"]:
@@ -324,6 +325,40 @@ def oceny(U, krainy):
             "mnoznikCiosu": {o: MC[o] for o in K}, "rozrzutBroni": {"min": RB["min"], "max": RB["max"]}}
 
 
+def sprzedaz(U, R, krainy):
+    """Cennik sprzedaży (D-277, Paweł 15.12.2026, wariant B). Sprawdza: udział dla każdej rzadkości (> 0, rośnie
+    z rzadkością), mnożnik dla każdej oceny (≥ 1, rośnie), progi potwierdzenia z list, limity dodatnie."""
+    SP = U["sprzedaz"]
+    K = U["oceny"]["kolejnosc"]
+    poprzedni = 0
+    for r in R["kolejnosc"]:
+        u = SP["udzial"].get(r, 0)
+        if u <= 0 or u < poprzedni:
+            raise BladDanych("sprzedaz.udzial.%s: > 0 i nie mniejszy niż przy niższej rzadkości" % r)
+        poprzedni = u
+    poprzedni = 1
+    for o in K:
+        m = SP["mnoznikOcen"].get(o, 0)
+        if m < poprzedni:
+            raise BladDanych("sprzedaz.mnoznikOcen.%s: ≥ 1 i nie mniejszy niż przy niższej ocenie" % o)
+        poprzedni = m
+    if set(SP["udzial"]) != set(R["kolejnosc"]) or set(SP["mnoznikOcen"]) != set(K):
+        raise BladDanych("sprzedaz: udzial = rzadkości, mnoznikOcen = oceny (bez nadmiaru)")
+    if SP["potwierdzOd"] not in R["kolejnosc"] or SP["potwierdzOcenaOd"] not in K:
+        raise BladDanych("sprzedaz: potwierdzOd = rzadkość, potwierdzOcenaOd = ocena")
+    if SP["slotBroni"] not in U["sloty"]:
+        raise BladDanych("sprzedaz.slotBroni spoza slotów")
+    for pole in ("najmniej", "maksNaRaz", "kwotaMaks"):
+        if not isinstance(SP[pole], int) or SP[pole] < 1:
+            raise BladDanych("sprzedaz.%s: liczba całkowita ≥ 1" % pole)
+    if not 0 <= SP["udzialZaklecia"] <= 1:
+        raise BladDanych("sprzedaz.udzialZaklecia: 0..1")
+    return {"udzial": {r: SP["udzial"][r] for r in R["kolejnosc"]}, "mnoznikOcen": {o: SP["mnoznikOcen"][o] for o in K},
+            "udzialZaklecia": SP["udzialZaklecia"], "najmniej": SP["najmniej"], "potwierdzOd": SP["potwierdzOd"],
+            "potwierdzOcenaOd": SP["potwierdzOcenaOd"], "slotBroni": SP["slotBroni"], "maksNaRaz": SP["maksNaRaz"],
+            "kwotaMaks": SP["kwotaMaks"], "teksty": dict(SP["teksty"])}
+
+
 # ------------------------------------------------------------------------------------------------ przypadki wzorcowe
 def _nil(v):
     if v is None:
@@ -348,6 +383,7 @@ FUNKCJE = {
     "planUlepszenia": LK.plan_ulepszenia, "ulepsz": LK.ulepsz,
     "indeksOceny": LK.indeks_oceny, "wartoscOceny": LK.wartosc_oceny, "ocenaZLosu": LK.ocena_z_losu,
     "ocenaStatystyki": LK.ocena_statystyki, "ocenyEgzemplarza": LK.oceny_egzemplarza,
+    "cenaSprzedazy": LK.cena_sprzedazy, "potwierdzSprzedaz": LK.potwierdz_sprzedaz, "sprzedaz": LK.sprzedaz,
 }
 
 
@@ -509,6 +545,7 @@ def przypadki(D):
     dodaj("planUlepszenia", z1, None, s1, "A")
     ostatnia = D["oceny"]["kolejnosc"][-1]
     _ok, pu = LK.plan_ulepszenia(D, z1, e1["uid"], s1, ostatnia)
+    u1 = None
     if not _ok:
         pu = None
     else:
@@ -531,6 +568,36 @@ def przypadki(D):
     dodaj("czyste", dict(z1, egzemplarze=[dict(e, oceny={"bron": "E", "Luck": 5, "nic": "A"}, dod="tarcza",
                                               ulepszen=-1, mnoznik="x") for e in z1["egzemplarze"]]))
     dodaj("czyste", dict(z1, egzemplarze=[dict(e, oceny="A", dod=7, ulepszen=3, mnoznik=4) for e in z1["egzemplarze"]]))
+    # sprzedaż (D-277): ceny (oceny, zaklęcie, egzemplarz sprzed ocen), potwierdzenie, blokady i limity — na
+    # odchudzonych egzemplarzach (L.sprzedaz czyta tylko egzemplarze i zalozone; limit Source 200 000 znaków)
+    for e in z1["egzemplarze"]:
+        dodaj("cenaSprzedazy", e)
+        dodaj("potwierdzSprzedaz", e)
+    stare = {k: v for k, v in e1.items() if k not in ("oceny", "dod", "zaklecie", "bazy", "rozrzut", "kiedy")}
+    dodaj("cenaSprzedazy", stare)          # egzemplarz sprzed ocen: oceny z wartości (L.ocenaStatystyki)
+    dodaj("potwierdzSprzedaz", stare)
+    K_ = D["oceny"]["kolejnosc"]
+    for i, r in enumerate(D["rzadkosci"]["kolejnosc"]):
+        oc = {s: K_[(i * 3 + j) % len(K_)] for j, s in enumerate(sorted(stare["statystyki"]))}
+        dodaj("cenaSprzedazy", dict(stare, rzadkosc=r, kraina=D["kolejnoscKrain"][i % 3], oceny=oc))
+    if u1 is not None:
+        dodaj("cenaSprzedazy", LK.egzemplarz(u1, e1["uid"]))   # po ulepszeniu do najwyższej oceny
+    lekki = {k: v for k, v in LK.egzemplarz(z1, e1["uid"]).items() if k in ("uid", "id", "rzadkosc", "kraina",
+                                                                          "statystyki", "oceny", "zaklecie")}
+    lekki["oceny"] = {s: lekki["oceny"].get(s, "F") for s in lekki["statystyki"]}
+    zwykly = {k: v for k, v in lekki.items() if k != "zaklecie"}
+    egz = [lekki, dict(zwykly, uid="C1", rzadkosc="common", oceny={s: "F" for s in zwykly["statystyki"]}),
+           dict(zwykly, uid="R1", rzadkosc="rare", oceny={s: "B" for s in zwykly["statystyki"]})]
+    zs = {"egzemplarze": egz, "zalozone": {}}
+    k1 = lekki["uid"]
+    for dane_s, kl_, uidy, potw, bk in (
+            (dict(zs, zalozone={"Weapon": k1}), kl, [k1], True, 0),     # założona
+            (zs, kl, ["C1", "R1", k1], True, None),                     # trzecia = ostatnia broń klasy
+            (zs, kl, ["C1", "R1", k1], True, 1),                        # kowal ma broń klasy
+            (zs, kl, [k1, "K999", 7, "C1", "C1"], False, 0),             # potwierdzenie, brak, nie-napis, powtórka
+            (zs, kl, "nie lista", True, 0)):
+        dodaj("sprzedaz", dane_s, kl_, uidy, potw, bk)
+    # cudza klasa, limit uid na wywołanie i kwotaMaks sprawdza test_kuzni.py (lustro na losowych listach)
     # czyste: dobre, zepsute, nadmiar
     dodaj("czyste", zal)
     dodaj("czyste", None)

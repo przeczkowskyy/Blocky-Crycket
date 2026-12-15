@@ -340,6 +340,98 @@ function L.mod(D: any, dane: any): any
 	return w
 end
 
+------------------------------------------------------------------ sprzedaż (D-277, Paweł 15.12.2026)
+-- cennik B: cena sakwy krainy egzemplarza × udział rzadkości sztuki × średni mnożnik ocen statystyk
+-- × (1 + procentPlusa × plus), w dół, najmniej D.sprzedaz.najmniej. Liczy tylko serwer.
+function L.cenaSprzedazy(D: any, e: any): number
+	local SP = D.sprzedaz
+	local P = D.przedmioty[e.id]
+	local suma, n = 0, 0
+	for _, s in P.stat do
+		suma = suma + SP.mnoznikOcen[e.oceny[s]]
+		n = n + 1
+	end
+	local m = if n > 0 then suma / n else 1
+	local cena = D.krainy[e.kraina].cena * SP.udzial[P.rzadkosc] * m * (1 + SP.procentPlusa * e.plus)
+	return math.max(SP.najmniej, math.floor(cena + 1e-6))
+end
+
+-- potwierdzenie gracza: rzadkość sztuki od potwierdzOd (Epic), plus od potwierdzPlusOd albo ocena od potwierdzOcenaOd (S)
+function L.potwierdzSprzedaz(D: any, e: any): boolean
+	local SP = D.sprzedaz
+	local P = D.przedmioty[e.id]
+	if (indeks(D.rzadkosci.kolejnosc, P.rzadkosc) or 0) >= (indeks(D.rzadkosci.kolejnosc, SP.potwierdzOd) or 0) then
+		return true
+	end
+	if e.plus >= SP.potwierdzPlusOd then
+		return true
+	end
+	local prog = indeks(D.oceny.kolejnosc, SP.potwierdzOcenaOd) or 0
+	for _, s in P.stat do
+		if (indeks(D.oceny.kolejnosc, e.oceny[s]) or 0) >= prog then
+			return true
+		end
+	end
+	return false
+end
+
+-- sprzedaż listy egzemplarzy → { dane, sprzedane = { uid }, odmowy = { [uid] = powód }, suma }. Powody: za_duzo (ponad
+-- maksNaRaz uid albo kwotaMaks), nie_masz, zalozony, potwierdz (bez potwierdzam == true). Nie-napisy i powtórzone uid
+-- pomija; odkryte i licznik uid zostają.
+function L.sprzedaz(D: any, dane: any, uidy: any, potwierdzam: any): any
+	local SP = D.sprzedaz
+	local sprzedane, odmowy, juz = {}, {}, {}
+	local suma, n = 0, 0
+	if type(uidy) ~= "table" then
+		return { dane = kopia(dane), sprzedane = sprzedane, odmowy = odmowy, suma = 0 }
+	end
+	local zal = {}
+	for _, slot in D.sloty do
+		local u = dane.zalozone[slot]
+		if u ~= nil then
+			zal[u] = true
+		end
+	end
+	for i = 1, #uidy do
+		local uid = uidy[i]
+		if type(uid) == "string" and not juz[uid] then
+			juz[uid] = true
+			n = n + 1
+			local e = L.egzemplarz(dane, uid)
+			if n > SP.maksNaRaz then
+				odmowy[uid] = "za_duzo"
+			elseif e == nil then
+				odmowy[uid] = "nie_masz"
+			elseif zal[uid] then
+				odmowy[uid] = "zalozony"
+			elseif potwierdzam ~= true and L.potwierdzSprzedaz(D, e) then
+				odmowy[uid] = "potwierdz"
+			else
+				local c = L.cenaSprzedazy(D, e)
+				if suma + c > SP.kwotaMaks then
+					odmowy[uid] = "za_duzo"
+				else
+					suma = suma + c
+					table.insert(sprzedane, uid)
+				end
+			end
+		end
+	end
+	local zbyte = {}
+	for _, u in sprzedane do
+		zbyte[u] = true
+	end
+	local w = kopia(dane)
+	local lista = {}
+	for _, e in w.egzemplarze do
+		if not zbyte[e.uid] then
+			table.insert(lista, e)
+		end
+	end
+	w.egzemplarze = lista
+	return { dane = w, sprzedane = sprzedane, odmowy = odmowy, suma = suma }
+end
+
 ------------------------------------------------------------------ przypadki wzorcowe (lustro z Pythonem)
 local function rowne(a: any, b: any): boolean
 	if type(a) == "number" and type(b) == "number" then

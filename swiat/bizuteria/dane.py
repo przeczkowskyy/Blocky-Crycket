@@ -33,7 +33,8 @@ def _json(p):
 
 def podstawa():
     U = _json(os.path.join(TU, "ustawienia.json"))
-    OK = _json(os.path.join(REPO, "swiat", "kuznia", "ustawienia.json"))["oceny"]
+    UK = _json(os.path.join(REPO, "swiat", "kuznia", "ustawienia.json"))
+    OK = UK["oceny"]
     R = U["rzadkosci"]
     if abs(sum(R["szanse"].values()) - 100) > 1e-9:
         raise BladDanych("szanse rzadkości nie sumują się do 100")
@@ -74,7 +75,28 @@ def podstawa():
     for ile in D["otwarcia"]["ile"]:
         if str(ile) not in D["otwarcia"]["placone"]:
             raise BladDanych("brak ceny dla x%d" % ile)
+    D["sprzedaz"] = sprzedaz(U, UK, D)
     return D
+
+
+def sprzedaz(U, UK, D):
+    """Cennik sprzedaży (D-277): wspólne liczby z kuźni (jedno źródło) + plus biżuterii z tego pakietu."""
+    SK, SB = UK["sprzedaz"], U["sprzedaz"]
+    for r in D["rzadkosci"]["kolejnosc"]:
+        if SK["udzial"].get(r, 0) <= 0:
+            raise BladDanych("kuźnia sprzedaz.udzial.%s: brak albo ≤ 0" % r)
+    for o in D["oceny"]["kolejnosc"]:
+        if SK["mnoznikOcen"].get(o, 0) < 1:
+            raise BladDanych("kuźnia sprzedaz.mnoznikOcen.%s: brak albo < 1" % o)
+    if not 0 <= SB["procentPlusa"] <= 1 or not isinstance(SB["potwierdzPlusOd"], int) or SB["potwierdzPlusOd"] < 1:
+        raise BladDanych("sprzedaz: procentPlusa 0..1, potwierdzPlusOd ≥ 1")
+    if SK["potwierdzOd"] not in D["rzadkosci"]["kolejnosc"] or SK["potwierdzOcenaOd"] not in D["oceny"]["kolejnosc"]:
+        raise BladDanych("kuźnia sprzedaz: potwierdzOd / potwierdzOcenaOd")
+    return {"udzial": {r: SK["udzial"][r] for r in D["rzadkosci"]["kolejnosc"]},
+            "mnoznikOcen": {o: SK["mnoznikOcen"][o] for o in D["oceny"]["kolejnosc"]},
+            "najmniej": SK["najmniej"], "potwierdzOd": SK["potwierdzOd"], "potwierdzOcenaOd": SK["potwierdzOcenaOd"],
+            "maksNaRaz": SK["maksNaRaz"], "kwotaMaks": SK["kwotaMaks"], "teksty": dict(SK["teksty"]),
+            "procentPlusa": SB["procentPlusa"], "potwierdzPlusOd": SB["potwierdzPlusOd"]}
 
 
 def przypadki(D):
@@ -114,6 +136,25 @@ def przypadki(D):
     dodaj("uzyjDarmowej", L.dodajDarmowa(D, z, "bagno"), "bagno")
     dodaj("uzyjDarmowej", z, "las")
     dodaj("koszt", "dzungla", 10)
+    # sprzedaż (D-277): ceny i potwierdzenie (ocena, plus, rzadkość), blokady, limit uid
+    for e in dane["egzemplarze"][:8]:
+        dodaj("cenaSprzedazy", e)
+        dodaj("potwierdzSprzedaz", e)
+    K = D["oceny"]["kolejnosc"]
+    for i, pid in enumerate(("BizN01", "BizP05", "BizT08", "BizN10", "BizT11")):
+        P = D["przedmioty"][pid]
+        for plus in (0, 5):
+            e = {"uid": "s%d" % i, "id": pid, "kraina": D["kolejnoscKrain"][i % 3], "plus": plus,
+                 "oceny": {s: K[-1] if plus else K[0] for s in P["stat"]}, "kiedy": 0}
+            dodaj("cenaSprzedazy", e)
+            dodaj("potwierdzSprzedaz", e)
+    uidy = [e["uid"] for e in z["egzemplarze"]]
+    dodaj("sprzedaz", z, uidy + ["brak", 7, uidy[0]], False)
+    dodaj("sprzedaz", z, uidy, True)
+    zd = L.zdejmij(D, z, "Ring")[1]
+    dodaj("sprzedaz", zd, list(reversed(uidy)), True)
+    dodaj("sprzedaz", zd, "nie lista", True)
+    dodaj("sprzedaz", zd, ["x%d" % i for i in range(D["sprzedaz"]["maksNaRaz"])] + uidy[:2], True)
     return c
 
 

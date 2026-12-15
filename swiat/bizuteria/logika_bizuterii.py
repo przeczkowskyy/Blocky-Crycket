@@ -274,3 +274,74 @@ def mod(D, dane):
     if lup:
         w["lup"] = lup
     return w
+
+
+# ------------------------------------------------------------------------------------------------ sprzedaż (D-277)
+def cenaSprzedazy(D, e):
+    """Cennik B (Paweł 15.12.2026): cena sakwy krainy egzemplarza × udział rzadkości sztuki × średni mnożnik ocen
+    statystyk × (1 + procentPlusa × plus), w dół, najmniej D.sprzedaz.najmniej."""
+    SP = D["sprzedaz"]
+    P = D["przedmioty"][e["id"]]
+    suma, n = 0, 0
+    for s in P["stat"]:
+        suma = suma + SP["mnoznikOcen"][e["oceny"][s]]
+        n = n + 1
+    m = suma / n if n > 0 else 1
+    cena = D["krainy"][e["kraina"]]["cena"] * SP["udzial"][P["rzadkosc"]] * m * (1 + SP["procentPlusa"] * e["plus"])
+    return max(SP["najmniej"], _floor(cena + 1e-6))
+
+
+def potwierdzSprzedaz(D, e):
+    """Potwierdzenie gracza: rzadkość sztuki od potwierdzOd (Epic), plus od potwierdzPlusOd albo ocena od S."""
+    SP = D["sprzedaz"]
+    K = D["rzadkosci"]["kolejnosc"]
+    P = D["przedmioty"][e["id"]]
+    if K.index(P["rzadkosc"]) >= K.index(SP["potwierdzOd"]):
+        return True
+    if e["plus"] >= SP["potwierdzPlusOd"]:
+        return True
+    O = D["oceny"]["kolejnosc"]
+    prog = O.index(SP["potwierdzOcenaOd"])
+    for s in P["stat"]:
+        if O.index(e["oceny"][s]) >= prog:
+            return True
+    return False
+
+
+def sprzedaz(D, dane, uidy, potwierdzam):
+    """→ {dane, sprzedane = [uid], odmowy = {uid: powód}, suma}. Powody: za_duzo (ponad maksNaRaz uid albo kwotaMaks),
+    nie_masz, zalozony, potwierdz. Nie-napisy i powtórzone uid pomija; odkryte i licznik uid zostają."""
+    SP = D["sprzedaz"]
+    sprzedane, odmowy, juz = [], {}, {}
+    suma, n = 0, 0
+    if not isinstance(uidy, list):
+        return {"dane": kopia(dane), "sprzedane": sprzedane, "odmowy": odmowy, "suma": 0}
+    zal = {}
+    for slot in D["sloty"]:
+        u = dane["zalozone"].get(slot)
+        if u is not None:
+            zal[u] = True
+    for uid in uidy:
+        if isinstance(uid, str) and uid not in juz:
+            juz[uid] = True
+            n = n + 1
+            e = egzemplarz(dane, uid)
+            if n > SP["maksNaRaz"]:
+                odmowy[uid] = "za_duzo"
+            elif e is None:
+                odmowy[uid] = "nie_masz"
+            elif zal.get(uid):
+                odmowy[uid] = "zalozony"
+            elif potwierdzam is not True and potwierdzSprzedaz(D, e):
+                odmowy[uid] = "potwierdz"
+            else:
+                c = cenaSprzedazy(D, e)
+                if suma + c > SP["kwotaMaks"]:
+                    odmowy[uid] = "za_duzo"
+                else:
+                    suma = suma + c
+                    sprzedane.append(uid)
+    zbyte = {u: True for u in sprzedane}
+    w = kopia(dane)
+    w["egzemplarze"] = [e for e in w["egzemplarze"] if e["uid"] not in zbyte]
+    return {"dane": w, "sprzedane": sprzedane, "odmowy": odmowy, "suma": suma}

@@ -125,6 +125,19 @@ Z ocenami cena rośnie najwyżej ×1,8 (wszystkie statystyki SSS). Przykład: Le
 
 Szczegóły: tabela w rozdziale 3. Wszystkie warianty spełniają oba warunki Pawła (kucie i sprzedaż tracą Rybki; sprzedaż to kilka procent zarobku z walk). Różnią się tym, jak bardzo cieszy sprzedaż i ile Rybek dochodzi do i tak dużej nadwyżki.
 
+## Stan implementacji
+Decyzja: [[Rejestr decyzji]] D-277 (Paweł 15.12.2026) — cennik B, kuźnia i biżuteria od razu, MULTI SELL w EQ. Łup kowala bez sprzedaży (pytanie 225 w tej części otwarte).
+
+**Serwery (agent Pawła, druga sesja, 15.12.2026) — tylko pliki w repo, w Studio jeszcze NIE wdrożone:**
+- [x] Liczby w `swiat/kuznia/ustawienia.json` → blok `sprzedaz` (udziały 15/25/50/120/200%, mnożniki ocen F ×1 … SSS ×1,8, 10% ceny zaklęcia, potwierdzenie od Epic i od oceny S, 40 sztuk na wywołanie, kwota do 100 tys.). Biżuteria bierze te same liczby (jedno źródło) i dokłada swoje w `swiat/bizuteria/ustawienia.json` → `sprzedaz` (+10% za każdy plus, potwierdzenie od plusa 1).
+- [x] Logika: `L.cenaSprzedazy`, `L.potwierdzSprzedaz`, `L.sprzedaz` w `LogikaKuzni.luau` i `LogikaBizuterii.luau` z lustrem w Pythonie (`logika_kuzni.py`, `logika_bizuterii.py`), przypadki wzorcowe w danych.
+- [x] Serwery: akcja `sprzedaj` (lista uid, potwierdzenie) w `SerwerKuzni` i `SerwerBizuterii`; pole `cena` (i `potwierdz`) przy każdym egzemplarzu w widokach; blokady: założony, potwierdzenie, ostatnia broń klasy (kuźnia liczy też broń z pakietu kowala), limit sztuk i kwoty, zajętość.
+- [x] Rybki: najpierw zapis profilu bez sprzedanych sztuk, potem `Pety("przychod")` stanu gracza; gdy przychód się nie uda, stara tabela wraca. `Kuznia` i `Bizuteria` dopisane do `PAKIETY_PRZYCHODOW` (`swiat/stan_gracza/dane.py`, `DaneStanu.luau`).
+- [x] Testy: `test_kuzni.py` i `test_bizuterii.py` — ceny z tabel tej notatki, zwrot mniejszy niż koszt dla każdego wiersza tabeli szczęścia (przy najlepszym wsadzie ok. 51%), koło ocen się nie zwraca, blokady, lustro Python ↔ Luau na losowych listach.
+- [x] Klient: `src/client/KuzniaSerwer.luau` przenosi `cena` i `potwierdz` do egzemplarzy okna.
+- [ ] Okno EQ z MULTI SELL (sesja główna Pawła) i jego wpięcie w odpowiedzi serwerów.
+- [ ] Wdrożenie w Studio: pakiety `kuznia`, `bizuteria` i moduł `DaneStanu` (SerwerStanu w Studio różni się od repozytorium — wdrażać ostrożnie), potem próba w Play.
+
 ## Powiązane
 - [[Playtest 2026-12-13 — uwagi Pawła]] (#23)
 - [[Kuźnia i enchanter — dane i balans (propozycja)]]
