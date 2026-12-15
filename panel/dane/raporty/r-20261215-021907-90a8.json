@@ -1,0 +1,19 @@
+{
+ "id": "r-20261215-021907-90a8",
+ "tytul": "Forest Gem przy pierwszej wygranej ze Strażnikiem (#25) — ikona do akceptacji",
+ "opis_md": "**#25: kryształ Strażnika Lasu (Forest Gem) na karcie wyniku przy pierwszej wygranej.**\n\n- Kryształ to istniejący **Forest Gem** (ten sam co na banerze „FOREST GEM!” i w gnieździe portalu), żeby gracz nie widział dwóch nazw jednej rzeczy. Opis w grze: „Activates the teleport gate.”\n- Pierwsza wygrana z Grove Guardianem: na karcie wyniku pierwszy kafel FOREST GEM +1 i linia opisu. Kolejne wygrane go nie pokazują (flaga `PokonalStraznikaLasu`).\n- Próba w Play: serwer dołożył kryształ na kartę, flaga ustawiona, brama otwarta, gem przyznany jak dotąd.\n- **Do akceptacji:** ikona z renderu modelu (plansza obok) i model 3D. Do czasu wgrania kafel ma zapasową ikonę kryształu. Czy wgrać ikonę? Czy model ma zastąpić sześcian w gnieździe portalu?",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T02:19:07+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "LasPasGra",
+   "etykieta": "Forest Gem"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
