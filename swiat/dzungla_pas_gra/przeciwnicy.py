@@ -97,6 +97,9 @@ PRZEPISY = [
 
 # łup jak u bazy (pary [baza, na poziom] rosną same z poziomem); kraina Dżungli (tokeny Dżungli)
 LUP_PO_RANDZE = {"zwykly": "cierniowy_wilk", "rzadki": "lesny_troll", "straznik": "straznik_lasu"}
+# D-278 (Paweł 15.12.2026, wariant W2): Diamenty przy trafieniu (szansa jak w lesie: zwykły 10%, rzadki i strażnik
+# zawsze) — ile sztuk na rangę w Dżungli (las: 2 / 5 / 5 w tools/walka/dane_walki.json)
+GEMY_PO_RANDZE = {"zwykly": 6, "rzadki": 12, "straznik": 12}
 
 
 def dane_lasu():
@@ -125,6 +128,7 @@ def przeciwnicy(dane=None):
             "lup": copy.deepcopy(po_id[LUP_PO_RANDZE[p["ranga"]]]["lup"]),
         }
         d["lup"]["doswiadczenie"] = [round(x * MNOZNIK_DOSWIADCZENIA, 4) for x in d["lup"]["doswiadczenie"]]
+        d["lup"]["gemy"] = GEMY_PO_RANDZE[p["ranga"]]
         d["statystyki"]["sila"] = [round(x * k, 4) for x in d["statystyki"]["sila"]]
         for nazwa, para in (p.get("statystyki_zmiana") or {}).items():
             d["statystyki"][nazwa] = list(para)

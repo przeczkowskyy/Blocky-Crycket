@@ -417,7 +417,8 @@ def losuj_lup(strona, wygrana, los):
         lup["zloto"] = zaokraglij(skala(L["zloto"], poziom) * (0.8 + 0.4 * r_zloto))
         lup["doswiadczenie"] = zaokraglij(dosw * (0.9 + 0.2 * r_dosw))
         lup["tokeny_krainy"] = L["tokeny"] + (1 if r_token < L["szansa_tokenu"] else 0)
-        lup["gemy"] = 1 if r_gemy < L["szansa_gemow"] else 0
+        # D-278 (W2): przy trafieniu tyle sztuk, ile podaje pole gemy (domyslnie 1)
+        lup["gemy"] = L.get("gemy", 1) if r_gemy < L["szansa_gemow"] else 0
         # Shard Ewolucji wypada wylacznie ze straznika biomu (D-058); jajek z potworow nie ma wcale (D-060)
         if d["ranga"] == "straznik" and r_shard < L["szansa_sharda"]:
             lup["shard_ewolucji"] = 1

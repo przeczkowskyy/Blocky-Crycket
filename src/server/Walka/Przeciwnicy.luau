@@ -116,7 +116,8 @@ function Przeciwnicy.losujLup(strona, wygrana: boolean, los: () -> number)
 		lup.zloto = Los.zaokraglij(skala(L.zloto, poziom) * (0.8 + 0.4 * rZloto))
 		lup.doswiadczenie = Los.zaokraglij(dosw * (0.9 + 0.2 * rDosw))
 		lup.tokeny_krainy = L.tokeny + (if rToken < L.szansa_tokenu then 1 else 0)
-		lup.gemy = if rGemy < L.szansa_gemow then 1 else 0
+		-- D-278 (W2): przy trafieniu tyle sztuk, ile podaje pole gemy (domyślnie 1)
+		lup.gemy = if rGemy < L.szansa_gemow then (L.gemy or 1) else 0
 		-- Shard Ewolucji wypada wyłącznie ze strażnika biomu (D-058); jajek z potworów nie ma wcale (D-060)
 		if d.ranga == "straznik" and rShard < L.szansa_sharda then
 			lup.shard_ewolucji = 1

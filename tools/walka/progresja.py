@@ -740,6 +740,7 @@ def gemy_w_czasie(T, nazwa_planu, zrodla, udzial=0.0, krok=1.0):
     co 5 poziomow gracza x1,25)."""
     gr = granice(T, nazwa_planu, udzial)
     st = silnik.PRZECIWNICY["straznik_lasu"]["lup"]["szansa_gemow"]
+    st_gemy = silnik.PRZECIWNICY["straznik_lasu"]["lup"].get("gemy", 1)   # D-278: sztuk przy trafieniu
     gemy, t, L_pop, out = 0.0, 0.0, 1, []
     for b in gr:
         while t < b["do"] - 1e-9:
@@ -752,7 +753,7 @@ def gemy_w_czasie(T, nazwa_planu, zrodla, udzial=0.0, krok=1.0):
                 gemy += zrodla["za_poziom"] * (L - L_pop)
                 L_pop = L
             t += krok
-        gemy += min(1.0, st * zrodla["mnoznik_lupu"]) + zrodla["za_straznika"]
+        gemy += min(1.0, st * zrodla["mnoznik_lupu"]) * st_gemy + zrodla["za_straznika"]
         out.append({"biom": b["biom"], "do": b["do"], "L": b["L_do"], "gemy": gemy})
     return out
 
@@ -768,15 +769,17 @@ def czesc_4(T, w):
                  liczba(sum(kz.values()), 0)))
     w.append("")
     g_dzis = silnik.PRZECIWNICY
-    w.append("Dziś Gemy wypadają tylko z łupu (`dane_walki.json`): zwykły potwór %s–%s, troll %s, strażnik %s szansy na "
-             "1 Gem za wygraną. Zestawy do porównania (propozycje): „łup ×5” — pięć razy większe szanse; „kamienie "
+    w.append("Dziś Gemy wypadają tylko z łupu (`dane_walki.json`, od D-278 wariant W2): zwykły potwór %s–%s, troll %s, "
+             "strażnik %s szansy na %d / %d / %d Gemy za wygraną (las). Zestawy do porównania (propozycje): „łup ×5” — pięć razy większe szanse; „kamienie "
              "milowe” — +10 Gemów za każdy poziom i +100 za pierwsze pokonanie strażnika biomu; „kopalnia” — kopalnia "
              "diamentów od %d. poziomu, 30 Gemów/h na 1. poziomie budynku i ×1,25 co poziom budynku (co 5 poziomów "
              "gracza). Kopalnia liczy tylko czas gry (bez dochodu offline)." % (
                  proc(100 * g_dzis["lesny_slime"]["lup"]["szansa_gemow"]),
                  proc(100 * g_dzis["muchomornik"]["lup"]["szansa_gemow"]),
                  proc(100 * g_dzis["lesny_troll"]["lup"]["szansa_gemow"]),
-                 proc(100 * g_dzis["straznik_lasu"]["lup"]["szansa_gemow"]), ZALOZENIA["kopalnie_od_poziomu"]))
+                 proc(100 * g_dzis["straznik_lasu"]["lup"]["szansa_gemow"]),
+                 g_dzis["lesny_slime"]["lup"].get("gemy", 1), g_dzis["lesny_troll"]["lup"].get("gemy", 1),
+                 g_dzis["straznik_lasu"]["lup"].get("gemy", 1), ZALOZENIA["kopalnie_od_poziomu"]))
     w.append("")
     dane = {}
     for nazwa_planu in ("rosnący", "równy"):

@@ -573,7 +573,8 @@ return {
 			kraina = "las",
 			lup = {
 				doswiadczenie = { 12, 5 },
-				szansa_gemow = 0.01,
+				gemy = 2,
+				szansa_gemow = 0.1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
 				tokeny = 1,
@@ -608,7 +609,8 @@ return {
 			kraina = "las",
 			lup = {
 				doswiadczenie = { 14, 6 },
-				szansa_gemow = 0.01,
+				gemy = 2,
+				szansa_gemow = 0.1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
 				tokeny = 1,
@@ -643,7 +645,8 @@ return {
 			kraina = "las",
 			lup = {
 				doswiadczenie = { 14, 6 },
-				szansa_gemow = 0.012,
+				gemy = 2,
+				szansa_gemow = 0.1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
 				tokeny = 1,
@@ -678,7 +681,8 @@ return {
 			kraina = "las",
 			lup = {
 				doswiadczenie = { 45, 18 },
-				szansa_gemow = 0.05,
+				gemy = 5,
+				szansa_gemow = 1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.5,
 				tokeny = 3,
@@ -713,7 +717,8 @@ return {
 			kraina = "las",
 			lup = {
 				doswiadczenie = { 100, 40 },
-				szansa_gemow = 0.15,
+				gemy = 5,
+				szansa_gemow = 1,
 				szansa_sharda = 0.1,
 				szansa_tokenu = 0.5,
 				tokeny = 5,
@@ -748,7 +753,8 @@ return {
 			kraina = "bagno",
 			lup = {
 				doswiadczenie = { 42, 18 },
-				szansa_gemow = 0.01,
+				gemy = 4,
+				szansa_gemow = 0.1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
 				tokeny = 1,
@@ -784,7 +790,8 @@ return {
 			kraina = "bagno",
 			lup = {
 				doswiadczenie = { 42, 18 },
-				szansa_gemow = 0.01,
+				gemy = 4,
+				szansa_gemow = 0.1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
 				tokeny = 1,
@@ -819,7 +826,8 @@ return {
 			kraina = "bagno",
 			lup = {
 				doswiadczenie = { 42, 18 },
-				szansa_gemow = 0.01,
+				gemy = 4,
+				szansa_gemow = 0.1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.3,
 				tokeny = 1,
@@ -855,7 +863,8 @@ return {
 			kraina = "bagno",
 			lup = {
 				doswiadczenie = { 135, 54 },
-				szansa_gemow = 0.05,
+				gemy = 8,
+				szansa_gemow = 1,
 				szansa_sharda = 0,
 				szansa_tokenu = 0.5,
 				tokeny = 3,
@@ -890,7 +899,8 @@ return {
 			kraina = "bagno",
 			lup = {
 				doswiadczenie = { 300, 120 },
-				szansa_gemow = 0.15,
+				gemy = 8,
+				szansa_gemow = 1,
 				szansa_sharda = 0.1,
 				szansa_tokenu = 0.5,
 				tokeny = 5,

@@ -161,7 +161,8 @@ local sylwetka = new("ImageLabel", { Name = "Sylwetka", BackgroundTransparency =
 	Position = Q(945, 340), Size = rozm(190, 190), ZIndex = 4 }, stronaKuzni)
 local sylSkala = new("UIScale", {}, sylwetka)
 TS:Create(sylSkala, TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Scale = 1.05 }):Play()
-Rama.napis(stronaKuzni, "?", { AnchorPoint = SRODEK, Position = Q(952, 330), Size = rozm(120, 120), ZIndex = 5 }, 110, 6)
+-- pytajnik tylko na mieczu: sylwetki zbroi (KuzniaSyl*) mają własny pytajnik w grafice (Paweł 15.12: „podwójny pytajnik”)
+local znakSylwetki = Rama.napis(stronaKuzni, "?", { AnchorPoint = SRODEK, Position = Q(952, 330), Size = rozm(120, 120), ZIndex = 5 }, 110, 6)
 local rodzajLbl = Rama.napis(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(945, 458), Size = rozm(520, 38), ZIndex = 4 }, 30, 3)
 local gniazdaUI = {}
 for i = 1, Dane.SLOTY do
@@ -239,7 +240,8 @@ local lup = new("ScrollingFrame", { Name = "Lup", BackgroundTransparency = 1, Bo
 	Size = rozm(440, 610), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, stronaKuzni)
 new("UIGridLayout", { CellSize = rozm(112, 112), CellPadding = rozm(18, 24), SortOrder = Enum.SortOrder.LayoutOrder }, lup)
-new("UIPadding", { PaddingLeft = UDim.new(0, 23), PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10) }, lup)
+-- odstęp u góry na plakietki „+n” wystające nad kafel (Paweł 15.12: ucięte plusiki w górnym rzędzie)
+new("UIPadding", { PaddingLeft = UDim.new(0, 23), PaddingTop = UDim.new(0, 24), PaddingBottom = UDim.new(0, 10) }, lup)
 -- ramka składnika według rangi potwora, z którego wypada
 local RAMKA_RANGI = { zwykly = "common", rzadki = "rare", straznik = "legendary" }
 
@@ -293,7 +295,9 @@ local function rysujSrodek()
 	-- miecz-sylwetka z grafiki Candy dla broni; dla zbroi — sylwetka rodzaju, rozjaśniona do błękitu
 	if rodzaj == "Weapon" then
 		sylwetka.Image, sylwetka.ImageColor3, sylwetka.ImageTransparency = KZ.Sylwetka[1], Color3.new(1, 1, 1), 0
+		znakSylwetki.Visible = true
 	else
+		znakSylwetki.Visible = false
 		sylwetka.Image, sylwetka.ImageColor3, sylwetka.ImageTransparency = Icons[rd.sylwetka] or "", Color3.fromRGB(150, 190, 235), 0.25
 	end
 	rodzajLbl.Text = "FORGING: RANDOM " .. rd.nazwa
@@ -301,6 +305,7 @@ end
 
 local RAMKA_STOPNIA = { zwykly = "Common", epicki = "Epic", legendary = "Legendary", unique = "Unique" }
 local KOLEJ_STOPNIA = { zwykly = 1, epicki = 3, legendary = 4, unique = 5 }
+local KOLEJ_RZ = { common = 1, rare = 2, epic = 3, legendary = 4, unique = 5 }
 local function rysujListy()
 	stan = Dostawca.stan()
 	wyczysc(katalog)
@@ -313,7 +318,12 @@ local function rysujListy()
 		if p.rodzaj == rodzaj then
 			ile += 1
 			local kolej = (KOLEJ_STOPNIA[p.stopien or ""] or 1) * 1000000 + (Dane.NrKrainy[p.kraina] or 9) * 10000 + i
-			local t = L.ramkaPrzedmiotu(katalog, RAMKA_STOPNIA[p.stopien or ""] or "Common", Color3.new(), p.ikona,
+			-- wykuty: wyższa z rzadkości przedmiotu i najlepszego wykutego egzemplarza (Rare jest tylko rzadkością egzemplarza)
+			local rz = RAMKA_STOPNIA[p.stopien or ""] or "Common"
+			if p.odkryty and type(p.rzadkosc) == "string" and (KOLEJ_RZ[string.lower(p.rzadkosc)] or 0) > (KOLEJ_RZ[string.lower(rz)] or 0) then
+				rz = p.rzadkosc
+			end
+			local t = L.ramkaPrzedmiotu(katalog, rz, Color3.new(), p.ikona,
 				{ Name = p.id, LayoutOrder = kolej, ZIndex = 5 })
 			if p.odkryty then
 				zdobyte += 1

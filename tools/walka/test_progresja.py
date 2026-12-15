@@ -180,12 +180,14 @@ class TestRachunki(unittest.TestCase):
         self.assertEqual(med, 7)
         self.assertEqual(p90, 22)
 
-    def test_gemy_dzis_prawie_zero(self):
-        # dzisiejsze szanse z dane_walki.json: w 10 godzin gry mniej niz koszt korzenia jednej zakladki z zapasem
+    def test_gemy_dzis_z_lupu_d278(self):
+        # D-278 (W2): zwykly potwor 10% na 2 Gemy, troll i straznik zawsze 5 — lup walk daje juz zauwazalne Gemy
+        # (do 15.12 bylo 1% na 1 Gem i ponizej 20 w 10 godzin), ale mniej niz zestaw z kamieniami milowymi
         out = P.gemy_w_czasie(T(), "rosnący", P.zrodla_gemow("dzis"))
-        self.assertLess(out[6]["gemy"], 20)
+        self.assertGreater(out[6]["gemy"], 100)
         milowe = P.gemy_w_czasie(T(), "rosnący", P.zrodla_gemow("łup ×5 + kamienie milowe"))
         self.assertGreater(milowe[6]["gemy"], 1000)
+        self.assertLess(out[6]["gemy"], milowe[6]["gemy"])
         self.assertTrue(all(a["gemy"] <= b["gemy"] for a, b in zip(milowe, milowe[1:])))
 
 

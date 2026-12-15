@@ -938,7 +938,8 @@
         ],
         "tokeny": 1,
         "szansa_tokenu": 0.3,
-        "szansa_gemow": 0.01,
+        "szansa_gemow": 0.1,
+        "gemy": 2,
         "szansa_sharda": 0
       }
     },
@@ -1005,7 +1006,8 @@
         ],
         "tokeny": 1,
         "szansa_tokenu": 0.3,
-        "szansa_gemow": 0.01,
+        "szansa_gemow": 0.1,
+        "gemy": 2,
         "szansa_sharda": 0
       }
     },
@@ -1072,7 +1074,8 @@
         ],
         "tokeny": 1,
         "szansa_tokenu": 0.3,
-        "szansa_gemow": 0.012,
+        "szansa_gemow": 0.1,
+        "gemy": 2,
         "szansa_sharda": 0
       }
     },
@@ -1139,7 +1142,8 @@
         ],
         "tokeny": 3,
         "szansa_tokenu": 0.5,
-        "szansa_gemow": 0.05,
+        "szansa_gemow": 1,
+        "gemy": 5,
         "szansa_sharda": 0
       }
     },
@@ -1206,7 +1210,8 @@
         ],
         "tokeny": 5,
         "szansa_tokenu": 0.5,
-        "szansa_gemow": 0.15,
+        "szansa_gemow": 1,
+        "gemy": 5,
         "szansa_sharda": 0.1
       }
     }

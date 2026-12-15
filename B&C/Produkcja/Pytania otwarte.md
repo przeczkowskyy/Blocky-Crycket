@@ -2430,3 +2430,11 @@ Gra: bc
 
 Szczegóły: porównanie z 15.12 (uwaga #39 w [[Playtest 2026-12-13 — uwagi Pawła]]): 283 przedmioty kuźni, ramki zgodne z Index. Index ukrywa już przedmioty „tylko start”, których gracz nie zdobył. Zdanie agenta: przedmiot widoczny w kolekcji i niemożliwy do zdobycia psuje kolekcjonowanie — gracz szuka go bez końca.
 
+## 229. Paweł: które przedmioty mają mieć rzadkość Rare (niebieska ramka)?
+- W katalogach nie ma przedmiotów Rare: są zwykłe (199), epickie (27), legendarne (38) i Unique (19). Rare to dziś tylko wylosowana rzadkość wykutego egzemplarza (D-194).
+- Od 15.12 wykuty przedmiot ma ramkę wyższej z rzadkości: swojej albo najlepszego egzemplarza — niebieską widać po wykuciu Rare.
+- (a) bez zmian; (b, rekomendacja) Rare dostają zestawy Lasu Apprentice i Tracker (Index już nazywa je RARE, pytanie 228) i po jednym zestawie z Bagna i Dżungli; (c) Rare = najwyższy poziom zwykłych przedmiotów każdej krainy.
+Gra: bc
+
+Szczegóły: Paweł 15.12: „dalej rare itemy nie mają ramek”. Ramki kuźni i Index biorą rzadkość z pola `stopien` danych kuźni (`swiat/kuznia/dane.py`, katalogi `swiat/postacie/*_sklep.json`, pole `rzadkosc`). Zmiana (b) albo (c) to wpis w katalogach Karola i ponowne wygenerowanie danych kuźni; szanse rzutu (D-230) trzeba wtedy rozszerzyć o grupę Rare.
+

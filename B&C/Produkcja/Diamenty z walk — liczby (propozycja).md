@@ -93,6 +93,26 @@ Dzisiejsze ceny w sklepie to atrapy (`src/shared/SklepRobuxDane.luau`): 500 Diam
 5. **Bezpieczeństwo:** Diamenty tylko za wygraną, tylko z kontenerów biomów (`ZRODLA`), nie z „nagrody” questu. Haczyk testowy „przyznaj” (udaje wygraną z łupem od wołającego) jest w `SterowanieSerwera`, czyli BindableFunction, którą woła tylko serwer, nie klient. Arena PvP łupu nie ma (`rodzaj ~= "potwor"`).
 6. **Sprawdzenie:** testy silnika (zgodność Luau i Pythona), `swiat/stan_gracza/sprawdz_luau_stanu.py`, model `dlugosc_z_plikow.py` (sam czyta Diamenty z łupu silnika — zobaczy nowe liczby). W Play jedna walka z `szansa_gemow` = 1 na kopii danych: kafel DIAMONDS, kryształ i atrybut Gems. Pliki krain i `tools/walka` są Karola. Agent Pawła może je zmieniać (D-275), ale musi zarejestrować pracę w `praca.py`. Szacunek: ok. 1–1,5 h agenta.
 
+## Stan implementacji
+Wariant W2 według D-278 (Paweł 15.12) — **zrobione w danych i w silniku, czeka na wdrożenie w Studio i próbę w Play** (agent Pawła, 15.12.2026, praca `diamenty-w2` w `praca.py`).
+
+| Ranga | Las | Bagno | Dżungla | Szansa |
+|---|---:|---:|---:|---|
+| Zwykły potwór | 2 | 4 | 6 | 10% za wygraną (było 1%, Muchomornik 1,2%) |
+| Rzadki (elita) | 5 | 8 | 12 | zawsze |
+| Strażnik (każda wygrana) | 5 | 8 | 12 | zawsze (było 15% na 1); za pierwszym razem dalej +100 ze stanu gracza (`GEMY_ZA_STRAZNIKA`) |
+
+- [x] `tools/walka/dane_walki.json`: nowe pole łupu `gemy` (ile sztuk przy trafieniu) obok `szansa_gemow`; las 2 / 5 / 5.
+- [x] Silnik: `src/server/Walka/Przeciwnicy.luau` → `losujLup` daje `L.gemy or 1`; to samo w lustrze `tools/walka/silnik.py`. Liczba i kolejność rzutów bez zmian.
+- [x] Bagno i Dżungla: `GEMY_PO_RANDZE` w `swiat/bagno_pas_gra/przeciwnicy.py` i `swiat/dzungla_pas_gra/przeciwnicy.py` (szansa jak w lesie); dane przebudowane (`generuj_dane.py`): `src/server/Walka/Dane.luau`, `DaneWalkiBagna.luau`, `DaneWalkiDzungli.luau`.
+- [x] Wzorce zgodności odświeżone (`tools/walka/wzorce.py`); 107 z 624 walk wzorcowych ma teraz 2 albo 5 Diamentów, więc zgodność Luau i Pythona sprawdza też nowe pole.
+- [x] Kalkulator `tools/walka/progresja.py` liczy strażnika z liczbą sztuk; test „Gemy dziś prawie zero” zastąpiony testem łupu po D-278.
+- [x] Stan gracza bez zmian: `przyjmijLup` przyjmuje do 100 Diamentów z walki (sprawdza przed doliczeniem 100 za pierwszego Strażnika); kafel DIAMONDS i kryształ w `swiat/test_walki2` już są.
+- [ ] Wdrożenie w Studio: `zbuduj.py --skrypty` dla `las_pas_gra`, `bagno_pas_gra`, `dzungla_pas_gra` i `test_walki2` (kopie silnika i danych w kontenerach).
+- [ ] Próba w Play: wygrana z rzadkim albo strażnikiem daje 5 / 8 / 12 (kafel DIAMONDS, kryształ, atrybut Gems).
+- Model `swiat/przejscie_gry/dlugosc_z_plikow.py` po zmianie (6 graczy na klasę, typowy gracz z kuźnią): **ok. 1 220 Diamentów za przejście** bez questów i poradnika, z nimi ok. 1 300 — zgodnie z rachunkiem W2.
+- **Do potwierdzenia:** D-278 nie mówi nic o Strażniku. Agent dał mu tyle co elicie (5 / 8 / 12 przy każdej wygranej), bo wcześniej Strażnik dawał 15% na 1 Diament, czyli mniej niż elita. Za całą grę to ok. +25 Diamentów. Powrót: `szansa_gemow` 0.15 i `gemy` 1 przy `straznik_lasu` oraz `"straznik": 1` w obu `GEMY_PO_RANDZE`.
+
 ## Do ustalenia
 - Wariant (pytanie 226 w [[Pytania otwarte]]): W2, W1, W3 albo połączenie, np. W2 teraz, a W3 później razem z bestiariuszem.
 - Czy przy okazji ruszać inne dźwignie: tańsze kolejne poziomy węzłów (wzór z v5: `× (1 + 0,5 × (poziom − 1))` zamiast `× poziom`) albo więcej Diamentów za poziom. Zdanie agenta (D-114): najpierw sam drop. Tańsze drzewko zmniejsza też wartość paczek, a drop daje dodatkowo nagrodę w samej walce, czyli tam, gdzie gracz spędza 60% czasu.
