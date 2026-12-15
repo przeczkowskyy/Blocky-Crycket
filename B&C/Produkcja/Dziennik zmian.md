@@ -6,6 +6,32 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 20:40 · Claude Code u Karola (telefon dalej)
+- Zlecenie Karola z 15.12: „Tak optymalizuj telefon również”. Sprawdzone w Device Simulator na Galaxy A06, iPhone 14 i iPad 9. Zmiany są w Studio i na GitHubie (commity 2ed4f802 i f91a84bc), jeszcze nie w wydaniu.
+- **Wynik walki** (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`): gdy podpisy nagród wyszłyby poniżej 14,5 pkt, okno rośnie w bezpiecznym obszarze. Na Galaxy A06 podpisy mają 14 pkt (wcześniej 9–11), przyciski NEXT i CLOSE 44 pkt. iPad i komputer bez zmian. Próba `telefon.py` przeszła poza znanymi drobnymi napisami w panelu wyboru prototypu (dotyczą tylko prób).
+- **SKIP scenki króla** (`swiat/brama_klodka`): za pierwszym razem scenka leci bez pomijania. Od drugiego oglądania jest przycisk SKIP (Candy, 44–64 pkt, prawy dolny róg), a także spacja, Enter i przycisk B. Nowe pliki i zmiany:
+  - atrybut `BramaKrolWidzial` ustawia serwer z profilu (klucz albo otwarta brama), więc zapis jest trwały;
+  - po pominięciu brama się otwiera, a gracz dostaje klucz;
+  - `dane.py` (pomin_od_s, pomin_wys, teksty.pomin), `KrolBramy.luau`, `ScenkaBramy.luau`, `SerwerBramy.server.luau`, `KlientBramy.client.luau`, `testy/proba_krola.py --pomin` (P01–P04), README.
+  - Wyniki: `proba_krola.py` 12/12 na iPhone 14 i Galaxy A06, `test_brama.py` 26/26. Krok „król” poradnika bez zmian; plików `swiat/poradnik` nie ruszałem.
+- **Questy na telefonie** (`src/client/OknoQuestowClient.client.luau`, plik Pawła, D-280, komentarz „Karol 15.12, telefon”): przy skali okna poniżej 0,5 jest osobny układ wiersza.
+  - Opis się zawija i ma 15 pkt, nazwa 16, postęp 14, nagroda 22, przyciski 45 pkt.
+  - Widać 3,4 wiersza, resztę po przewinięciu.
+  - iPad i komputer mają układ z makiety.
+- **„FOREST · YOUR HERO” w miasteczku:** to próbny panel bohatera z `swiat/las_potwory`, widoczny tylko w Studio. Strefa Lasu sięgała 40 kroków za płytę krainy, aż do kuźni i bramy. W `swiat/las_pas_gra/zbuduj.py` ustawione `PANEL_ZAPAS = 0`.
+- **Pełne tła w oknach Pawła:** ściemnienia, pasy i błyski sięgają krawędzi ekranu, a napisy i przyciski zostają w bezpiecznym obszarze. Zmienione pliki:
+  - `KinoLosowania.luau`;
+  - `MenuKolowe.luau`;
+  - `CandyRama.luau`;
+  - `SkillTreeClient.client.luau`;
+  - `ScenkaSakwy.luau`.
+  - Przed każdym plikiem sprawdzona historia: Paweł nie zmieniał żadnego w ostatnich 3 godzinach.
+  - `JajkoKoroweClient` pominięty, bo Paweł miał aktywną pracę „jajka-candy” na tym pliku.
+- **Zostaje:**
+  - okno jajka;
+  - cząstki w scenkach na małym ekranie;
+  - lewa kolumna questów (DAILY / GOALS, ok. 13 pkt).
+- Raport w panelu z planszą przed i po: `r-20261215-203820-23d1`. [[Zadania]]: zadanie „Telefon dalej” odhaczone.
 ## 2026-12-15 ok. 20:15 · Claude Code u Karola (D-282: poradnik obowiązkowy; dalej telefon)
 - Karol po wydaniu 1365: „gracz może miec pety przed pierwszym wykuciem… Poradnik jest obowiązowy, nie da się go pominąć… Imie króla git. Tak optymalizuj telefon również.” Zapisane jako **D-282** (zdecydował: Karol 2026-12-15): bez SKIP TUTORIAL, jajka bez blokady przed kuźnią, król „King Acorn”, pytanie o łup kowala przed kuźnią odpada. Uwaga agenta (D-114): ciche zabezpieczenie kroku, który się zaciął.
 - [[Zadania]]: zamknięte pytanie o jajko i łup przed kuźnią (szczęście początkującego zostaje jak jest); dwa nowe zadania — poradnik obowiązkowy i telefon dalej. [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]]: trzy pytania zamknięte.

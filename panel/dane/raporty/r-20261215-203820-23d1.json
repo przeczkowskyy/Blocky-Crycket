@@ -1,0 +1,29 @@
+{
+ "id": "r-20261215-203820-23d1",
+ "tytul": "Telefon dalej: wynik walki, SKIP scenki króla, questy, pełne tła",
+ "opis_md": "**Telefon dalej** (Karol 15.12: „Tak optymalizuj telefon również”). Wszystko jest w Studio i na GitHubie; pójdzie w następnym wydaniu gry. Sprawdzone w Device Simulator na trzech urządzeniach: Galaxy A06, iPhone 14 (z wycięciem) i iPad 9.\n\n**Co się zmieniło**\n- **Okno wyniku walki** na małym telefonie jest większe:\n  - podpisy nagród mają 14 punktów zamiast 9–11;\n  - przyciski NEXT i CLOSE mają 44 punkty;\n  - okno nie wychodzi poza bezpieczny obszar ekranu;\n  - na iPadzie i komputerze nic się nie zmienia.\n- **Scenka króla (ok. 18 s):** za pierwszym razem leci w całości, bez pomijania. Od drugiego oglądania w prawym dolnym rogu jest żółty przycisk **SKIP**. Działa też spacja, Enter i przycisk B na padzie.\n  - Po pominięciu brama i tak się otwiera, a gracz dostaje klucz.\n  - To, że scenka była już widziana, zapisuje się na stałe.\n  - Krok „król” w poradniku działa jak wcześniej: próba 12 z 12.\n- **Questy na telefonie:**\n  - opisy mają 15 punktów, nazwy 16, przyciski 45;\n  - mieszczą się 3–4 questy, resztę widać po przewinięciu;\n  - iPad i komputer mają układ z makiety.\n- **Napis „FOREST · YOUR HERO” w miasteczku** pojawiał się przy kuźni i bramie, bo strefa Lasu sięgała 40 kroków za krawędź krainy. Teraz pojawia się tylko w Lesie. To zresztą panel próbny, widoczny tylko w Studio.\n- **Ściemnienia, pasy i błyski w oknach Pawła sięgają teraz krawędzi ekranu**, także pod wycięciem iPhone'a. Napisy i przyciski zostają w bezpiecznym obszarze. Dotyczy to okien:\n  - losowania;\n  - menu kołowego;\n  - ramek Candy;\n  - drzewka umiejętności;\n  - scenki sakwy.\n\n**Czego nie ma**\n- **Okno jajka:** Paweł w tej chwili nad nim pracuje (jajka Candy), więc go nie ruszałem.\n- **Cząstki w scenkach** nadal nie zmniejszają się na małych ekranach.\n- **Lewa kolumna questów** (DAILY / GOALS, licznik „New quests in”) jest nadal drobna, ok. 13 punktów.\n\n**Na planszy**\n- Na Galaxy A06 okno wyniku zasłania środek kart walczących, więc imiona są częściowo przykryte. Wynik uznałem za ważniejszy.\n- Czarny kształt po lewej w scenie ze SKIP to otwarte skrzydło bramy z poprzedniej próby. Ten błąd dotyczy tylko testu, nie gry.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-15T20:38:20+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
+   "etykieta": "Okno wyniku walki"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/brama_klodka/zrodla/KrolBramy.luau",
+   "etykieta": "Scenka króla (SKIP)"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/client/OknoQuestowClient.client.luau",
+   "etykieta": "Okno questów"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
