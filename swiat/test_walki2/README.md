@@ -1604,5 +1604,9 @@ napisy tak, jak gra; przy dużych skokach między klatkami arkusza napis może w
   33 pkt.
 - Próba na prawdziwym Device Simulatorze: `testy/telefon.py --urzadzenie iphone_14,samsung_galaxy_a06,ipad_9th_generation,hd_1080
   --wyj <folder poza repo>` (kilka urządzeń w jednym Play, cele dotyku i tła w raporcie).
-- Zostaje: karta wyniku na małym telefonie jest niska (zaczyna się pod kartami walczących, #22), więc podpisy i liczby
-  nagród mają 9–11 pkt (Galaxy A06) — do decyzji, czy na telefonie karta może zasłonić karty walczących.
+- ~~Zostaje: karta wyniku na małym telefonie jest niska~~ — **15.12.2026 (Karol: „optymalizuj telefon”)**: gdy okno
+  wyniku pod kartami walczących dałoby podpisom nagród mniej niż `MIN_NAPIS_WYNIKU` (14,5 pkt; podpis = 0,24 kafla ×
+  0,235 karty × 0,86 okna), okno rośnie do potrzebnej wysokości i wchodzi wyżej, na przyciemnione karty walczących
+  (portrety widać po bokach), najwyżej do dołu paska Roblox (atrybut okna `NaTelefon`). Komputer i tablet bez zmian.
+  Pomiar `telefon.py --urzadzenie samsung_galaxy_a06,iphone_14,ipad_9th_generation`: Galaxy A06 podpisy 9–11 → 14 pkt,
+  liczby 15, podtytuł 17, NEXT / CLOSE 116 × 44 pkt; iPhone 14 podpisy 15, liczby 16; iPad 9 bez zmian (23 / 25).

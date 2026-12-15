@@ -378,6 +378,8 @@ local function scenkaKrola()
 	kontener:SetAttribute("KrolScenaStart", os.clock())
 	local ok, wynik = pcall(KR.graj, D, b, stan.krol, {
 		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci, przelot = D.przelot,
+		-- 15.12.2026 (Karol, telefon): SKIP przy drugim i kolejnym oglądaniu (atrybut gracza z serwera bramy)
+		pominiecie = A.widzial ~= nil and gracz:GetAttribute(A.widzial) == true,
 		prosOKlucz = function()
 			zdarzenia:FireServer("kluczOdKrola")
 			return czekajAtrybut(A.klucz, 4)
@@ -462,6 +464,18 @@ sterowanie.OnInvoke = function(co)
 	elseif co == "krolStart" then
 		task.spawn(scenkaKrola)
 		return stan.krol ~= nil
+	elseif co == "krolPomin" then -- 15.12.2026: jak dotknięcie SKIP (false = nie ma przycisku / nie wolno)
+		return KR.pomin()
+	elseif co == "krolPrzycisk" then
+		local pg = gracz:FindFirstChildOfClass("PlayerGui")
+		local g = pg and pg:FindFirstChild("BramaKinoNapisy")
+		local p = g and g:FindFirstChild("PominKrola")
+		if not p then
+			return { jest = false }
+		end
+		return { jest = true, widac = p.Visible, w = p.AbsoluteSize.X, h = p.AbsoluteSize.Y, x = p.AbsolutePosition.X,
+			y = p.AbsolutePosition.Y, gx = g.AbsolutePosition.X, gy = g.AbsolutePosition.Y, gw = g.AbsoluteSize.X,
+			gh = g.AbsoluteSize.Y }
 	elseif co == "prompt" then
 		return stan.prompt
 	elseif co == "wcisnij" then

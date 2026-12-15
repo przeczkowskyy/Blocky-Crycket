@@ -127,6 +127,17 @@ local function publikuj(gracz, st)
 	gracz:SetAttribute(D.atrybuty.otwarta, st.otwarta)
 end
 
+-- 15.12.2026 (Karol, telefon): „już widział scenkę króla” → klient pokazuje przycisk SKIP przy drugim i kolejnym
+-- oglądaniu. Trwałe bez nowego pola w zapisie: klucz daje tylko król, więc profil z kluczem albo otwartą bramą = gracz
+-- scenkę widział (także gdy tryb próby albo „poradnik od nowa” zaczyna mu bramę od nowa w pamięci); w tej sesji
+-- serwera — po kluczu od króla.
+local function oznaczWidzial(gracz, wpis)
+	wpis.widzial = true
+	if D.atrybuty.widzial then
+		gracz:SetAttribute(D.atrybuty.widzial, true)
+	end
+end
+
 local function dajKlucz(gracz, wpis, powod)
 	if wpis.st.klucz or wpis.st.otwarta then
 		return false
@@ -134,6 +145,7 @@ local function dajKlucz(gracz, wpis, powod)
 	wpis.st = L.poKluczu(wpis.st)
 	zapiszProfil(gracz, wpis.st)
 	publikuj(gracz, wpis.st)
+	oznaczWidzial(gracz, wpis)
 	ile.klucze += 1
 	kontener:SetAttribute("Klucze", ile.klucze)
 	kontener:SetAttribute("OstatniKlucz", gracz.Name .. ": " .. powod)
@@ -164,9 +176,13 @@ local function obsluzGracza(gracz)
 	if not czekajNaProfil(gracz) then
 		return
 	end
-	wpis.st = if trybProby() or odNowa(gracz) then L.nowyStan() else L.zProfilu(czytajProfil(gracz))
+	local zProfilu = L.zProfilu(czytajProfil(gracz))
+	wpis.st = if trybProby() or odNowa(gracz) then L.nowyStan() else zProfilu
 	wpis.gotowy = true
 	publikuj(gracz, wpis.st)
+	if zProfilu.klucz or zProfilu.otwarta then
+		oznaczWidzial(gracz, wpis)
+	end
 	gracz:SetAttribute("BramaGotowa", true)
 end
 

@@ -803,6 +803,10 @@ function S.odtworz(D, b, zamek, opcje)
 		local t = start
 		local atr = D.scena_test.atrybut_pauzy
 		while t < koniec do
+			-- 15.12.2026: SKIP scenki króla w czasie otwierania wrót — koniec od razu (sprzątanie niżej otwiera wrota)
+			if opcje.przerwij and opcje.przerwij() then
+				break
+			end
 			local dt = RunService.Heartbeat:Wait()
 			local nt = t + dt
 			local pauza = if kont then kont:GetAttribute(atr) else nil

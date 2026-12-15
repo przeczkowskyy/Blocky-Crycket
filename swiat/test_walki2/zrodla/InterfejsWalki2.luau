@@ -40,6 +40,10 @@ local WYS_ODNIESIENIA = 720
 local ZAPAS_TLA = 400 -- px: o tyle pasy, zasłona i przyciemnienie wychodzą poza obszar bezpieczny (do krawędzi ekranu)
 local MIN_DOTYK = 44 -- pkt: najmniejszy cel dotyku (przyciski rzędu, NEXT / CLOSE)
 local WYS_PRZYCISKOW = 0.115 -- wysokość rzędu przycisków w prawym dolnym rogu (ułamek kadru; opis przy _zbudujRzadPrzyciskow)
+-- okno wyniku (15.12.2026, telefon): najmniejsza wysokość podpisu nagrody (pkt) i jego udział w wysokości okna — podpis
+-- 0,24 kafla, kafel 0,215–0,25 karty, karta 0,86 okna (z przedmiotem za pierwszą wygraną rząd jest niższy: 0,044)
+local MIN_NAPIS_WYNIKU = 14.5
+local PODPIS_WYNIKU = 0.24 * 0.235 * 0.86
 local kontener = script.Parent.Parent -- Workspace/TestWalki2
 
 --[[ Emulacja ekranu telefonu (tylko testy): atrybut kontenera EmulacjaEkranu = Vector2 (rozmiar ekranu w punktach,
@@ -826,8 +830,21 @@ function Interfejs:_przelicz()
 	if self.wynik and self.wynik.uchwyt then
 		local gora = self.gornyMargines + 0.215
 		local wys = math.min(0.76, (0.975 - gora) / 0.96)
+		-- 15.12.2026 (Karol, telefon: „karta wyniku na małym telefonie”): pod kartami walczących okno na Galaxy A06 miało
+		-- ok. 205 pkt wysokości, a podpisy nagród 9–11 pkt. Gdy tak niskie okno dałoby podpisom mniej niż MIN_NAPIS_WYNIKU,
+		-- okno rośnie do potrzebnej wysokości i w razie potrzeby wchodzi wyżej — na przyciemnione karty walczących (zostają
+		-- pod nim, widać ich portrety po bokach), najwyżej do dołu paska Roblox. Na komputerze i tablecie bez zmian.
+		local potrzeba = MIN_NAPIS_WYNIKU * f / (PODPIS_WYNIKU * kadrWys)
+		self.wynikNaTelefon = wys < potrzeba
+		if self.wynikNaTelefon then
+			local najwyzej = if zajete > 0 then (zajete + 6) / kadrWys else 0.03
+			local wysMaks = math.min(0.9, (0.975 - najwyzej) / 0.96)
+			wys = math.min(potrzeba, wysMaks)
+			gora = math.max(najwyzej, math.min(gora, 0.975 - 0.96 * wys))
+		end
 		self.wynik.uchwyt.Size = UDim2.fromScale(0.9, wys)
 		self.wynik.uchwyt.Position = UDim2.fromScale(0.5, gora + 0.46 * wys)
+		self.wynik.uchwyt:SetAttribute("NaTelefon", self.wynikNaTelefon)
 	end
 	-- napisy nad postaciami nie wchodzą na tabliczki ani na wstęgę
 	self.gornaGranicaNapisow = math.max(0.35, self.gornyMargines + 0.31)

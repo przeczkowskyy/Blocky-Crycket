@@ -53,9 +53,21 @@ local function etap(kontener, nazwa)
 	end
 end
 
+-- 15.12.2026 (Karol, telefon): przycisk SKIP przy drugim i kolejnym oglądaniu scenki. Bieżąca scenka (biezaca) ma flagę
+-- pomin; każde czekanie w scence ją sprawdza i przerywa scenkę błędem POMINIETA — graj() kończy wtedy skrótem: klucz
+-- i otwarcie bramy przez serwer jak zawsze, kłódka znika, wrota otwarte, bez przelotu.
+local POMINIETA = "BramaKrolPominieta"
+local biezaca: { pomin: boolean, wolno: boolean, przycisk: GuiObject? }? = nil
+local function sprawdzPomin()
+	if biezaca and biezaca.pomin then
+		error(POMINIETA, 0)
+	end
+end
+
 local function czekaj(czas, krok)
 	local t0 = os.clock()
 	while true do
+		sprawdzPomin()
 		local u = math.min(1, (os.clock() - t0) / czas)
 		if krok then
 			krok(u, os.clock() - t0)
@@ -65,6 +77,28 @@ local function czekaj(czas, krok)
 		end
 		RunService.Heartbeat:Wait()
 	end
+end
+
+local function pauza(s)
+	local t0 = os.clock()
+	repeat
+		sprawdzPomin()
+		RunService.Heartbeat:Wait()
+	until os.clock() - t0 >= s
+	sprawdzPomin()
+end
+
+-- pominięcie bieżącej scenki (przycisk SKIP, klawisz, haczyk próby); false = nie ma czego pominąć albo nie wolno
+function K.pomin(): boolean
+	local b = biezaca
+	if not (b and b.wolno and not b.pomin) then
+		return false
+	end
+	b.pomin = true
+	if b.przycisk then
+		b.przycisk.Visible = false
+	end
+	return true
 end
 
 local function grunt(p, wyklucz)
@@ -279,6 +313,134 @@ end
 
 ------------------------------------------------------------------ scenka
 -- opcje: zamek, kontener, prosOKlucz() → bool, otworz() → bool (czeka na „scenka”), sterowanie(wlacz)
+-- przycisk SKIP (15.12.2026, Karol, telefon): żółta pigułka Candy z zestawu Pawła (Shared.CandyKit, Male.Pigulka.Zolta;
+-- bez zestawu — żółta zaokrąglona ramka), napis jak w reszcie gry po angielsku. Stoi w GUI napisów scenki (obszar
+-- bezpieczny, nic pod wcięciem), w prawym dolnym rogu tuż nad dolnym pasem kinowym — zdanie króla w pasie zostaje
+-- odkryte. Wysokość: D.krol.pomin_wys obszaru bezpiecznego, nie mniej niż 44 pkt (cel dotyku). Także spacja, Enter
+-- i B na padzie. Zwraca przycisk i funkcję sprzątania (klawisze, połączenia).
+local ContextActionService = game:GetService("ContextActionService")
+local AKCJA_POMIN = "BramaKrolPomin"
+local function pigulkaCandy(): { any }?
+	local RS = game:GetService("ReplicatedStorage")
+	local shared = RS:FindFirstChild("Shared")
+	local m = shared and shared:FindFirstChild("CandyKit")
+	if not (m and m:IsA("ModuleScript")) then
+		return nil
+	end
+	local ok, kit = pcall(require, m)
+	local cz = ok and type(kit) == "table" and type(kit.Male) == "table" and type(kit.Male.Pigulka) == "table"
+		and kit.Male.Pigulka.Zolta
+	return if type(cz) == "table" and type(cz[1]) == "string" then cz else nil
+end
+
+local function przyciskPomin(D, kino): (GuiObject?, () -> ())
+	local rodzic = kino and kino.napisy
+	if not (rodzic and rodzic.Parent) then
+		return nil, function() end
+	end
+	local KR = D.krol
+	local b = Instance.new("ImageButton")
+	b.Name = "PominKrola"
+	b.AnchorPoint = Vector2.new(1, 1)
+	b.BackgroundTransparency = 1
+	b.AutoButtonColor = false
+	b.Visible = false
+	b.ZIndex = 8
+	local cz = pigulkaCandy()
+	local konce = {}
+	if cz then
+		-- trzy kawałki obrazu (lewy koniec, środek, prawy koniec) — jak CandyWalki w walce: ScaleType.Slice ucinał
+		-- niskiej pigułce górę (próba 15.12 na iPhonie 14)
+		local W, H = cz[2], cz[3]
+		local r = math.floor(H / 2) - 1
+		for i, kaw in { { 0, r }, { r, W - 2 * r }, { W - r, r } } do
+			local im = Instance.new("ImageLabel")
+			im.Name = ({ "Lewy", "Srodek", "Prawy" })[i]
+			im.BackgroundTransparency = 1
+			im.Image = cz[1]
+			im.ImageRectOffset = Vector2.new(kaw[1], 0)
+			im.ImageRectSize = Vector2.new(kaw[2], H)
+			im.ScaleType = Enum.ScaleType.Stretch
+			im.ZIndex = 8
+			im.Parent = b
+			konce[i] = im
+		end
+		konce.proporcja = r / H
+	else
+		b.BackgroundTransparency = 0
+		b.BackgroundColor3 = Color3.fromRGB(255, 212, 58)
+		local rog = Instance.new("UICorner")
+		rog.CornerRadius = UDim.new(0.5, 0)
+		rog.Parent = b
+		local obr = Instance.new("UIStroke")
+		obr.Color, obr.Thickness, obr.ApplyStrokeMode = TUSZ, 3, Enum.ApplyStrokeMode.Border
+		obr.Parent = b
+	end
+	local napis = Instance.new("TextLabel")
+	napis.Name = "Napis"
+	napis.BackgroundTransparency = 1
+	napis.AnchorPoint = Vector2.new(0.5, 0.5)
+	napis.Position = UDim2.fromScale(0.5, 0.47)
+	napis.Size = UDim2.fromScale(0.62, 0.52)
+	napis.TextScaled = true
+	napis.FontFace = FONT
+	napis.TextColor3 = Color3.new(1, 1, 1)
+	napis.Text = D.teksty.pomin or "SKIP"
+	napis.ZIndex = 9
+	local obrys = Instance.new("UIStroke")
+	obrys.Color, obrys.Thickness = TUSZ, 2
+	obrys.Parent = napis
+	napis.Parent = b
+	local skala = Instance.new("UIScale")
+	skala.Parent = b
+	local polaczenia = {}
+	local function uloz()
+		local r = rodzic.AbsoluteSize
+		if r.Y < 1 then
+			return
+		end
+		local h = math.floor(math.clamp(r.Y * (KR.pomin_wys or 0.11), 44, KR.pomin_maks_pkt or 64) + 0.5)
+		b.Size = UDim2.fromOffset(math.floor(h * 2.6 + 0.5), h)
+		if cz then
+			local kw = math.floor(h * konce.proporcja + 0.5)
+			konce[1].Position, konce[1].Size = UDim2.fromOffset(0, 0), UDim2.new(0, kw, 1, 0)
+			konce[2].Position, konce[2].Size = UDim2.fromOffset(kw, 0), UDim2.new(1, -2 * kw, 1, 0)
+			konce[3].AnchorPoint = Vector2.new(1, 0)
+			konce[3].Position, konce[3].Size = UDim2.fromScale(1, 0), UDim2.new(0, kw, 1, 0)
+		end
+		obrys.Thickness = math.max(1.5, h / 22)
+		local m = math.max(8, math.floor(r.Y * 0.025))
+		local pelny = if kino.gui and kino.gui.Parent then kino.gui.AbsoluteSize.Y else r.Y
+		b.Position = UDim2.new(1, -m, 1, -math.ceil(pelny * Kot.PASEK) - m)
+	end
+	table.insert(polaczenia, rodzic:GetPropertyChangedSignal("AbsoluteSize"):Connect(uloz))
+	table.insert(polaczenia, b.MouseButton1Down:Connect(function()
+		skala.Scale = 0.92
+	end))
+	table.insert(polaczenia, b.MouseButton1Up:Connect(function()
+		skala.Scale = 1
+	end))
+	table.insert(polaczenia, b.Activated:Connect(function()
+		K.pomin()
+	end))
+	uloz()
+	b.Parent = rodzic
+	ContextActionService:BindActionAtPriority(AKCJA_POMIN, function(_, st)
+		if st == Enum.UserInputState.Begin and b.Visible then
+			K.pomin()
+			return Enum.ContextActionResult.Sink
+		end
+		return Enum.ContextActionResult.Pass
+	end, false, 3000, Enum.KeyCode.Space, Enum.KeyCode.Return, Enum.KeyCode.ButtonB)
+	return b, function()
+		ContextActionService:UnbindAction(AKCJA_POMIN)
+		for _, c in polaczenia do
+			c:Disconnect()
+		end
+		b.Visible = false
+	end
+end
+
 function K.graj(D, b, krol, opcje)
 	local KR = D.krol
 	local kont = opcje.kontener
@@ -361,6 +523,24 @@ function K.graj(D, b, krol, opcje)
 		end
 	end
 	local wynik = false
+	-- SKIP (15.12.2026): tylko gdy gracz scenkę już widział (KlientBramy: atrybut D.atrybuty.widzial)
+	local wolnoPominac = opcje.pominiecie == true
+	local biez = { pomin = false, wolno = wolnoPominac, przycisk = nil }
+	biezaca = biez
+	if kont then
+		kont:SetAttribute("KrolPomijanie", wolnoPominac)
+		kont:SetAttribute("KrolPominieta", nil)
+	end
+	local zwolnijPomin = nil
+	if wolnoPominac then
+		biez.przycisk, zwolnijPomin = przyciskPomin(D, kino)
+		task.delay(KR.pomin_od_s or 0.6, function()
+			if biezaca == biez and not biez.pomin and biez.przycisk and biez.przycisk.Parent then
+				biez.przycisk.Visible = true
+			end
+		end)
+	end
+	local podBrama = b.ramka * Vector3.new(0, 0, 2.4) -- miejsce kota pod kłódką (też po pominięciu)
 	local ok, blad = pcall(function()
 		-- 1. kot patrzy na króla, król odwraca się do kota
 		local P = hrp.Position
@@ -397,6 +577,7 @@ function K.graj(D, b, krol, opcje)
 		local t0 = os.clock()
 		local function doChwili(t)
 			while os.clock() - t0 < t do
+				sprawdzPomin()
 				RunService.Heartbeat:Wait()
 			end
 		end
@@ -442,6 +623,7 @@ function K.graj(D, b, krol, opcje)
 			if a >= 1 then
 				break
 			end
+			sprawdzPomin()
 			RunService.Heartbeat:Wait()
 		end
 		-- 4. złapany: dymek, iskry, prośba do serwera o klucz
@@ -459,8 +641,9 @@ function K.graj(D, b, krol, opcje)
 		-- 4. cięcie: trzy czwarte zza prawego ramienia kota (dotąd kamera stała przed kotem, odwrócona od bramy)
 		ujecie(CFrame.lookAt(P - kierunek * 3.8 + prawo * 7.0 + UP * 3.6, P + kierunek * 1.5 + UP * 1.7), nil, 52, true)
 		stan.patrz = P + UP * 2
+		stan.prosil = true
 		task.spawn(opcje.prosOKlucz)
-		task.wait(1.25)
+		pauza(1.25)
 		-- 5. bieg pod kłódkę
 		etap(kont, "marsz")
 		ruch:oddaj()
@@ -470,6 +653,7 @@ function K.graj(D, b, krol, opcje)
 		local predkosc = hum.WalkSpeed
 		hum.WalkSpeed = math.max(predkosc, 16)
 		hum:MoveTo(cel)
+		stan.predkosc = predkosc -- (pominięcie w biegu: prędkość i kolizje wracają po scence)
 		local tm = os.clock()
 		local zaKotem = poziomo(cel - hrp.Position)
 		-- 14.12.2026 (playtest Pawła 13.12, uwaga 12: „postać blokuje się o ścianę”): kot, który utknął na przeszkodzie
@@ -477,6 +661,7 @@ function K.graj(D, b, krol, opcje)
 		-- przeskakiwał pod bramę. Teraz po ok. 0,45 s bez ruchu daleko od celu części na linii biegu tracą kolizję —
 		-- tylko u tego gracza (postać jest fizyką klienta) i tylko na czas biegu — i kot biegnie dalej.
 		local zdjete = {}
+		stan.zdjete = zdjete
 		local probowano = false
 		local function zdejmijPrzeszkody(h: Vector3)
 			local params = RaycastParams.new()
@@ -524,6 +709,7 @@ function K.graj(D, b, krol, opcje)
 			if reszta < 1.5 or (os.clock() - tm > 0.6 and wPoziomie < 1 and reszta < 4) then
 				break
 			end
+			sprawdzPomin()
 			RunService.Heartbeat:Wait()
 		end
 		for _, z in zdjete do
@@ -531,7 +717,9 @@ function K.graj(D, b, krol, opcje)
 				z.czesc.CanCollide = z.bylo
 			end
 		end
+		stan.zdjete = nil
 		hum.WalkSpeed = predkosc
+		stan.predkosc = nil
 		hum:MoveTo(hrp.Position)
 		stan.patrz = zamek.dziurka.Position
 		-- 6. skok, wbicie klucza w kłódkę, wiszenie
@@ -541,7 +729,7 @@ function K.graj(D, b, krol, opcje)
 		-- 6. cięcie: z boku przedbramia na skok i kłódkę, dalej niż dotąd
 		ujecie(CFrame.lookAt(b.ramka * Vector3.new(-3.4, 4.4, 13.8), b.ramka * Vector3.new(0.5, 5.4, 1.2)), nil, 55, true)
 		ruch:graj("skok", 0.08)
-		task.wait(0.2)
+		pauza(0.2)
 		S.dzwiek(D, "skok")
 		hrp.Anchored = true
 		local poKluczu = S.pozaKlucza(b, zamek, -0.3, 0) * klucz.rel
@@ -580,7 +768,9 @@ function K.graj(D, b, krol, opcje)
 		local wzgl = CFrame.new(chwyt):ToObjectSpace(hrp.CFrame)
 		-- 7. otwarcie: serwer sprawdza klucz i odległość, potem dalszy ciąg scenki bramy od przekręcenia
 		etap(kont, "otwarcie")
+		stan.otwieral = true
 		local zgoda = opcje.otworz()
+		stan.otwarta = zgoda
 		if not zgoda then
 			error("serwer nie otworzył bramy")
 		end
@@ -590,6 +780,9 @@ function K.graj(D, b, krol, opcje)
 		local spadl = false
 		S.odtworz(D, b, zamek, {
 			kontener = kont, start = D.scena.kontynuacja.start, klucz = klucz, bezPowrotu = true,
+			przerwij = function() -- SKIP w czasie otwierania wrót: scenka bramy kończy się od razu (wrota otwarte)
+				return biezaca ~= nil and biezaca.pomin
+			end,
 			naObrot = function(a)
 				if not spadl then
 					hrp.CFrame = CFrame.new(chwyt) * CFrame.fromAxisAngle(b.przod, -a * math.rad(28)) * wzgl
@@ -612,8 +805,10 @@ function K.graj(D, b, krol, opcje)
 		stan.kamera = true
 		local tz = os.clock()
 		while hum.FloorMaterial == Enum.Material.Air and os.clock() - tz < 1.5 do
+			sprawdzPomin()
 			RunService.Heartbeat:Wait()
 		end
+		sprawdzPomin()
 		local Pk = hrp.Position
 		local doKrola = poziomo(krol.cf.Position - Pk)
 		hrp.CFrame = CFrame.lookAt(Pk, Pk + doKrola)
@@ -631,7 +826,7 @@ function K.graj(D, b, krol, opcje)
 		RigNpc.graj(u, "powitanie", 0.2)
 		ruch:graj("machanie", 0.15)
 		S.dymek(D, u.kosci[RIG.glowa], D.teksty.krol_pa, ZIELONY, 3.4 * KR.skala, 1.4, 5)
-		task.wait(1.45)
+		pauza(1.45)
 		etap(kont, "znika")
 		S.dzwiek(D, "znika")
 		S.dzwiek(D, "blysk")
@@ -664,10 +859,15 @@ function K.graj(D, b, krol, opcje)
 		krol.wykrzyknik.Enabled = false
 		krol.imie.Enabled = false
 		ruch:oddaj()
-		task.wait(0.55)
+		pauza(0.55)
 		wynik = true
 	end)
-	if not ok then
+	local pominieta = biez.pomin
+	biezaca = nil
+	if zwolnijPomin then
+		zwolnijPomin()
+	end
+	if not ok and not pominieta then
 		warn("[BramaKlodka] scenka króla: " .. tostring(blad))
 	end
 	for _, c in polaczenia do
@@ -677,11 +877,49 @@ function K.graj(D, b, krol, opcje)
 		ruch:oddaj()
 		hrp.Anchored = false
 	end)
+	if pominieta then
+		-- skrót po SKIP: kolizje i prędkość z biegu wracają, kot staje pod kłódką, klucz i otwarcie przez serwer (te same
+		-- prośby i sprawdzenia co w scence), kłódka znika, wrota otwarte; bez pożegnania i bez przelotu
+		etap(kont, "pominieta")
+		if kont then
+			kont:SetAttribute("KrolPominieta", os.clock())
+		end
+		for _, z in stan.zdjete or {} do
+			if z.czesc.Parent then
+				z.czesc.CanCollide = z.bylo
+			end
+		end
+		if stan.predkosc then
+			hum.WalkSpeed = stan.predkosc
+		end
+		local okP, bladP = pcall(function()
+			if not stan.otwarta then
+				local miejsce = Vector3.new(podBrama.X, hrp.Position.Y, podBrama.Z)
+				hrp.CFrame = CFrame.lookAt(miejsce, miejsce + b.las)
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hum:MoveTo(miejsce)
+				if not stan.prosil then
+					stan.prosil = true
+					opcje.prosOKlucz()
+				end
+				stan.otwarta = opcje.otworz()
+			end
+			if stan.otwarta then
+				klucz.usun()
+				S.usunZamek(opcje.zamek)
+				S.ustawOtwarta(b, true)
+				wynik = true
+			end
+		end)
+		if not okP then
+			warn("[BramaKlodka] pominięcie scenki króla: " .. tostring(bladP))
+		end
+	end
 	-- 9. przelot przez Las jako ciąg dalszy tej samej scenki (Karol, sesja 30.11.2026: „ruchy króla są ok”, a zaraz po
 	-- otwarciu bramy przelot przez Las): kamera zostaje na ostatnim ujęciu, przelot gra pakiet cutscenki biomu i oddaje
 	-- kamerę za gracza; bez przelotu (już obejrzany, brak pakietu) kamera wraca jak dotąd
 	local poPrzelocie = false
-	if wynik and opcje.przelot then
+	if wynik and opcje.przelot and not pominieta then
 		etap(kont, "przelot")
 		poPrzelocie = Kot.przelot(opcje.przelot)
 	end

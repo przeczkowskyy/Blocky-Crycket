@@ -30,7 +30,9 @@ USTAWIENIA = {
     "wersja": 1,
     "kontener": "BramaKlodka",
     "pakiet": "brama_lesna",             # Sygnaly/DanePakietu → profil.pakiety.brama_lesna
-    "atrybuty": {"klucz": "BramaKlucz", "otwarta": "BramaOtwarta"},   # atrybuty gracza (serwer → klient)
+    # atrybuty gracza (serwer → klient); widzial (15.12.2026, Karol: POMIŃ scenki króla przy drugim oglądaniu) = gracz
+    # już raz dostał klucz od króla — z profilu (klucz albo otwarta brama) albo w tej sesji serwera
+    "atrybuty": {"klucz": "BramaKlucz", "otwarta": "BramaOtwarta", "widzial": "BramaKrolWidzial"},
     "stan_gracza": {"kontener": "StanGracza", "sygnal": "DanePakietu", "wczytany": "StanGraczaWczytany",
                     "rasa": "Race", "czekaj_s": 6.0, "maks_s": 90.0},
     "model": {"mapa": "MiasteczkoBazar", "brama": "BramaLesna", "lewe": "WrotaLewe", "prawe": "WrotaPrawa", "skrzydlo": "Wrota"},
@@ -54,6 +56,9 @@ USTAWIENIA = {
         "lot_klucza_s": 0.8, "wysokosc_lotu": 4.2,
         # 14.12.2026 (D-274, poradnik v2 Karola): ujęcie ze zdaniem o porwanej kotce przed „TAKE THIS KEY!”
         "kotka_s": 3.4,
+        # 15.12.2026 (Karol, telefon): przy drugim i kolejnym oglądaniu przycisk SKIP (po pomin_od_s od startu scenki);
+        # wysokość: ułamek obszaru bezpiecznego, nie mniej niż 44 pkt (cel dotyku), nie więcej niż pomin_maks_pkt
+        "pomin_od_s": 0.6, "pomin_wys": 0.11, "pomin_maks_pkt": 64.0,
     },
     # modele z Blendera (swiat/postacie/klucze_bram.py → ReplicatedStorage/KluczeBram); bez nich — klocki jak dawniej
     "modele": {"kontener": "KluczeBram", "klucz": "klucz_las", "klodka": "klodka_las", "ogniwo": "ogniwo_las",
@@ -84,6 +89,7 @@ USTAWIENIA = {
         # 14.12.2026 (D-274 — propozycja, część o grze bez podpisu; poradnik v2 Karola): jedno zdanie króla o porwanej
         # kotce, w dolnym pasie kinowym przed „TAKE THIS KEY!”; pusty napis = scenka jak dawniej
         "krol_kotka": "An evil wizard stole my beloved cat! Please, help me.",
+        "pomin": "SKIP",   # przycisk pominięcia scenki króla (drugie i kolejne oglądanie)
     },
     "dymek": {"obraz": "rbxassetid://105383434661458", "kolor": "E8452C", "proporcje": 1.3154},   # DymekKomiks (grafika Pawła)
     # scenka (sekundy od naciśnięcia E po przytrzymaniu) — jedna oś czasu, wszystko w ScenkaBramy.luau

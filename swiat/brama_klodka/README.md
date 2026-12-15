@@ -161,3 +161,26 @@ obszarze bezpiecznym (wcięcie z boku, pasek gestów na dole). Zasady od teraz:
   (`ContentProvider:PreloadAsync`), gdy król staje przy bramie albo kłódka krainy na bramie.
 - Próba: `testy/proba_krola.py <wyniki> --zrzuty-scenki [--bramy-krain]` z Device Simulatorem ustawionym przed próbą
   (iPhone 14: 8/8, iPad 9: 16/16 OK, 15.12.2026).
+
+## SKIP scenki króla przy drugim oglądaniu (15.12.2026, Karol: „optymalizuj telefon”)
+
+- **Pierwsze obejrzenie bez pominięcia**, przy drugim i kolejnym w prawym dolnym rogu (nad dolnym pasem kinowym, w GUI
+  napisów `BramaKinoNapisy`, czyli w obszarze bezpiecznym) żółta pigułka Candy **SKIP** — z zestawu Pawła
+  (`Shared.CandyKit`, `Male.Pigulka.Zolta`, trzy kawałki obrazu jak w `CandyWalki`; `ScaleType.Slice` ucinał niskiej
+  pigułce górę), wysokość 11% obszaru bezpiecznego, nie mniej niż 44 pkt (Galaxy A06 i iPhone 14: 114 × 44 pkt). Także
+  spacja, Enter i B na padzie. Pojawia się po `krol.pomin_od_s` (0,6 s).
+- **„Widział” bez nowego pola w zapisie:** klucz daje tylko król, więc profil z kluczem albo otwartą bramą = gracz scenkę
+  widział; w tej sesji serwera — po kluczu od króla. Serwer publikuje atrybut gracza `BramaKrolWidzial`
+  (`D.atrybuty.widzial`) także wtedy, gdy tryb próby albo „poradnik od nowa” (`BramaOdNowa`) zaczyna mu bramę od nowa
+  w pamięci — tester, który scenkę zna, może ją pominąć; nowy gracz w poradniku (krok „krol”) zawsze ogląda ją całą.
+- **Pominięcie:** każde czekanie scenki (`czekaj`, `pauza`, pętle lotu, biegu i lądowania, zegar scenki bramy przez
+  `opcje.przerwij`) sprawdza flagę i kończy scenkę; skrót: kolizje i prędkość z biegu wracają, kot staje pod kłódką,
+  klucz (`kluczOdKrola`) i otwarcie (`otworz`) idą do serwera jak w scence (te same sprawdzenia), kłódka znika, wrota
+  otwarte, kamera i sterowanie wracają — bez pożegnania i bez przelotu przez Las. Etap `KrolScena = pominieta`, atrybuty
+  kontenera `KrolPomijanie` (czy przycisk był) i `KrolPominieta`. Haczyki próby: `SterowanieKlienta` „krolPomin” (jak
+  dotknięcie) i „krolPrzycisk” (rozmiar i miejsce przycisku).
+- Próba: `testy/proba_krola.py <wyniki> --bez-filmu --pomin --zrzuty-scenki` — P01 pierwsza scenka bez SKIP i potem
+  „widział”, P02 druga scenka: SKIP ≥ 44 pkt w obszarze bezpiecznym, P03 SKIP kończy scenkę w ok. 1 s (brama otwarta,
+  król zniknął, kamera Custom, postać wolna, bez przelotu), P04 konsola czysta. 15.12.2026: iPhone 14 12/12 OK,
+  Galaxy A06 12/12 OK. (W próbie druga scenka gra przy otwartych już wrotach — haczyk „reset” nie zamyka skrzydeł — więc
+  w ujęciu ze zdaniem o kotce skrzydło zasłania lewą część kadru; u gracza scenka gra tylko przy zamkniętej bramie.)

@@ -30,6 +30,11 @@ pakiet bramy i tak jest w trybie próby — stan bramy tylko w pamięci). Przebi
   atrybut BramaKrainyZwlok), a po scence zwłok nie ma; B08: pasy kinowe (BramaKino) nie znikają na czas przelotu
   (cutscenka nie chowa ich z HUD-em).
   --film-tylko-bramy: film tylko scenki bramy krainy (scenka króla bez filmu).
+  --pomin (15.12.2026, Karol: SKIP przy drugim oglądaniu): P01 pierwsza scenka bez przycisku SKIP, po niej gracz „widział”
+      (atrybut BramaKrolWidzial); P02 brama od nowa (haczyk serwera „reset”), druga scenka rusza — przycisk SKIP widać,
+      co najmniej 44 pkt, w obszarze bezpiecznym (GUI BramaKinoNapisy); P03 SKIP (haczyk „krolPomin” = dotknięcie)
+      kończy scenkę w kilka sekund: etap „pominieta”, brama otwarta, król zniknął, kamera Custom, postać wolna, bez
+      przelotu; P04 konsola bez błędów pakietu; zrzut scenka_pomin_1512 (z Device Simulatorem: telefon).
   --bez-okna: nie wysuwa okna Studio na wierzch (zrzut i film mogą wyjść czarne, gdy okno w tle nie rysuje).
   --zrzuty-scenki (15.12.2026): zrzuty w scenie króla — zdanie o porwanej kotce w dolnym pasie (etap kotka) i dymek
       GOT IT! (etap zlapany); z Device Simulatorem ustawionym przed próbą pokazują pasy i napisy na telefonie.
@@ -219,6 +224,67 @@ def kowal_e(call, luau, js, czekaj, punkt, zapisz, zrzut):
 
 
 ETAPY_BRAMY = ["klucz", "podnosi", "marsz", "skok", "wisi", "obrot", "pekniecie", "wrota", "przelot", "koniec"]
+
+
+def pominiecie(call, luau, js, czekaj, punkt, zapisz, zrzut, m):
+    """--pomin (15.12.2026): SKIP scenki króla przy drugim oglądaniu (P01–P04)."""
+    from studio_mcp import StudioError  # noqa: E402
+    sterK = H + K + 'return H:JSONEncode(K.Sygnaly.SterowanieKlienta:Invoke("%s"))'
+    pierwsza = luau(K + 'return tostring(K:GetAttribute("KrolPomijanie"))', "Client")
+    widzial = luau(GR + 'return tostring(gracz:GetAttribute("BramaKrolWidzial"))', "Server")
+    punkt("P01", pierwsza == "false" and widzial == "true",
+          "pierwsza scenka: SKIP %s (ma nie być), po niej gracz widział: %s" % (pierwsza, widzial))
+    # brama od nowa (stan w pamięci serwera; znacznik próby — bez prawdziwego zapisu), król wraca, druga scenka
+    r = luau(H + GR + K + 'return H:JSONEncode(K.Sygnaly.SterowanieSerwera:Invoke("reset", gracz))', "Server")
+    log("  reset bramy:", r[:120])
+    luau(KOD["ustaw"] % (m[0] - 30, m[1], m[2], m[0], m[1], m[2]), "Server")
+    kr = czekaj(lambda: (lambda w: w if (w.get("krol") or {}).get("jest") else None)(js(KOD["klient"], "Client")), 20)
+    luau(KOD["blisko"] % (m[0], m[1], m[2]), "Server")
+    t0 = time.time()
+    przycisk = czekaj(lambda: (lambda w: w if w.get("widac") else None)(js(sterK % "krolPrzycisk", "Client")), 12, 0.2)
+    przycisk = przycisk or js(sterK % "krolPrzycisk", "Client")
+    zapisz("pomin_przycisk", {"krol_przed": (kr or {}).get("krol"), "przycisk": przycisk})
+    time.sleep(1.0)
+    zrzut("scenka_pomin_1512")
+    p = przycisk or {}
+    w_bezp = bool(p.get("jest") and p["x"] >= p["gx"] - 1 and p["y"] >= p["gy"] - 1
+                  and p["x"] + p["w"] <= p["gx"] + p["gw"] + 1 and p["y"] + p["h"] <= p["gy"] + p["gh"] + 1)
+    punkt("P02", bool(p.get("widac") and p.get("h", 0) >= 44 and w_bezp),
+          "druga scenka: SKIP widać po %.1f s, %s × %s pkt, w obszarze bezpiecznym %s (GUI %s × %s)"
+          % (time.time() - t0, p.get("w"), p.get("h"), w_bezp, p.get("gw"), p.get("gh")))
+    etap_przed = luau(K + 'return tostring(K:GetAttribute("KrolScena"))', "Client")
+    ok_pomin = luau(K + 'return tostring(K.Sygnaly.SterowanieKlienta:Invoke("krolPomin"))', "Client")
+    tp = time.time()
+    etapy = []
+    while time.time() - tp < 20:
+        try:
+            e = luau(K + 'return tostring(K:GetAttribute("KrolScena"))', "Client")
+        except StudioError:
+            time.sleep(0.2)
+            continue
+        if not etapy or etapy[-1] != e:
+            etapy.append(e)
+        if e in ("koniec", "przerwana"):
+            break
+        time.sleep(0.15)
+    trwa = time.time() - tp
+    time.sleep(1.0)
+    sv = js(KOD["serwer"], "Server")
+    kl = js(KOD["klient"], "Client")
+    po = js(KOD_CS["po"], "Client")
+    zapisz("pomin_po", {"etap_przed": etap_przed, "pomin": ok_pomin, "etapy": etapy, "trwa_s": round(trwa, 2), "serwer": sv,
+                        "klient": kl, "po": po})
+    punkt("P03", ok_pomin == "true" and etapy[-1:] == ["koniec"] and "pominieta" in etapy and "przelot" not in etapy
+          and trwa < 6 and sv.get("otwarta") is True and not (kl.get("krol") or {}).get("jest")
+          and kl.get("kamera") == "Enum.CameraType.Custom" and not kl.get("kotwica") and po.get("e") is True,
+          "SKIP w etapie %s: %s → koniec po %.1f s (%s), brama otwarta %s, król %s, kamera %s, kotwica %s, E %s"
+          % (etap_przed, ok_pomin, trwa, " → ".join(etapy), sv.get("otwarta"), (kl.get("krol") or {}).get("jest"),
+             kl.get("kamera"), kl.get("kotwica"), po.get("e")))
+    kons = call("get_console_output")["text"] or ""
+    zle = [l for l in kons.splitlines() if ("BramaKlodka" in l or "KrolBramy" in l or "ScenkaBramy" in l)
+           and any(s in l.lower() for s in ("error", "stack", "pominięcie scenki"))]
+    zapisz("pomin_konsola", zle[:20])
+    punkt("P04", not zle, "konsola po pominięciu: %d wpisów pakietu z błędem" % len(zle))
 
 
 def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
@@ -600,6 +666,8 @@ def main():
                   and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0) + 1,
                   "przelot Lasu po scence króla: ostatni %s, widział %s, licznik %s → %s"
                   % (ost, (cs1.get("widziane") or {}).get("las"), cs0.get("licznik"), cs1.get("licznik")))
+            if "--pomin" in argv:
+                pominiecie(call, luau, js, czekaj, punkt, zapisz, zrzut, m)
             if "--bramy-krain" in argv:
                 bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut)
         finally:
