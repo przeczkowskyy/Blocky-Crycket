@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-15T19:35:22+01:00",
+ "aktualizacja": "2026-12-15T19:35:41+01:00",
  "prace": [
   {
    "id": "jajka-candy",
@@ -50,21 +50,6 @@
     "B&C/Produkcja/Playtest*",
     "src/client/**",
     "swiat/postacie/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "popis-po-wykluciu",
-   "tytul": "Popis peta po wykluciu z jajka",
-   "stan": "w_toku",
-   "start": "2026-12-15T19:35:22+01:00",
-   "koniec_szacowany": "2026-12-15T20:45:22+01:00",
-   "aktualizacja": "2026-12-15T19:35:22+01:00",
-   "obszary": [
-    "swiat/pety_proba",
-    "src/client/JajkoKoroweClient.client.luau",
-    "studio:PetyProba"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
