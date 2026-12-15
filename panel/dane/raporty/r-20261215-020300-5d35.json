@@ -1,0 +1,11 @@
+{
+ "id": "r-20261215-020300-5d35",
+ "tytul": "Premie petów działają + pytanie 230 o większe liczby (#28)",
+ "opis_md": "**#28: premie petów działają — poprawione zaokrąglenie, większe liczby do decyzji (pytanie 230).**\n\n- **Łańcuch działa:** wybór peta → stan gracza → walka i karta bohatera w EQ.\n- **Błąd:** małe premie ginęły w zaokrągleniu. Wojownik 1. poziomu ma 8 STR, 8 × 1,03 = 8,24 → 8, więc Cattail i Lily Turtle (+3%) nie dawały nic. Teraz dodatnia premia peta daje co najmniej +1 punkt (ta sama reguła co w drzewku, D-267).\n- **Liczby (8 STR, silnik w Studio):** bez peta 8 STR / cios 16,1 · Cattail 9 / 16,9 · legenda +20% 10 / 17,7.\n- **Uwaga:** dopóki działa szczęście początkującego (+175% do pierwszej wykutej broni), +3% peta dalej nie widać.\n- **Kopie się nie sumują:** działa tylko aktywny pet, kopie to shardy (D-058).\n- **Pytanie 230:** premie są za małe, żeby je poczuć (legenda ok. +7–11% ciosu). Propozycja: Common/Uncommon 5%, Rare 20%, Epic 35%, Legendary 50%.\n\nSprawdzone: zgodność silnika Studio ↔ Python 624/624; w Play Cattail dochodzi do walki.",
+ "kto": "agent Pawła",
+ "czas": "2026-12-15T02:03:00+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [],
+ "gra": "bc"
+}
