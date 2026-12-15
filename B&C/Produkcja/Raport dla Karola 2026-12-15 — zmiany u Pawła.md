@@ -105,10 +105,12 @@ Changelog pracy agenta Pawła nad uwagami z [[Playtest 2026-12-13 — uwagi Paw�
 - **Nowe pytania:** od 225 do 230 (cennik, Diamenty, SKILLS, kuźnia, premie petów).
 - **Zamknięte:** #17 (to był pech, nie błąd).
 
+## 7a. Dopisek 15.12 wieczorem — wdrożone po wysłaniu raportu
+- **#33 / D-281 jedna sakwa:** okno JEWELRY bez zakładek krain; pula z flag `PokonalStraznikaLasu` / `PokonalStraznikaBagna` (te same co teleport), cena najwyższej krainy (120 / 300 / 550); `SerwerBizuterii` ma nowe API `("otworz", ile)` i `("darmowa")`. Pytanie 231 (wagi puli).
+- **#3b sekretny kamień:** nowy pakiet `swiat/sekret_lasu/` przy Twoim Kamieniu Powrotu w pasie Lasu (kamyk za głazem z −729, polanka (1180, 400, −340)); nowy przedrostek „Sekret” w `swiat/stan_gracza/dane.py`; haczyk `Bizuteria/Sygnaly/Dar`. Niewidzialna ściana pasa na z −735 zasłaniała kamerę, dlatego kamyk jest bez `RequiresLineOfSight`. Do Twojej oceny: miejsce polanki i przedmiot.
+
 ## 8. W toku i czeka
 - **W toku u Pawła:**
-  - #33: jedna sakwa (D-281);
-  - #3b: sekretny kamień;
   - #25: model kryształu w gnieździe portalu — czeka na Twoją pracę w `teleport_chmury`.
 - **Czeka na Was:**
   - #10: sklep za Robuxy (pytanie 217, Paweł: „do ustalenia”);
