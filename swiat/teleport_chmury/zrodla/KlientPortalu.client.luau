@@ -81,7 +81,7 @@ local function napis(nazwa: string, rodzic: Instance, kolor: Color3, maks: numbe
 	t.TextWrapped = true
 	local c = Instance.new("UITextSizeConstraint")
 	c.MaxTextSize = maks
-	c.MinTextSize = 12
+	c.MinTextSize = 14 -- 15.12.2026: najmniej 14 pkt (czytelne na małym telefonie)
 	c.Parent = t
 	t.Parent = rodzic
 	return t
