@@ -939,9 +939,13 @@ local function karta(sc: any, w: any, nr: number, ile: number): any
 	end
 	local kol = w.kol
 	local duza = ile == 1
+	-- Karol 16.12, noc, telefon: na małym ekranie (obszar bezpieczny niższy niż 600 pkt) pojedyncza karta jest o 1/3
+	-- większa (te same proporcje i układ) — premia peta i pigułki miały na Galaxy A06 11–13 pkt
+	local tel = duza and sc.gui.AbsoluteSize.Y < 600
 	local f = ramka(sc.gui, { Name = "KartaPeta", BackgroundColor3 = Color3.fromRGB(150, 208, 250), AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5 + (nr - (ile + 1) / 2) * (if duza then 0 else 0.9 / math.max(ile, 2.4)), 0.05),
-		Size = UDim2.fromScale(if duza then 0.46 else 0.285, if duza then 0.27 else 0.24), ZIndex = 5, Rog = UDim.new(0.14, 0), Obrys = gr(sc, 0.007) })
+		Size = if tel then UDim2.fromScale(0.62, 0.36) else UDim2.fromScale(if duza then 0.46 else 0.285, if duza then 0.27 else 0.24),
+		ZIndex = 5, Rog = UDim.new(0.14, 0), Obrys = gr(sc, 0.007) })
 	local ar = Instance.new("UIAspectRatioConstraint")
 	ar.AspectRatio = if duza then 2.7 else 2.1
 	ar.Parent = f
