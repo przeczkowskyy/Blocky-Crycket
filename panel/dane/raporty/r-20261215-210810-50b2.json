@@ -1,0 +1,26 @@
+{
+ "id": "r-20261215-210810-50b2",
+ "tytul": "Poradnik obowiązkowy: bez SKIP, ciche zabezpieczenie kroku, plansza petów na telefonie",
+ "opis_md": "**Poradnik jest obowiązkowy (D-282, Karol 15.12).** Zmiana jest w Studio i na GitHubie, gry nie publikowałem.\n\n**Co się zmieniło:**\n- **Nie ma SKIP TUTORIAL.** Zniknął przycisk pod linijką celu i okno potwierdzenia. Gra w wydaniu nie przyjmie pominięcia, nawet gdyby ktoś je wysłał. Kto w wersji 1365 nacisnął SKIP, ma poradnik ukończony i ten nie wraca.\n- **Ciche zabezpieczenie:** krok, który przez 5,5 min gry się nie kończy (walka ze slime'em po 7,5 min), kończy się sam. Gracz dostaje to, co dałby krok, i idzie dalej — bez przycisku i bez napisu:\n  - kuźnia — broń klasy w ręku;\n  - biżuteria — jedna sztuka;\n  - jajko — pet.\n  Po ponownym wejściu czas się nie zeruje, a dar nie przychodzi drugi raz. Ulepszenie, zaklęcie i rzut mistrza gier to losowania, więc te kroki tylko przechodzą dalej.\n- **Pomiar:** zapisuje się, który krok skończył się sam. Po wydaniu zobaczymy, gdzie gracze utykają; jeśli nigdzie, zabezpieczenie można zdjąć.\n- **Telefon — plansza petów** (PETS HELP YOU / EQUIP / UNEQUIP) nie zasłania już dołu okna petów. Na małym telefonie stoi u góry, na pasie tytułu okna, a na komputerze obok okna. Plansza przed i po niżej.\n\n**Próby:**\n- cały poradnik od zera na komputerze: 15 z 15;\n- ponowne wejście i zabezpieczenie (czas skrócony w próbie): 11 z 11;\n- Galaxy A06: 21 z 21, iPhone 14: 21 z 21;\n- testy bez Studio: 21 z 21;\n- bez błędów poradnika w konsoli.\n\nKażda próba szła na świeżym graczu ze znacznikiem próby, więc prawdziwy zapis jest nietknięty.\n\n**Do wiedzy:** do kuźni Pawła doszła mała akcja „daj broń poradnikowi” (w porozumieniu, jak przy D-280). Sprzedaży ani reszty kuźni nie ruszałem.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-15T21:08:10+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Poradnik v2 — przebieg Karola z 14.12 (propozycja).md",
+   "etykieta": "Notatka o poradniku"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/Poradnik",
+   "etykieta": "Poradnik w Studio"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
