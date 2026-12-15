@@ -1,5 +1,5 @@
 {
- "czas": "2026-12-15 00:32",
+ "czas": "2026-12-15 22:22",
  "punkty": [
   {
    "punkt": "K00",
@@ -18,7 +18,7 @@
   },
   {
    "punkt": "K03",
-   "wynik": "OK",
+   "wynik": "?",
    "opis": "zrzuty kuźni z 5 stron i kowala przy kowadle → klatki/"
   },
   {
@@ -29,12 +29,12 @@
   {
    "punkt": "K05",
    "wynik": "OK",
-   "opis": "haczyk: {'ok': True, 'lup': {'id': 'kot_rycerz_podworkowy_miecz', 'nowy': True}}, napis „New item: Picket Fence Sword! Equipped.”; prawdziwa droga: przedmiot po 1 wygranych (sygnał wyniku walki); kot_rycerz_podworkowy_miecz w dostępnych True, w stroju True; licznik łupów rośnie True"
+   "opis": "haczyk: {'ok': True, 'lup': {'id': 'kot_rycerz_podworkowy_miecz', 'nowy': True}}, napis „New item: Picket Fence Sword! Equipped.”; prawdziwa droga: przedmiot po 10 wygranych (sygnał wyniku walki); kot_rycerz_podworkowy_miecz w dostępnych True, w stroju True; licznik łupów rośnie True"
   },
   {
    "punkt": "K06",
    "wynik": "OK",
-   "opis": "wpis kowala {'ok': True, 'statystyki': {'Dexterity': 1, 'Luck': 1, 'Constitution': 1, 'Armor': 1, 'Strength': 1, 'Intelligence': 1}, 'mnoznik_broni': 1, 'pasywki': [], 'procent': {'Dexterity': 1.75, 'Luck': 1.75, 'Constitution': 1.75, 'Armor': 1.75, 'Strength': 1.75, 'Intelligence': 1.75}, 'lup': {'doswiadczenie': 0, 'zloto': 0}, 'tarcza': -0.2828, 'bron': 12.5, 'pancerz': 0, 'zrodla': ['kowal', 'rasa', 'szczescie_poczatkujacego']} (oczekiwany {'bron': 5, 'tarcza': -0.2828}); przedmioty z łupu na sobie ['kot_rycerz_podworkowy_miecz']; las {'poz': [1114, 3.358025074005127, -700], 'po_przelocie': True}; w walce broń 21.5 / pancerz 3.375 (wzór L1 + przedmioty: 21.5 / 3.375), modele w stroju [{'kontener': 'LasPasGra', 'stroj': 'kot_rycerz_podworkowy_miecz,,#w', 'model': 'wojownik_lokalny'}], karta wyniku True"
+   "opis": "wpis kowala {'ok': True, 'statystyki': {'Dexterity': 1, 'Luck': 1, 'Constitution': 1, 'Armor': 1, 'Strength': 4, 'Intelligence': 1}, 'mnoznik_broni': 1, 'pasywki': [], 'procent': {'Dexterity': 1.75, 'Luck': 1.75, 'Constitution': 1.75, 'Armor': 1.75, 'Strength': 1.75, 'Intelligence': 1.75}, 'lup': {'doswiadczenie': 0, 'zloto': 0}, 'tarcza': -0.2828, 'bron': 12.5, 'pancerz': 0, 'zrodla': ['kowal', 'rasa', 'szczescie_poczatkujacego']} (oczekiwany {'bron': 5, 'tarcza': -0.2828, 'statystyki': {'Strength': 1}}); przedmioty z łupu na sobie ['kot_rycerz_podworkowy_miecz', 'kot_rycerz_podworkowy_rekawice']; las {'poz': [1114, 3.3580210208892822, -700], 'po_przelocie': True}; w walce broń 21.5 / pancerz 3.375 (wzór L1 + przedmioty: 21.5 / 3.375), modele w stroju [{'kontener': 'LasPasGra', 'stroj': 'kot_rycerz_podworkowy_miecz,kot_rycerz_podworkowy_rekawice,,#w', 'model': 'wojownik_lokalny'}], karta wyniku True"
   },
   {
    "punkt": "K07",
@@ -59,12 +59,12 @@
   {
    "punkt": "K11",
    "wynik": "OK",
-   "opis": "nieposiadany tarcza_wieko_beczki: nie_masz; dawny wygląd: dawny_niedostepny"
+   "opis": "nieposiadany kot_rycerz_podworkowy_zbroja: nie_masz; dawny wygląd: dawny_niedostepny"
   },
   {
    "punkt": "K12",
    "wynik": "?",
-   "opis": "okno zastąpione przez okno Pawła — okno próbne na małym ekranie: tekst 12 pt, okno {'lewo': 0.2965862070878845, 'gora': 0.41763996525456776, 'dol': 0.9323066262637868, 'prawo': 0.7022414013136143}; okna Pawła na telefonie ta próba nie mierzy"
+   "opis": "okno zastąpione przez okno Pawła — okno próbne na małym ekranie: tekst 12 pt, okno {'lewo': 0.29638320576332466, 'gora': 0.4177318858082184, 'dol': 0.9323985686930049, 'prawo': 0.7024432177084353}; okna Pawła na telefonie ta próba nie mierzy"
   },
   {
    "punkt": "K13",
@@ -152,12 +152,13 @@
   "K06": {
    "wpis": true,
    "z_lupu": [
-    "kot_rycerz_podworkowy_miecz"
+    "kot_rycerz_podworkowy_miecz",
+    "kot_rycerz_podworkowy_rekawice"
    ],
    "las": {
     "poz": [
      1114,
-     3.358025074005127,
+     3.3580210208892822,
      -700
     ],
     "po_przelocie": true
@@ -174,7 +175,7 @@
       "szczescie": 4,
       "kondycja": 10,
       "pancerz": 5,
-      "sila": 9
+      "sila": 12
      },
      "tarcza": {
       "blok": 0
@@ -193,7 +194,7 @@
       "Luck": 1,
       "Constitution": 1,
       "Armor": 1,
-      "Strength": 1,
+      "Strength": 4,
       "Intelligence": 1
      },
      "mnoznik_broni": 1,
@@ -214,7 +215,7 @@
     "stroje": [
      {
       "kontener": "LasPasGra",
-      "stroj": "kot_rycerz_podworkowy_miecz,,#w",
+      "stroj": "kot_rycerz_podworkowy_miecz,kot_rycerz_podworkowy_rekawice,,#w",
       "model": "wojownik_lokalny"
      }
     ],

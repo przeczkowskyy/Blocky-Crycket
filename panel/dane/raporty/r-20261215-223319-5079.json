@@ -1,0 +1,30 @@
+{
+ "id": "r-20261215-223319-5079",
+ "tytul": "Kuźnia D-283: składnik wybiera przedmiot, stałe szanse, UNIQUE 0.5% w oknie",
+ "opis_md": "**Kuźnia działa już według Twojej decyzji z 15.12 (D-283).** Jest w Studio i na GitHubie, gry nie publikowałem.\n\n**Co się zmieniło dla gracza**\n- Składniki nie dają już szczęścia. Rzadkość losuje się ze **stałych szans**, takich samych przy każdym wykuciu: Common 63,5 %, Rare 25 %, Epic 8,5 %, Legendary 2,5 %, **Unique 0,5 %**. Podnieść je może tylko drzewko gracza. Haczyk w kodzie jest gotowy, ale węzłów w drzewku jeszcze nie ma.\n- **Najlepszy składnik wybiera przedmiot w puli swojej krainy.** Kula slime'a daje pierwszy miecz Lasu, a Serce gaju (Strażnik) najlepszy. Każda sztuka ponad 4 dodaje 4 % szansy na następny, lepszy przedmiot (najwyżej 48 %).\n- **Poziom gracza to górna granica.** Gdy wsad wskazuje przedmiot za wysoki, gracz dostaje najlepszy, który może założyć. Dotyczy to też Unique.\n- Ochrona zostaje: pierwsze wykucie zawsze daje Rare, a Epic wypada najpóźniej po 10 wykuciach.\n- Przepisy specjalne zostawiłem na później: w danych czeka na nie puste miejsce.\n\n**W oknie kuźni** (zrzut z próby poradnika poniżej): pod gniazdami ikona i napis „LIKELY: <przedmiot>”. Pod nim zielony napis z szansą na lepszy przedmiot albo „LEVEL UP FOR BETTER ITEMS”. Są cztery pigułki ze stałymi szansami i różowa „UNIQUE 0.5%”. Na składnikach w LOOT cyfra I–V pokazuje, jak daleko w krainie wypadają. Przycisk „?” wyjaśnia zasadę w trzech zdaniach, a przedmiot Unique pokazuje jako „???”.\n\n**Symulacja** (plansza poniżej): pierwszy Legendary przychodzi po ok. **92 walkach**. Wcześniej trzeba było ok. 383, a wariant (g), o który chodziło, dawał ok. 92. Pierwszy Epic przychodzi po ok. 26 walkach.\n\n**Do Waszej decyzji** (dwa krótkie pytania w Pytaniach otwartych):\n1. Rzadkość nie zależy już od wsadu, więc najtańszy wsad (4 sztuki) daje najwięcej Legendary: 10 na grę, a pełny wsad 4–5. Hamulcem jest tylko cena w Rybkach, do ustawienia przy optymalizacji tempa.\n2. Zbroje Bagna i Dżungli mają po 3 sety na tym samym poziomie, więc tam składnik niewiele zmienia. Propozycja: różne poziomy setów albo set wskazany przez składnik.\n\n**Próby:**\n- testy kuźni: 23/23;\n- próba kuźni w Play: 14/14;\n- próba kowala: bez błędów;\n- poradnik w Play: krok kuźni i zabezpieczenie „broń”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-15T22:33:19+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md",
+   "etykieta": "Notatka D-283"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/kuznia/ustawienia.json",
+   "etykieta": "Liczby kuźni"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/client/OknoKuzniClient.client.luau",
+   "etykieta": "Okno kuźni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

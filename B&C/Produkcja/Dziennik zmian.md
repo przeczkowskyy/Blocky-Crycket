@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 ok. 22:35 · Claude Code u Karola (D-283 wdrożona: składnik wybiera przedmiot, stałe szanse)
+- **Reguła w kodzie:** składniki nie dają szczęścia; rzadkość ze stałych szans Common 63,5 / Rare 25 / Epic 8,5 / Legendary 2,5 / Unique 0,5 % (liczby robocze z symulacji). Ochrona bez zmian. Najlepszy składnik wsadu (najdalsza kraina, potem pozycja 1–5 w krainie: trzy zwykłe gatunki w kolejności stref, rzadki potwór, Strażnik) wskazuje krainę i szczebel drabiny przedmiotów puli. Każda sztuka ponad 4 dodaje +4 % na następny szczebel (najwyżej 48 %). Poziom gracza jest górną granicą, także dla Unique (wariant A, przełącznik `drabina.uniqueBezLimitu`). Haczyk drzewka `DrzewkoKuzni_<rzadkość>` jest gotowy, ale węzłów jeszcze nie ma. Przepisy specjalne: pusta lista w ustawieniach.
+- **Symulacja** (`swiat/kuznia/symulacja_d283.py`, plansza `plansza_d283.py`): pierwszy Legendary po ok. 92 walkach (mediana). Wcześniej było ok. 383, a wariant (g) z pytania 224 dawał ok. 92. Pierwszy Epic po ok. 26 walkach. Rzut Legendary daje przedmiot legendarnego stopnia w ok. 40 % przypadków, bo pozostałe blokuje limit poziomu.
+- **Okno kuźni Pawła** (w porozumieniu, komentarze „D-283, Karol 15.12”): zamiast paska LUCK pokazuje „LIKELY: <przedmiot>” z ikoną (angielska nazwa z katalogu Index). Pod spodem jest zielona szansa na lepszy przedmiot albo napis „LEVEL UP FOR BETTER ITEMS”. Są cztery pigułki stałych szans i różowa „UNIQUE 0.5%”. Pozycja I–V na składnikach w LOOT jest w kolorze krainy. „?” pokazuje stałe szanse, Unique jako „???” i regułę. Bęben ma Unique.
+- **Serwer:** `stan`, `szanse` (ze slotem zwraca podgląd przedmiotu) i `wykuj` z pozycją i szansą na lepszy przedmiot. Kraina inna niż kraina najlepszego składnika jest odrzucana (`zla_kraina`). Akcja poradnika `bron` i sprzedaż działają bez zmian.
+- **Próby:**
+  - testy kuźni 23/23;
+  - próba kuźni w Play 14/14 (nowy punkt K07d: składnik wybiera przedmiot). K07 liczy teraz mnożnik sprzętu D-272 — bez niego padał od 14.12 niezależnie od D-283;
+  - próba kowala 12 OK, 0 błędów;
+  - poradnik w Play od zera 15/15 (krok kuźni P04 OK);
+  - zabezpieczenie i ponowne wejście 10/10 (`bron` wykuwa i zakłada broń).
+  Gry nie publikowałem.
+- **Do decyzji ludzi:** pytanie 233 (najtańszy wsad 4 sztuk daje najwięcej Legendary — hamulcem jest tylko cena w Rybkach, D-280) i pytanie 234 (trzy sety zbroi Bagna i Dżungli na tym samym poziomie, więc składnik zmienia tam coś dopiero przy Epic).
+- Pliki: `swiat/kuznia/` (ustawienia, dane.py, logika i lustro Luau, serwer, testy, próba Play, README, symulacja, plansza), `src/client/OknoKuzniClient.client.luau`, `src/client/KuzniaSerwer.luau`, `src/client/KuzniaAtrapa.luau`, `src/shared/KuzniaDane.luau`, `DOKUMENTACJA.md`. Notatki: [[Kuźnia — składnik wybiera przedmiot (D-283)]] (nowa, propozycja), [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-15 ok. 21:45 · Claude Code u Karola (D-283: kuźnia bez szczęścia ze składników)
 - Karol głosem: składniki nie mają dawać szczęścia („nielogiczne”), tylko lepszy przedmiot z puli krainy — im dalej w krainie zdobyty składnik, tym lepszy przedmiot; szanse rzadkości stałe, podnosi je tylko drzewko; przepisy specjalne później. Z pytań agenta wybrał: procent Unique widoczny z przedmiotem „???”, poziom gracza jako górna granica, więcej sztuk = szansa na następny przedmiot w puli, wdrożenie przez agenta Karola teraz. Zapisane jako **D-283** (zdecydował: Karol 2026-12-15); pytanie 224 rozstrzygnięte; nowe zadanie w [[Zadania]].
 
