@@ -190,7 +190,8 @@ function K.stan(): any
 		local odkryty = p.odkryty == true
 		table.insert(katalog, { id = p.id, nazwa = p.nazwa, rodzaj = rodzajSlotu(p.slot), slot = p.slot, kraina = p.kraina,
 			ikona = if type(p.ikona) == "string" and p.ikona ~= "" then p.ikona else IkonyPrzedmiotow[p.id], odkryty = odkryty,
-			rzadkosc = if odkryty then (najlepsza[p.id] or "Common") else nil, poziom = p.poziom })
+			rzadkosc = if odkryty then (najlepsza[p.id] or "Common") else nil, poziom = p.poziom,
+			stopien = if type(p.stopien) == "string" then p.stopien else nil })
 	end
 	local ile: { [string]: number } = {}
 	for _, s in ipairs(w.skladniki or {}) do

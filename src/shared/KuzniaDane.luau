@@ -71,7 +71,7 @@ end
 -- rodzaje przedmiotów do wykucia: zakładka, sloty katalogu (IndeksPrzedmioty.slot) i sylwetka na kowadle
 Dane.Rodzaje = {
 	{ id = "Weapon", nazwa = "WEAPON", skrot = "WEAPONS", zakladka = "Weapons", sloty = { Weapon = true, OffHand = true }, sylwetka = "KuzniaSylMiecz" },
-	{ id = "Helmet", nazwa = "HELMET", skrot = "HELMS", zakladka = "Armor", sloty = { Helmet = true }, sylwetka = "KuzniaSylHelm" },
+	{ id = "Helmet", nazwa = "HELMET", skrot = "HELMETS", zakladka = "Armor", sloty = { Helmet = true }, sylwetka = "KuzniaSylHelm" },
 	{ id = "Chest", nazwa = "CHEST", skrot = "CHESTS", zakladka = "Armor", sloty = { Chest = true }, sylwetka = "KuzniaSylNapiersnik" },
 	{ id = "Gloves", nazwa = "GLOVES", skrot = "GLOVES", zakladka = "Armor", sloty = { Gloves = true }, sylwetka = "KuzniaSylRekawice" },
 	{ id = "Boots", nazwa = "BOOTS", skrot = "BOOTS", zakladka = "Armor", sloty = { Boots = true }, sylwetka = "KuzniaSylButy" },

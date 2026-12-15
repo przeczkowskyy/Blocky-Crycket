@@ -2421,3 +2421,12 @@ Gra: bc
 
 Szczegóły: [[Zakładka umiejętności w drzewku (propozycja)]], makieta `assets/makiety/candy-sky/46_zakladka_umiejetnosci.jpg`. Od 9.12 (przebudowa EQ, D-255) listy umiejętności nie ma w grze, więc gracz prawdopodobnie nie może zmienić wyboru, choć kupuje poziomy — dlatego agent proponuje zbudować to przed balansem Diamentów (pytanie 226). Budowa: ok. 3–4 h, tylko klient, bez nowych grafik i bez zmian serwera.
 **Odpowiedź:** Paweł 15.12: buduj, z poprawkami ułożenia; zamknięty slot „SKILL TREE” zamiast ceny. Rozstrzyga: D-279
+
+## 228. Paweł: przedmioty, których nie da się zdobyć — co z nimi?
+- Od 14.12 start jest bez przedmiotów, więc 21 przedmiotów startowych (dawne zestawy Rycerza, Zwiadowcy i Maga, „Kamień na kijku” Wojownika) nie ma dziś skąd wziąć.
+- Zestawy Lasu Apprentice (Mag) i Tracker (Zwiadowca), 10 części: Index pokazuje je jako RARE, ale nie ma ich w kuźni ani u kowala.
+- (a, rekomendacja) dodać oba zestawy Lasu do kuźni jako Rare, startowe ukryć w Index; (b) wszystkie do kuźni; (c) usunąć z Index.
+Gra: bc
+
+Szczegóły: porównanie z 15.12 (uwaga #39 w [[Playtest 2026-12-13 — uwagi Pawła]]): 283 przedmioty kuźni, ramki zgodne z Index. Index ukrywa już przedmioty „tylko start”, których gracz nie zdobył. Zdanie agenta: przedmiot widoczny w kolekcji i niemożliwy do zdobycia psuje kolekcjonowanie — gracz szuka go bez końca.
+

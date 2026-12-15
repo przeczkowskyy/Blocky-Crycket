@@ -9,8 +9,11 @@
 		srodek = asset id?,          -- obrazek w otworze pierścienia (np. ikona przedmiotu)
 		skala = number?,             -- mnożnik wielkości pierścienia (menu przedmiotu jest mniejsze: 0.8)
 		styl = "candy"?,             -- makieta 04 (Candy Sky): błękitny pierścień z kitu z gotowymi podziałkami na dwa pola
-		                             --   (góra i dół), w polu ikona z lewej, napis i podpis z prawej
-		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, skalaIkony?, onClick } },
+		                             --   (góra i dół), w polu ikona z lewej, napis i podpis z prawej; ze styl = "candy" I własnym
+		                             --   `pierscien` (bez podziałek w grafice, np. KuzMenuPierscien) podziałki rysuje kod
+		                             --   w barwach Candy, a pola mają ikonę nad napisem (dowolna liczba pól, playtest #15)
+		rOtworu = number?,           -- promień otworu z obwódką (ułamek średnicy) dla własnego pierścienia Candy (domyślnie 0,25)
+		pola = { { ikona, napis, podpis?, kolorPodpisu?, kat?, skalaIkony?, dx?, onClick } },  -- dx: przesunięcie ikony w poziomie (ułamek pola)
 	})
 	kat = środek pola w stopniach (0 = prawo, 90 = góra); bez kątów pola idą równo od góry zgodnie z zegarem.
 	Wybór: kliknięcie albo dotknięcie pola; kliknięcie poza pierścieniem albo w otwór zamyka menu. Jedno menu naraz.
@@ -87,13 +90,17 @@ function M.otworz(opts: any): Vector2
 	M.zamknij()
 	local g = warstwa()
 	local ekran = g.AbsoluteSize
-	local candy = opts.styl == "candy" and Kit.Menu ~= nil
+	-- styl „candy” z własnym pierścieniem (opts.pierscien, bez podziałek w grafice — np. menu ARMOR kuźni, playtest #15):
+	-- podziałki rysuje kod w barwach Candy (biała kreska z granatowym obrysem), pola jak w zwykłym menu (ikona nad napisem)
+	local candyWlasny = opts.styl == "candy" and opts.pierscien ~= nil
+	local candy = opts.styl == "candy" and Kit.Menu ~= nil and not candyWlasny
 	-- promienie w ułamkach średnicy: pierścień Candy ma szerszy otwór i pas do samej krawędzi
-	local rOtwor = if candy then Kit.Menu.ROtworu else R_OTWOR
-	local rPas = if candy then 0.488 else R_PAS
+	local rOtwor = if candy then Kit.Menu.ROtworu elseif candyWlasny then (opts.rOtworu or 0.25) else R_OTWOR
+	local rPas = if candy or candyWlasny then 0.488 else R_PAS
 	local rSrodek = (rOtwor + rPas) / 2
 	local pierscien = if candy then Kit.Menu.Pierscien else (opts.pierscien or "")
-	local R = math.clamp(ekran.Y * 0.21, 105, 190) * (opts.skala or 1)
+	-- własny pierścień Candy ma wąski pas (ok. 0,24 średnicy), więc rysujemy go większym, żeby ikona i napis miały miejsce
+	local R = math.clamp(ekran.Y * (if candyWlasny then 0.26 else 0.21), 105, if candyWlasny then 230 else 190) * (opts.skala or 1)
 	local pos: Vector2 = opts.pozycja or srodekObiektu(opts.przy)
 	local cx = math.clamp(pos.X, R + 6, math.max(R + 6, ekran.X - R - 6))
 	local cy = math.clamp(pos.Y, R + 6, math.max(R + 6, ekran.Y - R - 6))
@@ -134,6 +141,19 @@ function M.otworz(opts: any): Vector2
 			break
 		end
 		local kat = math.rad(a + (roznica == 0 and 360 or roznica) / 2)
+		if candyWlasny then
+			-- biała kreska z granatowym obrysem przez cały pas pierścienia (jak podziałki makiety 04)
+			local dl = rPas - rOtwor - 0.012
+			local rs = rOtwor + 0.004 + dl / 2
+			local d = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(26, 44, 88), AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5 + math.cos(kat) * rs, 0.5 - math.sin(kat) * rs),
+				Size = UDim2.new(dl, 0, 0, math.max(6, math.round(R * 0.045))), Rotation = -math.deg(kat), ZIndex = 3 }, ring)
+			new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, d)
+			local b = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -4, 0.42, 0), ZIndex = 4 }, d)
+			new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, b)
+			continue
+		end
 		local d = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = L.INK, AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5 + math.cos(kat) * R_SRODEK_POLA, 0.5 - math.sin(kat) * R_SRODEK_POLA),
 			Size = UDim2.new(R_PAS - R_OTWOR - 0.01, 0, 0, 5), Rotation = -math.deg(kat), ZIndex = 3 }, ring)
@@ -175,7 +195,21 @@ function M.otworz(opts: any): Vector2
 			ui[i] = { hs = hs, glow = glow }
 			continue
 		end
-		local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "", ImageColor3 = Color3.fromRGB(255, 226, 120), ImageTransparency = 1,
+		if candyWlasny then
+			-- pole mieści się w pasie pierścienia (playtest #15): ikona w górnych 58%, napis pod nią, oba wyśrodkowane w polu
+			local pas = rPas - rOtwor
+			h.Size = UDim2.fromScale(math.min(bok, pas * 1.25), pas * 0.92)
+			local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "", ImageColor3 = Color3.new(1, 1, 1), ImageTransparency = 1,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.5, 1.5), ZIndex = 5 }, h)
+			local si = p.skalaIkony or 1
+			new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5 + (p.dx or 0), 0.34), Size = UDim2.fromScale(0.95 * si, 0.66 * si), ZIndex = 6 }, h)
+			label(h, p.napis, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.69), Size = UDim2.fromScale(1.05, 0.25), ZIndex = 7 }, math.max(2, R * 0.016))
+			ui[i] = { hs = hs, glow = glow }
+			continue
+		end
+		local glow = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.HexGlow or "",
+			ImageColor3 = if candyWlasny then Color3.new(1, 1, 1) else Color3.fromRGB(255, 226, 120), ImageTransparency = 1,
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.7, 1.7), ZIndex = 5 }, h)
 		-- skalaIkony: wysokie ikony (np. różdżka) rysujemy mniejsze, żeby nie wchodziły na napis ani na otwór pierścienia
 		local si = p.skalaIkony or 1

@@ -143,15 +143,18 @@ panelKuzni(stronaKuzni, 664, 236, 1226, 932)
 panelKuzni(stronaKuzni, 1244, 236, 1722, 932)
 local tabs: { [string]: any } = {}
 for i, t in ipairs({ { "Weapons", "WEAPONS" }, { "Armor", "ARMOR" } }) do
-	local b, tl = zakladkaGuzik(stronaKuzni, t[2], Q(312 + (i - 1) * 218, 272), 196, 54, 28)
+	local b, tl = zakladkaGuzik(stronaKuzni, t[2], Q(312 + (i - 1) * 218, 282), 196, 54, 28)
 	tabs[t[1]] = { b = b, t = tl }
 end
-local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = Q(206, 306),
-	Size = rozm(432, 576), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
+-- 15.12.2026 (Paweł): zakładki 10 px niżej; siatka 4 × 88 wyśrodkowana w panelu (równe marginesy, pasek przewijania
+-- w prawym marginesie), wysokość na równe 5 rzędów (8 + 5×88 + 4×14 + 8 = 512), „Found x / y” pod listą
+local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency = 1, BorderSizePixel = 0, Position = Q(207, 322),
+	Size = rozm(428, 512), ClipsDescendants = true, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, stronaKuzni)
-new("UIGridLayout", { CellSize = rozm(92, 92), CellPadding = rozm(14, 14), SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
-new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, katalog)
-local znalezione = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(421, 874), Size = rozm(380, 28), TextColor3 = NIEB, ZIndex = 4 }, 24)
+new("UIGridLayout", { CellSize = rozm(88, 88), CellPadding = rozm(14, 14), HorizontalAlignment = Enum.HorizontalAlignment.Center,
+	SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
+new("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, katalog)
+local znalezione = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(421, 878), Size = rozm(380, 30), TextColor3 = NIEB, ZIndex = 4 }, 24)
 
 ------------------------------------------------------------ FORGE: środek — sylwetka, gniazda, szczęście, FORGE
 local sylwetka = new("ImageLabel", { Name = "Sylwetka", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
@@ -296,28 +299,29 @@ local function rysujSrodek()
 	rodzajLbl.Text = "FORGING: RANDOM " .. rd.nazwa
 end
 
+local RAMKA_STOPNIA = { zwykly = "Common", epicki = "Epic", legendary = "Legendary", unique = "Unique" }
+local KOLEJ_STOPNIA = { zwykly = 1, epicki = 3, legendary = 4, unique = 5 }
 local function rysujListy()
 	stan = Dostawca.stan()
 	wyczysc(katalog)
 	wyczysc(lup)
-	-- katalog rodzaju, krainami (Las → Bagno → Dżungla). Rzadkość losuje się dla egzemplarza (D-194), więc niezdobyty
-	-- przedmiot nie ma własnej rzadkości: kafel pokazuje jego kontur pod pytajnikiem; zdobyty — ikonę w ramce najlepszej
-	-- wykutej rzadkości (w krainie od Common do Legendary, niezdobyte na końcu).
+	-- katalog rodzaju ułożony rzadkością przedmiotu od Common do Unique, w każdej rzadkości krainami (Las → Bagno → Dżungla);
+	-- ramka zawsze w kolorze rzadkości przedmiotu z danych kuźni (pole stopien, Paweł 15.12: „ułożone rzadkościami od
+	-- common do unique i każde ma obramowanie koloru rzadkości”). Niezdobyty: ciemny kontur pod pytajnikiem.
 	local ile, zdobyte = 0, 0
 	for i, p in ipairs(stan.katalog) do
 		if p.rodzaj == rodzaj then
 			ile += 1
-			local st = p.odkryty and Dane.StopienRzadkosci[p.rzadkosc] or 9
-			local kolej = (Dane.NrKrainy[p.kraina] or 9) * 100000 + st * 1000 + i
+			local kolej = (KOLEJ_STOPNIA[p.stopien or ""] or 1) * 1000000 + (Dane.NrKrainy[p.kraina] or 9) * 10000 + i
+			local t = L.ramkaPrzedmiotu(katalog, RAMKA_STOPNIA[p.stopien or ""] or "Common", Color3.new(), p.ikona,
+				{ Name = p.id, LayoutOrder = kolej, ZIndex = 5 })
 			if p.odkryty then
 				zdobyte += 1
-				L.ramkaPrzedmiotu(katalog, p.rzadkosc, Color3.new(), p.ikona, { Name = p.id, LayoutOrder = kolej, ZIndex = 5 })
 			else
-				local t = new("ImageLabel", { Name = p.id, BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit,
-					LayoutOrder = kolej, ZIndex = 5 }, katalog)
-				new("ImageLabel", { BackgroundTransparency = 1, Image = p.ikona or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
-					Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.68, 0.68), ImageColor3 = Color3.fromHex("27436E"),
-					ImageTransparency = 0.35, ZIndex = 6 }, t)
+				local ik = t:FindFirstChild("Ikona") :: ImageLabel?
+				if ik then
+					ik.ImageColor3, ik.ImageTransparency = Color3.fromHex("27436E"), 0.35
+				end
 				Rama.napis(t, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.55, 0.55), ZIndex = 7 }, 50, 4)
 			end
 		end
@@ -399,17 +403,26 @@ for id, t in pairs(tabs) do
 			rysujListy()
 			return
 		end
-		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi z zamgloną sylwetką przedmiotu i pytajnikiem
+		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi. Styl Candy Sky (playtest #15, Paweł 15.12):
+		-- błękitny pierścień i ikony zbroi z arkusza KuzniaMenuCandy; bez wgranych grafik — dawne ciemne menu z sylwetkami
+		local IKONA_CANDY = { Helmet = "KuzMenuHelm", Chest = "KuzMenuNapiersnik", Gloves = "KuzMenuRekawice", Boots = "KuzMenuButy", Belt = "KuzMenuPas" }
+		local candy = Icons.KuzMenuPierscien ~= nil
 		local pola = {}
 		for _, rd in ipairs(Dane.Rodzaje) do
 			if rd.zakladka == "Armor" then
-				table.insert(pola, { ikona = Icons[rd.sylwetka], napis = rd.skrot, onClick = function()
+				local ik = if candy then Icons[IKONA_CANDY[rd.id] or ""] else nil
+				-- hełm z arkusza ma środek masy w prawo od środka obrazka (pióropusz) — ikona lekko w lewo, nad środek napisu
+				table.insert(pola, { ikona = ik or Icons[rd.sylwetka], napis = rd.skrot, dx = if ik and rd.id == "Helmet" then -0.035 else nil, onClick = function()
 					zakladka, rodzaj = "Armor", rd.id
 					rysujListy()
 				end })
 			end
 		end
-		Menu.otworz({ przy = t.b, pierscien = Icons.MenuPierscienKuznia, pola = pola })
+		if candy then
+			Menu.otworz({ przy = t.b, styl = "candy", pierscien = Icons.KuzMenuPierscien, rOtworu = 0.25, pola = pola })
+		else
+			Menu.otworz({ przy = t.b, pierscien = Icons.MenuPierscienKuznia, pola = pola })
+		end
 	end)
 end
 for i, ui in ipairs(gniazdaUI) do

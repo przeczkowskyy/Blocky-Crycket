@@ -51,8 +51,15 @@ Makieta: `assets/makiety/candy-sky/46_zakladka_umiejetnosci.jpg`, kod: `assets/m
 
 ## Stan implementacji
 - [x] 2026-12-15: zasady przeczytane, makieta `46` i ten projekt (druga sesja agenta Pawła)
-- [ ] Akceptacja Pawła (pytanie 227)
-- [ ] Budowa w kliencie i próba w Play
+- [x] Akceptacja Pawła (pytanie 227): D-279 w [[Rejestr decyzji]] (zdecydował: Paweł 2026-12-15), z poprawkami do makiety
+- [x] 2026-12-15: budowa w kliencie (druga sesja agenta Pawła), **czeka na wdrożenie i próbę w Studio**:
+  - nowy moduł `src/client/ZakladkaUmiejetnosci.luau` (sloty, siatka, karta, zakładanie, przeciąganie) i zmiany w `src/client/SkillTreeClient.client.luau` (trzy węższe pigułki PLAYER | PETS | SKILLS z części CandyMale, „!” na SKILLS, skok do heksa węzła w PLAYER, napis po zakupie „… in the SKILLS tab” i podskok pigułki; pole mapy chowa się na SKILLS);
+  - poprawki Pawła: ikony dokładnie na środku lica heksa (sloty, siatka, karta), nazwy pod heksami; równe marginesy 24 px (lewa kolumna, karta, przyciski), przyciski karty równej szerokości wewnątrz ramy, UNEQUIP ALL w ramce siatki; zamknięty slot: kłódka i napis SKILL TREE (kliknięcie → heks SKILL SLOT w PLAYER), bez ceny w Diamentach; niekupione umiejętności szare, z kłódką i IN TREE (rekomendacja a);
+  - liczby: siła = 1 + 10% × (poziom − 1) z `SkillTreeData` (per), EFFECT z `SkilleDane` przeliczony przez siłę (u aktywnych obrażenia, u SHIELD BLOCK i WAR CRY wszystkie procenty), ceny `SkillTreeData.cost` przez `Liczby.skrot`;
+  - serwer `SkillSloty` bez zmian (`wybierz`; kolejka wywołań co 0,22 s, bo serwer przyjmuje jedno na 0,2 s); stan liczony z atrybutów `SkillTree`, `Class`, `SkillLoadout`;
+  - sprawdzone: kompilacja obu plików w Studio (OK), podgląd układu z tych samych stałych (poza repo). Nie sprawdzone w Play.
+- [ ] Wdrożenie do Studio i próba w Play: trzy klasy, nowy gracz bez slotów, zakładanie EQUIP / przez slot / przeciąganiem, zamiana slotów, UNEQUIP ALL, skok do drzewka, telefon w symulatorze urządzeń
+- [ ] Usunięcie martwego pasa z `EquipmentPanelClient` (robi to sesja przerabiająca sprzedaż w EQ)
 
 ## Powiązane
 - [[Okno drzewka umiejętności]] · [[Audyt drzewka umiejętności 2026-12-14]] · [[Okno ekwipunku]] · [[Drzewko umiejętności postaci]] · [[Playtest 2026-12-13 — uwagi Pawła]] · [[Rejestr decyzji]] · [[00 Start]]

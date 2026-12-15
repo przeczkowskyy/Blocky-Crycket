@@ -20,7 +20,11 @@
 	  (każdy pół sekundy); licznik spada po porcji przy każdym wylocie, cena na heksie odlicza w dół, ciecz rośnie
 	  i chlapie; na końcu błysk, iskry i nowa cena. Puszczenie przed końcem cofa licznik i spuszcza ciecz.
 	  Jedno przytrzymanie = jeden poziom. Zakup: RemoteEvent SkillTreeBuy (serwer sprawdza wszystko).
-	- Odblokowana umiejętność trafia do listy umiejętności — okno mówi o tym napisem po zakupie.
+	- Odblokowana umiejętność albo slot: napis po zakupie kieruje do zakładki SKILLS, a jej pigułka podskakuje.
+	- Zakładka SKILLS (D-279, Paweł 15.12.2026; makieta 46 z poprawkami): sloty walki, umiejętności klasy i karta —
+	  buduje ją moduł ZakladkaUmiejetnosci (obok tego skryptu) na polu mapy, które wtedy się chowa. Skok „do drzewka”
+	  z SKILLS (zamknięty slot, UPGRADE, UNLOCK) przełącza na PLAYER i pokazuje heks węzła (pokazWezel). Na pigułce
+	  SKILLS „!”, gdy jest wolny otwarty slot i kupiona, niezałożona umiejętność.
 ]]
 
 local Players = game:GetService("Players")
@@ -44,6 +48,11 @@ local gui = pg:WaitForChild("SkillTree")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
+-- zakładka SKILLS (D-279): gdy modułu brak albo się nie wczyta, okno działa dalej z PLAYER | PETS
+local okZakladki, ZakladkaUmiejetnosci = pcall(function()
+	return require(script.Parent:WaitForChild("ZakladkaUmiejetnosci", 10) :: any)
+end)
 local okPortrety, Portrety = pcall(function()
 	return require(Shared:WaitForChild("RacePortraits", 10)) :: any
 end)
@@ -245,13 +254,21 @@ local tytul = label(outer, "SKILL TREE", { Name = "Title", AnchorPoint = Vector2
 	Size = UDim2.fromOffset((D.Baner[3] - D.Baner[1]) * 0.78, (D.Baner[4] - D.Baner[2]) * 0.62), TextScaled = true, ZIndex = 6 }, 4)
 new("UITextSizeConstraint", { MaxTextSize = 66 }, tytul)
 
--- zakładki: dwie pigułki, wybrana żółta (makieta 05)
+-- zakładki: pigułki, wybrana żółta (makieta 05). D-279: trzecia SKILLS (tylko w kliencie, nie w SkillTreeData),
+-- dlatego trzy węższe pigułki (152 px, makieta 46) — w dawnej szerokości trzecia weszłaby pod baner (x = 623).
+-- Pigułka z kawałków CandyMale (końce zostają okrągłe przy węższej pigułce), kolor zmienia Male.ustawCzesc.
+local ZAK_ZOLTA = { D.ZakladkaZolta, 405, 120 }
+local ZAK_NIEB = { D.ZakladkaNiebieska, 405, 120 }
 local tabButtons: { [string]: any } = {}
-local TAB_X = { 227, 431 }
-for i, tab in ipairs(Data.Tabs) do
-	local b = new("ImageButton", { Name = "Tab" .. tab.id, BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = P(TAB_X[i] or (227 + (i - 1) * 204), 143), Size = UDim2.fromOffset(194, 58), Image = D.ZakladkaNiebieska,
-		ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, outer)
+local zakladki = table.clone(Data.Tabs)
+if okZakladki and type(ZakladkaUmiejetnosci) == "table" then
+	table.insert(zakladki, { id = "Skills", title = "SKILLS" })
+end
+local TAB_W, TAB_H = if #zakladki > 2 then 152 else 194, if #zakladki > 2 then 54 else 58
+local TAB_X = if #zakladki > 2 then { 210, 372, 534 } else { 227, 431 }
+for i, tab in ipairs(zakladki) do
+	local b = Male.pigulkaCzesc(outer, ZAK_NIEB, { Name = "Tab" .. tab.id, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = P(TAB_X[i] or (TAB_X[1] + (i - 1) * (TAB_W + 10)), 141), Size = UDim2.fromOffset(TAB_W, TAB_H), ZIndex = 6 }, "ImageButton")
 	local sc = new("UIScale", {}, b)
 	local t = label(b, tab.title, { Name = "Label", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
 		Size = UDim2.fromScale(0.8, 0.62), TextScaled = true, ZIndex = 7 }, 3)
@@ -262,6 +279,78 @@ for i, tab in ipairs(Data.Tabs) do
 	b.MouseLeave:Connect(function()
 		TS:Create(sc, QUICK, { Scale = 1 }):Play()
 	end)
+end
+
+-- zakładka SKILLS (D-279): moduł ZakladkaUmiejetnosci na polu mapy; „!” na pigułce SKILLS
+local pokazWezel: (string) -> ()
+local skills: any = nil
+local skillsAlert: Frame? = nil
+local skillsAlertTween: Tween? = nil
+if tabButtons.Skills then
+	local okNowa, z = pcall(function()
+		return ZakladkaUmiejetnosci.nowa({
+			rodzic = outer,
+			pozycja = P(D.Mapa[1], D.Mapa[2]),
+			doDrzewa = function(id: string)
+				pokazWezel(id)
+			end,
+			zmiana = function()
+				-- uzupełnia ją niżej updateSkillsAlert (wywołanie przez pole, bo funkcja powstaje później)
+				if skills and skills.poZmianie then
+					skills.poZmianie()
+				end
+			end,
+		})
+	end)
+	if okNowa and z then
+		skills = z
+		local a = new("Frame", { Name = "Alert", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -12, 0, 6),
+			Size = UDim2.fromOffset(30, 30), BackgroundColor3 = Color3.fromRGB(232, 64, 56), BorderSizePixel = 0, Visible = false,
+			ZIndex = 9 }, tabButtons.Skills.b)
+		new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, a)
+		new("UIStroke", { Color = INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, a)
+		label(a, "!", { Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(0, 2), TextScaled = true, ZIndex = 10 }, 2)
+		skillsAlert = a
+	else
+		warn("SkillTree: zakładka SKILLS się nie zbudowała:", z)
+		tabButtons.Skills.b.Visible = false
+	end
+elseif not okZakladki then
+	warn("SkillTree: brak modułu ZakladkaUmiejetnosci:", ZakladkaUmiejetnosci)
+end
+
+local function updateSkillsAlert()
+	local a = skillsAlert
+	if not a or not skills then
+		return
+	end
+	local ok, on = pcall(skills.wykrzyknik)
+	on = ok and on == true and currentTab ~= "Skills"
+	if on and not a.Visible then
+		a.Visible = true
+		a.Rotation = -12
+		skillsAlertTween = TS:Create(a, TweenInfo.new(0.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Rotation = 12 })
+		skillsAlertTween:Play()
+	elseif not on and a.Visible then
+		a.Visible = false
+		if skillsAlertTween then
+			skillsAlertTween:Cancel()
+			skillsAlertTween = nil
+		end
+	end
+end
+if skills then
+	skills.poZmianie = updateSkillsAlert
+end
+
+-- pigułka SKILLS podskakuje po zakupie umiejętności albo slotu w zakładce PLAYER
+local function podskokSkills()
+	local tb = tabButtons.Skills
+	if not tb or not skills then
+		return
+	end
+	tb.sc.Scale = 1.3
+	TS:Create(tb.sc, TweenInfo.new(0.5, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 end
 
 -- licznik Diamentów: pigułka, diament na lewym końcu
@@ -499,7 +588,7 @@ UIS.InputBegan:Connect(function(input)
 	end
 	local t = input.UserInputType
 	local p = screenPos(input)
-	if (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch) and inside(content, p) then
+	if (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch) and content.Visible and inside(content, p) then
 		dragging, dragMoved = true, false
 		dragStart = p
 		mapStart = Vector2.new(map.Position.X.Offset, map.Position.Y.Offset)
@@ -523,7 +612,7 @@ UIS.InputChanged:Connect(function(input)
 			map.Position = UDim2.fromOffset(mapStart.X + d.X, mapStart.Y + d.Y)
 			clampMap()
 		end
-	elseif t == Enum.UserInputType.MouseWheel and inside(content, screenPos(input)) then
+	elseif t == Enum.UserInputType.MouseWheel and content.Visible and inside(content, screenPos(input)) then
 		setZoom(zoom + (input.Position.Z > 0 and 0.12 or -0.12), screenPos(input))
 	end
 end)
@@ -545,7 +634,7 @@ end)
 
 local pinchStart = 1
 UIS.TouchPinch:Connect(function(positions, scale, _velocity, state)
-	if not gui.Enabled or #positions < 2 then
+	if not gui.Enabled or not content.Visible or #positions < 2 then
 		return
 	end
 	if state == Enum.UserInputState.Begin then
@@ -878,6 +967,9 @@ end
 -- animate: "all" = wszystkie heksy wyskakują od środka (otwarcie, zmiana zakładki),
 --          "new" = tylko heksy, których wcześniej nie było (po zakupie); nil = bez animacji
 local function render(animate: string?, pulseId: string?)
+	if not Data.Order[currentTab] then
+		return -- zakładka SKILLS nie ma plastra heksów (rysuje ją moduł ZakladkaUmiejetnosci)
+	end
 	if hold then
 		if hold.done then
 			hold = nil -- zakup potwierdzony: ciecz znika razem ze starymi heksami
@@ -1086,7 +1178,24 @@ local function selectTab(tab: string)
 	hoverId = nil
 	fxLayer:ClearAllChildren()
 	for id, tb in pairs(tabButtons) do
-		tb.b.Image = if id == tab then D.ZakladkaZolta else D.ZakladkaNiebieska
+		Male.ustawCzesc(tb.b, if id == tab then ZAK_ZOLTA else ZAK_NIEB)
+	end
+	-- SKILLS (D-279): pole mapy i jego podpowiedzi chowają się, w ich miejscu zakładka z modułu
+	local naSkills = tab == "Skills"
+	content.Visible = not naSkills
+	hint.Visible = not naSkills
+	hintHold.Visible = not naSkills
+	if naSkills then
+		cancelHold(nil)
+		dragging = false
+		tip.Visible = false
+	end
+	if skills then
+		skills.pokaz(naSkills)
+	end
+	updateSkillsAlert()
+	if naSkills then
+		return
 	end
 	shown = {}
 	render("all")
@@ -1107,6 +1216,42 @@ for id, tb in pairs(tabButtons) do
 		if currentTab ~= id then
 			selectTab(id)
 		end
+	end)
+end
+
+-- skok z zakładki SKILLS do heksa węzła w PLAYER (zamknięty slot → SKILL SLOT, UPGRADE / UNLOCK → umiejętność):
+-- mapa ustawia heks na środku, heks podskakuje ze złotym pierścieniem, a karta podpowiedzi mówi, ile kosztuje.
+-- Węzeł jeszcze niewidoczny na mapie (np. SKILL SLOT III przed slotem II) → najbliższy widoczny przodek.
+local skokId = 0
+pokazWezel = function(id: string)
+	if currentTab ~= "Player" then
+		selectTab("Player")
+	end
+	local cel: string? = id
+	while cel and not recs[cel] do
+		local n = Data.Nodes[cel]
+		cel = n and n.parent or nil
+	end
+	if not cel then
+		return
+	end
+	local node = Data.Nodes[cel]
+	local view = widok()
+	local sc = scaleNow()
+	map.Position = UDim2.fromOffset(view.X / 2 - node.x * R * sc, view.Y / 2 - node.y * R * sc)
+	clampMap()
+	skokId += 1
+	local moj = skokId
+	task.delay(0.45, function() -- po animacji wyskakiwania heksów z selectTab
+		local rec = recs[cel :: string]
+		if moj ~= skokId or currentTab ~= "Player" or not rec or not gui.Enabled then
+			return
+		end
+		rec.sc.Scale = 1.3
+		TS:Create(rec.sc, POP, { Scale = 1 }):Play()
+		ring(node.x * R, node.y * R, GOLD, 2.4, 0.7)
+		hoverId = cel
+		placeTooltip()
 	end)
 end
 
@@ -1153,14 +1298,17 @@ local function refresh()
 	local before = levels
 	readLevels()
 	updateAlert()
-	-- odblokowana umiejętność albo slot: powiedz graczowi, gdzie ją znajdzie (ekwipunek → SKILLS → przeciągnij na pas)
+	-- odblokowana umiejętność albo slot: powiedz graczowi, gdzie ją założy (zakładka SKILLS, D-279) — pigułka podskakuje
 	for id, l in pairs(levels) do
 		local node = Data.Nodes[id]
 		if node and node.branch == "Skills" and l >= 1 and (before[id] or 0) == 0 and gui.Enabled then
-			showToast(node.stat == "SkillSlots" and "SKILL SLOT UNLOCKED!"
-				or ("NEW SKILL: " .. node.name .. "!"))
+			local gdzie = if skills then " EQUIP IT IN THE SKILLS TAB" else ""
+			showToast(node.stat == "SkillSlots" and ("SKILL SLOT UNLOCKED!" .. (if skills then " FILL IT IN THE SKILLS TAB" else ""))
+				or ("NEW SKILL: " .. node.name .. "!" .. gdzie))
+			podskokSkills()
 		end
 	end
+	updateSkillsAlert()
 	if gui.Enabled then
 		render("new", pendingPulse)
 		pendingPulse = nil

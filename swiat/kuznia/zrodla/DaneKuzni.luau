@@ -3189,6 +3189,46 @@ poziom = 30,
 baza = { Dexterity = 14 },
 stopien = "unique",
 },
+		unique_arcykot = {
+id = "unique_arcykot",
+nazwa = "Kostur Czarnej Dziury",
+slot = "Weapon",
+klasa = "mag",
+kraina = "dzungla",
+poziom = 30,
+baza = { bron = 60, Intelligence = 10 },
+stopien = "unique",
+},
+		unique_ninja = {
+id = "unique_ninja",
+nazwa = "Łuk Nowiu",
+slot = "Weapon",
+klasa = "zwiadowca",
+kraina = "dzungla",
+poziom = 30,
+baza = { bron = 60, Luck = 8 },
+stopien = "unique",
+},
+		unique_smok = {
+id = "unique_smok",
+nazwa = "Miecz Gromu",
+slot = "Weapon",
+klasa = "wojownik",
+kraina = "dzungla",
+poziom = 30,
+baza = { bron = 60, Strength = 8 },
+stopien = "unique",
+},
+		tarcza_skrzydlo_smoka = {
+id = "tarcza_skrzydlo_smoka",
+nazwa = "Skrzydło Smoka Burzy",
+slot = "OffHand",
+klasa = "wojownik",
+kraina = "dzungla",
+poziom = 30,
+baza = { Constitution = 10, tarcza = 0.1 },
+stopien = "unique",
+},
 	},
 	pule = {
 		mag = {
@@ -3199,6 +3239,7 @@ las = {
 "mag_walek_czarodziejski",
 "mag_rozdzka_ze_swieczki",
 "mag_kostur_ucznia",
+"unique_arcykot",
 },
 bagno = {
 "bagno_wedka_czarodzieja",
@@ -3206,6 +3247,7 @@ bagno = {
 "bagno_kostur_swietlikow",
 "bagno_kostur_bulgotnika",
 "legenda_arcydruid",
+"unique_arcykot",
 },
 dzungla = {
 "dzungla_kij_do_selfie",
@@ -3213,6 +3255,7 @@ dzungla = {
 "dzungla_papuzi_kostur",
 "dzungla_kostur_slonca",
 "legenda_kaplan_zacmienia",
+"unique_arcykot",
 },
 },
 Helmet = {
@@ -3349,6 +3392,7 @@ las = {
 "kot_rycerz_kuchenny_miecz",
 "kot_rycerz_mleczarz_miecz",
 "kot_rycerz_giermek_miecz",
+"unique_smok",
 },
 bagno = {
 "bagno_miecz_z_wiosla",
@@ -3356,6 +3400,7 @@ bagno = {
 "bagno_komarza_szpada",
 "bagno_zebata_szabla",
 "legenda_krol_topieli",
+"unique_smok",
 },
 dzungla = {
 "dzungla_maczeta_turysty",
@@ -3363,6 +3408,7 @@ dzungla = {
 "dzungla_pierzasta_szabla",
 "dzungla_ostrze_slonca",
 "legenda_pancernik",
+"unique_smok",
 },
 },
 OffHand = {
@@ -3372,6 +3418,7 @@ las = {
 "tarcza_pokrywka_garnka",
 "tarcza_dno_banki",
 "tarcza_giermka",
+"tarcza_skrzydlo_smoka",
 },
 bagno = {
 "tarcza_kolo_ratunkowe",
@@ -3379,8 +3426,15 @@ bagno = {
 "tarcza_packa_na_muchy",
 "tarcza_pancerz_klodoklapa",
 "tarcza_muszla_przyplywu",
+"tarcza_skrzydlo_smoka",
 },
-dzungla = { "tarcza_parasol_plazowy", "tarcza_plaster_ananasa", "tarcza_kolo_sterowe", "tarcza_zwiniety_pancernik" },
+dzungla = {
+"tarcza_parasol_plazowy",
+"tarcza_plaster_ananasa",
+"tarcza_kolo_sterowe",
+"tarcza_zwiniety_pancernik",
+"tarcza_skrzydlo_smoka",
+},
 },
 Helmet = {
 las = {
@@ -3516,6 +3570,7 @@ las = {
 "zwiad_noz_do_masla",
 "zwiad_sztylet_z_szyszki",
 "zwiad_luk_tropiciela",
+"unique_ninja",
 },
 bagno = {
 "bagno_proca_z_drewna",
@@ -3523,6 +3578,7 @@ bagno = {
 "bagno_luk_wazki",
 "bagno_luk_rechotka",
 "legenda_lowca_ognikow",
+"unique_ninja",
 },
 dzungla = {
 "dzungla_luk_z_mapa",
@@ -3530,6 +3586,7 @@ dzungla = {
 "dzungla_teczowy_luk",
 "dzungla_luk_jaguara",
 "legenda_jaguar",
+"unique_ninja",
 },
 },
 Helmet = {
@@ -3746,6 +3803,7 @@ dzungla = {
 "unique_arcykot_rekawice",
 "unique_arcykot_pas",
 "unique_arcykot_buty",
+"unique_arcykot",
 },
 		wojownik = {
 "kot_rycerz_podworkowy_miecz",
@@ -3852,6 +3910,8 @@ dzungla = {
 "unique_smok_rekawice",
 "unique_smok_pas",
 "unique_smok_buty",
+"unique_smok",
+"tarcza_skrzydlo_smoka",
 },
 		zwiadowca = {
 "zwiad_proca_z_galezi",
@@ -3939,6 +3999,7 @@ dzungla = {
 "unique_ninja_rekawice",
 "unique_ninja_pas",
 "unique_ninja_buty",
+"unique_ninja",
 },
 	},
 	statystyki = { "bron", "pancerz", "tarcza", "Strength", "Constitution", "Intelligence", "Dexterity", "Luck" },
@@ -4075,5 +4136,5 @@ koniec = "sfx_umiejetnosc_rzut",
 koniecMocny = "sfx_awans_poziom",
 },
 	},
-	skrot = "e66fa2101175",
+	skrot = "db1af86275f5",
 }

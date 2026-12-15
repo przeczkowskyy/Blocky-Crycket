@@ -307,6 +307,9 @@ end
 
 -- znalezione: u kowala (KowalDostepne) albo choć raz wykute (stan kuźni); brak danych = niczego nie zakrywamy
 local znalezione: { [string]: boolean }? = nil
+-- rzadkość przedmiotu z danych kuźni (pole stopien w katalogu serwera) — te same ramki co w oknie kuźni (Paweł 15.12)
+local RZADKOSC_STOPNIA = { zwykly = "common", epicki = "epic", legendary = "legendary", unique = "unique" }
+local rzadkoscKuzni: { [string]: string } = {}
 local function pobierzZnalezione()
 	local w: { [string]: boolean } = {}
 	local wiem = false
@@ -328,6 +331,9 @@ local function pobierzZnalezione()
 				for _, p in ipairs(o.katalog) do
 					if p.odkryty then
 						w[p.id] = true
+					end
+					if type(p.id) == "string" and type(p.stopien) == "string" and RZADKOSC_STOPNIA[p.stopien] then
+						rzadkoscKuzni[p.id] = RZADKOSC_STOPNIA[p.stopien]
 					end
 				end
 				for _, e in ipairs(if type(o.egzemplarze) == "table" then o.egzemplarze else {}) do
@@ -559,8 +565,9 @@ local ODST = 16
 
 local function kafelekPrzedmiotu(rodzic: Instance, x: number, y: number, cw: number, o: Kafel, nosi: boolean)
 	local mam = czyZnaleziony(o.id)
+	local rz = rzadkoscKuzni[o.id] or o.rzadkosc
 	local obraz = if not mam then I.SlotPusty[1]
-		elseif o.rzadkosc and o.rzadkosc ~= "common" and Kit.Ramka[o.rzadkosc] then Kit.Ramka[o.rzadkosc]
+		elseif rz and rz ~= "common" and Kit.Ramka[rz] then Kit.Ramka[rz]
 		else I.Slot[1]
 	local b = new("ImageButton", { Name = "Item_" .. o.id, BackgroundTransparency = 1, AutoButtonColor = false, Image = obraz,
 		ScaleType = Enum.ScaleType.Stretch, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(x + cw / 2, y),

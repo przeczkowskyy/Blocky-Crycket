@@ -83,6 +83,9 @@ POSTACIE = os.path.join(REPO, "swiat", "postacie")
 KATALOGI_STOPNI = ["bronie_klas_sklep.json", "zestawy_sklep.json", "pula_wojownika_sklep.json"]
 KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json",
                         "zbroje_gladkie_unique_sklep.json"]
+# Paweł 15.12.2026 („nie widzę unique broni, a są”): bronie i tarcza Unique w puli kuźni na zasadach D-230
+# (tylko przy rzucie Unique, w każdej krainie) — kowal nadal ich nie czyta
+KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json"]
 
 
 def _przedmioty_katalogu(nazwa):
@@ -109,6 +112,14 @@ def zbroje_kuzni():
     w = []
     for nazwa in KATALOGI_ZBROI_KUZNI:
         w += [p for p in _przedmioty_katalogu(nazwa) if not p.get("czesci") and p["slot"] != "Weapon"]
+    return w
+
+
+def bronie_kuzni():
+    """Bronie i tarcze Unique z osobnego katalogu — pula wyłącznie kuźni (Paweł 15.12.2026)."""
+    w = []
+    for nazwa in KATALOGI_BRONI_KUZNI:
+        w += [p for p in _przedmioty_katalogu(nazwa) if p["slot"] in ("Weapon", "OffHand")]
     return w
 
 
@@ -152,11 +163,12 @@ def podstawa():
         pule.setdefault(p["klasa"], {}).setdefault(p["slot"], {}).setdefault(p["stopien"], []).append(pid)
         katalog.setdefault(p["klasa"], []).append(pid)
     # Q166 (b), Paweł 5.12: zbroje gładkie (Bagno, Dżungla, legendy, Unique) wyłącznie z kuźni — nie ma ich u kowala
-    for z in zbroje_kuzni():
+    bronie_u = {b["id"] for b in bronie_kuzni()}
+    for z in zbroje_kuzni() + bronie_kuzni():
         pid = z["id"]
         if pid in przedmioty:
             raise BladDanych("zbroja gładka %s: id już jest w puli kowala" % pid)
-        if z["slot"] not in sloty or z["slot"] == "Weapon":
+        if z["slot"] not in sloty or (z["slot"] == "Weapon" and pid not in bronie_u):
             raise BladDanych("zbroja gładka %s: slot %s" % (pid, z["slot"]))
         st = STOPNIE.get(z.get("rzadkosc"), "zwykly")
         gdzie = [z["stopien"]] if z.get("stopien") else list(kolejnosc_krain)  # Unique: każda kraina
