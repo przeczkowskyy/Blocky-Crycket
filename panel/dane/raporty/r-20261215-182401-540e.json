@@ -1,0 +1,24 @@
+{
+ "id": "r-20261215-182401-540e",
+ "tytul": "Scenki i ekran walki na telefonie: pasy do krawędzi, przyciski 44 pkt, kamera według ekranu",
+ "opis_md": "Twój zrzut z telefonu z 15.12: na scence króla górny czarny pas nie sięgał lewej krawędzi, a dolny wisiał nad dołem ekranu. Poprawione i wypchnięte na GitHub; w Studio wdrożone (bez publikacji).\n\n**Co było nie tak:** pasy siedziały w obszarze bezpiecznym telefonu, więc kończyły się przy wcięciu i nad paskiem gestów.\n\n**Co jest teraz**\n- **Pasy kinowe od krawędzi do krawędzi**: scenka króla, bramy krain, przelot przez biom i ekran walki (pasy, zasłona, przyciemnienie wyniku). Napisy i przyciski zostają w bezpiecznym obszarze, nic nie wchodzi pod wcięcie ani pasek Robloxa.\n- **Zdanie króla w dolnym pasie**, czcionka 14–40 px (czytelne na małym telefonie).\n- **Kąt kamery według ekranu:** na tablecie 4:3 kamera bierze szerzej, żeby król i kot nie wypadali z kadru; telefon i komputer bez zmian.\n- **Ekran walki:** przyciski ×1 ×2 ×4, dźwięk, SKIP, NEXT i CLOSE mają najmniej 44 pkt (rekomendowany rozmiar pod palec). Na iPhonie 14 CLOSE miał ok. 33 pkt, na Galaxy A06 rząd przycisków ok. 39 pkt.\n- **Szybszy start scenki:** dźwięki, dymek i modele kluczy wczytują się w tle, gdy król albo kłódka stają przy bramie; przygotowanie scenki króla poniżej 10 ms.\n\n**Próby w Play (Device Simulator):** scenka króla na iPhonie 14 — 8/8 (dwa razy; przed zmianą też 8/8, ale z błędem pasów); król + Brama Bagna + przelot na iPadzie 9 — 16/16, konsola bez błędów; walka na iPhonie 14, Galaxy A06, iPadzie 9 i komputerze 1920×1080 — wszystkie przyciski ≥ 44 pkt, czerń pokrywa cały ekran. Testy offline: brama 26, bramy krain 8, przelot 40 — wszystkie OK.\n\n**Do decyzji (jest w Zadaniach):** na małym telefonie (Galaxy A06) karta wyniku walki jest niska, bo zaczyna się pod kartami walczących (ustalenie z playtestu, #22) — podpisy nagród FISH / DIAMONDS / EXP mają 9–11 pkt. Czy na telefonie karta może na chwilę zasłonić karty walczących i być większa?\n\n**Nie sprawdzone:** monitor 21:9 (Studio nie ma takiego urządzenia), prawdziwy telefon (płynność klatek), skalowanie cząsteczek według jakości grafiki (w scenkach jest ich mało: ok. 96 na scenkę króla).\n\n**Ten sam błąd pasów w plikach Pawła** (nie ruszałem, lista w Zadaniach): kino otwierania jajka, kino losowania, przyciemnienia w Candy Rama, drzewku umiejętności, menu kołowym i scence sakwy.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-15T18:24:01+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/brama_klodka/README.md",
+   "etykieta": "Brama — telefon"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/test_walki2/README.md",
+   "etykieta": "Walka — telefon"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
