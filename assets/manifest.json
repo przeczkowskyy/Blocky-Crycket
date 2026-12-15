@@ -12907,11 +12907,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN01.png",
-      "updated_at": "2026-12-11T18:26:10+00:00",
+      "updated_at": "2026-12-15T16:54:11+00:00",
+      "roblox_image_v1": "80022130624926",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:10+00:00",
-      "approved_sha256": "8fe9e9d8a85d7a2d5002be546c8e8fd3e4967d5a09f8dd33a9fb6074baa76633",
-      "roblox_image": "80022130624926"
+      "approved_at": "2026-12-15T16:54:11+00:00",
+      "approved_sha256": "09195072932cf679bc9213b7f2b94e4f91eb10d0977c3ce072619121ee0aea1a",
+      "roblox_image": "139481966958036"
     },
     "BizN02": {
       "created_at": "2026-12-11T17:30:25+00:00",
@@ -12922,11 +12925,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN02.png",
-      "updated_at": "2026-12-11T18:26:10+00:00",
+      "updated_at": "2026-12-15T16:54:12+00:00",
+      "roblox_image_v1": "71519471144178",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:10+00:00",
-      "approved_sha256": "2a083ddc08b7833fc0a4d337f84421dabd7b8df71616fe9da2f5ba0628d0bdc3",
-      "roblox_image": "71519471144178"
+      "approved_at": "2026-12-15T16:54:11+00:00",
+      "approved_sha256": "58aa473bd4e7a122975d39112b78ce1633e44501dd0d38c87ccb3e05ca7ac4b0",
+      "roblox_image": "111075670213182"
     },
     "BizN03": {
       "created_at": "2026-12-11T17:30:25+00:00",
@@ -12937,11 +12943,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN03.png",
-      "updated_at": "2026-12-11T18:26:10+00:00",
+      "updated_at": "2026-12-15T16:54:12+00:00",
+      "roblox_image_v1": "132512710006562",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:10+00:00",
-      "approved_sha256": "d64764b05a408b407307f865e6bd8036d943cb849dbeb90e0e8db6ef183edfff",
-      "roblox_image": "132512710006562"
+      "approved_at": "2026-12-15T16:54:12+00:00",
+      "approved_sha256": "cdd17e0971c86d789ebd676fef78dd36c8841322afb1bcb2bf8f82bc25f628a3",
+      "roblox_image": "112277642545224"
     },
     "BizN04": {
       "created_at": "2026-12-11T17:30:25+00:00",
@@ -12952,11 +12961,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN04.png",
-      "updated_at": "2026-12-11T18:26:11+00:00",
+      "updated_at": "2026-12-15T16:54:12+00:00",
+      "roblox_image_v1": "125521197998602",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:10+00:00",
-      "approved_sha256": "8dae2c15dc5e7350bb840f5ab77e5806282f399e7aff6fbb1933c39f2c800cab",
-      "roblox_image": "125521197998602"
+      "approved_at": "2026-12-15T16:54:12+00:00",
+      "approved_sha256": "31eabf455f7f07dd96c7049e3361935e0efc7ba89cb7d3e54b086d92db81539b",
+      "roblox_image": "93293108775781"
     },
     "BizN05": {
       "created_at": "2026-12-11T17:30:25+00:00",
@@ -12967,11 +12979,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN05.png",
-      "updated_at": "2026-12-11T18:26:11+00:00",
+      "updated_at": "2026-12-15T16:54:12+00:00",
+      "roblox_image_v1": "118759012460057",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:11+00:00",
-      "approved_sha256": "4df8ed063da3eec8d7bc77f48978b2713c98ca64ec1bd6cd960ba5aba9a2ecd9",
-      "roblox_image": "118759012460057"
+      "approved_at": "2026-12-15T16:54:12+00:00",
+      "approved_sha256": "e2d9566b11729b0afe5086ed119b6cb3fbc1a7a3fc5163503228282fa4dfffbf",
+      "roblox_image": "70626269932830"
     },
     "BizN06": {
       "created_at": "2026-12-11T17:30:25+00:00",
@@ -12982,11 +12997,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN06.png",
-      "updated_at": "2026-12-11T18:26:11+00:00",
+      "updated_at": "2026-12-15T16:54:12+00:00",
+      "roblox_image_v1": "128846280801216",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:11+00:00",
-      "approved_sha256": "b9d67bff5e2497b53ab5fdd8daa1c07d0a5cb8f88139a26c7702ca07c56977c8",
-      "roblox_image": "128846280801216"
+      "approved_at": "2026-12-15T16:54:12+00:00",
+      "approved_sha256": "3947b60706ca196be270ee196e973d211c802027e0b7ddb06b5d7c6ba104e440",
+      "roblox_image": "73651856845167"
     },
     "BizN07": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -12997,11 +13015,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN07.png",
-      "updated_at": "2026-12-11T18:26:11+00:00",
+      "updated_at": "2026-12-15T16:54:12+00:00",
+      "roblox_image_v1": "115171112965447",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:11+00:00",
-      "approved_sha256": "fb673315b8d54df37471858785852a209ab90cc912190487d01b8c42d4b544f8",
-      "roblox_image": "115171112965447"
+      "approved_at": "2026-12-15T16:54:12+00:00",
+      "approved_sha256": "bedcac2f441507a3f58c87049cdb0375180a8f94d3dad1ffc58ca11341a785e4",
+      "roblox_image": "120373434860730"
     },
     "BizN08": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13012,11 +13033,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN08.png",
-      "updated_at": "2026-12-11T18:26:11+00:00",
+      "updated_at": "2026-12-15T16:54:13+00:00",
+      "roblox_image_v1": "125319270553483",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:11+00:00",
-      "approved_sha256": "235bc34d3337d854245fe8692bbb709374a6e6f65ad313943400b168d1ee0010",
-      "roblox_image": "125319270553483"
+      "approved_at": "2026-12-15T16:54:13+00:00",
+      "approved_sha256": "532ab2ecf7ed92c385f89f231c4403587d88c8100486d773586d23aaa780a910",
+      "roblox_image": "93200214740114"
     },
     "BizN09": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13027,11 +13051,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN09.png",
-      "updated_at": "2026-12-11T18:26:11+00:00",
+      "updated_at": "2026-12-15T16:54:13+00:00",
+      "roblox_image_v1": "120087621284347",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:11+00:00",
-      "approved_sha256": "0ecbb8078a9a8ac3e120fecf8e55e5d22389fc894ff8e801e026cbfcdcba2041",
-      "roblox_image": "120087621284347"
+      "approved_at": "2026-12-15T16:54:13+00:00",
+      "approved_sha256": "c6941cd9bc19df4ba47e914f5158040ae8cead4129600ced0ae9d933c6ab47e3",
+      "roblox_image": "86914880598697"
     },
     "BizN10": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13042,11 +13069,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN10.png",
-      "updated_at": "2026-12-11T18:26:40+00:00",
+      "updated_at": "2026-12-15T16:54:43+00:00",
+      "roblox_image_v1": "95684494109698",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:40+00:00",
-      "approved_sha256": "8aa22b1411822ba2780e7777799378e0066677d11801c0ac5531d3cdb726bdf2",
-      "roblox_image": "95684494109698"
+      "approved_at": "2026-12-15T16:54:43+00:00",
+      "approved_sha256": "f5fe97adaeda8430d7118c6ab3229a8735ec076940b79945ba3ec10e4081687b",
+      "roblox_image": "109075643176451"
     },
     "BizN11": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13057,11 +13087,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (naszyjniki), nano_banana_2_1 4k 4:3, KeyArt ref, job 15199d15-2949-4b2a-8fc3-7b64dacd0284; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/naszyjniki_v1.png",
       "processed": "assets/processed/Bizuteria/BizN11.png",
-      "updated_at": "2026-12-11T18:26:40+00:00",
+      "updated_at": "2026-12-15T16:54:43+00:00",
+      "roblox_image_v1": "104685768621095",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:40+00:00",
-      "approved_sha256": "805cb057a3e5228057b49205679182310ab65df759831c6bddbcf89ad24e64c5",
-      "roblox_image": "104685768621095"
+      "approved_at": "2026-12-15T16:54:43+00:00",
+      "approved_sha256": "1239540abce2efca4a8f99397efd55f02bc76262056ea2cd2ee2afb40a17b737",
+      "roblox_image": "71148302216921"
     },
     "BizP01": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13072,11 +13105,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP01.png",
-      "updated_at": "2026-12-11T18:26:40+00:00",
+      "updated_at": "2026-12-15T16:54:43+00:00",
+      "roblox_image_v1": "106637291196054",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:40+00:00",
-      "approved_sha256": "aac89ced4bdee85baad400aa4969feef402d7f7288a0d94792f2d6898c10e644",
-      "roblox_image": "106637291196054"
+      "approved_at": "2026-12-15T16:54:43+00:00",
+      "approved_sha256": "36e951942f2c37547784c1367022dd8da7e3b876ab08131ecb0e2b5060e52a63",
+      "roblox_image": "104243147512634"
     },
     "BizP02": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13087,11 +13123,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP02.png",
-      "updated_at": "2026-12-11T18:26:40+00:00",
+      "updated_at": "2026-12-15T16:54:43+00:00",
+      "roblox_image_v1": "101040157145594",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:40+00:00",
-      "approved_sha256": "85962fd68f5afe8e7245d1c7c10582cb498e691390b12a719dff8ca4f7e85421",
-      "roblox_image": "101040157145594"
+      "approved_at": "2026-12-15T16:54:43+00:00",
+      "approved_sha256": "b062d40ccc7dd82d64d851fa135095308e9a72208508638c3dda60568ee9d17f",
+      "roblox_image": "96819462088344"
     },
     "BizP03": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13102,11 +13141,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP03.png",
-      "updated_at": "2026-12-11T18:26:40+00:00",
+      "updated_at": "2026-12-15T16:54:43+00:00",
+      "roblox_image_v1": "89677368040736",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:40+00:00",
-      "approved_sha256": "3751323bff512980de0ef482c72372d197c739a7603f3111c52366ba1f0b54de",
-      "roblox_image": "89677368040736"
+      "approved_at": "2026-12-15T16:54:43+00:00",
+      "approved_sha256": "9dc9440afdac29d7a1fc750d09bdd3c46ba8cebf7a2d12eb83c11a624b20abe0",
+      "roblox_image": "116078035039193"
     },
     "BizP04": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13117,11 +13159,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP04.png",
-      "updated_at": "2026-12-11T18:26:41+00:00",
+      "updated_at": "2026-12-15T16:54:44+00:00",
+      "roblox_image_v1": "130554958780579",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:40+00:00",
-      "approved_sha256": "51675451e7acfb592774a79e4dbc4b1432da3d823676908b5f53e05ee06b6318",
-      "roblox_image": "130554958780579"
+      "approved_at": "2026-12-15T16:54:44+00:00",
+      "approved_sha256": "cfe00521dc8b62acfd6caf56f6e2deaa138e8a050341b61d6b2047cff72055c6",
+      "roblox_image": "106935587851631"
     },
     "BizP05": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13132,11 +13177,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP05.png",
-      "updated_at": "2026-12-11T18:26:41+00:00",
+      "updated_at": "2026-12-15T16:54:44+00:00",
+      "roblox_image_v1": "96970266840829",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:41+00:00",
-      "approved_sha256": "f7dbec93a1e78055472b22ada3ca318edee786072fb33cd500511be99bd0ee9f",
-      "roblox_image": "96970266840829"
+      "approved_at": "2026-12-15T16:54:44+00:00",
+      "approved_sha256": "29669d02ce7d24e334216f062c8bc5b2191e7fbacf40e2af35df4a146cd56925",
+      "roblox_image": "108335465188831"
     },
     "BizP06": {
       "created_at": "2026-12-11T17:30:26+00:00",
@@ -13147,11 +13195,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP06.png",
-      "updated_at": "2026-12-11T18:26:41+00:00",
+      "updated_at": "2026-12-15T16:54:44+00:00",
+      "roblox_image_v1": "95910657272269",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:41+00:00",
-      "approved_sha256": "1e2045b7a16d73480972e83d024cec9f0ebb030462fc9de24c452737e4681812",
-      "roblox_image": "95910657272269"
+      "approved_at": "2026-12-15T16:54:44+00:00",
+      "approved_sha256": "2faaef11f02acc77b19c19959629a901bfd0bbab670707485bad391217f423b5",
+      "roblox_image": "115048970894743"
     },
     "BizP07": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13162,11 +13213,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP07.png",
-      "updated_at": "2026-12-11T18:26:41+00:00",
+      "updated_at": "2026-12-15T16:54:44+00:00",
+      "roblox_image_v1": "100267520283084",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:26:41+00:00",
-      "approved_sha256": "252151a75e239a856d3c98f8925284dc57fc33d348296d02220d9d651c6278f6",
-      "roblox_image": "100267520283084"
+      "approved_at": "2026-12-15T16:54:44+00:00",
+      "approved_sha256": "4e4687e9544bf51a00e40ee7fbfc7b01511a592c027ec4b1d4b5605ce0bcfc4a",
+      "roblox_image": "113272387154313"
     },
     "BizP08": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13177,11 +13231,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP08.png",
-      "updated_at": "2026-12-11T18:27:10+00:00",
+      "updated_at": "2026-12-15T16:55:13+00:00",
+      "roblox_image_v1": "81714839477183",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:10+00:00",
-      "approved_sha256": "a0bdfa4aad961123503fa2254c939960ade29240e873c88b815a9bced095a858",
-      "roblox_image": "81714839477183"
+      "approved_at": "2026-12-15T16:55:13+00:00",
+      "approved_sha256": "48f58d6c8ab6c9f103e1db786a985ae966a905437d2e6c976178e88af18988ab",
+      "roblox_image": "132999506916933"
     },
     "BizP09": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13192,11 +13249,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP09.png",
-      "updated_at": "2026-12-11T18:27:10+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "101922926180298",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:10+00:00",
-      "approved_sha256": "c56a32f7451e5024a7cf83a118755251c7a7db49c80b011e4de85817be819f21",
-      "roblox_image": "101922926180298"
+      "approved_at": "2026-12-15T16:55:13+00:00",
+      "approved_sha256": "4905f0b713c76bf2d7fce9fdb2105d85fbcc210c1041ef0f05037af8a1a4d98c",
+      "roblox_image": "136751589695996"
     },
     "BizP10": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13207,11 +13267,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP10.png",
-      "updated_at": "2026-12-11T18:27:10+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "122861122205308",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:10+00:00",
-      "approved_sha256": "747469921e9a419e4db5b836b895e5106f33eeda947b251a577673c5e765bdfa",
-      "roblox_image": "122861122205308"
+      "approved_at": "2026-12-15T16:55:14+00:00",
+      "approved_sha256": "0eff9ca1aeddb4cd68a2535d758dbb02ec7f49d16d59c5d2b5dfa71953b29d4c",
+      "roblox_image": "112902584066605"
     },
     "BizP11": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13222,11 +13285,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (pierscienie), nano_banana_2_1 4k 4:3, KeyArt ref, job 0309d4a5-6b01-48e0-bf20-3bffc05da95c; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/pierscienie_v1.png",
       "processed": "assets/processed/Bizuteria/BizP11.png",
-      "updated_at": "2026-12-11T18:27:11+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "117752418627950",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:10+00:00",
-      "approved_sha256": "0ff07e4773dd4d63ad27109f24baa5a26c5f844473552bb1041d5952b8f86d55",
-      "roblox_image": "117752418627950"
+      "approved_at": "2026-12-15T16:55:14+00:00",
+      "approved_sha256": "37193dac62acc5d61c0acdf4b7c8d52c5e244b0f408fd8bedf431c556af188a7",
+      "roblox_image": "126553589185930"
     },
     "BizT01": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13237,11 +13303,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT01.png",
-      "updated_at": "2026-12-11T18:27:11+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "90153327470067",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:11+00:00",
-      "approved_sha256": "f428c23f4a643bcefa166c1d14f456c1f10285d2fd1b8d61e334eb5eebfcae26",
-      "roblox_image": "90153327470067"
+      "approved_at": "2026-12-15T16:55:14+00:00",
+      "approved_sha256": "b5c54f8052f7645406f5cb61af3974107cb80b5df74a9ca93520aae1b3e76b5f",
+      "roblox_image": "127387645975803"
     },
     "BizT02": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13252,11 +13321,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT02.png",
-      "updated_at": "2026-12-11T18:27:11+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "102878961877242",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:11+00:00",
-      "approved_sha256": "0c964c2f6495e3a07ed47aad012e4c3645350f620681a4ae0e5b9d009032270d",
-      "roblox_image": "102878961877242"
+      "approved_at": "2026-12-15T16:55:14+00:00",
+      "approved_sha256": "50a7c8ba3d9d17b0c43b8cb02a507a4fd62130bc65e944d48eb5c09de52e0861",
+      "roblox_image": "113158056380451"
     },
     "BizT03": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13267,11 +13339,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT03.png",
-      "updated_at": "2026-12-11T18:27:11+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "77719363796389",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:11+00:00",
-      "approved_sha256": "903a2ac070e89287f522e5b80e4cb5051ed0ef22c1686d05664439e753726741",
-      "roblox_image": "77719363796389"
+      "approved_at": "2026-12-15T16:55:14+00:00",
+      "approved_sha256": "da81cc36c6162f1d6d0d93a7caa313addc9f0fc210c2d0a44415deaaa335c306",
+      "roblox_image": "95467668897539"
     },
     "BizT04": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13282,11 +13357,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT04.png",
-      "updated_at": "2026-12-11T18:27:11+00:00",
+      "updated_at": "2026-12-15T16:55:14+00:00",
+      "roblox_image_v1": "89798025478238",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:11+00:00",
-      "approved_sha256": "3db0067f0b771454e2001c6cc57422ebbea14fa1d822a90e6ad3a8b9bd8cfc9c",
-      "roblox_image": "89798025478238"
+      "approved_at": "2026-12-15T16:55:14+00:00",
+      "approved_sha256": "c964ad101b29af871cdc0fee504cc49543dcc37d0421a293e2c6ecc5200e3fdd",
+      "roblox_image": "125759843724727"
     },
     "BizT05": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13297,11 +13375,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT05.png",
-      "updated_at": "2026-12-11T18:27:11+00:00",
+      "updated_at": "2026-12-15T16:55:15+00:00",
+      "roblox_image_v1": "74622375682992",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:11+00:00",
-      "approved_sha256": "c3807ea308b573b175d72df398c6a1eb437fb23c480dffb6f5b7facdabaebf8d",
-      "roblox_image": "74622375682992"
+      "approved_at": "2026-12-15T16:55:15+00:00",
+      "approved_sha256": "d49cf944dc6d2b4099c54f52fa6787cc06ff1fbeaf5140e4f4924745d7ba33b9",
+      "roblox_image": "121532482179676"
     },
     "BizT06": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13312,11 +13393,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT06.png",
-      "updated_at": "2026-12-11T18:27:42+00:00",
+      "updated_at": "2026-12-15T16:55:43+00:00",
+      "roblox_image_v1": "124110397506190",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:42+00:00",
-      "approved_sha256": "0a12fbafc23d6ba7b1b6c1462a1c0e227c65dda2ad2f6f59e222460e48704fb3",
-      "roblox_image": "124110397506190"
+      "approved_at": "2026-12-15T16:55:43+00:00",
+      "approved_sha256": "bd403e01b05d5636952b10d47288ccec4fc0478e76b12708e60c5bc8d100eb80",
+      "roblox_image": "138109694263015"
     },
     "BizT07": {
       "created_at": "2026-12-11T17:30:27+00:00",
@@ -13327,11 +13411,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT07.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "90620654407745",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:42+00:00",
-      "approved_sha256": "892bcb54d5ab6ab9d2aa4bbbbc19955f5008f86637ceda71433ff5b7574550fe",
-      "roblox_image": "90620654407745"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "0a435d49dabc6638ab95c8ce043ac12362a627770eed456c7ae0f14aa77f8618",
+      "roblox_image": "104997707074439"
     },
     "BizT08": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13342,11 +13429,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT08.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "129057455586592",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "aca4e86b42e1a2624881d8a01c925f208388c16853ece22c857f59a893e70fc2",
-      "roblox_image": "129057455586592"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "9e0247628d60b7972a21b9ae8469960175860f3211c1c8586f5d2d90e9971b67",
+      "roblox_image": "108502710709001"
     },
     "BizT09": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13357,11 +13447,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT09.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "116248860036952",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "d3515e90428009168570bf5ece2c133c9c5b048236c0116ddc5871cbb33c2768",
-      "roblox_image": "116248860036952"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "04a9b7fba384ffc25b8050d4ba421ba160069f358b1a9d0360160d059c228cca",
+      "roblox_image": "129265187688476"
     },
     "BizT10": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13372,11 +13465,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT10.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "120460936309055",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "0034396bea2cc5738131b0a0c5c750251f3f200390a610c962b894cf8cec4bfc",
-      "roblox_image": "120460936309055"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "cb60fdd1ea906c52306730d6646bd161351e42d91faa5084728fb4ab46c3cb20",
+      "roblox_image": "90900977763788"
     },
     "BizT11": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13387,11 +13483,14 @@
       "prompt": "Glossy Ink + arkusz 11 ikon (talizmany), nano_banana_2_1 4k 4:3, KeyArt ref, job efd9f1c0-936e-4b71-a863-ab53334a81e4; ciecie tools/bizuteria_ikony.py",
       "raw": "assets/raw/Bizuteria/talizmany_v1.png",
       "processed": "assets/processed/Bizuteria/BizT11.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "132463767259694",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "010c9af5b7dd620ed6c64001c93249871a869bf3a7551609fb0b758fd664d010",
-      "roblox_image": "132463767259694"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "4c910d3b9f22a06c8bbf8885c736b335e9fb4771aa860de133977d9f7da9ce32",
+      "roblox_image": "90554754435621"
     },
     "BizSzkatulkaLas": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13435,11 +13534,14 @@
       "prompt": "Glossy Ink + arkusz 6 pojemnikow, nano_banana_2_1 4k 16:9, KeyArt ref, job eabb73a5-0e67-48ff-bbcc-78f20ef5500f; ciecie tools/bizuteria_szkatulki.py",
       "raw": "assets/raw/Bizuteria/szkatulki_v1.png",
       "processed": "assets/processed/Bizuteria/BizWorekLas.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "125554957550227",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "cdd5f43aebd073a524a9d2e8dffa877ce9b163295ebda7ee7c58334ebac5853b",
-      "roblox_image": "125554957550227"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "cba533e390c5f2b4e724f0d41e3cff2d11debeef64bb2e07404ed1035891d1f2",
+      "roblox_image": "106731108569080"
     },
     "BizWorekBagno": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13450,11 +13552,14 @@
       "prompt": "Glossy Ink + arkusz 6 pojemnikow, nano_banana_2_1 4k 16:9, KeyArt ref, job eabb73a5-0e67-48ff-bbcc-78f20ef5500f; ciecie tools/bizuteria_szkatulki.py",
       "raw": "assets/raw/Bizuteria/szkatulki_v1.png",
       "processed": "assets/processed/Bizuteria/BizWorekBagno.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:44+00:00",
+      "roblox_image_v1": "125151652144045",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "e963c19a6476dfdf833607e7b4472b297b0e921f51d75362f75a52085c66be49",
-      "roblox_image": "125151652144045"
+      "approved_at": "2026-12-15T16:55:44+00:00",
+      "approved_sha256": "3f62745152622df3976540604bf2658929d04ee3c20120fcc38b12fcf66288e3",
+      "roblox_image": "123305554302522"
     },
     "BizWorekDzungla": {
       "created_at": "2026-12-11T17:30:28+00:00",
@@ -13465,11 +13570,14 @@
       "prompt": "Glossy Ink + arkusz 6 pojemnikow, nano_banana_2_1 4k 16:9, KeyArt ref, job eabb73a5-0e67-48ff-bbcc-78f20ef5500f; ciecie tools/bizuteria_szkatulki.py",
       "raw": "assets/raw/Bizuteria/szkatulki_v1.png",
       "processed": "assets/processed/Bizuteria/BizWorekDzungla.png",
-      "updated_at": "2026-12-11T18:27:43+00:00",
+      "updated_at": "2026-12-15T16:55:45+00:00",
+      "roblox_image_v1": "93455093478138",
+      "version": 2,
+      "note_v2": "#20 (14.12): wyciete na nowo z oryginalnych arkuszy, bez nowych generacji; zgoda Pawla 15.12",
       "approved_by_user": true,
-      "approved_at": "2026-12-11T18:27:43+00:00",
-      "approved_sha256": "b865c17e479871c9f66d86b189245b2fd2b11a4050828c43466954730ccf2054",
-      "roblox_image": "93455093478138"
+      "approved_at": "2026-12-15T16:55:45+00:00",
+      "approved_sha256": "c9a6976513611e16d68195f43c7b801720b05cca0b9c03de979d541dd337fee5",
+      "roblox_image": "75242151526059"
     },
     "KuzMenuPierscien": {
       "created_at": "2026-12-14T23:12:27+00:00",
@@ -13554,7 +13662,21 @@
       "approved_at": "2026-12-14T23:43:01+00:00",
       "approved_sha256": "68cc7c1f45eacefeed3d69660185cd255b641d864dc8335a8f666e96c152fffa",
       "roblox_image": "117371834091876"
+    },
+    "IkonaForestGem": {
+      "created_at": "2026-12-15T16:56:27+00:00",
+      "history": [],
+      "category": "item",
+      "status": "in_roblox",
+      "processed": "assets/processed/Przedmioty/IkonaForestGem.png",
+      "usage": "#25 Forest Gem: kafel pierwszej wygranej ze Straznikiem Lasu (InterfejsWalki2)",
+      "prompt": "render modelu swiat/postacie/krysztal_lasu.py (Blender), bez generacji",
+      "updated_at": "2026-12-15T16:56:31+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-15T16:56:31+00:00",
+      "approved_sha256": "a90918f9bc06a0dcfa4d6218db9371e3b0092611edc09dae6710c607c4891b01",
+      "roblox_image": "83975760574251"
     }
   },
-  "updated_at": "2026-12-14T23:43:01+00:00"
+  "updated_at": "2026-12-15T16:56:31+00:00"
 }

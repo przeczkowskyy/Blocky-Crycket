@@ -318,7 +318,7 @@ def strefa(m, st, gat, zas, k=None):
 LUP_PIERWSZEJ_WYGRANEJ = {
     "straznik_lasu": {
         "id": "forest_gem", "nazwa": "Forest Gem", "opis": "Activates the teleport gate.",
-        "atrybut": "PokonalStraznikaLasu", "obraz": "", "kolor": "3DFF8A",
+        "atrybut": "PokonalStraznikaLasu", "obraz": "rbxassetid://83975760574251", "kolor": "3DFF8A",
     },
 }
 

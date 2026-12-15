@@ -197,7 +197,7 @@ return {
 				nazwa = "Forest Gem",
 				opis = "Activates the teleport gate.",
 				atrybut = "PokonalStraznikaLasu",
-				obraz = "",
+				obraz = "rbxassetid://83975760574251",
 				kolor = "3DFF8A",
 			},
 		},

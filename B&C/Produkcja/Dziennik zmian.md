@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-15 · Claude Code u Pawła (#20 grafiki biżuterii, #25 ikona Forest Gem, D-281, #11 i #3b)
+- Paweł 15.12: „20, 25 tak, 33 tak jedna sakwa pula przedmiotów zwiększa się z odblokowywanymi krainami, 3b — możemy spróbować wdrożyć, 11 — Karol mówi, że tak ma być, 10 — do ustalenia”.
+- **#20:** 33 ikony biżuterii i 3 sakwy wycięte na nowo 14.12 (bez nowych generacji) wgrane do Roblox przez Studio (36/36, zgoda Pawła); `assets/processed/Bizuteria/*` (z @128/@64), `assets/manifest.json` (wersja 2, stare numery w `roblox_image_v1`), `src/shared/IkonyBizuterii.luau` — wdrożone w Studio; wszystkie numery ładują się (`ContentProvider`, 37/37 z ikoną gemu).
+- **#25:** ikona Forest Gem z renderu modelu wgrana (`IkonaForestGem`, `assets/processed/Przedmioty/`), numer w `swiat/las_pas_gra/generuj_dane.py` → `DanePotworowPasa.luau`, `las_pas_gra --skrypty` wdrożone. Model w gnieździe portalu wstrzymany: aktywna praca Karola na `swiat/teleport_chmury` (kolizja w `praca.py`).
+- **D-281** (Paweł): jedna sakwa, pula rośnie z odblokowanymi krainami — [[Rejestr decyzji]]; pytanie 216 uzupełnione. **#11** zamknięte (pytanie 220: Karol — celowo). **#3b** — pytanie 218: Paweł chce spróbować wdrożenia, praca w toku. **#10** (pytanie 217) do ustalenia.
+- Notatki: [[Playtest 2026-12-13 — uwagi Pawła]], [[Pytania otwarte]], [[Rejestr decyzji]].
+
 ## 2026-12-15 · Claude Code u Pawła (#40 składniki z bossów z rzadkością w EQ)
 - Paweł: „itemy z bossa do wykuwania mają common rarity”. `src/client/EkwipunekStan.luau` (`Stan.zeSkladnikow`): ranga składnika → rzadkość (zwykły Common, rzadki Rare, strażnik Legendary), jak w oknie kuźni. Wdrożone w Studio, sprawdzone w Play (ramki i podpis LEGENDARY).
 - Notatki: [[Playtest 2026-12-13 — uwagi Pawła]] (#40).
