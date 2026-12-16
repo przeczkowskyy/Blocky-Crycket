@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 02:10 · Claude Code u Karola (noc: wydanie z 00:01, pełna regresja, próba stanu gracza)
+- Zlecenie Karola: „Tryb nocny. Robimy wszystko co możemy teraz zrobic - zrobmy najwiecej i wylaczmy kompa”.
+- **Wydanie o 00:01:** poradnik obowiązkowy (D-282), kuźnia według składników (D-283) i poprawki telefonu z wieczoru 15.12. Potwierdzone w historii miejsca: wersje 1406 i 1407 niosą znacznik wydania „2026-12-16 00:01”. Najnowsza wersja 1408 to autozapis po próbach.
+- **Wcześniejsza próba o 22:42 zatrzymana przez kontrolę wydania:** w Studio był nowy moduł Pawła (`PopisWyklucia` i `WyklucieCandy`), którego nie było jeszcze na GitHubie. Nic nie poszło do graczy. Poczekałem, aż Paweł zamknie pracę i wypchnie zmiany (23:47).
+- **Narzędzie Studio z terminala:** `tools/studio_mcp.py call` najpierw czeka, aż mostek zobaczy Studio. Bez tego zaraz po starcie Studio odpowiadało „No Roblox Studio instances are connected”.
+- **Pełna regresja 00:43–01:54:** 232 punkty OK, 19 błędów. Nowego błędu gry nie ma:
+  - błędy, które były już 11.12 i nie są błędami gry: stara próba jajek (scenkę wyklucia Paweł ma nową), napisy 11 pt w panelu wyboru prób (narzędzie prób, zdejmowane przed wydaniem), 4 obrazki w Upgrade i Shop doczytywane ok. 0,35 s przy pierwszym otwarciu (11.12 w Shop było ich 13);
+  - nieaktualne próby po pustym starcie z 15.12: S15 stanu gracza, P11 petów, S07 sklepu. Szczęście początkującego trwa teraz do pierwszej broni, a gracz zaczyna bez przedmiotów;
+  - do sprawdzenia: S04. Łup pierwszej walki wchodzi do atrybutów po 3 s, w trakcie pokazu. HUD jest wtedy schowany, więc gracz tego nie widzi;
+  - poprawione od 11.12: kowal 12 OK i 0 błędów (było 3), pety Dżungli i panel admina czyste. Bagno, Dżungla, Las, bramy, zapis, dźwięk i chmury bez błędów; klatka 16,7 ms na każdym pasie.
+- **Próba stanu gracza:** S15 sprawdza teraz zasadę „do pierwszej broni” (źródło ma zostać po walce bez broni). Zdjęcie szczęścia po założeniu broni sprawdza kuźnia (K07, K07b). Ponowna próba: S15 OK.
+- Pliki: `swiat/stan_gracza/testy/proba_play.py`. Notatki: [[Zadania]] (nowe zadanie „Próby po regresji z 16.12”).
+
 ## 2026-12-16 ok. 00:45 · Claude Code u Karola (noc: telefon — jajko, questy, cząsteczki)
 - Zlecenie Karola z 15.12: „Tak optymalizuj telefon również” — reszta uwag po „Telefon dalej”. Sprawdzone w Device Simulator (Galaxy A06, iPhone 14, iPad 9). Zmiany są w Studio i na GitHubie, jeszcze nie w wydaniu.
 - **Pliki Pawła w porozumieniu (D-280, komentarze „Karol 16.12, noc, telefon”).** Przed zmianą sprawdzona historia i prace: Paweł ostatnio zmieniał je 15.12 o 23:47 (jajka Candy), jego praca „jajka-candy” była zamknięta.

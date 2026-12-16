@@ -45,7 +45,9 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       schowany, atrybutów Wytrenowane<Atrybut> nie ma (od 30.11.2026 — trening wypadł z gry, Dziennik zmian 30.11
       „Trening zdjęty z gry”; wcześniej miały być liczbami); zrzut 15_awans_10_punktow
   S15 (18.11.2026) „szczęście początkującego”: przed pierwszą walką S03 źródło modyfikatorów „szczescie_poczatkujacego”
-      jest w stanie gracza, po pierwszej wygranej go nie ma (pierwsza walka Wojownika ze slime'em — wygrana)
+      jest w stanie gracza, po pierwszej wygranej go nie ma (pierwsza walka Wojownika ze slime'em — wygrana).
+      Od 15.12.2026 (pusty start, `poczatek.do_pierwszej_broni`) szczęście trwa do pierwszej broni: gracz próby walczy
+      bez broni, więc po wygranej źródło ma ZOSTAĆ; zdjęcie po założeniu broni sprawdza próba kuźni (K07/K07b)
   S12 (h) konsola: bez błędów naszych skryptów ([StanGracza], [LasPasGra], [LasPotwory], „Script …StanGracza”);
       znane wiersze „Requester does not have permission for Asset” (dźwięki) pomijane
 """
@@ -559,8 +561,12 @@ def main():
                 pierwsza = str(((walki.get("Warrior") or {}).get("po") or {}).get("walka", {}).get("SerwerOstatniaWalka") or "")
                 zr = D["poczatek"]["zrodlo"]
                 zapisz("S15", {"przed": zrodla0, "po": zrodla1, "pierwsza": pierwsza})
-                punkt("S15", zr in zrodla0 and zr not in zrodla1 and pierwsza.endswith("/wygrana"),
-                      "źródła przed pierwszą walką %s, po %s; pierwsza walka %s" % (zrodla0, zrodla1, pierwsza))
+                # 16.12.2026: przy do_pierwszej_broni (pusty start 15.12) szczęście zostaje po walce bez broni
+                do_broni = bool(D["poczatek"].get("do_pierwszej_broni"))
+                po_ok15 = (zr in zrodla1) if do_broni else (zr not in zrodla1)
+                punkt("S15", zr in zrodla0 and po_ok15 and pierwsza.endswith("/wygrana"),
+                      "źródła przed pierwszą walką %s, po %s (%s); pierwsza walka %s" % (
+                          zrodla0, zrodla1, "do pierwszej broni — ma zostać" if do_broni else "ma zniknąć", pierwsza))
                 dobre_a, dobre_b, opisy = [], [], {}
                 procent_kary = (stan_hak("stan") or {}).get("procentKary") or 0
                 for id_klasy, w in walki.items():
