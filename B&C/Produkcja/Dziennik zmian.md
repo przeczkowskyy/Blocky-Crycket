@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 23:30 · Claude Code u Karola (drobne poprawki po D-292)
+- **Dymek odmowy poradnika** („FINISH THE TUTORIAL FIRST!”) jest teraz na dole ekranu, nad dolną ramką okna — u góry zasłaniał tytuł otwartego okna (np. FORGE). Na telefonie stoi między gałką a skokiem. Próba Play poradnika do kroku maga 18/18, tytuł FORGE widoczny na zrzucie. W Studio, gra jeszcze nie opublikowana.
+- **Kurczące się napisy** (`TextWrapped = false` razem z `TextScaled`, jak w karczmie przed poprawką): sprawdzone w cutscence krainy i przymierzalni strojów — tam napisy mają stały rozmiar z układu, więc błędu nie ma; komiks treningu jest poza grą od 30.11.
+- **„Failed to upload TexturePack”:** w czystej próbie Play po cofnięciu nowych potworów Lasu (D-296) 0 takich błędów, także po ponownym nałożeniu tekstur jajek; w Workspace jedyne tekstury PBR to 12 skorup jajek. Źródła nie potwierdzono — błąd wracał przy wcześniejszych próbach walki z importowanymi modelami.
+- `tools/publikacja_bc.py --sprawdz`: wszystkie pakiety gotowe do wydania.
+- Pliki: `swiat/poradnik/dane.py`, `swiat/poradnik/zrodla/DanePoradnika.luau`, `swiat/poradnik/zrodla/KlientPoradnika.client.luau`, `swiat/poradnik/README.md`.
+
 ## 2026-12-16 22:35 · Claude Code u Karola (D-296: stare potwory Lasu wracają)
 - **Decyzja Karola:** „Przywróć stare moby i ich wygląd. Stare były lepsze” — zapisane jako D-296 (zmienia D-294 w części o Lesie, Bagnie i Dżungli); dopisek pod pytaniem 243, nowe pytanie 244 o styl Pustyni względem trzech pierwszych krain.
 - **Studio:** pięć potworów Lasu (Forest Slime, Shroomling, Thorn Wolf, Forest Troll, Grove Guardian) cofniętych `wdroz.py cofnij` do starych modeli z brył w szablonach walki i na pasie; biblioteka `ReplicatedStorage/SiatkiPotworow` usunięta; liczby części zgodne z danymi pakietu, dane szablonów bez zmian od publikacji 1489. Krótka walka ze starym slime'em w Play: cała walka, konsola bez błędów. Opublikowana gra nigdy nie miała nowych potworów.

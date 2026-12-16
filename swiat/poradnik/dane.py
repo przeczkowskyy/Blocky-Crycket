@@ -191,8 +191,9 @@ USTAWIENIA = {
     # względem frontu gniazda (kier_gniazda), z wykrzyknikiem i dymkiem; po włożeniu gemu chwali gracza i znika w iskrach.
     # Tylko u tego klienta (osobny skrypt KrolPortalu — działa też po końcu poradnika)
     # dymek odmowy u gracza (D-292): atrybut gracza ze stanu gracza (swiat/stan_gracza dane.py → poradnik.atrybut_odmowy),
-    # teksty w teksty.odmowa[rodzaj]; kolor tła i ile sekund widać
-    "odmowa": {"atrybut": "PoradnikOdmowa", "kolor": "E2453C", "s": 2.6},
+    # teksty w teksty.odmowa[rodzaj]; kolor tła i ile sekund widać; dol = odstęp dymka od dołu ekranu w px
+    # (16.12 noc: u góry zasłaniał tytuł otwartego okna, np. FORGE — teraz na dole, nad dolną ramką okna)
+    "odmowa": {"atrybut": "PoradnikOdmowa", "kolor": "E2453C", "s": 2.6, "dol": 22},
     # plansza petów prowadzi sama (D-292): atrybuty gracza z pakietu petów (pet za graczem: slot 1 i 2 okna petów, ile
     # petów stoi w zagrodzie) — karta „po”: zalozenie przechodzi po_ruchu_s po ruchu gracza
     "plansza_auto": {"pet": "PetAktywny", "pet2": "PetAktywny2", "w_zagrodzie": "PetyWZagrodzie", "po_ruchu_s": 1.6},

@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót cb6b44376450).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 343ae78a5f00).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -364,6 +364,7 @@ return {
 		atrybut = "PoradnikOdmowa",
 		kolor = "E2453C",
 		s = 2.6,
+		dol = 22,
 	},
 	plansza_auto = {
 		pet = "PetAktywny",
@@ -2427,5 +2428,5 @@ return {
 			w = true,
 		},
 	},
-	skrot = "cb6b44376450",
+	skrot = "343ae78a5f00",
 }

@@ -23,7 +23,7 @@ wykucie 100 + ulepszenie 3 × 15 + zaklęcie 150 + sakwa 120 + jajko leśne 300 
 „+715 FISH”; `test_4a2` pilnuje zgodności z cenami w ustawieniach kuźni, biżuterii i petów). Do końca poradnika
 **blokada w stanie gracza** (`SterowanieSerwera "poradnik"`, `{ wolno = { { zrodlo, cel, maks? } } }` przy każdym
 wejściu w krok, `nil` na końcu): wolno wydać Rybki tylko na akcję bieżącego kroku (sakwa najwyżej cena jednej sakwy),
-sprzedaż przedmiotów, biżuterii i petów zablokowana, bez kary za przegraną. Odmowę widać w dymku („Finish the tutorial
+sprzedaż przedmiotów, biżuterii i petów zablokowana, bez kary za przegraną. Odmowę widać w czerwonym dymku na dole ekranu, bo u góry zasłaniał tytuł otwartego okna („Finish the tutorial
 first!” / „You can sell after the tutorial!” — atrybut gracza `PoradnikOdmowa`). Koło ocen: po 3 pudłach krok
 ulepszenia i tak idzie dalej (`rybki.proby_ulepszenia`). Napisy FREE / „IT'S FREE” usunięte.
 

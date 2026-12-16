@@ -1199,7 +1199,8 @@ end
 ------------------------------------------------------------------ dymek odmowy (D-292)
 -- Karol 16.12: „Do końca poradnika gracz nie może sprzedawać, handlować ani wydawać Rybek poza krokami poradnika” —
 -- pilnuje serwer stanu gracza; tu tylko jasny komunikat: atrybut gracza D.odmowa.atrybut = "<rodzaj>:<licznik>"
-local odmowaRamka = nowy("Frame", { Name = "Odmowa", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, U.pasek_y + U.pasek_wys + 14),
+-- 16.12 noc: na dole ekranu (u góry zasłaniał tytuł otwartego okna, np. FORGE); na telefonie między gałką a skokiem
+local odmowaRamka = nowy("Frame", { Name = "Odmowa", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -(D.odmowa.dol or 22)),
 	Size = UDim2.fromOffset(0, U.napis_wys), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = kolor(D.odmowa.kolor),
 	Visible = false, ZIndex = 70 }, gui)
 rog(odmowaRamka)
