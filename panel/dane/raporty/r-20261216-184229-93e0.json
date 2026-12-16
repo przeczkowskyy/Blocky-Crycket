@@ -1,0 +1,33 @@
+{
+ "id": "r-20261216-184229-93e0",
+ "tytul": "Lis na czterech łapach, podpowiedzi w stylu Candy, popis przy ×2/×3",
+ "opis_md": "Zmiany Pawła z wieczoru 15–16.12. Wszystko jest w Studio i na GitHubie. **Gry nie publikowaliśmy.**\n\n**1. Lis (Leaf Fox) biega na czterech łapach**\n- Wcześniej sunął po ziemi na siedząco. Teraz w biegu wstaje i galopuje (film).\n- Gdy stoi, nadal siedzi; psota i radość bez zmian.\n- Wszystkie pety przechodzą płynnie z siadu w bieg i z powrotem (krótkie przejście 0,16 s).\n\n**2. Podpowiedzi w stylu Candy Sky** (zrzuty)\n- Pasek celu u góry ekranu („Walk up to a monster and press E” i pozostałe 37 tekstów) to teraz granatowa pigułka z żółtą plakietką GOAL i czerwonym X.\n- Strzałka przy TELEPORT i znacznik nad celem to żółta strzałka z naszego zestawu.\n- Podpowiedź przy wyborze krainy w chmurach też jest granatową pigułką.\n- Użyte tylko części, które już były w grze. Niczego nie generowaliśmy ani nie wgrywaliśmy.\n\n**3. Popis peta po wykluciu także przy ×2 i ×3, kamera dalej**\n- Zrobiła to druga sesja Pawła w nowej scence jajek; szczegóły są w raporcie „Jajka Candy Sky i nowa scenka wyklucia”.\n- Przy ×2 i ×3 każdy pet robi popis, a efekty ma tylko najrzadszy (od Epic).\n- Kliknięcie przyspiesza popis, ale go nie ucina.\n- Przy wypadnięciu peta kamera jest teraz dalej.\n\n**Nie sprawdzone:** telefon. Znacznik nad celem w świecie według stanu gry działa, ale na zrzutach z Play go nie złapaliśmy.\n\n**Bez zmian:** ciemne komunikaty petów, przegranej, licznika punktów i dymek portalu. Jeśli też mają być w stylu Candy, napisz.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-16T18:42:29+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/pety_lasu_candy.py",
+   "etykieta": "Lis — model i klipy"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/wskazowki_gry/zrodla/KlientWskazowek.client.luau",
+   "etykieta": "Podpowiedzi celu"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Dziennik zmian.md",
+   "etykieta": "Dziennik zmian"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
