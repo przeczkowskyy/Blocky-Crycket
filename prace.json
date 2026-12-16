@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T10:36:50+01:00",
+ "aktualizacja": "2026-12-16T10:39:07+01:00",
  "prace": [
   {
    "id": "d285-dane",
    "tytul": "D-285: poziomy zbroi, Rare, sakwa, kolo ocen",
    "stan": "w_toku",
+   "etap": "wdrozenie do Studio i proby Play (kuznia, kowal, stroje, bizuteria, src)",
    "start": "2026-12-16T10:15:46+01:00",
-   "koniec_szacowany": "2026-12-16T13:15:46+01:00",
-   "aktualizacja": "2026-12-16T10:15:46+01:00",
+   "koniec_szacowany": "2026-12-16T13:45:00+01:00",
+   "aktualizacja": "2026-12-16T10:39:07+01:00",
    "obszary": [
     "swiat/kuznia/**",
     "swiat/kowal_proba/**",
