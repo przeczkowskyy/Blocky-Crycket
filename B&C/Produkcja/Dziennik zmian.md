@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 21:40 · Claude Code u Karola (publikacja: uwagi Karola z gry, D-285–D-292)
+- **Opublikowane:** wersja 1489 (21:38) — wszystko z 16.12: sety Lasu i epickie zbroje Dżungli, pety z gwiazdkami i MERGE za Rybki, auto-walka z przepustką i przyspieszenie w drzewku, oraz cała lista uwag Karola z gry (D-292: poradnik od Króla bez „za darmo”, kuźnia bez LIKELY, ulepszanie biżuterii u maga, drzewko rozciągnięte na 12 krain, karczma bez TRACKED, balans walki, świat przy bramie). Karol 16.12 wieczór: „Możemy publikować nasze rzeczy w grze — Paweł zajmuje się teraz jedynie następnym biomem” (Pustynia zamknięta dla graczy).
+- **Przed publikacją:** wszystkie 39 dziś zmienionych skryptów `src/` zgodne w Studio z repo; próba dymna 14/14, konsola bez błędów; `publikacja_bc.py --sprawdz` wyłapał nieaktualne `DaneStanu.luau` po balansie walki — wygenerowane od nowa (Battle Rhythm 0,13 jak silnik), test 8m poprawiony, stan gracza 94/94.
+- **Poza listą:** okno ulepszania pokazuje ocenę DMG broni jako premię ciosu („+10% > +16%” zamiast „20 > 20”); przycisk AUTO na karcie wyniku wraca na bok ekranu, gdy seria trwa.
+- **Pliki:** `swiat/stan_gracza/zrodla/DaneStanu.luau`, `swiat/stan_gracza/testy/test_stanu.py`, `src/client/OknoUlepszania.luau`, `src/client/AutoWalkaClient.client.luau`.
+
 ## 2026-12-16 noc · Claude Code u Karola (D-294: potwory Lasu, Bagna i Dżungli w nowym stylu)
 - **Las:** eksport FBX/GLB pięciu nowych potworów przez gładki skrypt Pawła (`swiat/pustynia_potwory/blender_gladkie.py`, bez zmian w jego plikach); kości, zaczepy i klipy zgodne z obecnymi modelami u wszystkich pięciu. Nowe narzędzia: `swiat/las_potwory_candy/eksport.py`, `kawalki_blender.py`, `wdroz.py` (podział na siatki po kościach, wgranie, wstawienie do biblioteki `ReplicatedStorage/SiatkiPotworow`, przebudowa szablonu walki, cofnięcie). Do Studio jeszcze nic nie weszło: pilot (Forest Slime) czeka na koniec publikacji gry.
 - **Bagno i Dżungla:** po 5 potworów w nowym stylu (sam Blender, 0 kredytów), na kościach i klipach obecnych modeli; plansze „obecne obok nowych” w panelu do akceptacji (`swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`). Strażnik Topieli ma ok. 10,5 tys. trójkątów (do przycięcia).
