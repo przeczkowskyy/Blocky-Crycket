@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T10:50:27+01:00",
+ "aktualizacja": "2026-12-16T11:06:08+01:00",
  "prace": [
   {
    "id": "d286-pety",
@@ -39,31 +39,6 @@
     "src/client/SkillTreeClient.client.luau",
     "src/shared/SklepRobuxDane.luau",
     "src/client/AutoWalka*",
-    "studio:LasPasGra",
-    "studio:BagnoPasGra",
-    "studio:DzunglaPasGra"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "d287-walka-ui",
-   "tytul": "Walka: statystyki pod karta zycia, GINGER, podpowiedz teleportu",
-   "stan": "w_toku",
-   "etap": "wdrozenie do Studio i proby Play (czekam na wolne Studio)",
-   "start": "2026-12-16T10:19:24+01:00",
-   "koniec_szacowany": "2026-12-16T13:30:00+01:00",
-   "aktualizacja": "2026-12-16T10:43:35+01:00",
-   "obszary": [
-    "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
-    "src/server/Walka",
-    "tools/walka/silnik.py",
-    "swiat/las_potwory/zrodla",
-    "swiat/teleport_chmury",
-    "src/shared/RaceData.luau",
-    "src/gui/ClassSelect.model.json",
-    "studio:TeleportChmury",
-    "studio:TestWalki2",
     "studio:LasPasGra",
     "studio:BagnoPasGra",
     "studio:DzunglaPasGra"
