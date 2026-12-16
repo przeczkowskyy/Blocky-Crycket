@@ -66,7 +66,10 @@ def podstawa():
                      "gwarancja": dict(U["otwarcia"]["gwarancjaEpic"])},
         "rzadkosci": {"kolejnosc": list(R["kolejnosc"]), "szanse": dict(R["szanse"]), "mnoznik": dict(R["mnoznik"]),
                       "mnoznikDodatkowej": dict(R["mnoznikDodatkowej"])},
-        "oceny": {"kolejnosc": list(OK["kolejnosc"]), "mnoznik": dict(OK["mnoznik"]), "wagi": dict(OK["wagiWykucia"])},
+        # D-292 (Karol 16.12.2026): ulepszanie ocen biżuterii u maga — te same liczby koła co u kowala (D-245/D-270)
+        "oceny": {"kolejnosc": list(OK["kolejnosc"]), "mnoznik": dict(OK["mnoznik"]), "wagi": dict(OK["wagiWykucia"]),
+                  "szansaAwansu": dict(OK["szansaAwansu"]), "start": OK["start"],
+                  "kosztRolki": {k: OK["kosztRolki"][k] for k in U["krainy"]["kolejnosc"] if k in OK["kosztRolki"]}},
         "laczenie": {k: v for k, v in U["laczenie"].items() if not k.startswith("_")},
         "statystyki": dict(U["statystyki"]), "typy": dict(U["typy"]), "sloty": ["Amulet", "Ring", "Trinket"],
         "przedmioty": przedmioty, "kolejnoscPrzedmiotow": kolejnosc, "pule": pule,
@@ -82,6 +85,15 @@ def podstawa():
             raise BladDanych("pierwsza kraina (%s) musi być otwarta od początku — bez pola atrybut" % k)
         if i > 0 and (not isinstance(K.get("atrybut"), str) or not K.get("warunek")):
             raise BladDanych("kraina %s: brak atrybut / warunek odblokowania" % k)
+    for k in D["kolejnoscKrain"]:
+        if not isinstance(D["oceny"]["kosztRolki"].get(k), (int, float)) or D["oceny"]["kosztRolki"][k] <= 0:
+            raise BladDanych("kuźnia oceny.kosztRolki.%s: brak albo ≤ 0 (ulepszanie biżuterii, D-292)" % k)
+    K = D["oceny"]["kolejnosc"]
+    for o in K[:-1]:
+        if not 0 < D["oceny"]["szansaAwansu"].get(o, 0) <= 1:
+            raise BladDanych("kuźnia oceny.szansaAwansu.%s: brak albo poza (0, 1]" % o)
+    if D["oceny"]["start"] != "obecna" and D["oceny"]["start"] not in K:
+        raise BladDanych("kuźnia oceny.start: „obecna” albo ocena z kolejności")
     for ile in D["otwarcia"]["ile"]:
         if str(ile) not in D["otwarcia"]["placone"]:
             raise BladDanych("brak ceny dla x%d" % ile)
@@ -180,6 +192,23 @@ def przypadki(D):
     dodaj("sprzedaz", zd, list(reversed(uidy)), True)
     dodaj("sprzedaz", zd, "nie lista", True)
     dodaj("sprzedaz", zd, ["x%d" % i for i in range(D["sprzedaz"]["maksNaRaz"])] + uidy[:2], True)
+    # ulepszanie ocen na kole u maga (D-292): plany (cele, odmowy) i przebieg rolek (trafienia, pudło)
+    du = L.nowe(D)
+    du["egzemplarze"] = [
+        {"uid": "u1", "id": "BizN01", "kraina": "las", "oceny": {"LUCK": "C"}, "plus": 0, "kiedy": 0},
+        {"uid": "u2", "id": "BizT11", "kraina": "dzungla", "oceny": {s: K[i % len(K)] for i, s in enumerate(D["przedmioty"]["BizT11"]["stat"])},
+         "plus": 3, "kiedy": 0},
+        {"uid": "u3", "id": "BizP05", "kraina": "bagno", "oceny": {s: K[-1] for s in D["przedmioty"]["BizP05"]["stat"]}, "plus": 0, "kiedy": 0},
+    ]
+    s2 = D["przedmioty"]["BizT11"]["stat"][-1]
+    s3 = D["przedmioty"]["BizP05"]["stat"][0]
+    for a in (("u1", "LUCK", "B"), ("u1", "LUCK", "SSS"), ("u1", "LUCK", "C"), ("u1", "LUCK", "D"), ("u1", "STR", "B"),
+              ("u1", "LUCK", "Z"), ("brak", "LUCK", "B"), (7, "LUCK", "B"), ("u2", s2, "SSS"), ("u3", s3, "SSS")):
+        dodaj("planUlepszenia", du, *a)
+    for a, losy in ((("u1", "LUCK", "A"), [0.1, 0.2]), (("u1", "LUCK", "A"), [0.1, 0.99]), (("u1", "LUCK", "A"), [0.9, 0.1]),
+                    (("u2", s2, "SSS"), [0.0] * 8)):
+        ok, pl = L.planUlepszenia(D, du, *a)
+        dodaj("ulepsz", du, pl, losy)
     return c
 
 

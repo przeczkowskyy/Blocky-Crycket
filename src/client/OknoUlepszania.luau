@@ -22,7 +22,14 @@
 
 	M.zbuduj(ctx) → { odswiez = fn }
 	ctx = { strona, Q = fn(x, y) → UDim2 (punkt makiety na stronie), scena, L, Dane, dostawca = fn, ekwipunek, podpowiedz,
-	        say = fn, zajete = fn(bool?), widoczna = fn() → bool (okno otwarte i na stronie UPGRADE; opcjonalne) }
+	        say = fn, zajete = fn(bool?), widoczna = fn() → bool (okno otwarte i na stronie UPGRADE; opcjonalne),
+	        bezMnoznika = bool (liczby bez mnożnika sprzętu z walki — biżuteria u maga, D-292; opcjonalne),
+	        pusto = tekst pustej listy (opcjonalne, domyślnie „Forge items first”) }
+
+	Karol 16.12 wieczór (D-292, „UI czasami się buguje — po przejściu z zakładki na zakładkę miga”): odświeżenie strony
+	przebudowuje listę, wiersze statystyk i przedmiot na podeście TYLKO, gdy coś się zmieniło (podpis danych), a przedmiot
+	„wyskakuje” (animacja POP) tylko przy wyborze innego przedmiotu — wcześniej każde wejście na UPGRADE kasowało
+	i rysowało wszystko od nowa chwilę po przesunięciu strony.
 ]]
 local TS = game:GetService("TweenService")
 local RS = game:GetService("ReplicatedStorage")
@@ -61,15 +68,16 @@ local okPodp, Podpowiedz = pcall(function()
 	return require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu", 10)) :: any
 end)
 
--- wartość statystyki do pokazania: blok w procentach, reszta skrótem liczby (D-252)
-local function wartosc(stat: string, v: any): string
+-- wartość statystyki do pokazania: blok w procentach, reszta skrótem liczby (D-252); bezMnoznika — biżuteria (D-292:
+-- jej statystyki idą do walki bez mnożnika sprzętu)
+local function wartosc(stat: string, v: any, bezMnoznika: boolean?): string
 	if type(v) ~= "number" then
 		return tostring(v or "")
 	end
 	if stat == "tarcza" then
 		return tostring(math.floor(v * 100 + 0.5)) .. "%"
 	end
-	if okPodp and Podpowiedz and Podpowiedz.wWalce then
+	if not bezMnoznika and okPodp and Podpowiedz and Podpowiedz.wWalce then
 		v = Podpowiedz.wWalce(stat, v)
 	end
 	return Liczby.skrot(math.floor(v + 0.5))
@@ -83,6 +91,10 @@ end
 function M.zbuduj(ctx: any): any
 	local L, Dane, Q = ctx.L, ctx.Dane, ctx.Q
 	local new = L.new
+	local BEZ_MN = ctx.bezMnoznika == true
+	local function wart(stat: string, v: any): string
+		return wartosc(stat, v, BEZ_MN)
+	end
 	local strona: GuiObject = ctx.strona
 	local KZ = Kit.Kuznia
 
@@ -98,7 +110,7 @@ function M.zbuduj(ctx: any): any
 		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = NIEB, ZIndex = 4 }, strona)
 	new("UIGridLayout", { CellSize = rozm(102, 102), CellPadding = rozm(14, 14), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingTop = UDim.new(0, 9), PaddingBottom = UDim.new(0, 9) }, lista)
-	local pusto = Rama.tresc(strona, "Forge items first", { AnchorPoint = SRODEK, Position = Q(446, 560), Size = rozm(400, 34), TextColor3 = NIEB,
+	local pusto = Rama.tresc(strona, ctx.pusto or "Forge items first", { AnchorPoint = SRODEK, Position = Q(446, 560), Size = rozm(400, 34), TextColor3 = NIEB,
 		Visible = false, ZIndex = 4 }, 28)
 
 	------------------------------------------------------------ prawy panel: podest, nazwa, statystyki
@@ -198,6 +210,19 @@ function M.zbuduj(ctx: any): any
 	local cel: string? = nil
 	-- trwające AUTO: { uid, stat, cel, prob = liczba prób, wydane = Rybki, stop = bool } albo nil
 	local auto: any = nil
+	-- podpisy tego, co dziś stoi na ekranie (D-292: bez migania — przebudowa tylko po zmianie)
+	local podpisListy, podpisStatow, podpisSlotu = "", "", ""
+	local function podpisPlanu(): string
+		local t = { tostring(stat), tostring(cel) }
+		for _, x in ipairs(plan and plan.statystyki or {}) do
+			local cele = {}
+			for _, c in ipairs(x.cele or {}) do
+				table.insert(cele, tostring(c.ocena) .. "=" .. tostring(c.potem))
+			end
+			table.insert(t, string.format("%s:%s:%s:%s", tostring(x.id), tostring(x.ocena), tostring(x.wartosc), table.concat(cele, ",")))
+		end
+		return table.concat(t, "|")
+	end
 
 	-- okno otwarte i na stronie UPGRADE (bez ctx.widoczna: ScreenGui włączony i strona na swoim miejscu)
 	local function widoczna(): boolean
@@ -249,6 +274,11 @@ function M.zbuduj(ctx: any): any
 	local rysujWybrany: () -> ()
 
 	local function rysujStaty()
+		local podpis = podpisPlanu()
+		if podpis == podpisStatow then
+			return
+		end
+		podpisStatow = podpis
 		for _, c in ipairs(statyBox:GetChildren()) do
 			if c:IsA("GuiObject") then
 				c:Destroy()
@@ -270,9 +300,9 @@ function M.zbuduj(ctx: any): any
 			Rama.napis(row, SKROT[s.id] or string.upper(s.id), { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(124, h / 2), Size = rozm(200, h * 0.62),
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 34, 3)
 			local c = if wyb then celPlanu(s, cel) else nil
-			local tekst = wartosc(s.id, s.wartosc)
+			local tekst = wart(s.id, s.wartosc)
 			if c then
-				tekst ..= " > " .. wartosc(s.id, c.potem)
+				tekst ..= " > " .. wart(s.id, c.potem)
 			elseif #(s.cele or {}) == 0 then
 				tekst ..= "  MAX"
 			end
@@ -344,9 +374,9 @@ function M.zbuduj(ctx: any): any
 			ustawIkone(sumIkona, s.id)
 			sumNazwa.Text = SKROT[s.id] or string.upper(s.id)
 			KoloOcen.ustaw(sumTeraz, s.ocena)
-			sumWart.Text = wartosc(s.id, s.wartosc) .. "  >"
+			sumWart.Text = wart(s.id, s.wartosc) .. "  >"
 			KoloOcen.ustaw(sumCel, c.ocena)
-			sumPotem.Text = wartosc(s.id, c.potem)
+			sumPotem.Text = wart(s.id, c.potem)
 			sumOpis.Text = string.format("%d roll%s in a row  -  %s to reach %s", c.rolek, if c.rolek == 1 then "" else "s", procent(c.szansa), c.ocena)
 			sumOpis.TextColor3 = GRANAT
 			cenaLbl.Text = Liczby.skrot(c.kosztMaks)
@@ -378,20 +408,29 @@ function M.zbuduj(ctx: any): any
 	end
 
 	rysujWybrany = function()
-		for _, c in ipairs(slot:GetChildren()) do
-			if c:IsA("GuiObject") then
-				c:Destroy()
+		-- przedmiot na podeście: nowy kafel tylko przy innym przedmiocie (rzadkość albo ikona mogła się zmienić),
+		-- POP tylko przy wyborze innego uid (D-292)
+		local podpis = if wybrany then string.format("%s|%s|%s", tostring(wybrany.uid), tostring(wybrany.rzadkosc), tostring(wybrany.ikona)) else ""
+		if podpis ~= podpisSlotu then
+			local innyUid = (wybrany and wybrany.uid or "") ~= (string.split(podpisSlotu, "|")[1] or "")
+			podpisSlotu = podpis
+			for _, c in ipairs(slot:GetChildren()) do
+				if c:IsA("GuiObject") then
+					c:Destroy()
+				end
+			end
+			if wybrany then
+				local f = L.ramkaPrzedmiotu(slot, wybrany.rzadkosc, Color3.new(), wybrany.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 6 })
+				if innyUid then
+					local sc = new("UIScale", { Scale = 0.6 }, f)
+					TS:Create(sc, L.POP, { Scale = 1 }):Play()
+				end
 			end
 		end
 		slotHint.Visible = wybrany == nil
 		nazwaLbl.Text = if wybrany then string.upper(wybrany.nazwa or "?") else ""
 		local rz = wybrany and Dane.RzadkoscPoId[wybrany.rzadkosc]
 		nazwaLbl.TextColor3 = if rz then rz.kolor:Lerp(Color3.new(1, 1, 1), 0.15) else Color3.new(1, 1, 1)
-		if wybrany then
-			local f = L.ramkaPrzedmiotu(slot, wybrany.rzadkosc, Color3.new(), wybrany.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 6 })
-			local sc = new("UIScale", { Scale = 0.6 }, f)
-			TS:Create(sc, L.POP, { Scale = 1 }):Play()
-		end
 		rysujStaty()
 		rysujOs()
 		rysujPodsumowanie()
@@ -429,6 +468,15 @@ function M.zbuduj(ctx: any): any
 	end
 
 	local function rysujListe()
+		local czesci = { if wybrany then tostring(wybrany.uid) else "" }
+		for _, p in ipairs(przedmioty) do
+			table.insert(czesci, string.format("%s:%s:%s", tostring(p.uid), tostring(p.rzadkosc), tostring(p.ikona)))
+		end
+		local podpis = table.concat(czesci, "|")
+		if podpis == podpisListy then
+			return
+		end
+		podpisListy = podpis
 		for _, c in ipairs(lista:GetChildren()) do
 			if c:IsA("GuiObject") then
 				c:Destroy()
@@ -500,7 +548,7 @@ function M.zbuduj(ctx: any): any
 	-- liczba statystyki tak, jak liczy ją walka (D-272: × mnożnik sprzętu; blok tarczy bez zmian) — koło pokazuje
 	-- te same liczby co karta i lista statystyk
 	local function wWalce(id: string, v: any): any
-		if type(v) ~= "number" or id == "tarcza" or not (okPodp and Podpowiedz and Podpowiedz.wWalce) then
+		if BEZ_MN or type(v) ~= "number" or id == "tarcza" or not (okPodp and Podpowiedz and Podpowiedz.wWalce) then
 			return v
 		end
 		return Podpowiedz.wWalce(id, v)

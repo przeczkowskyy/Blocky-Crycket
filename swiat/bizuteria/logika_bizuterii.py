@@ -384,3 +384,82 @@ def sprzedaz(D, dane, uidy, potwierdzam):
     w = kopia(dane)
     w["egzemplarze"] = [e for e in w["egzemplarze"] if e["uid"] not in zbyte]
     return {"dane": w, "sprzedane": sprzedane, "odmowy": odmowy, "suma": suma}
+
+
+# ------------------------------------------------------------------ ulepszanie ocen na kole (D-292, Karol 16.12.2026)
+# U maga, w takim samym oknie jak UPGRADE u kowala (swiat/kuznia: planUlepszenia / ulepsz, D-245, D-270): gracz wybiera
+# sztukę, statystykę i ocenę docelową; koło losuje od oceny startowej (D.oceny.start — dziś „obecna”) po jednym stopniu
+# z szansą D.oceny.szansaAwansu[ocena]; każda rolka kosztuje D.oceny.kosztRolki[kraina sztuki] Rybek; pierwsze pudło
+# kończy próbę bez zmian w sztuce. Liczby koła wspólne z kuźnią (dane.py bierze je z swiat/kuznia/ustawienia.json).
+def _zaokr4(x):
+    return _floor(x * 10000 + 0.5) / 10000
+
+
+def _wartoscStat(D, e, s, o):
+    """Wartość statystyki `s` sztuki `e` przy ocenie `o`, razem z premią z łączenia (jak w wartosci)."""
+    x = {"id": e["id"], "kraina": e["kraina"], "plus": e["plus"], "oceny": dict(e["oceny"])}
+    x["oceny"][s] = o
+    for w in wartosci(D, x):
+        if w["s"] == s:
+            return w["wartosc"] + w["plus"]
+    return 0
+
+
+def planUlepszenia(D, dane, uid, stat, cel):
+    """→ (True, plan) | (False, powód). plan = {uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki, kosztMaks,
+    teraz, potem}."""
+    G = D["oceny"]
+    K = G["kolejnosc"]
+    if not isinstance(uid, str):
+        return False, "nie_masz"
+    e = egzemplarz(dane, uid)
+    if e is None:
+        return False, "nie_masz"
+    if not isinstance(stat, str) or stat not in e["oceny"]:
+        return False, "zla_statystyka"
+    if not isinstance(cel, str) or cel not in K:
+        return False, "zla_ocena"
+    ic = K.index(cel) + 1
+    obecna = e["oceny"][stat]
+    io = K.index(obecna) + 1
+    if io >= len(K):
+        return False, "ocena_maks"
+    if ic <= io:
+        return False, "ocena_nie_wyzsza"
+    i0 = io if G["start"] == "obecna" else K.index(G["start"]) + 1
+    kroki, szanse, laczna = [], [], 1
+    for i in range(i0, ic):
+        o = K[i - 1]
+        kroki.append(o)
+        szanse.append(G["szansaAwansu"][o])
+        laczna = laczna * G["szansaAwansu"][o]
+    rolka = G["kosztRolki"][e["kraina"]]
+    teraz = _wartoscStat(D, e, stat, obecna)
+    potem = max(teraz, _wartoscStat(D, e, stat, cel))
+    return True, {"uid": uid, "stat": stat, "cel": cel, "obecna": obecna, "kroki": kroki, "szanse": szanse,
+                  "szansa": _zaokr4(laczna), "kosztRolki": rolka, "kosztMaks": rolka * len(kroki), "teraz": teraz,
+                  "potem": potem}
+
+
+def ulepsz(D, dane, pl, losy):
+    """Rolka trafiona, gdy losy[i] < szanse[i]; pierwsze pudło kończy próbę bez zmian w sztuce.
+    → (nowe dane, sukces, przebieg = [ {z, na, szansa, los, trafiona} ] — tyle wpisów, ile rolek się odbyło)."""
+    w = kopia(dane)
+    K = D["oceny"]["kolejnosc"]
+    przebieg = []
+    sukces = True
+    i = 0
+    while sukces and i < len(pl["kroki"]):
+        traf = losy[i] < pl["szanse"][i]
+        z = pl["kroki"][i]
+        przebieg.append({"z": z, "na": K[K.index(z) + 1], "szansa": pl["szanse"][i], "los": losy[i], "trafiona": traf})
+        if not traf:
+            sukces = False
+        i += 1
+    if not sukces:
+        return w, False, przebieg
+    for e in w["egzemplarze"]:
+        if e["uid"] == pl["uid"]:
+            e["oceny"][pl["stat"]] = pl["cel"]
+            return w, True, przebieg
+    return w, False, przebieg

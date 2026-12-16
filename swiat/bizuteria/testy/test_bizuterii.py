@@ -436,5 +436,57 @@ class TestLustraSprzedazy(unittest.TestCase):
                 self.assertEqual(L.potwierdzSprzedaz(D, e), self.wolaj("potwierdzSprzedaz", e)[0])
 
 
+
+class TestUlepszania(unittest.TestCase):
+    """D-292 (Karol 16.12.2026): ulepszanie ocen biżuterii na kole u maga — te same liczby co u kowala."""
+
+    def setUp(self):
+        self.dane = L.nowe(D)
+        self.dane["egzemplarze"] = [{"uid": "u1", "id": "BizN01", "kraina": "las", "oceny": {"LUCK": "C"}, "plus": 2, "kiedy": 0}]
+
+    def test_liczby_jak_u_kowala(self):
+        import json
+        with open(os.path.join(REPO, "swiat", "kuznia", "ustawienia.json"), encoding="utf-8") as f:
+            OK = json.load(f)["oceny"]
+        self.assertEqual(D["oceny"]["szansaAwansu"], OK["szansaAwansu"])
+        self.assertEqual(D["oceny"]["start"], OK["start"])
+        for k in KR:
+            self.assertEqual(D["oceny"]["kosztRolki"][k], OK["kosztRolki"][k])
+
+    def test_plan(self):
+        ok, pl = L.planUlepszenia(D, self.dane, "u1", "LUCK", "A")
+        self.assertTrue(ok)
+        self.assertEqual(pl["kroki"], ["C", "B"])
+        G = D["oceny"]
+        self.assertAlmostEqual(pl["szansa"], round(G["szansaAwansu"]["C"] * G["szansaAwansu"]["B"], 4))
+        self.assertEqual(pl["kosztMaks"], 2 * G["kosztRolki"]["las"])
+        self.assertGreaterEqual(pl["potem"], pl["teraz"])  # małe statystyki: stopień bywa +0 (jak u kowala)
+        for cel, powod in (("C", "ocena_nie_wyzsza"), ("Z", "zla_ocena")):
+            self.assertEqual(L.planUlepszenia(D, self.dane, "u1", "LUCK", cel), (False, powod))
+        self.assertEqual(L.planUlepszenia(D, self.dane, "u1", "STR", "A"), (False, "zla_statystyka"))
+        self.assertEqual(L.planUlepszenia(D, self.dane, "u9", "LUCK", "A"), (False, "nie_masz"))
+
+    def test_pudlo_bez_zmian_trafienie_zmienia_ocene(self):
+        ok, pl = L.planUlepszenia(D, self.dane, "u1", "LUCK", "A")
+        nowe, sukces, przebieg = L.ulepsz(D, self.dane, pl, [0.0, 0.999])
+        self.assertFalse(sukces)
+        self.assertEqual(len(przebieg), 2)
+        self.assertEqual(nowe["egzemplarze"][0]["oceny"]["LUCK"], "C")
+        nowe, sukces, przebieg = L.ulepsz(D, self.dane, pl, [0.0, 0.0])
+        self.assertTrue(sukces)
+        self.assertEqual(nowe["egzemplarze"][0]["oceny"]["LUCK"], "A")
+        self.assertEqual(self.dane["egzemplarze"][0]["oceny"]["LUCK"], "C")  # wejście nietknięte
+        self.assertEqual(L.ocenaZLosu(D, 0.0), D["oceny"]["kolejnosc"][0])
+
+    def test_serwer_placi_przed_zapisem_i_przy_magu(self):
+        s = czytaj("SerwerBizuterii.server.luau")
+        f = s[s.index("local function ulepsz("):s.index("local AKCJE")]
+        self.assertLess(f.index("L.ulepsz("), f.index("S.wydaj"))
+        self.assertLess(f.index("S.wydaj"), f.index("zapisz(gracz, st, nowe)"))
+        self.assertIn("S.celUlepszenia", f)
+        a = s[s.index('if akcja == "ulepsz" then'):]
+        self.assertLess(a.index("przyMagu(gracz)"), a.index("return ulepsz("))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -484,6 +484,98 @@ function L.sprzedaz(D: any, dane: any, uidy: any, potwierdzam: any): any
 	return { dane = w, sprzedane = sprzedane, odmowy = odmowy, suma = suma }
 end
 
+------------------------------------------------------------------ ulepszanie ocen na kole (D-292, Karol 16.12.2026)
+-- U maga, w takim samym oknie jak UPGRADE u kowala (swiat/kuznia: L.planUlepszenia / L.ulepsz, D-245, D-270): gracz
+-- wybiera sztukę, statystykę i ocenę docelową; koło losuje od oceny startowej (D.oceny.start — dziś „obecna”) po jednym
+-- stopniu z szansą D.oceny.szansaAwansu[ocena]; każda rolka kosztuje D.oceny.kosztRolki[kraina sztuki] Rybek; pierwsze
+-- pudło kończy próbę bez zmian w sztuce. Liczby koła wspólne z kuźnią (dane.py bierze je z swiat/kuznia/ustawienia.json).
+local function zaokr4(x: number): number
+	return math.floor(x * 10000 + 0.5) / 10000
+end
+
+-- wartość statystyki `s` sztuki `e` przy ocenie `o`, razem z premią z łączenia (jak w L.wartosci)
+local function wartoscStat(D: any, e: any, s: string, o: string): number
+	local x = { id = e.id, kraina = e.kraina, plus = e.plus, oceny = kopia(e.oceny) }
+	x.oceny[s] = o
+	for _, w in L.wartosci(D, x) do
+		if w.s == s then
+			return w.wartosc + w.plus
+		end
+	end
+	return 0
+end
+
+-- → true, plan = { uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki, kosztMaks, teraz, potem } | false, powód
+function L.planUlepszenia(D: any, dane: any, uid: any, stat: any, cel: any): (boolean, any)
+	local G = D.oceny
+	local K = G.kolejnosc
+	if type(uid) ~= "string" then
+		return false, "nie_masz"
+	end
+	local e = L.egzemplarz(dane, uid)
+	if e == nil then
+		return false, "nie_masz"
+	end
+	if type(stat) ~= "string" or e.oceny[stat] == nil then
+		return false, "zla_statystyka"
+	end
+	local ic = if type(cel) == "string" then indeks(K, cel) else nil
+	if ic == nil then
+		return false, "zla_ocena"
+	end
+	local obecna = e.oceny[stat]
+	local io = indeks(K, obecna) or 1
+	if io >= #K then
+		return false, "ocena_maks"
+	end
+	if ic <= io then
+		return false, "ocena_nie_wyzsza"
+	end
+	local i0 = if G.start == "obecna" then io else (indeks(K, G.start) or 1)
+	local kroki, szanse = {}, {}
+	local laczna = 1
+	for i = i0, ic - 1 do
+		local o = K[i]
+		table.insert(kroki, o)
+		table.insert(szanse, G.szansaAwansu[o])
+		laczna = laczna * G.szansaAwansu[o]
+	end
+	local rolka = G.kosztRolki[e.kraina]
+	local teraz = wartoscStat(D, e, stat, obecna)
+	local potem = math.max(teraz, wartoscStat(D, e, stat, cel))
+	return true, { uid = uid, stat = stat, cel = cel, obecna = obecna, kroki = kroki, szanse = szanse, szansa = zaokr4(laczna),
+		kosztRolki = rolka, kosztMaks = rolka * #kroki, teraz = teraz, potem = potem }
+end
+
+-- rolka trafiona, gdy losy[i] < szanse[i]; pierwsze pudło kończy próbę bez zmian w sztuce
+-- → nowe dane, sukces, przebieg = { { z, na, szansa, los, trafiona } } (tyle wpisów, ile rolek się odbyło)
+function L.ulepsz(D: any, dane: any, pl: any, losy: { number }): (any, boolean, { any })
+	local w = kopia(dane)
+	local K = D.oceny.kolejnosc
+	local przebieg = {}
+	local sukces = true
+	local i = 1
+	while sukces and i <= #pl.kroki do
+		local traf = losy[i] < pl.szanse[i]
+		local z = pl.kroki[i]
+		przebieg[i] = { z = z, na = K[(indeks(K, z) or 0) + 1], szansa = pl.szanse[i], los = losy[i], trafiona = traf }
+		if not traf then
+			sukces = false
+		end
+		i += 1
+	end
+	if not sukces then
+		return w, false, przebieg
+	end
+	for _, e in w.egzemplarze do
+		if e.uid == pl.uid then
+			e.oceny[pl.stat] = pl.cel
+			return w, true, przebieg
+		end
+	end
+	return w, false, przebieg
+end
+
 ------------------------------------------------------------------ przypadki wzorcowe (lustro z Pythonem)
 local function rowne(a: any, b: any): boolean
 	if type(a) == "number" and type(b) == "number" then

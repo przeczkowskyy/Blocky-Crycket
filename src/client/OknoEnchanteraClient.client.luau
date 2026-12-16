@@ -10,6 +10,9 @@
 	  (szanse rzadkości zaklęcia), pod nimi ODDS (prawdziwe szanse, makieta 30: karty WHICH SPELL i WHICH TIER, monety
 	  tierów, karta o szczęściu) i SPELLS (księga zaklęć, makieta 31: dwie kolumny kart z paskiem rzadkości i monetami).
 	- ENCHANT: okno znika, gra scenka maga, bęben z zaklęciami na pigułkach ich rzadkości, rzadkie trafienie, karta.
+	Zakładki ENCHANT | JEWELRY | UPGRADE — trzecia (Karol 16.12.2026 wieczór, D-292): ulepszanie ocen statystyk biżuterii
+	na kole F–SSS, to samo okno co UPGRADE u kowala (UlepszanieBizuterii → OknoUlepszania). Zmiana zakładki najpierw
+	wczytuje dane nowej strony, a dopiero potem podmienia widok (bez migania pustej strony).
 	Dane z serwera (KuzniaSerwer.enchanter), a gdy go nie ma — z atrapy. Otwieranie: HUD „Enchanter”, E przy magu
 	(OknoMiejsca „enchanter”), w Studio klawisz L. Zamykanie: X, Esc, kliknięcie tła (nie w trakcie zaklinania).
 ]]
@@ -203,55 +206,101 @@ local bizu = Bizu.zbuduj({ panel = panel, P = P, scena = scena, pokazOkno = poka
 	ustawZajete = function(v: boolean)
 		zajete = v
 	end })
+-- D-292: strona UPGRADE biżuterii (ten sam moduł co UPGRADE u kowala)
+local naStronie = "enchant" -- "enchant" | "bizuteria" | "ulepszanie"
+local ulepszanieBiz = require(script.Parent:WaitForChild("UlepszanieBizuterii")).zbuduj({
+	panel = panel, P = P, scena = scena, L = L, Dane = Dane, say = say,
+	zajete = function(v: boolean?): boolean
+		if v ~= nil then
+			zajete = v
+		end
+		return zajete
+	end,
+	widoczna = function(): boolean
+		return r.otwarte() and naStronie == "ulepszanie"
+	end,
+})
+-- trzy zakładki obok siebie na płycie okna, przed banerem tytułu (baner zaczyna się na x ≈ 623 makiety): węższe niż
+-- dwie dawne (214 → 160), napis 28 px
 local function zakladkaGuzik(tekst: string, pos: UDim2): ImageButton
 	local b = new("ImageButton", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaNiebieska, ScaleType = Enum.ScaleType.Fit, AutoButtonColor = false,
-		AnchorPoint = SRODEK, Position = pos, Size = rozm(214, 60), ZIndex = 6, Visible = false }, panel)
-	Rama.napis(b, tekst, { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.6), ZIndex = 7 }, 32, 3)
+		AnchorPoint = SRODEK, Position = pos, Size = rozm(160, 52), ZIndex = 6, Visible = false }, panel)
+	Rama.napis(b, tekst, { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.82, 0.6), ZIndex = 7 }, 28, 3)
 	Rama.sprezyna(b)
 	return b
 end
 -- 14.12.2026 (#18.1: „zakładki ENCHANT / JEWELRY przyklejone do ramki”): 10 px wyżej (y 143 → 133), jak w kuźni
-local tabEnchant = zakladkaGuzik("ENCHANT", P(242, 133))
-local tabJewelry = zakladkaGuzik("JEWELRY", P(474, 133))
-local naBizuterii = false
+local tabEnchant = zakladkaGuzik("ENCHANT", P(200, 133))
+local tabJewelry = zakladkaGuzik("JEWELRY", P(372, 133))
+local tabUpgrade = zakladkaGuzik("UPGRADE", P(544, 133))
+local naBizuterii = false -- strona JEWELRY albo UPGRADE (elementy enchantu schowane)
 local tytulLbl = panel:FindFirstChild("Title") :: TextLabel?
-local function ustawStrone(bizuteria: boolean)
-	naBizuterii = bizuteria and Bizu.dostepna()
-	tabEnchant.Image = if naBizuterii then Kit.Drzewko.ZakladkaNiebieska else Kit.Drzewko.ZakladkaZolta
-	tabJewelry.Image = if naBizuterii then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
-	for _, c in ipairs(stronaEnchant) do
-		c.Visible = not naBizuterii
+local TYTUL = { enchant = "ENCHANTER", bizuteria = "JEWELRY", ulepszanie = "UPGRADE" }
+local zmiana = 0
+-- strona: "enchant" | "bizuteria" | "ulepszanie" (dawne wywołania: true = JEWELRY, false = ENCHANT)
+local function ustawStrone(strona: any)
+	if strona == true then
+		strona = "bizuteria"
+	elseif strona == false or strona == nil then
+		strona = "enchant"
 	end
+	if strona ~= "enchant" and not Bizu.dostepna() then
+		strona = "enchant"
+	end
+	zmiana += 1
+	local moja = zmiana
+	naStronie = strona
+	naBizuterii = strona ~= "enchant"
+	tabEnchant.Image = if strona == "enchant" then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
+	tabJewelry.Image = if strona == "bizuteria" then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
+	tabUpgrade.Image = if strona == "ulepszanie" then Kit.Drzewko.ZakladkaZolta else Kit.Drzewko.ZakladkaNiebieska
 	if tytulLbl then
-		tytulLbl.Text = if naBizuterii then "JEWELRY" else "ENCHANTER"
+		tytulLbl.Text = TYTUL[strona]
 	end
-	if naBizuterii then
+	-- najpierw wczytanie nowej strony (dane z serwera), potem jedna podmiana widoku w tej samej klatce
+	if strona == "bizuteria" then
 		bizu.pokaz()
-	else
+	elseif strona == "ulepszanie" then
+		ulepszanieBiz.pokaz()
+	end
+	if moja ~= zmiana then
+		return -- w trakcie wczytywania gracz wybrał inną zakładkę
+	end
+	if strona ~= "bizuteria" then
 		bizu.ukryj()
+	end
+	if strona ~= "ulepszanie" then
+		ulepszanieBiz.ukryj()
+	end
+	for _, c in ipairs(stronaEnchant) do
+		c.Visible = strona == "enchant"
+	end
+end
+local function naZakladke(strona: string)
+	if not zajete and naStronie ~= strona then
+		L.sound("tick", 0.3, 1.1)
+		ustawStrone(strona)
 	end
 end
 tabEnchant.Activated:Connect(function()
-	if not zajete and naBizuterii then
-		L.sound("tick", 0.3, 1.1)
-		ustawStrone(false)
-	end
+	naZakladke("enchant")
 end)
 tabJewelry.Activated:Connect(function()
-	if not zajete and not naBizuterii then
-		L.sound("tick", 0.3, 1.1)
-		ustawStrone(true)
-	end
+	naZakladke("bizuteria")
+end)
+tabUpgrade.Activated:Connect(function()
+	naZakladke("ulepszanie")
 end)
 -- zakładki widać tylko, gdy serwer biżuterii działa (ReplicatedStorage/Bizuteria)
 task.spawn(function()
 	if RS:WaitForChild("Bizuteria", 60) then
-		tabEnchant.Visible, tabJewelry.Visible = true, true
-		ustawStrone(naBizuterii)
+		tabEnchant.Visible, tabJewelry.Visible, tabUpgrade.Visible = true, true, true
+		ustawStrone(naStronie)
 	end
 end)
 
 ------------------------------------------------------------ rysowanie
+local podpisSlotu = ""
 local function rysuj()
 	przedmioty = Dostawca.stan().przedmioty or {}
 	for _, c in ipairs(lista:GetChildren()) do
@@ -334,13 +383,21 @@ local function rysuj()
 	stopkaLbl.Text = if bronie == 0 then "Forge a weapon first" else string.format("WEAPONS ONLY  -  %d owned", bronie)
 
 	local p = wybrany and przedmioty[wybrany]
-	for _, c in ipairs(slot:GetChildren()) do
-		c:Destroy()
-	end
-	if p then
-		local f = L.ramkaPrzedmiotu(slot, p.rzadkosc, Color3.new(), p.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 6 })
-		local sc = new("UIScale", { Scale = 0.6 }, f)
-		TS:Create(sc, L.POP, { Scale = 1 }):Play()
+	-- D-292 (bez migania): nowy kafel tylko po zmianie broni, rzadkości albo ikony; POP tylko przy innej broni
+	local podpis = if p then string.format("%s|%s|%s", tostring(p.uid or p.nazwa), tostring(p.rzadkosc), tostring(p.ikona)) else ""
+	if podpis ~= podpisSlotu then
+		local inna = (string.split(podpis, "|")[1] or "") ~= (string.split(podpisSlotu, "|")[1] or "")
+		podpisSlotu = podpis
+		for _, c in ipairs(slot:GetChildren()) do
+			c:Destroy()
+		end
+		if p then
+			local f = L.ramkaPrzedmiotu(slot, p.rzadkosc, Color3.new(), p.ikona, { Size = UDim2.fromScale(1, 1), ZIndex = 6 })
+			if inna then
+				local sc = new("UIScale", { Scale = 0.6 }, f)
+				TS:Create(sc, L.POP, { Scale = 1 }):Play()
+			end
+		end
 	end
 	slotHint.Visible = p == nil and not naBizuterii -- strona JEWELRY chowa elementy enchantu
 	nazwaLbl.Text = p and string.upper(p.nazwa) or ""
@@ -637,8 +694,10 @@ local function open()
 	pokazOkno(true)
 	r.otworz()
 	rysuj()
-	if naBizuterii then
+	if naStronie == "bizuteria" then
 		bizu.pokaz()
+	elseif naStronie == "ulepszanie" then
+		ulepszanieBiz.pokaz()
 	end
 end
 local function przelaczOkno()
@@ -676,7 +735,10 @@ task.spawn(function()
 				open()
 			elseif id == "bizuteria" then
 				open()
-				ustawStrone(true)
+				ustawStrone("bizuteria")
+			elseif id == "ulepszanie_bizuterii" then -- D-292: wprost na UPGRADE biżuterii (np. z rozmowy z magiem)
+				open()
+				ustawStrone("ulepszanie")
 			end
 		end)
 	end

@@ -5,10 +5,10 @@
 
 	- Lewy panel: WEAPONS / ARMOR (ARMOR otwiera menu kołowe z rodzajami zbroi) i katalog rodzaju — zdobyte w ramce
 	  najlepszej wykutej rzadkości, niezdobyte jako kontur pod „?”; pod spodem „Found x / y”.
-	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), podgląd „LIKELY:”
-	  (D-283, Karol 15.12: najlepszy składnik wskazuje przedmiot w puli krainy, więcej sztuk = szansa na następny; liczy
-	  serwer), STAŁE szanse rzadkości z procentem Unique (przedmiot Unique to niespodzianka „???”), licznik, zielony FORGE
-	  z ceną w Rybkach (od 14.12) i niebieski „?” z prawdziwymi szansami.
+	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), jedna linijka
+	  podpowiedzi (bez podglądu przedmiotu — Karol 16.12 wieczór, D-292: „Absolutnie nie pokazuj Likely itemu. Psujemy
+	  i spoilerujemy output”), STAŁE szanse rzadkości w jednym rzędzie pięciu pigułek (Common … Unique, różowa bez
+	  podpisu), licznik, zielony FORGE z ceną w Rybkach (od 14.12) i niebieski „?” z prawdziwymi szansami.
 	- Prawy panel LOOT: składniki gracza (pozycja w krainie I–V w kolorze krainy, xN); kliknięcie wrzuca sztukę, kliknięcie
 	  gniazda ją oddaje.
 	- FORGE: okno znika, gra scenka kowala, bęben z rzadkościami, mocniejsza animacja przy Epic i wyżej, karta wyniku.
@@ -181,35 +181,27 @@ for i = 1, Dane.SLOTY do
 	Rama.sprezyna(b)
 	gniazdaUI[i] = { b = b, kafel = kafel, ik = ik, n = n }
 end
--- D-283, Karol 15.12: zamiast paska szczęścia (LUCK) — podgląd przedmiotu, który wskazuje wsad: najlepszy składnik wybiera
--- przedmiot w puli krainy, więcej sztuk daje szansę na następny (liczy serwer, KuzniaSerwer.podglad). Napisy duże na
--- telefon (okno ma skalę ok. 0,36 na telefonie: 40 px projektu ≈ 14 pt).
-local podgladRamka = L.ramkaPrzedmiotu(stronaKuzni, "Common", Color3.new(), nil,
-	{ Name = "Podglad", AnchorPoint = SRODEK, Position = Q(716, 638), Size = rozm(84, 84), Visible = false, ZIndex = 5 })
-local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodgladNapis", AnchorPoint = Vector2.new(0, 0.5), Position = Q(766, 622),
-	Size = rozm(450, 46), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 40, 3)
-local wyzejLbl = Rama.napis(stronaKuzni, "", { Name = "WyzejNapis", AnchorPoint = Vector2.new(0, 0.5), Position = Q(766, 664),
-	Size = rozm(450, 38), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = ZIELONY_TXT, ZIndex = 5 }, 36, 2.5)
--- Karol 16.12, noc: zakładka WEAPONS u Wojownika — okno losuje broń albo tarczę, więc podgląd pokazuje oba przedmioty
--- (dwa wiersze „50% <przedmiot>”, każdy z małą ramką); druga ramka tylko w tym trybie
-local podgladDrugi = L.ramkaPrzedmiotu(stronaKuzni, "Common", Color3.new(), nil,
-	{ Name = "PodgladDrugi", AnchorPoint = SRODEK, Position = Q(738, 664), Size = rozm(44, 44), Visible = false, ZIndex = 5 })
--- stałe szanse rzadkości: cztery pigułki z procentem w rzędzie (Common … Legendary), pod nimi różowa „UNIQUE x%” (sam
--- przedmiot Unique to niespodzianka „???”) i licznik sztuk.
--- Karol 16.12, noc: procent w pigułce ≥ 14 pt na telefonie — Galaxy A06 ma skalę okna ok. 0,31 (iPhone 14 ok. 0,36),
--- więc litery 46 px projektu w polu 0,9 × 0,86 pigułki 130 × 54 (było 34 px w 128 × 50, ok. 12 pt); UNIQUE i licznik
--- w drugim rzędzie, FORGE i „?” 6 px niżej
-local SZANSA_PX = 46
+-- Karol 16.12 wieczór (D-292): bez podglądu „LIKELY: …” i bez nazw przedmiotów — wynik ma być niespodzianką. Zostaje
+-- jedna linijka podpowiedzi (ile składników brakuje / gotowe), a szanse rzadkości stoją w JEDNYM rzędzie pięciu
+-- pigułek (Common … Legendary i różowa Unique bez podpisu „UNIQUE”), mniejszą czcionką; licznik sztuk pod nimi.
+-- (Serwer dalej liczy podgląd — okno bierze z niego tylko szanse.)
+local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodpowiedzWsadu", AnchorPoint = SRODEK, Position = Q(945, 636),
+	Size = rozm(520, 40), TextColor3 = NIEB, ZIndex = 5 }, 34, 3)
+local SZANSA_PX = 34
+local SZANSA_W, SZANSA_H, SZANSA_ODST = 98, 46, 9
 local szanseLbl: { [string]: TextLabel } = {}
-for i, rz in ipairs(Dane.RzadkosciKuzni) do
-	local props = if rz.id == "Unique" then { Name = "SzansaUnique", AnchorPoint = SRODEK, Position = Q(860, 774), Size = rozm(330, 54), ZIndex = 4 }
-		else { Name = "Szansa" .. rz.id, AnchorPoint = SRODEK, Position = Q(945 + (i - 2.5) * 138, 715), Size = rozm(130, 54), ZIndex = 4 }
-	local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, props, SZANSA_PX)
-	local n = p:FindFirstChild("Napis") :: TextLabel
-	n.Size = UDim2.fromScale(0.9, 0.86)
-	szanseLbl[rz.id] = n
+do
+	local n = #Dane.RzadkosciKuzni
+	for i, rz in ipairs(Dane.RzadkosciKuzni) do
+		local x = 945 + (i - (n + 1) / 2) * (SZANSA_W + SZANSA_ODST)
+		local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, { Name = "Szansa" .. rz.id, AnchorPoint = SRODEK, Position = Q(x, 702),
+			Size = rozm(SZANSA_W, SZANSA_H), ZIndex = 4 }, SZANSA_PX)
+		local napis = p:FindFirstChild("Napis") :: TextLabel
+		napis.Size = UDim2.fromScale(0.86, 0.8)
+		szanseLbl[rz.id] = napis
+	end
 end
-local licznik = Rama.tresc(stronaKuzni, "", { Name = "Licznik", AnchorPoint = SRODEK, Position = Q(1124, 774), Size = rozm(190, 34), TextColor3 = NIEB, ZIndex = 4 }, 30)
+local licznik = Rama.tresc(stronaKuzni, "", { Name = "Licznik", AnchorPoint = SRODEK, Position = Q(945, 756), Size = rozm(300, 32), TextColor3 = NIEB, ZIndex = 4 }, 28)
 -- 14.12.2026: guzik szerszy o 50 px w lewo (prawa krawędź bez zmian), żeby obok napisu zmieściła się cena
 local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(880, 854), Size = rozm(380, 88), ZIndex = 4 }, 52)
 local forgeLbl = forgeBtn:FindFirstChild("Napis") :: TextLabel
@@ -283,59 +275,17 @@ local szanseTeraz: { [string]: number } = Dane.szanseStale()
 local podgladNr = 0
 local function pokazSzanse()
 	for _, rz in ipairs(Dane.RzadkosciKuzni) do
-		local t = procent((szanseTeraz[rz.id] or 0) * 100)
-		szanseLbl[rz.id].Text = if rz.id == "Unique" then "UNIQUE " .. t else t
+		szanseLbl[rz.id].Text = procent((szanseTeraz[rz.id] or 0) * 100)
 	end
 end
--- ramka podglądu: ikona przedmiotu, położenie i wielkość (tryb jednego przedmiotu albo dwóch wierszy)
-local function ustawRamke(ramka: GuiObject, ikona: string?, x: number, y: number, bok: number)
-	ramka.Visible = true
-	ramka.Position, ramka.Size = Q(x, y), rozm(bok, bok)
-	local ik = ramka:FindFirstChild("Ikona") :: ImageLabel?
-	if ik then
-		ik.Image = ikona or ""
-		ik.ImageColor3, ik.ImageTransparency = Color3.new(1, 1, 1), 0
-	end
-end
-local function nazwaPodgladu(pg: any): string
-	return if (tonumber(pg.ile) or 1) > 1 then string.format("1 OF %d LV %s ITEMS", pg.ile, tostring(pg.poziom or "?"))
-		else string.upper(tostring(pg.nazwa or "?"))
-end
--- lista = podglady z serwera (KuzniaSerwer.podglad): jeden przedmiot — „LIKELY: …” i szansa na lepszy; dwa (broń albo
--- tarcza w zakładce WEAPONS, Karol 16.12, noc) — dwa wiersze „50% <przedmiot>” z ramkami, bez wiersza „BETTER”
--- (zasadę „więcej sztuk = lepszy przedmiot” tłumaczy „?”)
-local function pokazPodglad(lista: any, sztuk: number)
-	local pg = type(lista) == "table" and lista[1] or nil
-	podgladDrugi.Visible = false
-	if sztuk < Dane.MIN or type(pg) ~= "table" then
-		podgladRamka.Visible = false
-		podgladLbl.Text = if sztuk > 0 then string.format("ADD %d+ INGREDIENTS", Dane.MIN) else "PUT INGREDIENTS IN"
-		podgladLbl.TextColor3 = NIEB
-		wyzejLbl.Text = if sztuk > 0 then "" else "FARTHER LOOT = BETTER ITEM"
-		return
-	end
-	local drugi = lista[2]
-	if type(drugi) == "table" then
-		ustawRamke(podgladRamka, pg.ikona, 738, 620, 44)
-		ustawRamke(podgladDrugi, drugi.ikona, 738, 664, 44)
-		podgladLbl.TextColor3, wyzejLbl.TextColor3 = Color3.new(1, 1, 1), Color3.new(1, 1, 1)
-		podgladLbl.Text = procent(tonumber(pg.szansaSlotu) or 50) .. " " .. nazwaPodgladu(pg)
-		wyzejLbl.Text = procent(tonumber(drugi.szansaSlotu) or 50) .. " " .. nazwaPodgladu(drugi)
-		return
-	end
-	ustawRamke(podgladRamka, pg.ikona, 716, 638, 84)
-	podgladLbl.TextColor3 = Color3.new(1, 1, 1)
-	podgladLbl.Text = "LIKELY: " .. nazwaPodgladu(pg)
-	wyzejLbl.TextColor3 = ZIELONY_TXT
-	if pg.nastepny and (tonumber(pg.szansaWyzej) or 0) > 0 then
-		wyzejLbl.Text = string.format("+%s BETTER: %s", procent(tonumber(pg.szansaWyzej) or 0), string.upper(tostring(pg.nazwaNastepnego or "?")))
-	elseif pg.nastepny then
-		wyzejLbl.Text = "MORE INGREDIENTS = BETTER ITEM"
-	elseif (tonumber(pg.szczebel) or 0) >= (tonumber(pg.szczebli) or 0) then
-		wyzejLbl.TextColor3 = Dane.RzadkoscPoId.Legendary.kolor
-		wyzejLbl.Text = "BEST ITEM OF THIS LAND"
+-- jedna linijka pod gniazdami: ile składników brakuje albo „gotowe” — nigdy nazwa ani ikona przedmiotu (D-292)
+local function pokazPodglad(_lista: any, sztuk: number)
+	if sztuk <= 0 then
+		podgladLbl.Text, podgladLbl.TextColor3 = "PUT INGREDIENTS IN", NIEB
+	elseif sztuk < Dane.MIN then
+		podgladLbl.Text, podgladLbl.TextColor3 = string.format("ADD %d MORE", Dane.MIN - sztuk), NIEB
 	else
-		wyzejLbl.Text = "LEVEL UP FOR BETTER ITEMS"
+		podgladLbl.Text, podgladLbl.TextColor3 = "READY TO FORGE!", ZIELONY_TXT
 	end
 end
 -- pyta serwer o podgląd chwilę po ostatniej zmianie wsadu (limit zapytań kuźni: 1 / 0,25 s)
@@ -363,8 +313,8 @@ local function zamowPodglad(w: { [string]: number }, sztuk: number)
 		else
 			pokazPodglad(nil, sztuk)
 			if odp and odp.tekst and odp.powod ~= "za_szybko" and odp.powod ~= "zajety" then
-				wyzejLbl.TextColor3 = Color3.fromRGB(255, 150, 130)
-				wyzejLbl.Text = string.upper(tostring(odp.tekst))
+				podgladLbl.TextColor3 = Color3.fromRGB(255, 150, 130)
+				podgladLbl.Text = string.upper(tostring(odp.tekst))
 			end
 		end
 	end)

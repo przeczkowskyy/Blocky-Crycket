@@ -7,7 +7,7 @@
     "kontener": "StanGracza", "danePakietu": "DanePakietu", "wydaj": "WydajZloto", "modyfikatory": "Modyfikatory",
     "pakiet": "bizuteria", "zrodloWydatku": "Bizuteria", "celWydatku": "sakwa", "zrodloModyfikatorow": "bizuteria",
     "atrybutZlota": "Gold", "atrybutWczytania": "StanGraczaWczytany", "atrybutGotowosci": "SerwerStanuGotowy",
-    "pety": "Pety", "zrodloPrzychodu": "Bizuteria", "celSprzedazy": "sprzedaz_bizuterii"
+    "pety": "Pety", "zrodloPrzychodu": "Bizuteria", "celSprzedazy": "sprzedaz_bizuterii", "celUlepszenia": "ulepszenie_bizuterii"
   },
   "mag": {"_komentarz": "jak enchanter w swiat/kuznia (punkt E sklepu magicznego z bazaru)", "kontener": "MiasteczkoBazar", "grupa": "SklepMagiczny", "czesc": "Podpowiedź E sklep_magiczny", "zapas": [1022.93, 5.1, -737.019], "odlegloscSt": 16},
   "limity": {"odstepS": 0.3, "egzemplarzeMaks": 40, "darmoweMaks": 20},
@@ -96,6 +96,10 @@
     "zajety": "Please wait a moment.",
     "nieczynna": "The mage is busy right now. Try again soon.",
     "pelny_plecak": "Your jewelry box is full.",
+    "zla_statystyka": "Pick a stat of this jewel.",
+    "zla_ocena": "Pick a grade.",
+    "ocena_maks": "This stat is at the top grade.",
+    "ocena_nie_wyzsza": "Pick a grade above the current one.",
     "nie_masz": "You don't have that item.",
     "zle_argumenty": "Something went wrong.",
     "zla_akcja": "Something went wrong.",

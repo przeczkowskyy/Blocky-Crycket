@@ -28,6 +28,15 @@
 		                                        kwotaMaks), zajety, za_szybko, nieczynna, zle_argumenty, blad — odmowa
 		                                        całego żądania ma ten sam kształt. Zapis profilu bez sztuk → Rybki przez
 		                                        StanGracza/Sygnaly/Pety("przychod") → gdy się nie uda, stara tabela wraca.
+		InvokeServer("ulepszenie", uid)      → { ok, przedmiot, statystyki = { { id, ocena, wartosc, cele = { { ocena, szansa,
+		                                        rolek, kosztMaks, potem } } } }, oceny, szanse, kosztRolki, start, rybki }
+		InvokeServer("ulepsz", uid, stat, cel) → { ok, sukces, przebieg = { { z, na, szansa, los, trafiona } }, koszt,
+		                                        rybki, przedmiot, obecna, teraz, potem, kosztRolki } — D-292 (Karol
+		                                        16.12.2026): ulepszanie ocen statystyk biżuterii na kole, jak UPGRADE
+		                                        u kowala (te same liczby koła co kuźnia); „ulepsz” tylko przy magu; Rybki
+		                                        przez WydajZloto (cel D.stan.celUlepszenia) PRZED zapisem; pudło kończy
+		                                        próbę bez zmian w sztuce. Powody odmowy: nie_masz, zla_statystyka,
+		                                        zla_ocena, ocena_maks, ocena_nie_wyzsza, za_daleko_mag, za_malo_rybek.
 		odmowa = { ok = false, powod, tekst } (tekst po angielsku). Limit 1 zapytanie na D.limity.odstepS s.
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -427,7 +436,87 @@ local function sprzedaj(gracz, st, uidy, potwierdzam)
 		tekst = if powod ~= nil then tekstSprzedazy(powod) else nil, rybki = p.zloto }
 end
 
-local AKCJE = { stan = true, otworz = true, darmowa = true, zaloz = true, zdejmij = true, sprzedaj = true }
+------------------------------------------------------------------ ulepszanie ocen na kole (D-292, Karol 16.12.2026)
+-- „W upgraderze powinno też dać się upgradować pierścienie i ich statystyki. Ale to u maga powinien być ten upgrader —
+-- takie samo UI może być jak u kowala.” Plany każdej statystyki sztuki (obecna ocena, cele z szansą, liczbą rolek,
+-- kosztem i wartością po) i samo ulepszenie: losy na serwerze, Rybki przed zapisem, pudło = bez zmian w sztuce.
+local function planyUlepszenia(gracz, st, uid)
+	local e = if napisOk(uid, 16) then L.egzemplarz(st.dane, uid) else nil
+	if e == nil then
+		return odmowa("nie_masz")
+	end
+	local K = D.oceny.kolejnosc
+	local staty = {}
+	for _, x in L.wartosci(D, e) do
+		local cele = {}
+		local io = 1
+		for i = 1, #K do
+			if K[i] == x.ocena then
+				io = i
+			end
+		end
+		for i = io + 1, #K do
+			local ok, pl = L.planUlepszenia(D, st.dane, uid, x.s, K[i])
+			if ok then
+				table.insert(cele, { ocena = K[i], szansa = pl.szansa, rolek = #pl.kroki, kosztMaks = pl.kosztMaks, potem = pl.potem })
+			end
+		end
+		table.insert(staty, { id = x.s, ocena = x.ocena, wartosc = x.wartosc + x.plus, cele = cele })
+	end
+	return { ok = true, przedmiot = widokEgzemplarza(st, e), statystyki = staty, oceny = K, szanse = D.oceny.szansaAwansu,
+		kosztRolki = D.oceny.kosztRolki[e.kraina], start = D.oceny.start, rybki = rybki(gracz) }
+end
+
+local function ulepsz(gracz, st, uid, stat, cel, ziarno)
+	local okP, pl = L.planUlepszenia(D, st.dane, uid, stat, cel)
+	if not okP then
+		return odmowa(pl)
+	end
+	local r = if ziarno ~= nil then Random.new(ziarno) else los
+	local losy = {}
+	for i = 1, #pl.kroki do
+		losy[i] = r:NextNumber()
+	end
+	local nowe, sukces, przebieg = L.ulepsz(D, st.dane, pl, losy)
+	local koszt = pl.kosztRolki * #przebieg
+	if (rybki(gracz)) < pl.kosztMaks then
+		local brak = pl.kosztMaks - rybki(gracz)
+		return odmowa("za_malo_rybek", { brakuje = brak, koszt = pl.kosztMaks, tekst = string.format(T.za_malo_rybek, brak) })
+	end
+	local zostalo = rybki(gracz)
+	if koszt > 0 then
+		local okW, w = wolaj(sygnalStanu(S.wydaj), gracz, { ile = koszt, zrodlo = S.zrodloWydatku, cel = S.celUlepszenia })
+		if not okW or type(w) ~= "table" then
+			return odmowa("nieczynna")
+		end
+		if w.ok ~= true then
+			if w.powod == "za_malo" then
+				local brak = if type(w.brakuje) == "number" then w.brakuje else koszt
+				return odmowa("za_malo_rybek", { brakuje = brak, koszt = koszt, tekst = string.format(T.za_malo_rybek, brak) })
+			end
+			return odmowa("blad", { powodStanu = w.powod })
+		end
+		zostalo = if type(w.zloto) == "number" then w.zloto else rybki(gracz)
+	end
+	if sukces then
+		if not zapisz(gracz, st, nowe) then
+			warn(P .. string.format("%s zapłacił %d, ale zapis ulepszenia biżuterii się nie udał", gracz.Name, koszt))
+			return odmowa("blad")
+		end
+		publikujMod(gracz)
+		-- D-280: quest ulepszenia (ocena docelowa) — ten sam licznik co udane ulepszenie u kowala
+		pcall(function() game:GetService("ServerStorage").QuestPostep:Fire(gracz, "ocena_" .. tostring(cel), 1) end)
+	end
+	dolicz("LicznikUlepszen")
+	kontener:SetAttribute("OstatnieUlepszenie", string.format("%s:%s:%s>%s:%s", gracz.Name, tostring(uid), tostring(stat),
+		tostring(cel), if sukces then "ok" else "pudlo"))
+	local e = L.egzemplarz(st.dane, uid)
+	return { ok = true, sukces = sukces, przebieg = przebieg, koszt = koszt, rybki = zostalo, obecna = pl.obecna,
+		teraz = pl.teraz, potem = pl.potem, kosztRolki = pl.kosztRolki, przedmiot = if e then widokEgzemplarza(st, e) else nil }
+end
+
+local AKCJE = { stan = true, otworz = true, darmowa = true, zaloz = true, zdejmij = true, sprzedaj = true, ulepszenie = true,
+	ulepsz = true }
 
 local function prosba(gracz, akcja, a, b, c)
 	local zegar = os.clock()
@@ -479,6 +568,22 @@ local function prosba(gracz, akcja, a, b, c)
 				return odmowa("zle_argumenty")
 			end
 			return sprzedaj(gracz, st, uidy, b == true)
+		end
+		if akcja == "ulepszenie" then
+			if b ~= nil or c ~= nil then
+				return odmowa("zle_argumenty")
+			end
+			return planyUlepszenia(gracz, st, a)
+		end
+		if akcja == "ulepsz" then
+			-- (uid, statystyka, ocena docelowa) — tylko przy magu (D-292)
+			if not napisOk(a, 16) or not napisOk(b, 12) or not napisOk(c, 4) then
+				return odmowa("zle_argumenty")
+			end
+			if not przyMagu(gracz) then
+				return odmowa("za_daleko_mag")
+			end
+			return ulepsz(gracz, st, a, b, c, nil)
 		end
 		if akcja == "zaloz" then
 			if not napisOk(a, 16) or b ~= nil then
@@ -693,6 +798,22 @@ if sterowanie and sterowanie:IsA("BindableFunction") then
 			return { ok = true, darmowe = st.dane.darmowe }
 		elseif polecenie == "mod" then
 			return { ok = true, mod = L.mod(D, st.dane), napis = st.modNapis }
+		elseif polecenie == "ulepsz_ziarno" then -- (gracz, uid, { stat, cel, ziarno }) bez sprawdzania odległości (D-292)
+			if st.zajety or type(b) ~= "table" then
+				return { ok = false, powod = "zajety_albo_argumenty" }
+			end
+			st.zajety = true
+			local ok, w = pcall(ulepsz, gracz, st, a, b.stat, b.cel, b.ziarno or 1)
+			st.zajety = false
+			return if ok then w else { ok = false, powod = tostring(w) }
+		elseif polecenie == "dodaj_sztuke" then -- (gracz, { uid, id, kraina, oceny }) — sztuka do prób (D-292), bez Rybek
+			if type(a) ~= "table" or D.przedmioty[a.id] == nil then
+				return { ok = false, powod = "zle_argumenty" }
+			end
+			local dane = L.kopia(st.dane)
+			table.insert(dane.egzemplarze, { uid = a.uid, id = a.id, kraina = a.kraina, oceny = a.oceny, plus = 0, kiedy = os.time() })
+			dane.odkryte[a.id] = true
+			return { ok = zapisz(gracz, st, L.czyste(D, dane)) }
 		end
 		return { ok = false, powod = "zla_akcja" }
 	end

@@ -8,9 +8,15 @@ zapis postępu nietknięty, gracz świeży w pamięci).
 B01 start serwera (ZgodnoscLogiki, ReplicatedStorage/Bizuteria) · B02 klient „stan” (D-281: jedna sakwa, świeży gracz
 — pula tylko Las, cena leśna) · B03 złe wejścia (stary kształt z krainą) i daleko od maga · B04 x10 przy magu (gwarancja
 Epic, Rybki zabrane = koszt, sztuki z puli) · B05 „zaloz” → wpis Modyfikatory źródła bizuteria · B06 darmowa sakwa od
-Strażnika · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
+Strażnika · B08 UPGRADE u maga (Karol 16.12, D-292): plan ocen F–SSS, „ulepsz” płaci rolki = koszt, trafienie podnosi
+ocenę w zapisie, pudło nie zmienia · B09 haczyk z ziarnem (trafienie i pudło deterministyczne) · B10 okno: zakładka UPGRADE
+u maga i kuźnia bez podglądu „LIKELY”, pigułki szans w jednym wierszu (z --zrzuty <folder> także zrzuty ekranu) ·
+B07 konsola bez błędów. Wynik: testy/wynik_play.json.
+
+    python -B swiat/bizuteria/testy/proba_play.py [--studio <id>] [--zrzuty <folder>]
 """
 import argparse
+import io
 import json
 import os
 import sys
@@ -84,6 +90,97 @@ task.wait(0.5)
 local m = workspace.StanGracza.Sygnaly.Modyfikatory:Invoke("czytaj", g)
 local B = workspace.Bizuteria.Sygnaly.SterowanieSerwera:Invoke("mod", g)
 return js({ zrodla = m and m.zrodla, statystyki = m and m.statystyki, biz = B })''',
+    "ulepsz": KL + '''
+local s = w("stan")
+local e = s.egzemplarze[1]
+local plan = w("ulepszenie", e.uid)
+local st, cel
+for _, x in plan.statystyki or {} do if x.cele and x.cele[1] then st = x cel = x.cele[1] break end end
+if not st then return js({ ok = false, powod = "brak_celu", plan = plan }) end
+local przed = g:GetAttribute("Gold")
+local u = w("ulepsz", e.uid, st.id, cel.ocena)
+task.wait(0.3)
+local po = g:GetAttribute("Gold")
+local ocenaPo
+for _, x in (w("ulepszenie", e.uid).statystyki or {}) do if x.id == st.id then ocenaPo = x.ocena end end
+return js({ planOk = plan.ok, kosztRolki = plan.kosztRolki, start = plan.start, nStat = #(plan.statystyki or {}), uid = e.uid,
+	stat = st.id, ocena = st.ocena, cel = cel, ok = u.ok, sukces = u.sukces, koszt = u.koszt, przebieg = u.przebieg,
+	powod = u.powod, tekst = u.tekst, przed = przed, po = po, ocenaPo = ocenaPo,
+	zle = { brakStat = w("ulepszenie", e.uid, "STR").powod, zlaOcena = w("ulepsz", e.uid, st.id, "Z").powod,
+		obcy = w("ulepsz", "K999", st.id, cel.ocena).powod } })''',
+    "ulepsz_ziarno": H + '''
+local B = workspace.Bizuteria.Sygnaly.SterowanieSerwera
+local SGs = workspace.StanGracza.Sygnaly.SterowanieSerwera
+SGs:Invoke("nagroda", g, { zloto = 3000 }, "Questy")
+task.wait(0.3)
+-- jedna sztuka na id przedmiotu (L.czyste odrzuca drugą o tym samym id) — bierzemy id, którego gracz jeszcze nie ma
+local DB = require(workspace.Bizuteria.Moduly.DaneBizuterii)
+local uid, stat, d, traf, przed, po1
+for id, P in DB.przedmioty do
+	uid = "U" .. tostring(math.random(100000, 999999))
+	stat = P.stat[1]
+	d = B:Invoke("dodaj_sztuke", g, { uid = uid, id = id, kraina = "las", oceny = { [stat] = "F" } })
+	przed = g:GetAttribute("Gold")
+	traf = B:Invoke("ulepsz_ziarno", g, uid, { stat = stat, cel = "D", ziarno = 1 })
+	po1 = g:GetAttribute("Gold")
+	if traf and traf.powod ~= "nie_masz" then break end
+	task.wait(0.1)
+end
+local wyn = {}
+for z = 2, 40 do
+	local r = B:Invoke("ulepsz_ziarno", g, uid, { stat = stat, cel = "SSS", ziarno = z })
+	table.insert(wyn, { z = z, ok = r and r.ok, sukces = r and r.sukces, koszt = r and r.koszt, rolek = r and r.przebieg and #r.przebieg })
+	if r and r.ok and not r.sukces then break end
+	task.wait(0.35)
+end
+return js({ dodaj = d, traf = traf, przed = przed, po1 = po1, seria = wyn, po = g:GetAttribute("Gold") })''',
+    "okno_maga": '''local HS = game:GetService("HttpService") local RS = game:GetService("ReplicatedStorage")
+local lp = game:GetService("Players").LocalPlayer
+local pg = lp.PlayerGui
+-- świeży gracz próby stoi na ekranie wyboru klasy — wybór jak z ekranu (okna gry są pod nim zablokowane)
+-- (16.12: sam FireServer nie zamyka ekranu — kończy go dopiero PLAY u klienta; wtedy B10 zgłasza „ekranWyboru”)
+local cs = pg:FindFirstChild("ClassSelect")
+if lp:GetAttribute("Class") == nil or (cs and cs.Enabled) then
+	RS:WaitForChild("ChooseClass", 10):FireServer("Warrior") task.wait(0.8)
+	local rc = RS:FindFirstChild("ChooseRace") if rc then rc:FireServer("Ginger") end
+	local t0 = os.clock() while cs and cs.Enabled and os.clock() - t0 < 6 do task.wait(0.2) end
+	task.wait(1)
+end
+local ekranWyboru = cs ~= nil and cs.Enabled
+RS:WaitForChild("OknoMiejsca", 10):Fire("ulepszanie_bizuterii")
+task.wait(3.5)
+local st = pg:FindFirstChild("StronaUlepszaniaBizuterii", true)
+local zakl = {}
+if st then for _, d in st.Parent:GetChildren() do if d:IsA("ImageButton") and d.Visible then
+	local t = d:FindFirstChildWhichIsA("TextLabel", true) if t then table.insert(zakl, t.Text) end end end end
+local n = 0
+if st then for _, d in st:GetDescendants() do if d:IsA("GuiButton") and d.Visible then n += 1 end end end
+return HS:JSONEncode({ ekranWyboru = ekranWyboru, jest = st ~= nil, widoczna = st and st.Visible, okno = st and st:FindFirstAncestorWhichIsA("ScreenGui").Enabled,
+	zakladki = zakl, przyciski = n })''',
+    "okno_kuzni": '''local HS = game:GetService("HttpService") local RS = game:GetService("ReplicatedStorage")
+local pg = game:GetService("Players").LocalPlayer.PlayerGui
+local m = pg:FindFirstChild("StronaUlepszaniaBizuterii", true)
+if m then local sg = m:FindFirstAncestorWhichIsA("ScreenGui") if sg then sg.Enabled = false end end
+task.wait(0.5)
+RS:WaitForChild("HUDButtonPressed", 10):Fire("Forge")
+task.wait(3)
+local likely, pig, ys = {}, {}, {}
+local lic = pg:FindFirstChild("Licznik", true)
+for _, d in pg:GetDescendants() do
+	if d:IsA("TextLabel") and d.Visible and string.find(string.upper(d.Text), "LIKELY") then table.insert(likely, d.Text) end
+end
+if lic then for _, d in lic.Parent:GetChildren() do
+	if d:IsA("GuiObject") and string.sub(d.Name, 1, 6) == "Szansa" and d.Visible then
+		table.insert(pig, d.Name) ys[math.floor(d.AbsolutePosition.Y + 0.5)] = true end
+end end
+local okno = lic and lic:FindFirstAncestorWhichIsA("ScreenGui")
+local wiersze = 0 for _ in ys do wiersze += 1 end
+local tekstyPig = {}
+for _, d in pg:GetDescendants() do if d:IsA("TextLabel") and d.Parent and string.sub(d.Parent.Name, 1, 6) == "Szansa" then
+	table.insert(tekstyPig, d.Text) end end
+local pod = pg:FindFirstChild("PodpowiedzWsadu", true)
+return HS:JSONEncode({ likely = likely, pigulki = pig, wiersze = wiersze, teksty = tekstyPig, okno = okno and okno.Enabled,
+	licznik = lic and lic.Text, podpowiedz = pod and pod.Text })''',
     "darmowa_daj": H + '''
 local B = workspace.Bizuteria.Sygnaly.SterowanieSerwera
 return js(B:Invoke("daj_darmowa", g, "straznik_lasu"))''',
@@ -96,12 +193,35 @@ return js({ ok = r.ok, powod = r.powod, koszt = r.koszt, darmowe = r.darmowe, pr
 }
 
 
+def zrzut(s, sid, folder, nazwa):
+    """Zrzut ekranu Studio (okno musi być widoczne) — JPG 1280 px w podanym folderze; bez folderu nic nie robi."""
+    if not folder:
+        return
+    r = s.call("screen_capture", {"capture_id": "biz_" + nazwa, "studio_id": sid}, timeout=150)
+    if r.get("is_error") or not r.get("images"):
+        print("  zrzut %s: brak obrazu (%s)" % (nazwa, (r.get("text") or "")[:120]))
+        return
+    os.makedirs(folder, exist_ok=True)
+    dane = r["images"][0]
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(dane)).convert("RGB")
+        if im.width > 1280:
+            im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+        im.save(os.path.join(folder, nazwa + ".jpg"), "JPEG", quality=85)
+    except ImportError:
+        with open(os.path.join(folder, nazwa + ".png"), "wb") as f:
+            f.write(dane)
+    print("  zrzut", nazwa)
+
+
 def main():
     for strumien in (sys.stdout, sys.stderr):
         if hasattr(strumien, "reconfigure"):
             strumien.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--studio", default=None)
+    ap.add_argument("--zrzuty", default=None, help="folder na zrzuty okna maga (UPGRADE) i kuźni")
     a = ap.parse_args()
     from cel_studio import wybierz_studio  # noqa: E402
     from studio_mcp import StudioMCP  # noqa: E402
@@ -173,6 +293,34 @@ def main():
             dm = luau("darmowa", "Client")
             ocen("B06 darmowa sakwa", dm.get("ok") and dm.get("koszt") == 0 and dm.get("przed") == dm.get("po")
                  and dm.get("darmowe") == 0, json.dumps(dm, ensure_ascii=False))
+            # B08–B10: UPGRADE biżuterii u maga (Karol 16.12, D-292)
+            u = luau("ulepsz", "Client")
+            zle_u = u.get("zle") or {}
+            ocen("B08 ulepsz u maga", u.get("planOk") and u.get("ok") and u.get("start") == "obecna" and (u.get("nStat") or 0) >= 1
+                 and u.get("koszt") == (u.get("kosztRolki") or 0) * len(u.get("przebieg") or [])
+                 and (u.get("przed") or 0) - (u.get("po") or 0) == u.get("koszt")
+                 and (u.get("ocenaPo") == (u.get("cel") or {}).get("ocena") if u.get("sukces") else u.get("ocenaPo") == u.get("ocena"))
+                 and zle_u.get("brakStat") == "zle_argumenty" and zle_u.get("zlaOcena") in ("zla_ocena", "zle_argumenty")
+                 and zle_u.get("obcy") == "nie_masz",
+                 json.dumps({k: u.get(k) for k in ("kosztRolki", "stat", "ocena", "cel", "sukces", "koszt", "przebieg", "przed", "po",
+                                                   "ocenaPo", "powod", "tekst", "zle")}, ensure_ascii=False))
+            z = luau("ulepsz_ziarno", "Server")
+            tr = z.get("traf") or {}
+            seria = z.get("seria") or []
+            ocen("B09 ulepsz z ziarnem", (z.get("dodaj") or {}).get("ok") and tr.get("ok") and tr.get("koszt") == 15
+                 and (z.get("przed") or 0) - (z.get("po1") or 0) == tr.get("koszt") and any(x.get("ok") for x in seria),
+                 json.dumps({"traf": {k: tr.get(k) for k in ("ok", "sukces", "koszt", "przebieg", "powod")}, "seria": seria[:6],
+                             "dodaj": z.get("dodaj")}, ensure_ascii=False))
+            om = luau("okno_maga", "Client")
+            zrzut(s, sid, a.zrzuty, "okno_maga_upgrade")
+            ok_ = luau("okno_kuzni", "Client")
+            zrzut(s, sid, a.zrzuty, "okno_kuzni")
+            # okno zamknięte przez ekran wyboru klasy/rasy świeżego gracza = brak oceny okna, a nie błąd okna
+            ocen("B10 okna" + (" (ekran wyboru klasy zasłania okna — bez zrzutów)" if om.get("ekranWyboru") else ""),
+                 om.get("ekranWyboru") and not ok_.get("likely") and ok_.get("wiersze") == 1 or om.get("jest") and om.get("widoczna") and om.get("okno") and "UPGRADE" in (om.get("zakladki") or [])
+                 and not ok_.get("likely") and len(ok_.get("pigulki") or []) >= 4 and ok_.get("wiersze") == 1
+                 and not any("UNIQUE" in str(t).upper() for t in ok_.get("teksty") or []),
+                 json.dumps({"mag": om, "kuznia": ok_}, ensure_ascii=False))
             kons = s.call("get_console_output", {"studio_id": sid}, timeout=60)["text"]
             zle = [l for l in kons.splitlines() if ("Bizuteria" in l or "SerwerBizuterii" in l) and
                    ("error" in l.lower() or "błąd" in l.lower() or "odrzuc" in l.lower())]

@@ -693,9 +693,11 @@ function M.zbuduj(ctx: any): any
 
 	return {
 		strona = strona,
+		-- Karol 16.12 (D-292, „po przejściu z zakładki na zakładkę miga”): najpierw dane z serwera i rysunek, potem widok —
+		-- wcześniej strona pokazywała się pusta/stara, a po chwili przerysowywała
 		pokaz = function()
-			strona.Visible = true
 			M.odswiez()
+			strona.Visible = true
 		end,
 		ukryj = function()
 			strona.Visible = false
