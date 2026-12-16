@@ -1,0 +1,20 @@
+{
+ "id": "r-20261217-001909-b133",
+ "tytul": "Pustynia: Strażnik Klepsydry — zbroja, młot i tarcza 3D z ikon Pawła",
+ "opis_md": "**Strażnik Klepsydry (Wojownik, legenda Pustyni): modele 3D z ikon Pawła**\n\nNa podstawie zlecenia Pawła (arkusz `pustynia_legendy.jpg`, rząd 1) zrobione modele gładkie całego setu. Ikon nie generowałem od nowa.\n\n- **Zbroja:** hełm z koroną promieni (bez nosala, twarz odsłonięta), kirys z kolorowych głazów z klepsydrą na piersi (złoty piasek świeci), kamienne rękawice, miedziany pas z klamrą-zegarem, buty-kolumny. Dwie rundy poprawek: mocniejsze złoto hełmu, dłuższe promienie korony, większe głazy i klepsydra, lżejsze buty.\n- **Młot Strażnika Klepsydry:** dwa bloki piaskowca, złote okno z klepsydrą, piasek świeci. Głowica wchodziła w głowę kota, więc młot ma własne pochylenie w łapie; teraz odstęp od ciała to od +0,06 do +0,18 studa.\n- **Tarcza Zegara Słonecznego:** tarcza z kreskami godzin (cztery świecą) i złotą wskazówką. Odstęp od ciała to od +0,24 do +0,37 studa.\n- **Kontrola zbroi na 7 rasach:** w spoczynku bez kolizji. W ruchu najwięcej 0,23 studa przy hełmie; tyle samo mają legendy Lasu, to cecha wspólnego szablonu hełmu.\n\nJeszcze nie w grze: wdrożenie rano, po odpowiedzi na pytanie o poziomy przedmiotów (238). Łuk Sfinksa i berło Faraona też są już zrobione; zbroje tych setów są w budowie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T00:19:09+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pustynia — sety, biżuteria i nowe Unique (propozycja).md",
+   "etykieta": "Sety Pustyni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
