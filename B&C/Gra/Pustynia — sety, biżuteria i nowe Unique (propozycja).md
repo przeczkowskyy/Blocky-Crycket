@@ -113,6 +113,7 @@ Bez krainy, dla całej gry. Kolory nie dublują obecnych (fiolet Arcykota, błę
 ## Do ustalenia
 - [[Pytania otwarte]] 238: poziomy przedmiotów Pustyni.
 - [[Pytania otwarte]] 239: biżuteria tylko z Pustyni czy wspólna pula.
+- [[Pytania otwarte]] 240: mniej modeli na krainę (rzadkość jako odcień). Przy wariancie (b) z tabel zostają na klasę Rare jako set krainy (wypada też jako Common i Epic) oraz legenda.
 - Akceptacja nazw i wyglądu przez Pawła albo Karola, a potem arkusze ikon (jeden wariant, nano_banana_2_1).
 
 ## Powiązane

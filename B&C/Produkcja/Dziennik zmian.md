@@ -12,6 +12,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone:** testy bramy 26 OK, cutscenki 40 OK, Luau 4 pliki OK, kontrola krótkich map bez nowych błędów (stary komunikat „nieaktualny” był już wcześniej); podgląd styku z Blendera.
 - **Notatki:** [[Biom Las]] (sekcja „Wejście do lasu po grze Karola”), [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]] (punkt 4), [[Zadania]].
 
+## 2026-12-16 wieczór · Claude Code u Pawła (pytanie 240: mniej modeli na krainę)
+- **Paweł (czat):** „jak sensownie zmniejszyć ilość itemów, żeby to miało sens, bo przy tym rozkładzie musimy robić 1300 modeli przy 8 biomach”.
+- **Propozycja agenta (nie decyzja):** rzadkość jako odcień tego samego modelu + własna legenda (38 modeli na krainę zamiast 95); wariant ze wspólną zbroją (D-173) — 28. Konflikt z D-285 — [[Pytania otwarte]] 240.
+
 ## 2026-12-16 wieczór · Claude Code u Pawła (propozycja: sety, biżuteria i Unique Pustyni)
 - **Paweł (czat):** „zaproponuj sety przedmiotów dla pustyni dla 3 klas z takim rozłożeniem jak dla poprzednich, biżuterię na ten biom, po jednym dodatkowym Unique dla każdej klasy”.
 - **Propozycja (nic nie zbudowane):** 15 setów Pustyni (na klasę 2 Common, Rare, Epic, Legendary; Lv 31/33/35/38/40) z tarczami Wojownika, 11 sztuk biżuterii Pustyni (4C/3R/2E/1L/1U), 3 nowe Unique bez krainy (Samuraj Kwitnącej Wiśni, Strzelec Feniksa, Wielki Kotdini).

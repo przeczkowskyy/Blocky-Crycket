@@ -2567,3 +2567,11 @@ Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zdani
 Gra: bc
 
 Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]] (punkt 3). Zdanie agenta (D-114): (a) — tylko ikony, jeden arkusz, a nowa kolumna w kolekcji to cel na nową krainę. Zmiana w serwerze: pula sztuk zależy od krainy rzutu. Zmienię zdanie, jeśli łączenie do +5 okaże się już dziś za wolne — więcej sztuk je spowalnia.
+
+## 240. Paweł, Karol: mniej modeli na krainę — rzadkość jako kolor?
+- Dziś kraina to ok. 95 modeli (5 setów × 6 części × 3 klasy + tarcze), na 8 krain ok. 760 modeli i tyle samo ikon; Las, Bagno i Dżungla mają już ok. 265.
+- (a) bez zmian (D-285); (b) na klasę 2 wyglądy: set krainy, który wypada jako Common / Rare / Epic w innym kolorze i z poświatą, plus własna legenda — 38 modeli na krainę; (c) jak (b), ale zwykła zbroja wspólna dla klas (D-173), broń pod klasę — 28 na krainę.
+- Las, Bagno i Dżungla zostają, jak są; zmiana od Pustyni.
+Gra: bc
+
+Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zmienia zatwierdzoną D-285 (Karol 16.12: ta sama liczba setów epickich i legendarnych w każdej krainie) — potrzebna nowa decyzja. Zdanie agenta (D-114): (b). Rzadkość i tak należy do egzemplarza (D-194), a ten sam model w kolejnych odcieniach to sprawdzony wzór kolekcji na Roblox (Golden i Rainbow w Pet Simulator): Index dalej ma dużo pozycji, a modeli jest 2,5 razy mniej (5 krain: ok. 190 zamiast 475). Epic dostaje kolor akcentu i małą poświatę z kodu, bez nowego modelu. Koszt: raz system odcieni w Roblox (części akcentu w kolorze rzadkości) — ok. 1 dzień pracy agenta. Ryzyko: Epic mniej „wow” niż osobny set — sprawdzić na jednej krainie. (c) tnie jeszcze 10 modeli na krainę, ale klasy wyglądają tak samo; zmienię zdanie na (c), jeśli testerzy nie rozróżniają klas po zbroi, tylko po broni.
