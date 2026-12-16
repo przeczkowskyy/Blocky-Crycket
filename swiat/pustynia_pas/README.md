@@ -1,7 +1,7 @@
 # swiat/pustynia_pas — Pustynia jako odcinek wąskiego pasa (sama mapa, bez potworów)
 
 Status: **propozycja** (15–16.12.2026, agent Pawła) — nic tu nie jest kanonem. Od 16.12.2026 krótka mapa stoi w Studio:
-`Workspace/PustyniaPasSzkic` (5 361 części) i dalekie tło `Workspace/PustyniaPasTlo` (418). **Nazwa „Szkic” jest celowa:**
+`Workspace/PustyniaPasSzkic` (6 298 części) i dalekie tło `Workspace/PustyniaPasTlo` (418). **Nazwa „Szkic” jest celowa:**
 serwer Dżungli (`DaneDzungli`: `nastepny.mapa = "PustyniaPas"`) na widok `PustyniaPas` usuwa ścianę „wkrótce” i wpuszcza
 graczy, a potworów jeszcze nie ma (`kontekst.KONTENER`).
 
@@ -27,6 +27,15 @@ Plan, generator, kontrola i podglądy offline, tak jak Dżungla-pas przed akcept
 > Strażnika, Wielka Klepsydra, obeliski) → **Gate to the Peaks**. Przez całość biegnie Karawanowy Trakt.
 > **10 369 części** (szkic 9 348, po rundzie 1 poprawek 9 441), kontrola **0 błędów, 1 ostrzeżenie** (wymiary potworów
 > to szacunek — modeli jeszcze nie ma). Przed i po: `podglad/przed_po.jpg` (runda 1), `podglad/przed_po_2.jpg` (runda 2).
+
+## Poprawki po spacerze Pawła (16.12.2026, wieczór) — ważniejsze niż opisy niżej
+
+- Poziomy gruntu co 0,05 (`teren.py`); `rozwarstwienie.py` w przycinarce rozsuwa to, co skracanie zbliżyło; kontrola: `migotanie.py`.
+- Woda: koryta z dnem −0,85 (kolizja) i lustrem −0,30; płyta gruntu pocięta, więc ma kilka kawałków. Mostki: `most_garbaty`.
+- Trakt dobija do mostków w osi (`kontekst.PROSTE`).
+- Whirl Flats: różowy piasek i różowe kryształy, bez panwi i kałuż. Oaza: u 2814–2865, zabudowana z obu stron.
+- Wpis w `wymiary_pasa.json` (nowe `zostaw`, `utnij_od_u` Dżungli) czeka w repo na koniec pracy Karola nad balansem walki.
+- Próba w grze: oba mostki i wyjście z wody bez skoku. Niezmierzone: telefon.
 
 ## Styl: Candy Sky od razu w generatorze
 

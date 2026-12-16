@@ -296,7 +296,6 @@ def generuj(ziarno=15):
         stat["detale_traktu"], stat["lampiony"] = kulisy.detale_traktu(s, K, Z)
         stat["drobiazgi"] = kulisy.drobiazgi(s, K, Z)
         stat["zmarszczki"] = teren.zmarszczki(s, K)
-        stat["skorupa"] = teren.skorupa_soli(s, K)
     stat["wykonczenie"] = wykoncz_candy(s)
     stat["swiatlo"] = pod_swiatlo_gry(s)
     return s, K, Z, P, stat
@@ -321,8 +320,8 @@ def main():
           % (stat["trakt_odcinkow"], stat["detale_traktu"], stat["lampiony"], stat["drobiazgi"], stat["zmarszczki"], stat["kojce"]))
     print("WARIANTY SKAŁ KULIS (lewa potem prawa strona, wzdłuż pasa): %s; wypełniacze przerw %d, bez miejsca %d"
           % (ks.get("warianty", ""), ks.get("wypelniacz", 0), ks.get("bez_miejsca", 0)))
-    print("ZAGRODY: " + ", ".join("%s %d" % kv for kv in stat["zagrody"].items()) + "; skorupa soli %d krawędzi; oddechy soli %d (kandydatów %d); Skalny Łuk: wznios spodu %s; piramida %.1f"
-          % (stat["skorupa"], stat["oddechy"], getattr(K, "oddechy_kand", 0), getattr(K, "luk_wznios", "?"), getattr(K, "piramida_wys", 0.0)))
+    print("ZAGRODY: " + ", ".join("%s %d" % kv for kv in stat["zagrody"].items()) + "; kępy kryształów przy Trakcie %d (kandydatów %d); Skalny Łuk: wznios spodu %s; piramida %.1f"
+          % (stat["oddechy"], getattr(K, "oddechy_kand", 0), getattr(K, "luk_wznios", "?"), getattr(K, "piramida_wys", 0.0)))
     print("OZDOBY PRZEGRÓD: " + ", ".join("%s %d" % kv for kv in stat["ozdoby"].items()))
     print("STYL CANDY: materiał gładki nadany %d częściom, przemalowane na kolory jasnego miasteczka: %d" % stat["wykonczenie"])
     print("ŚWIATŁO GRY: kolory dosycone na %d częściach (nasycenie ^%.2f, jasność × %.2f)" % (stat["swiatlo"], SWIATLO_NASYCENIE, SWIATLO_JASNOSC))

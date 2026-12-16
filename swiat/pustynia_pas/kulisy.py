@@ -5,7 +5,7 @@ i wydm; w głębi lewych kulis Pastelowa Piramida; mosty linowe, latawce, chmurk
 Trakcie i w polu gry. Rzędy jak w lesie-pasie, Bagnie i Dżungli: skraj (niski, bez kolizji), przód (kolizja pnia /
 trzonu), drugi rząd i głąb (bez kolizji), tło (bez kolizji i cienia).
 
-Kulisy Pustyni zaczynają się na u 2850: do u 2846 stoją kulisy Dżungli-pasa (jej zestaw „pustynia”: palmy i kaktusy).
+Kulisy Pustyni zaczynają się tuż za murem bramy Dżungli (u 2822); kulisy Dżungli za bramą ucina przycinarka (`utnij_od_u`).
 Grupy: Kulisy/<Lewa|Prawa>/O_<nn> i Tlo/<Lewa|Prawa>/O_<nn> co 64 st (w Studio LevelOfDetail = StreamingMesh).
 
 STYL (STYL_CANDY.md): duże bryły tła to walce i kule lekko obrócone wokół pionu (przycinarka przesuwa je, nie ściska);
@@ -27,7 +27,7 @@ from swiat.pustynia_pas import miejsca, rosliny, struktury  # noqa: E402
 from swiat.pustynia_pas.kontekst import D, ODCINKI_SCIEZKI, U_MAX, U_MIN, U_SCIANY, v_sciezki  # noqa: E402
 from swiat.pustynia_pas.teren import y_gruntu  # noqa: E402
 
-U_KULIS = 970.0 + D
+U_KULIS = 942.0 + D          # od bramy Dżungli (dawniej 970: skraj za bramą był pusty)
 ODCINEK_KULIS = 64.0
 PAL, KAK, OPU, BEZ, MES, SKA, KRY, KOL, OBE, SOS, GOR = ("palma", "kaktus", "opuncja", "beza", "mesa", "skala", "krysztal", "kolumna",
                                                           "obelisk", "sosna", "gora")
@@ -40,9 +40,9 @@ ZESTAW = {
     "kulnica": {"przod": [(BEZ, 3, (0.8, 1.05)), (KAK, 2, (1.2, 1.6)), (MES, 3, (0.85, 1.0)), (PAL, 1, (0.9, 1.05))], "krok": 7.5,
                 "skraj": [("krzaczek", 3), ("kulka", 2), ("kamyki", 2), ("kwiatki", 2), ("kula", 2), ("hoodoo", 2)], "drugi": [(BEZ, 5), (MES, 2)],
                 "glab": [(BEZ, 3), (MES, 2)], "wydma": "pu_piasek", "mesa": rosliny.WARSTWY},
-    "wirowisko": {"przod": [(KRY, 3, (1.6, 2.6)), (BEZ, 1, (0.8, 1.0)), (MES, 3, (0.85, 1.0))], "krok": 7.5,
-                  "skraj": [("krysztalek", 3), ("kamyki_soli", 2), ("krzaczek_soli", 1), ("kwiatki", 1), ("hoodoo", 2)], "drugi": [(KRY, 2), (BEZ, 3), (MES, 1)],
-                  "glab": [(MES, 2), (BEZ, 2)], "wydma": "pu_sol_jasna", "mesa": ("pu_sol_roz", "pu_lila_jasna", "pu_sol_roz_ciemny", "pu_smietana", "pu_lila")},
+    "wirowisko": {"przod": [(KRY, 6, (2.2, 3.4)), (MES, 2, (0.85, 1.0))], "krok": 7.0,
+                  "skraj": [("krysztalek", 5), ("krysztal", 3), ("kwiatki", 1)], "drugi": [(KRY, 3), (BEZ, 2)],
+                  "glab": [(MES, 2), (BEZ, 2)], "wydma": "pu_piasek", "mesa": rosliny.WARSTWY},
     "wawoz": {"przod": [(KAK, 3, (1.1, 1.5)), (OPU, 2, (1.0, 1.3)), (SKA, 2, (0.8, 1.1))], "krok": 9.0,
               "skraj": [("kulka", 3), ("kwiatki", 2), ("kamyki", 2), ("trawa_mieta", 1), ("hoodoo", 1)], "drugi": [(MES, 5), (BEZ, 1)],
               "glab": [(MES, 4), (BEZ, 1)], "wydma": "pu_koral_jasny", "mesa": rosliny.WARSTWY},
@@ -62,7 +62,7 @@ ZESTAW = {
 STREFA = {
     "wejscie": (("pu_ochra", "pu_koral_jasny"), 12.0, "pu_smietana", [(PAL, 3), (BEZ, 2)]),
     "kulnica": (("pu_ochra", "pu_koral"), 12.5, "pu_smietana", [(BEZ, 1)]),
-    "wirowisko": (("pu_sol_roz_ciemny", "pu_sol_jasna"), 13.0, "pu_lila", [(KRY, 2), (BEZ, 2)]),
+    "wirowisko": (("pu_ochra_jasna", "pu_koral_jasny"), 12.0, "pu_smietana", [(KRY, 4), (BEZ, 1)]),
     "wawoz": (("pu_koral", "pu_lila"), 19.0, "pu_smietana", [(BEZ, 1)]),
     "ruiny": (("pu_herbatnik", "pu_ochra_jasna"), 14.0, "pu_turkus_jasny", [(KOL, 2), (BEZ, 1), (PAL, 1)]),
     "krag": (("pu_lila", "pu_koral_jasny"), 15.0, "pu_smietana", [(BEZ, 2), (OBE, 1)]),
@@ -175,6 +175,8 @@ def drobne(s, rnd, rodzina, pos):
         return R.kamyki(s, rnd, pos, 3, 1.0, ("pu_lila", "pu_lila_jasna", "pu_smietana"))[0]
     if rodzina == "krysztalek":
         return R.krysztal_soli(s, rnd, pos, rnd.uniform(0.28, 0.38), n=3, czubki=rnd.random() < 0.4)[0]
+    if rodzina == "krysztal":
+        return R.krysztal_soli(s, rnd, pos, rnd.uniform(0.7, 1.1), n=4)[0]
     if rodzina == "kula":
         return R.kula_piasku(s, rnd, pos, rnd.uniform(0.8, 1.3), kwiatki_=rnd.random() < 0.4, slad=False)[0]
     if rodzina == "urna":
@@ -595,10 +597,10 @@ def tlo(s, K, Z):
 
 
 def niewidzialne_sciany(s, K):
-    """Niewidzialne ściany (przezroczystość 1, z kolizją, bez cienia) wzdłuż pasa na |v| = 38 od u 2844 (tam kończą się
-    ściany Dżungli-pasa) do u 3784. Koniec zamyka ściana zapowiedzi Gór (u 3785)."""
+    """Niewidzialne ściany (przezroczystość 1, z kolizją, bez cienia) wzdłuż pasa na |v| = 38 od u 2820 (od bramy
+    Dżungli) do u 3784. Koniec zamyka ściana zapowiedzi Gór (u 3785)."""
     w = WIDOCZNA_SCIANA
-    u0, u1 = 964.0 + D, U_SCIANY - 1.0
+    u0, u1 = 940.0 + D, U_SCIANY - 1.0
     with s.grupa("Kulisy/Niewidzialne"), s.cechy(cien=False):
         for zn in (-1, 1):
             s.blok("Niewidzialna ściana", ((u0 + u1) / 2.0, 40.0, zn * w), (u1 - u0, 80.0, 2.0), "pu_biel", alfa=1.0)
@@ -608,7 +610,7 @@ def niewidzialne_sciany(s, K):
 DROBNE_POLA = {
     "wejscie": [("kwiatki", 3), ("trawa", 4), ("kamyki", 1)],
     "kulnica": [("trawa_sucha", 3), ("kwiatki", 2), ("kamyki", 2), ("krzaczek", 2), ("kula", 2)],
-    "wirowisko": [("krysztalek", 3), ("kamyki_soli", 3), ("krzaczek_soli", 1), ("kwiatki", 1)],
+    "wirowisko": [("krysztalek", 4), ("kwiatki", 1)],
     "wawoz": [("trawa_mieta", 2), ("kwiatki", 3), ("kamyki", 2), ("kulka", 2), ("krzaczek", 1)],
     "ruiny": [("trawa", 3), ("kwiatki", 2), ("kamyki", 2), ("urna", 1)],
     "krag": [("kamyki_lila", 2), ("kwiatki", 2), ("trawa", 1)],
@@ -622,13 +624,13 @@ def detale_traktu(s, K, Z):
     rnd = K.rnd_detale
     n = nl = 0
     for a, b in ODCINKI_SCIEZKI:
-        u = max(a, 968.0 + D) + 2.0
+        u = max(a, 960.0 + D) + 2.0
         while u < b - 2.0:
             o, _ = zestaw(K, u)
             zn = rnd.choice((-1, 1))
             if rnd.random() < 0.45:                               # kamyk obrzeża tuż przy krawędzi
                 v = v_sciezki(u) + zn * (SZER_SCIEZKI / 2.0 + rnd.uniform(0.75, 1.1))
-                rodz = {"wirowisko": "kamyki_soli", "krag": "kamyki_lila"}.get(o, "kamyki")
+                rodz = {"wirowisko": "krysztalek", "krag": "kamyki_lila"}.get(o, "kamyki")
             else:
                 v = v_sciezki(u) + zn * (SZER_SCIEZKI / 2.0 + rnd.uniform(1.0, 3.0))
                 rodz = _losuj(rnd, DROBNE_POLA.get(o, DROBNE_POLA["wejscie"]))[0]
@@ -671,7 +673,7 @@ def drobiazgi(s, K, Z, ile=120):
     for _ in range(ile * 5):
         if n >= ile:
             break
-        u = rnd.uniform(968.0 + D, 1876.0 + D)
+        u = rnd.uniform(941.0 + D, 1876.0 + D)
         v = rnd.uniform(-35.0, 35.0)
         if not K.miejsce_ok(u, v, 0.9, 1.35, sciezka_zapas=0.8):
             continue

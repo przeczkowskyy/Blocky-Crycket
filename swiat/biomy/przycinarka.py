@@ -196,6 +196,26 @@ def wstega_krotka(c, P):
     return n
 
 
+def utnij_za(d, u_kon, zostaw_grupy=("BramaPustyni",)):
+    """Kraina kończy się na u_kon (mur jej bramy): części za nim znikają, długie pasy osiowe są ucinane równo z murem.
+    Zostaje sama brama i płyta z kolizją. (Paweł 16.12.2026: liście i liany Dżungli stały w Oazie Pustyni.)"""
+    wyn = dict(d, czesci=[])
+    for c in d["czesci"]:
+        g = d["grupy"][c[1]].split("/", 2)[-1]
+        lo, hi = aabb(c)
+        if c[14] == "Płyta" or g.split("/")[0] in zostaw_grupy or hi[0] - X0 <= u_kon:
+            wyn["czesci"].append(c)
+        elif hi[0] - lo[0] > 10 and osiowa(c) and lo[0] - X0 < u_kon - 1.0:
+            n = list(c)
+            R = macierz(c[5], c[6], c[7])
+            n[8 + int(np.argmax(np.abs(R[0, :])))] = round(X0 + u_kon - float(lo[0]), 3)
+            n[2] = round((float(lo[0]) + X0 + u_kon) / 2.0, 3)
+            wyn["czesci"].append(n)
+        elif c[2] - X0 < u_kon - 0.5:
+            wyn["czesci"].append(c)
+    return wyn
+
+
 def czesci_krotkie(d, P, pomin_grupy, wstegi=()):
     """Nowa lista części: przesunięte, przycięte albo odrzucone. → (dane, liczniki)."""
     wyn = copy.deepcopy(d)
@@ -696,6 +716,8 @@ def wszystko(W=None, styl=True):
         plan = _json(b["plan"])
         d = _json(b["czesci"])
         zn = _json(b["znaczniki"])
+        if b.get("utnij_od_u"):
+            d = utnij_za(d, float(b["utnij_od_u"]))
         pl, uw = plan_krotki(plan, P, b, W)
         cz, licz = czesci_krotkie(d, P, b.get("pomin_grupy", []), tuple(b.get("wstegi", ())))
         licz["odsuniete"], licz["usuniete_rzeczy"], licz["usuniete_bryly"] = popraw_rzeczy(cz, pl, P, b)
@@ -719,6 +741,9 @@ def wszystko(W=None, styl=True):
                 rap_candy = SC.zastosuj(cz, b["id"], naruszenia=narusz)
             finally:
                 ZA_s.PLAC_R = stary_plac
+        if b.get("styl_wlasny"):                         # płaszczyzny gruntu co 0,05 — bez migotania
+            from swiat.biomy.rozwarstwienie import rozwarstw
+            uw.append("płaszczyzny gruntu rozsunięte: %d części, najwięcej o %.2f st" % rozwarstw(cz))
         wyj = b["wyj"]
         pliki[os.path.join(REPO, wyj, "czesci.json")] = tekst(cz, zwarty=True)
         pliki[os.path.join(REPO, wyj, "znaczniki.json")] = tekst(z)

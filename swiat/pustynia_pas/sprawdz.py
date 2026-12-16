@@ -56,7 +56,7 @@ ZOSTAW_BAGNA = [[934, 984], [1004, 1080], [1208, 1292], [1420, 1500], [1628, 176
 WYMAGANE_GRUPY = [
     "Wejscie/KaflePrzybycia", "Wejscie/Staw", "Wejscie/Namiot", "Wejscie/Karawana", "Punkty/KamienPowrotu",
     "Punkty/StanowiskoJajka", "Punkty/BalonKarawany", "Punkty/IglicaSoli", "Punkty/KaktusOlbrzym", "Punkty/KapliczkaSfinksa",
-    "Punkty/PosagiKotow", "Punkty/WielkaKlepsydra", "Przejscia/Tafle", "Przejscia/Mostki", "Przejscia/KanalOazy",
+    "Punkty/PosagiKotow", "Punkty/WielkaKlepsydra", "Przejscia/Brzegi", "Przejscia/Mostki", "Przejscia/KanalOazy",
     "Przejscia/SolnyBrod", "Przejscia/SkalnyLuk", "Przejscia/SchodySwiatyni", "Przejscia/BramaKotow", "Kojce/kulnica",
     "Kojce/wirowisko", "Kojce/wawoz", "Arena/Posadzka", "Arena/Krag", "BramaGor/Palisada", "BramaGor/Wrota", "ZapowiedzGor",
     "Kulisy/Niewidzialne", "Sciezka", "Teren/Grunt", "Teren/Woda", "Teren/Polanki", "Teren/Posadzka", "Tlo/Piramida",
@@ -120,6 +120,8 @@ def sprawdz_uklad(P):
                     for p, q in zip(x.get(k, []), y[k]):
                         rowne("%s.%s" % (x["id"], k), p, q + (DD if k == "woda" else 0))
             for k in ("wys_w_otwarciu", "wys_reszty"):
+                if k == "wys_w_otwarciu" and x["id"] in ("kanal_oazy", "solny_brod"):
+                    continue                                   # 16.12: garbate mostki z poręczami (celowo wyżej niż w Dżungli)
                 if k in y:
                     rowne("%s.%s" % (x["id"], k), x[k], y[k])
     for a, b in (("przybycie", "przybycie"), ("jajko", "jajko"), ("kamien_powrotu", "kamien_powrotu"), ("brama_dzungli", "brama_bagna"),
@@ -379,8 +381,8 @@ def main():
         bag = []
         for c in B["czesci"]:
             g = B["grupy"][c[1]]
-            if "/ZapowiedzPustyni" in g:
-                continue
+            if "/BramaPustyni" not in g and c[14] != "Płyta":
+                continue                                       # resztę za murem ucina przycinarka (utnij_od_u)
             mn, mx = aabb(c)
             if c[14] == "Płyta" and g.endswith("/Teren/Grunt"):
                 plyta_dzungli = (mn, mx)
@@ -420,13 +422,14 @@ def main():
     if not plyty:
         blad("brak płyty gruntu z kolizją")
     else:
-        mn, mx = plyty[0][1]
+        mn = np.min([b[0] for _, b in plyty], axis=0)          # płyta w kawałkach: przerwy na koryta wody
+        mx = np.max([b[1] for _, b in plyty], axis=0)
         if not (mn[0] - X0 <= U_PLYTY[0] + 0.01 and mx[0] - X0 >= 1904 + D and mn[2] - Z0 <= -40 and mx[2] - Z0 >= 40
                 and abs(mx[1]) < 0.01):
             blad("płyta Pustyni nie przykrywa u %g…%g, |v| ≤ 40 albo jej wierzch nie leży na y = 0" % (U_PLYTY[0], 1904 + D))
         if gr(plyty[0][0]) != "Teren/Grunt" or cz.index(plyty[0][0]) != 0:
             blad("Płyta ma być pierwszą częścią, w grupie Teren/Grunt (czyta ją swiat/las_pas_gra/zrodlo_mapy.py)")
-    podlogi = [b for c, b in zip(cz, bb) if not bez_kolizji(c) and c[13] < 0.98 and -0.05 <= b[1][1] <= 0.6]
+    podlogi = [b for c, b in zip(cz, bb) if not bez_kolizji(c) and c[13] < 0.98 and (-0.05 <= b[1][1] <= 0.6 or c[14] == "Dno koryta")]
     if plyta_dzungli is not None:
         podlogi.append(plyta_dzungli)
     GU, GV = np.meshgrid(np.arange(938.0 + D, 1904.0 + D, 2.0) + X0, np.arange(-37.0, 37.1, 2.0) + Z0, indexing="ij")
@@ -435,7 +438,7 @@ def main():
         pokryte |= (GU >= mn[0]) & (GU <= mx[0]) & (GV >= mn[2]) & (GV <= mx[2])
     if (~pokryte).sum():
         blad("dziury w gruncie: %d punktów pola gry bez podłogi z kolizją" % int((~pokryte).sum()))
-    nierowny = [c for c, b in zip(cz, bb) if not bez_kolizji(c) and "/Teren/" in grupy[c[1]] and abs(b[1][1]) > 0.01]
+    nierowny = [c for c, b in zip(cz, bb) if not bez_kolizji(c) and "/Teren/" in grupy[c[1]] and abs(b[1][1]) > 0.01 and c[14] != "Dno koryta"]
     if nierowny:
         blad("teren nie jest płaski: %d części gruntu z kolizją ma wierzch ≠ 0" % len(nierowny))
     woda_kol = [c for c in cz if c[14] in WODA_NAZWY and not bez_kolizji(c)]

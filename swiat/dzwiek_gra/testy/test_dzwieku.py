@@ -219,7 +219,7 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         with self.assertRaises(SystemExit):
             ZB.katalog(zly, IDENT)
         zly = kopia(UST)
-        zly["muzyka"]["konteksty"]["walka"]["utwory"] = ["muzyka_08_pustynia_petla"]   # ani osobny plik, ani arkusz
+        zly["muzyka"]["konteksty"]["walka"]["utwory"] = ["muzyka_09_gory_tundra_petla"]   # ani osobny plik, ani arkusz
         with self.assertRaises(SystemExit):
             ZB.katalog(zly, IDENT)
 
@@ -321,13 +321,13 @@ class TestIdentyfikatorow(unittest.TestCase):
             {"plik": "assets/audio/arkusz/muzyka_arkusz_b.ogg", "assetId": "911"},
             {"plik": "assets/audio/muzyka/muzyka_06_bagno_petla.ogg", "assetId": "912"},
             {"plik": "assets/audio/muzyka/muzyka_07_dzungla_petla.ogg", "assetId": "913"},
-            {"plik": "assets/audio/muzyka/muzyka_08_pustynia_petla.ogg", "assetId": "914"}]}), ident)   # nieznany: pominięty
+            {"plik": "assets/audio/muzyka/muzyka_09_gory_tundra_petla.ogg", "assetId": "914"}]}), ident)   # nieznany: pominięty
         self.assertEqual(ident["arkusze_muzyki"]["muzyka_arkusz_b"], 911)
         # arkusz C (muzyka miasteczka z 26.11) nie był w rejestrze tej próby — zostaje bez zmian
         self.assertEqual(ident["arkusze_muzyki"]["muzyka_arkusz_c"], IDENT["arkusze_muzyki"]["muzyka_arkusz_c"])
         self.assertEqual((ident["muzyka"]["muzyka_06_bagno_petla"], ident["muzyka"]["muzyka_07_dzungla_petla"]), (912, 913))
         self.assertEqual(ident["arkusz"], IDENT["arkusz"])         # arkusz efektów nie pomylony z arkuszem muzyki
-        self.assertNotIn("muzyka_08_pustynia_petla", ident["muzyka"])
+        self.assertNotIn("muzyka_09_gory_tundra_petla", ident["muzyka"])
 
     def test_rejestr_wgranych_z_repozytorium_nadal_przyjmowany(self):
         # dzisiejszy assets/audio/wgrane.json: polecenie go przyjmuje; wpisane już identyfikatory zostają bez zmian,

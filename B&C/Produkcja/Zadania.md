@@ -566,6 +566,8 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Paweł, po włączeniu zapisu (D-110): wybór klasy ma czekać na wczytanie stanu i być jednorazowy; zakupy drzewka umiejętności zapisywać przez dane pakietu stanu gracza (lista z plikami w `swiat/stan_gracza/README.md`, rozdział „Zapis postępu”) · agent: Paweł · #wysoki
 - [ ] Pustynia po mapie: wypchnąć wpis w `wymiary_pasa.json` i odświeżyć Dżunglę (mapa + dane) po pracy Karola nad walką, potem pilot jednego potwora (Scarab Roller) — pytanie 232 · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: akceptacja setów (5 na klasę), 11 sztuk biżuterii i 3 nowych Unique, potem arkusze ikon — [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], pytania 238–239 · Paweł · #średni #gra/bc
+- [ ] Pustynia: ocena szkiców pięciu potworów i jajka (pytanie 241), zgoda na wgranie muzyki Pustyni · Paweł · #wysoki #gra/bc
+- [x] 2026-12-16: Pustynia po spacerze Pawła: migotanie, mostki, strefa kryształów, wielbłąd, zabudowa Oazy, podpięta strefa muzyki #gra/bc
 - [x] 2026-12-16: mapa Pustyni i dalekie tło w Studio (bez potworów, zamknięta dla graczy) — [[Pustynia — plan krainy (propozycja)]] #gra/bc
 - [ ] **Kierunek od 19.11 (D-106): grywalność trzech biomów od startu do bramy Pustyni** — pięć prac agenta Karola niżej; Pustynia wstrzymana · agent: Karol · #wysoki
 - [ ] Walka bez przestojów (D-107), dalej: stoi w Studio od 19.11 i czeka na ocenę (raport „Walka bez przestojów: bez czekania, więcej potworów, szybkie odradzanie”) — liczba potworów, czasy odradzania rzadkiego i Strażnika, tempo doświadczenia (do ok. 240 walk w 10 minut przy pomijaniu); niesprawdzone: kilku graczy naraz, telefon · agent: Karol · #wysoki

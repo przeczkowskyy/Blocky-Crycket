@@ -23,7 +23,7 @@
    "szer": 8,
    "pts": [
     [
-     1278.96,
+     1278.89,
      0.0
     ],
     [
@@ -102,7 +102,7 @@
    "nazwa": "Arrival Oasis",
    "nazwa_robocza": "Oaza Przybycia",
    "u_od": 1260.0,
-   "u_do": 1298.79,
+   "u_do": 1304.14,
    "kolor": "8EE0D2",
    "opis": "przybycie teleportem i z Dżungli przez bramę; tarcza przybycia z kafli, inkubator z Desert Egg na cokole z kafli, Kamień Powrotu z piaskowca, mała oaza z turkusowym stawem i palmami, namiot w pasy, karawana z wielbłądem-rekwizytem i skrzynkami owoców; strefa spokoju; tu startuje przelot",
    "pod": [],
@@ -112,16 +112,16 @@
    "id": "kulnica",
    "nazwa": "Rolling Dunes",
    "nazwa_robocza": "Kulnica",
-   "u_od": 1308.71,
-   "u_do": 1361.6,
+   "u_od": 1313.92,
+   "u_do": 1369.32,
    "kolor": "FFD79A",
    "opis": "łagodne wydmy-bezy pod ścianami, kule piasku różnej wielkości, ślady toczenia, trzy kojce z niskich murków z cegieł jak herbatniki; Scarab Rollery",
    "pod": [
     {
      "id": "pierwsze_kule",
      "nazwa": "First Rollers",
-     "u_od": 1308.71,
-     "u_do": 1361.6
+     "u_od": 1313.92,
+     "u_do": 1366.06
     }
    ],
    "strefy": [
@@ -132,16 +132,16 @@
    "id": "wirowisko",
    "nazwa": "Whirl Flats",
    "nazwa_robocza": "Wirowisko",
-   "u_od": 1378.13,
-   "u_do": 1431.02,
+   "u_od": 1385.61,
+   "u_do": 1434.49,
    "kolor": "FBD3DC",
    "opis": "płaska jasna niecka solna z różowymi kryształami soli, kręgi wirów na ziemi, suche krzaczki-kulki; niskie rzędy kryształków 0,8 dzielą trzy kojce (przerwa 24 na środku); Sandwhirle",
    "pod": [
     {
      "id": "rozowa_sol",
      "nazwa": "Pink Salt",
-     "u_od": 1378.13,
-     "u_do": 1431.02
+     "u_od": 1385.61,
+     "u_do": 1434.49
     }
    ],
    "strefy": [
@@ -152,16 +152,16 @@
    "id": "wawoz",
    "nazwa": "Cactus Canyon",
    "nazwa_robocza": "Cierniowy Wąwóz",
-   "u_od": 1444.25,
-   "u_do": 1497.14,
+   "u_od": 1447.52,
+   "u_do": 1499.66,
    "kolor": "F2B8A0",
    "opis": "wąwóz ze ścianami jak warstwowy tort w kulisach, kaktusy-giganty z kulek pod ścianami, wiszący mostek z lin nad wąwozem, latawce; Thorntail Scorpiony (szybkie, mniej naraz)",
    "pod": [
     {
      "id": "wrota_wawozu",
      "nazwa": "Canyon Mouth",
-     "u_od": 1444.25,
-     "u_do": 1497.14
+     "u_od": 1447.52,
+     "u_do": 1499.66
     }
    ],
    "strefy": [
@@ -172,8 +172,8 @@
    "id": "ruiny",
    "nazwa": "Sphinx Ruins",
    "nazwa_robocza": "Leże Sfinksa",
-   "u_od": 1510.36,
-   "u_do": 1593.01,
+   "u_od": 1512.7,
+   "u_do": 1594.16,
    "kolor": "F5D58E",
    "opis": "ruiny świątyni: posadzka z mozaiką słońca, kolumny, połamane posągi kotów, Kapliczka Sfinksa pod lewą ścianą; jeden Sandstone Sphinx (rzadki)",
    "pod": [],
@@ -185,7 +185,7 @@
    "id": "krag",
    "nazwa": "Hourglass Ring",
    "nazwa_robocza": "Krąg Klepsydry",
-   "u_od": 1606.23,
+   "u_od": 1607.2,
    "u_do": 1680.0,
    "kolor": "D9C6F0",
    "opis": "okrągła arena z mozaiką tarczy zegara słonecznego, cztery obeliski z kryształami, Wielka Klepsydra ze złotym piaskiem z boku osi; Hourglass Guardian; za nim brama do Gór",
@@ -202,18 +202,18 @@
     "wejscie",
     "kulnica"
    ],
-   "u_od": 1298.79,
-   "u_do": 1308.71,
+   "u_od": 1304.14,
+   "u_do": 1313.92,
    "otwarcie": [
     -32.0,
     32.0
    ],
-   "wys_w_otwarciu": 1.6,
+   "wys_w_otwarciu": 4.8,
    "wys_reszty": 0,
    "blokuje": false,
    "woda": [
-    1300.45,
-    1307.06
+    1305.77,
+    1312.29
    ],
    "kladka": [
     -6,
@@ -229,18 +229,18 @@
     "kulnica",
     "wirowisko"
    ],
-   "u_od": 1361.6,
-   "u_do": 1378.13,
+   "u_od": 1369.32,
+   "u_do": 1385.61,
    "otwarcie": [
     -32.0,
     32.0
    ],
-   "wys_w_otwarciu": 1.6,
+   "wys_w_otwarciu": 4.8,
    "wys_reszty": 0,
    "blokuje": false,
    "woda": [
-    1364.08,
-    1375.65
+    1371.76,
+    1383.16
    ],
    "kladka": [
     -6,
@@ -256,8 +256,8 @@
     "wirowisko",
     "wawoz"
    ],
-   "u_od": 1431.02,
-   "u_do": 1444.25,
+   "u_od": 1434.49,
+   "u_do": 1447.52,
    "otwarcie": [
     -14.86,
     14.86
@@ -275,8 +275,8 @@
     "wawoz",
     "ruiny"
    ],
-   "u_od": 1497.14,
-   "u_do": 1510.36,
+   "u_od": 1499.66,
+   "u_do": 1512.7,
    "otwarcie": [
     -13.14,
     13.14
@@ -294,8 +294,8 @@
     "ruiny",
     "krag"
    ],
-   "u_od": 1593.01,
-   "u_do": 1606.23,
+   "u_od": 1594.16,
+   "u_do": 1607.2,
    "otwarcie": [
     -13.14,
     13.14
@@ -324,7 +324,7 @@
    "v": 0.0,
    "y": 0,
    "patrz": [
-    1298.79,
+    1300.88,
     0.0
    ],
    "opis": "punkt przybycia „pustynia” z planu Dżungli; twarzą wzdłuż pasa"
@@ -332,7 +332,7 @@
   {
    "id": "jajko",
    "nazwa": "Stanowisko jajka (inkubator Pustyni, Desert Egg)",
-   "u": 1288.88,
+   "u": 1288.66,
    "v": 20.0,
    "y": 0,
    "r": 6,
@@ -390,7 +390,7 @@
    "id": "wejscie",
    "u": [
     1256.0,
-    1298.79
+    1304.14
    ],
    "v": [
     -32.0,
@@ -401,7 +401,7 @@
   {
    "id": "przedbramie",
    "u": [
-    1657.47,
+    1657.71,
     1680.0
    ],
    "v": [
@@ -416,7 +416,7 @@
    "id": "kapliczka_sfinksa",
    "nazwa": "Sphinx Shrine",
    "nazwa_robocza": "Kapliczka Sfinksa",
-   "u": 1576.48,
+   "u": 1577.87,
    "v": -26.86,
    "r": 7,
    "wys": 17,
@@ -425,7 +425,7 @@
   {
    "id": "kot_lewy",
    "nazwa": "Posąg Kota (lewy)",
-   "u": 1599.62,
+   "u": 1600.68,
    "v": -14.86,
    "r": 2.5,
    "wys": 13
@@ -433,7 +433,7 @@
   {
    "id": "kot_prawy",
    "nazwa": "Posąg Kota (prawy)",
-   "u": 1599.62,
+   "u": 1600.68,
    "v": 14.86,
    "r": 2.5,
    "wys": 13
@@ -442,7 +442,7 @@
    "id": "wielka_klepsydra",
    "nazwa": "Great Hourglass",
    "nazwa_robocza": "Wielka Klepsydra",
-   "u": 1657.47,
+   "u": 1657.71,
    "v": 24.29,
    "r": 9,
    "wys": 34,
@@ -454,7 +454,7 @@
    "id": "piramida",
    "nazwa": "Pastel Pyramid",
    "nazwa_robocza": "Pastelowa Piramida",
-   "u": 1465.74,
+   "u": 1468.7,
    "v": -58.0,
    "wys": 48,
    "bok": 32,
@@ -467,10 +467,10 @@
   "odstep_min": 25,
   "blokada_domu": 12,
   "dom_od_wezlow": [
-   9.9,
+   9.8,
    20
   ],
-  "plac_walki_r": 9.9,
+  "plac_walki_r": 9.8,
   "skracanie": "czas = baza / (1 + 0,15 × (gracze w strefie − 1)), najmniej 10 s",
   "skalowanie": "naraz to liczba przy ok. 8 graczach; mniej graczy → mniej (najmniej połowa), więcej → do max",
   "predkosc": {
@@ -604,14 +604,14 @@
    "naraz": 3,
    "max": 4,
    "srodek": [
-    1335.16,
+    1339.99,
     0.0
    ],
    "r": 28,
    "y": 0,
    "pole": [
-    1312.02,
-    1358.3,
+    1317.18,
+    1362.8,
     -30.29,
     30.29
    ],
@@ -619,46 +619,46 @@
     "opis": "nora w piasku pod ścianą ze stosem kul piasku",
     "pts": [
      [
-      1330.2,
+      1335.1,
       -30.29
      ],
      [
-      1340.12,
+      1344.88,
       30.29
      ]
     ]
    },
    "trasa": [
     [
-     1350.03,
+     1354.65,
      0.0
     ],
     [
-     1348.63,
+     1353.27,
      16.14
     ],
     [
-     1335.16,
+     1339.99,
      20.0
     ],
     [
-     1321.69,
+     1326.71,
      16.14
     ],
     [
-     1320.28,
+     1325.32,
      0.0
     ],
     [
-     1321.69,
+     1326.71,
      -16.14
     ],
     [
-     1335.16,
+     1339.99,
      -20.0
     ],
     [
-     1348.63,
+     1353.27,
      -16.14
     ]
    ],
@@ -666,7 +666,7 @@
    "odrodzenie_s": 12,
    "zachowanie": "pcha kulę piasku po pętli, przystaje i poprawia ją łapką; odwraca się do gracza w promieniu 18",
    "grupa": null,
-   "obwod": 120.9,
+   "obwod": 120.1,
    "pojemnosc": 4,
    "scalone_z": [
     "sr1",
@@ -694,14 +694,14 @@
    "naraz": 3,
    "max": 4,
    "srodek": [
-    1404.58,
+    1411.68,
     0.0
    ],
    "r": 28,
    "y": 0,
    "pole": [
-    1381.44,
-    1427.72,
+    1388.87,
+    1434.49,
     -30.29,
     30.29
    ],
@@ -709,46 +709,46 @@
     "opis": "płaski krąg wiru na solnej niecce z kryształkami soli",
     "pts": [
      [
-      1399.62,
+      1406.79,
       -30.29
      ],
      [
-      1409.54,
+      1416.57,
       30.29
      ]
     ]
    },
    "trasa": [
     [
-     1419.45,
+     1426.34,
      0.0
     ],
     [
-     1418.05,
+     1424.96,
      16.14
     ],
     [
-     1404.58,
+     1411.68,
      20.0
     ],
     [
-     1391.11,
+     1398.4,
      16.14
     ],
     [
-     1389.7,
+     1397.01,
      0.0
     ],
     [
-     1391.11,
+     1398.4,
      -16.14
     ],
     [
-     1404.58,
+     1411.68,
      -20.0
     ],
     [
-     1418.05,
+     1424.96,
      -16.14
     ]
    ],
@@ -756,7 +756,7 @@
    "odrodzenie_s": 15,
    "zachowanie": "sunie po solnej niecce przechylony w stronę ruchu, zostawia smugę piasku, przystaje i wiruje",
    "grupa": null,
-   "obwod": 120.9,
+   "obwod": 120.1,
    "pojemnosc": 4,
    "scalone_z": [
     "sw1",
@@ -784,14 +784,14 @@
    "naraz": 3,
    "max": 4,
    "srodek": [
-    1470.69,
+    1473.59,
     0.0
    ],
    "r": 28,
    "y": 0,
    "pole": [
-    1447.55,
-    1493.83,
+    1450.78,
+    1496.4,
     -30.29,
     30.29
    ],
@@ -799,46 +799,46 @@
     "opis": "nora pod płaską skałą-plackiem z kaktusem-kulką",
     "pts": [
      [
-      1465.74,
+      1468.7,
       -30.29
      ],
      [
-      1475.65,
+      1478.48,
       30.29
      ]
     ]
    },
    "trasa": [
     [
-     1485.57,
+     1488.26,
      0.0
     ],
     [
-     1484.17,
+     1486.87,
      16.14
     ],
     [
-     1470.69,
+     1473.59,
      20.0
     ],
     [
-     1457.22,
+     1460.31,
      16.14
     ],
     [
-     1455.82,
+     1458.93,
      0.0
     ],
     [
-     1457.22,
+     1460.31,
      -16.14
     ],
     [
-     1470.69,
+     1473.59,
      -20.0
     ],
     [
-     1484.17,
+     1486.87,
      -16.14
     ]
    ],
@@ -846,7 +846,7 @@
    "odrodzenie_s": 18,
    "zachowanie": "biega szybko po wąwozie, przystaje i kłapie szczypcami, kołysze ogonem",
    "grupa": null,
-   "obwod": 120.9,
+   "obwod": 120.1,
    "pojemnosc": 4,
    "scalone_z": [
     "ts1",
@@ -874,14 +874,14 @@
    "naraz": 1,
    "max": 1,
    "srodek": [
-    1551.69,
+    1553.43,
     0.0
    ],
    "r": 29,
    "y": 0,
    "pole": [
-    1513.67,
-    1589.7,
+    1515.96,
+    1590.9,
     -30.29,
     30.29
    ],
@@ -889,34 +889,34 @@
     "opis": "Kapliczka Sfinksa pod lewą ścianą (cokół, na którym siedzi jako posąg)",
     "pts": [
      [
-      1556.64,
+      1558.32,
       -30.29
      ]
     ]
    },
    "trasa": [
     [
-     1571.52,
+     1572.98,
      0.0
     ],
     [
-     1561.52,
+     1563.12,
      14.86
     ],
     [
-     1541.85,
+     1543.74,
      14.86
     ],
     [
-     1531.85,
+     1533.88,
      0.0
     ],
     [
-     1541.85,
+     1543.74,
      -14.86
     ],
     [
-     1561.52,
+     1563.12,
      -14.86
     ]
    ],
@@ -924,7 +924,7 @@
    "odrodzenie_s": 150,
    "zachowanie": "siedzi jak posąg na cokole, co jakiś czas przeciąga się i obchodzi ruiny ciężkim kocim krokiem; przy graczu w promieniu 25 mruga kryształowym okiem",
    "grupa": null,
-   "obwod": 111.0,
+   "obwod": 110.1,
    "pojemnosc": 4,
    "odrodzenie_stale": true,
    "uwaga": "rzadki: jeden naraz, stałe odrodzenie (jak Leśny Troll, Ropucha, Pancernik)"
@@ -938,7 +938,7 @@
   "poziom_rowny": 44,
   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
   "miejsce": [
-   1629.37,
+   1630.01,
    0.0
   ],
   "y": 0.3,
@@ -946,7 +946,7 @@
   "patrzy": "w stronę wejścia (−u, czyli −X świata)",
   "arena": {
    "srodek": [
-    1634.33,
+    1634.9,
     0.0
    ],
    "r": 26,
@@ -964,7 +964,7 @@
  },
  "przelot_kamery": {
   "kiedy": "pierwsze wejście gracza do Pustyni (D-077); flaga na gracza; przy kolejnych wejściach brak",
-  "czas_s": 10.17,
+  "czas_s": 10.0,
   "punkty": [
    {
     "t": 0.0,
@@ -974,135 +974,135 @@
      26
     ],
     "patrz": [
-     1303.75,
+     1309.03,
      0.0,
      4
     ],
     "pokazuje": "start nad plecami gracza, przed bramą Dżungli"
    },
    {
-    "t": 0.83,
+    "t": 0.81,
     "poz": [
-     1298.79,
+     1299.25,
      11.43,
      28
     ],
     "patrz": [
-     1361.6,
+     1366.06,
      0.0,
      2
     ],
     "pokazuje": "Oaza Przybycia: inkubator, staw, Kanał Oazy"
    },
    {
-    "t": 1.87,
+    "t": 1.83,
     "poz": [
-     1361.6,
+     1366.06,
      -14.86,
      25
     ],
     "patrz": [
-     1361.6,
+     1366.06,
      0.0,
      2
     ],
     "pokazuje": "Rolling Dunes i Balon Karawany"
    },
    {
-    "t": 2.98,
+    "t": 2.91,
     "poz": [
-     1388.05,
+     1395.38,
      9.71,
      25
     ],
     "patrz": [
-     1431.02,
+     1434.49,
      0.0,
      3
     ],
     "pokazuje": "Solny Bród i Whirl Flats z Iglicą Soli"
    },
    {
-    "t": 4.22,
+    "t": 4.13,
     "poz": [
-     1431.02,
+     1434.49,
      -11.43,
      23
     ],
     "patrz": [
-     1497.14,
+     1499.66,
      0.0,
      3
     ],
     "pokazuje": "Skalny Łuk i Cactus Canyon"
    },
    {
-    "t": 5.61,
+    "t": 5.48,
     "poz": [
-     1497.14,
+     1499.66,
      9.71,
      21
     ],
     "patrz": [
-     1551.69,
+     1553.43,
      -6.0,
      6
     ],
     "pokazuje": "Schody Świątyni i Sphinx Ruins"
    },
    {
-    "t": 6.65,
+    "t": 6.5,
     "poz": [
-     1589.7,
+     1590.9,
      0.0,
      14
     ],
     "patrz": [
-     1629.37,
+     1630.01,
      0.0,
      8
     ],
     "pokazuje": "Brama Kotów, kamera zniża się"
    },
    {
-    "t": 7.27,
+    "t": 7.1,
     "poz": [
-     1607.88,
+     1608.83,
      0.0,
      11
     ],
     "patrz": [
-     1629.37,
+     1630.01,
      0.0,
      7
     ],
     "pokazuje": "Hourglass Guardian w kadrze — zatrzymanie"
    },
    {
-    "t": 10.17,
+    "t": 10.0,
     "poz": [
-     1607.88,
+     1608.83,
      0.0,
      11
     ],
     "patrz": [
-     1629.37,
+     1630.01,
      0.0,
      7
     ],
     "pokazuje": "Strażnik przekręca klepsydrę i ryczy, potem cięcie do gracza"
    }
   ],
-  "ryk_od_s": 7.47,
-  "zatrzymanie_od_s": 7.27,
+  "ryk_od_s": 7.3,
+  "zatrzymanie_od_s": 7.1,
   "potem": "zaciemnienie 0,5 s i powrót kamery za plecy gracza w punkcie przybycia",
   "ruch": "krzywa Catmull-Rom jak w lesie (swiat/biom_las/pas/sprawdz_plan.krzywa_kamery)",
-  "streaming": "przed startem serwer prosi o wczytanie okolic u = 1362, 1431, 1507, 1629",
+  "streaming": "przed startem serwer prosi o wczytanie okolic u = 1366, 1434, 1509, 1630",
   "streaming_u": [
-   1362,
-   1431,
-   1507,
-   1629
+   1366,
+   1434,
+   1509,
+   1630
   ]
  },
  "punkty_przybycia": [
@@ -1123,7 +1123,7 @@
    "v": 0.0,
    "y": 0,
    "patrz": [
-    1298.79,
+    1300.88,
     0.0
    ],
    "kamera_opada_z_wys": 60,
@@ -1133,11 +1133,11 @@
   {
    "id": "pustynia_arena",
    "nazwa": "Pustynia — przed Kręgiem Klepsydry (opcja)",
-   "u": 1599.62,
+   "u": 1600.68,
    "v": 0.0,
    "y": 0,
    "patrz": [
-    1629.37,
+    1630.01,
     0.0
    ],
    "kamera_opada_z_wys": 60,
@@ -1274,21 +1274,21 @@
   "dlugosc_s": 25,
   "szerokosc_s": 4,
   "bieg_st_s": 16,
-  "wspolczynnik_wzdluz": 0.8264,
+  "wspolczynnik_wzdluz": 0.8147,
   "wspolczynnik_w_poprzek": 0.8571,
   "rdzen_v_st": 8.0,
   "zostawione_odcinki_u": [
    [
     2814.0,
-    2864.0
+    2865.0
    ],
    [
-    2884.0,
+    2878.0,
     2960.0
    ],
    [
-    3088.0,
-    3172.0
+    3084.0,
+    3168.0
    ],
    [
     3300.0,
@@ -1309,11 +1309,12 @@
   ],
   "uwagi": [
    "dalsze biomy bez map: po 420 st każdy, pierwszy (gory) od u 1680.0",
-   "sr1: max 5 → 4 (pętla 120.9 st)",
-   "sw1: max 5 → 4 (pętla 120.9 st)",
-   "przelot: tor 851 → 367 st, lot 10.5 → 7.3 s, całość 10.2 s",
-   "zasady: plac walki r 9.9, domy 9.9–20 st od węzłów (ściśnięcie 0.826)",
-   "drobiazgi przy placach walki, otwarciach i pętlach: odsunięte 8, usunięte 0 (0 brył)"
+   "sr1: max 5 → 4 (pętla 120.1 st)",
+   "sw1: max 5 → 4 (pętla 120.1 st)",
+   "przelot: tor 851 → 368 st, lot 10.5 → 7.1 s, całość 10.0 s",
+   "zasady: plac walki r 9.8, domy 9.8–20 st od węzłów (ściśnięcie 0.815)",
+   "drobiazgi przy placach walki, otwarciach i pętlach: odsunięte 5, usunięte 0 (0 brył)",
+   "płaszczyzny gruntu rozsunięte: 343 części, najwięcej o 0.40 st"
   ],
   "przybycie_do_bramy_st": 400.0
  }

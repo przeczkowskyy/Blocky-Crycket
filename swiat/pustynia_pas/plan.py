@@ -155,12 +155,12 @@ def zbuduj(plan_dzungli=None):
     ]
     przejscia = [
         {"id": "kanal_oazy", "nazwa": "Oasis Canal", "nazwa_robocza": "Kanał Oazy", "miedzy": ["wejscie", "kulnica"],
-         "u_od": 1004 + D, "u_do": 1016 + D, "otwarcie": [-36, 36], "wys_w_otwarciu": 1.6, "wys_reszty": 0, "blokuje": False,
+         "u_od": 1004 + D, "u_do": 1016 + D, "otwarcie": [-36, 36], "wys_w_otwarciu": 4.8, "wys_reszty": 0, "blokuje": False,
          "woda": [1006 + D, 1014 + D], "kladka": [-6, 6],
          "opis": "płytki turkusowy kanał oazy w poprzek pasa (woda bez kolizji, przejdzie się wszędzie) z brzegami z kafli, "
                  "kładka z desek 12 szer. na osi"},
         {"id": "solny_brod", "nazwa": "Salt Ford", "nazwa_robocza": "Solny Bród", "miedzy": ["kulnica", "wirowisko"],
-         "u_od": 1208 + D, "u_do": 1228 + D, "otwarcie": [-36, 36], "wys_w_otwarciu": 1.6, "wys_reszty": 0, "blokuje": False,
+         "u_od": 1208 + D, "u_do": 1228 + D, "otwarcie": [-36, 36], "wys_w_otwarciu": 4.8, "wys_reszty": 0, "blokuje": False,
          "woda": [1211 + D, 1225 + D], "kladka": [-6, 6],
          "opis": "szersza różowa solanka (bez kolizji) z białą skorupą soli na brzegach, kryształy soli w kulisach; mostek "
                  "z płyt piaskowca 12 z murkiem do 1,4"},

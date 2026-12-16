@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 późny wieczór · Claude Code u Pawła (Pustynia: poprawki mapy po spacerze, szkice potworów i jajka)
+- **Paweł (głosowo, po spacerze w Studio):** prześwitujące tekstury na piasku i na moście, mostki wyżej nad wodą jak w Lesie, druga strefa „cukierkowa” niejasna, wielbłąd z wózkiem „jak klocki nawalone na siebie”, puste miejsca po bokach startu, muzyka krainy; osobny agent: jajko i modele potworów, na razie szkice bez kredytów.
+- **W Studio (bez publikacji, kraina zamknięta):** warstwy gruntu nie leżą już na tej samej wysokości (migotanie), dwie prawdziwe wody z wypukłymi mostkami, Whirl Flats to teraz pole różowych kryształów (bez panwi, kałuż i kul), nowy wielbłąd z dwukołowym wozem, Oaza zabudowana z obu stron, liście Dżungli za bramą usunięte (322 części). Mapa ma 6 298 części.
+- **Sprawdzone:** kontrola mapy 0 błędów; próba w grze: kot przechodzi oba mostki bez skoku i sam wychodzi z wody. Telefonu nie mierzyliśmy.
+- **Muzyka:** strefa „pustynia” podpięta, na razie gra zastępczo muzyka Lasu. Własny utwór (`muzyka_08_pustynia_petla`, z 16.11) czeka na „tak” Pawła przed wgraniem.
+- **Szkice do oceny (pytanie 241):** pięć potworów i jajko w dwóch wariantach, `swiat/pustynia_potwory/podglad/`.
+- **Pliki:** `swiat/pustynia_pas/`, `swiat/pustynia_potwory/` (nowy), `swiat/biomy/` (`migotanie.py`, `rozwarstwienie.py`, `przycinarka.py`), `swiat/dzwiek_gra/`. Notatki: [[Pustynia — plan krainy (propozycja)]], [[Zadania]], [[Pytania otwarte]] 241.
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: poradnik bez „za darmo”, start przy królu, plansza petów sama, król przy portalu, pasek GOAL)
 - **Karol (uwagi z gry, D-292):** „W poradniku jednak nic nie powinno być za darmo”: Rybki na start tyle, ile kosztują kroki, a do końca poradnika bez sprzedaży, handlu i wydawania poza krokami. Tutorial ma ruszać dopiero przy królu. Plansza petów ma iść bez NEXT. Po pierwszym bossie król wraca i pokazuje gniazdo portalu. Pasek GOAL ma być czytelniejszy.
 - **W grze (Studio, bez publikacji):**

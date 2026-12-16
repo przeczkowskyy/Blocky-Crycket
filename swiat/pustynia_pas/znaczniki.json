@@ -175,7 +175,7 @@
     -36,
     36
    ],
-   "wys_w_otwarciu": 1.6
+   "wys_w_otwarciu": 4.8
   },
   {
    "id": "solny_brod",
@@ -188,7 +188,7 @@
     -36,
     36
    ],
-   "wys_w_otwarciu": 1.6
+   "wys_w_otwarciu": 4.8
   },
   {
    "id": "skalny_luk",
@@ -2517,7 +2517,6 @@
    "Kulisy/Lewa/O_12",
    "Kulisy/Lewa/O_13",
    "Kulisy/Lewa/O_14",
-   "Kulisy/Lewa/O_15",
    "Kulisy/Prawa/O_00",
    "Kulisy/Prawa/O_01",
    "Kulisy/Prawa/O_02",
@@ -2533,6 +2532,7 @@
    "Kulisy/Prawa/O_12",
    "Kulisy/Prawa/O_13",
    "Kulisy/Prawa/O_14",
+   "Kulisy/Prawa/O_15",
    "Tlo/Lewa/O_00",
    "Tlo/Lewa/O_01",
    "Tlo/Lewa/O_02",
@@ -2540,6 +2540,7 @@
    "Tlo/Lewa/O_04",
    "Tlo/Lewa/O_05",
    "Tlo/Lewa/O_06",
+   "Tlo/Lewa/O_07",
    "Tlo/Lewa/O_08",
    "Tlo/Lewa/O_09",
    "Tlo/Lewa/O_10",
@@ -2547,6 +2548,7 @@
    "Tlo/Lewa/O_12",
    "Tlo/Lewa/O_13",
    "Tlo/Lewa/O_14",
+   "Tlo/Prawa/O_00",
    "Tlo/Prawa/O_01",
    "Tlo/Prawa/O_02",
    "Tlo/Prawa/O_03",
@@ -2565,39 +2567,40 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 10459,
+  "czesci": 11510,
   "na_odcinek": {
-   "Cactus Canyon": 2334,
-   "Arrival Oasis": 662,
-   "Rolling Dunes": 2020,
-   "Whirl Flats": 2050,
-   "Skalny Łuk": 165,
-   "Sphinx Ruins": 1146,
-   "Hourglass Ring": 836,
-   "przedbramie i Gate to the Peaks": 368,
-   "zapowiedź Gór (u 3756–3786)": 221,
-   "Kanał Oazy": 171,
-   "Solny Bród": 179,
-   "Schody Świątyni": 120,
-   "Brama Kotów": 187
+   "Arrival Oasis": 1060,
+   "Rolling Dunes": 2140,
+   "Cactus Canyon": 2297,
+   "Kanał Oazy": 229,
+   "Solny Bród": 232,
+   "Whirl Flats": 2613,
+   "Skalny Łuk": 141,
+   "Sphinx Ruins": 1104,
+   "Hourglass Ring": 817,
+   "przedbramie i Gate to the Peaks": 367,
+   "zapowiedź Gór (u 3756–3786)": 207,
+   "za bramą Dżungli (u 2816–2820)": 1,
+   "Schody Świątyni": 139,
+   "Brama Kotów": 163
   },
   "na_grupe": {
-   "Teren": 758,
-   "Przejscia": 481,
-   "Wejscie": 205,
-   "Punkty": 347,
+   "Teren": 652,
+   "Przejscia": 695,
+   "Wejscie": 378,
+   "Punkty": 322,
    "Arena": 116,
    "BramaGor": 102,
-   "Sciezka": 534,
+   "Sciezka": 512,
    "Kojce": 247,
-   "Domy": 167,
-   "Zagrody": 1298,
+   "Domy": 197,
+   "Zagrody": 1530,
    "Przedbramie": 38,
-   "ZapowiedzGor": 99,
-   "Tlo": 645,
-   "Kulisy": 3377,
-   "Ozdoby": 1292,
-   "Detale": 753
+   "ZapowiedzGor": 105,
+   "Tlo": 682,
+   "Kulisy": 3854,
+   "Ozdoby": 1249,
+   "Detale": 831
   }
  }
 }

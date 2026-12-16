@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "0ca267d61049",
+	skrot = "c1426989b6fa",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -459,7 +459,34 @@ return {
 				},
 				kontener = "DzunglaPas",
 				prostokaty = {
-					{ 1963.92, 2386.0, -784.0, -616.0 },
+					{ 1963.92, 2383.78, -784.0, -616.0 },
+				},
+			},
+			pustynia = {
+				glosnosc = 0.8,
+				podpiete = true,
+				utwory = {
+					{
+						nazwa = "muzyka_08_pustynia_petla",
+						id = 0,
+					},
+				},
+				zastepcze = {
+					glosnosc = 0.7,
+					utwory = {
+						{
+							nazwa = "muzyka_05_las_a_petla",
+							id = 70497074484606,
+						},
+						{
+							nazwa = "muzyka_05_las_b_petla",
+							id = 106582652985449,
+						},
+					},
+				},
+				kontener = "PustyniaPasSzkic",
+				prostokaty = {
+					{ 2356.5, 2806.0, -784.0, -616.0 },
 				},
 			},
 			menu = {

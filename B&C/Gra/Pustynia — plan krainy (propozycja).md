@@ -350,10 +350,19 @@ Razem ok. 2–3 tygodnie pracy agentów, z czego najwięcej zajmują modele. Pas
 *Stan na 16.12.2026, agent Pawła. Mapa stoi w Studio na polecenie Pawła („może spróbujmy zacząć w Studio budowę, najwyżej potem będziemy poprawiać”), bez potworów i bez wejścia dla graczy. Status notatki zostaje `propozycja`.*
 
 **W Studio od 16.12.2026:**
-- `Workspace/PustyniaPasSzkic` — krótka mapa (5 361 części, 25 s biegu), `Workspace/PustyniaPasTlo` — dalekie tło (418 części: mesy, piramidy, wydmy, góry ze śniegiem za bramą). Zdjęcie: `swiat/pustynia_pas/podglad/studio_16_12.jpg`.
+- `Workspace/PustyniaPasSzkic` — krótka mapa (6 298 części, 25 s biegu), `Workspace/PustyniaPasTlo` — dalekie tło (418 części: mesy, piramidy, wydmy, góry ze śniegiem za bramą). Zdjęcie: `swiat/pustynia_pas/podglad/studio_16_12.jpg`.
 - **Nazwa robocza kontenera jest celowa.** Serwer Dżungli na widok `PustyniaPas` usuwa ścianę „wkrótce” i wpuszcza graczy. Nazwa wraca do `PustyniaPas` razem z warstwą gry (`PustyniaPasGra`).
 - **Kolory:** oświetlenie gry wybiela pastele, więc generator na końcu dosyca kolory (`kolor_pod_swiatlo`).
 - Zapowiedź Pustyni z końca Dżungli i grupa `Koniec` jej tła są usunięte.
+
+**Poprawki po spacerze Pawła (16.12.2026, wieczór):**
+- **Whirl Flats = pole różowych kryształów** na jasnym różowym piasku. Błękitne panwie, kałuże, kule i pęknięcia z opisów niżej już nie istnieją.
+- **Woda i mostki:** kanał za Oazą i bród przed kryształami mają prawdziwe koryto, nad nimi wypukłe mostki z poręczą (szczyt 2,1). Z wody wychodzi się bez skoku.
+- **Oaza:** nowy wielbłąd z wozem, staw z 7 palmami, pasiasty namiot, zabudowane oba boki; resztki Dżungli za bramą usunięte.
+- **Migotanie:** warstwy gruntu co 0,05; pilnuje tego `swiat/biomy/migotanie.py`.
+- **Muzyka:** strefa podpięta, własny utwór czeka na zgodę na wgranie.
+- **Szkice potworów i jajka:** `swiat/pustynia_potwory/podglad/`, [[Pytania otwarte]] 241.
+- Zdjęcie z gry: `swiat/pustynia_pas/podglad/gra_16_12_poprawki.jpg`.
 
 - **Co jest:** pakiet `swiat/pustynia_pas/` (plan, generator, kontrola, podglądy) zrobiony na wzór Dżungli-pasa. Układ to Dżungla przesunięta o 940 st (u 2814–3760), więc przycinarka Karola może go skrócić tak samo jak poprzednie krainy.
 - **Liczby:** 10 369 części (Dżungla 9 305; szkic 9 348, po rundzie 1 poprawek 9 441), kontrola 0 błędów i 1 ostrzeżenie (wymiary potworów to szacunek, bo modeli jeszcze nie ma). Próba skrócenia w pamięci dała 5 313 części i 25 s biegu od przybycia do bramy.
