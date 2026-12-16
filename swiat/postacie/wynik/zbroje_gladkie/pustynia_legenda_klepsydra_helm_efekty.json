@@ -1,0 +1,25 @@
+{
+ "id": "pustynia_legenda_klepsydra_helm",
+ "nazwa": "Hełm z Koroną Promieni",
+ "set": "Strażnik Klepsydry",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "FFF1B8",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.42,
+    1.1565762845849803
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Piasek": {
+   "neon": "FFC94A",
+   "puls": 0.8
+  }
+ }
+}

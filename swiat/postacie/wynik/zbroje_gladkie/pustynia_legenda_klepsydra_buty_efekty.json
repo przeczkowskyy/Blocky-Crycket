@@ -1,0 +1,27 @@
+{
+ "id": "pustynia_legenda_klepsydra_buty",
+ "nazwa": "Buty-Kolumny",
+ "set": "Strażnik Klepsydry",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "FFF1B8",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

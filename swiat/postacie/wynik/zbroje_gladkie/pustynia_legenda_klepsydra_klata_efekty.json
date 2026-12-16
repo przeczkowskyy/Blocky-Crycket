@@ -1,0 +1,25 @@
+{
+ "id": "pustynia_legenda_klepsydra_klata",
+ "nazwa": "Kirys z Głazów-Makaroników",
+ "set": "Strażnik Klepsydry",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "FFF1B8",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.38,
+    0.9277267339895181
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Piasek": {
+   "neon": "FFC94A",
+   "puls": 0.6
+  }
+ }
+}

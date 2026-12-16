@@ -1,0 +1,1138 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L3",
+    "pustynia_legenda_klepsydra_helm/Helm",
+    0.106
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P3",
+    "pustynia_legenda_klepsydra_helm/Helm",
+    0.106
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Prega reka 1",
+    0.217,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.184,
+    "idle:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Glowa",
+    0.183,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Prega reka 0",
+    0.167,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.153,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.115,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.094,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 0",
+    0.087,
+    "atak:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.079,
+    "idle:39"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Naramiennik",
+    "Head/Prega bok L2",
+    0.071,
+    "spadanie:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.07,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Naramiennik (P)",
+    "Head/Prega bok P2",
+    0.068,
+    "bieg:9"
+   ]
+  ],
+  "polbog": [
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.184,
+    "idle:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Glowa",
+    0.183,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.115,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.094,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.07,
+    "skok:0"
+   ]
+  ],
+  "goblin": [
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.204,
+    "bieg:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.193,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Glowa",
+    0.183,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.182,
+    "idle:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.174,
+    "idle:24"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.154,
+    "atak:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Naramiennik",
+    "Head/Lata bok L1",
+    0.149,
+    "spadanie:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Naramiennik (P)",
+    "Head/Lata bok P1",
+    0.14,
+    "atak:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.119,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.103,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon b",
+    0.101,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon c",
+    0.081,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.071,
+    "skok:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.07,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon c",
+    0.061,
+    "atak:21"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.206,
+    "atak:24"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.194,
+    "idle:51"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Glowa",
+    0.183,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.117,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.113,
+    "skok:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.103,
+    "chod:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Plomyk",
+    0.101,
+    "atak:24"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.099,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.095,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.086,
+    "atak:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftLowerArm/Runa 0",
+    0.08,
+    "atak:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.078,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.07,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Plomyk",
+    0.069,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.065,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.062,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.061,
+    "atak:21"
+   ]
+  ],
+  "elf": [
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.209,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Glowa",
+    0.183,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.172,
+    "idle:27"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.153,
+    "chod:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Kita czubek",
+    0.135,
+    "idle:42"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.133,
+    "idle:48"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.126,
+    "idle:39"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Kita",
+    0.11,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.095,
+    "chod:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.091,
+    "chod:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Kita",
+    0.088,
+    "bieg:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Kita czubek",
+    0.078,
+    "skok:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.07,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "Tail/Ogon nasada",
+    0.069,
+    "chod:6"
+   ]
+  ],
+  "ork": [
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.184,
+    "idle:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "Head/Glowa",
+    0.183,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.115,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.094,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.079,
+    "idle:39"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.07,
+    "skok:0"
+   ]
+  ],
+  "demon": [
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.2,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.164,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.14,
+    "atak:6"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.101,
+    "chod:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_helm/Helm",
+    "RightUpperArm/Rekaw",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "pustynia_legenda_klepsydra_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Naramiennik (P)",
+    "Head/Prega bok P2",
+    0.078,
+    "idle:9"
+   ],
+   [
+    "pustynia_legenda_klepsydra_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.072,
+    "atak:12"
+   ],
+   [
+    "pustynia_legenda_klepsydra_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.068,
+    "atak:21"
+   ],
+   [
+    "pustynia_legenda_klepsydra_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.062,
+    "chod:3"
+   ]
+  ]
+ },
+ "ruchome": {}
+}

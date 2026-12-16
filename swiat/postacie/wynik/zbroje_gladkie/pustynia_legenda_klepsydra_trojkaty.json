@@ -1,0 +1,23 @@
+{
+ "pustynia_legenda_klepsydra_helm": {
+  "Helm": 3700,
+  "Swiec_Piasek": 16
+ },
+ "pustynia_legenda_klepsydra_klata": {
+  "Klata": 4894,
+  "Swiec_Piasek": 238,
+  "Naramiennik": 936
+ },
+ "pustynia_legenda_klepsydra_rekawice": {
+  "Rekawica": 2034,
+  "Swiec_Piasek": 16
+ },
+ "pustynia_legenda_klepsydra_pas": {
+  "Pas": 2358,
+  "Swiec_Piasek": 48
+ },
+ "pustynia_legenda_klepsydra_buty": {
+  "But_Golen": 2364,
+  "But_Stopa": 640
+ }
+}

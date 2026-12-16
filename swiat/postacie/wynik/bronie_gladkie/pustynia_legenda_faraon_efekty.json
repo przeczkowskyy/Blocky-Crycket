@@ -1,0 +1,81 @@
+{
+ "id": "pustynia_legenda_faraon",
+ "nazwa": "Berło Kociego Faraona",
+ "set": "Insygnia Kociego Faraona",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFD54A",
+ "kolor_efektu2": "5CF2E6",
+ "efekty": "aura,puls,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    1.08,
+    -0.104
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek tarczy słońca za kocią głową; początek promieni czaru"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.08,
+    -0.104
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "złote drobinki wokół tarczy słońca (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.48,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: szyjka pod głową (zapas)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    1.64,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: nad tarczą słońca (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Slonce": {
+   "neon": "FFD54A",
+   "puls": 0.7
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

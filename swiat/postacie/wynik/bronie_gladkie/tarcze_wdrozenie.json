@@ -2883,5 +2883,198 @@
    "czysto": true
   },
   "odbiega_od_ikony": "pola bez desek (gładkie plamy koloru); 10 nitów na brzegu"
+ },
+ "zegar_sloneczny": {
+  "id": "tarcza_zegar_sloneczny",
+  "nazwa": "Tarcza Zegara Słonecznego",
+  "zestaw": "Strażnik Klepsydry",
+  "kraina": "pustynia",
+  "rzadkosc": "legendarna",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": null,
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny_efekty.json",
+  "siatki": {
+   "tarcza_zegar_sloneczny": 3116,
+   "Swiec_Piasek": 488
+  },
+  "trojkaty": 3604,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.41,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.592,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.242,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.528,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 17,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.704,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.056,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.391,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.372,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.534,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.323,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.133,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 28,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.348,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.316,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.068,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.504,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.594,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.242,
+   "odstep_miecza": null,
+   "ziemia": 0.528,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "pęknięcia piaskowca jako płaskie ciemniejsze plamy; wskazówka jako złoty klin stojący na licu"
  }
 }

@@ -48,5 +48,9 @@
  },
  "giermka": {
   "tarcza_giermka": 3616
+ },
+ "zegar_sloneczny": {
+  "tarcza_zegar_sloneczny": 3116,
+  "Swiec_Piasek": 488
  }
 }

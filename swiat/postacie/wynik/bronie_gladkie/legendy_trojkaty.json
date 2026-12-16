@@ -61,5 +61,18 @@
  "las_epik_szlam": {
   "las_epik_szlam": 2780,
   "Swiec_Ametyst": 1504
+ },
+ "pustynia_legenda_klepsydra": {
+  "pustynia_legenda_klepsydra": 3980,
+  "Swiec_Piasek": 672
+ },
+ "pustynia_legenda_sfinks": {
+  "pustynia_legenda_sfinks": 3624,
+  "Swiec_Turkus": 880,
+  "Cieciwa": 144
+ },
+ "pustynia_legenda_faraon": {
+  "pustynia_legenda_faraon": 2080,
+  "Swiec_Slonce": 1296
  }
 }
