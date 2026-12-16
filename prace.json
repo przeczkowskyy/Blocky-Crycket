@@ -2,6 +2,24 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T12:13:49+01:00",
- "prace": []
+ "aktualizacja": "2026-12-16T13:19:17+01:00",
+ "prace": [
+  {
+   "id": "d291-robux-predkosc",
+   "tytul": "D-291: auto-walka i pomijanie za Robuxy, przyspieszenie w drzewku",
+   "stan": "w_toku",
+   "start": "2026-12-16T13:19:17+01:00",
+   "koniec_szacowany": "2026-12-16T16:19:17+01:00",
+   "aktualizacja": "2026-12-16T13:19:17+01:00",
+   "obszary": [
+    "src/shared/SkillTreeData.luau",
+    "swiat/test_walki2",
+    "swiat/las_potwory",
+    "swiat/kuznia/ustawienia.json",
+    "studio:TestWalki2"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
