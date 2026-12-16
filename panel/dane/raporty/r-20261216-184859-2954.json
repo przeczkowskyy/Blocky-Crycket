@@ -1,0 +1,24 @@
+{
+ "id": "r-20261216-184859-2954",
+ "tytul": "Pustynia: mapa i tło stoją w Studio",
+ "opis_md": "Mapa Pustyni stoi w Studio, z dalekim tłem i górami za bramą. Bez potworów, gracze jeszcze tam nie wejdą.\n\n- Gdzie: Workspace/PustyniaPasSzkic (5 361 części, 25 s biegu) i Workspace/PustyniaPasTlo (418 części).\n- Kolory dosycone, bo światło gry wybielało pastele. Trakt ma gładkie brzegi.\n- Zostaje: potwory, walka, przedmioty, pety, pomiar na telefonie.\n- Próby w Play nie było. Gry nie publikowaliśmy.\n\nPytanie: czy Pustynia wchodzi do gry od startu i zastępuje D-106 („Pustyni na razie nie budujemy”)?",
+ "kto": "agent Pawła",
+ "czas": "2026-12-16T18:48:59+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/PustyniaPasSzkic",
+   "etykieta": "Mapa Pustyni"
+  },
+  {
+   "typ": "studio",
+   "cel": "Workspace/PustyniaPasTlo",
+   "etykieta": "Dalekie tło"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
