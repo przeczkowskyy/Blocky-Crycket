@@ -1,0 +1,19 @@
+{
+ "id": "r-20261216-121318-d020",
+ "tytul": "Strażnik Gaju: zbroja w wersji 2 (przed i po)",
+ "opis_md": "Zbroja pilota Strażnika Gaju przebudowana, bo w wersji 1 odstawała od przyjętych legend Bagna i Dżungli. Miecz bez zmian.\n\n**Co się zmieniło (u góry „przed”, niżej „po”):**\n- **Hełm:** ciemniejsze złoto w trzech tonach, wyższa kopuła ze szwami, grzebień przez środek, szyja z zachodzących płyt, opaska z nitami, szmaragd z runą w złotej oprawie, poroże z liśćmi, duże liście na skroniach.\n- **Klata:** wypukłe żebra kory, lamówka i kępki mchu, serce ze szmaragdem w złocie; naramiennik z rowkami kory, plastrem drewna i liśćmi.\n- **Rękawice:** żebra na grzbiecie dłoni, mankiet z mchu, trzy szmaragdy na kłykciach, szmaragd w złocie.\n- **Pas:** dwa splecione korzenie i duży żołądź z liśćmi zamiast płaskiej deski.\n- **Buty:** sześć żeber kory, pierścień mchu, osiem liści w mankiecie.\n\n**Sprawdzone:** 7 ras kota bez przebić w spoczynku, w ruchu najwyżej 0,22 (tak samo jak przyjęte legendy). Nowe siatki wgrane i podmienione w grze pod tymi samymi przedmiotami; próba Play zbroi bez błędów. Gry nie publikowaliśmy.\n\n**Uczciwie:** skorupa hełmu nadal ma kształt zbliżony do pudełka, bo głowa kota jest sześcienna — tak samo jest u Króla Topieli i Pancernika.\n\nJeśli wygląd jest OK, można ruszać z resztą serii Lasu (2 legendy, 3 sety epickie) i epickimi zbrojami Dżungli.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T12:13:18+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Strażnik Gaju"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
