@@ -1193,7 +1193,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(opis["statystyki"]["sila"], bez["statystyki"]["sila"] + kowal_x["statystyki"]["Strength"])
         self.assertEqual(kowal_x["statystyki"]["Strength"], 10)
         self.assertEqual(opis["pet"], {"sila": 0.1})
-        self.assertEqual(opis["premie"], {"cios_zwykly": 0.108}, "Seria to pasywka Zwiadowcy — Wojownik jej nie dostaje")
+        self.assertEqual(opis["premie"], {"cios_zwykly": 0.13}, "Seria to pasywka Zwiadowcy — Wojownik jej nie dostaje")
         silnik.sprawdz_postac(opis, "gracz")
         cz = self.mody("czytaj")
         self.assertEqual((cz["ok"], cz["zrodla"], cz["bron"], cz["lup"]["zloto"]), (True, ["kowal", "pety"], 15, 0.2))  # D-272: broń kowala 6 × 2,5

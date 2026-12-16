@@ -107,7 +107,7 @@ return {
 	},
 	pasywki_silnika = {
 		bitewny_rytm = { klasa = "wojownik", modyfikatory = { zysk_many = 0.1, mana_startowa = 15 }, rodzaj = "umiejetnosc" },
-		furia = { klasa = "wojownik", modyfikatory = { cios_zwykly = 0.108 }, rodzaj = "umiejetnosc" },
+		furia = { klasa = "wojownik", modyfikatory = { cios_zwykly = 0.13 }, rodzaj = "umiejetnosc" },
 		kolos = { klasa = "wojownik", modyfikatory = { zycie = 0.04, cios = 0.02 }, rodzaj = "umiejetnosc" },
 		kumulowanie_trucizny = { klasa = "mag", modyfikatory = { stosy_trucizny = 4, sila_trucizny = 0.427 }, rodzaj = "umiejetnosc" },
 		magiczny_pocisk = { klasa = "mag", modyfikatory = { cios_zwykly = 0.117 }, rodzaj = "umiejetnosc" },
@@ -1147,7 +1147,7 @@ return {
 					umiejetnosci = { "ciecie" },
 					tarcza = { blok = 0.2828 },
 					pet = { sila = 0.1, pancerz = 0.9 },
-					premie = { cios_zwykly = 0.108 },
+					premie = { cios_zwykly = 0.13 },
 				},
 			},
 			{
@@ -1244,7 +1244,7 @@ return {
 					umiejetnosci = { "ciecie" },
 					tarcza = { blok = 0.5 },
 					pet = { sila = 0.1, pancerz = 1.8 },
-					premie = { cios_zwykly = 0.108, blok = 0.042, pancerz = 0.157, zycie = 0.04, cios = 0.02 },
+					premie = { cios_zwykly = 0.13, blok = 0.042, pancerz = 0.157, zycie = 0.04, cios = 0.02 },
 				},
 			},
 			{
@@ -1342,7 +1342,7 @@ return {
 					umiejetnosci = { "ciecie" },
 					tarcza = { blok = 0.5 },
 					pet = { sila = 0.1, pancerz = 2.8 },
-					premie = { blok = 0.042, pancerz = 0.157, zycie = 0.04, cios = 0.02, cios_zwykly = 0.108 },
+					premie = { blok = 0.042, pancerz = 0.157, zycie = 0.04, cios = 0.02, cios_zwykly = 0.13 },
 				},
 			},
 			{
@@ -2705,5 +2705,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "75a186fc42fd",
+	skrot = "2352a9482af0",
 }
