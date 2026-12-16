@@ -1,0 +1,20 @@
+{
+ "id": "r-20261217-004324-7116",
+ "tytul": "Pustynia: Spojrzenie Sfinksa — zbroja i łuk 3D z ikon Pawła",
+ "opis_md": "**Spojrzenie Sfinksa (Zwiadowca, legenda Pustyni): modele 3D z ikon Pawła**\n\nDrugi set z arkusza `pustynia_legendy.jpg` (rząd 2). Ikon nie generowałem od nowa.\n\n- **Kaptur z Kamienną Głową Sfinksa:** z przodu twarz sfinksa ze świecącymi turkusowymi oczami i kłami, na czole klejnot w złotej oprawie, po bokach pasiaste złoto-turkusowe klapy, a na czubku siedzący kotek-posążek. Twarz kota zostaje odsłonięta. W drugiej rundzie powiększyłem posążek i nos sfinksa.\n- **Płaszcz z Piaskowca:** turkusowe pęknięcia świecą z przodu i z tyłu, klejnot-zapinka, złote brzegi, peleryna z tyłu.\n- **Karwasze z Hieroglifami, Pas z Kryształowym Okiem, Buty z Łapami Sfinksa:** złote panele z kreskami hieroglifów, turkusowe oko z pionową źrenicą na klamrze, buty zakończone łapami ze złotymi pazurami.\n- **Łuk Spojrzenia Sfinksa:** wężowy łuk z turkusowymi oczami i świecącą cięciwą. Mieści się w łapie bez kolizji, ale w spoczynku zapas wynosi tylko +0,003 studa.\n- **Kontrola na 7 rasach:** w spoczynku bez kolizji. W ruchu najwięcej 0,23 studa przy hełmie, tak jak w innych legendach (to cecha wspólnego szablonu). Peleryna nie wchodzi w ciało (zapas +0,06 do +0,08).\n\nSłabszy punkt: tył kaptura to gładka bryła, bo ikona pokazuje tylko przód. Set nie jest jeszcze w grze; wdrożenie będzie po odpowiedzi na pytanie o poziomy przedmiotów (238).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T00:43:24+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pustynia — sety, biżuteria i nowe Unique (propozycja).md",
+   "etykieta": "Sety Pustyni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
