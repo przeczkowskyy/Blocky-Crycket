@@ -1,0 +1,20 @@
+{
+ "id": "r-20261216-212645-c054",
+ "tytul": "Bagno: 5 potworów w nowym stylu — obecne obok nowych (D-294)",
+ "opis_md": "Zlecenie Pawła D-294: potwory Bagna w nowym, gładkim stylu (jak Strażnik Klepsydry i nowy Las). Sam Blender, 0 kredytów Higgsfielda.\n\n**Na planszy:** górny rząd — obecne w grze, dolny — nowe szkice, na dole nowe w klatce ataku.\n\n- **Bulgotnik** — kopiec błota z bąblem-głową, laską i świecącym ognikiem (akcent).\n- **Rechotek** — ropucha z kremowym pasem na grzbiecie, oczy na kopułkach, język.\n- **Kłodokłap** — kłoda z paszczą, kłami, mchem i grzybkiem, świecące ślepia.\n- **Ropucha z Chatką** — chatka na grzbiecie z oknami, kominem i dymem (okna świecą).\n- **Strażnik Topieli** — ciosane bryły, ciężka brew, wąskie świecące oczy, latarnia, wiosło, kapelusz-łódka.\n\nZachowane: ten sam pomysł, rekwizyty, kolory główne i wysokość (różnica najwyżej 0,1 studa); kości, zaczepy i klipy bez zmian, więc walka i animacje działają jak teraz.\n\n**Do decyzji:** akceptacja = wdrażam do gry tą samą drogą co Las (najpierw jeden potwór i próba walki). Strażnik ma ok. 10,5 tys. trójkątów (nieco ponad budżet 9 tys.) — przytnę przy wdrożeniu.\n\nPliki: `swiat/bagno_potwory_candy/` (moduły, render.py), plansza `swiat/bagno_potwory_candy/podglad/przed_po.jpg`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T21:26:45+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/bagno_potwory_candy/podglad/przed_po.jpg",
+   "etykieta": "Plansza Bagna"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy wdrażać nowe potwory Bagna do gry (tak / poprawki)?",
+ "gra": "bc"
+}

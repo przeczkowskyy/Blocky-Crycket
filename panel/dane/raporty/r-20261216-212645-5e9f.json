@@ -1,0 +1,20 @@
+{
+ "id": "r-20261216-212645-5e9f",
+ "tytul": "Dżungla: 5 potworów w nowym stylu — obecne obok nowych (D-294)",
+ "opis_md": "Zlecenie Pawła D-294: potwory Dżungli w nowym, gładkim stylu. Sam Blender, 0 kredytów Higgsfielda.\n\n**Na planszy:** górny rząd — obecne w grze, dolny — nowe szkice, na dole nowe w klatce ataku.\n\n- **Gębokwiat** — kwiat z paszczą: miękkie płatki z żółtymi czubkami, duże oczy, cebulka z liśćmi, nóżki z korzeni.\n- **Zwijogon** — kameleon: ogon w spirali jako gładka rura w pasy, oczy na wieżyczkach, czerwona krawędź hełmu (akcent).\n- **Kokosowy Siłacz** — małpa-siłacz z kokosami (włókna i trzy oczka), karwasze z liści, kwiat za uchem i w klamrze pasa.\n- **Pancernik Ruin** — kamienne płyty jak obłe kamienie, wyżłobione spirale, turkusowe świecące szwy (akcent), mech, paproć.\n- **Wąż Stu Lian** (strażnik) — zwój i szyja jako gładkie ciało ze splecionymi pasmami liany i drewna, ciosany łeb, ciężkie brwi, wąskie świecące ślepia, czerwony kwiat-kaptur (akcent).\n\nZachowane: ten sam pomysł, rekwizyty, kolory główne i wysokość (różnica najwyżej 0,2 studa); kości, zaczepy i klipy bez zmian.\n\n**Do decyzji:** akceptacja = wdrażam do gry tą samą drogą co Las. Trójkąty: 5,0–8,6 tys. na potwora (w budżecie).\n\nPliki: `swiat/dzungla_potwory_candy/` (moduły, render.py), plansza `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T21:26:45+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/dzungla_potwory_candy/podglad/przed_po.jpg",
+   "etykieta": "Plansza Dżungli"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy wdrażać nowe potwory Dżungli do gry (tak / poprawki)?",
+ "gra": "bc"
+}
