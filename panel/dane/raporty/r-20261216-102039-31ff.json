@@ -1,0 +1,18 @@
+{
+ "id": "r-20261216-102039-31ff",
+ "tytul": "Sklep za Robuxy: lista i ceny w trzech wariantach (do wyboru)",
+ "opis_md": "Propozycja listy i cen sklepu za Robuxy (D-288, Karol 16.12). Nic nie jest wgrane do Roblox; wybór wariantu w pytaniu 236. Notatka: „Sklep za Robuxy — lista i ceny (propozycja)”.\n\n| Produkt | Co daje | Typ | Ostrożny | **Środkowy (polecam)** | Agresywny |\n|---|---|---|---:|---:|---:|\n| STARTER PACK | broń Rare klasy z Lasu + Diamenty | Game Pass | 49 | **99** | 149 |\n| VIP | +10% Rybek i XP, +1 miejsce w zagrodzie, 20 💎 dziennie | Game Pass | 199 | **249** | 399 |\n| 2X EXP | podwójne doświadczenie | Game Pass | — | **299** | 449 |\n| AUTO PASS | auto-walka bez limitu serii (D-287) | Game Pass | 199 | **249** | 349 |\n| 2X FISH | podwójne Rybki z walk | Game Pass | 79 | **99** | 149 |\n| +2 PEN SLOTS | zagroda 5 → 7 | Game Pass | 99 | **149** | 199 |\n| ULTIMATE | VIP + 2X EXP + AUTO PASS | Game Pass | — | **599** | 899 |\n| Diamenty S / M / L | 💎 za 49 / 199 / 799 R$ | Developer Product | 100 / 450 / 1 800 | **150 / 700 / 3 000** | 200 / 1 000 / 4 500 (+7 000 za 1 199) |\n\n- **Bez losowań za Robuxy (D-015):** wypadają 2X LUCK (kłóci się z D-283) i jajko z MEGA PACK; Rybek nie sprzedajemy, więc jajka, kuźnia i koło nie są płatnymi losowaniami według zasad Roblox.\n- **Ryzyko:** gra jest dziś krótsza od celu 6 h (testerzy: trzy krainy w ok. 1,5 h). Zdanie agenta: środkowy, ale 2X EXP i ULTIMATE dopiero przy ok. 6 h albo z Pustynią.\n- **Sufit:** kto kupi wszystko, gra ok. 2,5 raza szybciej (model v5); Strażnicy zawsze ręcznie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T10:20:39+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Sklep za Robuxy — lista i ceny (propozycja).md",
+   "etykieta": "Notatka"
+  }
+ ],
+ "zrzuty": [],
+ "pytanie": "Który wariant cen sklepu: ostrożny, środkowy czy agresywny? (pytanie 236)",
+ "gra": "bc"
+}
