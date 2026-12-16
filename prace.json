@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T19:55:32+01:00",
+ "aktualizacja": "2026-12-16T19:57:47+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -30,20 +30,6 @@
    "obszary": [
     "swiat/las_potwory_candy/**",
     "swiat/pustynia_potwory/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pustynia-muzyka",
-   "tytul": "Muzyka Pustyni: wpiecie i proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-16T19:55:32+01:00",
-   "koniec_szacowany": "2026-12-16T20:15:32+01:00",
-   "aktualizacja": "2026-12-16T19:55:32+01:00",
-   "obszary": [
-    "studio:DzwiekGra",
-    "swiat/dzwiek_gra/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
