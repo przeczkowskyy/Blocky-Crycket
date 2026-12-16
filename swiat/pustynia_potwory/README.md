@@ -31,9 +31,13 @@ Po akceptacji: dopisać klipy (`p.klip(...)`) w modułach i skierować `podglad_
 
 - Klipy: `klipy/<id>.py` — `dodaj(p)`, `CHWILE` (klatki trafienia), `KROK_STUDY` (studów na cykl chodu). Piaskowir i skorpion korzystają z narzędzi w pliku skarabeusza, sfinks z pliku strażnika.
 - Podgląd klipu: `podglad_klipu.py`; filmy wszystkich klipów: `podglad/klipy_<id>.mp4`, w grze: `podglad/potwory_w_grze.mp4`.
-- `PokazPotworow.client.luau` działa tylko w Studio; to nie jest walka.
+- `PokazPotworow.client.luau` działa tylko w Studio; to nie jest walka. Sfinks w marszu i walce stoi na czterech łapach (`postawa`), a odpoczywa w siadzie (`siada` → `idle` → `wstaje`).
+- **Próbne walki:** `wdroz.py walka` (po każdej zmianie modelu, klipów albo liczb). W Play podejdź do potwora i naciśnij E („Fight”). Prawdziwy silnik i odtwarzacz z `TestWalki2`, bohater wzorcowy na poziomie potwora, bez łupu i zapisu, scena w strefie potwora na mapie. Wspólne pliki walk bez zmian: skrypty `WalkaSerwer` i `WalkaKlient` dopisują aktorów dopiero w trakcie Play.
+- Statystyki, umiejętności i zaczepy: tabela `POTWORY` w `do_gry/walka.py`; `python -B …/walka.py` drukuje wygrane trzech klas. Po zmianie kości albo zaczepów powtórz też `szablon <id>`, inaczej rig w Studio nie ma nowych punktów.
 - Pomarańczowy Neon `FF7A0A` w świetle gry robi się żółty, więc w Studio idzie `FF5E00`.
 - Słabe miejsca: przedramiona Strażnika wchodzą w boki przy przekręcaniu klepsydry; kula Sandwhirla zostaje w dłoni po rzucie (pocisk dorobi warstwa walki).
+
+- Sfinks (17.12): przednia łapa to jeden filar bez łokcia, więc przy unoszeniu wsuwa się w bark; w połowie `siada` i `wstaje` ogon ociera się o lewe udo.
 
 ## Zasady rodziny Pustyni
 

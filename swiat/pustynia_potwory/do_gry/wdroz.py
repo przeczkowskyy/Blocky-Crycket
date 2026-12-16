@@ -8,6 +8,7 @@
     python -B swiat/pustynia_potwory/do_gry/wdroz.py szablon [id …]   # rig w ReplicatedStorage/PustyniaPotwory/Aktorzy
     python -B swiat/pustynia_potwory/do_gry/wdroz.py klipy   [id …]   # próbki klipów (Blender) → moduły Dane/<id>/<klip>
     python -B swiat/pustynia_potwory/do_gry/wdroz.py pokaz            # tabela i skrypt klienta (potwory na mapie)
+    python -B swiat/pustynia_potwory/do_gry/wdroz.py walka            # próbne walki („Fight” przy potworze, tylko Studio)
     python -B swiat/pustynia_potwory/do_gry/wdroz.py usun             # zabiera pokaz i rigi (biblioteka siatek zostaje)
 
 Wgrywanie, dopasowanie importu i biblioteka są Karola (`swiat/las_potwory_candy/wdroz.py`), rig buduje ten sam
@@ -302,15 +303,33 @@ def klipy(ids, luau, s, sid):
         print(" ", i, len(d["klipy"]), "klipów")
 
 
-def pokaz(_ids, luau, s, sid):
-    from swiat.test_walki2.zbuduj import luau as lua
+def strefy_mapy():
     z = json.load(open(os.path.join(REPO, "swiat", "pustynia_pas", "krotki", "znaczniki.json"), encoding="utf-8"))
     kto = {"sr1": IDS[0], "sw1": IDS[1], "ts1": IDS[2], "t1": IDS[3]}
-    strefy = [{"id": x["id"], "klucz": kto[x["id"]], "nazwa": x["potwor"], "naraz": x["naraz"], "wezly": x["wezly_swiat"]}
+    strefy = [{"id": x["id"], "klucz": kto[x["id"]], "nazwa": x["potwor"], "naraz": x["naraz"], "wezly": x["wezly_swiat"],
+               "scena": [round((min(w[0] for w in x["wezly_swiat"]) + max(w[0] for w in x["wezly_swiat"])) / 2, 2), x["wezly_swiat"][0][1], -700.0, 1]}
               for x in z["strefy"]]
     st = z["straznik"]
     strefy.append({"id": "straznik", "klucz": IDS[4], "nazwa": st["potwor"], "naraz": 1, "wezly": [st["miejsce_swiat"]],
-                   "patrz": [-1, 0]})
+                   "patrz": [-1, 0], "scena": st["arena_srodek_swiat"] + [1]})
+    return strefy
+
+
+def walka(ids, luau, s, sid):
+    """Próbne walki: dane z walka.py i dwa skrypty (tylko Studio)."""
+    import walka as WP
+    from swiat.test_walki2.zbuduj import luau as lua
+    luau(CHRON + KOD_START)
+    skrypt(luau, "DaneWalki", "-- Wygenerowane: swiat/pustynia_potwory/do_gry/wdroz.py walka\nreturn " + lua(WP.modul(ids, strefy_mapy())) + "\n")
+    for n, r in (("WalkaSerwer.server", "Server"), ("WalkaKlient.client", "Client")):
+        skrypt(luau, n.split(".")[0], open(os.path.join(TU, n + ".luau"), encoding="utf-8").read(), "Script",
+               "x.RunContext = Enum.RunContext." + r)
+    print("  walka:", luau(CHRON + 'local g = C:FindFirstChild("Galeria")\nif g then g:Destroy() end\nreturn "gotowe"'))
+
+
+def pokaz(_ids, luau, s, sid):
+    from swiat.test_walki2.zbuduj import luau as lua
+    strefy = strefy_mapy()
     luau(CHRON + KOD_START)
     skrypt(luau, "Strefy", "-- Wygenerowane: swiat/pustynia_potwory/do_gry/wdroz.py pokaz\nreturn " + lua(strefy) + "\n")
     skrypt(luau, "PokazPotworow", open(os.path.join(TU, "PokazPotworow.client.luau"), encoding="utf-8").read(), "Script",
@@ -332,7 +351,7 @@ def main():
     def praca(luau, s, sid):
         if co == "usun":
             return print(luau(CHRON + 'if C then C:Destroy() end\nreturn "usunięte"'))
-        {"wgraj": wgraj, "wstaw": wstaw, "szablon": szablon, "klipy": klipy, "pokaz": pokaz}[co](ids, luau, s, sid)
+        {"wgraj": wgraj, "wstaw": wstaw, "szablon": szablon, "klipy": klipy, "pokaz": pokaz, "walka": walka}[co](ids, luau, s, sid)
     W._studio(type("A", (), {"studio": None}), praca)
 
 

@@ -85,6 +85,11 @@ local function stan(p, nazwa: string, klip: string?, petla: boolean, przejscie: 
 	end
 end
 
+-- poza między ciosami: Sfinks w walce stoi na czterech łapach, a w spoczynku siada (idle)
+local function postawa(p): string
+	return if p.dane.klipy.postawa then "postawa" else "idle"
+end
+
 -- czy ktoś z tej samej strefy stoi tuż przed nami na pętli
 local function zajeteZPrzodu(p): boolean
 	for _, q in potwory do
@@ -121,7 +126,7 @@ local function myslenie(p, teraz: number, dt: number, gracz: Vector3?)
 		if p.stan == "cios" and p.ostatni == "upadek" then
 			p.stan, p.koniec = "lezy", teraz + 1.6
 		elseif p.stan ~= "oddech" then
-			stan(p, "oddech", "idle", true, if p.stan == "lezy" then 0.7 else 0.25)
+			stan(p, "oddech", postawa(p), true, if p.stan == "lezy" then 0.7 else 0.25)
 			p.koniec = teraz + (if p.ostatni == "upadek" then 1.6 else 0.9)
 		elseif odl > p.zasieg * 1.35 then
 			p.stan = ""
@@ -136,20 +141,23 @@ local function myslenie(p, teraz: number, dt: number, gracz: Vector3?)
 	end
 	if odl < p.zasieg and innyWalczy(p) then
 		if p.stan ~= "stoi" then
-			stan(p, "stoi", "idle", true, 0.3)
+			stan(p, "stoi", postawa(p), true, 0.3)
 		end
 		p.koniec = teraz + 0.5
 		p.kier = if odl > 0.5 then ((gracz :: Vector3) - p.poz) * Vector3.new(1, 0, 1) / odl else p.kier
 		return
 	end
 	if odl < p.zasieg then
-		local powitanie = p.dane.klipy.przebudzenie and "przebudzenie" or (p.dane.klipy.ryk and "ryk")
+		local powitanie = p.dane.klipy.ryk and "ryk"
+		if p.dane.klipy.przebudzenie and (p.stan == "siada" or p.stan == "siedzi") then
+			powitanie = "przebudzenie" -- klip zaczyna się z siadu; w marszu od razu staje do walki
+		end
 		if powitanie and not p.przywital then
 			p.przywital, p.ostatni = true, powitanie
 			stan(p, "cios", powitanie, false, 0.15)
-			p.koniec = teraz + p.dane.klipy[powitanie].dl / 30
+			p.koniec = teraz + p.dane.klipy[powitanie].dl / p.dane.klipy[powitanie].fps
 		else
-			stan(p, "oddech", "idle", true, 0.25)
+			stan(p, "oddech", postawa(p), true, 0.25)
 			p.koniec = teraz + 0.5
 		end
 		return
@@ -163,8 +171,25 @@ local function myslenie(p, teraz: number, dt: number, gracz: Vector3?)
 	elseif p.stan == "idzie" then
 		p.s = (p.s + p.predkosc * dt) % p.razem
 		if teraz > p.koniec or zajeteZPrzodu(p) then
-			stan(p, "stoi", "idle", true, 0.3)
-			p.koniec = teraz + p.los:NextNumber(2, 4.5)
+			if p.dane.klipy.siada then
+				stan(p, "siada", "siada", false, 0.25)
+				p.koniec = teraz + p.dane.klipy.siada.dl / p.dane.klipy.siada.fps
+			else
+				stan(p, "stoi", "idle", true, 0.3)
+				p.koniec = teraz + p.los:NextNumber(2, 4.5)
+			end
+		end
+	elseif p.stan == "siada" or p.stan == "siedzi" or p.stan == "wstaje" then
+		if teraz > p.koniec then
+			if p.stan == "siada" then
+				stan(p, "siedzi", "idle", true, 0.1)
+				p.koniec = teraz + p.los:NextNumber(5, 8)
+			elseif p.stan == "siedzi" then
+				stan(p, "wstaje", "wstaje", false, 0.15)
+				p.koniec = teraz + p.dane.klipy.wstaje.dl / p.dane.klipy.wstaje.fps
+			else
+				p.stan = ""
+			end
 		end
 	elseif p.stan ~= "stoi" or (teraz > p.koniec and not zajeteZPrzodu(p)) then
 		stan(p, "idzie", "ruch", true, 0.3)
@@ -190,7 +215,7 @@ RunService.PreSimulation:Connect(function(dt: number)
 	local teraz = os.clock()
 	for _, p in potwory do
 		local d = (oko - p.poz).Magnitude
-		if d > WIDAC then
+		if d > WIDAC or kontener:GetAttribute("Walka") then -- w czasie próbnej walki scena ma własnego potwora
 			if p.model.Parent then
 				p.model.Parent = nil
 			end

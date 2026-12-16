@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 02:00 · Claude Code u Pawła (próbne walki z potworami Pustyni, Sfinks na czterech łapach)
+- **Na zlecenie Pawła** („pokaż mi walkę z jednym z nich… zróbmy, żeby Sfinks chodził na 4 łapach, a w spoczynku siadał”): z każdym z pięciu potworów Pustyni da się stoczyć próbną walkę w Studio — podchodzisz, **E „Fight”**, walczy wzorcowy bohater twojej klasy na poziomie potwora. Prawdziwy silnik walki i odtwarzacz, bez łupu i bez zapisu; **tylko w Studio** (przy publikacji gracze tego nie zobaczą).
+- **Umiejętności (nazwy, na bazie potworów Lasu):** Scarab — Rolling Boulder, Stone Skin; Sandwhirl — Molten Glass, Sand Wall; Scorpion — Cactus Sting (jad), Claw Slam; Sphinx — Stone Pounce, Crystal Gaze; Strażnik — Sand Quake, Sun Beam, Stone Skin. Efekty na razie ogólne (z Lasu).
+- **Sfinks** przebudowany: stoi i chodzi na czterech łapach, w spoczynku siada, przy graczu wstaje (13 klipów, nowy model w Roblox).
+- **Sprawdzone w Play:** po jednej walce z każdym (Strażnik trzy razy, w tym przez E), wszystkie wygrane, 0 błędów obsługi i choreografii, 60 kl./s; Sfinks chodzi i siada na mapie (film). **Słabe strony:** walka stoi na mapie w strefie potwora, nie na arenie; Sfinks i Strażnik za trudni dla bohatera tego samego poziomu (9–22% wygranych w symulacji); kula Sandwhirla zostaje w łapie; przedramiona Strażnika przenikają w przekręceniu klepsydry.
+- Pliki: `swiat/pustynia_potwory/do_gry/` (walka.py, WalkaSerwer/WalkaKlient, wdroz.py krok `walka`, PokazPotworow), `kamienny_sfinks.py`, `klipy/kamienny_sfinks.py`, filmy `podglad/walka_straznik.mp4`, `podglad/sfinks_mapa.mp4`; notatki: [[Zadania]].
+
 ## 2026-12-17 00:30 · Claude Code u Pawła (potwory Pustyni w Studio, z animacjami)
 - **Na zlecenie Pawła** („porób ich animacje ruchu i walki oraz spróbujmy wgrać do naszej planszy w Studio”): Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx i Hourglass Guardian wgrane jako modele (moderacja: zatwierdzone) i ustawione na Pustyni. Razem 50 klipów: spoczynek, ruch, atak, umiejętności, trafienie, unik, upadek, wiwat; Sfinks ma przebudzenie, Strażnik ryk i przekręcenie klepsydry.
 - **Jak działa:** potwory krążą po swoich strefach, a gdy gracz podejdzie, jeden staje przodem i pokazuje ruchy walki. To pokaz po stronie klienta: bez obrażeń, nagród i zapisów, **tylko w Studio** — przy publikacji gry nic nie zobaczą gracze.
