@@ -1,0 +1,20 @@
+{
+ "id": "r-20261216-215228-d50a",
+ "tytul": "Las: pięć nowych potworów w Studio, walki w Play przeszły (D-294)",
+ "opis_md": "Zlecenie Pawła D-294: pięć potworów Lasu w nowym, gładkim stylu jest w Studio (Team Create). Do graczy trafią przy następnej publikacji; dziś gry nie publikowałem.\n\n- **Forest Slime, Shroomling, Thorn Wolf, Forest Troll, Grove Guardian** — siatki z Blendera przyspawane do kości szablonów walki (`Workspace/TestWalki2/Aktorzy`), klipy i punkty trafień bez zmian. Pasy Lasu biorą te same szablony, więc potwory na mapie też mają nowy wygląd.\n- **Próby walki w Play (mag, poziom 10):** Forest Slime — dwie walki (miny, trafienie, blok, upadek); Grove Guardian — walka z umiejętnościami (Root Grip, bariera, krytyk). Zrzuty w załącznikach.\n- Tylko mapa koloru (bez szorstkości i metalu) — lżej na telefonie i matowo jak reszta gry.\n- Cofnięcie jednego potwora: `python -B swiat/las_potwory_candy/wdroz.py cofnij <modul> --studio <id>` (wraca stary model z brył).\n\n**Nie sprawdzono:** płynności na telefonie i wyglądu na pasie Lasu w świetle mapy. Grove Guardian w świetle areny wychodzi ciemniejszy niż w renderze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T21:52:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2/Aktorzy",
+   "etykieta": "Szablony walki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

@@ -100,23 +100,20 @@ def _mv(M, v):
 
 
 def dopasuj(A, B):
-    """B ≈ s·R·A + t (R z 24 obrotów osiowych). Zwraca (R, s, t, rms)."""
-    n = len(A)
-    ca = [sum(a[i] for a in A) / n for i in range(3)]
-    cb = [sum(b[i] for b in B) / n for i in range(3)]
-    best = None
-    for R in _rotacje():
-        ra = [_mv(R, [a[i] - ca[i] for i in range(3)]) for a in A]
-        db = [[b[i] - cb[i] for i in range(3)] for b in B]
-        mian = sum(x * x for r in ra for x in r)
-        s = sum(ra[k][i] * db[k][i] for k in range(n) for i in range(3)) / mian if mian else 1.0
-        if s <= 0:
-            continue
-        rms = (sum((s * ra[k][i] - db[k][i]) ** 2 for k in range(n) for i in range(3)) / n) ** 0.5
-        if best is None or rms < best[3]:
-            rc = _mv(R, ca)
-            best = (R, s, [cb[i] - s * rc[i] for i in range(3)], rms)
-    return best
+    """B ≈ s·R·A + t, dowolny obrót właściwy (Kabsch–Umeyama; Studio wstawia model obrócony o dowolny kąt).
+    Zwraca (R, s, t, rms)."""
+    import numpy as np
+    a, b = np.array(A, float), np.array(B, float)
+    ca, cb = a.mean(0), b.mean(0)
+    a0, b0 = a - ca, b - cb
+    U, S, Vt = np.linalg.svd(b0.T @ a0)
+    D = np.diag([1.0, 1.0, np.sign(np.linalg.det(U @ Vt)) or 1.0])
+    R = U @ D @ Vt
+    mian = (a0 ** 2).sum()
+    s = float((S * np.diag(D)).sum() / mian) if mian else 1.0
+    t = cb - s * R @ ca
+    rms = float(np.sqrt(((s * (R @ a0.T).T - b0) ** 2).sum() / len(a)))
+    return R.tolist(), s, t.tolist(), rms
 
 
 def _mm(A, B):
@@ -162,14 +159,17 @@ def plan_polozen(n, pomiar):
     R1, s1, t1, e1 = dopasuj([kj["kosci"][k[0]] for k in wspolne], [k[2:5] for k in wspolne])
     kaw = [k for k in kj["kawalki"] if k["n"] in pomiar]
     brak = sorted({k["n"] for k in kj["kawalki"]} - set(pomiar))
-    R2, s2, t2, e2 = dopasuj([k["srodek"] for k in kaw], [pomiar[k["n"]]["pos"] for k in kaw])
+
+    rowne = kaw
+    R2, s2, t2, e2 = dopasuj([k["srodek"] for k in rowne], [pomiar[k["n"]]["pos"] for k in rowne])
     Rx = _mm(R1, _t(R2))                                      # obrót z układu importu do układu rigu
     nr_kosci = {k[0]: i + 1 for i, k in enumerate(dane["kosci"])}
     skory = {s["kosc"]: nr + 1 for nr, s in enumerate(dane.get("skora") or [])}
     wyn = []
     for k in kaw:
         m = pomiar[k["n"]]
-        c = [s1 * v + t1[i] for i, v in enumerate(_mv(R1, k["srodek"]))]
+        x = _mv(_t(R2), [(m["pos"][i] - t2[i]) / s2 for i in range(3)])     # import -> Blender
+        c = [s1 * v + t1[i] for i, v in enumerate(_mv(R1, x))]              # Blender -> rig
         rot = _mm(Rx, [m["rot"][0:3], m["rot"][3:6], m["rot"][6:9]])
         w = {"n": k["n"], "kosc": k["kosc"], "rel": [round(v, 4) for v in c] + [round(v, 6) for r in rot for v in r],
              "skala": s1 / s2}
@@ -177,8 +177,18 @@ def plan_polozen(n, pomiar):
             w["skora"] = skory.get(nr_kosci[k["kosc"]], 0)
             w["skoraY"] = round(c[1], 4)
         wyn.append(w)
+    blad_wym = 0.0
+    for k in rowne:
+        m = pomiar[k["n"]]
+        M = _mm(_t(R2), [m["rot"][0:3], m["rot"][3:6], m["rot"][6:9]])     # osie części w układzie Blendera
+        oczek = k["wymiar"]
+        swiat = [sum(abs(M[i][j]) * m["size"][j] for j in range(3)) for i in range(3)]
+        bl = max(abs(oczek[i] - swiat[i]) for i in range(3))
+        if bl > 0.02:
+            print("    wymiar %s: Blender %s, import %s" % (k["n"], [round(v, 3) for v in oczek], [round(v, 3) for v in swiat]))
+        blad_wym = max(blad_wym, bl)
     return wyn, {"blender_rig_rms": round(e1, 4), "blender_import_rms": round(e2, 4), "skala_rig": round(s1, 4),
-                 "skala_import": round(s2, 4), "brak_w_imporcie": brak}
+                 "skala_import": round(s2, 4), "blad_wymiarow": round(blad_wym, 4), "brak_w_imporcie": brak}
 
 
 def main():
@@ -277,7 +287,8 @@ def main():
         pomiar = json.loads(luau(KOD_POMIAR.replace("__IMP__", imp)))
         plan, jak = plan_polozen(n, pomiar)
         print("  dopasowanie:", json.dumps(jak, ensure_ascii=False))
-        if jak["blender_rig_rms"] > 0.02 or jak["blender_import_rms"] > 0.05 or jak["brak_w_imporcie"]:
+        if jak["blender_rig_rms"] > 0.02 or jak["blender_import_rms"] > 0.02 or jak["blad_wymiarow"] > 0.02 \
+                or jak["brak_w_imporcie"]:
             luau('local i = K:FindFirstChild("%s")\nif i then i:Destroy() end\nreturn "ok"' % imp)
             sys.exit("dopasowanie niepewne — nic nie zostało w bibliotece")
         print("  " + luau(KOD_BUDUJ.replace("__IMP__", imp).replace("__KLUCZ__", klucz)
@@ -383,8 +394,17 @@ for _, w in plan do
 	else
 		p = mp:Clone()
 		p.Size = size
+		-- sama mapa koloru jako TextureID: bez PBR (szorstkość, metal) — lżej na telefonie, bez paczki tekstur w Play
+		local sa2 = p:FindFirstChildWhichIsA("SurfaceAppearance")
+		if sa2 then
+			local ok2, mapa2 = pcall(function() return sa2.ColorMap end)
+			if p.TextureID == "" and ok2 and mapa2 and mapa2 ~= "" then
+				p.TextureID = mapa2
+			end
+			sa2:Destroy()
+		end
 	end
-	if (p:IsA("MeshPart") and (p.TextureID ~= "" or p:FindFirstChildWhichIsA("SurfaceAppearance"))) or
+	if (p:IsA("MeshPart") and p.TextureID ~= "") or
 		(p:FindFirstChildOfClass("SpecialMesh") and p:FindFirstChildOfClass("SpecialMesh").TextureId ~= "") then
 		tekstury += 1
 	end

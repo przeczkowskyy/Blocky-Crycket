@@ -97,8 +97,16 @@ for i, nazwa in D.grupy do
 		grupy[i] = g
 	end
 end
+-- D-294 (16.12.2026): gładkie siatki zamiast brył, gdy są w bibliotece ReplicatedStorage/SiatkiPotworow/<klucz>
+-- (buduje ją swiat/las_potwory_candy/wdroz.py: atrybuty Kosc, Rel = położenie w układzie rigu, Skora/SkoraY galarety);
+-- kości, Motor6D, zaczepy i punkty zostają z danych. Bez biblioteki — bryły jak dotąd.
+local biblioteka = game:GetService("ReplicatedStorage"):FindFirstChild("SiatkiPotworow")
+local siatki = if biblioteka and biblioteka:GetAttribute("Wygenerowane") == true then biblioteka:FindFirstChild(D.klucz) else nil
 local n = 0
 for _, c in D.czesci do
+	if siatki then
+		break
+	end
 	local ks = c[2]
 	local p
 	if ks == 3 then
@@ -141,6 +149,29 @@ for _, c in D.czesci do
 	w.Parent = p
 	p.Parent = if c[15] == 0 then kosc else grupy[c[15] + 1]
 	n += 1
+end
+if siatki then
+	local poNazwie = {}
+	for i, k in D.kosci do
+		poNazwie[k[1]] = i
+	end
+	for _, s in siatki:GetChildren() do
+		local kosc = kosci[poNazwie[s:GetAttribute("Kosc") or ""] or 0]
+		if s:IsA("BasePart") and kosc then
+			local p = s:Clone()
+			p.Anchored = false
+			p.CFrame = baza * (s:GetAttribute("Rel") :: CFrame)
+			bezFizyki(p)
+			p:SetAttribute("Rel", nil)
+			local w = Instance.new("WeldConstraint")
+			w.Part0 = kosc
+			w.Part1 = p
+			w.Parent = p
+			p.Parent = kosc
+			n += 1
+		end
+	end
+	model:SetAttribute("Siatki", tostring(siatki:GetAttribute("ZasobModelu") or "tak"))
 end
 for _, z in D.zaczepy do
 	local a = Instance.new("Attachment")

@@ -1,0 +1,54 @@
+{
+  "lesny_slime": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_lesny_slime/lesny_slime_candy_kawalki.glb",
+    "sha256": "45179ae65b8b14662475c5be974402537be308c28293e08c2f5f88b3c18b46a6",
+    "czas": "2026-12-16 21:41",
+    "operacja": "38f9bec5-8e64-49b7-8d86-025030b450ef",
+    "asset": "117533965901914",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "opis": "Zasoby Model z siatkami nowych potworów Lasu (D-294; GLB z swiat/postacie/wynik/candy_<id>/) wgrane przez Studio. Pisze swiat/las_potwory_candy/wdroz.py — nie edytować ręcznie.",
+  "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
+  "muchomornik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_muchomornik/muchomornik_candy_kawalki.glb",
+    "sha256": "e7506c7aa51974b25df0f786c15995b6186dca993d7ddde7b4e29e0117ec9459",
+    "czas": "2026-12-16 21:48",
+    "operacja": "ab27cd16-7dca-4ce0-8421-3df4a9381702",
+    "asset": "81095857604930",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "cierniowy_wilk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_cierniowy_wilk/cierniowy_wilk_candy_kawalki.glb",
+    "sha256": "7f6e1559b954b62c8e5dd9b42ae33957c074ad2843773a31a2993527752e7a9e",
+    "czas": "2026-12-16 21:49",
+    "operacja": "e38e224a-5912-48a8-8beb-6bca6da33c92",
+    "asset": "113511550282630",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "lesny_troll": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_lesny_troll/lesny_troll_candy_kawalki.glb",
+    "sha256": "1df6dbc40d172ff5b5704565ea53a8beb1cf76b3a6bc10fb797d82d03625a21d",
+    "czas": "2026-12-16 21:49",
+    "operacja": "15231489-865e-4ac4-8693-41b2aac39c5f",
+    "asset": "74022456558978",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "straznik_gaju": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_straznik_gaju/straznik_gaju_candy_kawalki.glb",
+    "sha256": "3f8b0ba9eb53468f60f339279cec040f4174c84b5c4cfb523e8f0ece4507edb4",
+    "czas": "2026-12-16 21:49",
+    "operacja": "67642063-6fc3-48f5-9e08-3c27e4749859",
+    "asset": "100880096176877",
+    "moderacja": "Approved",
+    "use": true
+  }
+}

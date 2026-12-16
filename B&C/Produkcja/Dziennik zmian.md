@@ -12,6 +12,12 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Poza listą:** okno ulepszania pokazuje ocenę DMG broni jako premię ciosu („+10% > +16%” zamiast „20 > 20”); przycisk AUTO na karcie wyniku wraca na bok ekranu, gdy seria trwa.
 - **Pliki:** `swiat/stan_gracza/zrodla/DaneStanu.luau`, `swiat/stan_gracza/testy/test_stanu.py`, `src/client/OknoUlepszania.luau`, `src/client/AutoWalkaClient.client.luau`.
 
+## 2026-12-16 noc · Claude Code u Karola (D-294: nowe potwory Lasu w Studio)
+- **W Studio (gry nie publikowałem):** pięć potworów Lasu (Forest Slime, Shroomling, Thorn Wolf, Forest Troll, Grove Guardian) wgranych jako modele i przyspawanych do kości szablonów `Workspace/TestWalki2/Aktorzy` (biblioteka siatek `ReplicatedStorage/SiatkiPotworow`); pasy Lasu biorą te szablony. Do graczy trafią przy następnej publikacji.
+- **Próby walki w Play:** Forest Slime dwie walki, Grove Guardian jedna — tekstury, miny i umiejętności działają. Zrzuty: `swiat/las_potwory_candy/podglad/walka_play_slime.jpg`, `walka_play_straznik.jpg`; raport w panelu.
+- **Poprawki narzędzia:** Studio wstawia model obrócony o przypadkowy kąt, więc dopasowanie układów liczy dowolny obrót; z importu zostaje tylko mapa koloru (bez PBR). `swiat/test_walki2/budowa/szablon.luau` bierze siatki z biblioteki, a bez wpisu buduje bryły jak dotąd. Cofnięcie: `wdroz.py cofnij <modul>`.
+- Pliki: `swiat/las_potwory_candy/` (wdroz.py, README, zasoby.json, podglad/), `swiat/test_walki2/budowa/szablon.luau`; notatki: [[Zadania]].
+
 ## 2026-12-16 noc · Claude Code u Karola (D-294: potwory Lasu, Bagna i Dżungli w nowym stylu)
 - **Las:** eksport FBX/GLB pięciu nowych potworów przez gładki skrypt Pawła (`swiat/pustynia_potwory/blender_gladkie.py`, bez zmian w jego plikach); kości, zaczepy i klipy zgodne z obecnymi modelami u wszystkich pięciu. Nowe narzędzia: `swiat/las_potwory_candy/eksport.py`, `kawalki_blender.py`, `wdroz.py` (podział na siatki po kościach, wgranie, wstawienie do biblioteki `ReplicatedStorage/SiatkiPotworow`, przebudowa szablonu walki, cofnięcie). Do Studio jeszcze nic nie weszło: pilot (Forest Slime) czeka na koniec publikacji gry.
 - **Bagno i Dżungla:** po 5 potworów w nowym stylu (sam Blender, 0 kredytów), na kościach i klipach obecnych modeli; plansze „obecne obok nowych” w panelu do akceptacji (`swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`). Strażnik Topieli ma ok. 10,5 tys. trójkątów (do przycięcia).

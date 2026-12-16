@@ -54,11 +54,13 @@ Pliki pośrednie idą do folderu tymczasowego (można wskazać zmienną `LAS_CAN
 
 1. `python -B swiat/las_potwory_candy/wdroz.py kawalki <modul>` — eksport, kontrola zgodności i Blender w tle (`kawalki_blender.py`). Dzieli model w pozie spoczynku na jedną siatkę na kość, a skórę (galaretę slime'a) zostawia osobno. Wynik: `candy_<id>/<id>_candy_kawalki.glb|json`.
 2. `wdroz.py wgraj <modul> --studio <id>` — wgranie GLB jako Model przez Open Cloud (stan w `zasoby.json`, zapisywany przed wysłaniem), czekanie na moderację i zgoda na użycie w grze.
-3. `wdroz.py wstaw <modul> --studio <id>` — wstawia model do `ReplicatedStorage/SiatkiPotworow`, mierzy części i dopasowuje dwa układy (Blender → stawy szablonu, Blender → wstawione części). Przerywa przy błędzie powyżej 0,02 / 0,05 studa albo braku części. Buduje wpis biblioteki: każda siatka ma atrybuty `Kosc` i `Rel` (położenie względem kości), skóra `Skora` i `SkoraY`.
+3. `wdroz.py wstaw <modul> --studio <id>` — wstawia model do `ReplicatedStorage/SiatkiPotworow`, mierzy części i dopasowuje dwa układy (Blender → stawy szablonu, Blender → wstawione części; dowolny obrót, bo Studio wstawia model obrócony wokół pionu o przypadkowy kąt, u slime'a 5,8°). Przerywa przy błędzie położeń albo wymiarów powyżej 0,02 studa lub braku części. Buduje wpis biblioteki: każda siatka ma atrybuty `Kosc` i `Rel` (położenie względem kości), skóra `Skora` i `SkoraY`. Z importu zostaje tylko mapa koloru jako `TextureID` (bez `SurfaceAppearance` z szorstkością i metalem: lżej na telefonie i matowo jak reszta gry).
 4. `wdroz.py szablon <modul> --studio <id>` — przebudowa szablonu przez `swiat/test_walki2/zbuduj.py --tylko-aktorzy <klucz>`. `budowa/szablon.luau` bierze siatki z biblioteki, gdy wpis istnieje, a bez niego buduje bryły jak dotąd.
 5. `wdroz.py cofnij <modul> --studio <id>` — usuwa wpis biblioteki i przebudowuje szablon z brył.
 
 Kolejność: najpierw Forest Slime i próba walki w Play (`swiat/test_walki2/testy/proba_play.py`), dopiero potem pozostałe cztery.
+
+**Stan 16.12.2026:** Forest Slime wdrożony i sprawdzony w dwóch walkach w Play (mag, poziom 10): tekstury, miny (oczy zamknięte, uśmiech), trafienie, blok i upadek działają. W trybie Edit szablon stoi w pozie spoczynku, więc widać naraz wszystkie warianty oczu i ust; klipy chowają je dopiero w grze. Błąd konsoli „Failed to upload TexturePack… Asset 5” pojawia się w Play niezależnie od potworów (w `TestWalki2` i `ReplicatedStorage` nie ma żadnego `SurfaceAppearance`).
 
 ## Jak przerobić kolejną krainę
 
