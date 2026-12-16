@@ -1,0 +1,16 @@
+{
+ "id": "r-20261216-111603-3989",
+ "tytul": "Auto-walka (D-287): seria z drzewka i przepustki, przycisk AUTO — próba 13/13",
+ "opis_md": "**Auto-walka (D-287) jest w Studio** — gry nie publikowaliśmy. Film: seria 3 walk ze slime w przyspieszeniu (klatki z próby, bez dźwięku).\n\n**Jak działa**\n- Heks **AUTO FIGHT** w drzewku (nad HERO) da się kupić dopiero po Strażniku Gaju; daje serię 20 walk. Przepustka **AUTO PASS** daje serię bez limitu — dziś tylko zaślepka (produkt w Roblox po wyborze listy sklepu, pytanie 236).\n- Przycisk **AUTO** w krainie u góry po prawej; w walce schodzi na środek prawej krawędzi. Napis „AUTO 2/20”, z przepustką „AUTO 2/∞”.\n- Postać sama podchodzi do najbliższego potwora; walka gra się normalnie, bez POMIŃ; okno wyniku zamyka się samo.\n- Seria staje: po przegranej, po limicie, przy pełnym składniku, bez celu w pobliżu, po wyjściu z krainy albo stuknięciem.\n- Nigdy Strażnik; z każdym gatunkiem najpierw 5 własnych wygranych.\n\n**Próba w Play: 13/13** (prawdziwe walki, gracz próby bez prawdziwego zapisu).\n\n**Do decyzji:** co znaczy „pełny plecak” — dziś limit składnika w kuźni (9 999), więc seria prawie nigdy przez to nie stanie. Pytanie 237: (a) zostaje, (b) wspólna pojemność plecaka, (c) niższy limit na gatunek (np. 99) — agent poleca (c).\n\nNotatka: Auto-walka (D-287).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T11:16:03+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
