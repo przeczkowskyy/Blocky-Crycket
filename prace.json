@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T19:26:04+01:00",
+ "aktualizacja": "2026-12-16T19:34:01+01:00",
  "prace": [
   {
    "id": "d292-karczma",
@@ -79,10 +79,10 @@
    "id": "d292-walka-wyglad",
    "tytul": "Walka: wyglad ekranu",
    "stan": "w_toku",
-   "etap": "proba Play w Studio",
+   "etap": "proba Play 2",
    "start": "2026-12-16T18:34:12+01:00",
-   "koniec_szacowany": "2026-12-16T19:35:09+01:00",
-   "aktualizacja": "2026-12-16T18:55:09+01:00",
+   "koniec_szacowany": "2026-12-16T20:08:19+01:00",
+   "aktualizacja": "2026-12-16T19:33:19+01:00",
    "obszary": [
     "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
     "swiat/test_walki2/zrodla/*Klucz*"
