@@ -57,6 +57,12 @@ Pod gniazdami: ikona i napis **„LIKELY: <przedmiot>”** (gdy szczebel ma kilk
 - Poradnik, krok kuźni: strzałka „PRESS FORGE! IT'S FREE” wskazuje FORGE z lewej strony, poziomo (reguła `dymek: "lewo"`). Nad przyciskiem zasłaniała pigułki szans.
 - Nazwy przedmiotów i składników po angielsku u źródła: karta wyniku kucia, EQ, sprzedaż i podgląd biorą `nazwa_en` z katalogów (składniki np. Slime Goo, Troll Moss, Grove Heart).
 
+**Poprawki 16.12 wieczór ([[Rejestr decyzji|D-292]], agent Karola; w Studio, gry nie publikowaliśmy):**
+- Bez podglądu przedmiotu. Karol: „Absolutnie nie pokazuj Likely itemu. Psujemy i spoilerujemy output”. Zniknęły ikona i napisy „LIKELY: …”, „1 OF 3 …”, „+X% BETTER”, „LEVEL UP FOR BETTER ITEMS” i „BEST ITEM OF THIS LAND”, także dwa wiersze 50/50 u Wojownika. Pod gniazdami został jeden napis o wsadzie: „PUT INGREDIENTS IN” / „ADD n MORE” / „READY TO FORGE!”. Okno nadal pyta serwer o szanse (`szanse`), ale bierze z odpowiedzi tylko pigułki.
+- Pigułki szans w jednym wierszu. Pięć pigułek (Common, Rare, Epic, Legendary i różowa Unique) stoi rzędem na środku pod napisem. Same procenty, bez podpisu „UNIQUE”, napis 34 px projektu w pigułce 98 × 46. Licznik „n / 16 (min 4)” jest pod pigułkami.
+- Strona UPGRADE nie mruga. Lista przedmiotów, wiersze statystyk i kafel na postumencie przerysowują się tylko wtedy, gdy coś się w nich zmieniło. „Wyskok” kafla gra tylko przy innym przedmiocie. Wcześniej przy każdym odświeżeniu, np. po przejściu z FORGE na UPGRADE, wszystko budowało się od nowa i kafel wyskakiwał ze skali 0,6.
+- Próba Play 16.12 nie zrobiła zrzutu okna. Świeży gracz próby stoi na ekranie wyboru klasy i rasy, który kończy dopiero przycisk PLAY, a pod nim okna się nie otwierają. Stan okna sprawdziła próba: 5 pigułek w jednym rzędzie, bez „UNIQUE” i bez „LIKELY”.
+
 ## Symulacja
 Narzędzie: `swiat/kuznia/symulacja_d283.py` (plansza: `swiat/kuznia/plansza_d283.py`, raport w panelu). Założenia: 3 krainy × 250 walk, łup 85 % zwykłe / 12 % rzadkie / 3 % Strażnik, poziom gracza Las 1→10, Bagno 10→25, Dżungla 26→45, 2000 przejść na wariant. Gracz kuje, gdy ma 4 sztuki i token; Rybki pominięte (to osobna optymalizacja D-280).
 

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Karola (D-292: kuźnia bez LIKELY, UPGRADE biżuterii u maga, miganie okien)
+- **Karol (uwagi z gry, D-292):** „Absolutnie nie pokazuj Likely itemu”; pigułki szans w jednym wierszu, bez podpisu UNIQUE, mniejsza czcionka; ulepszanie pierścieni i biżuterii u maga, w takim samym oknie jak u kowala; okna migają przy zmianie zakładki.
+- **W grze (Studio, bez publikacji):** kuźnia bez podglądu przedmiotu, został jeden napis o wsadzie. Pięć pigułek (z Unique) w jednym rzędzie, same procenty. Okno maga ma zakładki ENCHANT | JEWELRY | UPGRADE, a UPGRADE to ten sam moduł co u kowala: koło ocen F–SSS, koszt rolki Las 15 / Bagno 40 / Dżungla 75 Rybek, tylko przy magu, opłata przed zapisem. Strona UPGRADE przerysowuje się tylko po zmianie, a zakładki maga najpierw wczytują dane, potem podmieniają widok.
+- **Sprawdzone:** testy biżuterii 31/31 (126 przypadków wzorcowych Luau = Python), kuźnia 23/23. Play biżuterii 8/10: ulepszanie przez klienta działa (trafienie F→D zapisane, pudło bez zmiany, −15 Rybek za rolkę), konsola czysta. Oba błędy były w samej próbie: ekran wyboru klasy zasłonił okna, więc bez zrzutów, i powtórzone id sztuki. Próba jest poprawiona.
+- **Pliki:** `src/client/OknoKuzniClient.client.luau`, `src/client/OknoUlepszania.luau`, `src/client/UlepszanieBizuterii.luau` (nowy), `src/client/OknoEnchanteraClient.client.luau`, `src/client/StronaBizuterii.luau`, `swiat/bizuteria/` (ustawienia, dane, logika Luau i Python, serwer, testy, próba Play).
+- **Notatki:** [[Kuźnia — składnik wybiera przedmiot (D-283)]], [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: drzewko na później i ostrzejsze grafiki)
 - **Karol (uwagi z gry, D-292):** korzenie drzewka gracza i petów otwarte od startu, przyspieszenie walk i „+10 miejsc na pety” później, drugi i trzeci slot dużo później, drzewko na 12 krain, ostrzejsze grafiki.
 - **W grze (Studio, bez publikacji):** korzenie HERO i PETS za darmo i nadawane także starym zapisom; x2 za Strażnika Bagna (60 Diamentów), x3 za Strażnika Dżungli (120), x4 od poziomu 40 (200); SLOT II za Strażnika Dżungli (150), SLOT III od poziomu 60 (300); PET BAG I od poziomu 25 (40), II od 50 (60); STR II i CON II od 15, LUCKY FIND od 20, ALL STATS od 30. Krok poradnika to STR I za 15. Kupione wcześniej węzły zostają, bez zwrotu.

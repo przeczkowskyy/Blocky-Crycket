@@ -114,7 +114,13 @@ Paweł 11.12 (poprawka): na każdy typ 4 Common, 3 Rare, 2 Epic, 1 Legendary i 1
   - wiersz statystyki wszędzie ten sam: plakietka oceny (F…SSS) → skrót (STR, DEX…) → liczba → ikonka statystyki → premia z łączenia na zielono w nawiasie, np. `B DEX 4 👢 (+1)`. Podpowiedź EQ, karta sztuki u maga, karta YOU GOT i plansza kilku sakiew;
   - odpowiedź na pytanie Pawła: łączenie **nie podnosi ocen**, to osobna premia w nawiasie (+10% wartości bazowej na poziom, co najmniej +1, liczone bez mnożnika oceny); oceny poprawia tylko koło ocen u kowala (niżej, jeszcze niezrobione dla biżuterii);
   - przy okazji: napis „PUT A WEAPON HERE” nie prześwituje już na stronie JEWELRY po ponownym otwarciu okna maga.
-- [ ] Koło ocen biżuterii u kowala; łączenie broni MERGE.
+- [x] Ulepszanie ocen biżuterii u maga (16.12.2026, [[Rejestr decyzji|D-292]], agent Karola; Karol: „W upgraderze powinno też dać się upgradować pierścienie i ich statystyki. Ale to u maga powinien być ten upgrader — takie samo UI może być jak u kowala”). W Studio, gry nie publikowaliśmy.
+  - okno maga ma trzecią zakładkę **UPGRADE** (ENCHANT | JEWELRY | UPGRADE). To ten sam moduł co strona UPGRADE kuźni (`src/client/OknoUlepszania.luau`): lista sztuk, wybór statystyki, koło ocen F–SSS, koszt w Rybkach i AUTO. Moduł `src/client/UlepszanieBizuterii.luau` dostarcza dane z `Bizuteria` i pokazuje wartości bez mnożnika sprzętu;
+  - serwer liczy jak u kowala: te same szanse awansu (F 95 % … SS 12 %) i start od obecnej oceny. Koszt rolki zależy od krainy sztuki: Las 15, Bagno 40, Dżungla 75 Rybek (z ustawień kuźni). Akcje `ulepszenie` (plan) i `ulepsz` działają tylko przy magu. Opłata za wykonane rolki idzie przez `WydajZloto` przed zapisem. Trafienie zapisuje nową ocenę w danych biżuterii, pudło zostawia ocenę. Licznik questów „ocena_<cel>” jest wspólny z kowalem;
+  - logika `L.planUlepszenia` / `L.ulepsz` ma lustro w Pythonie, przypadki wzorcowe (126) i testy (31 zielonych). Próba Play (`testy/proba_play.py`, kroki B08–B10): trafienie F→D zapisane, pudło C→B bez zmiany, Rybki −15 za rolkę;
+  - zmiana zakładki u maga najpierw wczytuje dane nowej strony, dopiero potem podmienia widok (koniec migania pustej strony JEWELRY);
+  - uwaga do balansu: przy małych statystykach Lasu ocena często nic nie dodaje (Bell Collar F…SSS = 3, 3, 4, 4, 4, 5, 5, 6, a CON 4 przy C i przy B), tak samo jak „DMG 20 > 20” w kuźni na zrzucie Karola. Wzór statystyk zostaje bez zmian — to do optymalizacji D-280.
+- [ ] Łączenie broni MERGE.
 - [ ] Premie ⚙ (obrażenia, krytyk, unik, pełna mana) — czekają na silnik walki Karola, w oknie z dopiskiem „soon”.
 
 ## 5. Kolejność po akceptacji
