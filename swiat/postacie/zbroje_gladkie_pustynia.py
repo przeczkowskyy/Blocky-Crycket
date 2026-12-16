@@ -302,8 +302,8 @@ def sfinks_helm():
                     [0.25, 0.26, 0.31], "g", n=2.4, segm=12, kopula=0.4, ile=8,
                     tony=[{"ny": [0.5, 1.0], "ton": "gj"}] + pasy))
     # twarz sfinksa na czole: pysk, oczy (świecą), nos, kły
-    cz.append(kula(S, _cps(0.0, 3.27, -0.03), 0.17, "a", skala=(1.45, 0.72, 0.5), segm=12, n=6,
-                   tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))                       # pysk
+    cz.append(kula(S, _cps(0.0, 3.27, -0.01), 0.2, "aj", skala=(1.45, 0.72, 0.55), segm=12, n=6,
+                   tony=[{"ny": [-1.0, -0.4], "ton": "a"}]))                      # pysk (runda 1: wyraźniejszy)
     for zn in (1, -1):
         cz.append(kula(S, _cps(0.25 * zn, 3.43, 0.0), 0.1, "c", skala=(1.6, 0.8, 0.4), rot=(0, 0, -12 * zn), segm=12,
                        n=5))                                                     # obwódka oka
@@ -312,23 +312,24 @@ def sfinks_helm():
         cz.append(stozek(S, _cps(0.075 * zn, 3.19, 0.05), _cps(0.075 * zn, 3.04, 0.07), 0.03, "w", r1=0.006))  # kieł
         cz.append(kula(S, _cps(0.24 * zn, 3.56, 0.0), 0.06, "ad", skala=(2.2, 0.5, 0.4), rot=(0, 0, -10 * zn),
                        segm=8, n=4))                                             # brew
-    cz.append(kula(S, _cps(0.0, 3.29, 0.07), 0.055, "k", skala=(1.35, 0.8, 0.7), segm=10, n=5))   # nos
+    cz.append(kula(S, _cps(0.0, 3.3, 0.1), 0.075, "k", skala=(1.35, 0.8, 0.7), segm=10, n=5))     # nos
     # klejnot na czole w złotej ramce
     cz.append(klejnot(S, _cps(0.0, 3.6, 0.0), 0.085, 0.115, "g", segm=4, skala=(1.0, 1.0, 0.45)))
     cz.append(klejnot(ST, _cps(0.0, 3.6, 0.04), 0.055, 0.08, "n", segm=4, skala=(1.0, 1.0, 0.55)))
-    # figurka siedzącego kota na czubku (tułów, łapki, głowa, uszy, turkus na czole)
-    yb = WYS_K + 0.02
-    cz.append(kula(S, (0.0, yb + 0.13, -0.12), 0.19, "a", skala=(0.95, 1.05, 1.05), segm=12, n=6,
-                   tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))
+    # figurka siedzącego kota na czubku (runda 1: ok. 1,7 raza większa — z kamery gry była guziczkiem)
+    yb = WYS_K - 0.02
+    cz.append(kula(S, (0.0, yb + 0.22, -0.18), 0.32, "a", skala=(0.95, 1.05, 1.05), segm=14, n=7,
+                   tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))                       # tułów
     for zn in (1, -1):
-        cz.append(loft(S, [(0.07 * zn, yb + 0.2, 0.02), (0.07 * zn, yb + 0.02, 0.07)], 0.045, 0.045, "a", segm=8,
-                       kopula=0.6, bez_decymacji=True))                          # przednie łapki
-        cz.append(stozek(S, (0.085 * zn, yb + 0.43, -0.02), (0.12 * zn, yb + 0.57, -0.03), 0.05, "a", r1=0.01,
+        cz.append(loft(S, [(0.12 * zn, yb + 0.32, 0.06), (0.12 * zn, yb + 0.03, 0.14)], 0.07, 0.07, "a", segm=8,
+                       kopula=0.6, bez_decymacji=True, tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))  # przednie łapki
+        cz.append(stozek(S, (0.14 * zn, yb + 0.74, -0.04), (0.2 * zn, yb + 0.96, -0.06), 0.08, "a", r1=0.012,
                          tony=[{"t": [0.5, 1.0], "ton": "aj"}]))                 # uszy figurki
-    cz.append(kula(S, (0.0, yb + 0.38, 0.0), 0.14, "a", skala=(1.1, 0.95, 1.0), segm=12, n=6,
+        cz.append(kula(S, (0.075 * zn, yb + 0.66, 0.19), 0.03, "c", skala=(1.5, 0.7, 0.5), segm=8, n=4))  # oczy
+    cz.append(kula(S, (0.0, yb + 0.64, 0.0), 0.23, "a", skala=(1.1, 0.95, 1.0), segm=14, n=7,
                    tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))                       # głowa figurki
-    cz.append(kula(S, (0.0, yb + 0.34, 0.13), 0.035, "k", skala=(1.2, 0.8, 0.6), segm=8, n=4))       # nosek figurki
-    cz.append(klejnot(ST, (0.0, yb + 0.44, 0.125), 0.035, 0.05, "n", segm=4, skala=(1.0, 1.0, 0.5)))
+    cz.append(kula(S, (0.0, yb + 0.58, 0.21), 0.05, "k", skala=(1.2, 0.8, 0.6), segm=8, n=4))        # nosek figurki
+    cz.append(klejnot(ST, (0.0, yb + 0.76, 0.2), 0.055, 0.075, "n", segm=4, skala=(1.0, 1.0, 0.5)))  # turkus
     zf = _cps(0.0, 3.6, 0.0)[2]
     return SF_.rzecz("helm", "Kaptur z Kamienną Głową Sfinksa", "Sphinx Gaze Hood", (75, 565, 445, 950),
                      {S: _s("Head", 5600), ST: _s("Head", 160, "5CF2E6")}, cz,
@@ -463,13 +464,13 @@ def faraon_helm():
                     [0.29, 0.3, 0.34], "g", n=2.4, segm=12, kopula=0.4, ile=8,
                     tony=[{"ny": [0.5, 1.0], "ton": "gj"}] + pasy))                # boczne poły nemes
     # złota kocia głowa na czole
-    cz.append(kula(S, _cp(0.0, 3.44, 0.03), 0.15, "g", skala=(1.1, 0.95, 0.55), segm=14, n=6,
-                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    cz.append(kula(S, _cp(0.0, 3.42, 0.04), 0.21, "g", skala=(1.1, 0.95, 0.55), segm=14, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))                      # (runda 1: większa)
     for zn in (1, -1):
-        cz.append(stozek(S, _cp(0.085 * zn, 3.53, 0.03), _cp(0.13 * zn, 3.68, 0.02), 0.05, "g", r1=0.01,
+        cz.append(stozek(S, _cp(0.12 * zn, 3.55, 0.04), _cp(0.18 * zn, 3.76, 0.03), 0.07, "g", r1=0.012,
                          tony=[{"t": [0.5, 1.0], "ton": "gj"}]))                  # uszy
-        cz.append(klejnot(SE_F, _cp(0.06 * zn, 3.46, 0.105), 0.022, 0.03, "n", segm=4, skala=(1.4, 0.8, 0.5)))  # oczy
-    cz.append(kula(S, _cp(0.0, 3.39, 0.115), 0.022, "gd", skala=(1.3, 0.8, 0.6), segm=8, n=4))   # nosek
+        cz.append(klejnot(SE_F, _cp(0.085 * zn, 3.45, 0.15), 0.03, 0.042, "n", segm=4, skala=(1.4, 0.8, 0.5)))  # oczy
+    cz.append(kula(S, _cp(0.0, 3.37, 0.16), 0.03, "gd", skala=(1.3, 0.8, 0.6), segm=8, n=4))     # nosek
     zf = _cp(0.0, 3.44, 0.0)[2]
     return FK_.rzecz("helm", "Nakrycie Faraona w Pasy", "Pharaoh Striped Headdress", (42, 1070, 456, 1493),
                      {S: _s("Head", 5600), SE_F: _s("Head", 60, "5CF2E6")}, cz,
@@ -483,16 +484,16 @@ def faraon_klata():
     S, SN = "Klata", "Naramiennik"
     K = SZ.Kirys(S, "w", "wj", rabek="g", kolnierz="g", n=3.4)
     cz = [K.bryla()]
-    cz.append(loft(S, [(0, 1.63, 0.0), (0, 1.75, 0.0), (0, 1.87, 0.0)], [0.93, 0.91, 0.79], [0.78, 0.76, 0.67], "g",
-                   n=3.4, segm=32, konce=("plaski", "kopula"), kopula=0.3, ile=6,
-                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}, {"y": [1.69, 1.73], "ton": "t"},
-                         {"y": [1.62, 1.645], "ton": "gd"}]))                    # kołnierz usekh
-    for x in (-0.5, -0.25, 0.25, 0.5):
-        cz.append(klejnot(SE_F, K.punkt(x, 1.71, 0.075), 0.04, 0.055, "n", segm=4, skala=(1.0, 1.0, 0.5)))
-    cz.append(klejnot(S, K.punkt(0.0, 1.69, 0.06), 0.1, 0.13, "g", segm=6, skala=(1.0, 1.0, 0.45)))
-    cz.append(klejnot(SE_F, K.punkt(0.0, 1.69, 0.1), 0.065, 0.09, "n", segm=6, skala=(1.0, 1.0, 0.55)))
+    cz.append(loft(S, [(0, 1.5, 0.0), (0, 1.62, 0.0), (0, 1.75, 0.0), (0, 1.87, 0.0)], [0.91, 0.905, 0.88, 0.77],
+                   [0.78, 0.77, 0.75, 0.66], "g", n=3.4, segm=32, konce=("plaski", "kopula"), kopula=0.3, ile=8,
+                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}, {"y": [1.6, 1.68], "ton": "t"},
+                         {"y": [1.49, 1.53], "ton": "gd"}, {"y": [1.72, 1.74], "ton": "gd"}]))  # usekh (runda 1: szerszy)
+    for x in (-0.62, -0.36, 0.36, 0.62):
+        cz.append(klejnot(SE_F, K.punkt(x, 1.64, 0.085), 0.055, 0.075, "n", segm=4, skala=(1.0, 1.0, 0.5)))
+    cz.append(klejnot(S, K.punkt(0.0, 1.62, 0.07), 0.13, 0.17, "g", segm=6, skala=(1.0, 1.0, 0.45)))
+    cz.append(klejnot(SE_F, K.punkt(0.0, 1.62, 0.115), 0.085, 0.115, "n", segm=6, skala=(1.0, 1.0, 0.55)))
     for zn in (1, -1):                                                             # złote lamówki pół
-        cz.append(K.zyla(S, [(0.14 * zn, 1.6), (0.17 * zn, 1.35), (0.21 * zn, 1.03)], "g", s0=0.035, grub=0.02,
+        cz.append(K.zyla(S, [(0.15 * zn, 1.48), (0.17 * zn, 1.3), (0.21 * zn, 1.03)], "g", s0=0.035, grub=0.02,
                          wys=0.01))
     P = SZ.Plaszcz(ton="w", jasny="wj", rant="g", naprzemian=("w", "wd", "w", "wj", "w", "wd", "w"))
     cz += P.czesci()
@@ -500,7 +501,7 @@ def faraon_klata():
     return FK_.rzecz("klata", "Szata ze Złotym Kołnierzem", "Robe with Golden Collar", (481, 1086, 947, 1491),
                      {S: _s("UpperTorso", 4200), SE_F: _s("UpperTorso", 200, "5CF2E6"), **P.siatki(),
                       SN: _s("LeftUpperArm", 1300, para="y180")}, cz,
-                     {"Efekt_Iskry": (0.0, 1.69, 0.95)}, {SE_F: {"neon": "5CF2E6", "puls": 0.7}}, "puls,aura",
+                     {"Efekt_Iskry": (0.0, 1.62, 0.95)}, {SE_F: {"neon": "5CF2E6", "puls": 0.7}}, "puls,aura",
                      zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
 
 

@@ -1,0 +1,27 @@
+{
+ "id": "pustynia_legenda_sfinks_buty",
+ "nazwa": "Buty z Łapami Sfinksa",
+ "set": "Spojrzenie Sfinksa",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF2E6",
+ "kolor_efektu2": "D8FFFA",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

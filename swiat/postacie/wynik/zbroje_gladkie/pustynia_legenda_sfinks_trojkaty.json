@@ -1,0 +1,25 @@
+{
+ "pustynia_legenda_sfinks_helm": {
+  "Helm": 5096,
+  "Swiec_Turkus": 224
+ },
+ "pustynia_legenda_sfinks_klata": {
+  "Klata": 2144,
+  "Swiec_Turkus": 1276,
+  "Peleryna": 1092,
+  "Peleryna_Dol": 1288,
+  "Naramiennik": 600
+ },
+ "pustynia_legenda_sfinks_rekawice": {
+  "Rekawica": 1164,
+  "Swiec_Turkus": 16
+ },
+ "pustynia_legenda_sfinks_pas": {
+  "Pas": 1536,
+  "Swiec_Turkus": 208
+ },
+ "pustynia_legenda_sfinks_buty": {
+  "But_Golen": 948,
+  "But_Stopa": 1156
+ }
+}

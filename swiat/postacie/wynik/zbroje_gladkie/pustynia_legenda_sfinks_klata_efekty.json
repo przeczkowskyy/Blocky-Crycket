@@ -1,0 +1,25 @@
+{
+ "id": "pustynia_legenda_sfinks_klata",
+ "nazwa": "Płaszcz z Piaskowca ze Świecącymi Pęknięciami",
+ "set": "Spojrzenie Sfinksa",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF2E6",
+ "kolor_efektu2": "D8FFFA",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.76,
+    0.9
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Turkus": {
+   "neon": "5CF2E6",
+   "puls": 0.7
+  }
+ }
+}
