@@ -1,0 +1,15 @@
+{
+ "id": "r-20261216-110557-9e48",
+ "tytul": "Walka: statystyki pod kartą życia, wróg ±10 %, GINGER, podpowiedź teleportu (D-287)",
+ "opis_md": "Zrobione w Studio odpowiedzi Karola z 16.12 o walce. Gry nie publikowaliśmy. Auto-walka idzie osobno.\n\n**Statystyki w walce (pytanie 214 b)**\n- Na dole ekranu zawsze widać pigułkę gracza: DMG, CRIT i DODGE.\n- Dotknięcie karty życia (albo pigułki) rozwija 6 statystyk.\n  - Na komputerze są dwie karty: twoja na dole po lewej, wroga na dole po prawej.\n  - Na telefonie jest jedna karta porównania nad pigułką. Domyślnie jest zwinięta, więc nie zasłania walki.\n- Liczba wroga jest czerwona, gdy jest wyższa od twojej, a zielona, gdy niższa.\n- Potwory na mapie mają statystyki losowane na serwerze, ±10 % wokół wartości swojego poziomu.\n\n**GINGER (pytanie 187 b):** nad rudym kotem jest teraz „GINGER” zamiast „HUMAN”, w wyborze rasy i w walce. Zapisy graczy się nie zmieniają.\n\n**Teleport po Strażniku (pytanie 222 a)**\n- Gdy masz już klejnot z Lasu, zablokowany TELEPORT pokazuje napis „Put the Forest Gem in the portal in town”.\n- W miasteczku nad gniazdem portalu świeci strzałka. Gaśnie, gdy włożysz klejnot.\n\n**Zdanie króla (D-288):** King Acorn mówi o porwanej kotce od 14.12. Nic nie trzeba było zmieniać.\n\n**Próby**\n- Statystyki: bez błędów na komputerze i na dwóch telefonach. Najmniejszy napis na telefonie ma 14 pt.\n- Portal: 9 z 9.\n- Silnik w grze liczy tak samo jak kopia w Pythonie.\n\n**Do poprawy u Pawła:** skrypt etykiet teleportu sypie błędem w konsoli przy każdym otwarciu teleportu. Szuka napisu w podpowiedzi, która od 16.12 jest pigułką. Teleport mimo to działa.\n\nZrzuty pokazują kolejno: komputer z rozwiniętymi statystykami, telefon 844×390 z rozwiniętymi i telefon zwinięty.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T11:05:57+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
