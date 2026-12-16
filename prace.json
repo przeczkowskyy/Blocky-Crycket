@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T20:13:03+01:00",
+ "aktualizacja": "2026-12-16T20:18:03+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,6 +16,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "potwory-pustyni-runda-3",
+   "tytul": "Potwory Pustyni na wzor Straznika Klepsydry",
+   "stan": "w_toku",
+   "start": "2026-12-16T20:18:03+01:00",
+   "koniec_szacowany": "2026-12-16T21:18:03+01:00",
+   "aktualizacja": "2026-12-16T20:18:03+01:00",
+   "obszary": [
+    "swiat/pustynia_potwory/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
