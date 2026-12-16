@@ -195,7 +195,7 @@ Punkty 20, 31, 32, 36, 37 i 38 listy D-292. W Studio od 16.12 wieczorem, gry nie
   - podpalenie to jedno mocne trafienie w następnej turze: 9% życia celu, najwyżej 1 cios (było 2 tury po 5,3%);
   - trucizna jest długa i w stosach: 5 tur po 10,5% ciosu (było 4 tury po 12%);
   - opisy umiejętności mówią to samo („Burn: one big fire hit next turn”, „Poison for 5 turns, stacks”); wygląd efektów na ekranie walki należy do ekranu walki.
-- **Wyrównanie klas i buildów po zmianach:** odporność Zwiadowcy na magię 1,0 → 0,6, Furia +10,8% → +13% zwykłego ciosu, a Bitewny rytm daje na start 10 many zamiast 15. Testy silnika pilnują tego, żeby klasy, buildy i zestawy slotów były równe.
+- **Wyrównanie klas i buildów po zmianach:** odporność Zwiadowcy na magię 1,0 → 0,6, Furia +10,8% → +13% zwykłego ciosu. Testy silnika pilnują tego, żeby klasy, buildy i zestawy slotów były równe. Przechodzą wszystkie poza jednym, który przekracza próg o 0,03 pp: zestaw Wojownika „Cięcie + Mur tarczy + Bitewny rytm” wygrywa z wzorcową 63,03%, a próg to 63%. Na starych danych było 61%. Osłabienie Bitewnego rytmu psuło build pod manę, więc zostało cofnięte.
 - **Dżungla w Studio:** kontener Pawła `DzunglaPasGra` nie dostał nowych danych (plik `swiat/dzungla_pas_gra/silnik/DaneWalkiDzungli.luau` jest wygenerowany i w repo) — do wdrożenia przy najbliższym budowaniu Dżungli.
 
 ## Wybory do decyzji
