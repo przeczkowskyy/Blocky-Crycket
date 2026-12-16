@@ -185,7 +185,8 @@ end
 local function canBuy(node): (boolean, number)
 	local l = lvl(node.id)
 	if node.soon or node.hidden or l >= node.max or not Data.isAvailable(node, levels)
-		or not Data.forClass(node, player:GetAttribute("Class")) then
+		or not Data.forClass(node, player:GetAttribute("Class"))
+		or not Data.reqMet(node, player) then -- D-287, agent Karola 16.12: dodatkowy warunek węzła
 		return false, 0
 	end
 	local cost = Data.cost(node, l + 1)
@@ -506,6 +507,9 @@ local function placeTooltip()
 		tipHint.Text, tipHint.TextColor3 = "COMING SOON", GALAZ_KOLOR.Fioletowy
 	elseif maxed then
 		tipHint.Text, tipHint.TextColor3 = node.depth == 0 and "UNLOCKED" or "MAX LEVEL", Color3.fromRGB(208, 140, 20)
+	elseif not Data.reqMet(node, player) then -- D-287, agent Karola 16.12: np. AUTO FIGHT przed pierwszym Strażnikiem
+		local req = Data.requirement(node)
+		tipHint.Text, tipHint.TextColor3 = if req then req.hint else "LOCKED", Color3.fromRGB(214, 60, 50)
 	elseif ok then
 		tipHint.Text, tipHint.TextColor3 = "HOLD TO UPGRADE", GRANAT
 	else
@@ -1320,6 +1324,17 @@ local function refresh()
 end
 player:GetAttributeChangedSignal("SkillTree"):Connect(refresh)
 player:GetAttributeChangedSignal("Class"):Connect(refresh) -- inna klasa = inne węzły gałęzi umiejętności
+-- D-287, agent Karola 16.12: spełniony warunek węzła (np. pokonany Strażnik) odblokowuje zakup bez ponownego otwierania
+do
+	local atrybuty: { [string]: boolean } = {}
+	for _, node in pairs(Data.Nodes) do
+		local req = Data.requirement(node)
+		if req and not atrybuty[req.attr] then
+			atrybuty[req.attr] = true
+			player:GetAttributeChangedSignal(req.attr):Connect(refresh)
+		end
+	end
+end
 player:GetAttributeChangedSignal("Gems"):Connect(function()
 	updateAlert()
 	if not hold then

@@ -13766,7 +13766,21 @@
       "moderation": "Approved",
       "roblox_target": "Workspace/JajkaCandyPodglad",
       "notes": "zasób 100324518597642 (Open Cloud przez Studio MCP)"
+    },
+    "HexAutoFight": {
+      "created_at": "2026-12-16T09:26:51+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/AutoWalka/HexAutoFight.png",
+      "usage": "ikona heksa drzewka AUTO FIGHT i przepustki AUTO PASS (D-287)",
+      "notes": "16.12.2026 agent Karola: zlozenie PIL (zielone strzalki petli + miecz z HexPowerSlash)",
+      "updated_at": "2026-12-16T09:27:00+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-16T09:27:00+00:00",
+      "approved_sha256": "521ca9a0a16f687f145fd476a6524a33056793e8bc134a6fdccebb20411f0597",
+      "roblox_image": "93923615440498"
     }
   },
-  "updated_at": "2026-12-15T21:47:04+00:00"
+  "updated_at": "2026-12-16T09:27:00+00:00"
 }

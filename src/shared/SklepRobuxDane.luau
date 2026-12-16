@@ -44,4 +44,14 @@ Dane.Sekcje = {
 	},
 } :: { Sekcja }
 
+-- D-287, agent Karola 16.12: pozycje gotowe w kodzie, ale jeszcze NIE w oknie sklepu — lista i ceny czekają na wybór
+-- ludzi (D-288, pytanie 236). Po wyborze przenieść pozycję do sekcji wyżej (okno sklepu rysuje tylko Dane.Sekcje).
+-- AUTO PASS: serię auto-walki bez limitu daje src/server/AutoWalka.server.luau — gdy `produkt` dostanie numer
+-- Game Passa, serwer sam sprawdzi posiadanie (UserOwnsGamePassAsync) i zakup w grze; do tego czasu tylko próby.
+-- Cena roboczo z wariantu (b) D-288.
+Dane.Wkrotce = {
+	{ id = "autopass", nazwa = "AUTO PASS", opis = "Auto-fight with no series limit.", ikona = "HexAutoFight", cena = 249,
+		produkt = 0 },
+} :: { Pozycja }
+
 return Dane

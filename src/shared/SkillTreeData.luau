@@ -71,6 +71,11 @@ local TABS = {
 					-- publikuje sumę jako atrybut gracza DrzewkoZnalezisko (%), łup losuje kuźnia
 					{ "Find", 3, -1, "Loot", "HexTreasure", "LUCKY FIND", "Find", 2, 5,
 						"Chance for a bonus ingredient after a won fight" },
+					-- D-287, agent Karola 16.12: AUTO FIGHT — seria auto-walk w krainie (ST_AutoFight = długość serii, 20).
+					-- Kupno dopiero po pokonaniu pierwszego Strażnika (REQUIRES niżej: atrybut PokonalStraznikaLasu).
+					-- Serię prowadzi src/server/AutoWalka.server.luau; przepustka AUTO PASS (SklepRobuxDane) zdejmuje limit.
+					{ "AutoFight", 0, -1, "", "HexAutoFight", "AUTO FIGHT", "AutoFight", 20, 1,
+						"Auto-fight a series of 20 fights in a biome" },
 				},
 			},
 			{
@@ -177,7 +182,13 @@ local MINUS = { EggDiscount = true }
 
 -- statystyki liczone w sztukach, nie w procentach: opis węzła mówi wszystko
 local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true, EggSpeed = true,
-	PetStorage = true, EggAuto = true }
+	PetStorage = true, EggAuto = true, AutoFight = true }
+
+-- D-287, agent Karola 16.12: węzły z dodatkowym warunkiem — atrybut gracza musi być true (ustawia go serwer gry).
+-- Bez warunku węzeł jest zablokowany jak przy niekupionym rodzicu; `hint` = podpowiedź w oknie drzewka.
+local REQUIRES: { [string]: { attr: string, hint: string } } = {
+	Player_AutoFight = { attr = "PokonalStraznikaLasu", hint = "BEAT THE GROVE GUARDIAN" },
+}
 
 -- Pety: magazyn (D-203) i kliknięcia otwierające jajo — wartości bazowe, do których dolicza się drzewko.
 SkillTreeData.PET_STORAGE_BASE = 50
@@ -334,6 +345,20 @@ function SkillTreeData.isAvailable(node: Node, levels: { [string]: number }): bo
 		end
 	end
 	return false
+end
+
+-- D-287, agent Karola 16.12: dodatkowy warunek węzła (REQUIRES) — nil, gdy węzeł go nie ma
+function SkillTreeData.requirement(node: Node): { attr: string, hint: string }?
+	return REQUIRES[node.id]
+end
+
+-- warunek spełniony (albo węzeł go nie ma); gracz nil = warunek niespełniony
+function SkillTreeData.reqMet(node: Node, player: Player?): boolean
+	local req = REQUIRES[node.id]
+	if not req then
+		return true
+	end
+	return player ~= nil and player:GetAttribute(req.attr) == true
 end
 
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)

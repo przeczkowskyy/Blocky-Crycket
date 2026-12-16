@@ -259,6 +259,9 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 	if lvl >= node.max or not Data.isAvailable(node, levels) then
 		return
 	end
+	if not Data.reqMet(node, player) then
+		return -- D-287, agent Karola 16.12: dodatkowy warunek węzła (AUTO FIGHT: pokonany pierwszy Strażnik)
+	end
 	local cost = Data.cost(node, lvl + 1)
 	local gems = player:GetAttribute("Gems")
 	if typeof(gems) ~= "number" or gems < cost then

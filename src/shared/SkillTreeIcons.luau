@@ -33,6 +33,7 @@ return {
 	HexAgility = "rbxassetid://88047739727158",
 	HexAllStats = "rbxassetid://84492039928856",
 	HexArmor = "rbxassetid://107763037672800",
+	HexAutoFight = "rbxassetid://93923615440498",
 	HexBarrier = "rbxassetid://124463680595524",
 	HexBattleRhythm = "rbxassetid://123774513418779",
 	HexColossus = "rbxassetid://85054060561499",
