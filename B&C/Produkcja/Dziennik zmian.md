@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 22:35 · Claude Code u Karola (D-296: stare potwory Lasu wracają)
+- **Decyzja Karola:** „Przywróć stare moby i ich wygląd. Stare były lepsze” — zapisane jako D-296 (zmienia D-294 w części o Lesie, Bagnie i Dżungli); dopisek pod pytaniem 243, nowe pytanie 244 o styl Pustyni względem trzech pierwszych krain.
+- **Studio:** pięć potworów Lasu (Forest Slime, Shroomling, Thorn Wolf, Forest Troll, Grove Guardian) cofniętych `wdroz.py cofnij` do starych modeli z brył w szablonach walki i na pasie; biblioteka `ReplicatedStorage/SiatkiPotworow` usunięta; liczby części zgodne z danymi pakietu, dane szablonów bez zmian od publikacji 1489. Krótka walka ze starym slime'em w Play: cała walka, konsola bez błędów. Opublikowana gra nigdy nie miała nowych potworów.
+- **Repo:** nowe modele, narzędzia i plansze Lasu, Bagna i Dżungli zostają jako historia; zadania D-294 odwołane. Nieskończone poprawki narzędzia (rozjaśnianie, pomiar) nie weszły do repo.
+- Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-16 21:40 · Claude Code u Karola (publikacja: uwagi Karola z gry, D-285–D-292)
 - **Opublikowane:** wersja 1489 (21:38) — wszystko z 16.12: sety Lasu i epickie zbroje Dżungli, pety z gwiazdkami i MERGE za Rybki, auto-walka z przepustką i przyspieszenie w drzewku, oraz cała lista uwag Karola z gry (D-292: poradnik od Króla bez „za darmo”, kuźnia bez LIKELY, ulepszanie biżuterii u maga, drzewko rozciągnięte na 12 krain, karczma bez TRACKED, balans walki, świat przy bramie). Karol 16.12 wieczór: „Możemy publikować nasze rzeczy w grze — Paweł zajmuje się teraz jedynie następnym biomem” (Pustynia zamknięta dla graczy).
 - **Przed publikacją:** wszystkie 39 dziś zmienionych skryptów `src/` zgodne w Studio z repo; próba dymna 14/14, konsola bez błędów; `publikacja_bc.py --sprawdz` wyłapał nieaktualne `DaneStanu.luau` po balansie walki — wygenerowane od nowa (Battle Rhythm 0,13 jak silnik), test 8m poprawiony, stan gracza 94/94.

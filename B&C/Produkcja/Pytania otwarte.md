@@ -2605,3 +2605,12 @@ Gra: bc
 Szczegóły: plansze `swiat/las_potwory_candy/podglad/` (`przed_po.jpg`, `rodzina.jpg`, `atak.jpg`). Zdanie agenta (D-114): (a) — inaczej Pustynia będzie odstawać od trzech pierwszych krain, a to Las gracz widzi najpierw; podmiana jest tania, bo kości i klipy są te same. Poprawki: slime jest zbyt żółty, Strażnik mało się zmienił i blado wypada przy Strażniku Pustyni. Potem to samo czeka Bagno i Dżunglę (10 potworów). Zmienię zdanie, jeśli testerzy chwalą obecne potwory Lasu — wtedy (b). Niesprawdzone: eksport do Roblox, światło gry, telefon.
 **Odpowiedź:** Paweł (czat z agentem, 2026-12-16): „wyślij poprawione pety lasu Karolowi, zleć jego agentowi, żeby poprawił tak samo pety reszty krain” — wariant (a), razem z Bagnem i Dżunglą.
 Rozstrzyga: D-294
+Dopisek: Karol (czat z agentem, 2026-12-16 ok. 22:05), po zrzutach walk z nowymi potworami w Studio: „Przywróć stare moby i ich wygląd. Stare były lepsze” — wariant (c); w Studio cofnięte, zapis w D-296, spór o styl Pustyni w pytaniu 244.
+
+## 244. Karol, Paweł: Pustynia w innym stylu niż trzy pierwsze krainy?
+- Karol 16.12 przywrócił stare potwory Lasu („stare były lepsze”, D-296), a potwory Pustyni Pawła są w nowym stylu (D-293, D-295).
+- (a) każda kraina ma swój styl — Pustynia zostaje nowa; (b) Pustynia też w starym stylu; (c) wracamy do nowego stylu wszędzie, z poprawkami Karola.
+- Do ustalenia między Karolem i Pawłem; do tego czasu nic się nie zmienia (Pustynia zamknięta dla graczy).
+Gra: bc
+
+Szczegóły: nowe potwory Lasu w walce: `swiat/las_potwory_candy/podglad/walka_play_slime.jpg`, `walka_play_straznik.jpg` (Grove Guardian w świetle areny wyszedł prawie czarny); plansze Bagna i Dżungli: `swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`. Zdanie agenta (D-114): najtańszy test to zrzut obok siebie — stary Strażnik Gaju i nowy Strażnik Klepsydry w tej samej walce; jeśli wyglądają jak z jednej gry, wystarczy (a). Zmienię zdanie, jeśli gracze albo testerzy wskażą nowe potwory jako ładniejsze.

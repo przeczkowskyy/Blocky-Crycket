@@ -1991,3 +1991,13 @@ Gra: bc
 - Paweł: „dobra, na Hourglass Guardian mega, na jego podstawie popraw resztę przeciwników pustyni”.
 - **Hourglass Guardian** w wersji z `swiat/pustynia_potwory/podglad/poprawki.jpg` jest przyjęty: ciosany piaskowiec, ciemny brąz, oszczędne złoto i turkus, świecący bursztyn, wąskie oczy.
 - **Scarab Roller, Sandwhirl, Thorntail Scorpion i Sandstone Sphinx** do przerobienia w tym samym języku; nowe szkice do akceptacji. Zastępuje przyjęcie ich wyglądu z D-293. Jajko B zostaje.
+
+### D-296 Potwory Lasu, Bagna i Dżungli zostają w starym wyglądzie (zmienia D-294)
+✅ zatwierdzona · styl / potwory · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 22:05, po zrzutach walk z nowymi potworami Lasu · zdecydował: Karol 2026-12-16
+Gra: bc
+- Karol: „Przywróć stare moby i ich wygląd. Stare były lepsze zamast Pawła”.
+- **Las:** pięć potworów wraca w Studio do wyglądu z opublikowanej wersji 1489 (`swiat/las_potwory_candy/wdroz.py cofnij`). Gracze nowych nie widzieli. Nowe modele, narzędzia i plansze zostają w repo jako historia.
+- **Bagno i Dżungla:** nowych potworów nie wdrażamy (odczytanie agenta: „stare były lepsze” obejmuje też plansze tych krain z D-294).
+- **Pustynia** to kraina Pawła (D-293, D-295) — ta decyzja jej nie zmienia. Różne style krain to otwarta sprawa między Karolem i Pawłem: pytanie 244.
+- Zmienia D-294 w części o Lesie, Bagnie i Dżungli; część o Pustyni (skorpion, Strażnik Klepsydry) bez zmian.
+- Zdanie agenta (D-114): cofnięcie jest tanie i odwracalne, więc zrobione od razu; ryzyko — pierwsze trzy krainy i Pustynia będą wyglądać jak z dwóch różnych gier, więc warto, żeby Karol i Paweł obejrzeli obok siebie starego Strażnika Gaju i Strażnika Klepsydry w walce, zanim Pustynia trafi do graczy.
