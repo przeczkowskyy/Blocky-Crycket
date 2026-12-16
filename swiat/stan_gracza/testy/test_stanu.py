@@ -542,7 +542,8 @@ class TestStyku(unittest.TestCase):
 
     def test_6c_klient_lasu(self):
         kod = bez_komentarzy(KLIENT_LASU)
-        self.assertIn("{ klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom }", kod)
+        # 16.12.2026: od auto-walki (D-287) wybór niesie jeszcze pole auto
+        self.assertIn("{ klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom", kod)
         cialo = kod.split("local function zacznijWalke", 1)[1].split("\nend\n", 1)[0]
         self.assertLess(cialo.find("zsynchronizujBohatera()"), cialo.find("task.spawn(Odtwarzacz.uruchom"))
         for k in ("Stale.KLASY_GRACZA[id]", "Stale.ATRYBUT_KLASY_GRACZA", "Stale.ATRYBUT_POZIOMU_GRACZA",
