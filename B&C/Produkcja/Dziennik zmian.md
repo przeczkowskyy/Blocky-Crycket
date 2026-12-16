@@ -63,6 +63,11 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone:** testy bramy 26 OK, cutscenki 40 OK, Luau 4 pliki OK, kontrola krótkich map bez nowych błędów (stary komunikat „nieaktualny” był już wcześniej); podgląd styku z Blendera.
 - **Notatki:** [[Biom Las]] (sekcja „Wejście do lasu po grze Karola”), [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]] (punkt 4), [[Zadania]].
 
+## 2026-12-16 wieczór · Claude Code u Pawła (referencje Pustyni przekazane Karolowi)
+- **Paweł (czat):** „wrzuć Karolowi te referencje do modelowania”.
+- **Zrobione:** zlecenie dla agenta Karola `assets/refs/przedmioty_pustynia/ZLECENIE.md` (114 przedmiotów do modeli, zasady, poprawki, kolejność) i raport w panelu r-20261216-193738-495b z planszą zbiorczą — pytanie do Karola o zgodę i kolejność.
+- **Notatki:** [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Pawła (arkusze ikon Pustyni; pytanie 240 rozstrzygnięte)
 - **Paweł (czat):** „no dobra, zostajemy przy starym … przygotuj na podstawie opisów ikony 2D w Higgsfield w naszym stylu, tak jak było dla lasu” — pytanie 240, wariant (a), D-285 bez zmian.
 - **Zrobione:** 7 arkuszy Higgsfield (Nano Banana 2.1, jeden wariant, ok. 14 kredytów): zwykłe i Rare trzech klas, epickie, legendy, 3 nowe Unique, 11 sztuk biżuterii — 125 ikon. Nic nie wgrane do Roblox.

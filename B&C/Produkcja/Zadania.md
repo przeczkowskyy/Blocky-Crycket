@@ -566,7 +566,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Paweł, po włączeniu zapisu (D-110): wybór klasy ma czekać na wczytanie stanu i być jednorazowy; zakupy drzewka umiejętności zapisywać przez dane pakietu stanu gracza (lista z plikami w `swiat/stan_gracza/README.md`, rozdział „Zapis postępu”) · agent: Paweł · #wysoki
 - [ ] Pustynia po mapie: wypchnąć wpis w `wymiary_pasa.json` i odświeżyć Dżunglę (mapa + dane) po pracy Karola nad walką, potem pilot jednego potwora (Scarab Roller) — pytanie 232 · agent: Paweł · #średni #gra/bc
 - [x] 2026-12-16: arkusze ikon Pustyni, biżuterii i 3 nowych Unique (7 arkuszy, 125 ikon, `assets/refs/przedmioty_pustynia/`) #gra/bc
-- [ ] Pustynia: akceptacja wyglądu setów, biżuterii i Unique z arkuszy, potem modele 3D (skill modele-z-ikon) — [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], pytania 238–239 · Paweł · #średni #gra/bc
+- [ ] Karol: modele 3D Pustyni i 3 nowych Unique z arkuszy — zlecenie `assets/refs/przedmioty_pustynia/ZLECENIE.md`, raport w panelu r-20261216-193738-495b (zgoda i kolejność) · agent: Karol — [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], pytania 238–239 · Paweł · #średni #gra/bc
 - [ ] Pustynia: zgoda na wgranie muzyki (`muzyka_08_pustynia_petla`) · Paweł · #średni #gra/bc
 - [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
 - [ ] Las: szkice obecnych potworów w stylu Pustyni do oceny, potem prośba do Karola o podmianę · agent: Paweł · #średni #gra/bc

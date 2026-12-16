@@ -1,0 +1,25 @@
+{
+ "id": "r-20261216-193738-495b",
+ "tytul": "Pustynia: referencje do modeli 3D dla Karola (sety, Unique, biżuteria)",
+ "opis_md": "Paweł przekazuje Karolowi referencje do modeli 3D: 7 arkuszy ikon (Higgsfield, styl Glossy Ink jak przy Lesie). Zawartość: 15 setów Pustyni (na klasę 2 Common, Rare, Epic, Legendary; tarcze Wojownika), 3 nowe Unique bez krainy (Samuraj Kwitnącej Wiśni, Strzelec Feniksa, Wielki Kotdini) i 11 sztuk biżuterii Pustyni (bez modeli, D-250).\n\n- **Zlecenie z zasadami, kolejnością i poprawkami:** `assets/refs/przedmioty_pustynia/ZLECENIE.md`. Seedy i lista poprawek są w `CZYTAJ.md` w tym samym folderze.\n- **Opis setów:** notatka „Pustynia — sety, biżuteria i nowe Unique (propozycja)”.\n- **Proponowana kolejność:** legendy i epiki (pilot: Strażnik Klepsydry), potem Rare, potem zwykłe, a Unique na końcu, zaczynając od jednego na próbę.\n- **Otwarte:** pytania 238 (poziomy przedmiotów), 239 (biżuteria Pustyni) i 232 (Pustynia przed wydaniem czy po nim).\n- Nic nie jest wgrane do Roblox ani zbudowane.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-16T19:37:38+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Gra/Pustynia — sety, biżuteria i nowe Unique (propozycja)",
+   "etykieta": "Opis setów"
+  },
+  {
+   "typ": "plik",
+   "cel": "assets/refs/przedmioty_pustynia/ZLECENIE.md",
+   "etykieta": "Zlecenie"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Karol: bierzesz modele Pustyni? Jaka kolejność?",
+ "gra": "bc"
+}
