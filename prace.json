@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T18:54:32+01:00",
+ "aktualizacja": "2026-12-16T18:56:08+01:00",
  "prace": [
   {
    "id": "d292-karczma",
@@ -55,9 +55,10 @@
    "id": "d292-swiat",
    "tytul": "Swiat: brama, kamera, luki",
    "stan": "w_toku",
+   "etap": "lampiony i krzaki w Studio, buduje styk",
    "start": "2026-12-16T18:35:14+01:00",
    "koniec_szacowany": "2026-12-16T21:35:14+01:00",
-   "aktualizacja": "2026-12-16T18:35:14+01:00",
+   "aktualizacja": "2026-12-16T18:54:55+01:00",
    "obszary": [
     "swiat/cutscenka_biomu",
     "swiat/brama_klodka",
@@ -65,6 +66,23 @@
     "swiat/las_pas",
     "studio:CutscenkaBiomu",
     "studio:BramaKlodka"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "d292-swiat-styk",
+   "tytul": "Swiat: zielen miedzy miastem a lasem",
+   "stan": "w_toku",
+   "start": "2026-12-16T18:54:55+01:00",
+   "koniec_szacowany": "2026-12-16T20:54:55+01:00",
+   "aktualizacja": "2026-12-16T18:54:55+01:00",
+   "obszary": [
+    "swiat/styk_miasto_las",
+    "swiat/miasteczko_bazar",
+    "swiat/biomy/styl_candy.py",
+    "studio:StykMiastoLas",
+    "studio:MiasteczkoBazar"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
@@ -91,9 +109,10 @@
    "id": "d292-walka-wyglad",
    "tytul": "Walka: wyglad ekranu",
    "stan": "w_toku",
+   "etap": "proba Play w Studio",
    "start": "2026-12-16T18:34:12+01:00",
-   "koniec_szacowany": "2026-12-16T21:34:12+01:00",
-   "aktualizacja": "2026-12-16T18:34:12+01:00",
+   "koniec_szacowany": "2026-12-16T19:35:09+01:00",
+   "aktualizacja": "2026-12-16T18:55:09+01:00",
    "obszary": [
     "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
     "swiat/test_walki2/zrodla/*Klucz*"
