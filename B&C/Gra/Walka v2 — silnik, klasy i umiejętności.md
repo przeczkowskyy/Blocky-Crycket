@@ -174,6 +174,30 @@ Zlecenie Karola z 16.12 (pytanie 214 b), makieta `assets/makiety/candy-sky/42_wa
   - 16.12 wieczorem (D-292) ta sama próba rozszerzona: klik w strzałkę wroga rozwija, w strzałkę gracza zwija, AUTO stoi pod strzałką gracza, nic nie nachodzi na przyciski i ikony, TURN nad VS, kafel NEW ITEM po zdarzeniu kowala, wygrana ze Strażnikiem kończy się zniknięciem wszystkich części modelu — 0 błędów na trzech ekranach; odtwarzacz 23/23.
 - **Rudy kot to „GINGER”** (pytanie 187 b): dotyczy wyboru rasy i podpisu w walce. Id `Human` w zapisach zostaje bez zmian.
 
+## Balans po uwagach Karola z gry (D-292, 16.12.2026)
+Punkty 20, 31, 32, 36, 37 i 38 listy D-292. W Studio od 16.12 wieczorem, gry nie publikowaliśmy. Liczby są robocze. Pliki: `tools/walka/dane_walki.json` (→ `src/server/Walka/Dane.luau`, dane Bagna i Dżungli, `src/shared/SkilleDane.luau`), `swiat/stan_gracza/zrodla/SerwerStanu.server.luau`, `tools/skille_dane.py`.
+- **Umiejętność tylko odblokowana i założona (pkt 20):** pusta lista w SKILLS oznacza teraz walkę bez umiejętności. Wcześniej pusta lista dawała domyślne umiejętności klasy według poziomu, stąd „MIGHTY SLASH” na 1. poziomie. Domyślne zostały tylko w miejscu prób bez slotów.
+  - Skutek: bohater bez założonej umiejętności jest dużo słabszy (bohater jak Karol, Wojownik LV6, z trollem: kilka procent wygranych zamiast ok. 50%). Gracz powinien wcześnie dostać umiejętność do Slotu I.
+- **Krytyk słabszy od umiejętności (pkt 31):**
+  - mnożnik krytyka (część stała + część za Zręczność): Wojownik 2,0 + 2,0 → 1,85 + 0,6; Zwiadowca 2,57 + 0,8 → 1,9 + 0,5; Mag 2,0 + 1,6 → 1,9 + 0,6;
+  - stratę oddaje mocniejszy cios klasy (mnożnik ciosu: Wojownik 1,071 → 1,23, Zwiadowca 0,934 → 1,08, Mag 1,1 → 1,22), więc siła postaci wzorcowej z potworami prawie się nie zmienia, a umiejętności rosną razem z ciosem; Uderzenie z góry 1,527 → 1,8 (krytyk Zwiadowcy był prawie równy umiejętności);
+  - bohater jak Karol (Wojownik LV6, Zręczność 29, Inteligencja 6): średni krytyk ok. 248 → ok. 170, średnia umiejętność ok. 350 bez zmian. Umiejętność bije teraz ok. 2 krytyki; wcześniej krytyk (×3,3) był mocniejszy od Mighty Slash bez krytyka (×3,1).
+- **Strażnik Gaju wyraźnie silniejszy od trolla (pkt 32):** modyfikatory życia +52,8% → +85% i ciosu +11% → +20%. Cios Strażnika jest teraz wyższy niż trolla, a wcześniej był niższy.
+  - postać wzorcowa na tym samym poziomie: troll ok. 47–56% wygranych, Strażnik ok. 12–20% (było 33–38%);
+  - bohater jak Karol LV10 ze Strażnikiem: Wojownik 81% wygranych, zostaje 43% życia (było 95% i 54%); troll LV9: 99%, zostaje 66%;
+  - pozostałe krainy prawie bez zmian (życie po walce ±5 pp); w Dżungli Gębokwiat i Wąż o kilka punktów trudniejsze.
+- **Dwie umiejętności na manę (pkt 36):**
+  - przyczyna: każda umiejętność kosztowała 100 many, a rotacja slotów czeka na pełny pasek, więc w krótkiej walce druga prawie nie padała (0,1–0,5 razy na walkę);
+  - teraz druga umiejętność ataku kosztuje 80 (Miażdżący cios, Zatruta strzała, Lodowy pocisk) i pada 0,7–1,3 razy na walkę;
+  - „SHIELD BLOCK” Wojownika to pasywka (Mur tarczy), więc w walce nie wygląda jak czar.
+- **Tarcze czarów słabsze (pkt 37):** Kamienna skóra 0,42 → 0,36 × moc, a limit 75% → 60% (koszt 100 → 90 many). Bariera 0,36 → 0,31, limit 60%. Postać wzorcowa: −70% obrażeń → −60%; Karol (mało Inteligencji): −63% → −54%. Mocniejsze osłabienie robi z tarczy pułapkę, bo zestawy bez niej wygrywają wtedy z wzorcową ponad 63%.
+- **Ogień inny niż trucizna (pkt 38):**
+  - podpalenie to jedno mocne trafienie w następnej turze: 9% życia celu, najwyżej 1 cios (było 2 tury po 5,3%);
+  - trucizna jest długa i w stosach: 5 tur po 10,5% ciosu (było 4 tury po 12%);
+  - opisy umiejętności mówią to samo („Burn: one big fire hit next turn”, „Poison for 5 turns, stacks”); wygląd efektów na ekranie walki należy do ekranu walki.
+- **Wyrównanie klas i buildów po zmianach:** odporność Zwiadowcy na magię 1,0 → 0,6, Furia +10,8% → +13% zwykłego ciosu, a Bitewny rytm daje na start 10 many zamiast 15. Testy silnika pilnują tego, żeby klasy, buildy i zestawy slotów były równe.
+- **Dżungla w Studio:** kontener Pawła `DzunglaPasGra` nie dostał nowych danych (plik `swiat/dzungla_pas_gra/silnik/DaneWalkiDzungli.luau` jest wygenerowany i w repo) — do wdrożenia przy najbliższym budowaniu Dżungli.
+
 ## Wybory do decyzji
 
 Zrobione tak, jak w pierwszej opcji — każdą da się zmienić w danych albo w kilku liniach kodu.

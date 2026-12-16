@@ -1177,9 +1177,16 @@ end
 -- Paweł 5.12: umiejętności wybrane w oknie ekwipunku (zakładka SKILLS, sloty z drzewka) — atrybut gracza
 -- "SkillLoadoutSilnik" (JSON id silnika, pisze src/server/SkillSloty.server.luau). Brane tylko umiejętności aktywne
 -- klasy (D.umiejetnosci) i pasywki klasy rodzaju „umiejetnosc” (D.pasywki_silnika), najwyżej 3, bez powtórzeń;
--- pusta albo zła lista = domyślne umiejętności klasy według poziomu (jak dotąd).
+-- zły atrybut (nie lista) = domyślne umiejętności klasy według poziomu; lista bez znanych id = bez umiejętności.
+-- Karol 16.12 (D-292, punkt 20): bohater używał „Mighty Slash” na poziomie 1 bez niczego w drzewku i w SKILLS — pusta
+-- lista "[]" (SkillSloty pisze ją każdemu graczowi przy wejściu) dawała domyślne umiejętności klasy według poziomu.
+-- Teraz atrybut obecny = DOKŁADNIE ta lista (pusta = walka bez umiejętności); domyślne zostają tylko bez atrybutu
+-- (miejsce prób bez SkillSloty).
 local function umiejetnosciZDrzewka(gracz: any, klasa: string): { string }?
 	local a = gracz:GetAttribute("SkillLoadoutSilnik")
+	if a == "[]" then
+		return {}
+	end
 	if type(a) ~= "string" or #a < 3 or #a > 400 then
 		return nil
 	end
@@ -1205,7 +1212,7 @@ local function umiejetnosciZDrzewka(gracz: any, klasa: string): { string }?
 			byl[id] = true
 		end
 	end
-	return if #w > 0 then w else nil
+	return w -- D-292: także pusta (nic odblokowanego i założonego = walka bez umiejętności)
 end
 
 -- D-276 (Paweł 14.12.2026): poziomy wybranych umiejętności z drzewka — atrybut "SkillLoadoutPoziomy" (JSON { id silnika:

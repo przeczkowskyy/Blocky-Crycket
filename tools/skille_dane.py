@@ -63,7 +63,14 @@ def main():
                 ef = d["efekty"].get(e["efekt"], {})
                 tury = ef.get("trwa", 0)
                 szansa = "" if e["szansa"] >= 1 else f"{procent(e['szansa'])} chance: "
-                wiersze.append(f"{szansa}{EFEKTY_EN.get(e['efekt'], e['efekt'])}" + (f" for {tury} turns" if tury else ""))
+                # D-292 (Karol 16.12): ogień i trucizna mają się różnić — opis mówi jak (jedno mocne podpalenie kontra
+                # długa trucizna w stosach); „1 turn” bez „s”
+                if e["efekt"] == "podpalenie":
+                    wiersze.append(f"{szansa}Burn: one big fire hit next turn")
+                    continue
+                kon = "turn" if tury == 1 else "turns"
+                dop = ", stacks" if ef.get("stosy_maks", 1) > 1 else ""
+                wiersze.append(f"{szansa}{EFEKTY_EN.get(e['efekt'], e['efekt'])}" + (f" for {tury} {kon}{dop}" if tury else ""))
             if u["premia_krytyka"]:
                 wiersze.append(f"Crit chance +{procent(u['premia_krytyka'])}")
             linie.append(f"\t{stat} = {{ walka = {lua_str(wid)}, rodzaj = \"ACTIVE\", mana = {u['koszt_many']}, "

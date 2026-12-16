@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Karola (D-292: balans walki)
+- **Karol (uwagi z gry):** bohater używa „MIGHTY SLASH” na 1. poziomie bez niczego w drzewku i w SKILLS; krytyki biją mocniej niż umiejętności; Strażnik Gaju tylko trochę silniejszy od trolla; przy dwóch umiejętnościach na manę jedna nie działa; tarcze czarów za mocne; ognisty enchant działa jak trucizna.
+- **W Studio (gry nie publikowaliśmy):**
+  - pusta lista SKILLS = walka bez umiejętności;
+  - krytyk słabszy (mnożnik z Zręczności mniejszy, stratę oddaje cios klasy), więc umiejętność daje ok. 2× tyle co średni krytyk;
+  - Strażnik Gaju ma +85% życia i +20% ciosu, a postać wzorcowa wygrywa z nim 12–20% zamiast 33–38%;
+  - druga umiejętność ataku kosztuje 80 many i pada ok. 1 raz na walkę (było 0,1–0,5);
+  - tarcze czarów: najwyżej −60% obrażeń (było −70%);
+  - podpalenie to jedno mocne trafienie w następnej turze, trucizna trwa 5 tur w stosach;
+  - opisy umiejętności zgodne z danymi.
+  - Kontener Dżungli Pawła w Studio nie był ruszany.
+- **Sprawdzone:** testy silnika (równość klas, pojedynki, buildy, mana), zgodność Luau z Pythonem 660/660, odtwarzacz i test stanu gracza OK; krainy Bagna i Dżungli w symulacji przejścia prawie bez zmian (±5 pp życia po walce).
+- **Pliki:** `tools/walka/dane_walki.json`, `tools/walka/wzorce.json`, `src/server/Walka/Dane.luau`, `src/shared/SkilleDane.luau`, `tools/skille_dane.py`, `swiat/stan_gracza/zrodla/SerwerStanu.server.luau`, `swiat/bagno_pas_gra/silnik/DaneWalkiBagna.luau`, `swiat/dzungla_pas_gra/silnik/DaneWalkiDzungli.luau`.
+- **Notatki:** [[Walka v2 — silnik, klasy i umiejętności]] (sekcja „Balans po uwagach Karola z gry”), [[Zadania]].
+
 ## 2026-12-16 noc · Claude Code u Pawła (D-295: cztery potwory Pustyni na wzór Strażnika)
 - **Szkice (Blender, 0 kredytów):** Scarab Roller, Sandwhirl, Thorntail Scorpion i Sandstone Sphinx w ciosanym piaskowcu, z wąskimi świecącymi oczami. Modele są też o połowę lżejsze (3,1–4,1 tys. trójkątów wobec 6,4–8,5 tys.). Czekają na ocenę Pawła, w grze nic się nie zmieniło.
 - **Pliki:** `swiat/pustynia_potwory/`; opisy wyglądu w [[Pustynia — plan krainy (propozycja)]] §3 zgodne z nowymi modelami. [[Zadania]].
