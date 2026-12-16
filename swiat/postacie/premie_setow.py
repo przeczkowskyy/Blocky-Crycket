@@ -33,8 +33,9 @@ PROCENTY = {("common", "las"): (5, 3), ("common", "bagno"): (6, 4), ("common", "
             ("epic", None): (10, 6), ("legendary", None): (15, 10), ("unique", None): (25, 15),
             # D-285 (Karol 16.12.2026): sety Rare (rzadkie_sety.py) — między zwykłym a epickim, według krainy
             ("rare", "las"): (7, 4), ("rare", "bagno"): (8, 5), ("rare", "dzungla"): (9, 6)}
-# sety dopisane w D-285 (Ucznia, Tropiciela) — liczone na końcu rotacji drugiej statystyki
-DOPISANE_D285 = ("uczen", "tropiciel")
+# sety dopisane w D-285 (Ucznia, Tropiciela, epickie zbroje Dżungli Wojownika i Zwiadowcy) — liczone na końcu
+# rotacji drugiej statystyki, żeby druga statystyka dotychczasowych setów się nie przesunęła
+DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty_jaguar")
 RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
              "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}

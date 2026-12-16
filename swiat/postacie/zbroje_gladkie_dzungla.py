@@ -16,6 +16,7 @@ sys.dont_write_bytecode = True
 from swiat.postacie import zbroje_gladkie as ZG
 from swiat.postacie import zbroje_gladkie_szablony as SZ
 from swiat.postacie import zbroje_gladkie_bagno as B
+from swiat.postacie.zbroje_gladkie_legendy import _pierscien
 
 loft, stozek, kula, obie, klejnot = ZG.loft, ZG.stozek, ZG.kula, ZG.obie, ZG.klejnot
 Zestaw, _s, fredzle, walec, zeby, sloik = B.Zestaw, B._s, B.fredzle, B.walec, B.zeby, B.sloik
@@ -923,11 +924,346 @@ def kaplan_slonca():
                                       kaplan_slonca_pas(), kaplan_slonca_buty()])
 
 
+# =========================================================================== D-285: EPICKIE Wojownika i Zwiadowcy
+# Karol 16.12.2026 (D-285): każda kraina ma po jednym epickim secie na klasę. Arkusz:
+# assets/refs/przedmioty_las/dzungla_epickie_wz.jpg (Higgsfield, 16.12; opis w CZYTAJ.md obok) — ścieżka względna
+# wobec PACZKA. Poziom 28 jak bronie „Słońce” i „Jaguar” (zbroje_gladkie_sklep.py bierze poziom z pola `bron`).
+# Epickie jak Kapłan Słońca: bez efektów i części świecących (B.Zestaw).
+ARK_E = "../przedmioty_las/dzungla_epickie_wz.jpg"
+B.NAZWY_EN.update({"dzungla_straznik_slonca": "Sun Guardian", "dzungla_zloty_jaguar": "Golden Jaguar"})
+
+
+def _kryz(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _norm(v):
+    d = math.sqrt(sum(x * x for x in v)) or 1.0
+    return tuple(x / d for x in v)
+
+
+def _wachlarz_pior(S, baza, katy, dl, tony, w=0.19, pochyl=38.0, grub=0.03):
+    """Wachlarz piór ary nad hełmem: płaszczyzna wachlarza odchylona do tyłu o `pochyl` (widać go z tyłu i z boku),
+    pióra płaskie z zaokrąglonym końcem (jak na ikonie, nie kolce), koniec w jaśniejszym tonie."""
+    f = math.radians(pochyl)
+    nrm = (0.0, math.sin(f), math.cos(f))
+    wyn = []
+    for i, kat in enumerate(katy):
+        k = math.radians(kat)
+        d = _norm((math.sin(k), math.cos(k) * math.cos(f), -math.cos(k) * math.sin(f)))
+        L = dl[i] if isinstance(dl, (list, tuple)) else dl
+        ton, jas = tony[i % len(tony)]
+        pts = [tuple(baza[j] + d[j] * L * t for j in range(3)) for t in (0.0, 0.42, 0.82, 1.0)]
+        wyn.append(loft(S, pts, [w * 0.35, w, w * 0.82, w * 0.3], [grub * 0.8, grub, grub * 0.85, grub * 0.5], ton,
+                        n=2.0, segm=8, szer=_norm(_kryz(nrm, d)), konce=("kopula", "kopula"), kopula=0.5, ile=7,
+                        tony=[{"t": [0.64, 1.0], "ton": jas}]))
+    return wyn
+
+
+def _pas_czola(S, ton, y, W, x0=-0.95, x1=0.95, pol=0.08, grub=0.035, wys=0.035, tony=None):
+    """SZ.opaska dla wyższej kopuły (szczyt W)."""
+    pts = [SZ.czolo_pkt(x0 + (x1 - x0) * i / 8.0, y, wys, szczyt=W) for i in range(9)]
+    return loft(S, pts, grub, pol, ton, segm=6, szer=(0, 0, 1), kopula=0.5, ile=17, tony=tony or [])
+
+
+def _policzki(S, ton, rant):
+    """Długie osłony policzków przy twarzy (jak boki kaptura w SZ.kaptur)."""
+    return obie(loft(S, [(0.95, 2.02, 0.46), (0.97, 2.5, 0.5), (0.97, 3.1, 0.62)], [0.1, 0.115, 0.125],
+                     [0.21, 0.23, 0.28], ton, n=2.4, segm=12, kopula=0.4, ile=7,
+                     tony=[{"kat": [248, 292], "ton": rant}, {"y": [1.9, 2.1], "ton": rant}]))
+
+
+# --------------------------------------------------------------------------- STRAŻNIK SŁOŃCA (Wojownik, Dżungla)
+# Złoty hełm z osłonami policzków i kocimi uszami, opaska z jadeitem, wielki wachlarz piór ary; złoty kirys z tarczą
+# słońca i jadeitowymi naramiennikami, zielony meander u dołu; złote rękawice z pierścieniami; szarfa z terakoty
+# z jadeitowym krążkiem bi; złote buty z owalnymi jadeitami. Broń: Ostrze Słonecznego Kamienia (set „Słońce”).
+PSS = {"z": "E0B03A", "zd": "B08420", "zj": "F8DC6E", "c": "4A3208",
+       "j": "3CAA6A", "jd": "247A46", "jj": "7CD89A",
+       "n": "2E8CD8", "nj": "6CC4F4", "o": "F08A2E", "oj": "F8B85A", "r": "D8392E", "rj": "F26A4A",
+       "s": "C0603A", "sd": "8E4024", "sj": "DA8058", "u": "F0A6B4"}
+SS_ = Zestaw("dzungla_straznik_slonca", "Strażnik Słońca", "wojownik", ARK_E, PSS, rzadkosc="epicki",
+             bron="dzungla_ostrze_slonca", uszy="z")
+W_SS = 3.86                      # wyższa kopuła — hełm rycerski z ikony (jak pilot Strażnika Gaju)
+
+
+def straznik_slonca_helm():
+    S = "Helm"
+    cz = SZ.skorupa(S, "z", "zj", "zd", rant="zd", policzki="zj", plyty=2)
+    szwy = [{"kat": [k - 2.5, k + 2.5], "ton": "zd"} for k in (225, 315, 45, 135)]
+    cz += SZ.sklepienie(S, "z", "zj", rant="zd", wys=W_SS, tony=szwy)
+    cz += _policzki(S, "z", "zd")
+    cz.append(_pas_czola(S, "zd", 3.24, W_SS, pol=0.1, tony=[{"ny": [0.4, 1.0], "ton": "z"}]))
+    # owalny jadeit w oprawie na środku opaski, dwa mniejsze po bokach
+    q = SZ.czolo_pkt(0.0, 3.27, 0.02, szczyt=W_SS)
+    cz.append(kula(S, q, 0.2, "zd", skala=(0.85, 1.0, 0.28), segm=12, n=6))
+    cz.append(kula(S, SZ.czolo_pkt(0.0, 3.27, 0.05, szczyt=W_SS), 0.15, "j", skala=(0.8, 1.0, 0.38), segm=12, n=6,
+                   tony=[{"ny": [0.35, 1.0], "ton": "jj"}]))
+    for x in (-0.55, 0.55):
+        cz.append(kula(S, SZ.czolo_pkt(x, 3.24, 0.05, szczyt=W_SS), 0.075, "j", skala=(1.0, 1.0, 0.45), segm=8, n=5,
+                       tony=[{"ny": [0.4, 1.0], "ton": "jj"}]))
+    # szpic nad nosem (wcięcie przodu hełmu z ikony)
+    a = SZ.czolo_pkt(0.0, 3.13, 0.02, szczyt=W_SS)
+    cz.append(stozek(S, a, (0.0, 3.0, a[2] + 0.03), 0.07, "zd", r1=0.015, segm=6))
+    # wielki wachlarz piór ary (na ikonie tak wysoki jak hełm): niebieskie z tyłu, pomarańczowe, czerwone z przodu;
+    # wachlarz prawie pionowy — czytelny z kamery za kotem i z przodu
+    cz += _wachlarz_pior(S, (0.0, 3.78, -0.36), (-42, -28, -14, 0, 14, 28, 42),
+                         (1.35, 1.55, 1.7, 1.75, 1.7, 1.55, 1.35), [("n", "nj")], w=0.24, pochyl=22)
+    cz += _wachlarz_pior(S, (0.0, 3.8, -0.28), (-32, -16, 0, 16, 32), (1.2, 1.35, 1.42, 1.35, 1.2), [("o", "oj")],
+                         w=0.22, pochyl=18)
+    cz += _wachlarz_pior(S, (0.0, 3.82, -0.2), (-20, -7, 7, 20), (0.95, 1.05, 1.05, 0.95), [("r", "rj")], w=0.2,
+                         pochyl=14)
+    cz.append(kula(S, (0.0, 3.8, -0.36), 0.16, "zd", skala=(1.0, 0.6, 1.2), segm=10, n=5,
+                   tony=[{"ny": [0.3, 1.0], "ton": "z"}]))                   # gniazdo pióropusza
+    return SS_.rzecz("helm", "Hełm Strażnika Słońca", "Sun Guardian Helm", (81, 27, 537, 699),
+                     {S: _s("Head", 6400)}, cz, uszy=SS_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def straznik_slonca_klata():
+    S, SN = "Klata", "Naramiennik"
+    K = SZ.Kirys(S, "z", "zj", rabek="j", kolnierz="j", n=3.6, tony=[{"y": [0.995, 1.04], "ton": "jd"}])
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                        # klapy przy szyi
+        cz.append(K.zyla(S, [(0.3 * zn, 1.84), (0.2 * zn, 1.74), (0.1 * zn, 1.66)], "zd", s0=0.03, grub=0.024))
+    cz += _slonce(S, K.punkt(0.0, 1.48, 0.05), 0.22, ile=10, dl=0.16)         # tarcza słońca
+    # zielony meander u dołu: ząbkowana górna krawędź i ciemniejsze haczyki
+    zab = [(x / 10.0, 1.12 if i % 2 == 0 else 1.06) for i, x in enumerate(range(-8, 9, 2))]
+    cz.append(K.zyla(S, zab, "j", s0=0.022, grub=0.022))
+    cz.append(K.zyla(S, [(-0.8, 1.04), (0.0, 1.03), (0.8, 1.04)], "jd", s0=0.018, grub=0.016, wys=0.01))
+    for x in (-0.6, -0.3, 0.0, 0.3, 0.6):
+        cz.append(K.guz(S, x, 1.03, 0.04, "jj", plaski=0.4, segm=4, n=3, wys=0.01))
+    cz.append(K.zyla(S, zab, "j", s0=0.022, grub=0.022, tyl=True))
+    nar = SZ.naramiennik(SN, "z", "zj", rant="j", spod="c", skala=1.08)
+    cz += nar
+    return SS_.rzecz("klata", "Kirys Strażnika Słońca", "Sun Guardian Cuirass", (617, 201, 1165, 683),
+                     {S: _s("UpperTorso", 3800), SN: _s("LeftUpperArm", 900, para="y180")}, cz,
+                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
+
+
+def straznik_slonca_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "z", "zj", "zd", mankiet="j", mankiet_cien="jd", pasy=False)
+    cz.append(_pierscien(S, (RX, 1.075, 0.0), 0.35, 0.028, "jj"))            # jasny brzeg mankietu
+    for dx in (-0.08, 0.12):                                                  # pierścienie z jadeitem
+        cz.append(kula(S, SZ.na_dloni(dx, -0.17, -0.005), 0.04, "zd", skala=(1.4, 0.6, 0.6), segm=6, n=4))
+        cz.append(kula(S, SZ.na_dloni(dx, -0.17, 0.02), 0.042, "j", skala=(1.0, 1.0, 0.5), segm=6, n=4,
+                       tony=[{"ny": [0.3, 1.0], "ton": "jj"}]))
+    return SS_.rzecz("rekawice", "Rękawice Strażnika Słońca", "Sun Guardian Gloves", (1229, 399, 1641, 686),
+                     {S: _s("LeftHand", 1300, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def straznik_slonca_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "s", brzeg="sd")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "sj"}])]
+    q = P.przod(0.04)                                                         # jadeitowy krążek bi (z otworem)
+    cz.append(kula(S, q, 0.21, "j", skala=(1.0, 1.0, 0.3), segm=24, n=6, tony=[{"ny": [0.35, 1.0], "ton": "jj"}]))
+    cz.append(kula(S, (q[0], q[1], q[2] + 0.045), 0.08, "sd", skala=(1.0, 1.0, 0.3), segm=14, n=4))
+    k = P.punkt(-0.42, wys=0.04)                                              # węzeł i dwa końce szarfy
+    cz.append(kula(S, k, 0.11, "s", skala=(1.1, 0.9, 0.6), segm=10, n=5, tony=[{"ny": [0.4, 1.0], "ton": "sj"}]))
+    for dx, dl, ton in ((-0.05, 0.34, "s"), (0.07, 0.27, "sd")):
+        cz.append(loft(S, [(k[0] + dx, 0.7, k[2]), (k[0] + dx * 1.4, 0.7 - dl * 0.5, k[2] + 0.04),
+                           (k[0] + dx * 1.8, 0.7 - dl, k[2] + 0.03)], [0.06, 0.075, 0.08], [0.028, 0.028, 0.028],
+                       ton, segm=6, szer=(1, 0, 0), kopula=0.4, ile=5, bez_decymacji=True))
+    return SS_.rzecz("pas", "Szarfa z Krążkiem Jadeitu", "Jade Disc Sash", (1736, 337, 2159, 615),
+                     {S: _s("LowerTorso", 1700)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def straznik_slonca_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "z", "zj", "c", mankiet="zd")
+    cz[0]["tony"][0:0] = [{"ny": [0.55, 1.0], "ton": "zj"}]
+    for y, r in ((0.4, 0.105), (0.235, 0.095)):                                  # owalne jadeity w oprawie
+        cz.append(kula(SG, (BX, y, 0.282), r * 1.3, "zd", skala=(0.8, 1.05, 0.3), segm=12, n=5))
+        cz.append(kula(SG, (BX, y, 0.302), r, "j", skala=(0.8, 1.05, 0.4), segm=12, n=5,
+                       tony=[{"ny": [0.3, 1.0], "ton": "jj"}]))
+    cz += SZ.stopa(SS, "z", "zj", "c", rodzaj="but", podeszwa="zd")
+    cz.append(kula(SS, (BX, 0.24, 0.4), 0.06, "j", skala=(1.0, 0.8, 0.45), rot=(-30, 0, 0), segm=8, n=5,
+                   tony=[{"ny": [0.3, 1.0], "ton": "jj"}]))
+    return SS_.rzecz("buty", "Buty Strażnika Słońca", "Sun Guardian Boots", (2243, 282, 2703, 661),
+                     {SG: _s("LeftLowerLeg", 1100, para="x"), SS: _s("LeftFoot", 1000, para="x")}, cz,
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def straznik_slonca():
+    return SS_.zestaw("Wojownik, Dżungla", [straznik_slonca_helm(), straznik_slonca_klata(),
+                                            straznik_slonca_rekawice(), straznik_slonca_pas(),
+                                            straznik_slonca_buty()])
+
+
+# --------------------------------------------------------------------------- ZŁOTY JAGUAR (Zwiadowca, Dżungla)
+# Jadeitowy kaptur-głowa jaguara w ciemne cętki (pysk z kłami na czole, twarz odsłonięta), złota opaska z ozdobą
+# i piórami; miętowa kamizelka ze złotym pektorałem i złotymi naramiennikami w cętki; oliwkowe rękawice
+# z jadeitowym mankietem; skórzany pas z ćwiekami i złotą głową jaguara; złote buty w cętki z jadeitem.
+# Broń: Łuk Jaguara (set „Jaguar”).
+PZJ = {"a": "3E9A6E", "ad": "2A7050", "aj": "62BC8E", "p": "1F4A34",
+       "k": "E6BE8E", "kd": "C0915E", "c": "2A1E1A", "w": "F6F0E2",
+       "z": "E0B03A", "zd": "B08420", "zj": "F8DC6E", "e": "5A3A14",
+       "m": "8ECFA8", "md": "5EA47E", "mj": "B4E6C6",
+       "l": "7C7C4A", "ld": "5A5A32", "lj": "9C9C66",
+       "j": "3CAA6A", "jd": "247A46", "jj": "7CD89A",
+       "b": "8A5A34", "bd": "5E3A1E", "bj": "A87448",
+       "n": "2E8CD8", "nj": "6CC4F4", "r": "D8392E", "rj": "F26A4A", "y": "F4C63A", "g": "5CBF4A", "gj": "9CE07A",
+       "u": "E8B48E"}
+ZJ = Zestaw("dzungla_zloty_jaguar", "Złoty Jaguar", "zwiadowca", ARK_E, PZJ, rzadkosc="epicki",
+            bron="dzungla_luk_jaguara", uszy="a")
+W_ZJ = 3.86
+
+
+def _boki_kaptura(kat, y, wys=-0.012):
+    """Punkt na skorupie kaptura (bok i tył głowy pod okapem)."""
+    k = math.radians(kat)
+    c, s_ = math.cos(k), -math.sin(k)
+    a, b, n = 1.16 + 0.015 + wys, 0.855 + 0.01 + wys, 2.8
+    return (a * math.copysign(abs(c) ** (2.0 / n), c), y, -0.135 + b * math.copysign(abs(s_) ** (2.0 / n), s_))
+
+
+def _na_naramienniku(x, z, skala=1.0):
+    """Punkt na wierzchu naramiennika SZ.naramiennik (lewe ramię)."""
+    xs = [0.58, 0.84, 1.08, 1.30, 1.44]
+    ys = [1.72, 1.80, 1.815, 1.76, 1.68]
+    a_ = [0.36, 0.47, 0.47, 0.40, 0.22]
+    b_ = [0.21, 0.25, 0.265, 0.22, 0.13]
+    xs = [0.58 + (v - 0.58) * skala for v in xs]
+    ys = [1.72 + (v - 1.72) * skala for v in ys]
+    a_ = [a_[0]] + [v * skala for v in a_[1:]]
+    b_ = [b_[0]] + [v * skala for v in b_[1:]]
+    i = max(j for j in range(len(xs) - 1) if xs[j] <= x)
+    t = (x - xs[i]) / (xs[i + 1] - xs[i])
+    yc, a, b = (ys[i] + (ys[i + 1] - ys[i]) * t, a_[i] + (a_[i + 1] - a_[i]) * t, b_[i] + (b_[i + 1] - b_[i]) * t)
+    f = max(0.0, 1.0 - (abs(z) / a) ** 2.6) ** (1.0 / 2.6)
+    return (x, yc + b * f - 0.012, z)
+
+
+def zloty_jaguar_helm():
+    S = "Helm"
+    cz = SZ.kaptur(S, "a", "aj", "ad", rant="k", szpic=0.0, kolnierz=False, wys=W_ZJ)
+    # pysk jaguara na czole (nad oczami kota), nos, wąsik i kły — jak w Maskach Jaguara Cienia
+    cz.append(loft(S, [(0, 3.3, 0.8), (0, 3.27, 1.15), (0, 3.25, 1.36)], [0.42, 0.36, 0.25], [0.19, 0.17, 0.12], "k",
+                   n=2.6, segm=18, szer=(1, 0, 0), kopula=0.6, ile=7, tony=[{"ny": [-1.0, -0.45], "ton": "kd"}]))
+    cz.append(kula(S, (0, 3.34, 1.4), 0.1, "c", skala=(1.3, 0.8, 0.8), segm=10, n=5))
+    cz += obie(stozek(S, (0.2, 3.14, 1.2), (0.2, 2.985, 1.24), 0.052, "w"))
+    # oczy i groźne brwi
+    for zn in (1, -1):
+        p = SZ.czolo_pkt(0.46 * zn, 3.5, 0.0, szczyt=W_ZJ)
+        cz.append(kula(S, p, 0.17, "c", skala=(1.0, 0.55, 0.22), rot=(0, 18 * zn, -14 * zn), segm=12, n=6))
+        cz.append(kula(S, SZ.czolo_pkt(0.5 * zn, 3.52, 0.025, szczyt=W_ZJ), 0.045, "w", segm=6, n=4))
+        cz.append(loft(S, [SZ.czolo_pkt(0.66 * zn, 3.66, 0.01, szczyt=W_ZJ), SZ.czolo_pkt(0.3 * zn, 3.58, 0.01,
+                                                                                            szczyt=W_ZJ)],
+                       0.03, 0.04, "p", segm=5, szer=(0, 0, 1), kopula=0.6, bez_decymacji=True))
+    # złota opaska z ozdobą i piórami
+    cz.append(_pas_czola(S, "z", 3.72, W_ZJ, x0=-0.86, x1=0.86, pol=0.065, tony=[{"ny": [0.4, 1.0], "ton": "zj"}]))
+    q = SZ.czolo_pkt(0.0, 3.74, 0.06, szczyt=W_ZJ)
+    cz.append(kula(S, q, 0.13, "z", skala=(1.0, 1.15, 0.45), segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "zj"}]))
+    cz.append(kula(S, (q[0], q[1] + 0.16, q[2] - 0.04), 0.07, "zd", segm=8, n=4))
+    for czub, ton, jas in (((-0.62, 4.36, 0.28), "g", "gj"), ((-0.36, 4.62, 0.22), "r", "rj"),
+                           ((-0.08, 4.72, 0.16), "y", "z"), ((0.22, 4.6, 0.1), "n", "nj"),
+                           ((0.42, 4.38, 0.08), "r", "rj")):                 # pióra ary
+        cz.append(SZ.lisc(S, (czub[0] * 0.12, 3.86, q[2] - 0.12), czub, 0.17, ton, szer=(1, 0, 0), grub=0.03,
+                          nasada=0.3, tony=[{"t": [0.62, 1.0], "ton": jas}]))
+    # cętki na kopule i bokach kaptura
+    for i, (kat, t) in enumerate(((215, 0.45), (325, 0.45), (180, 0.3), (0, 0.3), (150, 0.62), (30, 0.62),
+                                  (120, 0.4), (60, 0.4), (100, 0.8), (80, 0.8), (90, 0.5), (135, 0.15), (45, 0.15))):
+        sk = (1.25, 0.8, 1.0) if i % 2 else (0.9, 1.0, 1.15)
+        cz.append(kula(S, SZ.kopula_pkt(kat, t, -0.06, wys=W_ZJ), 0.125, "p", skala=sk, segm=8, n=4))
+    for i, (kat, y) in enumerate(((170, 2.85), (10, 2.85), (150, 2.52), (30, 2.52), (120, 2.82), (60, 2.82),
+                                  (100, 2.45), (80, 2.45), (175, 2.25), (5, 2.25), (135, 2.2), (45, 2.2))):
+        sk = (1.0, 1.25, 1.0) if i % 2 else (1.0, 0.85, 1.0)
+        cz.append(kula(S, _boki_kaptura(kat, y, -0.06), 0.12, "p", skala=sk, segm=8, n=4))
+    return ZJ.rzecz("helm", "Kaptur Złotego Jaguara", "Golden Jaguar Hood", (147, 844, 543, 1464),
+                    {S: _s("Head", 6000)}, cz, uszy=ZJ.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def zloty_jaguar_klata():
+    S, SN = "Klata", "Naramiennik"
+    K = SZ.Kirys(S, "m", "mj", rabek="md", kolnierz="md", n=3.4)
+    cz = [K.bryla()]
+    cz.append(K.zyla(S, [(0.0, 1.52), (0.02, 1.25), (0.0, 0.99)], "md", s0=0.016, grub=0.016))   # zapięcie
+    for zn in (1, -1):                                                        # kieszonki
+        cz.append(K.zyla(S, [(0.36 * zn, 1.17), (0.56 * zn, 1.21)], "md", s0=0.02, grub=0.016))
+    # złoty pektorał na szyi (z tyłu węższy) i trapezowy wisior
+    cz.append(K.zyla(S, [(-0.66, 1.8), (-0.42, 1.72), (0.0, 1.68), (0.42, 1.72), (0.66, 1.8)], "z", s0=0.11,
+                     grub=0.045))
+    cz.append(K.zyla(S, [(-0.62, 1.71), (-0.39, 1.62), (0.0, 1.58), (0.39, 1.62), (0.62, 1.71)], "zd", s0=0.025,
+                     grub=0.05))
+    cz.append(K.zyla(S, [(-0.6, 1.8), (0.0, 1.8), (0.6, 1.8)], "z", s0=0.06, grub=0.035, tyl=True))
+    cz.append(klejnot(S, K.punkt(0.0, 1.45, 0.06), 0.17, 0.15, "z", segm=4, skala=(1.0, 1.0, 0.35), rot=(0, 0, 45)))
+    cz.append(K.guz(S, 0.0, 1.45, 0.08, "zd", plaski=0.4, segm=4, n=3, wys=0.07))
+    nar = SZ.naramiennik(SN, "z", "zj", rant="zd", spod="c", skala=1.05)
+    cz += nar
+    for x, z in ((0.82, 0.2), (0.86, -0.18), (1.0, 0.02), (1.12, 0.28), (1.14, -0.26), (1.26, 0.06), (0.98, -0.36),
+                 (0.96, 0.38), (1.32, -0.14)):                                # cętki jaguara
+        cz.append(kula(SN, _na_naramienniku(x, z, 1.05), 0.075, "e", skala=(1.0, 0.45, 1.2), segm=8, n=4))
+    return ZJ.rzecz("klata", "Kamizelka Złotego Jaguara", "Golden Jaguar Vest", (626, 1003, 1158, 1469),
+                    {S: _s("UpperTorso", 3400), SN: _s("LeftUpperArm", 1000, para="y180")}, cz,
+                    zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
+
+
+def zloty_jaguar_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "l", "lj", "ld", mankiet="j", mankiet_cien="jd", pasy=False)
+    cz.append(_pierscien(S, (RX, 0.99, 0.0), 0.33, 0.03, "jd"))
+    cz.append(_pierscien(S, (RX, 1.085, 0.0), 0.355, 0.03, "jd"))
+    for i in range(8):                                                        # ćwieki z jadeitu
+        k = 2.0 * math.pi * (i + 0.5) / 8.0
+        cz.append(kula(S, (RX + math.cos(k) * 0.35, 1.04, math.sin(k) * 0.35), 0.038, "jj", segm=6, n=4))
+    for dx in (-0.12, 0.12):                                                  # szwy na grzbiecie
+        cz.append(loft(S, [SZ.na_dloni(dx, 0.08, 0.0), SZ.na_dloni(dx * 0.8, -0.14, 0.0)], 0.014, 0.018, "ld",
+                       szer=(1, 0, 0), kopula=0.6, bez_decymacji=True))
+    return ZJ.rzecz("rekawice", "Rękawice Złotego Jaguara", "Golden Jaguar Gloves", (1231, 1151, 1640, 1425),
+                    {S: _s("LeftHand", 1300, para="x")}, cz, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def zloty_jaguar_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "bj"}])]
+    for x in (-0.7, -0.55, -0.4, 0.4, 0.55, 0.7):                             # ćwieki
+        cz.append(kula(S, P.punkt(x, wys=0.008), 0.028, "zd", segm=6, n=4))
+    cz += P.klamra("bd", "c", szer=0.05, x=0.27)                              # szlufki przy głowie
+    q = P.przod(0.07)                                                         # złota głowa jaguara
+    q = P.przod(0.09)
+    cz.append(kula(S, q, 0.18, "z", skala=(1.0, 0.95, 0.55), segm=12, n=6, tony=[{"ny": [0.4, 1.0], "ton": "zj"},
+                                                                                  {"ny": [-1.0, -0.4], "ton": "zd"}]))
+    cz += obie(stozek(S, (0.1, q[1] + 0.1, q[2] - 0.02), (0.15, q[1] + 0.2, q[2] - 0.03), 0.05, "z", segm=5))
+    cz.append(kula(S, (0.0, q[1] - 0.05, q[2] + 0.07), 0.075, "zj", skala=(1.2, 0.8, 0.7), segm=8, n=4))
+    cz.append(kula(S, (0.0, q[1] - 0.02, q[2] + 0.12), 0.028, "c", skala=(1.3, 0.8, 0.8), segm=6, n=4))
+    for zn in (1, -1):
+        cz.append(kula(S, (0.065 * zn, q[1] + 0.04, q[2] + 0.07), 0.026, "c", skala=(1.3, 0.7, 0.6), segm=6, n=4))
+        cz.append(kula(S, (0.1 * zn, q[1] + 0.09, q[2] + 0.05), 0.02, "e", segm=5, n=3))
+    return ZJ.rzecz("pas", "Pas z Głową Jaguara", "Jaguar Head Belt", (1747, 1188, 2143, 1396),
+                    {S: _s("LowerTorso", 1700)}, cz, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def zloty_jaguar_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "z", "zj", "c", mankiet="j")
+    cz[0]["tony"][0:0] = [{"ny": [0.55, 1.0], "ton": "zj"}]
+    for i, (y, k0) in enumerate(((0.22, 0), (0.3, 30), (0.38, 0), (0.46, 30))):   # cętki dookoła cholewy
+        if y > 0.43:
+            continue
+        for kk in range(k0, 360, 60):
+            k = math.radians(kk)
+            cz.append(kula(SG, (BX + math.cos(k) * 0.262, y + 0.01 * (kk % 7 - 3) / 3.0, math.sin(k) * 0.256),
+                           0.062, "e", skala=(1.0, 0.8, 1.0), segm=8, n=4))
+    cz += SZ.stopa(SS, "z", "zj", "c", rodzaj="but", podeszwa="j")
+    for dx, z in ((-0.1, 0.4), (0.12, 0.3), (0.0, 0.12)):
+        cz.append(kula(SS, (BX + dx, 0.235 if z > 0.2 else 0.24, z), 0.06, "e", skala=(1.0, 0.5, 1.0), segm=8, n=4))
+    return ZJ.rzecz("buty", "Buty Złotego Jaguara", "Golden Jaguar Boots", (2247, 1082, 2711, 1454),
+                    {SG: _s("LeftLowerLeg", 1100, para="x"), SS: _s("LeftFoot", 1000, para="x")}, cz,
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def zloty_jaguar():
+    return ZJ.zestaw("Zwiadowca, Dżungla", [zloty_jaguar_helm(), zloty_jaguar_klata(), zloty_jaguar_rekawice(),
+                                            zloty_jaguar_pas(), zloty_jaguar_buty()])
+
+
 # --- koniec zestawów ---
 DZUNGLA = {"dzungla_turysta": turysta, "dzungla_ananas": ananas, "dzungla_pirat": pirat,
            "dzungla_poszukiwacz": poszukiwacz, "dzungla_banan": banan, "dzungla_papuga": papuga,
            "dzungla_influencer": influencer, "dzungla_kokos": kokos, "dzungla_wrozbita": wrozbita,
-           "dzungla_kaplan_slonca": kaplan_slonca}
+           "dzungla_kaplan_slonca": kaplan_slonca, "dzungla_straznik_slonca": straznik_slonca,
+           "dzungla_zloty_jaguar": zloty_jaguar}
 
 
 def zarejestruj(zg=None):

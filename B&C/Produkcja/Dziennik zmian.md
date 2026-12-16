@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 15:05 · Claude Code u Karola (D-285: epickie zbroje Dżungli — Strażnik Słońca i Złoty Jaguar)
+- Po „tak lec” Karola (16.12) dwa brakujące epickie sety Dżungli: Wojownik „Strażnik Słońca / Sun Guardian” i Zwiadowca „Złoty Jaguar / Golden Jaguar” (po 5 części, Lv 28 jak bronie setów „Słońce” i „Jaguar”); każda klasa ma teraz w Dżungli jeden epicki set (Mag: Kapłan Słońca). Zbroje gładkie z arkusza `assets/refs/przedmioty_las/dzungla_epickie_wz.jpg` w `swiat/postacie/zbroje_gladkie_dzungla.py`, bez efektów jak inne epickie; kontrola 7 ras czysta w spoczynku.
+- 10 modeli i 10 ikon w Roblox (Approved), wzory w `ReplicatedStorage/ZbrojeKota`, ikony w `Shared.IkonyPrzedmiotow`, kafelki w oknie Index (`ZbrojeGladkieIndeks`), statystyki w `IndeksPrzedmioty`, pula kuźni Dżungli (`DaneKuzni`, testy 23/23), premie setów (+10% STR/+6% CON, +10% DEX/+6% LUCK; nowe sety na końcu rotacji w `premie_setow.py`, premie innych setów bez zmian). Generator katalogu bierze poziom także z pola `bron` zestawu (`zbroje_gladkie_sklep.py`, commit 80affee8). Próba Play zbroi: oba zestawy na kocie i w walce, konsola bez błędów (Z3b — ruch skrzydeł Smoka przy biegu 4,3° zamiast 5° — poza tymi setami). Gry nie publikowaliśmy.
+- Raport w panelu r-20261216-150434-c843 (plansze obu zbroi). Notatki: [[Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja)]], [[Zadania]].
+
 ## 2026-12-16 ok. 14:25 · Claude Code u Karola (D-291: wybrane tempo walki zapamiętane na stałe)
 - Karol na pytanie, czy zapisywać wybraną prędkość walki na stałe: „tak lec” (16.12). Dotąd wybór ×1–×4 trwał do wyjścia z gry.
 - Tempo wybrane przyciskiem ×N idzie do zapisu gracza: pakiet „autowalka”, nowe pole `t`. Klient tylko prosi serwer (`AutoWalkaZdalna` „tempo”, po 0,6 s od ostatniego stuknięcia). Serwer przyjmuje tylko tempo odblokowane w drzewku (1 + `ST_BattleSpeed`); odmowy: „zablokowane”, „zle_tempo”, „za_szybko”.

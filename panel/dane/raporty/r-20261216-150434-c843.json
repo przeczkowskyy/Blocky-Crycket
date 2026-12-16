@@ -1,0 +1,20 @@
+{
+ "id": "r-20261216-150434-c843",
+ "tytul": "Dżungla: epickie zbroje Strażnik Słońca (Wojownik) i Złoty Jaguar (Zwiadowca) w grze",
+ "opis_md": "Dwa brakujące epickie sety Dżungli są w grze (Studio, bez publikacji). Teraz każda klasa ma w Dżungli jeden epicki set: Wojownik — **Strażnik Słońca**, Zwiadowca — **Złoty Jaguar**, Mag — Kapłan Słońca (był wcześniej).\n\n- **Strażnik Słońca / Sun Guardian** (Wojownik, Lv 28, do broni Ostrze Słonecznego Kamienia): złoty hełm z osłonami policzków i wielkim wachlarzem piór ary, kirys z tarczą słońca i zielonym meandrem, złote rękawice z pierścieniami, szarfa z jadeitowym krążkiem, złote buty z jadeitami. Premia za komplet: +10% Strength, +6% Constitution.\n- **Złoty Jaguar / Golden Jaguar** (Zwiadowca, Lv 28, do Łuku Jaguara): jadeitowy kaptur-głowa jaguara w cętki z piórami, miętowa kamizelka ze złotym pektorałem i naramiennikami w cętki, oliwkowe rękawice z jadeitowym mankietem, pas ze złotą głową jaguara, złote buty w cętki. Premia: +10% Dexterity, +6% Luck.\n\nJak inne epickie zbroje — bez efektów świecenia (te mają legendy i Unique). Na planszach: ikona z arkusza, model i kot w całej zbroi (człowiek, ork, elf, demon). Kontrola 7 ras czysta w spoczynku.\n\nW grze: 10 modeli i 10 ikon w Roblox, oba sety w puli kuźni Dżungli, w oknie Index i w premiach setów. Próba Play: oba zestawy na kocie w świecie, walka i konsola bez błędów.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T15:04:34+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Wzory zbroi"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

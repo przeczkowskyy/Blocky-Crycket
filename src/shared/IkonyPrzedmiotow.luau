@@ -245,6 +245,17 @@ return {
 	dzungla_kaplan_slonca_rekawice = "rbxassetid://79963296942719", -- Rękawice ze Złotymi Pierścieniami
 	dzungla_kaplan_slonca_pas = "rbxassetid://101451126148830", -- Szarfa z Jadeitem
 	dzungla_kaplan_slonca_buty = "rbxassetid://136863034817947", -- Sandały z Jadeitem
+	-- D-285 (16.12.2026): epickie zbroje Dżungli Wojownika i Zwiadowcy
+	dzungla_straznik_slonca_helm = "rbxassetid://129863703825929", -- Hełm Strażnika Słońca
+	dzungla_straznik_slonca_klata = "rbxassetid://95275109415901", -- Kirys Strażnika Słońca
+	dzungla_straznik_slonca_rekawice = "rbxassetid://107017456611659", -- Rękawice Strażnika Słońca
+	dzungla_straznik_slonca_pas = "rbxassetid://79084527774592", -- Szarfa z Krążkiem Jadeitu
+	dzungla_straznik_slonca_buty = "rbxassetid://126225335143249", -- Buty Strażnika Słońca
+	dzungla_zloty_jaguar_helm = "rbxassetid://78947841748463", -- Kaptur Złotego Jaguara
+	dzungla_zloty_jaguar_klata = "rbxassetid://123256712368126", -- Kamizelka Złotego Jaguara
+	dzungla_zloty_jaguar_rekawice = "rbxassetid://103198298786846", -- Rękawice Złotego Jaguara
+	dzungla_zloty_jaguar_pas = "rbxassetid://106282198820797", -- Pas z Głową Jaguara
+	dzungla_zloty_jaguar_buty = "rbxassetid://79433755973622", -- Buty Złotego Jaguara
 	-- bronie legend i Unique oraz tarcze (ikony z bronie_efekty_ikony.py, wgrane 3.12; dopisane 5.12.2026)
 	legenda_krol_topieli = "rbxassetid://74326997345861", -- Szabla Króla Topieli
 	legenda_lowca_ognikow = "rbxassetid://116672786450974", -- Łuk Łowcy Błędnych Ogników

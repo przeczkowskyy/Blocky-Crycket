@@ -1,0 +1,19 @@
+{
+ "dzungla_straznik_slonca_helm": {
+  "Helm": 6416
+ },
+ "dzungla_straznik_slonca_klata": {
+  "Klata": 3728,
+  "Naramiennik": 600
+ },
+ "dzungla_straznik_slonca_rekawice": {
+  "Rekawica": 1052
+ },
+ "dzungla_straznik_slonca_pas": {
+  "Pas": 1436
+ },
+ "dzungla_straznik_slonca_buty": {
+  "But_Golen": 1104,
+  "But_Stopa": 704
+ }
+}

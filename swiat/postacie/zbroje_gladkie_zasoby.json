@@ -3219,5 +3219,105 @@
     "asset": "124114382533693",
     "moderacja": "Approved",
     "use": true
+  },
+  "dzungla_zloty_jaguar_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_helm.glb",
+    "sha256": "ed4c19f498ff64c755a5acd4716f9bc62461371e01cef03d0e8271cb2886bd61",
+    "czas": "2026-12-16 14:50",
+    "operacja": "c529a8d4-e4b4-4d46-a5e2-fb5bf0679798",
+    "asset": "134981575728668",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_zloty_jaguar_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_klata.glb",
+    "sha256": "f278c0ef500a664ac448829cbf801925160114a5fe732a228af456c6d77e5cd1",
+    "czas": "2026-12-16 14:50",
+    "operacja": "d8c0f89c-e53c-4064-bcee-00b8c3154ca0",
+    "asset": "133958067391271",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_zloty_jaguar_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_rekawice.glb",
+    "sha256": "aaa6095c1e53d87e80878af8aa4f90447af81435f1efa2add82e3e7a8036f8bb",
+    "czas": "2026-12-16 14:50",
+    "operacja": "980df4c2-64c1-4fc3-8f33-b4794ee5ba2a",
+    "asset": "94747194036564",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_zloty_jaguar_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_pas.glb",
+    "sha256": "8a51228825685b0352c23d3444cec53d61579973b419ac972e68ed45770a6fca",
+    "czas": "2026-12-16 14:50",
+    "operacja": "20b75169-497c-45a0-ab4a-d8b0238e8b87",
+    "asset": "97063114433816",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_zloty_jaguar_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_buty.glb",
+    "sha256": "7136db8933d032fdf8bd1f6b961f7d48f080dc92129c749039d771ac37d7de26",
+    "czas": "2026-12-16 14:50",
+    "operacja": "1c4a5bcc-487a-46e4-ab5a-f482edf4a799",
+    "asset": "120765979072520",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_straznik_slonca_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_helm.glb",
+    "sha256": "52521549a206207284c304a0c8aa7d0ef7b03a9c883b35104971b006a91f1710",
+    "czas": "2026-12-16 14:57",
+    "operacja": "4b83e2bd-0eab-416a-9608-b36443696ec3",
+    "asset": "98407411681404",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_straznik_slonca_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_klata.glb",
+    "sha256": "6ece65449d6e3d6a0f27e0a7e2ddd6294d88f967692e6c69ab7423fb54021696",
+    "czas": "2026-12-16 14:57",
+    "operacja": "6da5cd63-fc1d-4142-9ddf-2cd853b00f73",
+    "asset": "92421623239536",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_straznik_slonca_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_rekawice.glb",
+    "sha256": "ee5274d9732459563cdb6f836b00bae6cef03138162335007a5901046a76ff76",
+    "czas": "2026-12-16 14:57",
+    "operacja": "368210ff-c66c-41ba-aa2a-334fe4380de4",
+    "asset": "95411831809641",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_straznik_slonca_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_pas.glb",
+    "sha256": "bc406947e47f48b42086603b7ee107eec084f4c75237ac2f23c26afb72d520bc",
+    "czas": "2026-12-16 14:58",
+    "operacja": "f8d53da3-d65f-4f13-8acd-c288185d63ea",
+    "asset": "91905256882263",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "dzungla_straznik_slonca_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_buty.glb",
+    "sha256": "d2aaca1fa5a40103f8186d58cf77f3521a663d80a60d1615f587509822760a9b",
+    "czas": "2026-12-16 14:58",
+    "operacja": "236aa950-4b9c-43db-8e25-fb0b08ee8883",
+    "asset": "80831493173787",
+    "moderacja": "Approved",
+    "use": true
   }
 }

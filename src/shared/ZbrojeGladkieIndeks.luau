@@ -179,6 +179,20 @@ return {
 			{ id = "dzungla_kaplan_slonca_pas", nazwa = "Jade Sash", slot = "Belt" },
 			{ id = "dzungla_kaplan_slonca_buty", nazwa = "Jade Sandals", slot = "Boots" },
 		} },
+		{ id = "dzungla_straznik_slonca", nazwa = "Sun Guardian", klasa = "Warrior", kraina = "dzungla", rzadkosc = "epic", poziom = 28, przedmioty = {
+			{ id = "dzungla_straznik_slonca_helm", nazwa = "Sun Guardian Helm", slot = "Helmet" },
+			{ id = "dzungla_straznik_slonca_klata", nazwa = "Sun Guardian Cuirass", slot = "Chest" },
+			{ id = "dzungla_straznik_slonca_rekawice", nazwa = "Sun Guardian Gloves", slot = "Gloves" },
+			{ id = "dzungla_straznik_slonca_pas", nazwa = "Jade Disc Sash", slot = "Belt" },
+			{ id = "dzungla_straznik_slonca_buty", nazwa = "Sun Guardian Boots", slot = "Boots" },
+		} },
+		{ id = "dzungla_zloty_jaguar", nazwa = "Golden Jaguar", klasa = "Scout", kraina = "dzungla", rzadkosc = "epic", poziom = 28, przedmioty = {
+			{ id = "dzungla_zloty_jaguar_helm", nazwa = "Golden Jaguar Hood", slot = "Helmet" },
+			{ id = "dzungla_zloty_jaguar_klata", nazwa = "Golden Jaguar Vest", slot = "Chest" },
+			{ id = "dzungla_zloty_jaguar_rekawice", nazwa = "Golden Jaguar Gloves", slot = "Gloves" },
+			{ id = "dzungla_zloty_jaguar_pas", nazwa = "Jaguar Head Belt", slot = "Belt" },
+			{ id = "dzungla_zloty_jaguar_buty", nazwa = "Golden Jaguar Boots", slot = "Boots" },
+		} },
 		{ id = "legenda_pancernik", nazwa = "Ruin Armadillo", klasa = "Warrior", kraina = "dzungla", rzadkosc = "legendary", poziom = 30, przedmioty = {
 			{ id = "legenda_pancernik_helm", nazwa = "Ruin Armadillo Helm", slot = "Helmet" },
 			{ id = "legenda_pancernik_klata", nazwa = "Ruin Armadillo Cuirass", slot = "Chest" },

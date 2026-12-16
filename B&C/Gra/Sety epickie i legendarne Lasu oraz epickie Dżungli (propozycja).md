@@ -54,5 +54,23 @@ Cztery arkusze w stylu Glossy Ink, ikony pod model kota (twarz odsłonięta, mie
 - W Studio (bez publikacji): zbroja w `ReplicatedStorage/ZbrojeKota`, miecz w `ReplicatedStorage/BronieKlas`, ikony w `Shared.IkonyPrzedmiotow`. Do zrobienia przy serii: kafelki zestawów w oknie Index (`ZbrojeGladkieIndeks`).
 - **Zbroja w wersji 2 (16.12):** przebudowana po ocenie, że odstaje od legend Bagna i Dżungli — złoty hełm z grzebieniem, płytową szyją i dużymi liśćmi, żebra kory i mech na klacie, mankiety z mchu i szmaragdy na rękawicach, pas ze splecionych korzeni z dużym żołędziem, buty z żebrami i liśćmi. Plansza przed/po: `swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_przed_po.jpg`. Miecz bez zmian.
 
+## Epickie zbroje Dżungli w 3D (16.12.2026)
+Dwa brakujące epickie sety Dżungli — teraz każda klasa ma w Dżungli jeden epicki set (Mag: Kapłan Słońca, był wcześniej). Zbroje gładkie z arkusza `assets/refs/przedmioty_las/dzungla_epickie_wz.jpg` w `swiat/postacie/zbroje_gladkie_dzungla.py`, jak pozostałe epickie (bez efektów i części świecących — efekty mają legendy i Unique).
+
+| Część | Strażnik Słońca / Sun Guardian (Wojownik) | Statystyki | Cena | Złoty Jaguar / Golden Jaguar (Zwiadowca) | Statystyki | Cena |
+|---|---|---|---|---|---|---|
+| hełm | Hełm Strażnika Słońca / Sun Guardian Helm | ARM 7, CON 7 | 1100 | Kaptur Złotego Jaguara / Golden Jaguar Hood | ARM 7, DEX 10 | 1100 |
+| tułów | Kirys Strażnika Słońca / Sun Guardian Cuirass | ARM 14 | 1900 | Kamizelka Złotego Jaguara / Golden Jaguar Vest | ARM 14 | 1900 |
+| rękawice | Rękawice Strażnika Słońca / Sun Guardian Gloves | STR 10 | 600 | Rękawice Złotego Jaguara / Golden Jaguar Gloves | STR 10 | 600 |
+| pas | Szarfa z Krążkiem Jadeitu / Jade Disc Sash | CON 7 | 600 | Pas z Głową Jaguara / Jaguar Head Belt | CON 7 | 600 |
+| buty | Buty Strażnika Słońca / Sun Guardian Boots | DEX 10 | 600 | Buty Złotego Jaguara / Golden Jaguar Boots | DEX 10 | 600 |
+| premia za komplet | +10% Strength, +6% Constitution | | | +10% Dexterity, +6% Luck | | |
+
+- Poziom 28 jak bronie setów „Słońce” (Ostrze Słonecznego Kamienia) i „Jaguar” (Łuk Jaguara): generator katalogu bierze teraz poziom także z pola `bron` zestawu, gdy nazwa zbroi różni się od nazwy setu broni (`zbroje_gladkie_sklep.py`). Statystyki i ceny z reguły katalogu (stopień Dżungli × 1,15, cena × 1,5).
+- Strażnik Słońca: złoty hełm z osłonami policzków i kocimi uszami, opaska z owalnym jadeitem, wielki wachlarz piór ary (niebieskie, pomarańczowe, czerwone); złoty kirys z tarczą słońca, jadeitowe brzegi naramienników, zielony meander u dołu; złote rękawice z pierścieniami; szarfa z terakoty z węzłem i jadeitowym krążkiem; złote buty z owalnymi jadeitami.
+- Złoty Jaguar: jadeitowy kaptur-głowa jaguara w ciemne cętki (pysk z kłami na czole, twarz odsłonięta), złota opaska z ozdobą i piórami; miętowa kamizelka ze złotym pektorałem i wisiorem, złote naramienniki w cętki; oliwkowe rękawice z jadeitowym mankietem z ćwiekami; skórzany pas z ćwiekami i złotą głową jaguara; złote buty w cętki z jadeitowym mankietem.
+- Kontrola 7 ras: pokrycie z zapasem, spoczynek czysto. Plansze: `swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_plansza.jpg`, `swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_plansza.jpg`.
+- W Studio (bez publikacji): 10 modeli i 10 ikon w Roblox (Approved), wzory w `ReplicatedStorage/ZbrojeKota`, ikony w `Shared.IkonyPrzedmiotow`, kafelki w oknie Index (`ZbrojeGladkieIndeks`), premie setów (`PremieSetow`, oba sety dopisane na końcu rotacji drugiej statystyki — premie innych setów bez zmian), pula kuźni Dżungli (`DaneKuzni`, testy 23/23). Próba Play zbroi: oba zestawy na kocie w świecie (5 części, 11 siatek), walka i konsola bez błędów.
+
 ## Do decyzji
-- Akceptacja pilota (wygląd, nazwy, liczby) — potem reszta serii: 2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli.
+- Akceptacja pilota (wygląd, nazwy, liczby) — potem reszta serii: 2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli (te dwie zrobione 16.12 po „tak lec” Karola — wygląd do oceny w grze).

@@ -4136,6 +4136,378 @@
    "set": "Kapłan Słońca",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://136863034817947"
+  },
+  {
+   "id": "dzungla_straznik_slonca_helm",
+   "nazwa": "Hełm Strażnika Słońca",
+   "opis": "zbroja gładka Strażnik Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 7,
+    "Constitution": 7
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_straznik_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_straznik_slonca_helm",
+   "nazwa_en": "Sun Guardian Helm",
+   "rzadkosc": "epic",
+   "set": "Strażnik Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://129863703825929"
+  },
+  {
+   "id": "dzungla_straznik_slonca_klata",
+   "nazwa": "Kirys Strażnika Słońca",
+   "opis": "zbroja gładka Strażnik Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1900,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_straznik_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_straznik_slonca_klata",
+   "nazwa_en": "Sun Guardian Cuirass",
+   "rzadkosc": "epic",
+   "set": "Strażnik Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://95275109415901"
+  },
+  {
+   "id": "dzungla_straznik_slonca_rekawice",
+   "nazwa": "Rękawice Strażnika Słońca",
+   "opis": "zbroja gładka Strażnik Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_straznik_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_straznik_slonca_rekawice",
+   "nazwa_en": "Sun Guardian Gloves",
+   "rzadkosc": "epic",
+   "set": "Strażnik Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://107017456611659"
+  },
+  {
+   "id": "dzungla_straznik_slonca_pas",
+   "nazwa": "Szarfa z Krążkiem Jadeitu",
+   "opis": "zbroja gładka Strażnik Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 7
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_straznik_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_straznik_slonca_pas",
+   "nazwa_en": "Jade Disc Sash",
+   "rzadkosc": "epic",
+   "set": "Strażnik Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://79084527774592"
+  },
+  {
+   "id": "dzungla_straznik_slonca_buty",
+   "nazwa": "Buty Strażnika Słońca",
+   "opis": "zbroja gładka Strażnik Słońca (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_straznik_slonca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_straznik_slonca_buty",
+   "nazwa_en": "Sun Guardian Boots",
+   "rzadkosc": "epic",
+   "set": "Strażnik Słońca",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://126225335143249"
+  },
+  {
+   "id": "dzungla_zloty_jaguar_helm",
+   "nazwa": "Kaptur Złotego Jaguara",
+   "opis": "zbroja gładka Złoty Jaguar (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 7,
+    "Dexterity": 10
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_zloty_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_helm.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_zloty_jaguar_helm",
+   "nazwa_en": "Golden Jaguar Hood",
+   "rzadkosc": "epic",
+   "set": "Złoty Jaguar",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://78947841748463"
+  },
+  {
+   "id": "dzungla_zloty_jaguar_klata",
+   "nazwa": "Kamizelka Złotego Jaguara",
+   "opis": "zbroja gładka Złoty Jaguar (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 1900,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_zloty_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_klata.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_zloty_jaguar_klata",
+   "nazwa_en": "Golden Jaguar Vest",
+   "rzadkosc": "epic",
+   "set": "Złoty Jaguar",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://123256712368126"
+  },
+  {
+   "id": "dzungla_zloty_jaguar_rekawice",
+   "nazwa": "Rękawice Złotego Jaguara",
+   "opis": "zbroja gładka Złoty Jaguar (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_zloty_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_rekawice.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_zloty_jaguar_rekawice",
+   "nazwa_en": "Golden Jaguar Gloves",
+   "rzadkosc": "epic",
+   "set": "Złoty Jaguar",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://103198298786846"
+  },
+  {
+   "id": "dzungla_zloty_jaguar_pas",
+   "nazwa": "Pas z Głową Jaguara",
+   "opis": "zbroja gładka Złoty Jaguar (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 7
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_zloty_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_pas.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_zloty_jaguar_pas",
+   "nazwa_en": "Jaguar Head Belt",
+   "rzadkosc": "epic",
+   "set": "Złoty Jaguar",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://106282198820797"
+  },
+  {
+   "id": "dzungla_zloty_jaguar_buty",
+   "nazwa": "Buty Złotego Jaguara",
+   "opis": "zbroja gładka Złoty Jaguar (epicka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 28,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "dzungla_zloty_jaguar",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_buty.png",
+   "pula": "Dżungla, Lv 21-30",
+   "stroj_kota": "dzungla_zloty_jaguar_buty",
+   "nazwa_en": "Golden Jaguar Boots",
+   "rzadkosc": "epic",
+   "set": "Złoty Jaguar",
+   "kraina": "dzungla",
+   "ikona_roblox": "rbxassetid://79433755973622"
   }
  ]
 }
