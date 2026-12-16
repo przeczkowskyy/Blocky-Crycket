@@ -31,6 +31,7 @@
 		      "pomin", zrodlo → { ok, powod, nastepnaOd? }   pominięcie: tablica zwalnia sesję od razu; las — gdy jego
 		                                                      kontener ma Sygnaly/ZwolnijPoPominieciu (README)
 		  zrodlo = nazwa kontenera z zamkniętej listy (TestWalki2, LasPasGra, LasPotwory, BagnoPasGra, DzunglaPasGra). Bez zgody → odmowa.
+		  D-291: walki z krain tylko z przepustką SKIP PASS (atrybut gracza SkipPass), bez niej powod "brak_przepustki".
 		• walki z lasów liczy ich własny serwer (SerwerPotworow) — tutaj trafiają przez MOSTEK: serwer słucha
 		  Sygnaly/WynikWalki (BindableEvent) kontenerów LasPasGra i LasPotwory, gdy go mają (las-pas ma; stary las
 		  nie ma — wtedy jego walki są „nieznane” i pomijać ich nie wolno, bezpieczne zachowanie domyślne).
@@ -266,6 +267,11 @@ zdalnaPominiecia.OnServerInvoke = function(gracz: Player, polecenie: any, zrodlo
 	-- src/server/AutoWalka.server.luau); tablica prototypu bez zmian
 	if zrodlo ~= kontener.Name and gracz:GetAttribute("AutoWalka") == true then
 		return odmowaPominiecia("auto")
+	end
+	-- D-291 (Karol 16.12.2026): walki z krain pomija się tylko z przepustką SKIP PASS za Robuxy (atrybut gracza SkipPass
+	-- ustawia tylko serwer — src/server/Przepustki; dziś próba w Studio). Tablica prototypu (bez łupu) bez zmian.
+	if zrodlo ~= kontener.Name and gracz:GetAttribute("SkipPass") ~= true then
+		return odmowaPominiecia("brak_przepustki")
 	end
 	local czas = workspace:GetServerTimeNow()
 	if polecenie == "czy" then

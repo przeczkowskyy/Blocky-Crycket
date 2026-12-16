@@ -318,7 +318,11 @@ end
 	ekwipunku Pawła, KuzniaSerwer). Tu tylko zapamiętujemy ostatni łup tego gracza; karta wyniku zabiera go raz.
 	Nazwa i ikona składnika: Shared.KuzniaDane.Skladniki (ikona = nazwa grafiki w Shared.SkillTreeIcons). ]]
 local LUP_SKLADNIKA_WAZNY_S = 240 -- łup starszy niż to (np. z walki bez karty wyniku) nie trafia na kartę
-local ostatniSkladnik: { id: string, ile: number, gatunek: string, czas: number }? = nil
+local ostatniSkladnik: { id: string, ile: number, gatunek: string, czas: number, pelny: boolean? }? = nil
+-- D-291 (Karol 16.12.2026, limit 99 sztuk): serwer kuźni ustawia atrybut gracza PlecakPelny = "<id>#<n>", gdy łup
+-- składnika nie zmieścił się (część albo całość przepadła) — PRZED OstatniLup; karta wyniku pisze wtedy BAG FULL
+local PELNY_WAZNY_S = 5
+local pelnySkladnik: { id: string, czas: number }? = nil
 local sluchamSkladnikow = false
 local function modulShared(nazwa: string): any
 	local shared = game:GetService("ReplicatedStorage"):FindFirstChild("Shared")
@@ -349,9 +353,19 @@ local function sluchajLupuSkladnikow()
 			end
 			local kto, gatunek, id, n = string.match(v, "^([^:]+):([^:]*):(.-)%+(%d+)$")
 			if kto == gracz.Name and id and id ~= "" then
-				ostatniSkladnik = { id = id, ile = tonumber(n) or 0, gatunek = gatunek, czas = os.clock() }
+				local pelny = pelnySkladnik ~= nil and pelnySkladnik.id == id and os.clock() - pelnySkladnik.czas < PELNY_WAZNY_S
+				ostatniSkladnik = { id = id, ile = tonumber(n) or 0, gatunek = gatunek, czas = os.clock(), pelny = pelny }
 			end
 		end
+		-- D-291: pełny plecak — całość przepadła (licznik i OstatniLup mogą się nie zmienić), więc łup „0, pełny” od razu
+		gracz:GetAttributeChangedSignal("PlecakPelny"):Connect(function()
+			local v = gracz:GetAttribute("PlecakPelny")
+			local id = if type(v) == "string" then string.match(v, "^(.-)#%d+$") else nil
+			if id and id ~= "" then
+				pelnySkladnik = { id = id, czas = os.clock() }
+				ostatniSkladnik = { id = id, ile = 0, gatunek = "", czas = os.clock(), pelny = true }
+			end
+		end)
 		-- licznik rośnie przy każdym łupie (napis bywa taki sam dwa razy z rzędu); OstatniLup dochodzi tuż po nim
 		kuznia:GetAttributeChangedSignal("LicznikSkladnikow"):Connect(function()
 			task.wait(0.1)
@@ -360,11 +374,12 @@ local function sluchajLupuSkladnikow()
 		kuznia:GetAttributeChangedSignal("OstatniLup"):Connect(czytaj)
 	end)
 end
--- { ile, obraz, nazwa } składnika z ostatniej wygranej albo nil; zabiera łup (pokazuje się raz)
-local function zabierzSkladnik(): { ile: number, obraz: string, nazwa: string }?
+-- { ile, obraz, nazwa, pelny } składnika z ostatniej wygranej albo nil; zabiera łup (pokazuje się raz).
+-- pelny (D-291): plecak tego składnika pełny (99) — ile = tyle, ile się zmieściło (także 0)
+local function zabierzSkladnik(): { ile: number, obraz: string, nazwa: string, pelny: boolean }?
 	local l = ostatniSkladnik
 	ostatniSkladnik = nil
-	if not l or l.ile <= 0 or os.clock() - l.czas > LUP_SKLADNIKA_WAZNY_S then
+	if not l or (l.ile <= 0 and not l.pelny) or os.clock() - l.czas > LUP_SKLADNIKA_WAZNY_S then
 		return nil
 	end
 	local obraz, nazwa = "", l.id
@@ -383,7 +398,7 @@ local function zabierzSkladnik(): { ile: number, obraz: string, nazwa: string }?
 			break
 		end
 	end
-	return { ile = l.ile, obraz = obraz, nazwa = nazwa }
+	return { ile = l.ile, obraz = obraz, nazwa = nazwa, pelny = l.pelny == true }
 end
 -- słuchamy od wczytania modułu: łup wypada, zanim powstanie interfejs walki (serwer przyznaje go przy przyjęciu walki)
 if game:GetService("RunService"):IsClient() then
@@ -1304,16 +1319,22 @@ function Interfejs:_zbudujPomin()
 	self.pominInfoCzas = 0
 end
 
--- przyciski tempa: ×1 / ×2 / ×4 — pigułki Candy (aktywna żółta, reszta niebieskie), każda 1,1 wysokości rzędu
+-- przyciski tempa: ×1 / ×2 / ×3 / ×4 — pigułki Candy (aktywna żółta, reszta niebieskie), każda 1,1 wysokości rzędu.
+-- D-291 (Karol 16.12.2026): gracz widzi tylko tempa odblokowane w drzewku (węzły SPEED ×2 → ×3 → ×4); pokazTempo
+-- dostaje najszybsze dozwolone i układa tyle pigułek, ile trzeba (samo ×1 = bez paska)
+local TEMPA = { 1, 2, 3, 4 }
 local SZER_TEMPA, ODSTEP_TEMPA = 1.1, 0.08
+local function szerPasaTempa(n: number): number
+	return n * SZER_TEMPA + (n - 1) * ODSTEP_TEMPA
+end
 function Interfejs:_zbudujTempo()
-	local szerPasa = 3 * SZER_TEMPA + 2 * ODSTEP_TEMPA
+	local szerPasa = szerPasaTempa(#TEMPA)
 	local pas = self:_nowy("Frame", {
 		Name = "Tempo", BackgroundTransparency = 1, Size = UDim2.fromScale(szerPasa, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		LayoutOrder = 1, Visible = false, ZIndex = 40,
 	}, self.rzad)
 	self.tempoPrzyciski = {}
-	for i, t in { 1, 2, 4 } do
+	for i, t in TEMPA do
 		local uchwyt, p = self:_przycisk(pas, "Tempo" .. t, "×" .. t, "@Niebieska", {
 			Position = UDim2.fromScale((i - 1) * (SZER_TEMPA + ODSTEP_TEMPA) / szerPasa, 0), Size = UDim2.fromScale(SZER_TEMPA / szerPasa, 1),
 			ZIndex = 40, RozmiarNapisu = UDim2.fromScale(0.64, 0.5),
@@ -1321,6 +1342,29 @@ function Interfejs:_zbudujTempo()
 		self.tempoPrzyciski[t] = { uchwyt = uchwyt, przycisk = p }
 	end
 	self.tempoPas = pas
+end
+
+-- D-291: pas tempa tylko z pigułkami 1…maks (rozmiar pasa i pozycje liczone na nowo)
+function Interfejs:_ulozTempo(maks: number)
+	local n = 0
+	for _, t in TEMPA do
+		if t <= maks then
+			n += 1
+		end
+	end
+	local szerPasa = szerPasaTempa(math.max(1, n))
+	self.tempoPas.Size = UDim2.fromScale(szerPasa, 1)
+	local i = 0
+	for _, t in TEMPA do
+		local pr = self.tempoPrzyciski[t]
+		pr.uchwyt.Visible = t <= maks
+		if t <= maks then
+			pr.uchwyt.Position = UDim2.fromScale(i * (SZER_TEMPA + ODSTEP_TEMPA) / szerPasa, 0)
+			pr.uchwyt.Size = UDim2.fromScale(SZER_TEMPA / szerPasa, 1)
+			i += 1
+		end
+	end
+	self.tempoMaks = maks
 end
 
 -- przycisk dźwięku (WalkaBtnDzwiek z głośnikiem w grafice); wyciszone = przygaszony i przekreślony
@@ -2693,9 +2737,11 @@ function Interfejs:ukryjPomin()
 	self.pomin.Visible = false
 end
 
--- przyciski tempa: aktywne = 1 | 2 | 4; naZmiane(t)
-function Interfejs:pokazTempo(aktywne: number, naZmiane: (number) -> ())
-	self.tempoPas.Visible = true
+-- przyciski tempa: aktywne = 1 … maks; naZmiane(t); maks = najszybsze odblokowane tempo (D-291; brak = 4)
+function Interfejs:pokazTempo(aktywne: number, naZmiane: (number) -> (), maks: number?)
+	local m = math.clamp(math.floor(tonumber(maks) or 4), 1, 4)
+	self:_ulozTempo(m)
+	self.tempoPas.Visible = m > 1
 	self.polaczeniaTempa = self.polaczeniaTempa or {}
 	for _, c in self.polaczeniaTempa do
 		c:Disconnect()
@@ -2782,6 +2828,13 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 			elseif opis.przedmiot then (if przedmiot then 1 else 0)
 			else (tonumber(lup[opis.pole]) or 0)
 		local jest = v > 0
+		-- D-291: pełny plecak składnika (limit 99) — kafel zostaje z podpisem BAG FULL (także gdy nic się nie zmieściło)
+		local pelny = opis.skladnik == true and skladnik ~= nil and skladnik.pelny
+		if opis.skladnik then
+			kafel.podpis.Text = if pelny then "BAG FULL" else opis.podpis
+			kafel.podpis.TextColor3 = if pelny then Color3.fromHex("#E8452C") else C.NIEB_TXT
+			kafel.ramka:SetAttribute("PlecakPelny", pelny)
+		end
 		if opis.skladnik and skladnik then
 			kafel.ikona.Image = if skladnik.obraz ~= "" then skladnik.obraz else GRAFIKI.IkonaZeton.id
 			kafel.ramka:SetAttribute("Skladnik", skladnik.nazwa)
@@ -2794,7 +2847,7 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 			kafel.ramka:SetAttribute("Przedmiot", przedmiot.id)
 		end
 		-- składnik i odłamek tylko, gdy walka je daje; Rybki, diamenty i XP zawsze (zero = szary kafel)
-		local widoczny = jest or opis.stale == true
+		local widoczny = jest or opis.stale == true or pelny
 		kafel.ramka.Visible = widoczny
 		kafel.ramka:SetAttribute("Wartosc", v)
 		if widoczny then
@@ -2802,7 +2855,7 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 			-- pusty kafel: płyta Kafel przyciemniona na szaro, ikona przygaszona
 			C.ustawBarwe(kafel.ramka, if jest then nil else SZARY_KAFEL)
 			kafel.ikona.ImageTransparency = if jest then 0 else 0.55
-			kafel.wartosc.Text = if jest then "+0" else "—"
+			kafel.wartosc.Text = if jest then "+0" elseif pelny then "MAX" else "—"
 			kafel.wartosc.TextColor3 = if jest then K.bialy else Color3.fromHex("#E4E2EA")
 			if jest then
 				table.insert(w.liczniki, { etykieta = kafel.wartosc, cel = v, start = 0.25 + (nr - 1) * 0.14, trwa = if v > 5 then 0.45 else 0.2 })

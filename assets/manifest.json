@@ -13780,7 +13780,63 @@
       "approved_at": "2026-12-16T09:27:00+00:00",
       "approved_sha256": "521ca9a0a16f687f145fd476a6524a33056793e8bc134a6fdccebb20411f0597",
       "roblox_image": "93923615440498"
+    },
+    "HexSpeed2": {
+      "created_at": "2026-12-16T12:28:32+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/TempoWalki/HexSpeed2.png",
+      "usage": "ikona heksa drzewka SPEED x2 (tempo walki, D-291)",
+      "notes": "16.12.2026 agent Karola: rysunek PIL bez generowania (tools/ikony_tempa_walki.py)",
+      "updated_at": "2026-12-16T12:28:49+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-16T12:28:49+00:00",
+      "approved_sha256": "7a4a70cab770e677d9777f0354874d8c3e6c167efab52eb63e5bc72b1e3ebed3",
+      "roblox_image": "70582958319871"
+    },
+    "HexSpeed3": {
+      "created_at": "2026-12-16T12:28:32+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/TempoWalki/HexSpeed3.png",
+      "usage": "ikona heksa drzewka SPEED x3 (tempo walki, D-291)",
+      "notes": "16.12.2026 agent Karola: rysunek PIL bez generowania (tools/ikony_tempa_walki.py)",
+      "updated_at": "2026-12-16T12:28:49+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-16T12:28:49+00:00",
+      "approved_sha256": "7feee222c88cfb9e14be90d4567f38152ed7aa0f660bea8a4e71c458ad6f7d12",
+      "roblox_image": "75716469391250"
+    },
+    "HexSpeed4": {
+      "created_at": "2026-12-16T12:28:32+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/TempoWalki/HexSpeed4.png",
+      "usage": "ikona heksa drzewka SPEED x4 (tempo walki, D-291)",
+      "notes": "16.12.2026 agent Karola: rysunek PIL bez generowania (tools/ikony_tempa_walki.py)",
+      "updated_at": "2026-12-16T12:28:50+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-16T12:28:49+00:00",
+      "approved_sha256": "ca4a21e198a2e4fb4d6a20f7c9b5a2eec312444bcd17999e410dbcc713521ef2",
+      "roblox_image": "72481728514598"
+    },
+    "HexSkipFight": {
+      "created_at": "2026-12-16T12:28:32+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/TempoWalki/HexSkipFight.png",
+      "usage": "ikona przepustki SKIP PASS (pomijanie walk za Robuxy, D-291)",
+      "notes": "16.12.2026 agent Karola: rysunek PIL bez generowania (tools/ikony_tempa_walki.py)",
+      "updated_at": "2026-12-16T12:28:50+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-16T12:28:50+00:00",
+      "approved_sha256": "8b92ea2aac26a6c9b9e5ebbebb82e0a5502302bd8d91bd0350b9d97600e36e3a",
+      "roblox_image": "99200961265779"
     }
   },
-  "updated_at": "2026-12-16T09:27:00+00:00"
+  "updated_at": "2026-12-16T12:28:50+00:00"
 }

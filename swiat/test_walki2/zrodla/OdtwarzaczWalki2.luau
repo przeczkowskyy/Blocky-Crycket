@@ -89,8 +89,25 @@ end
 local Odtwarzacz = {}
 local sesja = nil
 local wolnaOd = 0
-local zapamietaneTempo = 1
+local zapamietaneTempo = 1 -- wybór gracza (przycisk ×N) do końca sesji gry; walka gra najwyżej tempoMaks
 local zapamietaneWyciszenie = false -- przycisk dźwięku: wybór gracza zostaje do końca sesji gry
+
+-- D-291 (Karol 16.12.2026): tempo walki ×2 / ×3 / ×4 odblokowuje drzewko (węzły SPEED, atrybut gracza ST_BattleSpeed
+-- = 0…3 od serwera drzewka). Najszybsze dozwolone = 1 + ST_BattleSpeed; serwer krain liczy blokadę sesji dla tego
+-- samego tempa (SerwerPotworow), więc szybsze tempo z klienta nic nie daje. Tablica prototypu (tylko Studio, bez
+-- łupu) ma wszystkie tempa — próby i filmy walk.
+local TEMPO_MAKS = 4
+local function tempoMaks(kontener: Instance?): number
+	if kontener and kontener.Name == NAZWA_PROTOTYPU then
+		return TEMPO_MAKS
+	end
+	local lp = Players.LocalPlayer
+	local st = if lp then tonumber(lp:GetAttribute("ST_BattleSpeed")) else nil
+	return 1 + math.clamp(math.floor(st or 0), 0, TEMPO_MAKS - 1)
+end
+local function tempoOk(t: any): boolean
+	return type(t) == "number" and t == math.floor(t) and t >= 1 and t <= TEMPO_MAKS
+end
 
 local function wolnaZa(): number
 	return math.max(0, wolnaOd - workspace:GetServerTimeNow())
@@ -3101,7 +3118,7 @@ function Sesja:rozpocznij(walka)
 	self.ui:pokazTempo(self.tempo, function(t)
 		self:ustawTempo(t)
 		self:dzwiekZdarzenia("przycisk", "przycisk", 1.2)
-	end)
+	end, tempoMaks(self.kontener))
 	self.ui.skalaZycia = if self.tempo >= 4 then 0.7 elseif self.tempo >= 2 then 0.85 else 1
 	self.ui:pokazDzwiek(zapamietaneWyciszenie, function()
 		self:przelaczDzwiek()
@@ -3127,7 +3144,7 @@ function Sesja:rozpocznij(walka)
 end
 
 function Sesja:ustawTempo(t: number)
-	if t ~= 1 and t ~= 2 and t ~= 4 then
+	if not tempoOk(t) or t > tempoMaks(self.kontener) then
 		return
 	end
 	self.tempo = t
@@ -3428,7 +3445,10 @@ function Sesja:pomin(wymus: boolean?)
 		-- D-078: bez zgody serwera (pierwsza walka z gatunkiem) spacja i przycisk nic nie robią — tylko informacja
 		self.odrzuconePominiecia += 1
 		self:atrybut("OstatnieOdrzuconePominiecia", self.odrzuconePominiecia)
+		-- D-291 (Karol 16.12.2026): walki z krain pomija tylko przepustka SKIP PASS (powód serwera "brak_przepustki";
+		-- przycisku wtedy nie ma, a spacja mówi, czego brakuje — przepustka czeka na sklep, D-288)
 		self.ui:pokazInfoPominiecia(if self.powodPominiecia == "pierwsza_walka" then "FIRST ENCOUNTER — NO SKIP"
+			elseif self.powodPominiecia == "brak_przepustki" then "SKIP NEEDS THE SKIP PASS"
 			else "THIS FIGHT CAN'T BE SKIPPED", 2)
 		return
 	end
@@ -3786,9 +3806,10 @@ function Odtwarzacz.uruchom(kontener: Instance, wybor: any, opcje: any?): boolea
 	local o = if type(opcje) == "table" then opcje else {}
 	local w = if type(wybor) == "table" then wybor else {}
 	local tempo = tonumber(o.tempo) or zapamietaneTempo
-	if tempo ~= 1 and tempo ~= 2 and tempo ~= 4 then
+	if not tempoOk(tempo) then
 		tempo = 1
 	end
+	tempo = math.min(tempo, tempoMaks(kontener)) -- D-291: najwyżej tempo odblokowane w drzewku
 	local s = setmetatable({
 		kontener = kontener, gracz = gracz, opcje = o, tempo = tempo,
 		wybor = { klasa = w.klasa, przeciwnik = w.przeciwnik, poziom = w.poziom, zestaw = if type(w.zestaw) == "string" then w.zestaw else nil,
@@ -3831,7 +3852,7 @@ end
 function Odtwarzacz.ustawTempo(t: number)
 	if sesja then
 		sesja:ustawTempo(t)
-	else
+	elseif tempoOk(t) then
 		zapamietaneTempo = t
 	end
 end

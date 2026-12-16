@@ -366,6 +366,7 @@ class TestRegul(unittest.TestCase):
             self.assertTrue(ok)
             d, e, _n = LK.wykonaj(D, d, pl, {"kula_slime": 4}, [los.random() for _ in range(12)], 0)
             d["egzemplarze"] = []  # sprzedane (limit egzemplarzy nie przeszkadza w próbie rozkładu)
+            d = LK.dodaj_skladniki(D, d, {"kula_slime": 4})  # D-291: limit 99 sztuk — wsad dokładany po każdym wykuciu
             rz.append(e["rzadkosc"])
         self.assertIn(rz[0], ("rare", "epic", "legendary"))
         # nigdy 11 z rzędu bez Epic (ochrona po 10)

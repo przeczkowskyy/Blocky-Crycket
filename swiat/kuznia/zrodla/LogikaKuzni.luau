@@ -183,8 +183,9 @@ function L.czyste(D, v)
 		for i = 1, #D.skladniki do
 			local id = D.skladniki[i].id
 			local n = v.skladniki[id]
-			if calkowita(n, 1, D.skladnikMaks) then
-				w.skladniki[id] = n
+			-- D-291 (Karol 16.12.2026, limit 99 sztuk): więcej z dawnego zapisu = przycięte do limitu, nie wyrzucone
+			if calkowita(n, 1) then
+				w.skladniki[id] = math.min(n, D.skladnikMaks)
 			end
 		end
 	end

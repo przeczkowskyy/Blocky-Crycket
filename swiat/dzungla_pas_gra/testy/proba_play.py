@@ -542,6 +542,10 @@ def main():
             for n in ("DzunglaPasGra", "BagnoPasGra"):
                 ustaw(n, "TestBohater", "true")
             ustaw("DzunglaPasGra", "TestBezSesji", "true")
+            # D-291 (16.12.2026): pomijanie walk z krain tylko z SKIP PASS, tempo ×4 tylko z węzłami SPEED w drzewku — próba
+            # sprawdza pomijanie i ×4, więc daje graczowi oba (przepustki nie mają jeszcze Game Passa)
+            luau(KOD["gracz_ustaw"] % ("SkipPass", "true"), "Server")
+            luau(KOD["gracz_ustaw"] % ("ST_BattleSpeed", "3"), "Server")
             time.sleep(3)
             # Dżungla leży za lasem i Bagnem: brama LASU otwarta (PokonalStraznikaLasu) — inaczej serwer Bagna cofa
             # gracza bez prawa wejścia do Bagna aż przed bramę lasu (pierwszy przebieg 18.11 o 01:30)

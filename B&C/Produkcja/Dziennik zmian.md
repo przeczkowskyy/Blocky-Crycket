@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 14:00 · Claude Code u Karola (D-291: auto-walka i pomijanie za Robuxy, tempo ×1–×4, limit 99)
+- Wykonanie decyzji D-291 (zdecydował: Karol 2026-12-16), w Studio — gry nie publikowaliśmy.
+- **Auto-walka tylko z AUTO PASS.** Heks AUTO FIGHT usunięty z drzewka (plik Pawła, w porozumieniu, komentarze „D-291, agent Karola 16.12”). Serwer serii odblokowuje ją tylko atrybutem `AutoPass`, seria bez limitu. Dymek kłódki mówi o AUTO PASS.
+- **Pomijanie walk w krainach tylko z SKIP PASS.** Bez niego serwer odmawia („brak_przepustki”) i przycisku SKIP nie ma. Pierwsza walka z gatunkiem dalej bez pomijania (D-078). Tablica prototypu bez zmian.
+- **Przepustki w kodzie:** nowy `src/server/Przepustki.server.luau` (atrybut z pola `atrybut` w `SklepRobuxDane`, gdy gracz ma Game Pass). SKIP PASS dopisany do `SklepRobuxDane.Wkrotce`, cena robocza 149 R$. Game Passów jeszcze nie ma (D-288).
+- **Tempo ×2 → ×3 → ×4 w drzewku:** trzy heksy BATTLE SPEED za 15, 20 i 25 Diamentów w miejscu AUTO FIGHT. Przełącznik tempa w walce pokazuje tylko odblokowane tempa. Serwer krain liczy blokadę i zajętość potwora z tempa gracza, a stan gracza skraca czekanie na łup.
+- **Limit 99 sztuk składnika** (pytanie 237 c, plik Pawła `ustawienia.json`, w porozumieniu). Nadmiar z walki przepada, karta wyniku pokazuje „BAG FULL”. Stare zapisy z więcej niż 99 sztukami są przycinane, nie wyrzucane.
+- Ikony `HexSpeed2/3/4` i `HexSkipFight` narysowane w PIL bez generowania, wgrane do Roblox.
+- Próby:
+  - Play auto-walki 13/13, telefon 2/2 (przycisk AUTO 64 px, pigułki tempa 48×44 px na Galaxy A06);
+  - testy offline: odtwarzacz 21/21, stan gracza 62/62, kuźnia, walka bez przestojów, styk potworów — OK;
+  - symulacja przejścia ma te same 8 błędów co przed zmianą (stare, niezwiązane).
+- Pliki:
+  - kod i dane: `src/shared/SkillTreeData.luau`, `src/shared/SkillTreeIcons.luau`, `src/shared/SklepRobuxDane.luau`, `src/server/AutoWalka.server.luau`, `src/server/Przepustki.server.luau` (nowy), `src/client/AutoWalkaClient.client.luau`, `swiat/test_walki2/zrodla/` (SerwerWalki2, OdtwarzaczWalki2, InterfejsWalki2), `swiat/las_potwory/zrodla/` (SerwerPotworow, Stale), `swiat/stan_gracza/zrodla/SerwerStanu.server.luau`, `swiat/kuznia/` (`ustawienia.json`, `DaneKuzni.luau`, `LogikaKuzni.luau`, `logika_kuzni.py`, `SerwerKuzni.server.luau`);
+  - grafika: `assets/manifest.json`, `assets/processed/TempoWalki/`, `tools/ikony_tempa_walki.py`;
+  - próby i testy: `tools/proba_auto_walki.py`, testy kuźni, walki bez przestojów i styku, próby Play Lasu, Bagna i Dżungli (dają graczowi `SkipPass` i `ST_BattleSpeed` 3);
+  - notatki: [[Auto-walka (D-287)]], [[Okno drzewka umiejętności]], `Zadania.md`, `DOKUMENTACJA.md`.
+
 ## 2026-12-16 ok. 15:30 · Claude Code u Karola (ile realnie dają produkty sklepu za Robuxy)
 - Odpowiedź na pytanie Karola przy pytaniu 236 („Ile realnie dają te pakiety użytkownikowi”).
 - Dla każdego produktu policzone, co daje w liczbach gry: czas przejścia, Rybki, Diamenty jako poziomy drzewka, siła, zagroda w grze i przez noc. Do tego cena jednej oszczędzonej godziny w R$ i ocena.

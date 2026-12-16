@@ -473,6 +473,10 @@ def main():
             for n in ("BagnoPasGra", "LasPasGra"):
                 ustaw(n, "TestBohater", "true")
             ustaw("BagnoPasGra", "TestBezSesji", "true")
+            # D-291 (16.12.2026): pomijanie walk z krain tylko z SKIP PASS, tempo ×4 tylko z węzłami SPEED w drzewku — próba
+            # sprawdza pomijanie i ×4, więc daje graczowi oba (przepustki nie mają jeszcze Game Passa)
+            luau(KOD["gracz_ustaw"] % ("SkipPass", "true"), "Server")
+            luau(KOD["gracz_ustaw"] % ("ST_BattleSpeed", "3"), "Server")
             time.sleep(3)
 
             # ================================================================ B01 gotowość

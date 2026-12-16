@@ -148,7 +148,12 @@ def suma_celow(dp):
 class TestSerwera(unittest.TestCase):
     def test_1a_sesja_i_zajetosc_na_czas_najkrotszego_pokazu(self):
         self.assertIn("S.TEMPO_POKAZU_MAKS = 4", STALE)
-        self.assertIn("local pokaz = walka.czas / math.max(1, Stale.TEMPO_POKAZU_MAKS)", SERWER)
+        # D-291 (16.12.2026): pokaz liczony z tempa, które gracz odblokował w drzewku (1 + ST_BattleSpeed), najwyżej
+        # TEMPO_POKAZU_MAKS — bez węzłów SPEED blokada trwa pełny pokaz ×1 (gracz i tak nie obejrzy szybciej)
+        self.assertIn("local pokaz = walka.czas / tempoGracza(gracz)", SERWER)
+        self.assertIn('local st = tonumber(gracz:GetAttribute("ST_BattleSpeed")) or 0', SERWER)
+        self.assertIn("local maks = math.max(1, Stale.TEMPO_POKAZU_MAKS)", SERWER)
+        self.assertIn("return math.clamp(1 + math.floor(st), 1, maks)", SERWER)
         self.assertIn("walkaDo[gracz] = czas + pokaz - Stale.ZAPAS_SESJI", SERWER)
         self.assertIn("koniec = czas + pokaz + Stale.ZAPAS_ZAJETOSCI }", SERWER)
         # nic już nie blokuje na pełny czas walki ×1

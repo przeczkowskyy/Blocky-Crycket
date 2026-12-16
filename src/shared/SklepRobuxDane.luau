@@ -8,7 +8,7 @@
 -- Sekcje leżą na jednym ekranie (makieta 11): `kolor` = pigułka nagłówka sekcji (Pomaranczowa / Fioletowa / Niebieska).
 
 export type Pozycja = { id: string, nazwa: string, opis: string, ikona: string, cena: number, produkt: number,
-	naklejka: string? }
+	naklejka: string?, atrybut: string? } -- atrybut: przepustka, która odblokowuje coś atrybutem gracza (D-291)
 export type Sekcja = { id: string, tytul: string, kolor: string, pozycje: { Pozycja } }
 
 local Dane = {}
@@ -49,9 +49,14 @@ Dane.Sekcje = {
 -- AUTO PASS: serię auto-walki bez limitu daje src/server/AutoWalka.server.luau — gdy `produkt` dostanie numer
 -- Game Passa, serwer sam sprawdzi posiadanie (UserOwnsGamePassAsync) i zakup w grze; do tego czasu tylko próby.
 -- Cena roboczo z wariantu (b) D-288.
+-- D-291, agent Karola 16.12: auto-walka TYLKO z AUTO PASS (węzeł AUTO FIGHT w drzewku wypadł), a pomijanie walk
+-- w krainach tylko z SKIP PASS. Atrybut gracza ustawia src/server/Przepustki.server.luau (pole `atrybut`).
+-- Cena SKIP PASS roboczo — do wyboru listy i cen (D-288, pytanie 236).
 Dane.Wkrotce = {
-	{ id = "autopass", nazwa = "AUTO PASS", opis = "Auto-fight with no series limit.", ikona = "HexAutoFight", cena = 249,
-		produkt = 0 },
+	{ id = "autopass", nazwa = "AUTO PASS", opis = "Auto-fight in a biome with no series limit.", ikona = "HexAutoFight",
+		cena = 249, produkt = 0, atrybut = "AutoPass" },
+	{ id = "skippass", nazwa = "SKIP PASS", opis = "Skip any biome fight and get the result at once.",
+		ikona = "HexSkipFight", cena = 149, produkt = 0, atrybut = "SkipPass" },
 } :: { Pozycja }
 
 return Dane

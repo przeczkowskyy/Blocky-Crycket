@@ -4219,7 +4219,7 @@ dzungla = {
 	},
 	limity = { odstepS = 0.25, odlegloscSt = 16 },
 	egzemplarzeMaks = 80,
-	skladnikMaks = 9999,
+	skladnikMaks = 99,
 	testy = {
 		_komentarz = "Haczyki testowe (tylko Studio, BindableFunction Workspace/Kuznia/Sygnaly/SterowanieSerwera).",
 		skladnikowMaks = 64,
@@ -4348,5 +4348,5 @@ koniec = "sfx_umiejetnosc_rzut",
 koniecMocny = "sfx_awans_poziom",
 },
 	},
-	skrot = "b3d21e29f63a",
+	skrot = "cc12301c714a",
 }

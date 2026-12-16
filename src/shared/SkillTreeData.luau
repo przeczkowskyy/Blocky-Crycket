@@ -71,11 +71,16 @@ local TABS = {
 					-- publikuje sumę jako atrybut gracza DrzewkoZnalezisko (%), łup losuje kuźnia
 					{ "Find", 3, -1, "Loot", "HexTreasure", "LUCKY FIND", "Find", 2, 5,
 						"Chance for a bonus ingredient after a won fight" },
-					-- D-287, agent Karola 16.12: AUTO FIGHT — seria auto-walk w krainie (ST_AutoFight = długość serii, 20).
-					-- Kupno dopiero po pokonaniu pierwszego Strażnika (REQUIRES niżej: atrybut PokonalStraznikaLasu).
-					-- Serię prowadzi src/server/AutoWalka.server.luau; przepustka AUTO PASS (SklepRobuxDane) zdejmuje limit.
-					{ "AutoFight", 0, -1, "", "HexAutoFight", "AUTO FIGHT", "AutoFight", 20, 1,
-						"Auto-fight a series of 20 fights in a biome" },
+					-- D-291, agent Karola 16.12: węzeł AUTO FIGHT (D-287) usunięty — auto-walka tylko z przepustką AUTO PASS
+					-- za Robuxy (SklepRobuxDane, src/server/AutoWalka). Na jego miejscu tempo walki ×2 → ×3 → ×4: serwer
+					-- drzewka publikuje ST_BattleSpeed (0–3), przełącznik tempa w walce pokazuje tempa do 1 + ST_BattleSpeed,
+					-- a serwer potworów liczy pokaz walki dla najszybszego odblokowanego tempa. ×2 tani i blisko startu.
+					{ "Speed2", 0, -1, "", "HexSpeed2", "BATTLE SPEED x2", "BattleSpeed", 1, 1,
+						"Watch fights at 2x speed" },
+					{ "Speed3", 0, -2, "Speed2", "HexSpeed3", "BATTLE SPEED x3", "BattleSpeed", 1, 1,
+						"Watch fights at 3x speed" },
+					{ "Speed4", 0, -3, "Speed3", "HexSpeed4", "BATTLE SPEED x4", "BattleSpeed", 1, 1,
+						"Watch fights at 4x speed" },
 				},
 			},
 			{
@@ -186,13 +191,13 @@ local MINUS = { EggDiscount = true }
 
 -- statystyki liczone w sztukach, nie w procentach: opis węzła mówi wszystko
 local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true, EggSpeed = true,
-	PetStorage = true, EggAuto = true, AutoFight = true, PenNap = true } -- PenNap: D-286 (godziny, nie %)
+	PetStorage = true, EggAuto = true, PenNap = true, -- PenNap: D-286 (godziny, nie %)
+	BattleSpeed = true } -- D-291: tempo walki (×2 / ×3 / ×4), sam opis węzła
 
 -- D-287, agent Karola 16.12: węzły z dodatkowym warunkiem — atrybut gracza musi być true (ustawia go serwer gry).
 -- Bez warunku węzeł jest zablokowany jak przy niekupionym rodzicu; `hint` = podpowiedź w oknie drzewka.
-local REQUIRES: { [string]: { attr: string, hint: string } } = {
-	Player_AutoFight = { attr = "PokonalStraznikaLasu", hint = "BEAT THE GROVE GUARDIAN" },
-}
+-- D-291, agent Karola 16.12: pusta — jedyny wpis (Player_AutoFight) wypadł razem z węzłem; mechanizm zostaje.
+local REQUIRES: { [string]: { attr: string, hint: string } } = {}
 
 -- Pety: magazyn (D-203) i kliknięcia otwierające jajo — wartości bazowe, do których dolicza się drzewko.
 SkillTreeData.PET_STORAGE_BASE = 50

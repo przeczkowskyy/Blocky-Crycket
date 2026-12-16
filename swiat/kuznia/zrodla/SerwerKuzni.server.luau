@@ -1235,6 +1235,11 @@ rfE.OnServerInvoke = function(gracz, akcja, a, b, c, d)
 end
 
 ------------------------------------------------------------------ składniki z łupu (Sygnaly/WynikWalki krain)
+local pelnych: { [Player]: number } = {} -- D-291: licznik zdarzeń „pełny plecak” gracza (atrybut PlecakPelny się zmienia)
+game:GetService("Players").PlayerRemoving:Connect(function(g)
+	pelnych[g] = nil
+end)
+
 local function lupZWalki(gracz, info)
 	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or type(info) ~= "table" then
 		return nil
@@ -1258,12 +1263,25 @@ local function lupZWalki(gracz, info)
 		table.insert(st.kolejka, { [id] = ile })
 		return { id = id, ile = ile, wKolejce = true }
 	end
-	if not zapisz(gracz, st, L.dodajSkladniki(D, st.dane, { [id] = ile })) then
+	-- D-291 (Karol 16.12.2026, pytanie 237 c): najwyżej D.skladnikMaks (99) sztuk składnika — nadmiar przepada.
+	-- Gdy coś przepadło: atrybut gracza PlecakPelny = "<id>#<n>" (PRZED OstatniLup; karta wyniku walki pisze BAG FULL)
+	local przed = st.dane.skladniki[id] or 0
+	local nowe = L.dodajSkladniki(D, st.dane, { [id] = ile })
+	local dodane = math.max(0, (nowe.skladniki[id] or 0) - przed)
+	if dodane < ile then
+		pelnych[gracz] = (pelnych[gracz] or 0) + 1
+		gracz:SetAttribute("PlecakPelny", string.format("%s#%d", id, pelnych[gracz]))
+		dolicz("LicznikPelnegoPlecaka")
+	end
+	if dodane <= 0 then
+		return { id = id, ile = 0, pelny = true }
+	end
+	if not zapisz(gracz, st, nowe) then
 		return nil
 	end
-	dolicz("LicznikSkladnikow", ile)
-	kontener:SetAttribute("OstatniLup", string.format("%s:%s:%s+%d", gracz.Name, tostring(info.gatunek), id, ile))
-	return { id = id, ile = ile }
+	dolicz("LicznikSkladnikow", dodane)
+	kontener:SetAttribute("OstatniLup", string.format("%s:%s:%s+%d", gracz.Name, tostring(info.gatunek), id, dodane))
+	return { id = id, ile = dodane, pelny = dodane < ile }
 end
 
 local podlaczone = {}

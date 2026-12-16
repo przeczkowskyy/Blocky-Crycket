@@ -5,7 +5,8 @@
 	Szyną danych dla HUD i okien Pawła zostają ATRYBUTY GRACZA (Level, XP, XPMax, Gold, Gems, Class, Strength… —
 	ich kodu nie ruszamy; HUD i okno ekwipunku same słuchają zmian). Ten skrypt:
 		1. łup z walki w lesie (Sygnaly/PrzyznajLup, woła SerwerPotworow obu lasów) → profil od razu, atrybuty po walce:
-		   gdy klient zgłosi, że HUD znów widać ("pokaz"), albo najpóźniej po czasie walki + D.publikacja.zapas_s;
+		   gdy klient zgłosi, że HUD znów widać ("pokaz"), albo najpóźniej po czasie walki + D.publikacja.zapas_s
+		   (D-291: czas walki podzielony przez tempo, które gracz odblokował w drzewku — pole info.tempo);
 		   łup młodszy niż min_s w chwili zgłoszenia (walka pominięta zaraz po starcie, D-107) pokazuje się sam, gdy
 		   dojrzeje — bez czekania na następne zgłoszenie;
 		   Gold i Gems czytamy i dopisujemy (odczyt-zapis), bo drzewko Pawła odejmuje Gems z tego samego atrybutu;
@@ -756,7 +757,11 @@ local function przyjmijLup(gracz: any, info: any)
 			kara = { procent = procent, poziom = if type(info.poziom) == "number" then info.poziom else poziomGracza(gracz) }
 		end
 	end
-	table.insert(p.oczekujace, { lup = lup, przyjeto = t, pokazOd = t + czas + D.publikacja.zapas_s,
+	-- D-291 (Karol 16.12.2026): serwer krainy podaje tempo — najszybsze, jakie gracz odblokował w drzewku (×1…×4);
+	-- bez klienckiego "pokaz" łup pokazuje się po pokazie walki przy tym tempie (czas / tempo) + zapas na wejście i wynik
+	local tempo = if type(info.tempo) == "number" and info.tempo == info.tempo then math.clamp(info.tempo, 1, 4) else 1
+	local pokazWalki = czas / tempo
+	table.insert(p.oczekujace, { lup = lup, przyjeto = t, pokazOd = t + pokazWalki + D.publikacja.zapas_s,
 		premia = if dodatekPeta.zloto + dodatekPeta.doswiadczenie > 0 then dodatekPeta else nil, pet = p.pety.aktywny,
 		kara = kara, gemyStraznika = if gemyStraznika > 0 then gemyStraznika else nil })
 	if info.wynik == "wygrana" then
@@ -767,7 +772,7 @@ local function przyjmijLup(gracz: any, info: any)
 	dolicz("LicznikLupow")
 	kontener:SetAttribute("OstatniLup", string.format("%s:%s:%s:%dz:%dxp", gracz.Name, info.zrodlo, tostring(info.wynik),
 		lup.zloto, lup.doswiadczenie))
-	task.delay(czas + D.publikacja.zapas_s + 0.1, function()
+	task.delay(pokazWalki + D.publikacja.zapas_s + 0.1, function()
 		publikuj(gracz, false, 0)
 	end)
 	return { ok = true }

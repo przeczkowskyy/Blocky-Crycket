@@ -103,8 +103,9 @@ def czyste(D, v):
     if isinstance(s, dict):
         for S in D["skladniki"]:
             n = s.get(S["id"])
-            if _calkowita(n, 1, D["skladnikMaks"]):
-                w["skladniki"][S["id"]] = n
+            # D-291 (Karol 16.12.2026, limit 99 sztuk): więcej z dawnego zapisu = przycięte do limitu, nie wyrzucone
+            if _calkowita(n, 1):
+                w["skladniki"][S["id"]] = min(n, D["skladnikMaks"])
     uidy = {}
     lista = v.get("egzemplarze")
     if isinstance(lista, list):

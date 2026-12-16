@@ -9,9 +9,9 @@
 	AutoKoniecKlienta („powód#czas”) — „stop” z tym powodem wysyła stąd przycisk.
 
 	Przycisk widać w krainie z potworami albo gdy seria trwa — także w walce (OdtwarzaczWalki2 nie chowa ScreenGui
-	„AutoWalka”). Napis: „AUTO” (wyłączona), „AUTO 7/20” (seria), z przepustką „AUTO 7/∞”. Zablokowany: kłódka, a po
-	stuknięciu dymek, jak go odblokować (Strażnik Gaju i węzeł AUTO FIGHT w drzewku). Seria poza krainą dłużej niż
-	POZA_KRAINA_S staje (gracz wrócił do miasteczka).
+	„AutoWalka”). Napis: „AUTO” (wyłączona), z przepustką seria „AUTO 7/∞”. Zablokowany: kłódka, a po stuknięciu dymek,
+	jak go odblokować — D-291 (Karol 16.12.2026): tylko przepustką AUTO PASS za Robuxy (węzła w drzewku już nie ma).
+	Seria poza krainą dłużej niż POZA_KRAINA_S staje (gracz wrócił do miasteczka).
 ]]
 
 local Players = game:GetService("Players")
@@ -29,6 +29,7 @@ local CO_S = 0.3
 local POZA_KRAINA_S = 4
 local ODSTEP_STUKNIEC = 0.6
 local DYMEK_S = 3.2
+local DYMEK_PRZEPUSTKI = "AUTO FIGHT needs the AUTO PASS. Coming soon to the shop!"
 local FONT = Enum.Font.LuckiestGuy
 local ZIELONY = Color3.fromHex("#3AA848")
 local GRANAT = Color3.fromHex("#22305A")
@@ -231,16 +232,15 @@ przycisk.Activated:Connect(function()
 		task.spawn(prosba, "stop", "gracz")
 		return
 	end
+	-- D-291: auto-walka tylko z przepustką AUTO PASS (sklep Robux; dziś pozycja „wkrótce”, D-288)
 	if type(gracz:GetAttribute("AutoDostepna")) ~= "number" then
-		pokazDymek(if gracz:GetAttribute("PokonalStraznikaLasu") == true
-			then "Unlock AUTO FIGHT in the Skill Tree"
-			else "Beat the Grove Guardian, then unlock AUTO FIGHT in the Skill Tree")
+		pokazDymek(DYMEK_PRZEPUSTKI)
 		return
 	end
 	task.spawn(function()
 		local w = prosba("start")
 		if type(w) == "table" and w.ok ~= true and w.powod == "zablokowana" then
-			pokazDymek("Beat the Grove Guardian, then unlock AUTO FIGHT in the Skill Tree")
+			pokazDymek(DYMEK_PRZEPUSTKI)
 		end
 	end)
 end)

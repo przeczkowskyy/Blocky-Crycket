@@ -142,6 +142,8 @@ class TestAtrybutow(unittest.TestCase):
         stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau")
         self.assertIn('kontener:SetAttribute("SerwerStanuGotowy", true)', stan)
         dozwolone = napisy(SERWER, "SetAttribute") | set(zbuduj.ATRYBUTY_TESTOWE) | {"Wygenerowane", "SerwerStanuGotowy"}
+        # D-291 (16.12.2026): tempo walki odblokowane w drzewku — atrybut gracza ST_BattleSpeed od src/server/SkillTree
+        dozwolone |= {"ST_BattleSpeed"}
         self.assertEqual(sorted(napisy(SERWER, "GetAttribute") - dozwolone), [])
 
     def test_kolejnosc_gotowosci(self):

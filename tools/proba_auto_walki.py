@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Próba auto-walki w Play (D-287, 16.12.2026, agent Karola) — seria, warunki stopu, Strażnik, 5 własnych wygranych.
+"""Próba auto-walki w Play (D-287, 16.12.2026, agent Karola; D-291 tego samego dnia) — seria tylko z AUTO PASS,
+warunki stopu, Strażnik, 5 własnych wygranych, tempo ×1–×4 z drzewka, pomijanie tylko z SKIP PASS, limit 99 sztuk.
 
     python -B tools/proba_auto_walki.py <folder wyników POZA repo> [--studio <id>] [--bez-filmu]
+    python -B tools/proba_auto_walki.py <folder wyników POZA repo> --telefon [samsung_galaxy_a06]   (sam telefon)
 
 Play przez tools/studio_mcp.py (znacznik próby D-110: świeży gracz w pamięci, prawdziwy zapis nietknięty). Studio musi
-być w trybie Edit (cudzy Play — STOP). Gracz wybiera klasę, potem:
+być w trybie Edit (cudzy Play — STOP). Przepustki AUTO PASS i SKIP PASS nie mają jeszcze Game Passa (D-288), więc
+próba ustawia ich atrybuty (AutoPass, SkipPass) na serwerze. Gracz wybiera klasę, potem:
   A01 gotowość: ReplicatedStorage/AutoWalkaZdalna, ServerStorage/AutoWalka/Sprawdz; świeży gracz: seria wyłączona,
       AutoDostepna brak (zablokowana); przycisk AUTO w mieście schowany
   A02 zablokowana: „start” → odmowa „zablokowana”
-  A03 drzewko: węzeł AUTO FIGHT bez pokonanego Strażnika nie do kupienia; po PokonalStraznikaLasu kupiony →
-      ST_AutoFight = 20, AutoDostepna = 20
-  A04 las: przeniesienie do Lasu — AutoKraina_LasPasGra i przycisk AUTO widoczny (zrzut a1)
+  A03 drzewko (D-291): węzła AUTO FIGHT nie ma (kupno nic nie daje, AutoDostepna dalej brak także po Strażniku);
+      SPEED ×3 przed ×2 nie do kupienia; ×2 kupiony za 15 Diamentów → ST_BattleSpeed = 1
+  A04 las: przeniesienie do Lasu — przycisk AUTO z kłódką, stuknięcie → dymek o AUTO PASS (zrzut a1); potem próba
+      ustawia AutoPass → AutoDostepna = 0, kłódki nie ma
   A05 nowy gatunek: walka z flagą auto ze slime bez 5 własnych wygranych → odmowa serwera „auto_nowy_gatunek”
   A06 seria bez gatunków staje sama z powodem „nowe_gatunki”
-  A07 5 własnych wygranych: jedna prawdziwa walka (E przez haczyk) + 4 sygnały WynikWalki → AutoGatunki = lesny_slime
-      (po 4 jeszcze nie)
-  A08 seria 3 walk (ST_AutoFight = 3 na czas próby), start STUKNIĘCIEM przycisku AUTO: postać sama podchodzi, walki
-      grają się do końca, licznik 3/3, koniec „koniec_serii”; w trakcie pominięcie odrzucone („auto”), napis „AUTO n/3”
-      (klatki filmu)
+  A07 5 własnych wygranych: jedna prawdziwa walka (E przez haczyk) + 4 sygnały WynikWalki → AutoGatunki = lesny_slime;
+      w tej walce: pasek tempa ×1 ×2 (bez ×3 ×4), przycisku SKIP nie ma, „czy” → „brak_przepustki”; po SkipPass
+      „czy” nie odmawia już z braku przepustki (zrzut a2)
+  A08 seria (bez limitu, ×4 po kupnie SPEED ×3 i ×4), start STUKNIĘCIEM przycisku AUTO: postać sama podchodzi, walki
+      grają się do końca; pasek tempa ×1–×4, tempo walki 4; w trakcie pominięcie odrzucone („auto”), napis „AUTO n/∞”;
+      po 3 walkach stop stuknięciem (powód „gracz”) (klatki filmu)
   A09 Strażnik: walka z flagą auto ze Strażnikiem → odmowa „auto_straznik” (bez względu na serię)
   A10 przegrana kończy serię („przegrana”; wynik walki podany sygnałem WynikWalki z auto = true)
-  A11 pełny plecak: składnik slime do limitu kuźni → AutoPelne = lesny_slime, seria staje z powodem „pelny_plecak”
-  A12 AUTO PASS (atrybut próby AutoPass): AutoDostepna = 0, start → „AUTO 0/∞” (zrzut a3), stop stuknięciem („gracz”)
-  A13 konsola bez błędów auto-walki, drzewka i pakietu potworów
-Film: klatki z A08 → film_serii.mp4 (ffmpeg). Nazwy kont w wynikach są maskowane.
+  A11 pełny plecak: składnik slime do limitu kuźni (99) → AutoPelne = lesny_slime, seria staje z powodem „pelny_plecak”
+  A12 pełny plecak w zwykłej walce: wygrana ze slime przy 99 sztukach → PlecakPelny, karta wyniku „BAG FULL”, sztuk
+      dalej 99 (zrzut a3)
+  A13 konsola bez błędów auto-walki, drzewka, przepustek i pakietów walki
+Telefon (--telefon): Device Simulator przed Play; przycisk AUTO w Lesie i pasek tempa ×1–×4 w walce — zrzuty t1, t2 i
+geometria (na ekranie, cel dotyku). Film: klatki z A08 → film_serii.mp4 (ffmpeg). Nazwy kont w wynikach są maskowane.
 """
 import io
 import json
@@ -45,7 +52,7 @@ GR = 'local g = game:GetService("Players"):GetPlayers()[1] '
 LP = 'local lp = game:GetService("Players").LocalPlayer '
 KP = 'local k = workspace:FindFirstChild("LasPasGra") '
 ATR = ("AutoWalka", "AutoLicznik", "AutoLimit", "AutoPowod", "AutoDostepna", "AutoGatunki", "AutoPelne", "ST_AutoFight",
-       "PokonalStraznikaLasu", "AutoPass")
+       "PokonalStraznikaLasu", "AutoPass", "SkipPass", "ST_BattleSpeed", "PlecakPelny")
 KOD = {
     "wybor_stan": (H + LP + 'local g = lp.PlayerGui:FindFirstChild("ClassSelect") '
                    'return H:JSONEncode({ ekran = g ~= nil and g.Enabled, klasa = lp:GetAttribute("Class") or false, '
@@ -64,11 +71,13 @@ KOD = {
                  'local t = p and p:FindFirstChild("Tekst", true) local k = p and p:FindFirstChild("Klodka") '
                  'local w = { jest = g ~= nil, widac = g ~= nil and g.Enabled, napis = t and t.Text, klodka = k and k.Visible, '
                  'kraina = lp:GetAttribute("AutoKraina_LasPasGra") } '
+                 'local d = g and g:FindFirstChild("Dymek", true) if d then w.dymek = d.Visible and d.Text or false end '
                  'if p then local a, s = p.AbsolutePosition, p.AbsoluteSize w.srodek = { math.floor(a.X + s.X / 2), math.floor(a.Y + s.Y / 2) } '
                  'w.bok = s.X end return H:JSONEncode(w)'),
     "zdalna": H + 'local w = game.ReplicatedStorage.AutoWalkaZdalna:InvokeServer("%s", %s) return H:JSONEncode(w)',
     "kup": 'game.ReplicatedStorage.SkillTreeBuy:FireServer("%s") return "ok"',
-    "drzewko": H + GR + 'return H:JSONEncode({ drzewko = g:GetAttribute("SkillTree"), st = g:GetAttribute("ST_AutoFight"), gemy = g:GetAttribute("Gems") })',
+    "drzewko": H + GR + ('return H:JSONEncode({ drzewko = g:GetAttribute("SkillTree"), st = g:GetAttribute("ST_AutoFight"), '
+                         'tempo = g:GetAttribute("ST_BattleSpeed"), gemy = g:GetAttribute("Gems") })'),
     "ustaw": GR + 'g:SetAttribute("%s", %s) return "ok"',
     "do_lasu": (GR + 'g:SetAttribute("WidzialPrzelotLasu", true) local f = workspace.LasPasGra.Sygnaly.PrzeniesDoLasu '
                 'local r = f:Invoke(g, { punkt = "las", przelotPo = 0 }) return tostring(type(r) == "table" and r.ok == true)'),
@@ -88,16 +97,30 @@ KOD = {
     "wynik": (GR + 'workspace.LasPasGra.Sygnaly.WynikWalki:Fire(g, { id = "proba_auto", strefa = "proba", gatunek = "%s", '
               'straznik = false, rzadki = false, wynik = "%s", poziom = 1, koniec = os.clock() + 1, auto = %s }) return "ok"'),
     "pominiecie": H + 'local f = workspace.TestWalki2.Zdalne.PominiecieWalki2 local w = f:InvokeServer("czy", "LasPasGra") return H:JSONEncode(w)',
-    # składnik slime do limitu kuźni wprost w pakiecie zapisu gracza próby (znacznik próby: zapis w pamięci)
-    "skladnik": (H + GR + 'local D = require(workspace.Kuznia.Moduly.DaneKuzni) local f = workspace.StanGracza.Sygnaly.DanePakietu '
-                 'local nazwa = (D.stan and D.stan.pakiet) or "kuznia" local pk = f:Invoke("czytaj", g, nazwa) '
-                 'if type(pk) ~= "table" then pk = {} end pk.skladniki = pk.skladniki or {} '
-                 'pk.skladniki[D.gatunki.lesny_slime] = D.skladnikMaks local w = f:Invoke("zapisz", g, nazwa, pk) '
-                 'local po = f:Invoke("czytaj", g, nazwa) '
-                 'return H:JSONEncode({ zapis = type(w) == "table" and w.ok, sztuk = type(po) == "table" and po.skladniki and po.skladniki[D.gatunki.lesny_slime], maks = D.skladnikMaks })'),
+    # składnik slime do limitu kuźni (99) haczykiem serwera kuźni (zapis i pamięć kuźni razem; najwyżej 64 na raz)
+    "skladnik": (H + GR + 'local D = require(workspace.Kuznia.Moduly.DaneKuzni) local f = workspace.Kuznia.Sygnaly.SterowanieSerwera '
+                 'local id = D.gatunki.lesny_slime local w = f:Invoke("daj_skladniki", g, { [id] = 64 }) '
+                 'w = f:Invoke("daj_skladniki", g, { [id] = 64 }) '
+                 'return H:JSONEncode({ zapis = type(w) == "table" and w.ok, sztuk = type(w) == "table" and w.skladniki and w.skladniki[id], maks = D.skladnikMaks })'),
     "serwer_walk": KP + 'return tostring(k:GetAttribute("SerwerLicznikWalk"))',
     "faza": H + 'local s = workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("stan") return H:JSONEncode({ faza = type(s) == "table" and s.faza or false })',
     "zamknij": 'workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("zamknij") return "ok"',
+    "tempo": 'workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("tempo", %d) return "ok"',
+    # D-291: okno walki — widoczne pigułki tempa, przycisk SKIP, tempo sesji; kafel składnika na karcie wyniku
+    "okno_walki": (H + LP + 'local g = lp.PlayerGui:FindFirstChild("TestWalki2Cutscenka") local w = { jest = g ~= nil and g.Enabled } '
+                   'local function wid(o) while o and not o:IsA("LayerCollector") do if o:IsA("GuiObject") and not o.Visible then return false end o = o.Parent end return o ~= nil and o.Enabled end '
+                   'if g then local t = g:FindFirstChild("Tempo", true) w.pasek = t ~= nil and wid(t) w.tempa = {} '
+                   'if t then for n = 1, 4 do local b = t:FindFirstChild("Tempo" .. n) if b and wid(b) then table.insert(w.tempa, n) '
+                   'local a, r = b.AbsolutePosition, b.AbsoluteSize w["t" .. n] = { math.floor(a.X), math.floor(a.Y), math.floor(r.X), math.floor(r.Y) } end end end '
+                   'local p = g:FindFirstChild("Pomin", true) w.skip = p ~= nil and wid(p) '
+                   'local k = g:FindFirstChild("Kafel_skladnik", true) if k then local pd = k:FindFirstChild("Podpis") '
+                   'w.kafel = { widac = wid(k), podpis = pd and pd.Text, pelny = k:GetAttribute("PlecakPelny"), wartosc = k:GetAttribute("Wartosc") } end end '
+                   'local s = workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("stan") if type(s) == "table" then w.tempo = s.tempo w.faza = s.faza '
+                   'w.powod = s.powodPominiecia end local v = workspace.CurrentCamera.ViewportSize w.ekran = { math.floor(v.X), math.floor(v.Y) } '
+                   'return H:JSONEncode(w)'),
+    "sztuk_slime": (H + GR + 'local D = require(workspace.Kuznia.Moduly.DaneKuzni) '
+                    'local w = workspace.Kuznia.Sygnaly.SterowanieSerwera:Invoke("stan", g) '
+                    'return H:JSONEncode({ sztuk = type(w) == "table" and w.dane and w.dane.skladniki[D.gatunki.lesny_slime] or 0 })'),
 }
 
 
@@ -113,6 +136,11 @@ def main():
         sys.exit("Folder wyników leży w repozytorium — podaj folder poza repo")
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     film = "--bez-filmu" not in argv
+    telefon = None
+    if "--telefon" in argv:
+        i = argv.index("--telefon")
+        telefon = argv[i + 1] if i + 1 < len(argv) and not argv[i + 1].startswith("--") else "samsung_galaxy_a06"
+        film = False
     os.makedirs(wyj, exist_ok=True)
     kl_dir = os.path.join(wyj, "klatki")
     os.makedirs(kl_dir, exist_ok=True)
@@ -220,12 +248,8 @@ def main():
 
         if "Current Studio Mode: Edit" not in call("get_studio_state")["text"]:
             sys.exit("Studio nie jest w trybie Edit — nie zaczynam (może to czyjś Play)")
-        print("Play:", call("start_stop_play", {"is_start": True})["text"][:80], flush=True)
-        klatki = []
-        try:
-            czekaj(lambda: "true" == luau(LP + 'return tostring(lp ~= nil and lp.Character ~= nil)', "Client"), 90)
-            maski.extend([luau('return game:GetService("Players"):GetPlayers()[1].Name', "Server").strip('"'),
-                          luau('return tostring(game:GetService("Players"):GetPlayers()[1].UserId)', "Server").strip('"')])
+
+        def wybierz_klase():
             for _ in range(12):
                 w = js(KOD["wybor_stan"], "Client")
                 if w.get("klasa") and w.get("rasa") and not w.get("ekran") and w.get("kamera") == "Custom":
@@ -237,6 +261,83 @@ def main():
                 print("klasa (zdalnie):", luau(KOD["wybor"], "Client"), flush=True)
             print("wybór:", js(KOD["wybor_stan"], "Client"), flush=True)
             luau(KOD["ukryj"], "Client")
+
+        def na_ekranie(r, ekran):
+            return bool(r) and bool(ekran) and r[0] >= 0 and r[1] >= 0 and r[0] + r[2] <= ekran[0] and r[1] + r[3] <= ekran[1]
+
+        if telefon:
+            # D-291: przycisk AUTO i pasek tempa ×1–×4 na telefonie (Device Simulator; kliknięcia narzędzia nie trafiają
+            # w ekran telefonu, więc tylko haczyki i zrzuty)
+            print("telefon:", luau(('local svc = game:GetService("StudioDeviceSimulatorService") svc:SetDeviceAsync("%s") task.wait(0.3) '
+                                    'svc:SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft) task.wait(0.4) '
+                                    'return tostring(svc:GetDeviceAsync()) .. " " .. tostring(workspace.CurrentCamera.ViewportSize)') % telefon,
+                                   "Edit"), flush=True)
+            print("Play:", call("start_stop_play", {"is_start": True})["text"][:80], flush=True)
+            try:
+                czekaj(lambda: "true" == luau(LP + 'return tostring(lp ~= nil and lp.Character ~= nil)', "Client"), 90)
+                maski.extend([luau('return game:GetService("Players"):GetPlayers()[1].Name', "Server").strip('"'),
+                              luau('return tostring(game:GetService("Players"):GetPlayers()[1].UserId)', "Server").strip('"')])
+                wybierz_klase()
+                time.sleep(2.0)
+                luau(KOD["ustaw"] % ("Gems", "5000"), "Server")
+                for wezel in ("Player_Root", "Player_Speed2", "Player_Speed3", "Player_Speed4"):
+                    luau(KOD["kup"] % wezel, "Client")
+                    time.sleep(0.7)
+                luau(KOD["ustaw"] % ("AutoPass", "true"), "Server")
+                print("do lasu:", luau(KOD["do_lasu"], "Server"), flush=True)
+                czekaj(lambda: luau(KOD["kamera"], "Client") == "Custom", 40, 1.0)
+                time.sleep(2.5)
+                luau(KOD["test_bohater"], "Server")
+                time.sleep(0.5)
+                luau(KOD["bohater"] % "10", "Client")
+                p1 = czekaj(lambda: (lambda p: p if p.get("widac") else None)(przycisk()), 15, 0.5) or przycisk()
+                ekran = js(KOD["okno_walki"], "Client").get("ekran")
+                zrzut("t1_auto_w_lesie_telefon")
+                d1 = js(KOD["drzewko"], "Server")
+                zapisz("T01", {"przycisk": p1, "ekran": ekran, "drzewko": d1})
+                sr = p1.get("srodek") or [-1, -1]
+                punkt("T01", p1.get("widac") and not p1.get("klodka") and (p1.get("bok") or 0) >= 44 and bool(ekran)
+                      and 0 <= sr[0] <= ekran[0] and 0 <= sr[1] <= ekran[1] and d1.get("tempo") == 3,
+                      "telefon %s, ekran %s: AUTO widać %s, napis %s, bok %s px, środek %s; ST_BattleSpeed %s" % (
+                          telefon, ekran, p1.get("widac"), p1.get("napis"), p1.get("bok"), sr, d1.get("tempo")))
+                cel = obok("lesny_slime")
+                time.sleep(1.0)
+                o2, p2 = {}, {}
+                if cel.get("id"):
+                    luau(KOD["walcz"] % ("walcz", cel["id"]), "Client")
+                    czekaj(lambda: js(KOD["stan_klienta"], "Client").get("walka") is True, 15, 0.4)
+                    czekaj(lambda: js(KOD["okno_walki"], "Client").get("faza") == "odtwarzanie", 20, 0.4)
+                    luau(KOD["tempo"] % 4, "Client")
+                    time.sleep(1.5)
+                    o2 = js(KOD["okno_walki"], "Client")
+                    p2 = przycisk()
+                    zrzut("t2_tempo_w_walce_telefon")
+                    czekaj(lambda: js(KOD["faza"], "Client").get("faza") in ("wynik", "brak", "koniec"), 120, 1.0)
+                    time.sleep(1.0)
+                    luau(KOD["zamknij"], "Client")
+                zapisz("T02", {"okno": o2, "przycisk": p2})
+                ek = o2.get("ekran")
+                rozm = [o2.get("t%d" % n) for n in (1, 2, 3, 4)]
+                punkt("T02", o2.get("tempa") == [1, 2, 3, 4] and o2.get("tempo") == 4
+                      and all(na_ekranie(r, ek) and min(r[2], r[3]) >= 30 for r in rozm) and p2.get("widac"),
+                      "walka na telefonie: tempa %s, tempo %s, pigułki (x, y, szer, wys) %s, ekran %s; AUTO w walce widać %s, bok %s" % (
+                          o2.get("tempa"), o2.get("tempo"), rozm, ek, p2.get("widac"), p2.get("bok")))
+            finally:
+                print("Stop:", call("start_stop_play", {"is_start": False})["text"][:80], flush=True)
+                czekaj(lambda: "Current Studio Mode: Edit" in call("get_studio_state")["text"], 40, 0.5)
+                print("telefon off:", luau('local svc = game:GetService("StudioDeviceSimulatorService") '
+                                           'pcall(function() svc:StopSimulationAsync() end) return "ok"', "Edit"), flush=True)
+            bledy = [x for x in LISTA if x[1] != "OK"]
+            print("WYNIK: %d/%d OK" % (len(LISTA) - len(bledy), len(LISTA)))
+            sys.exit(1 if bledy else 0)
+
+        print("Play:", call("start_stop_play", {"is_start": True})["text"][:80], flush=True)
+        klatki = []
+        try:
+            czekaj(lambda: "true" == luau(LP + 'return tostring(lp ~= nil and lp.Character ~= nil)', "Client"), 90)
+            maski.extend([luau('return game:GetService("Players"):GetPlayers()[1].Name', "Server").strip('"'),
+                          luau('return tostring(game:GetService("Players"):GetPlayers()[1].UserId)', "Server").strip('"')])
+            wybierz_klase()
             time.sleep(3.0)
 
             # A01 gotowość
@@ -253,65 +354,89 @@ def main():
             w2 = zdalna("start")
             punkt("A02", w2.get("ok") is False and w2.get("powod") == "zablokowana", "start bez odblokowania → %s" % w2)
 
-            # A03 drzewko
+            # A03 drzewko (D-291): AUTO FIGHT wypadł, tempo ×2 → ×3 → ×4
             luau(KOD["ustaw"] % ("Gems", "5000"), "Server")
-            luau(KOD["ustaw"] % ("PokonalStraznikaLasu", "false"), "Server")
+            luau(KOD["ustaw"] % ("PokonalStraznikaLasu", "true"), "Server")
             time.sleep(0.5)
             luau(KOD["kup"] % "Player_Root", "Client")
             time.sleep(0.6)
             luau(KOD["kup"] % "Player_AutoFight", "Client")
-            time.sleep(1.0)
-            d1 = js(KOD["drzewko"], "Server")
-            luau(KOD["ustaw"] % ("PokonalStraznikaLasu", "true"), "Server")
             time.sleep(0.6)
-            luau(KOD["kup"] % "Player_AutoFight", "Client")
-            time.sleep(1.2)
+            luau(KOD["kup"] % "Player_Speed3", "Client")
+            time.sleep(0.8)
+            d1 = js(KOD["drzewko"], "Server")
+            luau(KOD["kup"] % "Player_Speed2", "Client")
+            time.sleep(1.0)
             d2 = js(KOD["drzewko"], "Server")
             a3 = atr()
             zapisz("A03", {"przed": d1, "po": d2, "atrybuty": a3})
-            punkt("A03", "Player_AutoFight" not in (d1.get("drzewko") or "") and d1.get("st") is None
-                  and "Player_AutoFight" in (d2.get("drzewko") or "") and d2.get("st") == 20 and a3.get("AutoDostepna") == 20,
-                  "bez Strażnika: kupiony %s, ST %s; po Strażniku: kupiony %s, ST_AutoFight %s, AutoDostepna %s" % (
-                      "Player_AutoFight" in (d1.get("drzewko") or ""), d1.get("st"), "Player_AutoFight" in (d2.get("drzewko") or ""),
-                      d2.get("st"), a3.get("AutoDostepna")))
+            drz1, drz2 = d1.get("drzewko") or "", d2.get("drzewko") or ""
+            punkt("A03", "AutoFight" not in drz2 and d2.get("st") is None and a3.get("AutoDostepna") is None
+                  and "Player_Speed3" not in drz1 and d1.get("tempo") is None
+                  and "Player_Speed2" in drz2 and d2.get("tempo") == 1 and (d1.get("gemy") or 0) - (d2.get("gemy") or 0) == 15,
+                  "AUTO FIGHT w drzewku %s, ST_AutoFight %s, AutoDostepna po Strażniku %s; ×3 przed ×2 kupiony %s; "
+                  "×2 kupiony %s, ST_BattleSpeed %s, koszt %s Diamentów" % (
+                      "AutoFight" in drz2, d2.get("st"), a3.get("AutoDostepna"), "Player_Speed3" in drz1, "Player_Speed2" in drz2,
+                      d2.get("tempo"), (d1.get("gemy") or 0) - (d2.get("gemy") or 0)))
 
-            # A04 las
+            # A04 las: kłódka i dymek o AUTO PASS, potem przepustka (atrybut próby)
             print("do lasu:", luau(KOD["do_lasu"], "Server"), flush=True)
             czekaj(lambda: luau(KOD["kamera"], "Client") == "Custom", 40, 1.0)
             time.sleep(2.5)
             luau(KOD["test_bohater"], "Server")
             time.sleep(0.5)
-            print("bohater:", luau(KOD["bohater"] % "12", "Client"), flush=True)
+            print("bohater:", luau(KOD["bohater"] % "10", "Client"), flush=True)
             p4 = czekaj(lambda: (lambda p: p if p.get("widac") else None)(przycisk()), 15, 0.5) or przycisk()
-            zrzut("a1_przycisk_w_lesie")
-            zapisz("A04", p4)
-            punkt("A04", p4.get("widac") and p4.get("kraina") is True and p4.get("napis") == "AUTO" and not p4.get("klodka")
-                  and (p4.get("bok") or 0) >= 64,
-                  "w Lesie: przycisk widać %s, napis %s, kłódka %s, bok %s px, AutoKraina %s" % (
-                      p4.get("widac"), p4.get("napis"), p4.get("klodka"), p4.get("bok"), p4.get("kraina")))
+            if p4.get("srodek"):
+                klik(p4["srodek"])
+            p4b = czekaj(lambda: (lambda p: p if p.get("dymek") else None)(przycisk()), 4, 0.25) or przycisk()
+            zrzut("a1_klodka_auto_pass")
+            luau(KOD["ustaw"] % ("AutoPass", "true"), "Server")
+            time.sleep(0.8)
+            a4 = atr()
+            p4c = przycisk()
+            zapisz("A04", {"przed": p4, "dymek": p4b, "po_przepustce": p4c, "atrybuty": a4})
+            punkt("A04", p4.get("widac") and p4.get("kraina") is True and p4.get("klodka") is True
+                  and "AUTO PASS" in str(p4b.get("dymek") or "") and (p4.get("bok") or 0) >= 64
+                  and a4.get("AutoDostepna") == 0 and not p4c.get("klodka"),
+                  "w Lesie: przycisk widać %s, kłódka %s, bok %s px; dymek „%s”; z AUTO PASS: AutoDostepna %s, kłódka %s" % (
+                      p4.get("widac"), p4.get("klodka"), p4.get("bok"), p4b.get("dymek"), a4.get("AutoDostepna"), p4c.get("klodka")))
 
             # A05 nowy gatunek → odmowa serwera; A06 seria bez gatunków staje sama
             w5 = zdalna("start")
             cel5, odm5 = odmowa_auto("lesny_slime")
             zapisz("A05", {"start": w5, "cel": cel5, "odmowa": odm5})
-            punkt("A05", w5.get("ok") is True and odm5 == "auto_nowy_gatunek",
+            punkt("A05", w5.get("ok") is True and w5.get("limit") == 0 and odm5 == "auto_nowy_gatunek",
                   "start %s (limit %s); walka auto ze slime %s → odmowa %s" % (w5.get("ok"), w5.get("limit"), cel5.get("id"), odm5))
             a6 = czekaj(lambda: (lambda a: a if a.get("AutoWalka") is False else None)(atr()), 25, 1.0) or atr()
             zapisz("A06", a6)
             punkt("A06", a6.get("AutoWalka") is False and a6.get("AutoPowod") == "nowe_gatunki",
                   "seria bez gatunków: AutoWalka %s, powód %s" % (a6.get("AutoWalka"), a6.get("AutoPowod")))
 
-            # A07 5 własnych wygranych (1 prawdziwa + 4 sygnały)
+            # A07 5 własnych wygranych (1 prawdziwa + 4 sygnały); w prawdziwej walce tempo ×1 ×2 i pomijanie bez SKIP PASS
             time.sleep(2.0)
             cel7 = obok("lesny_slime")
             time.sleep(1.0)
-            prawdziwa = None
+            prawdziwa, okno7, czy7, czy7b = None, {}, None, None
             if cel7.get("id"):
                 licznik0 = luau(KOD["serwer_walk"], "Client")
                 luau(KOD["walcz"] % ("walcz", cel7["id"]), "Client")
                 czekaj(lambda: js(KOD["stan_klienta"], "Client").get("walka") is True, 15, 0.4)
+                okno7 = czekaj(lambda: (lambda o: o if o.get("faza") == "odtwarzanie" and o.get("powod") not in (None, "czekam") else None)(
+                    js(KOD["okno_walki"], "Client")), 20, 0.4) or js(KOD["okno_walki"], "Client")
+                czy7 = js(KOD["pominiecie"], "Client")
+                zrzut("a2_tempo_x2_bez_skip")
+                luau(KOD["tempo"] % 4, "Client")  # ×4 nieodblokowane — zostaje ×1
+                time.sleep(0.3)
+                okno7["po_x4"] = js(KOD["okno_walki"], "Client").get("tempo")
+                luau(KOD["tempo"] % 2, "Client")
+                time.sleep(0.3)
+                okno7["po_x2"] = js(KOD["okno_walki"], "Client").get("tempo")
+                luau(KOD["ustaw"] % ("SkipPass", "true"), "Server")
+                time.sleep(0.4)
+                czy7b = js(KOD["pominiecie"], "Client")
                 # zwykła walka (bez serii): okno wyniku czeka na gracza — zamykamy je jak gracz
-                czekaj(lambda: js(KOD["faza"], "Client").get("faza") in ("wynik", "brak", "koniec"), 120, 1.0)
+                czekaj(lambda: js(KOD["faza"], "Client").get("faza") in ("wynik", "brak", "koniec"), 150, 1.0)
                 time.sleep(1.0)
                 luau(KOD["zamknij"], "Client")
                 czekaj(lambda: js(KOD["stan_klienta"], "Client").get("walka") is False, 20, 0.5)
@@ -324,32 +449,52 @@ def main():
             luau(KOD["wynik"] % ("lesny_slime", "wygrana", "false"), "Server")
             time.sleep(0.6)
             a7b = atr()
-            zapisz("A07", {"prawdziwa": prawdziwa, "po_4": a7a, "po_5": a7b})
+            zapisz("A07", {"prawdziwa": prawdziwa, "okno": okno7, "czy_bez_pass": czy7, "czy_z_pass": czy7b, "po_4": a7a, "po_5": a7b})
             punkt("A07", prawdziwa is not None and "lesny_slime" not in (a7a.get("AutoGatunki") or "")
-                  and "lesny_slime" in (a7b.get("AutoGatunki") or ""),
-                  "prawdziwa walka %s; po 4 wygranych AutoGatunki „%s”, po 5 „%s”" % (
-                      prawdziwa, a7a.get("AutoGatunki"), a7b.get("AutoGatunki")))
+                  and "lesny_slime" in (a7b.get("AutoGatunki") or "")
+                  and okno7.get("tempa") == [1, 2] and okno7.get("skip") is False and okno7.get("powod") == "brak_przepustki"
+                  and okno7.get("po_x4") == 1 and okno7.get("po_x2") == 2
+                  and isinstance(czy7, dict) and czy7.get("powod") == "brak_przepustki"
+                  and isinstance(czy7b, dict) and czy7b.get("powod") != "brak_przepustki",
+                  "prawdziwa walka %s; tempa w oknie %s, SKIP widać %s, powód %s; prośba ×4 → tempo %s, ×2 → %s; "
+                  "„czy” bez SKIP PASS %s, z SKIP PASS %s; po 4 wygranych AutoGatunki „%s”, po 5 „%s”" % (
+                      prawdziwa, okno7.get("tempa"), okno7.get("skip"), okno7.get("powod"), okno7.get("po_x4"), okno7.get("po_x2"),
+                      czy7, czy7b,
+                      a7a.get("AutoGatunki"), a7b.get("AutoGatunki")))
 
-            # A08 seria 3 walk, start stuknięciem przycisku
-            luau(KOD["ustaw"] % ("ST_AutoFight", "3"), "Server")
+            # A08 seria bez limitu przy ×4: SPEED ×3 i ×4, start stuknięciem, stop stuknięciem po 3 walkach
+            luau(KOD["kup"] % "Player_Speed3", "Client")
             time.sleep(0.8)
+            luau(KOD["kup"] % "Player_Speed4", "Client")
+            time.sleep(1.0)
+            d8 = js(KOD["drzewko"], "Server")
+            luau(KOD["tempo"] % 4, "Client")
             obok("lesny_slime", 14)
             time.sleep(1.5)
             p8 = przycisk()
             if p8.get("srodek"):
                 klik(p8["srodek"])
-            napisy, pomin, n_kl, t0 = set(), None, 0, time.time()
+            napisy, pomin, okno8, n_kl, t0, stop8 = set(), None, {}, 0, time.time(), False
             a8 = atr()
-            while time.time() - t0 < 300:
+            while time.time() - t0 < 360:
                 a8 = atr()
                 if a8.get("AutoWalka") is False and t0 + 3 < time.time():
                     break
+                if not stop8 and (a8.get("AutoLicznik") or 0) >= 3:
+                    p = przycisk()
+                    if p.get("srodek"):
+                        klik(p["srodek"])
+                        stop8 = True
                 p = przycisk()
                 if p.get("napis"):
                     napisy.add(p["napis"])
                 st = js(KOD["stan_klienta"], "Client")
-                if st.get("walka") and pomin is None:
-                    pomin = js(KOD["pominiecie"], "Client")
+                if st.get("walka") and (pomin is None or pomin.get("powod") == "za_szybko"):
+                    pomin = js(KOD["pominiecie"], "Client")  # „za_szybko” = tuż po pytaniu odtwarzacza: jeszcze raz
+                if st.get("walka") and not okno8.get("tempa"):
+                    o = js(KOD["okno_walki"], "Client")
+                    if o.get("faza") == "odtwarzanie":
+                        okno8 = o
                 if film:
                     n_kl += 1
                     k = zrzut("k_%04d" % n_kl, kl_dir)
@@ -359,13 +504,18 @@ def main():
                     time.sleep(1.0)
             time.sleep(1.5)
             p8b = przycisk()
-            zrzut("a2_koniec_serii")
-            zapisz("A08", {"atrybuty": a8, "napisy": sorted(napisy), "pominiecie": pomin, "klatki": n_kl})
-            punkt("A08", a8.get("AutoWalka") is False and a8.get("AutoPowod") == "koniec_serii" and a8.get("AutoLicznik") == 3
-                  and any(x.startswith("AUTO ") and x.endswith("/3") for x in napisy)
+            zrzut("a4_koniec_serii")
+            zapisz("A08", {"drzewko": d8, "atrybuty": a8, "napisy": sorted(napisy), "pominiecie": pomin, "okno": okno8,
+                           "klatki": n_kl, "czas_s": round(time.time() - t0, 1)})
+            punkt("A08", d8.get("tempo") == 3 and a8.get("AutoWalka") is False and a8.get("AutoPowod") == "gracz"
+                  and (a8.get("AutoLicznik") or 0) >= 3 and a8.get("AutoLimit") == 0
+                  and any(x.startswith("AUTO ") and x.endswith("/∞") for x in napisy)
+                  and okno8.get("tempa") == [1, 2, 3, 4] and okno8.get("tempo") == 4
                   and isinstance(pomin, dict) and pomin.get("ok") is False and pomin.get("powod") == "auto",
-                  "seria: licznik %s/%s, powód %s; napisy %s; pominięcie w serii %s; klatek %d; po serii napis %s" % (
-                      a8.get("AutoLicznik"), a8.get("AutoLimit"), a8.get("AutoPowod"), sorted(napisy), pomin, n_kl, p8b.get("napis")))
+                  "ST_BattleSpeed %s; seria: walk %s (limit %s), powód %s, %.0f s; tempa %s, tempo walki %s; napisy %s; "
+                  "pominięcie w serii %s; klatek %d; po serii napis %s" % (
+                      d8.get("tempo"), a8.get("AutoLicznik"), a8.get("AutoLimit"), a8.get("AutoPowod"), time.time() - t0,
+                      okno8.get("tempa"), okno8.get("tempo"), sorted(napisy), pomin, n_kl, p8b.get("napis")))
 
             # A09 Strażnik
             cel9, odm9 = odmowa_auto("straznik", 9)
@@ -382,44 +532,49 @@ def main():
             punkt("A10", w10.get("ok") is True and a10.get("AutoWalka") is False and a10.get("AutoPowod") == "przegrana",
                   "start %s; po przegranej AutoWalka %s, powód %s" % (w10.get("ok"), a10.get("AutoWalka"), a10.get("AutoPowod")))
 
-            # A11 pełny plecak
+            # A11 pełny plecak (limit kuźni 99)
             sk = js(KOD["skladnik"], "Server")
             time.sleep(0.8)
             w11 = zdalna("start")
             a11a = atr()
             a11 = czekaj(lambda: (lambda a: a if a.get("AutoWalka") is False else None)(atr()), 30, 1.0) or atr()
             zapisz("A11", {"skladnik": sk, "start": w11, "po_starcie": a11a, "koniec": a11})
-            punkt("A11", "lesny_slime" in (a11a.get("AutoPelne") or "") and a11.get("AutoWalka") is False
-                  and a11.get("AutoPowod") == "pelny_plecak" and a11.get("AutoLicznik") == 0,
+            punkt("A11", sk.get("maks") == 99 and sk.get("sztuk") == 99 and "lesny_slime" in (a11a.get("AutoPelne") or "")
+                  and a11.get("AutoWalka") is False and a11.get("AutoPowod") == "pelny_plecak" and a11.get("AutoLicznik") == 0,
                   "składnik: %s; AutoPelne „%s”; seria: AutoWalka %s, powód %s, walk %s" % (
                       sk, a11a.get("AutoPelne"), a11.get("AutoWalka"), a11.get("AutoPowod"), a11.get("AutoLicznik")))
 
-            # A12 AUTO PASS (seria z A11 musi stać)
-            if atr().get("AutoWalka"):
-                zdalna("stop", "gracz")
-            luau(KOD["ustaw"] % ("AutoPass", "true"), "Server")
-            time.sleep(0.8)
-            a12a = atr()
-            w12 = zdalna("start")
-            time.sleep(1.2)
-            p12 = przycisk()
-            zrzut("a3_auto_pass")
-            if p12.get("srodek"):
-                time.sleep(0.5)
-                klik(p12["srodek"])
-            a12 = czekaj(lambda: (lambda a: a if a.get("AutoWalka") is False else None)(atr()), 8, 0.5) or atr()
-            zapisz("A12", {"przed": a12a, "start": w12, "przycisk": p12, "po": a12})
-            punkt("A12", a12a.get("AutoDostepna") == 0 and w12.get("ok") is True and w12.get("limit") == 0
-                  and (p12.get("napis") or "").endswith("/∞") and a12.get("AutoWalka") is False and a12.get("AutoPowod") == "gracz",
-                  "AutoDostepna %s; start %s (limit %s); napis %s; po stuknięciu AutoWalka %s, powód %s" % (
-                      a12a.get("AutoDostepna"), w12.get("ok"), w12.get("limit"), p12.get("napis"), a12.get("AutoWalka"), a12.get("AutoPowod")))
+            # A12 pełny plecak w zwykłej walce: BAG FULL na karcie wyniku, sztuk dalej 99
+            time.sleep(2.0)
+            cel12 = obok("lesny_slime", 5)
+            time.sleep(1.0)
+            okno12, sz12 = {}, {}
+            if cel12.get("id"):
+                luau(KOD["walcz"] % ("walcz", cel12["id"]), "Client")
+                czekaj(lambda: js(KOD["stan_klienta"], "Client").get("walka") is True, 15, 0.4)
+                okno12 = czekaj(lambda: (lambda o: o if o.get("faza") in ("wynik", "brak", "koniec") else None)(
+                    js(KOD["okno_walki"], "Client")), 120, 1.0) or {}
+                time.sleep(1.5)
+                okno12 = js(KOD["okno_walki"], "Client")
+                zrzut("a3_bag_full")
+                sz12 = js(KOD["sztuk_slime"], "Server")
+                luau(KOD["zamknij"], "Client")
+                czekaj(lambda: js(KOD["stan_klienta"], "Client").get("walka") is False, 20, 0.5)
+            a12 = atr()
+            kaf = okno12.get("kafel") or {}
+            zapisz("A12", {"cel": cel12, "okno": okno12, "sztuk": sz12, "atrybuty": a12})
+            punkt("A12", bool(a12.get("PlecakPelny")) and kaf.get("widac") is True and kaf.get("podpis") == "BAG FULL"
+                  and kaf.get("pelny") is True and sz12.get("sztuk") == 99,
+                  "walka ze slime %s: faza %s; PlecakPelny %s; kafel %s; sztuk po walce %s" % (
+                      cel12.get("id"), okno12.get("faza"), a12.get("PlecakPelny"), kaf, sz12.get("sztuk")))
         finally:
             kons = ""
             try:
                 kons = call("get_console_output")["text"] or ""
             except Exception:  # noqa: BLE001
                 pass
-            klucze = ("[AutoWalka]", "AutoWalka", "KlientPotworow", "SerwerPotworow", "SkillTree", "OdtwarzaczWalki2", "SerwerWalki2")
+            klucze = ("[AutoWalka]", "AutoWalka", "KlientPotworow", "SerwerPotworow", "SkillTree", "OdtwarzaczWalki2", "SerwerWalki2",
+                      "InterfejsWalki2", "Przepustki", "SerwerKuzni", "SerwerStanu")
             zle = [l for l in kons.splitlines() if any(x in l for x in klucze)
                    and any(x in l.lower() for x in ("error", "stack", "błąd", "attempt to", "nil value"))]
             seria = [l for l in kons.splitlines() if "[AutoWalka]" in l][:20]

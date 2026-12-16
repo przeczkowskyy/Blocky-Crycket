@@ -31,7 +31,9 @@ S.ZAPAS_ZAJETOSCI = 1.0       -- s ponad czas zajętości (niżej)
 -- dochodzą wejście i wynik, więc gracz, który obejrzał walkę (także przegraną), jest wolny, zanim wróci na pas, a
 -- potwór po przegranej jest od razu do rewanżu. Zostaje tylko ochrona przed podwójnym startem (ta blokada +
 -- ODSTEP_PROSB). Było: pełny czas walki przy tempie ×1 („Odpoczywasz po walce — następna za … s”). 1 = jak dawniej.
-S.TEMPO_POKAZU_MAKS = 4       -- najszybsze tempo odtwarzacza walki (×1 / ×2 / ×4)
+S.TEMPO_POKAZU_MAKS = 4       -- najszybsze tempo odtwarzacza walki (×1 / ×2 / ×3 / ×4)
+-- D-291 (Karol 16.12.2026): blokada i zajętość liczą się z tempa, które GRACZ odblokował w drzewku (1 + ST_BattleSpeed,
+-- węzły SPEED ×2 / ×3 / ×4), najwyżej TEMPO_POKAZU_MAKS — SerwerPotworow.tempoGracza
 S.ZASIEG_E = 8                -- studs w poziomie od punktu bazowego + promień gatunku
 S.ZAPAS_E_SERWER = 10         -- studs zapasu po stronie serwera (opóźnienie, ruch 4 Hz; M6 17.11: było 6 — chodzący
                               -- potwór uciekał z bramki w czasie reakcji gracza, patrz HISTEREZA_E niżej)

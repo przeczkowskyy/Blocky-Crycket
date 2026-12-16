@@ -312,6 +312,10 @@ def main():
             # stan gracza (swiat/stan_gracza, 17.11.2026): próba używa reguły testowej T1 (klasa i poziom z panelu) w obu lasach
             luau('for _, n in { "LasPasGra", "LasPotwory" } do local k = workspace:FindFirstChild(n) '
                  'if k then k:SetAttribute("TestBohater", true) end end return "ok"', "Server")
+            # D-291 (16.12.2026): pomijanie walk z krain tylko z SKIP PASS, tempo ×4 tylko z węzłami SPEED w drzewku — próba
+            # sprawdza pomijanie i ×4, więc daje graczowi oba (przepustki nie mają jeszcze Game Passa)
+            luau('local g = game:GetService("Players"):GetPlayers()[1] if g then g:SetAttribute("SkipPass", true) '
+                 'g:SetAttribute("ST_BattleSpeed", 3) end return "ok"', "Server")
             time.sleep(3)
             gotowe = czekaj_na(lambda: (lambda a: a if a.get("SerwerGotowy") and a.get("SerwerPasaGotowy") else None)(
                 atrybuty("LasPasGra", ["SerwerGotowy", "SerwerPasaGotowy", "StanMapy", "StanBiomu", "SzablonyGotowe",

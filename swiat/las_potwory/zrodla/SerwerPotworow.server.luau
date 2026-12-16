@@ -817,6 +817,14 @@ local function podtrzymajArene(gracz: Player, doKiedy: number)
 	end)
 end
 
+-- D-291 (Karol 16.12.2026): najszybsze tempo pokazu walki, jakie gracz odblokował (1 + ST_BattleSpeed z drzewka,
+-- najwyżej Stale.TEMPO_POKAZU_MAKS); klient pokazuje tylko te tempa (OdtwarzaczWalki2), a blokada sesji liczy się z niego
+local function tempoGracza(gracz: Player): number
+	local st = tonumber(gracz:GetAttribute("ST_BattleSpeed")) or 0
+	local maks = math.max(1, Stale.TEMPO_POKAZU_MAKS)
+	return math.clamp(1 + math.floor(st), 1, maks)
+end
+
 local function wybierzZiarno(): number
 	local wymuszone = kontener:GetAttribute("ZiarnoTestowe")
 	if type(wymuszone) == "number" and wymuszone >= 1 and wymuszone < 2147483647 then
@@ -935,8 +943,9 @@ local function nagrodaZaWalke(gracz: Player, p: any, walka: any)
 		return
 	end
 	local udalo, wynik = pcall(function()
+		-- D-291: tempo = najszybsze odblokowane — stan gracza pokazuje łup najpóźniej po czas / tempo + zapas
 		return f:Invoke(gracz, { lup = walka.lup, wynik = walka.wynik, czas = walka.czas, zrodlo = kontener.Name,
-			gatunek = p.gatunek, poziom = p.poziom })
+			gatunek = p.gatunek, poziom = p.poziom, tempo = tempoGracza(gracz) })
 	end)
 	if not udalo or type(wynik) ~= "table" or wynik.ok ~= true then
 		warn(P .. "stan gracza nie przyjął łupu: " .. tostring(if udalo and type(wynik) == "table" then wynik.powod else wynik))
@@ -1030,9 +1039,11 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	end
 
 	-- 9. blokada sesji gracza i zajętość potwora (rozdz. 3.6). D-107 (walka bez przestojów): obie trwają najkrótszy
-	--    możliwy pokaz (walka.czas / TEMPO_POKAZU_MAKS), nie pełny czas ×1 — po obejrzanej walce (także przegranej)
-	--    gracz jest wolny od razu, a potwór po przegranej jest od razu do rewanżu (także dla innych graczy)
-	local pokaz = walka.czas / math.max(1, Stale.TEMPO_POKAZU_MAKS)
+	--    możliwy pokaz (walka.czas / tempo), nie pełny czas ×1 — po obejrzanej walce (także przegranej)
+	--    gracz jest wolny od razu, a potwór po przegranej jest od razu do rewanżu (także dla innych graczy).
+	--    D-291 (Karol 16.12.2026): tempo = najszybsze, jakie GRACZ odblokował w drzewku (węzły SPEED ×2 / ×3 / ×4,
+	--    atrybut ST_BattleSpeed od serwera drzewka), najwyżej TEMPO_POKAZU_MAKS — bez węzłów ×1, czyli pełny pokaz
+	local pokaz = walka.czas / tempoGracza(gracz)
 	walkaDo[gracz] = czas + pokaz - Stale.ZAPAS_SESJI
 	if kontener:GetAttribute("TestBezSesji") == true then
 		walkaDo[gracz] = czas

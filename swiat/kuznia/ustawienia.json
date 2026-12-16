@@ -248,7 +248,8 @@
   },
   "limity": {"odstepS": 0.25, "odlegloscSt": 16},
   "egzemplarzeMaks": 80,
-  "skladnikMaks": 9999,
+  "_skladnikMaks_komentarz": "D-291 (Karol 16.12.2026, pytanie 237 c): najwyżej 99 sztuk jednego składnika. Nadmiar z walki przepada (łup nic nie dopisuje, karta wyniku walki pokazuje BAG FULL), a seria AUTO omija gatunek z pełnym składnikiem.",
+  "skladnikMaks": 99,
   "testy": {
     "_komentarz": "Haczyki testowe (tylko Studio, BindableFunction Workspace/Kuznia/Sygnaly/SterowanieSerwera).",
     "skladnikowMaks": 64,

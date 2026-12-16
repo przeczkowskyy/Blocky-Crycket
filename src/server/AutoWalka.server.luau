@@ -2,8 +2,8 @@
 	AutoWalka — seria auto-walki w krainach (D-287, Karol 16.12.2026, pytanie 209 wariant a; agent Karola).
 
 	Zasady (decyduje tylko serwer; klient prosi o „start” i „stop” i prowadzi postać do potwora):
-		• odblokowanie: węzeł drzewka AUTO FIGHT (atrybut gracza ST_AutoFight = długość serii, 20; węzeł kupuje się po
-		  pierwszym Strażniku — PokonalStraznikaLasu) albo przepustka AUTO PASS (atrybut AutoPass = true) — seria bez limitu;
+		• odblokowanie: TYLKO przepustka AUTO PASS za Robuxy (atrybut gracza AutoPass = true) — seria bez limitu
+		  (D-291, Karol 16.12.2026: węzeł AUTO FIGHT w drzewku i seria 20 walk wypadły);
 		• w serii nie ma pomijania walk (SerwerWalki2 odmawia „auto”), okno wyniku zamyka się samo;
 		• seria staje: po przegranej, po limicie serii, na prośbę gracza; walka z gatunkiem, którego składnik ma już
 		  limit kuźni (pełny plecak), jest odrzucana, a klient kończy serię, gdy nie ma już żadnego celu;
@@ -23,13 +23,13 @@
 	Licznik serii i stop po przegranej: sygnał Sygnaly/WynikWalki kontenerów krain (pole auto = true).
 
 	Przepustka: SklepRobuxDane, pozycja "autopass" — produkt = 0 (jeszcze nie ma Game Passa w Roblox, D-288), więc
-	atrybut AutoPass ustawia dziś tylko próba w Studio. Po założeniu Game Passa wystarczy wpisać jego numer w danych.
+	atrybut AutoPass ustawia dziś tylko próba w Studio. Posiadanie i zakup Game Passa sprawdza src/server/Przepustki
+	(D-291: wspólny dla AUTO PASS i SKIP PASS) — po założeniu Game Passa wystarczy wpisać jego numer w danych.
 ]]
 
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
-local MarketplaceService = game:GetService("MarketplaceService")
 
 local WYGRANYCH_DO_AUTO = 5
 local PAKIET = "autowalka"
@@ -38,8 +38,6 @@ local POWODY_KLIENTA = { gracz = true, brak_celu = true, nowe_gatunki = true, pe
 local ODSTEP_PROSB = 0.4
 local BEZ_STANU_S = 15
 local BEZ_ZAPISU_S = 2
-local ATR_STRAZNIK = "PokonalStraznikaLasu"
-local ATR_DRZEWKO = "ST_AutoFight"
 local ATR_PASS = "AutoPass"
 local P = "[AutoWalka] "
 
@@ -95,14 +93,11 @@ local function wolaj(nazwa: string, ...: any): any
 end
 
 ------------------------------------------------------------ odblokowanie
--- limit serii (0 = bez limitu) albo nil, gdy auto-walka jest zablokowana
+-- limit serii (0 = bez limitu) albo nil, gdy auto-walka jest zablokowana.
+-- D-291, agent Karola 16.12: tylko przepustka AUTO PASS — bez limitu serii (zasady stopu D-287 zostają)
 local function limitSerii(gracz: Player): number?
 	if gracz:GetAttribute(ATR_PASS) == true then
 		return 0
-	end
-	local st = gracz:GetAttribute(ATR_DRZEWKO)
-	if type(st) == "number" and st >= 1 and gracz:GetAttribute(ATR_STRAZNIK) == true then
-		return math.floor(st)
 	end
 	return nil
 end
@@ -309,45 +304,6 @@ workspace.ChildAdded:Connect(function(k)
 	task.spawn(podlacz, k)
 end)
 
------------------------------------------------------------- przepustka AUTO PASS (Game Pass, gdy będzie numer)
-local function numerPrzepustki(): number
-	local ok, Dane = pcall(function()
-		return require(RS:WaitForChild("Shared"):WaitForChild("SklepRobuxDane"))
-	end)
-	if not ok or type(Dane) ~= "table" then
-		return 0
-	end
-	-- pozycja w oknie sklepu (Dane.Sekcje) albo jeszcze poza nim (Dane.Wkrotce, do wyboru listy D-288)
-	local listy = { Dane.Wkrotce or {} }
-	for _, s in Dane.Sekcje or {} do
-		table.insert(listy, s.pozycje or {})
-	end
-	for _, lista in listy do
-		for _, p in lista do
-			if p.id == "autopass" and type(p.produkt) == "number" then
-				return p.produkt
-			end
-		end
-	end
-	return 0
-end
-local PRZEPUSTKA = numerPrzepustki()
-
-local function sprawdzPrzepustke(gracz: Player)
-	if PRZEPUSTKA <= 0 then
-		return -- Game Passa jeszcze nie ma (D-288): AutoPass zostaje taki, jak go ustawiła próba
-	end
-	local ok, ma = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, gracz.UserId, PRZEPUSTKA)
-	if ok and ma == true then
-		gracz:SetAttribute(ATR_PASS, true)
-	end
-end
-MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(gracz: Player, id: number, kupil: boolean)
-	if kupil and PRZEPUSTKA > 0 and id == PRZEPUSTKA then
-		gracz:SetAttribute(ATR_PASS, true)
-	end
-end)
-
 ------------------------------------------------------------ gracze
 local function czekajNaProfil(gracz: Player)
 	local t0 = os.clock()
@@ -376,13 +332,10 @@ end
 
 local function init(gracz: Player)
 	gracz:SetAttribute("AutoWalka", false)
-	for _, a in { ATR_DRZEWKO, ATR_STRAZNIK, ATR_PASS } do
-		gracz:GetAttributeChangedSignal(a):Connect(function()
-			publikujDostepnosc(gracz)
-		end)
-	end
+	gracz:GetAttributeChangedSignal(ATR_PASS):Connect(function()
+		publikujDostepnosc(gracz)
+	end)
 	publikujDostepnosc(gracz)
-	task.spawn(sprawdzPrzepustke, gracz)
 	czekajNaProfil(gracz)
 	if not gracz.Parent then
 		return
