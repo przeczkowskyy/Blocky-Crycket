@@ -51,7 +51,12 @@ export type Definicja = {
 	plusy: { [string]: number }?,
 	bizuteria: boolean?,
 	potwierdz: boolean?, -- sprzedaż wymaga potwierdzenia (serwer: Epic+, zaklęcie, ocena S+, plus biżuterii)
-	cena: number?, -- cena sprzedaży w Rybkach od serwera kuźni / biżuterii (D-277, MULTI SELL w EQ)
+	cena: number?, -- cena sprzedaży w Rybkach od serwera kuźni / biżuterii (D-277, MULTI SELL w EQ); kowal: cenaSprzedazy
+	-- Karol 16.12 (D-292): składnik — cena sztuki (sprzedaż całego stosu), id w kuźni, kraina i pozycja (I–V) do dymka
+	cenaSztuki: number?,
+	skladnikId: string?,
+	kraina: string?,
+	pozycja: number?,
 }
 
 local Stan = {}
@@ -587,6 +592,22 @@ Stan.wyjmij = wyjmij
 	założone — do swojego slotu (to, co tam leżało, idzie do plecaka), posiadane — do plecaka swojej kategorii.
 	Pomijamy broń z zestawu podstawowego (cena 0): w EQ jest już broń startowa klasy (Shared.Items, Paweł 18.11).
 ]]
+-- statystyki przedmiotu kowala z oferty (słownik { pancerz = 1, Constitution = 2 }); nil = brak (dymek bierze katalog)
+local function liczbyZOferty(t: any): { [string]: number }?
+	if type(t) ~= "table" then
+		return nil
+	end
+	local w: { [string]: number } = {}
+	local jest = false
+	for k, v in pairs(t) do
+		if type(k) == "string" and type(v) == "number" then
+			w[k] = v
+			jest = true
+		end
+	end
+	return if jest then w else nil
+end
+
 function Stan.zKowala(oferta: { any })
 	-- znacznik dla synchronizacji EQ ↔ serwery (KuzniaSerwer): dopóki oferty nie ma, EQ nie zna przedmiotów kowala
 	-- i nie wolno z niego zdejmować stroju
@@ -634,6 +655,10 @@ function Stan.zKowala(oferta: { any })
 			poziom = tonumber(w.ulepszenie) or 0,
 			kowal = true,
 			rzadkosc = if type(w.rzadkosc) == "string" and w.rzadkosc ~= "" then w.rzadkosc else nil, -- kowal od 5.12
+			-- Karol 16.12 (D-292): „nie pokazują się jego staty” i „nie mogę sprzedać” — przedmioty kowala spoza katalogu
+			-- okna Index (np. Soup Pot Helmet z łupu walki) biorą statystyki i cenę sprzedaży z oferty kowala
+			staty = liczbyZOferty(w.statyLiczby),
+			cena = tonumber(w.cenaSprzedazy),
 		}
 		zKowala[w.id] = def
 		if not stary or stary.poziom ~= def.poziom then
@@ -685,6 +710,26 @@ end
 -- „itemy z bossa do wykuwania mają common rarity” — składnik ze Strażnika ma ramkę i podpis Legendary, z elity Rare)
 local RZADKOSC_RANGI: { [string]: string } = { zwykly = "common", rzadki = "rare", straznik = "legendary" }
 
+-- Karol 16.12 (D-292): sprzedany przedmiot kowala znika z plecaka od razu (kowal sprzedaje go z zapasami)
+function Stan.usunKowala(id: string): boolean
+	if zKowala[id] == nil then
+		return false
+	end
+	wyjmij(id)
+	zKowala[id] = nil
+	return true
+end
+
+-- Karol 16.12 (D-292): sprzedany stos składnika znika z plecaka od razu (serwer kuźni oddał „skladnik:<id>”)
+function Stan.usunSkladnik(id: string): boolean
+	if skladniki[id] == nil then
+		return false
+	end
+	wyjmij(id)
+	skladniki[id] = nil
+	return true
+end
+
 function Stan.zeSkladnikow(lista: { any }): boolean
 	local zmiana = false
 	local sa: { [string]: boolean } = {}
@@ -704,6 +749,11 @@ function Stan.zeSkladnikow(lista: { any }): boolean
 					ile = s.ile,
 					skladnik = true,
 					rzadkosc = rz,
+					-- Karol 16.12 (D-292): cena sztuki od serwera kuźni (sprzedaż stosu w EQ), kraina i ranga do dymka
+					cenaSztuki = tonumber(s.cena),
+					skladnikId = s.id,
+					kraina = if type(s.kraina) == "string" then s.kraina else nil,
+					pozycja = tonumber(s.pozycja),
 				}
 				Stan.doPlecaka(id)
 				zmiana = true
@@ -712,6 +762,7 @@ function Stan.zeSkladnikow(lista: { any }): boolean
 					d.ile = s.ile
 					zmiana = true
 				end
+				d.cenaSztuki = tonumber(s.cena) or d.cenaSztuki
 				if d.rzadkosc ~= rz then
 					d.rzadkosc = rz
 					zmiana = true

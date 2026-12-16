@@ -9,7 +9,9 @@
 	- lewa pigułka MULTI SELL — włącza tryb zaznaczania; w trybie staje się zieloną SELL, a nad nią naklejka z sumą Rybek;
 	- prawa pigułka CANCEL (tylko w trybie) — wyłącza tryb bez sprzedaży.
 	W trybie klik w przedmiot plecaka zaznacza go albo odznacza (czerwony X), przeciąganie i dwuklik są wyłączone.
-	Sprzedać można egzemplarze kuźni i biżuterię; przedmiotów kowala, składników i rzeczy założonych nie.
+	Sprzedać można egzemplarze kuźni i biżuterię, a od 16.12.2026 (Karol, D-292: „materiały też można sprzedać”,
+	„dostałem item i nie mogę go sprzedać”) także składniki (cały stos naraz, przez serwer kuźni jako „skladnik:<id>”)
+	i przedmioty kowala (z zapasami, Workspace/SklepProba/Zdalne/Sklep „sprzedaj”). Rzeczy założonych nie.
 	Cenę każdej sztuki liczy serwer (pole cena egzemplarza, D-277 cennik B) — okno ją tylko sumuje; serwer i tak liczy
 	wypłatę sam. Zaznaczenie trzyma uid, więc przetrwa zmianę strony i zakładki plecaka.
 
@@ -45,6 +47,8 @@ local TEKSTY_ODMOWY = {
 	nie_masz = "already gone",
 	potwierdz = "needs confirming",
 	zajety = "busy, try again",
+	poradnik = "after the tutorial", -- D-292
+	nie_na_sprzedaz = "not for sale",
 }
 
 local M = {}
@@ -72,6 +76,13 @@ local function wlasciciel(id: string?): string?
 	if d.egz ~= nil then
 		return "Kuznia"
 	end
+	-- Karol 16.12 (D-292): składnik (stos) przez kuźnię, przedmiot kowala przez sklep kowala
+	if d.skladnik and type(d.cenaSztuki) == "number" and type(d.skladnikId) == "string" then
+		return "Skladnik"
+	end
+	if d.kowal and type(d.cena) == "number" and d.cena > 0 then
+		return "Kowal"
+	end
 	return nil
 end
 
@@ -81,6 +92,9 @@ local function cena(id: string): number
 		return 0
 	end
 	local c = d.cena
+	if d.skladnik and type(d.cenaSztuki) == "number" then
+		c = d.cenaSztuki * (d.ile or 1) -- cały stos (D-292)
+	end
 	if type(c) ~= "number" and type(d.egz) == "table" then
 		c = d.egz.cena
 	end
@@ -102,6 +116,11 @@ end
 
 local function wolaj(nazwa: string, ...): any
 	local f = RS:FindFirstChild(nazwa)
+	if nazwa == "Kowal" then -- przedmioty kowala: sklep kowala w świecie (D-292)
+		local k = workspace:FindFirstChild("SklepProba")
+		local z = k and k:FindFirstChild("Zdalne")
+		f = z and z:FindFirstChild("Sklep")
+	end
 	if not (f and f:IsA("RemoteFunction")) then
 		return { ok = false, tekst = "Selling is closed right now." }
 	end
@@ -337,10 +356,19 @@ function M.nowy(o: { [string]: any })
 				miejsca[id] = s.AbsolutePosition + s.AbsoluteSize / 2
 			end
 		end
-		local grupy: { [string]: { string } } = { Kuznia = {}, Bizuteria = {} }
+		local grupy: { [string]: { string } } = { Kuznia = {}, Bizuteria = {}, Kowal = {} }
+		-- składniki idą do kuźni jako „skladnik:<id>” (D-292); odpowiedź mapujemy z powrotem na id plecaka
+		local zSkladnika: { [string]: string } = {}
 		for uid in pairs(zaznaczone) do
 			local w = wlasciciel(uid)
-			if w and #grupy[w] < MAKS_NA_RAZ then
+			if w == "Skladnik" then
+				local d = Stan.definicja(uid)
+				local klucz = "skladnik:" .. tostring(d and d.skladnikId)
+				zSkladnika[klucz] = uid
+				if #grupy.Kuznia < MAKS_NA_RAZ then
+					table.insert(grupy.Kuznia, klucz)
+				end
+			elseif w and #grupy[w] < MAKS_NA_RAZ then
 				table.insert(grupy[w], uid)
 			end
 		end
@@ -350,6 +378,18 @@ function M.nowy(o: { [string]: any })
 		local sprzedane: { string } = {}
 		local odmowy: { [string]: number } = {}
 		local blad: string? = nil
+		-- przedmioty kowala: po jednym (sklep kowala sprzedaje jedno id na wywołanie), wynik w tym samym kształcie
+		for _, id in ipairs(grupy.Kowal) do
+			local r = wolaj("Kowal", "sprzedaj", id)
+			if r.ok == true then
+				zarobek += if type(r.zloto) == "number" then r.zloto else 0
+				table.insert(sprzedane, id)
+				Stan.usunKowala(id)
+			else
+				local k = TEKSTY_ODMOWY[tostring(r.powod)] or tostring(r.powod)
+				odmowy[k] = (odmowy[k] or 0) + 1
+			end
+		end
 		for _, nazwa in ipairs({ "Kuznia", "Bizuteria" }) do
 			local uidy = grupy[nazwa]
 			if #uidy > 0 then
@@ -359,8 +399,11 @@ function M.nowy(o: { [string]: any })
 				end
 				for _, uid in ipairs(if type(w.sprzedane) == "table" then w.sprzedane else {}) do
 					if type(uid) == "string" then
-						table.insert(sprzedane, uid)
-						if nazwa == "Kuznia" then
+						local plecak = zSkladnika[uid]
+						table.insert(sprzedane, plecak or uid)
+						if plecak then
+							Stan.usunSkladnik(plecak) -- cały stos składnika (D-292)
+						elseif nazwa == "Kuznia" then
 							Stan.usunWykuty(uid)
 						else
 							Stan.usunBizuterie(uid)

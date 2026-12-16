@@ -39,7 +39,14 @@ local PETLA, BOK = 36, 9 -- pól w pętli; pól na bok razem z narożnikiem
 -- darmowy rzut co 4 h (liczone w sesji serwera; wartość robocza z komentarza Pawła 24.11), pozostałe rzuty za Rybki
 -- z rosnącą ceną. Zapłata idzie przez stan gracza (Sygnaly/WydajZloto, źródło „MistrzGier” dopisane 5.12).
 local DARMOWY_CO = 4 * 60 * 60
-local CENA_START, CENA_KROK, CENA_MAKS = 50, 1.6, 2000
+-- Karol 16.12 (D-292): „mistrz gier jest bardzo drogi” — było 50 × 1,6^n (50, 80, 128, 205, 328 …, do 2000), a licznik
+-- płatnych rzutów zerował się dopiero z darmowym rzutem co 4 h. Teraz 25 × 1,35^n (25, 34, 46, 62, 83, 112 …, do 1000),
+-- licznik spada o jeden co 15 min bez płatnego rzutu, a cena rośnie z planszą tak jak nagrody (× 1,5 na planszę) —
+-- inaczej na dalszych planszach płatny rzut dawałby więcej, niż kosztuje (rzut daje średnio ok. 100 Rybek × 1,5^(plansza−1)
+-- i ok. 2 Diamenty). Uwaga agenta (D-114): pierwsze 3–4 rzuty po przerwie są na plusie — plansza staje się małym,
+-- stałym źródłem Rybek i Diamentów (ok. 4 tanie rzuty na godzinę); jeśli to za dużo, podnieść CENA_START albo SPADEK_CO.
+local CENA_START, CENA_KROK, CENA_MAKS = 25, 1.35, 1000
+local SPADEK_CO = 15 * 60 -- s: co tyle bez płatnego rzutu licznik płatnych spada o jeden
 local LIMIT = 0.6 -- s między zapytaniami
 local ZASIEG = 18 -- studów od punktu E mistrza gier
 
@@ -52,14 +59,14 @@ if not zdalne then
 end
 local F = zdalne :: RemoteFunction
 
-type Stan = { nastepnyDarmowy: number, platnych: number, ostatnie: number }
+type Stan = { nastepnyDarmowy: number, platnych: number, ostatnie: number, ostatniPlatny: number }
 local stany: { [Player]: Stan } = {}
 local los = Random.new()
 
 local function stan(gracz: Player): Stan
 	local s = stany[gracz]
 	if not s then
-		s = { nastepnyDarmowy = 0, platnych = 0, ostatnie = 0 }
+		s = { nastepnyDarmowy = 0, platnych = 0, ostatnie = 0, ostatniPlatny = 0 }
 		stany[gracz] = s
 		if gracz:GetAttribute("MistrzPole") == nil then
 			gracz:SetAttribute("MistrzPole", 1)
@@ -106,8 +113,17 @@ local function nagrody(plansza: number): { Nagroda }
 	return t
 end
 
-local function cena(s: Stan): number
-	return math.min(CENA_MAKS, math.floor(CENA_START * CENA_KROK ^ s.platnych + 0.5))
+local function cena(s: Stan, plansza: number): number
+	-- D-292: licznik płatnych rzutów słabnie z czasem (krok co SPADEK_CO od ostatniego płatnego rzutu)
+	if s.platnych > 0 then
+		local kroki = math.floor((os.clock() - s.ostatniPlatny) / SPADEK_CO)
+		if kroki > 0 then
+			s.platnych = math.max(0, s.platnych - kroki)
+			s.ostatniPlatny += kroki * SPADEK_CO
+		end
+	end
+	local mn = 1.5 ^ (math.max(1, plansza) - 1)
+	return math.min(math.floor(CENA_MAKS * mn + 0.5), math.floor(CENA_START * mn * CENA_KROK ^ s.platnych + 0.5))
 end
 
 local function sygnal(nazwa: string): BindableFunction?
@@ -136,7 +152,7 @@ end
 local function widok(gracz: Player, s: Stan)
 	local plansza = gracz:GetAttribute("MistrzPlansza") or 1
 	return { ok = true, pole = gracz:GetAttribute("MistrzPole") or 1, plansza = plansza, nagrody = nagrody(plansza),
-		darmowyZa = math.max(0, math.ceil(s.nastepnyDarmowy - os.clock())), cena = cena(s), pol = POL,
+		darmowyZa = math.max(0, math.ceil(s.nastepnyDarmowy - os.clock())), cena = cena(s, plansza), pol = POL,
 		stanGracza = sygnal("SterowanieSerwera") ~= nil }
 end
 
@@ -155,7 +171,7 @@ local function rzut(gracz: Player, platny: boolean)
 		if not wyd then
 			return { ok = false, tekst = "Płatne rzuty działają ze stanem gracza (Karol)" }
 		end
-		local c = cena(s)
+		local c = cena(s, gracz:GetAttribute("MistrzPlansza") or 1)
 		local okW, w = pcall(function()
 			return wyd:Invoke(gracz, { ile = c, zrodlo = "MistrzGier", cel = "rzut" })
 		end)
@@ -170,6 +186,7 @@ local function rzut(gracz: Player, platny: boolean)
 		end
 		zaplacono = c
 		s.platnych += 1
+		s.ostatniPlatny = os.clock()
 	else
 		s.nastepnyDarmowy = os.clock() + DARMOWY_CO
 		s.platnych = 0

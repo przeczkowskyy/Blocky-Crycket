@@ -69,26 +69,30 @@ type Def = { id: string, nazwa: string, opis: string, licznik: string, cel: numb
 -- NAGRODY wszystkich questów w jednej tabeli: { ile, waluta } — do przeliczenia przy optymalizacji (D-280, wstrzymana).
 -- Stare wartości bez zmian (liczby robocze); nowe (15.12.2026) w skali dzisiejszych DZIENNE i łupu walk: walka w Lesie
 -- 20–70 Rybek (Strażnik 150), wykucie 100 / 250 / 450, sakwa 120 / 300 / 550 Rybek (Las / Bagno / Dżungla).
+-- Karol 16.12 (D-292): „od razu z bomby wchodząc i odbierając achievementy mamy 677 rybek??” — wczesne cele (te, które
+-- gracz robi w pierwszych minutach: kucie, pet, sprzedaż, zaklęcie, sakwa, ocena C) dają razem 195 Rybek zamiast 750;
+-- o_walki25 300 (było 500); dzienne d_walki 120 (200), d_ulepsz 60 (150), d_jajka 200 (300). Rybki startowe ustawia
+-- poradnik osobno (sejf: Tablica questów, sekcja nagród).
 local NAGRODY: { [string]: { any } } = {
 	-- dzienne
-	d_walki = { 200, "fish" },
-	d_jajka = { 300, "fish" },
+	d_walki = { 120, "fish" },
+	d_jajka = { 200, "fish" },
 	d_kostka = { 150, "fish" },
 	d_rybki = { 3, "gems" },
 	d_drzewko = { 2, "gems" },
 	d_kuznia = { 200, "fish" }, -- nowe 15.12 (trzy)
-	d_ulepsz = { 150, "fish" },
+	d_ulepsz = { 60, "fish" },
 	d_straznik = { 3, "gems" },
 	-- osiągnięcia
-	o_kucie1 = { 100, "fish" }, -- nowe 15.12: wszystkie poza o_poziom5/10, o_walki25, o_jajka10, o_plansza, o_rybki5000
-	o_pet = { 100, "fish" },
-	o_sprzedaz = { 100, "fish" },
-	o_zaklecie = { 150, "fish" },
-	o_sakwa = { 150, "fish" },
-	o_ocenaC = { 150, "fish" },
+	o_kucie1 = { 25, "fish" }, -- nowe 15.12: wszystkie poza o_poziom5/10, o_walki25, o_jajka10, o_plansza, o_rybki5000
+	o_pet = { 25, "fish" },
+	o_sprzedaz = { 25, "fish" },
+	o_zaklecie = { 50, "fish" },
+	o_sakwa = { 30, "fish" },
+	o_ocenaC = { 40, "fish" },
 	o_poziom5 = { 10, "gems" },
 	o_straznik_las = { 10, "gems" },
-	o_walki25 = { 500, "fish" },
+	o_walki25 = { 300, "fish" },
 	o_jajka10 = { 15, "gems" },
 	o_plansza = { 10, "gems" },
 	o_bagno = { 300, "fish" },
@@ -124,7 +128,7 @@ local OSIAGNIECIA: { any } = {
 	{ id = "o_zaklecie", nazwa = "SPELLBOUND", opis = "Enchant an item at the mage", licznik = "zaklecia", cel = 1 },
 	{ id = "o_sakwa", nazwa = "TREASURE POUCH", opis = "Open a jewelry pouch", licznik = "sakwy", cel = 1 },
 	{ id = "o_ocenaC", nazwa = "SHARP EDGE", opis = "Upgrade an item to grade C", licznik = "ocena>=C", cel = 1 },
-	{ id = "o_poziom5", nazwa = "RISING STAR", opis = "Reach level", licznik = "poziom", cel = 5 },
+	{ id = "o_poziom5", nazwa = "RISING STAR", opis = "Reach level 5", licznik = "poziom", cel = 5 },
 	{ id = "o_straznik_las", nazwa = "FOREST GUARDIAN", opis = "Defeat the Forest Guardian", licznik = "atr:PokonalStraznikaLasu", cel = 1 },
 	{ id = "o_walki25", nazwa = "MONSTER SLAYER", opis = "Win fights", licznik = "walki", cel = 25 },
 	{ id = "o_jajka10", nazwa = "PET COLLECTOR", opis = "Hatch eggs", licznik = "jajka", cel = 10 },
@@ -133,7 +137,7 @@ local OSIAGNIECIA: { any } = {
 	{ id = "o_ocenaB", nazwa = "FINE STEEL", opis = "Upgrade an item to grade B", licznik = "ocena>=B", cel = 1 },
 	{ id = "o_kucie25", nazwa = "MASTER SMITH", opis = "Forge items", licznik = "wykucia", cel = 25 },
 	{ id = "o_walki_las", nazwa = "FOREST HUNTER", opis = "Win fights in the Forest", licznik = "walki_las", cel = 50 },
-	{ id = "o_poziom10", nazwa = "LOCAL HERO", opis = "Reach level", licznik = "poziom", cel = 10 },
+	{ id = "o_poziom10", nazwa = "LOCAL HERO", opis = "Reach level 10", licznik = "poziom", cel = 10 },
 	{ id = "o_straznik_bagno", nazwa = "SWAMP GUARDIAN", opis = "Defeat the Swamp Guardian", licznik = "atr:PokonalStraznikaBagna", cel = 1 },
 	{ id = "o_rybki5000", nazwa = "FISH TYCOON", opis = "Earn fish", licznik = "rybki", cel = 5000 },
 	{ id = "o_dzungla", nazwa = "JUNGLE EXPLORER", opis = "Enter the Jungle", licznik = "atr:WidzialPrzelotDzungli", cel = 1 },
@@ -397,7 +401,8 @@ local function wczytaj(gracz: Player, s: Stan)
 		end
 		if #s.sledzone == 0 and type(d.sledzone) == "table" then
 			for _, id in ipairs(d.sledzone) do
-				if type(id) == "string" and DEF[id] and not s.odebrane[id] and #s.sledzone < MAKS_SLEDZONYCH then
+				-- D-292: zadania dzienne nie są śledzone (stare zapisy mogły je mieć)
+				if type(id) == "string" and DEF[id] and not CZY_DZIENNY[id] and not s.odebrane[id] and #s.sledzone < MAKS_SLEDZONYCH then
 					table.insert(s.sledzone, id)
 				end
 			end
@@ -496,6 +501,9 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, id: any)
 		local i = table.find(s.sledzone, d.id)
 		if i then
 			table.remove(s.sledzone, i)
+		elseif CZY_DZIENNY[d.id] then
+			-- Karol 16.12 (D-292): „DAILY QUESTY nie powinny być trackowalne” — wystarczy wykonać i odebrać
+			tekst = "Daily quests don't need tracking"
 		elseif s.odebrane[d.id] then
 			tekst = "Already claimed"
 		elseif #s.sledzone >= MAKS_SLEDZONYCH then

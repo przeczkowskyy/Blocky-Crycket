@@ -214,13 +214,15 @@ function K.stan(): any
 			stopien = if type(p.stopien) == "string" then p.stopien else nil })
 	end
 	local ile: { [string]: number } = {}
+	local cena: { [string]: number } = {} -- Karol 16.12 (D-292): cena sprzedaży sztuki składnika (serwer kuźni, L.cenaSkladnika)
 	for _, s in ipairs(w.skladniki or {}) do
 		ile[s.id] = s.ile
+		cena[s.id] = tonumber(s.cena)
 	end
 	local skladniki = {}
 	for _, s in ipairs(Dane.Skladniki) do
 		table.insert(skladniki, { id = s.id, nazwa = s.nazwa, ikona = s.ikona, ile = ile[s.id] or 0, pozycja = s.pozycja,
-			ranga = s.ranga, kraina = s.kraina })
+			ranga = s.ranga, kraina = s.kraina, cena = cena[s.id] })
 	end
 	local przedmioty = {}
 	for _, e in ipairs(w.egzemplarze or {}) do

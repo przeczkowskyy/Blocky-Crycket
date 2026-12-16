@@ -1151,14 +1151,29 @@ function L.sprzedaz(D, dane, klasa, uidy, potwierdzam, broniKowala)
 			zostaje = zostaje + 1
 		end
 	end
+	local skladnikiZbyte = {}
 	for i = 1, #uidy do
 		local uid = uidy[i]
 		if type(uid) == "string" and not juz[uid] then
 			juz[uid] = true
 			n = n + 1
 			local e = L.egzemplarz(dane, uid)
+			local sid = L.idSkladnikaSprzedazy(uid)
 			if n > SP.maksNaRaz then
 				odmowy[uid] = "za_duzo"
+			elseif sid ~= nil then
+				-- Karol 16.12 (D-292): „materiały też można sprzedać” — „skladnik:<id>” sprzedaje cały stos składnika
+				local ile = dane.skladniki[sid]
+				local c = L.cenaSkladnika(D, sid)
+				if not calkowita(ile, 1) or c == nil then
+					odmowy[uid] = "nie_masz"
+				elseif suma + c * ile > SP.kwotaMaks then
+					odmowy[uid] = "za_duzo"
+				else
+					suma = suma + c * ile
+					sprzedane[#sprzedane + 1] = uid
+					skladnikiZbyte[sid] = true
+				end
 			elseif e == nil then
 				odmowy[uid] = "nie_masz"
 			else
@@ -1198,7 +1213,34 @@ function L.sprzedaz(D, dane, klasa, uidy, potwierdzam, broniKowala)
 		end
 	end
 	w.egzemplarze = lista
+	for sid in skladnikiZbyte do
+		w.skladniki[sid] = nil
+	end
 	return { dane = w, sprzedane = sprzedane, odmowy = odmowy, suma = suma }
+end
+
+-- Karol 16.12 (D-292): sprzedaż składników z ekwipunku. Pozycja na liście sprzedaży: „skladnik:<id>” (cały stos).
+-- Cena sztuki = koszt wykucia krainy składnika × udział rangi (zwykły 2 %, z elity 5 %, ze Strażnika 25 %; w Lesie
+-- 2 / 5 / 25 Rybek) — sprzedaż.udzialSkladnika w ustawieniach kuźni nadpisuje te liczby, gdy kiedyś tam trafi.
+local UDZIAL_SKLADNIKA = { zwykly = 0.02, rzadki = 0.05, straznik = 0.25 }
+function L.idSkladnikaSprzedazy(uid)
+	if type(uid) == "string" and string.sub(uid, 1, 9) == "skladnik:" then
+		return string.sub(uid, 10)
+	end
+	return nil
+end
+
+function L.cenaSkladnika(D, id)
+	local udzialy = (D.sprzedaz and D.sprzedaz.udzialSkladnika) or UDZIAL_SKLADNIKA
+	for i = 1, #D.skladniki do
+		local Sk = D.skladniki[i]
+		if Sk.id == id then
+			local koszt = D.koszty.wykucie[Sk.kraina] or 0
+			local u = udzialy[Sk.ranga] or udzialy.zwykly or 0
+			return math.max(1, math.floor(koszt * u + 1e-6))
+		end
+	end
+	return nil
 end
 
 ------------------------------------------------------------------ przypadki wzorcowe (z dane.py, liczone lustrem)

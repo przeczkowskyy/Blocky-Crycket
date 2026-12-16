@@ -42,13 +42,16 @@ local function kropka()
 	end
 	local dot = tab:FindFirstChild("Dot") :: Frame?
 	if dot then
-		dot.Visible = gotowych > 0 and not otwarta
+		-- Karol 16.12 (D-292): gdy coś czeka na odbiór przy tablicy, zakładka ma czerwone „!” (Wykrzykniki.client) — bez kropki
+		dot.Visible = gotowych > 0 and not otwarta and player:GetAttribute("Wykrzyknik_Questy") ~= true
 		local licznik = dot:FindFirstChild("Count") :: TextLabel?
 		if licznik then
 			licznik.Text = tostring(gotowych)
 		end
 	end
 end
+
+player:GetAttributeChangedSignal("Wykrzyknik_Questy"):Connect(kropka)
 
 local function rysujCandy()
 	local n = math.min(#questy, 3)

@@ -1303,7 +1303,8 @@ task.spawn(pobierzSkille, "stan")
 ------------------------------------------------ menu kołowe przedmiotu (Paweł 1.12.2026)
 -- Prawy przycisk myszy na przedmiocie w plecaku albo w slocie: menu kołowe SELL / CANCEL — bez ENCHANT (D-255:
 -- zaklęcia ulepsza się u maga w świecie). SELL sprzedaje tę jedną sztukę za Rybki przez serwer kuźni albo biżuterii
--- (D-277, podpis = cena); Epic i wyżej przechodzi w MULTI SELL z CONFIRM. Przedmiotów kowala i składników nie sprzedaje.
+-- (D-277, podpis = cena); Epic i wyżej przechodzi w MULTI SELL z CONFIRM. Od 16.12 (Karol, D-292) także przedmioty kowala
+-- (sklep SklepProba „sprzedaj”, ¼ ceny) i składniki (cały stos przez kuźnię) — SprzedazEQ.
 task.spawn(function()
 	local okM, Menu = pcall(function()
 		return require(script.Parent:WaitForChild("MenuKolowe", 15))

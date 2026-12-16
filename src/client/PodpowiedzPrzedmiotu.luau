@@ -750,7 +750,28 @@ function P.pokaz(id: string?, opcje: any?)
 	end
 	-- układ
 	local y = ulozWiersze(n, GORA + 6)
-	if n == 0 and p then
+	if n == 0 and d and d.skladnik then
+		-- Karol 16.12 (D-292): składnik w plecaku — co to jest, ile sztuk i za ile się sprzeda (cały stos)
+		local tier = ({ "I", "II", "III", "IV", "V" })[tonumber(d.pozycja) or 0]
+		local ile = tonumber(d.ile) or 1
+		local cenaSzt = tonumber(d.cenaSztuki)
+		local teksty = {
+			"Forge ingredient" .. (if tier then " · tier " .. tier else ""),
+			"x" .. Liczby.skrot(ile) .. " in your bag" .. (if cenaSzt then " · sells for " .. Liczby.skrot(cenaSzt * ile) .. " fish" else ""),
+		}
+		for i, tekst in ipairs(teksty) do
+			local t = linia(i)
+			t.Text = tekst
+			t.TextColor3 = if i == 1 then GRANAT else SZARY
+			t.TextXAlignment = Enum.TextXAlignment.Left
+			t.Position = UDim2.fromOffset(X0, y + 6)
+			t.Size = UDim2.fromOffset(SZER - X0 - 24, 20)
+			t.Visible = true
+			y += 24
+		end
+		y += 6
+		schowajLinie(#teksty + 1)
+	elseif n == 0 and p then
 		local t = linia(1)
 		t.Text = "No bonus stats"
 		t.TextColor3 = SZARY

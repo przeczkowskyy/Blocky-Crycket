@@ -866,13 +866,27 @@ def sprzedaz(D, dane, klasa, uidy, potwierdzam, broni_kowala):
         P = D["przedmioty"][e["id"]]
         if P["klasa"] == klasa and P["slot"] == SP["slotBroni"]:
             zostaje = zostaje + 1
+    skladniki_zbyte = {}
     for uid in uidy:
         if isinstance(uid, str) and uid not in juz:
             juz[uid] = True
             n = n + 1
             e = egzemplarz(dane, uid)
+            sid = id_skladnika_sprzedazy(uid)
             if n > SP["maksNaRaz"]:
                 odmowy[uid] = "za_duzo"
+            elif sid is not None:
+                # Karol 16.12 (D-292): „materiały też można sprzedać” — „skladnik:<id>” sprzedaje cały stos
+                ile = dane["skladniki"].get(sid)
+                c = cena_skladnika(D, sid)
+                if not _calkowita(ile, 1) or c is None:
+                    odmowy[uid] = "nie_masz"
+                elif suma + c * ile > SP["kwotaMaks"]:
+                    odmowy[uid] = "za_duzo"
+                else:
+                    suma = suma + c * ile
+                    sprzedane.append(uid)
+                    skladniki_zbyte[sid] = True
             elif e is None:
                 odmowy[uid] = "nie_masz"
             else:
@@ -896,4 +910,26 @@ def sprzedaz(D, dane, klasa, uidy, potwierdzam, broni_kowala):
     zbyte = {uid: True for uid in sprzedane}
     w = kopia(dane)
     w["egzemplarze"] = [e for e in w["egzemplarze"] if e["uid"] not in zbyte]  # odkryte i licznik uid zostają
+    for sid in skladniki_zbyte:
+        w["skladniki"].pop(sid, None)
     return {"dane": w, "sprzedane": sprzedane, "odmowy": odmowy, "suma": suma}
+
+
+# Karol 16.12 (D-292): sprzedaż składników z ekwipunku — lustro L.idSkladnikaSprzedazy / L.cenaSkladnika
+UDZIAL_SKLADNIKA = {"zwykly": 0.02, "rzadki": 0.05, "straznik": 0.25}
+
+
+def id_skladnika_sprzedazy(uid):
+    if isinstance(uid, str) and uid.startswith("skladnik:"):
+        return uid[9:]
+    return None
+
+
+def cena_skladnika(D, sid):
+    udzialy = D.get("sprzedaz", {}).get("udzialSkladnika") or UDZIAL_SKLADNIKA
+    for S in D["skladniki"]:
+        if S["id"] == sid:
+            koszt = D["koszty"]["wykucie"].get(S["kraina"], 0)
+            u = udzialy.get(S["ranga"], udzialy.get("zwykly", 0))
+            return max(1, int(koszt * u + 1e-6))
+    return None

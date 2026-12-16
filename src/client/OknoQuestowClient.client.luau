@@ -25,6 +25,12 @@
 	(8 dziennych, 24 cele), w przewijanej liście „Lista” (ScrollingFrame w tym samym miejscu co dawne 6 wierszy) — przy
 	więcej niż 6 wierszach lista się przewija (palcem na telefonie). Kolejność: najpierw do odebrania (CLAIM), potem
 	w toku, na końcu odebrane (DONE).
+
+	16.12.2026 (Karol, D-292, uwagi z gry): bez pigułki TRACKED n/3 i bez napisu „New quests in …” — kafle DAILY i GOALS
+	wypełniają lewą kolumnę; zadania dzienne nie mają TRACK (zmieniają się co dobę — wystarczy wykonać i odebrać), tylko
+	CLAIM / DONE; większy opis zadania (na komputerze do 32 px projektu zamiast 23, na telefonie do 18 pkt zamiast 15).
+	Wykrzyknik: czerwone „!” na kaflu karty, w której coś czeka na odbiór, atrybut gracza Wykrzyknik_Questy (rysuje go
+	src/client/Wykrzykniki.client.luau na zakładce szuflady questów) i „!” nad karczmarzem (punkt „E karczma”).
 ]]
 
 local Players = game:GetService("Players")
@@ -43,7 +49,7 @@ local C = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Q = Kit.Questy
 local new = Rama.new
 
-local WIERSZY = 6 -- tyle wierszy mieści się bez przewijania (wysokość wiersza jak dawniej przy 6 celach)
+local WIERSZY = 5 -- tyle wierszy mieści się bez przewijania (Karol 16.12, D-292: 5 zamiast 6 — miejsce na większy opis)
 local IKONY = { fish = "rbxassetid://140692028894580", gems = Kit.Okna.Sklep.Diament[1] }
 local ZLOTY = Color3.fromRGB(255, 194, 61)
 local SRODEK = Vector2.new(0.5, 0.5)
@@ -58,7 +64,6 @@ local stan: any = nil
 local karta = "dzienne" -- "dzienne" | "osiagniecia"
 local otwarte, czeka = false, false
 local miejsceOtwarcia: Vector3? = nil
-local resetO: number? = nil -- os.clock(), o którym mija doba
 
 local function bindable(name: string): BindableEvent
 	local e = RS:FindFirstChild(name)
@@ -82,23 +87,26 @@ local r = Rama.zbuduj(gui, {
 })
 local panel, P = r.panel, r.P
 
--- lewa kolumna: panel, kafle DAILY / GOALS, TRACKED, czas do nowych questów
+-- lewa kolumna: panel i dwa kafle DAILY / GOALS na całą wysokość (Karol 16.12, D-292: bez TRACKED i licznika doby)
 Rama.plytka(panel, Q.Panel, { Name = "LewaKolumna", Position = P(205, 245), Size = UDim2.fromOffset(300, 680), ZIndex = 3 }, 40, 0.7)
+local KAFEL_H = 310
 local function kafel(nazwa: string, y: number, ikona: any, tekst: string): ImageButton
-	local b = Rama.plytka(panel, Q.ZakladkaNiebieska, { Name = nazwa, Position = P(225, y), Size = UDim2.fromOffset(260, 185), ZIndex = 4 },
+	local b = Rama.plytka(panel, Q.ZakladkaNiebieska, { Name = nazwa, Position = P(225, y), Size = UDim2.fromOffset(260, KAFEL_H), ZIndex = 4 },
 		55, 0.6, "ImageButton")
 	new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = ikona[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
-		Position = UDim2.fromOffset(130, 74), Size = UDim2.fromOffset(112, 112), ZIndex = 5 }, b)
-	Rama.napis(b, tekst, { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromOffset(130, 152), Size = UDim2.fromOffset(208, 44), ZIndex = 5 }, 42, 4)
+		Position = UDim2.fromOffset(130, 128), Size = UDim2.fromOffset(170, 170), ZIndex = 5 }, b)
+	Rama.napis(b, tekst, { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromOffset(130, 258), Size = UDim2.fromOffset(220, 52), ZIndex = 5 }, 48, 4)
 	Rama.sprezyna(b)
+	-- „!”: w tej karcie coś czeka na odbiór (D-292)
+	local znak = new("Frame", { Name = "Wykrzyknik", AnchorPoint = SRODEK, Position = UDim2.fromOffset(232, 30), Size = UDim2.fromOffset(62, 62),
+		BackgroundColor3 = Color3.fromRGB(232, 56, 64), ZIndex = 7, Visible = false }, b)
+	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, znak)
+	new("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 3 }, znak)
+	Rama.napis(znak, "!", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.8, 0.8), ZIndex = 8 }, 44, 2)
 	return b
 end
 local tabDaily = kafel("TabDaily", 265, Q.Slonce, "DAILY")
-local tabGoals = kafel("TabGoals", 470, Q.Puchar, "GOALS")
-local trackedP = C.pigulka(panel, "Biala", { Name = "Tracked", Position = P(225, 690), Size = UDim2.fromOffset(260, 60), ZIndex = 4 })
-local trackedL = Rama.napis(trackedP, "", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.58), ZIndex = 5 }, 30, 3)
-local resetL = Rama.tresc(panel, "", { Name = "Reset", AnchorPoint = SRODEK, Position = P(355, 800), Size = UDim2.fromOffset(270, 34),
-	TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
+local tabGoals = kafel("TabGoals", 265 + KAFEL_H + 20, Q.Puchar, "GOALS")
 local msg = Rama.tresc(panel, "", { Name = "Message", AnchorPoint = SRODEK, Position = P(1122, 968), Size = UDim2.fromOffset(1100, 30), ZIndex = 4 }, 24)
 
 -- wiersze questów (wysokość dopasowana do liczby questów do WIERSZY, dalej stała i lista się przewija)
@@ -155,7 +163,7 @@ end
 -- niż SKALA_TELEFONU, wiersze są wyższe (TEL_WIERSZY na wysokość listy, reszta się przewija), opis może zająć dwa wiersze,
 -- napisy są większe (cel ok. 14 pkt), a przycisk ma co najmniej 44 pkt wysokości.
 local SKALA_TELEFONU = 0.5 -- telefony ok. 0,31–0,36; iPad 9 (0,56) i komputer — układ z makiety
-local TEL_WIERSZY = 3.4
+local TEL_WIERSZY = 2.8 -- D-292: było 3,4 (większy opis)
 local function skalaPanelu(): number
 	local s = panel:FindFirstChildOfClass("UIScale")
 	return if s then s.Scale else 1
@@ -170,9 +178,9 @@ local function maksNapisu(t: TextLabel, px: number)
 	end
 end
 
--- Karol 16.12, noc, telefon: lewa kolumna (kafle DAILY / GOALS, TRACKED n/3, „New quests in …”) miała na telefonie
--- 10–13 pkt. Kolumna ma tam tylko ok. 100 pkt szerokości, więc napisy dostają wyższe pola (granice w punktach ekranu,
--- jak w wierszach), a TRACKED i licznik doby łamią się na dwa wiersze. iPad i komputer — układ z makiety.
+-- Karol 16.12, noc, telefon: napisy kafli DAILY / GOALS miały na telefonie 10–13 pkt. Kolumna ma tam tylko ok. 100 pkt
+-- szerokości, więc napisy dostają wyższe pola (granice w punktach ekranu, jak w wierszach). iPad i komputer — makieta.
+-- (16.12 wieczór, D-292: TRACKED n/3 i licznik doby usunięte.)
 local function ulozKolumne()
 	local tel = naTelefonie()
 	local s = math.max(0.05, skalaPanelu())
@@ -183,30 +191,13 @@ local function ulozKolumne()
 		local l = b:FindFirstChild("Label") :: TextLabel?
 		if l then
 			if tel then
-				l.Position, l.Size = UDim2.fromOffset(130, 156), UDim2.fromOffset(244, math.min(px(19), 60))
-				maksNapisu(l, 18)
+				l.Position, l.Size = UDim2.fromOffset(130, 262), UDim2.fromOffset(250, math.min(px(21), 80))
+				maksNapisu(l, 20)
 			else
-				l.Position, l.Size = UDim2.fromOffset(130, 152), UDim2.fromOffset(208, 44)
-				maksNapisu(l, 42)
+				l.Position, l.Size = UDim2.fromOffset(130, 258), UDim2.fromOffset(220, 52)
+				maksNapisu(l, 48)
 			end
 		end
-	end
-	if tel then
-		local th = math.min(px(42), 125)
-		trackedP.Position, trackedP.Size = P(212, 678), UDim2.fromOffset(286, th)
-		trackedL.Size, trackedL.TextWrapped = UDim2.fromScale(0.88, 0.78), true
-		maksNapisu(trackedL, 17)
-		local rh = math.min(px(36), 110)
-		resetL.Position, resetL.Size = P(355, 678 + th + 9 + rh / 2), UDim2.fromOffset(290, rh)
-		resetL.TextWrapped = true
-		maksNapisu(resetL, 16)
-	else
-		trackedP.Position, trackedP.Size = P(225, 690), UDim2.fromOffset(260, 60)
-		trackedL.Size, trackedL.TextWrapped = UDim2.fromScale(0.86, 0.58), false
-		maksNapisu(trackedL, 30)
-		resetL.Position, resetL.Size = P(355, 800), UDim2.fromOffset(270, 34)
-		resetL.TextWrapped = false
-		maksNapisu(resetL, 26)
 	end
 end
 
@@ -222,12 +213,13 @@ local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 			return pkt / s
 		end
 		w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(math.min(h * 0.62, 112), math.min(h * 0.62, 112))
-		w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.17), UDim2.fromOffset(560, math.min(h * 0.27, px(17)))
+		w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.14), UDim2.fromOffset(560, math.min(h * 0.24, px(17)))
 		maksNapisu(w.nazwa, 17)
 		w.opis.TextWrapped = true
 		w.opis.TextYAlignment = Enum.TextYAlignment.Center
-		w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.5), UDim2.fromOffset(570, math.min(h * 0.36, px(30)))
-		maksNapisu(w.opis, 15)
+		-- D-292: opis większy (do 18 pkt, było 15)
+		w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.49), UDim2.fromOffset(600, math.min(h * 0.44, px(40)))
+		maksNapisu(w.opis, 18)
 		local bh = math.max(14, h * 0.1)
 		w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.79), UDim2.fromOffset(300, bh)
 		w.minWyp.MinSize = Vector2.new(bh, 0)
@@ -241,16 +233,18 @@ local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 		maksNapisu(w.napisPrz, 18)
 		return
 	end
-	w.opis.TextWrapped = false
+	-- D-292 (Karol: „opisy dużo za małe”): TextWrapped = false przy TextScaled zbijał opis do MinTextSize (ok. 5 px na
+	-- ekranie; pomiar w Studio 16.12: TextBounds 6 px bez zawijania, 28 px z zawijaniem) — zawijanie zostaje włączone
+	w.opis.TextWrapped = true
 	maksNapisu(w.nazwa, 36)
-	maksNapisu(w.opis, 23)
+	maksNapisu(w.opis, 32) -- D-292: było 23
 	maksNapisu(w.liczba, 26)
 	maksNapisu(w.nagroda, 44)
 	maksNapisu(w.napisPrz, 36)
 	w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(h * 0.8, h * 0.8)
-	w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.25), UDim2.fromOffset(560, 40)
-	w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.53), UDim2.fromOffset(560, 28)
-	local bh = math.max(14, h * 0.19)
+	w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.2), UDim2.fromOffset(560, 40)
+	w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.48), UDim2.fromOffset(620, 36)
+	local bh = math.max(14, h * 0.16)
 	w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.68), UDim2.fromOffset(330, bh)
 	w.minWyp.MinSize = Vector2.new(bh, 0)
 	w.liczba.Position, w.liczba.Size = UDim2.fromOffset(472, h * 0.68 + bh / 2), UDim2.fromOffset(150, 30)
@@ -313,6 +307,16 @@ local function widoczne(): { any }
 	return w
 end
 
+-- D-292: czy w liście jest zadanie wykonane, a nieodebrane
+local function czekaNaOdbior(lista: { any }?): boolean
+	for _, q in ipairs(lista or {}) do
+		if q.gotowe and not q.odebrane then
+			return true
+		end
+	end
+	return false
+end
+
 local function rysuj()
 	ulozKolumne() -- Karol 16.12, noc, telefon
 	-- wybrana karta żółta, druga niebieska (makieta 25)
@@ -325,7 +329,7 @@ local function rysuj()
 		return
 	end
 	local lista = widoczne()
-	local krok = math.clamp((WY_KONIEC - WY0) / math.max(1, #lista), (WY_KONIEC - WY0) / WIERSZY, 136)
+	local krok = math.clamp((WY_KONIEC - WY0) / math.max(1, #lista), (WY_KONIEC - WY0) / WIERSZY, 140)
 	if naTelefonie() then -- Karol 15.12, telefon: wyższe wiersze, lista się przewija
 		krok = (WY_KONIEC - WY0) / TEL_WIERSZY
 	end
@@ -355,11 +359,17 @@ local function rysuj()
 			C.ustawCzesc(w.przycisk, PRZYCISK[st][1])
 			w.napisPrz.Text = PRZYCISK[st][2]
 			w.przycisk.Active = st ~= "done"
+			-- D-292: zadania dzienne bez TRACK / UNTRACK — w toku bez przycisku, potem CLAIM i DONE
+			w.przycisk.Visible = not (karta == "dzienne" and (st == "track" or st == "untrack"))
 			w.ptaszek.Visible = st == "done"
 			w.napisPrz.Position = if st == "done" then UDim2.fromScale(0.56, 0.46) else UDim2.fromScale(0.5, 0.46)
 		end
 	end
-	trackedL.Text = string.format("TRACKED %d/%d", #stan.sledzone, stan.maks)
+	-- D-292: „!” na kaflu karty, w której coś czeka na odbiór
+	local znakD = tabDaily:FindFirstChild("Wykrzyknik") :: GuiObject
+	local znakG = tabGoals:FindFirstChild("Wykrzyknik") :: GuiObject
+	znakD.Visible = czekaNaOdbior(stan.dzienne)
+	znakG.Visible = czekaNaOdbior(stan.osiagniecia)
 end
 
 -- Karol 15.12, telefon: zmiana skali okna (obrót, inne okno) — układ wierszy od nowa
@@ -374,23 +384,21 @@ do
 	end
 end
 
-local function rysujReset()
-	if karta == "dzienne" and resetO then
-		local s = math.max(0, math.floor(resetO - os.clock()))
-		resetL.Text = string.format("New quests in %d:%02d:%02d", s // 3600, s % 3600 // 60, s % 60)
-	else
-		resetL.Text = ""
+-- D-292: „!” dla HUD (Wykrzykniki.client) i nad tablicą w karczmie — gdy jakieś zadanie czeka na odbiór
+local function ustawWykrzyknik()
+	local jest = stan ~= nil and (czekaNaOdbior(stan.dzienne) or czekaNaOdbior(stan.osiagniecia))
+	if player:GetAttribute("Wykrzyknik_Questy") ~= jest then
+		player:SetAttribute("Wykrzyknik_Questy", jest)
 	end
 end
 
 local function przyjmij(w: any)
 	if type(w) == "table" and w.ok then
 		stan = w
-		resetO = os.clock() + (w.doPolnocy or 0)
 		doSzuflady()
+		ustawWykrzyknik()
 		if otwarte then
 			rysuj()
-			rysujReset()
 		end
 	end
 end
@@ -439,7 +447,6 @@ local function otworz()
 	miejsceOtwarcia = root and root.Position or nil
 	komunikat("")
 	rysuj()
-	rysujReset()
 	r.otworz()
 	zapytaj("stan")
 end
@@ -456,7 +463,6 @@ local function ustawKarte(nazwa: string)
 		listaQ.CanvasPosition = Vector2.zero
 		komunikat("")
 		rysuj()
-		rysujReset()
 	end
 end
 tabDaily.Activated:Connect(function()
@@ -482,14 +488,13 @@ Z.OnClientEvent:Connect(function(co: any, w: any)
 	end
 end)
 
--- pierwszy stan (szuflada po wejściu do gry), licznik doby i odejście od tablicy
+-- pierwszy stan (szuflada po wejściu do gry) i odejście od tablicy
 task.spawn(function()
 	task.wait(2)
 	zapytaj("stan")
 	while true do
 		task.wait(1)
 		if otwarte then
-			rysujReset()
 			local char = player.Character
 			local root = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 			if root and miejsceOtwarcia and (root.Position - miejsceOtwarcia).Magnitude > 16 then
@@ -544,5 +549,53 @@ task.spawn(function()
 	if pp then
 		pp.ActionText = "Quests"
 		pp.ObjectText = "Quest board"
+	end
+end)
+
+-- D-292: czerwone „!” nad karczmarzem (okno questów otwiera E przy nim — MiasteczkoBazarGra/Punkty/„E karczma”), gdy
+-- jakieś zadanie czeka na odbiór (atrybut Wykrzyknik_Questy). Tablica na placu to tylko ozdoba z rankingiem.
+task.spawn(function()
+	local gra = workspace:WaitForChild("MiasteczkoBazarGra", 120)
+	local punkty = gra and gra:WaitForChild("Punkty", 30)
+	local e = punkty and punkty:WaitForChild("E karczma", 60)
+	if not (e and e:IsA("BasePart")) then
+		return
+	end
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "WykrzyknikQuestow"
+	bb.Size = UDim2.fromScale(2.4, 2.4)
+	bb.LightInfluence = 0
+	bb.MaxDistance = 160
+	local kolo = Instance.new("Frame")
+	kolo.Size = UDim2.fromScale(1, 1)
+	kolo.BackgroundColor3 = Color3.fromRGB(232, 56, 64)
+	local rog = Instance.new("UICorner")
+	rog.CornerRadius = UDim.new(0.5, 0)
+	rog.Parent = kolo
+	local obrys = Instance.new("UIStroke")
+	obrys.Color, obrys.Thickness = Color3.new(1, 1, 1), 4
+	obrys.Parent = kolo
+	local znak = Instance.new("TextLabel")
+	znak.BackgroundTransparency = 1
+	znak.Size = UDim2.fromScale(1, 1)
+	znak.Text, znak.TextScaled, znak.TextColor3 = "!", true, Color3.new(1, 1, 1)
+	znak.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+	znak.Parent = kolo
+	kolo.Parent = bb
+	bb.Adornee = e
+	local GORA = 6.5 -- studów nad punktem E (nad głową karczmarza)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, 0)
+	local function pokazZnak()
+		bb.Enabled = player:GetAttribute("Wykrzyknik_Questy") == true
+	end
+	pokazZnak()
+	player:GetAttributeChangedSignal("Wykrzyknik_Questy"):Connect(pokazZnak)
+	bb.Parent = player:WaitForChild("PlayerGui")
+	local t = 0
+	while bb.Parent do -- lekkie podskakiwanie, tylko gdy widać
+		t += task.wait(0.05)
+		if bb.Enabled then
+			bb.StudsOffsetWorldSpace = Vector3.new(0, GORA + math.abs(math.sin(t * 3)) * 0.5, 0)
+		end
 	end
 end)

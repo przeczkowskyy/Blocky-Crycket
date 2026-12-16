@@ -63,7 +63,7 @@ local stany = {}       -- [gracz] = { dane, klasa, tokeny = { [atrybut] = n }, z
 local polaczenia = {}  -- [gracz] = { połączenia zdarzeń }
 local ostatnie = {}
 local liczniki = { LicznikLupow = 0, LicznikUlepszen = 0, LicznikRozbiorek = 0, LicznikOdmow = 0, LicznikKupna = 0,
-	LicznikWygranych = 0 }
+	LicznikWygranych = 0, LicznikSprzedazy = 0 }
 local AKCJE = { widok = true, rozbierz = true, ulepsz = true }
 
 local function dolicz(nazwa)
@@ -697,6 +697,64 @@ local function zalozPrzedmiot(gracz, st, id)
 		nazwa = nazwa }
 end
 
+-- Karol 16.12 (D-292): „dostałem item i nie mogę nic z nim zrobić — sprzedać chcę i nie mogę; nie pokazują się jego
+-- staty”. Przedmiot kowala (np. z łupu walki) sprzedaje się w ekwipunku razem z zapasowymi egzemplarzami za
+-- UDZIAL_SPRZEDAZY ceny sklepu za sztukę (Soup Pot Helmet 60 → 15 Rybek, tyle co zwykły przedmiot kuźni w Lesie).
+-- Nie sprzedaje się: założonego, broni podstawowej (cena 0), w trakcie poradnika. Rybki przez StanGracza
+-- (Sygnaly/Pety „przychod”, źródło „Kuznia” z listy przychodów stanu gracza — kowal to ta sama kuźnia).
+local UDZIAL_SPRZEDAZY = 0.25
+local function cenaSprzedazy(id)
+	local P = D.przedmioty[id]
+	if P == nil or type(P.cena) ~= "number" or P.cena <= 0 then
+		return nil
+	end
+	return math.max(1, math.floor(P.cena * UDZIAL_SPRZEDAZY + 1e-6))
+end
+
+local function sprzedajPrzedmiot(gracz, st, id)
+	local zloto = zlotoGracza(gracz)
+	local P = D.przedmioty[id]
+	if P == nil or P.klasa ~= st.klasa then
+		return { ok = false, powod = "nieznany_przedmiot", zloto = zloto }
+	end
+	if gracz:GetAttribute("PoradnikTrwa") == true then
+		return { ok = false, powod = "poradnik", zloto = zloto, tekst = "Finish the tutorial first" }
+	end
+	if not L.posiada(st.dane, id) then
+		return { ok = false, powod = "nie_masz", zloto = zloto }
+	end
+	if table.find(L.zalozone(D, st.klasa, st.dane, napisStroju(gracz, st.klasa)), id) ~= nil then
+		return { ok = false, powod = "zalozony", zloto = zloto }
+	end
+	local cena = cenaSprzedazy(id)
+	if cena == nil then
+		return { ok = false, powod = "nie_na_sprzedaz", zloto = zloto }
+	end
+	local sztuk = 1 + math.max(0, math.floor(tonumber(st.dane.przedmioty[id].zapas) or 0))
+	local stare = st.dane
+	local w = L.kopia(stare)
+	w.przedmioty[id] = nil
+	if not zapisz(gracz, st, w) then
+		return { ok = false, powod = "blad", zloto = zloto }
+	end
+	local okP, p = wolaj(sygnalStanu("Pety"), "przychod", gracz, { ile = cena * sztuk, zrodlo = "Kuznia",
+		cel = "sprzedaz_kowala" })
+	if not okP or type(p) ~= "table" or p.ok ~= true then
+		if not zapisz(gracz, st, stare) then
+			warn(D.prefiks .. string.format("%s: Rybki za przedmiot kowala nie doszły i nie udało się go przywrócić (%s)",
+				gracz.Name, id))
+		end
+		return { ok = false, powod = "brak_stanu", zloto = zlotoGracza(gracz) }
+	end
+	publikuj(gracz)
+	local q = game:GetService("ServerStorage"):FindFirstChild("QuestPostep")
+	if q and q:IsA("BindableEvent") then
+		q:Fire(gracz, "sprzedaz", 1) -- questy (MERCHANT, D-280)
+	end
+	dolicz("LicznikSprzedazy")
+	return { ok = true, id = id, sztuk = sztuk, zysk = cena * sztuk, zloto = zlotoGracza(gracz) }
+end
+
 local function sklep(polecenie, gracz, id)
 	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") then
 		return { ok = false, powod = "zly_gracz" }
@@ -711,17 +769,24 @@ local function sklep(polecenie, gracz, id)
 	if polecenie == "oferta" then
 		local poziom, zloto = poziomGracza(gracz), zlotoGracza(gracz)
 		local zal = L.zalozone(D, st.klasa, st.dane, napisStroju(gracz, st.klasa))
-		return { ok = true, oferta = L.oferta(D, st.dane, st.klasa, poziom, zloto, zal), zloto = zloto, poziom = poziom,
-			klasa = st.klasa }
+		local oferta = L.oferta(D, st.dane, st.klasa, poziom, zloto, zal)
+		-- Karol 16.12 (D-292): liczby statystyk i cena sprzedaży dla dymka i sprzedaży w ekwipunku (poza L.oferta, żeby
+		-- przypadki wzorcowe logiki zostały bez zmian)
+		for _, o in oferta do
+			o.statyLiczby = L.statystyki(D, o.id, o.ulepszenie or 0)
+			o.cenaSprzedazy = cenaSprzedazy(o.id)
+		end
+		return { ok = true, oferta = oferta, zloto = zloto, poziom = poziom, klasa = st.klasa }
 	end
-	if polecenie ~= "kup" and polecenie ~= "zaloz" then
+	if polecenie ~= "kup" and polecenie ~= "zaloz" and polecenie ~= "sprzedaj" then
 		return { ok = false, powod = "nieznane_polecenie" }
 	end
 	if st.zajety then
 		return { ok = false, powod = "za_szybko", zalozony = false, zloto = zlotoGracza(gracz) }
 	end
 	st.zajety = true
-	local ok, w = pcall(if polecenie == "kup" then kupPrzedmiot else zalozPrzedmiot, gracz, st, id)
+	local ok, w = pcall(if polecenie == "kup" then kupPrzedmiot elseif polecenie == "sprzedaj" then sprzedajPrzedmiot
+		else zalozPrzedmiot, gracz, st, id)
 	st.zajety = false
 	if not ok then
 		warn(D.prefiks .. "błąd sklepu: " .. tostring(w))

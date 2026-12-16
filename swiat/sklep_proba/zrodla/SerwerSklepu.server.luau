@@ -35,7 +35,7 @@ local T = D.teksty
 
 local ostatnie = {}
 local liczniki = { LicznikKupna = 0, LicznikZalozen = 0, LicznikOdmow = 0 }
-local AKCJE = { oferta = true, kup = true, zaloz = true }
+local AKCJE = { oferta = true, kup = true, zaloz = true, sprzedaj = true } -- sprzedaj: Karol 16.12 (D-292), ekwipunek
 
 local function dolicz(nazwa)
 	liczniki[nazwa] += 1
@@ -113,6 +113,20 @@ local function wykonaj(gracz, akcja, id)
 	end
 	if type(id) ~= "string" then
 		return odmowa(gracz, "nieznany_przedmiot", true)
+	end
+	if akcja == "sprzedaj" then
+		-- Karol 16.12 (D-292): sprzedaż przedmiotu kowala z ekwipunku — w dowolnym miejscu (jak sprzedaż kuźni, D-197);
+		-- cenę, posiadanie, założenie i poradnik sprawdza kowal
+		local r = kowal("sprzedaj", gracz, id)
+		if r == nil or r.powod == "brak_stanu" or r.powod == "zly_gracz" then
+			dolicz("LicznikOdmow")
+			return { ok = false, powod = "nieczynny", tekst = T.nieczynny }
+		end
+		if r.ok ~= true then
+			dolicz("LicznikOdmow")
+		end
+		return { ok = r.ok == true, powod = r.powod, id = r.id, sztuk = r.sztuk, zloto = r.zysk or 0, rybki = r.zloto,
+			tekst = r.tekst }
 	end
 	if not przyZbrojmistrzu(gracz) then
 		return odmowa(gracz, "daleko", true)

@@ -547,7 +547,7 @@ local function widok(gracz, st)
 		local n = st.dane.skladniki[Sk.id]
 		if n then
 			table.insert(skladniki, { id = Sk.id, nazwa = Sk.nazwa, ile = n, pozycja = Sk.pozycja, kraina = Sk.kraina,
-				ranga = Sk.ranga })
+				ranga = Sk.ranga, cena = L.cenaSkladnika(D, Sk.id) }) -- cena sztuki przy sprzedaży (Karol 16.12, D-292)
 		end
 	end
 	local szanse = L.szanseZGwarancja(D, L.szanseStale(D, premiaDrzewka(gracz)), L.gwarancja(D, st.dane))
@@ -934,7 +934,8 @@ local function listaUid(uidy)
 		if n > 4 * SP.maksNaRaz then
 			return nil
 		end
-		if type(u) == "string" and #u >= 1 and #u <= 16 then
+		-- Karol 16.12 (D-292): także „skladnik:<id>” (sprzedaż stosu składnika), stąd do 40 znaków
+		if type(u) == "string" and #u >= 1 and #u <= 40 then
 			w[#w + 1] = u
 		end
 	end
