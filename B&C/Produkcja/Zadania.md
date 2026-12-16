@@ -7,6 +7,15 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **D-292: uwagi Karola z gry 16.12 wieczór (40 punktów)** · agent: Karol · #wysoki #gra/bc
+  - walka, wygląd: statystyki i AUTO rozwijane strzałką przy karcie życia, TURN na górze, łup z potwora w podsumowaniu, ciało bossa znika z kluczem;
+  - walka, balans: umiejętności mocniejsze od krytyków, boss Lasu silniejszy od trolla, tarcze czarów słabsze, ognisty enchant inny niż trucizna, dwie umiejętności na manę, ult tylko odblokowany;
+  - poradnik: start przy Królu, bez „IT'S FREE”, Rybki na start i blokada wydawania do końca poradnika, pety bez NEXT, Król wraca po bossie, pasek GOAL;
+  - kuźnia: bez LIKELY, szanse w jednym wierszu, ulepszanie biżuterii u maga, miganie okien przy zmianie zakładki;
+  - pety: przeciąganie zamiast EQUIP, łączenie za Rybki z większym dochodem, wykrzyknik, „bonus coming soon”;
+  - drzewko: korzenie otwarte, przyspieszenie walk później, sloty umiejętności i miejsca na pety później, ostrzejsze grafiki, plan na 12 krain;
+  - karczma i ekwipunek: bez TRACKED, dzienne bez śledzenia, większe opisy, wykrzyknik przy queście do odebrania, nagrody startowe mniejsze, mistrz gier tańszy, sprzedaż materiałów;
+  - świat: łańcuchy bramy znikają, krzaki spod drzwi, płynny przelot kamery, lewitujące drewno, zakryta przestrzeń miasto–las.
 - [x] **D-291: auto-walka i pomijanie za Robuxy, przyspieszenie 1×–4× w drzewku, limit 99 sztuk składnika** (Karol 16.12 po południu) · agent: Karol · #wysoki #gra/bc — ✅ 2026-12-16: w Studio (gry nie publikowaliśmy) — AUTO FIGHT usunięty z drzewka, auto-walka tylko z AUTO PASS, pomijanie walk w krainach tylko z SKIP PASS (obie przepustki bez Game Passa, D-288), heksy BATTLE SPEED x2/x3/x4 (15/20/25 Diamentów) z przełącznikiem tempa i blokadą sesji na serwerze, limit 99 sztuk z „BAG FULL” na karcie wyniku; Play 13/13, telefon 2/2 — [[Auto-walka (D-287)]], sekcja „D-291 w grze”
 - [x] **Ile realnie dają produkty sklepu za Robuxy** (Karol 16.12: „Ile realnie dają te pakiety użytkownikowi”; pytanie 236, optymalizacja D-280) · agent: Karol · #średni #gra/bc — ✅ 2026-12-16: tabela w [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Ile realnie daje każdy produkt (16.12)”; narzędzie `swiat/przejscie_gry/pakiety_sklepu.py`
 - [ ] **Wdrożenie odpowiedzi Karola z 16.12 (D-285–D-289)** · agent: Karol · #wysoki #gra/bc
