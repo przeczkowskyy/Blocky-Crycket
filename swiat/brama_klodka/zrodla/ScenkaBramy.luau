@@ -779,6 +779,68 @@ function S.odtworz(D, b, zamek, opcje)
 		end
 	end)
 
+	-- 5b. Karol 16.12 (D-292): „Animacja kłódki do poprawy. Powinna znikać” — łańcuchy, kłódka i klucz nie leżą
+	-- na ziemi do końca przelotu: chwilę po upadku zapadają się w ziemię, maleją i rozpływają w obłoczkach kurzu
+	-- (przedtem znikały naraz 4 s po przelocie, a w kadrze pożegnania króla leżały na trawie)
+	local ZN = SC.znikanie or { 7.6, 8.5 }
+	local znikajace, obloczki = nil, {}
+	track(ZN[1], ZN[2], function(a)
+		if not znikajace then
+			znikajace = {}
+			local function dodajCzesc(p)
+				if p:IsA("BasePart") and p.Transparency < 1 then
+					table.insert(znikajace, { part = p, cf = p.CFrame, size = p.Size, t0 = p.Transparency })
+				end
+			end
+			for _, p in zamek.folder:GetDescendants() do
+				dodajCzesc(p)
+			end
+			if klucz.model then
+				for _, p in klucz.model:GetDescendants() do
+					dodajCzesc(p)
+				end
+			end
+			for _, c in klucz.czesci do
+				dodajCzesc(c.part)
+			end
+			-- obłoczki kurzu nad miejscami, gdzie leżą łańcuchy (co kilka ogniw, na telefonie mniej)
+			local ile = if Kot.ileCzastek then Kot.ileCzastek(8) else 8
+			local krok = math.max(1, math.floor(#zamek.ogniwa / math.max(1, ile)))
+			for i = 1, #zamek.ogniwa, krok do
+				local poz = zamek.ogniwa[i].part.Position
+				local p = czesc(folder, "Kurz", Vector3.new(0.8, 0.8, 0.8), CFrame.new(poz + Vector3.new(0, 0.3, 0)),
+					Color3.fromRGB(244, 236, 214), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+				p.CastShadow = false
+				p.Transparency = 0.35
+				table.insert(obloczki, { part = p, poz = poz, opoz = (i % 3) * 0.08 })
+			end
+		end
+		local e = a * a * (3 - 2 * a)
+		for _, z in znikajace do
+			if z.part.Parent then
+				z.part.Transparency = z.t0 + (1 - z.t0) * e
+				z.part.Size = z.size * (1 - 0.65 * e)
+				z.part.CFrame = z.cf - Vector3.new(0, 0.45 * e, 0)
+			end
+		end
+		for _, o in obloczki do
+			local q = math.clamp((a - o.opoz) / (1 - o.opoz), 0, 1)
+			local s = 0.8 + 2.6 * (1 - (1 - q) * (1 - q))
+			o.part.Size = Vector3.new(s, s * 0.7, s)
+			o.part.CFrame = CFrame.new(o.poz + Vector3.new(0, 0.3 + 0.9 * q, 0))
+			o.part.Transparency = 0.35 + 0.65 * q
+		end
+		if a >= 1 then
+			for _, z in znikajace do
+				z.part.Transparency = 1
+			end
+			for _, o in obloczki do
+				o.part:Destroy()
+			end
+			obloczki = {}
+		end
+	end)
+
 	-- 6. wrota otwierają się do środka; kamera zbliża się do przejścia
 	raz(SC.wrota[1], function()
 		S.dzwiek(D, "wrota")

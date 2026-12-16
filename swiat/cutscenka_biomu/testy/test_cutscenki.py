@@ -131,7 +131,8 @@ class TestTrasa(unittest.TestCase):
             for x, pg in zip(p, uk["przegrody"]):
                 u = x["x"] - b["_mapa"].X0
                 self.assertTrue(pg["u"][0] - 2 <= u <= pg["u"][1], "%s: przystanek %s poza przegrodą" % (b["id"], x["nazwa"]))
-                self.assertLessEqual(x["predkosc"], PR["zwolnienie_najwyzej_udzial"] * m["przelotowa"], x["nazwa"])
+                # 16.12.2026 (D-292, Karol: przelot szarpie): przy przegrodach bez zwolnień — lot ze stałą prędkością
+                self.assertGreaterEqual(x["predkosc"], 0.9 * m["przelotowa"], x["nazwa"])
                 self.assertLess(x["t"], m["lot"])
 
     def test_2e_start_inkubator_straznik(self):

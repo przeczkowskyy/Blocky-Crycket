@@ -90,13 +90,9 @@ def buduj(s, rnd):
     # --- skrzydła wrót (osobne modele — klient obraca je na zawiasach)
     for sx in (-1, 1):
         _skrzydlo(s, sx)
-    # --- ścieżka za bramą (z = −1…−7, w świecie na wschód do niewidzialnej ściany) i krzaki przy niej
-    with s.cechy(kolizja=False, cien=False):
-        for z, dl, x in ((-2.3, 2.7, 0.0), (-4.7, 2.6, 0.9), (-6.1, 1.7, 1.6)):
-            s.blok("Bruk", (x, 0.08, z), (5.4, 0.16, dl), styl.KAMIEN_C if x else "C9A66A", rot=(0, 4 * x, 0))
-    with s.cechy(kolizja=False):
-        for x, z, d in ((-5.2, -4.4, 3.0), (6.0, -5.6, 2.8)):
-            s.kula("Krzak", (x, d * 0.35, z), d, "lisc_ciemny")
+    # --- za bramą: Karol 16.12 (D-292) — „Krzaki spod drzwi do usunięcia”; płyty bruku za progiem (łaty niebieskie
+    # i beżowe na trawie) też usunięte — ścieżkę od progu do Lasu i zakrycie styku miasto–las daje pakiet
+    # swiat/styk_miasto_las (osobny kontener StykMiastoLas)
     # --- punkt E jak dotąd (teleport do Lasu; po stronie gry: swiat/miasteczko_bazar_gra)
     wspolne.punkt_e(s, NAZWA, "brama_lesna", (0, 6.0), (0, 4.6, 1.2), typ="las", nazwa="Brama Leśna — do Lasu",
                     cel="pas Lasu: Polana Przybycia (swiat/las_pas, punkt przybycia u 14)", kier=(0, 0, 1))

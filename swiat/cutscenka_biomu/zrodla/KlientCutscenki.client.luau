@@ -220,7 +220,7 @@ end
 local PRZEKAZANIE = "PrzelotPoBramie"
 -- 3.12.2026 (rozmowa z przewodnikiem 2.12: jedna płynna scenka bez cięć na czarno): po scence bramy przelot zaczyna się
 -- bez czarnej zasłony — kamera w tyle sekund przelatuje z ujęcia otwartej bramy na początek trasy krainy
-local DOLOT_PO_BRAMIE = 1.1
+local DOLOT_PO_BRAMIE = 1.6 -- 16.12.2026: przejście nakłada się na rozbieg trasy (było 1,1 s dolotu z przystankiem)
 
 local function zajety(biom)
 	if not postacZyje() then
@@ -522,7 +522,7 @@ local function ryknij(s)
 end
 
 local function pomijanieWlaczone()
-	-- domyślnie wyłączone (ustalenie właściciela: przelotu nie da się pominąć); włącza je atrybut kontenera = true
+	-- od 16.12.2026 (D-292) domyślnie włączone (ustawienia: oprawa.pomijanie.domyslnie); wyłącza atrybut kontenera = false
 	return O.pomijanie.wlaczone == true and kontener:GetAttribute(O.pomijanie.atrybut) == true
 end
 
@@ -550,6 +550,11 @@ for _, nazwa in O.pomijanie.klawisze do
 end
 UserInputService.InputBegan:Connect(function(wejscie)
 	if biezaca and KLAWISZE[wejscie.KeyCode] and UserInputService:GetFocusedTextBox() == nil then
+		pomin()
+	end
+	-- 16.12.2026 (D-292): pominięcie także stuknięciem w dowolne miejsce ekranu (od O.pomijanie.od s lotu)
+	if biezaca and (wejscie.UserInputType == Enum.UserInputType.Touch
+		or wejscie.UserInputType == Enum.UserInputType.MouseButton1) then
 		pomin()
 	end
 end)
@@ -636,10 +641,19 @@ local function klatka(s, dt)
 	if k.CameraType ~= Enum.CameraType.Scriptable then
 		k.CameraType = Enum.CameraType.Scriptable
 	end
-	k.CFrame = cf
 	local postoj = math.max(0.1, tr.czas - tr.lot - O.koniec.zaciemnienie)
 	local n = math.clamp((t - tr.lot) / postoj, 0, 1)
-	k.FieldOfView = katEkranu(O.kat - O.straznik.najazd * n * n * (3 - 2 * n))
+	local fov = katEkranu(O.kat - O.straznik.najazd * n * n * (3 - 2 * n))
+	-- 16.12.2026 (D-292, Karol: przelot szarpie): po scence bramy kamera nie dolatuje już do startu trasy i nie staje,
+	-- tylko od pierwszej klatki lotu przechodzi z ujęcia bramy na ruszającą trasę (oba ruchy naraz, bez przystanku)
+	if s.dolotOd and t < DOLOT_PO_BRAMIE then
+		local a = t / DOLOT_PO_BRAMIE
+		local e = a * a * a * (a * (a * 6 - 15) + 10)
+		cf = s.dolotOd:Lerp(cf, e)
+		fov = s.dolotFov + (fov - s.dolotFov) * e
+	end
+	k.CFrame = cf
+	k.FieldOfView = fov
 	-- oprawa
 	ustawPasy(math.clamp(t / O.pasyWjazd, 0, 1))
 	local wp = L.widocznosc(t, O.plansza.od, O.plansza.pelnaOd, O.plansza.pelnaDo, O.plansza.doKiedy)
@@ -672,26 +686,9 @@ end
 local function lot(s)
 	local tr = s.b.trasa
 	if s.poBramie then
-		-- dolot: z ujęcia otwartej bramy płynnie na początek trasy (bez zasłony), potem lot jak zwykle
+		-- przejście z ujęcia otwartej bramy na trasę (bez zasłony) liczy klatka() w pierwszych DOLOT_PO_BRAMIE s lotu
 		local k = workspace.CurrentCamera
-		local px, py, pz = L.krzywa(tr.poz, tr.n, tr.krok, 0)
-		local cx, cy, cz = L.krzywa(tr.patrz, tr.n, tr.krok, 0)
-		local cel = CFrame.lookAt(Vector3.new(px, py, pz), Vector3.new(cx, cy, cz))
-		local od, f0, t0 = k.CFrame, k.FieldOfView, os.clock()
-		while not s.zakonczony and not s.pomin do
-			local a = math.min(1, (os.clock() - t0) / DOLOT_PO_BRAMIE)
-			local e = a * a * (3 - 2 * a)
-			k.CameraType = Enum.CameraType.Scriptable
-			k.CFrame = od:Lerp(cel, e)
-			k.FieldOfView = f0 + (katEkranu(O.kat) - f0) * e
-			if a >= 1 then
-				break
-			end
-			RunService.RenderStepped:Wait()
-		end
-		if s.zakonczony then
-			return
-		end
+		s.dolotOd, s.dolotFov = k.CFrame, k.FieldOfView
 	end
 	s.t0 = os.clock()
 	napisNadtytulu.Text = O.plansza.nadtytul

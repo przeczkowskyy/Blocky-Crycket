@@ -412,11 +412,58 @@ def wezly_biomu(M, U):
     return wezly, uk, pudlo
 
 
+def _profil_drogi(S, T):
+    """Droga s(t) w locie (Karol 16.12, D-292: „nie jest smooth i jest szarpana”): łagodny rozbieg (prędkość rośnie
+    jak smoothstep, więc przyspieszenie zaczyna się i kończy na zerze), stała prędkość przelotowa bez zwolnień przy
+    przegrodach i łagodne hamowanie do zera przed strażnikiem. Zwraca (droga(t), prędkość przelotowa)."""
+    lot, ti, to = T["lot_s"], T["rozbieg_s"], T["hamowanie_s"]
+    vc = S / (lot - 0.5 * ti - 0.5 * to)
+
+    def droga(t):
+        if t <= 0:
+            return 0.0
+        if t >= lot:
+            return S
+        if t < ti:
+            x = t / ti
+            return vc * ti * (x ** 3 - x ** 4 / 2)
+        if t > lot - to:
+            y = (lot - t) / to
+            return S - vc * to * (y ** 3 - y ** 4 / 2)
+        return vc * ti * 0.5 + vc * (t - ti)
+    return droga, vc
+
+
+def _wygladz(punkty, polowa):
+    """Średnia ruchoma (dwa przebiegi okna ±polowa próbek, końce powielone) — patrzenie bez szarpnięć."""
+    n = len(punkty)
+    for _ in range(2):
+        nowe = []
+        for i in range(n):
+            okno = [punkty[min(max(j, 0), n - 1)] for j in range(i - polowa, i + polowa + 1)]
+            nowe.append([sum(x[k] for x in okno) / len(okno) for k in range(3)])
+        punkty = nowe
+    return punkty
+
+
 def _probkuj(wezly, U):
-    """Z węzłów: próbki co krok_s (położenie, cel), czasy przystanków, długość drogi."""
+    """Z węzłów: próbki co krok_s (położenie, cel), czasy przystanków, długość drogi.
+    16.12.2026 (D-292, Karol: przelot szarpie): bez zwolnień przy przegrodach, wysokości węzłów wygładzone w górę
+    (bez bujania góra–dół), a kamera patrzy przed siebie wzdłuż trasy (punkt patrz_przed_st dalej, nisko nad ziemią),
+    z wygładzeniem i płynnym przejściem na strażnika w ostatnich sekundach lotu — wcześniej obracała się na zmianę ku
+    przegrodom po lewej i prawej."""
     T = U["trasa"]
-    poz = [w["poz"] for w in wezly]
-    patrz = [w["patrz"] for w in wezly]
+    # węzeł inkubatora stoi 12–15 st za startem i 10 st wyżej albo niżej — na pełnej prędkości robił ostry garb;
+    # inkubator widać z patrzenia startu (węzeł startu patrzy na niego), więc trasa go omija
+    wezly = [w for w in wezly if w["rola"] != "inkubator"]
+    poz = [list(w["poz"]) for w in wezly]
+    # wysokości: tylko w górę (odstęp od brył zostaje), sąsiednie węzły bez skoków
+    for _ in range(4):
+        for i in range(1, len(poz) - 1):
+            if wezly[i]["staly"]:
+                continue
+            sr = (poz[i - 1][1] + 2 * poz[i][1] + poz[i + 1][1]) / 4.0
+            poz[i][1] = max(poz[i][1], min(sr, T["wysokosc_maks_st"]))
     n = len(wezly)
     NA_ODCINEK = 80
     qs, ss = [0.0], [0.0]
@@ -428,41 +475,9 @@ def _probkuj(wezly, U):
         qs.append(q)
         poprzedni = p
     S = ss[-1]
-    garby = []
-    for i, w in enumerate(wezly):
-        if w["zwolnienie"] > 0:
-            garby.append((ss[i * NA_ODCINEK] + w["dalej"], w["szer"], w["zwolnienie"], w))
-
-    def mnoznik(s):
-        m0 = T["rozbieg"]["udzial"]
-        m = math.sqrt(m0 * m0 + (1 - m0 * m0) * min(1.0, s / T["rozbieg"]["droga_st"]))
-        m = min(m, math.sqrt(max(0.0, min(1.0, (S - s) / T["hamowanie_st"]))))
-        for srodek, szer, glebia, _w in garby:
-            m *= 1 - glebia * _garb((s - srodek) / szer)
-        return m
-
-    # czas wzdłuż drogi przy prędkości jednostkowej: t(s) = ∫ ds / mnoznik(s); koniec (hamowanie do zera) analitycznie
-    DS = 0.2
-    kroki = int(math.floor((S - 0.02) / DS))
-    s_tab, t_tab = [0.0], [0.0]
-    for i in range(kroki):
-        s_tab.append((i + 1) * DS)
-        if i == 0 and T["rozbieg"]["udzial"] <= 0:
-            t_tab.append(2 * math.sqrt(T["rozbieg"]["droga_st"] * DS))   # start z miejsca: ∫ ds / √(s / droga)
-        else:
-            t_tab.append(t_tab[-1] + DS / mnoznik((i + 0.5) * DS))
-    reszta = S - s_tab[-1]
-    s_tab.append(S)
-    t_tab.append(t_tab[-1] + 2 * math.sqrt(T["hamowanie_st"] * reszta))
-    predkosc = t_tab[-1] / T["lot_s"]                      # prędkość przelotowa (st/s), przy której lot trwa lot_s
-    t_tab = [t / predkosc for t in t_tab]
-
-    def droga(t):
-        if t >= t_tab[-1]:
-            return S
-        i = bisect.bisect_right(t_tab, t) - 1
-        f = (t - t_tab[i]) / (t_tab[i + 1] - t_tab[i])
-        return s_tab[i] + f * (s_tab[i + 1] - s_tab[i])
+    przystanki_w = [(ss[i * NA_ODCINEK] + w["dalej"], w) for i, w in enumerate(wezly)
+                    if w["rola"] in ("przegroda", "leze")]
+    droga, predkosc = _profil_drogi(S, T)
 
     def parametr(s):
         i = min(bisect.bisect_right(ss, s) - 1, len(ss) - 2)
@@ -470,20 +485,52 @@ def _probkuj(wezly, U):
         return qs[i] + (qs[i + 1] - qs[i]) * ((s - ss[i]) / d if d > 0 else 0.0)
 
     def czas(s):
-        i = min(bisect.bisect_right(s_tab, s) - 1, len(s_tab) - 2)
-        return t_tab[i] + (t_tab[i + 1] - t_tab[i]) * (s - s_tab[i]) / (s_tab[i + 1] - s_tab[i])
+        lo, hi = 0.0, T["lot_s"]
+        for _ in range(60):
+            sr = (lo + hi) / 2
+            if droga(sr) < s:
+                lo = sr
+            else:
+                hi = sr
+        return hi
+
+    def punkt(s):
+        return krzywa_wezlow(poz, parametr(min(max(s, 0.0), S)))
 
     krok = T["krok_s"]
-    razem = T["lot_s"] + T["postoj_s"]
+    lot = T["lot_s"]
+    razem = lot + T["postoj_s"]
     ile = int(round(razem / krok)) + 1
-    tab_poz, tab_patrz = [], []
+    cel_konca = list(wezly[-1]["patrz"])
+    W = T["patrz_na_straznika_s"]
+    tab_p, tab_c = [], []
     for j in range(ile):
-        q = parametr(droga(j * krok))
-        tab_poz += [round(x, 3) for x in krzywa_wezlow(poz, q)]
-        tab_patrz += [round(x, 3) for x in krzywa_wezlow(patrz, q)]
-    przystanki = [{"t": round(czas(min(srodek, S)), 2), "nazwa": w["nazwa"], "rola": w["rola"]}
-                  for srodek, _szer, _g, w in garby]
-    return {"krok": krok, "czas": round(razem, 2), "lot": T["lot_s"], "n": ile, "poz": tab_poz, "patrz": tab_patrz,
+        t = j * krok
+        s = droga(min(t, lot))
+        p = punkt(s)
+        przed = punkt(s + T["patrz_przed_st"])
+        przod = [przed[0], T["patrz_y_st"], przed[2]]
+        w = min(max((t - (lot - W)) / W, 0.0), 1.0)
+        w = w * w * (3 - 2 * w)
+        tab_p.append(p)
+        tab_c.append([przod[k] + (cel_konca[k] - przod[k]) * w for k in range(3)])
+    # początek: pierwsze ujęcie patrzy tam, gdzie węzeł startu (inkubator przed graczem), i w rozbiegu przechodzi
+    # na patrzenie przed siebie
+    c0 = list(wezly[0]["patrz"])
+    for j in range(ile):
+        t = j * krok
+        if t >= T["rozbieg_s"]:
+            break
+        w = t / T["rozbieg_s"]
+        w = w * w * (3 - 2 * w)
+        tab_c[j] = [c0[k] + (tab_c[j][k] - c0[k]) * w for k in range(3)]
+    tab_c = _wygladz(tab_c, max(1, int(round(T["patrz_wygladzenie_s"] / krok / 2))))
+    tab_poz, tab_patrz = [], []
+    for p, c in zip(tab_p, tab_c):
+        tab_poz += [round(x, 3) for x in p]
+        tab_patrz += [round(x, 3) for x in c]
+    przystanki = [{"t": round(czas(min(s, S)), 2), "nazwa": w["nazwa"], "rola": w["rola"]} for s, w in przystanki_w]
+    return {"krok": krok, "czas": round(razem, 2), "lot": lot, "n": ile, "poz": tab_poz, "patrz": tab_patrz,
             "dlugosc": round(S, 1), "przelotowa": round(predkosc, 1), "przystanki": przystanki}
 
 

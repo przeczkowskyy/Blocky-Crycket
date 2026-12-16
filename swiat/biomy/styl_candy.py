@@ -360,8 +360,15 @@ def zastosuj(cz, biom, S=None, naruszenia=None):
                 c[11] = kol
                 wrocily += 1
             wynik.append(c)
-        P.czesci[:] = wynik
-    for c in P.czesci:                                  # najmniejszy rozmiar części w mapach krain 0,05 st (kontrola)
+        # Karol 16.12 (D-292): „Rzeczy lewitują w powietrzu po wejściu do krainy - drewa”. Klatka lampionu
+        # (detale.lampiony: pręty i opaska, inna grupa niż latarnia) zostawała, gdy latarnia wypadła — wisiała bez słupa.
+        hosty = [c for c in wynik if c[14] in ("Lampion", "Latarnia światło")]
+        for c in [c for c in wynik if c[14] in ("Lampion pręt", "Lampion opaska") and id(c) not in dawne]:
+            if not any(abs(h[2] - c[2]) < 1.6 and abs(h[4] - c[4]) < 1.6 and abs(h[3] - c[3]) < 0.6 for h in hosty):
+                do_usuniecia.add(id(c))
+                wypadly[c[14]] += 1
+        P.czesci[:] = [c for c in wynik if not (c[14] in ("Lampion pręt", "Lampion opaska") and id(c) in do_usuniecia)]
+    for c in P.czesci:                                 # najmniejszy rozmiar części w mapach krain 0,05 st (kontrola)
         if "/Candy/" in P.grupy[c[1]] and min(c[8:11]) < 0.05:
             c[8:11] = [max(0.05, v) for v in c[8:11]]
     nowe_grupy = collections.Counter(P.grupy[c[1]].split("/Candy/")[1] for c in P.czesci if "/Candy/" in P.grupy[c[1]])

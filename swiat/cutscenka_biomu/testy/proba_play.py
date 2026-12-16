@@ -17,7 +17,8 @@ zawsze i sprawdza powrót do Edit). Trwa ok. 3 minut.
   C05 po cutscence: kamera Custom, W przesuwa postać, kotwica i blokada zdjęte, HUD, podpowiedzi E i lista graczy
       jak przed cutscenką
   C06 drugie wejście do lasu: cutscenki nie ma (licznik bez zmian), pamięć na graczu (atrybut)
-  C07 Bagno: domyślnie (Pomijanie = false) przycisku nie ma i Spacja niczego nie kończy; po włączeniu przełącznika
+  C07 Bagno: atrybut Pomijanie jak w ustawieniach (od 16.12 true; przy false przycisku nie ma i Spacja niczego
+      nie kończy); po włączeniu przełącznika
       przycisk jest, a Spacja kończy cutscenkę od razu — wszystko wraca, serwer liczy pominięcie
   C08 Dżungla: pełna cutscenka z pomiarem czasu klatki (miarodajny tylko, gdy okno Studio jest na wierzchu)
   C09 zrzuty kluczowych kadrów do swiat/cutscenka_biomu/klatki/ (bez nazwy konta i listy graczy)
@@ -386,11 +387,15 @@ def main():
             log("wejście do Bagna:", wejdz("bagno"))
             kl, po = czekaj(lambda k: k["stan"]["trwa"] and k["stan"]["trwa"]["lot"]
                             and k["stan"]["trwa"]["t"] >= U["oprawa"]["pomijanie"]["od_s"] + 0.6, 14)
-            bez_przycisku = not kl["ekran"]["pomin"]["widoczny"]
-            sp.klawisz("Space")
-            time.sleep(1.2)
-            kl = klient()
-            nie_pominieta = bool(kl["stan"]["trwa"]) and not kl["stan"]["trwa"]["pomin"]
+            dom_cfg = bool(U["oprawa"]["pomijanie"].get("domyslnie", False))
+            if dom_cfg:    # 16.12.2026 (Karol, D-292): pomijanie domyślnie włączone — przycisk od razu, bez próby „nie kończy”
+                bez_przycisku, nie_pominieta = True, True
+            else:
+                bez_przycisku = not kl["ekran"]["pomin"]["widoczny"]
+                sp.klawisz("Space")
+                time.sleep(1.2)
+                kl = klient()
+                nie_pominieta = bool(kl["stan"]["trwa"]) and not kl["stan"]["trwa"]["pomin"]
             sp.luau(wstaw(SERWER_PRZELACZNIK, KONTENER=kont, ATRYBUT=atr, WARTOSC="true"), "Server")
             kl, _ = czekaj(lambda k: not k["stan"]["trwa"] or k["ekran"]["pomin"]["widoczny"], 5)
             przycisk = kl["ekran"]["pomin"]
@@ -401,7 +406,7 @@ def main():
             kl, st = klient(), serwer()
             g = gracz_serwera(st)
             o = kl["stan"]["ostatnia"] or {}
-            ok = (domyslnie is False and bez_przycisku and nie_pominieta
+            ok = (domyslnie is dom_cfg and bez_przycisku and nie_pominieta
                   and o.get("pominieta") is True and o.get("czas", 99) < 9 and kl["stan"]["kamera"] == "Custom"
                   and st["atrybuty"].get("LicznikPominiec") == (pom0 or 0) + 1 and not g["zakotwiczony"]
                   and not g["blokadaWalki"] and kl["gui"] == przed_gui and przycisk["widoczny"]

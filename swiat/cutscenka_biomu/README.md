@@ -44,8 +44,9 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
   `workspace.CutscenkaBiomu.Sygnaly.SterowanieCutscenki:Invoke("odtworz", nazwaGracza, "las")`.
   Inne polecenia uchwytu: `"stan"`, `"gracz"`, `"zapomnij"` (cutscenka zagra przy następnym wejściu), `"oznacz"`,
   `"przerwij"`.
-- **Przełącznik pomijania:** atrybut kontenera `Pomijanie`, domyślnie `false`; wartość ustawiona w Edit przechodzi
-  na odbudowany kontener.
+- **Przełącznik pomijania:** atrybut kontenera `Pomijanie`; od 16.12.2026 domyślnie `true` (`ustawienia.json` →
+  `pomijanie.domyslnie`, w Studio ustawione) — po 1 s lotu przelot kończy przycisk, Spacja, **stuknięcie ekranu
+  albo klik**; wartość ustawiona w Edit przechodzi na odbudowany kontener.
 - **Przelot zaraz po otwarciu bramy (od 1.12.2026, Karol na sesji 30.11: jedna sekwencja):** scenki bram
   (`swiat/bramy_krain` po strażniku, Brama Leśna po scence króla — `KotScenki.przelot` w `swiat/brama_klodka`) zostawiają
   kamerę na ostatnim ujęciu z atrybutem kamery `PrzelotPoBramie` = id krainy i wysyłają `"zamow"` (id krainy). Serwer
@@ -61,20 +62,29 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
 start 12 st za plecami gracza → inkubator → wejście każdej przegrody (na zmianę po lewej i prawej, 7 st od osi) →
 wejście areny → ujęcie strażnika (węzeł leża stoi 26 st przed środkiem strefy rzadkiego potwora). Wysokość węzła to
 najniższa z listy z odstępem 6 st od brył mapy; gdy krzywa wejdzie bliżej niż 5 st od bryły, sąsiednie węzły idą
-w górę i trasa liczy się od nowa (po obejrzeniu kadrów 18.11: przy 2,8 st liść olbrzym zasłaniał pół kadru). Prędkość: start z miejsca,
-zwolnienie nad każdą przegrodą, hamowanie do zera przed strażnikiem. Klient gra próbki co 0,1 s połączone
-jednostajną krzywą Catmull-Rom (ciągła prędkość).
+w górę i trasa liczy się od nowa (po obejrzeniu kadrów 18.11: przy 2,8 st liść olbrzym zasłaniał pół kadru).
 
-| Biom | Droga | Czas | Prędkość przelotowa / przy przegrodach | Przyspieszenie | Obrót | Odstęp od brył | Wysokość |
+**Od 16.12.2026 (Karol po grze, D-292: „Animacja kamery przez biom w 100% do zmiany. Nie jest smooth i jest
+szarpana”):** lot krótszy i bez szarpnięć — stała prędkość przelotowa (bez zwolnień nad przegrodami), łagodny rozbieg
+1,0 s i hamowanie 1,7 s (profil czasu z ciągłym przyspieszeniem), boki węzłów ±3 st zamiast ±7, wysokości węzłów
+wygładzone tylko w górę, bez węzła inkubatora w torze (robił garb), wzrok 42 st przed kamerą po wygładzonej drodze
+(nie skacze między zagrodami) i płynne przejście na strażnika w ostatnich 2,6 s. Dolot spod bramy (1,6 s) przechodzi
+w trasę bez zatrzymania (smootherstep pozycji i FOV liczony w każdej klatce `RenderStepped`). Klient dalej gra
+próbki co 0,1 s połączone jednostajną krzywą Catmull-Rom.
+
+| Biom | Droga | Czas (lot + strażnik) | Prędkość przelotowa (przy przegrodach tyle samo) | Przyspieszenie | Obrót | Odstęp od brył | Wysokość |
 |---|---|---|---|---|---|---|---|
-| Las | 360 st | 11,2 s | 68 / 27–31 st/s | do 138 st/s² | do 51°/s | 6,27 st (pień Bramy Pniaków) | 7,2–34,0 st |
-| Bagno | 349 st | 11,2 s | 67 / 27–30 st/s | do 132 st/s² | do 50°/s | 7,89 st (kładka) | 8,3–15,4 st |
-| Dżungla | 352 st | 11,2 s | 67 / 27–30 st/s | do 132 st/s² | do 47°/s | 6,28 st (liść olbrzym) | 8,9–21,0 st |
+| Las | 350 st | 8,2 s (5,8 + 2,4) | 79 st/s | do 121 st/s² | do 27°/s (było 51) | 5,41 st (czapa Bramy Pniaków) | 7,2–28,0 st |
+| Bagno | 344 st | 8,2 s (5,8 + 2,4) | 77 st/s | do 119 st/s² | do 21°/s (było 50) | 5,09 st (sznurek chorągiewek) | 8,3–15,5 st |
+| Dżungla | 343 st | 8,2 s (5,8 + 2,4) | 77 st/s | do 118 st/s² | do 45°/s (było 47) | 5,77 st (liść olbrzym) | 8,9–19,3 st |
 
-Przystanki (czas najwolniejszego miejsca): las — Zagroda Slime'ów 1,7 s, Lasek Muchomorowy 3,2 s, Wilcze Zarośla
-4,6 s, Leże Trolla 6,2 s; Bagno — Rechotne Oczka 1,7 s, Bulgotne Trzęsawisko 3,2 s, Kłapiące Kępy 4,6 s, Leże
-Ropuchy 6,2 s; Dżungla — Polana Zwijogonów 1,7 s, Kwietnik Gębokwiatów 3,2 s, Gaj Kokosów 4,6 s, Ruiny Pancernika
-6,3 s. Strażnik na końcu zajmuje 74–80% wysokości kadru między pasami (16:9, 667 × 375, 844 × 390).
+Do 16.12.2026 (dla porównania): start z miejsca, zwolnienie nad każdą przegrodą (68 → 27–31 st/s), hamowanie do
+zera przed strażnikiem, 11,2 s.
+
+Przejście nad przegrodą (od 16.12 bez zwolnienia, 77–79 st/s): las — Zagroda Slime'ów 1,3 s, Lasek Muchomorowy
+2,2 s, Wilcze Zarośla 3,0 s, Leże Trolla 4,0 s; Bagno — Rechotne Oczka 1,3 s, Bulgotne Trzęsawisko 2,2 s, Kłapiące
+Kępy 3,0 s, Leże Ropuchy 4,0 s; Dżungla — Polana Zwijogonów 1,3 s, Kwietnik Gębokwiatów 2,2 s, Gaj Kokosów 3,0 s,
+Ruiny Pancernika 4,0 s. Strażnik na końcu zajmuje 74–80% wysokości kadru między pasami (16:9, 667 × 375, 844 × 390).
 Podglądy z góry i z boku: `podglady/trasa_las.jpg`, `trasa_bagno.jpg`, `trasa_dzungla.jpg`.
 
 ## Haczyk w pakiecie lasu-pasa (jedyna zmiana poza tym pakietem)
