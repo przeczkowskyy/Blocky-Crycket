@@ -1,0 +1,19 @@
+{
+ "id": "r-20261216-105007-7e87",
+ "tytul": "Kuźnia D-285: sety Rare, poziomy zbroi, sakwa 1/2/4, koło ocen — drabina przed i po",
+ "opis_md": "**D-285 — część danych wdrożona w Studio (gry nie wydaliśmy).** Na planszy: drabina kuźni przed zmianą i po niej.\n\n**Co się zmieniło**\n- **Zbroje mają poziom broni z tego samego setu:** Bagno 11 / 13 / 15 (epickie 18), Dżungla 21 / 23 / 25 (epickie 28). Dotąd trzy zbroje krainy miały jeden poziom, więc składnik niczego w nich nie zmieniał.\n- **Jeden set Rare na klasę w każdej krainie:**\n  - Las: Giermek, Uczeń (Apprentice), Tropiciel (Tracker);\n  - Bagno i Dżungla: najwyższy zwykły set danej klasy.\n- **Rzut Rare w kuźni trafia w set Rare** (litera „R” na planszy). Gdy klasa nie ma w krainie przedmiotu Rare albo gracz ma za niski poziom, wypada zwykły przedmiot, ale w rzadkości Rare. Okno kuźni i Index pokazują ramkę Rare.\n- **Uczeń i Tropiciel (pytanie 228 a):** 10 części zbroi jest w puli kuźni. 21 przedmiotów startowych Index ukrywa, dopóki gracz ich nie ma.\n- **Sakwa biżuterii:** krainy losują się z wagami Las 1, Bagno 2, Dżungla 4.\n- **Koło ocen łagodniej do A:** F 95, D 88, C 76, B 62, A 45, S 22, SS 12 %. Zmieniłem tylko liczby w danych; okno i serwer ulepszeń Pawła zostały bez zmian (w porozumieniu).\n- **Premie setów Rare (robocze):** +7 / +4 % w Lesie, +8 / +5 % na Bagnie, +9 / +6 % w Dżungli.\n\n**Symulacja (ta sama co przy D-283)**\n- Tempo gry prawie bez zmian: pierwszy Legendary po ok. 85–87 walkach.\n- W Lesie najwyższy zwykły przedmiot (poziom 7) wypada w 6–9 % wykuć. Dotąd przedmiot poziomu 10 był praktycznie nieosiągalny.\n\n**Próby**\n- Testy: kuźnia 23/23, kowal 39/39, biżuteria 27/27, stroje 31/31.\n- Play:\n  - kuźnia 14/14;\n  - stroje bez błędów;\n  - kowal 2 błędy. Walka w Studio odrzucała w tym czasie przeciwników — to równoległa praca nad walką, nie te dane.\n\n**Uwaga:** zwykłe sety 11 i 13 różnią się na razie tylko wymaganym poziomem, bo statystyki przedmiotu nie rosną z poziomem. Set Rare jest mocniejszy dzięki rzadkości. Statystyki według poziomu — przy optymalizacji.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T10:50:07+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md",
+   "etykieta": "Notatka D-283/D-285"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
