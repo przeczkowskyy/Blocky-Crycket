@@ -2,21 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T11:34:18+01:00",
- "prace": [
-  {
-   "id": "straznik-gaju-zbroja2",
-   "tytul": "Straznik Gaju: zbroja od nowa, wierniej ikonie",
-   "stan": "w_toku",
-   "start": "2026-12-16T11:34:18+01:00",
-   "koniec_szacowany": "2026-12-16T13:34:18+01:00",
-   "aktualizacja": "2026-12-16T11:34:18+01:00",
-   "obszary": [
-    "model:las_legenda_straznik",
-    "swiat/postacie/zbroje_gladkie_las_legendy.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-16T12:13:49+01:00",
+ "prace": []
 }
