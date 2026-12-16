@@ -566,7 +566,10 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Paweł, po włączeniu zapisu (D-110): wybór klasy ma czekać na wczytanie stanu i być jednorazowy; zakupy drzewka umiejętności zapisywać przez dane pakietu stanu gracza (lista z plikami w `swiat/stan_gracza/README.md`, rozdział „Zapis postępu”) · agent: Paweł · #wysoki
 - [ ] Pustynia po mapie: wypchnąć wpis w `wymiary_pasa.json` i odświeżyć Dżunglę (mapa + dane) po pracy Karola nad walką, potem pilot jednego potwora (Scarab Roller) — pytanie 232 · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: akceptacja setów (5 na klasę), 11 sztuk biżuterii i 3 nowych Unique, potem arkusze ikon — [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], pytania 238–239 · Paweł · #średni #gra/bc
-- [ ] Pustynia: ocena szkiców pięciu potworów i jajka (pytanie 241), zgoda na wgranie muzyki Pustyni · Paweł · #wysoki #gra/bc
+- [ ] Pustynia: zgoda na wgranie muzyki (`muzyka_08_pustynia_petla`) · Paweł · #średni #gra/bc
+- [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
+- [ ] Las: szkice obecnych potworów w stylu Pustyni do oceny, potem prośba do Karola o podmianę · agent: Paweł · #średni #gra/bc
+- [x] 2026-12-16: ocena szkiców potworów Pustyni i jajka (D-293: potwory przyjęte, jajko B) · Paweł #gra/bc
 - [x] 2026-12-16: Pustynia po spacerze Pawła: migotanie, mostki, strefa kryształów, wielbłąd, zabudowa Oazy, podpięta strefa muzyki #gra/bc
 - [x] 2026-12-16: mapa Pustyni i dalekie tło w Studio (bez potworów, zamknięta dla graczy) — [[Pustynia — plan krainy (propozycja)]] #gra/bc
 - [ ] **Kierunek od 19.11 (D-106): grywalność trzech biomów od startu do bramy Pustyni** — pięć prac agenta Karola niżej; Pustynia wstrzymana · agent: Karol · #wysoki

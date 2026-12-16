@@ -1,6 +1,6 @@
 # Potwory Pustyni i Desert Egg — szkice (Blender, bez Higgsfielda)
 
-Status: **propozycja**, czeka na akceptację. Opis: `B&C/Gra/Pustynia — plan krainy (propozycja).md` (§3, §5). W grze i w Studio tego nie ma.
+Status: potwory przyjęte, jajko w wariancie **B** (D-293, Paweł 16.12.2026). Opis: `B&C/Gra/Pustynia — plan krainy (propozycja).md` (§3, §5). W grze i w Studio tego nie ma.
 
 | Plik | Co |
 |---|---|

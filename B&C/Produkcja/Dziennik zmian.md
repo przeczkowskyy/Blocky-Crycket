@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Pawła (D-293: potwory Pustyni i jajko B)
+- **Paweł (czat):** „jajo B, potwory w porządku, a weź mi pokaż, jak by wyglądały takie dla Lasu przebudowane pod ten styl, ewentualnie potem poprosimy Karola o zmianę”.
+- **Zapisane:** D-293, odpowiedź w [[Pytania otwarte]] 241, [[Zadania]]. Szkice potworów Lasu w toku (sam podgląd, gra bez zmian).
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: pety przeciąganiem, MERGE za Rybki, „!”, premia peta z miejsca 2)
 - **Karol (uwagi z gry, D-292):** „Pety zamiast przycisku EQUIP mają się dać przeciągać tak samo jak bronie”. „Mergowanie petów powinno kosztować”, ma dawać lepsze Rybki na sekundę, a gdy można łączyć, ma być wykrzyknik. Na zrzucie w TEAM BONUS było „Acorny: bonus coming soon”.
 - **W grze (Studio, bez publikacji):**

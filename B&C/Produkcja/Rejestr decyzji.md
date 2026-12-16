@@ -1969,3 +1969,11 @@ Gra: bc
 - **Ekwipunek:** materiały i każdy przedmiot w plecaku da się sprzedać i obejrzeć.
 - **Świat:** łańcuchy i kłódka bramy znikają po otwarciu; bez krzaków pod drzwiami; płynny przelot kamery przez krainę; nic nie lewituje; przestrzeń między miastem a lasem zakryta. Mistrz gier tańszy.
 - **Uwaga agenta (D-114), zgoda z dwiema poprawkami:** (1) poradnik od Króla — Król ma stać w kadrze przy wejściu z wykrzyknikiem i strzałką, żeby nikt go nie ominął; (2) pety przeciąganiem — na telefonie zostaje też stuknięcie (stuknij peta, potem miejsce), jak w ekwipunku broni. Łączenie petów za Rybki to dobry wydatek na Rybki, których dziś gracz kończy grę z dwiema trzecimi niewydanych. Zmienię zdanie o poradniku, jeśli w próbach gracze odchodzą od Króla bez rozmowy.
+
+### D-293 Pustynia: styl pięciu potworów przyjęty, jajko w wariancie B „Pyramid Tiles”
+✅ zatwierdzona · styl / Pustynia / potwory / pety · 2026-12-16 · źródło: Paweł na czacie z agentem 16.12 wieczorem · zdecydował: Paweł 2026-12-16
+Gra: bc
+- Paweł: „jajo B, potwory w porządku”.
+- **Potwory:** Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx i Hourglass Guardian zostają w stylu ze szkiców (`swiat/pustynia_potwory/podglad/przeciwnicy.jpg`): miękkie bryły, duże oczy, żywe kolory.
+- **Jajko:** wariant B „Pyramid Tiles” — kolorowe piramidki z turkusową fugą i złotym słońcem.
+- Nie obejmuje: kolejności krain (konflikt z D-106, pytanie 232) ani zmiany potworów Lasu. Paweł chce najpierw zobaczyć szkice Lasu w tym stylu; o podmianę poprosimy Karola.

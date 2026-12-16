@@ -2583,4 +2583,5 @@ Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zmien
 Gra: bc
 
 Szczegóły: plansze `swiat/pustynia_potwory/podglad/` (`przeciwnicy.jpg`, `porownanie.jpg`, `jajko.jpg`), 0 kredytów. Zdanie agenta (D-114): potwory (a) z odchudzeniem (6,4–10,2 tys. trójkątów wobec 3–5,5 tys. w Dżungli), bo krainy już przeszły na Candy Sky; do poprawy Sandwhirl (wygląda jak lody, nie wir). Jajko A, bo najszybciej mówi „pustynia”. Zmienię zdanie, jeśli obok starych potworów w grze różnica będzie razić — wtedy (b).
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-16): „jajo B, potwory w porządku” — potwory (a), jajko B.
+Rozstrzyga: D-293
