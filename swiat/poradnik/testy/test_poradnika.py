@@ -6,7 +6,8 @@
    wywołania); przebieg wszystkich kroków po kolei;
 3. źródła Luau: parsują się, strażnik Studio, bez zakazanych wywołań, bez liczb świata i numerów kont, cudze instancje
    tylko czytane (SetAttribute tylko na kontenerze i graczu), Luau budowy zwraca tylko „konto ustawione: tak/nie”;
-4. styki z innymi pakietami (tylko odczyt plików): bony = źródła i cele wydatków kuźni, jajek i biżuterii; dar ze źródła
+4. styki z innymi pakietami (tylko odczyt plików): wydatki kroków = źródła i cele wydatków kuźni, jajek i biżuterii
+   (D-292: blokada „poradnik” w stanie gracza, Rybki na start = ceny z ustawień pakietów); dar ze źródła
    „Poradnik” w stanie gracza; atrybuty bramy i wskazówek; nazwy instancji i napisy okien Pawła, przyciski HUD;
 5. wydanie (od 15.12.2026, D-280): pakiet na liście wydania (tools/publikacja_bc.json) z haczykami prób, zbuduj.py
    --sucho i --sucho --publikacja przechodzą, w wersji do wydania bez numeru konta; kuźnia daje wydawalny sygnał
@@ -355,13 +356,14 @@ class TestZrodel(unittest.TestCase):
 
 
 class TestStykow(unittest.TestCase):
-    def test_4a_bony_to_wydatki_innych_pakietow(self):
+    def test_4a_wydatki_krokow_to_wydatki_innych_pakietow(self):
         stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "DaneStanu.luau")
         kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "DaneKuzni.luau")
         biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "DaneBizuterii.luau")
         pety = czytaj(REPO, "swiat", "pety_proba", "zrodla", "SerwerPetow.server.luau")
         for k, e in D["etapy"].items():
-            b = e.get("bon")
+            self.assertNotIn("bon", e, k)  # D-292: nic za darmo
+            b = e.get("wydatek")
             if not b:
                 continue
             self.assertIn('"%s"' % b["zrodlo"], stan, k)
@@ -371,7 +373,48 @@ class TestStykow(unittest.TestCase):
         self.assertIn('celWydatku = "sakwa"', biz)
         self.assertIn("zrodlo = D.kontener, cel = j.id", pety)
         self.assertIn('"Poradnik"', stan)  # dar Diamentów: źródło nagród stanu gracza
-        self.assertIn('polecenie == "bon"', czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau"))
+        ss = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau")
+        self.assertIn('polecenie == "poradnik"', ss)
+        serw = bez_komentarzy(czytaj(ZR, SERWER))
+        self.assertIn('"poradnik", gracz, { wolno = wolno }', serw)
+        self.assertIn('"poradnik", gracz, nil', serw)
+        self.assertNotIn('"bon"', serw)
+        # dymek odmowy: ten sam atrybut gracza w stanie gracza i w poradniku
+        dst = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "DaneStanu.luau")
+        self.assertIn('atrybut_odmowy = "%s"' % D["odmowa"]["atrybut"], dst)
+        for rodzaj in ("wydatek", "sprzedaz"):
+            self.assertIn(rodzaj, D["teksty"]["odmowa"])
+
+    def test_4a2_rybki_na_start_to_ceny_krokow(self):
+        # D-292 (Karol 16.12: „Gracz dostaje na start tyle Rybek, ile wymagają kroki poradnika”) — ceny pierwszej krainy
+        kuz = json.loads(czytaj(REPO, "swiat", "kuznia", "ustawienia.json"))
+        biz = json.loads(czytaj(REPO, "swiat", "bizuteria", "ustawienia.json"))
+        pet = json.loads(czytaj(REPO, "swiat", "pety_proba", "ustawienia.json"))
+        R = D["rybki"]
+        N = R["na_start"]
+        self.assertEqual(N["kowal"], kuz["koszty"]["wykucie"]["las"])
+        self.assertEqual(N["mag"], kuz["koszty"]["zaklecie"]["las"])
+        self.assertEqual(N["ulepszenie"], R["proby_ulepszenia"] * kuz["oceny"]["kosztRolki"]["las"])
+        self.assertEqual(N["bizuteria"], biz["krainy"][D["etapy"]["bizuteria"]["wydatek"]["maks_sakwa"]]["cena"])
+        jajko = [j for j in pet["jajka"] if j["id"] == D["etapy"]["jajko"]["wydatek"]["cel"]][0]
+        self.assertEqual(jajko["cena"]["tryb"], "stala")
+        self.assertEqual(N["jajko"], jajko["cena"]["stala"])
+        self.assertEqual(N["mistrz"], 0)  # pierwszy rzut darmowy z zasad mistrza gier (DARMOWY_CO), nie poradnika
+        self.assertIn("DARMOWY_CO", czytaj(REPO, "src", "server", "MistrzGier.server.luau"))
+        # każdy krok z wydatkiem ma swoją pozycję w Rybkach na start
+        for k, e in D["etapy"].items():
+            if e.get("wydatek"):
+                self.assertIn(k, N, k)
+        self.assertEqual(R["po_kroku"], D["kroki"][0])
+        serw = bez_komentarzy(czytaj(ZR, SERWER))
+        self.assertIn("w.st.dary.rybki", serw)
+        self.assertIn('"nagroda", { rybki = suma }', serw)
+        kl = czytaj(ZR, KLIENT)
+        self.assertIn("T.rybki_tytul", kl)
+        for t in ("za_darmo", "dalej", "rozumiem"):
+            self.assertNotIn(t, D["teksty"], t)
+        tekst = json.dumps(D["teksty"]) + json.dumps(D["okna"])
+        self.assertNotIn("FREE", tekst.upper().replace("FREEZ", ""))
 
     def test_4b_atrybuty_kontenerow_i_sygnaly(self):
         kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "SerwerKuzni.server.luau")
@@ -403,7 +446,7 @@ class TestStykow(unittest.TestCase):
         self.assertIn('rzadkosc = "%s"' % D["samo"]["sztuka"]["rzadkosc"], dbiz)
         pety = czytaj(REPO, "swiat", "pety_proba", "zrodla", "SerwerPetow.server.luau")
         self.assertIn('if polecenie == "%s" then' % D["pety"]["kup"], pety)
-        self.assertIn('"%s"' % D["etapy"]["jajko"]["bon"]["cel"], czytaj(REPO, "swiat", "pety_proba", "zrodla", "DanePetow.luau")
+        self.assertIn('"%s"' % D["etapy"]["jajko"]["wydatek"]["cel"], czytaj(REPO, "swiat", "pety_proba", "zrodla", "DanePetow.luau")
                       if os.path.exists(os.path.join(REPO, "swiat", "pety_proba", "zrodla", "DanePetow.luau")) else pety)
         self.assertIn('local ATR_PORADNIKA = "%s"' % D["atrybuty"]["trwa"], kuz)
         self.assertIn("pierwszaBron and D.przedmioty[e.id].slot == SLOT_BRONI", kuz)
@@ -428,7 +471,7 @@ class TestStykow(unittest.TestCase):
             self.assertIn("%s = " % pole, q, pole)
         mg = czytaj(REPO, "src", "server", "MistrzGier.server.luau")
         self.assertIn('SetAttribute("%s"' % D["etapy"]["mistrz"]["koniec"]["atrybut"], mg)
-        b = D["etapy"]["mistrz"]["bon"]
+        b = D["etapy"]["mistrz"]["wydatek"]
         self.assertIn('zrodlo = "%s", cel = "%s"' % (b["zrodlo"], b["cel"]), mg)
         self.assertIn('D.kuznia.sygnal', serw)
         kow = json.loads(czytaj(REPO, "swiat", "kowal_proba", "ustawienia.json"))

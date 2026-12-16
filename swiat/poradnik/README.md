@@ -17,13 +17,30 @@ w wydaniu ten atrybut jest zakazany).
 przedmioty, misje i pety właśnie na nim zdobywa.” Przycisku SKIP TUTORIAL i okna potwierdzenia nie ma, a serwer nie
 przyjmuje pominięcia od klienta (zdarzenie `pomin` jest pomijane).
 
+**Nic za darmo (D-292, Karol 16.12.2026):** „W poradniku jednak nic nie powinno być za darmo”. Bonu nie ma — każdy
+wydatek kroku idzie po pełnej cenie z Rybek, które król daje raz na profil po pierwszej rozmowie (`rybki.na_start`:
+wykucie 100 + ulepszenie 3 × 15 + zaklęcie 150 + sakwa 120 + jajko leśne 300 + rzut mistrza 0 = **715**; wyskok
+„+715 FISH”; `test_4a2` pilnuje zgodności z cenami w ustawieniach kuźni, biżuterii i petów). Do końca poradnika
+**blokada w stanie gracza** (`SterowanieSerwera "poradnik"`, `{ wolno = { { zrodlo, cel, maks? } } }` przy każdym
+wejściu w krok, `nil` na końcu): wolno wydać Rybki tylko na akcję bieżącego kroku (sakwa najwyżej cena jednej sakwy),
+sprzedaż przedmiotów, biżuterii i petów zablokowana, bez kary za przegraną. Odmowę widać w dymku („Finish the tutorial
+first!” / „You can sell after the tutorial!” — atrybut gracza `PoradnikOdmowa`). Koło ocen: po 3 pudłach krok
+ulepszenia i tak idzie dalej (`rybki.proby_ulepszenia`). Napisy FREE / „IT'S FREE” usunięte.
+
+**Start dopiero przy królu (D-292):** na starcie poradnik nie przenosi gracza pod króla (stał w zasięgu scenki bramy,
+więc scenka ruszała sama) — tylko obraca postać przodem do króla (`skok.krol_obrot`, bez zasłony); „!” nad królem,
+linijka celu „TALK TO THE KING”. **Plansza petów idzie sama** (D-292): bez NEXT, pasek czasu karty; karta EQUIP
+przechodzi po założeniu peta (`plansza_auto`), najwyżej po 25 s. **Król przy portalu** (D-292, `KrolPortalu.client.luau`,
+osobny skrypt w kontenerze — zostaje po końcu poradnika): gracz z Forest Gem (`GemLasu`) i zamkniętym portalem widzi
+króla przy gnieździe z „!” i dymkiem „Put the Forest Gem here!”; po włożeniu gemu król się żegna i znika.
+
 **Ciche zabezpieczenie (uwaga agenta w D-282):** serwer liczy czas w grze w bieżącym kroku (`sek` w profilu, zapis co
 30 s — ponowne wejście nie zeruje licznika). Krok, który przez `samo.limit_s` (330 s; walka ze slime'em 450 s) się nie
 kończy, kończy serwer: najpierw dar kroku, potem zwykłe zdarzenie końca kroku. Dary: **kowal** — broń klasy w ręku
 (kuźnia, `Sygnaly/Poradnik "bron"`: broń już w ręku → nic; wykuta broń w plecaku → zakłada; inaczej wykucie broni
-pierwszej krainy ze składników daru, za darmo z bonem kroku), **biżuteria** — sztuka jak z sakwy (`Bizuteria/Sygnaly/Dar`,
-losowa „common”, kraina las), **jajko** — pet z jajka kroku (`PetyProba/Sygnaly/SterowanieSerwera "kup"`, za darmo
-z bonem). Pozostałe kroki przechodzą dalej bez daru (ulepszenie, zaklęcie i rzut to losowania bez gwarancji; składniki
+pierwszej krainy ze składników daru, za Rybki ze startu), **biżuteria** — sztuka jak z sakwy (`Bizuteria/Sygnaly/Dar`,
+losowa „common”, kraina las), **jajko** — pet z jajka kroku (`PetyProba/Sygnaly/SterowanieSerwera "kup"`, pełna cena
+z Rybek ze startu). Pozostałe kroki przechodzą dalej bez daru (ulepszenie, zaklęcie i rzut to losowania bez gwarancji; składniki
 po slime'ie i Diamenty drzewka daje samo wejście w następny krok). Dary biżuterii i jajka raz na profil (`dary`),
 broń — kuźnia nic nie robi przy broni w ręku. Pomiar lejka: profil `samo` (kroki zakończone same), atrybut gracza
 `PoradnikSamo` (ostatni taki krok), liczniki kontenera `Samoczynnych` i `OstatnieSamo` („krok:wynik”). Gracz nie widzi
@@ -42,7 +59,8 @@ a wykuta broń zakłada się sama (`zalozonoSamo` w odpowiedzi; klient okna kuź
 ## Kroki (jedna mechanika: `dane.py` → `etapy`)
 
 krol → slime → kowal → ulepszenie → mag → bizuteria → jajko → zagroda → drzewko → karczmarz → mistrz → koniec. Każdy
-krok ma w danych: cel w świecie, bon na darmowy wydatek (`swiat/stan_gracza`, `SterowanieSerwera "bon"`), dar, nazwane
+krok ma w danych: cel w świecie, jedyny dozwolony wydatek (`wydatek`; blokada `swiat/stan_gracza`, `SterowanieSerwera
+"poradnik"`), dar, nazwane
 przygotowanie, warunek końca (atrybut gracza, atrybut kontenera, walka, pakiet profilu, klient), radę po kroku
 i haczyk „potem”. Strzałki w oknach Pawła to reguły w `okna.wskazowki` (pierwsza pasująca wygrywa; otwarte okno bez
 reguły → strzałka na X albo LEAVE).
@@ -50,11 +68,13 @@ reguły → strzałka na X albo LEAVE).
 Druga runda (14.12.2026, po próbie Karola):
 - **karczmarz** — tablica questów Pawła (`OknoQuestow`): strzałka na CLAIM (gdy daily „STUDENT” po drzewku jest gotowy)
   albo TRACK; koniec, gdy zmieni się lista śledzonych albo odebranych w pakiecie profilu `questy`;
-- **mistrz** — mistrz gier (`MistrzGier3D`): strzałka na ROLL, bon na rzut (źródło `MistrzGier`); koniec = ruch pionka
+- **mistrz** — mistrz gier (`MistrzGier3D`): strzałka na ROLL, dozwolony wydatek na rzut (źródło `MistrzGier`; pierwszy
+  rzut i tak darmowy z zasad mistrza); koniec = ruch pionka
   (`MistrzPole`, bez liczenia nil → 1 przy pierwszym otwarciu planszy);
 - **przeniesienie zamiast chodzenia** (`D.skok`): po kroku klient czeka na spokój (bez scenek, okien, wyskoków), ściemnia
   ekran, serwer stawia postać na stoisku następnego celu przodem do niego (`RequestStreamAroundAsync`, `PivotTo`), kamera
-  staje za plecami. Krok „krol”: tylko gdy król jest dalej niż 25 st; po wygranej ze slime'em — z powrotem do kowala;
+  staje za plecami. Krok „krol”: tylko obrót przodem do króla, gdy jest dalej niż 25 st (D-292); po wygranej ze slime'em
+  — z powrotem do kowala;
 - **pierwsza broń** (haczyk `potem: pierwsza_bron`): po pierwszym wykuciu broń klasy w ręku — od 15.12 robi to sama
   kuźnia (slot broni i samo założenie, dla wszystkich); poradnik pokazuje wyskok „WEAPON EQUIPPED!”. Łup kowala z walk
   wstrzymany na czas poradnika (`swiat/kowal_proba` → `lup.wstrzymanie_atrybut`).
@@ -82,8 +102,9 @@ kroku do próby zabezpieczenia) i `Sygnaly/SterowanieProbyKlienta` (klient: `sta
 | Plik | Co to jest |
 |---|---|
 | `dane.py` | ustawienia (kroki, etapy, teksty EN, reguły strzałek, wygląd) + położenia ze znaczników miasteczka → `zrodla/DanePoradnika.luau` |
-| `logika_poradnika.py` | lustro `zrodla/LogikaPoradnika.luau` (kto dostaje poradnik, profil, przejścia, bony, warunki końca) |
-| `zrodla/SerwerPoradnika.server.luau` | serwer: start dla konta, krok w profilu, bony i dar, warunki końca, składniki po slime'ie, pierwsza broń, przeniesienie do celu |
+| `logika_poradnika.py` | lustro `zrodla/LogikaPoradnika.luau` (kto dostaje poradnik, profil, przejścia, wydatki kroków, warunki końca) |
+| `zrodla/SerwerPoradnika.server.luau` | serwer: start dla konta, krok w profilu, blokada wydatków i Rybki na start, dar, warunki końca, składniki po slime'ie, pierwsza broń, przeniesienie do celu |
+| `zrodla/KrolPortalu.client.luau` | klient: król przy gnieździe portalu po pierwszym bossie (D-292) |
 | `zrodla/KlientPoradnika.client.luau` | klient: linijka celu, strzałki w świecie / przy krawędzi / w oknach, król przy celach, plansza petów, wyskoki, zasłona przejścia, pożegnanie |
 | `zbuduj.py` | budowa w Studio: `--sucho`, `--skrypty`, `--od-nowa`, `--bez-od-nowa`, `--usun`, `--publikacja` |
 | `testy/test_poradnika.py` | testy offline (dane, logika w luau_mini, źródła, styki z innymi pakietami, wydanie) |

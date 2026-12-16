@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c44e6b06ffc7).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót cb6b44376450).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -66,7 +66,7 @@ return {
 		},
 		kowal = {
 			cel = "kowal",
-			bon = {
+			wydatek = {
 				zrodlo = "Kuznia",
 				cel = "wykucie",
 			},
@@ -81,7 +81,7 @@ return {
 		},
 		ulepszenie = {
 			cel = "kowal",
-			bon = {
+			wydatek = {
 				zrodlo = "Kuznia",
 				cel = "ulepszenie",
 			},
@@ -97,7 +97,7 @@ return {
 		},
 		mag = {
 			cel = "mag",
-			bon = {
+			wydatek = {
 				zrodlo = "Kuznia",
 				cel = "zaklecie",
 			},
@@ -111,7 +111,7 @@ return {
 		},
 		bizuteria = {
 			cel = "mag",
-			bon = {
+			wydatek = {
 				zrodlo = "Bizuteria",
 				cel = "sakwa",
 				maks_sakwa = "las",
@@ -126,7 +126,7 @@ return {
 		},
 		jajko = {
 			cel = "jajko",
-			bon = {
+			wydatek = {
 				zrodlo = "PetyProba",
 				cel = "jajko_lesne",
 			},
@@ -160,14 +160,14 @@ return {
 			koniec = {
 				rodzaj = "pakiet",
 				pakiet = "questy",
-				pola = { "sledzone" },
+				pola = { "sledzone", "odebrane" },
 				zdarzenie = "quest",
 			},
 			rada = "questy",
 		},
 		mistrz = {
 			cel = "mistrz",
-			bon = {
+			wydatek = {
 				zrodlo = "MistrzGier",
 				cel = "rzut",
 			},
@@ -190,6 +190,7 @@ return {
 	skok = {
 		min_odl = 9.0,
 		krol_min = 25.0,
+		krol_obrot = true,
 		krol_od_bramy = 45.0,
 		krol_przed = 8.0,
 		ciemno_s = 0.22,
@@ -264,10 +265,21 @@ return {
 	},
 	drzewko = {
 		dane = "SkillTreeData",
-		koszt = "ROOT_COST",
-		wezel_startowy = "_Root",
+		koszt = "TUTORIAL_COST",
+		wezel_startowy = "Player_Str1",
 	},
-	bon_s = 1800,
+	rybki = {
+		na_start = {
+			kowal = 100,
+			ulepszenie = 45,
+			mag = 150,
+			bizuteria = 120,
+			jajko = 300,
+			mistrz = 0,
+		},
+		po_kroku = "krol",
+		proby_ulepszenia = 3,
+	},
 	samo = {
 		limit_s = 330,
 		limity = {
@@ -348,6 +360,31 @@ return {
 		wita_z = 16.0,
 		widac_z = 400.0,
 	},
+	odmowa = {
+		atrybut = "PoradnikOdmowa",
+		kolor = "E2453C",
+		s = 2.6,
+	},
+	plansza_auto = {
+		pet = "PetAktywny",
+		pet2 = "PetAktywny2",
+		w_zagrodzie = "PetyWZagrodzie",
+		po_ruchu_s = 1.6,
+	},
+	krol_portalu = {
+		kontener = "TeleportChmury",
+		dane = "Dane",
+		bok = 6.5,
+		przod = 2.0,
+		widac_z = 260.0,
+		mowi_z = 45.0,
+		wita_z = 14.0,
+		pozegnanie_s = 3.6,
+		teksty = {
+			czeka = "Put the Forest Gem here!",
+			gotowe = "The portal is open. Well done, hero!",
+		},
+	},
 	teksty = {
 		cel = {
 			krol = "Talk to the King",
@@ -365,7 +402,7 @@ return {
 			koniec = "Say goodbye to the King",
 		},
 		znacznik = {
-			krol = "KING",
+			krol = "!",
 			krol_klucz = "GATE",
 			slime = "LV 1",
 			kowal = "BLACKSMITH",
@@ -380,11 +417,10 @@ return {
 			blisko_jajko = "HATCH IT!",
 		},
 		krok = "STEP %d/%d",
-		za_darmo = "FREE",
 		krol_mowi = {
-			kowal = "Forge your first item here. It's on me!",
+			kowal = "Forge your first item here!",
 			ulepszenie = "Now make it stronger. Spin the wheel!",
-			mag = "The Wizard will enchant your weapon. Free!",
+			mag = "The Wizard will enchant your weapon!",
 			bizuteria = "Jewelry gives bonuses too. Open a pouch!",
 			jajko = "Hatch this egg. A friend for the road!",
 			zagroda = "Your pets live here. Let me show you!",
@@ -395,6 +431,12 @@ return {
 		},
 		nagroda_tytul = "+%d SLIME GOO",
 		nagroda_opis = "Take it to the Blacksmith!",
+		rybki_tytul = "+%d FISH",
+		rybki_opis = "A gift from the King for your first items!",
+		odmowa = {
+			wydatek = "Finish the tutorial first!",
+			sprzedaz = "You can sell after the tutorial!",
+		},
 		rady = {
 			bizuteria = {
 				tytul = "NEW JEWELRY!",
@@ -417,19 +459,22 @@ return {
 			{
 				tytul = "PETS HELP YOU",
 				tekst = "Your pet follows you and gives a bonus in every fight.",
+				s = 5.0,
 			},
 			{
 				tytul = "EQUIP",
-				tekst = "Open PETS, tap a pet and press EQUIP.",
+				tekst = "Open PETS and drag a pet to EQUIPPED. It follows you!",
+				s = 7.0,
+				po = "zalozenie",
+				maks_s = 25.0,
 			},
 			{
-				tytul = "UNEQUIP",
-				tekst = "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!",
+				tytul = "PET PEN",
+				tekst = "Pets left in the Pen catch fish for you!",
+				s = 6.0,
 			},
 		},
 		zamknij = "CLOSE",
-		dalej = "NEXT",
-		rozumiem = "GOT IT!",
 		koniec = "TUTORIAL COMPLETE!",
 		koniec_opis = "Now it's up to you.",
 	},
@@ -477,7 +522,7 @@ return {
 					szukaj = {
 						nazwa = "Forge",
 					},
-					napis = "PRESS FORGE! IT'S FREE",
+					napis = "PRESS FORGE!",
 					dymek = "lewo",
 				},
 			},
@@ -507,7 +552,7 @@ return {
 					szukaj = {
 						nazwa = "Upgrade",
 					},
-					napis = "PRESS UPGRADE! IT'S FREE",
+					napis = "PRESS UPGRADE!",
 				},
 			},
 			mag = {
@@ -534,7 +579,7 @@ return {
 					szukaj = {
 						nazwa = "Enchant",
 					},
-					napis = "PRESS ENCHANT! IT'S FREE",
+					napis = "PRESS ENCHANT!",
 				},
 			},
 			bizuteria = {
@@ -552,29 +597,31 @@ return {
 					szukaj = {
 						nazwa = "X1",
 					},
-					napis = "OPEN ONE! IT'S FREE",
+					napis = "OPEN ONE!",
 				},
 			},
 			zagroda = {
 				{
 					okno = "OknoPetow",
-					plansza = { 2, 3 },
+					plansza = { 2, 2 },
+					warunek = "tekst_widoczny",
+					tekst = "EQUIPPED 0/2",
 					szukaj = {
-						sciezka = "Panel/Card/EquipButton",
+						sciezka = "Panel/Backpack/Pet01",
 					},
-					napis = "EQUIP / UNEQUIP",
+					napis = "DRAG TO EQUIPPED",
 				},
 				{
 					okno = "OknoPetow",
 					plansza = { 2, 3 },
 					szukaj = {
-						sciezka = "Panel/Backpack/Pet01",
+						nazwa = "Equipped",
 					},
-					napis = "TAP YOUR PET",
+					napis = "YOUR PET FOLLOWS YOU",
 				},
 				{
 					okno = "",
-					plansza = { 2, 3 },
+					plansza = { 2, 2 },
 					szukaj = {
 						hud = "Pets",
 					},
@@ -585,10 +632,17 @@ return {
 				{
 					okno = "SkillTree",
 					szukaj = {
-						koncowka = "_Root",
+						koncowka = "_Str1",
 						dziecko = "Hit",
 					},
 					napis = "HOLD TO UNLOCK",
+				},
+				{
+					okno = "SkillTree",
+					szukaj = {
+						nazwa = "TabPlayer",
+					},
+					napis = "OPEN PLAYER",
 				},
 				{
 					okno = "",
@@ -608,19 +662,17 @@ return {
 				},
 				{
 					okno = "OknoQuestow",
-					warunek = "tekst_widoczny",
-					tekst = "TRACKED 3/3",
-					szukaj = {
-						tekst = "UNTRACK",
-					},
-					napis = "UNTRACK ONE",
-				},
-				{
-					okno = "OknoQuestow",
 					szukaj = {
 						tekst = "TRACK",
 					},
 					napis = "TRACK A QUEST",
+				},
+				{
+					okno = "OknoQuestow",
+					szukaj = {
+						nazwa = "TabGoals",
+					},
+					napis = "OPEN GOALS",
 				},
 			},
 			mistrz = {
@@ -629,7 +681,7 @@ return {
 					szukaj = {
 						nazwa = "RollButton",
 					},
-					napis = "ROLL! IT'S FREE",
+					napis = "ROLL THE DICE!",
 				},
 			},
 		},
@@ -1839,7 +1891,7 @@ return {
 			w = 1,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "krol" },
 			w = false,
 		},
@@ -1849,7 +1901,7 @@ return {
 			w = 2,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "slime" },
 			w = false,
 		},
@@ -1859,7 +1911,7 @@ return {
 			w = 3,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "kowal" },
 			w = {
 				zrodlo = "Kuznia",
@@ -1872,7 +1924,7 @@ return {
 			w = 4,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "ulepszenie" },
 			w = {
 				zrodlo = "Kuznia",
@@ -1885,7 +1937,7 @@ return {
 			w = 5,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "mag" },
 			w = {
 				zrodlo = "Kuznia",
@@ -1898,7 +1950,7 @@ return {
 			w = 6,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "bizuteria" },
 			w = {
 				zrodlo = "Bizuteria",
@@ -1911,7 +1963,7 @@ return {
 			w = 7,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "jajko" },
 			w = {
 				zrodlo = "PetyProba",
@@ -1924,7 +1976,7 @@ return {
 			w = 8,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "zagroda" },
 			w = false,
 		},
@@ -1934,7 +1986,7 @@ return {
 			w = 9,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "drzewko" },
 			w = false,
 		},
@@ -1944,7 +1996,7 @@ return {
 			w = 10,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "karczmarz" },
 			w = false,
 		},
@@ -1954,7 +2006,7 @@ return {
 			w = 11,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "mistrz" },
 			w = {
 				zrodlo = "MistrzGier",
@@ -1967,7 +2019,7 @@ return {
 			w = 0,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "koniec" },
 			w = false,
 		},
@@ -1977,7 +2029,7 @@ return {
 			w = 0,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "gotowe" },
 			w = false,
 		},
@@ -1987,7 +2039,7 @@ return {
 			w = 0,
 		},
 		{
-			f = "bon",
+			f = "wydatek",
 			a = { "nie_ma" },
 			w = false,
 		},
@@ -2194,9 +2246,9 @@ return {
 						x = false,
 					},
 				},
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=d_jajka,d_walki",
+			w = "sledzone=d_jajka,d_walki;odebrane=d_drzewko",
 		},
 		{
 			f = "podpisPakietu",
@@ -2207,9 +2259,9 @@ return {
 						d_drzewko = true,
 					},
 				},
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=d_jajka,d_walki",
+			w = "sledzone=d_jajka,d_walki;odebrane=d_drzewko",
 		},
 		{
 			f = "podpisPakietu",
@@ -2217,34 +2269,34 @@ return {
 				{
 					sledzone = {  },
 				},
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=",
+			w = "sledzone=;odebrane=",
 		},
 		{
 			f = "podpisPakietu",
 			a = {
 				{
 				},
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=",
+			w = "sledzone=;odebrane=",
 		},
 		{
 			f = "podpisPakietu",
 			a = {
 				"x",
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=",
+			w = "sledzone=;odebrane=",
 		},
 		{
 			f = "podpisPakietu",
 			a = {
 				nil,
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=",
+			w = "sledzone=;odebrane=",
 		},
 		{
 			f = "podpisPakietu",
@@ -2253,9 +2305,9 @@ return {
 					sledzone = { "d_kostka", 5 },
 					odebrane = {  },
 				},
-				{ "sledzone" },
+				{ "sledzone", "odebrane" },
 			},
-			w = "sledzone=d_kostka",
+			w = "sledzone=d_kostka;odebrane=",
 		},
 		{
 			f = "koniecZmiany",
@@ -2375,5 +2427,5 @@ return {
 			w = true,
 		},
 	},
-	skrot = "c44e6b06ffc7",
+	skrot = "cb6b44376450",
 }

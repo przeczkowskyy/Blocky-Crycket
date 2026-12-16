@@ -10,12 +10,14 @@ ustawia na kontenerze Workspace/Poradnik atrybut PoradnikWProbie = true (poradni
 go zdejmuje. Gracz idzie za strzałkami poradnika: w oknach klika dokładnie przycisk, który wskazuje strzałka (środek
 z haczyka klienta). Do celów kroków poradnik sam przenosi postać (druga runda 14.12.2026) — próba to sprawdza i nie
 przestawia gracza (poza slime'em, do którego gracz idzie sam). Nazwy kont w zapisanych wynikach są maskowane.
-Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P01b przeniesienie do króla · P02 scenka króla ze
-zdaniem o kotce, brama · P03 slime (strzałka, walka, +6 składników) · P04 kowal (przeniesienie, wykucie za 0 Rybek,
-pierwsza broń w ręku) · P05 ulepszenie oceny · P06 mag (przeniesienie) · P07 biżuteria · P08 jajko (przeniesienie) ·
-P09 zagroda (przeniesienie, plansza, okno petów) · P10 drzewko (dar Diamentów, węzeł) · P11 karczmarz (przeniesienie,
-quest) · P12 mistrz gier (przeniesienie, rzut za 0 Rybek) · P13 pożegnanie, profil (koniec), wskazówki wracają ·
-P14 konsola bez błędów poradnika.
+Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P01b obrót do króla bez przeniesienia, scenka nie
+rusza sama (D-292) · P02 scenka króla ze zdaniem o kotce, brama (gracz podchodzi) · P02b dar Rybek na kroki (D-292) ·
+P03 slime (strzałka, walka, +6 składników) · P04 kowal (przeniesienie, wykucie za pełną cenę, pierwsza broń w ręku) ·
+P04b blokada poradnika (wydatek spoza kroku odrzucony, dymek odmowy) · P05 ulepszenie oceny (rolki po 15) · P06 mag
+(przeniesienie, pełna cena) · P07 biżuteria (cena sakwy) · P08 jajko (przeniesienie, cena jajka) · P09 zagroda
+(przeniesienie, plansza idzie sama, okno petów) · P10 drzewko (dar Diamentów, węzeł) · P11 karczmarz (przeniesienie,
+quest) · P12 mistrz gier (przeniesienie, rzut) · P13 pożegnanie, profil (koniec), wskazówki wracają · P14 konsola bez
+błędów poradnika · P19 król przy gnieździe portalu po zdobyciu Forest Gem (D-292).
 Po --do <krok> (D-280, 15.12.2026): --ponownie — P15 ponowne wejście w połowie (haczyk "ponownie": pamięć serwera od zera,
 krok i dary z profilu; ten sam krok, bez drugiego daru składników) · --samo (D-282: poradnik obowiązkowy, bez SKIP
 TUTORIAL) — P16–P16c ciche zabezpieczenie kroków kowala, biżuterii i jajka (czas kroku haczykiem „czas”, dar kroku),
@@ -64,6 +66,11 @@ KOD = {
                              'local SG = workspace:FindFirstChild("StanGracza") w.bonow = SG and SG:GetAttribute("LicznikBonow") '
                              'w.wydatek = SG and SG:GetAttribute("OstatniWydatek") return H:JSONEncode(w)'),
     "klient": H + PK + 'return H:JSONEncode(P and P.Sygnaly.SterowanieProbyKlienta:Invoke("stan") or { brak = true })',
+    # D-292: wydatek spoza bieżącego kroku (zaklęcie w kroku kowala) — blokada poradnika ma go odrzucić
+    "wydatek_obcy": H + GR + ('local SG = workspace:FindFirstChild("StanGracza") '
+                              'local r = SG.Sygnaly.WydajZloto:Invoke(gracz, { ile = 150, zrodlo = "Kuznia", cel = "zaklecie" }) or {} '
+                              'return H:JSONEncode({ ok = r.ok, powod = r.powod, odmowa = gracz:GetAttribute("PoradnikOdmowa"), '
+                              'zloto = gracz:GetAttribute("Gold") })'),
     "wskazowki": H + ('local W = workspace:FindFirstChild("WskazowkiGry") local ok, s = pcall(function() '
                       'return W.Sygnaly.SterowanieKlienta:Invoke("stan") end) '
                       'return H:JSONEncode(if ok and s then { widoczne = s.widoczne, ukryte = s.ukryte } else { brak = true })'),
@@ -153,6 +160,14 @@ KOD = {
                                     'start = P:GetAttribute("OstatniStart") })'),
     "okno_miejsca": 'game:GetService("ReplicatedStorage"):WaitForChild("OknoMiejsca"):Fire("%s") return "ok"',
 }
+# D-292 (Karol 16.12.2026: „nic za darmo”): ceny kroków = Rybki na start z dane.py (rybki.na_start), rolka koła ocen
+if PAKIET not in sys.path:
+    sys.path.insert(0, PAKIET)
+import dane as _DANE  # noqa: E402
+_R = _DANE.USTAWIENIA["rybki"]
+PROBY_ULEPSZENIA = _R["proby_ulepszenia"]
+CENY = dict(_R["na_start"], rolka=_R["na_start"]["ulepszenie"] // PROBY_ULEPSZENIA)
+RYBKI = sum(_R["na_start"].values())
 CEL_KROKOW = ["krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "karczmarz", "mistrz",
               "koniec", "gotowe"]
 
@@ -447,7 +462,8 @@ def main():
             prof = sv.get("profil") or {}
             zapisz("samo_kowal", {"przed": sv0, "po": sv, "czas": cz, "kuznia_przed": kz0, "kuznia_po": kz})
             punkt("P16", sv.get("krok") == "ulepszenie" and bool(kz.get("bron")) and not kz0.get("bron")
-                  and len(kz.get("egzemplarze") or []) == len(kz0.get("egzemplarze") or []) + 1 and sv.get("zloto") == sv0.get("zloto")
+                  and len(kz.get("egzemplarze") or []) == len(kz0.get("egzemplarze") or []) + 1
+                  and (sv0.get("zloto") or 0) - (sv.get("zloto") or 0) in (0, CENY["kowal"])
                   and (prof.get("samo") or {}).get("kowal") is True and sv.get("samoAtr") == "kowal" and bool(rada_b),
                   "kowal: czas %s/%s s, krok po %.1f s → %s (%s); broń w ręku %s → %s; przedmioty %s → %s; Rybki %s → %s; "
                   "profil samo %s; atrybut %s; wyskok %s" % (
@@ -482,7 +498,7 @@ def main():
             zapisz("samo_jajko", {"przed": sv0, "po": sv})
             punkt("P16c", sv.get("krok") == "zagroda" and (sv.get("pety") or 0) == (sv0.get("pety") or 0) + 1
                   and (prof.get("dary") or {}).get("jajko") is True and (prof.get("samo") or {}).get("jajko") is True
-                  and sv.get("zloto") == sv0.get("zloto"),
+                  and (sv0.get("zloto") or 0) - (sv.get("zloto") or 0) == CENY["jajko"],
                   "jajko: krok → %s (%s); pety %s → %s; dary %s; samo %s; Rybki %s → %s" % (
                       sv.get("krok"), sv.get("samoOstatnie"), sv0.get("pety"), sv.get("pety"), prof.get("dary"),
                       prof.get("samo"), sv0.get("zloto"), sv.get("zloto")))
@@ -556,10 +572,11 @@ def main():
                 # P01 start
                 sv = czekaj(lambda: (lambda w: w if w.get("aktywny") else None)(serwer()), 60)
                 kl = czekaj(lambda: (lambda w: w if w.get("pasek") else None)(klient()), 10) or klient()
+                zl_start = sv.get("zloto") if sv else None
                 sk_krol, pz_krol = czekaj_skok("krol", 25)
-                # zdanie o kotce zaraz po przeniesieniu (scenka rusza, gdy gracz staje przed królem)
-                if czekaj(lambda: luau(KOD["etap"], "Client").strip('"') == "kotka", 8, 0.15):
-                    zrzut_raz("03_krol_zdanie_o_kotce", 1.6)
+                # D-292: tylko obrót do króla — scenka NIE może ruszyć sama, zanim gracz podejdzie
+                scena_sama = bool(czekaj(lambda: luau(KOD["etapy_czytaj"], "Client").strip('"') or None, 6, 0.3))
+                zrzut("02_krol_po_obrocie")
                 wsk = js(KOD["wskazowki"], "Client")
                 zapisz("start", {"serwer": sv, "klient": kl, "wskazowki": wsk})
                 zrzut("01_start_linijka_celu")
@@ -576,10 +593,12 @@ def main():
                 m = kr.get("miejsce") or [1047, 0.5, -706]
                 if isinstance(m, dict):
                     m = [m.get("X", 0), m.get("Y", 0), m.get("Z", 0)]
-                zapisz("krol_przeniesienie", {"start": poz0, "skok": sk_krol, "po": pz_krol, "krol": m})
+                zapisz("krol_przeniesienie", {"start": poz0, "skok": sk_krol, "po": pz_krol, "krol": m, "scena_sama": scena_sama})
                 daleko = odl(poz0, m) > 25
-                punkt("P01b", (sk_krol == "krol:ok" and odl(pz_krol, m) < 13) if daleko else not sk_krol.endswith(":ok"),
-                      "start %.0f st od króla; przejście %s; po nim %.1f st od króla" % (odl(poz0, m), sk_krol or "brak", odl(pz_krol, m)))
+                punkt("P01b", ((sk_krol == "krol:ok" and odl(pz_krol, poz0) < 4) if daleko else not sk_krol.endswith(":ok"))
+                      and not scena_sama,
+                      "start %.0f st od króla; obrót %s; po nim %.1f st od miejsca startu; scenka ruszyła sama: %s"
+                      % (odl(poz0, m), sk_krol or "brak", odl(pz_krol, poz0), scena_sama))
                 # P02 król: scenka ze zdaniem o kotce, brama (po przeniesieniu gracz stoi przed królem)
                 if not czekaj(lambda: luau(KOD["etapy_czytaj"], "Client").strip('"') or None, 6, 0.3):
                     ustaw((m[0] - 9, m[1], m[2] + 1.5), m)
@@ -605,6 +624,13 @@ def main():
                 sv = serwer()
                 punkt("P02", "kotka" in etapy and etapy[-1:] == ["koniec"] and sv.get("otwarta") and sv.get("krok") == "slime",
                       "etapy scenki: %s; brama otwarta %s; krok %s" % (" → ".join(etapy), sv.get("otwarta"), sv.get("krok")))
+                # P02b dar Rybek na kroki poradnika (D-292), raz — po rozmowie z królem
+                ryb = czekaj(lambda: (lambda w: w if (w.get("zloto") or 0) - (zl_start or 0) >= RYBKI else None)(serwer()), 10) or serwer()
+                wysk = czekaj(lambda: luau(PK + 'return tostring(P:GetAttribute("OstatniWyskok"))', "Client").strip('"') == "rybki", 8, 0.3)
+                if wysk:
+                    zrzut_raz("04b_dar_rybek", 0.3)
+                punkt("P02b", (ryb.get("zloto") or 0) - (zl_start or 0) == RYBKI and (ryb.get("dary") or {}).get("rybki") is True and bool(wysk),
+                      "Rybki %s → %s (dar %d), dary %s, wyskok %s" % (zl_start, ryb.get("zloto"), RYBKI, ryb.get("dary"), bool(wysk)))
                 if do_kroku == "krol":
                     raise Dosc()
                 # P03 slime
@@ -666,28 +692,40 @@ def main():
                 luau(KOD["hud"] % "Forge", "Client")
                 time.sleep(1.5)
                 slad, k = idz_za_strzalka("kowal", 120, {"TAP SLIME GOO": "11_kuznia_strzalka_skladnik",
-                                                         "PRESS FORGE! IT'S FREE": "12_kuznia_strzalka_forge"})
+                                                         "PRESS FORGE!": "12_kuznia_strzalka_forge"})
                 sv = serwer()
                 kz = czekaj(lambda: (lambda w: w if w.get("pierwsza") and w.get("bron") else None)(js(KOD["kuznia"], "Server")), 20) or {}
                 rada_b = czekaj_rade("12b_rada_pierwsza_bron", 30, ["pierwsza_bron"])
                 zapisz("kowal", {"slad": slad, "serwer": sv, "kuznia": kz})
-                punkt("P04", skok_kowal and k == "ulepszenie" and sv.get("zloto") == zloto0 and bool(kz.get("bron")) and bool(rada_b),
+                punkt("P04", skok_kowal and k == "ulepszenie" and (zloto0 or 0) - (sv.get("zloto") or 0) == CENY["kowal"]
+                      and bool(kz.get("bron")) and bool(rada_b),
                       "przejście %s (%.1f st od E); strzałki w oknie: %s; krok %s; Rybki przed %s, po %s (wydatek %s); pierwsza broń: "
                       "%s, założona %s (kuźnia sama: %s), wykute %s, wyskok %s" % (
                           sk, odl(pz, c), slad, k, zloto0, sv.get("zloto"), sv.get("wydatek"), kz.get("pierwsza"), bool(kz.get("bron")),
                           kz.get("samo"), kz.get("egzemplarze"), rada_b))
+                # P04b blokada poradnika: wydatek spoza kroku (zaklęcie w kroku ulepszenia) odrzucony, dymek odmowy u gracza
+                ob = js(KOD["wydatek_obcy"], "Server")
+                dym_o = czekaj(lambda: (lambda w: w if w.get("odmowa") else None)(klient()), 4, 0.2)
+                if dym_o:
+                    zrzut_raz("12c_dymek_odmowy", 0.2)
+                zapisz("blokada", {"wydatek": ob, "klient": dym_o})
+                punkt("P04b", ob.get("ok") is False and ob.get("powod") == "poradnik" and str(ob.get("odmowa", "")).startswith("wydatek")
+                      and bool(dym_o),
+                      "wydatek spoza kroku: ok %s, powód %s, atrybut %s; dymek %s" % (ob.get("ok"), ob.get("powod"), ob.get("odmowa"), bool(dym_o)))
                 if do_kroku == "kowal":
                     raise Dosc()
                 # P05 ulepszenie oceny
-                zloto0 = sv.get("zloto")
+                zloto0 = serwer().get("zloto")
                 slad, k = idz_za_strzalka("ulepszenie", 150, {"OPEN UPGRADE": "13_ulepszenie_zakladka",
                                                               "TAP YOUR ITEM": "14_ulepszenie_przedmiot",
-                                                              "PRESS UPGRADE! IT'S FREE": "15_ulepszenie_przycisk"})
+                                                              "PRESS UPGRADE!": "15_ulepszenie_przycisk"})
                 sv = serwer()
                 zapisz("ulepszenie", {"slad": slad, "serwer": sv})
-                # gdy wykuta była tarcza, król daje broń (dar) — krok maga zostaje
-                punkt("P05", k == "mag" and sv.get("zloto") == zloto0,
-                      "strzałki: %s; krok %s; Rybki przed %s, po %s; uwaga %s" % (slad, k, zloto0, sv.get("zloto"), sv.get("uwaga")))
+                # rolka po 15 Rybek; po 3 pudłach krok i tak idzie dalej (rybki.proby_ulepszenia)
+                wydane = (zloto0 or 0) - (sv.get("zloto") or 0)
+                punkt("P05", k == "mag" and wydane in [CENY["rolka"] * i for i in range(1, PROBY_ULEPSZENIA + 1)],
+                      "strzałki: %s; krok %s; Rybki przed %s, po %s (rolki po %d); uwaga %s"
+                      % (slad, k, zloto0, sv.get("zloto"), CENY["rolka"], sv.get("uwaga")))
                 if do_kroku == "ulepszenie":
                     raise Dosc()
                 # P06 mag
@@ -702,20 +740,20 @@ def main():
                 luau(KOD["hud"] % "Enchanter", "Client")
                 time.sleep(1.5)
                 slad, k = idz_za_strzalka("mag", 120, {"TAP YOUR WEAPON": "18_mag_strzalka_bron",
-                                                       "PRESS ENCHANT! IT'S FREE": "19_mag_strzalka_enchant"})
+                                                       "PRESS ENCHANT!": "19_mag_strzalka_enchant"})
                 sv = serwer()
                 zapisz("mag", {"slad": slad0 + slad, "serwer": sv})
-                punkt("P06", skok_mag and k == "bizuteria" and sv.get("zloto") == zloto0,
+                punkt("P06", skok_mag and k == "bizuteria" and (zloto0 or 0) - (sv.get("zloto") or 0) == CENY["mag"],
                       "przejście %s (%.1f st od E); strzałki: %s; krok %s; Rybki przed %s, po %s"
                       % (sk, odl(pz, c), slad, k, zloto0, sv.get("zloto")))
                 # P07 biżuteria
                 zloto0 = sv.get("zloto")
                 slad, k = idz_za_strzalka("bizuteria", 150, {"OPEN JEWELRY": "20_bizuteria_zakladka",
-                                                             "OPEN ONE! IT'S FREE": "21_bizuteria_sakwa"})
+                                                             "OPEN ONE!": "21_bizuteria_sakwa"})
                 rada = czekaj_rade("22_rada_bizuteria")
                 sv = serwer()
                 zapisz("bizuteria", {"slad": slad, "serwer": sv, "klient": klient()})
-                punkt("P07", k == "jajko" and sv.get("zloto") == zloto0 and bool(rada),
+                punkt("P07", k == "jajko" and (zloto0 or 0) - (sv.get("zloto") or 0) == CENY["bizuteria"] and bool(rada),
                       "strzałki: %s; krok %s; rada %s; Rybki przed %s, po %s" % (slad, k, bool(rada), zloto0, sv.get("zloto")))
                 if do_kroku == "bizuteria":
                     raise Dosc()
@@ -736,7 +774,7 @@ def main():
                 time.sleep(2.0)
                 sv = serwer()
                 punkt("P08", skok_jajko and sv.get("krok") == "zagroda" and (sv.get("pety") or 0) > (sv0.get("pety") or 0)
-                      and sv.get("zloto") == sv0.get("zloto"),
+                      and (sv0.get("zloto") or 0) - (sv.get("zloto") or 0) == CENY["jajko"],
                       "przejście %s (%.1f st od jajka); pety %s → %s; krok %s; Rybki przed %s, po %s"
                       % (sk, odl(pz, c), sv0.get("pety"), sv.get("pety"), sv.get("krok"), sv0.get("zloto"), sv.get("zloto")))
                 # P09 zagroda: strzałka, plansza, okno petów
@@ -747,34 +785,35 @@ def main():
                 zrzut("26_zagroda_po_przeniesieniu")
                 pl = czekaj(lambda: (lambda w: w if w.get("plansza") == 1 else None)(klient()), 10, 0.3)
                 zrzut("27_plansza_1")
-                klik_plansza = lambda: js(PK + ('local H = game:GetService("HttpService") local g = game:GetService("Players").LocalPlayer.PlayerGui.Poradnik.Plansza.Dalej '
-                                                'local a, s = g.AbsolutePosition, g.AbsoluteSize return H:JSONEncode({ math.floor(a.X + s.X / 2), math.floor(a.Y + s.Y / 2) })'), "Client")
-                klik(klik_plansza())
-                time.sleep(1.0)
-                slad = []
-                for _ in range(10):
+                # D-292: bez NEXT — karta 1 przechodzi sama (pasek czasu), karta EQUIP po założeniu peta, karta 3 sama
+                t_pl = time.time()
+                strony, slad = [], []
+                while time.time() - t_pl < 75:
                     kl = klient()
-                    if kl.get("oknoTekst") and kl.get("oknoSrodek"):
-                        slad.append(kl["oknoTekst"])
+                    if kl.get("plansza") and (not strony or strony[-1] != kl["plansza"]):
+                        strony.append(kl["plansza"])
+                        if kl["plansza"] == 3:
+                            zrzut_raz("30_plansza_3", 0.2)
+                    if kl.get("krok") == "drzewko" or krok_serwera() == "drzewko":
+                        break
+                    if kl.get("oknoTekst") and kl.get("oknoSrodek") and kl.get("plansza") == 2 and kl["oknoTekst"] != "CLOSE":
+                        if not slad or slad[-1] != kl["oknoTekst"]:
+                            slad.append(kl["oknoTekst"])
                         if kl["oknoTekst"] == "OPEN PETS":
                             zrzut_raz("28_plansza_2_strzalka_pets")
-                        if kl["oknoTekst"] == "EQUIP / UNEQUIP":
+                        if kl["oknoTekst"] in ("DRAG TO EQUIPPED", "YOUR PET FOLLOWS YOU"):
                             zrzut_raz("29_okno_petow_strzalka_equip")
-                            break
                         klik(kl["oknoSrodek"])
                         time.sleep(1.2)
                     else:
-                        time.sleep(0.6)
-                klik(klik_plansza())
-                time.sleep(1.0)
-                zrzut("30_plansza_3")
-                klik(klik_plansza())
-                time.sleep(1.5)
+                        time.sleep(0.4)
+                t_pl = time.time() - t_pl
                 sv = serwer()
-                zapisz("zagroda", {"slad": slad, "serwer": sv, "plansza": pl})
-                punkt("P09", skok_zagroda and bool(pl) and sv.get("krok") == "drzewko" and "EQUIP / UNEQUIP" in slad,
-                      "przejście %s (%.1f st od E); plansza %s; strzałki: %s; krok %s"
-                      % (sk, odl(pz, c), bool(pl), slad, sv.get("krok")))
+                zapisz("zagroda", {"slad": slad, "serwer": sv, "plansza": pl, "strony": strony, "czas_s": round(t_pl, 1)})
+                punkt("P09", skok_zagroda and bool(pl) and sv.get("krok") == "drzewko" and strony[:1] == [1] and 3 in strony
+                      and any(x in slad for x in ("DRAG TO EQUIPPED", "YOUR PET FOLLOWS YOU")),
+                      "przejście %s (%.1f st od E); plansza sama: karty %s w %.0f s; strzałki: %s; krok %s"
+                      % (sk, odl(pz, c), strony, t_pl, slad, sv.get("krok")))
                 # P10 drzewko
                 gemy0 = sv.get("gemy")
                 time.sleep(1.0)
@@ -798,7 +837,8 @@ def main():
                 zrzut("36_karczma_po_przeniesieniu")
                 jak = otworz("OknoQuestow", "tablica")
                 time.sleep(1.0)
-                slad, k = idz_za_strzalka("karczmarz", 60, {"TRACK A QUEST": "37_questy_track", "CLAIM YOUR REWARD!": "37_questy_claim"})
+                slad, k = idz_za_strzalka("karczmarz", 60, {"TRACK A QUEST": "37_questy_track", "CLAIM YOUR REWARD!": "37_questy_claim",
+                                                            "OPEN GOALS": "37_questy_goals"})
                 rada = czekaj_rade("38_rada_questy", 30, ["questy"])
                 sv = serwer()
                 zapisz("karczmarz", {"slad": slad, "serwer": sv, "otwarcie": jak})
@@ -815,7 +855,7 @@ def main():
                 zloto0 = serwer().get("zloto") or 0
                 jak = otworz("MistrzGier3D", "mistrz_gier")
                 time.sleep(2.0)
-                slad, k = idz_za_strzalka("mistrz", 60, {"ROLL! IT'S FREE": "41_mistrz_roll"})
+                slad, k = idz_za_strzalka("mistrz", 60, {"ROLL THE DICE!": "41_mistrz_roll"})
                 time.sleep(3.0)
                 zrzut("42_mistrz_po_rzucie")
                 sv = serwer()
@@ -851,6 +891,26 @@ def main():
                 prof = (koniec or {}).get("profil") or {}
                 punkt("P13", bool(koniec) and prof.get("koniec") is True and not (koniec or {}).get("trwa") and bool(dym) and bool(ban),
                       "dymek %s, baner %s, profil %s, PoradnikTrwa %s, wskazówki gry %s" % (bool(dym), bool(ban), prof, (koniec or {}).get("trwa"), wsk))
+                # P19 król przy gnieździe portalu (D-292): Forest Gem ustawiony atrybutem w próbie (zapis próby, nie prawdziwy)
+                kp_stan = lambda: luau(PK + 'return tostring(P:GetAttribute("KrolPortalu"))', "Client").strip('"')
+                kp_dymek = ('local f = workspace:FindFirstChild("KrolPortaluLokalne") local m = f and f:FindFirstChild("KrolPortalu") '
+                            'local d = m and m:FindFirstChild("KrolPortaluDymek") return tostring(d ~= nil and d.Enabled)')
+                luau(GR + 'gracz:SetAttribute("GemLasu", true) return "ok"', "Server")
+                kp = czekaj(lambda: kp_stan() == "czeka", 10, 0.3)
+                g = (1009.5, 0.5, -728.0)
+                ustaw((g[0] + 3, g[1] + 3, g[2] + 14), (g[0] + 3, g[1], g[2]))
+                time.sleep(1.5)
+                luau(KOD["kamera_za"], "Client")
+                kp_d = czekaj(lambda: luau(kp_dymek, "Client").strip('"') == "true", 8, 0.3)
+                time.sleep(0.6)
+                zrzut("46_krol_przy_portalu")
+                luau(GR + 'gracz:SetAttribute("TeleportOdblokowany", true) return "ok"', "Server")
+                kp_g = czekaj(lambda: kp_stan() == "gotowe", 8, 0.2)
+                if kp_g:
+                    zrzut_raz("47_krol_portal_otwarty", 0.8)
+                kp_z = czekaj(lambda: kp_stan() == "zniknal", 12, 0.3)
+                punkt("P19", bool(kp) and bool(kp_d) and bool(kp_g) and bool(kp_z),
+                      "król przy gnieździe: stoi %s, dymek %s, po włożeniu gemu mówi %s, znika %s" % (bool(kp), bool(kp_d), bool(kp_g), bool(kp_z)))
             except Dosc:
                 pass
             if ponownie:

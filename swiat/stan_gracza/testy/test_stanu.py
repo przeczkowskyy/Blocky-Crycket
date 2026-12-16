@@ -1021,6 +1021,40 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.atr("Gems"), gemy + 10)
         self.assertEqual(self.ostrzezenia(), [])
 
+    def test_8i3_blokada_poradnika(self):
+        """16.12.2026 (D-292, Karol: „nic za darmo… nie pozwalajmy graczowi handlować ani nic przed przejściem
+        poradnika”): blokada — Rybki tylko na wydatek kroku (pełna cena, maks), bez sprzedaży, bez kary; nil zdejmuje."""
+        self.uruchom()
+        self.g.ustaw("Gold", 1000)
+        blok = lambda b: self.wywolaj("SterowanieSerwera", "poradnik", self.g.t, b)
+        self.assertEqual(blok({"wolno": [{"zrodlo": "Kuznia", "cel": "wykucie"}]}), {"ok": True, "blokada": True})
+        self.assertEqual(blok({"wolno": [{"zrodlo": "Haker", "cel": "x"}]})["powod"], "zly_wydatek")
+        self.assertEqual(blok({"wolno": [{"zrodlo": "Kuznia", "cel": "x", "maks": -1}]})["powod"], "zly_maks")
+        self.assertEqual(self.wywolaj("SterowanieSerwera", "poradnik", "nie-gracz", {"wolno": []})["powod"], "zly_gracz")
+        # zła blokada nie zdjęła poprzedniej: wykucie płatne w pełni, zaklęcie odrzucone z atrybutem odmowy
+        self.assertEqual(self.wydaj(100, zrodlo="Kuznia", cel="wykucie")["zloto"], 900)
+        self.assertEqual(self.wydaj(150, zrodlo="Kuznia", cel="zaklecie")["powod"], "poradnik")
+        self.assertTrue(str(self.atr("PoradnikOdmowa")).startswith("wydatek:"))
+        self.assertEqual(self.atr("Gold"), 900)
+        # maks: jedna sakwa tak, dziesięć nie
+        self.assertTrue(blok({"wolno": [{"zrodlo": "Bizuteria", "cel": "sakwa", "maks": 120}]})["ok"])
+        self.assertEqual(self.wydaj(1080, zrodlo="Bizuteria", cel="sakwa")["powod"], "poradnik")
+        self.assertEqual(self.wydaj(120, zrodlo="Bizuteria", cel="sakwa")["zloto"], 780)
+        # krok bez wydatku: nic nie przechodzi, także jajko przez Pety "kup"
+        self.assertTrue(blok({"wolno": []})["ok"])
+        w = self.pety("kup", {"ile": 300, "zrodlo": "PetyProba", "cel": "jajko_lesne", "pet": "zoledziak",
+                              "premia": {"zloto": 0.05, "doswiadczenie": 0}})
+        self.assertEqual(w["powod"], "poradnik")
+        # sprzedaż (przychód kuźni) odrzucona, zagroda petów płaci dalej
+        self.assertEqual(self.pety("przychod", {"ile": 40, "zrodlo": "Kuznia", "cel": "sprzedaz"})["powod"], "poradnik")
+        self.assertTrue(str(self.atr("PoradnikOdmowa")).startswith("sprzedaz:"))
+        self.assertTrue(self.pety("przychod", {"ile": 5, "zrodlo": "PetyProba", "cel": "zagroda"})["ok"])
+        self.assertEqual(self.atr("Gold"), 785)
+        # po poradniku: nil zdejmuje blokadę
+        self.assertEqual(blok(None), {"ok": True, "blokada": False})
+        self.assertEqual(self.wydaj(150, zrodlo="Kuznia", cel="zaklecie")["zloto"], 635)
+        self.assertEqual(self.ostrzezenia(), [])
+
     def pety(self, polecenie, info=None):
         return self.wywolaj("Pety", polecenie, self.g.t, info)
 

@@ -69,6 +69,7 @@ SKRYPTY = [
     ("swiat/npc_gra/zrodla/RigNpc.luau", "ModuleScript", "Moduly/RigNpc", None),
     ("SerwerPoradnika.server.luau", "Script", "SerwerPoradnika", "Server"),
     ("KlientPoradnika.client.luau", "Script", "KlientPoradnika", "Client"),
+    ("KrolPortalu.client.luau", "Script", "KrolPortalu", "Client"),  # D-292: król przy gnieździe portalu
 ]
 FOLDERY = ["Moduly", "Zdalne", "Sygnaly"]
 INNE = [

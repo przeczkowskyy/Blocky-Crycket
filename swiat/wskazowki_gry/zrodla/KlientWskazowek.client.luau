@@ -207,6 +207,9 @@ gui.Parent = ekrany
 -- CandyMale Pawła (src/client → StarterPlayerScripts.Client; części Shared.CandyKit.Male, te same co podpowiedzi E
 -- i etykiety teleportu): granatowa pigułka, żółta plakietka GOAL, biały tekst z obrysem, czerwone kółko z X, żółta
 -- strzałka przy TELEPORT i nad celem w świecie. Bez modułu (miejsce bez skryptów Pawła) zostaje dawny ciemny pasek.
+-- 16.12.2026 (Karol, D-292: „pasek GOAL ma być czytelniejszy, w stylu Candy Sky, dobry na telefonie”): jak linijka celu
+-- poradnika — biała pigułka, granatowy LuckiestGuy wielkimi literami (U.candy_wielkie_litery), wyższa (U.wys_px), mniejsze
+-- kółko X; na telefonie długi cel w dwóch linijkach (U.telefon_linie) zamiast ucinania.
 local C = nil
 do
 	local ps = gracz:WaitForChild("PlayerScripts", 5)
@@ -239,6 +242,7 @@ if C then
 	local obrysNapisu = Instance.new("UIStroke")
 	obrysNapisu.Color = kolor(U.candy_obrys)
 	obrysNapisu.Thickness = U.candy_obrys_px
+	obrysNapisu.Transparency = if U.candy_obrys_px > 0 then 0 else 1 -- granat na białej pigułce bez obrysu (D-292)
 	obrysNapisu.LineJoinMode = Enum.LineJoinMode.Round
 	obrysNapisu.Parent = napis
 else
@@ -309,8 +313,9 @@ else
 	zamknij.Text = U.zamknij_tekst
 end
 
--- szerokość pigułki Candy liczona z tekstu (kawałki CandyMale nie lubią AutomaticSize)
-local function rozmiarCandy(maks: number)
+-- szerokość pigułki Candy liczona z tekstu (kawałki CandyMale nie lubią AutomaticSize); na telefonie tekst dłuższy
+-- niż maks idzie w U.telefon_linie linijkach (pigułka wyższa), reszta ucięta wielokropkiem
+local function rozmiarCandy(maks: number, telefon: boolean?)
 	if not C then
 		return
 	end
@@ -321,11 +326,19 @@ local function rozmiarCandy(maks: number)
 	plakietka.Size = UDim2.fromOffset(plakW, U.wys_px - 2 * w)
 	local lewa = w + plakW + U.margines_px * 0.6
 	local prawa = U.zamknij_px + 6
-	local tekstW = TextService:GetTextSize(napis.Text, px, napis.Font, Vector2.new(math.huge, U.wys_px)).X + 2 * U.candy_obrys_px
-	tekstW = math.max(10, math.min(tekstW, maks)) -- jak dawniej: sam tekst do maks, pigułka o plakietkę i X szersza
+	local pelna = TextService:GetTextSize(napis.Text, px, napis.Font, Vector2.new(math.huge, U.wys_px)).X + 2 * U.candy_obrys_px
+	local linie = if telefon and pelna > maks and (U.telefon_linie or 1) > 1 then U.telefon_linie else 1
+	local tekstW = math.max(10, math.min(pelna, maks)) -- jak dawniej: sam tekst do maks, pigułka o plakietkę i X szersza
+	local wys = U.wys_px
+	if linie > 1 then
+		local roz = TextService:GetTextSize(napis.Text, px, napis.Font, Vector2.new(maks, math.huge))
+		tekstW = math.max(10, math.min(maks, roz.X + 2))
+		wys = math.max(U.wys_px, math.ceil(px * 1.15 * linie) + 2 * w + 6)
+	end
+	napis.TextWrapped = linie > 1
 	napis.Position = UDim2.new(0, lewa, 0.5, 0)
-	napis.Size = UDim2.fromOffset(tekstW, U.wys_px)
-	pasek.Size = UDim2.fromOffset(math.floor(lewa + tekstW + prawa), U.wys_px)
+	napis.Size = UDim2.fromOffset(tekstW, wys - 2 * w)
+	pasek.Size = UDim2.fromOffset(math.floor(lewa + tekstW + prawa), wys)
 end
 
 -- telefon (przegląd 30.11.2026): pasek do ok. 55% szerokości ekranu i mniejszy tekst — przy 844 px długie wskazówki
@@ -338,8 +351,9 @@ local function dopasujDoEkranu()
 	local vp = kam.ViewportSize
 	local maks = math.min(U.maks_szer_px, math.floor(vp.X * U.telefon_szer_ulamek))
 	ograniczenie.MaxSize = Vector2.new(maks, U.wys_px)
-	napis.TextSize = if vp.Y < U.telefon_wys_px then U.telefon_tekst_px else U.tekst_px
-	rozmiarCandy(maks)
+	local telefon = vp.Y < U.telefon_wys_px
+	napis.TextSize = if telefon then U.telefon_tekst_px else U.tekst_px
+	rozmiarCandy(maks, telefon)
 end
 dopasujDoEkranu()
 if workspace.CurrentCamera then
@@ -593,7 +607,7 @@ local function odswiez()
 		return
 	end
 	if not biezacy or biezacy.id ~= k.id or biezacy.tekst ~= k.tekst then
-		napis.Text = k.tekst
+		napis.Text = if C and U.candy_wielkie_litery then string.upper(k.tekst) else k.tekst
 		dopasujDoEkranu()
 		if biezacy then
 			puls()

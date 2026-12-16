@@ -6,7 +6,7 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 # Poradnik v2 — przebieg Karola z 14.12 (propozycja)
 
 > [!info] W skrócie
-> Karol podał 14.12 cały przebieg pierwszych minut. Król prowadzi nowego gracza: klucz i brama, pierwszy slime, kowal, mag, jajko, zagroda, drzewko, karczmarz i mistrz gier. Wszystko za darmo i ze strzałkami, między celami gracz jest przenoszony, a na końcu król znika. Gracz zaczyna bez przedmiotów — pierwszą broń daje kuźnia. Najpierw (14.12) był to prototyp tylko w Studio i tylko dla Karola; **od 15.12 (D-280, Karol) poradnik jest przygotowany do wydania dla każdego nowego gracza**, a **od D-282 (Karol 15.12) jest obowiązkowy** — bez przycisku SKIP TUTORIAL, z cichym zabezpieczeniem kroku, który długo się nie kończy (szczegóły niżej). Gry nie publikujemy w tej pracy (D-209, D-274). Zastępuje kolejność z [[Poradnik — pierwsze minuty gracza (propozycja)]] — tamte warianty K i A były przed tym przebiegiem.
+> Karol podał 14.12 cały przebieg pierwszych minut. Król prowadzi nowego gracza: klucz i brama, pierwszy slime, kowal, mag, jajko, zagroda, drzewko, karczmarz i mistrz gier. Wszystko ze strzałkami (od 16.12, D-292: nic za darmo — Rybki na kroki daje król po pierwszej rozmowie, a do końca poradnika wydać je można tylko na kroki), między celami gracz jest przenoszony, a na końcu król znika. Gracz zaczyna bez przedmiotów — pierwszą broń daje kuźnia. Najpierw (14.12) był to prototyp tylko w Studio i tylko dla Karola; **od 15.12 (D-280, Karol) poradnik jest przygotowany do wydania dla każdego nowego gracza**, a **od D-282 (Karol 15.12) jest obowiązkowy** — bez przycisku SKIP TUTORIAL, z cichym zabezpieczeniem kroku, który długo się nie kończy (szczegóły niżej). Gry nie publikujemy w tej pracy (D-209, D-274). Zastępuje kolejność z [[Poradnik — pierwsze minuty gracza (propozycja)]] — tamte warianty K i A były przed tym przebiegiem.
 
 ## Przebieg (słowa Karola w cudzysłowie)
 | Krok | Co widzi i robi gracz | Kiedy krok się kończy |
@@ -31,7 +31,7 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 - **Dopisek Karola (14.12, ten sam dzień):** „Dodaj jeszcze poradnik drzewka, naszyjników oraz ulepszania teir itemów. Zróbmy to sprawnie” — kroki 3b, 4b i 6b w kolejności, w której gracz nie biega tam i z powrotem (ulepszenie przy tym samym kowalu, biżuteria przy tym samym magu, drzewko po zagrodzie). Sakwa daje losową biżuterię (naszyjnik, pierścień albo talizman) — naszyjnika nie da się wymusić bez zmiany w pakiecie biżuterii.
 
 - **Król jako przewodnik:** „podchodzimy obaj” — król czeka przy kolejnym celu (kowal, mag, jajko, zagroda) z wykrzyknikiem i dymkiem, a nie chodzi za graczem (pewniej na telefonie). Po kroku 7 znika z miasteczka.
-- **Za darmo i bez nagród:** „Te wszystkie akcje są za darmo. Nie będziemy dostawać żadnych z tego rybek.”
+- ~~**Za darmo i bez nagród:** „Te wszystkie akcje są za darmo. Nie będziemy dostawać żadnych z tego rybek.”~~ Zastąpione 16.12 (D-292, Karol): „W poradniku jednak nic nie powinno być za darmo” — sekcja „Nic za darmo…” niżej.
 - **Strzałki:** „taki strzałkowy” — strzałka w świecie nad celem i przy krawędzi ekranu, linijka celu u góry, w oknach strzałka na właściwy przycisk.
 
 ## Jak to zrobić (plan agenta)
@@ -43,6 +43,33 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 - **Do wydania (D-280, Karol 15.12):** kto dostaje poradnik — gracz bez wpisu poradnika w profilu i bez postępu (poziom 1, zero wygranych); wpis „ukończony” albo „pominięty” w profilu (pakiet `poradnik` stanu gracza) i poradnik nie wraca. Ponowne wejście w połowie wraca do bieżącego kroku z profilu (dary nie drugi raz). ~~Przycisk **SKIP TUTORIAL**~~ (był tylko w wersji 1365 — od D-282 poradnik jest obowiązkowy; gracze, którzy wtedy pominęli, zostają z ukończonym poradnikiem). Znacznik próby gry dalej wyłącza poradnik (wyjątek `PoradnikWProbie` tylko w próbach, zakazany w wydaniu). Kuźnia przez wydawalny sygnał `Workspace/Kuznia/Sygnaly/Poradnik` („stan”, „dar” — tylko gracz z aktywnym poradnikiem, raz na sesję, tylko pierwsza kraina) zamiast haczyków testowych; pierwszą broń zakłada sama kuźnia, dla wszystkich graczy.
 
 ## Stan implementacji
+### Nic za darmo, start przy królu, plansza sama, król przy portalu (16.12.2026, D-292)
+Karol (uwagi z gry 16.12 wieczór): „W poradniku jednak nic nie powinno być za darmo”; tutorial ma ruszać dopiero, gdy gracz podejdzie do króla; plansza petów bez NEXT; po pierwszym bossie król wraca i pokazuje gniazdo portalu; czytelniejszy pasek GOAL. To zastępuje „Za darmo i bez nagród” z przebiegu 14.12 (wyżej).
+- [x] **Rybki na start = ceny kroków** (raz na profil, po rozmowie z królem, wyskok „+715 FISH”):
+
+  | Krok | Cena (Las) |
+  |---|---|
+  | wykucie | 100 |
+  | ulepszenie (3 rolki × 15) | 45 |
+  | zaklęcie | 150 |
+  | sakwa biżuterii x1 | 120 |
+  | jajko leśne | 300 |
+  | rzut mistrza gier | 0 (pierwszy rzut darmowy z zasad mistrza, nie poradnika) |
+  | **razem** | **715** |
+
+  Ceny pilnuje test (`test_4a2` — ustawienia kuźni, biżuterii i petów); zmiana ceny wymaga zmiany `rybki.na_start` w `swiat/poradnik/dane.py`. Po 3 pudłach koła ocen krok ulepszenia idzie dalej, żeby Rybki starczyły na następne kroki.
+- [x] **Blokada do końca poradnika** (serwer stanu gracza, `SterowanieSerwera "poradnik"`): Rybki można wydać tylko na akcję bieżącego kroku, po pełnej cenie; sprzedaż przedmiotów, biżuterii i petów oraz łączenie petów za Rybki są zablokowane; bez kary za przegraną. Odmowa = czerwony dymek „FINISH THE TUTORIAL FIRST!” / „YOU CAN SELL AFTER THE TUTORIAL!”. Kuźnia i biżuteria oddają przedmiot do profilu, gdy sprzedaż nie przejdzie. Bon poradnika (wydatek za 0) już nie jest używany; polecenie „bon” zostało w stanie gracza tylko dla zgodności.
+- [x] **Bez „IT'S FREE”:** plakietki FREE i dopiski „IT'S FREE” zniknęły z linijki celu, znacznika w świecie i strzałek w oknach (PRESS FORGE!, PRESS UPGRADE!, PRESS ENCHANT!, OPEN ONE!, ROLL THE DICE!).
+- [x] **Start przy królu:** na starcie poradnik już nie przenosi gracza pod króla (stał wtedy w zasięgu scenki bramy, więc scenka ruszała sama). Teraz tylko obraca postać przodem do króla (bez ściemnienia), kamera za plecami, nad królem „!”, linijka celu „TALK TO THE KING”; scenka rusza, gdy gracz sam podejdzie.
+- [x] **Plansza petów idzie sama:** bez NEXT, u dołu karty pasek czasu. Karta 1 trwa 5 s, karta EQUIP (przeciągnij peta do EQUIPPED) przechodzi chwilę po założeniu peta (najwyżej po 25 s; gdy pet był już założony — po 7 s), karta 3 trwa 6 s.
+- [x] **Król przy portalu** (`KrolPortalu.client.luau`, osobny skrypt w kontenerze, działa też po końcu poradnika): gracz z Forest Gem i zamkniętym portalem widzi króla obok gniazda z „!” i dymkiem „PUT THE FOREST GEM HERE!”. Strzałka „GEM SOCKET” nad gniazdem zostaje z pakietu teleportu. Po włożeniu gemu król mówi „The portal is open. Well done, hero!” i znika w iskrach.
+- [x] **Pasek GOAL** (`swiat/wskazowki_gry`): biała pigułka, granatowe wielkie litery LuckiestGuy (jak linijka celu poradnika), wyższy pasek (52 px, tekst 20, na telefonie 15), mniejsze kółko X. Na telefonie długi cel mieści się w dwóch linijkach zamiast być ucięty.
+- [x] **Karczmarz:** zadania dzienne nie mają już TRACK (zmiana okna questów z tej samej listy D-292), więc krok kończy też CLAIM gotowego zadania (pole „odebrane”), a bez CLAIM i TRACK strzałka wskazuje zakładkę GOALS.
+- [x] Testy: poradnik **22/22** (nowy test: Rybki na start = ceny), stan gracza **63/63** (nowy test blokady), wskazówki **26/26**.
+- [x] **Próba w Play (16.12, dwie próby):** pierwsza 14/17 — karczmarz czekał na TRACK, którego już nie ma, a strzałka EQUIP celowała w MERGE (okno petów zmienione tego samego dnia, pet zakłada się przeciągnięciem). Druga po poprawce **18/18**: obrót do króla bez ruchu (0 studów) i scenka nie rusza sama; 0 → 715 Rybek z wyskokiem; kroki po pełnej cenie (−100, −45 po 3 pudłach, −150, −120, −300, zostaje 18); odmowa wydatku spoza kroku z dymkiem; plansza petów przeszła sama (3 karty w 34 s); CLAIM kończy krok karczmarza; król przy portalu stoi, mówi i znika po włożeniu gemu; konsola czysta.
+- [ ] Po drugiej próbie zmienione wskazówki zagrody (strzałka „DRAG TO EQUIPPED” na pecie, gdy widać „EQUIPPED 0/2”, i tekst karty 2 „Open PETS and drag a pet to EQUIPPED”) są wdrożone i sprawdzone testami, ale nie w Play.
+- **Uwaga agenta (D-114):** ciche zabezpieczenie kroku kowala i jajka płaci teraz z Rybek ze startu, a biżuterii daje sztukę za darmo, jak dotąd. Gracz, który utknie na biżuterii, zachowuje więc 120 Rybek. Kwota jest mała i zdarza się dopiero po 5,5 min bezczynności, więc zostawiłem tak.
+
 ### Obowiązkowy (15.12.2026, D-282)
 Karol: „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze przedmioty, misje i pety właśnie na nim zdobywa.”
 - [x] **Bez SKIP TUTORIAL:** przycisk pod linijką celu i okno potwierdzenia usunięte; serwer nie przyjmuje pominięcia od klienta. Gracze, którzy w wersji 1365 nacisnęli SKIP (profil „pominięty”), zostają z ukończonym poradnikiem — nie wracamy go im.

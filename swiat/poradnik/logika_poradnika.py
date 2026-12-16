@@ -2,7 +2,7 @@
 """Lustro w Pythonie czystej logiki zrodla/LogikaPoradnika.luau (poradnik v2 — przebieg Karola z 14.12.2026).
 
 Poradnik to łańcuch kroków (D["kroki"]): krol → slime → kowal → ulepszenie → mag → bizuteria → jajko → zagroda →
-drzewko → karczmarz → mistrz → koniec → gotowe (karczmarz i mistrz gier — druga runda 14.12.2026). Każdy krok opisuje ta sama struktura D["etapy"] (cel, bon, dar, warunek końca, rada). Krok
+drzewko → karczmarz → mistrz → koniec → gotowe (karczmarz i mistrz gier — druga runda 14.12.2026). Każdy krok opisuje ta sama struktura D["etapy"] (cel, wydatek, dar, warunek końca, rada). Krok
 zmienia tylko zdarzenie z tabeli D["przejscia"]; zdarzenie spoza tabeli nic nie zmienia. W profilu gracza leży wpis `pakiety.poradnik = {v, krok, koniec}`
 (Sygnaly/DanePakietu pakietu StanGracza). Przypadki wzorcowe liczy to lustro; serwer przy starcie i test offline
 sprawdzają, że LogikaPoradnika.luau daje to samo.
@@ -127,16 +127,16 @@ def numer(D, krok):
     return 0
 
 
-def bon(D, krok):
-    """Darmowa akcja kroku: {zrodlo, cel} albo None."""
+def wydatek(D, krok):
+    """Jedyny dozwolony wydatek kroku (D-292, 16.12.2026: pełna cena, bez bonu): {zrodlo, cel} albo None."""
     e = D["etapy"].get(krok) if isinstance(krok, str) else None
-    b = e.get("bon") if isinstance(e, dict) else None
+    b = e.get("wydatek") if isinstance(e, dict) else None
     return {"zrodlo": b["zrodlo"], "cel": b["cel"]} if isinstance(b, dict) else None
 
 
 def koniec_z_atrybutu(war, napis, nazwa):
     """Warunek końca „atrybut_kontenera”: atrybut „<gracz>:…” po akcji. → "koniec", "ponow" (akcja bez sukcesu —
-    bon wraca) albo None (nie ten gracz). war: {sukces?, ponow?} — fragmenty napisu."""
+    akcja do powtórzenia) albo None (nie ten gracz). war: {sukces?, ponow?} — fragmenty napisu."""
     if not isinstance(war, dict) or not czyje(napis, nazwa):
         return None
     b = napis.encode("utf-8")
@@ -252,7 +252,7 @@ def przypadki(D):
         dodaj("nastepny", [krok, z], nastepny(D, krok, z))
     for krok in D["kroki"] + ["nie_ma"]:
         dodaj("numer", [krok], numer(D, krok))
-        dodaj("bon", [krok], bon(D, krok))
+        dodaj("wydatek", [krok], wydatek(D, krok))
     for ma in (0, 1, 2, 6, 9, -3, 2.5, None, "4"):
         dodaj("ileDolozyc", [ma], ile_dolozyc(D, ma))
     for napis, nazwa in (("Karol:miecz:rare", "Karol"), ("Karolina:x", "Karol"), ("Karol", "Karol"), ("x", ""),

@@ -69,6 +69,11 @@
 		                  | ("bon", gracz, { zrodlo, cel, s, maks? } | nil) — 14.12.2026, bon poradnika (swiat/poradnik, prototyp
 		                    tylko u Karola): następny wydatek gracza z tego źródła na ten cel (WydajZloto albo Pety "kup")
 		                    przechodzi z kwotą 0, a bon znika; nil zdejmuje bony gracza; bon tylko w pamięci, najwyżej s s
+		                    (od 16.12.2026 poradnik bonów nie daje — D-292: nic za darmo)
+		                  | ("poradnik", gracz, { wolno = { { zrodlo, cel, maks? } } } | nil) — 16.12.2026 (D-292, Karol):
+		                    blokada na czas poradnika — Rybki tylko na wymienione wydatki (pełna cena), bez sprzedaży
+		                    (przychody ze źródeł D.poradnik.sprzedaz, Pety "sprzedaj") i bez kary za przegraną; odmowa =
+		                    { ok = false, powod = "poradnik" } i atrybut gracza D.poradnik.atrybut_odmowy; nil zdejmuje
 		                  | ("nagroda", gracz, lup, zrodlo) — nagroda spoza walki (zrodlo z D.nagrody.zrodla, np. „Questy”):
 		                    bez premii peta i Kowala i bez liczników walk (30.11.2026)
 		ZapisAdmina:Invoke("kopie" | "nowa_gra" | "przywroc", gracz) — 5.12.2026, panel admina (swiat/panel_admina):
@@ -118,6 +123,8 @@ local danePakietuF: BindableFunction = sygnaly:WaitForChild("DanePakietu")
 
 local P = D.prefiks
 local A = D.atrybuty
+-- blokada poradnika (D-292): [gracz] = { wolno = { ["zrodlo/cel"] = maks | true } } — opis przy wydajZloto
+local blokady = {}
 local ZRODLA = {}
 for _, z in D.zrodla do
 	ZRODLA[z] = true
@@ -751,7 +758,8 @@ local function przyjmijLup(gracz: any, info: any)
 	-- kara za przegraną (D-098): tylko walki lasu-pasa, starego lasu i Bagna; ułamek ustalony przy przyjęciu, Złoto
 	-- zabierane przy pokazaniu; poziom przeciwnika od serwera potworów (brak → poziom gracza)
 	local kara = nil
-	if info.wynik == "przegrana" and ZRODLA_KARY[info.zrodlo] then
+	-- D-292: w poradniku (blokada) bez kary — Rybki ze startu są na kroki poradnika
+	if info.wynik == "przegrana" and ZRODLA_KARY[info.zrodlo] and blokady[gracz] == nil then
 		local procent = procentKary()
 		if procent > 0 then
 			kara = { procent = procent, poziom = if type(info.poziom) == "number" then info.poziom else poziomGracza(gracz) }
@@ -832,6 +840,39 @@ local function zuzyjBon(gracz: any, w: any): boolean
 	return L.bonPasuje(bon, w, os.time())
 end
 
+-- blokada poradnika (Karol 16.12.2026, D-292 — D.poradnik): [gracz] = { wolno = { ["zrodlo/cel"] = maks | true } };
+-- do końca poradnika Rybki tylko na akcję bieżącego kroku (pełna cena), bez sprzedaży i bez kary za przegraną.
+-- Odmowa → atrybut gracza D.poradnik.atrybut_odmowy = "<rodzaj>:<n>" (dymek w kliencie poradnika); tabela blokady
+-- jest wyżej (czyta ją też przyjęcie łupu — bez kary za przegraną w poradniku)
+local odmowPoradnika = 0
+
+local function odmowaPoradnika(gracz: Player, rodzaj: string)
+	odmowPoradnika += 1
+	gracz:SetAttribute(D.poradnik.atrybut_odmowy, rodzaj .. ":" .. odmowPoradnika)
+	dolicz("LicznikOdmowPoradnika")
+end
+
+local function wolnoWydac(gracz: any, w: any): boolean
+	local b = blokady[gracz]
+	if b == nil then
+		return true
+	end
+	local m = b.wolno[w.zrodlo .. "/" .. w.cel]
+	return m == true or (type(m) == "number" and w.ile <= m)
+end
+
+local function sprzedazZablokowana(gracz: any, zrodlo: any): boolean
+	if blokady[gracz] == nil then
+		return false
+	end
+	for _, z in D.poradnik.sprzedaz do
+		if z == zrodlo then
+			return true
+		end
+	end
+	return false
+end
+
 local function wydajZloto(gracz: any, info: any)
 	if not graczOk(gracz) then
 		return { ok = false, powod = "zly_gracz" }
@@ -839,6 +880,10 @@ local function wydajZloto(gracz: any, info: any)
 	local w, powod = L.czystyWydatek(D, info)
 	if not w then
 		return { ok = false, powod = powod }
+	end
+	if not wolnoWydac(gracz, w) then
+		odmowaPoradnika(gracz, "wydatek")
+		return { ok = false, powod = "poradnik" }
 	end
 	if zuzyjBon(gracz, w) then
 		w.ile = 0
@@ -937,6 +982,11 @@ local function pety(polecenie: any, gracz: any, info: any)
 		if not w then
 			return { ok = false, powod = powod }
 		end
+		if sprzedazZablokowana(gracz, w.zrodlo) then
+			-- D-292: sprzedaż przedmiotów i biżuterii dopiero po poradniku (kuźnia i biżuteria oddają wtedy sztuki do profilu)
+			odmowaPoradnika(gracz, "sprzedaz")
+			return { ok = false, powod = "poradnik" }
+		end
 		dopisz(gracz, A.zloto, w.ile)
 		p.zloto = liczba(gracz, A.zloto, 0)
 		dolicz("LicznikPrzychodow")
@@ -948,6 +998,10 @@ local function pety(polecenie: any, gracz: any, info: any)
 		local w, powod = L.czystaSprzedaz(D, info)
 		if not w then
 			return { ok = false, powod = powod }
+		end
+		if blokady[gracz] ~= nil then
+			odmowaPoradnika(gracz, "sprzedaz") -- D-292: sprzedaż petów dopiero po poradniku
+			return { ok = false, powod = "poradnik" }
 		end
 		for id, n in w.pety do
 			local ma = p.pety.kopie[id] or 0
@@ -1631,6 +1685,7 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	profile[gracz] = nil
 	modyfikatory[gracz] = nil
 	znane[gracz] = nil
+	blokady[gracz] = nil
 	ostatniePokaz[gracz] = nil
 	bony[gracz] = nil
 end)
@@ -1880,6 +1935,32 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 			ile += 1
 		end
 		return { ok = true, bony = ile }
+	elseif polecenie == "poradnik" then
+		-- blokada poradnika (Karol 16.12.2026, D-292): b = { wolno = { { zrodlo, cel, maks? } } } — jedyne dozwolone
+		-- wydatki (pełna cena); nil zdejmuje blokadę. Tylko ten gracz, tylko w pamięci serwera
+		if typeof(a) ~= "Instance" or g ~= a then
+			return { ok = false, powod = "zly_gracz" }
+		end
+		if b == nil then
+			blokady[g] = nil
+			return { ok = true, blokada = false }
+		end
+		if type(b) ~= "table" or (b.wolno ~= nil and type(b.wolno) ~= "table") then
+			return { ok = false, powod = "zle_dane" }
+		end
+		local wolno = {}
+		for _, x in b.wolno or {} do
+			if type(x) ~= "table" or type(x.cel) ~= "string" or not table.find(D.wydatki.zrodla, x.zrodlo) then
+				return { ok = false, powod = "zly_wydatek" }
+			end
+			local m = x.maks
+			if m ~= nil and (type(m) ~= "number" or m ~= m or m < 0) then
+				return { ok = false, powod = "zly_maks" }
+			end
+			wolno[x.zrodlo .. "/" .. x.cel] = if m ~= nil then m else true
+		end
+		blokady[g] = { wolno = wolno }
+		return { ok = true, blokada = true }
 	end
 	warn(P .. "SterowanieSerwera: nieznane polecenie " .. tostring(polecenie))
 	return nil

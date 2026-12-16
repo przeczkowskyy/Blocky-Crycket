@@ -44,6 +44,9 @@ pigułka z żółtą plakietką GOAL, białym tekstem Fredoka z ciemnym obrysem 
 Strzałka przy TELEPORT i znacznik nad celem to żółta strzałka z zestawu (w lewo / w dół). Części bierze z modułu Pawła
 `CandyMale` (`StarterPlayerScripts.Client`, `Shared.CandyKit.Male`) — tak samo jak podpowiedzi E. Szerokość pigułki
 liczy się z tekstu (`TextService`). Ustawienia: `ui.candy_*` i `ui.etykieta`. Bez modułu zostaje dawny wygląd opisany niżej.
+**Od 16.12.2026 wieczór (Karol, D-292: „pasek GOAL czytelniejszy, Candy Sky, dobry na telefonie”):** jak linijka celu
+poradnika — biała pigułka (`candy_tlo` Biala), granatowy LuckiestGuy wielkimi literami (`candy_wielkie_litery`), bez
+obrysu, pasek 52 px (tekst 20, telefon 15), kółko X 26 px; na telefonie długi cel w dwóch linijkach (`telefon_linie`).
 
 Znaki (dawny wygląd): strzałka przy TELEPORT to „<” w GothamBlack (84 px), a znacznik w świecie to romb z ramki — znaki „◀” i „▼”
 gra rysowała zastępczą, malutką czcionką (wspólna próba 17.11.2026).

@@ -1,7 +1,7 @@
 --[[
 	DaneWskazowek — WYGENEROWANE przez swiat/wskazowki_gry/dane.py z ustawienia.json. Nie edytuj
 	ręcznie: zmień ustawienia i uruchom dane.py.
-	Skrót danych: 7805070c4dfc
+	Skrót danych: 8358c5ff7207
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -123,12 +123,12 @@ return {
 	},
 	ui = {
 		y_px = 56,
-		wys_px = 44,
-		tekst_px = 18,
+		wys_px = 52,
+		tekst_px = 20,
 		maks_szer_px = 640,
 		telefon_wys_px = 500,
 		telefon_szer_ulamek = 0.55,
-		telefon_tekst_px = 14,
+		telefon_tekst_px = 15,
 		margines_px = 16,
 		zamknij_px = 40,
 		zamknij_tekst = "×",
@@ -152,20 +152,22 @@ return {
 		puls_s = 0.35,
 		candy_folder = "Client",
 		candy_modul = "CandyMale",
-		candy_tlo = "Granatowa",
+		candy_tlo = "Biala",
 		candy_plakietka = "Zolta",
 		candy_zamknij = "Czerwona",
 		etykieta = "GOAL",
 		candy_tekst_plakietki = "1A2C58",
-		candy_plakietka_px = 17,
-		candy_czcionka = "FredokaOne",
-		candy_tekst = "FFFFFF",
+		candy_plakietka_px = 19,
+		candy_czcionka = "LuckiestGuy",
+		candy_tekst = "1A2C58",
 		candy_obrys = "14101A",
-		candy_obrys_px = 1.5,
+		candy_obrys_px = 0,
 		candy_wciecie_px = 6,
-		candy_zamknij_px = 30,
+		candy_zamknij_px = 26,
 		candy_strzalka_px = 58,
 		candy_znacznik_px = 60,
+		candy_wielkie_litery = true,
+		telefon_linie = 2,
 	},
 	czasy = { odswiez_s = 0.2, potwor_promien = 160 },
 	przypadki = {
@@ -1147,5 +1149,5 @@ return {
 			{ x = 1500, z = -700, brama = 2034, wynik = "miasto" },
 		},
 	},
-	skrot = "7805070c4dfc",
+	skrot = "8358c5ff7207",
 }

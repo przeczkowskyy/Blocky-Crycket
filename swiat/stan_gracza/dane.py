@@ -256,6 +256,13 @@ def podstawa():
         # {zrodlo, cel, s}) — następny wydatek gracza z tego źródła na ten cel przechodzi z kwotą 0; bon żyje w pamięci
         # serwera najwyżej maks_s sekund (nie w profilu)
         "bony": {"maks_s": 3600},
+        # blokada poradnika (Karol 16.12.2026, D-292: „W poradniku jednak nic nie powinno być za darmo… dawaj na start
+        # graczowi odpowiednią liczbę rybek… nie pozwalajmy graczowi handlować ani nic przed przejściem poradnika”):
+        # SterowanieSerwera("poradnik", gracz, { wolno = { { zrodlo, cel, maks? } } } | nil) — do końca poradnika gracz
+        # wydaje Rybki tylko na akcję bieżącego kroku (pełna cena, bez bonu), nie sprzedaje (przychody ze źródeł
+        # `sprzedaz` i sprzedaż petów odrzucone) i nie traci Rybek za przegraną; odmowa ustawia atrybut gracza
+        # `atrybut_odmowy` = "<rodzaj>:<n>" (klient poradnika pokazuje dymek). Tylko w pamięci serwera.
+        "poradnik": {"atrybut_odmowy": "PoradnikOdmowa", "sprzedaz": ["Kuznia", "Bizuteria"]},
         # przychody spoza walki (Sygnaly/Pety "przychod", 25.11.2026 — zagroda petów): kto może dopisać Złoto i
         # największa jedna kwota (naliczanie co kilka sekund — setki, nie tysiące); bez premii i bez licznika walk
         "przychody": {"zrodla": list(PAKIETY_PRZYCHODOW), "kwota_maks": 100000},

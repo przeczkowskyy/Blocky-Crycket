@@ -10,7 +10,7 @@
 		pomin(D, st) → stan „pominiety” (SKIP z wersji 1365; od D-282 bez przycisku — tylko haczyk prób)
 		limitKroku(D, krok) → sekundy (0 = bez limitu)   czySamo(D, krok, sek) → bool   (ciche zabezpieczenie, D-282)
 		nastepny(D, krok, zdarzenie) → krok       numer(D, krok) → 1…D.widoczne albo 0
-		bon(D, krok) → { zrodlo, cel } | nil      ileDolozyc(D, ma) → liczba składników do dołożenia
+		wydatek(D, krok) → { zrodlo, cel } | nil  ileDolozyc(D, ma) → liczba składników do dołożenia
 		czyje(napis, nazwa) → bool                wygranaSlime(D, info) → bool
 		koniecZAtrybutu(war, napis, nazwa) → "koniec" | "ponow" | nil
 		podpisPakietu(wpis, pola) → napis         koniecZmiany(war, przed, stara, nowa) → bool
@@ -157,16 +157,17 @@ function L.numer(D, krok): number
 	return 0
 end
 
-function L.bon(D, krok)
+-- jedyny dozwolony wydatek kroku (D-292, 16.12.2026: pełna cena — blokada stanu gracza, bez bonu)
+function L.wydatek(D, krok)
 	local e = if type(krok) == "string" then D.etapy[krok] else nil
-	local b = if type(e) == "table" then e.bon else nil
+	local b = if type(e) == "table" then e.wydatek else nil
 	if type(b) ~= "table" then
 		return nil
 	end
 	return { zrodlo = b.zrodlo, cel = b.cel }
 end
 
--- warunek końca „atrybut_kontenera”: atrybut „<gracz>:…” po akcji → "koniec", "ponow" (akcja bez sukcesu — bon wraca)
+-- warunek końca „atrybut_kontenera”: atrybut „<gracz>:…” po akcji → "koniec", "ponow" (akcja bez sukcesu — do powtórzenia)
 -- albo nil (nie ten gracz)
 function L.koniecZAtrybutu(war, napis, nazwa)
 	if type(war) ~= "table" or not L.czyje(napis, nazwa) then
@@ -284,8 +285,8 @@ function L.wywolaj(D, f, a)
 		return L.nastepny(D, a[1], a[2])
 	elseif f == "numer" then
 		return L.numer(D, a[1])
-	elseif f == "bon" then
-		return L.bon(D, a[1])
+	elseif f == "wydatek" then
+		return L.wydatek(D, a[1])
 	elseif f == "ileDolozyc" then
 		return L.ileDolozyc(D, a[1])
 	elseif f == "czyje" then

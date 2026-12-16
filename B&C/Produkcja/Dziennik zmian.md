@@ -6,6 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Karola (D-292: poradnik bez „za darmo”, start przy królu, plansza petów sama, król przy portalu, pasek GOAL)
+- **Karol (uwagi z gry, D-292):** „W poradniku jednak nic nie powinno być za darmo”: Rybki na start tyle, ile kosztują kroki, a do końca poradnika bez sprzedaży, handlu i wydawania poza krokami. Tutorial ma ruszać dopiero przy królu. Plansza petów ma iść bez NEXT. Po pierwszym bossie król wraca i pokazuje gniazdo portalu. Pasek GOAL ma być czytelniejszy.
+- **W grze (Studio, bez publikacji):**
+  - Po pierwszej rozmowie z królem gracz dostaje raz 715 Rybek (wykucie 100, 3 rolki ulepszenia po 15, zaklęcie 150, sakwa 120, jajko 300) z wyskokiem „+715 FISH”.
+  - Do końca poradnika działa blokada w stanie gracza: wydatek tylko na akcję kroku, po pełnej cenie; sprzedaż i łączenie petów zablokowane; bez kary za przegraną. Odmowę pokazuje czerwony dymek.
+  - Bon „za 0” i wszystkie „IT'S FREE” / FREE usunięte.
+  - Na starcie tylko obrót do króla, bez przeniesienia pod niego; nad królem „!”.
+  - Plansza petów idzie sama: pasek czasu, karta EQUIP po założeniu peta.
+  - Nowy skrypt `KrolPortalu`: król przy gnieździe portalu, gdy gracz ma Forest Gem.
+  - Pasek GOAL w stylu linijki celu poradnika: biała pigułka, granatowy LuckiestGuy, na telefonie dwie linijki.
+- **Sprawdzone:** testy poradnika 22/22, stanu gracza 63/63, wskazówek 26/26; dwie próby Play — pierwsza 14/17 (karczmarz czekał na zniknięte TRACK, strzałka EQUIP celowała w MERGE), druga po poprawce 18/18 (ceny kroków, odmowa z dymkiem, plansza sama, król przy portalu, konsola czysta). Wskazówki zagrody poprawione po drugiej próbie (przeciągnij do EQUIPPED) — tylko testy, bez Play. Studio == pliki.
+- **Pliki:** `swiat/poradnik/` (dane, logika Luau i Python, serwer, klient, nowy `KrolPortalu.client.luau`, `zbuduj.py`, testy, próba Play, README), `swiat/stan_gracza/` (dane, serwer — polecenie „poradnik”, test), `swiat/wskazowki_gry/` (ustawienia, klient, README). Zmiana kroku drzewka w danych poradnika (STR I, OPEN PLAYER) pochodzi z pracy nad drzewkiem.
+- **Notatki:** [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]] (sekcja „Nic za darmo, start przy królu…”), [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292, świat przy wejściu do Lasu)
 - **Karol (uwagi po grze):** „Animacja kłodki do poprawy. Powinna znikać albo coś.”, „Krzaki spod drzwi do usunięcia.”, „Animacja karmery przez biom w 100% do zmiany. Nie jest smooth i jest szarpana.”, „Rzeczy lewitują w powietrzu po wejściu do krainy - drewa”, „Przestrzeń między miastem a lasem powinna być zakryta, w jakiś sposób.”
 - **W Studio (gry nie publikowaliśmy):** po otwarciu bramy łańcuchy, kłódka i klucz kurczą się i rozpływają w kurzu (`swiat/brama_klodka`, skrót danych 59285d9a5312); spod wrót Bramy Leśnej usunięte dwie kule krzaków i trzy płytki bruku; przelot kamery 8,2 s zamiast 11,2 s — stała prędkość bez zwolnień nad zagrodami, łagodny rozbieg i hamowanie, płynny dolot spod bramy, pominięcie stuknięciem, klikiem albo Spacją od 1 s (`swiat/cutscenka_biomu`, `Pomijanie = true`); 16 wiszących klatek lampionów („drewno”) usuniętych z wejścia do Lasu, krzak kulis osadzony, `swiat/biomy/styl_candy.py` usuwa odtąd klatkę razem z latarnią; nowy kontener `Workspace/StykMiastoLas` (pakiet `swiat/styk_miasto_las`, 423 części) zakrywa pas między żywopłotem miasta a ścianą lasu: trawa w jednym kolorze, piaskowa ścieżka, kępy, drzewa, skały, drzewa-korki na końcach.

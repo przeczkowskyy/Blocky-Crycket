@@ -5,22 +5,26 @@
 	przycisków i ich napisy; niczego w nich nie zmienia.
 
 	Co rysuje (styl Candy Sky: LuckiestGuy, gruby ciemny obrys, strzałka z Shared.CandyKit.Male.StrzalkaDol):
-		1. linijka celu u góry ekranu: numer kroku „STEP n/6”, cel jednym zdaniem i zielona plakietka FREE przy darmowych
-		   akcjach;
+		1. linijka celu u góry ekranu: numer kroku „STEP n/6” i cel jednym zdaniem (D-292, Karol 16.12: „nic za darmo” —
+		   plakietki FREE nie ma; Rybki na kroki daje król po pierwszej rozmowie, wyskok „+N FISH”);
 		2. strzałka w świecie nad celem (skacze, z podpisem) i strzałka przy krawędzi ekranu, gdy cel jest poza kadrem;
 		3. w oknach (kuźnia, mag, pety, HUD) strzałka i ramka na właściwym przycisku z krótkim podpisem;
 		4. król (rig NPC z pakietu bramy) czeka przy kolejnym celu — macha, gdy gracz podchodzi, i mówi jedno zdanie
 		   w dymku; nie chodzi za graczem; po kroku zagrody żegna się i znika w iskrach;
-		5. po wygranej ze slime'em wyskok „+6 SLIME GOO”, w zagrodzie plansza petów (3 karty) ze strzałkami po oknie petów;
+		5. po wygranej ze slime'em wyskok „+6 SLIME GOO”, w zagrodzie plansza petów (3 karty) ze strzałkami po oknie petów —
+		   karty idą same (D-292, Karol 16.12: bez NEXT; pasek czasu, karta EQUIP przechodzi po założeniu peta);
 		6. przejście do następnego celu (druga runda 14.12, Karol: „żebym się teleportował… zamiast chodzić”): po kroku,
 		   gdy nie ma scenek, okien ani wyskoków, zasłona się ściemnia, serwer stawia postać przy celu (przodem do niego),
-		   kamera staje za plecami, zasłona się rozjaśnia. Krok „krol”: tylko gdy król jest dalej niż D.skok.krol_min.
+		   kamera staje za plecami, zasłona się rozjaśnia. Krok „krol” (D-292, Karol 16.12: poradnik rusza dopiero, gdy
+		   gracz sam podejdzie do króla): bez zasłony, serwer tylko obraca postać przodem do króla, kamera za plecami;
+		8. dymek odmowy, gdy serwer stanu gracza nie pozwolił wydać ani sprzedać Rybek przed końcem poradnika (atrybut
+		   gracza D.odmowa.atrybut).
 	Bez SKIP TUTORIAL (D-282, Karol 15.12: „Poradnik jest obowiązowy, nie da się go pominąć”); krok, który bardzo długo
 	się nie kończy, kończy po cichu serwer (ciche zabezpieczenie) — klient dostaje po prostu następny krok.
 	Wszystko chowa się na czas scenek i walk (kamera nie Custom, ekran walki, wybór klasy, pasy kinowe bramy) i gdy HUD
 	jest schowany. Klient → serwer: "gotowy", "plansza", "pozegnanie", "skok" (położenie króla przy kroku „krol”).
 	Haczyk testowy Sygnaly/SterowanieProbyKlienta: ("stan") → opis tego, co widać (próba w Play) · ("plansza") — następna
-	karta planszy petów jak kliknięcie.
+	karta planszy petów od razu (jak koniec czasu karty).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return
@@ -121,7 +125,7 @@ local function skalaEkranu()
 	return if h < U.telefon_wys then U.telefon_skala else math.clamp(h / 900, 0.85, 1.15)
 end
 
--- 1. linijka celu: biała pigułka z obrysem, żółta plakietka kroku, zielone FREE
+-- 1. linijka celu: biała pigułka z obrysem, żółta plakietka kroku (FREE usunięte — D-292)
 local pasek = nowy("Frame", { Name = "Cel", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, U.pasek_y),
 	Size = UDim2.fromOffset(0, U.pasek_wys), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = BIALY,
 	Visible = false, ZIndex = 2 }, gui)
@@ -142,12 +146,6 @@ local tytul = nowy("TextLabel", { Name = "Tekst", BackgroundTransparency = 1, Fo
 	TextColor3 = GRANAT, Text = "", Size = UDim2.fromOffset(0, U.pasek_wys), AutomaticSize = Enum.AutomaticSize.X,
 	LayoutOrder = 2, ZIndex = 3 }, pasek)
 nowy("UISizeConstraint", { MaxSize = Vector2.new(U.pasek_maks, U.pasek_wys) }, tytul)
-local darmo = nowy("Frame", { Name = "Darmo", Size = UDim2.fromOffset(78, U.pasek_wys - 16), BackgroundColor3 = ZIELONY,
-	LayoutOrder = 3, Visible = false, ZIndex = 3 }, pasek)
-rog(darmo)
-obrys(darmo, 2.5)
-napis(darmo, T.za_darmo, { Size = UDim2.new(1, -14, 0.72, 0), Position = UDim2.fromScale(0.5, 0.5),
-	AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 }, 2)
 
 -- 2. strzałka przy krawędzi ekranu (cel poza kadrem)
 local brzeg = nowy("ImageLabel", { Name = "Brzeg", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1,
@@ -209,13 +207,14 @@ local planszaTekst = nowy("TextLabel", { BackgroundTransparency = 1, FontFace = 
 	Position = UDim2.fromOffset(140, 60), Size = UDim2.fromOffset(300, 76), ZIndex = 51 }, plansza)
 local planszaStrona = napis(plansza, "", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -22, 0, 14),
 	Size = UDim2.fromOffset(60, 26), TextColor3 = Color3.fromRGB(120, 150, 190), ZIndex = 51 })
-local planszaGuzik = nowy("TextButton", { Name = "Dalej", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -18, 1, -18),
-	Size = UDim2.fromOffset(150, 62), BackgroundColor3 = ZIELONY, Text = "", AutoButtonColor = false, ZIndex = 52 }, plansza)
-rog(planszaGuzik)
-obrys(planszaGuzik, 3)
-nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(150, 235, 110), Color3.fromRGB(60, 170, 70)) }, planszaGuzik)
-local planszaGuzikTekst = napis(planszaGuzik, T.dalej, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.fromScale(0.8, 0.62), ZIndex = 53 }, 3)
+-- D-292 (Karol 16.12: „Nie każ graczowi klikać next”): zamiast NEXT pasek czasu karty u dołu planszy — karta idzie sama
+local planszaCzas = nowy("Frame", { Name = "Czas", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -12),
+	Size = UDim2.new(1, -40, 0, 12), BackgroundColor3 = Color3.fromRGB(200, 220, 245), ZIndex = 52 }, plansza)
+rog(planszaCzas)
+obrys(planszaCzas, 2)
+local planszaCzasPas = nowy("Frame", { Name = "Pas", Size = UDim2.fromScale(0, 1), BackgroundColor3 = ZIELONY, ZIndex = 53 }, planszaCzas)
+rog(planszaCzasPas)
+nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(150, 235, 110), Color3.fromRGB(60, 170, 70)) }, planszaCzasPas)
 
 -- 6. baner końca
 local baner = nowy("Frame", { Name = "Koniec", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.3),
@@ -265,11 +264,6 @@ nowy("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, VerticalAl
 	Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, znacznikPodpis)
 local znacznikTekst = nowy("TextLabel", { BackgroundTransparency = 1, FontFace = FONT, TextSize = 22, TextColor3 = GRANAT, Text = "",
 	Size = UDim2.fromOffset(0, 40), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = 1 }, znacznikPodpis)
-local znacznikDarmo = nowy("Frame", { Size = UDim2.fromOffset(58, 26), BackgroundColor3 = ZIELONY, LayoutOrder = 2 }, znacznikPodpis)
-rog(znacznikDarmo)
-obrys(znacznikDarmo, 2)
-napis(znacznikDarmo, T.za_darmo, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-	Size = UDim2.new(1, -10, 0.74, 0) }, 1.5)
 
 local function iskry(cf, ile, kol)
 	local a = nowy("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1,
@@ -631,7 +625,8 @@ local function najblizszySlime(od)
 	return naj, najLv
 end
 
--- cel w świecie: (punkt, podpis, czy za darmo); krok „krol” i „slime” liczone tutaj, reszta z serwera
+-- cel w świecie: (punkt, podpis, —, tekst celu); krok „krol” i „slime” liczone tutaj, reszta z serwera (trzecie pole
+-- zostało po plakietce FREE — D-292: zawsze false)
 local slimeCel = nil
 local function celSwiata(r)
 	local id = biezacy and biezacy.id
@@ -657,8 +652,7 @@ local function celSwiata(r)
 		return nil, nil, false, T.cel.koniec
 	end
 	local p = biezacy.cel
-	local e = D.etapy[id] or {}
-	return if typeof(p) == "Vector3" then p else nil, T.znacznik[id], e.bon ~= nil or e.dar ~= nil, T.cel[id]
+	return if typeof(p) == "Vector3" then p else nil, T.znacznik[id], false, T.cel[id]
 end
 
 -- wskaźniki w oknach: reguły z danych (D.okna.wskazowki[krok]), pierwsza pasująca wygrywa; otwarte okno bez pasującej
@@ -828,16 +822,29 @@ local function celOkna()
 end
 
 ------------------------------------------------------------------ pokazywanie
+-- karta planszy: od kiedy pokazana (czas liczy się tylko, gdy plansza jest na ekranie), czy gracz już zrobił „po”
+local karta = { nr = 0, czas = 0, zrobione = nil, petPrzed = nil, zagrodaPrzed = nil, juzBylo = false }
+
+local function podpisPeta()
+	return tostring(gracz:GetAttribute(D.plansza_auto.pet)) .. "|" .. tostring(gracz:GetAttribute(D.plansza_auto.pet2))
+end
+
 local function ustawPlansze()
 	local K = T.plansza[stronaPlanszy]
 	if not K then
 		plansza.Visible = false
 		return
 	end
+	if karta.nr ~= stronaPlanszy then
+		karta.nr, karta.czas, karta.zrobione = stronaPlanszy, 0, nil
+		karta.petPrzed = podpisPeta()
+		karta.zagrodaPrzed = gracz:GetAttribute(D.plansza_auto.w_zagrodzie)
+		-- pierwszy pet z jajka bywa już założony — wtedy karta „po” trwa zwykłe s sekund
+		karta.juzBylo = K.po == "zalozenie" and gracz:GetAttribute(D.plansza_auto.pet) ~= nil
+	end
 	planszaTytul.Text = K.tytul
 	planszaTekst.Text = K.tekst
 	planszaStrona.Text = string.format("%d/%d", stronaPlanszy, #T.plansza)
-	planszaGuzikTekst.Text = if stronaPlanszy == #T.plansza then T.rozumiem else T.dalej
 	if not plansza.Visible then
 		plansza.Visible = true
 		ulozPlansze(oknoOtwarte())
@@ -848,7 +855,7 @@ local function ustawPlansze()
 	end
 end
 
-planszaGuzik.Activated:Connect(function()
+local function nastepnaKarta()
 	if stronaPlanszy < 1 or stronaPlanszy > #T.plansza then
 		return
 	end
@@ -859,16 +866,40 @@ planszaGuzik.Activated:Connect(function()
 	else
 		ustawPlansze()
 	end
-end)
+end
+
+-- czas karty (co klatkę, gdy planszę widać): karta bez „po” — s sekund; karta z „po” (zalozenie) — do ruchu gracza
+-- (pet wyszedł z zagrody albo zmienił się pet za graczem) i jeszcze D.plansza_auto.po_ruchu_s, najwyżej maks_s
+local function czasKarty(dt)
+	local K = T.plansza[stronaPlanszy]
+	if not K or karta.nr ~= stronaPlanszy then
+		return
+	end
+	karta.czas += dt
+	local ile = K.s or 5
+	if K.po == "zalozenie" and not karta.juzBylo then
+		if not karta.zrobione then
+			local wz = gracz:GetAttribute(D.plansza_auto.w_zagrodzie)
+			local mniej = type(wz) == "number" and type(karta.zagrodaPrzed) == "number" and wz < karta.zagrodaPrzed
+			if mniej or podpisPeta() ~= karta.petPrzed then
+				karta.zrobione = karta.czas
+			end
+		end
+		ile = if karta.zrobione then math.min(K.maks_s or ile, karta.zrobione + D.plansza_auto.po_ruchu_s) else (K.maks_s or ile)
+	end
+	planszaCzasPas.Size = UDim2.fromScale(math.clamp(karta.czas / math.max(ile, 0.1), 0, 1), 1)
+	if karta.czas >= ile then
+		nastepnaKarta()
+	end
+end
 
 local puls = 0
-local function pokazPasek(tekst, nr, razem, zaDarmo)
+local function pokazPasek(tekst, nr, razem)
 	tekst = string.upper(tekst) -- jak reszta UI Candy Sky (LuckiestGuy ma dziwne małe litery)
 	local zmiana = tytul.Text ~= tekst
 	tytul.Text = tekst
 	plakietka.Visible = nr and nr > 0
 	plakietkaTekst.Text = if nr and nr > 0 then string.format(T.krok, nr, razem or D.widoczne) else ""
-	darmo.Visible = zaDarmo == true
 	pasek.Visible = true
 	if zmiana then
 		puls = os.clock()
@@ -885,13 +916,13 @@ local function odswiez()
 	local r = korzen()
 	local schowaj = zajety()
 	local okno = oknoOtwarte()
-	local p, podpis, zaDarmo, tekst = celSwiata(r)
+	local p, podpis, _, tekst = celSwiata(r)
 	-- linijka celu; przy otwartym oknie gry schowana (15.12.2026, próba na telefonie: zasłaniała baner i nagłówek okna,
 	-- a podpis strzałki w oknie wchodził na nią) — w oknie prowadzi strzałka z podpisem
 	if schowaj or okno ~= nil then
 		pasek.Visible = false
 	else
-		pokazPasek(tekst or "", biezacy.nr, biezacy.razem, zaDarmo)
+		pokazPasek(tekst or "", biezacy.nr, biezacy.razem)
 	end
 	-- plansza petów przy zagrodzie
 	local etap = D.etapy[biezacy.id] or {}
@@ -915,7 +946,6 @@ local function odswiez()
 		local blisko = r and (r.Position - p).Magnitude < CZ.blisko_st
 		local bliskoTekst = T.znacznik["blisko_" .. biezacy.id]
 		znacznikTekst.Text = if blisko and bliskoTekst then bliskoTekst else (podpis or "")
-		znacznikDarmo.Visible = zaDarmo == true and not blisko
 	end
 	znacznik.Enabled = pokazSwiat
 	-- wskaźnik w oknie
@@ -1040,6 +1070,10 @@ RunService.Heartbeat:Connect(function(dt)
 		wskazStrzalka.Visible = false
 		wskazPodpis.Visible = false
 	end
+	-- plansza petów idzie sama (D-292)
+	if plansza.Visible and gui.Enabled then
+		czasKarty(dt)
+	end
 	-- puls linijki celu przy nowym celu
 	local u = math.clamp((t - puls) / 0.35, 0, 1)
 	skalaPaska.Scale = skalaEkranu() * (1 + 0.14 * (1 - u) * (1 - u))
@@ -1081,12 +1115,15 @@ end)
 -- wyskok: nagroda po slime'ie (ikona składnika) albo rada po kroku (T.rady[id], bez ikony, niżej na ekranie)
 local function pokazNagrode(info)
 	local rada = info.rada and T.rady[info.rada]
-	blask.Visible = rada == nil
-	nagroda.Position = UDim2.new(0.5, 0, 0, if rada then 40 else 84)
-	nagrodaTytul.Text = if rada then rada.tytul else string.format(T.nagroda_tytul, info.ile or D.kuznia.ile_skladnika)
-	nagrodaOpis.Text = if rada then rada.tekst else T.nagroda_opis
+	local rybki = if type(info.rybki) == "number" then info.rybki else nil -- D-292: dar Rybek od króla (bez ikony składnika)
+	blask.Visible = rada == nil and rybki == nil
+	nagroda.Position = UDim2.new(0.5, 0, 0, if rada or rybki then 40 else 84)
+	nagrodaTytul.Text = if rada then rada.tytul
+		elseif rybki then string.format(T.rybki_tytul, rybki)
+		else string.format(T.nagroda_tytul, info.ile or D.kuznia.ile_skladnika)
+	nagrodaOpis.Text = if rada then rada.tekst elseif rybki then T.rybki_opis else T.nagroda_opis
 	nagroda.Visible = true
-	kontener:SetAttribute("OstatniWyskok", info.rada or "nagroda") -- (próba: wyskok mógł zniknąć, zanim go odpytano)
+	kontener:SetAttribute("OstatniWyskok", info.rada or (if rybki then "rybki" else "nagroda")) -- (próba: wyskok mógł zniknąć)
 	skalaNagrody.Scale = 0.2
 	TweenService:Create(skalaNagrody, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
 		{ Scale = skalaEkranu() }):Play()
@@ -1159,6 +1196,47 @@ local function pozegnanie()
 	baner.Visible = false
 end
 
+------------------------------------------------------------------ dymek odmowy (D-292)
+-- Karol 16.12: „Do końca poradnika gracz nie może sprzedawać, handlować ani wydawać Rybek poza krokami poradnika” —
+-- pilnuje serwer stanu gracza; tu tylko jasny komunikat: atrybut gracza D.odmowa.atrybut = "<rodzaj>:<licznik>"
+local odmowaRamka = nowy("Frame", { Name = "Odmowa", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, U.pasek_y + U.pasek_wys + 14),
+	Size = UDim2.fromOffset(0, U.napis_wys), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = kolor(D.odmowa.kolor),
+	Visible = false, ZIndex = 70 }, gui)
+rog(odmowaRamka)
+obrys(odmowaRamka, 3)
+nowy("UIPadding", { PaddingLeft = UDim.new(0, 18), PaddingRight = UDim.new(0, 18) }, odmowaRamka)
+local odmowaTekst = nowy("TextLabel", { BackgroundTransparency = 1, FontFace = FONT, TextSize = 24, TextColor3 = BIALY, Text = "",
+	Size = UDim2.fromOffset(0, U.napis_wys), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 71 }, odmowaRamka)
+obrys(odmowaTekst, 2)
+local skalaOdmowy = skala(odmowaRamka)
+local odmowaDo = 0
+
+local function odmowaWidac()
+	return odmowaRamka.Visible
+end
+
+gracz:GetAttributeChangedSignal(D.odmowa.atrybut):Connect(function()
+	local v = gracz:GetAttribute(D.odmowa.atrybut)
+	local rodzaj = if type(v) == "string" then string.match(v, "^([^:]+)") else nil
+	local tekst = rodzaj and T.odmowa[rodzaj]
+	if not tekst or koniec then
+		return
+	end
+	odmowaTekst.Text = string.upper(tekst)
+	odmowaRamka.Visible = true
+	kontener:SetAttribute("KlientOdmowa", rodzaj)
+	local s0 = skalaEkranu()
+	skalaOdmowy.Scale = s0 * 0.4
+	TweenService:Create(skalaOdmowy, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = s0 }):Play()
+	local moj = os.clock() + D.odmowa.s
+	odmowaDo = moj
+	task.delay(D.odmowa.s, function()
+		if odmowaDo == moj then
+			odmowaRamka.Visible = false
+		end
+	end)
+end)
+
 ------------------------------------------------------------------ przeniesienie do celu kroku (D.skok)
 local SK = D.skok
 local skokCzeka = nil -- id kroku, po którym czeka przeniesienie
@@ -1215,8 +1293,12 @@ local function przejscie()
 		end
 	end
 	skokTrwa = true
+	-- krok „krol” (D-292): tylko obrót przodem do króla — bez zasłony
+	local obrot = id == D.kroki[1] and SK.krol_obrot == true
 	zaslona.BackgroundTransparency = 1
-	zaslon(0, SK.ciemno_s)
+	if not obrot then
+		zaslon(0, SK.ciemno_s)
+	end
 	skokOdp = nil
 	zdarzenia:FireServer("skok", arg)
 	local t0 = os.clock()
@@ -1235,7 +1317,7 @@ local function przejscie()
 			f = if f.Magnitude > 1e-3 then f.Unit else Vector3.zAxis
 			kam.CFrame = CFrame.lookAt(r2.Position - f * 12 + UP * 5, r2.Position + f * 6)
 		end
-		if r2 then
+		if r2 and not obrot then
 			iskry(CFrame.new(r2.Position - UP * 2.5), 22)
 		end
 	end
@@ -1243,7 +1325,9 @@ local function przejscie()
 	if skokCzeka == id then
 		skokCzeka = nil
 	end
-	zaslon(1, SK.jasno_s)
+	if not obrot then
+		zaslon(1, SK.jasno_s)
+	end
 	skokTrwa = false
 end
 
@@ -1341,7 +1425,7 @@ sterowanie.OnInvoke = function(polecenie)
 			kino = ekrany:FindFirstChild(D.brama.kino) ~= nil, walka = ekran(W.ekran) ~= nil, wyborKlasy = ekran("ClassSelect") ~= nil,
 			otwarteOkno = if oknoOtwarte() then oknoOtwarte().Name else nil, scenka = scenka(),
 			krok = biezacy and biezacy.id, pasek = pasek.Visible and gui.Enabled, tekst = tytul.Text,
-			numer = plakietkaTekst.Text, darmo = darmo.Visible, znacznik = znacznik.Enabled,
+			numer = plakietkaTekst.Text, darmo = false, znacznik = znacznik.Enabled, odmowa = odmowaWidac(),
 			podpis = znacznikTekst.Text, krawedz = brzeg.Visible, okno = if b then b:GetFullName() else nil,
 			oknoTekst = wyswietlane.oknoTekst, plansza = if plansza.Visible then stronaPlanszy else 0,
 			krol = krol ~= nil, krolDymek = krol ~= nil and krol.dymek ~= nil and krol.dymek.Enabled,
@@ -1354,16 +1438,8 @@ sterowanie.OnInvoke = function(polecenie)
 			planszaUklad = planszaUklad,
 		}
 	elseif polecenie == "plansza" then
-		-- próba: kolejna karta planszy jak kliknięcie guzika
-		if stronaPlanszy >= 1 and stronaPlanszy <= #T.plansza then
-			stronaPlanszy += 1
-			if stronaPlanszy > #T.plansza then
-				plansza.Visible = false
-				zdarzenia:FireServer("plansza")
-			else
-				ustawPlansze()
-			end
-		end
+		-- próba: kolejna karta planszy od razu (jak koniec czasu karty)
+		nastepnaKarta()
 		return stronaPlanszy
 	end
 	return nil

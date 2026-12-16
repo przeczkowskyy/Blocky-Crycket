@@ -69,6 +69,7 @@ return {
 	nagrody = { zrodla = { "Questy", "MistrzGier", "Poradnik" } },
 	wydatki = { zrodla = { "PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria" }, kwota_maks = 1000000 },
 	bony = { maks_s = 3600 },
+	poradnik = { atrybut_odmowy = "PoradnikOdmowa", sprzedaz = { "Kuznia", "Bizuteria" } },
 	przychody = { zrodla = { "PetyProba", "Kuznia", "Bizuteria" }, kwota_maks = 100000 },
 	pety = {
 		rodzajow_maks = 100,
@@ -2704,5 +2705,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "5cf9be03700d",
+	skrot = "75a186fc42fd",
 }

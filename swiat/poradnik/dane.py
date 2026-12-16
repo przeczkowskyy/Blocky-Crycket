@@ -60,43 +60,49 @@ USTAWIENIA = {
         "mistrz": {"rzut": "koniec"},
         "koniec": {"pozegnanie": "gotowe"},
     },
-    # JEDNA mechanika kroku (serwer i klient czytają to samo): cel w świecie (klucz z „cele” albo brak), czy za darmo,
-    # bon na wydatek (swiat/stan_gracza), dar, przygotowanie (nazwany haczyk), warunek końca, rada po kroku
+    # JEDNA mechanika kroku (serwer i klient czytają to samo): cel w świecie (klucz z „cele” albo brak), jedyny
+    # dozwolony wydatek kroku (D-292, Karol 16.12.2026: „W poradniku jednak nic nie powinno być za darmo” — pełna cena,
+    # Rybki ze startu, blokada w swiat/stan_gracza), dar, przygotowanie (nazwany haczyk), warunek końca, rada po kroku
     "etapy": {
         "krol": {"cel": None, "koniec": {"rodzaj": "atrybut_gracza", "atrybut": "BramaOtwarta", "zdarzenie": "brama_otwarta"}},
         "slime": {"cel": None, "koniec": {"rodzaj": "walka", "zdarzenie": "wygrana"}, "po": "skladniki"},
         # „potem” = nazwany haczyk po końcu kroku: pierwsze wykucie daje broń klasy (Karol: „pierwszą broń tylko”) —
         # od 15.12.2026 (D-280) robi to sama kuźnia dla każdego gracza bez broni w ręku (slot broni, broń założona);
         # poradnik pokazuje tylko wyskok „WEAPON EQUIPPED!”
-        "kowal": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "wykucie"}, "przygotuj": "skladniki",
+        "kowal": {"cel": "kowal", "wydatek": {"zrodlo": "Kuznia", "cel": "wykucie"}, "przygotuj": "skladniki",
                   "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieWykucie",
                              "zdarzenie": "wykucie"}, "potem": "pierwsza_bron"},
-        # koło ocen: jedna rolka (najbliższa ocena) — pudło nie kończy kroku, a bon wraca, więc następna też darmowa
-        "ulepszenie": {"cel": "kowal", "bon": {"zrodlo": "Kuznia", "cel": "ulepszenie"}, "przygotuj": "przedmiot_kuzni",
+        # koło ocen: jedna rolka (najbliższa ocena) — pudło nie kończy kroku; każda rolka płatna (D-292), więc pula Rybek
+        # na start ma zapas na kilka rolek (rybki.na_start.ulepszenie)
+        "ulepszenie": {"cel": "kowal", "wydatek": {"zrodlo": "Kuznia", "cel": "ulepszenie"}, "przygotuj": "przedmiot_kuzni",
                        "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieUlepszenie",
                                   "zdarzenie": "ulepszenie", "sukces": ":ok:", "ponow": ":pudlo:"}},
-        "mag": {"cel": "mag", "bon": {"zrodlo": "Kuznia", "cel": "zaklecie"}, "przygotuj": "bron_maga",
+        "mag": {"cel": "mag", "wydatek": {"zrodlo": "Kuznia", "cel": "zaklecie"}, "przygotuj": "bron_maga",
                 "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Kuznia", "atrybut": "OstatnieZaklecie",
                            "zdarzenie": "zaklecie"}},
-        # sakwa leśna x1: bon tylko do ceny jednej sakwy (x10 dalej płatne)
-        "bizuteria": {"cel": "mag", "bon": {"zrodlo": "Bizuteria", "cel": "sakwa", "maks_sakwa": "las"},
+        # sakwa leśna x1: wydatek tylko do ceny jednej sakwy (x10 w poradniku odrzucone)
+        "bizuteria": {"cel": "mag", "wydatek": {"zrodlo": "Bizuteria", "cel": "sakwa", "maks_sakwa": "las"},
                       "koniec": {"rodzaj": "atrybut_kontenera", "kontener": "Bizuteria", "atrybut": "OstatnieOtwarcie",
                                  "zdarzenie": "sakwa"}, "rada": "bizuteria"},
-        "jajko": {"cel": "jajko", "bon": {"zrodlo": "PetyProba", "cel": "jajko_lesne"},
+        "jajko": {"cel": "jajko", "wydatek": {"zrodlo": "PetyProba", "cel": "jajko_lesne"},
                   "koniec": {"rodzaj": "atrybut_gracza_rosnie", "atrybut": "PetyLiczba", "zdarzenie": "wyklucie"}},
         "zagroda": {"cel": "zagroda", "plansza": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"}},
-        # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — zamiast bonu jednorazowy dar króla na pierwszy węzeł
+        # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — jednorazowy dar króla na pierwszy węzeł (dar, nie
+        # „za darmo”: król mówi „Here are Diamonds”)
         "drzewko": {"cel": "zagroda", "swiat": False, "dar": "gemy_wezla",
                     "koniec": {"rodzaj": "atrybut_gracza_zmiana", "atrybut": "SkillTree", "zdarzenie": "drzewko"},
                     "rada": "drzewko"},
         # karczmarz: tablica questów Pawła (src/server/Questy) — koniec, gdy w pakiecie profilu „questy” zmieni się lista
         # śledzonych (TRACK; pakiet zapisuje on sam co ok. 1 s). CLAIM gotowego daily „STUDENT” (po drzewku) to tylko
         # nagroda po drodze — „pierwszy quest” to przypięty quest
-        "karczmarz": {"cel": "karczmarz", "koniec": {"rodzaj": "pakiet", "pakiet": "questy", "pola": ["sledzone"],
+        # D-292 (16.12): zadania dzienne nie mają już TRACK (okno questów Pawła) — CLAIM gotowego daily też kończy krok
+        # (pole „odebrane”); TRACK zostaje na zakładce GOALS
+        "karczmarz": {"cel": "karczmarz", "koniec": {"rodzaj": "pakiet", "pakiet": "questy", "pola": ["sledzone", "odebrane"],
                                                      "zdarzenie": "quest"}, "rada": "questy"},
-        # mistrz gier (src/server/MistrzGier): pierwszy rzut jest darmowy, kolejne płatne przez WydajZloto — bon na rzut;
+        # mistrz gier (src/server/MistrzGier): rzut co kilka godzin darmowy z zasad mistrza (nie poradnika), kolejne płatne
+        # przez WydajZloto — w poradniku dozwolony wydatek na rzut;
         # koniec = ruch pionka (atrybut MistrzPole; „bez_nil”: nil → 1 przy pierwszym otwarciu planszy to nie rzut)
-        "mistrz": {"cel": "mistrz", "bon": {"zrodlo": "MistrzGier", "cel": "rzut"},
+        "mistrz": {"cel": "mistrz", "wydatek": {"zrodlo": "MistrzGier", "cel": "rzut"},
                    "koniec": {"rodzaj": "atrybut_gracza_zmiana", "atrybut": "MistrzPole", "bez_nil": True, "zdarzenie": "rzut"}},
         "koniec": {"cel": "mistrz", "swiat": False, "koniec": {"rodzaj": "klient", "zdarzenie": "pozegnanie"}},
     },
@@ -105,7 +111,10 @@ USTAWIENIA = {
     # ściemnia ekran, serwer stawia postać przy celu następnego kroku (przodem do celu), klient rozjaśnia. Tylko gdy
     # gracz stoi dalej niż min_odl od miejsca. Krok „krol”: gdy król jest dalej niż krol_min od gracza — krol_przed
     # studów przed królem (położenie króla przysyła klient; serwer przyjmuje je tylko blisko bramy: krol_od_bramy)
-    "skok": {"min_odl": 9.0, "krol_min": 25.0, "krol_od_bramy": 45.0, "krol_przed": 8.0, "ciemno_s": 0.22, "jasno_s": 0.4,
+    # krok „krol” (D-292, Karol 16.12.2026: „Po wejściu do gry dopiero trzeba podejść do Króla aby zaczął się poradnik
+    # a nie od razu”): bez przenoszenia pod króla — tylko obrót postaci przodem do króla (kamera za plecami), gracz sam
+    # podchodzi, a scenka króla rusza z jego zasięgu (swiat/brama_klodka krol.zasieg_startu)
+    "skok": {"min_odl": 9.0, "krol_min": 25.0, "krol_obrot": True, "krol_od_bramy": 45.0, "krol_przed": 8.0, "ciemno_s": 0.22, "jasno_s": 0.4,
              "czekaj_s": 5.0, "strumien_s": 3.0, "zapas_y": 0.1, "pierscienie": [2.5, 5.0, 7.5]},
     # atrybuty: kontenera (konto, od nowa, zezwolenie próby) i gracza (trwa, krok — dla wskazówek celu i prób)
     # „konto” (od 15.12.2026, D-280): tylko dla „od nowa” w Studio — konto Karola, przy którym każde Play zaczyna poradnik
@@ -133,8 +142,18 @@ USTAWIENIA = {
     # do DanePoradnika.luau nie trafiają (nazwy stoją w źródłach w blokach -- @proby, które wydanie wycina)
     "proby": {"serwer": "SterowanieProby", "klient": "SterowanieProbyKlienta"},
     "bizuteria": {"kontener": "Bizuteria", "dane": "DaneBizuterii", "dar": "Dar"},
-    "drzewko": {"dane": "SkillTreeData", "koszt": "ROOT_COST", "wezel_startowy": "_Root"},
-    "bon_s": 1800,
+    # Karol 16.12 (D-292): korzenie drzewka otwarte od startu — dar Diamentów na pierwszy prawdziwy węzeł (STR I),
+    # TUTORIAL_COST i TUTORIAL_NODE w SkillTreeData
+    "drzewko": {"dane": "SkillTreeData", "koszt": "TUTORIAL_COST", "wezel_startowy": "Player_Str1"},
+    # Rybki na start poradnika (D-292, Karol 16.12.2026: „Po prostu dawaj na start graczowi odpowiednią liczbę rybek.
+    # Tylko żeby się zabezpieczyć przed tym, że gracz wyda to przed poradnikiem, to nie pozwalajmy graczowi handlować
+    # ani nic przed przejściem poradnika”): suma cen akcji kroków w pierwszej krainie (ceny z ustawień pakietów —
+    # test_poradnika sprawdza zgodność): wykucie 100, ulepszenie 3 rolki × 15 (zapas na pudło), zaklęcie 150, sakwa 120,
+    # jajko leśne 300, rzut mistrza gier 0 (darmowy z zasad mistrza). Dar raz na profil (dary.rybki), po rozmowie z królem
+    # (koniec kroku „krol”); do końca poradnika blokada stanu gracza (wydatki tylko na krok, bez sprzedaży, bez kary)
+    # proby_ulepszenia: po tylu pudłach koła krok ulepszenia i tak idzie dalej (Rybki na następne kroki zostają)
+    "rybki": {"na_start": {"kowal": 100, "ulepszenie": 45, "mag": 150, "bizuteria": 120, "jajko": 300, "mistrz": 0},
+              "po_kroku": "krol", "proby_ulepszenia": 3},
     # D-282 (Karol 15.12.2026: „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze przedmioty, misje
     # i pety właśnie na nim zdobywa.”) — ciche zabezpieczenie (uwaga agenta w D-282): krok, który przez limit_s sekund
     # czasu w grze się nie kończy (limity: osobno dla kroków dłuższych), kończy serwer — gracz dostaje to, co dałby krok
@@ -142,7 +161,7 @@ USTAWIENIA = {
     # (do profilu co zapis_s — ponowne wejście nie zeruje licznika); który krok skończył się sam: profil „samo” i atrybut
     # gracza „atrybut” (pomiar lejka). Akcje: kowal → broń klasy w ręku (kuźnia, Sygnaly/Poradnik "bron"; „czekaj”, gdy
     # kuźnia akurat kuje — najwyżej czekaj_s dłużej), bizuteria → sztuka jak z sakwy (Bizuteria/Sygnaly/Dar), jajko →
-    # pet z jajka kroku (PetyProba "kup", za darmo z bonem kroku). Pozostałe kroki tylko przechodzą dalej: ulepszenie,
+    # pet z jajka kroku (PetyProba "kup", od D-292 za Rybki ze startu). Pozostałe kroki tylko przechodzą dalej: ulepszenie,
     # zaklęcie i rzut to losowania bez gwarancji, składniki po slime'ie i Diamenty drzewka daje samo wejście w krok
     "samo": {"limit_s": 330, "limity": {"slime": 450}, "zapis_s": 30, "czekaj_s": 60, "atrybut": "PoradnikSamo",
              "akcje": {"kowal": "bron", "bizuteria": "sztuka", "jajko": "jajko"},
@@ -166,6 +185,20 @@ USTAWIENIA = {
         "mistrz": {"sciezka": "MiasteczkoBazarGra/Punkty/E mistrz_gier", "znacznik": "mistrz_gier", "krol_jak": "karczmarz"},
     },
     "krol": {"skala": 1.12, "mowi_z": 30.0, "wita_z": 16.0, "widac_z": 400.0},
+    # król przy gnieździe gemu (D-292, Karol 16.12.2026: „Po zabiciu pierwszego bossa powinien się znów król pojawić
+    # i wskazać miejsce graczowi gdzie wsadzić kryształ do teleportu”): każdy gracz z gemem (atrybut z danych portalu
+    # swiat/teleport_chmury, Dane.portal.atrybut_gemu) i zamkniętym portalem widzi króla obok gniazda — bok/przod w studach
+    # względem frontu gniazda (kier_gniazda), z wykrzyknikiem i dymkiem; po włożeniu gemu chwali gracza i znika w iskrach.
+    # Tylko u tego klienta (osobny skrypt KrolPortalu — działa też po końcu poradnika)
+    # dymek odmowy u gracza (D-292): atrybut gracza ze stanu gracza (swiat/stan_gracza dane.py → poradnik.atrybut_odmowy),
+    # teksty w teksty.odmowa[rodzaj]; kolor tła i ile sekund widać
+    "odmowa": {"atrybut": "PoradnikOdmowa", "kolor": "E2453C", "s": 2.6},
+    # plansza petów prowadzi sama (D-292): atrybuty gracza z pakietu petów (pet za graczem: slot 1 i 2 okna petów, ile
+    # petów stoi w zagrodzie) — karta „po”: zalozenie przechodzi po_ruchu_s po ruchu gracza
+    "plansza_auto": {"pet": "PetAktywny", "pet2": "PetAktywny2", "w_zagrodzie": "PetyWZagrodzie", "po_ruchu_s": 1.6},
+    "krol_portalu": {"kontener": "TeleportChmury", "dane": "Dane", "bok": 6.5, "przod": 2.0, "widac_z": 260.0,
+                     "mowi_z": 45.0, "wita_z": 14.0, "pozegnanie_s": 3.6,
+                     "teksty": {"czeka": "Put the Forest Gem here!", "gotowe": "The portal is open. Well done, hero!"}},
     "teksty": {
         "cel": {
             "krol": "Talk to the King", "krol_klucz": "Unlock the Forest Gate", "slime": "Defeat a Forest Slime",
@@ -174,15 +207,14 @@ USTAWIENIA = {
             "drzewko": "Unlock your first skill", "karczmarz": "Take your first quest", "mistrz": "Roll the dice",
             "koniec": "Say goodbye to the King",
         },
-        "znacznik": {"krol": "KING", "krol_klucz": "GATE", "slime": "LV 1", "kowal": "BLACKSMITH", "ulepszenie": "BLACKSMITH",
+        "znacznik": {"krol": "!", "krol_klucz": "GATE", "slime": "LV 1", "kowal": "BLACKSMITH", "ulepszenie": "BLACKSMITH",
                      "mag": "WIZARD", "bizuteria": "WIZARD", "jajko": "EGG", "zagroda": "PET PEN", "karczmarz": "QUESTS",
                      "mistrz": "GAME MASTER", "blisko_slime": "FIGHT IT!", "blisko_jajko": "HATCH IT!"},
         "krok": "STEP %d/%d",
-        "za_darmo": "FREE",
         "krol_mowi": {
-            "kowal": "Forge your first item here. It's on me!",
+            "kowal": "Forge your first item here!",
             "ulepszenie": "Now make it stronger. Spin the wheel!",
-            "mag": "The Wizard will enchant your weapon. Free!",
+            "mag": "The Wizard will enchant your weapon!",
             "bizuteria": "Jewelry gives bonuses too. Open a pouch!",
             "jajko": "Hatch this egg. A friend for the road!",
             "zagroda": "Your pets live here. Let me show you!",
@@ -193,19 +225,28 @@ USTAWIENIA = {
         },
         "nagroda_tytul": "+%d SLIME GOO",
         "nagroda_opis": "Take it to the Blacksmith!",
+        "rybki_tytul": "+%d FISH",
+        "rybki_opis": "A gift from the King for your first items!",
+        # dymek przy odrzuconym wydatku albo sprzedaży w poradniku (stan gracza, atrybut PoradnikOdmowa)
+        "odmowa": {"wydatek": "Finish the tutorial first!", "sprzedaz": "You can sell after the tutorial!"},
         "rady": {
             "bizuteria": {"tytul": "NEW JEWELRY!", "tekst": "Find it in COLLECTION, tap it and press EQUIP."},
             "drzewko": {"tytul": "SKILL UNLOCKED!", "tekst": "Level up to earn more Diamonds for skills."},
             "pierwsza_bron": {"tytul": "WEAPON EQUIPPED!", "tekst": "Your first weapon. Now you hit harder!"},
             "questy": {"tytul": "QUESTS!", "tekst": "Finish quests, then claim rewards here."},
         },
+        # plansza petów prowadzi sama (D-292, Karol 16.12.2026: „Nie każ graczowi klikać next — ma być prowadzony
+        # automatycznie”): karta trwa s sekund (pasek czasu zamiast NEXT); karta z „po” przechodzi wcześniej, gdy gracz
+        # to zrobi (zalozenie = pet wyszedł z zagrody albo zmienił się pet za graczem — plansza_auto), najwyżej maks_s;
+        # gdy pet był już założony przy pokazaniu karty (pierwszy pet z jajka) — karta trwa po prostu s sekund
         "plansza": [
-            {"tytul": "PETS HELP YOU", "tekst": "Your pet follows you and gives a bonus in every fight."},
-            {"tytul": "EQUIP", "tekst": "Open PETS, tap a pet and press EQUIP."},
-            {"tytul": "UNEQUIP", "tekst": "Press UNEQUIP to leave a pet in the Pen. It catches fish for you!"},
+            {"tytul": "PETS HELP YOU", "tekst": "Your pet follows you and gives a bonus in every fight.", "s": 5.0},
+            {"tytul": "EQUIP", "tekst": "Open PETS and drag a pet to EQUIPPED. It follows you!", "s": 7.0,
+             "po": "zalozenie", "maks_s": 25.0},
+            {"tytul": "PET PEN", "tekst": "Pets left in the Pen catch fish for you!", "s": 6.0},
         ],
         # bez SKIP TUTORIAL (D-282, Karol 15.12: poradnik obowiązkowy — przycisk i okno potwierdzenia usunięte)
-        "zamknij": "CLOSE", "dalej": "NEXT", "rozumiem": "GOT IT!", "koniec": "TUTORIAL COMPLETE!",
+        "zamknij": "CLOSE", "koniec": "TUTORIAL COMPLETE!",
         "koniec_opis": "Now it's up to you.",
     },
     # okna Pawła — TYLKO odczyt (nazwy instancji i napisy z jego plików src/client, src/gui). Wskazówki w oknach:
@@ -226,44 +267,48 @@ USTAWIENIA = {
                 {"okno": "OknoKuzni", "strona": "StronaUlepszania", "szukaj": {"tekst": "FORGE", "nie_w": "Strony"}, "napis": "OPEN FORGE"},
                 {"okno": "OknoKuzni", "strona": "StronaKuzni", "warunek": "rodzaj_nie_bron", "szukaj": {"tekst": "WEAPONS"}, "napis": "PICK WEAPONS"},
                 {"okno": "OknoKuzni", "strona": "StronaKuzni", "warunek": "licznik_kuzni", "szukaj": {"sciezka": "Lup/kula_slime"}, "napis": "TAP SLIME GOO"},
-                {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"nazwa": "Forge"}, "napis": "PRESS FORGE! IT'S FREE",
+                {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"nazwa": "Forge"}, "napis": "PRESS FORGE!",
                  "dymek": "lewo"},
             ],
             "ulepszenie": [
                 {"okno": "OknoKuzni", "strona": "StronaKuzni", "szukaj": {"tekst": "UPGRADE", "nie_w": "Strony"}, "napis": "OPEN UPGRADE"},
                 {"okno": "OknoKuzni", "strona": "StronaUlepszania", "warunek": "tekst_widoczny", "tekst": "Pick an item",
                  "szukaj": {"pierwszy_w": "Lista"}, "napis": "TAP YOUR ITEM"},
-                {"okno": "OknoKuzni", "strona": "StronaUlepszania", "szukaj": {"nazwa": "Upgrade"}, "napis": "PRESS UPGRADE! IT'S FREE"},
+                {"okno": "OknoKuzni", "strona": "StronaUlepszania", "szukaj": {"nazwa": "Upgrade"}, "napis": "PRESS UPGRADE!"},
             ],
             "mag": [
                 {"okno": "OknoEnchantera", "strona": "StronaBizuterii", "szukaj": {"tekst": "ENCHANT", "nie_w": "Enchant"}, "napis": "OPEN ENCHANT"},
                 {"okno": "OknoEnchantera", "warunek": "tekst_widoczny", "tekst": "PUT A WEAPON HERE",
                  "szukaj": {"pierwszy_w": "Przedmioty"}, "napis": "TAP YOUR WEAPON"},
-                {"okno": "OknoEnchantera", "szukaj": {"nazwa": "Enchant"}, "napis": "PRESS ENCHANT! IT'S FREE"},
+                {"okno": "OknoEnchantera", "szukaj": {"nazwa": "Enchant"}, "napis": "PRESS ENCHANT!"},
             ],
             "bizuteria": [
                 {"okno": "OknoEnchantera", "nie_strona": "StronaBizuterii", "szukaj": {"tekst": "JEWELRY"}, "napis": "OPEN JEWELRY"},
-                {"okno": "OknoEnchantera", "strona": "StronaBizuterii", "szukaj": {"nazwa": "X1"}, "napis": "OPEN ONE! IT'S FREE"},
+                {"okno": "OknoEnchantera", "strona": "StronaBizuterii", "szukaj": {"nazwa": "X1"}, "napis": "OPEN ONE!"},
             ],
             "zagroda": [
-                {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"sciezka": "Panel/Card/EquipButton"}, "napis": "EQUIP / UNEQUIP"},
-                {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"sciezka": "Panel/Backpack/Pet01"}, "napis": "TAP YOUR PET"},
-                {"okno": "", "plansza": [2, 3], "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"},
+                # D-292 (okno petów): EQUIP pod kartą to teraz MERGE — peta zakłada się przeciągnięciem na EQUIPPED (albo
+                # dwoma dotknięciami); pierwszy pet z jajka zwykle jest już założony — wtedy strzałka na pas EQUIPPED
+                {"okno": "OknoPetow", "plansza": [2, 2], "warunek": "tekst_widoczny", "tekst": "EQUIPPED 0/2",
+                 "szukaj": {"sciezka": "Panel/Backpack/Pet01"}, "napis": "DRAG TO EQUIPPED"},
+                {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"nazwa": "Equipped"}, "napis": "YOUR PET FOLLOWS YOU"},
+                {"okno": "", "plansza": [2, 2], "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"},
             ],
             "drzewko": [
-                {"okno": "SkillTree", "szukaj": {"koncowka": "_Root", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK"},
+                {"okno": "SkillTree", "szukaj": {"koncowka": "_Str1", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK"},  # D-292
+                {"okno": "SkillTree", "szukaj": {"nazwa": "TabPlayer"}, "napis": "OPEN PLAYER"},  # D-292: okno na innej zakładce
                 {"okno": "", "szukaj": {"hud": "Skills"}, "napis": "OPEN SKILLS"},
             ],
             # tablica questów (OknoQuestowClient Pawła): po drzewku daily „STUDENT” bywa gotowy — wtedy najpierw CLAIM
-            # (konto z trzema przypiętymi questami: TRACK nie przejdzie — strzałka na UNTRACK, zmiana listy też kończy krok)
+            # (16.12, D-292: okno questów nie ma już pigułki TRACKED n/3 — reguła UNTRACK przy 3/3 usunięta; nowy gracz
+            # i tak nie ma trzech przypiętych questów)
             "karczmarz": [
                 {"okno": "OknoQuestow", "szukaj": {"tekst": "CLAIM"}, "napis": "CLAIM YOUR REWARD!"},
-                {"okno": "OknoQuestow", "warunek": "tekst_widoczny", "tekst": "TRACKED 3/3", "szukaj": {"tekst": "UNTRACK"},
-                 "napis": "UNTRACK ONE"},
                 {"okno": "OknoQuestow", "szukaj": {"tekst": "TRACK"}, "napis": "TRACK A QUEST"},
+                {"okno": "OknoQuestow", "szukaj": {"nazwa": "TabGoals"}, "napis": "OPEN GOALS"},  # D-292: daily bez TRACK
             ],
             "mistrz": [
-                {"okno": "MistrzGier3D", "szukaj": {"nazwa": "RollButton"}, "napis": "ROLL! IT'S FREE"},
+                {"okno": "MistrzGier3D", "szukaj": {"nazwa": "RollButton"}, "napis": "ROLL THE DICE!"},
             ],
         },
     },

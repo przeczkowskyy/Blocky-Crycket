@@ -10,14 +10,17 @@
 	Ponowne wejście: krok z profilu (pakiet poradnika), dary (składniki, Diamenty) najwyżej raz na profil; pierwsza
 	wiadomość "krok" po starcie ma wejscie = true (klient zaczyna krok od nowa — także przeniesienie do celu).
 
-	JEDNA mechanika kroku (D.etapy[krok]): cel w świecie (D.cele), bon na darmowy wydatek (Sygnaly/SterowanieSerwera
-	StanGracza, „bon” — opcjonalnie do ceny jednej sakwy), dar (Diamenty dokładnie na pierwszy węzeł drzewka — drzewko
-	Pawła płaci z atrybutu Gems, bonu nie widzi), przygotowanie (nazwany haczyk niżej) i warunek końca:
+	JEDNA mechanika kroku (D.etapy[krok]): cel w świecie (D.cele), wydatek kroku (Karol 16.12, D-292: „nic za darmo” —
+	blokada Sygnaly/SterowanieSerwera StanGracza „poradnik”: do końca poradnika wolno wydać Rybki tylko na akcję kroku, po
+	pełnej cenie, opcjonalnie do ceny jednej sakwy; sprzedaż zablokowana; Rybki na to = D.rybki.na_start, dar raz na profil
+	po kroku króla), dar (Diamenty dokładnie na pierwszy węzeł drzewka — drzewko Pawła płaci z atrybutu Gems),
+	przygotowanie (nazwany haczyk niżej) i warunek końca:
 		atrybut_gracza        — atrybut gracza = true (BramaOtwarta);
 		atrybut_gracza_rosnie — liczba rośnie względem wejścia w krok (PetyLiczba);
 		atrybut_gracza_zmiana — wartość inna niż przy wejściu w krok (SkillTree);
 		atrybut_kontenera     — atrybut „<gracz>:…” kontenera innego pakietu (Kuznia.OstatnieWykucie / OstatnieUlepszenie /
-		                        OstatnieZaklecie, Bizuteria.OstatnieOtwarcie); „ponow” (pudło koła) = bon wraca;
+		                        OstatnieZaklecie, Bizuteria.OstatnieOtwarcie); „ponow” (pudło koła) = jeszcze raz,
+	                        najwyżej D.rybki.proby_ulepszenia prób;
 		walka                 — wygrana z gatunkiem D.walka.gatunek (LasPasGra/Sygnaly/WynikWalki); po niej składniki
 		                        do D.kuznia.ile_skladnika i token (kuźnia, Sygnaly/Poradnik "dar" — raz na profil);
 		pakiet                — zmiana podpisu pól pakietu profilu (questy: śledzone i odebrane; sprawdzane co obieg pętli);
@@ -39,7 +42,7 @@
 	poradnika atrybut gracza PoradnikTrwa = true (wskazówki celu swiat/wskazowki_gry milkną, łup kowala czeka, kuźnia
 	przyjmuje "dar").
 	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok, skokDo, wejscie } · "nagroda",
-	{ ile } · "rada", id · "skok", { ok, powod?, krok } · "koniec", { pominiety }; klient → serwer "gotowy" · "plansza" ·
+	{ ile } | { rybki } · "rada", id · "skok", { ok, powod?, krok } · "koniec", { pominiety }; klient → serwer "gotowy" · "plansza" ·
 	"pozegnanie" (każde najwyżej co D.czasy.odstep_zdarzen_s) · "skok", położenie króla? (raz na krok). Innych zdarzeń
 	klienta serwer nie przyjmuje (D-282: także "pomin" — przycisku już nie ma).
 	Haczyk testowy Sygnaly/SterowanieProby: ("stan", gracz?) · ("zdarzenie", gracz?, nazwa) · ("krok", gracz?, krok)
@@ -164,7 +167,7 @@ local function modul(korzen, nazwa)
 end
 
 ------------------------------------------------------------------ stan graczy
-local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary, sek, samo }, aktywny, odNowa, przed, bonCzas, ostatnie,
+local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary, sek, samo }, aktywny, odNowa, przed, pudla, ostatnie,
 -- skoki, zapisSek, samoTrwa }
 local SG = D.stan_gracza
 
@@ -196,28 +199,30 @@ local function kuznia(a, b, c)
 	return wolaj(sygnal(D.kuznia.kontener, D.kuznia.sygnal), a, b, c)
 end
 
--- bon na darmową akcję kroku (stan gracza); maks_sakwa = cena jednej sakwy krainy z danych biżuterii
-local function ustawBon(gracz, krok)
+-- Karol 16.12 (D-292): w poradniku nic nie jest „za darmo” — blokada w stanie gracza: do końca poradnika wolno wydać
+-- Rybki tylko na akcję bieżącego kroku (pełna cena), sprzedaż zablokowana; maks_sakwa = cena jednej sakwy krainy
+local function ustawBlokade(gracz, krok)
 	local f = sygnal(SG.kontener, SG.sterowanie)
-	wolaj(f, "bon", gracz, nil)
 	local e = D.etapy[krok]
-	local b = e and e.bon
+	local b = e and e.wydatek
+	local wolno = {}
 	if b then
-		local info = { zrodlo = b.zrodlo, cel = b.cel, s = D.bon_s }
+		local poz = { zrodlo = b.zrodlo, cel = b.cel }
 		if b.maks_sakwa then
 			local DB = modul(workspace:FindFirstChild(D.bizuteria.kontener), D.bizuteria.dane)
 			local k = DB and DB.krainy and DB.krainy[b.maks_sakwa]
-			info.maks = if k and type(k.cena) == "number" then k.cena else nil
+			poz.maks = if k and type(k.cena) == "number" then k.cena else nil
 		end
-		local r = wolaj(f, "bon", gracz, info)
-		if type(r) ~= "table" or r.ok ~= true then
-			warn(P .. "bon na " .. b.cel .. " nie wszedł: " .. tostring(type(r) == "table" and r.powod or r))
-		end
+		table.insert(wolno, poz)
 	end
-	local w = stany[gracz]
-	if w then
-		w.bonCzas = os.clock()
+	local r = wolaj(f, "poradnik", gracz, { wolno = wolno })
+	if type(r) ~= "table" or r.ok ~= true then
+		warn(P .. "blokada poradnika (" .. tostring(krok) .. ") nie weszła: " .. tostring(type(r) == "table" and r.powod or r))
 	end
+end
+
+local function zdejmijBlokade(gracz)
+	wolaj(sygnal(SG.kontener, SG.sterowanie), "poradnik", gracz, nil)
 end
 
 -- cel kroku (położenie z instancji) i miejsce króla obok celu (znacznik miasteczka: stoisko i front budynku)
@@ -360,6 +365,23 @@ local function przenies(gracz, w, krolPoz)
 			w.skoki[krok] = true
 			return { ok = false, powod = "blisko" }
 		end
+		if S.krol_obrot then
+			-- Karol 16.12 (D-292): poradnik zaczyna się dopiero, gdy gracz sam podejdzie do króla — bez przeniesienia pod
+			-- króla (stało w zasięgu scenki bramy), tylko obrót w miejscu przodem do króla
+			w.skoki[krok] = true
+			if hum.SeatPart then
+				return { ok = false, powod = "siedzi" }
+			end
+			local p = postac:GetPivot().Position
+			local na = Vector3.new(krolPoz.X, p.Y, krolPoz.Z)
+			if (na - p).Magnitude < 0.1 then
+				return { ok = false, powod = "blisko" }
+			end
+			postac:PivotTo(CFrame.lookAt(p, na))
+			korzen.AssemblyAngularVelocity = Vector3.zero
+			kontener:SetAttribute("OstatniSkok", krok .. ":obrot")
+			return { ok = true, obrot = true }
+		end
 		cel, patrz = krolPoz + poziomo(korzen.Position - krolPoz) * S.krol_przed, krolPoz
 	else
 		if not czySkok(krok) then
@@ -443,7 +465,7 @@ function PRZYGOTUJ.przedmiot_kuzni(gracz)
 	if type(s) == "table" and s.ok == true and s.egzemplarzy == 0 then
 		task.defer(zdarzenie, gracz, "pominiety")
 	end
-	-- koło ocen kuźni sprawdza Rybki na rolkę PRZED bonem (plik kuźni, nie zmieniamy) — zapisujemy, gdy gracz ich nie ma
+	-- koło ocen kuźni sprawdza Rybki na rolkę (pełna cena, D-292) — zapisujemy, gdy gracz ich nie ma
 	local DK = modul(workspace:FindFirstChild(D.kuznia.kontener), "DaneKuzni")
 	local rolka = DK and DK.oceny and DK.oceny.kosztRolki and DK.oceny.kosztRolki[D.kuznia.kraina]
 	local zloto = gracz:GetAttribute(SG.zloto)
@@ -470,7 +492,7 @@ local PO = {}
 -- pierwsze wykucie daje broń klasy (Karol 14.12: „pierwszy item po pierwszym forge'u… pierwszą broń tylko”) — od D-280
 -- robi to sama kuźnia dla każdego gracza bez broni w ręku (slot broni, broń założona); tu tylko wyskok
 function PO.pierwsza_bron(gracz, w)
-	task.wait(0.4) -- wejście w następny krok (bon ulepszenia) najpierw
+	task.wait(0.4) -- wejście w następny krok (blokada ulepszenia) najpierw
 	local s = kuznia("stan", gracz)
 	if type(s) ~= "table" or s.ok ~= true or s.bronWReku ~= true or w.bronPrzed then
 		return
@@ -500,11 +522,41 @@ local function darGemow(gracz, w)
 	end
 end
 
--- wejście w krok: bon, dar, przygotowanie, wartość „przed” dla warunków rosnie / zmiana
+-- Karol 16.12 (D-292): Rybki na start = suma kosztów kroków poradnika (dane: rybki.na_start), raz na profil, po rozmowie
+-- z królem; nagroda stanu gracza ze źródła Poradnik + wyskok „+N FISH” u gracza
+local function darRybek(gracz, w)
+	if w.st.dary.rybki then
+		return
+	end
+	local suma = 0
+	for _, v in D.rybki.na_start do
+		suma += v
+	end
+	if suma < 1 then
+		return
+	end
+	w.st.dary.rybki = true
+	zapiszProfil(gracz, w)
+	local lup = { zloto = suma, doswiadczenie = 0, tokeny_krainy = 0, gemy = 0, shard_ewolucji = 0, kraina = "" }
+	local r = wolaj(sygnal(SG.kontener, SG.sterowanie), "nagroda", gracz, lup, SG.zrodlo_daru)
+	if type(r) ~= "table" or r.ok ~= true then
+		warn(P .. "dar Rybek nie wszedł: " .. tostring(type(r) == "table" and r.powod or r))
+		return
+	end
+	kontener:SetAttribute("OstatniDarRybek", suma)
+	if gracz.Parent == Players then
+		zdarzenia:FireClient(gracz, "nagroda", { rybki = suma })
+	end
+end
+
+-- wejście w krok: blokada wydatków, dar, przygotowanie, wartość „przed” dla warunków rosnie / zmiana
 local function wejscie(gracz, w)
 	local krok = w.st.krok
 	local e = D.etapy[krok] or {}
-	ustawBon(gracz, krok)
+	ustawBlokade(gracz, krok)
+	if D.rybki and krok ~= D.rybki.po_kroku then -- każdy krok po królu (łańcuch jest liniowy); raz na profil
+		darRybek(gracz, w)
+	end
 	if e.dar == "gemy_wezla" then
 		darGemow(gracz, w)
 	end
@@ -527,6 +579,7 @@ local function ustawKrok(gracz, w, nowy)
 	w.st.krok = nowy
 	w.st.sek = 0 -- D-282: czas w nowym kroku od zera
 	w.skoki[nowy] = nil
+	w.pudla = 0
 	if nowy == D.kroki[#D.kroki] then
 		w.st.koniec = true
 	end
@@ -546,7 +599,7 @@ local function ustawKrok(gracz, w, nowy)
 	end
 	if w.st.koniec then
 		w.aktywny = false
-		wolaj(sygnal(SG.kontener, SG.sterowanie), "bon", gracz, nil)
+		zdejmijBlokade(gracz) -- koniec poradnika: sprzedaż i wydatki wolne
 		gracz:SetAttribute(A.trwa, false)
 		zdarzenia:FireClient(gracz, "koniec", { pominiety = false })
 		kontener:SetAttribute("Ukonczonych", (kontener:GetAttribute("Ukonczonych") or 0) + 1)
@@ -633,7 +686,13 @@ local function podlaczKontenery()
 							if r == "koniec" then
 								zdarzenie(g, kw.zdarzenie)
 							elseif r == "ponow" then
-								ustawBon(g, stany[g].st.krok) -- pudło koła: następna próba też darmowa
+								-- Karol 16.12 (D-292): pudło koła kosztuje rolkę (pełna cena); po rybki.proby_ulepszenia
+								-- próbach krok i tak idzie dalej — Rybki ze startu wystarczą na następne kroki
+								local sw = stany[g]
+								sw.pudla = (sw.pudla or 0) + 1
+								if sw.pudla >= (D.rybki and D.rybki.proby_ulepszenia or 3) then
+									zdarzenie(g, kw.zdarzenie)
+								end
 							end
 						end
 					end
@@ -751,7 +810,7 @@ end
 local SAMO = {}
 
 -- kowal: broń klasy w ręku (kuźnia, plik Pawła — Sygnaly/Poradnik "bron", D-282: nic, gdy broń już w ręku; wykuta broń
--- w plecaku → zakłada; inaczej wykucie broni pierwszej krainy ze składników daru, za darmo z bonem kroku)
+-- w plecaku → zakłada; inaczej wykucie broni pierwszej krainy ze składników daru, za Rybki ze startu — D-292)
 function SAMO.bron(gracz)
 	local r = kuznia(D.samo.kuznia, gracz)
 	if type(r) ~= "table" then
@@ -797,14 +856,15 @@ function SAMO.sztuka(gracz, w)
 	return "blad:" .. tostring(type(r) == "table" and r.powod or r)
 end
 
--- jajko: pet z jajka kroku (PetyProba/Sygnaly/SterowanieSerwera "kup" — haczyk gry, zostaje w wydaniu; za darmo z bonem
--- kroku); bez pokazu w świecie: napis „Hatched…” i pet przy graczu; raz na profil (dary.jajko)
+-- jajko: pet z jajka kroku (PetyProba/Sygnaly/SterowanieSerwera "kup" — haczyk gry, zostaje w wydaniu; pełna cena z Rybek
+-- ze startu, blokada poradnika pozwala tylko na to jajko); bez pokazu w świecie: napis „Hatched…” i pet przy graczu; raz na
+-- profil (dary.jajko)
 function SAMO.jajko(gracz, w)
 	if w.st.dary.jajko then
 		return "juz"
 	end
 	local f = sygnal(D.pety.kontener, D.pety.sygnal)
-	local b = D.etapy.jajko and D.etapy.jajko.bon
+	local b = D.etapy.jajko and D.etapy.jajko.wydatek
 	if not (f and b) then
 		return "blad:brak_petow"
 	end
@@ -906,7 +966,7 @@ zdarzenia.OnServerEvent:Connect(function(gracz, rodzaj, arg)
 	end
 end)
 
--- pętla: podłączenia (kontenery mogą dojść później), odnowienie bonu przed wygaśnięciem, czas w kroku i ciche
+-- pętla: podłączenia (kontenery mogą dojść później), czas w kroku i ciche
 -- zabezpieczenie (D-282)
 task.spawn(function()
 	local poprzedni = os.clock()
@@ -934,13 +994,6 @@ task.spawn(function()
 				end
 			end
 			local k = (D.etapy[w.st.krok] or {}).koniec
-			-- krok z „ponow” (koło ocen): bon odnawiany co chwilę — pudło niczego nie kosztuje, także gdy dwa pudła z rzędu
-			-- dają ten sam napis atrybutu (wtedy atrybut się nie zmienia i słuchacz nie dostaje zdarzenia)
-			local odnow = if k and k.ponow then 1.5 else D.bon_s / 2
-			if w.aktywny and g.Parent == Players and L.bon(D, w.st.krok) and not w.bezOdnowy
-				and os.clock() - (w.bonCzas or 0) > odnow then
-				ustawBon(g, w.st.krok)
-			end
 			-- warunek „pakiet” (questy): podpis pól pakietu profilu inny niż przy wejściu w krok
 			if w.aktywny and g.Parent == Players and k and k.rodzaj == "pakiet" then
 				local teraz = L.podpisPakietu(wolaj(sygnal(SG.kontener, SG.dane), "czytaj", g, k.pakiet), k.pola)
@@ -966,7 +1019,7 @@ local function pominPoradnik(gracz, w)
 	w.aktywny = false
 	gracz:SetAttribute(A.krok, w.st.krok)
 	zapiszProfil(gracz, w)
-	wolaj(sygnal(SG.kontener, SG.sterowanie), "bon", gracz, nil)
+	zdejmijBlokade(gracz)
 	gracz:SetAttribute(A.trwa, false)
 	zdarzenia:FireClient(gracz, "koniec", { pominiety = true })
 	kontener:SetAttribute("Pominietych", (kontener:GetAttribute("Pominietych") or 0) + 1)
