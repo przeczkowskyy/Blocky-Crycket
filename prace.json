@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T10:39:07+01:00",
+ "aktualizacja": "2026-12-16T10:43:36+01:00",
  "prace": [
   {
    "id": "d285-dane",
@@ -67,9 +67,10 @@
    "id": "d287-walka-ui",
    "tytul": "Walka: statystyki pod karta zycia, GINGER, podpowiedz teleportu",
    "stan": "w_toku",
+   "etap": "wdrozenie do Studio i proby Play (czekam na wolne Studio)",
    "start": "2026-12-16T10:19:24+01:00",
-   "koniec_szacowany": "2026-12-16T13:19:24+01:00",
-   "aktualizacja": "2026-12-16T10:19:24+01:00",
+   "koniec_szacowany": "2026-12-16T13:30:00+01:00",
+   "aktualizacja": "2026-12-16T10:43:35+01:00",
    "obszary": [
     "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
     "src/server/Walka",
