@@ -86,23 +86,29 @@ nowy("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12
 nowy("UIStroke", { Color = GRANAT, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, dymek)
 
 -- rozmiar z wysokości ekranu: telefon ≥ 64 px (palec), duży ekran najwyżej 112 px.
--- Miejsce: poza walką u góry po prawej (pod paskiem Roblox); w walce u góry stoi karta życia wroga, więc przycisk
--- schodzi na środek prawej krawędzi (nad przyciskami tempa) i staje nad oknem walki (DisplayOrder 101–103), żeby
--- dało się nim zatrzymać serię.
+-- Miejsce: poza walką u góry po prawej (pod paskiem Roblox). W walce — D-292 (Karol 16.12.2026: „przycisk AUTO walki
+-- przy UI profilu gracza”): przycisk przechodzi do ramki MiejsceAuto okna walki (InterfejsWalki2 układa ją pod
+-- portretem gracza, pod zakładką statystyk) i ma jej rozmiar; dymek staje na środku ekranu nad oknem walki
+-- (DisplayOrder 104). Okno walki przed zniszczeniem wyjmuje przycisk z ramki (rodzic nil) — wtedy wraca tutaj.
 local wWalce = false
 local function ulozRozmiar()
 	local kamera = workspace.CurrentCamera
 	local h = if kamera then kamera.ViewportSize.Y else 720
 	local bok = math.clamp(math.floor(h * 0.12), 64, 112)
-	przycisk.Size = UDim2.fromOffset(bok, bok)
+	local wRamce = przycisk.Parent ~= gui
+	if not wRamce then
+		przycisk.Size = UDim2.fromOffset(bok, bok)
+	end
 	local szer = math.clamp(math.floor(h * 0.42), 220, 380)
 	dymek.Size = UDim2.fromOffset(szer, math.floor(bok * 0.62))
 	if wWalce then
 		gui.DisplayOrder = 104
-		przycisk.AnchorPoint = Vector2.new(1, 0.5)
-		przycisk.Position = UDim2.new(1, -14, 0.45, 0)
-		dymek.AnchorPoint = Vector2.new(1, 0.5)
-		dymek.Position = UDim2.new(1, -14 - bok - 12, 0.45, 0)
+		if not wRamce then
+			przycisk.AnchorPoint = Vector2.new(1, 0.5)
+			przycisk.Position = UDim2.new(1, -14, 0.45, 0)
+		end
+		dymek.AnchorPoint = Vector2.new(0.5, 0.5)
+		dymek.Position = UDim2.fromScale(0.5, 0.42)
 	else
 		gui.DisplayOrder = 20
 		przycisk.AnchorPoint = Vector2.new(1, 0)
@@ -248,12 +254,37 @@ end)
 ------------------------------------------------------------ widoczność (kraina z potworami albo trwająca seria)
 local pozaOd: number? = nil
 local playerGui = gracz:WaitForChild("PlayerGui")
+
+-- D-292: przycisk w ramce MiejsceAuto okna walki (gdy jest i przycisk ma być widać), inaczej w swoim ScreenGui
+local function umiescPrzycisk(ramka: Instance?)
+	if ramka and ramka:IsA("GuiObject") and ramka:IsDescendantOf(playerGui) then
+		if przycisk.Parent ~= ramka then
+			przycisk.AnchorPoint = Vector2.new(0.5, 0)
+			przycisk.Position = UDim2.fromScale(0.5, 0)
+			przycisk.Size = UDim2.fromScale(1, 1)
+			przycisk.Parent = ramka
+		end
+	elseif przycisk.Parent ~= gui then
+		pcall(function()
+			przycisk.Parent = gui
+		end)
+		ulozRozmiar()
+	end
+end
+przycisk.AncestryChanged:Connect(function()
+	if przycisk.Parent == nil then
+		task.defer(umiescPrzycisk, nil)
+	end
+end)
+
 while true do
 	local trwa = gracz:GetAttribute("AutoWalka") == true
 	local tu = wKrainie()
 	gui.Enabled = tu or trwa
 	local scena = playerGui:FindFirstChild("TestWalki2Cutscenka") -- okno walki (InterfejsWalki2)
 	local walka = scena ~= nil and scena:IsA("ScreenGui") and scena.Enabled
+	local ramka = if walka and (tu or trwa) then scena:FindFirstChild("MiejsceAuto", true) else nil
+	umiescPrzycisk(ramka)
 	if walka ~= wWalce then
 		wWalce = walka
 		ulozRozmiar()

@@ -3120,6 +3120,8 @@ function Sesja:rozpocznij(walka)
 	self.katyTwarzy = {}
 	self.pomiarTwarzy = nil
 	self.torUpadku = nil
+	self.rozpad = nil -- D-292: rozpad Strażnika (rozpadPokonanego)
+	self:atrybut("BossRozpad", nil)
 	self.czasUjeciaPokonanego = nil
 	self.upadekWUjeciu = nil
 	self.katObjazduMin = nil
@@ -3283,6 +3285,7 @@ function Sesja:krokSceny(d: number, dt: number)
 		self.final.lup = true
 		if self.zwyciezca == "gracz" then
 			self:wyrzucLup(false)
+			self:rozpadPokonanego(false) -- D-292: ciało bossa znika, gdy wypada z niego łup
 		end
 	end
 	self:aktualizujPozy(tau)
@@ -3292,6 +3295,72 @@ function Sesja:krokSceny(d: number, dt: number)
 	end
 	self.fx:krok(d)
 	self:aktualizujKamere(tau, dt)
+end
+
+--[[ D-292 (Karol 16.12.2026: „po zabiciu bossa, jak z niego wypada klucz, to jego korpus powinien zniknąć”): pokonany
+	Strażnik krainy (ranga „straznik”) rozpada się w chmurę iskier w chwili, gdy wypada z niego łup — bryły gasną przez
+	ROZPAD_S s (LocalTransparencyModifier, jak chowanie aktorów), światła i cząsteczki modelu gasną od razu. Zwykłe potwory
+	leżą jak dotąd (ich klipy upadku są pozą końcową: kałuża, stos głazów). Atrybut kontenera BossRozpad dla prób. ]]
+local ROZPAD_S = 0.9
+function Sesja:rozpadPokonanego(natychmiast: boolean)
+	if self.rozpad or self.pokonany ~= "wrog" then
+		return
+	end
+	local w = self.walka and self.walka.strony and self.walka.strony.wrog
+	if type(w) ~= "table" or w.ranga ~= "straznik" then
+		return
+	end
+	local P = self.aktorzy[self.pokonany]
+	if not P or not P.model then
+		return
+	end
+	local czesci, inne = {}, {}
+	for _, d in P.model:GetDescendants() do
+		if d:IsA("BasePart") or d:IsA("Decal") or d:IsA("Texture") then
+			table.insert(czesci, d)
+		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") or d:IsA("Fire")
+			or d:IsA("Sparkles") or d:IsA("Smoke") then
+			table.insert(inne, d)
+		elseif d:IsA("BillboardGui") or d:IsA("SurfaceGui") then
+			table.insert(inne, d)
+		end
+	end
+	for _, d in inne do
+		pcall(function()
+			d.Enabled = false
+		end)
+	end
+	local rozpad = { wiek = if natychmiast then ROZPAD_S else 0 }
+	self.rozpad = rozpad
+	local function ustaw(x: number)
+		for _, d in czesci do
+			if d.Parent and d.LocalTransparencyModifier < x then
+				d.LocalTransparencyModifier = x
+			end
+		end
+	end
+	if natychmiast then
+		ustaw(1)
+	else
+		local poz = P:cfZiemi().Position + Vector3.new(0, (P.wpis.wysokosc or 4) * 0.45, 0)
+		local wys = P.wpis.wysokosc or 4
+		pcall(function()
+			self.fx:pyl(poz, { Color3.fromHex("#FFF3B0"), Color3.fromHex("#B6F27A") }, 46, 1.3, Vector3.new(0, 2.5, 0), math.max(0.6, wys * 0.16))
+			self.fx:iskry(poz, { Color3.fromHex("#FFE27A"), Color3.fromHex("#FFFFFF"), Color3.fromHex("#9BE37A") }, 22, 14, math.max(1, wys * 0.2), 6)
+		end)
+		self.fx:dodaj({
+			krok = function(_, d)
+				rozpad.wiek += d
+				local t = math.clamp(rozpad.wiek / ROZPAD_S, 0, 1)
+				ustaw(t * t * (3 - 2 * t))
+				return t < 1
+			end,
+			zniszcz = function()
+				ustaw(1)
+			end,
+		})
+	end
+	self:atrybut("BossRozpad", true)
 end
 
 function Sesja:wyrzucLup(natychmiast: boolean)
@@ -3551,6 +3620,7 @@ function Sesja:pomin(wymus: boolean?)
 	self.wstrzasKam.sila = 0
 	if self.zwyciezca == "gracz" then
 		self:wyrzucLup(true)
+		self:rozpadPokonanego(true) -- D-292: po pominięciu Strażnika od razu bez ciała
 	end
 end
 

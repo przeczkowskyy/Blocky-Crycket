@@ -405,6 +405,70 @@ if game:GetService("RunService"):IsClient() then
 	sluchajLupuSkladnikow()
 end
 
+--[[ D-292 (Karol 16.12.2026: „czasem wypada item z potworów — nie widać go w UI po wygranej walce”): przedmiot z łupu
+	kowala (D-235) na karcie wyniku. Serwer kowala losuje go, gdy stan gracza pokaże łup walki (zmiana XP) albo przy końcu
+	pokazu — zwykle tuż przed kartą wyniku albo zaraz po niej. Klient dostaje zdarzenie ZdarzeniaKowala „lup” (nazwa,
+	nowy, założony), a id (do ikony) z atrybutu kontenera OstatniLup („kto:ranga:id:nowy|zapas”), który serwer ustawia
+	tuż przed zdarzeniem. Gdy przedmiot przyjdzie przy otwartej karcie wyniku — kafel dochodzi na żywo. ]]
+local ZDOBYCZ_WAZNA_S = 12
+local ostatniaZdobycz: { id: string, nazwa: string, nowy: boolean, czas: number }? = nil
+local sluchaczeZdobyczy: { [any]: (any) -> () } = {}
+local function sluchajZdobyczy()
+	task.spawn(function()
+		local gracz = game:GetService("Players").LocalPlayer
+		local kowal = workspace:WaitForChild("KowalProba", 120)
+		local zdalne = kowal and kowal:WaitForChild("Zdalne", 60)
+		local ev = zdalne and zdalne:WaitForChild("ZdarzeniaKowala", 60)
+		if not (gracz and kowal and ev and ev:IsA("RemoteEvent")) then
+			return
+		end
+		ev.OnClientEvent:Connect(function(polecenie, nazwa, nowy)
+			if polecenie ~= "lup" or type(nazwa) ~= "string" or nazwa == "" then
+				return
+			end
+			local id = ""
+			local v = kowal:GetAttribute("OstatniLup")
+			if type(v) == "string" then
+				local kto, _, i = string.match(v, "^([^:]+):([^:]*):([^:]+):")
+				if kto == gracz.Name and i then
+					id = i
+				end
+			end
+			local z = { id = id, nazwa = nazwa, nowy = nowy == true, czas = os.clock() }
+			ostatniaZdobycz = z
+			for _, f in sluchaczeZdobyczy do
+				task.spawn(f, z)
+			end
+		end)
+	end)
+end
+local function zabierzZdobycz(): { id: string, nazwa: string, nowy: boolean, czas: number }?
+	local z = ostatniaZdobycz
+	ostatniaZdobycz = nil
+	if not z or os.clock() - z.czas > ZDOBYCZ_WAZNA_S then
+		return nil
+	end
+	return z
+end
+local function obrazZdobyczy(id: string): string?
+	for _, nazwa in { "IkonyPrzedmiotow", "IkonyBizuterii" } do
+		local ikony = modulShared(nazwa)
+		local o = ikony and ikony[id]
+		if type(o) == "string" and string.find(o, "^rbxassetid://%d+$") then
+			return o
+		end
+	end
+	local items = modulShared("Items")
+	local it = items and items[id]
+	if type(it) == "table" and type(it.icon) == "string" and it.icon ~= "" then
+		return it.icon
+	end
+	return nil
+end
+if game:GetService("RunService"):IsClient() then
+	sluchajZdobyczy()
+end
+
 -- napisy po angielsku (pytanie 120): klucz aktora → nazwa na tabliczce (potwory jak w Bonk, DaneBonk.luau)
 local NAZWY_AKTOROW = {
 	mag = "MAGE", wojownik = "WARRIOR", zwiadowca = "SCOUT",
@@ -753,6 +817,9 @@ function Interfejs.nowy(playerGui: Instance, Ustawienia: any)
 	self:_zbudujWynik()
 	self:_zbudujPasywki()
 	self:_zbudujStaty() -- D-287: statystyki pod kartą życia
+	sluchaczeZdobyczy[self] = function(z)
+		self:_pokazZdobycz(z)
+	end
 
 	self.zegar = self:_tekst(self.kadr, {
 		Name = "Zegar", Visible = false, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0.02, 0.83),
@@ -826,10 +893,20 @@ function Interfejs:_przelicz()
 	for strona, z in self.pasywki or {} do
 		z.ramka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines + 0.31)
 	end
+	-- D-292 (Karol 16.12.2026): „TURN X” na samej górze ekranu, nad VS. Gdy pasek Roblox zachodzi na kadr (telefon) —
+	-- pigułka w pasku, na środku (przyciski Roblox stoją po bokach), VS jak dotąd między kartami; inaczej pigułka tuż
+	-- pod górną krawędzią kadru, a romb VS schodzi pod nią (na wysokość środka kart walczących)
 	if self.vs then
-		self.vs.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.07)
-		self.turaTlo.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.143)
-		self.tura.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.143 + 0.03)
+		local turaGora
+		if zajete > 0 then
+			turaGora = math.max(0.004, (zajete / 2) / kadrWys - 0.03)
+			self.vs.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.07)
+		else
+			turaGora = 0.012
+			self.vs.Position = UDim2.fromScale(0.5, math.max(self.gornyMargines + 0.07, turaGora + 0.06 + 0.075 + 0.006))
+		end
+		self.turaTlo.Position = UDim2.fromScale(0.5, turaGora)
+		self.tura.Position = UDim2.fromScale(0.5, turaGora + 0.03)
 	end
 	-- wstęga z nazwą umiejętności: pod licznikiem tury; gdy pasek Roblox u góry (telefon, okno bez pasów) spycha
 	-- tabliczki w dół, wstęga idzie na dół ekranu między przyciski tempa a POMIŃ — inaczej zasłaniała paski życia
@@ -1537,6 +1614,7 @@ end
 -- wgrania zapasowa ikona kryształu (IkonaOdlamek); pod rzędem jedna linia opisu („Forest Gem: Activates the teleport gate.”)
 local KAFLE_WYNIKU = {
 	{ id = "przedmiot", obraz = "IkonaOdlamek", przedmiot = true, podpis = "ITEM" },
+	{ id = "zdobycz", obraz = "IkonaOdlamek", zdobycz = true, podpis = "NEW ITEM" }, -- D-292: przedmiot z potwora (kowal)
 	{ id = "rybki", obraz = "Rybka", stale = true, pole = "zloto", podpis = "FISH" },
 	{ id = "gemy", obraz = "Diament", stale = true, pole = "gemy", podpis = "DIAMONDS" },
 	{ id = "xp", obraz = "IkonaXP", stale = true, pole = "doswiadczenie", podpis = "EXP" },
@@ -1808,9 +1886,8 @@ function Interfejs:_statKarta(strona: string)
 		local kafel, wartosc = self:_statKafel(karta, s, zi + 1)
 		c.kafle[s.klucz] = { kafel = kafel, wartosc = wartosc }
 	end
-	if not lewa then
-		c.stopka, c.stopkaNapis = self:_statStopka(karta, "Stopka", zi + 1)
-	end
+	-- D-292 (Karol 16.12): stopka DMG / CRIT / DODGE na obu kartach (dawna pigułka gracza zniknęła z rogu ekranu)
+	c.stopka, c.stopkaNapis = self:_statStopka(karta, "Stopka", zi + 1)
 	return c
 end
 
@@ -1843,33 +1920,70 @@ function Interfejs:_statPorownanie()
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = zi + 2,
 	}, 2.5)
 	p.kostka = self:_kostka(karta, zi + 2)
+	-- D-292: dwie stopki — gracza („YOU DMG …”, dawna pigułka) i wroga
+	p.stopkaG, p.stopkaGNapis = self:_statStopka(karta, "StopkaGracza", zi + 1)
 	p.stopka, p.stopkaNapis = self:_statStopka(karta, "Stopka", zi + 1)
 	return p
 end
 
+--[[ D-292 (Karol 16.12.2026, po własnym przejściu gry): „statystyki potwora i gracza rozsuwane pod oknem życia gracza —
+	po prostu jako strzałka przy UI profilu gracza; tak samo przycisk AUTO walki”. Zamiast pigułki DMG / CRIT / DODGE
+	w lewym dolnym rogu: mała granatowa zakładka ze strzałką pod portretem każdej strony (StrzalkaGracza, StrzalkaWroga);
+	dotknięcie strzałki (albo karty życia) rozwija statystyki pod kartami walczących, następne zwija. Pod strzałką gracza
+	stoi miejsce na przycisk AUTO (MiejsceAuto, Frame w kadrze) — src/client/AutoWalkaClient wkłada tam swój przycisk na
+	czas walki w krainie. Ikony efektów i zapowiedzi pasywek schodzą pod rozwinięte karty (żeby ich nie zasłaniały). ]]
 function Interfejs:_zbudujStaty()
-	local st = { karty = { gracz = self:_statKarta("gracz"), wrog = self:_statKarta("wrog") }, porownanie = self:_statPorownanie() }
-	-- pigułka gracza nad kartą (ZIndex wyżej), ze znakiem „+” / „−” (podpowiedź, że się rozwija)
-	st.pigulka, st.pigulkaNapis = self:_statStopka(self.kadr, "StatyPigulka", 24)
-	st.pigulka.AnchorPoint = Vector2.new(0, 0.5)
-	st.pigulka.Visible = false
-	st.pigulkaNapis.AnchorPoint = Vector2.new(0, 0.5)
-	st.znak = self:_pigulka(st.pigulka, "Zolta", {
-		Name = "Znak", AnchorPoint = Vector2.new(1, 0.5), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 27,
-	})
-	st.znakNapis = self:_tekst(st.znak, {
-		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.7, 0.7),
-		Font = NAGLOWKI, Text = "+", TextColor3 = C.NAVY, ZIndex = 28,
-	})
-	-- cel dotyku: co najmniej MIN_DOTYK pkt wysokości (pigułka na telefonie ma ok. 31 pkt)
-	st.dotyk = self:_nowy("TextButton", {
-		Name = "Dotyk", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false,
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), ZIndex = 29,
-	}, st.pigulka)
+	local st = { karty = { gracz = self:_statKarta("gracz"), wrog = self:_statKarta("wrog") }, porownanie = self:_statPorownanie(),
+		strzalki = {} }
 	local function przelacz()
 		self:przelaczStaty()
 	end
-	table.insert(self.polaczenia, st.dotyk.Activated:Connect(przelacz))
+	local kit = C.Kit
+	local obrazStrzalki = kit and kit.Male and kit.Male.StrzalkaDol
+	for _, strona in { "gracz", "wrog" } do
+		local ramka = self:_pigulka(self.kadr, "Granatowa", {
+			Name = if strona == "gracz" then "StrzalkaGracza" else "StrzalkaWroga", AnchorPoint = Vector2.new(0.5, 0),
+			Visible = false, ZIndex = 24,
+		})
+		local obraz
+		if type(obrazStrzalki) == "table" and type(obrazStrzalki[1]) == "string" then
+			obraz = self:_nowy("ImageLabel", {
+				Name = "Strzalka", BackgroundTransparency = 1, Image = obrazStrzalki[1], ScaleType = Enum.ScaleType.Fit,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.7, 0.74),
+				ZIndex = 26,
+			}, ramka)
+		else
+			obraz = self:_tekst(ramka, {
+				Name = "Strzalka", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.6, 0.8),
+				Font = NAGLOWKI, Text = "V", TextColor3 = self.K.zolty, ZIndex = 26,
+			}, 2)
+		end
+		-- cel dotyku: co najmniej MIN_DOTYK pkt wysokości (zakładka na telefonie ma ok. 20 pkt)
+		local dotyk = self:_nowy("TextButton", {
+			Name = "Dotyk", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false,
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), ZIndex = 27,
+		}, ramka)
+		table.insert(self.polaczenia, dotyk.Activated:Connect(przelacz))
+		st.strzalki[strona] = { ramka = ramka, obraz = obraz, dotyk = dotyk }
+	end
+	st.miejsceAuto = self:_nowy("Frame", {
+		Name = "MiejsceAuto", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Visible = false, ZIndex = 24,
+	}, self.kadr)
+	-- przycisk AUTO w miejscu (albo jego zniknięcie) zmienia miejsce zapowiedzi pasywek
+	table.insert(self.polaczenia, st.miejsceAuto.ChildAdded:Connect(function()
+		task.defer(function()
+			if not self.zniszczony then
+				self:_ulozStaty()
+			end
+		end)
+	end))
+	table.insert(self.polaczenia, st.miejsceAuto.ChildRemoved:Connect(function()
+		task.defer(function()
+			if not self.zniszczony then
+				self:_ulozStaty()
+			end
+		end)
+	end))
 	for _, p in self.paski do
 		local b = self:_nowy("TextButton", {
 			Name = "DotykStatow", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false,
@@ -1915,14 +2029,15 @@ function Interfejs:_ustawStaty(strony)
 	local krotka = string.match(if pw then pw.nazwa.Text else "", "(%S+)%s*$") or "ENEMY"
 	local losowane = w.losowane == true
 	local kg, kw, p = st.karty.gracz, st.karty.wrog, st.porownanie
-	st.pigulkaNapis.Text = rzad(g)
 	kg.tytul.Text = "YOUR STATS"
+	kg.stopkaNapis.Text = rzad(g)
 	kw.tytul.Text = krotka .. " STATS"
 	kw.kostka.Visible = losowane
 	kw.stopkaNapis.Text = rzad(w)
 	p.nazwaW.Text = krotka
 	p.kostka.Visible = losowane
-	p.stopkaNapis.Text = rzad(w)
+	p.stopkaGNapis.Text = "YOU  " .. rzad(g)
+	p.stopkaNapis.Text = krotka .. "  " .. rzad(w)
 	for _, s in STATY do
 		local vg = tonumber(g.statystyki[s.klucz]) or 0
 		local vw = tonumber(w.statystyki[s.klucz]) or 0
@@ -1983,82 +2098,107 @@ function Interfejs:_ulozStaty()
 	local function px(v: number): number
 		return math.floor(v * u + 0.5)
 	end
-	local widac = self.statyDane ~= nil and self.statyPokazane == true
+	local karty = self.statyPokazane == true -- karty walczących na ekranie (walka; karta wyniku je chowa)
+	local widac = self.statyDane ~= nil and karty
 	local rozw = widac and pamiecStatow.rozwiniete
-	st.pigulka.Visible = widac
 	self.gui:SetAttribute("StatyWidoczne", widac)
 	self.gui:SetAttribute("StatyRozwiniete", rozw)
-	st.znakNapis.Text = if rozw then "-" else "+"
-	if not widac then
-		st.karty.gracz.karta.Visible = false
-		st.karty.wrog.karta.Visible = false
-		st.porownanie.karta.Visible = false
-		if self.wstegaY and self.umiejetnosc and self.wstegaNaDole then
-			self.umiejetnosc.Position = UDim2.fromScale(0.235, 0.905)
-		end
-		self.wstegaX, self.wstegaY = nil, nil
-		return
+	-- geometria kart walczących w pikselach kadru (jak UIAspectRatioConstraint tabliczki: najwyżej 0,5 szerokości)
+	local tabW = math.min(0.5 * S, WYS_TABLICZKI * H * PROPORCJE_TABLICZKI)
+	local tabH = tabW / PROPORCJE_TABLICZKI
+	local gora = (self.gornyMargines or 0.045) * H
+	local x0 = math.floor(0.025 * S + 0.5)
+	local prawa = math.floor(0.975 * S + 0.5)
+	local portretW = 200 / TAB_W * tabW
+	local kolumna = 222 / TAB_W * tabW -- od zewnętrznej krawędzi karty do kolumny nazwy (i ikon efektów)
+	local dolKarty = gora + tabH
+	-- zakładki ze strzałką pod portretami (ramka portretu kończy się na 200 z 216 jednostek tabliczki)
+	local strH = math.max(math.floor(0.25 * tabH + 0.5), math.ceil(18 * f))
+	local strW = math.floor(portretW * 0.66 + 0.5)
+	local strGora = math.floor(gora + tabH * (200 / TAB_H) + px(3) + 0.5)
+	for strona, s in st.strzalki do
+		local cx = if strona == "gracz" then x0 + portretW / 2 else prawa - portretW / 2
+		s.ramka.Position = UDim2.fromOffset(math.floor(cx + 0.5), strGora)
+		s.ramka.Size = UDim2.fromOffset(strW, strH)
+		s.ramka.Visible = widac
+		s.obraz.Rotation = if rozw then 180 else 0
+		s.dotyk.Size = UDim2.new(1, px(16), 0, math.max(strH, math.ceil(MIN_DOTYK * f)))
 	end
+	-- miejsce na przycisk AUTO: pod zakładką gracza, kwadrat (przycisk ma pod sobą pigułkę z napisem do 1,18 boku)
+	local autoBok = math.clamp(math.floor(0.72 * tabH + 0.5), math.ceil(MIN_DOTYK * f), math.ceil(112 * f))
+	local autoGora = strGora + strH + px(8)
+	st.miejsceAuto.Position = UDim2.fromOffset(math.floor(x0 + portretW / 2 + 0.5), autoGora)
+	st.miejsceAuto.Size = UDim2.fromOffset(autoBok, autoBok)
+	st.miejsceAuto.Visible = karty
+	local autoJest = false
+	for _, c in st.miejsceAuto:GetChildren() do
+		if c:IsA("GuiObject") and c.Visible then
+			autoJest = true
+		end
+	end
+	self.gui:SetAttribute("AutoWMiejscu", autoJest)
+	local dolAuto = if autoJest then autoGora + math.ceil(autoBok * 1.2) else 0
+
 	local m, odst, pad = px(ST.marg), px(ST.odstep), px(ST.pad)
 	local hR = math.max(WYS_PRZYCISKOW * H, MIN_DOTYK * f)
 	local dol = 0.955 * H
-	-- pigułka gracza: środek na wysokości środka rzędu przycisków, w lewym dolnym rogu (wewnątrz karty gracza)
+	local goraRzedu = dol - hR
 	local pigH = px(ST.pigH)
 	local napisH = math.max(0.58 * pigH, MIN_NAPIS_STATOW * f)
-	local znakW = math.floor(pigH * 0.78)
-	local tekstW = math.ceil(szerokoscNapisu(st.pigulkaNapis.Text, napisH) * 1.06)
-	local pigW = tekstW + 2 * pad + znakW
-	local x0 = math.floor(0.025 * S + 0.5)
-	local srodekY = dol - hR / 2
-	st.pigulka.Position = UDim2.fromOffset(x0 + m, srodekY)
-	st.pigulka.Size = UDim2.fromOffset(pigW, pigH)
-	st.pigulkaNapis.Position = UDim2.new(0, pad, 0.5, 0)
-	st.pigulkaNapis.Size = UDim2.fromOffset(tekstW, napisH)
-	st.znak.Position = UDim2.new(1, -math.floor(pigH * 0.12), 0.5, 0)
-	st.znak.Size = UDim2.fromScale(0.78, 0.78)
-	st.dotyk.Size = UDim2.new(1, 2 * pad, 0, math.max(pigH, math.ceil(MIN_DOTYK * f)))
-	local pigGora, pigDol = srodekY - pigH / 2, srodekY + pigH / 2
-	-- lewa krawędź rzędu przycisków przy pełnym rzędzie (×1 ×2 ×4 3,46 + dźwięk 1 + SKIP 2,63 albo napis zamiast SKIP
-	-- 3,2 wysokości rzędu, dwa odstępy): karta, która by tam sięgała, staje nad rzędem, nie obok niego
-	local odstepRzedu = math.max(4, math.floor(10 * H / WYS_ODNIESIENIA + 0.5))
-	local przyciskiX = 0.975 * S - (7.66 * hR + 2 * odstepRzedu)
-	local goraRzedu = dol - hR
-	-- szeroki układ (makieta): obie karty mają się zmieścić pod ikonami efektów i nie zachodzić na siebie
-	local granicaEfektow = ((self.gornyMargines or 0.045) + 0.31) * H
+	local gornaKart = dolKarty + px(6)
+	-- szeroki układ (makieta 42): karta gracza pod jego kartą życia (od kolumny nazwy), karta wroga pod kartą wroga;
+	-- obie po swojej stronie środka ekranu, nad rzędem przycisków i nad wstęgą umiejętności (na dole po lewej)
 	local kafleW = 2 * px(ST.kafelW) + px(ST.odstepX)
 	local wysKafli = 3 * px(ST.kafelH) + 2 * px(ST.odstepY)
 	local h = m + px(ST.tytulH) + odst + wysKafli + odst + pigH + m
-	local wnG = math.max(kafleW, pigW)
-	local dolG = pigDol + m
-	local stopkaW = math.ceil(szerokoscNapisu(st.karty.wrog.stopkaNapis.Text, napisH) * 1.06) + 2 * pad
-	local wnW = math.max(kafleW, stopkaW)
-	local dolW = dol - hR - px(8)
-	local prawa = math.floor(0.975 * S + 0.5)
-	local szeroki = dolG - h >= granicaEfektow and dolW - h >= granicaEfektow
-		and x0 + wnG + 2 * m + px(8) <= prawa - wnW - 2 * m and x0 + wnG + 2 * m + px(8) <= przyciskiX
+	local stopkaGW = math.ceil(szerokoscNapisu(st.karty.gracz.stopkaNapis.Text, napisH) * 1.06) + 2 * pad
+	local stopkaWW = math.ceil(szerokoscNapisu(st.karty.wrog.stopkaNapis.Text, napisH) * 1.06) + 2 * pad
+	local wnG = math.max(kafleW, stopkaGW)
+	local wnW = math.max(kafleW, stopkaWW)
+	local xG = x0 + kolumna
+	local xW = prawa - kolumna -- prawa krawędź karty wroga
+	local srodek = S / 2
+	local szeroki = xG + wnG + 2 * m <= srodek - px(6) and xW - wnW - 2 * m >= srodek + px(6)
+		and gornaKart + h <= goraRzedu - px(6) and gornaKart + h <= 0.86 * H
 	self.gui:SetAttribute("StatyUklad", if szeroki then "szeroki" else "telefon")
-	local wnP, dolP, hP = 0, 0, 0 -- karta porównania (telefon): szerokość wnętrza, dół, wysokość
-	if szeroki then
-		self:_ulozStatKarte(st.karty.gracz, x0, dolG, wnG, h, u, napisH, pigH)
-		self:_ulozStatKarte(st.karty.wrog, prawa, dolW, wnW, h, u, napisH, pigH)
-	else
-		-- karta porównania nad pigułką: ikony, YOU, wróg, stopka wroga
+	local dolG, dolW = 0, 0 -- dół rozwiniętych kart po stronie gracza i wroga (piksele kadru; 0 = nic)
+	if rozw and szeroki then
+		-- karty mają kotwicę (0 / 1, 1) — pozycja to dolny róg
+		self:_ulozStatKarte(st.karty.gracz, xG, gornaKart + h, wnG, h, u, napisH, pigH)
+		self:_ulozStatKarte(st.karty.wrog, xW, gornaKart + h, wnW, h, u, napisH, pigH)
+		dolG, dolW = gornaKart + h, gornaKart + h
+	elseif rozw then
+		-- telefon: jedna karta porównania pod kartą życia gracza — ikony, YOU, wróg, stopki gracza i wroga
 		local p = st.porownanie
 		local kolN, ikH, wH = px(ST.kolNazwy), px(ST.ikonyH), px(ST.wierszH)
 		local napisW = math.max(0.62 * wH, MIN_NAPIS_STATOW * f)
 		local sH = math.max(px(ST.stopkaH), math.ceil(MIN_NAPIS_STATOW * f / 0.58))
 		local sNapis = math.max(0.58 * sH, MIN_NAPIS_STATOW * f)
-		local sW = math.ceil(szerokoscNapisu(p.stopkaNapis.Text, sNapis) * 1.06) + 2 * pad
+		local sW = math.max(math.ceil(szerokoscNapisu(p.stopkaNapis.Text, sNapis) * 1.06),
+			math.ceil(szerokoscNapisu(p.stopkaGNapis.Text, sNapis) * 1.06)) + 2 * pad
 		local wn = math.max(kolN + 6 * px(ST.kolW), sW)
-		wnP = wn
 		local kolW = (wn - kolN) / 6
 		local przerwa = px(4)
-		hP = m + ikH + przerwa + wH + przerwa + wH + odst + sH + m
-		dolP = pigGora - px(6)
-		if x0 + wn + 2 * m + px(6) > przyciskiX then
-			dolP = math.min(dolP, goraRzedu - px(6))
+		local hP = m + ikH + przerwa + wH + przerwa + wH + odst + sH + przerwa + sH + m
+		-- mały telefon (667 × 375): karta nie może schodzić na rząd przycisków (×1 ×2, SKIP) — najpierw mniejsze ikony
+		-- w nagłówku, potem węższe marginesy (napisy zostają ≥ 14 pkt)
+		local wolne = goraRzedu - px(4) - gornaKart
+		if hP > wolne then
+			local nowaIk = math.max(math.ceil(18 * f), ikH - math.ceil(hP - wolne))
+			hP -= ikH - nowaIk
+			ikH = nowaIk
 		end
-		p.karta.Position = UDim2.fromOffset(x0, dolP)
+		if hP > wolne then
+			local nowyM = math.max(px(5), m - math.ceil((hP - wolne) / 2))
+			hP -= 2 * (m - nowyM)
+			m = nowyM
+		end
+		local x = xG
+		if x + wn + 2 * m > 0.62 * S then
+			-- w lewo najwyżej do kolumny portretu (pod portretem stoją strzałka i AUTO)
+			x = math.max(math.ceil(x0 + portretW + px(6)), math.floor(0.62 * S - wn - 2 * m))
+		end
+		p.karta.Position = UDim2.fromOffset(x, gornaKart + hP)
 		p.karta.Size = UDim2.fromOffset(wn + 2 * m, hP)
 		local y1 = m + ikH / 2
 		local y2 = m + ikH + przerwa + wH / 2
@@ -2080,37 +2220,50 @@ function Interfejs:_ulozStaty()
 		p.nazwaW.Size = UDim2.fromOffset(nazwaWW, napisW)
 		p.kostka.Size = UDim2.fromOffset(kost, kost)
 		p.kostka.Position = UDim2.fromOffset(m + nazwaWW + przerwa, y3)
+		p.stopkaG.Position = UDim2.fromOffset(m, hP - m - 2 * sH - przerwa)
+		p.stopkaG.Size = UDim2.fromOffset(wn, sH)
+		p.stopkaGNapis.Size = UDim2.new(1, -2 * pad, 0, sNapis)
 		p.stopka.Position = UDim2.fromOffset(m, hP - m - sH)
 		p.stopka.Size = UDim2.fromOffset(wn, sH)
 		p.stopkaNapis.Size = UDim2.new(1, -2 * pad, 0, sNapis)
+		dolG = gornaKart + hP
+		if x + wn + 2 * m > xW - tabW + kolumna then
+			dolW = dolG -- karta sięga pod kartę wroga (mały telefon)
+		end
 	end
 	st.karty.gracz.karta.Visible = rozw and szeroki
 	st.karty.wrog.karta.Visible = rozw and szeroki
 	st.porownanie.karta.Visible = rozw and not szeroki
-	-- wstęga umiejętności na dole (telefon, okno z paskiem Roblox u góry) nie zasłania pigułki ani rozwiniętych kart:
-	-- zwinięte — nad pigułką; szeroki układ — między kartami; telefon — obok karty porównania, nad przyciskami
-	if self.umiejetnosc and self.wstegaNaDole then
-		local x, y = 0.235, math.min(0.905, (pigGora - px(6)) / H - 0.05)
-		local polW = 0.22 -- pół szerokości wstęgi razem z końcami (ułamek kadru)
-		if rozw and szeroki then
-			local xR, xL = (x0 + wnG + 2 * m) / S, (prawa - wnW - 2 * m) / S
-			if xL - xR >= 2 * polW + 0.02 then
-				x, y = (xR + xL) / 2, 0.905
-			else
-				y = (dolG - h - px(6)) / H - 0.05
-			end
-		elseif rozw then
-			local xR = (x0 + wnP + 2 * m) / S
-			if xR + 0.01 + 2 * polW <= 0.975 then
-				x, y = xR + 0.01 + polW, (goraRzedu - px(6)) / H - 0.05
-			else
-				y = (dolP - hP - px(6)) / H - 0.05
-			end
+	-- ikony efektów pod kartami: pod rozwiniętymi statystykami (zwinięte — na swoim miejscu, 232 z 216 jednostek)
+	for strona, pk in self.paski do
+		local d = if strona == "gracz" then dolG else dolW
+		local y = 232 / TAB_H
+		if d > 0 and tabH > 0 then
+			y = math.max(y, (d + px(6) - gora) / tabH)
 		end
-		self.umiejetnosc.Position = UDim2.fromScale(x, y)
-		self.wstegaX, self.wstegaY = x, y
-	else
-		self.wstegaX, self.wstegaY = nil, nil
+		pk.efekty.Position = UDim2.fromScale(pk.efekty.Position.X.Scale, y)
+	end
+	-- zapowiedzi pasywek: pod ikonami efektów, a gdy pod portretem stoi AUTO albo statystyki są rozwinięte — niżej
+	for strona, z in self.pasywki or {} do
+		local yPx = ((self.gornyMargines or 0.045) + 0.31) * H
+		if strona == "gracz" then
+			yPx = math.max(yPx, dolAuto + px(4), if dolG > 0 then dolG + tabH * 0.42 else 0)
+		elseif dolW > 0 then
+			yPx = math.max(yPx, dolW + tabH * 0.42)
+		end
+		z.ramka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, yPx / H)
+	end
+	-- wstęga umiejętności: przy rozwiniętych statystykach na dole po lewej (jak na telefonie), żeby nie zasłaniała kart
+	if self.umiejetnosc then
+		local naDole = self.wstegaNaDole or rozw
+		self.umiejetnosc.Position = UDim2.fromScale(if naDole then 0.235 else 0.5, if naDole then 0.905 else 0.3)
+		self.umiejetnosc.Size = UDim2.fromScale(if naDole then 0.36 else 0.4, if naDole then 0.08 else 0.07)
+		if naDole then
+			self.wstegaX, self.wstegaY = 0.235, 0.905
+		else
+			self.wstegaX, self.wstegaY = nil, nil
+		end
+		self.wstegaDolnaTeraz = naDole
 	end
 end
 
@@ -2566,10 +2719,11 @@ function Interfejs:_zakazane()
 		-- 10.12: karta Candy, kafelki efektów z licznikami do ok. 1,52 wysokości tabliczki; pigułka TURN szersza
 		dodaj(0, 0, szerT + 0.01, 0.35 + g) -- tabliczka gracza z maną i ikonami efektów
 		dodaj(1 - szerT - 0.01, 0, 1, 0.35 + g) -- tabliczka przeciwnika
-		dodaj(0.43, 0, 0.57, 0.215 + g) -- VS i licznik tury
+		-- D-292: licznik tury na samej górze, romb VS pod nim (dół rombu = jego środek + pół boku 0,15 kadru)
+		dodaj(0.43, 0, 0.57, (if self.vs then self.vs.Position.Y.Scale else 0.07 + g) + 0.085)
 	end
 	if self.umiejetnosc and self.umiejetnosc.Visible then
-		if self.wstegaNaDole then
+		if self.wstegaDolnaTeraz then
 			local x, y = self.wstegaX or 0.25, self.wstegaY or 0.905 -- D-287: miejsce zależy od statystyk
 			dodaj(x - 0.22, y - 0.055, x + 0.22, y + 0.095)
 		else
@@ -2578,10 +2732,12 @@ function Interfejs:_zakazane()
 	end
 	for strona, z in self.pasywki or {} do
 		if z.ramka.Visible then
+			-- D-292: miejsce zapowiedzi zależy od AUTO i rozwiniętych statystyk (_ulozStaty)
+			local y = z.ramka.Position.Y.Scale
 			if strona == "gracz" then
-				dodaj(0, 0.3 + g, 0.48, 0.415 + g)
+				dodaj(0, y - 0.01, 0.48, y + 0.105)
 			else
-				dodaj(0.52, 0.3 + g, 1, 0.415 + g)
+				dodaj(0.52, y - 0.01, 1, y + 0.105)
 			end
 		end
 	end
@@ -2592,7 +2748,8 @@ function Interfejs:_zakazane()
 	-- statystyki (D-287): pigułka gracza i rozwinięte karty (piksele GUI, jak kadr)
 	if self.staty then
 		local st = self.staty
-		for _, o in { st.pigulka, st.karty.gracz.karta, st.karty.wrog.karta, st.porownanie.karta } do
+		for _, o in { st.strzalki.gracz.ramka, st.strzalki.wrog.ramka, st.miejsceAuto, st.karty.gracz.karta, st.karty.wrog.karta,
+			st.porownanie.karta } do
 			if o.Visible then
 				local a, r = o.AbsolutePosition, o.AbsoluteSize
 				table.insert(wynik, { x0 = a.X, y0 = a.Y, x1 = a.X + r.X, y1 = a.Y + r.Y })
@@ -2821,11 +2978,25 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 	w.opisPrzedmiotu.Visible = przedmiot ~= nil
 	w.opisPrzedmiotu.Text = if przedmiot then (przedmiot.nazwa .. ": " .. tostring(przedmiot.opis or "")) else ""
 	w.liczniki = {}
+	-- D-292: przedmiot z łupu kowala (gdy przyszedł przed kartą; później dochodzi na żywo — _pokazZdobycz)
+	local zdobycz = zabierzZdobycz()
+	if not wygrana then
+		zdobycz = nil
+	end
+	w.wygrana = wygrana
+	w.zdobyczPokazana = zdobycz ~= nil
+	if zdobycz then
+		local kz = w.kafle.zdobycz
+		kz.ikona.Image = obrazZdobyczy(zdobycz.id) or GRAFIKI[kz.opis.obraz].id
+		kz.podpis.Text = if zdobycz.nowy then "NEW ITEM" else "ITEM" -- nazwa jest w dymku kowala; na telefonie długa nazwa byłaby nieczytelna
+		kz.ramka:SetAttribute("Zdobycz", zdobycz.nazwa)
+	end
 	local nr = 0
 	for _, opis in KAFLE_WYNIKU do
 		local kafel = w.kafle[opis.id]
 		local v = if opis.skladnik then (if skladnik then skladnik.ile else 0)
 			elseif opis.przedmiot then (if przedmiot then 1 else 0)
+			elseif opis.zdobycz then (if zdobycz then 1 else 0)
 			else (tonumber(lup[opis.pole]) or 0)
 		local jest = v > 0
 		-- D-291: pełny plecak składnika (limit 99) — kafel zostaje z podpisem BAG FULL (także gdy nic się nie zmieściło)
@@ -2917,7 +3088,32 @@ function Interfejs:ustawBlokadeJeszczeRaz(zostalo: number)
 	w.jeszcze:SetAttribute("Zablokowany", sekundy > 0)
 end
 
+-- D-292: przedmiot z potwora, który przyszedł, gdy karta wyniku już jest na ekranie — kafel dochodzi z „pyknięciem”
+function Interfejs:_pokazZdobycz(z)
+	local w = self.wynik
+	if self.zniszczony or not w or not w.uchwyt.Visible or not w.wygrana or w.zdobyczPokazana then
+		return
+	end
+	if ostatniaZdobycz == z then
+		ostatniaZdobycz = nil
+	end
+	w.zdobyczPokazana = true
+	local kafel = w.kafle.zdobycz
+	kafel.ikona.Image = obrazZdobyczy(z.id) or GRAFIKI[kafel.opis.obraz].id
+	kafel.ikona.ImageTransparency = 0
+	kafel.podpis.Text = if z.nowy then "NEW ITEM" else "ITEM"
+	kafel.ramka:SetAttribute("Zdobycz", z.nazwa)
+	kafel.ramka:SetAttribute("Wartosc", 1)
+	C.ustawBarwe(kafel.ramka, nil)
+	kafel.wartosc.Text = "+1"
+	kafel.wartosc.TextColor3 = self.K.bialy
+	kafel.skala.Scale = 0.01
+	kafel.ramka.Visible = true
+	TweenService:Create(kafel.skala, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+end
+
 function Interfejs:ukryjWynik()
+	self.wynik.wygrana = false
 	self.wynik.uchwyt.Visible = false
 	self.wynik.tlo.Visible = false
 	self.wynik.liczniki = {}
@@ -3324,6 +3520,7 @@ function Interfejs:zniszcz()
 		return
 	end
 	self.zniszczony = true
+	sluchaczeZdobyczy[self] = nil
 	for _, p in self.polaczenia do
 		p:Disconnect()
 	end
@@ -3344,6 +3541,15 @@ function Interfejs:zniszcz()
 	end
 	self.wynik.naZamknij = nil
 	ContextActionService:UnbindAction(AKCJA_ZAMKNIJ_WYNIK)
+	-- D-292: przycisk AUTO (cudzy — src/client/AutoWalkaClient) wychodzi z miejsca przed zniszczeniem okna; skrypt AUTO
+	-- widzi brak rodzica i wkłada go z powrotem do swojego ScreenGui
+	if self.staty and self.staty.miejsceAuto then
+		for _, c in self.staty.miejsceAuto:GetChildren() do
+			pcall(function()
+				c.Parent = nil
+			end)
+		end
+	end
 	self.gui:Destroy()
 end
 

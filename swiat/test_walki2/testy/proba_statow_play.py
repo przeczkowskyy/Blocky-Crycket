@@ -5,18 +5,24 @@
     python -B swiat/test_walki2/testy/proba_statow_play.py <folder wyjściowy poza repo> [--rozmiary okno,844x390,667x375]
 
 LISTA KONTROLNA (na każdym ekranie: okno Studio = komputer, emulacja telefonu 844 × 390 i 667 × 375):
-  S1 walka pokazowa (Zwiadowca 10 vs Leśny Troll 10, chwila z wstęgą umiejętności): pigułka DMG / CRIT / DODGE gracza
-     widoczna, statystyki zwinięte (domyślnie), pigułka nie zachodzi na przyciski ani na wstęgę umiejętności
-  S2 kliknięcie karty życia wroga (prawdziwe kliknięcie myszą w DotykStatow) rozwija statystyki: komputer — dwie karty
+  S1 walka pokazowa (Zwiadowca 10 vs Leśny Troll 10, chwila z wstęgą umiejętności): statystyki zwinięte (domyślnie),
+     strzałki pod portretami obu stron widoczne (D-292, Karol 16.12), przycisk AUTO (lokalny atrybut AutoKraina_Proba)
+     w miejscu pod strzałką gracza; strzałki i AUTO nie zachodzą na przyciski, wstęgę ani ikony efektów;
+     S7 licznik TURN nad rombem VS (D-292)
+  S2 kliknięcie strzałki wroga (prawdziwe kliknięcie myszą) rozwija statystyki: komputer — dwie karty
      (makieta 42), telefon — karta porównania; napisy statystyk ≥ 14 pkt na telefonie; karty nie zachodzą na przyciski,
-     karty walczących ani ikony efektów
-  S3 kliknięcie pigułki zwija statystyki
+     karty walczących, strzałki, AUTO ani ikony efektów
+  S3 kliknięcie strzałki gracza zwija statystyki
   S4 karta wyniku: statystyk nie widać
   S5 osobny egzemplarz interfejsu z danymi wzorcowymi (duże liczby, wróg wylosowany): kostka przy nazwie wroga,
      liczby wroga czerwone / zielone, skróty K (Liczby.skrot)
   S6 silnik w Studio (serwer): potwór z rozrzutem 0,1 — losowane, statystyki w widełkach ±10 %, ta sama walka z tego
      samego ziarna; SerwerPotworow w kontenerach krain woła silnik z rozrzutem 0,1
-Zrzuty: <wyj>/staty_<ekran>_{zwiniete,rozwiniete,wzorcowe}.jpg, wynik: <wyj>/wynik_statow.json.
+  S8 (D-292) karta wyniku egzemplarza wzorcowego: przedmiot z łupu kowala (zdarzenie ZdarzeniaKowala „lup” z serwera
+     przy otwartej karcie) dochodzi jako kafel NEW ITEM z ikoną przedmiotu
+  S9 (D-292, raz) wygrana ze Strażnikiem Lasu (ziarno wygranej szukane w silniku): po końcu walki ciało bossa
+     znika (atrybut BossRozpad, części modelu przezroczyste)
+Zrzuty: <wyj>/staty_<ekran>_{zwiniete,rozwiniete,wzorcowe,zdobycz}.jpg, boss_rozpad.jpg, wynik: <wyj>/wynik_statow.json.
 Play przez tools/studio_mcp.py (znacznik próby D-110 — bez prawdziwego zapisu postępu).
 """
 import argparse
@@ -62,10 +68,19 @@ local function prost(o)
 	return { x = o.AbsolutePosition.X, y = o.AbsolutePosition.Y, w = o.AbsoluteSize.X, h = o.AbsoluteSize.Y }
 end
 local kadr = gui:FindFirstChild("Kadr")
-for _, n in { "StatyPigulka", "StatyGracza", "StatyWroga", "StatyPorownanie", "Umiejetnosc", "TabliczkaGracza", "TabliczkaWroga" } do
+for _, n in { "StrzalkaGracza", "StrzalkaWroga", "MiejsceAuto", "StatyGracza", "StatyWroga", "StatyPorownanie", "Umiejetnosc",
+	"TabliczkaGracza", "TabliczkaWroga" } do
 	local o = kadr and kadr:FindFirstChild(n)
 	if o and widoczny(o) then
 		w.prost[n] = prost(o)
+	end
+end
+w.atr.AutoWMiejscu = gui:GetAttribute("AutoWMiejscu")
+w.gora = {}
+for _, n in { "Tura", "TuraTlo", "VS" } do
+	local o = kadr and kadr:FindFirstChild(n)
+	if o and widoczny(o) then
+		w.gora[n] = prost(o)
 	end
 end
 -- przyciski rzędu (każdy widoczny osobno) i ikony efektów pod kartami (gdy jakieś są)
@@ -179,6 +194,77 @@ return game:GetService("HttpService"):JSONEncode(wyn)
 '''
 
 
+WLASNE = {("StrzalkaGracza", "TabliczkaGracza"), ("StrzalkaWroga", "TabliczkaWroga")}
+NAD_KARTAMI = ["StrzalkaGracza", "StrzalkaWroga", "MiejsceAuto"]
+ID_ZDOBYCZY = "rycerz_las_miecz"  # ma ikonę w Shared.IkonyPrzedmiotow
+
+# S8: karta wyniku egzemplarza wzorcowego (wygrana), potem zdarzenie kowala z serwera
+WYNIK_ZDOBYCZY = r'''
+local ui = _G.ProbaStatowUI
+if not ui then return "brak egzemplarza" end
+local walka = { wynik = "wygrana", tury = 7, ziarno = 1, dziennik = {}, czas = 12, lup = {},
+	strony = { gracz = { nazwa = "Zwiadowca", poziom = 30 }, wrog = { nazwa = "Leśny Troll", poziom = 30 } } }
+ui:pokazWynik(walka, function() end, function() end)
+return "ok"
+'''
+LUP_KOWALA = r'''
+local k = workspace:FindFirstChild("KowalProba")
+local z = k and k:FindFirstChild("Zdalne") and k.Zdalne:FindFirstChild("ZdarzeniaKowala")
+local g = game:GetService("Players"):GetPlayers()[1]
+if not (z and g) then return "brak kowala" end
+k:SetAttribute("OstatniLup", string.format("%s:zwykly:__ID__:nowy", g.Name))
+z:FireClient(g, "lup", "Forest Knight Sword", true, false)
+return "ok"
+'''
+KAFEL_ZDOBYCZY = r'''
+local ui = _G.ProbaStatowUI
+local k = ui and ui.gui:FindFirstChild("Kafel_zdobycz", true)
+local w = { jest = k ~= nil }
+if k then
+	w.widac = k.Visible and ui.wynik.uchwyt.Visible
+	w.zdobycz = k:GetAttribute("Zdobycz")
+	local ik = ui.wynik.kafle.zdobycz.ikona
+	w.obraz = ik.Image
+	w.wartosc = ui.wynik.kafle.zdobycz.wartosc.Text
+end
+return game:GetService("HttpService"):JSONEncode(w)
+'''
+SZUKAJ_WYGRANEJ = r'''
+local M = workspace.TestWalki2.Moduly
+local Silnik = require(M.Walka.Silnik)
+local Wz = require(M.Wzorcowe)
+for _, klasa in { "wojownik", "zwiadowca", "mag" } do
+	local g = Wz.zestaw("wzorcowa", klasa, 10)
+	for z = 1, 60 do
+		local w = Silnik.symuluj(g, { potwor = "straznik_lasu", poziom = 10 }, z)
+		if w.wynik == "wygrana" then
+			return klasa .. ":" .. z .. ":" .. tostring(w.strony.wrog.ranga)
+		end
+	end
+end
+return "brak"
+'''
+ROZPAD = r'''
+local k = workspace.TestWalki2
+local w = { rozpad = k:GetAttribute("BossRozpad"), czesci = 0, przezroczyste = 0 }
+for _, m in workspace:GetDescendants() do
+	-- aktor odtwarzacza: model „<klucz>_lokalny” (Aktorzy.nowy) — tu Strażnik
+	if m:IsA("Model") and string.find(m.Name, "straznik", 1, true) and string.find(m.Name, "_lokalny$") then
+		w.model = m.Name
+		for _, d in m:GetDescendants() do
+			if d:IsA("BasePart") and d.Transparency < 1 then
+				w.czesci += 1
+				if d.LocalTransparencyModifier >= 0.99 then
+					w.przezroczyste += 1
+				end
+			end
+		end
+	end
+end
+return game:GetService("HttpService"):JSONEncode(w)
+'''
+
+
 def przeciecie(a, b, zapas=1):
     return (a["x"] + zapas < b["x"] + b["w"] and b["x"] + zapas < a["x"] + a["w"]
             and a["y"] + zapas < b["y"] + b["h"] and b["y"] + zapas < a["y"] + a["h"])
@@ -191,7 +277,8 @@ def nakladania(p, karty):
         if k not in p["prost"]:
             continue
         for n, r in p["prost"].items():
-            if n == k or n.startswith("Staty") and (k, n) in (("StatyGracza", "StatyPigulka"), ("StatyPigulka", "StatyGracza")):
+            # strzałka wisi pod portretem, w prostokącie swojej karty życia (portret kończy się na 200 z 216 jednostek)
+            if n == k or (k, n) in WLASNE or (n, k) in WLASNE:
                 continue
             if przeciecie(p["prost"][k], r):
                 zle.append("%s ~ %s" % (k, n))
@@ -247,18 +334,25 @@ def main():
                     continue
                 s.steruj('"przewinDo", %f' % tau)
                 s.steruj('"przewin", 0.25')
-                time.sleep(0.4)
+                # przycisk AUTO jak w krainie (lokalny atrybut gracza — AutoWalkaClient wkłada go pod strzałkę gracza)
+                s.luau('game:GetService("Players").LocalPlayer:SetAttribute("AutoKraina_Proba", true) return "ok"')
+                time.sleep(0.9)
                 # S1 zwinięte
                 p = json.loads(s.luau(POMIAR.replace("__GUI__", "TestWalki2Cutscenka")))
                 e["zwiniete"] = p
                 if p["atr"].get("StatyWidoczne") is not True or p["atr"].get("StatyRozwiniete") is not False \
-                        or "StatyPigulka" not in p["prost"] or any(k in p["prost"] for k in ("StatyGracza", "StatyWroga", "StatyPorownanie")):
-                    bledy.append("S1 %s: stan zwinięty zły %s" % (klucz, p["atr"]))
-                pig = [x for x in p["napisy"] if x["n"].startswith("StatyPigulka.Napis")]
-                if not pig or not pig[0]["t"].startswith("DMG "):
-                    bledy.append("S1 %s: pigułka bez DMG (%s)" % (klucz, pig))
-                for z in nakladania(p, ["StatyPigulka"]):
+                        or any(k not in p["prost"] for k in ("StrzalkaGracza", "StrzalkaWroga")) \
+                        or any(k in p["prost"] for k in ("StatyGracza", "StatyWroga", "StatyPorownanie")):
+                    bledy.append("S1 %s: stan zwinięty zły %s %s" % (klucz, p["atr"], sorted(p["prost"])))
+                if p["atr"].get("AutoWMiejscu") is not True:
+                    bledy.append("S1 %s: przycisk AUTO nie stoi pod strzałką gracza (%s)" % (klucz, p["atr"]))
+                for z in nakladania(p, NAD_KARTAMI):
                     bledy.append("S1 %s: nakładanie %s" % (klucz, z))
+                g = p.get("gora", {})
+                if "Tura" not in g or "VS" not in g:
+                    bledy.append("S7 %s: brak licznika TURN albo VS (%s)" % (klucz, sorted(g)))
+                elif g["Tura"]["y"] + g["Tura"]["h"] / 2 >= g["VS"]["y"] or g["TuraTlo"]["y"] + g["TuraTlo"]["h"] > g["VS"]["y"] + g["VS"]["h"] / 2:
+                    bledy.append("S7 %s: TURN nie nad VS (tura %s, VS %s)" % (klucz, g["Tura"], g["VS"]))
                 if telefon:
                     for x in p["napisy"]:
                         if x["pkt"] < MIN_PKT and not x["n"].endswith("Znak.Napis"):
@@ -266,8 +360,8 @@ def main():
                 pz = zmierz(s, "TestWalki2Cutscenka")
                 im, _ = s.zrzut_odtwarzacza()
                 wytnij(im, pz).save(os.path.join(a.wyj, "staty_%s_zwiniete.jpg" % klucz), "JPEG", quality=88)
-                # S2 rozwinięcie kliknięciem karty życia wroga
-                log("klik:", s.klik("TestWalki2Cutscenka.Kadr.TabliczkaWroga.DotykStatow")[:80])
+                # S2 rozwinięcie kliknięciem strzałki wroga
+                log("klik:", s.klik("TestWalki2Cutscenka.Kadr.StrzalkaWroga.Dotyk")[:80])
                 time.sleep(0.5)
                 p = json.loads(s.luau(POMIAR.replace("__GUI__", "TestWalki2Cutscenka")))
                 e["rozwiniete"] = p
@@ -277,7 +371,7 @@ def main():
                     bledy.append("S2 %s: nie rozwinęło się (%s, %s)" % (klucz, p["atr"], sorted(p["prost"])))
                 if telefon and uklad != "telefon" and klucz == "667x375":
                     bledy.append("S2 %s: układ %s na małym telefonie" % (klucz, uklad))
-                for z in nakladania(p, karty + ["StatyPigulka"]):
+                for z in nakladania(p, karty + NAD_KARTAMI):
                     bledy.append("S2 %s: nakładanie %s" % (klucz, z))
                 if telefon:
                     for x in p["napisy"]:
@@ -288,12 +382,12 @@ def main():
                 pz = zmierz(s, "TestWalki2Cutscenka")
                 im, _ = s.zrzut_odtwarzacza()
                 wytnij(im, pz).save(os.path.join(a.wyj, "staty_%s_rozwiniete.jpg" % klucz), "JPEG", quality=88)
-                # S3 zwinięcie kliknięciem pigułki
-                log("klik:", s.klik("TestWalki2Cutscenka.Kadr.StatyPigulka.Dotyk")[:80])
+                # S3 zwinięcie kliknięciem strzałki gracza
+                log("klik:", s.klik("TestWalki2Cutscenka.Kadr.StrzalkaGracza.Dotyk")[:80])
                 time.sleep(0.5)
                 p = json.loads(s.luau(POMIAR.replace("__GUI__", "TestWalki2Cutscenka")))
                 if p["atr"].get("StatyRozwiniete") is not False:
-                    bledy.append("S3 %s: pigułka nie zwinęła (%s)" % (klucz, p["atr"]))
+                    bledy.append("S3 %s: strzałka gracza nie zwinęła (%s)" % (klucz, p["atr"]))
                 # S4 karta wyniku
                 s.steruj('"przewinDo", 1000')
                 time.sleep(1.8)
@@ -324,10 +418,57 @@ def main():
                     pz = zmierz(s, "ProbaStatow")
                     im = s.zrzut()
                     wytnij(im, pz).save(os.path.join(a.wyj, "staty_%s_wzorcowe.jpg" % klucz), "JPEG", quality=88)
-                    s.luau('if _G.ProbaStatowUI then _G.ProbaStatowUI:zniszcz() _G.ProbaStatowUI = nil end return "ok"')
+                    # S8 przedmiot z łupu kowala dochodzi na kartę wyniku
+                    r = s.luau(WYNIK_ZDOBYCZY).strip()
+                    time.sleep(0.6)
+                    r2 = s.luau(LUP_KOWALA.replace("__ID__", ID_ZDOBYCZY), "Server").strip() if r == "ok" else r
+                    time.sleep(1.0)
+                    kz = json.loads(s.luau(KAFEL_ZDOBYCZY))
+                    e["zdobycz"] = kz
+                    log("S8 %s: %s / %s / %s" % (klucz, r, r2, kz))
+                    if r2 != "ok" or not kz.get("widac") or kz.get("zdobycz") != "Forest Knight Sword" \
+                            or "rbxassetid://" not in str(kz.get("obraz")):
+                        bledy.append("S8 %s: brak kafla przedmiotu na karcie wyniku (%s, %s)" % (klucz, r2, kz))
+                    pz = zmierz(s, "ProbaStatow")
+                    im = s.zrzut()
+                    wytnij(im, pz).save(os.path.join(a.wyj, "staty_%s_zdobycz.jpg" % klucz), "JPEG", quality=88)
+                    s.luau('if _G.ProbaStatowUI then _G.ProbaStatowUI:ukryjWynik() _G.ProbaStatowUI:zniszcz() _G.ProbaStatowUI = nil end return "ok"')
+            # S9 Strażnik znika po końcu walki (raz, na ostatnim ekranie)
+            wyg = s.luau(SZUKAJ_WYGRANEJ, "Server").strip()
+            wynik["boss"] = {"wygrana": wyg}
+            log("S9 ziarno wygranej ze Strażnikiem:", wyg)
+            if wyg == "brak":
+                bledy.append("S9: brak ziarna wygranej ze Strażnikiem Lasu (poziom 10) — rozpad niesprawdzony")
+            else:
+                klasa, ziarno, ranga = wyg.split(":")
+                if ranga != "straznik":
+                    bledy.append("S9: ranga Strażnika w walce = %s (rozpad działa tylko dla „straznik”)" % ranga)
+                s.steruj('"zamknij"')
+                time.sleep(0.8)
+                s.ziarno(int(ziarno))
+                s.start(klasa, "straznik_lasu", "10", "{ reczny = true }")
+                st, _ = s.czekaj(("odtwarzanie",), 15)
+                if st.get("OstatniStan") != "odtwarzanie":
+                    bledy.append("S9: walka ze Strażnikiem nie wystartowała (%s)" % st.get("OstatniaOdmowa"))
+                else:
+                    # do końca walki bez pomijania: finał (łup wyskakuje przy f ≥ 0,3) i rozpad 0,9 s
+                    s.steruj('"przewinDo", 1000')
+                    time.sleep(2.5)
+                    rp = json.loads(s.luau(ROZPAD))
+                    wynik["boss"]["rozpad"] = rp
+                    log("S9 rozpad:", rp)
+                    if rp.get("rozpad") is not True or rp.get("czesci", 0) == 0 or rp.get("przezroczyste") != rp.get("czesci"):
+                        bledy.append("S9: ciało Strażnika nie zniknęło (%s)" % rp)
+                    try:
+                        im = s.zrzut()
+                        im.save(os.path.join(a.wyj, "boss_rozpad.jpg"), "JPEG", quality=85)
+                    except Exception as ex:  # noqa: BLE001
+                        log("S9 zrzut:", ex)
+                s.steruj('"zamknij"')
         finally:
             try:
-                s.luau('workspace.TestWalki2:SetAttribute("EmulacjaEkranu", nil) return "ok"')
+                s.luau('workspace.TestWalki2:SetAttribute("EmulacjaEkranu", nil) '
+                       'game:GetService("Players").LocalPlayer:SetAttribute("AutoKraina_Proba", nil) return "ok"')
                 s.luau('workspace.TestWalki2:SetAttribute("TestBezSesji", nil) workspace.TestWalki2:SetAttribute("ZiarnoTestowe", nil) return "ok"', "Server")
             except Exception:  # noqa: BLE001
                 pass

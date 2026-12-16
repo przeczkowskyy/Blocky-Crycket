@@ -154,19 +154,24 @@ Dziennik z silnika odtwarza prototyp `Workspace/TestWalki2` (źródła i instruk
 
 ## Statystyki na ekranie walki (D-287, 16.12.2026)
 Zlecenie Karola z 16.12 (pytanie 214 b), makieta `assets/makiety/candy-sky/42_walka_statystyki.jpg`. W Studio od 16.12, gry nie publikowaliśmy.
-- **Zawsze na dole:** pigułka gracza `DMG a–b  CRIT x%  DODGE y%` po lewej, w linii przycisków tempa i SKIP.
-- **Po dotknięciu karty życia** (albo pigułki) rozwija się 6 statystyk: STR, CON, INT, DEX, LUCK, ARM. Na szerokim ekranie są to dwie karty, gracza na dole po lewej i wroga na dole po prawej. Na telefonie jest jedna karta porównania nad pigułką: wiersz YOU i wiersz wroga. Liczba wroga jest czerwona, gdy jest wyższa od twojej, a zielona, gdy niższa.
+- **Od 16.12 wieczorem (D-292, uwagi Karola z gry, punkt 6):** pigułki na dole już nie ma. Pod portretem gracza i pod portretem wroga jest mała granatowa zakładka ze strzałką. Dotknięcie strzałki (albo karty życia) rozwija statystyki pod kartami walczących, a strzałka obraca się w górę. Stopka `DMG a–b  CRIT x%  DODGE y%` jest na każdej karcie statystyk (na telefonie dwie stopki: YOU i wróg). Pod strzałką gracza stoi przycisk AUTO (`src/client/AutoWalkaClient` wkłada go na czas walki do ramki `MiejsceAuto`), więc nie zasłania już odznaki ADM w prawym rogu. Ikony efektów i zapowiedzi pasywek schodzą pod rozwinięte karty.
+- **Po dotknięciu strzałki lub karty życia** rozwija się 6 statystyk: STR, CON, INT, DEX, LUCK, ARM. Na szerokim ekranie są to dwie karty, gracza pod jego kartą życia i wroga pod kartą wroga. Na telefonie jest jedna karta porównania pod kartą życia gracza: wiersz YOU i wiersz wroga. Na małym telefonie karta zmniejsza ikony nagłówka, żeby nie wchodzić na przyciski tempa. Liczba wroga jest czerwona, gdy jest wyższa od twojej, a zielona, gdy niższa.
+- **TURN X na samej górze** (D-292, punkt 30): licznik tury stoi u góry ekranu, w pasku Roblox między jego przyciskami, a romb VS pod nim między kartami.
+- **Przedmiot z potwora na karcie wyniku** (D-292, punkt 18): gdy kowal wylosuje przedmiot z walki, na karcie VICTORY jest kafel NEW ITEM z ikoną przedmiotu. Gdy przedmiot przyjdzie po otwarciu karty, kafel dochodzi na żywo.
+- **Ciało bossa znika** (D-292, punkt 2): po wygranej ze Strażnikiem, gdy wyskakuje łup, model bossa rozpływa się w ok. 0,9 s w złoto-zielonym pyle. Przy pominięciu walki znika od razu. Zwykłe potwory leżą jak dotąd.
 - **Na telefonie** statystyki domyślnie są zwinięte, żeby nie zasłaniały animacji. Rozwinięcie gra zapamiętuje do końca sesji. Karta wyniku chowa statystyki.
 - **Liczby** idą przez `Liczby.skrot`, a ikony pochodzą z arkusza statystyk. Wstęga umiejętności przesuwa się tak, żeby nie zasłaniać kart.
 - **Wróg ±10 %:** potwór w walce na mapie (`SerwerPotworow`, Las, Bagno i Dżungla) dostaje pole `rozrzut = 0.1`. Silnik losuje wtedy mnożnik 0,9–1,1 osobno dla każdej statystyki, z ziarna walki, więc wynik jest powtarzalny. Przy wylosowanych statystykach karta wroga ma kostkę i stopkę.
 - **Granice rozrzutu:** dozwolone jest od 0 do 0,5 i tylko u potwora, inne wartości silnik odrzuca.
 - **Gdzie w kodzie:**
   - silnik i jego kopia w Pythonie: `src/server/Walka/{Silnik,Przeciwnicy,Statystyki}.luau`, `tools/walka/silnik.py`;
-  - ekran walki: `swiat/test_walki2/zrodla/InterfejsWalki2.luau` i `PlanWalki.luau` (nowe pola strony).
+  - ekran walki: `swiat/test_walki2/zrodla/InterfejsWalki2.luau` i `PlanWalki.luau` (nowe pola strony);
+  - rozpad bossa: `swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau` (`Sesja:rozpadPokonanego`); przycisk AUTO: `src/client/AutoWalkaClient.client.luau`.
 - **Sprawdzone:**
   - testy silnika (`TestRozrzut`) i zgodność Luau z Pythonem na 660 wzorcach, w tym nowe przypadki rozrzutu i złe wejścia;
   - odtwarzacz 21/21;
-  - próba Play `swiat/test_walki2/testy/proba_statow_play.py` bez błędów na trzech ekranach (okno, 844×390, 667×375): klik w kartę i w pigułkę, brak nakładania się z przyciskami i wstęgą, najmniejszy napis na telefonie 14 pt; 30/30 walk w ±10 %.
+  - próba Play `swiat/test_walki2/testy/proba_statow_play.py` bez błędów na trzech ekranach (okno, 844×390, 667×375): klik w kartę i w pigułkę, brak nakładania się z przyciskami i wstęgą, najmniejszy napis na telefonie 14 pt; 30/30 walk w ±10 %;
+  - 16.12 wieczorem (D-292) ta sama próba rozszerzona: klik w strzałkę wroga rozwija, w strzałkę gracza zwija, AUTO stoi pod strzałką gracza, nic nie nachodzi na przyciski i ikony, TURN nad VS, kafel NEW ITEM po zdarzeniu kowala, wygrana ze Strażnikiem kończy się zniknięciem wszystkich części modelu — 0 błędów na trzech ekranach; odtwarzacz 23/23.
 - **Rudy kot to „GINGER”** (pytanie 187 b): dotyczy wyboru rasy i podpisu w walce. Id `Human` w zapisach zostaje bez zmian.
 
 ## Wybory do decyzji
