@@ -42,15 +42,16 @@ U_MIN, U_MAX = 936.0 + D, 1906.0 + D  # części Pustyni (Dżungla-pas kończy s
 V_MAX = 88.0
 SIATKA_U = (932.0 + D, 1910.0 + D)
 SIATKA_V = 92.0
-U_PLYTY = (966.0 + D, 1906.0 + D)     # płyta Pustyni styka się z płytą Dżungli (u 2846)
+U_PLYTY = (936.5 + D, 1906.0 + D)     # płyta Pustyni od muru bramy Dżungli (u 2818)
 U_SCIANY = 1905.0 + D                 # niewidzialna ściana na końcu zapowiedzi Gór
 ODCINKI_SCIEZKI = ((960.0 + D, 1793.0 + D), (1847.0 + D, 1902.0 + D))   # przerwa na okrągłą posadzkę Kręgu (r 27 wokół 3700)
 ROWY = ((1006.0 + D, 1014.0 + D), (1211.0 + D, 1225.0 + D))             # tafle przejść (plan: przejscia → woda)
 WYGASZ = ((954.0 + D, 24.0), (1010.0 + D, 16.0), (1218.0 + D, 22.0), (1428.0 + D, 16.0), (1636.0 + D, 16.0),
           (1752.0 + D, 18.0), (1793.0 + D, 20.0), (1874.0 + D, 26.0),
           # brzegi cięć krótkiej mapy (swiat/biomy/wymiary_pasa.json → zostaw): Trakt w osi, żeby po sklejeniu nie skakał
-          (2864.0, 16.0), (2884.0, 16.0), (2960.0, 18.0), (3088.0, 18.0), (3172.0, 18.0), (3300.0, 18.0), (3380.0, 18.0), (3508.0, 18.0),
+          (2865.0, 14.0), (2878.0, 8.0), (2960.0, 18.0), (3084.0, 18.0), (3168.0, 18.0), (3300.0, 18.0), (3380.0, 18.0), (3508.0, 18.0),
           (3642.0, 14.0), (3668.0, 14.0), (3736.0, 12.0), (3742.0, 12.0))
+PROSTE = ((2865.0, 2898.5), (3084.0, 3111.0))    # najazdy mostków: Trakt dokładnie w osi
 CZESCI_DZUNGLI = os.path.join(REPO, "swiat", "dzungla_pas", "czesci.json")
 U_STYKU = 1912.0 + 940.0              # do tego u generator i kontrola pilnują styku z częściami Dżungli-pasa
 
@@ -95,6 +96,10 @@ KOLORY_PUSTYNI = {
     "pu_sol_brzeg": "E09BB0",       # zewnętrzny stopień brzegu zagród soli
     "pu_piasek_brzeg": "DCAB6E",    # zewnętrzny stopień brzegu zagród Rolling Dunes
     "pu_koral_brzeg": "E19585",     # zewnętrzny stopień brzegu zagród Cactus Canyon
+    "pu_rozowy_piasek": "FAD3D6",   # Whirl Flats: różowy piasek między kryształami
+    "pu_krysztal": "FF9CCB",        # kryształy Whirl Flats (jeden kolor przewodni strefy)
+    "pu_krysztal_jasny": "FFC4E0",
+    "pu_krysztal_ciemny": "EE74B2",
     "pu_sol_roz": "F9CFDA",         # kryształy soli różowe
     "pu_sol_roz_ciemny": "F2A7BE",
     "pu_solanka": "F7B9CF",         # różowa solanka Solnego Brodu
@@ -103,7 +108,7 @@ KOLORY_PUSTYNI = {
     "pu_karmel": "D9924A",          # drewno wozów, skrzynek i masztów (jak drewno jasnego miasteczka DB9336, cieplej)
     "pu_karmel_jasny": "ECB26A",
     "pu_karmel_ciemny": "B9743A",
-    "pu_wielblad": "E9B978",        # wielbłąd-rekwizyt
+    "pu_wielblad": "F4D6A6",        # wielbłąd-rekwizyt
     "pu_jama": "B9743A",            # otwory nor — ciepły brąz zamiast tuszu
     "pu_snieg": "FFFFFF",           # zapowiedź Gór: śnieg jak lody
     "pu_lod": "BFE6F7",
@@ -142,6 +147,8 @@ def v_sciezki(u):
     a = 1.0
     for u0, w in WYGASZ:
         a = min(a, abs(u - u0) / w)
+    for ua, ub in PROSTE:
+        a = min(a, max(0.0, ua - u, u - ub) / 15.0)
     return t * a
 
 
@@ -160,7 +167,7 @@ def czesci_dzungli(u_od=U_STYKU - 46.0, plik=CZESCI_DZUNGLI):
     wyn = []
     for c in d["czesci"]:
         g = d["grupy"][c[1]]
-        if "/ZapowiedzPustyni" in g or c[13] >= 0.98:
+        if "/BramaPustyni" not in g or c[13] >= 0.98:     # 16.12: za murem bramy stoi już tylko Pustynia
             continue
         mn, mx = aabb(c)
         if mx[0] - X0 < u_od or mx[1] <= GRUNT_MAX:

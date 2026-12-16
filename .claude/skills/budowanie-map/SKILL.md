@@ -120,6 +120,11 @@ budżet strefy dotrzymany · `sprawdz.py` 0 błędów.
 - **Nie stawiaj mapy pod nazwą, której szuka serwer poprzedniej krainy** (`nastepny.mapa`), dopóki nie ma potworów:
   brama sama się na nią otworzy.
 
+- **Migotanie („prześwity”):** dwie płaskie powierzchnie w różnych kolorach muszą się różnić o co najmniej 0,05 st. Skracanie mapy zsuwa warstwy na siebie, więc sprawdzaj krótką mapę: `python -B swiat/biomy/migotanie.py <czesci.json> --lista 20`.
+- **Mostek ma być wypukły** i stać nad prawdziwym korytem (płyta gruntu przecięta, dno −0,85 z kolizją). Najazd nie może wejść w koło walki, a ścieżka ma dobijać do mostka w osi.
+- **Jedna strefa = jeden pomysł** czytelny bez opisu (pole kryształów). Gdy człowiek pyta „co to jest?”, usuwaj rodzaje ozdób, nie dodawaj nowych.
+- **Start krainy obejrzyj też w lewo, w prawo i za siebie.** Widok do przodu nie pokaże pustych boków ani resztek poprzedniej krainy.
+
 ## Źródła
 
 - Roblox Creator Hub — Environmental art: greybox (szerokości przejść ≥ 10 st, znaczniki orientacji kolorem, test awatarem):

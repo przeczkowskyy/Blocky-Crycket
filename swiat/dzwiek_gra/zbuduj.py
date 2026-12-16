@@ -210,8 +210,12 @@ def prostokat_mapy(sciezka):
     if not najlepsza:
         raise SystemExit("BŁĄD: %s — nie znalazłem bryły Grunt / Płyta (granice strefy muzyki)" % sciezka)
     c = najlepsza[1]
-    x, z, sx, sz = c[2], c[4], c[8], c[10]
-    return [round(x - sx / 2, 2), round(x + sx / 2, 2), round(z - sz / 2, 2), round(z + sz / 2, 2)]
+    z, sz = c[4], c[10]
+    # grunt pocięty w poprzek (Pustynia: koryta wody między płytami) to nadal jeden pas — bierzemy wszystkie kawałki
+    # o tej samej nazwie i szerokości co największy
+    pas = [k for k in d["czesci"] if len(k) > 14 and k[14] == c[14] and abs(k[4] - z) < 0.01 and abs(k[10] - sz) < 0.01]
+    return [round(min(k[2] - k[8] / 2 for k in pas), 2), round(max(k[2] + k[8] / 2 for k in pas), 2),
+            round(z - sz / 2, 2), round(z + sz / 2, 2)]
 
 
 def katalog(ustawienia, ident):

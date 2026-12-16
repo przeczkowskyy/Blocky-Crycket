@@ -2575,3 +2575,12 @@ Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]] (punkt
 Gra: bc
 
 Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zmienia zatwierdzoną D-285 (Karol 16.12: ta sama liczba setów epickich i legendarnych w każdej krainie) — potrzebna nowa decyzja. Zdanie agenta (D-114): (b). Rzadkość i tak należy do egzemplarza (D-194), a ten sam model w kolejnych odcieniach to sprawdzony wzór kolekcji na Roblox (Golden i Rainbow w Pet Simulator): Index dalej ma dużo pozycji, a modeli jest 2,5 razy mniej (5 krain: ok. 190 zamiast 475). Epic dostaje kolor akcentu i małą poświatę z kodu, bez nowego modelu. Koszt: raz system odcieni w Roblox (części akcentu w kolorze rzadkości) — ok. 1 dzień pracy agenta. Ryzyko: Epic mniej „wow” niż osobny set — sprawdzić na jednej krainie. (c) tnie jeszcze 10 modeli na krainę, ale klasy wyglądają tak samo; zmienię zdanie na (c), jeśli testerzy nie rozróżniają klas po zbroi, tylko po broni.
+
+## 241. Paweł: szkice potworów Pustyni i jajka — budować?
+- Pięć potworów w stylu Candy: okrąglejsze, bardziej kolorowe i z większymi oczami niż stare.
+- Potwory: (a) zostają takie; (b) bliżej starych: ścięte krawędzie, spokojniejsze kolory; (c) uwagi do wybranych.
+- Jajko: A „Dune Layers” (wydmy, polewa, słońce) albo B „Pyramid Tiles” (piramidki z fugą).
+Gra: bc
+
+Szczegóły: plansze `swiat/pustynia_potwory/podglad/` (`przeciwnicy.jpg`, `porownanie.jpg`, `jajko.jpg`), 0 kredytów. Zdanie agenta (D-114): potwory (a) z odchudzeniem (6,4–10,2 tys. trójkątów wobec 3–5,5 tys. w Dżungli), bo krainy już przeszły na Candy Sky; do poprawy Sandwhirl (wygląda jak lody, nie wir). Jajko A, bo najszybciej mówi „pustynia”. Zmienię zdanie, jeśli obok starych potworów w grze różnica będzie razić — wtedy (b).
+**Odpowiedź:**

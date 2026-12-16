@@ -17,6 +17,7 @@ _REPO = os.path.dirname(os.path.dirname(_TU))
 if _REPO not in sys.path:
     sys.path.insert(0, _REPO)
 
+from swiat.pustynia_pas import rosliny  # noqa: E402
 from swiat.pustynia_pas.kontekst import WLASNE_KOLORY, ton  # noqa: E402
 
 MGLA = "FBEBD8"                      # ciepła mgła nieba (między pu_niebo_2 a pu_smietana)
@@ -425,6 +426,10 @@ def kepa(s, rnd, pos, rodzaj):
     """Kępa przy zagrodzie (≤ 1,5 wys.): 3 źdźbła (najwyższe pośrodku) + 2 akcenty + kanciasty kamyk. rodzaj: „kulnica”
     (sucha trawa, różowe kwiatki), „wirowisko” (kryształki soli, białe kwiatki), „wawoz” (miętowa trawa, kaktus-kulka).
     6 części, bez kolizji i cienia."""
+    if rodzaj == "wirowisko":
+        with s.cechy(cien=False):
+            rosliny.krysztal_soli(s, rnd, pos, 0.4, n=3)
+        return 1.5, 1.2
     x, y, z = pos
     a0 = rnd.uniform(0, 360)
     trawy = {"kulnica": ("pu_palma", "pu_ochra_jasna", "pu_palma_jasna"), "wirowisko": ("pu_sol_roz_ciemny", "pu_biel", "pu_lila_jasna"),
@@ -461,16 +466,8 @@ def kepa_wysoka(s, rnd, pos, rodzaj):
     a0 = rnd.uniform(0, 360)
     with s.cechy(kolizja=False, cien=False):
         if rodzaj == "wirowisko":
-            h0 = rnd.uniform(3.4, 4.4)
-            s.blok("Kryształ soli", (x, y + h0 / 2.0 - 0.15, z), (0.95, h0 + 0.3, 0.95), "pu_sol_roz_ciemny", rot=(0, 45, 0))
-            for i, (h, g, kol) in enumerate(((2.4, 0.75, "pu_biel"), (1.8, 0.62, "pu_lila_jasna"), (1.3, 0.55, "pu_sol_roz"))):
-                a = math.radians(a0 + 120 * i)
-                s.blok("Kryształ soli", (x + 0.85 * math.cos(a), y + h / 2.0 - 0.15, z + 0.85 * math.sin(a)), (g, h + 0.3, g), kol,
-                       rot=(rnd.uniform(10, 20) * math.sin(a), 45, -rnd.uniform(10, 20) * math.cos(a)))
-            s.blok("Kryształ czubek", (x, y + h0 + 0.32, z), (0.7, 0.7, 0.7), "pu_turkus_jasny", rot=(35, 45, 0))
-            a = math.radians(a0 + 60)
-            s.kula("Bryłka soli", (x + 1.3 * math.cos(a), y + 0.3, z + 1.3 * math.sin(a)), 1.0, "pu_biel")
-            return h0 + 0.7, 1.5
+            rosliny.krysztal_soli(s, rnd, pos, rnd.uniform(1.05, 1.3), n=4)
+            return 4.8, 1.8
         if rodzaj == "kulnica":
             hm = 0.0
             for i, kol in enumerate(("pu_palma", "pu_ochra_jasna", "pu_palma_jasna", "pu_ochra_jasna")):
@@ -519,14 +516,14 @@ def znak_zagrody(s, rnd, pos, typ, rodzaj, ku=1.0):
     typ 1 chorągiew na pasiastym maszcie, typ 2 tarcza na słupie; godło zależy od krainy potwora (kula piasku
     skarabeusza / kryształ soli / kaktus-kulka). Przód (godło, tarcza) ku polu gry (`ku`). 7–8 części. Zwraca wysokość."""
     x, y, z = pos
-    A, B = {"kulnica": ("pu_ochra", "pu_koral"), "wirowisko": ("pu_sol_roz_ciemny", "pu_lila_jasna"), "wawoz": ("pu_koral", "pu_mieta_jasna")}[rodzaj]
+    A, B = {"kulnica": ("pu_ochra", "pu_koral"), "wirowisko": ("pu_krysztal", "pu_krysztal_jasny"), "wawoz": ("pu_koral", "pu_mieta_jasna")}[rodzaj]
 
     def godlo(px, py, pz, k=1.0):
         with s.cechy(kolizja=False, cien=False):
             if rodzaj == "kulnica":
                 s.kula("Znak godło", (px, py, pz), 1.5 * k, "pu_piasek_ciemny")
             elif rodzaj == "wirowisko":
-                s.blok("Znak godło", (px, py, pz), (1.2 * k, 1.2 * k, 1.2 * k), "pu_turkus_jasny", rot=(35, 45, 0))
+                s.blok("Znak godło", (px, py, pz), (1.2 * k, 1.2 * k, 1.2 * k), "pu_krysztal_ciemny", rot=(35.26, 45, 45))
             else:
                 s.kula("Znak godło", (px, py, pz), 1.4 * k, "pu_mieta")
                 s.kula("Kwiat kaktusa", (px, py + 0.75 * k, pz), 0.5 * k, "pu_rozowy")

@@ -206,50 +206,116 @@ def namiot(s, rnd, pos, k=1.0, ry=0.0, kolory=("pu_czerwien", "pu_biel")):
 
 
 def wielblad(s, rnd, pos, k=1.0, ry=0.0):
-    """Wielbłąd-rekwizyt karawany (stoi, nie potwór): tułów z walca, dwa garby, nogi, szyja, głowa z jasnym pyskiem,
-    turkusowo-różowa derka. Kolizję ma tułów. Wys. ok. 5,6·k. 14 części."""
-    kol = "pu_wielblad"
-    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+    """Wielbłąd-rekwizyt karawany (stoi, nie potwór; przód = +X). Wersja 2 (Paweł 16.12: „klocki nawalone na siebie”):
+    ciało z zachodzących na siebie kul (pierś, brzuch, zad), łabędzia szyja z malejących kul, nogi z kolanami i
+    kopytami, pyszczek z nozdrzami, duże oczy z powiekami i błyskiem, uszka, czupryna i kępki na garbach, okrągła derka
+    opasująca grzbiet z frędzlami, zrolowane dywany po bokach, czerwony kantar i ogon z pędzelkiem. Kolizję ma tułów.
+    Wys. ok. 6,9·k."""
+    kol, cie, jas, wl = "pu_wielblad", ton(s, "pu_wielblad", 0.93), "pu_piasek_jasny", "pu_karmel"
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
         with s.cechy(kolizja=True):
-            s.walec("Wielbłąd tułów", (0, 2.6 * k, 0), 1.2 * k, 3.4 * k, kol, os="x")
+            s.walec("Wielbłąd tułów", (0, 3.35, 0), 1.38, 2.6, kol, os="x")
         with s.cechy(kolizja=False):
-            for dx in (-0.75, 0.75):
-                s.kula("Wielbłąd garb", (dx * k, 3.75 * k, 0), 1.7 * k, kol)
-            for dx in (-1.3, 1.3):
-                for dz in (-0.7, 0.7):
-                    s.walec("Wielbłąd noga", (dx * k, 0.9 * k, dz * k), 0.32 * k, 1.9 * k, ton(s, kol, 0.94), os="y")
-            s.belka("Wielbłąd szyja", (1.6 * k, 2.9 * k, 0), (2.7 * k, 4.6 * k, 0), 0.8 * k, kol, "SmoothPlastic")
-            s.kula("Wielbłąd głowa", (2.95 * k, 4.9 * k, 0), 1.3 * k, kol)
-            s.kula("Wielbłąd pysk", (3.55 * k, 4.7 * k, 0), 0.8 * k, "pu_piasek_jasny")
-            with s.cechy(cien=False):
-                s.blok("Derka", (0, 3.2 * k, 0), (1.5 * k, 0.3 * k, 2.6 * k), "pu_turkus")
-                s.blok("Derka pas", (0, 3.24 * k, 0), (0.5 * k, 0.3 * k, 2.64 * k), "pu_rozowy")
-    return 5.6 * k
+            for x, y, d in ((-1.35, 3.35, 2.75), (0.0, 3.2, 2.95), (1.35, 3.4, 2.75)):
+                s.kula("Wielbłąd ciało", (x, y, 0), d, kol)
+            for x in (-1.05, 1.0):                             # garby: kula, węższy czubek, kępka sierści
+                s.kula("Wielbłąd garb", (x, 4.6, 0), 1.75, kol)
+                s.kula("Wielbłąd garb", (x, 5.2, 0), 1.2, kol)
+                s.kula("Wielbłąd kępka", (x, 5.65, 0), 0.78, wl)
+            for x, z in ((-1.55, 0.78), (-1.55, -0.78), (1.5, 0.78), (1.5, -0.78)):
+                s.walec("Wielbłąd noga", (x, 2.15, z), 0.5, 1.5, cie, os="y")
+                s.kula("Wielbłąd kolano", (x, 1.45, z), 0.96, kol)
+                s.walec("Wielbłąd noga", (x, 0.85, z), 0.34, 1.2, cie, os="y")
+                s.walec("Wielbłąd kopyto", (x + 0.06, 0.2, z), 0.52, 0.4, wl, os="y")
+            for x, y, d in ((2.35, 3.55, 1.75), (2.95, 3.75, 1.5), (3.4, 4.2, 1.35), (3.6, 4.8, 1.28), (3.62, 5.4, 1.3)):
+                s.kula("Wielbłąd szyja", (x, y, 0), d, kol)
+            s.kula("Wielbłąd głowa", (3.85, 6.05, 0), 1.75, kol)
+            s.kula("Wielbłąd pysk", (4.65, 5.75, 0), 1.3, jas)
+            s.kula("Wielbłąd pysk", (4.75, 5.4, 0), 0.95, jas)
+            for x, d in ((3.55, 0.85), (3.95, 0.7), (3.2, 0.7)):
+                s.kula("Wielbłąd kępka", (x, 6.85 if x > 3.3 else 6.55, 0), d, wl)
+            for zn in (-1, 1):
+                s.kula("Wielbłąd ucho", (3.35, 6.6, zn * 0.8), 0.62, kol)
+                with s.cechy(cien=False):
+                    s.kula("Wielbłąd ucho", (3.5, 6.6, zn * 0.92), 0.36, "pu_rozowy")
+                    s.kula("Wielbłąd oko", (4.28, 6.3, zn * 0.5), 0.62, "pu_biel")
+                    s.kula("Wielbłąd źrenica", (4.46, 6.28, zn * 0.56), 0.4, "3A2A22")
+                    s.kula("Wielbłąd błysk", (4.62, 6.38, zn * 0.58), 0.13, "pu_biel")
+                    s.kula("Wielbłąd powieka", (4.2, 6.46, zn * 0.5), 0.64, cie)
+                    s.kula("Wielbłąd nozdrze", (5.2, 5.95, zn * 0.26), 0.17, wl)
+                    s.kula("Wielbłąd policzek", (4.5, 5.6, zn * 0.62), 0.42, "pu_koral_jasny")
+            # kantar, uprząż i dzwonek
+            s.walec("Wielbłąd kantar", (4.42, 5.75, 0), 0.69, 0.22, "pu_czerwien", os="x")
+            s.walec("Wielbłąd obroża", (3.42, 4.45, 0), 0.76, 0.3, "pu_czerwien", os="y", rot=(0, 0, -18))
+            s.kula("Wielbłąd dzwonek", (4.1, 4.1, 0), 0.55, "pu_zloto")
+            # derka: opasuje grzbiet jak pierścień (walec wzdłuż X grubszy od ciała), dwa paski i frędzle
+            s.walec("Derka", (0, 3.42, 0), 1.6, 1.25, "pu_turkus", os="x")
+            for x in (-0.62, 0.62):
+                s.walec("Derka pas", (x, 3.42, 0), 1.66, 0.26, "pu_rozowy", os="x")
+            s.walec("Derka pas", (0, 3.42, 0), 1.65, 0.2, "pu_zloto", os="x")
+            for zn in (-1, 1):
+                s.walec("Dywan rolka", (0, 3.9, zn * 1.72), 0.46, 2.5, "pu_czerwien" if zn > 0 else "pu_lila", os="x")
+                for x in (-1.05, 1.05):
+                    s.walec("Dywan rolka pas", (x, 3.9, zn * 1.72), 0.5, 0.24, "pu_kafel_krem", os="x")
+                with s.cechy(cien=False):
+                    for x in (-0.42, 0.0, 0.42):
+                        s.kula("Derka frędzel", (x, 2.35, zn * 1.28), 0.34, "pu_zloto")
+            s.belka("Wielbłąd ogon", (-2.55, 3.7, 0), (-3.05, 2.5, 0), 0.26, kol, "SmoothPlastic")
+            s.kula("Wielbłąd kępka", (-3.1, 2.3, 0), 0.6, wl)
+    return 6.9 * k
 
 
 def woz(s, rnd, pos, k=1.0, ry=0.0):
-    """Wóz karawany: skrzynia, cztery koła ze złotymi piastami, dyszel, pasiasty daszek na czterech tyczkach i owoce.
-    Kolizję ma skrzynia. Wys. ok. 4,3·k. 20 części."""
-    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+    """Wóz karawany (przód = +X). Wersja 2 (Paweł 16.12): dwukołowa arba z dużymi kołami na szprychach, pudło z desek w
+    dwóch tonach ze słupkami i gałkami, zaokrąglona pasiasta buda z łuku siedmiu listew z falbaną, w środku owoce,
+    beczka i dzban, z tyłu lampion, z przodu dwa dyszle do uprzęży wielbłąda. Kolizję ma pudło. Wys. ok. 6,3·k."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
         with s.cechy(kolizja=True):
-            s.blok("Wóz skrzynia", (0, 1.6 * k, 0), (5.0 * k, 1.2 * k, 3.0 * k), "pu_karmel")
+            s.blok("Wóz podłoga", (0, 1.75, 0), (5.0, 0.35, 3.1), "pu_karmel_ciemny")
         with s.cechy(kolizja=False):
-            for dx in (-1.6, 1.6):
-                for dz in (-1.7, 1.7):
-                    s.walec("Wóz koło", (dx * k, 1.0 * k, dz * k), 1.0 * k, 0.4 * k, "pu_karmel_ciemny", os="z")
-                    with s.cechy(cien=False):
-                        s.walec("Wóz piasta", (dx * k, 1.0 * k, dz * 1.14 * k), 0.3 * k, 0.2 * k, "pu_zloto", os="z")
-            s.belka("Wóz dyszel", (2.5 * k, 1.4 * k, 0), (4.6 * k, 0.5 * k, 0), 0.25 * k, "pu_karmel_jasny", "SmoothPlastic")
-            for dx in (-2.2, 2.2):
-                for dz in (-1.3, 1.3):
-                    s.walec("Wóz tyczka", (dx * k, 3.0 * k, dz * k), 0.12 * k, 1.8 * k, "pu_karmel_jasny", os="y")
-            s.blok("Wóz daszek", (0, 4.0 * k, 0), (5.2 * k, 0.25 * k, 1.5 * k), "pu_biel")
-            for dz in (-1, 1):
-                s.blok("Wóz daszek", (0, 3.72 * k, dz * 1.25 * k), (5.2 * k, 0.25 * k, 1.3 * k), "pu_rozowy", rot=(dz * 28, 0, 0))
+            for zn in (-1, 1):                                 # burty: trzy deski, lekko rozchylone
+                for i, (y, kol) in enumerate(((2.12, "pu_karmel"), (2.62, "pu_karmel_jasny"), (3.1, "pu_karmel"))):
+                    s.blok("Wóz deska", (0, y, zn * (1.5 + 0.07 * i)), (5.1 + 0.1 * i, 0.46, 0.26), kol, rot=(zn * 7, 0, 0))
+                for i, (y, kol) in enumerate(((2.12, "pu_karmel"), (2.62, "pu_karmel_jasny"))):
+                    s.blok("Wóz deska", (zn * (2.5 + 0.03 * i), y, 0), (0.26, 0.46, 2.9), kol)
+                for x in (-2.45, 2.45):
+                    s.walec("Wóz słupek", (x, 2.75, zn * 1.6), 0.2, 2.1, "pu_karmel_ciemny", os="y")
+                    s.kula("Wóz gałka", (x, 3.9, zn * 1.6), 0.5, "pu_zloto")
+                # koło: ciemna obręcz, jasny krąg, osiem szprych (cztery belki), złota piasta
+                z = zn * 1.98
+                s.walec("Wóz koło", (-0.2, 1.55, z), 1.55, 0.42, "pu_karmel_ciemny", os="z")
+                s.walec("Wóz koło krąg", (-0.2, 1.55, z), 1.2, 0.5, "pu_piasek_jasny", os="z")
+                for i in range(4):
+                    s.blok("Wóz szprycha", (-0.2, 1.55, z), (0.24, 2.45, 0.58), "pu_karmel", rot=(0, 0, 45 * i))
+                s.walec("Wóz piasta", (-0.2, 1.55, z), 0.42, 0.74, "pu_zloto", os="z")
+                s.belka("Wóz dyszel", (2.3, 1.85, zn * 1.15), (6.1, 3.3, zn * 1.62), 0.24, "pu_karmel_ciemny", "SmoothPlastic")
+            # buda: łuk z siedmiu listew wokół osi X, na przemian czerwone i białe, na krawędziach falbana z kulek
+            n, R = 7, 1.95
+            for i in range(n):
+                a = math.radians(180.0 * (i + 0.5) / n)
+                s.blok("Wóz buda", (0, 4.05 + R * math.sin(a), R * math.cos(a)), (4.7, 0.3, 2 * R * math.tan(math.radians(90.0 / n)) + 0.06),
+                       "pu_czerwien" if i % 2 == 0 else "pu_biel", rot=(90.0 - math.degrees(a), 0, 0))
+            for x in (-2.4, 2.4):
+                for i in range(n + 1):
+                    a = math.radians(180.0 * i / n)
+                    s.kula("Wóz falbana", (x, 4.02 + R * math.sin(a), R * math.cos(a)), 0.56, "pu_zloto" if i % 2 else "pu_smietana")
+            for zn in (-1, 1):
+                for x in (-1.9, 1.9):
+                    s.walec("Wóz tyczka", (x, 3.7, zn * 1.82), 0.13, 1.1, "pu_karmel", os="y")
+            # ładunek
+            for x, y, z, d, kol in ((-1.5, 3.1, 0.7, 1.15, "pomarancz"), (-0.7, 3.15, -0.6, 1.2, "pu_rozowy"), (-0.5, 3.1, 0.75, 1.05, "pu_zolty"),
+                                    (-1.5, 3.1, -0.65, 1.1, "pu_mieta"), (-1.05, 3.8, 0.05, 1.1, "pomarancz")):
+                s.kula("Owoc", (x, y, z), d, kol)
+            s.walec("Beczka", (1.3, 2.95, 0.55), 0.72, 1.8, "pu_karmel", os="y")
+            for y in (2.45, 3.4):
+                s.walec("Beczka obręcz", (1.3, y, 0.55), 0.77, 0.18, "pu_zloto", os="y")
+            s.kula("Dzban", (1.2, 2.6, -0.75), 1.3, "pu_turkus")
+            s.walec("Dzban szyjka", (1.2, 3.35, -0.75), 0.34, 0.6, "pu_kafel_krem", os="y")
             with s.cechy(cien=False):
-                for i in range(3):
-                    s.kula("Owoc", ((-1.4 + 1.3 * i) * k, 2.5 * k, rnd.uniform(-0.6, 0.6) * k), 0.9 * k, rnd.choice(("pomarancz", "pu_rozowy", "pu_zolty")))
-    return 4.3 * k
+                s.belka("Lampion hak", (-2.4, 4.6, 0), (-3.2, 4.75, 0), 0.16, "pu_karmel_ciemny", "SmoothPlastic")
+                s.kula("Lampion", (-3.2, 4.1, 0), 0.85, "neon_okno", "Neon")
+                s.walec("Lampion daszek", (-3.2, 4.55, 0), 0.5, 0.18, "pu_czerwien", os="y")
+    return 6.3 * k
 
 
 def lodka(s, rnd, pos, k=1.0, ry=0.0):
@@ -288,7 +354,7 @@ def gora_lody(s, rnd, pos, r=8.0, h=22.0, kolizja=False):
 def oaza_przybycia(s, K):
     """Arrival Oasis: kafle przybycia 10 × 7,6 (wierzch 0,5) w krem i turkus z jarzącym się rombem; Kamień Powrotu z
     piaskowca (punkt E); stanowisko jajka — podest 12 × 12 z kafli, puste gniazdo, punkt E (jak w lesie, Bagnie i
-    Dżungli, tylko w Candy); staw w kaflowym brzegu z palmami; pasiasty namiot; karawana (wielbłąd, wóz, skrzynki
+    Dżungli, tylko w Candy); kamienna misa stawu z palmami; pasiasty namiot; karawana (wielbłąd zaprzężony do arby, skrzynki
     owoców); lampiony i sznury proporczyków."""
     rnd = K.rnd_punkty
     m = K.miejsca["przybycie"]
@@ -350,58 +416,63 @@ def oaza_przybycia(s, K):
             lampion(s, (-5.2, 0.5, zn * 5.2), 3.8)
         wspolne.punkt_e(s, "Punkty/StanowiskoJajka", (0.0, 0.5, zn * 4.2))
     K.zajmij(u, v, 8.8)
-    # staw oazy
-    su, sv, sr = 988.0 + D, -22.0, 7.5
+    # staw oazy: kamienna misa (płyta ma kolizję, więc staw jest wyniesiony, nie wykopany) — w u ≤ 2865 (dalej cięcie)
+    su, sv, sr = 977.5 + D, -25.0, 5.4
     with s.grupa("Wejscie/Staw"), s.cechy(kolizja=False, cien=False):
-        krazek(s, "Staw brzeg", su, Y_BRZEG + 0.06, sv, sr + 1.3, 0.24, "pu_kafel_krem", ry=21.0)
-        krazek(s, "Staw", su, Y_WODA + 0.14, sv, sr, 0.1, "pu_turkus_jasny", ry=43.0)
-        krazek(s, "Toń", su + 0.8, Y_WODA + 0.16, sv - 0.6, sr * 0.55, 0.1, "pu_turkus", ry=67.0)
-        for i in range(12):
-            a = math.radians(30 * i)
-            s.blok("Kafel brzegu", (su + (sr + 0.65) * math.cos(a), Y_BRZEG + 0.09, sv + (sr + 0.65) * math.sin(a)), (1.1, 0.06, 1.6),
-                   "pu_turkus" if i % 2 else "pu_rozowy", rot=(0, -30 * i, 0))
+        krazek(s, "Staw", su, 0.45, sv, sr, 0.4, "pu_turkus_jasny", ry=43.0)
+        krazek(s, "Toń", su + 0.4, 0.50, sv - 0.3, sr * 0.62, 0.3, "pu_turkus", ry=67.0)
+        for i in range(16):
+            a = math.radians(22.5 * i)
+            s.blok("Staw brzeg", (su + (sr + 0.35) * math.cos(a), 0.42 + 0.03 * (i % 2), sv + (sr + 0.35) * math.sin(a)), (1.3 + 0.1 * (i % 2), 0.84 + 0.06 * (i % 2), 2.45),
+                   "pu_kafel_krem" if i % 2 else "pu_turkus", rot=(0, -22.5 * i, 0))
         for i in range(4):
-            a = math.radians(rnd.uniform(0, 360))
-            rr = rnd.uniform(1.5, sr - 1.6)
-            krazek(s, "Liść na wodzie", su + rr * math.cos(a), Y_WODA + 0.2, sv + rr * math.sin(a), rnd.uniform(0.6, 0.9), 0.06, "pu_palma_jasna")
-            s.kula("Kwiat na wodzie", (su + rr * math.cos(a), Y_WODA + 0.42, sv + rr * math.sin(a)), 0.5, "pu_rozowy")
-    K.zajmij(su, sv, sr + 1.6)
+            a = math.radians(90 * i + rnd.uniform(-25, 25))
+            rr = rnd.uniform(1.8, sr - 1.6)
+            krazek(s, "Liść na wodzie", su + rr * math.cos(a), 0.56, sv + rr * math.sin(a), rnd.uniform(0.6, 0.9), 0.1, "pu_palma")
+            s.kula("Kwiat na wodzie", (su + rr * math.cos(a), 0.75, sv + rr * math.sin(a)), 0.55, "pu_rozowy")
+    K.zajmij(su, sv, sr + 1.2)
     with s.grupa("Wejscie/Palmy"):
-        for a, k in ((200, 1.05), (285, 0.9), (20, 1.15), (120, 0.85)):
-            pu, pv = su + (sr + 3.4) * math.cos(math.radians(a)), sv + (sr + 3.4) * math.sin(math.radians(a))
-            pv = max(-34.5, pv)
-            rosliny.palma(s, rnd, (pu, 0.0, pv), k, rnd.uniform(0, 360))
-            K.zajmij(pu, pv, 2.0)
-        for i in range(7):
-            a = math.radians(rnd.uniform(0, 360))
-            rosliny.trawa(s, rnd, (su + (sr + 1.9) * math.cos(a), Y_BRZEG, sv + (sr + 1.9) * math.sin(a)), rnd.uniform(1.0, 1.5))
+        for pu, pv, k in ((971.8, -33.2, 1.0), (977.5, -34.5, 1.2), (983.6, -31.0, 0.85), (944.0, -33.0, 1.1), (945.0, 33.0, 1.1),
+                          (959.6, 33.6, 1.0), (966.0, 34.6, 0.85)):
+            rosliny.palma(s, rnd, (pu + D, 0.0, pv), k, rnd.uniform(0, 360))
+            K.zajmij(pu + D, pv, 2.0)
+        for i in range(9):
+            a = math.radians(40 * i + rnd.uniform(-12, 12))
+            pu, pv = su + (sr + 2.4) * math.cos(a), sv + (sr + 2.4) * math.sin(a)
+            if K.wolne(pu, pv, 0.4) or i % 2:
+                rosliny.trawa(s, rnd, (pu, Y_BRZEG, pv), rnd.uniform(1.1, 1.7))
     # namiot i karawana
     with s.grupa("Wejscie/Namiot"):
-        namiot(s, rnd, (994.0 + D, 0.0, 26.0), 1.0, 180.0)
-        K.zajmij(994.0 + D, 26.0, 5.6)
+        namiot(s, rnd, (952.5 + D, 0.0, 26.5), 1.15, 168.0)
+        K.zajmij(952.5 + D, 26.5, 6.2)
         with s.cechy(kolizja=False, cien=False):
-            s.blok("Dywan", (994.0 + D, Y_BRZEG + 0.05, 19.3), (3.4, 0.06, 5.0), "pu_rozowy")
-            s.blok("Dywan", (994.0 + D, Y_BRZEG + 0.07, 19.3), (2.2, 0.06, 3.8), "pu_turkus_jasny")
-        skrzynka(s, rnd, (987.2 + D, 0.0, 30.5), 1.0, 20.0)
-        skrzynka(s, rnd, (1000.6 + D, 0.0, 31.0), 0.9, -15.0)
-        for uu, vv in ((987.2, 30.5), (1000.6, 31.0)):
+            s.blok("Dywan", (951.3 + D, 0.22, 18.8), (3.6, 0.14, 5.4), "pu_rozowy", rot=(0, -12, 0))
+            s.blok("Dywan", (951.3 + D, 0.27, 18.8), (2.2, 0.14, 4.0), "pu_turkus_jasny", rot=(0, -12, 0))
+        for uu, vv, k, r_ in ((944.8, 25.0, 1.1, 20.0), (946.0, 21.6, 0.85, -15.0), (960.2, 25.6, 1.0, 35.0)):
+            skrzynka(s, rnd, (uu + D, 0.0, vv), k, r_)
             K.zajmij(uu + D, vv, 1.8)
+        for uu, vv, k in ((958.8, 21.8, 1.0), (961.4, 22.6, 0.75)):
+            urna(s, rnd, (uu + D, 0.0, vv), k)
+            K.zajmij(uu + D, vv, 1.1)
     with s.grupa("Wejscie/Karawana"):
-        wielblad(s, rnd, (972.0 + D, 0.0, -29.5), 1.0, 25.0)
-        woz(s, rnd, (963.0 + D, 0.0, -30.0), 1.0, 8.0)
-        skrzynka(s, rnd, (968.0 + D, 0.0, -24.5), 1.0, 35.0)
-        skrzynka(s, rnd, (958.5 + D, 0.0, -24.6), 0.85, -20.0)
-        for uu, vv, r in ((972.0, -29.5, 3.8), (963.0, -30.0, 4.2), (968.0, -24.5, 1.8), (958.5, -24.6, 1.8)):
+        with s.uklad(pos=(961.4 + D, 0.0, -26.6), obrot=(0, -9, 0)):
+            woz(s, rnd, (-3.6, 0.0, 0.0), 1.12)
+            wielblad(s, rnd, (4.0, 0.0, 0.0), 1.15)
+        for uu, vv, r in ((957.5, -27.2, 4.6), (962.0, -26.6, 3.0), (966.5, -26.0, 4.4)):
             K.zajmij(uu + D, vv, r)
+        for uu, vv, k, r_ in ((953.2, -21.2, 1.0, 35.0), (955.4, -19.6, 0.8, -20.0), (956.5, -34.0, 1.1, 10.0)):
+            skrzynka(s, rnd, (uu + D, 0.0, vv), k, r_)
+            K.zajmij(uu + D, vv, 1.8)
     with s.grupa("Wejscie/Lampiony"):
-        for uu, vv in ((962.0, 7.4), (962.0, -7.4), (998.0, 7.6), (998.0, -7.6)):
+        for uu, vv in ((963.0, 7.6), (963.0, -7.6), (980.0, 8.2), (980.0, -8.2)):
             lampion(s, (uu + D, 0.0, vv + _os(uu + D)), 4.6)
             K.zajmij(uu + D, vv + _os(uu + D), 0.8)
-        slupek_pasiasty(s, (982.0 + D, 0.0, 33.5), 6.4)
-        slupek_pasiasty(s, (1002.0 + D, 0.0, 34.0), 6.4)
-        proporczyki(s, rnd, (982.0 + D, 6.6, 33.5), (1002.0 + D, 6.6, 34.0), 10, 1.2)
-        K.zajmij(982.0 + D, 33.5, 0.8)
-        K.zajmij(1002.0 + D, 34.0, 0.8)
+        for (u1, v1), (u2, v2) in (((943.0, 17.5), (962.4, 17.0)),):
+            slupek_pasiasty(s, (u1 + D, 0.0, v1), 6.4)
+            slupek_pasiasty(s, (u2 + D, 0.0, v2), 6.4)
+            proporczyki(s, rnd, (u1 + D, 6.6, v1), (u2 + D, 6.6, v2), 10, 1.2)
+            K.zajmij(u1 + D, v1, 0.8)
+            K.zajmij(u2 + D, v2, 0.8)
 
 
 def _os(u):
@@ -451,24 +522,22 @@ def iglica_soli(s, K):
     rnd = K.rnd_punkty
     with s.grupa("Punkty/IglicaSoli"), s.uklad(pos=(u, 0.0, v)):
         with s.cechy(kolizja=False, cien=False):
-            krazek(s, "Kra soli", 0, Y_POLANKA + 0.04, 0, 5.6, 0.1, "pu_biel", ry=19.0)
-            s.walec("Iglica cokół", (0, 0.35, 0), 4.6, 0.9, "pu_sol_roz_ciemny", os="y", rot=(0, 23, 0))
-            s.walec("Iglica cokół", (0, 1.0, 0), 3.5, 0.7, "pu_sol_jasna", os="y", rot=(0, 51, 0))
-        s.blok("Kryształ soli", (0, 9.6, 0), (2.8, 20.0, 2.8), "pu_sol_roz", rot=(0, 45, 0))
+            s.walec("Iglica cokół", (0, 0.35, 0), 5.0, 1.1, "pu_piasek_cien", os="y", rot=(0, 23, 0))
+            s.walec("Iglica cokół", (0, 1.0, 0), 3.7, 0.8, "pu_piasek_jasny", os="y", rot=(0, 51, 0))
+        s.blok("Kryształ soli", (0, 9.6, 0), (2.8, 20.0, 2.8), "pu_krysztal", rot=(0, 45, 0))
         with s.cechy(kolizja=False):
             with s.cechy(cien=False):
-                s.blok("Kryształ czubek", (0, 20.1, 0), (2.0, 2.0, 2.0), "pu_turkus_jasny", "Neon", rot=(35, 45, 0))
+                s.blok("Kryształ czubek", (0, 19.6, 0), (2.8, 2.8, 2.8), "pu_krysztal_jasny", rot=(35.26, 45, 45))
             for i in range(6):
                 a = math.radians(60 * i + rnd.uniform(-15, 15))
                 h = rnd.uniform(7.0, 14.0)
                 g = rnd.uniform(1.4, 2.0)
                 r0 = rnd.uniform(1.4, 2.0)
                 with s.uklad(pos=(r0 * math.cos(a), 0, r0 * math.sin(a)), obrot=(0, -math.degrees(a), -rnd.uniform(6, 11))):
-                    s.blok("Kryształ soli", (0, h / 2.0 - 0.2, 0), (g, h + 0.4, g), ("pu_sol_roz_ciemny", "pu_smietana", "pu_sol_roz")[i % 3],
+                    s.blok("Kryształ soli", (0, h / 2.0 - 0.2, 0), (g, h + 0.4, g), ("pu_krysztal_ciemny", "pu_krysztal_jasny", "pu_krysztal")[i % 3],
                            rot=(0, 45, 0))
-                    if i % 2 == 0:
-                        with s.cechy(cien=False):
-                            s.blok("Kryształ czubek", (0, h + 0.5, 0), (g * 0.8, g * 0.8, g * 0.8), "pu_turkus_jasny", "Neon", rot=(35, 45, 0))
+                    with s.cechy(cien=False):
+                        s.blok("Kryształ czubek", (0, h, 0), (g, g, g), "pu_krysztal_jasny", rot=(35.26, 45, 45))
             for i in range(5):
                 a = math.radians(rnd.uniform(0, 360))
                 rosliny.krysztal_soli(s, rnd, (3.9 * math.cos(a), 0, 3.9 * math.sin(a)), rnd.uniform(0.3, 0.42), n=2, neon=(i == 0))
@@ -641,8 +710,8 @@ def kanal_i_brod(s, K, Z):
     t = K.przejscia["kanal_oazy"]
     uc = (t["u_od"] + t["u_do"]) / 2.0
     with s.grupa("Przejscia/KanalOazy"):
-        lodka(s, rnd, (uc, Y_WODA, 45.5), 1.0, 8.0)
-        lodka(s, rnd, (uc + 0.6, Y_WODA, -52.0), 0.85, 170.0)
+        lodka(s, rnd, (uc, Y_WODA - 0.25, 45.5), 1.0, 8.0)
+        lodka(s, rnd, (uc, Y_WODA - 0.25, -50.0), 0.85, 170.0)
     for i in range(26):
         u = rnd.choice((t["u_od"] + 0.6, t["u_do"] - 0.6)) + rnd.uniform(-0.5, 0.5)
         v = rnd.uniform(-36.0, 36.0)
@@ -652,23 +721,24 @@ def kanal_i_brod(s, K, Z):
         def bud(u=u, v=v, i=i):
             with s.grupa("Przejscia/KanalOazy"):
                 if i % 3 == 0:
-                    rosliny.kwiatki(s, rnd, (u, Y_BRZEG, v), n=3, k=rnd.uniform(0.8, 1.1))
+                    rosliny.kwiatki(s, rnd, (u, 0.05, v), n=3, k=rnd.uniform(0.8, 1.1))
                 else:
-                    rosliny.trawa(s, rnd, (u, Y_BRZEG, v), rnd.uniform(0.9, 1.3))
+                    rosliny.trawa(s, rnd, (u, 0.05, v), rnd.uniform(0.9, 1.3))
         postaw(s, Z, bud)
     t = K.przejscia["solny_brod"]
-    for i in range(22):
-        u = rnd.choice((t["u_od"] + 1.2, t["u_do"] - 1.2)) + rnd.uniform(-0.8, 0.8)
+    for i in range(30):                                        # brzeg piasku: trawa; brzeg kryształów: kryształy
+        za = i % 2 == 0
+        u = (t["u_do"] - 0.2 + rnd.uniform(-0.6, 1.0)) if za else (t["u_od"] - 0.2 + rnd.uniform(-0.8, 0.6))
         v = rnd.uniform(-36.0, 36.0)
-        if abs(v) < 8.0:
+        if abs(v) < 9.0:
             continue
 
-        def bud(u=u, v=v, i=i):
+        def bud(u=u, v=v, za=za):
             with s.grupa("Przejscia/SolnyBrod"):
-                if i % 2 == 0:
-                    rosliny.krysztal_soli(s, rnd, (u, 0.0, v), rnd.uniform(0.3, 0.4), n=3, czubki=(i % 4 == 0))
+                if za:
+                    rosliny.krysztal_soli(s, rnd, (u, 0.0, v), rnd.uniform(0.5, 1.0), n=3)
                 else:
-                    rosliny.kamyki(s, rnd, (u, 0.1, v), 3, 0.9, ("pu_biel", "pu_sol_roz", "pu_smietana"))
+                    rosliny.trawa(s, rnd, (u, 0.05, v), rnd.uniform(0.9, 1.4))
         postaw(s, Z, bud)
 
 
@@ -837,7 +907,7 @@ def kojce(s, K, Z):
                         def bud(u=u, vc=vc, dl=dl, k=k, q=q):
                             with s.grupa("Kojce/%s" % q["id"]), s.cechy(kolizja=False):
                                 if q["id"] == "kulnica":
-                                    s.blok("Murek", (u + rnd.uniform(-0.2, 0.2), 0.5, vc), (1.3, 1.0, dl - 0.15),
+                                    s.blok("Murek", (u + rnd.uniform(-0.2, 0.2), 0.5 - 0.04 * (k % 2), vc), (1.3, 1.0 - 0.08 * (k % 2), dl - 0.15),
                                            "pu_herbatnik" if k % 2 else "pu_herbatnik_jasny", rot=(0, rnd.uniform(-4, 4), 0))
                                     if k % 2 == 0:
                                         with s.cechy(cien=False):
@@ -847,7 +917,7 @@ def kojce(s, K, Z):
                                         h = rnd.uniform(0.6, 1.2)
                                         g = rnd.uniform(0.6, 0.9)
                                         s.blok("Kryształ soli", (u + rnd.uniform(-0.3, 0.3), h / 2.0 - 0.1, vc + j * dl * 0.25), (g, h + 0.2, g),
-                                               rnd.choice(("pu_sol_roz", "pu_sol_roz_ciemny", "pu_biel")),
+                                               rnd.choice(("pu_krysztal", "pu_krysztal_ciemny", "pu_krysztal_jasny")),
                                                rot=(rnd.uniform(-10, 10), 45, rnd.uniform(-10, 10)))
                                 else:
                                     d = rnd.uniform(1.0, 1.5)
@@ -899,11 +969,11 @@ def domy(s, K, Z):
                                 s.kula("Kwiatek pustyni", (u + 2.5, 1.3, v + zn * 0.4), 0.34, "pu_rozowy")
                     elif st["potwor"] == "Sandwhirl":
                         with s.cechy(kolizja=False, cien=False):
-                            for r, y, kol in ((3.0, 0.33, "pu_sol_roz_ciemny"), (2.2, 0.35, "pu_biel"), (1.4, 0.37, "pu_sol_roz"), (0.6, 0.39, "pu_turkus_jasny")):
-                                krazek(s, "Krąg wiru", u, y, v, r, 0.06, kol, ry=0.0)
+                            for r, y, kol in ((3.0, 0.25, "pu_piasek_ciemny"), (2.2, 0.30, "pu_piasek_jasny"), (1.4, 0.35, "pu_piasek_ciemny"), (0.6, 0.40, "pu_piasek_jasny")):
+                                krazek(s, "Krąg wiru", u, y, v, r, 0.1, kol, ry=0.0)
                         for a in (0, 75, -75):                       # kryształki od strony ściany — poza placem walki r 12
                             aa = math.radians(zn * 90 + a + rnd.uniform(-8, 8))
-                            rosliny.krysztal_soli(s, rnd, (u + 3.3 * math.cos(aa), 0.0, v + 3.3 * math.sin(aa)), 0.36, n=2, czubki=(a == 0), neon=True)
+                            rosliny.krysztal_soli(s, rnd, (u + 3.3 * math.cos(aa), 0.0, v + 3.3 * math.sin(aa)), 0.36, n=2)
                     elif st["potwor"] == "Thorntail Scorpion":
                         with s.cechy(kolizja=False, cien=False):
                             krazek(s, "Jama otwór", u, 0.34, v - zn * 1.3, 1.3, 0.06, "pu_jama", ry=0.0)
@@ -938,7 +1008,7 @@ def zagrody(s, K, Z):
     rnd = K.rnd_kojce
     stat = {"pralinki": 0, "kepy": 0, "slupki": 0, "znaki": 0}
     kol_pr = {"kulnica": ("pu_herbatnik", "pu_smietana", "pu_koral_jasny", "pu_herbatnik_jasny"),
-              "wirowisko": ("pu_biel", "pu_sol_roz_ciemny", "pu_lila_jasna", "pu_sol_jasna"),
+              "wirowisko": ("pu_krysztal", "pu_krysztal_jasny"),
               "wawoz": ("pu_lila_jasna", "pu_smietana", "pu_ochra_jasna", "pu_mieta_jasna")}
     kol_pl = {"kulnica": ("pu_czerwien", "pu_biel"), "wirowisko": ("pu_sol_roz_ciemny", "pu_biel"), "wawoz": ("pu_mieta", "pu_biel")}
     typ0 = {"kulnica": 0, "wirowisko": 1, "wawoz": 2}
@@ -955,7 +1025,7 @@ def zagrody(s, K, Z):
         def poza(u, v, zapas):
             return all(math.hypot(u - qu, v - qv) >= qr + zapas for qu, qv, qr in wezly)
         # --- krawężnik: niski murek (1,0) w dwa kolory na obrysie koniczyny — krawędź zagrody widać z oczu gracza
-        k_kr = {"kulnica": ("pu_piasek_brzeg", "pu_smietana"), "wirowisko": ("pu_sol_brzeg", "pu_biel"),
+        k_kr = {"kulnica": ("pu_piasek_brzeg", "pu_smietana"), "wirowisko": ("pu_sol_brzeg", "pu_krysztal_jasny"),
                 "wawoz": ("pu_koral_brzeg", "pu_smietana")}[pb]
         kraw = []
         for pu, pv, r in wezly:
@@ -972,7 +1042,7 @@ def zagrody(s, K, Z):
 
                 def bud(u=u, v=v, a=a, dl=2 * rr * math.sin(da / 2.0) + 0.15, j=j):
                     with s.grupa(g + "/Krawedz"), s.cechy(kolizja=False, cien=False):
-                        s.blok("Krawężnik", (u, 0.52, v), (dl, 1.0, 1.1), k_kr[j % 2], rot=(0, 90.0 - math.degrees(a), 0))
+                        s.blok("Krawężnik", (u, 0.5 + 0.04 * (j % 2), v), (dl, 1.0 + 0.08 * (j % 2), 1.1 + 0.08 * (j % 2)), k_kr[j % 2], rot=(0, 90.0 - math.degrees(a), 0))
                 if postaw(s, Z, bud):
                     kraw.append((u, v))
         stat["krawedz"] = stat.get("krawedz", 0) + len(kraw)
@@ -992,7 +1062,10 @@ def zagrody(s, K, Z):
 
                 def bud(u=u, v=v, i=i):
                     with s.grupa(g + "/Brzeg"), s.cechy(kolizja=False, cien=False):
-                        struktury.pralinka(s, rnd, (u, 1.0, v), i, kol_pr[pb], k=1.35)
+                        if pb == "wirowisko":                  # zagroda kryształów: kryształy zamiast kolorowych kulek
+                            rosliny.krysztal_soli(s, rnd, (u, 0.8, v), 0.55, n=2)
+                        else:
+                            struktury.pralinka(s, rnd, (u, 1.0, v), i, kol_pr[pb], k=1.35)
                 if postaw(s, Z, bud):
                     K.zajmij(u, v, 0.8)
                     i += 1
@@ -1114,7 +1187,7 @@ def ozdoby(s, K, Z):
         return (x["u_od"] + 1.0, x["u_do"] - 1.0)
 
     # --- Oaza Przybycia (od u 2846: wcześniej stoją drobiazgi Dżungli)
-    zu = (968.0 + D, 1003.0 + D)
+    zu = (941.0 + D, 1000.0 + D)
     g = "Ozdoby/wejscie"
     n = _rozstaw(s, K, Z, rnd, g, 10, zu, 0.8, 0.9, lambda p: R.kwiatki(s, rnd, p))
     n += _rozstaw(s, K, Z, rnd, g, 14, zu, 0.5, 1.2, lambda p: R.trawa(s, rnd, p, rnd.uniform(0.8, 1.3)))
@@ -1142,16 +1215,12 @@ def ozdoby(s, K, Z):
     # --- Whirl Flats
     zu = q("wirowisko")
     g = "Ozdoby/wirowisko"
-    n = _rozstaw(s, K, Z, rnd, g, 12, zu, 2.2, 5.0, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(1.0, 1.7), n=4, neon=rnd.random() < 0.35),
-                 sciany=True)
-    n += _rozstaw(s, K, Z, rnd, g, 16, zu, 0.9, 1.35, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(0.28, 0.36), n=3, czubki=rnd.random() < 0.5))
-    n += _rozstaw(s, K, Z, rnd, g, 16, zu, 1.6, 0.46, lambda p: krazek(s, "Kra soli", p[0], 0.31 + rnd.uniform(0, 0.03), p[2], rnd.uniform(1.0, 2.2), 0.06,
-                                                                         rnd.choice(("pu_biel", "pu_smietana")), ry=rnd.uniform(5, 85)), zapas=1.0)
-    n += _rozstaw(s, K, Z, rnd, g, 10, zu, 2.4, 0.46, lambda p: _wir(s, rnd, p[0], p[2]), zapas=1.2)
-    n += _rozstaw(s, K, Z, rnd, g, 12, zu, 0.8, 0.5, lambda p: R.kamyki(s, rnd, p, 3, 1.0, ("pu_biel", "pu_sol_roz", "pu_sol_roz_ciemny")))
-    n += _rozstaw(s, K, Z, rnd, g, 8, zu, 1.0, 1.3, lambda p: R.krzaczek(s, rnd, p, rnd.uniform(0.7, 1.0), ("pu_sol_roz", "pu_biel", "pu_koral_jasny")))
-    n += _rozstaw(s, K, Z, rnd, g, 10, zu, 0.8, 0.9, lambda p: R.kwiatki(s, rnd, p, "pu_rozowy"))
-    n += _rozstaw(s, K, Z, rnd, g, 5, zu, 3.4, 2.2, lambda p: R.beza(s, rnd, p, rnd.uniform(2.6, 3.4), rnd.uniform(1.4, 2.2), "pu_sol"), sciany=True)
+    # 16.12 (Paweł: „nie wiem, czym to jest”): jeden temat — różowy piasek i pole kryształów, od wielkich pod ścianą po
+    # małe przy zagrodzie. Bez kier, kałuż, pęknięć soli, makaroników i kolorowych kulek; wiry piasku tylko cztery.
+    n = _rozstaw(s, K, Z, rnd, g, 16, zu, 2.6, 8.0, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(1.7, 2.6), n=5), sciany=True)
+    n += _rozstaw(s, K, Z, rnd, g, 16, zu, 1.6, 4.0, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(0.9, 1.3), n=4))
+    n += _rozstaw(s, K, Z, rnd, g, 14, zu, 0.9, 1.35, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(0.34, 0.42), n=3))
+    n += _rozstaw(s, K, Z, rnd, g, 4, zu, 2.4, 0.46, lambda p: _wir(s, rnd, p[0], p[2]), zapas=1.2)
     stat["wirowisko"] = n
     # --- Cactus Canyon
     zu = q("wawoz")
@@ -1196,11 +1265,11 @@ def ozdoby(s, K, Z):
 
 
 def _wir(s, rnd, u, v):
-    """Płaski ślad wiru na soli: trzy współśrodkowe krążki (różowy, biały, różowy) i turkusowe oko. 4 części, bez kolizji."""
+    """Ślad po Sandwhirlu: wir na piasku z czterech współśrodkowych krążków. 4 części, bez kolizji."""
     with s.cechy(kolizja=False, cien=False):
-        r = rnd.uniform(1.6, 2.4)
-        for f, y, kol in ((1.0, 0.31, "pu_sol_roz_ciemny"), (0.74, 0.33, "pu_biel"), (0.48, 0.35, "pu_sol_roz_ciemny"), (0.2, 0.37, "pu_turkus_jasny")):
-            krazek(s, "Krąg wiru", u, y, v, r * f, 0.06, kol, ry=0.0)
+        r = rnd.uniform(1.8, 2.6)
+        for f, y, kol in ((1.0, 0.25, "pu_piasek_ciemny"), (0.74, 0.30, "pu_piasek_jasny"), (0.48, 0.35, "pu_piasek_ciemny"), (0.2, 0.40, "pu_piasek_jasny")):
+            krazek(s, "Krąg wiru", u, y, v, r * f, 0.1, kol, ry=0.0)
 
 
 # =========================================================================== przedbramie, brama do Gór, zapowiedź Gór
@@ -1337,11 +1406,9 @@ def zapowiedz_gor(s, K, Z):
 
 
 def oddechy_soli(s, K, Z):
-    """Trzy „oddechy” Whirl Flats przy Trakcie — po jednym na zagrodę, w kieszeni między placami walki (środek
-    zagrody leży ≥ 18 st od węzłów pętli, więc tuż przy Trakcie zostaje skrawek poza kołami r 12): kępa kryształów soli
-    z jarzącym się klejnotem i druga, mniejsza, a obok płaska kałuża różowej solanki w białym brzegu soli (dwa płaty)
-    z krami soli. Kryształy stoją ≥ 12,7 od węzłów i poza Traktem; kałuża jest płaska (≤ 0,42), może leżeć na placu.
-    Wołane PRZED miejsca.zagrody (kępy zagród omijają oddechy). Zwraca liczbę."""
+    """Trzy duże kępy kryształów Whirl Flats tuż przy Trakcie — po jednej na zagrodę, w kieszeni między placami walki
+    (środek zagrody leży ≥ 18 st od węzłów pętli). Kryształy stoją ≥ 12,7 od węzłów i poza Traktem. Wołane PRZED
+    miejsca.zagrody (kępy zagród je omijają). Zwraca liczbę."""
     from swiat.pustynia_pas.kontekst import v_sciezki
     rnd = K.rnd_kojce
     q = K.przegrody["wirowisko"]
@@ -1368,21 +1435,9 @@ def oddechy_soli(s, K, Z):
         q_ = -1 if K.wolne(u - 3.4, kv, 1.4) else 1
 
         def bud(u=u, kv=kv, zn=zn, q_=q_):
-            with s.grupa("Punkty/OddechSoli"), s.cechy(kolizja=False, cien=False):
-                r = rnd.uniform(2.2, 2.5)
-                u1, v1 = u + q_ * 3.3, kv
-                u2, v2, r2 = u + q_ * (3.3 + r * 0.95), kv + zn * 0.9, r * 0.62
-                krazek(s, "Solanka brzeg", u1, 0.34, v1, r + 0.55, 0.1, "pu_sol_jasna", ry=rnd.uniform(8, 80))
-                krazek(s, "Solanka brzeg", u2, 0.34, v2, r2 + 0.5, 0.1, "pu_sol_jasna", ry=rnd.uniform(8, 80))
-                krazek(s, "Solanka", u1, 0.38, v1, r, 0.1, "pu_solanka", ry=rnd.uniform(8, 80))
-                krazek(s, "Solanka", u2, 0.38, v2, r2, 0.1, "pu_solanka", ry=rnd.uniform(8, 80))
-                krazek(s, "Kra soli", u1 + q_ * 0.5, 0.42, v1 - zn * 0.6, 0.8, 0.08, "pu_biel", ry=rnd.uniform(8, 80))
-                krazek(s, "Kra soli", u2, 0.42, v2 + zn * 0.1, 0.5, 0.08, "pu_sol_jasna", ry=rnd.uniform(8, 80))
             with s.grupa("Punkty/OddechSoli"):
-                rosliny.krysztal_soli(s, rnd, (u, 0.0, kv), 1.5, n=4, neon=True)
-                rosliny.krysztal_soli(s, rnd, (u - q_ * 1.3, 0.0, kv + zn * 1.0), 0.8, n=3)
-                with s.cechy(kolizja=False, cien=False):
-                    s.kula("Bryłka soli", (u + q_ * 0.9, 0.3, kv - zn * 1.5), 1.0, "pu_biel")
+                rosliny.krysztal_soli(s, rnd, (u, 0.0, kv), 1.6, n=5)
+                rosliny.krysztal_soli(s, rnd, (u - q_ * 1.9, 0.0, kv + zn * 1.2), 0.8, n=3)
         if postaw(s, Z, bud):
             K.zajmij(u, kv, 2.4)
             K.zajmij(u + q_ * 3.6, kv, 3.0)

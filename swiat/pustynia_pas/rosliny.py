@@ -211,27 +211,27 @@ def kula_piasku(s, rnd, pos, d=2.0, kwiatki_=True, slad=True):
     return d, d * 0.6
 
 
-def krysztal_soli(s, rnd, pos, k=1.0, n=3, czubki=True, neon=False, kolory=("pu_sol_roz", "pu_sol_roz_ciemny", "pu_smietana")):
-    """Kępa kryształów soli: n słupków (przechylone bloki ustawione na ukos) i klejnot na czubku najwyższego (sześcian
-    postawiony na rogu, turkus; neon=True → jarzy się). Bez kolizji. Wys. ok. 3·k. n + 1 części."""
+def krysztal_soli(s, rnd, pos, k=1.0, n=3, czubki=True, neon=False, kolory=("pu_krysztal", "pu_krysztal_jasny", "pu_krysztal_ciemny")):
+    """Kępa kryształów: najwyższy pośrodku, reszta odchylona na boki; każdy to graniasty słupek (blok na ukos) zakończony
+    OSTRYM szpicem (sześcian tej samej grubości postawiony na rogu, o ton jaśniejszy) — czyta się jako kryształ, nie
+    klocek. Jedna rodzina różu (Paweł 16.12). Bez kolizji. Wys. ok. 3,6·k. 2·n części."""
     x, y, z = pos
-    hmax, top = 0.0, None
+    hmax = 0.0
+    jasniej = {"pu_krysztal": "pu_krysztal_jasny", "pu_krysztal_ciemny": "pu_krysztal", "pu_krysztal_jasny": "pu_smietana"}
     with s.uklad(pos=(x, y, z), obrot=(0, rnd.uniform(0, 90), 0)), s.cechy(kolizja=False):
         for i in range(n):
-            a = math.radians(360.0 * i / n + rnd.uniform(-30, 30))
-            r = (0.0 if i == 0 else rnd.uniform(0.5, 0.9)) * k
-            h = (rnd.uniform(2.4, 3.0) if i == 0 else rnd.uniform(1.0, 2.0)) * k
-            g = (0.9 if i == 0 else rnd.uniform(0.5, 0.75)) * k
-            przech = 0.0 if i == 0 else rnd.uniform(12, 24)
+            a = math.radians(360.0 * i / max(1, n - 1) + rnd.uniform(-18, 18))
+            r = (0.0 if i == 0 else rnd.uniform(0.55, 0.85)) * k
+            h = (rnd.uniform(2.6, 3.1) if i == 0 else rnd.uniform(1.1, 1.9)) * k
+            g = (1.0 if i == 0 else rnd.uniform(0.58, 0.8)) * k
+            przech = 0.0 if i == 0 else rnd.uniform(16, 30)
+            kol = kolory[i % len(kolory)]
             with s.uklad(pos=(r * math.cos(a), 0, r * math.sin(a)), obrot=(0, -math.degrees(a), -przech)):
-                s.blok("Kryształ soli", (0, h / 2.0 - 0.15, 0), (g, h + 0.3, g), kolory[i % len(kolory)], rot=(0, 45, 0))
-            if h > hmax:
-                hmax, top = h, (r * math.cos(a), h, r * math.sin(a))
-        if czubki and top:
-            with s.cechy(cien=False):
-                s.blok("Kryształ czubek", (top[0], top[1] + 0.25 * k, top[2]), (0.7 * k, 0.7 * k, 0.7 * k), "pu_turkus_jasny",
-                       "Neon" if neon else "SmoothPlastic", rot=(35, 45, 0))
-    return hmax + 0.7 * k, 1.3 * k
+                s.blok("Kryształ soli", (0, h / 2.0 - 0.15 * k, 0), (g, h + 0.3 * k, g), kol, rot=(0, 45, 0))
+                with s.cechy(cien=False):
+                    s.blok("Kryształ czubek", (0, h, 0), (g, g, g), jasniej.get(kol, kol), rot=(35.26, 45, 45))
+            hmax = max(hmax, h + 0.87 * g)
+    return hmax, 1.4 * k
 
 
 # =========================================================================== wydmy-bezy i mesy-torty
