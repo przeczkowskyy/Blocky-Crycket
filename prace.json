@@ -2,24 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T14:58:58+01:00",
+ "aktualizacja": "2026-12-16T15:05:42+01:00",
  "prace": [
-  {
-   "id": "sety-dzungla-epickie",
-   "tytul": "Dżungla: epickie zbroje Strażnik Słońca i Złoty Jaguar",
-   "stan": "w_toku",
-   "etap": "wgrywanie i Studio",
-   "start": "2026-12-16T14:16:15+01:00",
-   "koniec_szacowany": "2026-12-16T16:16:15+01:00",
-   "aktualizacja": "2026-12-16T14:57:33+01:00",
-   "obszary": [
-    "model:dzungla_straznik_slonca",
-    "model:dzungla_zloty_jaguar",
-    "swiat/postacie/zbroje_gladkie_dzungla.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "sety-las-epickie",
    "tytul": "Sety epickie Lasu: zbroje i bronie 3D",
