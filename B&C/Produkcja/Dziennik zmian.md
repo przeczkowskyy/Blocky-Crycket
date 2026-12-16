@@ -56,6 +56,12 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone:** testy bramy 26 OK, cutscenki 40 OK, Luau 4 pliki OK, kontrola krótkich map bez nowych błędów (stary komunikat „nieaktualny” był już wcześniej); podgląd styku z Blendera.
 - **Notatki:** [[Biom Las]] (sekcja „Wejście do lasu po grze Karola”), [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]] (punkt 4), [[Zadania]].
 
+## 2026-12-16 wieczór · Claude Code u Pawła (arkusze ikon Pustyni; pytanie 240 rozstrzygnięte)
+- **Paweł (czat):** „no dobra, zostajemy przy starym … przygotuj na podstawie opisów ikony 2D w Higgsfield w naszym stylu, tak jak było dla lasu” — pytanie 240, wariant (a), D-285 bez zmian.
+- **Zrobione:** 7 arkuszy Higgsfield (Nano Banana 2.1, jeden wariant, ok. 14 kredytów): zwykłe i Rare trzech klas, epickie, legendy, 3 nowe Unique, 11 sztuk biżuterii — 125 ikon. Nic nie wgrane do Roblox.
+- **Pliki:** `assets/refs/przedmioty_pustynia/` (JPG i `CZYTAJ.md` z listą poprawek), PNG w `assets/raw/PustyniaSety1612/` (poza gitem).
+- **Notatki:** [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], [[Pytania otwarte]] 240, [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Pawła (pytanie 240: mniej modeli na krainę)
 - **Paweł (czat):** „jak sensownie zmniejszyć ilość itemów, żeby to miało sens, bo przy tym rozkładzie musimy robić 1300 modeli przy 8 biomach”.
 - **Propozycja agenta (nie decyzja):** rzadkość jako odcień tego samego modelu + własna legenda (38 modeli na krainę zamiast 95); wariant ze wspólną zbroją (D-173) — 28. Konflikt z D-285 — [[Pytania otwarte]] 240.

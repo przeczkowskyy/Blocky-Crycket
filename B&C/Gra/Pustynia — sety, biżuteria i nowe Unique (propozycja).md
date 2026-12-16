@@ -110,6 +110,9 @@ Bez krainy, dla całej gry. Kolory nie dublują obecnych (fiolet Arcykota, błę
   - przedmioty są działką Karola (pytanie 93), a D-275 pozwala Pawłowi.
 - **Zmienię zdanie, jeśli** Karol oceni, że szybciej będzie zrobić wszystkie zwykłe zbroje jedną serią (jeden arkusz na klasę), a dopiero potem legendy.
 
+## Arkusze ikon (16.12.2026)
+Paweł 16.12: „zostajemy przy starym” (pytanie 240, wariant a) i „przygotuj na podstawie opisów ikony 2D w Higgsfield, tak jak było dla lasu”. 7 arkuszy (125 ikon: 95 Pustyni, 19 Unique, 11 biżuterii), Nano Banana 2.1, jeden wariant, ok. 14 kredytów. Pliki, seedy i lista poprawek: `assets/refs/przedmioty_pustynia/CZYTAJ.md`. Nic nie jest wgrane do Roblox.
+
 ## Do ustalenia
 - [[Pytania otwarte]] 238: poziomy przedmiotów Pustyni.
 - [[Pytania otwarte]] 239: biżuteria tylko z Pustyni czy wspólna pula.
