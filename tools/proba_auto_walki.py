@@ -13,7 +13,8 @@ próba ustawia ich atrybuty (AutoPass, SkipPass) na serwerze. Gracz wybiera klas
       AutoDostepna brak (zablokowana); przycisk AUTO w mieście schowany
   A02 zablokowana: „start” → odmowa „zablokowana”
   A03 drzewko (D-291): węzła AUTO FIGHT nie ma (kupno nic nie daje, AutoDostepna dalej brak także po Strażniku);
-      SPEED ×3 przed ×2 nie do kupienia; ×2 kupiony za 15 Diamentów → ST_BattleSpeed = 1
+      SPEED ×3 przed ×2 nie do kupienia; ×2 przed Strażnikiem Bagna nie do kupienia (D-292), po nim kupiony za
+      60 Diamentów → ST_BattleSpeed = 1
   A04 las: przeniesienie do Lasu — przycisk AUTO z kłódką, stuknięcie → dymek o AUTO PASS (zrzut a1); potem próba
       ustawia AutoPass → AutoDostepna = 0, kłódki nie ma
   A05 nowy gatunek: walka z flagą auto ze slime bez 5 własnych wygranych → odmowa serwera „auto_nowy_gatunek”
@@ -280,6 +281,10 @@ def main():
                 wybierz_klase()
                 time.sleep(2.0)
                 luau(KOD["ustaw"] % ("Gems", "5000"), "Server")
+                # D-292: tempa później — ×2 po Strażniku Bagna, ×3 po Strażniku Dżungli, ×4 od poziomu 40
+                for atr_, war in (("PokonalStraznikaBagna", "true"), ("PokonalStraznikaDzungli", "true"), ("Level", "40")):
+                    luau(KOD["ustaw"] % (atr_, war), "Server")
+                time.sleep(1.0)
                 for wezel in ("Player_Root", "Player_Speed2", "Player_Speed3", "Player_Speed4"):
                     luau(KOD["kup"] % wezel, "Client")
                     time.sleep(0.7)
@@ -364,7 +369,12 @@ def main():
             time.sleep(0.6)
             luau(KOD["kup"] % "Player_Speed3", "Client")
             time.sleep(0.8)
+            # D-292 (Karol 16.12): ×2 dopiero po Strażniku Bagna — bez niego zakup nic nie daje
+            luau(KOD["kup"] % "Player_Speed2", "Client")
+            time.sleep(0.8)
             d1 = js(KOD["drzewko"], "Server")
+            luau(KOD["ustaw"] % ("PokonalStraznikaBagna", "true"), "Server")
+            time.sleep(0.5)
             luau(KOD["kup"] % "Player_Speed2", "Client")
             time.sleep(1.0)
             d2 = js(KOD["drzewko"], "Server")
@@ -372,11 +382,12 @@ def main():
             zapisz("A03", {"przed": d1, "po": d2, "atrybuty": a3})
             drz1, drz2 = d1.get("drzewko") or "", d2.get("drzewko") or ""
             punkt("A03", "AutoFight" not in drz2 and d2.get("st") is None and a3.get("AutoDostepna") is None
-                  and "Player_Speed3" not in drz1 and d1.get("tempo") is None
-                  and "Player_Speed2" in drz2 and d2.get("tempo") == 1 and (d1.get("gemy") or 0) - (d2.get("gemy") or 0) == 15,
+                  and "Player_Speed3" not in drz1 and "Player_Speed2" not in drz1 and d1.get("tempo") is None
+                  and "Player_Speed2" in drz2 and d2.get("tempo") == 1 and (d1.get("gemy") or 0) - (d2.get("gemy") or 0) == 60,
                   "AUTO FIGHT w drzewku %s, ST_AutoFight %s, AutoDostepna po Strażniku %s; ×3 przed ×2 kupiony %s; "
-                  "×2 kupiony %s, ST_BattleSpeed %s, koszt %s Diamentów" % (
-                      "AutoFight" in drz2, d2.get("st"), a3.get("AutoDostepna"), "Player_Speed3" in drz1, "Player_Speed2" in drz2,
+                  "×2 przed Strażnikiem Bagna kupiony %s; ×2 kupiony %s, ST_BattleSpeed %s, koszt %s Diamentów" % (
+                      "AutoFight" in drz2, d2.get("st"), a3.get("AutoDostepna"), "Player_Speed3" in drz1, "Player_Speed2" in drz1,
+                      "Player_Speed2" in drz2,
                       d2.get("tempo"), (d1.get("gemy") or 0) - (d2.get("gemy") or 0)))
 
             # A04 las: kłódka i dymek o AUTO PASS, potem przepustka (atrybut próby)
@@ -463,6 +474,10 @@ def main():
                       a7a.get("AutoGatunki"), a7b.get("AutoGatunki")))
 
             # A08 seria bez limitu przy ×4: SPEED ×3 i ×4, start stuknięciem, stop stuknięciem po 3 walkach
+            # D-292: ×3 po Strażniku Dżungli, ×4 od poziomu 40
+            luau(KOD["ustaw"] % ("PokonalStraznikaDzungli", "true"), "Server")
+            luau(KOD["ustaw"] % ("Level", "40"), "Server")
+            time.sleep(1.0)
             luau(KOD["kup"] % "Player_Speed3", "Client")
             time.sleep(0.8)
             luau(KOD["kup"] % "Player_Speed4", "Client")

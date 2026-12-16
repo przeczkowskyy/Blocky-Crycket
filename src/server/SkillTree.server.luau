@@ -228,6 +228,12 @@ local function init(player: Player)
 			levels[id] = math.max(levels[id] or 0, lvl)
 		end
 	end
+	-- Karol 16.12 (D-292): korzenie drzewka gracza i petów otwarte od startu, za darmo (także w starych zapisach)
+	for _, id in ipairs((Data :: any).ROOTS or {}) do
+		if Data.Nodes[id] then
+			levels[id] = math.max(levels[id] or 0, 1)
+		end
+	end
 	player:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
 	loaded[player] = true
 	applyBonuses(player, levels)
@@ -260,7 +266,7 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 		return
 	end
 	if not Data.reqMet(node, player) then
-		return -- D-287, agent Karola 16.12: dodatkowy warunek węzła (AUTO FIGHT: pokonany pierwszy Strażnik)
+		return -- D-287 / D-292: dodatkowy warunek węzła (pokonany Strażnik krainy albo poziom gracza)
 	end
 	local cost = Data.cost(node, lvl + 1)
 	local gems = player:GetAttribute("Gems")

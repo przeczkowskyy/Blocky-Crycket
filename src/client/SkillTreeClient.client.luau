@@ -97,10 +97,12 @@ local GALAZ_KAFEL = { Stats = "Niebieski", Capacity = "Niebieski", Income = "Zie
 local GALAZ_KOLOR = { Niebieski = Color3.fromRGB(44, 132, 226), Zielony = Color3.fromRGB(58, 168, 72),
 	Fioletowy = Color3.fromRGB(158, 92, 226), Zloty = Color3.fromRGB(232, 150, 22), Szary = Color3.fromRGB(128, 138, 152) }
 local SOON_TINT = Color3.fromRGB(226, 232, 242)
--- statystyki: te same ikony co w ekwipunku i na kartach przedmiotów (D-256, arkusz StatIkonyArkusz, komórki 128 px)
-local STAT_ARKUSZ = "rbxassetid://129908412953196"
-local STAT_KOMORKA = { HexStr = { 0, 0 }, HexCon = { 128, 0 }, HexInt = { 256, 0 }, HexDex = { 384, 0 }, HexLuck = { 0, 128 },
-	HexArmor = { 128, 128 } }
+-- statystyki: te same ikony co w ekwipunku i na kartach przedmiotów (D-256, arkusz StatIkonyArkusz); Karol 16.12
+-- (D-292): ostrzejsza kopia arkusza z komórkami 256 px (assets/processed/CandyDrzewko/ostre/StatIkonyArkusz256.png)
+local STAT_ARKUSZ = "rbxassetid://116374507776319"
+local STAT_KOM = 256
+local STAT_KOMORKA = { HexStr = { 0, 0 }, HexCon = { 256, 0 }, HexInt = { 512, 0 }, HexDex = { 768, 0 }, HexLuck = { 0, 256 },
+	HexArmor = { 256, 256 } }
 -- skróty nazw statystyk na heksach (D-252, D-256; ARMOR → ARM — D-276)
 local SKROTY = { STRENGTH = "STR", CONSTITUTION = "CON", INTELLIGENCE = "INT", DEXTERITY = "DEX", ARMOR = "ARM" }
 -- statystyka węzła -> skrót w linii „TREE TOTAL +N STR” (atrybut STP_<stat> = płaskie punkty z całego drzewka, D-267)
@@ -271,6 +273,7 @@ if okZakladki and type(ZakladkaUmiejetnosci) == "table" then
 end
 local TAB_W, TAB_H = if #zakladki > 2 then 152 else 194, if #zakladki > 2 then 54 else 58
 local TAB_X = if #zakladki > 2 then { 210, 372, 534 } else { 227, 431 }
+-- przyciski zakładek: "TabPlayer", "TabPets", "TabSkills" — poradnik (krok drzewka) szuka "TabPlayer" (Karol 16.12, D-292)
 for i, tab in ipairs(zakladki) do
 	local b = Male.pigulkaCzesc(outer, ZAK_NIEB, { Name = "Tab" .. tab.id, AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = P(TAB_X[i] or (TAB_X[1] + (i - 1) * (TAB_W + 10)), 141), Size = UDim2.fromOffset(TAB_W, TAB_H), ZIndex = 6 }, "ImageButton")
@@ -1047,7 +1050,7 @@ local function render(animate: string?, pulseId: string?)
 				if komorka then -- statystyka: ikona ze wspólnego zestawu (D-256)
 					ikona.Image = STAT_ARKUSZ
 					ikona.ImageRectOffset = Vector2.new(komorka[1], komorka[2])
-					ikona.ImageRectSize = Vector2.new(128, 128)
+					ikona.ImageRectSize = Vector2.new(STAT_KOM, STAT_KOM)
 					ikona.Size = UDim2.fromOffset(HW * 0.4, HW * 0.4)
 				elseif node.icon == "HexHero" then -- HERO: głowa kota rasy gracza w medalionie (D-256)
 					local glowy = if okPortrety and type(Portrety) == "table" then Portrety.Glowa else nil
@@ -1081,6 +1084,14 @@ local function render(animate: string?, pulseId: string?)
 				elseif full then
 					label(g, isRoot and "OPEN" or "MAX", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
 						Size = UDim2.fromOffset(HW * 0.5, 16), TextSize = 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 })
+				elseif not Data.reqMet(node, player) then
+					-- Karol 16.12 (D-292): węzeł na później — zamiast ceny warunek (Strażnik krainy albo poziom)
+					local req = Data.requirement(node)
+					local zamek = label(g, if req and req.short then req.short else "LOCKED", { Name = "Req", AnchorPoint = Vector2.new(0.5, 0.5),
+						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.66, 17), TextScaled = true,
+						TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 })
+					new("UITextSizeConstraint", { MaxTextSize = 15, MinTextSize = 8 }, zamek)
+					ikona.ImageTransparency = 0.35
 				else
 					local row = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
 						Size = UDim2.fromOffset(HW * 0.6, 17), ZIndex = 6 }, g)

@@ -69,6 +69,47 @@ tags: [gra, mechanika, progresja, drzewko, monetyzacja]
 - Od 30.11.2026 premie działają: procenty statystyk i premia do Złota / EXP z walk trafiają do bohatera walki, okno ekwipunku pokazuje statystykę z premią, a postęp zapisuje się w profilu. Bez odbiorcy zostają Quest Gold, Gems, Offline i poziomy umiejętności. Lista kontrolna jest w [[Okno drzewka umiejętności]].
 - Drzewko kończy Paweł (D-087, D-093).
 
+## Drzewko na 12 krain (D-292)
+Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i trzeci slot za wcześnie, „+10 miejsc na pety” za wcześnie, drzewko ma cieszyć do końca gry na 12 krainach. W grze (agent Karola, 16.12) są bramki tylko na 4 istniejące krainy; krainy 5–12 poniżej to **plan, propozycja**.
+
+**Ile Diamentów zbiera gracz bez płacenia (liczby robocze):**
+- Poziomy: 10 za każdy poziom, czyli ok. 100 na krainę (ok. 10 poziomów na krainę).
+- Pierwsze pokonanie Strażnika: 100.
+- Osiągnięcia (questy): Las ok. 45, Bagno ok. 70, Dżungla ok. 40.
+- Questy dzienne: 3 + 2 + 3 dziennie; Mistrz Gier ok. 2 na losowanie (ok. 20 na krainę); prezent poradnika 15.
+- Razem ok. 250–300 na krainę: ok. 800 po 3 krainach, ok. 1050 po 4, ok. 3000–3500 po 12.
+- Dla porównania: zakładka PLAYER jednej klasy kosztuje dziś ok. 6000 (statystyki ok. 2850, dochód ok. 1350, umiejętności ok. 1800), zakładka PETS ok. 1300. Pełne drzewko starcza więc na całą grę i jeszcze dłużej.
+
+**Bramki w grze od 16.12 (`REQUIRES` i `PRICE` w `src/shared/SkillTreeData.luau`, serwer odrzuca zakup bez warunku):**
+
+| Węzeł | Warunek | Cena za poziom |
+|---|---|---|
+| HERO, PETS (korzenie) | otwarte od startu, za darmo, także w starych zapisach | 0 |
+| STR I (krok poradnika) | — | 15 = prezent poradnika |
+| BATTLE SPEED x2 | pokonany Strażnik Bagna | 60 |
+| BATTLE SPEED x3 | pokonany Strażnik Dżungli | 120 |
+| BATTLE SPEED x4 | poziom 40 | 200 |
+| SKILL SLOT II | pokonany Strażnik Dżungli | 150 |
+| SKILL SLOT III | poziom 60 | 300 |
+| STR II, CON II | poziom 15 | bez zmian |
+| LUCKY FIND | poziom 20 | bez zmian |
+| ALL STATS | poziom 30 | bez zmian |
+| PET BAG I (+10 miejsc) | poziom 25 | 40 |
+| PET BAG II | poziom 50 | 60 |
+
+- Węzeł z niespełnionym warunkiem pokazuje w oknie zamiast ceny czerwony napis warunku (SWAMP BOSS, JUNGLE BOSS, LV 40…), a podpowiedź pełną treść (BEAT THE SWAMP GUARDIAN…).
+- Stare zapisy: kupione wcześniej węzły zostają (bez zwrotu Diamentów); bramki działają tylko przy nowych zakupach. Przełącznik tempa i blokada sesji czytają tempo z kupionych węzłów, więc gracz, który już kupił x4, zachowuje je.
+- Pustynia nie ma jeszcze atrybutu „pokonał Strażnika”, dlatego x4 i Slot III mają bramkę poziomu.
+
+**Plan na krainy 5–12 (propozycja, nie w grze):**
+- Kraina 5 (Pustynia, ok. poziom 40): x4, gdy powstanie atrybut Strażnika Pustyni — zamienić na niego bramkę poziomu.
+- Kraina 6 (ok. poziom 60): SKILL SLOT III.
+- Krainy 5–8: nowy pierścień statystyk — STR III, CON III, ALL STATS II (cena ok. 2× pierścienia II), PET BAG II (poziom 50).
+- Krainy 7–12: schowane węzły petów (PET SLOT, BIGGER PEN, LUCKY EGGS, AUTO HATCH) wracają, gdy dostaną mechanikę — każdy za Strażnika kolejnej krainy, po ok. 150–300.
+- Zasada: co krainę 1–2 nowe węzły za Strażnika, tak żeby dochód ok. 250–300 Diamentów na krainę zawsze miał na co pójść.
+
+Szczegóły: jeden slot przez trzy krainy to długo (pasywki i aktywne dzielą sloty) — jeśli testy pokażą nudę w Bagnie, Slot II można dać za Strażnika Bagna, a x2 przesunąć wyżej. Kalkulator balansu `balans_v5.py` nie liczy jeszcze bramek.
+
 ## Zmieniło się
 - **Odrzucony projekt (D-047, oba podpisy):** trzy gałęzie Walka, Wyprawa i Fortuna ze wspólnym pniem, pięć pięter otwieranych poziomem, trzy rangi każdego węzła, punkt talentu za każdy poziom, przestawianie drzewka za Złoto, zakładka TALENTS w oknie ekwipunku i jedno drzewko dla wszystkich klas. Gałęzie i piętra przepadają razem z D-047, chyba że wrócą osobną propozycją (D-057).
 - Drzewko każdego peta (D-039): jest jedno drzewko petów (D-056).

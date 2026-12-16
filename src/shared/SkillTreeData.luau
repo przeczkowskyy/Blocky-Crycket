@@ -74,7 +74,9 @@ local TABS = {
 					-- D-291, agent Karola 16.12: węzeł AUTO FIGHT (D-287) usunięty — auto-walka tylko z przepustką AUTO PASS
 					-- za Robuxy (SklepRobuxDane, src/server/AutoWalka). Na jego miejscu tempo walki ×2 → ×3 → ×4: serwer
 					-- drzewka publikuje ST_BattleSpeed (0–3), przełącznik tempa w walce pokazuje tempa do 1 + ST_BattleSpeed,
-					-- a serwer potworów liczy pokaz walki dla najszybszego odblokowanego tempa. ×2 tani i blisko startu.
+					-- a serwer potworów liczy pokaz walki dla najszybszego odblokowanego tempa.
+					-- Karol 16.12 (D-292): „Przyspieszanie walk jest bardzo OP” — ×2 po Strażniku Bagna, ×3 po Strażniku
+					-- Dżungli, ×4 od poziomu 40; ceny 60 / 120 / 200 (REQUIRES i PRICE niżej).
 					{ "Speed2", 0, -1, "", "HexSpeed2", "BATTLE SPEED x2", "BattleSpeed", 1, 1,
 						"Watch fights at 2x speed" },
 					{ "Speed3", 0, -2, "Speed2", "HexSpeed3", "BATTLE SPEED x3", "BattleSpeed", 1, 1,
@@ -196,8 +198,45 @@ local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti =
 
 -- D-287, agent Karola 16.12: węzły z dodatkowym warunkiem — atrybut gracza musi być true (ustawia go serwer gry).
 -- Bez warunku węzeł jest zablokowany jak przy niekupionym rodzicu; `hint` = podpowiedź w oknie drzewka.
--- D-291, agent Karola 16.12: pusta — jedyny wpis (Player_AutoFight) wypadł razem z węzłem; mechanizm zostaje.
-local REQUIRES: { [string]: { attr: string, hint: string } } = {}
+-- Karol 16.12 (D-292): drzewko rozciągnięte na docelowe 12 krain — warunek postępu: pokonany Strażnik krainy
+-- (atrybut zapisu postępu = true) albo poziom gracza (`min`: atrybut liczbowy >= min). `short` = napis na heksie zamiast
+-- ceny, dopóki warunek nie jest spełniony. Kupione wcześniej węzły zostają (warunek dotyczy tylko nowych zakupów).
+-- Plan na krainy 5–12: B&C/Gra/Drzewko umiejętności postaci.md, sekcja „Drzewko na 12 krain (D-292)”.
+export type Req = { attr: string, hint: string, short: string, min: number? }
+local BOSS_BAGNA = { attr = "PokonalStraznikaBagna", hint = "BEAT THE SWAMP GUARDIAN", short = "SWAMP BOSS" }
+local BOSS_DZUNGLI = { attr = "PokonalStraznikaDzungli", hint = "BEAT THE JUNGLE GUARDIAN", short = "JUNGLE BOSS" }
+local function poziom(n: number): Req
+	return { attr = "Level", min = n, hint = "REACH LEVEL " .. n, short = "LV " .. n }
+end
+local REQUIRES: { [string]: Req } = {
+	-- przyspieszenie walk (D-291) później: ×2 po Bagnie, ×3 po Dżungli, ×4 pod koniec czwartej krainy
+	Player_Speed2 = BOSS_BAGNA,
+	Player_Speed3 = BOSS_DZUNGLI,
+	Player_Speed4 = poziom(40),
+	-- drugi slot umiejętności po Dżungli (1/4 docelowej gry), trzeci w połowie gry (koniec 6. krainy, ok. poziom 60)
+	Player_Slot2 = BOSS_DZUNGLI,
+	Player_Slot3 = poziom(60),
+	-- dalsze pierścienie statystyk i łupu z poziomem
+	Player_Str2 = poziom(15),
+	Player_Con2 = poziom(15),
+	Player_Find = poziom(20),
+	Player_All = poziom(30),
+	-- miejsca na pety: na niskich poziomach nikt nie ma 50 petów
+	Pets_Bag1 = poziom(25),
+	Pets_Bag2 = poziom(50),
+}
+
+-- Karol 16.12 (D-292): ceny węzłów specjalnych w Diamentach za poziom (cena poziomu n = PRICE × n); reszta węzłów
+-- po staremu (10 + 5 × odległość od środka) × n. Dochód Diamentów: ok. 250–300 na krainę (notatka drzewka).
+local PRICE: { [string]: number } = {
+	Player_Speed2 = 60,
+	Player_Speed3 = 120,
+	Player_Speed4 = 200,
+	Player_Slot2 = 150,
+	Player_Slot3 = 300,
+	Pets_Bag1 = 40,
+	Pets_Bag2 = 60,
+}
 
 -- Pety: magazyn (D-203) i kliknięcia otwierające jajo — wartości bazowe, do których dolicza się drzewko.
 SkillTreeData.PET_STORAGE_BASE = 50
@@ -205,7 +244,12 @@ SkillTreeData.EGG_CLICKS_BASE = 5
 SkillTreeData.EGG_CLICKS_MIN = 2
 
 SkillTreeData.HiddenTabs = {} :: { [string]: boolean } -- zakładka w danych, ale wyłączona (dziś żadna)
-SkillTreeData.ROOT_COST = 10 -- Diamenty za węzeł startowy zakładki
+-- Karol 16.12 (D-292): korzenie HERO i PETS otwarte od startu za darmo (serwer drzewka daje je każdemu graczowi)
+SkillTreeData.ROOT_COST = 0 -- Diamenty za węzeł startowy zakładki
+SkillTreeData.ROOTS = { "Player_Root", "Pets_Root" }
+-- poradnik (krok „drzewko”): pierwszy węzeł do kupienia i dar Diamentów dokładnie na jego pierwszy poziom
+SkillTreeData.TUTORIAL_NODE = "Player_Str1"
+SkillTreeData.TUTORIAL_COST = 15 -- = cost(Player_Str1, 1); sprawdza to assert niżej
 SkillTreeData.Tabs = {} :: { { id: string, title: string } }
 SkillTreeData.Nodes = {} :: { [string]: Node }
 SkillTreeData.Order = {} :: { [string]: { string } } -- id węzłów w kolejności rysowania, per zakładka
@@ -275,8 +319,21 @@ function SkillTreeData.cost(node: Node, nextLevel: number): number
 	if node.depth == 0 then
 		return SkillTreeData.ROOT_COST
 	end
+	local cena = PRICE[node.id]
+	if cena then
+		return cena * nextLevel
+	end
 	return (10 + 5 * node.depth) * nextLevel
 end
+
+for id in pairs(REQUIRES) do
+	assert(SkillTreeData.Nodes[id], "warunek dla nieznanego węzła: " .. id)
+end
+for id in pairs(PRICE) do
+	assert(SkillTreeData.Nodes[id], "cena dla nieznanego węzła: " .. id)
+end
+assert(SkillTreeData.cost(SkillTreeData.Nodes[SkillTreeData.TUTORIAL_NODE], 1) == SkillTreeData.TUTORIAL_COST,
+	"TUTORIAL_COST różny od ceny węzła poradnika")
 
 -- liczba procentów do opisu: najwyżej jedno miejsce po kropce, bez „.0” (4.62 → „4.6”, 22.0 → „22”)
 local function proc(v: number): string
@@ -357,17 +414,25 @@ function SkillTreeData.isAvailable(node: Node, levels: { [string]: number }): bo
 end
 
 -- D-287, agent Karola 16.12: dodatkowy warunek węzła (REQUIRES) — nil, gdy węzeł go nie ma
-function SkillTreeData.requirement(node: Node): { attr: string, hint: string }?
+function SkillTreeData.requirement(node: Node): Req?
 	return REQUIRES[node.id]
 end
 
--- warunek spełniony (albo węzeł go nie ma); gracz nil = warunek niespełniony
+-- warunek spełniony (albo węzeł go nie ma); gracz nil = warunek niespełniony.
+-- D-292: warunek z `min` = atrybut liczbowy (poziom) co najmniej min; bez `min` = atrybut true (pokonany Strażnik)
 function SkillTreeData.reqMet(node: Node, player: Player?): boolean
 	local req = REQUIRES[node.id]
 	if not req then
 		return true
 	end
-	return player ~= nil and player:GetAttribute(req.attr) == true
+	if player == nil then
+		return false
+	end
+	local v = player:GetAttribute(req.attr)
+	if req.min then
+		return typeof(v) == "number" and v >= req.min
+	end
+	return v == true
 end
 
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)

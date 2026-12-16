@@ -56,14 +56,16 @@ return {
 		Panel = { 97, 36, 1823, 1036 },
 		Baner = { 623, 42, 1299, 149 },
 		Mapa = { 156, 191, 1767, 982 },
+		-- Karol 16.12 (D-292, „grafiki w skill tree mają bardzo słabą rozdzielczość”): kafle 512 px zamiast 256 px
+		-- (assets/processed/CandyDrzewko/ostre, rejestr.json tamże); proporcje i lico bez zmian
 		Heks = {
-			Bialy = "rbxassetid://72762599209388",
-			Niebieski = "rbxassetid://89873917238801",
-			Zielony = "rbxassetid://124156064914179",
-			Fioletowy = "rbxassetid://100927361671762",
-			Zloty = "rbxassetid://118615498131167",
-			Szary = "rbxassetid://71495529698096",
-			Obraz = { 256, 242 },
+			Bialy = "rbxassetid://109625088644862",
+			Niebieski = "rbxassetid://98704095945618",
+			Zielony = "rbxassetid://129118941541408",
+			Fioletowy = "rbxassetid://97047271133392",
+			Zloty = "rbxassetid://112669558000433",
+			Szary = "rbxassetid://121693116776382",
+			Obraz = { 512, 484 },
 			LicoGora = 0.0256,
 			LicoDol = 0.8436,
 		},

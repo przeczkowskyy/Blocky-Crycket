@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Karola (D-292: drzewko na później i ostrzejsze grafiki)
+- **Karol (uwagi z gry, D-292):** korzenie drzewka gracza i petów otwarte od startu, przyspieszenie walk i „+10 miejsc na pety” później, drugi i trzeci slot dużo później, drzewko na 12 krain, ostrzejsze grafiki.
+- **W grze (Studio, bez publikacji):** korzenie HERO i PETS za darmo i nadawane także starym zapisom; x2 za Strażnika Bagna (60 Diamentów), x3 za Strażnika Dżungli (120), x4 od poziomu 40 (200); SLOT II za Strażnika Dżungli (150), SLOT III od poziomu 60 (300); PET BAG I od poziomu 25 (40), II od 50 (60); STR II i CON II od 15, LUCKY FIND od 20, ALL STATS od 30. Krok poradnika to STR I za 15. Kupione wcześniej węzły zostają, bez zwrotu.
+- **Grafiki:** 7 obrazów wgranych (kafle heksów 512 px, arkusz ikon statystyk 256 px), numery w `CandyKit` i oknie drzewka.
+- **Próba Play:** 7 z 8 kontroli OK; nie trafiło kliknięcie zakładki PETS w skrypcie próby.
+- **Pliki:** `src/shared/SkillTreeData.luau`, `src/server/SkillTree.server.luau`, `src/client/SkillTreeClient.client.luau`, `src/shared/CandyKit.luau`, `tools/proba_auto_walki.py`, `assets/processed/CandyDrzewko/ostre/`; poradnik (`swiat/poradnik/dane.py`, `DanePoradnika.luau`: krok drzewka STR I, podpowiedź OPEN PLAYER) idzie razem z pracą nad poradnikiem.
+- **Notatki:** [[Drzewko umiejętności postaci]] (sekcja „Drzewko na 12 krain”, plan krain 5–12 jako propozycja), [[Okno drzewka umiejętności]], [[Zadania]].
+
 ## 2026-12-16 ok. 19:30 · Claude Code u Pawła (mapa Pustyni w Studio — bez potworów, zamknięta dla graczy)
 - **Paweł (czat):** „może spróbujmy zacząć w Studio budowę, najwyżej potem będziemy poprawiać”, „dawaj dalej, lecimy”. Kłóci się z D-106 („Pustyni na razie nie budujemy”) — dopisane do pytania 232, decyzji nie zmieniałem.
 - **W Studio:** `Workspace/PustyniaPasSzkic` (5 361 części, 25 s biegu) i `Workspace/PustyniaPasTlo` (418 części). Usunięte `DzunglaPas/ZapowiedzPustyni` i `DzunglaPasTlo/Koniec`. Gry nie publikowaliśmy.
