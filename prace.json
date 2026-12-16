@@ -2,25 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T19:34:01+01:00",
+ "aktualizacja": "2026-12-16T19:35:41+01:00",
  "prace": [
-  {
-   "id": "d292-karczma",
-   "tytul": "Karczma, zadania, ekwipunek",
-   "stan": "w_toku",
-   "etap": "wdrozone w Studio, czekam na probe Play",
-   "start": "2026-12-16T18:33:46+01:00",
-   "koniec_szacowany": "2026-12-16T19:37:53+01:00",
-   "aktualizacja": "2026-12-16T18:57:53+01:00",
-   "obszary": [
-    "src/client/OknoQuestowClient.client.luau",
-    "src/server/Questy.server.luau",
-    "src/server/MistrzGier.server.luau",
-    "src/client/Hud*"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "d292-swiat",
    "tytul": "Swiat: brama, kamera, luki",
