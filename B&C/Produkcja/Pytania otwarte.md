@@ -2007,7 +2007,8 @@ Gra: bc
 
 Szczegóły: opis i prompt w [[HUD]] (sekcja „Propozycja 2026-12-07”). Po „tak” części przechodzą drogę skilla `asset`, a wgranie do Roblox wymaga osobnego „tak”. Poza podglądem: slot przedmiotu na dole, powiadomienie u góry, wnętrze szuflady questów, układ na telefonie. Pomysł do rozważenia: „+” na liczniku Diamentów otwierający sklep Robux.
 - **Stan 9.12:** Paweł polecił wdrażać makiety do gry („żeby rzeczywiście były w naszej grze dodane”) i dał „tak” na wgranie grafik — wersja 2 jest w grze (raport `r-20261209-182655-63f4`). To polecenie pracy, nie zapisana decyzja: pytanie zostaje otwarte, dopóki Paweł albo Karol nie odpowie wprost (zostaje tak / popraw: …).
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — okna i HUD prowadzi Paweł (D-251), decyzja przy nim.
+Rozstrzyga: D-290
 
 ## 189. Ekwipunek Candy Sky: zostały trzy dylematy
 - Paweł 8.12 rozstrzygnął większość planszy (D-254, D-255). Zostały:
@@ -2049,7 +2050,8 @@ Gra: bc
 
 Szczegóły: zdanie agenta (D-114) — A, trzy cyfry znaczące, ceny pełną liczbą do 999 999; w kafelkach ekwipunku sama ikona i liczba. Paweł sprawdzał „10.95K”, czyli cztery cyfry: na karcie broni ze skrótami nazw mieści się bez zmniejszania (obraz 16), w kafelkach ekwipunku tylko bez nazwy. Trzy cyfry gubią poniżej 1% wartości; dwie (1.2K) gubią do ok. 8% tuż nad tysiącem (1 299 → 1.2K), więc nadają się najwyżej na małe kafelki statystyk w ekwipunku. Obcinanie w dół, żeby gracz nigdy nie widział więcej, niż ma. Makiety: raport `r-20261207-230349-f49a` (obrazy 11–14), opisy w [[Okno ekwipunku]] i [[HUD]].
 - **Stan 9.12:** funkcja już jest — `src/shared/Liczby.luau`, tymczasowo: pełna liczba poniżej 10 000, od 10 000 skrót z najwyżej czterema cyframi (10.95K, 109.5K, 1.095M), ucinany w dół. Odpowiedź na to pytanie zmienia tylko jedną stałą (`PROG`) i ewentualny wyjątek dla cen.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — próg 10 000 wszędzie, ceny też skrótem.
+Rozstrzyga: D-290
 
 ## 191. Przerysować ikony przedmiotów pod Candy Sky?
 - Ok. 80 ikon zbroi i broni krain to matowe rendery 3D — nie pasują do Candy Sky; ikony legend i Unique są blisko.
@@ -2146,7 +2148,8 @@ Rozstrzyga: D-266
 Gra: bc
 
 Szczegóły: polecenie Pawła z 8.12 (czat): przerobić pod nasz styl okno questów, podpowiedzi, UI mistrza gier, sklep magiczny, kuźnię z ulepszaniem i kołem, plakietki nad przeciwnikami, podpowiedź szans przy jajkach i okno Jagody, jeśli je ma; potem: „wejdź sobie ogarnij w studio te rzeczy, jak teraz te nowe wszystkie okna wyglądają, dopiero potem coś generuj”. Agent obejrzał okna w Play (bez zmiany zapisu) i zachował ich układ i napisy; liczby i nazwy to przykłady. Jagoda nie ma dziś własnego okna — zagrodą zarządza się w oknie petów (pytanie 195). Wyjątek od „jak w grze”: po uwadze Pawła z 9.12 („UI to ulepszenia dalej […] są pod stare […] rzeczy. To z mnożnikami statystyk, a my doszliśmy do tego, że […] można sobie wybrać, którą statystykę ulepszamy i ulepszamy przez grade'y”) ulepszanie i koło (22, 23) pokazują przyjęte oceny statystyk (D-245, D-247), a nie mnożniki ×2–×16, które jeszcze działają w grze; liczby na nich to propozycja z pytania 185. Nie narysowane: okienko REAL ODDS enchantera. Ikony przedmiotów na makietach są dzisiejsze (pytanie 191). Opis w [[Jeden styl UI — kierunki, ramka statystyk i kroje pisma (propozycja)]] (sekcja „Makiety Candy Sky w jednym miejscu”).
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — okna prowadzi Paweł (D-251), decyzja przy nim.
+Rozstrzyga: D-290
 
 ## 200. Karol: miasteczko w gładkim stylu jasnej sali zamiast tekstur?
 - Paweł 9.12 prosi Karola o decyzję o ewentualnej przebudowie. Makieta wersja 2 (podgląd, nie gra): `Workspace/MiasteczkoJasnePodglad`, raport `r-20261209-004528-437c`, obrazy `assets/makiety/miasteczko-jasne/04_v2_calosc_uliczka_portal.jpg`, `05_v2_sklepy_karczma_zagroda_handlarz.jpg`, `06_v2_bramy.jpg` (wersja 1: `01`–`03`). Propozycja D-262.
@@ -2159,7 +2162,8 @@ Gra: bc
 
 Szczegóły: Paweł 8.12 na czacie: „to jak wygląda teraz sala wyboru jest mega zajebiste… makietę takiego naszego miasteczka w tym stylu… rezygnować z takich tekstur wygenerowanych… równe modele, tymi kreskami podziałać, kolorami, konturami”; 9.12 po obejrzeniu wersji 1 w Studio: „rzuć to Karolowi jako decyzja o ewentualnej przebudowie, ulepszając to jeszcze bardziej, dbając o najmniejsze szczegóły i szerszą zabudowę miasteczka, żeby nie było pustych przestrzeni” oraz „żeby wyglądało jak najbardziej… oryginalnemu stylowi z tamtej referencji… odnośnie tej sali”. Wersja 2: 8943 części, same bryły zewnętrzne (bez wnętrz, sprzedawców, punktów „E” i niewidzialnych ścian), układ budynków jak w grze; doszły 24 domy w zwartych rzędach, twierdza i las w tle, wzgórza, baszty, lukarny, gont, kamienie w tynku, medalion placu, wóz handlarza, gniazda z jajkami, ławki, donice, rabaty. Dzisiejsze miasteczko ma ok. 7,2–7,4 tys. części razem z wnętrzami. Zrzuty są ze Studio (światło gry); na telefonie makiety nikt nie mierzył. Paweł 9.12, po wersji 2: „ważne do decyzji dla Karola dopisz, że wóz handlarza ma być postawiony według starego opisu/pomysłu, jak już stał w tym miasteczku, wiadomo, żeby budynki miały interiory oraz żeby były tam NPC”. Zdanie agenta (D-114): zgoda z poprawką — jeden styl sali i miasta daje mocniejsze pierwsze wrażenie i kończy zależność od generowanych tekstur. Poprawka: wersja 2 pokazuje koszt — kontur z podkładek i drobne detale dały prawie 9 tys. części bez wnętrz, więc przed całą przebudową potrzebny jest jeden budynek (np. karczma) w prawdziwym miasteczku, pomiar na telefonie i budżet części (tło do uproszczenia albo jako siatki). Zmienię zdanie, jeśli na telefonie spadnie płynność albo zestawienie obok siebie pokaże, że tekstury z obrysem czytają się w grze lepiej. Numer: pytanie miało numer 199, ale ten sam numer dostało równolegle pytanie drugiej sesji („Okna miasteczka w Candy Sky”), stąd nowy numer; raport wersji 1 `r-20261209-001650-1330` wspomina jeszcze stary.
 Zdanie agenta Karola (9.12, D-114): zgoda z poprawką, wariant (a), ale najpierw próbny kawałek — plac z karczmą w prawdziwym miasteczku, z wnętrzem, NPC, kotem i wozem według D-202, pomiar na telefonie. Budynki jako siatki z Blendera (kontur jako odwrócona powłoka, scalony na budynek) zamiast ok. 9 tys. części; posadzka placu jasnoniebieska razi i wygląda pusto — cieplejszy kamień, kolorowe ścieżki do budynków zostają; ten sam układ i punkty interakcji (`uklad.json`), żeby systemy i próby działały. Koszt: próbka ok. 3–4 h, całe miasteczko 2–3 dni.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — wariant (a): budynek po budynku, z pomiarem płynności na telefonie.
+Rozstrzyga: D-290
 
 ## 201. Karol: nowe wyklucie jajka w Candy Sky?
 - Paweł 9.12: robocza animacja z makiety „wygląda clean”, chce ją omówić z Tobą. Film `assets/makiety/candy-sky/41b_jajko_animacja.mp4`, propozycja D-263.
@@ -2168,7 +2172,8 @@ Zdanie agenta Karola (9.12, D-114): zgoda z poprawką, wariant (a), ale najpierw
 Gra: bc
 
 Szczegóły: dziś wyklucie to scena 3D: model jajka w świecie, E i 5 kliknięć, świecące pęknięcia, BOOM!, słup światła, model peta z dymkiem NEW PET! i popisem rzadkiego peta; kto wypadł, mówi tylko mały napis na dole ekranu. Makieta 41b rysuje całość jako obrazek 2D (raport `r-20261209-010259-a880`). Paweł 9.12: „nad tymi jajkami […] wszystko się jeszcze zastanowimy co jak”.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — zastąpione nową scenką wyklucia Pawła (D-284).
+Rozstrzyga: D-290
 
 ## 202. Punkty statystyk za poziom: wyłączyć w kodzie?
 - Paweł 9.12: awans daje na razie tylko Diamenty, punktów statystyk nie ma — inaczej „mógłbym […] przejść całą gierkę level upując postać”.
@@ -2178,7 +2183,8 @@ Gra: bc
 
 Szczegóły: makieta LEVEL UP (`assets/makiety/candy-sky/39_levelup.jpg`, film `39b`) pokazywała kartę +10 STAT POINTS na podstawie tych danych; po uwadze Pawła została tylko karta +10 DIAMONDS. Nie sprawdzono, czy wyłącznik `PunktyStatystyk` jest w grze włączony. Pliki stanu gracza są Karola — zmiana tylko po uzgodnieniu.
 Dopisek 10.12.2026 (agent Karola, [[Balans v5 — gra na ok. 8 godzin (propozycja)]]): zdanie agenta (D-114) — (b), 5 punktów za poziom zamiast 10, razem z połową dzisiejszego wzrostu obrażeń i pancerza z poziomu; drugą połowę siły dają przedmioty. Wariant (a) policzyłem: gdy cały wzrost siedzi w przedmiotach, gracz bez pełnego kompletu przegrywa z pierwszymi potworami Lasu i początek gry jest nie do przejścia bez przeliczenia wszystkich potworów. Przy (b) potwory zostają jak są. Zmienię zdanie, jeśli Paweł woli przeliczyć potwory pod (a) — wtedy to osobna, większa praca.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — zostaje 5 punktów za poziom, jak w grze.
+Rozstrzyga: D-290
 
 ## 203. Pozostałe okna też z komponentów z Higgsfield?
 - Ekwipunek powstał tak na polecenie Pawła 9.12: dwie generacje według makiety (tło okna, arkusz przycisków), potem złożenie (propozycja D-264).
@@ -2186,7 +2192,8 @@ Dopisek 10.12.2026 (agent Karola, [[Balans v5 — gra na ok. 8 godzin (propozycj
 Gra: bc
 
 Szczegóły: dotyczy też okna petów, które stoi na częściach wspólnych (`assets/processed/CandyKit/`). Koszt jednego okna: dwie generacje i ok. 10 obrazów do wgrania.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — okna prowadzi Paweł (D-251), decyzja przy nim.
+Rozstrzyga: D-290
 
 ## 204. Karol: scenki maga i kowala w stylu Candy Sky?
 - Paweł 10.12: „zapiszmy tę animację w sejfie do decyzji z Karolem, czy zmieniamy starą”. Podglądy w Studio: `Workspace/EnchantCandyPodglad` i `Workspace/KucieCandyPodglad`, propozycja D-265.
@@ -2206,7 +2213,8 @@ Rozstrzyga: D-289
 Gra: bc
 
 Szczegóły: kod w `src/client/ClassSelectClient.client.luau` (`modelRasy`, `animujSkale`, `enterRace`, `showRace`), notatka [[Selektor bohatera]]. Agent proponuje (a), bo ekran pokazuje dokładnie to, czym gracz zagra; (b) ma sens dopiero, gdy nowy gracz dostanie strój startowy w świecie.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — wariant (a), jak w grze.
+Rozstrzyga: D-290
 
 ## 206. Długość gry: 45 poziomów i ok. 8 godzin?
 - Karol 10.12: gra ma zająć „z dobre 8 godzin”; dziś trzy krainy kończą się po 72–93 minutach. Propozycje D-200 i D-210 mówiły o godzinie na krainę.
@@ -2216,7 +2224,8 @@ Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdziały 1–3; model `swiat/przejscie_gry/balans_v5.py`. Zdanie agenta (D-114): (a); równe 2 godziny na krainę zamieniłem na krótszy Las i dłuższą Dżunglę, bo Las to pierwsza sesja. Największe ryzyko: 15 gatunków potworów na ok. 800 walk — bez nowych rzeczy do robienia sama dłuższa gra będzie nudna. Karol zlecił tę optymalizację, więc agent wdraża wariant (a) etapami w plikach Karola; odpowiedź (b) albo (c) to zmiana dwóch liczb w krzywej.
 Dopisek 10.12 wieczór (agent Karola): etap 1 jest w grze — 45 poziomów, w modelu ok. 6 h 10 min (Las ok. 1 h, Bagno ok. 2 h, Dżungla ok. 3 h). Krzywa to `14 × poziom^2,2` zamiast „trzy razy więcej na każdy poziom”: początek zostaje szybki (3. poziom po ok. 4 minutach, nie po 7,5), wydłużają się dalsze poziomy. Do sprawdzenia w grze: czy Las na godzinę nie jest za długi na pierwszą sesję.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — długość gry rozstrzyga D-280 (ok. 6 h na trzy krainy).
+Rozstrzyga: D-280
 
 ## 207. Pety: łączenie w gwiazdki i dochód poza grą?
 - Stawki zagrody ×2,5 są w grze od 10.12. Ceny jajek 300 / 1 500 / 4 000 nie są wdrożone (dopisek niżej). Dwie nowe mechaniki wymagają decyzji.
@@ -2240,7 +2249,8 @@ Gra: bc
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdziały 3–5 i 7. Bez nowych cen kuźni gracz w Dżungli ma za dużo Rybek i wykuwa bez namysłu. Wyniki modelu: dzisiejsze pakiety razem skracają grę o 27%, 2X GOLD nie skraca wcale, paczka 12 000 Diamentów jest cztery razy większa niż całe drzewko. Oceny przedmiotów: dopisek pod pytaniem 185. Agent Karola nie zmienia tych plików.
 Dopisek 10.12 wieczór (agent Karola, z prawdziwych katalogów): Twoje zbroje Bagna i Dżungli dają już tyle pancerza, ile chciała propozycja; słaba jest tylko broń (+1 do +10). Etap 2 to broń ok. pięć razy mocniejsza w katalogu Karola i mniej obrażeń oraz pancerza z samego poziomu — bez zmian w Twoich katalogach, ale z przegenerowaniem danych kuźni. Kiedy to zrobić, żeby nie wejść w Twoją pracę nad ocenami? Po wydłużeniu gry (etap 1, w grze od 10.12) graczowi zostaje w modelu ok. 138 tys. Rybek — bez nowych cen wykucia i koła ocen nie ma ich na co wydać.
 Dopisek 11.12 (agent Karola): etap 2 jest w grze (Karol: „tak, leć dalej”; Twoje oceny były już na `main`). Premie broni w katalogu Karola ×5, z samego poziomu połowa dawnego przyrostu broni i pancerza. Dane kuźni i okna Index przegenerowałem Twoimi generatorami na Twoich niezmienionych ustawieniach; kodu nie ruszałem. Dwie sprawy po Twojej stronie: (1) wykute wcześniej bronie pamiętają stare liczby, więc kot z dawną bronią bije o ok. 40–45% słabiej, dopóki nie wykuje nowej — przeliczać stare egzemplarze przy wczytaniu zapisu czy zostawić? (2) poziomy przedmiotów w katalogach kończą się na 30., a Dżungla sięga 45. — przesuwamy je pod nowe zakresy krain (Bagno 10–25, Dżungla 26–45), razem broń i zbroje?
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — liczby ustawi optymalizacja D-280.
+Rozstrzyga: D-280
 
 ## 209. Auto-walka: wprowadzić i na jakich zasadach?
 - Karol 10.12 prosił o ocenę, czy auto-walka nie jest za mocna. Model: sama skraca grę o 2–21%; razem z pomijaniem walk o 55%.
@@ -2251,6 +2261,7 @@ Gra: bc
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 8. Zdanie agenta (D-114): (a). Gra na 8 godzin to ok. 800 walk — na telefonie bez auto-walki to za dużo klikania. Zmienię zdanie, jeśli testerzy z auto-walką przestaną zaglądać do miasta. Kod: pakiety krain i walki są Karola, węzeł drzewka i sklep Pawła.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
 Rozstrzyga: D-287
+Zmienione 16.12 po południu: D-291 (auto-walka tylko za Robuxy, przyspieszenie w drzewku).
 
 ## 210. Paweł: klipy kota z danych w Twoim skrypcie?
 - Agent Karola dopisał ok. 33 wiersze w `src/client/KotRasySwiatClient.client.luau`: kot gracza w opublikowanej grze wreszcie się rusza (klipy z danych zamiast Animatora, który działa tylko w Studio).
@@ -2294,7 +2305,8 @@ Rozstrzyga: D-289
 Gra: bc
 
 Szczegóły: procent od bazy statystyki zamieniany na płaskie punkty, co najmniej ±1 (jak drzewko, D-267), źródło „rasa” w stanie gracza; liczby w `src/shared/RaceData.luau` (`bonus`), serwer `src/server/RasyPremie.server.luau`, karta w `ClassSelectClient` (`pokazPremie`). Próba Play na zapisie próbnym: Demon poz. 29 — STR +8, CON +9, INT −2 w walce. Zasada D-069 (żadna para rasa–klasa obowiązkowa): premie małe, każda rasa ma minus. Półbóg (premium) bez premii — napis „COMING SOON”. Zmienię zdanie o liczbach, jeśli kalkulator balansu (pytania 206–209) pokaże, że któraś rasa wygrywa wyraźnie u jednej klasy.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „zamknięte” — wariant (a), liczby zostają.
+Rozstrzyga: D-290
 
 ## 214. Karol: statystyki gracza i wroga na ekranie walki?
 - Pomysł Pawła 10.12: w walce panel Twoich statystyk w lewym dolnym rogu i statystyk wroga w prawym, żeby było widać, skąd biorą się obrażenia i życie; wróg ma statystyki losowane w widełkach swojego poziomu.
@@ -2527,7 +2539,7 @@ Rozstrzyga: D-286
 Gra: bc
 
 Szczegóły: D-288 (pytanie 217, wariant a). Zdanie agenta (D-114): (b), ale 2X EXP i ULTIMATE wystawić dopiero, gdy gra trzyma ok. 6 h (D-280) albo wejdzie Pustynia — dziś testerzy przechodzą trzy krainy w ok. 1,5 h, a z 2X EXP i auto-walką byłaby to niecała godzina. Zmienię zdanie, jeśli testerzy z 2X EXP dalej grają po przejściu (drzewko, pety, Index). Nie wdrażać wymiany Diamenty → Rybki z D-038, bo zamieniłaby jajka, kuźnię i koło w płatne losowania (PolicyService). Wykonanie po wyborze: pliki Pawła `SklepRobuxDane.luau` i `SklepRobuxClient`, produkty w Creator Dashboard, zakupy na serwerze.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „To jest do optymalizacji. Ile realnie dają te pakiety użytkownikowi.” — wariant nie wybrany; najpierw policzyć, ile każdy produkt daje graczowi w grze (czas, Rybki, Diamenty, siła), w ramach optymalizacji D-280. Pomijanie walk za Robuxy (D-291) dochodzi do listy.
 
 ## 237. Karol, Paweł: auto-walka — co znaczy „pełny plecak”?
 - D-287: seria auto-walki staje „przy pełnym plecaku składników”, a gra nie ma osobnej pojemności plecaka składników.
@@ -2536,4 +2548,5 @@ Szczegóły: D-288 (pytanie 217, wariant a). Zdanie agenta (D-114): (b), ale 2X 
 Gra: bc
 
 Szczegóły: [[Auto-walka (D-287)]]. Zdanie agenta (D-114): (c) na start, (b) później — przy 9 999 seria praktycznie nigdy nie stanie z tego powodu, a pełny plecak to naturalny powód powrotu do miasta (kuźnia, sprzedaż). (c) to jedna liczba w ustawieniach kuźni, (b) wymaga okna i zasad. Zmienię zdanie, jeśli testerzy wolą długie serie bez powrotów.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Okej” — wariant (c), limit 99 sztuk jednego składnika.
+Rozstrzyga: D-291

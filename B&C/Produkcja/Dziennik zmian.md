@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 13:25 · Claude Code u Karola (odpowiedzi Karola: D-290, D-291, pytania zamknięte)
+- Karol na czacie: „2. zamknięte” (lista propozycji agenta do 11 pytań), „autowalka będzie wprowadzana za Robuxy. Skipnąć można jedynie płacąc Robuxy, a przyspieszanie walk 1x, 2x, 3x, 4x będzie do odblokowania w drzewku”, o sklepie: „To jest do optymalizacji. Ile realnie dają te pakiety użytkownikowi”, o publikacji: „Czekamy na Pawła”.
+- Nowe decyzje (zdecydował: Karol 2026-12-16): D-290 (skróty od 10 000, miasteczko budynek po budynku, 5 punktów za poziom, ekran klasy i premie ras bez zmian, zamknięte pytania 188, 199, 201, 203, 206, 208) i D-291 (auto-walka i pomijanie tylko za Robuxy, przyspieszenie 1×–4× w drzewku, limit 99 sztuk składnika; zastępuje część D-287).
+- Odpowiedzi pod pytaniami 188, 190, 199, 200, 201, 202, 203, 205, 206, 208, 213, 236, 237 i dopisek pod 209. Otwartych pytań: 0.
+- Pliki: `B&C/Produkcja/Rejestr decyzji.md`, `B&C/Produkcja/Pytania otwarte.md`, `B&C/Produkcja/Zadania.md`.
+
 ## 2026-12-16 ok. 12:15 · Claude Code u Karola (Strażnik Gaju: zbroja w wersji 2)
 - Zlecenie: główna sesja uznała zbroję pilota za słabszą od przyjętych legend Bagna i Dżungli (hełm jak żółte pudło, rękawice jak czapeczki, płaski pas, płaska klata i buty). Miecz bez zmian.
 - **Hełm:** złoty metal w trzech tonach (ciemniejszy niż w v1), wyższa kopuła ze szwami, grzebień przez środek, szyja z zachodzących płyt, opaska z nitami, szmaragd w złotej oprawie z runą, poroże z odgałęzieniami i liśćmi, po dwa duże liście na skroniach, nauszniki złote.

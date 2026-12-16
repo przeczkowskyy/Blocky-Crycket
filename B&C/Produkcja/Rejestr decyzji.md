@@ -1935,3 +1935,23 @@ Gra: bc
 - **Las, Bagno i Dżungla w stylu Candy Sky** (pytanie 212): zostają; do sprawdzenia płynność na telefonie (zadanie w „Teraz”).
 - **Ruch kota z danych w skrypcie Pawła** (pytanie 210, wariant a): zostaje.
 - **Wczytywanie grafik okien** (pytanie 215, wariant a): zostaje.
+
+### D-290 Zamknięte pytania z 16.12: skróty od 10 000, miasteczko budynek po budynku, 5 punktów za poziom, ekran klasy i premie ras bez zmian
+✅ zatwierdzona · gra / UI / balans · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 13:20 („2. zamknięte” — na listę propozycji agenta do 11 pytań) · zdecydował: Karol 2026-12-16
+Gra: bc
+- **Skróty liczb** (pytanie 190): próg 10 000 wszędzie; ceny w sklepie i przy sprzedaży też skrótem (jak `Liczby.skrot` dziś). Dokładność zostaje z D-255.
+- **Miasteczko w gładkim stylu** (pytanie 200, wariant a z poprawką agenta): przebudowa budynek po budynku, każdy z pomiarem płynności na telefonie i budżetem części.
+- **Punkty statystyk za poziom** (pytanie 202): zostaje 5 punktów za poziom, jak dziś w grze.
+- **Ekran klasy** (pytanie 205, wariant a): kot rasy z bronią klasy, jak w grze.
+- **Premie ras** (pytanie 213, wariant a): liczby zostają, jak w grze.
+- **Zamknięte bez nowej decyzji:** HUD, makiety okien miasteczka i okna z komponentów Higgsfield (pytania 188, 199, 203) — okna i HUD prowadzi Paweł (D-251), decyzja przy nim; wyklucie jajka (201) — zastąpione nową scenką Pawła (D-284); długość gry (206) i liczby balansu v5 (208) — rozstrzyga optymalizacja D-280.
+
+### D-291 Auto-walka i pomijanie walk tylko za Robuxy; przyspieszenie walk 1×–4× w drzewku; limit 99 sztuk składnika
+✅ zatwierdzona · gra / walka / monetyzacja · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 13:20 · zdecydował: Karol 2026-12-16
+Gra: bc
+- Karol: „autowalka będzie wprowadzana za Robuxy. Skipnąć można jedynie płacąc Robuxy, a przyspieszanie walk 1x, 2x, 3x, 4x będzie do odblokowania w drzewku.”
+- **Auto-walka tylko z płatnej przepustki** (AUTO PASS); heks AUTO FIGHT znika z drzewka. Zastępuje część D-287 (węzeł drzewka po Strażniku, seria 20 walk). Zasady serii z D-287 zostają: stop po przegranej i przy pełnym plecaku, nigdy na Strażnika, pierwsze 5 wygranych z gatunkiem ręcznie.
+- **Pomijanie walk tylko za Robuxy.** Forma produktu (karnet czy jednorazowo) — przy cenniku sklepu (pytanie 236).
+- **Przyspieszenie walk 1× / 2× / 3× / 4×** odblokowywane kolejnymi węzłami drzewka.
+- **Pełny plecak** (pytanie 237, wariant c, Karol: „Okej”): limit 99 sztuk jednego składnika; seria auto-walki omija pełny gatunek, a bez celu staje. Co z nadwyżką przy zwykłej walce — robocze, agent (opis w notatce [[Auto-walka (D-287)]]).
+- **Uwaga agenta (D-114), zgoda:** wygoda za Robuxy bez losowości to bezpieczny, typowy produkt w grach Roblox, a gracz bez Robuxów przejdzie grę dzięki przyspieszeniu z drzewka. Do pilnowania: pierwszy węzeł 2× tani i wcześnie, bo ok. 800 walk na telefonie bez przyspieszenia to za dużo stukania. Zmienię zdanie, jeśli testerzy bez Robuxów odpadają w Bagnie.
