@@ -136,6 +136,15 @@ Skrypty zaczynają się od strażnika `RunService:IsStudio()` — poza Studio se
 | `pomoc_prob.py` | wspólna pomoc prób lasu, Bagna i Dżungli: punkt „przelot” sprawdza nową cutscenkę albo stary przelot |
 | `klatki/` | zrzuty z gry (bez interfejsu, listy graczy i nazwy nad postacią) |
 
+## Próby po zmianie przelotu (16.12.2026, Studio w tle)
+Dwa przebiegi `--bez-zrzutow`: przelot lasu i Dżungli 8,2 s, start po wejściu 1,5–1,8 s (las), po chmurach 1,1–2,3 s,
+pominięcie Spacją 0,4–0,5 s, konsola czysta. „Błędy” C05 i C07 to próba: po cutscence w krainie dochodzi ekran
+`AutoWalka` (przycisk AUTO, D-287 — AutoWalkaClient włącza go w krainie, cutscenka chowa go na czas lotu i oddaje), a ekrany
+„przed” liczono w miasteczku; porównanie pomija teraz ten ekran. C10 (odtworzenie na życzenie, haczyk prób) raz nie
+ruszyło w 14 s, w drugim przebiegu ruszyło po 3,7 s — odtworzenie jest jednorazowe i po odmowie klienta (np. walka przy
+postaci stojącej w Dżungli po C08) serwer go nie ponawia; próba loguje teraz powód i zamawia drugi raz. Zwykłe wejście
+do krainy po odmowie ponawia się samo, a scenka bramy po 3 + 6 s bez przelotu oddaje kamerę — wejście nie zawiśnie.
+
 ## Wyniki próby w grze (18.11.2026, okno Studio na wierzchu)
 `python -B swiat/cutscenka_biomu/testy/proba_play.py <folder poza repo>` — przebieg bez zrzutów (17:08, pomiar klatek): 15 OK, 1 `?` (C09 zrzuty pominięte), 0 BŁĄD; przebieg ze zrzutami (16:30): 15 OK, 1 `?` (C08 — przy zrzutach czas klatki jest niemiarodajny), 0 BŁĄD.
 

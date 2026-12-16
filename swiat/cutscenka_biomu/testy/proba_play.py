@@ -264,6 +264,20 @@ def main():
         def gracz_serwera(st):
             return st["stan"]["gracze"][st["gracz"]]
 
+        # 16.12.2026: przycisk AUTO (ScreenGui „AutoWalka”, D-287) AutoWalkaClient włącza sam, gdy gracz jest w krainie;
+        # ekrany „przed” liczymy w miasteczku, więc po cutscence w krainie ten jeden ekran dochodzi zgodnie z grą
+        # (cutscenka chowa go na czas lotu i oddaje). Porównanie bez niego.
+        EKRANY_KRAINY = {"AutoWalka"}
+
+        def ekrany_ok(kl):
+            return set(kl["gui"]) - EKRANY_KRAINY == set(przed_gui) - EKRANY_KRAINY
+
+        def ekrany(kl):
+            """Przy różnicy ekranów pokaż, które ScreenGui doszły (+) albo zniknęły (−)."""
+            if ekrany_ok(kl):
+                return "True"
+            return "False (+%s −%s)" % (sorted(set(kl["gui"]) - set(przed_gui)), sorted(set(przed_gui) - set(kl["gui"])))
+
         def wejdz(biom):
             otworz = [b["kontenerGry"] for b in D["biomy"][:[x["id"] for x in D["biomy"]].index(biom)]]
             return sp.luau(wstaw(SERWER_WEJDZ, GRA=biomy[biom]["kontenerGry"], UCHWYT=uchwyty[biom],
@@ -358,11 +372,11 @@ def main():
             kl, st = klient(), serwer()
             g = gracz_serwera(st)
             ok = (kl["stan"]["kamera"] == "Custom" and droga > 4 and not g["zakotwiczony"] and not g["kotwicaCzesci"]
-                  and not g["blokadaWalki"] and kl["gui"] == przed_gui and kl["stan"]["podpowiedzi"]
+                  and not g["blokadaWalki"] and ekrany_ok(kl) and kl["stan"]["podpowiedzi"]
                   and kl["listaGraczy"] == przed_lista and g["faza"] == "brak" and not kl["trwa"])
             punkt("C05", ok, "po cutscence: kamera %s, W przesuwa o %.1f st, kotwica %s, blokada walki %s, ekrany jak przed: %s, "
                   "podpowiedzi E %s, lista graczy jak przed: %s" % (kl["stan"]["kamera"], droga, g["zakotwiczony"],
-                                                                    g["blokadaWalki"], kl["gui"] == przed_gui,
+                                                                    g["blokadaWalki"], ekrany(kl),
                                                                     kl["stan"]["podpowiedzi"], kl["listaGraczy"] == przed_lista))
 
             # C06: drugie wejście
@@ -409,7 +423,7 @@ def main():
             ok = (domyslnie is dom_cfg and bez_przycisku and nie_pominieta
                   and o.get("pominieta") is True and o.get("czas", 99) < 9 and kl["stan"]["kamera"] == "Custom"
                   and st["atrybuty"].get("LicznikPominiec") == (pom0 or 0) + 1 and not g["zakotwiczony"]
-                  and not g["blokadaWalki"] and kl["gui"] == przed_gui and przycisk["widoczny"]
+                  and not g["blokadaWalki"] and ekrany_ok(kl) and przycisk["widoczny"]
                   and przycisk["w"] >= PR["przycisk_min_px"] and przycisk["h"] >= PR["przycisk_min_px"]
                   and g["widziane"]["bagno"])
             punkt("C07", ok, "Bagno: domyślnie %s = %s — przycisk schowany %s, Spacja nie kończy %s; po włączeniu przełącznika "
@@ -417,7 +431,7 @@ def main():
                   "kamera %s, licznik pominięć %s → %s, ekrany jak przed: %s"
                   % (atr, domyslnie, bez_przycisku, nie_pominieta, przycisk["widoczny"], przycisk["w"], przycisk["h"],
                      przycisk["napis"], "?" if po2 is None else "%.1f" % po2, o.get("pominieta"), o.get("czas", 0),
-                     kl["stan"]["kamera"], pom0, st["atrybuty"].get("LicznikPominiec"), kl["gui"] == przed_gui))
+                     kl["stan"]["kamera"], pom0, st["atrybuty"].get("LicznikPominiec"), ekrany(kl)))
 
             sp.luau(wstaw(SERWER_PRZELACZNIK, KONTENER=kont, ATRYBUT=atr, WARTOSC="false"), "Server")   # z powrotem domyślnie
 
@@ -447,8 +461,18 @@ def main():
 
             # C10: odtworzenie na życzenie i śmierć postaci w trakcie
             time.sleep(1.5)
-            odt = sp.luau(wstaw(SERWER_POLECENIE, KONTENER=kont, POLECENIE="odtworz", ARG='"las"'), "Server")
-            kl, po = czekaj(lambda k: k["stan"]["trwa"] and k["stan"]["trwa"]["lot"] and k["stan"]["trwa"]["t"] >= 2.0, 14)
+            # 16.12.2026: odtworzenie na życzenie jest jednorazowe — gdy klient odmówi (np. walka z potworem Dżungli,
+            # przy którym postać stoi po C08), serwer go nie ponawia; próba loguje powód i zamawia drugi raz
+            for proba10 in range(2):
+                odt = sp.luau(wstaw(SERWER_POLECENIE, KONTENER=kont, POLECENIE="odtworz", ARG='"las"'), "Server")
+                kl, po = czekaj(lambda k: k["stan"]["trwa"] and k["stan"]["trwa"]["lot"] and k["stan"]["trwa"]["t"] >= 2.0, 14)
+                if po is not None:
+                    break
+                g10 = gracz_serwera(serwer())
+                log("C10 bez startu (raz %d): serwer faza %s, wynik %s, biom %s; klient trwa %s, zajęty „%s”, kamera %s"
+                    % (proba10 + 1, g10["faza"], g10["wynik"], g10["biom"], kl["stan"]["trwa"], kl["stan"]["zajety"],
+                       kl["stan"]["kamera"]))
+                time.sleep(1.0)
             sp.luau(SERWER_ZABIJ, "Server")
             kl, po2 = czekaj(lambda k: not k["stan"]["trwa"] and k["stan"]["kamera"] == "Custom" and k["pozycja"], 20)
             time.sleep(1.0)
@@ -456,12 +480,12 @@ def main():
             g = gracz_serwera(st)
             o = kl["stan"]["ostatnia"] or {}
             ok = (odt.strip() == "true" and po is not None and o.get("ok") is False and kl["stan"]["kamera"] == "Custom"
-                  and g["faza"] == "brak" and not g["kotwicaCzesci"] and not g["blokadaWalki"] and kl["gui"] == przed_gui
+                  and g["faza"] == "brak" and not g["kotwicaCzesci"] and not g["blokadaWalki"] and ekrany_ok(kl)
                   and kl["stan"]["podpowiedzi"])
             punkt("C10", ok, "odtworzenie na życzenie: %s (start po %s s); śmierć w trakcie: powód „%s”, kamera %s, faza %s, "
                   "kotwica %s, blokada %s, ekrany jak przed: %s" % (odt.strip(), "?" if po is None else "%.1f" % po, o.get("powod"),
                                                                    kl["stan"]["kamera"], g["faza"], g["kotwicaCzesci"],
-                                                                   g["blokadaWalki"], kl["gui"] == przed_gui))
+                                                                   g["blokadaWalki"], ekrany(kl)))
 
             # C11: cutscenka trafia na przejście przez chmury (lokalny atrybut „trwa” jak w KlientTeleportu)
             Z = U["zaleznosci"]["chmury"]
