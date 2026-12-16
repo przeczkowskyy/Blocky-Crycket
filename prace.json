@@ -2,8 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T14:13:36+01:00",
+ "aktualizacja": "2026-12-16T14:14:16+01:00",
  "prace": [
+  {
+   "id": "d291-predkosc-zapis",
+   "tytul": "Tempo walki zapamietane w zapisie gracza (D-291)",
+   "stan": "w_toku",
+   "start": "2026-12-16T14:14:16+01:00",
+   "koniec_szacowany": "2026-12-16T14:59:16+01:00",
+   "aktualizacja": "2026-12-16T14:14:16+01:00",
+   "obszary": [
+    "src/server/AutoWalka.server.luau",
+    "swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau",
+    "studio:TestWalki2"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "sety-las-legendy",
    "tytul": "Sety legendarne Lasu: Jelen i Zoladz (zbroje i bronie 3D)",
