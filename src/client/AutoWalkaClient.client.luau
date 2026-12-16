@@ -271,6 +271,17 @@ local function umiescPrzycisk(ramka: Instance?)
 		ulozRozmiar()
 	end
 end
+-- ramka i wszyscy jej przodkowie do ScreenGui widoczni
+local function widocznaWOknie(g: Instance): boolean
+	local x: Instance? = g
+	while x and not x:IsA("ScreenGui") do
+		if x:IsA("GuiObject") and not x.Visible then
+			return false
+		end
+		x = x.Parent
+	end
+	return x ~= nil
+end
 przycisk.AncestryChanged:Connect(function()
 	if przycisk.Parent == nil then
 		task.defer(umiescPrzycisk, nil)
@@ -284,6 +295,11 @@ while true do
 	local scena = playerGui:FindFirstChild("TestWalki2Cutscenka") -- okno walki (InterfejsWalki2)
 	local walka = scena ~= nil and scena:IsA("ScreenGui") and scena.Enabled
 	local ramka = if walka and (tu or trwa) then scena:FindFirstChild("MiejsceAuto", true) else nil
+	-- D-292: na karcie wyniku ramka MiejsceAuto jest schowana — gdy seria trwa, przycisk („AUTO n/…”, stuknięcie
+	-- = stop) staje wtedy na swoim miejscu z boku ekranu, żeby serię dało się zatrzymać od razu, nie w następnej walce
+	if ramka and trwa and not widocznaWOknie(ramka) then
+		ramka = nil
+	end
 	umiescPrzycisk(ramka)
 	if walka ~= wWalce then
 		wWalce = walka
