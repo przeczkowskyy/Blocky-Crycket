@@ -2502,6 +2502,7 @@ Gra: bc
 Szczegóły: Zdanie agenta (D-114): (a) — wydanie trzech krain (D-280, ok. 6 h) jest w przygotowaniu, a nowa kraina tuż po starcie to sprawdzony powód powrotu graczy; (c) można zacząć od razu, bo nic nie blokuje. Zmienię zdanie, jeśli testerzy przechodzą trzy krainy szybciej niż w 3 h — wtedy (b).
 **Odpowiedź:**
 - Paweł (czat z agentem, 2026-12-15): „testerzy przeszli 3 krainy w ok. 1,5 h bez pakietów za Robux, więc uważamy, że na starcie powinno być więcej krain … zróbmy szkic pasa pustyni” — kierunek (b): Pustynia w grze od startu, najpierw szkic pasa (offline, model Fable na prośbę Pawła). Warunek zmiany zdania agenta spełniony (< 3 h). Zapisał agent.
+- Paweł (czat z agentem, 2026-12-16): „może spróbujmy zacząć w Studio budowę, najwyżej potem będziemy poprawiać” i „dawaj dalej, lecimy”. Mapa Pustyni stoi w Studio, zamknięta dla graczy. **Konflikt do rozstrzygnięcia:** D-106 (Karol, 19.11) mówi „Pustyni na razie nie budujemy”; potrzebny jest podpis pod nową decyzją, która ją zastąpi. Zapisał agent.
 
 ## 233. Karol, Paweł: kuźnia — najtańszy wsad daje najwięcej Legendary?
 - Po D-283 rzadkość nie zależy od wsadu, więc wsad 4 sztuk daje najwięcej Legendary na grę (10,3 wobec 4,6 przy wsadzie z całego zapasu — symulacja).

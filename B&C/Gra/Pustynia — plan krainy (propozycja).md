@@ -345,7 +345,13 @@ Razem ok. 2–3 tygodnie pracy agentów, z czego najwięcej zajmują modele. Pas
 - [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-214, D-271, D-278, D-281)
 
 ## Szkic pasa (stan)
-*Stan na 15.12.2026, agent Pawła. To szkic offline do obejrzenia, nie decyzja: w Studio nic nie jest zbudowane, status notatki zostaje `propozycja`.*
+*Stan na 16.12.2026, agent Pawła. Mapa stoi w Studio na polecenie Pawła („może spróbujmy zacząć w Studio budowę, najwyżej potem będziemy poprawiać”), bez potworów i bez wejścia dla graczy. Status notatki zostaje `propozycja`.*
+
+**W Studio od 16.12.2026:**
+- `Workspace/PustyniaPasSzkic` — krótka mapa (5 361 części, 25 s biegu), `Workspace/PustyniaPasTlo` — dalekie tło (418 części: mesy, piramidy, wydmy, góry ze śniegiem za bramą). Zdjęcie: `swiat/pustynia_pas/podglad/studio_16_12.jpg`.
+- **Nazwa robocza kontenera jest celowa.** Serwer Dżungli na widok `PustyniaPas` usuwa ścianę „wkrótce” i wpuszcza graczy. Nazwa wraca do `PustyniaPas` razem z warstwą gry (`PustyniaPasGra`).
+- **Kolory:** oświetlenie gry wybiela pastele, więc generator na końcu dosyca kolory (`kolor_pod_swiatlo`).
+- Zapowiedź Pustyni z końca Dżungli i grupa `Koniec` jej tła są usunięte.
 
 - **Co jest:** pakiet `swiat/pustynia_pas/` (plan, generator, kontrola, podglądy) zrobiony na wzór Dżungli-pasa. Układ to Dżungla przesunięta o 940 st (u 2814–3760), więc przycinarka Karola może go skrócić tak samo jak poprzednie krainy.
 - **Liczby:** 10 369 części (Dżungla 9 305; szkic 9 348, po rundzie 1 poprawek 9 441), kontrola 0 błędów i 1 ostrzeżenie (wymiary potworów to szacunek, bo modeli jeszcze nie ma). Próba skrócenia w pamięci dała 5 313 części i 25 s biegu od przybycia do bramy.
@@ -363,9 +369,9 @@ Odstępstwa od opisu wyżej:
 - **Whirl Flats ma błękitne panwie solne zamiast biało-różowej soli** z opisu wyżej: biała sól nie da kontrastu z kremowym Traktem. To propozycja do oceny, nie decyzja.
 - **Słabe miejsca do oceny w Roblox:** środek zagród nadal jest płaski (plac walki musi być pusty), kryształy soli stoją w środku zagród Whirl Flats, części jest więcej niż własny cel 9 500.
 
-Przed budową w Studio (nic z tego nie jest zrobione):
-- usunąć zapowiedź Pustyni z końca Dżungli (`ZapowiedzPustyni` i grupę `Koniec` dalekiego tła),
-- dopisać Pustynię do `swiat/biomy/wymiary_pasa.json` i dać przycinarce gałąź „kraina w stylu własnym, bez stylów low poly i Candy” (pliki Karola, szkic ich nie zmienia),
-- zmierzyć na telefonie koszt 3 366 kul w długim projekcie (krótka mapa ma ich 1 622).
+Zostaje do zrobienia:
+- wypchnąć wpis Pustyni w `swiat/biomy/wymiary_pasa.json`, odświeżyć mapę i dane Dżungli (czeka na koniec pracy Karola nad balansem walki, te same pliki),
+- pięć potworów (modele, animacje, dane walki), warstwa gry, potem przedmioty i pety,
+- pomiar na telefonie.
 
 Szczegóły: `swiat/pustynia_pas/README.md`.

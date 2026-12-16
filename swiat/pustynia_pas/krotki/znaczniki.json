@@ -1,0 +1,1657 @@
+{
+ "opis": "Znaczniki Pustyni-pasa (SZKIC, PROPOZYCJA) dla następnych etapów: potwory w przegrodach, teleport, przelot kamery, brama do Gór, mgła, streaming. Generuje swiat/pustynia_pas/generuj.py z swiat/pustynia_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v] (ten sam co las-pas, Bagno i Dżungla); pola *_swiat = świat Studio [X, Y, Z]. Układ = Dżungla + 940 = Bagno + 1880. Potworów nie ma w częściach — ich modele jeszcze nie istnieją.",
+ "kontener": {
+  "nazwa": "Workspace/PustyniaPasSzkic",
+  "uklad": "pas: u wzdłuż (od początku lasu), v w poprzek (v > 0 po prawej ręce idącego do bramy), y w górę",
+  "wzor": "swiat = (1100 + u; y; -700 + v), bez obrotu",
+  "X0": 1100.0,
+  "Z0": -700.0,
+  "obrot_y": 0
+ },
+ "plan": "swiat/pustynia_pas/krotki/plan_pustyni.json",
+ "styl": "Candy Sky od razu w generatorze (swiat/pustynia_pas/STYL_CANDY.md) — przycinarka nie powinna nakładać na Pustynię stylu „plaski” ani styl_candy (brak wpisu „pustynia” w styl_lowpoly.json i styl_candy.json)",
+ "pas": {
+  "szerokosc": 64,
+  "kulisy": 24,
+  "u_od": 1254.0,
+  "u_do": 1680.0,
+  "niewidzialna_sciana_v": 34.0,
+  "zakres_czesci_u": [
+   1256.0,
+   1706.0
+  ],
+  "zakres_czesci_v": [
+   -84.0,
+   84.0
+  ],
+  "przesuniecie_wzgledem_bagna_u": 1880,
+  "przesuniecie_wzgledem_dzungli_u": 940
+ },
+ "sasiad_dzungla": {
+  "kontener": "Workspace/DzunglaPas",
+  "usun_przed_budowa": "Workspace/DzunglaPas/ZapowiedzPustyni",
+  "dlaczego": "zapowiedź Pustyni Dżungli-pasa (u 2816–2846, niewidzialna ściana u 2845) stoi tam, gdzie Oaza Przybycia; reszta Dżungli-pasa zostaje (kulisy i płyta do u 2846, Dróżka do u 2842, mur bramy u 2812–2817)"
+ },
+ "przegrody": [
+  {
+   "id": "wejscie",
+   "nazwa": "Arrival Oasis",
+   "u": [
+    1260.0,
+    1298.79
+   ],
+   "pod": []
+  },
+  {
+   "id": "kulnica",
+   "nazwa": "Rolling Dunes",
+   "u": [
+    1308.71,
+    1361.6
+   ],
+   "pod": [
+    {
+     "id": "pierwsze_kule",
+     "nazwa": "First Rollers",
+     "u": [
+      1308.71,
+      1361.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wirowisko",
+   "nazwa": "Whirl Flats",
+   "u": [
+    1378.13,
+    1431.02
+   ],
+   "pod": [
+    {
+     "id": "rozowa_sol",
+     "nazwa": "Pink Salt",
+     "u": [
+      1378.13,
+      1431.02
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wawoz",
+   "nazwa": "Cactus Canyon",
+   "u": [
+    1444.25,
+    1497.14
+   ],
+   "pod": [
+    {
+     "id": "wrota_wawozu",
+     "nazwa": "Canyon Mouth",
+     "u": [
+      1444.25,
+      1497.14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ruiny",
+   "nazwa": "Sphinx Ruins",
+   "u": [
+    1510.36,
+    1593.01
+   ],
+   "pod": []
+  },
+  {
+   "id": "krag",
+   "nazwa": "Hourglass Ring",
+   "u": [
+    1606.23,
+    1680.0
+   ],
+   "pod": []
+  }
+ ],
+ "przejscia": [
+  {
+   "id": "kanal_oazy",
+   "nazwa": "Oasis Canal",
+   "u": [
+    1298.79,
+    1308.71
+   ],
+   "otwarcie_v": [
+    -32.0,
+    32.0
+   ],
+   "wys_w_otwarciu": 1.6
+  },
+  {
+   "id": "solny_brod",
+   "nazwa": "Salt Ford",
+   "u": [
+    1361.6,
+    1378.13
+   ],
+   "otwarcie_v": [
+    -32.0,
+    32.0
+   ],
+   "wys_w_otwarciu": 1.6
+  },
+  {
+   "id": "skalny_luk",
+   "nazwa": "Rock Arch",
+   "u": [
+    1431.02,
+    1444.25
+   ],
+   "otwarcie_v": [
+    -14.86,
+    14.86
+   ],
+   "wys_w_otwarciu": 0
+  },
+  {
+   "id": "schody_swiatyni",
+   "nazwa": "Temple Steps",
+   "u": [
+    1497.14,
+    1510.36
+   ],
+   "otwarcie_v": [
+    -13.14,
+    13.14
+   ],
+   "wys_w_otwarciu": 0.4
+  },
+  {
+   "id": "brama_kotow",
+   "nazwa": "Cat Gate",
+   "u": [
+    1593.01,
+    1606.23
+   ],
+   "otwarcie_v": [
+    -13.14,
+    13.14
+   ],
+   "wys_w_otwarciu": 0
+  }
+ ],
+ "start": {
+  "opis": "start biomu = punkt przybycia (teleport i wejście z Dżungli przez bramę)",
+  "punkt": [
+   1274.0,
+   0.0,
+   0.0
+  ],
+  "punkt_swiat": [
+   2374.0,
+   0.0,
+   -700.0
+  ]
+ },
+ "przybycie": {
+  "punkt": [
+   1274.0,
+   0.0,
+   0.0
+  ],
+  "punkt_swiat": [
+   2374.0,
+   0.0,
+   -700.0
+  ],
+  "patrz_na": [
+   1298.79,
+   0.0,
+   0.0
+  ],
+  "patrz_na_swiat": [
+   2398.79,
+   0.0,
+   -700.0
+  ],
+  "uwaga": "punkt stoi na kaflach przybycia (wierzch 0,5)"
+ },
+ "inkubator": {
+  "opis": "stanowisko jajka (inkubator Pustyni, Desert Egg, D-060) — punkt E w grupie Punkty/StanowiskoJajka; jajko Pustyni zrobi agent petów; podest 12 × 12 o wierzchu 0,5 jak w poprzednich krainach",
+  "punkt": [
+   1288.88,
+   0.0,
+   20.0
+  ],
+  "punkt_swiat": [
+   2388.88,
+   0.0,
+   -680.0
+  ],
+  "grupa": "Workspace/PustyniaPasSzkic/Punkty/StanowiskoJajka"
+ },
+ "miejsca": [
+  {
+   "id": "przybycie",
+   "nazwa": "Przybycie (teleport i wejście z Dżungli)",
+   "u": 1274.0,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1298.79,
+    0.0
+   ],
+   "opis": "punkt przybycia „pustynia” z planu Dżungli; twarzą wzdłuż pasa",
+   "punkt": [
+    1274.0,
+    0,
+    0.0
+   ],
+   "punkt_swiat": [
+    2374.0,
+    0,
+    -700.0
+   ]
+  },
+  {
+   "id": "jajko",
+   "nazwa": "Stanowisko jajka (inkubator Pustyni, Desert Egg)",
+   "u": 1288.88,
+   "v": 20.0,
+   "y": 0,
+   "r": 6,
+   "e": true,
+   "opis": "to samo stanowisko co w lesie, Bagnie i Dżungli (podest 12 × 12 z punktem E) na cokole z kafli — Desert Egg zrobi agent petów (D-059, D-060)",
+   "punkt": [
+    1288.88,
+    0,
+    20.0
+   ],
+   "punkt_swiat": [
+    2388.88,
+    0,
+    -680.0
+   ]
+  },
+  {
+   "id": "kamien_powrotu",
+   "nazwa": "Kamień Powrotu",
+   "u": 1268.0,
+   "v": -21.71,
+   "y": 0,
+   "r": 3,
+   "e": true,
+   "opis": "E → miasteczko (jak w lesie, Bagnie i Dżungli), tu z piaskowca",
+   "punkt": [
+    1268.0,
+    0,
+    -21.71
+   ],
+   "punkt_swiat": [
+    2368.0,
+    0,
+    -721.71
+   ]
+  },
+  {
+   "id": "brama_dzungli",
+   "nazwa": "Brama do Pustyni (Dżungla-pas)",
+   "u": 1254.0,
+   "v": 0.0,
+   "y": 0,
+   "otwarcie": [
+    -8.0,
+    8.0
+   ],
+   "e": false,
+   "opis": "mur ruin Dżungli za plecami przybywającego (Workspace/DzunglaPas/BramaPustyni) — Pustynia go nie buduje",
+   "punkt": [
+    1254.0,
+    0,
+    0.0
+   ],
+   "punkt_swiat": [
+    2354.0,
+    0,
+    -700.0
+   ]
+  },
+  {
+   "id": "brama_gor",
+   "nazwa": "Gate to the Peaks",
+   "nazwa_robocza": "Brama do Gór",
+   "u": 1674.0,
+   "v": 0.0,
+   "y": 0,
+   "otwarcie": [
+    -8.0,
+    8.0
+   ],
+   "e": false,
+   "opis": "mur z piaskowca przez cały pas, łuk z wrotami 16 szer., zamek i kłódka Gór; zamknięte dla gracza, póki nie pokona Hourglass Guardiana",
+   "punkt": [
+    1674.0,
+    0,
+    0.0
+   ],
+   "punkt_swiat": [
+    2774.0,
+    0,
+    -700.0
+   ]
+  },
+  {
+   "id": "odrodzenie",
+   "nazwa": "Odrodzenie po przegranej",
+   "u": 1274.0,
+   "v": 0.0,
+   "y": 0,
+   "opis": "jak w lesie, Bagnie i Dżungli: na razie walka wraca gracza w miejsce startu walki",
+   "punkt": [
+    1274.0,
+    0,
+    0.0
+   ],
+   "punkt_swiat": [
+    2374.0,
+    0,
+    -700.0
+   ]
+  }
+ ],
+ "punkty_przybycia": [
+  {
+   "id": "miasteczko",
+   "nazwa": "Krzywe Miasteczko",
+   "swiat_xz": [
+    -63.6,
+    -771.5
+   ],
+   "opis": "jak dziś: 18 st od środka Bramy Miejskiej w stronę rynku (liczy teleport.py w Studio; liczba przybliżona)",
+   "od_poczatku": true
+  },
+  {
+   "id": "pustynia",
+   "nazwa": "Pustynia — Arrival Oasis",
+   "u": 1274.0,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1298.79,
+    0.0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pokonaniu Węża Stu Lian (jak w planie Dżungli)",
+   "punkt_swiat": [
+    2374.0,
+    0,
+    -700.0
+   ]
+  },
+  {
+   "id": "pustynia_arena",
+   "nazwa": "Pustynia — przed Kręgiem Klepsydry (opcja)",
+   "u": 1599.62,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1629.37,
+    0.0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pierwszym dojściu do Kręgu — wybór do decyzji",
+   "punkt_swiat": [
+    2699.62,
+    0,
+    -700.0
+   ]
+  },
+  {
+   "id": "gory",
+   "nazwa": "Góry — przybycie",
+   "u": 1694.0,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1740.0,
+    0.0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pokonaniu Hourglass Guardiana",
+   "punkt_swiat": [
+    2794.0,
+    0,
+    -700.0
+   ]
+  }
+ ],
+ "strefy_spokoju": [
+  {
+   "id": "wejscie",
+   "u": [
+    1256.0,
+    1298.79
+   ],
+   "v": [
+    -32.0,
+    32.0
+   ],
+   "opis": "cała Oaza Przybycia",
+   "prostokat_swiat": {
+    "x": [
+     2356.0,
+     2398.79
+    ],
+    "z": [
+     -732.0,
+     -668.0
+    ]
+   }
+  },
+  {
+   "id": "przedbramie",
+   "u": [
+    1657.47,
+    1680.0
+   ],
+   "v": [
+    -32.0,
+    32.0
+   ],
+   "opis": "za Kręgiem Klepsydry, przed bramą do Gór",
+   "prostokat_swiat": {
+    "x": [
+     2757.47,
+     2780.0
+    ],
+    "z": [
+     -732.0,
+     -668.0
+    ]
+   }
+  }
+ ],
+ "strefy": [
+  {
+   "id": "sr1",
+   "podbiom": "kulnica",
+   "pod": "pierwsze_kule",
+   "potwor": "Scarab Roller",
+   "klasa": "Wojownik",
+   "model": "scarab_roller",
+   "wariant": null,
+   "poziomy": [
+    45,
+    51
+   ],
+   "poziomy_rowny": [
+    35,
+    38
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 3,
+   "max": 4,
+   "srodek": [
+    1335.16,
+    0.0,
+    0.0
+   ],
+   "r": 28,
+   "wezly": [
+    [
+     1350.03,
+     0.0,
+     0.0
+    ],
+    [
+     1348.63,
+     0.0,
+     16.14
+    ],
+    [
+     1335.16,
+     0.0,
+     20.0
+    ],
+    [
+     1321.69,
+     0.0,
+     16.14
+    ],
+    [
+     1320.28,
+     0.0,
+     0.0
+    ],
+    [
+     1321.69,
+     0.0,
+     -16.14
+    ],
+    [
+     1335.16,
+     0.0,
+     -20.0
+    ],
+    [
+     1348.63,
+     0.0,
+     -16.14
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     2450.03,
+     0.0,
+     -700.0
+    ],
+    [
+     2448.63,
+     0.0,
+     -683.86
+    ],
+    [
+     2435.16,
+     0.0,
+     -680.0
+    ],
+    [
+     2421.69,
+     0.0,
+     -683.86
+    ],
+    [
+     2420.28,
+     0.0,
+     -700.0
+    ],
+    [
+     2421.69,
+     0.0,
+     -716.14
+    ],
+    [
+     2435.16,
+     0.0,
+     -720.0
+    ],
+    [
+     2448.63,
+     0.0,
+     -716.14
+    ]
+   ],
+   "domy": [
+    [
+     1330.2,
+     0.0,
+     -30.29
+    ],
+    [
+     1340.12,
+     0.0,
+     30.29
+    ]
+   ],
+   "domy_swiat": [
+    [
+     2430.2,
+     0.0,
+     -730.29
+    ],
+    [
+     2440.12,
+     0.0,
+     -669.71
+    ]
+   ],
+   "dom_opis": "nora w piasku pod ścianą ze stosem kul piasku",
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
+   "grupa": null,
+   "zachowanie": "pcha kulę piasku po pętli, przystaje i poprawia ją łapką; odwraca się do gracza w promieniu 18",
+   "pole": [
+    1312.02,
+    1358.3,
+    -30.29,
+    30.29
+   ],
+   "scalone_z": [
+    "sr1",
+    "sr2",
+    "sr3"
+   ]
+  },
+  {
+   "id": "sw1",
+   "podbiom": "wirowisko",
+   "pod": "rozowa_sol",
+   "potwor": "Sandwhirl",
+   "klasa": "Mag",
+   "model": "sandwhirl",
+   "wariant": null,
+   "poziomy": [
+    51,
+    57
+   ],
+   "poziomy_rowny": [
+    38,
+    41
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 3,
+   "max": 4,
+   "srodek": [
+    1404.58,
+    0.0,
+    0.0
+   ],
+   "r": 28,
+   "wezly": [
+    [
+     1419.45,
+     0.0,
+     0.0
+    ],
+    [
+     1418.05,
+     0.0,
+     16.14
+    ],
+    [
+     1404.58,
+     0.0,
+     20.0
+    ],
+    [
+     1391.11,
+     0.0,
+     16.14
+    ],
+    [
+     1389.7,
+     0.0,
+     0.0
+    ],
+    [
+     1391.11,
+     0.0,
+     -16.14
+    ],
+    [
+     1404.58,
+     0.0,
+     -20.0
+    ],
+    [
+     1418.05,
+     0.0,
+     -16.14
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     2519.45,
+     0.0,
+     -700.0
+    ],
+    [
+     2518.05,
+     0.0,
+     -683.86
+    ],
+    [
+     2504.58,
+     0.0,
+     -680.0
+    ],
+    [
+     2491.11,
+     0.0,
+     -683.86
+    ],
+    [
+     2489.7,
+     0.0,
+     -700.0
+    ],
+    [
+     2491.11,
+     0.0,
+     -716.14
+    ],
+    [
+     2504.58,
+     0.0,
+     -720.0
+    ],
+    [
+     2518.05,
+     0.0,
+     -716.14
+    ]
+   ],
+   "domy": [
+    [
+     1399.62,
+     0.0,
+     -30.29
+    ],
+    [
+     1409.54,
+     0.0,
+     30.29
+    ]
+   ],
+   "domy_swiat": [
+    [
+     2499.62,
+     0.0,
+     -730.29
+    ],
+    [
+     2509.54,
+     0.0,
+     -669.71
+    ]
+   ],
+   "dom_opis": "płaski krąg wiru na solnej niecce z kryształkami soli",
+   "odrodzenie_s": 15,
+   "odrodzenie_stale": false,
+   "grupa": null,
+   "zachowanie": "sunie po solnej niecce przechylony w stronę ruchu, zostawia smugę piasku, przystaje i wiruje",
+   "pole": [
+    1381.44,
+    1427.72,
+    -30.29,
+    30.29
+   ],
+   "scalone_z": [
+    "sw1",
+    "sw2",
+    "sw3"
+   ]
+  },
+  {
+   "id": "ts1",
+   "podbiom": "wawoz",
+   "pod": "wrota_wawozu",
+   "potwor": "Thorntail Scorpion",
+   "klasa": "Zwiadowca",
+   "model": "thorntail_scorpion",
+   "wariant": null,
+   "poziomy": [
+    57,
+    63
+   ],
+   "poziomy_rowny": [
+    41,
+    43
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 3,
+   "max": 4,
+   "srodek": [
+    1470.69,
+    0.0,
+    0.0
+   ],
+   "r": 28,
+   "wezly": [
+    [
+     1485.57,
+     0.0,
+     0.0
+    ],
+    [
+     1484.17,
+     0.0,
+     16.14
+    ],
+    [
+     1470.69,
+     0.0,
+     20.0
+    ],
+    [
+     1457.22,
+     0.0,
+     16.14
+    ],
+    [
+     1455.82,
+     0.0,
+     0.0
+    ],
+    [
+     1457.22,
+     0.0,
+     -16.14
+    ],
+    [
+     1470.69,
+     0.0,
+     -20.0
+    ],
+    [
+     1484.17,
+     0.0,
+     -16.14
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     2585.57,
+     0.0,
+     -700.0
+    ],
+    [
+     2584.17,
+     0.0,
+     -683.86
+    ],
+    [
+     2570.69,
+     0.0,
+     -680.0
+    ],
+    [
+     2557.22,
+     0.0,
+     -683.86
+    ],
+    [
+     2555.82,
+     0.0,
+     -700.0
+    ],
+    [
+     2557.22,
+     0.0,
+     -716.14
+    ],
+    [
+     2570.69,
+     0.0,
+     -720.0
+    ],
+    [
+     2584.17,
+     0.0,
+     -716.14
+    ]
+   ],
+   "domy": [
+    [
+     1465.74,
+     0.0,
+     -30.29
+    ],
+    [
+     1475.65,
+     0.0,
+     30.29
+    ]
+   ],
+   "domy_swiat": [
+    [
+     2565.74,
+     0.0,
+     -730.29
+    ],
+    [
+     2575.65,
+     0.0,
+     -669.71
+    ]
+   ],
+   "dom_opis": "nora pod płaską skałą-plackiem z kaktusem-kulką",
+   "odrodzenie_s": 18,
+   "odrodzenie_stale": false,
+   "grupa": null,
+   "zachowanie": "biega szybko po wąwozie, przystaje i kłapie szczypcami, kołysze ogonem",
+   "pole": [
+    1447.55,
+    1493.83,
+    -30.29,
+    30.29
+   ],
+   "scalone_z": [
+    "ts1",
+    "ts2",
+    "ts3"
+   ]
+  },
+  {
+   "id": "t1",
+   "podbiom": "ruiny",
+   "pod": null,
+   "potwor": "Sandstone Sphinx",
+   "klasa": "Wojownik",
+   "model": "sandstone_sphinx",
+   "wariant": null,
+   "poziomy": [
+    64,
+    64
+   ],
+   "poziomy_rowny": [
+    43,
+    43
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 1,
+   "max": 1,
+   "srodek": [
+    1551.69,
+    0.0,
+    0.0
+   ],
+   "r": 29,
+   "wezly": [
+    [
+     1571.52,
+     0.0,
+     0.0
+    ],
+    [
+     1561.52,
+     0.0,
+     14.86
+    ],
+    [
+     1541.85,
+     0.0,
+     14.86
+    ],
+    [
+     1531.85,
+     0.0,
+     0.0
+    ],
+    [
+     1541.85,
+     0.0,
+     -14.86
+    ],
+    [
+     1561.52,
+     0.0,
+     -14.86
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     2671.52,
+     0.0,
+     -700.0
+    ],
+    [
+     2661.52,
+     0.0,
+     -685.14
+    ],
+    [
+     2641.85,
+     0.0,
+     -685.14
+    ],
+    [
+     2631.85,
+     0.0,
+     -700.0
+    ],
+    [
+     2641.85,
+     0.0,
+     -714.86
+    ],
+    [
+     2661.52,
+     0.0,
+     -714.86
+    ]
+   ],
+   "domy": [
+    [
+     1556.64,
+     0.0,
+     -30.29
+    ]
+   ],
+   "domy_swiat": [
+    [
+     2656.64,
+     0.0,
+     -730.29
+    ]
+   ],
+   "dom_opis": "Kapliczka Sfinksa pod lewą ścianą (cokół, na którym siedzi jako posąg)",
+   "odrodzenie_s": 150,
+   "odrodzenie_stale": true,
+   "grupa": null,
+   "zachowanie": "siedzi jak posąg na cokole, co jakiś czas przeciąga się i obchodzi ruiny ciężkim kocim krokiem; przy graczu w promieniu 25 mruga kryształowym okiem",
+   "pole": [
+    1513.67,
+    1589.7,
+    -30.29,
+    30.29
+   ]
+  }
+ ],
+ "straznik": {
+  "potwor": "Hourglass Guardian",
+  "klasa": "strażnik (dwie fazy klepsydry: twarda skóra / mocne ciosy)",
+  "model": "hourglass_guardian",
+  "poziom": 65,
+  "poziom_rowny": 44,
+  "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+  "miejsce": [
+   1629.37,
+   0.0
+  ],
+  "y": 0.3,
+  "yaw_swiat": 1.5708,
+  "patrzy": "w stronę wejścia (−u, czyli −X świata)",
+  "arena": {
+   "srodek": [
+    1634.33,
+    0.0
+   ],
+   "r": 26,
+   "opis": "okrągła posadzka r 27 (wierzch 0,3) z mozaiką tarczy zegara słonecznego, cztery obeliski z kryształami na r 26, Wielka Klepsydra w (3728; 27), z boku osi"
+  },
+  "odrodzenie_s": 120,
+  "odrodzenie_stale": true,
+  "tryb": "do decyzji: wspólny dla serwera albo osobny dla gracza (jak w Bagnie i Dżungli)",
+  "ryk": {
+   "klip": "ryk",
+   "dl_s": 2.0,
+   "zrodlo": "model jeszcze nie istnieje — w przelocie przekręca klepsydrę i ryczy (2,0 s)"
+  },
+  "otwiera": "brama_gor (osobno dla gracza)",
+  "miejsce_swiat": [
+   2729.37,
+   0.3,
+   -700.0
+  ],
+  "arena_srodek_swiat": [
+   2734.33,
+   0.3,
+   -700.0
+  ],
+  "uwaga": "Strażnik stoi na okrągłej posadzce (wierzch 0,3)"
+ },
+ "zasady": {
+  "walke_zaczyna": "gracz: podpowiedź E w promieniu 8 (na telefonie przycisk); potwór nigdy nie atakuje sam",
+  "smycz": 10,
+  "odstep_min": 25,
+  "blokada_domu": 12,
+  "dom_od_wezlow": [
+   12,
+   20
+  ],
+  "plac_walki_r": 12,
+  "skracanie": "czas = baza / (1 + 0,15 × (gracze w strefie − 1)), najmniej 10 s",
+  "skalowanie": "naraz to liczba przy ok. 8 graczach; mniej graczy → mniej (najmniej połowa), więcej → do max",
+  "predkosc": {
+   "Scarab Roller": 6,
+   "Sandwhirl": 7,
+   "Thorntail Scorpion": 9,
+   "Sandstone Sphinx": 4
+  },
+  "pojemnosc": "max ≤ obwód trasy / 25; wataha liczy się jako jeden odcinek (miejsca − 1) × odstęp w grupie + 25",
+  "zmiany_wzgledem_lasu_v2": "domy 12–20 od węzłów zamiast 35–50 i blokada domu 12 zamiast 18 (pas ma 72 szer., domy stoją pod ścianą na |v| = 34); trasa = pętla 8 węzłów w kojcu; odrodzenie krótsze (slime 12, muchomornik 15, wilk 18 s) — żeby gracz nie czekał"
+ },
+ "rozmiary": {
+  "Scarab Roller": {
+   "wys": 3.5,
+   "dl": 4.0
+  },
+  "Sandwhirl": {
+   "wys": 6.0,
+   "szer": 3.4
+  },
+  "Thorntail Scorpion": {
+   "wys": 3.0,
+   "dl": 6.5
+  },
+  "Sandstone Sphinx": {
+   "wys": 7.0,
+   "dl": 6.0
+  },
+  "Hourglass Guardian": {
+   "wys": 11.0,
+   "szer": 8.0
+  }
+ },
+ "przelot_kamery": {
+  "kiedy": "pierwsze wejście gracza do Pustyni (D-077); flaga na gracza; przy kolejnych wejściach brak",
+  "czas_s": 10.17,
+  "punkty": [
+   {
+    "t": 0.0,
+    "poz": [
+     1266.0,
+     0.0,
+     26
+    ],
+    "patrz": [
+     1303.75,
+     0.0,
+     4
+    ],
+    "pokazuje": "start nad plecami gracza, przed bramą Dżungli"
+   },
+   {
+    "t": 0.83,
+    "poz": [
+     1298.79,
+     11.43,
+     28
+    ],
+    "patrz": [
+     1361.6,
+     0.0,
+     2
+    ],
+    "pokazuje": "Oaza Przybycia: inkubator, staw, Kanał Oazy"
+   },
+   {
+    "t": 1.87,
+    "poz": [
+     1361.6,
+     -14.86,
+     25
+    ],
+    "patrz": [
+     1361.6,
+     0.0,
+     2
+    ],
+    "pokazuje": "Rolling Dunes i Balon Karawany"
+   },
+   {
+    "t": 2.98,
+    "poz": [
+     1388.05,
+     9.71,
+     25
+    ],
+    "patrz": [
+     1431.02,
+     0.0,
+     3
+    ],
+    "pokazuje": "Solny Bród i Whirl Flats z Iglicą Soli"
+   },
+   {
+    "t": 4.22,
+    "poz": [
+     1431.02,
+     -11.43,
+     23
+    ],
+    "patrz": [
+     1497.14,
+     0.0,
+     3
+    ],
+    "pokazuje": "Skalny Łuk i Cactus Canyon"
+   },
+   {
+    "t": 5.61,
+    "poz": [
+     1497.14,
+     9.71,
+     21
+    ],
+    "patrz": [
+     1551.69,
+     -6.0,
+     6
+    ],
+    "pokazuje": "Schody Świątyni i Sphinx Ruins"
+   },
+   {
+    "t": 6.65,
+    "poz": [
+     1589.7,
+     0.0,
+     14
+    ],
+    "patrz": [
+     1629.37,
+     0.0,
+     8
+    ],
+    "pokazuje": "Brama Kotów, kamera zniża się"
+   },
+   {
+    "t": 7.27,
+    "poz": [
+     1607.88,
+     0.0,
+     11
+    ],
+    "patrz": [
+     1629.37,
+     0.0,
+     7
+    ],
+    "pokazuje": "Hourglass Guardian w kadrze — zatrzymanie"
+   },
+   {
+    "t": 10.17,
+    "poz": [
+     1607.88,
+     0.0,
+     11
+    ],
+    "patrz": [
+     1629.37,
+     0.0,
+     7
+    ],
+    "pokazuje": "Strażnik przekręca klepsydrę i ryczy, potem cięcie do gracza"
+   }
+  ],
+  "ryk_od_s": 7.47,
+  "zatrzymanie_od_s": 7.27,
+  "potem": "zaciemnienie 0,5 s i powrót kamery za plecy gracza w punkcie przybycia",
+  "ruch": "krzywa Catmull-Rom jak w lesie (swiat/biom_las/pas/sprawdz_plan.krzywa_kamery)",
+  "streaming": "przed startem serwer prosi o wczytanie okolic u = 1362, 1431, 1507, 1629",
+  "streaming_u": [
+   1362,
+   1431,
+   1507,
+   1629
+  ],
+  "punkty_swiat": [
+   {
+    "t": 0.0,
+    "poz": [
+     2366.0,
+     26,
+     -700.0
+    ],
+    "patrz": [
+     2403.75,
+     4,
+     -700.0
+    ]
+   },
+   {
+    "t": 0.83,
+    "poz": [
+     2398.79,
+     28,
+     -688.57
+    ],
+    "patrz": [
+     2461.6,
+     2,
+     -700.0
+    ]
+   },
+   {
+    "t": 1.87,
+    "poz": [
+     2461.6,
+     25,
+     -714.86
+    ],
+    "patrz": [
+     2461.6,
+     2,
+     -700.0
+    ]
+   },
+   {
+    "t": 2.98,
+    "poz": [
+     2488.05,
+     25,
+     -690.29
+    ],
+    "patrz": [
+     2531.02,
+     3,
+     -700.0
+    ]
+   },
+   {
+    "t": 4.22,
+    "poz": [
+     2531.02,
+     23,
+     -711.43
+    ],
+    "patrz": [
+     2597.14,
+     3,
+     -700.0
+    ]
+   },
+   {
+    "t": 5.61,
+    "poz": [
+     2597.14,
+     21,
+     -690.29
+    ],
+    "patrz": [
+     2651.69,
+     6,
+     -706.0
+    ]
+   },
+   {
+    "t": 6.65,
+    "poz": [
+     2689.7,
+     14,
+     -700.0
+    ],
+    "patrz": [
+     2729.37,
+     8,
+     -700.0
+    ]
+   },
+   {
+    "t": 7.27,
+    "poz": [
+     2707.88,
+     11,
+     -700.0
+    ],
+    "patrz": [
+     2729.37,
+     7,
+     -700.0
+    ]
+   },
+   {
+    "t": 10.17,
+    "poz": [
+     2707.88,
+     11,
+     -700.0
+    ],
+    "patrz": [
+     2729.37,
+     7,
+     -700.0
+    ]
+   }
+  ]
+ },
+ "brama_gor": {
+  "rodzaj": "brama do następnego biomu (w lesie-pasie brama_bagna, w Bagnie brama_dzungli, w Dżungli brama_pustyni)",
+  "grupa_wrot": "Workspace/PustyniaPasSzkic/BramaGor/Wrota",
+  "grupa_palisady": "Workspace/PustyniaPasSzkic/BramaGor/Palisada",
+  "u": 1674.0,
+  "otwarcie_v": [
+   -8.0,
+   8.0
+  ],
+  "jak_otwierac": "jak poprzednie bramy: u klienta gracza, który pokonał Hourglass Guardiana, części grupy Wrota CanCollide = false i LocalTransparencyModifier = 1; serwer pilnuje atrybutu gracza",
+  "za_brama": "ZapowiedzGor (u 3756–3786) z niewidzialną ścianą na u 3785 — do usunięcia, gdy powstaną Góry; tabliczkę „GÓRY — WKRÓTCE” wypisuje gra"
+ },
+ "punkty_e": [
+  {
+   "grupa": "Punkty/KamienPowrotu",
+   "punkt": [
+    1268.5,
+    0.1,
+    -17.43
+   ],
+   "punkt_swiat": [
+    2368.5,
+    0.1,
+    -717.43
+   ]
+  },
+  {
+   "grupa": "Punkty/StanowiskoJajka",
+   "punkt": [
+    1288.39,
+    0.6,
+    16.43
+   ],
+   "punkt_swiat": [
+    2388.39,
+    0.6,
+    -683.56
+   ]
+  }
+ ],
+ "punkty_orientacyjne": [
+  {
+   "id": "kapliczka_sfinksa",
+   "nazwa": "Sphinx Shrine",
+   "nazwa_robocza": "Kapliczka Sfinksa",
+   "u": 1576.48,
+   "v": -26.86,
+   "r": 7,
+   "wys": 17,
+   "opis": "kapliczka z piaskowca z kocimi uszami na szczycie, ciemne wejście z jarzącym się znakiem słońca, cokół — dom Sandstone Sphinxa",
+   "punkt_swiat": [
+    2676.48,
+    0.0,
+    -726.86
+   ]
+  },
+  {
+   "id": "kot_lewy",
+   "nazwa": "Posąg Kota (lewy)",
+   "u": 1599.62,
+   "v": -14.86,
+   "r": 2.5,
+   "wys": 13,
+   "punkt_swiat": [
+    2699.62,
+    0.0,
+    -714.86
+   ]
+  },
+  {
+   "id": "kot_prawy",
+   "nazwa": "Posąg Kota (prawy)",
+   "u": 1599.62,
+   "v": 14.86,
+   "r": 2.5,
+   "wys": 13,
+   "punkt_swiat": [
+    2699.62,
+    0.0,
+    -685.14
+   ]
+  },
+  {
+   "id": "wielka_klepsydra",
+   "nazwa": "Great Hourglass",
+   "nazwa_robocza": "Wielka Klepsydra",
+   "u": 1657.47,
+   "v": 24.29,
+   "r": 9,
+   "wys": 34,
+   "opis": "olbrzymia klepsydra na schodkowym cokole (ok. 34): dwie bańki w turkusowej oprawie, złoty sypiący się piasek — cel widoczny wzdłuż całej Pustyni; stoi z boku osi (środek areny to plac walki Strażnika)",
+   "punkt_swiat": [
+    2757.47,
+    0.0,
+    -675.71
+   ]
+  }
+ ],
+ "tlo_punkty": [
+  {
+   "id": "piramida",
+   "nazwa": "Pastel Pyramid",
+   "nazwa_robocza": "Pastelowa Piramida",
+   "u": 1465.74,
+   "v": -58.0,
+   "wys": 48,
+   "bok": 32,
+   "opis": "pastelowa piramida schodkowa w głębi lewych kulis — główny punkt orientacyjny krainy; stoi w odcinku, który przycinarka zostawia (pierwszy kojec wąwozu); mieści się w |v| ≤ 90 (dalej części pasa stać nie mogą), dlatego ma bok 32 i wys. 48, a nie 70",
+   "punkt_swiat": [
+    2565.74,
+    0.0,
+    -758.0
+   ]
+  }
+ ],
+ "niewidzialne_sciany": "Kulisy/Niewidzialne (|v| = 38 od u 2844 do 3784), ZapowiedzGor (u 3785); za plecami — mur bramy do Pustyni Dżungli-pasa (u 2814)",
+ "mgla": {
+  "opis": "bez mgiełki z części; ciepła brzoskwiniowa mgła lokalna u gracza (skrypt klienta jak w poprzednich krainach), wspólnego Lighting nie zmieniamy",
+  "prostokat_swiat": {
+   "x": [
+    2356.0,
+    2780.0
+   ],
+   "z": [
+    -756.0,
+    -644.0
+   ]
+  },
+  "propozycja": {
+   "FogColor": "F7E2B8",
+   "FogStart": 60,
+   "FogEnd": 460,
+   "przejscie_od_dzungli_st": 40,
+   "Atmosphere_jak_arena": {
+    "Density": 0.26,
+    "Offset": 0.2,
+    "Haze": 1.2,
+    "Glare": 0.1,
+    "Color": "F9E4CB",
+    "Decay": "F2B8A0"
+   }
+  }
+ },
+ "grupy_stale_wczytane": {
+  "ModelStreamingMode": "Persistent",
+  "grupy": [
+   "BramaGor/Palisada",
+   "BramaGor/Wrota",
+   "Punkty/KamienPowrotu",
+   "Punkty/KapliczkaSfinksa",
+   "Punkty/OddechSoli",
+   "Punkty/PosagiKotow",
+   "Punkty/StanowiskoJajka",
+   "Punkty/WielkaKlepsydra",
+   "Tlo/Piramida"
+  ],
+  "dlaczego": "punkty orientacyjne i piramidę widać z daleka; wrota bramy musi znaleźć skrypt gracza"
+ },
+ "grupy_niski_detal": {
+  "LevelOfDetail": "StreamingMesh",
+  "grupy": [
+   "Kulisy/Lewa/O_00",
+   "Kulisy/Lewa/O_01",
+   "Kulisy/Lewa/O_02",
+   "Kulisy/Lewa/O_04",
+   "Kulisy/Lewa/O_05",
+   "Kulisy/Lewa/O_07",
+   "Kulisy/Lewa/O_08",
+   "Kulisy/Lewa/O_10",
+   "Kulisy/Lewa/O_11",
+   "Kulisy/Lewa/O_12",
+   "Kulisy/Lewa/O_13",
+   "Kulisy/Lewa/O_14",
+   "Kulisy/Lewa/O_15",
+   "Kulisy/Prawa/O_00",
+   "Kulisy/Prawa/O_01",
+   "Kulisy/Prawa/O_02",
+   "Kulisy/Prawa/O_04",
+   "Kulisy/Prawa/O_05",
+   "Kulisy/Prawa/O_07",
+   "Kulisy/Prawa/O_08",
+   "Kulisy/Prawa/O_10",
+   "Kulisy/Prawa/O_11",
+   "Kulisy/Prawa/O_12",
+   "Kulisy/Prawa/O_13",
+   "Kulisy/Prawa/O_14",
+   "Tlo/Lewa/O_00",
+   "Tlo/Lewa/O_01",
+   "Tlo/Lewa/O_02",
+   "Tlo/Lewa/O_04",
+   "Tlo/Lewa/O_05",
+   "Tlo/Lewa/O_08",
+   "Tlo/Lewa/O_11",
+   "Tlo/Lewa/O_12",
+   "Tlo/Lewa/O_13",
+   "Tlo/Lewa/O_14",
+   "Tlo/Prawa/O_01",
+   "Tlo/Prawa/O_02",
+   "Tlo/Prawa/O_04",
+   "Tlo/Prawa/O_05",
+   "Tlo/Prawa/O_07",
+   "Tlo/Prawa/O_08",
+   "Tlo/Prawa/O_11",
+   "Tlo/Prawa/O_12",
+   "Tlo/Prawa/O_13",
+   "Tlo/Prawa/O_14"
+  ],
+  "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
+ },
+ "statystyka": {
+  "czesci": 5361,
+  "uwaga": "mapa przycięta przez swiat/biomy/przycinarka.py (D-096) — liczby na odcinek: projekt"
+ },
+ "wymiary": {
+  "decyzja": "D-096 (Karol, 17.11.2026)",
+  "zrodlo": "swiat/biomy/wymiary_pasa.json",
+  "projekt": "swiat/pustynia_pas/plan_pustyni.json",
+  "dlugosc_s": 25,
+  "szerokosc_s": 4,
+  "bieg_st_s": 16,
+  "wspolczynnik_wzdluz": 0.8264,
+  "wspolczynnik_w_poprzek": 0.8571,
+  "rdzen_v_st": 8.0,
+  "zostawione_odcinki_u": [
+   [
+    2814.0,
+    2864.0
+   ],
+   [
+    2884.0,
+    2960.0
+   ],
+   [
+    3088.0,
+    3172.0
+   ],
+   [
+    3300.0,
+    3380.0
+   ],
+   [
+    3508.0,
+    3642.0
+   ],
+   [
+    3668.0,
+    3736.0
+   ],
+   [
+    3742.0,
+    3786.0
+   ]
+  ],
+  "uwagi": [
+   "dalsze biomy bez map: po 420 st każdy, pierwszy (gory) od u 1680.0",
+   "sr1: max 5 → 4 (pętla 120.9 st)",
+   "sw1: max 5 → 4 (pętla 120.9 st)",
+   "przelot: tor 851 → 367 st, lot 10.5 → 7.3 s, całość 10.2 s",
+   "zasady: plac walki r 9.9, domy 9.9–20 st od węzłów (ściśnięcie 0.826)",
+   "drobiazgi przy placach walki, otwarciach i pętlach: odsunięte 8, usunięte 0 (0 brył)"
+  ],
+  "przybycie_do_bramy_st": 400.0
+ }
+}

@@ -35,7 +35,9 @@ from swiat.las_pas.zasady import GRUNT_MAX, SCIEZKA_Y, SCIEZKA_ZAPAS, V_GRANICA,
 from swiat.pustynia_pas import plan as plan_pustyni  # noqa: E402
 
 D = plan_pustyni.D                    # 1880 — przesunięcie względem Bagna (Dżungla: 940)
-KONTENER = "Workspace/PustyniaPas"
+# Nazwa robocza, dopóki Pustynia nie ma potworów: serwer Dżungli (DaneDzungli: nastepny.mapa = "PustyniaPas") na widok
+# kontenera „PustyniaPas” usuwa ścianę i tabliczkę „wkrótce” i wpuszcza graczy. Razem z PustyniaPasGra → „Workspace/PustyniaPas”.
+KONTENER = "Workspace/PustyniaPasSzkic"
 U_MIN, U_MAX = 936.0 + D, 1906.0 + D  # części Pustyni (Dżungla-pas kończy się na u 2846; jej ZapowiedzPustyni do usunięcia)
 V_MAX = 88.0
 SIATKA_U = (932.0 + D, 1910.0 + D)
@@ -45,7 +47,10 @@ U_SCIANY = 1905.0 + D                 # niewidzialna ściana na końcu zapowiedz
 ODCINKI_SCIEZKI = ((960.0 + D, 1793.0 + D), (1847.0 + D, 1902.0 + D))   # przerwa na okrągłą posadzkę Kręgu (r 27 wokół 3700)
 ROWY = ((1006.0 + D, 1014.0 + D), (1211.0 + D, 1225.0 + D))             # tafle przejść (plan: przejscia → woda)
 WYGASZ = ((954.0 + D, 24.0), (1010.0 + D, 16.0), (1218.0 + D, 22.0), (1428.0 + D, 16.0), (1636.0 + D, 16.0),
-          (1752.0 + D, 18.0), (1793.0 + D, 20.0), (1874.0 + D, 26.0))
+          (1752.0 + D, 18.0), (1793.0 + D, 20.0), (1874.0 + D, 26.0),
+          # brzegi cięć krótkiej mapy (swiat/biomy/wymiary_pasa.json → zostaw): Trakt w osi, żeby po sklejeniu nie skakał
+          (2864.0, 16.0), (2884.0, 16.0), (2960.0, 18.0), (3088.0, 18.0), (3172.0, 18.0), (3300.0, 18.0), (3380.0, 18.0), (3508.0, 18.0),
+          (3642.0, 14.0), (3668.0, 14.0), (3736.0, 12.0), (3742.0, 12.0))
 CZESCI_DZUNGLI = os.path.join(REPO, "swiat", "dzungla_pas", "czesci.json")
 U_STYKU = 1912.0 + 940.0              # do tego u generator i kontrola pilnują styku z częściami Dżungli-pasa
 

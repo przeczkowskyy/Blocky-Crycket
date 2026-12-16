@@ -341,7 +341,7 @@ def zbuduj(plan_dzungli=None):
                 "sciezka": {"szer": 8, "pts": [[960 + D, 0], [1900 + D, 0]],
                             "opis": "Karawanowy Trakt (Caravan Trail): jasnokremowa ubita ścieżka (wierzch 0,36–0,4) po osi "
                                     "pasa z obrzeżem z kamyków i koleinami wozów, w ruinach i w Kręgu z kamiennych płyt"}},
-        "swiat": {"X0": sw["X0"], "Z0": sw["Z0"], "obrot_y": 0, "wzor": sw["wzor"], "kontener": "Workspace/PustyniaPas",
+        "swiat": {"X0": sw["X0"], "Z0": sw["Z0"], "obrot_y": 0, "wzor": sw["wzor"], "kontener": "Workspace/PustyniaPasSzkic",
                   "slonce": sw["slonce"], "miasteczko": sw["miasteczko"], "zajete_inne": sw["zajete_inne"],
                   "polowa_szerokosci_z_tlem": sw["polowa_szerokosci_z_tlem"],
                   "sasiad_dzungla": "Workspace/DzunglaPas: części do u 2846 (kulisy, tło, płyta, Dróżka do u 2842, mur bramy "

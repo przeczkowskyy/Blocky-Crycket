@@ -1,0 +1,1320 @@
+{
+ "opis": "Pustynia („Sunpan Dunes”) jako odcinek wąskiego pasa — SZKIC, PROPOZYCJA (15.12.2026), bez budowy w Studio. Wzór: Dżungla-pas (swiat/dzungla_pas/plan_dzungli.json) przesunięta o +940 st wzdłuż pasa (D-075, D-076, D-077, D-096). Układ pasa jak w lesie: u wzdłuż (ciągnie się od początku lasu), v w poprzek (v > 0 po prawej ręce idącego do bramy), y w górę. Generuje swiat/pustynia_pas/plan.py. Treść: B&C/Gra/Pustynia — plan krainy (propozycja).md.",
+ "wersja": 1,
+ "status": "propozycja",
+ "nazwa_robocza": "Sunpan Dunes (Piaski Pod Patelnią)",
+ "bieg": {
+  "walkspeed": 16,
+  "zrodlo": "src/ i default.project.json nie zmieniają Humanoid.WalkSpeed ani StarterPlayer.CharacterWalkSpeed (przeszukane 16.11.2026) → domyślne 16 st/s Roblox; wierzchowce ze Stajni mogą to kiedyś zmienić"
+ },
+ "pas": {
+  "szerokosc": 64,
+  "szerokosc_s": 4,
+  "kulisy": 24,
+  "kulisy_opis": "pas 24 st z każdej strony: wydmy-bezy, mesy-torty z warstw, kaktusy z miętowych kulek, palmy z kulistymi koronami przy oazie, ściany wąwozu jak tort; kolizja tylko na pierwszym rzędzie; niewidzialna ściana na |v| = 38; w dalekim tle pastelowa piramida schodkowa",
+  "u_od": 1254.0,
+  "u_do": 1680.0,
+  "przesuniecie_wzgledem_bagna_u": 1880,
+  "przesuniecie_wzgledem_dzungli_u": 940,
+  "u_tyl_opis": "u 2814: mur bramy do Pustyni Dżungli za plecami przybywającego (część Dżungli-pasa)",
+  "y": 0,
+  "teren": "płasko (y = 0); woda i solanka to tafle bez kolizji 0,2 nad gruntem (brodzi się), Trakt i mostki ≤ 0,45",
+  "sciezka": {
+   "szer": 8,
+   "pts": [
+    [
+     1278.96,
+     0.0
+    ],
+    [
+     1700.0,
+     0.0
+    ]
+   ],
+   "opis": "Karawanowy Trakt (Caravan Trail): jasnokremowa ubita ścieżka (wierzch 0,36–0,4) po osi pasa z obrzeżem z kamyków i koleinami wozów, w ruinach i w Kręgu z kamiennych płyt"
+  }
+ },
+ "swiat": {
+  "X0": 1100,
+  "Z0": -700,
+  "obrot_y": 0,
+  "wzor": "świat = (X0 + u; y; Z0 + v) — bez obrotu: idąc do bramy gracz idzie w +X świata, v > 0 to +Z (południe)",
+  "kontener": "Workspace/PustyniaPasSzkic",
+  "slonce": "słońce miejsca świeci z pn.-zach. świata (swiat/biom_las/PROJEKT.md rozdz. 2; ujęcie u11 miasteczka „na zachód, pod słońce”) → idąc na wschód gracz ma słońce za plecami, z lewej; fronty lokacji oświetlone",
+  "miasteczko": {
+   "srodek": [
+    0.0,
+    -696.0
+   ],
+   "zajete": [
+    -293,
+    392,
+    -954,
+    -442
+   ],
+   "opis": "Krzywe Miasteczko — pierwszy blok linii; oś pasa z = −700 to oś miasteczka"
+  },
+  "zajete_inne": [
+   {
+    "id": "baseplate",
+    "xz": [
+     -1024,
+     1024,
+     -1024,
+     1024
+    ],
+    "uwaga": "założone 2048 × 2048 wokół (0; 0) — README lasu: kończy się na z −1024; sprawdzić w Studio"
+   },
+   {
+    "id": "BiomLas (stary las v2)",
+    "xz": [
+     -700,
+     700,
+     -2700,
+     -1300
+    ]
+   },
+   {
+    "id": "TestWalki2 (arena walki v2)",
+    "xz": [
+     -76,
+     64,
+     190,
+     314
+    ]
+   },
+   {
+    "id": "TestWalki (stary prototyp)",
+    "xz": [
+     134,
+     246,
+     -52,
+     52
+    ]
+   }
+  ],
+  "polowa_szerokosci_z_tlem": 90,
+  "sasiad_dzungla": "Workspace/DzunglaPas: części do u 2846 (kulisy, tło, płyta, Dróżka do u 2842, mur bramy u 2812–2817); grupa ZapowiedzPustyni (u 2816–2846, niewidzialna ściana u 2845) do usunięcia przed budową Pustyni"
+ },
+ "przegrody": [
+  {
+   "id": "wejscie",
+   "nazwa": "Arrival Oasis",
+   "nazwa_robocza": "Oaza Przybycia",
+   "u_od": 1260.0,
+   "u_do": 1298.79,
+   "kolor": "8EE0D2",
+   "opis": "przybycie teleportem i z Dżungli przez bramę; tarcza przybycia z kafli, inkubator z Desert Egg na cokole z kafli, Kamień Powrotu z piaskowca, mała oaza z turkusowym stawem i palmami, namiot w pasy, karawana z wielbłądem-rekwizytem i skrzynkami owoców; strefa spokoju; tu startuje przelot",
+   "pod": [],
+   "strefy": []
+  },
+  {
+   "id": "kulnica",
+   "nazwa": "Rolling Dunes",
+   "nazwa_robocza": "Kulnica",
+   "u_od": 1308.71,
+   "u_do": 1361.6,
+   "kolor": "FFD79A",
+   "opis": "łagodne wydmy-bezy pod ścianami, kule piasku różnej wielkości, ślady toczenia, trzy kojce z niskich murków z cegieł jak herbatniki; Scarab Rollery",
+   "pod": [
+    {
+     "id": "pierwsze_kule",
+     "nazwa": "First Rollers",
+     "u_od": 1308.71,
+     "u_do": 1361.6
+    }
+   ],
+   "strefy": [
+    "sr1"
+   ]
+  },
+  {
+   "id": "wirowisko",
+   "nazwa": "Whirl Flats",
+   "nazwa_robocza": "Wirowisko",
+   "u_od": 1378.13,
+   "u_do": 1431.02,
+   "kolor": "FBD3DC",
+   "opis": "płaska jasna niecka solna z różowymi kryształami soli, kręgi wirów na ziemi, suche krzaczki-kulki; niskie rzędy kryształków 0,8 dzielą trzy kojce (przerwa 24 na środku); Sandwhirle",
+   "pod": [
+    {
+     "id": "rozowa_sol",
+     "nazwa": "Pink Salt",
+     "u_od": 1378.13,
+     "u_do": 1431.02
+    }
+   ],
+   "strefy": [
+    "sw1"
+   ]
+  },
+  {
+   "id": "wawoz",
+   "nazwa": "Cactus Canyon",
+   "nazwa_robocza": "Cierniowy Wąwóz",
+   "u_od": 1444.25,
+   "u_do": 1497.14,
+   "kolor": "F2B8A0",
+   "opis": "wąwóz ze ścianami jak warstwowy tort w kulisach, kaktusy-giganty z kulek pod ścianami, wiszący mostek z lin nad wąwozem, latawce; Thorntail Scorpiony (szybkie, mniej naraz)",
+   "pod": [
+    {
+     "id": "wrota_wawozu",
+     "nazwa": "Canyon Mouth",
+     "u_od": 1444.25,
+     "u_do": 1497.14
+    }
+   ],
+   "strefy": [
+    "ts1"
+   ]
+  },
+  {
+   "id": "ruiny",
+   "nazwa": "Sphinx Ruins",
+   "nazwa_robocza": "Leże Sfinksa",
+   "u_od": 1510.36,
+   "u_do": 1593.01,
+   "kolor": "F5D58E",
+   "opis": "ruiny świątyni: posadzka z mozaiką słońca, kolumny, połamane posągi kotów, Kapliczka Sfinksa pod lewą ścianą; jeden Sandstone Sphinx (rzadki)",
+   "pod": [],
+   "strefy": [
+    "t1"
+   ]
+  },
+  {
+   "id": "krag",
+   "nazwa": "Hourglass Ring",
+   "nazwa_robocza": "Krąg Klepsydry",
+   "u_od": 1606.23,
+   "u_do": 1680.0,
+   "kolor": "D9C6F0",
+   "opis": "okrągła arena z mozaiką tarczy zegara słonecznego, cztery obeliski z kryształami, Wielka Klepsydra ze złotym piaskiem z boku osi; Hourglass Guardian; za nim brama do Gór",
+   "pod": [],
+   "strefy": []
+  }
+ ],
+ "przejscia": [
+  {
+   "id": "kanal_oazy",
+   "nazwa": "Oasis Canal",
+   "nazwa_robocza": "Kanał Oazy",
+   "miedzy": [
+    "wejscie",
+    "kulnica"
+   ],
+   "u_od": 1298.79,
+   "u_do": 1308.71,
+   "otwarcie": [
+    -32.0,
+    32.0
+   ],
+   "wys_w_otwarciu": 1.6,
+   "wys_reszty": 0,
+   "blokuje": false,
+   "woda": [
+    1300.45,
+    1307.06
+   ],
+   "kladka": [
+    -6,
+    6
+   ],
+   "opis": "płytki turkusowy kanał oazy w poprzek pasa (woda bez kolizji, przejdzie się wszędzie) z brzegami z kafli, kładka z desek 12 szer. na osi"
+  },
+  {
+   "id": "solny_brod",
+   "nazwa": "Salt Ford",
+   "nazwa_robocza": "Solny Bród",
+   "miedzy": [
+    "kulnica",
+    "wirowisko"
+   ],
+   "u_od": 1361.6,
+   "u_do": 1378.13,
+   "otwarcie": [
+    -32.0,
+    32.0
+   ],
+   "wys_w_otwarciu": 1.6,
+   "wys_reszty": 0,
+   "blokuje": false,
+   "woda": [
+    1364.08,
+    1375.65
+   ],
+   "kladka": [
+    -6,
+    6
+   ],
+   "opis": "szersza różowa solanka (bez kolizji) z białą skorupą soli na brzegach, kryształy soli w kulisach; mostek z płyt piaskowca 12 z murkiem do 1,4"
+  },
+  {
+   "id": "skalny_luk",
+   "nazwa": "Rock Arch",
+   "nazwa_robocza": "Skalny Łuk",
+   "miedzy": [
+    "wirowisko",
+    "wawoz"
+   ],
+   "u_od": 1431.02,
+   "u_do": 1444.25,
+   "otwarcie": [
+    -14.86,
+    14.86
+   ],
+   "wys_w_otwarciu": 0,
+   "wys_reszty": 6,
+   "blokuje": false,
+   "opis": "ściany wąwozu jak warstwowy tort od obu ścian zwężają przejście do 32; nad Traktem łuk skalny (przęsło wyżej niż 12) — brama strefy"
+  },
+  {
+   "id": "schody_swiatyni",
+   "nazwa": "Temple Steps",
+   "nazwa_robocza": "Schody Świątyni",
+   "miedzy": [
+    "wawoz",
+    "ruiny"
+   ],
+   "u_od": 1497.14,
+   "u_do": 1510.36,
+   "otwarcie": [
+    -13.14,
+    13.14
+   ],
+   "wys_w_otwarciu": 0.4,
+   "wys_reszty": 9,
+   "blokuje": false,
+   "opis": "mur świątyni z bloków piaskowca 6–9 wys. od ścian, po murze pną się stopnie; przejście 28 z niskim progiem (0,4) i stelami z kocim znakiem (ostrzeżenie)"
+  },
+  {
+   "id": "brama_kotow",
+   "nazwa": "Cat Gate",
+   "nazwa_robocza": "Brama Kotów",
+   "miedzy": [
+    "ruiny",
+    "krag"
+   ],
+   "u_od": 1593.01,
+   "u_do": 1606.23,
+   "otwarcie": [
+    -13.14,
+    13.14
+   ],
+   "wys_w_otwarciu": 0,
+   "wys_reszty": 1.2,
+   "blokuje": false,
+   "posagi": [
+    [
+     3632,
+     -16
+    ],
+    [
+     3632,
+     16
+    ]
+   ],
+   "opis": "dwa posągi siedzących kotów (13) z kryształowymi oczami po bokach osi, reszta to niskie murki ≤ 1,2; widać Krąg"
+  }
+ ],
+ "miejsca": [
+  {
+   "id": "przybycie",
+   "nazwa": "Przybycie (teleport i wejście z Dżungli)",
+   "u": 1274.0,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1298.79,
+    0.0
+   ],
+   "opis": "punkt przybycia „pustynia” z planu Dżungli; twarzą wzdłuż pasa"
+  },
+  {
+   "id": "jajko",
+   "nazwa": "Stanowisko jajka (inkubator Pustyni, Desert Egg)",
+   "u": 1288.88,
+   "v": 20.0,
+   "y": 0,
+   "r": 6,
+   "e": true,
+   "opis": "to samo stanowisko co w lesie, Bagnie i Dżungli (podest 12 × 12 z punktem E) na cokole z kafli — Desert Egg zrobi agent petów (D-059, D-060)"
+  },
+  {
+   "id": "kamien_powrotu",
+   "nazwa": "Kamień Powrotu",
+   "u": 1268.0,
+   "v": -21.71,
+   "y": 0,
+   "r": 3,
+   "e": true,
+   "opis": "E → miasteczko (jak w lesie, Bagnie i Dżungli), tu z piaskowca"
+  },
+  {
+   "id": "brama_dzungli",
+   "nazwa": "Brama do Pustyni (Dżungla-pas)",
+   "u": 1254.0,
+   "v": 0.0,
+   "y": 0,
+   "otwarcie": [
+    -8.0,
+    8.0
+   ],
+   "e": false,
+   "opis": "mur ruin Dżungli za plecami przybywającego (Workspace/DzunglaPas/BramaPustyni) — Pustynia go nie buduje"
+  },
+  {
+   "id": "brama_gor",
+   "nazwa": "Gate to the Peaks",
+   "nazwa_robocza": "Brama do Gór",
+   "u": 1674.0,
+   "v": 0.0,
+   "y": 0,
+   "otwarcie": [
+    -8.0,
+    8.0
+   ],
+   "e": false,
+   "opis": "mur z piaskowca przez cały pas, łuk z wrotami 16 szer., zamek i kłódka Gór; zamknięte dla gracza, póki nie pokona Hourglass Guardiana"
+  },
+  {
+   "id": "odrodzenie",
+   "nazwa": "Odrodzenie po przegranej",
+   "u": 1274.0,
+   "v": 0.0,
+   "y": 0,
+   "opis": "jak w lesie, Bagnie i Dżungli: na razie walka wraca gracza w miejsce startu walki"
+  }
+ ],
+ "strefy_spokoju": [
+  {
+   "id": "wejscie",
+   "u": [
+    1256.0,
+    1298.79
+   ],
+   "v": [
+    -32.0,
+    32.0
+   ],
+   "opis": "cała Oaza Przybycia"
+  },
+  {
+   "id": "przedbramie",
+   "u": [
+    1657.47,
+    1680.0
+   ],
+   "v": [
+    -32.0,
+    32.0
+   ],
+   "opis": "za Kręgiem Klepsydry, przed bramą do Gór"
+  }
+ ],
+ "punkty_orientacyjne": [
+  {
+   "id": "kapliczka_sfinksa",
+   "nazwa": "Sphinx Shrine",
+   "nazwa_robocza": "Kapliczka Sfinksa",
+   "u": 1576.48,
+   "v": -26.86,
+   "r": 7,
+   "wys": 17,
+   "opis": "kapliczka z piaskowca z kocimi uszami na szczycie, ciemne wejście z jarzącym się znakiem słońca, cokół — dom Sandstone Sphinxa"
+  },
+  {
+   "id": "kot_lewy",
+   "nazwa": "Posąg Kota (lewy)",
+   "u": 1599.62,
+   "v": -14.86,
+   "r": 2.5,
+   "wys": 13
+  },
+  {
+   "id": "kot_prawy",
+   "nazwa": "Posąg Kota (prawy)",
+   "u": 1599.62,
+   "v": 14.86,
+   "r": 2.5,
+   "wys": 13
+  },
+  {
+   "id": "wielka_klepsydra",
+   "nazwa": "Great Hourglass",
+   "nazwa_robocza": "Wielka Klepsydra",
+   "u": 1657.47,
+   "v": 24.29,
+   "r": 9,
+   "wys": 34,
+   "opis": "olbrzymia klepsydra na schodkowym cokole (ok. 34): dwie bańki w turkusowej oprawie, złoty sypiący się piasek — cel widoczny wzdłuż całej Pustyni; stoi z boku osi (środek areny to plac walki Strażnika)"
+  }
+ ],
+ "tlo_punkty": [
+  {
+   "id": "piramida",
+   "nazwa": "Pastel Pyramid",
+   "nazwa_robocza": "Pastelowa Piramida",
+   "u": 1465.74,
+   "v": -58.0,
+   "wys": 48,
+   "bok": 32,
+   "opis": "pastelowa piramida schodkowa w głębi lewych kulis — główny punkt orientacyjny krainy; stoi w odcinku, który przycinarka zostawia (pierwszy kojec wąwozu); mieści się w |v| ≤ 90 (dalej części pasa stać nie mogą), dlatego ma bok 32 i wys. 48, a nie 70"
+  }
+ ],
+ "zasady": {
+  "walke_zaczyna": "gracz: podpowiedź E w promieniu 8 (na telefonie przycisk); potwór nigdy nie atakuje sam",
+  "smycz": 10,
+  "odstep_min": 25,
+  "blokada_domu": 12,
+  "dom_od_wezlow": [
+   9.9,
+   20
+  ],
+  "plac_walki_r": 9.9,
+  "skracanie": "czas = baza / (1 + 0,15 × (gracze w strefie − 1)), najmniej 10 s",
+  "skalowanie": "naraz to liczba przy ok. 8 graczach; mniej graczy → mniej (najmniej połowa), więcej → do max",
+  "predkosc": {
+   "Scarab Roller": 6,
+   "Sandwhirl": 7,
+   "Thorntail Scorpion": 9,
+   "Sandstone Sphinx": 4
+  },
+  "pojemnosc": "max ≤ obwód trasy / 25; wataha liczy się jako jeden odcinek (miejsca − 1) × odstęp w grupie + 25",
+  "zmiany_wzgledem_lasu_v2": "domy 12–20 od węzłów zamiast 35–50 i blokada domu 12 zamiast 18 (pas ma 72 szer., domy stoją pod ścianą na |v| = 34); trasa = pętla 8 węzłów w kojcu; odrodzenie krótsze (slime 12, muchomornik 15, wilk 18 s) — żeby gracz nie czekał"
+ },
+ "rozmiary": {
+  "Scarab Roller": {
+   "wys": 3.5,
+   "dl": 4.0
+  },
+  "Sandwhirl": {
+   "wys": 6.0,
+   "szer": 3.4
+  },
+  "Thorntail Scorpion": {
+   "wys": 3.0,
+   "dl": 6.5
+  },
+  "Sandstone Sphinx": {
+   "wys": 7.0,
+   "dl": 6.0
+  },
+  "Hourglass Guardian": {
+   "wys": 11.0,
+   "szer": 8.0
+  }
+ },
+ "rozmiary_zrodlo": "plan krainy (rozdz. 3) — SZACUNEK; modeli i danych aktorów jeszcze nie ma",
+ "potwory_opis": {
+  "Scarab Roller": {
+   "klasa": "Wojownik",
+   "ranga": "zwykły",
+   "przegroda": "kulnica",
+   "wys": 3.5,
+   "dl": 4.0,
+   "model": "scarab_roller",
+   "nazwa_robocza": "Skarabeusz Kulacz",
+   "ksztalt": "okrągły żuk w lśniącym pancerzu z dwóch połówek jak skorupka cukierka, czułki z kulkami, pcha kulę piasku wielkości siebie z wbitymi kwiatkami",
+   "kolor": "karmel z turkusowym połyskiem, kula piasku FFE3B3, kwiatki różowe i żółte",
+   "walka": "uparty i twardy: najwyższy pancerz wśród zwykłych potworów; `miazdzacy_cios` (tocząca się kula) i `kamienna_skora`; rzadko unika",
+   "dom": "nora w piasku pod ścianą ze stosem kul piasku",
+   "predkosc": 6,
+   "odrodzenie_s": 12
+  },
+  "Sandwhirl": {
+   "klasa": "Mag",
+   "ranga": "zwykły",
+   "przegroda": "wirowisko",
+   "wys": 6.0,
+   "szer": 3.4,
+   "model": "sandwhirl",
+   "nazwa_robocza": "Piaskowir",
+   "ksztalt": "wirujący słup jasnego piasku jak lody z rożka: szerszy u góry, czubek jak bita śmietana, duże wesołe oczy, ręce z pyłu, w środku krążą kryształki soli",
+   "kolor": "piasek FFE3B3 / FFF1D6, kryształki różowe i turkusowe",
+   "walka": "psotny czarodziej: `kula_ognia` (rozgrzane szkło, podpala) i `bariera`; wysoka odporność na magię, kruchy",
+   "dom": "płaski krąg wiru na solnej niecce z kryształkami soli",
+   "predkosc": 7,
+   "odrodzenie_s": 15
+  },
+  "Thorntail Scorpion": {
+   "klasa": "Zwiadowca",
+   "ranga": "zwykły",
+   "przegroda": "wawoz",
+   "wys": 3.0,
+   "dl": 6.5,
+   "model": "thorntail_scorpion",
+   "nazwa_robocza": "Skorpion Cierniogon",
+   "ksztalt": "pulchny skorpion, ogon to łańcuszek kulek jak kaktus z różowym kwiatkiem na końcu, szczypce jak rękawice bokserskie, sześć nóżek",
+   "kolor": "mięta 7FD8A6 i róż, kwiatek FF8FC0",
+   "walka": "szybki zawadiaka: często unika, `zatruta_strzala` (kwiatek na ogonie) i `ogluszajace_uderzenie` (szczypce)",
+   "dom": "nora pod płaską skałą-plackiem z kaktusem-kulką",
+   "predkosc": 9,
+   "odrodzenie_s": 18
+  },
+  "Sandstone Sphinx": {
+   "klasa": "Wojownik",
+   "ranga": "rzadki",
+   "przegroda": "ruiny",
+   "wys": 7.0,
+   "dl": 6.0,
+   "model": "sandstone_sphinx",
+   "nazwa_robocza": "Kamienny Sfinks",
+   "ksztalt": "posąg siedzącego kota-sfinksa z piaskowca, nakrycie głowy w pasy jak cukierek, oczy z jarzących się kryształów, świecące pęknięcia",
+   "kolor": "piaskowiec miodowy F5C26B, pasy złoto FFD24A i turkus 2EC4B6",
+   "walka": "dostojny i powolny: pierwszą turę stoi jako posąg, `uderzenie_z_gory` i `skupienie` (następny cios krytyczny)",
+   "dom": "Kapliczka Sfinksa pod lewą ścianą (cokół, na którym siedzi jako posąg)",
+   "predkosc": 4,
+   "odrodzenie_s": 150
+  },
+  "Hourglass Guardian": {
+   "klasa": "strażnik (dwie fazy klepsydry: twarda skóra / mocne ciosy)",
+   "ranga": "strażnik",
+   "przegroda": "krag",
+   "wys": 11.0,
+   "szer": 8.0,
+   "model": "hourglass_guardian",
+   "nazwa_robocza": "Strażnik Klepsydry",
+   "ksztalt": "okrągły golem z kulistych głazów jak makaroniki, w piersi wielka klepsydra ze złotym piaskiem w turkusowej oprawie, słoneczna korona z promieni, dłonie płaskie jak łopatki",
+   "kolor": "ochra F5C26B, koral F2A08F, lila C9B3E6, złoto FFD24A, turkus 2EC4B6",
+   "walka": "co 4 tury przekręca klepsydrę: „piasek w górze” — `kamienna_skora`; „piasek w dole” — `miazdzacy_cios` i `kula_ognia` (Słoneczny promień)",
+   "dom": "Krąg Klepsydry: tarcza zegara słonecznego z czterema obeliskami",
+   "predkosc": 0,
+   "odrodzenie_s": 120
+  }
+ },
+ "nacisk": "pancerz i upał: przeciwnicy w twardych skorupach i ciosy podpalające — opłaca się Kondycja i Inteligencja, a kuźnia daje broń z pasywkami (podpalenie, trucizna), które ranią obok pancerza (D-069: Sandwhirl ma wysoką odporność na magię, więc Mag nie ma tu samych łatwych walk)",
+ "strefy": [
+  {
+   "id": "sr1",
+   "podbiom": "kulnica",
+   "pod": "pierwsze_kule",
+   "potwor": "Scarab Roller",
+   "klasa": "Wojownik",
+   "wariant": null,
+   "model": "scarab_roller",
+   "poziomy": [
+    45,
+    51
+   ],
+   "poziomy_rowny": [
+    35,
+    38
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 3,
+   "max": 4,
+   "srodek": [
+    1335.16,
+    0.0
+   ],
+   "r": 28,
+   "y": 0,
+   "pole": [
+    1312.02,
+    1358.3,
+    -30.29,
+    30.29
+   ],
+   "dom": {
+    "opis": "nora w piasku pod ścianą ze stosem kul piasku",
+    "pts": [
+     [
+      1330.2,
+      -30.29
+     ],
+     [
+      1340.12,
+      30.29
+     ]
+    ]
+   },
+   "trasa": [
+    [
+     1350.03,
+     0.0
+    ],
+    [
+     1348.63,
+     16.14
+    ],
+    [
+     1335.16,
+     20.0
+    ],
+    [
+     1321.69,
+     16.14
+    ],
+    [
+     1320.28,
+     0.0
+    ],
+    [
+     1321.69,
+     -16.14
+    ],
+    [
+     1335.16,
+     -20.0
+    ],
+    [
+     1348.63,
+     -16.14
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "odrodzenie_s": 12,
+   "zachowanie": "pcha kulę piasku po pętli, przystaje i poprawia ją łapką; odwraca się do gracza w promieniu 18",
+   "grupa": null,
+   "obwod": 120.9,
+   "pojemnosc": 4,
+   "scalone_z": [
+    "sr1",
+    "sr2",
+    "sr3"
+   ]
+  },
+  {
+   "id": "sw1",
+   "podbiom": "wirowisko",
+   "pod": "rozowa_sol",
+   "potwor": "Sandwhirl",
+   "klasa": "Mag",
+   "wariant": null,
+   "model": "sandwhirl",
+   "poziomy": [
+    51,
+    57
+   ],
+   "poziomy_rowny": [
+    38,
+    41
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 3,
+   "max": 4,
+   "srodek": [
+    1404.58,
+    0.0
+   ],
+   "r": 28,
+   "y": 0,
+   "pole": [
+    1381.44,
+    1427.72,
+    -30.29,
+    30.29
+   ],
+   "dom": {
+    "opis": "płaski krąg wiru na solnej niecce z kryształkami soli",
+    "pts": [
+     [
+      1399.62,
+      -30.29
+     ],
+     [
+      1409.54,
+      30.29
+     ]
+    ]
+   },
+   "trasa": [
+    [
+     1419.45,
+     0.0
+    ],
+    [
+     1418.05,
+     16.14
+    ],
+    [
+     1404.58,
+     20.0
+    ],
+    [
+     1391.11,
+     16.14
+    ],
+    [
+     1389.7,
+     0.0
+    ],
+    [
+     1391.11,
+     -16.14
+    ],
+    [
+     1404.58,
+     -20.0
+    ],
+    [
+     1418.05,
+     -16.14
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "odrodzenie_s": 15,
+   "zachowanie": "sunie po solnej niecce przechylony w stronę ruchu, zostawia smugę piasku, przystaje i wiruje",
+   "grupa": null,
+   "obwod": 120.9,
+   "pojemnosc": 4,
+   "scalone_z": [
+    "sw1",
+    "sw2",
+    "sw3"
+   ]
+  },
+  {
+   "id": "ts1",
+   "podbiom": "wawoz",
+   "pod": "wrota_wawozu",
+   "potwor": "Thorntail Scorpion",
+   "klasa": "Zwiadowca",
+   "wariant": null,
+   "model": "thorntail_scorpion",
+   "poziomy": [
+    57,
+    63
+   ],
+   "poziomy_rowny": [
+    41,
+    43
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 3,
+   "max": 4,
+   "srodek": [
+    1470.69,
+    0.0
+   ],
+   "r": 28,
+   "y": 0,
+   "pole": [
+    1447.55,
+    1493.83,
+    -30.29,
+    30.29
+   ],
+   "dom": {
+    "opis": "nora pod płaską skałą-plackiem z kaktusem-kulką",
+    "pts": [
+     [
+      1465.74,
+      -30.29
+     ],
+     [
+      1475.65,
+      30.29
+     ]
+    ]
+   },
+   "trasa": [
+    [
+     1485.57,
+     0.0
+    ],
+    [
+     1484.17,
+     16.14
+    ],
+    [
+     1470.69,
+     20.0
+    ],
+    [
+     1457.22,
+     16.14
+    ],
+    [
+     1455.82,
+     0.0
+    ],
+    [
+     1457.22,
+     -16.14
+    ],
+    [
+     1470.69,
+     -20.0
+    ],
+    [
+     1484.17,
+     -16.14
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "odrodzenie_s": 18,
+   "zachowanie": "biega szybko po wąwozie, przystaje i kłapie szczypcami, kołysze ogonem",
+   "grupa": null,
+   "obwod": 120.9,
+   "pojemnosc": 4,
+   "scalone_z": [
+    "ts1",
+    "ts2",
+    "ts3"
+   ]
+  },
+  {
+   "id": "t1",
+   "podbiom": "ruiny",
+   "pod": null,
+   "potwor": "Sandstone Sphinx",
+   "klasa": "Wojownik",
+   "wariant": null,
+   "model": "sandstone_sphinx",
+   "poziomy": [
+    64,
+    64
+   ],
+   "poziomy_rowny": [
+    43,
+    43
+   ],
+   "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+   "naraz": 1,
+   "max": 1,
+   "srodek": [
+    1551.69,
+    0.0
+   ],
+   "r": 29,
+   "y": 0,
+   "pole": [
+    1513.67,
+    1589.7,
+    -30.29,
+    30.29
+   ],
+   "dom": {
+    "opis": "Kapliczka Sfinksa pod lewą ścianą (cokół, na którym siedzi jako posąg)",
+    "pts": [
+     [
+      1556.64,
+      -30.29
+     ]
+    ]
+   },
+   "trasa": [
+    [
+     1571.52,
+     0.0
+    ],
+    [
+     1561.52,
+     14.86
+    ],
+    [
+     1541.85,
+     14.86
+    ],
+    [
+     1531.85,
+     0.0
+    ],
+    [
+     1541.85,
+     -14.86
+    ],
+    [
+     1561.52,
+     -14.86
+    ]
+   ],
+   "liczba_wezlow": 6,
+   "odrodzenie_s": 150,
+   "zachowanie": "siedzi jak posąg na cokole, co jakiś czas przeciąga się i obchodzi ruiny ciężkim kocim krokiem; przy graczu w promieniu 25 mruga kryształowym okiem",
+   "grupa": null,
+   "obwod": 111.0,
+   "pojemnosc": 4,
+   "odrodzenie_stale": true,
+   "uwaga": "rzadki: jeden naraz, stałe odrodzenie (jak Leśny Troll, Ropucha, Pancernik)"
+  }
+ ],
+ "straznik": {
+  "potwor": "Hourglass Guardian",
+  "klasa": "strażnik (dwie fazy klepsydry: twarda skóra / mocne ciosy)",
+  "model": "hourglass_guardian",
+  "poziom": 65,
+  "poziom_rowny": 44,
+  "poziomy_status": "propozycja: `poziomy` = 45–65 rosnąco przez przegrody (B&C/Gra/Pustynia — plan krainy (propozycja).md; gra i tak nadpisuje poziomy swoimi), `poziomy_rowny` = tempo równe z swiat/biomy/PLAN_BIOMOW.md (Pustynia 35–44)",
+  "miejsce": [
+   1629.37,
+   0.0
+  ],
+  "y": 0.3,
+  "yaw_swiat": 1.5708,
+  "patrzy": "w stronę wejścia (−u, czyli −X świata)",
+  "arena": {
+   "srodek": [
+    1634.33,
+    0.0
+   ],
+   "r": 26,
+   "opis": "okrągła posadzka r 27 (wierzch 0,3) z mozaiką tarczy zegara słonecznego, cztery obeliski z kryształami na r 26, Wielka Klepsydra w (3728; 27), z boku osi"
+  },
+  "odrodzenie_s": 120,
+  "odrodzenie_stale": true,
+  "tryb": "do decyzji: wspólny dla serwera albo osobny dla gracza (jak w Bagnie i Dżungli)",
+  "ryk": {
+   "klip": "ryk",
+   "dl_s": 2.0,
+   "zrodlo": "model jeszcze nie istnieje — w przelocie przekręca klepsydrę i ryczy (2,0 s)"
+  },
+  "otwiera": "brama_gor (osobno dla gracza)"
+ },
+ "przelot_kamery": {
+  "kiedy": "pierwsze wejście gracza do Pustyni (D-077); flaga na gracza; przy kolejnych wejściach brak",
+  "czas_s": 10.17,
+  "punkty": [
+   {
+    "t": 0.0,
+    "poz": [
+     1266.0,
+     0.0,
+     26
+    ],
+    "patrz": [
+     1303.75,
+     0.0,
+     4
+    ],
+    "pokazuje": "start nad plecami gracza, przed bramą Dżungli"
+   },
+   {
+    "t": 0.83,
+    "poz": [
+     1298.79,
+     11.43,
+     28
+    ],
+    "patrz": [
+     1361.6,
+     0.0,
+     2
+    ],
+    "pokazuje": "Oaza Przybycia: inkubator, staw, Kanał Oazy"
+   },
+   {
+    "t": 1.87,
+    "poz": [
+     1361.6,
+     -14.86,
+     25
+    ],
+    "patrz": [
+     1361.6,
+     0.0,
+     2
+    ],
+    "pokazuje": "Rolling Dunes i Balon Karawany"
+   },
+   {
+    "t": 2.98,
+    "poz": [
+     1388.05,
+     9.71,
+     25
+    ],
+    "patrz": [
+     1431.02,
+     0.0,
+     3
+    ],
+    "pokazuje": "Solny Bród i Whirl Flats z Iglicą Soli"
+   },
+   {
+    "t": 4.22,
+    "poz": [
+     1431.02,
+     -11.43,
+     23
+    ],
+    "patrz": [
+     1497.14,
+     0.0,
+     3
+    ],
+    "pokazuje": "Skalny Łuk i Cactus Canyon"
+   },
+   {
+    "t": 5.61,
+    "poz": [
+     1497.14,
+     9.71,
+     21
+    ],
+    "patrz": [
+     1551.69,
+     -6.0,
+     6
+    ],
+    "pokazuje": "Schody Świątyni i Sphinx Ruins"
+   },
+   {
+    "t": 6.65,
+    "poz": [
+     1589.7,
+     0.0,
+     14
+    ],
+    "patrz": [
+     1629.37,
+     0.0,
+     8
+    ],
+    "pokazuje": "Brama Kotów, kamera zniża się"
+   },
+   {
+    "t": 7.27,
+    "poz": [
+     1607.88,
+     0.0,
+     11
+    ],
+    "patrz": [
+     1629.37,
+     0.0,
+     7
+    ],
+    "pokazuje": "Hourglass Guardian w kadrze — zatrzymanie"
+   },
+   {
+    "t": 10.17,
+    "poz": [
+     1607.88,
+     0.0,
+     11
+    ],
+    "patrz": [
+     1629.37,
+     0.0,
+     7
+    ],
+    "pokazuje": "Strażnik przekręca klepsydrę i ryczy, potem cięcie do gracza"
+   }
+  ],
+  "ryk_od_s": 7.47,
+  "zatrzymanie_od_s": 7.27,
+  "potem": "zaciemnienie 0,5 s i powrót kamery za plecy gracza w punkcie przybycia",
+  "ruch": "krzywa Catmull-Rom jak w lesie (swiat/biom_las/pas/sprawdz_plan.krzywa_kamery)",
+  "streaming": "przed startem serwer prosi o wczytanie okolic u = 1362, 1431, 1507, 1629",
+  "streaming_u": [
+   1362,
+   1431,
+   1507,
+   1629
+  ]
+ },
+ "punkty_przybycia": [
+  {
+   "id": "miasteczko",
+   "nazwa": "Krzywe Miasteczko",
+   "swiat_xz": [
+    -63.6,
+    -771.5
+   ],
+   "opis": "jak dziś: 18 st od środka Bramy Miejskiej w stronę rynku (liczy teleport.py w Studio; liczba przybliżona)",
+   "od_poczatku": true
+  },
+  {
+   "id": "pustynia",
+   "nazwa": "Pustynia — Arrival Oasis",
+   "u": 1274.0,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1298.79,
+    0.0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pokonaniu Węża Stu Lian (jak w planie Dżungli)"
+  },
+  {
+   "id": "pustynia_arena",
+   "nazwa": "Pustynia — przed Kręgiem Klepsydry (opcja)",
+   "u": 1599.62,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1629.37,
+    0.0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pierwszym dojściu do Kręgu — wybór do decyzji"
+  },
+  {
+   "id": "gory",
+   "nazwa": "Góry — przybycie",
+   "u": 1694.0,
+   "v": 0.0,
+   "y": 0,
+   "patrz": [
+    1740.0,
+    0.0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pokonaniu Hourglass Guardiana"
+  }
+ ],
+ "czas": {
+  "cel_min": 120,
+  "pasmo_min": [
+   90,
+   150
+  ],
+  "cel_rowny_min": 120,
+  "status": "propozycja: ok. 2 h dla gracza, który kuje (plan krainy, tempo D-280); liczba walk to szacunek do przeliczenia w kalkulatorze ekonomii",
+  "zalozenia": {
+   "walka_s": {
+    "Scarab Roller": 24,
+    "Sandwhirl": 20,
+    "Thorntail Scorpion": 22,
+    "Sandstone Sphinx": 32,
+    "Hourglass Guardian": 40
+   },
+   "walka_s_zrodlo": "SZACUNEK: potwory Pustyni nie mają jeszcze modeli ani danych walki; wzięte z Dżungli (Zwijogon 19, Gębokwiat 18, Kokosowy Siłacz 23, Pancernik 28, Wąż 34) z poprawką na pancerz i fazy",
+   "narzut_walki_s": 7,
+   "dojscie_s": 2,
+   "pominieta_walka_s": 2,
+   "przelot_s": 13.4,
+   "jajko_s": 45,
+   "trening_i_decyzje_s": 1200,
+   "trening_opis": "jak w Dżungli (600 s na 60 min), przeskalowane do 120 min"
+  },
+  "walki_plan": {
+   "kulnica": 62,
+   "wirowisko": 64,
+   "wawoz": 62,
+   "ruiny": 6,
+   "arena": 8
+  },
+  "walki_plan_rowny": {
+   "kulnica": 62,
+   "wirowisko": 64,
+   "wawoz": 62,
+   "ruiny": 6,
+   "arena": 8
+  },
+  "walki_zrodlo": "SZACUNEK z czasu 2 h (plan krainy) — do przeliczenia, gdy ruszy liczenie ekonomii z D-280"
+ },
+ "gatunek_przegrody": {
+  "kulnica": "Scarab Roller",
+  "wirowisko": "Sandwhirl",
+  "wawoz": "Thorntail Scorpion",
+  "ruiny": "Sandstone Sphinx",
+  "arena": "Hourglass Guardian"
+ },
+ "teksty": {
+  "baner": "SUNPAN DUNES",
+  "wejscie": "Defeat the Jungle Guardian to enter",
+  "brama": "Defeat the Hourglass Guardian to open"
+ },
+ "budzet_czesci": {
+  "cel": 9000,
+  "limit": 12000,
+  "porownanie": "Dżungla-pas 9305, Bagno-pas 9017, las-pas 8601"
+ },
+ "kolejne_biomy": [
+  {
+   "id": "gory",
+   "nazwa": "Góry z tundrą",
+   "u_od": 1680.0,
+   "u_do": 2100.0,
+   "swiat_x": [
+    2780.0,
+    3200.0
+   ],
+   "przybycie_u": 1694.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  },
+  {
+   "id": "lodowiec",
+   "nazwa": "Lodowiec",
+   "u_od": 2100.0,
+   "u_do": 2520.0,
+   "swiat_x": [
+    3200.0,
+    3620.0
+   ],
+   "przybycie_u": 2114.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  },
+  {
+   "id": "wulkan",
+   "nazwa": "Wulkaniczny",
+   "u_od": 2520.0,
+   "u_do": 2940.0,
+   "swiat_x": [
+    3620.0,
+    4040.0
+   ],
+   "przybycie_u": 2534.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  },
+  {
+   "id": "krysztal",
+   "nazwa": "Kryształowy",
+   "u_od": 2940.0,
+   "u_do": 3360.0,
+   "swiat_x": [
+    4040.0,
+    4460.0
+   ],
+   "przybycie_u": 2954.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  }
+ ],
+ "wymiary": {
+  "decyzja": "D-096 (Karol, 17.11.2026)",
+  "zrodlo": "swiat/biomy/wymiary_pasa.json",
+  "projekt": "swiat/pustynia_pas/plan_pustyni.json",
+  "dlugosc_s": 25,
+  "szerokosc_s": 4,
+  "bieg_st_s": 16,
+  "wspolczynnik_wzdluz": 0.8264,
+  "wspolczynnik_w_poprzek": 0.8571,
+  "rdzen_v_st": 8.0,
+  "zostawione_odcinki_u": [
+   [
+    2814.0,
+    2864.0
+   ],
+   [
+    2884.0,
+    2960.0
+   ],
+   [
+    3088.0,
+    3172.0
+   ],
+   [
+    3300.0,
+    3380.0
+   ],
+   [
+    3508.0,
+    3642.0
+   ],
+   [
+    3668.0,
+    3736.0
+   ],
+   [
+    3742.0,
+    3786.0
+   ]
+  ],
+  "uwagi": [
+   "dalsze biomy bez map: po 420 st każdy, pierwszy (gory) od u 1680.0",
+   "sr1: max 5 → 4 (pętla 120.9 st)",
+   "sw1: max 5 → 4 (pętla 120.9 st)",
+   "przelot: tor 851 → 367 st, lot 10.5 → 7.3 s, całość 10.2 s",
+   "zasady: plac walki r 9.9, domy 9.9–20 st od węzłów (ściśnięcie 0.826)",
+   "drobiazgi przy placach walki, otwarciach i pętlach: odsunięte 8, usunięte 0 (0 brył)"
+  ],
+  "przybycie_do_bramy_st": 400.0
+ }
+}

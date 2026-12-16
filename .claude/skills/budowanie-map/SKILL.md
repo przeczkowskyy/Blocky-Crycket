@@ -108,6 +108,18 @@ Lista kontrolna przed oddaniem: landmark widać z wejścia do strefy · ścieżk
 bryły kulis nie są tym samym wariantem · zagrody mają grubą krawędź i obrzeże z przerwami · pole walki czyste ·
 budżet strefy dotrzymany · `sprawdz.py` 0 błędów.
 
+## 6. Lekcje z budowy w Studio (Pustynia, 16.12.2026)
+
+- **Pastele z podglądu bieleją w grze.** Oświetlenie miejsca mocno rozjaśnia kolory. Przyjęte krainy mają medianę
+  nasycenia ok. 0,6 i jasności ok. 0,75; projekt z 0,37 i 0,96 wyszedł prawie biały. Na końcu generatora puść
+  `generuj.kolor_pod_swiatlo` (żółcie słabiej, bo przyciemnione robią się musztardowe) i porównaj zrzut ze Studio.
+- **Ścieżka po przycięciu ma schodki**, gdy przesuwa się tylko środek odcinka. Wpisz nazwy jej części w `wstegi`
+  (`swiat/biomy/wymiary_pasa.json`), trzymaj stałą szerokość i prowadź ścieżkę w osi na brzegach cięć.
+- **Bez dalekiego tła pas wygląda jak makieta na stole.** Wzór: `swiat/pustynia_pas/tlo.py` (ok. 420 części, trzy plany,
+  zapowiedź następnej krainy za bramą). Góry za bramą dają cel na końcu ścieżki.
+- **Nie stawiaj mapy pod nazwą, której szuka serwer poprzedniej krainy** (`nastepny.mapa`), dopóki nie ma potworów:
+  brama sama się na nią otworzy.
+
 ## Źródła
 
 - Roblox Creator Hub — Environmental art: greybox (szerokości przejść ≥ 10 st, znaczniki orientacji kolorem, test awatarem):

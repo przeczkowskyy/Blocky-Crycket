@@ -177,7 +177,26 @@ def osiowa(c):
     return bool(np.all((A < 1e-3) | (A > 1 - 1e-3)))
 
 
-def czesci_krotkie(d, P, pomin_grupy):
+def wstega_krotka(c, P):
+    """Odcinek ścieżki (blok leżący, długi wzdłuż własnej osi Z, obrócony tylko wokół pionu): oba końce jadą na swoje
+    miejsca w krótkiej mapie, a z nich liczone są środek, kąt i długość — sąsiednie odcinki dalej się stykają.
+    (Samo przesunięcie środka zostawia dawny kąt i brzeg ścieżki wychodzi schodkami.) None = kąt inny niż pion."""
+    R = macierz(c[5], c[6], c[7])
+    if abs(R[1, 2]) > 1e-3:
+        return None
+    du, dv = R[0, 2] * c[10] / 2.0, R[2, 2] * c[10] / 2.0
+    u, v = c[2] - X0, c[4] - Z0
+    (a1, b1), (a2, b2) = ((P.T(u + k * du), P.g(v + k * dv)) for k in (-1.0, 1.0))
+    dl = math.hypot(a2 - a1, b2 - b1)
+    if dl < 0.3:
+        return None
+    n = list(c)
+    n[2], n[4], n[10] = round(X0 + (a1 + a2) / 2.0, 3), round(Z0 + (b1 + b2) / 2.0, 3), round(dl, 3)
+    n[5], n[6], n[7] = 0.0, round(math.atan2(a2 - a1, b2 - b1), 4), 0.0
+    return n
+
+
+def czesci_krotkie(d, P, pomin_grupy, wstegi=()):
     """Nowa lista części: przesunięte, przycięte albo odrzucone. → (dane, liczniki)."""
     wyn = copy.deepcopy(d)
     grupy = d["grupy"]
@@ -216,6 +235,11 @@ def czesci_krotkie(d, P, pomin_grupy):
                 odrzucone += 1
                 continue
             n[2] = X0 + P.T(u)
+        if c[14] in wstegi:
+            w = wstega_krotka(c, P)
+            if w:
+                nowe.append(w)
+                continue
         if hv > 12 and ax:
             v1, v2 = v - hv, v + hv
             m1, m2 = P.g(v1), P.g(v2)
@@ -673,7 +697,7 @@ def wszystko(W=None, styl=True):
         d = _json(b["czesci"])
         zn = _json(b["znaczniki"])
         pl, uw = plan_krotki(plan, P, b, W)
-        cz, licz = czesci_krotkie(d, P, b.get("pomin_grupy", []))
+        cz, licz = czesci_krotkie(d, P, b.get("pomin_grupy", []), tuple(b.get("wstegi", ())))
         licz["odsuniete"], licz["usuniete_rzeczy"], licz["usuniete_bryly"] = popraw_rzeczy(cz, pl, P, b)
         licz["po"] = len(cz["czesci"])
         uw.append("drobiazgi przy placach walki, otwarciach i pętlach: odsunięte %d, usunięte %d (%d brył)"
@@ -681,7 +705,9 @@ def wszystko(W=None, styl=True):
         pl["wymiary"]["uwagi"] = uw
         z = znaczniki_krotkie(zn, P, b, W, pl, cz)
         rap_stylu = rap_candy = None
-        if styl:                                         # D-171: tekstury i kontur low poly na gotowej krótkiej mapie
+        # 16.12.2026 (Paweł, Pustynia): kraina z „styl_wlasny” ma kolory Candy Sky już w projekcie — bez stylu low poly
+        # i bez przemalowania styl_candy (te pliki nie mają jej wpisu)
+        if styl and not b.get("styl_wlasny"):            # D-171: tekstury i kontur low poly na gotowej krótkiej mapie
             from swiat.biomy import styl_lowpoly as SL
             from swiat.biomy import styl_candy as SC
             ZA_s, Z_s, plac_s = zasady_planu(pl)

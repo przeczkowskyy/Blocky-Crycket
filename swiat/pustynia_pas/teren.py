@@ -202,8 +202,8 @@ def posadzka_ruin(s, K, st):
 
 
 def trakt(s, K, Z):
-    """Karawanowy Trakt: jasnokremowa ubita ścieżka po osi (v_sciezki) odcinkami ok. 10–13 st, każdy lekko skręcony i na
-    przemian 0,36 / 0,38, z kolizją; pod nią szersze, ciemniejsze obrzeże (rysuje brzeg — jasny Trakt na jasnym piasku
+    """Karawanowy Trakt: jasnokremowa ubita ścieżka po osi (v_sciezki) odcinkami ok. 7,5–9 st, na przemian
+    0,36 / 0,38, z kolizją; pod nią szersze, ciemniejsze obrzeże (rysuje brzeg — jasny Trakt na jasnym piasku
     musi mieć kontur); dwie koleiny wozów; od Schodów Świątyni płyty piaskowca z turkusowymi wstawkami. Nad taflami
     mostki (Przejscia/Mostki): kaflowy nad Kanałem Oazy, z desek z cukierkowymi słupkami nad solanką. Zwraca liczbę
     odcinków."""
@@ -215,14 +215,15 @@ def trakt(s, K, Z):
             pts = [a]
             u = a
             while u < b - 1e-6:
-                u = min(b, u + rnd.uniform(10.0, 13.0))
+                u = min(b, u + rnd.uniform(7.5, 9.0))
                 if b - u < 4.0:
                     u = b
                 pts.append(u)
             for u0, u1 in zip(pts, pts[1:]):
                 y = 0.40 if n == 0 else (0.38 if n % 2 == 0 else 0.36)        # pierwszy odcinek leży na Dróżce Dżungli
-                szer = SZER_SCIEZKI + rnd.uniform(0.2, 0.6)
-                pa, pb = (u0 - 0.6, y, v_sciezki(u0)), (u1 + 0.6, y, v_sciezki(u1))
+                szer = SZER_SCIEZKI + 0.4                  # stała szerokość i styk w osi: inaczej brzeg wychodzi schodkami (Studio 16.12)
+                nach = (v_sciezki(u1) - v_sciezki(u0)) / (u1 - u0)            # zakładki 0,6 przedłużają odcinek w jego kierunku
+                pa, pb = (u0 - 0.6, y, v_sciezki(u0) - 0.6 * nach), (u1 + 0.6, y, v_sciezki(u1) + 0.6 * nach)
                 kamien = u0 >= u_plyty
                 sol = (u0 + u1) / 2.0 > 1206.0 + D and (u0 + u1) / 2.0 < 1424.0 + D     # Solny Bród i Whirl Flats: szersze obrzeże
                 with s.cechy(kolizja=False, cien=False):
@@ -230,8 +231,7 @@ def trakt(s, K, Z):
                            "pu_ochra_ciemna" if kamien else "pu_piasek_ciemny")
                 with s.cechy(cien=False):
                     wstega(s, "Trakt płyty" if kamien else "Trakt", pa, pb, szer, 0.3,
-                           "pu_kafel_krem" if kamien else ("pu_trakt" if n % 3 else ton(s, "pu_trakt", 0.975)),
-                           rot_dod=rnd.uniform(-1.5, 1.5))
+                           "pu_kafel_krem" if kamien else "pu_trakt")
                 with s.cechy(kolizja=False, cien=False):
                     if kamien:
                         x = u0 + 0.9

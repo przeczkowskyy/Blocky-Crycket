@@ -1,6 +1,22 @@
-# swiat/pustynia_pas — Pustynia jako odcinek wąskiego pasa (SZKIC offline)
+# swiat/pustynia_pas — Pustynia jako odcinek wąskiego pasa (sama mapa, bez potworów)
 
-Status: **propozycja / szkic** (15.12.2026, agent Pawła) — nic tu nie jest kanonem i **w Studio nic nie jest zbudowane**.
+Status: **propozycja** (15–16.12.2026, agent Pawła) — nic tu nie jest kanonem. Od 16.12.2026 krótka mapa stoi w Studio:
+`Workspace/PustyniaPasSzkic` (5 361 części) i dalekie tło `Workspace/PustyniaPasTlo` (418). **Nazwa „Szkic” jest celowa:**
+serwer Dżungli (`DaneDzungli`: `nastepny.mapa = "PustyniaPas"`) na widok `PustyniaPas` usuwa ścianę „wkrótce” i wpuszcza
+graczy, a potworów jeszcze nie ma (`kontekst.KONTENER`).
+
+Budowa w Studio:
+```
+python -B swiat/pustynia_pas/generuj.py            # długi projekt; na końcu kolor_pod_swiatlo (dosycenie pod światło gry)
+python -B swiat/pustynia_pas/sprawdz.py
+python -B swiat/biomy/przycinarka.py               # → krotki/ (wpis „pustynia” w wymiary_pasa.json: styl_wlasny, wstegi)
+python -B swiat/pustynia_pas/tlo.py                # dalekie tło (X z krotki/)
+python -B tools/studio_buduj.py swiat/pustynia_pas/krotki/czesci.json --paczka 300
+python -B tools/studio_buduj.py swiat/pustynia_pas/tlo.json --paczka 300
+python -B swiat/biom_las/studio_atrybuty.py --znaczniki swiat/pustynia_pas/krotki/znaczniki.json   # i tlo_znaczniki.json
+python -B tools/studio_zrzuty.py swiat/pustynia_pas/ujecia_krotkie.json --wyj <folder>
+```
+
 Plan, generator, kontrola i podglądy offline, tak jak Dżungla-pas przed akceptacją. Treść według
 `B&C/Gra/Pustynia — plan krainy (propozycja).md`; zasady pasa: D-061, D-069, D-075, D-076, D-077, D-096.
 

@@ -1,0 +1,27 @@
+{
+ "kontener": "Workspace/PustyniaPasTlo",
+ "grupy_stale_wczytane": {
+  "grupy": []
+ },
+ "grupy_niski_detal": {
+  "grupy": [
+   "Gory",
+   "Pd/Blisko_00",
+   "Pd/Blisko_01",
+   "Pd/Blisko_02",
+   "Pd/Blisko_03",
+   "Pd/Dalej_00",
+   "Pd/Dalej_01",
+   "Pd/Dalej_02",
+   "Pd/Horyzont",
+   "Pn/Blisko_00",
+   "Pn/Blisko_01",
+   "Pn/Blisko_02",
+   "Pn/Blisko_03",
+   "Pn/Dalej_00",
+   "Pn/Dalej_01",
+   "Pn/Dalej_02",
+   "Pn/Horyzont"
+  ]
+ }
+}

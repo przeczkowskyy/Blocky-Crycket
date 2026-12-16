@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 19:30 · Claude Code u Pawła (mapa Pustyni w Studio — bez potworów, zamknięta dla graczy)
+- **Paweł (czat):** „może spróbujmy zacząć w Studio budowę, najwyżej potem będziemy poprawiać”, „dawaj dalej, lecimy”. Kłóci się z D-106 („Pustyni na razie nie budujemy”) — dopisane do pytania 232, decyzji nie zmieniałem.
+- **W Studio:** `Workspace/PustyniaPasSzkic` (5 361 części, 25 s biegu) i `Workspace/PustyniaPasTlo` (418 części). Usunięte `DzunglaPas/ZapowiedzPustyni` i `DzunglaPasTlo/Koniec`. Gry nie publikowaliśmy.
+- **Kolory:** pierwsza budowa wyszła prawie biała; generator dosyca teraz kolory pod światło gry. Trakt bez schodków (nowa opcja `wstegi` w przycinarce, działa tylko dla Pustyni).
+- **Błąd i naprawa:** od 00:33 do ok. 18:50 mapa stała pod nazwą `PustyniaPas`, na którą serwer Dżungli sam otwiera bramę. W tym czasie w dzienniku nie ma publikacji gry. Teraz ma nazwę roboczą, więc ściana i tabliczka „wkrótce” zostają. Próby w Play nie było.
+- **Wstrzymane lokalnie u Pawła:** wpis Pustyni w `swiat/biomy/wymiary_pasa.json` i przeliczone `krotki/` Lasu, Bagna i Dżungli. Zmieniają skrót danych walki, nad którymi pracuje teraz Karol (d292-walka-balans). **Karol:** do tego czasu nie odbudowuj `DzunglaPas` ani `DzunglaPasTlo`, bo wrócą zapowiedź i `Koniec` i wejdą w mapę Pustyni.
+- Pliki: `swiat/pustynia_pas/*` (nowe `tlo.py`, `ujecia_krotkie.json`, `krotki/`), `swiat/biomy/przycinarka.py`, `.claude/skills/budowanie-map/SKILL.md`. Notatki: [[Pustynia — plan krainy (propozycja)]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-16 ok. 16:00 · Claude Code u Karola (D-285: legendy Lasu — Świetlisty Jeleń i Złoty Żołądź; cała seria Lasu w oknie Index i z premią za komplet)
 - Po „tak lec” Karola (16.12) dwie pozostałe legendy Lasu (Lv 10): Świetlisty Jeleń / Spirit Stag (Zwiadowca, Łuk Świetlistego Jelenia) i Złoty Żołądź / Golden Acorn (Mag, Berło Złotego Żołędzia) — zbroja z 5 części i broń, modele gładkie z arkuszy `las_legendy_a.jpg` i `las_legendy_b.jpg` metodą pilota (`swiat/postacie/zbroje_gladkie_las_legendy.py`, `swiat/postacie/bronie_gladkie_las_legendy.py`). Do tego rękawice i buty Strażnika Gaju v3 bliżej ikony (kora, mech, szmaragdy, zwisające liście; plansza przed/po).
 - Kontrola 7 ras czysta w spoczynku (pokrycie z zapasem +0,02–0,03); chwyt łuku i berła w klipach klasy bez przenikania. W Studio (gra niewydana): 10 modeli zbroi + 2 nowe wersje Strażnika, 2 bronie i 12 ikon w Roblox (Approved), katalogi Lasu, pula kuźni (testy 23/23).

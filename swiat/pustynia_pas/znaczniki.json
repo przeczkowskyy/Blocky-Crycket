@@ -1,7 +1,7 @@
 {
  "opis": "Znaczniki Pustyni-pasa (SZKIC, PROPOZYCJA) dla następnych etapów: potwory w przegrodach, teleport, przelot kamery, brama do Gór, mgła, streaming. Generuje swiat/pustynia_pas/generuj.py z swiat/pustynia_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v] (ten sam co las-pas, Bagno i Dżungla); pola *_swiat = świat Studio [X, Y, Z]. Układ = Dżungla + 940 = Bagno + 1880. Potworów nie ma w częściach — ich modele jeszcze nie istnieją.",
  "kontener": {
-  "nazwa": "Workspace/PustyniaPas",
+  "nazwa": "Workspace/PustyniaPasSzkic",
   "uklad": "pas: u wzdłuż (od początku lasu), v w poprzek (v > 0 po prawej ręce idącego do bramy), y w górę",
   "wzor": "swiat = (1100 + u; y; -700 + v), bez obrotu",
   "X0": 1100.0,
@@ -278,7 +278,7 @@
    0.0,
    -678.0
   ],
-  "grupa": "Workspace/PustyniaPas/Punkty/StanowiskoJajka"
+  "grupa": "Workspace/PustyniaPasSzkic/Punkty/StanowiskoJajka"
  },
  "miejsca": [
   {
@@ -2291,8 +2291,8 @@
  },
  "brama_gor": {
   "rodzaj": "brama do następnego biomu (w lesie-pasie brama_bagna, w Bagnie brama_dzungli, w Dżungli brama_pustyni)",
-  "grupa_wrot": "Workspace/PustyniaPas/BramaGor/Wrota",
-  "grupa_palisady": "Workspace/PustyniaPas/BramaGor/Palisada",
+  "grupa_wrot": "Workspace/PustyniaPasSzkic/BramaGor/Wrota",
+  "grupa_palisady": "Workspace/PustyniaPasSzkic/BramaGor/Palisada",
   "u": 3754.0,
   "otwarcie_v": [
    -8,
@@ -2547,7 +2547,6 @@
    "Tlo/Lewa/O_12",
    "Tlo/Lewa/O_13",
    "Tlo/Lewa/O_14",
-   "Tlo/Prawa/O_00",
    "Tlo/Prawa/O_01",
    "Tlo/Prawa/O_02",
    "Tlo/Prawa/O_03",
@@ -2566,39 +2565,39 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 10369,
+  "czesci": 10459,
   "na_odcinek": {
-   "Cactus Canyon": 2353,
-   "Arrival Oasis": 674,
-   "Rolling Dunes": 1992,
-   "Whirl Flats": 2039,
-   "Skalny Łuk": 150,
-   "Sphinx Ruins": 1118,
-   "Hourglass Ring": 801,
-   "przedbramie i Gate to the Peaks": 361,
-   "zapowiedź Gór (u 3756–3786)": 212,
-   "Kanał Oazy": 168,
-   "Solny Bród": 176,
+   "Cactus Canyon": 2334,
+   "Arrival Oasis": 662,
+   "Rolling Dunes": 2020,
+   "Whirl Flats": 2050,
+   "Skalny Łuk": 165,
+   "Sphinx Ruins": 1146,
+   "Hourglass Ring": 836,
+   "przedbramie i Gate to the Peaks": 368,
+   "zapowiedź Gór (u 3756–3786)": 221,
+   "Kanał Oazy": 171,
+   "Solny Bród": 179,
    "Schody Świątyni": 120,
-   "Brama Kotów": 205
+   "Brama Kotów": 187
   },
   "na_grupe": {
-   "Teren": 742,
+   "Teren": 758,
    "Przejscia": 481,
    "Wejscie": 205,
    "Punkty": 347,
    "Arena": 116,
    "BramaGor": 102,
-   "Sciezka": 424,
+   "Sciezka": 534,
    "Kojce": 247,
    "Domy": 167,
-   "Zagrody": 1308,
+   "Zagrody": 1298,
    "Przedbramie": 38,
    "ZapowiedzGor": 99,
-   "Tlo": 657,
-   "Kulisy": 3384,
-   "Ozdoby": 1349,
-   "Detale": 703
+   "Tlo": 645,
+   "Kulisy": 3377,
+   "Ozdoby": 1292,
+   "Detale": 753
   }
  }
 }

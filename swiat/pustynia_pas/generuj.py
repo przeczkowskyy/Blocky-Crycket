@@ -20,6 +20,7 @@ Z poprzednich krain (import, bez kopiowania i bez zmian w ich plikach): Scena i 
 znaczników Dżungli.
 """
 import argparse
+import colorsys
 import json
 import os
 import sys
@@ -57,6 +58,10 @@ ODCINKI_RAPORTU = [
 ]
 
 
+SWIATLO_NASYCENIE = 1.9      # kolor_pod_swiatlo: wykładnik nasycenia (1 = bez zmian)
+SWIATLO_JASNOSC = 0.86       # i mnożnik jasności kolorów nasyconych
+
+
 def wykoncz_candy(s):
     """Wykończenie w stylu Candy Sky: każda część poza Neonem dostaje SmoothPlastic (styl „plaski”: czyste kolory, bez
     faktur); części w kolorach spoza palety Pustyni (rzeczy pożyczone z lasu i miasteczka) przechodzą na kolory jasnego
@@ -79,6 +84,32 @@ def wykoncz_candy(s):
         c[11] = mapa.get(h) or styl_jasny.auto(h, A)
         nk += 1
     return nm, nk
+
+
+def kolor_pod_swiatlo(h):
+    """Kolor z projektu → kolor do gry. Oświetlenie miejsca mocno rozjaśnia pastele (zrzuty Studio 16.12.2026: Pustynia
+    prawie biała; mediana nasycenia 0,37 i jasności 0,96 wobec ok. 0,6 i 0,75 w Lesie, Bagnie i Dżungli). Nasycenie w górę,
+    jasność w dół, odcień bez zmian; biel (lukier, śnieg, chmurki) zostaje biała, żeby nic nie zszarzało."""
+    r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    o, n, j = colorsys.rgb_to_hsv(r, g, b)
+    zolty = max(0.0, 1.0 - abs(o * 360.0 - 46.0) / 16.0)              # żółcie i ochry: przyciemnione robią się musztardowe
+    moc = SWIATLO_NASYCENIE - 0.35 * zolty
+    jasnosc = SWIATLO_JASNOSC + 0.10 * zolty
+    n2 = 1.0 - (1.0 - n) ** moc
+    j2 = j * (jasnosc + (0.98 - jasnosc) * (1.0 - n2) ** 4)
+    return "%02X%02X%02X" % tuple(int(round(x * 255)) for x in colorsys.hsv_to_rgb(o, n2, j2))
+
+
+def pod_swiatlo_gry(s):
+    """Ostatni krok: kolor_pod_swiatlo na każdej widocznej części poza Neonem. Zwraca liczbę zmienionych."""
+    n = 0
+    for c in s.czesci:
+        if s.materialy[c[12]] == "Neon" or c[13] >= 0.98:
+            continue
+        h = kolor_pod_swiatlo(c[11])
+        n += h != c[11].upper()
+        c[11] = h
+    return n
 
 
 def odcinek_raportu(u):
@@ -267,6 +298,7 @@ def generuj(ziarno=15):
         stat["zmarszczki"] = teren.zmarszczki(s, K)
         stat["skorupa"] = teren.skorupa_soli(s, K)
     stat["wykonczenie"] = wykoncz_candy(s)
+    stat["swiatlo"] = pod_swiatlo_gry(s)
     return s, K, Z, P, stat
 
 
@@ -293,6 +325,7 @@ def main():
           % (stat["skorupa"], stat["oddechy"], getattr(K, "oddechy_kand", 0), getattr(K, "luk_wznios", "?"), getattr(K, "piramida_wys", 0.0)))
     print("OZDOBY PRZEGRÓD: " + ", ".join("%s %d" % kv for kv in stat["ozdoby"].items()))
     print("STYL CANDY: materiał gładki nadany %d częściom, przemalowane na kolory jasnego miasteczka: %d" % stat["wykonczenie"])
+    print("ŚWIATŁO GRY: kolory dosycone na %d częściach (nasycenie ^%.2f, jasność × %.2f)" % (stat["swiatlo"], SWIATLO_NASYCENIE, SWIATLO_JASNOSC))
     znaczniki(s, K, os.path.join(TU, "znaczniki.json"), {"czesci": len(s.czesci), "na_odcinek": od, "na_grupe": gl})
     uwagi = s.sprawdz(min_y=-4.0, limit_czesci=LIMIT)
     print("SPRAWDZ (biblioteka): %d ostrzeżeń" % len(uwagi))
