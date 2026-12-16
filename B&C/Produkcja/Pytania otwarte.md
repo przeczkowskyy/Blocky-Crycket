@@ -2575,6 +2575,7 @@ Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]] (punkt
 Gra: bc
 
 Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zmienia zatwierdzoną D-285 (Karol 16.12: ta sama liczba setów epickich i legendarnych w każdej krainie) — potrzebna nowa decyzja. Zdanie agenta (D-114): (b). Rzadkość i tak należy do egzemplarza (D-194), a ten sam model w kolejnych odcieniach to sprawdzony wzór kolekcji na Roblox (Golden i Rainbow w Pet Simulator): Index dalej ma dużo pozycji, a modeli jest 2,5 razy mniej (5 krain: ok. 190 zamiast 475). Epic dostaje kolor akcentu i małą poświatę z kodu, bez nowego modelu. Koszt: raz system odcieni w Roblox (części akcentu w kolorze rzadkości) — ok. 1 dzień pracy agenta. Ryzyko: Epic mniej „wow” niż osobny set — sprawdzić na jednej krainie. (c) tnie jeszcze 10 modeli na krainę, ale klasy wyglądają tak samo; zmienię zdanie na (c), jeśli testerzy nie rozróżniają klas po zbroi, tylko po broni.
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-16): „no dobra, zostajemy przy starym” — wariant (a), D-285 bez zmian; arkusze ikon Pustyni według pełnego rozkładu.
 
 ## 241. Paweł: szkice potworów Pustyni i jajka — budować?
 - Pięć potworów w stylu Candy: okrąglejsze, bardziej kolorowe i z większymi oczami niż stare.
