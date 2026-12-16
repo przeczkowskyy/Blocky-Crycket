@@ -2594,3 +2594,12 @@ Gra: bc
 
 Szczegóły: plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`, notatka [[Pety Pustyni — wersja Candy Sky (propozycja)]], 0 kredytów. Zdanie agenta (D-114): (a). Najmocniejsze w grze będą wielbłądek z garbem-lodem i sfinksik; najsłabszy jest fenek, który obok lisa z Lasu może wyglądać podobnie. Jeśli tak będzie, dam mu jaśniejszy, prawie biały kolor i większe uszy.
 **Odpowiedź:**
+
+## 243. Paweł: potwory Lasu w stylu Pustyni — podmieniać?
+- Pięć potworów Lasu narysowanych w stylu Pustyni (D-293); ten sam pomysł, wysokość i obecne animacje.
+- (a) podmieniamy wszystkie, z poprawkami slime'a i Strażnika; (b) tylko Muchomornik, Wilk i Troll; (c) zostają obecne.
+- Las prowadzi Karol, więc po wyborze Pawła idzie do niego prośba o podmianę.
+Gra: bc
+
+Szczegóły: plansze `swiat/las_potwory_candy/podglad/` (`przed_po.jpg`, `rodzina.jpg`, `atak.jpg`). Zdanie agenta (D-114): (a) — inaczej Pustynia będzie odstawać od trzech pierwszych krain, a to Las gracz widzi najpierw; podmiana jest tania, bo kości i klipy są te same. Poprawki: slime jest zbyt żółty, Strażnik mało się zmienił i blado wypada przy Strażniku Pustyni. Potem to samo czeka Bagno i Dżunglę (10 potworów). Zmienię zdanie, jeśli testerzy chwalą obecne potwory Lasu — wtedy (b). Niesprawdzone: eksport do Roblox, światło gry, telefon.
+**Odpowiedź:**

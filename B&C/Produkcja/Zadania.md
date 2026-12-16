@@ -572,7 +572,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Paweł: ocena wyglądu petów Pustyni — pytanie 242 · Paweł · #średni #gra/bc
 - [ ] Pety Pustyni po akceptacji: klipy (psoty, popisy „Sunrise Roll” i „Riddle of the Sands”), motywy efektów, wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
-- [ ] Las: szkice obecnych potworów w stylu Pustyni do oceny, potem prośba do Karola o podmianę · agent: Paweł · #średni #gra/bc
+- [ ] Las: ocena szkiców potworów w stylu Pustyni (pytanie 243), potem prośba do Karola o podmianę · Paweł · #średni #gra/bc
 - [x] 2026-12-16: ocena szkiców potworów Pustyni i jajka (D-293: potwory przyjęte, jajko B) · Paweł #gra/bc
 - [x] 2026-12-16: Pustynia po spacerze Pawła: migotanie, mostki, strefa kryształów, wielbłąd, zabudowa Oazy, podpięta strefa muzyki #gra/bc
 - [x] 2026-12-16: mapa Pustyni i dalekie tło w Studio (bez potworów, zamknięta dla graczy) — [[Pustynia — plan krainy (propozycja)]] #gra/bc

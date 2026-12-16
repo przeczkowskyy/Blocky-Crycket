@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Pawła (szkice potworów Lasu w stylu Pustyni)
+- **Na polecenie Pawła** („pokaż, jak by wyglądały takie dla Lasu”): pięć szkiców na obecnych kościach i klipach, 0 kredytów. W grze nic się nie zmieniło.
+- **Pliki:** `swiat/las_potwory_candy/` (nowy). Do oceny: [[Pytania otwarte]] 243, [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Pawła (pety Jaja Pustyni — projekt)
 - **Paweł:** „zdesignuj mi według opisu z innej sesji pety dla jaja pustyni”, potem „poprawiłbym oczy sfinksa i ulepszył nieco jego model”.
 - **Zrobione (propozycja, bez wgrywania do gry):** pięć modeli petów Desert Egg w stylu Candy Sky, według §5 planu Pustyni: Cactuskin, Fennec Pup, Camel Calf, Sun Scarab, Little Sphinx. Mają bryły i kości pod przyszłe klipy, bez klipów. Little Sphinx dostał oczy jak reszta rodziny, skrzydełka, kołnierz ze świecącymi kroplami i gładki ogon. Bez Higgsfield, 0 kredytów.
