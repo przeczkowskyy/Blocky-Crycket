@@ -3,9 +3,11 @@
 pustyni”). Bryły i kości pięciu petów Desert Egg z opisu w B&C/Gra/Pustynia — plan krainy (propozycja).md, §5:
 Cactuskin (Common), Fennec Pup (Uncommon), Camel Calf (Rare), Sun Scarab (Epic), Little Sphinx (Legendary).
 Metoda, układ (przód = +Z, lewa = +X, ziemia y = 0) i pomocnicze funkcje: pety_lasu_candy.py. Status: propozycja —
-same modele do oceny, bez klipów; do gry (pety_proba) wejdą dopiero po akceptacji wyglądu i dopisaniu klipów.
+modele do oceny; klipy ma na razie sfinksik (wariant C wybrany przez Pawła 16.12: leży, do chodu wstaje). Do gry
+(pety_proba) wejdą po akceptacji wyglądu (pytanie 242) i dopisaniu klipów pozostałych czterech.
 
-    python -B swiat/postacie/pety_pustyni_candy.py --sprawdz     # liczby części i kości, bez zapisu
+    python -B swiat/postacie/pety_pustyni_candy.py               # liczby części i kości, bez zapisu
+    python -B swiat/postacie/pety_pustyni_candy.py --zapisz      # dane przebudowy petów z gotowymi klipami (przebudowa_dane/)
 """
 import math
 import os
@@ -15,7 +17,8 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from swiat.postacie.pety_lasu_candy import BIEL, MRUG, STRONY, TUSZ, Bryly  # noqa: E402
+from swiat.postacie.pety_lasu_candy import (BIEL, MRUG, STRONY, STRONY_, TUSZ, Bryly, _klucze, _mrugniecia,  # noqa: E402
+                                            _skok, zapisz)
 
 ROZ = "FF9DB0"                 # róż wnętrza uszu
 
@@ -175,81 +178,176 @@ def skarabeusz():
     return b
 
 
-# ==================================================================== 5. LITTLE SPHINX — sfinksik w nemesie (Legendary)
-def sfinksik():
-    b = Bryly()
-    SA, SA_C, KREM, NIE, ZL, TUR = "F2C46B", "D9A24A", "FFF0CF", "2F5FD0", "FFD23D", "2FE0CE"
-    el_t, el_g = ((0, 2.45, -1.15), (3.1, 2.8, 4.6)), ((0, 5.35, 0.8), (5.1, 4.2, 4.3))
-    b.k("Tulow", "Tulow", el_t[1], el_t[0], SA)
-    b.n("Tulow", "Piers", el_t, 0, 2.35, (2.0, 2.0, 0.8), KREM, wysun=-0.1)
+# ==================================================================== 5. LITTLE SPHINX — sfinksik (Legendary), wariant C „Classic”
+SF = {"SA": "F2C46B", "SA_C": "D9A24A", "KREM": "FFF0CF", "NIE": "2F5FD0", "ZL": "FFD23D", "TUR": "2FE0CE"}
+
+
+def _sf_glowa(b, hy, hz):
+    """Głowa kotka z buzią, nemes jako egipska chusta (kaptur nad czołem + opadające pasy po bokach), uszy, klejnot."""
+    SA, KREM, NIE, ZL, TUR = SF["SA"], SF["KREM"], SF["NIE"], SF["ZL"], SF["TUR"]
+    el_g = ((0, hy, hz), (5.1, 4.2, 4.3))
     b.k("Glowa", "Glowa", el_g[1], el_g[0], SA)
-    b.n("Glowa", "Maska", el_g, 0, 4.4, (2.7, 1.5, 1.0), KREM, wysun=-0.32)
-    # oczy jak u reszty petów Candy Sky (tusz + turkusowy księżyc + błyski), bliżej środka twarzy
-    b.oczy("Glowa", el_g, 1.12, 5.25, 1.2, 1.42, "33D0E6", SA)
-    for zn, s in STRONY:
-        b.k("Ucho" + s, "Ucho", (1.55, 1.95, 0.8), (zn * 1.75, 8.5, 0.3), SA, (0, 0, zn * -16))
-        b.k("Ucho" + s, "Ucho srodek", (0.95, 1.3, 0.6), (zn * 1.72, 8.4, 0.55), ROZ, (0, 0, zn * -16))
-        # boczne pasy nemesu
-        b.k("Nemes", "Nemes bok", (1.3, 3.4, 1.15), (zn * 2.45, 4.35, 0.3), NIE, (0, 0, zn * 6))
-        for yy in (3.5, 4.4, 5.3):
-            b.k("Nemes", "Nemes pasek", (1.36, 0.36, 1.2), (zn * 2.45, yy, 0.3), ZL, (0, 0, zn * 6))
-        b.k("Nemes", "Nemes koniec", (1.4, 0.55, 1.25), (zn * 2.42, 2.75, 0.3), ZL, m="polysk")
-        for para, z in (("Przod", 0.5), ("Tyl", -2.75)):
-            g = "Lapa" + para + s
-            b.k(g, "Noga", (1.15, 2.1, 1.25), (zn * 0.95, 1.2, z), SA)
-            b.k(g, "Lapa", (1.25, 0.78, 1.55), (zn * 0.98, 0.4, z + 0.2), KREM)
-            b.walec(g, "Bransoleta", (1.32, 0.38, 1.42), (zn * 0.95, 1.35, z), ZL, m="polysk")
-        # skrzydełka z piór (kość Skrzydla — trzepoczą w popisie)
-        b.k("Skrzydla", "Skrzydlo nasada", (1.15, 1.15, 1.25), (zn * 1.4, 3.85, -1.35), ZL, m="polysk")
-        bx, by, bz = zn * 1.55, 3.95, -1.5
-        for i, (kol, dl, kat) in enumerate(((ZL, 4.0, 68), (ZL, 3.6, 50), (TUR, 3.1, 33), (TUR, 2.6, 17), (NIE, 2.1, 3))):
-            a = math.radians(kat)
-            dx, dy, dz = zn * math.sin(a), math.cos(a), -0.32
-            b.k("Skrzydla", "Pioro", (0.95, dl, 0.32), (bx + dx * dl / 2, by + dy * dl / 2, bz + dz * dl / 2 - 0.12 * i), kol,
-                (-12, zn * 14, zn * -kat), m="polysk" if kol == ZL else "zwykly")
-            if i < 3:   # świecące końcówki najdłuższych piór
-                b.k("Skrzydla", "Pioro koniec", (0.62, 0.62, 0.36), (bx + dx * dl * 0.93, by + dy * dl * 0.93, bz + dz * dl * 0.93 - 0.12 * i),
-                    "7FF3FF", (-12, zn * 14, zn * -kat), m="swiecacy")
-        # świecące kropki-hieroglify na bokach (do popisu „Riddle of the Sands”)
-        for az, w, d in ((zn * 72, 12, 0.42), (zn * 98, 22, 0.32), (zn * 98, -4, 0.36), (zn * 124, 10, 0.3)):
-            b.kier("Tulow", "Hieroglif", el_t, az, w, (d, d, 0.2), TUR, wysun=0.05, m="swiecacy")
-    b.k("Glowa", "Nosek", (0.72, 0.48, 0.4), (0, 4.62, 3.15), "E26A86")
-    b.buzia("Glowa", ((0, 4.15, 2.55), (2.6, 1.5, 1.5)), 4.05, 0.78, "6B3A2A", grub=0.15)
-    b.rumience("Glowa", el_g, 1.95, 4.35, (0.7, 0.42, 0.2))
-    # nemes: niebieski czepek w złote pasy, na czole klejnot
-    el_n = ((0, 6.95, 0.5), (5.5, 2.7, 4.7))
+    b.n("Glowa", "Maska", el_g, 0, hy - 0.95, (2.7, 1.5, 1.0), KREM, wysun=-0.32)
+    b.oczy("Glowa", el_g, 1.12, hy - 0.1, 1.2, 1.42, "33D0E6", SA)
+    b.k("Glowa", "Nosek", (0.72, 0.48, 0.4), (0, hy - 0.73, hz + 2.35), "E26A86")
+    b.buzia("Glowa", ((0, hy - 1.2, hz + 1.75), (2.6, 1.5, 1.5)), hy - 1.3, 0.78, "6B3A2A", grub=0.15)
+    b.rumience("Glowa", el_g, 1.95, hy - 1.0, (0.7, 0.42, 0.2))
+    # kaptur nemesu: kopia głowy podniesiona — przecina czoło ponad oczami
+    el_n = ((0, hy + 1.45, hz - 0.2), (5.45, 3.5, 4.5))
     b.k("Nemes", "Nemes", el_n[1], el_n[0], NIE)
-    for az in (-80, -52, -24, 24, 52, 80, 180, 140, -140):
-        b.kier("Nemes", "Nemes pas", el_n, az, 32, (0.5, 1.8, 0.22), ZL)
-    b.n("Nemes", "Opaska", el_n, 0, 6.2, (3.9, 0.5, 0.4), ZL, wysun=0.02)
-    b.k("Nemes", "Klejnot oprawa", (1.05, 1.05, 0.4), (0, 6.75, 2.9), ZL, m="polysk")
-    b.blok("Nemes", "Klejnot", (0.7, 0.7, 0.42), (0, 6.75, 3.03), TUR, (0, 0, 45), m="swiecacy")
-    # złoty pierścień słońca za głową (kość Nemes) z promieniami — znak legendy; pusty w środku, żeby od tyłu widać było peta
-    R, CY, CZ = 3.25, 6.55, -2.0
+    for az in (-118, -86, -54, -22, 22, 54, 86, 118, 150, -150, 180):
+        b.kier("Nemes", "Nemes pas", el_n, az, 18, (0.48, 2.1, 0.22), ZL)
+    b.n("Nemes", "Opaska", el_n, 0, hy + 0.62, (4.4, 0.62, 0.45), ZL, wysun=0.04, m="polysk")
+    b.n("Nemes", "Klejnot oprawa", el_n, 0, hy + 0.85, (1.15, 1.15, 0.45), ZL, wysun=0.2, m="polysk")
+    b.n("Nemes", "Klejnot", el_n, 0, hy + 0.85, (0.72, 0.72, 0.42), TUR, wysun=0.42, m="swiecacy", ksztalt="blok", obrot=45)
+    for zn, s in STRONY:
+        # opadające pasy chusty — rozszerzają się w dół (trapez nemesu)
+        b.k("Nemes", "Nemes bok", (1.2, 4.0, 1.75), (zn * 2.6, hy - 1.15, hz - 0.35), NIE, (0, 0, zn * 9))
+        for dy in (-0.15, -1.05, -1.95):
+            b.k("Nemes", "Nemes pasek", (1.26, 0.38, 1.8), (zn * (2.6 - dy * 0.15), hy - 1.15 + dy + 0.6, hz - 0.35), ZL, (0, 0, zn * 9))
+        b.k("Nemes", "Nemes koniec", (1.45, 0.55, 1.85), (zn * 2.92, hy - 3.15, hz - 0.35), ZL, m="polysk")
+        b.k("Nemes", "Kolczyk", (0.5, 0.5, 0.5), (zn * 2.95, hy - 3.6, hz - 0.1), TUR, m="swiecacy")
+        b.k("Nemes", "Ucho", (1.75, 2.3, 0.85), (zn * 2.0, hy + 2.75, hz - 0.2), SA, (0, 0, zn * -20))
+        b.k("Nemes", "Ucho srodek", (1.05, 1.55, 0.6), (zn * 1.97, hy + 2.65, hz + 0.08), ROZ, (0, 0, zn * -20))
+    return el_g
+
+
+def _sf_aureola(b, cy, cz, R=3.4):
     for i in range(16):
         a = i * 22.5
         r = math.radians(a)
-        b.k("Nemes", "Aureola", (0.55, 1.5, 0.45), (math.sin(r) * R, CY + math.cos(r) * R, CZ), "FFD84A", (0, 0, -(a + 90)), m="swiecacy")
+        b.k("Nemes", "Aureola", (0.55, 1.55, 0.45), (math.sin(r) * R, cy + math.cos(r) * R, cz), "FFD84A", (0, 0, -(a + 90)), m="swiecacy")
     for i in range(12):
         a = i * 30 + 15
         r, dl = math.radians(a), (1.05 if i % 2 else 0.7)
-        b.blok("Nemes", "Promien", (0.36, dl, 0.2), (math.sin(r) * (R + 0.4 + dl / 2), CY + math.cos(r) * (R + 0.4 + dl / 2), CZ), "FFC83D",
+        b.blok("Nemes", "Promien", (0.36, dl, 0.2), (math.sin(r) * (R + 0.4 + dl / 2), cy + math.cos(r) * (R + 0.4 + dl / 2), cz), "FFC83D",
                (0, 0, -a), m="swiecacy")
-    for zn, s in STRONY:   # złote kolczyki z turkusem na końcach pasów nemesu
-        b.k("Nemes", "Kolczyk", (0.5, 0.5, 0.5), (zn * 2.45, 2.2, 0.55), TUR, m="swiecacy")
-    # szeroki egipski kołnierz (trzy pierścienie) i świecące krople na przodzie
-    for kol, sz, y in ((NIE, 3.9, 3.2), (ZL, 3.35, 3.34), (TUR, 2.75, 3.46)):
-        b.walec("Tulow", "Kolnierz", (sz, 0.3, sz * 0.9), (0, y, -0.05), kol, (-16, 0, 0), m="polysk" if kol == ZL else "zwykly")
+
+
+def _sf_skrzydla(b, by, bz, x0=1.55, wstecz=0.32, pochyl=-12):
+    ZL, TUR, NIE = SF["ZL"], SF["TUR"], SF["NIE"]
+    for zn, s in STRONY:
+        bx = zn * x0
+        b.k("Skrzydla", "Skrzydlo nasada", (1.15, 1.15, 1.25), (bx - zn * 0.15, by - 0.1, bz + 0.15), ZL, m="polysk")
+        for i, (kol, dl, kat) in enumerate(((ZL, 4.0, 68), (ZL, 3.6, 50), (TUR, 3.1, 33), (TUR, 2.6, 17), (NIE, 2.1, 3))):
+            a = math.radians(kat)
+            dx, dy, dz = zn * math.sin(a), math.cos(a), -wstecz
+            b.k("Skrzydla", "Pioro", (0.95, dl, 0.32), (bx + dx * dl / 2, by + dy * dl / 2, bz + dz * dl / 2 - 0.12 * i), kol,
+                (pochyl, zn * 14, zn * -kat), m="polysk" if kol == ZL else "zwykly")
+            if i < 3:
+                b.k("Skrzydla", "Pioro koniec", (0.62, 0.62, 0.36), (bx + dx * dl * 0.93, by + dy * dl * 0.93, bz + dz * dl * 0.93 - 0.12 * i),
+                    "7FF3FF", (pochyl, zn * 14, zn * -kat), m="swiecacy")
+
+
+def _sf_kolnierz(b, y, z, nachyl=-16, sz=3.9):
+    NIE, ZL, TUR = SF["NIE"], SF["ZL"], SF["TUR"]
+    for kol, k, dy in ((NIE, 1.0, 0.0), (ZL, 0.86, 0.14), (TUR, 0.7, 0.27)):
+        b.walec("Tulow", "Kolnierz", (sz * k, 0.3, sz * k * 0.9), (0, y + dy, z), kol, (nachyl, 0, 0), m="polysk" if kol == ZL else "zwykly")
     for a in (-56, -28, 0, 28, 56):
         r = math.radians(a)
-        b.blok("Tulow", "Kropla", (0.46, 0.46, 0.3), (math.sin(r) * 1.85, 2.72 + 0.25 * (1 - math.cos(r)), -0.05 + math.cos(r) * 1.72),
-               TUR, (16, a, 45), m="swiecacy")
-    # gładki ogon wygięty w górę, złoty pierścień i ciemniejszy pędzelek
-    b.k("Ogon", "Ogon", (0.72, 0.72, 1.9), (0.15, 2.75, -3.85), SA, (-32, 0, 0))
-    b.k("OgonKoniec", "Ogon gora", (0.66, 1.9, 0.66), (0.5, 4.0, -4.5), SA, (0, 0, -12))
-    b.walec("OgonKoniec", "Ogon pierscien", (0.8, 0.3, 0.8), (0.55, 4.45, -4.5), ZL, (0, 0, -12), m="polysk")
-    b.k("OgonKoniec", "Ogon czubek", (1.0, 1.15, 1.0), (0.72, 5.15, -4.5), SA_C)
+        b.blok("Tulow", "Kropla", (0.46, 0.46, 0.3), (math.sin(r) * sz * 0.47, y - 0.48 + 0.25 * (1 - math.cos(r)), z + math.cos(r) * sz * 0.44),
+               TUR, (-nachyl, a, 45), m="swiecacy")
+
+
+def _sf_hieroglify(b, el):
+    for zn, s in STRONY:
+        for az, w, d in ((zn * 72, 12, 0.42), (zn * 98, 22, 0.32), (zn * 98, -4, 0.36), (zn * 124, 10, 0.3)):
+            b.kier("Tulow", "Hieroglif", el, az, w, (d, d, 0.2), SF["TUR"], wysun=0.05, m="swiecacy")
+
+
+def sfinksik():
+    """Wariant C „Classic” (Paweł 16.12: „C, tylko żeby miał animację chodu, a nie siedział cały czas”): w spoczynku leży
+    jak Wielki Sfinks — przednie łapy wyciągnięte, pierś i głowa wysoko. Do chodu wstaje: przednie łapy obracają się
+    w barku o 90° w dół, podudzia tylnych łap (kości StopaTyl) prostują się pod udami, tułów idzie w górę o WSTAN."""
+    b = Bryly()
+    SA, KREM, ZL = SF["SA"], SF["KREM"], SF["ZL"]
+    el_t = ((0, 1.75, -1.7), (3.3, 2.6, 5.6))
+    b.k("Tulow", "Tulow", el_t[1], el_t[0], SA)
+    b.k("Tulow", "Piers", (2.7, 3.1, 2.3), (0, 2.75, 0.45), KREM, (-15, 0, 0))
+    for zn, s in STRONY:
+        # przednia łapa leży wzdłuż ziemi od barku (0.95, 0.75, 0.3) do przodu
+        b.k("LapaPrzod" + s, "Noga", (1.3, 1.2, 2.45), (zn * 0.95, 0.62, 1.5), SA)
+        b.k("LapaPrzod" + s, "Lapa", (1.42, 1.0, 1.3), (zn * 0.95, 0.5, 2.85), KREM)
+        b.walec("LapaPrzod" + s, "Bransoleta", (1.45, 0.4, 1.4), (zn * 0.95, 0.65, 1.95), ZL, (90, 0, 0), m="polysk")
+        # tylna: udo przy tułowiu, podudzie z łapką podwinięte do przodu wzdłuż ziemi (staw skokowy z tyłu)
+        b.k("LapaTyl" + s, "Udo", (1.75, 1.75, 2.7), (zn * 1.3, 1.05, -2.75), SA)
+        b.k("StopaTyl" + s, "Golen", (1.0, 0.9, 2.2), (zn * 1.5, 0.45, -2.6), SA)
+        b.k("StopaTyl" + s, "Lapa tyl", (1.25, 0.85, 1.3), (zn * 1.55, 0.43, -1.45), KREM)
+    _sf_hieroglify(b, el_t)
+    _sf_kolnierz(b, 4.2, 0.85, -30, 3.6)
+    _sf_glowa(b, 6.35, 1.3)
+    _sf_aureola(b, 7.4, -1.35)
+    _sf_skrzydla(b, 3.1, -1.6, x0=1.35, wstecz=0.75, pochyl=-30)
+    b.k("Ogon", "Ogon", (0.72, 0.7, 2.0), (0.55, 0.5, -4.75), SA, (0, 30, 0))
+    b.k("OgonKoniec", "Ogon", (0.72, 0.7, 2.0), (1.55, 0.5, -5.55), SA, (0, 60, 0))
+    b.walec("OgonKoniec", "Ogon pierscien", (0.82, 0.3, 0.82), (2.05, 0.5, -5.8), ZL, (90, 60, 0), m="polysk")
+    b.k("OgonKoniec", "Ogon czubek", (1.0, 0.95, 1.05), (2.55, 0.55, -5.95), KREM)
     return b
+
+
+WSTAN = 2.45      # o ile tułów idzie w górę, gdy sfinksik wstaje do chodu (jednostki robocze; łapy po obrocie o 90° sięgają ziemi)
+
+
+def klipy_sfinksik(p, sk):
+    H = WSTAN * sk
+    # spoczynek: leży jak posąg — oddech, powolne rozglądanie, drgający czubek ogona, mrugnięcia, łapka przebiera
+    k = p.klip("spoczynek", 96, petla=True)
+    k.cykl("Tulow", "przes", (0, 0.025, 0), czestosc=3)
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (16, (0, 0, 0)), (26, (-4, 22, 4)), (44, (-4, 22, 4)), (54, (-2, -18, -3)), (72, (-2, -18, -3)),
+                                  (82, (0, 0, 0)), (96, (0, 0, 0))])
+    k.cykl("Skrzydla", "obrot", (3, 0, 0), czestosc=3, faza=-0.1)
+    k.cykl("Ogon", "obrot", (0, 8, 0), czestosc=2)
+    _klucze(k, "OgonKoniec", "obrot", [(0, (0, 0, 0)), (30, (0, 0, 0)), (34, (0, 0, 28)), (38, (0, 0, -10)), (42, (0, 0, 18)), (48, (0, 0, 0)), (96, (0, 0, 0))])
+    _klucze(k, "LapaPrzodL", "obrot", [(0, (0, 0, 0)), (60, (0, 0, 0)), (64, (-16, 0, 0)), (68, (0, 0, 0)), (72, (-12, 0, 0)), (76, (0, 0, 0)), (96, (0, 0, 0))])
+    _mrugniecia(k, (12, 50, 88), sk)
+
+    # chód: stoi na czterech łapach (przednie w barku, tylne w stawie skokowym o 90°), krok naprzemienny po przekątnej
+    k = p.klip("chod", 24, petla=True)
+    k.cykl("Tulow", "przes", (0, 0.06, 0), czestosc=2, srodek=(0, H + 0.02, 0), faza=0.1)
+    k.cykl("Tulow", "obrot", (0, 0, 3), czestosc=1)
+    for s, zn in STRONY_:
+        f = 0.0 if s == "L" else 0.5
+        k.cykl("LapaPrzod" + s, "obrot", (28, 0, 0), czestosc=1, faza=f, srodek=(90, 0, 0))
+        k.cykl("LapaPrzod" + s, "przes", (0, 0.05, 0), czestosc=1, faza=f + 0.25)
+        k.cykl("StopaTyl" + s, "obrot", (26, 0, 0), czestosc=1, faza=f + 0.5, srodek=(90, 0, 0))
+        k.cykl("LapaTyl" + s, "obrot", (10, 0, 0), czestosc=1, faza=f + 0.5, srodek=(-6, 0, 0))
+    k.cykl("Glowa", "przes", (0, 0.03, 0), czestosc=2, srodek=(0, -0.95 * sk, 0.45 * sk), faza=-0.1)
+    k.cykl("Glowa", "obrot", (3, 4, 0), czestosc=1, faza=0.2, srodek=(6, 0, 0))
+    k.cykl("Skrzydla", "obrot", (7, 0, 0), czestosc=2, faza=0.2, srodek=(-8, 0, 0))
+    k.cykl("Ogon", "obrot", (6, 12, 0), czestosc=1, faza=-0.2, srodek=(42, -10, 0))
+    k.cykl("OgonKoniec", "obrot", (0, 0, 16), czestosc=1, faza=-0.4, srodek=(18, 0, 0))
+
+    def dod(k, f):
+        # w locie wstaje i macha skrzydłami; ląduje na leżąco
+        for s, zn in STRONY_:
+            _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (f(0.25), (40, 0, 0)), (f(0.45), (70, 0, zn * -10)), (f(0.6), (20, 0, 0)), (f(0.7), (0, 0, 0))])
+            _klucze(k, "StopaTyl" + s, "obrot", [(0, (0, 0, 0)), (f(0.25), (50, 0, 0)), (f(0.45), (80, 0, 0)), (f(0.6), (20, 0, 0)), (f(0.7), (0, 0, 0))])
+        _klucze(k, "Skrzydla", "obrot", [(0, (0, 0, 0)), (f(0.3), (-24, 0, 0)), (f(0.4), (16, 0, 0)), (f(0.5), (-24, 0, 0)), (f(0.6), (10, 0, 0)), (f(0.75), (0, 0, 0))])
+        _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (f(0.3), (40, 0, 0)), (f(0.62), (30, 20, 0)), (f(0.8), (0, -10, 0)), (f(1), (0, 0, 0))])
+        _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (f(0.2), (10, 0, 0)), (f(0.45), (-12, 0, 0)), (f(0.7), (6, 0, 0)), (f(1), (0, 0, 0))])
+    _skok(p, "radosc", 36, "Tulow", 1.0, 0.1, dod)
+    _skok(p, "wyklucie", 30, "Tulow", 1.15, 0.1, dod, glebokosc=1.05)
+
+    # popis „Riddle of the Sands”: nieruchomieje jak posąg, unosi głowę i skrzydła (tu wirują kropki-hieroglify i
+    # rozbłyskują oczy — efekt), zagadka… i „mew”: przechyla głowę, podskakuje przednimi łapkami, macha ogonem
+    k = p.klip("popis", 100, petla=False)
+    _klucze(k, "Tulow", "przes", [(0, (0, 0, 0)), (8, (0, -0.06, 0)), (14, (0, 0.02, 0)), (20, (0, 0, 0)), (44, (0, 0, 0)), (52, (0, 0.18, 0)), (66, (0, 0.2, 0)),
+                                  (72, (0, 0, 0)), (78, (0, 0.12, 0)), (84, (0, 0, 0)), (100, (0, 0, 0))])
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (10, (6, 0, 0)), (20, (0, 0, 0)), (44, (0, 0, 0)), (54, (-18, 0, 0)), (66, (-20, 0, 0)), (72, (4, 0, 16)),
+                                  (78, (4, 0, 16)), (84, (0, 0, -8)), (92, (0, 0, 0)), (100, (0, 0, 0))])
+    _klucze(k, "Skrzydla", "obrot", [(0, (0, 0, 0)), (20, (6, 0, 0)), (44, (6, 0, 0)), (54, (-34, 0, 0)), (58, (-28, 0, 0)), (62, (-36, 0, 0)), (66, (-30, 0, 0)),
+                                     (74, (0, 0, 0)), (100, (0, 0, 0))])
+    _klucze(k, "Skrzydla", "przes", [(0, (0, 0, 0)), (44, (0, 0, 0)), (54, (0, 0.12, 0)), (66, (0, 0.12, 0)), (74, (0, 0, 0)), (100, (0, 0, 0))])
+    for s, zn in STRONY_:
+        _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (72, (0, 0, 0)), (75, (-34 if s == "L" else -14, 0, 0)), (78, (0, 0, 0)), (81, (-30 if s == "P" else -12, 0, 0)),
+                                              (84, (0, 0, 0)), (100, (0, 0, 0))])
+    _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (44, (0, 0, 0)), (56, (30, 0, 0)), (66, (34, 0, 0)), (72, (16, 24, 0)), (78, (16, -24, 0)), (84, (8, 18, 0)), (92, (0, 0, 0)),
+                                 (100, (0, 0, 0))])
+    _klucze(k, "OgonKoniec", "obrot", [(0, (0, 0, 0)), (72, (0, 0, 0)), (75, (0, 0, 30)), (78, (0, 0, -30)), (81, (0, 0, 24)), (86, (0, 0, 0)), (100, (0, 0, 0))])
+    _mrugniecia(k, (30, 90), sk)
+
+
+KLIPY = {"sfinksik": klipy_sfinksik}      # klipy czterech pozostałych petów — po akceptacji wyglądu (pytanie 242)
 
 
 # ==================================================================== kości (nazwa, rodzic, staw w jednostkach roboczych)
@@ -275,13 +373,12 @@ PETY = {
         ("Tulow", "Root", (0, 1.6, -0.6)), ("Glowa", "Tulow", (0, 2.8, 1.4)), ("Powieki", "Glowa", (0, 3.25, 1.85)),
         ("Czulki", "Glowa", (0, 4.3, 2.0)), ("PokrywaL", "Tulow", (0.5, 4.6, 1.0)), ("PokrywaP", "Tulow", (-0.5, 4.6, 1.0)),
         ("NogiL", "Tulow", (1.7, 1.6, -0.5)), ("NogiP", "Tulow", (-1.7, 1.6, -0.5)), ("Slonce", "Tulow", (0, 1.25, 4.6))]},
-    "sfinksik": {"nazwa": "Little Sphinx", "rzadkosc": "legendarny", "buduj": sfinksik, "wysokosc": 3.2, "glowa": "Nemes", "kosci": [
-        ("Tulow", "Root", (0, 1.95, -1.15)), ("Glowa", "Tulow", (0, 3.7, 0.25)), ("Powieki", "Glowa", (0, 5.35, 0.8)),
-        ("Nemes", "Glowa", (0, 6.9, 0.5)), ("UchoL", "Glowa", (1.6, 7.6, 0.3)), ("UchoP", "Glowa", (-1.6, 7.6, 0.3)),
-        ("LapaPrzodL", "Tulow", (0.95, 2.05, 0.5)), ("LapaTylL", "Tulow", (0.95, 2.05, -2.75)),
-        ("LapaPrzodP", "Tulow", (-0.95, 2.05, 0.5)), ("LapaTylP", "Tulow", (-0.95, 2.05, -2.75)),
-        ("Ogon", "Tulow", (0, 2.55, -3.25)), ("OgonKoniec", "Ogon", (0.4, 3.2, -4.45)),
-        ("Skrzydla", "Tulow", (0, 3.75, -1.3))]},
+    "sfinksik": {"nazwa": "Little Sphinx", "rzadkosc": "legendarny", "buduj": sfinksik, "wysokosc": 3.0, "glowa": "Nemes", "kosci": [
+        ("Tulow", "Root", (0, 1.6, -1.2)), ("Glowa", "Tulow", (0, 4.6, 1.2)), ("Powieki", "Glowa", (0, 6.25, 1.3)),
+        ("Nemes", "Glowa", (0, 7.8, 1.1)), ("Skrzydla", "Tulow", (0, 3.1, -1.5)),
+        ("LapaPrzodL", "Tulow", (0.95, 0.75, 0.3)), ("LapaTylL", "Tulow", (1.3, 1.5, -2.6)), ("StopaTylL", "LapaTylL", (1.5, 0.45, -3.7)),
+        ("LapaPrzodP", "Tulow", (-0.95, 0.75, 0.3)), ("LapaTylP", "Tulow", (-1.3, 1.5, -2.6)), ("StopaTylP", "LapaTylP", (-1.5, 0.45, -3.7)),
+        ("Ogon", "Tulow", (0.2, 0.55, -4.0)), ("OgonKoniec", "Ogon", (1.1, 0.5, -5.2))]},
 }
 
 
@@ -296,3 +393,5 @@ def sprawdz():
 
 if __name__ == "__main__":
     sprawdz()
+    if "--zapisz" in sys.argv:
+        zapisz({pid: PETY[pid] for pid in KLIPY}, "swiat/postacie/pety_pustyni_candy.py")
