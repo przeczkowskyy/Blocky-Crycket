@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T20:37:01+01:00",
+ "aktualizacja": "2026-12-16T23:44:51+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "pustynia-potwory-studio",
    "tytul": "Potwory Pustyni: klipy, eksport i Studio",
    "stan": "w_toku",
+   "etap": "animacje i siatki potworow",
    "start": "2026-12-16T20:37:01+01:00",
-   "koniec_szacowany": "2026-12-16T23:37:01+01:00",
-   "aktualizacja": "2026-12-16T20:37:01+01:00",
+   "koniec_szacowany": "2026-12-17T02:14:51+01:00",
+   "aktualizacja": "2026-12-16T23:44:51+01:00",
    "obszary": [
     "swiat/pustynia_potwory/**",
     "swiat/pustynia_pas_gra/**",
