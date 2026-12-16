@@ -39,6 +39,7 @@
 		   cena, tekst, tekst_pl } } }.
 		8. D-286 (16.12.2026, Karol): łączenie w gwiazdki — polacz(gracz, pet): LogikaPetow.polaczenie (trzy kopie →
 		   +1 gwiazdka gatunku, najwyżej D.zagroda.gwiazdki.maks), kopie zabiera StanGracza/Sygnaly/Pety("polacz"),
+		   od D-292 (16.12 wieczór) razem z ceną w Rybkach (pet.cena_laczenia; brak Rybek → powod "za_malo_rybek"),
 		   gwiazdki żyją w pakiecie zapisu (DanePakietu PetyProba, pole gwiazdki) i mnożą Rybki z zagrody. Dochód poza
 		   grą — dochodPozaGra(gracz) kilka sekund po wczytaniu profilu: znacznik os.time() z pakietu (pole widziany,
 		   zapisywany co D.zagroda.offline.zapis_co_s i przy wyjściu), LogikaPetow.offline (ułamek stawki zagrody, limit
@@ -766,8 +767,18 @@ local function polacz(gracz: any, pet: any)
 				elseif d.powod == "za_malo" then string.format(T.polacz_za_malo, d.potrzeba) else T.nie_masz
 			return { ok = false, powod = d.powod, tekst = tekst, gwiazdki = d.gwiazdki, potrzeba = d.potrzeba }
 		end
-		local r = wolajPety("polacz", gracz, { pet = pet, zabrac = d.zabrac })
+		-- D-292 (Karol 16.12 wieczór: „Mergowanie petów powinno kosztować”): cena w Rybkach idzie razem z kopiami —
+		-- StanGracza sprawdza Rybki i kopie, pobiera i zabiera w jednym wywołaniu (bez przerwy)
+		local G = D.zagroda.gwiazdki
+		local cel = if type(G.ceny) == "table" and type(G.ceny.cel) == "string" then G.ceny.cel else "polacz_petow"
+		local cena = if type(d.cena) == "number" then d.cena else 0
+		local r = wolajPety("polacz", gracz, { pet = pet, zabrac = d.zabrac, ile = cena, zrodlo = D.kontener, cel = cel })
 		if not r or not r.ok then
+			if r and r.powod == "za_malo" then
+				local brak = if type(r.brakuje) == "number" then r.brakuje else cena
+				return { ok = false, powod = "za_malo_rybek", cena = cena, brakuje = brak,
+					tekst = string.format(T.polacz_rybki or "You need %s fish to merge", tostring(cena)) }
+			end
 			if r and r.powod ~= "nie_masz" then
 				warn(P .. "StanGracza/Pety polacz odmówił: " .. tostring(r.powod))
 			end

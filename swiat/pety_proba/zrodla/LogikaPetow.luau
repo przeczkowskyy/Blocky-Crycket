@@ -25,7 +25,7 @@
 		poWyborze(D, wybor, stary, nowy), poOdstawieniu(D, wybor, stary), tik(D, reszta, s, dt) → ile, reszta,
 		tekstBrakuUlepszenia(D, brakuje, zloto, cena)
 		sprzedaż (26.11.2026): rybkiTekst(v) → „+0.04/s”, cenaSprzedazy(D, id), sprzedaz(D, kopie, aktywny, stoja, lista)
-		D-286 (16.12.2026): mnoznikGwiazdek(D, n), czysteGwiazdki(D, v, kopie?), polaczenie(D, kopie, gwiazdki, id),
+		D-286 (16.12.2026): mnoznikGwiazdek(D, n), czysteGwiazdki(D, v, kopie?), polaczenie(D, kopie, gwiazdki, id) (D-292: + cena), cenaLaczenia(D, id, n),
 		limitOffline(D, dodatek), offline(D, widziany, teraz, s, maksH) → ile, sekund; przychodS i stanZagrody biorą
 		gwiazdki jako ostatni argument (mnożą Rybki z zagrody)
 		rowne(a, b), sprawdzPrzypadki(D) → ok, n, bledy
@@ -641,26 +641,38 @@ function L.czysteGwiazdki(D, v, kopie)
 	return w
 end
 
--- łączenie: trzy kopie gatunku → +1 gwiazdka; { ok, powod (ok | nie_masz | maks | za_malo), zabrac, gwiazdki, potrzeba }
+-- D-292 (16.12.2026): Rybki za n-tą gwiazdkę peta (pet.cena_laczenia[n]); nieznany pet, n spoza 1..maks albo brak cen → 0
+function L.cenaLaczenia(D, id, n): number
+	local p = if type(id) == "string" then L.pet(D, id) else nil
+	local c = if p then p.cena_laczenia else nil
+	if type(c) ~= "table" or not calkowita(n) or n < 1 or n > #c then
+		return 0
+	end
+	return c[n]
+end
+
+-- łączenie: trzy kopie gatunku → +1 gwiazdka; { ok, powod (ok | nie_masz | maks | za_malo), zabrac, gwiazdki, potrzeba,
+-- cena } — cena (D-292): Rybki za następną gwiazdkę (też przy za_malo), przy nie_masz i maks 0; Rybki pobiera StanGracza
 function L.polaczenie(D, kopie, gwiazdki, id)
 	local G = D.zagroda.gwiazdki
 	local potrzeba = G.kopii_na_krok
 	if type(id) ~= "string" or L.pet(D, id) == nil then
-		return { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = potrzeba }
+		return { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = potrzeba, cena = 0 }
 	end
 	local gw = L.czysteGwiazdki(D, gwiazdki)[id] or 0
 	local m = if type(kopie) == "table" then kopie[id] else nil
 	local ma = if calkowita(m) and m > 0 then m else 0
 	if ma < 1 then
-		return { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = potrzeba }
+		return { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = potrzeba, cena = 0 }
 	end
 	if gw >= G.maks then
-		return { ok = false, powod = "maks", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba }
+		return { ok = false, powod = "maks", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba, cena = 0 }
 	end
+	local cena = L.cenaLaczenia(D, id, gw + 1)
 	if ma < potrzeba then
-		return { ok = false, powod = "za_malo", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba }
+		return { ok = false, powod = "za_malo", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba, cena = cena }
 	end
-	return { ok = true, powod = "ok", zabrac = potrzeba - 1, gwiazdki = gw + 1, potrzeba = potrzeba }
+	return { ok = true, powod = "ok", zabrac = potrzeba - 1, gwiazdki = gw + 1, potrzeba = potrzeba, cena = cena }
 end
 
 -- godziny dochodu poza grą: maks_h + węzeł drzewka (godziny), najwyżej maks_h_drzewko

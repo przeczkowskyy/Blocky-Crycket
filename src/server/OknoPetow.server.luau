@@ -36,6 +36,18 @@
 	  "zdejmij_wszystkie"   → jak "stan"
 	  "usun", pet           → odmowa z tekstem
 	  "polacz", pet         → jak "stan" + polaczenie = { ok, gwiazdki } (tekst: wynik po angielsku) — D-286
+  "zaloz_slot", { pet, slot } → jak "stan" — D-292: pet przeciągnięty na miejsce 1 albo 2 (zamiana, gdy już tam jest)
+
+	16.12.2026 wieczór (agent Karola, D-292 — Karol: „Mergowanie petów powinno kosztować … powinno być zaznaczone …
+	wykrzyknikiem kiedy można to zrobić, mergowanie powinno dawać lepsze rybki/sec”, „Pety zamiast przycisku EQUIP
+	… przeciągać tak samo jak bronie”; plik Pawła na zlecenie Karola):
+	  - polacz w wierszu ma też cena (Rybki za następną gwiazdkę), stac (gracz ma tyle Rybek) i rybkiPo (napis Rybek
+	    na sekundę po połączeniu); Rybki pobiera StanGracza razem z kopiami (serwer petów, haczyk "polacz");
+	  - atrybut gracza Wykrzyknik_Pety = true, gdy jakiegoś peta da się teraz połączyć (kopie i Rybki) — znaczek „!”
+	    na przycisku petów w HUD rysuje kod HUD (czyta atrybuty Wykrzyknik_*); liczony przy każdym "stan", przy zmianie
+	    liczby petów i przy zmianie Rybek (z zapamiętanej najniższej ceny);
+	  - pet w slocie 2 daje swoją premię jak pet w slocie 1: modyfikator bohatera ze źródła "pety2"
+	    (StanGracza/Sygnaly/Modyfikatory — LogikaPetow.modPeta), zdejmowany razem z petem („bonus coming soon” znika).
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -55,6 +67,10 @@ end
 
 local drugi: { [Player]: string } = {} -- slot 2 (tylko tutaj)
 local ostatnie: { [Player]: number } = {}
+local ATRYBUT_WYKRZYKNIKA = "Wykrzyknik_Pety" -- D-292: „!” na przycisku petów w HUD
+local ZRODLO_DRUGIEGO = "pety2" -- D-292: premia peta ze slotu 2 (modyfikator bohatera w StanGracza)
+local najtansza: { [Player]: number } = {} -- najniższa cena łączenia spośród petów z kompletem kopii (math.huge: brak)
+local modDrugiego: { [Player]: string } = {} -- pet, którego premia ze slotu 2 jest teraz ustawiona ("" = żaden)
 
 local function karol(): (any, any, BindableFunction?)
 	local k = workspace:FindFirstChild("PetyProba")
@@ -75,6 +91,51 @@ local function karol(): (any, any, BindableFunction?)
 	return D, L, h
 end
 
+local function zloto(gracz: Player): number
+	local z = gracz:GetAttribute("Gold")
+	return if type(z) == "number" then z else 0
+end
+
+-- D-292: „!” na przycisku petów — Rybek starcza na najtańsze możliwe łączenie
+local function ustawWykrzyknik(gracz: Player)
+	local c = najtansza[gracz]
+	local tak = c ~= nil and c < math.huge and zloto(gracz) >= c
+	if gracz:GetAttribute(ATRYBUT_WYKRZYKNIKA) ~= tak then
+		gracz:SetAttribute(ATRYBUT_WYKRZYKNIKA, tak)
+	end
+end
+
+-- D-292: premia peta ze slotu 2 jako modyfikator bohatera (źródło "pety2"); bez stanu gracza — nic (spróbuje przy
+-- następnym "stan")
+local function ustawPremieDrugiego(gracz: Player, L: any, D: any, pet: string?)
+	local cel = pet or ""
+	if modDrugiego[gracz] == cel then
+		return
+	end
+	local S = D.stan_gracza
+	local k = S and workspace:FindFirstChild(S.kontener)
+	if not k or k:GetAttribute(S.gotowy) ~= true then
+		return
+	end
+	local syg = k:FindFirstChild("Sygnaly")
+	local f = syg and syg:FindFirstChild(S.sygnal_modyfikatorow)
+	if not (f and f:IsA("BindableFunction")) then
+		return
+	end
+	local mod = if pet then L.modPeta(D, pet) else nil
+	local ok, w = pcall(function()
+		if mod then
+			return f:Invoke("ustaw", gracz, ZRODLO_DRUGIEGO, mod)
+		end
+		return f:Invoke("usun", gracz, ZRODLO_DRUGIEGO)
+	end)
+	if ok and type(w) == "table" and w.ok then
+		modDrugiego[gracz] = cel
+	else
+		warn("[OknoPetow] premia slotu 2: " .. tostring(if ok and type(w) == "table" then w.powod else w))
+	end
+end
+
 local function stan(gracz: Player, tekst: string?): any
 	local D, L, h = karol()
 	if not (D and L and h) then
@@ -93,6 +154,8 @@ local function stan(gracz: Player, tekst: string?): any
 	local gw = if type(w.gwiazdki) == "table" then w.gwiazdki else {}
 	local zGw = type(L.mnoznikGwiazdek) == "function" and type(L.polaczenie) == "function"
 	local pety, razem, mam = {}, 0, {}
+	local ma = zloto(gracz)
+	local min = math.huge
 	for _, r in ipairs(wiersze) do
 		local p = L.pet(D, r.pet)
 		local n = if zGw and type(gw[r.pet]) == "number" then gw[r.pet] else 0
@@ -102,7 +165,14 @@ local function stan(gracz: Player, tekst: string?): any
 			kolor = r.kolor, kopie = r.kopie, skill = r.skill, krotko = r.krotko,
 			rybki_s = rybkiS, rybki = if n > 0 then L.rybkiTekst(rybkiS) else r.rybki, wZagrodzie = r.w_zagrodzie == true,
 			sprzedaz = r.sprzedaz, gwiazdki = n,
-			polacz = if pol then { moze = pol.ok == true, potrzeba = pol.potrzeba, maks = pol.powod == "maks" } else nil })
+			-- D-292: cena łączenia, czy gracza stać i Rybki na sekundę po połączeniu (następna gwiazdka)
+			polacz = if pol then { moze = pol.ok == true, potrzeba = pol.potrzeba, maks = pol.powod == "maks",
+				cena = if type(pol.cena) == "number" then pol.cena else 0,
+				stac = ma >= (if type(pol.cena) == "number" then pol.cena else 0),
+				rybkiPo = if pol.powod ~= "maks" then L.rybkiTekst(r.rybki_s * L.mnoznikGwiazdek(D, n + 1)) else nil } else nil })
+		if pol and pol.ok == true and type(pol.cena) == "number" and pol.cena < min then
+			min = pol.cena
+		end
 		razem += r.kopie
 		mam[r.pet] = true
 	end
@@ -124,6 +194,10 @@ local function stan(gracz: Player, tekst: string?): any
 	if gracz:GetAttribute(ATRYBUT_DRUGIEGO) ~= d2 then
 		gracz:SetAttribute(ATRYBUT_DRUGIEGO, d2)
 	end
+	-- D-292: premia slotu 2 i „!” łączenia
+	ustawPremieDrugiego(gracz, L, D, d2)
+	najtansza[gracz] = min
+	ustawWykrzyknik(gracz)
 	return { ok = true, pety = pety, zalozone = { pierwszy :: any, d2 :: any }, pierwszy = pierwszy, drugi = d2, sloty = SLOTY,
 		wszystkich = WSZYSTKICH, razem = razem, tekst = tekst,
 		-- magazyn petów (D-203): baza 50 + ulepszenia Pet Bag z drzewka (atrybut ST_PetStorage)
@@ -225,6 +299,52 @@ local function najlepsze(gracz: Player): any
 	return stan(gracz)
 end
 
+-- D-292 (Karol 16.12 wieczór: pety przeciągane na miejsca jak bronie): pet na konkretne miejsce 1 albo 2. Slot 1 to
+-- aktywny pet serwera petów (wybierz), slot 2 pamiętamy tutaj. Przeciągnięcie peta z jednego miejsca na drugie zamienia
+-- je; na slot 2 przy pustym slocie 1 pet idzie na slot 1 (slot 1 zawsze pierwszy).
+local function zalozDoSlotu(gracz: Player, a: any): any
+	local pet = if type(a) == "table" then a.pet else nil
+	local slot = if type(a) == "table" then a.slot else nil
+	if type(pet) ~= "string" or #pet > 40 or (slot ~= 1 and slot ~= 2) then
+		return stan(gracz, "Unknown pet")
+	end
+	local s = stan(gracz)
+	if not s.ok then
+		return s
+	end
+	local mam = false
+	for _, p in ipairs(s.pety) do
+		mam = mam or p.pet == pet
+	end
+	if not mam then
+		return stan(gracz, "You don't have this pet")
+	end
+	if slot == 1 or not s.pierwszy then
+		if s.pierwszy == pet then
+			return s
+		end
+		if s.drugi == pet then
+			drugi[gracz] = s.pierwszy -- zamiana: dotychczasowy pierwszy idzie na slot 2
+		end
+		local ok, t = wybierz(gracz, pet)
+		return stan(gracz, if ok then nil else t)
+	end
+	if s.drugi == pet then
+		return s
+	end
+	if s.pierwszy == pet then
+		if not s.drugi then
+			return s -- jedyny założony pet zostaje na slocie 1
+		end
+		local d2 = s.drugi
+		drugi[gracz] = pet
+		local ok, t = wybierz(gracz, d2)
+		return stan(gracz, if ok then nil else t)
+	end
+	drugi[gracz] = pet
+	return stan(gracz)
+end
+
 -- sprzedaż (26.11): lista { { pet, ile } } idzie do serwera petów Karola — on sprawdza kopie, peta za graczem i pety
 -- w zagrodzie, płaci Rybki (StanGracza) i odpowiada wynikiem dla każdej pozycji
 local function sprzedaj(gracz: Player, lista: any): any
@@ -291,6 +411,10 @@ end
 		-- D-280 (15.12.2026): quest „Equip a pet” — src/server/Questy.server.luau (ServerStorage.QuestPostep)
 		pcall(function() if w.ok and not w.tekst then game:GetService("ServerStorage").QuestPostep:Fire(gracz, "pet_zalozony", 1) end end)
 		return w
+	elseif polecenie == "zaloz_slot" then -- D-292: przeciągnięcie na miejsce
+		local w = zalozDoSlotu(gracz, a)
+		pcall(function() if w.ok and not w.tekst then game:GetService("ServerStorage").QuestPostep:Fire(gracz, "pet_zalozony", 1) end end)
+		return w
 	elseif polecenie == "zdejmij" then
 		return zdejmij(gracz, a)
 	elseif polecenie == "najlepsze" then
@@ -313,7 +437,35 @@ end
 	return { ok = false }
 end
 
+-- D-292: „!” łączenia na bieżąco — liczba petów zmieniona (jajko, sprzedaż, łączenie): pełny "stan" po chwili;
+-- Rybki zmienione (walka, zagroda co kilka sekund): tylko porównanie z zapamiętaną najniższą ceną
+local czeka: { [Player]: boolean } = {}
+local function sledz(gracz: Player)
+	gracz:GetAttributeChangedSignal("Gold"):Connect(function()
+		ustawWykrzyknik(gracz)
+	end)
+	gracz:GetAttributeChangedSignal("PetyLiczba"):Connect(function()
+		if czeka[gracz] then
+			return
+		end
+		czeka[gracz] = true
+		task.delay(1, function()
+			czeka[gracz] = nil
+			if gracz.Parent then
+				pcall(stan, gracz)
+			end
+		end)
+	end)
+end
+Players.PlayerAdded:Connect(sledz)
+for _, g in Players:GetPlayers() do
+	sledz(g)
+end
+
 Players.PlayerRemoving:Connect(function(gracz)
 	drugi[gracz] = nil
 	ostatnie[gracz] = nil
+	najtansza[gracz] = nil
+	modDrugiego[gracz] = nil
+	czeka[gracz] = nil
 end)

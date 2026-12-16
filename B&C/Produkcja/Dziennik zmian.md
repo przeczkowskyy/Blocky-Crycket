@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Karola (D-292: pety przeciąganiem, MERGE za Rybki, „!”, premia peta z miejsca 2)
+- **Karol (uwagi z gry, D-292):** „Pety zamiast przycisku EQUIP mają się dać przeciągać tak samo jak bronie”. „Mergowanie petów powinno kosztować”, ma dawać lepsze Rybki na sekundę, a gdy można łączyć, ma być wykrzyknik. Na zrzucie w TEAM BONUS było „Acorny: bonus coming soon”.
+- **W grze (Studio, bez publikacji):**
+  - Peta przeciąga się z plecaka na miejsce EQUIPPED (wzór okna ekwipunku: duch kafelka, 6 px progu, odlot). Między miejscami pety się zamieniają, a przeciągnięty z miejsca na siatkę jest zdjęty. Na telefonie działa dwuklik, jak w ekwipunku. Przycisku EQUIP nie ma, a duży guzik pod kartą to teraz MERGE.
+  - MERGE kosztuje Rybki: podłoga ceny jajka × ułamek rzadkości (0,5–2,5) × 1/2/4 za ★1/★2/★3, zaokrąglone do 10. W Lesie od 150 do 3000, w Bagnie ×2,5, w Dżungli ok. ×5,7. Serwer pobiera Rybki razem z kopiami.
+  - Gwiazdki dają ×2/×3/×4,5 Rybek w zagrodzie (było ×1,6/×2,4/×3,5), a karta pokazuje „+0.063/s > +0.13/s after MERGE”. Gdy gracza stać na połączenie, „!” jest na kafelku, a atrybut `Wykrzyknik_Pety` zapala „!” na przycisku PETS.
+  - Pet z miejsca 2 daje swoją premię (źródło modyfikatora „pety2”), a TEAM BONUS pokazuje obu.
+- **Sprawdzone:** Play okna Pets 12/12 (nowy tryb `proba_play.py --okno`, klikanie i przeciąganie myszką w oknie). Wyniki: „!” zapala się i gaśnie, MERGE kosztuje −220, przy braku Rybek jest odmowa, przeciągnięcie na miejsce 2 i z powrotem działa, konsola czysta. Testy petów 58/59 (ten sam stary błąd skilla jelonka co rano), test stanu gracza 63/63, Luau 22 i 5 plików OK. Po próbie szary MERGE dostał szarą pigułkę z CandyKit, bo szara barwa nałożona na zieloną grafikę dawała zieleń. Podgląd sprawdzony w Studio.
+- **Pliki:** `src/client/OknoPetowClient.client.luau`, `src/client/GwiazdkiPetow.luau`, `src/server/OknoPetow.server.luau` (pliki Pawła, zmiana na polecenie Karola), `swiat/pety_proba/` (`ustawienia.json`, `dane_petow.py`, `logika_petow.py`, `zrodla/LogikaPetow.luau`, `zrodla/DanePetow.luau`, `zrodla/SerwerPetow.server.luau`, `testy/proba_play.py`), `swiat/stan_gracza/zrodla/SerwerStanu.server.luau` (haczyk „polacz”). Notatki: [[Pety]], [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: poradnik bez „za darmo”, start przy królu, plansza petów sama, król przy portalu, pasek GOAL)
 - **Karol (uwagi z gry, D-292):** „W poradniku jednak nic nie powinno być za darmo”: Rybki na start tyle, ile kosztują kroki, a do końca poradnika bez sprzedaży, handlu i wydawania poza krokami. Tutorial ma ruszać dopiero przy królu. Plansza petów ma iść bez NEXT. Po pierwszym bossie król wraca i pokazuje gniazdo portalu. Pasek GOAL ma być czytelniejszy.
 - **W grze (Studio, bez publikacji):**

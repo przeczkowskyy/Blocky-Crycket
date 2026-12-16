@@ -511,23 +511,34 @@ def czyste_gwiazdki(D, v, kopie=None):
     return w
 
 
+def cena_laczenia(D, pid, n):
+    """Rybki za n-tą gwiazdkę peta (D-292): pet.cena_laczenia[n]; nieznany pet, n spoza 1..maks albo brak cen → 0."""
+    p = pet(D, pid) if isinstance(pid, str) else None
+    c = p.get("cena_laczenia") if p else None
+    if not (isinstance(c, list) and _calkowita(n) and 1 <= n <= len(c)):
+        return 0
+    return int(c[int(n) - 1])
+
+
 def polaczenie(D, kopie, gwiazdki, pid):
-    """Łączenie (D-286): trzy kopie gatunku → +1 gwiazdka. → {ok, powod, zabrac, gwiazdki, potrzeba}.
-    Powody: ok, nie_masz (nieznany albo bez kopii), maks, za_malo."""
+    """Łączenie (D-286): trzy kopie gatunku → +1 gwiazdka. → {ok, powod, zabrac, gwiazdki, potrzeba, cena}.
+    Powody: ok, nie_masz (nieznany albo bez kopii), maks, za_malo. cena (D-292): Rybki za następną gwiazdkę
+    (też przy za_malo — okno pokazuje cenę z góry); przy nie_masz i maks 0. Rybki sprawdza i pobiera StanGracza."""
     G = D["zagroda"]["gwiazdki"]
     potrzeba = G["kopii_na_krok"]
     if not isinstance(pid, str) or pet(D, pid) is None:
-        return {"ok": False, "powod": "nie_masz", "zabrac": 0, "gwiazdki": 0, "potrzeba": potrzeba}
+        return {"ok": False, "powod": "nie_masz", "zabrac": 0, "gwiazdki": 0, "potrzeba": potrzeba, "cena": 0}
     gw = czyste_gwiazdki(D, gwiazdki).get(pid, 0)
     m = kopie.get(pid) if isinstance(kopie, dict) else None
     ma = int(m) if _calkowita(m) and m > 0 else 0
     if ma < 1:
-        return {"ok": False, "powod": "nie_masz", "zabrac": 0, "gwiazdki": 0, "potrzeba": potrzeba}
+        return {"ok": False, "powod": "nie_masz", "zabrac": 0, "gwiazdki": 0, "potrzeba": potrzeba, "cena": 0}
     if gw >= G["maks"]:
-        return {"ok": False, "powod": "maks", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba}
+        return {"ok": False, "powod": "maks", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba, "cena": 0}
+    cena = cena_laczenia(D, pid, gw + 1)
     if ma < potrzeba:
-        return {"ok": False, "powod": "za_malo", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba}
-    return {"ok": True, "powod": "ok", "zabrac": potrzeba - 1, "gwiazdki": gw + 1, "potrzeba": potrzeba}
+        return {"ok": False, "powod": "za_malo", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba, "cena": cena}
+    return {"ok": True, "powod": "ok", "zabrac": potrzeba - 1, "gwiazdki": gw + 1, "potrzeba": potrzeba, "cena": cena}
 
 
 def limit_offline_h(D, dodatek):

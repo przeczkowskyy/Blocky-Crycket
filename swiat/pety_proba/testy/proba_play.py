@@ -6,6 +6,7 @@ i wyłącza Play, niczego nie zapisuje i nie publikuje.
     python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --bagno   # tylko jajko Bagna (B00–B09)
     python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --dzungla # jajko Dżungli (te same B00–B09)
     python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --zagroda # zagroda daje Rybki i wybieg (Z01–Z11)
+    python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --okno    # D-292: okno Pets — MERGE za Rybki, „!”, przeciąganie (O01–O08)
     python -B swiat/pety_proba/testy/proba_play.py --sprawdz      # bez Studio: parsuje każdy kawałek Luau (luau_mini)
 
 Warunki (tryb Edit): Workspace/PetyProba (swiat/pety_proba/zbuduj.py — od 26.11.2026 BEZ starych inkubatorów),
@@ -269,6 +270,7 @@ def main():
     bez_zrzutow = "--bez-zrzutow" in argv
     bez_walki = "--bez-walki" in argv
     tylko_bagno = "--bagno" in argv or "--dzungla" in argv
+    tylko_okno = "--okno" in argv                                  # 16.12.2026 D-292: okno Pets (O01–O08)
     tylko_zagroda = "--zagroda" in argv                            # 25.11.2026: zagroda daje Rybki (Z01–Z10)
     kraina_b = "dzungla" if "--dzungla" in argv else "bagno"      # biom próby jajka spoza lasu
     os.makedirs(wyj, exist_ok=True)
@@ -952,6 +954,157 @@ def main():
             punkt("Z15", w15.get("powod") == "za_szybko" and (licz.get("LicznikSprzedazy") or 0) >= 1,
                   "druga prośba od razu: %s; LicznikSprzedazy %s" % (w15.get("powod"), licz.get("LicznikSprzedazy")))
 
+        # ================================================================ O01–O08 okno Pets (D-292, Karol 16.12)
+        OKNO_KL = ('local P = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("OknoPetow") '
+                   'local pan = P and P:FindFirstChild("Panel") local o = { otwarte = P ~= nil and P.Enabled and pan ~= nil and pan.Visible } '
+                   'if not pan then return H:JSONEncode(o) end local k = pan.Card local eb = k:FindFirstChild("EquipButton") '
+                   'local lb = eb and eb:FindFirstChild("Label") o.guzik = eb and eb.Visible and lb and lb.Text or false '
+                   'local pen = k:FindFirstChild("Pen") o.pen = pen and pen:FindFirstChild("Text") and pen.Text.Text '
+                   'o.wykrzykniki = {} for _, c in pan.Backpack:GetChildren() do local t = c:FindFirstChild("Tile") '
+                   'local g = t and t:FindFirstChild("GotowyMerge") if g and g.Visible then table.insert(o.wykrzykniki, c.Name) end end '
+                   'o.duch = pan.Parent:FindFirstChild("PetGhost", true) ~= nil return H:JSONEncode(o)')
+        SCIEZKA = "LocalPlayer.PlayerGui.OknoPetow.Panel."
+
+        def mysz(akcje):
+            r = call("user_mouse_input", {"datamodel_type": "Client", "actions": akcje})
+            return not r["is_error"]
+
+        def klik_okna(sciezka):
+            return mysz([{"action": "moveTo", "instance_path": SCIEZKA + sciezka}, {"action": "wait", "wait_time_ms": 120},
+                         {"action": "mouseButtonClick", "mouse_button": "left"}])
+
+        def przeciagnij(z, do):
+            return mysz([{"action": "moveTo", "instance_path": SCIEZKA + z}, {"action": "wait", "wait_time_ms": 150},
+                         {"action": "mouseButtonDown", "mouse_button": "left"}, {"action": "wait", "wait_time_ms": 150},
+                         {"action": "moveTo", "instance_path": SCIEZKA + do}, {"action": "wait", "wait_time_ms": 250},
+                         {"action": "mouseButtonUp", "mouse_button": "left"}])
+
+        def proba_okna():
+            """D-292: płatne łączenie (Rybki), wykrzyknik Wykrzyknik_Pety, premia drugiego peta, przeciąganie na miejsca."""
+            PET = "mchowy_slimak"
+
+            def okno_rf(argi):
+                return js(KOD["okno_pets"] % argi, "Client")
+
+            def kom(wiersze, pid):
+                ids = [x.get("pet") for x in wiersze]
+                return "Backpack.Pet%02d" % (ids.index(pid) + 1) if pid in ids else None
+
+            luau(KOD["ustaw_atr"] % ("Gold", 10 ** 6), "Server")
+            time.sleep(0.3)
+            for r in (0.6, 0.6, 0.6, 0.0):                       # 3× Mchowy Ślimak + Żołędziak (drugi pet do przeciągania)
+                serwer('"zwolnij"')
+                serwer('"kup", nil, "%s", %f' % (JL["id"], r))
+                time.sleep(0.3)
+            serwer('"zwolnij"')
+            s1 = serwer('"stan"') or {}
+            kopie = dict(((s1.get("pety") or {}).get("kopie")) or {})
+            n0 = (s1.get("gwiazdki") or {}).get(PET, 0)
+            cena = LP.cena_laczenia(D, PET, n0 + 1)              # cena za następną (n0+1) gwiazdkę
+            time.sleep(1.8)                                        # okno liczy najtańsze łączenie po zmianie PetyLiczba (1 s)
+            w1 = atr("Wykrzyknik_Pety", "PetAktywny")
+            luau(KOD["ustaw_atr"] % ("Gold", "0"), "Server")
+            time.sleep(0.6)
+            w0 = atr("Wykrzyknik_Pety")
+            luau(KOD["ustaw_atr"] % ("Gold", str(cena + 20)), "Server")
+            time.sleep(0.6)
+            w2 = atr("Wykrzyknik_Pety")
+            zapisz("O01", {"kopie": kopie, "cena": cena, "przy_milionie": w1, "przy_zerze": w0, "przy_cenie": w2})
+            punkt("O01", kopie.get(PET, 0) >= 3 and w1.get("Wykrzyknik_Pety") is True and w0.get("Wykrzyknik_Pety") is False
+                  and w2.get("Wykrzyknik_Pety") is True,
+                  "kopie Ślimaka %s, cena %d; wykrzyknik: 1M %s, 0 %s, cena+20 %s" % (
+                      kopie.get(PET), cena, w1.get("Wykrzyknik_Pety"), w0.get("Wykrzyknik_Pety"), w2.get("Wykrzyknik_Pety")))
+            o2 = okno_rf('"stan"')
+            wiersze = o2.get("pety") or []
+            wr = next((x for x in wiersze if x.get("pet") == PET), {})
+            pol = wr.get("polacz") or {}
+            zapisz("O02", {"wiersz": wr, "pierwszy": o2.get("pierwszy"), "drugi": o2.get("drugi")})
+            punkt("O02", pol.get("moze") is True and pol.get("cena") == cena and pol.get("stac") is True and bool(pol.get("rybkiPo")),
+                  "MERGE: moze %s, cena %s (oczek. %d), stac %s, Rybki %s → %s" % (
+                      pol.get("moze"), pol.get("cena"), cena, pol.get("stac"), wr.get("rybki"), pol.get("rybkiPo")))
+            # O03 okno otwarte, karta Ślimaka z ceną MERGE i „!” na kafelku
+            luau('game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("Pets") return "ok"', "Client")
+            time.sleep(1.5)
+            sciezka = kom(wiersze, PET)
+            klik_ok = bool(sciezka) and klik_okna(sciezka)
+            time.sleep(0.8)
+            k3 = js(OKNO_KL, "Client")
+            zrzut("20_okno_merge_cena")
+            zapisz("O03", {"klik": klik_ok, "okno": k3})
+            punkt("O03", k3.get("otwarte") is True and str(k3.get("guzik") or "").startswith("MERGE %d" % cena)
+                  and (sciezka or "").split(".")[-1] in (k3.get("wykrzykniki") or []) and "after MERGE" in str(k3.get("pen")),
+                  "okno %s, guzik %r, kafelki z „!” %s, Pen %r" % (k3.get("otwarte"), k3.get("guzik"), k3.get("wykrzykniki"),
+                                                                     k3.get("pen")))
+            # O04 za mało Rybek: odmowa, kopie i Rybki bez zmian
+            luau(KOD["ustaw_atr"] % ("Gold", str(cena - 1)), "Server")
+            time.sleep(0.3)
+            w4 = okno_rf('"polacz", "%s"' % PET)
+            s4 = serwer('"stan"') or {}
+            kopie4 = dict(((s4.get("pety") or {}).get("kopie")) or {})
+            zl4 = atr("Gold").get("Gold") or 0
+            zapisz("O04", {"odpowiedz": w4.get("polaczenie"), "tekst": w4.get("tekst"), "kopie": kopie4, "zloto": zl4})
+            punkt("O04", (w4.get("polaczenie") or {}).get("ok") is False and kopie4.get(PET) == kopie.get(PET)
+                  and "fish to merge" in str(w4.get("tekst")) and cena - 1 <= zl4 <= cena + 5,
+                  "odmowa %s, napis %r, kopie %s, Rybki %s" % (w4.get("polaczenie"), w4.get("tekst"), kopie4.get(PET), zl4))
+            # O05 MERGE na karcie: dwa stuknięcia (potwierdzenie), Rybki spadają o cenę
+            luau(KOD["ustaw_atr"] % ("Gold", str(cena + 20)), "Server")
+            time.sleep(0.8)
+            zl5, t5 = atr("Gold").get("Gold") or 0, time.time()
+            klik_okna("Card.EquipButton")
+            time.sleep(0.4)
+            k5a = js(OKNO_KL, "Client")
+            klik_okna("Card.EquipButton")
+            time.sleep(1.2)
+            po5 = atr("Gold").get("Gold") or 0
+            s5 = serwer('"stan"') or {}
+            gw5 = (s5.get("gwiazdki") or {}).get(PET, 0)
+            k5 = js(OKNO_KL, "Client")
+            zrzut("21_po_merge")
+            stawka5 = (((serwer('"zagroda"') or {}).get("stan") or {}).get("stawka_s") or 0)
+            zapas5 = int(stawka5 * (time.time() - t5 + D["zagroda"]["tik_s"])) + 1
+            dz5 = zl5 - po5
+            zapisz("O05", {"przed": zl5, "po": po5, "gwiazdki": gw5, "po_1_kliku": k5a, "okno": k5})
+            punkt("O05", gw5 == n0 + 1 and cena - zapas5 <= dz5 <= cena and "SURE" in str(k5a.get("guzik")),
+                  "po 1. stuknięciu %r; gwiazdki %d → %d; Rybki %d → %d (cena %d, zagroda do +%d)" % (
+                      k5a.get("guzik"), n0, gw5, zl5, po5, cena, zapas5))
+            # O06 przeciągnięcie drugiego peta na miejsce 2 → premia drugiego peta (źródło „pety2”)
+            o6 = okno_rf('"stan"')
+            wiersze6 = o6.get("pety") or []
+            inny = next((x.get("pet") for x in wiersze6 if x.get("pet") != o6.get("pierwszy")), None)
+            ok6 = bool(inny) and przeciagnij(kom(wiersze6, inny), "EquippedStrip.Slot2")
+            time.sleep(1.2)
+            a6 = atr("PetAktywny", "PetAktywny2")
+            m6 = (serwer('"stan"') or {}).get("modyfikatory") or {}
+            k6 = js(OKNO_KL, "Client")
+            zrzut("22_przeciagniety_na_miejsce_2")
+            zapisz("O06", {"pet": inny, "mysz": ok6, "atrybuty": a6, "zrodla": m6.get("zrodla"), "okno": k6})
+            punkt("O06", a6.get("PetAktywny2") == inny and "pety2" in (m6.get("zrodla") or []) and not k6.get("duch"),
+                  "przeciągnięty %s → miejsce 2: PetAktywny2 %s, źródła premii %s" % (inny, a6.get("PetAktywny2"),
+                                                                                      m6.get("zrodla")))
+            # O07 z miejsca 2 z powrotem na siatkę → zdjęty, premia znika
+            ok7 = przeciagnij("EquippedStrip.Slot2", "Backpack")
+            time.sleep(1.2)
+            a7 = atr("PetAktywny", "PetAktywny2")
+            m7 = (serwer('"stan"') or {}).get("modyfikatory") or {}
+            zapisz("O07", {"mysz": ok7, "atrybuty": a7, "zrodla": m7.get("zrodla")})
+            punkt("O07", a7.get("PetAktywny2") is None and "pety2" not in (m7.get("zrodla") or []) and bool(a7.get("PetAktywny")),
+                  "po zdjęciu: PetAktywny %s, PetAktywny2 %s, źródła %s" % (a7.get("PetAktywny"), a7.get("PetAktywny2"),
+                                                                              m7.get("zrodla")))
+            luau('game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("Pets") return "ok"', "Client")
+            out = call("get_console_output")["text"]
+            zle, ostatni = [], ""
+            for l in out.splitlines():                           # stos ostrzeżenia „Infinite yield possible” to nie błąd
+                stos = l.startswith("Script '") or l.startswith("Stack ")
+                if not stos:
+                    ostatni = l
+                if (any(n in l for n in ("OknoPetow", "GwiazdkiPetow", "PetyProba", "StanGracza"))
+                        and ("Error" in l or "error" in l or l.startswith("Script '"))
+                        and not (stos and ostatni.startswith("Infinite yield possible"))
+                        and not any(z in l for z in ZNANE_W_KONSOLI)):
+                    zle.append(l)
+            zapisz("O08", {"bledy": zle[:40]})
+            punkt("O08", not zle, "błędów okna/petów/stanu w konsoli: %d" % len(zle))
+
         # ================================================================ P00 Edit
         nie_usypiaj()
         if "Current Studio Mode: Edit" not in call("get_studio_state")["text"]:
@@ -1008,7 +1161,9 @@ def main():
                 time.sleep(2)
                 wk = js(KOD["wybor_klasy"], "Client")
             punkt("P02", bool(wk.get("klasa")) and not wk.get("ekran"), "wybór klasy: %s" % wk)
-            if tylko_bagno:
+            if tylko_okno:
+                proba_okna()
+            elif tylko_bagno:
                 proba_bagna()
             elif tylko_zagroda:
                 proba_zagrody()
@@ -1249,9 +1404,11 @@ def main():
                 punkt("P11b", kopie.get(PET11, 0) >= 3 and w11b.get("ok") is True and w11b.get("gwiazdki") == oczek11b["gwiazdki"]
                       and kopie_po.get(PET11) == kopie.get(PET11, 0) - oczek11b["zabrac"]
                       and (s11b2.get("gwiazdki") or {}).get(PET11) == oczek11b["gwiazdki"]
-                      and atr("Gold").get("Gold", 0) >= (zl11b or 0),
-                      "kopie %s → %s, gwiazdki %s, napis %r" % (kopie.get(PET11), kopie_po.get(PET11),
-                                                                s11b2.get("gwiazdki"), w11b.get("tekst")))
+                      # D-292 (Karol 16.12): łączenie kosztuje Rybki (cena z LogikaPetow.polaczenie) — spadek o cenę,
+                      # zagroda dolicza w tym czasie najwyżej kilka Rybek
+                      and 0 <= atr("Gold").get("Gold", 0) - ((zl11b or 0) - oczek11b.get("cena", 0)) <= 50,
+                      "kopie %s → %s, gwiazdki %s, cena %s Rybek, napis %r" % (kopie.get(PET11), kopie_po.get(PET11),
+                                                                s11b2.get("gwiazdki"), oczek11b.get("cena"), w11b.get("tekst")))
                 # ================================================================ P11c dochód poza grą (D-286)
                 O11 = D["zagroda"]["offline"]
                 st11c = ((serwer('"zagroda"') or {}).get("stan") or {})

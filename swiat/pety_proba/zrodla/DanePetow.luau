@@ -29,6 +29,7 @@ return {
 			jajko = "jajko_lesne",
 			rybki_s = 0.0375,
 			sprzedaz = 18,
+			cena_laczenia = { 150, 300, 600 },
 		},
 		{
 			id = "mchowy_slimak",
@@ -40,6 +41,7 @@ return {
 			jajko = "jajko_lesne",
 			rybki_s = 0.0625,
 			sprzedaz = 36,
+			cena_laczenia = { 220, 450, 900 },
 		},
 		{
 			id = "lisciolis",
@@ -51,6 +53,7 @@ return {
 			jajko = "jajko_lesne",
 			rybki_s = 0.1,
 			sprzedaz = 75,
+			cena_laczenia = { 300, 600, 1200 },
 		},
 		{
 			id = "swietlikowka",
@@ -66,6 +69,7 @@ return {
 			jajko = "jajko_lesne",
 			rybki_s = 0.1625,
 			sprzedaz = 135,
+			cena_laczenia = { 450, 900, 1800 },
 		},
 		{
 			id = "jelonek_gaju",
@@ -81,6 +85,7 @@ return {
 			jajko = "jajko_lesne",
 			rybki_s = 0.25,
 			sprzedaz = 240,
+			cena_laczenia = { 750, 1500, 3000 },
 		},
 		{
 			id = "palkus",
@@ -92,6 +97,7 @@ return {
 			jajko = "jajko_bagienne",
 			rybki_s = 0.0938,
 			sprzedaz = 45,
+			cena_laczenia = { 380, 750, 1500 },
 		},
 		{
 			id = "nenufarek",
@@ -103,6 +109,7 @@ return {
 			jajko = "jajko_bagienne",
 			rybki_s = 0.1562,
 			sprzedaz = 90,
+			cena_laczenia = { 560, 1120, 2250 },
 		},
 		{
 			id = "wazeczka",
@@ -114,6 +121,7 @@ return {
 			jajko = "jajko_bagienne",
 			rybki_s = 0.25,
 			sprzedaz = 187,
+			cena_laczenia = { 750, 1500, 3000 },
 		},
 		{
 			id = "ognik",
@@ -125,6 +133,7 @@ return {
 			jajko = "jajko_bagienne",
 			rybki_s = 0.4062,
 			sprzedaz = 337,
+			cena_laczenia = { 1120, 2250, 4500 },
 		},
 		{
 			id = "perlowa_wydra",
@@ -140,6 +149,7 @@ return {
 			jajko = "jajko_bagienne",
 			rybki_s = 0.625,
 			sprzedaz = 600,
+			cena_laczenia = { 1880, 3750, 7500 },
 		},
 		{
 			id = "ananasik",
@@ -151,6 +161,7 @@ return {
 			jajko = "jajko_dzungli",
 			rybki_s = 0.1687,
 			sprzedaz = 102,
+			cena_laczenia = { 850, 1700, 3400 },
 		},
 		{
 			id = "leniwczyk",
@@ -162,6 +173,7 @@ return {
 			jajko = "jajko_dzungli",
 			rybki_s = 0.2812,
 			sprzedaz = 204,
+			cena_laczenia = { 1280, 2550, 5100 },
 		},
 		{
 			id = "tukanik",
@@ -173,6 +185,7 @@ return {
 			jajko = "jajko_dzungli",
 			rybki_s = 0.45,
 			sprzedaz = 425,
+			cena_laczenia = { 1700, 3400, 6800 },
 		},
 		{
 			id = "posazek",
@@ -184,6 +197,7 @@ return {
 			jajko = "jajko_dzungli",
 			rybki_s = 0.7313,
 			sprzedaz = 765,
+			cena_laczenia = { 2550, 5100, 10200 },
 		},
 		{
 			id = "jaguarek",
@@ -199,6 +213,7 @@ return {
 			jajko = "jajko_dzungli",
 			rybki_s = 1.125,
 			sprzedaz = 1360,
+			cena_laczenia = { 4250, 8500, 17000 },
 		},
 	},
 	jajka = {
@@ -343,9 +358,17 @@ return {
 		plus_s = 1.6,
 		gwiazdki = {
 			_opis = "16.12.2026 (D-286, Karol; pytanie 207 a): łączenie — trzy kopie tego samego peta dają jednego z gwiazdką (zabiera kopii_na_krok − 1 kopie, gatunek dostaje +1 gwiazdkę, najwyżej maks). Gwiazdka mnoży tylko Rybki z zagrody (mnozniki: 1, 2, 3 gwiazdki); premie do statystyk zostają (D-286 podniosło je osobno: 5/20/35/50 %). Gwiazdki gatunku żyją w pakiecie zapisu PetyProba (pole gwiazdki); bez kopii gwiazdki znikają.",
+			_d292 = "16.12.2026 wieczór (D-292, Karol: „Mergowanie petów powinno kosztować … mergowanie powinno dawać lepsze rybki/sec wtedy”): łączenie kosztuje Rybki (ceny niżej) i daje wyraźnie więcej Rybek z zagrody — mnożniki ×2 / ×3 / ×4,5 (były ×1,6 / ×2,4 / ×3,5). Robocze, do optymalizacji D-280. Zwrot gwiazdki w samym dochodzie zagrody: ok. 1–3 h gry (plus dochód poza grą).",
 			maks = 3,
 			kopii_na_krok = 3,
-			mnozniki = { 1.6, 2.4, 3.5 },
+			mnozniki = { 2, 3, 4.5 },
+			ceny = {
+				_opis = "16.12.2026 (D-292, propozycja agenta, liczby robocze): cena łączenia w Rybkach = podłoga ceny jajka peta × ulamki_rzadkosci[rzadkość] × mnozniki_krokow[gwiazdka, którą pet dostaje], zaokrąglona do zaokraglenie (najmniej zaokraglenie). Las (jajko 300): Common 150 / 300 / 600, Legendary 750 / 1500 / 3000; Bagno ×2,5, Dżungla ×5,7. Płaci StanGracza (WydajZloto, źródło PetyProba, cel polacz_petow) razem z zabraniem kopii.",
+				ulamki_rzadkosci = { pospolity = 0.5, zwykly = 0.75, rzadki = 1, epicki = 1.5, legendarny = 2.5 },
+				mnozniki_krokow = { 1, 2, 4 },
+				zaokraglenie = 10,
+				cel = "polacz_petow",
+			},
 		},
 		offline = {
 			_opis = "16.12.2026 (D-286, Karol; pytanie 207 a): dochód poza grą — ulamek stawki zagrody (z gwiazdkami i FISH FEAST), najwyżej maks_h godzin; węzeł drzewka (atrybut drzewko.atrybut_offline, godziny) podnosi limit najwyżej do maks_h_drzewko. Czas tylko z zegara serwera: os.time() zapisywany w pakiecie PetyProba co zapis_co_s i przy wyjściu; brak znacznika albo znacznik z przyszłości = 0; krócej niż min_s = 0. Wypłata przy wejściu, Rybki przez StanGracza/Pety (przychod) z celem cel, po kwota_naraz.",
@@ -539,6 +562,7 @@ return {
 		offline = "While you were away: +%s Fish",
 		polaczony = "%s is now %s",
 		polacz_za_malo = "You need %d copies to merge",
+		polacz_rybki = "You need %s fish to merge",
 		polacz_maks = "This pet has max stars",
 	},
 	ukrycie = {
@@ -2994,9 +3018,9 @@ return {
 		},
 		mnoznik_gwiazdek = {
 			{ n = 0, wynik = 1 },
-			{ n = 1, wynik = 1.6 },
-			{ n = 2, wynik = 2.4 },
-			{ n = 3, wynik = 3.5 },
+			{ n = 1, wynik = 2 },
+			{ n = 2, wynik = 3 },
+			{ n = 3, wynik = 4.5 },
 			{ n = 4, wynik = 1 },
 			{ n = -1, wynik = 1 },
 			{ n = 1.5, wynik = 1 },
@@ -3048,13 +3072,13 @@ return {
 					swietlikowka = "2",
 				},
 				pet = "zoledziak",
-				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 2, potrzeba = 3 },
+				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 2, potrzeba = 3, cena = 300 },
 			},
 			{
 				kopie = { zoledziak = 3, jelonek_gaju = 1, perlowa_wydra = 0, mchowy_slimak = 5 },
 				gw = {},
 				pet = "zoledziak",
-				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 1, potrzeba = 3 },
+				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 1, potrzeba = 3, cena = 150 },
 			},
 			{
 				kopie = { zoledziak = 3, jelonek_gaju = 1, perlowa_wydra = 0, mchowy_slimak = 5 },
@@ -3068,7 +3092,7 @@ return {
 					swietlikowka = "2",
 				},
 				pet = "jelonek_gaju",
-				wynik = { ok = false, powod = "maks", zabrac = 0, gwiazdki = 3, potrzeba = 3 },
+				wynik = { ok = false, powod = "maks", zabrac = 0, gwiazdki = 3, potrzeba = 3, cena = 0 },
 			},
 			{
 				kopie = { zoledziak = 3, jelonek_gaju = 1, perlowa_wydra = 0, mchowy_slimak = 5 },
@@ -3082,7 +3106,7 @@ return {
 					swietlikowka = "2",
 				},
 				pet = "mchowy_slimak",
-				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 1, potrzeba = 3 },
+				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 1, potrzeba = 3, cena = 220 },
 			},
 			{
 				kopie = { zoledziak = 3, jelonek_gaju = 1, perlowa_wydra = 0, mchowy_slimak = 5 },
@@ -3096,7 +3120,7 @@ return {
 					swietlikowka = "2",
 				},
 				pet = "perlowa_wydra",
-				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3 },
+				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3, cena = 0 },
 			},
 			{
 				kopie = { zoledziak = 3, jelonek_gaju = 1, perlowa_wydra = 0, mchowy_slimak = 5 },
@@ -3110,27 +3134,30 @@ return {
 					swietlikowka = "2",
 				},
 				pet = "obcy",
-				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3 },
+				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3, cena = 0 },
 			},
 			{
 				kopie = { zoledziak = 2 },
 				gw = {},
 				pet = "zoledziak",
-				wynik = { ok = false, powod = "za_malo", zabrac = 0, gwiazdki = 0, potrzeba = 3 },
+				wynik = { ok = false, powod = "za_malo", zabrac = 0, gwiazdki = 0, potrzeba = 3, cena = 150 },
 			},
 			{
 				kopie = { zoledziak = 9 },
 				gw = { zoledziak = 2 },
 				pet = "zoledziak",
-				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 3, potrzeba = 3 },
+				wynik = { ok = true, powod = "ok", zabrac = 2, gwiazdki = 3, potrzeba = 3, cena = 600 },
 			},
 			{
 				kopie = { zoledziak = 9 },
 				gw = { zoledziak = 3 },
 				pet = "zoledziak",
-				wynik = { ok = false, powod = "maks", zabrac = 0, gwiazdki = 3, potrzeba = 3 },
+				wynik = { ok = false, powod = "maks", zabrac = 0, gwiazdki = 3, potrzeba = 3, cena = 0 },
 			},
-			{ pet = "zoledziak", wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3 } },
+			{
+				pet = "zoledziak",
+				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3, cena = 0 },
+			},
 			{
 				kopie = { zoledziak = 3, jelonek_gaju = 1, perlowa_wydra = 0, mchowy_slimak = 5 },
 				gw = {
@@ -3143,7 +3170,7 @@ return {
 					swietlikowka = "2",
 				},
 				pet = 7,
-				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3 },
+				wynik = { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = 3, cena = 0 },
 			},
 		},
 		stan_zagrody_gw = {
@@ -3179,8 +3206,8 @@ return {
 					miejsc = 5,
 					miejsc_maks = 5,
 					stoja = { "jaguarek", "perlowa_wydra", "jelonek_gaju", "posazek", "ognik" },
-					stawka_s = 4.6375,
-					opis = "+278 fish/min",
+					stawka_s = 5.2625,
+					opis = "+316 fish/min",
 					reczny = false,
 				},
 			},
@@ -3209,8 +3236,8 @@ return {
 					miejsc = 5,
 					miejsc_maks = 5,
 					stoja = { "zoledziak", "jelonek_gaju" },
-					stawka_s = 0.33999999999999997,
-					opis = "+20 fish/min",
+					stawka_s = 0.3625,
+					opis = "+22 fish/min",
 					reczny = true,
 				},
 			},
@@ -3267,5 +3294,5 @@ return {
 			{ w = 1000.5, t = 4600.25, s = 0.1625, h = 4, ile = 292, sek = 3599 },
 		},
 	},
-	skrot = "45b72276467b",
+	skrot = "bd827c8c3b4d",
 }

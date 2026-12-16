@@ -149,9 +149,17 @@
     "plus_s": 1.6,
     "gwiazdki": {
       "_opis": "16.12.2026 (D-286, Karol; pytanie 207 a): łączenie — trzy kopie tego samego peta dają jednego z gwiazdką (zabiera kopii_na_krok − 1 kopie, gatunek dostaje +1 gwiazdkę, najwyżej maks). Gwiazdka mnoży tylko Rybki z zagrody (mnozniki: 1, 2, 3 gwiazdki); premie do statystyk zostają (D-286 podniosło je osobno: 5/20/35/50 %). Gwiazdki gatunku żyją w pakiecie zapisu PetyProba (pole gwiazdki); bez kopii gwiazdki znikają.",
+      "_d292": "16.12.2026 wieczór (D-292, Karol: „Mergowanie petów powinno kosztować … mergowanie powinno dawać lepsze rybki/sec wtedy”): łączenie kosztuje Rybki (ceny niżej) i daje wyraźnie więcej Rybek z zagrody — mnożniki ×2 / ×3 / ×4,5 (były ×1,6 / ×2,4 / ×3,5). Robocze, do optymalizacji D-280. Zwrot gwiazdki w samym dochodzie zagrody: ok. 1–3 h gry (plus dochód poza grą).",
       "maks": 3,
       "kopii_na_krok": 3,
-      "mnozniki": [1.6, 2.4, 3.5]
+      "mnozniki": [2.0, 3.0, 4.5],
+      "ceny": {
+        "_opis": "16.12.2026 (D-292, propozycja agenta, liczby robocze): cena łączenia w Rybkach = podłoga ceny jajka peta × ulamki_rzadkosci[rzadkość] × mnozniki_krokow[gwiazdka, którą pet dostaje], zaokrąglona do zaokraglenie (najmniej zaokraglenie). Las (jajko 300): Common 150 / 300 / 600, Legendary 750 / 1500 / 3000; Bagno ×2,5, Dżungla ×5,7. Płaci StanGracza (WydajZloto, źródło PetyProba, cel polacz_petow) razem z zabraniem kopii.",
+        "ulamki_rzadkosci": {"pospolity": 0.5, "zwykly": 0.75, "rzadki": 1.0, "epicki": 1.5, "legendarny": 2.5},
+        "mnozniki_krokow": [1, 2, 4],
+        "zaokraglenie": 10,
+        "cel": "polacz_petow"
+      }
     },
     "offline": {
       "_opis": "16.12.2026 (D-286, Karol; pytanie 207 a): dochód poza grą — ulamek stawki zagrody (z gwiazdkami i FISH FEAST), najwyżej maks_h godzin; węzeł drzewka (atrybut drzewko.atrybut_offline, godziny) podnosi limit najwyżej do maks_h_drzewko. Czas tylko z zegara serwera: os.time() zapisywany w pakiecie PetyProba co zapis_co_s i przy wyjściu; brak znacznika albo znacznik z przyszłości = 0; krócej niż min_s = 0. Wypłata przy wejściu, Rybki przez StanGracza/Pety (przychod) z celem cel, po kwota_naraz.",
@@ -315,6 +323,7 @@
     "offline": "While you were away: +%s Fish",
     "polaczony": "%s is now %s",
     "polacz_za_malo": "You need %d copies to merge",
+    "polacz_rybki": "You need %s fish to merge",
     "polacz_maks": "This pet has max stars"
   },
   "ukrycie": {

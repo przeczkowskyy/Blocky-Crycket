@@ -11,6 +11,12 @@
 	Dół: EQUIP BEST, UNEQUIP ALL, SELL PETS — tryb sprzedaży wielu naraz (klik zaznacza nadmiar kopii; pet założony
 	i pet w zagrodzie zostawiają jedną kopię), wtedy guziki to „SELL N FOR X” (pierwszy klik pyta), CLEAR, CANCEL.
 
+	Karol 16.12 wieczór (D-292, agent Karola na zlecenie Karola): „Pety zamiast przycisku EQUIP mają się dać
+	przeciągać tak samo jak bronie” — peta zakłada się przeciągnięciem z plecaka na miejsce EQUIPPED (albo dwuklikiem /
+	dwoma szybkimi dotknięciami, jak w ekwipunku), zdejmuje przeciągnięciem z miejsca poza pas (albo dwuklikiem na
+	miejscu); klik nadal wybiera peta na kartę. Zwolniony guzik pod kartą to MERGE z ceną w Rybkach (moduł
+	GwiazdkiPetow). Pet ze slotu 2 daje już swoją premię (serwer), więc premia drużyny pokazuje obu.
+
 	Dane i polecenia: ReplicatedStorage.OknoPetow (src/server/OknoPetow.server.luau; serwer petów Karola).
 	Ikony: Shared.IkonyPetow, ramki i kolory rzadkości: Shared.CandyKit, liczby: Shared.Liczby (D-252).
 ]]
@@ -19,6 +25,7 @@ local RS = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TS = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("OknoPetow") :: ScreenGui
@@ -34,7 +41,8 @@ local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
 local okG, Gwiazdki = pcall(require, script.Parent:WaitForChild("GwiazdkiPetow"))
 if not okG or type(Gwiazdki) ~= "table" then
 	warn("[OknoPetow] GwiazdkiPetow: " .. tostring(Gwiazdki))
-	Gwiazdki = { kafel = function() end, karta = function() end, prosba = function() end }
+	Gwiazdki = { kafel = function() end, karta = function() end, prosba = function() end, kliknij = function() end,
+		gotowy = function() end }
 end
 
 CandyOkno.dopasuj(panel) -- okno w pikselach projektu, zmniejszane do ekranu razem z obrysami i ramkami
@@ -212,9 +220,9 @@ local function rysujGore()
 		local p = wiersz(zal[i])
 		ramka.Visible = p ~= nil
 		if p then
-			-- pet ze slotu 2 na razie tylko chodzi za graczem, premii nie daje (serwer petów, 29.11)
-			napis(ramka, "Text").Text = if i == 1 then waluta(if p.krotko and p.krotko ~= "" then p.krotko else (p.skill or ""))
-				else p.nazwa .. ": bonus coming soon"
+			-- D-292 (16.12 wieczór): pet ze slotu 2 daje już swoją premię (serwer: modyfikator "pety2") — było „bonus coming soon”
+			local opis = waluta(if p.krotko and p.krotko ~= "" then p.krotko else (p.skill or ""))
+			napis(ramka, "Text").Text = if i == 1 then opis else p.nazwa .. ": " .. opis
 			local obrys = ramka:FindFirstChildOfClass("UIStroke")
 			if obrys then
 				obrys.Color = kolor(p)
@@ -234,6 +242,9 @@ local function rysujPlecak()
 		local p = if ok then s.pety[i] else nil
 		ustawKafel(kom:WaitForChild("Tile"), p)
 		Gwiazdki.kafel(kom:WaitForChild("Tile"), if p then p.gwiazdki else 0) -- D-286
+		-- D-292: zielony „!” — tego peta można teraz połączyć (kopie i Rybki)
+		Gwiazdki.gotowy(kom:WaitForChild("Tile"), p ~= nil and not trybSprzedazy and p.polacz ~= nil and p.polacz.moze == true
+			and p.polacz.stac ~= false)
 		napis(kom, "PetName").Text = if p then string.upper(p.nazwa) else ""
 		local licznik = kom:WaitForChild("Count") :: Frame
 		licznik.Visible = p ~= nil and p.kopie > 1
@@ -272,7 +283,9 @@ local function rysujPlecak()
 	end
 end
 
-local TRESC_KARTY = { "Header", "PetName", "Tile", "Rarity", "Bonus", "Pen", "Owned", "SellHint", "SellButton", "EquipButton" }
+-- EquipButton (od D-292 guzik MERGE) pokazuje i chowa moduł GwiazdkiPetow
+local TRESC_KARTY = { "Header", "PetName", "Tile", "Rarity", "Bonus", "Pen", "Owned", "SellHint", "SellButton" }
+local POZ_SELL = (karta:WaitForChild("SellButton") :: GuiObject).Position -- SELL po lewej, gdy obok jest MERGE
 local function rysujKarte()
 	local p = wiersz(wybrany)
 	for _, n in ipairs(TRESC_KARTY) do
@@ -283,6 +296,7 @@ local function rysujKarte()
 	napis(karta, "Empty").Visible = p == nil
 	if not p then
 		napis(karta, "Empty").Text = if stan and stan.ok and #stan.pety == 0 then "No pets yet - hatch an egg!" else "Tap a pet to see its details"
+		guzikZaloz.Visible = false
 		return
 	end
 	local k = kolor(p)
@@ -304,13 +318,15 @@ local function rysujKarte()
 	local w = zalozonyW(p.pet)
 	napis(karta:WaitForChild("Owned"), "Text").Text = string.format("%d %s, %s", p.kopie, if p.kopie == 1 then "copy" else "copies",
 		if w then "equipped" else "none equipped")
-	Gwiazdki.karta(karta:WaitForChild("Owned") :: Frame, p) -- D-286: MERGE (3 kopie → gwiazdka)
+	-- D-286 / D-292: MERGE z ceną na dużym guziku pod kartą (dawny EQUIP) i Rybki/s po połączeniu w wierszu IN PET PEN
+	Gwiazdki.karta(karta:WaitForChild("Owned") :: Frame, p, guzikZaloz, karta:WaitForChild("Pen") :: Frame)
+	local sell = karta:WaitForChild("SellButton") :: GuiObject
+	sell.Position = if guzikZaloz.Visible then POZ_SELL else UDim2.new(0.5, 0, POZ_SELL.Y.Scale, POZ_SELL.Y.Offset)
 	local n, powod = doSprzedazy(p)
 	napis(karta, "SellHint").Text = if n > 0 then "Sell one copy: " .. Liczby.skrot(p.sprzedaz or 0)
 		elseif powod == "EQUIPPED" then "Equipped pet keeps its last copy"
 		else "Pet in the pen keeps its last copy"
 	napis(guzikSprzedaj, "Label").Text = if os.clock() < potwierdzenieKarty then "SURE?" else "SELL"
-	napis(guzikZaloz, "Label").Text = if w then "UNEQUIP" else "EQUIP"
 end
 
 local function rysuj()
@@ -368,29 +384,206 @@ local function podlacz(b: GuiButton, akcja: () -> ())
 	end)
 end
 
+------------------------------------------------------------------ przeciąganie i dwuklik (D-292, Karol 16.12 wieczór)
+-- Jak w oknie ekwipunku (EquipmentPanelClient): po 6 px ruchu kliknięcie staje się przeciąganiem, nad oknem leci „duch”
+-- kafelka (kopia ramki i ikony, uniesiony ×1,12), po puszczeniu dolatuje do miejsca albo wraca. Dwuklik (albo dwa
+-- szybkie dotknięcia na telefonie) w peta w plecaku zakłada go na pierwsze wolne miejsce, dwuklik na miejscu zdejmuje.
+local DRAG_START = 6
+local DWUKLIK = 0.4
+local ODLOT = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local drag: any = nil -- { pet, zSlotu (1|2|nil), kafel, start, ghost?, skala? }
+local poPrzeciagnieciu = 0 -- do kiedy (os.clock) ignorować Activated po puszczeniu ducha
+local ostatnieKlikniecie: any = nil -- { pet, czas }
+
+local function otwartychSlotow(): number
+	return if stan and stan.ok and type(stan.sloty) == "number" then stan.sloty else 2
+end
+
+local function nad(g: GuiObject, pos: Vector2): boolean
+	local a, z = g.AbsolutePosition, g.AbsoluteSize
+	return pos.X >= a.X and pos.X <= a.X + z.X and pos.Y >= a.Y and pos.Y <= a.Y + z.Y
+end
+
+local function slotPod(pos: Vector2): number?
+	for i = 1, otwartychSlotow() do
+		if slotyGory[i] and nad(slotyGory[i], pos) then
+			return i
+		end
+	end
+	return nil
+end
+
+local function dwuklik(pet: string): boolean
+	local teraz, o = os.clock(), ostatnieKlikniecie
+	if o and o.pet == pet and teraz - o.czas <= DWUKLIK then
+		ostatnieKlikniecie = nil
+		return true
+	end
+	ostatnieKlikniecie = { pet = pet, czas = teraz }
+	return false
+end
+
+local function odlot(d: any, cel: GuiObject?)
+	local g, skala = d.ghost, d.skala
+	if cel then
+		local inset = GuiService:GetGuiInset()
+		local p = cel.AbsolutePosition + cel.AbsoluteSize / 2
+		TS:Create(g, ODLOT, { Position = UDim2.fromOffset(p.X + inset.X, p.Y + inset.Y) }):Play()
+		TS:Create(skala, ODLOT, { Scale = 1 }):Play()
+	else
+		TS:Create(skala, ODLOT, { Scale = 0.5 }):Play()
+	end
+	task.delay(ODLOT.Time, function()
+		g:Destroy()
+	end)
+end
+
+local function przygas(kafel: Instance, przezroczystosc: number)
+	for _, n in { "Frame", "Icon" } do
+		local c = kafel:FindFirstChild(n)
+		if c and c:IsA("ImageLabel") then
+			c.ImageTransparency = przezroczystosc
+		end
+	end
+end
+
+UIS.InputBegan:Connect(function(wejscie)
+	local t = wejscie.UserInputType
+	if not otwarte or drag or trybSprzedazy or wToku
+		or (t ~= Enum.UserInputType.MouseButton1 and t ~= Enum.UserInputType.Touch) then
+		return
+	end
+	local pos = Vector2.new(wejscie.Position.X, wejscie.Position.Y)
+	if not (stan and stan.ok) then
+		return
+	end
+	for i, kom in ipairs(komorki) do
+		local p = stan.pety[i]
+		if p and nad(kom, pos) then
+			drag = { pet = p.pet, kafel = kom:WaitForChild("Tile"), start = pos }
+			return
+		end
+	end
+	local i = slotPod(pos)
+	local id = if i == 1 then stan.pierwszy elseif i == 2 then stan.drugi else nil
+	if i and id then
+		drag = { pet = id, zSlotu = i, kafel = slotyGory[i], start = pos }
+	end
+end)
+
+UIS.InputChanged:Connect(function(wejscie)
+	if not drag then
+		return
+	end
+	local t = wejscie.UserInputType
+	if t ~= Enum.UserInputType.MouseMovement and t ~= Enum.UserInputType.Touch then
+		return
+	end
+	local pos = Vector2.new(wejscie.Position.X, wejscie.Position.Y)
+	if not drag.ghost and (pos - drag.start).Magnitude >= DRAG_START then
+		local k = drag.kafel :: GuiObject
+		local g = Instance.new("Frame")
+		g.Name = "PetGhost"
+		g.BackgroundTransparency = 1
+		g.AnchorPoint = Vector2.new(0.5, 0.5)
+		g.Size = UDim2.fromOffset(k.AbsoluteSize.X, k.AbsoluteSize.Y)
+		g.ZIndex = 50
+		for _, n in { "Frame", "Icon" } do
+			local c = k:FindFirstChild(n)
+			if c and c:IsA("ImageLabel") then
+				local kopia = c:Clone()
+				kopia.ZIndex = if n == "Icon" then 52 else 51
+				if kopia.ScaleType == Enum.ScaleType.Slice then
+					kopia.SliceScale *= CandyOkno.skala()
+				end
+				kopia.Parent = g
+			end
+		end
+		local skala = Instance.new("UIScale")
+		skala.Parent = g
+		g.Parent = gui
+		TS:Create(skala, TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.12 }):Play()
+		drag.ghost, drag.skala = g, skala
+		przygas(k, 0.6)
+		ostatnieKlikniecie = nil
+	end
+	if drag.ghost then
+		local inset = GuiService:GetGuiInset()
+		drag.ghost.Position = UDim2.fromOffset(pos.X + inset.X, pos.Y + inset.Y)
+	end
+end)
+
+UIS.InputEnded:Connect(function(wejscie)
+	local t = wejscie.UserInputType
+	if not drag or (t ~= Enum.UserInputType.MouseButton1 and t ~= Enum.UserInputType.Touch) then
+		return
+	end
+	local d = drag
+	drag = nil
+	if not d.ghost then
+		return -- zwykłe kliknięcie: Activated kafelka (wybór, dwuklik)
+	end
+	poPrzeciagnieciu = os.clock() + 0.15
+	przygas(d.kafel, 0)
+	local pos = Vector2.new(wejscie.Position.X, wejscie.Position.Y)
+	local cel = slotPod(pos)
+	if cel and cel ~= d.zSlotu then
+		odlot(d, slotyGory[cel])
+		wybrany = d.pet
+		task.spawn(wyslij, "zaloz_slot", { pet = d.pet, slot = cel })
+	elseif d.zSlotu and not cel and not nad(pas, pos) then
+		odlot(d, nil) -- miejsce → poza pas: zdjęcie
+		task.spawn(wyslij, "zdejmij", d.zSlotu)
+	else
+		odlot(d, d.kafel) -- puszczony obok: wraca na miejsce
+		if not cel and not d.zSlotu and nad(pas, pos) then
+			powiedz("This slot unlocks later in the game")
+		end
+	end
+end)
+
 ------------------------------------------------------------------ kliknięcia
 for i, slot in ipairs(slotyGory) do
 	slot.Activated:Connect(function()
+		if os.clock() < poPrzeciagnieciu then
+			return
+		end
 		local otwartych: number = if stan and stan.ok and type(stan.sloty) == "number" then stan.sloty else 2
 		if i > otwartych then
 			powiedz("This slot unlocks later in the game")
 			return
 		end
 		local id = if stan and stan.ok then (if i == 1 then stan.pierwszy else stan.drugi) else nil
-		if id and not trybSprzedazy then
+		if id and not trybSprzedazy and dwuklik(id) then
+			wyslij("zdejmij", i) -- D-292: dwuklik na miejscu zdejmuje peta
+		elseif id and not trybSprzedazy then
 			wybrany = id
 			potwierdzenieKarty = 0
 			rysuj()
 		elseif not id then
-			powiedz("Pick a pet below and press EQUIP")
+			powiedz("Drag a pet here (or double-tap it)")
 		end
 	end)
 end
 
 for i, kom in ipairs(komorki) do
 	kom.Activated:Connect(function()
+		if os.clock() < poPrzeciagnieciu then
+			return
+		end
 		local p = if stan and stan.ok then stan.pety[i] else nil
 		if not p then
+			return
+		end
+		if not trybSprzedazy and dwuklik(p.pet) then
+			-- D-292: dwuklik w plecaku zakłada peta na pierwsze wolne miejsce (założonego zdejmuje), jak w ekwipunku
+			wybrany = p.pet
+			local w = zalozonyW(p.pet)
+			if w then
+				wyslij("zdejmij", w)
+			else
+				wyslij("zaloz", p.pet)
+			end
 			return
 		end
 		if trybSprzedazy then
@@ -413,17 +606,9 @@ for i, kom in ipairs(komorki) do
 	end)
 end
 
+-- D-292: dawny EQUIP to MERGE (GwiazdkiPetow) — zakładanie idzie przeciąganiem i dwuklikiem (niżej)
 podlacz(guzikZaloz, function()
-	local p = wiersz(wybrany)
-	if not p then
-		return
-	end
-	local w = zalozonyW(p.pet)
-	if w then
-		wyslij("zdejmij", w)
-	else
-		wyslij("zaloz", p.pet)
-	end
+	Gwiazdki.kliknij()
 end)
 
 podlacz(guzikSprzedaj, function()
@@ -522,6 +707,13 @@ local function zamknij()
 	end
 	otwarte = false
 	gui.Enabled = false
+	if drag then -- D-292: przeciąganie przerwane zamknięciem okna
+		if drag.ghost then
+			drag.ghost:Destroy()
+		end
+		przygas(drag.kafel, 0)
+		drag = nil
+	end
 	wyjdzZTrybu() -- okno zawsze otwiera się w zwykłym trybie
 	potwierdzenieKarty = 0
 	powiedz(nil)

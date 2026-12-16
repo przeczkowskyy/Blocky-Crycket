@@ -89,7 +89,7 @@
 		                  | { ok = false, powod ("nie_masz", pet | "aktywny", pet | walidacja) } — 26.11.2026: sprzedaż
 		                  petów (swiat/pety_proba): kopie zabrane i Rybki dopisane jednym wywołaniem, bez przerwy;
 		                  ostatniej kopii peta za graczem nie sprzedaje (PetAktywny zawsze wskazuje posiadanego peta)
-		                  | ("polacz", gracz, { pet, zabrac }) → { ok, kopie } | { ok = false, powod } — 16.12.2026
+		                  | ("polacz", gracz, { pet, zabrac, ile?, zrodlo?, cel? }) → { ok, kopie, zloto? } | { ok = false, powod } — 16.12.2026 (D-292: ile > 0 = cena w Rybkach, jak WydajZloto)
 		                  (D-286, łączenie petów w gwiazdki): zabiera `zabrac` kopii (1…10), zostawia co najmniej jedną;
 		                  gwiazdki gatunku trzyma pakiet petów (DanePakietu PetyProba)
 	Zdalne/ZdarzeniaStanu (RemoteEvent): serwer → klient "awans", poziom, ile; "premia", zloto, doswiadczenie, pet
@@ -1033,10 +1033,19 @@ local function pety(polecenie: any, gracz: any, info: any)
 		if ma < n + 1 then
 			return { ok = false, powod = "nie_masz", pet = info.pet }
 		end
+		-- D-292 (Karol 16.12 wieczór): łączenie kosztuje Rybki — info.ile > 0 to wydatek (źródło i cel jak WydajZloto,
+		-- sprawdzone tam); kopie dopiero po udanym wydatku, bez przerwy między nimi (wydajZloto nie czeka)
+		local w = nil
+		if info.ile ~= nil and info.ile ~= 0 then
+			w = wydajZloto(gracz, { ile = info.ile, zrodlo = info.zrodlo, cel = info.cel })
+			if not w.ok then
+				return w
+			end
+		end
 		p.pety.kopie[info.pet] = ma - n
 		publikujPety(gracz)
 		dolicz("LicznikPolaczen")
-		return { ok = true, kopie = skopiuj(p.pety.kopie) }
+		return { ok = true, kopie = skopiuj(p.pety.kopie), zloto = if w then w.zloto else nil, ile = if w then w.ile else 0 }
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end

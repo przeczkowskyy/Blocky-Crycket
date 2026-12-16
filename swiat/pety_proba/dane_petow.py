@@ -209,6 +209,33 @@ def podloga_ceny(j):
     return min(LP.cena(None, {"cena": c}, 0, tr) for tr in tryby)
 
 
+def ceny_laczenia(U, jajka):
+    """Cena łączenia w gwiazdki (D-292, Karol 16.12.2026: „Mergowanie petów powinno kosztować”; liczby robocze):
+    Rybki za krok k (pet dostaje k-tą gwiazdkę) = max(z, round(podłoga ceny jajka × ulamki_rzadkosci[rzadkość] ×
+    mnozniki_krokow[k] / z) × z), z = zaokraglenie. → {id peta: [cena ★1, cena ★2, …]} (po jednej na gwiazdkę)."""
+    G = U["zagroda"]["gwiazdki"]
+    C = G.get("ceny") or {}
+    ul, mk, z = C.get("ulamki_rzadkosci"), C.get("mnozniki_krokow"), C.get("zaokraglenie")
+    if not (isinstance(ul, dict) and sorted(ul) == sorted(r["id"] for r in U["rzadkosci"])
+            and all(isinstance(v, (int, float)) and 0 < v <= 20 for v in ul.values())):
+        raise BladDanych("zagroda.gwiazdki.ceny.ulamki_rzadkosci: jeden ułamek w (0, 20] na każdą rzadkość")
+    if not (isinstance(mk, list) and len(mk) == G["maks"] and all(isinstance(m, (int, float)) and m > 0 for m in mk)
+            and all(b >= a for a, b in zip(mk, mk[1:]))):
+        raise BladDanych("zagroda.gwiazdki.ceny.mnozniki_krokow: po jednym (> 0, niemalejące) na gwiazdkę")
+    if not (isinstance(z, int) and 1 <= z <= 1000):
+        raise BladDanych("zagroda.gwiazdki.ceny.zaokraglenie: liczba całkowita 1…1000")
+    if not (isinstance(C.get("cel"), str) and re.match(r"^[A-Za-z0-9_]{1,40}$", C["cel"])):
+        raise BladDanych("zagroda.gwiazdki.ceny.cel: litery, cyfry, _ (cel wydatku StanGracza)")
+    rz = {p["id"]: p["rzadkosc"] for p in U["pety"]}
+    ceny = {}
+    for j in jajka:
+        dol = j["podloga_ceny"]
+        for s in j["szanse"]:
+            pid = s["pet"]
+            ceny[pid] = [max(z, int(round(dol * ul[rz[pid]] * m / float(z))) * z) for m in mk]
+    return ceny
+
+
 def ceny_sprzedazy(U, jajka):
     """Sprzedaż petów (26.11.2026, propozycja): Rybki za kopię = max(1, floor(podłoga ceny jajka × ułamek rzadkości)).
     Sprawdza dla każdego jajka: oczekiwany zwrot (szanse × ceny) / podłoga ≤ maks_zwrot_oczekiwany i najdroższy pet /
@@ -390,12 +417,14 @@ def podstawa():
     jajko_peta = {pid: j["id"] for j in jajka for pid in j["pula"]}
     stawki = stawki_zagrody(U, jajko_peta)
     sprzedaz, _zwroty = ceny_sprzedazy(U, jajka)
+    laczenie = ceny_laczenia(U, jajka)  # D-292 (16.12.2026): cena łączenia w Rybkach, po jednej na gwiazdkę
     D = {
         "wersja": 2,
         "kontener": U["kontener"],
         "prefiks": U["prefiks"],
         "rzadkosci": U["rzadkosci"],
-        "pety": [dict(p, jajko=jajko_peta[p["id"]], rybki_s=stawki[p["id"]], sprzedaz=sprzedaz[p["id"]])
+        "pety": [dict(p, jajko=jajko_peta[p["id"]], rybki_s=stawki[p["id"]], sprzedaz=sprzedaz[p["id"]],
+                      cena_laczenia=laczenie[p["id"]])
                  for p in U["pety"]],
         "jajka": jajka,
         "licznik_ceny": {"tryb": LC["tryb"]},
