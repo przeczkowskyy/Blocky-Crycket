@@ -1482,7 +1482,20 @@ workspace.ChildAdded:Connect(function(o)
 end)
 
 ------------------------------------------------------------------ zdarzenia od serwera
-zdarzenia.OnClientEvent:Connect(function(polecenie: any, a: any, b: any)
+-- D-252: duże liczby skrótem (K, M) — wspólny formater src/shared/Liczby.luau; bez niego zwykła liczba
+local function skrotLiczby(n: number): string
+	local sh = ReplicatedStorage:FindFirstChild("Shared")
+	local m = sh and sh:FindFirstChild("Liczby")
+	if m and m:IsA("ModuleScript") then
+		local ok, Liczby = pcall(require, m)
+		if ok and type(Liczby) == "table" and type(Liczby.skrot) == "function" then
+			return Liczby.skrot(n)
+		end
+	end
+	return tostring(math.floor(n))
+end
+
+zdarzenia.OnClientEvent:Connect(function(polecenie: any, a: any, b: any, c: any)
 	if polecenie == "wyklucie" then
 		wyklucie(a)
 	elseif polecenie == "odmowa" then
@@ -1512,6 +1525,18 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, a: any, b: any)
 	elseif polecenie == "zagroda_ulepszona" then
 		if type(a) == "number" then
 			komunikat(string.format(T.ulepszona, a), kolor("FFD54A"), 3)
+		end
+	elseif polecenie == "offline" then -- D-286: Rybki z zagrody za czas poza grą (liczy serwer przy wejściu)
+		if type(a) == "number" and a > 0 then
+			komunikat(string.format(T.offline, skrotLiczby(a)), kolor("FFD54A"), 6)
+		end
+	elseif polecenie == "polaczony" then -- D-286: łączenie w gwiazdki (okno Pets); c = gotowy napis serwera
+		if type(c) == "string" then
+			komunikat(c, kolor("FFD54A"), 3.5)
+		end
+		local t = towarzysze[gracz]
+		if t and a == t.pet then
+			Rig.graj(t.u, "radosc", 1, "spoczynek")
 		end
 	end
 end)

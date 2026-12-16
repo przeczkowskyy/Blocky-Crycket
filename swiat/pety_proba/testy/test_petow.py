@@ -300,9 +300,10 @@ class TestDanych(unittest.TestCase):
             wartosci = list((mod.get("procent") or {}).values()) + list((mod.get("lup") or {}).values())
             if p["rzadkosc"] in ("pospolity", "zwykly"):
                 self.assertNotIn("pasywki", mod, p["id"])
-                self.assertTrue(wartosci and max(wartosci) <= 0.03, (p["id"], mod))
+                self.assertTrue(wartosci and max(wartosci) <= 0.05, (p["id"], mod))  # D-286: do 5 %
             else:
-                self.assertTrue("pasywki" in mod or max(wartosci) >= 0.15, (p["id"], mod))
+                # D-286: rzadki 20 % — pet z dwiema statystykami dzieli premię (Liściolis 10 % + 10 %)
+                self.assertTrue("pasywki" in mod or sum((mod.get("procent") or {}).values()) >= 0.2 - 1e-9, (p["id"], mod))
             for n in mod.get("pasywki", []):
                 self.assertIn(n, Ds["pasywki_silnika"], (p["id"], n))
             rodzaje |= {"lup_" + k for k in mod.get("lup", {})} | {"stat_" + k for k in mod.get("procent", {})}
@@ -472,11 +473,11 @@ class TestLogiki(unittest.TestCase):
                          "You need 1 fish more (you have 999, the upgrade costs 1000)")
         self.assertEqual([LP.procent(x) for x in (0.5, 0.02, 0.005)], ["50%", "2%", "0.5%"])
         self.assertEqual(LP.opis_skilla(D, LP.pet(D, "zoledziak")), "+2% fish from fights")
-        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "lisciolis")), "+15% Dexterity and Luck")
+        self.assertEqual(LP.opis_skilla(D, LP.pet(D, "lisciolis")), "+10% Dexterity and Luck")  # D-286
         self.assertEqual(LP.opis_skilla(D, LP.pet(D, "ognik")), "Fire: sets the enemy ablaze on hit (25%)")
         self.assertEqual(LP.opis_skilla(D, LP.pet(D, "wazeczka")), "Venom: poisons the enemy on hit (30%)")
         self.assertEqual(LP.opis_skilla(D, LP.pet(D, "jelonek_gaju")),
-                         "Crystal: hits land harder, +20% Strength, +5% fish and XP from fights")
+                         "Crystal: hits land harder, +50% Strength, +5% fish and XP from fights")  # D-286
         # waluta to Rybki (D-146, atrybut Gold), po angielsku „fish” (od 29.11.2026, jak HUD): jedna forma w każdym
         # przypadku i przy każdej liczbie — mechanizm odmiany (forma 1 / 2–4 / 5+) zostaje w danych
         oczek = {n: ("fish", "fish", "fish") for n in (0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 100, 101, 102, 112)}
@@ -493,7 +494,7 @@ class TestLogiki(unittest.TestCase):
         self.assertFalse([t for t in teksty if "Złot" in t or "złot" in t], "waluta to Rybki, nie Złoto")
         self.assertFalse([t for t in teksty if re.search(r"\b(gold|coins?)\b", t, re.I)], "waluta to fish, nie gold")
         self.assertEqual((LP.opis_skilla_krotki(D, LP.pet(D, "ognik")), LP.opis_skilla_krotki(D, LP.pet(D, "lisciolis"))),
-                         ("Fire", "+15% Dexterity and Luck"))
+                         ("Fire", "+10% Dexterity and Luck"))
         self.assertEqual(LP.mod_peta(D, "ognik"), {"pasywki": ["ognista_rozdzka"], "zaklecie": "podpalenie"})
         self.assertEqual(LP.mod_peta(D, "wazeczka"), {"pasywki": ["kumulowanie_trucizny"], "zaklecie": "trucizna"})
         self.assertEqual(LP.premia_peta(D, "lisciolis"), {"zloto": 0, "doswiadczenie": 0})
@@ -743,6 +744,7 @@ class _Wywolanie:
 
 # 3.12.2026: drabina miejsc zagrody sprzed rozmowy z przewodnikiem (2 → 4 → 6 → 8) — tylko do prób mechanizmu ulepszania
 # i pełnej zagrody; w grze zagroda ma jeden poziom (5 miejsc, ustawienia.json → zagroda.poziomy)
+OFF_ZWLOKA = 5   # D-286: SerwerPetow liczy dochód poza grą OFFLINE_ZWLOKA_S (4 s) po wczytaniu profilu
 DRABINA_ZAGRODY = [{"miejsc": 2, "cena": 0}, {"miejsc": 4, "cena": 1000}, {"miejsc": 6, "cena": 3000},
                    {"miejsc": 8, "cena": 7500}]
 
@@ -1147,7 +1149,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.sw.krok(1)
         self.ev.na_serwer.odpal(self.gracz.t, "wybierz", "jelonek_gaju")
         m = self.hak("stan", self.gracz.t)["modyfikatory"]
-        self.assertEqual((m["procent"], m["pasywki"]), ({"Strength": 0.2}, LP.mod_peta(D, "jelonek_gaju")["pasywki"]))
+        self.assertEqual((m["procent"], m["pasywki"]), ({"Strength": 0.5}, LP.mod_peta(D, "jelonek_gaju")["pasywki"]))  # D-286
         self.assertAlmostEqual(m["lup"]["zloto"], 0.05)
         self.sw.krok(1)
         self.ev.na_serwer.odpal(self.gracz.t, "odstaw")
@@ -1334,6 +1336,87 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.atr("Gold"), zl)
         self.assertEqual([x for x in self.sw.ostrzezenia if not re.search(r"zgodno\S* logiki: (poziom|miejsca)_zagrody", x)], [])  # drabina ≠ dane
 
+    def test_5m_laczenie_w_gwiazdki(self):
+        """D-286 (Karol 16.12, pytanie 207 a): trzy kopie → +1 gwiazdka gatunku (StanGracza zabiera dwie kopie), za mało
+        kopii → odmowa bez zmian, gwiazdki w pakiecie zapisu, po sprzedaży wszystkich kopii gwiazdki znikają."""
+        G = D["zagroda"]["gwiazdki"]
+        self.uruchom(zloto=300 * 6)
+        self.kup_las(0.0, 0.6, 0.6, 0.6)          # Żołędziak (za graczem) i trzy Ślimaki
+        self.sw.krok(OFF_ZWLOKA)
+        pety = lambda: self.hak("stan", self.gracz.t)["pety"]["kopie"]
+        self.assertEqual(pety()["mchowy_slimak"], 3)
+        zl = self.atr("Gold")
+        w = self.hak("polacz", self.gracz.t, "mchowy_slimak")
+        self.assertEqual((w["ok"], w["gwiazdki"], w["mnoznik"]), (True, 1, G["mnozniki"][0]), w)
+        self.assertEqual(pety()["mchowy_slimak"], 3 - (G["kopii_na_krok"] - 1))
+        self.assertEqual(self.atr("Gold"), zl, "łączenie nie płaci i nie kosztuje Rybek")
+        self.assertEqual(self.hak("stan", self.gracz.t)["gwiazdki"], {"mchowy_slimak": 1})
+        dane = self.sw.wolaj(self.inne["DanePakietu"].t.get("OnInvoke"), "czytaj", self.gracz.t,
+                             D["zagroda"]["pakiet_danych"])
+        self.assertEqual(LM.z_luau(dane[0])["gwiazdki"], {"mchowy_slimak": 1})
+        w = self.hak("polacz", self.gracz.t, "mchowy_slimak")
+        self.assertEqual((w["ok"], w["powod"]), (False, "za_malo"))
+        self.assertEqual(pety()["mchowy_slimak"], 1)
+        self.assertEqual(self.hak("polacz", self.gracz.t, "jelonek_gaju")["powod"], "nie_masz")
+        self.assertEqual(self.hak("polacz", self.gracz.t, "nie_ma_takiego")["powod"], "nie_masz")
+        polaczone = self.od_serwera("polaczony")
+        self.assertEqual(len(polaczone), 1)
+        self.assertIn("\u2605", polaczone[0][3])
+        self.assertEqual(self.kp.atrybuty.get("LicznikPolaczen"), 1)
+        # gwiazdka mnoży Rybki ślimaka w zagrodzie
+        st = self.zagroda()["stan"]
+        self.assertIn("mchowy_slimak", st["stoja"])
+        p = next(x for x in D["pety"] if x["id"] == "mchowy_slimak")
+        self.assertAlmostEqual(st["stawka_s"], p["rybki_s"] * G["mnozniki"][0], places=9)
+        # sprzedaż ostatniej kopii (ślimak w zagrodzie: najpierw z zagrody) — gwiazdki znikają
+        self.hak("zagroda_zmien", self.gracz.t, "mchowy_slimak", False)
+        w = self.hak("sprzedaj", self.gracz.t, [{"pet": "mchowy_slimak", "ile": 1}], True)
+        self.assertTrue(w["ok"], w)
+        self.assertEqual(self.hak("stan", self.gracz.t)["gwiazdki"], {})
+        self.assertEqual([x for x in self.sw.ostrzezenia if "zgodno" not in x], [])
+
+    def test_5n_dochod_poza_gra(self):
+        """D-286 (Karol 16.12, pytanie 207 a): połowa stawki zagrody za czas poza grą, najwyżej 4 h (z SLEEPY PEN do
+        10 h); czas tylko z zegara serwera; bez znacznika albo ze znacznikiem z przyszłości 0; raz na wejście."""
+        O = D["zagroda"]["offline"]
+        self.uruchom(zloto=300 * 3)
+        self.kup_las(0.0, 0.6, 0.8)              # Żołędziak za graczem; Ślimak i Liściolis w zagrodzie
+        self.sw.krok(OFF_ZWLOKA)
+        s = self.hak("stan", self.gracz.t)
+        self.assertTrue(s["offline"])
+        self.assertIsInstance(s["widziany"], (int, float))
+        self.assertEqual(self.od_serwera("offline"), [], "pierwsze wejście: bez znacznika nic")
+        stawka = self.zagroda()["stan"]["stawka_s"]
+        self.assertGreater(stawka, 0)
+        def proba(przerwa, oczek_s):
+            zl = self.atr("Gold")
+            w = self.hak("offline", self.gracz.t, {"widziany": int(self.sw.czas) - przerwa})
+            self.assertEqual(w["sek"], oczek_s, w)
+            ile = int(oczek_s * stawka * O["ulamek"] + 1e-9)
+            self.assertEqual(w["ile"], ile)
+            self.assertEqual(self.atr("Gold") - zl, ile)
+            return w
+        proba(3600, 3600)
+        proba(10 * 3600, O["maks_h"] * 3600)                      # limit 4 h
+        proba(O["min_s"] - 1, 0)                                  # krótka przerwa: nic
+        w = self.hak("offline", self.gracz.t, {"widziany": int(self.sw.czas) + 600})   # znacznik z przyszłości
+        self.assertEqual((w["ile"], w["sek"]), (0, 0))
+        self.gracz.ustaw(D["drzewko"]["atrybut_offline"], 6)      # SLEEPY PEN 3/3
+        proba(20 * 3600, O["maks_h_drzewko"] * 3600)              # do 10 h
+        self.assertEqual(self.od_serwera("offline")[0][1], int(3600 * stawka * O["ulamek"] + 1e-9))
+        # znacznik obecności w pakiecie co zapis_co_s
+        self.sw.krok(O["zapis_co_s"] + D["zagroda"]["tik_s"])
+        dane = self.sw.wolaj(self.inne["DanePakietu"].t.get("OnInvoke"), "czytaj", self.gracz.t,
+                             D["zagroda"]["pakiet_danych"])
+        self.assertGreaterEqual(LM.z_luau(dane[0])["widziany"], int(self.sw.czas) - O["zapis_co_s"] - D["zagroda"]["tik_s"])
+        # ponowne wczytanie profilu w tej samej sesji nie wypłaca drugi raz
+        n = len(self.od_serwera("offline"))
+        self.gracz.ustaw("StanGraczaWczytany", False)
+        self.gracz.ustaw("StanGraczaWczytany", True)
+        self.sw.krok(OFF_ZWLOKA)
+        self.assertEqual(len(self.od_serwera("offline")), n)
+        self.assertEqual([x for x in self.sw.ostrzezenia if "zgodno" not in x], [])
+
     def test_5k2_piec_miejsc_i_licznik_na_tablicy(self):
         """3.12.2026 (rozmowa z przewodnikiem 2.12: „zagroda: najwyżej 5 petów”): jeden poziom, 5 miejsc od początku,
         ulepszenia nie ma; serwer podaje licznik tablicy „PETS n / 5” atrybutami gracza."""
@@ -1421,7 +1504,7 @@ class TestStykow(unittest.TestCase):
         s, k = bez_komentarzy(SERWER), bez_komentarzy(KLIENT)
         do_klienta = set(re.findall(r'zdarzenia:FireClient\(gracz, "(\w+)"', s))
         self.assertEqual(do_klienta, {"wyklucie", "odmowa", "lista", "wybrany", "okno", "zagroda_plus",
-                                      "zagroda_ulepszona"})
+                                      "zagroda_ulepszona", "offline", "polaczony"})  # D-286: dochód poza grą, gwiazdki
         for p in do_klienta:
             self.assertIn('polecenie == "%s"' % p, k, p)
         do_serwera = set(re.findall(r'zdarzenia:FireServer\("(\w+)"', k))

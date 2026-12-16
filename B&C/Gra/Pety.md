@@ -42,6 +42,19 @@ tags: [gra, mechanika, postacie]
 - Peta można odstawić do zagrody w Krzywym Miasteczku. Do tego jest okno petów w HUD (D-085), a w zestawie przycisków HUD jest przycisk Pets (D-092). W zagrodzie pety chodzą luzem po wybiegu, bez legowisk (D-157, Paweł i Karol 26.11.2026).
 - Drzewko petów zwiększa liczbę petów, które naraz chodzą z graczem (D-056).
 
+### Premie, gwiazdki i dochód poza grą (D-286, Karol 16.12.2026 — wdrożone 16.12)
+- **Premia do statystyk według rzadkości** (pytanie 230 a): Common i Uncommon 5 %, Rare 20 %, Epic 35 %, Legendary 50 %. Pet z dwiema statystykami dzieli premię na dwie (np. Fox Cunning: +10 % DEX i +10 % LUCK). Zasada D-101 zostaje: zwykłe pety dają tylko małą premię. Pety z samym łupem albo samym żywiołem bez zmian.
+- **Łączenie w gwiazdki** (pytanie 207 a): trzy kopie tego samego peta → jeden z gwiazdką (zabiera dwie kopie, jedna zostaje). Najwyżej trzy gwiazdki; każda następna znów potrzebuje trzech kopii. Gwiazdki ma cały gatunek, a nie pojedyncza kopia; znikają, gdy gracz sprzeda ostatnią kopię.
+  - Gwiazdki mnożą **tylko Rybki z zagrody**: ×1,6, ×2,4, ×3,5.
+  - Premia do statystyk się nie zmienia. Wybór agenta: D-286 podniosło premie osobno, a mnożenie ich przez gwiazdki dałoby legendzie 175 %.
+  - Przycisk MERGE na karcie w oknie petów: dwa dotknięcia, serwer sprawdza kopie.
+- **Dochód poza grą** (pytanie 207 a): połowa stawki zagrody (z gwiazdkami i FISH FEAST), najwyżej 4 godziny.
+  - Węzeł drzewka **SLEEPY PEN** (Pets → Income, za FISH FEAST, 3 poziomy po +2 h) podnosi limit do 10 godzin.
+  - Czas liczy wyłącznie zegar serwera: znacznik zapisuje się co 30 s i przy wyjściu, a brak znacznika albo znacznik z przyszłości daje zero.
+  - Przy wejściu gracz widzi napis „While you were away: +X Fish” (liczby skrótem K, M).
+- **Karty ×2 i ×3 na telefonie** (pytanie 235 a): tylko nazwa i rzadkość, większymi literami; premia jest w oknie petów.
+- Liczby robocze: `swiat/pety_proba/ustawienia.json` (`zagroda.gwiazdki`, `zagroda.offline`), logika: `LogikaPetow.luau` (`polaczenie`, `offline`), serwer: `SerwerPetow.server.luau`.
+
 ## Umiejętność, poziom i karmienie
 - Każdy typ peta ma jedną stałą umiejętność, np. piesek — ugryzienie, a legendarny pet — wzmocnienie obrażeń na kilka tur (D-058).
 - Umiejętności się nie losuje, nie ma puli umiejętności na rzadkość i nie przenosi się ich między petami (D-058).
@@ -95,7 +108,7 @@ tags: [gra, mechanika, postacie]
 - **Ewolucje:** wszystkie pety czy tylko lepsze; najwyższy poziom, liczba shardów i tokenów, szansa na Shard Ewolucji (pytanie 41).
 - **Od kiedy jajka:** Paweł chciał podstawowych jajek od początku; Karol pamiętał odblokowanie petów w drzewku i nie potwierdził wprost (D-052). Pytanie 38 zamknięto decyzją D-052, która tego nie rozstrzyga.
 - **Ile jajek w biomie:** w rozmowach padły trzy podstawowe jajka (D-052) albo dwa jajka po 5–6 petów (D-059).
-- **Rzadkości** i premie do statystyk poszczególnych petów.
+- **Rzadkości** poszczególnych petów (premie według rzadkości rozstrzyga D-286 — wyżej).
 - **Ekspedycje z dokumentacji:** czas i nagrody. Zasadę aktywnej rozgrywki zmieniła D-034: czekanie zostaje, jeśli gracz w tym czasie gra.
 
 ## Powiązane

@@ -15,22 +15,22 @@
      "skill": {"nazwa": "Gatherer", "mod": {"lup": {"zloto": 0.02}}},
      "wyglad": "pulchny żołądź w czapeczce z listkiem na ogonku, z patyczkowymi rączkami"},
     {"id": "mchowy_slimak", "nazwa": "Mossy Snail", "rzadkosc": "zwykly", "skala": 1.0,
-     "skill": {"nazwa": "Shell", "mod": {"procent": {"Armor": 0.03}}},
+     "skill": {"nazwa": "Shell", "mod": {"procent": {"Armor": 0.05}}},
      "wyglad": "bladozielony ślimak z oczami na czułkach i muszlą porośniętą mchem z czerwonym grzybkiem"},
     {"id": "lisciolis", "nazwa": "Leaf Fox", "rzadkosc": "rzadki", "skala": 0.95,
-     "skill": {"nazwa": "Fox Cunning", "mod": {"procent": {"Dexterity": 0.15, "Luck": 0.15}}},
+     "skill": {"nazwa": "Fox Cunning", "mod": {"procent": {"Dexterity": 0.1, "Luck": 0.1}}},
      "wyglad": "pomarańczowy lisek z uszami-liśćmi, liściastym kołnierzykiem i ogonem zakończonym liściem"},
     {"id": "swietlikowka", "nazwa": "Glow Owl", "rzadkosc": "epicki", "skala": 0.95,
-     "skill": {"nazwa": "Firefly Glow", "zywiol": "swiatlo", "mod": {"procent": {"Intelligence": 0.2}, "lup": {"doswiadczenie": 0.05}}},
+     "skill": {"nazwa": "Firefly Glow", "zywiol": "swiatlo", "mod": {"procent": {"Intelligence": 0.35}, "lup": {"doswiadczenie": 0.05}}},
      "wyglad": "śliwkowa sówka ze świecącymi oczami i brzuszkiem-latarenką, wokół krążą trzy świetliki"},
     {"id": "jelonek_gaju", "nazwa": "Grove Fawn", "rzadkosc": "legendarny", "skala": 0.85,
-     "skill": {"nazwa": "Crystal Antlers", "zywiol": "krysztal", "mod": {"procent": {"Strength": 0.2}, "lup": {"zloto": 0.05, "doswiadczenie": 0.05}}},
+     "skill": {"nazwa": "Crystal Antlers", "zywiol": "krysztal", "mod": {"procent": {"Strength": 0.5}, "lup": {"zloto": 0.05, "doswiadczenie": 0.05}}},
      "wyglad": "cętkowany jelonek ze świecącym kryształowym porożem w kwiatkach i złotymi kopytkami"},
     {"id": "palkus", "nazwa": "Cattail", "rzadkosc": "pospolity", "skala": 1.0,
-     "skill": {"nazwa": "Club", "mod": {"procent": {"Strength": 0.03}}},
+     "skill": {"nazwa": "Club", "mod": {"procent": {"Strength": 0.05}}},
      "wyglad": "brązowa kolba pałki wodnej z buzią na zielonej łodyżce, z liśćmi-rączkami i puchem na czubku"},
     {"id": "nenufarek", "nazwa": "Lily Turtle", "rzadkosc": "zwykly", "skala": 1.15,
-     "skill": {"nazwa": "Calm Waters", "mod": {"procent": {"Constitution": 0.03}}},
+     "skill": {"nazwa": "Calm Waters", "mod": {"procent": {"Constitution": 0.05}}},
      "wyglad": "miętowy żółwik z pancerzem z liścia grzybienia i różowym kwiatem nenufaru na grzbiecie"},
     {"id": "wazeczka", "nazwa": "Dragonfly", "rzadkosc": "rzadki", "skala": 0.95,
      "skill": {"nazwa": "Venom Sting", "zywiol": "trucizna", "mod": {}},
@@ -39,10 +39,10 @@
      "skill": {"nazwa": "Wandering Flame", "zywiol": "ogien", "mod": {}},
      "wyglad": "miętowy błędny ognik z buzią i świecącym, zawiniętym płomieniem, wokół krążą dwie iskry"},
     {"id": "perlowa_wydra", "nazwa": "Pearl Otter", "rzadkosc": "legendarny", "skala": 0.9,
-     "skill": {"nazwa": "Pearl of the Mire", "zywiol": "woda", "mod": {"procent": {"Constitution": 0.15}, "lup": {"zloto": 0.06, "doswiadczenie": 0.06}}},
+     "skill": {"nazwa": "Pearl of the Mire", "zywiol": "woda", "mod": {"procent": {"Constitution": 0.5}, "lup": {"zloto": 0.06, "doswiadczenie": 0.06}}},
      "wyglad": "czekoladowa wydra na tylnych łapkach z otwartą muszlą i świecącą perłą, w wianku z grzybienia"},
     {"id": "ananasik", "nazwa": "Pineapplet", "rzadkosc": "pospolity", "skala": 1.0,
-     "skill": {"nazwa": "Sweet Juice", "mod": {"procent": {"Dexterity": 0.03}}},
+     "skill": {"nazwa": "Sweet Juice", "mod": {"procent": {"Dexterity": 0.05}}},
      "wyglad": "pękaty złocisty ananas w łuski-romby, z buzią, koroną z sześciu liści i listkami-rączkami"},
     {"id": "leniwczyk", "nazwa": "Lazy Sloth", "rzadkosc": "zwykly", "skala": 1.0,
      "skill": {"nazwa": "Sleepy Lessons", "mod": {"lup": {"doswiadczenie": 0.02}}},
@@ -51,10 +51,10 @@
      "skill": {"nazwa": "Hunter's Beak", "mod": {"procent": {"Strength": 0.15, "Luck": 0.05}}},
      "wyglad": "czarne pisklę tukana z kremowym śliniaczkiem, turkusową obwódką oczu i ogromnym zielono-pomarańczowo-czerwonym dziobem"},
     {"id": "posazek", "nazwa": "Ruin Idol", "rzadkosc": "epicki", "skala": 1.0,
-     "skill": {"nazwa": "Ruin Stone", "zywiol": "runy", "mod": {"procent": {"Constitution": 0.3}}},
+     "skill": {"nazwa": "Ruin Stone", "zywiol": "runy", "mod": {"procent": {"Constitution": 0.35}}},
      "wyglad": "kanciasty kamienny bożek z ruin z wielką głową, świecącymi turkusowymi oczami i runami, w lianie, z pióropuszem z liści"},
     {"id": "jaguarek", "nazwa": "Jaguar Cub", "rzadkosc": "legendarny", "skala": 0.9,
-     "skill": {"nazwa": "Call of the Jungle", "zywiol": "dzikosc", "mod": {"procent": {"Luck": 0.2}, "lup": {"zloto": 0.05, "doswiadczenie": 0.05}}},
+     "skill": {"nazwa": "Call of the Jungle", "zywiol": "dzikosc", "mod": {"procent": {"Luck": 0.5}, "lup": {"zloto": 0.05, "doswiadczenie": 0.05}}},
      "wyglad": "złociste kocię jaguara w czarne rozety ze świecącym turkusowym środkiem, z wiankiem z kwiatów i ogonem w lianie"}
   ],
   "zywioly": {
@@ -147,6 +147,22 @@
     "pakiet_danych": "PetyProba",
     "cel_przychodu": "zagroda",
     "plus_s": 1.6,
+    "gwiazdki": {
+      "_opis": "16.12.2026 (D-286, Karol; pytanie 207 a): łączenie — trzy kopie tego samego peta dają jednego z gwiazdką (zabiera kopii_na_krok − 1 kopie, gatunek dostaje +1 gwiazdkę, najwyżej maks). Gwiazdka mnoży tylko Rybki z zagrody (mnozniki: 1, 2, 3 gwiazdki); premie do statystyk zostają (D-286 podniosło je osobno: 5/20/35/50 %). Gwiazdki gatunku żyją w pakiecie zapisu PetyProba (pole gwiazdki); bez kopii gwiazdki znikają.",
+      "maks": 3,
+      "kopii_na_krok": 3,
+      "mnozniki": [1.6, 2.4, 3.5]
+    },
+    "offline": {
+      "_opis": "16.12.2026 (D-286, Karol; pytanie 207 a): dochód poza grą — ulamek stawki zagrody (z gwiazdkami i FISH FEAST), najwyżej maks_h godzin; węzeł drzewka (atrybut drzewko.atrybut_offline, godziny) podnosi limit najwyżej do maks_h_drzewko. Czas tylko z zegara serwera: os.time() zapisywany w pakiecie PetyProba co zapis_co_s i przy wyjściu; brak znacznika albo znacznik z przyszłości = 0; krócej niż min_s = 0. Wypłata przy wejściu, Rybki przez StanGracza/Pety (przychod) z celem cel, po kwota_naraz.",
+      "ulamek": 0.5,
+      "maks_h": 4,
+      "maks_h_drzewko": 10,
+      "min_s": 60,
+      "zapis_co_s": 30,
+      "kwota_naraz": 100000,
+      "cel": "zagroda_offline"
+    },
     "wybieg": {
       "_opis": "26.11.2026 (uwaga Pawła do raportu z nocy, propozycja): pety w zagrodzie chodzą luzem po wybiegu zamiast stać na miejscach; od decyzji Pawła z 26.11 („legowiska znikają, tempo okej”) legowisk na mapie nie ma, a „drzemka” to dłuższy odpoczynek tam, gdzie pet stoi. Tylko obraz u gracza — kto stoi w zagrodzie i ile daje Rybek, liczy serwer jak dotąd. Prostokąt wybiegu liczy dane_petow.py z miejsc petów na mapie (znaczniki zagroda_miejsce_N) i marginesów niżej (study: bok — ku bocznym płotom, tyl — ku korytu, przod — ku miskom przy bramce). predkosc i postoje: przedziały losowania; tempo_chodu: tempo klipu chodu przy spacerze; drzemka: co któryś raz pet wraca na swoje legowisko i stoi dłużej; odstep: najmniejsza odległość nowego celu od innych petów; mijanie: bliżej niż tyle od peta na drodze — postój i nowy cel. wlaczony = false przywraca stanie na legowiskach.",
       "wlaczony": true,
@@ -295,7 +311,11 @@
     "formy_rybki_dopelniacz": ["fish", "fish", "fish"],
     "zagroda_zajeta": "One moment — the pen is changing",
     "tablica_limitu_tytul": "PETS",
-    "tablica_limitu_liczby": "%d / %d"
+    "tablica_limitu_liczby": "%d / %d",
+    "offline": "While you were away: +%s Fish",
+    "polaczony": "%s is now %s",
+    "polacz_za_malo": "You need %d copies to merge",
+    "polacz_maks": "This pet has max stars"
   },
   "ukrycie": {
     "hud": "HUD",
@@ -326,6 +346,8 @@
     "atrybut_rabatu": "ST_EggDiscount",
     "rabat_maks": 50,
     "atrybut_premii_zagrody": "ST_FishIncome",
-    "premia_maks": 100
+    "premia_maks": 100,
+    "_offline": "16.12.2026 (D-286): węzeł SLEEPY PEN (src/shared/SkillTreeData.luau, Pets → Income) — atrybut_offline = godziny dochodu poza grą ponad zagroda.offline.maks_h.",
+    "atrybut_offline": "ST_PenNap"
   }
 }

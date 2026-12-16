@@ -25,6 +25,9 @@
 		poWyborze(D, wybor, stary, nowy), poOdstawieniu(D, wybor, stary), tik(D, reszta, s, dt) → ile, reszta,
 		tekstBrakuUlepszenia(D, brakuje, zloto, cena)
 		sprzedaż (26.11.2026): rybkiTekst(v) → „+0.04/s”, cenaSprzedazy(D, id), sprzedaz(D, kopie, aktywny, stoja, lista)
+		D-286 (16.12.2026): mnoznikGwiazdek(D, n), czysteGwiazdki(D, v, kopie?), polaczenie(D, kopie, gwiazdki, id),
+		limitOffline(D, dodatek), offline(D, widziany, teraz, s, maksH) → ile, sekund; przychodS i stanZagrody biorą
+		gwiazdki jako ostatni argument (mnożą Rybki z zagrody)
 		rowne(a, b), sprawdzPrzypadki(D) → ok, n, bledy
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -489,10 +492,11 @@ function L.wZagrodzie(D, kopie, aktywny, wybor, miejsc, poza)
 	return w
 end
 
-function L.przychodS(D, lista): number
+function L.przychodS(D, lista, gwiazdki): number
 	local s = 0
+	local gw = if type(gwiazdki) == "table" then gwiazdki else {}
 	for _, x in (if type(lista) == "table" then lista else {}) do
-		s += L.stawka(D, x)
+		s += L.stawka(D, x) * L.mnoznikGwiazdek(D, gw[x])
 	end
 	return s
 end
@@ -514,11 +518,11 @@ function L.opisPrzychodu(D, s): string
 	return string.format(T.przychod_min, t, slowo)
 end
 
-function L.stanZagrody(D, kopie, aktywny, wybor, wydatki, poza)
+function L.stanZagrody(D, kopie, aktywny, wybor, wydatki, poza, gwiazdki)
 	local poziom = L.poziomZagrody(D, wydatki)
 	local miejsc = L.miejscaZagrody(D, poziom)
 	local stoja = L.wZagrodzie(D, kopie, aktywny, wybor, miejsc, poza)
-	local s = L.przychodS(D, stoja)
+	local s = L.przychodS(D, stoja, gwiazdki)
 	return { poziom = poziom, miejsc = miejsc, miejsc_maks = D.zagroda.poziomy[#D.zagroda.poziomy].miejsc,
 		stoja = stoja, stawka_s = s, opis = L.opisPrzychodu(D, s), cena = L.cenaUlepszenia(D, poziom),
 		reczny = L.czystyWybor(D, wybor) ~= nil }
@@ -599,6 +603,87 @@ function L.tik(D, reszta, s, dt): (number, number)
 	local suma = r + st * d
 	local ile = math.floor(suma + 1e-9)
 	return ile, math.max(0, suma - ile)
+end
+
+------------------------------------------------------------------ D-286 (16.12.2026): gwiazdki (łączenie) i dochód poza grą
+local function calkowita(v): boolean
+	return liczba(v) and v == math.floor(v)
+end
+
+-- mnożnik Rybek z zagrody za gwiazdki gatunku: 0 (albo śmieci) → 1, 1..maks → zagroda.gwiazdki.mnozniki[n]
+function L.mnoznikGwiazdek(D, n): number
+	local G = D.zagroda.gwiazdki
+	if not calkowita(n) or n < 1 or n > G.maks then
+		return 1
+	end
+	return G.mnozniki[n]
+end
+
+-- gwiazdki z pakietu zapisu → { [id] = 1..maks } tylko znanych petów (i posiadanych, gdy podano kopie)
+function L.czysteGwiazdki(D, v, kopie)
+	local w = {}
+	if type(v) ~= "table" then
+		return w
+	end
+	local G = D.zagroda.gwiazdki
+	for k, n in v do
+		if type(k) == "string" and L.pet(D, k) ~= nil and calkowita(n) and n >= 1 and n <= G.maks then
+			local ok = true
+			if kopie ~= nil then
+				local m = if type(kopie) == "table" then kopie[k] else nil
+				ok = calkowita(m) and m > 0
+			end
+			if ok then
+				w[k] = n
+			end
+		end
+	end
+	return w
+end
+
+-- łączenie: trzy kopie gatunku → +1 gwiazdka; { ok, powod (ok | nie_masz | maks | za_malo), zabrac, gwiazdki, potrzeba }
+function L.polaczenie(D, kopie, gwiazdki, id)
+	local G = D.zagroda.gwiazdki
+	local potrzeba = G.kopii_na_krok
+	if type(id) ~= "string" or L.pet(D, id) == nil then
+		return { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = potrzeba }
+	end
+	local gw = L.czysteGwiazdki(D, gwiazdki)[id] or 0
+	local m = if type(kopie) == "table" then kopie[id] else nil
+	local ma = if calkowita(m) and m > 0 then m else 0
+	if ma < 1 then
+		return { ok = false, powod = "nie_masz", zabrac = 0, gwiazdki = 0, potrzeba = potrzeba }
+	end
+	if gw >= G.maks then
+		return { ok = false, powod = "maks", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba }
+	end
+	if ma < potrzeba then
+		return { ok = false, powod = "za_malo", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba }
+	end
+	return { ok = true, powod = "ok", zabrac = potrzeba - 1, gwiazdki = gw + 1, potrzeba = potrzeba }
+end
+
+-- godziny dochodu poza grą: maks_h + węzeł drzewka (godziny), najwyżej maks_h_drzewko
+function L.limitOffline(D, dodatek): number
+	local O = D.zagroda.offline
+	local d = if liczba(dodatek) and dodatek > 0 then dodatek else 0
+	return math.min(O.maks_h + d, O.maks_h_drzewko)
+end
+
+-- dochód poza grą → całe Rybki, sekundy liczone; znacznik z zegara serwera (brak, przyszłość, przerwa < min_s → 0, 0)
+function L.offline(D, widziany, teraz, s, maksH): (number, number)
+	local O = D.zagroda.offline
+	if not (liczba(widziany) and liczba(teraz)) or widziany > teraz then
+		return 0, 0
+	end
+	local przerwa = teraz - widziany
+	if przerwa < O.min_s then
+		return 0, 0
+	end
+	local h = if liczba(maksH) and maksH > 0 then maksH else 0
+	local sek = math.floor(math.min(przerwa, h * 3600))
+	local st = if liczba(s) and s > 0 then s else 0
+	return math.floor(sek * st * O.ulamek + 1e-9), sek
 end
 
 function L.tekstBrakuUlepszenia(D, brakuje: number, zloto: number, c: number): string
@@ -829,6 +914,28 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, c in P.premia_zagrody or {} do
 		sprawdz("premia_zagrody", i, L.rowne(L.premiaZagrody(D, c.s, c.premia), c.wynik))
+	end
+	-- D-286 (16.12.2026): gwiazdki i dochód poza grą
+	for i, c in P.mnoznik_gwiazdek or {} do
+		sprawdz("mnoznik_gwiazdek", i, L.rowne(L.mnoznikGwiazdek(D, c.n), c.wynik))
+	end
+	for i, c in P.czyste_gwiazdki or {} do
+		sprawdz("czyste_gwiazdki", i, L.rowne(L.czysteGwiazdki(D, c.v, c.kopie), c.wynik))
+	end
+	for i, c in P.polaczenie or {} do
+		sprawdz("polaczenie", i, L.rowne(L.polaczenie(D, c.kopie, c.gw, c.pet), c.wynik))
+	end
+	local wyd3 = {}
+	wyd3[D.zagroda.cel_ulepszenia] = 3
+	for i, c in P.stan_zagrody_gw or {} do
+		sprawdz("stan_zagrody_gw", i, L.rowne(L.stanZagrody(D, c.kopie, nil, c.wybor, wyd3, nil, c.gw), c.wynik))
+	end
+	for i, c in P.limit_offline or {} do
+		sprawdz("limit_offline", i, L.rowne(L.limitOffline(D, c.d), c.wynik))
+	end
+	for i, c in P.offline or {} do
+		local ile, sek = L.offline(D, c.w, c.t, c.s, c.h)
+		sprawdz("offline", i, ile == c.ile and sek == c.sek)
 	end
 	return #bledy == 0, n, bledy
 end

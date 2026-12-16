@@ -151,6 +151,10 @@ local TABS = {
 					-- Rybek na sekundę z zagrody (atrybut ST_FishIncome), EGG DEAL = % taniej każde jajko (ST_EggDiscount)
 					{ "Fish1", 0, 1, "", "HexFish", "FISH FEAST", "FishIncome", 5, 5, "Fish per second from the Pet Pen" },
 					{ "Cheap", 0, 2, "Fish1", "HexEggDeal", "EGG DEAL", "EggDiscount", 2, 5, "Egg price" },
+					-- D-286, agent Karola 16.12 (Karol, pytanie 207 a; plik Pawła w porozumieniu): SLEEPY PEN — dochód
+					-- zagrody poza grą (połowa stawki) liczy się dłużej: baza 4 h, +2 h na poziom (ST_PenNap), najwyżej 10 h
+					{ "Nap", 1, 1, "Fish1", "HexPetPen", "SLEEPY PEN", "PenNap", 2, 3,
+						"+2 h of Pet Pen fish while you are away (base 4 h, max 10 h)" },
 				},
 			},
 		},
@@ -182,7 +186,7 @@ local MINUS = { EggDiscount = true }
 
 -- statystyki liczone w sztukach, nie w procentach: opis węzła mówi wszystko
 local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true, EggSpeed = true,
-	PetStorage = true, EggAuto = true, AutoFight = true }
+	PetStorage = true, EggAuto = true, AutoFight = true, PenNap = true } -- PenNap: D-286 (godziny, nie %)
 
 -- D-287, agent Karola 16.12: węzły z dodatkowym warunkiem — atrybut gracza musi być true (ustawia go serwer gry).
 -- Bez warunku węzeł jest zablokowany jak przy niekupionym rodzicu; `hint` = podpowiedź w oknie drzewka.

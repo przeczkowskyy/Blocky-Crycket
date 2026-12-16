@@ -40,7 +40,12 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       prawdziwe E opiekunki → okno „YOUR PETS” (od 29.11 schowane: okno ma zostać zamknięte); zrzuty
   P10 wybór aktywnego peta z okna (jak przycisk „Wybierz”: Jelonek Gaju) → PetAktywny, pet za graczem zmienia się; zrzut
   P11 premia peta przy łupie (StanGracza "przyznaj") → Złoto + premia (+5%), napis „+N … from pet”; skill peta
-      w StanGracza/Sygnaly/Modyfikatory (źródło "pety": +20% Siły, pasywki Kryształu) — gdy stan gracza ma sygnał; zrzut
+      w StanGracza/Sygnaly/Modyfikatory (źródło "pety": od D-286 +50% Siły, pasywki Kryształu; oczekiwane wartości
+      z logika_petow.mod_peta) — gdy stan gracza ma sygnał; zrzut
+  P11b łączenie w gwiazdki (D-286): trzy Ślimaki haczykiem "kup" → haczyk "polacz" → +1 gwiazdka, dwie kopie mniej,
+      Rybki bez zmian; okno Pets z gwiazdkami nad kafelkiem i przyciskiem MERGE; zrzut
+  P11c dochód poza grą (D-286): haczyk "offline" z przerwą 1 h → Rybki = 3600 s × stawka zagrody × ułamek, napis
+      „While you were away: +N Fish” u klienta; przerwa 10 h → limit 4 h; zrzut
   P12 reset postaci zaraz po zakupie (haczyk) → pet jest u gracza, po odrodzeniu idzie za nim, konsola czysta
   P13 walka z petem przy boku (las-pas, slime): w walce pet znika (u siebie i PetCzeka dla innych), po walce wraca;
       łup z premią; zrzut w walce
@@ -1212,6 +1217,56 @@ def main():
                       "Gold %s → %s (łup 100 + premia %d + zagroda 0…%d), napis %r, modyfikator %s" % (
                           przed.get("Gold"), po.get("Gold"), premia, zapas11, k11.get("komunikat"),
                           {k: mod11.get(k) for k in ("zrodla", "procent", "pasywki", "lup")} if mod11 else "brak sygnału"))
+                # ================================================================ P11b łączenie w gwiazdki (D-286)
+                PET11 = "mchowy_slimak"
+                luau(KOD["ustaw_atr"] % ("Gold", 10 ** 6), "Server")
+                time.sleep(0.3)
+                s11b = serwer('"stan"') or {}
+                kopie_przed = dict(((s11b.get("pety") or {}).get("kopie")) or {})
+                gw_przed = dict(s11b.get("gwiazdki") or {})
+                for _ in range(3):
+                    serwer('"zwolnij"')
+                    # r = 0.6 → Mchowy Ślimak; bez bezPokazu: klient pokazuje sam napis (z bezPokazu czekałby 45 s
+                    # na scenkę jajka w świecie i P12 zastałby „wylegaSie”)
+                    serwer('"kup", nil, "%s", 0.6' % JL["id"])
+                    time.sleep(0.3)
+                serwer('"zwolnij"')
+                s11b = serwer('"stan"') or {}
+                kopie = dict(((s11b.get("pety") or {}).get("kopie")) or {})
+                oczek11b = LP.polaczenie(D, kopie, gw_przed, PET11)
+                zl11b = atr("Gold").get("Gold")
+                w11b = serwer('"polacz", nil, "%s"' % PET11) or {}
+                time.sleep(0.4)
+                s11b2 = serwer('"stan"') or {}
+                kopie_po = dict(((s11b2.get("pety") or {}).get("kopie")) or {})
+                k11b = klient('"stan"')
+                luau('game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("Pets") return "ok"', "Client")
+                time.sleep(1.2)
+                zrzut("14b_gwiazdki_w_oknie")
+                luau('game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("Pets") return "ok"', "Client")
+                zapisz("P11b", {"przed": kopie_przed, "kopie": kopie, "wynik": w11b, "po": kopie_po,
+                                "gwiazdki": s11b2.get("gwiazdki"), "oczek": oczek11b, "klient": k11b})
+                punkt("P11b", kopie.get(PET11, 0) >= 3 and w11b.get("ok") is True and w11b.get("gwiazdki") == oczek11b["gwiazdki"]
+                      and kopie_po.get(PET11) == kopie.get(PET11, 0) - oczek11b["zabrac"]
+                      and (s11b2.get("gwiazdki") or {}).get(PET11) == oczek11b["gwiazdki"]
+                      and atr("Gold").get("Gold", 0) >= (zl11b or 0),
+                      "kopie %s → %s, gwiazdki %s, napis %r" % (kopie.get(PET11), kopie_po.get(PET11),
+                                                                s11b2.get("gwiazdki"), w11b.get("tekst")))
+                # ================================================================ P11c dochód poza grą (D-286)
+                O11 = D["zagroda"]["offline"]
+                st11c = ((serwer('"zagroda"') or {}).get("stan") or {})
+                stawka11c = st11c.get("stawka_s") or 0
+                w11c = serwer('"offline", nil, { widziany = os.time() - 3600 }') or {}
+                time.sleep(0.5)
+                k11c = klient('"stan"')
+                zrzut("14c_dochod_poza_gra")
+                w11c2 = serwer('"offline", nil, { widziany = os.time() - 36000 }') or {}
+                ile11c = int(math.floor((w11c.get("sek") or 0) * stawka11c * O11["ulamek"] + 1e-9))
+                zapisz("P11c", {"stawka_s": stawka11c, "wynik_1h": w11c, "wynik_10h": w11c2, "klient": k11c})
+                punkt("P11c", stawka11c > 0 and 3600 <= (w11c.get("sek") or 0) <= 3602 and w11c.get("ile") == ile11c
+                      and w11c2.get("sek") == O11["maks_h"] * 3600 and "While you were away" in str(k11c.get("komunikat")),
+                      "1 h → +%s Rybek (stawka %.3f/s), 10 h → %s s, napis %r" % (
+                          w11c.get("ile"), stawka11c, w11c2.get("sek"), k11c.get("komunikat")))
                 # ================================================================ P12 reset w trakcie wyklucia
                 przed = atr("Gold", "PetyLiczba")
                 serwer('"zwolnij"')

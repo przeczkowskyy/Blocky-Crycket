@@ -1,0 +1,19 @@
+{
+ "id": "r-20261216-113020-7d8e",
+ "tytul": "Pety D-286: premie 5/20/35/50 %, gwiazdki (MERGE), dochód poza grą, karty na telefonie",
+ "opis_md": "**Pety według D-286 (Karol 16.12)**: wdrożone w Studio; gry nie publikowaliśmy.\n\n- **Premie do statystyk:** Common i Uncommon 5 %, Rare 20 %, Epic 35 %, Legendary 50 %. Pet z dwiema statystykami dzieli premię, np. Leaf Fox ma +10 % DEX i +10 % LUCK.\n- **Łączenie w gwiazdki:** trzy kopie dają +1 gwiazdkę gatunku (dwie kopie znikają), najwyżej ★★★. Gwiazdki mnożą Rybki z zagrody ×1,6, ×2,4 i ×3,5; premia do statystyk zostaje bez zmian. W oknie Pets jest przycisk MERGE (dwa dotknięcia), a nad kafelkiem widać gwiazdki.\n- **Dochód poza grą:** połowa stawki zagrody, najwyżej 4 h. Nowy węzeł drzewka SLEEPY PEN (Pets → Income) podnosi limit do 10 h. Czas liczy tylko zegar serwera. Po wejściu gracz widzi napis „While you were away: +X Fish”.\n  - Pełna zagroda Lasu daje w 4 h ok. 4,4 tys. Rybek, a Dżungli ok. 19,8 tys.\n- **Karty ×2 i ×3 na telefonie:** tylko nazwa i rzadkość, większymi literami.\n\nPróba Play pakietu petów: 18/18 OK, w tym nowe punkty łączenia i dochodu poza grą.\n\n**Do obejrzenia ręcznie:** okno Pets z gwiazdkami i przyciskiem MERGE. Na zrzutach są same napisy, bo próba nie zdołała otworzyć okna sygnałem HUD.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T11:30:20+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pety.md",
+   "etykieta": "Pety"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

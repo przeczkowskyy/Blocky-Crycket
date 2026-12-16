@@ -6,6 +6,30 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 12:00 · Claude Code u Karola (D-286: pety — premie, gwiazdki, dochód poza grą, karty ×2/×3 na telefonie)
+- Zlecenie: D-286 (Karol 16.12). Pliki Pawła tylko w porozumieniu i z komentarzem „D-286, agent Karola 16.12” (okno petów, scenka wyklucia, drzewko).
+- **Premie do statystyk** (pytanie 230 a): Common i Uncommon 5 % (było 3 %), Rare 20 %, Epic 35 %, Legendary 50 %; pet z dwiema statystykami dzieli premię (Fox Cunning +10 % DEX i +10 % LUCK). Pety z samym łupem albo żywiołem bez zmian. `swiat/pety_proba/ustawienia.json`, `dane_petow.py` (`MALA_PREMIA_MAKS = 0.05`).
+- **Łączenie w gwiazdki** (pytanie 207 a): trzy kopie → +1 gwiazdka gatunku (dwie kopie znikają, bez Rybek), najwyżej trzy; gwiazdki mnożą tylko Rybki z zagrody (×1,6 / ×2,4 / ×3,5).
+  - Premia do statystyk się nie skaluje (wybór agenta; uzasadnienie w [[Pety]]).
+  - Serwer liczy (`LogikaPetow.polaczenie`), klient wysyła tylko id peta. StanGracza dostał polecenie `Pety("polacz")`, które zabiera kopie i zawsze zostawia jedną.
+  - Gwiazdki są w pakiecie zapisu `PetyProba` (pole `gwiazdki`), a sprzedaż ostatniej kopii je kasuje.
+- **Dochód poza grą** (pytanie 207 a): połowa stawki zagrody, najwyżej 4 h; nowy węzeł drzewka **SLEEPY PEN** (Pets → Income za FISH FEAST, 3 × +2 h, `ST_PenNap`) daje do 10 h.
+  - Czas tylko z zegara serwera: znacznik `widziany` w pakiecie co 30 s i przy wyjściu.
+  - Wypłata raz na wejście, 4 s po wczytaniu profilu (drzewko musi zdążyć). Napis „While you were away: +X Fish” (`Liczby.skrot`).
+  - Pełna zagroda Lasu daje w 4 h ok. 4,4 tys. Rybek, a Dżungli ok. 19,8 tys.
+- **Okno petów:** gwiazdki nad kafelkiem (złota gwiazdka z kuźni) i przycisk MERGE w wierszu OWNED (dwa dotknięcia, szary „2/3”, gdy brakuje kopii). Rysuje to nowy moduł `src/client/GwiazdkiPetow.luau`. Pozostałe zmiany:
+  - `OknoPetowClient` dostał 4 wywołania;
+  - `src/server/OknoPetow.server.luau` dostał polecenie `polacz` i wiersz z `gwiazdki`, `polacz` oraz stawką z mnożnikiem.
+- **Karty ×2 i ×3 na telefonie** (pytanie 235 a): w `WyklucieCandy.karta` tylko nazwa i rzadkość, większymi literami (gałąź telefonu, małe karty).
+- Testy: `test_petow.py` 58/59 (nowe: łączenie, dochód poza grą). Stary błąd: `test_4c_skille_w_walce` oblewał już przed zmianą, bo gracze 9/10 poziomu i tak biją Strażnika. Wynik `sprawdz_luau_petow` OK. W `test_stanu.py` oblewa jeden test, `test_6c_klient_lasu` (klient potworów Lasu, nie ta praca).
+- Play (`proba_play.py --bez-walki`): 18/18 OK, w tym nowe punkty. P11b: trzy Ślimaki → gwiazdka, „Mossy Snail is now ★”. P11c: 1 h przerwy → +720 Rybek przy stawce 0,4/s, 10 h → limit 4 h. Pierwsza runda złapała błąd: moduł gwiazdek szukał obrazu w złej tabeli CandyKit i wywracał okno petów. Poprawione: obraz z `Kit.Kuznia`, a `require` w `OknoPetowClient` jest w `pcall`, więc błąd modułu nie zatrzyma okna. Zrzutu otwartego okna z gwiazdkami nie ma: sygnał HUD z próby go nie otworzył; do obejrzenia ręcznie.
+- Wdrożone w Studio (StanGracza, PetyProba, 5 plików `src`); gry nie publikowaliśmy.
+- Pliki:
+  - `swiat/pety_proba/` (ustawienia, `dane_petow.py`, `logika_petow.py`, `zrodla/{DanePetow,LogikaPetow,SerwerPetow,KlientPetow}`, `testy/{test_petow,proba_play}.py`);
+  - `swiat/stan_gracza/zrodla/SerwerStanu.server.luau`;
+  - `src/server/OknoPetow.server.luau`, `src/client/{OknoPetowClient.client,GwiazdkiPetow,WyklucieCandy}.luau`, `src/shared/SkillTreeData.luau`;
+  - notatka [[Pety]].
+
 ## 2026-12-16 ok. 11:20 · Claude Code u Karola (D-287: auto-walka)
 - Zlecenie: D-287 (Karol 16.12, pytanie 209 a) — auto-walka z węzła drzewka po pierwszym Strażniku (seria 20) i z płatnej przepustki (bez limitu). Notatka: [[Auto-walka (D-287)]].
 - **Serwer serii** `src/server/AutoWalka.server.luau`: start i stop przez `AutoWalkaZdalna`, licznik serii, stop po przegranej, po limicie, przy pełnym składniku, na prośbę gracza; 5 własnych wygranych z gatunkiem w zapisie gracza (pakiet `autowalka`). Serwer potworów (kontrola 6b) przepuszcza walkę z serii tylko po sprawdzeniu, nigdy Strażnika; w serii nie ma pomijania (`SerwerWalki2`).

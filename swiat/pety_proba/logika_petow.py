@@ -385,11 +385,11 @@ def w_zagrodzie(D, kopie, aktywny, wybor, miejsc, poza=None):
     return lista[:m]
 
 
-def przychod_s(D, lista):
-    """Rybki na sekundę petów z listy (suma w kolejności listy)."""
+def przychod_s(D, lista, gwiazdki=None):
+    """Rybki na sekundę petów z listy (suma w kolejności listy); gwiazdki = {id: 1..maks} mnożą stawkę (D-286)."""
     s = 0.0
     for x in lista or []:
-        s += stawka(D, x)
+        s += stawka(D, x) * mnoznik_gwiazdek(D, (gwiazdki or {}).get(x) if isinstance(gwiazdki, dict) else None)
     return s
 
 
@@ -408,13 +408,13 @@ def opis_przychodu(D, stawka_s):
     return T["przychod_min"] % (t, slowo)
 
 
-def stan_zagrody(D, kopie, aktywny, wybor, wydatki, poza=None):
+def stan_zagrody(D, kopie, aktywny, wybor, wydatki, poza=None, gwiazdki=None):
     """Wszystko o zagrodzie gracza dla serwera (naliczanie) i okna: poziom, miejsca, kto stoi, Rybki na sekundę, opis,
-    cena następnego poziomu (None na najwyższym), czy wybór jest ręczny."""
+    cena następnego poziomu (None na najwyższym), czy wybór jest ręczny. gwiazdki (D-286) mnożą stawki petów."""
     poziom = poziom_zagrody(D, wydatki)
     miejsc = miejsca_zagrody(D, poziom)
     stoja = w_zagrodzie(D, kopie, aktywny, wybor, miejsc, poza)
-    s = przychod_s(D, stoja)
+    s = przychod_s(D, stoja, gwiazdki)
     return {"poziom": poziom, "miejsc": miejsc, "miejsc_maks": D["zagroda"]["poziomy"][-1]["miejsc"], "stoja": stoja,
             "stawka_s": s, "opis": opis_przychodu(D, s), "cena": cena_ulepszenia(D, poziom),
             "reczny": czysty_wybor(D, wybor) is not None}
@@ -479,6 +479,77 @@ def tik(D, reszta, stawka_s, dt):
     suma = r + s * d
     ile = int(math.floor(suma + 1e-9))
     return ile, max(0.0, suma - ile)
+
+
+# ------------------------------------------------------------------------------------------------ D-286 (16.12.2026)
+def _calkowita(v):
+    return _skonczona(v) and float(v) == int(v)
+
+
+def mnoznik_gwiazdek(D, n):
+    """Mnożnik Rybek z zagrody za gwiazdki gatunku: 0 (albo śmieci) → 1, 1..maks → zagroda.gwiazdki.mnozniki[n]."""
+    G = D["zagroda"]["gwiazdki"]
+    if not _calkowita(n) or not 1 <= n <= G["maks"]:
+        return 1.0
+    return float(G["mnozniki"][int(n) - 1])
+
+
+def czyste_gwiazdki(D, v, kopie=None):
+    """Gwiazdki z pakietu zapisu → {id: 1..maks} tylko znanych petów (i posiadanych, gdy podano kopie)."""
+    w = {}
+    if not isinstance(v, dict):
+        return w
+    G = D["zagroda"]["gwiazdki"]
+    for k, n in v.items():
+        if not isinstance(k, str) or pet(D, k) is None or not _calkowita(n) or not 1 <= n <= G["maks"]:
+            continue
+        if kopie is not None:
+            m = kopie.get(k) if isinstance(kopie, dict) else None
+            if not (_calkowita(m) and m > 0):
+                continue
+        w[k] = int(n)
+    return w
+
+
+def polaczenie(D, kopie, gwiazdki, pid):
+    """Łączenie (D-286): trzy kopie gatunku → +1 gwiazdka. → {ok, powod, zabrac, gwiazdki, potrzeba}.
+    Powody: ok, nie_masz (nieznany albo bez kopii), maks, za_malo."""
+    G = D["zagroda"]["gwiazdki"]
+    potrzeba = G["kopii_na_krok"]
+    if not isinstance(pid, str) or pet(D, pid) is None:
+        return {"ok": False, "powod": "nie_masz", "zabrac": 0, "gwiazdki": 0, "potrzeba": potrzeba}
+    gw = czyste_gwiazdki(D, gwiazdki).get(pid, 0)
+    m = kopie.get(pid) if isinstance(kopie, dict) else None
+    ma = int(m) if _calkowita(m) and m > 0 else 0
+    if ma < 1:
+        return {"ok": False, "powod": "nie_masz", "zabrac": 0, "gwiazdki": 0, "potrzeba": potrzeba}
+    if gw >= G["maks"]:
+        return {"ok": False, "powod": "maks", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba}
+    if ma < potrzeba:
+        return {"ok": False, "powod": "za_malo", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba}
+    return {"ok": True, "powod": "ok", "zabrac": potrzeba - 1, "gwiazdki": gw + 1, "potrzeba": potrzeba}
+
+
+def limit_offline_h(D, dodatek):
+    """Godziny dochodu poza grą: zagroda.offline.maks_h + węzeł drzewka (godziny), najwyżej maks_h_drzewko."""
+    O = D["zagroda"]["offline"]
+    d = dodatek if _skonczona(dodatek) and dodatek > 0 else 0
+    return float(min(O["maks_h"] + d, O["maks_h_drzewko"]))
+
+
+def offline(D, widziany, teraz, stawka_s, maks_h):
+    """Dochód poza grą (D-286) → (całe Rybki, sekundy liczone). Znacznik z zegara serwera: brak, śmieci, przyszłość
+    albo przerwa krótsza niż min_s → (0, 0); przerwa przycięta do maks_h godzin; Rybki = sekundy × stawka × ulamek."""
+    O = D["zagroda"]["offline"]
+    if not (_skonczona(widziany) and _skonczona(teraz)) or widziany > teraz:
+        return 0, 0
+    przerwa = teraz - widziany
+    if przerwa < O["min_s"]:
+        return 0, 0
+    h = maks_h if _skonczona(maks_h) and maks_h > 0 else 0
+    sek = int(math.floor(min(przerwa, h * 3600.0)))
+    s = stawka_s if _skonczona(stawka_s) and stawka_s > 0 else 0.0
+    return int(math.floor(sek * s * O["ulamek"] + 1e-9)), sek
 
 
 def tekst_braku_ulepszenia(D, brakuje, zloto, c):
@@ -705,3 +776,26 @@ def przypadki_zagrody(D, P):
     P["premia_zagrody"] = [_bez_none({"s": s, "premia": p, "wynik": premia_zagrody(D, s, p)})
                            for s in (0, 0.0375, 0.25, 1.3, -1)
                            for p in (None, 0, 5, 15, 25, 7.5, -10, 1000, "5")]
+    # D-286 (16.12.2026): gwiazdki (łączenie) i dochód poza grą
+    P["mnoznik_gwiazdek"] = [{"n": n, "wynik": mnoznik_gwiazdek(D, n)} for n in (0, 1, 2, 3, 4, -1, 1.5, "2")]
+    gw = {ids[0]: 1, ids[4]: 3, ids[9]: 2, "obcy": 1, ids[1]: 7, ids[2]: 1.5, ids[3]: "2"}
+    kop = {ids[0]: 3, ids[4]: 1, ids[9]: 0, ids[1]: 5}
+    P["czyste_gwiazdki"] = [_bez_none({"v": v, "kopie": k, "wynik": czyste_gwiazdki(D, v, k)})
+                            for v in (gw, {}, "x", None) for k in (None, kop)]
+    P["polaczenie"] = [_bez_none({"kopie": k, "gw": g, "pet": x, "wynik": polaczenie(D, k, g, x)})
+                       for k, g, x in ((kop, gw, ids[0]), (kop, {}, ids[0]), (kop, gw, ids[4]), (kop, gw, ids[1]),
+                                       (kop, gw, ids[9]), (kop, gw, "obcy"), ({ids[0]: 2}, {}, ids[0]),
+                                       ({ids[0]: 9}, {ids[0]: 2}, ids[0]), ({ids[0]: 9}, {ids[0]: 3}, ids[0]),
+                                       (None, None, ids[0]), (kop, gw, 7))]
+    P["stan_zagrody_gw"] = [_bez_none({"kopie": k, "wybor": w, "gw": g,
+                                       "wynik": stan_zagrody(D, k, None, w, {cel: 3}, None, g)})
+                            for k, w, g in ((wszystkie, None, gw), (wszystkie, [ids[0], ids[4]], {ids[0]: 2}),
+                                            (las, None, {}), (las, None, "x"))]
+    P["limit_offline"] = [_bez_none({"d": d, "wynik": limit_offline_h(D, d)}) for d in (None, 0, 2, 4, 6, 20, -3, "2")]
+    P["offline"] = []
+    for w, t, s, h in ((1000, 1000 + 3600, 0.5, 4), (1000, 1000 + 86400, 0.5, 4), (1000, 1000 + 86400, 0.5, 10),
+                       (1000, 1030, 1.0, 4), (1000, 1059, 1.0, 4), (1000, 1060, 1.0, 4), (2000, 1000, 1.0, 4),
+                       (None, 5000, 1.0, 4), ("1000", 5000, 1.0, 4), (1000, 5000, -1, 4), (1000, 5000, 0.0375, 4),
+                       (1000, 5000, 1.0, 0), (1000.5, 4600.25, 0.1625, 4)):
+        ile, sek = offline(D, w, t, s, h)
+        P["offline"].append(_bez_none({"w": w, "t": t, "s": s, "h": h, "ile": ile, "sek": sek}))

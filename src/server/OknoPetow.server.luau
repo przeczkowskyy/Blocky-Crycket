@@ -20,9 +20,14 @@
 	rybki „+0.04/s”, wZagrodzie — czy stoi tam teraz) i cenę kopii (sprzedaz); "sprzedaj" przekazuje listę do serwera
 	petów Karola (on decyduje, sprawdza i płaci — haczyk "sprzedaj").
 
+	16.12.2026 (agent Karola, D-286 — Karol, pytanie 207 a; plik Pawła w porozumieniu): łączenie w gwiazdki. Wiersz
+	peta ma gwiazdki (0..3) i polacz = { moze, potrzeba, maks } z LogikaPetow.polaczenie, rybki_s/rybki już z mnożnikiem
+	gwiazdek; "polacz", pet przekazuje id do serwera petów Karola (haczyk "polacz" — on sprawdza kopie, zabiera je
+	i zapisuje gwiazdki). Przycisk MERGE i gwiazdki rysuje moduł src/client/GwiazdkiPetow.luau.
+
 	Zdalne: ReplicatedStorage.OknoPetow (RemoteFunction)
 	  "stan"                → { ok, pety = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, kopie, skill, krotko,
-	                           rybki_s, rybki, wZagrodzie, sprzedaz } },
+	                           rybki_s, rybki, wZagrodzie, sprzedaz, gwiazdki, polacz } },
 	                           zalozone = { pet1?, pet2? }, sloty = 2, wszystkich = 4, razem = liczba kopii }
 	  "sprzedaj", { { pet, ile } } → jak "stan" + sprzedaz = { ok, sztuk, suma, wyniki } (tekst: wynik po angielsku)
 	  "zaloz", pet          → jak "stan" (+ tekst przy odmowie)
@@ -30,6 +35,7 @@
 	  "najlepsze"           → jak "stan"
 	  "zdejmij_wszystkie"   → jak "stan"
 	  "usun", pet           → odmowa z tekstem
+	  "polacz", pet         → jak "stan" + polaczenie = { ok, gwiazdki } (tekst: wynik po angielsku) — D-286
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -83,12 +89,20 @@ local function stan(gracz: Player, tekst: string?): any
 	end
 	local zagroda = if okS and type(w) == "table" and type(w.zagroda) == "table" then w.zagroda.stoja else nil
 	local wiersze = L.wierszeZagrody(D, st.kopie, st.aktywny, zagroda)
+	-- D-286 (agent Karola 16.12): gwiazdki gatunku z serwera petów; bez nowej logiki (stary pakiet) — bez gwiazdek
+	local gw = if type(w.gwiazdki) == "table" then w.gwiazdki else {}
+	local zGw = type(L.mnoznikGwiazdek) == "function" and type(L.polaczenie) == "function"
 	local pety, razem, mam = {}, 0, {}
 	for _, r in ipairs(wiersze) do
 		local p = L.pet(D, r.pet)
+		local n = if zGw and type(gw[r.pet]) == "number" then gw[r.pet] else 0
+		local rybkiS = if n > 0 then r.rybki_s * L.mnoznikGwiazdek(D, n) else r.rybki_s
+		local pol = if zGw then L.polaczenie(D, st.kopie, gw, r.pet) else nil
 		table.insert(pety, { pet = r.pet, nazwa = r.nazwa, rzadkosc = p and p.rzadkosc or "", rzadkoscNazwa = r.rzadkosc,
 			kolor = r.kolor, kopie = r.kopie, skill = r.skill, krotko = r.krotko,
-			rybki_s = r.rybki_s, rybki = r.rybki, wZagrodzie = r.w_zagrodzie == true, sprzedaz = r.sprzedaz })
+			rybki_s = rybkiS, rybki = if n > 0 then L.rybkiTekst(rybkiS) else r.rybki, wZagrodzie = r.w_zagrodzie == true,
+			sprzedaz = r.sprzedaz, gwiazdki = n,
+			polacz = if pol then { moze = pol.ok == true, potrzeba = pol.potrzeba, maks = pol.powod == "maks" } else nil })
 		razem += r.kopie
 		mam[r.pet] = true
 	end
@@ -241,6 +255,26 @@ local function sprzedaj(gracz: Player, lista: any): any
 	return s
 end
 
+-- D-286 (agent Karola 16.12): łączenie w gwiazdki — tylko id peta; serwer petów Karola sprawdza kopie i zapisuje
+local function polacz(gracz: Player, pet: any): any
+	local _, _, h = karol()
+	if not h then
+		return stan(gracz, "Pets are not available")
+	end
+	if type(pet) ~= "string" or #pet > 40 then
+		return stan(gracz, "Unknown pet")
+	end
+	local ok, w = pcall(function()
+		return h:Invoke("polacz", gracz, pet)
+	end)
+	if not ok or type(w) ~= "table" then
+		return stan(gracz, "Something went wrong — try again")
+	end
+	local s = stan(gracz, if type(w.tekst) == "string" then w.tekst else nil)
+	s.polaczenie = { ok = w.ok == true, gwiazdki = w.gwiazdki, pet = pet }
+	return s
+end
+
 (F :: RemoteFunction).OnServerInvoke = function(gracz: Player, polecenie: any, a: any): any
 	if type(polecenie) ~= "string" then
 		return { ok = false }
@@ -271,6 +305,8 @@ end
 		return s
 	elseif polecenie == "sprzedaj" then
 		return sprzedaj(gracz, a)
+	elseif polecenie == "polacz" then -- D-286 (agent Karola 16.12)
+		return polacz(gracz, a)
 	elseif polecenie == "usun" then
 		return stan(gracz, "Deleting pets is coming soon")
 	end

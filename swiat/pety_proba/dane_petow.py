@@ -42,7 +42,7 @@ POSTACIE = os.path.join(REPO, "swiat", "postacie")
 TRYBY_LICZNIKA = ("osobny", "wspolny")
 KOLEJNOSC_STATYSTYK = ["Strength", "Dexterity", "Intelligence", "Constitution", "Luck", "Armor"]
 MALE_RZADKOSCI = ("pospolity", "zwykly")   # D-101: zwykłe pety tylko mała pasywka
-MALA_PREMIA_MAKS = 0.03
+MALA_PREMIA_MAKS = 0.05   # D-286 (Karol 16.12.2026): Common i Uncommon 5 % (było 3 %)
 
 
 def sprawdz_skille(U):
@@ -364,6 +364,25 @@ def podstawa():
         raise BladDanych("drzewko.rabat_maks musi być liczbą w 0…99 (jajko nigdy za darmo)")
     if not (isinstance(DR.get("premia_maks"), (int, float)) and 0 <= DR["premia_maks"] <= 500):
         raise BladDanych("drzewko.premia_maks musi być liczbą w 0…500")
+    # 16.12.2026 (D-286): łączenie w gwiazdki i dochód poza grą (węzeł drzewka SLEEPY PEN — atrybut_offline)
+    G = U["zagroda"].get("gwiazdki") or {}
+    mn = G.get("mnozniki")
+    if not (isinstance(G.get("maks"), int) and 1 <= G["maks"] <= 5 and isinstance(G.get("kopii_na_krok"), int)
+            and G["kopii_na_krok"] >= 2 and isinstance(mn, list) and len(mn) == G["maks"]
+            and all(isinstance(m, (int, float)) and m >= 1 for m in mn) and all(b > a for a, b in zip(mn, mn[1:]))):
+        raise BladDanych("zagroda.gwiazdki: maks 1…5, kopii_na_krok ≥ 2, mnozniki rosnące ≥ 1 — po jednym na gwiazdkę")
+    O = U["zagroda"].get("offline") or {}
+    if not (isinstance(O.get("ulamek"), (int, float)) and 0 < O["ulamek"] <= 1
+            and isinstance(O.get("maks_h"), (int, float)) and isinstance(O.get("maks_h_drzewko"), (int, float))
+            and 0 < O["maks_h"] <= O["maks_h_drzewko"] <= 24
+            and isinstance(O.get("min_s"), int) and O["min_s"] >= 0
+            and isinstance(O.get("zapis_co_s"), int) and 5 <= O["zapis_co_s"] <= 300
+            and isinstance(O.get("kwota_naraz"), int) and O["kwota_naraz"] >= 1
+            and isinstance(O.get("cel"), str) and re.match(r"^[A-Za-z0-9_]{1,40}$", O["cel"])):
+        raise BladDanych("zagroda.offline: ulamek (0, 1], 0 < maks_h ≤ maks_h_drzewko ≤ 24, min_s ≥ 0, zapis_co_s 5…300, "
+                         "kwota_naraz ≥ 1, cel (litery, cyfry, _)")
+    if not (isinstance(DR.get("atrybut_offline"), str) and DR["atrybut_offline"]):
+        raise BladDanych("drzewko.atrybut_offline: brak nazwy atrybutu gracza (węzeł SLEEPY PEN, D-286)")
     LC = U["licznik_ceny"]
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))

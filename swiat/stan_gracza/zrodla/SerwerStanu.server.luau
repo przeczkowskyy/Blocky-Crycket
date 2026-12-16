@@ -83,6 +83,9 @@
 		                  | { ok = false, powod ("nie_masz", pet | "aktywny", pet | walidacja) } — 26.11.2026: sprzedaż
 		                  petów (swiat/pety_proba): kopie zabrane i Rybki dopisane jednym wywołaniem, bez przerwy;
 		                  ostatniej kopii peta za graczem nie sprzedaje (PetAktywny zawsze wskazuje posiadanego peta)
+		                  | ("polacz", gracz, { pet, zabrac }) → { ok, kopie } | { ok = false, powod } — 16.12.2026
+		                  (D-286, łączenie petów w gwiazdki): zabiera `zabrac` kopii (1…10), zostawia co najmniej jedną;
+		                  gwiazdki gatunku trzyma pakiet petów (DanePakietu PetyProba)
 	Zdalne/ZdarzeniaStanu (RemoteEvent): serwer → klient "awans", poziom, ile; "premia", zloto, doswiadczenie, pet
 	(dodatek peta w pokazanym łupie); "przegrana", kara, doswiadczenie (kara za przegraną w pokazanym łupie);
 	klient → serwer "pokaz" (bez liczb; najwyżej raz na D.publikacja.odstep_pokaz_s —
@@ -139,7 +142,7 @@ kontener:SetAttribute("SerwerStanuGotowy", false)
 for _, n in { "LicznikLupow", "LicznikPokazan", "LicznikAwansow", "LicznikBohaterow", "LicznikOdmow",
 	"LicznikWydatkow", "LicznikPetow", "LicznikKar", "LicznikModyfikatorow", "LicznikDanychPakietow",
 	"LicznikPrzyznanychPunktow", "LicznikRozdanychPunktow", "LicznikCofnietychPunktow", "LicznikGemowStraznika",
-	"LicznikBonow" } do
+	"LicznikBonow", "LicznikPolaczen" } do
 	kontener:SetAttribute(n, 0)
 end
 
@@ -960,6 +963,21 @@ local function pety(polecenie: any, gracz: any, info: any)
 		dolicz("LicznikSprzedazy")
 		kontener:SetAttribute("OstatniaSprzedaz", string.format("%s:%s:+%dz", gracz.Name, w.zrodlo, w.ile))
 		return { ok = true, zloto = p.zloto, ile = w.ile, kopie = skopiuj(p.pety.kopie) }
+	elseif polecenie == "polacz" then
+		-- 16.12.2026 (D-286, swiat/pety_proba): łączenie w gwiazdki — kopie zabrane bez Rybek, jedna zawsze zostaje
+		-- (aktywny pet i wybór zagrody dalej wskazują posiadanego peta); decyzję i gwiazdki trzyma serwer petów
+		local n = info.zabrac
+		if not L.nazwaOk(D, info.pet) or type(n) ~= "number" or n ~= math.floor(n) or n < 1 or n > 10 then
+			return { ok = false, powod = "zle_dane" }
+		end
+		local ma = p.pety.kopie[info.pet] or 0
+		if ma < n + 1 then
+			return { ok = false, powod = "nie_masz", pet = info.pet }
+		end
+		p.pety.kopie[info.pet] = ma - n
+		publikujPety(gracz)
+		dolicz("LicznikPolaczen")
+		return { ok = true, kopie = skopiuj(p.pety.kopie) }
 	end
 	return { ok = false, powod = "nieznane_polecenie" }
 end

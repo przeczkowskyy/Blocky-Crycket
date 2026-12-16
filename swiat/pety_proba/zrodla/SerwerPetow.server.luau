@@ -37,6 +37,12 @@
 		   StanGracza/Sygnaly/Pety("sprzedaj"); najwyżej raz na D.sprzedaz.odstep_s na gracza, jedna sprzedaż naraz.
 		   Odpowiedź: { ok, powod, tekst (EN, HUD), tekst_pl, suma, sztuk, zloto, wyniki = { { pet, ile, ok, powod,
 		   cena, tekst, tekst_pl } } }.
+		8. D-286 (16.12.2026, Karol): łączenie w gwiazdki — polacz(gracz, pet): LogikaPetow.polaczenie (trzy kopie →
+		   +1 gwiazdka gatunku, najwyżej D.zagroda.gwiazdki.maks), kopie zabiera StanGracza/Sygnaly/Pety("polacz"),
+		   gwiazdki żyją w pakiecie zapisu (DanePakietu PetyProba, pole gwiazdki) i mnożą Rybki z zagrody. Dochód poza
+		   grą — dochodPozaGra(gracz) kilka sekund po wczytaniu profilu: znacznik os.time() z pakietu (pole widziany,
+		   zapisywany co D.zagroda.offline.zapis_co_s i przy wyjściu), LogikaPetow.offline (ułamek stawki zagrody, limit
+		   godzin z węzłem drzewka SLEEPY PEN), Rybki przez Pety("przychod"), klient dostaje "offline", { ile, sek }.
 		7. Drzewko umiejętności, zakładka PETS (D-276 C, 14.12.2026): EGG DEAL — cena każdego jajka po rabacie
 		   (atrybut gracza D.drzewko.atrybut_rabatu = ST_EggDiscount, %; LogikaPetow.cenaZDrzewkiem), FISH FEAST —
 		   Rybki/s zagrody z premią (D.drzewko.atrybut_premii_zagrody = ST_FishIncome, %; LogikaPetow.premiaZagrody).
@@ -48,6 +54,7 @@
 	| ("zwolnij", gracz?) | ("stan", gracz?) | ("sprzedaj", gracz?, lista, bezLimitu?)
 	| ("wybierz", gracz?, pet, bezZasiegu?) | ("odstaw", gracz?, bezZasiegu?) | ("zgodnosc") | ("zagroda", gracz?) | ("nalicz", gracz?)
 	| ("ulepsz", gracz?) | ("zagroda_zmien", gracz?, pet, tak) | ("zagroda_auto", gracz?) — bez sprawdzania zasięgu.
+	| ("polacz", gracz?, pet) | ("offline", gracz?, { widziany = os.time() próby }) — D-286 (łączenie, dochód poza grą).
 	Działa tylko w Roblox Studio: poza Studio usuwa cały kontener, jak pozostałe prototypy.
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -75,7 +82,7 @@ end
 
 kontener:SetAttribute("SerwerPetowGotowy", false)
 for _, n in { "LicznikZakupow", "LicznikOdmow", "LicznikWyborow", "LicznikModyfikatorow", "LicznikPrzychodow",
-	"LicznikUlepszen", "LicznikZmianZagrody", "LicznikSprzedazy", "LicznikOdmowSprzedazy" } do
+	"LicznikUlepszen", "LicznikZmianZagrody", "LicznikSprzedazy", "LicznikOdmowSprzedazy", "LicznikPolaczen", "LicznikOffline" } do
 	kontener:SetAttribute(n, 0)
 end
 
@@ -274,6 +281,14 @@ end
 ------------------------------------------------------------------ zagroda: Rybki, miejsca, wybór (25.11.2026)
 local wyborZagrody: { [Player]: any } = {} -- lista id (wybór gracza) albo nil (najrzadsze)
 local wczytanyWybor: { [Player]: boolean } = {}
+-- D-286 (16.12.2026): pakiet zapisu PetyProba = { zagroda = wybór?, gwiazdki = { [id] = 1..maks }?, widziany = os.time()? }
+local OF = D.zagroda.offline
+local gwiazdkiG: { [Player]: any } = {} -- gwiazdki gatunków (łączenie)
+local widzianyG: { [Player]: number } = {} -- znacznik obecności z zegara serwera (dochód poza grą)
+local offlineZrobiony: { [Player]: boolean } = {} -- dochód poza grą policzony w tej sesji (potem znacznik co zapis_co_s)
+local laczyTeraz: { [Player]: boolean } = {}
+local offlinePlan: { [Player]: boolean } = {} -- wypłata poza grą zaplanowana po wczytaniu profilu
+local OFFLINE_ZWLOKA_S = 4
 local tikZagrody: { [Player]: number } = {}
 local resztaZagrody: { [Player]: number } = {}
 local zmianaZagrody: { [Player]: boolean } = {} -- blokada na czas ulepszenia (dwa kliknięcia naraz nie kupią dwa razy)
@@ -287,7 +302,7 @@ end
 
 -- FISH FEAST (D-276 C): stawka zagrody z premią drzewka — z niej idzie naliczanie (tik) i napis „+N fish/min” w oknach
 local function stanZagrody(gracz: Player, st)
-	local z = L.stanZagrody(D, st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz))
+	local z = L.stanZagrody(D, st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz), gwiazdkiG[gracz])
 	local premia = zDrzewka(gracz, D.drzewko.atrybut_premii_zagrody)
 	if premia > 0 then
 		z.stawka_s = L.premiaZagrody(D, z.stawka_s, premia)
@@ -300,15 +315,37 @@ end
 local function wczytajWybor(gracz: Player)
 	local v = wolajSygnal(S.sygnal_danych, "czytaj", gracz, D.zagroda.pakiet_danych)
 	wyborZagrody[gracz] = if type(v) == "table" then L.czystyWybor(D, v.zagroda) else nil
+	gwiazdkiG[gracz] = L.czysteGwiazdki(D, if type(v) == "table" then v.gwiazdki else nil)
+	widzianyG[gracz] = if type(v) == "table" and type(v.widziany) == "number" then v.widziany else nil
 	wczytanyWybor[gracz] = true
+end
+
+-- cały pakiet naraz (wybór zagrody, gwiazdki, znacznik obecności); przed wczytaniem profilu nic nie zapisujemy —
+-- częściowy pakiet nadpisałby zapisane gwiazdki
+local function zapiszPakiet(gracz: Player, cicho: boolean?)
+	if not wczytanyWybor[gracz] or gracz:GetAttribute(S.atrybut_wczytania) == false then
+		return -- profil się (prze)wczytuje: stan gracza i tak odmówi, pakiet zapisze się przy następnej zmianie
+	end
+	local t = {}
+	if wyborZagrody[gracz] ~= nil then
+		t.zagroda = wyborZagrody[gracz]
+	end
+	local gw = gwiazdkiG[gracz]
+	if type(gw) == "table" and next(gw) ~= nil then
+		t.gwiazdki = gw
+	end
+	if widzianyG[gracz] ~= nil then
+		t.widziany = widzianyG[gracz]
+	end
+	local r = wolajSygnal(S.sygnal_danych, "zapisz", gracz, D.zagroda.pakiet_danych, t)
+	if not cicho and r ~= nil and (type(r) ~= "table" or not r.ok) then
+		warn(P .. "DanePakietu zapisz: " .. tostring(if type(r) == "table" then r.powod else r))
+	end
 end
 
 local function zapiszWybor(gracz: Player, w: any)
 	wyborZagrody[gracz] = w
-	local r = wolajSygnal(S.sygnal_danych, "zapisz", gracz, D.zagroda.pakiet_danych, if w then { zagroda = w } else {})
-	if r ~= nil and (type(r) ~= "table" or not r.ok) then
-		warn(P .. "DanePakietu zapisz: " .. tostring(if type(r) == "table" then r.powod else r))
-	end
+	zapiszPakiet(gracz)
 end
 
 -- 3.12.2026 (rozmowa z przewodnikiem 2.12: „najwyżej 5 petów”): licznik na tablicy zagrody „PETS n / 5” — ile petów
@@ -340,6 +377,12 @@ local function naliczZagrode(gracz: Player, t: number)
 	end
 	local z = stanZagrody(gracz, st)
 	licznikZagrody(gracz, z)
+	-- D-286: znacznik obecności dla dochodu poza grą — co OF.zapis_co_s, dopiero po policzeniu dochodu z tej przerwy
+	local czas = os.time()
+	if offlineZrobiony[gracz] and (widzianyG[gracz] == nil or czas - widzianyG[gracz] >= OF.zapis_co_s) then
+		widzianyG[gracz] = czas
+		zapiszPakiet(gracz)
+	end
 	if poprz == nil then
 		return nil
 	end
@@ -375,6 +418,50 @@ local function tikWszystkich()
 end
 task.delay(D.zagroda.tik_s, tikWszystkich)
 
+------------------------------------------------------------------ D-286: dochód poza grą (pytanie 207 a, Karol 16.12)
+-- raz na wejście: znacznik `widziany` z pakietu (zegar serwera) → LogikaPetow.offline (ułamek stawki zagrody, limit
+-- godzin z węzłem SLEEPY PEN). Najpierw nowy znacznik (drugie wczytanie profilu nie wypłaci drugi raz), potem Rybki
+-- po OF.kwota_naraz przez StanGracza/Pety("przychod"). widzianyProby: tylko haczyk testowy (symulowana przerwa).
+local function dochodPozaGra(gracz: Player, widzianyProby: number?)
+	if not graczOk(gracz) or not wczytanyWybor[gracz] then
+		return { ok = false, powod = "brak_stanu", ile = 0, sek = 0 }
+	end
+	if gracz:GetAttribute(S.atrybut_wczytania) == false then
+		offlinePlan[gracz] = nil -- profil wczytuje się od nowa: zaplanuje to zProfilu po wczytaniu
+		return { ok = false, powod = "wczytywanie", ile = 0, sek = 0 }
+	end
+	if offlineZrobiony[gracz] and widzianyProby == nil then
+		return { ok = false, powod = "juz", ile = 0, sek = 0 }
+	end
+	offlineZrobiony[gracz] = true
+	local widz = if widzianyProby ~= nil then widzianyProby else widzianyG[gracz]
+	local czas = os.time()
+	widzianyG[gracz] = czas
+	zapiszPakiet(gracz)
+	local st = wolajPety("stan", gracz)
+	if not st or not st.ok then
+		return { ok = false, powod = "brak_stanu", ile = 0, sek = 0 }
+	end
+	local z = stanZagrody(gracz, st)
+	local maksH = L.limitOffline(D, zDrzewka(gracz, D.drzewko.atrybut_offline))
+	local ile, sek = L.offline(D, widz, czas, z.stawka_s, maksH)
+	local wyplacone = 0
+	while wyplacone < ile do
+		local n = math.min(ile - wyplacone, OF.kwota_naraz)
+		local w = wolajPety("przychod", gracz, { ile = n, zrodlo = D.kontener, cel = OF.cel })
+		if not w or not w.ok then
+			warn(P .. "dochód poza grą: StanGracza/Pety przychod odmówił (" .. tostring(if w then w.powod else "brak sygnału") .. ")")
+			break
+		end
+		wyplacone += n
+	end
+	if wyplacone > 0 then
+		dolicz("LicznikOffline")
+		zdarzenia:FireClient(gracz, "offline", wyplacone, sek)
+	end
+	return { ok = true, ile = wyplacone, sek = sek, maks_h = maksH, stawka_s = z.stawka_s }
+end
+
 ------------------------------------------------------------------ zagroda: lista, wybór, odstawienie
 local function przyZagrodzie(gracz: Player): boolean
 	local p = polozenie(gracz)
@@ -394,8 +481,17 @@ local function wyslijListe(gracz: Player)
 	end
 	local z = stanZagrody(gracz, st)
 	licznikZagrody(gracz, z)
-	zdarzenia:FireClient(gracz, "lista", { wiersze = L.wierszeZagrody(D, st.kopie, st.aktywny), aktywny = st.aktywny,
-		zagroda = z })
+	local wiersze = L.wierszeZagrody(D, st.kopie, st.aktywny)
+	local gw = gwiazdkiG[gracz] or {}
+	for _, w in wiersze do -- D-286: gwiazdki gatunku mnożą Rybki z zagrody
+		local n = gw[w.pet]
+		if n then
+			w.gwiazdki = n
+			w.rybki_s = w.rybki_s * L.mnoznikGwiazdek(D, n)
+			w.rybki = L.rybkiTekst(w.rybki_s)
+		end
+	end
+	zdarzenia:FireClient(gracz, "lista", { wiersze = wiersze, aktywny = st.aktywny, zagroda = z })
 end
 
 local function wybierz(gracz: Player, pet: any, bezZasiegu: boolean?)
@@ -589,7 +685,8 @@ local function sprzedaj(gracz: any, lista: any, bezLimitu: boolean?)
 			end
 			return odmowaSprzedazy(powod)
 		end
-		-- wybór ręczny zagrody bez petów, których gracz już nie ma
+		-- wybór ręczny zagrody bez petów, których gracz już nie ma; D-286: ich gwiazdki też znikają
+		local zmiana = false
 		local wyb = wyborZagrody[gracz]
 		if wyb ~= nil and type(r.kopie) == "table" then
 			local nowy = {}
@@ -599,8 +696,22 @@ local function sprzedaj(gracz: any, lista: any, bezLimitu: boolean?)
 				end
 			end
 			if #nowy ~= #wyb then
-				zapiszWybor(gracz, nowy)
+				wyborZagrody[gracz] = nowy
+				zmiana = true
 			end
+		end
+		if type(r.kopie) == "table" and gwiazdkiG[gracz] then
+			local gw = gwiazdkiG[gracz]
+			local zostaja = L.czysteGwiazdki(D, gw, r.kopie)
+			for id in gw do
+				if zostaja[id] == nil then
+					zmiana = true
+				end
+			end
+			gwiazdkiG[gracz] = zostaja
+		end
+		if zmiana then
+			zapiszPakiet(gracz)
 		end
 		dolicz("LicznikSprzedazy")
 		kontener:SetAttribute("OstatniaSprzedaz", string.format("%s:%d:%dz", gracz.Name, d.sztuk, d.suma))
@@ -613,6 +724,75 @@ local function sprzedaj(gracz: any, lista: any, bezLimitu: boolean?)
 	if not ok then
 		warn(P .. "sprzedaż: " .. tostring(w))
 		return odmowaSprzedazy("blad")
+	end
+	return w
+end
+
+------------------------------------------------------------------ D-286: łączenie w gwiazdki (pytanie 207 a, Karol 16.12)
+-- klient prosi tylko id peta; serwer sprawdza kopie (LogikaPetow.polaczenie), StanGracza zabiera kopie bez Rybek,
+-- gwiazdka gatunku idzie do pakietu zapisu. Jeden zapis naraz na gracza (dwa kliknięcia nie zabiorą kopii dwa razy).
+local function tekstGwiazdek(n: number): string
+	local t = "" -- ★ (U+2605); bez string.rep — interpreter prób (luau_mini) go nie ma
+	for _ = 1, n do
+		t ..= "★"
+	end
+	return t
+end
+
+local function polacz(gracz: any, pet: any)
+	local T = D.teksty
+	if not graczOk(gracz) then
+		return { ok = false, powod = "zly_gracz" }
+	end
+	if type(pet) ~= "string" or #pet > D.limity.dlugosc_id or L.pet(D, pet) == nil then
+		return { ok = false, powod = "nie_masz", tekst = T.nie_masz }
+	end
+	if laczyTeraz[gracz] then
+		return { ok = false, powod = "zajete" }
+	end
+	if not wczytanyWybor[gracz] then
+		return { ok = false, powod = "brak_stanu", tekst = T.brak_stanu }
+	end
+	laczyTeraz[gracz] = true
+	local ok, w = pcall(function()
+		local st = wolajPety("stan", gracz)
+		if not st or not st.ok then
+			return { ok = false, powod = "brak_stanu", tekst = T.brak_stanu }
+		end
+		local gw = gwiazdkiG[gracz] or {}
+		local d = L.polaczenie(D, st.kopie, gw, pet)
+		if not d.ok then
+			local tekst = if d.powod == "maks" then T.polacz_maks
+				elseif d.powod == "za_malo" then string.format(T.polacz_za_malo, d.potrzeba) else T.nie_masz
+			return { ok = false, powod = d.powod, tekst = tekst, gwiazdki = d.gwiazdki, potrzeba = d.potrzeba }
+		end
+		local r = wolajPety("polacz", gracz, { pet = pet, zabrac = d.zabrac })
+		if not r or not r.ok then
+			if r and r.powod ~= "nie_masz" then
+				warn(P .. "StanGracza/Pety polacz odmówił: " .. tostring(r.powod))
+			end
+			return { ok = false, powod = if r then r.powod else "brak_stanu",
+				tekst = if r and r.powod == "nie_masz" then T.nie_masz else T.brak_stanu }
+		end
+		local nowe = {}
+		for id, n in gw do
+			nowe[id] = n
+		end
+		nowe[pet] = d.gwiazdki
+		gwiazdkiG[gracz] = nowe
+		zapiszPakiet(gracz)
+		dolicz("LicznikPolaczen")
+		local p = L.pet(D, pet)
+		local tekst = string.format(T.polaczony, p.nazwa, tekstGwiazdek(d.gwiazdki))
+		zdarzenia:FireClient(gracz, "polaczony", pet, d.gwiazdki, tekst)
+		wyslijListe(gracz)
+		return { ok = true, powod = "ok", pet = pet, gwiazdki = d.gwiazdki, kopie = r.kopie, tekst = tekst,
+			mnoznik = L.mnoznikGwiazdek(D, d.gwiazdki) }
+	end)
+	laczyTeraz[gracz] = nil
+	if not ok then
+		warn(P .. "łączenie: " .. tostring(w))
+		return { ok = false, powod = "blad", tekst = T.brak_stanu }
 	end
 	return w
 end
@@ -724,6 +904,19 @@ local function zProfilu(gracz: Player)
 	wczytajWybor(gracz) -- wybór petów do zagrody (DanePakietu); od teraz zagroda nalicza Rybki
 	-- modyfikator od razu przy wejściu (przejmuje źródło "pety" w stanie gracza, zanim przyjdzie pierwszy łup)
 	ustawModyfikator(gracz, if st and type(st.aktywny) == "string" then st.aktywny else nil)
+	-- D-286: dochód poza grą raz na wejście (zProfilu bywa wołane dwa razy); po OFFLINE_ZWLOKA_S, bo drzewko
+	-- (SkillTree.server) ustawia ST_PenNap i ST_FishIncome dopiero po wczytaniu własnego pakietu
+	if not offlinePlan[gracz] then
+		offlinePlan[gracz] = true
+		task.delay(OFFLINE_ZWLOKA_S, function()
+			if graczOk(gracz) and offlinePlan[gracz] then
+				local ok, blad = pcall(dochodPozaGra, gracz)
+				if not ok then
+					warn(P .. "dochód poza grą: " .. tostring(blad))
+				end
+			end
+		end)
+	end
 end
 
 -- zapis postępu (D-110, 19.11.2026): StanGracza wczytuje profil po wejściu; do końca (atrybut gracza
@@ -766,7 +959,17 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	ostatnieCzekaj[gracz] = nil
 	sprzedajeTeraz[gracz] = nil
 	ostatniaSprzedaz[gracz] = nil
-	-- zagroda: bez przychodu offline — po wyjściu nic się nie nalicza, po powrocie liczy się od nowa
+	-- D-286: ostatni znacznik obecności (dochód poza grą). Kolejność słuchaczy wyjścia nie jest pewna — jeśli stan
+	-- gracza zapisał już profil, ten zapis przepada i zostaje znacznik sprzed najwyżej OF.zapis_co_s sekund
+	if offlineZrobiony[gracz] then
+		widzianyG[gracz] = os.time()
+		pcall(zapiszPakiet, gracz, true)
+	end
+	gwiazdkiG[gracz] = nil
+	widzianyG[gracz] = nil
+	offlineZrobiony[gracz] = nil
+	offlinePlan[gracz] = nil
+	laczyTeraz[gracz] = nil
 	wyborZagrody[gracz] = nil
 	wczytanyWybor[gracz] = nil
 	tikZagrody[gracz] = nil
@@ -815,6 +1018,10 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		return zmienZagrode(g, b, c == true, true)
 	elseif polecenie == "zagroda_auto" then
 		return zagrodaAuto(g, true)
+	elseif polecenie == "polacz" then -- D-286: okno Pets (src/server/OknoPetow) i próby
+		return polacz(g, b)
+	elseif polecenie == "offline" then -- D-286, tylko próby: b = { widziany = os.time() sprzed przerwy }
+		return dochodPozaGra(g, if type(b) == "table" and type(b.widziany) == "number" then b.widziany else nil)
 	elseif polecenie == "stan" then
 		local st = wolajPety("stan", g)
 		local ceny, kupioneJ = {}, {}
@@ -834,7 +1041,9 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 			cena = ceny[D.jajka[1].id], ceny = ceny, kupione = kupioneJ, czeka = g:GetAttribute(AG.czeka), pety = st,
 			zapasoweE = kontener:GetAttribute("ZapasoweEZagrody"),
 			-- 26.11.2026: stan zagrody (kto stoi i daje Rybki) — okno Pets oznacza nim pety „w zagrodzie”
-			zagroda = if st and st.ok then stanZagrody(g, st) else nil }
+			zagroda = if st and st.ok then stanZagrody(g, st) else nil,
+			-- D-286: gwiazdki gatunków (łączenie) i dochód poza grą
+			gwiazdki = gwiazdkiG[g] or {}, widziany = widzianyG[g], offline = offlineZrobiony[g] == true }
 	end
 	warn(P .. "SterowanieSerwera: nieznane polecenie " .. tostring(polecenie))
 	return nil

@@ -29,6 +29,13 @@ local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local IkonyPetow = require(Shared:WaitForChild("IkonyPetow")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+-- D-286 (agent Karola 16.12.2026, w porozumieniu): gwiazdki łączenia i przycisk MERGE — osobny moduł obok tego pliku
+-- (pcall: błąd modułu gwiazdek nie może zatrzymać okna — wtedy okno działa jak dotąd, bez MERGE)
+local okG, Gwiazdki = pcall(require, script.Parent:WaitForChild("GwiazdkiPetow"))
+if not okG or type(Gwiazdki) ~= "table" then
+	warn("[OknoPetow] GwiazdkiPetow: " .. tostring(Gwiazdki))
+	Gwiazdki = { kafel = function() end, karta = function() end, prosba = function() end }
+end
 
 CandyOkno.dopasuj(panel) -- okno w pikselach projektu, zmniejszane do ekranu razem z obrysami i ramkami
 
@@ -226,6 +233,7 @@ local function rysujPlecak()
 		local kom = komorki[i]
 		local p = if ok then s.pety[i] else nil
 		ustawKafel(kom:WaitForChild("Tile"), p)
+		Gwiazdki.kafel(kom:WaitForChild("Tile"), if p then p.gwiazdki else 0) -- D-286
 		napis(kom, "PetName").Text = if p then string.upper(p.nazwa) else ""
 		local licznik = kom:WaitForChild("Count") :: Frame
 		licznik.Visible = p ~= nil and p.kopie > 1
@@ -285,6 +293,7 @@ local function rysujKarte()
 	(karta:WaitForChild("Header") :: Frame).BackgroundColor3 = k
 	napis(karta, "PetName").Text = string.upper(p.nazwa)
 	ustawKafel(karta:WaitForChild("Tile"), p)
+	Gwiazdki.kafel(karta:WaitForChild("Tile"), p.gwiazdki) -- D-286
 	napis(licznik, "Text").Text = "x" .. p.kopie
 	local rz = napis(karta, "Rarity")
 	rz.Text = string.upper(p.rzadkoscNazwa or "")
@@ -295,6 +304,7 @@ local function rysujKarte()
 	local w = zalozonyW(p.pet)
 	napis(karta:WaitForChild("Owned"), "Text").Text = string.format("%d %s, %s", p.kopie, if p.kopie == 1 then "copy" else "copies",
 		if w then "equipped" else "none equipped")
+	Gwiazdki.karta(karta:WaitForChild("Owned") :: Frame, p) -- D-286: MERGE (3 kopie → gwiazdka)
 	local n, powod = doSprzedazy(p)
 	napis(karta, "SellHint").Text = if n > 0 then "Sell one copy: " .. Liczby.skrot(p.sprzedaz or 0)
 		elseif powod == "EQUIPPED" then "Equipped pet keeps its last copy"
@@ -334,6 +344,13 @@ local function wyslij(polecenie: string, a: any?)
 		end
 	end
 end
+
+-- D-286 (agent Karola 16.12): MERGE z karty — serwer odpowiada stanem z tekstem („Firefly is now ★”)
+Gwiazdki.prosba(function(pet: string)
+	wyslij("polacz", pet)
+end, function(tekst: string)
+	powiedz(tekst)
+end)
 
 ------------------------------------------------------------------ guziki: lekkie wciśnięcie
 local function nacisk(b: GuiButton)

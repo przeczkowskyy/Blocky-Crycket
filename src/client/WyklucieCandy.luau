@@ -942,6 +942,9 @@ local function karta(sc: any, w: any, nr: number, ile: number): any
 	-- Karol 16.12, noc, telefon: na małym ekranie (obszar bezpieczny niższy niż 600 pkt) pojedyncza karta jest o 1/3
 	-- większa (te same proporcje i układ) — premia peta i pigułki miały na Galaxy A06 11–13 pkt
 	local tel = duza and sc.gui.AbsoluteSize.Y < 600
+	-- Karol 16.12 (D-286, pytanie 235 a; plik Pawła w porozumieniu): na telefonie przy ×2 i ×3 karta ma tylko nazwę
+	-- i rzadkość, większymi literami — premia i „CHANCE” miały 8–13 pkt (Galaxy A06, iPhone 14); premia jest w oknie petów
+	local telMala = not duza and sc.gui.AbsoluteSize.Y < 600
 	local f = ramka(sc.gui, { Name = "KartaPeta", BackgroundColor3 = Color3.fromRGB(150, 208, 250), AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5 + (nr - (ile + 1) / 2) * (if duza then 0 else 0.9 / math.max(ile, 2.4)), 0.05),
 		Size = if tel then UDim2.fromScale(0.62, 0.36) else UDim2.fromScale(if duza then 0.46 else 0.285, if duza then 0.27 else 0.24),
@@ -951,19 +954,24 @@ local function karta(sc: any, w: any, nr: number, ile: number): any
 	ar.Parent = f
 	ramka(f, { BackgroundColor3 = Color3.fromRGB(204, 232, 253), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromScale(0.965, 0.92), ZIndex = 5, Rog = UDim.new(0.12, 0) })
-	litery(f, string.upper(w.nazwa or ""), { Position = UDim2.fromScale(0.08, 0.05), Size = UDim2.fromScale(0.84, 0.25), ZIndex = 7, Obrys = gr(sc, 0.0055) })
 	local rz = string.upper(w.rzadkoscNazwa or "")
-	if w.szansa then
-		pigula(sc, f, rz, kol:Lerp(Color3.new(0, 0, 0), 0.12), { Position = UDim2.fromScale(0.08, 0.35), Size = UDim2.fromScale(0.42, 0.2) })
-		pigula(sc, f, w.szansa .. " CHANCE", Color3.fromRGB(40, 52, 110), { Position = UDim2.fromScale(0.53, 0.35), Size = UDim2.fromScale(0.39, 0.2),
-			Tekst = Color3.fromRGB(255, 232, 120) })
+	if telMala then
+		litery(f, string.upper(w.nazwa or ""), { Position = UDim2.fromScale(0.06, 0.1), Size = UDim2.fromScale(0.88, 0.38), ZIndex = 7, Obrys = gr(sc, 0.0055) })
+		pigula(sc, f, rz, kol:Lerp(Color3.new(0, 0, 0), 0.12), { Position = UDim2.fromScale(0.17, 0.56), Size = UDim2.fromScale(0.66, 0.32) })
 	else
-		pigula(sc, f, rz, kol:Lerp(Color3.new(0, 0, 0), 0.12), { Position = UDim2.fromScale(0.29, 0.35), Size = UDim2.fromScale(0.42, 0.2) })
+		litery(f, string.upper(w.nazwa or ""), { Position = UDim2.fromScale(0.08, 0.05), Size = UDim2.fromScale(0.84, 0.25), ZIndex = 7, Obrys = gr(sc, 0.0055) })
+		if w.szansa then
+			pigula(sc, f, rz, kol:Lerp(Color3.new(0, 0, 0), 0.12), { Position = UDim2.fromScale(0.08, 0.35), Size = UDim2.fromScale(0.42, 0.2) })
+			pigula(sc, f, w.szansa .. " CHANCE", Color3.fromRGB(40, 52, 110), { Position = UDim2.fromScale(0.53, 0.35), Size = UDim2.fromScale(0.39, 0.2),
+				Tekst = Color3.fromRGB(255, 232, 120) })
+		else
+			pigula(sc, f, rz, kol:Lerp(Color3.new(0, 0, 0), 0.12), { Position = UDim2.fromScale(0.29, 0.35), Size = UDim2.fromScale(0.42, 0.2) })
+		end
+		local pole = ramka(f, { BackgroundColor3 = Color3.fromRGB(238, 246, 255), Position = UDim2.fromScale(0.05, 0.62), Size = UDim2.fromScale(0.9, 0.3), ZIndex = 6,
+			Rog = UDim.new(0.25, 0), Obrys = gr(sc, 0.002), KolorObrysu = Color3.fromRGB(160, 196, 232) })
+		litery(pole, w.skill or "", { FontFace = FREDOKA, TextColor3 = Color3.fromRGB(34, 44, 92), AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.94, 0.8), ZIndex = 7, TextWrapped = true })
 	end
-	local pole = ramka(f, { BackgroundColor3 = Color3.fromRGB(238, 246, 255), Position = UDim2.fromScale(0.05, 0.62), Size = UDim2.fromScale(0.9, 0.3), ZIndex = 6,
-		Rog = UDim.new(0.25, 0), Obrys = gr(sc, 0.002), KolorObrysu = Color3.fromRGB(160, 196, 232) })
-	litery(pole, w.skill or "", { FontFace = FREDOKA, TextColor3 = Color3.fromRGB(34, 44, 92), AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.94, 0.8), ZIndex = 7, TextWrapped = true })
 	local plak = if w.nowy then "NEW!" elseif type(w.kopie) == "number" and w.kopie > 1 then "×" .. tostring(w.kopie) else nil
 	if plak then
 		local p = pigula(sc, f, plak, if w.nowy then Color3.fromRGB(255, 92, 124) else Color3.fromRGB(79, 140, 235),
