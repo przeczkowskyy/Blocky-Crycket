@@ -1397,6 +1397,56 @@ class TestStatystyki(unittest.TestCase):
             self.assertGreater(min(zyski.values()) / max(zyski.values()), 0.25, (k, zyski))
 
 
+class TestRozrzut(unittest.TestCase):
+    # D-287 (Karol 16.12.2026, pytanie 214): statystyki potwora losowane w widelkach wokol wartosci poziomu
+    def test_bez_pola_walka_jak_dawniej(self):
+        g = wzorcowe.postac("wojownik", 5)
+        for z in (1, 2, 3):
+            a = silnik.symuluj(g, {"potwor": MONSTRY[0], "poziom": 5}, z)
+            b = silnik.symuluj(g, {"potwor": MONSTRY[0], "poziom": 5, "rozrzut": 0}, z)
+            self.assertEqual(wzorce.podpis(a), wzorce.podpis(b))
+            self.assertFalse(a["strony"]["wrog"]["losowane"])
+
+    def test_widelki_i_powtarzalnosc(self):
+        g = wzorcowe.postac("mag", 5)
+        baza = silnik.wartosci_potwora(MONSTRY[0], 8)["efektywne"]
+        rozne = set()
+        for z in range(1, 41):
+            prz = {"potwor": MONSTRY[0], "poziom": 8, "rozrzut": 0.1}
+            w = silnik.symuluj(g, prz, z)
+            self.assertEqual(wzorce.podpis(w), wzorce.podpis(silnik.symuluj(g, prz, z)))
+            wrog = w["strony"]["wrog"]
+            self.assertTrue(wrog["losowane"])
+            for s, v in wrog["statystyki"].items():
+                self.assertLessEqual(abs(v - baza[s]), 0.1 * baza[s] + 2, (z, s, v, baza[s]))
+            rozne.add(tuple(sorted(wrog["statystyki"].items())))
+        self.assertGreater(len(rozne), 5)
+
+    def test_mnozniki_w_widelkach(self):
+        los = silnik.nowy_los(7)
+        for _ in range(200):
+            for v in silnik.losuj_mnozniki(0.1, los).values():
+                self.assertTrue(0.9 <= v <= 1.1, v)
+
+    def test_zle_rozrzuty_odrzucone(self):
+        g = wzorcowe.postac("wojownik", 5)
+        for prz in ({"potwor": MONSTRY[0], "poziom": 5, "rozrzut": 0.6},
+                    {"potwor": MONSTRY[0], "poziom": 5, "rozrzut": -0.1},
+                    {"potwor": MONSTRY[0], "poziom": 5, "rozrzut": "0.1"},
+                    {"postac": wzorcowe.postac("mag", 5), "rozrzut": 0.1}):
+            with self.assertRaises(ValueError):
+                silnik.symuluj(g, prz, 1)
+
+    def test_pola_panelu_statystyk(self):
+        w = silnik.symuluj(wzorcowe.postac("zwiadowca", 5), {"potwor": MONSTRY[0], "poziom": 5}, 3)
+        for strona in ("gracz", "wrog"):
+            s = w["strony"][strona]
+            self.assertEqual(set(s["statystyki"]), set(silnik.STATYSTYKI))
+            self.assertLessEqual(s["cios_min"], s["cios_max"])
+            self.assertGreater(s["cios_max"], 0)
+            self.assertTrue(0 <= s["krytyk"] <= 100 and 0 <= s["unik"] <= 100, s)
+
+
 # ------------------------------------------------------------------------------------------------ zrodla Luau
 LUAU_PLIKI = [os.path.join(REPO, "src", "server", "Walka", n) for n in
               ("Dane.luau", "Los.luau", "Statystyki.luau", "Przeciwnicy.luau", "Umiejetnosci.luau", "Silnik.luau")] + \
@@ -1567,7 +1617,7 @@ class TestZrodlaLuau(unittest.TestCase):
                 "dodaj_mane": "dodajMane", "naloz_efekt": "nalozEfekt", "zwykly_cios": "zwyklyCios",
                 "uzyj_umiejetnosci": "uzyjUmiejetnosci", "koszt_umiejetnosci": "kosztUmiejetnosci", "akcja": "akcja",
                 "tykniecia": "tykniecia", "koniec_tury": "koniecTury", "symuluj": "symuluj", "wskrzes": "wskrzes",
-                "sprawdz_klucze": "sprawdzKlucze"}
+                "sprawdz_klucze": "sprawdzKlucze", "losuj_mnozniki": "losujMnozniki"}
         wszystko = ""
         for sciezka in LUAU_PLIKI:
             with open(sciezka, encoding="utf-8") as f:

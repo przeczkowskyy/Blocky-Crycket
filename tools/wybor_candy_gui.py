@@ -31,7 +31,8 @@ LG = "rbxasset://fonts/families/LuckiestGuy.json"
 FR = "rbxasset://fonts/families/FredokaOne.json"
 STATS = ["STRENGTH", "CONSTITUTION", "INTELLIGENCE", "DEXTERITY", "LUCK", "ARMOR"]
 # kolejność i ikony jak w RaceData (ikony: istniejące RaceIcons, przycięte kołem w grze)
-RASY = [("Human", "HUMAN"), ("Demon", "DEMON"), ("DarkElf", "DARK ELF"), ("Elf", "ELF"), ("Orc", "ORC"),
+# 16.12.2026 (D-287): rudy kot (id Human) podpisany GINGER
+RASY = [("Human", "GINGER"), ("Demon", "DEMON"), ("DarkElf", "DARK ELF"), ("Elf", "ELF"), ("Orc", "ORC"),
         ("Goblin", "GOBLIN"), ("Demigod", "DEMIGOD")]
 IKONY_RAS = {"Human": "RaceHuman_v2", "Demon": "RaceDemon_v2", "DarkElf": "RaceDarkElf_v2", "Elf": "RaceElf_v2",
              "Orc": "RaceOrc_v2", "Goblin": "RaceGoblin_v2", "Demigod": "RaceDemigod_v2"}

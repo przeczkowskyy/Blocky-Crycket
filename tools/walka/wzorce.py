@@ -101,6 +101,17 @@ def postacie_i_przeciwnicy():
         for jp in range(baza5, baza5 + na_poziom):
             for z in ZIARNA[:2]:
                 przypadki.append([ip, jp, z])
+    # D-287 (Karol 16.12.2026): potwory ze statystykami losowanymi w widelkach (pole „rozrzut”) — na koncu list,
+    # zeby numery dawnych przypadkow sie nie zmienily
+    od = len(przeciwnicy)
+    for p in silnik.PRZECIWNICY_LISTA[:3]:
+        for r in (0.1, 0.5):
+            przeciwnicy.append({"potwor": p["id"], "poziom": 5, "rozrzut": r})
+    for ip, p in enumerate(postacie[:9]):
+        if p["poziom"] == 5:
+            for jp in range(od, len(przeciwnicy)):
+                for z in ZIARNA[:2]:
+                    przypadki.append([ip, jp, z])
     return postacie, przeciwnicy, przypadki
 
 
@@ -203,6 +214,13 @@ ZLE_WEJSCIA = [
      "wartosc": {"kula_ognia": 0}},
     {"opis": "poziom umiejetnosci ulamkowy", "baza": "mag", "strona": "gracz", "sciezka": ["poziomy_umiejetnosci"],
      "wartosc": {"lodowy_pocisk": 2.5}},
+    # D-287: rozrzut statystyk potwora
+    {"opis": "rozrzut za duzy", "baza": "wojownik", "strona": "przeciwnik", "sciezka": ["rozrzut"], "wartosc": 0.6},
+    {"opis": "rozrzut ujemny", "baza": "mag", "strona": "przeciwnik", "sciezka": ["rozrzut"], "wartosc": -0.1},
+    {"opis": "rozrzut jako napis", "baza": "zwiadowca", "strona": "przeciwnik", "sciezka": ["rozrzut"], "wartosc": "0.1"},
+    {"opis": "rozrzut NaN", "baza": "wojownik", "strona": "przeciwnik", "sciezka": ["rozrzut"], "wartosc": {"specjalna": "nan"}},
+    {"opis": "rozrzut u postaci-przeciwnika", "baza": "wojownik", "strona": "przeciwnik", "sciezka": [],
+     "wartosc": "POSTAC_Z_ROZRZUTEM"},
 ]
 
 
@@ -214,6 +232,8 @@ def rozwin_wartosc(v):
         mag = wzorcowe.postac("mag", 5)
         mag["tarcza"] = {"blok": 0.2}
         return {"postac": mag}
+    if v == "POSTAC_Z_ROZRZUTEM":
+        return {"postac": wzorcowe.postac("mag", 5), "rozrzut": 0.1}
     if v == "UMIEJETNOSCI_Z_DZIURA":
         # w Luau: { [1] = "kula_ognia", [3] = "bariera" } (JSON nie zapisze kluczy liczbowych, stad znacznik)
         return {1: "kula_ognia", 3: "bariera"}

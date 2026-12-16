@@ -50,7 +50,8 @@ POLA_POSTACI = ["nazwa", "klasa", "poziom", "statystyki", "bron", "pancerz_przed
                 "pasywki", "pet", "premie", "poziomy_umiejetnosci"]
 POLA_BRONI = ["obrazenia", "zaklecie", "pasywka", "rozrzut"]  # rozrzut: D-269, wlasny rozrzut wykutej broni
 POLA_TARCZY = ["blok"]
-POLA_PRZECIWNIKA = ["potwor", "poziom", "postac"]
+# rozrzut (D-287, Karol 16.12.2026): statystyki potwora losowane w widelkach +-rozrzut wokol wartosci poziomu
+POLA_PRZECIWNIKA = ["potwor", "poziom", "postac", "rozrzut"]
 
 
 # ---------------------------------------------------------------- Los.luau
@@ -371,11 +372,15 @@ def klasa_potwora(d):
     return k
 
 
-def wartosci_potwora(identyfikator, poziom):
+def wartosci_potwora(identyfikator, poziom, mnozniki=None):
+    # mnozniki (D-287): {statystyka: mnoznik} z losuj_mnozniki albo None (statystyki dokladnie z poziomu)
     d = PRZECIWNICY[identyfikator]
     e = {}
     for nazwa in STATYSTYKI:
-        e[nazwa] = max(0, zaokraglij(skala(d["statystyki"][nazwa], poziom)))
+        v = skala(d["statystyki"][nazwa], poziom)
+        if mnozniki is not None:
+            v = v * mnozniki[nazwa]
+        e[nazwa] = max(0, zaokraglij(v))
     w = bojowe(klasa_potwora(d), poziom, e, skala(d["bron"], poziom), "", skala(d["pancerz_przedmiotow"], poziom),
                d["tarcza"], [d["modyfikatory"]], d["umiejetnosci"])
     w["nazwa"] = d["nazwa"]
@@ -383,7 +388,20 @@ def wartosci_potwora(identyfikator, poziom):
     w["id"] = d["id"]
     w["ranga"] = d["ranga"]
     w["poziom"] = poziom
+    w["losowane"] = mnozniki is not None
     return w
+
+
+# D-287 (Karol 16.12.2026, pytanie 214): szesc rzutow (kolejnosc STATYSTYKI) z generatora walki przed rzutem
+# pierwszego ruchu; bez pola rozrzut nic sie nie losuje i walka jest jak dawniej
+ROZRZUT_MAKS = 0.5
+
+
+def losuj_mnozniki(rozrzut, los):
+    m = {}
+    for nazwa in STATYSTYKI:
+        m[nazwa] = 1 - rozrzut + 2 * rozrzut * los()
+    return m
 
 
 def wartosci_przeciwnika(przeciwnik):
@@ -394,6 +412,12 @@ def wartosci_przeciwnika(przeciwnik):
     postac = przeciwnik.get("postac")
     if potwor is not None and postac is not None:
         blad("przeciwnik to potwor ALBO postac, nie oba")
+    rozrzut = przeciwnik.get("rozrzut")
+    if rozrzut is not None:
+        if potwor is None:
+            blad("rozrzut statystyk tylko dla potwora")
+        if not liczba(rozrzut) or rozrzut < 0 or rozrzut > ROZRZUT_MAKS:
+            blad("zly rozrzut statystyk przeciwnika")
     if potwor is not None:
         if not isinstance(potwor, str) or potwor not in PRZECIWNICY:
             blad("nieznany przeciwnik")
@@ -733,9 +757,19 @@ def nowy_stan(walczacy):
 
 
 def opis_strony(walczacy):
+    # D-287 (Karol 16.12.2026, pytanie 214): panel statystyk w walce — szesc statystyk po premiach, widelki zwyklego
+    # ciosu (bez obrony celu), szansa krytyka i uniku w procentach; losowane = potwor z rozrzutem statystyk
+    e = walczacy["efektywne"]
+    cios = walczacy["cios"] * walczacy["cios_zwykly"]
+    rmin = walczacy.get("rozrzut_min", STALE["rozrzut_min"])
+    rzak = walczacy.get("rozrzut_zakres", STALE["rozrzut_zakres"])
     return {"nazwa": walczacy["nazwa"], "rodzaj": walczacy["rodzaj"], "id": walczacy["id"], "ranga": walczacy["ranga"],
             "poziom": walczacy["poziom"], "zycie": walczacy["zycie"], "mana": walczacy["mana_start"],
-            "mana_maks": STALE["mana_maks"]}
+            "mana_maks": STALE["mana_maks"],
+            "statystyki": {nazwa: e[nazwa] for nazwa in STATYSTYKI},
+            "cios_min": zaokraglij(cios * rmin), "cios_max": zaokraglij(cios * (rmin + rzak)),
+            "krytyk": zaokraglij(walczacy["krytyk"] * 100), "unik": zaokraglij(walczacy["unik"] * 100),
+            "losowane": walczacy.get("losowane") is True}
 
 
 def symuluj(gracz, przeciwnik, ziarno):
@@ -748,11 +782,15 @@ def symuluj(gracz, przeciwnik, ziarno):
     # reszte z dzielenia inaczej i dalyby rozne walki — takie ziarno odrzucamy czytelnym bledem
     if not calkowita(ziarno) or ziarno < 0 or ziarno >= ZIARNO_GRANICA:
         blad("ziarno musi byc liczba calkowita od 0 do %d" % (ZIARNO_GRANICA - 1))
+    los = nowy_los(ziarno)
+    # D-287: potwor ze statystykami w widelkach — szesc rzutow przed rzutem pierwszego ruchu (bez pola: zero rzutow)
+    if przeciwnik.get("potwor") is not None and przeciwnik.get("rozrzut") is not None and przeciwnik["rozrzut"] > 0:
+        B = wartosci_potwora(przeciwnik["potwor"], przeciwnik["poziom"],
+                             losuj_mnozniki(przeciwnik["rozrzut"], los))
     # pasywki „na starcie walki” dzialajace na przeciwnika: zdarcie czesci jego Pancerza na cala walke
     pa, pb = A["pancerz"], B["pancerz"]
     A["pancerz"] = pa * (1 + B["mod"]["pancerz_wroga"])
     B["pancerz"] = pb * (1 + A["mod"]["pancerz_wroga"])
-    los = nowy_los(ziarno)
     w = {
         "strony": {"gracz": A, "wrog": B},
         "stan": {"gracz": nowy_stan(A), "wrog": nowy_stan(B)},

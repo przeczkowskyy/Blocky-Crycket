@@ -463,6 +463,165 @@ local function banerGemu()
 	kontener:SetAttribute("OstatniBaner", "gem")
 end
 
+------------------------------------------------------------------ strzałka do gniazda (D-287, Karol 16.12.2026)
+--[[ Pytanie 222 (wariant a): gem zostaje w gnieździe portalu, ale gracz, który wrócił z Lasu z gemem (atrybut
+	PO.atrybut_gemu), a portalu jeszcze nie otworzył, widzi nad gniazdem skaczącą strzałkę z podpisem „GEM SOCKET”;
+	gdy gniazdo jest poza kadrem — strzałkę przy krawędzi ekranu (jak znacznik poradnika). Tylko w miasteczku (bliżej
+	niż PO.strzalka.zasieg od gniazda), nie w walce, scenkach ani przy kamerze skryptowej. Atrybut kontenera
+	StrzalkaGniazda (tylko u tego klienta) = czy strzałka jest pokazana — dla prób. ]]
+local ST = if type(PO.strzalka) == "table" then PO.strzalka else {}
+local ST_ZASIEG = tonumber(ST.zasieg) or 260
+local ST_NAD = tonumber(ST.nad) or 6.5
+local ST_PX = tonumber(ST.px) or 64
+local ST_BRZEG = tonumber(ST.brzeg_px) or 56
+
+local kotwicaStrzalki = nowaCzesc("KotwicaStrzalki", Vector3.new(0.2, 0.2, 0.2), KOLOR_GEMU)
+kotwicaStrzalki.Transparency = 1
+kotwicaStrzalki.Parent = lokalne
+-- AlwaysOnTop: gniazdo widać przez budynki; ZrzutyBezNaWierzchu (próby) wyłącza to — zrzuty Studio pomijają takie GUI
+local znacznikGniazda = Instance.new("BillboardGui")
+znacznikGniazda.Name = "StrzalkaGniazda"
+znacznikGniazda.Adornee = kotwicaStrzalki
+znacznikGniazda.AlwaysOnTop = kontener:GetAttribute("ZrzutyBezNaWierzchu") ~= true
+znacznikGniazda.LightInfluence = 0
+znacznikGniazda.ResetOnSpawn = false
+znacznikGniazda.MaxDistance = ST_ZASIEG + 60
+znacznikGniazda.Size = UDim2.fromOffset(ST_PX * 3.2, ST_PX * 1.9)
+znacznikGniazda.Enabled = false
+znacznikGniazda.Parent = ekrany
+
+local function strzalkaObraz(rodzic: Instance, nazwa: string, rozmiar: number): GuiObject
+	-- grafika strzałki z zestawu Candy (ten sam grot co w poradniku); bez zestawu — złoty trójkąt z napisu
+	local img = Instance.new("ImageLabel")
+	img.Name = nazwa
+	img.BackgroundTransparency = 1
+	img.Size = UDim2.fromOffset(rozmiar, rozmiar * 0.84)
+	img.Parent = rodzic
+	local zapas = Instance.new("TextLabel")
+	zapas.Name = "Zapas"
+	zapas.BackgroundTransparency = 1
+	zapas.Size = UDim2.fromScale(1, 1)
+	zapas.Font = Enum.Font.LuckiestGuy
+	zapas.Text = "▼"
+	zapas.TextScaled = true
+	zapas.TextColor3 = ZLOTO
+	zapas.Parent = img
+	obrys(zapas, 3)
+	return img
+end
+local grotZnacznika = strzalkaObraz(znacznikGniazda, "Strzalka", ST_PX)
+grotZnacznika.AnchorPoint = Vector2.new(0.5, 1)
+grotZnacznika.Position = UDim2.fromScale(0.5, 1)
+local podpisZnacznika = Instance.new("Frame")
+podpisZnacznika.Name = "Podpis"
+podpisZnacznika.AnchorPoint = Vector2.new(0.5, 0)
+podpisZnacznika.Position = UDim2.fromScale(0.5, 0)
+podpisZnacznika.Size = UDim2.fromOffset(ST_PX * 3, ST_PX * 0.62)
+podpisZnacznika.BackgroundColor3 = KREMOWY
+podpisZnacznika.Parent = znacznikGniazda
+do
+	local r = Instance.new("UICorner")
+	r.CornerRadius = UDim.new(0.5, 0)
+	r.Parent = podpisZnacznika
+	obrys(podpisZnacznika, 3)
+	local t = napis("Tekst", podpisZnacznika, TUSZ, 30)
+	t.Font = Enum.Font.LuckiestGuy
+	t.AnchorPoint = Vector2.new(0.5, 0.5)
+	t.Position = UDim2.fromScale(0.5, 0.52)
+	t.Size = UDim2.fromScale(0.86, 0.66)
+	t.Text = if type(T.strzalka) == "string" then T.strzalka else "GEM SOCKET"
+end
+local brzegStrzalki = strzalkaObraz(gui, "StrzalkaBrzeg", ST_BRZEG)
+brzegStrzalki.AnchorPoint = Vector2.new(0.5, 0.5)
+brzegStrzalki.Visible = false
+task.spawn(function()
+	-- zestaw Candy (Shared.CandyKit Pawła): grafika grotu; bez niego zostaje trójkąt z napisu
+	local ok, Kit = pcall(function()
+		return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared", 20):WaitForChild("CandyKit", 20))
+	end)
+	local g = ok and type(Kit) == "table" and Kit.Male and Kit.Male.StrzalkaDol
+	if type(g) == "table" and type(g[1]) == "string" and g[1] ~= "" then
+		local prop = if tonumber(g[2]) and tonumber(g[3]) then g[3] / g[2] else 0.84
+		for _, img in { grotZnacznika, brzegStrzalki } do
+			(img :: ImageLabel).Image = g[1]
+			img.Size = UDim2.fromOffset(img.Size.X.Offset, img.Size.X.Offset * prop)
+			local z = img:FindFirstChild("Zapas")
+			if z then
+				z:Destroy()
+			end
+		end
+	end
+end)
+
+local function strzalkaPotrzebna(): (boolean, Vector3?)
+	if gracz:GetAttribute(PO.atrybut_gemu) ~= true or odblokowany() or scenkaTrwa then
+		return false, nil
+	end
+	local cel = punktGemu()
+	local postac = gracz.Character
+	local korzen = postac and postac:FindFirstChild("HumanoidRootPart")
+	if not cel or not korzen or not korzen:IsA("BasePart") then
+		return false, nil
+	end
+	local d = Vector2.new(korzen.Position.X - cel.X, korzen.Position.Z - cel.Z).Magnitude
+	if d > ST_ZASIEG then
+		return false, nil
+	end
+	local kam = workspace.CurrentCamera
+	if not kam or kam.CameraType == Enum.CameraType.Scriptable then
+		return false, nil
+	end
+	for _, n in PO.ekrany_przed_banerem do
+		local e = ekrany:FindFirstChild(n)
+		if e and e:IsA("ScreenGui") and e.Enabled then
+			return false, nil
+		end
+	end
+	return true, cel
+end
+
+local strzalkaPokazana = false
+RunService.Heartbeat:Connect(function()
+	local jest, cel = strzalkaPotrzebna()
+	if jest ~= strzalkaPokazana then
+		strzalkaPokazana = jest
+		znacznikGniazda.Enabled = jest
+		kontener:SetAttribute("StrzalkaGniazda", jest)
+	end
+	if not jest or not cel then
+		brzegStrzalki.Visible = false
+		return
+	end
+	local t = os.clock()
+	kotwicaStrzalki.Position = cel + Vector3.new(0, ST_NAD, 0)
+	znacznikGniazda.StudsOffsetWorldSpace = Vector3.new(0, math.abs(math.sin(t * 3)) * 0.9, 0)
+	-- gniazdo poza kadrem: strzałka przy krawędzi, grotem w stronę gniazda
+	local kam = workspace.CurrentCamera
+	local v, naEkranie = kam:WorldToViewportPoint(kotwicaStrzalki.Position)
+	local vp = kam.ViewportSize
+	local wKadrze = naEkranie and v.Z > 0 and v.X > 0 and v.X < vp.X and v.Y > 0 and v.Y < vp.Y
+	if wKadrze or vp.X <= 0 then
+		brzegStrzalki.Visible = false
+		return
+	end
+	local srodek = vp / 2
+	local kier = Vector2.new(v.X, v.Y) - srodek
+	if v.Z < 0 then
+		kier = -kier
+	end
+	if kier.Magnitude < 1 then
+		kier = Vector2.new(0, 1)
+	end
+	kier = kier.Unit
+	local m = ST_BRZEG
+	local sx = (srodek.X - m) / math.max(math.abs(kier.X), 1e-3)
+	local sy = (srodek.Y - m) / math.max(math.abs(kier.Y), 1e-3)
+	local poz = srodek + kier * math.min(sx, sy) + kier * (math.sin(t * 6) * 6)
+	brzegStrzalki.Position = UDim2.fromOffset(poz.X, poz.Y)
+	brzegStrzalki.Rotation = math.deg(math.atan2(kier.Y, kier.X)) - 90
+	brzegStrzalki.Visible = true
+end)
+
 ------------------------------------------------------------------ sygnały
 local sy = kontener:WaitForChild("Sygnaly")
 local k = sy:FindFirstChild("KomunikatPortalu")

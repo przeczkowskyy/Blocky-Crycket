@@ -28,6 +28,7 @@ local TweenService = game:GetService("TweenService")
 local GuiService = game:GetService("GuiService")
 local ContextActionService = game:GetService("ContextActionService")
 local ContentProvider = game:GetService("ContentProvider")
+local TextService = game:GetService("TextService")
 
 local Interfejs = {}
 -- spacja (albo B na padzie) zamyka kartę wyniku; priorytet nad „POMIŃ” odtwarzacza (10001), który w tej fazie nic nie robi
@@ -398,7 +399,8 @@ local NAZWY_AKTOROW = {
 	kokosowy_silacz = "COCONUT BRUTE", pancernik_ruin = "RUIN ARMADILLO", waz_stu_lian = "VINE SERPENT",
 }
 Interfejs.NAZWY_AKTOROW = NAZWY_AKTOROW
-local RASY = { Human = "HUMAN", Demon = "DEMON", DarkElf = "DARK ELF", Elf = "ELF", Orc = "ORC", Goblin = "GOBLIN", Demigod = "DEMIGOD" }
+-- 16.12.2026 (D-287): rudy kot (id rasy Human) podpisany GINGER, nie HUMAN
+local RASY = { Human = "GINGER", Demon = "DEMON", DarkElf = "DARK ELF", Elf = "ELF", Orc = "ORC", Goblin = "GOBLIN", Demigod = "DEMIGOD" }
 -- nazwy z danych silnika (umiejętności, pasywki, bronie, efekty, klasy) → angielski; brak w tabeli = polska nazwa
 local PO_ANGIELSKU = {
 	["Mag"] = "Mage", ["Wojownik"] = "Warrior", ["Zwiadowca"] = "Scout", ["Strażnik biomu"] = "Biome Guardian",
@@ -735,6 +737,7 @@ function Interfejs.nowy(playerGui: Instance, Ustawienia: any)
 	self:_zbudujDzwiek()
 	self:_zbudujWynik()
 	self:_zbudujPasywki()
+	self:_zbudujStaty() -- D-287: statystyki pod kartą życia
 
 	self.zegar = self:_tekst(self.kadr, {
 		Name = "Zegar", Visible = false, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0.02, 0.83),
@@ -876,6 +879,7 @@ function Interfejs:_przelicz()
 			self.obrysy[obrys] = nil
 		end
 	end
+	self:_ulozStaty()
 end
 
 -- ranga przeciwnika (RARE / BOSS / DUEL, po angielsku jak tabliczki potworów w lesie): od 10.12 napis w pigułce rangi
@@ -1654,6 +1658,416 @@ function Interfejs:ustawStrony(strony, aktorzy)
 		end
 	end
 	self:ustawTure(0)
+	self:_ustawStaty(strony)
+end
+
+--[[ Statystyki w walce (D-287, Karol 16.12.2026, pytanie 214 b; makieta assets/makiety/candy-sky/42_walka_statystyki.jpg)
+	• Zawsze widoczny (gdy widać karty walczących) rząd gracza: granatowa pigułka „DMG a-b  CRIT x%  DODGE y%” w lewym
+	  dolnym rogu, na wysokości przycisków. DMG = widełki zwykłego ciosu bez obrony celu (silnik: opisStrony).
+	• Dotknięcie pigułki albo karty życia (dowolnej strony) rozwija statystyki, następne zwija. Domyślnie zwinięte — na
+	  telefonie nic nie zasłania animacji, dopóki gracz sam nie rozwinie; stan pamiętany do wyjścia z gry.
+	• Szeroki ekran (komputer, tablet): jak makieta — karta „YOUR STATS” wokół pigułki (lewy dół) i karta „<WRÓG> STATS”
+	  nad przyciskami (prawy dół), kafle 2 × 3 z ikonami z arkusza statystyk (StatIkonyArkusz, D-256).
+	• Telefon (karta wroga nie mieści się między ikonami efektów a przyciskami): jedna karta porównania nad pigułką —
+	  wiersz ikon, wiersz YOU, wiersz wroga i jego DMG / CRIT / DODGE. Przełożenie zamiast pomniejszania: napisy ≥ 14 pkt.
+	• Liczba wroga czerwona, gdy wyższa niż gracza, zielona, gdy niższa (makieta); kostka przy nazwie wroga, gdy jego
+	  statystyki wylosował serwer (±10 % wokół wartości poziomu). Liczby przez Liczby.skrot (C.skrot, D-252).
+	Atrybuty GUI dla prób: StatyWidoczne, StatyRozwiniete, StatyUklad („szeroki” / „telefon”). ]]
+local STATY = {
+	{ klucz = "sila", skrot = "STR", kom = Vector2.new(0, 0) },
+	{ klucz = "kondycja", skrot = "CON", kom = Vector2.new(128, 0) },
+	{ klucz = "inteligencja", skrot = "INT", kom = Vector2.new(256, 0) },
+	{ klucz = "zrecznosc", skrot = "DEX", kom = Vector2.new(384, 0) },
+	{ klucz = "szczescie", skrot = "LUCK", kom = Vector2.new(0, 128) },
+	{ klucz = "pancerz", skrot = "ARM", kom = Vector2.new(128, 128) },
+}
+local ARKUSZ_STATYSTYK = "rbxassetid://129908412953196" -- StatIkonyArkusz 512 × 256, komórki 128 px
+-- wymiary w punktach kadru 720 px (makieta 1920 × 1080 ÷ 1,5); jednostka nie mniejsza niż 0,85 pkt (telefon: ≥ 14 pkt)
+local ST = {
+	kafelW = 132, kafelH = 32, odstepX = 10, odstepY = 6, tytulH = 26, pigH = 30, marg = 12, odstep = 7, pad = 12,
+	kolNazwy = 84, kolW = 46, ikonyH = 30, wierszH = 28, stopkaH = 30,
+}
+local MIN_NAPIS_STATOW = 14 -- pkt
+local KOLOR_WYZSZEJ = Color3.fromHex("FF5B4F")
+local KOLOR_NIZSZEJ = Color3.fromHex("7BE25A")
+local pamiecStatow = { rozwiniete = false } -- do wyjścia z gry (moduł żyje w kliencie przez całą sesję)
+
+local function szerokoscNapisu(tekst: string, wys: number): number
+	local ok, v = pcall(function()
+		return TextService:GetTextSize(tekst, math.max(1, math.floor(wys + 0.5)), NAGLOWKI, Vector2.new(10000, 1000))
+	end)
+	return if ok and v then v.X else #tekst * wys * 0.66
+end
+
+-- kostka (statystyki wylosowane): biały kafelek z pięcioma czerwonymi oczkami, z natywnych ramek
+function Interfejs:_kostka(rodzic: Instance, zi: number): Frame
+	local k = self:_nowy("Frame", {
+		Name = "Kostka", BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5),
+		Visible = false, ZIndex = zi,
+	}, rodzic)
+	self:_rog(k, 0.22)
+	self:_obrys(k, 2)
+	for _, o in { { 0.27, 0.27 }, { 0.73, 0.27 }, { 0.5, 0.5 }, { 0.27, 0.73 }, { 0.73, 0.73 } } do
+		local oczko = self:_nowy("Frame", {
+			Name = "Oczko", BackgroundColor3 = Color3.fromHex("E8452C"), BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(o[1], o[2]), Size = UDim2.fromScale(0.2, 0.2), ZIndex = zi + 1,
+		}, k)
+		self:_rog(oczko, 0.5)
+	end
+	return k
+end
+
+-- granatowa pigułka z napisem DMG / CRIT / DODGE (tor paska z zestawu)
+function Interfejs:_statStopka(rodzic: Instance, nazwa: string, zi: number)
+	local stopka = C.plyta(rodzic, "Tor", { Name = nazwa, ZIndex = zi })
+	self.utworzono += 1
+	local napis = self:_tekst(stopka, {
+		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.9, 0.58),
+		Font = NAGLOWKI, Text = "", TextColor3 = self.K.bialy, ZIndex = zi + 2,
+	}, 2)
+	return stopka, napis
+end
+
+-- kafel statystyki (makieta): biała pigułka, ikona wystająca z lewej, skrót granatem, liczba z obrysem po prawej
+function Interfejs:_statKafel(rodzic: Instance, s, zi: number)
+	local kafel = self:_pigulka(rodzic, "Biala", { Name = "Kafel" .. s.skrot, ZIndex = zi })
+	self:_nowy("ImageLabel", {
+		Name = "Ikona", BackgroundTransparency = 1, Image = ARKUSZ_STATYSTYK, ImageRectOffset = s.kom,
+		ImageRectSize = Vector2.new(128, 128), ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.12, 0.5), Size = UDim2.fromScale(1.3, 1.3), SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = zi + 2,
+	}, kafel)
+	self:_tekst(kafel, {
+		Name = "Nazwa", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.29, 0.5), Size = UDim2.fromScale(0.32, 0.52),
+		Font = NAGLOWKI, Text = s.skrot, TextColor3 = C.NAVY, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = zi + 2,
+	})
+	local wartosc = self:_tekst(kafel, {
+		Name = "Wartosc", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.93, 0.5), Size = UDim2.fromScale(0.34, 0.66),
+		Font = NAGLOWKI, Text = "", TextColor3 = self.K.bialy, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = zi + 2,
+	}, 2.5)
+	return kafel, wartosc
+end
+
+-- karta jednej strony (szeroki ekran): tytuł (+ kostka), kafle 2 × 3; u wroga także stopka DMG / CRIT / DODGE
+function Interfejs:_statKarta(strona: string)
+	local lewa = strona == "gracz"
+	local zi = 20
+	local karta = self:_plyta(self.kadr, "Okienko", {
+		Name = if lewa then "StatyGracza" else "StatyWroga", AnchorPoint = Vector2.new(if lewa then 0 else 1, 1),
+		Visible = false, ZIndex = zi,
+	}, 40)
+	local tytul = self:_tekst(karta, {
+		Name = "Tytul", Font = NAGLOWKI, Text = "", TextColor3 = self.K.bialy, ZIndex = zi + 2,
+	}, 2.5)
+	local c = { karta = karta, tytul = tytul, kostka = self:_kostka(karta, zi + 2), kafle = {} }
+	for _, s in STATY do
+		local kafel, wartosc = self:_statKafel(karta, s, zi + 1)
+		c.kafle[s.klucz] = { kafel = kafel, wartosc = wartosc }
+	end
+	if not lewa then
+		c.stopka, c.stopkaNapis = self:_statStopka(karta, "Stopka", zi + 1)
+	end
+	return c
+end
+
+-- karta porównania (telefon): ikony w nagłówku, wiersze YOU i wroga, stopka DMG / CRIT / DODGE wroga
+function Interfejs:_statPorownanie()
+	local zi = 20
+	local K = self.K
+	local karta = self:_plyta(self.kadr, "Okienko", {
+		Name = "StatyPorownanie", AnchorPoint = Vector2.new(0, 1), Visible = false, ZIndex = zi,
+	}, 40)
+	local p = { karta = karta, ikony = {}, gracz = {}, wrog = {} }
+	for i, s in STATY do
+		p.ikony[i] = self:_nowy("ImageLabel", {
+			Name = "Ikona" .. s.skrot, BackgroundTransparency = 1, Image = ARKUSZ_STATYSTYK, ImageRectOffset = s.kom,
+			ImageRectSize = Vector2.new(128, 128), ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = zi + 2,
+		}, karta)
+		for _, strona in { "gracz", "wrog" } do
+			p[strona][s.klucz] = self:_tekst(karta, {
+				Name = (if strona == "gracz" then "Gracz" else "Wrog") .. s.skrot, AnchorPoint = Vector2.new(0.5, 0.5), Font = NAGLOWKI,
+				Text = "", TextColor3 = K.bialy, ZIndex = zi + 2,
+			}, 2.5)
+		end
+	end
+	p.nazwaG = self:_tekst(karta, {
+		Name = "NazwaGracza", AnchorPoint = Vector2.new(0, 0.5), Font = NAGLOWKI, Text = "YOU", TextColor3 = K.zolty,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = zi + 2,
+	}, 2.5)
+	p.nazwaW = self:_tekst(karta, {
+		Name = "NazwaWroga", AnchorPoint = Vector2.new(0, 0.5), Font = NAGLOWKI, Text = "", TextColor3 = Color3.fromHex("FFC2BC"),
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = zi + 2,
+	}, 2.5)
+	p.kostka = self:_kostka(karta, zi + 2)
+	p.stopka, p.stopkaNapis = self:_statStopka(karta, "Stopka", zi + 1)
+	return p
+end
+
+function Interfejs:_zbudujStaty()
+	local st = { karty = { gracz = self:_statKarta("gracz"), wrog = self:_statKarta("wrog") }, porownanie = self:_statPorownanie() }
+	-- pigułka gracza nad kartą (ZIndex wyżej), ze znakiem „+” / „−” (podpowiedź, że się rozwija)
+	st.pigulka, st.pigulkaNapis = self:_statStopka(self.kadr, "StatyPigulka", 24)
+	st.pigulka.AnchorPoint = Vector2.new(0, 0.5)
+	st.pigulka.Visible = false
+	st.pigulkaNapis.AnchorPoint = Vector2.new(0, 0.5)
+	st.znak = self:_pigulka(st.pigulka, "Zolta", {
+		Name = "Znak", AnchorPoint = Vector2.new(1, 0.5), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 27,
+	})
+	st.znakNapis = self:_tekst(st.znak, {
+		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.7, 0.7),
+		Font = NAGLOWKI, Text = "+", TextColor3 = C.NAVY, ZIndex = 28,
+	})
+	-- cel dotyku: co najmniej MIN_DOTYK pkt wysokości (pigułka na telefonie ma ok. 31 pkt)
+	st.dotyk = self:_nowy("TextButton", {
+		Name = "Dotyk", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), ZIndex = 29,
+	}, st.pigulka)
+	local function przelacz()
+		self:przelaczStaty()
+	end
+	table.insert(self.polaczenia, st.dotyk.Activated:Connect(przelacz))
+	for _, p in self.paski do
+		local b = self:_nowy("TextButton", {
+			Name = "DotykStatow", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false,
+			Size = UDim2.fromScale(1, 1), ZIndex = 30,
+		}, p.tabliczka)
+		table.insert(self.polaczenia, b.Activated:Connect(przelacz))
+	end
+	self.staty = st
+	self.statyPokazane = false
+end
+
+function Interfejs:przelaczStaty(rozwin: boolean?)
+	if rozwin == nil then
+		rozwin = not pamiecStatow.rozwiniete
+	end
+	pamiecStatow.rozwiniete = rozwin == true
+	self:_ulozStaty()
+end
+
+-- dane z dziennika (strony z silnika: statystyki, cios_min / cios_max, krytyk, unik w %, losowane); bez nich nic nie widać
+function Interfejs:_ustawStaty(strony)
+	local st = self.staty
+	if not st then
+		return
+	end
+	local g = if type(strony) == "table" then strony.gracz else nil
+	local w = if type(strony) == "table" then strony.wrog else nil
+	if type(g) ~= "table" or type(w) ~= "table" or type(g.statystyki) ~= "table" or type(w.statystyki) ~= "table" then
+		self.statyDane = nil
+		self:_ulozStaty()
+		return
+	end
+	local function liczba(v: any): string
+		return C.skrot(tonumber(v) or 0)
+	end
+	local function procent(v: any): string
+		return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. "%"
+	end
+	local function rzad(o): string
+		return "DMG " .. liczba(o.cios_min) .. "-" .. liczba(o.cios_max) .. "  CRIT " .. procent(o.krytyk) .. "  DODGE " .. procent(o.unik)
+	end
+	local pw = self.paski.wrog
+	local krotka = string.match(if pw then pw.nazwa.Text else "", "(%S+)%s*$") or "ENEMY"
+	local losowane = w.losowane == true
+	local kg, kw, p = st.karty.gracz, st.karty.wrog, st.porownanie
+	st.pigulkaNapis.Text = rzad(g)
+	kg.tytul.Text = "YOUR STATS"
+	kw.tytul.Text = krotka .. " STATS"
+	kw.kostka.Visible = losowane
+	kw.stopkaNapis.Text = rzad(w)
+	p.nazwaW.Text = krotka
+	p.kostka.Visible = losowane
+	p.stopkaNapis.Text = rzad(w)
+	for _, s in STATY do
+		local vg = tonumber(g.statystyki[s.klucz]) or 0
+		local vw = tonumber(w.statystyki[s.klucz]) or 0
+		local kolor = if vw > vg then KOLOR_WYZSZEJ elseif vw < vg then KOLOR_NIZSZEJ else self.K.bialy
+		kg.kafle[s.klucz].wartosc.Text = liczba(vg)
+		kw.kafle[s.klucz].wartosc.Text = liczba(vw)
+		kw.kafle[s.klucz].wartosc.TextColor3 = kolor
+		p.gracz[s.klucz].Text = liczba(vg)
+		p.wrog[s.klucz].Text = liczba(vw)
+		p.wrog[s.klucz].TextColor3 = kolor
+	end
+	self.statyDane = { gracz = g, wrog = w }
+	self:_ulozStaty()
+end
+
+-- karta jednej strony w szerokim układzie (piksele kadru)
+function Interfejs:_ulozStatKarte(c, x: number, dolKarty: number, wnetrze: number, h: number, u: number, napisH: number, pigH: number)
+	local function px(v: number): number
+		return math.floor(v * u + 0.5)
+	end
+	local m, odst = px(ST.marg), px(ST.odstep)
+	local kH, oX, oY, tH = px(ST.kafelH), px(ST.odstepX), px(ST.odstepY), px(ST.tytulH)
+	local kW = math.floor((wnetrze - oX) / 2)
+	c.karta.Position = UDim2.fromOffset(x, dolKarty)
+	c.karta.Size = UDim2.fromOffset(wnetrze + 2 * m, h)
+	-- tytuł na środku, kostka tuż za napisem
+	local tytulH = math.max(0.72 * tH, MIN_NAPIS_STATOW * (self.skalaEmulacji or 1))
+	local kost = if c.kostka.Visible then math.floor(tH * 0.86) else 0
+	local przerwa = if c.kostka.Visible then px(6) else 0
+	local tw = math.min(szerokoscNapisu(c.tytul.Text, tytulH) * 1.06, wnetrze - kost - przerwa)
+	local start = m + (wnetrze - tw - kost - przerwa) / 2
+	c.tytul.Position = UDim2.fromOffset(start, m + (tH - tytulH) / 2)
+	c.tytul.Size = UDim2.fromOffset(tw, tytulH)
+	c.kostka.Size = UDim2.fromOffset(kost, kost)
+	c.kostka.Position = UDim2.fromOffset(start + tw + przerwa, m + tH / 2)
+	for i, s in STATY do
+		local kol, wiersz = (i - 1) % 2, (i - 1) // 2
+		local k = c.kafle[s.klucz].kafel
+		k.Position = UDim2.fromOffset(m + kol * (kW + oX), m + tH + odst + wiersz * (kH + oY))
+		k.Size = UDim2.fromOffset(kW, kH)
+	end
+	if c.stopka then
+		c.stopka.Position = UDim2.fromOffset(m, h - m - pigH)
+		c.stopka.Size = UDim2.fromOffset(wnetrze, pigH)
+		c.stopkaNapis.Size = UDim2.new(1, -2 * px(ST.pad), 0, napisH)
+	end
+end
+
+function Interfejs:_ulozStaty()
+	local st = self.staty
+	local kp = self.kadrPx
+	if not st or not kp or kp.wys <= 0 then
+		return
+	end
+	local S, H = kp.sz, kp.wys
+	local f = self.skalaEmulacji or 1
+	local u = math.max(H / WYS_ODNIESIENIA, 0.85 * f)
+	local function px(v: number): number
+		return math.floor(v * u + 0.5)
+	end
+	local widac = self.statyDane ~= nil and self.statyPokazane == true
+	local rozw = widac and pamiecStatow.rozwiniete
+	st.pigulka.Visible = widac
+	self.gui:SetAttribute("StatyWidoczne", widac)
+	self.gui:SetAttribute("StatyRozwiniete", rozw)
+	st.znakNapis.Text = if rozw then "-" else "+"
+	if not widac then
+		st.karty.gracz.karta.Visible = false
+		st.karty.wrog.karta.Visible = false
+		st.porownanie.karta.Visible = false
+		if self.wstegaY and self.umiejetnosc and self.wstegaNaDole then
+			self.umiejetnosc.Position = UDim2.fromScale(0.235, 0.905)
+		end
+		self.wstegaX, self.wstegaY = nil, nil
+		return
+	end
+	local m, odst, pad = px(ST.marg), px(ST.odstep), px(ST.pad)
+	local hR = math.max(WYS_PRZYCISKOW * H, MIN_DOTYK * f)
+	local dol = 0.955 * H
+	-- pigułka gracza: środek na wysokości środka rzędu przycisków, w lewym dolnym rogu (wewnątrz karty gracza)
+	local pigH = px(ST.pigH)
+	local napisH = math.max(0.58 * pigH, MIN_NAPIS_STATOW * f)
+	local znakW = math.floor(pigH * 0.78)
+	local tekstW = math.ceil(szerokoscNapisu(st.pigulkaNapis.Text, napisH) * 1.06)
+	local pigW = tekstW + 2 * pad + znakW
+	local x0 = math.floor(0.025 * S + 0.5)
+	local srodekY = dol - hR / 2
+	st.pigulka.Position = UDim2.fromOffset(x0 + m, srodekY)
+	st.pigulka.Size = UDim2.fromOffset(pigW, pigH)
+	st.pigulkaNapis.Position = UDim2.new(0, pad, 0.5, 0)
+	st.pigulkaNapis.Size = UDim2.fromOffset(tekstW, napisH)
+	st.znak.Position = UDim2.new(1, -math.floor(pigH * 0.12), 0.5, 0)
+	st.znak.Size = UDim2.fromScale(0.78, 0.78)
+	st.dotyk.Size = UDim2.new(1, 2 * pad, 0, math.max(pigH, math.ceil(MIN_DOTYK * f)))
+	local pigGora, pigDol = srodekY - pigH / 2, srodekY + pigH / 2
+	-- lewa krawędź rzędu przycisków przy pełnym rzędzie (×1 ×2 ×4 3,46 + dźwięk 1 + SKIP 2,63 albo napis zamiast SKIP
+	-- 3,2 wysokości rzędu, dwa odstępy): karta, która by tam sięgała, staje nad rzędem, nie obok niego
+	local odstepRzedu = math.max(4, math.floor(10 * H / WYS_ODNIESIENIA + 0.5))
+	local przyciskiX = 0.975 * S - (7.66 * hR + 2 * odstepRzedu)
+	local goraRzedu = dol - hR
+	-- szeroki układ (makieta): obie karty mają się zmieścić pod ikonami efektów i nie zachodzić na siebie
+	local granicaEfektow = ((self.gornyMargines or 0.045) + 0.31) * H
+	local kafleW = 2 * px(ST.kafelW) + px(ST.odstepX)
+	local wysKafli = 3 * px(ST.kafelH) + 2 * px(ST.odstepY)
+	local h = m + px(ST.tytulH) + odst + wysKafli + odst + pigH + m
+	local wnG = math.max(kafleW, pigW)
+	local dolG = pigDol + m
+	local stopkaW = math.ceil(szerokoscNapisu(st.karty.wrog.stopkaNapis.Text, napisH) * 1.06) + 2 * pad
+	local wnW = math.max(kafleW, stopkaW)
+	local dolW = dol - hR - px(8)
+	local prawa = math.floor(0.975 * S + 0.5)
+	local szeroki = dolG - h >= granicaEfektow and dolW - h >= granicaEfektow
+		and x0 + wnG + 2 * m + px(8) <= prawa - wnW - 2 * m and x0 + wnG + 2 * m + px(8) <= przyciskiX
+	self.gui:SetAttribute("StatyUklad", if szeroki then "szeroki" else "telefon")
+	local wnP, dolP, hP = 0, 0, 0 -- karta porównania (telefon): szerokość wnętrza, dół, wysokość
+	if szeroki then
+		self:_ulozStatKarte(st.karty.gracz, x0, dolG, wnG, h, u, napisH, pigH)
+		self:_ulozStatKarte(st.karty.wrog, prawa, dolW, wnW, h, u, napisH, pigH)
+	else
+		-- karta porównania nad pigułką: ikony, YOU, wróg, stopka wroga
+		local p = st.porownanie
+		local kolN, ikH, wH = px(ST.kolNazwy), px(ST.ikonyH), px(ST.wierszH)
+		local napisW = math.max(0.62 * wH, MIN_NAPIS_STATOW * f)
+		local sH = math.max(px(ST.stopkaH), math.ceil(MIN_NAPIS_STATOW * f / 0.58))
+		local sNapis = math.max(0.58 * sH, MIN_NAPIS_STATOW * f)
+		local sW = math.ceil(szerokoscNapisu(p.stopkaNapis.Text, sNapis) * 1.06) + 2 * pad
+		local wn = math.max(kolN + 6 * px(ST.kolW), sW)
+		wnP = wn
+		local kolW = (wn - kolN) / 6
+		local przerwa = px(4)
+		hP = m + ikH + przerwa + wH + przerwa + wH + odst + sH + m
+		dolP = pigGora - px(6)
+		if x0 + wn + 2 * m + px(6) > przyciskiX then
+			dolP = math.min(dolP, goraRzedu - px(6))
+		end
+		p.karta.Position = UDim2.fromOffset(x0, dolP)
+		p.karta.Size = UDim2.fromOffset(wn + 2 * m, hP)
+		local y1 = m + ikH / 2
+		local y2 = m + ikH + przerwa + wH / 2
+		local y3 = y2 + wH + przerwa
+		for i, s in STATY do
+			local cx = m + kolN + (i - 0.5) * kolW
+			p.ikony[i].Position = UDim2.fromOffset(cx, y1)
+			p.ikony[i].Size = UDim2.fromOffset(ikH, ikH)
+			p.gracz[s.klucz].Position = UDim2.fromOffset(cx, y2)
+			p.gracz[s.klucz].Size = UDim2.fromOffset(kolW - przerwa, napisW)
+			p.wrog[s.klucz].Position = UDim2.fromOffset(cx, y3)
+			p.wrog[s.klucz].Size = UDim2.fromOffset(kolW - przerwa, napisW)
+		end
+		local kost = if p.kostka.Visible then math.floor(wH * 0.8) else 0
+		p.nazwaG.Position = UDim2.fromOffset(m, y2)
+		p.nazwaG.Size = UDim2.fromOffset(kolN - przerwa, napisW)
+		local nazwaWW = math.min(szerokoscNapisu(p.nazwaW.Text, napisW) * 1.06, kolN - przerwa - kost - (if kost > 0 then przerwa else 0))
+		p.nazwaW.Position = UDim2.fromOffset(m, y3)
+		p.nazwaW.Size = UDim2.fromOffset(nazwaWW, napisW)
+		p.kostka.Size = UDim2.fromOffset(kost, kost)
+		p.kostka.Position = UDim2.fromOffset(m + nazwaWW + przerwa, y3)
+		p.stopka.Position = UDim2.fromOffset(m, hP - m - sH)
+		p.stopka.Size = UDim2.fromOffset(wn, sH)
+		p.stopkaNapis.Size = UDim2.new(1, -2 * pad, 0, sNapis)
+	end
+	st.karty.gracz.karta.Visible = rozw and szeroki
+	st.karty.wrog.karta.Visible = rozw and szeroki
+	st.porownanie.karta.Visible = rozw and not szeroki
+	-- wstęga umiejętności na dole (telefon, okno z paskiem Roblox u góry) nie zasłania pigułki ani rozwiniętych kart:
+	-- zwinięte — nad pigułką; szeroki układ — między kartami; telefon — obok karty porównania, nad przyciskami
+	if self.umiejetnosc and self.wstegaNaDole then
+		local x, y = 0.235, math.min(0.905, (pigGora - px(6)) / H - 0.05)
+		local polW = 0.22 -- pół szerokości wstęgi razem z końcami (ułamek kadru)
+		if rozw and szeroki then
+			local xR, xL = (x0 + wnG + 2 * m) / S, (prawa - wnW - 2 * m) / S
+			if xL - xR >= 2 * polW + 0.02 then
+				x, y = (xR + xL) / 2, 0.905
+			else
+				y = (dolG - h - px(6)) / H - 0.05
+			end
+		elseif rozw then
+			local xR = (x0 + wnP + 2 * m) / S
+			if xR + 0.01 + 2 * polW <= 0.975 then
+				x, y = xR + 0.01 + polW, (goraRzedu - px(6)) / H - 0.05
+			else
+				y = (dolP - hP - px(6)) / H - 0.05
+			end
+		end
+		self.umiejetnosc.Position = UDim2.fromScale(x, y)
+		self.wstegaX, self.wstegaY = x, y
+	else
+		self.wstegaX, self.wstegaY = nil, nil
+	end
 end
 
 function Interfejs:ustawZycie(strona: string, hp: number, natychmiast: boolean?)
@@ -2112,7 +2526,8 @@ function Interfejs:_zakazane()
 	end
 	if self.umiejetnosc and self.umiejetnosc.Visible then
 		if self.wstegaNaDole then
-			dodaj(0.03, 0.85, 0.47, 1)
+			local x, y = self.wstegaX or 0.25, self.wstegaY or 0.905 -- D-287: miejsce zależy od statystyk
+			dodaj(x - 0.22, y - 0.055, x + 0.22, y + 0.095)
 		else
 			dodaj(0.26, 0.255 + g, 0.74, 0.345 + g) -- z końcami wstęgi Candy
 		end
@@ -2130,6 +2545,16 @@ function Interfejs:_zakazane()
 		dodaj(0.08, 0.2, 0.92, 0.44)
 	end
 	dodaj(0, 0.835, 1, 1) -- przyciski tempa, dźwięku i POMIŃ
+	-- statystyki (D-287): pigułka gracza i rozwinięte karty (piksele GUI, jak kadr)
+	if self.staty then
+		local st = self.staty
+		for _, o in { st.pigulka, st.karty.gracz.karta, st.karty.wrog.karta, st.porownanie.karta } do
+			if o.Visible then
+				local a, r = o.AbsolutePosition, o.AbsoluteSize
+				table.insert(wynik, { x0 = a.X, y0 = a.Y, x1 = a.X + r.X, y1 = a.Y + r.Y })
+			end
+		end
+	end
 	return wynik
 end
 
@@ -2319,6 +2744,8 @@ end
 
 function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ())
 	local K = self.K
+	self.statyPokazane = false -- D-287: statystyki nie wchodzą na kartę wyniku
+	self:_ulozStaty()
 	local w = self.wynik
 	local wygrana = walka.wynik == "wygrana"
 	local tytul = if wygrana then "VICTORY!" else "DEFEAT"
@@ -2460,6 +2887,8 @@ function Interfejs:pokazPaski(widoczne: boolean)
 	for _, p in self.paski do
 		p.tabliczka.Visible = widoczne
 	end
+	self.statyPokazane = widoczne
+	self:_ulozStaty()
 	self.vs.Visible = widoczne
 	self.tura.Visible = widoczne
 	self.turaTlo.Visible = widoczne and self.tura.Text ~= ""

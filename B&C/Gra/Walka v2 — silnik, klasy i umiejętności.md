@@ -152,6 +152,23 @@ Dziennik z silnika odtwarza prototyp `Workspace/TestWalki2` (źródła i instruk
 - **Testy (na końcowym kodzie):** offline 9/9 (2700 walk) i 15/15 testów aktorów; w Studio kopia silnika zgodna z Pythonem 45/45, klipy 24/24, walka 112/112, poprawki 29/29, dopieszczenie 38/38, telefon: żaden napis poniżej 12 pt. Filmy: `swiat/test_walki2/klatki/film_wojownik_cierniowy_wilk_5.mp4`, `film_mag_lesny_slime_5.mp4`.
 - **Słabe strony:** przy krytyku błysk trafienia pojawia się chwilę po tym, jak klinga minie głowę niskiego celu (klip kończy cios przy ziemi); w ujęciu Miażdżącego ciosu zza pleców Wojownik zasłania połowę kadru, a przy zamachu głowa wychodzi poza kadr; unik Wojownika przed Trollem — maczuga przez 1–2 klatki przechodzi przez jego przód; Bariera unosi Maga o 0,19 studa (ruch klipu). Ocena człowieka w normalnym tempie jeszcze nie zapadła.
 
+## Statystyki na ekranie walki (D-287, 16.12.2026)
+Zlecenie Karola z 16.12 (pytanie 214 b), makieta `assets/makiety/candy-sky/42_walka_statystyki.jpg`. W Studio od 16.12, gry nie publikowaliśmy.
+- **Zawsze na dole:** pigułka gracza `DMG a–b  CRIT x%  DODGE y%` po lewej, w linii przycisków tempa i SKIP.
+- **Po dotknięciu karty życia** (albo pigułki) rozwija się 6 statystyk: STR, CON, INT, DEX, LUCK, ARM. Na szerokim ekranie są to dwie karty, gracza na dole po lewej i wroga na dole po prawej. Na telefonie jest jedna karta porównania nad pigułką: wiersz YOU i wiersz wroga. Liczba wroga jest czerwona, gdy jest wyższa od twojej, a zielona, gdy niższa.
+- **Na telefonie** statystyki domyślnie są zwinięte, żeby nie zasłaniały animacji. Rozwinięcie gra zapamiętuje do końca sesji. Karta wyniku chowa statystyki.
+- **Liczby** idą przez `Liczby.skrot`, a ikony pochodzą z arkusza statystyk. Wstęga umiejętności przesuwa się tak, żeby nie zasłaniać kart.
+- **Wróg ±10 %:** potwór w walce na mapie (`SerwerPotworow`, Las, Bagno i Dżungla) dostaje pole `rozrzut = 0.1`. Silnik losuje wtedy mnożnik 0,9–1,1 osobno dla każdej statystyki, z ziarna walki, więc wynik jest powtarzalny. Przy wylosowanych statystykach karta wroga ma kostkę i stopkę.
+- **Granice rozrzutu:** dozwolone jest od 0 do 0,5 i tylko u potwora, inne wartości silnik odrzuca.
+- **Gdzie w kodzie:**
+  - silnik i jego kopia w Pythonie: `src/server/Walka/{Silnik,Przeciwnicy,Statystyki}.luau`, `tools/walka/silnik.py`;
+  - ekran walki: `swiat/test_walki2/zrodla/InterfejsWalki2.luau` i `PlanWalki.luau` (nowe pola strony).
+- **Sprawdzone:**
+  - testy silnika (`TestRozrzut`) i zgodność Luau z Pythonem na 660 wzorcach, w tym nowe przypadki rozrzutu i złe wejścia;
+  - odtwarzacz 21/21;
+  - próba Play `swiat/test_walki2/testy/proba_statow_play.py` bez błędów na trzech ekranach (okno, 844×390, 667×375): klik w kartę i w pigułkę, brak nakładania się z przyciskami i wstęgą, najmniejszy napis na telefonie 14 pt; 30/30 walk w ±10 %.
+- **Rudy kot to „GINGER”** (pytanie 187 b): dotyczy wyboru rasy i podpisu w walce. Id `Human` w zapisach zostaje bez zmian.
+
 ## Wybory do decyzji
 
 Zrobione tak, jak w pierwszej opcji — każdą da się zmienić w danych albo w kilku liniach kodu.

@@ -484,6 +484,14 @@ return {
 			odblokowany_podpis = "Open TELEPORT to travel",
 			akcja = "Place the gem",
 			obiekt = "Gem Socket",
+			zablokowany_gem = "Put the Forest Gem in the portal in town",
+			strzalka = "GEM SOCKET",
+		},
+		strzalka = {
+			zasieg = 260,
+			nad = 6.5,
+			px = 64,
+			brzeg_px = 56,
 		},
 		gniazdo = { 1009.5, 0.5, -728.0 },
 		kier_gniazda = { 0.0, 0.0, 1.0 },
@@ -491,5 +499,5 @@ return {
 		kier_wiru = { 0.0, 0.0, 1.0 },
 		promien_wiru = 8.8,
 	},
-	skrot = "52fe2ccff164",
+	skrot = "c350fd5c5bc0",
 }

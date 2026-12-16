@@ -8,6 +8,8 @@ przez tools/studio_mcp.py (ze znacznikiem próby: prawdziwy zapis gracza nietkni
   G1 nowy gracz: portal „brak”, atrybut TeleportOdblokowany = false, otwarcie Teleportu → odmowa „zablokowany” i napis,
      serwer odmawia „portal_zablokowany”, wskazówka prowadzi do Bramy Leśnej, cząsteczki wiru ciemne (rzadkie)
   G2 haczyk lasu-pasa „otworzBrame” (jak wygrana ze Strażnikiem) → portal „gem”, GemLasu, baner gemu, wskazówka do gniazda
+  G2b (D-287, 16.12.2026) z gemem: otwarcie Teleportu → napis „Put the Forest Gem in the portal in town”; w miasteczku
+      nad gniazdem strzałka „GEM SOCKET” (atrybut kontenera StrzalkaGniazda), daleko od gniazda — bez strzałki
   G3 E przy gnieździe → scenka (ScenkaPortalu), baner „PORTAL UNLOCKED!”, atrybut true, gem w gnieździe, kamera wraca
   G4 cząsteczki wiru jasne (częstsze) po odblokowaniu; zrzuty: gniazdo z gemem, portal
   G5 most kuźni: ScenkaLosowania("start", "kuznia") → scenka lokalna; zdarzenie serwera (epic) → dokończenie bez drugiej
@@ -199,9 +201,39 @@ def main():
             punkt("G2", p1.get("portal") == "gem" and p1.get("gem") is True and p1.get("odblokowany") is False and baner
                   and "gem" in wsk, "po Strażniku: Forest Gem, baner, wskazówka do gniazda", {"portal": p1, "wskazowka": wsk})
 
-            # G3 E przy gnieździe
+            # G2b (D-287): napis przy zamkniętym Teleporcie z gemem i strzałka do gniazda w miasteczku
             gem = js('local g = workspace.TeleportChmury:FindFirstChild("Gniazdo") return H:JSONEncode(J(g and g:GetAttribute("Gem")))',
                      "Server")
+            o2 = klient("otworz")
+            time.sleep(0.4)
+            kom2 = luau('return tostring(workspace.TeleportChmury:GetAttribute("OstatniKomunikat"))', "Client")
+            zasieg = (PO.get("strzalka") or {}).get("zasieg", 260)
+            przestaw((gem[0] + zasieg + 120, gem[1] + 3, gem[2]), (gem[0], 0, gem[2]))
+            time.sleep(1.0)
+            daleko = luau('return tostring(workspace.TeleportChmury:GetAttribute("StrzalkaGniazda"))', "Client")
+            przestaw((gem[0] + 40, gem[1] + 3, gem[2] + 30), (gem[0], 0, gem[2]))
+            blisko = czekaj_na(lambda: luau('return tostring(workspace.TeleportChmury:GetAttribute("StrzalkaGniazda"))',
+                                            "Client") == "true", 6, 0.3)
+            zs = None
+            if zrzuty and blisko:
+                # kamera gracza (przy kamerze skryptowej strzałka się chowa); zrzut Studio nie rysuje BillboardGui
+                # z AlwaysOnTop — na czas zrzutu bez niego
+                luau(LP + 'local b = g.PlayerGui:FindFirstChild("StrzalkaGniazda") if b then b.AlwaysOnTop = false end return "ok"',
+                     "Client")
+                time.sleep(1.0)
+                r = call("screen_capture", {"capture_id": "portal_strzalka_gniazda"}, timeout=150)
+                luau(LP + 'local b = g.PlayerGui:FindFirstChild("StrzalkaGniazda") if b then b.AlwaysOnTop = true end return "ok"',
+                     "Client")
+                if not r["is_error"] and r.get("images"):
+                    from PIL import Image  # noqa: E402
+                    zs = os.path.join(wyj, "strzalka_gniazda.png")
+                    Image.open(io.BytesIO(r["images"][0])).convert("RGB").save(zs)
+                    log("zrzut:", zs)
+            punkt("G2b", o2.get("powod") == "zablokowany" and kom2 == T.get("zablokowany_gem") and daleko != "true" and blisko,
+                  "z gemem: napis „Put the Forest Gem…”, strzałka do gniazda w miasteczku, daleko bez strzałki",
+                  {"otworz": o2, "komunikat": kom2, "daleko": daleko, "blisko": bool(blisko), "zrzut": zs})
+
+            # G3 E przy gnieździe
             przestaw((gem[0], gem[1] + 0.5, gem[2] + 5.5), (gem[0], 0, gem[2]))
             time.sleep(1.5)
             e = luau('local pp = workspace.TeleportChmury.Gniazdo["Punkt E"].Podpowiedz pp:InputHoldBegin() task.wait(0.1) '
@@ -220,10 +252,13 @@ def main():
                      'return H:JSONEncode({ gem = f ~= nil and f:FindFirstChild("GemWGniezdzie") ~= nil, podpowiedz = pp.Enabled, '
                      'baner = workspace.TeleportChmury:GetAttribute("OstatniBaner"), atr = g:GetAttribute("%s") })'
                      % PO["atrybut_odblokowania"], "Client")
+            strz3 = czekaj_na(lambda: luau('return tostring(workspace.TeleportChmury:GetAttribute("StrzalkaGniazda"))',
+                                           "Client") == "false", 4, 0.3)
             punkt("G3", scenka and koniec and p2.get("portal") == "odblokowany" and lok.get("atr") is True and lok.get("gem")
                   and lok.get("podpowiedz") is False and lok.get("baner") == "odblokowany" and kam.get("typ") == "Custom"
-                  and kam.get("podmiot"), "E przy gnieździe: scenka, PORTAL UNLOCKED!, atrybut true, gem w gnieździe, kamera wróciła",
-                  {"e": e, "scenka": scenka, "portal": p2, "lokalnie": lok, "kamera": kam})
+                  and kam.get("podmiot") and strz3,
+                  "E przy gnieździe: scenka, PORTAL UNLOCKED!, atrybut true, gem w gnieździe, kamera wróciła, strzałka zgasła",
+                  {"e": e, "scenka": scenka, "portal": p2, "lokalnie": lok, "kamera": kam, "strzalka_zgasla": bool(strz3)})
             z1 = zrzut("gniazdo_z_gemem", (gem[0] - 5, gem[1] + 2.5, gem[2] + 9), (gem[0], gem[1] - 0.8, gem[2]))
 
             # G4 cząsteczki po odblokowaniu
@@ -257,6 +292,11 @@ def main():
             o = klient("otworz")
             faza = czekaj_na(lambda: (klient("stan").get("biezacy") or {}).get("faza") == "wybor", 15, 0.3)
             wyb = klient("wybierz", "las") if faza else {}
+            # 16.12.2026: gdy w Lesie są otwarte punkty (np. po Strażniku), po krainie przychodzi wybór chorągiewki — bierzemy start
+            pkt = None
+            if wyb.get("ok") and czekaj_na(lambda: (klient("stan").get("biezacy") or {}).get("faza") == "wybor_punktu", 4, 0.3):
+                pkt = klient("punkt", "start")
+                log("w Lesie wybór punktu — wybrano start:", pkt)
             koniec = czekaj_na(lambda: not klient("stan").get("trwa"), 25, 0.5)
             st = klient("stan")
             kam = czekaj_na(lambda: (lambda k: k if k.get("typ") == "Custom" and k.get("podmiot") else None)(kamera()), 40, 1) or kamera()
@@ -264,7 +304,7 @@ def main():
             punkt("G6", o.get("ok") and faza and wyb.get("ok") and koniec and (st.get("ostatnie") or {}).get("przeniesiony")
                   and poz[0] > 1056 and kam.get("typ") == "Custom",
                   "Teleport po odblokowaniu: wybór Lasu → postać w lesie, kamera za graczem",
-                  {"otworz": o, "wybierz": wyb, "wynik": (st.get("ostatnie") or {}).get("wynik"), "pozycja": poz, "kamera": kam})
+                  {"otworz": o, "wybierz": wyb, "punkt": pkt, "wynik": (st.get("ostatnie") or {}).get("wynik"), "pozycja": poz, "kamera": kam})
 
             # G7 stary zapis
             serwer("portal", "ustaw", "brak")

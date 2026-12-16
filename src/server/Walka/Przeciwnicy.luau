@@ -42,11 +42,16 @@ local function klasaPotwora(d)
 	return k
 end
 
-function Przeciwnicy.wartosciPotwora(identyfikator: string, poziom: number)
+-- mnozniki (D-287): { [statystyka] = mnożnik } z Przeciwnicy.losujMnozniki albo nil (statystyki dokładnie z poziomu)
+function Przeciwnicy.wartosciPotwora(identyfikator: string, poziom: number, mnozniki: { [string]: number }?)
 	local d = PO_ID[identyfikator]
 	local e = {}
 	for _, nazwa in Dane.statystyki do
-		e[nazwa] = math.max(0, Los.zaokraglij(skala(d.statystyki[nazwa], poziom)))
+		local v = skala(d.statystyki[nazwa], poziom)
+		if mnozniki ~= nil then
+			v = v * mnozniki[nazwa]
+		end
+		e[nazwa] = math.max(0, Los.zaokraglij(v))
 	end
 	local w = Statystyki.bojowe(
 		klasaPotwora(d),
@@ -64,10 +69,23 @@ function Przeciwnicy.wartosciPotwora(identyfikator: string, poziom: number)
 	w.id = d.id
 	w.ranga = d.ranga
 	w.poziom = poziom
+	w.losowane = mnozniki ~= nil
 	return w
 end
 
--- przeciwnik = { potwor = id, poziom = n } ALBO { postac = opis postaci } (Arena PvP, test lustrzany)
+--[[ D-287 (Karol 16.12.2026, pytanie 214): potwór ma statystyki wylosowane w widełkach ±rozrzut wokół wartości swojego
+	poziomu. Sześć rzutów (kolejność Dane.statystyki) z generatora walki, zanim padnie rzut pierwszego ruchu — ta sama
+	walka z tego samego ziarna. Bez pola rozrzut (wzorce, próby, Arena) nic się nie losuje i walka jest jak dawniej. ]]
+Przeciwnicy.ROZRZUT_MAKS = 0.5
+function Przeciwnicy.losujMnozniki(rozrzut: number, los: () -> number)
+	local m = {}
+	for _, nazwa in Dane.statystyki do
+		m[nazwa] = 1 - rozrzut + 2 * rozrzut * los()
+	end
+	return m
+end
+
+-- przeciwnik = { potwor = id, poziom = n, rozrzut = r? } ALBO { postac = opis postaci } (Arena PvP, test lustrzany)
 function Przeciwnicy.wartosciPrzeciwnika(przeciwnik: any)
 	if type(przeciwnik) ~= "table" then
 		Los.blad("brak opisu przeciwnika")
@@ -77,6 +95,15 @@ function Przeciwnicy.wartosciPrzeciwnika(przeciwnik: any)
 	local postac = przeciwnik.postac
 	if potwor ~= nil and postac ~= nil then
 		Los.blad("przeciwnik to potwór ALBO postać, nie oba")
+	end
+	local rozrzut = przeciwnik.rozrzut
+	if rozrzut ~= nil then
+		if potwor == nil then
+			Los.blad("rozrzut statystyk tylko dla potwora")
+		end
+		if not Los.liczba(rozrzut) or rozrzut < 0 or rozrzut > Przeciwnicy.ROZRZUT_MAKS then
+			Los.blad("zły rozrzut statystyk przeciwnika")
+		end
 	end
 	if potwor ~= nil then
 		if type(potwor) ~= "string" or PO_ID[potwor] == nil then

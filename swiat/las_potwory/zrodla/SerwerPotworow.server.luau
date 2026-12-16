@@ -979,7 +979,8 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	local ziarno = wybierzZiarno()
 
 	-- 8. walka silnikiem v2 (łup liczy silnik w tym samym wywołaniu)
-	local udalo, walka = pcall(Silnik.symuluj, bohater, { potwor = p.gatunek, poziom = p.poziom }, ziarno)
+	-- D-287 (Karol 16.12.2026, pytanie 214): statystyki potwora losowane na serwerze ±10% wokół wartości jego poziomu
+	local udalo, walka = pcall(Silnik.symuluj, bohater, { potwor = p.gatunek, poziom = p.poziom, rozrzut = 0.1 }, ziarno)
 	if not udalo or type(walka) ~= "table" then
 		warn(P .. "silnik walki zgłosił błąd: " .. tostring(walka))
 		return odmowa("blad_silnika")

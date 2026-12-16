@@ -258,7 +258,10 @@
       "odblokowany": "PORTAL UNLOCKED!",
       "odblokowany_podpis": "Open TELEPORT to travel",
       "akcja": "Place the gem",
-      "obiekt": "Gem Socket"
-    }
+      "obiekt": "Gem Socket",
+      "zablokowany_gem": "Put the Forest Gem in the portal in town",
+      "strzalka": "GEM SOCKET"
+    },
+    "strzalka": {"zasieg": 260, "nad": 6.5, "px": 64, "brzeg_px": 56}
   }
 }

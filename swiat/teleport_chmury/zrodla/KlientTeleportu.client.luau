@@ -1735,7 +1735,9 @@ local function otworz(zrodlo: string): (boolean, string?)
 	local ok, powod = mozna()
 	if not ok then
 		if powod == "zablokowany" then
-			komunikatPortalu(PO.teksty.zablokowany)
+			-- D-287 (Karol 16.12.2026, pytanie 222): gracz ma już gem z Lasu — napis prowadzi do gniazda w miasteczku
+			local zGemem = gracz:GetAttribute(PO.atrybut_gemu) == true and type(PO.teksty.zablokowany_gem) == "string"
+			komunikatPortalu(if zGemem then PO.teksty.zablokowany_gem else PO.teksty.zablokowany)
 		end
 		return false, powod
 	end

@@ -143,6 +143,8 @@ local function wartoscZnacznika(v)
 		local mag = kopia(W.wzorcowa_mag)
 		mag.tarcza = { blok = 0.2 }
 		return { postac = mag }
+	elseif v == "POSTAC_Z_ROZRZUTEM" then
+		return { postac = kopia(W.wzorcowa_mag), rozrzut = 0.1 }
 	elseif v == "UMIEJETNOSCI_Z_DZIURA" then
 		return { [1] = "kula_ognia", [3] = "bariera" }
 	end

@@ -24,7 +24,8 @@ export type Race = {
 }
 
 RaceData.Races = {
-	{ id = "Human", name = "HUMAN", icon = "RaceHuman", color = Color3.fromRGB(110, 190, 255),
+	-- 16.12.2026 (D-287, agent Karola, pytanie 187): rasa „Człowiek” to rudy kot (D-145) — napis GINGER; id „Human” w zapisach bez zmian
+	{ id = "Human", name = "GINGER", icon = "RaceHuman", color = Color3.fromRGB(110, 190, 255),
 		skin = Color3.fromRGB(255, 204, 160), trait = "BALANCED IN EVERYTHING", model = "czlowiek",
 		bonus = { Strength = 3, Constitution = 3, Intelligence = 3, Dexterity = 3, Luck = 3, Armor = 3 } },
 	{ id = "Demon", name = "DEMON", icon = "RaceDemon", color = Color3.fromRGB(255, 92, 80),

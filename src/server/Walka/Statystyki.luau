@@ -79,7 +79,8 @@ Statystyki.POLA_POSTACI = {
 -- rozrzut (D-269, Paweł 10.12.2026): własny rozrzut ciosu wykutej broni, cios × (1 ± rozrzut); brak = stały rozrzut
 local POLA_BRONI = { "obrazenia", "zaklecie", "pasywka", "rozrzut" }
 local POLA_TARCZY = { "blok" }
-Statystyki.POLA_PRZECIWNIKA = { "potwor", "poziom", "postac" }
+-- rozrzut (D-287, Karol 16.12.2026): statystyki potwora losowane w widełkach ±rozrzut wokół wartości poziomu
+Statystyki.POLA_PRZECIWNIKA = { "potwor", "poziom", "postac", "rozrzut" }
 
 -- zamknięta lista pól: literówka (np. "premia" zamiast "premie", "pasywki" w broni) nie może przejść po cichu —
 -- bez tego postać walczyłaby bez przedmiotów albo slotów i nikt by tego nie zauważył (kontrola 16/17.11);

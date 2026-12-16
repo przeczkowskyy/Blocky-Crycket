@@ -83,7 +83,15 @@ P.POLA_STRONY = {
 	zycie = true,
 	mana = true,
 	mana_maks = true,
+	-- D-287 (Karol 16.12.2026, pytanie 214): panel statystyk w walce — z silnika (opisStrony)
+	statystyki = true,
+	cios_min = true,
+	cios_max = true,
+	krytyk = true,
+	unik = true,
+	losowane = true,
 }
+P.STATYSTYKI = { "sila", "kondycja", "inteligencja", "zrecznosc", "szczescie", "pancerz" }
 P.POLA_LUPU = { zloto = true, doswiadczenie = true, tokeny_krainy = true, gemy = true, shard_ewolucji = true, kraina = true }
 -- zdarzenia, które są akcją strony na jej turze (zmiana strony = nowa tura) — jak w silniku
 P.AKCJE_TURY = {
@@ -164,6 +172,20 @@ function P.normalizuj(walka: any): (any, any)
 			mana = math.max(0, math.min(mana, manaMaks)),
 			mana_maks = manaMaks,
 		}
+		-- D-287: sześć statystyk po premiach, widełki zwykłego ciosu, krytyk i unik w %, wróg wylosowany (±10 %);
+		-- bez tych pól (starszy serwer) panel statystyk się nie pokazuje
+		if type(d.statystyki) == "table" then
+			local st = {}
+			for _, n in P.STATYSTYKI do
+				st[n] = liczba(d.statystyki[n], 0)
+			end
+			strony[s].statystyki = st
+			strony[s].cios_min = liczba(d.cios_min, 0)
+			strony[s].cios_max = liczba(d.cios_max, 0)
+			strony[s].krytyk = liczba(d.krytyk, 0)
+			strony[s].unik = liczba(d.unik, 0)
+			strony[s].losowane = d.losowane == true
+		end
 	end
 	local znane = {}
 	for _, t in P.TYPY do

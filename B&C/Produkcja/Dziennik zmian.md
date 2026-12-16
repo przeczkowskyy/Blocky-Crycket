@@ -6,6 +6,31 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 11:10 · Claude Code u Karola (D-287: statystyki w walce, GINGER, podpowiedź teleportu; D-288 zdanie króla)
+- Zlecenie: odpowiedzi Karola z 16.12 (pytania 187 b, 214 b, 222 a), bez auto-walki, którą robi osobna praca. W Studio, gry nie publikowaliśmy.
+- **Statystyki na ekranie walki:**
+  - na dole zawsze pigułka gracza DMG / CRIT / DODGE;
+  - dotknięcie karty życia rozwija 6 statystyk gracza i wroga (na telefonie jedna karta porównania, domyślnie zwinięta);
+  - liczba wroga jest czerwona, gdy wyższa;
+  - liczby idą przez `Liczby.skrot`.
+- **Wróg ±10 %:** potwory na mapie losują statystyki z ziarna walki (pole `rozrzut` w silniku Luau i w kopii w Pythonie, nowe wzorce zgodności). Opis: [[Walka v2 — silnik, klasy i umiejętności]], sekcja „Statystyki na ekranie walki”.
+- **„GINGER” zamiast „HUMAN”** nad rudym kotem w wyborze rasy (plik Pawła `RaceData.luau`: tylko napis, z komentarzem) i w walce. Id `Human` w zapisach bez zmian.
+- **Teleport po Strażniku:**
+  - zablokowany TELEPORT z klejnotem w kieszeni mówi „Put the Forest Gem in the portal in town”;
+  - po wyjściu z Lasu strzałka nad gniazdem portalu i strzałka przy brzegu ekranu; gaśnie po włożeniu klejnotu.
+- **D-288:** zdanie King Acorna o porwanej kotce jest w grze od 14.12 (D-274) — bez zmian.
+- **Próby:**
+  - testy silnika i zgodność Luau z Pythonem bez różnic, odtwarzacz 21/21;
+  - Play `proba_statow_play.py` bez błędów na 3 ekranach;
+  - `proba_portalu.py` 9/9 — wcześniejsze G6 to był błąd samej próby: po Strażniku Las ma chorągiewkę, teraz próba wybiera „start”.
+- **Do poprawy u Pawła:** `src/client/TeleportEtykietyClient.client.luau` (wiersz 81) czyta `.Text` z podpowiedzi wyboru krainy, która od 16.12 jest pigułką ImageLabel — błąd w konsoli przy każdym otwarciu teleportu (teleport działa).
+- Pliki:
+  - `src/server/Walka/{Silnik,Przeciwnicy,Statystyki}.luau`, `tools/walka/{silnik,test_walki,wzorce,zgodnosc_studio}.py`, `tools/walka/wzorce.json`;
+  - `swiat/test_walki2/zrodla/{InterfejsWalki2,PlanWalki}.luau`, `swiat/test_walki2/testy/proba_statow_play.py`, `swiat/las_potwory/zrodla/SerwerPotworow.server.luau` (jeden wiersz);
+  - `src/shared/RaceData.luau`, `src/gui/ClassSelect.model.json`, `tools/wybor_candy_gui.py`;
+  - `swiat/teleport_chmury/{krainy.json,zrodla/Dane.luau,zrodla/KlientTeleportu.client.luau,zrodla/KlientPortalu.client.luau,testy/proba_portalu.py}`;
+  - notatka [[Walka v2 — silnik, klasy i umiejętności]], [[Zadania]].
+
 ## 2026-12-16 ok. 11:00 · Claude Code u Karola (D-285: nowe sety Lasu i Dżungli — projekt, ikony, pilot 3D)
 - Zlecenie: D-285 (Karol 16.12: „w lesie też jest jeden set legendarny, epicki itd.”) — brakowało 8 setów: Las 3 epickie i 3 legendarne, Dżungla 2 epickie zbroje. Najpierw jeden set do akceptacji.
 - Nowa notatka [[Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja)]]: nazwy PL i EN, motywy z potworów Lasu, poziomy (Las epickie 8, legendy 10; Dżungla 28), reguła liczb (stopień Lasu × 1,15 / × 1,25), liczby pilota. Zmienia zasadę „Las ma tylko zwykłe sety” z [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]] (przekreślona z odnośnikiem).

@@ -26,7 +26,10 @@
 		czesc_przez_blok,                  -- ile ciosu przechodzi przez blok (0 = blok zatrzymuje cały cios)
 		czas_wstepu, czas_finalu, czas,    -- sekundy
 	}
-	gracz: opis postaci (Statystyki); przeciwnik: { potwor = id, poziom = n } albo { postac = opis postaci }.
+	gracz: opis postaci (Statystyki); przeciwnik: { potwor = id, poziom = n, rozrzut = r? } albo { postac = opis postaci }.
+	rozrzut (D-287, 16.12.2026): statystyki potwora × (1 − r … 1 + r), sześć rzutów z generatora walki przed pierwszym
+	ruchem (Przeciwnicy.losujMnozniki); bez pola — jak dawniej. strony.* niosą też dane panelu statystyk w walce
+	(statystyki, cios_min, cios_max, krytyk %, unik %, losowane) — tylko do pokazu, podpis walki ich nie zawiera.
 	Złe dane: błąd z czytelnym opisem („Walka: …”).
 ]]
 
@@ -46,6 +49,16 @@ local function nowyStan(walczacy)
 end
 
 local function opisStrony(walczacy)
+	-- D-287 (Karol 16.12.2026, pytanie 214): panel statystyk w walce — sześć statystyk po premiach, widełki zwykłego
+	-- ciosu (bez obrony celu), szansa krytyka i uniku w procentach; losowane = potwór z rozrzutem statystyk
+	local e = walczacy.efektywne
+	local staty = {}
+	for _, nazwa in Dane.statystyki do
+		staty[nazwa] = e[nazwa]
+	end
+	local cios = walczacy.cios * walczacy.cios_zwykly
+	local rmin = walczacy.rozrzut_min or STALE.rozrzut_min
+	local rzak = walczacy.rozrzut_zakres or STALE.rozrzut_zakres
 	return {
 		nazwa = walczacy.nazwa,
 		rodzaj = walczacy.rodzaj,
@@ -55,6 +68,12 @@ local function opisStrony(walczacy)
 		zycie = walczacy.zycie,
 		mana = walczacy.mana_start,
 		mana_maks = STALE.mana_maks,
+		statystyki = staty,
+		cios_min = Los.zaokraglij(cios * rmin),
+		cios_max = Los.zaokraglij(cios * (rmin + rzak)),
+		krytyk = Los.zaokraglij(walczacy.krytyk * 100),
+		unik = Los.zaokraglij(walczacy.unik * 100),
+		losowane = walczacy.losowane == true,
 	}
 end
 
@@ -67,11 +86,15 @@ function Silnik.symuluj(gracz: any, przeciwnik: any, ziarno: any)
 	if not Los.calkowita(ziarno) or ziarno < 0 or ziarno >= Los.ZIARNO_GRANICA then
 		Los.blad("ziarno musi być liczbą całkowitą od 0 do " .. string.format("%d", Los.ZIARNO_GRANICA - 1))
 	end
+	local los = Los.nowyLos(ziarno)
+	-- D-287: potwór ze statystykami w widełkach — sześć rzutów przed rzutem pierwszego ruchu (bez pola: zero rzutów)
+	if przeciwnik.potwor ~= nil and przeciwnik.rozrzut ~= nil and przeciwnik.rozrzut > 0 then
+		B = Przeciwnicy.wartosciPotwora(przeciwnik.potwor, przeciwnik.poziom, Przeciwnicy.losujMnozniki(przeciwnik.rozrzut, los))
+	end
 	-- pasywki „na starcie walki” działające na przeciwnika: zdarcie części jego Pancerza na całą walkę
 	local pa, pb = A.pancerz, B.pancerz
 	A.pancerz = pa * (1 + B.mod.pancerz_wroga)
 	B.pancerz = pb * (1 + A.mod.pancerz_wroga)
-	local los = Los.nowyLos(ziarno)
 	local w = {
 		strony = { gracz = A, wrog = B },
 		stan = { gracz = nowyStan(A), wrog = nowyStan(B) },
