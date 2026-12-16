@@ -98,8 +98,11 @@ def poziomy_setow_broni():
         return {}
     with open(sciezka, encoding="utf-8") as f:
         bronie = json.load(f)["przedmioty"]
-    return {(b["kraina"], b["klasa"], b["set"]): b["poziom"] for b in bronie
-            if b.get("kraina") and b.get("set") and b["slot"] == "Weapon"}
+    wyn = {(b["kraina"], b["klasa"], b["set"]): b["poziom"] for b in bronie
+           if b.get("kraina") and b.get("set") and b["slot"] == "Weapon"}
+    # broń zestawu po id (pole `bron` zestawu): zbroja nazwana inaczej niż set broni, np. „Strażnik Słońca” → „Słońce”
+    wyn.update({b["id"]: b["poziom"] for b in bronie if b.get("kraina") and b["slot"] == "Weapon"})
+    return wyn
 
 
 def zestawy():
@@ -118,7 +121,8 @@ def zestawy():
             kraina = zid.split("_")[0]
             gra, ms, mc, dp = RZADKOSC[rz]
             # D-285: poziom setu broni o tej samej nazwie (dawniej wszystkie zwykłe na początku krainy, epickie +5)
-            poziom = poziom_setu.get((kraina, z["klasa"], z["nazwa"].split(" — ")[0]), POZIOM_OD[kraina] + dp)
+            poziom = poziom_setu.get((kraina, z["klasa"], z["nazwa"].split(" — ")[0]),
+                                     poziom_setu.get(z.get("bron"), POZIOM_OD[kraina] + dp))
             if RS.rzadki_zestaw(zid):
                 if rz != "zwykly":
                     raise ValueError("zestaw %s: Rare tylko z zestawu zwykłego (rzadkie_sety.py)" % zid)
