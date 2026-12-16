@@ -200,10 +200,19 @@ def sfinksik():
             b.k(g, "Lapa", (1.25, 0.78, 1.55), (zn * 0.98, 0.4, z + 0.2), KREM)
             b.walec(g, "Bransoleta", (1.32, 0.38, 1.42), (zn * 0.95, 1.35, z), ZL, m="polysk")
         # skrzydełka z piór (kość Skrzydla — trzepoczą w popisie)
-        b.k("Skrzydla", "Skrzydlo nasada", (1.0, 1.0, 1.1), (zn * 1.35, 3.75, -1.3), ZL, m="polysk")
-        for i, (kol, dl, kat, y) in enumerate(((ZL, 3.2, 58, 4.4), (TUR, 2.7, 40, 4.05), (NIE, 2.2, 22, 3.75))):
-            b.k("Skrzydla", "Pioro", (0.9, dl, 0.32), (zn * (1.75 + 0.55 * math.sin(math.radians(kat)) * dl / 2), y + 0.45 * dl / 2 * math.cos(math.radians(kat)), -1.55 - 0.25 * i),
-                kol, (-12, zn * 18, zn * -kat))
+        b.k("Skrzydla", "Skrzydlo nasada", (1.15, 1.15, 1.25), (zn * 1.4, 3.85, -1.35), ZL, m="polysk")
+        bx, by, bz = zn * 1.55, 3.95, -1.5
+        for i, (kol, dl, kat) in enumerate(((ZL, 4.0, 68), (ZL, 3.6, 50), (TUR, 3.1, 33), (TUR, 2.6, 17), (NIE, 2.1, 3))):
+            a = math.radians(kat)
+            dx, dy, dz = zn * math.sin(a), math.cos(a), -0.32
+            b.k("Skrzydla", "Pioro", (0.95, dl, 0.32), (bx + dx * dl / 2, by + dy * dl / 2, bz + dz * dl / 2 - 0.12 * i), kol,
+                (-12, zn * 14, zn * -kat), m="polysk" if kol == ZL else "zwykly")
+            if i < 3:   # świecące końcówki najdłuższych piór
+                b.k("Skrzydla", "Pioro koniec", (0.62, 0.62, 0.36), (bx + dx * dl * 0.93, by + dy * dl * 0.93, bz + dz * dl * 0.93 - 0.12 * i),
+                    "7FF3FF", (-12, zn * 14, zn * -kat), m="swiecacy")
+        # świecące kropki-hieroglify na bokach (do popisu „Riddle of the Sands”)
+        for az, w, d in ((zn * 72, 12, 0.42), (zn * 98, 22, 0.32), (zn * 98, -4, 0.36), (zn * 124, 10, 0.3)):
+            b.kier("Tulow", "Hieroglif", el_t, az, w, (d, d, 0.2), TUR, wysun=0.05, m="swiecacy")
     b.k("Glowa", "Nosek", (0.72, 0.48, 0.4), (0, 4.62, 3.15), "E26A86")
     b.buzia("Glowa", ((0, 4.15, 2.55), (2.6, 1.5, 1.5)), 4.05, 0.78, "6B3A2A", grub=0.15)
     b.rumience("Glowa", el_g, 1.95, 4.35, (0.7, 0.42, 0.2))
@@ -215,6 +224,19 @@ def sfinksik():
     b.n("Nemes", "Opaska", el_n, 0, 6.2, (3.9, 0.5, 0.4), ZL, wysun=0.02)
     b.k("Nemes", "Klejnot oprawa", (1.05, 1.05, 0.4), (0, 6.75, 2.9), ZL, m="polysk")
     b.blok("Nemes", "Klejnot", (0.7, 0.7, 0.42), (0, 6.75, 3.03), TUR, (0, 0, 45), m="swiecacy")
+    # złoty pierścień słońca za głową (kość Nemes) z promieniami — znak legendy; pusty w środku, żeby od tyłu widać było peta
+    R, CY, CZ = 3.25, 6.55, -2.0
+    for i in range(16):
+        a = i * 22.5
+        r = math.radians(a)
+        b.k("Nemes", "Aureola", (0.55, 1.5, 0.45), (math.sin(r) * R, CY + math.cos(r) * R, CZ), "FFD84A", (0, 0, -(a + 90)), m="swiecacy")
+    for i in range(12):
+        a = i * 30 + 15
+        r, dl = math.radians(a), (1.05 if i % 2 else 0.7)
+        b.blok("Nemes", "Promien", (0.36, dl, 0.2), (math.sin(r) * (R + 0.4 + dl / 2), CY + math.cos(r) * (R + 0.4 + dl / 2), CZ), "FFC83D",
+               (0, 0, -a), m="swiecacy")
+    for zn, s in STRONY:   # złote kolczyki z turkusem na końcach pasów nemesu
+        b.k("Nemes", "Kolczyk", (0.5, 0.5, 0.5), (zn * 2.45, 2.2, 0.55), TUR, m="swiecacy")
     # szeroki egipski kołnierz (trzy pierścienie) i świecące krople na przodzie
     for kol, sz, y in ((NIE, 3.9, 3.2), (ZL, 3.35, 3.34), (TUR, 2.75, 3.46)):
         b.walec("Tulow", "Kolnierz", (sz, 0.3, sz * 0.9), (0, y, -0.05), kol, (-16, 0, 0), m="polysk" if kol == ZL else "zwykly")
@@ -253,7 +275,7 @@ PETY = {
         ("Tulow", "Root", (0, 1.6, -0.6)), ("Glowa", "Tulow", (0, 2.8, 1.4)), ("Powieki", "Glowa", (0, 3.25, 1.85)),
         ("Czulki", "Glowa", (0, 4.3, 2.0)), ("PokrywaL", "Tulow", (0.5, 4.6, 1.0)), ("PokrywaP", "Tulow", (-0.5, 4.6, 1.0)),
         ("NogiL", "Tulow", (1.7, 1.6, -0.5)), ("NogiP", "Tulow", (-1.7, 1.6, -0.5)), ("Slonce", "Tulow", (0, 1.25, 4.6))]},
-    "sfinksik": {"nazwa": "Little Sphinx", "rzadkosc": "legendarny", "buduj": sfinksik, "wysokosc": 2.85, "glowa": "Nemes", "kosci": [
+    "sfinksik": {"nazwa": "Little Sphinx", "rzadkosc": "legendarny", "buduj": sfinksik, "wysokosc": 3.2, "glowa": "Nemes", "kosci": [
         ("Tulow", "Root", (0, 1.95, -1.15)), ("Glowa", "Tulow", (0, 3.7, 0.25)), ("Powieki", "Glowa", (0, 5.35, 0.8)),
         ("Nemes", "Glowa", (0, 6.9, 0.5)), ("UchoL", "Glowa", (1.6, 7.6, 0.3)), ("UchoP", "Glowa", (-1.6, 7.6, 0.3)),
         ("LapaPrzodL", "Tulow", (0.95, 2.05, 0.5)), ("LapaTylL", "Tulow", (0.95, 2.05, -2.75)),

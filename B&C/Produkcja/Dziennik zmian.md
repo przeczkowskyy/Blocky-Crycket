@@ -11,9 +11,9 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Pliki:** `swiat/las_potwory_candy/` (nowy). Do oceny: [[Pytania otwarte]] 243, [[Zadania]].
 
 ## 2026-12-16 wieczór · Claude Code u Pawła (pety Jaja Pustyni — projekt)
-- **Paweł:** „zdesignuj mi według opisu z innej sesji pety dla jaja pustyni”, potem „poprawiłbym oczy sfinksa i ulepszył nieco jego model”.
-- **Zrobione (propozycja, bez wgrywania do gry):** pięć modeli petów Desert Egg w stylu Candy Sky, według §5 planu Pustyni: Cactuskin, Fennec Pup, Camel Calf, Sun Scarab, Little Sphinx. Mają bryły i kości pod przyszłe klipy, bez klipów. Little Sphinx dostał oczy jak reszta rodziny, skrzydełka, kołnierz ze świecącymi kroplami i gładki ogon. Bez Higgsfield, 0 kredytów.
-- **Sprawdzone:** 43–82 części i 8–13 kości na peta, w limitach; świecą tylko Epic i Legendary. Plansza z trzema widokami każdego peta poszła na telefon Pawła.
+- **Paweł:** „zdesignuj mi według opisu z innej sesji pety dla jaja pustyni”, potem „poprawiłbym oczy sfinksa i ulepszył nieco jego model” i „dopracuj sfinksa, żeby było widać, że to legendarny pet”.
+- **Zrobione (propozycja, bez wgrywania do gry):** pięć modeli petów Desert Egg w stylu Candy Sky, według §5 planu Pustyni: Cactuskin, Fennec Pup, Camel Calf, Sun Scarab, Little Sphinx. Mają bryły i kości pod przyszłe klipy, bez klipów. Little Sphinx dostał oczy jak reszta rodziny, skrzydełka, kołnierz ze świecącymi kroplami i gładki ogon. Na prośbę Pawła („dopracuj sfinksa, żeby było widać, że to legendarny pet”) dostał też świecący pierścień słońca z promieniami za głową, większe skrzydła ze świecącymi piórami i świecące hieroglify (130 części, 50 świecących). Bez Higgsfield, 0 kredytów.
+- **Sprawdzone:** 43–130 części i 8–13 kości na peta, w limitach; świecą tylko Epic i Legendary. Plansza z trzema widokami każdego peta poszła na telefon Pawła.
 - **Pliki:** `swiat/postacie/pety_pustyni_candy.py`, `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`; notatki [[Pety Pustyni — wersja Candy Sky (propozycja)]], `Pytania otwarte.md` #242, `Zadania.md`.
 
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: walka — wygląd)
