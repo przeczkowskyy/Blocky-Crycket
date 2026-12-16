@@ -208,5 +208,40 @@
    "orbita_bryla": "Futro tulow (UpperTorso)",
    "orbita_klatka": 13
   }
+ },
+ "las_legenda_straznik": {
+  "chod": {
+   "odstep": 0.137,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.82,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.137,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 15
+  },
+  "idle_miecz": {
+   "odstep": 0.175,
+   "bryla": "Glowa (Head)",
+   "klatka": 8,
+   "ziemia": 0.509,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.175,
+   "orbita_bryla": "Glowa (Head)",
+   "orbita_klatka": 8
+  },
+  "atak": {
+   "odstep": 0.083,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.755,
+   "klatka_ziemi": 14,
+   "czysto": true,
+   "orbita_odstep": 0.083,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  }
  }
 }

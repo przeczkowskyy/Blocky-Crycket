@@ -1,0 +1,27 @@
+{
+ "id": "las_legenda_straznik_buty",
+ "nazwa": "Buty Strażnika Gaju",
+ "set": "Strażnik Gaju",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CFFA8",
+ "kolor_efektu2": "C8FFE0",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

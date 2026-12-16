@@ -922,7 +922,9 @@ def blender(opis, tmp):
     with open(sciezka, "w", encoding="utf-8") as f:
         json.dump(opis, f, ensure_ascii=False)
     skrypt = SKRYPT_BLENDERA
-    if any(cz.get("siatka") for d in opis.get("bronie", []) for cz in d.get("czesci", [])):
+    # skrypt podmieniony przez wołającego (legendy, unique: wiele siatek) ma pierwszeństwo — poprawka 16.12.2026
+    if skrypt == os.path.join(TU, "bronie_gladkie_blender.py") and any(
+            cz.get("siatka") for d in opis.get("bronie", []) for cz in d.get("czesci", [])):
         # proca z koszyczkiem jako osobną siatką w GLB (5.12.2026, bronie_gladkie_proce.py): własny skrypt Blendera
         skrypt = os.path.join(TU, "bronie_gladkie_proce_blender.py")
     blok = zajmij_blender()

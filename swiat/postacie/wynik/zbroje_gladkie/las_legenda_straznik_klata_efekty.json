@@ -1,0 +1,25 @@
+{
+ "id": "las_legenda_straznik_klata",
+ "nazwa": "Pancerz Strażnika Gaju",
+ "set": "Strażnik Gaju",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CFFA8",
+ "kolor_efektu2": "C8FFE0",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.5,
+    0.82
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Szmaragd": {
+   "neon": "5CFFA8",
+   "puls": 0.6
+  }
+ }
+}

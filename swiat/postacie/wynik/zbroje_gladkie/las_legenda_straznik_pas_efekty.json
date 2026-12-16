@@ -1,0 +1,25 @@
+{
+ "id": "las_legenda_straznik_pas",
+ "nazwa": "Pas Strażnika Gaju",
+ "set": "Strażnik Gaju",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CFFA8",
+ "kolor_efektu2": "C8FFE0",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.72,
+    1.027
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Szmaragd": {
+   "neon": "5CFFA8",
+   "puls": 0.7
+  }
+ }
+}

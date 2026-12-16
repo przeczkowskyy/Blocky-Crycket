@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 11:00 · Claude Code u Karola (D-285: nowe sety Lasu i Dżungli — projekt, ikony, pilot 3D)
+- Zlecenie: D-285 (Karol 16.12: „w lesie też jest jeden set legendarny, epicki itd.”) — brakowało 8 setów: Las 3 epickie i 3 legendarne, Dżungla 2 epickie zbroje. Najpierw jeden set do akceptacji.
+- Nowa notatka [[Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja)]]: nazwy PL i EN, motywy z potworów Lasu, poziomy (Las epickie 8, legendy 10; Dżungla 28), reguła liczb (stopień Lasu × 1,15 / × 1,25), liczby pilota. Zmienia zasadę „Las ma tylko zwykłe sety” z [[Sety epickie, legendarne i Unique — Bagno i Dżungla (propozycja)]] (przekreślona z odnośnikiem).
+- Ikony wszystkich 8 setów: 4 arkusze Higgsfield (8 kredytów), `assets/refs/przedmioty_las/` z `CZYTAJ.md`.
+- Pilot 3D: legenda Wojownika „Strażnik Gaju” — zbroja z 5 części (`swiat/postacie/zbroje_gladkie_las_legendy.py`) i miecz Ostrze Serca Gaju (`swiat/postacie/bronie_gladkie_las_legendy.py`), plansze w `swiat/postacie/wynik/`. Kontrola: zbroja na 7 rasach bez przenikania w spoczynku; miecz w łapie czysty (najmniej +0,08 studa, własne pochylenie).
+- Poprawka narzędzia: `bronie_gladkie.py` nie podmienia już skryptu Blendera legend na skrypt procy, gdy broń ma kilka siatek (od 5.12 przebudowa legend kończyła się błędem kontroli).
+- Katalog pilota osobno (`swiat/postacie/sety_las_sklep.py`), poza pulą kuźni do czasu zmian kuźni z D-285. Pod-punkt „nowe sety” w zadaniu „Wdrożenie odpowiedzi Karola z 16.12” — pilot odhaczony, seria po akceptacji.
+
 ## 2026-12-16 ok. 11:00 · Claude Code u Karola (D-285: poziomy zbroi, sety Rare, Uczeń i Tropiciel w kuźni, sakwa, koło ocen)
 - Zlecenie: część danych D-285 (Karol 16.12). Nowych setów Lasu i Dżungli tu nie ma — robi je osobna praca.
 - **Poziomy zbroi = poziom broni setu o tej samej nazwie:** Bagno 11 / 13 / 15, epickie 18; Dżungla 21 / 23 / 25, epickie 28 (dotąd wszystkie zwykłe zbroje krainy miały jeden poziom). Zmiana w generatorze `zbroje_gladkie_sklep.py`, nie tylko w wyniku.

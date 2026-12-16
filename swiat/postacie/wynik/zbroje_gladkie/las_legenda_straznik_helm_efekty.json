@@ -1,0 +1,25 @@
+{
+ "id": "las_legenda_straznik_helm",
+ "nazwa": "Hełm Strażnika Gaju",
+ "set": "Strażnik Gaju",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CFFA8",
+ "kolor_efektu2": "C8FFE0",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.43,
+    1.1518727272727272
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Szmaragd": {
+   "neon": "5CFFA8",
+   "puls": 0.8
+  }
+ }
+}
