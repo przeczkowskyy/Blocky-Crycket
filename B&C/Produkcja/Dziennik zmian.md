@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Pawła (D-295: cztery potwory Pustyni na wzór Strażnika)
+- **Szkice (Blender, 0 kredytów):** Scarab Roller, Sandwhirl, Thorntail Scorpion i Sandstone Sphinx w ciosanym piaskowcu, z wąskimi świecącymi oczami. Modele są też o połowę lżejsze (3,1–4,1 tys. trójkątów wobec 6,4–8,5 tys.). Czekają na ocenę Pawła, w grze nic się nie zmieniło.
+- **Pliki:** `swiat/pustynia_potwory/`; opisy wyglądu w [[Pustynia — plan krainy (propozycja)]] §3 zgodne z nowymi modelami. [[Zadania]].
+
 ## 2026-12-16 noc · Claude Code u Pawła (D-295: Strażnik Klepsydry wzorem dla Pustyni)
 - **Paweł (czat):** „na Hourglass Guardian mega, na jego podstawie popraw resztę przeciwników pustyni”. Zapisane jako D-295; szkice czterech pozostałych potworów w toku. Notatki: [[Rejestr decyzji]], [[Zadania]].
 

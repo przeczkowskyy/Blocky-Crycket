@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Rendery szkiców potworów Pustyni i plansze do akceptacji.
 
-    python -B swiat/pustynia_potwory/render.py [robocze|plansze|poprawki|jajko]
+    python -B swiat/pustynia_potwory/render.py [robocze|plansze|runda3|kontrola|poprawki|jajko]
 
-`przed:<id>` = model sprzed drugiej rundy, czytany z historii gita (commit PRZED).
+`przed:<id>` = model sprzed drugiej rundy, `r2:<id>` = sprzed trzeciej; oba czytane z historii gita (commity PRZED i RUNDA2).
 
 Rendery pośrednie idą do folderu tymczasowego, gotowe plansze do `podglad/`. Blender bez okna, bez płatnych usług.
 """
@@ -26,21 +26,27 @@ STARE = {"slime": "lesny_slime", "troll": "lesny_troll", "muchomornik": "muchomo
 
 
 PRZED = "be7de511"                                             # wersje skorpiona i Strażnika Klepsydry przyjęte przed rundą 2
+RUNDA2 = "722fdcca"                                            # cała piątka przed rundą 3
 GAJ = ("straznik_gaju",)                                       # pokazywany w wersji Candy z swiat/las_potwory_candy
 
 
-def przed(n):
-    r = subprocess.run(["git", "-C", REPO, "show", "%s:swiat/pustynia_potwory/%s.py" % (PRZED, n)], capture_output=True, check=True)
+def przed(n, commit=PRZED):
+    r = subprocess.run(["git", "-C", REPO, "show", "%s:swiat/pustynia_potwory/%s.py" % (commit, n)], capture_output=True, check=True)
     g = {"__name__": "przed_" + n}
     exec(compile(r.stdout.decode("utf-8"), n, "exec"), g)
     d = g["zbuduj"]().json()
-    d["id"] = "przed_" + n                                     # inne id: materiały w Blenderze nazywają się od id i palety
+    d["id"] = ("przed_" if commit == PRZED else "r2_") + n                                     # inne id: materiały w Blenderze nazywają się od id i palety
     return d
 
 
 def model(n):
     if n.startswith("przed:"):
         return przed(n[6:])
+    if n.startswith("r2:"):
+        return przed(n[3:], RUNDA2)
+    if n.startswith("las:"):
+        from swiat.las_potwory_candy import render as las
+        return las.model(n[4:])
     m = importlib.import_module(("swiat.pustynia_potwory." if n in NOWE else "swiat.las_potwory_candy." if n in GAJ else "swiat.postacie.") + n)
     p = m.zbuduj()
     if isinstance(p, (list, tuple)):                              # moduł z rekwizytami: sama postać
@@ -85,6 +91,13 @@ def main():
     import plansze
     if tryb == "jajko":
         plansze.jajka(TMP)
+    elif tryb == "kontrola":
+        ids = sys.argv[2].split(",") if len(sys.argv) > 2 else NOWE
+        ids = ["r2:" + n for n in ids] + ids
+        blender({"modele": {n: model(n) for n in ids}, "ujecia": [], "kontrast": ids})
+        plansze.kontrast(TMP, ids)
+    elif tryb == "runda3":
+        plansze.runda3(model, blender, TMP, NOWE)
     elif tryb == "poprawki":
         plansze.poprawki(model, blender, TMP)
     else:

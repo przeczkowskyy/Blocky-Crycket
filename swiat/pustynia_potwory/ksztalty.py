@@ -164,6 +164,38 @@ class Stwor(Postac):
             pr.append(r)
         return self.rura(nazwa, pk, pr, kolor, mat, segm=segm, gest=1)
 
+    # ------------------------------------------------------------ ciosany kamień i wstęgi piasku (runda 3)
+    def loft(self, nazwa, pierscienie, kolor, mat="matowy", pos=(0, 0, 0), rot=(0, 0, 0)):
+        """Bryła z kolejnych przekrojów o tej samej liczbie punktów (x, y, z) względem `pos`, końce zamknięte."""
+        n, pk = len(pierscienie[0]), [tuple(p) for r in pierscienie for p in r]
+        mn, mx = [min(p[i] for p in pk) for i in range(3)], [max(p[i] for p in pk) for i in range(3)]
+        c = tuple((mn[i] + mx[i]) / 2.0 for i in range(3))
+        o, s = razy_wektor(macierz_obrotu(*rot), c), self._stos[-1][2]
+        return self._dodaj("loft", nazwa, tuple(pos[i] + o[i] for i in range(3)), [max(1e-3, mx[i] - mn[i]) for i in range(3)], kolor, mat,
+                           rot, 0.0, pkt=[[(p[i] - c[i]) * s for i in range(3)] for p in pk], seg=n)
+
+    def warstwy(self, nazwa, pos, plan, warstwy, kolor, mat="matowy", rot=(0, 0, 0), os=None):
+        """Ciosana płyta o dowolnym obrysie: plan = [(x, z), …], warstwy = [(y, skala), …] albo [(y, skala, dx, dz), …];
+        skalowanie wokół `os` (domyślnie środek planu), więc np. krawędź w osi ciała może zostać pionowa."""
+        ox, oz = os or (sum(q[0] for q in plan) / len(plan), sum(q[1] for q in plan) / len(plan))
+        pier = []
+        for w in warstwy:
+            y, s, dx, dz = (tuple(w) + (0.0, 0.0))[:4]
+            pier.append([(ox + (x - ox) * s + dx, y, oz + (z - oz) * s + dz) for x, z in plan])
+        return self.loft(nazwa, pier, kolor, mat, pos, rot)
+
+    def wstega(self, nazwa, srodek, y0, y1, R0, R1, obroty, wys, gr, kolor, mat="matowy", faza=0.0, na_obrot=14, wybrzusz=0.0, koniec=0.24):
+        """Ostra, płaska wstęga piasku na leju (przekrój jak liść, nie rura): wys = szerokość pasma, gr = grubość."""
+        n, pier = max(6, int(obroty * na_obrot)), []
+        for i in range(n + 1):
+            t = i / float(n)
+            a, e = math.radians(faza) + 2 * math.pi * obroty * t, max(koniec, math.sin(math.pi * t) ** 0.6)
+            R, y, h, g = R0 + (R1 - R0) * t + wybrzusz * math.sin(math.pi * t), y0 + (y1 - y0) * t, wys * e / 2, gr * (0.35 + 0.65 * e) / 2
+            sk = (R1 - R0) / max(1e-3, abs(y1 - y0)) * h * 0.8
+            pier.append([(srodek[0] + r * math.sin(a), yy, srodek[2] + r * math.cos(a))
+                         for r, yy in ((R + sk, y + h), (R + g, y), (R - sk, y - h), (R - g, y))])
+        return self.loft(nazwa, pier, kolor, mat)
+
     # ------------------------------------------------------------ twarz
     def oczy(self, el, az, wzn, r, teczowka, brew=None, brew_kat=16.0, brew_wys=1.05, powieka=None, spojrz=-0.12):
         """Duże oczy z białkiem (jak u Gębokwiatu i Muchomornika) na elipsoidzie głowy; brew_kat > 0 = groźnie."""

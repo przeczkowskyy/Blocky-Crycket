@@ -1,25 +1,62 @@
 # Potwory Pustyni i Desert Egg — szkice (Blender, bez Higgsfielda)
 
-Status: potwory przyjęte, jajko w wariancie **B** (D-293, Paweł 16.12.2026). Potem na prośbę Pawła runda 2: spokojniejszy skorpion i Strażnik Klepsydry zbudowany od nowa (do obejrzenia). Opis: `B&C/Gra/Pustynia — plan krainy (propozycja).md` (§3, §5). W grze i w Studio tego nie ma.
+Status: potwory przyjęte, jajko w wariancie **B** (D-293, Paweł 16.12.2026). Runda 2: Strażnik Klepsydry zbudowany od nowa, przyjęty przez Pawła jako wzór. Runda 3: pozostała czwórka przerobiona na ten wzór (do obejrzenia). Opis: `B&C/Gra/Pustynia — plan krainy (propozycja).md` (§3, §5). W grze i w Studio tego nie ma.
 
 | Plik | Co |
 |---|---|
 | `podglad/przeciwnicy.jpg`, `porownanie.jpg`, `jajko.jpg` | plansze do oceny |
+| `podglad/runda_3.jpg` | runda 3: cztery potwory przed i po, niżej cała piątka |
 | `podglad/poprawki.jpg` | runda 2: skorpion i Strażnik Klepsydry przed i po, niżej dwaj strażnicy krain w jednej skali |
 | `skarabeusz_kulacz.py`, `piaskowir.py`, `skorpion_cierniogon.py`, `kamienny_sfinks.py`, `straznik_klepsydry.py` | modele: `zbuduj()` zwraca `Stwor` (= `Postac` typu „stwor”: kości, zaczepy, bryły); bez klipów |
-| `ksztalty.py` | dodatkowe miękkie bryły (`miekki`, `toczony`, `rura`, `spirala`), oczy, punkty na elipsoidzie |
+| `kamien.py` | język rodziny: paleta piaskowca, `belka`, `tafla`, `slepia` (wąskie oczy), `brwi`, `romb`; `blok`, `pylon`, `rysa` bierze od Strażnika |
+| `ksztalty.py` | dodatkowe miękkie bryły (`miekki`, `toczony`, `rura`, `spirala`), ciosane płyty i wstęgi (`loft`, `warstwy`, `wstega`), oczy, punkty na elipsoidzie |
 | `blender_gladkie.py` | dokłada te bryły i gładkie cieniowanie do `swiat/postacie/biblioteka/blender_postac.py` bez zmiany tamtego pliku; przyjmuje te same argumenty |
 | `tekstury_jajka.py`, `jajko_blender.py`, `tekstury/` | dwa zdobienia jajka na bryle i z podziałem skorupy jajek Candy, gniazdo pustyni |
 | `render.py`, `render_blender.py`, `plansze.py` | rendery i składanie plansz |
 
     python -B swiat/pustynia_potwory/tekstury_jajka.py
     python -B swiat/pustynia_potwory/render.py            # przeciwnicy i porównanie
+    python -B swiat/pustynia_potwory/render.py runda3     # plansza rundy 3
+    python -B swiat/pustynia_potwory/render.py kontrola   # kontrast z piaskiem przed i po
     python -B swiat/pustynia_potwory/render.py poprawki   # plansza rundy 2
     python -B swiat/pustynia_potwory/render.py jajko      # plansza jajka
     python -B swiat/pustynia_potwory/render.py robocze piaskowir   # szybki podgląd jednego
 
 Po akceptacji: dopisać klipy (`p.klip(...)`) w modułach i skierować `podglad_postaci.py` / `przebuduj.py` na
 `blender_gladkie.py` (zwykły `blender_postac.py` nie zna nowych brył). Eksport GLB/FBX tą drogą nie był jeszcze próbowany.
+
+## Zasady rodziny Pustyni
+
+Wzór: `straznik_klepsydry.py`. Nowy potwór tej krainy ma spełniać wszystkie punkty.
+
+- **Bryła:** ciosane bloki z fazą, schodkowe płyty, rysy. Zagłębienia ciemnobrązowe (`cien`), nie czarne.
+- **Kolor:** piaskowiec w 2–3 tonach, ciemny brąz, oszczędnie złoto i turkus. Mocno świeci tylko bursztyn; u Sfinksa turkus. Bez fioletu, różu i koralu.
+- **Twarz:** ciężki łuk brwiowy i wąskie świecące oczy opadające do środka (`slepia` + `brwi`).
+- **Własny akcent i sylwetka,** żeby nie zlewały się w brązowe bloki:
+  - Scarab: prawie czarny żuk, turkusowy pas i złoty rant, jasna kula ruin;
+  - Sandwhirl: jasne wstęgi piasku, rozdarty lej z rdzeniem, kamienna maska;
+  - Scorpion: czerwonawy kamień, zielony ogon, przygaszony czerwony kwiat;
+  - Sphinx: pasy złota i turkusu, turkusowe oczy i pęknięcia.
+- **Hierarchia:** zwykłe do 5 tys. trójkątów i mało detali, Sfinks do 7 tys., Strażnik największy.
+- **Pułapka:** ostre, cienkie końce (`wstega` z `koniec` poniżej 0,2, szpic w planie `warstwy`) dają w renderze czarne kolce obrysu. Stępić koniec.
+
+## Runda 3 (16.12.2026)
+
+| Potwór | Zmiana | Trójkąty przed → po | Wysokość przed → po | Kontrast z piaskiem przed → po |
+|---|---|---|---|---|
+| Scarab Roller | dwie schodkowe płyty jak amulet, żar w szczelinach, masywny róg, kula z odłamkami ruin | 6804 → 3096 | 3,79 → 4,16 (z rogiem) | 55 / 91% → 54 / 85% |
+| Sandwhirl | lej z ostrych wstęg, świecący rdzeń, pierścień ruin, pęknięta maska, dwie oderwane dłonie | 6442 → 3738 | 6,80 → 7,17 (z okruchami nad maską) | 32 / 63% → 35 / 72% |
+| Thorntail Scorpion | kamienne segmenty, kleszcze z zębami w gardzie, kaktus tylko w ogonie i szczelinach | 8150 → 3308 | 6,23 → 6,20 (z ogonem) | 42 / 95% → 49 / 86% |
+| Sandstone Sphinx | ciosany posąg, starte pasy nakrycia, wąskie oczy, odłamane prawe ucho | 8510 → 4124 | 7,25 → 7,46 | 34 / 88% → 36 / 89% |
+| Hourglass Guardian | tylko krótki nasyp zamiast sopli z piasku na prawym barku | 7052 → 6782 | 13,08 | 40 / 85% → 40 / 85% |
+
+Kontrast bez obrysu: mediana ΔE na brzegu sylwetki / część brzegu z ΔE powyżej 25. Liczby z rundy 2 niżej pochodzą z innego ujęcia, więc nie porównuj ich wprost.
+
+- Kości, hierarchia i nazwy zaczepów bez zmian. Przesunięte w skorpionie: stawy `KciukL/P` i zaczepy `PiescL/PAttachment`, bo szczypce są teraz uniesione.
+- Wersje „przed” `render.py` czyta z historii gita (commit `722fdcca`, przedrostek `r2:`).
+- Słabe strony: odłamki pierścienia Sandwhirla z przodu leżą blisko lewej dłoni; z boku jego wstęgi są cienkie. Kula Scaraba zasłania z przodu część żuka.
+- Opis wyglądu w planie krainy (§3) jest jeszcze stary (cukierkowe kolory, duże oczy).
+- Nie sprawdzono: ruchu i przenikania (brak klipów), eksportu FBX/GLB, importu do Studio, kolorów w świetle gry, widoku od tyłu.
 
 ## Runda 2 (16.12.2026)
 
@@ -32,5 +69,5 @@ Kontrast bez obrysu: mediana ΔE na brzegu sylwetki / część brzegu z ΔE powy
 
 - Wersje „przed” `render.py` czyta z historii gita (commit `be7de511`), więc planszę da się odtworzyć.
 - Strażnik ma te same nazwy i hierarchię kości oraz zaczepy co wcześniej, ale **inne położenie stawów**. Klipów jeszcze nie było, więc nic się nie psuje.
-- Sypiący się piasek jest częścią bryły i z bliska przypomina sople. W grze lepiej zastąpić go cząsteczkami.
+- Sypiący się piasek przy klepsydrze jest częścią bryły. W grze lepiej zastąpić go cząsteczkami. Sople na barku usunęła runda 3.
 - Nie sprawdzono: ruchu (brak klipów), przenikania przy zginaniu rąk, importu do Studio, kolorów w świetle gry.

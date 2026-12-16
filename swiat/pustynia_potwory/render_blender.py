@@ -56,7 +56,8 @@ def main():
         if d.get("gladki"):
             print("R |    ", sorted(bg.LICZNIK.items(), key=lambda x: -x[1])[:9])
         bg.LICZNIK.clear()
-        bp.dodaj_obrys(m["render"], 0.035 if b.z < 8 else 0.045)
+        if not zad.get("kontrast"):
+            bp.dodaj_obrys(m["render"], 0.035 if b.z < 8 else 0.045)
         M[n] = m
     json.dump(tri, open(os.path.join(tmp, "liczby.json"), "w"))
     bp.TLO, bp.TLO_GORA, bp.TLO_DOL, bp.PODLOZE = NIEBO_D, NIEBO_G, "C98F5A", PIASEK
@@ -64,7 +65,11 @@ def main():
     for o in sc.objects:
         if o.type == "LIGHT":
             o.data.energy *= 0.8
-    bp.podloze(600.0)
+    ziemia = bp.podloze(600.0)
+    for n in zad.get("kontrast", []):                          # bez obrysu: obraz na piasku i sama maska
+        for t in ("obraz", "maska"):
+            zad["ujecia"].append({"t": "portret", "ids": [n], "plik": "k_%s_%s.png" % (n.replace(":", "_"), t), "kier": [0.3, 0.45, 1.0], "wym": [420, 420], "maska": t == "maska"})
+    skale = {}
     for u in zad["ujecia"]:
         wsz = []
         for n, m in M.items():
@@ -73,6 +78,7 @@ def main():
                 o.hide_render = uk
             m["arm"].location, m["arm"].rotation_euler = (0, 0, 0), (0, 0, 0)
         W, H = u["wym"]
+        ziemia.hide_render = sc.render.film_transparent = bool(u.get("maska"))
         if u["t"] == "portret":
             bpy.context.view_layer.update()
             pts = bp.punkty(M[u["ids"][0]]["render"])
@@ -89,6 +95,9 @@ def main():
                 bpy.context.view_layer.update()
                 wsz += bp.punkty(m["render"])
             c, pr, g = kam(sc, (0, 0.14, 1), wsz, W, H, margines=u.get("margines", 1.04))
+            if u.get("skala_z"):                               # ta sama skala co wcześniejsze ujęcie
+                c.data.ortho_scale = skale[u["skala_z"]]
+            skale[u["plik"]] = c.data.ortho_scale
             sk = c.data.ortho_scale
             for n in u["ids"]:
                 P = bp.punkty(M[n]["render"])
@@ -98,7 +107,7 @@ def main():
             json.dump(opis, open(os.path.join(tmp, u["plik"] + ".json"), "w"))
         sc.render.resolution_x, sc.render.resolution_y = W, H
         sc.render.image_settings.file_format = "PNG"
-        sc.render.image_settings.color_mode = "RGB"
+        sc.render.image_settings.color_mode = "RGBA" if u.get("maska") else "RGB"
         sc.render.filepath = os.path.join(tmp, u["plik"])
         bpy.ops.render.render(write_still=True)
     print("R | gotowe", len(zad["ujecia"]))

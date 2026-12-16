@@ -20,7 +20,7 @@ import blender_postac as bp  # noqa: E402
 _bryla, _siatka, _zbuduj = bp.bryla, bp.siatka, bp.zbuduj_postac
 GLADKI = [False]
 LICZNIK = {}                                                   # trójkąty wg nazwy bryły (kontrola budżetu)
-NOWE = ("miekki", "toczony", "rura")
+NOWE = ("miekki", "toczony", "rura", "loft")
 
 
 def _cr(p, i, t, zamk):
@@ -116,6 +116,19 @@ def _miekki(bm, c):
         v.co = Vector((p[i] * h[i] for i in range(3)))
 
 
+def _loft(bm, c):
+    """Bryła z kolejnych przekrojów (każdy po `seg` punktów), z zamkniętymi końcami — ciosane płyty i wstęgi."""
+    n = c["seg"]
+    w = [bm.verts.new(p) for p in c["pkt"]]
+    pier = [w[i:i + n] for i in range(0, len(w), n)]
+    for a, b in zip(pier, pier[1:]):
+        for j in range(n):
+            k = (j + 1) % n
+            bm.faces.new((a[j], a[k], b[k], b[j]))
+    bm.faces.new(pier[0][::-1])
+    bm.faces.new(pier[-1])
+
+
 def bryla(c):
     bm = _ksztalt(c)
     LICZNIK[c["n"]] = LICZNIK.get(c["n"], 0) + sum(len(f.verts) - 2 for f in bm.faces)
@@ -126,7 +139,7 @@ def _ksztalt(c):
     if c["k"] not in NOWE:
         return _bryla(c)
     bm = bmesh.new()
-    {"rura": _rura, "toczony": _toczony, "miekki": _miekki}[c["k"]](bm, c)
+    {"rura": _rura, "toczony": _toczony, "miekki": _miekki, "loft": _loft}[c["k"]](bm, c)
     duze = [f for f in bm.faces if len(f.verts) > 4]
     if duze:
         bmesh.ops.triangulate(bm, faces=duze)

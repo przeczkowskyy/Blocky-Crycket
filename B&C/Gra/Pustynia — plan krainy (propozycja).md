@@ -73,6 +73,8 @@ Ten sam wzór co Bagno i Dżungla (D-076):
 
 ## 3. Przeciwnicy
 
+*Wygląd według szkiców `swiat/pustynia_potwory/podglad/runda_3.jpg`. Opisy animacji niżej powstały dla wcześniejszych, zabawnych wersji; przed robieniem klipów trzeba je dopasować do groźniejszych modeli (D-295).*
+
 Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik krainy k (robocze k ≈ 1,22), plus jedna cecha, której nie ma żaden wcześniejszy potwór.
 - **Umiejętności** biorę tylko z tych, które silnik już zna (`tools/walka/dane_walki.json`): `ciecie`, `miazdzacy_cios`, `kamienna_skora`, `uderzenie_z_gory`, `zatruta_strzala`, `skupienie`, `kula_ognia`, `lodowy_pocisk`, `bariera`, `kwasny_plusk`, `rozszarpanie`, `chmura_zarodnikow`, `ogluszajace_uderzenie`, `uscisk_korzeni`.
 - **Klasy (D-069):** trzy główne strefy to trzy różne klasy, więc nikt nie potrzebuje konkretnej klasy.
@@ -82,7 +84,7 @@ Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik kr
   - `trafienie`, `unik`, `upadek` (leży w ostatniej klatce), `wiwat` (pętla po zwycięstwie potwora).
 
 ### 3.1 Scarab Roller — Skarabeusz Kulacz (Wojownik, Rolling Dunes, 45–51)
-- **Wygląd:** okrągły żuk w lśniącym pancerzu w kolorze karmelu z turkusowym połyskiem. Pancerz to dwie połówki jak skorupka cukierka. Małe czarne oczka z białymi błyskami, krótkie łapki, czułki zakończone kulkami. Przed sobą pcha kulę piasku wielkości siebie, z wbitymi kwiatkami pustyni. Wysokość ok. 3,5 studa.
+- **Wygląd (D-295, szkic z 16.12.2026):** ciemny żuk z pancerzem z dwóch schodkowych płyt piaskowca, jak kamienny amulet: złoty rant, turkusowy pas, w szczelinach żar. Masywny róg, ciężkie brwi, wąskie bursztynowe oczy. Pcha kulę ze zbitego piaskowca z odłamkami ruin. Wysokość z rogiem ok. 4,2 studa.
 - **Charakter:** uparty i twardy. Rzadko unika, ale trudno go zranić.
 - **Baza:** Leśny Troll. **Umiejętności:** `miazdzacy_cios` (kula piasku tocząca się na gracza) i `kamienna_skora` (chowa się pod pancerz).
 - **Modyfikatory:** `pancerz` +0,35, `zycie` −0,15, `unik` −0,03.
@@ -106,7 +108,7 @@ Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik kr
   - Diamenty przy 10% szans, 8 sztuk (D-278: Las 2, Dżungla 6).
 
 ### 3.2 Sandwhirl — Piaskowir (Mag, Whirl Flats, 51–57)
-- **Wygląd:** wirujący słup jasnego piasku w kształcie lodów z rożka: szerszy u góry, z czubkiem jak bita śmietana. Dwoje dużych, wesołych oczu i ręce z pyłu, które co chwilę się rozsypują i zbierają. W środku krążą drobne kryształki soli, różowe i turkusowe. Wysokość ok. 6 studów.
+- **Wygląd (D-295, szkic z 16.12.2026):** wir z ostrych wstęg piasku ze świecącym rdzeniem i krążącym pierścieniem ruin. Nad nim pęknięta kamienna maska z wąskimi oczami i dwie oderwane kamienne dłonie, w jednej kula rozgrzanego szkła. Wysokość ok. 6 studów.
 - **Charakter:** psotny czarodziej. Kruchy, ale ciężko go trafić czarami.
 - **Baza:** Muchomornik. **Umiejętności:** `kula_ognia` (rozgrzane szkło, czyli kula piasku rozżarzona do pomarańczu) i `bariera` (ściana z piasku).
 - **Modyfikatory:** `odpornosc` +0,35, `zycie` −0,3, `unik` +0,03.
@@ -126,7 +128,7 @@ Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik kr
   - Diamenty przy 10% szans, 8 sztuk.
 
 ### 3.3 Thorntail Scorpion — Skorpion Cierniogon (Zwiadowca, Cactus Canyon, 57–63)
-- **Wygląd:** pulchny skorpion w kolorze miętowo-różowym. Jego ogon to łańcuszek kulek jak kaktus, z różowym kwiatkiem na końcu zamiast kolca. Szczypce jak rękawiczki bokserskie, sześć cienkich nóżek. Długość ok. 6,5 studa, wysokość ok. 3.
+- **Wygląd (D-295, szkic z 16.12.2026):** skorpion w segmentowym pancerzu z ciosanego kamienia, uniesione kleszcze z zębami, wąskie bursztynowe oczy. Ogon to kolczasty kaktus z kwiatem w przygaszonej czerwieni, jedyny żywy akcent. Wysokość bez ogona ok. 3 studów.
 - **Charakter:** szybki zawadiaka. Często unika, truje kwiatkiem na ogonie i rani szczypcami.
 - **Baza:** Cierniowy Wilk. **Umiejętności:** `zatruta_strzala` (ukłucie ogonem z kwiatka) i `ogluszajace_uderzenie` (szczypce jak boks).
 - **Modyfikatory:** `unik` +0,07, `zycie` −0,4, `stosy_trucizny` +1.
@@ -146,7 +148,7 @@ Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik kr
   - Diamenty przy 10% szans, 8 sztuk.
 
 ### 3.4 Sandstone Sphinx — Kamienny Sfinks (rzadki, Wojownik/Mag, Sphinx Ruins, 64)
-- **Wygląd:** posąg siedzącego kota-sfinksa z piaskowca w kolorze miodowym, z turkusowymi wstawkami. Na głowie nakrycie w pasy jak cukierek (złoto i turkus), oczy z jarzących się kryształów. Ruchome części ma z kamienia, z widocznymi, lekko świecącymi pęknięciami. Wysokość ok. 7 studów. Pasuje do gry o kotach i jest dobry na zrzuty.
+- **Wygląd (D-295, szkic z 16.12.2026):** ciosany posąg siedzącego kota-sfinksa. Nakrycie głowy ze startych pasów złota i turkusu, odłamane prawe ucho, kły, ciężkie brwi, wąskie turkusowe oczy i świecące pęknięcia. Wysokość ok. 7 studów.
 - **Charakter:** dostojny i powolny, a gdy się rozgrzeje, bije bardzo mocno.
 - **Baza:** Leśny Troll (rzadki). **Umiejętności:** `uderzenie_z_gory` (skok i lądowanie łapami) i `skupienie` (patrzy przez kryształowe oczy).
 - **Modyfikatory:** `zycie` +0,45, `cios` +0,15, `pancerz` +0,25, `krytyk` +0,05.
@@ -171,7 +173,7 @@ Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik kr
   - Diamenty zawsze, 16 sztuk.
 
 ### 3.5 Hourglass Guardian — Strażnik Klepsydry (Strażnik krainy, Hourglass Ring, 65)
-- **Wygląd:** okrągły golem z piaskowca złożony z kulistych głazów jak makaroniki: ochra, koral i lila. W piersi ma wielką klepsydrę ze złotym piaskiem w turkusowej oprawie. Na głowie słoneczna korona z promieni. Ręce to kamienne kule, dłonie ma płaskie jak łopatki. Wysokość ok. 11 studów.
+- **Wygląd (D-295, szkic z 16.12.2026):** zgarbiony kolos z ciosanego piaskowca. Barki jak schodkowe piramidy, przedramiona jak pylony, masywne pięści, mała głowa z wąskimi bursztynowymi oczami i koroną z połamanych obelisków. Klepsydra świeci w otwartej piersi za kamiennymi żebrami. Wysokość ok. 13 studów.
 - **Charakter:** opanowany olbrzym, który gra czasem. Dwie fazy zmieniają się, gdy klepsydra się przekręca.
 - **Baza:** Strażnik Gaju. **Umiejętności:** `kamienna_skora`, `miazdzacy_cios` i `kula_ognia` („Słoneczny promień” z korony).
 - **Modyfikatory:** `zycie` +0,15, `pancerz` +0,3, `odpornosc` +0,15.

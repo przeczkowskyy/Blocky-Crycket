@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
-"""SCARAB ROLLER (Skarabeusz Kulacz) — zwykły potwór Pustyni, Wojownik, Rolling Dunes 45–51. SZKIC do akceptacji.
+"""SCARAB ROLLER (Skarabeusz Kulacz) — zwykły potwór Pustyni, Wojownik, Rolling Dunes 45–51. SZKIC, wersja 3 (rodzina Strażnika).
 
-Sylwetka: okrągły żuk z pancerzem z dwóch połówek (karmel z turkusowymi pasami), turkusowy kark, złoty róg-łopatka,
-czułki z kulkami; przednią łapką trzyma kulę ubitego piasku wielkości siebie.
+Sylwetka: niski bazaltowy żuk, na grzbiecie dwie ciosane, schodkowe płyty jak kamienny amulet (złoty rant, turkusowa
+inkrustacja), w szczelinie między nimi i pod rantem żar; masywny róg z przodu. Przednią łapą trzyma kulę zbitego
+piaskowca z wbitymi odłamkami ruin.
 
-Kości: Root > Cialo > {Glowa > {CzulekL, CzulekP}, PancerzL, PancerzP, NogaP/S/T + L/P}, Root > Kula (toczy się sama).
+Kości (bez zmian): Root > Cialo > {Glowa > {CzulekL, CzulekP}, PancerzL, PancerzP, NogaP/S/T + L/P}, Root > Kula.
 """
-from swiat.pustynia_potwory.ksztalty import STRONY, TUSZ, Stwor, lu, luk_wzdluz, na_el
+from swiat.pustynia_potwory.kamien import KAMIEN, belka, blok, brwi, odb, pylon, romb, rysa, slepia
+from swiat.pustynia_potwory.ksztalty import STRONY, Stwor, lu, na_el
 
 ID, NAZWA, ROLA = "skarabeusz_kulacz", "Scarab Roller", "Warrior · toughest shell"
-PALETA = {"karmel": "D9681A", "karmel_jasny": "F28C2E", "turkus": "12A79B", "turkus_jasny": "3FD6C4", "cialo": "4A2748",
-          "cialo_jasne": "6B3A66", "zloto": "F7B21E", "piasek": "C98A3C", "piasek_ciemny": "A66A28", "roz": "F2457E", "krem": "FFE9C2"}
+PALETA = dict(KAMIEN, kula="D2914C")
+KULA = ((-2.35, 1.55, 1.95), (3.0, 3.0, 3.0))
+PLYTA = [(0.1, 0.62), (1.0, 0.55), (1.66, -0.15), (1.74, -1.2), (1.2, -2.15), (0.1, -2.6)]
 
 
 def zbuduj():
@@ -22,69 +25,73 @@ def zbuduj():
         p.kosc("Pancerz" + s, "Cialo", lu((0.15, 2.7, 0.55), zn), dl=0.6)
         for n, st in (("P", (0.95, 1.25, 1.0)), ("S", (1.15, 1.2, 0.0)), ("T", (1.05, 1.2, -1.0))):
             p.kosc("Noga" + n + s, "Cialo", lu(st, zn), dl=0.4)
-    KULA = ((-2.35, 1.55, 1.95), (3.1, 3.1, 3.1))
     p.kosc("Kula", "Root", KULA[0], dl=0.6)
 
     with p.model("Cialo"):
-        p.el("Brzuch", ((0, 1.35, -0.25), (2.9, 1.7, 3.6)), "cialo")
-        kark = ((0, 1.95, 0.72), (3.0, 2.2, 1.9))
-        p.el("Kark", kark, "turkus", "zwykly", segm=18)
-        p.rura("Kark rant", luk_wzdluz(kark, 0.0, 20, 100, 5, 0.0), 0.1, "turkus_jasny", "zwykly", segm=6)
+        pylon(p, "Tulow", (0, 1.2, -0.75), (2.0, 0.95, 3.0), (2.7, 3.3), "bazalt")
+        # żar pod pancerzem: pasek pod rantem i szczelina między płytami
+        p.warstwy("Zar", (0, 0, 0), odb(PLYTA, 1) + odb(PLYTA, -1)[::-1], [(1.62, 0.9), (2.0, 0.9)], "zar", "swiecacy")
+        blok(p, "Zar szczelina", (0, 2.45, -0.95), (0.16, 1.1, 2.9), "zar", f=0.0, mat="swiecacy")
+        for s, zn in STRONY:
+            for x, z, r in ((1.5, -0.2, 8), (1.55, -1.1, -6), (1.15, -1.95, -40)):
+                blok(p, "Zebro", lu((x, 1.75, z), zn), (0.3, 0.5, 0.4), "bazalt", rot=(0, zn * r, 0), f=0.05)
+        p.warstwy("Kark", (0, 0, 0), [(-1.3, 0.5), (1.3, 0.5), (1.55, 1.0), (0.95, 1.8), (-0.95, 1.8), (-1.55, 1.0)],
+                  [(1.3, 0.86), (1.5, 1.0), (2.2, 0.96), (2.45, 0.78)], "kamien_ciemny")
+        p.warstwy("Kark stopien", (0, 0, 0), [(-0.9, 0.6), (0.9, 0.6), (1.0, 1.0), (0.6, 1.5), (-0.6, 1.5), (-1.0, 1.0)],
+                  [(2.4, 1.0), (2.56, 1.0)], "zloto", "zwykly")
+        p.warstwy("Kark plyta", (0, 0, 0), [(-0.9, 0.6), (0.9, 0.6), (1.0, 1.0), (0.6, 1.5), (-0.6, 1.5), (-1.0, 1.0)],
+                  [(2.54, 0.8), (2.64, 0.78)], "turkus", "zwykly")
     for s, zn in STRONY:
-        el = ((zn * 0.6, 2.05, -0.7), (2.3, 3.3, 3.5))
+        os, pl = (zn * 0.1, -0.95), odb(PLYTA, zn)
         with p.model("Pancerz" + s):
-            p.el("Pancerz", el, "karmel", "zwykly", segm=18)
-            for u, r in ((zn * 0.18, 0.15), (zn * 0.66, 0.13)):
-                p.rura("Pas", luk_wzdluz(el, u, 38, 168, 8, -0.02), [r * 0.5] + [r] * 6 + [r * 0.5], "turkus", "zwykly", segm=6, gest=2)
-            pt, rot = na_el(el, zn * 62, 34)
-            p.kula("Polysk", pt, (0.62, 0.3, 0.12), "karmel_jasny", "zwykly", rot=rot, segm=10)
+            p.warstwy("Rant", (0, 0, 0), pl, [(1.95, 1.04), (2.0, 1.08), (2.12, 1.08), (2.16, 1.04)], "zloto", "zwykly", os=os)
+            p.warstwy("Plyta", (0, 0, 0), pl, [(2.14, 1.0), (2.52, 0.95), (2.64, 0.87)], "kamien_ciemny", os=os)
+            p.warstwy("Inkrustacja", (0, 0, 0), pl, [(2.6, 0.84), (2.86, 0.81)], "turkus", "zwykly", os=os)
+            p.warstwy("Plyta stopien", (0, 0, 0), pl, [(2.8, 0.7), (3.06, 0.65), (3.14, 0.57)], "kamien_jasny", os=os)
+            p.warstwy("Plyta szczyt", (0, 0, 0), pl, [(3.12, 0.42), (3.32, 0.38), (3.38, 0.31)], "kamien_ciemny", os=os)
+            rysa(p, [lu(v, zn) for v in ((1.35, 2.62, 0.02), (1.42, 2.4, -0.25), (1.68, 2.3, -0.3), (1.72, 2.14, -0.62))], "zar", 0.08, "swiecacy")
     _glowa(p)
-    # łapki: lewa przednia na ziemi, prawa przednia oparta na kuli
     for s, zn in STRONY:
-        for n, a, b, c in (("P", (0.9, 1.25, 1.0), (1.75, 1.5, 1.55), (1.95, 0.22, 2.0)),
-                           ("S", (1.1, 1.2, 0.0), (2.0, 1.45, 0.05), (2.3, 0.22, 0.15)),
-                           ("T", (1.0, 1.2, -1.1), (1.85, 1.4, -1.6), (2.1, 0.22, -2.05))):
-            if n == "P" and s == "P":
-                b, c = (1.25, 2.35, 1.35), (1.55, 3.0, 1.55)
+        for n, a, b, c in (("P", (0.9, 1.25, 1.0), (1.75, 1.5, 1.55), (1.95, 0.0, 2.0)),
+                           ("S", (1.1, 1.2, 0.0), (2.05, 1.5, 0.05), (2.35, 0.0, 0.15)),
+                           ("T", (1.0, 1.2, -1.1), (1.9, 1.45, -1.6), (2.15, 0.0, -2.05))):
+            if n == "P" and s == "P":                            # prawa przednia oparta na kuli
+                b, c = (1.2, 2.45, 1.35), (1.75, 3.0, 1.75)
             with p.model("Noga" + n + s):
-                p.rura("Noga", [lu(a, zn), lu(b, zn), lu(c, zn)], [0.26, 0.24, 0.2], "cialo_jasne", segm=8, gest=2)
-                p.kula("Stopa", lu((c[0], c[1], c[2] + 0.06), zn), (0.56, 0.44, 0.66), "zloto", "matowy", segm=10)
+                belka(p, "Udo", lu(a, zn), lu(b, zn), 0.4, 0.5, "bazalt")
+                belka(p, "Golen", lu((b[0], b[1] + (0.1 if c[1] < 1 else -0.1), b[2]), zn), lu(c, zn), 0.56, 0.22, "kamien_ciemny")
+                blok(p, "Kolano", lu(b, zn), (0.5, 0.42, 0.56), "kamien_jasny", rot=(0, zn * 25, zn * 20), f=0.07)
     with p.model("Kula"):
-        p.el("Kula piasku", KULA, "piasek", segm=20)
-        for az, w, d in ((10, 25, 0.9), (60, -20, 0.8), (-50, -10, 1.0), (120, 30, 0.85), (200, 0, 1.0), (0, 80, 0.9), (20, -38, 0.7)):
-            pt, rot = na_el(KULA, az, w, -0.05)
-            p.kula("Grudka", pt, (d, d * 0.8, 0.26), "piasek_ciemny", rot=rot, segm=8)
-        for az, w, kol, r in ((28, 2, "roz", 0.42), (-28, 38, "turkus_jasny", 0.34), (72, 40, "krem", 0.3), (-62, 8, "roz", 0.3)):
-            _kwiat(p, KULA, az, w, r, kol)
+        p.el("Kula piaskowca", KULA, "kula", segm=12)
+        for i, (az, w, sz, wy, kol) in enumerate(((8, 20, 1.15, 0.75, "kamien"), (52, -8, 0.8, 0.9, "kamien_ciemny"), (-42, 2, 0.85, 1.05, "kamien"), (28, 58, 0.95, 0.7, "kamien"),
+                                                  (-38, 46, 0.8, 0.65, "kamien_ciemny"), (12, -32, 0.95, 0.6, "kamien"), (-88, 16, 1.0, 0.8, "kamien_ciemny"), (-60, -34, 0.8, 0.6, "kamien_jasny"),
+                                                  (-140, 8, 1.1, 0.9, "kamien"), (160, 35, 0.9, 0.9, "kamien_jasny"))):
+            pt, rot = na_el(KULA, az, w, -0.04)
+            blok(p, "Odlamek", pt, (sz, wy, 0.42), kol, rot=(rot[0], rot[1], 37 * i % 60 - 30), f=0.08)
+        pt, rot = na_el(KULA, 8, 20, 0.17)
+        romb(p, "Odlamek znak", pt, 0.36, rot=rot)
+        pt, rot = na_el(KULA, -42, 2, 0.16)
+        blok(p, "Odlamek listwa", pt, (0.62, 0.16, 0.12), "zloto", rot=(rot[0], rot[1], 22), f=0.03, mat="zwykly")
+        rysa(p, [na_el(KULA, a, w, 0.0)[0] for a, w in ((-16, 34), (-20, 14), (-8, 2), (-18, -14), (-8, -28))], "zar", 0.07, "swiecacy")
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Cialo", (0, 2.0, 1.4))
     p.zaczep_w("KulaAttachment", "Kula", KULA[0])
     return p
 
 
-def _kwiat(p, el, az, w, r, kolor):
-    import math
-    pt, rot = na_el(el, az, w, 0.02)
-    with p.uklad(pos=pt, obrot=rot):
-        for i in range(5):
-            a = 2 * math.pi * i / 5
-            p.kula("Platek", (math.sin(a) * r * 0.62, math.cos(a) * r * 0.62, 0.04), (r * 0.85, r * 1.05, 0.2), kolor,
-                   rot=(0, 0, -math.degrees(a)), segm=6)
-        p.kula("Platek srodek", (0, 0, 0.1), (r * 0.7, r * 0.7, 0.26), "zloto", segm=8)
-
-
 def _glowa(p):
-    el = ((0, 1.6, 1.85), (2.3, 1.9, 1.7))
     with p.model("Glowa"):
-        p.el("Glowa", el, "cialo", segm=18)
-        p.oczy(el, 30, 15, 0.43, "karmel_jasny", brew="zloto", brew_kat=17, brew_wys=0.95)
-        # łopatka jak u prawdziwego skarabeusza: pięć zaokrąglonych zębów pod buzią
-        for x, y, z, d in ((0, 0.78, 2.52, 0.56), (0.48, 0.86, 2.42, 0.5), (-0.48, 0.86, 2.42, 0.5), (0.88, 1.04, 2.16, 0.42), (-0.88, 1.04, 2.16, 0.42)):
-            p.miekki("Lopatka", (x, y, z), (d * 1.15, 0.34, 0.8), "cialo_jasne", rot=(14, x * 40, 0), kw=0.25, segm=3)
-        p.rura("Usmiech", [na_el(el, a, w, 0.02)[0] for a, w in ((-22, -13), (-8, -21), (8, -21), (22, -13))], 0.07, "krem", segm=6)
-        p.rura("Rog", [(0, 2.3, 2.2), (0, 2.85, 2.75), (0, 3.45, 2.75), (0, 3.7, 2.5)], [0.34, 0.28, 0.18, 0.08], "zloto", "zwykly", segm=10)
+        pylon(p, "Glowa", (0, 1.5, 2.1), (1.75, 1.2, 1.3), (1.5, 1.05), "bazalt")
+        blok(p, "Oczodol", (0, 1.66, 2.68), (1.45, 0.42, 0.2), "cien", f=0.0)
+        slepia(p, 0.45, 1.66, 2.8, 0.62)
+        brwi(p, 0.5, 2.02, 2.62, (1.05, 0.4, 0.8), "kamien_jasny")
+        for x, dl in ((0.0, 0.75), (0.45, 0.65), (-0.45, 0.65), (0.84, 0.5), (-0.84, 0.5)):      # zębata łopata pod pyskiem
+            belka(p, "Lopata", (x * 0.9, 1.12, 2.45), (x * 1.1, 0.86, 2.75 + dl * 0.6), 0.44, 0.2, "kamien", f=0.05)
+        belka(p, "Rog", (0, 1.9, 2.1), (0, 2.75, 2.85), 1.05, 0.8, "kamien_jasny", f=0.1)
+        belka(p, "Rog obrecz", (0, 2.6, 2.74), (0, 2.78, 2.87), 0.94, 0.9, "zloto", f=0.05, mat="zwykly")
+        belka(p, "Rog", (0, 2.7, 2.83), (0, 3.4, 3.12), 0.74, 0.52, "kamien_jasny", f=0.08)
+        belka(p, "Rog szpic", (0, 3.3, 3.14), (0, 4.15, 2.82), 0.52, 0.12, "kamien_jasny", f=0.03)
     for s, zn in STRONY:
         with p.model("Czulek" + s):
-            k = lu((1.5, 3.25, 2.35), zn)
-            p.rura("Czulek", [lu((0.6, 2.2, 1.95), zn), lu((0.95, 3.0, 2.1), zn), k], 0.09, "cialo_jasne", segm=6)
-            p.kula("Czulek kulka", k, (0.5, 0.5, 0.5), "turkus_jasny", "zwykly", segm=12)
+            belka(p, "Czulek", lu((0.62, 2.05, 2.1), zn), lu((1.15, 2.75, 2.5), zn), 0.16, 0.12, "kamien_ciemny", f=0.0)
+            blok(p, "Czulek koniec", lu((1.22, 2.85, 2.55), zn), (0.3, 0.42, 0.3), "turkus", rot=(20, 0, zn * -35), f=0.05, mat="zwykly")
