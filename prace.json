@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T19:35:41+01:00",
+ "aktualizacja": "2026-12-16T19:37:22+01:00",
  "prace": [
   {
    "id": "d292-swiat",
@@ -54,21 +54,6 @@
     "swiat/bagno_pas_gra/silnik",
     "swiat/dzungla_pas_gra/silnik",
     "swiat/przejscie_gry"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "d292-walka-wyglad",
-   "tytul": "Walka: wyglad ekranu",
-   "stan": "w_toku",
-   "etap": "proba Play 2",
-   "start": "2026-12-16T18:34:12+01:00",
-   "koniec_szacowany": "2026-12-16T20:08:19+01:00",
-   "aktualizacja": "2026-12-16T19:33:19+01:00",
-   "obszary": [
-    "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
-    "swiat/test_walki2/zrodla/*Klucz*"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
