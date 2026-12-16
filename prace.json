@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T10:17:35+01:00",
+ "aktualizacja": "2026-12-16T10:19:20+01:00",
  "prace": [
   {
    "id": "d285-dane",
@@ -34,6 +34,29 @@
     "src/client/WyklucieCandy.luau",
     "src/shared/SkillTreeData.luau",
     "studio:PetyProba"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "d287-auto-walka",
+   "tytul": "Auto-walka D-287: seria z drzewka, przepustka, przycisk AUTO",
+   "stan": "w_toku",
+   "start": "2026-12-16T10:19:20+01:00",
+   "koniec_szacowany": "2026-12-16T14:19:20+01:00",
+   "aktualizacja": "2026-12-16T10:19:20+01:00",
+   "obszary": [
+    "swiat/las_potwory/zrodla/**",
+    "swiat/test_walki2/zrodla/SerwerWalki2.server.luau",
+    "swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau",
+    "src/shared/SkillTreeData.luau",
+    "src/server/SkillTree.server.luau",
+    "src/client/SkillTreeClient.client.luau",
+    "src/shared/SklepRobuxDane.luau",
+    "src/client/AutoWalka*",
+    "studio:LasPasGra",
+    "studio:BagnoPasGra",
+    "studio:DzunglaPasGra"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
