@@ -2552,3 +2552,18 @@ Gra: bc
 Szczegóły: [[Auto-walka (D-287)]]. Zdanie agenta (D-114): (c) na start, (b) później — przy 9 999 seria praktycznie nigdy nie stanie z tego powodu, a pełny plecak to naturalny powód powrotu do miasta (kuźnia, sprzedaż). (c) to jedna liczba w ustawieniach kuźni, (b) wymaga okna i zasad. Zmienię zdanie, jeśli testerzy wolą długie serie bez powrotów.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Okej” — wariant (c), limit 99 sztuk jednego składnika.
 Rozstrzyga: D-291
+
+## 238. Paweł, Karol: poziomy przedmiotów Pustyni — 31–40 czy 46–60?
+- Przedmioty krain idą co 10 poziomów: Bagno 11–20, Dżungla 21–30. Wg tego wzoru Pustynia ma 31 / 33 / 35 / 38 / 40.
+- Plan krainy podał 46 / 50 / 55 / 60, czyli według poziomów potworów (45–65).
+- (a) 31–40, dalej wzór katalogu; (b) 46–60, przedmioty równo z potworami — wtedy trzeba przeliczyć Bagno i Dżunglę.
+Gra: bc
+
+Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zdanie agenta (D-114): (a), bo kuźnia, premie setów i ceny liczą się dziś od tych poziomów, a w Dżungli przedmioty też są poniżej potworów (21–30 przy 26–45). Unique mają Lv 30 — przy (a) legenda Pustyni (Lv 40) ma wyższy poziom niż Unique; do sprawdzenia przy D-280. Zmienię zdanie, jeśli kalkulator pokaże, że gracz na 55 z przedmiotami Lv 40 nie wygrywa w Cactus Canyon.
+
+## 239. Paweł: biżuteria Pustyni — własne 11 sztuk?
+- Dziś 33 sztuki są wspólne dla krain, a kraina zmienia tylko liczby (D-281).
+- (a) 11 nowych sztuk (4C / 3R / 2E / 1L / 1U), wypadają tylko przy rzucie Pustyni; (b) Pustynia jako czwarta kraina dla tych samych 33 sztuk; (c) 3 sztuki z planu krainy.
+Gra: bc
+
+Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]] (punkt 3). Zdanie agenta (D-114): (a) — tylko ikony, jeden arkusz, a nowa kolumna w kolekcji to cel na nową krainę. Zmiana w serwerze: pula sztuk zależy od krainy rzutu. Zmienię zdanie, jeśli łączenie do +5 okaże się już dziś za wolne — więcej sztuk je spowalnia.

@@ -214,6 +214,8 @@ Liczby przed budową sprawdzi kalkulator, tak jak przy Dżungli: `przeciwnicy.py
 
 ## 4. Przedmioty krainy (kuźnia, D-214)
 
+> [!note] Pełne sety (5 na klasę), biżuteria Pustyni i nowe Unique: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]] (16.12.2026) — porządkuje nazwy z tego punktu.
+
 Wzór Dżungli: na klasę trzy zwykłe bronie i jedna epicka, do tego tarcze Wojownika, legendy na szczycie puli i zbroje. Nazwy są w zabawnym tonie, jak „Kij do Selfie” czy „Maczeta Turysty” w Dżungli. Ikony 2D powstaną jednym arkuszem z Higgsfield (jeden wariant), a modele 3D metodą `modele-z-ikon`.
 
 ### Bronie

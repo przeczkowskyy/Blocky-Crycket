@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Pawła (propozycja: sety, biżuteria i Unique Pustyni)
+- **Paweł (czat):** „zaproponuj sety przedmiotów dla pustyni dla 3 klas z takim rozłożeniem jak dla poprzednich, biżuterię na ten biom, po jednym dodatkowym Unique dla każdej klasy”.
+- **Propozycja (nic nie zbudowane):** 15 setów Pustyni (na klasę 2 Common, Rare, Epic, Legendary; Lv 31/33/35/38/40) z tarczami Wojownika, 11 sztuk biżuterii Pustyni (4C/3R/2E/1L/1U), 3 nowe Unique bez krainy (Samuraj Kwitnącej Wiśni, Strzelec Feniksa, Wielki Kotdini).
+- **Notatki:** [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]] (nowa), [[Pustynia — plan krainy (propozycja)]] (odnośnik w punkcie 4), [[Pytania otwarte]] 238–239, [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: kuźnia bez LIKELY, UPGRADE biżuterii u maga, miganie okien)
 - **Karol (uwagi z gry, D-292):** „Absolutnie nie pokazuj Likely itemu”; pigułki szans w jednym wierszu, bez podpisu UNIQUE, mniejsza czcionka; ulepszanie pierścieni i biżuterii u maga, w takim samym oknie jak u kowala; okna migają przy zmianie zakładki.
 - **W grze (Studio, bez publikacji):** kuźnia bez podglądu przedmiotu, został jeden napis o wsadzie. Pięć pigułek (z Unique) w jednym rzędzie, same procenty. Okno maga ma zakładki ENCHANT | JEWELRY | UPGRADE, a UPGRADE to ten sam moduł co u kowala: koło ocen F–SSS, koszt rolki Las 15 / Bagno 40 / Dżungla 75 Rybek, tylko przy magu, opłata przed zapisem. Strona UPGRADE przerysowuje się tylko po zmianie, a zakładki maga najpierw wczytują dane, potem podmieniają widok.
