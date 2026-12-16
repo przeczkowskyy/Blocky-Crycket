@@ -388,4 +388,23 @@ return {
 	las_legenda_straznik_klata = "rbxassetid://100876678469172", -- Grove Guardian Plate
 	las_legenda_straznik_pas = "rbxassetid://137774836443456", -- Grove Guardian Belt
 	las_legenda_straznik_rekawice = "rbxassetid://104246039254686", -- Grove Guardian Gauntlets
+	-- 16.12.2026 (D-285, agent Karola): epiki Lasu „Leśny Troll” (Wojownik), „Cierniowy Wilk” (Zwiadowca), „Leśny Szlam” (Mag) — rejestr swiat/postacie/sety_las_ikony.json
+	las_epik_szlam = "rbxassetid://88969828072200", -- Slime Staff
+	las_epik_szlam_buty = "rbxassetid://133482819885332", -- Slime Sorcerer Boots
+	las_epik_szlam_helm = "rbxassetid://100230541970663", -- Slime Sorcerer Hat
+	las_epik_szlam_klata = "rbxassetid://99226800865687", -- Slime Sorcerer Robes
+	las_epik_szlam_pas = "rbxassetid://133709970109986", -- Slime Sorcerer Sash
+	las_epik_szlam_rekawice = "rbxassetid://104417144180321", -- Slime Sorcerer Mittens
+	las_epik_troll = "rbxassetid://135471481149977", -- Troll Stone Cleaver
+	las_epik_troll_buty = "rbxassetid://97921916460355", -- Forest Troll Boots
+	las_epik_troll_helm = "rbxassetid://83880502573395", -- Forest Troll Skull
+	las_epik_troll_klata = "rbxassetid://132643904071254", -- Forest Troll Armor
+	las_epik_troll_pas = "rbxassetid://88343966791853", -- Forest Troll Belt
+	las_epik_troll_rekawice = "rbxassetid://126169443109075", -- Forest Troll Gloves
+	las_epik_wilk = "rbxassetid://96064914017522", -- Thornbow
+	las_epik_wilk_buty = "rbxassetid://72513849338062", -- Thorn Wolf Boots
+	las_epik_wilk_helm = "rbxassetid://103459119379318", -- Thorn Wolf Hood
+	las_epik_wilk_klata = "rbxassetid://135465559868317", -- Thorn Wolf Garb
+	las_epik_wilk_pas = "rbxassetid://123749294604944", -- Thorn Wolf Belt
+	las_epik_wilk_rekawice = "rbxassetid://132726463710950", -- Thorn Wolf Paws
 }

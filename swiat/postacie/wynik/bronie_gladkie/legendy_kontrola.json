@@ -243,5 +243,110 @@
    "orbita_bryla": "Kepka mala (Head)",
    "orbita_klatka": 8
   }
+ },
+ "las_epik_troll": {
+  "chod": {
+   "odstep": 0.188,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.653,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.188,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 15
+  },
+  "idle_miecz": {
+   "odstep": 0.119,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 0,
+   "ziemia": 0.438,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.119,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 0
+  },
+  "atak": {
+   "odstep": 0.091,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.679,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.091,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  }
+ },
+ "las_epik_wilk": {
+  "idle_luk": {
+   "odstep": 0.052,
+   "bryla": "Was L0 (Head)",
+   "klatka": 40,
+   "ziemia": 0.519,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": 0.052,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 40
+  },
+  "chod_luk": {
+   "odstep": 0.066,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 19,
+   "ziemia": 0.531,
+   "klatka_ziemi": 8,
+   "czysto": true,
+   "orbita_odstep": 0.066,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 19
+  },
+  "atak_luk": {
+   "odstep": 0.017,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 27,
+   "ziemia": 0.531,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": 0.017,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 27
+  }
+ },
+ "las_epik_szlam": {
+  "idle": {
+   "odstep": 0.273,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.065,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.273,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  },
+  "chod": {
+   "odstep": 0.277,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.012,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.277,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 15
+  },
+  "atak": {
+   "odstep": 0.23,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 13,
+   "ziemia": 0.065,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.23,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 13
+  }
  }
 }

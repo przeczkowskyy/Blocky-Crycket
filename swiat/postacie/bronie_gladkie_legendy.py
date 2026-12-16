@@ -1068,8 +1068,8 @@ def plansza(id_, kontr, tr):
         "chwyt: %s, obrót %s%s" % (zaczep_, tuple(round(v, 1) for v in rot),
                                   " (własne pochylenie)" if id_ in POCHYLENIE else " (rodzajowy)"),
         "świecące (Neon): " + swiec_ + ((" · krążące: " + ", ".join(kraz)) if kraz else ""),
-        "zaczepy: " + ", ".join(ef["zaczepy"]) + " · atrybuty: Rzadkosc=legendary, KolorEfektu=#%s, KolorEfektu2=#%s" % (
-            ef["kolor_efektu"], ef["kolor_efektu2"]),
+        "zaczepy: " + ", ".join(ef["zaczepy"]) + " · atrybuty: Rzadkosc=%s, KolorEfektu=#%s, KolorEfektu2=#%s" % (
+            ef.get("rzadkosc", "legendary"), ef["kolor_efektu"], ef["kolor_efektu2"]),
         "efekty: %s · budżet: własna broń w spoczynku %d cz./s, w ruchu do %d; u innych połowa, bez PointLight; niska "
         "jakość — same Swiec_" % (ef["efekty"], ef["budzet_czasteczek"]["wlasna_spoczynek"],
                                    ef["budzet_czasteczek"]["wlasna_ruch_max"]),

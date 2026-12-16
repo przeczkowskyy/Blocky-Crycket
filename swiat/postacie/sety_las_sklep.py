@@ -31,13 +31,22 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 ZESTAWY = ("las_legenda_straznik",)                 # pilot; reszta serii po akceptacji
+ZESTAWY += ("las_epik_troll", "las_epik_wilk", "las_epik_szlam")             # epiki Lasu (16.12)
 RZADKOSC = {"las_legenda": ("legendary", 1.25, 2.3, 10), "las_epik": ("epic", 1.15, 1.5, 8)}
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
 SETY_EN = {"las_legenda_straznik": "Grove Guardian"}
+SETY_EN.update({"las_epik_troll": "Forest Troll", "las_epik_wilk": "Thorn Wolf", "las_epik_szlam": "Slime Sorcerer"})
 # broń setu: (nazwa PL, nazwa EN, poziom, cena, baza, krok) — „bron” w jednostkach katalogu (DMG)
 BRONIE = {"las_legenda_straznik": ("Ostrze Serca Gaju", "Heartwood Blade", 10, 850, {"bron": 20, "Strength": 3},
                                    {"bron": 5, "Strength": 1})}
+# epiki Lasu (Lv 8): broń = Rare klasy (DMG 15 i cecha), cena × 600/650 (do 50) — notatka o setach, reguła liczb
+BRONIE.update({
+    "las_epik_troll": ("Kamienny Tasak Trolla", "Troll Stone Cleaver", 8, 600, {"bron": 15, "Strength": 2},
+                       {"bron": 5, "Strength": 1}),
+    "las_epik_wilk": ("Cierniowy Łuk", "Thornbow", 8, 500, {"bron": 15, "Luck": 2}, {"bron": 5, "Luck": 1}),
+    "las_epik_szlam": ("Kostur Szlamu", "Slime Staff", 8, 650, {"bron": 15, "Intelligence": 3},
+                       {"bron": 5, "Intelligence": 1})})
 PULA = "Las, Lv 1-10"
 REJESTR = os.path.join(TU, "sety_las_ikony.json")
 IKONY_ZBROI = os.path.join(REPO, "assets", "processed", "ZbrojeIkony")
@@ -63,6 +72,13 @@ def stopien_lasu():
     for p in d["przedmioty"]:
         if p.get("stopien") == "las" and p.get("kategoria") == "Armor" and p.get("cena") is not None:
             w.setdefault((p["klasa"], p["slot"]), (p["baza"], p["krok"], p["cena"]))
+    # Mag nie ma w stopniu Lasu rękawic i butów — jak w zbroje_gladkie_sklep.py: jak klasy zbrojne, rękawice z Inteligencją
+    zamiana = lambda d: {("Intelligence" if k == "Strength" else k): v for k, v in d.items()}  # noqa: E731
+    if ("mag", "Gloves") not in w and ("zwiadowca", "Gloves") in w:
+        b, k, c = w[("zwiadowca", "Gloves")]
+        w[("mag", "Gloves")] = (zamiana(b), zamiana(k), c)
+    if ("mag", "Boots") not in w and ("zwiadowca", "Boots") in w:
+        w[("mag", "Boots")] = w[("zwiadowca", "Boots")]
     return w
 
 

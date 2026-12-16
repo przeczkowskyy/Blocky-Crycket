@@ -34,5 +34,18 @@
  "las_legenda_straznik": {
   "las_legenda_straznik": 3622,
   "Swiec_Szmaragd": 504
+ },
+ "las_epik_troll": {
+  "las_epik_troll": 3212,
+  "Swiec_Ametyst": 16
+ },
+ "las_epik_wilk": {
+  "las_epik_wilk": 3552,
+  "Swiec_Ametyst": 336,
+  "Cieciwa": 144
+ },
+ "las_epik_szlam": {
+  "las_epik_szlam": 2780,
+  "Swiec_Ametyst": 1504
  }
 }

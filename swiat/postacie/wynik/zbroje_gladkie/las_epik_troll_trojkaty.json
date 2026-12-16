@@ -1,0 +1,22 @@
+{
+ "las_epik_troll_helm": {
+  "Helm": 6928,
+  "Swiec_Ametyst": 16
+ },
+ "las_epik_troll_klata": {
+  "Klata": 3584,
+  "Swiec_Ametyst": 16,
+  "Naramiennik": 696
+ },
+ "las_epik_troll_rekawice": {
+  "Rekawica": 1572
+ },
+ "las_epik_troll_pas": {
+  "Pas": 2372,
+  "Swiec_Ametyst": 16
+ },
+ "las_epik_troll_buty": {
+  "But_Golen": 1968,
+  "But_Stopa": 700
+ }
+}

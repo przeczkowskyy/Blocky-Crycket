@@ -3076,5 +3076,77 @@
         0
       ]
     }
+  },
+  "las_epik_troll": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/las_epik_troll.glb",
+    "sha256": "3702152cd34e97827969871171bf6ec1d62bb197a253a85f3094fdf1b78bddd4",
+    "czas": "2026-12-16 15:18",
+    "operacja": "ed786485-2ed2-40fb-a236-dc2855f57a65",
+    "asset": "119020745171813",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/las_epik_troll",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0085,
+        -0.8785,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "las_epik_wilk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/las_epik_wilk.glb",
+    "sha256": "23b25ce02ad34322b3db2d1d982b36bab486f2f4ec3aec0fd61fb96ecd3485f3",
+    "czas": "2026-12-16 15:18",
+    "operacja": "f8d16945-0dfc-433f-9e1e-7c1d0e2e0dff",
+    "asset": "128666562881101",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/las_epik_wilk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0045,
+        -0.0275,
+        -0.0655
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "las_epik_szlam": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/las_epik_szlam.glb",
+    "sha256": "53612123247996931d2339a275bbaf29437d7d4b6194acf64123d2ba44714675",
+    "czas": "2026-12-16 15:18",
+    "operacja": "8e62dc8f-2c44-4dd5-8042-aef6df916e90",
+    "asset": "70642391715267",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/las_epik_szlam",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0865,
+        -0.197,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }

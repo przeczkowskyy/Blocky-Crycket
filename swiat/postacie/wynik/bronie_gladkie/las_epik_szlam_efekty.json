@@ -1,0 +1,81 @@
+{
+ "id": "las_epik_szlam",
+ "nazwa": "Kostur Szlamu",
+ "set": "Leśny Szlam",
+ "klasa": "mag",
+ "rzadkosc": "epic",
+ "kolor_efektu": "C27BFF",
+ "kolor_efektu2": "EBD2FF",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -0.0866,
+    1.1031,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek kuli szlamu"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    -0.0866,
+    1.1031,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "fioletowe iskry wokół kuli (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.0866,
+    0.6031,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi (zapas)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    -0.0866,
+    1.4031,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Ametyst": {
+   "neon": "C27BFF",
+   "puls": 0.6
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

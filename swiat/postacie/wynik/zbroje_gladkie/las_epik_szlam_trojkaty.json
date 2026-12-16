@@ -1,0 +1,24 @@
+{
+ "las_epik_szlam_helm": {
+  "Helm": 4056,
+  "Swiec_Ametyst": 16
+ },
+ "las_epik_szlam_klata": {
+  "Szata": 3576,
+  "Swiec_Ametyst": 16,
+  "Szata_Dol": 1104,
+  "Rekaw": 648,
+  "Rekaw_Gora": 504
+ },
+ "las_epik_szlam_rekawice": {
+  "Rekawica": 1080
+ },
+ "las_epik_szlam_pas": {
+  "Pas": 1744,
+  "Swiec_Ametyst": 100
+ },
+ "las_epik_szlam_buty": {
+  "But_Golen": 2664,
+  "But_Stopa": 844
+ }
+}

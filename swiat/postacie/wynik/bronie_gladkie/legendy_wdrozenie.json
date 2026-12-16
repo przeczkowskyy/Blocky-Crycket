@@ -574,5 +574,249 @@
   "efekty": "aura,puls,smuga,krytyk",
   "kolor_efektu": "5CFFA8",
   "plansza": "swiat/postacie/wynik/bronie_gladkie/las_legenda_straznik_plansza.jpg"
+ },
+ "las_epik_troll": {
+  "nazwa": "Kamienny Tasak Trolla (Leśny Troll, epik Lasu)",
+  "klasa": "wojownik",
+  "rzadkosc": "legendary",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/las_epik_troll.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/las_epik_troll_efekty.json",
+  "siatki": {
+   "las_epik_troll": 3212,
+   "Swiec_Ametyst": 16
+  },
+  "trojkaty": {
+   "czesc_stala": 3228,
+   "krazace": 0,
+   "razem": 3228
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "pochylenie": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.188,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.653,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.188,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "idle_miecz": {
+    "odstep": 0.119,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.438,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.119,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.091,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.679,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.091,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   }
+  },
+  "efekty": "puls,smuga",
+  "kolor_efektu": "C27BFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/las_epik_troll_plansza.jpg"
+ },
+ "las_epik_wilk": {
+  "nazwa": "Cierniowy Łuk (Cierniowy Wilk, epik Lasu)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "legendary",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/las_epik_wilk.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/las_epik_wilk_efekty.json",
+  "siatki": {
+   "las_epik_wilk": 3552,
+   "Swiec_Ametyst": 336,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 4032,
+   "krazace": 0,
+   "razem": 4032
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.013,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.7439,
+     -0.2951
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.7096,
+     -0.2951
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     0.0172,
+     -0.2951
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.052,
+    "bryla": "Was L0 (Head)",
+    "klatka": 40,
+    "ziemia": 0.519,
+    "klatka_ziemi": 30,
+    "czysto": true,
+    "orbita_odstep": 0.052,
+    "orbita_bryla": "Was L0 (Head)",
+    "orbita_klatka": 40
+   },
+   "chod_luk": {
+    "odstep": 0.066,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 19,
+    "ziemia": 0.531,
+    "klatka_ziemi": 8,
+    "czysto": true,
+    "orbita_odstep": 0.066,
+    "orbita_bryla": "Futro biodra (LowerTorso)",
+    "orbita_klatka": 19
+   },
+   "atak_luk": {
+    "odstep": 0.017,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 27,
+    "ziemia": 0.531,
+    "klatka_ziemi": 28,
+    "czysto": true,
+    "orbita_odstep": 0.017,
+    "orbita_bryla": "Futro biodra (LowerTorso)",
+    "orbita_klatka": 27
+   }
+  },
+  "efekty": "puls,smuga",
+  "kolor_efektu": "C27BFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/las_epik_wilk_plansza.jpg"
+ },
+ "las_epik_szlam": {
+  "nazwa": "Kostur Szlamu (Leśny Szlam, epik Lasu)",
+  "klasa": "mag",
+  "rzadkosc": "legendary",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/las_epik_szlam.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/las_epik_szlam_efekty.json",
+  "siatki": {
+   "las_epik_szlam": 2780,
+   "Swiec_Ametyst": 1504
+  },
+  "trojkaty": {
+   "czesc_stala": 4284,
+   "krazace": 0,
+   "razem": 4284
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.273,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.065,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.273,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   },
+   "chod": {
+    "odstep": 0.277,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.012,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.277,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "atak": {
+    "odstep": 0.23,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 13,
+    "ziemia": 0.065,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.23,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 13
+   }
+  },
+  "efekty": "puls,aura",
+  "kolor_efektu": "C27BFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/las_epik_szlam_plansza.jpg"
  }
 }

@@ -1,0 +1,25 @@
+{
+ "id": "las_epik_troll_klata",
+ "nazwa": "Zbroja Leśnego Trolla",
+ "set": "Leśny Troll",
+ "klasa": "wojownik",
+ "rzadkosc": "epic",
+ "kolor_efektu": "C27BFF",
+ "kolor_efektu2": "EBD2FF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.38,
+    0.95
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Ametyst": {
+   "neon": "C27BFF",
+   "puls": 0.5
+  }
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "id": "las_epik_wilk",
+ "nazwa": "Cierniowy Łuk",
+ "set": "Cierniowy Wilk",
+ "klasa": "zwiadowca",
+ "rzadkosc": "epic",
+ "kolor_efektu": "C27BFF",
+ "kolor_efektu2": "EBD2FF",
+ "efekty": "puls,smuga",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.7496,
+    -0.2389
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górna owijka (świeci)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.7496,
+    -0.2389
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górna owijka"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.7439,
+    -0.2951
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.7096,
+    -0.2951
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0172,
+    -0.2951
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Swiec_Ametyst": {
+   "neon": "C27BFF",
+   "puls": 0.6
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.013,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.7439,
+    -0.2951
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.7096,
+    -0.2951
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    0.0172,
+    -0.2951
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+ }
+}

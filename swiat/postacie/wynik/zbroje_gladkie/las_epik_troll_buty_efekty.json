@@ -1,0 +1,27 @@
+{
+ "id": "las_epik_troll_buty",
+ "nazwa": "Buty Leśnego Trolla",
+ "set": "Leśny Troll",
+ "klasa": "wojownik",
+ "rzadkosc": "epic",
+ "kolor_efektu": "C27BFF",
+ "kolor_efektu2": "EBD2FF",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

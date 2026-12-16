@@ -16,9 +16,9 @@ Nazwy w grze po angielsku (gra jest po angielsku), w danych po polsku. Motywy z 
 
 | Kraina | Klasa | Rzadkość | Poziom | Set (PL / EN) | Broń (PL / EN) | Motyw |
 |---|---|---|---|---|---|---|
-| Las | Wojownik | epicki | 8 | Zbroja Leśnego Trolla / Forest Troll Armor | Kamienny Tasak Trolla / Troll Stone Cleaver | czaszka trolla z kłami, kamienne płyty na futrze; fioletowy akcent |
-| Las | Zwiadowca | epicki | 8 | Strój Cierniowego Wilka / Thorn Wolf Garb | Cierniowy Łuk / Thornbow | kaptur z wilczym łbem, ciernie, futro; fioletowy akcent |
-| Las | Mag | epicki | 8 | Szaty Leśnego Szlamu / Slime Sorcerer Robes | Kostur Szlamu / Slime Staff | galaretowy kapelusz z bąbelkami, kula szlamu z buźką |
+| Las | Wojownik | epicki | 8 | **Zbroja Leśnego Trolla / Forest Troll Armor** (3D 16.12) | Kamienny Tasak Trolla / Troll Stone Cleaver | czaszka trolla z kłami, kamienne płyty na futrze; fioletowy akcent |
+| Las | Zwiadowca | epicki | 8 | **Strój Cierniowego Wilka / Thorn Wolf Garb** (3D 16.12) | Cierniowy Łuk / Thornbow | kaptur z wilczym łbem, ciernie, futro; fioletowy akcent |
+| Las | Mag | epicki | 8 | **Szaty Leśnego Szlamu / Slime Sorcerer Robes** (3D 16.12) | Kostur Szlamu / Slime Staff | galaretowy kapelusz z bąbelkami, kula szlamu z buźką |
 | Las | Wojownik | legendarny | 10 | **Pancerz Strażnika Gaju / Grove Guardian Plate** (pilot) | Ostrze Serca Gaju / Heartwood Blade | złote drewno, poroże z liśćmi, szmaragdowe serce i runy |
 | Las | Zwiadowca | legendarny | 10 | Strój Świetlistego Jelenia / Spirit Stag Garb | Łuk Świetlistego Jelenia / Spirit Stag Bow | biało-miętowy płaszcz z liści, złote poroże, łuk z poroża |
 | Las | Mag | legendarny | 10 | Insygnia Złotego Żołędzia / Golden Acorn Regalia | Berło Złotego Żołędzia / Golden Acorn Scepter | kapelusz-żołądź, zielona szata ze złotymi liśćmi dębu |
@@ -71,6 +71,33 @@ Dwa brakujące epickie sety Dżungli — teraz każda klasa ma w Dżungli jeden 
 - Złoty Jaguar: jadeitowy kaptur-głowa jaguara w ciemne cętki (pysk z kłami na czole, twarz odsłonięta), złota opaska z ozdobą i piórami; miętowa kamizelka ze złotym pektorałem i wisiorem, złote naramienniki w cętki; oliwkowe rękawice z jadeitowym mankietem z ćwiekami; skórzany pas z ćwiekami i złotą głową jaguara; złote buty w cętki z jadeitowym mankietem.
 - Kontrola 7 ras: pokrycie z zapasem, spoczynek czysto. Plansze: `swiat/postacie/wynik/zbroje_gladkie/dzungla_straznik_slonca_plansza.jpg`, `swiat/postacie/wynik/zbroje_gladkie/dzungla_zloty_jaguar_plansza.jpg`.
 - W Studio (bez publikacji): 10 modeli i 10 ikon w Roblox (Approved), wzory w `ReplicatedStorage/ZbrojeKota`, ikony w `Shared.IkonyPrzedmiotow`, kafelki w oknie Index (`ZbrojeGladkieIndeks`), premie setów (`PremieSetow`, oba sety dopisane na końcu rotacji drugiej statystyki — premie innych setów bez zmian), pula kuźni Dżungli (`DaneKuzni`, testy 23/23). Próba Play zbroi: oba zestawy na kocie w świecie (5 części, 11 siatek), walka i konsola bez błędów.
+
+## Epickie sety Lasu w 3D (16.12.2026)
+Trzy epickie sety Lasu (Lv 8) — każda klasa ma w Lesie jeden epicki set: zbroja z 5 części i broń klasy, z arkusza `assets/refs/przedmioty_las/las_epickie.jpg` metodą pilota (skill `modele-z-ikon`). Zbroje: `swiat/postacie/zbroje_gladkie_las_epickie.py`, bronie: `swiat/postacie/bronie_gladkie_las_epickie.py` (dopisują się do list legend, modułów legend nie zmieniają).
+
+| Część | Leśny Troll (Wojownik) | Cierniowy Wilk (Zwiadowca) | Leśny Szlam (Mag) |
+|---|---|---|---|
+| hełm | Czaszka Leśnego Trolla / Forest Troll Skull — ARM 2, CON 2 — 300 | Kaptur Cierniowego Wilka / Thorn Wolf Hood — ARM 2, DEX 3 — 300 | Kapelusz Leśnego Szlamu / Slime Sorcerer Hat — CON 2, INT 3 — 450 |
+| tułów | Zbroja Leśnego Trolla / Forest Troll Armor — ARM 5 — 500 | Strój Cierniowego Wilka / Thorn Wolf Garb — ARM 5 — 500 | Szaty Leśnego Szlamu / Slime Sorcerer Robes — ARM 6, CON 2 — 600 |
+| rękawice | Rękawice Leśnego Trolla / Forest Troll Gloves — STR 3 — 150 | Łapy Cierniowego Wilka / Thorn Wolf Paws — STR 3 — 150 | Rękawice Leśnego Szlamu / Slime Sorcerer Mittens — INT 3 — 150 |
+| pas | Pas Leśnego Trolla / Forest Troll Belt — CON 2 — 150 | Pas Cierniowego Wilka / Thorn Wolf Belt — CON 2 — 150 | Szarfa Leśnego Szlamu / Slime Sorcerer Sash — CON 2, STR 2 — 300 |
+| buty | Buty Leśnego Trolla / Forest Troll Boots — DEX 3 — 150 | Buty Cierniowego Wilka / Thorn Wolf Boots — DEX 3 — 150 | Buty Leśnego Szlamu / Slime Sorcerer Boots — DEX 3 — 150 |
+| broń | Kamienny Tasak Trolla / Troll Stone Cleaver — DMG 15, STR 2 — 600 | Cierniowy Łuk / Thornbow — DMG 15, LUCK 2 — 500 | Kostur Szlamu / Slime Staff — DMG 15, INT 3 — 650 |
+
+- Liczby z reguły katalogu (stopień Lasu × 1,15, cena × 1,5); broń jak Rare klasy w Lesie, cena × 600/650 (do 50). Rękawice i buty Maga liczone jak u klas zbrojnych (w stopniu Lasu Mag ich nie ma) — ta sama poprawka w `sety_las_sklep.py` co przy legendach.
+- Efekty skromniejsze niż u legend: mały świecący ametyst `C27BFF` (puls) na hełmie, klacie i pasie, pył przy butach, rękawice bez efektów; bronie — puls i smuga (tasak, łuk), puls i aura (kostur); w grze atrybut `Rzadkosc = epic`.
+- Leśny Troll: hełm-czaszka z rogami, kępkami mchu i ametystem w oprawie, futrzane klapy; klata z futra z kamiennymi płytami, rysami i skrzyżowanymi pasami; rękawice z kamiennymi kłykciami; pas z liny z zębem i ametystem; buty z futrzanym mankietem, fioletowym sznurowaniem i kamiennym czubkiem. Tasak z kamiennego ostrza z otworem, fioletowym owinięciem i ametystami w jelcu i głowicy.
+- Cierniowy Wilk: kaptur z wilczym łbem (kły, świecące oczy, ciernie), szare futro w kępkach z fioletowym zygzakiem, kolczasty naramiennik; łapy z fioletowymi owijkami i pazurami; pas z kłem i ametystem; futrzane buty z kolcami. Łuk z cierniowej gałęzi z liśćmi i zielonym owinięciem, fioletowa cięciwa (Beamy, napina się w ataku).
+- Leśny Szlam: galaretowy kapelusz z krzywym czubkiem, kroplami i bąbelkami; fioletowa szata ze złotymi brzegami, oblana szlamem z przodu i z tyłu; rękawice-łapki z bąbelkami; szarfa z węzłem i miksturą (świecący płyn); buty ze szlamu z fioletowymi zawijasami. Kostur z kulą szlamu z buźką, kroplami i świecącą spiralą.
+- Kontrola 7 ras: pokrycie z zapasem (+0,03, Szlam +0,07), spoczynek czysto, w ruchu do 0,23 studa (hełm i przedramię w skoku — jak u wszystkich hełmów). Chwyt w klipach klasy (odstęp od ciała chód / spoczynek / atak): tasak +0,19 / +0,12 / +0,09 (własne pochylenie), łuk +0,07 / +0,05 / +0,02, kostur +0,28 / +0,27 / +0,23.
+- Plansze: zbiorcza `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_las_epickie.jpg`, sety `swiat/postacie/wynik/zbroje_gladkie/las_epik_troll_plansza.jpg` (też `las_epik_wilk_plansza.jpg`, `las_epik_szlam_plansza.jpg`), bronie `swiat/postacie/wynik/bronie_gladkie/las_epik_troll_plansza.jpg` (też `wilk`, `szlam`). Raport w panelu r-20261216-152751-4204.
+
+**Stan implementacji (16.12, w Studio, gra niewydana):**
+- [x] 15 modeli zbroi, 3 bronie i 18 ikon w Roblox (Approved); wzory w `ReplicatedStorage/ZbrojeKota` i `ReplicatedStorage/BronieKlas`
+- [x] ikony w `Shared.IkonyPrzedmiotow`, statystyki w `IndeksPrzedmioty`, katalogi `zbroje_gladkie_las_sklep.json` i `bronie_las_legendy_sklep.json`
+- [x] pula kuźni Lasu (`DaneKuzni`, testy 23/23)
+- [x] próba Play: 3 zestawy na kocie w świecie (5 części, 14 / 14 / 17 siatek), walka i konsola bez błędów
+- [ ] kafelki zestawów w oknie Index (`ZbrojeGladkieIndeks`) i premie za komplet (`PremieSetow`) — razem dla wszystkich setów Lasu, gdy legendy Jelenia i Żołędzia będą gotowe
 
 ## Do decyzji
 - Akceptacja pilota (wygląd, nazwy, liczby) — potem reszta serii: 2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli (te dwie zrobione 16.12 po „tak lec” Karola — wygląd do oceny w grze).

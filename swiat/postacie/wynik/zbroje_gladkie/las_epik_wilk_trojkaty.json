@@ -1,0 +1,22 @@
+{
+ "las_epik_wilk_helm": {
+  "Helm": 5432,
+  "Swiec_Ametyst": 120
+ },
+ "las_epik_wilk_klata": {
+  "Klata": 3132,
+  "Swiec_Ametyst": 16,
+  "Naramiennik": 920
+ },
+ "las_epik_wilk_rekawice": {
+  "Rekawica": 1400
+ },
+ "las_epik_wilk_pas": {
+  "Pas": 1708,
+  "Swiec_Ametyst": 16
+ },
+ "las_epik_wilk_buty": {
+  "But_Golen": 1644,
+  "But_Stopa": 784
+ }
+}

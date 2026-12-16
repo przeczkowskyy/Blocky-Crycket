@@ -1,0 +1,15 @@
+{
+ "id": "r-20261216-152751-4204",
+ "tytul": "Las: 3 epickie sety w grze — Leśny Troll, Cierniowy Wilk, Leśny Szlam (zbroje i bronie)",
+ "opis_md": "**Trzy epickie sety Lasu (Lv 8) w grze — w Studio, gra niewydana.** Po „tak lec” Karola z 16.12: każdy set to zbroja z 5 części i broń klasy, zrobione z arkusza `las_epickie.jpg` tą samą metodą co Strażnik Gaju.\n\n- **Leśny Troll (Wojownik):** hełm-czaszka trolla z rogami, mchem i ametystem, futro, kamienne płyty na klacie, liny i ząb przy pasie, buty z kamiennym czubkiem. Broń: **Kamienny Tasak Trolla** (DMG 15, STR 2, cena 600).\n- **Cierniowy Wilk (Zwiadowca):** kaptur z wilczym łbem (kły, świecące oczy), szare futro z zygzakiem, pazury, buty z futra i kolcami. Broń: **Cierniowy Łuk** (DMG 15, LUCK 2, cena 500), fioletowa cięciwa napina się w ataku.\n- **Leśny Szlam (Mag):** galaretowy kapelusz z kroplami, fioletowa szata oblana szlamem, rękawice-łapki z bąbelkami, szarfa z miksturą. Broń: **Kostur Szlamu** (DMG 15, INT 3, cena 650): kula szlamu z buźką.\n- **Efekty skromniejsze niż u legend:** mały świecący ametyst na hełmie, klacie i pasie, pył przy butach. Bronie: puls i smuga, a kostur puls i aura. W grze mają rzadkość „epic”.\n- **Liczby według reguły z notatki:** części Lasu × 1,15, cena × 1,5. Hełm daje 2–3 punkty, klata ARM 5–6, ceny 150–600.\n- **Sprawdzone:**\n  - 7 ras kota: pancerz zakrywa wszędzie i nic nie przebija ciała w spoczynku.\n  - Chwyt broni w klipach klasy: wszędzie zostaje odstęp od ciała.\n  - Próba Play: wszystkie 3 zestawy na kocie w świecie, walka i konsola bez błędów.\n  - Kuźnia: testy 23/23.\n- **Nie zrobione:** kafelki tych setów w oknie Index i premie za komplet. Zrobimy je razem dla wszystkich setów Lasu, kiedy skończą się legendy Jelenia i Żołędzia.\n\nPlansze: 1) trzy zbroje na kocie, 2) bronie: ikona, model, kot w spoczynku i w ataku, 3) ikony w grze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T15:27:51+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

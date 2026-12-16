@@ -197,6 +197,584 @@
    "set_en": "Grove Guardian",
    "kraina": "las",
    "ikona_roblox": "rbxassetid://129540080502670"
+  },
+  {
+   "id": "las_epik_troll_helm",
+   "nazwa": "Czaszka Leśnego Trolla",
+   "opis": "zbroja gładka Leśny Troll (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 300,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_troll",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_troll_helm.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_troll_helm",
+   "nazwa_en": "Forest Troll Skull",
+   "rzadkosc": "epic",
+   "set": "Leśny Troll",
+   "set_en": "Forest Troll",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://83880502573395"
+  },
+  {
+   "id": "las_epik_troll_klata",
+   "nazwa": "Zbroja Leśnego Trolla",
+   "opis": "zbroja gładka Leśny Troll (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 500,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_troll",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_troll_klata.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_troll_klata",
+   "nazwa_en": "Forest Troll Armor",
+   "rzadkosc": "epic",
+   "set": "Leśny Troll",
+   "set_en": "Forest Troll",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://132643904071254"
+  },
+  {
+   "id": "las_epik_troll_rekawice",
+   "nazwa": "Rękawice Leśnego Trolla",
+   "opis": "zbroja gładka Leśny Troll (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 3
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_troll",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_troll_rekawice.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_troll_rekawice",
+   "nazwa_en": "Forest Troll Gloves",
+   "rzadkosc": "epic",
+   "set": "Leśny Troll",
+   "set_en": "Forest Troll",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://126169443109075"
+  },
+  {
+   "id": "las_epik_troll_pas",
+   "nazwa": "Pas Leśnego Trolla",
+   "opis": "zbroja gładka Leśny Troll (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_troll",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_troll_pas.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_troll_pas",
+   "nazwa_en": "Forest Troll Belt",
+   "rzadkosc": "epic",
+   "set": "Leśny Troll",
+   "set_en": "Forest Troll",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://88343966791853"
+  },
+  {
+   "id": "las_epik_troll_buty",
+   "nazwa": "Buty Leśnego Trolla",
+   "opis": "zbroja gładka Leśny Troll (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 3
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_troll",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_troll_buty.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_troll_buty",
+   "nazwa_en": "Forest Troll Boots",
+   "rzadkosc": "epic",
+   "set": "Leśny Troll",
+   "set_en": "Forest Troll",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://97921916460355"
+  },
+  {
+   "id": "las_epik_wilk_helm",
+   "nazwa": "Kaptur Cierniowego Wilka",
+   "opis": "zbroja gładka Cierniowy Wilk (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 300,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 2,
+    "Dexterity": 3
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_wilk",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_wilk_helm.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_wilk_helm",
+   "nazwa_en": "Thorn Wolf Hood",
+   "rzadkosc": "epic",
+   "set": "Cierniowy Wilk",
+   "set_en": "Thorn Wolf",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://103459119379318"
+  },
+  {
+   "id": "las_epik_wilk_klata",
+   "nazwa": "Strój Cierniowego Wilka",
+   "opis": "zbroja gładka Cierniowy Wilk (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 500,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_wilk",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_wilk_klata.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_wilk_klata",
+   "nazwa_en": "Thorn Wolf Garb",
+   "rzadkosc": "epic",
+   "set": "Cierniowy Wilk",
+   "set_en": "Thorn Wolf",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://135465559868317"
+  },
+  {
+   "id": "las_epik_wilk_rekawice",
+   "nazwa": "Łapy Cierniowego Wilka",
+   "opis": "zbroja gładka Cierniowy Wilk (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 3
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_wilk",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_wilk_rekawice.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_wilk_rekawice",
+   "nazwa_en": "Thorn Wolf Paws",
+   "rzadkosc": "epic",
+   "set": "Cierniowy Wilk",
+   "set_en": "Thorn Wolf",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://132726463710950"
+  },
+  {
+   "id": "las_epik_wilk_pas",
+   "nazwa": "Pas Cierniowego Wilka",
+   "opis": "zbroja gładka Cierniowy Wilk (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 2
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_wilk",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_wilk_pas.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_wilk_pas",
+   "nazwa_en": "Thorn Wolf Belt",
+   "rzadkosc": "epic",
+   "set": "Cierniowy Wilk",
+   "set_en": "Thorn Wolf",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://123749294604944"
+  },
+  {
+   "id": "las_epik_wilk_buty",
+   "nazwa": "Buty Cierniowego Wilka",
+   "opis": "zbroja gładka Cierniowy Wilk (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 3
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_wilk",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_wilk_buty.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_wilk_buty",
+   "nazwa_en": "Thorn Wolf Boots",
+   "rzadkosc": "epic",
+   "set": "Cierniowy Wilk",
+   "set_en": "Thorn Wolf",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://72513849338062"
+  },
+  {
+   "id": "las_epik_szlam_helm",
+   "nazwa": "Kapelusz Leśnego Szlamu",
+   "opis": "zbroja gładka Leśny Szlam (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 2,
+    "Intelligence": 3
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_szlam",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_szlam_helm.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_szlam_helm",
+   "nazwa_en": "Slime Sorcerer Hat",
+   "rzadkosc": "epic",
+   "set": "Leśny Szlam",
+   "set_en": "Slime Sorcerer",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://100230541970663"
+  },
+  {
+   "id": "las_epik_szlam_klata",
+   "nazwa": "Szaty Leśnego Szlamu",
+   "opis": "zbroja gładka Leśny Szlam (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 600,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 6,
+    "Constitution": 2
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_szlam",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_szlam_klata.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_szlam_klata",
+   "nazwa_en": "Slime Sorcerer Robes",
+   "rzadkosc": "epic",
+   "set": "Leśny Szlam",
+   "set_en": "Slime Sorcerer",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://99226800865687"
+  },
+  {
+   "id": "las_epik_szlam_rekawice",
+   "nazwa": "Rękawice Leśnego Szlamu",
+   "opis": "zbroja gładka Leśny Szlam (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 3
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_szlam",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_szlam_rekawice.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_szlam_rekawice",
+   "nazwa_en": "Slime Sorcerer Mittens",
+   "rzadkosc": "epic",
+   "set": "Leśny Szlam",
+   "set_en": "Slime Sorcerer",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://104417144180321"
+  },
+  {
+   "id": "las_epik_szlam_pas",
+   "nazwa": "Szarfa Leśnego Szlamu",
+   "opis": "zbroja gładka Leśny Szlam (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 300,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 2,
+    "Strength": 2
+   },
+   "krok": {
+    "Constitution": 1,
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_szlam",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_szlam_pas.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_szlam_pas",
+   "nazwa_en": "Slime Sorcerer Sash",
+   "rzadkosc": "epic",
+   "set": "Leśny Szlam",
+   "set_en": "Slime Sorcerer",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://133709970109986"
+  },
+  {
+   "id": "las_epik_szlam_buty",
+   "nazwa": "Buty Leśnego Szlamu",
+   "opis": "zbroja gładka Leśny Szlam (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 8,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 3
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_epik_szlam",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_epik_szlam_buty.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_epik_szlam_buty",
+   "nazwa_en": "Slime Sorcerer Boots",
+   "rzadkosc": "epic",
+   "set": "Leśny Szlam",
+   "set_en": "Slime Sorcerer",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://133482819885332"
   }
  ]
 }
