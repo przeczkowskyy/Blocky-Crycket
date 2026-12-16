@@ -6,6 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 15:30 · Claude Code u Karola (ile realnie dają produkty sklepu za Robuxy)
+- Odpowiedź na pytanie Karola przy pytaniu 236 („Ile realnie dają te pakiety użytkownikowi”).
+- Dla każdego produktu policzone, co daje w liczbach gry: czas przejścia, Rybki, Diamenty jako poziomy drzewka, siła, zagroda w grze i przez noc. Do tego cena jednej oszczędzonej godziny w R$ i ocena.
+- Liczone na plikach gry po D-291: model przejścia z silnikiem walki, rachunek drzewka i zagrody.
+- Wyniki:
+  - w sam raz: AUTO PASS (−19 % czasu, ponad połowa gry bez dotykania ekranu), STARTER, 700 Diamentów;
+  - za mocne przy dzisiejszej długości gry: 2X EXP (−35 %), SKIP PASS (−29 %), ULTIMATE (−54 %);
+  - prawie bez wartości: 2X FISH, +2 PEN SLOTS (+1–6 % dochodu) i VIP (−2 %), bo gracz kończy przejście z dwiema trzecimi Rybek niewydanych.
+- Pomijanie walk tylko za Robuxy (D-291) wydłuża darmową grę o ok. 13 %.
+- Wniosek z możliwościami pod D-280; wariantu nie wybieram.
+- Pliki:
+  - notatki: [[Sklep za Robuxy — lista i ceny (propozycja)]] (nowa sekcja), `B&C/Produkcja/Pytania otwarte.md` (dopisek pod 236), `B&C/Produkcja/Zadania.md`;
+  - nowe narzędzie analizy: `swiat/przejscie_gry/pakiety_sklepu.py` (nie kod gry).
+
 ## 2026-12-16 ok. 13:25 · Claude Code u Karola (odpowiedzi Karola: D-290, D-291, pytania zamknięte)
 - Karol na czacie: „2. zamknięte” (lista propozycji agenta do 11 pytań), „autowalka będzie wprowadzana za Robuxy. Skipnąć można jedynie płacąc Robuxy, a przyspieszanie walk 1x, 2x, 3x, 4x będzie do odblokowania w drzewku”, o sklepie: „To jest do optymalizacji. Ile realnie dają te pakiety użytkownikowi”, o publikacji: „Czekamy na Pawła”.
 - Nowe decyzje (zdecydował: Karol 2026-12-16): D-290 (skróty od 10 000, miasteczko budynek po budynku, 5 punktów za poziom, ekran klasy i premie ras bez zmian, zamknięte pytania 188, 199, 201, 203, 206, 208) i D-291 (auto-walka i pomijanie tylko za Robuxy, przyspieszenie 1×–4× w drzewku, limit 99 sztuk składnika; zastępuje część D-287).

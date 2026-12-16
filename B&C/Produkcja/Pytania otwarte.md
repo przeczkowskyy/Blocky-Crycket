@@ -2540,6 +2540,7 @@ Gra: bc
 
 Szczegóły: D-288 (pytanie 217, wariant a). Zdanie agenta (D-114): (b), ale 2X EXP i ULTIMATE wystawić dopiero, gdy gra trzyma ok. 6 h (D-280) albo wejdzie Pustynia — dziś testerzy przechodzą trzy krainy w ok. 1,5 h, a z 2X EXP i auto-walką byłaby to niecała godzina. Zmienię zdanie, jeśli testerzy z 2X EXP dalej grają po przejściu (drzewko, pety, Index). Nie wdrażać wymiany Diamenty → Rybki z D-038, bo zamieniłaby jajka, kuźnię i koło w płatne losowania (PolicyService). Wykonanie po wyborze: pliki Pawła `SklepRobuxDane.luau` i `SklepRobuxClient`, produkty w Creator Dashboard, zakupy na serwerze.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-16): „To jest do optymalizacji. Ile realnie dają te pakiety użytkownikowi.” — wariant nie wybrany; najpierw policzyć, ile każdy produkt daje graczowi w grze (czas, Rybki, Diamenty, siła), w ramach optymalizacji D-280. Pomijanie walk za Robuxy (D-291) dochodzi do listy.
+Dopisek agenta (2026-12-16): policzone w [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Ile realnie daje każdy produkt (16.12)”. W sam raz: AUTO PASS, STARTER, 700 Diamentów. Za mocne przy dzisiejszej długości gry: 2X EXP, SKIP PASS, ULTIMATE. Prawie bez wartości: produkty na Rybki (gracz kończy z dwiema trzecimi Rybek niewydanych) i VIP. Wariant nadal do wyboru.
 
 ## 237. Karol, Paweł: auto-walka — co znaczy „pełny plecak”?
 - D-287: seria auto-walki staje „przy pełnym plecaku składników”, a gra nie ma osobnej pojemności plecaka składników.

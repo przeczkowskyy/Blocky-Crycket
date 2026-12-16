@@ -8,7 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **D-291: auto-walka i pomijanie za Robuxy, przyspieszenie 1×–4× w drzewku, limit 99 sztuk składnika** (Karol 16.12 po południu) · agent: Karol · #wysoki #gra/bc
-- [ ] **Ile realnie dają produkty sklepu za Robuxy** (Karol 16.12: „Ile realnie dają te pakiety użytkownikowi”; pytanie 236, optymalizacja D-280) · agent: Karol · #średni #gra/bc
+- [x] **Ile realnie dają produkty sklepu za Robuxy** (Karol 16.12: „Ile realnie dają te pakiety użytkownikowi”; pytanie 236, optymalizacja D-280) · agent: Karol · #średni #gra/bc — ✅ 2026-12-16: tabela w [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Ile realnie daje każdy produkt (16.12)”; narzędzie `swiat/przejscie_gry/pakiety_sklepu.py`
 - [ ] **Wdrożenie odpowiedzi Karola z 16.12 (D-285–D-289)** · agent: Karol · #wysoki #gra/bc
   - ~~kuźnia i przedmioty (D-285): poziomy zbroi jak setów broni; Rare na klasę w każdej krainie; zestawy Lasu do kuźni, startowe ukryte w Index; sakwa 1/2/4; koło ocen łagodniej do A~~ zrobione 16.12 (w Studio, gry nie publikowaliśmy) — [[Kuźnia — składnik wybiera przedmiot (D-283)]], sekcja „Sety Rare i poziomy zbroi”; Play: kuźnia 14/14, stroje bez błędów, kowal 2 błędy przez walkę w Studio (praca nad walką w toku);
   - nowe sety: Las 3 epickie i 3 legendarne (zbroja i broń na klasę), Dżungla 2 epickie zbroje — najpierw jeden set do akceptacji; ~~projekt 8 setów, ikony i pilot 3D~~ zrobione 16.12 — [[Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja)]] (pilot: legenda Wojownika „Strażnik Gaju”, zbroja i miecz); **reszta serii po akceptacji pilota**;
