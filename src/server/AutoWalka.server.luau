@@ -17,6 +17,12 @@
 	Zdalne: ReplicatedStorage/AutoWalkaZdalna (RemoteFunction):
 		"start"         → { ok = true, limit } | { ok = false, powod = "zablokowana" | "za_szybko" }
 		"stop", powod?  → { ok = true }   (powód z zamkniętej listy POWODY_KLIENTA; inny = "gracz")
+		"tempo", n      → { ok = true, tempo } | { ok = false, powod = "zle_tempo" | "zablokowane" | "za_szybko" }
+		                  (D-291, Karol 16.12.2026 „tak”: wybrane tempo walki 1–4 zostaje w zapisie gracza; serwer
+		                  przyjmuje tylko tempo odblokowane w drzewku, 1 + ST_BattleSpeed; pakiet "autowalka" pole t)
+	Atrybut TempoWalki (pisze tylko ten skrypt): tempo z zapisu po naprawie (liczba całkowita 1–4, inaczej brak).
+	Klient (OdtwarzaczWalki2) gra najwyżej tempo odblokowane, więc tempo powyżej odblokowanego daje najwyższe
+	odblokowane, a brak atrybutu — ×1.
 	Sygnał serwera: ServerStorage/AutoWalka/Sprawdz (BindableFunction) — SerwerPotworow przed walką z serii:
 		Invoke(gracz, { gatunek, zrodlo }) → { ok = true } | { ok = false, powod = "wylaczona" | "koniec_serii" |
 		"nowy_gatunek" | "pelny_plecak" }
@@ -39,6 +45,9 @@ local ODSTEP_PROSB = 0.4
 local BEZ_STANU_S = 15
 local BEZ_ZAPISU_S = 2
 local ATR_PASS = "AutoPass"
+local ATR_TEMPO = "TempoWalki"
+local TEMPO_MAKS = 4
+local ODSTEP_TEMPA = 0.2
 local P = "[AutoWalka] "
 
 ------------------------------------------------------------ obiekty
@@ -62,6 +71,8 @@ if not sprawdz then
 end
 
 local wygrane: { [Player]: { [string]: number } } = {}
+local tempo: { [Player]: number } = {} -- D-291: wybrane tempo walki (zapis: pakiet "autowalka", pole t)
+local ostatnioTempo: { [Player]: number } = {}
 local wczytany: { [Player]: boolean } = {}
 local ostatnio: { [Player]: number } = {}
 
@@ -122,10 +133,46 @@ local function zapiszWygrane(gracz: Player)
 	if not wczytany[gracz] then
 		return -- profil jeszcze się wczytuje: zapis po wczytaniu (scalenie niżej)
 	end
-	local w = wolaj("DanePakietu", "zapisz", gracz, PAKIET, { w = table.clone(wygrane[gracz] or {}) })
+	local w = wolaj("DanePakietu", "zapisz", gracz, PAKIET, { w = table.clone(wygrane[gracz] or {}), t = tempo[gracz] })
 	if type(w) == "table" and w.ok == false then
 		warn(P .. "zapis wygranych: " .. tostring(w.powod))
 	end
+end
+
+------------------------------------------------------------ tempo walki (D-291, zapis wyboru gracza)
+-- tempo z zapisu albo od klienta → liczba całkowita 1–4 albo nil
+local function naprawTempo(v: any): number?
+	if type(v) ~= "number" or v ~= v or v ~= math.floor(v) or v < 1 or v > TEMPO_MAKS then
+		return nil
+	end
+	return v
+end
+
+-- najszybsze tempo odblokowane w drzewku (1 + ST_BattleSpeed, jak OdtwarzaczWalki2 i SerwerPotworow)
+local function tempoOdblokowane(gracz: Player): number
+	local st = tonumber(gracz:GetAttribute("ST_BattleSpeed")) or 0
+	return 1 + math.clamp(math.floor(st), 0, TEMPO_MAKS - 1)
+end
+
+local function ustawTempo(gracz: Player, n: any): any
+	local t = naprawTempo(n)
+	if t == nil then
+		return { ok = false, powod = "zle_tempo" }
+	end
+	if t > tempoOdblokowane(gracz) then
+		return { ok = false, powod = "zablokowane" }
+	end
+	local teraz = os.clock()
+	if ostatnioTempo[gracz] and teraz - ostatnioTempo[gracz] < ODSTEP_TEMPA then
+		return { ok = false, powod = "za_szybko" }
+	end
+	ostatnioTempo[gracz] = teraz
+	if tempo[gracz] ~= t then
+		tempo[gracz] = t
+		gracz:SetAttribute(ATR_TEMPO, t)
+		zapiszWygrane(gracz) -- przed wczytaniem profilu zapis czeka; init scala wybór z tej sesji
+	end
+	return { ok = true, tempo = t }
 end
 
 ------------------------------------------------------------ pełny składnik (limit kuźni)
@@ -204,6 +251,9 @@ local function start(gracz: Player): any
 end
 
 zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, powod: any)
+	if polecenie == "tempo" then
+		return ustawTempo(gracz, powod) -- własny odstęp: szybkie przełączanie ×2 → ×3 nie blokuje „start”/„stop”
+	end
 	local teraz = os.clock()
 	if ostatnio[gracz] and teraz - ostatnio[gracz] < ODSTEP_PROSB then
 		return { ok = false, powod = "za_szybko" }
@@ -357,6 +407,16 @@ local function init(gracz: Player)
 	elseif next(w) ~= nil then
 		zmiana = true
 	end
+	-- D-291: tempo z zapisu (naprawione); wybór z tej sesji (przed wczytaniem) wygrywa i trafia do zapisu
+	local zapisaneTempo = if type(zapisane) == "table" then naprawTempo(zapisane.t) else nil
+	if tempo[gracz] ~= nil then
+		if tempo[gracz] ~= zapisaneTempo then
+			zmiana = true
+		end
+	elseif zapisaneTempo ~= nil then
+		tempo[gracz] = zapisaneTempo
+		gracz:SetAttribute(ATR_TEMPO, zapisaneTempo)
+	end
 	wygrane[gracz] = w
 	wczytany[gracz] = true
 	publikujGatunki(gracz)
@@ -375,4 +435,6 @@ Players.PlayerRemoving:Connect(function(g)
 	wygrane[g] = nil
 	wczytany[g] = nil
 	ostatnio[g] = nil
+	tempo[g] = nil
+	ostatnioTempo[g] = nil
 end)

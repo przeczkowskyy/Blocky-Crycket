@@ -62,9 +62,11 @@ tags: [gra, walka, auto-walka, drzewko, monetyzacja]
 - [x] Wdrożone w Studio (Las, Bagno, Dżungla), bez publikacji gry
 - [ ] Prawdziwe Game Passy AUTO PASS i SKIP PASS — po wyborze listy sklepu (D-288)
 - [x] Sprawdzenie na telefonie w emulatorze (16.12, Samsung Galaxy A06, ekran 705×338): przycisk AUTO 64 px w Lesie i w walce, pigułki tempa ×1–×4 po 48×44 px, wszystko na ekranie. Przy prawym górnym rogu przycisk AUTO zachodzi na plakietkę „ADM” (widoczna dla nas w Studio)
-- [ ] Zapamiętanie tempa między sesjami gry (dziś do końca sesji) — do decyzji, czy potrzebne
+- [x] Zapamiętanie tempa między sesjami gry (Karol 16.12: „tak”) — tempo wybrane przyciskiem ×N trafia do zapisu gracza (pakiet „autowalka”, pole `t`). Klient tylko prosi (`AutoWalkaZdalna` „tempo”), serwer przyjmuje tylko tempo odblokowane w drzewku (1 + `ST_BattleSpeed`), odrzuca „zablokowane” / „zle_tempo” / „za_szybko”. Po wejściu atrybut `TempoWalki` wraca z zapisu; zapis spoza 1–4 przepada (×1). Gdy zapisane tempo jest wyższe od odblokowanego, walka rusza z najwyższym odblokowanym, a zapis zostaje (drzewko wczytuje się osobno). Tablica prototypu i polecenia testowe nic nie zapisują. Wdrożone w Studio 16.12, bez publikacji gry
 
 ## Próby
+**16.12, zapis tempa: 7/7** (`python -B tools/proba_tempa_zapisu.py <folder poza repo>`, magazyn próby, dwa Play jako wyjście i wejście): drzewko z ×3; prośby ×4 „zablokowane”, ×2.5 „zle_tempo”, ×3 przyjęte; `TempoWalki` 3 i `t` = 3 w profilu; po wyjściu rekord ma `t` = 3; po wejściu tempo wróciło, a walka rusza z ×1 / ×2 / ×3 / ×3 przy odblokowanych ×1 / ×2 / ×3 / ×4; rekord próby skasowany, konsola czysta.
+
 **16.12, po D-291: 13/13 + telefon 2/2** (`python -B tools/proba_auto_walki.py <folder poza repo>` i to samo z `--telefon`):
 - AUTO FIGHT zniknął z drzewka; SPEED ×3 nie da się kupić przed ×2; ×2 kosztuje 15 Diamentów i daje `ST_BattleSpeed` 1.
 - Kłódka i dymek o AUTO PASS; z przepustką AutoDostepna = 0.

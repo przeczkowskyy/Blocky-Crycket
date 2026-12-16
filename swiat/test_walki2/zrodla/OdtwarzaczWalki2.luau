@@ -19,7 +19,7 @@
 		  rzeczywistym — przy długiej walce i większym tempie mniej cięć i płynne przejścia zamiast cięć;
 		• finał: upadek pokonanego, radość zwycięzcy, łup z dziennika, objazd kamery, panel wyniku (JESZCZE RAZ, ZAMKNIJ).
 
-	API:  uruchom(kontener, wybor, opcje?) → boolean | pomin(wymus?) | zamknij() | jeszczeRaz() | ustawTempo(t) | czyTrwa()
+	API:  uruchom(kontener, wybor, opcje?) → boolean | pomin(wymus?) | zamknij() | jeszczeRaz() | ustawTempo(t) | tempoNaStart(kontener?) | czyTrwa()
 	      wolnaZa() → s | stan() → tabela (do testów) | przewin(s) (tylko opcje.reczny)
 	      wstrzymaj(tak) (testy: zatrzymuje / puszcza czas sceny trwającej walki; zatrzymaną przesuwa przewinDo)
 	opcje (testy): tempo (startowe), reczny (czas stoi; przesuwa go przewin), etykietaCzasu, pominPo (wymuszone
@@ -107,6 +107,40 @@ local function tempoMaks(kontener: Instance?): number
 end
 local function tempoOk(t: any): boolean
 	return type(t) == "number" and t == math.floor(t) and t >= 1 and t <= TEMPO_MAKS
+end
+
+-- D-291 (Karol 16.12.2026 „tak” — zapisywać wybraną prędkość na stałe): tempo wybrane przyciskiem ×N trafia do zapisu
+-- gracza. Serwer (src/server/AutoWalka, polecenie "tempo") przyjmuje tylko tempo odblokowane w drzewku, trzyma je
+-- w pakiecie "autowalka" i publikuje atrybut gracza TempoWalki (1–4). Do pierwszego wyboru w tej sesji gry walka
+-- startuje z tempa z zapisu; powyżej odblokowanego gra najwyższe odblokowane (tempoMaks), bez zapisu ×1.
+local ATR_TEMPO_ZAPISANE = "TempoWalki"
+local wybraneWSesji = false
+local function tempoStartowe(): number
+	if not wybraneWSesji then
+		local lp = Players.LocalPlayer
+		local z = if lp then lp:GetAttribute(ATR_TEMPO_ZAPISANE) else nil
+		if tempoOk(z) then
+			return z
+		end
+	end
+	return zapamietaneTempo
+end
+local numerZapisuTempa = 0
+local function zapiszTempoNaSerwerze(t: number)
+	-- kilka szybkich kliknięć ×2 → ×3 → ×4: na serwer idzie tylko ostatni wybór (0,6 s spokoju)
+	numerZapisuTempa += 1
+	local nr = numerZapisuTempa
+	task.delay(0.6, function()
+		if nr ~= numerZapisuTempa then
+			return
+		end
+		local f = game:GetService("ReplicatedStorage"):FindFirstChild("AutoWalkaZdalna")
+		if f and f:IsA("RemoteFunction") then
+			pcall(function()
+				(f :: RemoteFunction):InvokeServer("tempo", t)
+			end)
+		end
+	end)
 end
 
 local function wolnaZa(): number
@@ -3116,7 +3150,7 @@ function Sesja:rozpocznij(walka)
 	self.ui:ukryjPomin()
 	self.ui:ukryjInfoPominiecia()
 	self.ui:pokazTempo(self.tempo, function(t)
-		self:ustawTempo(t)
+		self:ustawTempo(t, true)
 		self:dzwiekZdarzenia("przycisk", "przycisk", 1.2)
 	end, tempoMaks(self.kontener))
 	self.ui.skalaZycia = if self.tempo >= 4 then 0.7 elseif self.tempo >= 2 then 0.85 else 1
@@ -3143,12 +3177,19 @@ function Sesja:rozpocznij(walka)
 	self:atrybut("OstatniaLiczbaTurOdtworzona", 0)
 end
 
-function Sesja:ustawTempo(t: number)
+function Sesja:ustawTempo(t: number, odGracza: boolean?)
 	if not tempoOk(t) or t > tempoMaks(self.kontener) then
 		return
 	end
 	self.tempo = t
 	zapamietaneTempo = t
+	if odGracza then
+		-- tylko przycisk gracza zmienia zapis (polecenie testów "tempo" i tablica prototypu nie)
+		wybraneWSesji = true
+		if self.kontener.Name ~= NAZWA_PROTOTYPU then
+			zapiszTempoNaSerwerze(t)
+		end
+	end
 	self.ui:ustawTempo(t)
 	-- przy ×2 / ×4 napisy żyją krócej (kolejka przy postaci nie rośnie)
 	self.ui.skalaZycia = if t >= 4 then 0.7 elseif t >= 2 then 0.85 else 1
@@ -3805,7 +3846,7 @@ function Odtwarzacz.uruchom(kontener: Instance, wybor: any, opcje: any?): boolea
 	end
 	local o = if type(opcje) == "table" then opcje else {}
 	local w = if type(wybor) == "table" then wybor else {}
-	local tempo = tonumber(o.tempo) or zapamietaneTempo
+	local tempo = tonumber(o.tempo) or tempoStartowe() -- D-291: tempo z zapisu do pierwszego wyboru w sesji
 	if not tempoOk(tempo) then
 		tempo = 1
 	end
@@ -3855,6 +3896,15 @@ function Odtwarzacz.ustawTempo(t: number)
 	elseif tempoOk(t) then
 		zapamietaneTempo = t
 	end
+end
+-- D-291: tempo, z którym ruszy następna walka w kontenerze (zapis gracza albo wybór z tej sesji, najwyżej odblokowane)
+-- — ta sama reguła co w uruchom; próby (tools/proba_tempa_zapisu.py) i ekran walki
+function Odtwarzacz.tempoNaStart(kontener: Instance?): number
+	local tempo = tempoStartowe()
+	if not tempoOk(tempo) then
+		tempo = 1
+	end
+	return math.min(tempo, tempoMaks(kontener))
 end
 function Odtwarzacz.czyTrwa(): boolean
 	return sesja ~= nil

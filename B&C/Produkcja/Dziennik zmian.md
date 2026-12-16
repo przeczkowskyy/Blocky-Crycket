@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 14:25 · Claude Code u Karola (D-291: wybrane tempo walki zapamiętane na stałe)
+- Karol na pytanie, czy zapisywać wybraną prędkość walki na stałe: „tak lec” (16.12). Dotąd wybór ×1–×4 trwał do wyjścia z gry.
+- Tempo wybrane przyciskiem ×N idzie do zapisu gracza: pakiet „autowalka”, nowe pole `t`. Klient tylko prosi serwer (`AutoWalkaZdalna` „tempo”, po 0,6 s od ostatniego stuknięcia). Serwer przyjmuje tylko tempo odblokowane w drzewku (1 + `ST_BattleSpeed`); odmowy: „zablokowane”, „zle_tempo”, „za_szybko”.
+- Przy wczytaniu atrybut `TempoWalki` wraca z zapisu, a zapis spoza 1–4 przepada (×1). Gdy zapisane tempo jest wyższe od odblokowanego, walka rusza z najwyższym odblokowanym, a zapis zostaje. Tablica prototypu i polecenia testowe nic nie zapisują.
+- Próba w Play na magazynie próby, dwa Play jako wyjście i wejście (`tools/proba_tempa_zapisu.py`): 7/7. Wdrożone w Studio, gry nie publikowaliśmy.
+- Pliki: `src/server/AutoWalka.server.luau`, `swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau` (nowe `tempoNaStart`), `swiat/test_walki2/testy/test_odtwarzacza.py`, `tools/proba_tempa_zapisu.py`; notatki [[Auto-walka (D-287)]], `DOKUMENTACJA.md`.
+
 ## 2026-12-16 ok. 14:00 · Claude Code u Karola (D-291: auto-walka i pomijanie za Robuxy, tempo ×1–×4, limit 99)
 - Wykonanie decyzji D-291 (zdecydował: Karol 2026-12-16), w Studio — gry nie publikowaliśmy.
 - **Auto-walka tylko z AUTO PASS.** Heks AUTO FIGHT usunięty z drzewka (plik Pawła, w porozumieniu, komentarze „D-291, agent Karola 16.12”). Serwer serii odblokowuje ją tylko atrybutem `AutoPass`, seria bez limitu. Dymek kłódki mówi o AUTO PASS.

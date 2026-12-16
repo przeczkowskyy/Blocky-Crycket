@@ -907,6 +907,41 @@ class Pomijanie(unittest.TestCase):
         self.assertEqual(self.poznane(3, 31), [])
 
 
+class TempoZapisane(unittest.TestCase):
+    """D-291 (Karol 16.12.2026 „tak”): wybrane tempo walki zostaje w zapisie gracza (src/server/AutoWalka, pakiet
+    "autowalka" pole t, atrybut TempoWalki); serwer przyjmuje tylko tempo odblokowane w drzewku."""
+
+    def setUp(self):
+        self.odtw = czytaj(os.path.join(ZRODLA, "OdtwarzaczWalki2.luau"))
+        self.serwer = czytaj(os.path.join(REPO, "src", "server", "AutoWalka.server.luau"))
+
+    def test_klient_startuje_z_tempa_z_zapisu_i_wysyla_tylko_wybor_gracza(self):
+        o = self.odtw
+        self.assertIn('local tempo = tonumber(o.tempo) or tempoStartowe()', o)
+        self.assertIn('lp:GetAttribute(ATR_TEMPO_ZAPISANE)', o)
+        self.assertIn('local ATR_TEMPO_ZAPISANE = "TempoWalki"', o)
+        self.assertIn('self:ustawTempo(t, true)', o, "przycisk ×N gracza zapisuje wybór")
+        self.assertIn('InvokeServer("tempo", t)', o)
+        # polecenie testów "tempo" (Odtwarzacz.ustawTempo) nie zmienia zapisu
+        api = o.split("function Odtwarzacz.ustawTempo", 1)[1].split("\nend\n", 1)[0]
+        self.assertIn("sesja:ustawTempo(t)", api)
+        self.assertNotIn("true)", api)
+        # powyżej odblokowanego gra najwyżej tempoMaks
+        self.assertIn("tempo = math.min(tempo, tempoMaks(kontener))", o)
+
+    def test_serwer_sprawdza_odblokowanie_i_zapisuje_w_pakiecie(self):
+        s = self.serwer
+        self.assertIn('if polecenie == "tempo" then', s)
+        self.assertIn('return { ok = false, powod = "zablokowane" }', s)
+        self.assertIn('if t > tempoOdblokowane(gracz) then', s)
+        self.assertIn('local st = tonumber(gracz:GetAttribute("ST_BattleSpeed")) or 0', s)
+        self.assertIn('{ w = table.clone(wygrane[gracz] or {}), t = tempo[gracz] }', s)
+        self.assertIn('naprawTempo(zapisane.t)', s)
+        napraw = s.split("local function naprawTempo", 1)[1].split("\nend\n", 1)[0]
+        for k in ('type(v) ~= "number"', "v ~= v", "v ~= math.floor(v)", "v < 1", "v > TEMPO_MAKS"):
+            self.assertIn(k, napraw, k)
+
+
 class Skladnia(unittest.TestCase):
     def test_wszystkie_zrodla_luau(self):
         pliki = sorted(f for f in os.listdir(ZRODLA) if f.endswith(".luau"))
