@@ -117,6 +117,19 @@
       "assetId": "106850257173626",
       "moderacja": "Reviewing",
       "blad": null
+    },
+    {
+      "plik": "assets/audio/muzyka/muzyka_08_pustynia_petla.ogg",
+      "sha256": "4f9230e8d11904fb254f5f799afa392e4c61591b44d0ae57c4c132ec2b696bf9",
+      "nazwa": "BC Desert Loop",
+      "droga": "studio",
+      "kiedy": "2026-12-16 19:55",
+      "etap": "gotowe",
+      "operacja": "f36129b9-6409-42ee-9663-b5bff93fa54b",
+      "gotowe": true,
+      "assetId": "114595036162855",
+      "moderacja": "Reviewing",
+      "blad": null
     }
   ]
 }

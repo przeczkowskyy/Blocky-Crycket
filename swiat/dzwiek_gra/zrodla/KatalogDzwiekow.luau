@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "c1426989b6fa",
+	skrot = "0064e1c51ce9",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -468,7 +468,7 @@ return {
 				utwory = {
 					{
 						nazwa = "muzyka_08_pustynia_petla",
-						id = 0,
+						id = 114595036162855,
 					},
 				},
 				zastepcze = {

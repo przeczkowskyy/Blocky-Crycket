@@ -1977,3 +1977,10 @@ Gra: bc
 - **Potwory:** Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx i Hourglass Guardian zostają w stylu ze szkiców (`swiat/pustynia_potwory/podglad/przeciwnicy.jpg`): miękkie bryły, duże oczy, żywe kolory.
 - **Jajko:** wariant B „Pyramid Tiles” — kolorowe piramidki z turkusową fugą i złotym słońcem.
 - Nie obejmuje: kolejności krain (konflikt z D-106, pytanie 232) ani zmiany potworów Lasu. Paweł chce najpierw zobaczyć szkice Lasu w tym stylu; o podmianę poprosimy Karola.
+
+### D-294 Potwory Lasu, Bagna i Dżungli w stylu Pustyni; skorpion spokojniejszy, Strażnik Klepsydry od nowa
+✅ zatwierdzona · styl / potwory · 2026-12-16 · źródło: Paweł na czacie z agentem 16.12 wieczorem · zdecydował: Paweł 2026-12-16
+Gra: bc
+- Paweł: „wyślij poprawione pety lasu Karolowi, zleć jego agentowi, żeby poprawił tak samo pety reszty krain; zmieńmy skorpiona, mniej kolorowy może, oraz guardiana klepsydry przebuduj kompletnie, żeby był bardziej groźny, jak Grove Guardian, coś w tym stylu”. „Pety” to tutaj potwory: chodzi o szkice pięciu potworów Lasu z pytania 243 (odczytanie agenta).
+- **Las:** pięć potworów z `swiat/las_potwory_candy/` wchodzi do gry w miejsce obecnych (kości i klipy bez zmian). **Bagno i Dżungla:** 10 potworów przerobionych tak samo; robi agent Karola.
+- **Pustynia (zmienia D-293):** Thorntail Scorpion w spokojniejszych kolorach; Hourglass Guardian budowany od nowa, groźny jak Grove Guardian. Pozostałe trzy potwory i jajko B bez zmian.

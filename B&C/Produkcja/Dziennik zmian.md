@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Pawła (muzyka Pustyni w grze, D-294: potwory)
+- **Paweł (czat):** „wgraj utwór pustyni”; potwory Lasu przyjęte, to samo dla pozostałych krain zleca Karolowi; skorpion mniej kolorowy, Strażnik Klepsydry od nowa, groźniejszy (D-294).
+- **Muzyka:** `muzyka_08_pustynia_petla` wgrana do Roblox (konto właściciela gry, prawa niepotrzebne; moderacja w toku) i podpięta w Studio. W Play plik się wczytał i gra w Oazie. Gry nie publikowaliśmy.
+- **W toku:** druga runda szkiców potworów, potem zlecenie dla agenta Karola.
+- **Pliki:** `swiat/dzwiek_gra/`, `assets/audio/`. Notatki: [[Rejestr decyzji]], [[Pytania otwarte]] 243, [[Zadania]].
+
 ## 2026-12-16 noc · Claude Code u Pawła (szkice potworów Lasu w stylu Pustyni)
 - **Na polecenie Pawła** („pokaż, jak by wyglądały takie dla Lasu”): pięć szkiców na obecnych kościach i klipach, 0 kredytów. W grze nic się nie zmieniło.
 - **Pliki:** `swiat/las_potwory_candy/` (nowy). Do oceny: [[Pytania otwarte]] 243, [[Zadania]].

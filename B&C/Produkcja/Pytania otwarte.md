@@ -2602,4 +2602,5 @@ Szczegóły: plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`, notatk
 Gra: bc
 
 Szczegóły: plansze `swiat/las_potwory_candy/podglad/` (`przed_po.jpg`, `rodzina.jpg`, `atak.jpg`). Zdanie agenta (D-114): (a) — inaczej Pustynia będzie odstawać od trzech pierwszych krain, a to Las gracz widzi najpierw; podmiana jest tania, bo kości i klipy są te same. Poprawki: slime jest zbyt żółty, Strażnik mało się zmienił i blado wypada przy Strażniku Pustyni. Potem to samo czeka Bagno i Dżunglę (10 potworów). Zmienię zdanie, jeśli testerzy chwalą obecne potwory Lasu — wtedy (b). Niesprawdzone: eksport do Roblox, światło gry, telefon.
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-16): „wyślij poprawione pety lasu Karolowi, zleć jego agentowi, żeby poprawił tak samo pety reszty krain” — wariant (a), razem z Bagnem i Dżunglą.
+Rozstrzyga: D-294

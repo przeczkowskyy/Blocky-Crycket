@@ -63,6 +63,13 @@
       "kto": "Karol",
       "kiedy": "2026-11-26 20:13",
       "dlugosc_s": 107.67
+    },
+    {
+      "plik": "assets/audio/muzyka/muzyka_08_pustynia_petla.ogg",
+      "sha256": "4f9230e8d11904fb254f5f799afa392e4c61591b44d0ae57c4c132ec2b696bf9",
+      "kto": "Paweł",
+      "kiedy": "2026-12-16 19:55",
+      "dlugosc_s": 86.39
     }
   ]
 }

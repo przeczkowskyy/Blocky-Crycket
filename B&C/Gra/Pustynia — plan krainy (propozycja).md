@@ -360,8 +360,8 @@ Razem ok. 2–3 tygodnie pracy agentów, z czego najwięcej zajmują modele. Pas
 - **Woda i mostki:** kanał za Oazą i bród przed kryształami mają prawdziwe koryto, nad nimi wypukłe mostki z poręczą (szczyt 2,1). Z wody wychodzi się bez skoku.
 - **Oaza:** nowy wielbłąd z wozem, staw z 7 palmami, pasiasty namiot, zabudowane oba boki; resztki Dżungli za bramą usunięte.
 - **Migotanie:** warstwy gruntu co 0,05; pilnuje tego `swiat/biomy/migotanie.py`.
-- **Muzyka:** strefa podpięta, własny utwór czeka na zgodę na wgranie.
-- **Potwory i jajko:** styl pięciu potworów przyjęty, jajko w wariancie B (D-293, Paweł 16.12.2026); szkice w `swiat/pustynia_potwory/podglad/`, modeli w grze jeszcze nie ma.
+- **Muzyka:** własny utwór (`muzyka_08_pustynia_petla`) wgrany i podpięty 16.12.2026, gra w Play.
+- **Potwory i jajko:** styl pięciu potworów przyjęty, jajko w wariancie B (D-293, Paweł 16.12.2026), skorpion i Strażnik Klepsydry do zmiany (D-294); szkice w `swiat/pustynia_potwory/podglad/`, modeli w grze jeszcze nie ma.
 - Zdjęcie z gry: `swiat/pustynia_pas/podglad/gra_16_12_poprawki.jpg`.
 
 - **Co jest:** pakiet `swiat/pustynia_pas/` (plan, generator, kontrola, podglądy) zrobiony na wzór Dżungli-pasa. Układ to Dżungla przesunięta o 940 st (u 2814–3760), więc przycinarka Karola może go skrócić tak samo jak poprzednie krainy.
