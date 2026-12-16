@@ -1,0 +1,44 @@
+{
+  "skarabeusz_kulacz": {
+    "etap": "zasob",
+    "sha256": "2d018ae630fba3a1c8c4c329da66529f575d5e738fee374eacf14f834ca767f9",
+    "czas": "2026-12-16 23:47",
+    "asset": "92195977668829",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "opis": "Zasoby Model potworów Pustyni (siatka na kość). Pisze swiat/pustynia_potwory/do_gry/wdroz.py.",
+  "zgoda": "Paweł 2026-12-16: „sprobojmy wgrac do naszej planszy studio”",
+  "piaskowir": {
+    "etap": "zasob",
+    "sha256": "b9370eae253b15e522a2aff7075abd11f9d0cd77babef782797af90749b2b0ee",
+    "czas": "2026-12-16 23:47",
+    "asset": "100159926968077",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "skorpion_cierniogon": {
+    "etap": "zasob",
+    "sha256": "58843e65f5ef31d96d526629de708d747c54054dbb54d69ed8a300cb27556ec8",
+    "czas": "2026-12-16 23:47",
+    "asset": "92760826691253",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kamienny_sfinks": {
+    "etap": "zasob",
+    "sha256": "e6c66c11527572f7764c7cb0099e8ebe0729077eb5361bdfa8bb9ae1faa25640",
+    "czas": "2026-12-16 23:48",
+    "asset": "100663465570230",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "straznik_klepsydry": {
+    "etap": "zasob",
+    "sha256": "c5a1abc940165f04bafe4c5fb00076610227e7cbf8b2bad2f31379e11b8a415e",
+    "czas": "2026-12-16 23:48",
+    "asset": "125205037450574",
+    "moderacja": "Approved",
+    "use": true
+  }
+}

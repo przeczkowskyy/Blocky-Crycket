@@ -49,6 +49,9 @@ def zbuduj():
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Piers", (0, 3.0, 0.9))
     p.zaczep_w("OczyAttachment", "Glowa", (0, 5.1, 1.9))
+    from swiat.pustynia_potwory.klipy import kamienny_sfinks as klipy
+    klipy.dodaj(p)
+    p.ustaw_poze_renderu("idle", 0)
     return p
 
 

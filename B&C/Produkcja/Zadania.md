@@ -574,7 +574,10 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Pety Pustyni po akceptacji: klipy czterech pozostałych (psoty, popis „Sunrise Roll”), motywy efektów (też popis sfinksika), wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: ocena czterech potworów przerobionych na wzór Hourglass Guardiana (D-295), `swiat/pustynia_potwory/podglad/runda_3.jpg` · Paweł · #wysoki #gra/bc
 - [x] 2026-12-16: szkice czterech potworów Pustyni na wzór Strażnika (D-295) · agent: Paweł #gra/bc
-- [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
+- [x] 2026-12-17: pięć potworów Pustyni w Studio z animacjami ruchu i walki (pokaz, tylko Studio) — film `swiat/pustynia_potwory/podglad/potwory_w_grze.mp4` #gra/bc
+- [ ] Pustynia: prawdziwe walki z pięcioma potworami (pakiet `swiat/pustynia_pas_gra/`: statystyki, aktorzy, efekty umiejętności, brama) · agent: Paweł · #wysoki #gra/bc
+- [ ] Pustynia: jajko B do gry (D-293) · agent: Paweł · #średni #gra/bc
+- [ ] Pustynia: płynność z potworami na telefonie · Paweł · #średni #gra/bc
 - [x] ~~Las: podmiana pięciu potworów na nowe modele (D-294)~~ — odwołane 16.12 (D-296); najpierw próba eksportu na Forest Slime — `swiat/las_potwory_candy/ZLECENIE_KAROL.md` · agent: Karol · #wysoki #gra/bc
   - 2026-12-16: eksport nową drogą sprawdzony dla wszystkich pięciu (kości, zaczepy i klipy zgodne z obecnymi); narzędzie wdrożenia `swiat/las_potwory_candy/wdroz.py` gotowe; wgranie pilota do Studio czeka na koniec publikacji gry
   - 2026-12-16 21:52: wszystkie pięć w Studio (szablony walki i pasy); walki w Play przeszły: Forest Slime (2×) i Grove Guardian. Zostało: płynność na telefonie, wygląd na pasie w świetle mapy, „Znane słabości” z README

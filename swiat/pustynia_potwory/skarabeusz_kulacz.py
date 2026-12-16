@@ -76,6 +76,9 @@ def zbuduj():
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Cialo", (0, 2.0, 1.4))
     p.zaczep_w("KulaAttachment", "Kula", KULA[0])
+    from swiat.pustynia_potwory.klipy import skarabeusz_kulacz as klipy
+    klipy.dodaj(p)
+    p.ustaw_poze_renderu("idle", 0)
     return p
 
 

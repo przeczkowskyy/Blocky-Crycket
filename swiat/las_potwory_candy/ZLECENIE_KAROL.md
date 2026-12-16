@@ -1,5 +1,7 @@
 # Zlecenie: potwory Lasu, Bagna i Dżungli w nowym stylu (D-294)
 
+> **Odwołane 16.12.2026 decyzją Karola (D-296): stare potwory Lasu, Bagna i Dżungli zostają.** Tekst niżej to historia.
+
 Od: Paweł (16.12.2026), spisał jego agent. Dla: Karol i jego agent.
 
 ## Po co

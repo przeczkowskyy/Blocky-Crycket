@@ -73,6 +73,9 @@ Ten sam wzór co Bagno i Dżungla (D-076):
 
 ## 3. Przeciwnicy
 
+> **Stan 17.12.2026:** modele (wzór: Hourglass Guardian, D-295) i klipy stoją w Studio jako pokaz — `swiat/pustynia_potwory/do_gry/`. Opisy ruchów niżej powstały dla pierwszych, weselszych szkiców: rytm i umiejętności zostały, ale bez tańców i żartów. Klatki trafienia są w `swiat/pustynia_potwory/klipy/<id>.py` (`CHWILE`). Walk jeszcze nie ma.
+
+
 *Wygląd według szkiców `swiat/pustynia_potwory/podglad/runda_3.jpg`. Opisy animacji niżej powstały dla wcześniejszych, zabawnych wersji; przed robieniem klipów trzeba je dopasować do groźniejszych modeli (D-295).*
 
 Przepis jak w Bagnie i Dżungli: potwór z Lasu o podobnej roli razy mnożnik krainy k (robocze k ≈ 1,22), plus jedna cecha, której nie ma żaden wcześniejszy potwór.

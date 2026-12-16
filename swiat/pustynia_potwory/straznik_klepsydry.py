@@ -75,6 +75,9 @@ def zbuduj():
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Piers", (0, 7.4, 2.4))
     p.zaczep_w("KoronaAttachment", "Korona", (0, 12.4, 0.4))
+    from swiat.pustynia_potwory.klipy import straznik_klepsydry as klipy
+    klipy.dodaj(p)
+    p.ustaw_poze_renderu("idle", 0)
     return p
 
 

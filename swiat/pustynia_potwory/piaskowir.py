@@ -66,6 +66,9 @@ def zbuduj():
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 3.9, 1.6))
     p.zaczep_w("PociskAttachment", "DlonP", (-2.8, 4.9, 1.0))
+    from swiat.pustynia_potwory.klipy import piaskowir as klipy
+    klipy.dodaj(p)
+    p.ustaw_poze_renderu("idle", 0)
     return p
 
 

@@ -81,6 +81,9 @@ def zbuduj():
     p.zaczep_w("ZadloAttachment", "Kwiat", (0, 5.0, 0.1))
     for s, zn in STRONY:
         p.zaczep_w("Piesc%sAttachment" % s, "Dlon" + s, lu((2.75, 2.9, 2.9), zn))
+    from swiat.pustynia_potwory.klipy import skorpion_cierniogon as klipy
+    klipy.dodaj(p)
+    p.ustaw_poze_renderu("idle", 0)
     return p
 
 

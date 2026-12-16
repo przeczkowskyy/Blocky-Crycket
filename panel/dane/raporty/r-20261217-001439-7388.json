@@ -1,0 +1,20 @@
+{
+ "id": "r-20261217-001439-7388",
+ "tytul": "Pustynia: pięć potworów w Studio, chodzą i walczą (pokaz)",
+ "opis_md": "- Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx i Hourglass Guardian stoją na Pustyni z animacjami ruchu i walki.\n- Podejdź do potwora w Play: stanie przodem i pokaże po kolei ciosy, umiejętności, unik i upadek.\n- To pokaz: bez obrażeń i nagród, działa tylko w Studio (publikacja gry go nie pokaże graczom).\n- Na komputerze 60 kl./s; telefon niesprawdzony.\n- Karol: kontener ReplicatedStorage/SiatkiPotworow wrócił, ale ma tylko wpisy Pustyni — Las, Bagno i Dżungla bez zmian (D-296).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-17T00:14:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/PustyniaPotwory",
+   "etykieta": "Potwory Pustyni"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

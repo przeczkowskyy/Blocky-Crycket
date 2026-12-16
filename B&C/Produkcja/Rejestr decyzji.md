@@ -1991,6 +1991,7 @@ Gra: bc
 - Paweł: „dobra, na Hourglass Guardian mega, na jego podstawie popraw resztę przeciwników pustyni”.
 - **Hourglass Guardian** w wersji z `swiat/pustynia_potwory/podglad/poprawki.jpg` jest przyjęty: ciosany piaskowiec, ciemny brąz, oszczędne złoto i turkus, świecący bursztyn, wąskie oczy.
 - **Scarab Roller, Sandwhirl, Thorntail Scorpion i Sandstone Sphinx** do przerobienia w tym samym języku; nowe szkice do akceptacji. Zastępuje przyjęcie ich wyglądu z D-293. Jajko B zostaje.
+- Dopisek agenta 2026-12-17: po obejrzeniu szkiców Paweł zlecił 16.12 „porób ich animacje ruchu i walki oraz spróbujmy wgrać do naszej planszy w Studio”. Zlecenie wykonane; osobnej, wyraźnej akceptacji wyglądu czterech potworów jeszcze nie ma (zadanie w [[Zadania]]).
 
 ### D-296 Potwory Lasu, Bagna i Dżungli zostają w starym wyglądzie (zmienia D-294)
 ✅ zatwierdzona · styl / potwory · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 22:05, po zrzutach walk z nowymi potworami Lasu · zdecydował: Karol 2026-12-16

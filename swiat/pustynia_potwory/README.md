@@ -25,6 +25,16 @@ Status: potwory przyjęte, jajko w wariancie **B** (D-293, Paweł 16.12.2026). R
 Po akceptacji: dopisać klipy (`p.klip(...)`) w modułach i skierować `podglad_postaci.py` / `przebuduj.py` na
 `blender_gladkie.py` (zwykły `blender_postac.py` nie zna nowych brył). Eksport GLB/FBX tą drogą nie był jeszcze próbowany.
 
+## W Studio (17.12.2026)
+
+`python -B swiat/pustynia_potwory/do_gry/wdroz.py <krok> [id …]`, kolejno: `siatki` (Blender, siatka na kość) → `wgraj` → `wstaw` (`ReplicatedStorage/SiatkiPotworow`) → `szablon` (rig z Motor6D) → `klipy` → `pokaz`. Zmieniony klip: samo `klipy <id>`. Zmieniony model: od `siatki`. Cofnięcie: `usun`.
+
+- Klipy: `klipy/<id>.py` — `dodaj(p)`, `CHWILE` (klatki trafienia), `KROK_STUDY` (studów na cykl chodu). Piaskowir i skorpion korzystają z narzędzi w pliku skarabeusza, sfinks z pliku strażnika.
+- Podgląd klipu: `podglad_klipu.py`; filmy wszystkich klipów: `podglad/klipy_<id>.mp4`, w grze: `podglad/potwory_w_grze.mp4`.
+- `PokazPotworow.client.luau` działa tylko w Studio; to nie jest walka.
+- Pomarańczowy Neon `FF7A0A` w świetle gry robi się żółty, więc w Studio idzie `FF5E00`.
+- Słabe miejsca: przedramiona Strażnika wchodzą w boki przy przekręcaniu klepsydry; kula Sandwhirla zostaje w dłoni po rzucie (pocisk dorobi warstwa walki).
+
 ## Zasady rodziny Pustyni
 
 Wzór: `straznik_klepsydry.py`. Nowy potwór tej krainy ma spełniać wszystkie punkty.

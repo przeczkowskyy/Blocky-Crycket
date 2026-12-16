@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 00:30 · Claude Code u Pawła (potwory Pustyni w Studio, z animacjami)
+- **Na zlecenie Pawła** („porób ich animacje ruchu i walki oraz spróbujmy wgrać do naszej planszy w Studio”): Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx i Hourglass Guardian wgrane jako modele (moderacja: zatwierdzone) i ustawione na Pustyni. Razem 50 klipów: spoczynek, ruch, atak, umiejętności, trafienie, unik, upadek, wiwat; Sfinks ma przebudzenie, Strażnik ryk i przekręcenie klepsydry.
+- **Jak działa:** potwory krążą po swoich strefach, a gdy gracz podejdzie, jeden staje przodem i pokazuje ruchy walki. To pokaz po stronie klienta: bez obrażeń, nagród i zapisów, **tylko w Studio** — przy publikacji gry nic nie zobaczą gracze.
+- **Droga do gry:** siatki na kościach narzędziem Karola (`swiat/las_potwory_candy/wdroz.py`, `test_walki2/budowa/szablon.luau`), 16–22 siatki na potwora zamiast setek brył; te same szablony wejdą później do prawdziwych walk.
+- **Sprawdzone w Play:** wszystkie pięć chodzi i gra klipy, konsola bez błędów pokazu, 60 kl./s z potworami i bez nich na komputerze Pawła. **Nie sprawdzone:** telefon.
+- **Studio:** `ReplicatedStorage/PustyniaPotwory` (rigi, klipy, skrypt pokazu), `ReplicatedStorage/SiatkiPotworow` (pięć nowych wpisów; kontener wrócił po D-296 tylko dla Pustyni). Cofnięcie pokazu: `wdroz.py usun`.
+- `swiat/las_potwory_candy/ZLECENIE_KAROL.md` oznaczone jako odwołane (D-296).
+- Pliki: `swiat/pustynia_potwory/` (klipy/, do_gry/, podglad_klipu.py, filmy w podglad/); notatki: [[Zadania]], [[Rejestr decyzji]], [[Pustynia — plan krainy (propozycja)]].
+
 ## 2026-12-16 23:30 · Claude Code u Karola (drobne poprawki po D-292)
 - **Dymek odmowy poradnika** („FINISH THE TUTORIAL FIRST!”) jest teraz na dole ekranu, nad dolną ramką okna — u góry zasłaniał tytuł otwartego okna (np. FORGE). Na telefonie stoi między gałką a skokiem. Próba Play poradnika do kroku maga 18/18, tytuł FORGE widoczny na zrzucie. W Studio, gra jeszcze nie opublikowana.
 - **Kurczące się napisy** (`TextWrapped = false` razem z `TextScaled`, jak w karczmie przed poprawką): sprawdzone w cutscence krainy i przymierzalni strojów — tam napisy mają stały rozmiar z układu, więc błędu nie ma; komiks treningu jest poza grą od 30.11.
