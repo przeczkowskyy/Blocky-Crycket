@@ -1,0 +1,41 @@
+{
+ "model": "lesny_slime_candy",
+ "wzor": "lesny_slime",
+ "kosci_zgodne": true,
+ "kosci_brak": [],
+ "kosci_nowe": [],
+ "zaczepy_zgodne": true,
+ "klipy_zgodne": true,
+ "klipy": [
+  "atak",
+  "idle",
+  "ruch",
+  "trafienie",
+  "umiejetnosc",
+  "unik",
+  "upadek",
+  "wiwat"
+ ],
+ "bryly": [
+  106,
+  98
+ ],
+ "gladki": true,
+ "pliki": [
+  "lesny_slime_candy.blend",
+  "lesny_slime_candy.fbx",
+  "lesny_slime_candy.glb",
+  "lesny_slime_candy__atak.fbx",
+  "lesny_slime_candy__idle.fbx",
+  "lesny_slime_candy__ruch.fbx",
+  "lesny_slime_candy__trafienie.fbx",
+  "lesny_slime_candy__umiejetnosc.fbx",
+  "lesny_slime_candy__unik.fbx",
+  "lesny_slime_candy__upadek.fbx",
+  "lesny_slime_candy__wiwat.fbx",
+  "lesny_slime_candy_raport.json",
+  "lesny_slime_candy_tekstury"
+ ],
+ "sciezki_w_fbx_naprawione": 108,
+ "slady_dysku": []
+}

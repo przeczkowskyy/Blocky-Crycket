@@ -1,0 +1,663 @@
+{
+ "id": "lesny_slime_candy",
+ "nazwa": "Forest Slime",
+ "rodzaj": "postac",
+ "siatki": [
+  {
+   "nazwa": "Dol_Geo",
+   "kosc": "Dol",
+   "trojkaty": 1218,
+   "wierzcholki": 655,
+   "wymiary": [
+    3.06,
+    2.752,
+    3.1
+   ],
+   "min": [
+    -1.53,
+    -0.01,
+    -1.53
+   ],
+   "max": [
+    1.53,
+    2.742,
+    1.57
+   ]
+  },
+  {
+   "nazwa": "Kielek_Geo",
+   "kosc": "Kielek",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.288,
+    0.786,
+    0.29
+   ],
+   "min": [
+    -0.144,
+    2.433,
+    -0.345
+   ],
+   "max": [
+    0.144,
+    3.219,
+    -0.055
+   ]
+  },
+  {
+   "nazwa": "ListekL_Geo",
+   "kosc": "ListekL",
+   "trojkaty": 114,
+   "wierzcholki": 61,
+   "wymiary": [
+    0.748,
+    0.379,
+    0.468
+   ],
+   "min": [
+    0.027,
+    2.995,
+    -0.594
+   ],
+   "max": [
+    0.775,
+    3.374,
+    -0.126
+   ]
+  },
+  {
+   "nazwa": "ListekP_Geo",
+   "kosc": "ListekP",
+   "trojkaty": 114,
+   "wierzcholki": 61,
+   "wymiary": [
+    0.747,
+    0.379,
+    0.468
+   ],
+   "min": [
+    -0.775,
+    2.995,
+    -0.594
+   ],
+   "max": [
+    -0.028,
+    3.374,
+    -0.126
+   ]
+  },
+  {
+   "nazwa": "Oczy_Geo",
+   "kosc": "Oczy",
+   "trojkaty": 792,
+   "wierzcholki": 424,
+   "wymiary": [
+    2.0,
+    1.287,
+    0.252
+   ],
+   "min": [
+    -1.0,
+    0.908,
+    1.196
+   ],
+   "max": [
+    1.0,
+    2.195,
+    1.448
+   ]
+  },
+  {
+   "nazwa": "Powieki_Geo",
+   "kosc": "Powieki",
+   "trojkaty": 120,
+   "wierzcholki": 64,
+   "wymiary": [
+    1.949,
+    0.31,
+    0.237
+   ],
+   "min": [
+    -0.971,
+    1.275,
+    1.141
+   ],
+   "max": [
+    0.978,
+    1.585,
+    1.378
+   ]
+  },
+  {
+   "nazwa": "OczyRad_Geo",
+   "kosc": "OczyRad",
+   "trojkaty": 120,
+   "wierzcholki": 64,
+   "wymiary": [
+    1.951,
+    0.406,
+    0.24
+   ],
+   "min": [
+    -0.97,
+    1.212,
+    1.133
+   ],
+   "max": [
+    0.981,
+    1.618,
+    1.373
+   ]
+  },
+  {
+   "nazwa": "OczyZac_Geo",
+   "kosc": "OczyZac",
+   "trojkaty": 176,
+   "wierzcholki": 96,
+   "wymiary": [
+    1.88,
+    0.635,
+    0.197
+   ],
+   "min": [
+    -0.94,
+    1.104,
+    1.156
+   ],
+   "max": [
+    0.94,
+    1.739,
+    1.353
+   ]
+  },
+  {
+   "nazwa": "OczyWiel_Geo",
+   "kosc": "OczyWiel",
+   "trojkaty": 440,
+   "wierzcholki": 236,
+   "wymiary": [
+    2.096,
+    1.16,
+    0.194
+   ],
+   "min": [
+    -1.048,
+    0.86,
+    1.156
+   ],
+   "max": [
+    1.048,
+    2.02,
+    1.35
+   ]
+  },
+  {
+   "nazwa": "Usta_Geo",
+   "kosc": "Usta",
+   "trojkaty": 138,
+   "wierzcholki": 77,
+   "wymiary": [
+    0.5,
+    0.355,
+    0.132
+   ],
+   "min": [
+    -0.25,
+    0.67,
+    1.334
+   ],
+   "max": [
+    0.25,
+    1.025,
+    1.466
+   ]
+  },
+  {
+   "nazwa": "UstaO_Geo",
+   "kosc": "UstaO",
+   "trojkaty": 82,
+   "wierzcholki": 45,
+   "wymiary": [
+    0.342,
+    0.42,
+    0.06
+   ],
+   "min": [
+    -0.171,
+    0.61,
+    1.279
+   ],
+   "max": [
+    0.171,
+    1.03,
+    1.339
+   ]
+  },
+  {
+   "nazwa": "UstaRad_Geo",
+   "kosc": "UstaRad",
+   "trojkaty": 142,
+   "wierzcholki": 77,
+   "wymiary": [
+    0.68,
+    0.507,
+    0.111
+   ],
+   "min": [
+    -0.34,
+    0.598,
+    1.228
+   ],
+   "max": [
+    0.34,
+    1.105,
+    1.339
+   ]
+  },
+  {
+   "nazwa": "UstaFala_Geo",
+   "kosc": "UstaFala",
+   "trojkaty": 86,
+   "wierzcholki": 45,
+   "wymiary": [
+    0.631,
+    0.213,
+    0.116
+   ],
+   "min": [
+    -0.315,
+    0.71,
+    1.229
+   ],
+   "max": [
+    0.316,
+    0.923,
+    1.345
+   ]
+  },
+  {
+   "nazwa": "Policzki_Geo",
+   "kosc": "Policzki",
+   "trojkaty": 144,
+   "wierzcholki": 80,
+   "wymiary": [
+    2.28,
+    0.48,
+    0.37
+   ],
+   "min": [
+    -1.14,
+    0.58,
+    0.85
+   ],
+   "max": [
+    1.14,
+    1.06,
+    1.22
+   ]
+  },
+  {
+   "nazwa": "BokL_Geo",
+   "kosc": "BokL",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.476,
+    0.7,
+    1.7
+   ],
+   "min": [
+    0.832,
+    0.2,
+    -0.85
+   ],
+   "max": [
+    1.308,
+    0.9,
+    0.85
+   ]
+  },
+  {
+   "nazwa": "BokP_Geo",
+   "kosc": "BokP",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.476,
+    0.7,
+    1.7
+   ],
+   "min": [
+    -1.308,
+    0.2,
+    -0.85
+   ],
+   "max": [
+    -0.832,
+    0.9,
+    0.85
+   ]
+  },
+  {
+   "nazwa": "Przod_Geo",
+   "kosc": "Przod",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    1.142,
+    0.55,
+    0.5
+   ],
+   "min": [
+    -0.571,
+    0.175,
+    0.52
+   ],
+   "max": [
+    0.571,
+    0.725,
+    1.02
+   ]
+  },
+  {
+   "nazwa": "Tyl_Geo",
+   "kosc": "Tyl",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    1.616,
+    0.7,
+    0.5
+   ],
+   "min": [
+    -0.808,
+    0.2,
+    -1.32
+   ],
+   "max": [
+    0.808,
+    0.9,
+    -0.82
+   ]
+  },
+  {
+   "nazwa": "Lisc_Geo",
+   "kosc": "Lisc",
+   "trojkaty": 114,
+   "wierzcholki": 61,
+   "wymiary": [
+    1.133,
+    0.175,
+    0.688
+   ],
+   "min": [
+    -0.244,
+    1.566,
+    -0.591
+   ],
+   "max": [
+    0.889,
+    1.741,
+    0.097
+   ]
+  },
+  {
+   "nazwa": "Grzybek_Geo",
+   "kosc": "Grzybek",
+   "trojkaty": 104,
+   "wierzcholki": 58,
+   "wymiary": [
+    0.78,
+    0.7,
+    0.78
+   ],
+   "min": [
+    -1.11,
+    0.42,
+    -0.84
+   ],
+   "max": [
+    -0.33,
+    1.12,
+    -0.06
+   ]
+  },
+  {
+   "nazwa": "Kula_Geo",
+   "kosc": "Kula",
+   "trojkaty": 104,
+   "wierzcholki": 56,
+   "wymiary": [
+    0.532,
+    0.56,
+    0.56
+   ],
+   "min": [
+    -0.266,
+    0.58,
+    0.62
+   ],
+   "max": [
+    0.266,
+    1.14,
+    1.18
+   ]
+  },
+  {
+   "nazwa": "Plusk_Geo",
+   "kosc": "Plusk",
+   "trojkaty": 288,
+   "wierzcholki": 162,
+   "wymiary": [
+    1.43,
+    0.344,
+    1.09
+   ],
+   "min": [
+    -0.7,
+    0.08,
+    -0.53
+   ],
+   "max": [
+    0.73,
+    0.424,
+    0.56
+   ]
+  },
+  {
+   "nazwa": "KroplaL_Geo",
+   "kosc": "KroplaL",
+   "trojkaty": 72,
+   "wierzcholki": 40,
+   "wymiary": [
+    0.44,
+    0.328,
+    0.44
+   ],
+   "min": [
+    1.53,
+    0.0,
+    0.63
+   ],
+   "max": [
+    1.97,
+    0.328,
+    1.07
+   ]
+  },
+  {
+   "nazwa": "KroplaP_Geo",
+   "kosc": "KroplaP",
+   "trojkaty": 72,
+   "wierzcholki": 40,
+   "wymiary": [
+    0.374,
+    0.279,
+    0.374
+   ],
+   "min": [
+    -1.887,
+    0.0,
+    0.863
+   ],
+   "max": [
+    -1.513,
+    0.279,
+    1.237
+   ]
+  },
+  {
+   "nazwa": "KroplaT_Geo",
+   "kosc": "KroplaT",
+   "trojkaty": 72,
+   "wierzcholki": 40,
+   "wymiary": [
+    0.352,
+    0.262,
+    0.352
+   ],
+   "min": [
+    1.024,
+    0.0,
+    -1.876
+   ],
+   "max": [
+    1.376,
+    0.262,
+    -1.524
+   ]
+  }
+ ],
+ "trojkaty_razem": 4912,
+ "tekstury": {
+  "rozmiar_px": 64,
+  "kolory_materialy": 21
+ },
+ "typ": "stwor",
+ "skala": 1.0,
+ "wymiary_ciala": [
+  3.857,
+  3.384,
+  3.446
+ ],
+ "wymiary_z_akcesoriami": [
+  3.857,
+  3.384,
+  3.446
+ ],
+ "zakres_z_akcesoriami": [
+  [
+   -1.887,
+   -0.01,
+   -1.876
+  ],
+  [
+   1.97,
+   3.374,
+   1.57
+  ]
+ ],
+ "kosci": [
+  "Root",
+  "Cialo",
+  "Dol",
+  "Gora",
+  "Kielek",
+  "ListekL",
+  "ListekP",
+  "Oczy",
+  "Powieki",
+  "OczyRad",
+  "OczyZac",
+  "OczyWiel",
+  "Usta",
+  "UstaO",
+  "UstaRad",
+  "UstaFala",
+  "Policzki",
+  "BokL",
+  "BokP",
+  "Przod",
+  "Tyl",
+  "Lisc",
+  "Grzybek",
+  "Kula",
+  "Plusk",
+  "KroplaL",
+  "KroplaP",
+  "KroplaT"
+ ],
+ "zaczepy": [
+  "RootAttachment",
+  "GlowaAttachment",
+  "PyskAttachment",
+  "PluskAttachment"
+ ],
+ "znaczniki_att": [
+  "Root_Att",
+  "Glowa_Att",
+  "Pysk_Att",
+  "Plusk_Att"
+ ],
+ "klipy": [
+  {
+   "n": "idle",
+   "dlugosc": 60,
+   "fps": 30,
+   "sekundy": 2.0,
+   "petla": true
+  },
+  {
+   "n": "ruch",
+   "dlugosc": 24,
+   "fps": 30,
+   "sekundy": 0.8,
+   "petla": true
+  },
+  {
+   "n": "atak",
+   "dlugosc": 30,
+   "fps": 30,
+   "sekundy": 1.0,
+   "petla": false
+  },
+  {
+   "n": "umiejetnosc",
+   "dlugosc": 66,
+   "fps": 30,
+   "sekundy": 2.2,
+   "petla": false
+  },
+  {
+   "n": "trafienie",
+   "dlugosc": 18,
+   "fps": 30,
+   "sekundy": 0.6,
+   "petla": false
+  },
+  {
+   "n": "unik",
+   "dlugosc": 27,
+   "fps": 30,
+   "sekundy": 0.9,
+   "petla": false
+  },
+  {
+   "n": "upadek",
+   "dlugosc": 60,
+   "fps": 30,
+   "sekundy": 2.0,
+   "petla": false
+  },
+  {
+   "n": "wiwat",
+   "dlugosc": 40,
+   "fps": 30,
+   "sekundy": 1.33,
+   "petla": true
+  }
+ ],
+ "akcesoria": [],
+ "ostrzezenia": []
+}

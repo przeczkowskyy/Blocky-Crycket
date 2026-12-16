@@ -1,0 +1,727 @@
+{
+ "id": "muchomornik_candy",
+ "nazwa": "Shroomling",
+ "rodzaj": "postac",
+ "siatki": [
+  {
+   "nazwa": "Biodra_Geo",
+   "kosc": "Biodra",
+   "trojkaty": 76,
+   "wierzcholki": 40,
+   "wymiary": [
+    1.122,
+    0.46,
+    1.062
+   ],
+   "min": [
+    -0.561,
+    0.4,
+    -0.531
+   ],
+   "max": [
+    0.561,
+    0.86,
+    0.531
+   ]
+  },
+  {
+   "nazwa": "Tulow_Geo",
+   "kosc": "Tulow",
+   "trojkaty": 416,
+   "wierzcholki": 218,
+   "wymiary": [
+    1.482,
+    0.86,
+    1.362
+   ],
+   "min": [
+    -0.741,
+    0.68,
+    -0.652
+   ],
+   "max": [
+    0.741,
+    1.54,
+    0.71
+   ]
+  },
+  {
+   "nazwa": "Glowa_Geo",
+   "kosc": "Glowa",
+   "trojkaty": 1326,
+   "wierzcholki": 715,
+   "wymiary": [
+    1.42,
+    1.34,
+    1.575
+   ],
+   "min": [
+    -0.71,
+    1.38,
+    -0.63
+   ],
+   "max": [
+    0.71,
+    2.72,
+    0.945
+   ]
+  },
+  {
+   "nazwa": "Kapelusz_Geo",
+   "kosc": "Kapelusz",
+   "trojkaty": 1156,
+   "wierzcholki": 612,
+   "wymiary": [
+    2.945,
+    1.43,
+    2.707
+   ],
+   "min": [
+    -1.448,
+    2.145,
+    -1.423
+   ],
+   "max": [
+    1.497,
+    3.575,
+    1.284
+   ]
+  },
+  {
+   "nazwa": "Zarodnik0_Geo",
+   "kosc": "Zarodnik0",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.259,
+    0.299,
+    0.299
+   ],
+   "min": [
+    -0.873,
+    2.875,
+    0.187
+   ],
+   "max": [
+    -0.614,
+    3.174,
+    0.486
+   ]
+  },
+  {
+   "nazwa": "Zarodnik1_Geo",
+   "kosc": "Zarodnik1",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.239,
+    0.276,
+    0.276
+   ],
+   "min": [
+    0.684,
+    2.77,
+    0.161
+   ],
+   "max": [
+    0.923,
+    3.046,
+    0.437
+   ]
+  },
+  {
+   "nazwa": "Zarodnik2_Geo",
+   "kosc": "Zarodnik2",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.279,
+    0.322,
+    0.322
+   ],
+   "min": [
+    -0.276,
+    2.926,
+    0.421
+   ],
+   "max": [
+    0.003,
+    3.248,
+    0.743
+   ]
+  },
+  {
+   "nazwa": "Zarodnik3_Geo",
+   "kosc": "Zarodnik3",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.239,
+    0.276,
+    0.276
+   ],
+   "min": [
+    0.236,
+    2.707,
+    -0.888
+   ],
+   "max": [
+    0.475,
+    2.983,
+    -0.612
+   ]
+  },
+  {
+   "nazwa": "Zarodnik4_Geo",
+   "kosc": "Zarodnik4",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.259,
+    0.299,
+    0.299
+   ],
+   "min": [
+    -0.813,
+    2.885,
+    -0.618
+   ],
+   "max": [
+    -0.554,
+    3.184,
+    -0.319
+   ]
+  },
+  {
+   "nazwa": "Zarodnik5_Geo",
+   "kosc": "Zarodnik5",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.239,
+    0.276,
+    0.276
+   ],
+   "min": [
+    0.728,
+    2.647,
+    -0.48
+   ],
+   "max": [
+    0.967,
+    2.923,
+    -0.204
+   ]
+  },
+  {
+   "nazwa": "Zarodnik6_Geo",
+   "kosc": "Zarodnik6",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.298,
+    0.344,
+    0.345
+   ],
+   "min": [
+    0.068,
+    2.871,
+    -0.139
+   ],
+   "max": [
+    0.366,
+    3.215,
+    0.206
+   ]
+  },
+  {
+   "nazwa": "Zarodnik7_Geo",
+   "kosc": "Zarodnik7",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.259,
+    0.299,
+    0.299
+   ],
+   "min": [
+    -0.363,
+    2.874,
+    -0.466
+   ],
+   "max": [
+    -0.104,
+    3.173,
+    -0.167
+   ]
+  },
+  {
+   "nazwa": "Zarodnik8_Geo",
+   "kosc": "Zarodnik8",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.239,
+    0.276,
+    0.276
+   ],
+   "min": [
+    0.391,
+    2.882,
+    0.451
+   ],
+   "max": [
+    0.63,
+    3.158,
+    0.727
+   ]
+  },
+  {
+   "nazwa": "Zarodnik9_Geo",
+   "kosc": "Zarodnik9",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.219,
+    0.253,
+    0.253
+   ],
+   "min": [
+    -0.489,
+    2.885,
+    -0.995
+   ],
+   "max": [
+    -0.27,
+    3.138,
+    -0.742
+   ]
+  },
+  {
+   "nazwa": "Broda_Geo",
+   "kosc": "Broda",
+   "trojkaty": 270,
+   "wierzcholki": 147,
+   "wymiary": [
+    1.084,
+    1.037,
+    0.381
+   ],
+   "min": [
+    -0.542,
+    0.66,
+    0.479
+   ],
+   "max": [
+    0.542,
+    1.697,
+    0.86
+   ]
+  },
+  {
+   "nazwa": "Powieki_Geo",
+   "kosc": "Powieki",
+   "trojkaty": 160,
+   "wierzcholki": 84,
+   "wymiary": [
+    1.16,
+    0.708,
+    0.359
+   ],
+   "min": [
+    -0.58,
+    2.126,
+    0.369
+   ],
+   "max": [
+    0.58,
+    2.834,
+    0.728
+   ]
+  },
+  {
+   "nazwa": "RamieL_Geo",
+   "kosc": "RamieL",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.536,
+    0.72,
+    0.396
+   ],
+   "min": [
+    0.42,
+    0.822,
+    -0.198
+   ],
+   "max": [
+    0.956,
+    1.542,
+    0.198
+   ]
+  },
+  {
+   "nazwa": "DlonL_Geo",
+   "kosc": "DlonL",
+   "trojkaty": 180,
+   "wierzcholki": 96,
+   "wymiary": [
+    0.5,
+    0.548,
+    0.6
+   ],
+   "min": [
+    0.55,
+    0.562,
+    -0.23
+   ],
+   "max": [
+    1.05,
+    1.11,
+    0.37
+   ]
+  },
+  {
+   "nazwa": "NogaL_Geo",
+   "kosc": "NogaL",
+   "trojkaty": 48,
+   "wierzcholki": 26,
+   "wymiary": [
+    0.42,
+    0.46,
+    0.42
+   ],
+   "min": [
+    0.09,
+    0.15,
+    -0.21
+   ],
+   "max": [
+    0.51,
+    0.61,
+    0.21
+   ]
+  },
+  {
+   "nazwa": "StopaL_Geo",
+   "kosc": "StopaL",
+   "trojkaty": 120,
+   "wierzcholki": 66,
+   "wymiary": [
+    0.52,
+    0.37,
+    0.84
+   ],
+   "min": [
+    0.04,
+    -0.01,
+    -0.27
+   ],
+   "max": [
+    0.56,
+    0.36,
+    0.57
+   ]
+  },
+  {
+   "nazwa": "RamieP_Geo",
+   "kosc": "RamieP",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.536,
+    0.72,
+    0.396
+   ],
+   "min": [
+    -0.956,
+    0.822,
+    -0.198
+   ],
+   "max": [
+    -0.42,
+    1.542,
+    0.198
+   ]
+  },
+  {
+   "nazwa": "DlonP_Geo",
+   "kosc": "DlonP",
+   "trojkaty": 180,
+   "wierzcholki": 96,
+   "wymiary": [
+    0.5,
+    0.548,
+    0.6
+   ],
+   "min": [
+    -1.05,
+    0.562,
+    -0.23
+   ],
+   "max": [
+    -0.55,
+    1.11,
+    0.37
+   ]
+  },
+  {
+   "nazwa": "NogaP_Geo",
+   "kosc": "NogaP",
+   "trojkaty": 48,
+   "wierzcholki": 26,
+   "wymiary": [
+    0.42,
+    0.46,
+    0.42
+   ],
+   "min": [
+    -0.51,
+    0.15,
+    -0.21
+   ],
+   "max": [
+    -0.09,
+    0.61,
+    0.21
+   ]
+  },
+  {
+   "nazwa": "StopaP_Geo",
+   "kosc": "StopaP",
+   "trojkaty": 120,
+   "wierzcholki": 66,
+   "wymiary": [
+    0.52,
+    0.37,
+    0.84
+   ],
+   "min": [
+    -0.56,
+    -0.01,
+    -0.27
+   ],
+   "max": [
+    -0.04,
+    0.36,
+    0.57
+   ]
+  },
+  {
+   "nazwa": "Laska_Geo",
+   "kosc": "Laska",
+   "trojkaty": 450,
+   "wierzcholki": 243,
+   "wymiary": [
+    0.676,
+    2.082,
+    0.559
+   ],
+   "min": [
+    -1.298,
+    0.031,
+    -0.08
+   ],
+   "max": [
+    -0.622,
+    2.113,
+    0.479
+   ]
+  },
+  {
+   "nazwa": "ZarodekL0_Geo",
+   "kosc": "ZarodekL0",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.164,
+    0.19,
+    0.19
+   ],
+   "min": [
+    -1.402,
+    1.825,
+    0.145
+   ],
+   "max": [
+    -1.238,
+    2.015,
+    0.335
+   ]
+  },
+  {
+   "nazwa": "ZarodekL1_Geo",
+   "kosc": "ZarodekL1",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.148,
+    0.171,
+    0.172
+   ],
+   "min": [
+    -1.454,
+    1.574,
+    -0.086
+   ],
+   "max": [
+    -1.306,
+    1.745,
+    0.086
+   ]
+  },
+  {
+   "nazwa": "ZarodekL2_Geo",
+   "kosc": "ZarodekL2",
+   "trojkaty": 24,
+   "wierzcholki": 14,
+   "wymiary": [
+    0.148,
+    0.172,
+    0.171
+   ],
+   "min": [
+    -1.194,
+    1.414,
+    0.174
+   ],
+   "max": [
+    -1.046,
+    1.586,
+    0.345
+   ]
+  }
+ ],
+ "trojkaty_razem": 5022,
+ "tekstury": {
+  "rozmiar_px": 64,
+  "kolory_materialy": 24
+ },
+ "typ": "stwor",
+ "skala": 1.0,
+ "wymiary_ciala": [
+  2.951,
+  3.585,
+  2.707
+ ],
+ "wymiary_z_akcesoriami": [
+  2.951,
+  3.585,
+  2.707
+ ],
+ "zakres_z_akcesoriami": [
+  [
+   -1.454,
+   -0.01,
+   -1.423
+  ],
+  [
+   1.497,
+   3.575,
+   1.284
+  ]
+ ],
+ "kosci": [
+  "Root",
+  "Biodra",
+  "Tulow",
+  "Glowa",
+  "Kapelusz",
+  "Zarodnik0",
+  "Zarodnik1",
+  "Zarodnik2",
+  "Zarodnik3",
+  "Zarodnik4",
+  "Zarodnik5",
+  "Zarodnik6",
+  "Zarodnik7",
+  "Zarodnik8",
+  "Zarodnik9",
+  "Broda",
+  "Powieki",
+  "RamieL",
+  "DlonL",
+  "NogaL",
+  "StopaL",
+  "RamieP",
+  "DlonP",
+  "NogaP",
+  "StopaP",
+  "Laska",
+  "ZarodekL0",
+  "ZarodekL1",
+  "ZarodekL2"
+ ],
+ "zaczepy": [
+  "RootAttachment",
+  "GlowaAttachment",
+  "ChmuraAttachment",
+  "LaskaAttachment"
+ ],
+ "znaczniki_att": [
+  "Root_Att",
+  "Glowa_Att",
+  "Chmura_Att",
+  "Laska_Att"
+ ],
+ "klipy": [
+  {
+   "n": "idle",
+   "dlugosc": 72,
+   "fps": 30,
+   "sekundy": 2.4,
+   "petla": true
+  },
+  {
+   "n": "ruch",
+   "dlugosc": 24,
+   "fps": 30,
+   "sekundy": 0.8,
+   "petla": true
+  },
+  {
+   "n": "atak",
+   "dlugosc": 27,
+   "fps": 30,
+   "sekundy": 0.9,
+   "petla": false
+  },
+  {
+   "n": "umiejetnosc",
+   "dlugosc": 60,
+   "fps": 30,
+   "sekundy": 2.0,
+   "petla": false
+  },
+  {
+   "n": "trafienie",
+   "dlugosc": 18,
+   "fps": 30,
+   "sekundy": 0.6,
+   "petla": false
+  },
+  {
+   "n": "unik",
+   "dlugosc": 27,
+   "fps": 30,
+   "sekundy": 0.9,
+   "petla": false
+  },
+  {
+   "n": "upadek",
+   "dlugosc": 60,
+   "fps": 30,
+   "sekundy": 2.0,
+   "petla": false
+  },
+  {
+   "n": "wiwat",
+   "dlugosc": 60,
+   "fps": 30,
+   "sekundy": 2.0,
+   "petla": true
+  }
+ ],
+ "akcesoria": [],
+ "ostrzezenia": []
+}

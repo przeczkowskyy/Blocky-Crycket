@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Karola (D-294: potwory Lasu, Bagna i Dżungli w nowym stylu)
+- **Las:** eksport FBX/GLB pięciu nowych potworów przez gładki skrypt Pawła (`swiat/pustynia_potwory/blender_gladkie.py`, bez zmian w jego plikach); kości, zaczepy i klipy zgodne z obecnymi modelami u wszystkich pięciu. Nowe narzędzia: `swiat/las_potwory_candy/eksport.py`, `kawalki_blender.py`, `wdroz.py` (podział na siatki po kościach, wgranie, wstawienie do biblioteki `ReplicatedStorage/SiatkiPotworow`, przebudowa szablonu walki, cofnięcie). Do Studio jeszcze nic nie weszło: pilot (Forest Slime) czeka na koniec publikacji gry.
+- **Bagno i Dżungla:** po 5 potworów w nowym stylu (sam Blender, 0 kredytów), na kościach i klipach obecnych modeli; plansze „obecne obok nowych” w panelu do akceptacji (`swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`). Strażnik Topieli ma ok. 10,5 tys. trójkątów (do przycięcia).
+- **Znalezisko dla Pawła:** w `swiat/pustynia_potwory/ksztalty.py` `toczony` w modelu o skali ≠ 1 wychodzi za głęboki (spłaszczenie w `pg` mnożone drugi raz przez skalę); obejście opisane w `swiat/las_potwory_candy/README.md` („Pułapki”).
+- Pliki: `swiat/las_potwory_candy/` (README, narzędzia), `swiat/bagno_potwory_candy/`, `swiat/dzungla_potwory_candy/`, `swiat/postacie/wynik/candy_*/` (raporty eksportu), raporty panelu; notatki: [[Zadania]].
+
 ## 2026-12-16 noc · Claude Code u Karola (D-292: balans walki)
 - **Karol (uwagi z gry):** bohater używa „MIGHTY SLASH” na 1. poziomie bez niczego w drzewku i w SKILLS; krytyki biją mocniej niż umiejętności; Strażnik Gaju tylko trochę silniejszy od trolla; przy dwóch umiejętnościach na manę jedna nie działa; tarcze czarów za mocne; ognisty enchant działa jak trucizna.
 - **W Studio (gry nie publikowaliśmy):**

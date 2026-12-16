@@ -576,7 +576,9 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] 2026-12-16: szkice czterech potworów Pustyni na wzór Strażnika (D-295) · agent: Paweł #gra/bc
 - [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
 - [ ] Las: podmiana pięciu potworów na nowe modele (D-294), najpierw próba eksportu na Forest Slime — `swiat/las_potwory_candy/ZLECENIE_KAROL.md` · agent: Karol · #wysoki #gra/bc
+  - 2026-12-16: eksport nową drogą sprawdzony dla wszystkich pięciu (kości, zaczepy i klipy zgodne z obecnymi); narzędzie wdrożenia `swiat/las_potwory_candy/wdroz.py` gotowe; wgranie pilota do Studio czeka na koniec publikacji gry
 - [ ] Bagno i Dżungla: 10 potworów w nowym stylu (D-294), najpierw plansze do akceptacji — to samo zlecenie · agent: Karol · #wysoki #gra/bc
+  - 2026-12-16: plansze gotowe i w panelu do akceptacji — `swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`
 - [x] 2026-12-16: poprawione szkice Lasu, spokojniejszy skorpion, nowy Strażnik Klepsydry; zlecenie dla agenta Karola w repo #gra/bc
 - [x] 2026-12-16: ocena szkiców potworów Lasu (pytanie 243, D-294) · Paweł #gra/bc
 - [x] 2026-12-16: ocena szkiców potworów Pustyni i jajka (D-293: potwory przyjęte, jajko B) · Paweł #gra/bc

@@ -1,0 +1,41 @@
+{
+ "model": "cierniowy_wilk_candy",
+ "wzor": "cierniowy_wilk",
+ "kosci_zgodne": true,
+ "kosci_brak": [],
+ "kosci_nowe": [],
+ "zaczepy_zgodne": true,
+ "klipy_zgodne": true,
+ "klipy": [
+  "atak",
+  "idle",
+  "ruch",
+  "ryk",
+  "trafienie",
+  "umiejetnosc",
+  "unik",
+  "upadek"
+ ],
+ "bryly": [
+  181,
+  131
+ ],
+ "gladki": true,
+ "pliki": [
+  "cierniowy_wilk_candy.blend",
+  "cierniowy_wilk_candy.fbx",
+  "cierniowy_wilk_candy.glb",
+  "cierniowy_wilk_candy__atak.fbx",
+  "cierniowy_wilk_candy__idle.fbx",
+  "cierniowy_wilk_candy__ruch.fbx",
+  "cierniowy_wilk_candy__ryk.fbx",
+  "cierniowy_wilk_candy__trafienie.fbx",
+  "cierniowy_wilk_candy__umiejetnosc.fbx",
+  "cierniowy_wilk_candy__unik.fbx",
+  "cierniowy_wilk_candy__upadek.fbx",
+  "cierniowy_wilk_candy_raport.json",
+  "cierniowy_wilk_candy_tekstury"
+ ],
+ "sciezki_w_fbx_naprawione": 108,
+ "slady_dysku": []
+}

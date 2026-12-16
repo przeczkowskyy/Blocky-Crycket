@@ -1,0 +1,41 @@
+{
+ "model": "straznik_gaju_candy",
+ "wzor": "straznik_gaju",
+ "kosci_zgodne": true,
+ "kosci_brak": [],
+ "kosci_nowe": [],
+ "zaczepy_zgodne": true,
+ "klipy_zgodne": true,
+ "klipy": [
+  "atak",
+  "idle",
+  "ruch",
+  "ryk",
+  "trafienie",
+  "umiejetnosc",
+  "unik",
+  "upadek"
+ ],
+ "bryly": [
+  370,
+  198
+ ],
+ "gladki": true,
+ "pliki": [
+  "straznik_gaju_candy.blend",
+  "straznik_gaju_candy.fbx",
+  "straznik_gaju_candy.glb",
+  "straznik_gaju_candy__atak.fbx",
+  "straznik_gaju_candy__idle.fbx",
+  "straznik_gaju_candy__ruch.fbx",
+  "straznik_gaju_candy__ryk.fbx",
+  "straznik_gaju_candy__trafienie.fbx",
+  "straznik_gaju_candy__umiejetnosc.fbx",
+  "straznik_gaju_candy__unik.fbx",
+  "straznik_gaju_candy__upadek.fbx",
+  "straznik_gaju_candy_raport.json",
+  "straznik_gaju_candy_tekstury"
+ ],
+ "sciezki_w_fbx_naprawione": 108,
+ "slady_dysku": []
+}

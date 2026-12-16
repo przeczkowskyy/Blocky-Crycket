@@ -42,9 +42,23 @@ Pliki pośrednie idą do folderu tymczasowego (można wskazać zmienną `LAS_CAN
 
 ## Czego nie sprawdzono
 
-- Importu do Studio, eksportu FBX/GLB, kolorów w świetle gry i wydajności na telefonie.
+- Kolorów w świetle gry i wydajności na telefonie.
 - Klipów okiem poza klatkami ataku i mrugnięciem. Pozostałe sprawdzone tylko liczbowo, co druga klatka.
 - Przenikania części na sąsiednich kościach (kontrola je pomija).
+
+## Eksport i wdrożenie do gry (D-294, 16.12.2026)
+
+**Eksport** (sprawdzony dla wszystkich pięciu): `python -B swiat/las_potwory_candy/eksport.py <modul>` woła `podglad_postaci.py` z gładkim skryptem Pawła (`swiat/pustynia_potwory/blender_gladkie.py`, bez zmian w jego plikach). Wynik trafia do `swiat/postacie/wynik/candy_<id>/`: FBX, GLB i `.blend` (poza gitem) oraz `porownanie.json` (kości, zaczepy i klipy porównane z obecnym modelem; u wszystkich pięciu zgodne).
+
+**Droga do gry.** Walki i pasy biorą szablony `Workspace/TestWalki2/Aktorzy/<klucz>` (kości jako niewidoczne części, Motor6D, klipy przez `Transform`). Konwerter na bryły (`roblox_klocki`) nie przyjmuje gładkich kształtów, więc potwór wchodzi jako siatki:
+
+1. `python -B swiat/las_potwory_candy/wdroz.py kawalki <modul>` — eksport, kontrola zgodności i Blender w tle (`kawalki_blender.py`). Dzieli model w pozie spoczynku na jedną siatkę na kość, a skórę (galaretę slime'a) zostawia osobno. Wynik: `candy_<id>/<id>_candy_kawalki.glb|json`.
+2. `wdroz.py wgraj <modul> --studio <id>` — wgranie GLB jako Model przez Open Cloud (stan w `zasoby.json`, zapisywany przed wysłaniem), czekanie na moderację i zgoda na użycie w grze.
+3. `wdroz.py wstaw <modul> --studio <id>` — wstawia model do `ReplicatedStorage/SiatkiPotworow`, mierzy części i dopasowuje dwa układy (Blender → stawy szablonu, Blender → wstawione części). Przerywa przy błędzie powyżej 0,02 / 0,05 studa albo braku części. Buduje wpis biblioteki: każda siatka ma atrybuty `Kosc` i `Rel` (położenie względem kości), skóra `Skora` i `SkoraY`.
+4. `wdroz.py szablon <modul> --studio <id>` — przebudowa szablonu przez `swiat/test_walki2/zbuduj.py --tylko-aktorzy <klucz>`. `budowa/szablon.luau` bierze siatki z biblioteki, gdy wpis istnieje, a bez niego buduje bryły jak dotąd.
+5. `wdroz.py cofnij <modul> --studio <id>` — usuwa wpis biblioteki i przebudowuje szablon z brył.
+
+Kolejność: najpierw Forest Slime i próba walki w Play (`swiat/test_walki2/testy/proba_play.py`), dopiero potem pozostałe cztery.
 
 ## Jak przerobić kolejną krainę
 
@@ -82,3 +96,5 @@ Na przykładzie Bagna i Dżungli. Nowy folder `swiat/<kraina>_potwory_candy/`, o
 - Materiał świecący (`poswiata`, `swiecacy`) wychodzi dużo jaśniejszy niż zapis koloru.
 - Dwa modele o tym samym `id` w jednej scenie mieszają kolory. Dla wersji „przed” zmień `id`.
 - `&` w ścieżce repo: zawsze cudzysłów.
+- Model w skali innej niż 1 (np. Ropucha z Chatką, `skala` 2,9): `toczony` wychodzi za głęboki, bo spłaszczenie zapisane w kluczu `pg` jest drugi raz mnożone przez skalę modelu (biblioteka Pawła, `ksztalty.py`). Obejście w `swiat/bagno_potwory_candy/ropucha_z_chatka.py`: po zbudowaniu podzielić `pg` części toczonych przez `p.skala`.
+- `miekki`: małe `kw` = okrągła bryła, duże = prawie skrzynka. Ściany chatki i płyty pancerza mają `kw` 0,55–0,9.

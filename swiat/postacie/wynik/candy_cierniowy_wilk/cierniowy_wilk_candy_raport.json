@@ -1,0 +1,571 @@
+{
+ "id": "cierniowy_wilk_candy",
+ "nazwa": "Thorn Wolf",
+ "rodzaj": "postac",
+ "siatki": [
+  {
+   "nazwa": "Zad_Geo",
+   "kosc": "Zad",
+   "trojkaty": 452,
+   "wierzcholki": 244,
+   "wymiary": [
+    1.406,
+    1.514,
+    2.307
+   ],
+   "min": [
+    -0.705,
+    1.89,
+    -1.825
+   ],
+   "max": [
+    0.701,
+    3.404,
+    0.482
+   ]
+  },
+  {
+   "nazwa": "Klatka_Geo",
+   "kosc": "Klatka",
+   "trojkaty": 590,
+   "wierzcholki": 325,
+   "wymiary": [
+    1.906,
+    2.245,
+    1.955
+   ],
+   "min": [
+    -0.953,
+    1.286,
+    -0.147
+   ],
+   "max": [
+    0.953,
+    3.531,
+    1.808
+   ]
+  },
+  {
+   "nazwa": "Glowa_Geo",
+   "kosc": "Glowa",
+   "trojkaty": 1598,
+   "wierzcholki": 875,
+   "wymiary": [
+    2.31,
+    2.221,
+    3.257
+   ],
+   "min": [
+    -1.155,
+    2.021,
+    0.573
+   ],
+   "max": [
+    1.155,
+    4.242,
+    3.83
+   ]
+  },
+  {
+   "nazwa": "Szczeka_Geo",
+   "kosc": "Szczeka",
+   "trojkaty": 158,
+   "wierzcholki": 89,
+   "wymiary": [
+    0.61,
+    0.46,
+    1.06
+   ],
+   "min": [
+    -0.305,
+    2.52,
+    2.5
+   ],
+   "max": [
+    0.305,
+    2.98,
+    3.56
+   ]
+  },
+  {
+   "nazwa": "UchoL_Geo",
+   "kosc": "UchoL",
+   "trojkaty": 80,
+   "wierzcholki": 44,
+   "wymiary": [
+    0.551,
+    1.004,
+    0.34
+   ],
+   "min": [
+    0.105,
+    3.455,
+    1.912
+   ],
+   "max": [
+    0.656,
+    4.459,
+    2.252
+   ]
+  },
+  {
+   "nazwa": "UchoP_Geo",
+   "kosc": "UchoP",
+   "trojkaty": 80,
+   "wierzcholki": 44,
+   "wymiary": [
+    0.551,
+    1.004,
+    0.34
+   ],
+   "min": [
+    -0.656,
+    3.455,
+    1.912
+   ],
+   "max": [
+    -0.105,
+    4.459,
+    2.252
+   ]
+  },
+  {
+   "nazwa": "Powieki_Geo",
+   "kosc": "Powieki",
+   "trojkaty": 96,
+   "wierzcholki": 52,
+   "wymiary": [
+    1.296,
+    0.555,
+    0.397
+   ],
+   "min": [
+    -0.648,
+    3.116,
+    2.291
+   ],
+   "max": [
+    0.648,
+    3.671,
+    2.688
+   ]
+  },
+  {
+   "nazwa": "LapaPrzodL_Gora_Geo",
+   "kosc": "LapaPrzodL_Gora",
+   "trojkaty": 126,
+   "wierzcholki": 67,
+   "wymiary": [
+    0.8,
+    1.59,
+    0.83
+   ],
+   "min": [
+    0.048,
+    0.997,
+    0.55
+   ],
+   "max": [
+    0.848,
+    2.587,
+    1.38
+   ]
+  },
+  {
+   "nazwa": "LapaPrzodL_Dol_Geo",
+   "kosc": "LapaPrzodL_Dol",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.426,
+    1.202,
+    0.425
+   ],
+   "min": [
+    0.187,
+    0.23,
+    0.788
+   ],
+   "max": [
+    0.613,
+    1.432,
+    1.213
+   ]
+  },
+  {
+   "nazwa": "LapaPrzodL_Stopa_Geo",
+   "kosc": "LapaPrzodL_Stopa",
+   "trojkaty": 144,
+   "wierzcholki": 86,
+   "wymiary": [
+    0.58,
+    0.4,
+    0.9
+   ],
+   "min": [
+    0.11,
+    0.0,
+    0.78
+   ],
+   "max": [
+    0.69,
+    0.4,
+    1.68
+   ]
+  },
+  {
+   "nazwa": "LapaTylL_Gora_Geo",
+   "kosc": "LapaTylL_Gora",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.628,
+    1.268,
+    1.074
+   ],
+   "min": [
+    0.142,
+    1.316,
+    -1.687
+   ],
+   "max": [
+    0.77,
+    2.584,
+    -0.613
+   ]
+  },
+  {
+   "nazwa": "LapaTylL_Dol_Geo",
+   "kosc": "LapaTylL_Dol",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.534,
+    1.497,
+    0.873
+   ],
+   "min": [
+    0.133,
+    0.176,
+    -1.635
+   ],
+   "max": [
+    0.667,
+    1.673,
+    -0.762
+   ]
+  },
+  {
+   "nazwa": "LapaTylL_Stopa_Geo",
+   "kosc": "LapaTylL_Stopa",
+   "trojkaty": 144,
+   "wierzcholki": 86,
+   "wymiary": [
+    0.58,
+    0.4,
+    0.9
+   ],
+   "min": [
+    0.11,
+    0.0,
+    -1.67
+   ],
+   "max": [
+    0.69,
+    0.4,
+    -0.77
+   ]
+  },
+  {
+   "nazwa": "LapaPrzodP_Gora_Geo",
+   "kosc": "LapaPrzodP_Gora",
+   "trojkaty": 126,
+   "wierzcholki": 67,
+   "wymiary": [
+    0.8,
+    1.59,
+    0.83
+   ],
+   "min": [
+    -0.848,
+    0.997,
+    0.55
+   ],
+   "max": [
+    -0.048,
+    2.587,
+    1.38
+   ]
+  },
+  {
+   "nazwa": "LapaPrzodP_Dol_Geo",
+   "kosc": "LapaPrzodP_Dol",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.426,
+    1.202,
+    0.425
+   ],
+   "min": [
+    -0.613,
+    0.23,
+    0.788
+   ],
+   "max": [
+    -0.187,
+    1.432,
+    1.213
+   ]
+  },
+  {
+   "nazwa": "LapaPrzodP_Stopa_Geo",
+   "kosc": "LapaPrzodP_Stopa",
+   "trojkaty": 144,
+   "wierzcholki": 86,
+   "wymiary": [
+    0.58,
+    0.4,
+    0.9
+   ],
+   "min": [
+    -0.69,
+    0.0,
+    0.78
+   ],
+   "max": [
+    -0.11,
+    0.4,
+    1.68
+   ]
+  },
+  {
+   "nazwa": "LapaTylP_Gora_Geo",
+   "kosc": "LapaTylP_Gora",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.628,
+    1.268,
+    1.074
+   ],
+   "min": [
+    -0.77,
+    1.316,
+    -1.687
+   ],
+   "max": [
+    -0.142,
+    2.584,
+    -0.613
+   ]
+  },
+  {
+   "nazwa": "LapaTylP_Dol_Geo",
+   "kosc": "LapaTylP_Dol",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.534,
+    1.497,
+    0.873
+   ],
+   "min": [
+    -0.667,
+    0.176,
+    -1.635
+   ],
+   "max": [
+    -0.133,
+    1.673,
+    -0.762
+   ]
+  },
+  {
+   "nazwa": "LapaTylP_Stopa_Geo",
+   "kosc": "LapaTylP_Stopa",
+   "trojkaty": 144,
+   "wierzcholki": 86,
+   "wymiary": [
+    0.58,
+    0.4,
+    0.9
+   ],
+   "min": [
+    -0.69,
+    0.0,
+    -1.67
+   ],
+   "max": [
+    -0.11,
+    0.4,
+    -0.77
+   ]
+  },
+  {
+   "nazwa": "Ogon_Geo",
+   "kosc": "Ogon",
+   "trojkaty": 80,
+   "wierzcholki": 42,
+   "wymiary": [
+    0.656,
+    0.696,
+    1.303
+   ],
+   "min": [
+    -0.328,
+    2.289,
+    -2.667
+   ],
+   "max": [
+    0.328,
+    2.985,
+    -1.364
+   ]
+  },
+  {
+   "nazwa": "OgonKoniec_Geo",
+   "kosc": "OgonKoniec",
+   "trojkaty": 560,
+   "wierzcholki": 316,
+   "wymiary": [
+    1.557,
+    1.752,
+    1.786
+   ],
+   "min": [
+    -0.778,
+    1.598,
+    -3.969
+   ],
+   "max": [
+    0.779,
+    3.35,
+    -2.183
+   ]
+  }
+ ],
+ "trojkaty_razem": 5002,
+ "tekstury": {
+  "rozmiar_px": 64,
+  "kolory_materialy": 20
+ },
+ "typ": "stwor",
+ "skala": 1.0,
+ "wymiary_ciala": [
+  2.31,
+  4.459,
+  7.799
+ ],
+ "wymiary_z_akcesoriami": [
+  2.31,
+  4.459,
+  7.799
+ ],
+ "zakres_z_akcesoriami": [
+  [
+   -1.155,
+   0.0,
+   -3.969
+  ],
+  [
+   1.155,
+   4.459,
+   3.83
+  ]
+ ],
+ "kosci": [
+  "Root",
+  "Zad",
+  "Klatka",
+  "Glowa",
+  "Szczeka",
+  "UchoL",
+  "UchoP",
+  "Powieki",
+  "LapaPrzodL_Gora",
+  "LapaPrzodL_Dol",
+  "LapaPrzodL_Stopa",
+  "LapaTylL_Gora",
+  "LapaTylL_Dol",
+  "LapaTylL_Stopa",
+  "LapaPrzodP_Gora",
+  "LapaPrzodP_Dol",
+  "LapaPrzodP_Stopa",
+  "LapaTylP_Gora",
+  "LapaTylP_Dol",
+  "LapaTylP_Stopa",
+  "Ogon",
+  "OgonKoniec"
+ ],
+ "zaczepy": [
+  "RootAttachment",
+  "GlowaAttachment",
+  "PyskAttachment"
+ ],
+ "znaczniki_att": [
+  "Root_Att",
+  "Glowa_Att",
+  "Pysk_Att"
+ ],
+ "klipy": [
+  {
+   "n": "idle",
+   "dlugosc": 72,
+   "fps": 30,
+   "sekundy": 2.4,
+   "petla": true
+  },
+  {
+   "n": "ruch",
+   "dlugosc": 16,
+   "fps": 30,
+   "sekundy": 0.53,
+   "petla": true
+  },
+  {
+   "n": "atak",
+   "dlugosc": 27,
+   "fps": 30,
+   "sekundy": 0.9,
+   "petla": false
+  },
+  {
+   "n": "umiejetnosc",
+   "dlugosc": 54,
+   "fps": 30,
+   "sekundy": 1.8,
+   "petla": false
+  },
+  {
+   "n": "trafienie",
+   "dlugosc": 18,
+   "fps": 30,
+   "sekundy": 0.6,
+   "petla": false
+  },
+  {
+   "n": "unik",
+   "dlugosc": 28,
+   "fps": 30,
+   "sekundy": 0.93,
+   "petla": false
+  },
+  {
+   "n": "upadek",
+   "dlugosc": 56,
+   "fps": 30,
+   "sekundy": 1.87,
+   "petla": false
+  },
+  {
+   "n": "ryk",
+   "dlugosc": 60,
+   "fps": 30,
+   "sekundy": 2.0,
+   "petla": true
+  }
+ ],
+ "akcesoria": [],
+ "ostrzezenia": []
+}

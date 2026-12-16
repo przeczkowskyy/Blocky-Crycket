@@ -1,0 +1,41 @@
+{
+ "model": "muchomornik_candy",
+ "wzor": "muchomornik",
+ "kosci_zgodne": true,
+ "kosci_brak": [],
+ "kosci_nowe": [],
+ "zaczepy_zgodne": true,
+ "klipy_zgodne": true,
+ "klipy": [
+  "atak",
+  "idle",
+  "ruch",
+  "trafienie",
+  "umiejetnosc",
+  "unik",
+  "upadek",
+  "wiwat"
+ ],
+ "bryly": [
+  129,
+  95
+ ],
+ "gladki": true,
+ "pliki": [
+  "muchomornik_candy.blend",
+  "muchomornik_candy.fbx",
+  "muchomornik_candy.glb",
+  "muchomornik_candy__atak.fbx",
+  "muchomornik_candy__idle.fbx",
+  "muchomornik_candy__ruch.fbx",
+  "muchomornik_candy__trafienie.fbx",
+  "muchomornik_candy__umiejetnosc.fbx",
+  "muchomornik_candy__unik.fbx",
+  "muchomornik_candy__upadek.fbx",
+  "muchomornik_candy__wiwat.fbx",
+  "muchomornik_candy_raport.json",
+  "muchomornik_candy_tekstury"
+ ],
+ "sciezki_w_fbx_naprawione": 108,
+ "slady_dysku": []
+}
