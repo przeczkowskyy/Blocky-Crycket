@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T21:57:00+01:00",
- "prace": [
-  {
-   "id": "d294-las-domkniecie",
-   "tytul": "Las D-294: proby walk, jasniejszy Straznik, pomiar wydajnosci",
-   "stan": "w_toku",
-   "start": "2026-12-16T21:56:20+01:00",
-   "koniec_szacowany": "2026-12-16T23:15:00+01:00",
-   "aktualizacja": "2026-12-16T21:56:20+01:00",
-   "obszary": [
-    "swiat/las_potwory_candy",
-    "studio:TestWalki2",
-    "studio:SiatkiPotworow",
-    "swiat/test_walki2/budowa"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-16T22:10:46+01:00",
+ "prace": []
 }
