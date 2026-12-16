@@ -95,6 +95,25 @@ function M.zbuduj(ctx: any): any
 	local function wart(stat: string, v: any): string
 		return wartosc(stat, v, BEZ_MN)
 	end
+	-- Karol 16.12 (D-292, zrzut „DMG 20 > 20”): ocena obrażeń broni nie zmienia liczby DMG, tylko mnoży cały cios
+	-- (D-269, oceny.mnoznikCiosu) — okno pokazuje więc premię ciosu w procentach, żeby ulepszenie było widać
+	-- mnożniki z planu serwera (plan.mnoznikCiosu), a do czasu, gdy serwer je poda — kopia oceny.mnoznikCiosu
+	-- z swiat/kuznia/ustawienia.json (DaneKuzni); przy zmianie tam zmienić też tutaj
+	local MC_KOPIA = { F = 1, D = 1.05, C = 1.1, B = 1.16, A = 1.23, S = 1.31, SS = 1.4, SSS = 1.5 }
+	local planMnoznikow: () -> any
+	local function premiaCiosu(stat: string, ocena: string?): number?
+		if BEZ_MN or stat ~= "bron" or ocena == nil then
+			return nil
+		end
+		local MC = (planMnoznikow and planMnoznikow()) or MC_KOPIA
+		if MC[ocena] == nil then
+			return nil
+		end
+		return MC[ocena] - 1
+	end
+	local function procentCiosu(p: number): string
+		return "+" .. tostring(math.floor(p * 100 + 0.5)) .. "%"
+	end
 	local strona: GuiObject = ctx.strona
 	local KZ = Kit.Kuznia
 
@@ -206,6 +225,9 @@ function M.zbuduj(ctx: any): any
 	local przedmioty: { any } = {}
 	local wybrany: any = nil
 	local plan: any = nil -- odpowiedź serwera „ulepszenie” dla wybranego przedmiotu
+	planMnoznikow = function()
+		return plan and type(plan.mnoznikCiosu) == "table" and plan.mnoznikCiosu or nil
+	end
 	local stat: string? = nil
 	local cel: string? = nil
 	-- trwające AUTO: { uid, stat, cel, prob = liczba prób, wydane = Rybki, stop = bool } albo nil
@@ -301,7 +323,14 @@ function M.zbuduj(ctx: any): any
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 34, 3)
 			local c = if wyb then celPlanu(s, cel) else nil
 			local tekst = wart(s.id, s.wartosc)
-			if c then
+			local pTeraz = premiaCiosu(s.id, s.ocena)
+			if pTeraz ~= nil then
+				tekst ..= "  " .. procentCiosu(pTeraz)
+			end
+			local pPotem = c and premiaCiosu(s.id, c.ocena)
+			if c and pPotem ~= nil then
+				tekst ..= " > " .. procentCiosu(pPotem)
+			elseif c then
 				tekst ..= " > " .. wart(s.id, c.potem)
 			elseif #(s.cele or {}) == 0 then
 				tekst ..= "  MAX"
@@ -374,9 +403,10 @@ function M.zbuduj(ctx: any): any
 			ustawIkone(sumIkona, s.id)
 			sumNazwa.Text = SKROT[s.id] or string.upper(s.id)
 			KoloOcen.ustaw(sumTeraz, s.ocena)
-			sumWart.Text = wart(s.id, s.wartosc) .. "  >"
+			local pT, pP = premiaCiosu(s.id, s.ocena), premiaCiosu(s.id, c.ocena)
+			sumWart.Text = (if pT ~= nil then procentCiosu(pT) else wart(s.id, s.wartosc)) .. "  >"
 			KoloOcen.ustaw(sumCel, c.ocena)
-			sumPotem.Text = wart(s.id, c.potem)
+			sumPotem.Text = if pP ~= nil then procentCiosu(pP) else wart(s.id, c.potem)
 			sumOpis.Text = string.format("%d roll%s in a row  -  %s to reach %s", c.rolek, if c.rolek == 1 then "" else "s", procent(c.szansa), c.ocena)
 			sumOpis.TextColor3 = GRANAT
 			cenaLbl.Text = Liczby.skrot(c.kosztMaks)
@@ -557,8 +587,10 @@ function M.zbuduj(ctx: any): any
 	local function daneKola(s: any, c: any, w: any, autoDane: any?): any
 		-- wartość statystyki przy każdej ocenie, do której koło dojdzie (z planów celów)
 		local wartosci = {}
+		-- broń: koło pokazuje premię ciosu w procentach (D-292, jak wiersz statystyki)
+		local cios = premiaCiosu(s.id, c.ocena) ~= nil
 		for _, x in ipairs(s.cele or {}) do
-			wartosci[x.ocena] = wWalce(s.id, x.potem)
+			wartosci[x.ocena] = if cios then premiaCiosu(s.id, x.ocena) else wWalce(s.id, x.potem)
 		end
 		local wy = wyglad(s.id)
 		return {
@@ -570,10 +602,10 @@ function M.zbuduj(ctx: any): any
 			skrot = SKROT[s.id] or s.id,
 			kolor = if wy then Color3.fromHex(wy.hex) else nil,
 			ikonaStat = wy,
-			teraz = wWalce(s.id, w.teraz or s.wartosc),
-			potem = wWalce(s.id, w.potem or c.potem),
+			teraz = if cios then premiaCiosu(s.id, w.obecna or s.ocena) else wWalce(s.id, w.teraz or s.wartosc),
+			potem = if cios then premiaCiosu(s.id, c.ocena) else wWalce(s.id, w.potem or c.potem),
 			wartosci = wartosci,
-			procent = s.id == "tarcza",
+			procent = s.id == "tarcza" or cios,
 			kosztRolki = w.kosztRolki or (plan and plan.kosztRolki),
 			ikony = { KuzniaPoswiata = L.Icons.KuzniaPoswiata, KuzniaRozblysk = L.Icons.KuzniaRozblysk, Rybka = Kit.Menu.Rybka },
 			tempo = if autoDane then AUTO_TEMPO else nil,
