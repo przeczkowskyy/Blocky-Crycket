@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 11:20 · Claude Code u Karola (D-287: auto-walka)
+- Zlecenie: D-287 (Karol 16.12, pytanie 209 a) — auto-walka z węzła drzewka po pierwszym Strażniku (seria 20) i z płatnej przepustki (bez limitu). Notatka: [[Auto-walka (D-287)]].
+- **Serwer serii** `src/server/AutoWalka.server.luau`: start i stop przez `AutoWalkaZdalna`, licznik serii, stop po przegranej, po limicie, przy pełnym składniku, na prośbę gracza; 5 własnych wygranych z gatunkiem w zapisie gracza (pakiet `autowalka`). Serwer potworów (kontrola 6b) przepuszcza walkę z serii tylko po sprawdzeniu, nigdy Strażnika; w serii nie ma pomijania (`SerwerWalki2`).
+- **Przycisk AUTO** (`src/client/AutoWalkaClient.client.luau`): w krainie u góry po prawej, w walce na środku prawej krawędzi; napis „AUTO 2/3”, z przepustką „AUTO 0/∞”; kłódka i dymki. Postać do potworów prowadzi `KlientPotworow`.
+- **Drzewko** (pliki Pawła w porozumieniu, commit `3db19d95`): heks AUTO FIGHT nad HERO z warunkiem „pokonany Strażnik Gaju”; ikona `HexAutoFight` wgrana. **AUTO PASS**: zaślepka w `SklepRobuxDane.Wkrotce` (produkt 0, cena robocza 249 R$), poza oknem sklepu do wyboru listy (D-288).
+- Robocze do potwierdzenia: „pełny plecak” = składnik gatunku na limicie kuźni (9 999) — pytanie 237.
+- Próba Play `tools/proba_auto_walki.py`: 13/13 (seria 3 prawdziwych walk, stop po przegranej, pełny plecak, Strażnik odrzucony, 5 własnych wygranych, pominięcie odrzucone, AUTO PASS). Wdrożone w Studio (Las, Bagno, Dżungla), gry nie publikowaliśmy. Przy okazji `test_styku.py` dostał aktualny ładunek prośby o walkę (od 13.12 `zapytaj`) i tekst odmowy `brak_odpowiedzi` w `Stale`.
+- Pliki: `src/server/AutoWalka.server.luau`, `src/client/AutoWalkaClient.client.luau`, `swiat/las_potwory/zrodla/{Stale,SerwerPotworow,KlientPotworow}`, `swiat/las_potwory/testy/test_styku.py`, `swiat/test_walki2/zrodla/{OdtwarzaczWalki2,SerwerWalki2}`, `tools/proba_auto_walki.py`; notatki `B&C/Gra/Auto-walka (D-287).md`, `B&C/UI/Okno drzewka umiejętności.md`, `B&C/Produkcja/Zadania.md`, `B&C/Produkcja/Pytania otwarte.md`.
+
 ## 2026-12-16 ok. 11:10 · Claude Code u Karola (D-287: statystyki w walce, GINGER, podpowiedź teleportu; D-288 zdanie króla)
 - Zlecenie: odpowiedzi Karola z 16.12 (pytania 187 b, 214 b, 222 a), bez auto-walki, którą robi osobna praca. W Studio, gry nie publikowaliśmy.
 - **Statystyki na ekranie walki:**

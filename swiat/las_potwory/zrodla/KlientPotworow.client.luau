@@ -39,12 +39,15 @@
 		• tryb wybrany po czekaniu na serwer już się nie zmienia (gdy szablony przyjdą później — trzeba zatrzymać i uruchomić Play);
 		• po walce, gdy kamera mimo sprzątania odtwarzacza została skryptowa, klient wraca do zwykłej kamery postaci
 		  (zabezpieczenie; odtwarzacz sam przywraca kamerę i sterowanie);
+		• auto-walka (D-287, 16.12.2026): przy serii AUTO (atrybut gracza AutoWalka od serwera) klient sam podchodzi do
+		  najbliższego potwora gatunku z AutoGatunki (bez AutoPelne, nigdy Strażnik) i prosi o walkę z flagą auto;
 		• przy złym lesie KlientTryb = "brak_biomu" (poza listą "aktorzy" / "zastepczy" z rozdz. 8.3).
 
 	Haczyk testowy (tylko Studio): Sygnaly/SterowanieKlienta (BindableFunction), Invoke(polecenie, …):
 		"stan"                    → { tryb, widoki, animowane, czesciWidokow, najblizszy = id?, podpowiedz = bool,
 		                              bohater = { klasa, poziom }, walka = bool, ukryte = liczba, bledy = liczba }
 		"walcz", id               → zaczyna walkę z tym potworem jak po E (serwer i tak sprawdza odległość) → bool
+		"walcz_auto", id          → (D-287) to samo z flagą auto (walka z serii AUTO; serwer sprawdza serię) → bool
 		"bohater", klasa, poziom  → ustawia wybór z panelu → bool
 		"wymus", id | nil         → (16.11, przelot lasu-pasa) ten widok zawsze budowany i przed innymi → true
 		"klip", id, nazwa         → (16.11) jednorazowy klip na widoku (ryk Strażnika), potem spoczynek → bool
@@ -1142,13 +1145,16 @@ end
 ------------------------------------------------------------------ walka (rozdz. 4.6, 5.1)
 -- Poprawka P2 w odtwarzaczu (rozdz. 6) jest wgrana: panel wyniku bez JESZCZE RAZ (rewanż po przegranej = ponowne E).
 local OPCJE_WALKI = { bezPowtorki = true }
-local mojaWalka: { id: string, gatunek: string, straznik: boolean }? = nil
+-- D-287 (auto-walka): walka z serii AUTO gra się normalnie (tempo gracza), bez pomijania; okno wyniku zamyka się samo
+local OPCJE_AUTO = { bezPowtorki = true, zamknijPo = Stale.AUTO_ZAMKNIJ_WYNIK_S }
+local mojaWalka: { id: string, gatunek: string, straznik: boolean, auto: boolean }? = nil
 local poWalce: () -> () -- niżej
 
 local prosbaWalkiOd = -math.huge -- M6: kiedy ten las ostatnio poprosił o walkę (odmowa po tym czasie → dymek)
 
-local function zacznijWalke(id: string): boolean
+local function zacznijWalke(id: string, auto: boolean?): boolean
 	-- M6: odmowa po stronie klienta nie jest już cicha (np. blokada po przewiniętej walce: serwer liczy pełny czas ×1)
+	-- auto = true: walka z serii AUTO (D-287) — serwer sprawdza serię gracza (krok 6b SerwerPotworow)
 	if not Odtwarzacz then
 		pokazKomunikat(Stale.KOMUNIKATY_ODMOWY.brak_odtwarzacza)
 		return false
@@ -1170,13 +1176,16 @@ local function zacznijWalke(id: string): boolean
 		id = id,
 		gatunek = if type(klucz) == "string" then klucz else "",
 		straznik = cfg ~= nil and (cfg:GetAttribute("Straznik") == true or klucz == "straznik_lasu"),
+		auto = auto == true,
 	}
 	kontener:SetAttribute("OstatniWynik", nil) -- lokalnie; odtwarzacz ustawi go w Sesja:pokazWynik
 	kontener:SetAttribute("OstatniaOdmowa", nil) -- M6: odtwarzacz wpisze tu powód odmowy serwera → dymek (niżej)
 	prosbaWalkiOd = os.clock()
 	zsynchronizujBohatera() -- poza trybem testowym: klasa gracza (stan gracza)
-	-- odtwarzacz sam wysyła prośbę do kontener.Zdalne.RozpocznijWalke2: trzy napisy z list (D-016)
-	task.spawn(Odtwarzacz.uruchom, kontener, { klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom }, OPCJE_WALKI)
+	-- odtwarzacz sam wysyła prośbę do kontener.Zdalne.RozpocznijWalke2: trzy napisy z list (D-016); D-287: czwarte
+	-- pole auto = true tylko w serii AUTO
+	local wybor = { klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom, auto = if auto then true else nil }
+	task.spawn(Odtwarzacz.uruchom, kontener, wybor, if auto then OPCJE_AUTO else OPCJE_WALKI)
 	return true
 end
 
@@ -1560,6 +1569,147 @@ local function petla(nazwa: string, okres: number, f: () -> ())
 	end)
 end
 
+------------------------------------------------------------------ auto-walka (D-287, agent Karola 16.12.2026)
+-- Serię prowadzi serwer (src/server/AutoWalka.server.luau): atrybuty gracza AutoWalka (seria trwa), AutoGatunki (gatunki
+-- z 5 własnymi wygranymi, po przecinku), AutoPelne (gatunki z pełnym składnikiem). Ten klient tylko prowadzi postać do
+-- najbliższego takiego potwora w swojej krainie i prosi o walkę z flagą auto — serwer sprawdza ją jeszcze raz (krok 6b).
+-- Strażnika nie wybiera nigdy. Lokalny atrybut gracza AutoKraina_<kontener> = postać stoi w tej krainie (przycisk AUTO,
+-- src/client/AutoWalkaClient). Brak celu przez Stale.AUTO_BEZ_CELU_S → prośba o koniec serii z powodem — przez lokalny
+-- atrybut gracza Stale.ATRYBUT_AUTO_KONIEC, który czyta i wysyła przycisk AUTO (ten klient nic nie wysyła — test_styku).
+local autoCel: string? = nil
+local autoCelOd = 0
+local autoBezCeluOd: number? = nil
+local autoPominiete: { [string]: number } = {} -- id potwora → do kiedy (os.clock) go nie wybierać
+local autoOstatniaPoz: Vector3? = nil
+local autoRuchOd = 0
+local autoSzedl = false
+local autoKraina: boolean? = nil -- ostatnio ustawiony AutoKraina_<kontener>
+
+local function zbiorZListy(a: any): { [string]: boolean }
+	local z = {}
+	if type(a) == "string" then
+		for s in string.gmatch(a, "[^,]+") do
+			z[s] = true
+		end
+	end
+	return z
+end
+
+local function autoKoniec(powod: string)
+	-- wartość z czasem: ten sam powód drugi raz też zmienia atrybut (przycisk AUTO bierze część przed „#”)
+	gracz:SetAttribute(Stale.ATRYBUT_AUTO_KONIEC, powod .. "#" .. string.format("%.2f", os.clock()))
+end
+
+local function autoZatrzymajRuch(hum: Humanoid?, hrp: BasePart?)
+	if autoSzedl and hum and hrp then
+		hum:MoveTo(hrp.Position)
+	end
+	autoSzedl = false
+	autoCel = nil
+end
+
+local function autoKrok()
+	local wKrainie = wLesie() or mojaWalka ~= nil -- walka tej krainy trwa (scena bywa na arenie biomu)
+	if autoKraina ~= wKrainie then
+		autoKraina = wKrainie
+		gracz:SetAttribute("AutoKraina_" .. kontener.Name, wKrainie) -- lokalnie (atrybut klienta nie idzie na serwer)
+	end
+	local postac = gracz.Character
+	local hum = postac and postac:FindFirstChildOfClass("Humanoid")
+	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+	if gracz:GetAttribute(Stale.ATRYBUT_AUTO) ~= true or not wKrainie or not hum or not hrp or not hrp:IsA("BasePart") then
+		autoZatrzymajRuch(hum, if hrp and hrp:IsA("BasePart") then hrp else nil)
+		autoBezCeluOd = nil
+		return
+	end
+	if not Odtwarzacz or walkaTrwa() or Odtwarzacz.czyTrwa() or mojaWalka or Odtwarzacz.wolnaZa() > 0 or hum.Health <= 0 then
+		autoSzedl = false
+		autoCel = nil
+		autoBezCeluOd = nil
+		return -- walka trwa albo odpoczynek po niej; następny cel po
+	end
+	local teraz = os.clock()
+	local p = hrp.Position
+	local gatunki = zbiorZListy(gracz:GetAttribute(Stale.ATRYBUT_AUTO_GATUNKI))
+	local pelne = zbiorZListy(gracz:GetAttribute(Stale.ATRYBUT_AUTO_PELNE))
+	-- cel: najbliższy wolny potwór gatunku z ≥ 5 wygranymi, bez pełnego składnika, nie Strażnik, w zasięgu
+	local najlepszy, najblizej, poz = nil, math.huge, nil
+	local nowe, zapelnione = false, false
+	for _, cfg in folderStanu:GetChildren() do
+		if not cfg:IsA("Configuration") or ukryte[cfg.Name] or cfg:GetAttribute("Stan") == "zajety" then
+			continue
+		end
+		local klucz = cfg:GetAttribute("Gatunek")
+		if cfg:GetAttribute("Straznik") == true or klucz == "straznik_lasu" or type(klucz) ~= "string" then
+			continue
+		end
+		local pc = cfg:GetAttribute("Pozycja")
+		if typeof(pc) ~= "Vector3" or math.abs(pc.Y - p.Y) > Stale.MAKS_ROZNICA_WYSOKOSCI then
+			continue
+		end
+		local d = Vector2.new(pc.X - p.X, pc.Z - p.Z).Magnitude
+		if d > Stale.AUTO_ZASIEG then
+			continue
+		end
+		if not gatunki[klucz] then
+			nowe = true
+			continue
+		end
+		if pelne[klucz] then
+			zapelnione = true
+			continue
+		end
+		if (autoPominiete[cfg.Name] or 0) > teraz then
+			continue
+		end
+		-- bieżący cel ma zapas (nie przeskakujemy między dwoma potworami w podobnej odległości)
+		local dd = if cfg.Name == autoCel then d - 6 else d
+		if dd < najblizej then
+			najlepszy, najblizej, poz = cfg, dd, pc
+		end
+	end
+	if not najlepszy then
+		autoZatrzymajRuch(hum, hrp)
+		autoBezCeluOd = autoBezCeluOd or teraz
+		if teraz - (autoBezCeluOd :: number) >= Stale.AUTO_BEZ_CELU_S then
+			autoBezCeluOd = nil
+			autoKoniec(if zapelnione then "pelny_plecak" elseif nowe then "nowe_gatunki" else "brak_celu")
+		end
+		return
+	end
+	autoBezCeluOd = nil
+	local id = najlepszy.Name
+	if id ~= autoCel then
+		autoCel, autoCelOd = id, teraz
+	end
+	local g = gatunek(najlepszy:GetAttribute("Gatunek"))
+	local zasieg = Stale.ZASIEG_E + (if g and type(g.promien) == "number" then g.promien else 0)
+	local d = Vector2.new(poz.X - p.X, poz.Z - p.Z).Magnitude
+	if d <= zasieg then
+		autoZatrzymajRuch(hum, hrp)
+		-- po odmowie serwera (np. inny gracz był pierwszy) ten cel czeka; po walce i tak znika albo seria staje
+		autoPominiete[id] = teraz + Stale.AUTO_POMIN_S
+		zacznijWalke(id, true)
+		return
+	end
+	if teraz - autoCelOd > Stale.AUTO_DOJSCIE_S then
+		autoPominiete[id] = teraz + Stale.AUTO_POMIN_S -- nie dało się dojść (przeszkoda): inny cel
+		autoZatrzymajRuch(hum, hrp)
+		return
+	end
+	-- idziemy do potwora (do brzegu jego zasięgu); utknięcie w miejscu → skok
+	local cel = Vector3.new(poz.X, p.Y, poz.Z)
+	hum:MoveTo(cel + (p - cel).Unit * math.max(zasieg - 2, 1))
+	autoSzedl = true
+	if autoOstatniaPoz and (p - autoOstatniaPoz).Magnitude < 0.3 and teraz - autoRuchOd > 1 then
+		hum.Jump = true
+		autoRuchOd = teraz
+	elseif not autoOstatniaPoz or (p - autoOstatniaPoz).Magnitude >= 0.3 then
+		autoRuchOd = teraz
+	end
+	autoOstatniaPoz = p
+end
+
 petla("wybór widoków", Stale.WYBOR_CO, wybierzWidoki)
 petla("budowa widoków", Stale.BUDOWA_CO, zbudujKolejny)
 petla("podpowiedź", Stale.PODPOWIEDZ_CO, odswiezPodpowiedz)
@@ -1569,6 +1719,7 @@ petla("koniec walki", 0.25, function()
 	end
 end)
 petla("panel bohatera", 0.5, odswiezWidocznoscPanelu)
+petla("auto-walka", Stale.AUTO_CO, autoKrok) -- D-287
 
 local guiBohatera: Instance? = nil
 do
@@ -1651,12 +1802,19 @@ if sterowanie and sterowanie:IsA("BindableFunction") then
 				tryb = tryb, widoki = n, animowane = liczbaAnimowanych, czesciWidokow = sumaCzesci, najblizszy = kandydat,
 				podpowiedz = podpowiedz.Enabled, bohater = { klasa = bohater.klasa, poziom = bohater.poziom },
 				walka = walkaTrwa(), ukryte = nUkrytych, bledy = licznikBledow,
+				autoCel = autoCel, autoKraina = wLesie(), -- D-287
 			}
 		elseif polecenie == "walcz" then
 			if type(a) ~= "string" then
 				return false
 			end
 			return zacznijWalke(a)
+		elseif polecenie == "walcz_auto" then
+			-- D-287: walka z flagą auto (próba odmów serwera: Strażnik, nowy gatunek, pełny składnik)
+			if type(a) ~= "string" then
+				return false
+			end
+			return zacznijWalke(a, true)
 		elseif polecenie == "bohater" then
 			return ustawBohatera(a, b)
 		elseif polecenie == "koszt" then

@@ -262,7 +262,8 @@ end
 function Sesja:ukryjInneGui()
 	local playerGui = self.gracz:FindFirstChildOfClass("PlayerGui")
 	local ukryte: { [ScreenGui]: boolean } = {}
-	local POMIJANE = { TouchGui = true, Freecam = true, LoadingScreen = true }
+	-- AutoWalka (D-287): przycisk serii AUTO zostaje na ekranie w walce (licznik serii, stop)
+	local POMIJANE = { TouchGui = true, Freecam = true, LoadingScreen = true, AutoWalka = true }
 	local function sprawdz(g: Instance)
 		if g:IsA("ScreenGui") and g ~= self.ui.gui and not POMIJANE[g.Name] and g.Enabled then
 			ukryte[g] = true
@@ -552,6 +553,10 @@ function Sesja:poprosSerwer()
 		if type(self.wybor.zestaw) == "string" then
 			odpowiedz = self:zapytaj(zdalna, { klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom,
 				zestaw = self.wybor.zestaw })
+		elseif self.wybor.auto == true then
+			-- D-287 (auto-walka, 16.12.2026): czwarte pole to wartość logiczna auto = true — serwer lasu sprawdza serię gracza
+			odpowiedz = self:zapytaj(zdalna, { klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom,
+				auto = true })
 		else
 			odpowiedz = self:zapytaj(zdalna, { klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, poziom = self.wybor.poziom })
 		end
@@ -590,7 +595,7 @@ function Sesja:poprosSerwer()
 			if self.zakonczona then
 				error("przerwano")
 			end
-		elseif powod and POWODY_CICHE[powod] then
+		elseif powod and (POWODY_CICHE[powod] or string.sub(powod, 1, 5) == "auto_") then -- D-287: odmowy serii AUTO
 			if powod == "walka_trwa" and ponowZa then
 				wolnaOd = workspace:GetServerTimeNow() + ponowZa
 			end
@@ -3786,7 +3791,8 @@ function Odtwarzacz.uruchom(kontener: Instance, wybor: any, opcje: any?): boolea
 	end
 	local s = setmetatable({
 		kontener = kontener, gracz = gracz, opcje = o, tempo = tempo,
-		wybor = { klasa = w.klasa, przeciwnik = w.przeciwnik, poziom = w.poziom, zestaw = if type(w.zestaw) == "string" then w.zestaw else nil },
+		wybor = { klasa = w.klasa, przeciwnik = w.przeciwnik, poziom = w.poziom, zestaw = if type(w.zestaw) == "string" then w.zestaw else nil,
+			auto = if w.auto == true then true else nil }, -- D-287: walka z serii AUTO (serwer lasu sprawdza serię)
 		sprzatanie = {}, utworzono = 0, faza = "prosba", zakonczona = false, zaslona = 0, zaslonaCel = 0, tau = 0, tauWyniku = 0,
 		licznikUjec = 0, zegar = 0,
 	}, Sesja)

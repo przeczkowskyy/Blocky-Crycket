@@ -262,6 +262,11 @@ zdalnaPominiecia.OnServerInvoke = function(gracz: Player, polecenie: any, zrodlo
 	if (polecenie ~= "czy" and polecenie ~= "pomin") or type(zrodlo) ~= "string" or not ZRODLA[zrodlo] then
 		return odmowaPominiecia("zly_wybor")
 	end
+	-- D-287 (auto-walka, 16.12.2026): w serii AUTO walk z krain się nie pomija (atrybut gracza ustawia tylko serwer —
+	-- src/server/AutoWalka.server.luau); tablica prototypu bez zmian
+	if zrodlo ~= kontener.Name and gracz:GetAttribute("AutoWalka") == true then
+		return odmowaPominiecia("auto")
+	end
 	local czas = workspace:GetServerTimeNow()
 	if polecenie == "czy" then
 		local ok, powod = PamiecWalk.czyMozna(pamiec, gracz.UserId, zrodlo, czas)

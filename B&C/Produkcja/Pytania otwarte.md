@@ -2528,3 +2528,12 @@ Gra: bc
 
 Szczegóły: D-288 (pytanie 217, wariant a). Zdanie agenta (D-114): (b), ale 2X EXP i ULTIMATE wystawić dopiero, gdy gra trzyma ok. 6 h (D-280) albo wejdzie Pustynia — dziś testerzy przechodzą trzy krainy w ok. 1,5 h, a z 2X EXP i auto-walką byłaby to niecała godzina. Zmienię zdanie, jeśli testerzy z 2X EXP dalej grają po przejściu (drzewko, pety, Index). Nie wdrażać wymiany Diamenty → Rybki z D-038, bo zamieniłaby jajka, kuźnię i koło w płatne losowania (PolicyService). Wykonanie po wyborze: pliki Pawła `SklepRobuxDane.luau` i `SklepRobuxClient`, produkty w Creator Dashboard, zakupy na serwerze.
 **Odpowiedź:**
+
+## 237. Karol, Paweł: auto-walka — co znaczy „pełny plecak”?
+- D-287: seria auto-walki staje „przy pełnym plecaku składników”, a gra nie ma osobnej pojemności plecaka składników.
+- (a) wdrożone roboczo: składnik gatunku doszedł do limitu kuźni (9 999) — seria omija ten gatunek, a bez celu staje;
+- (b) nowa pojemność plecaka składników (np. 200 sztuk razem), opróżnia ją kuźnia albo sprzedaż; (c) niższy limit na gatunek (np. 99).
+Gra: bc
+
+Szczegóły: [[Auto-walka (D-287)]]. Zdanie agenta (D-114): (c) na start, (b) później — przy 9 999 seria praktycznie nigdy nie stanie z tego powodu, a pełny plecak to naturalny powód powrotu do miasta (kuźnia, sprzedaż). (c) to jedna liczba w ustawieniach kuźni, (b) wymaga okna i zasad. Zmienię zdanie, jeśli testerzy wolą długie serie bez powrotów.
+**Odpowiedź:**

@@ -55,6 +55,10 @@
 	bierze bohatera z jego Sygnaly/Bohater (klasa z atrybutu Class, poziom z Level, sześć statystyk gracza; klasy i poziomu
 	od klienta wtedy nie słuchamy), a po przyjęciu walki łup idzie do Sygnaly/PrzyznajLup. Atrybut kontenera lasu
 	Stale.ATRYBUT_TESTU_BOHATERA = true (ustawiają go próby w Play) przywraca regułę testową T1 i walki bez łupu.
+
+	Auto-walka (D-287, 16.12.2026): wybór może mieć pole auto = true (walka z serii AUTO). Wtedy kontrola 6b: nigdy
+	Strażnik, a serię, 5 własnych wygranych z gatunkiem i pełny składnik sprawdza ServerStorage/AutoWalka/Sprawdz
+	(src/server/AutoWalka.server.luau); sygnał WynikWalki niesie auto = true (licznik serii, stop po przegranej).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	-- Pakiet działa wyłącznie w Studio (testy). Poza Studio (opublikowane miejsce) serwer usuwa CAŁY kontener —
@@ -839,6 +843,36 @@ local function sprawdzWybor(wybor: any): (string?, string?, string?)
 	return klasa, przeciwnik, poziom
 end
 
+-- auto-walka (D-287, agent Karola 16.12.2026): opcjonalne pole wyboru auto = true (walka z serii AUTO) — wartość
+-- logiczna, nie liczba; serię, gatunki (5 własnych wygranych) i plecak sprawdza src/server/AutoWalka.server.luau
+local function czyWalkaAuto(wybor: any): boolean
+	return type(wybor) == "table" and rawget(wybor, "auto") == true
+end
+
+-- powód odmowy walki z serii („auto_<kod>”) albo nil; bez skryptu serii — odmowa (seria nie istnieje)
+local function sprawdzAuto(gracz: Player, p: any): string?
+	if p.strefa.d.straznik == true then
+		return "auto_straznik" -- nigdy na Strażnika (D-287), niezależnie od serii
+	end
+	local folder = game:GetService("ServerStorage"):FindFirstChild(Stale.AUTO_FOLDER)
+	local f = folder and folder:FindFirstChild("Sprawdz")
+	if not f or not f:IsA("BindableFunction") then
+		return "auto_niedostepna"
+	end
+	local udalo, w = pcall(function()
+		return f:Invoke(gracz, { gatunek = p.gatunek, zrodlo = kontener.Name })
+	end)
+	if not udalo or type(w) ~= "table" then
+		warn(P .. "auto-walka: Sprawdz zgłosił błąd: " .. tostring(w))
+		return "auto_niedostepna"
+	end
+	if w.ok == true then
+		return nil
+	end
+	local kod = if type(w.powod) == "string" then "auto_" .. w.powod else "auto_niedostepna"
+	return if Stale.KOMUNIKATY_ODMOWY[kod] then kod else "auto_niedostepna"
+end
+
 local function odmowa(powod: string, ponowZa: number?)
 	if ponowZa then
 		return { ok = false, powod = powod, ponowZa = ponowZa }
@@ -966,6 +1000,15 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 		return odmowa("za_daleko")
 	end
 
+	-- 6b. walka z serii AUTO (D-287): Strażnik nigdy, reszta według serii gracza (src/server/AutoWalka.server.luau)
+	local auto = czyWalkaAuto(wybor)
+	if auto then
+		local powodAuto = sprawdzAuto(gracz, p)
+		if powodAuto then
+			return odmowa(powodAuto)
+		end
+	end
+
 	-- 7. bohater z danych gracza (swiat/stan_gracza) albo wzorcowy (reguła testowa T1, rozdz. 5.2); przeciwnik z rejestru
 	local poziomBohatera = if poziomNapis == "auto" then p.poziom else (tonumber(poziomNapis) :: number)
 	local zeStanu = bohaterZeStanu(gracz)
@@ -1025,6 +1068,7 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 		-- rzadki (10.12.2026, D-235): ranga strefy dla łupu kowala, który nie liczy już wygranych z tokenów krain
 		local info = { id = p.id, strefa = p.strefa.d.id, gatunek = p.gatunek, straznik = p.strefa.d.straznik == true,
 			rzadki = p.strefa.d.rzadki == true, wynik = walka.wynik, poziom = p.poziom, koniec = czas + walka.czas + Stale.ZAPAS_ZAJETOSCI } -- koniec pokazu ×1 (pamięć pomijania)
+		info.auto = auto -- D-287: walka z serii AUTO (licznik serii i stop po przegranej — src/server/AutoWalka.server)
 		local udaloSie, bladSygnalu = pcall(function()
 			sygnalWyniku:Fire(gracz, info)
 		end)

@@ -67,6 +67,8 @@ class TestSciezek(unittest.TestCase):
         prototyp = {"Moduly", "Klipy", "TabelaAktorow", "DaneAktorow", "OdtwarzaczWalki2", "Aktorzy",
                     "CandyWalki"}  # 10.12.2026: skórka Candy tabliczek (moduł prototypu walki)
         inne = {"HumanoidRootPart", "PlayerGui", "LasPotworyBaner", "LasPotworyBohater"}
+        # D-287 (16.12.2026): ServerStorage/AutoWalka/Sprawdz tworzy src/server/AutoWalka.server.luau (seria auto-walki)
+        inne |= {"Sprawdz"}
         for nazwa, tekst in (("serwer", SERWER), ("klient", KLIENT)):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
             with self.subTest(plik=nazwa):
@@ -153,10 +155,14 @@ class TestAtrybutow(unittest.TestCase):
 class TestZdalnej(unittest.TestCase):
     def test_ladunek_trzy_napisy(self):
         self.assertIn('self.kontener:WaitForChild("Zdalne"):WaitForChild("RozpocznijWalke2")', ODTW)
-        self.assertIn("InvokeServer({ klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, "
+        # 13.12.2026: prośba idzie przez Sesja:zapytaj (limit czasu odpowiedzi); ładunek ten sam
+        self.assertIn("zapytaj(zdalna, { klasa = self.wybor.klasa, przeciwnik = self.wybor.przeciwnik, "
                       "poziom = self.wybor.poziom })", ODTW)
         self.assertIn('rawget(wybor, "klasa"), rawget(wybor, "przeciwnik"), rawget(wybor, "poziom")', SERWER)
-        self.assertIn("{ klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom }", KLIENT)
+        # D-287 (16.12.2026): czwarte pole auto = true tylko w serii AUTO (serwer: kontrola 6b)
+        self.assertIn("{ klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom, auto = if auto then true else nil }",
+                      KLIENT)
+        self.assertIn('rawget(wybor, "auto") == true', SERWER)
         # odpowiedź: pola, które odtwarzacz czyta
         self.assertIn("return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz] }", SERWER)
         for pole in ("odpowiedz.walka", "odpowiedz.nastepnaOd", "odpowiedz.powod", "odpowiedz.ponowZa"):

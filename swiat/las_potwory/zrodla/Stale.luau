@@ -138,7 +138,31 @@ S.KOMUNIKATY_ODMOWY = {
 	blad_silnika = "The fight did not start — try again",
 	odpoczynek = "The previous fight is still going — next one in %d s", -- D-107: tylko po przerwanym pokazie (ochrona przed podwójnym startem)
 	brak_odtwarzacza = "Fight unavailable — the fight player did not load",
+	-- auto-walka (D-287): odmowy serwera dla walki z serii AUTO (powód "auto_<kod>" z src/server/AutoWalka.server)
+	auto_wylaczona = "AUTO is off",
+	auto_straznik = "AUTO never fights the Guardian — fight it yourself",
+	auto_nowy_gatunek = "Win 5 fights with this monster yourself to AUTO it",
+	auto_koniec_serii = "AUTO series done",
+	auto_pelny_plecak = "Your ingredient bag is full",
+	auto_niedostepna = "AUTO is not available right now",
+	-- 13.12.2026 (OdtwarzaczWalki2): serwer nie odpowiedział na prośbę o walkę w czasie LIMIT_ODPOWIEDZI
+	brak_odpowiedzi = "The server didn't answer, try again in a moment",
 }
+
+-- Auto-walka (D-287, Karol 16.12.2026; agent Karola): serię trzyma src/server/AutoWalka.server.luau w atrybutach gracza,
+-- ten pakiet tylko z niej korzysta — serwer potworów pyta ServerStorage/<AUTO_FOLDER>/Sprawdz przed walką z serii,
+-- klient prowadzi postać do potwora i prosi o walkę z polem auto = true (bez pomijania, okno wyniku zamyka się samo).
+S.AUTO_FOLDER = "AutoWalka"            -- ServerStorage/AutoWalka/Sprawdz (BindableFunction, tylko serwer)
+S.ATRYBUT_AUTO = "AutoWalka"           -- atrybut gracza (serwer): seria trwa
+S.ATRYBUT_AUTO_GATUNKI = "AutoGatunki" -- atrybut gracza (serwer): gatunki z ≥ 5 wygranymi, po przecinku
+S.ATRYBUT_AUTO_PELNE = "AutoPelne"     -- atrybut gracza (serwer): gatunki, których składnik ma już limit
+S.ATRYBUT_AUTO_KONIEC = "AutoKoniecKlienta" -- lokalny atrybut gracza: „powód#czas” — przycisk AUTO wysyła „stop”
+S.AUTO_ZASIEG = 90                     -- studs: cel serii szukany w tym promieniu od postaci
+S.AUTO_DOJSCIE_S = 7                   -- s: tyle postać idzie do celu, potem inny cel
+S.AUTO_POMIN_S = 8                     -- s: cel, do którego nie doszła albo który odmówił, czeka tyle
+S.AUTO_BEZ_CELU_S = 12                 -- s bez żadnego celu (z zapasem na odrodzenie) = koniec serii
+S.AUTO_ZAMKNIJ_WYNIK_S = 1.2           -- s: okno wyniku walki z serii zamyka się samo
+S.AUTO_CO = 0.25                       -- s między krokami serii u klienta
 
 ------------------------------------------------------------------ nadpisania z atrybutów kontenera
 -- Atrybut kontenera „Stale_<NAZWA>” (ustawia zbuduj.py drugiego kontenera) zastępuje istniejącą stałą tego samego
