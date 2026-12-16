@@ -1984,3 +1984,10 @@ Gra: bc
 - Paweł: „wyślij poprawione pety lasu Karolowi, zleć jego agentowi, żeby poprawił tak samo pety reszty krain; zmieńmy skorpiona, mniej kolorowy może, oraz guardiana klepsydry przebuduj kompletnie, żeby był bardziej groźny, jak Grove Guardian, coś w tym stylu”. „Pety” to tutaj potwory: chodzi o szkice pięciu potworów Lasu z pytania 243 (odczytanie agenta).
 - **Las:** pięć potworów z `swiat/las_potwory_candy/` wchodzi do gry w miejsce obecnych (kości i klipy bez zmian). **Bagno i Dżungla:** 10 potworów przerobionych tak samo; robi agent Karola.
 - **Pustynia (zmienia D-293):** Thorntail Scorpion w spokojniejszych kolorach; Hourglass Guardian budowany od nowa, groźny jak Grove Guardian. Pozostałe trzy potwory i jajko B bez zmian.
+
+### D-295 Hourglass Guardian przyjęty jako wzór dla wszystkich potworów Pustyni
+✅ zatwierdzona · styl / Pustynia / potwory · 2026-12-16 · źródło: Paweł na czacie z agentem 16.12 wieczorem · zdecydował: Paweł 2026-12-16
+Gra: bc
+- Paweł: „dobra, na Hourglass Guardian mega, na jego podstawie popraw resztę przeciwników pustyni”.
+- **Hourglass Guardian** w wersji z `swiat/pustynia_potwory/podglad/poprawki.jpg` jest przyjęty: ciosany piaskowiec, ciemny brąz, oszczędne złoto i turkus, świecący bursztyn, wąskie oczy.
+- **Scarab Roller, Sandwhirl, Thorntail Scorpion i Sandstone Sphinx** do przerobienia w tym samym języku; nowe szkice do akceptacji. Zastępuje przyjęcie ich wyglądu z D-293. Jajko B zostaje.

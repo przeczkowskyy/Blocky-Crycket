@@ -572,6 +572,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Paweł: ocena wyglądu petów Pustyni — pytanie 242 · Paweł · #średni #gra/bc
 - [x] 2026-12-16: Little Sphinx — bryła C „Classic” (leży, do chodu wstaje) i komplet klipów, film podglądu — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
 - [ ] Pety Pustyni po akceptacji: klipy czterech pozostałych (psoty, popis „Sunrise Roll”), motywy efektów (też popis sfinksika), wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
+- [ ] Pustynia: cztery potwory na wzór Hourglass Guardiana (D-295) — szkice, potem ocena Pawła · agent: Paweł · #wysoki #gra/bc
 - [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
 - [ ] Las: podmiana pięciu potworów na nowe modele (D-294), najpierw próba eksportu na Forest Slime — `swiat/las_potwory_candy/ZLECENIE_KAROL.md` · agent: Karol · #wysoki #gra/bc
 - [ ] Bagno i Dżungla: 10 potworów w nowym stylu (D-294), najpierw plansze do akceptacji — to samo zlecenie · agent: Karol · #wysoki #gra/bc

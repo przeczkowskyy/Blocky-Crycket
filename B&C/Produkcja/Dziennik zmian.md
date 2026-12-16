@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Pawła (D-295: Strażnik Klepsydry wzorem dla Pustyni)
+- **Paweł (czat):** „na Hourglass Guardian mega, na jego podstawie popraw resztę przeciwników pustyni”. Zapisane jako D-295; szkice czterech pozostałych potworów w toku. Notatki: [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-16 noc · Claude Code u Pawła (D-294: poprawione potwory i zlecenie dla agenta Karola)
 - **Las:** Forest Slime wrócił do zieleni obecnego modelu, Grove Guardian ma jaśniejszy kamień i mocniejszy kryształ, Shroomling lepiej widoczną twarz.
 - **Pustynia:** Thorntail Scorpion w zieleni kaktusa (żywy jest tylko kwiat), Hourglass Guardian zbudowany od nowa: ciosany piaskowiec, wąskie świecące oczy, klepsydra w piersi. Czeka na ocenę Pawła.
