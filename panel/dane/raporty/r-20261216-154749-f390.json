@@ -1,0 +1,25 @@
+{
+ "id": "r-20261216-154749-f390",
+ "tytul": "Legendy Lasu w grze: Świetlisty Jeleń, Złoty Żołądź, poprawiony Strażnik Gaju (D-285)",
+ "opis_md": "**Legendy Lasu w grze: Świetlisty Jeleń i Złoty Żołądź, poprawiony Strażnik Gaju (D-285)**\n\nPo „tak lec” Karola dokończona seria legend Lasu (Lv 10) — po jednej na klasę:\n\n- **Świetlisty Jeleń (Zwiadowca):** kremowy kaptur ze złotym porożem, strój z płaszczem miętowych liści, rękawice z brązowym mankietem i złotymi liśćmi, pas z dzwonkiem i piórem, buty ze złotymi zawijasami. Broń: **Łuk Świetlistego Jelenia** — łęczysko z poroża, miętowa cięciwa, krążące duchowe liście. Świeci mięta.\n- **Złoty Żołądź (Mag):** hełm-żołądź z wieńcem liści dębu, zielona szata ze złotymi liśćmi, pas ze złotą szarfą i świecącym żołędziem, buty z żołędziem na czubku. Broń: **Berło Złotego Żołędzia** — kostur ze świecącym żołędziem i liśćmi dębu. Świeci złoto.\n- **Strażnik Gaju:** rękawice i buty bliżej ikony — rękawica z kory z mchem i szmaragdami, wysokie buty z kory z liśćmi (na dole planszy przed i po).\n\n**Cała seria Lasu (3 epickie + 3 legendy):** kafelki w oknie Index (zakładka FOREST, przymiarka kliknięciem) i premia za komplet: epickie +10% / +6%, legendy +15% / +10% (główna i druga statystyka klasy, liczby robocze).\n\n**Naprawa przy okazji:** bronie setów Lasu (także pilota i epików) nie pokazywały się w łapie kota — był kij lub proca startowa, a łuk i miecz grały ruch procy i młota. Teraz właściwa broń i właściwy ruch.\n\n**Sprawdzone:** zbroje na 7 rasach bez przenikania w spoczynku; próba Play — 3 legendy na kocie w świecie i w walce, miecz, łuk i berło w łapie z właściwym ruchem, konsola czysta. Wszystko w Studio, gry nie publikowaliśmy (czekamy na Pawła).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T15:47:49+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja).md",
+   "etykieta": "Notatka setów"
+  },
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje kota"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

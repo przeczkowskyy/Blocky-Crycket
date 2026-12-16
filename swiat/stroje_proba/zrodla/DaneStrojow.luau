@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót b083376ed854.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 182f57812c89.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "b083376ed854"
+D.skrot = "182f57812c89"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -244,7 +244,9 @@ D.klasy["wojownik"] = {
 				"tarcza_pokrywka_garnka",
 				"kot_rycerz_mleczarz_miecz",
 				"tarcza_dno_banki",
+				"las_epik_troll",
 				"kot_rycerz_giermek_miecz",
+				"las_legenda_straznik",
 				"tarcza_giermka",
 				"bagno_miecz_z_wiosla",
 				"tarcza_kolo_ratunkowe",
@@ -602,6 +604,8 @@ D.klasy["zwiadowca"] = {
 				"zwiad_luk_z_wieszaka",
 				"zwiad_noz_do_masla",
 				"zwiad_sztylet_z_szyszki",
+				"las_epik_wilk",
+				"las_legenda_jelen",
 				"zwiad_luk_tropiciela",
 				"bagno_proca_z_drewna",
 				"bagno_trzcinowy_luk",
@@ -870,6 +874,8 @@ D.klasy["mag"] = {
 				"mag_kostur_z_miotly",
 				"mag_walek_czarodziejski",
 				"mag_rozdzka_ze_swieczki",
+				"las_epik_szlam",
+				"las_legenda_zoladz",
 				"mag_kostur_ucznia",
 				"bagno_wedka_czarodzieja",
 				"bagno_kostur_zarodnikow",
@@ -1829,6 +1835,22 @@ D.przedmioty["tarcza_dno_banki"] = {
 	},
 }
 D.przedmioty["tarcza_dno_banki"].segmenty = {}
+D.przedmioty["las_epik_troll"] = {
+	nazwa = "Troll Stone Cleaver",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "las_epik_troll",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -90, 0, 0 } },
+	},
+}
+D.przedmioty["las_epik_troll"].segmenty = {}
 D.przedmioty["kot_rycerz_giermek_miecz"] = {
 	nazwa = "Squire's Sword",
 	slot = "Weapon",
@@ -1845,6 +1867,22 @@ D.przedmioty["kot_rycerz_giermek_miecz"] = {
 	},
 }
 D.przedmioty["kot_rycerz_giermek_miecz"].segmenty = {}
+D.przedmioty["las_legenda_straznik"] = {
+	nazwa = "Heartwood Blade",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "las_legenda_straznik",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -75, -90, 90 } },
+	},
+}
+D.przedmioty["las_legenda_straznik"].segmenty = {}
 D.przedmioty["tarcza_giermka"] = {
 	nazwa = "Squire's Shield",
 	slot = "OffHand",
@@ -2261,6 +2299,38 @@ D.przedmioty["zwiad_sztylet_z_szyszki"] = {
 	},
 }
 D.przedmioty["zwiad_sztylet_z_szyszki"].segmenty = {}
+D.przedmioty["las_epik_wilk"] = {
+	nazwa = "Thornbow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "las_epik_wilk",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+	},
+}
+D.przedmioty["las_epik_wilk"].segmenty = {}
+D.przedmioty["las_legenda_jelen"] = {
+	nazwa = "Spirit Stag Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "las_legenda_jelen",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+	},
+}
+D.przedmioty["las_legenda_jelen"].segmenty = {}
 D.przedmioty["zwiad_luk_tropiciela"] = {
 	nazwa = "Tracker's Bow",
 	slot = "Weapon",
@@ -2518,6 +2588,38 @@ D.przedmioty["mag_rozdzka_ze_swieczki"] = {
 	},
 }
 D.przedmioty["mag_rozdzka_ze_swieczki"].segmenty = {}
+D.przedmioty["las_epik_szlam"] = {
+	nazwa = "Slime Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "las_epik_szlam",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["las_epik_szlam"].segmenty = {}
+D.przedmioty["las_legenda_zoladz"] = {
+	nazwa = "Golden Acorn Scepter",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "las_legenda_zoladz",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["las_legenda_zoladz"].segmenty = {}
 D.przedmioty["mag_kostur_ucznia"] = {
 	nazwa = "Apprentice's Staff",
 	slot = "Weapon",

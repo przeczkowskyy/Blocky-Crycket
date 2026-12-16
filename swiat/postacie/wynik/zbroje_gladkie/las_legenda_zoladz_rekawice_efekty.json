@@ -1,0 +1,25 @@
+{
+ "id": "las_legenda_zoladz_rekawice",
+ "nazwa": "Rękawice Złotego Żołędzia",
+ "set": "Złoty Żołądź",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC63A",
+ "kolor_efektu2": "FFF2B8",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    1.02,
+    0.42
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Zoladz": {
+   "neon": "FFC63A",
+   "puls": 0.7
+  }
+ }
+}

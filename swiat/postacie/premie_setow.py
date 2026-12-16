@@ -35,7 +35,10 @@ PROCENTY = {("common", "las"): (5, 3), ("common", "bagno"): (6, 4), ("common", "
             ("rare", "las"): (7, 4), ("rare", "bagno"): (8, 5), ("rare", "dzungla"): (9, 6)}
 # sety dopisane w D-285 (Ucznia, Tropiciela, epickie zbroje Dżungli Wojownika i Zwiadowcy) — liczone na końcu
 # rotacji drugiej statystyki, żeby druga statystyka dotychczasowych setów się nie przesunęła
-DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty_jaguar")
+DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty_jaguar",
+                 # sety epickie i legendarne Lasu (katalog sety_las_sklep.py, 16.12.2026)
+                 "las_epik_troll", "las_epik_wilk", "las_epik_szlam",
+                 "las_legenda_straznik", "las_legenda_jelen", "las_legenda_zoladz")
 RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
              "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}
@@ -71,7 +74,8 @@ def nazwy_setow():
 def sety():
     nazwy = nazwy_setow()
     zrodla = ["zestawy_sklep.json", "pula_wojownika_sklep.json", "zbroje_gladkie_krainy_sklep.json",
-              "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json"]
+              "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
+              "zbroje_gladkie_las_sklep.json"]     # D-285 (16.12.2026): sety epickie i legendarne Lasu
     S = {}
     for plik in zrodla:
         for p in _json(plik):

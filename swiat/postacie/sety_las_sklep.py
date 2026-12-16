@@ -30,16 +30,22 @@ REPO = os.path.dirname(os.path.dirname(TU))
 if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
-ZESTAWY = ("las_legenda_straznik",)                 # pilot; reszta serii po akceptacji
+ZESTAWY = ("las_legenda_straznik", "las_legenda_jelen", "las_legenda_zoladz")   # legendy (seria po pilocie, 16.12)
 ZESTAWY += ("las_epik_troll", "las_epik_wilk", "las_epik_szlam")             # epiki Lasu (16.12)
 RZADKOSC = {"las_legenda": ("legendary", 1.25, 2.3, 10), "las_epik": ("epic", 1.15, 1.5, 8)}
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
-SETY_EN = {"las_legenda_straznik": "Grove Guardian"}
+SETY_EN = {"las_legenda_straznik": "Grove Guardian", "las_legenda_jelen": "Spirit Stag",
+           "las_legenda_zoladz": "Golden Acorn"}
 SETY_EN.update({"las_epik_troll": "Forest Troll", "las_epik_wilk": "Thorn Wolf", "las_epik_szlam": "Slime Sorcerer"})
 # broń setu: (nazwa PL, nazwa EN, poziom, cena, baza, krok) — „bron” w jednostkach katalogu (DMG)
+# Zwiadowca i Mag tą samą proporcją co Wojownik (Rare Lasu Lv 10 + DMG 5 i +1 cecha, cena × 850/650, do 50)
 BRONIE = {"las_legenda_straznik": ("Ostrze Serca Gaju", "Heartwood Blade", 10, 850, {"bron": 20, "Strength": 3},
-                                   {"bron": 5, "Strength": 1})}
+                                   {"bron": 5, "Strength": 1}),
+          "las_legenda_jelen": ("Łuk Świetlistego Jelenia", "Spirit Stag Bow", 10, 700, {"bron": 20, "Luck": 3},
+                                {"bron": 5, "Luck": 1}),
+          "las_legenda_zoladz": ("Berło Złotego Żołędzia", "Golden Acorn Scepter", 10, 950,
+                                 {"bron": 20, "Intelligence": 4}, {"bron": 5, "Intelligence": 1})}
 # epiki Lasu (Lv 8): broń = Rare klasy (DMG 15 i cecha), cena × 600/650 (do 50) — notatka o setach, reguła liczb
 BRONIE.update({
     "las_epik_troll": ("Kamienny Tasak Trolla", "Troll Stone Cleaver", 8, 600, {"bron": 15, "Strength": 2},
@@ -117,6 +123,12 @@ def ikony():
     import numpy as np
     for bid in BRONIE:                       # wycinek bez tła z bronie_gladkie_las_legendy.py → 512 jak bronie_efekty_ikony
         im = np.array(Image.open(os.path.join(WYNIK_BRONI, bid + "_ikona.png")).convert("RGBA"))
+        # tło arkusza zamknięte między cięciwą a łęczyskiem (łuk) zostaje białą plamą — duże plamy czystej bieli → przezroczyste
+        biel = ((im[..., :3].min(2) > 238) & (im[..., 3] > 0)).astype(np.uint8)
+        n, lab, st, _c = cv2.connectedComponentsWithStats(biel, 8)
+        for k in range(1, n):
+            if st[k, cv2.CC_STAT_AREA] > 0.02 * im.shape[0] * im.shape[1]:
+                im[lab == k, 3] = 0
         ys, xs = np.nonzero(im[..., 3] > 128)
         im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         k = 512 * 0.88 / max(im.shape[:2])

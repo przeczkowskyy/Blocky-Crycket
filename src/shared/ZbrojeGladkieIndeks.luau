@@ -4,6 +4,48 @@
 -- Shared.IndeksPrzedmioty. Status: propozycja (Paweł 4.12.2026: „dodawaj też do indeksu”).
 return {
 	zestawy = {
+		{ id = "las_epik_troll", nazwa = "Forest Troll", klasa = "Warrior", kraina = "las", rzadkosc = "epic", poziom = 8, przedmioty = {
+			{ id = "las_epik_troll_helm", nazwa = "Forest Troll Skull", slot = "Helmet" },
+			{ id = "las_epik_troll_klata", nazwa = "Forest Troll Armor", slot = "Chest" },
+			{ id = "las_epik_troll_rekawice", nazwa = "Forest Troll Gloves", slot = "Gloves" },
+			{ id = "las_epik_troll_pas", nazwa = "Forest Troll Belt", slot = "Belt" },
+			{ id = "las_epik_troll_buty", nazwa = "Forest Troll Boots", slot = "Boots" },
+		} },
+		{ id = "las_epik_wilk", nazwa = "Thorn Wolf", klasa = "Scout", kraina = "las", rzadkosc = "epic", poziom = 8, przedmioty = {
+			{ id = "las_epik_wilk_helm", nazwa = "Thorn Wolf Hood", slot = "Helmet" },
+			{ id = "las_epik_wilk_klata", nazwa = "Thorn Wolf Garb", slot = "Chest" },
+			{ id = "las_epik_wilk_rekawice", nazwa = "Thorn Wolf Paws", slot = "Gloves" },
+			{ id = "las_epik_wilk_pas", nazwa = "Thorn Wolf Belt", slot = "Belt" },
+			{ id = "las_epik_wilk_buty", nazwa = "Thorn Wolf Boots", slot = "Boots" },
+		} },
+		{ id = "las_epik_szlam", nazwa = "Slime Sorcerer", klasa = "Mage", kraina = "las", rzadkosc = "epic", poziom = 8, przedmioty = {
+			{ id = "las_epik_szlam_helm", nazwa = "Slime Sorcerer Hat", slot = "Helmet" },
+			{ id = "las_epik_szlam_klata", nazwa = "Slime Sorcerer Robes", slot = "Chest" },
+			{ id = "las_epik_szlam_rekawice", nazwa = "Slime Sorcerer Mittens", slot = "Gloves" },
+			{ id = "las_epik_szlam_pas", nazwa = "Slime Sorcerer Sash", slot = "Belt" },
+			{ id = "las_epik_szlam_buty", nazwa = "Slime Sorcerer Boots", slot = "Boots" },
+		} },
+		{ id = "las_legenda_straznik", nazwa = "Grove Guardian", klasa = "Warrior", kraina = "las", rzadkosc = "legendary", poziom = 10, przedmioty = {
+			{ id = "las_legenda_straznik_helm", nazwa = "Grove Guardian Helm", slot = "Helmet" },
+			{ id = "las_legenda_straznik_klata", nazwa = "Grove Guardian Plate", slot = "Chest" },
+			{ id = "las_legenda_straznik_rekawice", nazwa = "Grove Guardian Gauntlets", slot = "Gloves" },
+			{ id = "las_legenda_straznik_pas", nazwa = "Grove Guardian Belt", slot = "Belt" },
+			{ id = "las_legenda_straznik_buty", nazwa = "Grove Guardian Boots", slot = "Boots" },
+		} },
+		{ id = "las_legenda_jelen", nazwa = "Spirit Stag", klasa = "Scout", kraina = "las", rzadkosc = "legendary", poziom = 10, przedmioty = {
+			{ id = "las_legenda_jelen_helm", nazwa = "Spirit Stag Hood", slot = "Helmet" },
+			{ id = "las_legenda_jelen_klata", nazwa = "Spirit Stag Garb", slot = "Chest" },
+			{ id = "las_legenda_jelen_rekawice", nazwa = "Spirit Stag Gloves", slot = "Gloves" },
+			{ id = "las_legenda_jelen_pas", nazwa = "Spirit Stag Belt", slot = "Belt" },
+			{ id = "las_legenda_jelen_buty", nazwa = "Spirit Stag Boots", slot = "Boots" },
+		} },
+		{ id = "las_legenda_zoladz", nazwa = "Golden Acorn", klasa = "Mage", kraina = "las", rzadkosc = "legendary", poziom = 10, przedmioty = {
+			{ id = "las_legenda_zoladz_helm", nazwa = "Golden Acorn Helm", slot = "Helmet" },
+			{ id = "las_legenda_zoladz_klata", nazwa = "Golden Acorn Robe", slot = "Chest" },
+			{ id = "las_legenda_zoladz_rekawice", nazwa = "Golden Acorn Gloves", slot = "Gloves" },
+			{ id = "las_legenda_zoladz_pas", nazwa = "Golden Acorn Belt", slot = "Belt" },
+			{ id = "las_legenda_zoladz_buty", nazwa = "Golden Acorn Boots", slot = "Boots" },
+		} },
 		{ id = "bagno_flisak", nazwa = "Raftsman", klasa = "Warrior", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
 			{ id = "bagno_flisak_helm", nazwa = "Raftsman's Straw Hat", slot = "Helmet" },
 			{ id = "bagno_flisak_klata", nazwa = "Cork Life Vest", slot = "Chest" },

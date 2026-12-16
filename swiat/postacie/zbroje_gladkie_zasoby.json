@@ -3157,8 +3157,8 @@
   "las_legenda_straznik_rekawice": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_rekawice.glb",
-    "sha256": "8594e32b3e9652e425acb3edd3e76e02741e41d02bc6a86aab6ba4861d2cdc73",
-    "czas": "2026-12-16 12:07",
+    "sha256": "a101013decc122431bc862c9fcfc6033bc66f30c7a5f9211a24aa1f085b63b22",
+    "czas": "2026-12-16 15:41",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3169,10 +3169,20 @@
         "asset": "71972143351788",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_rekawice.glb",
+        "sha256": "8594e32b3e9652e425acb3edd3e76e02741e41d02bc6a86aab6ba4861d2cdc73",
+        "czas": "2026-12-16 12:07",
+        "operacja": "e7eb6221-8564-4e72-8e74-d8f39da0a3d0",
+        "asset": "94647630352976",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "e7eb6221-8564-4e72-8e74-d8f39da0a3d0",
-    "asset": "94647630352976",
+    "operacja": "24084b7a-1833-473b-8700-0f73711b2835",
+    "asset": "135705143569375",
     "moderacja": "Approved",
     "use": true
   },
@@ -3201,8 +3211,8 @@
   "las_legenda_straznik_buty": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_buty.glb",
-    "sha256": "51cd0c629d904a6d0d8bd24b4057e98498c053ebdedc84f22df7611068fea459",
-    "czas": "2026-12-16 12:08",
+    "sha256": "b192ec788e974b6f1fe12123ab41b6117efbd8f7f45df8254b54f03e6a0012ce",
+    "czas": "2026-12-16 15:41",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3213,10 +3223,20 @@
         "asset": "74375696516773",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_buty.glb",
+        "sha256": "51cd0c629d904a6d0d8bd24b4057e98498c053ebdedc84f22df7611068fea459",
+        "czas": "2026-12-16 12:08",
+        "operacja": "67d122ae-3ecf-4752-b967-474d4c33dba9",
+        "asset": "124114382533693",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "67d122ae-3ecf-4752-b967-474d4c33dba9",
-    "asset": "124114382533693",
+    "operacja": "1e162e20-31f7-4e40-80fc-d3e9d2629f87",
+    "asset": "114557782446212",
     "moderacja": "Approved",
     "use": true
   },
@@ -3467,6 +3487,106 @@
     "czas": "2026-12-16 15:11",
     "operacja": "2f8186cf-2eb0-43f6-8e48-b7ef87522598",
     "asset": "138956136607742",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_jelen_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_jelen_helm.glb",
+    "sha256": "3ddd6105ef78abf58ace7156ceac4795ac6e7f4e4f394fe5032f43f761175940",
+    "czas": "2026-12-16 15:21",
+    "operacja": "ee9f5ffb-a8b2-4992-bc07-042ce5f197be",
+    "asset": "117860640150641",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_jelen_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_jelen_klata.glb",
+    "sha256": "ec65f44675c79d29d2646f62ff55af761bfe070c56ce1ebe07e9ce6d4bfcc6fe",
+    "czas": "2026-12-16 15:21",
+    "operacja": "4398efd6-148b-42d4-82a9-548027843b4e",
+    "asset": "134657227609044",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_jelen_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_jelen_rekawice.glb",
+    "sha256": "3f4e3af82d1b19ae8dd47cb1d56c5e705c86f79801ae3cf022bc59260397e815",
+    "czas": "2026-12-16 15:21",
+    "operacja": "5e132403-bf04-46c1-baaf-6802e9afa84c",
+    "asset": "139598006869138",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_jelen_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_jelen_pas.glb",
+    "sha256": "6a9b30421c46ebf87a8ccc2654f5a5ed00dd56d8faae09c9780a4cd6f12472aa",
+    "czas": "2026-12-16 15:21",
+    "operacja": "5e04ab62-50e7-4859-947e-83afe8f3d51d",
+    "asset": "112443563105985",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_jelen_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_jelen_buty.glb",
+    "sha256": "511aefe9f011a8f418f1c474efb9a2f0d80973d95d1ce3d7987477f214c6554d",
+    "czas": "2026-12-16 15:21",
+    "operacja": "649cca00-afd5-4508-aa89-5b3a8604de9d",
+    "asset": "139486797849648",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_zoladz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_zoladz_helm.glb",
+    "sha256": "0686a74920f5dcfa861774bf35a3aee57b92070c6f9375a9ebb04f591479c77c",
+    "czas": "2026-12-16 15:26",
+    "operacja": "02aff51d-e049-4a10-a368-d83fa8d0a697",
+    "asset": "83889372901907",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_zoladz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_zoladz_klata.glb",
+    "sha256": "188db40783b22e8c65188d19df35aa6f689ba33e7321c813a45a108069c616fe",
+    "czas": "2026-12-16 15:27",
+    "operacja": "c7dac63f-11c0-4e13-b5c6-a18e739479d5",
+    "asset": "133378242391088",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_zoladz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_zoladz_rekawice.glb",
+    "sha256": "1953f6d99a0be77a38133d46b547aa7b899471238662808b34c7fd839c19d317",
+    "czas": "2026-12-16 15:27",
+    "operacja": "f5469620-a212-42bb-8f0b-cccfe14b3b6d",
+    "asset": "112220112096435",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_zoladz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_zoladz_pas.glb",
+    "sha256": "e350bcd9344acccfc57e0e5270befd377fe06595a521feb8da80f4c7460e6d6b",
+    "czas": "2026-12-16 15:27",
+    "operacja": "4d0b743c-992f-4908-be9d-c2c867256a1c",
+    "asset": "101299692810007",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_zoladz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_zoladz_buty.glb",
+    "sha256": "ca138e4d969776bb4c9a2e46244e30d96670593f7e5f9497b6c1af107b46c54e",
+    "czas": "2026-12-16 15:27",
+    "operacja": "5ef1b66e-3dc9-4f8e-8663-84584e310456",
+    "asset": "88902807655357",
     "moderacja": "Approved",
     "use": true
   }

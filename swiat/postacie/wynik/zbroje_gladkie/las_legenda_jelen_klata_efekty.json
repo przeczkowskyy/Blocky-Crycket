@@ -1,0 +1,25 @@
+{
+ "id": "las_legenda_jelen_klata",
+ "nazwa": "Strój Świetlistego Jelenia",
+ "set": "Świetlisty Jeleń",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "8CFFD9",
+ "kolor_efektu2": "F0FFF8",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.79,
+    0.9
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Duch": {
+   "neon": "8CFFD9",
+   "puls": 0.7
+  }
+ }
+}

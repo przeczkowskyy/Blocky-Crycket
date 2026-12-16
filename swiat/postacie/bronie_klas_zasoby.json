@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 6
+      "Y180": 1
     },
-    "sprawdzono": "2026-12-07 18:45"
+    "sprawdzono": "2026-12-16 15:24"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3141,6 +3141,54 @@
         -0.0865,
         -0.197,
         0.01
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "las_legenda_jelen": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/las_legenda_jelen.glb",
+    "sha256": "0aae5ef789388341fa6a71d97bbf4480b1c95f66cac4b352db9e396aa32b8c86",
+    "czas": "2026-12-16 15:20",
+    "operacja": "80b55f1b-4c6f-4a0f-8876-0dbafc9769e6",
+    "asset": "119762921491672",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/las_legenda_jelen",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.0285
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "las_legenda_zoladz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/las_legenda_zoladz.glb",
+    "sha256": "d416b21f34eb1a9a89b46db9b925a6730e32baf9ffcad1a8c6c143babd438c3d",
+    "czas": "2026-12-16 15:20",
+    "operacja": "96bff05e-41e9-433a-ac85-a961e7e6eb3f",
+    "asset": "90089373785409",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/las_legenda_zoladz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.007,
+        -0.2085,
+        0.0
       ],
       "rot": [
         0,

@@ -215,39 +215,63 @@
    ],
    [
     "las_legenda_straznik_buty/But_Golen (P)",
-    "LowerTorso/Ogon u nasady",
-    0.2,
-    "chod:15"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen (P)",
     "Tail/Ogon nasada",
-    0.2,
-    "skok:0"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen",
-    "Tail/Ogon pasek",
-    0.2,
-    "skok:0"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Ogon srodek",
-    0.2,
-    "skok:6"
+    0.199,
+    "bieg:9"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
     "TailTip/Ogon pasek 1",
     0.199,
-    "skok:12"
+    "skok:15"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Ogon pasek 0",
-    0.199,
-    "skok:6"
+    "Tail/Ogon pasek",
+    0.198,
+    "skok:15"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon pasek 2",
+    0.198,
+    "skok:12"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.191,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon srodek",
+    0.191,
+    "skok:12"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.185,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.182,
+    "idle:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.175,
+    "atak:21"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_helm/Helm",
@@ -268,16 +292,16 @@
     "bieg:3"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Ogon pasek 2",
-    0.145,
-    "skok:0"
+    "las_legenda_straznik_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.152,
+    "atak:6"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon koncowka",
-    0.13,
-    "idle:30"
+    "LeftLowerArm/Prega reka 0",
+    0.124,
+    "atak:12"
    ],
    [
     "las_legenda_straznik_pas/Pas",
@@ -298,10 +322,10 @@
     "atak:21"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Rekaw",
-    0.11,
-    "atak:6"
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon pasek 0",
+    0.112,
+    "skok:3"
    ],
    [
     "las_legenda_straznik_klata/Naramiennik (P)",
@@ -317,15 +341,15 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon srodek",
-    0.107,
-    "bieg:9"
+    "TailTip/Ogon pasek 2",
+    0.102,
+    "chod:12"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon pasek 2",
-    0.106,
-    "chod:15"
+    "LeftUpperArm/Rekaw",
+    0.102,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_buty/But_Stopa",
@@ -334,34 +358,16 @@
     "chod:6"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightLowerArm/Prega reka 0",
-    0.1,
-    "atak:15"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.097,
-    "atak:6"
-   ],
-   [
     "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Glowa",
-    0.096,
-    "skok:0"
+    "TailTip/Ogon srodek",
+    0.1,
+    "chod:15"
    ],
    [
     "las_legenda_straznik_klata/Naramiennik",
     "Head/Prega bok L2",
     0.096,
     "spadanie:12"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightLowerArm/Prega reka 1",
-    0.095,
-    "atak:15"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -391,7 +397,7 @@
     "las_legenda_straznik_rekawice/Rekawica",
     "LeftLowerArm/Prega reka 1",
     0.084,
-    "atak:12"
+    "atak:9"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -404,6 +410,12 @@
     "Tail/Ogon nasada",
     0.078,
     "chod:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.077,
+    "atak:24"
    ]
   ],
   "polbog": [
@@ -415,21 +427,39 @@
    ],
    [
     "las_legenda_straznik_buty/But_Golen (P)",
-    "LowerTorso/Ogon u nasady",
-    0.2,
-    "chod:15"
+    "Tail/Ogon nasada",
+    0.199,
+    "bieg:9"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen (P)",
-    "Tail/Ogon nasada",
-    0.2,
-    "skok:0"
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.191,
+    "atak:6"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
     "TailTip/Ogon srodek",
-    0.2,
-    "skok:6"
+    0.191,
+    "skok:12"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.185,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.182,
+    "idle:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -445,9 +475,9 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon koncowka",
-    0.13,
-    "idle:30"
+    "LeftUpperArm/Futro ramie",
+    0.152,
+    "atak:6"
    ],
    [
     "las_legenda_straznik_pas/Pas",
@@ -462,16 +492,10 @@
     "atak:21"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Rekaw",
-    0.11,
-    "atak:6"
-   ],
-   [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon srodek",
-    0.107,
-    "bieg:9"
+    "LeftUpperArm/Rekaw",
+    0.102,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_buty/But_Stopa",
@@ -480,16 +504,10 @@
     "chod:6"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.097,
-    "atak:6"
-   ],
-   [
     "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Glowa",
-    0.096,
-    "skok:0"
+    "TailTip/Ogon srodek",
+    0.1,
+    "chod:15"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -536,34 +554,76 @@
     "spadanie:0"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen",
-    "LowerTorso/Ogon u nasady",
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
     0.2,
-    "atak:18"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen",
-    "Tail/Ogon nasada",
-    0.2,
-    "chod:3"
+    "bieg:6"
    ],
    [
     "las_legenda_straznik_buty/But_Golen (P)",
     "LowerTorso/Ogon u nasady",
+    0.2,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon b",
     0.199,
-    "chod:15"
+    "skok:12"
    ],
    [
     "las_legenda_straznik_buty/But_Golen (P)",
     "Tail/Ogon nasada",
-    0.199,
-    "bieg:9"
+    0.193,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.191,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.191,
+    "skok:6"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.188,
+    "idle:21"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.185,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.174,
+    "atak:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_klata/Klata",
     "LeftUpperLeg/Nogawka",
     0.156,
     "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.155,
+    "idle:0"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -573,21 +633,9 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon kepka 2",
-    0.142,
-    "chod:18"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon kepka 0",
-    0.136,
-    "idle:48"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon kepka 1",
-    0.127,
-    "atak:18"
+    "LeftUpperArm/Futro ramie",
+    0.152,
+    "atak:6"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -596,52 +644,22 @@
     "atak:21"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Rekaw",
-    0.11,
-    "atak:6"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon c",
-    0.108,
-    "chod:12"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Lata bok L1",
-    0.108,
-    "skok:9"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon b",
-    0.103,
-    "chod:12"
-   ],
-   [
     "las_legenda_straznik_pas/Pas",
     "TailTip/Ogon b",
     0.102,
     "skok:15"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.097,
-    "atak:6"
+    "las_legenda_straznik_rekawice/Rekawica",
+    "LeftUpperArm/Rekaw",
+    0.102,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Glowa",
-    0.096,
-    "skok:0"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "LeftLowerArm/Lata reka",
-    0.093,
-    "atak:12"
+    "TailTip/Ogon b",
+    0.099,
+    "chod:12"
    ],
    [
     "las_legenda_straznik_helm/Helm",
@@ -656,16 +674,10 @@
     "skok:9"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightLowerArm/Lata reka",
-    0.074,
-    "atak:6"
-   ],
-   [
     "las_legenda_straznik_rekawice/Rekawica",
     "Head/Lata bok L2",
     0.071,
-    "skok:6"
+    "skok:12"
    ],
    [
     "las_legenda_straznik_buty/But_Stopa",
@@ -688,46 +700,64 @@
     "skok:12"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen",
-    "LowerTorso/Ogon u nasady",
-    0.2,
-    "chod:3"
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.202,
+    "idle:27"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen (P)",
+    "Tail/Ogon nasada",
+    0.199,
+    "bieg:9"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
-    "Tail/Ogon nasada",
-    0.2,
-    "atak:15"
+    "TailTip/Plomyk srodek",
+    0.199,
+    "skok:3"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen (P)",
+    "LowerTorso/Ogon u nasady",
+    0.198,
+    "bieg:6"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
     "TailTip/Plomyk",
-    0.199,
-    "skok:6"
+    0.198,
+    "skok:0"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen (P)",
-    "LowerTorso/Ogon u nasady",
-    0.197,
-    "skok:15"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen (P)",
-    "Tail/Ogon nasada",
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
     0.195,
-    "bieg:9"
+    "idle:48"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.191,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.185,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_klata/Klata",
     "LeftUpperLeg/Nogawka",
     0.156,
     "skok:0"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Plomyk srodek",
-    0.156,
-    "skok:12"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -737,9 +767,15 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Plomyk",
-    0.125,
-    "idle:36"
+    "LeftUpperArm/Futro ramie",
+    0.152,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon srodek",
+    0.137,
+    "skok:0"
    ],
    [
     "las_legenda_straznik_pas/Pas",
@@ -755,21 +791,9 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Plomyk srodek",
-    0.115,
-    "idle:36"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Rekaw",
-    0.11,
-    "atak:6"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Plomyk jezyk 0",
+    "LeftUpperArm/Rekaw",
     0.102,
-    "chod:18"
+    "atak:3"
    ],
    [
     "las_legenda_straznik_pas/Pas",
@@ -778,28 +802,34 @@
     "atak:24"
    ],
    [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "LeftLowerArm/Runa 0",
+    0.1,
+    "atak:9"
+   ],
+   [
     "las_legenda_straznik_klata/Klata",
     "TailTip/Plomyk jezyk 1",
     0.099,
     "atak:21"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.097,
-    "atak:6"
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Plomyk jezyk 1",
+    0.095,
+    "skok:3"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Glowa",
-    0.096,
-    "skok:0"
+    "TailTip/Plomyk jezyk 0",
+    0.094,
+    "chod:18"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
     "TailTip/Plomyk jezyk 1",
-    0.094,
-    "chod:15"
+    0.088,
+    "bieg:9"
    ],
    [
     "las_legenda_straznik_helm/Helm",
@@ -810,26 +840,20 @@
    [
     "las_legenda_straznik_rekawice/Rekawica (P)",
     "RightLowerArm/Runa 0",
-    0.085,
-    "atak:12"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "LeftLowerArm/Runa 1",
-    0.08,
-    "atak:12"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon srodek",
-    0.078,
-    "chod:15"
+    0.083,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica (P)",
     "RightLowerArm/Runa 1",
-    0.076,
-    "atak:9"
+    0.078,
+    "atak:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.072,
+    "chod:15"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -858,16 +882,52 @@
     "skok:12"
    ],
    [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.209,
+    "atak:3"
+   ],
+   [
     "las_legenda_straznik_buty/But_Golen (P)",
     "Tail/Ogon nasada",
     0.2,
-    "bieg:9"
+    "skok:0"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
     "TailTip/Kita",
     0.2,
     "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.191,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.185,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.166,
+    "idle:27"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.164,
+    "chod:18"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -882,22 +942,16 @@
     "bieg:3"
    ],
    [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.152,
+    "atak:6"
+   ],
+   [
     "las_legenda_straznik_klata/Klata",
     "TailTip/Kita czubek",
     0.135,
     "idle:42"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Kita zabek",
-    0.132,
-    "idle:48"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Kita czubek",
-    0.127,
-    "idle:36"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -906,6 +960,12 @@
     "idle:39"
    ],
    [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.125,
+    "idle:48"
+   ],
+   [
     "las_legenda_straznik_klata/Klata",
     "TailTip/Kita",
     0.11,
@@ -913,33 +973,9 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Kita",
-    0.11,
-    "chod:15"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Rekaw",
-    0.11,
-    "atak:6"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Kita zabek 2",
-    0.109,
-    "chod:12"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.097,
-    "atak:6"
-   ],
-   [
-    "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Glowa",
-    0.096,
-    "skok:0"
+    "LeftUpperArm/Rekaw",
+    0.102,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_buty/But_Stopa",
@@ -980,46 +1016,70 @@
     "skok:12"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen (P)",
-    "LowerTorso/Ogon u nasady",
-    0.2,
-    "chod:15"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen (P)",
-    "Tail/Ogon nasada",
-    0.2,
-    "skok:0"
-   ],
-   [
     "las_legenda_straznik_buty/But_Golen",
     "LowerTorso/Pas",
     0.2,
     "skok:0"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen",
-    "Tail/Ogon pasek",
+    "las_legenda_straznik_buty/But_Golen (P)",
+    "LowerTorso/Pas",
     0.2,
-    "skok:0"
+    "bieg:9"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Ogon srodek",
-    0.2,
-    "skok:6"
+    "las_legenda_straznik_buty/But_Golen (P)",
+    "Tail/Ogon nasada",
+    0.199,
+    "bieg:9"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
     "TailTip/Ogon pasek 1",
     0.199,
-    "skok:12"
+    "skok:15"
    ],
    [
     "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Ogon pasek 0",
-    0.199,
-    "skok:6"
+    "Tail/Ogon pasek",
+    0.198,
+    "skok:15"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon pasek 2",
+    0.198,
+    "skok:12"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.191,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon srodek",
+    0.191,
+    "skok:12"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.185,
+    "skok:0"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.182,
+    "idle:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -1034,16 +1094,10 @@
     "bieg:3"
    ],
    [
-    "las_legenda_straznik_buty/But_Golen",
-    "TailTip/Ogon pasek 2",
-    0.145,
-    "skok:0"
-   ],
-   [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon koncowka",
-    0.13,
-    "idle:30"
+    "LeftUpperArm/Futro ramie",
+    0.152,
+    "atak:6"
    ],
    [
     "las_legenda_straznik_pas/Pas",
@@ -1064,10 +1118,10 @@
     "atak:21"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Rekaw",
-    0.11,
-    "atak:6"
+    "las_legenda_straznik_buty/But_Golen",
+    "TailTip/Ogon pasek 0",
+    0.112,
+    "skok:3"
    ],
    [
     "las_legenda_straznik_pas/Pas",
@@ -1077,15 +1131,15 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon srodek",
-    0.107,
-    "bieg:9"
+    "TailTip/Ogon pasek 2",
+    0.102,
+    "chod:12"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Ogon pasek 2",
-    0.106,
-    "chod:15"
+    "LeftUpperArm/Rekaw",
+    0.102,
+    "atak:3"
    ],
    [
     "las_legenda_straznik_buty/But_Stopa",
@@ -1094,16 +1148,10 @@
     "chod:6"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
-    0.097,
-    "atak:6"
-   ],
-   [
     "las_legenda_straznik_rekawice/Rekawica",
-    "Head/Glowa",
-    0.096,
-    "skok:0"
+    "TailTip/Ogon srodek",
+    0.1,
+    "chod:15"
    ],
    [
     "las_legenda_straznik_klata/Klata",
@@ -1144,21 +1192,27 @@
   ],
   "demon": [
    [
-    "las_legenda_straznik_buty/But_Golen",
+    "las_legenda_straznik_buty/But_Golen (P)",
     "LowerTorso/Ogon u nasady",
-    0.199,
-    "atak:18"
-   ],
-   [
-    "las_legenda_straznik_buty/But_Golen",
-    "Tail/Ogon nasada",
-    0.199,
-    "atak:15"
+    0.197,
+    "chod:12"
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica (P)",
     "RightUpperArm/Rekaw",
-    0.11,
+    0.191,
+    "atak:6"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.168,
+    "atak:3"
+   ],
+   [
+    "las_legenda_straznik_rekawice/Rekawica",
+    "LeftUpperArm/Futro ramie",
+    0.152,
     "atak:6"
    ],
    [
@@ -1169,15 +1223,15 @@
    ],
    [
     "las_legenda_straznik_rekawice/Rekawica",
-    "TailTip/Grot ogona",
-    0.101,
-    "chod:12"
+    "LeftUpperArm/Rekaw",
+    0.102,
+    "atak:3"
    ],
    [
-    "las_legenda_straznik_rekawice/Rekawica (P)",
-    "RightUpperArm/Futro ramie",
+    "las_legenda_straznik_rekawice/Rekawica",
+    "TailTip/Grot ogona",
     0.097,
-    "atak:6"
+    "chod:12"
    ],
    [
     "las_legenda_straznik_helm/Helm",

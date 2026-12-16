@@ -575,6 +575,178 @@
   "kolor_efektu": "5CFFA8",
   "plansza": "swiat/postacie/wynik/bronie_gladkie/las_legenda_straznik_plansza.jpg"
  },
+ "las_legenda_jelen": {
+  "nazwa": "Łuk Świetlistego Jelenia (Świetlisty Jeleń, legenda Lasu)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "legendary",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/las_legenda_jelen.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/las_legenda_jelen_efekty.json",
+  "siatki": {
+   "las_legenda_jelen": 3640,
+   "Orbita_1": 96,
+   "Orbita_2": 96,
+   "Orbita_3": 96,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 3784,
+   "krazace": 288,
+   "razem": 4072
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.012,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.72,
+     -0.2977
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.7486,
+     -0.2977
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     -0.0143,
+     -0.2977
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.054,
+    "bryla": "Was L0 (Head)",
+    "klatka": 40,
+    "ziemia": 0.489,
+    "klatka_ziemi": 30,
+    "czysto": true,
+    "orbita_odstep": -0.017,
+    "orbita_bryla": "Was L0 (Head)",
+    "orbita_klatka": 30
+   },
+   "chod_luk": {
+    "odstep": 0.064,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 1,
+    "ziemia": 0.501,
+    "klatka_ziemi": 8,
+    "czysto": true,
+    "orbita_odstep": -0.018,
+    "orbita_bryla": "Was L0 (Head)",
+    "orbita_klatka": 16
+   },
+   "atak_luk": {
+    "odstep": -0.003,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 29,
+    "ziemia": 0.501,
+    "klatka_ziemi": 28,
+    "czysto": true,
+    "orbita_odstep": -0.0,
+    "orbita_bryla": "Was L0 (Head)",
+    "orbita_klatka": 0
+   }
+  },
+  "efekty": "orbita,smuga,aura",
+  "kolor_efektu": "8CFFD9",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/las_legenda_jelen_plansza.jpg"
+ },
+ "las_legenda_zoladz": {
+  "nazwa": "Berło Złotego Żołędzia (Złoty Żołądź, legenda Lasu)",
+  "klasa": "mag",
+  "rzadkosc": "legendary",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/las_legenda_zoladz.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/las_legenda_zoladz_efekty.json",
+  "siatki": {
+   "las_legenda_zoladz": 3356,
+   "Swiec_Zoladz": 400,
+   "Orbita_1": 80,
+   "Orbita_2": 80,
+   "Orbita_3": 80
+  },
+  "trojkaty": {
+   "czesc_stala": 3756,
+   "krazace": 240,
+   "razem": 3996
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": -0.002,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.069,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.001,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   },
+   "chod": {
+    "odstep": 0.026,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.017,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.013,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "atak": {
+    "odstep": -0.007,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 24,
+    "ziemia": 0.069,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": -0.002,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 25
+   }
+  },
+  "efekty": "orbita,puls,aura",
+  "kolor_efektu": "FFC63A",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/las_legenda_zoladz_plansza.jpg"
+ },
  "las_epik_troll": {
   "nazwa": "Kamienny Tasak Trolla (Leśny Troll, epik Lasu)",
   "klasa": "wojownik",

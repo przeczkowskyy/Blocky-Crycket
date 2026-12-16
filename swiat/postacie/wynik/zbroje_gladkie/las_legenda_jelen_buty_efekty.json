@@ -1,0 +1,27 @@
+{
+ "id": "las_legenda_jelen_buty",
+ "nazwa": "Buty Świetlistego Jelenia",
+ "set": "Świetlisty Jeleń",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "8CFFD9",
+ "kolor_efektu2": "F0FFF8",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

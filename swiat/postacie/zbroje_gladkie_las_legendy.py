@@ -1,24 +1,27 @@
 # -*- coding: utf-8 -*-
 """ZBROJE GŁADKIE — legendy LASU (D-285, Karol 16.12.2026: „w lesie też jest jeden set legendarny, epicki itd.”).
-Status: propozycja. Pilot: Pancerz Strażnika Gaju (Wojownik) — reszta serii po akceptacji pilota.
+Status: propozycja. Pilot: Pancerz Strażnika Gaju (Wojownik); po akceptacji pilota („tak lec”, Karol 16.12.2026)
+Strój Świetlistego Jelenia (Zwiadowca) i Insygnia Złotego Żołędzia (Mag).
 
-Ikony: assets/refs/przedmioty_las/las_legendy_a.jpg, rząd 1 (Higgsfield Nano Banana 2.1, 16.12.2026; opis w
+Ikony: assets/refs/przedmioty_las/las_legendy_a.jpg, rząd 1 (Strażnik) i 2 (Jeleń), las_legendy_b.jpg, rząd 3
+(Żołądź) (Higgsfield Nano Banana 2.1, 16.12.2026; opis w
 assets/refs/przedmioty_las/CZYTAJ.md). Ścieżka arkusza względna wobec PACZKA (bez ścieżek z nazwą konta w danych).
 Wzór i szablony: zbroje_gladkie_legendy.py (Zestaw), zbroje_gladkie_szablony.py. Zasady kota
 (swiat/postacie/EKWIPUNEK.md): twarz odsłonięta, uszy w osłonach, rękawice na dłoń, buty do kolana.
 Świeci (osobna siatka Swiec_Szmaragd) zieleń 5CFFA8 jak szmaragdy Ostrza Serca Gaju (bronie_gladkie_las_legendy.py).
 
-Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko las_legenda_straznik
+Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko las_legenda_straznik|las_legenda_jelen|las_legenda_zoladz
 """
 import math
 
 from swiat.postacie import zbroje_gladkie as ZG
 from swiat.postacie import zbroje_gladkie_szablony as SZ
-from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, Zestaw, _pierscien, _s
+from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, SZATA_PRZECHODZI, Zestaw, _pierscien, _pioro, _s
 
 loft, stozek, kula, klejnot, obie = ZG.loft, ZG.stozek, ZG.kula, ZG.klejnot, ZG.obie
 RX, BX = SZ.RX, SZ.BX
 ARKUSZ_A = "../przedmioty_las/las_legendy_a.jpg"
+ARKUSZ_B = "../przedmioty_las/las_legendy_b.jpg"
 
 # =========================================================================== STRAŻNIK GAJU (Wojownik, Las)
 # Wersja 2 (16.12.2026, uwagi do pilota): hełm ze ZŁOTEGO METALU jak na ikonie (nie drewno), wyższa kopuła
@@ -161,23 +164,43 @@ def straznik_klata():
 
 
 def straznik_rekawice():
+    """Wersja 3 (16.12, „dopracuj rękawice bliżej ikony”): gruba drewniana rękawica z kory — szersza łapa, kłykcie
+    z płytek kory, rozszerzony mankiet z kory z bruzdami nad nadgarstkiem, gruby pas mchu, szmaragdy na kłykciach
+    i na mankiecie, duży szmaragd w złotej oprawie na grzbiecie dłoni, liść przy mankiecie."""
     S = "Rekawica"
-    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet="m", mankiet_cien="md")
+    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet=None, rozchyl=0.37)
     cz[0]["tony"] += [{"kat": [k, k + 7], "ton": "bd"} for k in range(12, 360, 45)]         # słoje kory
+    # mankiet z kory: rozszerza się nad nadgarstkiem jak u rękawicy z ikony
+    cz.append(loft(S, [(RX, 0.95, 0.0), (RX, 1.04, 0.0), (RX, 1.14, 0.0), (RX, 1.2, 0.0)], [0.34, 0.37, 0.405, 0.4],
+                   [0.34, 0.37, 0.405, 0.4], "b", n=3.0, segm=22, konce=("plaski", "plaski"), ile=8,
+                   tony=[{"ny": [0.5, 1.0], "ton": "bj"}, {"y": [1.17, 1.25], "ton": "bj"}]
+                   + [{"kat": [k, k + 8], "ton": "bd"} for k in range(20, 360, 40)]))
+    for k in range(0, 360, 40):                                                             # bruzdy mankietu
+        c, s_ = math.cos(math.radians(k)), math.sin(math.radians(k))
+        cz.append(loft(S, [(RX + c * 0.35, 0.98, s_ * 0.35), (RX + c * 0.41, 1.17, s_ * 0.41)], 0.022, 0.018, "bd",
+                       szer=(-s_, 0, c), kopula=0.6, bez_decymacji=True))
     for dx in (-0.2, 0.2):                                                                # wypukłe bruzdy na grzbiecie
-        cz.append(loft(S, [SZ.na_dloni(dx, 0.1, 0.0), SZ.na_dloni(dx * 0.9, -0.13, 0.0)], 0.024, 0.02, "bd",
+        cz.append(loft(S, [SZ.na_dloni(dx, 0.1, 0.01), SZ.na_dloni(dx * 0.9, -0.13, 0.01)], 0.026, 0.022, "bd",
                        szer=(1, 0, 0), kopula=0.6, bez_decymacji=True))
-    cz.append(_pierscien(S, (RX, 0.955, 0.0), 0.32, 0.03, "mj", przechyl=0.04))             # mankiet z mchu
-    cz.append(_pierscien(S, (RX, 1.06, 0.0), 0.33, 0.026, "bd", przechyl=0.02))
-    for dx in (-0.16, 0.0, 0.16):                                                          # szmaragdy na kłykciach
-        cz.append(klejnot(SE, (RX + dx, 0.775, 0.29), 0.07, 0.085, "n", segm=4, skala=(1.0, 1.0, 0.55)))
-    cz.append(kula(S, SZ.na_dloni(0.0, 0.07, -0.02), 0.12, "a", skala=(1.0, 1.25, 0.3), segm=10, n=4,
+    for dx in (-0.17, 0.0, 0.17):                                                         # kłykcie z płytek kory
+        cz.append(kula(S, (RX + dx, 0.78, 0.29), 0.1, "bj", skala=(0.95, 0.8, 0.62), segm=10, n=5,
+                       tony=[{"ny": [-1.0, -0.2], "ton": "b"}]))
+    cz.append(_pierscien(S, (RX, 0.955, 0.0), 0.345, 0.05, "mj", przechyl=0.04))            # gruby pas mchu
+    for k in range(0, 360, 45):
+        c, s_ = math.cos(math.radians(k + 20)), math.sin(math.radians(k + 20))
+        cz.append(kula(S, (RX + c * 0.36, 0.95, s_ * 0.36), 0.07, "m", skala=(1.2, 0.8, 1.2), segm=8, n=4,
+                       tony=[{"ny": [0.2, 1.0], "ton": "mj"}]))
+    for dx in (-0.17, 0.0, 0.17):                                                          # szmaragdy na kłykciach
+        cz.append(klejnot(SE, (RX + dx, 0.785, 0.355), 0.075, 0.09, "n", segm=4, skala=(1.0, 1.0, 0.55)))
+    for dx, y in ((-0.18, 1.1), (0.16, 1.16)):                                             # szmaragdy na mankiecie
+        cz.append(klejnot(SE, (RX + dx, y, 0.4), 0.06, 0.08, "n", segm=4, skala=(1.0, 1.0, 0.5)))
+    cz.append(kula(S, SZ.na_dloni(0.0, 0.07, -0.01), 0.14, "a", skala=(1.0, 1.25, 0.3), segm=10, n=4,
                    tony=[{"ny": [0.5, 1.0], "ton": "aj"}]))                                 # złota oprawa
-    cz.append(klejnot(SE, SZ.na_dloni(0.0, 0.07, 0.01), 0.085, 0.11, "n", segm=4, skala=(1.0, 1.0, 0.5)))
-    cz.append(_lisc(S, (RX + 0.3, 1.0, 0.04), (RX + 0.5, 1.14, 0.1), 0.09, (0, 0, 1), grub=0.02))
+    cz.append(klejnot(SE, SZ.na_dloni(0.0, 0.07, 0.025), 0.1, 0.13, "n", segm=4, skala=(1.0, 1.0, 0.5)))
+    cz.append(_lisc(S, (RX + 0.33, 1.14, 0.05), (RX + 0.55, 1.3, 0.12), 0.1, (0, 0, 1), grub=0.02))
     return SG_.rzecz("rekawice", "Rękawice Strażnika Gaju", "Grove Guardian Gauntlets", (955, 119, 1269, 486),
-                     {S: _s("LeftHand", 1500, para="x"), SE: _s("LeftHand", 150, "5CFFA8", "x")}, cz,
-                     {"Efekt_Iskry": (RX, 0.86, 0.4)}, {SE: {"neon": "5CFFA8", "puls": 0.7}}, "puls",
+                     {S: _s("LeftHand", 1900, para="x"), SE: _s("LeftHand", 220, "5CFFA8", "x")}, cz,
+                     {"Efekt_Iskry": (RX, 0.86, 0.45)}, {SE: {"neon": "5CFFA8", "puls": 0.7}}, "puls",
                      zakrywa=SZ.DLONIE_ZAKRYWA)
 
 
@@ -218,26 +241,34 @@ def straznik_pas():
 
 
 def straznik_buty():
+    """Wersja 3 (16.12, „dopracuj buty bliżej ikony”): wysokie buty z kory — gruba cholewa z żebrami kory, wywinięty
+    wałek kory u góry, z którego zwisa wieniec dużych liści, gruby pas mchu nad kostką, ciemna podeszwa."""
     SG, SS = "But_Golen", "But_Stopa"
-    cz = SZ.cholewa(SG, "b", "bj", "c", mankiet="m")
-    cz[0]["tony"][0:0] = [{"y": [0.17, 0.42], "kat": [k, k + 7], "ton": "bd"} for k in range(10, 360, 40)]
-    for i in range(6):                                                                     # wypukłe bruzdy kory
-        k = math.radians(30 + 60 * i)
+    cz = SZ.cholewa(SG, "b", "bj", "c", mankiet=None, szer=0.3)
+    cz[0]["tony"][0:0] = [{"y": [0.17, 0.48], "kat": [k, k + 7], "ton": "bd"} for k in range(10, 360, 36)]
+    for i in range(8):                                                                     # wypukłe żebra kory
+        k = math.radians(22.5 + 45 * i)
         c, s = math.cos(k), math.sin(k)
-        x = 0.296 * math.copysign(abs(c) ** (2.0 / 3.4), c)
-        zz = 0.288 * math.copysign(abs(s) ** (2.0 / 3.4), s)
-        cz.append(loft(SG, [(BX + x, 0.2, zz), (BX + x * 1.01, 0.42, zz * 1.01)], 0.022, 0.018, "bd",
-                       szer=(-s, 0, c), kopula=0.6, bez_decymacji=True))
-    cz.append(_pierscien(SG, (BX, 0.3, 0.0), 0.305, 0.026, "m", przechyl=0.03))
-    cz.append(_pierscien(SG, (BX, 0.19, 0.0), 0.3, 0.022, "bd", przechyl=0.0))
-    for i in range(8):                                                                     # liście u góry cholewy
-        k = math.radians(10 + 360.0 / 8 * i)
+        x = 0.308 * math.copysign(abs(c) ** (2.0 / 3.4), c)
+        zz = 0.3 * math.copysign(abs(s) ** (2.0 / 3.4), s)
+        cz.append(loft(SG, [(BX + x, 0.24, zz), (BX + x * 1.01, 0.36, zz * 1.01), (BX + x, 0.47, zz)], 0.026, 0.02,
+                       "bd", szer=(-s, 0, c), kopula=0.6, ile=6, bez_decymacji=True))
+    cz.append(_pierscien(SG, (BX, 0.515, 0.0), 0.315, 0.04, "bj", przechyl=0.015))          # wałek kory u góry
+    cz.append(_pierscien(SG, (BX, 0.255, 0.0), 0.32, 0.045, "mj", przechyl=0.03))           # gruby pas mchu
+    for k in range(0, 360, 40):
+        c, s = math.cos(math.radians(k + 15)), math.sin(math.radians(k + 15))
+        cz.append(kula(SG, (BX + c * 0.33, 0.255, s * 0.33), 0.065, "m", skala=(1.2, 0.8, 1.2), segm=8, n=4,
+                       tony=[{"ny": [0.2, 1.0], "ton": "mj"}]))
+    for i in range(12):                                                                    # wieniec liści z wałka
+        k = math.radians(8 + 30.0 * i)
         c, s = math.cos(k), math.sin(k)
-        cz.append(_lisc(SG, (BX + c * 0.27, 0.53, s * 0.26), (BX + c * 0.38, 0.31, s * 0.37), 0.092,
-                        (-s, 0, c), grub=0.02))
+        dl = 0.2 if i % 2 else 0.24
+        cz.append(SZ.lisc(SG, (BX + c * 0.3, 0.545, s * 0.29), (BX + c * 0.4, 0.545 - dl, s * 0.39), 0.105,
+                          "l" if i % 2 else "ld", szer=(-s, 0, c), grub=0.022,
+                          tony=[{"t": [0.45, 1.0], "ton": "lj" if i % 2 else "l"}]))
     cz += SZ.stopa(SS, "b", "bj", "c", rodzaj="but", nosek="bd", podeszwa="c")
     return SG_.rzecz("buty", "Buty Strażnika Gaju", "Grove Guardian Boots", (1714, 121, 2080, 509),
-                     {SG: _s("LeftLowerLeg", 1600, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
+                     {SG: _s("LeftLowerLeg", 2100, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
                      {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl",
                      zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
 
@@ -247,7 +278,332 @@ def straznik_gaju():
                                         straznik_buty()])
 
 
-LEGENDY = {"las_legenda_straznik": straznik_gaju}
+# =========================================================================== ŚWIETLISTY JELEŃ (Zwiadowca, Las)
+# Arkusz A, rząd 2: kremowy kaptur z uszami i złotym porożem, kremowa sznurowana tunika z płaszczem z miętowych liści
+# i złotą zapinką-liściem, miętowe poły płaszcza z postrzępionym dołem, kremowe rękawice ze złotym liściem, skórzany pas
+# ze srebrną klamrą, dzwoneczkiem i białym piórem, jasnobrązowe buty ze złotym mankietem. Broń: Łuk Świetlistego
+# Jelenia (mięta 8CFFD9). Świeci (Swiec_Duch) mięta jak listki ducha łuku.
+PJ = {"a": "EFE4C8", "aj": "FFF6E2", "ad": "C9B994", "c": "6A5A44",               # kremowe sukno
+      "g": "E2B040", "gj": "F6D36A", "gd": "A87A22",                               # złoto
+      "m": "9CE0C0", "mj": "C8F4E0", "md": "5FAE92",                               # miętowe liście
+      "b": "7A5034", "bj": "9A6A48", "bd": "4E321E",                               # skóra
+      "s": "C3CAD0", "sd": "858D96",                                               # srebro
+      "t": "B08860", "tj": "CDA67C", "td": "7E5E3C",                               # jasna skóra butów
+      "w": "F6F8F4", "wd": "B8C0C4", "u": "F0A6B4", "n": "8CFFD9"}
+SJ = Zestaw("las_legenda_jelen", "Świetlisty Jeleń", "zwiadowca", ARKUSZ_A, PJ, "8CFFD9", "F0FFF8", uszy="a")
+SD_ = "Swiec_Duch"
+
+
+def _rog(S, pien, odnogi, ton="g", jasny="gj"):
+    """Złote poroże: pień (punkty, malejąca grubość) i odnogi (nasada, szpic, promień) — obie strony."""
+    k = len(pien)
+    rr = [0.075 * (1.0 - 0.55 * i / (k - 1.0)) for i in range(k)]
+    cz = obie(loft(S, pien, rr, rr, ton, segm=10, konce=("kopula", "kopula"), kopula=0.5, ile=10,
+                   tony=[{"ny": [0.4, 1.0], "ton": jasny}], bez_decymacji=True))
+    for p0, p1, r in odnogi:
+        cz += obie(stozek(S, p0, p1, r, ton, r1=0.02, tony=[{"t": [0.55, 1.0], "ton": jasny}]))
+    return cz
+
+
+def jelen_helm():
+    S = "Helm"
+    cz = SZ.kaptur(S, "a", "aj", "c", rant="ad", szpic=0.5)
+    cz += _rog(S, [(0.52, 3.6, -0.42), (0.72, 3.98, -0.52), (0.88, 4.36, -0.58), (0.96, 4.74, -0.6)],
+               [((0.76, 4.06, -0.53), (1.12, 4.26, -0.34), 0.05), ((0.9, 4.42, -0.58), (1.2, 4.66, -0.5), 0.045),
+                ((0.93, 4.6, -0.6), (0.74, 4.94, -0.5), 0.04)])
+    cz.append(kula(S, (0.0, 1.95, 0.9), 0.1, "g", skala=(1.25, 1.0, 0.4), segm=10, n=4,
+                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))                                  # zapinka kaptura
+    cz.append(klejnot(SD_, (0.0, 1.95, 0.95), 0.06, 0.085, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    return SJ.rzecz("helm", "Kaptur Świetlistego Jelenia", "Spirit Stag Hood", (77, 549, 430, 1044),
+                    {S: _s("Head", 4600), SD_: _s("Head", 60, "8CFFD9")}, cz,
+                    {"Efekt_Iskry": (0.0, 4.3, -0.5)}, {SD_: {"neon": "8CFFD9", "puls": 0.8}}, "puls,aura",
+                    uszy=SJ.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def _lisc_m(S, p0, p1, w, jasny=False, szer=(1, 0, 0)):
+    return SZ.lisc(S, p0, p1, w, "mj" if jasny else "m", szer=szer, grub=0.022,
+                   tony=[{"t": [0.0, 0.12], "ton": "md"}, {"t": [0.5, 1.0], "ton": "mj" if not jasny else "aj"}])
+
+
+def jelen_klata():
+    S, SN = "Klata", "Naramiennik"
+    K = SZ.Kirys(S, "a", "aj", rabek="ad", kolnierz="aj", n=3.4,
+                 tony=[{"y": [1.03, 1.14], "ton": "b"}, {"y": [1.14, 1.16], "ton": "bd"}])
+    cz = [K.bryla()]
+    cz.append(K.zyla(S, [(0.0, 1.8), (0.0, 1.5), (0.0, 1.16)], "ad", s0=0.018, grub=0.014))     # rozcięcie tuniki
+    for zn in (1, -1):                                                                    # sznurowanie
+        cz.append(K.zyla(S, [(-0.1 * zn, 1.62), (0.1 * zn, 1.52), (-0.1 * zn, 1.42), (0.1 * zn, 1.32),
+                             (-0.1 * zn, 1.22)], "b", s0=0.02, grub=0.02, wys=0.01))
+    cz.append(K.guz(S, 0.0, 1.085, 0.085, "s", plaski=0.3, skala=(1.35, 1.0), n=4,
+                    tony=[{"ny": [-1.0, -0.3], "ton": "sd"}]))                                  # klamra paska tuniki
+    cz.append(K.guz(S, 0.0, 1.085, 0.045, "bd", plaski=0.3, skala=(1.2, 0.9), n=4, wys=0.012))
+    # płaszcz z liści na ramionach i piersi: dwie warstwy, przód i plecy
+    for tyl in (False, True):                                  # (v2: liście większe — płaszcz czytelny z kamery gry)
+        for x in (-0.62, -0.31, 0.0, 0.31, 0.62):
+            p0, p1 = K.punkt(x * 0.8, 1.86, 0.05, tyl), K.punkt(x * 1.15, 1.36, 0.07, tyl)
+            cz.append(_lisc_m(S, p0, p1, 0.32, jasny=abs(x) == 0.31))
+        for x in (-0.46, -0.15, 0.15, 0.46):
+            p0, p1 = K.punkt(x * 0.85, 1.74, 0.095, tyl), K.punkt(x * 1.18, 1.22, 0.11, tyl)
+            cz.append(_lisc_m(S, p0, p1, 0.28, jasny=abs(x) == 0.46))
+    # złota zapinka-liść pod szyją, w niej miętowy klejnot
+    for zn in (1, -1):
+        cz.append(SZ.lisc(S, K.punkt(0.0, 1.8, 0.1), K.punkt(0.17 * zn, 1.92, 0.12), 0.11, "g", szer=(0, 1, 0),
+                          grub=0.022, tony=[{"t": [0.4, 1.0], "ton": "gj"}]))
+    cz.append(SZ.lisc(S, K.punkt(0.0, 1.8, 0.1), K.punkt(0.0, 1.6, 0.12), 0.12, "g", grub=0.022,
+                      tony=[{"t": [0.4, 1.0], "ton": "gj"}]))
+    cz.append(klejnot(SD_, K.punkt(0.0, 1.79, 0.13), 0.055, 0.075, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    cz.append(SZ.zwoj_kaptura(S, "a", "aj"))                                            # opuszczony kaptur na karku
+    P = SZ.Plaszcz(ton="m", jasny="mj", rant="md", szpic=True, naprzemian=("m", "md", "m", "mj", "m", "md", "m"))
+    cz += P.czesci()                                                                     # poły z liści, postrzępiony dół
+    # naramienniki z liści (kremowa podstawa, liście w dół i na zewnątrz)
+    cz += SZ.naramiennik(SN, "a", "aj", rant=None, spod="c", skala=0.9)
+    for dz, dl in ((-0.24, 0.0), (0.0, 0.06), (0.24, 0.0)):
+        cz.append(_lisc_m(SN, (0.86, 1.9, dz), (1.46, 1.5 - dl, dz * 1.3), 0.26, jasny=dz == 0.0, szer=(0, 0, 1)))
+    cz.append(_lisc_m(SN, (0.8, 1.88, 0.12), (1.24, 1.66, 0.44), 0.22, szer=(0, 1, 0)))
+    cz.append(_lisc_m(SN, (0.8, 1.88, -0.12), (1.24, 1.66, -0.44), 0.22, szer=(0, 1, 0)))
+    return SJ.rzecz("klata", "Strój Świetlistego Jelenia", "Spirit Stag Garb", (491, 601, 909, 1107),
+                    {S: _s("UpperTorso", 3600), SD_: _s("UpperTorso", 60, "8CFFD9"), **P.siatki(),
+                     SN: _s("LeftUpperArm", 1300, para="y180")}, cz,
+                    {"Efekt_Iskry": (0.0, 1.79, 0.9)}, {SD_: {"neon": "8CFFD9", "puls": 0.7}}, "puls,aura",
+                    zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
+
+
+def jelen_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "a", "aj", "b", mankiet=None, rozchyl=0.36)
+    # wysoki skórzany mankiet rozszerzony ku łokciowi (v2: nie „czapeczka”)
+    cz.append(loft(S, [(RX, 0.93, 0.0), (RX, 1.02, 0.0), (RX, 1.12, 0.0), (RX, 1.19, 0.0)], [0.33, 0.35, 0.385, 0.385],
+                   [0.33, 0.35, 0.385, 0.385], "b", n=3.0, segm=22, konce=("plaski", "plaski"), ile=8,
+                   tony=[{"ny": [0.5, 1.0], "ton": "bj"}, {"y": [0.92, 0.96], "ton": "bd"}, {"y": [1.16, 1.25], "ton": "bd"}]))
+    for dx in (-0.16, 0.0, 0.16):                                                         # skórzane opuszki
+        cz.append(kula(S, (RX + dx, 0.7, 0.24), 0.07, "b", skala=(1.0, 0.8, 0.7), segm=8, n=4))
+    cz.append(SZ.lisc(S, SZ.na_dloni(0.0, -0.14, 0.02), SZ.na_dloni(0.0, 0.16, 0.03), 0.27, "g", grub=0.026,
+                      tony=[{"t": [0.45, 1.0], "ton": "gj"}]))                               # złoty liść na grzbiecie
+    for zn in (1, -1):
+        cz.append(SZ.lisc(S, SZ.na_dloni(0.0, -0.02, 0.03), SZ.na_dloni(0.19 * zn, 0.1, 0.03), 0.16, "g", grub=0.022,
+                          tony=[{"t": [0.45, 1.0], "ton": "gj"}]))
+    cz.append(klejnot(SD_, SZ.na_dloni(0.0, -0.02, 0.065), 0.06, 0.08, "n", segm=4, skala=(1.0, 1.0, 0.55)))
+    cz.append(SZ.lisc(S, (RX + 0.06, 1.0, 0.37), (RX - 0.14, 1.24, 0.41), 0.17, "g", szer=(1, 0, 0), grub=0.022,
+                      tony=[{"t": [0.45, 1.0], "ton": "gj"}]))                               # liść na mankiecie
+    return SJ.rzecz("rekawice", "Rękawice Świetlistego Jelenia", "Spirit Stag Gloves", (975, 668, 1267, 1025),
+                    {S: _s("LeftHand", 1300, para="x"), SD_: _s("LeftHand", 60, "8CFFD9", "x")}, cz,
+                    {"Efekt_Iskry": (RX, 0.86, 0.42)}, {SD_: {"neon": "8CFFD9", "puls": 0.7}}, "puls",
+                    zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def jelen_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla()]
+    q = P.przod(0.0)
+    cz.append(kula(S, (0.0, P.ys, q[2] + 0.02), 0.13, "s", skala=(1.25, 1.0, 0.3), segm=12, n=5,
+                   tony=[{"ny": [-1.0, -0.3], "ton": "sd"}]))                               # srebrna klamra
+    cz.append(kula(S, (0.0, P.ys, q[2] + 0.04), 0.075, "bd", skala=(1.2, 0.9, 0.3), segm=10, n=4))
+    cz.append(klejnot(SD_, (0.0, P.ys, q[2] + 0.06), 0.045, 0.06, "n", segm=4, skala=(1.0, 1.0, 0.6)))
+    # dzwoneczek na lewym boku (przed udem)
+    p = P.punkt(0.5, wys=0.0)
+    X, Z = p[0], p[2] + 0.1
+    cz.append(loft(S, [(X, 0.7, Z - 0.06), (X, 0.62, Z)], 0.022, 0.022, "b", segm=5, kopula=0.5, bez_decymacji=True))
+    cz.append(loft(S, [(X, 0.63, Z), (X, 0.55, Z), (X, 0.47, Z), (X, 0.43, Z)], [0.05, 0.095, 0.125, 0.13],
+                   [0.05, 0.095, 0.125, 0.13], "s", segm=14, konce=("kopula", "plaski"), kopula=0.6, ile=6,
+                   tony=[{"ny": [0.3, 1.0], "ton": "w"}, {"y": [0.42, 0.455], "ton": "sd"}]))
+    cz.append(kula(S, (X, 0.415, Z), 0.05, "sd", segm=8, n=4))
+    # białe pióro po prawej, przed udem
+    p = P.punkt(-0.42, wys=0.0)
+    X2, Z2 = p[0], p[2] + 0.1
+    cz.append(loft(S, [(X2, 0.7, Z2 - 0.06), (X2, 0.6, Z2)], 0.018, 0.018, "b", segm=5, kopula=0.5, bez_decymacji=True))
+    cz.append(_pioro(S, (X2, 0.6, Z2), (X2 - 0.07, 0.24, Z2 + 0.04), "w", "wd", szer=0.19, grub=0.03))
+    return SJ.rzecz("pas", "Pas Świetlistego Jelenia", "Spirit Stag Belt", (1339, 692, 1671, 1018),
+                    {S: _s("LowerTorso", 1800), SD_: _s("LowerTorso", 60, "8CFFD9")}, cz,
+                    {"Efekt_Iskry": (0.0, P.ys, q[2] + 0.2)}, {SD_: {"neon": "8CFFD9", "puls": 0.7}}, "puls",
+                    okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def jelen_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "t", "tj", "c", mankiet="g")
+    cz[0]["tony"] += [{"ny": [0.5, 1.0], "y": [0.17, 0.41], "ton": "tj"}]
+    for i in range(10):                                                                    # złote płatki mankietu
+        k = math.radians(18 + 36.0 * i)
+        c, s = math.cos(k), math.sin(k)
+        cz.append(SZ.lisc(SG, (BX + c * 0.3, 0.5, s * 0.29), (BX + c * 0.33, 0.36, s * 0.32), 0.1,
+                          "g", szer=(-s, 0, c), grub=0.02, tony=[{"t": [0.0, 0.5], "ton": "gj"}]))
+    cz.append(_pierscien(SG, (BX, 0.515, 0.0), 0.3, 0.03, "gj", przechyl=0.01))
+    for zn in (1, -1):                                                                     # złote zawijasy z przodu
+        cz.append(SZ.luk_plaski(SG, (BX + 0.09 * zn, 0.37, 0.33), 0.06, 90 - 90 * zn, 90 - 90 * zn + 300 * zn,
+                                0.024, "g", grub=0.018))
+    cz += SZ.stopa(SS, "t", "tj", "c", rodzaj="but", nosek="td", podeszwa="bd")
+    return SJ.rzecz("buty", "Buty Świetlistego Jelenia", "Spirit Stag Boots", (1709, 666, 2065, 1049),
+                    {SG: _s("LeftLowerLeg", 1400, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
+                    {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl",
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def swietlisty_jelen():
+    return SJ.zestaw("Zwiadowca, Las", [jelen_helm(), jelen_klata(), jelen_rekawice(), jelen_pas(), jelen_buty()])
+
+
+# =========================================================================== ZŁOTY ŻOŁĄDŹ (Mag, Las)
+# Arkusz B, rząd 3: złoty hełm-żołądź z szerokim rondem, wieńcem liści dębu i ogonkiem, pod nim zielony kaptur ze złotym
+# rantem (twarz odsłonięta); zielona szata ze złotymi liśćmi dębu, złotym rantem i zapinką-żołędziem, szerokie rękawy;
+# brązowe rękawice z zielono-złotym mankietem i złotymi pierścieniami; zielony pas ze złotą szarfą i wiszącym
+# żołędziem; zielone buty z zawiniętym czubkiem, złotym ząbkowanym mankietem i żołędziami. Broń: Berło Złotego
+# Żołędzia (złoto FFC63A). Świeci (Swiec_Zoladz) złoto jak żołądź berła.
+PZ = {"a": "3E7A3A", "aj": "5E9A4E", "ad": "2A5428", "c": "1A2E18",               # zielone sukno
+      "g": "D9A93A", "gj": "F2CF6A", "gd": "A37A22",                               # złoto
+      "z": "C8962E", "zj": "E8BE52", "zd": "8C6418",                               # złoty hełm-żołądź
+      "b": "6E5238", "bj": "8E6E4E", "bd": "4A3424",                               # skórzane rękawice
+      "s": "C9A866", "sd": "9A7C44",                                               # szarfa
+      "l": "6E8E2E", "lj": "9AB848", "ld": "4A6A22",                               # liście dębu
+      "u": "F0A6B4", "n": "FFC63A"}
+ZZ = Zestaw("las_legenda_zoladz", "Złoty Żołądź", "mag", ARKUSZ_B, PZ, "FFC63A", "FFF2B8", uszy="a")
+SZL = "Swiec_Zoladz"
+
+
+def _dab(S, p0, p1, w, ton="l", jasny="lj", szer=(1, 0, 0), grub=0.02):
+    """Liść dębu: klapowany (szerokość faluje wzdłuż liścia) od nasady p0 do szczytu p1."""
+    pts = [tuple(p0[i] + (p1[i] - p0[i]) * j / 8.0 for i in range(3)) for j in range(9)]
+    aa = [w * v for v in (0.18, 0.42, 0.3, 0.55, 0.38, 0.6, 0.36, 0.42, 0.06)]
+    return loft(S, pts, aa, grub, ton, n=2.0, segm=8, szer=szer, konce=("kopula", "szpic"), kopula=0.5,
+                tony=[{"t": [0.5, 1.0], "ton": jasny}], bez_decymacji=True)
+
+
+def _zoladz(S, SW, p, r, ton="z", jasny="zj", cien="zd"):
+    """Żołądź: świecący owoc (SW) pod złotą czapeczką z ogonkiem."""
+    x, y, z = p
+    return [kula(SW, (x, y, z), r, "n", skala=(0.9, 1.15, 0.9), segm=10, n=6),
+            kula(S, (x, y + r * 0.72, z), r * 1.05, ton, skala=(1.0, 0.6, 1.0), segm=10, n=6,
+                 tony=[{"ny": [0.4, 1.0], "ton": jasny}, {"ny": [-1.0, -0.3], "ton": cien}]),
+            stozek(S, (x, y + r * 1.25, z), (x + r * 0.25, y + r * 1.7, z), r * 0.22, cien)]
+
+
+def zoladz_helm():
+    S = "Helm"
+    cz = SZ.skorupa(S, "a", "aj", "c", rant="g", policzki=None, plyty=0)                 # zielony kaptur pod hełmem
+    cz += obie(loft(S, [(0.95, 2.02, 0.46), (0.97, 2.5, 0.49), (0.97, 3.1, 0.6)], [0.1, 0.11, 0.12],
+                    [0.2, 0.21, 0.27], "a", n=2.4, segm=12, kopula=0.4, ile=7, tony=[{"kat": [248, 292], "ton": "g"}]))
+    cz.append(loft(S, [(0, 1.86, -0.06), (0, 1.92, -0.06), (0, 1.99, -0.08)], [1.18, 1.22, 1.1], [0.93, 0.96, 0.86],
+                   "a", n=2.6, segm=28, kopula=0.35, ile=6,
+                   tony=[{"ny": [0.45, 1.0], "ton": "aj"}, {"ny": [-1.0, -0.5], "ton": "c"}, {"y": [1.84, 1.885], "ton": "g"}]))
+    czubek = ((0.0, 3.2, -0.02, 1.0), (0.0, 3.55, -0.02, 1.03), (0.0, 3.92, -0.03, 0.92), (0.0, 4.2, -0.03, 0.66),
+              (0.0, 4.38, -0.03, 0.3), (0.0, 4.43, -0.03, 0.04))
+    cz += SZ.kapelusz(S, "z", "zj", "zd", wstega=None, rondo=1.45, czubek=czubek, przechyl=2.0)
+    # dolny pierścień czapki żołędzia: okrywa narożniki klocka głowy nad rondem (kopuła jest okrągła)
+    cz.append(loft(S, [(0, 3.2, -0.02), (0, 3.44, -0.02)], [1.05, 1.03], [0.96, 0.95], "zd", n=4.0, segm=28,
+                   konce=("plaski", "plaski"), tony=[{"ny": [0.4, 1.0], "ton": "z"}]))
+    cz.append(stozek(S, (0.0, 4.36, -0.03), (0.14, 4.66, 0.0), 0.075, "zd", r1=0.04, srodek=(0.02, 4.56, -0.03)))
+    for i in range(10):                                  # wieniec liści dębu: stoją jak korona, odchylone od kopuły
+        k = math.radians(90 + 36.0 * i)
+        c, s = math.cos(k), math.sin(k)
+        cz.append(_dab(S, (c * 1.09, 3.3, -0.02 + s * 1.0), (c * 1.06, 3.9, -0.02 + s * 0.98), 0.46,
+                       "l" if i % 2 else "ld", "lj" if i % 2 else "l", szer=(-s, 0, c), grub=0.026))
+    zp = (0.0, 3.4, 1.03)                                                                  # żołądź na przodzie wieńca
+    cz += _zoladz(S, SZL, zp, 0.09)
+    return ZZ.rzecz("helm", "Hełm Złotego Żołędzia", "Golden Acorn Helm", (18, 1129, 472, 1614),
+                    {S: _s("Head", 6000), SZL: _s("Head", 100, "FFC63A")}, cz,
+                    {"Efekt_Iskry": (0.0, 3.4, 1.15)}, {SZL: {"neon": "FFC63A", "puls": 0.8}}, "puls,aura",
+                    uszy=ZZ.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def zoladz_klata():
+    S, SD, SR, SRG, SN = "Szata", "Szata_Dol", "Rekaw", "Rekaw_Gora", "Naramiennik"
+    K = SZ.Kirys(S, "a", "aj", rabek="g", kolnierz="g", n=3.2)
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                                    # złoty rant poł szaty
+        cz.append(K.zyla(S, [(0.07 * zn, 1.84), (0.07 * zn, 1.5), (0.07 * zn, 1.0)], "g", s0=0.028, grub=0.022))
+        # złote liście dębu wzdłuż poł (haft): pnącze i liście na zmianę w lewo i w prawo
+        cz.append(K.zyla(S, [(0.36 * zn, 1.7), (0.3 * zn, 1.5), (0.36 * zn, 1.3), (0.3 * zn, 1.1)], "g", s0=0.016,
+                         grub=0.014))
+        for j, y in enumerate((1.66, 1.48, 1.3, 1.12)):
+            x0 = (0.34 if j % 2 else 0.31) * zn
+            x1 = x0 + (0.14 if j % 2 else -0.12) * zn
+            cz.append(_dab(S, K.punkt(x0, y, 0.02), K.punkt(x1, y + 0.1, 0.03), 0.16, "g", "gj", grub=0.012))
+    cz += _zoladz(S, SZL, K.punkt(0.0, 1.72, 0.1), 0.085)                                     # zapinka-żołądź
+    cz += SZ.dol_szaty(SD, "a", "aj", rant="g", spod="c", pas_przod="g")
+    cz += SZ.rekaw(SR, "a", "aj", rant="g", spod="c")
+    cz += SZ.rekaw_gora(SRG, "a", "aj", "c")
+    # pelerynka na ramionach (krótka, złoty rant) — naramiennik szaty
+    cz += SZ.naramiennik(SN, "a", "aj", rant="g", spod="c", skala=1.0)
+    cz.append(_dab(SN, (1.0, 1.86, 0.0), (1.34, 1.74, 0.0), 0.2, "g", "gj", szer=(0, 0, 1), grub=0.014))
+    return ZZ.rzecz("klata", "Szata Złotego Żołędzia", "Golden Acorn Robe", (491, 1186, 885, 1639),
+                    {S: _s("UpperTorso", 3400), SZL: _s("UpperTorso", 100, "FFC63A"), SD: _s("LowerTorso", 900),
+                     SR: _s("LeftLowerArm", 700, para="x"), SRG: _s("LeftUpperArm", 600, para="x"),
+                     SN: _s("LeftUpperArm", 900, para="y180")}, cz,
+                    {"Efekt_Iskry": (0.0, 1.72, 0.85)}, {SZL: {"neon": "FFC63A", "puls": 0.8}}, "puls,aura",
+                    zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA, przechodzi=SZATA_PRZECHODZI)
+
+
+def zoladz_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet=None, rozchyl=0.36)
+    # wysoki zielony mankiet rozszerzony ku łokciowi, złote obręcze (v2: nie „czapeczka”)
+    cz.append(loft(S, [(RX, 0.93, 0.0), (RX, 1.02, 0.0), (RX, 1.12, 0.0), (RX, 1.19, 0.0)], [0.33, 0.35, 0.385, 0.385],
+                   [0.33, 0.35, 0.385, 0.385], "a", n=3.0, segm=22, konce=("plaski", "plaski"), ile=8,
+                   tony=[{"ny": [0.5, 1.0], "ton": "aj"}]))
+    cz.append(_pierscien(S, (RX, 0.94, 0.0), 0.335, 0.03, "g", przechyl=0.02))
+    cz.append(_pierscien(S, (RX, 1.18, 0.0), 0.39, 0.03, "g", przechyl=0.02))
+    for dx in (-0.17, 0.0, 0.17):                                                         # złote pierścienie z oczkiem
+        cz.append(kula(S, (RX + dx, 0.735, 0.285), 0.055, "g", skala=(1.2, 0.7, 0.8), segm=8, n=4,
+                       tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    cz += _zoladz(S, SZL, (RX, 1.06, 0.41), 0.075)                                        # żołądź na mankiecie
+    return ZZ.rzecz("rekawice", "Rękawice Złotego Żołędzia", "Golden Acorn Gloves", (937, 1226, 1293, 1587),
+                    {S: _s("LeftHand", 1300, para="x"), SZL: _s("LeftHand", 60, "FFC63A", "x")}, cz,
+                    {"Efekt_Iskry": (RX, 1.02, 0.42)}, {SZL: {"neon": "FFC63A", "puls": 0.7}}, "puls",
+                    zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def zoladz_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "a", brzeg="g")
+    cz = [P.bryla()]
+    # szarfa: grubszy pas zawiązany z przodu po prawej, dwa końce zwisają
+    cz.append(loft(S, [(0, P.ys - 0.05, P.CZ), (0, P.ys + 0.005, P.CZ)], P.A + 0.025, P.B + 0.025, "s", n=P.N,
+                   segm=32, konce=("plaski", "plaski"), kopula=0.05, bez_decymacji=True,
+                   tony=[{"kat": [k, k + 10], "ton": "sd"} for k in range(0, 360, 24)]))
+    q = P.punkt(-0.3, wys=0.04)
+    cz.append(kula(S, (q[0], P.ys, q[2] + 0.04), 0.12, "s", skala=(1.25, 1.0, 0.7), segm=10, n=5,
+                   tony=[{"ny": [-1.0, -0.3], "ton": "sd"}]))                               # węzeł
+    for dx, dl in ((0.08, 0.36), (-0.1, 0.3)):
+        cz.append(loft(S, [(q[0] + dx, P.ys - 0.05, q[2] + 0.06), (q[0] + dx * 1.6, P.ys - dl * 0.5, q[2] + 0.1),
+                           (q[0] + dx * 2.2, P.ys - dl, q[2] + 0.1)], [0.07, 0.095, 0.11], 0.022, "s", n=2.0, segm=8,
+                       szer=(1, 0, 0), konce=("kopula", "plaski"), kopula=0.5, ile=5,
+                       tony=[{"t": [0.85, 1.0], "ton": "sd"}]))
+    # wiszący żołądź po lewej stronie przodu
+    p = P.punkt(0.32, wys=0.0)
+    X, Z = p[0], p[2] + 0.08
+    cz.append(loft(S, [(X, P.y0, Z - 0.04), (X, 0.56, Z)], 0.016, 0.016, "g", segm=5, kopula=0.5, bez_decymacji=True))
+    cz += _zoladz(S, SZL, (X, 0.45, Z), 0.1)
+    return ZZ.rzecz("pas", "Pas Złotego Żołędzia", "Golden Acorn Belt", (1338, 1314, 1682, 1598),
+                    {S: _s("LowerTorso", 1900), SZL: _s("LowerTorso", 80, "FFC63A")}, cz,
+                    {"Efekt_Iskry": (X, 0.47, Z + 0.1)}, {SZL: {"neon": "FFC63A", "puls": 0.8}}, "puls",
+                    okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def zoladz_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "a", "aj", "c", mankiet="a")
+    for i in range(10):                                                                    # złoty ząbkowany mankiet
+        k = math.radians(18 + 36.0 * i)
+        c, s = math.cos(k), math.sin(k)
+        cz.append(stozek(SG, (BX + c * 0.3, 0.46, s * 0.29), (BX + c * 0.315, 0.37, s * 0.305), 0.06, "g", r1=0.012,
+                         tony=[{"t": [0.0, 0.4], "ton": "gj"}]))
+    cz.append(_pierscien(SG, (BX, 0.47, 0.0), 0.3, 0.03, "g", przechyl=0.01))
+    cz.append(_pierscien(SG, (BX, 0.19, 0.0), 0.295, 0.022, "g", przechyl=0.0))
+    cz += SZ.stopa(SS, "a", "aj", "c", rodzaj="szpic", nosek="aj", podeszwa="ad")
+    cz += _zoladz(SS, SZL, (BX, 0.36, 0.9), 0.06)                                          # żołądź na czubku
+    return ZZ.rzecz("buty", "Buty Złotego Żołędzia", "Golden Acorn Boots", (1731, 1234, 2110, 1617),
+                    {SG: _s("LeftLowerLeg", 1300, para="x"), SS: _s("LeftFoot", 1100, para="x"),
+                     SZL: _s("LeftFoot", 60, "FFC63A", "x")}, cz,
+                    {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {SZL: {"neon": "FFC63A", "puls": 0.6}},
+                    "pyl,puls", zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def zloty_zoladz():
+    return ZZ.zestaw("Mag, Las", [zoladz_helm(), zoladz_klata(), zoladz_rekawice(), zoladz_pas(), zoladz_buty()])
+
+
+LEGENDY = {"las_legenda_straznik": straznik_gaju, "las_legenda_jelen": swietlisty_jelen,
+           "las_legenda_zoladz": zloty_zoladz}
 
 
 def zarejestruj(zg=None):

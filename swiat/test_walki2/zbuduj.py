@@ -415,7 +415,9 @@ def rodzaje_broni():
     import json
     przedmioty = []
     # 3.12.2026: także bronie Unique (bronie_unique_sklep.json) — bez tego Miecz Gromu grał ruch broni startowej (młot)
-    for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json"):
+    # 16.12.2026 (D-285): i bronie setów Lasu (bronie_las_legendy_sklep.json) — bez tego łuk i miecz setu grały ruch
+    # broni startowej (proca, młot)
+    for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json", "bronie_las_legendy_sklep.json"):
         katalog = os.path.join(REPO, "swiat", "postacie", nazwa)
         if os.path.isfile(katalog):
             with open(katalog, encoding="utf-8") as fk:

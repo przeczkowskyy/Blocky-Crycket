@@ -172,13 +172,32 @@ def _lua(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def zestawy_lasu():
+    """D-285 (16.12.2026, agent Karola): sety epickie i legendarne Lasu z osobnego katalogu swiat/postacie/
+    sety_las_sklep.py (zbroje_gladkie_las_sklep.json) w kształcie zestawy() — tylko do okna Index (katalogów nie
+    przepisujemy)."""
+    sciezka = os.path.join(TU, "zbroje_gladkie_las_sklep.json")
+    if not os.path.isfile(sciezka):
+        return []
+    with open(sciezka, encoding="utf-8") as f:
+        przedmioty = json.load(f)["przedmioty"]
+    rzecz = {v: k for k, v in SLOT.items()}
+    S = collections.OrderedDict()
+    for p in przedmioty:
+        z = S.setdefault(p["zestaw"], {"klasa": p["klasa"], "przedmioty": [], "gra": p["rzadkosc"],
+                                       "poziom": p["poziom"], "en": p.get("set_en") or p["set"]})
+        z["przedmioty"].append({"id": p["id"], "nazwa": p["nazwa"], "nazwa_en": p.get("nazwa_en"),
+                                "rzecz": rzecz[p["slot"]]})
+    return [(zid, z, "las", z["gra"], None, None, z["poziom"], z["en"]) for zid, z in S.items()]
+
+
 def indeks_luau():
     """src/shared/ZbrojeGladkieIndeks.luau: zestawy, których wszystkie części mają model w Roblox."""
     with open(ZASOBY, encoding="utf-8") as f:
         zasoby = json.load(f)
-    lista = [x for x in zestawy()
+    lista = [x for x in zestawy() + zestawy_lasu()
              if all((zasoby.get(p["id"]) or {}).get("asset") for p in x[1]["przedmioty"])]
-    lista.sort(key=lambda x: ({"bagno": 0, "dzungla": 1}.get(x[2], 2), KOLEJNOSC[x[3]]))     # sortowanie stabilne
+    lista.sort(key=lambda x: ({"las": 0, "bagno": 1, "dzungla": 2}.get(x[2], 3), KOLEJNOSC[x[3]]))   # stabilne
     linie = ["-- WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytuj ręcznie.",
              "-- Zbroje gładkie (wzory w ReplicatedStorage.ZbrojeKota, ubiera je Shared.StrojeKotaSiatki) w oknie Index:",
              "-- zestaw po zestawie według krain i rzadkości; ikony w Shared.IkonyPrzedmiotow, statystyki w",

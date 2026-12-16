@@ -199,6 +199,393 @@
    "ikona_roblox": "rbxassetid://129540080502670"
   },
   {
+   "id": "las_legenda_jelen_helm",
+   "nazwa": "Kaptur Świetlistego Jelenia",
+   "opis": "zbroja gładka Świetlisty Jeleń (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 3,
+    "Dexterity": 4
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_jelen",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_jelen_helm.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_jelen_helm",
+   "nazwa_en": "Spirit Stag Hood",
+   "rzadkosc": "legendary",
+   "set": "Świetlisty Jeleń",
+   "set_en": "Spirit Stag",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://83555219413592"
+  },
+  {
+   "id": "las_legenda_jelen_klata",
+   "nazwa": "Strój Świetlistego Jelenia",
+   "opis": "zbroja gładka Świetlisty Jeleń (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 800,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 5
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_jelen",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_jelen_klata.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_jelen_klata",
+   "nazwa_en": "Spirit Stag Garb",
+   "rzadkosc": "legendary",
+   "set": "Świetlisty Jeleń",
+   "set_en": "Spirit Stag",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://94987468924430"
+  },
+  {
+   "id": "las_legenda_jelen_rekawice",
+   "nazwa": "Rękawice Świetlistego Jelenia",
+   "opis": "zbroja gładka Świetlisty Jeleń (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 4
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_jelen",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_jelen_rekawice.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_jelen_rekawice",
+   "nazwa_en": "Spirit Stag Gloves",
+   "rzadkosc": "legendary",
+   "set": "Świetlisty Jeleń",
+   "set_en": "Spirit Stag",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://71489196981225"
+  },
+  {
+   "id": "las_legenda_jelen_pas",
+   "nazwa": "Pas Świetlistego Jelenia",
+   "opis": "zbroja gładka Świetlisty Jeleń (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_jelen",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_jelen_pas.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_jelen_pas",
+   "nazwa_en": "Spirit Stag Belt",
+   "rzadkosc": "legendary",
+   "set": "Świetlisty Jeleń",
+   "set_en": "Spirit Stag",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://101633749400598"
+  },
+  {
+   "id": "las_legenda_jelen_buty",
+   "nazwa": "Buty Świetlistego Jelenia",
+   "opis": "zbroja gładka Świetlisty Jeleń (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 4
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_jelen",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_jelen_buty.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_jelen_buty",
+   "nazwa_en": "Spirit Stag Boots",
+   "rzadkosc": "legendary",
+   "set": "Świetlisty Jeleń",
+   "set_en": "Spirit Stag",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://103395753199692"
+  },
+  {
+   "id": "las_legenda_zoladz_helm",
+   "nazwa": "Hełm Złotego Żołędzia",
+   "opis": "zbroja gładka Złoty Żołądź (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 700,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 3,
+    "Intelligence": 4
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_zoladz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_zoladz_helm.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_zoladz_helm",
+   "nazwa_en": "Golden Acorn Helm",
+   "rzadkosc": "legendary",
+   "set": "Złoty Żołądź",
+   "set_en": "Golden Acorn",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://78205034047148"
+  },
+  {
+   "id": "las_legenda_zoladz_klata",
+   "nazwa": "Szata Złotego Żołędzia",
+   "opis": "zbroja gładka Złoty Żołądź (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 6,
+    "Constitution": 3
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_zoladz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_zoladz_klata.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_zoladz_klata",
+   "nazwa_en": "Golden Acorn Robe",
+   "rzadkosc": "legendary",
+   "set": "Złoty Żołądź",
+   "set_en": "Golden Acorn",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://108415646771550"
+  },
+  {
+   "id": "las_legenda_zoladz_rekawice",
+   "nazwa": "Rękawice Złotego Żołędzia",
+   "opis": "zbroja gładka Złoty Żołądź (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 4
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_zoladz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_zoladz_rekawice.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_zoladz_rekawice",
+   "nazwa_en": "Golden Acorn Gloves",
+   "rzadkosc": "legendary",
+   "set": "Złoty Żołądź",
+   "set_en": "Golden Acorn",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://132336922439418"
+  },
+  {
+   "id": "las_legenda_zoladz_pas",
+   "nazwa": "Pas Złotego Żołędzia",
+   "opis": "zbroja gładka Złoty Żołądź (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 450,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "krok": {
+    "Constitution": 1,
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_zoladz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_zoladz_pas.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_zoladz_pas",
+   "nazwa_en": "Golden Acorn Belt",
+   "rzadkosc": "legendary",
+   "set": "Złoty Żołądź",
+   "set_en": "Golden Acorn",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://108716892334218"
+  },
+  {
+   "id": "las_legenda_zoladz_buty",
+   "nazwa": "Buty Złotego Żołędzia",
+   "opis": "zbroja gładka Złoty Żołądź (legenda Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 250,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 4
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "las_legenda_zoladz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/las_legenda_zoladz_buty.png",
+   "pula": "Las, Lv 1-10",
+   "stroj_kota": "las_legenda_zoladz_buty",
+   "nazwa_en": "Golden Acorn Boots",
+   "rzadkosc": "legendary",
+   "set": "Złoty Żołądź",
+   "set_en": "Golden Acorn",
+   "kraina": "las",
+   "ikona_roblox": "rbxassetid://83838454281710"
+  },
+  {
    "id": "las_epik_troll_helm",
    "nazwa": "Czaszka Leśnego Trolla",
    "opis": "zbroja gładka Leśny Troll (epicka Lasu, D-285): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

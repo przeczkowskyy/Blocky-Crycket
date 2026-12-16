@@ -1,0 +1,32 @@
+{
+ "id": "las_legenda_zoladz_buty",
+ "nazwa": "Buty Złotego Żołędzia",
+ "set": "Złoty Żołądź",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC63A",
+ "kolor_efektu2": "FFF2B8",
+ "efekty": "pyl,puls",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Zoladz": {
+   "neon": "FFC63A",
+   "puls": 0.6
+  }
+ }
+}

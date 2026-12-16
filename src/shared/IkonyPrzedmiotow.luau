@@ -388,6 +388,19 @@ return {
 	las_legenda_straznik_klata = "rbxassetid://100876678469172", -- Grove Guardian Plate
 	las_legenda_straznik_pas = "rbxassetid://137774836443456", -- Grove Guardian Belt
 	las_legenda_straznik_rekawice = "rbxassetid://104246039254686", -- Grove Guardian Gauntlets
+	-- 16.12.2026 (D-285, agent Karola): legendy Lasu „Świetlisty Jeleń” (Zwiadowca) i „Złoty Żołądź” (Mag) — rejestr swiat/postacie/sety_las_ikony.json
+	las_legenda_jelen = "rbxassetid://99936234692041", -- Spirit Stag Bow
+	las_legenda_jelen_buty = "rbxassetid://103395753199692", -- Spirit Stag Boots
+	las_legenda_jelen_helm = "rbxassetid://83555219413592", -- Spirit Stag Hood
+	las_legenda_jelen_klata = "rbxassetid://94987468924430", -- Spirit Stag Garb
+	las_legenda_jelen_pas = "rbxassetid://101633749400598", -- Spirit Stag Belt
+	las_legenda_jelen_rekawice = "rbxassetid://71489196981225", -- Spirit Stag Gloves
+	las_legenda_zoladz = "rbxassetid://114848185450772", -- Golden Acorn Scepter
+	las_legenda_zoladz_buty = "rbxassetid://83838454281710", -- Golden Acorn Boots
+	las_legenda_zoladz_helm = "rbxassetid://78205034047148", -- Golden Acorn Helm
+	las_legenda_zoladz_klata = "rbxassetid://108415646771550", -- Golden Acorn Robe
+	las_legenda_zoladz_pas = "rbxassetid://108716892334218", -- Golden Acorn Belt
+	las_legenda_zoladz_rekawice = "rbxassetid://132336922439418", -- Golden Acorn Gloves
 	-- 16.12.2026 (D-285, agent Karola): epiki Lasu „Leśny Troll” (Wojownik), „Cierniowy Wilk” (Zwiadowca), „Leśny Szlam” (Mag) — rejestr swiat/postacie/sety_las_ikony.json
 	las_epik_szlam = "rbxassetid://88969828072200", -- Slime Staff
 	las_epik_szlam_buty = "rbxassetid://133482819885332", -- Slime Sorcerer Boots

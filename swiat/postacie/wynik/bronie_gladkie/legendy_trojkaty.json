@@ -35,6 +35,20 @@
   "las_legenda_straznik": 3622,
   "Swiec_Szmaragd": 504
  },
+ "las_legenda_jelen": {
+  "las_legenda_jelen": 3640,
+  "Orbita_1": 96,
+  "Orbita_2": 96,
+  "Orbita_3": 96,
+  "Cieciwa": 144
+ },
+ "las_legenda_zoladz": {
+  "las_legenda_zoladz": 3356,
+  "Swiec_Zoladz": 400,
+  "Orbita_1": 80,
+  "Orbita_2": 80,
+  "Orbita_3": 80
+ },
  "las_epik_troll": {
   "las_epik_troll": 3212,
   "Swiec_Ametyst": 16

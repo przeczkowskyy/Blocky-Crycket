@@ -1,0 +1,25 @@
+{
+ "las_legenda_jelen_helm": {
+  "Helm": 4716,
+  "Swiec_Duch": 16
+ },
+ "las_legenda_jelen_klata": {
+  "Klata": 3600,
+  "Swiec_Duch": 16,
+  "Peleryna": 1092,
+  "Peleryna_Dol": 1288,
+  "Naramiennik": 1240
+ },
+ "las_legenda_jelen_rekawice": {
+  "Rekawica": 1338,
+  "Swiec_Duch": 16
+ },
+ "las_legenda_jelen_pas": {
+  "Pas": 1600,
+  "Swiec_Duch": 16
+ },
+ "las_legenda_jelen_buty": {
+  "But_Golen": 1496,
+  "But_Stopa": 640
+ }
+}

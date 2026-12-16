@@ -244,6 +244,76 @@
    "orbita_klatka": 8
   }
  },
+ "las_legenda_jelen": {
+  "idle_luk": {
+   "odstep": 0.054,
+   "bryla": "Was L0 (Head)",
+   "klatka": 40,
+   "ziemia": 0.489,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": -0.017,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 30
+  },
+  "chod_luk": {
+   "odstep": 0.064,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 1,
+   "ziemia": 0.501,
+   "klatka_ziemi": 8,
+   "czysto": true,
+   "orbita_odstep": -0.018,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 16
+  },
+  "atak_luk": {
+   "odstep": -0.003,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 29,
+   "ziemia": 0.501,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": -0.0,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 0
+  }
+ },
+ "las_legenda_zoladz": {
+  "idle": {
+   "odstep": -0.002,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.069,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.001,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  },
+  "chod": {
+   "odstep": 0.026,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 15,
+   "ziemia": 0.017,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.013,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 15
+  },
+  "atak": {
+   "odstep": -0.007,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 24,
+   "ziemia": 0.069,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": -0.002,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 25
+  }
+ },
  "las_epik_troll": {
   "chod": {
    "odstep": 0.188,

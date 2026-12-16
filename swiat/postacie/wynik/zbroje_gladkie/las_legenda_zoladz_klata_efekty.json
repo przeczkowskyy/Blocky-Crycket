@@ -1,0 +1,25 @@
+{
+ "id": "las_legenda_zoladz_klata",
+ "nazwa": "Szata Złotego Żołędzia",
+ "set": "Złoty Żołądź",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC63A",
+ "kolor_efektu2": "FFF2B8",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.72,
+    0.85
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Zoladz": {
+   "neon": "FFC63A",
+   "puls": 0.8
+  }
+ }
+}

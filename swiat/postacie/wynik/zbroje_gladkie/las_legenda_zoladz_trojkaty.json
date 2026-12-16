@@ -1,0 +1,27 @@
+{
+ "las_legenda_zoladz_helm": {
+  "Helm": 6018,
+  "Swiec_Zoladz": 100
+ },
+ "las_legenda_zoladz_klata": {
+  "Szata": 3426,
+  "Swiec_Zoladz": 100,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504,
+  "Naramiennik": 792
+ },
+ "las_legenda_zoladz_rekawice": {
+  "Rekawica": 1444,
+  "Swiec_Zoladz": 100
+ },
+ "las_legenda_zoladz_pas": {
+  "Pas": 1812,
+  "Swiec_Zoladz": 100
+ },
+ "las_legenda_zoladz_buty": {
+  "But_Golen": 1976,
+  "But_Stopa": 820,
+  "Swiec_Zoladz": 100
+ }
+}

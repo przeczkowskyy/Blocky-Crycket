@@ -1,0 +1,161 @@
+{
+ "id": "las_legenda_jelen",
+ "nazwa": "Łuk Świetlistego Jelenia",
+ "set": "Świetlisty Jeleń",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "8CFFD9",
+ "kolor_efektu2": "F0FFF8",
+ "efekty": "orbita,smuga,aura",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.9257,
+    -0.2577
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górny koniec łęczyska; oś Y = oś orbity trzech listków ducha (promień 0,24)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.9257,
+    -0.2577
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "miętowe drobinki przy górnym końcu (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.72,
+    -0.2977
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.7486,
+    -0.2977
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    -0.0143,
+    -0.2977
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Orbita_1": {
+   "neon": "8CFFD9",
+   "orbita": 1.0,
+   "promien": 0.24,
+   "kat": 20.0,
+   "puls": 0.5
+  },
+  "Orbita_2": {
+   "neon": "8CFFD9",
+   "orbita": 1.0,
+   "promien": 0.24,
+   "kat": 140.0,
+   "puls": 0.5
+  },
+  "Orbita_3": {
+   "neon": "8CFFD9",
+   "orbita": 1.0,
+   "promien": 0.24,
+   "kat": 260.0,
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 70,
+  "os": "Efekt_Orbita",
+  "kepler": false
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.012,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.72,
+    -0.2977
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.7486,
+    -0.2977
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    -0.0143,
+    -0.2977
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+ }
+}
