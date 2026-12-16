@@ -2,6 +2,24 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T13:58:13+01:00",
- "prace": []
+ "aktualizacja": "2026-12-16T14:13:36+01:00",
+ "prace": [
+  {
+   "id": "sety-las-legendy",
+   "tytul": "Sety legendarne Lasu: Jelen i Zoladz (zbroje i bronie 3D)",
+   "stan": "w_toku",
+   "start": "2026-12-16T14:13:36+01:00",
+   "koniec_szacowany": "2026-12-16T17:13:36+01:00",
+   "aktualizacja": "2026-12-16T14:13:36+01:00",
+   "obszary": [
+    "model:las_legenda_jelen",
+    "model:las_legenda_zoladz",
+    "model:las_legenda_straznik",
+    "swiat/postacie/zbroje_gladkie_las_legendy.py",
+    "swiat/postacie/bronie_gladkie_las_legendy.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
