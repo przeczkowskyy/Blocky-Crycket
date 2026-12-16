@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T20:57:23+01:00",
+ "aktualizacja": "2026-12-16T21:13:17+01:00",
  "prace": [
-  {
-   "id": "d292-walka-balans",
-   "tytul": "Walka: balans umiejetnosci",
-   "stan": "w_toku",
-   "start": "2026-12-16T18:33:51+01:00",
-   "koniec_szacowany": "2026-12-16T21:33:51+01:00",
-   "aktualizacja": "2026-12-16T18:33:51+01:00",
-   "obszary": [
-    "src/server/Walka",
-    "src/shared/SkilleDane.luau",
-    "swiat/las_pas_gra/zrodla",
-    "swiat/bagno_pas_gra/silnik",
-    "swiat/dzungla_pas_gra/silnik",
-    "swiat/przejscie_gry"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "d294-potwory",
    "tytul": "Potwory Lasu, Bagna i Dzungli w nowym stylu",
