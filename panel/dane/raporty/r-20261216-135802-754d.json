@@ -1,0 +1,22 @@
+{
+ "id": "r-20261216-135802-754d",
+ "tytul": "D-291: auto-walka i pomijanie za Robuxy, tempo x1-x4 w drzewku, limit 99 skladnika",
+ "opis_md": "Wykonanie decyzji Karola z 16.12 (auto-walka i pomijanie za Robuxy, przyspieszenie w drzewku, limit 99). Wszystko jest w Studio, gry nie publikowaliśmy — czekamy na Pawła.\n\n**Co się zmieniło w grze**\n- **Auto-walka tylko z przepustką AUTO PASS.** Heks AUTO FIGHT zniknął z drzewka. Bez przepustki przycisk AUTO ma kłódkę, a po stuknięciu dymek: „AUTO FIGHT needs the AUTO PASS. Coming soon to the shop!”. Z przepustką seria nie ma limitu, a stop działa jak dotąd (przegrana, pełny plecak, stuknięcie).\n- **Pomijanie walk w krainach tylko z przepustką SKIP PASS.** Bez niej w walce nie ma przycisku SKIP. Pierwszej walki z gatunkiem dalej nie da się pominąć.\n- **Tempo walki ×2 → ×3 → ×4 w drzewku.** Trzy nowe heksy BATTLE SPEED w miejscu AUTO FIGHT, za 15, 20 i 25 Diamentów; pierwszy jest tani i blisko startu.\n  - W walce widać tylko odblokowane tempa.\n  - Serwer pilnuje tempa: szybsze tempo z oszukanego klienta nic nie daje.\n- **Najwyżej 99 sztuk jednego składnika.** Nadmiar z walki przepada, a karta wyniku pokazuje na czerwono „BAG FULL” (gdy nic się nie zmieściło, w miejscu liczby jest „MAX”). Seria auto-walki omija taki gatunek.\n\n**Do wiadomości**\n- Przepustki nie mają jeszcze Game Passów w Roblox. Czekają na wybór listy i cen sklepu (pytanie 236), więc dziś włącza je tylko próba w Studio.\n- SKIP PASS ma roboczą cenę 149 R$. Forma (karnet czy jednorazowo) — przy cenniku.\n- Wybrane tempo pamiętamy do końca sesji gry, nie między wejściami.\n- Na telefonie w prawym górnym rogu przycisk AUTO zachodzi na plakietkę „ADM”, którą widzimy w Studio.\n\n**Próby**\n- Play auto-walki 13/13: drzewko, kłódka, tempo ×1–×2 i ×1–×4, brak SKIP bez przepustki, seria 3 walk przy ×4 w 23 s, Strażnik, przegrana, pełny plecak, BAG FULL; konsola bez błędów.\n- Telefon (Galaxy A06) 2/2: przycisk AUTO 64 px w Lesie i w walce, pigułki tempa 48×44 px, wszystko na ekranie.\n- Testy bez Studio przechodzą.\n- Plansza: zrzuty z komputera i z telefonu. Film: seria auto-walki przy ×4.\n\nSzczegóły: notatka „Auto-walka (D-287)”, sekcja „D-291 w grze”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T13:58:02+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Auto-walka (D-287).md",
+   "etykieta": "Auto-walka (D-287)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
