@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T19:23:59+01:00",
+ "aktualizacja": "2026-12-16T19:30:07+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,6 +16,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "las-potwory-candy-szkice",
+   "tytul": "Szkice potworow Lasu w stylu Candy",
+   "stan": "w_toku",
+   "start": "2026-12-16T19:30:07+01:00",
+   "koniec_szacowany": "2026-12-16T20:30:07+01:00",
+   "aktualizacja": "2026-12-16T19:30:07+01:00",
+   "obszary": [
+    "swiat/las_potwory_candy/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
