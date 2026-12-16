@@ -13,11 +13,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Narzędzie Studio z terminala:** `tools/studio_mcp.py call` najpierw czeka, aż mostek zobaczy Studio. Bez tego zaraz po starcie Studio odpowiadało „No Roblox Studio instances are connected”.
 - **Pełna regresja 00:43–01:54:** 232 punkty OK, 19 błędów. Nowego błędu gry nie ma:
   - błędy, które były już 11.12 i nie są błędami gry: stara próba jajek (scenkę wyklucia Paweł ma nową), napisy 11 pt w panelu wyboru prób (narzędzie prób, zdejmowane przed wydaniem), 4 obrazki w Upgrade i Shop doczytywane ok. 0,35 s przy pierwszym otwarciu (11.12 w Shop było ich 13);
-  - nieaktualne próby po pustym starcie z 15.12: S15 stanu gracza, P11 petów, S07 sklepu. Szczęście początkującego trwa teraz do pierwszej broni, a gracz zaczyna bez przedmiotów;
+  - nieaktualne próby po pustym starcie z 15.12 (poprawione niżej): S15 stanu gracza, P11 petów, S07 sklepu. Szczęście początkującego trwa teraz do pierwszej broni, a gracz zaczyna bez przedmiotów;
   - do sprawdzenia: S04. Łup pierwszej walki wchodzi do atrybutów po 3 s, w trakcie pokazu. HUD jest wtedy schowany, więc gracz tego nie widzi;
   - poprawione od 11.12: kowal 12 OK i 0 błędów (było 3), pety Dżungli i panel admina czyste. Bagno, Dżungla, Las, bramy, zapis, dźwięk i chmury bez błędów; klatka 16,7 ms na każdym pasie.
 - **Próba stanu gracza:** S15 sprawdza teraz zasadę „do pierwszej broni” (źródło ma zostać po walce bez broni). Zdjęcie szczęścia po założeniu broni sprawdza kuźnia (K07, K07b). Ponowna próba: S15 OK.
-- Pliki: `swiat/stan_gracza/testy/proba_play.py`. Notatki: [[Zadania]] (nowe zadanie „Próby po regresji z 16.12”).
+- **Próba petów P11:** od modyfikatora bohatera odejmowane jest szczęście początkującego, a reszta jest porównywana z petem. Ponowna próba: 17/17.
+- **Próba sklepu S07:** gracz próby kupuje najpierw najtańszy przedmiot, żeby odmowa „masz” miała cel. Ponowna próba: S07 OK.
+- Pliki: `swiat/stan_gracza/testy/proba_play.py`, `swiat/pety_proba/testy/proba_play.py`, `swiat/sklep_proba/testy/proba_play.py`. Notatki: [[Zadania]] (nowe zadanie „Próby po regresji z 16.12”).
 
 ## 2026-12-16 ok. 00:45 · Claude Code u Karola (noc: telefon — jajko, questy, cząsteczki)
 - Zlecenie Karola z 15.12: „Tak optymalizuj telefon również” — reszta uwag po „Telefon dalej”. Sprawdzone w Device Simulator (Galaxy A06, iPhone 14, iPad 9). Zmiany są w Studio i na GitHubie, jeszcze nie w wydaniu.

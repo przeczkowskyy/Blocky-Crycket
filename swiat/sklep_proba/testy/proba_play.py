@@ -526,7 +526,16 @@ def main(argv):
                 cel = max(do_kupna, key=lambda o: o["cena"])["id"] if do_kupna else "nie_ma"
                 ceny7 = {o["id"]: o for o in of7}
                 posiadany = next((o["id"] for o in of7 if o.get("stan") in ("masz", "zalozone")), "nie_ma")
-                DK7 = _modul("dane_kowala", os.path.join(KOWAL, "dane.py")).dane_z_przypadkami()[0]
+                if posiadany == "nie_ma":
+                    # 16.12.2026: od pustego startu (15.12) gracz próby nie ma nic z oferty — kupuje najtańszy przedmiot
+                    # (przed odczytem „dane bez zmian”, złoto i poziom ustawiane niżej od nowa), żeby odmowa „masz” miała cel
+                    tanie7 = sorted((o for o in of7 if o.get("id") != cel), key=lambda o: o.get("cena") or 0)
+                    if tanie7:
+                        atr("Gold", "20000")
+                        atr("Level", "30")
+                        if zdalnie("kup", tanie7[0]["id"]).get("ok") is True:
+                            posiadany = tanie7[0]["id"]
+                DK7 =_modul("dane_kowala", os.path.join(KOWAL, "dane.py")).dane_z_przypadkami()[0]
                 inna = next((pid for kl7, v7 in DK7["klasy"].items() if kl7 != k for pid in v7["wszystkie"]), "nie_ma")
                 czesc = next(iter(DK7.get("czesci") or {}), None)
                 cena7 = (ceny7.get(cel) or {}).get("cena", 0)
