@@ -2586,3 +2586,11 @@ Gra: bc
 Szczegóły: plansze `swiat/pustynia_potwory/podglad/` (`przeciwnicy.jpg`, `porownanie.jpg`, `jajko.jpg`), 0 kredytów. Zdanie agenta (D-114): potwory (a) z odchudzeniem (6,4–10,2 tys. trójkątów wobec 3–5,5 tys. w Dżungli), bo krainy już przeszły na Candy Sky; do poprawy Sandwhirl (wygląda jak lody, nie wir). Jajko A, bo najszybciej mówi „pustynia”. Zmienię zdanie, jeśli obok starych potworów w grze różnica będzie razić — wtedy (b).
 **Odpowiedź:** Paweł (czat z agentem, 2026-12-16): „jajo B, potwory w porządku” — potwory (a), jajko B.
 Rozstrzyga: D-293
+
+## 242. Paweł: wygląd pięciu petów Jaja Pustyni — przyjąć?
+- Pięć petów z opisu planu Pustyni, w stylu petów Lasu, Bagna i Dżungli: Cactuskin, Fennec Pup, Camel Calf, Sun Scarab, Little Sphinx.
+- (a) przyjąć i robić klipy, efekty oraz wgranie; (b) uwagi do wybranych petów.
+Gra: bc
+
+Szczegóły: plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`, notatka [[Pety Pustyni — wersja Candy Sky (propozycja)]], 0 kredytów. Zdanie agenta (D-114): (a). Najmocniejsze w grze będą wielbłądek z garbem-lodem i sfinksik; najsłabszy jest fenek, który obok lisa z Lasu może wyglądać podobnie. Jeśli tak będzie, dam mu jaśniejszy, prawie biały kolor i większe uszy.
+**Odpowiedź:**

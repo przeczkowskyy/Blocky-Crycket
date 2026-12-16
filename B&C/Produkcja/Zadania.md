@@ -568,6 +568,9 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] 2026-12-16: arkusze ikon Pustyni, biżuterii i 3 nowych Unique (7 arkuszy, 125 ikon, `assets/refs/przedmioty_pustynia/`) #gra/bc
 - [ ] Karol: modele 3D Pustyni i 3 nowych Unique z arkuszy — zlecenie `assets/refs/przedmioty_pustynia/ZLECENIE.md`, raport w panelu r-20261216-193738-495b (zgoda i kolejność) · agent: Karol — [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], pytania 238–239 · Paweł · #średni #gra/bc
 - [ ] Pustynia: zgoda na wgranie muzyki (`muzyka_08_pustynia_petla`) · Paweł · #średni #gra/bc
+- [x] 2026-12-16: projekt pięciu petów Jaja Pustyni w stylu Candy Sky (modele i kości, plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`) — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
+- [ ] Paweł: ocena wyglądu petów Pustyni — pytanie 242 · Paweł · #średni #gra/bc
+- [ ] Pety Pustyni po akceptacji: klipy (psoty, popisy „Sunrise Roll” i „Riddle of the Sands”), motywy efektów, wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
 - [ ] Las: szkice obecnych potworów w stylu Pustyni do oceny, potem prośba do Karola o podmianę · agent: Paweł · #średni #gra/bc
 - [x] 2026-12-16: ocena szkiców potworów Pustyni i jajka (D-293: potwory przyjęte, jajko B) · Paweł #gra/bc

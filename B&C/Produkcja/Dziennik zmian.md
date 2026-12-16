@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Pawła (pety Jaja Pustyni — projekt)
+- **Paweł:** „zdesignuj mi według opisu z innej sesji pety dla jaja pustyni”, potem „poprawiłbym oczy sfinksa i ulepszył nieco jego model”.
+- **Zrobione (propozycja, bez wgrywania do gry):** pięć modeli petów Desert Egg w stylu Candy Sky, według §5 planu Pustyni: Cactuskin, Fennec Pup, Camel Calf, Sun Scarab, Little Sphinx. Mają bryły i kości pod przyszłe klipy, bez klipów. Little Sphinx dostał oczy jak reszta rodziny, skrzydełka, kołnierz ze świecącymi kroplami i gładki ogon. Bez Higgsfield, 0 kredytów.
+- **Sprawdzone:** 43–82 części i 8–13 kości na peta, w limitach; świecą tylko Epic i Legendary. Plansza z trzema widokami każdego peta poszła na telefon Pawła.
+- **Pliki:** `swiat/postacie/pety_pustyni_candy.py`, `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`; notatki [[Pety Pustyni — wersja Candy Sky (propozycja)]], `Pytania otwarte.md` #242, `Zadania.md`.
+
 ## 2026-12-16 wieczór · Claude Code u Karola (D-292: walka — wygląd)
 - **Karol (uwagi z gry, D-292):** „lepsze ustawienie znaczników statystyk potwora i gracza — rozsuwane pod oknem życia gracza, po prostu jako strzałka przy UI profilu gracza, tak samo przycisk AUTO walki”; „napis Turn X w walce powinien być na samej górze”; „czasem wypada item z potworów — nie widać go w UI po wygranej walce”; „po zabiciu bossa, jak z niego wypada klucz, to jego korpus powinien zniknąć”.
 - **W grze (Studio, bez publikacji):** pigułka DMG / CRIT / DODGE z dołu ekranu zastąpiona zakładkami ze strzałką pod portretami gracza i wroga (dotknięcie rozwija / zwija statystyki pod kartami życia; stopka DMG na każdej karcie statystyk). Przycisk AUTO na czas walki stoi pod strzałką gracza, nie w prawym rogu na odznace ADM. TURN X u samej góry, VS pod nim. Na karcie VICTORY kafel NEW ITEM z ikoną przedmiotu z łupu kowala (także gdy przyjdzie po otwarciu karty). Po wygranej ze Strażnikiem jego model rozpływa się w pyle w 0,9 s, gdy wyskakuje łup (przy pominięciu od razu).
