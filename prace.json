@@ -2,24 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T23:08:09+01:00",
- "prace": [
-  {
-   "id": "poprawki-1612-noc",
-   "tytul": "Drobne poprawki po 16.12: napisy, dymek poradnika, blad tekstur",
-   "stan": "w_toku",
-   "start": "2026-12-16T23:08:09+01:00",
-   "koniec_szacowany": "2026-12-16T23:45:00+01:00",
-   "aktualizacja": "2026-12-16T23:08:09+01:00",
-   "obszary": [
-    "src/client",
-    "swiat/cutscenka_biomu/**",
-    "swiat/stroje_proba/**",
-    "swiat/poradnik/**",
-    "studio:Workspace"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-16T23:22:20+01:00",
+ "prace": []
 }
