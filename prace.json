@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T19:02:49+01:00",
+ "aktualizacja": "2026-12-16T19:15:34+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -45,19 +45,6 @@
    "aktualizacja": "2026-12-16T19:02:49+01:00",
    "obszary": [
     "swiat/pustynia_potwory/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pustynia-spacer",
-   "tytul": "Play: spacer Pawla po Pustyni",
-   "stan": "w_toku",
-   "start": "2026-12-16T18:50:44+01:00",
-   "koniec_szacowany": "2026-12-16T19:20:44+01:00",
-   "aktualizacja": "2026-12-16T18:50:44+01:00",
-   "obszary": [
-    "studio:PustyniaPas"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
