@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 12:15 · Claude Code u Karola (Strażnik Gaju: zbroja w wersji 2)
+- Zlecenie: główna sesja uznała zbroję pilota za słabszą od przyjętych legend Bagna i Dżungli (hełm jak żółte pudło, rękawice jak czapeczki, płaski pas, płaska klata i buty). Miecz bez zmian.
+- **Hełm:** złoty metal w trzech tonach (ciemniejszy niż w v1), wyższa kopuła ze szwami, grzebień przez środek, szyja z zachodzących płyt, opaska z nitami, szmaragd w złotej oprawie z runą, poroże z odgałęzieniami i liśćmi, po dwa duże liście na skroniach, nauszniki złote.
+- **Klata:** kora z wypukłymi żebrami z przodu i z tyłu, lamówka z mchu i kępki mchu, serce w złotej oprawie ze szmaragdem i runą; naramiennik z rowkami kory, plastrem drewna, mchem i dwoma liśćmi.
+- **Rękawice:** kora z dwoma żebrami na grzbiecie dłoni, mankiet z mchu i pierścień kory, trzy szmaragdy na kłykciach, szmaragd w złocie na grzbiecie, liść przy mankiecie.
+- **Pas:** dwa splecione korzenie wokół pasa, duży żołądź (złoty kapelusz, szmaragdowy orzech) z dwoma liśćmi.
+- **Buty:** cholewa z sześcioma żebrami kory, pierścień mchu i kory, osiem liści w mankiecie, nosek i podeszwa w drugim tonie.
+- Kontrola na 7 rasach: pokrycie min. +0,031, w spoczynku czysto, w ruchu najwyżej 0,22 (jak przyjęte legendy).
+- Wgrane nowe siatki (5/5 zatwierdzone, gra ma prawo użycia) i podmienione w `ReplicatedStorage/ZbrojeKota` pod tymi samymi identyfikatorami przedmiotów. Próba Play zbroi (Z1–Z8) OK, 0 błędów w konsoli; próba nie zakłada tego zestawu na kota, sprawdza spójność kontenera. Gry nie publikowaliśmy.
+- Uwaga: przyjęte legendy też mają skorupę hełmu w kształcie pudełka — wynika to z sześciennej głowy kota, nie tylko z tego zestawu.
+- Pliki: `swiat/postacie/zbroje_gladkie_las_legendy.py`, `swiat/postacie/zbroje_gladkie_zasoby.json`, `swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_*` (siatki, tekstury, efekty, kontrola, plansza, nowa plansza przed/po `las_legenda_straznik_przed_po.jpg`); notatka [[Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja)]].
+
 ## 2026-12-16 ok. 12:00 · Claude Code u Karola (D-286: pety — premie, gwiazdki, dochód poza grą, karty ×2/×3 na telefonie)
 - Zlecenie: D-286 (Karol 16.12). Pliki Pawła tylko w porozumieniu i z komentarzem „D-286, agent Karola 16.12” (okno petów, scenka wyklucia, drzewko).
 - **Premie do statystyk** (pytanie 230 a): Common i Uncommon 5 % (było 3 %), Rare 20 %, Epic 35 %, Legendary 50 %; pet z dwiema statystykami dzieli premię (Fox Cunning +10 % DEX i +10 % LUCK). Pety z samym łupem albo żywiołem bez zmian. `swiat/pety_proba/ustawienia.json`, `dane_petow.py` (`MALA_PREMIA_MAKS = 0.05`).

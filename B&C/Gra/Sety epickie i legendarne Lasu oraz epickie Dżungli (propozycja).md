@@ -52,6 +52,7 @@ Cztery arkusze w stylu Glossy Ink, ikony pod model kota (twarz odsłonięta, mie
 - Świeci zieleń szmaragdu `5CFFA8`: runa na czole, serce na piersi, szmaragdy na kłykciach, żołądź przy pasie, szmaragdy jelca i głowicy; efekty legendy: puls i aura (zbroja), smuga, aura i krytyk (miecz).
 - Plansza i wyniki kontroli: raport w panelu. Katalog pilota w osobnych plikach (`swiat/postacie/zbroje_gladkie_las_sklep.json`, `swiat/postacie/bronie_las_legendy_sklep.json`), w puli kuźni Lasu jako Legendary (od 16.12, po zmianach D-285).
 - W Studio (bez publikacji): zbroja w `ReplicatedStorage/ZbrojeKota`, miecz w `ReplicatedStorage/BronieKlas`, ikony w `Shared.IkonyPrzedmiotow`. Do zrobienia przy serii: kafelki zestawów w oknie Index (`ZbrojeGladkieIndeks`).
+- **Zbroja w wersji 2 (16.12):** przebudowana po ocenie, że odstaje od legend Bagna i Dżungli — złoty hełm z grzebieniem, płytową szyją i dużymi liśćmi, żebra kory i mech na klacie, mankiety z mchu i szmaragdy na rękawicach, pas ze splecionych korzeni z dużym żołędziem, buty z żebrami i liśćmi. Plansza przed/po: `swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_przed_po.jpg`. Miecz bez zmian.
 
 ## Do decyzji
 - Akceptacja pilota (wygląd, nazwy, liczby) — potem reszta serii: 2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli.

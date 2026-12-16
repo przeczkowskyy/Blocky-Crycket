@@ -1,23 +1,23 @@
 {
  "las_legenda_straznik_helm": {
-  "Helm": 5594,
+  "Helm": 6198,
   "Swiec_Szmaragd": 120
  },
  "las_legenda_straznik_klata": {
-  "Klata": 2156,
+  "Klata": 3500,
   "Swiec_Szmaragd": 240,
-  "Naramiennik": 1364
+  "Naramiennik": 1552
  },
  "las_legenda_straznik_rekawice": {
-  "Rekawica": 956,
+  "Rekawica": 1522,
   "Swiec_Szmaragd": 64
  },
  "las_legenda_straznik_pas": {
-  "Pas": 968,
-  "Swiec_Szmaragd": 180
+  "Pas": 2418,
+  "Swiec_Szmaragd": 170
  },
  "las_legenda_straznik_buty": {
-  "But_Golen": 1298,
+  "But_Golen": 2824,
   "But_Stopa": 640
  }
 }
