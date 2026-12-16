@@ -2,24 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T21:29:29+01:00",
- "prace": [
-  {
-   "id": "d294-potwory",
-   "tytul": "Potwory Lasu, Bagna i Dzungli w nowym stylu",
-   "stan": "w_toku",
-   "etap": "plansze Bagna i Dzungli w panelu; pilot Lasu czeka na koniec publikacji",
-   "start": "2026-12-16T20:57:14+01:00",
-   "koniec_szacowany": "2026-12-16T23:59:00+01:00",
-   "aktualizacja": "2026-12-16T21:28:27+01:00",
-   "obszary": [
-    "swiat/las_potwory_candy",
-    "swiat/bagno_potwory_candy",
-    "swiat/dzungla_potwory_candy",
-    "model:lesny_slime"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-16T21:53:53+01:00",
+ "prace": []
 }
