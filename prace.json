@@ -2,25 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T10:49:56+01:00",
+ "aktualizacja": "2026-12-16T10:50:27+01:00",
  "prace": [
-  {
-   "id": "d285-dane",
-   "tytul": "D-285: poziomy zbroi, Rare, sakwa, kolo ocen",
-   "stan": "w_toku",
-   "etap": "wdrozenie do Studio i proby Play (kuznia, kowal, stroje, bizuteria, src)",
-   "start": "2026-12-16T10:15:46+01:00",
-   "koniec_szacowany": "2026-12-16T13:45:00+01:00",
-   "aktualizacja": "2026-12-16T10:39:07+01:00",
-   "obszary": [
-    "swiat/kuznia/**",
-    "swiat/kowal_proba/**",
-    "swiat/postacie/*sklep*.json",
-    "studio:Kuznia"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "d286-pety",
    "tytul": "D-286 pety: premie, karty na telefonie, dochod poza gra, gwiazdki",
