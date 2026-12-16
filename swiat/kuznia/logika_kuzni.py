@@ -300,7 +300,7 @@ def pula(D, klasa, slot, kraina):
     return list(S.get(kraina, [])) if S else []
 
 
-STOPIEN_KOLEJ = {"zwykly": 1, "epicki": 2, "legendary": 3, "unique": 4}
+STOPIEN_KOLEJ = {"zwykly": 1, "rzadki": 2, "epicki": 3, "legendary": 4, "unique": 5}   # D-285: + rzadki (Rare)
 
 
 def drabina(D, p, grupa):

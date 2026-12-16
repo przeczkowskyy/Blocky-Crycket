@@ -30,8 +30,13 @@ DRUGIE = {"wojownik": ["Constitution", "Luck", "Dexterity"], "zwiadowca": ["Luck
           "mag": ["Constitution", "Luck", "Dexterity"]}
 # (główna %, druga %) — liczby robocze do balansu v4
 PROCENTY = {("common", "las"): (5, 3), ("common", "bagno"): (6, 4), ("common", "dzungla"): (7, 5),
-            ("epic", None): (10, 6), ("legendary", None): (15, 10), ("unique", None): (25, 15)}
-RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "epic": "epic", "epicki": "epic",
+            ("epic", None): (10, 6), ("legendary", None): (15, 10), ("unique", None): (25, 15),
+            # D-285 (Karol 16.12.2026): sety Rare (rzadkie_sety.py) — między zwykłym a epickim, według krainy
+            ("rare", "las"): (7, 4), ("rare", "bagno"): (8, 5), ("rare", "dzungla"): (9, 6)}
+# sety dopisane w D-285 (Ucznia, Tropiciela) — liczone na końcu rotacji drugiej statystyki
+DOPISANE_D285 = ("uczen", "tropiciel")
+RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
+             "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}
 NAZWY_PL = {"Strength": "Siła", "Constitution": "Kondycja", "Intelligence": "Inteligencja", "Dexterity": "Zręczność",
             "Luck": "Szczęście"}
@@ -77,7 +82,10 @@ def sety():
                 raise SystemExit("set %s: dwa przedmioty w slocie %s" % (p["zestaw"], p["slot"]))
             s["czesci"][p["slot"]] = p["id"]
     wynik, licz = [], {}
-    for sid in sorted(S, key=lambda i: (S[i]["klasa"], ["common", "epic", "legendary", "unique"].index(S[i]["rzadkosc"]),
+    # kolejność jak przed D-285 (Rare liczony jak zwykły, sety dopisane w D-285 na końcu klasy) —
+    # druga statystyka dotychczasowych setów się nie przesuwa
+    for sid in sorted(S, key=lambda i: (S[i]["klasa"], i in DOPISANE_D285, ["common", "epic", "legendary", "unique"].index(
+                                            "common" if S[i]["rzadkosc"] == "rare" else S[i]["rzadkosc"]),
                                         S[i]["kraina"] or "~", i)):
         s = S[sid]
         if sorted(s["czesci"]) != sorted(SLOTY_ZBROI):
@@ -85,7 +93,7 @@ def sety():
         if sid not in nazwy:
             raise SystemExit("set %s: brak nazwy w grze" % sid)
         r = s["rzadkosc"]
-        a, b = PROCENTY[(r, s["kraina"])] if r == "common" else PROCENTY[(r, None)]
+        a, b = PROCENTY[(r, s["kraina"])] if r in ("common", "rare") else PROCENTY[(r, None)]
         i = licz.get(s["klasa"], 0)
         licz[s["klasa"]] = i + 1
         druga = DRUGIE[s["klasa"]][i % 3]

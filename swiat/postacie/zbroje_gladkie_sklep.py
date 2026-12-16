@@ -10,6 +10,9 @@ dodawaj też do indeksu”), LICZBY ROBOCZE.
 - zbroje_gladkie_unique_sklep.json — 3 zestawy Unique (Lv 30, niesprzedawane), 15 części — osobny katalog jak bronie
   Unique (bronie_unique_sklep.json): czyta go przymierzalnia, kowal i kuźnia nie;
 - zbroje_gladkie_krainy_sklep.json — zestawy zwykłe i epickie krain (Bagno od Lv 11, Dżungla od Lv 21);
+  D-285 (Karol 16.12.2026, pytanie 234 a): zestaw ma poziom setu broni o tej samej nazwie (bronie_klas_sklep.json:
+  Bagno 11 / 13 / 15, epickie 18; Dżungla 21 / 23 / 25, epickie 28); najwyższy zwykły zestaw klasy w krainie to Rare
+  (rzadkie_sety.py) — rzadkosc „rare” w katalogu i w oknie Index;
 - src/shared/ZbrojeGladkieIndeks.luau — zestawy w oknie Index (OknoIndeksuClient): tylko te, których wszystkie części
   mają już model w Roblox (zbroje_gladkie_zasoby.json). Statystyki do podpowiedzi bierze tools/indeks_dane.py z katalogów.
 
@@ -46,7 +49,9 @@ WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
 KLASA_GRY = {"wojownik": "Warrior", "zwiadowca": "Scout", "mag": "Mage"}
 # rzadkość zestawu (pole „rzadkosc” opisu) -> (nazwa w grze, mnożnik statystyk, mnożnik ceny, poziom ponad początek krainy)
 RZADKOSC = {"zwykly": ("common", 1.0, 1.0, 0), "epicki": ("epic", 1.15, 1.5, 5)}
-KOLEJNOSC = {"common": 0, "epic": 1, "legendary": 2, "unique": 3}
+# D-285: set Rare (rzadkie_sety.py) — statystyki i cena jak zwykły; mocniejszy przez rzadkość egzemplarza w kuźni
+RZADKI = ("rare", 1.0, 1.0)
+KOLEJNOSC = {"common": 0, "rare": 1, "epic": 2, "legendary": 3, "unique": 4}
 # angielskie nazwy zestawów legend i Unique (zestawy krain mają pole nazwa_en w opisie)
 SETY_EN = {"unique_smok": "Storm Dragon", "unique_ninja": "Moonshadow", "unique_arcykot": "Cosmic Archcat"}
 # statystyki części stopnia krainy: [bagno, dżungla] (sklep_przedmioty.json; Mag nie ma tam rękawic i butów — jak klasy
@@ -86,10 +91,23 @@ def _wspolny_poczatek(nazwy):
     return " ".join(w)
 
 
+def poziomy_setow_broni():
+    """D-285 (pytanie 234 a): (kraina, klasa, nazwa setu) → poziom broni setu z bronie_klas_sklep.json."""
+    sciezka = os.path.join(TU, "bronie_klas_sklep.json")
+    if not os.path.isfile(sciezka):
+        return {}
+    with open(sciezka, encoding="utf-8") as f:
+        bronie = json.load(f)["przedmioty"]
+    return {(b["kraina"], b["klasa"], b["set"]): b["poziom"] for b in bronie
+            if b.get("kraina") and b.get("set") and b["slot"] == "Weapon"}
+
+
 def zestawy():
     """[(id zestawu, opis, kraina albo None, rzadkość w grze, mnożnik statystyk, mnożnik ceny, poziom, nazwa EN)]."""
+    from swiat.postacie import rzadkie_sety as RS
     from swiat.postacie import zbroje_gladkie as ZG
     from swiat.postacie import zbroje_gladkie_ikony as IK
+    poziom_setu = poziomy_setow_broni()
     w = []
     for zid in IK.zestawy():
         z = ZG.opis_zestawu(zid)
@@ -99,7 +117,12 @@ def zestawy():
         elif rz in RZADKOSC:
             kraina = zid.split("_")[0]
             gra, ms, mc, dp = RZADKOSC[rz]
-            poziom = POZIOM_OD[kraina] + dp
+            # D-285: poziom setu broni o tej samej nazwie (dawniej wszystkie zwykłe na początku krainy, epickie +5)
+            poziom = poziom_setu.get((kraina, z["klasa"], z["nazwa"].split(" — ")[0]), POZIOM_OD[kraina] + dp)
+            if RS.rzadki_zestaw(zid):
+                if rz != "zwykly":
+                    raise ValueError("zestaw %s: Rare tylko z zestawu zwykłego (rzadkie_sety.py)" % zid)
+                gra, ms, mc = RZADKI
         else:
             kraina, gra, ms, mc = KRAINA[zid], "legendary", 1.25, 2.3
             poziom = POZIOM[kraina]
@@ -116,7 +139,7 @@ def wpisy():
         klasa, uniq = z["klasa"], gra == "unique"
         i = 1 if (uniq or kraina == "dzungla") else 0
         nazwa_setu = z["nazwa"].split(" — ")[0]
-        rodzaj = {"unique": "unique", "legendary": "legenda", "epic": "epicka", "common": "zwykła"}[gra]
+        rodzaj = {"unique": "unique", "legendary": "legenda", "epic": "epicka", "rare": "rzadka", "common": "zwykła"}[gra]
         for p in z["przedmioty"]:
             slot = SLOT[p["rzecz"]]
             baza, krok, ceny = STOPIEN[(klasa, slot)]

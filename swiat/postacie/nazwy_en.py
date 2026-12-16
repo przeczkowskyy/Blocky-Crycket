@@ -3,7 +3,7 @@
 """Angielskie nazwy przedmiotów, których katalogi nie miały pola `nazwa_en` (8.12.2026, Karol: punkt 2 listy przed
 wydaniem — gra po angielsku pisała „Miecz ze Sztachety”, „Garnek po Zupie”).
 
-Jedno źródło dla trzech katalogów: bronie_klas_sklep.json (60), bronie_unique_sklep.json (4) i zestawy_sklep.json (40).
+Jedno źródło dla trzech katalogów: bronie_klas_sklep.json (60), bronie_unique_sklep.json (4) i zestawy_sklep.json (50 od D-285).
 Generatory tych katalogów (bronie_klas_sklep.py, zestawy_sklep.py) wołają `dolacz()` w swojej funkcji `tekst()`,
 więc nazwy przeżyją ponowne generowanie. Styl jak w zbrojach gładkich: przedmiot z domu albo podwórka zamieniony
 w ekwipunek („Soup Pot Helmet”, „Battle Colander”), potwory i bossowie pod tymi samymi angielskimi nazwami co w ich
@@ -133,6 +133,17 @@ NAZWY_EN = {
     "zwiad_rekawice_z_pajeczyny": "Cobweb Gloves",
     "zwiad_pas_klusownika": "Poacher Belt",
     "zwiad_buty_klusownika": "Poacher Boots",
+    # 16.12.2026 (D-285): zestawy Rare Lasu Apprentice i Tracker — nazwy jak w src/shared/StrojeKota.luau (OPISY)
+    "uczen_kapelusz": "Apprentice Hat",
+    "uczen_szata": "Apprentice Robe",
+    "uczen_rekawiczki": "Apprentice Gloves",
+    "uczen_szarfa": "Spellbook Sash",
+    "uczen_trzewiki": "Star Buckle Shoes",
+    "tropiciel_kaptur": "Tracker Hood",
+    "tropiciel_kaftan": "Tracker Jerkin",
+    "tropiciel_karwasze": "Tracker Bracers",
+    "tropiciel_pas": "Spyglass Belt",
+    "tropiciel_buty": "Tracker Boots",
 }
 
 

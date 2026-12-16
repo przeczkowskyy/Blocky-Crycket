@@ -13,11 +13,11 @@
   "limity": {"odstepS": 0.3, "egzemplarzeMaks": 40, "darmoweMaks": 20},
   "sakwa": {"_komentarz": "D-281 (Paweł 15.12.2026): jedna sakwa zamiast sakiew krain; cena = cena najwyższej odblokowanej krainy (robocze)", "nazwa": "Jewel Pouch"},
   "krainy": {
-    "_komentarz": "kraina = poziom wartości sztuki (baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa Epic+ przy ocenie F). D-281: jedna sakwa — pula to sztuki odblokowanych krain (atrybut gracza, to samo źródło co teleport: swiat/teleport_chmury/krainy.json → odblokowanie.atrybut_gracza; brak atrybutu = od początku); kraina sztuki losowana z wagą `waga` spośród odblokowanych; cena sakwy = najwyższa `cena` spośród odblokowanych; `cena` krainy egzemplarza liczy też sprzedaż (D-277) i zwrot po +5. `warunek` = podpowiedź dla gracza przy zamkniętej krainie",
+    "_komentarz": "kraina = poziom wartości sztuki (baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa Epic+ przy ocenie F). D-281: jedna sakwa — pula to sztuki odblokowanych krain (atrybut gracza, to samo źródło co teleport: swiat/teleport_chmury/krainy.json → odblokowanie.atrybut_gracza; brak atrybutu = od początku); kraina sztuki losowana z wagą `waga` spośród odblokowanych (D-285, Karol 16.12.2026, pytanie 231 a: wagi 1 / 2 / 4 — najnowsza kraina wypada najczęściej; dawniej po równo); cena sakwy = najwyższa `cena` spośród odblokowanych; `cena` krainy egzemplarza liczy też sprzedaż (D-277) i zwrot po +5. `warunek` = podpowiedź dla gracza przy zamkniętej krainie",
     "kolejnosc": ["las", "bagno", "dzungla"],
     "las": {"nazwa": "Forest", "cena": 120, "baza": 3, "dodatkowa": 2, "waga": 1},
-    "bagno": {"nazwa": "Swamp", "cena": 300, "baza": 6, "dodatkowa": 4, "waga": 1, "atrybut": "PokonalStraznikaLasu", "warunek": "Defeat the Forest Guardian"},
-    "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 1, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"}
+    "bagno": {"nazwa": "Swamp", "cena": 300, "baza": 6, "dodatkowa": 4, "waga": 2, "atrybut": "PokonalStraznikaLasu", "warunek": "Defeat the Forest Guardian"},
+    "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 4, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"}
   },
   "otwarcia": {
     "_komentarz": "ile sakiew naraz i ile kosztują (w sztukach ceny): x10 w cenie 9 i gwarantuje co najmniej jeden Epic",

@@ -222,7 +222,8 @@ class TestDane(unittest.TestCase):
         self.assertEqual(set(nowe), set(w_danych))
         # 80 + 15 broni puli (5 mieczy od 2.12) + 40 zbroi puli (D-182) + 25 zbroi Wojownika (2.12, D-207)
         # + 24 bronie setów Bagna i Dżungli (3.12.2026) + bronie z efektami (Unique, 3.12.2026)
-        self.assertEqual(len(D["przedmioty"]), 184 + NOWE_BRONIE)
+        # + 10 zbroi zestawów Rare Lasu, Apprentice i Tracker (D-285, 16.12.2026)
+        self.assertEqual(len(D["przedmioty"]), 194 + NOWE_BRONIE)
         self.assertEqual({p["id"] for p in SKLEP["przedmioty"]} | {p["id"] for p in BRONIE_PULI}
                          | {p["id"] for p in ZBROJE_PULI}, set(D["przedmioty"]))
         for i, P in w_danych.items():
@@ -411,7 +412,7 @@ class TestLogika(unittest.TestCase):
                 # 2.12.2026: Wojownik ma 5 mieczy puli (D-207 etap 3) i po 5 zbroi puli na slot (etap 3, część 2)
                 # 3.12.2026: + 8 broni setów Bagna i Dżungli na klasę (bronie_klas_sklep.json, stopień „pula”)
                 ile = (13 if o["slot"] == "Weapon" else (5 if zbroja else 0)) if k == "wojownik" else \
-                    (13 if o["slot"] == "Weapon" else (4 if zbroja else 0))
+                    (13 if o["slot"] == "Weapon" else (5 if zbroja else 0))   # 16.12 (D-285): + zestaw Rare Lasu
                 if o["slot"] == "Weapon":
                     ile += ILE_UNIQUE[k] + len([p for p in STARTOWE if p["klasa"] == k])
                 if o["slot"] == "OffHand" and k == "wojownik":
@@ -555,7 +556,8 @@ class TestLuau(unittest.TestCase):
         it = LM.Interpreter()
         Dl = LM.z_luau(_luau_dane(it))
         self.assertEqual(set(Dl["przedmioty"]), set(D["przedmioty"]))
-        self.assertEqual(len(Dl["przedmioty"]), 184 + NOWE_BRONIE)   # + 24 bronie setów (3.12.2026) + legendy, Unique
+        # + 10 zbroi zestawów Rare Lasu, Apprentice i Tracker (D-285, 16.12.2026)
+        self.assertEqual(len(Dl["przedmioty"]), 194 + NOWE_BRONIE)   # + 24 bronie setów (3.12.2026) + legendy, Unique
         self.assertFalse(Dl.get("brakStopni"))
         for i, P in D["przedmioty"].items():
             Pl = Dl["przedmioty"][i]
@@ -584,7 +586,7 @@ class TestLuau(unittest.TestCase):
         Dp = LM.z_luau(Dl)
         self.assertEqual(list(Dp["brakStopni"]), ["bagno"])
         # 60 + 15 broni puli + 24 bronie setów (3.12) + 40 + 25 zbroi puli (w module głównym)
-        self.assertEqual(len(Dp["przedmioty"]), 164 + NOWE_BRONIE)
+        self.assertEqual(len(Dp["przedmioty"]), 174 + NOWE_BRONIE)   # + 10 zbroi Rare Lasu (D-285)
         self.assertEqual([s["id"] for s in Dp["klasy"]["wojownik"]["stopnie"]], ["las", "dzungla", "pula"])   # pula: 2.12
         self.assertEqual(self.wolaj(it, Ll, "zestaw", Dl, "wojownik", "bagno"), [False, "nieznany_zestaw"])
         self.assertEqual(self.wolaj(it, Ll, "normalizuj", Dl, "wojownik", LM.do_luau(["rycerz_bagno_helm"])),

@@ -95,7 +95,8 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(len([i for i in pula if D["przedmioty"][i]["slot"] == "Weapon"]), 46)   # + 6 legend (3.12.2026), + Kamień na Kijku (D-240, 6.12.2026)
         # 2.12.2026 (D-207 etap 3, część 2): + 25 zbroi Wojownika (pula_wojownika_sklep.json, po 5 na slot)
         # + 6 legend krain i 9 tarcz Wojownika (3.12.2026), + 5 tarcz Lasu (5.12.2026), + Kamień na Kijku (6.12.2026)
-        self.assertEqual(len(pula), 125)
+        # 16.12.2026 (D-285, pytanie 228 a): + 10 zbroi zestawów Rare Lasu (Apprentice, Tracker)
+        self.assertEqual(len(pula), 135)
         self.assertEqual(sorted({D["przedmioty"][i]["klasa"] for i in pula}), ["mag", "wojownik", "zwiadowca"])
         for k in ("mag", "zwiadowca", "wojownik"):
             bronie = [i for i in D["klasy"][k]["wszystkie"] if D["przedmioty"][i]["slot"] == "Weapon"
@@ -193,7 +194,8 @@ class TestDanych(unittest.TestCase):
         self.assertIs(D["zamienniki"]["zwiadowca_luk"], False)
         # bronie i tarcze puli (59), zbroje Lasu Maga i Zwiadowcy (40), zbroje Wojownika (25); części zbroi już nie ma
         # 6.12.2026 (D-240): + Kamień na Kijku — broń tylko na start: w zestawie podstawowym Wojownika, poza łupem
-        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (125, 0))
+        # 16.12.2026 (D-285): + 10 zbroi zestawów Rare Lasu (Apprentice, Tracker)
+        self.assertEqual((len(D["przedmioty"]), len(D["czesci"])), (135, 0))
         kamien = "kot_rycerz_kamien_na_kijku"
         self.assertTrue(D["przedmioty"][kamien].get("tylkoStart"))
         # 14.12.2026 (Karol: start bez przedmiotów): zestaw podstawowy pusty — Kamień zostaje w katalogu, nikt go nie dostaje
@@ -891,9 +893,10 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         # podstawowym Kamień na Kijku, a nie miecz, więc ustawiony wcześniej strój straciłby broń, zanim zapis się wczyta
         self.gracz.ustaw("StrojProba_wojownik", "rycerz_miecz,rycerz_tarcza,rycerz_zbroja,rycerz_nogawice")
         dane = self.hak("stan", self.gracz.t)["dane"]
+        # 16.12.2026 (D-285): Komarza Szpada (L15) jest teraz Rare, a zamiennik to zwykły przedmiot — Miecz z Huby (L13)
         self.assertEqual(dane["przedmioty"], {
             "kot_rycerz_podworkowy_miecz": {"poziom": 3, "zapas": 1}, "tarcza_wieko_beczki": {"poziom": 1, "zapas": 0},
-            "kot_rycerz_podworkowy_zbroja": {"poziom": 2, "zapas": 0}, "bagno_komarza_szpada": {"poziom": 4, "zapas": 2}})
+            "kot_rycerz_podworkowy_zbroja": {"poziom": 2, "zapas": 0}, "bagno_miecz_z_huby": {"poziom": 4, "zapas": 2}})
         self.assertEqual(dane["materialy"], 9)
         w = self.sw.wolaj(f.t.get("OnInvoke"), "czytaj", self.gracz.t, D["stan"]["pakiet"])
         self.assertEqual(LM.z_luau(w[0])["przedmioty"], dane["przedmioty"], "przepisany zapis od razu w profilu")

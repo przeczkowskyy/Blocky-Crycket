@@ -68,7 +68,10 @@ def main():
             f"klasy = {{ {', '.join(lua_str(KLASA_GRY.get(k, k)) for k in klasy)} }}, slot = {lua_str(x['slot'])}, "
             f"stopien = {lua_str(x['stopien'])}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = {'true' if x.get('sprzedawany') else 'false'}, "
-            f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+            # D-285 (Karol 16.12.2026, pytanie 228 a): od 14.12 start bez przedmiotów — przedmiotów stopnia startowego
+            # nie ma skąd wziąć, więc Index pokazuje je tylko temu, kto już je ma (znacznik jak broń D-240)
+            + ("tylkoStart = true, " if x["stopien"] == "start" else "")
+            + f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
     # 29.11.2026 (Paweł, D-182): przedmioty puli Lv 1–10 — bronie Maga i Zwiadowcy (bronie_klas_sklep.json) i zbroje
     # zestawów Lasu (zestawy_sklep.json) — żeby podpowiedź w sklepie i ekwipunku znała ich statystyki. Zbroje mają
     # w grze nazwy angielskie z src/shared/StrojeKota.luau (tabela OPISY). Ikon tu nie ma: są 2D w Shared.Items.

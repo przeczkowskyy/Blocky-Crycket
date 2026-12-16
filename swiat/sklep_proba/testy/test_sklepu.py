@@ -105,7 +105,8 @@ class TestDanych(unittest.TestCase):
         self.assertFalse({p["id"] for p in KATALOG["przedmioty"]} & set(DK["przedmioty"]), "dawne poza sklepem")
         self.assertEqual(set(DK["zamienniki"]), {p["id"] for p in sprzedawane})
         # 59 broni i tarcz, 40 zbroi Maga i Zwiadowcy, 25 zbroi Wojownika, + Kamień na Kijku (D-240, 6.12.2026)
-        self.assertEqual(len(BRONIE_PULI), 125)
+        # + 10 zbroi zestawów Rare Lasu, Apprentice i Tracker (D-285, 16.12.2026)
+        self.assertEqual(len(BRONIE_PULI), 135)
         self.assertEqual(set(DK["przedmioty"]), {p["id"] for p in BRONIE_PULI if p["sprzedawany"]})
         for p in BRONIE_PULI:
             P = DK["przedmioty"][p["id"]]
@@ -291,7 +292,8 @@ class TestKupnaNaAtrapie(unittest.TestCase):
                 dane, napis = self.start(k)
                 portfel = Portfel(10 ** 6)
                 pula = sorted((p for p in BRONIE_PULI if p["klasa"] == k and p["slot"] == slot), key=lambda p: p["poziom"])
-                self.assertEqual(len(pula), 4, (k, slot))
+                # 16.12.2026 (D-285): + zestaw Rare Lasu (Apprentice / Tracker, Lv 10) — 5 na slot
+                self.assertEqual(len(pula), 5, (k, slot))
                 for p in pula:
                     if p["id"] in dane["przedmioty"]:  # 5.12.2026: zbroja Lv 1 to podstawowy zestaw
                         continue

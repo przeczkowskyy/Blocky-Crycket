@@ -94,8 +94,9 @@ def poziomy_stref():
 
 
 # stopień przedmiotu (grade setu) z katalogów → klucz reguły szanse.stopnie_wg_rzadkosci
-STOPNIE = {None: "zwykly", "zwykly": "zwykly", "common": "zwykly", "epicki": "epicki", "epic": "epicki",
-           "legendary": "legendary", "legendarny": "legendary", "unique": "unique"}
+# D-285 (Karol 16.12.2026): stopień „rzadki” — sety Rare (swiat/postacie/rzadkie_sety.py), wypadają przy rzucie Rare
+STOPNIE = {None: "zwykly", "zwykly": "zwykly", "common": "zwykly", "rzadki": "rzadki", "rare": "rzadki",
+           "epicki": "epicki", "epic": "epicki", "legendary": "legendary", "legendarny": "legendary", "unique": "unique"}
 POSTACIE = os.path.join(REPO, "swiat", "postacie")
 KATALOGI_STOPNI = ["bronie_klas_sklep.json", "zestawy_sklep.json", "pula_wojownika_sklep.json"]
 KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json",
@@ -114,7 +115,7 @@ def _przedmioty_katalogu(nazwa):
 
 
 def stopnie_katalogow():
-    """id → stopień (zwykly / epicki / legendary / unique) przedmiotów kowala z polem rzadkosc."""
+    """id → stopień (zwykly / rzadki / epicki / legendary / unique) przedmiotów kowala z polem rzadkosc."""
     w = {}
     for nazwa in KATALOGI_STOPNI:
         for p in _przedmioty_katalogu(nazwa):

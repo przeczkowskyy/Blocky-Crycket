@@ -201,7 +201,8 @@
    "lapa": "prawa",
    "zaczep": "RightGripAttachment",
    "ikona_roblox": "rbxassetid://81130849751144",
-   "rodzaj": "kostur"
+   "rodzaj": "kostur",
+   "rzadkosc": "rzadki"
   },
   {
    "id": "zwiad_proca_z_galezi",
@@ -395,7 +396,8 @@
    "lapa": "lewa",
    "zaczep": "LeftGripAttachment",
    "ikona_roblox": "rbxassetid://132450315994638",
-   "rodzaj": "luk"
+   "rodzaj": "luk",
+   "rzadkosc": "rzadki"
   },
   {
    "id": "kot_rycerz_podworkowy_miecz",
@@ -654,7 +656,8 @@
      -61.118,
      62.764
     ]
-   }
+   },
+   "rzadkosc": "rzadki"
   },
   {
    "id": "bagno_miecz_z_wiosla",
@@ -817,7 +820,7 @@
      -101.61
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Komarnik",
    "kraina": "bagno"
   },
@@ -1038,7 +1041,7 @@
      0.0
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Łowca Ważek",
    "kraina": "bagno"
   },
@@ -1262,7 +1265,7 @@
      0.0
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Świetlikarz",
    "kraina": "bagno"
   },
@@ -1483,7 +1486,7 @@
      -83.496
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Papuzi Pirat",
    "kraina": "dzungla"
   },
@@ -1704,7 +1707,7 @@
      0.0
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Tęczowa Papuga",
    "kraina": "dzungla"
   },
@@ -1928,7 +1931,7 @@
      77.865
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Papuzi Wróżbita",
    "kraina": "dzungla"
   },
@@ -2491,7 +2494,7 @@
      -126.26
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Komarnik",
    "kraina": "bagno"
   },
@@ -2769,7 +2772,7 @@
      -126.26
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "Papuzi Pirat",
    "kraina": "dzungla"
   },
@@ -3101,7 +3104,7 @@
      -126.26
     ]
    },
-   "rzadkosc": "zwykly",
+   "rzadkosc": "rzadki",
    "set": "giermek",
    "kraina": "las"
   },

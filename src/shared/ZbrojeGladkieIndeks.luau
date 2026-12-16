@@ -11,19 +11,12 @@ return {
 			{ id = "bagno_flisak_pas", nazwa = "Mooring Rope Belt", slot = "Belt" },
 			{ id = "bagno_flisak_buty", nazwa = "Anchor Wellies", slot = "Boots" },
 		} },
-		{ id = "bagno_muchomor", nazwa = "Toadstool Knight", klasa = "Warrior", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
+		{ id = "bagno_muchomor", nazwa = "Toadstool Knight", klasa = "Warrior", kraina = "bagno", rzadkosc = "common", poziom = 13, przedmioty = {
 			{ id = "bagno_muchomor_helm", nazwa = "Toadstool Cap Helm", slot = "Helmet" },
 			{ id = "bagno_muchomor_klata", nazwa = "Bracket Fungus Cuirass", slot = "Chest" },
 			{ id = "bagno_muchomor_rekawice", nazwa = "Bark Gloves", slot = "Gloves" },
 			{ id = "bagno_muchomor_pas", nazwa = "Chanterelle Basket Belt", slot = "Belt" },
 			{ id = "bagno_muchomor_buty", nazwa = "Puffball Boots", slot = "Boots" },
-		} },
-		{ id = "bagno_komarnik", nazwa = "Mosquito Hunter", klasa = "Warrior", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
-			{ id = "bagno_komarnik_helm", nazwa = "Mosquito Net Helm", slot = "Helmet" },
-			{ id = "bagno_komarnik_klata", nazwa = "Flyswatter Breastplate", slot = "Chest" },
-			{ id = "bagno_komarnik_rekawice", nazwa = "Mesh Gloves", slot = "Gloves" },
-			{ id = "bagno_komarnik_pas", nazwa = "Firefly Jar Belt", slot = "Belt" },
-			{ id = "bagno_komarnik_buty", nazwa = "Dragonfly Boots", slot = "Boots" },
 		} },
 		{ id = "bagno_szperacz", nazwa = "Scavenger", klasa = "Scout", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
 			{ id = "bagno_szperacz_helm", nazwa = "Fishing Net Hood", slot = "Helmet" },
@@ -32,19 +25,12 @@ return {
 			{ id = "bagno_szperacz_pas", nazwa = "Bobber Belt", slot = "Belt" },
 			{ id = "bagno_szperacz_buty", nazwa = "Leaky Wellies", slot = "Boots" },
 		} },
-		{ id = "bagno_trzcinowy", nazwa = "Reed Wanderer", klasa = "Scout", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
+		{ id = "bagno_trzcinowy", nazwa = "Reed Wanderer", klasa = "Scout", kraina = "bagno", rzadkosc = "common", poziom = 13, przedmioty = {
 			{ id = "bagno_trzcinowy_helm", nazwa = "Reed Hat", slot = "Helmet" },
 			{ id = "bagno_trzcinowy_klata", nazwa = "Cattail Vest", slot = "Chest" },
 			{ id = "bagno_trzcinowy_rekawice", nazwa = "Bulrush Gloves", slot = "Gloves" },
 			{ id = "bagno_trzcinowy_pas", nazwa = "Cattail Belt", slot = "Belt" },
 			{ id = "bagno_trzcinowy_buty", nazwa = "Bulrush Slippers", slot = "Boots" },
-		} },
-		{ id = "bagno_lowca_wazek", nazwa = "Dragonfly Hunter", klasa = "Scout", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
-			{ id = "bagno_lowca_wazek_helm", nazwa = "Dragonfly Goggles", slot = "Helmet" },
-			{ id = "bagno_lowca_wazek_klata", nazwa = "Winged Jacket", slot = "Chest" },
-			{ id = "bagno_lowca_wazek_rekawice", nazwa = "Catcher's Gloves", slot = "Gloves" },
-			{ id = "bagno_lowca_wazek_pas", nazwa = "Bug Net Belt", slot = "Belt" },
-			{ id = "bagno_lowca_wazek_buty", nazwa = "Hopper Boots", slot = "Boots" },
 		} },
 		{ id = "bagno_wedkarz", nazwa = "Wizard Angler", klasa = "Mage", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
 			{ id = "bagno_wedkarz_helm", nazwa = "Lure Hat", slot = "Helmet" },
@@ -53,35 +39,49 @@ return {
 			{ id = "bagno_wedkarz_pas", nazwa = "Tackle Box Belt", slot = "Belt" },
 			{ id = "bagno_wedkarz_buty", nazwa = "Starry Wellies", slot = "Boots" },
 		} },
-		{ id = "bagno_zarodnikarz", nazwa = "Sporecaster", klasa = "Mage", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
+		{ id = "bagno_zarodnikarz", nazwa = "Sporecaster", klasa = "Mage", kraina = "bagno", rzadkosc = "common", poziom = 13, przedmioty = {
 			{ id = "bagno_zarodnikarz_helm", nazwa = "Parasol Mushroom Hat", slot = "Helmet" },
 			{ id = "bagno_zarodnikarz_klata", nazwa = "Moss Robe", slot = "Chest" },
 			{ id = "bagno_zarodnikarz_rekawice", nazwa = "Mycelium Gloves", slot = "Gloves" },
 			{ id = "bagno_zarodnikarz_pas", nazwa = "Spore Vial Belt", slot = "Belt" },
 			{ id = "bagno_zarodnikarz_buty", nazwa = "Puffball Slippers", slot = "Boots" },
 		} },
-		{ id = "bagno_swietlikarz", nazwa = "Firefly Keeper", klasa = "Mage", kraina = "bagno", rzadkosc = "common", poziom = 11, przedmioty = {
+		{ id = "bagno_komarnik", nazwa = "Mosquito Hunter", klasa = "Warrior", kraina = "bagno", rzadkosc = "rare", poziom = 15, przedmioty = {
+			{ id = "bagno_komarnik_helm", nazwa = "Mosquito Net Helm", slot = "Helmet" },
+			{ id = "bagno_komarnik_klata", nazwa = "Flyswatter Breastplate", slot = "Chest" },
+			{ id = "bagno_komarnik_rekawice", nazwa = "Mesh Gloves", slot = "Gloves" },
+			{ id = "bagno_komarnik_pas", nazwa = "Firefly Jar Belt", slot = "Belt" },
+			{ id = "bagno_komarnik_buty", nazwa = "Dragonfly Boots", slot = "Boots" },
+		} },
+		{ id = "bagno_lowca_wazek", nazwa = "Dragonfly Hunter", klasa = "Scout", kraina = "bagno", rzadkosc = "rare", poziom = 15, przedmioty = {
+			{ id = "bagno_lowca_wazek_helm", nazwa = "Dragonfly Goggles", slot = "Helmet" },
+			{ id = "bagno_lowca_wazek_klata", nazwa = "Winged Jacket", slot = "Chest" },
+			{ id = "bagno_lowca_wazek_rekawice", nazwa = "Catcher's Gloves", slot = "Gloves" },
+			{ id = "bagno_lowca_wazek_pas", nazwa = "Bug Net Belt", slot = "Belt" },
+			{ id = "bagno_lowca_wazek_buty", nazwa = "Hopper Boots", slot = "Boots" },
+		} },
+		{ id = "bagno_swietlikarz", nazwa = "Firefly Keeper", klasa = "Mage", kraina = "bagno", rzadkosc = "rare", poziom = 15, przedmioty = {
 			{ id = "bagno_swietlikarz_helm", nazwa = "Lantern Nightcap", slot = "Helmet" },
 			{ id = "bagno_swietlikarz_klata", nazwa = "Night Hunter's Cape", slot = "Chest" },
 			{ id = "bagno_swietlikarz_rekawice", nazwa = "Mesh Mitts", slot = "Gloves" },
 			{ id = "bagno_swietlikarz_pas", nazwa = "Glowworm Jar Belt", slot = "Belt" },
 			{ id = "bagno_swietlikarz_buty", nazwa = "Felt Boots with Bells", slot = "Boots" },
 		} },
-		{ id = "bagno_klodoklap", nazwa = "Logjaw Armor", klasa = "Warrior", kraina = "bagno", rzadkosc = "epic", poziom = 16, przedmioty = {
+		{ id = "bagno_klodoklap", nazwa = "Logjaw Armor", klasa = "Warrior", kraina = "bagno", rzadkosc = "epic", poziom = 18, przedmioty = {
 			{ id = "bagno_klodoklap_helm", nazwa = "Logjaw Skull Helm", slot = "Helmet" },
 			{ id = "bagno_klodoklap_klata", nazwa = "Bark and Scale Armor", slot = "Chest" },
 			{ id = "bagno_klodoklap_rekawice", nazwa = "Jaw Gauntlets", slot = "Gloves" },
 			{ id = "bagno_klodoklap_pas", nazwa = "Tooth Belt", slot = "Belt" },
 			{ id = "bagno_klodoklap_buty", nazwa = "Clawed Boots", slot = "Boots" },
 		} },
-		{ id = "bagno_rechotek", nazwa = "Croaker Suit", klasa = "Scout", kraina = "bagno", rzadkosc = "epic", poziom = 16, przedmioty = {
+		{ id = "bagno_rechotek", nazwa = "Croaker Suit", klasa = "Scout", kraina = "bagno", rzadkosc = "epic", poziom = 18, przedmioty = {
 			{ id = "bagno_rechotek_helm", nazwa = "Froggy Hood", slot = "Helmet" },
 			{ id = "bagno_rechotek_klata", nazwa = "Lily Pad Vest", slot = "Chest" },
 			{ id = "bagno_rechotek_rekawice", nazwa = "Webbed Sucker Gloves", slot = "Gloves" },
 			{ id = "bagno_rechotek_pas", nazwa = "Seashell Belt", slot = "Belt" },
 			{ id = "bagno_rechotek_buty", nazwa = "Flipper Boots", slot = "Boots" },
 		} },
-		{ id = "bagno_bulgotnik", nazwa = "Bubbler's Robes", klasa = "Mage", kraina = "bagno", rzadkosc = "epic", poziom = 16, przedmioty = {
+		{ id = "bagno_bulgotnik", nazwa = "Bubbler's Robes", klasa = "Mage", kraina = "bagno", rzadkosc = "epic", poziom = 18, przedmioty = {
 			{ id = "bagno_bulgotnik_helm", nazwa = "Bubbling Hat", slot = "Helmet" },
 			{ id = "bagno_bulgotnik_klata", nazwa = "Bubble Robe", slot = "Chest" },
 			{ id = "bagno_bulgotnik_rekawice", nazwa = "Bubbler's Gloves", slot = "Gloves" },
@@ -116,19 +116,12 @@ return {
 			{ id = "dzungla_turysta_pas", nazwa = "Fanny Pack", slot = "Belt" },
 			{ id = "dzungla_turysta_buty", nazwa = "Socks and Sandals", slot = "Boots" },
 		} },
-		{ id = "dzungla_ananas", nazwa = "Pineapple Knight", klasa = "Warrior", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
+		{ id = "dzungla_ananas", nazwa = "Pineapple Knight", klasa = "Warrior", kraina = "dzungla", rzadkosc = "common", poziom = 23, przedmioty = {
 			{ id = "dzungla_ananas_helm", nazwa = "Pineapple Helm", slot = "Helmet" },
 			{ id = "dzungla_ananas_klata", nazwa = "Pineapple Scale Armor", slot = "Chest" },
 			{ id = "dzungla_ananas_rekawice", nazwa = "Leaf Gauntlets", slot = "Gloves" },
 			{ id = "dzungla_ananas_pas", nazwa = "Pineapple Slice Belt", slot = "Belt" },
 			{ id = "dzungla_ananas_buty", nazwa = "Pineapple Rind Boots", slot = "Boots" },
-		} },
-		{ id = "dzungla_pirat", nazwa = "Parrot Pirate", klasa = "Warrior", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
-			{ id = "dzungla_pirat_helm", nazwa = "Pirate Hat with Parrot", slot = "Helmet" },
-			{ id = "dzungla_pirat_klata", nazwa = "Feathered Vest", slot = "Chest" },
-			{ id = "dzungla_pirat_rekawice", nazwa = "Feather Gloves", slot = "Gloves" },
-			{ id = "dzungla_pirat_pas", nazwa = "Compass Belt", slot = "Belt" },
-			{ id = "dzungla_pirat_buty", nazwa = "Buckled Boots", slot = "Boots" },
 		} },
 		{ id = "dzungla_poszukiwacz", nazwa = "Treasure Seeker", klasa = "Scout", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
 			{ id = "dzungla_poszukiwacz_helm", nazwa = "Magnifier Hat", slot = "Helmet" },
@@ -137,19 +130,12 @@ return {
 			{ id = "dzungla_poszukiwacz_pas", nazwa = "Compass and Flashlight Belt", slot = "Belt" },
 			{ id = "dzungla_poszukiwacz_buty", nazwa = "Hiking Boots", slot = "Boots" },
 		} },
-		{ id = "dzungla_banan", nazwa = "Banana Archer", klasa = "Scout", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
+		{ id = "dzungla_banan", nazwa = "Banana Archer", klasa = "Scout", kraina = "dzungla", rzadkosc = "common", poziom = 23, przedmioty = {
 			{ id = "dzungla_banan_helm", nazwa = "Banana Leaf Headband", slot = "Helmet" },
 			{ id = "dzungla_banan_klata", nazwa = "Banana Leaf Jacket", slot = "Chest" },
 			{ id = "dzungla_banan_rekawice", nazwa = "Banana Peel Gloves", slot = "Gloves" },
 			{ id = "dzungla_banan_pas", nazwa = "Banana Bunch Belt", slot = "Belt" },
 			{ id = "dzungla_banan_buty", nazwa = "Bast Shoes", slot = "Boots" },
-		} },
-		{ id = "dzungla_papuga", nazwa = "Rainbow Parrot", klasa = "Scout", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
-			{ id = "dzungla_papuga_helm", nazwa = "Parrot Crest Cap", slot = "Helmet" },
-			{ id = "dzungla_papuga_klata", nazwa = "Feathered Cape", slot = "Chest" },
-			{ id = "dzungla_papuga_rekawice", nazwa = "Feathered Gloves", slot = "Gloves" },
-			{ id = "dzungla_papuga_pas", nazwa = "Feather Belt", slot = "Belt" },
-			{ id = "dzungla_papuga_buty", nazwa = "Clawed Boots", slot = "Boots" },
 		} },
 		{ id = "dzungla_influencer", nazwa = "Jungle Influencer", klasa = "Mage", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
 			{ id = "dzungla_influencer_helm", nazwa = "Panama with Sunglasses", slot = "Helmet" },
@@ -158,21 +144,35 @@ return {
 			{ id = "dzungla_influencer_pas", nazwa = "Power Bank Belt", slot = "Belt" },
 			{ id = "dzungla_influencer_buty", nazwa = "Starry Flip-Flops", slot = "Boots" },
 		} },
-		{ id = "dzungla_kokos", nazwa = "Coconut Shaman", klasa = "Mage", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
+		{ id = "dzungla_kokos", nazwa = "Coconut Shaman", klasa = "Mage", kraina = "dzungla", rzadkosc = "common", poziom = 23, przedmioty = {
 			{ id = "dzungla_kokos_helm", nazwa = "Coconut Half Cap", slot = "Helmet" },
 			{ id = "dzungla_kokos_klata", nazwa = "Coconut Fiber Robe", slot = "Chest" },
 			{ id = "dzungla_kokos_rekawice", nazwa = "Coconut Husk Gloves", slot = "Gloves" },
 			{ id = "dzungla_kokos_pas", nazwa = "Coconut Bowl Belt", slot = "Belt" },
 			{ id = "dzungla_kokos_buty", nazwa = "Bark Sandals", slot = "Boots" },
 		} },
-		{ id = "dzungla_wrozbita", nazwa = "Parrot Seer", klasa = "Mage", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
+		{ id = "dzungla_pirat", nazwa = "Parrot Pirate", klasa = "Warrior", kraina = "dzungla", rzadkosc = "rare", poziom = 25, przedmioty = {
+			{ id = "dzungla_pirat_helm", nazwa = "Pirate Hat with Parrot", slot = "Helmet" },
+			{ id = "dzungla_pirat_klata", nazwa = "Feathered Vest", slot = "Chest" },
+			{ id = "dzungla_pirat_rekawice", nazwa = "Feather Gloves", slot = "Gloves" },
+			{ id = "dzungla_pirat_pas", nazwa = "Compass Belt", slot = "Belt" },
+			{ id = "dzungla_pirat_buty", nazwa = "Buckled Boots", slot = "Boots" },
+		} },
+		{ id = "dzungla_papuga", nazwa = "Rainbow Parrot", klasa = "Scout", kraina = "dzungla", rzadkosc = "rare", poziom = 25, przedmioty = {
+			{ id = "dzungla_papuga_helm", nazwa = "Parrot Crest Cap", slot = "Helmet" },
+			{ id = "dzungla_papuga_klata", nazwa = "Feathered Cape", slot = "Chest" },
+			{ id = "dzungla_papuga_rekawice", nazwa = "Feathered Gloves", slot = "Gloves" },
+			{ id = "dzungla_papuga_pas", nazwa = "Feather Belt", slot = "Belt" },
+			{ id = "dzungla_papuga_buty", nazwa = "Clawed Boots", slot = "Boots" },
+		} },
+		{ id = "dzungla_wrozbita", nazwa = "Parrot Seer", klasa = "Mage", kraina = "dzungla", rzadkosc = "rare", poziom = 25, przedmioty = {
 			{ id = "dzungla_wrozbita_helm", nazwa = "Parrot Feather Turban", slot = "Helmet" },
 			{ id = "dzungla_wrozbita_klata", nazwa = "Feathered Robe", slot = "Chest" },
 			{ id = "dzungla_wrozbita_rekawice", nazwa = "Colorful Feather Gloves", slot = "Gloves" },
 			{ id = "dzungla_wrozbita_pas", nazwa = "Bell Belt", slot = "Belt" },
 			{ id = "dzungla_wrozbita_buty", nazwa = "Feathered Slippers", slot = "Boots" },
 		} },
-		{ id = "dzungla_kaplan_slonca", nazwa = "Sun Priest", klasa = "Mage", kraina = "dzungla", rzadkosc = "epic", poziom = 26, przedmioty = {
+		{ id = "dzungla_kaplan_slonca", nazwa = "Sun Priest", klasa = "Mage", kraina = "dzungla", rzadkosc = "epic", poziom = 28, przedmioty = {
 			{ id = "dzungla_kaplan_slonca_helm", nazwa = "Sun Tiara", slot = "Helmet" },
 			{ id = "dzungla_kaplan_slonca_klata", nazwa = "Sun Priest Robe", slot = "Chest" },
 			{ id = "dzungla_kaplan_slonca_rekawice", nazwa = "Gold Ring Gloves", slot = "Gloves" },

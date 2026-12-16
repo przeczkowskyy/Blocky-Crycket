@@ -234,6 +234,7 @@ def przedmioty_gry():
 # ------------------------------------------------------------------------------------------------ katalog kowala
 KATALOG = os.path.join(TU, "pula_wojownika_sklep.json")
 IKONY = os.path.join(TU, "ikony_pula_wojownika.json")
+IKONY_2D = os.path.join(REPO, "assets", "processed", "IkonyWojownikaLas", "obrazy.json")
 KATALOG_SKLEPU = os.path.join(TU, "sklep_przedmioty.json")
 POZIOM = {"podworkowy": 1, "targowy": 3, "kuchenny": 5, "mleczarz": 7, "giermek": 10}   # jak miecze zestawów
 MNOZNIK_CENY = {1: 1.0, 3: 2.2, 5: 3.4, 7: 4.6, 10: 6.5}
@@ -267,6 +268,10 @@ def katalog():
     nr = {x["id"]: x["nr"] for x in KS["stopnie"]}
     staty = {x[0] for x in KS["statystyki"]}
     ikony = _json(IKONY).get("ikony", {}) if os.path.isfile(IKONY) else {}
+    # 14.12.2026 (Paweł, playtest #24): w grze są ikony 2D wycięte z jego arkuszy (rejestr obrazy.json, pole obraz) —
+    # mają pierwszeństwo przed renderami z ikony_pula_wojownika.json (16.12: generator już ich nie cofa)
+    ikony_2d = _json(IKONY_2D).get("obrazy", {}) if os.path.isfile(IKONY_2D) else {}
+    from swiat.postacie import rzadkie_sety as RS
     przedmioty = []
     for pid, z, r, w in przedmioty_gry():
         n = ZESTAWY.index(z) + 1
@@ -286,7 +291,12 @@ def katalog():
             "ikona": "swiat/postacie/wynik/pula_wojownika_%s/ekwipunek/ikony/%s_ikona.png" % (z, pid),
             "pula": "Lv 1-10", "stroj_kota": pid, "nazwa_en": w["nazwa"],
         }
-        if ik.get("obraz") and ik.get("moderacja") == "Approved":
+        if RS.rzadki_zestaw(z):
+            wpis["rzadkosc"] = RS.RZADKOSC   # D-285 (Karol 16.12.2026): zestaw Giermka to Rare Wojownika w Lesie
+        ik2 = ikony_2d.get(pid, {})
+        if ik2.get("obraz") and ik2.get("moderacja") not in ("Rejected", "Declined"):   # w grze także „Reviewing” z 14.12
+            wpis["ikona_roblox"] = "rbxassetid://%s" % ik2["obraz"]
+        elif ik.get("obraz") and ik.get("moderacja") == "Approved":
             wpis["ikona_roblox"] = "rbxassetid://%s" % ik["obraz"]
         przedmioty.append(wpis)
     for slot in CENA_SLOTU:

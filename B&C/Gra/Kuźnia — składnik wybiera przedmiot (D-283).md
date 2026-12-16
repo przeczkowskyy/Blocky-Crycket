@@ -14,7 +14,7 @@ tags: [gra, przedmioty, kuznia, balans]
 1. **Rzadkość ze stałych szans** — takie same przy każdym wsadzie, w każdej krainie. Podnieść je może tylko drzewko gracza (niżej). Ochrona zostaje jak była: pierwsze wykucie daje Rare, Epic wypada najpóźniej po 10 wykuciach bez Epica.
 2. **Pozycja składnika w krainie (1–5):** trzy zwykłe gatunki w kolejności stref (od początku krainy), potem rzadki potwór (4), potem Strażnik (5). Generator danych sprawdza tę kolejność ze strefami potworów.
 3. **Najlepszy składnik wsadu** = z najdalszej krainy, a w niej z najwyższą pozycją. Wyznacza krainę wykucia: token i koszt w Rybkach tej krainy, pulę tej krainy. Składnik z dalszej krainy oznacza pulę tamtej krainy.
-4. **Drabina przedmiotów:** przedmioty puli krainy w grupie stopnia wylosowanej rzadkości (zwykłe / epickie / legendarne / Unique, jak w D-230), ułożone poziomem. Przedmioty tego samego poziomu i stopnia to jeden szczebel (przedmiot w szczeblu losowy). Pozycja składnika wybiera szczebel: pozycja 1 → pierwszy, pozycja 5 → ostatni, pośrednie po równo.
+4. **Drabina przedmiotów:** przedmioty puli krainy w grupie stopnia wylosowanej rzadkości (zwykłe / rzadkie / epickie / legendarne / Unique, jak w D-230; grupa rzadkich od D-285 — niżej), ułożone poziomem. Przedmioty tego samego poziomu i stopnia to jeden szczebel (przedmiot w szczeblu losowy). Pozycja składnika wybiera szczebel: pozycja 1 → pierwszy, pozycja 5 → ostatni, pośrednie po równo.
 5. **Więcej sztuk = szansa na następny, lepszy przedmiot:** +4 % za każdą sztukę ponad 4, najwyżej 48 % (16 sztuk). Rzadkości to nie zmienia.
 6. **Poziom gracza jako górna granica:** liczą się tylko szczeble z przedmiotami, które gracz może nosić (poziom przedmiotu ≤ poziom gracza). Gdy wsad wskazuje wyżej, wypada najlepszy przedmiot, który gracz założy.
 7. **Unique:** mała stała szansa, widoczna w oknie jako „UNIQUE 0.5%”; sam przedmiot to niespodzianka „???”. **Wariant A** (wybór koordynatora do wdrożenia): limit poziomu obowiązuje też Unique — przełącznik `drabina.uniqueBezLimitu = false`.
@@ -33,7 +33,20 @@ tags: [gra, przedmioty, kuznia, balans]
 **Drzewko gracza — haczyk gotowy, węzłów brak.** Atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty procentowe, najwyżej 10 na rzadkość) dodaje do szansy tej rzadkości i zabiera z Common. Dziś w drzewku nie ma węzła, który by go pisał (jest tylko LUCKY FIND i statystyka LUCK), więc premia wynosi 0.
 
 ### Przykład: broń Wojownika z Lasu
-Drabina zwykłego stopnia ma 5 szczebli: Miecz ze Sztachety (poz. 1) … Miecz Giermka (poz. 10). Kula slime'a (pozycja 1) wskazuje Miecz ze Sztachety; Serce gaju (Strażnik, pozycja 5) — Miecz Giermka, ale gracz na 1. poziomie i tak dostaje Miecz ze Sztachety (limit poziomu). 12 sztuk wsadu daje 32 % na następny szczebel (Tasak Rzeźnika Bolka), o ile gracz go już założy.
+Drabina zwykłego stopnia ma od D-285 4 szczeble: Miecz ze Sztachety (poz. 1), Tasak Rzeźnika Bolka (3), Fireplace Poker (5), Rusty Cutlass (7). Kula slime'a (pozycja 1) wskazuje Miecz ze Sztachety; Serce gaju (Strażnik, pozycja 5) — Rusty Cutlass, ale gracz na 1. poziomie i tak dostaje Miecz ze Sztachety (limit poziomu). 12 sztuk wsadu daje 32 % na następny szczebel (Tasak Rzeźnika Bolka), o ile gracz go już założy. Miecz Giermka (poz. 10) jest od D-285 setem Rare — wypada przy rzucie Rare (niżej).
+
+### Sety Rare i poziomy zbroi (D-285, wdrożone 16.12)
+- **Jeden set Rare na klasę w każdej krainie** (lista w `swiat/postacie/rzadkie_sety.py`, generatory katalogów biorą ją stamtąd):
+  - Las (poz. 10): Wojownik — Giermek, Mag — Uczeń (Apprentice), Zwiadowca — Tropiciel (Tracker);
+  - Bagno (poz. 15) i Dżungla (poz. 25): najwyższy dotąd zwykły set każdej klasy (Bagno: Komarnik, Łowca Ważek, Świetlikarz; Dżungla: Pirat, Papuga, Wróżbita).
+- **Rzut Rare** celuje najpierw w grupę rzadkich (`stopnie_wg_rzadkosci.rare = [rzadki], [zwykly], [epicki]`). Gdy klasa nie ma w krainie przedmiotu Rare w tym slocie albo gracz ma za niski poziom, rzut przechodzi na zwykłą drabinę (szczebel ze składnika jak przy Common), a egzemplarz i tak ma rzadkość Rare. Gdy brakuje i zwykłych, wybiera z epickich.
+- **Rzut Epic i wyżej:** rzadkie są w jednej drabinie ze zwykłymi i epickimi (`[epicki, rzadki, zwykly]`), szczebel wybiera składnik.
+- **Poziomy zbroi = poziom broni setu o tej samej nazwie:** Bagno 11 / 13 / 15, epickie 18; Dżungla 21 / 23 / 25, epickie 28. Dotąd trzy zbroje krainy miały ten sam poziom (jeden szczebel) — punkt 2 z „Do ustalenia”.
+- **Uczeń i Tropiciel w puli kuźni** (pytanie 228 a): 10 zbroi weszło do katalogu kowala jako sety Rare z angielskimi nazwami; 21 przedmiotów startowych (pustych od 14.12, w tym Kamień na Kijku) Index ukrywa, póki gracz ich nie ma (`tylkoStart`).
+- **Premie setów Rare** (robocze): Las +7 % / +4 %, Bagno +8 % / +5 %, Dżungla +9 % / +6 % (zwykłe +5–7 % / +3–5 %, epickie +10 % / +6 %). Druga statystyka pozostałych setów bez zmian.
+- **Ramki:** okno kuźni i Index biorą rzadkość z pola `stopien` (`rzadki` → ramka Rare).
+- **Statystyki:** baza przedmiotu nie zależy od poziomu, więc zwykłe sety 11 i 13 różnią się na razie tylko wymaganym poziomem. Set Rare jest mocniejszy przez rzadkość egzemplarza (×1,25). Stopnie statystyk według poziomu — do optymalizacji D-280.
+- **Przy okazji (D-285):** koło ocen łagodniej do A — szanse awansu F 95 %, D 88 %, C 76 %, B 62 %, A 45 %, S 22 %, SS 12 % (było 90/80/65/50/35/22/12); sakwa biżuterii losuje krainę z wagami Las 1 / Bagno 2 / Dżungla 4 (było po równo).
 
 ### Okno kuźni (wdrożone 15.12)
 Pod gniazdami: ikona i napis **„LIKELY: <przedmiot>”** (gdy szczebel ma kilka przedmiotów — „1 OF 3 LV 11 ITEMS”), pod nim zielone **„+X% BETTER: <następny>”** albo „MORE INGREDIENTS = BETTER ITEM” / „LEVEL UP FOR BETTER ITEMS” / „BEST ITEM OF THIS LAND”. Cztery pigułki ze stałymi szansami Common–Legendary i różowa **„UNIQUE 0.5%”**; plakietka składnika w LOOT pokazuje jego pozycję (I–V) w kolorze krainy; „?” pokazuje stałe szanse (Unique jako „???”) i regułę w trzech zdaniach. Podgląd liczy serwer (wywołanie `szanse` ze slotem, 0,35 s po zmianie wsadu).
@@ -58,10 +71,18 @@ Narzędzie: `swiat/kuznia/symulacja_d283.py` (plansza: `swiat/kuznia/plansza_d28
 - **Rzut Legendary daje przedmiot legendarnego stopnia tylko w ok. 40 %**: Las nie ma legend, a legendy Bagna (poz. 20) i Dżungli (poz. 30) blokuje limit poziomu — wtedy wypada najlepszy dostępny szczebel niższej grupy.
 - Najwyższy szczebel Lasu (poz. 10) praktycznie nieosiągalny: gracz ma 10. poziom dopiero na końcu Lasu.
 
+**Po D-285 (16.12, ta sama symulacja):** tempo bez istotnej zmiany, zmieniły się drabiny — Las ma 4 zwykłe szczeble (najwyższy, poz. 7, trafia 6–9 % wykuć), Bagno i Dżungla po 2 zwykłe szczeble także w zbrojach (najwyższy 22–32 % przy pełnym wsadzie), a set poz. 10 / 15 / 25 wypada z rzutu Rare.
+
+| Sposób wsadu | Wykuć na grę | 1. Epic | 1. Legendary (mediana / 90 %) | Legendary na grę | Unique: rzut / przedmiot | Najwyższy zwykły szczebel (Bagno / Dżungla) |
+|---|---|---|---|---|---|---|
+| Cały zapas (8–16 szt.) | 186 | 26 | 87 / 306 | 4,7 | 59 % / 23 % | 22 % / 28 % |
+| 1 najlepszy + 7 słabych | 205 | 23 | 85 / 270 | 5,1 | 65 % / 25 % | 25 % / 32 % |
+| Zawsze 4 sztuki | 411 | 12 | 44 / 141 | 10,2 | 87 % / 44 % | 6 % / 8 % |
+
 ## Do ustalenia
 Decyzje dla ludzi (Karol, Paweł); punkty 1 i 2 to pytania 233 i 234 w [[Pytania otwarte]]:
 1. **Najtańszy wsad wygrywa.** Skoro rzadkość nie zależy od wsadu, wsad 4 sztuk daje najwięcej Legendary na grę (10,3 wobec 4,6 przy całym zapasie). Hamulcem jest tylko cena w Rybkach za wykucie — do ustawienia przy optymalizacji D-280 (np. koszt rośnie wolniej niż liczba wykuć albo zniżka za pełny wsad).
-2. **Zbroje Bagna i Dżungli mają po 3 sety tego samego poziomu**, więc drabina zbroi to tam jeden szczebel i składnik zmienia coś dopiero przy Epic. Propozycja: różne poziomy setów (np. 11 / 15 / 19) albo set wskazany przez składnik.
+2. ~~**Zbroje Bagna i Dżungli mają po 3 sety tego samego poziomu**, więc drabina zbroi to tam jeden szczebel i składnik zmienia coś dopiero przy Epic. Propozycja: różne poziomy setów (np. 11 / 15 / 19) albo set wskazany przez składnik.~~ Rozstrzygnięte w D-285 (Karol 16.12): poziom zbroi = poziom broni setu o tej samej nazwie; wdrożone 16.12.
 3. Opcjonalnie **ochrona Legendary** (np. najpóźniej po N wykuciach), gdyby rozrzut (90 % graczy dopiero po ok. 300 walkach) okazał się za duży w próbach z graczami.
 4. **Węzły drzewka** piszące `DrzewkoKuzni_<rzadkość>` — kiedy i ile.
 5. Unique: wariant A (limit poziomu) wdrożony; wariant B (Unique bez limitu) to jedna zmiana przełącznika.
@@ -71,6 +92,11 @@ Decyzje dla ludzi (Karol, Paweł); punkty 1 i 2 to pytania 233 i 234 w [[Pytania
 - Kod: `swiat/kuznia/ustawienia.json`, `dane.py`, `logika_kuzni.py` + lustro `zrodla/LogikaKuzni.luau`, `zrodla/SerwerKuzni.server.luau`; okno Pawła `src/client/OknoKuzniClient.client.luau`, `src/shared/KuzniaDane.luau`, `src/client/KuzniaSerwer.luau`, `src/client/KuzniaAtrapa.luau` (komentarze „D-283, Karol 15.12”).
 - Próby: testy kuźni 23/23, próba kuźni w Play 14/14 (z nowym K07d — składnik wybiera przedmiot), próba kowala 12 OK / 0 błędów, poradnik w Play od zera 15/15 (krok kuźni OK), zabezpieczenie i ponowne wejście 10/10 (`bron` wykuwa i zakłada broń); szczegóły w [[Dziennik zmian]].
 - Przy okazji: próba kuźni K07 liczy teraz mnożnik sprzętu D-272 (×2,5 przy złożeniu) — bez tego padała od 14.12 niezależnie od D-283.
+
+## Wdrożenie D-285 (16.12.2026, agent Karola)
+- Źródło setów Rare: `swiat/postacie/rzadkie_sety.py`; generatory: `zbroje_gladkie_sklep.py` (poziomy zbroi z katalogu broni, sety Rare), `bronie_klas_sklep.py`, `pula_wojownika_stroje.py` (ikony 2D Pawła z `assets/processed/IkonyWojownikaLas/obrazy.json` mają pierwszeństwo — generator ich nie cofa), `zestawy_sklep.py` (Uczeń i Tropiciel), `premie_setow.py`, `nazwy_en.py`, `tools/indeks_dane.py` (`tylkoStart`).
+- Kuźnia: `ustawienia.json` (grupy stopni, koło ocen), `dane.py`, `logika_kuzni.py` + `LogikaKuzni.luau`; okna Pawła `OknoKuzniClient` i `OknoIndeksuClient` (ramka Rare, komentarz „D-285, agent Karola 16.12, w porozumieniu”); biżuteria `swiat/bizuteria/ustawienia.json` (wagi 1/2/4).
+- Próby: testy kuźni 23/23, kowala 39/39, biżuterii 27/27, strojów i sklepu bez nowych błędów (sklep: 4 błędy z pustym zestawem startowym były już przed zmianą); Play: kuźnia 14/14, stroje 5 OK / 0 błędów (135 przedmiotów, w tym 10 nowych), kowal 10 OK / 2 błędy — oba przez walkę w Studio, która w czasie próby odrzucała przeciwników (pole „rozrzut” z równoległej pracy nad walką), nie przez dane D-285.
 
 ## Powiązane
 - [[Rejestr decyzji]] — D-283, D-280, D-230, D-214

@@ -51,8 +51,18 @@ ZESTAWY = [
     ("zwiad4", "zwiadowca", "Zestaw_Zwiadowca4", ["zwiad_kaptur_klusownika", "zwiad_plaszcz_z_mchu", "zwiad_rekawice_z_pajeczyny",
                                                   "zwiad_pas_klusownika", "zwiad_buty_klusownika"]),
 ]
-POZIOMY = [1, 3, 6, 9]                 # wymagany poziom zestawu 1…4
-MNOZNIK_CENY = [1, 2.2, 3.8, 5.6]
+# D-285 (Karol 16.12.2026, pytanie 228 a): zestawy Lasu Apprentice (Mag) i Tracker (Zwiadowca) jako przedmioty gry
+# w stopniu Rare (rzadkie_sety.py) — piąty zestaw klasy, Lv 10 jak broń zestawu; bryły na kota w StrojeKota.luau
+# (tabela, nie dodaj(...)); dawniej poza pulą („wyjątkowe”), więc nie było ich w kuźni ani u kowala
+ZESTAWY += [
+    ("uczen", "mag", "Zestaw_Uczen", ["uczen_kapelusz", "uczen_szata", "uczen_rekawiczki", "uczen_szarfa",
+                                      "uczen_trzewiki"]),
+    ("tropiciel", "zwiadowca", "Zestaw_Tropiciel", ["tropiciel_kaptur", "tropiciel_kaftan", "tropiciel_karwasze",
+                                                    "tropiciel_pas", "tropiciel_buty"]),
+]
+NUMER = {"uczen": 5, "tropiciel": 5}   # numer zestawu w przepisie statystyk (piąty: Lv 10)
+POZIOMY = [1, 3, 6, 9, 10]             # wymagany poziom zestawu 1…5
+MNOZNIK_CENY = [1, 2.2, 3.8, 5.6, 7.4]
 CENA_SLOTU = {"Helmet": 60, "Chest": 90, "Gloves": 45, "Belt": 40, "Boots": 45}
 
 
@@ -95,8 +105,11 @@ def zbierz():
         zajete |= {p["id"] for p in _json(KATALOG_BRONI)["przedmioty"]}
     modul = open(os.path.join(os.path.dirname(os.path.dirname(TU)), *MODUL_STROJOW.split("/")), encoding="utf-8").read()
     przedmioty = []
+    if TU not in sys.path:
+        sys.path.insert(0, TU)
+    from rzadkie_sety import RZADKOSC, rzadki_zestaw
     for klucz, klasa, prefiks, ids in ZESTAWY:
-        n = int(klucz[-1])
+        n = NUMER.get(klucz) or int(klucz[-1])
         if len(ids) != len(SLOTY):
             raise BladDanych("zestaw %s: %d części zamiast %d" % (klucz, len(ids), len(SLOTY)))
         for (ikona_slot, slot), pid in zip(SLOTY, ids):
@@ -106,7 +119,7 @@ def zbierz():
             ik = ikony.get("%s_%s" % (prefiks, ikona_slot))
             if not ik or not ik.get("obraz") or ik.get("moderacja") != "Approved":
                 raise BladDanych("przedmiot %s: brak wgranej, zatwierdzonej ikony %s_%s" % (pid, prefiks, ikona_slot))
-            if ('dodaj("%s"' % pid) not in modul:
+            if ('dodaj("%s"' % pid) not in modul and ("\n\t%s = { nazwa = " % pid) not in modul:
                 raise BladDanych("przedmiot %s: brak brył na kota w %s" % (pid, MODUL_STROJOW))
             baza, krok = liczby(klasa, slot, n)
             for k in list(baza) + list(krok):
@@ -115,7 +128,8 @@ def zbierz():
             cena = int(5 * math.floor(CENA_SLOTU[slot] * MNOZNIK_CENY[n - 1] / 5.0 + 0.5))
             przedmioty.append({
                 "id": pid, "nazwa": ik["nazwa"],
-                "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw %s, bryły na kota z %s" % (klucz, MODUL_STROJOW),
+                "opis": ("zbroja puli Lv 1-10 (D-142, D-182): zestaw %s, bryły na kota z %s" % (klucz, MODUL_STROJOW)
+                         + (" — zestaw Rare (D-285)" if rzadki_zestaw(klucz) else "")),
                 "klasa": klasa, "stopien": STOPIEN, "nr_stopnia": nr[STOPIEN], "slot": slot, "sprzedawany": True,
                 "cena": cena, "poziom": POZIOMY[n - 1], "podstawowy": False, "waga": 1, "baza": baza, "krok": krok,
                 "kategoria": "Armor", "cialo": "kot", "klasy": [klasa], "czesc_od": None, "ukrywa": [],
@@ -124,11 +138,13 @@ def zbierz():
                 "pula": "Lv 1-10", "stroj_kota": pid,
                 "ikona_roblox": "rbxassetid://%s" % ik["obraz"],
             })
+            if rzadki_zestaw(klucz):
+                przedmioty[-1]["rzadkosc"] = RZADKOSC
     for klasa in ("mag", "zwiadowca"):
         for _, slot in SLOTY:
             wl = sorted((p for p in przedmioty if p["klasa"] == klasa and p["slot"] == slot), key=lambda p: p["poziom"])
-            if len(wl) != 4:
-                raise BladDanych("klasa %s, slot %s: %d przedmiotów zamiast 4" % (klasa, slot, len(wl)))
+            if len(wl) != 5:
+                raise BladDanych("klasa %s, slot %s: %d przedmiotów zamiast 5" % (klasa, slot, len(wl)))
             for a, b in zip(wl, wl[1:]):
                 if not (b["poziom"] > a["poziom"] and b["cena"] > a["cena"]
                         and sum(b["baza"].values()) > sum(a["baza"].values())):

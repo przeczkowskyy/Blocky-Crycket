@@ -308,7 +308,8 @@ end
 -- znalezione: u kowala (KowalDostepne) albo choć raz wykute (stan kuźni); brak danych = niczego nie zakrywamy
 local znalezione: { [string]: boolean }? = nil
 -- rzadkość przedmiotu z danych kuźni (pole stopien w katalogu serwera) — te same ramki co w oknie kuźni (Paweł 15.12)
-local RZADKOSC_STOPNIA = { zwykly = "common", epicki = "epic", legendary = "legendary", unique = "unique" }
+-- D-285, agent Karola 16.12, w porozumieniu: + rzadki (sety Rare z kuźni)
+local RZADKOSC_STOPNIA = { zwykly = "common", rzadki = "rare", epicki = "epic", legendary = "legendary", unique = "unique" }
 local rzadkoscKuzni: { [string]: string } = {}
 local function pobierzZnalezione()
 	local w: { [string]: boolean } = {}

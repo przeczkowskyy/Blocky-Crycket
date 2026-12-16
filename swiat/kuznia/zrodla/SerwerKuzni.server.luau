@@ -538,7 +538,7 @@ local function widok(gracz, st)
 	local katalog = {}
 	for _, id in D.katalog[klasa] or {} do
 		local Pd = D.przedmioty[id]
-		-- stopien (zwykly / epicki / legendary / unique): ramka kafla w katalogu okna, także niezdobytego (Paweł 15.12)
+		-- stopien (zwykly / rzadki / epicki / legendary / unique; rzadki od D-285): ramka kafla w katalogu okna, także niezdobytego (Paweł 15.12)
 		table.insert(katalog, { id = id, nazwa = Pd.nazwa, slot = Pd.slot, kraina = Pd.kraina, poziom = Pd.poziom, stopien = Pd.stopien,
 			odkryty = st.dane.odkryte[id] == true, ikona = ikona(id) })
 	end

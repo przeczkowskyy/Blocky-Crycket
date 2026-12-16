@@ -400,8 +400,9 @@ local function rysujSrodek()
 	rodzajLbl.Text = "FORGING: " .. rd.nazwa -- D-283, Karol 15.12: przedmiot wskazuje składnik, losowa zostaje rzadkość
 end
 
-local RAMKA_STOPNIA = { zwykly = "Common", epicki = "Epic", legendary = "Legendary", unique = "Unique" }
-local KOLEJ_STOPNIA = { zwykly = 1, epicki = 3, legendary = 4, unique = 5 }
+-- D-285, agent Karola 16.12, w porozumieniu: stopień „rzadki” (sety Rare, po jednym na klasę w krainie) — ramka Rare
+local RAMKA_STOPNIA = { zwykly = "Common", rzadki = "Rare", epicki = "Epic", legendary = "Legendary", unique = "Unique" }
+local KOLEJ_STOPNIA = { zwykly = 1, rzadki = 2, epicki = 3, legendary = 4, unique = 5 }
 local KOLEJ_RZ = { common = 1, rare = 2, epic = 3, legendary = 4, unique = 5 }
 local function rysujListy()
 	stan = Dostawca.stan()

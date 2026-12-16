@@ -152,6 +152,7 @@ class TestJednejSakwy(unittest.TestCase):
         self.assertEqual(L.koszt(D, LAS_BAGNO, 10), 9 * 300)
 
     def test_pula_rosnie_z_krainami(self):
+        self.assertEqual([D["krainy"][k].get("waga", 1) for k in KR], [1, 2, 4])   # D-285 (pytanie 231 a)
         r = random.Random(281)
         for p in (LAS, LAS_BAGNO, WSZYSTKIE):
             n = {k: 0 for k in KR}
@@ -160,9 +161,10 @@ class TestJednejSakwy(unittest.TestCase):
                 for x in wy:
                     n[x["kraina"]] += 1
                     self.assertIn(x["kraina"], p)
+            suma = sum(D["krainy"][k].get("waga", 1) for k in p)
             for k in KR:
-                if k in p:  # wagi 1 → po równo (3000 sztuk, ±5 pp.)
-                    self.assertAlmostEqual(n[k] / 3000.0, 1.0 / len(p), delta=0.05, msg=(p, k))
+                if k in p:  # D-285: udział = waga / suma wag puli (1 / 2 / 4 — najnowsza najczęściej; 3000 sztuk, ±5 pp.)
+                    self.assertAlmostEqual(n[k] / 3000.0, D["krainy"][k].get("waga", 1) / suma, delta=0.05, msg=(p, k))
                 else:
                     self.assertEqual(n[k], 0, (p, k))
 

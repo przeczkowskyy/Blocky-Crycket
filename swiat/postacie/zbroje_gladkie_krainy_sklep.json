@@ -201,7 +201,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 450,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -239,7 +239,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 800,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -276,7 +276,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -313,7 +313,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -350,7 +350,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -380,14 +380,14 @@
   {
    "id": "bagno_komarnik_helm",
    "nazwa": "Hełm z Moskitierą",
-   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Komarnik (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 450,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -410,7 +410,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_komarnik_helm",
    "nazwa_en": "Mosquito Net Helm",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Komarnik",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://95738707845816"
@@ -418,14 +418,14 @@
   {
    "id": "bagno_komarnik_klata",
    "nazwa": "Napierśnik z Packą na Muchy",
-   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Komarnik (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 800,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -447,7 +447,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_komarnik_klata",
    "nazwa_en": "Flyswatter Breastplate",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Komarnik",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://99791817114980"
@@ -455,14 +455,14 @@
   {
    "id": "bagno_komarnik_rekawice",
    "nazwa": "Rękawice z Siatki",
-   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Komarnik (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -484,7 +484,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_komarnik_rekawice",
    "nazwa_en": "Mesh Gloves",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Komarnik",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://99786895394534"
@@ -492,14 +492,14 @@
   {
    "id": "bagno_komarnik_pas",
    "nazwa": "Pas ze Słoikiem Świetlików",
-   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Komarnik (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -521,7 +521,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_komarnik_pas",
    "nazwa_en": "Firefly Jar Belt",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Komarnik",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://130949778202729"
@@ -529,14 +529,14 @@
   {
    "id": "bagno_komarnik_buty",
    "nazwa": "Buty z Ważkami",
-   "opis": "zbroja gładka Komarnik (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Komarnik (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -558,7 +558,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_komarnik_buty",
    "nazwa_en": "Dragonfly Boots",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Komarnik",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://75693777419064"
@@ -573,7 +573,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 700,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -611,7 +611,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1200,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -648,7 +648,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -685,7 +685,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -722,7 +722,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -945,7 +945,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 450,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -983,7 +983,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 800,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1020,7 +1020,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1057,7 +1057,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1094,7 +1094,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1124,14 +1124,14 @@
   {
    "id": "bagno_lowca_wazek_helm",
    "nazwa": "Gogle Ważki",
-   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Łowca Ważek (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 450,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1154,7 +1154,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_lowca_wazek_helm",
    "nazwa_en": "Dragonfly Goggles",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Łowca Ważek",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://79605863027501"
@@ -1162,14 +1162,14 @@
   {
    "id": "bagno_lowca_wazek_klata",
    "nazwa": "Kurtka ze Skrzydełkami",
-   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Łowca Ważek (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 800,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1191,7 +1191,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_lowca_wazek_klata",
    "nazwa_en": "Winged Jacket",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Łowca Ważek",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://81501179213054"
@@ -1199,14 +1199,14 @@
   {
    "id": "bagno_lowca_wazek_rekawice",
    "nazwa": "Rękawice Łapacza",
-   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Łowca Ważek (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1228,7 +1228,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_lowca_wazek_rekawice",
    "nazwa_en": "Catcher's Gloves",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Łowca Ważek",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://88230221536836"
@@ -1236,14 +1236,14 @@
   {
    "id": "bagno_lowca_wazek_pas",
    "nazwa": "Pas z Siateczką",
-   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Łowca Ważek (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1265,7 +1265,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_lowca_wazek_pas",
    "nazwa_en": "Bug Net Belt",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Łowca Ważek",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://90429595457394"
@@ -1273,14 +1273,14 @@
   {
    "id": "bagno_lowca_wazek_buty",
    "nazwa": "Buty Skoczka",
-   "opis": "zbroja gładka Łowca Ważek (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Łowca Ważek (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1302,7 +1302,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_lowca_wazek_buty",
    "nazwa_en": "Hopper Boots",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Łowca Ważek",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://74298641240641"
@@ -1317,7 +1317,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 700,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1355,7 +1355,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1200,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1392,7 +1392,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1429,7 +1429,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1466,7 +1466,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -1694,7 +1694,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 650,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1733,7 +1733,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1000,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1772,7 +1772,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1809,7 +1809,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 550,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1848,7 +1848,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 13,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1878,14 +1878,14 @@
   {
    "id": "bagno_swietlikarz_helm",
    "nazwa": "Szlafmyca z Latarenką",
-   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Świetlikarz (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 650,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1909,7 +1909,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_swietlikarz_helm",
    "nazwa_en": "Lantern Nightcap",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Świetlikarz",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://116616552121403"
@@ -1917,14 +1917,14 @@
   {
    "id": "bagno_swietlikarz_klata",
    "nazwa": "Peleryna Nocnego Łowcy",
-   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Świetlikarz (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1000,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1948,7 +1948,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_swietlikarz_klata",
    "nazwa_en": "Night Hunter's Cape",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Świetlikarz",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://126566795073411"
@@ -1956,14 +1956,14 @@
   {
    "id": "bagno_swietlikarz_rekawice",
    "nazwa": "Mitenki z Siatki",
-   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Świetlikarz (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -1985,7 +1985,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_swietlikarz_rekawice",
    "nazwa_en": "Mesh Mitts",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Świetlikarz",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://120177393542969"
@@ -1993,14 +1993,14 @@
   {
    "id": "bagno_swietlikarz_pas",
    "nazwa": "Pas ze Słoikiem Świetlików",
-   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Świetlikarz (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 550,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2024,7 +2024,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_swietlikarz_pas",
    "nazwa_en": "Glowworm Jar Belt",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Świetlikarz",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://85159553056319"
@@ -2032,14 +2032,14 @@
   {
    "id": "bagno_swietlikarz_buty",
    "nazwa": "Filcowe Buty z Dzwoneczkiem",
-   "opis": "zbroja gładka Świetlikarz (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Świetlikarz (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "bagno",
    "nr_stopnia": 2,
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 250,
-   "poziom": 11,
+   "poziom": 15,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2061,7 +2061,7 @@
    "pula": "Bagno, Lv 11-20",
    "stroj_kota": "bagno_swietlikarz_buty",
    "nazwa_en": "Felt Boots with Bells",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Świetlikarz",
    "kraina": "bagno",
    "ikona_roblox": "rbxassetid://137179678977161"
@@ -2076,7 +2076,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 1000,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2115,7 +2115,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1500,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2154,7 +2154,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2191,7 +2191,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 800,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2230,7 +2230,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 16,
+   "poziom": 18,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -2453,7 +2453,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 750,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2491,7 +2491,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1250,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2528,7 +2528,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2565,7 +2565,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2602,7 +2602,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2632,14 +2632,14 @@
   {
    "id": "dzungla_pirat_helm",
    "nazwa": "Kapelusz Pirata z Papugą na Rondzie",
-   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Pirat (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 750,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2662,7 +2662,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_pirat_helm",
    "nazwa_en": "Pirate Hat with Parrot",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Pirat",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://85092925013045"
@@ -2670,14 +2670,14 @@
   {
    "id": "dzungla_pirat_klata",
    "nazwa": "Kamizelka w Pióra",
-   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Pirat (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1250,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2699,7 +2699,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_pirat_klata",
    "nazwa_en": "Feathered Vest",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Pirat",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://140458373695306"
@@ -2707,14 +2707,14 @@
   {
    "id": "dzungla_pirat_rekawice",
    "nazwa": "Rękawice z Piór",
-   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Pirat (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2736,7 +2736,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_pirat_rekawice",
    "nazwa_en": "Feather Gloves",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Pirat",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://139793590304172"
@@ -2744,14 +2744,14 @@
   {
    "id": "dzungla_pirat_pas",
    "nazwa": "Pas z Kompasem",
-   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Pirat (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2773,7 +2773,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_pirat_pas",
    "nazwa_en": "Compass Belt",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Pirat",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://118077698830769"
@@ -2781,14 +2781,14 @@
   {
    "id": "dzungla_pirat_buty",
    "nazwa": "Buty z Klamrami",
-   "opis": "zbroja gładka Papuzi Pirat (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Pirat (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "wojownik",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -2810,7 +2810,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_pirat_buty",
    "nazwa_en": "Buckled Boots",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Pirat",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://140047196042259"
@@ -3011,7 +3011,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 750,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3049,7 +3049,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1250,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3086,7 +3086,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3123,7 +3123,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3160,7 +3160,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3190,14 +3190,14 @@
   {
    "id": "dzungla_papuga_helm",
    "nazwa": "Czapka z Grzebieniem Papugi",
-   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Tęczowa Papuga (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 750,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3220,7 +3220,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_papuga_helm",
    "nazwa_en": "Parrot Crest Cap",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Tęczowa Papuga",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://86174669491955"
@@ -3228,14 +3228,14 @@
   {
    "id": "dzungla_papuga_klata",
    "nazwa": "Pierzasta Peleryna",
-   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Tęczowa Papuga (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1250,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3257,7 +3257,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_papuga_klata",
    "nazwa_en": "Feathered Cape",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Tęczowa Papuga",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://97788699447792"
@@ -3265,14 +3265,14 @@
   {
    "id": "dzungla_papuga_rekawice",
    "nazwa": "Pierzaste Rękawice",
-   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Tęczowa Papuga (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3294,7 +3294,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_papuga_rekawice",
    "nazwa_en": "Feathered Gloves",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Tęczowa Papuga",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://83527317438157"
@@ -3302,14 +3302,14 @@
   {
    "id": "dzungla_papuga_pas",
    "nazwa": "Pas z Piórami",
-   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Tęczowa Papuga (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3331,7 +3331,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_papuga_pas",
    "nazwa_en": "Feather Belt",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Tęczowa Papuga",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://92470244278943"
@@ -3339,14 +3339,14 @@
   {
    "id": "dzungla_papuga_buty",
    "nazwa": "Buty z Pazurkami",
-   "opis": "zbroja gładka Tęczowa Papuga (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Tęczowa Papuga (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "zwiadowca",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1,
    "baza": {
@@ -3368,7 +3368,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_papuga_buty",
    "nazwa_en": "Clawed Boots",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Tęczowa Papuga",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://135296722908998"
@@ -3574,7 +3574,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 1050,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3613,7 +3613,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1550,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3652,7 +3652,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3689,7 +3689,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 850,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3728,7 +3728,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 23,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3758,14 +3758,14 @@
   {
    "id": "dzungla_wrozbita_helm",
    "nazwa": "Turban z Piórami Papugi",
-   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Wróżbita (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 1050,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3789,7 +3789,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_wrozbita_helm",
    "nazwa_en": "Parrot Feather Turban",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Wróżbita",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://113125641891412"
@@ -3797,14 +3797,14 @@
   {
    "id": "dzungla_wrozbita_klata",
    "nazwa": "Pierzasta Szata",
-   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Wróżbita (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 1550,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3828,7 +3828,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_wrozbita_klata",
    "nazwa_en": "Feathered Robe",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Wróżbita",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://120197606793082"
@@ -3836,14 +3836,14 @@
   {
    "id": "dzungla_wrozbita_rekawice",
    "nazwa": "Rękawice z Kolorowych Piór",
-   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Wróżbita (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3865,7 +3865,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_wrozbita_rekawice",
    "nazwa_en": "Colorful Feather Gloves",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Wróżbita",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://129671490636704"
@@ -3873,14 +3873,14 @@
   {
    "id": "dzungla_wrozbita_pas",
    "nazwa": "Pas z Dzwoneczkami",
-   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Wróżbita (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 850,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3904,7 +3904,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_wrozbita_pas",
    "nazwa_en": "Bell Belt",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Wróżbita",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://100469584361089"
@@ -3912,14 +3912,14 @@
   {
    "id": "dzungla_wrozbita_buty",
    "nazwa": "Pantofle z Piórami",
-   "opis": "zbroja gładka Papuzi Wróżbita (zwykła): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "opis": "zbroja gładka Papuzi Wróżbita (rzadka): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
    "klasa": "mag",
    "stopien": "dzungla",
    "nr_stopnia": 3,
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 400,
-   "poziom": 21,
+   "poziom": 25,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3941,7 +3941,7 @@
    "pula": "Dżungla, Lv 21-30",
    "stroj_kota": "dzungla_wrozbita_buty",
    "nazwa_en": "Feathered Slippers",
-   "rzadkosc": "common",
+   "rzadkosc": "rare",
    "set": "Papuzi Wróżbita",
    "kraina": "dzungla",
    "ikona_roblox": "rbxassetid://138982192957557"
@@ -3956,7 +3956,7 @@
    "slot": "Helmet",
    "sprzedawany": true,
    "cena": 1600,
-   "poziom": 26,
+   "poziom": 28,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -3995,7 +3995,7 @@
    "slot": "Chest",
    "sprzedawany": true,
    "cena": 2300,
-   "poziom": 26,
+   "poziom": 28,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -4034,7 +4034,7 @@
    "slot": "Gloves",
    "sprzedawany": true,
    "cena": 600,
-   "poziom": 26,
+   "poziom": 28,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -4071,7 +4071,7 @@
    "slot": "Belt",
    "sprzedawany": true,
    "cena": 1300,
-   "poziom": 26,
+   "poziom": 28,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
@@ -4110,7 +4110,7 @@
    "slot": "Boots",
    "sprzedawany": true,
    "cena": 600,
-   "poziom": 26,
+   "poziom": 28,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {

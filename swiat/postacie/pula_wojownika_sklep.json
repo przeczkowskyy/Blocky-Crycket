@@ -721,6 +721,7 @@
    "pula": "Lv 1-10",
    "stroj_kota": "kot_rycerz_giermek_helm",
    "nazwa_en": "Squire Helmet",
+   "rzadkosc": "rzadki",
    "ikona_roblox": "rbxassetid://129875560833568"
   },
   {
@@ -755,6 +756,7 @@
    "pula": "Lv 1-10",
    "stroj_kota": "kot_rycerz_giermek_zbroja",
    "nazwa_en": "Squire Cuirass",
+   "rzadkosc": "rzadki",
    "ikona_roblox": "rbxassetid://122604405046313"
   },
   {
@@ -789,6 +791,7 @@
    "pula": "Lv 1-10",
    "stroj_kota": "kot_rycerz_giermek_pas",
    "nazwa_en": "Squire Belt",
+   "rzadkosc": "rzadki",
    "ikona_roblox": "rbxassetid://78187700762075"
   },
   {
@@ -823,6 +826,7 @@
    "pula": "Lv 1-10",
    "stroj_kota": "kot_rycerz_giermek_rekawice",
    "nazwa_en": "Squire Gloves",
+   "rzadkosc": "rzadki",
    "ikona_roblox": "rbxassetid://72289604538265"
   },
   {
@@ -857,6 +861,7 @@
    "pula": "Lv 1-10",
    "stroj_kota": "kot_rycerz_giermek_buty",
    "nazwa_en": "Squire Boots",
+   "rzadkosc": "rzadki",
    "ikona_roblox": "rbxassetid://97259880437856"
   }
  ]

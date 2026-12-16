@@ -53,7 +53,7 @@ def main(argv):
     img = Image.new("RGB", (szer, wys), (18, 30, 56))
     d = ImageDraw.Draw(img)
     d.text((40, 24), "Kuźnia D-283 — składnik wybiera przedmiot, szanse rzadkości stałe", font=f(44, True), fill=(255, 255, 255))
-    d.text((40, 80), "Liczby robocze (propozycja agenta, 15.12.2026) — łatwo zmienić w swiat/kuznia/ustawienia.json",
+    d.text((40, 80), "Liczby robocze (D-283 15.12, sety Rare i poziomy zbroi D-285 16.12) — łatwo zmienić w swiat/kuznia/ustawienia.json",
            font=f(24), fill=(170, 190, 220))
     # stałe szanse
     x = 40
@@ -96,11 +96,19 @@ def main(argv):
                     continue
                 t, sz, _st = c
                 d.text((kol_x[i + 1] + 8, y + 4), t, font=f(20), fill=(235, 240, 250))
-                e = komorka(D, kl, sl, k, S["pozycja"], "epic")
-                dop = "szczebel " + sz
-                if e and e[0] != t:
-                    dop += " · Epic: " + e[0][:16]
-                d.text((kol_x[i + 1] + 8, y + 25), dop, font=f(15), fill=(150, 175, 215) if not (e and e[0] != t) else (205, 160, 255))
+                # pod nazwą: szczebel, a dalej co dałby rzut Rare (D-285: grupa setów Rare) i rzut Epic
+                x, czc = kol_x[i + 1] + 8, f(14)
+                koniec = (kol_x[i + 2] if i + 2 < len(kol_x) else szer - 40) - 6
+                d.text((x, y + 26), sz, font=czc, fill=(150, 175, 215))
+                x += d.textlength(sz, font=czc)
+                for rz, lit, kolor in (("rare", "R", KOLOR_RZ["rare"]), ("epic", "E", (205, 160, 255))):
+                    e = komorka(D, kl, sl, k, S["pozycja"], rz)
+                    if e and e[0] != t:
+                        s = " · %s: %s" % (lit, e[0])
+                        while len(s) > 8 and x + d.textlength(s, font=czc) > koniec:
+                            s = s[:-2] + "…"
+                        d.text((x, y + 26), s, font=czc, fill=kolor)
+                        x += d.textlength(s, font=czc)
             y += wiersz
     # wyniki symulacji
     y += 18
@@ -128,7 +136,7 @@ def main(argv):
            "D-283 z tabelą powyżej: ok. 92 (p90 ok. 300).", font=f(22), fill=(255, 194, 61))
     y += 32
     d.text((40, y), "* udział wykuć Common/Rare broni Bagna i Dżungli, które trafiły w najlepszy zwykły przedmiot puli. Zbroje Bagna i "
-           "Dżungli: trzy sety tego samego poziomu = jeden szczebel.", font=f(19), fill=(150, 175, 215))
+           "Dżungli: poziom setu = poziom broni o tej samej nazwie (D-285). R = rzut Rare, E = rzut Epic.", font=f(19), fill=(150, 175, 215))
     y += 26
     d.text((40, y), "Rzut Legendary dał przedmiot legendarny w ok. 40% (reszta: przedmiot drabiny w rzadkości Legendary — Las nie ma "
            "legend, Bagno L20, Dżungla L30); Unique L30 tylko od 30. poziomu.", font=f(19), fill=(150, 175, 215))

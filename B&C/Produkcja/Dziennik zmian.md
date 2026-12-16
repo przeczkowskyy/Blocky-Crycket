@@ -6,6 +6,39 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 11:00 · Claude Code u Karola (D-285: poziomy zbroi, sety Rare, Uczeń i Tropiciel w kuźni, sakwa, koło ocen)
+- Zlecenie: część danych D-285 (Karol 16.12). Nowych setów Lasu i Dżungli tu nie ma — robi je osobna praca.
+- **Poziomy zbroi = poziom broni setu o tej samej nazwie:** Bagno 11 / 13 / 15, epickie 18; Dżungla 21 / 23 / 25, epickie 28 (dotąd wszystkie zwykłe zbroje krainy miały jeden poziom). Zmiana w generatorze `zbroje_gladkie_sklep.py`, nie tylko w wyniku.
+- **Sety Rare, jeden na klasę w każdej krainie:**
+  - Las: Giermek, Uczeń (Apprentice), Tropiciel (Tracker);
+  - Bagno i Dżungla: najwyższy dotąd zwykły set klasy.
+  - Lista jest w `swiat/postacie/rzadkie_sety.py`; czytają ją generatory zbroi, broni, puli Wojownika, zestawów Lasu i premii setów.
+  - Rzut Rare w kuźni trafia w grupę rzadkich. Gdy klasa nie ma Rare w krainie albo gracz ma za niski poziom, rzut idzie zwykłą drabiną, a egzemplarz zostaje Rare.
+  - Ramki w oknie kuźni i w Index biorą rzadkość z pola `stopien` (`rzadki` → Rare).
+- **Pytanie 228 (a):** 10 zbroi Ucznia i Tropiciela weszło do puli kuźni jako Rare, z angielskimi nazwami. 21 przedmiotów startowych Index ukrywa, dopóki gracz ich nie ma.
+- **Premie setów Rare** (robocze): Las +7 / +4 %, Bagno +8 / +5 %, Dżungla +9 / +6 %. Druga statystyka pozostałych setów się nie przesunęła, bo nowe sety idą na koniec rotacji.
+- **Sakwa biżuterii (D-281):** wagi krain 1 / 2 / 4.
+- **Koło ocen:** F 95, D 88, C 76, B 62, A 45, S 22, SS 12 %. Zmienione tylko liczby w danych kuźni; okno i serwer ulepszeń Pawła bez zmian (komentarz „D-285, agent Karola 16.12, w porozumieniu”).
+- **Pułapka usunięta:** generator puli Wojownika nadpisałby nowe ikony 2D Pawła z 14.12. Teraz bierze je z rejestru `assets/processed/IkonyWojownikaLas/obrazy.json`.
+- **Symulacja drabiny przed i po:** tempo prawie bez zmian (1. Legendary ok. 85–87 walk). W Lesie najwyższy zwykły szczebel (poz. 7) trafia 6–9 % wykuć; dotąd szczebel poz. 10 był nieosiągalny. Plansze w raporcie panelu.
+- **Wdrożone w Studio** (bez wydania gry):
+  - pakiety kuźni, kowala, strojów i biżuterii;
+  - `IndeksPrzedmioty`, `ZbrojeGladkieIndeks`, `PremieSetow`;
+  - okna `OknoKuzniClient` i `OknoIndeksuClient` (z kontrolą „Studio = GitHub”).
+- **Próby Play:**
+  - kuźnia 14/14;
+  - stroje 5 OK / 0 błędów (135 przedmiotów);
+  - kowal 10 OK / 2 błędy (K06, K07). Walka w Studio odrzucała wtedy przeciwników („nieznane pole rozrzut w opisie przeciwnika”) — to praca nad walką (D-287), nie dane D-285.
+- **Testy:** kuźnia 23/23, kowal 39/39, biżuteria 27/27, stroje 31/31.
+  - Sklep 24/28: te same 4 błędy co przed zmianą — testy zakładają niepusty zestaw startowy, a od 14.12 jest pusty.
+  - Liczniki w testach podniesione o 10 przedmiotów.
+- Pliki:
+  - `swiat/postacie/` (generatory, katalogi);
+  - `swiat/kuznia/` (`ustawienia.json`, `dane.py`, `logika_kuzni.py`, `plansza_d283.py`, źródła Luau);
+  - `swiat/kowal_proba/`, `swiat/stroje_proba/`, `swiat/sklep_proba/testy/`, `swiat/bizuteria/`;
+  - `src/shared/` (3 moduły), `src/client/OknoKuzniClient.client.luau`, `src/client/OknoIndeksuClient.client.luau`, `tools/indeks_dane.py`.
+- Notatki: [[Kuźnia — składnik wybiera przedmiot (D-283)]], [[Zadania]].
+
 ## 2026-12-16 ok. 10:30 · Claude Code u Karola (D-288: lista i ceny sklepu za Robuxy — propozycja)
 - Zlecenie: D-288 (Karol 16.12, pytanie 217 wariant a) — agent rozpisuje listę produktów i cen, ludzie wybierają. Bez zmian w kodzie i bez produktów w Roblox.
 - Nowa notatka [[Sklep za Robuxy — lista i ceny (propozycja)]]: 7 karnetów (STARTER, VIP, 2X EXP, AUTO PASS, 2X FISH, +2 PEN SLOTS, ULTIMATE) i 3 paczki Diamentów w trzech wariantach cen; polecany środkowy (zgodny z liczbami v5 Pawła z pytania 208).

@@ -1383,6 +1383,361 @@
    "pula": "Lv 1-10",
    "stroj_kota": "zwiad_buty_klusownika",
    "ikona_roblox": "rbxassetid://101295966689043"
+  },
+  {
+   "id": "uczen_kapelusz",
+   "nazwa": "Kapelusz Ucznia",
+   "nazwa_en": "Apprentice Hat",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw uczen, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 445,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3,
+    "Intelligence": 5
+   },
+   "krok": {
+    "Constitution": 1,
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "uczen",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Uczen_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "uczen_kapelusz",
+   "ikona_roblox": "rbxassetid://113694974700846",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "uczen_szata",
+   "nazwa": "Szata Ucznia",
+   "nazwa_en": "Apprentice Robe",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw uczen, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 665,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6,
+    "Constitution": 3
+   },
+   "krok": {
+    "pancerz": 3,
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "uczen",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Uczen_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "uczen_szata",
+   "ikona_roblox": "rbxassetid://78548198083515",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "uczen_rekawiczki",
+   "nazwa": "Rękawiczki Ucznia",
+   "nazwa_en": "Apprentice Gloves",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw uczen, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 335,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Intelligence": 5
+   },
+   "krok": {
+    "Intelligence": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "uczen",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Uczen_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "uczen_rekawiczki",
+   "ikona_roblox": "rbxassetid://132132905867021",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "uczen_szarfa",
+   "nazwa": "Szarfa z Księgą",
+   "nazwa_en": "Spellbook Sash",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw uczen, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 295,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "uczen",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Uczen_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "uczen_szarfa",
+   "ikona_roblox": "rbxassetid://140591765435672",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "uczen_trzewiki",
+   "nazwa": "Trzewiki z Gwiazdkami",
+   "nazwa_en": "Star Buckle Shoes",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw uczen, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 335,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 5
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "uczen",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Uczen_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "uczen_trzewiki",
+   "ikona_roblox": "rbxassetid://95708787955180",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "tropiciel_kaptur",
+   "nazwa": "Kaptur Tropiciela",
+   "nazwa_en": "Tracker Hood",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw tropiciel, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 445,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 3,
+    "Dexterity": 5
+   },
+   "krok": {
+    "Luck": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "tropiciel",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Helm.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "tropiciel_kaptur",
+   "ikona_roblox": "rbxassetid://137515326138262",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "tropiciel_kaftan",
+   "nazwa": "Kaftan Tropiciela",
+   "nazwa_en": "Tracker Jerkin",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw tropiciel, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 665,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 6
+   },
+   "krok": {
+    "pancerz": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "tropiciel",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Klata.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "tropiciel_kaftan",
+   "ikona_roblox": "rbxassetid://134158165316325",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "tropiciel_karwasze",
+   "nazwa": "Karwasze Tropiciela",
+   "nazwa_en": "Tracker Bracers",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw tropiciel, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 335,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 5
+   },
+   "krok": {
+    "Strength": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "tropiciel",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Rekawice.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "tropiciel_karwasze",
+   "ikona_roblox": "rbxassetid://135480766450068",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "tropiciel_pas",
+   "nazwa": "Pas z Lunetą",
+   "nazwa_en": "Spyglass Belt",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw tropiciel, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 295,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5
+   },
+   "krok": {
+    "Constitution": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "tropiciel",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Pas.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "tropiciel_pas",
+   "ikona_roblox": "rbxassetid://119644710685433",
+   "rzadkosc": "rzadki"
+  },
+  {
+   "id": "tropiciel_buty",
+   "nazwa": "Buty Tropiciela",
+   "nazwa_en": "Tracker Boots",
+   "opis": "zbroja puli Lv 1-10 (D-142, D-182): zestaw tropiciel, bryły na kota z src/shared/StrojeKota.luau — zestaw Rare (D-285)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 335,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 5
+   },
+   "krok": {
+    "Dexterity": 1
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "tropiciel",
+   "czesci": [],
+   "ikona": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
+   "pula": "Lv 1-10",
+   "stroj_kota": "tropiciel_buty",
+   "ikona_roblox": "rbxassetid://94250604434680",
+   "rzadkosc": "rzadki"
   }
  ]
 }

@@ -248,6 +248,18 @@ def zbierz():
                     raise BladDanych("klasa %s: %s → %s — poziom, cena i statystyki mają rosnąć" % (klasa, a["id"],
                                                                                                  b["id"]))
     _mocniejsza_bron(przedmioty)
+    # D-285 (Karol 16.12.2026, pytanie 229 b): bronie i tarcze setów Rare (po jednym na klasę w krainie) — rzadkość
+    # „rzadki” w katalogu; kuźnia daje je przy rzucie Rare, okna pokazują ramkę Rare (rzadkie_sety.py)
+    from swiat.postacie import rzadkie_sety as RS
+    znalezione = set()
+    for p in przedmioty:
+        if RS.rzadka_bron(p["id"]):
+            if p.get("rzadkosc") not in (None, "zwykly"):
+                raise BladDanych("%s: Rare tylko z broni zwykłej (rzadkie_sety.py)" % p["id"])
+            p["rzadkosc"] = RS.RZADKOSC
+            znalezione.add(p["id"])
+    if znalezione != RS.BRONIE:
+        raise BladDanych("rzadkie_sety.BRONIE: brak w katalogu %s" % sorted(RS.BRONIE - znalezione))
     return {"opis": "Bronie Maga, Zwiadowcy i Wojownika (pula Lv 1-10, bronie setów Bagna i Dżungli i ich legendy) "
                     "jako przedmioty gry — drugi katalog obok "
                     "sklep_przedmioty.json, te same pola wpisu. WYGENEROWANE przez swiat/postacie/bronie_klas_sklep.py "

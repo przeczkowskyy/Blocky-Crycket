@@ -450,7 +450,7 @@ function L.pula(D, klasa, slot, kraina)
 	return if P then kopia(P) else {}
 end
 
-local STOPIEN_KOLEJ = { zwykly = 1, epicki = 2, legendary = 3, unique = 4 }
+local STOPIEN_KOLEJ = { zwykly = 1, rzadki = 2, epicki = 3, legendary = 4, unique = 5 } -- D-285: + rzadki (Rare)
 
 -- szczeble puli p dla grupy stopni (D-283; nil = wszystkie): przedmioty od najsłabszego (poziom, stopień, kolejność
 -- w puli); ten sam poziom i stopień = jeden szczebel (wybór losowy). Sortowanie przez wstawianie (luau_mini bez table.sort).

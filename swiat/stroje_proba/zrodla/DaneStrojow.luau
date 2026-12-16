@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót cde6e9ebc12d.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót b083376ed854.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "cde6e9ebc12d"
+D.skrot = "b083376ed854"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -634,6 +634,11 @@ D.klasy["zwiadowca"] = {
 				"zwiad_pas_klusownika",
 				"zwiad_plaszcz_z_mchu",
 				"zwiad_rekawice_z_pajeczyny",
+				"tropiciel_buty",
+				"tropiciel_kaftan",
+				"tropiciel_kaptur",
+				"tropiciel_karwasze",
+				"tropiciel_pas",
 			},
 		},
 	},
@@ -897,6 +902,11 @@ D.klasy["mag"] = {
 				"mag_pas_alchemika",
 				"mag_rekawice_alchemika",
 				"mag_turban_z_recznika",
+				"uczen_kapelusz",
+				"uczen_rekawiczki",
+				"uczen_szarfa",
+				"uczen_szata",
+				"uczen_trzewiki",
 			},
 		},
 	},
@@ -3151,6 +3161,48 @@ D.przedmioty["zwiad_rekawice_z_pajeczyny"] = {
 	strojKota = "zwiad_rekawice_z_pajeczyny",
 }
 D.przedmioty["zwiad_rekawice_z_pajeczyny"].segmenty = {}
+D.przedmioty["tropiciel_buty"] = {
+	nazwa = "Tracker Boots",
+	slot = "Boots",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "tropiciel_buty",
+}
+D.przedmioty["tropiciel_buty"].segmenty = {}
+D.przedmioty["tropiciel_kaftan"] = {
+	nazwa = "Tracker Jerkin",
+	slot = "Chest",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "tropiciel_kaftan",
+}
+D.przedmioty["tropiciel_kaftan"].segmenty = {}
+D.przedmioty["tropiciel_kaptur"] = {
+	nazwa = "Tracker Hood",
+	slot = "Helmet",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "tropiciel_kaptur",
+}
+D.przedmioty["tropiciel_kaptur"].segmenty = {}
+D.przedmioty["tropiciel_karwasze"] = {
+	nazwa = "Tracker Bracers",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	strojKota = "tropiciel_karwasze",
+}
+D.przedmioty["tropiciel_karwasze"].segmenty = {}
+D.przedmioty["tropiciel_pas"] = { nazwa = "Spyglass Belt", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "zwiadowca" }, ukrywa = {}, strojKota = "tropiciel_pas" }
+D.przedmioty["tropiciel_pas"].segmenty = {}
 D.przedmioty["mag_kapcie_z_pomponem"] = {
 	nazwa = "Pom-Pom Slippers",
 	slot = "Boots",
@@ -3311,6 +3363,24 @@ D.przedmioty["mag_turban_z_recznika"] = {
 	strojKota = "mag_turban_z_recznika",
 }
 D.przedmioty["mag_turban_z_recznika"].segmenty = {}
+D.przedmioty["uczen_kapelusz"] = { nazwa = "Apprentice Hat", slot = "Helmet", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "uczen_kapelusz" }
+D.przedmioty["uczen_kapelusz"].segmenty = {}
+D.przedmioty["uczen_rekawiczki"] = {
+	nazwa = "Apprentice Gloves",
+	slot = "Gloves",
+	kategoria = "Armor",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	strojKota = "uczen_rekawiczki",
+}
+D.przedmioty["uczen_rekawiczki"].segmenty = {}
+D.przedmioty["uczen_szarfa"] = { nazwa = "Spellbook Sash", slot = "Belt", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "uczen_szarfa" }
+D.przedmioty["uczen_szarfa"].segmenty = {}
+D.przedmioty["uczen_szata"] = { nazwa = "Apprentice Robe", slot = "Chest", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "uczen_szata" }
+D.przedmioty["uczen_szata"].segmenty = {}
+D.przedmioty["uczen_trzewiki"] = { nazwa = "Star Buckle Shoes", slot = "Boots", kategoria = "Armor", cialo = "dowolne", klasy = { "mag" }, ukrywa = {}, strojKota = "uczen_trzewiki" }
+D.przedmioty["uczen_trzewiki"].segmenty = {}
 -- Przedmioty stopni (D-106) leżą w osobnych modułach obok (granica długości jednego modułu). Scalenie jest TUTAJ, więc
 -- każdy czytelnik dalej bierze jedno D. Moduł szukany obok tego modułu, a gdy go tam nie ma — w
 -- Workspace/<kontener>/Moduly. Gdy modułu stopnia nie ma wcale (np. test wczytujący sam ten plik), stopnia po prostu

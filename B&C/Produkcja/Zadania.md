@@ -8,7 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **Wdrożenie odpowiedzi Karola z 16.12 (D-285–D-289)** · agent: Karol · #wysoki #gra/bc
-  - kuźnia i przedmioty (D-285): poziomy zbroi jak setów broni; Rare na klasę w każdej krainie; zestawy Lasu do kuźni, startowe ukryte w Index; sakwa 1/2/4; koło ocen łagodniej do A;
+  - ~~kuźnia i przedmioty (D-285): poziomy zbroi jak setów broni; Rare na klasę w każdej krainie; zestawy Lasu do kuźni, startowe ukryte w Index; sakwa 1/2/4; koło ocen łagodniej do A~~ zrobione 16.12 (w Studio, gry nie publikowaliśmy) — [[Kuźnia — składnik wybiera przedmiot (D-283)]], sekcja „Sety Rare i poziomy zbroi”; Play: kuźnia 14/14, stroje bez błędów, kowal 2 błędy przez walkę w Studio (praca nad walką w toku);
   - nowe sety: Las 3 epickie i 3 legendarne (zbroja i broń na klasę), Dżungla 2 epickie zbroje — najpierw jeden set do akceptacji;
   - pety (D-286): premie 5/20/35/50 %, łączenie w gwiazdki, dochód poza grą (4 h, drzewko 10 h), karty ×2/×3 na telefonie;
   - walka (D-287): auto-walka (drzewko po Strażniku + przepustka), statystyki pod kartą życia i wróg ±10 %, „GINGER”, podpowiedź teleportu;
