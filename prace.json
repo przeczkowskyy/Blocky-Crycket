@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T14:14:16+01:00",
+ "aktualizacja": "2026-12-16T14:15:26+01:00",
  "prace": [
   {
    "id": "d291-predkosc-zapis",
@@ -15,6 +15,23 @@
     "src/server/AutoWalka.server.luau",
     "swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau",
     "studio:TestWalki2"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "sety-las-epickie",
+   "tytul": "Sety epickie Lasu: zbroje i bronie 3D",
+   "stan": "w_toku",
+   "start": "2026-12-16T14:15:26+01:00",
+   "koniec_szacowany": "2026-12-16T17:15:26+01:00",
+   "aktualizacja": "2026-12-16T14:15:26+01:00",
+   "obszary": [
+    "model:las_epik_troll",
+    "model:las_epik_wilk",
+    "model:las_epik_szlam",
+    "swiat/postacie/zbroje_gladkie_las_epickie.py",
+    "swiat/postacie/bronie_gladkie_las_epickie.py"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
