@@ -28,6 +28,7 @@ buduje generator Karola (`swiat/miasteczko_bazar/`), więc budowa należy do jeg
 2. Gracz podchodzi i przytrzymuje E.
 3. Kamera kinowa najeżdża na bramę; pojawia się klucz, wchodzi w kłódkę i przekręca się; kłódka spada.
 4. Wrota otwierają się animacją; kamera wraca do gracza.
+   - Od 16.12.2026 (Karol po grze, D-292: „Animacja kłódki do poprawy. Powinna znikać”): po otwarciu łańcuchy, kłódka i klucz nie zostają na ziemi — w 0,9 s kurczą się, zapadają i rozpływają w obłoczkach kurzu.
 5. Brama zostaje otwarta na stałe dla tego gracza (zapis w profilu).
 
 ## 3. Przejście do lasu bez teleportu

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 wieczór · Claude Code u Karola (D-292, świat przy wejściu do Lasu)
+- **Karol (uwagi po grze):** „Animacja kłodki do poprawy. Powinna znikać albo coś.”, „Krzaki spod drzwi do usunięcia.”, „Animacja karmery przez biom w 100% do zmiany. Nie jest smooth i jest szarpana.”, „Rzeczy lewitują w powietrzu po wejściu do krainy - drewa”, „Przestrzeń między miastem a lasem powinna być zakryta, w jakiś sposób.”
+- **W Studio (gry nie publikowaliśmy):** po otwarciu bramy łańcuchy, kłódka i klucz kurczą się i rozpływają w kurzu (`swiat/brama_klodka`, skrót danych 59285d9a5312); spod wrót Bramy Leśnej usunięte dwie kule krzaków i trzy płytki bruku; przelot kamery 8,2 s zamiast 11,2 s — stała prędkość bez zwolnień nad zagrodami, łagodny rozbieg i hamowanie, płynny dolot spod bramy, pominięcie stuknięciem, klikiem albo Spacją od 1 s (`swiat/cutscenka_biomu`, `Pomijanie = true`); 16 wiszących klatek lampionów („drewno”) usuniętych z wejścia do Lasu, krzak kulis osadzony, `swiat/biomy/styl_candy.py` usuwa odtąd klatkę razem z latarnią; nowy kontener `Workspace/StykMiastoLas` (pakiet `swiat/styk_miasto_las`, 423 części) zakrywa pas między żywopłotem miasta a ścianą lasu: trawa w jednym kolorze, piaskowa ścieżka, kępy, drzewa, skały, drzewa-korki na końcach.
+- **Sprawdzone:** testy bramy 26 OK, cutscenki 40 OK, Luau 4 pliki OK, kontrola krótkich map bez nowych błędów (stary komunikat „nieaktualny” był już wcześniej); podgląd styku z Blendera.
+- **Notatki:** [[Biom Las]] (sekcja „Wejście do lasu po grze Karola”), [[Miasteczko — większy plac i Brama Leśna z kłódką (propozycja)]] (punkt 4), [[Zadania]].
+
 ## 2026-12-16 wieczór · Claude Code u Pawła (propozycja: sety, biżuteria i Unique Pustyni)
 - **Paweł (czat):** „zaproponuj sety przedmiotów dla pustyni dla 3 klas z takim rozłożeniem jak dla poprzednich, biżuterię na ten biom, po jednym dodatkowym Unique dla każdej klasy”.
 - **Propozycja (nic nie zbudowane):** 15 setów Pustyni (na klasę 2 Common, Rare, Epic, Legendary; Lv 31/33/35/38/40) z tarczami Wojownika, 11 sztuk biżuterii Pustyni (4C/3R/2E/1L/1U), 3 nowe Unique bez krainy (Samuraj Kwitnącej Wiśni, Strzelec Feniksa, Wielki Kotdini).
