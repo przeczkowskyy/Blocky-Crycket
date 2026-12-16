@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T14:57:33+01:00",
+ "aktualizacja": "2026-12-16T14:58:58+01:00",
  "prace": [
   {
    "id": "sety-dzungla-epickie",
@@ -41,9 +41,10 @@
    "id": "sety-las-legendy",
    "tytul": "Sety legendarne Lasu: Jelen i Zoladz (zbroje i bronie 3D)",
    "stan": "w_toku",
+   "etap": "zbroje i bronie zbudowane, poprawki po planszach, ikony wgrane",
    "start": "2026-12-16T14:13:36+01:00",
-   "koniec_szacowany": "2026-12-16T17:13:36+01:00",
-   "aktualizacja": "2026-12-16T14:13:36+01:00",
+   "koniec_szacowany": "2026-12-16T17:15:00+01:00",
+   "aktualizacja": "2026-12-16T14:58:58+01:00",
    "obszary": [
     "model:las_legenda_jelen",
     "model:las_legenda_zoladz",
