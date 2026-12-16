@@ -50,7 +50,8 @@ Cztery arkusze w stylu Glossy Ink, ikony pod model kota (twarz odsłonięta, mie
 ## Pilot 3D (16.12.2026)
 - Metoda gładka ze skilla `modele-z-ikon`: zbroja `swiat/postacie/zbroje_gladkie_las_legendy.py`, miecz `swiat/postacie/bronie_gladkie_las_legendy.py` (nie zmienia modułów legend Bagna i Dżungli, tylko dopisuje się do ich list).
 - Świeci zieleń szmaragdu `5CFFA8`: runa na czole, serce na piersi, szmaragdy na kłykciach, żołądź przy pasie, szmaragdy jelca i głowicy; efekty legendy: puls i aura (zbroja), smuga, aura i krytyk (miecz).
-- Plansza i wyniki kontroli: raport w panelu. Katalog pilota w osobnych plikach (`swiat/postacie/zbroje_gladkie_las_sklep.json`, `swiat/postacie/bronie_las_legendy_sklep.json`) — do puli kuźni dopiero po zmianach D-285 w kuźni.
+- Plansza i wyniki kontroli: raport w panelu. Katalog pilota w osobnych plikach (`swiat/postacie/zbroje_gladkie_las_sklep.json`, `swiat/postacie/bronie_las_legendy_sklep.json`), w puli kuźni Lasu jako Legendary (od 16.12, po zmianach D-285).
+- W Studio (bez publikacji): zbroja w `ReplicatedStorage/ZbrojeKota`, miecz w `ReplicatedStorage/BronieKlas`, ikony w `Shared.IkonyPrzedmiotow`. Do zrobienia przy serii: kafelki zestawów w oknie Index (`ZbrojeGladkieIndeks`).
 
 ## Do decyzji
 - Akceptacja pilota (wygląd, nazwy, liczby) — potem reszta serii: 2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli.

@@ -1,0 +1,22 @@
+{
+ "id": "r-20261216-112132-3b09",
+ "tytul": "Nowe sety Lasu (D-285): pilot Strażnik Gaju — zbroja i miecz do akceptacji",
+ "opis_md": "**Nowe sety Lasu i Dżungli (D-285) — pilot do akceptacji: Strażnik Gaju (legenda Wojownika z Lasu)**\n\nKarol 16.12: „w lesie też jest jeden set legendarny, epicki itd.” — brakowało 8 setów. Zrobione:\n\n- **Projekt 8 setów** (nazwy PL i EN, motywy z potworów Lasu, poziomy, liczby): notatka „Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja)”.\n  - Las, epickie (Lv 8): Zbroja Leśnego Trolla, Strój Cierniowego Wilka, Szaty Leśnego Szlamu.\n  - Las, legendy (Lv 10): **Pancerz Strażnika Gaju**, Strój Świetlistego Jelenia, Insygnia Złotego Żołędzia.\n  - Dżungla, epickie zbroje (Lv 28): Strażnik Słońca, Złoty Jaguar.\n- **Ikony wszystkich 8 setów** — 4 arkusze z Higgsfield, 8 kredytów.\n- **Pilot 3D: Strażnik Gaju** — zbroja z 5 części (hełm z porożem i liśćmi, drewniany pancerz ze szmaragdowym sercem, rękawice z kory, pas z żołędziem, buty z liśćmi) i miecz Ostrze Serca Gaju (klinga z pnączem, jelec z korzeni, szmaragdy). Świecą szmaragdy (zieleń 5CFFA8), efekty legendy: puls i aura, przy mieczu smuga i krytyk.\n- **Kontrola:** zbroja na 7 rasach bez przenikania w spoczynku (ruch jak w innych legendach); miecz w łapie Kota-Wojownika czysty w chodzie, spoczynku i ataku (najmniej +0,08 studa).\n- **Liczby (robocze):** legenda Lasu słabsza niż legenda Bagna — hełm ARM 3 CON 3, pancerz ARM 5, rękawice STR 4, pas CON 3, buty DEX 4, miecz DMG 20 STR 3.\n- Przedmioty są w osobnym katalogu, jeszcze nie w puli kuźni — wejdą razem ze zmianami kuźni z D-285.\n\nNa planszy: u góry zbroja (ikony | modele | kot w zbroi: przód, bok, tył, atak, ork, elf, demon), na dole miecz (ikona | przód | 3/4 | kot w spoczynku | kot w ataku).\n\n**Pytanie:** czy pilot pasuje? Jeśli tak — robię resztę serii tym samym wzorem (2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-16T11:21:32+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Sety epickie i legendarne Lasu oraz epickie Dżungli (propozycja).md",
+   "etykieta": "Notatka setów"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Czy pilot pasuje? Jeśli tak — robię resztę serii tym wzorem (2 legendy i 3 sety epickie Lasu, 2 epickie zbroje Dżungli).",
+ "gra": "bc"
+}

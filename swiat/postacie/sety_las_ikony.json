@@ -1,0 +1,91 @@
+{
+  "obrazy": {
+    "las_legenda_straznik_helm": {
+      "plik": "assets/processed/ZbrojeIkony/las_legenda_straznik_helm.png",
+      "sha256": "c9d09c7361f086c071ad5e8e34ff45f0e3b544e7183ec6c2a23737bc05246193",
+      "operacja": "bdc85c94-268c-4423-bde5-4b4d4f7ea39b",
+      "operacja_sha256": "c9d09c7361f086c071ad5e8e34ff45f0e3b544e7183ec6c2a23737bc05246193",
+      "wgrano": "2026-12-16 11:18",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+      "decal": "123254768766718",
+      "moderacja_decal": "Approved",
+      "obraz": "78625218632655",
+      "wgrany_sha256": "c9d09c7361f086c071ad5e8e34ff45f0e3b544e7183ec6c2a23737bc05246193",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "las_legenda_straznik_klata": {
+      "plik": "assets/processed/ZbrojeIkony/las_legenda_straznik_klata.png",
+      "sha256": "1a5dd888d71d615303e9afbfc4dbffd7f301ff333a630be9241710c5d0e0583a",
+      "operacja": "a1095811-9491-45fe-b402-c1d47827f7fd",
+      "operacja_sha256": "1a5dd888d71d615303e9afbfc4dbffd7f301ff333a630be9241710c5d0e0583a",
+      "wgrano": "2026-12-16 11:18",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+      "decal": "76859014221353",
+      "moderacja_decal": "Approved",
+      "obraz": "100876678469172",
+      "wgrany_sha256": "1a5dd888d71d615303e9afbfc4dbffd7f301ff333a630be9241710c5d0e0583a",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "las_legenda_straznik_rekawice": {
+      "plik": "assets/processed/ZbrojeIkony/las_legenda_straznik_rekawice.png",
+      "sha256": "3d8be2fbcffa454f365d39363f4e7337f0a93d8aaa02049ea42a173052d32d84",
+      "operacja": "e7105728-6c4a-444d-941e-6fe9580181ee",
+      "operacja_sha256": "3d8be2fbcffa454f365d39363f4e7337f0a93d8aaa02049ea42a173052d32d84",
+      "wgrano": "2026-12-16 11:18",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+      "decal": "113522954087619",
+      "moderacja_decal": "Approved",
+      "obraz": "104246039254686",
+      "wgrany_sha256": "3d8be2fbcffa454f365d39363f4e7337f0a93d8aaa02049ea42a173052d32d84",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "las_legenda_straznik_pas": {
+      "plik": "assets/processed/ZbrojeIkony/las_legenda_straznik_pas.png",
+      "sha256": "02740b5b8f4af4792bf640d5dd826d700d21aa4cbf11943d44374a55ca6d2159",
+      "operacja": "9fe07012-d93f-4936-a754-fa35abbf19d9",
+      "operacja_sha256": "02740b5b8f4af4792bf640d5dd826d700d21aa4cbf11943d44374a55ca6d2159",
+      "wgrano": "2026-12-16 11:18",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+      "decal": "116383272385987",
+      "moderacja_decal": "Approved",
+      "obraz": "137774836443456",
+      "wgrany_sha256": "02740b5b8f4af4792bf640d5dd826d700d21aa4cbf11943d44374a55ca6d2159",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "las_legenda_straznik_buty": {
+      "plik": "assets/processed/ZbrojeIkony/las_legenda_straznik_buty.png",
+      "sha256": "cdb21be233d59989c617d006da47fc69d35f412631843deada45fe9bccbe57c0",
+      "operacja": "ad7695a4-729b-4bfa-b04a-2e7d36acf5ed",
+      "operacja_sha256": "cdb21be233d59989c617d006da47fc69d35f412631843deada45fe9bccbe57c0",
+      "wgrano": "2026-12-16 11:18",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+      "decal": "70729309061912",
+      "moderacja_decal": "Approved",
+      "obraz": "129540080502670",
+      "wgrany_sha256": "cdb21be233d59989c617d006da47fc69d35f412631843deada45fe9bccbe57c0",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "las_legenda_straznik": {
+      "plik": "assets/processed/BronieEfektyIkony/las_legenda_straznik.png",
+      "sha256": "f24f73943735ddeb277dfa33bb947b1579425b6522e36384ad5b6d649c77760b",
+      "operacja": "9264d4ec-7761-45cc-820e-4ba08e695059",
+      "operacja_sha256": "f24f73943735ddeb277dfa33bb947b1579425b6522e36384ad5b6d649c77760b",
+      "wgrano": "2026-12-16 11:18",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+      "decal": "131407383039639",
+      "moderacja_decal": "Approved",
+      "obraz": "107792845945467",
+      "wgrany_sha256": "f24f73943735ddeb277dfa33bb947b1579425b6522e36384ad5b6d649c77760b",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "Ikona przedmiotu setu Lasu (D-285) do okien gry",
+  "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

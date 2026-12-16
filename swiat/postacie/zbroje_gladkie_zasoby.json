@@ -3109,5 +3109,55 @@
     "asset": "75734862033371",
     "moderacja": "Approved",
     "use": true
+  },
+  "las_legenda_straznik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_helm.glb",
+    "sha256": "2a4cfbe248d77d123f94b5f96d0db859a1392c340fa65cebe01096c95d108327",
+    "czas": "2026-12-16 11:18",
+    "operacja": "62d33451-4f65-4167-8748-e40bbaecb843",
+    "asset": "106288556940011",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_straznik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_klata.glb",
+    "sha256": "11906c90a19963c7b6983236cd4f7620812dcbef74399873f43e5586114d46a5",
+    "czas": "2026-12-16 11:18",
+    "operacja": "7394f4eb-666c-4963-bd4f-c3382970759f",
+    "asset": "122064671124270",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_straznik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_rekawice.glb",
+    "sha256": "58b03b025a8d26f0096ac146efa9f297929b8f8f8458eccda4e9edba30fb8b35",
+    "czas": "2026-12-16 11:18",
+    "operacja": "0195741e-a5bf-49f7-8eaf-95cf63ae048f",
+    "asset": "71972143351788",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_straznik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_pas.glb",
+    "sha256": "d85358f533a64cbf61dff7533622bb4ccffe5d8801d18eb94a3fac25aaefc0dd",
+    "czas": "2026-12-16 11:19",
+    "operacja": "bcf3ce98-37fd-4b2d-b764-7ce5530ed0ca",
+    "asset": "88752230012538",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "las_legenda_straznik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/las_legenda_straznik_buty.glb",
+    "sha256": "585a4ebbf4312f239fc41eff14b6f8d31ca142d5c7d0174ad38dd47ab7de1834",
+    "czas": "2026-12-16 11:19",
+    "operacja": "908c2fd3-c108-4d5a-bdd2-23c808f49150",
+    "asset": "74375696516773",
+    "moderacja": "Approved",
+    "use": true
   }
 }

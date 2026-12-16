@@ -87,17 +87,20 @@ def main():
     # zbroi (nazwa setu z katalogu broni → id zestawu z katalogów zbroi gładkich) — okno Index rysuje je w kafelkach
     # tego zestawu. Bronie i tarcze Unique (bronie_unique_sklep.json) dochodzą z zestawem swojego stroju.
     zestaw_setu = {}
-    for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json"):
+    # 16.12.2026 (D-285, agent Karola): sety epickie i legendarne Lasu — osobne katalogi swiat/postacie/sety_las_sklep.py
+    for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
+                 "zbroje_gladkie_las_sklep.json"):
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             for z in json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]:
                 if z.get("set") and z.get("zestaw"):
                     zestaw_setu[(z["klasa"], z["set"])] = z["zestaw"]
-    sciezka = ROOT / "swiat/postacie/bronie_unique_sklep.json"
-    if sciezka.exists():
-        znane = {x["id"] for x in pula}
-        pula += [dict(x, stopien=x.get("stopien") or "") for x in
-                 json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"] if x["id"] not in znane]
+    for plik in ("bronie_unique_sklep.json", "bronie_las_legendy_sklep.json"):   # + bronie setów Lasu (D-285, 16.12)
+        sciezka = ROOT / "swiat/postacie" / plik
+        if sciezka.exists():
+            znane = {x["id"] for x in pula}
+            pula += [dict(x, stopien=x.get("stopien") or "") for x in
+                     json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"] if x["id"] not in znane]
     for x in pula:
         klasy = x.get("klasy") or [x["klasa"]]
         zestaw = zestaw_setu.get((x["klasa"], x.get("set"))) if x["slot"] in ("Weapon", "OffHand") else None
@@ -114,7 +117,8 @@ def main():
     # legendy i Unique (katalogi swiat/postacie/zbroje_gladkie_sklep.py). Znacznik gladka = true: okno Index rysuje
     # je zestawami z Shared.ZbrojeGladkieIndeks, a w starej liście według stopni je pomija; tu są dla podpowiedzi.
     gladkie = []
-    for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json"):
+    for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
+                 "zbroje_gladkie_las_sklep.json"):
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             gladkie += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]

@@ -3052,5 +3052,29 @@
         0
       ]
     }
+  },
+  "las_legenda_straznik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/las_legenda_straznik.glb",
+    "sha256": "56476b0e99847c8affda114bf6b6ef10663ae755bd56125e288e4d80c95af4c9",
+    "czas": "2026-12-16 11:20",
+    "operacja": "286e764e-79db-4694-ae0b-3f594fec9600",
+    "asset": "71591343127604",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/las_legenda_straznik",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.009,
+        -0.9735,
+        0.0005
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }

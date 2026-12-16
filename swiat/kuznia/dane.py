@@ -100,10 +100,12 @@ STOPNIE = {None: "zwykly", "zwykly": "zwykly", "common": "zwykly", "rzadki": "rz
 POSTACIE = os.path.join(REPO, "swiat", "postacie")
 KATALOGI_STOPNI = ["bronie_klas_sklep.json", "zestawy_sklep.json", "pula_wojownika_sklep.json"]
 KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json",
-                        "zbroje_gladkie_unique_sklep.json"]
+                        "zbroje_gladkie_unique_sklep.json",
+                        "zbroje_gladkie_las_sklep.json"]   # D-285 (16.12): sety epickie i legendarne Lasu (sety_las_sklep.py)
 # Paweł 15.12.2026 („nie widzę unique broni, a są”): bronie i tarcza Unique w puli kuźni na zasadach D-230
 # (tylko przy rzucie Unique, w każdej krainie) — kowal nadal ich nie czyta
-KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json"]
+KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json",
+                        "bronie_las_legendy_sklep.json"]   # D-285 (16.12): bronie setów Lasu, stopień „las” (sety_las_sklep.py)
 
 
 def _przedmioty_katalogu(nazwa):

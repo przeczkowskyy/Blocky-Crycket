@@ -370,4 +370,11 @@ return {
 	unique_arcykot = "rbxassetid://121232220554907", -- Black Hole Staff
 	unique_ninja = "rbxassetid://102873605806687", -- New Moon Bow
 	unique_smok = "rbxassetid://79951565305596", -- Thunder Sword
+	-- 16.12.2026 (D-285, agent Karola): pilot setu legendarnego Lasu „Strażnik Gaju” — rejestr swiat/postacie/sety_las_ikony.json
+	las_legenda_straznik = "rbxassetid://107792845945467", -- Heartwood Blade
+	las_legenda_straznik_buty = "rbxassetid://129540080502670", -- Grove Guardian Boots
+	las_legenda_straznik_helm = "rbxassetid://78625218632655", -- Grove Guardian Helm
+	las_legenda_straznik_klata = "rbxassetid://100876678469172", -- Grove Guardian Plate
+	las_legenda_straznik_pas = "rbxassetid://137774836443456", -- Grove Guardian Belt
+	las_legenda_straznik_rekawice = "rbxassetid://104246039254686", -- Grove Guardian Gauntlets
 }

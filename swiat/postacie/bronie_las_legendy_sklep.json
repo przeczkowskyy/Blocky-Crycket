@@ -1,0 +1,148 @@
+{
+ "status": "propozycja",
+ "wersja": 1,
+ "zrodlo": "D-285 (Karol 16.12.2026)",
+ "uwaga": "WYGENEROWANE przez swiat/postacie/sety_las_sklep.py — nie edytować ręcznie. Poza pulą kuźni, dopóki kuźnia nie dostanie stopnia Lasu (swiat/kuznia/dane.py). LICZBY ROBOCZE.",
+ "opis": "Bronie setów epickich i legendarnych Lasu (format bronie_klas_sklep.json).",
+ "kontener": "ReplicatedStorage/BronieKlas",
+ "przedmioty": [
+  {
+   "id": "las_legenda_straznik",
+   "nazwa": "Ostrze Serca Gaju",
+   "nazwa_en": "Heartwood Blade",
+   "opis": "broń setu Strażnik Gaju (legenda Lasu, D-285): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 10,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 20,
+    "Strength": 3
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/las_legenda_straznik_ikona.png",
+   "pula": "Las, Lv 1-10",
+   "akcesorium": "las_legenda_straznik",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://107792845945467",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -75.0,
+     -90.0,
+     90.0
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Strażnik Gaju",
+   "set_en": "Grove Guardian",
+   "kraina": "las",
+   "efekty": {
+    "id": "las_legenda_straznik",
+    "nazwa": "Ostrze Serca Gaju",
+    "set": "Strażnik Gaju",
+    "klasa": "wojownik",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "5CFFA8",
+    "kolor_efektu2": "C8FFE0",
+    "efekty": "aura,puls,smuga,krytyk",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0093,
+       1.2159,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek klingi; wybuch krytyka (liście)"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0093,
+       0.3594,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "szmaragd jelca: świetliste drobinki (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.0093,
+       0.4626,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dół smugi: nad jelcem"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.0093,
+       2.2024,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "góra smugi: sztych"
+     }
+    },
+    "czesci": {
+     "Swiec_Szmaragd": {
+      "neon": "5CFFA8",
+      "puls": 0.8
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.55,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  }
+ ]
+}
