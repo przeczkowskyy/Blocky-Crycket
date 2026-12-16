@@ -39,7 +39,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
 - **Jak powstała:** bez nowej generacji — ikony `assets/processed/SklepRobux/ShopIcon*.png` z 30.11, części okna z arkusza drzewka; skrypt w `scratchpad` sesji (`sklep_candy_makieta.py`).
 
 ## Do ustalenia
-- **Co naprawdę sprzedajemy** i za ile (D-036, D-086) — produkty na makiecie to atrapy; pakiet startowy nie może przeskakiwać Strażnika Lasu (uwaga przy D-202).
+- **Co naprawdę sprzedajemy** i za ile (D-036, D-086) — produkty na makiecie to atrapy; pakiet startowy nie może przeskakiwać Strażnika Lasu (uwaga przy D-202). Propozycja listy i cen w trzech wariantach (D-288, 16.12): [[Sklep za Robuxy — lista i ceny (propozycja)]], wybór w pytaniu 236.
 - **Miejsce wagonu:** plac pod wózek jest w repozytorium od 30.11 (agent Karola: wolne 14 × 10 st, współrzędne `plac_handlarza` w `swiat/miasteczko_bazar/znaczniki.json`) — wóz stoi od 5.12 (środek 958,5; −672,3, okienkiem do uliczki).
 - **Dźwięk „Pssst”:** z biblioteki Roblox albo wygenerowany (Paweł dopuścił oba).
 

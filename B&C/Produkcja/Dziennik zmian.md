@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 10:30 · Claude Code u Karola (D-288: lista i ceny sklepu za Robuxy — propozycja)
+- Zlecenie: D-288 (Karol 16.12, pytanie 217 wariant a) — agent rozpisuje listę produktów i cen, ludzie wybierają. Bez zmian w kodzie i bez produktów w Roblox.
+- Nowa notatka [[Sklep za Robuxy — lista i ceny (propozycja)]]: 7 karnetów (STARTER, VIP, 2X EXP, AUTO PASS, 2X FISH, +2 PEN SLOTS, ULTIMATE) i 3 paczki Diamentów w trzech wariantach cen; polecany środkowy (zgodny z liczbami v5 Pawła z pytania 208).
+- Wobec atrap w oknie: bez 2X LUCK (D-283 — szanse rzadkości zmienia tylko drzewko) i bez jajka w MEGA PACK (D-015, D-086); Rybek nie sprzedajemy, a wymiany Diamenty → Rybki z D-038 nie wdrażać — wtedy jajka, kuźnia i koło nie są płatnymi losowaniami w rozumieniu Roblox.
+- Ryzyko zapisane w notatce: gra jest dziś krótsza od celu D-280, więc 2X EXP i ULTIMATE dopiero przy ok. 6 h albo z Pustynią.
+- Pytanie 236 (wybór wariantu). Odhaczony pod-punkt D-288 (część o sklepie) w zadaniu „Wdrożenie odpowiedzi Karola z 16.12”. Pliki: `B&C/Gra/Sklep za Robuxy — lista i ceny (propozycja).md`, `B&C/Produkcja/Pytania otwarte.md`, `B&C/Produkcja/Zadania.md`.
+
 ## 2026-12-16 ok. 9:45 · Claude Code u Karola (odpowiedzi Karola na listę pytań: D-285–D-289)
 - Karol na czacie: „Bierzemy wszystko to co polecasz, tylko w lesie też jest jeden set legendarny, epicki itd. Ilości setów legendarnych, epickich przez krainy się nie zmieniają…” oraz „Lecimy wszystko po kolei z listy”.
 - Nowe decyzje (zdecydował: Karol 2026-12-16): D-285 (sety w krainach, poziomy setów, Rare, sakwa, koło ocen, kuźnia), D-286 (pety: łączenie, dochód poza grą, premie, karty na telefonie), D-287 (auto-walka, statystyki w walce, „GINGER”, podpowiedź teleportu), D-288 (lista sklepu za Robuxy, zdanie króla o porwanej kotce), D-289 (rzeczy już w grze przyjęte).

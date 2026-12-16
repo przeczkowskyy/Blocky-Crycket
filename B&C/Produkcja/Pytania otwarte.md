@@ -2519,3 +2519,12 @@ Gra: bc
 Szczegóły: pomiar w Device Simulator, noc 16.12.2026 (`src/client/WyklucieCandy.luau` → `karta()`; zrzut w raporcie panelu „Telefon — noc”). Zdanie agenta (D-114): (a) — w tej chwili gracz patrzy na pety, a nazwa i rzadkość czytają się od razu; (b) wydłuża scenkę ×3 o kilka sekund przy każdym otwarciu. Zmienię zdanie, jeśli Paweł chce, żeby premia była widoczna od razu w scence — wtedy (b).
 **Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
 Rozstrzyga: D-286
+
+## 236. Karol, Paweł: sklep za Robuxy — który wariant cen?
+- Propozycja: [[Sklep za Robuxy — lista i ceny (propozycja)]] — 7 karnetów i 3 paczki Diamentów, bez losowań za Robuxy (D-015); Rybek nie sprzedajemy.
+- (a) ostrożny: bez 2X EXP i ULTIMATE, mniejsze paczki; (b) środkowy: STARTER 99, VIP 249, 2X EXP 299, AUTO PASS 249, 2X FISH 99, +2 PEN SLOTS 149, ULTIMATE 599, Diamenty 150 / 700 / 3 000 za 49 / 199 / 799 R$; (c) agresywny: wyższe ceny i paczka na całe drzewko.
+- Wobec atrap w oknie wypadają 2X LUCK (kłóci się z D-283) i jajko w MEGA PACK (D-015, D-086).
+Gra: bc
+
+Szczegóły: D-288 (pytanie 217, wariant a). Zdanie agenta (D-114): (b), ale 2X EXP i ULTIMATE wystawić dopiero, gdy gra trzyma ok. 6 h (D-280) albo wejdzie Pustynia — dziś testerzy przechodzą trzy krainy w ok. 1,5 h, a z 2X EXP i auto-walką byłaby to niecała godzina. Zmienię zdanie, jeśli testerzy z 2X EXP dalej grają po przejściu (drzewko, pety, Index). Nie wdrażać wymiany Diamenty → Rybki z D-038, bo zamieniłaby jajka, kuźnię i koło w płatne losowania (PolicyService). Wykonanie po wyborze: pliki Pawła `SklepRobuxDane.luau` i `SklepRobuxClient`, produkty w Creator Dashboard, zakupy na serwerze.
+**Odpowiedź:**
