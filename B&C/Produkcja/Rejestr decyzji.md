@@ -1889,3 +1889,49 @@ Gra: bc
 - **Pety:** piętnaście petów z jajek Lasu, Bagna i Dżungli w nowym wyglądzie wchodzi w miejsce starych ([[Pety leśnego jajka — arkusze obrotów (propozycja)]], [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]]).
 - **Popis po wykluciu:** epicki i legendarny pet po wyskoczeniu z jajka ląduje przed nim i robi swój popis z efektami.
 - **Robocze (agent):** zwykłe pety bez popisu robią w tym miejscu krótką psotę; popis epickich i legendarnych w spoczynku przy graczu (co 7–15 s) zostaje jak był.
+
+### D-285 Każda kraina ma tyle samo setów każdego stopnia; sety zwykłe na różnych poziomach; Rare na stałe
+✅ zatwierdzona · gra / przedmioty / kuźnia · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 9:40, odpowiedź na listę otwartych pytań („Bierzemy wszystko to co polecasz”) · zdecydował: Karol 2026-12-16
+Gra: bc
+- **Ta sama liczba setów na stopień w każdej krainie** (poprawka Karola do pytania 234): „w lesie też jest jeden set legendarny, epicki itd. Ilości setów legendarnych, epickich przez krainy się nie zmieniają. Możesz mieć legendarny przedmiot z lasu, ale nie będzie tak mocny jak na przykład legendarny z następnej krainy.” Stan 16.12: Bagno ma na klasę jeden set epicki i jeden legendarny (zbroja i broń); Las nie ma ani epickich, ani legendarnych; Dżungla ma trzy bronie epickie, ale jedną epicką zbroję. Do zrobienia: w Lesie 3 sety epickie i 3 legendarne (po jednym na klasę, zbroja i broń), w Dżungli 2 brakujące epickie zbroje. Siłę wyznacza poziom krainy, więc legenda z Lasu jest słabsza od legendy z Bagna.
+- **Sety zwykłe na różnych poziomach** (pytanie 234, wariant a): zbroja dostaje poziom setu broni o tej samej nazwie (Bagno 11 / 13 / 15, epickie 18; Dżungla 21 / 23 / 25, epickie 28). Dziś wszystkie zwykłe zbroje Bagna mają poziom 11, a Dżungli 21, więc składnik w kuźni nie zmieniał zbroi.
+- **Rare** (pytanie 229, wariant b, w zasadzie tej samej liczby — robocze, agent): po jednym secie Rare na klasę w każdej krainie. W Lesie zestawy Apprentice (Mag) i Tracker (Zwiadowca) plus jeden set Wojownika; w Bagnie i Dżungli najwyższy set zwykły każdej klasy.
+- **Zestawy Lasu do kuźni, startowe przedmioty ukryte w Index** (pytanie 228, wariant a).
+- **Sakwa biżuterii** (pytanie 231, wariant a): wagi krain 1 / 2 / 4 — najnowsza kraina wypada najczęściej.
+- **Koło ocen łagodniej do A** (pytanie 219, wariant b): S i SS zostają rzadkie. Liczby robocze: F 95, D 88, C 76, B 62, A 45, S 22, SS 12 % (zamiast 90 / 80 / 65 / 50 / 35 / 22 / 12 z D-270).
+- **Oceny statystyk na próbę** (pytanie 185, wariant a): zasady koła z D-247 dla testerów; szanse według D-270 z powyższą zmianą.
+- **Mały wsad w kuźni zostaje** (pytanie 233, wariant a): hamulcem jest cena wykucia w Rybkach, ustawiana przy optymalizacji D-280.
+- **Ikony przedmiotów zostają** (pytanie 191, wariant c).
+- **Uwaga agenta (D-114), zgoda:** legenda w pierwszej krainie to haczyk pierwszej sesji i powód kucia od pierwszej godziny. Koszt: 6 nowych setów Lasu i 2 zbroje Dżungli (modele, ikony, kilka godzin pracy agentów). Zmienię zdanie, jeśli w testach legenda z Lasu przyćmi zwykłe przedmioty Bagna — wtedy niższy mnożnik, nie usunięcie.
+
+### D-286 Pety: łączenie w gwiazdki, dochód poza grą, mocniejsze premie, prostsze karty ×2 i ×3 na telefonie
+✅ zatwierdzona · gra / pety / balans · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 9:40, odpowiedź na listę otwartych pytań („Bierzemy wszystko to co polecasz”) · zdecydował: Karol 2026-12-16
+Gra: bc
+- **Łączenie** (pytanie 207, wariant a): trzy takie same pety dają jednego z gwiazdką; dochód ×1,6, dwie gwiazdki ×2,4, trzy ×3,5.
+- **Dochód poza grą** (pytanie 207, wariant a): połowa stawki zagrody, najwyżej 4 godziny; węzeł drzewka podnosi limit do 10 godzin. Czas liczony zegarem serwera.
+- **Premie do statystyk** (pytanie 230, wariant a): Common i Uncommon 5 %, Rare 20 %, Epic 35 %, Legendary 50 %; pet z dwiema statystykami dzieli premię na dwie. Zasada D-101 (zwykłe pety tylko mała premia) zostaje.
+- **Karty ×2 i ×3 na telefonie** (pytanie 235, wariant a): tylko nazwa i rzadkość, bez premii i „CHANCE” (premia w oknie petów).
+- **Wykonanie:** agent Karola, w plikach petów Pawła w porozumieniu (jak D-280); przed zmianą sprawdzić prace Pawła nad petami (D-284).
+
+### D-287 Walka: auto-walka z drzewka i przepustki, statystyki pod kartą życia, rudy kot „GINGER”, podpowiedź teleportu
+✅ zatwierdzona · gra / walka / poradnik · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 9:40, odpowiedź na listę otwartych pytań („Bierzemy wszystko to co polecasz”) · zdecydował: Karol 2026-12-16
+Gra: bc
+- **Auto-walka** (pytanie 209, wariant a): węzeł drzewka po pierwszym Strażniku (seria 20 walk) i płatna przepustka bez limitu serii. W auto-walce nie ma pomijania walk; seria staje po przegranej i przy pełnym plecaku składników; nigdy nie wchodzi na Strażnika; pierwsze 5 wygranych z każdym gatunkiem ręcznie.
+- **Statystyki w walce** (pytanie 214, wariant b): panele gracza i wroga schowane, otwierane dotknięciem karty życia; jeden rząd DMG / CRIT / DODGE widoczny zawsze. Wróg dostaje statystyki losowane ok. ±10 % wokół wartości swojego poziomu.
+- **Rasa rudego kota** (pytanie 187, wariant b): w walce i w wyborze rasy „GINGER” zamiast „HUMAN” (robocze: GINGER, nie TABBY); identyfikator `Human` w zapisach graczy bez zmian.
+- **Teleport po Strażniku** (pytanie 222, wariant a): klejnot w gnieździe portalu zostaje; przy zablokowanym TELEPORT komunikat „Put the Forest Gem in the portal in town”, po wyjściu z Lasu strzałka do gniazda.
+
+### D-288 Sklep za Robuxy: agent rozpisuje listę i ceny; czarnoksiężnik w grze na razie jednym zdaniem króla
+✅ zatwierdzona · gra / monetyzacja / fabuła · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 9:40, odpowiedź na listę otwartych pytań („Bierzemy wszystko to co polecasz”) · zdecydował: Karol 2026-12-16
+Gra: bc
+- **Sklep za Robuxy** (pytanie 217, wariant a): agent rozpisuje propozycję listy produktów i cen w Robuxach pod obecną ekonomię; Karol i Paweł wybierają. Nic nie wgrywamy do Roblox przed wyborem.
+- **Fabuła** (pytanie 223, wariant a): odcinek serii idzie teraz; w grze na razie jedno zdanie King Acorna o porwanej kotce; pełny prolog (czarnoksiężnik, sala tronowa) później.
+
+### D-289 Przyjęte w obecnej postaci: scenki maga i kowala, krainy Candy Sky, ruch kota z danych, wczytywanie grafik okien
+✅ zatwierdzona · gra / wygląd / technika · 2026-12-16 · źródło: Karol na czacie z agentem 16.12 ok. 9:40, odpowiedź na listę otwartych pytań („Bierzemy wszystko to co polecasz”) · zdecydował: Karol 2026-12-16
+Gra: bc
+- Zasada „wdrożone = przyjęte” (D-246): to, co już jest w grze, zostaje.
+- **Scenki maga i kowala w stylu Candy Sky** (pytanie 204): zostają, jak są w grze od 11.12.
+- **Las, Bagno i Dżungla w stylu Candy Sky** (pytanie 212): zostają; do sprawdzenia płynność na telefonie (zadanie w „Teraz”).
+- **Ruch kota z danych w skrypcie Pawła** (pytanie 210, wariant a): zostaje.
+- **Wczytywanie grafik okien** (pytanie 215, wariant a): zostaje.

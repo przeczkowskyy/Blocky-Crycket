@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 ok. 9:45 · Claude Code u Karola (odpowiedzi Karola na listę pytań: D-285–D-289)
+- Karol na czacie: „Bierzemy wszystko to co polecasz, tylko w lesie też jest jeden set legendarny, epicki itd. Ilości setów legendarnych, epickich przez krainy się nie zmieniają…” oraz „Lecimy wszystko po kolei z listy”.
+- Nowe decyzje (zdecydował: Karol 2026-12-16): D-285 (sety w krainach, poziomy setów, Rare, sakwa, koło ocen, kuźnia), D-286 (pety: łączenie, dochód poza grą, premie, karty na telefonie), D-287 (auto-walka, statystyki w walce, „GINGER”, podpowiedź teleportu), D-288 (lista sklepu za Robuxy, zdanie króla o porwanej kotce), D-289 (rzeczy już w grze przyjęte).
+- Odpowiedzi i `Rozstrzyga:` pod pytaniami 185, 187, 191, 204, 207, 209, 210, 212, 214, 215, 217, 219, 222, 223, 228, 229, 230, 231, 233, 234, 235. Otwartych zostaje 11 (bez rekomendacji agenta albo w gestii Pawła).
+- Sprawdzenie katalogów przy poprawce Karola: Las nie ma dziś setów epickich ani legendarnych; Dżungla ma jedną epicką zbroję na trzy epickie bronie; zwykłe zbroje Bagna mają wszystkie poziom 11, Dżungli 21.
+- Zadanie wdrożenia w [[Zadania]] („Wdrożenie odpowiedzi z 16.12”). Pliki: `B&C/Produkcja/Rejestr decyzji.md`, `B&C/Produkcja/Pytania otwarte.md`, `B&C/Produkcja/Zadania.md`.
+
 ## 2026-12-16 ok. 02:10 · Claude Code u Karola (noc: wydanie z 00:01, pełna regresja, próba stanu gracza)
 - Zlecenie Karola: „Tryb nocny. Robimy wszystko co możemy teraz zrobic - zrobmy najwiecej i wylaczmy kompa”.
 - **Wydanie o 00:01:** poradnik obowiązkowy (D-282), kuźnia według składników (D-283) i poprawki telefonu z wieczoru 15.12. Potwierdzone w historii miejsca: wersje 1406 i 1407 niosą znacznik wydania „2026-12-16 00:01”. Najnowsza wersja 1408 to autozapis po próbach.

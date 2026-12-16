@@ -7,6 +7,13 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **Wdrożenie odpowiedzi Karola z 16.12 (D-285–D-289)** · agent: Karol · #wysoki #gra/bc
+  - kuźnia i przedmioty (D-285): poziomy zbroi jak setów broni; Rare na klasę w każdej krainie; zestawy Lasu do kuźni, startowe ukryte w Index; sakwa 1/2/4; koło ocen łagodniej do A;
+  - nowe sety: Las 3 epickie i 3 legendarne (zbroja i broń na klasę), Dżungla 2 epickie zbroje — najpierw jeden set do akceptacji;
+  - pety (D-286): premie 5/20/35/50 %, łączenie w gwiazdki, dochód poza grą (4 h, drzewko 10 h), karty ×2/×3 na telefonie;
+  - walka (D-287): auto-walka (drzewko po Strażniku + przepustka), statystyki pod kartą życia i wróg ±10 %, „GINGER”, podpowiedź teleportu;
+  - D-288: propozycja listy i cen sklepu za Robuxy (do wyboru ludzi), zdanie King Acorna o porwanej kotce;
+  - cena wykucia w Rybkach dla małego wsadu — przy optymalizacji D-280 (pytanie 233).
 - [ ] **Próby po regresji z 16.12 (noc):** gra bez nowych błędów; trzy próby oblewały po zmianach z 15.12, dwie poprawione tej nocy · agent: Karol · #mały #gra/bc
   - stan gracza S04: łup pierwszej walki pojawia się w atrybutach po 3 s, w trakcie pokazu (HUD wtedy schowany, gracz tego nie widzi); sprawdzić, czy poradnik nie zgłasza „pokaz” przy starcie walki;
   - próba jajek (15 błędów, 11.12 było 17) sprawdza starą scenkę wyklucia — scenkę ma nową Paweł (`WyklucieCandy`), próba do przepisania z nim;

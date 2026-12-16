@@ -1973,7 +1973,8 @@ Szczegóły: liczby są w `swiat/kuznia/ustawienia.json`, sekcja `oceny` (zmiana
 Dopisek 10.12.2026 (agent Karola, [[Balans v5 — gra na ok. 8 godzin (propozycja)]]): na liczbach przedmiotów z balansu v5 mnożnik ×4 jest za duży — Common SSS wychodzi dwa razy mocniejszy od Legendary F i rzadkość przestaje się liczyć. Propozycja do wariantu (b): F ×1, D ×1,1, C ×1,2, B ×1,3, A ×1,45, S ×1,6, SS ×1,8, SSS ×2; rolka 15 / 75 / 180 Rybek. Szanse stopni bez zmian. Model: typowy gracz wydaje na oceny ok. 14% Rybek i dochodzi do S na najważniejszych częściach.
 Dopisek 10–11.12.2026 (agent Pawła, D-269): Paweł: „na razie to strasznie rygorystyczne […] jakoś to zbalansować dobrze” i „żeby F chociaż dawało to razy 1”. W grze od 11.12: mnożnik statystyk jak w propozycji Karola (F ×1, D ×1,1, C ×1,2, B ×1,3, A ×1,45, S ×1,6, SS ×1,8, SSS ×2); nowy mnożnik całego ciosu broni z oceny obrażeń (F ×1, D ×1,05, C ×1,1, B ×1,16, A ×1,23, S ×1,31, SS ×1,4, SSS ×1,5); rozrzut ciosu wykutej broni losowany ±3–35%; przy wykuciu F 18%, D 24%, C 23%, B 17%, A 10%, S 5,5%, SS 2%, SSS 0,5% (B albo lepiej: 35% zamiast 21%); szansa stopnia na kole 95 / 88 / 78 / 66 / 52 / 40 / 28% (od F do A 43%, do S 22%, do SSS 2,5%). Średnio nowy przedmiot ma statystyki ok. ×1,22 i cios broni ok. ×1,11 — do sprawdzenia w balansie v5 Karola. Liczby nadal do przyjęcia albo zmiany w tym pytaniu.
 Dopisek 11.12.2026 (agent Karola, rachunek po D-269 — [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział „Oceny z kuźni w rachunku”): długość gry bez zmian (368 minut zamiast 372). Ocena obrażeń waży ok. dziesięć razy więcej niż sama broń: broń z Lasu z oceną SSS bije mocniej niż legendarna z Dżungli, a jej rolka kosztuje 15 Rybek zamiast 75 — w modelu 11 z 18 graczy kręcących do SSS kończy Dżunglę ze starą bronią. Naprawia to etap 2 balansu po stronie Karola (premia broni pięć razy większa). Do rozważenia po Twojej stronie: cena rolki według krainy, w której gracz jest, a nie krainy przedmiotu.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-285
 
 ## 186. Jeden styl UI: które kroje pisma?
 - Kierunek jest wybrany: Candy Sky (D-249, Paweł 7.12). Zostaje wybór krojów pisma dla całej gry.
@@ -1994,7 +1995,8 @@ Rozstrzyga: D-254
 Gra: bc
 
 Szczegóły: zauważone w nocnej regresji 6.12. Napis składa `InterfejsWalki2` (tabela `RASY`), nazwa w wyborze rasy jest w `src/shared/RaceData.luau` i `src/gui/ClassSelect.model.json`. Zdanie agenta (D-114): (b) — jedna linijka w dwóch miejscach, a gracz nie zobaczy człowieka tam, gdzie jest kot; identyfikator `Human` w zapisach graczy zostaje bez zmian.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (b).
+Rozstrzyga: D-287
 
 ## 188. HUD w stylu Candy Sky: przyjąć podgląd?
 - Dwie wersje podglądu głównego ekranu; w grze nic się nie zmieniło.
@@ -2058,7 +2060,8 @@ Gra: bc
 Szczegóły: zdanie agenta (D-114) — B na start, bo rendery odstają najbardziej, a ikony 2D wystarczy lekko poprawić przy okazji. Przerysowana ikona musi zachować sylwetkę i barwy, bo modele 3D powstają z ikon. Nowe ikony wgrywamy do Roblox dopiero po „tak”.
 Dopisek 8.12: Paweł na razie nie decyduje — „to są te stare itemy, których chyba już w ogóle w grze nie ma; jeśli są, to najwyżej się zrobi kiedyś do nich ikonki”. Sprawdzone przez agenta: te przedmioty są w grze — siedzą w `src/shared/IndeksPrzedmioty.luau` (Index, sklep, ekwipunek; część ma `sprzedawany = true`), a ikony z `IkonyPrzedmiotow` biorą sklep, ekwipunek i karta podpowiedzi.
 **Sprostowanie agenta (8.12, wieczór): powyższe „są w grze” było błędne — rację miał Paweł.** Te ok. 80 przedmiotów z renderami 3D to dawny katalog, zdjęty z gry 5.12 (D-182, wpis Karola w [[Dziennik zmian]] z 5.12: „stare przedmioty zdjęte z gry”). Zostały tylko w plikach generowanych (`IndeksPrzedmioty.luau`, tabela zamienników kuźni) i w starych zapisach graczy, dopóki nie wejdzie zamiana dawnych egzemplarzy (pytanie 184). Obecne przedmioty mają już ikony 2D z arkuszy Pawła. Paweł po moim błędnym dopisku polecił zrobić do nich ikony 2D w Higgsfield („skoro te itemy rzeczywiście są”) — **nie wygenerowałem ich**, bo przesłanka była fałszywa, a kosztowałoby to ok. 6 kredytów na przedmioty, których gracz już nie dostanie. Zdanie agenta (D-114): C — zostawić; rendery znikną z ekwipunku razem z wdrożeniem zamiany z pytania 184. Na makietach ekwipunku użyłem starych renderów jako przykładów — w kolejnych makietach biorę obecne ikony 2D.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (c).
+Rozstrzyga: D-285
 
 ## 192. Drzewko skilli Candy Sky: która wersja kolorów?
 - Cztery wersje na planszy (raport `r-20261208-213029-3862`): 1 — umiejętności fioletowe, reszta niebieska; 2 — trzy kolory gałęzi (statystyki niebieskie, dochód zielony, umiejętności fioletowe); 3 — jak 2, ale ciemne wnętrze; 4 — białe kafle, kolor dopiero po zakupie.
@@ -2194,7 +2197,8 @@ Szczegóły: dotyczy też okna petów, które stoi na częściach wspólnych (`a
 Gra: bc
 
 Szczegóły: filmy obu scenek w raporcie `r-20261210-001602-850b` (`assets/makiety/enchant-candy/06_film.mp4`, `assets/makiety/kucie-candy/06_film.mp4`). Przebieg obu scenek się nie zmienia, zmienia się wygląd. Plansze `assets/makiety/enchant-candy/01_plansza_4_kadry.jpg` i `assets/makiety/kucie-candy/01_plansza_4_kadry.jpg`, raporty `r-20261209-235320-de08` i `r-20261210-000901-b417`. Obejrzenie na żywo w Edit: `python -B swiat/enchant_candy/pokaz.py graj` i `python -B swiat/kucie_candy/pokaz.py graj`.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — zostaje, jak jest w grze.
+Rozstrzyga: D-289
 
 ## 205. Ekran klasy: goły kot rasy czy kot w stroju klasy?
 - Paweł 10.12 (uwaga z czatu): na ekranie rasy pokazywały się inne koty niż na ekranie klasy i był dziwny przeskok. Poprawione: na obu ekranach stoi ten sam kot rasy, klasę odróżnia tylko broń.
@@ -2223,7 +2227,8 @@ Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 6. Zdanie agenta (D-114): (a) — łączenie daje sens kolejnym jajkom z tej samej krainy, a dochód poza grą to powód powrotu następnego dnia. Obie mechaniki nie są jeszcze w modelu. Łączenie wymaga zmian w oknie petów (plik Pawła). Miejsca w zagrodzie: dopisek pod pytaniem 127.
 Dopisek 10.12 wieczór (agent Karola): jajka zostają przy regule z decyzji o stałej cenie (pierwsze jajko po kilku minutach w krainie): Las 300, Bagno 750, Dżungla 1 700 (było 1 350 — gracz wchodzi tam teraz na ok. 25. poziomie). Ceny 1 500 i 4 000 dawałyby pierwsze jajko po kilkunastu minutach, więc to osobny wybór: (e) droższe jajka jak w propozycji, (f) zostaje reguła. Przy tanich jajkach nie podniosłem mnożników Bagna i Dżungli (zostają ×2,5 i ×4,5): pełna zagroda daje teraz 25–30% tego, co walki.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-286
 
 ## 208. Paweł: liczby balansu v5 w Twoich plikach?
 - Kuźnia (`swiat/kuznia/ustawienia.json`): wykucie 100 / 500 / 1 200 Rybek zamiast 100 / 250 / 450; Unique ×2,6 zamiast ×2; pierwsza legenda najpóźniej po 60 wykuciach.
@@ -2244,7 +2249,8 @@ Dopisek 11.12 (agent Karola): etap 2 jest w grze (Karol: „tak, leć dalej”; 
 Gra: bc
 
 Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 8. Zdanie agenta (D-114): (a). Gra na 8 godzin to ok. 800 walk — na telefonie bez auto-walki to za dużo klikania. Zmienię zdanie, jeśli testerzy z auto-walką przestaną zaglądać do miasta. Kod: pakiety krain i walki są Karola, węzeł drzewka i sklep Pawła.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-287
 
 ## 210. Paweł: klipy kota z danych w Twoim skrypcie?
 - Agent Karola dopisał ok. 33 wiersze w `src/client/KotRasySwiatClient.client.luau`: kot gracza w opublikowanej grze wreszcie się rusza (klipy z danych zamiast Animatora, który działa tylko w Studio).
@@ -2253,7 +2259,8 @@ Szczegóły: [[Balans v5 — gra na ok. 8 godzin (propozycja)]], rozdział 8. Zd
 Gra: bc
 
 Szczegóły: [[Pierwsza wersja — lista blokad wydania]], B4. Przy okazji serwer poza Studio usuwa foldery klatek animacji z `KotyRasSwiat` i `WyborKlasyModele` — 91 tys. obiektów mniej do pobrania na telefonie. Próba 6 z 6 (`tools/studio/klipy_kota_proba_play.py`). Zdanie agenta (D-114): (a) — wgrywanie zasobów czeka na nierozstrzygniętego właściciela (pytanie 31), a dane działają od razu. Zmienię zdanie, jeśli na telefonie ruch będzie szarpał.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-289
 
 ## 211. Drzewko: premia procentowa ginie w zaokrągleniu
 - Paweł 10.12: po ulepszeniu drzewka pod zdrowie miał to samo zdrowie.
@@ -2277,7 +2284,8 @@ Rozstrzyga: D-267
 Gra: bc
 
 Szczegóły: generator `swiat/las_jasny/generuj.py` (kopia odcinka x 1066–1282 z `swiat/las_pas/krotki/czesci.json`, kolory i reguła „auto” z `swiat/miasteczko_bazar/styl_jasny.json`, korony i krzaki na kule jak „na_kule” w miasteczku; 2413 części z mapy i 1131 detali: latarnie, chorągiewki, muchomory w kropki, kępy kwiatów, krzaki z owocami, donice, drogowskaz, kreski desek mostu i płotów, kora, poręcze, kamyki; `swiat/las_jasny/detale.py`). Po trzech rundach odcinek ma 4814 części (z mapy 2413) — szczegóły mniej więcej podwajają liczbę części; trzeba sprawdzić na telefonie, zanim pójdzie na całą krainę. Niesprawdzone: Play, telefon, obwódki w Play (podgląd leży poza kontenerami skryptu obrysu). Podgląd do usunięcia po decyzji: `python tools/studio_buduj.py swiat/las_jasny/czesci.json --usun`.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — zostaje, jak jest w grze.
+Rozstrzyga: D-289
 
 ## 213. Premie ras: liczby do zatwierdzenia
 - Paweł 10.12 chciał prawdziwych premii ras zamiast „MORE …” — są w grze (karta rasy: ikona statystyki, plus na zielono, minus na czerwono).
@@ -2297,8 +2305,8 @@ Gra: bc
 Szczegóły: ekran walki i silnik są Karola (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`, `src/server/Walka/`), więc decyzja o wdrożeniu i o losowaniu statystyk wrogów należy do rozmowy z nim. Zdanie agenta (D-114): pomysł dobry — gracz rozumie, czemu przegrał, i widzi, którą statystykę podnieść (to prowadzi do kuźni i drzewka). Ryzyko: na telefonie dwa panele zasłaniają ok. 1/3 ekranu podczas animacji, dlatego polecam (b) — schowane domyślnie, z jednym rzędem DMG / CRIT / DODGE widocznym zawsze. Losowanie wrogów: widełki ok. ±10% wokół wartości poziomu, żeby ten sam wróg nie był raz banalny, raz nie do pokonania; liczby po balansie Karola (pytania 206–209). Zmienię zdanie, jeśli próba na telefonie pokaże, że pełne panele nie przeszkadzają.
 Szczegóły makiety: generator `assets/makiety/candy-sky/kod/walka_staty_makieta.py`, ikony statystyk z okna ekwipunku, liczby przykładowe.
 Dopisek 10.12 (prośba Pawła, nie decyzja): panele widać tylko na starcie walki (ok. 3 s), potem chowają się za krawędzie ekranu i wysuwa je zakładka ze strzałką z szuflady questów (zaokrąglony bok przy karcie, płaski na zewnątrz) — makiety `44a_walka_start.jpg`, `44b_walka_schowane.jpg`, `44c_walka_panele.gif`. Tło walki: arena leśna Karola przemalowana na Candy Sky (kopia w Studio `ArenaLasJasnaPodglad`, generator `swiat/areny_jasne/generuj.py`; oryginał nietknięty) — Paweł chce, żeby agent Karola przestawił ekrany walki na ten styl. Troll: model Karola zostaje bez zmian — próba samego przemalowania (11.12) według Pawła „wygląda fatalnie”; zmiana stylu trolla tylko jako cały nowy model. Propozycja takiego modelu (Paweł 11.12: „możesz dać nowego trolla jako propozycję”): `assets/makiety/candy-sky/45_troll_candy_model.jpg`, generator `swiat/troll_candy_podglad/troll_candy.py` — te same kości i klipy co troll Karola, nowe zaokrąglone bryły, turkusowa skóra (odcina się od lasu), duże oczy, różowe grzybki. Zdanie agenta: kierunek dobry, ale do gry potrzebna gładsza wersja (kule są kanciaste, kończyny jak segmenty). Ikony czarów (np. Fireball) są malowane w ciemnej ramce i odstają od Candy Sky — do przerobienia jednym arkuszem.
-**Odpowiedź:**
-
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (b).
+Rozstrzyga: D-287
 
 ## 215. Paweł: wczytywanie grafik okien przebudowane na polecenie Karola
 - Karol 11.12 zlecił naprawę: przy pierwszym otwarciu okna grafiki doczytywały się 0,4–0,5 s, połowa obrazków spóźniona. Agent Karola przebudował `PreloadUI` — Twój skrypt, a redesign okien prowadzisz Ty (D-251).
@@ -2307,7 +2315,8 @@ Dopisek 10.12 (prośba Pawła, nie decyzja): panele widać tylko na starcie walk
 Gra: bc
 
 Szczegóły: przyczyny i pomiary we wpisie Dziennika z 11.12 (12:00). Skrypt sam łapie obrazki ustawiane z kodu (zmiana Image każdego obrazka GUI) i moduły `CandyKit`, `CandyWybor`, więc nowe okna nie wymagają dopisywania niczego. Dwie obserwacje dla Ciebie, bez zmian z mojej strony: (1) wymiana wykutego przedmiotu na inny wykuty to dwa zapytania do kuźni w odstępie 0,27 s — kot w świecie przebiera się wtedy dwa razy z rzędu; jedno zapytanie „załóż z podmianą” by to zamknęło; (2) w oknie drzewka pięć kafli pokazuje się 0,2 s po otwarciu także przy drugim otwarciu (wygląda na animację, nie na wczytywanie).
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-289
 
 ## 216. Biżuteria: szkatułki u maga, a łup Strażników?
 - Paweł 11.12 chce biżuterię (naszyjniki, pierścienie, talizmany) ze szkatułek u maga: 1/2/5/10 otwarć, widoczne szanse, scenka.
@@ -2329,7 +2338,8 @@ Rozstrzyga: D-281
 Gra: bc
 
 Szczegóły: punkt #10 w [[Playtest 2026-12-13 — uwagi Pawła]]. Granice z [[Rejestr decyzji]]: waluta za Robuxy dozwolona (Karol 13.11 przy D-021), losowania tylko za walutę z gry; jajka i szkatułki za Robux albo Diamenty to płatne losowanie (`PolicyService`, widoczne szanse — pytania 43 i 216). Zdanie agenta (D-114): (a) — konkretna lista z cenami szybciej da się ocenić niż pusta rozmowa; nic nie wgrywamy do Roblox przed decyzją.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-288
 
 ## 218. Karol: sekretny kamień i skrzynia za kamieniem powrotu?
 - Pomysł Pawła 13.12 (playtest): za kamieniem powrotu mały kamień; kto go obejdzie, widzi „???”, przytrzymanie E przenosi do sekretnego miejsca ze skrzynią z sekretnym przedmiotem.
@@ -2350,7 +2360,8 @@ Gra: bc
 
 Szczegóły: punkt #16b w [[Playtest 2026-12-13 — uwagi Pawła]]. D-270 (Karol 11.12) przyjął te liczby jako propozycję do strojenia w zadaniu balansu Karola (`swiat/kuznia/ustawienia.json`, sekcja `oceny`). Zdanie agenta (D-114): (b) — oceny do A to codzienny postęp i nie powinny frustrować, SS i SSS mają zostać trofeum; przy AUTO (#16a) ostre szanse bolą mniej, bo gracz nie klika każdej rolki. Zmienię zdanie, jeśli kalkulator balansu pokaże, że A→S kosztuje więcej niż dzień grania.
 - **Dopisek 14.12 — dla Karola przy optymalizacji (Paweł: „zostaw Karolowi przy optymalizacji”):** Paweł dopisał uwagę #35 — „droższe upgrady, ale więcej dają, żeby najmniej dawał za ulepszenie +1”. Symulacja agenta Pawła: dziś do S średnio 8,7 rzutu (ok. 3 walki w Lesie), część kliknięć pusta; główny powód „mało daje” to zaokrąglenie statystyki (w Lesie bazy 1–5, więc 3–4 z 5 stopni do S nie zmieniają liczby). Warianty: W2 — każde kliknięcie na pewno +1 stopień, 20% na +2, cena rosnąca z oceną (4, 4, 6, 6, 10, 16, 24 × dzisiejszy rzut) → ok. 8–10 walk do S, 4 kliknięcia zamiast 9; albo minimum +1 do liczby za każdy stopień (`LogikaKuzni.luau`, ryzyko: Common przegoni Rare). Liczby i warianty: punkty #35 i #16b w [[Playtest 2026-12-13 — uwagi Pawła]].
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (b).
+Rozstrzyga: D-285
 
 ## 220. Karol: leśny troll odradza się długo — celowo?
 - Paweł 13.12 (playtest): „długi respawn leśnego trolla, czy tak powinno być?”.
@@ -2378,7 +2389,8 @@ Rozstrzyga: D-272
 Gra: bc
 
 Szczegóły: `swiat/teleport_chmury/testy/proba_portalu.py` 8/8 (gem, baner „FOREST GEM! Bring it to the portal in town”, wskazówka do gniazda, „PORTAL UNLOCKED!”, teleport do Lasu). Paweł poszedł do Bagna pieszo i kroku nie zauważył — nowy gracz też może. Zdanie agenta: (a) z komunikatem przy kliknięciu TELEPORT („Put the Forest Gem in the portal in town”) i strzałką do gniazda po wyjściu z Lasu.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-287
 
 ## 223. Karol, Paweł: czarnoksiężnik i porwana kotka króla — także w grze?
 - Karol 14.12: odcinek 1 serii filmowej to porwanie kotki króla przez złego czarnoksiężnika-kocura i przegrana bohatera w jego sali tronowej (D-274). W grze tych postaci i tego miejsca nie ma.
@@ -2389,7 +2401,8 @@ Gra: bc
 
 Szczegóły: [[Seria z historią — Zamknięte bramy (propozycja)]] (sekcja o nowej wersji odcinka 1), [[Poradnik — pierwsze minuty gracza (propozycja)]]. Król w grze jest człowiekiem — osobno do ustalenia, czy tak zostaje.
 Karol 14.12.2026 na czacie z agentem: „Film teraz i na Main Sesji przy wprowadzaniu poradnika to będzie poruszane.” oraz „Król człowiek.” Film jest gotowy i czeka na akceptację w zakładce Marketing; część o grze zostaje otwarta do sesji głównej.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-288
 
 ## 224. Karol: szczęście (LUCK) kuźni — który wariant przy optymalizacji?
 - Paweł 14.12 (playtest #34): szanse są za trudne; decyzję zostawił Karolowi przy optymalizacji.
@@ -2434,6 +2447,8 @@ Szczegóły: [[Zakładka umiejętności w drzewku (propozycja)]], makieta `asset
 Gra: bc
 
 Szczegóły: porównanie z 15.12 (uwaga #39 w [[Playtest 2026-12-13 — uwagi Pawła]]): 283 przedmioty kuźni, ramki zgodne z Index. Index ukrywa już przedmioty „tylko start”, których gracz nie zdobył. Zdanie agenta: przedmiot widoczny w kolekcji i niemożliwy do zdobycia psuje kolekcjonowanie — gracz szuka go bez końca.
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-285
 
 ## 229. Paweł: które przedmioty mają mieć rzadkość Rare (niebieska ramka)?
 - W katalogach nie ma przedmiotów Rare: są zwykłe (199), epickie (27), legendarne (38) i Unique (19). Rare to dziś tylko wylosowana rzadkość wykutego egzemplarza (D-194).
@@ -2442,7 +2457,8 @@ Szczegóły: porównanie z 15.12 (uwaga #39 w [[Playtest 2026-12-13 — uwagi Pa
 Gra: bc
 
 Szczegóły: Paweł 15.12: „dalej rare itemy nie mają ramek”. Ramki kuźni i Index biorą rzadkość z pola `stopien` danych kuźni (`swiat/kuznia/dane.py`, katalogi `swiat/postacie/*_sklep.json`, pole `rzadkosc`). Zmiana (b) albo (c) to wpis w katalogach Karola i ponowne wygenerowanie danych kuźni; szanse rzutu (D-230) trzeba wtedy rozszerzyć o grupę Rare.
-
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (b).
+Rozstrzyga: D-285
 
 ## 230. Paweł: większe premie petów do statystyk?
 - Po poprawce z #28 premie petów działają, ale są ledwo widoczne: Common i Uncommon (+3%) to +1 punkt, czyli ok. +1–2% ciosu albo HP. Legendarny +20% STR daje ok. +7–11% ciosu.
@@ -2452,7 +2468,8 @@ Szczegóły: Paweł 15.12: „dalej rare itemy nie mają ramek”. Ramki kuźni 
 Gra: bc
 
 Szczegóły: liczby z silnika walki (wojownik, rozkład klasy; „z bronią” = broń +25), rozpisane w [[Playtest 2026-12-13 — uwagi Pawła]] #28. Przyrost ciosu przy +X% STR na 10. poziomie: 3% → +1,8% (z bronią +1,1%), 10% → +5,5% (+3,4%), 20% → +10,9% (+6,8%), 25% → +14,5% (+9,1%), 40% → +21,8% (+13,6%), 50% → +29,1% (+18,1%). HP przy +X% CON: 3% → +1,3%, 15% → +6,6%, 30% → +14,4%, 50% → +23,6%. Działa tylko jeden aktywny pet, a kopie się nie sumują (łączenie w gwiazdki to pytanie 207). Granica jednego źródła w stanie gracza to 100%, więc wszystkie warianty się w niej mieszczą. Liczby są w `swiat/pety_proba/ustawienia.json` (`skill.mod.procent`) i w strażniku `MALA_PREMIA_MAKS = 0.03` w `dane_petow.py`; po zmianie trzeba przegenerować `DanePetow.luau` (`zbuduj.py`). Zdanie agenta (D-114): (a). Pogoń za legendą to haczyk na kupowanie jajek, a różnica 5% → 50% widać od razu na karcie STR. Zwykłe pety zostają małe, zgodnie z D-101. Zmienię zdanie, jeśli kalkulator przejścia pokaże, że legenda +50% skraca grę o więcej niż ok. 10%. Wtedy (a) z legendą 35%.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-286
 
 ## 231. Paweł: jedna sakwa — nowsze krainy częściej w puli?
 - D-281 działa: pula rośnie z krainami, a cena sakwy to cena najwyższej krainy (120 / 300 / 550).
@@ -2461,7 +2478,8 @@ Szczegóły: liczby z silnika walki (wojownik, rozkład klasy; „z bronią” =
 Gra: bc
 
 Szczegóły: jedna liczba w `swiat/bizuteria/ustawienia.json` (`krainy.*.waga` albo sposób liczenia ceny). Zdanie agenta (D-114): (a) — gracz po nowej krainie ma czuć, że sakwa się poprawiła, a stare sztuki dalej wypadają. Zmienię zdanie, jeśli przy balansie D-280 sakwa okaże się za mocnym źródłem statystyk.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-285
 
 ## 232. Paweł, Karol: Pustynia przed wydaniem czy jako Update 1?
 - Plan czwartej krainy gotowy: [[Pustynia — plan krainy (propozycja)]] (strefy, 5 potworów z animacjami walki, łup, przedmioty, pety, struktury).
@@ -2480,7 +2498,8 @@ Szczegóły: Zdanie agenta (D-114): (a) — wydanie trzech krain (D-280, ok. 6 h
 Gra: bc
 
 Szczegóły: [[Kuźnia — składnik wybiera przedmiot (D-283)]], symulacja `swiat/kuznia/symulacja_d283.py`. Zdanie agenta (D-114): (a) — cena w Rybkach i tak czeka na optymalizację D-280, a mały wsad szybciej zużywa słabe składniki. Zmienię zdanie, jeśli testerzy kują tylko po 4 sztuki i Legendary tracą wartość — wtedy (b).
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-285
 
 ## 234. Karol, Paweł: zbroje Bagna i Dżungli — różne poziomy setów?
 - Trzy sety zbroi Bagna (i tak samo Dżungli) mają ten sam poziom, więc po D-283 składnik nie zmienia tam przedmiotu (set wypada losowo); różnica jest dopiero przy Epic.
@@ -2488,7 +2507,8 @@ Szczegóły: [[Kuźnia — składnik wybiera przedmiot (D-283)]], symulacja `swi
 Gra: bc
 
 Szczegóły: [[Kuźnia — składnik wybiera przedmiot (D-283)]]. Dotyczy danych setów Pawła (katalogi zbroi, premie setów). Zdanie agenta (D-114): (a) — prosta zmiana danych, a gracz widzi postęp w krainie także w zbroi. Zmienię zdanie, jeśli sety mają różnić się stylem, a nie siłą — wtedy (b).
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a) z poprawką: „w lesie też jest jeden set legendarny, epicki itd. Ilości setów legendarnych, epickich przez krainy się nie zmieniają. Możesz mieć legendarny przedmiot z lasu, ale nie będzie tak mocny jak na przykład legendarny z następnej krainy.”.
+Rozstrzyga: D-285
 
 ## 235. Paweł: karty petów ×2 i ×3 na telefonie za drobne?
 - Po wykluciu ×2 i ×3 karty petów mają na telefonie 8–11 pkt (Galaxy A06) i 10–13 pkt (iPhone 14). Za drobne są premia i pigułka „CHANCE”.
@@ -2497,4 +2517,5 @@ Szczegóły: [[Kuźnia — składnik wybiera przedmiot (D-283)]]. Dotyczy danych
 Gra: bc
 
 Szczegóły: pomiar w Device Simulator, noc 16.12.2026 (`src/client/WyklucieCandy.luau` → `karta()`; zrzut w raporcie panelu „Telefon — noc”). Zdanie agenta (D-114): (a) — w tej chwili gracz patrzy na pety, a nazwa i rzadkość czytają się od razu; (b) wydłuża scenkę ×3 o kilka sekund przy każdym otwarciu. Zmienię zdanie, jeśli Paweł chce, żeby premia była widoczna od razu w scence — wtedy (b).
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-16): „Bierzemy wszystko to co polecasz” — wariant (a).
+Rozstrzyga: D-286
