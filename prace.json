@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-16T10:16:55+01:00",
+ "aktualizacja": "2026-12-16T10:17:35+01:00",
  "prace": [
   {
    "id": "d285-dane",
@@ -16,6 +16,24 @@
     "swiat/kowal_proba/**",
     "swiat/postacie/*sklep*.json",
     "studio:Kuznia"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "d286-pety",
+   "tytul": "D-286 pety: premie, karty na telefonie, dochod poza gra, gwiazdki",
+   "stan": "w_toku",
+   "start": "2026-12-16T10:17:35+01:00",
+   "koniec_szacowany": "2026-12-16T14:17:35+01:00",
+   "aktualizacja": "2026-12-16T10:17:35+01:00",
+   "obszary": [
+    "swiat/pety_proba",
+    "src/server/OknoPetow.server.luau",
+    "src/client/OknoPetowClient.client.luau",
+    "src/client/WyklucieCandy.luau",
+    "src/shared/SkillTreeData.luau",
+    "studio:PetyProba"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
