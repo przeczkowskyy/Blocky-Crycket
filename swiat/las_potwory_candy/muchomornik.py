@@ -61,11 +61,13 @@ def _glowa(p):
             pt, rot = na_el(GL, zn * 46, -20, -0.02)
             p.kula("Rumieniec", pt, (0.26, 0.18, 0.08), "rumieniec", rot=rot, segm=8)
             p.miekki("Bokobrod", (zn * 0.61, 1.74, 0.16), (0.2, 0.44, 0.44), "mech_ciemny", kw=0.2, segm=2)
-        p.kula("Nos", (0.02, 1.83, 0.76), (0.42, 0.34, 0.38), "nos", "zwykly", segm=10)
+        p.kula("Nos", (0.02, 1.83, 0.76), (0.36, 0.3, 0.34), "nos", "zwykly", segm=10)
         p.kula("Nos blysk", (-0.06, 1.91, 0.92), (0.12, 0.08, 0.05), BIEL, "swiecacy", segm=6)
         p.rura("Usmieszek", [na_el(GL, a, v, 0.02)[0] for a, v in ((-22, -33), (-4, -32), (15, -27), (27, -17))], [0.045, 0.06, 0.06, 0.04], TUSZ, segm=6)
         kolec(p, "Zab", (-0.13, 1.67, 0.64), 0.15, (170, 0, 0), 0.13, BIEL, "polysk", 5, True)
         p.miekki("Czubek mech", (0.03, 2.52, 0.1), (1.06, 0.4, 1.0), "mech", kw=0.3, segm=2)
+        for zn in (1, -1):                                     # grzywka z mchu zasłania powieki schowane na czole
+            p.miekki("Grzywka", (zn * 0.3, 2.42, 0.66), (0.66, 0.4, 0.34), "mech", rot=(-14, zn * 18, -zn * 8), kw=0.3, segm=2)
     with p.model("Broda"):
         p.miekki("Broda", (0, 1.4, 0.64), (0.82, 0.48, 0.34), "mech", kw=0.2)
         for zn in (1, -1):
@@ -76,7 +78,7 @@ def _glowa(p):
     with p.model("Powieki"):
         for s, zn in STRONY:
             pt, rot = na_el(GL, zn * 25, 4, -0.0265)
-            p.kula("Powieka", (pt[0], pt[1] + 0.42, pt[2] - 0.035), (0.62, 0.71, 0.27), "powieka", rot=rot, segm=10, dokladnie=True)
+            p.kula("Powieka", (pt[0], pt[1] + 0.46, pt[2] - 0.035), (0.62, 0.71, 0.27), "powieka", rot=rot, segm=10, dokladnie=True)
 
 
 def _kapelusz(p):
@@ -111,9 +113,9 @@ def _rece(p):
 def _laska(p):
     with p.na("Laska"):
         p.rura("Laska", [(0.03, -0.68, 0), (0.0, -0.4, 0), (0.05, 0.1, 0), (-0.02, 0.55, 0.02), (0.03, 0.95, 0), (-0.13, 1.2, 0), (-0.36, 1.2, 0), (-0.42, 1.06, 0)],
-               [0.11, 0.1, 0.11, 0.1, 0.1, 0.095, 0.085, 0.06], "drewno", segm=8)
+               [0.09, 0.085, 0.095, 0.095, 0.095, 0.095, 0.085, 0.06], "drewno", segm=8)
         for y, x in ((-0.12, 0.03), (0.5, -0.01)):
-            p.kula("Sek", (x, y, 0), (0.32, 0.17, 0.32), "drewno_ciemne", segm=8)
+            p.kula("Sek", (x, y, 0), (0.27, 0.15, 0.27), "drewno_ciemne", segm=8)
         lisc(p, "Listek", (0.04, 0.42, 0.06), 0.36, 0.24, (62, 20, 0), "mech")
         p.kula("Bulwa", O.BULWA, (0.4, 0.42, 0.4), "zarodnik", "swiecacy", segm=12, dokladnie=True)
         p.kula("Bulwa blysk", (O.BULWA[0] - 0.07, O.BULWA[1] + 0.08, 0.16), (0.1, 0.12, 0.06), BIEL, "swiecacy", segm=6)

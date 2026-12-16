@@ -64,7 +64,7 @@ def zrob(model, blender, TMP, LAS, SZCZYT, TRAFIENIE):
     d.text((24, 72), "Nowy Las, w jednej skali z graczem", font=f(26), fill=SZARY)
     karta(S, otw("r_las.png"), 20, 112, 1560, 660)
     podpisy(S, "r_las.png", 20, 112, 660, 1.0, dict({"kot_mag": "Gracz (kot)"}, **{n: OPIS[n][0] for n in LAS}), 22)
-    d.text((24, 836), "Pustynia (przyjęta), ta sama skala", font=f(26), fill=SZARY)
+    d.text((24, 836), "Pustynia po poprawkach, ta sama skala", font=f(26), fill=SZARY)
     karta(S, otw("r_pustynia.png"), 20, 876, 1560, 560)
     podpisy(S, "r_pustynia.png", 20, 876, 560, 1.0, PUSTYNIA, 22)
     S.save(os.path.join(POD, "rodzina.jpg"), quality=90)

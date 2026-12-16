@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Rendery szkiców potworów Pustyni i plansze do akceptacji.
 
-    python -B swiat/pustynia_potwory/render.py [robocze|plansze]
+    python -B swiat/pustynia_potwory/render.py [robocze|plansze|poprawki|jajko]
+
+`przed:<id>` = model sprzed drugiej rundy, czytany z historii gita (commit PRZED).
 
 Rendery pośrednie idą do folderu tymczasowego, gotowe plansze do `podglad/`. Blender bez okna, bez płatnych usług.
 """
@@ -23,8 +25,23 @@ STARE = {"slime": "lesny_slime", "troll": "lesny_troll", "muchomornik": "muchomo
          "gebokwiat": "gebokwiat", "pancernik": "pancernik_ruin", "silacz": "kokosowy_silacz", "gaj": "straznik_gaju", "kot": "kot_mag"}
 
 
+PRZED = "be7de511"                                             # wersje skorpiona i Strażnika Klepsydry przyjęte przed rundą 2
+GAJ = ("straznik_gaju",)                                       # pokazywany w wersji Candy z swiat/las_potwory_candy
+
+
+def przed(n):
+    r = subprocess.run(["git", "-C", REPO, "show", "%s:swiat/pustynia_potwory/%s.py" % (PRZED, n)], capture_output=True, check=True)
+    g = {"__name__": "przed_" + n}
+    exec(compile(r.stdout.decode("utf-8"), n, "exec"), g)
+    d = g["zbuduj"]().json()
+    d["id"] = "przed_" + n                                     # inne id: materiały w Blenderze nazywają się od id i palety
+    return d
+
+
 def model(n):
-    m = importlib.import_module(("swiat.pustynia_potwory." if n in NOWE else "swiat.postacie.") + n)
+    if n.startswith("przed:"):
+        return przed(n[6:])
+    m = importlib.import_module(("swiat.pustynia_potwory." if n in NOWE else "swiat.las_potwory_candy." if n in GAJ else "swiat.postacie.") + n)
     p = m.zbuduj()
     if isinstance(p, (list, tuple)):                              # moduł z rekwizytami: sama postać
         p = next(x for x in p if x.id == n)
@@ -66,7 +83,12 @@ def main():
         print(os.path.join(TMP, "robocze.jpg"))
         return
     import plansze
-    plansze.zrob(model, blender, TMP, NOWE)
+    if tryb == "jajko":
+        plansze.jajka(TMP)
+    elif tryb == "poprawki":
+        plansze.poprawki(model, blender, TMP)
+    else:
+        plansze.zrob(model, blender, TMP, NOWE)
 
 
 if __name__ == "__main__":

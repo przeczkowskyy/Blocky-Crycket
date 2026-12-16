@@ -11,8 +11,8 @@ TU = os.path.dirname(os.path.abspath(__file__))
 POD = os.path.join(TU, "podglad")
 TLO, TUSZ, SZARY = (255, 246, 228), (46, 27, 62), (122, 98, 128)
 OPIS = {"skarabeusz_kulacz": ("Scarab Roller", "Warrior · lvl 45–51", "E2703F"), "piaskowir": ("Sandwhirl", "Mage · lvl 51–57", "8D5AD6"),
-        "skorpion_cierniogon": ("Thorntail Scorpion", "Scout · lvl 57–63", "1FA377"), "kamienny_sfinks": ("Sandstone Sphinx", "Rare · lvl 64", "2F7FD8"),
-        "straznik_klepsydry": ("Hourglass Guardian", "Realm Guardian · lvl 65", "D8901A")}
+        "skorpion_cierniogon": ("Thorntail Scorpion", "Scout · lvl 57–63", "4F7A42"), "kamienny_sfinks": ("Sandstone Sphinx", "Rare · lvl 64", "2F7FD8"),
+        "straznik_klepsydry": ("Hourglass Guardian", "Realm Guardian · lvl 65", "B5651D")}
 
 
 def f(r, gruba=True):
@@ -90,9 +90,27 @@ def zrob(model, blender, TMP, NOWE):
     d.text((24, 1046), "Nowe: Pustynia", font=f(26), fill=SZARY)
     karta(S, b.resize((1080, 388)), 260, 1080, 1080, 388)
     S.save(os.path.join(POD, "porownanie.jpg"), quality=90)
-    jajka(TMP)
     for n in NOWE:
         print(n, L[n])
+
+
+def poprawki(model, blender, TMP):
+    """Runda 2: skorpion i Strażnik Klepsydry przed i po, niżej Strażnik Klepsydry obok Strażnika Gaju (wersja Candy)."""
+    S2, K, G = "skorpion_cierniogon", "straznik_klepsydry", "straznik_gaju"
+    uj = [{"t": "rzad", "ids": ["przed:" + S2, S2], "plik": "n_skorpion.png", "wym": [1560, 560], "odstep": 1.6, "margines": 1.1},
+          {"t": "rzad", "ids": ["przed:" + K, K], "plik": "n_klepsydra.png", "wym": [1560, 760], "odstep": 1.8, "margines": 1.06},
+          {"t": "rzad", "ids": ["kot_mag", K, G], "plik": "n_straznicy.png", "wym": [1560, 800], "odstep": 1.6, "margines": 1.06}]
+    blender({"modele": {n: model(n) for n in ("przed:" + S2, S2, "przed:" + K, K, "kot_mag", G)}, "ujecia": uj})
+    S = Image.new("RGB", (1600, 2490), TLO)
+    d = ImageDraw.Draw(S)
+    d.text((24, 10), "Pustynia — poprawki: skorpion i Strażnik Klepsydry", font=f(42), fill=TUSZ)
+    d.text((24, 74), "Thorntail Scorpion: spokojniejsze kolory, ta sama bryła", font=f(26), fill=SZARY)
+    rzad(S, TMP, "n_skorpion.png", 116, {"przed:" + S2: "PRZED", S2: "PO"}, 28)
+    d.text((24, 734), "Hourglass Guardian: zbudowany od nowa", font=f(26), fill=SZARY)
+    rzad(S, TMP, "n_klepsydra.png", 776, {"przed:" + K: "PRZED", K: "PO"}, 28)
+    d.text((24, 1596), "Dwaj strażnicy krain w jednej skali", font=f(26), fill=SZARY)
+    rzad(S, TMP, "n_straznicy.png", 1638, {"kot_mag": "Gracz (kot)", K: "Hourglass Guardian", G: "Grove Guardian"}, 28)
+    S.save(os.path.join(POD, "poprawki.jpg"), quality=90)
 
 
 def jajka(TMP):

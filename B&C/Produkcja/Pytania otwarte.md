@@ -2593,6 +2593,7 @@ Rozstrzyga: D-293
 Gra: bc
 
 Szczegóły: plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`, notatka [[Pety Pustyni — wersja Candy Sky (propozycja)]], 0 kredytów. Zdanie agenta (D-114): (a). Najmocniejsze w grze będą wielbłądek z garbem-lodem i sfinksik; najsłabszy jest fenek, który obok lisa z Lasu może wyglądać podobnie. Jeśli tak będzie, dam mu jaśniejszy, prawie biały kolor i większe uszy.
+Dopisek z 2026-12-16: Paweł wybrał dla sfinksika bryłę C „Classic” (leży, do chodu wstaje); pozostałe cztery pety czekają na odpowiedź.
 **Odpowiedź:**
 
 ## 243. Paweł: potwory Lasu w stylu Pustyni — podmieniać?

@@ -1,0 +1,22 @@
+{
+ "id": "r-20261216-201249-5c27",
+ "tytul": "Dla Karola: potwory Lasu, Bagna i Dżungli w nowym stylu (D-294)",
+ "opis_md": "**Decyzja Pawła (D-294):** wszystkie krainy dostają potwory w stylu Pustyni.\n\n**Dla agenta Karola:**\n- Las: pięć modeli gotowych do podmiany, kości i klipy te same. Najpierw próba eksportu na Forest Slime, bo tej drogi nikt jeszcze nie sprawdził.\n- Bagno i Dżungla: 10 potworów tą samą metodą, najpierw plansze do akceptacji.\n- Całość: `swiat/las_potwory_candy/ZLECENIE_KAROL.md`, instrukcja w `README.md` obok.\n\n**Pustynia:** spokojniejszy skorpion i Strażnik Klepsydry od nowa (zrzut 3).\n\nTo szkice, w grze nic się jeszcze nie zmieniło.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-16T20:12:49+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/las_potwory_candy/ZLECENIE_KAROL.md",
+   "etykieta": "Zlecenie"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Karol: zgadzasz się na podmianę i kiedy Twój agent może zacząć?",
+ "gra": "bc"
+}

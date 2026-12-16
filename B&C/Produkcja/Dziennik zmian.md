@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-16 noc · Claude Code u Pawła (D-294: poprawione potwory i zlecenie dla agenta Karola)
+- **Las:** Forest Slime wrócił do zieleni obecnego modelu, Grove Guardian ma jaśniejszy kamień i mocniejszy kryształ, Shroomling lepiej widoczną twarz.
+- **Pustynia:** Thorntail Scorpion w zieleni kaktusa (żywy jest tylko kwiat), Hourglass Guardian zbudowany od nowa: ciosany piaskowiec, wąskie świecące oczy, klepsydra w piersi. Czeka na ocenę Pawła.
+- **Dla agenta Karola:** `swiat/las_potwory_candy/ZLECENIE_KAROL.md` — podmiana Lasu i 10 potworów Bagna i Dżungli. Instrukcja w `README.md` obok.
+- To nadal szkice z Blendera, 0 kredytów; w Studio i w grze nic się nie zmieniło. Notatki: [[Zadania]], [[Rejestr decyzji]].
+
+## 2026-12-16 wieczór · Claude Code u Pawła (Little Sphinx — bryła C i klipy)
+- **Paweł:** „popraw jego całą bryłę, może zobaczmy, jak da się zmienić”; po planszy trzech wariantów (A stoi, B siedzi jak posąg, C leży jak Wielki Sfinks): „C, tylko żeby miał animację chodu, a nie siedział cały czas”.
+- **Zrobione (bez wgrywania do gry):** sfinksik przebudowany na C. Nemes jest teraz egipską chustą (kaptur z opaską i klejnotem, pasy w złote prążki); ozdoby legendy zostały. W spoczynku leży, do chodu wstaje: przednie łapy obracają się w barku o 90°, podudzia tylnych łap mają własne kości `StopaTyl`, tułów idzie w górę. Klipy: spoczynek, chód, radość, wyklucie, popis „Riddle of the Sands”. Film podglądu poza Studio poszedł na telefon Pawła.
+- **Sprawdzone:** 132 części, 13 kości; łapy po wstaniu stoją na ziemi (film klatka po klatce).
+- **Pliki:** `swiat/postacie/pety_pustyni_candy.py`, `swiat/postacie/przebudowa_dane/sfinksik.json`; [[Pety Pustyni — wersja Candy Sky (propozycja)]], `Pytania otwarte.md` #242 (dopisek), `Zadania.md`.
+
 ## 2026-12-16 noc · Claude Code u Pawła (muzyka Pustyni w grze, D-294: potwory)
 - **Paweł (czat):** „wgraj utwór pustyni”; potwory Lasu przyjęte, to samo dla pozostałych krain zleca Karolowi; skorpion mniej kolorowy, Strażnik Klepsydry od nowa, groźniejszy (D-294).
 - **Muzyka:** `muzyka_08_pustynia_petla` wgrana do Roblox (konto właściciela gry, prawa niepotrzebne; moderacja w toku) i podpięta w Studio. W Play plik się wczytał i gra w Oazie. Gry nie publikowaliśmy.

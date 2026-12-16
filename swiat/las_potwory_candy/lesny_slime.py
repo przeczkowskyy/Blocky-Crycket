@@ -2,16 +2,17 @@
 """FOREST SLIME (Leśny Slime) w stylu Candy — SZKIC. Kości, zaczepy i klipy z `swiat/postacie/lesny_slime.py`.
 
 Ten sam sześcian galarety z kiełkiem, liściem i grzybkiem; zmiana: poduszkowata bryła, ciemniejsza stopka, duże oczy
-z białkiem. Wszystkie miny leżą na płaskim licu i wystają najwyżej 0,09 — klipy chowają je o 0,1 w głąb.
+z białkiem. Ciało jest jednolicie zielone jak w obecnym modelu; od trawy odcina je ciemna
+stopka, jasna czapa na górze i ciemny kiełek. Wszystkie miny leżą na płaskim licu i wystają najwyżej 0,09 — klipy chowają je o 0,1 w głąb.
 """
 import math
 
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, tarcza, z_na_miekkim, z_oryginalu
 from swiat.postacie import lesny_slime as O
 
-PALETA = {"galareta": "A2E636", "galareta_jasna": "D2FF7A", "stopka": "0E6E48", "stopka_jasna": "14885A", "kielek": "0F8A4C", "kielek_jasny": "7FE36A",
+PALETA = {"galareta": "7EDB57", "galareta_jasna": "B6F58A", "czapa": "A9F07C", "stopka": "0B5E34", "stopka_jasna": "14803F", "kielek": "0F8A4C", "kielek_jasny": "7FE36A",
           "teczowka": "18A06A", "brew": "16834A", "rumieniec": "FF7F9E", "jezyk": "FF6F8E", "lisc": "F2A52B", "lisc_zylka": "C97A14",
-          "grzyb": "EE3B34", "trzon": "FFF0CF", "kwas": "F6FF2E"}
+          "grzyb": "EE3B34", "trzon": "FFF0CF", "kwas": "D8FF4A"}
 CIALO, ROZM, KW = (0.0, O.H / 2, 0.0), (2.74, O.H, 2.84), 0.6
 
 
@@ -32,7 +33,8 @@ def zbuduj():
 def _galareta(p):
     with p.model("Dol"):
         p.miekki("Galareta", CIALO, ROZM, "galareta", "poswiata", kw=KW, segm=5)
-        p.miekki("Stopka", (0, 0.24, 0), (3.0, 0.5, 3.06), "stopka", "zwykly", kw=0.45, segm=3)
+        p.miekki("Czapa", (0, O.H - 0.2, 0), (2.5, 0.5, 2.6), "czapa", "poswiata", kw=0.5, segm=3)
+        p.miekki("Stopka", (0, 0.24, 0), (3.0, 0.5, 3.06), "stopka", "zwykly", kw=0.45, segm=2)
         for i, (x, z, d) in enumerate(((-0.95, 1.38, 0.5), (0.55, 1.42, 0.66), (1.38, 0.1, 0.6), (-1.38, 0.35, 0.56))):
             p.miekki("Stopka fala", (x, 0.36, z), (d if abs(z) > 1 else 0.3, 0.46, 0.3 if abs(z) > 1 else d), "stopka", "zwykly", kw=0.05, segm=2)
         # połysk galaretki na górnych rogach i rumieńce na licu (spłaszczają się razem z bryłą)
@@ -42,7 +44,7 @@ def _galareta(p):
             p.kula("Rumieniec", (zn * 1.02, 0.84, _lico(1.02, 0.84) + 0.0), (0.38, 0.24, 0.08), "rumieniec", rot=(0, zn * 26, 0), segm=8)
         # bąbelki oraz liść i grzybek zatopione w prawym boku i w plecach
         for x, y, z, d in ((1.37, 1.9, -0.5, 0.3), (1.37, 1.45, -0.85, 0.2), (-1.37, 2.05, 0.55, 0.26), (0.75, 1.9, -1.4, 0.3)):
-            p.kula("Babel", (x, y, z), (0.1 if abs(x) > 1.2 else d, d, d if abs(x) > 1.2 else 0.1), "galareta_jasna", "polysk", segm=8, dokladnie=True)
+            p.kula("Babel", (x, y, z), (0.1 if abs(x) > 1.2 else d, d, d if abs(x) > 1.2 else 0.1), "galareta_jasna", "polysk", segm=6, dokladnie=True)
         with p.uklad(pos=(-1.35, 1.55, -0.1), obrot=(0, -90, 0)):
             lisc(p, "Lisc w galarecie", (-0.35, -0.28, 0), 1.0, 0.56, (0, 0, -52), "lisc", "lisc_zylka", gr=0.2)
         for pos, ry in (((-1.36, 0.6, -0.75), -90), ((-0.7, 0.95, -1.39), 180)):
@@ -66,25 +68,25 @@ def _oczy(p):
     for s, zn in STRONY:
         x = zn * 0.57
         z = _lico(x, Y) - 0.005
-        with p.model("Oczy"), p.uklad(pos=(x, Y, z - 0.024), obrot=(0, zn * 10, 0)):
+        with p.model("Oczy"), p.uklad(pos=(x, Y, z - 0.034), obrot=(0, zn * 10, 0)):
             # płaskie warstwy: razem 0,09 grubości, żeby schowane o 0,1 oko znikało pod licem
-            tarcza(p, "Oko obwodka", (0, 0, 0), 0.9, 1.06, 0.05, TUSZ, "matowy", 14)
-            tarcza(p, "Oko bialko", (0, 0, 0.02), 0.78, 0.94, 0.045, BIEL, segm=14)
-            tarcza(p, "Oko teczowka", (-zn * 0.05, -0.03, 0.045), 0.6, 0.74, 0.032, "teczowka")
-            tarcza(p, "Oko zrenica", (-zn * 0.05, -0.02, 0.062), 0.42, 0.55, 0.024, TUSZ, segm=10)
-            tarcza(p, "Oko blysk", (-0.14, 0.16, 0.072), 0.22, 0.26, 0.02, BIEL, "swiecacy", 8)
-            tarcza(p, "Oko blysk", (0.1, -0.16, 0.072), 0.11, 0.12, 0.02, BIEL, "swiecacy", 6)
+            tarcza(p, "Oko obwodka", (0, 0, 0), 0.9, 1.06, 0.045, TUSZ, "matowy", 12)
+            tarcza(p, "Oko bialko", (0, 0, 0.018), 0.78, 0.94, 0.04, BIEL, segm=12)
+            tarcza(p, "Oko teczowka", (-zn * 0.05, -0.03, 0.04), 0.6, 0.74, 0.03, "teczowka")
+            tarcza(p, "Oko zrenica", (-zn * 0.05, -0.02, 0.054), 0.42, 0.55, 0.023, TUSZ, segm=10)
+            tarcza(p, "Oko blysk", (-0.14, 0.16, 0.062), 0.22, 0.26, 0.02, BIEL, "swiecacy", 8)
+            tarcza(p, "Oko blysk", (0.1, -0.16, 0.062), 0.11, 0.12, 0.02, BIEL, "swiecacy", 6)
         with p.model("Oczy"):
             yb = Y + 0.64
             p.miekki("Brew", (zn * 0.56, yb, _lico(zn * 0.56, yb) - 0.005), (0.62, 0.2, 0.12), "brew", rot=(-12, zn * 12, zn * 13), kw=0.4, segm=2)
         # pozostałe miny: w spoczynku 0,1 głębiej, klip wysuwa tę, której potrzebuje
-        z0 = _lico(0.57, Y) - 0.1 + 0.012
+        z0 = _lico(0.57, Y) - 0.1 - 0.012
         for kosc, pk in (("Powieki", [(-0.34, 0.1), (-0.13, -0.09), (0.13, -0.09), (0.34, 0.1)]),
                          ("OczyRad", [(-0.34, -0.14), (-0.15, 0.14), (0.15, 0.14), (0.34, -0.14)]),
                          ("OczyZac", [(zn * 0.3, 0.26), (-zn * 0.22, 0.0)]), ("OczyZac", [(-zn * 0.22, 0.0), (zn * 0.3, -0.26)])):
             with p.model(kosc):
                 p.rura("Mina " + kosc + s, [(x + a, Y + b, z0 - 0.17 * (zn * a)) for a, b in pk], 0.072, TUSZ, "polysk", segm=4, gest=1)
-        with p.model("OczyWiel"), p.uklad(pos=(x, Y + 0.02, z - 0.112), obrot=(0, zn * 10, 0)):
+        with p.model("OczyWiel"), p.uklad(pos=(x, Y + 0.02, z - 0.128), obrot=(0, zn * 10, 0)):
             tarcza(p, "Wiel obwodka", (0, 0, 0), 1.0, 1.2, 0.05, TUSZ, "matowy", 12)
             tarcza(p, "Wiel bialko", (0, 0, 0.02), 0.88, 1.06, 0.045, BIEL, segm=12)
             tarcza(p, "Wiel zrenica", (-zn * 0.05, 0, 0.055), 0.3, 0.38, 0.025, TUSZ, segm=8)

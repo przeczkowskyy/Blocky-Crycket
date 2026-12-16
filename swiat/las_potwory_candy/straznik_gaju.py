@@ -2,7 +2,7 @@
 """GROVE GUARDIAN (Strażnik Gaju) w stylu Candy — SZKIC. Kości, zaczepy i klipy z `swiat/postacie/straznik_gaju.py`.
 
 Ten sam dostojny kolos: kamienne głazy i plecione drewno, korona z gałęzi z liśćmi, zielony kryształ w piersi ze
-świecącymi żyłkami, broda z korzonków, korzenie zamiast stóp; zmiana: okrągłe głazy, cieplejszy kamień, soczysty mech,
+świecącymi żyłkami, broda z korzonków, korzenie zamiast stóp; zmiana: okrągłe głazy, jaśniejszy kamień, soczysty mech,
 większa głowa z brwiami i świecącymi oczami.
 """
 import math
@@ -10,10 +10,10 @@ import math
 from swiat.las_potwory_candy.wspolne import STRONY, TUSZ, kepa_mchu, lisc, lu, na_el, slepia, w, z_oryginalu
 from swiat.postacie import straznik_gaju as O
 
-PALETA = {"kamien": "978F68", "kamien_jasny": "CFC493", "kamien_ciemny": "5F5742", "drewno": "A65F2C", "drewno_ciemne": "643418", "mech": "78D435",
-          "mech_ciemny": "2C8B3C", "szczelina": "2C2233", "krysztal": "1EE03C", "krysztal_jasny": "D6FFD0", "krysztal_zgasly": "5A6E62"}
+PALETA = {"kamien": "A2A2A0", "kamien_jasny": "E0DED4", "kamien_ciemny": "4E4C5C", "drewno": "A65F2C", "drewno_ciemne": "643418", "mech": "78D435",
+          "mech_ciemny": "2C8B3C", "szczelina": "2C2233", "krysztal": "1CFF55", "krysztal_jasny": "D6FFD0", "krysztal_zgasly": "5A6E62"}
 SZ = 0.62                                                      # spłaszczenie tułowia (głębokość do szerokości)
-PROF = [(1.5, 6.15), (2.0, 6.55), (2.38, 7.4), (2.75, 8.5), (2.86, 9.4), (2.55, 10.2), (1.7, 10.72), (0, 10.9)]
+PROF = [(1.5, 6.15), (2.0, 6.55), (2.38, 7.4), (2.75, 8.5), (2.86, 9.4), (2.5, 10.0), (1.7, 10.4), (0, 10.5)]
 GL = ((0, 11.55, 0.46), (3.15, 2.65, 2.85))
 
 
@@ -136,10 +136,10 @@ def _glowa(p):
         for x in (-0.52, -0.18, 0.18, 0.52):
             p.miekki("Zab", (x, 10.66, 1.72 - abs(x) * 0.2), (0.28, 0.24, 0.2), "kamien_jasny", kw=0.8, segm=1)
     with p.model("Szczeka"):
-        p.miekki("Szczeka", (0, 10.4, 1.25), (2.25, 0.74, 1.45), "kamien", kw=0.5, segm=3)
-        p.kula("Podbrodek", (0, 10.3, 1.85), (1.15, 0.5, 0.4), "kamien_jasny", segm=6)
+        p.miekki("Szczeka", (0, 10.5, 1.55), (2.2, 0.58, 1.0), "kamien", kw=0.5, segm=3)
+        p.kula("Podbrodek", (0, 10.38, 1.9), (1.15, 0.44, 0.36), "kamien_jasny", segm=6)
         for i, (x, dl) in enumerate(((-0.72, 0.5), (-0.37, 0.7), (0.0, 0.82), (0.37, 0.7), (0.72, 0.5))):
-            p.rura("Broda", [(x, 10.2, 1.62), (x * 1.06, 10.1 - dl * 0.5, 1.98), (x * 1.12, 10.12 - dl, 2.06)], [0.21, 0.18, 0.08], "drewno" if i % 2 else "drewno_ciemne", segm=4, gest=1)
+            p.rura("Broda", [(x, 10.26, 1.78), (x * 1.06, 10.14 - dl * 0.5, 2.1), (x * 1.12, 10.16 - dl, 2.2)], [0.21, 0.18, 0.08], "drewno" if i % 2 else "drewno_ciemne", segm=4, gest=1)
     with p.model("Powieki"):                                   # schowane w głowie nad oczami, klip: (0, −0,52, 0,46)
         for s, zn in STRONY:
             pt, rot = na_el(GL, zn * 25, 3, -0.06)

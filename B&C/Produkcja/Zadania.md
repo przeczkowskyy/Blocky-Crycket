@@ -570,9 +570,12 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] 2026-12-16: muzyka Pustyni wgrana (zgoda Pawła) i podpięta, gra w Play #gra/bc
 - [x] 2026-12-16: projekt pięciu petów Jaja Pustyni w stylu Candy Sky (modele i kości, plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`) — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
 - [ ] Paweł: ocena wyglądu petów Pustyni — pytanie 242 · Paweł · #średni #gra/bc
-- [ ] Pety Pustyni po akceptacji: klipy (psoty, popisy „Sunrise Roll” i „Riddle of the Sands”), motywy efektów, wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
+- [x] 2026-12-16: Little Sphinx — bryła C „Classic” (leży, do chodu wstaje) i komplet klipów, film podglądu — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
+- [ ] Pety Pustyni po akceptacji: klipy czterech pozostałych (psoty, popis „Sunrise Roll”), motywy efektów (też popis sfinksika), wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: budowa pięciu potworów i jajka B do gry (D-293): odchudzenie siatek, klipy, eksport, pilot Scarab Roller · agent: Paweł · #wysoki #gra/bc
-- [ ] Potwory: poprawki slime’a i Strażnika Gaju, spokojniejszy skorpion, Strażnik Klepsydry od nowa (D-294), potem zlecenie dla agenta Karola · agent: Paweł · #wysoki #gra/bc
+- [ ] Las: podmiana pięciu potworów na nowe modele (D-294), najpierw próba eksportu na Forest Slime — `swiat/las_potwory_candy/ZLECENIE_KAROL.md` · agent: Karol · #wysoki #gra/bc
+- [ ] Bagno i Dżungla: 10 potworów w nowym stylu (D-294), najpierw plansze do akceptacji — to samo zlecenie · agent: Karol · #wysoki #gra/bc
+- [x] 2026-12-16: poprawione szkice Lasu, spokojniejszy skorpion, nowy Strażnik Klepsydry; zlecenie dla agenta Karola w repo #gra/bc
 - [x] 2026-12-16: ocena szkiców potworów Lasu (pytanie 243, D-294) · Paweł #gra/bc
 - [x] 2026-12-16: ocena szkiców potworów Pustyni i jajka (D-293: potwory przyjęte, jajko B) · Paweł #gra/bc
 - [x] 2026-12-16: Pustynia po spacerze Pawła: migotanie, mostki, strefa kryształów, wielbłąd, zabudowa Oazy, podpięta strefa muzyki #gra/bc
