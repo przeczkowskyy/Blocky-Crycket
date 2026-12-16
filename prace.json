@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-16T19:30:07+01:00",
+ "aktualizacja": "2026-12-16T19:31:30+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -29,6 +29,20 @@
    "aktualizacja": "2026-12-16T19:30:07+01:00",
    "obszary": [
     "swiat/las_potwory_candy/**"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "pety-pustyni-projekt",
+   "tytul": "Pety Pustyni: projekt pieciu petow (szkice)",
+   "stan": "w_toku",
+   "start": "2026-12-16T19:31:30+01:00",
+   "koniec_szacowany": "2026-12-16T20:46:30+01:00",
+   "aktualizacja": "2026-12-16T19:31:30+01:00",
+   "obszary": [
+    "swiat/postacie/pety_pustyni_candy.py",
+    "model:pety_pustyni"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
