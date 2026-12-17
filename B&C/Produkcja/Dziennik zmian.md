@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 09:00 · Claude Code u Karola (publikacja 1543: poradnik ze slotem i umiejętnością, zapis Mistrza Gier)
+- **Opublikowane:** wersja 1543 (08:58) — D-297 (poradnik kupuje SKILL SLOT I i pierwszą umiejętność klasy za dar 35 Diamentów; starzy gracze bez slotu dostają je raz za darmo), pozycja pionka Mistrza Gier w zapisie profilu, próby po balansie D-292 naprawione.
+- **Przed publikacją:** próba dymna 13/13, konsola bez błędów; po publikacji kontrola w Studio zgodna.
+- Notatki: [[Zadania]].
+
 ## 2026-12-17 08:45 · Claude Code u Karola (poradnik kupuje slot i umiejętność — D-297)
 - **Karol odpowiedział „b” na pytanie 245** (czat z agentem): gracz sam kupuje pierwszy slot i umiejętność w poradniku, za Diamenty od króla. Decyzja D-297 (`zdecydował: Karol 2026-12-17`).
 - **Cofnięte:** darmowe SKILL SLOT I i umiejętność klasy z 7:45. **Zostaje:** kupiona umiejętność sama trafia do slotu 1, gdy wszystkie sloty są puste (`FIRST_CLASS_SKILL`, a bez niej pierwsza z listy).
