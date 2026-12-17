@@ -1,0 +1,15 @@
+{
+ "id": "r-20261217-010028-fde0",
+ "tytul": "Pustynia: próbne walki z pięcioma potworami, Sfinks na czterech łapach",
+ "opis_md": "Z każdym z pięciu potworów Pustyni da się stoczyć próbną walkę w Studio: podejdź, **E „Fight”**. Walczy wzorcowy bohater twojej klasy na poziomie potwora, prawdziwy silnik walki, bez łupu i zapisu. Tylko w Studio.\n\n- Pierwszy film: Hourglass Guardian (Sand Quake, Sun Beam, Stone Skin, rozsypanie bossa).\n- Drugi film: Scarab, Sandwhirl, Scorpion i Sphinx po kolei.\n- Sfinks chodzi na czterech łapach i siada w spoczynku.\n\nSprawdzone: wszystkie walki wygrane, 0 błędów choreografii, 60 kl./s. Do zrobienia (w toku): własne efekty umiejętności i arena Pustyni, balans Sfinksa i Strażnika.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-17T01:00:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

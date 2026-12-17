@@ -1,0 +1,17 @@
+{
+ "id": "r-20261217-013344-e144",
+ "tytul": "Pustynia: własne efekty umiejętności potworów i arena walk Pustyni",
+ "opis_md": "**Efekty:** każdy potwór Pustyni ma własne efekty umiejętności.\n- Strażnik: Sand Quake (złote pęknięcia, płyty i gejzery piasku), Sun Beam (tarcza słońca i promień), Stone Skin (jasne płyty piaskowca).\n- Scarab: Rolling Boulder. Sandwhirl: Molten Glass i Sand Wall. Scorpion: Cactus Sting i Claw Slam. Sphinx: Stone Pounce i Crystal Gaze.\n\n**Arena „Dziedziniec Słonecznego Zegara”:** plac z zegarem słonecznym, Pastelowa Piramida z aleją kotów-sfinksów, obeliski z kryształami, Wielka Klepsydra od widowni; 1187 części. Próbne walki Pustyni (E „Fight”) idą już na niej.\n\nSprawdzone w Play: wszystkie walki wygrane, 0 błędów, 60 kl./s. Pierwszy film: Strażnik na nowej arenie. Drugi: efekty czterech pozostałych (nagrane jeszcze na mapie).\n\nDo decyzji: arena to stały model w Workspace, więc przy następnej publikacji trafi do gry (ok. 1,2 tys. części więcej u każdego gracza), choć walk Pustyni gracze jeszcze nie mają. Zostawić czy schować do czasu otwarcia Pustyni?",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-17T01:33:44+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}
