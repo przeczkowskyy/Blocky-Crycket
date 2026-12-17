@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 01:25 · Claude Code u Karola (noc: regresja całości i publikacja 1523)
+- **Opublikowane:** wersja 1523 (01:19) — względem 1489 dochodzi dymek odmowy poradnika na dole ekranu; potwory Lasu stare (D-296); pokaz potworów Pustyni Pawła działa tylko w Studio. Pierwsza próba o 01:08 nie poszła: po próbie panelu admina w Studio wisiało okienko „Rozłączono” i zasłaniało Alt+P — zamknięte, druga próba przeszła.
+- **Regresja całości (23:39–00:57, 27 prób):** bez błędów 21, w tym sklep, okna UI i pety (16.12 w nocy miały błędy). Błędy: pas Lasu — bohater próby nie pokonał wzmocnionego Grove Guardiana w 6 podejściach, przez co odpadły dalsze punkty bramy, pominięcia i ×4; walka v3 i walka poprawki — oczekiwania sprzed balansu D-292 i znany za mały napis w panelu próby na telefonie; zapis Z04 — kolejność kluczy w porównaniu i niezapisywana pozycja pionka Mistrza Gier; Dżungla J15; jajka — znane błędy próby. Nowe zadania w [[Zadania]].
+- Notatki: [[Zadania]].
+
 ## 2026-12-17 02:00 · Claude Code u Pawła (próbne walki z potworami Pustyni, Sfinks na czterech łapach)
 - **Na zlecenie Pawła** („pokaż mi walkę z jednym z nich… zróbmy, żeby Sfinks chodził na 4 łapach, a w spoczynku siadał”): z każdym z pięciu potworów Pustyni da się stoczyć próbną walkę w Studio — podchodzisz, **E „Fight”**, walczy wzorcowy bohater twojej klasy na poziomie potwora. Prawdziwy silnik walki i odtwarzacz, bez łupu i bez zapisu; **tylko w Studio** (przy publikacji gracze tego nie zobaczą).
 - **Umiejętności (nazwy, na bazie potworów Lasu):** Scarab — Rolling Boulder, Stone Skin; Sandwhirl — Molten Glass, Sand Wall; Scorpion — Cactus Sting (jad), Claw Slam; Sphinx — Stone Pounce, Crystal Gaze; Strażnik — Sand Quake, Sun Beam, Stone Skin. Efekty na razie ogólne (z Lasu).
