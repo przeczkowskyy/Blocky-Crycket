@@ -12,6 +12,13 @@ szczęścia: rzadkość losuje się ze stałych szans (te same przy każdym wyku
 a najlepszy składnik wsadu wskazuje przedmiot w puli swojej krainy. Reguła, tabela i symulacja:
 `B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md` (symulacja `symulacja_d283.py`, plansza `plansza_d283.py`).
 
+**Pustynia (D-299, agent Karola 17.12.2026, Paweł na wakacjach).** Czwarta kraina (`krainy.pustynia`, Lv 31–40),
+5 składników z łupu Pustyni (Scarab Shell, Whirl Salt, Cactus Stinger, Sphinx Whisker, Hourglass Sand). W puli są na
+razie tylko trzy legendy Lv 40 (`swiat/postacie/sety_pustynia_sklep.py`); brakujące szczeble pożycza
+`zapasZPoprzedniej` (zwykłe, rzadkie, epickie z Dżungli), żeby Common nie dawał legendy. Kolejny set Pustyni: dopisać
+go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI”), potem `python -B swiat/kuznia/dane.py`;
+gdy Pustynia ma wszystkie szczeble, usunąć `zapasZPoprzedniej`. Próba w Play: `testy/proba_play_pustynia.py`.
+
 ## Pliki
 | Plik | Co to |
 |---|---|
@@ -134,6 +141,7 @@ python -B swiat/kuznia/testy/test_kuzni.py     # testy bez Studio
 python -B swiat/kuznia/zbuduj.py [--sucho | --skrypty | --usun]
 python -B swiat/kuznia/testy/proba_play.py     # próba w Play (sama włącza i wyłącza Play, bez zapisu postępu)
 python -B swiat/kuznia/testy/proba_play_enchanter.py   # próba etapu 2 (enchanter i scenki)
+python -B swiat/kuznia/testy/proba_play_pustynia.py    # Pustynia: łup, wykucie, legenda na kocie, EQ
 ```
 
 ## Dalej (plan z notatki danych)

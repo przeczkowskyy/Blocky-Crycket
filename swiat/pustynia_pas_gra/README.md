@@ -44,5 +44,5 @@ Dżungli nie trzeba ruszać: po pojawieniu się mapy sama zdejmuje „coming soo
 Dżungla dziś: zwykłe 64–84%, Pancernik Ruin 30 / 42 / 52%, Wąż Stu Lian 22 / 20 / 18% (D-111: 34 / 40 / 34%).
 
 ## Braki (poza tą pracą)
-Przelot pierwszego wejścia, questy Karczmy, wpisy Indexu, ikony potworów w panelu walki, przedmioty i składniki kuźni
-z Pustyni (D-299), Pustynia w `AutoWalka`, `teleport_chmury`, `cutscenka_biomu`, `poradnik`, `bizuteria`.
+Przelot pierwszego wejścia, questy Karczmy, wpisy Indexu, ikony potworów w panelu walki, zwykłe i epickie sety Pustyni
+(kuźnia Pustyni i trzy legendy są od 17.12 — `swiat/kuznia/README.md`), Pustynia w `AutoWalka`, `teleport_chmury`, `cutscenka_biomu`, `poradnik`, `bizuteria`.

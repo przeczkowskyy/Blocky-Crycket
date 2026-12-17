@@ -357,7 +357,8 @@ Razem ok. 2–3 tygodnie pracy agentów, z czego najwięcej zajmują modele. Pas
 - **Dwa zamki:** nazwa mapy (Dżungla trzyma „Desert coming soon”) i brak wpisu w `tools/publikacja_bc.json`. Jak otworzyć: `swiat/pustynia_pas_gra/README.md`.
 - **Balans (propozycja):** Sfinks z 8–15% na 34–46%, Strażnik z 15–22% na 33–36% wygranych klas wzorcowych; zwykłe potwory 64–84% jak w Dżungli. Tabela przed i po: README pakietu.
 - **Jajko Pustyni:** ikony pięciu petów (wycinki z planszy renderów), napisy w scenkach, pet po wykluciu w rozmiarze ze świata. Kupna prawdziwym E próba nie potwierdziła (do sprawdzenia ręcznie).
-- **Braki:** przelot pierwszego wejścia, questy Karczmy, wpisy Indexu, ikony potworów w panelu walki, przedmioty i składniki kuźni (D-299), Pustynia w AutoWalce i teleporcie.
+- **Kuźnia Pustyni (17.12.2026):** 5 składników z łupu (tabela w §4, ikony to wycinki potworów w nowym stylu), kraina `pustynia` w kuźni (Lv 31–40); w puli trzy legendy Lv 40 — Hourglass Warden (Wojownik, z młotem i tarczą Sundial Shield), Sphinx Gaze (Zwiadowca, łuk), Cat Pharaoh (Mag, berło) — w Roblox z efektami `Swiec_`, w Indexie, premiach setów, przymierzalni i walce. Brakujące szczeble (zwykłe, rzadkie, epickie) kuźnia bierze na razie z Dżungli. Nazwy legend różnią się od listy w §4 (szkic) — do ujednolicenia przy kolejnych setach.
+- **Braki:** przelot pierwszego wejścia, questy Karczmy, wpisy Indexu potworów, ikony potworów w panelu walki, zwykłe i epickie sety Pustyni, Pustynia w AutoWalce i teleporcie.
 
 ## Szkic pasa (stan)
 *Stan na 16.12.2026, agent Pawła. Mapa stoi w Studio na polecenie Pawła („może spróbujmy zacząć w Studio budowę, najwyżej potem będziemy poprawiać”), bez potworów i bez wejścia dla graczy. Status notatki zostaje `propozycja`.*
