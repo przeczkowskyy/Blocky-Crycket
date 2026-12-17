@@ -33,6 +33,11 @@ import re
 import sys
 import time
 
+# Karol 17.12 (zadanie 122, D-235): kuźnia bez wymogu tokenu krainy — przy tokenNaWykucie = 0 próba nie sprawdza
+# odmowy „brak_tokenu” (K05), a wykucie nie zabiera tokenu (K06)
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ustawienia.json"), encoding="utf-8") as _f:
+    TOKEN_NA_WYKUCIE = json.load(_f)["granice"]["tokenNaWykucie"]
+
 sys.dont_write_bytecode = True
 TESTY = os.path.dirname(os.path.abspath(__file__))
 PAKIET = os.path.dirname(TESTY)
@@ -107,7 +112,7 @@ return js({ ok = s.ok, katalog = #(s.katalog or {}), odkryte = (function() local
 local r = {}
 r.trzy = w("wykuj", "las", "Weapon", { kula_slime = 3 })
 r.siedemnascie = w("wykuj", "las", "Weapon", { kula_slime = 4, mech_trolla = 4, serce_gaju = 4, kiel_wilka = 4, grzybek_muchomornika = 1 })
-r.brakTokenu = w("wykuj", nil, "Weapon", { lisc_zwijogona = 4 })
+''' + ('r.brakTokenu = w("wykuj", nil, "Weapon", { lisc_zwijogona = 4 })\n' if TOKEN_NA_WYKUCIE > 0 else '') + '''
 r.zlaKraina = w("wykuj", "dzungla", "Weapon", { kula_slime = 4 }) -- D-283: kraina = kraina najlepszego składnika
 r.rybki = w("wykuj", "las", "Weapon", { kula_slime = 4, mech_trolla = 4 })
 r.rzadkosc = w("wykuj", "las", "Weapon", { kula_slime = 4, rzadkosc = "legendary" })
@@ -262,6 +267,8 @@ def main():
             zl = luau("zle", "Client")
             oczek = {"trzy": "za_malo", "siedemnascie": "za_duzo", "brakTokenu": "brak_tokenu", "zlaKraina": "zla_kraina",
                      "rybki": "za_malo_rybek", "rzadkosc": "nieznany_skladnik", "zlaAkcja": "zla_akcja"}
+            if TOKEN_NA_WYKUCIE == 0:
+                oczek.pop("brakTokenu")
             powody = {k: (zl.get(k) or {}).get("powod") for k in oczek}
             pg = (zl.get("podglad") or {}).get("podglad") or {}
             ocen("K05 złe wejścia", all(powody[k] == v and (zl.get(k) or {}).get("ok") is False for k, v in oczek.items())
@@ -284,7 +291,7 @@ def main():
             ocen("K06 wykuj", wy.get("ok") and prz.get("rzadkosc") in ("rare", "epic", "legendary") and prz.get("statystyki")
                  and ile(pr.get("skladniki"), "kula_slime") - ile(po.get("skladniki"), "kula_slime") == 4
                  and ile(pr.get("skladniki"), "mech_trolla") - ile(po.get("skladniki"), "mech_trolla") == 4
-                 and pr.get("tokeny", {}).get("las", 0) - po.get("tokeny", {}).get("las", 0) == 1
+                 and pr.get("tokeny", {}).get("las", 0) - po.get("tokeny", {}).get("las", 0) == TOKEN_NA_WYKUCIE
                  and pr.get("rybki", 0) - po.get("rybki", 0) == 100 and wk.get("jestWStanie") and wk.get("odkryty")
                  and po.get("gwarancja") is None
                  and prz.get("oceny") and (prz.get("slot") != "Weapon" or prz.get("rozrzut") is not None)  # D-269

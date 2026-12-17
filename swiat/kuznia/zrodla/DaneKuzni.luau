@@ -52,7 +52,7 @@ return {
 	},
 	kontenery = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory" },
 	sygnalWyniku = "WynikWalki",
-	granice = { min = 4, max = 16, sloty = 4, stos = 16, tokenNaWykucie = 1 },
+	granice = { min = 4, max = 16, sloty = 4, stos = 16, tokenNaWykucie = 0 },
 	lup = {
 		zwykly = { sztuk = 1, szansaDrugiej = 0.5, min = 1, max = 3 },
 		rzadki = { sztuk = 2, szansaDrugiej = 0, min = 2, max = 4 },
@@ -4828,5 +4828,5 @@ koniec = "sfx_umiejetnosc_rzut",
 koniecMocny = "sfx_awans_poziom",
 },
 	},
-	skrot = "79a56c434443",
+	skrot = "405f1ca722f7",
 }

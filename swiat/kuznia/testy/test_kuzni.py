@@ -350,7 +350,11 @@ class TestRegul(unittest.TestCase):
         self.assertTrue(LK.sprawdz_wsad(D, {s[0]: 4, s[1]: 4, s[2]: 4, s[3]: 4})[0])
         pelne = LK.dodaj_skladniki(D, LK.nowe(D), {i: 4 for i in s})
         tok = {"las": 1, "bagno": 0, "dzungla": 0}
-        self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[5]: 4}, tok), (False, "brak_tokenu"))
+        if D["granice"]["tokenNaWykucie"] > 0:
+            self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[5]: 4}, tok), (False, "brak_tokenu"))
+        else:
+            # Karol 17.12 (zadanie 122, D-235): kuźnia bez wymogu tokenu krainy — wsad Bagna bez tokenu Bagna przechodzi
+            self.assertTrue(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[5]: 4}, tok)[0])
         self.assertEqual(LK.plan(D, pelne, "wojownik", "bagno", "Weapon", {s[0]: 4}, tok), (False, "zla_kraina"))
         self.assertEqual(LK.plan(D, LK.nowe(D), "wojownik", "las", "Weapon", {s[0]: 4}, tok), (False, "brak_skladnikow"))
         self.assertTrue(LK.plan(D, pelne, "wojownik", "las", "Weapon", {s[0]: 4}, tok)[0])
