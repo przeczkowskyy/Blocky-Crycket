@@ -2,6 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T01:03:38+01:00",
- "prace": []
+ "aktualizacja": "2026-12-17T07:34:29+01:00",
+ "prace": [
+  {
+   "id": "pierwsza-umiejetnosc",
+   "tytul": "Pierwsza umiejetnosc klasy za darmo",
+   "stan": "w_toku",
+   "start": "2026-12-17T07:34:29+01:00",
+   "koniec_szacowany": "2026-12-17T10:00:00+01:00",
+   "aktualizacja": "2026-12-17T07:34:29+01:00",
+   "obszary": [
+    "src/server/SkillTree.server.luau",
+    "src/server/SkillSloty.server.luau",
+    "src/shared/SkillTreeData.luau",
+    "studio:ServerScriptService"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
