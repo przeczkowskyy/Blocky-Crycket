@@ -2,21 +2,39 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T07:39:26+01:00",
+ "aktualizacja": "2026-12-17T07:50:03+01:00",
  "prace": [
   {
    "id": "mistrz-zapis-proby",
    "tytul": "Zapis pionka Mistrza Gier i proby po balansie",
    "stan": "w_toku",
+   "etap": "wdrożenie i próby Play",
    "start": "2026-12-17T07:34:29+01:00",
    "koniec_szacowany": "2026-12-17T10:30:00+01:00",
-   "aktualizacja": "2026-12-17T07:34:29+01:00",
+   "aktualizacja": "2026-12-17T07:44:36+01:00",
    "obszary": [
     "swiat/stan_gracza",
     "swiat/test_walki2/testy",
     "swiat/las_pas_gra/testy",
     "swiat/dzungla_pas_gra/testy",
     "studio:StanGracza"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "poradnik-umiejetnosc",
+   "tytul": "Poradnik kupuje slot i umiejetnosc (245 b)",
+   "stan": "w_toku",
+   "start": "2026-12-17T07:50:03+01:00",
+   "koniec_szacowany": "2026-12-17T10:45:00+01:00",
+   "aktualizacja": "2026-12-17T07:50:03+01:00",
+   "obszary": [
+    "src/server/SkillTree.server.luau",
+    "src/server/SkillSloty.server.luau",
+    "src/shared/SkillTreeData.luau",
+    "swiat/poradnik/**",
+    "studio:ServerScriptService"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
