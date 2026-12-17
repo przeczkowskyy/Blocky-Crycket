@@ -3739,5 +3739,155 @@
     "asset": "116674157992323",
     "moderacja": "Approved",
     "use": true
+  },
+  "pustynia_epik_skarabeusz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_helm.glb",
+    "sha256": "896df0f188f804bc258e0e6e3b728717852970009141af335306a728ad4b43f8",
+    "czas": "2026-12-18 00:40",
+    "operacja": "6b93ad7b-108c-4727-a6bb-d1daf1a01179",
+    "asset": "126541883185987",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_skarabeusz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_klata.glb",
+    "sha256": "adfd01247d49172bdb9417db64267bc505a14b236bc930c792f6767cc9d1ee29",
+    "czas": "2026-12-18 00:40",
+    "operacja": "57e2a9e9-85e8-4ced-ad03-4f3f39790da8",
+    "asset": "94677003242385",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_skarabeusz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_rekawice.glb",
+    "sha256": "5deb4ba9385d6ba71fba2fc1c441c2157ba369db267848162c248fad371624d4",
+    "czas": "2026-12-18 00:40",
+    "operacja": "1c53048a-e735-46e7-8902-0f7704935e30",
+    "asset": "115699148341518",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_skarabeusz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_pas.glb",
+    "sha256": "50f561e7f326758439a7fa9c37c689c130b408a3e5ce072ad5f51e6670a72b34",
+    "czas": "2026-12-18 00:40",
+    "operacja": "3bfe6b48-b581-4eb2-8593-7c2462f386f8",
+    "asset": "110653238276217",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_skarabeusz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_buty.glb",
+    "sha256": "fc5a9e3555f26005282f73c81a075d4267174a414eed1c7a10640569df71e055",
+    "czas": "2026-12-18 00:40",
+    "operacja": "fd01c480-e705-41b2-9a6a-fbbb75aeaafe",
+    "asset": "83696162264476",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_cierniogon_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_helm.glb",
+    "sha256": "8ba502a3413d66a74ec6d766ffb3eeeeb7c3b92ea72e2eedcddde035b9433ba8",
+    "czas": "2026-12-18 00:40",
+    "operacja": "d9655a86-881b-4a86-a418-69f9ac525ebf",
+    "asset": "96590968112612",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_cierniogon_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_klata.glb",
+    "sha256": "1faf4c8833f2878c8404768ed4551a4e94f67f03161c7773bde92a1d903ead09",
+    "czas": "2026-12-18 00:40",
+    "operacja": "ed64adb8-50d6-43c2-9bc2-4dc3a65cb93f",
+    "asset": "120854856950814",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_cierniogon_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_rekawice.glb",
+    "sha256": "11c33ade5ecf678a633609058fba71f8b46fb63a4f2adea3fac2215e490ce737",
+    "czas": "2026-12-18 00:41",
+    "operacja": "5bcd0520-7ffe-487a-b1fe-bfff024940f9",
+    "asset": "114101898964215",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_cierniogon_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_pas.glb",
+    "sha256": "bd48e02a9f132196cd8feaa741cb1f2f62bdb01161510631e748b0b4f80f383c",
+    "czas": "2026-12-18 00:41",
+    "operacja": "34d0598b-ca3f-42cd-94e5-941381399295",
+    "asset": "139097945926431",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_cierniogon_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_buty.glb",
+    "sha256": "9330691379b063882840cc7c921af43b0ec9f43cd466bbabce5cad1f7767066c",
+    "czas": "2026-12-18 00:41",
+    "operacja": "8b6d4bbc-0a91-438e-aebe-db96420e67aa",
+    "asset": "85138400939624",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_piaskowir_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_piaskowir_helm.glb",
+    "sha256": "9106e2b2cade60a51829eb329005a21e70b683fd884efa4b00c14a6462390339",
+    "czas": "2026-12-18 00:41",
+    "operacja": "74fdafdd-fb38-4913-bd17-89144c90cf9a",
+    "asset": "100817249680347",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_piaskowir_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_piaskowir_klata.glb",
+    "sha256": "eb5207bba7308604e3e84ef4940e5891f5b84f5ba6314b687c6eb8b5d1583bff",
+    "czas": "2026-12-18 00:41",
+    "operacja": "16dbb86d-2f8a-4746-bccb-545970aa79fa",
+    "asset": "118135444305551",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_piaskowir_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_piaskowir_rekawice.glb",
+    "sha256": "6e2a6ba11032ccedb1f5882732b5f78363579af70592eb3377894eb791a7ea75",
+    "czas": "2026-12-18 00:41",
+    "operacja": "67d1e20f-24ba-47b4-a914-9a778527fcfa",
+    "asset": "107724797046261",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_piaskowir_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_piaskowir_pas.glb",
+    "sha256": "d39f6cdd36ea0972f250c4c564666e3cf218e66a91629e2c8f354f58b6c20b8b",
+    "czas": "2026-12-18 00:41",
+    "operacja": "01f009f3-8412-4630-a893-0a3f8cb0039f",
+    "asset": "88714975696608",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_epik_piaskowir_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_piaskowir_buty.glb",
+    "sha256": "355a8d35f3b26e6ed24ea034683a3ea87d167c6dff645739ccf81d16eba30d27",
+    "czas": "2026-12-18 00:41",
+    "operacja": "3780d40a-8d55-44f0-8f91-fe390137da24",
+    "asset": "77188870953369",
+    "moderacja": "Approved",
+    "use": true
   }
 }

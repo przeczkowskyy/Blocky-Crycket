@@ -584,6 +584,584 @@
    "set_en": "Cat Pharaoh",
    "kraina": "pustynia",
    "ikona_roblox": "rbxassetid://116709771154429"
+  },
+  {
+   "id": "pustynia_epik_skarabeusz_helm",
+   "nazwa": "Hełm Skarabeusza",
+   "opis": "zbroja gładka Pancerz Skarabeusza (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 10,
+    "Constitution": 10
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_skarabeusz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_skarabeusz_helm",
+   "nazwa_en": "Scarab Helm",
+   "rzadkosc": "epic",
+   "set": "Pancerz Skarabeusza",
+   "set_en": "Scarab Plate",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://87880164991917"
+  },
+  {
+   "id": "pustynia_epik_skarabeusz_klata",
+   "nazwa": "Pancerz Skarabeusza",
+   "opis": "zbroja gładka Pancerz Skarabeusza (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3550,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_skarabeusz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_skarabeusz_klata",
+   "nazwa_en": "Scarab Plate",
+   "rzadkosc": "epic",
+   "set": "Pancerz Skarabeusza",
+   "set_en": "Scarab Plate",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://134526370004487"
+  },
+  {
+   "id": "pustynia_epik_skarabeusz_rekawice",
+   "nazwa": "Rękawice Skarabeusza",
+   "opis": "zbroja gładka Pancerz Skarabeusza (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 13
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_skarabeusz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_skarabeusz_rekawice",
+   "nazwa_en": "Scarab Gauntlets",
+   "rzadkosc": "epic",
+   "set": "Pancerz Skarabeusza",
+   "set_en": "Scarab Plate",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://93816992264287"
+  },
+  {
+   "id": "pustynia_epik_skarabeusz_pas",
+   "nazwa": "Pas Skarabeusza",
+   "opis": "zbroja gładka Pancerz Skarabeusza (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 10
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_skarabeusz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_skarabeusz_pas",
+   "nazwa_en": "Scarab Belt",
+   "rzadkosc": "epic",
+   "set": "Pancerz Skarabeusza",
+   "set_en": "Scarab Plate",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://116411528201328"
+  },
+  {
+   "id": "pustynia_epik_skarabeusz_buty",
+   "nazwa": "Buty Skarabeusza",
+   "opis": "zbroja gładka Pancerz Skarabeusza (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 13
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_skarabeusz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_skarabeusz_buty",
+   "nazwa_en": "Scarab Boots",
+   "rzadkosc": "epic",
+   "set": "Pancerz Skarabeusza",
+   "set_en": "Scarab Plate",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://117863882165726"
+  },
+  {
+   "id": "pustynia_epik_cierniogon_helm",
+   "nazwa": "Kaptur Cierniogona",
+   "opis": "zbroja gładka Strój Cierniogona (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 10,
+    "Dexterity": 13
+   },
+   "krok": {
+    "Luck": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_cierniogon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_cierniogon_helm",
+   "nazwa_en": "Thorntail Hood",
+   "rzadkosc": "epic",
+   "set": "Strój Cierniogona",
+   "set_en": "Thorntail Garb",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://74147820048013"
+  },
+  {
+   "id": "pustynia_epik_cierniogon_klata",
+   "nazwa": "Kamizelka Cierniogona",
+   "opis": "zbroja gładka Strój Cierniogona (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3550,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_cierniogon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_cierniogon_klata",
+   "nazwa_en": "Thorntail Vest",
+   "rzadkosc": "epic",
+   "set": "Strój Cierniogona",
+   "set_en": "Thorntail Garb",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://82929264563607"
+  },
+  {
+   "id": "pustynia_epik_cierniogon_rekawice",
+   "nazwa": "Rękawice Cierniogona",
+   "opis": "zbroja gładka Strój Cierniogona (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 13
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_cierniogon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_cierniogon_rekawice",
+   "nazwa_en": "Thorntail Mitts",
+   "rzadkosc": "epic",
+   "set": "Strój Cierniogona",
+   "set_en": "Thorntail Garb",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://106172330842393"
+  },
+  {
+   "id": "pustynia_epik_cierniogon_pas",
+   "nazwa": "Pas Cierniogona",
+   "opis": "zbroja gładka Strój Cierniogona (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 10
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_cierniogon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_cierniogon_pas",
+   "nazwa_en": "Thorntail Belt",
+   "rzadkosc": "epic",
+   "set": "Strój Cierniogona",
+   "set_en": "Thorntail Garb",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://104552709735979"
+  },
+  {
+   "id": "pustynia_epik_cierniogon_buty",
+   "nazwa": "Buty Cierniogona",
+   "opis": "zbroja gładka Strój Cierniogona (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 13
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_cierniogon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_cierniogon_buty",
+   "nazwa_en": "Thorntail Boots",
+   "rzadkosc": "epic",
+   "set": "Strój Cierniogona",
+   "set_en": "Thorntail Garb",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://117122050041732"
+  },
+  {
+   "id": "pustynia_epik_piaskowir_helm",
+   "nazwa": "Kapelusz Piaskowira",
+   "opis": "zbroja gładka Szaty Piaskowira (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2950,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 10,
+    "Intelligence": 13
+   },
+   "krok": {
+    "Constitution": 4,
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_piaskowir",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_piaskowir_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_piaskowir_helm",
+   "nazwa_en": "Sandwhirl Hat",
+   "rzadkosc": "epic",
+   "set": "Szaty Piaskowira",
+   "set_en": "Sandwhirl Robes",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://133195681082941"
+  },
+  {
+   "id": "pustynia_epik_piaskowir_klata",
+   "nazwa": "Szata Piaskowira",
+   "opis": "zbroja gładka Szaty Piaskowira (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4300,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 23,
+    "Constitution": 10
+   },
+   "krok": {
+    "pancerz": 6,
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_piaskowir",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_piaskowir_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_piaskowir_klata",
+   "nazwa_en": "Sandwhirl Robe",
+   "rzadkosc": "epic",
+   "set": "Szaty Piaskowira",
+   "set_en": "Sandwhirl Robes",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://101998597008683"
+  },
+  {
+   "id": "pustynia_epik_piaskowir_rekawice",
+   "nazwa": "Rękawice-Wiry z Pyłu",
+   "opis": "zbroja gładka Szaty Piaskowira (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 13
+   },
+   "krok": {
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_piaskowir",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_piaskowir_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_piaskowir_rekawice",
+   "nazwa_en": "Dust Vortex Gloves",
+   "rzadkosc": "epic",
+   "set": "Szaty Piaskowira",
+   "set_en": "Sandwhirl Robes",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://125918402165682"
+  },
+  {
+   "id": "pustynia_epik_piaskowir_pas",
+   "nazwa": "Szarfa Piaskowira",
+   "opis": "zbroja gładka Szaty Piaskowira (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 2400,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 10,
+    "Strength": 10
+   },
+   "krok": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_piaskowir",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_piaskowir_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_piaskowir_pas",
+   "nazwa_en": "Sandwhirl Sash",
+   "rzadkosc": "epic",
+   "set": "Szaty Piaskowira",
+   "set_en": "Sandwhirl Robes",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://81852157333036"
+  },
+  {
+   "id": "pustynia_epik_piaskowir_buty",
+   "nazwa": "Buty Tornada",
+   "opis": "zbroja gładka Szaty Piaskowira (epicka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 38,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 13
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_epik_piaskowir",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_epik_piaskowir_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_epik_piaskowir_buty",
+   "nazwa_en": "Sandwhirl Boots",
+   "rzadkosc": "epic",
+   "set": "Szaty Piaskowira",
+   "set_en": "Sandwhirl Robes",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://137853707245754"
   }
  ]
 }

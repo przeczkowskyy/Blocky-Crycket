@@ -256,6 +256,27 @@ return {
 			{ id = "legenda_kaplan_zacmienia_pas", nazwa = "Eclipse Priest Belt", slot = "Belt" },
 			{ id = "legenda_kaplan_zacmienia_buty", nazwa = "Eclipse Priest Boots", slot = "Boots" },
 		} },
+		{ id = "pustynia_epik_skarabeusz", nazwa = "Scarab Plate", klasa = "Warrior", kraina = "pustynia", rzadkosc = "epic", poziom = 38, przedmioty = {
+			{ id = "pustynia_epik_skarabeusz_helm", nazwa = "Scarab Helm", slot = "Helmet" },
+			{ id = "pustynia_epik_skarabeusz_klata", nazwa = "Scarab Plate", slot = "Chest" },
+			{ id = "pustynia_epik_skarabeusz_rekawice", nazwa = "Scarab Gauntlets", slot = "Gloves" },
+			{ id = "pustynia_epik_skarabeusz_pas", nazwa = "Scarab Belt", slot = "Belt" },
+			{ id = "pustynia_epik_skarabeusz_buty", nazwa = "Scarab Boots", slot = "Boots" },
+		} },
+		{ id = "pustynia_epik_cierniogon", nazwa = "Thorntail Garb", klasa = "Scout", kraina = "pustynia", rzadkosc = "epic", poziom = 38, przedmioty = {
+			{ id = "pustynia_epik_cierniogon_helm", nazwa = "Thorntail Hood", slot = "Helmet" },
+			{ id = "pustynia_epik_cierniogon_klata", nazwa = "Thorntail Vest", slot = "Chest" },
+			{ id = "pustynia_epik_cierniogon_rekawice", nazwa = "Thorntail Mitts", slot = "Gloves" },
+			{ id = "pustynia_epik_cierniogon_pas", nazwa = "Thorntail Belt", slot = "Belt" },
+			{ id = "pustynia_epik_cierniogon_buty", nazwa = "Thorntail Boots", slot = "Boots" },
+		} },
+		{ id = "pustynia_epik_piaskowir", nazwa = "Sandwhirl Robes", klasa = "Mage", kraina = "pustynia", rzadkosc = "epic", poziom = 38, przedmioty = {
+			{ id = "pustynia_epik_piaskowir_helm", nazwa = "Sandwhirl Hat", slot = "Helmet" },
+			{ id = "pustynia_epik_piaskowir_klata", nazwa = "Sandwhirl Robe", slot = "Chest" },
+			{ id = "pustynia_epik_piaskowir_rekawice", nazwa = "Dust Vortex Gloves", slot = "Gloves" },
+			{ id = "pustynia_epik_piaskowir_pas", nazwa = "Sandwhirl Sash", slot = "Belt" },
+			{ id = "pustynia_epik_piaskowir_buty", nazwa = "Sandwhirl Boots", slot = "Boots" },
+		} },
 		{ id = "pustynia_legenda_klepsydra", nazwa = "Hourglass Warden", klasa = "Warrior", kraina = "pustynia", rzadkosc = "legendary", poziom = 40, przedmioty = {
 			{ id = "pustynia_legenda_klepsydra_helm", nazwa = "Hourglass Warden Helm", slot = "Helmet" },
 			{ id = "pustynia_legenda_klepsydra_klata", nazwa = "Hourglass Warden Plate", slot = "Chest" },

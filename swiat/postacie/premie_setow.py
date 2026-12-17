@@ -41,6 +41,9 @@ DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty
                  "las_legenda_straznik", "las_legenda_jelen", "las_legenda_zoladz",
                  # Karol 17.12.2026 (zadanie: kuźnia Pustyni): legendy Pustyni (sety_pustynia_sklep.py)
                  "pustynia_legenda_klepsydra", "pustynia_legenda_sfinks", "pustynia_legenda_faraon")
+# Karol 18.12.2026 (zadanie: epiki Pustyni): epiki Lv 38 (sety_pustynia_sklep.py) — liczone na samym końcu klasy, żeby
+# druga statystyka dotychczasowych setów (w tym legend Lasu i Pustyni) się nie przesunęła
+DOPISANE_D299E = ("pustynia_epik_skarabeusz", "pustynia_epik_cierniogon", "pustynia_epik_piaskowir")
 RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
              "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}
@@ -92,7 +95,7 @@ def sety():
     wynik, licz = [], {}
     # kolejność jak przed D-285 (Rare liczony jak zwykły, sety dopisane w D-285 na końcu klasy) —
     # druga statystyka dotychczasowych setów się nie przesuwa
-    for sid in sorted(S, key=lambda i: (S[i]["klasa"], i in DOPISANE_D285, ["common", "epic", "legendary", "unique"].index(
+    for sid in sorted(S, key=lambda i: (S[i]["klasa"], (i in DOPISANE_D285) + 2 * (i in DOPISANE_D299E), ["common", "epic", "legendary", "unique"].index(
                                             "common" if S[i]["rzadkosc"] == "rare" else S[i]["rzadkosc"]),
                                         S[i]["kraina"] or "~", i)):
         s = S[sid]

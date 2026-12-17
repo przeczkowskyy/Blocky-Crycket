@@ -440,4 +440,24 @@ return {
 	pustynia_legenda_sfinks_pas = "rbxassetid://91512965413624", -- Sphinx Gaze Belt
 	pustynia_legenda_sfinks_rekawice = "rbxassetid://119507419187105", -- Sphinx Gaze Gloves
 	tarcza_zegar_sloneczny = "rbxassetid://139374683909591", -- Sundial Shield
+	-- Karol 18.12.2026 (zadanie: epiki Pustyni — D-299): epiki Pustyni Lv 38 — rejestr swiat/postacie/sety_pustynia_ikony.json
+	pustynia_epik_cierniogon = "rbxassetid://131019617218599", -- Cactus Bead Bow
+	pustynia_epik_cierniogon_buty = "rbxassetid://117122050041732", -- Thorntail Boots
+	pustynia_epik_cierniogon_helm = "rbxassetid://74147820048013", -- Thorntail Hood
+	pustynia_epik_cierniogon_klata = "rbxassetid://82929264563607", -- Thorntail Vest
+	pustynia_epik_cierniogon_pas = "rbxassetid://104552709735979", -- Thorntail Belt
+	pustynia_epik_cierniogon_rekawice = "rbxassetid://106172330842393", -- Thorntail Mitts
+	pustynia_epik_piaskowir = "rbxassetid://102951923124528", -- Sand Planet Staff
+	pustynia_epik_piaskowir_buty = "rbxassetid://137853707245754", -- Sandwhirl Boots
+	pustynia_epik_piaskowir_helm = "rbxassetid://133195681082941", -- Sandwhirl Hat
+	pustynia_epik_piaskowir_klata = "rbxassetid://101998597008683", -- Sandwhirl Robe
+	pustynia_epik_piaskowir_pas = "rbxassetid://81852157333036", -- Sandwhirl Sash
+	pustynia_epik_piaskowir_rekawice = "rbxassetid://125918402165682", -- Dust Vortex Gloves
+	pustynia_epik_skarabeusz = "rbxassetid://118326126925370", -- Sand Flail
+	pustynia_epik_skarabeusz_buty = "rbxassetid://117863882165726", -- Scarab Boots
+	pustynia_epik_skarabeusz_helm = "rbxassetid://87880164991917", -- Scarab Helm
+	pustynia_epik_skarabeusz_klata = "rbxassetid://134526370004487", -- Scarab Plate
+	pustynia_epik_skarabeusz_pas = "rbxassetid://116411528201328", -- Scarab Belt
+	pustynia_epik_skarabeusz_rekawice = "rbxassetid://93816992264287", -- Scarab Gauntlets
+	tarcza_zwiniety_skarabeusz = "rbxassetid://72939992566668", -- Curled Scarab Shield
 }

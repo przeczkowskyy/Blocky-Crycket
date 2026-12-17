@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 4
+      "Y180": 8
     },
-    "sprawdzono": "2026-12-17 23:50"
+    "sprawdzono": "2026-12-18 00:43"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3285,6 +3285,102 @@
         0.0,
         -0.3,
         0.121
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_epik_skarabeusz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_skarabeusz.glb",
+    "sha256": "6aeded8fe0430b5fdd744edfe8942197de6fbb84807d01c4a61b5abb8f87a4bb",
+    "czas": "2026-12-18 00:41",
+    "operacja": "758fae7a-1e5a-4e82-aeb4-bcc58aef3213",
+    "asset": "102207244975201",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_epik_skarabeusz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.7575,
+        -0.356,
+        -0.003
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_epik_cierniogon": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_cierniogon.glb",
+    "sha256": "24e9bb7a07390ec529721d55d0c69f6995a1df6281fd7165e98a664416cd61c9",
+    "czas": "2026-12-18 00:41",
+    "operacja": "d4320eb1-b68f-4713-becc-aee57e09d636",
+    "asset": "110716574051980",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_epik_cierniogon",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.004,
+        -0.2285
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_epik_piaskowir": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_piaskowir.glb",
+    "sha256": "919cdfb00cdd77cbf6aca878943605d68926450a4d359f2ee2e9f07da4372cdc",
+    "czas": "2026-12-18 00:41",
+    "operacja": "0a796fae-e4e4-4cf9-bc12-f7e1ea25e06a",
+    "asset": "91689112940109",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_epik_piaskowir",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0015,
+        -0.7555,
+        0.0005
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_zwiniety_skarabeusz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_skarabeusz.glb",
+    "sha256": "03b3674da6371d6a6c202b444d92d5daa8a857ab061ce330e0e352a54b755afd",
+    "czas": "2026-12-18 00:42",
+    "operacja": "549e3963-897f-4858-bf3e-f6ec813a3814",
+    "asset": "95675405301970",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_skarabeusz",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3005,
+        0.186
       ],
       "rot": [
         0,
