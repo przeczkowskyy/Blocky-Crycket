@@ -241,7 +241,7 @@
    [
     "pustynia_epik_cierniogon_helm/Helm",
     "LeftLowerArm/Prega reka 0",
-    0.203,
+    0.167,
     "skok:9"
    ],
    [
@@ -303,12 +303,6 @@
     "TailTip/Ogon srodek",
     0.108,
     "chod:15"
-   ],
-   [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
    ],
    [
     "pustynia_epik_cierniogon_rekawice/Rekawica",
@@ -375,12 +369,6 @@
     "Tail/Ogon nasada",
     0.078,
     "chod:3"
-   ],
-   [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Prega reka 0",
-    0.076,
-    "atak:9"
    ],
    [
     "pustynia_epik_cierniogon_klata/Naramiennik",
@@ -451,12 +439,6 @@
     "chod:15"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
-   ],
-   [
     "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.103,
@@ -507,16 +489,16 @@
     "atak:15"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "TailTip/Ogon kepka 0",
-    0.199,
-    "bieg:3"
-   ],
-   [
     "pustynia_epik_cierniogon_klata/Naramiennik",
     "Head/Lata bok L1",
     0.197,
     "spadanie:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "TailTip/Ogon kepka 0",
+    0.197,
+    "bieg:3"
    ],
    [
     "pustynia_epik_cierniogon_klata/Klata",
@@ -579,12 +561,6 @@
     "chod:12"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
-   ],
-   [
     "pustynia_epik_cierniogon_rekawice/Rekawica",
     "TailTip/Ogon b",
     0.103,
@@ -633,12 +609,6 @@
     "chod:3"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "LeftLowerArm/Lata reka",
-    0.064,
-    "skok:9"
-   ],
-   [
     "pustynia_epik_cierniogon_buty/But_Golen",
     "LowerTorso/Spodenki",
     0.062,
@@ -657,6 +627,12 @@
     "LeftLowerArm/Futro przedramie",
     0.234,
     "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "TailTip/Plomyk",
+    0.197,
+    "bieg:3"
    ],
    [
     "pustynia_epik_cierniogon_rekawice/Rekawica",
@@ -713,12 +689,6 @@
     "atak:6"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
-   ],
-   [
     "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
     "RightUpperArm/Futro ramie",
     0.103,
@@ -767,12 +737,6 @@
     "atak:3"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "LeftLowerArm/Runa 0",
-    0.073,
-    "skok:9"
-   ],
-   [
     "pustynia_epik_cierniogon_klata/Klata",
     "TailTip/Plomyk",
     0.069,
@@ -809,6 +773,12 @@
     "TailTip/Kita zabek",
     0.2,
     "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "TailTip/Kita czubek",
+    0.2,
+    "atak:15"
    ],
    [
     "pustynia_epik_cierniogon_klata/Klata",
@@ -869,12 +839,6 @@
     "TailTip/Kita zabek 2",
     0.109,
     "chod:15"
-   ],
-   [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
    ],
    [
     "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
@@ -981,12 +945,6 @@
     "chod:15"
    ],
    [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
-   ],
-   [
     "pustynia_epik_cierniogon_rekawice/Rekawica",
     "TailTip/Ogon pasek 2",
     0.106,
@@ -1053,12 +1011,6 @@
     "TailTip/Grot ogona",
     0.116,
     "chod:15"
-   ],
-   [
-    "pustynia_epik_cierniogon_helm/Helm",
-    "RightLowerArm/Futro przedramie",
-    0.107,
-    "atak:9"
    ],
    [
     "pustynia_epik_cierniogon_rekawice/Rekawica (P)",

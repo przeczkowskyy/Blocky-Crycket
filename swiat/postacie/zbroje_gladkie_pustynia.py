@@ -780,7 +780,12 @@ def _kwiat_plaski(S, srodek, r, ile=8, ton_a="f", ton_aj="fj", ton_b="v", ton_bj
 
 def cierniogon_helm():
     S = "Helm"
-    cz = SZ.kaptur(S, "g", "gj", "gd", rant="gd", szpic=0.0, kolnierz=True, wys=3.66)
+    cz = SZ.kaptur(S, "g", "gj", "gd", rant="gd", szpic=0.0, kolnierz=False, wys=3.66)
+    # kołnierz tylko na barkach i karku (jak w kaptur_bez_maski, helmy_nowe.py): domyślny wystawał z przodu (z 0,87)
+    # przed głowę kota i zasłaniał pyszczek i brodę; tu przód schowany w głowie (z ≤ 0,57)
+    cz.append(loft(S, [(0, 1.86, -0.25), (0, 1.92, -0.25), (0, 1.99, -0.27)], [1.18, 1.22, 1.1], [0.79, 0.82, 0.72],
+                   "g", n=2.6, segm=28, kopula=0.35, ile=6,
+                   tony=[{"ny": [0.45, 1.0], "ton": "gj"}, {"ny": [-1.0, -0.5], "ton": "gd"}]))
     # łuk z kaktusowych kulek wokół kaptura (ogon skorpiona): od prawego boku nad ramieniem, przez wierzch, do lewego
     # górnego rogu; kulki maleją, między nimi cienka łodyga
     R0, CY, CZ_ = 1.34, 3.02, -0.5
