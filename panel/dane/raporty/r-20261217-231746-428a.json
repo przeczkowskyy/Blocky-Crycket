@@ -1,0 +1,26 @@
+{
+ "id": "r-20261217-231746-428a",
+ "tytul": "Część Pawła: okna na telefonie i Pustynia za zamkniętą bramą (wersja 1589)",
+ "opis_md": "Karol 17.12 wieczór: Paweł jest na wakacjach i prosił, żeby dokończyć jego część. Zakres: **Pustynia + zaległe okna Pawła**. Opublikowane jako **wersja 1589**.\n\n**Okna Pawła (plansza 1, Galaxy A06 705 × 338):**\n- sklep: 2 karty w rzędzie, przewijana lista; napisy poniżej 11 px: 30 z 36 → 0;\n- ekwipunek: statystyki 7 → 12 px; w nagłówku plecaka 3 sloty umiejętności do podglądu, dotknięcie otwiera drzewko na SKILLS (zakładanie dalej w drzewku, D-279 — pytanie 249);\n- drzewko: heksy prawie 2 razy większe, szczypanie do ×3; pety: większe napisy, naklejka PEN na pecie w zagrodzie (na planszy włączona na pokaz);\n- TELEPORT szary, dopóki zablokowany; cieńsza rama karty przedmiotu; kuźnia bez wymogu tokenu krainy (D-235).\n- 11 z 17 zaległych zadań było już zrobionych — odhaczone w Zadaniach.\n\n**Pustynia (plansze 2–3) — grywalna, ale zamknięta dla graczy** do decyzji Karola o wyglądzie potworów (pytanie 244):\n- walki z pięcioma potworami na arenie Pustyni, łup, brama po kluczu Strażnika Dżungli, Strażnik Klepsydry rozsypuje się po porażce;\n- balans: Sfinks 8–15% → 34–46% wygranych, Strażnik 15–22% → ok. 34% (jak cel z D-111);\n- jajko: ikony petów, napis DESERT EGG, pet po wykluciu nie rośnie;\n- próba Play 12/13, 0 błędów; źle: kupno jajka klawiszem E w próbie (do sprawdzenia przed otwarciem).\n- Braki: przelot pierwszego wejścia, questy, Index, teleport, ikona bossa w panelu walki, przedmioty kuźni (poziomy 31–40, D-299).\n\nKoszt: ok. 510 tys. tokenów dwóch agentów (tryb oszczędny od 22:20).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T23:17:46+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/pustynia_pas_gra/README.md",
+   "etykieta": "Pustynia — warstwa gry"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/client/SklepRobuxClient.client.luau",
+   "etykieta": "Sklep (telefon)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
