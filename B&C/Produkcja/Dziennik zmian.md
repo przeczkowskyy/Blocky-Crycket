@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 23:45 · Claude Code u Karola (Pustynia grywalna za zamkniętą bramą)
+- **Na zlecenie Karola** (Paweł na wakacjach, „Pustynia + zaległe okna Pawła”; tryb oszczędny od 22:20). Wygląd potworów bez zmian — czeka na Karola (pytanie 244), więc Pustynia zostaje zamknięta dla graczy.
+- **Warstwa gry `swiat/pustynia_pas_gra/`** na wzór Dżungli, na mapie `PustyniaPasSzkic`: potwory na poziomach 45–65, aktorzy z rigów Pawła i jego efekty (`EfektyPustyni`) w prawdziwej walce na arenie Pustyni (D-298), łup zapisywany w stanie gracza, Strażnik Klepsydry rozsypuje się po łupie, brama Szczytów za nim „wkrótce”. Brama z Dżungli dalej pokazuje „Desert coming soon”; przełącznik próby ją zdejmuje, a bez klucza gracz jest cofany.
+- **Balans** (symulacja 300 ziaren, W/Z/M na poziomie potwora): Sfinks 8/15/12 → 41/34/46%, Strażnik 17/22/15 → 34/33/34% (cel z D-111), Sandwhirl 59/59/50 → 73/71/64%, Scarab 66/74/90 → 72/77/84%, Scorpion bez zmian.
+- **Jajko Pustyni:** ikony pięciu petów w `IkonyPetow` (wycinki z renderów 3D, nie rysunki jak u reszty), „DESERT EGG” w scenkach jajka, pet w scence wyklucia ma rozmiar ze świata (dotąd po wykluciu rósł do 57%). Drugie „Jajko Pustyni” stało poza mapą (X 3952) i serwer brał je zamiast właściwego — przeniesione do `JajkaCandyPodglad` bez `JajkoId` (do cofnięcia). Cena 2700 robocza.
+- **Sprawdzone:** testy offline `test_pustyni.py` 13/13 i testy styku lasu, Dżungli, stanu gracza, cutscenki; próba Play 12/13, 0 błędów konsoli. **Źle:** P07 — kupno jajka klawiszem E nie wywołało zakupu (pewnie scenka klucza bramy trzymała postać w próbie) — do sprawdzenia przed otwarciem.
+- **Otwarcie** (po decyzji o stylu): trzy kroki w `swiat/pustynia_pas_gra/README.md`; Dżungli nie trzeba ruszać.
+- **Braki:** przelot pierwszego wejścia, questy Karczmy, Index, AutoWalka, teleport, poradnik, biżuteria, ikony potworów w panelu walki, przedmioty kuźni Pustyni (D-299) — w [[Zadania]].
+- Pliki: `swiat/pustynia_pas_gra/*` (nowy), `swiat/pustynia_potwory/do_gry/walka.py`, `PokazPotworow.client.luau`, README; haczyk `PrzygotowanieAktorow` we wspólnych `SerwerPotworow`/`KlientPotworow`, `PustyniaPasGra` w źródłach łupu (`swiat/stan_gracza`, `SerwerWalki2`), opcja `kontrola_plyty` w `las_pas_gra`; pliki Pawła z komentarzem „Karol 17.12”: `src/client/JajkoKoroweClient`, `WyklucieCandy`, `src/server/JajkoKorowe.server`, `src/shared/IkonyPetow.luau`; `assets/manifest.json`; [[Pustynia — plan krainy (propozycja)]] (stan). Commity c931c6cf, ce48fc66, 04c2adc5, babb7126. Zrzuty: `swiat/pustynia_pas_gra/klatki/01_walka_skarabeusz.jpg`, `02_straznik_klepsydry.jpg`.
+
 ## 2026-12-17 23:30 · Claude Code u Karola (zaległe okna Pawła: napisy na telefonie, PEN, TELEPORT, kuźnia bez tokenu)
 - **Na zlecenie Karola** (Paweł na wakacjach, zakres „Pustynia + zaległe okna Pawła”); w trakcie Karol: „Optymalizuj prędkość prac i wydatki tokenów” — jedna zbiorcza próba na koniec, bez filmów, węższy zakres.
 - **Przegląd 17 otwartych zadań okien:** 11 było już zrobionych (odświeżanie EQ po łupie, ENCHANT poza kółkiem, kuźnia po angielsku, test K05, lista umiejętności, pasy w kinach, ikony broni i mieczy, składniki na ekranie łupu, opis na karcie) — odhaczone w [[Zadania]].
