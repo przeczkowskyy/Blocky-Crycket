@@ -51,6 +51,10 @@ POTWORY = [
     ("zwijogon", "zwijogon", "dzungla"), ("gebokwiat", "gebokwiat", "dzungla"),
     ("kokosowy_silacz", "kokosowy_silacz", "dzungla"), ("pancernik_ruin", "pancernik_ruin", "dzungla"),
     ("waz_stu_lian", "waz_stu_lian", "dzungla"),
+    # Pustynia (18.12.2026): portrety robi swiat/pustynia_potwory/render.py portrety (przezroczysty render + ta sama obróbka),
+    # prosto do ikony/<klucz>.png — bez folderu postaci, stąd None
+    ("skarabeusz_kulacz", None, "pustynia"), ("piaskowir", None, "pustynia"), ("skorpion_cierniogon", None, "pustynia"),
+    ("kamienny_sfinks", None, "pustynia"), ("straznik_klepsydry", None, "pustynia"),
 ]
 
 
@@ -113,15 +117,22 @@ def obrob_jedna(zrodlo, cel):
     Image.fromarray(out, "RGBA").save(cel, optimize=True)
 
 
-def cmd_obrob(_a):
+def cmd_obrob(a):
     d = wczytaj()
     ik = d.setdefault("ikony", {})
     for klucz, postac, biom in POTWORY:
-        zrodlo = os.path.join(WYNIK_POSTACI, postac, postac + "_ikona.png")
-        if not os.path.isfile(zrodlo):
-            raise SystemExit("brak ikony: " + rel(zrodlo))
+        if getattr(a, "biom", None) and biom != a.biom:
+            continue
         cel = os.path.join(KATALOG, klucz + ".png")
-        obrob_jedna(zrodlo, cel)
+        if postac is None:                      # Pustynia: ikonę już obrobił render.py portrety
+            if not os.path.isfile(cel):
+                raise SystemExit("brak ikony: %s (najpierw: python -B swiat/pustynia_potwory/render.py portrety)" % rel(cel))
+            zrodlo = os.path.join(REPO, "swiat", "pustynia_potwory", "render.py")
+        else:
+            zrodlo = os.path.join(WYNIK_POSTACI, postac, postac + "_ikona.png")
+            if not os.path.isfile(zrodlo):
+                raise SystemExit("brak ikony: " + rel(zrodlo))
+            obrob_jedna(zrodlo, cel)
         e = ik.setdefault(klucz, {})
         nowe = sha(cel)
         if e.get("sha256") and e["sha256"] != nowe and e.get("obraz"):
@@ -354,7 +365,9 @@ def cmd_luau(_a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("obrob").set_defaults(fn=cmd_obrob)
+    o = sub.add_parser("obrob")
+    o.add_argument("--biom", help="tylko ten biom (np. pustynia)")
+    o.set_defaults(fn=cmd_obrob)
     w = sub.add_parser("wgraj")
     w.add_argument("--sucho", action="store_true")
     w.add_argument("--studio", default=None)

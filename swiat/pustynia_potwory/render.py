@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Rendery szkiców potworów Pustyni i plansze do akceptacji.
 
-    python -B swiat/pustynia_potwory/render.py [robocze|plansze|runda3|kontrola|poprawki|jajko]
+    python -B swiat/pustynia_potwory/render.py [robocze|plansze|runda3|kontrola|poprawki|jajko|portrety]
 
 `przed:<id>` = model sprzed drugiej rundy, `r2:<id>` = sprzed trzeciej; oba czytane z historii gita (commity PRZED i RUNDA2).
 
@@ -87,6 +87,19 @@ def main():
                 S.paste(Image.open(os.path.join(TMP, "rob_%s_%d.png" % (n, j))).convert("RGB"), (560 * i, 560 * j))
         S.save(os.path.join(TMP, "robocze.jpg"), quality=88)
         print(os.path.join(TMP, "robocze.jpg"))
+        return
+    if tryb == "portrety":
+        # 18.12.2026 (zadanie: portrety potworów Pustyni w panelu walki): przezroczyste portrety 512 px z obrysem, wyższe postacie
+        # jako popiersia (atrybut „gora” = jaka część wysokości od góry); obróbka do swiat/test_walki2/ikony/<id>.png
+        gora = {"piaskowir": 0.62, "kamienny_sfinks": 0.6, "straznik_klepsydry": 0.42}
+        blender({"modele": {n: model(n) for n in NOWE}, "ujecia": [
+            {"t": "portret", "ids": [n], "plik": "por_%s.png" % n, "kier": [0.3, 0.45, 1.0], "wym": [512, 512], "maska": True,
+             "margines": 1.06, "gora": gora.get(n)} for n in NOWE]})
+        sys.path.insert(0, os.path.join(REPO, "swiat", "test_walki2"))
+        import ikony_potworow as ik
+        for n in NOWE:
+            ik.obrob_jedna(os.path.join(TMP, "por_%s.png" % n), os.path.join(ik.KATALOG, n + ".png"))
+            print("  ikona", n)
         return
     import plansze
     if tryb == "jajko":

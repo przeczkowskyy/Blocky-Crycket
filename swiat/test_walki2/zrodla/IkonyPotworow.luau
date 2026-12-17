@@ -23,4 +23,9 @@ return {
 	kokosowy_silacz = "rbxassetid://71108289254396", -- dzungla
 	pancernik_ruin = "rbxassetid://82163879270413", -- dzungla
 	waz_stu_lian = "rbxassetid://85665694696945", -- dzungla
+	skarabeusz_kulacz = "rbxassetid://134993215833749", -- pustynia
+	piaskowir = "rbxassetid://119133140004246", -- pustynia
+	skorpion_cierniogon = "rbxassetid://136246842020608", -- pustynia
+	kamienny_sfinks = "rbxassetid://131969485822439", -- pustynia
+	straznik_klepsydry = "rbxassetid://77572876774514", -- pustynia
 }

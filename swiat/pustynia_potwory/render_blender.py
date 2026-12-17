@@ -82,6 +82,9 @@ def main():
         if u["t"] == "portret":
             bpy.context.view_layer.update()
             pts = bp.punkty(M[u["ids"][0]]["render"])
+            if u.get("gora"):                                          # popiersie: kadr tylko na górnej części (portret w walce)
+                lo, hi = min(p.z for p in pts), max(p.z for p in pts)
+                pts = [p for p in pts if p.z >= hi - (hi - lo) * u["gora"]]
             kam(sc, u["kier"], pts, W, H, margines=u.get("margines", 1.12))
         else:
             x, opis, kol = 0.0, {}, []
