@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 00:40 · Claude Code u Karola (sesja nocna: jajko Pustyni działa, portrety potworów Pustyni w walce, zakładka DESERT w Indexie)
+- **Kupno jajka w Oazie (P07):** to nie był błąd gry. Jajko stoi za bramą Dżungli, a w scence klucza bramy podpowiedzi E są wyłączone i postać jest trzymana; w próbie z 17.12 klawisz poszedł w trakcie scenki. Po scence E kupuje i wykluwa peta (Gold −2700, licznik kupionych jajek +1) — potwierdzone w trzech próbach. Kod gry bez zmian; próba Pustyni (`swiat/pustynia_pas_gra/testy/proba_play.py`) czeka na koniec scenki, ma opcję `--tylko-jajko` i punkt P09 (Index).
+- **Portrety potworów Pustyni w panelu walki:** pięć przezroczystych renderów z Blendera (popiersia Piaskowira, Sfinksa i Strażnika), wgrane, zatwierdzone przez Roblox; rejestr `swiat/test_walki2/ikony_potworow.json`, moduł `IkonyPotworow` (20 wpisów) w Studio. Tryb `render.py portrety` w `swiat/pustynia_potwory`.
+- **Index:** w ITEMS piaskowa zakładka DESERT (na razie set Hourglass Warden — sety epickie, rzadkie i zwykłe dojdą z kuźnią); w PETS wiersz jajka Pustyni, lista przewija się przy czterech krainach. Nowe obrazy: zakładka `IdxKrainaPiaskowa`, ikona jajka z Blendera (w chwili wgrania jeszcze w moderacji). Zmienione pliki Pawła (na polecenie Karola, komentarze „Karol 18.12”): `OknoIndeksuClient`, `Indeks.server`, `CandyKit` (ręcznie dwie linie — generator `tools/candy_kit.py` cofnąłby ręczną zmianę kafli drzewka z 16.12).
+- **Sprawdzenie:** próba Play Pustyni 15/15, 0 błędów konsoli; zrzuty `swiat/pustynia_pas_gra/klatki/02–05`. Nie publikowane (publikacja rano).
+- **Commity:** a38c9b38, 33c32ff3, f05f548e, 627a5cd8. Zadania: zaznaczone jajko i Index w bloku „Paweł na wakacjach”.
+
 ## 2026-12-18 00:15 · Claude Code u Karola (sesja nocna: kuźnia Pustyni i trzy legendy Pustyni w grze; D-301)
 - **Karol:** „Ruszaj z dalszymi pracami… Kontynuuj”, potem „Pracuj w trybie nocnym” (dźwięk wyciszony, ekran zaciemniony do 07:30, wygaszanie monitora wyłączone) i „Gdybym nie odpowiadał długo na jakieś pytania, to w sesjach nocnych pozwalam na auto akcept ich” — **D-301 (zdecydował: Karol 2026-12-18)**.
 - **Kuźnia Pustyni (D-299):** w łupie 5 składników — Scarab Shell, Whirl Salt, Cactus Stinger (zwykłe), Sphinx Whisker (rzadki, Sfinks), Hourglass Sand (Strażnik); kraina `pustynia` Lv 31–40, koszty robocze 650 / 1000 Rybek (pytanie 250). W puli na razie tylko legendy (Lv 40); brakujące szczeble kuźnia pożycza z Dżungli (nowe pole `krainy.pustynia.zapasZPoprzedniej`), bez tego zwykły wsad dawałby legendę.
