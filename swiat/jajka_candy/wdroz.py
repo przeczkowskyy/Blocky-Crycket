@@ -25,7 +25,8 @@ from swiat.jajka_biomow import wdroz as W  # noqa: E402
 MODELE = os.path.join(TU, "modele")
 STAN = os.path.join(TU, "studio", "zasoby.json")
 KONTENER = "JajkaCandyPodglad"
-NAZWY = {"las": "Las", "bagno": "Bagno", "dzungla": "Dzungla"}
+NAZWY = {"las": "Las", "bagno": "Bagno", "dzungla": "Dzungla", "pustynia": "Pustynia"}
+STARE = ["las", "bagno", "dzungla"]       # tryb „wstaw” bez --biom dotyczy tylko jajek, które zastępują stare modele; Pustynia: --biom pustynia
 PLIKI = {}
 for _b, _n in NAZWY.items():
     PLIKI[_b + "_model"] = dict(typ="Model", plik="jajko_candy_%s.glb" % _b, manifest="JajkoCandy%sModel" % _n)
@@ -121,9 +122,9 @@ if k and k:GetAttribute("Wygenerowane") ~= true then return "STOP: cudzy obiekt 
 game:GetService("ChangeHistoryService"):SetWaypoint("Jajka Candy: przed")
 if not k then k = Instance.new("Folder") k.Name = "%s" k:SetAttribute("Wygenerowane", true) k.Parent = workspace end
 return "kontener OK"''' % (KONTENER, KONTENER)))
-    with open(os.path.join(TU, "studio", "ustaw.luau"), encoding="utf-8") as f:
-        szablon = f.read()
     for b in biomy:
+        with open(os.path.join(TU, "studio", "ustaw_pustynia.luau" if b == "pustynia" else "ustaw.luau"), encoding="utf-8") as f:
+            szablon = f.read()
         imp = "Import_" + b
         luau('local i = workspace.%s:FindFirstChild("%s") if i then i:Destroy() end return "OK"' % (KONTENER, imp))
         r = s.call("insert_asset", {"assetId": st[b + "_model"]["asset"], "assetType": "Model", "assetName": imp,
@@ -176,7 +177,7 @@ def main():
         if a.co == "wgraj":
             wgraj(chmura, luau, st)
         else:
-            wstaw(s, sid, luau, st, a.biom or list(NAZWY))
+            wstaw(s, sid, luau, st, a.biom or STARE)
 
 
 if __name__ == "__main__":

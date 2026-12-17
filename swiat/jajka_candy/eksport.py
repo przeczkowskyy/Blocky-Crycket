@@ -30,6 +30,8 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import scena as S  # noqa: E402
+if "pustynia" in BIOMY:                    # Desert Egg wariant B (D-293): gniazdo i biom rejestruje gniazdo_pustynia.py
+    import gniazdo_pustynia  # noqa: E402,F401
 
 K = S.K
 MODELE = os.path.join(TU, "modele")
@@ -227,7 +229,7 @@ def zbuduj(biom):
     S.GNIAZDA[biom]("N_", 0.0)
     bpy.context.view_layer.update()
     sur = [o for o in bpy.data.objects if o.type == "MESH"]
-    lzej(sur, {"las": 0.5, "bagno": 0.3, "dzungla": 0.3}[biom])
+    lzej(sur, {"las": 0.5, "bagno": 0.3, "dzungla": 0.3, "pustynia": 0.3}[biom])
     bpy.context.view_layer.update()
     grupy = {}
     for o in sur:

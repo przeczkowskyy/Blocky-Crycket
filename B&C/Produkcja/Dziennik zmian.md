@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 17:40 · Claude Code u Pawła (jajko Pustyni i pięć petów w Studio)
+- **Na zlecenie Pawła** („jeśli nie wdrożone, wrzućmy jajo Pustyni oraz jego pety”), agent w tle.
+- **Pety:** klipy dla Cactuskin, Fennec Pup, Camel Calf (psoty: kichnięcie kwiatem, kopanie dołka, plucie kwiatkiem) i Sun Scarab (popis: toczy słońce i wyrzuca je nad głowę); Little Sphinx z dawnymi klipami. Motywy efektów `slonce` i `sfinks` w `EfektyPetow.luau` (złote iskry, krąg wschodu, słup światła, bez kolczastych gwiazdek). Rigi i dane w `swiat/pety_proba`, skrypty wgrane do Studio.
+- **Jajko B „Pyramid Tiles” (D-293):** model 84539143667755 i maska blasku 120948979602100 (moderacja maski w toku), stoi w `Workspace/JajkaBiomowPodglad` na stanowisku jajka szkicu Pustyni. Cena 2700 i mnożnik 7 — robocze, z proporcji Dżungli (propozycja).
+- **Sprawdzone:** `zbuduj.py --sucho`, parser Luau, testy pakietu (5 starych porażek jak na czystym HEAD), start Play bez błędów w konsoli. Nie oglądane: kupno i wyklucie w Play, efekty petów w Play, telefon.
+- Brakuje: ikon petów w `src/shared/IkonyPetow.luau` i nazw `jajko_pustyni` w scenkach jajka — zadanie w [[Zadania]].
+- Pliki: `swiat/postacie/pety_pustyni_candy.py`, `kaktusik.py`, `fenek.py`, `wielbladek.py`, `skarabeusz.py`, `sfinksik.py`, `przebudowa_pawla.py`, `przebudowa_dane/*.json`; `swiat/pety_proba/*`; `swiat/jajka_candy/*` (gniazdo, tekstury, model, `wdroz.py`, `eksport.py`); `assets/manifest.json`.
+
 ## 2026-12-17 17:10 · Claude Code u Pawła (model klucza Bramy Pustyni)
 - **Na zlecenie Pawła** („stwórzmy model klucza Pustyni, który dropi Guardian”). Bez arkusza: główka to złoty pierścień słońca z dwunastoma ostrymi promykami (Paweł: „możesz je zostawić, fajnie wyglądają”), w środku klepsydra Strażnika (turkusowe szkło, złoty piasek); trzon z piaskowca ze złotymi obręczami i turkusowym paskiem; złoty ząb z turkusowym oczkiem i piramidka.
 - Wgrany (zasób 106642610600186) i wstawiony do `ReplicatedStorage/KluczeBram` — scenka bramy Pustyni bierze go zamiast klucza z klocków. Kłódka i ogniwo Pustyni nadal z klocków.

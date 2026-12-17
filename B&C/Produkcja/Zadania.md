@@ -580,7 +580,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [x] 2026-12-16: projekt pięciu petów Jaja Pustyni w stylu Candy Sky (modele i kości, plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`) — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
 - [ ] Paweł: ocena wyglądu petów Pustyni — pytanie 242 · Paweł · #średni #gra/bc
 - [x] 2026-12-16: Little Sphinx — bryła C „Classic” (leży, do chodu wstaje) i komplet klipów, film podglądu — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
-- [ ] Pety Pustyni po akceptacji: klipy czterech pozostałych (psoty, popis „Sunrise Roll”), motywy efektów (też popis sfinksika), wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc
+- [x] Pety Pustyni po akceptacji: klipy czterech pozostałych (psoty, popis „Sunrise Roll”), motywy efektów (też popis sfinksika), wgranie do `PetyProba` · agent: Paweł · #średni #gra/bc · ✅ 2026-12-17 (klipy, motywy `slonce`/`sfinks`, rigi i dane w `PetyProba`; Play wyklucia jeszcze nie oglądany)
 - [ ] Pustynia: ocena czterech potworów przerobionych na wzór Hourglass Guardiana (D-295), `swiat/pustynia_potwory/podglad/runda_3.jpg` · Paweł · #wysoki #gra/bc
 - [x] 2026-12-16: szkice czterech potworów Pustyni na wzór Strażnika (D-295) · agent: Paweł #gra/bc
 - [x] 2026-12-17: pięć potworów Pustyni w Studio z animacjami ruchu i walki (pokaz, tylko Studio) — film `swiat/pustynia_potwory/podglad/potwory_w_grze.mp4` #gra/bc
@@ -590,7 +590,8 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Arena Pustyni na telefonie: czas klatki i pamięć z piątą stałą areną · Paweł · #średni #gra/bc
 - [ ] Pustynia: balans Sfinksa i Strażnika (w symulacji 9–22% wygranych bohatera tego samego poziomu) · Paweł · #średni #gra/bc
 - [ ] Pustynia: prawdziwe walki z pięcioma potworami (pakiet `swiat/pustynia_pas_gra/`: statystyki, aktorzy, efekty umiejętności, brama) · agent: Paweł · #wysoki #gra/bc
-- [ ] Pustynia: jajko B do gry (D-293) · agent: Paweł · #średni #gra/bc
+- [x] Pustynia: jajko B do gry (D-293) · agent: Paweł · #średni #gra/bc · ✅ 2026-12-17 (model 84539143667755 w `Workspace/JajkaBiomowPodglad` na szkicu Pustyni)
+- [ ] Pustynia: ikony pięciu petów, nazwy `jajko_pustyni` w scenkach jajka (`JajkoKorowe*`), cena jajka i skille petów do decyzji Pawła · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: płynność z potworami na telefonie · Paweł · #średni #gra/bc
 - [x] ~~Las: podmiana pięciu potworów na nowe modele (D-294)~~ — odwołane 16.12 (D-296); najpierw próba eksportu na Forest Slime — `swiat/las_potwory_candy/ZLECENIE_KAROL.md` · agent: Karol · #wysoki #gra/bc
   - 2026-12-16: eksport nową drogą sprawdzony dla wszystkich pięciu (kości, zaczepy i klipy zgodne z obecnymi); narzędzie wdrożenia `swiat/las_potwory_candy/wdroz.py` gotowe; wgranie pilota do Studio czeka na koniec publikacji gry

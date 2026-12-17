@@ -6,7 +6,7 @@ Buduje rigi z zrodla/rigi na wspólnej podłodze i ustawia dowolną klatkę dowo
 Motor6D.Transform nie działa w Edit). Nie dotyka Workspace/PetyProba. Użycie:
 
     python -B swiat/pety_proba/podglad_candy.py                       # zbuduj podgląd, pozy spoczynku
-    python -B swiat/pety_proba/podglad_candy.py --jajko bagno          # inna piątka: las (domyślnie) | bagno | dzungla
+    python -B swiat/pety_proba/podglad_candy.py --jajko bagno          # inna piątka: las (domyślnie) | bagno | dzungla | pustynia
     python -B swiat/pety_proba/podglad_candy.py --poza popis:0.42      # ten sam klip u wszystkich (kto go nie ma: spoczynek)
     python -B swiat/pety_proba/podglad_candy.py --pasek swietlikowka:popis   # jeden pet, 8 klatek klipu obok siebie
     python -B swiat/pety_proba/podglad_candy.py --efekt jelonek_gaju:popis   # żywe efekty (EfektyPetow) w Edit
@@ -28,6 +28,7 @@ JAJKA = {
     "las": ["zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju"],
     "bagno": ["palkus", "nenufarek", "wazeczka", "ognik", "perlowa_wydra"],
     "dzungla": ["ananasik", "leniwczyk", "tukanik", "posazek", "jaguarek"],
+    "pustynia": ["kaktusik", "fenek", "wielbladek", "skarabeusz", "sfinksik"],
 }
 SRODEK = (1400, 300, -466)
 MODULY = [("RigPetow", "RigPetow.luau"), ("EfektyPetow", "EfektyPetow.luau"), ("DanePetow", "DanePetow.luau")]

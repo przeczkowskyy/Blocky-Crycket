@@ -20,6 +20,11 @@
 		                                     dwie fale i korona wody z ziemi
 		dzungla    (legendarny, Jaguar Cub)  — płatki i liść na orbitach, świecące ślady łap w marszu; popis „Jungle
 		                                     Roar”: kręgi ryku lecą przed siebie, dookoła wyrastają kępy liści i kwiaty
+		slonce     (epicki, Sun Scarab)      — złote iskry z toczonego słońca i wstęga za nim; popis „Sunrise Roll”:
+		                                     światło ściąga do słońca → krąg „wschodu” na ziemi, fala, iskry i kurz
+		sfinks     (legendarny, Little Sphinx) — kręgi piasku na orbitach, świecące ślady łap; popis „Riddle of the
+		                                     Sands”: hieroglify-kropki krążą nad głową, oczy rozbłyskują, słup złotego
+		                                     światła, dwie fale i kurz
 
 		nowy(motyw, u, H)  → e albo nil   — u = uchwyt RigPetow, H = wysokość peta w studach
 		krok(e, stan)                     — co klatkę; stan = { teraz, ziemia = CFrame pod petem, od = s od uderzenia
@@ -847,7 +852,159 @@ local function dzungla(e)
 	end
 end
 
-local MOTYWY = { swietliki = swietliki, krysztaly = krysztaly, ogniki = ogniki, runy = runy, przyplyw = przyplyw, dzungla = dzungla }
+------------------------------------------------------------------ MOTYW: słońce (epicki, Sun Scarab)
+local function slonce(e)
+	local u, H = e.u, e.H
+	local ZL, POM, JAS = hex("FFC23D"), hex("FF8A1F"), hex("FFE98A")
+	podstawa(e, ZL, POM)
+	e.lunaSred, e.lunaPrzezr = 1.6, 0.45
+	e.wschod = plytka(e, KULA, ZL) -- krąg światła na ziemi: „wschód” słońca po uderzeniu
+	local sl = u.model:FindFirstChild("Slonce")
+	if sl then
+		e.oczy = swiatlo(sl, ZL, H * 2)
+		wstega(e, sl, Vector3.zero, 0.1 * H, 0.45, barwy({ 0, JAS, 0.4, ZL, 1, POM }))
+		emiter(e, sl, { Shape = Enum.ParticleEmitterShape.Sphere, Rate = 3.5, Lifetime = NumberRange.new(0.9, 1.5), Speed = NumberRange.new(0),
+			Acceleration = Vector3.new(0, 0.3 * H, 0), Size = ciag({ 0, 0, 0.2, 0.1 * H, 0.7, 0.07 * H, 1, 0 }),
+			Transparency = ciag({ 0, 1, 0.2, 0.05, 1, 1 }), Color = barwy({ 0, JAS, 0.5, ZL, 1, POM }) })
+	end
+	e.iskry = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(2.4 * H, 3.8 * H), Drag = 4.5,
+		Acceleration = Vector3.new(0, -0.4 * H, 0), Lifetime = NumberRange.new(0.7, 1.3), Size = ciag({ 0, 0.2 * H, 0.2, 0.14 * H, 1, 0 }),
+		Transparency = ciag({ 0, 0, 0.7, 0.1, 1, 1 }), Color = barwy({ 0, JAS, 0.4, ZL, 1, POM }) })
+	e.kurz = emiter(e, e.baza, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(80, 80), Speed = NumberRange.new(1.6 * H, 2.6 * H), Drag = 4.5,
+		LightEmission = 0, LightInfluence = 0.5, Lifetime = NumberRange.new(0.5, 0.9), Size = ciag({ 0, 0.15 * H, 0.4, 0.28 * H, 1, 0.34 * H }),
+		Transparency = ciag({ 0, 0.25, 0.5, 0.55, 1, 1 }), Color = barwy({ 0, hex("F2D9A0"), 1, hex("D9B070") }) })
+	e.zbiorTempo = 30
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		pusc(e, 1, s, 0, 3.2, 0.6)
+		e.iskry:Emit(16)
+		e.kurz:Emit(8)
+	end
+	e.ruch = function(s)
+		local moc = if s.przed then 1 - math.clamp(s.przed / 1, 0, 1) else 0
+		local po = math.exp(-math.max(s.od, 0) * 2.5) * (if s.od >= 0 then 1 else 0)
+		if e.oczy then
+			e.oczy.Brightness = 0.6 + 0.15 * math.sin(s.t * 2) + 2 * moc + 2.5 * po
+		end
+		-- krąg „wschodu”: rośnie i gaśnie po uderzeniu
+		if s.od >= 0 and s.od < 1.1 then
+			local x = s.od / 1.1
+			poloz(e.wschod, krag.Position, 0.05, H * (0.8 + 2.4 * wyjscie(x)), 0.2 + 0.8 * wejscie(x))
+		else
+			e.wschod.d.Transparency = 1
+		end
+	end
+end
+
+------------------------------------------------------------------ MOTYW: zagadka piasków (legendarny, Little Sphinx)
+local ILE_HIER = 8
+
+local function sfinks(e)
+	local u, H = e.u, e.H
+	local ZL, PIA, TUR, NIE = hex("FFC93A"), hex("F2C46B"), hex("2FE0CE"), hex("2F5FD0")
+	podstawa(e, ZL, PIA)
+	e.lunaSred, e.lunaPrzezr = 2.3, 0.3
+	e.obrecz = plytka(e, FALA, ZL)
+	local glowa = u.model:FindFirstChild("Glowa")
+	if glowa then
+		e.oczy = swiatlo(glowa, ZL, H * 1.8)
+	end
+	emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, Rate = 5, Lifetime = NumberRange.new(1.3, 2.1), Speed = NumberRange.new(0),
+		Acceleration = Vector3.new(0, 0.3 * H, 0), Size = ciag({ 0, 0, 0.2, 0.12 * H, 0.7, 0.08 * H, 1, 0 }), Transparency = ciag({ 0, 1, 0.2, 0.05, 1, 1 }),
+		Color = barwy({ 0, ZL, 0.5, PIA, 1, TUR }) })
+	orbity(e, { -- kręgi piasku na orbitach (grudki ze wstęgami)
+		{ kropla(e, "Piasek orbita", Vector3.new(0.14, 0.1, 0.14) * H, PIA), PIA, ZL },
+		{ kropla(e, "Piasek orbita", Vector3.new(0.12, 0.09, 0.12) * H, ZL), ZL, PIA },
+		{ kropla(e, "Piasek orbita", Vector3.new(0.12, 0.09, 0.12) * H, TUR), TUR, ZL },
+	})
+	-- popis: hieroglify-kropki krążą nad głową, po zagadce rozsypują się; słup złotego światła, dwie fale, kurz
+	e.hier = {}
+	for i = 1, ILE_HIER do
+		e.hier[i] = { kat = i * 2 * math.pi / ILE_HIER, widac = false, p = czesc(e, "Hieroglif", Enum.PartType.Block, Vector3.one * 0.1, if i % 2 == 0 then ZL else TUR, Enum.Material.Neon) }
+	end
+	slupSwiatla(e, ZL, hex("FFF3C2"), PIA)
+	e.kurz = emiter(e, e.baza, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(82, 82), Speed = NumberRange.new(1.8 * H, 2.8 * H), Drag = 4.5,
+		LightEmission = 0, LightInfluence = 0.5, Lifetime = NumberRange.new(0.5, 0.9), Size = ciag({ 0, 0.16 * H, 0.4, 0.3 * H, 1, 0.36 * H }),
+		Transparency = ciag({ 0, 0.25, 0.5, 0.55, 1, 1 }), Color = barwy({ 0, hex("F2D9A0"), 1, hex("D9B070") }) })
+	e.iskry = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(3 * H, 5 * H), Drag = 5,
+		Acceleration = Vector3.new(0, -0.5 * H, 0), Lifetime = NumberRange.new(0.7, 1.3), Size = ciag({ 0, 0.22 * H, 0.2, 0.16 * H, 1, 0 }),
+		Transparency = ciag({ 0, 0, 0.7, 0.1, 1, 1 }), Color = barwy({ 0, hex("FFF3C2"), 0.4, ZL, 1, PIA }) })
+	-- marsz: świecące ślady łap
+	e.lapy, e.lapaNr, e.sladCzas, e.sladBok = {}, 0, 0, 1
+	for i = 1, ILE_LAP do
+		local l = { start = -math.huge, cf = UKRYTE, widac = false, p = {} }
+		for j = 1, 4 do
+			l.p[j] = kropla(e, "Slad lapy", Vector3.one, if i % 2 == 0 then ZL else TUR)
+			l.p[j].Material = Enum.Material.Neon
+		end
+		e.lapy[i] = l
+	end
+	e.zbiorTempo = 60
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		pusc(e, 1, s, 0, 3.8, 0.65)
+		pusc(e, 2, s, 0.12, 3, 0.6)
+		e.iskry:Emit(18)
+		e.kurz:Emit(10)
+	end
+	e.ruch = function(s)
+		local t, od = s.t, s.od
+		poloz(e.obrecz, s.ziemia.Position, 0.04, H * (1.5 + 0.08 * math.sin(t * 1.9)), 0.3 + 0.12 * math.sin(t * 1.9 + 1))
+		local moc = krokOrbit(e, s)
+		if e.oczy then
+			e.oczy.Brightness = 0.6 + 0.15 * math.sin(t * 2) + 2.2 * moc + 3 * math.exp(-math.max(od, 0) * 4) * (if od >= 0 then 1 else 0)
+		end
+		krokSlupa(e, od, krag * CFrame.new(0, 0, 0))
+		-- hieroglify: unoszą się i krążą nad głową przed zagadką, po niej rozlatują się i gasną
+		for i, h in e.hier do
+			local po = od >= 0 and od < 0.9
+			local przed = s.przed ~= nil and s.przed < 1.4
+			if po or przed then
+				h.widac = true
+				local x = if po then wyjscie(od / 0.9) else sprezyscie((1.4 - s.przed - 0.04 * i) / 0.4)
+				local kat = h.kat + t * (if po then 1.2 else 2.4)
+				local prom = H * (if po then 0.55 + 1.2 * x else 0.55)
+				local d = math.max((if po then 1 - wejscie(od / 0.9) else math.clamp(x, 0, 1.2)), 0.02) * 0.14 * H
+				local wys = H * (1.35 + (if po then 0.3 * x else 0.06 * math.sin(t * 3 + i)))
+				h.p.Size = Vector3.new(d, d, d * 0.4)
+				h.p.CFrame = CFrame.new(s.ziemia.Position + Vector3.new(math.sin(kat) * prom, wys, math.cos(kat) * prom)) * CFrame.Angles(0, kat, math.rad(45))
+			elseif h.widac then
+				h.widac = false
+				h.p.CFrame = UKRYTE
+			end
+		end
+		if s.chod and s.teraz >= e.sladCzas then
+			e.sladCzas = s.teraz + 0.22
+			e.sladBok = -e.sladBok
+			e.lapaNr = e.lapaNr % ILE_LAP + 1
+			local l = e.lapy[e.lapaNr]
+			l.start, l.cf = s.teraz, s.ziemia * CFrame.new(e.sladBok * 0.17 * H, 0.02, 0.3 * H)
+		end
+		for _, l in e.lapy do
+			local w = s.teraz - l.start
+			if w < 1 then
+				l.widac = true
+				local sk = math.max(sprezyscie(w / 0.2) * (1 - wejscie((w - 0.55) / 0.45)), 0.02) * H
+				l.p[1].Size = Vector3.new(0.16, 0.025, 0.13) * sk
+				l.p[1].CFrame = l.cf
+				for j = 2, 4 do
+					l.p[j].Size = Vector3.new(0.065, 0.025, 0.08) * sk
+					l.p[j].CFrame = l.cf * CFrame.new((j - 3) * 0.08 * sk, 0, -(if j == 3 then 0.125 else 0.1) * sk)
+				end
+			elseif l.widac then
+				l.widac = false
+				for _, p in l.p do
+					p.CFrame = UKRYTE
+				end
+			end
+		end
+	end
+end
+
+local MOTYWY = { swietliki = swietliki, krysztaly = krysztaly, ogniki = ogniki, runy = runy, przyplyw = przyplyw, dzungla = dzungla,
+	slonce = slonce, sfinks = sfinks }
 
 ------------------------------------------------------------------ API
 function E.nowy(motyw: string?, u, H: number)

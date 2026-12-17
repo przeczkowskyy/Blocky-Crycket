@@ -29,7 +29,7 @@ def main():
         with StudioMCP() as s:
             s.studios(wait=15)
             sid = wybierz_studio(s, None)
-            r = s.call("screen_capture", {"studio_id": sid, "capture_id": "Plansza_%d" % i,
+            r = s.call("screen_capture", {"studio_id": sid, "datamodel_type": "Edit", "capture_id": "Plansza_%d" % i,
                                           "camera_position": [1400, 306, -486], "look_at_position": [1400, 302.5, -466]})
         im = Image.open(io.BytesIO(r["images"][0]["data"] if isinstance(r["images"][0], dict) else r["images"][0])).convert("RGB")
         w, h = im.size

@@ -58,5 +58,25 @@
     "asset": "100324518597642",
     "moderacja": "Approved",
     "use": true
+  },
+  "pustynia_model": {
+    "etap": "zasob",
+    "plik": "jajko_candy_pustynia.glb",
+    "sha256": "8501254943ede5adf0d87eff9b0f5d0f2dfece8f9debcc571d515cab0704f50d",
+    "czas": "2026-12-17T16:13:47",
+    "operacja": "9077f0a0-1d7f-4627-ac7d-7646d95f9486",
+    "asset": "84539143667755",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_blask": {
+    "etap": "zasob",
+    "plik": "jajko_candy_pustynia_blask.png",
+    "sha256": "7dce09049d3cd04c2fb8d175b8ba50bafdc333adc82fdcf3dd20d22594612834",
+    "czas": "2026-12-17T16:13:56",
+    "operacja": "1e924188-3057-40b1-894b-21d834f97505",
+    "asset": "120948979602100",
+    "moderacja": "Approved",
+    "use": true
   }
 }
