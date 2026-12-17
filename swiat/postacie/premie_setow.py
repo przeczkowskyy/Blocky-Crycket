@@ -38,7 +38,9 @@ PROCENTY = {("common", "las"): (5, 3), ("common", "bagno"): (6, 4), ("common", "
 DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty_jaguar",
                  # sety epickie i legendarne Lasu (katalog sety_las_sklep.py, 16.12.2026)
                  "las_epik_troll", "las_epik_wilk", "las_epik_szlam",
-                 "las_legenda_straznik", "las_legenda_jelen", "las_legenda_zoladz")
+                 "las_legenda_straznik", "las_legenda_jelen", "las_legenda_zoladz",
+                 # Karol 17.12.2026 (zadanie: kuźnia Pustyni): legendy Pustyni (sety_pustynia_sklep.py)
+                 "pustynia_legenda_klepsydra", "pustynia_legenda_sfinks", "pustynia_legenda_faraon")
 RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
              "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}
@@ -75,7 +77,8 @@ def sety():
     nazwy = nazwy_setow()
     zrodla = ["zestawy_sklep.json", "pula_wojownika_sklep.json", "zbroje_gladkie_krainy_sklep.json",
               "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
-              "zbroje_gladkie_las_sklep.json"]     # D-285 (16.12.2026): sety epickie i legendarne Lasu
+              "zbroje_gladkie_las_sklep.json",     # D-285 (16.12.2026): sety epickie i legendarne Lasu
+              "zbroje_gladkie_pustynia_sklep.json"]   # Karol 17.12.2026 (zadanie: kuźnia Pustyni): sety Pustyni
     S = {}
     for plik in zrodla:
         for p in _json(plik):

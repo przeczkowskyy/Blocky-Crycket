@@ -6,8 +6,8 @@ przedmioty z katalogów swiat/postacie/*sklep*.json; tylko odczyt).
     python -B swiat/kuznia/dane.py            # zapisuje zrodla/DaneKuzni.luau
     python -B swiat/kuznia/dane.py --sprawdz  # tylko sprawdza, czy plik jest aktualny (kod 1, gdy nie)
 
-Pula wykuwania: przedmioty kowala stopni las / bagno / dzungla (bez stopnia startowego — zestaw startowy klasy gracz
-ma od początku), klasa × slot × kraina. Co sprawdza (błąd = BladDanych): 15 składników, każdy gatunek ma dokładnie
+Pula wykuwania: przedmioty kowala stopni las / bagno / dzungla (+ katalogi setów, w tym Pustyni) (bez stopnia startowego — zestaw startowy klasy gracz
+ma od początku), klasa × slot × kraina. Co sprawdza (błąd = BladDanych): po 5 składników na krainę, każdy gatunek ma dokładnie
 jeden składnik i istnieje w danych potworów krain (DanePotworow*.luau), znane krainy, rangi i sloty, tabela szans
 rośnie w szczęściu, koszty dodatnie. Przypadki wzorcowe liczy lustro logika_kuzni.py — LogikaKuzni.luau sprawdza je
 w Studio (atrybut ZgodnoscLogiki) i w testach (luau_mini).
@@ -35,7 +35,9 @@ PLIK_PRZYPADKOW = os.path.join(ZRODLA, "DaneKuzniPrzypadki.luau")
 KOWAL = os.path.join(REPO, "swiat", "kowal_proba")
 POTWORY = [os.path.join(REPO, "swiat", "las_pas_gra", "zrodla", "DanePotworowPasa.luau"),
            os.path.join(REPO, "swiat", "bagno_pas_gra", "zrodla", "DanePotworowBagna.luau"),
-           os.path.join(REPO, "swiat", "dzungla_pas_gra", "zrodla", "DanePotworowDzungli.luau")]
+           os.path.join(REPO, "swiat", "dzungla_pas_gra", "zrodla", "DanePotworowDzungli.luau"),
+           # Karol 17.12 (zadanie: kuźnia Pustyni — D-299): czwarta kraina
+           os.path.join(REPO, "swiat", "pustynia_pas_gra", "zrodla", "DanePotworowPustyni.luau")]
 RANGI = ("zwykly", "rzadki", "straznik")
 NIL = LK.NIL
 
@@ -101,11 +103,13 @@ POSTACIE = os.path.join(REPO, "swiat", "postacie")
 KATALOGI_STOPNI = ["bronie_klas_sklep.json", "zestawy_sklep.json", "pula_wojownika_sklep.json"]
 KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json",
                         "zbroje_gladkie_unique_sklep.json",
-                        "zbroje_gladkie_las_sklep.json"]   # D-285 (16.12): sety epickie i legendarne Lasu (sety_las_sklep.py)
+                        "zbroje_gladkie_las_sklep.json",   # D-285 (16.12): sety epickie i legendarne Lasu (sety_las_sklep.py)
+                        "zbroje_gladkie_pustynia_sklep.json"]   # Karol 17.12 (zadanie: kuźnia Pustyni — D-299): sety_pustynia_sklep.py
 # Paweł 15.12.2026 („nie widzę unique broni, a są”): bronie i tarcza Unique w puli kuźni na zasadach D-230
 # (tylko przy rzucie Unique, w każdej krainie) — kowal nadal ich nie czyta
 KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json",
-                        "bronie_las_legendy_sklep.json"]   # D-285 (16.12): bronie setów Lasu, stopień „las” (sety_las_sklep.py)
+                        "bronie_las_legendy_sklep.json",   # D-285 (16.12): bronie setów Lasu, stopień „las” (sety_las_sklep.py)
+                        "bronie_pustynia_sklep.json"]      # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze setów Pustyni
 
 
 def _przedmioty_katalogu(nazwa):
@@ -157,8 +161,9 @@ def podstawa():
     sloty = U["sloty"]
     # składniki
     sk = U["skladniki"]
-    if len(sk) != 15 or len({s["id"] for s in sk}) != 15 or len({s["gatunek"] for s in sk}) != 15:
-        raise BladDanych("składniki: 15 różnych id i 15 różnych gatunków")
+    # Karol 17.12 (zadanie: kuźnia Pustyni): liczba składników = krainy × pozycje (sprawdzane niżej), nie stałe 15
+    if len({s["id"] for s in sk}) != len(sk) or len({s["gatunek"] for s in sk}) != len(sk):
+        raise BladDanych("składniki: różne id i różne gatunki")
     znane = gatunki_potworow()
     for s in sk:
         if s["kraina"] not in krainy or s["ranga"] not in RANGI:
@@ -218,6 +223,7 @@ def podstawa():
         for k in gdzie:
             pule.setdefault(z["klasa"], {}).setdefault(z["slot"], {}).setdefault(k, []).append(pid)
         katalog.setdefault(z["klasa"], []).append(pid)
+    zapas_szczebli(krainy, kolejnosc_krain, pule, przedmioty)
     staty = [s[0] for s in UK["statystyki"]]
     for s in U["dodatkowa"]["statystyki"]:
         if s not in staty:
@@ -292,6 +298,27 @@ def podstawa():
     if not (0 < S["czasS"] <= 6 and 10 <= S["zasiegSt"] <= 200):
         raise BladDanych("scenka: czasS 0..6 s, zasiegSt 10..200")
     return D
+
+
+def zapas_szczebli(krainy, kolejnosc_krain, pule, przedmioty):
+    """Karol 17.12.2026 (zadanie: kuźnia Pustyni — D-299). Kraina z polem „zapasZPoprzedniej” (lista stopni, np. Pustynia,
+    póki ma tylko legendy) bierze przedmioty brakujących stopni z puli poprzedniej krainy tej samej klasy i slotu. Bez tego
+    rzut Common w krainie bez zwykłych przedmiotów spadałby na „całą pulę” (cel_w_puli) — legendę albo Unique jako Common.
+    Stopień przestaje być pożyczany sam, gdy kraina dostanie własny przedmiot tego stopnia w tym slocie."""
+    for i, k in enumerate(kolejnosc_krain):
+        stopnie = krainy[k].get("zapasZPoprzedniej")
+        if not stopnie or i == 0:
+            continue
+        poprz = kolejnosc_krain[i - 1]
+        for S in pule.values():
+            for P in S.values():
+                wlasne = P.get(k, [])
+                dodane = []
+                for st in stopnie:
+                    if not any(przedmioty[pid]["stopien"] == st for pid in wlasne):
+                        dodane += [pid for pid in P.get(poprz, []) if przedmioty[pid]["stopien"] == st and pid not in dodane]
+                if dodane:
+                    P[k] = dodane + wlasne
 
 
 SILNIK = os.path.join(REPO, "tools", "walka", "dane_walki.json")
@@ -448,14 +475,18 @@ def przypadki(D):
         c.append({"f": f, "a": _nil(list(args)), "w": _nil(wywolaj(D, f, list(args)))})
 
     ids = [s["id"] for s in D["skladniki"]]
-    las, bag, dz = (ids[0:5], ids[5:10], ids[10:15])
+    las, bag, dz, pus = (ids[0:5], ids[5:10], ids[10:15], ids[15:20])
     nowe = LK.nowe(D)
-    pelne = LK.dodaj_skladniki(D, nowe, {i: 8 for i in ids})
+    # Karol 17.12 (zadanie: kuźnia Pustyni): `pelne` bez składników Pustyni — każdy stan gracza w przypadkach niesie całą
+    # mapę składników, a moduł przypadków ma limit 200 000 znaków; składniki Pustyni tylko w przypadkach Pustyni
+    pelne = LK.dodaj_skladniki(D, nowe, {i: 8 for i in ids[:15]})
+    pelne_p = LK.dodaj_skladniki(D, pelne, {pus[0]: 8, pus[4]: 8})
     tok = {"las": 3, "bagno": 2, "dzungla": 1}
     # łup składników
-    for g in list(D["gatunki"])[:15]:
+    for i, g in enumerate(D["gatunki"]):
         dodaj("lupSkladnikow", g, "wygrana", 0.3)
-        dodaj("lupSkladnikow", g, "wygrana", 0.7)
+        if i < 15:
+            dodaj("lupSkladnikow", g, "wygrana", 0.7)
     dodaj("lupSkladnikow", "lesny_slime", "wygrana", 0.0)      # przedział min–max: oba końce
     dodaj("lupSkladnikow", "lesny_slime", "wygrana", 0.999)
     dodaj("lupSkladnikow", "lesny_slime", "przegrana", 0.1)
@@ -472,7 +503,7 @@ def przypadki(D):
     for w in wsady:
         dodaj("sprawdzWsad", w)
     dodaj("sprawdzWsad", "nie tabela")
-    for k in ("las", "bagno", "dzungla", "pustynia", None):
+    for k in ("las", "bagno", "dzungla", "pustynia", "szczyty", None):
         for w in ({las[0]: 2, bag[0]: 2}, {dz[4]: 4, las[4]: 4}, {bag[1]: 3, dz[0]: 3, las[0]: 1}):
             dodaj("krainaWykucia", k, w)
     # D-283: najlepszy składnik, stałe szanse z premią drzewka (w tym za dużą i błędną), szansa na następny szczebel
@@ -502,6 +533,10 @@ def przypadki(D):
     for r in D["rzadkosci"]["kolejnosc"]:
         for poz, razem, poziom in ((1, 4, 1), (3, 9, 14), (5, 16, 50)):
             dodaj("celWPuli", p, r, poz, razem, poziom)
+    # Karol 17.12 (zadanie: kuźnia Pustyni): pula Pustyni — legenda L40, Unique i zapas szczebli z Dżungli
+    p = LK.pula(D, "wojownik", "Helmet", "pustynia")
+    for r, poz, razem, poziom in (("common", 5, 16, 45), ("legendary", 5, 16, 35)):
+        dodaj("celWPuli", p, r, poz, razem, poziom)
     p = LK.pula(D, "mag", "Chest", "dzungla")          # trzy sety L21 = jeden szczebel
     for r, poz, razem, poziom in (("common", 5, 16, 26), ("epic", 4, 12, 26), ("unique", 2, 6, 29)):
         dodaj("celWPuli", p, r, poz, razem, poziom)
@@ -511,7 +546,8 @@ def przypadki(D):
     for kl, sl, kr, w, poziom in (("wojownik", "Weapon", None, {las[0]: 4}, 1), ("wojownik", "Weapon", None, {las[4]: 1, las[0]: 7}, 5),
                                   ("mag", "Chest", None, {bag[4]: 2, las[0]: 14}, 30), ("zwiadowca", "Weapon", "bagno", {bag[2]: 8}, 12),
                                   ("zwiadowca", "OffHand", None, {las[0]: 4}, 5), ("wojownik", "Weapon", "las", {bag[0]: 4}, 9),
-                                  ("wojownik", "Weapon", None, {las[0]: 2}, 9), ("nikt", "Weapon", None, {las[0]: 4}, 9)):
+                                  ("wojownik", "Weapon", None, {las[0]: 2}, 9), ("nikt", "Weapon", None, {las[0]: 4}, 9),
+                                  ("wojownik", "OffHand", None, {pus[4]: 4, pus[0]: 4}, 45)):
         dodaj("podglad", kl, sl, kr, w, poziom)
     for kl in D["pule"]:
         for slot in D["sloty"]:
@@ -528,7 +564,8 @@ def przypadki(D):
     dodaj("ocena", pelne, "dzungla", {las[4]: 4, dz[4]: 4})
     dodaj("ocena", pelne, "las", {las[4]: 4, dz[4]: 4})
     dodaj("ocena", pelne, None, {las[0]: 12, bag[1]: 1}, {"legendary": 2})
-    dodaj("ocena", pelne, "pustynia", {las[4]: 4})
+    dodaj("ocena", pelne, "szczyty", {las[4]: 4})
+    dodaj("ocena", pelne, None, {pus[4]: 4, dz[4]: 4})       # Karol 17.12: Pustynia (czwarta kraina)
     dodaj("ocena", pelne, "las", {las[4]: 3})
     kl = sorted(D["pule"])[0]
     proby = [
@@ -548,8 +585,10 @@ def przypadki(D):
     for i, (kr, slot, w, poziom) in enumerate([("las", "Weapon", {las[0]: 4, las[3]: 4}, 10),
                                                ("dzungla", "Chest", {dz[4]: 4, dz[3]: 4, las[4]: 4, bag[4]: 4}, 45),
                                                ("bagno", "Belt", {bag[0]: 4, bag[1]: 1}, 11),
-                                               (None, "Weapon", {bag[2]: 1, las[0]: 8, las[1]: 7}, 30)]):
-        for j, dane in enumerate((pelne, dict(pelne, wykuc=5, bezEpika=10, nastepny=7), dict(pelne, wykuc=2, bezEpika=1))[:2 if kr is None else 3]):
+                                               (None, "Weapon", {bag[2]: 1, las[0]: 8, las[1]: 7}, 30),
+                                               ("pustynia", "Helmet", {pus[4]: 4, pus[0]: 4}, 45)]):
+        pe = pelne_p if kr == "pustynia" else pelne
+        for j, dane in enumerate((pe, dict(pe, wykuc=5, bezEpika=10, nastepny=7), dict(pe, wykuc=2, bezEpika=1))[:1 if kr == "pustynia" else 2 if kr is None else 3]):
             ok, pl = LK.plan(D, dane, kl, kr, slot, w, tok, poziom)
             if not ok:
                 raise BladDanych("przypadek wykonaj: plan odrzucony (%s)" % pl)

@@ -51,6 +51,8 @@ KATALOG_UNIQUE = os.path.join(REPO, "swiat", "postacie", "bronie_unique_sklep.js
 # 16.12.2026 (D-285, agent Karola): bronie setów epickich i legendarnych Lasu — osobny katalog (swiat/postacie/
 # sety_las_sklep.py), ten sam format; bez tego kot w świecie i w walce trzymał broń startową zamiast broni setu
 KATALOG_LAS = os.path.join(REPO, "swiat", "postacie", "bronie_las_legendy_sklep.json")
+# Karol 17.12.2026 (zadanie: kuźnia Pustyni — D-299): bronie i tarcza legend Pustyni (swiat/postacie/sety_pustynia_sklep.py)
+KATALOG_PUSTYNI = os.path.join(REPO, "swiat", "postacie", "bronie_pustynia_sklep.json")
 EKWIPUNEK_BRONI = os.path.join(REPO, "swiat", "postacie", "wynik", "bronie_klas", "ekwipunek.json")  # korekty kota
 # 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — bez brył
 # przymierzalni i bez akcesorium; bryły na kota rysuje klient (src/shared/StrojeKota.luau) z atrybutu stroju
@@ -324,7 +326,7 @@ def _bronie_puli(klucz, K):
     if not os.path.isfile(KATALOG_BRONI):
         return collections.OrderedDict()
     wszystkie = list(_czytaj_json(KATALOG_BRONI)["przedmioty"])
-    for katalog_efektow in (KATALOG_UNIQUE, KATALOG_LAS):
+    for katalog_efektow in (KATALOG_UNIQUE, KATALOG_LAS, KATALOG_PUSTYNI):
         if os.path.isfile(katalog_efektow):
             wszystkie += list(_czytaj_json(katalog_efektow)["przedmioty"])
     wpisy = sorted((p for p in wszystkie if p["klasa"] == klucz), key=lambda p: (p["poziom"], p["id"]))

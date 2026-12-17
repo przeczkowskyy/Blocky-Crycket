@@ -256,6 +256,27 @@ return {
 			{ id = "legenda_kaplan_zacmienia_pas", nazwa = "Eclipse Priest Belt", slot = "Belt" },
 			{ id = "legenda_kaplan_zacmienia_buty", nazwa = "Eclipse Priest Boots", slot = "Boots" },
 		} },
+		{ id = "pustynia_legenda_klepsydra", nazwa = "Hourglass Warden", klasa = "Warrior", kraina = "pustynia", rzadkosc = "legendary", poziom = 40, przedmioty = {
+			{ id = "pustynia_legenda_klepsydra_helm", nazwa = "Hourglass Warden Helm", slot = "Helmet" },
+			{ id = "pustynia_legenda_klepsydra_klata", nazwa = "Hourglass Warden Plate", slot = "Chest" },
+			{ id = "pustynia_legenda_klepsydra_rekawice", nazwa = "Hourglass Warden Gauntlets", slot = "Gloves" },
+			{ id = "pustynia_legenda_klepsydra_pas", nazwa = "Hourglass Warden Belt", slot = "Belt" },
+			{ id = "pustynia_legenda_klepsydra_buty", nazwa = "Hourglass Warden Boots", slot = "Boots" },
+		} },
+		{ id = "pustynia_legenda_sfinks", nazwa = "Sphinx Gaze", klasa = "Scout", kraina = "pustynia", rzadkosc = "legendary", poziom = 40, przedmioty = {
+			{ id = "pustynia_legenda_sfinks_helm", nazwa = "Sphinx Gaze Hood", slot = "Helmet" },
+			{ id = "pustynia_legenda_sfinks_klata", nazwa = "Sphinx Gaze Mantle", slot = "Chest" },
+			{ id = "pustynia_legenda_sfinks_rekawice", nazwa = "Sphinx Gaze Gloves", slot = "Gloves" },
+			{ id = "pustynia_legenda_sfinks_pas", nazwa = "Sphinx Gaze Belt", slot = "Belt" },
+			{ id = "pustynia_legenda_sfinks_buty", nazwa = "Sphinx Gaze Boots", slot = "Boots" },
+		} },
+		{ id = "pustynia_legenda_faraon", nazwa = "Cat Pharaoh", klasa = "Mage", kraina = "pustynia", rzadkosc = "legendary", poziom = 40, przedmioty = {
+			{ id = "pustynia_legenda_faraon_helm", nazwa = "Pharaoh Striped Headdress", slot = "Helmet" },
+			{ id = "pustynia_legenda_faraon_klata", nazwa = "Robe with Golden Collar", slot = "Chest" },
+			{ id = "pustynia_legenda_faraon_rekawice", nazwa = "Scarab Bracelet Gloves", slot = "Gloves" },
+			{ id = "pustynia_legenda_faraon_pas", nazwa = "Golden Buckle Belt", slot = "Belt" },
+			{ id = "pustynia_legenda_faraon_buty", nazwa = "Pharaoh Sandals", slot = "Boots" },
+		} },
 		{ id = "unique_smok", nazwa = "Storm Dragon", klasa = "Warrior", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
 			{ id = "unique_smok_helm", nazwa = "Storm Dragon Helm", slot = "Helmet" },
 			{ id = "unique_smok_klata", nazwa = "Storm Dragon Plate", slot = "Chest" },

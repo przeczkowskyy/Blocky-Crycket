@@ -420,4 +420,24 @@ return {
 	las_epik_wilk_klata = "rbxassetid://135465559868317", -- Thorn Wolf Garb
 	las_epik_wilk_pas = "rbxassetid://123749294604944", -- Thorn Wolf Belt
 	las_epik_wilk_rekawice = "rbxassetid://132726463710950", -- Thorn Wolf Paws
+	-- Karol 17.12.2026 (zadanie: kuźnia Pustyni — D-299): legendy Pustyni Lv 40 — rejestr swiat/postacie/sety_pustynia_ikony.json
+	pustynia_legenda_faraon = "rbxassetid://73711964221258", -- Cat Pharaoh Scepter
+	pustynia_legenda_faraon_buty = "rbxassetid://116709771154429", -- Pharaoh Sandals
+	pustynia_legenda_faraon_helm = "rbxassetid://118278776968722", -- Pharaoh Striped Headdress
+	pustynia_legenda_faraon_klata = "rbxassetid://128401759040766", -- Robe with Golden Collar
+	pustynia_legenda_faraon_pas = "rbxassetid://113282455887181", -- Golden Buckle Belt
+	pustynia_legenda_faraon_rekawice = "rbxassetid://114558240302177", -- Scarab Bracelet Gloves
+	pustynia_legenda_klepsydra = "rbxassetid://81915520420700", -- Hourglass Warden Hammer
+	pustynia_legenda_klepsydra_buty = "rbxassetid://110231270146103", -- Hourglass Warden Boots
+	pustynia_legenda_klepsydra_helm = "rbxassetid://127992627805093", -- Hourglass Warden Helm
+	pustynia_legenda_klepsydra_klata = "rbxassetid://97580716465470", -- Hourglass Warden Plate
+	pustynia_legenda_klepsydra_pas = "rbxassetid://91688539310822", -- Hourglass Warden Belt
+	pustynia_legenda_klepsydra_rekawice = "rbxassetid://102369506457179", -- Hourglass Warden Gauntlets
+	pustynia_legenda_sfinks = "rbxassetid://106908406091526", -- Sphinx Gaze Bow
+	pustynia_legenda_sfinks_buty = "rbxassetid://78529624360805", -- Sphinx Gaze Boots
+	pustynia_legenda_sfinks_helm = "rbxassetid://129296951697428", -- Sphinx Gaze Hood
+	pustynia_legenda_sfinks_klata = "rbxassetid://129302420144996", -- Sphinx Gaze Mantle
+	pustynia_legenda_sfinks_pas = "rbxassetid://91512965413624", -- Sphinx Gaze Belt
+	pustynia_legenda_sfinks_rekawice = "rbxassetid://119507419187105", -- Sphinx Gaze Gloves
+	tarcza_zegar_sloneczny = "rbxassetid://139374683909591", -- Sundial Shield
 }

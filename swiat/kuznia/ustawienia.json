@@ -43,7 +43,7 @@
   },
   "kontenery_walk": {
     "_komentarz": "Składniki z łupu: serwer kuźni słucha Sygnaly/WynikWalki serwerów potworów krain (wygrana = składnik gatunku), bez zmian w ich kodzie.",
-    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
+    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory", "PustyniaPasGra"],
     "sygnal": "WynikWalki"
   },
   "granice": {"min": 4, "max": 16, "sloty": 4, "stos": 16, "tokenNaWykucie": 0},
@@ -68,7 +68,8 @@
   "krainy": {
     "las": {"nr": 1, "nazwa": "Las", "stopien": "las"},
     "bagno": {"nr": 2, "nazwa": "Bagno", "stopien": "bagno"},
-    "dzungla": {"nr": 3, "nazwa": "Dżungla", "stopien": "dzungla"}
+    "dzungla": {"nr": 3, "nazwa": "Dżungla", "stopien": "dzungla"},
+    "pustynia": {"nr": 4, "nazwa": "Pustynia", "stopien": "pustynia", "zapasZPoprzedniej": ["zwykly", "rzadki", "epicki"], "_komentarz": "Karol 17.12.2026 (zadanie: kuźnia Pustyni, D-299): przedmioty Lv 31-40; pula na razie tylko legendy Lv 40 (swiat/postacie/sety_pustynia_sklep.py). zapasZPoprzedniej: brakujące stopnie (zwykły, rzadki, epicki) w danym slocie biorą przedmioty Dżungli, póki Pustynia nie ma własnych (dane.py zapas_szczebli) — bez tego rzut Common dawałby legendę albo Unique. Usunąć pole, gdy Pustynia dostanie pełne sety."}
   },
   "skladniki": [
     {"id": "kula_slime", "nazwa": "Kula slime'a", "nazwa_en": "Slime Goo", "gatunek": "lesny_slime", "kraina": "las", "ranga": "zwykly"},
@@ -148,13 +149,18 @@
       "kraina": "dzungla",
       "ranga": "rzadki"
     },
-    {"id": "luska_weza", "nazwa": "Łuska węża", "nazwa_en": "Serpent Scale", "gatunek": "waz_stu_lian", "kraina": "dzungla", "ranga": "straznik"}
+    {"id": "luska_weza", "nazwa": "Łuska węża", "nazwa_en": "Serpent Scale", "gatunek": "waz_stu_lian", "kraina": "dzungla", "ranga": "straznik"},
+    {"id": "skorupka_skarabeusza", "nazwa": "Skorupka skarabeusza", "nazwa_en": "Scarab Shell", "gatunek": "skarabeusz_kulacz", "kraina": "pustynia", "ranga": "zwykly"},
+    {"id": "sol_wiru", "nazwa": "Kryształ soli wiru", "nazwa_en": "Whirl Salt", "gatunek": "piaskowir", "kraina": "pustynia", "ranga": "zwykly"},
+    {"id": "kolec_kwiatogona", "nazwa": "Kolec kwiatogona", "nazwa_en": "Cactus Stinger", "gatunek": "skorpion_cierniogon", "kraina": "pustynia", "ranga": "zwykly"},
+    {"id": "was_sfinksa", "nazwa": "Wąs sfinksa", "nazwa_en": "Sphinx Whisker", "gatunek": "kamienny_sfinks", "kraina": "pustynia", "ranga": "rzadki"},
+    {"id": "piasek_klepsydry", "nazwa": "Złoty piasek klepsydry", "nazwa_en": "Hourglass Sand", "gatunek": "straznik_klepsydry", "kraina": "pustynia", "ranga": "straznik"}
   ],
   "_gatunki_komentarz": "Pole gatunek = identyfikator z danych potworów (swiat/las_pas_gra, bagno_pas_gra, dzungla_pas_gra; stary las LasPotwory ma te same id). dane.py sprawdza zgodność z DanePotworow*.luau (1.12.2026: las poprawiony na lesny_slime, cierniowy_wilk, lesny_troll, straznik_lasu).",
   "sloty": ["Weapon", "OffHand", "Helmet", "Chest", "Gloves", "Boots", "Belt"],
   "zakladki": {"WEAPONS": ["Weapon", "OffHand"], "ARMOR": ["Helmet", "Chest", "Gloves", "Boots", "Belt"]},
   "pulaBezStartowych": true,
-  "koszty": {"wykucie": {"las": 100, "bagno": 250, "dzungla": 450}, "zaklecie": {"las": 150, "bagno": 400, "dzungla": 700}},
+  "koszty": {"wykucie": {"las": 100, "bagno": 250, "dzungla": 450, "pustynia": 650}, "zaklecie": {"las": 150, "bagno": 400, "dzungla": 700, "pustynia": 1000}},
   "sprzedaz": {
     "_komentarz": "D-277 (Paweł 15.12.2026, cennik B; liczby i uzasadnienie: B&C/Produkcja/Sprzedaż przedmiotów — cennik (propozycja).md). cena = koszty.wykucie[kraina] × udzial[rzadkosc] × średnia mnoznikOcen ze statystyk egzemplarza (+ udzialZaklecia × koszty.zaklecie[kraina], gdy broń ma zaklęcie), zaokrąglona w dół, najmniej `najmniej`. Biżuteria (swiat/bizuteria) bierze stąd udzial, mnoznikOcen, najmniej, potwierdzanie, limity i teksty (jedno źródło), a zamiast kosztu wykucia — cenę sakwy krainy i własny mnożnik plusa. Sprzedaż przez Rybki StanGracza (Sygnaly/Pety „przychod”, źródło stan.zrodloPrzychodu). potwierdzOd / potwierdzOcenaOd: bez potwierdzenia gracza serwer nie sprzedaje rzadkości od Epic, broni z zaklęciem ani przedmiotu z oceną od S. maksNaRaz = uid w jednym wywołaniu, kwotaMaks ≤ przychody.kwota_maks stanu gracza.",
     "udzial": {"common": 0.15, "rare": 0.25, "epic": 0.5, "legendary": 1.2, "unique": 2.0},
@@ -210,7 +216,7 @@
   "rzut": {"min": 0.85, "max": 1.15, "najmniej": 1},
   "dodatkowa": {
     "statystyki": ["Strength", "Constitution", "Intelligence", "Dexterity", "Luck"],
-    "wartosc": {"las": 2, "bagno": 4, "dzungla": 6}
+    "wartosc": {"las": 2, "bagno": 4, "dzungla": 6, "pustynia": 8}
   },
   "oceny": {
     "_komentarz": "D-245 (Paweł 7.12.2026; liczby to propozycja agenta — pytanie 185). Każda statystyka egzemplarza ma ocenę z kolejnosc. Wartość = baza przedmiotu × mnożnik rzadkości × mnoznik[ocena], zaokrąglona (tarcza w punktach procentowych). Przy wykuciu ocenę każdej statystyki losuje serwer według wagiWykucia. Ulepszanie u kowala: gracz wybiera statystykę i ocenę docelową; koło losuje od oceny start („F” = zawsze od F, „obecna” = od obecnej oceny) po jednym stopniu, szansa stopnia = szansaAwansu[ocena, z której wychodzi]; każda rolka kosztuje kosztRolki[kraina] Rybek; pierwsze pudło kończy próbę i przedmiot zostaje bez zmian; komplet trafień daje ocenę docelową. Od D-270 start = obecna ocena (szanse stopnia w szansaAwansu).",
@@ -223,7 +229,7 @@
     "_balans": "Paweł 10.12.2026 (D-269): szanse łagodniejsze (B lub lepiej 35% zamiast 22%); mnoznik jak w propozycji Karola (F ×1 — ocena F nigdy nie osłabia przedmiotu, każda wyższa go wzmacnia); losoweStatystyki = statystyki dodatkowe losowane przy wykuciu (bez powtórzeń, także ze statystyką dodatkową); mnoznikCiosu = ocena obrażeń broni mnoży cały cios w walce (łagodniej niż statystyki, średnio ok. ×1,1); rozrzutBroni = każda wykuta broń losuje własny rozrzut ciosu ±min…±max (średnia ta sama, wąski albo szeroki przedział).",
     "szansaAwansu": {"F": 0.95, "D": 0.88, "C": 0.76, "B": 0.62, "A": 0.45, "S": 0.22, "SS": 0.12},
     "_D285": "D-285 (Karol 16.12.2026, pytanie 219 b; agent Karola 16.12, w porozumieniu): łagodniej do A — F 95%, D 88%, C 76%, B 62%, A 45%; S 22% i SS 12% bez zmian (SS i SSS zostają trofeum). Wcześniej D-270: 90/80/65/50/35/22/12.",
-    "kosztRolki": {"las": 15, "bagno": 40, "dzungla": 75},
+    "kosztRolki": {"las": 15, "bagno": 40, "dzungla": 75, "pustynia": 120},
     "start": "obecna",
     "_start": "D-270 (Karol 11.12.2026): koło zaczyna od oceny, którą statystyka już ma (A → S = jedna rolka z A), nie od F; szanse stopnia przeważone (propozycja agenta z D-270, wdrożona na prośbę Pawła 11.12): F 90%, D 80%, C 65%, B 50%, A 35%, S 22%, SS 12% — średnio rolek A→S ok. 3, S→SS ok. 4,5, SS→SSS ok. 8.",
     "celWydatku": "ulepszenie"

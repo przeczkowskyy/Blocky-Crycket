@@ -89,13 +89,15 @@ def main():
     zestaw_setu = {}
     # 16.12.2026 (D-285, agent Karola): sety epickie i legendarne Lasu — osobne katalogi swiat/postacie/sety_las_sklep.py
     for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
-                 "zbroje_gladkie_las_sklep.json"):
+                 "zbroje_gladkie_las_sklep.json",
+                 "zbroje_gladkie_pustynia_sklep.json"):   # Karol 17.12 (zadanie: kuźnia Pustyni): sety Pustyni
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             for z in json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]:
                 if z.get("set") and z.get("zestaw"):
                     zestaw_setu[(z["klasa"], z["set"])] = z["zestaw"]
-    for plik in ("bronie_unique_sklep.json", "bronie_las_legendy_sklep.json"):   # + bronie setów Lasu (D-285, 16.12)
+    for plik in ("bronie_unique_sklep.json", "bronie_las_legendy_sklep.json",   # + bronie setów Lasu (D-285, 16.12)
+                 "bronie_pustynia_sklep.json"):   # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze Pustyni
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             znane = {x["id"] for x in pula}
@@ -118,7 +120,8 @@ def main():
     # je zestawami z Shared.ZbrojeGladkieIndeks, a w starej liście według stopni je pomija; tu są dla podpowiedzi.
     gladkie = []
     for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
-                 "zbroje_gladkie_las_sklep.json"):
+                 "zbroje_gladkie_las_sklep.json",
+                 "zbroje_gladkie_pustynia_sklep.json"):   # Karol 17.12 (zadanie: kuźnia Pustyni): sety Pustyni
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             gladkie += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]

@@ -4,7 +4,7 @@
 
     python -B swiat/kuznia/testy/test_kuzni.py
 
-1. Dane: DaneKuzni.luau aktualny; 15 składników = 15 gatunków potworów krain; pula bez stopnia startowego.
+1. Dane: DaneKuzni.luau aktualny; 5 składników na krainę = gatunki potworów krain; pula bez stopnia startowego.
 2. Kontrola Luau: bilans bloków, strażnik Studio, zakazane wywołania, czysta logika, parser luau_mini, klient nie
    wysyła rzadkości ani statystyk (sprawdza serwer — tu: serwer nie czyta ich z argumentów).
 3. Lustro: LogikaKuzni.luau w luau_mini = logika_kuzni.py — przypadki wzorcowe i 400 losowych wywołań.
@@ -109,7 +109,8 @@ class TestDanych(unittest.TestCase):
         self.assertTrue(ok, "uruchom python -B swiat/kuznia/dane.py")
 
     def test_1b_skladniki_i_gatunki(self):
-        self.assertEqual(len(D["skladniki"]), 15)
+        # Karol 17.12 (zadanie: kuźnia Pustyni): pięć składników na krainę (Pustynia czwarta), nie stałe 15
+        self.assertEqual(len(D["skladniki"]), 5 * len(D["kolejnoscKrain"]))
         self.assertEqual(set(D["gatunki"]), {s["gatunek"] for s in D["skladniki"]})
         self.assertLessEqual(set(D["gatunki"]), DANE.gatunki_potworow())
         for k in D["kolejnoscKrain"]:

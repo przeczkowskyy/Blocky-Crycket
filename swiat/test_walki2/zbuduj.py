@@ -417,7 +417,9 @@ def rodzaje_broni():
     # 3.12.2026: także bronie Unique (bronie_unique_sklep.json) — bez tego Miecz Gromu grał ruch broni startowej (młot)
     # 16.12.2026 (D-285): i bronie setów Lasu (bronie_las_legendy_sklep.json) — bez tego łuk i miecz setu grały ruch
     # broni startowej (proca, młot)
-    for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json", "bronie_las_legendy_sklep.json"):
+    # Karol 17.12.2026 (zadanie: kuźnia Pustyni): i bronie legend Pustyni (bronie_pustynia_sklep.json)
+    for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json", "bronie_las_legendy_sklep.json",
+                  "bronie_pustynia_sklep.json"):
         katalog = os.path.join(REPO, "swiat", "postacie", nazwa)
         if os.path.isfile(katalog):
             with open(katalog, encoding="utf-8") as fk:

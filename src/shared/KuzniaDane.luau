@@ -39,6 +39,8 @@ Dane.Krainy = {
 	{ id = "las", nazwa = "FOREST", kolor = Color3.fromRGB(96, 200, 96) },
 	{ id = "bagno", nazwa = "SWAMP", kolor = Color3.fromRGB(150, 120, 220) },
 	{ id = "dzungla", nazwa = "JUNGLE", kolor = Color3.fromRGB(255, 160, 70) },
+	-- Karol 17.12 (zadanie: kuźnia Pustyni — D-299): czwarta kraina, przedmioty Lv 31–40
+	{ id = "pustynia", nazwa = "DESERT", kolor = Color3.fromRGB(240, 196, 92) },
 }
 Dane.KrainaPoId = {} :: { [string]: any }
 Dane.NrKrainy = {} :: { [string]: number }
@@ -69,6 +71,13 @@ Dane.Skladniki = {
 	{ id = "lupina_kokosa", nazwa = "Coconut Shell", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklLupina" },
 	{ id = "plyta_pancernika", nazwa = "Armadillo Plate", kraina = "dzungla", ranga = "rzadki", ikona = "KuzniaSklPlyta" },
 	{ id = "luska_weza", nazwa = "Serpent Scale", kraina = "dzungla", ranga = "straznik", ikona = "KuzniaSklLuskaWeza" },
+	-- Karol 17.12 (zadanie: kuźnia Pustyni): składniki Pustyni (swiat/kuznia/ustawienia.json, nazwa_en); ikony to wycinki
+	-- potworów z renderów 3D (assets/manifest.json), nie ilustracje jak wyżej
+	{ id = "skorupka_skarabeusza", nazwa = "Scarab Shell", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklSkorupka" },
+	{ id = "sol_wiru", nazwa = "Whirl Salt", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklSol" },
+	{ id = "kolec_kwiatogona", nazwa = "Cactus Stinger", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklKolec" },
+	{ id = "was_sfinksa", nazwa = "Sphinx Whisker", kraina = "pustynia", ranga = "rzadki", ikona = "KuzniaSklWas" },
+	{ id = "piasek_klepsydry", nazwa = "Hourglass Sand", kraina = "pustynia", ranga = "straznik", ikona = "KuzniaSklPiasekKlepsydry" },
 }
 Dane.SkladnikPoId = {} :: { [string]: any }
 local pozycjaWKrainie: { [string]: number } = {}
