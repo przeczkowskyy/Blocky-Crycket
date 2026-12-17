@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-17T01:04:39+01:00",
+ "aktualizacja": "2026-12-17T01:05:02+01:00",
  "prace": [
   {
    "id": "arena-pustyni",
@@ -30,6 +30,20 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "pustynia-walki-efekty",
+   "tytul": "Pustynia: efekty umiejetnosci potworow",
+   "stan": "w_toku",
+   "start": "2026-12-17T01:05:02+01:00",
+   "koniec_szacowany": "2026-12-17T03:05:02+01:00",
+   "aktualizacja": "2026-12-17T01:05:02+01:00",
+   "obszary": [
+    "swiat/pustynia_potwory/**",
+    "studio:PustyniaPotwory"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
