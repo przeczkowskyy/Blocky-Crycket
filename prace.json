@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T23:36:57+01:00",
+ "aktualizacja": "2026-12-17T23:37:00+01:00",
  "prace": [
   {
    "id": "kuznia-pustyni",
@@ -16,6 +16,21 @@
     "swiat/pustynia_pas_gra",
     "src/shared/Items.luau",
     "studio:BronieKlas"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "pustynia-epickie",
+   "tytul": "Modele epickich setow Pustyni",
+   "stan": "w_toku",
+   "start": "2026-12-17T23:37:00+01:00",
+   "koniec_szacowany": "2026-12-18T05:37:00+01:00",
+   "aktualizacja": "2026-12-17T23:37:00+01:00",
+   "obszary": [
+    "swiat/postacie/zbroje_gladkie_pustynia.py",
+    "swiat/postacie/bronie_gladkie_pustynia.py",
+    "model:pustynia_epickie"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
