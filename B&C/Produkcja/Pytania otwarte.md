@@ -2666,3 +2666,5 @@ Szczegóły: zmiana w `src/client/PodpowiedzPrzedmiotu.luau` (plik Pawła, na po
 Gra: bc
 
 Szczegóły: zmiana w `src/client/EquipmentPanelClient.client.luau` (commit dae8d1d1, plik Pawła na polecenie Karola z 17.12, gdy Paweł jest na wakacjach). W EQ został nieużywany kod `SkillStrip`. Zdanie agenta (D-114): (a) — jedno miejsce zakładania jest prostsze dla nowego gracza, a podgląd w EQ daje to, czego brakowało Karolowi (widać, co jest założone); (b) kosztuje ok. pół dnia i dubluje logikę drzewka. Zmienię zdanie, jeśli Karol po zagraniu powie, że chce przeciągać umiejętności w EQ.
+**Odpowiedź:** Karol (czat z agentem, 2026-12-17 ok. 23:30): „Nie muszą być w EQ, skoro już mają swoje miejsce w panelu skilli” — wariant (c).
+Rozstrzyga: D-300

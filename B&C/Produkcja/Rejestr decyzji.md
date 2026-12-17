@@ -2029,3 +2029,10 @@ Gra: bc
 - Do sprawdzenia przy balansie (D-280): legenda Pustyni (Lv 40) ma wyższy poziom niż Unique (Lv 30); kalkulator ma pokazać, czy gracz na 55 z przedmiotami Lv 40 wygrywa w Cactus Canyon.
 - Rozstrzyga pytanie 238. Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]].
 
+### D-300 Sloty umiejętności tylko w drzewku (zakładka SKILLS), bez podglądu w ekwipunku (odpowiedź na pytanie 249)
+✅ zatwierdzona · UI / ekwipunek, drzewko · 2026-12-17 · źródło: Karol na czacie z agentem 17.12 ok. 23:30 · zdecydował: Karol 2026-12-17
+Gra: bc
+- Karol: „Nie muszą być w EQ, skoro już mają swoje miejsce w panelu skilli”.
+- Zakładanie umiejętności zostaje w zakładce SKILLS drzewka (D-279). Podgląd trzech slotów w nagłówku plecaka EQ (agent Karola, 17.12, commit dae8d1d1) znika; tytuł BACKPACK wraca do pełnej szerokości.
+- Zamyka prośbę Karola z 11.12 o sloty na umiejętności w ekwipunku. Rozstrzyga pytanie 249 (wariant (c)).
+

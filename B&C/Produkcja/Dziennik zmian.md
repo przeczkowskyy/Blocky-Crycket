@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 23:50 · Claude Code u Karola (raport na Telegram, D-300: sloty umiejętności tylko w drzewku)
+- **Na prośbę Karola** („Wyślij raport na telegrama i tutaj”): raport z części Pawła (tekst, plansza okien przed i po, dwie walki Pustyni, pełny raport w pliku) wysłany na grupę zespołu (`panel/narzedzia/telegram_zdjecia.py`) i na czat. Jednorazowo, na prośbę; Telegram poza tym nieużywany.
+- **D-300 (zdecydował: Karol 2026-12-17):** „Nie muszą być w EQ, skoro już mają swoje miejsce w panelu skilli” — odpowiedź (c) na pytanie 249. Podgląd trzech slotów w nagłówku plecaka usunięty z `src/client/EquipmentPanelClient.client.luau` (plik Pawła, komentarz „Karol 17.12 (D-300…)”), wgrany do Studio z kontrolą Studio == HEAD; powiększone napisy EQ na telefonie zostają.
+- Pliki: `src/client/EquipmentPanelClient.client.luau`, [[Rejestr decyzji]] (D-300), [[Pytania otwarte]] (249), [[Zadania]].
+
 ## 2026-12-17 23:45 · Claude Code u Karola (Pustynia grywalna za zamkniętą bramą)
 - **Na zlecenie Karola** (Paweł na wakacjach, „Pustynia + zaległe okna Pawła”; tryb oszczędny od 22:20). Wygląd potworów bez zmian — czeka na Karola (pytanie 244), więc Pustynia zostaje zamknięta dla graczy.
 - **Warstwa gry `swiat/pustynia_pas_gra/`** na wzór Dżungli, na mapie `PustyniaPasSzkic`: potwory na poziomach 45–65, aktorzy z rigów Pawła i jego efekty (`EfektyPustyni`) w prawdziwej walce na arenie Pustyni (D-298), łup zapisywany w stanie gracza, Strażnik Klepsydry rozsypuje się po łupie, brama Szczytów za nim „wkrótce”. Brama z Dżungli dalej pokazuje „Desert coming soon”; przełącznik próby ją zdejmuje, a bez klucza gracz jest cofany.
