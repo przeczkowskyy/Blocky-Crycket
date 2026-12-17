@@ -13964,7 +13964,82 @@
       "approved_at": "2026-12-17T17:22:12+00:00",
       "approved_sha256": "204daaeedc91c46287e1d094c2e66eb0e1aca39eb98b305a7deaf13eb948a2c1",
       "roblox_image": "114179480941916"
+    },
+    "PetIkonaKaktusik": {
+      "created_at": "2026-12-17T21:45:10+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "in_roblox",
+      "usage": "Okno petów, Index, karta Jajka Pustyni: ikona peta kaktusik (Pustynia, 17.12.2026)",
+      "raw": "swiat/pety_proba/klatki/candy_pustynia_modele.jpg",
+      "processed": "assets/processed/PetyIkony2D/kaktusik.png",
+      "notes": "Karol 17.12 (zadanie: Pustynia — ikony pięciu petów): wycinek z planszy renderów 3D petów Pustyni (rząd 1), tło usunięte tools/process_image.py --bg flood; render 3D, nie ilustracja 2D jak pozostałe ikony — do podmiany na arkusz Higgsfield, jeśli Paweł zechce jeden styl",
+      "updated_at": "2026-12-17T21:45:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-17T21:45:10+00:00",
+      "approved_sha256": "d7b0bccd8d79567d1ae341bf6724289e3eae17a076ab72a6eb38469ae485bbd0",
+      "roblox_image": "132888288700650"
+    },
+    "PetIkonaFenek": {
+      "created_at": "2026-12-17T21:45:10+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "in_roblox",
+      "usage": "Okno petów, Index, karta Jajka Pustyni: ikona peta fenek (Pustynia, 17.12.2026)",
+      "raw": "swiat/pety_proba/klatki/candy_pustynia_modele.jpg",
+      "processed": "assets/processed/PetyIkony2D/fenek.png",
+      "notes": "Karol 17.12 (zadanie: Pustynia — ikony pięciu petów): wycinek z planszy renderów 3D petów Pustyni (rząd 1), tło usunięte tools/process_image.py --bg flood; render 3D, nie ilustracja 2D jak pozostałe ikony — do podmiany na arkusz Higgsfield, jeśli Paweł zechce jeden styl",
+      "updated_at": "2026-12-17T21:45:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-17T21:45:10+00:00",
+      "approved_sha256": "107fa766771c4a5e17af001f9febb042747394b03ff940383ec7aab8029c971a",
+      "roblox_image": "89035263793589"
+    },
+    "PetIkonaWielbladek": {
+      "created_at": "2026-12-17T21:45:10+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "in_roblox",
+      "usage": "Okno petów, Index, karta Jajka Pustyni: ikona peta wielbladek (Pustynia, 17.12.2026)",
+      "raw": "swiat/pety_proba/klatki/candy_pustynia_modele.jpg",
+      "processed": "assets/processed/PetyIkony2D/wielbladek.png",
+      "notes": "Karol 17.12 (zadanie: Pustynia — ikony pięciu petów): wycinek z planszy renderów 3D petów Pustyni (rząd 1), tło usunięte tools/process_image.py --bg flood; render 3D, nie ilustracja 2D jak pozostałe ikony — do podmiany na arkusz Higgsfield, jeśli Paweł zechce jeden styl",
+      "updated_at": "2026-12-17T21:45:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-17T21:45:10+00:00",
+      "approved_sha256": "4234f50e05bfe3375ffe6d6d714f5acbe4e5e0201ef8002eb01414929ab1e830",
+      "roblox_image": "125912146096864"
+    },
+    "PetIkonaSkarabeusz": {
+      "created_at": "2026-12-17T21:45:10+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "in_roblox",
+      "usage": "Okno petów, Index, karta Jajka Pustyni: ikona peta skarabeusz (Pustynia, 17.12.2026)",
+      "raw": "swiat/pety_proba/klatki/candy_pustynia_modele.jpg",
+      "processed": "assets/processed/PetyIkony2D/skarabeusz.png",
+      "notes": "Karol 17.12 (zadanie: Pustynia — ikony pięciu petów): wycinek z planszy renderów 3D petów Pustyni (rząd 1), tło usunięte tools/process_image.py --bg flood; render 3D, nie ilustracja 2D jak pozostałe ikony — do podmiany na arkusz Higgsfield, jeśli Paweł zechce jeden styl",
+      "updated_at": "2026-12-17T21:45:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-17T21:45:10+00:00",
+      "approved_sha256": "80c54abbef7cf0643f515b6d7da2d5f062ee1797a50955a4e3c5ac5a27b20c1d",
+      "roblox_image": "136740018401581"
+    },
+    "PetIkonaSfinksik": {
+      "created_at": "2026-12-17T21:45:10+00:00",
+      "history": [],
+      "category": "pet",
+      "status": "in_roblox",
+      "usage": "Okno petów, Index, karta Jajka Pustyni: ikona peta sfinksik (Pustynia, 17.12.2026)",
+      "raw": "swiat/pety_proba/klatki/candy_pustynia_modele.jpg",
+      "processed": "assets/processed/PetyIkony2D/sfinksik.png",
+      "notes": "Karol 17.12 (zadanie: Pustynia — ikony pięciu petów): wycinek z planszy renderów 3D petów Pustyni (rząd 1), tło usunięte tools/process_image.py --bg flood; render 3D, nie ilustracja 2D jak pozostałe ikony — do podmiany na arkusz Higgsfield, jeśli Paweł zechce jeden styl",
+      "updated_at": "2026-12-17T21:45:10+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-17T21:45:10+00:00",
+      "approved_sha256": "79f922c0a2b84b03f81578c60cf24b9348920fb2f71397124c053b2281732dbc",
+      "roblox_image": "131845584547932"
     }
   },
-  "updated_at": "2026-12-17T17:22:31+00:00"
+  "updated_at": "2026-12-17T21:45:10+00:00"
 }
