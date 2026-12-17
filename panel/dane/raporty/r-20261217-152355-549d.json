@@ -1,0 +1,13 @@
+{
+ "id": "r-20261217-152355-549d",
+ "tytul": "UI na telefonie: pasek przycisków i miganie okien (wersja 1553)",
+ "opis_md": "**Karol 17.12:** „UI na telefonie jest słabe lekko… wiele komponentów miga przy otwieraniu sklepu… bloki zakładek są za duże, przez co niewygodnie się chodzi”.\n\n**W grze od wersji 1553 (15:20):**\n- **Pasek przycisków na telefonie** jest o ok. 1/4 mniejszy. Na iPhonie 14 przycisk ma 87 × 24 zamiast 112 × 31 pkt, a kolumna kończy się na 68% wysokości ekranu zamiast 82%. Czerwone pole na zrzucie to strefa, w której kciuk zaczyna ruch drążkiem.\n- **Sklep już nie miga.** Wcześniej przy pierwszym otwarciu 20 grafik (guziki cen, tła kart, handlarz) doskakiwało przez 0,4 s. Teraz okno pokazuje się w całości od pierwszej klatki. To samo działa w Index, kuźni, Enchanterze, questach i drzewku.\n- **Wskazówka celu na telefonie** mówi „tap the button” zamiast „press E”.\n\n**Do decyzji (pytanie 246):** napisy w oknach na małym telefonie mają 4–8 px: opisy kart sklepu, statystyki w ekwipunku, ceny na heksach. Robi to agent Karola czy Paweł w swoim przeglądzie UI?\n\nPróby: okna UI 13 OK i 0 błędów (jak przed zmianą), poradnik 18/18, konsola bez błędów.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T15:23:55+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

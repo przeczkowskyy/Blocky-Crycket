@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 15:25 · Claude Code u Karola (przegląd UI na telefonie, publikacja 1553)
+- **Polecenie Karola:** „UI na telefonie jest słabe lekko. Również wiele komponentów miga i buguje się podczas otwierania sklepu. Bloki zakładek ekwipunku, skilli itd. są trochę za duże, przez co niewygodnie się chodzi. Zrób jeszcze raz przegląd”. Pliki Pawła zmienione na to polecenie, z opisem w kodzie.
+- **Pasek przycisków HUD na telefonie:** kolumna niższa o ok. 1/4 (`COLUMN_H_MOBILE` 0.62 → 0.48). Na iPhonie 14 przycisk 87 × 24 zamiast 112 × 31 pkt, kolumna kończy się na 68% ekranu zamiast 82% (drążek łapie dotyk w lewych 40% ekranu poniżej górnej 1/3). Telefon rozpoznawany też po `PreferredInput`.
+- **Miganie okien:** przyczyna zmierzona. `PreloadUI` rozgrzewał okna na początku, a ok. 1000 ikon po nich wypychało je z pamięci. Przy pierwszym otwarciu sklepu 20 obrazków (tła kart, guziki cen, handlarz) doczytywało się 0,4 s na oczach gracza.
+  - Teraz `CandyRama` (sklep, Index, kuźnia, Enchanter, questy) i drzewko pokazują płytę okna dopiero z kompletem grafik. Tło ściemnia się od razu. Sklep czeka 9–20 ms, drzewko 0,34 s przy pierwszym otwarciu i 0,03 s przy kolejnych.
+  - `PreloadUI` po ikonach rozgrzewa okna drugi raz.
+  - Wynik: 0 widocznych niewczytanych obrazków.
+- **Wskazówki celu:** na telefonie „tap the button” zamiast „press E”, na padzie „press X”.
+- **Próby:**
+  - telefon w symulatorze Studio (Samsung A06, iPhone 14), ze znacznikiem, bez zapisu gracza;
+  - okna UI 13 OK, 0 błędów (tak samo jak w nocy przed zmianą);
+  - poradnik 18/18;
+  - konsola bez błędów.
+- **Opublikowane:** wersja 1553 (15:20), kontrola w Studio zgodna.
+- **Zostaje:** drobne napisy w oknach na telefonie (4–8 px w sklepie, ekwipunku i drzewku), pytanie 246.
+- Pliki: `src/client/HUDClient.client.luau`, `CandyRama.luau`, `PreloadUI.client.luau`, `SkillTreeClient.client.luau`, `swiat/wskazowki_gry/zrodla/KlientWskazowek.client.luau`.
+- Notatki: [[HUD]], [[Okno sklepu Robux (propozycja)]], [[Okno drzewka umiejętności]], [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-17 09:00 · Claude Code u Karola (publikacja 1543: poradnik ze slotem i umiejętnością, zapis Mistrza Gier)
 - **Opublikowane:** wersja 1543 (08:58) — D-297 (poradnik kupuje SKILL SLOT I i pierwszą umiejętność klasy za dar 35 Diamentów; starzy gracze bez slotu dostają je raz za darmo), pozycja pionka Mistrza Gier w zapisie profilu, próby po balansie D-292 naprawione.
 - **Przed publikacją:** próba dymna 13/13, konsola bez błędów; po publikacji kontrola w Studio zgodna.
