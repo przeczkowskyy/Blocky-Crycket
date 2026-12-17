@@ -2,28 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T18:44:39+01:00",
- "prace": [
-  {
-   "id": "ui-poradnik-1712",
-   "tytul": "Poradnik bez strzalek, pety z kursorem, bez GOAL, karta i walka",
-   "stan": "w_toku",
-   "etap": "publikacja",
-   "start": "2026-12-17T18:19:53+01:00",
-   "koniec_szacowany": "2026-12-17T20:30:00+01:00",
-   "aktualizacja": "2026-12-17T18:44:38+01:00",
-   "obszary": [
-    "swiat/poradnik/**",
-    "swiat/wskazowki_gry/**",
-    "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
-    "src/client/PodpowiedzPrzedmiotu.luau",
-    "tools/publikacja_bc.json",
-    "studio:Poradnik",
-    "studio:WskazowkiGry",
-    "studio:TestWalki2"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-17T18:55:54+01:00",
+ "prace": []
 }
