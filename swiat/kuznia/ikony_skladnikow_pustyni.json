@@ -1,0 +1,77 @@
+{
+  "obrazy": {
+    "KuzniaSklSkorupka": {
+      "plik": "assets/processed/Kuznia/KuzniaSklSkorupka.png",
+      "sha256": "855b4cdaf3b0b28f86a7eb9f48bb353956b4f847a7eebaf4c7de8ab68f4b936d",
+      "operacja": "11f9024b-ea88-4d12-a1ec-aa6c1e5425c0",
+      "operacja_sha256": "855b4cdaf3b0b28f86a7eb9f48bb353956b4f847a7eebaf4c7de8ab68f4b936d",
+      "wgrano": "2026-12-17 23:45",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-17 (Paweł na wakacjach): kuźnia Pustyni, D-299",
+      "decal": "114034924959034",
+      "moderacja_decal": "Approved",
+      "obraz": "88368414491900",
+      "wgrany_sha256": "855b4cdaf3b0b28f86a7eb9f48bb353956b4f847a7eebaf4c7de8ab68f4b936d",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklSol": {
+      "plik": "assets/processed/Kuznia/KuzniaSklSol.png",
+      "sha256": "cfe7ca5329a9f445f132be77161df7917002a38b90ad13af815f1b06af918b5d",
+      "operacja": "3bd0852b-9cc0-4298-a288-91e6c61c8e87",
+      "operacja_sha256": "cfe7ca5329a9f445f132be77161df7917002a38b90ad13af815f1b06af918b5d",
+      "wgrano": "2026-12-17 23:45",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-17 (Paweł na wakacjach): kuźnia Pustyni, D-299",
+      "decal": "99438091436792",
+      "moderacja_decal": "Approved",
+      "obraz": "131533668676693",
+      "wgrany_sha256": "cfe7ca5329a9f445f132be77161df7917002a38b90ad13af815f1b06af918b5d",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklKolec": {
+      "plik": "assets/processed/Kuznia/KuzniaSklKolec.png",
+      "sha256": "d5b95e97f8f62d94be4a61917b8882587e17ec55559853ed8a8fb1b3f139f75a",
+      "operacja": "28e91836-2956-4e7a-a2c7-7ede6138d37d",
+      "operacja_sha256": "d5b95e97f8f62d94be4a61917b8882587e17ec55559853ed8a8fb1b3f139f75a",
+      "wgrano": "2026-12-17 23:45",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-17 (Paweł na wakacjach): kuźnia Pustyni, D-299",
+      "decal": "126954961499060",
+      "moderacja_decal": "Approved",
+      "obraz": "106759512605119",
+      "wgrany_sha256": "d5b95e97f8f62d94be4a61917b8882587e17ec55559853ed8a8fb1b3f139f75a",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklWas": {
+      "plik": "assets/processed/Kuznia/KuzniaSklWas.png",
+      "sha256": "354285d8d66fd7f8807d4b1926e1e59ca3b6bc51c414a2eb1eb0dde1d37a81e4",
+      "operacja": "2b7df9ec-5b78-4c21-82eb-c1355011be59",
+      "operacja_sha256": "354285d8d66fd7f8807d4b1926e1e59ca3b6bc51c414a2eb1eb0dde1d37a81e4",
+      "wgrano": "2026-12-17 23:45",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-17 (Paweł na wakacjach): kuźnia Pustyni, D-299",
+      "decal": "134943132774235",
+      "moderacja_decal": "Approved",
+      "obraz": "80219579076754",
+      "wgrany_sha256": "354285d8d66fd7f8807d4b1926e1e59ca3b6bc51c414a2eb1eb0dde1d37a81e4",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklPiasekKlepsydry": {
+      "plik": "assets/processed/Kuznia/KuzniaSklPiasekKlepsydry.png",
+      "sha256": "47d040b506f4312431d0aadba9d80495d575cde7bddc2b4a0402f7300ad8f0b7",
+      "operacja": "2275a324-51f1-4d65-a33c-0ad75b085fc0",
+      "operacja_sha256": "47d040b506f4312431d0aadba9d80495d575cde7bddc2b4a0402f7300ad8f0b7",
+      "wgrano": "2026-12-17 23:45",
+      "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-17 (Paweł na wakacjach): kuźnia Pustyni, D-299",
+      "decal": "72264768930673",
+      "moderacja_decal": "Approved",
+      "obraz": "107276362465646",
+      "wgrany_sha256": "47d040b506f4312431d0aadba9d80495d575cde7bddc2b4a0402f7300ad8f0b7",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "B&C skladnik kuzni Pustyni",
+  "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-17 (Paweł na wakacjach): kuźnia Pustyni, D-299",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

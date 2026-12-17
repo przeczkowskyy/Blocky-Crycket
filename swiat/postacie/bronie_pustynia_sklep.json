@@ -1,0 +1,625 @@
+{
+ "status": "propozycja",
+ "wersja": 1,
+ "zrodlo": "D-299 (Karol 17.12.2026): przedmioty Pustyni w kuźni Lv 31-40",
+ "uwaga": "WYGENEROWANE przez swiat/postacie/sety_pustynia_sklep.py — nie edytować ręcznie. Pula kuźni Pustyni (swiat/kuznia/dane.py). LICZBY ROBOCZE.",
+ "opis": "Bronie i tarcze setów Pustyni (format bronie_klas_sklep.json).",
+ "kontener": "ReplicatedStorage/BronieKlas",
+ "przedmioty": [
+  {
+   "id": "pustynia_legenda_klepsydra",
+   "nazwa": "Młot Strażnika Klepsydry",
+   "nazwa_en": "Hourglass Warden Hammer",
+   "opis": "broń setu Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 5000,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 65,
+    "Strength": 9
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_klepsydra_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_legenda_klepsydra",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://81915520420700",
+   "rodzaj": "mlot",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -80.0,
+     -160.0,
+     180.0
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_legenda_klepsydra",
+    "nazwa": "Młot Strażnika Klepsydry",
+    "set": "Strażnik Klepsydry",
+    "klasa": "wojownik",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "FFC94A",
+    "kolor_efektu2": "FFF1B8",
+    "efekty": "aura,puls,smuga,krytyk",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0588,
+       0.8274,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek klepsydry; wybuch krytyka (piasek i złote iskry)"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0588,
+       0.6468,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "piasek w dolnej bańce: sypiący się piasek (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       -0.5376,
+       0.8316,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "lewy koniec obucha"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.5796,
+       0.8316,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "prawy koniec obucha"
+     }
+    },
+    "czesci": {
+     "Swiec_Piasek": {
+      "neon": "FFC94A",
+      "puls": 0.7
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.55,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
+   "id": "pustynia_legenda_sfinks",
+   "nazwa": "Łuk Spojrzenia Sfinksa",
+   "nazwa_en": "Sphinx Gaze Bow",
+   "opis": "broń setu Spojrzenie Sfinksa (legenda Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 4900,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 65,
+    "Luck": 9
+   },
+   "krok": {
+    "bron": 5,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_sfinks_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_legenda_sfinks",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://106908406091526",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Spojrzenie Sfinksa",
+   "set_en": "Sphinx Gaze",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_legenda_sfinks",
+    "nazwa": "Łuk Spojrzenia Sfinksa",
+    "set": "Spojrzenie Sfinksa",
+    "klasa": "zwiadowca",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "5CF2E6",
+    "kolor_efektu2": "D8FFFA",
+    "efekty": "puls,smuga,aura",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       0.3577,
+       -0.0084
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "górne kocie oko łęczyska (rozbłysk przy strzale)"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0,
+       0.3577,
+       -0.0084
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "turkusowe drobinki przy górnym oku (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.0,
+       0.0,
+       -0.05
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "początek smugi strzału: cięciwa w majdanie"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.0,
+       0.0,
+       0.45
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+     },
+     "Cieciwa_Gora": {
+      "pos": [
+       0.0,
+       0.7411,
+       -0.3572
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Dol": {
+      "pos": [
+       0.0,
+       -0.8841,
+       -0.3572
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Srodek": {
+      "pos": [
+       0.0,
+       -0.0715,
+       -0.3572
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+     }
+    },
+    "czesci": {
+     "Swiec_Turkus": {
+      "neon": "5CF2E6",
+      "puls": 0.7
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "cieciwa": {
+     "siatka": "Cieciwa",
+     "stan": "spoczynek: prosta",
+     "promien": 0.012,
+     "punkty": {
+      "Cieciwa_Gora": [
+       0.0,
+       0.7411,
+       -0.3572
+      ],
+      "Cieciwa_Dol": [
+       0.0,
+       -0.8841,
+       -0.3572
+      ],
+      "Cieciwa_Srodek": [
+       0.0,
+       -0.0715,
+       -0.3572
+      ]
+     },
+     "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+    }
+   }
+  },
+  {
+   "id": "pustynia_legenda_faraon",
+   "nazwa": "Berło Kociego Faraona",
+   "nazwa_en": "Cat Pharaoh Scepter",
+   "opis": "broń setu Insygnia Kociego Faraona (legenda Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 5800,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 65,
+    "Intelligence": 10
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_faraon_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_legenda_faraon",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://73711964221258",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     20.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Insygnia Kociego Faraona",
+   "set_en": "Cat Pharaoh",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_legenda_faraon",
+    "nazwa": "Berło Kociego Faraona",
+    "set": "Insygnia Kociego Faraona",
+    "klasa": "mag",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "FFD54A",
+    "kolor_efektu2": "5CF2E6",
+    "efekty": "aura,puls,krytyk",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       1.08,
+       -0.104
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek tarczy słońca za kocią głową; początek promieni czaru"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0,
+       1.08,
+       -0.104
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "złote drobinki wokół tarczy słońca (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.0,
+       0.48,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dół smugi: szyjka pod głową (zapas)"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.0,
+       1.64,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "góra smugi: nad tarczą słońca (zapas)"
+     }
+    },
+    "czesci": {
+     "Swiec_Slonce": {
+      "neon": "FFD54A",
+      "puls": 0.7
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.6,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
+   "id": "tarcza_zegar_sloneczny",
+   "nazwa": "Tarcza Zegara Słonecznego",
+   "nazwa_en": "Sundial Shield",
+   "opis": "tarcza setu Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 4300,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 11,
+    "tarcza": 0.1
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "tarcza_zegar_sloneczny",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://139374683909591",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "tarcza_zegar_sloneczny",
+    "nazwa": "Tarcza Zegara Słonecznego",
+    "set": "Strażnik Klepsydry",
+    "klasa": "wojownik",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "FFC94A",
+    "kolor_efektu2": "FFF1B8",
+    "efekty": "aura,puls,krytyk",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       0.3,
+       0.45
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek tarczy (słońce); rozbłysk przy bloku"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.12,
+       0.53,
+       0.45
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "złote drobinki przy wskazówce (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.0,
+       -0.25,
+       0.42
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dół tarczy (zapas)"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.0,
+       0.85,
+       0.42
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "góra tarczy (zapas)"
+     }
+    },
+    "czesci": {
+     "Swiec_Piasek": {
+      "neon": "FFC94A",
+      "puls": 0.7
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.6,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "rodzaj": "tarcza"
+   }
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "status": "propozycja",
+ "wersja": 1,
+ "zrodlo": "D-299 (Karol 17.12.2026): przedmioty Pustyni w kuźni Lv 31-40",
+ "uwaga": "WYGENEROWANE przez swiat/postacie/sety_pustynia_sklep.py — nie edytować ręcznie. Pula kuźni Pustyni (swiat/kuznia/dane.py). LICZBY ROBOCZE.",
+ "opis": "Zbroje gładkie setów Pustyni jako przedmioty gry (format zbroje_gladkie_sklep.json).",
+ "modul_strojow": "src/shared/StrojeKotaSiatki.luau",
+ "kontener": "ReplicatedStorage/ZbrojeKota",
+ "przedmioty": [
+  {
+   "id": "pustynia_legenda_klepsydra_helm",
+   "nazwa": "Hełm z Koroną Promieni",
+   "opis": "zbroja gładka Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2350,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 11,
+    "Constitution": 11
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_klepsydra",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_klepsydra_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_klepsydra_helm",
+   "nazwa_en": "Hourglass Warden Helm",
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://127992627805093"
+  },
+  {
+   "id": "pustynia_legenda_klepsydra_klata",
+   "nazwa": "Kirys z Głazów-Makaroników",
+   "opis": "zbroja gładka Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3950,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 20
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_klepsydra",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_klepsydra_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_klepsydra_klata",
+   "nazwa_en": "Hourglass Warden Plate",
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://97580716465470"
+  },
+  {
+   "id": "pustynia_legenda_klepsydra_rekawice",
+   "nazwa": "Kamienne Rękawice-Kule",
+   "opis": "zbroja gładka Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_klepsydra",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_klepsydra_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_klepsydra_rekawice",
+   "nazwa_en": "Hourglass Warden Gauntlets",
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://102369506457179"
+  },
+  {
+   "id": "pustynia_legenda_klepsydra_pas",
+   "nazwa": "Pas z Klamrą-Zegarem Słonecznym",
+   "opis": "zbroja gładka Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 11
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_klepsydra",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_klepsydra_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_klepsydra_pas",
+   "nazwa_en": "Hourglass Warden Belt",
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://91688539310822"
+  },
+  {
+   "id": "pustynia_legenda_klepsydra_buty",
+   "nazwa": "Buty-Kolumny",
+   "opis": "zbroja gładka Strażnik Klepsydry (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_klepsydra",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_klepsydra_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_klepsydra_buty",
+   "nazwa_en": "Hourglass Warden Boots",
+   "rzadkosc": "legendary",
+   "set": "Strażnik Klepsydry",
+   "set_en": "Hourglass Warden",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://110231270146103"
+  },
+  {
+   "id": "pustynia_legenda_sfinks_helm",
+   "nazwa": "Kaptur z Kamienną Głową Sfinksa",
+   "opis": "zbroja gładka Spojrzenie Sfinksa (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2350,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 11,
+    "Dexterity": 14
+   },
+   "krok": {
+    "Luck": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_sfinks",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_sfinks_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_sfinks_helm",
+   "nazwa_en": "Sphinx Gaze Hood",
+   "rzadkosc": "legendary",
+   "set": "Spojrzenie Sfinksa",
+   "set_en": "Sphinx Gaze",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://129296951697428"
+  },
+  {
+   "id": "pustynia_legenda_sfinks_klata",
+   "nazwa": "Płaszcz z Piaskowca ze Świecącymi Pęknięciami",
+   "opis": "zbroja gładka Spojrzenie Sfinksa (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3950,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 20
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_sfinks",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_sfinks_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_sfinks_klata",
+   "nazwa_en": "Sphinx Gaze Mantle",
+   "rzadkosc": "legendary",
+   "set": "Spojrzenie Sfinksa",
+   "set_en": "Sphinx Gaze",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://129302420144996"
+  },
+  {
+   "id": "pustynia_legenda_sfinks_rekawice",
+   "nazwa": "Karwasze z Hieroglifami",
+   "opis": "zbroja gładka Spojrzenie Sfinksa (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_sfinks",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_sfinks_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_sfinks_rekawice",
+   "nazwa_en": "Sphinx Gaze Gloves",
+   "rzadkosc": "legendary",
+   "set": "Spojrzenie Sfinksa",
+   "set_en": "Sphinx Gaze",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://119507419187105"
+  },
+  {
+   "id": "pustynia_legenda_sfinks_pas",
+   "nazwa": "Pas z Kryształowym Okiem",
+   "opis": "zbroja gładka Spojrzenie Sfinksa (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 11
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_sfinks",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_sfinks_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_sfinks_pas",
+   "nazwa_en": "Sphinx Gaze Belt",
+   "rzadkosc": "legendary",
+   "set": "Spojrzenie Sfinksa",
+   "set_en": "Sphinx Gaze",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://91512965413624"
+  },
+  {
+   "id": "pustynia_legenda_sfinks_buty",
+   "nazwa": "Buty z Łapami Sfinksa",
+   "opis": "zbroja gładka Spojrzenie Sfinksa (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_sfinks",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_sfinks_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_sfinks_buty",
+   "nazwa_en": "Sphinx Gaze Boots",
+   "rzadkosc": "legendary",
+   "set": "Spojrzenie Sfinksa",
+   "set_en": "Sphinx Gaze",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://78529624360805"
+  },
+  {
+   "id": "pustynia_legenda_faraon_helm",
+   "nazwa": "Nakrycie Faraona w Pasy",
+   "opis": "zbroja gładka Insygnia Kociego Faraona (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 3300,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 11,
+    "Intelligence": 14
+   },
+   "krok": {
+    "Constitution": 4,
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_faraon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_faraon_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_faraon_helm",
+   "nazwa_en": "Pharaoh Striped Headdress",
+   "rzadkosc": "legendary",
+   "set": "Insygnia Kociego Faraona",
+   "set_en": "Cat Pharaoh",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://118278776968722"
+  },
+  {
+   "id": "pustynia_legenda_faraon_klata",
+   "nazwa": "Szata ze Złotym Kołnierzem",
+   "opis": "zbroja gładka Insygnia Kociego Faraona (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4800,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 26,
+    "Constitution": 11
+   },
+   "krok": {
+    "pancerz": 6,
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_faraon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_faraon_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_faraon_klata",
+   "nazwa_en": "Robe with Golden Collar",
+   "rzadkosc": "legendary",
+   "set": "Insygnia Kociego Faraona",
+   "set_en": "Cat Pharaoh",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://128401759040766"
+  },
+  {
+   "id": "pustynia_legenda_faraon_rekawice",
+   "nazwa": "Rękawice z Bransoletami Skarabeuszy",
+   "opis": "zbroja gładka Insygnia Kociego Faraona (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 14
+   },
+   "krok": {
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_faraon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_faraon_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_faraon_rekawice",
+   "nazwa_en": "Scarab Bracelet Gloves",
+   "rzadkosc": "legendary",
+   "set": "Insygnia Kociego Faraona",
+   "set_en": "Cat Pharaoh",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://114558240302177"
+  },
+  {
+   "id": "pustynia_legenda_faraon_pas",
+   "nazwa": "Pas ze Złotą Klamrą",
+   "opis": "zbroja gładka Insygnia Kociego Faraona (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 2650,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 11,
+    "Strength": 11
+   },
+   "krok": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_faraon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_faraon_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_faraon_pas",
+   "nazwa_en": "Golden Buckle Belt",
+   "rzadkosc": "legendary",
+   "set": "Insygnia Kociego Faraona",
+   "set_en": "Cat Pharaoh",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://113282455887181"
+  },
+  {
+   "id": "pustynia_legenda_faraon_buty",
+   "nazwa": "Sandały Faraona",
+   "opis": "zbroja gładka Insygnia Kociego Faraona (legenda Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 40,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_legenda_faraon",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_legenda_faraon_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_legenda_faraon_buty",
+   "nazwa_en": "Pharaoh Sandals",
+   "rzadkosc": "legendary",
+   "set": "Insygnia Kociego Faraona",
+   "set_en": "Cat Pharaoh",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://116709771154429"
+  }
+ ]
+}

@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 1
+      "Y180": 4
     },
-    "sprawdzono": "2026-12-16 15:24"
+    "sprawdzono": "2026-12-17 23:50"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3189,6 +3189,102 @@
         -0.007,
         -0.2085,
         0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_legenda_klepsydra": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_klepsydra.glb",
+    "sha256": "3e28a9fa25a993f59bcfeceb6916af626beea3509a2dfece05ca007e205933e5",
+    "czas": "2026-12-17 23:48",
+    "operacja": "048c72b8-76ef-4ded-b1cf-0f6aa9158760",
+    "asset": "91643639028157",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_legenda_klepsydra",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.017,
+        -0.374,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_legenda_sfinks": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_sfinks.glb",
+    "sha256": "a58bf861c4f780e935275c620b8474bc77c26309969bd66d2351a59379c10f13",
+    "czas": "2026-12-17 23:48",
+    "operacja": "dd4c5d59-bed1-4e2e-802c-c38fb01bd4cc",
+    "asset": "124492838356177",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_legenda_sfinks",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0585,
+        -0.139
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_legenda_faraon": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_faraon.glb",
+    "sha256": "7e2e142453cf913f082ee6e5526965ccdb575362f80a95ceda70dc3fc44fb3f5",
+    "czas": "2026-12-17 23:48",
+    "operacja": "ce483214-edd2-4d8c-94fe-59a66deacff8",
+    "asset": "127432259841500",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_legenda_faraon",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.354,
+        0.029
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_zegar_sloneczny": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny.glb",
+    "sha256": "a776556fbfdcf24873c531516daee9bfc0227fbcd7db4ba804845d825391d4b9",
+    "czas": "2026-12-17 23:48",
+    "operacja": "91466b92-543a-4f98-b5d7-e9c5098258cc",
+    "asset": "118161334297980",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_zegar_sloneczny",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.121
       ],
       "rot": [
         0,

@@ -3589,5 +3589,155 @@
     "asset": "88902807655357",
     "moderacja": "Approved",
     "use": true
+  },
+  "pustynia_legenda_klepsydra_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_klepsydra_helm.glb",
+    "sha256": "4f80382bacdb3621db9e67fdce579fc0069fa0d74650e2d7e20990df76704121",
+    "czas": "2026-12-17 23:46",
+    "operacja": "bda5c749-5db2-4d7e-a042-fbc2b238ffae",
+    "asset": "102663431546347",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_klepsydra_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_klepsydra_klata.glb",
+    "sha256": "022317f53bda9f52036cac72b7a4030f7b54f3e323b544259f61e22fe38feee1",
+    "czas": "2026-12-17 23:46",
+    "operacja": "23772b94-850f-4d41-ae32-0e0af62f58a0",
+    "asset": "140206591414042",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_klepsydra_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_klepsydra_rekawice.glb",
+    "sha256": "096eb6ca114250818eb7d8c335f1a5822b06803477e97851e2c680ddd3c793cd",
+    "czas": "2026-12-17 23:46",
+    "operacja": "22ada8f1-8b99-4ed5-9c07-50cd3b045597",
+    "asset": "70424719646532",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_klepsydra_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_klepsydra_pas.glb",
+    "sha256": "28faca78af72b868497b95598b2696992e5b866c54e8f24d86d6896f9a5d24f4",
+    "czas": "2026-12-17 23:46",
+    "operacja": "4478c582-1544-4474-8f04-4aedd1b0a64a",
+    "asset": "130285301431512",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_klepsydra_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_klepsydra_buty.glb",
+    "sha256": "961c7885eb3b5a2dad1f33f3fe7147a7c72be5fa34f2b992fa03180da1538bf4",
+    "czas": "2026-12-17 23:46",
+    "operacja": "6c359074-501e-44de-9e7a-1d6a41e97170",
+    "asset": "78109459328426",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_sfinks_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_sfinks_helm.glb",
+    "sha256": "f896aa217bdfacaebd86a6b9e3bced201b19f9b562274ff91a3ce7f84d68309e",
+    "czas": "2026-12-17 23:46",
+    "operacja": "2f6076ff-45cd-492f-9e55-55e3270aef99",
+    "asset": "82236962588994",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_sfinks_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_sfinks_klata.glb",
+    "sha256": "57f89b00f7bf5f13f20a8ad4e009100bbf893ba0928357fef69b80cfc067d149",
+    "czas": "2026-12-17 23:46",
+    "operacja": "f4556ba2-6d84-4aa4-be8a-3a28f990d905",
+    "asset": "79222570141133",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_sfinks_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_sfinks_rekawice.glb",
+    "sha256": "f81dfaa52298a85819de6fe437ab6f43820709ecd24d6b370779f1575941db54",
+    "czas": "2026-12-17 23:46",
+    "operacja": "6f66b74d-da12-4b8c-85e7-ce6a7198c34b",
+    "asset": "118329757935073",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_sfinks_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_sfinks_pas.glb",
+    "sha256": "940574b00f834f1de30399a8c7d36814a5cc0708d72260f283f5115c1b52de33",
+    "czas": "2026-12-17 23:46",
+    "operacja": "e26830f3-254b-42de-afa7-383bcf51b8f7",
+    "asset": "82918711244593",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_sfinks_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_sfinks_buty.glb",
+    "sha256": "eeb70dafbc195ccc2f5ff35fa7a5f390e3bb2b8c40a2acef82402776dc03544a",
+    "czas": "2026-12-17 23:46",
+    "operacja": "2ef2b197-ad1e-4112-8954-6bceb90d7004",
+    "asset": "88520326306974",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_faraon_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_faraon_helm.glb",
+    "sha256": "46392963c4f60896fdfa404aecae068dc61e77ccd2ff85846947149bb3934ddd",
+    "czas": "2026-12-17 23:47",
+    "operacja": "27a5d81f-d450-4d3b-8b3f-97de1f4eb337",
+    "asset": "78389690019495",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_faraon_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_faraon_klata.glb",
+    "sha256": "975347b6c83a853998e2d43c563bb2fe9ef4d2d8051e2dfce99eb61e1934aea7",
+    "czas": "2026-12-17 23:47",
+    "operacja": "8f75accf-2deb-4f92-87a9-6bf6229bd9b3",
+    "asset": "129900614840870",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_faraon_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_faraon_rekawice.glb",
+    "sha256": "9c2c18c2c3bb9c259fb4a585e06c3efeb1cf10b1616beaa8d2d5342126d93d4e",
+    "czas": "2026-12-17 23:47",
+    "operacja": "fbd7710b-17ae-46ee-9976-50cdbbbccb53",
+    "asset": "95299003811566",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_faraon_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_faraon_pas.glb",
+    "sha256": "b89941550fdf43e9e5c42900fdc5e3450dc930cb9552a7b200936ac238cd00ff",
+    "czas": "2026-12-17 23:47",
+    "operacja": "05401e16-6081-4342-8772-64f38ca6c1a0",
+    "asset": "95213527768887",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_legenda_faraon_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_legenda_faraon_buty.glb",
+    "sha256": "e79094118f098808621951793e1128e353ffaafe2c9d32c3d1b6c37f93b02768",
+    "czas": "2026-12-17 23:47",
+    "operacja": "2591f2ea-75ef-4b5d-b40b-26a19b868fdd",
+    "asset": "116674157992323",
+    "moderacja": "Approved",
+    "use": true
   }
 }
