@@ -2,23 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T00:26:02+01:00",
+ "aktualizacja": "2026-12-18T00:37:56+01:00",
  "prace": [
-  {
-   "id": "pustynia-braki",
-   "tytul": "Pustynia: jajko, portrety, Index",
-   "stan": "w_toku",
-   "start": "2026-12-18T00:11:34+01:00",
-   "koniec_szacowany": "2026-12-18T03:11:34+01:00",
-   "aktualizacja": "2026-12-18T00:11:34+01:00",
-   "obszary": [
-    "src/server/JajkoKorowe.server.luau",
-    "swiat/test_walki2",
-    "src/shared/IndeksPrzedmioty.luau"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "pustynia-epiki-gra",
    "tytul": "Epiki Pustyni: poprawka kaptura i wgranie",
