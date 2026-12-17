@@ -4,10 +4,10 @@
 	bez zmian. Klocki, materiały wbudowane i domyślne cząsteczki, bez uploadów i bez świateł (PointLight). Wszystko
 	powstaje w folderze sceny i znika z fx:wyczysc().
 
-	Pociski: promien_slonca (Sun Beam Strażnika), szklo (Molten Glass Sandwhirla), kolec (Cactus Sting Skorpiona).
-	Wybuchy: slonce, trzesienie (Sand Quake: pęknięcia ziemi i wypiętrzone płyty), piasek, glaz (Rolling Boulder),
-	         szklo, kolce; aury (błysk umiejętności na siebie): piaskowiec (Stone Skin), wir_piasku (Sand Wall),
-	         oko_krysztalu (Crystal Gaze).
+	Pociski: promien_slonca (Sun Beam Strażnika: zarys słońca jak u Little Sphinx i promień, bez kuli), szklo (Molten Glass Sandwhirla), kolec (Cactus Sting Skorpiona).
+	Wybuchy: slonce (zarys słońca rozchodzi się z celu), trzesienie (Sand Quake: pęknięcia i ostre kolce piaskowca),
+	         piasek, krater (Stone Pounce), glaz (Rolling Boulder), szklo (z kałużą), kolce (igły wbite w cel); aury (błysk umiejętności na siebie): piaskowiec (Stone Skin), wir_piasku (Sand Wall),
+	         oko_krysztalu (Crystal Gaze: turkusowe kryształy wyrastają wokół łap). Bez kolczastych gwiazdek (Paweł 15.12).
 	Ozdoby statusów: piaskowe_plyty (kamienna skóra), wir_piasku (bariera), oczy_krysztalu (skupienie).
 
 	Użycie: require(this).zarejestruj(require(TestWalki2.Moduly.Efekty3D))
@@ -67,38 +67,166 @@ local function ziemia(fx, poz: Vector3, s: number): Vector3
 	return poz - Vector3.new(0, 2.5 * s, 0)
 end
 
--- „gwiazda”: cienkie świecące promienie rozchodzące się z punktu i gasnące
-local function gwiazda(fx, poz: Vector3, kolory: { Color3 }, ile: number, dl: number, czas: number, gr: number?)
-	local promienie = {}
-	for i = 1, ile do
-		local kier = Vector3.new(los:NextNumber(-1, 1), los:NextNumber(-0.5, 1), los:NextNumber(-1, 1))
-		if kier.Magnitude < 0.1 then
-			kier = Vector3.yAxis
+-- wyrastanie z przestrzeleniem (sprężyście) i gaśnięcie
+local function sprezyscie(x: number): number
+	x = math.clamp(x, 0, 1)
+	local c1 = 1.70158
+	return 1 + (c1 + 1) * (x - 1) ^ 3 + c1 * (x - 1) ^ 2
+end
+
+local function kamera(): Vector3?
+	local k = workspace.CurrentCamera
+	return k and k.CFrame.Position
+end
+
+--[[ Kolec z klinów: dwa daszki na krzyż (cztery WedgePart, wysoki bok klina do środka), podstawa w (0,0,0), szpic
+	w (0,h,0). Jasna para i ciemna para dają cieniowanie bez świateł. Zwraca { {część, przesunięcie} }. ]]
+local function kolec3d(fx, w: number, h: number, jasny: Color3, ciemny: Color3, mat: Enum.Material)
+	local t = w * 0.5
+	local czesci = {}
+	for para = 0, 1 do
+		local obr = CFrame.Angles(0, para * math.pi / 2, 0)
+		for strona = 0, 1 do
+			local p = fx:czesc({ Klasa = "WedgePart", Name = "Kolec", Size = Vector3.new(t, h, w / 2), Color = if para == 0 then jasny else ciemny,
+				Material = mat })
+			local przes = obr * CFrame.new(0, h / 2, if strona == 0 then -w / 4 else w / 4) * CFrame.Angles(0, strona * math.pi, 0)
+			table.insert(czesci, { p, przes })
 		end
-		local p = fx:czesc({ Name = "Promien", Size = Vector3.new(gr or 0.18, gr or 0.18, 0.2), Color = kolory[(i - 1) % #kolory + 1] })
-		promienie[i] = { p = p, kier = kier.Unit, dl = dl * los:NextNumber(0.7, 1.2) }
+	end
+	return czesci
+end
+
+--[[ Kolce wyrastające z ziemi wokół punktu g: wyskakują sprężyście falą od środka (opóźnienie rośnie z promieniem),
+	chwilę stoją, potem chowają się w ziemię i gasną. lista = { { r, kat, h, w, przechyl, opoz } }. ]]
+local function kolceZiemi(fx, g: Vector3, lista, kolory: { Color3 }, mat: Enum.Material, trwa: number)
+	local kolce = {}
+	for i, k in lista do
+		local jasny, ciemny = kolory[(i - 1) % #kolory + 1], kolory[i % #kolory + 1]
+		local d = Vector3.new(math.cos(k.kat), 0, math.sin(k.kat))
+		local podstawa = CFrame.lookAt(g + d * k.r, g + d * (k.r + 1)) * CFrame.Angles(-k.przechyl, 0, 0)
+		kolce[i] = { czesci = kolec3d(fx, k.w, k.h, ciemny:Lerp(jasny, 0.35), ciemny, mat), cf = podstawa, h = k.h, opoz = k.opoz }
 	end
 	local wiek = 0
 	return fx:dodaj({
 		krok = function(_, d)
 			wiek += d
-			local u = wiek / czas
-			if u >= 1 then
+			if wiek >= trwa then
 				return false
 			end
-			for _, r in promienie do
-				local l = r.dl * (1 - (1 - u) ^ 2)
-				local start = poz + r.kier * l * 0.35
-				local koniec = poz + r.kier * l
-				r.p.Size = Vector3.new(r.p.Size.X, r.p.Size.Y, math.max(0.05, (koniec - start).Magnitude))
-				r.p.CFrame = CFrame.lookAt((start + koniec) / 2, koniec)
-				r.p.Transparency = u * u
+			for _, k in kolce do
+				local t = wiek - k.opoz
+				local wys, przezr
+				if t <= 0 then
+					wys, przezr = 0, 1
+				elseif t < 0.22 then
+					wys, przezr = sprezyscie(t / 0.22), 0
+				else
+					local z = math.clamp((wiek - (trwa - 0.35)) / 0.35, 0, 1)
+					wys, przezr = 1 - 0.55 * gladko(z), z ^ 3
+				end
+				local cf = k.cf * CFrame.new(0, -k.h * (1 - 0.92 * wys), 0)
+				for _, c in k.czesci do
+					c[1].CFrame = cf * c[2]
+					c[1].Transparency = przezr
+				end
 			end
 			return true
 		end,
 		zniszcz = function()
-			for _, r in promienie do
-				r.p:Destroy()
+			for _, k in kolce do
+				for _, c in k.czesci do
+					c[1]:Destroy()
+				end
+			end
+		end,
+	})
+end
+
+--[[ Zarys słońca jak za głową Little Sphinx (pet Pustyni): pusty złoty pierścień z odcinków i prostokątne promyki na
+	zewnątrz (długie na przemian z krótkimi). ustaw(cf, r, przezr): cf = środek, oś Z w stronę kamery. ]]
+local function zarysSlonca(fx, kolor: Color3, kolorPromykow: Color3)
+	local o = { odcinki = {}, promyki = {} }
+	local N, P = 16, 12
+	for i = 1, N do
+		o.odcinki[i] = fx:czesc({ Name = "SlonceObrecz", Size = Vector3.new(0.3, 0.3, 0.3), Color = kolor })
+	end
+	for i = 1, P do
+		o.promyki[i] = fx:czesc({ Name = "SloncePromyk", Size = Vector3.new(0.3, 0.3, 0.3), Color = kolorPromykow })
+	end
+	function o.ustaw(cf: CFrame, r: number, przezr: number, obrot: number)
+		local gr = math.max(0.12, r * 0.16)
+		local dlOdc = 2 * math.pi * r / N * 1.08
+		for i, p in o.odcinki do
+			local a = (i - 1) / N * 2 * math.pi + obrot
+			p.Size = Vector3.new(dlOdc, gr, gr)
+			p.CFrame = cf * CFrame.Angles(0, 0, a) * CFrame.new(0, r, 0)
+			p.Transparency = przezr
+		end
+		for i, p in o.promyki do
+			local a = (i - 1) / P * 2 * math.pi + obrot
+			local dl = r * (if i % 2 == 0 then 0.42 else 0.68)
+			p.Size = Vector3.new(gr * 0.95, dl, gr * 0.8)
+			p.CFrame = cf * CFrame.Angles(0, 0, a) * CFrame.new(0, r + gr * 1.6 + dl / 2, 0)
+			p.Transparency = przezr
+		end
+	end
+	function o.zniszcz()
+		for _, p in o.odcinki do
+			p:Destroy()
+		end
+		for _, p in o.promyki do
+			p:Destroy()
+		end
+	end
+	return o
+end
+
+-- cf zwrócony do kamery (zarys słońca, obręcze błysku); bez kamery — w stronę „do”
+local function doKamery(poz: Vector3, zapas: Vector3?): CFrame
+	local k = kamera()
+	local cel = k or zapas or (poz + Vector3.zAxis)
+	if (cel - poz).Magnitude < 0.01 then
+		cel = poz + Vector3.zAxis
+	end
+	return CFrame.lookAt(poz, cel)
+end
+
+-- pęknięcia ziemi ze świecącą szczeliną rosnące od punktu g
+local function pekniecia(fx, g: Vector3, s: number, zar: Color3, ile: number, dlugosc: number, trwa: number)
+	local lista = {}
+	local kat0 = los:NextNumber(0, 6.28)
+	for i = 1, ile do
+		local kat = kat0 + (i - 1) / ile * 6.283 + los:NextNumber(-0.25, 0.25)
+		local kier = Vector3.new(math.cos(kat), 0, math.sin(kat))
+		local a = fx:czesc({ Name = "Pekniecie", Size = Vector3.new(0.85 * s, 0.22, 0.2), Color = hex("#6B4A2B"), Material = Enum.Material.SmoothPlastic })
+		local b = fx:czesc({ Name = "PekniecieZar", Size = Vector3.new(0.34 * s, 0.26, 0.2), Color = zar })
+		lista[i] = { a = a, b = b, kier = kier, dl = dlugosc * los:NextNumber(0.75, 1.25) * s }
+	end
+	local wiek = 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local u = wiek / trwa
+			if u >= 1 then
+				return false
+			end
+			for _, p in lista do
+				local l = p.dl * (1 - (1 - math.min(u / 0.3, 1)) ^ 4)
+				local cf = CFrame.lookAt(g + p.kier * l / 2, g + p.kier * l)
+				p.a.Size = Vector3.new(p.a.Size.X, 0.22, math.max(0.1, l))
+				p.a.CFrame = cf
+				p.b.Size = Vector3.new(p.b.Size.X, 0.26, math.max(0.1, l * 0.92))
+				p.b.CFrame = cf
+				local zg = math.clamp((u - 0.6) / 0.4, 0, 1) ^ 3
+				p.a.Transparency = zg
+				p.b.Transparency = math.max(0.1, zg)
+			end
+			return true
+		end,
+		zniszcz = function()
+			for _, p in lista do
+				p.a:Destroy()
+				p.b:Destroy()
 			end
 		end,
 	})
@@ -194,50 +322,46 @@ local function lot(fx, czesci, od: Vector3, do_: Vector3, czas: number, opcje)
 end
 
 ------------------------------------------------------------------ pociski
--- Sun Beam (Strażnik Klepsydry): złota tarcza słońca rozpala się nad koroną, a z niej promień dosięga celu w czasie
--- lotu i trzyma się chwilę, pulsując; 5 części + 1 emiter.
+-- Sun Beam (Strażnik Klepsydry): nad koroną wyrasta zarys słońca jak u Little Sphinx — pusty złoty pierścień z promykami,
+-- obrócony do kamery i powoli kręcący się — a z jego środka promień dosięga celu w czasie lotu i chwilę trzyma, pulsując.
+-- Bez kuli. 28 części zarysu + 3 promienia + 1 emiter.
 local function promienSlonca(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	local cel = if opcje.chybiony then do_ + (do_ - od).Unit * 8 else do_
-	local tarcza = fx:czesc({ Name = "Slonce", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.4, Color = hex("#FFF3B0") })
-	local korona = fx:czesc({ Name = "SlonceKorona", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.6, Color = hex("#FFB52E"), Transparency = 0.45 })
-	local rdzen = fx:czesc({ Name = "PromienRdzen", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.1, 0.35, 0.35), Color = hex("#FFFFFF") })
+	local zarys = zarysSlonca(fx, hex("#FFD23D"), hex("#FFB21E"))
+	local rdzen = fx:czesc({ Name = "PromienRdzen", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.1, 0.35, 0.35), Color = hex("#FFFBE0") })
 	local blask = fx:czesc({ Name = "PromienBlask", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.1, 1.1, 1.1), Color = hex("#FFD23F"), Transparency = 0.35 })
 	local otoczka = fx:czesc({ Name = "PromienOtoczka", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.1, 1.9, 1.9), Color = hex("#FF9A2E"),
 		Material = Enum.Material.ForceField, Transparency = 0.2 })
 	local grot = fx:czesc({ Name = "PromienGrot", Size = Vector3.one * 0.2, Transparency = 1 })
-	fx:emiter(grot, { Color = ColorSequence.new(hex("#FFE14A"), hex("#FFFFFF")), Rate = 70, Lifetime = NumberRange.new(0.25, 0.5),
-		Speed = NumberRange.new(4, 9), SpreadAngle = Vector2.new(70, 70), Size = NumberSequence.new(0.35, 0), LightEmission = 1 })
+	local iskry = fx:emiter(grot, { Color = ColorSequence.new(hex("#FFE14A"), hex("#FFB21E")), Rate = 60, Lifetime = NumberRange.new(0.25, 0.5),
+		Speed = NumberRange.new(4, 9), SpreadAngle = Vector2.new(70, 70), Size = NumberSequence.new(0.35, 0), LightEmission = 0.3 })
 	local wiek = 0
 	local trzyma = 0.55
 	local wyslany = false
-	local czesci = { tarcza, korona, rdzen, blask, otoczka, grot }
+	local czesci = { rdzen, blask, otoczka }
+	local R = 1.7
 	return fx:dodaj({
 		krok = function(_, d)
 			wiek += d
 			local u = math.min(wiek / math.max(czas, 0.01), 1)
 			local ugas = math.clamp((wiek - czas) / trzyma, 0, 1)
-			-- tarcza słońca: szybko rośnie, potem pulsuje
-			local rs = 0.5 + 2.3 * gladko(u * 2.5) + 0.15 * math.sin(wiek * 30)
-			tarcza.Size = Vector3.one * rs
-			korona.Size = Vector3.one * rs * 1.8
-			tarcza.CFrame = CFrame.new(od)
-			korona.CFrame = CFrame.new(od)
-			-- promień wysuwa się od 15% lotu do końca
-			local w = gladko((u - 0.15) / 0.85)
+			-- zarys słońca: wyrasta sprężyście w pierwszej ćwierci lotu, potem oddycha i kręci się
+			local r = R * sprezyscie(u / 0.3) * (1 + 0.05 * math.sin(wiek * 6))
+			zarys.ustaw(doKamery(od, cel), math.max(0.05, r), ugas ^ 2, wiek * 0.9)
+			-- promień z środka zarysu od 25% lotu do końca
+			local w = gladko((u - 0.25) / 0.75)
 			local tip = od:Lerp(cel, w)
 			local dl = (tip - od).Magnitude
 			local puls = 1 + 0.18 * math.sin(wiek * 40)
 			if dl > 0.05 then
 				local cf = CFrame.lookAt((od + tip) / 2, tip) * CFrame.Angles(0, rad(90), 0)
-				rdzen.Size = Vector3.new(dl, 0.55 * puls, 0.55 * puls)
-				blask.Size = Vector3.new(dl, 1.7 * puls, 1.7 * puls)
-				otoczka.Size = Vector3.new(dl, 2.9 * puls, 2.9 * puls)
+				rdzen.Size = Vector3.new(dl, 0.5 * puls, 0.5 * puls)
+				blask.Size = Vector3.new(dl, 1.5 * puls, 1.5 * puls)
+				otoczka.Size = Vector3.new(dl, 2.6 * puls, 2.6 * puls)
 				rdzen.CFrame, blask.CFrame, otoczka.CFrame = cf, cf, cf
+				rdzen.Transparency, blask.Transparency, otoczka.Transparency = 0, 0.35, 0.2
 			else
 				rdzen.Transparency, blask.Transparency, otoczka.Transparency = 1, 1, 1
-			end
-			if dl > 0.05 and ugas == 0 then
-				rdzen.Transparency, blask.Transparency, otoczka.Transparency = 0, 0.35, 0.2
 			end
 			grot.CFrame = CFrame.new(tip)
 			if u >= 1 and not wyslany then
@@ -250,17 +374,16 @@ local function promienSlonca(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 				for _, p in czesci do
 					p.LocalTransparencyModifier = ugas
 				end
-				local e = grot:FindFirstChildOfClass("ParticleEmitter")
-				if e then
-					e.Enabled = false
-				end
+				iskry.Enabled = false
 			end
 			return ugas < 1
 		end,
 		zniszcz = function()
+			zarys.zniszcz()
 			for _, p in czesci do
 				p:Destroy()
 			end
+			grot:Destroy()
 		end,
 	})
 end
@@ -330,15 +453,32 @@ local function wPiasek(fx, poz: Vector3, s: number)
 	fx:iskry(poz, PIASEK, 14, 13, 1.1 * s, 40)
 end
 
+-- trafienie Sun Beam: krótki błysk, zarys słońca rozchodzi się z celu i gaśnie, złote iskry (bez gwiazdki)
 local function wSlonce(fx, poz: Vector3, s: number)
-	fx:kula(poz, hex("#FFFFFF"), 0.8 * s, 3.6 * s, 0.22)
-	fx:kula(poz, hex("#FFB52E"), 1.4 * s, 6.2 * s, 0.45, nil, 0.3)
-	gwiazda(fx, poz, { hex("#FFE14A"), hex("#FFFFFF"), hex("#FFB52E") }, 8, 4.2 * s, 0.4, 0.22 * s)
+	fx:kula(poz, hex("#FFF6C8"), 0.8 * s, 3.0 * s, 0.2, nil, 0.3)
+	fx:kula(poz, hex("#FFB52E"), 1.2 * s, 5.0 * s, 0.4, Enum.Material.ForceField, 0.2)
+	local zarys = zarysSlonca(fx, hex("#FFD23D"), hex("#FFB21E"))
+	local cf = doKamery(poz)
+	local wiek = 0
+	fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local u = wiek / 0.6
+			if u >= 1 then
+				return false
+			end
+			zarys.ustaw(cf, (0.8 + 2.6 * (1 - (1 - u) ^ 4)) * s, u ^ 3, wiek * 1.5)
+			return true
+		end,
+		zniszcz = function()
+			zarys.zniszcz()
+		end,
+	})
 	fx:iskry(poz, { hex("#FFD23F"), hex("#FFF3B0"), hex("#FF9A2E") }, 12, 14, 1.0 * s, 12)
 end
 
--- Sand Quake: pod celem pęka ziemia (sześć pęknięć ze złotą szczeliną rośnie od celu), z ziemi wyskakują płyty
--- piaskowca i opadają, cztery gejzery piasku tryskają wokół; ok. 0,9 s, 25 części + iskry z puli
+--[[ Sand Quake: pod celem pęka ziemia złotymi szczelinami, a z niej falą od środka wystrzeliwują ostre kolce piaskowca
+	(wewnętrzny krąg niższy, zewnętrzny wyższy i odchylony na zewnątrz), piasek bije w górę; ok. 1,1 s. ]]
 local function wTrzesienie(fx, poz: Vector3, s: number)
 	s = math.max(s, 1.25) -- cel bywa mały (kot), a trzęsienie ma objąć plac pod nim
 	wPiasek(fx, poz, s)
@@ -348,91 +488,18 @@ local function wTrzesienie(fx, poz: Vector3, s: number)
 		k:SetAttribute("OstatniaZiemiaPustyni", string.format("%.2f/%.2f", g.Y, poz.Y))
 	end
 	fx:kula(g + Vector3.new(0, 0.5, 0), hex("#E8C48A"), 2 * s, 9 * s, 0.6, Enum.Material.SmoothPlastic, 0.45)
-	local peknania = {}
+	pekniecia(fx, g, s, hex("#FFC94A"), 6, 6, 1.0)
+	local lista = {}
 	local kat0 = los:NextNumber(0, 6.28)
-	for i = 1, 6 do
-		local kat = kat0 + (i - 1) / 6 * 6.283 + los:NextNumber(-0.25, 0.25)
-		local kier = Vector3.new(math.cos(kat), 0, math.sin(kat))
-		local ciemne = fx:czesc({ Name = "Pekniecie", Size = Vector3.new(0.85 * s, 0.22, 0.2), Color = hex("#6B4A2B"), Material = Enum.Material.SmoothPlastic })
-		local zar = fx:czesc({ Name = "PekniecieZar", Size = Vector3.new(0.34 * s, 0.26, 0.2), Color = hex("#FFC94A") })
-		peknania[i] = { a = ciemne, b = zar, kier = kier, dl = los:NextNumber(4.5, 7.5) * s }
+	for i = 1, 6 do -- wewnętrzny krąg
+		table.insert(lista, { r = los:NextNumber(1.3, 1.9) * s, kat = kat0 + i / 6 * 6.283, h = los:NextNumber(2.2, 3.0) * s,
+			w = los:NextNumber(1.2, 1.5) * s, przechyl = rad(los:NextNumber(14, 24)), opoz = 0.0 })
 	end
-	local plyty = {}
-	for i = 1, 5 do
-		local kat = kat0 + (i - 0.5) / 5 * 6.283
-		local r = los:NextNumber(2.4, 4.4) * s
-		local w = los:NextNumber(1.4, 2.1) * s
-		local p = fx:czesc({ Name = "Plyta", Size = Vector3.new(w, w * 1.4, w * 0.6), Color = hex(PIASKOWIEC[(i - 1) % 4 + 1]),
-			Material = Enum.Material.Sandstone })
-		plyty[i] = { p = p, poz = g + Vector3.new(math.cos(kat) * r, 0, math.sin(kat) * r), h = w * 1.4,
-			obr = CFrame.Angles(los:NextNumber(-0.5, 0.5), kat, los:NextNumber(-0.4, 0.4)), opoz = los:NextNumber(0, 0.12) }
+	for i = 1, 8 do -- zewnętrzny krąg, wyższe
+		table.insert(lista, { r = los:NextNumber(2.7, 3.6) * s, kat = kat0 + (i + 0.5) / 8 * 6.283, h = los:NextNumber(3.6, 5.2) * s,
+			w = los:NextNumber(1.6, 2.1) * s, przechyl = rad(los:NextNumber(24, 36)), opoz = 0.09 })
 	end
-	-- cztery gejzery piasku tryskają spod ziemi wokół celu (widać je zza Strażnika i z każdej kamery)
-	local gejzery = {}
-	for i = 1, 4 do
-		local kat = kat0 + (i - 1) / 4 * 6.283 + 0.4
-		local r = los:NextNumber(1.6, 3.2) * s
-		local p = fx:czesc({ Name = "Gejzer", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.2, 1.2 * s, 1.2 * s),
-			Color = PIASEK[(i - 1) % 4 + 1], Material = Enum.Material.SmoothPlastic, Transparency = 0.15 })
-		local c = fx:czesc({ Name = "GejzerCzapa", Shape = Enum.PartType.Ball, Size = Vector3.one * 1.8 * s, Color = hex("#FFF1CF"),
-			Material = Enum.Material.SmoothPlastic, Transparency = 0.2 })
-		gejzery[i] = { p = p, c = c, poz = g + Vector3.new(math.cos(kat) * r, 0, math.sin(kat) * r), h = los:NextNumber(4.5, 6.5) * s, szer = 1.2 * s,
-			opoz = 0.05 + i * 0.05 }
-	end
-	local wiek = 0
-	return fx:dodaj({
-		krok = function(_, d)
-			wiek += d
-			local u = wiek / 0.95
-			if u >= 1 then
-				return false
-			end
-			for _, p in peknania do
-				local l = p.dl * (1 - (1 - math.min(u / 0.35, 1)) ^ 3)
-				local cf = CFrame.lookAt(g + p.kier * l / 2, g + p.kier * l)
-				p.a.Size = Vector3.new(p.a.Size.X, 0.22, math.max(0.1, l))
-				p.a.CFrame = cf
-				p.b.Size = Vector3.new(p.b.Size.X, 0.26, math.max(0.1, l * 0.92))
-				p.b.CFrame = cf
-				local zg = math.clamp((u - 0.55) / 0.45, 0, 1)
-				p.a.Transparency = zg
-				p.b.Transparency = math.max(0.1, zg)
-			end
-			for _, gz in gejzery do
-				local uu = math.clamp((wiek - gz.opoz) / 0.7, 0, 1)
-				local h = gz.h * (if uu < 0.35 then gladko(uu / 0.35) else 1 - 0.4 * gladko((uu - 0.35) / 0.65))
-				local szer = gz.szer * (1 + 0.6 * uu)
-				gz.p.Size = Vector3.new(math.max(0.2, h), szer, szer)
-				gz.p.CFrame = CFrame.new(gz.poz + Vector3.new(0, h / 2, 0)) * CFrame.Angles(0, 0, rad(90))
-				gz.c.CFrame = CFrame.new(gz.poz + Vector3.new(0, h, 0))
-				gz.c.Size = Vector3.one * szer * 1.5
-				local zn = if uu <= 0 then 1 else math.clamp((uu - 0.55) / 0.45, 0, 1)
-				gz.p.Transparency = math.max(0.15, zn)
-				gz.c.Transparency = math.max(0.2, zn)
-			end
-			for _, p in plyty do
-				local uu = math.clamp((wiek - p.opoz) / 0.8, 0, 1)
-				-- wyskok z ziemi (0–30%), chwila w górze, opadanie i znikanie w piasku
-				local y = if uu < 0.3 then gladko(uu / 0.3) else 1 - gladko((uu - 0.45) / 0.55)
-				p.p.CFrame = CFrame.new(p.poz + Vector3.new(0, -p.h * 0.6 + y * p.h * 0.95, 0)) * p.obr
-				p.p.Transparency = if uu <= 0 then 1 else math.clamp((uu - 0.75) / 0.25, 0, 1)
-			end
-			return true
-		end,
-		zniszcz = function()
-			for _, p in peknania do
-				p.a:Destroy()
-				p.b:Destroy()
-			end
-			for _, p in plyty do
-				p.p:Destroy()
-			end
-			for _, gz in gejzery do
-				gz.p:Destroy()
-				gz.c:Destroy()
-			end
-		end,
-	})
+	kolceZiemi(fx, g, lista, { hex("#F2CF94"), hex("#C98A4E"), hex("#E8B878"), hex("#A86A38") }, Enum.Material.SmoothPlastic, 1.1)
 end
 
 local function wGlaz(fx, poz: Vector3, s: number)
@@ -445,9 +512,19 @@ local function wSzklo(fx, poz: Vector3, s: number)
 	fx:kula(poz, hex("#FFE14A"), 0.8 * s, 3.8 * s, 0.25)
 	fx:kula(poz, hex("#FF7A1F"), 1.2 * s, 5.4 * s, 0.45, Enum.Material.Glass, 0.3)
 	odlamki(fx, poz, { "#FFC48A", "#7FE8E0", "#FFF3B8", "#FF9A2E" }, 8, 13 * s, 0.55 * s, Enum.Material.Glass, 0.7)
+	fx:kaluza(ziemia(fx, poz, s) + Vector3.new(0, 0.08, 0), 1.6 * s, hex("#FF8A2E"), 1.4) -- kałuża stopionego szkła pod celem
 	fx:iskry(poz, { hex("#FFB040"), hex("#FF5A14"), hex("#FFF3B0") }, 10, 12, 1.0 * s, 30)
 end
 
+-- Stone Pounce (Sfinks): lądowanie wybija krater — turkusowe pęknięcia od celu, piasek i pierścień kurzu
+local function wKrater(fx, poz: Vector3, s: number)
+	wPiasek(fx, poz, s)
+	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.14, 0)
+	pekniecia(fx, g, math.max(s, 1.1), hex("#7FE8E0"), 5, 4.5, 0.9)
+	fx:fala(g, hex("#E8C48A"), 5 * s)
+end
+
+-- Cactus Sting: kolce kaktusa wbijają się w cel (sterczą na zewnątrz i gasną), zielony jad
 local function wKolce(fx, poz: Vector3, s: number)
 	local jad = fx.WYBUCHY_BAZA and fx.WYBUCHY_BAZA.jad
 	if jad then
@@ -455,7 +532,41 @@ local function wKolce(fx, poz: Vector3, s: number)
 	else
 		fx:kula(poz, hex("#8BEA4E"), 0.6 * s, 3.2 * s, 0.35, nil, 0.3)
 	end
-	gwiazda(fx, poz, { hex("#5FAF3A"), hex("#F4FFD0"), hex("#8BEA4E") }, 7, 3.0 * s, 0.35, 0.16 * s)
+	local igly = {}
+	for i = 1, 6 do
+		local kier = Vector3.new(los:NextNumber(-1, 1), los:NextNumber(-0.3, 0.9), los:NextNumber(-1, 1))
+		kier = if kier.Magnitude < 0.1 then Vector3.yAxis else kier.Unit
+		local cf = CFrame.lookAt(poz + kier * 0.5 * s, poz + kier * 2 * s)
+		local a = fx:czesc({ Name = "Igla", Size = Vector3.new(0.16, 0.16, 1.1) * s, Color = hex("#5FAF3A"), Material = Enum.Material.SmoothPlastic })
+		local b = fx:czesc({ Name = "IglaGrot", Size = Vector3.new(0.1, 0.1, 0.35) * s, Color = hex("#F4FFD0") })
+		igly[i] = { a = a, b = b, cf = cf, opoz = (i - 1) * 0.03 }
+	end
+	local wiek = 0
+	fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local u = wiek / 0.8
+			if u >= 1 then
+				return false
+			end
+			for _, ig in igly do
+				local w = sprezyscie((wiek - ig.opoz) / 0.15)
+				local cf = ig.cf * CFrame.new(0, 0, -0.55 * s * w)
+				ig.a.CFrame = cf
+				ig.b.CFrame = cf * CFrame.new(0, 0, -0.65 * s)
+				local z = math.clamp((u - 0.6) / 0.4, 0, 1) ^ 3
+				ig.a.Transparency = if wiek < ig.opoz then 1 else z
+				ig.b.Transparency = if wiek < ig.opoz then 1 else z
+			end
+			return true
+		end,
+		zniszcz = function()
+			for _, ig in igly do
+				ig.a:Destroy()
+				ig.b:Destroy()
+			end
+		end,
+	})
 end
 
 -- aura Stone Skin: płyty piaskowca zlatują się na postać, złoty błysk
@@ -526,10 +637,18 @@ local function aWirPiasku(fx, poz: Vector3, s: number)
 	})
 end
 
--- aura Crystal Gaze: turkusowy błysk kryształu i promienie
+-- aura Crystal Gaze: turkusowy błysk, a wokół łap Sfinksa wyrastają turkusowe kryształy i gasną
 local function aOkoKrysztalu(fx, poz: Vector3, s: number)
 	fx:kula(poz, hex("#7FE8E0"), 0.8 * s, 4.0 * s, 0.35, nil, 0.3)
-	gwiazda(fx, poz, { hex("#7FE8E0"), hex("#FFFFFF"), hex("#2FC7C0") }, 8, 4.0 * s, 0.45, 0.2 * s)
+	fx:kula(poz, hex("#2FC7C0"), 1.2 * s, 5.4 * s, 0.5, Enum.Material.ForceField, 0.2)
+	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.1, 0)
+	local lista = {}
+	local kat0 = los:NextNumber(0, 6.28)
+	for i = 1, 7 do
+		table.insert(lista, { r = los:NextNumber(2.6, 3.4) * s, kat = kat0 + i / 7 * 6.283, h = los:NextNumber(1.6, 2.8) * s,
+			w = los:NextNumber(0.7, 0.95) * s, przechyl = rad(los:NextNumber(10, 28)), opoz = (i % 3) * 0.05 })
+	end
+	kolceZiemi(fx, g, lista, { hex("#7FE8E0"), hex("#2FA8B8"), hex("#B8FFF6"), hex("#2FC7C0") }, Enum.Material.SmoothPlastic, 1.3)
 	fx:iskry(poz, { hex("#7FE8E0"), hex("#E0FFFC"), hex("#FFD23F") }, 10, 9, 0.9 * s, 6)
 end
 
@@ -670,7 +789,7 @@ end
 
 ------------------------------------------------------------------ rejestracja
 M.POCISKI = { promien_slonca = promienSlonca, szklo = szklo, kolec = kolec }
-M.WYBUCHY = { slonce = wSlonce, trzesienie = wTrzesienie, piasek = wPiasek, glaz = wGlaz, szklo = wSzklo, kolce = wKolce,
+M.WYBUCHY = { slonce = wSlonce, trzesienie = wTrzesienie, piasek = wPiasek, glaz = wGlaz, szklo = wSzklo, kolce = wKolce, krater = wKrater,
 	piaskowiec = aPiaskowiec, wir_piasku = aWirPiasku, oko_krysztalu = aOkoKrysztalu }
 M.WYGLADY = { piaskowe_plyty = oPiaskowePlyty, wir_piasku = oWirPiasku, oczy_krysztalu = oOczyKrysztalu }
 

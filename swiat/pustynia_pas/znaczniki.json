@@ -2567,14 +2567,14 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 11510,
+  "czesci": 11440,
   "na_odcinek": {
    "Arrival Oasis": 1060,
    "Rolling Dunes": 2140,
    "Cactus Canyon": 2297,
    "Kanał Oazy": 229,
    "Solny Bród": 232,
-   "Whirl Flats": 2613,
+   "Whirl Flats": 2543,
    "Skalny Łuk": 141,
    "Sphinx Ruins": 1104,
    "Hourglass Ring": 817,
@@ -2599,7 +2599,7 @@
    "ZapowiedzGor": 105,
    "Tlo": 682,
    "Kulisy": 3854,
-   "Ozdoby": 1249,
+   "Ozdoby": 1179,
    "Detale": 831
   }
  }

@@ -48,7 +48,7 @@ POTWORY = {
         "baza": "lesny_troll", "ranga": "rzadki", "klasa": "wojownik", "poziom": 64,
         "mod": {"zycie": 0.45, "cios": 0.15, "pancerz": 0.25, "krytyk": 0.05},
         "punkty": {"Bron": "CiosAttachment", "Pocisk": "OczyAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
-        "um": {"uderzenie_z_gory": ("umiejetnosc", {"nazwa": "Stone Pounce", "smuga": "#7FE8E0", "fala": "#D9A35E", "wybuch": "piasek"}),
+        "um": {"uderzenie_z_gory": ("umiejetnosc", {"nazwa": "Stone Pounce", "smuga": "#7FE8E0", "fala": "#D9A35E", "wybuch": "krater"}),
                "skupienie": ("skupienie", {"nazwa": "Crystal Gaze", "aura": "oko_krysztalu", "wyglady": {"skupienie": "oczy_krysztalu"}})}},
     "straznik_klepsydry": {
         "baza": "straznik_lasu", "ranga": "straznik", "klasa": "straznik", "poziom": 65,

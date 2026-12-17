@@ -2012,3 +2012,12 @@ Gra: bc
 - **W trakcie poradnika** serwer drzewka sprzedaje tylko te dwa węzły (inny zakup zostawiłby gracza bez umiejętności). Krok kończy się, gdy gracz ma oba.
 - Zastrzeżenie agenta Karola (17.12): kto skończył poradnik przed tą zmianą (także weteran bez poradnika, D-280, i dawny „pominiety”), a nie ma SKILL SLOT I, dostaje raz za darmo slot i umiejętność klasy przy wejściu do gry — inaczej starzy gracze zostaliby bez umiejętności.
 - Rozstrzyga pytanie 245. Szczegóły: [[Drzewko umiejętności postaci]], [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]].
+
+### D-298 Arena walk Pustyni „Dziedziniec Słonecznego Zegara” wchodzi do gry; każda walka na Pustyni odbywa się na niej
+✅ zatwierdzona · areny / Pustynia · 2026-12-17 · źródło: Paweł na czacie z agentem 17.12 w nocy, po filmie walki ze Strażnikiem na nowej arenie · zdecydował: Paweł 2026-12-17
+Gra: bc
+- Paweł: „na pewno wprowadzamy arenę walk, żeby każda walka na Pustyni odbywała się na niej”.
+- **Arena:** `Workspace/ArenyWalki/Pustynia` (pakiet `swiat/areny_walki`, klucz `pustynia`, D-095); źródła walk `PustyniaPasGra` (przyszły pakiet krainy) i `PustyniaWalka` (próbne walki) prowadzą na nią. Zostaje w miejscu przy publikacji gry (odpowiedź na pytanie z raportu w panelu 17.12).
+- W tej samej wiadomości: efekty potworów do dalszego ulepszenia, Sand Quake Strażnika bardziej spiczasty, Sun Beam bez kuli, z zarysem słońca jak u Little Sphinx (zlecenie wykonane 17.12, do oceny).
+- Nie obejmuje: telefonu (pomiar klatki i pamięci z piątą stałą areną — zadanie w [[Zadania]]).
+

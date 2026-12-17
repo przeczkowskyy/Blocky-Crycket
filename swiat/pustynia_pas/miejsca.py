@@ -1155,6 +1155,9 @@ def zagrody(s, K, Z):
 
 
 # =========================================================================== rekwizyty przegród
+KRYSZTALY_SRODEK_V = 20.0  # Whirl Flats: bez kryształów bliżej osi (Paweł 17.12)
+
+
 def _rozstaw(s, K, Z, rnd, grupa, ile, zakres_u, r, wys, bud, kolizja=False, sciany=False, zapas=0.8, proby=14):
     """Rozstaw `ile` rzeczy w polu gry przegrody: miejsce z K.miejsce_ok (plac walki, Trakt, pętle, otwarcia, tafle,
     zajęte), potem zasady na częściach (postaw). sciany=True → tylko pod ścianami (|v| 26–35). Zwraca liczbę."""
@@ -1218,8 +1221,14 @@ def ozdoby(s, K, Z):
     # 16.12 (Paweł: „nie wiem, czym to jest”): jeden temat — różowy piasek i pole kryształów, od wielkich pod ścianą po
     # małe przy zagrodzie. Bez kier, kałuż, pęknięć soli, makaroników i kolorowych kulek; wiry piasku tylko cztery.
     n = _rozstaw(s, K, Z, rnd, g, 16, zu, 2.6, 8.0, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(1.7, 2.6), n=5), sciany=True)
+    przed = len(s.czesci)
     n += _rozstaw(s, K, Z, rnd, g, 16, zu, 1.6, 4.0, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(0.9, 1.3), n=4))
     n += _rozstaw(s, K, Z, rnd, g, 14, zu, 0.9, 1.35, lambda p: R.krysztal_soli(s, rnd, p, rnd.uniform(0.34, 0.42), n=3))
+    # 17.12 (Paweł: „usuń różowe kryształy ze środka jednej strefy”): kryształy na środku strefy (|v| < 20) znikają, pod
+    # ścianami zostają. Usuwane po rozstawieniu, więc losowanie i zajęte miejsca reszty mapy są takie jak przedtem.
+    srodek = [c for c in s.czesci[przed:] if abs(c[4] - K.Z0) < KRYSZTALY_SRODEK_V]
+    s.czesci[przed:] = [c for c in s.czesci[przed:] if abs(c[4] - K.Z0) >= KRYSZTALY_SRODEK_V]
+    n -= len(srodek) // 2
     n += _rozstaw(s, K, Z, rnd, g, 4, zu, 2.4, 0.46, lambda p: _wir(s, rnd, p[0], p[2]), zapas=1.2)
     stat["wirowisko"] = n
     # --- Cactus Canyon

@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 16:10 · Claude Code u Pawła (runda 2 efektów Pustyni, kryształy Wirowiska)
+- **Decyzja Pawła D-298:** każda walka na Pustyni odbywa się na arenie „Dziedziniec Słonecznego Zegara”.
+- **Efekty mocniejsze** (Paweł: „Strażnik bardziej spiczasty, promień bez kuli, zarys słońca jak u peta sfinksa”):
+  - Sand Quake — grube, spiczaste kolce piaskowca wyrastają sprężyście wokół celu (zamiast płyt i gejzerów);
+  - Sun Beam — zarys słońca (pierścień i promyki) leci i rozbłyska przy celu, bez kuli;
+  - Sfinks: krater z turkusowymi pęknięciami (Stone Pounce), turkusowe kryształy wokół łap (Crystal Gaze); Molten Glass zostawia kałużę.
+- **Mapa Pustyni:** usunięte różowe kryształy ze środka strefy Whirl Flats (Paweł: „usuń różowe kryształy ze środka jednej strefy”) — generator `swiat/pustynia_pas/miejsca.py` (`KRYSZTALY_SRODEK_V`), `czesci.json` (−70 części), `krotki/czesci.json` (−38), w Studio 38 części mniej; kryształy pod ścianami zostają.
+- **Sprawdzone w Play:** pięć walk na arenie (runda 2) i walka ze Strażnikiem po pogrubieniu kolców — wszystkie wygrane, 0 błędów. Zrzut: `swiat/pustynia_potwory/podglad/sand_quake_kolce.jpg`.
+- Pliki: `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`, `walka.py`, `README.md`; `swiat/pustynia_pas/miejsca.py`, `czesci.json`, `znaczniki.json`, `plan_pustyni.json`, `krotki/czesci.json`, `krotki/znaczniki.json`; `Rejestr decyzji.md` (D-298).
+
 ## 2026-12-17 15:25 · Claude Code u Karola (przegląd UI na telefonie, publikacja 1553)
 - **Polecenie Karola:** „UI na telefonie jest słabe lekko. Również wiele komponentów miga i buguje się podczas otwierania sklepu. Bloki zakładek ekwipunku, skilli itd. są trochę za duże, przez co niewygodnie się chodzi. Zrób jeszcze raz przegląd”. Pliki Pawła zmienione na to polecenie, z opisem w kodzie.
 - **Pasek przycisków HUD na telefonie:** kolumna niższa o ok. 1/4 (`COLUMN_H_MOBILE` 0.62 → 0.48). Na iPhonie 14 przycisk 87 × 24 zamiast 112 × 31 pkt, kolumna kończy się na 68% ekranu zamiast 82% (drążek łapie dotyk w lewych 40% ekranu poniżej górnej 1/3). Telefon rozpoznawany też po `PreferredInput`.
@@ -72,7 +82,6 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Opublikowane:** wersja 1523 (01:19) — względem 1489 dochodzi dymek odmowy poradnika na dole ekranu; potwory Lasu stare (D-296); pokaz potworów Pustyni Pawła działa tylko w Studio. Pierwsza próba o 01:08 nie poszła: po próbie panelu admina w Studio wisiało okienko „Rozłączono” i zasłaniało Alt+P — zamknięte, druga próba przeszła.
 - **Regresja całości (23:39–00:57, 27 prób):** bez błędów 21, w tym sklep, okna UI i pety (16.12 w nocy miały błędy). Błędy: pas Lasu — bohater próby nie pokonał wzmocnionego Grove Guardiana w 6 podejściach, przez co odpadły dalsze punkty bramy, pominięcia i ×4; walka v3 i walka poprawki — oczekiwania sprzed balansu D-292 i znany za mały napis w panelu próby na telefonie; zapis Z04 — kolejność kluczy w porównaniu i niezapisywana pozycja pionka Mistrza Gier; Dżungla J15; jajka — znane błędy próby. Nowe zadania w [[Zadania]].
 - Notatki: [[Zadania]].
-
 
 ## 2026-12-17 02:00 · Claude Code u Pawła (próbne walki z potworami Pustyni, Sfinks na czterech łapach)
 - **Na zlecenie Pawła** („pokaż mi walkę z jednym z nich… zróbmy, żeby Sfinks chodził na 4 łapach, a w spoczynku siadał”): z każdym z pięciu potworów Pustyni da się stoczyć próbną walkę w Studio — podchodzisz, **E „Fight”**, walczy wzorcowy bohater twojej klasy na poziomie potwora. Prawdziwy silnik walki i odtwarzacz, bez łupu i bez zapisu; **tylko w Studio** (przy publikacji gracze tego nie zobaczą).
@@ -2798,8 +2807,6 @@ ojo-7.6.1`, poza repo), wtyczka `rojo plugin install`, restart Studio, `rojo ser
 - **Sprawdzone:** klatki odcinka obejrzane, `ffprobe` (1080 × 1920, 24 klatki/s), głośność −15,6 LUFS bez przesterowania; testy `test_marketing` (9) przechodzą; `sejf_lint` czysty. Dźwięku agent nie słyszy — ocenia Karol. Zmiana w `panel/bc/marketing.py` (edycja napisów zachowuje ich kolor i położenie) zacznie działać po ponownym uruchomieniu panelu.
 - **Pliki:** `.claude/skills/marketing/` (SKILL.md, `biblioteka/`), `.claude/skills/ui-ux-pro-max/`, `.claude/skills/LICENCJE-OBCE.md`, `tools/marketing/montaz.py`, `panel/bc/marketing.py`, `panel/testy/test_marketing.py`, `panel/README.md`, `DOKUMENTACJA.md`; notatki: [[Formaty klipów]], [[Seria z historią — Zamknięte bramy (propozycja)]], [[Studio marketingowe — plan]], [[00 Marketing]], [[Obsada wirtualnych streamerów]], [[Panel v2 — przebudowa (brief)]], [[Narzędzia do interfejsu — 21st.dev i UI UX Pro Max]]; [[Rejestr decyzji]] (D-216, D-217), [[Pytania otwarte]] (149, 150), [[Zadania]].
 
-
-
 ## 2026-12-01 · Claude Code u Karola (kuźnia przechodzi do Pawła)
 - **Skąd:** Karol na czacie 1.12 ok. 20:50: „Wszystko to co robi Paweł akceptuję i są na gicie. On zajmuje się kuźnią i wykuwaniem przedmiotów” — kuźnię i enchantera prowadzi dalej Paweł ze swoim agentem. Karol dodał: „My lecimy dalej z naszymi workflowami, nie przeszkadzając sobie — sąsiednie okno robi marketing”.
 - **Zmiany:** otwarte zadania kuźni i enchantera (szansa zaklęcia w silniku, puste pule, scenka kowala, ekran łupu, tokeny, reszta strony serwera) przepisane z agenta Karola na Pawła; dopiski pod pytaniami 147 i 148 — wariant wybiera Paweł. Serwer `swiat/kuznia` zrobiony 1.12 przez agenta Karola zostaje na `main` jako punkt wyjścia.
@@ -2859,12 +2866,6 @@ ojo-7.6.1`, poza repo), wtyczka `rojo plugin install`, restart Studio, `rojo ser
 - **Czego jeszcze nie ma:** prawdziwych kont i klucza Postiz (krok Karola), postaci i reakcji (po doładowaniu Higgsfield: 42,45 kr. na koncie), nagrań z B&C (Studio zajęte budową gry), sprawdzenia z prawdziwym Postiz.
 - **Koszt:** jeden agent, ok. 0,6 mln tokenów; Higgsfield: 0 kr. (tylko wyceny).
 - **Pliki:** `tools/marketing/`, `panel/bc/marketing.py`, `panel/bc/postiz.py`, `panel/bc/rdzen.py`, `panel/serwer.py`, `panel/narzedzia/marketing.py`, `panel/static/app.js`, `panel/static/widoki/marketing.js|css`, `panel/testy/test_marketing.py`, `panel/README.md`, `.claude/skills/marketing/SKILL.md`, `DOKUMENTACJA.md`; [[Panel zespołu]], [[Konto klipów z wirtualnymi streamerami — pomysł]], [[Rejestr decyzji]] (D-215), [[Zadania]].
-
-
-
-
-
-
 
 ## 2026-12-01 noc · Claude Code u Pawła (ramki rzadkości na wykutych przedmiotach)
 - **Skąd:** Paweł na czacie: bęben na próbę w dolnej części ekranu (już tak stoi), a każdy przedmiot, który wypadnie, ma mieć ozdobną ramkę.
@@ -5322,7 +5323,6 @@ ojo-7.6.1`, poza repo), wtyczka `rojo plugin install`, restart Studio, `rojo ser
 ## 2026-11-13 · Claude Code (połączenie z gałęzią Karola)
 - Gałąź `karol/panel-wiedza-demo` (31 commitów: Krzywe Miasteczko, postacie, panel zespołu, telemetria, sejf) połączona lokalnie z `main` (commit `11c4b4c`, niewypchnięty). Konflikty w sejfie rozwiązane przez zachowanie obu stron; pytanie o mapę teleportacji przeniesione z #7 na #25 (po scaleniu u Karola: #28).
 - Miasto zbudowane w otwartym Studio skryptem Karola: `python tools/studio_buduj.py swiat/krzywe_miasteczko/czesci.json` → `Workspace/KrzyweMiasteczko` (5259 części). Uwaga: Studio miało otwarty lokalny `Blocky&Crycket.rbxl`, nie miejsce z chmury.
-
 
 ## 2026-11-13 · Panel (ludzie)
 - Karol Balucki: decyzja D-007 zatwierdzona ([[Rejestr decyzji]])
