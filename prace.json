@@ -2,6 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T08:47:55+01:00",
- "prace": []
+ "aktualizacja": "2026-12-17T14:46:33+01:00",
+ "prace": [
+  {
+   "id": "ui-telefon-1712",
+   "tytul": "UI na telefonie: pasek przyciskow i miganie okien",
+   "stan": "w_toku",
+   "start": "2026-12-17T14:46:33+01:00",
+   "koniec_szacowany": "2026-12-17T16:26:33+01:00",
+   "aktualizacja": "2026-12-17T14:46:33+01:00",
+   "obszary": [
+    "src/client/HUDClient.client.luau",
+    "src/client/CandyRama.luau",
+    "src/client/PreloadUI.client.luau",
+    "studio:StarterPlayerScripts"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
