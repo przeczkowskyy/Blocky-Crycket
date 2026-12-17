@@ -2,6 +2,24 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T15:24:04+01:00",
- "prace": []
+ "aktualizacja": "2026-12-17T16:30:01+01:00",
+ "prace": [
+  {
+   "id": "ladowanie-kafle-1712",
+   "tytul": "Ekran ladowania: ostre tlo z kafli",
+   "stan": "w_toku",
+   "start": "2026-12-17T16:30:01+01:00",
+   "koniec_szacowany": "2026-12-17T17:30:01+01:00",
+   "aktualizacja": "2026-12-17T16:30:01+01:00",
+   "obszary": [
+    "tools/wybor_candy_gui.py",
+    "tools/studio/build_loading_screen.luau",
+    "tools/studio/ekran_ladowania_klient.luau",
+    "studio:ReplicatedFirst",
+    "assets/manifest.json"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
