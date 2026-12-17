@@ -85,6 +85,7 @@ return {
 			KrainaLas = { "rbxassetid://124485700335547", 360, 120 },
 			KrainaBagno = { "rbxassetid://85556989509872", 360, 120 },
 			KrainaDzungla = { "rbxassetid://115380485389122", 360, 120 },
+			KrainaPustynia = { "rbxassetid://98011348477937", 360, 120 },
 			KrainaUnique = { "rbxassetid://128784849529121", 360, 120 },
 			Pasek = { "rbxassetid://107424755269440", 683, 120 },
 			Plakietka = { "rbxassetid://123283427229221", 321, 120 },
@@ -93,7 +94,7 @@ return {
 			Slot = { "rbxassetid://138923716486368", 256, 256 },
 			SlotPusty = { "rbxassetid://127828159450302", 256, 258 },
 			Kafel = { "rbxassetid://118365509667869", 256, 257 },
-			Jajko = { las = "rbxassetid://125872585313119", bagno = "rbxassetid://76189557445011", dzungla = "rbxassetid://126237921878104" },
+			Jajko = { las = "rbxassetid://125872585313119", bagno = "rbxassetid://76189557445011", dzungla = "rbxassetid://126237921878104", pustynia = "rbxassetid://74415201660062" },
 		},
 		Sklep = {
 			SekcjaPomaranczowa = { "rbxassetid://105308345552911", 405, 120 },

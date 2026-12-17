@@ -15,7 +15,9 @@
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 
-local KRAINY = { { id = "las", nazwa = "FOREST" }, { id = "bagno", nazwa = "SWAMP" }, { id = "dzungla", nazwa = "JUNGLE" } }
+-- Karol 18.12 (zadanie: Pustynia — wiersz DESERT w zakładce PETS: pety jajka Pustyni, DanePetow.jajka[].kraina = "pustynia")
+local KRAINY = { { id = "las", nazwa = "FOREST" }, { id = "bagno", nazwa = "SWAMP" }, { id = "dzungla", nazwa = "JUNGLE" },
+	{ id = "pustynia", nazwa = "DESERT" } }
 local KOLEJNOSC = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5 }
 local NAZWY_RZADKOSCI = { pospolity = "Common", zwykly = "Uncommon", rzadki = "Rare", epicki = "Epic", legendarny = "Legendary" }
 local LIMIT = 0.5

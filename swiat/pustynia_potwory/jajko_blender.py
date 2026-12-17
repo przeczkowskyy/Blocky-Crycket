@@ -168,6 +168,7 @@ def main():
     sl.rotation_euler = Euler((math.radians(42), math.radians(18), math.radians(28)))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=200.0, depth=0.1, location=(0, 0, -0.05))
     bpy.context.active_object.data.materials.append(S.mat_prosty("Ziemia", "EBC48C", 0.9))
+    ziemia = bpy.context.active_object
     J = {b: jajko(b, 60.0 * (i + 1)) for i, b in enumerate(("las", "bagno", "dzungla", "pustynia_a", "pustynia_b"))}
     kam = S.podlacz(bpy.data.objects.new("Kam", bpy.data.cameras.new("Kam")))
     sc.camera = kam
@@ -179,6 +180,16 @@ def main():
         sc.render.resolution_x, sc.render.resolution_y = W, H
         sc.render.filepath = os.path.join(WYJ, plik)
         bpy.ops.render.render(write_still=True)
+    if os.environ.get("JAJKO_IKONA"):
+        # 18.12.2026 (Index, zakładka PETS: ikona 2D jajka Pustyni): wariant B z gniazdem, przezroczyste tło, bez podłoża
+        for b in J:
+            J[b].location.x = 300
+        J["pustynia_b"].location.x, J["pustynia_b"].rotation_euler.z = 0.0, math.radians(-20)
+        ziemia.hide_render = sc.render.film_transparent = True
+        sc.render.image_settings.color_mode = "RGBA"
+        zdjecie("ikona_jajko_pustyni.png", (0, 0, 1.35), (0, -10.5, 3.0), 85, 700, 700)
+        print("R | ikona gotowa")
+        return
     for b in ("pustynia_a", "pustynia_b"):
         for k, kat in (("przod", 0), ("34", -34)):
             J[b].location.x, J[b].rotation_euler.z = 0.0, math.radians(kat)

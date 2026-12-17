@@ -47,7 +47,7 @@ local NIEZNANY_TXT = Color3.fromHex("8FA9C8")
 local NOSZONY_TXT = Color3.fromHex("B5722E")
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
-local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE" }
+local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE", pustynia = "DESERT" }
 local SLOT_NAZWA = { Weapon = "Weapon", OffHand = "Shield", Helmet = "Helmet", Chest = "Chest", Gloves = "Gloves",
 	Belt = "Belt", Boots = "Boots" }
 local KOLEJNOSC_SLOTOW = { Weapon = 1, OffHand = 2, Helmet = 3, Chest = 4, Gloves = 5, Belt = 6, Boots = 7 }
@@ -55,11 +55,14 @@ local KRAINY_PASKA = {
 	{ id = "las", nazwa = "FOREST", czesc = "KrainaLas" },
 	{ id = "bagno", nazwa = "SWAMP", czesc = "KrainaBagno" },
 	{ id = "dzungla", nazwa = "JUNGLE", czesc = "KrainaDzungla" },
+	-- Karol 18.12 (zadanie: Pustynia — zakładka DESERT w Index, wzór Dżungli; piaskowa zakładka IdxKrainaPiaskowa)
+	{ id = "pustynia", nazwa = "DESERT", czesc = "KrainaPustynia" },
 	{ id = "unique", nazwa = "UNIQUE", czesc = "KrainaUnique" },
 }
+local KROK_KRAIN = 218 -- odstęp zakładek krain w pasku (212 px zakładka + 6; pięć zakładek mieści się obok podpowiedzi)
 
 local zakladka = "pets"
-local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / unique)
+local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / pustynia / unique)
 local danePetow: any = nil
 
 ------------------------------------------------------------------ rama okna i nagłówek
@@ -114,12 +117,13 @@ local M = 12
 local pasekKrain = new("Frame", { Name = "RealmTabs", BackgroundTransparency = 1, Position = UDim2.fromOffset(M, 10),
 	Size = UDim2.fromOffset(WW - 2 * M, 54), ZIndex = 3 }, r.wnetrze)
 local podpis = tresc(pasekKrain, "Tap a found piece to try it on your cat", { Name = "Hint", AnchorPoint = Vector2.new(1, 0.5),
-	Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(480, 30), TextXAlignment = Enum.TextXAlignment.Right,
+	Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(math.min(480, WW - 2 * M - (#KRAINY_PASKA - 1) * KROK_KRAIN - 212 - 10), 30),
+	TextXAlignment = Enum.TextXAlignment.Right,
 	TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
 local przyciskiKrain: { [string]: any } = {}
 for i, k in ipairs(KRAINY_PASKA) do
 	local cz = I[k.czesc]
-	local b = plytka(pasekKrain, cz, { Name = "Realm_" .. k.id, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, (i - 1) * 226, 0.5, 0),
+	local b = plytka(pasekKrain, cz, { Name = "Realm_" .. k.id, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, (i - 1) * KROK_KRAIN, 0.5, 0),
 		Size = UDim2.fromOffset(212, 50), ZIndex = 4 }, nil, 50 / cz[3], "ImageButton")
 	local t = napis(b, k.nazwa, { Name = "Label", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.09, 0.5), Size = UDim2.fromScale(0.46, 0.56),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 28, 2.5)
@@ -178,7 +182,9 @@ local function rysujPety()
 	local n = math.max(#krainy, 1)
 	local szer = WW - 2 * M
 	local odst = 14
-	local wys = math.floor((WH - 20 - (n - 1) * odst) / n)
+	-- Karol 18.12: przy czterech krainach (z DESERT) wiersz nie schodzi poniżej 205 px — lista się przewija
+	local wys = math.max(205, math.floor((WH - 20 - (n - 1) * odst) / n))
+	lista.CanvasSize = UDim2.fromOffset(0, n * wys + (n - 1) * odst)
 	for ri, k in ipairs(krainy) do
 		local y = (ri - 1) * (wys + odst)
 		local rz = plytka(lista, I.Panel, { Name = "Egg_" .. tostring(k.id), Position = UDim2.fromOffset(0, y), Size = UDim2.fromOffset(szer, wys),
@@ -671,7 +677,7 @@ local function rysujPrzedmioty()
 		local pk = przyciskiKrain[k.id]
 		local widoczna = k.id ~= "unique" or unique
 		pk.b.Visible = widoczna
-		pk.b.Position = UDim2.new(0, (i - 1) * 226, 0.5, 0)
+		pk.b.Position = UDim2.new(0, (i - 1) * KROK_KRAIN, 0.5, 0)
 		if widoczna then
 			local g = grupyKrainy(klasa, k.id)
 			local a, b = policz(g)

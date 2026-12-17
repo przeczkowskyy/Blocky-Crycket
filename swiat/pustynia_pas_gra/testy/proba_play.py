@@ -22,6 +22,7 @@ Punkty:
       rozpad Strażnika (OstatniaPorazkaPustyni), brama Szczytów nadal „wkrótce”
   P07 jajko Pustyni: Gold 5000, E przy „Punkt Jajko Pustyni” → −2700, PetyKupioneJajkaPustyni +1, scenka się zamyka
   P08 konsola: błędy z PustyniaPasGra / Pustyni / jajek
+  P09 Index: zakładka DESERT (ITEMS: kafle, zrzut) i wiersz jajka Pustyni w PETS (jajo, 5 petów z ikonami, zrzut)
 """
 import io
 import json
@@ -43,7 +44,7 @@ KONT = "PustyniaPasGra"
 GATUNKI = {"sr1": "skarabeusz_kulacz", "sw1": "piaskowir", "ts1": "skorpion_cierniogon", "t1": "kamienny_sfinks",
            "straznik": "straznik_klepsydry"}
 AKTORZY = list(GATUNKI.values())
-NASZE = ("PustyniaPasGra", "Pustyni", "JajkoKorowe", "WyklucieCandy", "IkonyPetow")
+NASZE = ("PustyniaPasGra", "Pustyni", "JajkoKorowe", "WyklucieCandy", "IkonyPetow", "OknoIndeksu", "Indeks")
 CENA_JAJKA = 2700
 
 KB = 'local k = workspace:FindFirstChild("PustyniaPasGra") local H = game:GetService("HttpService") '
@@ -148,6 +149,32 @@ KOD = {
                    'zajety = m and m:GetAttribute("Zajety"), '
                    'odleglosc = (h and p) and (h.Position - p.Position).Magnitude, odlModel = (h and m) and (h.Position - m:GetPivot().Position).Magnitude, '
                    'pozycja = h and { h.Position.X, h.Position.Y, h.Position.Z }, ppsEnabled = pps.Enabled, dzieci = jb and #jb:GetChildren() })'),
+    # P09 okno Index (18.12.2026, zakładka DESERT): otwarcie, odczyt zakładek krain / kafli / wiersza jajka, zamknięcie
+    "index_otworz": ('local p = game:GetService("Players").LocalPlayer local g = p.PlayerGui:WaitForChild("OknoIndeksu", 10) '
+                     'if not g then return "brak" end if not g.Enabled then game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("Index") '
+                     'task.wait(1) end return tostring(g.Enabled)'),
+    "index_zamknij": ('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("OknoIndeksu") '
+                      'if g and g.Enabled then game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("Index") end return "ok"'),
+    "index_items": ('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("OknoIndeksu") '
+                    'local w = g and g.Holder.Panel.Wnetrze local rt = w and w:FindFirstChild("RealmTabs") '
+                    'local pu = rt and rt:FindFirstChild("Realm_pustynia") local hint = rt and rt:FindFirstChild("Hint") '
+                    'local ostatnia = nil for _, d in rt:GetChildren() do if d.Name:find("^Realm_") and d.Visible then '
+                    'if not ostatnia or d.AbsolutePosition.X > ostatnia.AbsolutePosition.X then ostatnia = d end end end '
+                    'local n, grupy = 0, {} for _, d in w.List:GetDescendants() do if d.Name:find("^Item_") then n += 1 end end '
+                    'for _, d in w.List:GetChildren() do if d:IsA("GuiObject") then table.insert(grupy, d.Name) end end '
+                    'return H:JSONEncode({ zakladka = pu ~= nil, widoczna = pu and pu.Visible, licznik = pu and pu.Count.Text, '
+                    'etykieta = pu and pu.Label.Text, prawyKrawedz = ostatnia and (ostatnia.AbsolutePosition.X + ostatnia.AbsoluteSize.X), '
+                    'tekstLewy = hint and (hint.AbsolutePosition.X + hint.AbsoluteSize.X - hint.TextBounds.X), kafle = n, grupy = grupy })'),
+    "index_pety": ('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("OknoIndeksu") '
+                   'local l = g.Holder.Panel.Wnetrze.List local egg = l:FindFirstChild("Egg_pustynia") '
+                   'local n, ikony = 0, 0 if egg then for _, d in egg:GetChildren() do if d.Name:find("^Pet_") then n += 1 '
+                   'local ic = d:FindFirstChild("Icon") if ic and ic.Image ~= "" then ikony += 1 end end end end '
+                   'local jajo = egg and egg:FindFirstChild("Egg") local licznik = egg and egg:FindFirstChild("Count") '
+                   'local wiersze = {} for _, d in l:GetChildren() do if d.Name:find("^Egg_") then table.insert(wiersze, d.Name) end end '
+                   'return H:JSONEncode({ wiersz = egg ~= nil, jajo = jajo and jajo.Image, licznik = licznik and licznik.Text, '
+                   'pety = n, ikony = ikony, wiersze = wiersze, canvas = l.CanvasSize.Y.Offset })'),
+    "index_do_dolu": ('local l = game:GetService("Players").LocalPlayer.PlayerGui.OknoIndeksu.Holder.Panel.Wnetrze.List '
+                      'l.CanvasPosition = Vector2.new(0, 99999) return "ok"'),
     "proba_jajka": 'return tostring(game:GetService("Players").LocalPlayer:GetAttribute("ProbaJajka") or "")',
     "prompty": ('local H = game:GetService("HttpService") local n = {} for _, d in workspace:GetDescendants() do '
                 'if d:IsA("ProximityPrompt") and d.Enabled then local b = d.Parent '
@@ -292,6 +319,12 @@ def main():
         def nacisnij(klawisz):
             call("user_keyboard_input", {"datamodel_type": "Client", "actions": [{"action": "keyPress", "key_code": klawisz}]})
 
+        def klik(sciezka):
+            r = call("user_mouse_input", {"datamodel_type": "Client", "actions": [
+                {"action": "moveTo", "instance_path": "LocalPlayer.PlayerGui." + sciezka},
+                {"action": "mouseButtonClick", "mouse_button": "left"}]})
+            return not r["is_error"]
+
         def czekaj_na(warunek, limit, co=0.5):
             t0 = time.time()
             while time.time() - t0 < limit:
@@ -406,6 +439,35 @@ def main():
                   "Gold %s→%s, kupione %s→%s, %s, zdarzenia %s, prompty %s, kamera po scence %s" % (
                       e0.get("Gold"), kupione.get("Gold"), e0.get("PetyKupioneJajkaPustyni"),
                       kupione.get("PetyKupioneJajkaPustyni"), jak, zdarz, prompty, kam.get("kamera")))
+
+            # ================================================================ P09 Index: zakładka DESERT i wiersz jajka (18.12.2026)
+            luau(KOD["kamera_zwykla"], "Client")
+            ok_o = luau(KOD["index_otworz"], "Client")
+            time.sleep(1.0)
+            rt = "OknoIndeksu.Holder.Panel.Wnetrze.RealmTabs.Realm_pustynia"
+            klik("OknoIndeksu.Holder.Panel.TabItems")
+            time.sleep(1.0)
+            klik(rt)
+            time.sleep(1.5)
+            it = js(KOD["index_items"], "Client")
+            zrzut("04_index_desert_items")
+            klik("OknoIndeksu.Holder.Panel.TabPets")
+            time.sleep(2.0)
+            luau(KOD["index_do_dolu"], "Client")
+            time.sleep(0.8)
+            pt = js(KOD["index_pety"], "Client")
+            zrzut("05_index_desert_pets")
+            luau(KOD["index_zamknij"], "Client")
+            zapisz("P09", {"otwarte": ok_o, "items": it, "pety": pt})
+            bez_nakladki = it.get("tekstLewy") is None or it.get("prawyKrawedz") is None or it["tekstLewy"] >= it["prawyKrawedz"] - 2
+            punkt("P09_items", it.get("zakladka") is True and it.get("widoczna") is True and it.get("etykieta") == "DESERT"
+                  and (it.get("kafle") or 0) > 0 and bez_nakladki,
+                  "okno %s, zakładka DESERT %s, licznik %s, kafli %s, grupy %s, podpowiedź bez nakładki: %s" % (
+                      ok_o, it.get("widoczna"), it.get("licznik"), it.get("kafle"), it.get("grupy"), bez_nakladki))
+            punkt("P09_pety", pt.get("wiersz") is True and str(pt.get("jajo") or "").startswith("rbxassetid://")
+                  and (pt.get("pety") or 0) >= 5 and pt.get("ikony") == pt.get("pety"),
+                  "wiersz Egg_pustynia %s, jajo %s, licznik %s, pety %s (ikony %s), wiersze %s" % (
+                      pt.get("wiersz"), pt.get("jajo"), pt.get("licznik"), pt.get("pety"), pt.get("ikony"), pt.get("wiersze")))
 
             # ================================================================ P08 konsola
             kons = call("get_console_output", {}, timeout=60)["text"]

@@ -1,0 +1,35 @@
+{
+  "obrazy": {
+    "IdxKrainaPiaskowa": {
+      "plik": "assets/processed/CandyOkna/IdxKrainaPiaskowa.png",
+      "sha256": "2e16a8803e58f96a2d9d682e32124dff723340ad48930ab8abe9cea8b7217c4f",
+      "operacja": "06cfe5fd-bce4-4e8d-a164-3663fdfc87f8",
+      "operacja_sha256": "2e16a8803e58f96a2d9d682e32124dff723340ad48930ab8abe9cea8b7217c4f",
+      "wgrano": "2026-12-18 00:23",
+      "zgoda": "Karol 29.11.2026: obrazy do gry (tekstury i ikony) wgrywam bez pytania; zlecenie 18.12.2026 (Index: zakladka DESERT)",
+      "decal": "133110208247208",
+      "moderacja_decal": "Approved",
+      "obraz": "98011348477937",
+      "wgrany_sha256": "2e16a8803e58f96a2d9d682e32124dff723340ad48930ab8abe9cea8b7217c4f",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "jajko_pustyni": {
+      "plik": "assets/processed/JajkaIkony2D/jajko_pustyni.png",
+      "sha256": "743ee5bcec9eba16e5dfef1dad46d1fc752a76e9f2dae460745bf5317fffd96b",
+      "operacja": "ecb0caee-435b-4ba5-9986-b7b99102cad4",
+      "operacja_sha256": "743ee5bcec9eba16e5dfef1dad46d1fc752a76e9f2dae460745bf5317fffd96b",
+      "wgrano": "2026-12-18 00:23",
+      "zgoda": "Karol 29.11.2026: obrazy do gry (tekstury i ikony) wgrywam bez pytania; zlecenie 18.12.2026 (Index: zakladka DESERT)",
+      "decal": "113127429681496",
+      "moderacja_decal": "Approved",
+      "obraz": "74415201660062",
+      "wgrany_sha256": "743ee5bcec9eba16e5dfef1dad46d1fc752a76e9f2dae460745bf5317fffd96b",
+      "uzycie_gry": true,
+      "moderacja": "Reviewing"
+    }
+  },
+  "opis_zestawu": "Blocky&Crycket: Index Pustyni",
+  "zgoda": "Karol 29.11.2026: obrazy do gry (tekstury i ikony) wgrywam bez pytania; zlecenie 18.12.2026 (Index: zakladka DESERT)",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}
