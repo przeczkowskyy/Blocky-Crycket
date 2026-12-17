@@ -1,0 +1,24 @@
+{
+ "id": "r-20261217-165257-0dc6",
+ "tytul": "Ostre tło ekranu ładowania (6 kafli zamiast obrazu 1024 px)",
+ "opis_md": "**Na zlecenie Karola** („grafiki, ekrany wczytywania mają bardzo niską rozdzielczość… może upscaler w Higgsfield”).\n\n**Dlaczego bez upscalera:** Roblox przy wgraniu zmniejsza każdy obraz do 1024 px na dłuższym boku. Tło ekranu ładowania (oryginał 2752×1536) było trzymane jako 1024×571 i na telefonie rozciągane ok. 2,2×. Większy obraz z upscalera skończyłby tak samo.\n\n**Co zrobione:**\n- oryginał pocięty na 6 kafli (3×2, po ok. 918×768), wgrane; Roblox trzyma je w pełnym rozmiarze; bez kredytów Higgsfield;\n- kafle leżą na starym tle i pokazują się, gdy wczytają się wszystkie; do tego czasu widać stare tło;\n- wczytują się zaraz po samym ekranie, przed resztą zasobów gry.\n\n**Sprawdzone w Play** (iPhone 14 i pełne okno 2554 px):\n- kadr taki sam jak przed zmianą;\n- kafle gotowe po 4–7 s z ok. 9 s ładowania w Studio;\n- brak nowych błędów w konsoli.\n\nNa planszy: u góry cały ekran przed i po, niżej zbliżenia 2× (wojownik i kowal).\n\n**Reszta grafik:** pomiar na iPhonie pokazał, że okna i HUD mają grafiki w wystarczającej rozdzielczości. Rozciągnięte są tylko środkowe kawałki ramek i tak mają działać. Jeśli Karol widzi rozmycie gdzie indziej, potrzebny jest zrzut tego miejsca.\n\n**W grze:** opublikowane jako wersja 1567 (17.12, 16:50).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T16:52:57+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Ekran ładowania.md",
+   "etykieta": "Ekran ładowania"
+  },
+  {
+   "typ": "studio",
+   "cel": "ReplicatedFirst.LoadingScreen",
+   "etykieta": "ReplicatedFirst.LoadingScreen"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
