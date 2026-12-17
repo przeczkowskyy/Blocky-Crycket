@@ -600,7 +600,7 @@ local function naUrzadzenie(t: string): string
 	local UIS = game:GetService("UserInputService")
 	local dotyk = UIS.TouchEnabled and not UIS.KeyboardEnabled
 	pcall(function()
-		if (UIS :: any).PreferredInput == (Enum :: any).PreferredInput.Touch then
+		if UIS.PreferredInput == Enum.PreferredInput.Touch then
 			dotyk = true
 		end
 	end)
