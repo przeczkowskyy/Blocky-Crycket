@@ -113,6 +113,16 @@ Bez krainy, dla całej gry. Kolory nie dublują obecnych (fiolet Arcykota, błę
 ## Arkusze ikon (16.12.2026)
 Paweł 16.12: „zostajemy przy starym” (pytanie 240, wariant a) i „przygotuj na podstawie opisów ikony 2D w Higgsfield, tak jak było dla lasu”. 7 arkuszy (125 ikon: 95 Pustyni, 19 Unique, 11 biżuterii), Nano Banana 2.1, jeden wariant, ok. 14 kredytów. Pliki, seedy i lista poprawek: `assets/refs/przedmioty_pustynia/CZYTAJ.md`. Nic nie jest wgrane do Roblox.
 
+## Modele 3D legend (17.12.2026)
+Zlecenie Pawła (`assets/refs/przedmioty_pustynia/ZLECENIE.md`), zgoda Karola 16.12. Modele gładkie z ikon arkusza `pustynia_legendy.jpg` (skill `modele-z-ikon`); ikon nie generowano od nowa.
+- **Strażnik Klepsydry (Wojownik):** hełm bez nosala, kirys, rękawice, pas, buty, młot i tarcza Zegara Słonecznego. Plansza: `swiat/postacie/wynik/zbroje_gladkie/_zbiorcza_pustynia_legenda_klepsydra.jpg`.
+- **Spojrzenie Sfinksa (Zwiadowca):** kaptur z głową sfinksa, płaszcz ze świecącymi pęknięciami, karwasze, pas z okiem, buty z łapami i łuk. Plansza: `…/_zbiorcza_pustynia_legenda_sfinks.jpg`.
+- **Insygnia Kociego Faraona (Mag):** nakrycie w pasy z kocim emblematem, szata ze złotym kołnierzem, rękawice z bransoletami, pas z fartuchem, buty i berło ze słońcem. Plansza: `…/_zbiorcza_pustynia_legenda_faraon.jpg`. Na ikonie „sandały” wyglądają jak buty do kolana, więc model to buty.
+- **Kontrola:** na 7 rasach w spoczynku bez kolizji; w ruchu najwyżej 0,23 studa przy hełmie (cecha wspólnego szablonu, tak samo w legendach Lasu). Bronie i tarcza nie wchodzą w ciało w klipach walki; łuk ma w spoczynku zapas tylko +0,003 studa.
+- **Nie w grze:** nic nie jest w Studio ani w Roblox. Wdrożenie po odpowiedzi na pytanie 238 (poziomy przedmiotów).
+- **Zostaje:** epiki (Skarabeusz, Cierniogon, Piaskowir), sety rzadkie i zwykłe, biżuteria i 3 nowe Unique.
+- Kod: `swiat/postacie/zbroje_gladkie_pustynia.py`, `swiat/postacie/bronie_gladkie_pustynia.py`.
+
 ## Do ustalenia
 - [[Pytania otwarte]] 238: poziomy przedmiotów Pustyni.
 - [[Pytania otwarte]] 239: biżuteria tylko z Pustyni czy wspólna pula.

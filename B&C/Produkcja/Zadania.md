@@ -567,6 +567,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Pustynia po mapie: wypchnąć wpis w `wymiary_pasa.json` i odświeżyć Dżunglę (mapa + dane) po pracy Karola nad walką, potem pilot jednego potwora (Scarab Roller) — pytanie 232 · agent: Paweł · #średni #gra/bc
 - [x] 2026-12-16: arkusze ikon Pustyni, biżuterii i 3 nowych Unique (7 arkuszy, 125 ikon, `assets/refs/przedmioty_pustynia/`) #gra/bc
 - [ ] Karol: modele 3D Pustyni i 3 nowych Unique z arkuszy — zlecenie `assets/refs/przedmioty_pustynia/ZLECENIE.md`, raport w panelu r-20261216-193738-495b (zgoda i kolejność) · agent: Karol — [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], pytania 238–239 · Paweł · #średni #gra/bc
+  - 2026-12-17 01:05: modele 3D trzech legend gotowe (Strażnik Klepsydry, Spojrzenie Sfinksa, Insygnia Kociego Faraona: zbroje, bronie, tarcza), plansze w panelu; nie w grze — wdrożenie po pytaniu 238. Zostają epiki, rzadkie, zwykłe, biżuteria i Unique
 - [x] 2026-12-16: muzyka Pustyni wgrana (zgoda Pawła) i podpięta, gra w Play #gra/bc
 - [x] 2026-12-16: projekt pięciu petów Jaja Pustyni w stylu Candy Sky (modele i kości, plansza `swiat/pety_proba/klatki/candy_pustynia_modele.jpg`) — [[Pety Pustyni — wersja Candy Sky (propozycja)]] #gra/bc
 - [ ] Paweł: ocena wyglądu petów Pustyni — pytanie 242 · Paweł · #średni #gra/bc

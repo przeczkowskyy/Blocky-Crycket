@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 01:05 · Claude Code u Karola (modele 3D legend Pustyni)
+- **Na zlecenie Pawła** (`assets/refs/przedmioty_pustynia/ZLECENIE.md`), zgoda Karola 16.12 ok. 23:35 („resztę tokenów na modele 3D przedmiotów Pustyni”): trzy legendy z arkusza `pustynia_legendy.jpg`, metodą gładką z ikon; ikon nie generowano od nowa, bez Higgsfielda.
+- **Strażnik Klepsydry (Wojownik):** hełm z koroną promieni (twarz odsłonięta), kirys z głazów z klepsydrą, kamienne rękawice, pas z klamrą-zegarem, buty-kolumny; młot z pochyleniem w łapie (głowica wchodziła w głowę kota) i tarcza Zegara Słonecznego. Dwie rundy poprawek.
+- **Spojrzenie Sfinksa (Zwiadowca):** kaptur z głową sfinksa i posążkiem kota, płaszcz ze świecącymi pęknięciami, karwasze z hieroglifami, pas z kryształowym okiem, buty z łapami; łuk z wężowymi końcami. Jedna runda poprawek (większy posążek i nos).
+- **Insygnia Kociego Faraona (Mag):** nakrycie w złoto-turkusowe pasy z kocim emblematem, biała szata ze złotym kołnierzem, rękawice z bransoletami-skarabeuszami, pas z fartuchem, buty; berło z kocią głową i słońcem. Jedna runda poprawek (większy emblemat, szerszy kołnierz); względem ikony brakuje białych płacht po bokach pasa.
+- **Sprawdzone:** zbroje na 7 rasach — w spoczynku bez kolizji, w ruchu najwyżej 0,23 studa przy hełmie (cecha wspólnego szablonu, jak w legendach Lasu); bronie i tarcza w klipach walki bez wejścia w ciało (łuk w spoczynku tylko +0,003). **Nie w grze:** nic nie wdrożono do Studio ani do Roblox — wdrożenie po pytaniu 238.
+- Raporty w panelu: r-20261217-001909-b133 (Klepsydra), r-20261217-004324-7116 (Sfinks), r-20261217-010227-1e78 (Faraon).
+- Pliki: `swiat/postacie/zbroje_gladkie_pustynia.py`, `swiat/postacie/bronie_gladkie_pustynia.py`, jedna linia w `zbroje_gladkie.py` (dołączenie modułu), wyniki w `swiat/postacie/wynik/zbroje_gladkie/` (pustynia_legenda_*, `_zbiorcza_pustynia_legenda_*.jpg`) i `swiat/postacie/wynik/bronie_gladkie/`; notatki: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]], [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-17 00:30 · Claude Code u Pawła (potwory Pustyni w Studio, z animacjami)
 - **Na zlecenie Pawła** („porób ich animacje ruchu i walki oraz spróbujmy wgrać do naszej planszy w Studio”): Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx i Hourglass Guardian wgrane jako modele (moderacja: zatwierdzone) i ustawione na Pustyni. Razem 50 klipów: spoczynek, ruch, atak, umiejętności, trafienie, unik, upadek, wiwat; Sfinks ma przebudzenie, Strażnik ryk i przekręcenie klepsydry.
 - **Jak działa:** potwory krążą po swoich strefach, a gdy gracz podejdzie, jeden staje przodem i pokazuje ruchy walki. To pokaz po stronie klienta: bez obrażeń, nagród i zapisów, **tylko w Studio** — przy publikacji gry nic nie zobaczą gracze.

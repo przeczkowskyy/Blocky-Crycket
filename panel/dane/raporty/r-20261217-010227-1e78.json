@@ -1,0 +1,20 @@
+{
+ "id": "r-20261217-010227-1e78",
+ "tytul": "Pustynia: Insygnia Kociego Faraona — zbroja i berło 3D z ikon Pawła",
+ "opis_md": "**Insygnia Kociego Faraona (Mag, legenda Pustyni): modele 3D z ikon Pawła**\n\nTrzeci set z arkusza `pustynia_legendy.jpg` (rząd 3). Ikon nie generowałem od nowa.\n\n- **Nakrycie Faraona w Pasy:** złoto-turkusowe pasy na hełmie i klapach, na czole złoty koci emblemat z turkusowymi oczami. Twarz kota zostaje odsłonięta. W drugiej rundzie powiększyłem emblemat.\n- **Szata ze Złotym Kołnierzem:** biała szata ze złotymi lamówkami, szeroki kołnierz z turkusowym pasem i pięcioma klejnotami (w drugiej rundzie poszerzony i dociśnięty do tułowia), z tyłu biała peleryna.\n- **Rękawice z Bransoletami Skarabeuszy, Pas ze Złotą Klamrą, buty:** złote bransolety ze skarabeuszem, złota tarcza-klamra z krótkim pasiastym fartuchem, turkusowe cholewy ze złotymi paskami i klejnotem. Na ikonie to „sandały”, ale wyglądają jak buty do kolana, więc tak je zrobiłem.\n- **Berło Kociego Faraona:** złota kocia głowa w świecącym słońcu z 12 promieniami. Głowa berła wchodziła w głowę kota, więc berło ma własne pochylenie w łapie; teraz odstęp wynosi od +0,16 do +0,18 studa.\n- **Kontrola na 7 rasach:** w spoczynku bez kolizji, w ruchu najwięcej 0,23 studa przy hełmie (jak w innych legendach), peleryna z zapasem +0,06 do +0,08.\n\nCzego brakuje względem ikony: białych płacht materiału po bokach pasa (jest tylko pasiasty fartuch z przodu). Set nie jest jeszcze w grze; wdrożenie będzie po odpowiedzi na pytanie o poziomy przedmiotów (238).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T01:02:27+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Pustynia — sety, biżuteria i nowe Unique (propozycja).md",
+   "etykieta": "Sety Pustyni"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
