@@ -321,6 +321,7 @@ def walka(ids, luau, s, sid):
     from swiat.test_walki2.zbuduj import luau as lua
     luau(CHRON + KOD_START)
     skrypt(luau, "DaneWalki", "-- Wygenerowane: swiat/pustynia_potwory/do_gry/wdroz.py walka\nreturn " + lua(WP.modul(ids, strefy_mapy())) + "\n")
+    skrypt(luau, "EfektyPustyni", open(os.path.join(TU, "EfektyPustyni.luau"), encoding="utf-8").read())
     for n, r in (("WalkaSerwer.server", "Server"), ("WalkaKlient.client", "Client")):
         skrypt(luau, n.split(".")[0], open(os.path.join(TU, n + ".luau"), encoding="utf-8").read(), "Script",
                "x.RunContext = Enum.RunContext." + r)

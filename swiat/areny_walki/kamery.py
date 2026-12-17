@@ -75,7 +75,22 @@ ZAPASOWI = {
     "kokosowy_silacz": {"rola": "przeciwnik", "h": 7.2, "szer": 6.6, "gleb": 3.2, "przod": 2.0, "lezy": None},
     "pancernik_ruin": {"rola": "przeciwnik", "h": 4.5, "szer": 4.0, "gleb": 7.8, "przod": 4.1, "lezy": None},
     "waz_stu_lian": {"rola": "przeciwnik", "h": 17.5, "szer": 11.2, "gleb": 12.5, "przod": 6.0, "lezy": None},
+    # Pustynia (17.12.2026): PRAWDZIWE wymiary z rigów (swiat/pustynia_potwory, w studach; lezy = obwiednia ostatniej klatki
+    # klipu „upadek” jak _lezy). Potwory Pustyni nie mają jeszcze danych w swiat/test_walki2/dane (walki idą z kontenera
+    # PustyniaWalka), więc profil areny Pustyni bierze je stąd; gdy trafią do tabeli aktorów, mają pierwszeństwo.
+    "skarabeusz_kulacz": {"rola": "przeciwnik", "h": 4.16, "szer": 6.54, "gleb": 6.37, "przod": 3.64,
+                          "lezy": {"mn": [-4.17, -0.62, -6.71], "mx": [4.08, 4.31, 3.18]}},
+    "piaskowir": {"rola": "przeciwnik", "h": 7.17, "szer": 7.45, "gleb": 4.67, "przod": 2.19,
+                  "lezy": {"mn": [-4.24, -2.51, -4.79], "mx": [4.23, 2.70, 2.48]}},
+    "skorpion_cierniogon": {"rola": "przeciwnik", "h": 6.20, "szer": 7.85, "gleb": 7.36, "przod": 3.58,
+                            "lezy": {"mn": [-5.77, -0.74, -5.07], "mx": [3.84, 2.72, 4.18]}},
+    "kamienny_sfinks": {"rola": "przeciwnik", "h": 7.06, "szer": 4.38, "gleb": 11.99, "przod": 4.88,
+                        "lezy": {"mn": [-4.13, -0.17, -5.25], "mx": [3.83, 5.44, 7.33]}},
+    "straznik_klepsydry": {"rola": "przeciwnik", "h": 13.08, "szer": 12.46, "gleb": 4.89, "przod": 2.83,
+                           "lezy": {"mn": [-10.13, -0.72, -13.4], "mx": [7.98, 6.47, 3.97]}},
 }
+# potwory z wymiarami z rigów (nie szacunkowe) — profil i sprawdz.py nie oznaczają ich jako „szacunkowi”
+Z_RIGOW = {"skarabeusz_kulacz", "piaskowir", "skorpion_cierniogon", "kamienny_sfinks", "straznik_klepsydry"}
 
 
 def aktorzy_do_profilu(przeciwnicy=None, akt=None):
@@ -89,7 +104,7 @@ def aktorzy_do_profilu(przeciwnicy=None, akt=None):
         if k in akt:
             wynik[k] = akt[k]
         elif k in ZAPASOWI:
-            wynik[k] = dict(ZAPASOWI[k], zapas=True)
+            wynik[k] = dict(ZAPASOWI[k], zapas=k not in Z_RIGOW)
         else:
             raise KeyError("nieznany przeciwnik %r (ani w tabeli aktorów, ani w ZAPASOWI)" % k)
     return wynik

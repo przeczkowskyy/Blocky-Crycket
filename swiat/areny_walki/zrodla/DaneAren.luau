@@ -6,7 +6,7 @@ if not game:GetService("RunService"):IsStudio() then
 end
 
 return {
-	wersja = "2026-11-18",
+	wersja = "2026-12-17",
 	rPlacu = 22.0,
 	zrodla = {
 		LasPotwory = "las",
@@ -14,6 +14,8 @@ return {
 		BagnoPasGra = "bagno",
 		TestWalki2 = "proba",
 		DzunglaPasGra = "dzungla",
+		PustyniaPasGra = "pustynia",
+		PustyniaWalka = "pustynia",
 	},
 	areny = {
 		las = {
@@ -252,6 +254,79 @@ return {
 				},
 				Wodospad = {
 					{ 66.88, -60.22, 34.0 },
+				},
+			},
+		},
+		pustynia = {
+			nazwa = "Dziedziniec Słonecznego Zegara",
+			model = "Pustynia",
+			biom = "pustynia",
+			czesci = 1187,
+			yGruntu = -0.5,
+			scena = { -3000.0, 0.0, 4200.0 },
+			pudloSrodek = { -3000.0, 60.0, 4200.0 },
+			pudloRozmiar = { 500.0, 220.0, 500.0 },
+			nastroj = {
+				Density = 0.28,
+				Offset = 0.2,
+				Haze = 1.2,
+				Glare = 0.15,
+				Color = "F4DDBA",
+				Decay = "E3B07A",
+			},
+			detale = {
+				{
+					typ = "kurz",
+					r = { 24, 40 },
+					kolor = "F2D2A0",
+				},
+				{
+					typ = "pylki",
+					punkty = "Krysztaly",
+					kolor = "FFE07A",
+					tempo = 4,
+				},
+				{
+					typ = "ogniki",
+					n = 6,
+					r = { 30, 70 },
+					y = { 1.0, 6.0 },
+					kolor = "7FE3D6",
+					swiatla = 1,
+				},
+			},
+			kotwice = {
+				Krysztaly = {
+					{ 29.93, 2.09, 14.0 },
+					{ -29.93, 2.09, 14.0 },
+					{ 32.92, -2.3, 4.29 },
+					{ -32.92, -2.3, 4.29 },
+					{ -8.63, -61.4, 14.0 },
+					{ 8.63, -61.4, 14.0 },
+				},
+				Kulisy = {
+					{ 37.63, -5.29, 11.78 },
+					{ -37.63, -5.29, 11.78 },
+					{ 49.87, 10.6, 18.92 },
+					{ -45.94, 9.77, 18.06 },
+					{ 26.46, -1.39, 6.3 },
+					{ -26.46, -1.39, 6.3 },
+					{ 26.67, 4.22, 4.7 },
+					{ -26.67, 4.22, 4.7 },
+				},
+				Piramida = {
+					{ -0.0, -112.0, 44.5 },
+					{ -15.8, -74.34, 11.16 },
+					{ 15.8, -74.34, 11.16 },
+					{ -22.57, -62.02, 9.02 },
+					{ 22.57, -62.02, 8.2 },
+				},
+				Klepsydra = {
+					{ 0.0, 100.0, 36.3 },
+					{ 29.67, 91.3, 9.3 },
+					{ -33.52, 92.09, 8.84 },
+					{ 12.25, 87.14, 18.92 },
+					{ -13.59, 85.82, 17.2 },
 				},
 			},
 		},

@@ -10,18 +10,22 @@ stawia scenę na arenie biomu źródła walki. Bez kontenera `Workspace/ArenyWal
 ## Areny
 
 Trzy pierwsze (las, Bagno, plac) są przyjęte i stoją w Studio; czwarta (Dżungla, noc 17/18.11) stoi w Studio od
-18.11 ok. 02:00 i przeszła walki z prawdziwymi potworami pasa (rozdz. „Dżungla”).
+18.11 ok. 02:00 i przeszła walki z prawdziwymi potworami pasa (rozdz. „Dżungla”); piąta (Pustynia, 17.12.2026, rozdz.
+„Pustynia”) — propozycja do oceny Pawła.
 
 | Arena | Charakter | Z czego |
 |---|---|---|
 | **Polana Pod Koronami** (las, las-pas) | słoneczna polana w starym lesie: jasny ubity plac i nasłoneczniona trawa, za nimi ciemniejsze wnętrze lasu | olbrzymie pnie (Ø 7–9) z koronami wysoko nad polaną (dziura nieba nad placem), smugi światła między pniami, wielkie muchomory jako kulisy po bokach walczących, wysepki z paproci i grzybków, dwa rzędy drzew coraz ciemniejsze w głąb, korony nad polaną, dalekie sylwety i wzgórza w mgle |
 | **Pomost Nad Topielą** (Bagno) | okrągły pomost z desek nad ciemną wodą, mgła przy wodzie | kładka prowadzi do krzywej chatki na palach w środku tła (między walczącymi w planie ogólnym), dwie kolejne chatki i wieża z zieloną latarnią, korzeniaki, trzcina i pale z latarniami po bokach, kępy z grzybieniami, cypryśniki z brodą mchu i wierzby, sylwety cypryśników w mgle |
 | **Plac Ćwiczeń Pod Murem** (tablica prototypu) | piaszczysty krąg z kredowym pierścieniem pod murem miasteczka | manekiny, stojaki z drewnianą bronią, tarcze łucznicze i bele po bokach walczących; trybuna, namioty, chorągwie z girlandą; mur z bramą na osi tła i basztami, dachy domków za murem, twierdza na wzgórzu; od strony widowni jarmark i drzewa |
+| **Dziedziniec Słonecznego Zegara** (Pustynia) | plac z jasnego piaskowca z mozaiką zegara słonecznego przed Pastelową Piramidą, ciepła jasna mgiełka | posadzka jak Krąg Klepsydry mapy (pierścień lila, 12 znaków godzin, turkusowy krąg, złote słońce na jasnej lila), obręcz z bloków piaskowca z kremowymi czapkami; na osi tła piramida mapy (najniższy stopień w lila w cieniu), jasny trakt do niej między obeliskami z kryształami i aleją kotów-sfinksów w lila; kulisy: obeliski, posągi kotów, palmy, kaktusy, kryształy; ściana z mes-tortów i skał A–E (za walczącymi koral i lila), wydm-bez, palm i kaktusów; od widowni Wielka Klepsydra i namioty w paski; dalekie mesy, wydmy i piramidy, wysoki wał (34); kurz, złote iskry przy obeliskach, turkusowe ogniki |
 | **Dziedziniec Zarośniętej Świątyni** (Dżungla) | kamienny dziedziniec przed schodkową świątynią zarośniętą dżunglą, wilgotna zielona mgła, sklepienie liści | plac z płyt z fugami, złotym znakiem i plamami mchu; na osi tła między walczącymi czteropiętrowa świątynia ze schodami, ciemnym wejściem i świecącymi znakami, po jej bokach dwa posągi, z prawej wodospad ze skały do sadzawki; kulisy: posągi z lianami i świecącymi oczami, liście-parasole i świecące kwiaty; złamane i stojące kolumny, palmy i drzewa dżungli z lianami, sklepienie koron nad placem; spadające płatki, świetliki, mgiełka przy wodospadzie |
 
 Rodziny drzew, grzybów, skał, roślin Bagna i rekwizytów miasteczka są **importowane** z map (`swiat/biom_las`,
 `swiat/bagno_pas`, `swiat/krzywe_miasteczko`) — te same sylwetki i paleta co w biomach; własne są tylko rzeczy aren
-(`rekwizyty.py`). Dżungla bierze rośliny i paletę mapy Dżungli (`swiat/dzungla_pas/rosliny.py`,
+(`rekwizyty.py`). Pustynia bierze rośliny, skały, piramidę, obeliski, posągi kotów, kolumny, dzbany i namioty mapy
+Pustyni (`swiat/pustynia_pas/rosliny.py`, `struktury.py`, `miejsca.py`) i jej paletę Candy Sky (`kontekst.KOLORY_PUSTYNI`,
+klucze `pu_`). Dżungla bierze rośliny i paletę mapy Dżungli (`swiat/dzungla_pas/rosliny.py`,
 `kontekst.KOLORY_DZUNGLI`); posągi, świątynia, wodospad, kolumny i brama są w `rekwizyty.py`. Żadnych nazw ani wyglądu z innych gier, żadnych uploadów — klocki i wbudowane materiały.
 
 ## Warstwy scenografii (od placu na zewnątrz)
@@ -66,7 +70,7 @@ i Neonu (uwaga powyżej 12 % / 4 %). Wyniki ostatniego przebiegu: `sprawdz_wynik
 
 ## Budżet części
 
-**1200 na arenę** (twardy limit 1500); dziś las 1126, Bagno 1194, plac ćwiczeń 1108, Dżungla 1199. Uzasadnienie: w walce na ekranie
+**1200 na arenę** (twardy limit 1500); dziś las 1126, Bagno 1194, plac ćwiczeń 1108, Dżungla 1199, Pustynia 1187. Uzasadnienie: w walce na ekranie
 jest jedna arena (pozostałe stoją ≥ 800 studów dalej i telefon na niższej jakości ich nie rysuje), dwóch aktorów
 (do ok. 1100 brył Strażnika Gaju), efekty i interfejs. Mapy biomów mają 8–9 tys. części i chodzą na telefonie, a arena
 to ok. 1/8 tego. Wszystkie części: Anchored, bez CanCollide, CanQuery i CanTouch (poza fizyką i zapytaniami), dalej niż
@@ -75,7 +79,7 @@ ok. 3,4 tys. części u każdego gracza przez całą grę (rzędu kilku MB), z D
 
 ## Gdzie stoją i streaming
 
-`Workspace/ArenyWalki/{Las, Bagno, Proba, Dzungla}` w (−3000, 0, 1000 / 1800 / 2600 / 3400) — z dala od wszystkich map (najbliżej
+`Workspace/ArenyWalki/{Las, Bagno, Proba, Dzungla, Pustynia}` w (−3000, 0, 1000 / 1800 / 2600 / 3400 / 4200) — z dala od wszystkich map (najbliżej
 teleport krain i demo, > 2,5 tys. studów) i od siebie (800). Modele mają **`ModelStreamingMode = Persistent`**: przychodzą
 do klienta po dołączeniu i nie są wypychane, więc wejście w walkę nigdy nie pokazuje pustej areny, choć postać gracza
 stoi tysiące studów dalej (dziś serwery lasów co sekundę proszą o streaming starej areny — dla nowych aren nie trzeba).
@@ -88,7 +92,8 @@ doszła do klienta (pierwsze sekundy po dołączeniu), moduł zwraca „arena_ni
 `Sesja:wybierzArene()` woła `ArenyWalki.przygotuj({ zrodlo = nazwa kontenera, kontener, folder = scena lokalna })` w
 `pcall` przed chowaniem obcych, `cfSceny` = znacznik `Scena` areny albo `U.scena()`, pudło chowania obcych z areny, model
 areny wykluczony. Źródła: `TestWalki2` → plac ćwiczeń, `LasPotwory` i `LasPasGra` → las, `BagnoPasGra` → Bagno,
-`DzunglaPasGra` → Dżungla (gdy ten kontener powstanie i serwer walki go przyjmie, rozdz. „Dżungla”); atrybut
+`DzunglaPasGra` → Dżungla (gdy ten kontener powstanie i serwer walki go przyjmie, rozdz. „Dżungla”), `PustyniaWalka`
+(próbne walki Pustyni w Studio) i `PustyniaPasGra` (przyszły pakiet krainy) → Pustynia; atrybut
 `BiomAreny` kontenera źródła ma pierwszeństwo. Atrybuty klienta: `OstatniaArena`, `OstatniaArenaPowod`. Wyłączenie bez
 usuwania: atrybut `Wylaczone = true` na `Workspace/ArenyWalki`.
 
@@ -100,7 +105,9 @@ usuwania: atrybut `Wylaczone = true` na `Workspace/ArenyWalki`.
 - Detale (lokalne części w folderze sceny, ≤ ok. 40 instancji, ruch `BulkMoveTo`, położenia z czystych funkcji
   `LogikaAren`): las — spadające liście i pyłki w smugach światła; Bagno — 9 błędnych ogników (3 ze światłem) i bąbelki;
   plac — łopot chorągwi i girlandy (lokalna zmiana CFrame części areny, przywracana), kurz, trzy ptaki wysoko;
-  Dżungla — 16 płatków kwiatów (róż, żółć, czerwień, biel), 10 świetlików (2 ze światłem), mgiełka przy wodospadzie.
+  Dżungla — 16 płatków kwiatów (róż, żółć, czerwień, biel), 10 świetlików (2 ze światłem), mgiełka przy wodospadzie;
+  Pustynia — unoszący się kurz za walczącymi, złote iskry przy obeliskach i kryształach (6 źródeł), 6 turkusowych ogników
+  (1 ze światłem).
 - Sprzątanie: `uchwyt:zakoncz()` z listy sprzątania sesji (ZAMKNIJ, POMIŃ, reset postaci, błąd) i sam, gdy zniknie scena.
 
 ## Przepis na kolejną arenę (Dżungla i dalej)
@@ -125,7 +132,7 @@ Kod odtwarzacza i modułu się nie zmienia.
 | `podglad.py`, `render_blender.py` | podglądy z kamer walki (Pillow szybko albo Blender z mgłą) → `<arena>/podglad/` |
 | `geom.py` | geometria części, przejście scena ↔ świat |
 | `zrodla/ArenyWalki.luau`, `LogikaAren.luau`, `DaneAren.luau` | moduły klienta (Workspace/ArenyWalki/Moduly) |
-| `zbuduj.py` | budowa w Studio (`--sucho`, `--tylko`, `--moduly`, `--usun`) |
+| `zbuduj.py` | budowa w Studio (`--sucho`, `--tylko`, `--moduly`, `--usun`); `--tylko` nie rusza modeli innych aren (od 17.12 także ich atrybutu `LiczbaCzesci`) |
 | `testy/test_aren.py` | testy bez Studio (logika interpreterem luau_mini, dane, areny, wywołania w odtwarzaczu) |
 | `testy/zrzuty_aren_play.py`, `klatki_wyniki.json` | Play: walki z każdego źródła, zrzuty każdego ujęcia → `<arena>/klatki/`, `--klatka` czas klatki (też na starej arenie) |
 
@@ -231,3 +238,39 @@ i czytelny, Gębokwiat odcina się od kamienia. Czas klatki (walka ×1, Studio n
 3. `... zrzuty_aren_play.py --bez-walk --klatka` — czas klatki w walce ×1 (stara arena, plac, las, Bagno, Dżungla),
    ok. 4 min.
 4. Stare próby: `python -B swiat/test_walki2/testy/test_walki_play.py --szybko`, `test_poprawek_play.py`, ok. 10 min.
+
+## Pustynia — część A (17.12.2026)
+
+**Dziedziniec Słonecznego Zegara.** Walka toczy się na placu z jasnego piaskowca z mozaiką tarczy zegara słonecznego
+przed Pastelową Piramidą. Jasny trakt prowadzi wzrok od placu między obeliskami z kryształami i aleją kotów-sfinksów do
+schodów piramidy na osi tła; po bokach walczących stoją obeliski, posągi kotów, palmy i kaktusy oazy, od widowni Wielka
+Klepsydra i namioty w paski. W walce unosi się kurz, przy obeliskach skrzą się złote iskry, krążą turkusowe ogniki.
+
+- **Plan** (`plan.py`, wpis `pustynia`): model `Pustynia` w (−3000, 0, 4200), źródła `PustyniaPasGra` i `PustyniaWalka`,
+  biom `pustynia`, ziarno 5711. Plac w nowym stylu `zegar` (`generuj.Budowa.plac`): krem na obrzeżu, pierścień lila,
+  pole z jasnego piaskowca (F8D79C) z 12 znakami godzin, turkusowy pierścień, środek w jasnej lila ze złotym słońcem
+  i 8 promieniami — pięć poziomów co 0,02, wierzch 0,118. Obręcz `piaskowiec_obreczy` z przerwą na osi tła (trakt).
+- **Rodziny mapy Pustyni (tylko import):** `palma_pustyni`, `kaktus_kolumnowy`, `kaktus_kulka`, `opuncja`,
+  `krzaczek_pustyni`, `kwiatki_pustyni`, `kamyki_pustyni`, `glaz_pustyni`, `krysztal_pustyni`, `wydma_beza`, `skala_tort`,
+  `kolumna_pustyni` / `kolumna_lezaca`, `dzban`, `namiot_pustyni` (`swiat/pustynia_pas/rosliny.py`, `miejsca.py`).
+  Opakowania w `rekwizyty.py`: `piramida_areny` (struktury.piramida_candy, najniższy stopień w `pustynia_lila_cien`),
+  `posag_sfinksa` (miejsca.posag_kota frontem ku placowi, kolor kamienia), `obelisk_pustyni`, `skala_pustyni` (mesa-tort
+  i skały A–E z `struktury.py`). Własne: `klepsydra_areny` (Wielka Klepsydra w wersji tła), `piaskowiec_obreczy`,
+  dalekie `mesa_daleka` i `piramida_daleka`, punkt `trakt` (płaski pas gruntu w `generuj.Budowa.trakt`).
+- **Tło za walczącymi:** piramida z najniższym stopniem w lila w cieniu, aleja kotów w lila, skały w łukach tła tylko
+  w koralu i lila (bez ochry w tonie potworów). Cała paleta Candy Pustyni ma L* 70–96, a potwory 43–58 — tło jest więc
+  jaśniejsze od potworów (ciemne na jasnym), nie ciemniejsze jak w lesie i Bagnie; `sprawdz.py` daje tło L* 82–84 i
+  uwagę „jasne 25–37 %” (próg 12 % ustawiony dla zielonych aren; jasne to głównie posadzka pod stopami).
+- **Kamery:** potwory Pustyni nie mają danych w `swiat/test_walki2/dane`, więc ich wymiary z rigów (wysokość, szerokość,
+  głębokość, przód, obwiednia leżenia) stoją w `kamery.ZAPASOWI` i są oznaczone `kamery.Z_RIGOW` (profil nie nazywa ich
+  „szacunkowymi”). Własny `pustynia/profil_kamer.json`: 74 400 położeń, kamery do r 77,1 i wys. 21,2 (wyznacza je
+  Strażnik Klepsydry, 13,1 wys.). Zmiana `kamery.py` zmieniła odcisk dwóch pozostałych profili — przeliczone, tablice
+  identyczne jak w repo.
+- **Horyzont:** bez drzew i koron najwyższe kamery Strażnika widziały niebo nad wałem 24 → wał Pustyni ma 34 wys.
+- **Kontrola:** 1187 / 1200 części, 0 naruszeń wolnej przestrzeni, horyzont domknięty do ≥ 2° z 27 kamer.
+  Las, Bagno, plac i Dżungla bez zmian (pliki `czesci.json` / `znaczniki.json` nietknięte).
+- **Podglądy** (Blender): `pustynia/podglad/` — `szeroki_przod`, `szeroki_tyl`, `objazd_1..4`, `gora`, `pocztowka`.
+- **Poprawki po obejrzeniu podglądów:** cały środek zegara turkusowy (za dużo turkusu) → turkusowy pierścień i środek
+  w jasnej lila; kremowe pole i środek świeciły za postaciami (L* 96) → pole z jasnego piaskowca, środek lila; wał
+  24 → 34 (horyzont); skały za walczącymi bez ochry.
+

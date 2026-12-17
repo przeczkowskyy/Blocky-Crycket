@@ -323,6 +323,109 @@ ARENY = {
             {"typ": "pylki", "punkty": "Wodospad", "kolor": "E8FBFF", "tempo": 6},
         ],
     },
+    # ------------------------------------------------------------------------------------------------ PUSTYNIA
+    # Dziedziniec słonecznego zegara przed Pastelową Piramidą (17.12.2026): plac z jasnego piaskowca z mozaiką tarczy
+    # zegara słonecznego (jak posadzka Kręgu Klepsydry na mapie), obręcz z niskich bloków piaskowca; jasny trakt prowadzi
+    # wzrok między posągami kotów-sfinksów i obeliskami do piramidy na osi tła; po bokach walczących obeliski z kryształami,
+    # posągi kotów, palmy i kaktusy oazy; ściana z mes-tortów, wydm-bez i palm, od widowni Wielka Klepsydra i namioty
+    # w paski; dalekie mesy, wydmy i piramidy w ciepłej mgle. Wszystko z rodzin mapy Pustyni (Candy Sky, paleta pu_).
+    # Tło za walczącymi: najniższy stopień piramidy i posągi alei w lila w cieniu, mesy w różu i lila — inny ton niż
+    # piaskowo-brązowe potwory. Walki: PustyniaWalka (próbne walki w Studio) i PustyniaPasGra (przyszły pakiet krainy).
+    "pustynia": {
+        "nazwa": "Dziedziniec Słonecznego Zegara",
+        "model": "Pustynia",
+        "biom": "pustynia",
+        "zrodla": ["PustyniaPasGra", "PustyniaWalka"],
+        "O": (-3000.0, 0.0, 4200.0),
+        "ziarno": 5711,
+        # potwory Pustyni (klucze swiat/pustynia_potwory; wymiary z rigów w kamery.ZAPASOWI, bo nie ma ich w test_walki2/dane)
+        "przeciwnicy": ["skarabeusz_kulacz", "piaskowir", "skorpion_cierniogon", "kamienny_sfinks", "straznik_klepsydry"],
+        "grunt": {"y": -0.5, "kolor": "pu_piasek_cien", "mat": "SmoothPlastic",
+                  "laty": [{"r": 44.0, "kolor": "pu_piasek_ciemny", "mat": "SmoothPlastic"}],
+                  "plamy": {"n": 12, "r": (54, 190), "rozmiar": (8, 22), "kolory": ["pu_piasek", "pu_rozowy_piasek", "pu_piasek_ciemny"]}},
+        "plac": {"styl": "zegar", "kolory": ["pu_kafel_krem", "pu_herbatnik_jasny", "pu_ochra_ciemna"]},
+        "obrecz": {"rodzina": "piaskowiec_obreczy", "r": 23.7, "n": 22, "k": (0.85, 1.05), "przerwy": [(262, 278)]},
+        "warstwy": [
+            # bliskie: niskie kaktusy, kryształy, głazy, dzbany i leżące kolumny w kępach (tło i widownia)
+            {"grupa": "Bliskie", "rodzina": "kaktus_kulka", "luki": [(200, 250), (290, 340)], "r": (30, 50), "n": 4, "k": (0.8, 1.1),
+             "min_odstep": 8.0},
+            {"grupa": "Bliskie", "rodzina": "opuncja", "luki": [(205, 250), (290, 335)], "r": (34, 54), "n": 3, "k": (0.9, 1.1), "dosun": True,
+             "min_odstep": 10.0},
+            {"grupa": "Bliskie", "rodzina": "krysztal_pustyni", "luki": [(205, 248), (292, 335)], "r": (30, 48), "n": 3, "k": (0.8, 1.05),
+             "min_odstep": 10.0},
+            {"grupa": "Bliskie", "rodzina": "glaz_pustyni", "luki": [(190, 350)], "r": (32, 56), "n": 3, "k": (0.8, 1.1), "min_odstep": 10.0},
+            {"grupa": "Bliskie", "rodzina": "kolumna_lezaca", "luki": [(210, 250), (290, 330)], "r": (40, 56), "n": 2, "k": (0.9, 1.1),
+             "dosun": True, "min_odstep": 14.0},
+            {"grupa": "Bliskie", "rodzina": "dzban", "luki": [(200, 250), (290, 340)], "r": (28, 44), "n": 3, "k": (0.9, 1.2)},
+            {"grupa": "Bliskie", "rodzina": "krzaczek_pustyni", "luki": [(0, 360)], "r": (26, 62), "n": 5, "k": (0.9, 1.3)},
+            {"grupa": "Bliskie", "rodzina": "kwiatki_pustyni", "luki": [(0, 360)], "r": (26, 66), "n": 6, "k": (0.9, 1.2)},
+            {"grupa": "Bliskie", "rodzina": "kamyki_pustyni", "luki": [(0, 360)], "r": (25, 60), "n": 3, "k": (0.9, 1.3)},
+            {"grupa": "Bliskie", "rodzina": "kaktus_kulka", "luki": [(30, 150)], "r": (40, 86), "n": 2, "k": (0.9, 1.2), "min_odstep": 12.0},
+            {"grupa": "Bliskie", "rodzina": "opuncja", "luki": [(30, 150)], "r": (44, 88), "n": 2, "k": (1.0, 1.2), "dosun": True,
+             "min_odstep": 14.0},
+            # ściana Pustyni z rodzin mapy: wydmy-bezy przed skałami, mesy-torty i skały A–E (front ku placowi), palmy,
+            # kaktusy kolumnowe; wolny łuk 250–290° — nic nie zasłania piramidy na osi tła
+            {"grupa": "Sciana", "rodzina": "wydma_beza", "luki": [(292, 248)], "r": (62, 100), "n": 9, "k": (0.8, 1.25), "dosun": True,
+             "min_odstep": 16.0},
+            # skały za walczącymi (łuki tła 205–248° i 292–335°) w koralu i lila — bez ochry w tonie piaskowych potworów
+            {"grupa": "Sciana", "rodzina": "skala_pustyni", "warianty": ["mesa", "butte", "hoodoo", "rozlupana", "nawis"],
+             "luki": [(205, 248), (292, 335)], "r": (74, 108), "n": 5, "k": (0.9, 1.2), "dosun": True, "twarza": True, "min_odstep": 20.0,
+             "kolory": ["pu_koral", "pu_lila", "pustynia_lila_cien"]},
+            {"grupa": "Sciana", "rodzina": "skala_pustyni", "warianty": ["mesa", "butte", "hoodoo", "rozlupana", "nawis"],
+             "luki": [(335, 205)], "r": (74, 108), "n": 6, "k": (0.9, 1.2), "dosun": True, "twarza": True, "min_odstep": 20.0},
+            {"grupa": "Sciana", "rodzina": "palma_pustyni", "luki": [(290, 250)], "r": (62, 100), "n": 7, "k": (0.95, 1.25), "dosun": True,
+             "min_odstep": 11.0},
+            {"grupa": "Sciana", "rodzina": "kaktus_kolumnowy", "luki": [(290, 250)], "r": (58, 96), "n": 5, "k": (1.0, 1.3), "dosun": True,
+             "min_odstep": 12.0},
+            {"grupa": "Sciana", "rodzina": "skala_pustyni", "warianty": ["mesa", "butte", "rozlupana", "hoodoo"], "luki": [(0, 360)],
+             "r": (114, 132), "n": 6, "k": (1.25, 1.6), "dosun": True, "twarza": True, "min_odstep": 26.0, "t": 0.3},
+        ],
+        "punkty": [
+            # kulisy boczne (±X): obeliski z kryształami, posągi kotów-sfinksów, palmy i kaktusy oazy tuż za walczącymi
+            {"grupa": "Krysztaly", "rodzina": "obelisk_pustyni", "kat": 4, "r": 30, "k": 1.0, "ry": 45},
+            {"grupa": "Krysztaly", "rodzina": "obelisk_pustyni", "kat": 176, "r": 30, "k": 1.0, "ry": 45},
+            {"grupa": "Kulisy", "rodzina": "posag_sfinksa", "kat": 352, "r": 38, "k": 0.95},
+            {"grupa": "Kulisy", "rodzina": "posag_sfinksa", "kat": 188, "r": 38, "k": 0.95},
+            {"grupa": "Kulisy", "rodzina": "palma_pustyni", "kat": 12, "r": 44, "k": 1.1, "ry": 200},
+            {"grupa": "Kulisy", "rodzina": "palma_pustyni", "kat": 168, "r": 44, "k": 1.05, "ry": 330},
+            {"grupa": "Kulisy", "rodzina": "kaktus_kolumnowy", "kat": 357, "r": 26.5, "k": 0.9, "ry": 20},
+            {"grupa": "Kulisy", "rodzina": "kaktus_kolumnowy", "kat": 183, "r": 26.5, "k": 0.9, "ry": 160},
+            {"grupa": "Kulisy", "rodzina": "opuncja", "kat": 9, "r": 27, "k": 1.0, "ry": 70},
+            {"grupa": "Kulisy", "rodzina": "opuncja", "kat": 171, "r": 27, "k": 1.0, "ry": 110},
+            {"grupa": "Krysztaly", "rodzina": "krysztal_pustyni", "kat": 356, "r": 33, "k": 1.1},
+            {"grupa": "Krysztaly", "rodzina": "krysztal_pustyni", "kat": 184, "r": 33, "k": 1.1},
+            # tło: trakt z placu do piramidy na osi, para obelisków i aleja posągów w lila w cieniu, kolumny
+            {"grupa": "Piramida", "rodzina": "piramida_areny", "kat": 270, "r": 112, "k": 1.0},
+            {"grupa": "Piramida", "rodzina": "trakt", "kat": 270, "r_od": 22.9, "r_do": 88.0, "szer": 6.0},
+            {"grupa": "Krysztaly", "rodzina": "obelisk_pustyni", "kat": 262, "r": 62, "k": 1.0, "ry": 45},
+            {"grupa": "Krysztaly", "rodzina": "obelisk_pustyni", "kat": 278, "r": 62, "k": 1.0, "ry": 45},
+            {"grupa": "Piramida", "rodzina": "posag_sfinksa", "kat": 258, "r": 76, "k": 0.9, "kolor": "pu_lila"},
+            {"grupa": "Piramida", "rodzina": "posag_sfinksa", "kat": 282, "r": 76, "k": 0.9, "kolor": "pu_lila"},
+            {"grupa": "Piramida", "rodzina": "kolumna_pustyni", "kat": 250, "r": 66, "k": 1.1},
+            {"grupa": "Piramida", "rodzina": "kolumna_pustyni", "kat": 290, "r": 66, "k": 1.0},
+            # od strony widowni: Wielka Klepsydra na osi (znak tła w ujęciu z drugiej strony), namioty w paski, palmy
+            {"grupa": "Klepsydra", "rodzina": "klepsydra_areny", "kat": 90, "r": 100, "k": 1.0},
+            {"grupa": "Klepsydra", "rodzina": "namiot_pustyni", "kat": 72, "r": 96, "k": 1.0},
+            {"grupa": "Klepsydra", "rodzina": "namiot_pustyni", "kat": 110, "r": 98, "k": 0.95, "kolory": ["pu_turkus", "pu_biel"]},
+            {"grupa": "Klepsydra", "rodzina": "palma_pustyni", "kat": 82, "r": 88, "k": 1.1},
+            {"grupa": "Klepsydra", "rodzina": "palma_pustyni", "kat": 99, "r": 86, "k": 1.0},
+        ],
+        "sylwety": [
+            {"rodzina": "mesa_daleka", "r": (134, 160), "krok_kata": 16.0, "k": (0.9, 1.3), "kolor": "pustynia_sylweta_1"},
+            {"rodzina": "wzgorze", "r": (168, 196), "krok_kata": 18.0, "szer": (70, 110), "wys": (18, 30), "kolor": "arena_wzgorze_pustynia"},
+            {"rodzina": "piramida_daleka", "r": (186, 200), "krok_kata": 32.0, "k": (0.9, 1.2), "kolor": "pustynia_sylweta_2",
+             "luki": [(200, 340)]},
+            {"rodzina": "mesa_daleka", "r": (202, 222), "krok_kata": 20.0, "k": (1.3, 1.8), "kolor": "pustynia_sylweta_3"},
+            # wał wyższy niż w innych arenach (34): bez drzew i koron najwyższa kamera (Strażnik, wys. 21) widzi nad nim niebo
+            {"rodzina": "wal", "r": 232.0, "wys": 34.0, "kolor": "arena_mgla_pustynia", "n": 24},
+        ],
+        "nastroj": {"Density": 0.28, "Offset": 0.2, "Haze": 1.2, "Glare": 0.15, "Color": "F4DDBA", "Decay": "E3B07A"},
+        "detale": [
+            {"typ": "kurz", "r": [24, 40], "kolor": "F2D2A0"},
+            {"typ": "pylki", "punkty": "Krysztaly", "kolor": "FFE07A", "tempo": 4},
+            {"typ": "ogniki", "n": 6, "r": [30, 70], "y": [1.0, 6.0], "kolor": "7FE3D6", "swiatla": 1},
+        ],
+    },
 }
 
 # źródło walki (nazwa kontenera) → arena; kontener może też mieć atrybut BiomAreny (np. "dzungla") — ma pierwszeństwo

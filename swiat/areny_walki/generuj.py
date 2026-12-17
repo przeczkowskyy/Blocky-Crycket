@@ -133,10 +133,40 @@ RODZINY = {
     "namiot": (lambda b, s, r, p, k, ry, o: R.namiot(s, r, p, ry, tuple(o.get("kolory", ("dach_karczma", "biel")))),
                lambda k: 12.0, lambda k: 5.0),
     "choragiew": (lambda b, s, r, p, k, ry, o: _choragiew(s, p, o, ry), lambda k: 15.0, lambda k: 4.0),
+    # pustynia: rodziny mapy Pustyni (swiat/pustynia_pas: rosliny.py, struktury.py, miejsca.py — tylko import, paleta pu_)
+    "palma_pustyni": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.palma(s, r, p, k, ry, o.get("f", 1.0)), lambda k: 17.2 * k,
+                      lambda k: 7.2 * k),
+    "kaktus_kolumnowy": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.kaktus_kolumnowy(s, r, p, k, ry, o.get("f", 1.0)), lambda k: 7.0 * k,
+                         lambda k: 2.6 * k),
+    "kaktus_kulka": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.kaktus_kulka(s, r, p, k), lambda k: 2.4 * k, lambda k: 2.1 * k),
+    "opuncja": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.opuncja(s, r, p, k, ry), lambda k: 4.7 * k, lambda k: 2.5 * k),
+    "krzaczek_pustyni": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.krzaczek(s, r, p, k), lambda k: 1.3 * k, lambda k: 1.1 * k),
+    "kwiatki_pustyni": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.kwiatki(s, r, p, k=k), lambda k: 0.9 * k, lambda k: 0.8 * k),
+    "kamyki_pustyni": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.kamyki(s, r, p, 3, k), lambda k: 0.6 * k, lambda k: 1.0 * k),
+    "glaz_pustyni": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.glaz_okragly(s, r, p, k), lambda k: 2.6 * k, lambda k: 2.4 * k),
+    "krysztal_pustyni": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.krysztal_soli(s, r, p, k, neon=True), lambda k: 3.9 * k,
+                         lambda k: 1.9 * k),
+    "wydma_beza": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.beza(s, r, p, 8.0 * k, kolor=o.get("kolor", "pu_piasek_cien"),
+                                                                  f=o.get("f", 1.0)), lambda k: 7.0 * k, lambda k: 10.1 * k),
+    "skala_pustyni": (lambda b, s, r, p, k, ry, o: R.skala_pustyni(s, r, p, k, ry, o["wariant"], o.get("t", 0.0),
+                                                                         o.get("kolory")), None, None),
+    "skala_tort": (lambda b, s, r, p, k, ry, o: R.ros_pustyni.skala_tort(s, r, p, k, ry), lambda k: 5.3 * k, lambda k: 3.0 * k),
+    "kolumna_pustyni": (lambda b, s, r, p, k, ry, o: R.mie_pustyni.kolumna(s, r, p, k, True), lambda k: 8.2 * k, lambda k: 1.4 * k),
+    "kolumna_lezaca": (lambda b, s, r, p, k, ry, o: R.mie_pustyni.kolumna(s, r, p, k, False), lambda k: 2.6 * k, lambda k: 3.4 * k),
+    "dzban": (lambda b, s, r, p, k, ry, o: R.mie_pustyni.urna(s, r, p, k), lambda k: 2.2 * k, lambda k: 0.9 * k),
+    "obelisk_pustyni": (lambda b, s, r, p, k, ry, o: R.obelisk_pustyni(s, r, p, k, ry, o.get("krysztal", True)), lambda k: 14.0 * k,
+                        lambda k: 2.2 * k),
+    "posag_sfinksa": (lambda b, s, r, p, k, ry, o: R.posag_sfinksa(s, r, p, k, ry, o.get("kolor", "pu_ochra_jasna")),
+                      lambda k: 12.4 * k, lambda k: 2.3 * k),
+    "piramida_areny": (lambda b, s, r, p, k, ry, o: R.piramida_areny(s, r, p, k, ry), lambda k: 44.5 * k, lambda k: 25.5 * k),
+    "klepsydra_areny": (lambda b, s, r, p, k, ry, o: R.klepsydra_areny(s, r, p, k, ry), lambda k: 36.3 * k, lambda k: 8.6 * k),
+    "namiot_pustyni": (lambda b, s, r, p, k, ry, o: R.mie_pustyni.namiot(s, r, p, k, ry, tuple(o.get("kolory", ("pu_czerwien", "pu_biel")))),
+                       lambda k: 9.3 * k, lambda k: 4.8 * k),
 }
 
 TWARZA = ("chata_na_palach", "trybuna", "namiot", "domek_tla", "manekin", "stojak_broni", "tarcza_lucznicza", "brama_miejska", "stragan",
-          "posag_dzungli", "swiatynia", "wodospad", "brama_ruin")
+          "posag_dzungli", "swiatynia", "wodospad", "brama_ruin",
+          "posag_sfinksa", "piramida_areny", "klepsydra_areny", "namiot_pustyni", "skala_pustyni")
 DACHY = ["dach_karczma", "dach_dom_ceglasty", "dach_twierdza", "dach_sklep", "dach_wylegarnia", "dach_stajnia", "dach_dom_lupek"]
 SCIANY = ["tynk_krem", "tynk_brzoskwinia", "tynk_mieta", "tynk_lawenda", "tynk_blekit"]
 WYS_DRZEW = {"dab": (21.0, 7.0), "okraglak": (15.0, 5.3), "sosna": (19.0, 5.0), "smukly": (23.0, 3.6), "swierk": (21.0, 4.8),
@@ -213,6 +243,9 @@ class Budowa:
             h, p = h * k, p * k
         elif rodzina == "domek_tla":
             h, p = o["wys"] * 1.62 + 3.0, max(o["szer"], o["gl"]) / 2.0 + 1.5
+        elif rodzina == "skala_pustyni":
+            h, p = R.WYS_SKAL[o["wariant"]]
+            h, p = h * k, p * k
         else:
             h, p = fh(k), fp(k)
         h += _y(self) if rodzina in ("korzeniak", "drzewo_bagna") else 0.0
@@ -307,6 +340,26 @@ class Budowa:
                     rr = self.rnd.uniform(15.5, 19.0)
                     s.walec("Dziedziniec mech", (rr * math.cos(a), 0.085, rr * math.sin(a)), self.rnd.uniform(1.2, 2.4), 0.04,
                             "dzungla_mech", "Grass", os="y")
+            elif styl == "zegar":
+                # posadzka zegara słonecznego (jak Krąg Klepsydry mapy Pustyni, miejsca.krag_klepsydry, w skali r 27 → 22):
+                # piaskowiec, pierścień lila, pole (k1) z 12 znakami godzin (co trzeci różowy), turkusowy pierścień,
+                # środek w jasnej lila (złoto czyta się na niej lepiej niż na kremie, a krem świecił za postaciami) i złote
+                # słońce z 8 promieniami. Krążki lekko obrócone wokół pionu jak na mapie; pięć poziomów co 0,02 (różne
+                # kolory na płaszczyznach ≥ 0,02 od siebie), najwyższy wierzch 0,118 (≤ GRUNT_Y).
+                dol = y - 0.4
+                s.walec("Posadzka", (0, dol / 2.0, 0), Rp, -dol, k0, os="y", rot=(0, 13, 0))
+                s.walec("Posadzka obrys", (0, (dol + y + 0.32) / 2.0, 0), Rp + 0.55, (y + 0.32) - dol, k2, os="y", rot=(0, 13, 0))
+                s.walec("Posadzka pierścień", (0, 0.018, 0), Rp - 1.2, 0.04, "pu_lila", os="y", rot=(0, 13, 0))
+                s.walec("Posadzka pole", (0, 0.038, 0), Rp - 2.6, 0.04, k1, os="y", rot=(0, 13, 0))
+                s.walec("Posadzka krąg", (0, 0.058, 0), 9.6, 0.04, "pu_turkus_jasny", os="y", rot=(0, 13, 0))
+                for i in range(12):
+                    with s.uklad(obrot=(0, 30 * i + 15, 0)):
+                        s.blok("Znak godziny", (14.0, 0.058, 0.0), (4.6, 0.04, 1.4 if i % 3 else 2.0), "pu_turkus" if i % 3 else "pu_rozowy")
+                s.walec("Posadzka środek", (0, 0.078, 0), 8.3, 0.04, "pu_lila_jasna", os="y", rot=(0, 13, 0))
+                s.walec("Posadzka słońce", (0, 0.098, 0), 2.6, 0.04, "pu_zloto", os="y", rot=(0, 13, 0))
+                for i in range(8):
+                    with s.uklad(obrot=(0, 45 * i, 0)):
+                        s.blok("Promień słońca", (5.0, 0.098, 0.0), (5.0 if i % 2 else 6.0, 0.04, 0.7), "pu_zloto")
             elif styl == "pomost":
                 s.walec("Pomost", (0, -0.25, 0), Rp, 0.5, k0, "WoodPlanks", os="y")
                 s.walec("Pomost spód", (0, -1.45, 0), Rp - 0.4, 1.9, k1, "Wood", os="y")
@@ -345,6 +398,18 @@ class Budowa:
                     if self.narusza(n0):
                         del s.czesci[n0:]
                         self.stat["pominiete"]["kamien_obreczy"] = self.stat["pominiete"].get("kamien_obreczy", 0) + 1
+        elif o["rodzina"] == "piaskowiec_obreczy":
+            for kat in katy:
+                if wolny(kat):
+                    a = math.radians(kat)
+                    rr = r0 + rnd.uniform(-0.1, 0.3)
+                    n0 = len(s.czesci)
+                    with s.grupa("Obrecz"):
+                        R.piaskowiec_obreczy(s, rnd, (rr * math.cos(a), A["grunt"]["y"] + 0.1, rr * math.sin(a)), rnd.uniform(*o["k"]),
+                                             -kat + 90 + rnd.uniform(-4, 4))
+                    if self.narusza(n0):
+                        del s.czesci[n0:]
+                        self.stat["pominiete"]["piaskowiec_obreczy"] = self.stat["pominiete"].get("piaskowiec_obreczy", 0) + 1
         elif o["rodzina"] in ("pal_obreczy", "barierka"):
             pkt = [(kat, r0 * math.cos(math.radians(kat)), r0 * math.sin(math.radians(kat))) for kat in katy]
             for i, (kat, x, z) in enumerate(pkt):
@@ -389,6 +454,9 @@ class Budowa:
                     o["f"] = rnd.uniform(*w["cien"])
                 if "kwiat" in w:
                     o["kwiat"] = w["kwiat"]
+                for kl in ("t", "kolor", "kolory"):
+                    if kl in w:
+                        o[kl] = w[kl]
                 if w["rodzina"] == "domek_tla":
                     o.update(szer=rnd.uniform(9.0, 13.0), gl=rnd.uniform(7.0, 9.5), wys=rnd.uniform(7.5, 10.5), dach=rnd.choice(DACHY),
                              sciana=rnd.choice(SCIANY), okna=rnd.choice((1, 2, 2)))
@@ -410,6 +478,9 @@ class Budowa:
                 continue
             if rod == "mur_luk":
                 self.mur_luk(pk)
+                continue
+            if rod == "trakt":
+                self.trakt(pk)
                 continue
             twarza = rod in TWARZA
             ry = pk.get("ry", None if rod not in ("olbrzym", "promien_swiatla") else 0.0)
@@ -443,6 +514,23 @@ class Budowa:
                 for zn in (-1, 1):
                     s.walec("Kładka pal", (zn * 2.1, -1.2, zz), 0.32, 2.2, "bagno_kora", "Wood", os="y")
         self.zajete.append((sr * math.cos(a), sr * math.sin(a), 2.5, pk["grupa"]))
+
+    def trakt(self, pk):
+        """Płaski trakt (grunt) z placu ku znakowi tła: jasny pas z ciemniejszym obrzeżem i poprzecznymi kafelkami —
+        prowadzi wzrok (jak Karawanowy Trakt mapy Pustyni). Wierzch poniżej płyty placu, więc nie łamie wolnej przestrzeni."""
+        s = self.s
+        a = math.radians(pk["kat"])
+        r0, r1 = pk["r_od"], pk["r_do"]
+        dl, sr = r1 - r0, (r0 + r1) / 2.0
+        szer = pk.get("szer", 6.0)
+        y = _y(self)
+        with s.grupa(pk["grupa"]), s.cechy(cien=False), s.uklad(pos=(sr * math.cos(a), 0, sr * math.sin(a)), obrot=(0, 90.0 - pk["kat"], 0)):
+            s.blok("Trakt obrzeże", (0, y + 0.1, 0), (szer + 1.6, 0.04, dl), pk.get("obrzeze", "pu_trakt_cien"))
+            s.blok("Trakt", (0, y + 0.125, 0), (szer, 0.04, dl), pk.get("kolor", "pu_trakt"))
+            for i in range(int(dl / pk.get("krok", 9.0))):
+                zz = -dl / 2.0 + 4.5 + i * pk.get("krok", 9.0)
+                s.blok("Trakt romb", (0, y + 0.15, zz), (1.6, 0.04, 1.6), pk.get("kafel", "pu_ochra_jasna"), rot=(0, 45, 0))
+        self.zajete.append((sr * math.cos(a), sr * math.sin(a), 2.0, pk["grupa"]))
 
     def girlanda(self, pk):
         a1, a2 = math.radians(pk["kat1"]), math.radians(pk["kat2"])
@@ -544,6 +632,10 @@ class Budowa:
                         R.sylweta_cyprysu(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"])
                     elif rod == "dach_daleki":
                         R.dach_daleki(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), 90.0 - kat)
+                    elif rod == "mesa_daleka":
+                        R.mesa_daleka(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"])
+                    elif rod == "piramida_daleka":
+                        R.piramida_daleka(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"], 90.0 - kat + rnd.uniform(-20, 20))
                     else:
                         raise ValueError(rod)
 

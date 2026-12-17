@@ -32,6 +32,10 @@ from swiat.dzungla_pas import rosliny as ros_dzungli  # noqa: E402  (rośliny ma
 from swiat.dzungla_pas.kontekst import KOLORY_DZUNGLI  # noqa: E402
 from swiat.krzywe_miasteczko import zestaw  # noqa: E402
 from swiat.krzywe_miasteczko.paleta import cien  # noqa: E402
+from swiat.pustynia_pas import miejsca as mie_pustyni  # noqa: E402  (obelisk, posąg kota, kolumna, dzban, namiot — tylko import)
+from swiat.pustynia_pas import rosliny as ros_pustyni  # noqa: E402  (palmy, kaktusy, wydmy-bezy, mesy-torty — tylko import)
+from swiat.pustynia_pas import struktury as str_pustyni  # noqa: E402  (piramida Candy, mesy A–E — tylko import)
+from swiat.pustynia_pas.kontekst import KOLORY_PUSTYNI  # noqa: E402
 from swiat.krzywe_miasteczko.zestaw import lamana  # noqa: E402
 
 # paleta aren: paleta lasu (z miasteczkiem) + Bagno + kilka kolorów aren (tylko nowe klucze)
@@ -73,10 +77,20 @@ KOLORY_AREN = {
     "dzungla_sylweta_3": "8DB894",
     "arena_mgla_dzungla": "A8D3A4",
     "arena_wzgorze_dzungla": "4F8F5A",
+    # Pustynia (17.12.2026): kolory areny między paletą mapy (pu_*) a ciepłą mgłą nieba Pustyni (F7E2B8) — dalekie sylwety
+    # jaśnieją ku mgle; lila w cieniu (C9B3E6) i jej przygaszone tony za walczącymi (brązowe potwory nie giną na piaskowcu)
+    "pustynia_sylweta_1": "E2B9A6",   # bliższy rząd mes w mgle (koral w mgle)
+    "pustynia_sylweta_2": "E6CBC6",   # dalszy rząd (lila-koral w mgle)
+    "pustynia_sylweta_3": "F0D9C2",   # najdalsze wydmy
+    "pustynia_lila_cien": "B7A3D6",   # lila w głębokim cieniu (ściana za walczącymi)
+    "arena_mgla_pustynia": "F4DDBA",
+    "arena_wzgorze_pustynia": "EBC496",
 }
 PALETA = dict(PALETA_LASU)
 # + paleta mapy Dżungli (klucze dz_, swiat/dzungla_pas/kontekst.py) — rośliny areny Dżungli to rośliny mapy
-for _k, _v in list(KOLORY_BAGNA.items()) + list(KOLORY_AREN.items()) + list(KOLORY_DZUNGLI.items()):
+# + paleta Candy Sky mapy Pustyni (klucze pu_, swiat/pustynia_pas/kontekst.py) — arena Pustyni to kawałek tej samej krainy
+for _k, _v in (list(KOLORY_BAGNA.items()) + list(KOLORY_AREN.items()) + list(KOLORY_DZUNGLI.items())
+               + list(KOLORY_PUSTYNI.items())):
     assert _k not in PALETA, "klucz zderza się z istniejącym kluczem palety: " + _k
     PALETA[_k] = _v
 
@@ -827,3 +841,129 @@ def brama_ruin(s, rnd, pos, k=1.0, ry=0.0):
         s.blok("Brama odłamek", (zn * 8.6, 0.9, 2.4), (3.2, 1.8, 2.6), "dzungla_kamien_jasny", "Slate",
                rot=(rnd.uniform(-8, 8), rnd.uniform(10, 40), rnd.uniform(-6, 6)))
     return 17.6 * k, 9.0 * k
+
+
+# =========================================================================== PUSTYNIA — dziedziniec słonecznego zegara
+# Rodziny mapy Pustyni (swiat/pustynia_pas: rosliny.py, struktury.py, miejsca.py) są tylko importowane; tu są cienkie
+# opakowania (pozycja, obrót, front ku placowi) i rzeczy areny: blok obręczy, Wielka Klepsydra w wersji tła i dalekie
+# sylwety mes i piramid. Styl Candy Sky (swiat/pustynia_pas/STYL_CANDY.md): SmoothPlastic, pastele pu_*, Neon tylko w
+# kryształach, oczach kotów i klejnotach.
+PIRAMIDA_AREN = ("pustynia_lila_cien", "pu_koral", "pu_lila", "pu_sol_roz", "pu_turkus", "pu_ochra_jasna")
+
+
+def piaskowiec_obreczy(s, rnd, pos, k=1.0, ry=0.0):
+    """Niski blok piaskowca obręczy (≤ 0,9 wys.): blok w odcieniu herbatnika z kremową czapką, co któryś z pastelową
+    pralinką obok. 2–3 części."""
+    x, y, z = pos
+    with s.uklad(pos=(x, y, z), obrot=(rnd.uniform(-3, 3), ry, rnd.uniform(-3, 3))), s.cechy(cien=False):
+        s.blok("Piaskowiec obręczy", (0, 0.3 * k, 0), (2.4 * k, 0.75 * k, 1.3 * k), rnd.choice(("pu_herbatnik", "pu_ochra", "pu_herbatnik")))
+        s.blok("Piaskowiec czapka", (0, 0.74 * k, 0), (2.6 * k, 0.16 * k, 1.5 * k), "pu_smietana")
+        if rnd.random() < 0.34:
+            s.kula("Pralinka", (1.75 * k, 0.25 * k, 0.1 * k), 1.0 * k, rnd.choice(("pu_lila", "pu_turkus_jasny", "pu_koral_jasny")))
+    return 0.9 * k, 1.6 * k
+
+
+def piramida_areny(s, rnd, pos, k=1.0, ry=0.0):
+    """Pastelowa Piramida schodkowa mapy (struktury.piramida_candy, front ze schodami +Z ku placowi) — najniższy stopień
+    w lila w cieniu, żeby za walczącymi nie stał piaskowiec w tonie potworów. Wys. ok. 44,5·k. ok. 133 części."""
+    x, y, z = pos
+    with s.uklad(pos=(x, y, z), obrot=(0, ry, 0)), s.uklad(skala=k):
+        h, _, zf = str_pustyni.piramida_candy(s, rnd, kolory=PIRAMIDA_AREN)
+    return h * k, 25.5 * k
+
+
+def posag_sfinksa(s, rnd, pos, k=1.0, ry=0.0, kolor="pu_ochra_jasna"):
+    """Posąg siedzącego kota-sfinksa mapy (miejsca.posag_kota) obrócony frontem na +Z (ku placowi): cokół z turkusowym
+    pasem, jarzące się oczy; kolor = kamień posągu. Wys. ok. 12,4·k. 17 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        h = mie_pustyni.posag_kota(s, rnd, (0.0, 0.0, 0.0), k, -90.0, kolor=kolor)
+    return h, 2.3 * k
+
+
+def obelisk_pustyni(s, rnd, pos, k=1.0, ry=0.0, krysztal=True):
+    """Obelisk z piaskowca mapy (miejsca.obelisk): cokół, trzon, turkusowy pas, złoty szczyt i jarzący się kryształ.
+    Wys. ok. (10,5 + 3,4)·k. 8–9 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)), s.uklad(skala=k):
+        h = mie_pustyni.obelisk(s, rnd, (0.0, 0.0, 0.0), 10.5, 0.0, krysztal=krysztal)
+    return h * k, 2.2 * k
+
+
+def klepsydra_areny(s, rnd, pos, k=1.0, ry=0.0):
+    """Wielka Klepsydra w wersji tła (jak miejsca.wielka_klepsydra mapy, bez lukru i pralinek): schodkowy cokół
+    z krążków, złote płyty, trzy turkusowe słupy z gałkami, dwie szklane bańki ze złotym piaskiem, jarząca się strużka,
+    kula i słońce z klejnotem na szczycie. Wys. ok. 36·k. 19 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)), s.uklad(skala=k):
+        y = 0.0
+        for i, (r, h, kol) in enumerate(((8.6, 1.2, "pu_ochra"), (7.2, 1.2, "pu_kafel_krem"), (5.9, 1.0, "pu_turkus"))):
+            s.walec("Klepsydra cokół", (0, y + h / 2.0 - (0.5 if i == 0 else 0.0), 0), r, h + (1.0 if i == 0 else 0.0), kol, os="y",
+                    rot=(0, 15 + 20 * i, 0))
+            y += h
+        s.walec("Klepsydra płyta", (0, 4.0, 0), 5.6, 1.0, "pu_zloto", os="y", rot=(0, 25, 0))
+        for i in range(3):
+            a = math.radians(120 * i + 30)
+            s.walec("Klepsydra słup", (5.0 * math.cos(a), 17.5, 5.0 * math.sin(a)), 0.5, 26.0, "pu_turkus", os="y")
+            with s.cechy(cien=False):
+                s.kula("Klepsydra gałka", (5.0 * math.cos(a), 17.5, 5.0 * math.sin(a)), 1.5, "pu_zloto")
+        s.walec("Klepsydra płyta", (0, 31.0, 0), 5.6, 1.0, "pu_zloto", os="y", rot=(0, 25, 0))
+        s.kula("Klepsydra szczyt", (0, 32.7, 0), 2.6, "pu_turkus_jasny")
+        s.kula("Klepsydra piasek", (0, 8.6, 0), 8.0, "pu_zloto")
+        s.kula("Klepsydra piasek", (0, 23.2, 0), 6.4, "pu_zloto")
+        s.walec("Klepsydra szyjka", (0, 17.5, 0), 1.0, 2.6, "pu_turkus", os="y")
+        with s.cechy(cien=False):
+            s.walec("Klepsydra słońce", (0, 35.0, 0), 1.3, 0.4, "pu_zloto", os="z")
+            s.blok("Klepsydra klejnot", (0, 35.0, 0.3), (0.7, 0.7, 0.7), "pu_rozowy", "Neon", rot=(35, 45, 0))
+            s.walec("Klepsydra strużka", (0, 15.0, 0), 0.28, 9.0, "pu_zloto", "Neon", os="y")
+            s.kula("Klepsydra bańka", (0, 10.5, 0), 11.4, "pu_lod", alfa=0.55)
+            s.kula("Klepsydra bańka", (0, 24.5, 0), 11.4, "pu_lod", alfa=0.55)
+    return 36.3 * k, 8.6 * k
+
+
+def skala_pustyni(s, rnd, pos, k=1.0, ry=0.0, wariant="mesa", t=0.0, kolory=None):
+    """Skały ściany areny z przepisów mapy (struktury.py A–E i rosliny.mesa_tort), front (+Z) ku placowi: mesa-tort,
+    butte-schodki, grupa hoodoo, mesa rozłupana, skała z nawisem. t = perspektywa powietrzna (0 przód … 0,5 tło).
+    Zwraca (wysokość, promień)."""
+    kol = tuple(kolory or ("pu_koral", "pu_ochra", "pu_lila"))
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        p = (0.0, 0.0, 0.0)
+        if wariant == "mesa":
+            h, r = ros_pustyni.mesa_tort(s, rnd, p, 7.0 * k, 18.0 * k, kolory=kol + ("pu_koral_jasny",), f=1.0 - 0.1 * t)
+            return h + 2.0 * k, 10.0 * k
+        if wariant == "butte":
+            str_pustyni.butte_schodki(s, rnd, p, 8.0 * k, 18.0 * k, kol, t=t)
+            return 21.0 * k, 11.0 * k
+        if wariant == "hoodoo":
+            str_pustyni.hoodoo_grupa(s, rnd, p, 3.0 * k, 14.0 * k, kol, t=t)
+            return 16.5 * k, 12.5 * k
+        if wariant == "rozlupana":
+            str_pustyni.mesa_rozlupana(s, rnd, p, 10.0 * k, 16.0 * k, kol, t=t)
+            return 16.5 * k, 12.0 * k
+        if wariant == "nawis":
+            str_pustyni.skala_nawis(s, rnd, p, 12.0 * k, 14.0 * k, kol, t=t)
+            return 14.6 * k, 10.5 * k
+    raise ValueError(wariant)
+
+
+WYS_SKAL = {"mesa": (21.2, 10.0), "butte": (21.0, 11.0), "hoodoo": (16.5, 12.5), "rozlupana": (16.5, 12.0), "nawis": (14.6, 10.5)}
+
+
+def mesa_daleka(s, rnd, pos, k, kolor):
+    """Daleka sylweta mesy: szeroki walec, węższy na nim i jaśniejsza polewa (bez cienia). 3 części."""
+    x, y, z = pos
+    r, h = 13.0 * k, 16.0 * k
+    with s.uklad(pos=(x, y, z), obrot=(0, rnd.uniform(0, 90), 0)), s.cechy(cien=False):
+        s.walec("Mesa daleka", (0, h * 0.3, 0), r, h * 0.6, kolor, os="y")
+        s.walec("Mesa daleka", (r * 0.1, h * 0.75, 0), r * 0.8, h * 0.3 + 0.1, cien(s, kolor, 1.03), os="y")
+        s.walec("Mesa daleka polewa", (r * 0.1, h * 0.92, 0), r * 0.84, h * 0.06, mieszaj(s, kolor, "pu_smietana", 0.55), os="y")
+    return h, r
+
+
+def piramida_daleka(s, rnd, pos, k, kolor, ry=0.0):
+    """Daleka sylweta piramidy schodkowej: trzy malejące stopnie i ostrosłup (bez cienia). 7 części."""
+    x, y, z = pos
+    b, h = 30.0 * k, 7.0 * k
+    with s.uklad(pos=(x, y, z), obrot=(0, ry, 0)), s.cechy(cien=False):
+        for i in range(3):
+            w = b * (1.0 - 0.24 * i)
+            s.blok("Piramida daleka", (0, h * (i + 0.5), 0), (w, h, w), cien(s, kolor, 1.0 - 0.03 * i))
+        s.ostroslup("Piramida daleka szczyt", (0, 3 * h, 0), b * 0.26, b * 0.26, h * 1.3, mieszaj(s, kolor, "pu_zloto", 0.25))
+    return 4.3 * h, b / 2.0

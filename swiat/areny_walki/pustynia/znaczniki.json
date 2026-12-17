@@ -1,0 +1,336 @@
+{
+ "opis": "Znaczniki areny walki „Dziedziniec Słonecznego Zegara” (swiat/areny_walki, generuj.py). Układ SCENY: X w prawo na ekranie, Y w górę od płyty placu, Z ku kamerze planu ogólnego; świat = (Ox − x, Oy + y, Oz − z).",
+ "arena": "pustynia",
+ "nazwa": "Dziedziniec Słonecznego Zegara",
+ "model": "Workspace/ArenyWalki/Pustynia",
+ "biom": "pustynia",
+ "zrodla": [
+  "PustyniaPasGra",
+  "PustyniaWalka"
+ ],
+ "scena": {
+  "pozycja": [
+   -3000.0,
+   0.0,
+   4200.0
+  ],
+  "patrz": [
+   0,
+   0,
+   1
+  ],
+  "uwaga": "CFrame.lookAt(pozycja, pozycja + (0, 0, 1)) = cfSceny odtwarzacza"
+ },
+ "plac": {
+  "r": 22.0,
+  "wierzch_y": 0.0
+ },
+ "pudlo": {
+  "srodek": [
+   -3000.0,
+   60.0,
+   4200.0
+  ],
+  "rozmiar": [
+   500.0,
+   220.0,
+   500.0
+  ]
+ },
+ "czesci": 1187,
+ "budzet": 1200,
+ "budzet_twardy": 1500,
+ "grupy": {
+  "Bliskie": 155,
+  "Dal": 232,
+  "Grunt": 14,
+  "Klepsydra": 60,
+  "Krysztaly": 48,
+  "Kulisy": 90,
+  "Obrecz": 48,
+  "Piramida": 184,
+  "Plac": 27,
+  "Sciana": 329
+ },
+ "zakres_swiat": {
+  "min": [
+   -3232.0,
+   -1.1,
+   3968.0
+  ],
+  "max": [
+   -2768.0,
+   43.0,
+   4432.0
+  ]
+ },
+ "postawione": {
+  "obelisk_pustyni": 4,
+  "posag_sfinksa": 4,
+  "palma_pustyni": 11,
+  "kaktus_kolumnowy": 7,
+  "opuncja": 7,
+  "krysztal_pustyni": 5,
+  "piramida_areny": 1,
+  "kolumna_pustyni": 2,
+  "klepsydra_areny": 1,
+  "namiot_pustyni": 2,
+  "wydma_beza": 9,
+  "skala_pustyni": 17,
+  "kaktus_kulka": 6,
+  "glaz_pustyni": 3,
+  "kolumna_lezaca": 2,
+  "dzban": 3,
+  "krzaczek_pustyni": 5,
+  "kwiatki_pustyni": 6,
+  "kamyki_pustyni": 3
+ },
+ "pominiete": {
+  "skala_pustyni": 1,
+  "kaktus_kulka": 2,
+  "krysztal_pustyni": 13,
+  "glaz_pustyni": 5,
+  "krzaczek_pustyni": 1
+ },
+ "dosuniete": 18,
+ "nastroj": {
+  "Density": 0.28,
+  "Offset": 0.2,
+  "Haze": 1.2,
+  "Glare": 0.15,
+  "Color": "F4DDBA",
+  "Decay": "E3B07A"
+ },
+ "detale": [
+  {
+   "typ": "kurz",
+   "r": [
+    24,
+    40
+   ],
+   "kolor": "F2D2A0"
+  },
+  {
+   "typ": "pylki",
+   "punkty": "Krysztaly",
+   "kolor": "FFE07A",
+   "tempo": 4
+  },
+  {
+   "typ": "ogniki",
+   "n": 6,
+   "r": [
+    30,
+    70
+   ],
+   "y": [
+    1.0,
+    6.0
+   ],
+   "kolor": "7FE3D6",
+   "swiatla": 1
+  }
+ ],
+ "kotwice": {
+  "Krysztaly": [
+   {
+    "rodzina": "obelisk_pustyni",
+    "x": 29.93,
+    "z": 2.09,
+    "h": 14.0,
+    "ry": 45,
+    "opcje": {}
+   },
+   {
+    "rodzina": "obelisk_pustyni",
+    "x": -29.93,
+    "z": 2.09,
+    "h": 14.0,
+    "ry": 45,
+    "opcje": {}
+   },
+   {
+    "rodzina": "krysztal_pustyni",
+    "x": 32.92,
+    "z": -2.3,
+    "h": 4.29,
+    "ry": 109.6,
+    "opcje": {}
+   },
+   {
+    "rodzina": "krysztal_pustyni",
+    "x": -32.92,
+    "z": -2.3,
+    "h": 4.29,
+    "ry": 102.5,
+    "opcje": {}
+   },
+   {
+    "rodzina": "obelisk_pustyni",
+    "x": -8.63,
+    "z": -61.4,
+    "h": 14.0,
+    "ry": 45,
+    "opcje": {}
+   },
+   {
+    "rodzina": "obelisk_pustyni",
+    "x": 8.63,
+    "z": -61.4,
+    "h": 14.0,
+    "ry": 45,
+    "opcje": {}
+   }
+  ],
+  "Kulisy": [
+   {
+    "rodzina": "posag_sfinksa",
+    "x": 37.63,
+    "z": -5.29,
+    "h": 11.78,
+    "ry": -82.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "posag_sfinksa",
+    "x": -37.63,
+    "z": -5.29,
+    "h": 11.78,
+    "ry": 82.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "palma_pustyni",
+    "x": 49.87,
+    "z": 10.6,
+    "h": 18.92,
+    "ry": 200,
+    "opcje": {}
+   },
+   {
+    "rodzina": "palma_pustyni",
+    "x": -45.94,
+    "z": 9.77,
+    "h": 18.06,
+    "ry": 330,
+    "opcje": {}
+   },
+   {
+    "rodzina": "kaktus_kolumnowy",
+    "x": 26.46,
+    "z": -1.39,
+    "h": 6.3,
+    "ry": 20,
+    "opcje": {}
+   },
+   {
+    "rodzina": "kaktus_kolumnowy",
+    "x": -26.46,
+    "z": -1.39,
+    "h": 6.3,
+    "ry": 160,
+    "opcje": {}
+   },
+   {
+    "rodzina": "opuncja",
+    "x": 26.67,
+    "z": 4.22,
+    "h": 4.7,
+    "ry": 70,
+    "opcje": {}
+   },
+   {
+    "rodzina": "opuncja",
+    "x": -26.67,
+    "z": 4.22,
+    "h": 4.7,
+    "ry": 110,
+    "opcje": {}
+   }
+  ],
+  "Piramida": [
+   {
+    "rodzina": "piramida_areny",
+    "x": -0.0,
+    "z": -112.0,
+    "h": 44.5,
+    "ry": 0.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "posag_sfinksa",
+    "x": -15.8,
+    "z": -74.34,
+    "h": 11.16,
+    "ry": 12.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "posag_sfinksa",
+    "x": 15.8,
+    "z": -74.34,
+    "h": 11.16,
+    "ry": -12.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "kolumna_pustyni",
+    "x": -22.57,
+    "z": -62.02,
+    "h": 9.02,
+    "ry": 276.4,
+    "opcje": {}
+   },
+   {
+    "rodzina": "kolumna_pustyni",
+    "x": 22.57,
+    "z": -62.02,
+    "h": 8.2,
+    "ry": 107.0,
+    "opcje": {}
+   }
+  ],
+  "Klepsydra": [
+   {
+    "rodzina": "klepsydra_areny",
+    "x": 0.0,
+    "z": 100.0,
+    "h": 36.3,
+    "ry": -180.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "namiot_pustyni",
+    "x": 29.67,
+    "z": 91.3,
+    "h": 9.3,
+    "ry": -162.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "namiot_pustyni",
+    "x": -33.52,
+    "z": 92.09,
+    "h": 8.84,
+    "ry": 160.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "palma_pustyni",
+    "x": 12.25,
+    "z": 87.14,
+    "h": 18.92,
+    "ry": 207.4,
+    "opcje": {}
+   },
+   {
+    "rodzina": "palma_pustyni",
+    "x": -13.59,
+    "z": 85.82,
+    "h": 17.2,
+    "ry": 28.0,
+    "opcje": {}
+   }
+  ]
+ }
+}

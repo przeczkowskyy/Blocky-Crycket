@@ -117,17 +117,21 @@ class Logika(unittest.TestCase):
         for z, k in oczek.items():
             self.assertEqual(self.wybierz(z), k, z)
         self.assertEqual(self.wybierz("CokolwiekInnego", "dzungla"), "dzungla")
+        # 17.12: arena Pustyni — próbne walki z kontenera PustyniaWalka (poza SerwerWalki2) i przyszły pakiet krainy
+        self.assertEqual(self.wybierz("PustyniaWalka"), "pustynia")
+        self.assertEqual(self.wybierz("PustyniaPasGra"), "pustynia")
+        self.assertEqual(self.wybierz("CokolwiekInnego", "pustynia"), "pustynia")
 
     def test_nieznane_zrodlo_to_stara_arena(self):
-        self.assertIsNone(self.wybierz("PustyniaPasGra"))
+        self.assertIsNone(self.wybierz("GoryPasGra"))
         self.assertIsNone(self.wybierz(None))
         self.assertIsNone(wolaj(self.I, self.L, "wybierz", None, "TestWalki2", None)[0])
 
     def test_biom_z_atrybutu_ma_pierwszenstwo(self):
         self.assertEqual(self.wybierz("LasPasGra", "bagno"), "bagno")
         self.assertEqual(self.wybierz("PustyniaPasGra", "las"), "las")
-        self.assertEqual(self.wybierz("BagnoPasGra", "pustynia"), "bagno")    # nieznany biom → mapa źródeł
-        self.assertIsNone(self.wybierz("PustyniaPasGra", "pustynia"))         # nowa arena = nowe dane, nie kod
+        self.assertEqual(self.wybierz("BagnoPasGra", "gory"), "bagno")        # nieznany biom → mapa źródeł
+        self.assertIsNone(self.wybierz("GoryPasGra", "gory"))                 # nowa arena = nowe dane, nie kod
 
     def test_wczytana(self):
         w = lambda o, j: LM.prawda(wolaj(self.I, self.L, "wczytana", float(o), float(j))[0])
@@ -251,6 +255,7 @@ class Areny(unittest.TestCase):
         for klucz in ("las", "bagno", "proba"):
             self.assertEqual(kamery.plik_profilu(klucz)[0], kamery.PLIK_PROFILU)
         self.assertNotEqual(kamery.plik_profilu("dzungla")[0], kamery.PLIK_PROFILU)
+        self.assertNotEqual(kamery.plik_profilu("pustynia")[0], kamery.PLIK_PROFILU)
 
 
 class Odtwarzacz(unittest.TestCase):

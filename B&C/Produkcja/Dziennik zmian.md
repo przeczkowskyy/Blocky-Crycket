@@ -6,10 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 02:30 · Claude Code u Pawła (efekty umiejętności i arena walk Pustyni)
+- **Na zlecenie Pawła** („porób efekty ataków specjalnych Strażnika, zróbmy arenę walk pustynną, skończ resztę walk z efektami ataków”).
+- **Efekty umiejętności pięciu potworów Pustyni** (własne zamiast pożyczonych z Lasu):
+  - Strażnik: **Sand Quake** — złote pęknięcia ziemi, płyty piaskowca wyskakujące spod celu i cztery gejzery piasku; **Sun Beam** — tarcza słońca i gruby złoty promień do celu; **Stone Skin** — jasne płyty piaskowca ze złotym pasem krążą wokół ciała.
+  - Scarab: Rolling Boulder (odłamki piaskowca), Stone Skin jak u Strażnika. Sandwhirl: Molten Glass (kula rozżarzonego szkła, kula w dłoni chowa się na czas lotu), Sand Wall (wir piasku). Scorpion: Cactus Sting (trzy kolce kaktusa i jad), Claw Slam (pazury na krzyż, fala piasku). Sphinx: Stone Pounce (turkusowa smuga, piasek), Crystal Gaze (turkusowe promienie, krąg kryształu).
+  - Działa tylko w próbnych walkach w Studio; wspólne pliki walk bez zmian (efekty dopisują się u klienta).
+- **Arena walk Pustyni „Dziedziniec Słonecznego Zegara”** (agent w tle, pakiet Karola `swiat/areny_walki`, D-275): plac z mozaiką zegara słonecznego, na osi tła Pastelowa Piramida z aleją kotów-sfinksów, po bokach obeliski z kryształami, palmy i kaktusy, od widowni Wielka Klepsydra; 1187 części, ciepła mgiełka, kurz i iskry. Stoi w Studio (`Workspace/ArenyWalki/Pustynia`), próbne walki Pustyni same na nią przechodzą. Status: propozycja (jak reszta aren D-095).
+- **Sprawdzone w Play:** po walce z każdym potworem (Strażnik trzy razy, raz na nowej arenie), wszystkie wygrane, 0 błędów obsługi i choreografii, 60 kl./s. **Słabe strony:** tło areny jaśniejsze od potworów (paleta Candy Pustyni), arena nie sprawdzona na telefonie (piąta stała arena, ok. 5,8 tys. części u gracza), filmy czterech mniejszych potworów nagrane jeszcze na mapie.
+- Pliki: `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`, `walka.py`, `WalkaKlient.client.luau`, `wdroz.py`, filmy `podglad/efekty_straznik_arena.mp4`, `podglad/efekty_cztery.mp4`; `swiat/areny_walki/` (plan.py, rekwizyty.py, generuj.py, kamery.py, zbuduj.py, podglad.py, testy, PROJEKT.md, nowy folder `pustynia/`); `DOKUMENTACJA.md`; notatki: [[Zadania]].
 ## 2026-12-17 01:25 · Claude Code u Karola (noc: regresja całości i publikacja 1523)
 - **Opublikowane:** wersja 1523 (01:19) — względem 1489 dochodzi dymek odmowy poradnika na dole ekranu; potwory Lasu stare (D-296); pokaz potworów Pustyni Pawła działa tylko w Studio. Pierwsza próba o 01:08 nie poszła: po próbie panelu admina w Studio wisiało okienko „Rozłączono” i zasłaniało Alt+P — zamknięte, druga próba przeszła.
 - **Regresja całości (23:39–00:57, 27 prób):** bez błędów 21, w tym sklep, okna UI i pety (16.12 w nocy miały błędy). Błędy: pas Lasu — bohater próby nie pokonał wzmocnionego Grove Guardiana w 6 podejściach, przez co odpadły dalsze punkty bramy, pominięcia i ×4; walka v3 i walka poprawki — oczekiwania sprzed balansu D-292 i znany za mały napis w panelu próby na telefonie; zapis Z04 — kolejność kluczy w porównaniu i niezapisywana pozycja pionka Mistrza Gier; Dżungla J15; jajka — znane błędy próby. Nowe zadania w [[Zadania]].
 - Notatki: [[Zadania]].
+
 
 ## 2026-12-17 02:00 · Claude Code u Pawła (próbne walki z potworami Pustyni, Sfinks na czterech łapach)
 - **Na zlecenie Pawła** („pokaż mi walkę z jednym z nich… zróbmy, żeby Sfinks chodził na 4 łapach, a w spoczynku siadał”): z każdym z pięciu potworów Pustyni da się stoczyć próbną walkę w Studio — podchodzisz, **E „Fight”**, walczy wzorcowy bohater twojej klasy na poziomie potwora. Prawdziwy silnik walki i odtwarzacz, bez łupu i bez zapisu; **tylko w Studio** (przy publikacji gracze tego nie zobaczą).

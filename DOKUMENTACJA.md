@@ -262,7 +262,7 @@ Blocky&Crycket/
 │   ├── panel_admina/            💡 panel admina (5.12.2026): przycisk ADM tylko dla adminów (decyduje serwer), przymierzalnia każdej broni, tarczy i zbroi na kocie bez zmiany zapisu, nowa gra i przywrócenie zapisu (Workspace/PanelAdmina)
 │   ├── bagno_pas_gra/           💡 Bagno jako drugi biom na kodzie lasu-pasa: pięć gatunków, Strażnik Topieli (Workspace/BagnoPasGra)
 │   ├── dzungla_pas/  dzungla_pas_gra/  💡 Dżungla jako trzeci biom: mapa (Workspace/DzunglaPas) i skrypty gry (Workspace/DzunglaPasGra), pięć gatunków, strażnik Wąż Stu Lian
-│   ├── areny_walki/             💡 areny walki zależne od biomu (D-095): las, Bagno, Dżungla, plac ćwiczeń (Workspace/ArenyWalki)
+│   ├── areny_walki/             💡 areny walki zależne od biomu (D-095): las, Bagno, Dżungla, Pustynia, plac ćwiczeń (Workspace/ArenyWalki)
 │   ├── pety_proba/              💡 jajka i pety na próbę: zakup przy nowych jajkach ze scenką (stare inkubatory usunięte 26.11, D-160), sprzedaż petów (D-161), wyklucie, pet przy graczu, zagroda, pety z żywiołami (D-101) (Workspace/PetyProba); od 15.12.2026 wszystkie 15 petów w stylu Candy Sky z efektami `EfektyPetow` (propozycja; skill `animacje-i-efekty`)
 │   ├── jajka_candy/             💡 jajka Lasu, Bagna i Dżungli w stylu Candy Sky i nowa scenka wyklucia (od 15.12.2026 w Studio na miejscach starych; scenka: `src/client/WyklucieCandy.luau`, ×2 i ×3 na osobnych podestach, popis peta D-284; opis: `swiat/jajka_candy/PROJEKT.md`)
 │   ├── kowal_proba/             💡 Kowal na próbę (D-102): kuźnia w bazarze, przedmioty z łupu, rozbiórka na materiały, ulepszenia (Workspace/KowalProba) — od 14.12.2026 zestaw startowy pusty (start bez przedmiotów)

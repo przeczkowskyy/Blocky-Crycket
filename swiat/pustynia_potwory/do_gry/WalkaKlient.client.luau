@@ -2,7 +2,8 @@
 	WalkaKlient — „Fight” przy potworach Pustyni (tylko Studio; swiat/pustynia_potwory/do_gry/walka.py).
 
 	Dopisuje U TEGO KLIENTA aktorów Pustyni do modułów walki z TestWalki2 (tabela, dane klipów, szablony, nazwy, wygląd
-	umiejętności) i arenę „na miejscu”: walka odbywa się na mapie Pustyni, w strefie potwora. Wspólne pliki walk bez zmian.
+	umiejętności z EfektyPustyni.luau). Walka idzie na arenie walk Pustyni (Workspace/ArenyWalki, klucz „pustynia”),
+	a gdy jej nie ma — na mapie Pustyni, w strefie potwora. Wspólne pliki walk bez zmian.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return
@@ -27,6 +28,9 @@ local Interfejs = require(moduly:WaitForChild("InterfejsWalki2")) :: any
 local Odtwarzacz = require(moduly:WaitForChild("OdtwarzaczWalki2")) :: any
 local Areny = require(modulAren) :: any
 local szablony, dane = test:WaitForChild("Aktorzy"), moduly:WaitForChild("DaneAktorow")
+-- własne efekty umiejętności Pustyni (EfektyPustyni.luau): nowe nazwy w rejestrach Efekty3D tego klienta
+local Efekty = require(moduly:WaitForChild("Efekty3D")) :: any
+require(baza:WaitForChild("EfektyPustyni")).zarejestruj(Efekty)
 
 for id, wpis in D.aktorzy do
 	Tabela.aktorzy[id] = wpis
@@ -39,6 +43,11 @@ for id, wpis in D.aktorzy do
 			w[k] = v
 		end
 		wyglad[um] = w
+		for pole, rejestr in { pocisk = Efekty.POCISKI, wybuch = Efekty.WYBUCHY, aura = Efekty.WYBUCHY } do
+			if w[pole] and not rejestr[w[pole]] then
+				warn("[PustyniaWalka] brak efektu " .. pole .. " = " .. tostring(w[pole]) .. " (" .. id .. "." .. um .. ")")
+			end
+		end
 	end
 	Ch.UMIEJETNOSCI_AKTORA[id] = wyglad
 	local klipy = baza.Dane[id]:Clone()
@@ -77,7 +86,9 @@ local function walcz(id: string, klasa: string?, opcje: any?)
 	if Odtwarzacz.czyTrwa() then
 		return
 	end
-	kontener:SetAttribute("BiomAreny", "Pustynia_" .. id)
+	-- arena walk Pustyni (swiat/areny_walki, klucz „pustynia”), gdy stoi w Studio; bez niej scena w strefie potwora na mapie
+	local arena = Areny.areny.pustynia and areny:FindFirstChild(Areny.areny.pustynia.model)
+	kontener:SetAttribute("BiomAreny", if arena then "pustynia" else "Pustynia_" .. id)
 	baza:SetAttribute("Walka", true) -- pokaz na mapie znika na czas walki
 	local k = klasa or KLASY[tostring(gracz:GetAttribute("Class"))] or "mag"
 	Odtwarzacz.uruchom(kontener, { klasa = k, przeciwnik = id, poziom = "auto" }, opcje)
@@ -106,6 +117,12 @@ local zacznij = Instance.new("BindableEvent")
 zacznij.Name = "Zacznij"
 zacznij.Event:Connect(walcz)
 zacznij.Parent = kontener
+local zamknij = Instance.new("BindableEvent") -- próby z narzędzi: zamyka kartę wyniku, żeby zacząć kolejną walkę
+zamknij.Name = "Zamknij"
+zamknij.Event:Connect(function()
+	Odtwarzacz.zamknij()
+end)
+zamknij.Parent = kontener
 kontener:SetAttribute("KlientGotowy", true)
 
 while true do

@@ -34,6 +34,13 @@ Po akceptacji: dopisać klipy (`p.klip(...)`) w modułach i skierować `podglad_
 - `PokazPotworow.client.luau` działa tylko w Studio; to nie jest walka. Sfinks w marszu i walce stoi na czterech łapach (`postawa`), a odpoczywa w siadzie (`siada` → `idle` → `wstaje`).
 - **Próbne walki:** `wdroz.py walka` (po każdej zmianie modelu, klipów albo liczb). W Play podejdź do potwora i naciśnij E („Fight”). Prawdziwy silnik i odtwarzacz z `TestWalki2`, bohater wzorcowy na poziomie potwora, bez łupu i zapisu, scena w strefie potwora na mapie. Wspólne pliki walk bez zmian: skrypty `WalkaSerwer` i `WalkaKlient` dopisują aktorów dopiero w trakcie Play.
 - Statystyki, umiejętności i zaczepy: tabela `POTWORY` w `do_gry/walka.py`; `python -B …/walka.py` drukuje wygrane trzech klas. Po zmianie kości albo zaczepów powtórz też `szablon <id>`, inaczej rig w Studio nie ma nowych punktów.
+- **Arena (17.12):** próbne walki idą na arenie walk Pustyni „Dziedziniec Słonecznego Zegara” (`swiat/areny_walki`, klucz `pustynia`, `Workspace/ArenyWalki/Pustynia`); gdy jej nie ma, `WalkaKlient` stawia scenę w strefie potwora na mapie.
+- **Efekty umiejętności (17.12):** `do_gry/EfektyPustyni.luau` dopisuje u klienta nowe nazwy do rejestrów `Efekty3D` (wspólny plik bez zmian), a pola `pocisk`/`wybuch`/`aura`/`wyglady` w `POTWORY[...]["um"]` je wybierają (pola czasu sceny zostają jak we wpisie ogólnym).
+  - Strażnik: Sand Quake — pęknięcia ziemi ze złotą szczeliną i płyty piaskowca wyskakujące spod celu; Sun Beam — tarcza słońca nad koroną i promień do celu; Stone Skin — płyty piaskowca zlatują się na ciało i krążą (status).
+  - Scarab: Rolling Boulder — odłamki piaskowca i piasek; Stone Skin jak u Strażnika.
+  - Sandwhirl: Molten Glass — kula rozżarzonego szkła z kapiącym żarem, szklane odpryski; Sand Wall — wir piasku i piaskowa powłoka.
+  - Scorpion: Cactus Sting — trzy kolce kaktusa i jad; Claw Slam — pazury na krzyż, fala i piasek.
+  - Sphinx: Stone Pounce — turkusowa smuga, fala i piasek; Crystal Gaze — turkusowe promienie i krąg kryształu.
 - Pomarańczowy Neon `FF7A0A` w świetle gry robi się żółty, więc w Studio idzie `FF5E00`.
 - Słabe miejsca: przedramiona Strażnika wchodzą w boki przy przekręcaniu klepsydry; kula Sandwhirla zostaje w dłoni po rzucie (pocisk dorobi warstwa walki).
 

@@ -68,7 +68,7 @@
      "promieni": 4275
     }
    ],
-   "czas_s": 57.1,
+   "czas_s": 39.9,
    "szacunkowi": []
   }
  },
@@ -141,7 +141,7 @@
      "promieni": 3471
     }
    ],
-   "czas_s": 59.7,
+   "czas_s": 45.0,
    "szacunkowi": []
   }
  },
@@ -214,7 +214,7 @@
      "promieni": 3762
     }
    ],
-   "czas_s": 49.5,
+   "czas_s": 38.2,
    "szacunkowi": []
   }
  },
@@ -287,7 +287,87 @@
      "promieni": 3945
     }
    ],
-   "czas_s": 53.0,
+   "czas_s": 50.2,
+   "szacunkowi": []
+  }
+ },
+ "pustynia": {
+  "bledy": [],
+  "uwagi": [
+   "tło za postaciami (wojownik/skarabeusz_kulacz, przod): jasne 33 %, Neon 0 %",
+   "tło za postaciami (wojownik/skarabeusz_kulacz, tyl): jasne 25 %, Neon 0 %",
+   "tło za postaciami (wojownik/kamienny_sfinks, przod): jasne 35 %, Neon 0 %",
+   "tło za postaciami (wojownik/kamienny_sfinks, tyl): jasne 26 %, Neon 0 %",
+   "tło za postaciami (mag/straznik_klepsydry, przod): jasne 37 %, Neon 0 %",
+   "tło za postaciami (mag/straznik_klepsydry, tyl): jasne 26 %, Neon 0 %"
+  ],
+  "wyniki": {
+   "wolna_przestrzen": {
+    "naruszen": 0,
+    "przyklady": []
+   },
+   "czesci": 1187,
+   "horyzont": {
+    "najnizsze_domkniecie_st": 2.0,
+    "azymut": null,
+    "kamera": [
+     42.0,
+     17.3,
+     39.8
+    ],
+    "kamer": 27
+   },
+   "tlo": [
+    {
+     "para": "wojownik/skarabeusz_kulacz",
+     "strona": "przod",
+     "L_srednie": 83.3,
+     "jasne": 0.329,
+     "neon": 0.001,
+     "promieni": 7053
+    },
+    {
+     "para": "wojownik/skarabeusz_kulacz",
+     "strona": "tyl",
+     "L_srednie": 82.4,
+     "jasne": 0.251,
+     "neon": 0.0,
+     "promieni": 7202
+    },
+    {
+     "para": "wojownik/kamienny_sfinks",
+     "strona": "przod",
+     "L_srednie": 83.4,
+     "jasne": 0.349,
+     "neon": 0.001,
+     "promieni": 7105
+    },
+    {
+     "para": "wojownik/kamienny_sfinks",
+     "strona": "tyl",
+     "L_srednie": 82.4,
+     "jasne": 0.256,
+     "neon": 0.0,
+     "promieni": 7312
+    },
+    {
+     "para": "mag/straznik_klepsydry",
+     "strona": "przod",
+     "L_srednie": 84.0,
+     "jasne": 0.369,
+     "neon": 0.002,
+     "promieni": 3807
+    },
+    {
+     "para": "mag/straznik_klepsydry",
+     "strona": "tyl",
+     "L_srednie": 82.2,
+     "jasne": 0.262,
+     "neon": 0.0,
+     "promieni": 3957
+    }
+   ],
+   "czas_s": 36.3,
    "szacunkowi": []
   }
  }

@@ -195,13 +195,18 @@ KONIEC = r'''
 local f = workspace:FindFirstChild("__KONTENER__")
 if not f then return "STOP: brak kontenera" end
 local wynik = {}
+local odbudowane = {}
+for _, n in __ODBUDUJ__ do odbudowane[n] = true end
 for _, a in f:GetChildren() do
 	if a:IsA("Model") then
 		local n = 0
 		for _, d in a:GetDescendants() do
 			if d:IsA("BasePart") then n += 1 end
 		end
-		a:SetAttribute("LiczbaCzesci", n - 1)
+		-- atrybut tylko na arenach z tego przebiegu (--tylko nie rusza modeli innych aren, nawet atrybutów)
+		if odbudowane[a.Name] then
+			a:SetAttribute("LiczbaCzesci", n - 1)
+		end
 		table.insert(wynik, a.Name .. " " .. (n - 1))
 	end
 end
@@ -341,7 +346,8 @@ def main():
                     razem += int(float(n))
                 print("    %d / %d części" % (razem, len(d["czesci"])), flush=True)
             print("  wydanie:", wykonaj(PUB.kod_kontenera(KONTENER, "areny_walki", a.publikacja)))
-            print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER)), time.time() - t0))
+            print("gotowe: %s (%.0f s)" % (wykonaj(KONIEC.replace("__KONTENER__", KONTENER).replace("__ODBUDUJ__", luau(odbuduj))),
+                                           time.time() - t0))
     except StudioError as e:
         sys.exit("BŁĄD Studio: %s" % e)
 

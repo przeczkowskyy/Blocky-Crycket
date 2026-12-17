@@ -29,29 +29,34 @@ POTWORY = {
         "baza": "lesny_troll", "ranga": "zwykly", "klasa": "wojownik", "poziom": 48,
         "mod": {"pancerz": 0.35, "zycie": -0.15, "unik": -0.03, "odpornosc": -0.1, "cios": 0.05},
         "punkty": {"Bron": "RogAttachment", "Pocisk": "KulaAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
-        "um": {"miazdzacy_cios": ("umiejetnosc", {"nazwa": "Rolling Boulder"}), "kamienna_skora": ("kamienna_skora", {})}},
+        "um": {"miazdzacy_cios": ("umiejetnosc", {"nazwa": "Rolling Boulder", "smuga": "#E8B878", "fala": "#D9A35E", "wybuch": "glaz"}),
+               "kamienna_skora": ("kamienna_skora", {"aura": "piaskowiec", "wyglady": {"kamienna_skora": "piaskowe_plyty"}})}},
     "piaskowir": {
         "baza": "muchomornik", "ranga": "zwykly", "klasa": "mag", "poziom": 54,
         "mod": {"odpornosc": 0.35, "zycie": -0.3, "unik": 0.03},
         "punkty": {"Bron": "SzponyAttachment", "Pocisk": "PociskAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat",
-        "um": {"kula_ognia": ("umiejetnosc", {"nazwa": "Molten Glass"}), "bariera": ("bariera", {"nazwa": "Sand Wall"})}},
+        "um": {"kula_ognia": ("umiejetnosc", {"nazwa": "Molten Glass", "pocisk": "szklo", "wybuch": "szklo", "grot": 0.6}),
+               "bariera": ("bariera", {"nazwa": "Sand Wall", "aura": "wir_piasku", "wyglady": {"bariera": "wir_piasku"}})}},
     "skorpion_cierniogon": {
         "baza": "cierniowy_wilk", "ranga": "zwykly", "klasa": "zwiadowca", "poziom": 60,
         "mod": {"unik": 0.07, "zycie": -0.4, "stosy_trucizny": 1},
         "punkty": {"Bron": "PiescLAttachment", "Pocisk": "ZadloAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat",
-        "um": {"zatruta_strzala": ("umiejetnosc", {"nazwa": "Cactus Sting", "pocisk": "jad", "wybuch": "jad", "grot": 0.7}),
-               "ogluszajace_uderzenie": ("ogluszajace_uderzenie", {"nazwa": "Claw Slam"})}},
+        "um": {"zatruta_strzala": ("umiejetnosc", {"nazwa": "Cactus Sting", "pocisk": "kolec", "wybuch": "kolce", "grot": 1.1}),
+               "ogluszajace_uderzenie": ("ogluszajace_uderzenie", {"nazwa": "Claw Slam", "pazury": "#FF8A3D", "pazuryKrzyz": True,
+                                                                    "fala": "#D9A35E", "wybuch": "piasek"})}},
     "kamienny_sfinks": {
         "baza": "lesny_troll", "ranga": "rzadki", "klasa": "wojownik", "poziom": 64,
         "mod": {"zycie": 0.45, "cios": 0.15, "pancerz": 0.25, "krytyk": 0.05},
         "punkty": {"Bron": "CiosAttachment", "Pocisk": "OczyAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
-        "um": {"uderzenie_z_gory": ("umiejetnosc", {"nazwa": "Stone Pounce"}), "skupienie": ("skupienie", {"nazwa": "Crystal Gaze"})}},
+        "um": {"uderzenie_z_gory": ("umiejetnosc", {"nazwa": "Stone Pounce", "smuga": "#7FE8E0", "fala": "#D9A35E", "wybuch": "piasek"}),
+               "skupienie": ("skupienie", {"nazwa": "Crystal Gaze", "aura": "oko_krysztalu", "wyglady": {"skupienie": "oczy_krysztalu"}})}},
     "straznik_klepsydry": {
         "baza": "straznik_lasu", "ranga": "straznik", "klasa": "straznik", "poziom": 65,
         "mod": {"zycie": 0.15, "pancerz": 0.3, "odpornosc": 0.15, "zysk_many": 0.25},
         "punkty": {"Bron": "CiosAttachment", "Pocisk": "KoronaAttachment", "Piers": "GlowaAttachment"}, "radosc": "ryk",
-        "um": {"miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Sand Quake"}), "kula_ognia": ("kula_ognia", {"nazwa": "Sun Beam"}),
-               "kamienna_skora": ("kamienna_skora", {})}},
+        "um": {"miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Sand Quake", "smuga": "#FFC94A", "fala": "#E0B070", "wybuch": "trzesienie"}),
+               "kula_ognia": ("kula_ognia", {"nazwa": "Sun Beam", "pocisk": "promien_slonca", "wybuch": "slonce", "grot": 0.2}),
+               "kamienna_skora": ("kamienna_skora", {"aura": "piaskowiec", "wyglady": {"kamienna_skora": "piaskowe_plyty"}})}},
 }
 
 
