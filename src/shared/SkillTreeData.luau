@@ -247,6 +247,13 @@ SkillTreeData.HiddenTabs = {} :: { [string]: boolean } -- zakładka w danych, al
 -- Karol 16.12 (D-292): korzenie HERO i PETS otwarte od startu za darmo (serwer drzewka daje je każdemu graczowi)
 SkillTreeData.ROOT_COST = 0 -- Diamenty za węzeł startowy zakładki
 SkillTreeData.ROOTS = { "Player_Root", "Pets_Root" }
+-- Karol 17.12 (zadanie: pierwsza umiejętność): SKILL SLOT I i pierwsza umiejętność klasy (poziom 1) od startu, za
+-- darmo, także w starych zapisach. Bez umiejętności postać wzorcowa nie wygrywa w Lesie (kalkulator: troll i Strażnik 0%,
+-- z umiejętnością troll ok. 50%) — od D-292 pkt 20 pusta lista SKILLS to walka bez umiejętności. Przyznaje je serwer
+-- drzewka (jak korzenie), a SkillSloty wkłada umiejętność klasy do slotu 1, gdy żaden slot nie jest zajęty.
+-- Diamentów za wcześniej kupione SKILL SLOT I i te umiejętności nie zwracamy.
+SkillTreeData.FREE_NODES = { "Player_Slot1" }
+SkillTreeData.FREE_CLASS_SKILL = { Warrior = "Player_Slash", Scout = "Player_Dive", Mage = "Player_Fireball" }
 -- poradnik (krok „drzewko”): pierwszy węzeł do kupienia i dar Diamentów dokładnie na jego pierwszy poziom
 SkillTreeData.TUTORIAL_NODE = "Player_Str1"
 SkillTreeData.TUTORIAL_COST = 15 -- = cost(Player_Str1, 1); sprawdza to assert niżej
@@ -328,6 +335,14 @@ end
 
 for id in pairs(REQUIRES) do
 	assert(SkillTreeData.Nodes[id], "warunek dla nieznanego węzła: " .. id)
+end
+-- Karol 17.12 (zadanie: pierwsza umiejętność): darmowe węzły muszą istnieć
+for _, id in ipairs(SkillTreeData.FREE_NODES) do
+	assert(SkillTreeData.Nodes[id], "darmowy węzeł nie istnieje: " .. id)
+end
+for klasa, id in pairs(SkillTreeData.FREE_CLASS_SKILL) do
+	local n = SkillTreeData.Nodes[id]
+	assert(n and n.klasa == klasa and n.branch == "Skills", "darmowa umiejętność klasy nie pasuje: " .. id)
 end
 for id in pairs(PRICE) do
 	assert(SkillTreeData.Nodes[id], "cena dla nieznanego węzła: " .. id)

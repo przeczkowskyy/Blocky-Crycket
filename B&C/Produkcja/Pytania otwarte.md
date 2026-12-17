@@ -2614,3 +2614,11 @@ Dopisek: Karol (czat z agentem, 2026-12-16 ok. 22:05), po zrzutach walk z nowymi
 Gra: bc
 
 Szczegóły: nowe potwory Lasu w walce: `swiat/las_potwory_candy/podglad/walka_play_slime.jpg`, `walka_play_straznik.jpg` (Grove Guardian w świetle areny wyszedł prawie czarny); plansze Bagna i Dżungli: `swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`. Zdanie agenta (D-114): najtańszy test to zrzut obok siebie — stary Strażnik Gaju i nowy Strażnik Klepsydry w tej samej walce; jeśli wyglądają jak z jednej gry, wystarczy (a). Zmienię zdanie, jeśli gracze albo testerzy wskażą nowe potwory jako ładniejsze.
+
+## 245. Karol, Paweł: pierwsza umiejętność klasy za darmo — zostawić?
+- Od 17.12 każdy gracz ma od startu SKILL SLOT I i pierwszą umiejętność klasy (POWER SLASH / DIVE STRIKE / FIREBALL) w slocie 1; wcześniej kosztowały 15 + 20 Diamentów i poradnik ich nie kupował.
+- (a) zostaje tak; (b) poradnik kupuje slot i umiejętność za dar Diamentów (gracz uczy się drzewka); (c) jak przed zmianą.
+- Bez umiejętności postać wzorcowa nie wygrywa z trollem ani Strażnikiem Lasu (0% w kalkulatorze).
+Gra: bc
+
+Szczegóły: [[Drzewko umiejętności postaci]], sekcja „Sloty umiejętności”. Zdanie agenta (D-114): (a) albo (b) — obie dają umiejętność od pierwszej walki; (b) uczy drzewka, ale wydłuża poradnik o dwa kroki, a nowy gracz w pierwszych minutach odpada najłatwiej. (c) odpada: walki w Lesie są wtedy prawie nie do wygrania. Zmienię zdanie, jeśli dane z gry pokażą, że gracze sami kupują slot i umiejętność przed trollem.

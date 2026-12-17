@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 07:45 · Claude Code u Karola (pierwsza umiejętność klasy za darmo)
+- **Problem z regresji nocnej:** nowy gracz nie miał żadnej umiejętności — SKILL SLOT I (15 Diamentów) i pierwsza umiejętność klasy (20) trzeba było kupić, poradnik kupuje tylko STRENGTH I, a od D-292 (pkt 20) pusta lista to walka bez umiejętności. Kalkulator (postać wzorcowa, 400 walk): troll LV9 i Strażnik Gaju LV10 — 0% wygranych bez umiejętności.
+- **Zmiana (propozycja agenta, wdrożona w Studio; pytanie 245):** każdy gracz ma od startu za darmo SKILL SLOT I i pierwszą umiejętność klasy (POWER SLASH / DIVE STRIKE / FIREBALL), także w starych zapisach i po zmianie klasy; gdy żaden slot nie jest zajęty, umiejętność klasy trafia do slotu 1. Z nią troll 46–54%, Strażnik 11–17%. Diamentów za wcześniej kupione węzły nie zwracamy.
+- **Sprawdzone:** próba Play ze świeżym graczem — Wojownik, Zwiadowca i Mag: slot i umiejętność w drzewku, slot 1 zajęty, `SkillLoadoutSilnik` i bohater walki z umiejętnością, zakładka SKILLS u klienta zgodna, opróżnienie slotów wkłada umiejętność z powrotem, konsola bez błędów; testy poradnika 22/22. Gry nie publikowałem.
+- **Pliki (Pawła, na polecenie Karola „rób zadania”):** `src/shared/SkillTreeData.luau`, `src/server/SkillTree.server.luau`, `src/server/SkillSloty.server.luau`. Notatki: [[Drzewko umiejętności postaci]], [[Pytania otwarte]] 245, [[Zadania]].
+
 ## 2026-12-17 02:30 · Claude Code u Pawła (efekty umiejętności i arena walk Pustyni)
 - **Na zlecenie Pawła** („porób efekty ataków specjalnych Strażnika, zróbmy arenę walk pustynną, skończ resztę walk z efektami ataków”).
 - **Efekty umiejętności pięciu potworów Pustyni** (własne zamiast pożyczonych z Lasu):

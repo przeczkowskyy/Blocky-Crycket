@@ -34,6 +34,7 @@ tags: [gra, mechanika, progresja, drzewko, monetyzacja]
 
 ## Sloty umiejętności
 - Na starcie gracz nie ma slotów. Drzewko odblokowuje kolejne, najwyżej trzy (D-055, D-088).
+- **Wdrożone 17.12.2026, propozycja agenta Karola (pytanie 245):** na starcie każdy gracz ma za darmo SKILL SLOT I i pierwszą umiejętność swojej klasy na 1. poziomie (Wojownik POWER SLASH, Zwiadowca DIVE STRIKE, Mag FIREBALL), włożoną do slotu 1. Działa też w starych zapisach i po zmianie klasy; gdy gracz opróżni wszystkie sloty, umiejętność klasy wraca do slotu 1. Powód: od D-292 (pkt 20) pusta lista umiejętności to walka bez umiejętności, a wtedy postać wzorcowa nie wygrywa w Lesie — kalkulator, 400 walk: troll LV9 0% bez umiejętności, 46–54% z darmową; Strażnik Gaju LV10 0% bez, 11–17% z darmową (z trzema domyślnymi 14–19%). Diamentów za wcześniej kupione SKILL SLOT I i te umiejętności nie zwracamy. Kod: `SkillTreeData.FREE_NODES`, `FREE_CLASS_SKILL`, `src/server/SkillTree.server.luau` (przyznanie), `src/server/SkillSloty.server.luau` (slot 1).
 - W każdy slot gracz wkłada dowolną umiejętność, aktywną albo pasywną — np. trzy pasywki albo trzy aktywne (D-088).
 - Przykłady Pawła: raz na walkę „Kolos”, czyli +50% maksymalnego HP i obrażeń na początku walki, albo +20% Pancerza (D-088).
 - Czwartego slotu za Robuxy nie ma. Karol: „za pay-to-win” (D-088).

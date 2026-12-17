@@ -213,6 +213,27 @@ local function czekajNaProfil(player: Player)
 	end
 end
 
+-- Karol 17.12 (zadanie: pierwsza umiejętność): SKILL SLOT I i pierwsza umiejętność klasy gracza za darmo (poziom 1),
+-- jak korzenie: przyznawane przy każdym wczytaniu i po wyborze albo zmianie klasy, bez zapisu i bez Diamentów.
+-- Zwraca true, gdy coś doszło.
+local function przyznajDarmowe(player: Player, levels: { [string]: number }): boolean
+	local zmiana = false
+	local function daj(id: string?)
+		if id and Data.Nodes[id] and (levels[id] or 0) < 1 then
+			levels[id] = 1
+			zmiana = true
+		end
+	end
+	for _, id in ipairs((Data :: any).FREE_NODES or {}) do
+		daj(id)
+	end
+	local klasa = player:GetAttribute("Class")
+	if type(klasa) == "string" then
+		daj(((Data :: any).FREE_CLASS_SKILL or {})[klasa])
+	end
+	return zmiana
+end
+
 local function init(player: Player)
 	if player:GetAttribute("SkillTree") == nil then
 		player:SetAttribute("SkillTree", "{}")
@@ -234,6 +255,7 @@ local function init(player: Player)
 			levels[id] = math.max(levels[id] or 0, 1)
 		end
 	end
+	przyznajDarmowe(player, levels) -- Karol 17.12 (zadanie: pierwsza umiejętność)
 	player:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
 	loaded[player] = true
 	applyBonuses(player, levels)
@@ -300,12 +322,29 @@ local function sledzBaze(p: Player)
 	end
 end
 
+-- Karol 17.12 (zadanie: pierwsza umiejętność): wybór albo zmiana klasy po wczytaniu drzewka → darmowa umiejętność
+-- nowej klasy (przed wczytaniem przyznaje ją init)
+local function sledzKlase(p: Player)
+	p:GetAttributeChangedSignal("Class"):Connect(function()
+		if not loaded[p] or not p.Parent then
+			return
+		end
+		local levels = levelsOf(p)
+		if przyznajDarmowe(p, levels) then
+			p:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
+			applyBonuses(p, levels)
+		end
+	end)
+end
+
 Players.PlayerAdded:Connect(function(p)
 	sledzBaze(p)
+	sledzKlase(p)
 	task.spawn(init, p)
 end)
 for _, p in ipairs(Players:GetPlayers()) do
 	sledzBaze(p)
+	sledzKlase(p)
 	task.spawn(init, p)
 end
 Players.PlayerRemoving:Connect(function(p)

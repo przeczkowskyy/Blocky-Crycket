@@ -98,6 +98,16 @@ local function stan(gracz: Player, tekst: string?): any
 			zmiana = true
 		end
 	end
+	-- Karol 17.12 (zadanie: pierwsza umiejętność): żaden slot nie jest zajęty → darmowa umiejętność klasy (SkillTreeData
+	-- FREE_CLASS_SKILL) trafia do slotu 1 — nowy gracz, stary zapis bez wyboru, zmiana klasy. Opróżnienie wszystkich
+	-- slotów wkłada ją z powrotem: walka bez żadnej umiejętności jest prawie nie do wygrania.
+	if slotow >= 1 and w[1] == "" and w[2] == "" and w[3] == "" then
+		local darmowa = ((Data :: any).FREE_CLASS_SKILL or {})[gracz:GetAttribute("Class")]
+		if type(darmowa) == "string" and mam[darmowa] then
+			w[1] = darmowa
+			zmiana = true
+		end
+	end
 	if zmiana then
 		gracz:SetAttribute("SkillLoadout", HttpService:JSONEncode(w))
 	end
