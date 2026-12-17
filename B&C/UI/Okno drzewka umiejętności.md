@@ -228,6 +228,7 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - Ile węzłów na gałąź i czy węzły mają rangi (na razie 6 ikon na gałąź).
 
 ## Stan implementacji
+- [x] 2026-12-17 (agent Karola, polecenie Karola: miganie okien na telefonie): **kafle nie doskakują przy otwarciu.** Wcześniej 16 heksów doczytywało się ok. 0,27 s po pokazaniu okna. Teraz płyta czeka ukryta, aż jej obrazki będą gotowe, a tło ściemnia się od razu. Pierwsze otwarcie trwa 0,34 s, kolejne 0,03 s (`SkillTreeClient`, funkcja `pokazGdyGotowe`). Ceny na heksach mają na małym telefonie ok. 4 px: pytanie 246.
 - [x] 2026-12-09 noc (Paweł: „To dawaj drzewo teraz”, „Tak, wgraj i wdróż”): **okno w stylu Candy Sky według makiet `05`–`07` i D-256** — części z Higgsfield (`tools/drzewko_candy_czesci.py`, `assets/processed/CandyDrzewko/`, numery w `Shared.CandyKit.Drzewko`), białe kafle i kolor gałęzi po zakupie, ciecz w kolorze gałęzi dla poziomu częściowego, skróty STR I / CON I / INT I / DEX I, głowa rasy w środku, karta Candy jako podpowiedź, Diamenty lecą z licznika w oknie (11 sztuk, 0,5 s, licznik i cena odliczają się, puszczenie oddaje). Sprawdzone w Play bez kupowania
 - [ ] Do obejrzenia przez Pawła: animacja napełniania na nowych kaflach (agent nie trzymał heksa, żeby nie zmienić zapisu), telefon (zoom startowy ≥ 1,0)
 - [x] 2026-12-09: reszta D-256 — czarny obrys ikon Power Slash, Mana Flow, Ice Bolt (`tools/drzewko_ikony_obrys.py`), Dive Strike i Agility przerysowane w Higgsfield; wgrane po „tak” Pawła, w grze (raport `r-20261209-224149-206d`)

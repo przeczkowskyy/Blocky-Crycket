@@ -1275,13 +1275,84 @@ pokazWezel = function(id: string)
 end
 
 local closing = false
+-- Karol 17.12 (zadanie: UI na telefonie — miganie przy otwieraniu okien): pomiar na telefonie w Studio — po każdym
+-- otwarciu 16 kafli heksów doczytywało się na oczach gracza przez ok. 0,27 s. Teraz płyta okna (Holder) czeka ukryta,
+-- aż widoczne obrazki będą gotowe (rozgrzewane 1 × 1 px jak w PreloadUI), najdłużej CZEKAJ_NA_GRAFIKI s; tło
+-- ściemnia się od razu. Ten sam sposób co w CandyRama (sklep, Index, kuźnia). Atrybuty gui: CzekanieMs, BrakiGrafik.
+local CZEKAJ_NA_GRAFIKI = 0.6
+local nrOtwarcia, zleObrazki = 0, {} :: { [string]: boolean }
+local function pokazGdyGotowe()
+	nrOtwarcia += 1
+	local nr = nrOtwarcia
+	local ids, byl = {}, {}
+	for _, d in ipairs(holder:GetDescendants()) do
+		if (d:IsA("ImageLabel") or d:IsA("ImageButton")) and not (d :: any).IsLoaded and (d :: any).ImageTransparency < 0.95 then
+			local id = (d :: any).Image
+			local widoczny = true
+			local p: Instance? = d
+			while p and p ~= holder do
+				if p:IsA("GuiObject") and not p.Visible then
+					widoczny = false
+					break
+				end
+				p = p.Parent
+			end
+			if widoczny and id ~= "" and not byl[id] and not zleObrazki[id] then
+				byl[id] = true
+				table.insert(ids, id)
+			end
+		end
+	end
+	gui:SetAttribute("BrakiGrafik", #ids)
+	if #ids == 0 then
+		gui:SetAttribute("CzekanieMs", 0)
+		holder.Visible = true
+		return
+	end
+	holder.Visible = false
+	local etykiety = {}
+	for _, id in ipairs(ids) do
+		table.insert(etykiety, new("ImageLabel", { Name = "Podgrzewanie", BackgroundTransparency = 1, Size = UDim2.fromOffset(1, 1),
+			ImageTransparency = 0.99, Image = id }, gui))
+	end
+	task.spawn(function()
+		local t0 = os.clock()
+		while os.clock() - t0 < CZEKAJ_NA_GRAFIKI do
+			local gotowe = true
+			for _, l in ipairs(etykiety) do
+				if not l.IsLoaded then
+					gotowe = false
+					break
+				end
+			end
+			if gotowe then
+				break
+			end
+			task.wait()
+		end
+		for _, l in ipairs(etykiety) do
+			if not l.IsLoaded then
+				zleObrazki[l.Image] = true
+			end
+			l:Destroy()
+		end
+		gui:SetAttribute("CzekanieMs", math.floor((os.clock() - t0) * 1000))
+		if nr == nrOtwarcia then
+			holder.Visible = true
+		end
+	end)
+end
 local function open()
 	readLevels()
 	closing = false
 	gui.Enabled = true
 	backdrop.BackgroundTransparency = 0.45
 	animScale.Scale = 1
-	task.defer(selectTab, "Player")
+	holder.Visible = false -- do sprawdzenia grafik po zbudowaniu kafli (Karol 17.12, opis wyżej)
+	task.defer(function()
+		selectTab("Player")
+		pokazGdyGotowe()
+	end)
 end
 
 local function close()

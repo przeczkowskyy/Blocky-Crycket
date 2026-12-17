@@ -44,6 +44,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
 - **Dźwięk „Pssst”:** z biblioteki Roblox albo wygenerowany (Paweł dopuścił oba).
 
 ## Stan implementacji
+- [x] 2026-12-17 (agent Karola, Karol: „wiele komponentów miga i buguje się podczas otwierania sklepu”): **sklep nie miga przy otwarciu.** Pomiar na telefonie w Studio: przy pierwszym otwarciu 20 obrazków (tła kart, zielone guziki cen, handlarz) doczytywało się 0,4 s na oczach gracza. Rozgrzane wcześniej przez `PreloadUI`, wypadały z pamięci, gdy po nich rozgrzewało się ok. 1000 ikon. Teraz `CandyRama` ściemnia tło od razu, a płyta okna wyskakuje z kompletem grafik (czekanie 9–20 ms, najdłużej 0,6 s). `PreloadUI` po ikonach rozgrzewa okna drugi raz. To samo działa w Index, kuźni, Enchanterze i tablicy questów. Napisy kart na telefonie mają ok. 6 px: pytanie 246.
 - [x] 2026-11-30: grafiki wygenerowane i obrobione (okno-płaszcz, 9 ikon, 7 części okna z szyldem), makieta okna w drugiej wersji
 - [x] 2026-11-30: makieta przyjęta przez Pawła („wygląda naprawdę fajnie”), grafiki wgrane po jego „tak”
 - [x] 2026-11-30 (noc): **okno w grze pod przyciskiem Shop w HUD** (Paweł: „żeby na razie otwierał się z przycisku”) — `src/client/SklepRobuxClient.client.luau`, oferta-atrapy w `src/shared/SklepRobuxDane.luau`; przewijana lista, zakładki przewijają do sekcji i podświetlają się przy przewijaniu; przycisk kupna na razie tylko odpowiada napisem handlarza

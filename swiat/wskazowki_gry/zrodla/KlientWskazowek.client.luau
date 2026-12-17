@@ -594,6 +594,23 @@ local function puls()
 	TweenService:Create(skala, TweenInfo.new(U.puls_s, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 end
 
+-- Karol 17.12 (przegląd UI na telefonie): wskazówki mówiły „press E”, a telefon nie ma klawisza E — na ekranie
+-- dotykowym „tap the button” (żółte kółko z łapką przy obiekcie), na padzie „press X” (domyślny klawisz podpowiedzi)
+local function naUrzadzenie(t: string): string
+	local UIS = game:GetService("UserInputService")
+	local dotyk = UIS.TouchEnabled and not UIS.KeyboardEnabled
+	pcall(function()
+		if (UIS :: any).PreferredInput == (Enum :: any).PreferredInput.Touch then
+			dotyk = true
+		end
+	end)
+	local zamiana = if dotyk then "tap the button" elseif UIS.GamepadEnabled and not UIS.KeyboardEnabled then "press X" else nil
+	if not zamiana then
+		return t
+	end
+	return (string.gsub(t, "[Pp]ress E%f[%W]", zamiana))
+end
+
 local function odswiez()
 	podepnijLasy()
 	local s, korzen = stanGracza()
@@ -607,7 +624,7 @@ local function odswiez()
 		return
 	end
 	if not biezacy or biezacy.id ~= k.id or biezacy.tekst ~= k.tekst then
-		napis.Text = if C and U.candy_wielkie_litery then string.upper(k.tekst) else k.tekst
+		napis.Text = if C and U.candy_wielkie_litery then string.upper(naUrzadzenie(k.tekst)) else naUrzadzenie(k.tekst)
 		dopasujDoEkranu()
 		if biezacy then
 			puls()

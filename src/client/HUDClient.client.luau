@@ -19,7 +19,7 @@ local RS = game:GetService("ReplicatedStorage")
 
 -- === USTAWIENIA ===
 local REF_H = 1080 -- grubości obrysów w modelu są podane w px @1080p
-local COLUMN_H_MOBILE = 0.62 -- telefon: wysokość kolumny sześciu przycisków (przycisk ok. 35 × 107 px przy 375 px ekranu)
+local COLUMN_H_MOBILE = 0.48 -- telefon: wysokość kolumny sześciu przycisków (Karol 17.12: było 0.62 — za duże, wchodziło w drążek)
 local LOADING_TIMEOUT = 30
 local AFTER_LOADING_FADE = 0.7 -- s: loading screen kończy fade-out (0.6 s)
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -288,23 +288,52 @@ end
 -- szukają wskazówki Karola: HUD/LeftColumn/TeleportSlot/Teleport). Układ i proporcje: tools/hud_pety_build_gui.py.
 local column = hud:WaitForChild("LeftColumn") :: Frame
 local columns = { column }
-if UIS.TouchEnabled and not UIS.KeyboardEnabled then
-	-- Telefon: kolumna zaczyna się tuż pod panelem gracza i jest wyższa względem ekranu niż na komputerze, żeby
-	-- przycisk miał ok. 38 px przy 375 px ekranu. Dół kolumny (ok. 80% ekranu) wchodzi w strefę drążka — do oceny.
-	column.AnchorPoint = Vector2.new(0, 0)
-	column.Size = UDim2.fromScale(1, COLUMN_H_MOBILE)
-	local function podPanel()
-		local h = hud.AbsoluteSize.Y
-		if h <= 0 then
-			return
-		end
-		local dol = (panel.AbsolutePosition.Y + panel.AbsoluteSize.Y - hud.AbsolutePosition.Y) / h
-		column.Position = UDim2.fromScale(column.Position.X.Scale, dol + 0.015)
+-- Karol 17.12 (zadanie: UI na telefonie — „bloki zakładek są trochę za duże, przez co niewygodnie się chodzi”):
+-- kolumna o ok. 1/4 niższa (COLUMN_H_MOBILE 0.62 → 0.48), więc kończy się ok. 2/3 wysokości ekranu, nad miejscem,
+-- gdzie kciuk zaczyna ruch drążkiem (drążek Robloxa łapie dotyk w lewych 40% ekranu poniżej jego górnej 1/3,
+-- a przycisk przejmuje dotyk). Telefon rozpoznaje też PreferredInput = Touch; atrybut HUD „TelefonProba” (ustawiany
+-- w Play przez próbę na symulatorze, gdzie Studio zgłasza klawiaturę) włącza ten sam układ.
+local ukladKomputera = { anchor = column.AnchorPoint, size = column.Size, pos = column.Position }
+local function jestTelefon(): boolean
+	if hud:GetAttribute("TelefonProba") == true then
+		return true
 	end
-	podPanel()
-	hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(podPanel)
-	panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(podPanel)
+	local ok, pref = pcall(function()
+		return (UIS :: any).PreferredInput
+	end)
+	if ok and pref == (Enum :: any).PreferredInput.Touch then
+		return true
+	end
+	return UIS.TouchEnabled and not UIS.KeyboardEnabled
 end
+local function podPanel()
+	if not jestTelefon() then
+		return
+	end
+	local h = hud.AbsoluteSize.Y
+	if h <= 0 then
+		return
+	end
+	local dol = (panel.AbsolutePosition.Y + panel.AbsoluteSize.Y - hud.AbsolutePosition.Y) / h
+	column.Position = UDim2.fromScale(column.Position.X.Scale, dol + 0.015)
+end
+local function ukladKolumny()
+	if jestTelefon() then
+		-- Telefon: kolumna zaczyna się tuż pod panelem gracza
+		column.AnchorPoint = Vector2.new(0, 0)
+		column.Size = UDim2.fromScale(1, COLUMN_H_MOBILE)
+		podPanel()
+	else
+		column.AnchorPoint, column.Size, column.Position = ukladKomputera.anchor, ukladKomputera.size, ukladKomputera.pos
+	end
+end
+ukladKolumny()
+hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(podPanel)
+panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(podPanel)
+hud:GetAttributeChangedSignal("TelefonProba"):Connect(ukladKolumny)
+pcall(function()
+	UIS:GetPropertyChangedSignal("PreferredInput" :: any):Connect(ukladKolumny)
+end)
 
 ------------------------------------------------ przyciski i panel: od razu na miejscu
 -- Paweł 24.11: „żeby się wyświetlały natychmiast, a nie ze spowolnieniem” — dawniej panel zjeżdżał z góry (0,5 s),

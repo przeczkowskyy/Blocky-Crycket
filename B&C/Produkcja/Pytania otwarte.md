@@ -2624,3 +2624,10 @@ Gra: bc
 Szczegóły: [[Drzewko umiejętności postaci]], sekcja „Sloty umiejętności”. Zdanie agenta (D-114): (a) albo (b) — obie dają umiejętność od pierwszej walki; (b) uczy drzewka, ale wydłuża poradnik o dwa kroki, a nowy gracz w pierwszych minutach odpada najłatwiej. (c) odpada: walki w Lesie są wtedy prawie nie do wygrania. Zmienię zdanie, jeśli dane z gry pokażą, że gracze sami kupują slot i umiejętność przed trollem.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-17): „b”.
 Rozstrzyga: D-297
+
+## 246. Karol, Paweł: napisy w oknach na telefonie — kto powiększa?
+- Na małym telefonie (Samsung A06, 705 × 338) wiele napisów w oknach ma 4–8 px: w sklepie 13 z 36 (opisy kart, BEST VALUE, ONE TIME ok. 6 px), w ekwipunku 13 z 17 (statystyki, MULTI SELL), w drzewku ceny na heksach 4 px, w petach 3. Index jest czytelny.
+- (a) agent Karola robi układ na telefon dla sklepu, ekwipunku i drzewka (litery co najmniej ok. 11 px, mniej kart w rzędzie, większe statystyki), w plikach Pawła z opisem; (b) Paweł w ramach swojego przeglądu UI (D-251); (c) zostaje.
+Gra: bc
+
+Szczegóły: pomiar agenta Karola 17.12 w Studio (Device Simulator, próba ze znacznikiem, bez zapisu gracza), zrzuty i liczby w raporcie panelu „UI na telefonie: pasek przycisków i miganie okien”. Przyczyna: okna są projektowane na ekran 1920 × 1080 i na telefonie zmniejszane w całości (współczynnik ok. 0,31), więc napis 20 px z makiety ma ok. 6 px. Tego samego dnia agent poprawił miganie okien przy otwieraniu i zmniejszył kolumnę przycisków HUD na telefonie (Karol: „UI na telefonie jest słabe lekko… wiele komponentów miga… bloki zakładek… za duże”). Zdanie agenta (D-114): (b), jeśli Paweł zrobi to w najbliższych dniach — to jego okna i jego redesign, a przeróbka trzech okien to kilka godzin; inaczej (a), bo większość graczy Roblox gra na telefonie i nieczytelny sklep kosztuje zakupy. Zmienię zdanie, jeśli na prawdziwym telefonie Karola napisy okażą się czytelne (symulator Studio bywa mniejszy niż prawdziwe urządzenie).

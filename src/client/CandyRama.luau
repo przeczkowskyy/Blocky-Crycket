@@ -30,6 +30,7 @@ CandyRama.LG = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 CandyRama.FREDOKA = Font.new("rbxasset://fonts/families/FredokaOne.json")
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local CZEKAJ_NA_GRAFIKI = 0.6 -- s: najdłuższe czekanie płyty okna na swoje obrazki (Karol 17.12, opis w zbuduj)
 
 function CandyRama.new(class: string, props: { [string]: any }, parent: Instance?): any
 	local o = Instance.new(class)
@@ -206,14 +207,87 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 	CandyRama.sprezyna(zamknijPrzycisk)
 
 	local otwarteF, zamykanie = false, false
+	-- Karol 17.12 (zadanie: UI na telefonie — „wiele komponentów miga i buguje się podczas otwierania sklepu”).
+	-- Pomiar 17.12 (telefon w Studio): przy pierwszym otwarciu sklepu 20 obrazków (tła kart, guziki cen, handlarz)
+	-- doczytywało się jeszcze 0,4 s po pokazaniu okna, choć PreloadUI je rozgrzał — wypadły z pamięci, gdy po nich
+	-- rozgrzewało się ok. 1000 ikon. Teraz tło ściemnia się od razu, a płyta okna wyskakuje dopiero, gdy jej widoczne
+	-- obrazki są gotowe (rozgrzewane jak w PreloadUI: 1 × 1 px, prawie przezroczyste), najdłużej CZEKAJ_NA_GRAFIKI s.
+	-- Gdy wszystko jest w pamięci, okno wyskakuje bez czekania. Atrybuty gui dla prób: CzekanieMs, BrakiGrafik.
+	local nrOtwarcia, zleObrazki = 0, {} :: { [string]: boolean }
+	local function brakujaceObrazki(): { string }
+		local ids, byl = {}, {}
+		for _, d in ipairs(panel:GetDescendants()) do
+			if (d:IsA("ImageLabel") or d:IsA("ImageButton")) and not (d :: any).IsLoaded then
+				local id = (d :: any).Image
+				local widoczny = true
+				local p: Instance? = d
+				while p and p ~= panel do
+					if p:IsA("GuiObject") and not p.Visible then
+						widoczny = false
+						break
+					end
+					p = p.Parent
+				end
+				if widoczny and id ~= "" and not byl[id] and not zleObrazki[id] then
+					byl[id] = true
+					table.insert(ids, id)
+				end
+			end
+		end
+		return ids
+	end
+	local function pop()
+		holder.Visible = true
+		animScale.Scale = 0.8
+		TS:Create(animScale, POP, { Scale = 1 }):Play()
+	end
 	local function otworz()
 		zamykanie = false
 		otwarteF = true
 		gui.Enabled = true
 		backdrop.BackgroundTransparency = 1
 		TS:Create(backdrop, TweenInfo.new(0.2), { BackgroundTransparency = 0.45 }):Play()
-		animScale.Scale = 0.8
-		TS:Create(animScale, POP, { Scale = 1 }):Play()
+		nrOtwarcia += 1
+		local nr = nrOtwarcia
+		local braki = brakujaceObrazki()
+		gui:SetAttribute("BrakiGrafik", #braki)
+		if #braki == 0 then
+			gui:SetAttribute("CzekanieMs", 0)
+			pop()
+			return
+		end
+		holder.Visible = false
+		local etykiety = {}
+		for _, id in ipairs(braki) do
+			table.insert(etykiety, CandyRama.new("ImageLabel", { Name = "Podgrzewanie", BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(1, 1), ImageTransparency = 0.99, Image = id }, gui))
+		end
+		task.spawn(function()
+			local t0 = os.clock()
+			while os.clock() - t0 < CZEKAJ_NA_GRAFIKI do
+				local gotowe = true
+				for _, l in ipairs(etykiety) do
+					if not l.IsLoaded then
+						gotowe = false
+						break
+					end
+				end
+				if gotowe then
+					break
+				end
+				task.wait()
+			end
+			for _, l in ipairs(etykiety) do
+				if not l.IsLoaded then
+					zleObrazki[l.Image] = true -- nie wczytał się w czasie: przy następnym otwarciu na niego nie czekamy
+				end
+				l:Destroy()
+			end
+			gui:SetAttribute("CzekanieMs", math.floor((os.clock() - t0) * 1000))
+			if nr == nrOtwarcia and otwarteF then
+				pop()
+			end
+		end)
 	end
 	local function zamknij()
 		if zamykanie or not otwarteF then

@@ -53,10 +53,20 @@ local widziane: { [string]: boolean } = {}
 local pilne: { string } = {} -- okna, HUD, części Candy
 local reszta: { string } = {} -- tabele ikon
 
+-- Karol 17.12 (zadanie: UI na telefonie, miganie przy otwieraniu sklepu): pomiar na telefonie w Studio — po
+-- rozgrzaniu ok. 1000 obrazków tła kart sklepu, guziki cen i handlarz (rozgrzane NA POCZĄTKU, z oknami) znów nie
+-- były gotowe przy pierwszym otwarciu; ikony rozgrzewane po nich wypchnęły je z pamięci. Dlatego po ikonach obrazki
+-- okien, HUD i części Candy rozgrzewają się jeszcze raz (atrybut Powtorka = true, gdy ta druga runda się odbyła).
+local oknaWszystkie: { string } = {} -- kopia kolejki „pilne” do drugiej rundy
+local ikonyByly, powtorzone = false, false
+
 local function dodaj(lista: { string }, id: any): boolean
 	if typeof(id) == "string" and id ~= "" and id ~= "rbxassetid://0" and not widziane[id] then
 		widziane[id] = true
 		table.insert(lista, id)
+		if lista == pilne then
+			table.insert(oknaWszystkie, id)
+		end
 		return true
 	end
 	return false
@@ -94,8 +104,18 @@ end
 ------------------------------------------------------------ kolejka: partiami, okna przed ikonami
 local function nastepnaPartia(): { string }?
 	local zrodlo = if #pilne > 0 then pilne elseif #reszta > 0 then reszta else nil
+	if not zrodlo and ikonyByly and not powtorzone then
+		-- druga runda okien po ikonach (Karol 17.12, opis przy dodaj)
+		powtorzone = true
+		script:SetAttribute("Powtorka", true)
+		table.move(oknaWszystkie, 1, #oknaWszystkie, 1, pilne)
+		zrodlo = if #pilne > 0 then pilne else nil
+	end
 	if not zrodlo then
 		return nil
+	end
+	if zrodlo == reszta then
+		ikonyByly = true
 	end
 	local ile = #zrodlo
 	local n = math.min(PARTIA, ile)
