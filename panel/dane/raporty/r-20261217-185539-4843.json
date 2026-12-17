@@ -1,0 +1,31 @@
+{
+ "id": "r-20261217-185539-4843",
+ "tytul": "Poradnik: żółty „!”, obwódka slime'a, kursor w oknie petów; bez GOAL; mniejsze strzałki statów; czytelniejsza karta (wersja 1575)",
+ "opis_md": "Poprawki z uwag Karola po grze (17.12 wieczór, 6 zrzutów).\n\n**Poradnik**\n- Nad postacią, do której trzeba podejść, jest sam żółty „!” (lekko pulsuje) zamiast żółtej strzałki-trójkąta.\n- Pierwszy slime ma żółtą migającą obwódkę zamiast znaku nad głową.\n- Krok petów bez plansz i bez przenoszenia do zagrody:\n  - strzałka „OPEN PETS” na przycisku;\n  - w oknie petów kursor dwa razy przeciąga peta na wolny slot z napisem „DRAG A PET HERE”;\n  - krok kończy się po pokazie albo gdy gracz sam założy peta.\n- Próba całego poradnika w Play od zera: 19 z 19 punktów, konsola bez błędów.\n\n**Pasek GOAL** usunięty z gry. Zakładka GOALS w tablicy questów została, to osobne okno.\n\n**Walka:** strzałki rozwijania statystyk są ok. 40% mniejsze i przyklejone pod portretem. Pole dotyku zostało duże. Próba na PC i telefonie 844×390 bez błędów.\n\n**Karta przedmiotu:**\n- opisy 17 pkt zamiast 13, dopiski 15 zamiast 12, ciemniejszy szary;\n- krój BuilderSans Bold;\n- na telefonie karta nie maleje już poniżej 90% (było 72%), więc opis ma ok. 15 px zamiast ok. 9.\n\nKrój odchodzi od kanonu D-254 (Fredoka). Plansza A/B pokazuje oba kroje w tej samej wielkości: czytają się podobnie. Wybór należy do Was, pytanie 248.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-17T18:55:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/poradnik/zrodla/KlientPoradnika.client.luau",
+   "etykieta": "Poradnik"
+  },
+  {
+   "typ": "plik",
+   "cel": "src/client/PodpowiedzPrzedmiotu.luau",
+   "etykieta": "Karta przedmiotu"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
+   "etykieta": "Walka"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}
