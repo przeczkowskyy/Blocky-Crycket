@@ -2668,3 +2668,10 @@ Gra: bc
 Szczegóły: zmiana w `src/client/EquipmentPanelClient.client.luau` (commit dae8d1d1, plik Pawła na polecenie Karola z 17.12, gdy Paweł jest na wakacjach). W EQ został nieużywany kod `SkillStrip`. Zdanie agenta (D-114): (a) — jedno miejsce zakładania jest prostsze dla nowego gracza, a podgląd w EQ daje to, czego brakowało Karolowi (widać, co jest założone); (b) kosztuje ok. pół dnia i dubluje logikę drzewka. Zmienię zdanie, jeśli Karol po zagraniu powie, że chce przeciągać umiejętności w EQ.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-17 ok. 23:30): „Nie muszą być w EQ, skoro już mają swoje miejsce w panelu skilli” — wariant (c).
 Rozstrzyga: D-300
+
+## 250. Karol: koszty kuźni Pustyni — 650 Rybek wykucie, 1000 zaklęcie?
+- Kuźnia Pustyni (D-299, 18.12) ma robocze koszty: wykucie 650 Rybek, zaklęcie 1000 (Dżungla mniej; przy wyższych kwotach zaklęty Unique SSS przekraczał limit kwoty w danych).
+- (a) zostają, do sprawdzenia przy balansie (D-280); (b) policzyć od razu z kalkulatorem tempa gry.
+Gra: bc
+
+Szczegóły: `swiat/kuznia/ustawienia.json` (kraina `pustynia`), README kuźni. Zdanie agenta (D-114): (a) — Pustynia jest zamknięta dla graczy, a pełny balans i tak przyjdzie z optymalizacją ekonomii; liczby są w jednym pliku. Zmienię zdanie, jeśli testerzy po otwarciu Pustyni nie będą mieli Rybek na pierwsze wykucie po 20 minutach gry.

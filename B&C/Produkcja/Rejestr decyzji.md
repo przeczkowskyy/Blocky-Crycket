@@ -2036,3 +2036,11 @@ Gra: bc
 - Zakładanie umiejętności zostaje w zakładce SKILLS drzewka (D-279). Podgląd trzech slotów w nagłówku plecaka EQ (agent Karola, 17.12, commit dae8d1d1) znika; tytuł BACKPACK wraca do pełnej szerokości.
 - Zamyka prośbę Karola z 11.12 o sloty na umiejętności w ekwipunku. Rozstrzyga pytanie 249 (wariant (c)).
 
+### D-301 Nocą agent sam przyjmuje swój zalecany wariant, gdy Karol długo nie odpowiada na pytanie
+✅ zatwierdzona · praca agentów / sesje nocne · 2026-12-18 · źródło: Karol na czacie z agentem 18.12 ok. 00:10, na start sesji nocnej · zdecydował: Karol 2026-12-18
+Gra: wspolne
+- Karol: „Gdybym nie odpowiadał długo na jakieś pytania, to w sesjach nocnych pozwalam na auto akcept ich”.
+- Jak agent to stosuje: tylko w sesji nocnej, tylko pytania do Karola, po ok. 1 h bez odpowiedzi; przyjmuje wariant, który sam zalecił (gdy brak zalecenia — najtańszy odwracalny).
+- Zapis jawny: pod pytaniem „Odpowiedź (auto-akcept nocny wg D-301)”, w rejestrze podpis `zdecydował: Karol <data> (auto-akcept nocny wg D-301, sprawy nie rozpatrywał)`; rano lista auto-akceptów w raporcie, każdy do cofnięcia.
+- Nie dotyczy pytań do Pawła, wydatków poza istniejącymi zgodami ani rzeczy nieodwracalnych; zasady z CLAUDE.md (sekrety, publiczne repo, cudze pliki) bez zmian.
+
