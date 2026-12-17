@@ -2,8 +2,23 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T22:09:44+01:00",
+ "aktualizacja": "2026-12-17T22:10:15+01:00",
  "prace": [
+  {
+   "id": "okna-pawla",
+   "tytul": "Zalegle okna Pawla: przeglad i poprawki",
+   "stan": "w_toku",
+   "start": "2026-12-17T22:10:15+01:00",
+   "koniec_szacowany": "2026-12-18T04:10:15+01:00",
+   "aktualizacja": "2026-12-17T22:10:15+01:00",
+   "obszary": [
+    "src/client",
+    "src/shared/Items.luau",
+    "swiat/kuznia"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "pustynia-gra",
    "tytul": "Pustynia: warstwa gry za zamknieta brama",
