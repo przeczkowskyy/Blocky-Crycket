@@ -44,5 +44,19 @@ Dżungli nie trzeba ruszać: po pojawieniu się mapy sama zdejmuje „coming soo
 Dżungla dziś: zwykłe 64–84%, Pancernik Ruin 30 / 42 / 52%, Wąż Stu Lian 22 / 20 / 18% (D-111: 34 / 40 / 34%).
 
 ## Braki (poza tą pracą)
-Przelot pierwszego wejścia, questy Karczmy, wpisy Indexu, ikony potworów w panelu walki, zwykłe i epickie sety Pustyni
-(kuźnia Pustyni i trzy legendy są od 17.12 — `swiat/kuznia/README.md`), Pustynia w `AutoWalka`, `teleport_chmury`, `cutscenka_biomu`, `poradnik`, `bizuteria`.
+Przelot pierwszego wejścia, questy Karczmy, zwykłe i epickie sety Pustyni (kuźnia Pustyni i trzy legendy są od 17.12 —
+`swiat/kuznia/README.md`), Pustynia w `AutoWalka`, `teleport_chmury`, `cutscenka_biomu`, `poradnik`, `bizuteria`.
+
+## Uzupełnienia z 18.12.2026 (agent Karola, zadanie „Pustynia — braki Pawła”)
+- **Jajko Pustyni (błąd P07 z 17.12):** to nie był błąd gry. Jajko stoi za bramą Dżungli (bez `PokonalStraznikaDzungli` gracz jest
+  cofany do x 2344), a otwarcie bramy uruchamia scenkę klucza, która trzyma postać i kamerę — E w jej trakcie nic nie robi.
+  Po scence (stan `otwarta`, kamera Custom) E kupuje jajko: Gold 5000→2300 (−2700), `PetyKupioneJajkaPustyni` 0→1, zdarzenie
+  „wyklucie”, 0 błędów konsoli. Próba ma teraz `--tylko-jajko` (P07 + P09 + P08 po otwarciu bramy Dżungli, bez walk, ok. 1,5 min)
+  i diagnozę stanowiska jajka (`P07_diag`: podpowiedź, odległość, pozycja gracza).
+- **Portrety potworów w panelu walki:** pięć przezroczystych portretów 512 px (render Blendera z obrysem, popiersia dla
+  Piaskowira, Sfinksa i Strażnika) — `python -B swiat/pustynia_potwory/render.py portrety` → `swiat/test_walki2/ikony/<klucz>.png`
+  → `ikony_potworow.py wgraj` (rejestr `swiat/test_walki2/ikony_potworow.json`, moduł `IkonyPotworow`, 20 wpisów). Wgrane 18.12,
+  moderacja „Approved”.
+- **Index (P09):** zakładka DESERT w ITEMS (piaskowa zakładka `IdxKrainaPiaskowa`, zestaw Hourglass Warden klasy gracza) i wiersz
+  jajka Pustyni w PETS (ikona jajka z Blendera `JajkoIkonaPustyni`, pięć petów z ikonami; przy czterech krainach lista się
+  przewija). Obrazy wgrane przez `tools/wgraj_obrazy.py` (rejestr `swiat/pustynia_pas_gra/rejestr_obrazow.json`).

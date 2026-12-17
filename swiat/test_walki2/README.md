@@ -903,6 +903,11 @@ się wczyta (atrybut portretu `Portret` = `piksele` / `laduje` / `obraz`) — be
 wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja „Approved”. Próba w Play:
 `swiat/las_pas_gra/testy/proba_tabliczek.py` (punkty T<biom>p).
 
+**Pustynia (18.12.2026):** pięć portretów (`skarabeusz_kulacz`, `piaskowir`, `skorpion_cierniogon`, `kamienny_sfinks`,
+`straznik_klepsydry`) robi `python -B swiat/pustynia_potwory/render.py portrety` — przezroczysty render Blendera 512 px z obrysem
+(popiersie dla trzech wyższych), ta sama obróbka co wyżej, prosto do `ikony/<klucz>.png`; w `ikony_potworow.py` mają źródło `None`
+(`obrob --biom pustynia` tylko zapisuje je w rejestrze, `wgraj` wysyła). Moduł `IkonyPotworow` ma 20 wpisów.
+
 ## Pliki
 
 | Plik | Co robi |

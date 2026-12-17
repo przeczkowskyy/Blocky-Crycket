@@ -397,13 +397,19 @@ def main():
         def p07_p08():
             """P07 (kupno jajka) i P08 (konsola) — też osobno: --tylko-jajko."""
             # ================================================================ P07 jajko Pustyni
+            pj = js(KOD["punkt_jajka"], "Server")
+            # scenka klucza bramy startuje dopiero, gdy gracz jest w krainie bramy (za Dżunglą, tam stoi jajko) i panuje spokój
+            # (2,5 s) — po walkach gracz stoi na arenie Pustyni, więc najpierw stajemy przy jajku, potem czekamy, aż scenka
+            # się skończy (stan „otwarta”, kamera Custom, podpowiedzi E znów włączone); E w jej trakcie nic nie robi
+            # (18.12: tak wyglądał „błąd P07” — to nie błąd gry)
+            if pj:
+                przestaw(pj[0] - 5, pj[1], pj[2], 1.0)
             bk = js(KOD["brama_krain"], "Client")
             if not bk.get("brak"):
                 bk = czekaj_na(lambda: (lambda x: x if (x.get("stan") == "otwarta" and x.get("kamera") == "Custom") else None)(
-                    js(KOD["brama_krain"], "Client")), 90, 1.0) or js(KOD["brama_krain"], "Client")
-                time.sleep(1.0)
+                    js(KOD["brama_krain"], "Client")), 120, 1.0) or js(KOD["brama_krain"], "Client")
+                time.sleep(1.5)
             zapisz("P07_brama_krain", bk)
-            pj = js(KOD["punkt_jajka"], "Server")
             prompty = js(KOD["prompty"], "Client")
             luau(KOD["gracz_ustaw"] % ("Gold", "5000"), "Server")
             time.sleep(1.0)

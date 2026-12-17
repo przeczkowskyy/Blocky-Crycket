@@ -18,6 +18,8 @@ Status: potwory przyjęte, jajko w wariancie **B** (D-293, Paweł 16.12.2026). R
     python -B swiat/pustynia_potwory/render.py            # przeciwnicy i porównanie
     python -B swiat/pustynia_potwory/render.py runda3     # plansza rundy 3
     python -B swiat/pustynia_potwory/render.py kontrola   # kontrast z piaskiem przed i po
+    python -B swiat/pustynia_potwory/render.py portrety   # 5 przezroczystych portretów do panelu walki (→ swiat/test_walki2/ikony/)
+    JAJKO_IKONA=1 blender -b --factory-startup --python swiat/pustynia_potwory/jajko_blender.py -- <folder>   # ikona 2D jajka Pustyni (Index)
     python -B swiat/pustynia_potwory/render.py poprawki   # plansza rundy 2
     python -B swiat/pustynia_potwory/render.py jajko      # plansza jajka
     python -B swiat/pustynia_potwory/render.py robocze piaskowir   # szybki podgląd jednego

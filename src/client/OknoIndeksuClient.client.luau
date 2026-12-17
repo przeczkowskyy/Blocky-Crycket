@@ -59,7 +59,7 @@ local KRAINY_PASKA = {
 	{ id = "pustynia", nazwa = "DESERT", czesc = "KrainaPustynia" },
 	{ id = "unique", nazwa = "UNIQUE", czesc = "KrainaUnique" },
 }
-local KROK_KRAIN = 218 -- odstęp zakładek krain w pasku (212 px zakładka + 6; pięć zakładek mieści się obok podpowiedzi)
+local KROK_KRAIN = 222 -- odstęp zakładek krain w pasku (212 px zakładka + 10, bez nakładania się wybranej o 8 %; pięć zakładek mieści się obok podpowiedzi)
 
 local zakladka = "pets"
 local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / pustynia / unique)
