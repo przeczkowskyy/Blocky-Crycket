@@ -69,6 +69,8 @@ class TestSciezek(unittest.TestCase):
         inne = {"HumanoidRootPart", "PlayerGui", "LasPotworyBaner", "LasPotworyBohater"}
         # D-287 (16.12.2026): ServerStorage/AutoWalka/Sprawdz tworzy src/server/AutoWalka.server.luau (seria auto-walki)
         inne |= {"Sprawdz"}
+        # 17.12.2026: opcjonalny moduł kontenera — ma go tylko Pustynia (swiat/pustynia_pas_gra/zbuduj.py SKRYPTY)
+        inne |= {"PrzygotowanieAktorow"}
         for nazwa, tekst in (("serwer", SERWER), ("klient", KLIENT)):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
             with self.subTest(plik=nazwa):

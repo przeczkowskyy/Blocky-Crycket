@@ -30,7 +30,8 @@
 		      "czy", zrodlo  → { ok, powod }      czy bieżącą walkę gracza z tego źródła wolno pominąć
 		      "pomin", zrodlo → { ok, powod, nastepnaOd? }   pominięcie: tablica zwalnia sesję od razu; las — gdy jego
 		                                                      kontener ma Sygnaly/ZwolnijPoPominieciu (README)
-		  zrodlo = nazwa kontenera z zamkniętej listy (TestWalki2, LasPasGra, LasPotwory, BagnoPasGra, DzunglaPasGra). Bez zgody → odmowa.
+		  zrodlo = nazwa kontenera z zamkniętej listy (TestWalki2, LasPasGra, LasPotwory, BagnoPasGra, DzunglaPasGra,
+		  PustyniaPasGra). Bez zgody → odmowa.
 		  D-291: walki z krain tylko z przepustką SKIP PASS (atrybut gracza SkipPass), bez niej powod "brak_przepustki".
 		• walki z lasów liczy ich własny serwer (SerwerPotworow) — tutaj trafiają przez MOSTEK: serwer słucha
 		  Sygnaly/WynikWalki (BindableEvent) kontenerów LasPasGra i LasPotwory, gdy go mają (las-pas ma; stary las
@@ -86,8 +87,10 @@ end
 -- źródła walk dla pamięci pomijania: ten kontener i kontenery lasów (mostek przez Sygnaly/WynikWalki);
 -- 17.11.2026: też Bagno (BagnoPasGra, swiat/bagno_pas_gra — ten sam kod potworów co las-pas);
 -- 18.11.2026: też Dżungla (DzunglaPasGra, swiat/dzungla_pas_gra — ten sam kod)
-local ZRODLA = { [kontener.Name] = true, LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true }
-local ZRODLA_LASU = { LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true }
+-- 17.12.2026: też Pustynia (PustyniaPasGra, swiat/pustynia_pas_gra — ten sam kod; kraina za zamkniętą bramą)
+local ZRODLA = { [kontener.Name] = true, LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true,
+	PustyniaPasGra = true }
+local ZRODLA_LASU = { LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true, PustyniaPasGra = true }
 
 local ostatniaProsba: { [Player]: number } = {}
 local ostatniePominiecie: { [Player]: number } = {}

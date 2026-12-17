@@ -1313,6 +1313,18 @@ if kontener:GetAttribute("TestBezBiomu") == true then
 	warn(P .. opisBiomu)
 end
 
+-- 17.12.2026 (Pustynia): opcjonalny moduł kontenera Moduly/PrzygotowanieAktorow dokłada aktorów, których nie ma
+-- w Workspace/TestWalki2/Aktorzy od budowy (Pustynia: rigi z ReplicatedStorage/PustyniaPotwory). Las, Bagno i Dżungla
+-- go nie mają — dla nich nic się nie zmienia.
+do
+	local przyg = moduly:FindFirstChild("PrzygotowanieAktorow")
+	if przyg and przyg:IsA("ModuleScript") then
+		local ok, blad = pcall(require, przyg)
+		if not ok then
+			warn(P .. "PrzygotowanieAktorow: " .. tostring(blad))
+		end
+	end
+end
 kontener:SetAttribute("SzablonyGotowe", kopiujSzablony())
 
 przygotujStrefy()

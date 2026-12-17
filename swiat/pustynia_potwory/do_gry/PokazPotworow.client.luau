@@ -11,6 +11,12 @@ if not RunService:IsStudio() then
 	return -- kraina zamknięta dla graczy: w opublikowanej grze pokaz nie działa
 end
 local kontener = script.Parent
+-- 17.12.2026 (agent Karola): gdy stoi warstwa gry Pustyni (Workspace/PustyniaPasGra, swiat/pustynia_pas_gra), potwory
+-- na mapie wystawia ona i z nimi się walczy — pokaz by je podwajał
+local gra = workspace:WaitForChild("PustyniaPasGra", 5)
+if gra and gra:GetAttribute("Wygenerowane") == true then
+	return
+end
 
 local moduly = workspace:WaitForChild("TestWalki2", 60)
 moduly = moduly and moduly:WaitForChild("Moduly", 30)

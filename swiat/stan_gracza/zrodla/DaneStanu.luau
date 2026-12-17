@@ -65,7 +65,7 @@ return {
 		lup = { zloto = 1000000, doswiadczenie = 1000000, tokeny_krainy = 100, gemy = 100, shard_ewolucji = 10 },
 	},
 	publikacja = { zapas_s = 6, min_s = 1.5, odstep_pokaz_s = 0.5 },
-	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra" },
+	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra" },
 	nagrody = { zrodla = { "Questy", "MistrzGier", "Poradnik" } },
 	wydatki = { zrodla = { "PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria" }, kwota_maks = 1000000 },
 	bony = { maks_s = 3600 },
@@ -81,7 +81,7 @@ return {
 	kara = {
 		procent = 0.05,
 		limit_lupu = { baza = 22, na_poziom = 9 },
-		zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra" },
+		zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra" },
 		atrybut_wylacznika = "KaraPrzegranej",
 		komunikat = "Defeat: −%s, +%d XP",
 		komunikat_bez_zlota = "Defeat: +%d XP",
@@ -2705,5 +2705,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 9999, 5, "ok" } },
 		},
 	},
-	skrot = "2352a9482af0",
+	skrot = "6dfae9ddc89f",
 }

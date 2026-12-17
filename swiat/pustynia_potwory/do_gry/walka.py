@@ -61,6 +61,17 @@ POTWORY = {
 
 
 def przeciwnik(i, dane):
+    """17.12.2026 (agent Karola): liczby walki z warstwy gry krainy (swiat/pustynia_pas_gra/przeciwnicy.py — przepis
+    z „mod” niżej i strojenie), żeby próbne walki i gra walczyły tak samo. Stary przepis zostaje w przeciwnik_pokazu."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("przeciwnicy_pustyni_dla_walki",
+                                                  os.path.join(REPO, "swiat", "pustynia_pas_gra", "przeciwnicy.py"))
+    prz = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(prz)
+    return prz.przeciwnik(i, dane)
+
+
+def przeciwnik_pokazu(i, dane):
     w = POTWORY[i]
     b = copy.deepcopy({p["id"]: p for p in dane["przeciwnicy"]}[w["baza"]])
     k, m = K_KRAINY, b["modyfikatory"]

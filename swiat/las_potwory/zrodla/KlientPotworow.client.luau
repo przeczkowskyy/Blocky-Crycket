@@ -338,6 +338,18 @@ local function przygotujAktorow(): (boolean, string?)
 	return true, nil
 end
 
+-- 17.12.2026 (Pustynia): opcjonalny moduł kontenera Moduly/PrzygotowanieAktorow dopisuje aktorów spoza
+-- TestWalki2 do tabeli odtwarzacza tego klienta (Pustynia). Las, Bagno i Dżungla go nie mają.
+if kontener:GetAttribute("SzablonyGotowe") == true then
+	local przyg = moduly:FindFirstChild("PrzygotowanieAktorow")
+	if przyg and przyg:IsA("ModuleScript") then
+		local ok, blad = pcall(require, przyg)
+		if not ok then
+			warn(P .. "PrzygotowanieAktorow: " .. tostring(blad))
+		end
+	end
+end
+
 do
 	-- pcall zwraca (true, gotowe, powód) albo (false, błąd)
 	local ok, gotowe, powod = pcall(przygotujAktorow)

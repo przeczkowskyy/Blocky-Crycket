@@ -373,7 +373,9 @@ def dane_potworow(m, k=None):
         spokoj_pr.append({"id": sp["id"], "x1": x1, "x2": x2, "z1": z1, "z2": z2})
     for g in gat.values():
         del g["odstepWGrupie"]
-    if m["plyta"]:
+    # 17.12.2026 (Pustynia): k["kontrola_plyty"] = False — serwer nie sprawdza położenia Płyty (mapa Pustyni ma kilka
+    # części o nazwie „Płyta” w Teren/Grunt, a FindFirstChild bierze pierwszą); domyślnie kontrola jak dotąd
+    if m["plyta"] and k.get("kontrola_plyty", True):
         p = m["plyta"]
         plyta = {"sciezka": zrodlo_mapy.GRUPA_PLYTY + "/" + zrodlo_mapy.NAZWA_PLYTY,
                  "pozycja": [k2(c) for c in p["pozycja"]], "rozmiar": [k2(c) for c in p["rozmiar"]]}

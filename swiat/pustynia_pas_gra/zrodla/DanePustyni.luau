@@ -1,0 +1,107 @@
+--[[
+	DanePasa (PUSTYNIA) — WYGENEROWANE przez swiat/pustynia_pas_gra/generuj_dane.py z planu i mapy Pustyni. NIE EDYTUJ
+	RĘCZNIE. Liczby świata dla SerwerPasa, KlientPasa i MglaPasa (te same skrypty co las-pas, Bagno i Dżungla): przybycie,
+	Kamień Powrotu, brama do Gór i to, co za nią, mgła Pustyni, przelot kamery, Strażnik Klepsydry; pole biom — nazwy
+	i teksty Pustyni (uchwyt PrzeniesDoPustyni, klucze pamięci, prawo wejścia z bramy Pustyni w Dżungli).
+	Prostokąty to { x1, x2, z1, z2 } w poziomie świata; punkty to { x, y, z }.
+]]
+if not game:GetService("RunService"):IsStudio() then
+	return {}
+end
+
+return {
+	wersja = 1,
+	skrot = "0835b8863307",
+	mapa = {
+		nazwa = "PustyniaPasSzkic",
+		zrodlo = "znaczniki",
+		X0 = 1100,
+		Z0 = -700,
+		grupaWrot = "BramaGor/Wrota",
+		grupaPalisady = "BramaGor/Palisada",
+		zapowiedz = "ZapowiedzGor",
+	},
+	wejscie = { x1 = 2356, x2 = 2816, z1 = -760, z2 = -640 },
+	przybycie = { punkt = { 2374, 0, -700 }, patrz = { 2400.88, 0, -700 }, wysokosc = 3.2 },
+	przedBrama = { punkt = { 2764, 0, -700 }, patrz = { 2774, 0, -700 } },
+	zaBrama = { punkt = { 2786, 0, -700 }, patrz = { 2814, 0, -700 } },
+	powrot = { punkt = { 2368.5, 0.1, -717.43 }, zasieg = 10 },
+	miasteczko = {
+		punkt = { 990, 0, -697 },
+		patrz = { 1000, 0, -697 },
+		bazar = { kontener = "MiasteczkoBazarGra", uchwyt = "PrzeniesDoBazaru", punkt = "start" },
+	},
+	brama = { x = 2774, z1 = -760, z2 = -640, tolerancja = 1.5, glebokosc = 200, otwarcie = { -708, -692 } },
+	zapora = { srodek = { 2774, 20, -700 }, rozmiar = { 1, 40, 72 } },
+	napisBramy = { punkt = { 2772.4, 6.5, -700 }, tekst = "LOCKED", podpis = "Defeat the Hourglass Guardian" },
+	zabezpieczenie = {
+		podloga = { srodek = { 2809, -0.55, -700 }, rozmiar = { 70, 1, 72 } },
+		sciana = { srodek = { 2844, 20, -700 }, rozmiar = { 2, 40, 72 } },
+	},
+	tabliczka = { punkt = { 2792, 0, -700 }, tekst = "PEAKS — COMING SOON", podpis = "the next biome starts here" },
+	ratunek = { x1 = 2354, x2 = 2956, z1 = -900, z2 = -500, yMin = -30 },
+	mgla = {
+		x1 = 2354,
+		x2 = 2780,
+		z1 = -760,
+		z2 = -640,
+		pas = 120,
+		tempo = 0.8,
+		wPrzelocie = 0.5,
+		cel = { Density = 0.26, Offset = 0.2, Haze = 1.2, Glare = 0.1, Color = "F9E4CB", Decay = "F2B8A0" },
+	},
+	przelot = {
+		uspokojenie = 0.5,
+		ladowanie = 4,
+		zapas = 6,
+		strumienCo = 1,
+		wyprzedzenie = 2.5,
+		ponowPoOdmowie = 5,
+		rozjasnienie = 0.35,
+		czas = 10,
+		zatrzymanieOd = 7.1,
+		rykOd = 7.3,
+		rykDl = 2,
+		klip = "ryk",
+		zaciemnienie = 0.5,
+		punkty = {
+			{ t = 0, poz = { 2366, 26, -700 }, patrz = { 2409.03, 4, -700 } },
+			{ t = 0.81, poz = { 2399.25, 28, -688.57 }, patrz = { 2466.06, 2, -700 } },
+			{ t = 1.83, poz = { 2466.06, 25, -714.86 }, patrz = { 2466.06, 2, -700 } },
+			{ t = 2.91, poz = { 2495.38, 25, -690.29 }, patrz = { 2534.49, 3, -700 } },
+			{ t = 4.13, poz = { 2534.49, 23, -711.43 }, patrz = { 2599.66, 3, -700 } },
+			{ t = 5.48, poz = { 2599.66, 21, -690.29 }, patrz = { 2653.43, 6, -706 } },
+			{ t = 6.5, poz = { 2690.9, 14, -700 }, patrz = { 2730.01, 8, -700 } },
+			{ t = 7.1, poz = { 2708.83, 11, -700 }, patrz = { 2730.01, 7, -700 } },
+			{ t = 10, poz = { 2708.83, 11, -700 }, patrz = { 2730.01, 7, -700 } },
+		},
+		strumien = { { 2466, 0, -700 }, { 2534, 0, -700 }, { 2609, 0, -700 }, { 2730, 0, -700 } },
+	},
+	straznik = { poz = { 2730.01, 0.3, -700 }, gatunek = "straznik_klepsydry" },
+	biom = {
+		id = "pustynia",
+		nazwa = "Desert",
+		uchwyt = "PrzeniesDoPustyni",
+		pamiecPrzelot = "widzialPrzelotPustyni",
+		pamiecStraznik = "pokonalStraznikaPustyni",
+		atrybutPrzelot = "WidzialPrzelotPustyni",
+		atrybutStraznik = "PokonalStraznikaPustyni",
+		atrybutPunktu = "PunktPrzybyciaPustyni",
+		atrybutPatrz = "PatrzPrzybyciaPustyni",
+		straznik = "Hourglass Guardian",
+		komunikatBramy = "The Peaks gate is locked — defeat the Hourglass Guardian.",
+		przekieruj = false,
+		podpisBramy = "Peaks gate open — Peaks coming soon",
+		banerBramy = "PEAKS GATE OPEN!",
+		podpisBanera = "Go past the Hourglass Circle — next: Peaks",
+		podpisBaneraWkrotce = "Beyond the Hourglass Circle — Peaks (coming soon)",
+		nastepny = { mapa = "GoryPas", nazwa = "Peaks" },
+		wymaganie = {
+			atrybut = "PokonalStraznikaDzungli",
+			odX = 2554,
+			punkt = { 2344, 3.2, -700 },
+			patrz = { 2354, 3.2, -700 },
+			komunikat = "The Desert lies behind the Jungle gate — defeat the Vine Serpent first.",
+		},
+	},
+}

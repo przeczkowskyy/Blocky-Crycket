@@ -1,0 +1,546 @@
+# -*- coding: utf-8 -*-
+"""Próba „Pustyni w grze” w Roblox Studio (tryb Play) — jedna zbiorcza sesja. Sama włącza i wyłącza Play, niczego nie
+zapisuje w miejscu i niczego nie publikuje. Skrót przebiegu Dżungli (swiat/dzungla_pas_gra/testy/proba_play.py),
+17.12.2026 (agent Karola, zadanie „Pustynia”), bez przelotu pierwszego wejścia (poza zakresem).
+
+    python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
+    python -B swiat/pustynia_pas_gra/testy/proba_play.py --sprawdz     # bez Studio: parsuje każdy kawałek Luau
+
+Warunki (Edit): Workspace/PustyniaPasSzkic (mapa Pawła), Workspace/PustyniaPasGra (zbuduj.py), DzunglaPasGra,
+StanGracza, TestWalki2, PetyProba, ReplicatedStorage/PustyniaPotwory, jedno „Jajko Pustyni” w JajkaBiomowPodglad.
+Gracz = bohater wzorcowy (TestBohater) poza punktem P05; zapisy chroni znacznik próby start_stop_play (ZapisProbaDo).
+
+Punkty:
+  P00 Edit: mapa, kontener, aktorzy w ReplicatedStorage, jedno jajko Pustyni
+  P01 gotowość: StanMapy/StanBiomu ok, szablony, aktorzy Pustyni (serwer i klient), klient w trybie „aktorzy”;
+      Dżungla nadal trzyma „Desert coming soon” (ZaBrama), bo mapy PustyniaPas nie ma
+  P02 przełącznik próby: Folder PustyniaPas z Wygenerowane w Play → Dżungla zdejmuje ZaBrama (tak otworzy się w grze)
+  P03 prawo wejścia: bez PokonalStraznikaDzungli gracz w Pustyni wraca przed bramę; z kluczem — zostaje
+  P04 walki sr1/sw1/ts1/t1 (aktorzy z rigów Pustyni, efekty EfektyPustyni), P05 łup z danych gracza (Level 50)
+  P06 Strażnik Klepsydry: przegrana (wojownik 30), wygrana (zwiadowca 78) → PokonalStraznikaPustyni, baner,
+      rozpad Strażnika (OstatniaPorazkaPustyni), brama Szczytów nadal „wkrótce”
+  P07 jajko Pustyni: Gold 5000, E przy „Punkt Jajko Pustyni” → −2700, PetyKupioneJajkaPustyni +1, scenka się zamyka
+  P08 konsola: błędy z PustyniaPasGra / Pustyni / jajek
+"""
+import io
+import json
+import os
+import re
+import sys
+import time
+
+TU = os.path.dirname(os.path.abspath(__file__))
+PAKIET = os.path.dirname(TU)
+REPO = os.path.dirname(os.path.dirname(PAKIET))
+for _s in (os.path.join(REPO, "tools"), os.path.join(REPO, "tools", "walka"),
+           os.path.join(REPO, "swiat", "test_walki_roblox"), os.path.join(REPO, "swiat", "test_walki2", "testy")):
+    if _s not in sys.path:
+        sys.path.insert(0, _s)
+
+KLATKI = os.path.join(PAKIET, "klatki")
+KONT = "PustyniaPasGra"
+GATUNKI = {"sr1": "skarabeusz_kulacz", "sw1": "piaskowir", "ts1": "skorpion_cierniogon", "t1": "kamienny_sfinks",
+           "straznik": "straznik_klepsydry"}
+AKTORZY = list(GATUNKI.values())
+NASZE = ("PustyniaPasGra", "Pustyni", "JajkoKorowe", "WyklucieCandy", "IkonyPetow")
+CENA_JAJKA = 2700
+
+KB = 'local k = workspace:FindFirstChild("PustyniaPasGra") local H = game:GetService("HttpService") '
+GR = 'local gracz = game:GetService("Players"):GetPlayers()[1] '
+HRP = 'local hrp = game:GetService("Players"):GetPlayers()[1].Character.HumanoidRootPart '
+J = ('local H = game:GetService("HttpService") local function J(v) local t = typeof(v) if t == "Vector3" then return { v.X, v.Y, v.Z } '
+     'elseif t == "table" then local o = {} if #v > 0 then for i, b in ipairs(v) do o[i] = J(b) end '
+     'else for a, b in v do o[tostring(a)] = J(b) end end return o '
+     'elseif t == "number" and (v ~= v or v == math.huge or v == -math.huge) then return tostring(v) '
+     'elseif t == "Instance" then return v:GetFullName() end return v end ')
+
+KOD = {
+    "edit": ('local H = game:GetService("HttpService") local function jest(n) local o = workspace:FindFirstChild(n) '
+             'return o ~= nil and o:GetAttribute("Wygenerowane") == true end '
+             'local a = game:GetService("ReplicatedStorage"):FindFirstChild("PustyniaPotwory") a = a and a:FindFirstChild("Aktorzy") '
+             'local akt = {} for _, n in { %s } do akt[n] = a ~= nil and a:FindFirstChild(n) ~= nil end '
+             'local jaja = 0 local jb = workspace:FindFirstChild("JajkaBiomowPodglad") if jb then for _, m in jb:GetChildren() do '
+             'if m:GetAttribute("JajkoId") == "jajko_pustyni" then jaja += 1 end end end '
+             'return H:JSONEncode({ mapa = workspace:FindFirstChild("PustyniaPasSzkic") ~= nil, gra = jest("PustyniaPasGra"), '
+             'mapaGry = workspace:FindFirstChild("PustyniaPas") ~= nil, dzungla = jest("DzunglaPasGra"), stan = jest("StanGracza"), '
+             'pety = workspace:FindFirstChild("PetyProba") ~= nil, aktorzy = akt, jajaPustyni = jaja })'),
+    "kont_atr": 'local o = {} local f = workspace:FindFirstChild("%s") if not f then return H:JSONEncode({ brak = true }) end '
+                'for _, n in { %s } do o[n] = J(f:GetAttribute(n)) end return H:JSONEncode(o)',
+    "gracz_atr": GR + 'local o = {} for _, n in { %s } do o[n] = J(gracz:GetAttribute(n)) end return H:JSONEncode(o)',
+    "ustaw_atr": 'local k = workspace:FindFirstChild("%s") if k then k:SetAttribute("%s", %s) end return "ok"',
+    "gracz_ustaw": GR + 'gracz:SetAttribute("%s", %s) return "ok"',
+    "hak": 'local k = workspace:FindFirstChild("%s") return H:JSONEncode(J(k.Sygnaly.%s:Invoke("%s"%s)))',
+    "uchwyt": KB + GR + 'return H:JSONEncode(J(k.Sygnaly.PrzeniesDoPustyni:Invoke(gracz, { punkt = "przybycie" })))',
+    "za_brama": ('local k = workspace:FindFirstChild("%s") '
+                 'return H:JSONEncode({ nastepny = k ~= nil and k:GetAttribute("NastepnyBiomJest") == true, '
+                 'zaBrama = k ~= nil and k:FindFirstChild("ZaBrama") ~= nil })'),
+    "przelacznik": ('local f = workspace:FindFirstChild("PustyniaPas") if not f then f = Instance.new("Folder") '
+                    'f.Name = "PustyniaPas" f:SetAttribute("Wygenerowane", true) '
+                    'f:SetAttribute("ProbaPustyni", "przełącznik próby, tylko w Play") f.Parent = workspace end return "ok"'),
+    "poz": HRP + 'return H:JSONEncode(J(hrp.Position))',
+    "przestaw": HRP + 'local p = Vector3.new(%f, %f, %f) hrp.Parent:PivotTo(CFrame.lookAt(p, p + Vector3.new(%f, 0, 0))) '
+                      'hrp.AssemblyLinearVelocity = Vector3.zero return "ok"',
+    "potwor_w_strefie": KB + ('local naj for _, c in k.Stan:GetChildren() do if c:GetAttribute("Strefa") == "%s" '
+                              'and c:GetAttribute("Stan") ~= "zajety" then naj = c break end end '
+                              'if not naj then return H:JSONEncode({}) end '
+                              'return H:JSONEncode({ id = naj.Name, p = J(naj:GetAttribute("Pozycja")), '
+                              'poziom = naj:GetAttribute("Poziom"), gatunek = naj:GetAttribute("Gatunek") })'),
+    "pozycja_potwora": KB + 'local c = k.Stan:FindFirstChild("%s") return H:JSONEncode(J(c and c:GetAttribute("Pozycja") or false))',
+    "klient_potworow": KB + 'return H:JSONEncode(J(k.Sygnaly.SterowanieKlienta:Invoke("stan")))',
+    "walcz": KB + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("walcz", "%s"))',
+    "bohater_t1": KB + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "%s", "%s"))',
+    "odtw": 'return H:JSONEncode(J(workspace.TestWalki2.Sygnaly.Sterowanie:Invoke(%s)))',
+    "kamera_zwykla": ('local c = workspace.CurrentCamera local p = game:GetService("Players").LocalPlayer '
+                      'local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid") c.CameraType = Enum.CameraType.Custom '
+                      'if h then c.CameraSubject = h end return "ok"'),
+    "kamera_za": ('local cam = workspace.CurrentCamera local p = game:GetService("Players").LocalPlayer '
+                  'local h = p.Character and p.Character:FindFirstChild("HumanoidRootPart") if not h then return "brak" end '
+                  'local f = h.CFrame.LookVector cam.CameraType = Enum.CameraType.Scriptable '
+                  'cam.CFrame = CFrame.lookAt(h.Position - f * 10 + Vector3.new(0, 4, 0), h.Position + f * 6) return "ok"'),
+    "podpowiedz": KB + ('local st = k.Sygnaly.SterowanieKlienta:Invoke("stan") return H:JSONEncode({ podpowiedz = st.podpowiedz, '
+                        'najblizszy = st.najblizszy, walka = st.walka })'),
+    "wybor_klasy": ('local H = game:GetService("HttpService") local p = game:GetService("Players").LocalPlayer '
+                    'local g = p.PlayerGui:FindFirstChild("ClassSelect") local c = workspace.CurrentCamera '
+                    'return H:JSONEncode({ ekran = g ~= nil and g.Enabled, kamera = c.CameraType.Name, '
+                    'podpowiedzi = game:GetService("ProximityPromptService").Enabled })'),
+    "bez_nazwy": ('local SG = game:GetService("StarterGui") for _, t in { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Chat } do '
+                  'pcall(function() SG:SetCoreGuiEnabled(t, false) end) end return "ok"'),
+    "gotowy_klient": 'local p = game:GetService("Players").LocalPlayer return tostring(p ~= nil and p.Character ~= nil)',
+    "imie": 'return game:GetService("Players"):GetPlayers()[1].Name',
+    "sledz_banery": (KB + 'local pg = game:GetService("Players").LocalPlayer.PlayerGui k:SetAttribute("ProbaBanery", "") '
+                     'pg.DescendantAdded:Connect(function(d) if d:IsA("TextLabel") and not d:FindFirstAncestor("BramaDymek") then task.wait(0.1) '
+                     'local t = d.Text if string.find(t, "DEFEATED!", 1, true) or string.find(t, "OPEN!", 1, true) then '
+                     'k:SetAttribute("ProbaBanery", (k:GetAttribute("ProbaBanery") or "") .. t .. "|") end end end) return "ok"'),
+    "scena": KB + ('local s = k:FindFirstChild("ScenaLokalna") local n = {} if s then for _, d in s:GetDescendants() do '
+                   'if d:IsA("Model") and d:GetAttribute("Lokalny") then table.insert(n, d.Name) end end end '
+                   'return H:JSONEncode(n)'),
+    "punkt_jajka": ('local jb = workspace:FindFirstChild("JajkaBiomowPodglad") local p = jb and jb:FindFirstChild("Punkt Jajko Pustyni") '
+                    'return H:JSONEncode(J(p and p.Position or false))'),
+    "kamera_na": ('local cam = workspace.CurrentCamera local p = game:GetService("Players").LocalPlayer '
+                  'local h = p.Character and p.Character:FindFirstChild("HumanoidRootPart") if not h then return "brak" end '
+                  'cam.CameraType = Enum.CameraType.Scriptable local c = Vector3.new(%f, %f, %f) '
+                  'cam.CFrame = CFrame.lookAt(h.Position + (h.Position - c).Unit * 8 + Vector3.new(0, 4, 0), c) return "ok"'),
+    # zdarzenia jajek u klienta (wyklucie / odmowa z tekstem) — do atrybutu gracza ProbaJajka
+    "sluchaj_jajek": ('local p = game:GetService("Players").LocalPlayer p:SetAttribute("ProbaJajka", "") '
+                      'local e = game:GetService("ReplicatedStorage"):WaitForChild("JajkoKoroweZdarzenia", 5) '
+                      'if not e then return "brak" end e.OnClientEvent:Connect(function(rodzaj, a, b) '
+                      'p:SetAttribute("ProbaJajka", (p:GetAttribute("ProbaJajka") or "") .. tostring(rodzaj) .. ":" '
+                      '.. (if type(a) == "string" then a else typeof(a)) .. "|") end) return "ok"'),
+    # zapas, gdy prawdziwe E nie doszło do podpowiedzi (okno Studio bez fokusu): przytrzymanie podpowiedzi z klienta
+    "przytrzymaj": ('local jb = workspace:FindFirstChild("JajkaBiomowPodglad") local p = jb and jb:FindFirstChild("Punkt Jajko Pustyni") '
+                    'local pp = p and p:FindFirstChild("PodpowiedzJajka") if not pp then return "brak" end '
+                    'pp:InputHoldBegin() task.wait(0.1) pp:InputHoldEnd() return "ok"'),
+    # scenka klucza bramy krain (swiat/bramy_krain): po otworzBrame w Dżungli kot otwiera bramę Pustyni, gdy wokół spokój —
+    # trzyma kamerę i postać, więc E przy jajku nie działa, póki nie skończy (pierwsza próba 17.12, P07)
+    "brama_krain": ('local b = workspace:FindFirstChild("BramyKrain") if not b then return H:JSONEncode({ brak = true }) end '
+                    'local s = b.Sygnaly.SterowanieKlienta:Invoke("stan") local x = s and s.pustynia '
+                    'return H:JSONEncode({ stan = x and x.stan, etap = x and x.etap, kamera = workspace.CurrentCamera.CameraType.Name })'),
+    "proba_jajka": 'return tostring(game:GetService("Players").LocalPlayer:GetAttribute("ProbaJajka") or "")',
+    "prompty": ('local H = game:GetService("HttpService") local n = {} for _, d in workspace:GetDescendants() do '
+                'if d:IsA("ProximityPrompt") and d.Enabled then local b = d.Parent '
+                'if b and b:IsA("BasePart") and string.find(b.Name, "Pustyni", 1, true) then '
+                'table.insert(n, b.Name .. ":" .. d.ActionText .. ":" .. d.ObjectText) end end end return H:JSONEncode(n)'),
+}
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def sprawdz_kod():
+    import luau_mini as LM
+    bledy = []
+    for nazwa, szablon in KOD.items():
+        kod = re.sub(r"%[df]", "0", re.sub(r"%s", "x0", szablon.replace('"%s"%s', '"x0", x0')))
+        if "J(" in kod and "local function J" not in kod:
+            kod = J + kod
+        if "H:" in kod and "local H" not in kod:
+            kod = 'local H = game:GetService("HttpService") ' + kod
+        try:
+            LM.Parser(kod, nazwa, LM.Interpreter()).program()
+        except LM.BladSkladni as e:
+            bledy.append("%s: %s" % (nazwa, e))
+    print("sprawdz: %d kawałków Luau, %s" % (len(KOD), "OK" if not bledy else "BŁĘDY:\n  " + "\n  ".join(bledy)))
+    return 0 if not bledy else 1
+
+
+def ostatni_lup(tekst):
+    m = re.search(r":(\w+):(\w+):(\d+)z:(\d+)xp$", tekst or "")
+    return (m.group(1), m.group(2), int(m.group(3)), int(m.group(4))) if m else None
+
+
+def main():
+    argv = sys.argv[1:]
+    if "--sprawdz" in argv:
+        return sprawdz_kod()
+    if not argv or argv[0].startswith("--"):
+        sys.exit(__doc__)
+    wyj = os.path.abspath(argv[0])
+    try:
+        w_repo = os.path.commonpath([os.path.normcase(wyj), os.path.normcase(REPO)]) == os.path.normcase(REPO)
+    except ValueError:
+        w_repo = False
+    if w_repo:
+        sys.exit("Folder wyników leży w repozytorium (wyniki mogą zawierać nazwę konta) — podaj folder poza repo")
+    studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
+    bez_zrzutow = "--bez-zrzutow" in argv
+    os.makedirs(wyj, exist_ok=True)
+    os.makedirs(KLATKI, exist_ok=True)
+    from cel_studio import wybierz_studio  # noqa: E402
+    from studio_mcp import StudioMCP, StudioError  # noqa: E402
+    try:
+        from PIL import Image  # noqa: E402
+    except ImportError:
+        Image = None
+
+    WYNIKI, LISTA = {}, []
+
+    def zapisz(klucz, wartosc):
+        WYNIKI[klucz] = wartosc
+        with open(os.path.join(wyj, "wyniki.json"), "w", encoding="utf-8") as f:
+            json.dump(WYNIKI, f, ensure_ascii=False, indent=1)
+
+    def punkt(kod, ok, opis):
+        LISTA.append((kod, "OK" if ok is True else ("BŁĄD" if ok is False else "?"), opis))
+        log("%s %s — %s" % (kod, LISTA[-1][1], opis))
+        with open(os.path.join(wyj, "lista.txt"), "w", encoding="utf-8") as f:
+            f.write("\n".join("%s %-4s %s" % x for x in LISTA) + "\n")
+
+    with StudioMCP(timeout=180) as s:
+        sid = wybierz_studio(s, studio)
+
+        def call(n, a=None, timeout=None):
+            d = dict(a or {})
+            d["studio_id"] = sid
+            return s.call(n, d, timeout=timeout)
+
+        def luau(kod, dm, proby=3):
+            for i in range(proby):
+                try:
+                    r = call("execute_luau", {"code": kod, "datamodel_type": dm}, timeout=120)
+                    if r["is_error"]:
+                        raise StudioError(r["text"][:800])
+                    return r["text"].strip()
+                except Exception as e:  # noqa: BLE001
+                    if i == proby - 1:
+                        raise
+                    log("luau: ponawiam po błędzie:", str(e)[:200])
+                    time.sleep(8)
+
+        def js(kod, dm):
+            if "local H" not in kod:
+                kod = 'local H = game:GetService("HttpService") ' + kod
+            w = json.loads(luau(J + kod, dm))
+            return {} if w == [] else w
+
+        def stan_studio():
+            return call("get_studio_state")["text"]
+
+        def zrzut(nazwa):
+            if bez_zrzutow:
+                return
+            r = call("screen_capture", {"capture_id": "pustynia_" + nazwa}, timeout=150)
+            if r["is_error"] or not r.get("images"):
+                log("zrzut %s: BŁĄD %s" % (nazwa, r["text"][:120]))
+                return
+            if Image is not None:
+                im = Image.open(io.BytesIO(r["images"][0])).convert("RGB")
+                if im.width > 1280:
+                    im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+                im.save(os.path.join(KLATKI, nazwa + ".jpg"), "JPEG", quality=85)
+            log("zrzut", nazwa)
+
+        def lista(nazwy):
+            return ", ".join('"%s"' % n for n in nazwy)
+
+        def kont(nazwa, atrybuty, dm="Server"):
+            return js(KOD["kont_atr"] % (nazwa, lista(atrybuty)), dm)
+
+        def gracz(atrybuty):
+            return js(KOD["gracz_atr"] % lista(atrybuty), "Server")
+
+        def ustaw(kontener, atrybut, wartosc, dm="Server"):
+            luau(KOD["ustaw_atr"] % (kontener, atrybut, wartosc), dm)
+
+        def hak(kontener, sygnal, polecenie, *argi, dm="Server"):
+            a = "".join(", " + ("nil" if x is None else json.dumps(x)) for x in argi)
+            return js(KOD["hak"] % (kontener, sygnal, polecenie, a), dm)
+
+        def pas(kontener, polecenie, *argi):
+            return hak(kontener, "SterowaniePasa", polecenie, *argi)
+
+        def poz():
+            return js(KOD["poz"], "Server")
+
+        def przestaw(x, y, z, kier=1.0):
+            luau(KOD["przestaw"] % (x, y, z, kier), "Server")
+
+        def nacisnij(klawisz):
+            call("user_keyboard_input", {"datamodel_type": "Client", "actions": [{"action": "keyPress", "key_code": klawisz}]})
+
+        def czekaj_na(warunek, limit, co=0.5):
+            t0 = time.time()
+            while time.time() - t0 < limit:
+                w = warunek()
+                if w:
+                    return w
+                time.sleep(co)
+            return None
+
+        def klient_potworow():
+            return js(KOD["klient_potworow"], "Client")
+
+        def odtw(polecenie):
+            return js(KOD["odtw"] % polecenie, "Client")
+
+        def walka_trwa():
+            return klient_potworow().get("walka")
+
+        def dokoncz_walke():
+            czekaj_na(lambda: odtw('"stan"').get("faza") == "odtwarzanie", 10, 0.4)
+            odtw('"przewinDo", 1000')
+            time.sleep(3.0)
+            odtw('"zamknij"')
+            czekaj_na(lambda: not walka_trwa(), 30, 1.0)
+            time.sleep(1.0)
+            luau(KOD["kamera_zwykla"], "Client")
+
+        def zacznij_walke(strefa):
+            for _ in range(25 if strefa == "straznik" else 4):
+                cel = js(KOD["potwor_w_strefie"] % strefa, "Server")
+                if not cel.get("id"):
+                    time.sleep(3)
+                    continue
+                jak = None
+                for _ in range(6):
+                    p = js(KOD["pozycja_potwora"] % cel["id"], "Server")
+                    if not p:
+                        break
+                    przestaw(p[0] - 5, p[1] + 3.2, p[2], 1.0)
+                    luau(KOD["kamera_za"], "Client")
+                    time.sleep(0.6)
+                    pp = js(KOD["podpowiedz"], "Client")
+                    if pp.get("podpowiedz") and pp.get("najblizszy") == cel["id"]:
+                        nacisnij("E")
+                        jak = "E"
+                        break
+                if not czekaj_na(walka_trwa, 5, 0.4):
+                    luau(KOD["walcz"] % cel["id"], "Client")
+                    jak = "haczyk walcz (E nie zadziałało)"
+                if czekaj_na(walka_trwa, 8, 0.4):
+                    cel["jak"] = jak
+                    return cel
+                luau(KOD["kamera_zwykla"], "Client")
+            return None
+
+        def walka(strefa, zrzut_nazwa=None):
+            przed = kont(KONT, ["SerwerOstatniaWalka", "SerwerLicznikWalk"])
+            cel = zacznij_walke(strefa)
+            if not cel:
+                return {"blad": "walka nie ruszyła", "strefa": strefa}
+            time.sleep(2.5)
+            scena = js(KOD["scena"], "Client")
+            if zrzut_nazwa:
+                zrzut(zrzut_nazwa)
+            dokoncz_walke()
+            time.sleep(1.5)
+            po = kont(KONT, ["SerwerOstatniaWalka", "SerwerLicznikWalk"])
+            return {"cel": cel, "przed": przed, "po": po, "scena": scena}
+
+        # ================================================================ P00 Edit
+        if "Current Studio Mode: Edit" not in stan_studio():
+            sys.exit("Studio nie jest w trybie Edit — ta próba sama włącza Play")
+        edit = json.loads(luau(KOD["edit"] % lista(AKTORZY), "Edit"))
+        zapisz("P00", edit)
+        punkt("P00", edit["mapa"] and edit["gra"] and not edit["mapaGry"] and edit["dzungla"] and edit["stan"] and edit["pety"]
+              and all(edit["aktorzy"].values()) and edit["jajaPustyni"] == 1, "w Edit: %s" % edit)
+        if not (edit["mapa"] and edit["gra"]):
+            sys.exit(2)
+
+        log("Play:", call("start_stop_play", {"is_start": True})["text"][:60])
+        imie = None
+        try:
+            czekaj_na(lambda: "Client" in stan_studio() and luau(KOD["gotowy_klient"], "Client") == "true", 90, 1.0)
+            imie = luau(KOD["imie"], "Server")
+            luau(KOD["bez_nazwy"], "Client")
+            for n in (KONT, "DzunglaPasGra"):
+                ustaw(n, "TestBohater", "true")
+            ustaw(KONT, "TestBezSesji", "true")
+            luau(KOD["gracz_ustaw"] % ("SkipPass", "true"), "Server")
+            luau(KOD["gracz_ustaw"] % ("ST_BattleSpeed", "3"), "Server")
+            time.sleep(3)
+            for n in ("LasPasGra", "BagnoPasGra"):
+                pas(n, "otworzBrame")
+            pas(KONT, "zapomnijPrzelot")      # przelot pierwszego wejścia — poza zakresem tej pracy
+
+            # ================================================================ P01 gotowość
+            g = czekaj_na(lambda: (lambda a: a if a.get("SerwerGotowy") and a.get("SerwerPasaGotowy") else None)(
+                kont(KONT, ["SerwerGotowy", "SerwerPasaGotowy", "StanMapy", "StanBiomu", "SzablonyGotowe", "Potworow",
+                            "ZgodnoscLogiki", "ZgodnoscLogikiPasa", "AktorzyPustyniSerwer"])), 60, 1.0) or {}
+            kl = czekaj_na(lambda: (lambda a: a if a.get("KlientGotowy") and a.get("KlientPasaGotowy") else None)(
+                kont(KONT, ["KlientGotowy", "KlientTryb", "KlientPasaGotowy", "AktorzyPustyniKlient"], "Client")), 60, 1.0) or {}
+            dz = js(KOD["za_brama"] % "DzunglaPasGra", "Server")
+            zapisz("P01", {"serwer": g, "klient": kl, "dzungla": dz})
+            punkt("P01", g.get("StanMapy") == "ok" and g.get("StanBiomu") == "ok" and g.get("SzablonyGotowe") is True
+                  and g.get("AktorzyPustyniSerwer") == "ok" and kl.get("AktorzyPustyniKlient") == "ok"
+                  and kl.get("KlientTryb") == "aktorzy" and dz.get("zaBrama") is True and dz.get("nastepny") is False,
+                  "serwer %s | klient %s | Dżungla %s" % (g, kl, dz))
+            for _ in range(20):
+                w = js(KOD["wybor_klasy"], "Client")
+                if not w["ekran"] and w["kamera"] == "Custom" and w["podpowiedzi"]:
+                    break
+                nacisnij("Return")
+                time.sleep(1.5)
+
+            # ================================================================ P02 przełącznik próby
+            luau(KOD["przelacznik"], "Server")
+            dz2 = czekaj_na(lambda: (lambda a: a if not a.get("zaBrama") else None)(js(KOD["za_brama"] % "DzunglaPasGra", "Server")),
+                            15, 0.5) or js(KOD["za_brama"] % "DzunglaPasGra", "Server")
+            zapisz("P02", dz2)
+            punkt("P02", dz2.get("zaBrama") is False and dz2.get("nastepny") is True, "Dżungla po przełączniku: %s" % dz2)
+
+            # ================================================================ P03 prawo wejścia
+            pas("DzunglaPasGra", "zamknijBrame")
+            u0 = js(KOD["uchwyt"], "Server")
+            cof0 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
+            przestaw(2600, 3.2, -700)
+            time.sleep(3.0)
+            cof1 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
+            p_bez = poz()
+            pas("DzunglaPasGra", "otworzBrame")
+            u1 = js(KOD["uchwyt"], "Server")
+            time.sleep(2.0)
+            przestaw(2600, 3.2, -700)
+            time.sleep(3.0)
+            cof2 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
+            p_z = poz()
+            zapisz("P03", {"uchwyt_bez": u0, "uchwyt_z": u1, "cofniecia": [cof0, cof1, cof2], "poz": [p_bez, p_z]})
+            punkt("P03", cof1 > cof0 and p_bez[0] < 2560 and cof2 == cof1 and p_z[0] > 2560,
+                  "bez klucza cofnięć %s→%s (x %.0f), z kluczem %s (x %.0f), uchwyt %s / %s" % (
+                      cof0, cof1, p_bez[0], cof2, p_z[0], u0, u1))
+
+            # ================================================================ P04 walki z każdym gatunkiem
+            luau(KOD["bohater_t1"] % ("wojownik", "auto"), "Client")
+            walki = {}
+            for strefa in ("sr1", "sw1", "ts1", "t1"):
+                walki[strefa] = walka(strefa, "01_walka_skarabeusz" if strefa == "sr1" else None)
+            efekty = kont(KONT, ["OstatnieEfektyPustyni", "OstatniaZiemiaPustyni"], "Client")
+            zapisz("P04", {"walki": walki, "efekty": efekty})
+            for strefa, w in walki.items():
+                ow = str((w.get("po") or {}).get("SerwerOstatniaWalka") or "")
+                licz = ((w.get("po") or {}).get("SerwerLicznikWalk") or 0) > ((w.get("przed") or {}).get("SerwerLicznikWalk") or 0)
+                aktor = any(str(n).startswith(GATUNKI[strefa]) for n in w.get("scena") or [])
+                punkt("P04_" + strefa, licz and aktor,
+                      "%s: %s | aktorzy w scenie %s" % (GATUNKI[strefa], ow, w.get("scena")))
+            punkt("P04_efekty", bool(efekty.get("OstatnieEfektyPustyni")), "EfektyPustyni: %s" % str(efekty)[:200])
+
+            # ================================================================ P05 łup z danych gracza
+            ustaw(KONT, "TestBohater", "nil")
+            luau(KOD["gracz_ustaw"] % ("Level", "50"), "Server")
+            time.sleep(1.5)
+            a0 = gracz(["Level", "XP", "Gold"])
+            l0 = kont("StanGracza", ["LicznikLupow", "OstatniLup"])
+            w5 = walka("sr1")
+            a1 = gracz(["Level", "XP", "Gold"])
+            l1 = kont("StanGracza", ["LicznikLupow", "OstatniLup"])
+            lup = ostatni_lup(l1.get("OstatniLup"))
+            zapisz("P05", {"przed": a0, "po": a1, "lup": lup, "walka": (w5.get("po") or {}).get("SerwerOstatniaWalka")})
+            ok5 = (l1.get("LicznikLupow") or 0) > (l0.get("LicznikLupow") or 0) and bool(lup) and lup[0] == KONT
+            if ok5 and lup[1] == "wygrana":
+                ok5 = (a1.get("Gold") or 0) == (a0.get("Gold") or 0) + lup[2]
+            punkt("P05", ok5, "łup %s, Gold %s→%s, XP %s→%s, Level %s→%s" % (
+                lup, a0.get("Gold"), a1.get("Gold"), a0.get("XP"), a1.get("XP"), a0.get("Level"), a1.get("Level")))
+            ustaw(KONT, "TestBohater", "true")
+
+            # ================================================================ P06 Strażnik Klepsydry
+            luau(KOD["sledz_banery"], "Client")
+            luau(KOD["bohater_t1"] % ("wojownik", "30"), "Client")
+            w_prz = walka("straznik")
+            po_prz = gracz(["PokonalStraznikaPustyni"]).get("PokonalStraznikaPustyni")
+            luau(KOD["bohater_t1"] % ("zwiadowca", "78"), "Client")
+            proby, wygrana = [], False
+            for ziarno in (11, 23, 37, 41):
+                ustaw(KONT, "ZiarnoTestowe", str(ziarno))
+                w = walka("straznik", "02_straznik_klepsydry" if not proby else None)
+                proby.append((ziarno, (w.get("po") or {}).get("SerwerOstatniaWalka")))
+                wygrana = gracz(["PokonalStraznikaPustyni"]).get("PokonalStraznikaPustyni") is True
+                if wygrana:
+                    break
+            ustaw(KONT, "ZiarnoTestowe", "nil")
+            time.sleep(3.0)
+            banery = kont(KONT, ["ProbaBanery", "OstatniaPorazkaPustyni"], "Client")
+            gory = js(KOD["za_brama"] % KONT, "Server")
+            zapisz("P06", {"przegrana": (w_prz.get("po") or {}).get("SerwerOstatniaWalka"), "po_przegranej": po_prz,
+                           "proby": proby, "banery": banery, "gory": gory})
+            punkt("P06", po_prz is not True and wygrana and "HOURGLASS GUARDIAN DEFEATED!" in (banery.get("ProbaBanery") or "")
+                  and "straznik_klepsydry" in str(banery.get("OstatniaPorazkaPustyni")) and gory.get("zaBrama") is True,
+                  "przegrana → %s, próby %s, banery %s, brama Szczytów %s" % (po_prz, proby, banery, gory))
+
+            # ================================================================ P07 jajko Pustyni
+            bk = js(KOD["brama_krain"], "Client")
+            if not bk.get("brak"):
+                bk = czekaj_na(lambda: (lambda x: x if (x.get("stan") == "otwarta" and x.get("kamera") == "Custom") else None)(
+                    js(KOD["brama_krain"], "Client")), 90, 1.0) or js(KOD["brama_krain"], "Client")
+                time.sleep(1.0)
+            zapisz("P07_brama_krain", bk)
+            pj = js(KOD["punkt_jajka"], "Server")
+            prompty = js(KOD["prompty"], "Client")
+            luau(KOD["gracz_ustaw"] % ("Gold", "5000"), "Server")
+            time.sleep(1.0)
+            e0 = gracz(["Gold", "PetyKupioneJajkaPustyni"])
+            sl = luau(KOD["sluchaj_jajek"], "Client")
+            jak = None
+            if pj:
+                przestaw(pj[0] - 5, pj[1], pj[2], 1.0)
+                time.sleep(1.0)
+                luau(KOD["kamera_na"] % (pj[0], pj[1], pj[2]), "Client")
+                time.sleep(1.0)
+                nacisnij("E")
+                jak = "E"
+                if not czekaj_na(lambda: luau(KOD["proba_jajka"], "Client"), 4, 0.5):
+                    luau(KOD["przytrzymaj"], "Client")
+                    jak = "przytrzymanie podpowiedzi z klienta (E nie doszło)"
+                time.sleep(4.0)
+                zrzut("03_jajko_pustyni")
+            kupione = czekaj_na(lambda: (lambda a: a if (a.get("Gold") or 0) < (e0.get("Gold") or 0) else None)(
+                gracz(["Gold", "PetyKupioneJajkaPustyni"])), 20, 1.0) or gracz(["Gold", "PetyKupioneJajkaPustyni"])
+            kam = czekaj_na(lambda: (lambda w: w if w.get("kamera") == "Custom" else None)(js(KOD["wybor_klasy"], "Client")), 40, 1.5) \
+                or js(KOD["wybor_klasy"], "Client")
+            luau(KOD["kamera_zwykla"], "Client")
+            zdarz = luau(KOD["proba_jajka"], "Client")
+            zapisz("P07", {"punkt": pj, "prompty": prompty, "przed": e0, "po": kupione, "kamera_po": kam, "jak": jak,
+                           "sluchacz": sl, "zdarzenia": zdarz})
+            punkt("P07", (e0.get("Gold") or 0) - (kupione.get("Gold") or 0) == CENA_JAJKA
+                  and (kupione.get("PetyKupioneJajkaPustyni") or 0) > (e0.get("PetyKupioneJajkaPustyni") or 0)
+                  and kam.get("kamera") == "Custom",
+                  "Gold %s→%s, kupione %s→%s, %s, zdarzenia %s, prompty %s, kamera po scence %s" % (
+                      e0.get("Gold"), kupione.get("Gold"), e0.get("PetyKupioneJajkaPustyni"),
+                      kupione.get("PetyKupioneJajkaPustyni"), jak, zdarz, prompty, kam.get("kamera")))
+
+            # ================================================================ P08 konsola
+            kons = call("get_console_output", {}, timeout=60)["text"]
+            linie = [x.strip()[:240] for x in kons.splitlines() if any(n in x for n in NASZE)]
+            bledy = [x for x in linie if "rror" in x or "błąd" in x.lower() or "Stack" in x]
+            wszystkie = [x.strip()[:200] for x in kons.splitlines() if "rror" in x or "Stack Begin" in x]
+            zapisz("P08", {"nasze": linie[-80:], "bledy_wszystkie": wszystkie[-40:]})
+            punkt("P08", not bledy, "%d wierszy Pustyni/jajek, błędów naszych: %d %s; błędów w całej konsoli: %d" % (
+                len(linie), len(bledy), bledy[:3], len(wszystkie)))
+        finally:
+            log("Stop:", call("start_stop_play", {"is_start": False})["text"][:60])
+            for _ in range(60):
+                time.sleep(0.5)
+                if "Current Studio Mode: Edit" in stan_studio():
+                    break
+            if imie:
+                WYNIKI["_konto"] = imie  # tylko w folderze wyników poza repo
+                zapisz("_koniec", time.strftime("%Y-%m-%d %H:%M:%S"))
+            print("\nLISTA KONTROLNA:")
+            for x in LISTA:
+                print("  %s %-4s %s" % x)
+            print("\nwyniki: %s | zrzuty: %s" % (wyj, os.path.relpath(KLATKI, REPO)))
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())
