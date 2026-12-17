@@ -3,7 +3,7 @@
 w miejscu i niczego nie publikuje. Ten sam przebieg co próba Bagna (swiat/bagno_pas_gra/testy/proba_play.py), przesunięty
 o jeden biom: poprzedni biom to Bagno (brama Bagna, Strażnik Topieli), następny — Pustynia („wkrótce”).
 
-    python -B swiat/dzungla_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
+    python -B swiat/dzungla_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow] [--bez-wierzchu]
     python -B swiat/dzungla_pas_gra/testy/proba_play.py --sprawdz     # bez Studio: parsuje każdy kawałek Luau (luau_mini)
 
 Warunki (tryb Edit): Workspace/DzunglaPas (krótka mapa, swiat/dzungla_pas/krotki) i Workspace/DzunglaPasGra
@@ -11,7 +11,8 @@ Warunki (tryb Edit): Workspace/DzunglaPas (krótka mapa, swiat/dzungla_pas/krotk
 z aktorami Dżungli, Workspace/TeleportChmury; najlepiej też Workspace/StanGracza (ze źródłem DzunglaPasGra — dopisuje je
 agent stanu gracza) i MiasteczkoBazarGra. Wyniki (wyniki.json, lista.txt) idą do podanego folderu POZA repozytorium
 (mogą zawierać nazwę konta); zrzuty (lista graczy i czat schowane) → swiat/dzungla_pas_gra/klatki/. Przed J13 próba
-wyciąga okno Studio na wierzch (tools/studio_okno.py --na-wierzch).
+wyciąga okno Studio na wierzch (tools/studio_okno.py --na-wierzch); --bez-wierzchu to pomija (ktoś pracuje przy
+komputerze — wtedy liczby J13 są z okna w tle).
 
 LISTA KONTROLNA (OK / BŁĄD / ?):
   J00 w Edit: mapa i gra Dżungli, Bagno, prototyp z 5 aktorami Dżungli, teleport; BagnoPas/ZapowiedzDzungli usunięta
@@ -128,9 +129,17 @@ def ziarno_z_umiejetnosciami(gatunek, poziom, klasa, poziom_gracza, umiejetnosci
         import wzorcowe
         PRZ.zaladuj_do_silnika(silnik)
         for z in range(1, ile + 1):
-            w = silnik.symuluj(wzorcowe.postac(klasa, poziom_gracza), {"potwor": gatunek, "poziom": poziom}, z)
-            trafione = {x["umiejetnosc"] for x in w["dziennik"] if x["kto"] == "wrog" and x["typ"] == "umiejetnosc"}
-            if set(umiejetnosci) <= trafione and (not przegrana or w["wynik"] == "przegrana"):
+            # 17.12.2026: serwer walczy z rozrzutem statystyk potwora ±10% (D-287, SerwerPotworow: rozrzut = 0.1) —
+            # bez niego ziarno z portu nie odpowiadało walce w Studio (J15: Zwijogon bez Rozszarpania, ziarno 18)
+            w = silnik.symuluj(wzorcowe.postac(klasa, poziom_gracza), {"potwor": gatunek, "poziom": poziom, "rozrzut": 0.1}, z)
+            # 17.12.2026: liczy się PIERWSZE użycie każdej umiejętności — J15 ogląda właśnie je, a zablokowane,
+            # uniknięte albo krytyczne nie gra własnego efektu (krytyk rysuje swój wybuch; Kokosowy Siłacz: „ciecie”
+            # zablokowane przy ziarnie 1, krytyczne przy 2 — brak pomiaru kosztu kokosów)
+            pierwsze = {}
+            for x in w["dziennik"]:
+                if x["kto"] == "wrog" and x.get("umiejetnosc") and x["umiejetnosc"] not in pierwsze:
+                    pierwsze[x["umiejetnosc"]] = "krytyk" if x.get("krytyk") else x["typ"]
+            if all(pierwsze.get(u) == "umiejetnosc" for u in umiejetnosci) and (not przegrana or w["wynik"] == "przegrana"):
                 return z
     except Exception as e:  # noqa: BLE001 — ziarno to tylko ułatwienie
         log("ziarno: nie policzone (%s)" % str(e)[:120])
@@ -1034,7 +1043,7 @@ def main():
 
             # ================================================================ J13 koszt przy oknie na wierzchu
             okno = os.path.join(REPO, "tools", "studio_okno.py")
-            if os.path.isfile(okno):
+            if os.path.isfile(okno) and "--bez-wierzchu" not in sys.argv:
                 subprocess.run([sys.executable, "-B", okno, "--na-wierzch"], cwd=REPO, capture_output=True, timeout=60)
             bagno("przenies", None, "las")
             time.sleep(2.0)

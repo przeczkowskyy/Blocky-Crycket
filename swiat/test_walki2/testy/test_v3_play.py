@@ -129,6 +129,14 @@ def czesci_sceny(s, nazwy):
     return json.loads(s.luau(kod))
 
 
+def tarcza_w_scenie(s):
+    """Czy aktor w ScenaLokalna ma punkt tarczy (Punkt_Tarcza: tarcza z kuźni w stroju widocznym gracza)."""
+    kod = ('local k = workspace.TestWalki2:FindFirstChild("ScenaLokalna") local n = 0 '
+           'if k then for _, d in k:GetDescendants() do if d.Name == "Punkt_Tarcza" then n += 1 end end end '
+           'return tostring(n)')
+    return int((s.luau(kod) or "0").strip() or 0) > 0
+
+
 def gui_widoczny(s, sciezka):
     kod = ('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("TestWalki2Cutscenka") '
            'local o = g and g:FindFirstChild("%s", true) if not o then return "brak" end '
@@ -246,6 +254,20 @@ def test_pomijanie(s, Z, mostek):
            'workspace.LasPasGra.Sygnaly.WynikWalki:Fire(g, { id = "test-1", strefa = "test", gatunek = "%s", straznik = false, '
            'wynik = "przegrana", poziom = 1, koniec = t + 30 }) task.wait(0.3) return "ok"')
     s.luau(kod % "lesny_slime", "Server")
+    # 17.12.2026 (D-291): walki z krain pomija tylko przepustka SKIP PASS (atrybut gracza SkipPass, serwer src/server/Przepustki)
+    # — bez niej odmowa „brak_przepustki”; dalsze punkty P8/P8b sprawdzają pamięć pomijania z przepustką
+    time.sleep(0.25)
+    c0 = zdalna_pominiecia(s, "czy", "LasPasGra")
+    wynik("P8a. D-291: bez SKIP PASS walki z krain nie da się pominąć", c0 == {"ok": False, "powod": "brak_przepustki"}, "(%s)" % c0)
+    s.luau('game:GetService("Players"):GetPlayers()[1]:SetAttribute("SkipPass", true) return "ok"', "Server")
+    try:
+        test_mostek_z_przepustka(s, kod)
+    finally:
+        s.luau('game:GetService("Players"):GetPlayers()[1]:SetAttribute("SkipPass", nil) return "ok"', "Server")
+
+
+def test_mostek_z_przepustka(s, kod):
+    time.sleep(0.25)
     c1 = zdalna_pominiecia(s, "czy", "LasPasGra")
     time.sleep(0.25)
     p1 = zdalna_pominiecia(s, "pomin", "LasPasGra")
@@ -397,11 +419,14 @@ def test_blok(s, Z):
         teksty = napisy(s)
         cz = czesci_sceny(s, ["Parada", "ParadaBlysk"])
         procent = round((1 - w["czesc_przez_blok"]) * 100)
-        tarcza = kto == "wojownik"
+        # 17.12.2026: od 14.12 gracz startuje bez przedmiotów, a Wojownik bez tarczy (playtest) — świeży gracz próby
+        # blokuje więc bronią (parada). Oczekiwanie jak w odtwarzaczu: iskry przy tarczy tylko, gdy aktor ją ma
+        tarcza = kto == "wojownik" and tarcza_w_scenie(s)
         _ = procent  # 28.11: dymek „BLOCK!” bez procentu zatrzymania
         ok = "BLOCK!" in teksty and ("-%d" % z["obrazenia"]) in teksty and ((cz["Parada"] == 0) == tarcza)
         zrzut(s, "blok_%s" % kto)
-        wynik("blok %s (%s, zd. %d)" % (kto, opis_o(o), idx + 1), ok, "napisy %s, parada %s" % (teksty, cz))
+        wynik("blok %s (%s, zd. %d)" % (kto, opis_o(o), idx + 1), ok, "napisy %s, parada %s, tarcza %s"
+              % (teksty, cz, "tak" if tarcza else "nie"))
         s.steruj('"pomin", true')
     o = Z.get("blok_umiejetnosci")
     if o:

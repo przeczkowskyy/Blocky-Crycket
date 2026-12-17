@@ -1,69 +1,57 @@
 {
  "najdluzsza": {
-  "klasa": "wojownik",
+  "klasa": "zwiadowca",
   "przeciwnik": "straznik_lasu",
-  "poziom": 10,
-  "ziarno": 839737,
+  "poziom": 1,
+  "ziarno": 657321,
   "zestaw": "wzorcowa",
-  "wynik": "przegrana",
-  "tury": 54,
-  "zdarzen": 69,
-  "czas": 81.0,
+  "wynik": "wygrana",
+  "tury": 48,
+  "zdarzen": 48,
+  "czas": 68.9,
   "typy": [
    "blok",
    "cios",
-   "efekt_koniec",
-   "efekt_nalozony",
    "krytyk",
    "umiejetnosc",
-   "unik",
-   "utrata_tury"
+   "unik"
   ],
   "umiejetnosci": [
-   "ciecie",
-   "kamienna_skora",
-   "miazdzacy_cios",
+   "uderzenie_z_gory",
    "uscisk_korzeni"
   ],
   "trafione": [
-   "ciecie",
-   "kamienna_skora",
-   "miazdzacy_cios",
-   "uscisk_korzeni"
+   "uderzenie_z_gory"
   ],
-  "efekty": [
-   "kamienna_skora",
-   "ogluszenie",
-   "zdarcie_pancerza"
-  ],
+  "efekty": [],
   "krytyk": true,
   "lup": {
-   "zloto": 0,
-   "doswiadczenie": 92,
-   "tokeny_krainy": 0,
-   "gemy": 0,
+   "zloto": 146,
+   "doswiadczenie": 104,
+   "tokeny_krainy": 5,
+   "gemy": 5,
    "shard_ewolucji": 0,
    "kraina": "las"
   },
-  "stosy": 1,
+  "stosy": 0,
   "blok_cel": [
    "gracz",
    "wrog"
   ],
   "wskrzeszenia": [],
   "blok_umiejetnosci": true,
-  "pierwsza_umiejetnosc": 5
+  "pierwsza_umiejetnosc": 6
  },
  "dluga": {
   "klasa": "wojownik",
   "przeciwnik": "lesny_slime",
-  "poziom": 1,
-  "ziarno": 910727,
+  "poziom": 5,
+  "ziarno": 704957,
   "zestaw": "wzorcowa",
   "wynik": "wygrana",
   "tury": 24,
   "zdarzen": 26,
-  "czas": 33.1,
+  "czas": 34.9,
   "typy": [
    "blok",
    "cios",
@@ -75,64 +63,21 @@
   ],
   "umiejetnosci": [
    "ciecie",
-   "kwasny_plusk"
+   "kwasny_plusk",
+   "miazdzacy_cios"
   ],
   "trafione": [
    "ciecie",
-   "kwasny_plusk"
+   "kwasny_plusk",
+   "miazdzacy_cios"
   ],
   "efekty": [
    "zdarcie_pancerza"
   ],
   "krytyk": true,
   "lup": {
-   "zloto": 21,
-   "doswiadczenie": 13,
-   "tokeny_krainy": 2,
-   "gemy": 0,
-   "shard_ewolucji": 0,
-   "kraina": "las"
-  },
-  "stosy": 1,
-  "blok_cel": [
-   "gracz"
-  ],
-  "wskrzeszenia": [],
-  "blok_umiejetnosci": false,
-  "pierwsza_umiejetnosc": 9
- },
- "krotka": {
-  "klasa": "mag",
-  "przeciwnik": "cierniowy_wilk",
-  "poziom": 1,
-  "ziarno": 879054,
-  "zestaw": "wzorcowa",
-  "wynik": "wygrana",
-  "tury": 4,
-  "zdarzen": 6,
-  "czas": 10.2,
-  "typy": [
-   "blok",
-   "efekt_nalozony",
-   "efekt_tick",
-   "krytyk",
-   "umiejetnosc"
-  ],
-  "umiejetnosci": [
-   "kula_ognia",
-   "rozszarpanie"
-  ],
-  "trafione": [
-   "kula_ognia",
-   "rozszarpanie"
-  ],
-  "efekty": [
-   "krwawienie"
-  ],
-  "krytyk": true,
-  "lup": {
-   "zloto": 25,
-   "doswiadczenie": 14,
+   "zloto": 42,
+   "doswiadczenie": 30,
    "tokeny_krainy": 1,
    "gemy": 0,
    "shard_ewolucji": 0,
@@ -143,20 +88,57 @@
    "gracz"
   ],
   "wskrzeszenia": [],
+  "blok_umiejetnosci": true,
+  "pierwsza_umiejetnosc": 7
+ },
+ "krotka": {
+  "klasa": "wojownik",
+  "przeciwnik": "muchomornik",
+  "poziom": 5,
+  "ziarno": 823742,
+  "zestaw": "wzorcowa",
+  "wynik": "wygrana",
+  "tury": 4,
+  "zdarzen": 4,
+  "czas": 9.0,
+  "typy": [
+   "cios",
+   "krytyk",
+   "umiejetnosc"
+  ],
+  "umiejetnosci": [
+   "ciecie"
+  ],
+  "trafione": [
+   "ciecie"
+  ],
+  "efekty": [],
+  "krytyk": true,
+  "lup": {
+   "zloto": 69,
+   "doswiadczenie": 39,
+   "tokeny_krainy": 2,
+   "gemy": 0,
+   "shard_ewolucji": 0,
+   "kraina": "las"
+  },
+  "stosy": 0,
+  "blok_cel": [],
+  "wskrzeszenia": [],
   "blok_umiejetnosci": false,
-  "pierwsza_umiejetnosc": 6
+  "pierwsza_umiejetnosc": 4
  },
  "wszystkie_typy": {
   "wojownik": {
    "klasa": "wojownik",
    "przeciwnik": "cierniowy_wilk",
-   "poziom": 10,
-   "ziarno": 839738,
+   "poziom": 5,
+   "ziarno": 776231,
    "zestaw": "wzorcowa",
-   "wynik": "przegrana",
-   "tury": 12,
-   "zdarzen": 18,
-   "czas": 21.2,
+   "wynik": "wygrana",
+   "tury": 16,
+   "zdarzen": 28,
+   "czas": 29.7,
    "typy": [
     "blok",
     "cios",
@@ -174,6 +156,7 @@
     "rozszarpanie"
    ],
    "trafione": [
+    "ciecie",
     "miazdzacy_cios",
     "rozszarpanie"
    ],
@@ -184,9 +167,9 @@
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 0,
-    "doswiadczenie": 14,
-    "tokeny_krainy": 0,
+    "zloto": 49,
+    "doswiadczenie": 37,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
@@ -197,19 +180,19 @@
    ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 5,
+   "pierwsza_umiejetnosc": 8,
    "brakuje": []
   },
   "zwiadowca": {
    "klasa": "zwiadowca",
    "przeciwnik": "lesny_troll",
-   "poziom": 5,
-   "ziarno": 404035,
+   "poziom": 10,
+   "ziarno": 792221,
    "zestaw": "wzorcowa",
-   "wynik": "wygrana",
+   "wynik": "przegrana",
    "tury": 13,
-   "zdarzen": 17,
-   "czas": 22.1,
+   "zdarzen": 18,
+   "czas": 22.7,
    "typy": [
     "blok",
     "cios",
@@ -237,9 +220,9 @@
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 172,
-    "doswiadczenie": 116,
-    "tokeny_krainy": 3,
+    "zloto": 0,
+    "doswiadczenie": 41,
+    "tokeny_krainy": 0,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
@@ -250,7 +233,7 @@
    ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 5,
+   "pierwsza_umiejetnosc": 6,
    "brakuje": []
   },
   "mag": {
@@ -261,8 +244,8 @@
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 11,
-   "zdarzen": 17,
-   "czas": 20.0,
+   "zdarzen": 16,
+   "czas": 19.7,
    "typy": [
     "blok",
     "cios",
@@ -291,7 +274,7 @@
     "zloto": 70,
     "doswiadczenie": 44,
     "tokeny_krainy": 3,
-    "gemy": 0,
+    "gemy": 5,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
@@ -350,62 +333,14 @@
   },
   "miazdzacy_cios": {
    "klasa": "wojownik",
-   "przeciwnik": "lesny_slime",
-   "poziom": 5,
-   "ziarno": 309007,
+   "przeciwnik": "cierniowy_wilk",
+   "poziom": 10,
+   "ziarno": 111190,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 8,
-   "zdarzen": 9,
-   "czas": 14.9,
-   "typy": [
-    "blok",
-    "cios",
-    "efekt_nalozony",
-    "krytyk",
-    "umiejetnosc"
-   ],
-   "umiejetnosci": [
-    "ciecie",
-    "kwasny_plusk",
-    "miazdzacy_cios"
-   ],
-   "trafione": [
-    "ciecie",
-    "kwasny_plusk",
-    "miazdzacy_cios"
-   ],
-   "efekty": [
-    "zdarcie_pancerza"
-   ],
-   "krytyk": true,
-   "lup": {
-    "zloto": 58,
-    "doswiadczenie": 32,
-    "tokeny_krainy": 1,
-    "gemy": 0,
-    "shard_ewolucji": 0,
-    "kraina": "las"
-   },
-   "stosy": 1,
-   "blok_cel": [
-    "gracz",
-    "wrog"
-   ],
-   "wskrzeszenia": [],
-   "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 4
-  },
-  "kamienna_skora": {
-   "klasa": "wojownik",
-   "przeciwnik": "muchomornik",
-   "poziom": 10,
-   "ziarno": 301243,
-   "zestaw": "wzorcowa",
-   "wynik": "przegrana",
-   "tury": 15,
-   "zdarzen": 23,
-   "czas": 26.7,
+   "zdarzen": 11,
+   "czas": 16.1,
    "typy": [
     "cios",
     "efekt_nalozony",
@@ -415,35 +350,84 @@
     "unik"
    ],
    "umiejetnosci": [
-    "chmura_zarodnikow",
     "ciecie",
-    "kamienna_skora",
-    "miazdzacy_cios"
+    "miazdzacy_cios",
+    "rozszarpanie"
    ],
    "trafione": [
-    "chmura_zarodnikow",
-    "kamienna_skora",
-    "miazdzacy_cios"
+    "ciecie",
+    "miazdzacy_cios",
+    "rozszarpanie"
    ],
    "efekty": [
-    "kamienna_skora",
-    "trucizna",
-    "zdarcie_pancerza"
+    "krwawienie"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 0,
-    "doswiadczenie": 14,
-    "tokeny_krainy": 0,
+    "zloto": 123,
+    "doswiadczenie": 65,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
-   "stosy": 2,
+   "stosy": 1,
    "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 6
+   "pierwsza_umiejetnosc": 4
+  },
+  "kamienna_skora": {
+   "klasa": "wojownik",
+   "przeciwnik": "lesny_slime",
+   "poziom": 10,
+   "ziarno": 348757,
+   "zestaw": "wzorcowa",
+   "wynik": "wygrana",
+   "tury": 15,
+   "zdarzen": 21,
+   "czas": 25.0,
+   "typy": [
+    "blok",
+    "cios",
+    "efekt_koniec",
+    "efekt_nalozony",
+    "krytyk",
+    "umiejetnosc",
+    "unik"
+   ],
+   "umiejetnosci": [
+    "ciecie",
+    "kamienna_skora",
+    "kwasny_plusk",
+    "miazdzacy_cios"
+   ],
+   "trafione": [
+    "ciecie",
+    "kamienna_skora",
+    "kwasny_plusk",
+    "miazdzacy_cios"
+   ],
+   "efekty": [
+    "kamienna_skora",
+    "zdarcie_pancerza"
+   ],
+   "krytyk": true,
+   "lup": {
+    "zloto": 87,
+    "doswiadczenie": 55,
+    "tokeny_krainy": 1,
+    "gemy": 0,
+    "shard_ewolucji": 0,
+    "kraina": "las"
+   },
+   "stosy": 1,
+   "blok_cel": [
+    "gracz"
+   ],
+   "wskrzeszenia": [],
+   "blok_umiejetnosci": false,
+   "pierwsza_umiejetnosc": 5
   },
   "uderzenie_z_gory": {
    "klasa": "zwiadowca",
@@ -489,98 +473,95 @@
   },
   "zatruta_strzala": {
    "klasa": "zwiadowca",
-   "przeciwnik": "lesny_slime",
-   "poziom": 5,
-   "ziarno": 427792,
-   "zestaw": "wzorcowa",
-   "wynik": "wygrana",
-   "tury": 9,
-   "zdarzen": 10,
-   "czas": 15.6,
-   "typy": [
-    "cios",
-    "efekt_nalozony",
-    "krytyk",
-    "umiejetnosc",
-    "unik"
-   ],
-   "umiejetnosci": [
-    "kwasny_plusk",
-    "uderzenie_z_gory",
-    "zatruta_strzala"
-   ],
-   "trafione": [
-    "kwasny_plusk",
-    "uderzenie_z_gory",
-    "zatruta_strzala"
-   ],
-   "efekty": [
-    "zdarcie_pancerza"
-   ],
-   "krytyk": true,
-   "lup": {
-    "zloto": 44,
-    "doswiadczenie": 33,
-    "tokeny_krainy": 1,
-    "gemy": 0,
-    "shard_ewolucji": 0,
-    "kraina": "las"
-   },
-   "stosy": 1,
-   "blok_cel": [],
-   "wskrzeszenia": [],
-   "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 5
-  },
-  "skupienie": {
-   "klasa": "zwiadowca",
-   "przeciwnik": "lesny_slime",
+   "przeciwnik": "muchomornik",
    "poziom": 10,
-   "ziarno": 404190,
+   "ziarno": 47835,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
-   "tury": 15,
-   "zdarzen": 22,
-   "czas": 26.2,
+   "tury": 7,
+   "zdarzen": 9,
+   "czas": 13.5,
    "typy": [
     "blok",
     "cios",
     "efekt_nalozony",
     "efekt_tick",
-    "krytyk",
-    "umiejetnosc",
-    "unik"
+    "umiejetnosc"
    ],
    "umiejetnosci": [
-    "kwasny_plusk",
-    "skupienie",
+    "chmura_zarodnikow",
     "uderzenie_z_gory",
     "zatruta_strzala"
    ],
    "trafione": [
-    "kwasny_plusk",
-    "skupienie",
+    "chmura_zarodnikow",
+    "uderzenie_z_gory",
     "zatruta_strzala"
    ],
    "efekty": [
-    "skupienie",
-    "trucizna",
-    "zdarcie_pancerza"
+    "trucizna"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 97,
-    "doswiadczenie": 58,
-    "tokeny_krainy": 1,
+    "zloto": 87,
+    "doswiadczenie": 62,
+    "tokeny_krainy": 2,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
    "stosy": 1,
    "blok_cel": [
-    "gracz",
-    "wrog"
+    "gracz"
    ],
+   "wskrzeszenia": [],
+   "blok_umiejetnosci": false,
+   "pierwsza_umiejetnosc": 5
+  },
+  "skupienie": {
+   "klasa": "zwiadowca",
+   "przeciwnik": "cierniowy_wilk",
+   "poziom": 10,
+   "ziarno": 198299,
+   "zestaw": "wzorcowa",
+   "wynik": "wygrana",
+   "tury": 14,
+   "zdarzen": 23,
+   "czas": 24.2,
+   "typy": [
+    "cios",
+    "efekt_nalozony",
+    "efekt_tick",
+    "umiejetnosc",
+    "unik"
+   ],
+   "umiejetnosci": [
+    "rozszarpanie",
+    "skupienie",
+    "uderzenie_z_gory",
+    "zatruta_strzala"
+   ],
+   "trafione": [
+    "rozszarpanie",
+    "skupienie",
+    "zatruta_strzala"
+   ],
+   "efekty": [
+    "krwawienie",
+    "skupienie",
+    "trucizna"
+   ],
+   "krytyk": true,
+   "lup": {
+    "zloto": 118,
+    "doswiadczenie": 67,
+    "tokeny_krainy": 2,
+    "gemy": 0,
+    "shard_ewolucji": 0,
+    "kraina": "las"
+   },
+   "stosy": 1,
+   "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
    "pierwsza_umiejetnosc": 5
@@ -589,76 +570,81 @@
    "klasa": "mag",
    "przeciwnik": "lesny_slime",
    "poziom": 1,
-   "ziarno": 15880,
+   "ziarno": 31718,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 6,
-   "zdarzen": 6,
-   "czas": 10.7,
+   "zdarzen": 7,
+   "czas": 12.2,
    "typy": [
     "cios",
+    "efekt_nalozony",
     "krytyk",
-    "umiejetnosc",
-    "unik"
+    "umiejetnosc"
    ],
    "umiejetnosci": [
-    "kula_ognia"
+    "kula_ognia",
+    "kwasny_plusk"
    ],
    "trafione": [
-    "kula_ognia"
+    "kula_ognia",
+    "kwasny_plusk"
    ],
-   "efekty": [],
+   "efekty": [
+    "zdarcie_pancerza"
+   ],
    "krytyk": true,
    "lup": {
-    "zloto": 23,
+    "zloto": 22,
     "doswiadczenie": 12,
-    "tokeny_krainy": 2,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
-   "stosy": 0,
+   "stosy": 1,
    "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 6
+   "pierwsza_umiejetnosc": 7
   },
   "lodowy_pocisk": {
    "klasa": "mag",
-   "przeciwnik": "lesny_troll",
+   "przeciwnik": "muchomornik",
    "poziom": 10,
-   "ziarno": 24078,
+   "ziarno": 206215,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 7,
-   "zdarzen": 9,
-   "czas": 14.4,
+   "zdarzen": 12,
+   "czas": 14.9,
    "typy": [
     "cios",
+    "efekt_koniec",
     "efekt_nalozony",
     "efekt_tick",
-    "krytyk",
     "umiejetnosc",
     "unik"
    ],
    "umiejetnosci": [
+    "chmura_zarodnikow",
     "kula_ognia",
-    "lodowy_pocisk",
-    "ogluszajace_uderzenie"
+    "lodowy_pocisk"
    ],
    "trafione": [
+    "chmura_zarodnikow",
     "kula_ognia",
-    "lodowy_pocisk",
-    "ogluszajace_uderzenie"
+    "lodowy_pocisk"
    ],
    "efekty": [
-    "podpalenie"
+    "podpalenie",
+    "trucizna"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 304,
-    "doswiadczenie": 211,
-    "tokeny_krainy": 4,
+    "zloto": 105,
+    "doswiadczenie": 68,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
@@ -677,8 +663,8 @@
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 14,
-   "zdarzen": 26,
-   "czas": 28.7,
+   "zdarzen": 25,
+   "czas": 28.1,
    "typy": [
     "cios",
     "efekt_koniec",
@@ -849,39 +835,44 @@
    "pierwsza_umiejetnosc": 8
   },
   "ogluszajace_uderzenie": {
-   "klasa": "wojownik",
+   "klasa": "mag",
    "przeciwnik": "lesny_troll",
-   "poziom": 1,
-   "ziarno": 475182,
+   "poziom": 5,
+   "ziarno": 768309,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 7,
-   "zdarzen": 7,
-   "czas": 13.7,
+   "zdarzen": 10,
+   "czas": 14.7,
    "typy": [
     "cios",
+    "efekt_koniec",
+    "efekt_nalozony",
+    "efekt_tick",
     "krytyk",
     "umiejetnosc"
    ],
    "umiejetnosci": [
-    "ciecie",
+    "kula_ognia",
     "ogluszajace_uderzenie"
    ],
    "trafione": [
-    "ciecie",
+    "kula_ognia",
     "ogluszajace_uderzenie"
    ],
-   "efekty": [],
+   "efekty": [
+    "podpalenie"
+   ],
    "krytyk": true,
    "lup": {
-    "zloto": 65,
-    "doswiadczenie": 41,
-    "tokeny_krainy": 3,
-    "gemy": 0,
+    "zloto": 173,
+    "doswiadczenie": 126,
+    "tokeny_krainy": 4,
+    "gemy": 5,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
-   "stosy": 0,
+   "stosy": 1,
    "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
@@ -890,22 +881,20 @@
   "uscisk_korzeni": {
    "klasa": "mag",
    "przeciwnik": "straznik_lasu",
-   "poziom": 1,
-   "ziarno": 776106,
+   "poziom": 5,
+   "ziarno": 71439,
    "zestaw": "wzorcowa",
-   "wynik": "wygrana",
-   "tury": 13,
-   "zdarzen": 19,
-   "czas": 23.6,
+   "wynik": "przegrana",
+   "tury": 9,
+   "zdarzen": 14,
+   "czas": 17.4,
    "typy": [
-    "blok",
     "cios",
     "efekt_koniec",
     "efekt_nalozony",
     "efekt_tick",
     "krytyk",
     "umiejetnosc",
-    "unik",
     "utrata_tury"
    ],
    "umiejetnosci": [
@@ -922,20 +911,18 @@
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 161,
-    "doswiadczenie": 93,
-    "tokeny_krainy": 6,
+    "zloto": 0,
+    "doswiadczenie": 52,
+    "tokeny_krainy": 0,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
    "stosy": 1,
-   "blok_cel": [
-    "wrog"
-   ],
+   "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 5
+   "pierwsza_umiejetnosc": 6
   }
  },
  "play": [
@@ -943,12 +930,12 @@
    "klasa": "wojownik",
    "przeciwnik": "lesny_slime",
    "poziom": 1,
-   "ziarno": 879051,
+   "ziarno": 198017,
    "zestaw": "wzorcowa",
-   "wynik": "przegrana",
-   "tury": 11,
-   "zdarzen": 13,
-   "czas": 17.6,
+   "wynik": "wygrana",
+   "tury": 12,
+   "zdarzen": 14,
+   "czas": 19.7,
    "typy": [
     "blok",
     "cios",
@@ -971,9 +958,9 @@
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 0,
-    "doswiadczenie": 2,
-    "tokeny_krainy": 0,
+    "zloto": 22,
+    "doswiadczenie": 12,
+    "tokeny_krainy": 2,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
@@ -983,28 +970,28 @@
     "gracz"
    ],
    "wskrzeszenia": [],
-   "blok_umiejetnosci": false,
+   "blok_umiejetnosci": true,
    "pierwsza_umiejetnosc": 7
   },
   {
    "klasa": "wojownik",
    "przeciwnik": "muchomornik",
    "poziom": 5,
-   "ziarno": 16004,
+   "ziarno": 467387,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 14,
-   "zdarzen": 21,
-   "czas": 26.3,
+   "zdarzen": 17,
+   "czas": 21.5,
    "typy": [
     "blok",
     "cios",
     "efekt_koniec",
     "efekt_nalozony",
-    "efekt_tick",
     "krytyk",
     "umiejetnosc",
-    "unik"
+    "unik",
+    "utrata_tury"
    ],
    "umiejetnosci": [
     "chmura_zarodnikow",
@@ -1012,17 +999,16 @@
     "miazdzacy_cios"
    ],
    "trafione": [
-    "chmura_zarodnikow",
     "miazdzacy_cios"
    ],
    "efekty": [
-    "trucizna",
+    "ogluszenie",
     "zdarcie_pancerza"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 47,
-    "doswiadczenie": 39,
+    "zloto": 54,
+    "doswiadczenie": 36,
     "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
@@ -1030,29 +1016,30 @@
    },
    "stosy": 1,
    "blok_cel": [
-    "gracz",
-    "wrog"
+    "gracz"
    ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": true,
-   "pierwsza_umiejetnosc": 8
+   "pierwsza_umiejetnosc": 6
   },
   {
    "klasa": "wojownik",
    "przeciwnik": "straznik_lasu",
    "poziom": 10,
-   "ziarno": 554653,
+   "ziarno": 404192,
    "zestaw": "wzorcowa",
    "wynik": "przegrana",
    "tury": 13,
    "zdarzen": 16,
-   "czas": 21.9,
+   "czas": 22.8,
    "typy": [
+    "blok",
     "cios",
     "efekt_koniec",
     "efekt_nalozony",
     "krytyk",
     "umiejetnosc",
+    "unik",
     "utrata_tury"
    ],
    "umiejetnosci": [
@@ -1079,7 +1066,9 @@
     "kraina": "las"
    },
    "stosy": 1,
-   "blok_cel": [],
+   "blok_cel": [
+    "gracz"
+   ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
    "pierwsza_umiejetnosc": 6
@@ -1088,12 +1077,12 @@
    "klasa": "zwiadowca",
    "przeciwnik": "cierniowy_wilk",
    "poziom": 5,
-   "ziarno": 435714,
+   "ziarno": 388200,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
-   "tury": 12,
-   "zdarzen": 19,
-   "czas": 22.7,
+   "tury": 13,
+   "zdarzen": 23,
+   "czas": 26.0,
    "typy": [
     "blok",
     "cios",
@@ -1111,16 +1100,18 @@
    ],
    "trafione": [
     "rozszarpanie",
+    "uderzenie_z_gory",
     "zatruta_strzala"
    ],
    "efekty": [
-    "krwawienie"
+    "krwawienie",
+    "trucizna"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 60,
-    "doswiadczenie": 35,
-    "tokeny_krainy": 2,
+    "zloto": 69,
+    "doswiadczenie": 38,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
@@ -1130,8 +1121,8 @@
     "wrog"
    ],
    "wskrzeszenia": [],
-   "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 8
+   "blok_umiejetnosci": true,
+   "pierwsza_umiejetnosc": 5
   },
   {
    "klasa": "zwiadowca",
@@ -1236,12 +1227,12 @@
    "klasa": "mag",
    "przeciwnik": "muchomornik",
    "poziom": 10,
-   "ziarno": 55754,
+   "ziarno": 222053,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
-   "tury": 9,
-   "zdarzen": 16,
-   "czas": 18.8,
+   "tury": 7,
+   "zdarzen": 10,
+   "czas": 13.9,
    "typy": [
     "blok",
     "cios",
@@ -1254,30 +1245,26 @@
    ],
    "umiejetnosci": [
     "chmura_zarodnikow",
-    "kula_ognia",
-    "lodowy_pocisk"
+    "kula_ognia"
    ],
    "trafione": [
-    "chmura_zarodnikow",
-    "kula_ognia",
-    "lodowy_pocisk"
+    "kula_ognia"
    ],
    "efekty": [
-    "podpalenie",
-    "trucizna"
+    "podpalenie"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 106,
-    "doswiadczenie": 62,
-    "tokeny_krainy": 2,
+    "zloto": 120,
+    "doswiadczenie": 73,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
    "stosy": 1,
    "blok_cel": [
-    "wrog"
+    "gracz"
    ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
@@ -1287,12 +1274,12 @@
    "klasa": "mag",
    "przeciwnik": "straznik_lasu",
    "poziom": 1,
-   "ziarno": 110910,
+   "ziarno": 7963,
    "zestaw": "wzorcowa",
    "wynik": "przegrana",
    "tury": 13,
-   "zdarzen": 17,
-   "czas": 23.3,
+   "zdarzen": 20,
+   "czas": 24.5,
    "typy": [
     "blok",
     "cios",
@@ -1327,7 +1314,7 @@
    },
    "stosy": 1,
    "blok_cel": [
-    "gracz"
+    "wrog"
    ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
@@ -1337,12 +1324,12 @@
    "klasa": "mag",
    "przeciwnik": "cierniowy_wilk",
    "poziom": 5,
-   "ziarno": 871259,
+   "ziarno": 514904,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 11,
-   "zdarzen": 19,
-   "czas": 21.8,
+   "zdarzen": 18,
+   "czas": 21.3,
    "typy": [
     "blok",
     "cios",
@@ -1360,7 +1347,6 @@
    ],
    "trafione": [
     "kula_ognia",
-    "lodowy_pocisk",
     "rozszarpanie"
    ],
    "efekty": [
@@ -1369,15 +1355,16 @@
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 60,
-    "doswiadczenie": 40,
-    "tokeny_krainy": 1,
-    "gemy": 0,
+    "zloto": 52,
+    "doswiadczenie": 35,
+    "tokeny_krainy": 2,
+    "gemy": 2,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
    "stosy": 1,
    "blok_cel": [
+    "gracz",
     "wrog"
    ],
    "wskrzeszenia": [],
@@ -1388,13 +1375,13 @@
  "shard": {
   "klasa": "mag",
   "przeciwnik": "straznik_lasu",
-  "poziom": 1,
-  "ziarno": 855296,
+  "poziom": 5,
+  "ziarno": 237738,
   "zestaw": "wzorcowa",
   "wynik": "wygrana",
-  "tury": 17,
-  "zdarzen": 25,
-  "czas": 29.4,
+  "tury": 18,
+  "zdarzen": 28,
+  "czas": 33.6,
   "typy": [
    "blok",
    "cios",
@@ -1408,22 +1395,25 @@
   ],
   "umiejetnosci": [
    "kula_ognia",
+   "lodowy_pocisk",
    "uscisk_korzeni"
   ],
   "trafione": [
    "kula_ognia",
+   "lodowy_pocisk",
    "uscisk_korzeni"
   ],
   "efekty": [
    "ogluszenie",
-   "podpalenie"
+   "podpalenie",
+   "spowolnienie"
   ],
   "krytyk": true,
   "lup": {
-   "zloto": 162,
-   "doswiadczenie": 92,
+   "zloto": 331,
+   "doswiadczenie": 268,
    "tokeny_krainy": 5,
-   "gemy": 0,
+   "gemy": 5,
    "shard_ewolucji": 1,
    "kraina": "las"
   },
@@ -1433,86 +1423,84 @@
   ],
   "wskrzeszenia": [],
   "blok_umiejetnosci": true,
-  "pierwsza_umiejetnosc": 10
+  "pierwsza_umiejetnosc": 6
  },
  "gem": {
-  "klasa": "wojownik",
-  "przeciwnik": "cierniowy_wilk",
-  "poziom": 5,
-  "ziarno": 396119,
+  "klasa": "mag",
+  "przeciwnik": "muchomornik",
+  "poziom": 10,
+  "ziarno": 95349,
   "zestaw": "wzorcowa",
   "wynik": "wygrana",
-  "tury": 5,
-  "zdarzen": 7,
-  "czas": 11.5,
+  "tury": 4,
+  "zdarzen": 4,
+  "czas": 9.2,
   "typy": [
-   "efekt_nalozony",
-   "efekt_tick",
+   "cios",
    "krytyk",
-   "umiejetnosc",
-   "unik"
+   "umiejetnosc"
   ],
   "umiejetnosci": [
-   "ciecie",
-   "rozszarpanie"
+   "kula_ognia"
   ],
   "trafione": [
-   "ciecie",
-   "rozszarpanie"
+   "kula_ognia"
   ],
-  "efekty": [
-   "krwawienie"
-  ],
+  "efekty": [],
   "krytyk": true,
   "lup": {
-   "zloto": 66,
-   "doswiadczenie": 36,
+   "zloto": 86,
+   "doswiadczenie": 73,
    "tokeny_krainy": 1,
-   "gemy": 1,
+   "gemy": 2,
    "shard_ewolucji": 0,
    "kraina": "las"
   },
-  "stosy": 1,
+  "stosy": 0,
   "blok_cel": [],
   "wskrzeszenia": [],
   "blok_umiejetnosci": false,
-  "pierwsza_umiejetnosc": 7
+  "pierwsza_umiejetnosc": 4
  },
  "v3": {
   "wskrzeszenie_gracza": {
    "klasa": "mag",
-   "przeciwnik": "cierniowy_wilk",
-   "poziom": 1,
-   "ziarno": 942604,
+   "przeciwnik": "lesny_troll",
+   "poziom": 5,
+   "ziarno": 209566,
    "zestaw": "wskrzeszenie",
    "wynik": "wygrana",
    "tury": 9,
-   "zdarzen": 14,
-   "czas": 18.4,
+   "zdarzen": 15,
+   "czas": 19.3,
    "typy": [
     "cios",
+    "efekt_koniec",
     "efekt_nalozony",
     "efekt_tick",
     "krytyk",
     "umiejetnosc",
-    "unik",
+    "utrata_tury",
     "wskrzeszenie"
    ],
    "umiejetnosci": [
-    "rozszarpanie"
+    "kula_ognia",
+    "ogluszajace_uderzenie"
    ],
    "trafione": [
-    "rozszarpanie"
+    "kula_ognia",
+    "ogluszajace_uderzenie"
    ],
    "efekty": [
-    "krwawienie"
+    "ogluszenie",
+    "podpalenie"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 19,
-    "doswiadczenie": 14,
-    "tokeny_krainy": 1,
-    "gemy": 0,
+    "zloto": 159,
+    "doswiadczenie": 121,
+    "tokeny_krainy": 4,
+    "gemy": 5,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
@@ -1522,24 +1510,26 @@
     "gracz"
    ],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 0
+   "pierwsza_umiejetnosc": 5
   },
   "wskrzeszenie_przeciwnika": {
    "klasa": "mag",
    "przeciwnik": "lustro",
    "poziom": 10,
-   "ziarno": 314375,
+   "ziarno": 1152207,
    "zestaw": "wskrzeszenie",
    "wynik": "wygrana",
    "tury": 9,
-   "zdarzen": 17,
+   "zdarzen": 16,
    "czas": 20.1,
    "typy": [
     "cios",
     "efekt_koniec",
     "efekt_nalozony",
     "efekt_tick",
+    "krytyk",
     "umiejetnosc",
+    "unik",
     "wskrzeszenie"
    ],
    "umiejetnosci": [
@@ -1578,8 +1568,8 @@
    "zestaw": "wskrzeszenie",
    "wynik": "przegrana",
    "tury": 9,
-   "zdarzen": 19,
-   "czas": 23.4,
+   "zdarzen": 18,
+   "czas": 22.5,
    "typy": [
     "cios",
     "efekt_koniec",
@@ -1624,12 +1614,12 @@
    "klasa": "wojownik",
    "przeciwnik": "muchomornik",
    "poziom": 1,
-   "ziarno": 554372,
-   "zestaw": "wzorcowa",
-   "wynik": "przegrana",
-   "tury": 18,
-   "zdarzen": 27,
-   "czas": 30.4,
+   "ziarno": 418956,
+   "zestaw": "wskrzeszenie",
+   "wynik": "wygrana",
+   "tury": 19,
+   "zdarzen": 30,
+   "czas": 33.0,
    "typy": [
     "blok",
     "cios",
@@ -1637,24 +1627,23 @@
     "efekt_tick",
     "krytyk",
     "umiejetnosc",
-    "unik"
+    "unik",
+    "wskrzeszenie"
    ],
    "umiejetnosci": [
-    "chmura_zarodnikow",
-    "ciecie"
+    "chmura_zarodnikow"
    ],
    "trafione": [
-    "chmura_zarodnikow",
-    "ciecie"
+    "chmura_zarodnikow"
    ],
    "efekty": [
     "trucizna"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 0,
-    "doswiadczenie": 3,
-    "tokeny_krainy": 0,
+    "zloto": 24,
+    "doswiadczenie": 13,
+    "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
@@ -1663,9 +1652,11 @@
    "blok_cel": [
     "gracz"
    ],
-   "wskrzeszenia": [],
+   "wskrzeszenia": [
+    "gracz"
+   ],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 8
+   "pierwsza_umiejetnosc": 0
   },
   "ogluszenie_gwiazdki": {
    "klasa": "mag",
@@ -1676,7 +1667,7 @@
    "wynik": "przegrana",
    "tury": 6,
    "zdarzen": 11,
-   "czas": 13.3,
+   "czas": 13.0,
    "typy": [
     "cios",
     "efekt_koniec",
@@ -1715,13 +1706,13 @@
   "ogluszenie_pnacza": {
    "klasa": "mag",
    "przeciwnik": "straznik_lasu",
-   "poziom": 1,
-   "ziarno": 1361511,
+   "poziom": 5,
+   "ziarno": 1780495,
    "zestaw": "mana",
    "wynik": "przegrana",
-   "tury": 9,
-   "zdarzen": 15,
-   "czas": 18.7,
+   "tury": 8,
+   "zdarzen": 16,
+   "czas": 18.9,
    "typy": [
     "cios",
     "efekt_koniec",
@@ -1729,7 +1720,6 @@
     "efekt_tick",
     "krytyk",
     "umiejetnosc",
-    "unik",
     "utrata_tury"
    ],
    "umiejetnosci": [
@@ -1747,7 +1737,7 @@
    "krytyk": true,
    "lup": {
     "zloto": 0,
-    "doswiadczenie": 20,
+    "doswiadczenie": 52,
     "tokeny_krainy": 0,
     "gemy": 0,
     "shard_ewolucji": 0,
@@ -1757,7 +1747,7 @@
    "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 2
+   "pierwsza_umiejetnosc": 1
   },
   "ogluszenie_miazdzacy": {
    "klasa": "wojownik",
@@ -1767,8 +1757,8 @@
    "zestaw": "mana",
    "wynik": "wygrana",
    "tury": 7,
-   "zdarzen": 10,
-   "czas": 13.2,
+   "zdarzen": 11,
+   "czas": 13.6,
    "typy": [
     "blok",
     "cios",
@@ -1784,6 +1774,7 @@
    ],
    "trafione": [
     "ciecie",
+    "kwasny_plusk",
     "miazdzacy_cios"
    ],
    "efekty": [
@@ -1804,26 +1795,24 @@
     "gracz"
    ],
    "wskrzeszenia": [],
-   "blok_umiejetnosci": true,
+   "blok_umiejetnosci": false,
    "pierwsza_umiejetnosc": 1
   },
   "spowolnienie": {
    "klasa": "mag",
    "przeciwnik": "lustro",
    "poziom": 10,
-   "ziarno": 523825,
+   "ziarno": 314367,
    "zestaw": "mana",
    "wynik": "wygrana",
    "tury": 6,
    "zdarzen": 15,
    "czas": 16.5,
    "typy": [
-    "cios",
     "efekt_koniec",
     "efekt_nalozony",
     "efekt_tick",
-    "umiejetnosc",
-    "unik"
+    "umiejetnosc"
    ],
    "umiejetnosci": [
     "kula_ognia",
@@ -1837,7 +1826,7 @@
     "podpalenie",
     "spowolnienie"
    ],
-   "krytyk": true,
+   "krytyk": false,
    "lup": {
     "zloto": 0,
     "doswiadczenie": 0,
@@ -1850,24 +1839,25 @@
    "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 4
+   "pierwsza_umiejetnosc": 1
   },
   "podpalenie_dluzsze": {
    "klasa": "mag",
-   "przeciwnik": "cierniowy_wilk",
-   "poziom": 5,
-   "ziarno": 1780499,
+   "przeciwnik": "lesny_slime",
+   "poziom": 1,
+   "ziarno": 2094615,
    "zestaw": "pasywki",
    "wynik": "wygrana",
    "tury": 6,
    "zdarzen": 7,
-   "czas": 10.8,
+   "czas": 11.2,
    "typy": [
     "cios",
     "efekt_nalozony",
     "efekt_tick",
     "krytyk",
-    "umiejetnosc"
+    "umiejetnosc",
+    "unik"
    ],
    "umiejetnosci": [
     "kula_ognia"
@@ -1880,8 +1870,8 @@
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 53,
-    "doswiadczenie": 39,
+    "zloto": 17,
+    "doswiadczenie": 12,
     "tokeny_krainy": 1,
     "gemy": 0,
     "shard_ewolucji": 0,
@@ -1897,14 +1887,16 @@
    "klasa": "wojownik",
    "przeciwnik": "muchomornik",
    "poziom": 10,
-   "ziarno": 301243,
+   "ziarno": 530894,
    "zestaw": "wzorcowa",
    "wynik": "przegrana",
-   "tury": 15,
+   "tury": 14,
    "zdarzen": 23,
-   "czas": 26.7,
+   "czas": 27.0,
    "typy": [
+    "blok",
     "cios",
+    "efekt_koniec",
     "efekt_nalozony",
     "efekt_tick",
     "krytyk",
@@ -1937,10 +1929,13 @@
     "kraina": "las"
    },
    "stosy": 2,
-   "blok_cel": [],
+   "blok_cel": [
+    "gracz",
+    "wrog"
+   ],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
-   "pierwsza_umiejetnosc": 6
+   "pierwsza_umiejetnosc": 5
   },
   "tarcza_bariera": {
    "klasa": "mag",
@@ -1950,8 +1945,8 @@
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
    "tury": 14,
-   "zdarzen": 26,
-   "czas": 28.7,
+   "zdarzen": 25,
+   "czas": 28.1,
    "typy": [
     "cios",
     "efekt_koniec",
@@ -2079,77 +2074,73 @@
   },
   "skupienie": {
    "klasa": "zwiadowca",
-   "przeciwnik": "lesny_slime",
+   "przeciwnik": "cierniowy_wilk",
    "poziom": 10,
-   "ziarno": 404190,
+   "ziarno": 198299,
    "zestaw": "wzorcowa",
    "wynik": "wygrana",
-   "tury": 15,
-   "zdarzen": 22,
-   "czas": 26.2,
+   "tury": 14,
+   "zdarzen": 23,
+   "czas": 24.2,
    "typy": [
-    "blok",
     "cios",
     "efekt_nalozony",
     "efekt_tick",
-    "krytyk",
     "umiejetnosc",
     "unik"
    ],
    "umiejetnosci": [
-    "kwasny_plusk",
+    "rozszarpanie",
     "skupienie",
     "uderzenie_z_gory",
     "zatruta_strzala"
    ],
    "trafione": [
-    "kwasny_plusk",
+    "rozszarpanie",
     "skupienie",
     "zatruta_strzala"
    ],
    "efekty": [
+    "krwawienie",
     "skupienie",
-    "trucizna",
-    "zdarcie_pancerza"
+    "trucizna"
    ],
    "krytyk": true,
    "lup": {
-    "zloto": 97,
-    "doswiadczenie": 58,
-    "tokeny_krainy": 1,
+    "zloto": 118,
+    "doswiadczenie": 67,
+    "tokeny_krainy": 2,
     "gemy": 0,
     "shard_ewolucji": 0,
     "kraina": "las"
    },
    "stosy": 1,
-   "blok_cel": [
-    "gracz",
-    "wrog"
-   ],
+   "blok_cel": [],
    "wskrzeszenia": [],
    "blok_umiejetnosci": false,
    "pierwsza_umiejetnosc": 5
   },
   "mana_pierwsza_akcja": {
-   "klasa": "wojownik",
+   "klasa": "zwiadowca",
    "przeciwnik": "lustro",
    "poziom": 5,
-   "ziarno": 1675759,
+   "ziarno": 733198,
    "zestaw": "mana",
    "wynik": "przegrana",
    "tury": 6,
    "zdarzen": 6,
-   "czas": 12.4,
+   "czas": 12.9,
    "typy": [
+    "cios",
     "krytyk",
     "umiejetnosc",
     "unik"
    ],
    "umiejetnosci": [
-    "ciecie"
+    "uderzenie_z_gory"
    ],
    "trafione": [
-    "ciecie"
+    "uderzenie_z_gory"
    ],
    "efekty": [],
    "krytyk": true,
@@ -2170,36 +2161,37 @@
   "pasywki": {
    "wojownik": {
     "klasa": "wojownik",
-    "przeciwnik": "cierniowy_wilk",
+    "przeciwnik": "muchomornik",
     "poziom": 10,
-    "ziarno": 523836,
+    "ziarno": 628562,
     "zestaw": "pasywki",
     "wynik": "wygrana",
     "tury": 6,
-    "zdarzen": 9,
-    "czas": 12.8,
+    "zdarzen": 8,
+    "czas": 12.7,
     "typy": [
      "cios",
      "efekt_nalozony",
      "efekt_tick",
      "krytyk",
-     "umiejetnosc"
+     "umiejetnosc",
+     "unik"
     ],
     "umiejetnosci": [
-     "ciecie",
-     "rozszarpanie"
+     "chmura_zarodnikow",
+     "ciecie"
     ],
     "trafione": [
-     "ciecie",
-     "rozszarpanie"
+     "chmura_zarodnikow",
+     "ciecie"
     ],
     "efekty": [
-     "krwawienie"
+     "trucizna"
     ],
     "krytyk": true,
     "lup": {
-     "zloto": 94,
-     "doswiadczenie": 71,
+     "zloto": 112,
+     "doswiadczenie": 64,
      "tokeny_krainy": 1,
      "gemy": 0,
      "shard_ewolucji": 0,
@@ -2209,7 +2201,7 @@
     "blok_cel": [],
     "wskrzeszenia": [],
     "blok_umiejetnosci": false,
-    "pierwsza_umiejetnosc": 9
+    "pierwsza_umiejetnosc": 8
    },
    "zwiadowca": {
     "klasa": "zwiadowca",
@@ -2253,35 +2245,34 @@
     "klasa": "mag",
     "przeciwnik": "cierniowy_wilk",
     "poziom": 10,
-    "ziarno": 1466397,
+    "ziarno": 209649,
     "zestaw": "pasywki",
     "wynik": "wygrana",
     "tury": 6,
-    "zdarzen": 8,
-    "czas": 11.8,
+    "zdarzen": 7,
+    "czas": 10.6,
     "typy": [
      "cios",
      "efekt_nalozony",
      "efekt_tick",
+     "krytyk",
      "umiejetnosc",
      "unik"
     ],
     "umiejetnosci": [
-     "kula_ognia",
-     "rozszarpanie"
+     "kula_ognia"
     ],
     "trafione": [
-     "kula_ognia",
-     "rozszarpanie"
+     "kula_ognia"
     ],
     "efekty": [
-     "krwawienie"
+     "podpalenie"
     ],
     "krytyk": true,
     "lup": {
-     "zloto": 108,
-     "doswiadczenie": 67,
-     "tokeny_krainy": 2,
+     "zloto": 101,
+     "doswiadczenie": 69,
+     "tokeny_krainy": 1,
      "gemy": 0,
      "shard_ewolucji": 0,
      "kraina": "las"
@@ -2290,7 +2281,7 @@
     "blok_cel": [],
     "wskrzeszenia": [],
     "blok_umiejetnosci": false,
-    "pierwsza_umiejetnosc": 8
+    "pierwsza_umiejetnosc": 5
    }
   },
   "blok_umiejetnosci": {
@@ -2339,21 +2330,21 @@
     "klasa": "wojownik",
     "przeciwnik": "lesny_slime",
     "poziom": 1,
-    "ziarno": 427668,
+    "ziarno": 926565,
     "zestaw": "wzorcowa",
     "wynik": "wygrana",
     "tury": 6,
     "zdarzen": 6,
-    "czas": 10.6,
+    "czas": 11.6,
     "typy": [
      "blok",
      "cios",
      "krytyk",
-     "umiejetnosc",
-     "unik"
+     "umiejetnosc"
     ],
     "umiejetnosci": [
-     "ciecie"
+     "ciecie",
+     "kwasny_plusk"
     ],
     "trafione": [
      "ciecie"
@@ -2361,8 +2352,8 @@
     "efekty": [],
     "krytyk": true,
     "lup": {
-     "zloto": 21,
-     "doswiadczenie": 12,
+     "zloto": 23,
+     "doswiadczenie": 11,
      "tokeny_krainy": 2,
      "gemy": 0,
      "shard_ewolucji": 0,
@@ -2373,7 +2364,7 @@
      "gracz"
     ],
     "wskrzeszenia": [],
-    "blok_umiejetnosci": false,
+    "blok_umiejetnosci": true,
     "pierwsza_umiejetnosc": 6
    },
    "zwiadowca": {
@@ -2459,43 +2450,44 @@
     "pierwsza_umiejetnosc": 6
    },
    "lesny_slime": {
-    "klasa": "mag",
+    "klasa": "wojownik",
     "przeciwnik": "lesny_slime",
-    "poziom": 1,
-    "ziarno": 593967,
+    "poziom": 5,
+    "ziarno": 309007,
     "zestaw": "wzorcowa",
     "wynik": "wygrana",
     "tury": 6,
     "zdarzen": 6,
-    "czas": 11.4,
+    "czas": 12.1,
     "typy": [
      "blok",
-     "cios",
      "krytyk",
      "umiejetnosc"
     ],
     "umiejetnosci": [
-     "kula_ognia"
+     "ciecie",
+     "kwasny_plusk"
     ],
     "trafione": [
-     "kula_ognia"
+     "ciecie"
     ],
     "efekty": [],
     "krytyk": true,
     "lup": {
-     "zloto": 17,
-     "doswiadczenie": 13,
-     "tokeny_krainy": 1,
+     "zloto": 42,
+     "doswiadczenie": 31,
+     "tokeny_krainy": 2,
      "gemy": 0,
      "shard_ewolucji": 0,
      "kraina": "las"
     },
     "stosy": 0,
     "blok_cel": [
+     "gracz",
      "wrog"
     ],
     "wskrzeszenia": [],
-    "blok_umiejetnosci": false,
+    "blok_umiejetnosci": true,
     "pierwsza_umiejetnosc": 6
    },
    "cierniowy_wilk": {
@@ -2543,117 +2535,125 @@
    "muchomornik": {
     "klasa": "wojownik",
     "przeciwnik": "muchomornik",
-    "poziom": 10,
-    "ziarno": 451704,
+    "poziom": 5,
+    "ziarno": 309007,
     "zestaw": "wzorcowa",
     "wynik": "wygrana",
     "tury": 6,
-    "zdarzen": 6,
-    "czas": 10.7,
+    "zdarzen": 8,
+    "czas": 12.8,
     "typy": [
      "blok",
      "cios",
+     "efekt_nalozony",
+     "efekt_tick",
      "krytyk",
      "umiejetnosc"
     ],
     "umiejetnosci": [
+     "chmura_zarodnikow",
      "ciecie"
     ],
     "trafione": [
+     "chmura_zarodnikow",
      "ciecie"
     ],
-    "efekty": [],
+    "efekty": [
+     "trucizna"
+    ],
     "krytyk": true,
     "lup": {
-     "zloto": 114,
-     "doswiadczenie": 61,
-     "tokeny_krainy": 1,
+     "zloto": 47,
+     "doswiadczenie": 36,
+     "tokeny_krainy": 2,
      "gemy": 0,
      "shard_ewolucji": 0,
      "kraina": "las"
     },
-    "stosy": 0,
+    "stosy": 1,
     "blok_cel": [
      "wrog"
     ],
     "wskrzeszenia": [],
     "blok_umiejetnosci": false,
-    "pierwsza_umiejetnosc": 6
+    "pierwsza_umiejetnosc": 4
    },
    "lesny_troll": {
     "klasa": "wojownik",
     "przeciwnik": "lesny_troll",
-    "poziom": 10,
-    "ziarno": 523833,
-    "zestaw": "pasywki",
-    "wynik": "wygrana",
-    "tury": 8,
-    "zdarzen": 8,
-    "czas": 14.8,
-    "typy": [
-     "blok",
-     "cios",
-     "krytyk",
-     "umiejetnosc"
-    ],
-    "umiejetnosci": [
-     "ciecie",
-     "ogluszajace_uderzenie"
-    ],
-    "trafione": [
-     "ciecie",
-     "ogluszajace_uderzenie"
-    ],
-    "efekty": [],
-    "krytyk": true,
-    "lup": {
-     "zloto": 264,
-     "doswiadczenie": 222,
-     "tokeny_krainy": 3,
-     "gemy": 0,
-     "shard_ewolucji": 0,
-     "kraina": "las"
-    },
-    "stosy": 0,
-    "blok_cel": [
-     "wrog"
-    ],
-    "wskrzeszenia": [],
-    "blok_umiejetnosci": false,
-    "pierwsza_umiejetnosc": 8
-   },
-   "straznik_lasu": {
-    "klasa": "mag",
-    "przeciwnik": "straznik_lasu",
     "poziom": 5,
-    "ziarno": 641607,
+    "ziarno": 309007,
     "zestaw": "wzorcowa",
     "wynik": "przegrana",
-    "tury": 12,
-    "zdarzen": 18,
-    "czas": 24.4,
+    "tury": 7,
+    "zdarzen": 9,
+    "czas": 13.6,
     "typy": [
      "blok",
      "cios",
      "efekt_koniec",
      "efekt_nalozony",
-     "efekt_tick",
      "krytyk",
      "umiejetnosc",
      "utrata_tury"
     ],
     "umiejetnosci": [
+     "ciecie",
+     "ogluszajace_uderzenie"
+    ],
+    "trafione": [
+     "ciecie",
+     "ogluszajace_uderzenie"
+    ],
+    "efekty": [
+     "ogluszenie"
+    ],
+    "krytyk": true,
+    "lup": {
+     "zloto": 0,
+     "doswiadczenie": 23,
+     "tokeny_krainy": 0,
+     "gemy": 0,
+     "shard_ewolucji": 0,
+     "kraina": "las"
+    },
+    "stosy": 1,
+    "blok_cel": [
+     "wrog"
+    ],
+    "wskrzeszenia": [],
+    "blok_umiejetnosci": false,
+    "pierwsza_umiejetnosc": 4
+   },
+   "straznik_lasu": {
+    "klasa": "mag",
+    "przeciwnik": "straznik_lasu",
+    "poziom": 5,
+    "ziarno": 261495,
+    "zestaw": "wzorcowa",
+    "wynik": "przegrana",
+    "tury": 9,
+    "zdarzen": 11,
+    "czas": 16.5,
+    "typy": [
+     "blok",
+     "cios",
+     "efekt_koniec",
+     "efekt_nalozony",
+     "krytyk",
+     "umiejetnosc",
+     "unik",
+     "utrata_tury"
+    ],
+    "umiejetnosci": [
      "kula_ognia",
-     "lodowy_pocisk",
      "uscisk_korzeni"
     ],
     "trafione": [
-     "kula_ognia",
      "uscisk_korzeni"
     ],
     "efekty": [
-     "ogluszenie",
-     "podpalenie"
+     "ogluszenie"
     ],
     "krytyk": true,
     "lup": {
@@ -2670,7 +2670,7 @@
     ],
     "wskrzeszenia": [],
     "blok_umiejetnosci": true,
-    "pierwsza_umiejetnosc": 5
+    "pierwsza_umiejetnosc": 6
    }
   },
   "pomijanie": {

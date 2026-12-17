@@ -307,16 +307,18 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 		local ik = b:FindFirstChild("Ikona")
 		if ik then
 			ik.AnchorPoint = Vector2.new(0.5, 0)
-			ik.Position = UDim2.fromScale(0.5, 0.04)
-			ik.Size = UDim2.fromScale(0.36, 0.36)
+			-- 17.12.2026: mniejsza ikona i wyższy tytuł — dwuwierszowe nazwy (FOREST TROLL, GROVE GUARDIAN) miały na
+			-- telefonie 667×375 po 11 pkt (próba test_v3_play.py, próg 12)
+			ik.Position = UDim2.fromScale(0.5, 0.03)
+			ik.Size = UDim2.fromScale(0.31, 0.31)
 		end
 		local t, p = b:FindFirstChild("Tytul"), b:FindFirstChild("Podpis")
 		if t then
-			t.Position, t.Size, t.TextXAlignment = UDim2.fromScale(0.04, 0.41), UDim2.fromScale(0.92, 0.28), Enum.TextXAlignment.Center
+			t.Position, t.Size, t.TextXAlignment = UDim2.fromScale(0.03, 0.35), UDim2.fromScale(0.94, 0.36), Enum.TextXAlignment.Center
 			t.TextWrapped = true
 		end
 		if p then
-			p.Position, p.Size, p.TextXAlignment = UDim2.fromScale(0.04, 0.7), UDim2.fromScale(0.92, 0.19), Enum.TextXAlignment.Center
+			p.Position, p.Size, p.TextXAlignment = UDim2.fromScale(0.04, 0.73), UDim2.fromScale(0.92, 0.17), Enum.TextXAlignment.Center
 		end
 		-- model zastępczy: naklejka nad ikoną (dawniej drobny dopisek w podpisie)
 		if w and w.zastepczy then

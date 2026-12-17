@@ -18,6 +18,7 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
       StanGraczaZapis „aktywny”, LicznikWczytan 1, nowy gracz: poziom 1, Złoto 0, Gemy = D.zapis.start
   Z02 gra: klasa (ChooseClass), łup z walki haczykiem „przyznaj” (awans), „+” ×2, kupno w sklepie, ulepszenie u kowala,
       przymierzalnia (zdjęty slot), jajko peta, Strażnik (łup strażnika + brama), przelot (oznacz),
+      pionek Mistrza Gier (17.12.2026: plansza 2, pole 5 — pakiet „mistrz”, src/server/MistrzGierZapis.server.luau),
       (30.11.2026: bez mini-gry i sklepu trenera — trening wypadł z gry; Z04 porównuje całe pakiety, także stare
       pakiety.TreningAFK / trening z zapisów sprzed 30.11, jeśli są)
   Z03 Stop → rekord w magazynie próby: poziom, Złoto, Gemy i klasa jak przed Stop
@@ -55,7 +56,10 @@ JAJKO = "jajko_lesne"
 # atrybuty gracza, które MUSZĄ wrócić (reszta różnic idzie do wyników jako informacja)
 TRWALE = ["Level", "XP", "XPMax", "Gold", "Gems", "Class", "PunktyDoRozdania", "Strength", "Constitution", "Intelligence",
           "Dexterity", "Luck", "Armor", "ShardyEwolucji", "PetAktywny", "PetyLiczba"]
-TRWALE_PRZEDROSTKI = ["TokenyKrainy_", "StrojProba_", "WidzialPrzelot", "PokonalStraznika", "Kowal", "Trening"]
+TRWALE_PRZEDROSTKI = ["TokenyKrainy_", "StrojProba_", "WidzialPrzelot", "PokonalStraznika", "Kowal", "Trening", "Mistrz"]
+# 17.12.2026: pola pakietów, które zmieniają się przy każdym wejściu (pakiet petów: czas ostatniej wizyty) — regresja
+# 16/17.12 dała przez nie fałszywe Z04 („profil.pakiety” różny tylko w PetyProba.widziany)
+ULOTNE_W_PAKIETACH = {"PetyProba": ["widziany"]}
 ULOTNE = {"TreningGra", "TreningSeria", "BlokadaWalki"}
 POLA_PROFILU = ["poziom", "xp", "zloto", "gemy", "idKlasy", "wytrenowane", "punkty", "pety", "wydatki", "straznicy",
                 "pakiety", "tokeny", "shardy", "walki", "awanse"]
@@ -169,10 +173,27 @@ def porownaj(przed, po):
         if a1.get(n) != a2.get(n):
             trwaly = n in TRWALE or any(n.startswith(p) for p in TRWALE_PRZEDROSTKI)
             (zle if trwaly else inne).append("%s: %r → %r" % (n, a1.get(n), a2.get(n)))
+    def bez_ulotnych(n, v):
+        if n != "pakiety" or not isinstance(v, dict):
+            return v
+        v = {k: (dict(x) if isinstance(x, dict) else x) for k, x in v.items()}
+        for pak, pola in ULOTNE_W_PAKIETACH.items():
+            if isinstance(v.get(pak), dict):
+                for pole in pola:
+                    v[pak].pop(pole, None)
+        return v
+
     for n in POLA_PROFILU:
-        if json.dumps(przed.get("p", {}).get(n), sort_keys=True) != json.dumps(po.get("p", {}).get(n), sort_keys=True):
-            zle.append("profil.%s: %s → %s" % (n, json.dumps(przed.get("p", {}).get(n))[:200],
-                                                json.dumps(po.get("p", {}).get(n))[:200]))
+        v1, v2 = bez_ulotnych(n, przed.get("p", {}).get(n)), bez_ulotnych(n, po.get("p", {}).get(n))
+        if json.dumps(v1, sort_keys=True) != json.dumps(v2, sort_keys=True):
+            if n == "pakiety" and isinstance(v1, dict) and isinstance(v2, dict):
+                # tylko różniące się pakiety (dawniej pierwsze 200 znaków całości — różnica bywała dalej)
+                for k in sorted(set(v1) | set(v2)):
+                    j1, j2 = json.dumps(v1.get(k), sort_keys=True), json.dumps(v2.get(k), sort_keys=True)
+                    if j1 != j2:
+                        zle.append("profil.pakiety.%s: %s → %s" % (k, j1[:200], j2[:200]))
+            else:
+                zle.append("profil.%s: %s → %s" % (n, json.dumps(v1, sort_keys=True)[:200], json.dumps(v2, sort_keys=True)[:200]))
     return zle, inne
 
 
@@ -360,6 +381,9 @@ def main():
             krok("pet", lambda: js(KOD["pet"] % JAJKO))
             krok("straznik", lambda: js(KOD["straznik"] % D["gemy"]["prefiks_straznika"]))
             krok("przelot", lambda: luau(KOD["przelot"], "Server"))
+            # 17.12.2026: pionek Mistrza Gier (atrybuty jak po rzutach) — po ponownym wejściu ma wrócić z pakietu „mistrz”
+            krok("mistrz", lambda: luau(GR + 'gracz:SetAttribute("MistrzPlansza", 2) gracz:SetAttribute("MistrzPole", 5) '
+                                         'return "plansza 2, pole 5"', "Server"))
             # 7.12.2026: Questy piszą postęp do profilu co ZAPIS_CO s w pętli co WYSYLKA_CO s (razem do ~2 s) — migawka
             # zaraz po Strażniku nie miała jeszcze jego łupu w pakiecie „questy”, a zapis przy Stop już tak (fałszywe Z04)
             time.sleep(2.5)

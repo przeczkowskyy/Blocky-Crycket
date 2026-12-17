@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 08:25 · Claude Code u Karola (pionek Mistrza Gier w zapisie, próby po D-292)
+- **Na polecenie Karola** („rób zadania”, poranna lista w [[Zadania]], zadania 2 i 3).
+- **Pionek u Mistrza Gier zapisuje się między sesjami:** nowy skrypt `src/server/MistrzGierZapis.server.luau` trzyma `MistrzPole` i `MistrzPlansza` w profilu stanu gracza jako pakiet „mistrz” i przywraca je po wczytaniu profilu (zapis wygrywa z wartością startową; zły typ albo liczba spoza planszy są pomijane, zapis się nie psuje). Pakiet zamiast nowego przedrostka atrybutów, bo starszy serwer uznałby profil z nieznanym atrybutem za zepsuty. Plik Pawła `MistrzGier.server.luau` bez zmian. Wdrożone w Studio, gra nieopublikowana.
+- **Próby po D-292 — wszystkie błędy były po stronie prób, nie gry:**
+  - ziarna walk (`swiat/test_walki2/testy/ziarna.json`) przeliczone pod nowy balans — podpalenie, blok i umiejętności znów są w dziennikach walk;
+  - zapis Z04: różnica to znacznik czasu peta (`PetyProba.widziany`), nie kolejność kluczy — pole pomijane w porównaniu; próba sprawdza też pionek (plansza 2, pole 5 wróciły);
+  - blok Wojownika: od 14.12 gracz startuje bez tarczy, więc w próbie blokuje bronią — próba ocenia blok według tego, czy aktor ma tarczę;
+  - walka v3, P8: pominięcie walki z krainy bez SKIP PASS jest odrzucane (D-291), dalsza część z przepustką;
+  - panel wyboru walki próbnej na telefonie 667×375: napisy przeciwników nie maleją poniżej 12 pkt (`WyborWalki2.luau`, tylko Studio);
+  - pas Lasu P11: panel bohatera zna tylko poziomy 1/5/10, więc próba bierze ziarna, z którymi Zwiadowca LV10 wygrywa ze Strażnikiem (silnik w Studio i `tools/walka` dają ten sam wynik);
+  - Dżungla J15: ziarno liczone z rozrzutem statystyk potwora (±10%, jak na serwerze) i z pierwszym użyciem umiejętności, które trafia i nie jest krytykiem; nowy przełącznik `--bez-wierzchu` (nie wysuwa okna Studio, gdy ktoś pracuje przy komputerze).
+- **Sprawdzone w Play (raz każda, okno Studio w tle):** zapis 9 OK (Z02 „?” jak w nocy), walka v3 45/46 i potem blok 10/10, poprawki 26/27, pas Lasu 25 OK i 0 błędów (wygrana, brama do Bagna, Kamień Powrotu, pominięcie, ×4), Dżungla 24 OK i 0 błędów (J15 OK). Testy bez Studio: stan gracza 63, zapis 31, Dżungla 28, odtwarzacz walki — wszystkie OK.
+- **Zostaje:** „kadr dluga” w poprawkach walki — kamera w ujęciu „za atakującym” zasłania cel; pada od 16.12, jeszcze przed D-292. Próby jajek to obszar Pawła — bez zmian.
+- Pliki: `src/server/MistrzGierZapis.server.luau` (nowy), `swiat/stan_gracza/testy/proba_zapisu.py`, `swiat/test_walki2/testy/ziarna.json`, `swiat/test_walki2/testy/test_v3_play.py`, `swiat/test_walki2/zrodla/WyborWalki2.luau`, `swiat/las_pas_gra/testy/proba_play.py`, `swiat/dzungla_pas_gra/testy/proba_play.py`, `DOKUMENTACJA.md`. Notatki: [[Zadania]].
+
 ## 2026-12-17 07:45 · Claude Code u Karola (pierwsza umiejętność klasy za darmo)
 - **Problem z regresji nocnej:** nowy gracz nie miał żadnej umiejętności — SKILL SLOT I (15 Diamentów) i pierwsza umiejętność klasy (20) trzeba było kupić, poradnik kupuje tylko STRENGTH I, a od D-292 (pkt 20) pusta lista to walka bez umiejętności. Kalkulator (postać wzorcowa, 400 walk): troll LV9 i Strażnik Gaju LV10 — 0% wygranych bez umiejętności.
 - **Zmiana (propozycja agenta, wdrożona w Studio; pytanie 245):** każdy gracz ma od startu za darmo SKILL SLOT I i pierwszą umiejętność klasy (POWER SLASH / DIVE STRIKE / FIREBALL), także w starych zapisach i po zmianie klasy; gdy żaden slot nie jest zajęty, umiejętność klasy trafia do slotu 1. Z nią troll 46–54%, Strażnik 11–17%. Diamentów za wcześniej kupione węzły nie zwracamy.

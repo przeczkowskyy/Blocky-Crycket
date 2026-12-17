@@ -734,13 +734,18 @@ def main():
                   % (p10[0], G["brama"], cofniecia, po_cof, kom.get("tekst"), wrota_k))
 
             # ---------------------------------------------------------------- P11 Strażnik i brama dla zwycięzcy
+            # 17.12.2026: po D-292 (Strażnik Gaju +85% życia, +20% ciosu) postać wzorcowa LV10 wygrywa z nim ok. 17%
+            # (tools/walka/balans.seria) — 6 losowych ziaren przegrywało w regresji 16/17.12, a za nimi padały brama,
+            # PD4 i PD5. Panel bohatera zna tylko poziomy auto/1/5/10 (Stale.POZIOMY_BOHATERA), więc próba bierze
+            # ziarna, z którymi zwiadowca LV10 wygrywa (silnik Luau w Studio i tools/walka dają to samo: 3, 4, 12, 18,
+            # 22, 26 — wygrana). Po zmianie balansu Strażnika albo postaci wzorcowej wybrać ziarna od nowa.
             luau(KP + 'return tostring(k.Sygnaly.SterowanieKlienta:Invoke("bohater", "zwiadowca", "10"))', "Client")
             luau(KP + 'k:SetAttribute("TestBezSesji", true) return "ok"', "Server")
             # 7.12.2026: przelot Bagna oznaczony jako widziany już przed walką ze Strażnikiem — od 1.12 (Dziennik zmian
             # „bramy krain bez klucza z przelotem”, D-205) przelot krainy gra w scenie bramy zaraz po wygranej
             PP.oznacz(luau, ["bagno"])
             proby, wygrana, banery = [], False, {}
-            for ziarno in (11, 23, 37, 41, 59, 73):
+            for ziarno in (3, 4, 12, 18, 22, 26):
                 if wygrana:
                     break
                 luau(KP + 'k:SetAttribute("ZiarnoTestowe", %d) return "ok"' % ziarno, "Server")
