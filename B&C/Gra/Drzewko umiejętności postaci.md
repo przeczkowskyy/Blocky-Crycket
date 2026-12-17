@@ -34,7 +34,7 @@ tags: [gra, mechanika, progresja, drzewko, monetyzacja]
 
 ## Sloty umiejętności
 - Na starcie gracz nie ma slotów. Drzewko odblokowuje kolejne, najwyżej trzy (D-055, D-088).
-- **Wdrożone 17.12.2026, propozycja agenta Karola (pytanie 245):** na starcie każdy gracz ma za darmo SKILL SLOT I i pierwszą umiejętność swojej klasy na 1. poziomie (Wojownik POWER SLASH, Zwiadowca DIVE STRIKE, Mag FIREBALL), włożoną do slotu 1. Działa też w starych zapisach i po zmianie klasy; gdy gracz opróżni wszystkie sloty, umiejętność klasy wraca do slotu 1. Powód: od D-292 (pkt 20) pusta lista umiejętności to walka bez umiejętności, a wtedy postać wzorcowa nie wygrywa w Lesie — kalkulator, 400 walk: troll LV9 0% bez umiejętności, 46–54% z darmową; Strażnik Gaju LV10 0% bez, 11–17% z darmową (z trzema domyślnymi 14–19%). Diamentów za wcześniej kupione SKILL SLOT I i te umiejętności nie zwracamy. Kod: `SkillTreeData.FREE_NODES`, `FREE_CLASS_SKILL`, `src/server/SkillTree.server.luau` (przyznanie), `src/server/SkillSloty.server.luau` (slot 1).
+- **Pierwszy slot i umiejętność w poradniku (D-297, zdecydował Karol 17.12.2026, odpowiedź „b” na pytanie 245):** w kroku drzewka gracz kupuje SKILL SLOT I (15 Diamentów), a potem pierwszą umiejętność swojej klasy (20): Wojownik POWER SLASH, Zwiadowca DIVE STRIKE, Mag FIREBALL. Dar króla to 35 Diamentów, dokładnie cena obu węzłów; strzałki prowadzą do węzłów klasy gracza, a w trakcie poradnika serwer drzewka sprzedaje tylko te dwa węzły. Kupiona umiejętność sama trafia do slotu 1, gdy wszystkie sloty są puste (także po opróżnieniu slotów). Darmowe przyznawanie z 17.12 rano cofnięte. Starzy gracze (poradnik skończony przed zmianą, weterani bez poradnika) bez SKILL SLOT I dostają raz za darmo slot i umiejętność klasy przy wejściu do gry (zastrzeżenie agenta w D-297). Powód: od D-292 (pkt 20) pusta lista umiejętności to walka bez umiejętności — kalkulator, 400 walk: troll LV9 0% bez umiejętności, 46–54% z pierwszą; Strażnik Gaju LV10 0% bez, 11–17% z pierwszą. Kod: `SkillTreeData.TUTORIAL_NODE`, `TUTORIAL_COST`, `FIRST_CLASS_SKILL`; `src/server/SkillTree.server.luau` (zakupy w poradniku, haczyk `SkillTreeSerwer` dla starych graczy), `src/server/SkillSloty.server.luau` (slot 1), `swiat/poradnik` (krok drzewka).
 - W każdy slot gracz wkłada dowolną umiejętność, aktywną albo pasywną — np. trzy pasywki albo trzy aktywne (D-088).
 - Przykłady Pawła: raz na walkę „Kolos”, czyli +50% maksymalnego HP i obrażeń na początku walki, albo +20% Pancerza (D-088).
 - Czwartego slotu za Robuxy nie ma. Karol: „za pay-to-win” (D-088).
@@ -77,7 +77,7 @@ Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i
 - Poziomy: 10 za każdy poziom, czyli ok. 100 na krainę (ok. 10 poziomów na krainę).
 - Pierwsze pokonanie Strażnika: 100.
 - Osiągnięcia (questy): Las ok. 45, Bagno ok. 70, Dżungla ok. 40.
-- Questy dzienne: 3 + 2 + 3 dziennie; Mistrz Gier ok. 2 na losowanie (ok. 20 na krainę); prezent poradnika 15.
+- Questy dzienne: 3 + 2 + 3 dziennie; Mistrz Gier ok. 2 na losowanie (ok. 20 na krainę); prezent poradnika 35 (SKILL SLOT I i pierwsza umiejętność klasy, D-297).
 - Razem ok. 250–300 na krainę: ok. 800 po 3 krainach, ok. 1050 po 4, ok. 3000–3500 po 12.
 - Dla porównania: zakładka PLAYER jednej klasy kosztuje dziś ok. 6000 (statystyki ok. 2850, dochód ok. 1350, umiejętności ok. 1800), zakładka PETS ok. 1300. Pełne drzewko starcza więc na całą grę i jeszcze dłużej.
 
@@ -86,7 +86,7 @@ Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i
 | Węzeł | Warunek | Cena za poziom |
 |---|---|---|
 | HERO, PETS (korzenie) | otwarte od startu, za darmo, także w starych zapisach | 0 |
-| STR I (krok poradnika) | — | 15 = prezent poradnika |
+| SKILL SLOT I + pierwsza umiejętność klasy (krok poradnika, D-297) | — | 15 + 20 = prezent poradnika 35 |
 | BATTLE SPEED x2 | pokonany Strażnik Bagna | 60 |
 | BATTLE SPEED x3 | pokonany Strażnik Dżungli | 120 |
 | BATTLE SPEED x4 | poziom 40 | 200 |

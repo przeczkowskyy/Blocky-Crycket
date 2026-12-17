@@ -197,6 +197,22 @@ def koniec_zmiany(war, przed, stara, nowa):
     return nowa != przed
 
 
+def wezly_kupione(war, poziomy, klasowa):
+    """Warunek „atrybut_gracza_wezly” (D-297, Karol 17.12.2026): każdy węzeł z war["wezly"] ma poziom >= 1 w poziomy
+    ({id: poziom} z atrybutu SkillTree); „klasa” = pierwsza umiejętność klasy gracza (klasowa) — gdy gracz nie ma
+    klasy (klasowa None), ten wpis się pomija."""
+    if not isinstance(war, dict) or not isinstance(war.get("wezly"), list) or not isinstance(poziomy, dict):
+        return False
+    for w in war["wezly"]:
+        if w == "klasa" and klasowa is None:
+            continue
+        i = klasowa if w == "klasa" else w
+        n = poziomy.get(i) if isinstance(i, str) else None
+        if not (_liczba(n) and n >= 1):
+            return False
+    return True
+
+
 def przypadki(D):
     """Przypadki wzorcowe: {f, a: [argumenty po D], w: wynik}. None w wyniku → False (jak u innych pakietów)."""
     def nil(v):
@@ -278,4 +294,12 @@ def przypadki(D):
     war = D["etapy"]["drzewko"]["koniec"]
     for przed, stara, nowa in ((None, None, "{}"), ("{}", "{}", "{}"), ("{}", "{}", "{a}")):
         dodaj("koniecZmiany", [war, przed, stara, nowa], koniec_zmiany(war, przed, stara, nowa))
+    for poziomy, klasowa in (({}, "Player_Slash"), ({"Player_Slot1": 1}, "Player_Slash"),
+                             ({"Player_Slot1": 1, "Player_Slash": 1}, "Player_Slash"),
+                             ({"Player_Slot1": 1, "Player_Dive": 2}, "Player_Slash"),
+                             ({"Player_Slot1": 1, "Player_Dive": 2}, "Player_Dive"), ({"Player_Slot1": 1}, None),
+                             ({"Player_Slot1": 0, "Player_Fireball": 1}, "Player_Fireball"),
+                             ({"Player_Slot1": "1", "Player_Slash": 1}, "Player_Slash"), ({"Player_Slot1": 1}, 5), ("x", "Player_Slash")):
+        dodaj("wezlyKupione", [war, poziomy, klasowa], wezly_kupione(war, poziomy, klasowa))
+    dodaj("wezlyKupione", ["x", {"Player_Slot1": 1}, None], wezly_kupione("x", {"Player_Slot1": 1}, None))
     return P

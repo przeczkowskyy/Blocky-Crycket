@@ -33,6 +33,7 @@ local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez za
 local STATS = { "Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor" }
 local PROCENT_MAKS, LUP_MAKS = 1, 0.5 -- granice jednego źródła w StanGracza (D.modyfikatory)
 local ATR_ZNALEZISKO = "DrzewkoZnalezisko" -- LUCKY FIND (D-276 D): % szansy na dodatkowy łup po wygranej walce
+local ATR_PORADNIKA = "PoradnikTrwa" -- Karol 17.12 (D-297): poradnik trwa (swiat/poradnik, atrybuty.trwa)
 
 local last: { [Player]: number } = {}
 local loaded: { [Player]: boolean } = {}
@@ -213,27 +214,6 @@ local function czekajNaProfil(player: Player)
 	end
 end
 
--- Karol 17.12 (zadanie: pierwsza umiejętność): SKILL SLOT I i pierwsza umiejętność klasy gracza za darmo (poziom 1),
--- jak korzenie: przyznawane przy każdym wczytaniu i po wyborze albo zmianie klasy, bez zapisu i bez Diamentów.
--- Zwraca true, gdy coś doszło.
-local function przyznajDarmowe(player: Player, levels: { [string]: number }): boolean
-	local zmiana = false
-	local function daj(id: string?)
-		if id and Data.Nodes[id] and (levels[id] or 0) < 1 then
-			levels[id] = 1
-			zmiana = true
-		end
-	end
-	for _, id in ipairs((Data :: any).FREE_NODES or {}) do
-		daj(id)
-	end
-	local klasa = player:GetAttribute("Class")
-	if type(klasa) == "string" then
-		daj(((Data :: any).FREE_CLASS_SKILL or {})[klasa])
-	end
-	return zmiana
-end
-
 local function init(player: Player)
 	if player:GetAttribute("SkillTree") == nil then
 		player:SetAttribute("SkillTree", "{}")
@@ -255,7 +235,6 @@ local function init(player: Player)
 			levels[id] = math.max(levels[id] or 0, 1)
 		end
 	end
-	przyznajDarmowe(player, levels) -- Karol 17.12 (zadanie: pierwsza umiejętność)
 	player:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
 	loaded[player] = true
 	applyBonuses(player, levels)
@@ -290,6 +269,12 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 	if not Data.reqMet(node, player) then
 		return -- D-287 / D-292: dodatkowy warunek węzła (pokonany Strażnik krainy albo poziom gracza)
 	end
+	-- Karol 17.12 (D-297): w trakcie poradnika (atrybut PoradnikTrwa) tylko węzły kroku „drzewko” — SKILL SLOT I i pierwsza
+	-- umiejętność klasy; dar Diamentów równa się ich cenie, więc inny zakup zostawiłby gracza bez umiejętności
+	if player:GetAttribute(ATR_PORADNIKA) == true and id ~= Data.TUTORIAL_NODE
+		and id ~= ((Data :: any).FIRST_CLASS_SKILL or {})[player:GetAttribute("Class")] then
+		return
+	end
 	local cost = Data.cost(node, lvl + 1)
 	local gems = player:GetAttribute("Gems")
 	if typeof(gems) ~= "number" or gems < cost then
@@ -322,29 +307,58 @@ local function sledzBaze(p: Player)
 	end
 end
 
--- Karol 17.12 (zadanie: pierwsza umiejętność): wybór albo zmiana klasy po wczytaniu drzewka → darmowa umiejętność
--- nowej klasy (przed wczytaniem przyznaje ją init)
-local function sledzKlase(p: Player)
-	p:GetAttributeChangedSignal("Class"):Connect(function()
-		if not loaded[p] or not p.Parent then
-			return
+-- Karol 17.12 (D-297, zastrzeżenie agenta): gracz, który poradnik skończył (albo go nie dostał: weteran D-280) zanim
+-- poradnik zaczął uczyć SKILL SLOT I i umiejętności, a nie ma SKILL SLOT I, dostaje raz za darmo slot i pierwszą umiejętność
+-- klasy (zapis w profilu, więc drugi raz już nie). Woła to serwer poradnika: ServerStorage/SkillTreeSerwer:Invoke(
+-- "start_umiejetnosci", gracz) → { ok, dano = { id… } } albo { ok = false, powod }.
+local ServerStorage = game:GetService("ServerStorage")
+local sterowanie = ServerStorage:FindFirstChild("SkillTreeSerwer") :: BindableFunction?
+if not sterowanie then
+	local f = Instance.new("BindableFunction")
+	f.Name = "SkillTreeSerwer"
+	f.Parent = ServerStorage
+	sterowanie = f
+end
+local function startUmiejetnosci(player: Player): any
+	local t0 = os.clock()
+	while player.Parent and not (loaded[player] and type(player:GetAttribute("Class")) == "string") do
+		if os.clock() - t0 > 60 then
+			return { ok = false, powod = "bez_klasy_albo_drzewka" }
 		end
-		local levels = levelsOf(p)
-		if przyznajDarmowe(p, levels) then
-			p:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
-			applyBonuses(p, levels)
+		task.wait(0.5)
+	end
+	if not player.Parent then
+		return { ok = false, powod = "wyszedl" }
+	end
+	local levels = levelsOf(player)
+	if (levels[Data.TUTORIAL_NODE] or 0) >= 1 then
+		return { ok = true, dano = {} } -- slot już jest (kupiony albo dany wcześniej)
+	end
+	local dano = {}
+	for _, id in { Data.TUTORIAL_NODE, ((Data :: any).FIRST_CLASS_SKILL or {})[player:GetAttribute("Class")] } do
+		if id and Data.Nodes[id] and (levels[id] or 0) < 1 then
+			levels[id] = 1
+			table.insert(dano, id)
 		end
-	end)
+	end
+	player:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
+	applyBonuses(player, levels)
+	zapisz(player, levels)
+	return { ok = true, dano = dano }
+end
+(sterowanie :: BindableFunction).OnInvoke = function(polecenie: any, player: any): any
+	if polecenie == "start_umiejetnosci" and typeof(player) == "Instance" and player:IsA("Player") then
+		return startUmiejetnosci(player)
+	end
+	return { ok = false, powod = "nieznane_polecenie" }
 end
 
 Players.PlayerAdded:Connect(function(p)
 	sledzBaze(p)
-	sledzKlase(p)
 	task.spawn(init, p)
 end)
 for _, p in ipairs(Players:GetPlayers()) do
 	sledzBaze(p)
-	sledzKlase(p)
 	task.spawn(init, p)
 end
 Players.PlayerRemoving:Connect(function(p)

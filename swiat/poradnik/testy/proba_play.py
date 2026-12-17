@@ -15,7 +15,7 @@ rusza sama (D-292) · P02 scenka króla ze zdaniem o kotce, brama (gracz podchod
 P03 slime (strzałka, walka, +6 składników) · P04 kowal (przeniesienie, wykucie za pełną cenę, pierwsza broń w ręku) ·
 P04b blokada poradnika (wydatek spoza kroku odrzucony, dymek odmowy) · P05 ulepszenie oceny (rolki po 15) · P06 mag
 (przeniesienie, pełna cena) · P07 biżuteria (cena sakwy) · P08 jajko (przeniesienie, cena jajka) · P09 zagroda
-(przeniesienie, plansza idzie sama, okno petów) · P10 drzewko (dar Diamentów, węzeł) · P11 karczmarz (przeniesienie,
+(przeniesienie, plansza idzie sama, okno petów) · P10 drzewko (dar Diamentów, SKILL SLOT I i pierwsza umiejętność klasy — D-297, slot 1) · P11 karczmarz (przeniesienie,
 quest) · P12 mistrz gier (przeniesienie, rzut) · P13 pożegnanie, profil (koniec), wskazówki wracają · P14 konsola bez
 błędów poradnika · P19 król przy gnieździe portalu po zdobyciu Forest Gem (D-292).
 Po --do <krok> (D-280, 15.12.2026): --ponownie — P15 ponowne wejście w połowie (haczyk "ponownie": pamięć serwera od zera,
@@ -66,6 +66,15 @@ KOD = {
                              'local SG = workspace:FindFirstChild("StanGracza") w.bonow = SG and SG:GetAttribute("LicznikBonow") '
                              'w.wydatek = SG and SG:GetAttribute("OstatniWydatek") return H:JSONEncode(w)'),
     "klient": H + PK + 'return H:JSONEncode(P and P.Sygnaly.SterowanieProbyKlienta:Invoke("stan") or { brak = true })',
+    # D-297 (Karol 17.12): drzewko gracza po kroku drzewka — SKILL SLOT I, pierwsza umiejętność klasy, slot 1, Diamenty
+    "drzewko_gracza": H + GR + ('local D = require(game:GetService("ReplicatedStorage").Shared.SkillTreeData) '
+                                'local t = H:JSONDecode(gracz:GetAttribute("SkillTree") or "{}") '
+                                'local l = H:JSONDecode(gracz:GetAttribute("SkillLoadout") or "[]") '
+                                'local k = gracz:GetAttribute("Class") local u = D.FIRST_CLASS_SKILL[k] '
+                                'return H:JSONEncode({ klasa = k, umiejetnosc = u, slot = t[D.TUTORIAL_NODE] or 0, '
+                                'poziom = u and t[u] or 0, wybrane = l, gemy = gracz:GetAttribute("Gems"), '
+                                'koszt = D.TUTORIAL_COST, wezlow = (function() local n = 0 for _, v in t do if v > 0 then '
+                                'n += 1 end end return n end)(), trwa = gracz:GetAttribute("PoradnikTrwa") })'),
     # D-292: wydatek spoza bieżącego kroku (zaklęcie w kroku kowala) — blokada poradnika ma go odrzucić
     "wydatek_obcy": H + GR + ('local SG = workspace:FindFirstChild("StanGracza") '
                               'local r = SG.Sygnaly.WydajZloto:Invoke(gracz, { ile = 150, zrodlo = "Kuznia", cel = "zaklecie" }) or {} '
@@ -817,14 +826,27 @@ def main():
                 # P10 drzewko
                 gemy0 = sv.get("gemy")
                 time.sleep(1.0)
-                zapisz("drzewko_start", klient())
-                slad, k = idz_za_strzalka("drzewko", 90, {"CLOSE": "31_okno_petow_zamknij", "OPEN SKILLS": "32_drzewko_strzalka_hud",
-                                                          "HOLD TO UNLOCK": "33_drzewko_strzalka_wezel"})
+                dg0 = js(KOD["drzewko_gracza"], "Server")
+                zapisz("drzewko_start", {"klient": klient(), "drzewko": dg0})
+                slad, k = idz_za_strzalka("drzewko", 120, {"CLOSE": "31_okno_petow_zamknij", "OPEN SKILLS": "32_drzewko_strzalka_hud",
+                                                           "HOLD TO UNLOCK A SLOT": "33_drzewko_strzalka_slot",
+                                                           "HOLD TO UNLOCK A SKILL": "33b_drzewko_strzalka_umiejetnosc"})
                 rada = czekaj_rade("34_rada_drzewko")
                 sv = serwer()
-                zapisz("drzewko", {"slad": slad, "serwer": sv})
-                punkt("P10", k == "karczmarz" and bool(rada), "strzałki: %s; krok %s; rada %s; Diamenty %s → %s (dar i zakup)"
-                      % (slad, k, bool(rada), gemy0, sv.get("gemy")))
+                time.sleep(1.0)  # SkillSloty wkłada umiejętność do slotu 1 (task.defer po zmianie SkillTree)
+                dg = js(KOD["drzewko_gracza"], "Server")
+                zapisz("drzewko", {"slad": slad, "serwer": sv, "drzewko": dg})
+                teksty = [t for t, _ in slad]
+                punkt("P10", k == "karczmarz" and bool(rada) and dg.get("slot") == 1 and dg.get("poziom") == 1
+                      and (dg.get("wybrane") or [None])[0] == dg.get("umiejetnosc")
+                      # dar przychodzi przy wejściu w krok (zwykle przed gemy0): po zakupie obu węzłów zostaje tyle co przed darem
+                      and dg.get("koszt") == 35 and dg.get("gemy") in (gemy0 - dg.get("koszt"), gemy0)
+                      and "HOLD TO UNLOCK A SLOT" in teksty and "HOLD TO UNLOCK A SKILL" in teksty
+                      and teksty.index("HOLD TO UNLOCK A SLOT") < teksty.index("HOLD TO UNLOCK A SKILL"),
+                      "klasa %s: strzałki %s; krok %s; rada %s; SKILL SLOT I %s, %s %s, slot 1 = %s; Diamenty %s → %s "
+                      "(dar %s przy wejściu w krok i zakup tyle samo); węzłów %s"
+                      % (dg.get("klasa"), teksty, k, bool(rada), dg.get("slot"), dg.get("umiejetnosc"), dg.get("poziom"),
+                         (dg.get("wybrane") or [None])[0], gemy0, dg.get("gemy"), dg.get("koszt"), dg.get("wezlow")))
                 if do_kroku == "drzewko":
                     raise Dosc()
                 # P11 karczmarz: przeniesienie do karczmy, E, strzałka na TRACK (albo CLAIM), rada o questach

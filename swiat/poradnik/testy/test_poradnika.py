@@ -93,7 +93,8 @@ class TestDanych(unittest.TestCase):
             e = D["etapy"][k]
             self.assertIn(e["koniec"]["zdarzenie"], D["przejscia"][k], k)
             self.assertIn(e["koniec"]["rodzaj"], ("atrybut_gracza", "atrybut_gracza_rosnie", "atrybut_gracza_zmiana",
-                                                  "atrybut_kontenera", "walka", "pakiet", "klient"), k)
+                                                  "atrybut_gracza_wezly", "atrybut_kontenera", "walka", "pakiet",
+                                                  "klient"), k)
             if e.get("cel"):
                 self.assertIn(e["cel"], D["cele"], k)
         for k in D["okna"]["wskazowki"]:
@@ -462,6 +463,29 @@ class TestStykow(unittest.TestCase):
         drz = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
         self.assertIn("SkillTreeData.%s = " % D["drzewko"]["koszt"], drz)
         self.assertIn('"%s"' % D["drzewko"]["wezel_startowy"], drz)
+        # D-297 (Karol 17.12): krok drzewka = SKILL SLOT I + pierwsza umiejętność klasy; serwer drzewka sprzedaje w
+        # poradniku tylko te węzły i daje je raz starym graczom (haczyk ServerStorage/<sterowanie> "<start>")
+        Dd = D["drzewko"]
+        self.assertIn("SkillTreeData.%s = {" % Dd["klasowe"], drz)
+        self.assertIn('SkillTreeData.TUTORIAL_NODE = "%s"' % Dd["wezel_startowy"], drz)
+        for klasa, wezel in (("Warrior", "Player_Slash"), ("Scout", "Player_Dive"), ("Mage", "Player_Fireball")):
+            self.assertIn('%s = "%s"' % (klasa, wezel), drz, klasa)
+        kd = D["etapy"]["drzewko"]["koniec"]
+        self.assertEqual(kd["rodzaj"], "atrybut_gracza_wezly")
+        self.assertEqual(kd["wezly"], [Dd["wezel_startowy"], "klasa"])
+        sdrz = czytaj(REPO, "src", "server", "SkillTree.server.luau")
+        self.assertIn('local ATR_PORADNIKA = "%s"' % D["atrybuty"]["trwa"], sdrz)
+        self.assertIn('"%s"' % Dd["sterowanie"], sdrz)
+        self.assertIn('polecenie == "%s"' % Dd["start"], sdrz)
+        self.assertIn("FIRST_CLASS_SKILL", czytaj(REPO, "src", "server", "SkillSloty.server.luau"))
+        reg = D["okna"]["wskazowki"]["drzewko"]
+        self.assertEqual([r.get("wezel") for r in reg[:2]], [Dd["wezel_startowy"], "klasa"])
+        for r in reg[:2]:
+            self.assertEqual(r["warunek"], "wezel_nie_kupiony")
+            self.assertEqual(r["szukaj"]["wezel"], r["wezel"])
+        kl = czytaj(ZR, "KlientPoradnika.client.luau")
+        self.assertIn('R.warunek == "wezel_nie_kupiony"', kl)
+        self.assertIn("elseif S.wezel then", kl)
         # druga runda 14.12: questy (pakiet profilu), mistrz gier (atrybut pionka, płatny rzut przez WydajZloto),
         # pierwsza broń (haczyki kuźni), łup kowala wstrzymany na czas poradnika
         kq = D["etapy"]["karczmarz"]["koniec"]

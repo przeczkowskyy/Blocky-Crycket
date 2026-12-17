@@ -65,6 +65,13 @@ przygotowanie, warunek końca (atrybut gracza, atrybut kontenera, walka, pakiet 
 i haczyk „potem”. Strzałki w oknach Pawła to reguły w `okna.wskazowki` (pierwsza pasująca wygrywa; otwarte okno bez
 reguły → strzałka na X albo LEAVE).
 
+Krok **drzewko** (D-297, Karol 17.12.2026): dar króla = `TUTORIAL_COST` (35 Diamentów) — gracz kupuje SKILL SLOT I
+(15), potem pierwszą umiejętność swojej klasy (20, `SkillTreeData.FIRST_CLASS_SKILL`); warunek końca
+`atrybut_gracza_wezly` (oba węzły w `SkillTree`), strzałki z warunkiem `wezel_nie_kupiony` i szukaniem po id węzła
+(„klasa” = węzeł klasy gracza). W trakcie poradnika serwer drzewka (`src/server/SkillTree.server.luau`) sprzedaje tylko
+te dwa węzły. Gracz ukończony / weteran / „pominiety” bez SKILL SLOT I dostaje je raz za darmo przy wejściu (haczyk
+`ServerStorage/SkillTreeSerwer` → `start_umiejetnosci`; zastrzeżenie agenta w D-297).
+
 Druga runda (14.12.2026, po próbie Karola):
 - **karczmarz** — tablica questów Pawła (`OknoQuestow`): strzałka na CLAIM (gdy daily „STUDENT” po drzewku jest gotowy)
   albo TRACK; koniec, gdy zmieni się lista śledzonych albo odebranych w pakiecie profilu `questy`;

@@ -67,6 +67,24 @@ local IKONA_SKLADNIKA = nil
 pcall(function()
 	IKONA_SKLADNIKA = require(RS:WaitForChild("Shared", 10):WaitForChild("SkillTreeIcons", 10))[D.kuznia.ikona]
 end)
+-- D-297 (Karol 17.12): krok drzewka prowadzi do SKILL SLOT I, potem do pierwszej umiejętności klasy — „klasa” w danych
+-- = SkillTreeData[D.drzewko.klasowe][Class gracza]; stan zakupów z atrybutu gracza SkillTree (JSON {id = poziom})
+local DRZEWO = nil
+pcall(function()
+	DRZEWO = require(RS:WaitForChild("Shared", 10):WaitForChild(D.drzewko.dane, 10))
+end)
+local HttpService = game:GetService("HttpService")
+local function wezelGracza(w)
+	if w == "klasa" then
+		local mapa = DRZEWO and DRZEWO[D.drzewko.klasowe]
+		return mapa and mapa[gracz:GetAttribute("Class")]
+	end
+	return w
+end
+local function poziomWezla(id)
+	local ok, t = pcall(HttpService.JSONDecode, HttpService, gracz:GetAttribute("SkillTree") or "{}")
+	return if ok and type(t) == "table" and type(t[id]) == "number" then t[id] else 0
+end
 local STRZALKA = Kit and Kit.Male and Kit.Male.StrzalkaDol
 local STRZALKA_OBRAZ = STRZALKA and STRZALKA[1] or ""
 local STRZALKA_PROP = if STRZALKA then STRZALKA[3] / STRZALKA[2] else 0.84
@@ -732,6 +750,11 @@ local function znajdz(korzen, S)
 				end
 			end
 		end
+	elseif S.wezel then
+		local id = wezelGracza(S.wezel)
+		local d = id and korzen:FindFirstChild(id, true)
+		local c = d and (if S.dziecko then d:FindFirstChild(S.dziecko) else d)
+		return if c and c:IsA("GuiObject") and widoczny(c) then c else nil
 	elseif S.hud then
 		local hud = ekran(O.hud)
 		local b = hud and hud:FindFirstChild(S.hud, true)
@@ -758,6 +781,9 @@ local function warunekOk(R, gdzie)
 			end
 		end
 		return false, nil
+	elseif R.warunek == "wezel_nie_kupiony" then
+		local id = wezelGracza(R.wezel)
+		return id ~= nil and poziomWezla(id) < 1, nil
 	elseif R.warunek == "tekst_widoczny" then
 		for _, d in gdzie:GetDescendants() do
 			if d:IsA("TextLabel") and d.Text == R.tekst and widoczny(d) then

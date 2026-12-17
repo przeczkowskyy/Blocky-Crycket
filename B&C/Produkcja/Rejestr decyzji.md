@@ -2002,3 +2002,13 @@ Gra: bc
 - **Pustynia** to kraina Pawła (D-293, D-295) — ta decyzja jej nie zmienia. Różne style krain to otwarta sprawa między Karolem i Pawłem: pytanie 244.
 - Zmienia D-294 w części o Lesie, Bagnie i Dżungli; część o Pustyni (skorpion, Strażnik Klepsydry) bez zmian.
 - Zdanie agenta (D-114): cofnięcie jest tanie i odwracalne, więc zrobione od razu; ryzyko — pierwsze trzy krainy i Pustynia będą wyglądać jak z dwóch różnych gier, więc warto, żeby Karol i Paweł obejrzeli obok siebie starego Strażnika Gaju i Strażnika Klepsydry w walce, zanim Pustynia trafi do graczy.
+
+### D-297 Poradnik kupuje SKILL SLOT I i pierwszą umiejętność klasy za dar Diamentów (odpowiedź „b” na pytanie 245)
+✅ zatwierdzona · drzewko / poradnik · 2026-12-17 · źródło: Karol na czacie z agentem 17.12 rano, odpowiedź na pytanie 245 · zdecydował: Karol 2026-12-17
+Gra: bc
+- Karol: „b” — gracz sam kupuje pierwszy slot i umiejętność w poradniku, za Diamenty, które dostaje od poradnika (król).
+- **Bez darmowych węzłów:** nowy gracz nie dostaje już od startu SKILL SLOT I ani umiejętności klasy (cofnięte przyznawanie z 17.12 rano). Zostaje automatyczne wkładanie umiejętności do slotu 1, gdy wszystkie sloty są puste, a gracz ma kupioną umiejętność.
+- **Krok drzewka w poradniku:** najpierw SKILL SLOT I (15 Diamentów), potem pierwsza umiejętność klasy (20): POWER SLASH u Wojownika, DIVE STRIKE u Zwiadowcy, FIREBALL u Maga. Dar króla to 35 Diamentów, dokładnie cena obu węzłów. Strzałki prowadzą do węzłów właściwej klasy. STRENGTH I wypada z poradnika (prostsza droga niż dar 50 i trzeci zakup).
+- **W trakcie poradnika** serwer drzewka sprzedaje tylko te dwa węzły (inny zakup zostawiłby gracza bez umiejętności). Krok kończy się, gdy gracz ma oba.
+- Zastrzeżenie agenta Karola (17.12): kto skończył poradnik przed tą zmianą (także weteran bez poradnika, D-280, i dawny „pominiety”), a nie ma SKILL SLOT I, dostaje raz za darmo slot i umiejętność klasy przy wejściu do gry — inaczej starzy gracze zostaliby bez umiejętności.
+- Rozstrzyga pytanie 245. Szczegóły: [[Drzewko umiejętności postaci]], [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]].

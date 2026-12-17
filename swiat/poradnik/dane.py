@@ -87,10 +87,13 @@ USTAWIENIA = {
         "jajko": {"cel": "jajko", "wydatek": {"zrodlo": "PetyProba", "cel": "jajko_lesne"},
                   "koniec": {"rodzaj": "atrybut_gracza_rosnie", "atrybut": "PetyLiczba", "zdarzenie": "wyklucie"}},
         "zagroda": {"cel": "zagroda", "plansza": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"}},
-        # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — jednorazowy dar króla na pierwszy węzeł (dar, nie
-        # „za darmo”: król mówi „Here are Diamonds”)
+        # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — jednorazowy dar króla na węzły poradnika (dar, nie
+        # „za darmo”: król mówi „Here are Diamonds”). D-297 (Karol 17.12, odpowiedź „b” na pytanie 245): gracz kupuje
+        # SKILL SLOT I, a potem pierwszą umiejętność swojej klasy („klasa” = SkillTreeData.FIRST_CLASS_SKILL[Class]);
+        # krok kończy się, gdy ma oba węzły (do 17.12: dowolna zmiana SkillTree po zakupie STRENGTH I)
         "drzewko": {"cel": "zagroda", "swiat": False, "dar": "gemy_wezla",
-                    "koniec": {"rodzaj": "atrybut_gracza_zmiana", "atrybut": "SkillTree", "zdarzenie": "drzewko"},
+                    "koniec": {"rodzaj": "atrybut_gracza_wezly", "atrybut": "SkillTree", "wezly": ["Player_Slot1", "klasa"],
+                               "zdarzenie": "drzewko"},
                     "rada": "drzewko"},
         # karczmarz: tablica questów Pawła (src/server/Questy) — koniec, gdy w pakiecie profilu „questy” zmieni się lista
         # śledzonych (TRACK; pakiet zapisuje on sam co ok. 1 s). CLAIM gotowego daily „STUDENT” (po drzewku) to tylko
@@ -142,9 +145,11 @@ USTAWIENIA = {
     # do DanePoradnika.luau nie trafiają (nazwy stoją w źródłach w blokach -- @proby, które wydanie wycina)
     "proby": {"serwer": "SterowanieProby", "klient": "SterowanieProbyKlienta"},
     "bizuteria": {"kontener": "Bizuteria", "dane": "DaneBizuterii", "dar": "Dar"},
-    # Karol 16.12 (D-292): korzenie drzewka otwarte od startu — dar Diamentów na pierwszy prawdziwy węzeł (STR I),
-    # TUTORIAL_COST i TUTORIAL_NODE w SkillTreeData
-    "drzewko": {"dane": "SkillTreeData", "koszt": "TUTORIAL_COST", "wezel_startowy": "Player_Str1"},
+    # Karol 16.12 (D-292): korzenie drzewka otwarte od startu. D-297 (Karol 17.12): dar Diamentów = SKILL SLOT I (15) +
+    # pierwsza umiejętność klasy (20) = TUTORIAL_COST 35; TUTORIAL_NODE i FIRST_CLASS_SKILL („klasowe”) w SkillTreeData;
+    # serwer drzewka (src/server/SkillTree.server.luau) w trakcie poradnika sprzedaje tylko te dwa węzły
+    "drzewko": {"dane": "SkillTreeData", "koszt": "TUTORIAL_COST", "wezel_startowy": "Player_Slot1",
+                "klasowe": "FIRST_CLASS_SKILL", "sterowanie": "SkillTreeSerwer", "start": "start_umiejetnosci"},
     # Rybki na start poradnika (D-292, Karol 16.12.2026: „Po prostu dawaj na start graczowi odpowiednią liczbę rybek.
     # Tylko żeby się zabezpieczyć przed tym, że gracz wyda to przed poradnikiem, to nie pozwalajmy graczowi handlować
     # ani nic przed przejściem poradnika”): suma cen akcji kroków w pierwszej krainie (ceny z ustawień pakietów —
@@ -219,7 +224,7 @@ USTAWIENIA = {
             "bizuteria": "Jewelry gives bonuses too. Open a pouch!",
             "jajko": "Hatch this egg. A friend for the road!",
             "zagroda": "Your pets live here. Let me show you!",
-            "drzewko": "Here are Diamonds. Unlock a skill!",
+            "drzewko": "Here are Diamonds. Unlock a skill slot, then a skill!",
             "karczmarz": "The Innkeeper has quests. Take one!",
             "mistrz": "Play with the Game Master. Roll!",
             "koniec": "You're ready, hero. Please, save my cat!",
@@ -232,7 +237,7 @@ USTAWIENIA = {
         "odmowa": {"wydatek": "Finish the tutorial first!", "sprzedaz": "You can sell after the tutorial!"},
         "rady": {
             "bizuteria": {"tytul": "NEW JEWELRY!", "tekst": "Find it in COLLECTION, tap it and press EQUIP."},
-            "drzewko": {"tytul": "SKILL UNLOCKED!", "tekst": "Level up to earn more Diamonds for skills."},
+            "drzewko": {"tytul": "SKILL UNLOCKED!", "tekst": "It is in your skill slot. Level up for more Diamonds!"},
             "pierwsza_bron": {"tytul": "WEAPON EQUIPPED!", "tekst": "Your first weapon. Now you hit harder!"},
             "questy": {"tytul": "QUESTS!", "tekst": "Finish quests, then claim rewards here."},
         },
@@ -295,8 +300,13 @@ USTAWIENIA = {
                 {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"nazwa": "Equipped"}, "napis": "YOUR PET FOLLOWS YOU"},
                 {"okno": "", "plansza": [2, 2], "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"},
             ],
+            # D-297 (Karol 17.12): najpierw SKILL SLOT I, potem pierwsza umiejętność klasy gracza (węzeł z
+            # SkillTreeData.FIRST_CLASS_SKILL — osobno dla każdej klasy)
             "drzewko": [
-                {"okno": "SkillTree", "szukaj": {"koncowka": "_Str1", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK"},  # D-292
+                {"okno": "SkillTree", "warunek": "wezel_nie_kupiony", "wezel": "Player_Slot1",
+                 "szukaj": {"wezel": "Player_Slot1", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK A SLOT"},
+                {"okno": "SkillTree", "warunek": "wezel_nie_kupiony", "wezel": "klasa",
+                 "szukaj": {"wezel": "klasa", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK A SKILL"},
                 {"okno": "SkillTree", "szukaj": {"nazwa": "TabPlayer"}, "napis": "OPEN PLAYER"},  # D-292: okno na innej zakładce
                 {"okno": "", "szukaj": {"hud": "Skills"}, "napis": "OPEN SKILLS"},
             ],

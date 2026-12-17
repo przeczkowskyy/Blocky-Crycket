@@ -14,6 +14,7 @@
 		czyje(napis, nazwa) → bool                wygranaSlime(D, info) → bool
 		koniecZAtrybutu(war, napis, nazwa) → "koniec" | "ponow" | nil
 		podpisPakietu(wpis, pola) → napis         koniecZmiany(war, przed, stara, nowa) → bool
+		wezlyKupione(war, poziomy, klasowa) → bool (D-297: krok drzewka — SKILL SLOT I i pierwsza umiejętność klasy)
 	Bez Roblox API (sprawdza się w luau_mini).
 ]]
 local L = {}
@@ -246,6 +247,25 @@ function L.koniecZmiany(war, przed, stara, nowa): boolean
 	return nowa ~= przed
 end
 
+-- warunek „atrybut_gracza_wezly” (D-297, Karol 17.12): każdy węzeł z war.wezly ma poziom >= 1 w poziomy ({id = poziom}
+-- z atrybutu SkillTree); „klasa” = pierwsza umiejętność klasy gracza (klasowa) — bez klasy (nil) ten wpis się pomija
+function L.wezlyKupione(war, poziomy, klasowa): boolean
+	if type(war) ~= "table" or type(war.wezly) ~= "table" or type(poziomy) ~= "table" then
+		return false
+	end
+	for _, w in war.wezly do
+		if w == "klasa" and klasowa == nil then
+			continue
+		end
+		local id = if w == "klasa" then klasowa else w
+		local n = if type(id) == "string" then poziomy[id] else nil
+		if not (liczba(n) and n >= 1) then
+			return false
+		end
+	end
+	return true
+end
+
 ------------------------------------------------------------------ zgodność z lustrem
 local function rowne(a, b): boolean
 	if type(a) ~= type(b) then
@@ -299,6 +319,8 @@ function L.wywolaj(D, f, a)
 		return L.podpisPakietu(a[1], a[2])
 	elseif f == "koniecZmiany" then
 		return L.koniecZmiany(a[1], a[2], a[3], a[4])
+	elseif f == "wezlyKupione" then
+		return L.wezlyKupione(a[1], a[2], a[3])
 	end
 	return "nieznana funkcja"
 end

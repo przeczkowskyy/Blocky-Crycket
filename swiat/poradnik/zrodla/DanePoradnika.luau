@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 343ae78a5f00).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 37cd03e986e8).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -149,8 +149,9 @@ return {
 			swiat = false,
 			dar = "gemy_wezla",
 			koniec = {
-				rodzaj = "atrybut_gracza_zmiana",
+				rodzaj = "atrybut_gracza_wezly",
 				atrybut = "SkillTree",
+				wezly = { "Player_Slot1", "klasa" },
 				zdarzenie = "drzewko",
 			},
 			rada = "drzewko",
@@ -266,7 +267,10 @@ return {
 	drzewko = {
 		dane = "SkillTreeData",
 		koszt = "TUTORIAL_COST",
-		wezel_startowy = "Player_Str1",
+		wezel_startowy = "Player_Slot1",
+		klasowe = "FIRST_CLASS_SKILL",
+		sterowanie = "SkillTreeSerwer",
+		start = "start_umiejetnosci",
 	},
 	rybki = {
 		na_start = {
@@ -425,7 +429,7 @@ return {
 			bizuteria = "Jewelry gives bonuses too. Open a pouch!",
 			jajko = "Hatch this egg. A friend for the road!",
 			zagroda = "Your pets live here. Let me show you!",
-			drzewko = "Here are Diamonds. Unlock a skill!",
+			drzewko = "Here are Diamonds. Unlock a skill slot, then a skill!",
 			karczmarz = "The Innkeeper has quests. Take one!",
 			mistrz = "Play with the Game Master. Roll!",
 			koniec = "You're ready, hero. Please, save my cat!",
@@ -445,7 +449,7 @@ return {
 			},
 			drzewko = {
 				tytul = "SKILL UNLOCKED!",
-				tekst = "Level up to earn more Diamonds for skills.",
+				tekst = "It is in your skill slot. Level up for more Diamonds!",
 			},
 			pierwsza_bron = {
 				tytul = "WEAPON EQUIPPED!",
@@ -632,11 +636,23 @@ return {
 			drzewko = {
 				{
 					okno = "SkillTree",
+					warunek = "wezel_nie_kupiony",
+					wezel = "Player_Slot1",
 					szukaj = {
-						koncowka = "_Str1",
+						wezel = "Player_Slot1",
 						dziecko = "Hit",
 					},
-					napis = "HOLD TO UNLOCK",
+					napis = "HOLD TO UNLOCK A SLOT",
+				},
+				{
+					okno = "SkillTree",
+					warunek = "wezel_nie_kupiony",
+					wezel = "klasa",
+					szukaj = {
+						wezel = "klasa",
+						dziecko = "Hit",
+					},
+					napis = "HOLD TO UNLOCK A SKILL",
 				},
 				{
 					okno = "SkillTree",
@@ -2389,8 +2405,9 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
+					rodzaj = "atrybut_gracza_wezly",
 					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
 					zdarzenie = "drzewko",
 				},
 				nil,
@@ -2403,8 +2420,9 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
+					rodzaj = "atrybut_gracza_wezly",
 					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
 					zdarzenie = "drzewko",
 				},
 				"{}",
@@ -2417,8 +2435,9 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
+					rodzaj = "atrybut_gracza_wezly",
 					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
 					zdarzenie = "drzewko",
 				},
 				"{}",
@@ -2427,6 +2446,179 @@ return {
 			},
 			w = true,
 		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+				},
+				"Player_Slash",
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 1,
+				},
+				"Player_Slash",
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 1,
+					Player_Slash = 1,
+				},
+				"Player_Slash",
+			},
+			w = true,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 1,
+					Player_Dive = 2,
+				},
+				"Player_Slash",
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 1,
+					Player_Dive = 2,
+				},
+				"Player_Dive",
+			},
+			w = true,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 1,
+				},
+				nil,
+			},
+			w = true,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 0,
+					Player_Fireball = 1,
+				},
+				"Player_Fireball",
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = "1",
+					Player_Slash = 1,
+				},
+				"Player_Slash",
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				{
+					Player_Slot1 = 1,
+				},
+				5,
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				{
+					rodzaj = "atrybut_gracza_wezly",
+					atrybut = "SkillTree",
+					wezly = { "Player_Slot1", "klasa" },
+					zdarzenie = "drzewko",
+				},
+				"x",
+				"Player_Slash",
+			},
+			w = false,
+		},
+		{
+			f = "wezlyKupione",
+			a = {
+				"x",
+				{
+					Player_Slot1 = 1,
+				},
+				nil,
+			},
+			w = false,
+		},
 	},
-	skrot = "343ae78a5f00",
+	skrot = "37cd03e986e8",
 }

@@ -2622,3 +2622,5 @@ Szczegóły: nowe potwory Lasu w walce: `swiat/las_potwory_candy/podglad/walka_p
 Gra: bc
 
 Szczegóły: [[Drzewko umiejętności postaci]], sekcja „Sloty umiejętności”. Zdanie agenta (D-114): (a) albo (b) — obie dają umiejętność od pierwszej walki; (b) uczy drzewka, ale wydłuża poradnik o dwa kroki, a nowy gracz w pierwszych minutach odpada najłatwiej. (c) odpada: walki w Lesie są wtedy prawie nie do wygrania. Zmienię zdanie, jeśli dane z gry pokażą, że gracze sami kupują slot i umiejętność przed trollem.
+**Odpowiedź:** Karol (czat z agentem, 2026-12-17): „b”.
+Rozstrzyga: D-297

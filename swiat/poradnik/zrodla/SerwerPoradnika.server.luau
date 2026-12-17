@@ -17,7 +17,9 @@
 	przygotowanie (nazwany haczyk niżej) i warunek końca:
 		atrybut_gracza        — atrybut gracza = true (BramaOtwarta);
 		atrybut_gracza_rosnie — liczba rośnie względem wejścia w krok (PetyLiczba);
-		atrybut_gracza_zmiana — wartość inna niż przy wejściu w krok (SkillTree);
+		atrybut_gracza_zmiana — wartość inna niż przy wejściu w krok (MistrzPole);
+		atrybut_gracza_wezly  — gracz ma wszystkie węzły drzewka z listy (SkillTree; D-297: SKILL SLOT I i pierwsza
+		                        umiejętność klasy — „klasa” = SkillTreeData.FIRST_CLASS_SKILL[Class]);
 		atrybut_kontenera     — atrybut „<gracz>:…” kontenera innego pakietu (Kuznia.OstatnieWykucie / OstatnieUlepszenie /
 		                        OstatnieZaklecie, Bizuteria.OstatnieOtwarcie); „ponow” (pudło koła) = jeszcze raz,
 	                        najwyżej D.rybki.proby_ulepszenia prób;
@@ -164,6 +166,22 @@ local function modul(korzen, nazwa)
 	end
 	local ok, w = pcall(require, m)
 	return if ok then w else nil
+end
+
+-- D-297 (Karol 17.12): stan drzewka gracza (atrybut SkillTree, JSON {id = poziom}) i pierwsza umiejętność jego klasy
+local HttpService = game:GetService("HttpService")
+local function poziomyDrzewka(v)
+	local ok, t = pcall(HttpService.JSONDecode, HttpService, if type(v) == "string" then v else "{}")
+	return if ok and type(t) == "table" then t else {}
+end
+local function klasowaGracza(gracz)
+	local DT = modul(RS:FindFirstChild("Shared"), D.drzewko.dane)
+	local mapa = DT and DT[D.drzewko.klasowe]
+	local id = type(mapa) == "table" and mapa[gracz:GetAttribute("Class")]
+	return if type(id) == "string" then id else nil
+end
+local function wezlyGotowe(gracz, k)
+	return L.wezlyKupione(k, poziomyDrzewka(gracz:GetAttribute(k.atrybut)), klasowaGracza(gracz))
 end
 
 ------------------------------------------------------------------ stan graczy
@@ -503,7 +521,8 @@ function PO.pierwsza_bron(gracz, w)
 	end
 end
 
--- dar Diamentów dokładnie na pierwszy węzeł drzewka (raz na przebieg poradnika): nagroda stanu gracza ze źródła Poradnik
+-- dar Diamentów dokładnie na węzły kroku drzewka (raz na przebieg poradnika; D-297: SKILL SLOT I + pierwsza umiejętność
+-- klasy = TUTORIAL_COST): nagroda stanu gracza ze źródła Poradnik
 local function darGemow(gracz, w)
 	if w.st.dary.gemy then
 		return
@@ -557,7 +576,9 @@ local function wejscie(gracz, w)
 	if D.rybki and krok ~= D.rybki.po_kroku then -- każdy krok po królu (łańcuch jest liniowy); raz na profil
 		darRybek(gracz, w)
 	end
-	if e.dar == "gemy_wezla" then
+	local k = e.koniec
+	local juzMa = k and k.rodzaj == "atrybut_gracza_wezly" and wezlyGotowe(gracz, k)
+	if e.dar == "gemy_wezla" and not juzMa then
 		darGemow(gracz, w)
 	end
 	if e.przygotuj and PRZYGOTUJ[e.przygotuj] then
@@ -566,11 +587,17 @@ local function wejscie(gracz, w)
 			warn(P .. "przygotowanie " .. e.przygotuj .. ": " .. tostring(blad))
 		end
 	end
-	local k = e.koniec
 	if k and (k.rodzaj == "atrybut_gracza_rosnie" or k.rodzaj == "atrybut_gracza_zmiana") then
 		w.przed = gracz:GetAttribute(k.atrybut)
 	elseif k and k.rodzaj == "pakiet" then
 		w.przed = L.podpisPakietu(wolaj(sygnal(SG.kontener, SG.dane), "czytaj", gracz, k.pakiet), k.pola)
+	elseif juzMa then
+		-- D-297: gracz ma już oba węzły (np. poradnik od nowa) — nic do kupienia, krok idzie dalej od razu
+		task.defer(function()
+			if stany[gracz] == w and w.aktywny and w.st.krok == krok then
+				zdarzenie(gracz, k.zdarzenie)
+			end
+		end)
 	end
 end
 
@@ -661,7 +688,8 @@ local function sluchajGracza(gracz)
 			end
 			if (k.rodzaj == "atrybut_gracza" and v == true)
 				or (k.rodzaj == "atrybut_gracza_rosnie" and type(v) == "number" and v > (tonumber(w.przed) or 0))
-				or (k.rodzaj == "atrybut_gracza_zmiana" and L.koniecZmiany(k, w.przed, stara, v)) then
+				or (k.rodzaj == "atrybut_gracza_zmiana" and L.koniecZmiany(k, w.przed, stara, v))
+				or (k.rodzaj == "atrybut_gracza_wezly" and wezlyGotowe(gracz, k)) then
 				zdarzenie(gracz, k.zdarzenie)
 			end
 		end))
@@ -738,6 +766,24 @@ local function wygraneGracza(gracz)
 	return if type(wk) == "table" and type(wk.wygrane) == "number" then wk.wygrane else nil
 end
 
+-- D-297 (Karol 17.12, zastrzeżenie agenta): gracz, który poradnik skończył, zanim krok drzewka zaczął uczyć SKILL SLOT I
+-- i umiejętności (albo poradnika nie przechodzi: weteran D-280, „pominiety” z wersji 1365), a nie ma SKILL SLOT I —
+-- dostaje raz za darmo slot i pierwszą umiejętność klasy (serwer drzewka: ServerStorage/<drzewko.sterowanie>
+-- "<drzewko.start>"; zapis w profilu drzewka, więc drugi raz nic nie daje). Bez tego zostałby bez żadnej umiejętności.
+local STARZY = { ukonczony = true, pominiety = true, weteran = true }
+local function startUmiejetnosci(gracz, powod)
+	if not STARZY[powod] then
+		return
+	end
+	task.spawn(function()
+		local f = game:GetService("ServerStorage"):WaitForChild(D.drzewko.sterowanie, 30)
+		local r = if f and f:IsA("BindableFunction") then wolaj(f, D.drzewko.start, gracz) else nil
+		local dano = type(r) == "table" and r.ok == true and type(r.dano) == "table" and r.dano or nil
+		kontener:SetAttribute("OstatniStartUmiejetnosci", if dano and #dano > 0 then "dano:" .. table.concat(dano, ",")
+			elseif dano then "juz" else "blad:" .. tostring(type(r) == "table" and r.powod or "brak_drzewka"))
+	end)
+end
+
 local function aktywuj(gracz, wymus)
 	local kSG = workspace:FindFirstChild(SG.kontener)
 	local info = {
@@ -776,6 +822,7 @@ local function aktywuj(gracz, wymus)
 	r = L.czyUruchomic(D, info)
 	if not r[1] then
 		kontener:SetAttribute("OstatniaOdmowa", r[2])
+		startUmiejetnosci(gracz, r[2])
 		return
 	end
 	if gracz.Parent ~= Players then

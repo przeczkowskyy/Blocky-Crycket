@@ -98,15 +98,13 @@ local function stan(gracz: Player, tekst: string?): any
 			zmiana = true
 		end
 	end
-	-- Karol 17.12 (zadanie: pierwsza umiejętność): żaden slot nie jest zajęty → darmowa umiejętność klasy (SkillTreeData
-	-- FREE_CLASS_SKILL) trafia do slotu 1 — nowy gracz, stary zapis bez wyboru, zmiana klasy. Opróżnienie wszystkich
-	-- slotów wkłada ją z powrotem: walka bez żadnej umiejętności jest prawie nie do wygrania.
-	if slotow >= 1 and w[1] == "" and w[2] == "" and w[3] == "" then
-		local darmowa = ((Data :: any).FREE_CLASS_SKILL or {})[gracz:GetAttribute("Class")]
-		if type(darmowa) == "string" and mam[darmowa] then
-			w[1] = darmowa
-			zmiana = true
-		end
+	-- Karol 17.12 (D-297): żaden slot nie jest zajęty, a gracz ma kupioną umiejętność → trafia do slotu 1 (pierwsza
+	-- umiejętność klasy z SkillTreeData.FIRST_CLASS_SKILL, a bez niej pierwsza z listy) — zakup w poradniku, stary zapis
+	-- bez wyboru, zmiana klasy. Opróżnienie wszystkich slotów wkłada ją z powrotem: walka bez umiejętności to pewna porażka.
+	if slotow >= 1 and w[1] == "" and w[2] == "" and w[3] == "" and #lista > 0 then
+		local pierwsza = ((Data :: any).FIRST_CLASS_SKILL or {})[gracz:GetAttribute("Class")]
+		w[1] = if type(pierwsza) == "string" and mam[pierwsza] then pierwsza else lista[1].id
+		zmiana = true
 	end
 	if zmiana then
 		gracz:SetAttribute("SkillLoadout", HttpService:JSONEncode(w))
