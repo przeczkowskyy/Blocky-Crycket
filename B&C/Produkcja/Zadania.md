@@ -8,6 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] Pierwszy boss Lasu po wzmocnieniu z D-292: czy gracz na zwykłym poziomie przy bossie wygrywa? Regresja 17.12 w nocy: bohater próby pasa Lasu (Zwiadowca, auto) przegrał z Grove Guardianem 6 razy z rzędu, przez co nie doszły do skutku sprawdzenia bramy, pominięcia i ×4 (P11, P12, PD4, PD5); potem poprawić próbę albo bossa · agent: Karol · #wysoki #gra/bc
+  - 2026-12-17 01:30: wg notatki walki (balans po uwagach Karola) postać wzorcowa na poziomie bossa wygrywa 12–20%, a bohater jak Karol LV10 81% — porażka próby jest więc zgodna z balansem. Ważniejsze do sprawdzenia: czy nowy gracz ma założoną umiejętność w Slocie I, bo bez niej nawet z trollem wygrywa tylko kilka procent ([[Walka v2 — silnik, klasy i umiejętności]], punkt 20)
 - [ ] Zapis pozycji pionka u Mistrza Gier (`MistrzPole`, `MistrzPlansza`) w profilu stanu gracza — dziś po ponownym wejściu wraca na start (`src/server/MistrzGier.server.luau`: „zapis profilu dojdzie razem z pakietem Karola”); próba zapisu Z04 · agent: Karol · #średni #gra/bc
 - [ ] Próby po zmianach balansu z D-292: walka poprawki (podpalenie jednym trafieniem, blok wojownika), zapis Z04 (porównanie JSON zależne od kolejności kluczy), Dżungla J15 (umiejętność przy ziarnie 18, pomiar efektów Kokosowego Siłacza) · agent: Karol · #niski #gra/bc
 - [x] **D-292: uwagi Karola z gry 16.12 wieczór (40 punktów)** · agent: Karol · #wysoki #gra/bc — ✅ 2026-12-16: wszystkie osiem części w grze, opublikowane 16.12 o 21:38 (wersja 1489, próba dymna 14/14)
