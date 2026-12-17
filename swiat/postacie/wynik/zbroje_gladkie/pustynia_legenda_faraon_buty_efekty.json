@@ -1,0 +1,32 @@
+{
+ "id": "pustynia_legenda_faraon_buty",
+ "nazwa": "Sandały Faraona",
+ "set": "Insygnia Kociego Faraona",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF2E6",
+ "kolor_efektu2": "FFE27A",
+ "efekty": "pyl,puls",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Turkus": {
+   "neon": "5CF2E6",
+   "puls": 0.6
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "pustynia_legenda_faraon_rekawice",
+ "nazwa": "Rękawice z Bransoletami Skarabeuszy",
+ "set": "Insygnia Kociego Faraona",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF2E6",
+ "kolor_efektu2": "FFE27A",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.95,
+    0.5
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Turkus": {
+   "neon": "5CF2E6",
+   "puls": 0.7
+  }
+ }
+}

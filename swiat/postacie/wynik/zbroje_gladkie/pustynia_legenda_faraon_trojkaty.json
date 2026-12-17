@@ -1,0 +1,26 @@
+{
+ "pustynia_legenda_faraon_helm": {
+  "Helm": 3260,
+  "Swiec_Turkus": 32
+ },
+ "pustynia_legenda_faraon_klata": {
+  "Klata": 2504,
+  "Swiec_Turkus": 88,
+  "Peleryna": 1092,
+  "Peleryna_Dol": 1288,
+  "Naramiennik": 600
+ },
+ "pustynia_legenda_faraon_rekawice": {
+  "Rekawica": 1284,
+  "Swiec_Turkus": 32
+ },
+ "pustynia_legenda_faraon_pas": {
+  "Pas": 1676,
+  "Swiec_Turkus": 24
+ },
+ "pustynia_legenda_faraon_buty": {
+  "But_Golen": 1308,
+  "But_Stopa": 900,
+  "Swiec_Turkus": 16
+ }
+}

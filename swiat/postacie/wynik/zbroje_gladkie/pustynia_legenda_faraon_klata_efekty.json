@@ -1,0 +1,25 @@
+{
+ "id": "pustynia_legenda_faraon_klata",
+ "nazwa": "Szata ze Złotym Kołnierzem",
+ "set": "Insygnia Kociego Faraona",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF2E6",
+ "kolor_efektu2": "FFE27A",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.62,
+    0.95
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Turkus": {
+   "neon": "5CF2E6",
+   "puls": 0.7
+  }
+ }
+}

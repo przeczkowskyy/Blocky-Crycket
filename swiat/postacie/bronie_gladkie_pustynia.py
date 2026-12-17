@@ -421,7 +421,7 @@ def zarejestruj_tarcze():
 # =========================================================================== plansza zbiorcza setu (zbroja + broń + tarcza)
 SETY = {"pustynia_legenda_klepsydra": ("Strażnik Klepsydry", "Wojownik", (0, 30, 2752, 500), "zegar_sloneczny"),
         "pustynia_legenda_sfinks": ("Spojrzenie Sfinksa", "Zwiadowca", (0, 530, 2752, 1034), None),
-        "pustynia_legenda_faraon": ("Insygnia Kociego Faraona", "Mag", (0, 1030, 2752, 1510), None)}
+        "pustynia_legenda_faraon": ("Insygnia Kociego Faraona", "Mag", (0, 1046, 2752, 1510), None)}
 
 
 def plansza_setu(id_):
