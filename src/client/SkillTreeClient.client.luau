@@ -87,6 +87,12 @@ local COL_W = HW / COLS
 local GEM_COUNT, GEM_FLIGHT, GEM_GAP = 11, 0.5, 0.05
 local HOLD_TIME = (GEM_COUNT - 1) * GEM_GAP + GEM_FLIGHT
 local ZOOM_MIN, ZOOM_MAX = 0.55, 1.9
+-- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie (CandyOkno.telefon()) mapa startuje bliżej
+-- (nazwy heksów ok. 9 px zamiast 4,6 px na Galaxy A06), a szczypaniem da się ją powiększyć mocniej (do ok. 14 px)
+local ZOOM_TEL, ZOOM_MAX_TEL = 1.8, 3
+local function zoomMax(): number
+	return if CandyOkno.telefon() then ZOOM_MAX_TEL else ZOOM_MAX
+end
 
 local INK = Color3.fromRGB(20, 14, 18)
 local GOLD = Color3.fromRGB(255, 210, 63)
@@ -253,6 +259,17 @@ local hintHold = label(outer, "HOLD A HEX TO UPGRADE",
 local holdStroke = hintHold:FindFirstChildOfClass("UIStroke")
 if holdStroke then
 	holdStroke.Color = GRANAT
+end
+-- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie wskazówki ok. 12–14 px zamiast 7,5 i 8,8 px;
+-- krótsza wskazówka po prawej, żeby obie zmieściły się w jednym wierszu pod mapą (ustawiane przy każdym otwarciu karty)
+local hintTekst = hint.Text
+local function ukladWskazowek()
+	local tel = CandyOkno.telefon()
+	hint.Text = if tel then "PINCH TO ZOOM" else hintTekst
+	hint.TextSize = if tel then 40 else 24
+	hint.Size = if tel then UDim2.fromOffset(560, 46) else UDim2.fromOffset(700, 26)
+	hintHold.TextSize = if tel then 46 else 28
+	hintHold.Size = if tel then UDim2.fromOffset(820, 52) else UDim2.fromOffset(520, 30)
 end
 
 -- tytuł na banerze
@@ -573,7 +590,7 @@ end
 
 local function setZoom(z: number, around: Vector2)
 	local old = scaleNow()
-	zoom = math.clamp(z, ZOOM_MIN, ZOOM_MAX)
+	zoom = math.clamp(z, ZOOM_MIN, zoomMax()) -- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a)
 	local now = scaleNow()
 	local c = (around - content.AbsolutePosition) / skalaPanelu()
 	local p = Vector2.new(map.Position.X.Offset, map.Position.Y.Offset)
@@ -1076,21 +1093,23 @@ local function render(animate: string?, pulseId: string?)
 				local name = label(g, nazwa, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * 0.155), Size = UDim2.fromOffset(HW * 0.74, HW * 0.2),
 					TextScaled = true, TextWrapped = true, ZIndex = 6 }, 2.5)
-				new("UITextSizeConstraint", { MaxTextSize = 15, MinTextSize = 8 }, name)
+				-- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie nazwa do 19 px mapy (ramka 30 px ta sama)
+				new("UITextSizeConstraint", { MaxTextSize = if CandyOkno.telefon() then 19 else 15, MinTextSize = 8 }, name)
 				local y2 = HH * FACE_CY + HW * 0.32
 				if st == "soon" then
 					label(g, "SOON", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.5, 16),
 						TextSize = 15, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
 				elseif full then
 					label(g, isRoot and "OPEN" or "MAX", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
-						Size = UDim2.fromOffset(HW * 0.5, 16), TextSize = 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 })
+						Size = UDim2.fromOffset(HW * 0.5, 16), TextSize = if CandyOkno.telefon() then 19 else 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
 				elseif not Data.reqMet(node, player) then
 					-- Karol 16.12 (D-292): węzeł na później — zamiast ceny warunek (Strażnik krainy albo poziom)
 					local req = Data.requirement(node)
 					local zamek = label(g, if req and req.short then req.short else "LOCKED", { Name = "Req", AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.66, 17), TextScaled = true,
 						TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 })
-					new("UITextSizeConstraint", { MaxTextSize = 15, MinTextSize = 8 }, zamek)
+					zamek.Size = UDim2.fromOffset(HW * 0.66, if CandyOkno.telefon() then 21 else 17) -- Karol 17.12 (pytanie 246 a)
+					new("UITextSizeConstraint", { MaxTextSize = if CandyOkno.telefon() then 19 else 15, MinTextSize = 8 }, zamek)
 					ikona.ImageTransparency = 0.35
 				else
 					local row = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
@@ -1100,7 +1119,7 @@ local function render(animate: string?, pulseId: string?)
 					new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
 						Size = UDim2.fromOffset(18, 16), LayoutOrder = 1, ZIndex = 6 }, row)
 					price = label(row, Liczby.skrot(cost), { Name = "Price", Size = UDim2.fromOffset(0, 17), AutomaticSize = Enum.AutomaticSize.X,
-						TextSize = 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 })
+						TextSize = if CandyOkno.telefon() then 20 else 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
 					if st == "own" then
 						label(g, l .. "/" .. node.max, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW * 0.8, HH * 0.14),
 							Size = UDim2.fromOffset(44, 16), TextSize = 14, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 7 })
@@ -1204,6 +1223,7 @@ local function selectTab(tab: string)
 	content.Visible = not naSkills
 	hint.Visible = not naSkills
 	hintHold.Visible = not naSkills
+	ukladWskazowek() -- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a)
 	if naSkills then
 		cancelHold(nil)
 		dragging = false
@@ -1225,6 +1245,10 @@ local function selectTab(tab: string)
 	local bh = (bounds.maxY - bounds.minY) + HH * 1.15
 	local pasuje = math.min(view.X / bw, view.Y / bh) / (view.X / DESIGN_W)
 	zoom = math.clamp(math.min(if dotyk then 1.5 else 1.2, if dotyk then math.max(pasuje, 1) else pasuje), ZOOM_MIN, ZOOM_MAX)
+	-- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie bliżej — nazwy heksów czytelne bez szczypania
+	if CandyOkno.telefon() then
+		zoom = math.clamp(math.max(pasuje, ZOOM_TEL), ZOOM_MIN, ZOOM_MAX_TEL)
+	end
 	applyScale()
 	centerMap()
 	clampMap()
@@ -1342,7 +1366,10 @@ local function pokazGdyGotowe()
 		end
 	end)
 end
-local function open()
+-- Karol 17.12 (zadanie 74): open(tab) — "Skills" otwiera od razu zakładkę SKILLS (podgląd slotów w oknie ekwipunku);
+-- bez argumentu (albo z argumentami Activated) jak dotąd PLAYER
+local function open(tab: any?)
+	local naStart = if tab == "Skills" and tabButtons["Skills"] then "Skills" else "Player"
 	readLevels()
 	closing = false
 	gui.Enabled = true
@@ -1350,7 +1377,7 @@ local function open()
 	animScale.Scale = 1
 	holder.Visible = false -- do sprawdzenia grafik po zbudowaniu kafli (Karol 17.12, opis wyżej)
 	task.defer(function()
-		selectTab("Player")
+		selectTab(naStart) -- Karol 17.12 (zadanie 74): było selectTab("Player")
 		pokazGdyGotowe()
 	end)
 end
@@ -1437,6 +1464,13 @@ task.spawn(function()
 					close()
 				else
 					open()
+				end
+			elseif name == "SkillsTab" then
+				-- Karol 17.12 (zadanie 74): podgląd slotów umiejętności w oknie ekwipunku → drzewko na zakładce SKILLS
+				if gui.Enabled and not closing then
+					selectTab("Skills")
+				else
+					open("Skills")
 				end
 			end
 		end)

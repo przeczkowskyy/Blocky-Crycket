@@ -45,7 +45,9 @@ if not okG or type(Gwiazdki) ~= "table" then
 		gotowy = function() end }
 end
 
-CandyOkno.dopasuj(panel) -- okno w pikselach projektu, zmniejszane do ekranu razem z obrysami i ramkami
+CandyOkno.dopasuj(panel, true) -- okno w pikselach projektu, zmniejszane do ekranu razem z obrysami i ramkami
+-- Karol 17.12 (zadanie: napisy w oknie petów na telefonie, pytanie 246 a): drugi argument — na telefonie panel wypełnia
+-- ekran własnym rozmiarem (1740 × 1000); na komputerze bez zmian. Większe napisy na telefonie: ukladTelefonu() niżej.
 
 local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
 local SLOTOW_PLECAKA = 18
@@ -229,9 +231,61 @@ local function rysujGore()
 			end
 		end
 	end
-	napis(panel:WaitForChild("Equipped"), "Text").Text = string.format("EQUIPPED %d/%d", ile, otwartych)
+	-- Karol 17.12 (pytanie 246 a): na telefonie samo „0/2” przy łapce (pełny napis miał 7 px), napis EQUIPPED jest na pasie niżej
+	napis(panel:WaitForChild("Equipped"), "Text").Text = string.format(if CandyOkno.telefon() then "%d/%d" else "EQUIPPED %d/%d", ile, otwartych)
 	napis(panel:WaitForChild("Capacity"), "Text").Text = if not ok then "0" elseif s.limit then string.format("%d / %d", s.razem, s.limit)
 		else tostring(s.razem)
+end
+
+-- Karol 17.12 (zadanie 73: „wyraźnie pokazać, którego peta wkładam do zagrody, a którego do ekwipunku”): pet, który
+-- stoi teraz w zagrodzie i zarabia Rybki, ma na kafelku zieloną naklejkę PEN w rogu, w którym założony pet ma znaczek
+-- założenia (pet za graczem nie stoi w zagrodzie, więc nigdy nie ma obu). Karta peta mówi to samo w wierszu OWNED.
+local ZIELONY_PEN = Color3.fromRGB(86, 190, 92)
+local function znaczekZagrody(kom: Instance): Frame
+	local z = kom:FindFirstChild("PenTag")
+	if z and z:IsA("Frame") then
+		return z
+	end
+	local f = Instance.new("Frame")
+	f.Name = "PenTag"
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Position = UDim2.fromOffset(49, 14) -- środek znaczka założenia (Mark: 29, -6, 40 × 40)
+	f.Size = UDim2.fromOffset(80, 34)
+	f.BackgroundColor3 = ZIELONY_PEN
+	f.ZIndex = 8
+	f.Visible = false
+	local r = Instance.new("UICorner")
+	r.CornerRadius = UDim.new(0.5, 0)
+	r.Parent = f
+	local o = Instance.new("UIStroke")
+	o.Color = Color3.fromRGB(20, 14, 18)
+	o.Thickness = 2.5
+	o.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	o.Parent = f
+	local l = Instance.new("TextLabel")
+	l.Name = "Text"
+	l.BackgroundTransparency = 1
+	l.Size = UDim2.fromScale(1, 1)
+	l.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+	l.Text = "PEN"
+	l.TextColor3 = Color3.new(1, 1, 1)
+	l.TextScaled = true
+	l.ZIndex = 9
+	local c = Instance.new("UITextSizeConstraint")
+	c.MaxTextSize = 22
+	c.MinTextSize = 6
+	c.Parent = l
+	local lo = Instance.new("UIStroke")
+	lo.Color = Color3.fromRGB(20, 14, 18)
+	lo.Thickness = 2
+	lo.Parent = l
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0.14, 0)
+	pad.PaddingBottom = UDim.new(0.1, 0)
+	pad.Parent = l
+	l.Parent = f
+	f.Parent = kom
+	return f
 end
 
 local function rysujPlecak()
@@ -250,6 +304,7 @@ local function rysujPlecak()
 		licznik.Visible = p ~= nil and p.kopie > 1
 		napis(licznik, "Text").Text = if p then "x" .. p.kopie else ""
 		obraz(kom, "Mark").Visible = p ~= nil and zalozonyW(p.pet) ~= nil
+		znaczekZagrody(kom).Visible = p ~= nil and p.wZagrodzie == true and zalozonyW(p.pet) == nil -- Karol 17.12 (zadanie 73)
 		local dochod = napis(kom, "Income")
 		local ikona = obraz(kom, "IncomeIcon")
 		local poswiata = kom:WaitForChild("Glow") :: Frame
@@ -316,8 +371,9 @@ local function rysujKarte()
 	local dochod = (string.gsub(p.rybki or "", "/s", " fish / s"))
 	napis(karta:WaitForChild("Pen"), "Text").Text = if p.wZagrodzie then dochod .. "  (in the pen now)" else dochod
 	local w = zalozonyW(p.pet)
+	-- Karol 17.12 (zadanie 73): gdzie jest pet — za graczem, w zagrodzie (zarabia) czy odpoczywa (zagroda pełna)
 	napis(karta:WaitForChild("Owned"), "Text").Text = string.format("%d %s, %s", p.kopie, if p.kopie == 1 then "copy" else "copies",
-		if w then "equipped" else "none equipped")
+		if w then "equipped - follows you" elseif p.wZagrodzie then "in your pen - earns fish" else "resting - pen is full")
 	-- D-286 / D-292: MERGE z ceną na dużym guziku pod kartą (dawny EQUIP) i Rybki/s po połączeniu w wierszu IN PET PEN
 	Gwiazdki.karta(karta:WaitForChild("Owned") :: Frame, p, guzikZaloz, karta:WaitForChild("Pen") :: Frame)
 	local sell = karta:WaitForChild("SellButton") :: GuiObject
@@ -719,11 +775,42 @@ local function zamknij()
 	powiedz(nil)
 end
 
+-- Karol 17.12 (zadanie: napisy w oknie petów na telefonie, pytanie 246 a): okno ma gęsty układ z makiety, więc na
+-- telefonie (CandyOkno.telefon()) każdy napis może urosnąć o 40% w granicach swojej ramki (TextScaled pilnuje, żeby się
+-- zmieścił), opis pustej karty łamie się na dwa wiersze, a napis LOCKED pod kłódką (5 px na Galaxy A06, nieczytelny)
+-- chowa się — kłódka mówi to samo. Na komputerze wszystko wraca do wartości z modelu. Ustawiane przy każdym otwarciu.
+local POWIEKSZ_TEL = 1.4
+local function ukladTelefonu()
+	local tel = CandyOkno.telefon()
+	for _, d in ipairs(panel:GetDescendants()) do
+		if d:IsA("UITextSizeConstraint") then
+			local model = d:GetAttribute("MaxModelu")
+			if type(model) ~= "number" then
+				model = d.MaxTextSize
+				d:SetAttribute("MaxModelu", model)
+			end
+			d.MaxTextSize = if tel then math.round(model * POWIEKSZ_TEL) else model
+		end
+	end
+	for i = 1, 4 do
+		local slot = pas:FindFirstChild("Slot" .. i)
+		local l = slot and slot:FindFirstChild("LockText")
+		if l and l:IsA("GuiObject") then
+			l.Visible = not tel
+		end
+	end
+	local pusta = karta:FindFirstChild("Empty")
+	if pusta and pusta:IsA("TextLabel") then
+		pusta.TextWrapped = tel
+	end
+end
+
 local function otworz()
 	if otwarte then
 		return
 	end
 	otwarte = true
+	ukladTelefonu() -- Karol 17.12 (zadanie: napisy w oknie petów na telefonie, pytanie 246 a)
 	gui.Enabled = true
 	rysuj()
 	task.spawn(wyslij, "stan")

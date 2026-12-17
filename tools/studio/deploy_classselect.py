@@ -9,7 +9,8 @@ Użycie: python tools/studio/deploy_classselect.py  [--bez-skryptow]
 
 Własne kontenery: Workspace/WyborKlasy (atrybut Wygenerowane, z tools/studio_buduj.py) — tu dochodzi model „Efekty”
 (światła, snop światła nad podestem, pyłki);
-ReplicatedStorage/WyborKlasyModele (atrybut Wygenerowane) — kopie modeli z Workspace/TestPostaci (Karola; nie ruszane).
+ReplicatedStorage/WyborKlasyModele (atrybut Wygenerowane) — kopie modeli z TestPostaci (Karola; nie ruszane) — od 1.12
+(D-212) w ServerStorage/Podglady, zapasowo w Workspace.
 Punkt historii „Ekran wyboru klasy” (Ctrl+Z). Projekt: B&C/UI/Selektor bohatera.md.
 """
 import json
@@ -277,7 +278,12 @@ def main():
            'if f and not f:GetAttribute("Wygenerowane") then error("ReplicatedStorage.WyborKlasyModele nie jest nasz") end',
            'if f then f:Destroy() end',
            'f = Instance.new("Folder") f.Name = "WyborKlasyModele" f:SetAttribute("Wygenerowane", true)',
-           'local src = workspace:WaitForChild("TestPostaci")']
+           # Karol 17.12 (zadanie: deploy_classselect szuka podglądu w ServerStorage/Podglady): od porządków D-212
+           # (1.12) TestPostaci leży w ServerStorage/Podglady — WaitForChild w Workspace wisiał bez końca
+           'local SS = game:GetService("ServerStorage")',
+           'local pod = SS:FindFirstChild("Podglady")',
+           'local src = (pod and pod:FindFirstChild("TestPostaci")) or workspace:FindFirstChild("TestPostaci")',
+           'assert(src, "brak TestPostaci w ServerStorage/Podglady ani w Workspace")']
     for cls, name in MODELE.items():
         out.append(f'do local m = src:FindFirstChild({json.dumps(name, ensure_ascii=False)}) assert(m, "brak modelu {name}") '
                    f'local c = m:Clone() c.Name = "{cls}" '

@@ -20,6 +20,7 @@ local Icons = require(Shared:WaitForChild("SkillTreeIcons")) :: any
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any -- Karol 17.12 (zadanie: napisy na telefonie)
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("SklepRobux") :: ScreenGui
@@ -86,37 +87,49 @@ local function kup(pozycja: any)
 end
 
 ------------------------------------------------------------ sekcje i karty (piksele makiety, pole okna Kit.Okna.Wnetrze)
+-- Karol 17.12 (zadanie: napisy w oknach na telefonie co najmniej ok. 11 px — pytanie 246, wariant a): okno jest
+-- w pikselach ekranu 1920 × 1080 i na telefonie maleje w całości (Samsung A06 705 × 338: skala 0,31), więc opisy kart
+-- miały 6–8 px. Na małym ekranie (CandyOkno.telefon()) karty idą po DWIE w rzędzie na przewijanej liście,
+-- z większymi napisami (opis 38 px projektu ≈ 12 px na A06, cena ≈ 13 px, naklejka ≈ 10 px). Komputer i tablet bez zmian.
+-- Układ wybiera się przy otwarciu okna (ekran może się zmienić po starcie, np. symulator w Studio).
 local W = r.W
 local X0, X1 = W[1] + 14, W[3] - 14
 local SZER_ETYKIETY = { Bundles = 178, Passes = 226, Gems = 196 }
 local KARTA_H, ODST = 172, 16
 local KARTA = S.Karta
 local kartyDiamentow: { GuiObject } = {}
+-- rozmiary układu telefonu (piksele projektu; × ok. 0,31 = punkty na A06)
+local TEL = { kartaH = 262, kolumn = 2, odst = 20, ikona = 212, nazwa = 50, nazwaH = 56, opis = 38, opisY = 76, opisH = 104,
+	guzikW = 232, guzikH = 74, naklejkaW = 250, naklejkaPx = 36, sekcjaH = 58, sekcjaPx = 42, sekcjaMnoz = 1.5 }
 
-local function karta(p: any, x: number, y: number, w: number, waska: boolean, sekcjaId: string)
-	local k = plytka(panel, KARTA, { Name = "Karta_" .. p.id, Position = P(x, y), Size = UDim2.fromOffset(w, KARTA_H), ZIndex = 3 }, 34, 0.8)
+local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska: boolean, sekcjaId: string, tel: boolean)
+	local kh = if tel then TEL.kartaH else KARTA_H
+	local k = plytka(rodzic, KARTA, { Name = "Karta_" .. p.id, Position = pozycja, Size = UDim2.fromOffset(w, kh), ZIndex = 3 }, 34, 0.8)
 	if sekcjaId == "Gems" then
 		table.insert(kartyDiamentow, k)
 	end
-	local bok = KARTA_H - 16
+	local bok = if tel then TEL.ikona else KARTA_H - 16
 	local ramka = new("ImageLabel", { Name = "IconBox", BackgroundTransparency = 1, Image = S.RamkaIkony[1], ScaleType = Enum.ScaleType.Stretch,
-		Position = UDim2.fromOffset(8, 8), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
+		Position = UDim2.fromOffset(if tel then 14 else 8, if tel then (kh - bok) / 2 else 8), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
 	new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[p.ikona] or "", ScaleType = Enum.ScaleType.Fit,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.84), ZIndex = 5 }, ramka)
 	if p.naklejka then
+		local nw = if tel then TEL.naklejkaW else 122
 		local n = new("ImageLabel", { Name = "Sticker", BackgroundTransparency = 1, Image = S.Naklejka[1], ScaleType = Enum.ScaleType.Fit,
-			Position = UDim2.fromOffset(-8, -12), Size = UDim2.fromOffset(122, 122 * S.Naklejka[3] / S.Naklejka[2]), ZIndex = 6 }, k)
-		napis(n, p.naklejka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.46),
-			Rotation = -9, ZIndex = 7 }, 20, 2)
+			Position = UDim2.fromOffset(if tel then -16 else -8, if tel then -22 else -12), Size = UDim2.fromOffset(nw, nw * S.Naklejka[3] / S.Naklejka[2]),
+			ZIndex = 6 }, k)
+		napis(n, p.naklejka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(if tel then 0.86 else 0.8, 0.46),
+			Rotation = -9, ZIndex = 7 }, if tel then TEL.naklejkaPx else 20, 2)
 	end
-	local tx = bok + 26
-	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, 12), Size = UDim2.new(1, -tx - 12, 0, if waska then 36 else 44),
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if waska then 34 else 42, 3)
-	local opis = tresc(k, p.opis, { Name = "Desc", Position = UDim2.fromOffset(tx, if waska then 50 else 60),
-		Size = UDim2.new(1, -tx - 14, 0, if waska then 54 else 40), TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if waska then 21 else 25)
+	local tx = bok + (if tel then 38 else 26)
+	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, if tel then 14 else 12),
+		Size = UDim2.new(1, -tx - 12, 0, if tel then TEL.nazwaH elseif waska then 36 else 44),
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if tel then TEL.nazwa elseif waska then 34 else 42, 3)
+	local opis = tresc(k, p.opis, { Name = "Desc", Position = UDim2.fromOffset(tx, if tel then TEL.opisY elseif waska then 50 else 60),
+		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then 54 else 40), TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if tel then TEL.opis elseif waska then 21 else 25)
 	opis.TextScaled = true
-	local gw, gh = if waska then 148 else 210, if waska then 52 else 60
+	local gw, gh = if tel then TEL.guzikW elseif waska then 148 else 210, if tel then TEL.guzikH elseif waska then 52 else 60
 	local guzik = plytka(k, S.Kup, { Name = "Buy", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12),
 		Size = UDim2.fromOffset(gw, gh), ZIndex = 6 }, nil, gh / S.Kup[3], "ImageButton")
 	local cena = Instance.new("Frame")
@@ -139,32 +152,98 @@ local function karta(p: any, x: number, y: number, w: number, waska: boolean, se
 	guzik.Activated:Connect(function()
 		kup(p)
 	end)
+	return k
 end
 
-do
+-- elementy listy (karty i pigułki sekcji) — przy zmianie układu niszczone i budowane od nowa
+local elementyListy: { Instance } = {}
+local ukladTelefonu: boolean? = nil
+local lista: ScrollingFrame? = nil
+local yDiamentow = 0 -- telefon: gdzie na liście zaczyna się sekcja DIAMONDS („+” przewija do niej)
+
+local function zbudujKarty()
+	local tel = CandyOkno.telefon() -- skala okna < 0,45: iPhone 14 0,36, Galaxy A06 0,31; iPad 0,53+ bez zmian
+	if tel == ukladTelefonu then
+		return
+	end
+	ukladTelefonu = tel
+	for _, e in ipairs(elementyListy) do
+		e:Destroy()
+	end
+	table.clear(elementyListy)
+	table.clear(kartyDiamentow)
+	lista = nil
+	local rodzic: Instance = panel
+	local x0, x1 = X0, X1
+	local function poz(x: number, y: number): UDim2
+		return P(x, y)
+	end
 	local y = W[2] + 10
-	for _, sekcja in ipairs(Dane.Sekcje) do
-		local sw = SZER_ETYKIETY[sekcja.id] or 200
-		local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
-		local e = plytka(panel, pig, { Name = "Sekcja_" .. sekcja.id, Position = P(X0, y), Size = UDim2.fromOffset(sw, 40), ZIndex = 4 },
-			nil, 40 / pig[3])
-		napis(e, sekcja.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.66),
-			ZIndex = 5 }, 26, 2.5)
-		y += 46
-		local n = #sekcja.pozycje
-		local w = (X1 - X0 - (n - 1) * ODST) / n
-		for i, p in ipairs(sekcja.pozycje) do
-			karta(p, X0 + (i - 1) * (w + ODST), y, w, n >= 4, sekcja.id)
+	if tel then
+		local l = new("ScrollingFrame", { Name = "Lista", Position = P(W[1], W[2]), Size = UDim2.fromOffset(W[3] - W[1], W[4] - W[2]),
+			BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 22,
+			ScrollBarImageColor3 = Rama.GRANAT, CanvasSize = UDim2.fromOffset(0, 0), ZIndex = 3, ElasticBehavior = Enum.ElasticBehavior.Always }, panel)
+		table.insert(elementyListy, l)
+		lista = l
+		rodzic = l
+		x0, x1 = 22, (W[3] - W[1]) - 34 -- miejsce na pasek przewijania
+		poz = function(x: number, yy: number): UDim2
+			return UDim2.fromOffset(x, yy)
 		end
-		y += KARTA_H + 12
+		y = 18
+	end
+	for _, sekcja in ipairs(Dane.Sekcje) do
+		local sw = (SZER_ETYKIETY[sekcja.id] or 200) * (if tel then TEL.sekcjaMnoz else 1)
+		local sh = if tel then TEL.sekcjaH else 40
+		local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
+		local e = plytka(rodzic, pig, { Name = "Sekcja_" .. sekcja.id, Position = poz(x0, y), Size = UDim2.fromOffset(sw, sh), ZIndex = 4 },
+			nil, sh / pig[3])
+		table.insert(elementyListy, e)
+		napis(e, sekcja.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.66),
+			ZIndex = 5 }, if tel then TEL.sekcjaPx else 26, 2.5)
+		if sekcja.id == "Gems" then
+			yDiamentow = y
+		end
+		y += sh + 6
+		local n = #sekcja.pozycje
+		local kol = if tel then TEL.kolumn else n
+		local odst = if tel then TEL.odst else ODST
+		local kh = if tel then TEL.kartaH else KARTA_H
+		local w = (x1 - x0 - (kol - 1) * odst) / kol
+		for i, p in ipairs(sekcja.pozycje) do
+			local c, rz = (i - 1) % kol, (i - 1) // kol
+			local k = karta(p, rodzic, poz(x0 + c * (w + odst), y + rz * (kh + odst)), w, not tel and n >= 4, sekcja.id, tel)
+			if not tel then
+				table.insert(elementyListy, k) -- na telefonie karty giną razem z listą
+			end
+		end
+		y += math.ceil(n / kol) * (kh + odst) - odst + (if tel then 22 else 12)
+	end
+	if lista then
+		(lista :: ScrollingFrame).CanvasSize = UDim2.fromOffset(0, y + 10)
+	end
+	-- nagłówek: napis handlarza i licznik Diamentów większe na telefonie
+	pssst.Size = if tel then UDim2.fromOffset(500, 78) else UDim2.fromOffset(326, 52)
+	pssst.SliceScale = (if tel then 78 else 52) / S.Pssst[3]
+	local c1 = pssstTekst:FindFirstChildOfClass("UITextSizeConstraint")
+	if c1 then
+		c1.MaxTextSize = if tel then 44 else 28
+	end
+	local c2 = liczbaGemow:FindFirstChildOfClass("UITextSizeConstraint")
+	if c2 then
+		c2.MaxTextSize = if tel then 40 else 32
 	end
 end
+zbudujKarty()
 
 plus.Activated:Connect(function()
 	for _, k in ipairs(kartyDiamentow) do
 		local sc = k:FindFirstChildOfClass("UIScale") or new("UIScale", {}, k)
 		sc.Scale = 1.06
 		TS:Create(sc, POP, { Scale = 1 }):Play()
+	end
+	if lista then
+		(lista :: ScrollingFrame).CanvasPosition = Vector2.new(0, math.max(0, yDiamentow - 10)) -- telefon: przewiń do DIAMONDS
 	end
 	powiedz("DIAMONDS? RIGHT HERE!")
 end)
@@ -198,6 +277,7 @@ task.spawn(function()
 					r.zamknij()
 				else
 					odswiezGemy()
+					zbudujKarty() -- Karol 17.12 (zadanie: napisy na telefonie): układ telefonu / komputera według ekranu przy otwarciu
 					r.otworz()
 				end
 			elseif r.otwarte() then

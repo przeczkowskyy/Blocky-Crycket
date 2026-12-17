@@ -31,6 +31,7 @@ local RunService = game:GetService("RunService")
 local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any -- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a)
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Stan = require(script.Parent:WaitForChild("EkwipunekStan")) :: any
@@ -153,7 +154,7 @@ function M.nowy(o: { [string]: any })
 	Rama.sprezyna(sellBtn)
 	local anulujBtn = Male.pigulka(panel, "Szara", { Name = "MultiSellCancel", AnchorPoint = SRODEK, Position = UDim2.fromOffset(1366, 738),
 		Size = UDim2.fromOffset(144, 60), ZIndex = 8, Visible = false }, "ImageButton")
-	Rama.napis(anulujBtn, "CANCEL", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.6), ZIndex = 10 }, 30, 2.5)
+	local anulujLbl = Rama.napis(anulujBtn, "CANCEL", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.6), ZIndex = 10 }, 30, 2.5)
 	Rama.sprezyna(anulujBtn)
 	-- naklejka z sumą nad SELL: rybka + „+1.2K”
 	local suma = Male.pigulka(panel, "Biala", { Name = "MultiSellSuma", AnchorPoint = SRODEK, Position = UDim2.fromOffset(815, 682),
@@ -166,6 +167,31 @@ function M.nowy(o: { [string]: any })
 	-- krótki komunikat nad przyciskami (odmowy, puste zaznaczenie)
 	local info = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(1100, 682), Size = UDim2.fromOffset(400, 32),
 		ZIndex = 12, Visible = false, TextColor3 = Color3.fromRGB(255, 226, 120) }, 24, 2.5)
+	-- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a): na telefonie większe przyciski i napisy (MULTI SELL
+	-- ok. 10 px zamiast 7,5 px na Galaxy A06); prawy brzeg MULTI SELL kończy się przed strzałką strony (lewy brzeg 894)
+	local function ukladTelefonu()
+		local tel = CandyOkno.telefon()
+		sellBtn.Size = if tel then UDim2.fromOffset(164, 70) else UDim2.fromOffset(144, 60)
+		sellBtn.Position = if tel then UDim2.fromOffset(810, 738) else UDim2.fromOffset(815, 738)
+		anulujBtn.Size = sellBtn.Size
+		anulujBtn.Position = if tel then UDim2.fromOffset(1372, 738) else UDim2.fromOffset(1366, 738)
+		suma.Size = if tel then UDim2.fromOffset(164, 56) else UDim2.fromOffset(144, 46)
+		suma.Position = if tel then UDim2.fromOffset(810, 674) else UDim2.fromOffset(815, 682)
+		info.Size = if tel then UDim2.fromOffset(470, 42) else UDim2.fromOffset(400, 32)
+		info.Position = if tel then UDim2.fromOffset(1100, 676) else UDim2.fromOffset(1100, 682)
+		for l, px in pairs({ [sellLbl] = { 30, 36 }, [anulujLbl] = { 30, 36 }, [sumaLbl] = { 24, 30 }, [info] = { 24, 32 } }) do
+			local c = l:FindFirstChildOfClass("UITextSizeConstraint")
+			if c then
+				c.MaxTextSize = if tel then px[2] else px[1]
+			end
+		end
+	end
+	ukladTelefonu()
+	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if gui.Enabled then
+			ukladTelefonu()
+		end
+	end)
 	local infoNr = 0
 	local function pokazInfo(tekst: string, kolor: Color3?)
 		infoNr += 1

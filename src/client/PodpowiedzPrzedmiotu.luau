@@ -69,7 +69,9 @@ local SZER = 300
 local F = SZER / K.Obraz[1]
 -- Paweł 10.12.2026: „u dołu strasznie te karty się takie masywne” — niebieska rama ma własną, mniejszą skalę (FR),
 -- a nagłówek i treść zostają w skali karty (F); kreska pod nagłówkiem jest osobna, bo nagłówek zakrywa kreskę z obrazu
-local FR = F * 0.58
+-- Karol 17.12 (zadanie 163: Paweł 10.12 drugi raz „za grube… nie takie masywne”): rama jeszcze o ok. 1/6 cieńsza
+-- (0,58 → 0,48); nagłówek, treść i powiększone dziś opisy bez zmian
+local FR = F * 0.48
 local NAGL_X0, NAGL_Y0 = K.NaglowekRect[1] * FR, K.NaglowekRect[2] * FR
 local NAGL_DOL = NAGL_Y0 + K.NaglowekRect[4] * F  -- dolna krawędź nagłówka = środek kreski pod nim
 local GORA = NAGL_DOL + (K.SliceGora - K.NaglowekRect[2] - K.NaglowekRect[4]) * F -- rama, nagłówek i linia pod nim

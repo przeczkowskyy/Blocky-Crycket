@@ -49,7 +49,9 @@ local action = bindable("EquipmentPanelAction")
 -- w modelu, pasek poziomu też, więc nie ma już nakładek klas ani paska rysowanego w kodzie. Mikstur w oknie nie ma.
 local CandyOkno = require(RS:WaitForChild("Shared"):WaitForChild("CandyOkno")) :: any
 local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
-CandyOkno.dopasuj(panel)
+-- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a): na telefonie panel wypełnia ekran własnym rozmiarem
+-- 1620 × 872 (Galaxy A06: skala 0,37 zamiast 0,31) — na komputerze bez zmian
+CandyOkno.dopasuj(panel, true)
 
 local fill = panel.Character:WaitForChild("LevelBar"):WaitForChild("Fill") :: Frame
 local function refreshExp(animate: boolean)
@@ -711,7 +713,9 @@ UIS.InputChanged:Connect(function(input)
 			if c and c:IsA("GuiObject") and c.Visible then
 				local kopia = c:Clone()
 				if kopia:IsA("ImageLabel") and kopia.ScaleType == Enum.ScaleType.Slice then
-					kopia.SliceScale *= CandyOkno.skala()
+					-- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a): skala panelu, bo na telefonie jest większa od CandyOkno.skala()
+					local skalaPanelu = panel:FindFirstChild("UIScale")
+					kopia.SliceScale *= if skalaPanelu and skalaPanelu:IsA("UIScale") then skalaPanelu.Scale else CandyOkno.skala()
 				end
 				kopia.Parent = g
 			end
@@ -824,6 +828,54 @@ do
 end
 refreshLevel()
 
+------------------------------------------------ układ na telefon
+-- Karol 17.12 (zadanie: napisy w EQ na telefonie co najmniej ok. 11 px, pytanie 246 a): kafle kart statystyk są
+-- narysowane w tle okna, więc karty zostają na miejscu, a rośnie pole liczby (do 32 px projektu zamiast 23, margines
+-- 6 px zamiast 16) i skrótu (29 zamiast 25); plakietka poziomu jest o 30% większa wokół swojego środka. Ustawiane przy
+-- każdym otwarciu; na komputerze wraca do wartości z modelu.
+local ukladModelu: { [Instance]: { [string]: any } } = {}
+local function zModelu(obj: Instance, klucze: { string }): { [string]: any }
+	local z = ukladModelu[obj]
+	if not z then
+		z = {}
+		for _, k in ipairs(klucze) do
+			z[k] = (obj :: any)[k]
+		end
+		ukladModelu[obj] = z
+	end
+	return z
+end
+local function ukladTelefonu()
+	local tel = CandyOkno.telefon()
+	for _, card in ipairs(panel.Stats:GetChildren()) do
+		for nazwa, max in pairs({ StatValue = 32, StatName = 29 }) do
+			local l = card:FindFirstChild(nazwa)
+			local c = l and l:FindFirstChildOfClass("UITextSizeConstraint")
+			if l and l:IsA("TextLabel") and c then
+				local z = zModelu(l, { "Position", "Size" })
+				local zc = zModelu(c, { "MaxTextSize" })
+				local poszerz = if nazwa == "StatValue" then 0.05 else 0
+				l.Position = if tel then UDim2.new(z.Position.X.Scale, 0, 0.16, 0) else z.Position
+				l.Size = if tel then UDim2.new(z.Size.X.Scale + poszerz, 0, 0.72, 0) else z.Size
+				c.MaxTextSize = if tel then max else zc.MaxTextSize
+			end
+		end
+	end
+	local plakietka = panel.Character:FindFirstChild("LevelBadge")
+	if plakietka and plakietka:IsA("GuiObject") then
+		local z = zModelu(plakietka, { "Position", "Size" })
+		local s = z.Size :: UDim2
+		local d = UDim2.new(s.X.Scale * 0.3, 0, s.Y.Scale * 0.3, 0)
+		plakietka.Size = if tel then s + d else s
+		plakietka.Position = if tel then (z.Position :: UDim2) - UDim2.new(d.X.Scale / 2, 0, d.Y.Scale / 2, 0) else z.Position
+		local c = levelLbl:FindFirstChildOfClass("UITextSizeConstraint")
+		if c then
+			local zc = zModelu(c, { "MaxTextSize" })
+			c.MaxTextSize = if tel then 34 else zc.MaxTextSize
+		end
+	end
+end
+
 ------------------------------------------------ otwieranie / zamykanie
 local isOpen = false
 
@@ -832,6 +884,7 @@ local function open()
 		return
 	end
 	isOpen = true
+	ukladTelefonu() -- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a)
 	gui.Enabled = true
 	backdrop.BackgroundTransparency = 0.45
 	action:Fire("Opened")
@@ -1334,3 +1387,118 @@ task.spawn(function()
 		end)
 	end
 end)
+
+------------------------------------------------ sloty umiejętności — podgląd (zadanie 74)
+-- Karol 17.12 (zadanie 74: Karol 11.12 „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też
+-- są zakładane”; D-279 Pawła z 15.12: umiejętności zakłada się w zakładce SKILLS drzewka). Najprostszy odwracalny
+-- wariant: w nagłówku plecaka trzy heksy slotów walki I–III tylko do podglądu — założona umiejętność (fioletowy), pusty
+-- slot z „+” (biały), zamknięty z kłódką (szary); ten sam stan co zakładka SKILLS (atrybuty SkillTree, Class,
+-- SkillLoadout). Dotknięcie zamyka EQ i otwiera drzewko od razu na zakładce SKILLS (HUDButtonPressed "SkillsTab").
+-- Tytuł BACKPACK jest węższy i wyrównany do lewej krawędzi siatki, żeby zrobić miejsce. Panel EQ: 1620 × 872.
+do
+	local HttpService = game:GetService("HttpService")
+	local KitEq = require(Shared:WaitForChild("CandyKit")) :: any
+	local HEKS = KitEq.Drzewko.Heks
+	local KLODKA, PLUS = KitEq.Ikona.Klodka, KitEq.Ikona.Plus
+	local INK = Color3.fromRGB(20, 14, 18)
+	local tytul = panel:FindFirstChild("BackpackTitle")
+	if tytul and tytul:IsA("GuiObject") then
+		tytul.Position = UDim2.fromScale(737 / 1620, tytul.Position.Y.Scale)
+		tytul.Size = UDim2.fromScale(300 / 1620, tytul.Size.Y.Scale)
+	end
+	local W = 84
+	local H = math.round(W * HEKS.Obraz[2] / HEKS.Obraz[1])
+	local FACE_CY = (HEKS.LicoGora + HEKS.LicoDol) / 2
+	local pasek = Instance.new("TextButton")
+	pasek.Name = "SkillPodglad"
+	pasek.Text = ""
+	pasek.AutoButtonColor = false
+	pasek.BackgroundTransparency = 1
+	pasek.Position = UDim2.fromOffset(1050, 154)
+	pasek.Size = UDim2.fromOffset(400, 90)
+	pasek.ZIndex = 4
+	Instance.new("UIScale").Parent = pasek
+	local napisS = Instance.new("TextLabel")
+	napisS.Name = "Label"
+	napisS.BackgroundTransparency = 1
+	napisS.Position = UDim2.fromOffset(0, 24)
+	napisS.Size = UDim2.fromOffset(112, 42)
+	napisS.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+	napisS.Text = "SKILLS"
+	napisS.TextColor3 = Color3.new(1, 1, 1)
+	napisS.TextScaled = true
+	napisS.TextXAlignment = Enum.TextXAlignment.Left
+	napisS.ZIndex = 5
+	local ograniczenie = Instance.new("UITextSizeConstraint")
+	ograniczenie.MaxTextSize = 32
+	ograniczenie.Parent = napisS
+	local obrys = Instance.new("UIStroke")
+	obrys.Color = INK
+	obrys.Thickness = 3
+	obrys.LineJoinMode = Enum.LineJoinMode.Round
+	obrys.Parent = napisS
+	napisS.Parent = pasek
+	local hexy: { { g: ImageLabel, ik: ImageLabel } } = {}
+	for i = 1, 3 do
+		local g = Instance.new("ImageLabel")
+		g.Name = "Slot" .. i
+		g.BackgroundTransparency = 1
+		g.Image = HEKS.Bialy
+		g.Position = UDim2.fromOffset(118 + (i - 1) * 94, math.round((90 - H) / 2))
+		g.Size = UDim2.fromOffset(W, H)
+		g.ZIndex = 5
+		local ik = Instance.new("ImageLabel")
+		ik.Name = "Icon"
+		ik.BackgroundTransparency = 1
+		ik.AnchorPoint = Vector2.new(0.5, 0.5)
+		ik.Position = UDim2.fromOffset(W / 2, H * FACE_CY)
+		ik.ScaleType = Enum.ScaleType.Fit
+		ik.ZIndex = 6
+		ik.Parent = g
+		g.Parent = pasek
+		hexy[i] = { g = g, ik = ik }
+	end
+	pasek.Parent = panel
+	local function odswiez()
+		local okT, poziomy = pcall(HttpService.JSONDecode, HttpService, player:GetAttribute("SkillTree") or "{}")
+		if not (okT and type(poziomy) == "table") then
+			poziomy = {}
+		end
+		local okL, wybor = pcall(HttpService.JSONDecode, HttpService, player:GetAttribute("SkillLoadout") or "[]")
+		if not (okL and type(wybor) == "table") then
+			wybor = {}
+		end
+		local klasa = player:GetAttribute("Class")
+		local slotow, moje = 0, {}
+		for _, id in ipairs(TreeData.Order.Player or {}) do
+			local n = TreeData.Nodes[id]
+			if n and n.branch == "Skills" then
+				local l = if type(poziomy[id]) == "number" then poziomy[id] else 0
+				if n.stat == "SkillSlots" then
+					slotow += l * (n.per or 1)
+				elseif not n.hidden and TreeData.forClass(n, klasa) and l >= 1 then
+					moje[id] = true
+				end
+			end
+		end
+		slotow = math.clamp(slotow, 0, 3)
+		for i, h in ipairs(hexy) do
+			local otwarty = i <= slotow
+			local id = if otwarty and type(wybor[i]) == "string" and moje[wybor[i]] then wybor[i] else ""
+			local node = if id ~= "" then TreeData.Nodes[id] else nil
+			h.g.Image = if not otwarty then HEKS.Szary elseif node then HEKS.Fioletowy else HEKS.Bialy
+			h.ik.Image = if node then (SkillIcons[node.icon] or "") elseif otwarty then PLUS else KLODKA
+			local r = if node then 0.5 else 0.32
+			h.ik.Size = UDim2.fromOffset(W * r, W * r)
+			h.ik.ImageTransparency = if node then 0 else 0.15
+		end
+	end
+	odswiez()
+	for _, a in ipairs({ "SkillTree", "SkillLoadout", "Class" }) do
+		player:GetAttributeChangedSignal(a):Connect(odswiez)
+	end
+	bounce(pasek, function()
+		close()
+		hudPressed:Fire("SkillsTab")
+	end)
+end

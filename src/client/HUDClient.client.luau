@@ -350,6 +350,35 @@ for _, row in ipairs(columns) do
 	end
 end
 
+------------------------------------------------ Teleport wyszarzony, dopóki portal jest zablokowany
+-- Karol 17.12 (zadanie: TELEPORT w HUD wyszarzony, gdy TeleportOdblokowany = false; D-205 z 1.12): nowy gracz ma
+-- Teleport zablokowany do odblokowania portalu (atrybut pisze serwer Teleportu, swiat/teleport_chmury). Przycisk tylko
+-- szarzeje — kliknięcie dalej idzie do klienta Teleportu, który pokazuje napis, czemu jeszcze nie. Brak atrybutu
+-- (starszy serwer) = odblokowany.
+do
+	local tp = column:FindFirstChild("Teleport", true)
+	if tp and tp:IsA("ImageButton") then
+		local SZARY_OBRAZ = Color3.fromRGB(150, 150, 160)
+		local SZARY_NAPIS = Color3.fromRGB(205, 205, 212)
+		local napisy: { [TextLabel]: Color3 } = {}
+		for _, d in ipairs(tp:GetDescendants()) do
+			if d:IsA("TextLabel") and d.Name ~= "LabelShadow" then
+				napisy[d] = d.TextColor3
+			end
+		end
+		local function odswiezTeleport()
+			local zablokowany = player:GetAttribute("TeleportOdblokowany") == false
+			tp.ImageColor3 = if zablokowany then SZARY_OBRAZ else Color3.new(1, 1, 1)
+			tp.ImageTransparency = if zablokowany then 0.15 else 0
+			for l, kolor in pairs(napisy) do
+				l.TextColor3 = if zablokowany then SZARY_NAPIS else kolor
+			end
+		end
+		odswiezTeleport()
+		player:GetAttributeChangedSignal("TeleportOdblokowany"):Connect(odswiezTeleport)
+	end
+end
+
 hud.Enabled = true
 rescale()
 ready = true
