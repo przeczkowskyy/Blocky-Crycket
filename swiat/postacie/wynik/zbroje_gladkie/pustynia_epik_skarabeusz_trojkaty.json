@@ -1,0 +1,22 @@
+{
+ "pustynia_epik_skarabeusz_helm": {
+  "Helm": 4168,
+  "Swiec_Ametyst": 16
+ },
+ "pustynia_epik_skarabeusz_klata": {
+  "Klata": 2832,
+  "Swiec_Ametyst": 16,
+  "Naramiennik": 648
+ },
+ "pustynia_epik_skarabeusz_rekawice": {
+  "Rekawica": 1808
+ },
+ "pustynia_epik_skarabeusz_pas": {
+  "Pas": 1236,
+  "Swiec_Ametyst": 16
+ },
+ "pustynia_epik_skarabeusz_buty": {
+  "But_Golen": 1724,
+  "But_Stopa": 640
+ }
+}

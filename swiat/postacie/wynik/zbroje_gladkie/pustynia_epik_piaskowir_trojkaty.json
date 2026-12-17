@@ -1,0 +1,24 @@
+{
+ "pustynia_epik_piaskowir_helm": {
+  "Helm": 2212,
+  "Swiec_Ametyst": 16
+ },
+ "pustynia_epik_piaskowir_klata": {
+  "Szata": 2528,
+  "Swiec_Ametyst": 16,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "pustynia_epik_piaskowir_rekawice": {
+  "Rekawica": 1856
+ },
+ "pustynia_epik_piaskowir_pas": {
+  "Pas": 1828,
+  "Swiec_Ametyst": 80
+ },
+ "pustynia_epik_piaskowir_buty": {
+  "But_Golen": 1626,
+  "But_Stopa": 640
+ }
+}

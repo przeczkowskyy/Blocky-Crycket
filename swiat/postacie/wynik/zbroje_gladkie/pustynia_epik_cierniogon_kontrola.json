@@ -1,0 +1,1090 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.071
+   ],
+   [
+    "pustynia_epik_cierniogon_helm",
+    "Head",
+    0.082
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "LeftUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_klata",
+    "RightUpperArm",
+    0.03
+   ],
+   [
+    "pustynia_epik_cierniogon_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L2",
+    "pustynia_epik_cierniogon_helm/Helm",
+    0.101
+   ],
+   [
+    "zamierzone",
+    "Head/Rog L3",
+    "pustynia_epik_cierniogon_helm/Helm",
+    0.061
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P2",
+    "pustynia_epik_cierniogon_helm/Helm",
+    0.101
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P3",
+    "pustynia_epik_cierniogon_helm/Helm",
+    0.061
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Prega reka 1",
+    0.217,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Prega reka 0",
+    0.203,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Glowa",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.115,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.101,
+    "atak:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.094,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.09,
+    "atak:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.084,
+    "atak:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.079,
+    "idle:39"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Prega reka 0",
+    0.076,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Naramiennik",
+    "Head/Prega bok L2",
+    0.071,
+    "spadanie:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "polbog": [
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Glowa",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.115,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.094,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "goblin": [
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Naramiennik (P)",
+    "Head/Lata bok P1",
+    0.201,
+    "atak:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "TailTip/Ogon kepka 0",
+    0.199,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Naramiennik",
+    "Head/Lata bok L1",
+    0.197,
+    "spadanie:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.15,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.147,
+    "chod:18"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.136,
+    "idle:48"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Glowa",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.119,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.11,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.103,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon b",
+    0.102,
+    "skok:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.096,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon c",
+    0.081,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.076,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.071,
+    "skok:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Lata reka",
+    0.064,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon c",
+    0.061,
+    "atak:21"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.173,
+    "bieg:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.128,
+    "idle:27"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Glowa",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.121,
+    "idle:36"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.118,
+    "skok:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.117,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Plomyk",
+    0.101,
+    "atak:24"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.099,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.095,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.087,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.086,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.078,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Runa 0",
+    0.073,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Plomyk",
+    0.069,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.062,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.061,
+    "atak:21"
+   ]
+  ],
+  "elf": [
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.2,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Kita czubek",
+    0.135,
+    "idle:42"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.127,
+    "idle:36"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.126,
+    "idle:39"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Glowa",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Kita",
+    0.11,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.11,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.109,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.095,
+    "chod:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.091,
+    "chod:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Kita",
+    0.088,
+    "bieg:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Kita czubek",
+    0.078,
+    "skok:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "ork": [
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.234,
+    "skok:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.156,
+    "skok:0"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.155,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.13,
+    "idle:30"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "Head/Glowa",
+    0.125,
+    "bieg:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.117,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.117,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.115,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.108,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.106,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.094,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.085,
+    "chod:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.085,
+    "skok:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.079,
+    "idle:39"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ]
+  ],
+  "demon": [
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.116,
+    "chod:15"
+   ],
+   [
+    "pustynia_epik_cierniogon_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "pustynia_epik_cierniogon_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.103,
+    "atak:3"
+   ],
+   [
+    "pustynia_epik_cierniogon_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.072,
+    "atak:12"
+   ],
+   [
+    "pustynia_epik_cierniogon_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.068,
+    "atak:21"
+   ],
+   [
+    "pustynia_epik_cierniogon_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.062,
+    "chod:3"
+   ]
+  ]
+ },
+ "ruchome": {}
+}

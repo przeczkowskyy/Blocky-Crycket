@@ -1,0 +1,81 @@
+{
+ "id": "pustynia_epik_skarabeusz",
+ "nazwa": "Piaskowy Korbacz",
+ "set": "Pancerz Skarabeusza",
+ "klasa": "wojownik",
+ "rzadkosc": "epic",
+ "kolor_efektu": "C27BFF",
+ "kolor_efektu2": "EBD2FF",
+ "efekty": "puls,smuga",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -1.2,
+    0.42,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek piaskowej kuli"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.28,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "ametyst w owijce rękojeści"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -1.64,
+    0.42,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "zewnętrzny brzeg kuli"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    -0.76,
+    0.42,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "wewnętrzny brzeg kuli"
+  }
+ },
+ "czesci": {
+  "Swiec_Ametyst": {
+   "neon": "C27BFF",
+   "puls": 0.6
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

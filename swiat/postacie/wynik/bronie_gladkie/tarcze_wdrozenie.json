@@ -3076,5 +3076,198 @@
    "czysto": true
   },
   "odbiega_od_ikony": "pęknięcia piaskowca jako płaskie ciemniejsze plamy; wskazówka jako złoty klin stojący na licu"
+ },
+ "zwiniety_skarabeusz": {
+  "id": "tarcza_zwiniety_skarabeusz",
+  "nazwa": "Zwinięty Skarabeusz",
+  "zestaw": "Pancerz Skarabeusza",
+  "kraina": "pustynia",
+  "rzadkosc": "epicka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": null,
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_skarabeusz.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_skarabeusz_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_skarabeusz_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_skarabeusz_efekty.json",
+  "siatki": {
+   "tarcza_zwiniety_skarabeusz": 3680,
+   "Swiec_Ametyst": 224
+  },
+  "trojkaty": 3904,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.385,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.608,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.253,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.446,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.137,
+    "bryla": "Glowa (Head)",
+    "klatka": 14,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.655,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.042,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.623,
+    "klatka_ziemi": 1,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.378,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 6,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.625,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.368,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.456,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.292,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.554,
+    "klatka_ziemi": 14,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.574,
+    "klatka_ziemi": 18,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.148,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.501,
+    "klatka_ziemi": 18,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.323,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.541,
+    "klatka_ziemi": 14,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.266,
+    "bryla": "Was L1 (Head)",
+    "klatka": 20,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.6,
+    "klatka_ziemi": 21,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.077,
+    "bryla": "Kepka (Head)",
+    "klatka": 16,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.5,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.093,
+    "bryla": "Glowa (Head)",
+    "klatka": 8,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.625,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.522,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.571,
+    "klatka_ziemi": 9,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.253,
+   "odstep_miecza": null,
+   "ziemia": 0.446,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "kwiatu i kropek na pancerzu brak; tarcza o skali 0,8 ikony (nogi i czułki mieszczą się w obrysie)"
  }
 }

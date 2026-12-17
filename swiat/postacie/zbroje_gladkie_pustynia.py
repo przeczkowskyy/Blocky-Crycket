@@ -18,7 +18,9 @@ import math
 
 from swiat.postacie import zbroje_gladkie as ZG
 from swiat.postacie import zbroje_gladkie_szablony as SZ
-from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, Zestaw, _pierscien, _s
+from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, SZATA_PRZECHODZI, Zestaw, _pierscien, _s
+from swiat.postacie.zbroje_gladkie_las_epickie import NEON as NEON_E, NEON2 as NEON2_E, SE as SE_E  # noqa: E402
+from swiat.postacie.zbroje_gladkie_las_epickie import ZestawEpik, _ametyst, _sznurek  # noqa: E402
 
 loft, stozek, kula, klejnot, obie = ZG.loft, ZG.stozek, ZG.kula, ZG.klejnot, ZG.obie
 RX, BX = SZ.RX, SZ.BX
@@ -586,5 +588,450 @@ LEGENDY = {"pustynia_legenda_klepsydra": straznik_klepsydry,
 
 def zarejestruj(zg=None):
     zg = zg or ZG
-    for id_, fn in LEGENDY.items():
+    for id_, fn in {**LEGENDY, **EPIKI}.items():
         zg.ZESTAWY[id_] = fn
+
+
+# =========================================================================== SETY EPICKIE PUSTYNI (Lv 38, D-299)
+# Arkusz assets/refs/przedmioty_pustynia/pustynia_epickie.jpg (seed 4404): rząd 1 Pancerz Skarabeusza (Wojownik, z tarczą),
+# rząd 2 Strój Cierniogona (Zwiadowca), rząd 3 Szaty Piaskowira (Mag). Efekt epicki jak w Lesie: tylko mały fioletowy
+# ametyst (Swiec_Ametyst, sam puls). Poprawki z ZLECENIE.md: twarz odsłonięta, kaptur Cierniogona pusty w środku,
+# rękawice Piaskowira jako wir pyłu.
+ARKUSZ_E = "../przedmioty_pustynia/pustynia_epickie.jpg"
+SA = SE_E
+SZCZYT_E = 3.72                      # domyślna kopuła (jak legenda Klepsydry): można użyć _kp/_cp/_grzebien
+
+
+def _cpe(x, y, wys=0.0):
+    return SZ.czolo_pkt(x, y, wys, szczyt=SZCZYT_E)
+
+
+# ---------------------------------------------------------------------------- PANCERZ SKARABEUSZA (Wojownik)
+# Rząd 1: miedziano-brązowy hełm z kocimi uszami i dwiema czułkami z kulkami, fioletowy romb na czole; kirys z miedzi
+# z turkusowym brzuchem w pasach i fioletowym rombem; rękawice-łapy ze stalowymi pazurami i fioletowym mankietem;
+# skórzany pas z fioletowym rombem i piaskową kulą; wysokie skórzane buty z fioletowymi paskami, miedzianym rogiem
+# i kolcami. Broń: Piaskowy Korbacz (kula na łańcuchu), tarcza: Zwinięty Skarabeusz (bronie_gladkie_pustynia.py).
+PE = {"a": "C47A32", "aj": "E5A456", "ad": "8E5220",                              # miedź
+      "t": "6FD0BF", "tj": "A9F0E0", "td": "3E9C8E",                              # turkusowa patyna
+      "p": "8A4CC8", "pj": "B07CEB", "pd": "5E2E96",                              # fiolet
+      "b": "AE7632", "bj": "CF9A52", "bd": "7C4E24",                              # skóra rękawic i butów
+      "m": "7A4A2A", "mj": "9A6438", "md": "553320",                              # pas
+      "s": "9AA2AC", "sj": "D0D6DE", "sd": "6A727C",                              # stal
+      "d": "D8B878", "dj": "EBD39C", "dd": "A88A52",                              # piasek
+      "c": "3A2414", "u": "F0A6B4", "n": NEON_E}
+SC_ = ZestawEpik("pustynia_epik_skarabeusz", "Pancerz Skarabeusza", "wojownik", ARKUSZ_E, PE, NEON_E, NEON2_E, uszy="a")
+
+
+def skarabeusz_helm():
+    S = "Helm"
+    cz = SZ.skorupa(S, "a", "aj", "ad", rant="ad", policzki="aj", plyty=0)
+    cz += SZ.sklepienie(S, "a", "aj", rant="ad", wys=SZCZYT_E, tony=[{"ny": [0.5, 1.0], "ton": "aj"}])
+    cz.append(SZ.opaska(S, "ad", y=3.1, pol=0.09, wys=0.04, tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))
+    # policzkowe klapy po bokach otworu na twarz (rant jaśniejszy), jak złoty rant otworu w ikonie
+    cz += obie(loft(S, [(0.97, 1.95, 0.4), (1.0, 2.45, 0.45), (0.99, 3.05, 0.52)], [0.13, 0.145, 0.13],
+                    [0.24, 0.26, 0.28], "a", n=2.4, segm=12, kopula=0.4, ile=7,
+                    tony=[{"kat": [240, 300], "ton": "aj"}, {"y": [1.9, 2.02], "ton": "ad"}]))
+    # grzbiet elytr: ciemny rowek środkiem kopuły (od czoła do karku)
+    gora = [_kp(270, t, -0.012) for t in (0.45, 0.7, 0.9)] + [(0.0, SZCZYT + 0.05, -0.02)] + \
+        [_kp(90, t, -0.012) for t in (0.9, 0.7, 0.45)]
+    cz.append(loft(S, gora, 0.05, 0.045, "ad", n=2.4, segm=6, szer=(1, 0, 0), kopula=0.5, ile=13,
+                   bez_decymacji=True))
+    # czułki: cienkie pręty z czoła w górę i na zewnątrz, kulki na końcach
+    for zn in (1, -1):
+        p0 = _cpe(0.36 * zn, 3.55, 0.01)
+        pts = [p0, (p0[0] + 0.1 * zn, p0[1] + 0.45, p0[2] + 0.08), (p0[0] + 0.24 * zn, p0[1] + 0.9, p0[2] + 0.12),
+               (p0[0] + 0.28 * zn, p0[1] + 1.2, p0[2] + 0.1)]
+        cz.append(loft(S, pts, [0.05, 0.04, 0.035, 0.03], [0.05, 0.04, 0.035, 0.03], "ad", segm=8,
+                       konce=("kopula", "kopula"), ile=9, bez_decymacji=True,
+                       tony=[{"t": [0.0, 0.2], "ton": "a"}]))
+        cz.append(kula(S, pts[-1], 0.1, "a", segm=10, n=6, tony=[{"ny": [0.3, 1.0], "ton": "aj"}]))
+    # fioletowy romb na czole w miedzianej oprawie
+    cz.append(kula(S, _cpe(0.0, 3.5, -0.01), 0.2, "ad", skala=(0.8, 1.0, 0.3), segm=12, n=6))
+    cz.append(_ametyst(_cpe(0.0, 3.5, 0.04), 0.115, 0.165))
+    zf = _cpe(0.0, 3.5)[2]
+    return SC_.rzecz("helm", "Hełm Skarabeusza", "Scarab Helm", (40, 30, 480, 510),
+                     {S: _s("Head", 5000), SA: _s("Head", 100, NEON_E)}, cz,
+                     {"Efekt_Iskry": (0.0, 3.5, zf + 0.15)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
+                     uszy=SC_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def skarabeusz_klata():
+    S, SN = "Klata", "Naramiennik"
+    K = SZ.Kirys(S, "a", "aj", rabek="ad", kolnierz="ad", n=3.6,
+                 tony=[{"y": [1.0, 1.5], "kat": [215, 325], "ton": "t"}])            # turkusowy brzuch z przodu
+    cz = [K.bryla()]
+    # pasy brzucha (miedziane żebra między turkusowymi płatami) i rozcięcie środkiem
+    for y in (1.12, 1.27, 1.42):
+        cz.append(K.zyla(S, [(-0.62, y), (-0.3, y - 0.02), (0.0, y - 0.03), (0.3, y - 0.02), (0.62, y)], "ad", s0=0.03,
+                         grub=0.022, wys=0.012))
+    cz.append(K.zyla(S, [(0.0, 1.5), (0.0, 1.35), (0.0, 1.2), (0.0, 1.02)], "ad", s0=0.035, grub=0.025, wys=0.012))
+    # miedziane żebra piersi (V od obojczyków do mostka), jasna lamówka
+    for zn in (1, -1):
+        cz.append(K.zyla(S, [(zn * 0.62, 1.78), (zn * 0.42, 1.68), (zn * 0.2, 1.58), (0.0, 1.5)], "aj", s0=0.04,
+                         grub=0.03, wys=0.02))
+        cz.append(K.guz(S, zn * 0.36, 1.62, 0.2, "aj", plaski=0.3, skala=(1.3, 0.8), segm=10, n=5, wys=0.012,
+                        tony=[{"ny": [0.45, 1.0], "ton": "aj"}]))
+    # fioletowy romb w miedzianej oprawie na mostku
+    cz.append(K.guz(S, 0.0, 1.56, 0.17, "ad", plaski=0.45, skala=(0.9, 1.2), wys=0.03,
+                    tony=[{"ny": [0.5, 1.0], "ton": "aj"}]))
+    cz.append(_ametyst(K.punkt(0.0, 1.56, 0.1), 0.095, 0.145))
+    # grzbiet: rowek elytr i dwa płaty turkusu na plecach
+    cz.append(K.zyla(S, [(0.0, 1.8), (0.0, 1.5), (0.0, 1.2), (0.0, 1.0)], "ad", s0=0.04, grub=0.026, tyl=True, wys=0.012))
+    for zn in (1, -1):
+        cz.append(K.guz(S, zn * 0.34, 1.3, 0.3, "t", tyl=True, plaski=0.2, skala=(1.0, 1.35), segm=12, n=4,
+                        wys=0.01, tony=[{"ny": [0.4, 1.0], "ton": "tj"}]))
+    # naramienniki: miedziane, z dwoma żebrami i turkusowym oczkiem
+    cz += SZ.naramiennik(SN, "a", "aj", rant="ad", spod="c", skala=1.08, plyty=True)
+    cz.append(kula(SN, (1.1, 2.09, 0.0), 0.11, "t", skala=(1.2, 0.5, 1.0), segm=8, n=4,
+                   tony=[{"ny": [0.4, 1.0], "ton": "tj"}]))
+    return SC_.rzecz("klata", "Pancerz Skarabeusza", "Scarab Plate", (490, 30, 900, 510),
+                     {S: _s("UpperTorso", 4200), SA: _s("UpperTorso", 100, NEON_E),
+                      SN: _s("LeftUpperArm", 1300, para="y180")}, cz,
+                     {"Efekt_Iskry": (0.0, 1.56, 0.95)}, {SA: {"neon": NEON_E, "puls": 0.5}}, "puls",
+                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
+
+
+def skarabeusz_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet="p", mankiet_cien="pd")
+    cz.append(_pierscien(S, (RX, 0.955, 0.0), 0.31, 0.03, "pd", przechyl=0.0))            # granica mankietu
+    cz += SZ.pazury(S, "s", "sj", ile=4, dl=1.0, klykcie="bj")
+    cz.append(kula(S, SZ.na_dloni(0.0, 0.0, -0.02), 0.21, "a", skala=(1.2, 0.9, 0.35), segm=10, n=5,
+                   tony=[{"ny": [0.5, 1.0], "ton": "aj"}]))                               # miedziana płytka na grzbiecie
+    return SC_.rzecz("rekawice", "Rękawice Skarabeusza", "Scarab Gauntlets", (905, 30, 1290, 510),
+                     {S: _s("LeftHand", 1800, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def skarabeusz_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "m", brzeg="md")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "mj"}])]
+    cz += P.klamra("s", "sd", szer=0.05, x=0.28)
+    q = P.przod(0.0)
+    zf = q[2]
+    cz.append(klejnot(S, (0.0, P.ys, zf + 0.04), 0.2, 0.22, "s", segm=4, skala=(1.0, 1.0, 0.35),
+                      tony=[{"ny": [0.3, 1.0], "ton": "sj"}]))                             # stalowa oprawa
+    cz.append(_ametyst((0.0, P.ys, zf + 0.09), 0.11, 0.15))
+    # piaskowa kula na paseczku z boku
+    p = P.punkt(0.5, wys=0.03)
+    cz.append(loft(S, [(p[0], P.y0 + 0.02, p[2]), (p[0] + 0.02, P.y0 - 0.12, p[2] + 0.04)], 0.025, 0.02, "md",
+                   segm=6, bez_decymacji=True))
+    cz.append(kula(S, (p[0] + 0.02, P.y0 - 0.25, p[2] + 0.06), 0.13, "d", skala=(1.0, 1.05, 1.0), segm=10, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "dj"}, {"ny": [-1.0, -0.4], "ton": "dd"}]))
+    return SC_.rzecz("pas", "Pas Skarabeusza", "Scarab Belt", (1290, 150, 1680, 345),
+                     {S: _s("LowerTorso", 2400), SA: _s("LowerTorso", 80, NEON_E)}, cz,
+                     {"Efekt_Iskry": (0.0, P.ys, zf + 0.2)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
+                     okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def skarabeusz_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "b", "bj", "bd", mankiet=None)
+    cz.append(_pierscien(SG, (BX, 0.50, 0.0), 0.296, 0.032, "p", przechyl=0.0, tony=[{"ny": [0.5, 1.0], "ton": "pj"}]))
+    cz.append(_pierscien(SG, (BX, 0.30, 0.0), 0.298, 0.03, "p", przechyl=0.0, tony=[{"ny": [0.5, 1.0], "ton": "pj"}]))
+    cz.append(_pierscien(SG, (BX, 0.40, 0.0), 0.298, 0.03, "p", przechyl=0.0, tony=[{"ny": [0.5, 1.0], "ton": "pj"}]))
+    cz.append(stozek(SG, (BX, 0.44, 0.27), (BX, 0.66, 0.5), 0.1, "a", tony=[{"t": [0.5, 1.0], "ton": "aj"}]))  # róg
+    for y in (0.22, 0.32, 0.42):                                                         # stalowe kolce na zewnątrz
+        cz.append(stozek(SG, (BX + 0.28, y, 0.0), (BX + 0.46, y + 0.04, 0.0), 0.045, "s",
+                         tony=[{"t": [0.5, 1.0], "ton": "sj"}]))
+    cz += SZ.stopa(SS, "b", "bj", "bd", rodzaj="but", nosek="a", podeszwa="c")
+    return SC_.rzecz("buty", "Buty Skarabeusza", "Scarab Boots", (1668, 60, 2010, 510),
+                     {SG: _s("LeftLowerLeg", 1700, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
+                     {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl",
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def pancerz_skarabeusza():
+    return SC_.zestaw("Wojownik, Pustynia", [skarabeusz_helm(), skarabeusz_klata(), skarabeusz_rekawice(),
+                                             skarabeusz_pas(), skarabeusz_buty()])
+
+
+# ---------------------------------------------------------------------------- STRÓJ CIERNIOGONA (Zwiadowca)
+# Rząd 2: ciemnozielony kaptur z kocimi uszami (w środku PUSTY — twarz kota zostaje odsłonięta, bez narysowanej twarzy),
+# wokół niego łuk z kaktusowych kulek jak ogon skorpiona, na końcu różowo-fioletowy kwiat z fioletowym piórem;
+# miętowa kamizelka z różowymi szwami i fioletowymi naramiennikami; miętowe rękawice-łapy z fioletowym mankietem;
+# skórzany pas z fioletowym kwiatem i kaktusikiem; miętowe buty z fioletowym mankietem i kolcami. Broń: Łuk z Kaktusowych Kulek.
+PC = {"g": "35503F", "gj": "52735C", "gd": "22362A",                              # kaptur
+      "t": "86D2BC", "tj": "B5F0DE", "td": "4E9C88",                              # mięta (kamizelka, rękawice, buty)
+      "r": "F08CB4", "rj": "FFB8D4", "rd": "C25A82",                              # róż (szwy)
+      "p": "8A4CC8", "pj": "B07CEB", "pd": "5E2E96",                              # fiolet
+      "k": "8ED8B8", "kj": "C4F7E0", "kd": "4FA088",                              # kulki kaktusa
+      "m": "7A4A2A", "mj": "9A6438", "md": "553320",                              # pas
+      "s": "E8E2D0", "sd": "B8B2A0",                                              # kolce
+      "f": "F25BA0", "fj": "FF9CC8", "v": "9A5CE0", "vj": "C29CF2",              # kwiat
+      "c": "1E2A22", "u": "F0A6B4", "n": NEON_E}
+CG_ = ZestawEpik("pustynia_epik_cierniogon", "Strój Cierniogona", "zwiadowca", ARKUSZ_E, PC, NEON_E, NEON2_E, uszy="g")
+
+
+def _kwiat_plaski(S, srodek, r, ile=8, ton_a="f", ton_aj="fj", ton_b="v", ton_bj="vj", faza=12.0, szer=(0, 0, 1)):
+    """Płaski kwiat o płatkach w płaszczyźnie XY (grubość wzdłuż Z): na przemian dwa tony, dłuższe i krótsze płatki."""
+    cz = []
+    for i in range(ile):
+        a = math.radians(360.0 * i / ile + faza)
+        dx, dy = math.cos(a), math.sin(a)
+        dl = r if i % 2 == 0 else r * 0.84
+        ton, tj = (ton_a, ton_aj) if i % 2 == 0 else (ton_b, ton_bj)
+        z0 = 0.0 if i % 2 == 0 else -0.012
+        p0 = (srodek[0] + dx * r * 0.18, srodek[1] + dy * r * 0.18, srodek[2] + z0)
+        p1 = (srodek[0] + dx * dl, srodek[1] + dy * dl, srodek[2] + z0)
+        cz.append(SZ.lisc(S, p0, p1, r * 0.3, ton, szer=(-dy, dx, 0.0), grub=0.03, tony=[{"t": [0.5, 1.0], "ton": tj}]))
+    return cz
+
+
+def cierniogon_helm():
+    S = "Helm"
+    cz = SZ.kaptur(S, "g", "gj", "gd", rant="gd", szpic=0.0, kolnierz=True, wys=3.66)
+    # łuk z kaktusowych kulek wokół kaptura (ogon skorpiona): od prawego boku nad ramieniem, przez wierzch, do lewego
+    # górnego rogu; kulki maleją, między nimi cienka łodyga
+    R0, CY, CZ_ = 1.34, 3.02, -0.5
+    pts, rr, k = [], [], math.radians(-34.0)
+    r_a, r_b = 0.2, 0.095
+    while k < math.radians(128.0):
+        t = (k - math.radians(-34.0)) / math.radians(162.0)
+        r = r_a + (r_b - r_a) * t
+        pts.append((R0 * math.cos(k), CY + R0 * math.sin(k), CZ_))
+        rr.append(r)
+        k += 1.45 * (r + (r_a + (r_b - r_a) * min(1.0, t + 0.06))) / 2.0 / R0
+    for (px, py, pz), r in zip(pts, rr):
+        cz.append(kula(S, (px, py, pz), r, "k", segm=9, n=5,
+                       tony=[{"ny": [0.45, 1.0], "ton": "kj"}, {"ny": [-1.0, -0.6], "ton": "kd"}]))
+    ke = pts[-1]
+    cz += _kwiat_plaski(S, (ke[0] - 0.12, ke[1] + 0.12, ke[2] + 0.1), 0.26)
+    cz.append(kula(S, (ke[0] - 0.12, ke[1] + 0.12, ke[2] + 0.14), 0.07, "kj", segm=8, n=4))
+    cz.append(SZ.lisc(S, (ke[0] - 0.2, ke[1] + 0.2, ke[2] + 0.02), (ke[0] - 0.62, ke[1] + 0.52, ke[2] - 0.02), 0.17, "pd",
+                      szer=(0.7, 0.7, 0.0), grub=0.03, tony=[{"t": [0.45, 1.0], "ton": "pj"}]))
+    sw = [kula(SA, (ke[0] - 0.12, ke[1] + 0.12, ke[2] + 0.19), 0.045, "n", skala=(1.0, 1.0, 0.7), segm=8, n=4)]
+    return CG_.rzecz("helm", "Kaptur Cierniogona", "Thorntail Hood", (40, 500, 520, 1010),
+                     {S: _s("Head", 5000), SA: _s("Head", 60, NEON_E)}, cz + sw,
+                     {"Efekt_Iskry": (ke[0] - 0.12, ke[1] + 0.12, ke[2] + 0.3)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
+                     uszy=CG_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def cierniogon_klata():
+    S, SN = "Klata", "Naramiennik"
+    K = SZ.Kirys(S, "t", "tj", rabek="p", kolnierz="p", n=3.6)
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                           # różowe szwy: panele, boki, pazucha
+        cz.append(K.zyla(S, [(zn * 0.46, 1.84), (zn * 0.3, 1.64), (zn * 0.2, 1.34), (zn * 0.2, 1.02)], "r", s0=0.03,
+                         grub=0.022, wys=0.012))
+        cz.append(K.zyla(S, [(zn * 0.74, 1.7), (zn * 0.8, 1.4), (zn * 0.76, 1.02)], "r", s0=0.03, grub=0.022, wys=0.012))
+        cz.append(K.zyla(S, [(zn * 0.46, 1.84), (zn * 0.3, 1.64), (zn * 0.2, 1.34), (zn * 0.2, 1.02)], "r", s0=0.03,
+                         grub=0.022, wys=0.012, tyl=True))
+    cz.append(K.zyla(S, [(0.0, 1.83), (0.0, 1.02)], "r", s0=0.03, grub=0.022, wys=0.012))
+    cz.append(K.zyla(S, [(-0.78, 1.18), (-0.4, 1.17), (0.0, 1.16), (0.4, 1.17), (0.78, 1.18)], "p", s0=0.05, grub=0.03,
+                     wys=0.014))                                                  # fioletowy pasek w talii
+    cz.append(K.zyla(S, [(-0.78, 1.18), (-0.4, 1.17), (0.0, 1.16), (0.4, 1.17), (0.78, 1.18)], "p", s0=0.05, grub=0.03,
+                     wys=0.014, tyl=True))
+    for zn in (1, -1):
+        cz.append(K.guz(S, zn * 0.4, 1.58, 0.2, "tj", plaski=0.3, skala=(1.25, 0.85), segm=10, n=5, wys=0.01,
+                        tony=[{"ny": [0.45, 1.0], "ton": "tj"}]))
+    cz.append(K.guz(S, 0.0, 1.16, 0.075, "s", plaski=0.5, segm=8, n=4, wys=0.03))   # klamra paska
+    cz += SZ.naramiennik(SN, "p", "pj", rant="pd", spod="c", skala=1.04)
+    for p in ((0.86, 2.0, 0.17), (0.86, 1.99, -0.17), (1.2, 1.99, 0.0)):                # nity naramiennika
+        cz.append(kula(SN, p, 0.05, "s", skala=(1.0, 0.6, 1.0), segm=6, n=4))
+    return CG_.rzecz("klata", "Kamizelka Cierniogona", "Thorntail Vest", (583, 560, 900, 990),
+                     {S: _s("UpperTorso", 3800), SN: _s("LeftUpperArm", 1300, para="y180")}, cz, {}, {}, None,
+                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
+
+
+def cierniogon_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "t", "tj", "td", mankiet="p", mankiet_cien="pd", rozchyl=0.36, pasy=False)
+    cz.append(_pierscien(S, (RX, 0.975, 0.0), 0.32, 0.03, "pd", przechyl=0.0))
+    cz.append(kula(S, SZ.na_dloni(0.0, -0.06, -0.03), 0.3, "t", skala=(1.05, 0.85, 0.75), segm=12, n=6,
+                   tony=[{"ny": [0.45, 1.0], "ton": "tj"}]))                         # okrągła „bokserska” piąstka
+    cz.append(kula(S, (RX - 0.3, 0.86, 0.14), 0.1, "t", skala=(0.85, 1.25, 0.85), segm=8, n=5,
+                   tony=[{"ny": [0.45, 1.0], "ton": "tj"}]))                         # kciuk
+    return CG_.rzecz("rekawice", "Rękawice Cierniogona", "Thorntail Mitts", (947, 580, 1252, 985),
+                     {S: _s("LeftHand", 1800, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def cierniogon_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "m", brzeg="md")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "mj"}])]
+    q = P.przod(0.0)
+    zf = q[2]
+    cz += _kwiat_plaski(S, (0.0, P.ys, zf + 0.04), 0.2, ile=8, ton_a="v", ton_aj="vj", ton_b="p", ton_bj="pj", faza=0.0)
+    cz.append(kula(S, (0.0, P.ys, zf + 0.07), 0.07, "kj", segm=8, n=4))
+    cz.append(kula(SA, (0.0, P.ys, zf + 0.09), 0.04, "n", skala=(1.0, 1.0, 0.6), segm=8, n=4))
+    # kaktusik na wisiorku z prawego boku i mały różowy kwiatek z lewego
+    p = P.punkt(0.55, wys=0.03)
+    cz.append(loft(S, [(p[0], P.y0 + 0.02, p[2]), (p[0], P.y0 - 0.1, p[2] + 0.03)], 0.02, 0.016, "md", segm=6,
+                   bez_decymacji=True))
+    cz.append(loft(S, [(p[0], P.y0 - 0.12, p[2] + 0.04), (p[0], P.y0 - 0.34, p[2] + 0.04)], 0.075, 0.075, "k", segm=10,
+                   konce=("kopula", "kopula"), tony=[{"ny": [0.4, 1.0], "ton": "kj"}], bez_decymacji=True))
+    cz.append(loft(S, [(p[0] + 0.07, P.y0 - 0.2, p[2] + 0.04), (p[0] + 0.15, P.y0 - 0.2, p[2] + 0.04),
+                       (p[0] + 0.15, P.y0 - 0.12, p[2] + 0.04)], 0.045, 0.045, "k", segm=8, konce=("kopula", "kopula"),
+                   ile=5, bez_decymacji=True))
+    q2 = P.punkt(-0.55, wys=0.03)
+    cz += _kwiat_plaski(S, (q2[0], P.ys, q2[2] + 0.02), 0.1, ile=6, ton_a="f", ton_aj="fj", ton_b="v", ton_bj="vj")
+    return CG_.rzecz("pas", "Pas Cierniogona", "Thorntail Belt", (1402, 653, 1808, 910),
+                     {S: _s("LowerTorso", 2400), SA: _s("LowerTorso", 40, NEON_E)}, cz,
+                     {"Efekt_Iskry": (0.0, P.ys, zf + 0.2)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
+                     okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def cierniogon_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "t", "tj", "td", mankiet="p")
+    for y in (0.22, 0.34):
+        cz.append(_pierscien(SG, (BX, y, 0.0), 0.297, 0.028, "p", przechyl=0.0, tony=[{"ny": [0.5, 1.0], "ton": "pj"}]))
+    for y in (0.2, 0.31, 0.42):                                                   # kolce na zewnętrznej stronie
+        cz.append(stozek(SG, (BX + 0.28, y, 0.02), (BX + 0.44, y + 0.05, 0.02), 0.04, "s",
+                         tony=[{"t": [0.5, 1.0], "ton": "sd"}]))
+    for y in (0.27, 0.38):
+        cz.append(stozek(SG, (BX - 0.28, y, 0.02), (BX - 0.4, y + 0.04, 0.02), 0.035, "s",
+                         tony=[{"t": [0.5, 1.0], "ton": "sd"}]))
+    cz += SZ.stopa(SS, "t", "tj", "p", rodzaj="but", nosek="tj", podeszwa="p")
+    return CG_.rzecz("buty", "Buty Cierniogona", "Thorntail Boots", (1840, 610, 2226, 985),
+                     {SG: _s("LeftLowerLeg", 1700, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
+                     {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl",
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def stroj_cierniogona():
+    return CG_.zestaw("Zwiadowca, Pustynia", [cierniogon_helm(), cierniogon_klata(), cierniogon_rekawice(),
+                                              cierniogon_pas(), cierniogon_buty()])
+
+
+# ---------------------------------------------------------------------------- SZATY PIASKOWIRA (Mag)
+# Rząd 3: kapelusz z lodowo-piaskowym zawijasem na czubku (turkusowe i różowe kryształki), piaskowa szata ze złotym
+# kołnierzem i różowymi lamówkami z fioletowym kamieniem, rękawice z pyłu w kształcie wiru (poświata to efekt, nie
+# geometria), pas z różowo-złotą szarfą i fiolką, buty z mankietem i smugą piaskowego tornada. Broń: Kostur z Piaskową Planetą.
+PM = {"d": "D8B878", "dj": "EBD3A6", "dd": "A88A52",                             # piasek
+      "y": "E0A030", "yj": "FFD870", "yd": "B07818",                              # złoto
+      "p": "8A4CC8", "pj": "B07CEB", "pd": "5E2E96",                              # fiolet
+      "r": "F06AA8", "rj": "FF9CC8", "rd": "B84878",                              # róż
+      "q": "4CD8D8", "qj": "9AF4F0", "w": "E24CC4", "wj": "FF8EE6",               # kryształy
+      "m": "7A4A2A", "mj": "9A6438", "md": "553320",                              # pas
+      "z": "CFEDE6", "zj": "F2FFFB", "b": "A8763C", "bj": "C79458",               # szkło, korek
+      "c": "3A2A1E", "u": "F0A6B4", "n": NEON_E}
+MG_ = ZestawEpik("pustynia_epik_piaskowir", "Szaty Piaskowira", "mag", ARKUSZ_E, PM, NEON_E, NEON2_E, uszy="d")
+
+
+def _krysztal(S, p, r, h, ton, tj, rot=(0, 0, 0)):
+    return klejnot(S, p, r, h, ton, segm=4, rot=rot, skala=(1.0, 1.0, 0.8))
+
+
+def piaskowir_helm():
+    S = "Helm"
+    czubek = ((0.0, 3.2, 0.0, 0.93), (0.0, 3.72, -0.05, 0.7), (0.04, 4.16, -0.06, 0.5), (0.12, 4.5, -0.04, 0.36),
+              (0.34, 4.78, -0.02, 0.2), (0.62, 4.92, 0.0, 0.07))
+    cz = SZ.kapelusz(S, "d", "dj", "dd", wstega="p", rondo=1.62, czubek=czubek)
+    for y, x0, r in ((3.64, 0.02, 0.74), (4.06, 0.03, 0.56), (4.42, 0.09, 0.4)):          # zawijas jak z lodziarki
+        cz.append(_pierscien(S, (x0, y, -0.05), r, 0.06, "dj", przechyl=0.05, tony=[{"ny": [0.5, 1.0], "ton": "dj"}]))
+    for p, r, h, ton, rot in (((0.52, 3.72, 0.52), 0.07, 0.14, "q", (20, 0, -25)),
+                              ((-0.6, 3.92, 0.34), 0.07, 0.15, "w", (15, 0, 25)),
+                              ((0.3, 4.12, 0.42), 0.055, 0.11, "q", (25, 0, -15)),
+                              ((-0.15, 4.35, 0.3), 0.05, 0.1, "w", (20, 0, 10))):
+        cz.append(_krysztal(S, p, r, h, ton, ton + "j", rot))
+        cz[-1]["tony"] = [{"ton": ton + "j", "ny": [0.3, 1.0]}]
+    cz.append(kula(S, (0.0, 3.34, 0.83), 0.14, "y", skala=(1.0, 1.0, 0.35), segm=10, n=5,
+                   tony=[{"ny": [0.4, 1.0], "ton": "yj"}]))
+    cz.append(_ametyst((0.0, 3.34, 0.87), 0.09, 0.13, skala=(1.0, 1.15, 0.55)))
+    return MG_.rzecz("helm", "Kapelusz Piaskowira", "Sandwhirl Hat", (21, 1027, 492, 1477),
+                     {S: _s("Head", 5200), SA: _s("Head", 80, NEON_E)}, cz,
+                     {"Efekt_Iskry": (0.0, 3.34, 1.0)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
+                     uszy=MG_.uszy, okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
+
+
+def piaskowir_klata():
+    S, SD, SR, SRG = "Szata", "Szata_Dol", "Rekaw", "Rekaw_Gora"
+    K = SZ.Kirys(S, "d", "dj", rabek="r", kolnierz="y", n=3.2)
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                                   # złote brzegi rozcięcia
+        cz.append(K.zyla(S, [(0.28 * zn, 1.84), (0.2 * zn, 1.5), (0.16 * zn, 1.0)], "y", s0=0.06, grub=0.03))
+    cz.append(K.zyla(S, [(0.62, 1.76), (0.34, 1.5), (0.0, 1.26), (-0.3, 1.05)], "r", s0=0.05, grub=0.03, wys=0.012))
+    cz.append(K.zyla(S, [(-0.62, 1.76), (-0.34, 1.5), (-0.1, 1.3)], "rd", s0=0.04, grub=0.026, wys=0.01))
+    for zn in (1, -1):                                                                   # fałdy szaty na plecach
+        cz.append(K.zyla(S, [(zn * 0.2, 1.8), (zn * 0.3, 1.4), (zn * 0.28, 1.0)], "dd", s0=0.04, grub=0.03, tyl=True,
+                         wys=0.01))
+    cz.append(K.guz(S, 0.0, 1.72, 0.13, "y", plaski=0.4, skala=(1.0, 1.2), segm=10, n=5,
+                    tony=[{"ny": [0.4, 1.0], "ton": "yj"}]))
+    cz.append(_ametyst(K.punkt(0.0, 1.72, 0.06), 0.08, 0.115))
+    cz.append(SZ.zwoj_kaptura(S, "d", "dj"))
+    cz += SZ.dol_szaty(SD, "d", "dj", rant="r", spod="c", pas_przod="y")
+    cz += SZ.rekaw(SR, "d", "dj", rant="r", spod="c", dol=0.46)
+    cz += SZ.rekaw_gora(SRG, "d", "dj", "c")
+    return MG_.rzecz("klata", "Szata Piaskowira", "Sandwhirl Robe", (524, 1070, 931, 1482),
+                     {S: _s("UpperTorso", 3400), SA: _s("UpperTorso", 80, NEON_E), SD: _s("LowerTorso", 1000),
+                      SR: _s("LeftLowerArm", 800, para="x"), SRG: _s("LeftUpperArm", 600, para="x")}, cz,
+                     {"Efekt_Iskry": (0.0, 1.72, 0.8)}, {SA: {"neon": NEON_E, "puls": 0.5}}, "puls",
+                     zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA, przechodzi=SZATA_PRZECHODZI)
+
+
+def piaskowir_rekawice():
+    """Rękawica z pyłu: łapka z piasku i dwie wstęgi pyłu (jasna i fioletowa) skręcone wirem wokół dłoni, kilka
+    ziarenek pyłu przy brzegach. Poświata z ikony to efekt w grze."""
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "d", "dj", "dd", mankiet="p", mankiet_cien="pd", pasy=False)
+    for faza, ton, tj in ((0.0, "dj", "yj"), (math.pi, "pj", "p")):
+        pts = []
+        for i in range(37):
+            t = i / 36.0
+            k = 2.0 * math.pi * 1.7 * t + faza
+            rr = 0.345 - 0.03 * t
+            pts.append((RX + math.cos(k) * rr, 0.7 + 0.38 * t, math.sin(k) * rr))
+        cz.append(loft(S, pts, 0.04, 0.03, ton, segm=6, szer=(0, 1, 0), konce=("kopula", "kopula"), bez_decymacji=True,
+                       tony=[{"ny": [0.5, 1.0], "ton": tj}]))
+    for p, r in (((RX + 0.28, 0.9, 0.2), 0.04), ((RX - 0.3, 0.75, 0.15), 0.035), ((RX + 0.1, 1.15, 0.3), 0.04),
+                 ((RX - 0.22, 1.1, -0.2), 0.03)):
+        cz.append(kula(S, p, r, "dj", segm=6, n=4))
+    return MG_.rzecz("rekawice", "Rękawice-Wiry z Pyłu", "Dust Vortex Gloves", (974, 1113, 1348, 1477),
+                     {S: _s("LeftHand", 2200, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def piaskowir_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "m", brzeg="md")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "mj"}])]
+    p = P.punkt(0.48, wys=0.04)                                                   # węzeł szarfy i dwa końce
+    cz.append(kula(S, (p[0], 0.77, p[2] + 0.04), 0.12, "r", skala=(1.0, 0.9, 0.75), segm=10, n=5,
+                   tony=[{"ny": [0.4, 1.0], "ton": "rj"}]))
+    for dx, dl in ((-0.06, 0.38), (0.1, 0.3)):
+        cz.append(loft(S, [(p[0] + dx * 0.4, 0.72, p[2] + 0.05), (p[0] + dx, 0.6, p[2] + 0.07),
+                           (p[0] + dx * 1.3, 0.77 - dl - 0.1, p[2] + 0.06)], [0.06, 0.075, 0.085], 0.02, "r",
+                      n=3.0, segm=10, szer=(1, 0, 0), kopula=0.3, ile=6,
+                      tony=[{"ny": [0.4, 1.0], "ton": "rj"}, {"t": [0.86, 1.0], "ton": "y"}]))
+    q = P.punkt(-0.4, wys=0.04)                                                   # fiolka z różowym eliksirem
+    x, zq = q[0], q[2] + 0.1
+    cz.append(_sznurek(S, [(x, 0.74, q[2] + 0.02), (x, 0.66, zq)], "md", r=0.016))
+    cz.append(loft(S, [(x, 0.64, zq), (x, 0.58, zq)], 0.045, 0.045, "b", segm=10, konce=("plaski", "kopula"),
+                   tony=[{"ny": [0.4, 1.0], "ton": "bj"}]))
+    cz.append(loft(S, [(x, 0.59, zq), (x, 0.52, zq)], 0.05, 0.05, "z", segm=10, konce=("plaski", "plaski")))
+    cz.append(kula(S, (x, 0.43, zq), 0.125, "z", segm=12, n=6, tony=[{"ny": [0.4, 1.0], "ton": "zj"}]))
+    cz.append(kula(SA, (x, 0.43, zq), 0.1, "n", segm=10, n=5))
+    return MG_.rzecz("pas", "Szarfa Piaskowira", "Sandwhirl Sash", (1412, 1102, 1766, 1434),
+                     {S: _s("LowerTorso", 2000), SA: _s("LowerTorso", 100, NEON_E)}, cz,
+                     {"Efekt_Iskry": (x, 0.43, zq + 0.15)}, {SA: {"neon": NEON_E, "puls": 0.7}}, "puls",
+                     okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def piaskowir_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "d", "dj", "dd", mankiet="p")
+    for faza, ton, tj in ((0.0, "dj", "yj"), (math.pi, "pj", "p")):                # wir pyłu wokół kostki
+        pts = []
+        for i in range(31):
+            t = i / 30.0
+            k = 2.0 * math.pi * 1.6 * t + faza
+            pts.append((BX + math.cos(k) * 0.318, 0.19 + 0.3 * t, math.sin(k) * 0.318))
+        cz.append(loft(SG, pts, 0.036, 0.028, ton, segm=6, szer=(0, 1, 0), konce=("kopula", "kopula"),
+                       bez_decymacji=True, tony=[{"ny": [0.5, 1.0], "ton": tj}]))
+    cz.append(stozek(SG, (BX, 0.36, -0.28), (BX + 0.06, 0.12, -0.72), 0.12, "dj", srodek=(BX + 0.14, 0.28, -0.52),
+                     tony=[{"t": [0.6, 1.0], "ton": "d"}]))                         # smuga tornada za piętą
+    cz += SZ.stopa(SS, "d", "dj", "dd", rodzaj="but", nosek="dj")
+    return MG_.rzecz("buty", "Buty Tornada", "Sandwhirl Boots", (1840, 1113, 2247, 1509),
+                     {SG: _s("LeftLowerLeg", 1600, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz,
+                     {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl",
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def szaty_piaskowira():
+    return MG_.zestaw("Mag, Pustynia", [piaskowir_helm(), piaskowir_klata(), piaskowir_rekawice(), piaskowir_pas(),
+                                        piaskowir_buty()])
+
+
+EPIKI = {"pustynia_epik_skarabeusz": pancerz_skarabeusza, "pustynia_epik_cierniogon": stroj_cierniogona,
+         "pustynia_epik_piaskowir": szaty_piaskowira}

@@ -74,5 +74,18 @@
  "pustynia_legenda_faraon": {
   "pustynia_legenda_faraon": 2080,
   "Swiec_Slonce": 1296
+ },
+ "pustynia_epik_skarabeusz": {
+  "pustynia_epik_skarabeusz": 3788,
+  "Swiec_Ametyst": 16
+ },
+ "pustynia_epik_cierniogon": {
+  "pustynia_epik_cierniogon": 5452,
+  "Swiec_Ametyst": 160,
+  "Cieciwa": 144
+ },
+ "pustynia_epik_piaskowir": {
+  "pustynia_epik_piaskowir": 2538,
+  "Swiec_Ametyst": 8
  }
 }

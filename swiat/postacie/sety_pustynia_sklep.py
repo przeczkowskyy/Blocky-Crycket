@@ -41,12 +41,15 @@ if REPO not in sys.path:
 
 KRAINA, NR_STOPNIA, PULA = "pustynia", 4, "Pustynia, Lv 31-40"
 ZESTAWY = ("pustynia_legenda_klepsydra", "pustynia_legenda_sfinks", "pustynia_legenda_faraon")   # legendy (17.12)
+ZESTAWY += ("pustynia_epik_skarabeusz", "pustynia_epik_cierniogon", "pustynia_epik_piaskowir")     # epiki Lv 38 (18.12)
 # prefiks id zestawu → (rzadkość katalogu, mnożnik liczb zbroi, poziom) — D-299: 31 / 33 / 35 / 38 / 40
 RZADKOSC = {"pustynia_legenda": ("legendary", 1.0, 40), "pustynia_epik": ("epic", 0.9, 38)}
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
 SETY_EN = {"pustynia_legenda_klepsydra": "Hourglass Warden", "pustynia_legenda_sfinks": "Sphinx Gaze",
            "pustynia_legenda_faraon": "Cat Pharaoh"}
+SETY_EN.update({"pustynia_epik_skarabeusz": "Scarab Plate", "pustynia_epik_cierniogon": "Thorntail Garb",
+                "pustynia_epik_piaskowir": "Sandwhirl Robes"})
 # LICZBY ROBOCZE zbroi legendy Lv 40: legenda Dżungli (Lv 30) + przyrost Bagno → Dżungla (zbroje_gladkie_sklep.json)
 # (klasa, slot) → (baza, krok, cena)
 LICZBY_ZBROI = {
@@ -75,9 +78,20 @@ BRONIE = {
     "pustynia_legenda_faraon": ("Berło Kociego Faraona", "Cat Pharaoh Scepter", 40, 5800,
                                 {"bron": 65, "Intelligence": 10}, {"bron": 5, "Intelligence": 1}),
 }
+# epiki Pustyni (Lv 38): liczby legendy × 0,9 (zaokrąglone od połowy w górę), kroki jak u legend — robocze
+BRONIE.update({
+    "pustynia_epik_skarabeusz": ("Piaskowy Korbacz", "Sand Flail", 38, 4500, {"bron": 59, "Strength": 8},
+                                 {"bron": 5, "Strength": 1}),
+    "pustynia_epik_cierniogon": ("Łuk z Kaktusowych Kulek", "Cactus Bead Bow", 38, 4400, {"bron": 59, "Luck": 8},
+                                 {"bron": 5, "Luck": 1}),
+    "pustynia_epik_piaskowir": ("Kostur z Piaskową Planetą", "Sand Planet Staff", 38, 5200,
+                                {"bron": 59, "Intelligence": 9}, {"bron": 5, "Intelligence": 1}),
+})
 # tarcza setu: klucz w tarcze_wdrozenie.json → (nazwa EN, zestaw, poziom, cena, baza, krok) — Bagno 20 / Dżungla 30 → 40
 TARCZE = {"zegar_sloneczny": ("Sundial Shield", "pustynia_legenda_klepsydra", 40, 4300,
                               {"Constitution": 11, "tarcza": 0.1}, {"Constitution": 1, "tarcza": 0.01})}
+TARCZE["zwiniety_skarabeusz"] = ("Curled Scarab Shield", "pustynia_epik_skarabeusz", 38, 3900,
+                                 {"Constitution": 10, "tarcza": 0.09}, {"Constitution": 1, "tarcza": 0.01})
 REJESTR = os.path.join(TU, "sety_pustynia_ikony.json")
 IKONY_ZBROI = os.path.join(REPO, "assets", "processed", "ZbrojeIkony")
 IKONY_BRONI = os.path.join(REPO, "assets", "processed", "BronieEfektyIkony")

@@ -1239,5 +1239,254 @@
   "efekty": "aura,puls,krytyk",
   "kolor_efektu": "FFD54A",
   "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_legenda_faraon_plansza.jpg"
+ },
+ "pustynia_epik_skarabeusz": {
+  "nazwa": "Piaskowy Korbacz (Pancerz Skarabeusza, epik Pustyni)",
+  "klasa": "wojownik",
+  "rzadkosc": "epic",
+  "rodzaj": "mlot",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_skarabeusz.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_skarabeusz_efekty.json",
+  "siatki": {
+   "pustynia_epik_skarabeusz": 3788,
+   "Swiec_Ametyst": 16
+  },
+  "trojkaty": {
+   "czesc_stala": 3804,
+   "krazace": 0,
+   "razem": 3804
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -15.4,
+    -75.36,
+    86.14
+   ],
+   "pochylenie": [
+    10.0,
+    10.0,
+    -30.0,
+    -45.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.3,
+    "bryla": "Was P1 (Head)",
+    "klatka": 17,
+    "ziemia": 0.539,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.3,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 17
+   },
+   "idle_miecz": {
+    "odstep": 0.132,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.247,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.132,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.184,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 7,
+    "ziemia": 0.68,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.184,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 7
+   }
+  },
+  "efekty": "puls,smuga",
+  "kolor_efektu": "C27BFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_skarabeusz_plansza.jpg"
+ },
+ "pustynia_epik_cierniogon": {
+  "nazwa": "Łuk z Kaktusowych Kulek (Strój Cierniogona, epik Pustyni)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "epic",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_cierniogon.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_cierniogon_efekty.json",
+  "siatki": {
+   "pustynia_epik_cierniogon": 5452,
+   "Swiec_Ametyst": 160,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 5756,
+   "krazace": 0,
+   "razem": 5756
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    -75.0,
+    -90.0,
+    90.0
+   ],
+   "pochylenie": [
+    0.0,
+    0.0,
+    -30.0,
+    15.0
+   ]
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.013,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.7868,
+     -0.3921
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.8011,
+     -0.3921
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     -0.0072,
+     -0.3921
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.124,
+    "bryla": "Glowa (Head)",
+    "klatka": 38,
+    "ziemia": 1.156,
+    "klatka_ziemi": 30,
+    "czysto": true,
+    "orbita_odstep": 0.124,
+    "orbita_bryla": "Glowa (Head)",
+    "orbita_klatka": 38
+   },
+   "chod_luk": {
+    "odstep": 0.106,
+    "bryla": "Glowa (Head)",
+    "klatka": 6,
+    "ziemia": 1.121,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.106,
+    "orbita_bryla": "Glowa (Head)",
+    "orbita_klatka": 6
+   },
+   "atak_luk": {
+    "odstep": 0.117,
+    "bryla": "Glowa (Head)",
+    "klatka": 28,
+    "ziemia": 1.142,
+    "klatka_ziemi": 29,
+    "czysto": true,
+    "orbita_odstep": 0.117,
+    "orbita_bryla": "Glowa (Head)",
+    "orbita_klatka": 28
+   }
+  },
+  "efekty": "puls,smuga",
+  "kolor_efektu": "C27BFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_cierniogon_plansza.jpg"
+ },
+ "pustynia_epik_piaskowir": {
+  "nazwa": "Kostur z Piaskową Planetą (Szaty Piaskowira, epik Pustyni)",
+  "klasa": "mag",
+  "rzadkosc": "epic",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_piaskowir.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_piaskowir_efekty.json",
+  "siatki": {
+   "pustynia_epik_piaskowir": 2538,
+   "Swiec_Ametyst": 8
+  },
+  "trojkaty": {
+   "czesc_stala": 2546,
+   "krazace": 0,
+   "razem": 2546
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.181,
+    "bryla": "Kepka (Head)",
+    "klatka": 2,
+    "ziemia": 0.163,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.181,
+    "orbita_bryla": "Kepka (Head)",
+    "orbita_klatka": 2
+   },
+   "chod": {
+    "odstep": 0.151,
+    "bryla": "Kepka (Head)",
+    "klatka": 15,
+    "ziemia": 0.111,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.151,
+    "orbita_bryla": "Kepka (Head)",
+    "orbita_klatka": 15
+   },
+   "atak": {
+    "odstep": 0.181,
+    "bryla": "Kepka (Head)",
+    "klatka": 0,
+    "ziemia": 0.163,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.181,
+    "orbita_bryla": "Kepka (Head)",
+    "orbita_klatka": 0
+   }
+  },
+  "efekty": "puls,aura",
+  "kolor_efektu": "C27BFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_epik_piaskowir_plansza.jpg"
  }
 }

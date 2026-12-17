@@ -38,6 +38,15 @@ IKONY = {
 
 PIASEK = "FFC94A"
 
+# --- epickie (Lv 38, D-299): arkusz pustynia_epickie.jpg, prawa kolumna (korbacz, łuk, kostur)
+ARKUSZ_E = os.path.join("..", "przedmioty_pustynia", "pustynia_epickie.jpg")
+ARKUSZ_E_ABS = os.path.join(REPO, "assets", "refs", "przedmioty_pustynia", "pustynia_epickie.jpg")
+IKONY_E = {
+    "pustynia_epik_skarabeusz": (ARKUSZ_E, (2020, 70, 2340, 500), 1.6),     # rząd 1: korbacz — kula z piasku na łańcuchu
+    "pustynia_epik_cierniogon": (ARKUSZ_E, (2260, 500, 2700, 1040), 1.6),   # rząd 2: łuk z kaktusowych kulek
+    "pustynia_epik_piaskowir": (ARKUSZ_E, (2285, 1030, 2740, 1515), 1.6),   # rząd 3: kostur z piaskową planetą
+}
+
 
 # =========================================================================== WOJOWNIK (Pustynia): Strażnik Klepsydry
 def mlot_klepsydry():
@@ -342,13 +351,23 @@ POCHYLENIE = {"pustynia_legenda_klepsydra": (-10.0, 20.0, 0.0, 0.0),   # chód +
 
 
 def zarejestruj():
+    g = globals()
+    bron, naz, kl, rod, poch = (dict(BRONIE), dict(NAZWY), dict(KLASY), dict(RODZAJE), dict(POCHYLENIE))
     L.IKONY.update(IKONY)
-    L.BRONIE.update(BRONIE)
-    L.NAZWY.update(NAZWY)
-    L.KLASY.update(KLASY)
-    L.AKTORZY.update({i: dict(L._AK[k]) for i, k in KLASY.items()})
-    L.RODZAJE_BRONI.update(RODZAJE)
-    L.POCHYLENIE.update(POCHYLENIE)
+    L.IKONY.update(IKONY_E)
+    bron.update(g.get("BRONIE_E", {}))
+    naz.update(g.get("NAZWY_E", {}))
+    kl.update(g.get("KLASY_E", {}))
+    rod.update(g.get("RODZAJE_E", {}))
+    poch.update(g.get("POCHYLENIE_E", {}))
+    L.BRONIE.update(bron)
+    L.NAZWY.update(naz)
+    L.KLASY.update(kl)
+    L.AKTORZY.update({i: dict(L._AK[k]) for i, k in kl.items()})
+    L.RODZAJE_BRONI.update(rod)
+    L.POCHYLENIE.update(poch)
+    if "alfa_ikony_e" in g:
+        L.alfa_ikony = g["alfa_ikony_e"]
 
 
 # =========================================================================== TARCZE (bronie_gladkie_tarcze.py)
@@ -407,15 +426,22 @@ def zegar_sloneczny():
 
 def zarejestruj_tarcze():
     TT.IKONY.update(T_IKONY)
+    TT.IKONY.update(globals().get("T_IKONY_E", {}))
     TT.NAZWY_PL.update(T_NAZWY)
+    TT.NAZWY_PL.update(globals().get("T_NAZWY_E", {}))
     TT.ZESTAWY.update(T_ZESTAWY)
+    TT.ZESTAWY.update(globals().get("T_ZESTAWY_E", {}))
     TT.ODCHYLKI.update(T_ODCHYLKI)
-    for s in T_IKONY:
+    TT.ODCHYLKI.update(globals().get("T_ODCHYLKI_E", {}))
+    for s in list(T_IKONY) + list(globals().get("T_IKONY_E", {})):
         TT.MIECZE[s] = None                  # młot to osobny moduł; kontrola tarczy liczy ciało kota i ziemię
         TT.POCHYLENIE[TT.idt(s)] = TT.POCHYLENIE_DOM
     if "zegar_sloneczny" not in TT.Z_EFEKTAMI:
         TT.Z_EFEKTAMI = tuple(TT.Z_EFEKTAMI) + ("zegar_sloneczny",)
         TT.LEGENDY = tuple(TT.LEGENDY) + ("zegar_sloneczny",)
+    for s in globals().get("T_IKONY_E", {}):
+        if s not in TT.Z_EFEKTAMI:
+            TT.Z_EFEKTAMI = tuple(TT.Z_EFEKTAMI) + (s,)
 
 
 # =========================================================================== plansza zbiorcza setu (zbroja + broń + tarcza)
@@ -424,13 +450,19 @@ SETY = {"pustynia_legenda_klepsydra": ("Strażnik Klepsydry", "Wojownik", (0, 30
         "pustynia_legenda_faraon": ("Insygnia Kociego Faraona", "Mag", (0, 1046, 2752, 1510), None)}
 
 
+SETY_E = {"pustynia_epik_skarabeusz": ("Pancerz Skarabeusza", "Wojownik", (0, 30, 2752, 500), "zwiniety_skarabeusz"),
+          "pustynia_epik_cierniogon": ("Strój Cierniogona", "Zwiadowca", (0, 500, 2752, 1030), None),
+          "pustynia_epik_piaskowir": ("Szaty Piaskowira", "Mag", (0, 1042, 2752, 1530), None)}
+
+
 def plansza_setu(id_):
     """Plansza zbiorcza setu do raportu: rząd ikon z arkusza, kot w zbroi (przód, tył, atak, elf), broń (model, kot
     w spoczynku i w ataku) i tarcza — z renderów ostatniej budowy (zbroje_gladkie.py wszystko, ten moduł wszystko
     i tarcze wszystko). Wynik: wynik/zbroje_gladkie/_zbiorcza_<id>.jpg."""
     import tempfile
     from PIL import Image, ImageDraw, ImageFont
-    nazwa, klasa, pole, tarcza = SETY[id_]
+    epik = id_ in SETY_E
+    nazwa, klasa, pole, tarcza = (SETY_E if epik else SETY)[id_]
     tmp = tempfile.gettempdir()
     rz, rb, rt = (os.path.join(tmp, k) for k in ("zbroje_gladkie_rendery", "gladkie_legendy_rendery",
                                                    "gladkie_tarcze_rendery"))
@@ -440,13 +472,13 @@ def plansza_setu(id_):
     except OSError:
         f_t = f_p = ImageFont.load_default()
     W, K = 2200, 420
-    ark = Image.open(ARKUSZ_ABS).convert("RGB").crop(pole)
+    ark = Image.open(ARKUSZ_E_ABS if epik else ARKUSZ_ABS).convert("RGB").crop(pole)
     ark.thumbnail((W - 40, 420), Image.LANCZOS)
     H = 80 + ark.height + 20 + 2 * (K + 46) + 20
     im = Image.new("RGB", (W, H), (244, 241, 234))
     d = ImageDraw.Draw(im)
-    d.text((20, 18), "%s — legenda Pustyni (%s): ikony z arkusza Pawła i modele 3D (propozycja, jeszcze nie w grze)"
-           % (nazwa, klasa), font=f_t, fill=(30, 30, 40))
+    d.text((20, 18), "%s — %s Pustyni (%s): ikony z arkusza Pawła i modele 3D (propozycja, jeszcze nie w grze)"
+           % (nazwa, "epik" if epik else "legenda", klasa), font=f_t, fill=(30, 30, 40))
     im.paste(ark, ((W - ark.width) // 2, 80))
     y = 80 + ark.height + 20
     r1 = [(os.path.join(rz, "%s_kot_czlowiek_idle_przod.jpg" % id_), "zbroja: przód"),
@@ -477,6 +509,441 @@ def plansza_setu(id_):
     return wyj
 
 
+
+# =========================================================================== SETY EPICKIE (Lv 38, D-299)
+# Arkusz pustynia_epickie.jpg (seed 4404), prawa kolumna: Piaskowy Korbacz (Pancerz Skarabeusza), Łuk z Kaktusowych
+# Kulek (Strój Cierniogona), Kostur z Piaskową Planetą (Szaty Piaskowira) i tarcza Zwinięty Skarabeusz. Efekt epicki
+# jak w Lesie: tylko mały fioletowy ametyst (Swiec_Ametyst, sam puls), bez orbit.
+from swiat.postacie import bronie_gladkie_las_epickie as LE  # noqa: E402
+
+NEON_E = LE.NEON
+SW_E = LE.SW
+_romb = LE._romb
+
+
+def _kulka(nazwa, c, r, ton, tony=None, skala=(1.0, 1.0, 1.0), segm=14, n=9, siatka=None, **kw):
+    d = {"typ": "obrot", "nazwa": nazwa, "profil": L.kula_prof(_r(r), n), "srodek": [_r(v) for v in c], "segm": segm,
+         "skala": tuple(skala), "ton": ton, "tony": tony or [], "bez_decymacji": True}
+    if siatka:
+        d["siatka"] = siatka
+    d.update(kw)
+    return d
+
+
+def _petla(nazwa, pts, r, ton, tony=None, segm=6):
+    """Zamknięta pętla (ogniwo, obręcz) z rurki o promieniu r."""
+    return BB.rurka(nazwa, pts, r, ton, tony, konce=("otwarty", "otwarty"), segm=segm, bez_decymacji=True)
+
+
+def _kwiat(nazwa, K, R, nrm, rozm, ton_p, ton_pj, ton_s, ile=5):
+    """Kwiatek na kuli (środek K, promień R): pierścień kulek-płatków w płaszczyźnie stycznej do kierunku nrm."""
+    import numpy as np
+    n = np.array(nrm, float)
+    n /= np.linalg.norm(n)
+    u = np.cross(n, [0.0, 1.0, 0.0])
+    if np.linalg.norm(u) < 1e-3:
+        u = np.array([1.0, 0.0, 0.0])
+    u /= np.linalg.norm(u)
+    v = np.cross(n, u)
+    p0 = np.array(K, float) + n * R * 0.985
+    wyn = []
+    for i in range(ile):
+        a = 2.0 * math.pi * i / ile
+        c = p0 + (math.cos(a) * u + math.sin(a) * v) * rozm
+        wyn.append(_kulka("%s płatek %d" % (nazwa, i), c, rozm * 0.62, ton_p, [{"ton": ton_pj, "ny": [0.35, 1.0]}],
+                          segm=7, n=4))
+    wyn.append(_kulka(nazwa + " środek", p0 + n * rozm * 0.18, rozm * 0.42, ton_s, segm=7, n=4))
+    return wyn
+
+
+# ---------------------------------------------------------------------------- WOJOWNIK: Piaskowy Korbacz
+KORBACZ_K = (-1.2, 0.42, 0.0)           # środek piaskowej kuli
+KORBACZ_R = 0.44
+
+
+def korbacz():
+    """Piaskowy Korbacz: fioletowa rękojeść z ciemną spiralą i stalowymi nasadkami, stalowy łańcuch (osiem ogniw
+    na łuku nad rękojeścią, ogniwa na przemian bokiem i przodem) i kula z piasku z kwiatkami (pomarańczowe, turkusowe;
+    z obu stron) na końcu — kula na zewnątrz łapy (−X), jak na ikonie. Dwa małe ametysty w owijce rękojeści świecą
+    (Swiec_Ametyst). Chwyt w połowie rękojeści."""
+    import numpy as np
+    wyn = []
+    K, R = KORBACZ_K, KORBACZ_R
+    wyn.append({"typ": "loft", "nazwa": "rekojesc", "punkty": [[0.0, -0.4, 0.0], [0.0, 0.02, 0.0], [0.0, 0.44, 0.0]],
+                "a": 0.08, "b": 0.08, "n": 2.0, "segm": 14, "szer": (1, 0, 0), "konce": ["plaski", "plaski"],
+                "ton": "owijka", "tony": [{"ton": "owijka_jasna", "kat": [150, 215]}], "bez_decymacji": True})
+    pts = []
+    ile, zw = 40, 2.6
+    for i in range(ile + 1):
+        t = i / float(ile)
+        k = 2.0 * math.pi * zw * t
+        pts.append([math.cos(k) * 0.083, -0.36 + 0.76 * t, math.sin(k) * 0.083])
+    wyn.append(BB.rurka("spirala", pts, 0.012, "owijka_ciemna", konce=("kopula", "kopula"), segm=4, bez_decymacji=True))
+    st = [{"ton": "stal_jasna", "seg": [2, 3.5]}, {"ton": "stal_ciemna", "seg": [0, 1.2]}]
+    wyn.append({"typ": "obrot", "nazwa": "glowica", "profil": [[0.0, -0.08], [0.1, -0.07], [0.12, 0.0], [0.1, 0.07],
+                                                                   [0.0, 0.08]], "srodek": [0.0, -0.44, 0.0],
+                "segm": 14, "ton": "stal", "tony": st, "bez_decymacji": True})
+    wyn.append({"typ": "obrot", "nazwa": "nasadka", "profil": [[0.0, -0.08], [0.115, -0.07], [0.125, 0.0],
+                                                                  [0.105, 0.07], [0.0, 0.085]],
+                "srodek": [0.0, 0.5, 0.0], "segm": 16, "ton": "stal", "tony": st, "bez_decymacji": True})
+    wyn.append(_kulka("kolnierz", [0.0, 0.43, 0.0], 0.1, "stal", skala=(1.0, 0.32, 1.0), segm=14, n=6))
+    # łańcuch: łuk Beziera od nasadki nad rękojeścią do uszka na kuli
+    A, C, B = np.array([0.0, 0.62]), np.array([-0.2, 1.5]), np.array([K[0], K[1] + R + 0.05])
+    nl = 9
+    for i in range(nl):
+        t = (i + 0.5) / nl
+        pt = (1 - t) ** 2 * A + 2 * t * (1 - t) * C + t ** 2 * B
+        tg = 2 * (1 - t) * (C - A) + 2 * t * (B - C)
+        tg /= np.linalg.norm(tg)
+        nr = np.array([-tg[1], tg[0]])
+        if i % 2 == 0:
+            e1, e2 = np.array([tg[0], tg[1], 0.0]), np.array([0.0, 0.0, 1.0])
+        else:
+            e1, e2 = np.array([tg[0], tg[1], 0.0]), np.array([nr[0], nr[1], 0.0])
+        c3 = np.array([pt[0], pt[1], 0.0])
+        ring = [list(c3 + e1 * 0.115 * math.cos(2 * math.pi * j / 14.0) + e2 * 0.062 * math.sin(2 * math.pi * j / 14.0))
+                for j in range(15)]
+        wyn.append(_petla("ogniwo %d" % i, ring, 0.026, "stal", [{"ton": "stal_jasna", "ny": [0.5, 1.0]}], segm=5))
+    wyn.append(_petla("uszko", [[K[0] + 0.07 * math.cos(2 * math.pi * j / 18.0), K[1] + R + 0.02 + 0.07 * math.sin(2 * math.pi * j / 18.0), 0.0]
+                                for j in range(19)], 0.03, "stal_ciemna"))
+    # kula z piasku
+    wyn.append({"typ": "obrot", "nazwa": "kula piasku", "profil": BB.kula(R, 12), "srodek": list(K), "segm": 20,
+                "ton": "piasek", "tony": [{"ton": "piasek_j", "ny": [0.5, 1.0]}, {"ton": "piasek_c", "ny": [-1.0, -0.55]}],
+                "bez_decymacji": True})
+    for n_, (nrm, rz, p, pj, s_) in enumerate((((-0.3, 0.35, 0.88), 0.085, "kwiat_p", "kwiat_pj", "kwiat_s"),
+                                               ((0.38, -0.38, 0.84), 0.075, "kwiat_t", "kwiat_tj", "kwiat_s"),
+                                               ((0.78, 0.52, 0.35), 0.06, "kwiat_p", "kwiat_pj", "kwiat_s"),
+                                               ((-0.85, -0.2, 0.45), 0.05, "kwiat_t", "kwiat_tj", "kwiat_s"),
+                                               ((0.3, 0.3, -0.9), 0.085, "kwiat_p", "kwiat_pj", "kwiat_s"),
+                                               ((-0.4, -0.4, -0.82), 0.075, "kwiat_t", "kwiat_tj", "kwiat_s"))):
+        wyn += _kwiat("kwiat %d" % n_, K, R, nrm, rz, p, pj, s_)
+    # ametysty w owijce (świecą)
+    sw = [_romb("ametyst %+d" % zn, [0.0, 0.28, zn * 0.085], 0.05, 0.085, "neon", 0.55, SW_E) for zn in (1, -1)]
+    wyn += sw
+    paleta = {"owijka": "8A4CC8", "owijka_jasna": "B07CEB", "owijka_ciemna": "4B2A78", "stal": "9AA2AC",
+              "stal_jasna": "D0D6DE", "stal_ciemna": "6A727C", "piasek": "E0B878", "piasek_j": "F2D79E",
+              "piasek_c": "B48A50", "kwiat_p": "F28A2E", "kwiat_pj": "FFB45A", "kwiat_t": "3EC8C0",
+              "kwiat_tj": "7EEDE4", "kwiat_s": "FFD65A", "neon": NEON_E}
+    id_ = "pustynia_epik_skarabeusz"
+    opis = {"id": id_, "klucz": id_, "paleta": paleta, "budzet": 3800, "czesci": wyn, "zaczep": "RightGripAttachment",
+            "skala_px": 1.0,
+            "ujecia": [{"nazwa": "przod", "obrot": (0, 0, 20), "kamera": (-0.45, 0.2, 1.0)},
+                       {"nazwa": "bok", "obrot": (0, 75, 20), "kamera": (0.0, 0.2, 1.0)},
+                       {"nazwa": "trzy_czwarte", "obrot": (-20, -35, 15), "kamera": (-0.3, 0.1, 1.0)}]}
+    opis["siatki"] = {id_: {"budzet": 3800}, SW_E: {"budzet": 150, "neon": NEON_E}}
+    opis["efekty"] = LE._ef(
+        id_, "Piaskowy Korbacz", "Pancerz Skarabeusza", "wojownik", "puls,smuga",
+        {"Efekt_Orbita": L.zaczep(K, (0, 0, 0), "środek piaskowej kuli"),
+         "Efekt_Iskry": L.zaczep([0.0, 0.28, 0.1], (0, 0, 0), "ametyst w owijce rękojeści"),
+         "Efekt_Smuga0": L.zaczep([K[0] - R, K[1], 0.0], (0, 0, 0), "zewnętrzny brzeg kuli"),
+         "Efekt_Smuga1": L.zaczep([K[0] + R, K[1], 0.0], (0, 0, 0), "wewnętrzny brzeg kuli")},
+        {SW_E: {"neon": NEON_E, "puls": 0.6}}, 0.55)
+    return opis
+
+
+# ---------------------------------------------------------------------------- ZWIADOWCA: Łuk z Kaktusowych Kulek
+PUNKTY_LUK_E = {"cieciwa_x": 322, "y0": 105, "y1": 660, "y_chwytu": 380.0, "owijka": (330, 432),
+                "kulki": ((145, 26), (180, 30), (232, 36), (290, 42), (465, 42), (528, 40), (585, 32), (626, 24)),
+                "kwiaty": (105, 660)}
+
+
+def alfa_ikony_e(id_, rgb):
+    """Sylwetka bez fioletowej poświaty (cięciwa łuku, pętle wokół planety kostura); Wojownik: jak legendy."""
+    if id_ not in ("pustynia_epik_cierniogon", "pustynia_epik_piaskowir"):
+        return _STARA_ALFA_E(id_, rgb)
+    import cv2
+    import numpy as np
+    H, S, V = L._vs(rgb)
+    niebg = ~((V > 0.82) & (S < 0.25))
+    poswiata = (H > 250) & (H < 320) & (V > 0.62) & (S < 0.55)
+    m = (niebg & ~poswiata).astype(np.uint8)
+    k = 5 if id_ == "pustynia_epik_cierniogon" else 9
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    return L._najw(m.astype(bool))
+
+
+_STARA_ALFA_E = L.alfa_ikony
+
+
+def luk_cierniogona():
+    """Łuk z Kaktusowych Kulek: łęczysko z ikony (środek maski wiersz po wierszu, szablon BB.luk) pod kulkami
+    kaktusa (osiem zielonych kulek, jak na ikonie: najgrubsze przy majdanie), fioletowa owijka majdanu z ciemną
+    spiralą, na obu końcach różowo-fioletowy kwiat (osiem płatków, w płaszczyźnie łuku) z turkusową kulką;
+    środki kwiatów świecą (Swiec_Ametyst), fioletowa cięciwa jako osobny obiekt (w grze dwa odcinki).
+    Chwyt na majdanie."""
+    import cv2
+    import numpy as np
+    P = PUNKTY_LUK_E
+    id_ = "pustynia_epik_cierniogon"
+
+    def maska(im):
+        a = (im[..., 3] > 128).astype(np.uint8)
+        a = cv2.morphologyEx(a, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))).astype(bool)
+        rgb = im[..., :3].astype(int)
+        mint = (rgb[..., 1] > rgb[..., 0] + 25)
+        wiersze = np.zeros(a.shape, bool)
+        wiersze[168:620] = True
+        return a & (wiersze | mint) & (np.arange(a.shape[1])[None, :] > P["cieciwa_x"] + 10)
+
+    def cieciwa(im, m):
+        return float(P["cieciwa_x"]), float(P["y0"]), float(P["y1"])
+
+    ctx = {}
+
+    def ozdoby(c):
+        S, sc, pr = c["S"], c["sciezka"], c["promien"]
+        Ys = np.array([q[1] for q in sc])
+        zs = np.array([q[0] for q in sc])
+        o = np.argsort(Ys)
+        wyn = []
+        for n, (y, rpx) in enumerate(P["kulki"]):
+            Y = S.y(y)
+            z = float(np.interp(Y, Ys[o], zs[o]))
+            r = S.d(rpx) * 1.02
+            wyn.append(_kulka("kulka %d" % n, [0.0, Y, z], r, "kaktus",
+                              [{"ton": "kaktus_j", "ny": [0.45, 1.0]}, {"ton": "kaktus_c", "ny": [-1.0, -0.6]}],
+                              segm=16, n=9))
+        # kwiaty na końcach (płatki w płaszczyźnie łuku YZ, grubość wzdłuż X); środki świecą
+        swiec = []
+        zc = S.x(P["cieciwa_x"])
+        for k, yk in enumerate(P["kwiaty"]):
+            Y = S.y(yk)
+            sg = 1.0 if k == 0 else -1.0
+            for i in range(8):
+                a = math.radians(45.0 * i + 12.0 + (0 if k == 0 else 20))
+                dz, dy = math.cos(a), math.sin(a)
+                dl = 0.2 if i % 2 == 0 else 0.17
+                ton = "kwiat" if i % 2 == 0 else "kwiat_f"
+                x0 = 0.0 if i % 2 == 0 else -0.012
+                p0 = [x0, Y + dy * 0.035, zc + dz * 0.035]
+                sr = [x0, Y + dy * dl * 0.55, zc + dz * dl * 0.55]
+                p1 = [x0, Y + dy * dl, zc + dz * dl]
+                wyn.append({"typ": "loft", "nazwa": "platek %d.%d" % (k, i),
+                            "punkty": [[_r(v) for v in q] for q in (p0, sr, p1)], "a": 0.02,
+                            "b": [0.03, 0.062, 0.012], "n": 2.2, "segm": 8,
+                            "szer": (1, 0, 0), "konce": ["kopula", "szpic"],
+                            "kopula": 0.4, "ton": ton, "tony": [{"ton": ton + "_j", "t": [0.5, 1.0]}],
+                            "bez_decymacji": True})
+            wyn.append(_kulka("srodek kwiatu %d" % k, [0.0, Y, zc], 0.062, "kaktus_j", segm=12, n=6))
+            swiec.append(_kulka("oczko %d" % k, [0.0, Y, zc], 0.04, "neon", skala=(1.5, 1.0, 1.0), segm=10, n=6))
+        ctx["gora"] = [0.0, S.y(P["kwiaty"][0]), zc]
+        return wyn + L.swiec(swiec, SW_E)
+    paleta = {"leczysko": "6F5A8A", "lesk": "A88AC8", "cien": "4B3A66", "kaktus": "8ED8B8", "kaktus_j": "C4F7E0",
+              "kaktus_c": "4FA088", "owijka": "8A4CC8", "owijka_ciemna": "4B2A78", "kwiat": "F25BA0",
+              "kwiat_j": "FF9CC8", "kwiat_f": "9A5CE0", "kwiat_f_j": "C29CF2", "cieciwa": "A25CF0", "neon": NEON_E}
+    opis = BB.luk(id_, id_, 2.0, maska, cieciwa, y_chwytu=P["y_chwytu"], konce=(None, None), ozdoby=ozdoby,
+                  paleta=paleta, budzet=3600, grubosc=0.55, rmin=0.04,
+                  tony=lambda c: [{"ton": "lesk", "kat": [60, 100]}],
+                  owijka={"od": P["owijka"][0], "do": P["owijka"][1], "ton": "owijka", "pas": "owijka_ciemna", "n": 6,
+                          "grubosc": 0.014}, cieciwa_r=0.013)
+    opis["siatki"] = {id_: {"budzet": 3600}, SW_E: {"budzet": 200, "neon": NEON_E}}
+    opis["efekty"] = LE._ef(
+        id_, "Łuk z Kaktusowych Kulek", "Strój Cierniogona", "zwiadowca", "puls,smuga",
+        {"Efekt_Orbita": L.zaczep(ctx["gora"], (0, 0, 0), "kwiat na górnym końcu (świeci)"),
+         "Efekt_Iskry": L.zaczep(ctx["gora"], (0, 0, 0), "oczko kwiatu"),
+         "Efekt_Smuga0": L.zaczep((0.0, 0.0, -0.05), (0, 0, 0), "początek smugi strzału: cięciwa w majdanie"),
+         "Efekt_Smuga1": L.zaczep((0.0, 0.0, 0.45), (0, 0, 0), "koniec smugi: przed łukiem (kierunek strzału +Z)")},
+        {SW_E: {"neon": NEON_E, "puls": 0.6}}, 0.5)
+    return L.cieciwa_osobno(opis, id_)
+
+
+# ---------------------------------------------------------------------------- MAG: Kostur z Piaskową Planetą
+PLANETA = (0.0, 1.42, 0.0)
+PLANETA_R = 0.39
+
+
+def kostur_piaskowira():
+    """Kostur z Piaskową Planetą: proste drzewce z drewna z jasną wstęgą pod miseczką, na dole złota obrączka i fioletowy
+    kryształ-szpic (świeci — Swiec_Ametyst), na górze miseczka z kępą różowych, turkusowych i fioletowych kryształów
+    i kula z piasku z pierścieniem jak planeta (dwa kryształki na pierścieniu i na kuli). Chwyt w ok. 37% długości od
+    dołu (na drzewcu przy stopie kota), oś w +Y."""
+    wyn = []
+    wyn.append({"typ": "loft", "nazwa": "drzewce", "punkty": [[0.0, -0.42, 0.0], [0.0, 0.2, 0.0], [0.0, 0.8, 0.0]],
+                "a": [0.066, 0.07, 0.074], "b": [0.066, 0.07, 0.074], "n": 2.0, "segm": 14, "szer": (1, 0, 0),
+                "konce": ["plaski", "plaski"], "ton": "drewno",
+                "tony": [{"ton": "drewno_jasne", "kat": [150, 215]}, {"ton": "drewno_ciemne", "kat": [330, 30]}],
+                "bez_decymacji": True})
+    for k, (y, dy) in enumerate(((-0.2, 0.16), (0.1, 0.2), (0.48, 0.14))):       # żyłki drewna: ciemne zygzaki
+        pts = [[0.074 * math.cos(math.radians(100 + 18 * j)), y + dy * j / 4.0, 0.074 * math.sin(math.radians(100 + 18 * j))
+                + (0.0 if j % 2 == 0 else 0.0)] for j in range(5)]
+        pts = [[0.072 * math.cos(math.radians(80 + (14 if j % 2 else -6))), y + dy * j / 4.0,
+                0.072 * math.sin(math.radians(80 + (14 if j % 2 else -6)))] for j in range(5)]
+        wyn.append(BB.rurka("zylka %d" % k, pts, 0.008, "drewno_ciemne", konce=("kopula", "kopula"), segm=4,
+                            bez_decymacji=True))
+    zl = [{"ton": "zloto_jasne", "seg": [2, 3.5]}, {"ton": "zloto_ciemne", "seg": [0, 1.2]}]
+    wyn.append({"typ": "obrot", "nazwa": "obraczka", "profil": [[0.0, -0.06], [0.105, -0.06], [0.115, 0.0],
+                                                                  [0.105, 0.06], [0.0, 0.06]], "srodek": [0.0, -0.42, 0.0],
+                "segm": 16, "ton": "zloto", "tony": zl, "bez_decymacji": True})
+    wyn.append(_romb("szpic", [0.0, -0.69, 0.0], 0.11, 0.27, "neon", 1.0, SW_E))
+    # miseczka na szczycie (rozchylona, z jasną wstęgą) i kępa kryształów
+    wyn.append({"typ": "obrot", "nazwa": "miseczka",
+                "profil": [[0.0, 0.0], [0.07, 0.0], [0.085, 0.06], [0.12, 0.13], [0.2, 0.22], [0.215, 0.255],
+                           [0.19, 0.265], [0.0, 0.2]], "srodek": [0.0, 0.76, 0.0], "segm": 18, "ton": "drewno_j",
+                "tony": [{"ton": "drewno", "seg": [0, 2]}, {"ton": "zloto", "seg": [5, 7]}], "bez_decymacji": True})
+    pts = []
+    for i in range(41):
+        t = i / 40.0
+        k = 2.0 * math.pi * 1.3 * t
+        r = 0.082 + 0.1 * t
+        pts.append([math.cos(k) * r * 1.04, 0.79 + 0.14 * t, math.sin(k) * r * 1.04])
+    wyn.append(BB.rurka("wstega", pts, 0.025, "wstega", konce=("kopula", "kopula"), segm=5, bez_decymacji=True))
+    for n, (x, y, z, tilt, r, h, ton) in enumerate(((0.0, 1.14, 0.0, 0, 0.1, 0.36, "kr_rozowy"),
+                                                    (-0.17, 1.08, 0.04, 30, 0.085, 0.3, "kr_turkus"),
+                                                    (0.17, 1.08, 0.04, -30, 0.085, 0.3, "kr_fiolet"),
+                                                    (0.0, 1.06, 0.17, 0, 0.075, 0.26, "kr_turkus"),
+                                                    (0.06, 1.06, -0.16, 0, 0.075, 0.26, "kr_rozowy"))):
+        wyn.append({"typ": "obrot", "nazwa": "krysztal %d" % n, "profil": [[0.0, -h], [r, -h * 0.3], [r, h * 0.3], [0.0, h]],
+                    "srodek": [x, y, z], "rot": (0, 0, tilt), "segm": 6, "ton": ton,
+                    "tony": [{"ton": ton + "_j", "ny": [0.3, 1.0]}], "bez_decymacji": True})
+    # planeta z piasku z pierścieniem
+    cx, cy, cz = PLANETA
+    wyn.append(_kulka("planeta", PLANETA, PLANETA_R, "piasek",
+                      [{"ton": "piasek_j", "ny": [0.45, 1.0]}, {"ton": "piasek_c", "ny": [-1.0, -0.5]}], segm=22, n=12))
+    t_, f_ = math.radians(18.0), math.radians(24.0)
+    e1 = (math.cos(t_), math.sin(t_), 0.0)
+    e2 = (-math.sin(t_) * math.sin(f_), math.cos(t_) * math.sin(f_), math.cos(f_))
+    Rr = 0.6
+    pk = lambda a, rr=Rr: [cx + rr * (math.cos(a) * e1[0] + math.sin(a) * e2[0]),           # noqa: E731
+                           cy + rr * (math.cos(a) * e1[1] + math.sin(a) * e2[1]),
+                           cz + rr * (math.cos(a) * e1[2] + math.sin(a) * e2[2])]
+    wyn.append(_petla("pierscien", [pk(2.0 * math.pi * j / 40.0) for j in range(41)], 0.05, "pierscien",
+                      [{"ton": "pierscien_j", "ny": [0.5, 1.0]}], segm=8))
+    for n, (a, ton, h) in enumerate(((0.35, "kr_turkus", 0.15), (math.pi + 0.5, "kr_rozowy", 0.15))):
+        q = pk(a, Rr)
+        wyn.append({"typ": "obrot", "nazwa": "krysztalek pierscienia %d" % n,
+                    "profil": [[0.0, -h], [0.045, -h * 0.3], [0.045, h * 0.3], [0.0, h]], "srodek": q,
+                    "rot": (0, 0, -25 if n == 0 else 25), "segm": 6, "ton": ton, "tony": [{"ton": ton + "_j", "ny": [0.3, 1.0]}],
+                    "bez_decymacji": True})
+    for n, (x, y, tilt, ton) in enumerate(((0.16, cy + PLANETA_R - 0.01, -22, "kr_rozowy"), (-0.14, cy + PLANETA_R - 0.03, 24, "kr_turkus"))):
+        wyn.append({"typ": "obrot", "nazwa": "krysztalek planety %d" % n,
+                    "profil": [[0.0, -0.13], [0.04, -0.04], [0.04, 0.04], [0.0, 0.13]], "srodek": [x, y + 0.07, 0.0],
+                    "rot": (0, 0, tilt), "segm": 6, "ton": ton, "tony": [{"ton": ton + "_j", "ny": [0.3, 1.0]}],
+                    "bez_decymacji": True})
+    paleta = {"drewno": "8A5E3A", "drewno_jasne": "B07F52", "drewno_ciemne": "5E3E24", "drewno_j": "C9A15E",
+              "wstega": "E8CF94", "zloto": "E0A030", "zloto_jasne": "FFD870", "zloto_ciemne": "B07818",
+              "piasek": "E8D3A8", "piasek_j": "F7EBCC", "piasek_c": "C2A576", "pierscien": "D9B878",
+              "pierscien_j": "F0D79A", "kr_rozowy": "E24CC4", "kr_rozowy_j": "FF8EE6", "kr_turkus": "4CD8D8",
+              "kr_turkus_j": "9AF4F0", "kr_fiolet": "9A5CE0", "kr_fiolet_j": "C29CF2", "neon": NEON_E}
+    id_ = "pustynia_epik_piaskowir"
+    opis = {"id": id_, "klucz": id_, "paleta": paleta, "budzet": 3800, "czesci": wyn, "zaczep": "RightGripAttachment",
+            "skala_px": 1.0,
+            "ujecia": [{"nazwa": "przod", "obrot": (0, 0, 0), "kamera": (0.0, 0.2, 1.0)},
+                       {"nazwa": "bok", "obrot": (0, 80, 0), "kamera": (0.0, 0.2, 1.0)},
+                       {"nazwa": "trzy_czwarte", "obrot": (-15, -40, 0), "kamera": (0.0, 0.2, 1.0)}]}
+    opis["siatki"] = {id_: {"budzet": 3800}, SW_E: {"budzet": 150, "neon": NEON_E}}
+    opis["efekty"] = LE._ef(
+        id_, "Kostur z Piaskową Planetą", "Szaty Piaskowira", "mag", "puls,aura",
+        {"Efekt_Orbita": L.zaczep(PLANETA, (0, 0, 0), "środek piaskowej planety"),
+         "Efekt_Iskry": L.zaczep(PLANETA, (0, 0, 0), "iskry wokół planety (aura)"),
+         "Efekt_Smuga0": L.zaczep([0.0, 0.9, 0.0], (0, 0, 0), "dół smugi (zapas)"),
+         "Efekt_Smuga1": L.zaczep([0.0, 1.9, 0.0], (0, 0, 0), "góra smugi (zapas)")},
+        {SW_E: {"neon": NEON_E, "puls": 0.6}}, 0.55)
+    return opis
+
+
+# ---------------------------------------------------------------------------- tarcza: Zwinięty Skarabeusz
+T_IKONY_E = {"zwiniety_skarabeusz": ((2385, 65, 2705, 485), 1.6, False, ARKUSZ_E_ABS)}
+T_NAZWY_E = {"zwiniety_skarabeusz": "Zwinięty Skarabeusz (epik, Pancerz Skarabeusza, Pustynia)"}
+T_ZESTAWY_E = {"zwiniety_skarabeusz": ("Pancerz Skarabeusza", "pustynia", "epicka")}
+T_ODCHYLKI_E = {"zwiniety_skarabeusz": "kwiatu i kropek na pancerzu brak; tarcza o skali 0,8 ikony (nogi i czułki mieszczą się w obrysie)"}
+FT = 0.8                          # skala tarczy względem ikony: nogi i czułki w obrysie okrągłej tarczy
+
+
+@TT.tarcza("zwiniety_skarabeusz")
+def zwiniety_skarabeusz():
+    """Zwinięty Skarabeusz: wypukły pancerz z miedzi (elipsoida z rowkiem elytr pośrodku, przedplecze jako uniesiona
+    płyta), ciemna głowa z dwiema zakrzywionymi żuwaczkami, trzy pary nóg (przednie podniesione) i fioletowy okrągły
+    ametyst w miedzianej obwódce na prawej elitrze (Swiec_Ametyst — świeci). Skala 0,8 ikony: nogi mieszczą się
+    w okręgu tarczy."""
+    a = FT
+
+    def zs(x, y):                                     # wysokość pancerza nad tylną płaszczyzną w punkcie (x, y)
+        u = (x / (0.5 * a * 0.9)) ** 2 + ((y + 0.05 * a) / (0.5 * a * 1.12)) ** 2
+        return 0.17 * a + 0.17 * a * math.sqrt(max(0.0, 1.0 - min(u, 1.0)))
+    cz = [kula_t("korpus", (0.0, -0.05 * a, 0.17 * a), 0.5 * a, "miedz", skala=(0.9, 0.34, 1.12), segm=30, n=14,
+                 tony=[{"ton": "miedz_j", "ny": [0.5, 1.0]}, {"ton": "miedz_c", "ny": [-1.0, -0.4]}])]
+    cz.append(kula_t("przedplecze", (0.0, 0.36 * a, zs(0.0, 0.36 * a) - 0.03 * a), 0.3 * a, "miedz_j",
+                     skala=(1.25, 0.3, 0.62), segm=22, n=10, tony=[{"ton": "miedz", "ny": [-1.0, 0.1]}]))
+    # rowek elytr
+    cz.append(rura("rowek", [(0.0, y * a, zs(0.0, y * a) + 0.004) for y in (0.2, 0.0, -0.2, -0.4, -0.52)], 0.011 * a * 1.4,
+                   "miedz_c", konce=("kopula", "kopula"), segm=5))
+    cz.append(rura("linia przedplecza", [(x * a, 0.22 * a, zs(x * a, 0.22 * a) + 0.004) for x in (-0.3, -0.15, 0.0, 0.15, 0.3)],
+                   0.011 * a * 1.2, "miedz_c", konce=("kopula", "kopula"), segm=5))
+    # głowa i żuwaczki
+    cz.append(kula_t("glowa", (0.0, 0.53 * a, 0.14 * a), 0.2 * a, "glowa", skala=(1.35, 0.75, 0.85), segm=18, n=9,
+                     tony=[{"ton": "glowa_j", "ny": [0.5, 1.0]}]))
+    for zn in (1, -1):
+        r = rura("zuwaczka %+d" % zn, [(zn * 0.1 * a, 0.62 * a, 0.2 * a), (zn * 0.2 * a, 0.7 * a, 0.19 * a),
+                                       (zn * 0.15 * a, 0.77 * a, 0.17 * a)], 1.0, "glowa",
+                 [{"ton": "glowa_j", "ny": [0.4, 1.0]}], konce=("kopula", "szpic"), segm=8)
+        r.update({"a": [0.052 * a, 0.045 * a, 0.012 * a], "b": [0.052 * a, 0.045 * a, 0.012 * a]})
+        cz.append(r)
+    # nogi: przednie podniesione, środkowe i tylne
+    nogi = (((0.4, 0.3, 0.14), (0.58, 0.42, 0.12), (0.7, 0.5, 0.1), (0.66, 0.62, 0.1)),
+            ((0.42, 0.02, 0.12), (0.6, 0.08, 0.1), (0.7, -0.07, 0.08)),
+            ((0.38, -0.34, 0.12), (0.56, -0.42, 0.1), (0.62, -0.62, 0.08), (0.52, -0.76, 0.08)))
+    for k, pts in enumerate(nogi):
+        for zn in (1, -1):
+            r = rura("noga %d%+d" % (k, zn), [(zn * x * a, y * a, z * a) for x, y, z in pts], 1.0, "noga",
+                     [{"ton": "miedz_j", "ny": [0.4, 1.0]}], konce=("kopula", "szpic"), segm=8)
+            n_ = len(pts)
+            rr = [0.062 * a * (1.0 - 0.55 * i / (n_ - 1.0)) for i in range(n_)]
+            r.update({"a": rr, "b": rr})
+            cz.append(r)
+    # ametyst na prawej elitrze w miedzianej obwódce
+    gx, gy = 0.17 * a, -0.1 * a
+    gz = zs(gx, gy)
+    cz.append(kula_t("oprawa", (gx, gy, gz - 0.005), 0.115 * a, "miedz_c", skala=(1.0, 0.42, 1.0), segm=18, n=8))
+    cz.append(TT.torus("obwodka", (gx, gy), 0.11 * a, 0.014, 0.018, "miedz_j", z=gz + 0.012, n=32, segm=6))
+    sw = [kula_t("ametyst", (gx, gy, gz + 0.012), 0.085 * a, "neon", skala=(1.0, 0.5, 1.0), segm=16, n=8)]
+    cz += L.swiec(sw, SW_E)
+    cz += TT.mocowanie()
+    paleta = {"miedz": "C47A32", "miedz_j": "E5A456", "miedz_c": "8E5220", "glowa": "6B4423", "glowa_j": "8E6638",
+              "noga": "A5642A", "neon": NEON_E, "pas": "5A3F28", "pas_ciemny": "3E2A1A"}
+    siatki = {TT.idt("zwiniety_skarabeusz"): {"budzet": 3200}, SW_E: {"budzet": 150, "neon": NEON_E}}
+    ef = L.efekty_wzor(
+        TT.idt("zwiniety_skarabeusz"), "Zwinięty Skarabeusz", "Pancerz Skarabeusza", "wojownik", NEON_E, "EBD2FF", "puls",
+        {"Efekt_Orbita": L.zaczep(P(gx, gy, gz + 0.05), (0, 0, 0), "ametyst na elitrze; rozbłysk przy bloku"),
+         "Efekt_Iskry": L.zaczep(P(gx, gy, gz + 0.05), (0, 0, 0), "iskry z ametystu (aura)"),
+         "Efekt_Smuga0": L.zaczep(P(0.0, -0.6 * a, 0.2), (0, 0, 0), "dół tarczy (zapas)"),
+         "Efekt_Smuga1": L.zaczep(P(0.0, 0.6 * a, 0.2), (0, 0, 0), "góra tarczy (zapas)")},
+        {SW_E: {"neon": NEON_E, "puls": 0.6}}, 0.5)
+    ef["rzadkosc"] = "epic"
+    ef["rodzaj"] = "tarcza"
+    return TT.opis_tarczy("zwiniety_skarabeusz", paleta, cz, 3200, siatki, efekty=ef)
+
+
+BRONIE_E = {"pustynia_epik_skarabeusz": korbacz, "pustynia_epik_cierniogon": luk_cierniogona,
+            "pustynia_epik_piaskowir": kostur_piaskowira}
+NAZWY_E = {"pustynia_epik_skarabeusz": "Piaskowy Korbacz (Pancerz Skarabeusza, epik Pustyni)",
+           "pustynia_epik_cierniogon": "Łuk z Kaktusowych Kulek (Strój Cierniogona, epik Pustyni)",
+           "pustynia_epik_piaskowir": "Kostur z Piaskową Planetą (Szaty Piaskowira, epik Pustyni)"}
+KLASY_E = {"pustynia_epik_skarabeusz": "wojownik", "pustynia_epik_cierniogon": "zwiadowca", "pustynia_epik_piaskowir": "mag"}
+RODZAJE_E = {"pustynia_epik_skarabeusz": "mlot", "pustynia_epik_cierniogon": "luk", "pustynia_epik_piaskowir": "kostur"}
+# własne pochylenie w łapie (szukaj_pochylenia 17.12): korbacz chód +0,30, idle +0,14, atak +0,18, ziemia +0,26;
+# łuk idle +0,125, chód +0,108, atak +0,118
+POCHYLENIE_E = {"pustynia_epik_skarabeusz": (10.0, 10.0, -30.0, -45.0),
+                "pustynia_epik_cierniogon": (0.0, 0.0, -30.0, 15.0)}
+
+
+def _rzadkosc_epik():
+    """legendy_wdrozenie.json wpisuje „legendary” każdej broni tego katalogu — dla epików poprawia na „epic”."""
+    import json
+    sc = os.path.join(L.WYNIK, "legendy_wdrozenie.json")
+    if not os.path.isfile(sc):
+        return
+    with open(sc, encoding="utf-8") as f:
+        d = json.load(f)
+    zm = False
+    for i in BRONIE_E:
+        if i in d and d[i].get("rzadkosc") != "epic":
+            d[i]["rzadkosc"] = "epic"
+            zm = True
+    if zm:
+        with open(sc, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
     argv = sys.argv[1:]
     if argv and argv[0] == "zestaw":                       # zestaw <id>: plansza zbiorcza setu
@@ -491,4 +958,6 @@ if __name__ == "__main__":
     zarejestruj()
     if "--tylko" not in argv:
         argv += ["--tylko", ",".join(BRONIE)]
-    sys.exit(L.main(argv))
+    rc = L.main(argv)
+    _rzadkosc_epik()
+    sys.exit(rc)
