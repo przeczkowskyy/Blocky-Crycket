@@ -260,7 +260,19 @@ LAD_TOR = (372, 926, 1176, 62)
 
 def drzewo_ladowania():
     gui = wezel("LoadingScreen", "ScreenGui", (0, 0, SW, SH))
-    gui["dz"].append(obraz("Background", TLO_LADOWANIA, (0, 0, SW, SH), manifest=True, crop=True, z=1, pelny=True))
+    tlo = obraz("Background", TLO_LADOWANIA, (0, 0, SW, SH), manifest=True, crop=True, z=1, pelny=True)
+    # Karol 17.12 (zadanie: grafiki w niskiej rozdzielczości): Roblox zmniejsza każdy obraz do 1024 px, więc tło
+    # 2752×1536 jest pocięte na 6 kafli (3×2, KeyArtKoty_K1..K6, każdy ≤1024 px). Kafle leżą na starym tle, prawie
+    # przezroczyste; klient (ekran_ladowania_klient.luau) dopasowuje ramkę jak ScaleType Crop i pokazuje je, gdy
+    # wszystkie się wczytają — do tego czasu widać stare tło w 1024 px.
+    kafle = wezel("Kafle", "Frame", (0, 0, SW, SH), kotwica=(0.5, 0.5), z=1)
+    for r in range(2):
+        for c in range(3):
+            kafle["dz"].append(obraz("K%d" % (r * 3 + c + 1), "%s_K%d" % (TLO_LADOWANIA, r * 3 + c + 1),
+                                     (c * SW / 3, r * SH / 2, SW / 3 + 1, SH / 2 + 1), z=1,
+                                     props={"ImageTransparency": 0.99}))
+    tlo["dz"].append(kafle)
+    gui["dz"].append(tlo)
     # logo w miejscu „GAME LOGO HERE” z makiety: CATCRAFTIA + „FORGE • UPGRADE • FIGHT” (Paweł 10.12: „tak, upload logo”)
     lw_, lh_ = 768, 768 * 317 / 1024
     gui["dz"].append(obraz("Logo", "LogoCatcraftia", (SW / 2 - lw_ / 2, 18, lw_, lh_), manifest=True, z=3,

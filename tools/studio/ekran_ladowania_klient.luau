@@ -34,6 +34,39 @@ local TIPS = {
 local gui = RF:WaitForChild("LoadingScreen"):Clone()
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
+-- Karol 17.12 (zadanie: grafiki w niskiej rozdzielczości): ostre tło z 6 kafli (oryginał 2752×1536; Roblox tnie
+-- każdy obraz do 1024 px). Ramka kafli pokrywa ekran jak ScaleType Crop; kafle pokazują się dopiero, gdy wczytają
+-- się wszystkie — do tego czasu widać stare tło 1024 px pod spodem.
+local tlo = gui:FindFirstChild("Background")
+local kafle = tlo and tlo:FindFirstChild("Kafle")
+if kafle then
+	local function okryj()
+		local s = tlo.AbsoluteSize
+		if s.X <= 0 or s.Y <= 0 then return end
+		local k = math.max(s.X / 2752, s.Y / 1536)
+		kafle.Size = UDim2.fromOffset(math.ceil(2752 * k), math.ceil(1536 * k))
+	end
+	okryj()
+	tlo:GetPropertyChangedSignal("AbsoluteSize"):Connect(okryj)
+	task.spawn(function()
+		local t0 = os.clock()
+		while kafle.Parent and os.clock() - t0 < 20 do
+			local gotowe = true
+			for _, d in kafle:GetChildren() do
+				if d:IsA("ImageLabel") and not d.IsLoaded then gotowe = false break end
+			end
+			if gotowe then
+				for _, d in kafle:GetChildren() do
+					if d:IsA("ImageLabel") then TS:Create(d, TweenInfo.new(0.25), { ImageTransparency = 0 }):Play() end
+				end
+				gui:SetAttribute("KafleMs", math.floor((os.clock() - t0) * 1000))
+				return
+			end
+			task.wait(0.05)
+		end
+	end)
+end
+
 local bar = gui.ProgressBar
 local track = bar.Track
 local fill = track.Fill
@@ -102,14 +135,31 @@ end)
 setProgress(0)
 -- najpierw tło i części ekranu; domyślny ekran Robloxa znika dopiero potem (inaczej przez chwilę widać miasto z
 -- samymi napisami — test Play 10.12)
-pcall(function() CP:PreloadAsync({ gui }) end)
+-- (Karol 17.12) bez kafli ostrego tła: dociągają się w tle i nie opóźniają zejścia domyślnego ekranu
+local czesci = {}
+for _, d in gui:GetDescendants() do
+	if (d:IsA("ImageLabel") or d:IsA("ImageButton")) and not (kafle and d:IsDescendantOf(kafle)) then
+		table.insert(czesci, d)
+	end
+end
+pcall(function() CP:PreloadAsync(czesci) end)
 RF:RemoveDefaultLoadingScreen()
+-- kafle zaraz po ekranie, przed zasobami gry (próba 17.12: w kolejce za ok. 1000 zasobami wczytały się po 8 s z 9)
+local kafleWczytane = kafle == nil
+if kafle then
+	task.spawn(function()
+		pcall(function() CP:PreloadAsync(kafle:GetChildren()) end)
+		kafleWczytane = true
+	end)
+end
 
 -- === Prawdziwe ładowanie (w tle) ===
 local real = 0
 local tStart = os.clock()
 task.spawn(function()
 	if not game:IsLoaded() then game.Loaded:Wait() end
+	local tk = os.clock()
+	while not kafleWczytane and os.clock() - tk < 3 do task.wait(0.05) end -- (Karol 17.12) najpierw ostre tło
 	local assets = {}
 	for _, d in RS:GetDescendants() do
 		if Z_TRESCIA[d.ClassName] then table.insert(assets, d) end

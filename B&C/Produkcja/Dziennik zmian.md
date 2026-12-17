@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 16:45 · Claude Code u Karola (ostre tło ekranu ładowania)
+- **Na zlecenie Karola** („nasze zdjęcia, grafiki, ekrany wczytywania mają bardzo niską rozdzielczość… potraktujmy je upscalerem w Higgsfield może”). Werdykt agenta: zgoda z poprawką — upscaler nic nie da, bo Roblox przy wgraniu zmniejsza każdy obraz do 1024 px (sprawdzone na `KeyArtKoty`: 2752×1536 → 1024×571).
+- **Pomiar na iPhonie 14:** okna i HUD mają grafiki w wystarczającej rozdzielczości; wyraźnie rozmyte było tylko tło ekranu ładowania (rozciągnięte ok. 2,2×). Rozciągnięte są jeszcze środkowe kawałki ramek, ale tak mają działać.
+- **Zmiana:** oryginał tła pocięty na 6 kafli 3×2 (po 917–918×768, wgrane, Roblox trzyma je w pełnym rozmiarze), bez kredytów Higgsfield. Kafle leżą na starym tle i pokazują się, gdy wczytają się wszystkie; wczytywane są zaraz po samym ekranie, przed zasobami gry.
+- **Sprawdzone w Play** (iPhone 14 i pełne okno 2554 px): kadr taki sam jak przed zmianą, kafle gotowe po 4–7 s z ok. 9 s ładowania w Studio, 0 nowych błędów; plansza przed/po w raporcie w panelu.
+- Pliki: `tools/wybor_candy_gui.py` (`drzewo_ladowania`), `tools/studio/ekran_ladowania_klient.luau`, `tools/studio/build_loading_screen.luau`, `assets/processed/EkranLadowania/KeyArtKoty_K1..K6.jpg`, `assets/manifest.json`; notatki [[Ekran ładowania]], [[Zadania]].
+
 ## 2026-12-17 17:40 · Claude Code u Pawła (jajko Pustyni i pięć petów w Studio)
 - **Na zlecenie Pawła** („jeśli nie wdrożone, wrzućmy jajo Pustyni oraz jego pety”), agent w tle.
 - **Pety:** klipy dla Cactuskin, Fennec Pup, Camel Calf (psoty: kichnięcie kwiatem, kopanie dołka, plucie kwiatkiem) i Sun Scarab (popis: toczy słońce i wyrzuca je nad głowę); Little Sphinx z dawnymi klipami. Motywy efektów `slonce` i `sfinks` w `EfektyPetow.luau` (złote iskry, krąg wschodu, słup światła, bez kolczastych gwiazdek). Rigi i dane w `swiat/pety_proba`, skrypty wgrane do Studio.
