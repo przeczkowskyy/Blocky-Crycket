@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 22:15 · Claude Code u Karola (Paweł na wakacjach: Pustynia i okna Pawła — start, D-299)
+- **Na zlecenie Karola** (czat): „Teraz Paweł jest na wakacjach. Prosił, żeby dokończyć jego część”. Karol wybrał zakres „Pustynia + zaległe okna Pawła”.
+- **D-299 (zdecydował: Karol 2026-12-17):** przedmioty Pustyni w kuźni mają poziomy 31–40 — odpowiedź (a) na pytanie 238.
+- **Pytanie 246:** Karol wybrał wariant (a) — napisy w oknach na telefonie powiększa agent Karola, w plikach Pawła z opisem.
+- **Pytanie 244 (styl potworów Pustyni):** Karol „najpierw chcę zobaczyć” — dostał planszę piątki i filmy walk (`swiat/pustynia_potwory/podglad/runda_3.jpg`, `walka_straznik.mp4`, `walki_cztery.mp4`, `porazki.mp4`); do odpowiedzi Pustynia zostaje zamknięta dla graczy.
+- **Ruszyły dwie prace w tle:** Pustynia grywalna za zamkniętą bramą (warstwa gry, balans, jajko, teleport) oraz przegląd i poprawki zaległych okien Pawła. Wyniki trafią tu osobnymi wpisami.
+- Pliki: [[Rejestr decyzji]] (D-299), [[Pytania otwarte]] (238, 244, 246), [[Zadania]].
+
 ## 2026-12-17 19:00 · Claude Code u Karola (poradnik bez strzałek, kursor petów, bez GOAL, karta i walka)
 - **Na zlecenie Karola** (czat, 6 zrzutów z gry): „Wywal tą strzałkę. Wystarczy żółty wykrzyknik”; „temu slimowi po prostu żółtą migającą obwódkę zamiast takiej strzałki”; „Tutorial przy zwierzakach dalej zbugowany. Po prostu pokaż, jak się zakłada, i tyle. W oknie UI petów ruch muszką”; „Wywal zupełnie te GOALE”; „Strzałeczki rozwinięcia statów powinny być dużo mniejsze i lepiej dopasowane”; „Popraw dużo bardziej czcionkę opisów”.
 - **Poradnik** (`swiat/poradnik`: `dane.py`, `zrodla/DanePoradnika.luau`, `zrodla/KlientPoradnika.client.luau`, testy, README): nad celem sam żółty „!” (pulsuje, nad królem nic); krok slime'a — migająca żółta obwódka na lokalnym widoku slime'a; krok petów bez plansz i bez przenoszenia — strzałka OPEN PETS, w oknie petów kursor dwa razy przeciąga peta na wolny slot („DRAG A PET HERE”), koniec po pokazie albo po założeniu peta. Nowa grafika kursora `assets/processed/Poradnik/KursorPoradnika.png` (wgrana, `assets/manifest.json`). Testy 22/22, cały poradnik w Play 19/19.

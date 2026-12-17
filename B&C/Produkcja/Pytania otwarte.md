@@ -2560,6 +2560,8 @@ Rozstrzyga: D-291
 Gra: bc
 
 Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]. Zdanie agenta (D-114): (a), bo kuźnia, premie setów i ceny liczą się dziś od tych poziomów, a w Dżungli przedmioty też są poniżej potworów (21–30 przy 26–45). Unique mają Lv 30 — przy (a) legenda Pustyni (Lv 40) ma wyższy poziom niż Unique; do sprawdzenia przy D-280. Zmienię zdanie, jeśli kalkulator pokaże, że gracz na 55 z przedmiotami Lv 40 nie wygrywa w Cactus Canyon.
+**Odpowiedź:** Karol (czat z agentem, 2026-12-17 wieczór): „31–40” — wariant (a).
+Rozstrzyga: D-299
 
 ## 239. Paweł: biżuteria Pustyni — własne 11 sztuk?
 - Dziś 33 sztuki są wspólne dla krain, a kraina zmienia tylko liczby (D-281).
@@ -2615,6 +2617,8 @@ Gra: bc
 
 Szczegóły: nowe potwory Lasu w walce: `swiat/las_potwory_candy/podglad/walka_play_slime.jpg`, `walka_play_straznik.jpg` (Grove Guardian w świetle areny wyszedł prawie czarny); plansze Bagna i Dżungli: `swiat/bagno_potwory_candy/podglad/przed_po.jpg`, `swiat/dzungla_potwory_candy/podglad/przed_po.jpg`. Zdanie agenta (D-114): najtańszy test to zrzut obok siebie — stary Strażnik Gaju i nowy Strażnik Klepsydry w tej samej walce; jeśli wyglądają jak z jednej gry, wystarczy (a). Zmienię zdanie, jeśli gracze albo testerzy wskażą nowe potwory jako ładniejsze.
 
+**Dopisek 2026-12-17 wieczór:** Karol (czat z agentem): „Najpierw chcę zobaczyć” — dostał planszę piątki (`swiat/pustynia_potwory/podglad/runda_3.jpg`) i filmy walk; do jego odpowiedzi agent robi tylko części Pustyni niezależne od wyglądu, a kraina zostaje zamknięta dla graczy.
+
 ## 245. Karol, Paweł: pierwsza umiejętność klasy za darmo — zostawić?
 - Od 17.12 każdy gracz ma od startu SKILL SLOT I i pierwszą umiejętność klasy (POWER SLASH / DIVE STRIKE / FIREBALL) w slocie 1; wcześniej kosztowały 15 + 20 Diamentów i poradnik ich nie kupował.
 - (a) zostaje tak; (b) poradnik kupuje slot i umiejętność za dar Diamentów (gracz uczy się drzewka); (c) jak przed zmianą.
@@ -2633,6 +2637,8 @@ Gra: bc
 Szczegóły: pomiar agenta Karola 17.12 w Studio (Device Simulator, próba ze znacznikiem, bez zapisu gracza), zrzuty i liczby w raporcie panelu „UI na telefonie: pasek przycisków i miganie okien”. Przyczyna: okna są projektowane na ekran 1920 × 1080 i na telefonie zmniejszane w całości (współczynnik ok. 0,31), więc napis 20 px z makiety ma ok. 6 px. Tego samego dnia agent poprawił miganie okien przy otwieraniu i zmniejszył kolumnę przycisków HUD na telefonie (Karol: „UI na telefonie jest słabe lekko… wiele komponentów miga… bloki zakładek… za duże”). Zdanie agenta (D-114): (b), jeśli Paweł zrobi to w najbliższych dniach — to jego okna i jego redesign, a przeróbka trzech okien to kilka godzin; inaczej (a), bo większość graczy Roblox gra na telefonie i nieczytelny sklep kosztuje zakupy. Zmienię zdanie, jeśli na prawdziwym telefonie Karola napisy okażą się czytelne (symulator Studio bywa mniejszy niż prawdziwe urządzenie).
 
 **Dopisek agenta 17.12 wieczór:** Karol zlecił „Popraw dużo bardziej czcionkę opisów — większe i lepsza, czytelniejsza czcionka do opisów” — zrobione na wspólnej karcie przedmiotu (EQ, kuźnia, sklep, umiejętności): opisy ok. 30% większe i ciemniejsze; krój opisów to osobne pytanie 248. Sklep, ekwipunek i drzewko (reszta tego pytania) bez zmian.
+
+**Odpowiedź:** Karol (czat z agentem, 2026-12-17 wieczór): wybrał „Pustynia + zaległe okna Pawła” (Paweł na wakacjach; opis wyboru obejmował napisy na telefonie) — wariant (a): robi agent Karola, w plikach Pawła z opisem w kodzie.
 
 ## 247. Paweł: który klucz daje Strażnik Klepsydry?
 - Jest model klucza Pustyni: słońce z klepsydrą Strażnika na główce, trzon z piaskowca (`klucz_pustynia`, 17.12).

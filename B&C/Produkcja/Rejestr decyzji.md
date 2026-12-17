@@ -2021,3 +2021,11 @@ Gra: bc
 - W tej samej wiadomości: efekty potworów do dalszego ulepszenia, Sand Quake Strażnika bardziej spiczasty, Sun Beam bez kuli, z zarysem słońca jak u Little Sphinx (zlecenie wykonane 17.12, do oceny).
 - Nie obejmuje: telefonu (pomiar klatki i pamięci z piątą stałą areną — zadanie w [[Zadania]]).
 
+### D-299 Przedmioty Pustyni w kuźni mają poziomy 31–40 (odpowiedź (a) na pytanie 238)
+✅ zatwierdzona · kuźnia / Pustynia · 2026-12-17 · źródło: Karol na czacie z agentem 17.12 wieczorem, wybór w pytaniu z opcjami · zdecydował: Karol 2026-12-17
+Gra: bc
+- Karol wybrał „31–40”: przedmioty Pustyni idą dalej wzorem katalogu (Bagno 11–20, Dżungla 21–30), czyli 31 / 33 / 35 / 38 / 40, a nie równo z potworami (45–65).
+- Bagno i Dżungla zostają bez przeliczania.
+- Do sprawdzenia przy balansie (D-280): legenda Pustyni (Lv 40) ma wyższy poziom niż Unique (Lv 30); kalkulator ma pokazać, czy gracz na 55 z przedmiotami Lv 40 wygrywa w Cactus Canyon.
+- Rozstrzyga pytanie 238. Szczegóły: [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]].
+
