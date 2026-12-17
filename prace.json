@@ -2,25 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T08:23:36+01:00",
- "prace": [
-  {
-   "id": "poradnik-umiejetnosc",
-   "tytul": "Poradnik kupuje slot i umiejetnosc (245 b)",
-   "stan": "w_toku",
-   "etap": "wdrozenie i proba Play",
-   "start": "2026-12-17T07:50:03+01:00",
-   "koniec_szacowany": "2026-12-17T10:45:00+01:00",
-   "aktualizacja": "2026-12-17T07:59:05+01:00",
-   "obszary": [
-    "src/server/SkillTree.server.luau",
-    "src/server/SkillSloty.server.luau",
-    "src/shared/SkillTreeData.luau",
-    "swiat/poradnik/**",
-    "studio:ServerScriptService"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-17T08:47:55+01:00",
+ "prace": []
 }
