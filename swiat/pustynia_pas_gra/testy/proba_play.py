@@ -4,6 +4,7 @@ zapisuje w miejscu i niczego nie publikuje. Skrót przebiegu Dżungli (swiat/dzu
 17.12.2026 (agent Karola, zadanie „Pustynia”), bez przelotu pierwszego wejścia (poza zakresem).
 
     python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
+    python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder> --tylko-jajko    # tylko P07+P08 (brama Dżungli otwarta, bez walk)
     python -B swiat/pustynia_pas_gra/testy/proba_play.py --sprawdz     # bez Studio: parsuje każdy kawałek Luau
 
 Warunki (Edit): Workspace/PustyniaPasSzkic (mapa Pawła), Workspace/PustyniaPasGra (zbuduj.py), DzunglaPasGra,
@@ -135,6 +136,18 @@ KOD = {
     "brama_krain": ('local b = workspace:FindFirstChild("BramyKrain") if not b then return H:JSONEncode({ brak = true }) end '
                     'local s = b.Sygnaly.SterowanieKlienta:Invoke("stan") local x = s and s.pustynia '
                     'return H:JSONEncode({ stan = x and x.stan, etap = x and x.etap, kamera = workspace.CurrentCamera.CameraType.Name })'),
+    # diagnoza stanowiska jajka (serwer i klient): punkt, podpowiedź, odległość gracza, atrybuty modelu
+    "diag_jajka": ('local H = game:GetService("HttpService") local jb = workspace:FindFirstChild("JajkaBiomowPodglad") '
+                   'local p = jb and jb:FindFirstChild("Punkt Jajko Pustyni") local pp = p and p:FindFirstChild("PodpowiedzJajka") '
+                   'local m = jb and jb:FindFirstChild("Jajko Pustyni") local g = game:GetService("Players"):GetPlayers()[1] '
+                   'local h = g and g.Character and g.Character:FindFirstChild("HumanoidRootPart") '
+                   'local pps = game:GetService("ProximityPromptService") '
+                   'return H:JSONEncode({ kontener = jb ~= nil, punkt = p ~= nil, pp = pp ~= nil, '
+                   'ppEnabled = pp and pp.Enabled, ppText = pp and pp.ObjectText, ppAkcja = pp and pp.ActionText, '
+                   'ppDystans = pp and pp.MaxActivationDistance, model = m ~= nil, jajkoId = m and m:GetAttribute("JajkoId"), '
+                   'zajety = m and m:GetAttribute("Zajety"), '
+                   'odleglosc = (h and p) and (h.Position - p.Position).Magnitude, odlModel = (h and m) and (h.Position - m:GetPivot().Position).Magnitude, '
+                   'pozycja = h and { h.Position.X, h.Position.Y, h.Position.Z }, ppsEnabled = pps.Enabled, dzieci = jb and #jb:GetChildren() })'),
     "proba_jajka": 'return tostring(game:GetService("Players").LocalPlayer:GetAttribute("ProbaJajka") or "")',
     "prompty": ('local H = game:GetService("HttpService") local n = {} for _, d in workspace:GetDescendants() do '
                 'if d:IsA("ProximityPrompt") and d.Enabled then local b = d.Parent '
@@ -184,6 +197,7 @@ def main():
         sys.exit("Folder wyników leży w repozytorium (wyniki mogą zawierać nazwę konta) — podaj folder poza repo")
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     bez_zrzutow = "--bez-zrzutow" in argv
+    tylko_jajko = "--tylko-jajko" in argv  # 18.12: tylko P07+P08 (z otwarciem bramy Dżungli, bez walk)
     os.makedirs(wyj, exist_ok=True)
     os.makedirs(KLATKI, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
@@ -347,6 +361,61 @@ def main():
             po = kont(KONT, ["SerwerOstatniaWalka", "SerwerLicznikWalk"])
             return {"cel": cel, "przed": przed, "po": po, "scena": scena}
 
+        def p07_p08():
+            """P07 (kupno jajka) i P08 (konsola) — też osobno: --tylko-jajko."""
+            # ================================================================ P07 jajko Pustyni
+            bk = js(KOD["brama_krain"], "Client")
+            if not bk.get("brak"):
+                bk = czekaj_na(lambda: (lambda x: x if (x.get("stan") == "otwarta" and x.get("kamera") == "Custom") else None)(
+                    js(KOD["brama_krain"], "Client")), 90, 1.0) or js(KOD["brama_krain"], "Client")
+                time.sleep(1.0)
+            zapisz("P07_brama_krain", bk)
+            pj = js(KOD["punkt_jajka"], "Server")
+            prompty = js(KOD["prompty"], "Client")
+            luau(KOD["gracz_ustaw"] % ("Gold", "5000"), "Server")
+            time.sleep(1.0)
+            e0 = gracz(["Gold", "PetyKupioneJajkaPustyni"])
+            sl = luau(KOD["sluchaj_jajek"], "Client")
+            jak = None
+            if pj:
+                przestaw(pj[0] - 5, pj[1], pj[2], 1.0)
+                time.sleep(1.0)
+                luau(KOD["kamera_na"] % (pj[0], pj[1], pj[2]), "Client")
+                time.sleep(1.0)
+                diag = {"serwer": js(KOD["diag_jajka"], "Server"), "klient": js(KOD["diag_jajka"], "Client")}
+                zapisz("P07_diag", diag)
+                log("diag jajka:", json.dumps(diag, ensure_ascii=False))
+                nacisnij("E")
+                jak = "E"
+                if not czekaj_na(lambda: luau(KOD["proba_jajka"], "Client"), 4, 0.5):
+                    luau(KOD["przytrzymaj"], "Client")
+                    jak = "przytrzymanie podpowiedzi z klienta (E nie doszło)"
+                time.sleep(4.0)
+                zrzut("03_jajko_pustyni")
+            kupione = czekaj_na(lambda: (lambda a: a if (a.get("Gold") or 0) < (e0.get("Gold") or 0) else None)(
+                gracz(["Gold", "PetyKupioneJajkaPustyni"])), 20, 1.0) or gracz(["Gold", "PetyKupioneJajkaPustyni"])
+            kam = czekaj_na(lambda: (lambda w: w if w.get("kamera") == "Custom" else None)(js(KOD["wybor_klasy"], "Client")), 40, 1.5) \
+                or js(KOD["wybor_klasy"], "Client")
+            luau(KOD["kamera_zwykla"], "Client")
+            zdarz = luau(KOD["proba_jajka"], "Client")
+            zapisz("P07", {"punkt": pj, "prompty": prompty, "przed": e0, "po": kupione, "kamera_po": kam, "jak": jak,
+                           "sluchacz": sl, "zdarzenia": zdarz})
+            punkt("P07", (e0.get("Gold") or 0) - (kupione.get("Gold") or 0) == CENA_JAJKA
+                  and (kupione.get("PetyKupioneJajkaPustyni") or 0) > (e0.get("PetyKupioneJajkaPustyni") or 0)
+                  and kam.get("kamera") == "Custom",
+                  "Gold %s→%s, kupione %s→%s, %s, zdarzenia %s, prompty %s, kamera po scence %s" % (
+                      e0.get("Gold"), kupione.get("Gold"), e0.get("PetyKupioneJajkaPustyni"),
+                      kupione.get("PetyKupioneJajkaPustyni"), jak, zdarz, prompty, kam.get("kamera")))
+
+            # ================================================================ P08 konsola
+            kons = call("get_console_output", {}, timeout=60)["text"]
+            linie = [x.strip()[:240] for x in kons.splitlines() if any(n in x for n in NASZE)]
+            bledy = [x for x in linie if "rror" in x or "błąd" in x.lower() or "Stack" in x]
+            wszystkie = [x.strip()[:200] for x in kons.splitlines() if "rror" in x or "Stack Begin" in x]
+            zapisz("P08", {"nasze": linie[-80:], "bledy_wszystkie": wszystkie[-40:]})
+            punkt("P08", not bledy, "%d wierszy Pustyni/jajek, błędów naszych: %d %s; błędów w całej konsoli: %d" % (
+                len(linie), len(bledy), bledy[:3], len(wszystkie)))
+
         # ================================================================ P00 Edit
         if "Current Studio Mode: Edit" not in stan_studio():
             sys.exit("Studio nie jest w trybie Edit — ta próba sama włącza Play")
@@ -372,6 +441,20 @@ def main():
             for n in ("LasPasGra", "BagnoPasGra"):
                 pas(n, "otworzBrame")
             pas(KONT, "zapomnijPrzelot")      # przelot pierwszego wejścia — poza zakresem tej pracy
+            if tylko_jajko:                   # sama próba kupna jajka: bramy Dżungli nie otwieramy, scenka klucza nie startuje
+                for _ in range(20):
+                    w = js(KOD["wybor_klasy"], "Client")
+                    if not w["ekran"] and w["kamera"] == "Custom" and w["podpowiedzi"]:
+                        break
+                    nacisnij("Return")
+                    time.sleep(1.5)
+                luau(KOD["przelacznik"], "Server")  # jak P02: Dżungla zdejmuje ZaBrama (bariera przed Pustynią)
+                czekaj_na(lambda: not js(KOD["za_brama"] % "DzunglaPasGra", "Server").get("zaBrama"), 15, 0.5)
+                # jajko stoi za bramą Dżungli (cofnięcie do x 2344 bez PokonalStraznikaDzungli) — jak P03 otwieramy ją,
+                # co uruchamia scenkę klucza; P07 czeka, aż się skończy (stan „otwarta”, kamera Custom)
+                pas("DzunglaPasGra", "otworzBrame")
+                p07_p08()
+                return 0
 
             # ================================================================ P01 gotowość
             g = czekaj_na(lambda: (lambda a: a if a.get("SerwerGotowy") and a.get("SerwerPasaGotowy") else None)(
@@ -476,55 +559,7 @@ def main():
                   and "straznik_klepsydry" in str(banery.get("OstatniaPorazkaPustyni")) and gory.get("zaBrama") is True,
                   "przegrana → %s, próby %s, banery %s, brama Szczytów %s" % (po_prz, proby, banery, gory))
 
-            # ================================================================ P07 jajko Pustyni
-            bk = js(KOD["brama_krain"], "Client")
-            if not bk.get("brak"):
-                bk = czekaj_na(lambda: (lambda x: x if (x.get("stan") == "otwarta" and x.get("kamera") == "Custom") else None)(
-                    js(KOD["brama_krain"], "Client")), 90, 1.0) or js(KOD["brama_krain"], "Client")
-                time.sleep(1.0)
-            zapisz("P07_brama_krain", bk)
-            pj = js(KOD["punkt_jajka"], "Server")
-            prompty = js(KOD["prompty"], "Client")
-            luau(KOD["gracz_ustaw"] % ("Gold", "5000"), "Server")
-            time.sleep(1.0)
-            e0 = gracz(["Gold", "PetyKupioneJajkaPustyni"])
-            sl = luau(KOD["sluchaj_jajek"], "Client")
-            jak = None
-            if pj:
-                przestaw(pj[0] - 5, pj[1], pj[2], 1.0)
-                time.sleep(1.0)
-                luau(KOD["kamera_na"] % (pj[0], pj[1], pj[2]), "Client")
-                time.sleep(1.0)
-                nacisnij("E")
-                jak = "E"
-                if not czekaj_na(lambda: luau(KOD["proba_jajka"], "Client"), 4, 0.5):
-                    luau(KOD["przytrzymaj"], "Client")
-                    jak = "przytrzymanie podpowiedzi z klienta (E nie doszło)"
-                time.sleep(4.0)
-                zrzut("03_jajko_pustyni")
-            kupione = czekaj_na(lambda: (lambda a: a if (a.get("Gold") or 0) < (e0.get("Gold") or 0) else None)(
-                gracz(["Gold", "PetyKupioneJajkaPustyni"])), 20, 1.0) or gracz(["Gold", "PetyKupioneJajkaPustyni"])
-            kam = czekaj_na(lambda: (lambda w: w if w.get("kamera") == "Custom" else None)(js(KOD["wybor_klasy"], "Client")), 40, 1.5) \
-                or js(KOD["wybor_klasy"], "Client")
-            luau(KOD["kamera_zwykla"], "Client")
-            zdarz = luau(KOD["proba_jajka"], "Client")
-            zapisz("P07", {"punkt": pj, "prompty": prompty, "przed": e0, "po": kupione, "kamera_po": kam, "jak": jak,
-                           "sluchacz": sl, "zdarzenia": zdarz})
-            punkt("P07", (e0.get("Gold") or 0) - (kupione.get("Gold") or 0) == CENA_JAJKA
-                  and (kupione.get("PetyKupioneJajkaPustyni") or 0) > (e0.get("PetyKupioneJajkaPustyni") or 0)
-                  and kam.get("kamera") == "Custom",
-                  "Gold %s→%s, kupione %s→%s, %s, zdarzenia %s, prompty %s, kamera po scence %s" % (
-                      e0.get("Gold"), kupione.get("Gold"), e0.get("PetyKupioneJajkaPustyni"),
-                      kupione.get("PetyKupioneJajkaPustyni"), jak, zdarz, prompty, kam.get("kamera")))
-
-            # ================================================================ P08 konsola
-            kons = call("get_console_output", {}, timeout=60)["text"]
-            linie = [x.strip()[:240] for x in kons.splitlines() if any(n in x for n in NASZE)]
-            bledy = [x for x in linie if "rror" in x or "błąd" in x.lower() or "Stack" in x]
-            wszystkie = [x.strip()[:200] for x in kons.splitlines() if "rror" in x or "Stack Begin" in x]
-            zapisz("P08", {"nasze": linie[-80:], "bledy_wszystkie": wszystkie[-40:]})
-            punkt("P08", not bledy, "%d wierszy Pustyni/jajek, błędów naszych: %d %s; błędów w całej konsoli: %d" % (
-                len(linie), len(bledy), bledy[:3], len(wszystkie)))
+            p07_p08()
         finally:
             log("Stop:", call("start_stop_play", {"is_start": False})["text"][:60])
             for _ in range(60):
