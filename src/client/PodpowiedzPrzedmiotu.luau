@@ -43,6 +43,14 @@ local K = Kit.Karta
 
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local FONT_MALY = Font.new("rbxasset://fonts/families/FredokaOne.json")
+-- Karol 17.12 (zadanie: czytelne opisy — „Popraw dużo bardziej czcionkę opisów: większe i lepsza, czytelniejsza czcionka
+-- do opisów”): opisy na karcie (set, zaklęcie, opis umiejętności, „Stats roll…”, stopka) w BuilderSans Bold — czcionce
+-- interfejsu Robloxu, czytelnej w małych rozmiarach na telefonie — o ok. 30% większe i ciemniejsze; nazwa, rzadkość
+-- i statystyki bez zmian (FredokaOne / LuckiestGuy). ENUM_OPIS = ta sama czcionka do mierzenia wysokości (TextService)
+local FONT_OPIS = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold)
+local ENUM_OPIS = Enum.Font.BuilderSansBold
+local OPIS, OPIS_MALY = 17, 15 -- px projektu: opis i dopisek (było 13–14 i 12)
+local SZARY_OPIS = Color3.fromRGB(78, 90, 116) -- dopiski na białej karcie (SZARY był za jasny)
 local INK = Color3.fromRGB(16, 14, 20)
 local GRANAT = Color3.fromRGB(38, 58, 100)
 local SZARY = Color3.fromRGB(120, 132, 156)
@@ -189,20 +197,20 @@ rogKreski.Parent = kreska
 local tZaklecie = etykieta("Enchant", FONT, 18, Color3.fromRGB(126, 240, 150), 2)
 malejacy(tZaklecie, 18, 10)
 tZaklecie.Visible = false
-local tOpisZaklecia = etykieta("EnchantText", FONT_MALY, 13, Color3.fromRGB(28, 86, 58))
+local tOpisZaklecia = etykieta("EnchantText", FONT_OPIS, OPIS, Color3.fromRGB(28, 86, 58))
 tOpisZaklecia.TextWrapped = true
 tOpisZaklecia.TextYAlignment = Enum.TextYAlignment.Top
 tOpisZaklecia.Visible = false
 -- Paweł 5.12: przedmiot z setu pokazuje „Set (nazwa) 1/5” i premię za cały komplet (Shared.PremieSetow, propozycja)
-local tZestaw = etykieta("Set", FONT_MALY, 13, GRANAT)
+local tZestaw = etykieta("Set", FONT_OPIS, OPIS, GRANAT)
 tZestaw.RichText = true
 tZestaw.TextWrapped = true
 tZestaw.TextYAlignment = Enum.TextYAlignment.Top
 tZestaw.Visible = false
-local tWymog = etykieta("Req", FONT_MALY, 12, SZARY)
+local tWymog = etykieta("Req", FONT_OPIS, OPIS_MALY, SZARY_OPIS)
 tWymog.TextWrapped = true
 -- D-269 (Paweł 10.12.2026): przedmiot z kuźni — statystyki i oceny losują się przy każdym wykuciu
-local tLosowe = etykieta("Rolled", FONT_MALY, 12, SZARY)
+local tLosowe = etykieta("Rolled", FONT_OPIS, OPIS_MALY, SZARY_OPIS)
 tLosowe.Text = "Stats roll on every forge"
 tLosowe.Visible = false
 local PremieSetow: any = nil
@@ -242,7 +250,7 @@ function P.tekstSetu(id: string?, naKarte: boolean?): string?
 	local pelny = n >= #z.czesci
 	local paleta = if naKarte then KOLOR_SETU_KARTA else KOLOR_SETU
 	local hex = paleta[z.rzadkosc] or paleta.common
-	local hexPremii = if naKarte then (if pelny then "1F9A3A" else "78849C") else (if pelny then "6BE36B" else "9AA3B5")
+	local hexPremii = if naKarte then (if pelny then "1F9A3A" else "4E5A74") else (if pelny then "6BE36B" else "9AA3B5")
 	return '<font color="#' .. hex .. '"><b>Set (' .. z.nazwa .. ") " .. n .. "/" .. #z.czesci .. "</b></font>\n"
 		.. '<font color="#' .. hexPremii .. '">Full set bonus: ' .. z.opis
 		.. (if pelny then " (ACTIVE)" else "") .. "</font>"
@@ -326,7 +334,7 @@ end
 local function linia(i: number): TextLabel
 	local t = linie[i]
 	if not t then
-		t = etykieta("Line" .. i, FONT_MALY, 14, GRANAT)
+		t = etykieta("Line" .. i, FONT_OPIS, OPIS + 1, GRANAT)
 		t.TextWrapped = true
 		t.TextXAlignment = Enum.TextXAlignment.Left
 		t.TextYAlignment = Enum.TextYAlignment.Top
@@ -336,7 +344,7 @@ local function linia(i: number): TextLabel
 end
 
 local function wysokoscTekstu(tekst: string, rozmiar: number, szer: number): number
-	return TextService:GetTextSize(tekst, rozmiar, Enum.Font.FredokaOne, Vector2.new(szer, 1000)).Y
+	return TextService:GetTextSize(tekst, rozmiar, ENUM_OPIS, Vector2.new(szer, 1000)).Y
 end
 
 ------------------------------------------------------------------ kolory i ikony statystyk
@@ -471,9 +479,11 @@ end
 
 -- wielkość karty na ekranie: jak na makiecie (ok. 13% szerokości ekranu 1080p), na małych ekranach nie mniejsza
 -- niż czytelna, a gdy karta jest wyższa od ekranu — pomniejszona tak, żeby mieściła się cała
+-- Karol 17.12 (zadanie: czytelne opisy): dolna granica 0.72 → 0.9 — na telefonie i w małym oknie karta była zmniejszana
+-- tak, że opis miał ok. 9 px; teraz opis 17 × 0.9 ≈ 15 px. Wysoka karta nadal maleje, żeby zmieścić się na ekranie.
 local function dopasujSkale(wys: number)
 	local ekranY = gui.AbsoluteSize.Y
-	local sk = math.clamp(ekranY / 1296, 0.72, 1.15)
+	local sk = math.clamp(ekranY / 1296, 0.9, 1.15)
 	if wys * sk > ekranY - 16 then
 		sk = math.max(0.4, (ekranY - 16) / wys)
 	end
@@ -762,22 +772,25 @@ function P.pokaz(id: string?, opcje: any?)
 		for i, tekst in ipairs(teksty) do
 			local t = linia(i)
 			t.Text = tekst
-			t.TextColor3 = if i == 1 then GRANAT else SZARY
+			t.TextColor3 = if i == 1 then GRANAT else SZARY_OPIS
 			t.TextXAlignment = Enum.TextXAlignment.Left
+			-- Karol 17.12 (czytelne opisy): wysokość z tekstu — większa czcionka bywa w dwóch linijkach
+			local szerT = SZER - X0 - 24
+			local h = wysokoscTekstu(tekst, OPIS + 1, szerT)
 			t.Position = UDim2.fromOffset(X0, y + 6)
-			t.Size = UDim2.fromOffset(SZER - X0 - 24, 20)
+			t.Size = UDim2.fromOffset(szerT, h + 2)
 			t.Visible = true
-			y += 24
+			y += h + 4
 		end
 		y += 6
 		schowajLinie(#teksty + 1)
 	elseif n == 0 and p then
 		local t = linia(1)
 		t.Text = "No bonus stats"
-		t.TextColor3 = SZARY
+		t.TextColor3 = SZARY_OPIS
 		t.TextXAlignment = Enum.TextXAlignment.Center
 		t.Position = UDim2.fromOffset(30, y + 8)
-		t.Size = UDim2.fromOffset(SZER - 60, 20)
+		t.Size = UDim2.fromOffset(SZER - 60, OPIS + 6)
 		t.Visible = true
 		y += 36
 		schowajLinie(2)
@@ -806,7 +819,7 @@ function P.pokaz(id: string?, opcje: any?)
 		tZaklecie.Visible = true
 		y += 27
 		if opis ~= "" then
-			local wysZ = wysokoscTekstu(opis, 13, SZER - 64)
+			local wysZ = wysokoscTekstu(opis, OPIS, SZER - 64)
 			tOpisZaklecia.Text = opis
 			tOpisZaklecia.TextColor3 = kolor:Lerp(Color3.fromRGB(10, 30, 30), 0.68)
 			tOpisZaklecia.Position = UDim2.fromOffset(32, y)
@@ -825,7 +838,7 @@ function P.pokaz(id: string?, opcje: any?)
 	if tekstSetu then
 		tZestaw.Text = tekstSetu
 		local czysty = string.gsub(tekstSetu, "<[^>]+>", "")
-		local wysS = wysokoscTekstu(czysty, 13, SZER - 64)
+		local wysS = wysokoscTekstu(czysty, OPIS, SZER - 64)
 		y += 4
 		tZestaw.Position = UDim2.fromOffset(32, y)
 		tZestaw.Size = UDim2.fromOffset(SZER - 64, wysS + 2)
@@ -837,9 +850,9 @@ function P.pokaz(id: string?, opcje: any?)
 	-- D-269: przedmiot z kuźni — podpis, że statystyki losują się przy każdym wykuciu
 	if d and type((d :: any).egz) == "table" then
 		tLosowe.Position = UDim2.fromOffset(32, y + 2)
-		tLosowe.Size = UDim2.fromOffset(SZER - 64, 16)
+		tLosowe.Size = UDim2.fromOffset(SZER - 64, OPIS_MALY + 4)
 		tLosowe.Visible = true
-		y += 20
+		y += OPIS_MALY + 8
 	else
 		tLosowe.Visible = false
 	end
@@ -847,7 +860,7 @@ function P.pokaz(id: string?, opcje: any?)
 	if porownaj and zalozonyId then
 		local zd = wgId[zalozonyId]
 		tWymog.Text = "vs equipped: " .. (if zd then zd.nazwa else zalozonyId)
-		local wysW = wysokoscTekstu(tWymog.Text, 12, SZER - 64)
+		local wysW = wysokoscTekstu(tWymog.Text, OPIS_MALY, SZER - 64)
 		tWymog.Position = UDim2.fromOffset(32, y + 2)
 		tWymog.Size = UDim2.fromOffset(SZER - 64, wysW + 2)
 		tWymog.Visible = true
@@ -899,7 +912,7 @@ function P.pokazUmiejetnosc(info: any)
 		t.Text = l
 		t.TextColor3 = GRANAT
 		t.TextXAlignment = Enum.TextXAlignment.Left
-		local h = wysokoscTekstu(l, 14, SZER - 60)
+		local h = wysokoscTekstu(l, OPIS + 1, SZER - 60)
 		t.Position = UDim2.fromOffset(30, y)
 		t.Size = UDim2.fromOffset(SZER - 60, h + 2)
 		t.Visible = true
@@ -909,7 +922,7 @@ function P.pokazUmiejetnosc(info: any)
 	local stopka = info.stopka or ""
 	if stopka ~= "" then
 		tWymog.Text = stopka
-		local wysW = wysokoscTekstu(stopka, 12, SZER - 64)
+		local wysW = wysokoscTekstu(stopka, OPIS_MALY, SZER - 64)
 		tWymog.Position = UDim2.fromOffset(32, y + 2)
 		tWymog.Size = UDim2.fromOffset(SZER - 64, wysW + 2)
 		tWymog.Visible = true

@@ -30,6 +30,7 @@ import logika_poradnika as LP  # noqa: E402
 ZRODLA = os.path.join(TU, "zrodla")
 PLIK_LUAU = "DanePoradnika.luau"
 ZNACZNIKI = os.path.join(REPO, "swiat", "miasteczko_bazar", "znaczniki.json")
+MANIFEST = os.path.join(REPO, "assets", "manifest.json")  # numery obrazów (kursor pokazu) z rejestru assetów
 
 USTAWIENIA = {
     "wersja": 3,                               # 15.12.2026: D-280 profil + pominiety, dary; D-282 sek, samo
@@ -86,7 +87,11 @@ USTAWIENIA = {
                                  "zdarzenie": "sakwa"}, "rada": "bizuteria"},
         "jajko": {"cel": "jajko", "wydatek": {"zrodlo": "PetyProba", "cel": "jajko_lesne"},
                   "koniec": {"rodzaj": "atrybut_gracza_rosnie", "atrybut": "PetyLiczba", "zdarzenie": "wyklucie"}},
-        "zagroda": {"cel": "zagroda", "plansza": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"}},
+        # Karol 17.12.2026 („Tutorial przy zwierzakach dalej zbugowany. Po prostu pokaż, jak się zakłada, i tyle. Zrób
+        # w oknie UI petów ruch muszką”): bez planszy 3 kart — strzałka na PETS, a w oknie petów kursor przeciąga peta
+        # na EQUIPPED (D.pokaz). Bez znaku w świecie i bez przeniesienia (swiat = False): zagroda stoi przy jajku.
+        # Zdarzenie końca zostaje „plansza” (nazwa zdarzenia klienta w logice i serwerze, nie wygląd)
+        "zagroda": {"cel": "zagroda", "swiat": False, "pokaz": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"}},
         # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — jednorazowy dar króla na węzły poradnika (dar, nie
         # „za darmo”: król mówi „Here are Diamonds”). D-297 (Karol 17.12, odpowiedź „b” na pytanie 245): gracz kupuje
         # SKILL SLOT I, a potem pierwszą umiejętność swojej klasy („klasa” = SkillTreeData.FIRST_CLASS_SKILL[Class]);
@@ -133,7 +138,7 @@ USTAWIENIA = {
               "krol": "BramaKrol", "kino": "BramaKino", "punkt": "MiasteczkoBazarGra/Punkty/E brama_lesna"},
     "walka": {"kontener": "LasPasGra", "sygnal": "WynikWalki", "stan": "Stan", "gatunek": "lesny_slime",
               "wygrana": "wygrana", "ekran": "TestWalki2Cutscenka", "pozycja": "Pozycja", "poziom": "Poziom",
-              "atr_gatunku": "Gatunek", "straznik": "Straznik"},
+              "atr_gatunku": "Gatunek", "straznik": "Straznik", "widoki": "Widoki"},
     # kuźnia (plik Pawła, D-280 15.12.2026): Sygnaly/Poradnik — "stan" i "dar" (składnik pierwszej krainy do ile_skladnika
     # i token, raz; tylko gracz z PoradnikTrwa) zamiast haczyków testowych daj_skladniki / daj_tokeny / wykuj_ziarno / zaloz
     "kuznia": {"kontener": "Kuznia", "sygnal": "Poradnik", "skladnik": "kula_slime", "ile_skladnika": 6,
@@ -199,9 +204,15 @@ USTAWIENIA = {
     # teksty w teksty.odmowa[rodzaj]; kolor tła i ile sekund widać; dol = odstęp dymka od dołu ekranu w px
     # (16.12 noc: u góry zasłaniał tytuł otwartego okna, np. FORGE — teraz na dole, nad dolną ramką okna)
     "odmowa": {"atrybut": "PoradnikOdmowa", "kolor": "E2453C", "s": 2.6, "dol": 22},
-    # plansza petów prowadzi sama (D-292): atrybuty gracza z pakietu petów (pet za graczem: slot 1 i 2 okna petów, ile
-    # petów stoi w zagrodzie) — karta „po”: zalozenie przechodzi po_ruchu_s po ruchu gracza
-    "plansza_auto": {"pet": "PetAktywny", "pet2": "PetAktywny2", "w_zagrodzie": "PetyWZagrodzie", "po_ruchu_s": 1.6},
+    # krok zagrody (Karol 17.12.2026: „pokaż, jak się zakłada, i tyle… ruch muszką”): w otwartym oknie petów kursor
+    # chwyta pierwszego peta z plecaka (z) i przeciąga go na wolne miejsce EQUIPPED (do % numer miejsca; miejsce 1, gdy
+    # za graczem nie idzie żaden pet, inaczej 2), z podpisem nad pasem. Krok kończy się po `razy` pętlach pokazu przy
+    # otwartym oknie albo po_zalozeniu_s po zmianie peta za graczem (atrybuty pet / pet2 z pakietu petów), najwyżej maks_s.
+    # Kursor: rysunek Candy Sky (assets/processed/Poradnik/KursorPoradnika.png), grot w punkcie `grot` obrazu
+    "pokaz": {"okno": "OknoPetow", "z": "Panel/Backpack/Pet01", "do": "Panel/EquippedStrip/Slot%d",
+              "pet": "PetAktywny", "pet2": "PetAktywny2", "napis": "DRAG A PET HERE",
+              "kursor": "KursorPoradnika", "grot": [0.19, 0.105], "kursor_px": 76,
+              "petla_s": 2.6, "razy": 2, "po_zalozeniu_s": 1.2, "maks_s": 20.0},
     "krol_portalu": {"kontener": "TeleportChmury", "dane": "Dane", "bok": 6.5, "przod": 2.0, "widac_z": 260.0,
                      "mowi_z": 45.0, "wita_z": 14.0, "pozegnanie_s": 3.6,
                      "teksty": {"czeka": "Put the Forest Gem here!", "gotowe": "The portal is open. Well done, hero!"}},
@@ -209,13 +220,15 @@ USTAWIENIA = {
         "cel": {
             "krol": "Talk to the King", "krol_klucz": "Unlock the Forest Gate", "slime": "Defeat a Forest Slime",
             "kowal": "Forge your first item", "ulepszenie": "Upgrade your item", "mag": "Enchant your weapon",
-            "bizuteria": "Open a jewelry pouch", "jajko": "Hatch your first egg", "zagroda": "Visit the Pet Pen",
+            "bizuteria": "Open a jewelry pouch", "jajko": "Hatch your first egg", "zagroda": "Equip your pet",
             "drzewko": "Unlock your first skill", "karczmarz": "Take your first quest", "mistrz": "Roll the dice",
             "koniec": "Say goodbye to the King",
         },
-        "znacznik": {"krol": "!", "krol_klucz": "GATE", "slime": "LV 1", "kowal": "BLACKSMITH", "ulepszenie": "BLACKSMITH",
-                     "mag": "WIZARD", "bizuteria": "WIZARD", "jajko": "EGG", "zagroda": "PET PEN", "karczmarz": "QUESTS",
-                     "mistrz": "GAME MASTER", "blisko_slime": "FIGHT IT!", "blisko_jajko": "HATCH IT!"},
+        # znak nad celem w świecie (Karol 17.12.2026: „Wywal tą strzałkę. Wystarczy żółty wykrzyknik”): żółty „!” jak nad
+        # królem bramy, bez strzałki i bez podpisu; „bez” — kroki bez znaku (król bramy ma własny „!”), „obrys” — kroki,
+        # w których cel dostaje migającą żółtą obwódkę zamiast znaku („W poradniku zabicia 1st slima dodaj temu slimowi
+        # po prostu żółtą migającą obwódkę zamiast takiej strzałki”)
+        "znak": "!", "znak_bez": ["krol"], "znak_obrys": ["slime"],
         "krok": "STEP %d/%d",
         "krol_mowi": {
             "kowal": "Forge your first item here!",
@@ -223,7 +236,7 @@ USTAWIENIA = {
             "mag": "The Wizard will enchant your weapon!",
             "bizuteria": "Jewelry gives bonuses too. Open a pouch!",
             "jajko": "Hatch this egg. A friend for the road!",
-            "zagroda": "Your pets live here. Let me show you!",
+            "zagroda": "Let me show you how to equip a pet!",
             "drzewko": "Here are Diamonds. Unlock a skill slot, then a skill!",
             "karczmarz": "The Innkeeper has quests. Take one!",
             "mistrz": "Play with the Game Master. Roll!",
@@ -241,16 +254,6 @@ USTAWIENIA = {
             "pierwsza_bron": {"tytul": "WEAPON EQUIPPED!", "tekst": "Your first weapon. Now you hit harder!"},
             "questy": {"tytul": "QUESTS!", "tekst": "Finish quests, then claim rewards here."},
         },
-        # plansza petów prowadzi sama (D-292, Karol 16.12.2026: „Nie każ graczowi klikać next — ma być prowadzony
-        # automatycznie”): karta trwa s sekund (pasek czasu zamiast NEXT); karta z „po” przechodzi wcześniej, gdy gracz
-        # to zrobi (zalozenie = pet wyszedł z zagrody albo zmienił się pet za graczem — plansza_auto), najwyżej maks_s;
-        # gdy pet był już założony przy pokazaniu karty (pierwszy pet z jajka) — karta trwa po prostu s sekund
-        "plansza": [
-            {"tytul": "PETS HELP YOU", "tekst": "Your pet follows you and gives a bonus in every fight.", "s": 5.0},
-            {"tytul": "EQUIP", "tekst": "Open PETS and drag a pet to EQUIPPED. It follows you!", "s": 7.0,
-             "po": "zalozenie", "maks_s": 25.0},
-            {"tytul": "PET PEN", "tekst": "Pets left in the Pen catch fish for you!", "s": 6.0},
-        ],
         # bez SKIP TUTORIAL (D-282, Karol 15.12: poradnik obowiązkowy — przycisk i okno potwierdzenia usunięte)
         "zamknij": "CLOSE", "koniec": "TUTORIAL COMPLETE!",
         "koniec_opis": "Now it's up to you.",
@@ -259,7 +262,7 @@ USTAWIENIA = {
     # dla każdego kroku lista reguł, pierwsza pasująca wygrywa. Reguła: okno (ScreenGui; "" = żadne okno otwarte),
     # strona / nie_strona (część okna na ekranie albo nie), warunek (nazwany: licznik_kuzni, rodzaj_nie_bron,
     # tekst_widoczny), szukaj: nazwa | tekst (+ nie_w: przodek do pominięcia) | sciezka | pierwszy_w | koncowka (+ dziecko)
-    # | hud (przycisk HUD), plansza: [od, do] — tylko te karty planszy petów, dymek: "lewo" — strzałka z lewej strony
+    # | hud (przycisk HUD), dymek: "lewo" — strzałka z lewej strony
     # przycisku (poziomo), podpis obok niej albo pod nią (Karol 16.12.2026, noc: nad FORGE zasłaniała pigułki szans
     # kuźni). Otwarte okno bez pasującej reguły → strzałka na jego X (CLOSE).
     "okna": {
@@ -293,12 +296,8 @@ USTAWIENIA = {
                 {"okno": "OknoEnchantera", "strona": "StronaBizuterii", "szukaj": {"nazwa": "X1"}, "napis": "OPEN ONE!"},
             ],
             "zagroda": [
-                # D-292 (okno petów): EQUIP pod kartą to teraz MERGE — peta zakłada się przeciągnięciem na EQUIPPED (albo
-                # dwoma dotknięciami); pierwszy pet z jajka zwykle jest już założony — wtedy strzałka na pas EQUIPPED
-                {"okno": "OknoPetow", "plansza": [2, 2], "warunek": "tekst_widoczny", "tekst": "EQUIPPED 0/2",
-                 "szukaj": {"sciezka": "Panel/Backpack/Pet01"}, "napis": "DRAG TO EQUIPPED"},
-                {"okno": "OknoPetow", "plansza": [2, 3], "szukaj": {"nazwa": "Equipped"}, "napis": "YOUR PET FOLLOWS YOU"},
-                {"okno": "", "plansza": [2, 2], "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"},
+                # Karol 17.12.2026: w oknie petów bez strzałek — prowadzi kursor (D.pokaz); poza oknem strzałka na PETS
+                {"okno": "", "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"},
             ],
             # D-297 (Karol 17.12): najpierw SKILL SLOT I, potem pierwsza umiejętność klasy gracza (węzeł z
             # SkillTreeData.FIRST_CLASS_SKILL — osobno dla każdej klasy)
@@ -328,16 +327,14 @@ USTAWIENIA = {
         "czcionka_tresci": "rbxasset://fonts/families/FredokaOne.json",
         "kolejnosc": 60, "tusz": "140E12", "granat": "1A2C58", "zolty": "FFD640", "zielony": "3AA848", "bialy": "FFFFFF",
         "pasek_y": 10, "pasek_wys": 54, "pasek_tekst": 26, "pasek_maks": 620, "telefon_wys": 500, "telefon_skala": 0.78,
-        "strzalka_px": 74, "strzalka_ruch": 12, "brzeg_px": 70, "znacznik_px": 96, "znacznik_nad": 6.5,
+        "strzalka_px": 74, "strzalka_ruch": 12, "brzeg_px": 70, "znacznik_nad": 6.5,
         "znacznik_ruch": 0.9, "napis_wys": 40, "znacznik_zasieg": 5000,
-        # plansza petów przy otwartym oknie gry (D-282, telefon: w rogu zasłaniała dół okna petów): obok panelu okna
-        # (pod, nad, z boku) w skali do plansza_okno × skala ekranu — gdy obok mieści się co najmniej plansza_min tej
-        # wielkości; inaczej u góry ekranu, na pasie tytułu okna (tam nie ma przycisków potrzebnych w poradniku);
-        # odstęp od brzegów plansza_odstep px
-        "plansza_okno": 0.62, "plansza_min": 0.75, "plansza_odstep": 6,
+        # żółty „!” nad celem (jak nad królem bramy: LuckiestGuy, gruby atramentowy obrys, pulsuje) i migająca obwódka
+        # celu walki (Highlight na widoku potwora; obrys_okres_s = pełne mrugnięcie)
+        "znak_px": 78, "znak_obrys_px": 4, "znak_tetno": 1.2, "obrys_okres_s": 0.9, "obrys_wypelnienie": 0.82,
     },
-    "czasy": {"odswiez_s": 0.2, "nagroda_s": 3.2, "rada_s": 4.0, "pozegnanie_s": 4.2, "plansza_zasieg": 18.0,
-              "odstep_zdarzen_s": 0.5, "petla_serwera_s": 1.0, "blisko_st": 14.0},
+    "czasy": {"odswiez_s": 0.2, "nagroda_s": 3.2, "rada_s": 4.0, "pozegnanie_s": 4.2,
+              "odstep_zdarzen_s": 0.5, "petla_serwera_s": 1.0},
 }
 
 
@@ -389,6 +386,16 @@ def znaczniki():
     return wynik
 
 
+def obraz_z_manifestu(klucz):
+    """rbxassetid obrazu z assets/manifest.json (pole roblox_image) — błąd, gdy obrazu nie ma w Roblox."""
+    with open(MANIFEST, encoding="utf-8") as f:
+        m = json.load(f)
+    a = m.get("assets", m).get(klucz) or {}
+    if not a.get("roblox_image"):
+        raise SystemExit("brak roblox_image dla %s w assets/manifest.json" % klucz)
+    return "rbxassetid://" + str(a["roblox_image"])
+
+
 def dane_z_przypadkami():
     D = json.loads(json.dumps(USTAWIENIA))
     D.pop("proby")  # nazwy haczyków prób tylko w blokach -- @proby źródeł (wydanie sprawdza, że ich nie ma w kodzie)
@@ -398,6 +405,7 @@ def dane_z_przypadkami():
             c.update(Z[c["znacznik"]])
         if c.get("wejscie"):
             c.update(Z[c["wejscie"]])  # król obok wejścia budynku, nie obok stoiska w środku
+    D["pokaz"]["kursor"] = obraz_z_manifestu(D["pokaz"]["kursor"])
     D["przypadki"] = LP.przypadki(D)
     return D
 

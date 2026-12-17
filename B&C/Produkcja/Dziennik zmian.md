@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 19:00 · Claude Code u Karola (poradnik bez strzałek, kursor petów, bez GOAL, karta i walka)
+- **Na zlecenie Karola** (czat, 6 zrzutów z gry): „Wywal tą strzałkę. Wystarczy żółty wykrzyknik”; „temu slimowi po prostu żółtą migającą obwódkę zamiast takiej strzałki”; „Tutorial przy zwierzakach dalej zbugowany. Po prostu pokaż, jak się zakłada, i tyle. W oknie UI petów ruch muszką”; „Wywal zupełnie te GOALE”; „Strzałeczki rozwinięcia statów powinny być dużo mniejsze i lepiej dopasowane”; „Popraw dużo bardziej czcionkę opisów”.
+- **Poradnik** (`swiat/poradnik`: `dane.py`, `zrodla/DanePoradnika.luau`, `zrodla/KlientPoradnika.client.luau`, testy, README): nad celem sam żółty „!” (pulsuje, nad królem nic); krok slime'a — migająca żółta obwódka na lokalnym widoku slime'a; krok petów bez plansz i bez przenoszenia — strzałka OPEN PETS, w oknie petów kursor dwa razy przeciąga peta na wolny slot („DRAG A PET HERE”), koniec po pokazie albo po założeniu peta. Nowa grafika kursora `assets/processed/Poradnik/KursorPoradnika.png` (wgrana, `assets/manifest.json`). Testy 22/22, cały poradnik w Play 19/19.
+- **Pasek GOAL usunięty:** pakiet `swiat/wskazowki_gry` wypadł z listy wydania (`tools/publikacja_bc.json`, `poza_wydaniem`), kontener `WskazowkiGry` usunięty ze Studio. Zakładka GOALS w tablicy questów (okno Pawła) została — to osobna rzecz.
+- **Walka** (`swiat/test_walki2/zrodla/InterfejsWalki2.luau`): zakładki rozwinięcia statystyk ok. 40% mniejsze, przyklejone pod portretem, pole dotyku bez zmian (próba statystyk w Play: 0 błędów, okno i telefon 844×390).
+- **Karta przedmiotu** (`src/client/PodpowiedzPrzedmiotu.luau`, plik Pawła, na polecenie Karola z opisem w kodzie): opisy 17 pkt zamiast 13–14, dopiski 15 zamiast 12, ciemniejszy szary, krój BuilderSans Bold; karta nie mniejsza niż 90% ekranu projektu (było 72%). Krój kłóci się z kanonem D-254 — nowe pytanie 248 (z dopiskiem po próbie A/B).
+- Notatki: [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[Okno Index i podpowiedź przedmiotu (propozycja)]], [[Zadania]], [[Pytania otwarte]] (246 dopisek, 248 nowe), `DOKUMENTACJA.md`, `swiat/wskazowki_gry/README.md`. Publikacja: wpis poniżej po wydaniu.
+
 ## 2026-12-17 16:45 · Claude Code u Karola (ostre tło ekranu ładowania)
 - **Na zlecenie Karola** („nasze zdjęcia, grafiki, ekrany wczytywania mają bardzo niską rozdzielczość… potraktujmy je upscalerem w Higgsfield może”). Werdykt agenta: zgoda z poprawką — upscaler nic nie da, bo Roblox przy wgraniu zmniejsza każdy obraz do 1024 px (sprawdzone na `KeyArtKoty`: 2752×1536 → 1024×571).
 - **Pomiar na iPhonie 14:** okna i HUD mają grafiki w wystarczającej rozdzielczości; wyraźnie rozmyte było tylko tło ekranu ładowania (rozciągnięte ok. 2,2×). Rozciągnięte są jeszcze środkowe kawałki ramek, ale tak mają działać.

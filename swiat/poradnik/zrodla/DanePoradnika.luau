@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 37cd03e986e8).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c97fca6945b3).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -138,7 +138,8 @@ return {
 		},
 		zagroda = {
 			cel = "zagroda",
-			plansza = true,
+			swiat = false,
+			pokaz = true,
 			koniec = {
 				rodzaj = "klient",
 				zdarzenie = "plansza",
@@ -244,6 +245,7 @@ return {
 		poziom = "Poziom",
 		atr_gatunku = "Gatunek",
 		straznik = "Straznik",
+		widoki = "Widoki",
 	},
 	kuznia = {
 		kontener = "Kuznia",
@@ -370,11 +372,20 @@ return {
 		s = 2.6,
 		dol = 22,
 	},
-	plansza_auto = {
+	pokaz = {
+		okno = "OknoPetow",
+		z = "Panel/Backpack/Pet01",
+		["do"] = "Panel/EquippedStrip/Slot%d",
 		pet = "PetAktywny",
 		pet2 = "PetAktywny2",
-		w_zagrodzie = "PetyWZagrodzie",
-		po_ruchu_s = 1.6,
+		napis = "DRAG A PET HERE",
+		kursor = "rbxassetid://114179480941916",
+		grot = { 0.19, 0.105 },
+		kursor_px = 76,
+		petla_s = 2.6,
+		razy = 2,
+		po_zalozeniu_s = 1.2,
+		maks_s = 20.0,
 	},
 	krol_portalu = {
 		kontener = "TeleportChmury",
@@ -400,27 +411,15 @@ return {
 			mag = "Enchant your weapon",
 			bizuteria = "Open a jewelry pouch",
 			jajko = "Hatch your first egg",
-			zagroda = "Visit the Pet Pen",
+			zagroda = "Equip your pet",
 			drzewko = "Unlock your first skill",
 			karczmarz = "Take your first quest",
 			mistrz = "Roll the dice",
 			koniec = "Say goodbye to the King",
 		},
-		znacznik = {
-			krol = "!",
-			krol_klucz = "GATE",
-			slime = "LV 1",
-			kowal = "BLACKSMITH",
-			ulepszenie = "BLACKSMITH",
-			mag = "WIZARD",
-			bizuteria = "WIZARD",
-			jajko = "EGG",
-			zagroda = "PET PEN",
-			karczmarz = "QUESTS",
-			mistrz = "GAME MASTER",
-			blisko_slime = "FIGHT IT!",
-			blisko_jajko = "HATCH IT!",
-		},
+		znak = "!",
+		znak_bez = { "krol" },
+		znak_obrys = { "slime" },
 		krok = "STEP %d/%d",
 		krol_mowi = {
 			kowal = "Forge your first item here!",
@@ -428,7 +427,7 @@ return {
 			mag = "The Wizard will enchant your weapon!",
 			bizuteria = "Jewelry gives bonuses too. Open a pouch!",
 			jajko = "Hatch this egg. A friend for the road!",
-			zagroda = "Your pets live here. Let me show you!",
+			zagroda = "Let me show you how to equip a pet!",
 			drzewko = "Here are Diamonds. Unlock a skill slot, then a skill!",
 			karczmarz = "The Innkeeper has quests. Take one!",
 			mistrz = "Play with the Game Master. Roll!",
@@ -458,25 +457,6 @@ return {
 			questy = {
 				tytul = "QUESTS!",
 				tekst = "Finish quests, then claim rewards here.",
-			},
-		},
-		plansza = {
-			{
-				tytul = "PETS HELP YOU",
-				tekst = "Your pet follows you and gives a bonus in every fight.",
-				s = 5.0,
-			},
-			{
-				tytul = "EQUIP",
-				tekst = "Open PETS and drag a pet to EQUIPPED. It follows you!",
-				s = 7.0,
-				po = "zalozenie",
-				maks_s = 25.0,
-			},
-			{
-				tytul = "PET PEN",
-				tekst = "Pets left in the Pen catch fish for you!",
-				s = 6.0,
 			},
 		},
 		zamknij = "CLOSE",
@@ -607,26 +587,7 @@ return {
 			},
 			zagroda = {
 				{
-					okno = "OknoPetow",
-					plansza = { 2, 2 },
-					warunek = "tekst_widoczny",
-					tekst = "EQUIPPED 0/2",
-					szukaj = {
-						sciezka = "Panel/Backpack/Pet01",
-					},
-					napis = "DRAG TO EQUIPPED",
-				},
-				{
-					okno = "OknoPetow",
-					plansza = { 2, 3 },
-					szukaj = {
-						nazwa = "Equipped",
-					},
-					napis = "YOUR PET FOLLOWS YOU",
-				},
-				{
 					okno = "",
-					plansza = { 2, 2 },
 					szukaj = {
 						hud = "Pets",
 					},
@@ -721,24 +682,23 @@ return {
 		strzalka_px = 74,
 		strzalka_ruch = 12,
 		brzeg_px = 70,
-		znacznik_px = 96,
 		znacznik_nad = 6.5,
 		znacznik_ruch = 0.9,
 		napis_wys = 40,
 		znacznik_zasieg = 5000,
-		plansza_okno = 0.62,
-		plansza_min = 0.75,
-		plansza_odstep = 6,
+		znak_px = 78,
+		znak_obrys_px = 4,
+		znak_tetno = 1.2,
+		obrys_okres_s = 0.9,
+		obrys_wypelnienie = 0.82,
 	},
 	czasy = {
 		odswiez_s = 0.2,
 		nagroda_s = 3.2,
 		rada_s = 4.0,
 		pozegnanie_s = 4.2,
-		plansza_zasieg = 18.0,
 		odstep_zdarzen_s = 0.5,
 		petla_serwera_s = 1.0,
-		blisko_st = 14.0,
 	},
 	przypadki = {
 		{
@@ -2620,5 +2580,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "37cd03e986e8",
+	skrot = "c97fca6945b3",
 }

@@ -336,12 +336,24 @@ class TestZrodel(unittest.TestCase):
         for akcja, flaga in (("sztuka", "sztuka"), ("jajko", "jajko")):
             cialo = s.split("function SAMO.%s(" % akcja, 1)[1].split("\nend\n", 1)[0]
             self.assertLess(cialo.index("w.st.dary.%s = true" % flaga), cialo.index("wolaj(f"), akcja)
-        # plansza petów przy oknie: liczona obok panelu okna (bez starego prawego dolnego rogu)
+        # Karol 17.12.2026: zagroda bez planszy kart — kursor w oknie petów (D.pokaz), znak „!” zamiast strzałki nad
+        # celem, obwódka celu walki (Highlight); bez planszy w danych i w kliencie
         k = bez_komentarzy(czytaj(ZR, KLIENT))
-        self.assertIn("ulozPlansze(okno)", k)
-        self.assertNotIn("UDim2.new(1, -12, 1, -12)", k)
-        self.assertIn("Vector2.new(620, 150)", k)
-        self.assertIn("Size = UDim2.fromOffset(620, 150)", k)
+        self.assertNotIn("plansza", json.dumps(D["teksty"]))
+        self.assertNotIn("plansza_auto", D)
+        self.assertNotIn("ulozPlansze", k)
+        self.assertNotIn("stronaPlanszy", k)
+        self.assertTrue(D["etapy"]["zagroda"].get("pokaz"))
+        self.assertIs(D["etapy"]["zagroda"].get("swiat"), False)
+        self.assertEqual(D["etapy"]["zagroda"]["koniec"]["zdarzenie"], "plansza")
+        self.assertIn('zdarzenia:FireServer("plansza")', k)
+        self.assertIn('Highlight', k)
+        self.assertIn("slime", D["teksty"]["znak_obrys"])
+        self.assertIn("krol", D["teksty"]["znak_bez"])
+        self.assertEqual(D["teksty"]["znak"], "!")
+        self.assertNotIn("Strzalka", k.split("local znacznik = ", 1)[1].split("local function iskry", 1)[0])
+        self.assertRegex(D["pokaz"]["kursor"], r"^rbxassetid://\d+$")
+        self.assertEqual(D["okna"]["wskazowki"]["zagroda"], [{"okno": "", "szukaj": {"hud": "Pets"}, "napis": "OPEN PETS"}])
 
 
 # ====================================================================================== 4. styki z innymi pakietami

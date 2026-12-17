@@ -13950,7 +13950,21 @@
       "approved_at": "2026-12-17T15:30:46+00:00",
       "approved_sha256": "914419e46142b011d9009ea72752c15478d06b80140c7a6598c8e9e571d73b21",
       "roblox_image": "138815190783353"
+    },
+    "KursorPoradnika": {
+      "created_at": "2026-12-17T17:22:12+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/Poradnik/KursorPoradnika.png",
+      "usage": "Poradnik: kursor w oknie petow pokazuje przeciagniecie peta na EQUIPPED (Karol 17.12: ruch muszka)",
+      "notes": "Rysowany skryptem (PIL), bez generatora; grot w (0.19, 0.105) obrazu",
+      "updated_at": "2026-12-17T17:22:31+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-17T17:22:12+00:00",
+      "approved_sha256": "204daaeedc91c46287e1d094c2e66eb0e1aca39eb98b305a7deaf13eb948a2c1",
+      "roblox_image": "114179480941916"
     }
   },
-  "updated_at": "2026-12-17T15:30:46+00:00"
+  "updated_at": "2026-12-17T17:22:31+00:00"
 }

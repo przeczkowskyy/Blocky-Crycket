@@ -60,9 +60,6 @@
     {"pakiet": "miasteczko_bazar_gra", "kontenery": ["MiasteczkoBazarGra"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
      "uwagi": "bariery i punkty E w Bariery/PunktyE — serwer bazaru nie usuwa ich w wydaniu"},
-    {"pakiet": "wskazowki_gry", "kontenery": ["WskazowkiGry"], "wydanie": [], "proby": [],
-     "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
-     "uwagi": "bez --skrypty: pełna budowa (mały kontener)"},
     {"pakiet": "poradnik", "kontenery": ["Poradnik"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": ["Sygnaly/SterowanieProby", "Sygnaly/SterowanieProbyKlienta"],
      "zakazane_w_wydaniu": {"PoradnikWProbie": true}, "haczyki_gry": {},
@@ -80,6 +77,7 @@
      "uwagi": "efekty broni legendarnych i Unique (3.12.2026, propozycja): klient czyta tag EfektyBroni i atrybuty uchwytu (Rzadkosc, KolorEfektu, Efekty) i tworzy efekty lokalnie; wzór w swiat/efekty_broni/README.md; pełna budowa (mały kontener)"}
   ],
   "poza_wydaniem": {
+    "wskazowki_gry": "usunięte z gry 17.12.2026 (Karol: „Wywal zupełnie te GOALE”) — pasek GOAL i znaczniki wskazówek celu; kontener WskazowkiGry zdjęty ze Studio, źródła zostają w swiat/wskazowki_gry",
     "pet_arena": "osobna gra (własny --publikacja)",
     "bonk": "osobna gra (własny --publikacja); kontener usunięty z miejsca B&C 26.11",
     "ewolucja": "osobna gra (Monster Evolution, własny --publikacja); kontenera nie ma w miejscu B&C",

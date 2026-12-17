@@ -13,6 +13,18 @@ drzewka) są zapisane w profilu (`dary`), więc nie powtarzają się. W próbach
 poradnik się nie włącza, chyba że kontener ma `PoradnikWProbie = true` (ustawia to tylko `testy/proba_play.py`;
 w wydaniu ten atrybut jest zakazany).
 
+**Znaki i krok petów (Karol 17.12.2026, po własnym przejściu):** „Wywal tą strzałkę. Wystarczy żółty wykrzyknik” — nad
+celem w świecie zamiast żółtej strzałki z podpisem (BLACKSMITH, WIZARD…) stoi sam żółty „!” jak nad królem bramy
+(`teksty.znak`), a w kroku „krol” nic (król bramy ma własny „!”, `znak_bez`). Slime: „dodaj temu slimowi po prostu żółtą
+migającą obwódkę zamiast takiej strzałki” — Highlight na lokalnym widoku potwora `LasPasGra/Widoki/<id>` (`znak_obrys`,
+`ui.obrys_*`). Strzałka przy krawędzi ekranu, gdy cel jest poza kadrem, zostaje. Krok zagrody: „Tutorial przy
+zwierzakach dalej zbugowany. Po prostu pokaż, jak się zakłada, i tyle. Zrób w oknie UI petów ruch muszką” — plansza
+3 kart usunięta; bez przeniesienia (`swiat: False`); strzałka na PETS, a w oknie petów kursor (rysunek
+`assets/processed/Poradnik/KursorPoradnika.png`, numer z `assets/manifest.json`) chwyta peta z plecaka i przeciąga go na
+wolne miejsce EQUIPPED, z podpisem DRAG A PET HERE (`pokaz` w `dane.py`). Krok kończy się po dwóch pętlach pokazu przy
+otwartym oknie albo zaraz po zmianie peta za graczem (zdarzenie klienta nadal nazywa się „plansza”). Pasek GOAL
+(`swiat/wskazowki_gry`) zniknął z gry tego samego dnia.
+
 **Obowiązkowy (D-282, Karol 15.12.2026):** „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze
 przedmioty, misje i pety właśnie na nim zdobywa.” Przycisku SKIP TUTORIAL i okna potwierdzenia nie ma, a serwer nie
 przyjmuje pominięcia od klienta (zdarzenie `pomin` jest pomijane).
@@ -29,8 +41,8 @@ ulepszenia i tak idzie dalej (`rybki.proby_ulepszenia`). Napisy FREE / „IT'S F
 
 **Start dopiero przy królu (D-292):** na starcie poradnik nie przenosi gracza pod króla (stał w zasięgu scenki bramy,
 więc scenka ruszała sama) — tylko obraca postać przodem do króla (`skok.krol_obrot`, bez zasłony); „!” nad królem,
-linijka celu „TALK TO THE KING”. **Plansza petów idzie sama** (D-292): bez NEXT, pasek czasu karty; karta EQUIP
-przechodzi po założeniu peta (`plansza_auto`), najwyżej po 25 s. **Król przy portalu** (D-292, `KrolPortalu.client.luau`,
+linijka celu „TALK TO THE KING”. ~~Plansza petów idzie sama (D-292)~~ — od 17.12.2026 zamiast planszy kursor w oknie
+petów (wyżej). **Król przy portalu** (D-292, `KrolPortalu.client.luau`,
 osobny skrypt w kontenerze — zostaje po końcu poradnika): gracz z Forest Gem (`GemLasu`) i zamkniętym portalem widzi
 króla przy gnieździe z „!” i dymkiem „Put the Forest Gem here!”; po włożeniu gemu król się żegna i znika.
 
@@ -46,9 +58,7 @@ broń — kuźnia nic nie robi przy broni w ręku. Pomiar lejka: profil `samo` (
 `PoradnikSamo` (ostatni taki krok), liczniki kontenera `Samoczynnych` i `OstatnieSamo` („krok:wynik”). Gracz nie widzi
 przycisku ani napisu — dostaje po prostu następny krok.
 
-**Plansza petów przy otwartym oknie** (D-282, telefon): liczona obok panelu okna (pod, nad, z prawej, z lewej) w skali do
-0,62 skali ekranu; gdy obok nie mieści się co najmniej 0,75 tej wielkości (mały telefon), stoi u góry ekranu na pasie
-tytułu okna — nie zasłania przycisków okna petów (wcześniej w prawym dolnym rogu zasłaniała kartę peta i UNEQUIP).
+~~Plansza petów przy otwartym oknie (D-282)~~ — plansza usunięta 17.12.2026.
 
 **Kuźnia (plik Pawła, w porozumieniu, D-280):** wydawalny sygnał serwera `Workspace/Kuznia/Sygnaly/Poradnik`
 (BindableFunction, tylko serwer): `"stan"` → `{ egzemplarzy, bronWReku, bronDoZaklecia, skladniki, tokeny }`,
@@ -112,7 +122,7 @@ kroku do próby zabezpieczenia) i `Sygnaly/SterowanieProbyKlienta` (klient: `sta
 | `logika_poradnika.py` | lustro `zrodla/LogikaPoradnika.luau` (kto dostaje poradnik, profil, przejścia, wydatki kroków, warunki końca) |
 | `zrodla/SerwerPoradnika.server.luau` | serwer: start dla konta, krok w profilu, blokada wydatków i Rybki na start, dar, warunki końca, składniki po slime'ie, pierwsza broń, przeniesienie do celu |
 | `zrodla/KrolPortalu.client.luau` | klient: król przy gnieździe portalu po pierwszym bossie (D-292) |
-| `zrodla/KlientPoradnika.client.luau` | klient: linijka celu, strzałki w świecie / przy krawędzi / w oknach, król przy celach, plansza petów, wyskoki, zasłona przejścia, pożegnanie |
+| `zrodla/KlientPoradnika.client.luau` | klient: linijka celu, żółty „!” nad celem / obwódka slime'a / strzałka przy krawędzi, strzałki w oknach, kursor w oknie petów, król przy celach, wyskoki, zasłona przejścia, pożegnanie |
 | `zbuduj.py` | budowa w Studio: `--sucho`, `--skrypty`, `--od-nowa`, `--bez-od-nowa`, `--usun`, `--publikacja` |
 | `testy/test_poradnika.py` | testy offline (dane, logika w luau_mini, źródła, styki z innymi pakietami, wydanie) |
 | `testy/proba_play.py` | próba w Play: cały poradnik za strzałkami, zrzut każdego kroku (folder poza repo); `--do <krok> --ponownie` — ponowne wejście w połowie; `--samo` — ciche zabezpieczenie (kowal, biżuteria, jajko: czas kroku przez haczyk `czas`), ponowne wejście po nim i profil „pominiety” z 1365 |

@@ -12,10 +12,10 @@ z haczyka klienta). Do celów kroków poradnik sam przenosi postać (druga runda
 przestawia gracza (poza slime'em, do którego gracz idzie sam). Nazwy kont w zapisanych wynikach są maskowane.
 Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P01b obrót do króla bez przeniesienia, scenka nie
 rusza sama (D-292) · P02 scenka króla ze zdaniem o kotce, brama (gracz podchodzi) · P02b dar Rybek na kroki (D-292) ·
-P03 slime (strzałka, walka, +6 składników) · P04 kowal (przeniesienie, wykucie za pełną cenę, pierwsza broń w ręku) ·
+P03 slime (walka, +6 składników) · P03b obwódka na slime'ie · P04 kowal (przeniesienie, wykucie za pełną cenę, pierwsza broń w ręku) ·
 P04b blokada poradnika (wydatek spoza kroku odrzucony, dymek odmowy) · P05 ulepszenie oceny (rolki po 15) · P06 mag
 (przeniesienie, pełna cena) · P07 biżuteria (cena sakwy) · P08 jajko (przeniesienie, cena jajka) · P09 zagroda
-(przeniesienie, plansza idzie sama, okno petów) · P10 drzewko (dar Diamentów, SKILL SLOT I i pierwsza umiejętność klasy — D-297, slot 1) · P11 karczmarz (przeniesienie,
+(strzałka na PETS, kursor w oknie petów — Karol 17.12) · P10 drzewko (dar Diamentów, SKILL SLOT I i pierwsza umiejętność klasy — D-297, slot 1) · P11 karczmarz (przeniesienie,
 quest) · P12 mistrz gier (przeniesienie, rzut) · P13 pożegnanie, profil (koniec), wskazówki wracają · P14 konsola bez
 błędów poradnika · P19 król przy gnieździe portalu po zdobyciu Forest Gem (D-292).
 Po --do <krok> (D-280, 15.12.2026): --ponownie — P15 ponowne wejście w połowie (haczyk "ponownie": pamięć serwera od zera,
@@ -660,7 +660,8 @@ def main():
                     time.sleep(1.2)
                     if proba == 0:
                         zrzut("06_slime_blisko")
-                        zapisz("slime_blisko", klient())
+                        obrys_slime = klient()
+                        zapisz("slime_blisko", obrys_slime)
                     luau(KOD["walcz"] % sl["id"], "Client")
                     trwa = czekaj(lambda: js(KOD["walka_trwa"], "Client").get("w"), 12)
                     if trwa:
@@ -684,6 +685,10 @@ def main():
                     time.sleep(0.6)
                     zrzut("08_nagroda_6_skladnikow")
                 sv = serwer()
+                # P03b (Karol 17.12.2026): migająca żółta obwódka na slime'ie zamiast strzałki
+                ob = locals().get("obrys_slime") or {}
+                punkt("P03b", ob.get("podpis") == "obrys" and "Widoki" in str(ob.get("obrys")) and not ob.get("znacznik"),
+                      "znak %s, obwódka na %s" % (ob.get("podpis"), ob.get("obrys")))
                 punkt("P03", wygrana and bool(nag) and sv.get("krok") == "kowal",
                       "walki (poziom slime'a, krok po walce): %s; wyskok nagrody %s; krok %s" % (proby, bool(nag), sv.get("krok")))
                 if do_kroku == "slime":
@@ -786,43 +791,37 @@ def main():
                       and (sv0.get("zloto") or 0) - (sv.get("zloto") or 0) == CENY["jajko"],
                       "przejście %s (%.1f st od jajka); pety %s → %s; krok %s; Rybki przed %s, po %s"
                       % (sk, odl(pz, c), sv0.get("pety"), sv.get("pety"), sv.get("krok"), sv0.get("zloto"), sv.get("zloto")))
-                # P09 zagroda: strzałka, plansza, okno petów
-                sk, pz = czekaj_skok("zagroda", 40)
-                kl = klient()
-                c = kl.get("cel") or [931.4, 4.9, -714.6]
-                skok_zagroda = sk == "zagroda:ok" and odl(pz, c) < 10
-                zrzut("26_zagroda_po_przeniesieniu")
-                pl = czekaj(lambda: (lambda w: w if w.get("plansza") == 1 else None)(klient()), 10, 0.3)
-                zrzut("27_plansza_1")
-                # D-292: bez NEXT — karta 1 przechodzi sama (pasek czasu), karta EQUIP po założeniu peta, karta 3 sama
+                # P09 zagroda (Karol 17.12.2026: „pokaż, jak się zakłada, i tyle… ruch muszką”): bez przeniesienia i bez
+                # planszy kart — strzałka na PETS, w oknie petów kursor przeciąga peta na EQUIPPED, krok idzie dalej sam
+                time.sleep(1.5)
+                zrzut("26_zagroda_start")
                 t_pl = time.time()
-                strony, slad = [], []
-                while time.time() - t_pl < 75:
+                slad, pokaz0, pokaz_max = [], None, 0.0
+                while time.time() - t_pl < 60:
                     kl = klient()
-                    if kl.get("plansza") and (not strony or strony[-1] != kl["plansza"]):
-                        strony.append(kl["plansza"])
-                        if kl["plansza"] == 3:
-                            zrzut_raz("30_plansza_3", 0.2)
+                    pk = kl.get("pokaz") or {}
                     if kl.get("krok") == "drzewko" or krok_serwera() == "drzewko":
                         break
-                    if kl.get("oknoTekst") and kl.get("oknoSrodek") and kl.get("plansza") == 2 and kl["oknoTekst"] != "CLOSE":
-                        if not slad or slad[-1] != kl["oknoTekst"]:
-                            slad.append(kl["oknoTekst"])
-                        if kl["oknoTekst"] == "OPEN PETS":
-                            zrzut_raz("28_plansza_2_strzalka_pets")
-                        if kl["oknoTekst"] in ("DRAG TO EQUIPPED", "YOUR PET FOLLOWS YOU"):
-                            zrzut_raz("29_okno_petow_strzalka_equip")
+                    if pk.get("kursor"):
+                        pokaz0 = pokaz0 or pk
+                        pokaz_max = max(pokaz_max, pk.get("czas") or 0)
+                        zrzut_raz("28_okno_petow_kursor_chwyt", 0.0)
+                        if (pk.get("czas") or 0) > 1.1:
+                            zrzut_raz("29_okno_petow_kursor_przeciaga", 0.0)
+                    elif kl.get("oknoTekst") == "OPEN PETS" and kl.get("oknoSrodek"):
+                        if not slad or slad[-1] != "OPEN PETS":
+                            slad.append("OPEN PETS")
+                        zrzut_raz("27_strzalka_pets")
                         klik(kl["oknoSrodek"])
-                        time.sleep(1.2)
-                    else:
-                        time.sleep(0.4)
+                        time.sleep(1.0)
+                    time.sleep(0.2)
                 t_pl = time.time() - t_pl
                 sv = serwer()
-                zapisz("zagroda", {"slad": slad, "serwer": sv, "plansza": pl, "strony": strony, "czas_s": round(t_pl, 1)})
-                punkt("P09", skok_zagroda and bool(pl) and sv.get("krok") == "drzewko" and strony[:1] == [1] and 3 in strony
-                      and any(x in slad for x in ("DRAG TO EQUIPPED", "YOUR PET FOLLOWS YOU")),
-                      "przejście %s (%.1f st od E); plansza sama: karty %s w %.0f s; strzałki: %s; krok %s"
-                      % (sk, odl(pz, c), strony, t_pl, slad, sv.get("krok")))
+                zapisz("zagroda", {"slad": slad, "serwer": sv, "pokaz": pokaz0, "czas_s": round(t_pl, 1)})
+                punkt("P09", sv.get("krok") == "drzewko" and slad == ["OPEN PETS"] and bool(pokaz0)
+                      and bool((pokaz0 or {}).get("podpis")) and "Pet01" in str((pokaz0 or {}).get("zDo")),
+                      "strzałki: %s; kursor %s (z → do: %s), pokaz do %.1f s; krok %s po %.0f s"
+                      % (slad, bool(pokaz0), (pokaz0 or {}).get("zDo"), pokaz_max, sv.get("krok"), t_pl))
                 # P10 drzewko
                 gemy0 = sv.get("gemy")
                 time.sleep(1.0)

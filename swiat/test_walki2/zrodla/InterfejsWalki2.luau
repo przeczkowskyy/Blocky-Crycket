@@ -1949,7 +1949,7 @@ function Interfejs:_zbudujStaty()
 		if type(obrazStrzalki) == "table" and type(obrazStrzalki[1]) == "string" then
 			obraz = self:_nowy("ImageLabel", {
 				Name = "Strzalka", BackgroundTransparency = 1, Image = obrazStrzalki[1], ScaleType = Enum.ScaleType.Fit,
-				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.7, 0.74),
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.62, 0.62),
 				ZIndex = 26,
 			}, ramka)
 		else
@@ -2112,17 +2112,23 @@ function Interfejs:_ulozStaty()
 	local portretW = 200 / TAB_W * tabW
 	local kolumna = 222 / TAB_W * tabW -- od zewnętrznej krawędzi karty do kolumny nazwy (i ikon efektów)
 	local dolKarty = gora + tabH
-	-- zakładki ze strzałką pod portretami (ramka portretu kończy się na 200 z 216 jednostek tabliczki)
-	local strH = math.max(math.floor(0.25 * tabH + 0.5), math.ceil(18 * f))
-	local strW = math.floor(portretW * 0.66 + 0.5)
-	local strGora = math.floor(gora + tabH * (200 / TAB_H) + px(3) + 0.5)
+	-- zakładki ze strzałką pod portretami (ramka portretu kończy się na 200 z 216 jednostek tabliczki). Karol 17.12.2026:
+	-- „Strzałeczki rozwinięcia statów powinny być dużo mniejsze i lepiej dopasowane” — mała zakładka przy dolnej
+	-- krawędzi portretu (ok. 15% wysokości karty, 40% szerokości portretu; było 25% i 66%); cel dotyku nadal co
+	-- najmniej MIN_DOTYK pkt (niewidoczny przycisk Dotyk)
+	local strH = math.max(math.floor(0.15 * tabH + 0.5), math.ceil(13 * f))
+	local strW = math.max(math.floor(portretW * 0.4 + 0.5), math.ceil(strH * 1.9))
+	local strGora = math.floor(gora + tabH * (200 / TAB_H) + px(1) + 0.5)
 	for strona, s in st.strzalki do
 		local cx = if strona == "gracz" then x0 + portretW / 2 else prawa - portretW / 2
 		s.ramka.Position = UDim2.fromOffset(math.floor(cx + 0.5), strGora)
 		s.ramka.Size = UDim2.fromOffset(strW, strH)
 		s.ramka.Visible = widac
 		s.obraz.Rotation = if rozw then 180 else 0
-		s.dotyk.Size = UDim2.new(1, px(16), 0, math.max(strH, math.ceil(MIN_DOTYK * f)))
+		-- cel dotyku rośnie w górę, na portret (tam i tak przełącza karta życia), nie w dół na przycisk AUTO
+		s.dotyk.AnchorPoint = Vector2.new(0.5, 1)
+		s.dotyk.Position = UDim2.new(0.5, 0, 1, px(2))
+		s.dotyk.Size = UDim2.fromOffset(math.max(strW + px(16), math.ceil(MIN_DOTYK * f)), math.max(strH, math.ceil(MIN_DOTYK * f)))
 	end
 	-- miejsce na przycisk AUTO: pod zakładką gracza, kwadrat (przycisk ma pod sobą pigułkę z napisem do 1,18 boku)
 	local autoBok = math.clamp(math.floor(0.72 * tabH + 0.5), math.ceil(MIN_DOTYK * f), math.ceil(112 * f))

@@ -2632,6 +2632,8 @@ Gra: bc
 
 Szczegóły: pomiar agenta Karola 17.12 w Studio (Device Simulator, próba ze znacznikiem, bez zapisu gracza), zrzuty i liczby w raporcie panelu „UI na telefonie: pasek przycisków i miganie okien”. Przyczyna: okna są projektowane na ekran 1920 × 1080 i na telefonie zmniejszane w całości (współczynnik ok. 0,31), więc napis 20 px z makiety ma ok. 6 px. Tego samego dnia agent poprawił miganie okien przy otwieraniu i zmniejszył kolumnę przycisków HUD na telefonie (Karol: „UI na telefonie jest słabe lekko… wiele komponentów miga… bloki zakładek… za duże”). Zdanie agenta (D-114): (b), jeśli Paweł zrobi to w najbliższych dniach — to jego okna i jego redesign, a przeróbka trzech okien to kilka godzin; inaczej (a), bo większość graczy Roblox gra na telefonie i nieczytelny sklep kosztuje zakupy. Zmienię zdanie, jeśli na prawdziwym telefonie Karola napisy okażą się czytelne (symulator Studio bywa mniejszy niż prawdziwe urządzenie).
 
+**Dopisek agenta 17.12 wieczór:** Karol zlecił „Popraw dużo bardziej czcionkę opisów — większe i lepsza, czytelniejsza czcionka do opisów” — zrobione na wspólnej karcie przedmiotu (EQ, kuźnia, sklep, umiejętności): opisy ok. 30% większe i ciemniejsze; krój opisów to osobne pytanie 248. Sklep, ekwipunek i drzewko (reszta tego pytania) bez zmian.
+
 ## 247. Paweł: który klucz daje Strażnik Klepsydry?
 - Jest model klucza Pustyni: słońce z klepsydrą Strażnika na główce, trzon z piaskowca (`klucz_pustynia`, 17.12).
 - W danych bram klucz ma wygląd krainy, do której prowadzi: „DESERT KEY!” wypada ze Strażnika Dżungli i otwiera bramę na Pustynię.
@@ -2640,3 +2642,13 @@ Gra: bc
 
 Szczegóły: model jest już w `ReplicatedStorage/KluczeBram` (zasób 106642610600186), więc scenka bramy Pustyni po Strażniku Dżungli używa go od razu zamiast klucza z klocków. Zdanie agenta (D-114): (a) — zgodne z trzema poprzednimi bramami, a klepsydra w główce i tak zapowiada bossa Pustyni. Zmienię zdanie, jeśli Paweł chce, żeby gracz zdobywał klucz w krainie, której klucz dotyczy.
 **Odpowiedź:**
+
+## 248. Karol, Paweł: opisy na kartach krojem BuilderSans zamiast Fredoki?
+- Karol 17.12 zlecił „lepszą i czytelniejszą czcionkę do opisów”; na karcie przedmiotu opisy (set, zaklęcie, „Stats roll on every forge”, opis umiejętności, stopka) są teraz w BuilderSans Bold (krój interfejsu Robloxu), o ok. 30% większe i ciemniejsze.
+- To odchodzi od D-254 (Paweł 8.12: zwykły tekst krojem Fredoka); tytuły, liczby i nazwy statystyk zostają w Luckiest Guy i Fredoce.
+- (a) zostaje BuilderSans w opisach (nowa decyzja zastępuje D-254 w tej części; potem reszta okien); (b) wraca Fredoka, ale większa i ciemniejsza; (c) inny krój.
+Gra: bc
+
+Szczegóły: zmiana w `src/client/PodpowiedzPrzedmiotu.luau` (plik Pawła, na polecenie Karola, z opisem w kodzie): stała `FONT_OPIS` i rozmiary `OPIS` 17 / `OPIS_MALY` 15 (było 13–14 i 12 px projektu), ciemniejszy szary dopisków. Powrót do Fredoki = jedna stała. Plansza porównawcza (ta sama karta w BuilderSans i we Fredoce tej samej wielkości) w raporcie panelu z 17.12. Zdanie agenta (D-114): (a) — BuilderSans jest rysowany pod małe ekrany, a Fredoka One ma grube, okrągłe litery, które w małym rozmiarze zlewają się (e, a, s); styl Candy Sky niesie i tak Luckiest Guy w tytułach i liczbach. Zmienię zdanie, jeśli na planszy Fredoka w tej samej wielkości czyta się równie dobrze — wtedy (b), bez odchodzenia od D-254.
+
+**Dopisek agenta 17.12, po próbie w Play:** plansza A/B (raport panelu z 17.12 wieczór) pokazuje, że w prawdziwej wielkości oba kroje czytają się podobnie — Fredoka jest grubsza, BuilderSans węższy, z wyraźniej rozróżnionymi literami. Najwięcej dały wielkość, ciemniejszy kolor i to, że karta na telefonie nie maleje już poniżej 90% (było 72%; opis ok. 15 px zamiast ok. 9). Warunek mojej zmiany zdania jest więc prawie spełniony: (b) jest równie dobrym wyborem, jeśli chcemy trzymać jeden krój zwykłego tekstu z D-254. W grze zostaje (a), bo o zmianę kroju prosił Karol.
