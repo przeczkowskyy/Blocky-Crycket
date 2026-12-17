@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 00:50 · Claude Code u Karola (sesja nocna: trzy epickie sety Pustyni w grze)
+- **Epiki Pustyni (Lv 38) w grze i w kuźni:** Pancerz Skarabeusza (Wojownik, korbacz i tarcza), Strój Cierniogona (Zwiadowca, łuk), Szaty Piaskowira (Mag, kostur) — 15 części zbroi, 3 bronie, tarcza; 19 modeli i 19 ikon wgranych (zatwierdzone przez Roblox), w `ZbrojeKota` i `BronieKlas`; Index (+19 pozycji), premie setów (epiki na końcu klasy, istniejące sety bez zmian), przymierzalnia, walki, `IkonyPrzedmiotow`. Liczby epików robocze (×0,9 legendy).
+- **Kaptur Cierniogona:** kołnierz wystawał przed głowę i zasłaniał pyszczek; teraz tylko na barkach i karku, twarz odsłonięta, kontrola 7 ras czysta. Uwaga agenta głównego: kaptur i hełm Skarabeusza z tyłu wyglądają jak wiaderko — do poprawki na końcu serii (zadanie).
+- **Kuźnia:** szczebel epicki Pustyni bierze epiki Pustyni (nie Dżungli); zwykłe i rzadkie nadal pożyczane z Dżungli (`zapasZPoprzedniej`). `DaneKuzniPrzypadki.luau` przycięty z 196 689 do 183 819 znaków (mniej powtórzeń w dwóch grupach przypadków, pokrycie krain, klas, rzadkości i odmów zachowane, 448 przypadków). Testy 23/23, próba Play 10/10 (wykucie i założenie epika), 0 błędów konsoli.
+- **Pliki Pawła** (na polecenie Karola, komentarze „Karol 18.12 (zadanie: epiki Pustyni …)”): `swiat/kuznia/*`, `src/shared/{IkonyPrzedmiotow,PremieSetow,ZbrojeGladkieIndeks,IndeksPrzedmioty}`. Nie publikowane — wejdzie w porannej publikacji.
+- **Commity:** b07db8e9, 3cf20352, bb73ef2f, d9d1ae62.
+
 ## 2026-12-18 00:40 · Claude Code u Karola (sesja nocna: jajko Pustyni działa, portrety potworów Pustyni w walce, zakładka DESERT w Indexie)
 - **Kupno jajka w Oazie (P07):** to nie był błąd gry. Jajko stoi za bramą Dżungli, a w scence klucza bramy podpowiedzi E są wyłączone i postać jest trzymana; w próbie z 17.12 klawisz poszedł w trakcie scenki. Po scence E kupuje i wykluwa peta (Gold −2700, licznik kupionych jajek +1) — potwierdzone w trzech próbach. Kod gry bez zmian; próba Pustyni (`swiat/pustynia_pas_gra/testy/proba_play.py`) czeka na koniec scenki, ma opcję `--tylko-jajko` i punkt P09 (Index).
 - **Portrety potworów Pustyni w panelu walki:** pięć przezroczystych renderów z Blendera (popiersia Piaskowira, Sfinksa i Strażnika), wgrane, zatwierdzone przez Roblox; rejestr `swiat/test_walki2/ikony_potworow.json`, moduł `IkonyPotworow` (20 wpisów) w Studio. Tryb `render.py portrety` w `swiat/pustynia_potwory`.
