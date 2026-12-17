@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-17T16:30:01+01:00",
+ "aktualizacja": "2026-12-17T16:42:23+01:00",
  "prace": [
   {
    "id": "ladowanie-kafle-1712",
    "tytul": "Ekran ladowania: ostre tlo z kafli",
    "stan": "w_toku",
+   "etap": "publikacja gry z ostrym tlem ekranu ladowania",
    "start": "2026-12-17T16:30:01+01:00",
-   "koniec_szacowany": "2026-12-17T17:30:01+01:00",
-   "aktualizacja": "2026-12-17T16:30:01+01:00",
+   "koniec_szacowany": "2026-12-17T17:15:00+01:00",
+   "aktualizacja": "2026-12-17T16:42:23+01:00",
    "obszary": [
     "tools/wybor_candy_gui.py",
     "tools/studio/build_loading_screen.luau",
