@@ -576,6 +576,9 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Pustynia: ocena czterech potworów przerobionych na wzór Hourglass Guardiana (D-295), `swiat/pustynia_potwory/podglad/runda_3.jpg` · Paweł · #wysoki #gra/bc
 - [x] 2026-12-16: szkice czterech potworów Pustyni na wzór Strażnika (D-295) · agent: Paweł #gra/bc
 - [x] 2026-12-17: pięć potworów Pustyni w Studio z animacjami ruchu i walki (pokaz, tylko Studio) — film `swiat/pustynia_potwory/podglad/potwory_w_grze.mp4` #gra/bc
+- [x] 2026-12-17: próbne walki z pięcioma potworami Pustyni w Studio (E „Fight”, wzorcowy bohater, bez łupu), Sfinks na czterech łapach siada w spoczynku — filmy `swiat/pustynia_potwory/podglad/walka_straznik.mp4`, `sfinks_mapa.mp4` #gra/bc
+- [ ] Pustynia: własne efekty umiejętności pięciu potworów i arena walk Pustyni (w toku 17.12) · agent: Paweł · #wysoki #gra/bc
+- [ ] Pustynia: balans Sfinksa i Strażnika (w symulacji 9–22% wygranych bohatera tego samego poziomu) · Paweł · #średni #gra/bc
 - [ ] Pustynia: prawdziwe walki z pięcioma potworami (pakiet `swiat/pustynia_pas_gra/`: statystyki, aktorzy, efekty umiejętności, brama) · agent: Paweł · #wysoki #gra/bc
 - [ ] Pustynia: jajko B do gry (D-293) · agent: Paweł · #średni #gra/bc
 - [ ] Pustynia: płynność z potworami na telefonie · Paweł · #średni #gra/bc

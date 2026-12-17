@@ -26,10 +26,13 @@
     "use": true
   },
   "kamienny_sfinks": {
+    "poprzednie": [
+      "100663465570230"
+    ],
     "etap": "zasob",
-    "sha256": "e6c66c11527572f7764c7cb0099e8ebe0729077eb5361bdfa8bb9ae1faa25640",
-    "czas": "2026-12-16 23:48",
-    "asset": "100663465570230",
+    "sha256": "b5ace04733ee41eab4111f230bc5b9d984c996f4b47ae1577227202a7b34ebf4",
+    "czas": "2026-12-17 00:37",
+    "asset": "114155410788874",
     "moderacja": "Approved",
     "use": true
   },

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 02:00 · Claude Code u Pawła (próbne walki z potworami Pustyni, Sfinks na czterech łapach)
+- **Na zlecenie Pawła** („pokaż mi walkę z jednym z nich… zróbmy, żeby Sfinks chodził na 4 łapach, a w spoczynku siadał”): z każdym z pięciu potworów Pustyni da się stoczyć próbną walkę w Studio — podchodzisz, **E „Fight”**, walczy wzorcowy bohater twojej klasy na poziomie potwora. Prawdziwy silnik walki i odtwarzacz, bez łupu i bez zapisu; **tylko w Studio** (przy publikacji gracze tego nie zobaczą).
+- **Umiejętności (nazwy, na bazie potworów Lasu):** Scarab — Rolling Boulder, Stone Skin; Sandwhirl — Molten Glass, Sand Wall; Scorpion — Cactus Sting (jad), Claw Slam; Sphinx — Stone Pounce, Crystal Gaze; Strażnik — Sand Quake, Sun Beam, Stone Skin. Efekty na razie ogólne (z Lasu).
+- **Sfinks** przebudowany: stoi i chodzi na czterech łapach, w spoczynku siada, przy graczu wstaje (13 klipów, nowy model w Roblox).
+- **Sprawdzone w Play:** po jednej walce z każdym (Strażnik trzy razy, w tym przez E), wszystkie wygrane, 0 błędów obsługi i choreografii, 60 kl./s; Sfinks chodzi i siada na mapie (film). **Słabe strony:** walka stoi na mapie w strefie potwora, nie na arenie; Sfinks i Strażnik za trudni dla bohatera tego samego poziomu (9–22% wygranych w symulacji); kula Sandwhirla zostaje w łapie; przedramiona Strażnika przenikają w przekręceniu klepsydry.
+- Pliki: `swiat/pustynia_potwory/do_gry/` (walka.py, WalkaSerwer/WalkaKlient, wdroz.py krok `walka`, PokazPotworow), `kamienny_sfinks.py`, `klipy/kamienny_sfinks.py`, filmy `podglad/walka_straznik.mp4`, `podglad/sfinks_mapa.mp4`; notatki: [[Zadania]].
+
 ## 2026-12-17 01:05 · Claude Code u Karola (modele 3D legend Pustyni)
 - **Na zlecenie Pawła** (`assets/refs/przedmioty_pustynia/ZLECENIE.md`), zgoda Karola 16.12 ok. 23:35 („resztę tokenów na modele 3D przedmiotów Pustyni”): trzy legendy z arkusza `pustynia_legendy.jpg`, metodą gładką z ikon; ikon nie generowano od nowa, bez Higgsfielda.
 - **Strażnik Klepsydry (Wojownik):** hełm z koroną promieni (twarz odsłonięta), kirys z głazów z klepsydrą, kamienne rękawice, pas z klamrą-zegarem, buty-kolumny; młot z pochyleniem w łapie (głowica wchodziła w głowę kota) i tarcza Zegara Słonecznego. Dwie rundy poprawek.

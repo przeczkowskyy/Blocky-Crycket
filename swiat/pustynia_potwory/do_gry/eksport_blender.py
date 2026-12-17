@@ -72,7 +72,10 @@ def main():
         bg.GLADKI[0] = False
         bp.eksport_glb(os.path.join(wyj, d["id"] + ".glb"), siatki, anim=False)
         print("E |", d["id"], len(siatki), "siatek,", sum(x["tri"] for x in opis[d["id"]]), "trójkątów")
-    json.dump(opis, open(os.path.join(wyj, "siatki.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    plik = os.path.join(wyj, "siatki.json")                     # eksport jednego potwora zostawia opis pozostałych
+    if os.path.isfile(plik):
+        opis = dict(json.load(open(plik, encoding="utf-8")), **opis)
+    json.dump(opis, open(plik, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 main()
