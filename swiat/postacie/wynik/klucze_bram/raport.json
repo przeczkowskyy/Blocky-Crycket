@@ -976,6 +976,59 @@
     0.002
    ],
    "ostrzezenia": []
+  },
+  {
+   "id": "klucz_pustynia",
+   "nazwa": "Desert Gate Key",
+   "rodzaj": "akcesorium",
+   "siatki": [
+    {
+     "nazwa": "klucz_pustynia",
+     "kosc": null,
+     "trojkaty": 1928,
+     "wierzcholki": 1096,
+     "wymiary": [
+      1.22,
+      2.9,
+      0.36
+     ],
+     "min": [
+      -0.61,
+      -1.07,
+      -0.18
+     ],
+     "max": [
+      0.61,
+      1.83,
+      0.18
+     ]
+    }
+   ],
+   "trojkaty_razem": 1928,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 10
+   },
+   "zaczep": "RightGripAttachment",
+   "typ_roblox": "Bron",
+   "zakres_od_zaczepu": [
+    [
+     -0.61,
+     -1.07,
+     -0.18
+    ],
+    [
+     0.61,
+     1.83,
+     0.18
+    ]
+   ],
+   "srodek_skrzynki_od_zaczepu": [
+    0.0,
+    0.38,
+    0.0
+   ],
+   "ostrzezenia": []
   }
  ],
  "uwagi_podgladu": [],
@@ -1003,6 +1056,8 @@
   "klodka_dzungla.fbx: siatki 1, kości 0, trójkąty 1176, wzrost 2.53 st., akcje brak -> ZGODNE",
   "klodka_dzungla.glb: siatki 1, kości 0, trójkąty 1176, wzrost 2.53 st., akcje brak -> ZGODNE",
   "ogniwo_dzungla.fbx: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE",
-  "ogniwo_dzungla.glb: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE"
+  "ogniwo_dzungla.glb: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE",
+  "klucz_pustynia.fbx: siatki 1, kości 0, trójkąty 1928, wzrost 2.90 st., akcje brak -> ZGODNE",
+  "klucz_pustynia.glb: siatki 1, kości 0, trójkąty 1928, wzrost 2.90 st., akcje brak -> ZGODNE"
  ]
 }

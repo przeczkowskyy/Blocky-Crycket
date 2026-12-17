@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 17:10 · Claude Code u Pawła (model klucza Bramy Pustyni)
+- **Na zlecenie Pawła** („stwórzmy model klucza Pustyni, który dropi Guardian”). Bez arkusza: główka to złoty pierścień słońca z dwunastoma ostrymi promykami (Paweł: „możesz je zostawić, fajnie wyglądają”), w środku klepsydra Strażnika (turkusowe szkło, złoty piasek); trzon z piaskowca ze złotymi obręczami i turkusowym paskiem; złoty ząb z turkusowym oczkiem i piramidka.
+- Wgrany (zasób 106642610600186) i wstawiony do `ReplicatedStorage/KluczeBram` — scenka bramy Pustyni bierze go zamiast klucza z klocków. Kłódka i ogniwo Pustyni nadal z klocków.
+- Pytanie [[Pytania otwarte]] #247: który Strażnik daje ten klucz.
+- Pliki: `swiat/postacie/klucze_bram.py` (`klucz_pustynia`), `klucze_bram_zasoby.json`, `wynik/klucze_bram/ikony/klucz_pustynia_ikona.png`, arkusz ikon, `swiat/bramy_krain/dane.py` (komentarz).
+
 ## 2026-12-17 16:50 · Claude Code u Pawła (porażka Strażnika i Sfinksa Pustyni)
 - **Na zlecenie Pawła** („efekt porażki dla Guardiana, niech się rozsypuje, i coś wymyślmy na Sfinksa”).
 - **Strażnik Klepsydry:** gdy wypada z niego łup (D-292), drży, świecące części gasną, a bryły walą się w stos, odbijają od ziemi i zapadają w kopczyk złotego piasku, który sypie się z klepsydry.

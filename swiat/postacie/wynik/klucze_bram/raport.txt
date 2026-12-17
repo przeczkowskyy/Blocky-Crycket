@@ -1,15 +1,15 @@
 RAPORT — klucze_bram
-KLUCZE BRAM KRAIN — klucz, kłódka i ogniwo łańcucha dla Bramy Leśnej, Bagiennej i Dżunglowej (9 modeli).
+KLUCZE BRAM KRAIN — klucz, kłódka i ogniwo łańcucha dla Bramy Leśnej, Bagiennej i Dżunglowej (9 modeli) oraz klucz
 
 Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
-Źródło: swiat/postacie/klucze_bram.py · wygenerowano 29.11.2026 poleceniem:
+Źródło: swiat/postacie/klucze_bram.py · wygenerowano 17.12.2026 poleceniem:
   python -B swiat/postacie/przebuduj.py klucze_bram
 Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
 
 PODSUMOWANIE
 - modele z kośćmi: klucze_bram_przymiarka
-- przedmioty (akcesoria): 9
-- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 24 plików, zgodnych 24
+- przedmioty (akcesoria): 10
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 26 plików, zgodnych 26
 - ostrzeżenia z raportu: 0; uwagi podglądu: 0
 
 ZNANE SŁABOŚCI
@@ -36,6 +36,7 @@ ogniwo_bagno           OgniwoAttachment           Inne         568  0,60 × 1,25
 klucz_dzungla          RightGripAttachment        Bron         932  1,09 × 2,99 × 0,55   (-0,06; -0,42; -0,04) 
 klodka_dzungla         KlodkaAttachment           Inne        1176  1,87 × 2,53 × 1,47   (-0,00; -0,17; 0,41)  
 ogniwo_dzungla         OgniwoAttachment           Inne         544  0,60 × 0,93 × 0,19   (-0,00; -0,00; -0,00) 
+klucz_pustynia         RightGripAttachment        Bron        1928  1,22 × 2,90 × 0,36   (-0,00; -0,38; -0,00) 
 attachment_pos = minus środek skrzynki siatki od punktu zaczepienia (w ramce zaczepu, przód +Z);
 importer stawia środek MeshPart w środku skrzynki, więc tak trzeba ustawić Attachment w Handle.
 
@@ -65,6 +66,8 @@ KONTROLA EKSPORTÓW
 - klodka_dzungla.glb: siatki 1, kości 0, trójkąty 1176, wzrost 2.53 st., akcje brak -> ZGODNE
 - ogniwo_dzungla.fbx: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE
 - ogniwo_dzungla.glb: siatki 1, kości 0, trójkąty 544, wzrost 0.93 st., akcje brak -> ZGODNE
+- klucz_pustynia.fbx: siatki 1, kości 0, trójkąty 1928, wzrost 2.90 st., akcje brak -> ZGODNE
+- klucz_pustynia.glb: siatki 1, kości 0, trójkąty 1928, wzrost 2.90 st., akcje brak -> ZGODNE
 
 PLIKI
 - klucze_bram_przymiarka.blend
@@ -113,6 +116,10 @@ PLIKI
 - przedmioty/ogniwo_dzungla.glb
 - przedmioty/ogniwo_dzungla_tekstury/
 - ikony/ogniwo_dzungla_ikona.png
+- przedmioty/klucz_pustynia.fbx
+- przedmioty/klucz_pustynia.glb
+- przedmioty/klucz_pustynia_tekstury/
+- ikony/klucz_pustynia_ikona.png
 - klucze_bram_ikony_arkusz.jpg
 - klucze_bram_porownanie.jpg
 - raport.json

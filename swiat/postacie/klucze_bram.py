@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""KLUCZE BRAM KRAIN — klucz, kłódka i ogniwo łańcucha dla Bramy Leśnej, Bagiennej i Dżunglowej (9 modeli).
+"""KLUCZE BRAM KRAIN — klucz, kłódka i ogniwo łańcucha dla Bramy Leśnej, Bagiennej i Dżunglowej (9 modeli) oraz klucz
+Bramy Pustyni (17.12, bez arkusza: pierścień słońca z klepsydrą Strażnika; kłódka i ogniwo Pustyni jeszcze z klocków).
 Status: propozycja. Wzór wyglądu: arkusze Pawła z 29.11.2026, assets/refs/klucze/ (opis w CZYTAJ.md):
   Las     — klucz z gałązki z sękami, główka-żołądź w rozwidleniu, złota obrączka, dwa zęby ze złotymi okuciami;
             kłódka-żołądź (brązowa łupina, złota czapeczka, srebrny pałąk, złota tarczka-liść z dziurką);
@@ -39,7 +40,7 @@ from swiat.postacie.biblioteka.postac import Akcesorium  # noqa: E402
 ID = "klucze_bram"
 FILMY = []
 WYNIK = os.path.join(TU, "wynik", ID)
-KRAINY = ("las", "bagno", "dzungla")
+KRAINY = ("las", "bagno", "dzungla")          # krainy z arkuszami (plansza porównania); Pustynia ma na razie sam klucz
 ARKUSZE = {"las": "klucz_las_arkusz.png", "bagno": "klucz_bagno_arkusz.jpg", "dzungla": "klucz_dzungla_arkusz.jpg"}
 NAZWY = {"las": "Forest", "bagno": "Swamp", "dzungla": "Jungle"}
 KLUCZ_CZUBEK = -1.05          # y czubka klucza (koniec wchodzący w dziurkę)
@@ -61,6 +62,9 @@ PALETA = {
     "zloto_b": "F2C230", "zloto_b_ciemne": "C99520", "zloto_b_jasne": "FFE27A", "turkus": "3FE7E2",
     "kamien": "D8C49A", "kamien_cien": "B09A6E", "kamien_ciemny": "8A7650", "liana": "4FA83E", "liana_ciemna": "2E7A2A",
     "pioro_cz": "D9422E", "pioro_po": "F08C2A", "pioro_zo": "F6B23A",
+    # Pustynia (bez arkusza Pawła — motyw słońca Little Sphinx i klepsydry Strażnika, Paweł 17.12)
+    "piaskowiec": "D9A35E", "piaskowiec_cien": "B07A3E", "piaskowiec_jasny": "F2CF94", "szklo_p": "8FF0E8",
+    "piasek_zloty": "FFC94A",
 }
 
 
@@ -326,6 +330,58 @@ def klucz_dzungla():
     return a
 
 
+def klucz_pustynia():
+    """Pustynia (Paweł 17.12: „model klucza Pustyni, który dropi Guardian”), bez arkusza: główka — złoty pierścień słońca
+    z dwunastoma promykami na przemian długimi i krótkimi (jak pierścień za głową Little Sphinx), w środku klepsydra
+    Strażnika (turkusowe szkło, złoty piasek, złote denka); trzon z piaskowca ze złotymi obręczami i turkusowym paskiem;
+    zęby — złoty ząb z turkusowym oczkiem i złota piramidka."""
+    a = _akc("klucz_pustynia", "Desert Gate Key", "RightGripAttachment", (0, -20, -35))
+    # koniec i zęby
+    a.blok("Koniec", (0.0, (KLUCZ_CZUBEK - 0.36) / 2, 0.0), (0.26, -0.36 - KLUCZ_CZUBEK, 0.26), "piaskowiec", "matowy",
+           faza=0.03)
+    a.blok("Zab lacznik", (0.12, -0.8, 0), (0.12, 0.44, 0.18), "zloto_b", "metal", faza=0.02)
+    a.blok("Zab", (0.27, -0.66, 0), (0.34, 0.17, 0.18), "zloto_b", "metal", faza=0.03)
+    a.blok("Zab oczko", (0.33, -0.66, 0.092), (0.1, 0.09, 0.02), "turkus", "swiecacy", rot=(0, 0, 45), faza=0.0)
+    a.ostroslup("Zab piramida", (0.34, -0.94, 0), (0.24, 0.3, 0.2), "zloto_b", "metal", rot=(0, 0, -90))
+    a.blok("Zab piramida cien", (0.2, -0.94, 0), (0.06, 0.26, 0.2), "zloto_b_ciemne", "metal", faza=0.0)
+    # trzon z piaskowca
+    a.walec("Obrecz dol", (0.0, -0.36, 0.0), (0.36, 0.12, 0.36), "zloto_b", "metal", segm=12, faza=0.02)
+    a.walec("Trzon", (0.0, 0.12, 0.0), (0.25, 0.86, 0.25), "piaskowiec", "matowy", segm=12, faza=0.03)
+    a.walec("Pasek", (0.0, 0.1, 0.0), (0.27, 0.06, 0.27), "turkus", "swiecacy", segm=12, faza=0.0)
+    for i, y in enumerate((-0.12, 0.32)):
+        a.walec("Rowek %d" % i, (0.0, y, 0.0), (0.265, 0.035, 0.265), "piaskowiec_cien", "matowy", segm=12, faza=0.0)
+    a.blok("Blysk trzonu", (-0.07, 0.18, 0.115), (0.04, 0.5, 0.03), "piaskowiec_jasny", "matowy", faza=0.0)
+    a.walec("Obrecz gora", (0.0, 0.58, 0.0), (0.36, 0.12, 0.36), "zloto_b", "metal", segm=12, faza=0.02)
+    a.walec("Szyja", (0.0, 0.67, 0.0), (0.2, 0.1, 0.2), "zloto_b_ciemne", "metal", segm=12, faza=0.0)
+    # główka: pierścień słońca z promykami i klepsydra w środku
+    with a.uklad(pos=(0.0, 1.13, 0.0)):
+        R = 0.42
+        _luk(a, "Pierscien", (0.0, 0.0), R, -90, 270, 16, 0.14, "zloto_b", "metal")
+        for i in range(12):
+            f = 360.0 * i / 12 - 90
+            dl = 0.24 if i % 2 == 0 else 0.15               # ostre promyki — Paweł 17.12: „fajnie wyglądają”
+            r0 = R + 0.04 + dl / 2
+            x, y = r0 * math.cos(math.radians(f)), r0 * math.sin(math.radians(f))
+            if i == 0:                                    # dół: promyk zasłania szyja
+                continue
+            a.ostroslup("Promyk %d" % i, (x, y, 0.0),
+                        (0.13 if i % 2 == 0 else 0.1, dl, 0.08), "zloto_b" if i % 2 == 0 else "piasek_zloty", "metal",
+                        rot=(0, 0, f - 90))
+        # klepsydra
+        for zn in (1, -1):
+            a.blok("Denko %+d" % zn, (0.0, zn * 0.27, 0.0), (0.34, 0.06, 0.2), "zloto_b", "metal", faza=0.015)
+            a.walec("Slupek %+d" % zn, (zn * 0.15, 0.0, 0.0), (0.045, 0.5, 0.045), "zloto_b_ciemne", "metal", segm=6,
+                    faza=0.0)
+            a.stozek("Banka %+d" % zn, (0.0, zn * 0.12, 0.0), (0.22, 0.24, 0.16), "szklo_p", "poswiata",
+                     rot=(0, 0, 0 if zn < 0 else 180), gora=0.18, segm=10)
+        a.stozek("Piasek dol", (0.0, -0.2, 0.0), (0.17, 0.1, 0.12), "piasek_zloty", "matowy", gora=0.25, segm=10)
+        a.stozek("Piasek gora", (0.0, 0.08, 0.0), (0.09, 0.06, 0.07), "piasek_zloty", "matowy", rot=(0, 0, 180),
+                 gora=0.3, segm=8)
+        a.walec("Struzka", (0.0, -0.02, 0.0), (0.025, 0.2, 0.025), "piasek_zloty", "matowy", segm=6, faza=0.0)
+        a.kula("Blysk", (-0.24, 0.26, 0.06), (0.1, 0.05, 0.03), "zloto_b_jasne", "polysk", segm=6)
+    return a
+
+
 def klodka_dzungla():
     a = _akc("klodka_dzungla", "Jungle Padlock", "KlodkaAttachment", (0, 25, 0))
     a.blok("Blok", (0.0, -0.32, -0.5), (1.6, 1.4, 1.0), "kamien", "matowy", faza=0.1)
@@ -371,7 +427,8 @@ def ogniwo_dzungla():
 
 BUDOWNICZE = {"klucz_las": klucz_las, "klodka_las": klodka_las, "ogniwo_las": ogniwo_las,
               "klucz_bagno": klucz_bagno, "klodka_bagno": klodka_bagno, "ogniwo_bagno": ogniwo_bagno,
-              "klucz_dzungla": klucz_dzungla, "klodka_dzungla": klodka_dzungla, "ogniwo_dzungla": ogniwo_dzungla}
+              "klucz_dzungla": klucz_dzungla, "klodka_dzungla": klodka_dzungla, "ogniwo_dzungla": ogniwo_dzungla,
+              "klucz_pustynia": klucz_pustynia}
 MODELE = tuple(BUDOWNICZE)
 
 

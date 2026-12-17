@@ -211,8 +211,31 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 7
+      "Y180": 1
     },
-    "sprawdzono": "2026-11-29 20:17"
+    "sprawdzono": "2026-12-17 16:15"
+  },
+  "klucz_pustynia": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/klucze_bram/przedmioty/klucz_pustynia.glb",
+    "sha256": "c6acf5a52b127fbc55727ac4934b11f1a3b8e8d083cfde5395a3c47e37cc4bd5",
+    "czas": "2026-12-17 16:15",
+    "operacja": "965ff2f9-77c1-4354-a0c8-e9ca65c7f896",
+    "asset": "106642610600186",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/KluczeBram/klucz_pustynia",
+    "punkt": {
+      "pos": [
+        0.0,
+        -0.38,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
   }
 }

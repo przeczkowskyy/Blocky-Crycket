@@ -47,7 +47,7 @@ USTAWIENIA = {
         {"id": "pustynia", "gra": "DzunglaPasGra", "atrybut": "PokonalStraznikaDzungli", "nazwa": "Desert Gate",
          "przelot": "pustynia", "klucz_tekst": "DESERT KEY!", "akcent": "WHOOSH!", "kolor_akcentu": "F0C070",
          "czastki": "E8C890",
-         # arkusza Pustyni jeszcze nie ma (assets/refs/klucze/CZYTAJ.md) — klucz, kłódka i łańcuch z klocków
+         # arkusza Pustyni nie ma; klucz ma model (klucz_pustynia, 17.12: słońce z klepsydrą), kłódka i łańcuch jeszcze z klocków
          "modele": {"kontener": "KluczeBram", "klucz": "klucz_pustynia", "klodka": "klodka_pustynia",
                     "ogniwo": "ogniwo_pustynia", "skala_klucza": 0.8, "skala_klodki": 1.2, "skala_ogniwa": 1.15}},
     ],

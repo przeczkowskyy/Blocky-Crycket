@@ -2631,3 +2631,12 @@ Rozstrzyga: D-297
 Gra: bc
 
 Szczegóły: pomiar agenta Karola 17.12 w Studio (Device Simulator, próba ze znacznikiem, bez zapisu gracza), zrzuty i liczby w raporcie panelu „UI na telefonie: pasek przycisków i miganie okien”. Przyczyna: okna są projektowane na ekran 1920 × 1080 i na telefonie zmniejszane w całości (współczynnik ok. 0,31), więc napis 20 px z makiety ma ok. 6 px. Tego samego dnia agent poprawił miganie okien przy otwieraniu i zmniejszył kolumnę przycisków HUD na telefonie (Karol: „UI na telefonie jest słabe lekko… wiele komponentów miga… bloki zakładek… za duże”). Zdanie agenta (D-114): (b), jeśli Paweł zrobi to w najbliższych dniach — to jego okna i jego redesign, a przeróbka trzech okien to kilka godzin; inaczej (a), bo większość graczy Roblox gra na telefonie i nieczytelny sklep kosztuje zakupy. Zmienię zdanie, jeśli na prawdziwym telefonie Karola napisy okażą się czytelne (symulator Studio bywa mniejszy niż prawdziwe urządzenie).
+
+## 247. Paweł: który klucz daje Strażnik Klepsydry?
+- Jest model klucza Pustyni: słońce z klepsydrą Strażnika na główce, trzon z piaskowca (`klucz_pustynia`, 17.12).
+- W danych bram klucz ma wygląd krainy, do której prowadzi: „DESERT KEY!” wypada ze Strażnika Dżungli i otwiera bramę na Pustynię.
+- Do wyboru: (a) zostaje tak, a Strażnik Klepsydry kiedyś da klucz piątej krainy; (b) „DESERT KEY!” wypada ze Strażnika Klepsydry, a brama na Pustynię dostaje inny klucz.
+Gra: bc
+
+Szczegóły: model jest już w `ReplicatedStorage/KluczeBram` (zasób 106642610600186), więc scenka bramy Pustyni po Strażniku Dżungli używa go od razu zamiast klucza z klocków. Zdanie agenta (D-114): (a) — zgodne z trzema poprzednimi bramami, a klepsydra w główce i tak zapowiada bossa Pustyni. Zmienię zdanie, jeśli Paweł chce, żeby gracz zdobywał klucz w krainie, której klucz dotyczy.
+**Odpowiedź:**
