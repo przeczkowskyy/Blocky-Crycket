@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T00:11:34+01:00",
+ "aktualizacja": "2026-12-18T00:22:16+01:00",
  "prace": [
   {
    "id": "pustynia-braki",
@@ -23,9 +23,10 @@
    "id": "pustynia-epickie",
    "tytul": "Modele epickich setow Pustyni",
    "stan": "w_toku",
+   "etap": "Skarabeusz i Piaskowir zbroje gotowe; bronie i tarcza w budowie",
    "start": "2026-12-17T23:37:00+01:00",
    "koniec_szacowany": "2026-12-18T05:37:00+01:00",
-   "aktualizacja": "2026-12-17T23:37:00+01:00",
+   "aktualizacja": "2026-12-18T00:14:21+01:00",
    "obszary": [
     "swiat/postacie/zbroje_gladkie_pustynia.py",
     "swiat/postacie/bronie_gladkie_pustynia.py",
