@@ -624,8 +624,24 @@ local function nowyPet(j: any, id: string): any
 		return nil
 	end
 	local cf, roz = m:GetBoundingBox()
+	-- Karol 17.12 (zadanie: Pustynia — pet w scence wyklucia w rozmiarze ze świata, Zadania: „pet rośnie po wykluciu”):
+	-- skala jak u peta za graczem (KlientPetow: skala gatunku × rozmiar_w_swiecie.mnoznik z danych petów); dawniej
+	-- największy wymiar = 2 × skala jajka, więc po wykluciu pet rósł (Żołędziak o 17%, Sun Scarab o 57%), a Jaguar malał.
+	-- Bez danych petów — dawny rozmiar.
+	local wSwiecie: number? = nil
+	local DP = modulPetow("DanePetow")
+	if DP and type(DP.pety) == "table" then
+		local mn = if type(DP.rozmiar_w_swiecie) == "table" and type(DP.rozmiar_w_swiecie.mnoznik) == "number"
+			then DP.rozmiar_w_swiecie.mnoznik
+			else 1
+		for _, x in DP.pety do
+			if type(x) == "table" and x.id == id then
+				wSwiecie = (if type(x.skala) == "number" then x.skala else 1) * mn
+			end
+		end
+	end
 	local p = { id = id, model = m, R = R, D = D, srodek = m:GetPivot():PointToObjectSpace(cf.Position), wys = roz.Y,
-		skala = 2.0 * j.skala / math.max(roz.X, roz.Y, roz.Z, 0.1), akt = 0, faza = "skorupa", t0 = os.clock(), cien = {}, obrot = 0 }
+		skala = wSwiecie or 2.0 * j.skala / math.max(roz.X, roz.Y, roz.Z, 0.1), akt = 0, faza = "skorupa", t0 = os.clock(), cien = {}, obrot = 0 }
 	for _, d in m:GetDescendants() do
 		if d:IsA("BasePart") then
 			d.CanCollide, d.CanTouch, d.CanQuery, d.CastShadow = false, false, false, false

@@ -56,7 +56,8 @@ local KOLOR_ZYL = Color3.fromRGB(83, 232, 154) -- leśne (jajka biomów: atrybut
 local KOLOR_BLASKU = Color3.fromHex("E6FFF0") -- leśne (atrybut KolorBlasku)
 local LESNE = { id = "jajko_lesne", kontener = "JajkoKorowePodglad", model = "Jajko korowe", punkt = "PunktJajka" }
 local BIOMY = "JajkaBiomowPodglad" -- kontener jajek Bagna i Dżungli (swiat/jajka_biomow)
-local TYTULY = { jajko_lesne = "FOREST EGG", jajko_bagienne = "SWAMP EGG", jajko_dzungli = "JUNGLE EGG" }
+-- Karol 17.12 (zadanie: Pustynia — jajko Pustyni „jajko_pustyni” w scenkach jajka, napis jak na karcie jajka)
+local TYTULY = { jajko_lesne = "FOREST EGG", jajko_bagienne = "SWAMP EGG", jajko_dzungli = "JUNGLE EGG", jajko_pustyni = "DESERT EGG" }
 local RYBKA = "rbxassetid://140692028894580" -- CandyMenuRybka (Candy Sky)
 local DYMEK = "rbxassetid://105383434661458" -- DymekKomiks (grafika Pawła, 855 × 650)
 -- Dźwięki scenki — darmowe zasoby z biblioteki Robloxa (Pro Sound Effects, APM Music, Daily Sounds), nic własnego:
@@ -74,7 +75,7 @@ local ODCINKI: { [string]: { number } } = { swist = { 29.676, 31.2 }, czar = { 3
 type Lot = { czesc: BasePart, pos: Vector3, obrot: CFrame, v: Vector3, w: Vector3, t0: number }
 type PokazPeta = { model: Model?, kotwica: BasePart, gui: BillboardGui, zywy: boolean }
 type Jajko = {
-	id: string, -- id jajka w danych petów Karola (jajko_lesne, jajko_bagienne, jajko_dzungli)
+	id: string, -- id jajka w danych petów Karola (jajko_lesne, jajko_bagienne, jajko_dzungli, jajko_pustyni — Karol 17.12 (zadanie: Pustynia — jajko Pustyni))
 	kolorZyl: Color3,
 	kolorBlasku: Color3,
 	wlasnyRuch: boolean, -- leśne: ruch w spoczynku też tutaj; jajka biomów — JajkaBiomowSpoczynek

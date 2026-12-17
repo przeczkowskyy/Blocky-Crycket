@@ -67,7 +67,8 @@ end
 -- podpowiedź E na modelu i wyłączenie pokazu klipów z kontenera (klipy gra klient)
 -- agent Pawła, 14.12 (playtest #8a: napisy przy jajku po polsku, reszta gry po angielsku): teksty widoczne dla gracza
 -- po angielsku, nazwy jak na karcie jajka (JajkoKoroweClient: FOREST EGG / SWAMP EGG / JUNGLE EGG)
-local NAZWY_EN = { jajko_lesne = "Forest Egg", jajko_bagienne = "Swamp Egg", jajko_dzungli = "Jungle Egg" }
+-- Karol 17.12 (zadanie: Pustynia — podpowiedź E przy jajku Pustyni „Desert Egg”, nazwa z danych petów)
+local NAZWY_EN = { jajko_lesne = "Forest Egg", jajko_bagienne = "Swamp Egg", jajko_dzungli = "Jungle Egg", jajko_pustyni = "Desert Egg" }
 
 local function podepnij(st: Stanowisko)
 	local m = st.model
