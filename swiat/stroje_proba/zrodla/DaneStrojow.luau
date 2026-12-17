@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 59ff5bbe2074.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 505492c00a31.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "59ff5bbe2074"
+D.skrot = "505492c00a31"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -269,6 +269,8 @@ D.klasy["wojownik"] = {
 				"tarcza_skrzydlo_smoka",
 				"tarcza_zwiniety_pancernik",
 				"unique_smok",
+				"pustynia_epik_skarabeusz",
+				"tarcza_zwiniety_skarabeusz",
 				"pustynia_legenda_klepsydra",
 				"tarcza_zegar_sloneczny",
 				"kot_rycerz_podworkowy_buty",
@@ -620,6 +622,7 @@ D.klasy["zwiadowca"] = {
 				"dzungla_luk_jaguara",
 				"legenda_jaguar",
 				"unique_ninja",
+				"pustynia_epik_cierniogon",
 				"pustynia_legenda_sfinks",
 				"zwiad_kaptur_z_worka",
 				"zwiad_kurtka_z_kory",
@@ -891,6 +894,7 @@ D.klasy["mag"] = {
 				"dzungla_kostur_slonca",
 				"legenda_kaplan_zacmienia",
 				"unique_arcykot",
+				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
 				"mag_kapcie_z_pomponem",
 				"mag_rekawice_do_zmywania",
@@ -2239,6 +2243,38 @@ D.przedmioty["unique_smok"] = {
 	},
 }
 D.przedmioty["unique_smok"].segmenty = {}
+D.przedmioty["pustynia_epik_skarabeusz"] = {
+	nazwa = "Sand Flail",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_epik_skarabeusz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -15.4, -75.36, 86.14 } },
+	},
+}
+D.przedmioty["pustynia_epik_skarabeusz"].segmenty = {}
+D.przedmioty["tarcza_zwiniety_skarabeusz"] = {
+	nazwa = "Curled Scarab Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_zwiniety_skarabeusz",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_zwiniety_skarabeusz"].segmenty = {}
 D.przedmioty["pustynia_legenda_klepsydra"] = {
 	nazwa = "Hourglass Warden Hammer",
 	slot = "Weapon",
@@ -2560,6 +2596,22 @@ D.przedmioty["unique_ninja"] = {
 	},
 }
 D.przedmioty["unique_ninja"].segmenty = {}
+D.przedmioty["pustynia_epik_cierniogon"] = {
+	nazwa = "Cactus Bead Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_epik_cierniogon",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { -75, -90, 90 } },
+	},
+}
+D.przedmioty["pustynia_epik_cierniogon"].segmenty = {}
 D.przedmioty["pustynia_legenda_sfinks"] = {
 	nazwa = "Sphinx Gaze Bow",
 	slot = "Weapon",
@@ -2865,6 +2917,22 @@ D.przedmioty["unique_arcykot"] = {
 	},
 }
 D.przedmioty["unique_arcykot"].segmenty = {}
+D.przedmioty["pustynia_epik_piaskowir"] = {
+	nazwa = "Sand Planet Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_epik_piaskowir",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["pustynia_epik_piaskowir"].segmenty = {}
 D.przedmioty["pustynia_legenda_faraon"] = {
 	nazwa = "Cat Pharaoh Scepter",
 	slot = "Weapon",

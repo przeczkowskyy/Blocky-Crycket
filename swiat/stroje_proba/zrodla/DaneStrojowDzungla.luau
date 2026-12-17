@@ -1,5 +1,5 @@
 --[[
-	DaneStrojowDzungla — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 59ff5bbe2074.
+	DaneStrojowDzungla — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 505492c00a31.
 	Przedmioty stopnia „dzungla” (D-106, swiat/postacie/stopnie.py): 20 sztuk, zapis jak w DaneStrojow.
 	Nie czytaj tego modułu wprost — scala go DaneStrojow (materiały brył to indeksy w jego D.materialy).
 ]]

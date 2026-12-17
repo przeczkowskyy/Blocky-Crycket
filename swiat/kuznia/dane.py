@@ -535,8 +535,10 @@ def przypadki(D):
             dodaj("celWPuli", p, r, poz, razem, poziom)
     # Karol 17.12 (zadanie: kuźnia Pustyni): pula Pustyni — legenda L40, Unique i zapas szczebli z Dżungli
     p = LK.pula(D, "wojownik", "Helmet", "pustynia")
-    for r, poz, razem, poziom in (("common", 5, 16, 45), ("legendary", 5, 16, 35)):
+    for r, poz, razem, poziom in (("common", 5, 16, 45), ("legendary", 5, 16, 35),
+                                  ("epic", 4, 12, 40)):    # Karol 18.12: epik Pustyni L38 (własny, nie z Dżungli)
         dodaj("celWPuli", p, r, poz, razem, poziom)
+    dodaj("drabina", p, None)
     p = LK.pula(D, "mag", "Chest", "dzungla")          # trzy sety L21 = jeden szczebel
     for r, poz, razem, poziom in (("common", 5, 16, 26), ("epic", 4, 12, 26), ("unique", 2, 6, 29)):
         dodaj("celWPuli", p, r, poz, razem, poziom)
@@ -554,7 +556,7 @@ def przypadki(D):
             dodaj("pula", kl, slot, "las")
     dodaj("pula", "nikt", "Weapon", "las")
     pids = sorted(D["przedmioty"])
-    for i in range(16):   # D-283: 16 zamiast 24 (limit Source 200 000 znaków)
+    for i in range(12):   # D-283: 16 zamiast 24 (limit Source 200 000 znaków); Karol 18.12: 12 (zapas pod sety Pustyni)
         pid = pids[(i * 7) % len(pids)]
         r = D["rzadkosci"]["kolejnosc"][i % 5]
         losy = [los.random() for _ in range(5 + 2 * len(D["statystyki"]))]
@@ -633,7 +635,7 @@ def przypadki(D):
     dodaj("mod", dict(z1, zalozone={}), kl, {}, False, 0.2828)
     dodaj("czyste", z1)
     # oceny statystyk (D-245): wartość z oceny, ocena z losu, oceny egzemplarzy nowych i sprzed ocen
-    for i in range(16):
+    for i in range(12):   # Karol 18.12 (zadanie: epiki Pustyni): 12 zamiast 16 (limit Source 200 000 znaków)
         pid = pids[(i * 11) % len(pids)]
         r = D["rzadkosci"]["kolejnosc"][i % 5]
         for s in D["statystyki"]:
@@ -651,8 +653,10 @@ def przypadki(D):
     # ulepszanie na kole: plan (każda statystyka i cel, złe argumenty, brak egzemplarza), komplet trafień, pudło
     # na pierwszej i na ostatniej rolce, egzemplarz założony i sprzed ocen, ocena najwyższa
     s1 = sorted(e1["statystyki"])[0]
-    for s in list(D["statystyki"]) + ["Nic", None, 5]:
-        for cel in (("D", "SSS") if s in D["statystyki"] else ("A",)):   # D-283: mniej celów (limit 200 000 znaków)
+    for si, s in enumerate(list(D["statystyki"]) + ["Nic", None, 5]):
+        # D-283: mniej celów (limit 200 000 znaków); Karol 18.12 (zadanie: epiki Pustyni): cel SSS tylko dla pierwszej
+        # statystyki, reszta tylko D — zapas pod kolejne sety Pustyni (plik przypadków miał 196 689 z 199 000 znaków)
+        for cel in ((("D", "SSS") if si == 0 else ("D",)) if s in D["statystyki"] else ("A",)):
             dodaj("planUlepszenia", z1, e1["uid"], s, cel)
     for cel in D["oceny"]["kolejnosc"] + ["E", None, 7]:
         dodaj("planUlepszenia", z1, e1["uid"], s1, cel)
