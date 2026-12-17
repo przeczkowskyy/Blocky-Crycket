@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 23:30 · Claude Code u Karola (zaległe okna Pawła: napisy na telefonie, PEN, TELEPORT, kuźnia bez tokenu)
+- **Na zlecenie Karola** (Paweł na wakacjach, zakres „Pustynia + zaległe okna Pawła”); w trakcie Karol: „Optymalizuj prędkość prac i wydatki tokenów” — jedna zbiorcza próba na koniec, bez filmów, węższy zakres.
+- **Przegląd 17 otwartych zadań okien:** 11 było już zrobionych (odświeżanie EQ po łupie, ENCHANT poza kółkiem, kuźnia po angielsku, test K05, lista umiejętności, pasy w kinach, ikony broni i mieczy, składniki na ekranie łupu, opis na karcie) — odhaczone w [[Zadania]].
+- **Napisy na telefonie (pytanie 246, wariant (a)), pomiar na Galaxy A06 705 × 338 w Play ze znacznikiem próby:**
+  - sklep: przewijana lista, 2 karty w rzędzie, napisy poniżej 11 px 30 z 36 → 0 z 36 (`SklepRobuxClient`, `CandyOkno.dopasuj(panel, true)`);
+  - ekwipunek: 15 z 17 → 7 z 18 (liczby statystyk 7,2 → 11,8 px, MULTI SELL 7,5 → 10,3 px; skróty STR/CON 9–10 px, bo kafle są w tle okna);
+  - drzewko: nazwy heksów 4,6 → 8,7 px, ceny 4,9 → ok. 9 px, mapa bliżej i szczypanie do ×3;
+  - pety: 10 z 11 → 3 z 9, licznik „0/2”.
+- **Pety:** zielona naklejka PEN na kafelku peta w zagrodzie, wiersz OWNED mówi, gdzie pet jest (idzie za tobą / w zagrodzie łowi Rybki / odpoczywa).
+- **Sloty umiejętności w EQ (wariant tymczasowy):** 3 heksy w nagłówku plecaka do podglądu, dotknięcie otwiera drzewko na SKILLS; zakładanie zostaje w drzewku (D-279) — wybór w [[Pytania otwarte]] 249.
+- **Też:** TELEPORT w HUD szary, póki niezablokowany; rama karty przedmiotu o ok. 1/6 cieńsza (Paweł 10.12; opisy z dziś bez zmian); `tools/studio/deploy_classselect.py` szuka w `ServerStorage/Podglady`.
+- **Kuźnia bez tokenu krainy (D-235, zadanie Pawła):** `tokenNaWykucie` 0, `DaneKuzni` i przypadki wzorcowe przebudowane, testy K05/K06 i `test_kuzni.py` czytają ustawienie (23/23), kuźnia wgrana do Studio (`zbuduj.py --skrypty`). Tokeny w łupie zostają — ich zdjęcie to osobny krok z D-235.
+- **Sprawdzone:** próba Play na telefonie (Device Simulator) dla sklepu, EQ, drzewka, petów i karty; ostatnie drobiazgi (ceny w drzewku, „0/2”, PEN) tylko składniowo. Bez próby na komputerze — dwie zmiany działają też na PC (podgląd slotów w EQ, cieńsza rama).
+- Pliki Pawła (z komentarzem „Karol 17.12 (zadanie: …)”): `src/client/EquipmentPanelClient`, `HUDClient`, `OknoPetowClient`, `PodpowiedzPrzedmiotu`, `SkillTreeClient`, `SklepRobuxClient`, `SprzedazEQ`, `src/shared/CandyOkno.luau`, `tools/studio/deploy_classselect.py`; `swiat/kuznia/ustawienia.json`, `testy/test_kuzni.py`, `testy/proba_play.py`, `zrodla/DaneKuzni*.luau`. Commity dae8d1d1, 2fa3970f. Gra jeszcze nieopublikowana.
+
 ## 2026-12-17 22:15 · Claude Code u Karola (Paweł na wakacjach: Pustynia i okna Pawła — start, D-299)
 - **Na zlecenie Karola** (czat): „Teraz Paweł jest na wakacjach. Prosił, żeby dokończyć jego część”. Karol wybrał zakres „Pustynia + zaległe okna Pawła”.
 - **D-299 (zdecydował: Karol 2026-12-17):** przedmioty Pustyni w kuźni mają poziomy 31–40 — odpowiedź (a) na pytanie 238.
