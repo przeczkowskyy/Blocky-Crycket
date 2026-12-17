@@ -8,6 +8,8 @@
 	Wybuchy: slonce (zarys słońca rozchodzi się z celu), trzesienie (Sand Quake: pęknięcia i ostre kolce piaskowca),
 	         piasek, krater (Stone Pounce), glaz (Rolling Boulder), szklo (z kałużą), kolce (igły wbite w cel); aury (błysk umiejętności na siebie): piaskowiec (Stone Skin), wir_piasku (Sand Wall),
 	         oko_krysztalu (Crystal Gaze: turkusowe kryształy wyrastają wokół łap). Bez kolczastych gwiazdek (Paweł 15.12).
+	Porażka: M.porazka — Strażnik rozsypuje się na koziołkujące bryły w kopczyk piasku z klepsydry, Sfinks zapada się
+	         w wydmę i zostawia turkusowy kryształek.
 	Ozdoby statusów: piaskowe_plyty (kamienna skóra), wir_piasku (bariera), oczy_krysztalu (skupienie).
 
 	Użycie: require(this).zarejestruj(require(TestWalki2.Moduly.Efekty3D))
@@ -806,6 +808,394 @@ local function zDziennikiem(nazwa: string, f)
 		end
 		return f(fx, ...)
 	end
+end
+
+-- ============================================================ PORAŻKA (Paweł 17.12: „Strażnik niech się rozsypuje,
+-- coś wymyślmy na Sfinksa”). Tylko u klienta, kopie brył pokonanego w folderze sceny; oryginał chowa silnik (D-292,
+-- Strażnik) albo ten kod (Sfinks, LocalTransparencyModifier). Rytm: drżenie → wybuch/zapadanie → piasek gaśnie.
+local RunService = game:GetService("RunService")
+local G = 70 -- grawitacja odłamków (studów/s²)
+
+local function modelPokonanego(kontener: Instance, id: string)
+	for _, d in kontener:GetDescendants() do
+		if d:IsA("Model") and d:GetAttribute("Lokalny") and string.sub(d.Name, 1, #id) == id then
+			return d
+		end
+	end
+	return nil
+end
+
+-- kopie widocznych brył (bez cząsteczek, świateł i obrysu), zakotwiczone, poza fizyką i zapytaniami
+local function kopie(model: Model, folder: Instance)
+	local lista = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") and d.Transparency < 0.95 and d.Name ~= "HumanoidRootPart" then
+			local k = d:Clone()
+			for _, x in k:GetDescendants() do
+				if not (x:IsA("SurfaceAppearance") or x:IsA("SpecialMesh") or x:IsA("Decal") or x:IsA("Texture")) then
+					x:Destroy()
+				end
+			end
+			k.Anchored, k.CanCollide, k.CanQuery, k.CanTouch, k.CastShadow = true, false, false, false, false
+			k.LocalTransparencyModifier = 0
+			k.CFrame = d.CFrame
+			k.Parent = folder
+			table.insert(lista, { p = k, cf = d.CFrame, neon = string.sub(d.Name, 1, 2) == "N_" or d.Material == Enum.Material.Neon,
+				r = math.max(d.Size.X, d.Size.Y, d.Size.Z) / 2, przezr = d.Transparency })
+		end
+	end
+	return lista
+end
+
+local function chowaj(model: Model)
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") or d:IsA("Decal") or d:IsA("Texture") then
+			d.LocalTransparencyModifier = 1
+		elseif d:IsA("ParticleEmitter") or d:IsA("Beam") or d:IsA("Trail") or d:IsA("Light") then
+			d.Enabled = false
+		end
+	end
+end
+
+-- jednorazowy wyrzut cząsteczek z punktu (domyślna tekstura, bez uploadu)
+local function wyrzut(folder: Instance, poz: Vector3, kolory, ile: number, rozmiar: number, predkosc: number, grawitacja: number, zycie: number)
+	local p = Instance.new("Part")
+	p.Name = "Wyrzut"
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+	p.Transparency = 1
+	p.Size = Vector3.new(0.2, 0.2, 0.2)
+	p.CFrame = CFrame.new(poz)
+	p.Parent = folder
+	local e = Instance.new("ParticleEmitter")
+	local k = {}
+	for i, c in kolory do
+		table.insert(k, ColorSequenceKeypoint.new(if #kolory == 1 then 0 else (i - 1) / (#kolory - 1), c))
+	end
+	if #k == 1 then
+		table.insert(k, ColorSequenceKeypoint.new(1, kolory[1]))
+	end
+	e.Color = ColorSequence.new(k)
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, rozmiar), NumberSequenceKeypoint.new(1, rozmiar * 0.3) })
+	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.7, 0.3), NumberSequenceKeypoint.new(1, 1) })
+	e.Lifetime = NumberRange.new(zycie * 0.6, zycie)
+	e.Speed = NumberRange.new(predkosc * 0.5, predkosc)
+	e.SpreadAngle = Vector2.new(180, 180)
+	e.Acceleration = Vector3.new(0, -grawitacja, 0)
+	e.Drag = 2
+	e.LightEmission = 0.1
+	e.Rate = 0
+	e.Parent = p
+	if ile > 0 then
+		e:Emit(ile)
+		task.delay(zycie + 0.2, function()
+			p:Destroy()
+		end)
+	end
+	return p
+end
+
+-- strumień piasku: emiter ciągły przez `czas` s (spływa w dół), potem gaśnie
+local function strumien(folder: Instance, poz: Vector3, kolory, rate: number, rozmiar: number, czas: number, rozrzut: Vector3)
+	local p = wyrzut(folder, poz, kolory, 0, rozmiar, 2, 30, 1.0)
+	local e = p:FindFirstChildOfClass("ParticleEmitter")
+	p.Size = rozrzut
+	e.Shape = Enum.ParticleEmitterShape.Box
+	e.Rate = rate
+	task.delay(czas, function()
+		if e.Parent then
+			e.Enabled = false
+		end
+	end)
+	task.delay(czas + 1.3, function()
+		if p.Parent then
+			p:Destroy()
+		end
+	end)
+	return p
+end
+
+-- kopczyk piasku rośnie od zera (kula spłaszczona), potem zapada się i gaśnie
+local function kopczyk(folder: Instance, g: Vector3, szer: number, wys: number, kolor: string)
+	local p = Instance.new("Part")
+	p.Name = "Kopczyk"
+	p.Shape = Enum.PartType.Ball
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+	p.Material = Enum.Material.SmoothPlastic -- Sand w jasnym dniu wychodzi szary
+	p.Color = hex(kolor)
+	p.Size = Vector3.new(0.2, 0.2, 0.2)
+	p.CFrame = CFrame.new(g)
+	p.Parent = folder
+	return function(x: number, gasnie: number)
+		local s = 1 - (1 - math.clamp(x, 0, 1)) ^ 3
+		local w = math.max(0.2, szer * s)
+		local h = math.max(0.2, wys * 2 * s)
+		p.Size = Vector3.new(w, h, w)
+		p.CFrame = CFrame.new(g + Vector3.new(0, -gasnie * wys * 1.1, 0))
+		p.Transparency = gasnie ^ 3
+	end
+end
+
+-- STRAŻNIK: drży, świecące części gasną, bryły wylatują i koziołkują, odbijają się od ziemi i zapadają w piasek;
+-- z klepsydry sypie się złoty piasek w rosnący kopczyk
+local function rozsypStraznika(model: Model, folder: Instance)
+	local cf, rozm = model:GetBoundingBox()
+	local srodek = cf.Position
+	local ziem = srodek.Y - rozm.Y / 2
+	local wys = rozm.Y
+	local lista = kopie(model, folder)
+	chowaj(model)
+	local klep = model:FindFirstChild("B_Klepsydra", true)
+	local zrodlo = if klep and klep:IsA("BasePart") then klep.Position else srodek
+	local g = Vector3.new(srodek.X, ziem, srodek.Z)
+	local kop = kopczyk(folder, g, math.max(5, rozm.X * 0.55), math.max(1.2, wys * 0.13), "#E8B878")
+	local kam = workspace.CurrentCamera
+	local dk3 = kam.CFrame.Position - srodek
+	local doKam = Vector3.new(dk3.X, 0, dk3.Z)
+	doKam = if doKam.Magnitude > 0.1 then doKam.Unit else Vector3.new(0, 0, 1)
+	for _, o in lista do
+		local poz = o.p.Position
+		local poz2 = Vector3.new(poz.X - srodek.X, 0, poz.Z - srodek.Z)
+		local kier = if poz2.Magnitude > 0.1 then poz2.Unit else Vector3.new(los:NextNumber(-1, 1), 0, los:NextNumber(-1, 1)).Unit
+		-- bryły nie lecą w kamerę (kadr łupu jest blisko): składowa ku kamerze odbita w tył
+		local dk = kier:Dot(doKam)
+		if dk > 0 then
+			kier = (kier - doKam * dk * 1.6)
+			kier = if kier.Magnitude > 0.05 then kier.Unit else -doKam
+		end
+		o.v = kier * los:NextNumber(2.5, 6) + Vector3.new(0, los:NextNumber(5, 10), 0)
+		o.w = Vector3.new(los:NextNumber(-5, 5), los:NextNumber(-3, 3), los:NextNumber(-5, 5))
+		o.odbic = 0
+		o.opoz = los:NextNumber(0, 0.12)
+	end
+	local T_DRZ, T_ZAP, KONIEC = 0.25, 1.15, 2.3
+	local t, wybuch, zapad, o_sypie = 0, false, false, false
+	local pol
+	pol = RunService.RenderStepped:Connect(function(d)
+		d = math.min(d, 1 / 20)
+		t += d
+		if not folder.Parent then
+			pol:Disconnect()
+			return
+		end
+		if t < T_DRZ then
+			local a = t / T_DRZ
+			for _, o in lista do
+				local drz = CFrame.new(los:NextNumber(-1, 1) * 0.14 * a, 0, los:NextNumber(-1, 1) * 0.14 * a)
+				o.p.CFrame = drz * o.cf
+				if o.neon then
+					o.p.Transparency = o.przezr + (1 - o.przezr) * a * a
+				end
+			end
+			-- piasek zaczyna się sypać z klepsydry
+			if t > 0.05 and not o_sypie then
+				o_sypie = true
+				strumien(folder, zrodlo, { hex("#FFE27A"), hex("#E8B878") }, 60, 0.4, 1.4, Vector3.new(0.8, 0.3, 0.8))
+			end
+			return
+		end
+		if not wybuch then
+			wybuch = true
+			for _, o in lista do
+				if o.neon then
+					o.p.Transparency = 1
+				end
+			end
+			wyrzut(folder, srodek, { hex("#FFF1CF"), hex("#F2D49B"), hex("#D49A5A") }, 46, 1.1, 14, 18, 1.3)
+			wyrzut(folder, zrodlo, { hex("#FFE27A"), hex("#FFFFFF"), hex("#7FE8E0") }, 18, 0.35, 16, 30, 0.9)
+		end
+		local tt = t - T_DRZ
+		for _, o in lista do
+			if not o.neon then
+				if tt > o.opoz and o.odbic < 3 then
+					o.v -= Vector3.new(0, G * d, 0)
+					local nowa = o.p.Position + o.v * d
+					local spod = ziem + o.r * 0.55
+					if nowa.Y < spod and o.v.Y < 0 then
+						nowa = Vector3.new(nowa.X, spod, nowa.Z)
+						o.odbic += 1
+						o.v = Vector3.new(o.v.X * 0.55, -o.v.Y * 0.32, o.v.Z * 0.55)
+						o.w *= 0.5
+						if o.odbic == 1 then
+							wyrzut(folder, nowa, { hex("#F2D49B"), hex("#E8B878") }, 8, 0.6, 4, 6, 0.8)
+						end
+					end
+					local rot = CFrame.Angles(o.w.X * d, o.w.Y * d, o.w.Z * d)
+					o.p.CFrame = CFrame.new(nowa) * rot * (o.p.CFrame - o.p.Position)
+				end
+				if t > T_ZAP then
+					local z = math.clamp((t - T_ZAP) / (KONIEC - T_ZAP - 0.15), 0, 1)
+					if not o.spod then
+						o.spod = o.p.CFrame
+					end
+					o.p.CFrame = o.spod - Vector3.new(0, z * z * (o.r * 1.6 + 0.4), 0)
+					o.p.Transparency = math.max(o.przezr, z ^ 3)
+				end
+			end
+		end
+		local kz = math.clamp((t - (KONIEC - 0.5)) / 0.5, 0, 1)
+		kop(math.clamp((t - 0.1) / 1.0, 0, 1), kz)
+		if t > T_ZAP and not zapad then
+			zapad = true
+			wyrzut(folder, g + Vector3.new(0, 0.6, 0), { hex("#F2D49B"), hex("#E8B878") }, 24, 0.9, 6, 4, 1.2)
+		end
+		if t >= KONIEC then
+			pol:Disconnect()
+			for _, o in lista do
+				o.p:Destroy()
+			end
+			folder:Destroy()
+		end
+	end)
+end
+
+-- SFINKS: oczy rozbłyskują turkusem i gasną, ciało zapada się w rosnącą wydmę, piasek spływa z brył,
+-- na szczycie zostaje turkusowy kryształek (oko Sfinksa)
+local function sfinksWPiasek(model: Model, folder: Instance)
+	local cf, rozm = model:GetBoundingBox()
+	local srodek = cf.Position
+	local ziem = srodek.Y - rozm.Y / 2
+	local lista = kopie(model, folder)
+	chowaj(model)
+	local oczy = model:FindFirstChild("OczyAttachment", true)
+	local pozOczu = if oczy and oczy:IsA("Attachment") then oczy.WorldPosition else srodek + Vector3.new(0, rozm.Y * 0.3, 0)
+	local g = Vector3.new(srodek.X, ziem, srodek.Z)
+	local dl = math.max(rozm.X, rozm.Z)
+	local kop = kopczyk(folder, g, dl * 0.95, math.max(1.4, rozm.Y * 0.33), "#E8B878")
+	-- rozbłysk oczu
+	local blysk = Instance.new("Part")
+	blysk.Name = "BlyskOczu"
+	blysk.Shape = Enum.PartType.Ball
+	blysk.Anchored, blysk.CanCollide, blysk.CanQuery, blysk.CanTouch, blysk.CastShadow = true, false, false, false, false
+	blysk.Material = Enum.Material.Neon
+	blysk.Color = hex("#3FE7E2")
+	blysk.Size = Vector3.new(0.2, 0.2, 0.2)
+	blysk.CFrame = CFrame.new(pozOczu)
+	blysk.Parent = folder
+	local klejnot = Instance.new("Part")
+	klejnot.Name = "Klejnot"
+	klejnot.Anchored, klejnot.CanCollide, klejnot.CanQuery, klejnot.CanTouch = true, false, false, false
+	klejnot.Material = Enum.Material.SmoothPlastic
+	klejnot.Color = hex("#3FE7E2")
+	klejnot.Transparency = 1
+	klejnot.Size = Vector3.new(0.6, 0.6, 0.6)
+	klejnot.Parent = folder
+	for _, o in lista do
+		o.opoz = los:NextNumber(0, 0.35)
+		o.przechyl = CFrame.Angles(rad(los:NextNumber(-10, 10)), 0, rad(los:NextNumber(-10, 10)))
+	end
+	local T_OCZY, T_ZAP, T_KLEJ, KONIEC = 0.55, 0.3, 1.7, 3.4
+	local t, sypie, klej = 0, false, false
+	local szczyt = g + Vector3.new(0, math.max(1.4, rozm.Y * 0.33) * 0.95, 0)
+	local pol
+	pol = RunService.RenderStepped:Connect(function(d)
+		d = math.min(d, 1 / 20)
+		t += d
+		if not folder.Parent then
+			pol:Disconnect()
+			return
+		end
+		-- oczy: szybkie rozbłyśnięcie (0,15 s), potem gasną
+		local a = t / T_OCZY
+		if a <= 1 then
+			local r = if a < 0.3 then 0.4 + 2.2 * sprezyscie(a / 0.3) else 2.6 * (1 - (a - 0.3) / 0.7 * 0.4)
+			blysk.Size = Vector3.new(r, r, r)
+			blysk.Transparency = if a < 0.3 then 0.25 else 0.25 + 0.75 * ((a - 0.3) / 0.7) ^ 2
+			for _, o in lista do
+				if o.neon then
+					o.p.Transparency = o.przezr + (1 - o.przezr) * math.clamp((a - 0.3) / 0.7, 0, 1)
+				end
+			end
+		elseif blysk.Parent then
+			blysk:Destroy()
+			for _, o in lista do
+				if o.neon then
+					o.p.Transparency = 1
+				end
+			end
+		end
+		if t > 0.2 and not sypie then
+			sypie = true
+			wyrzut(folder, pozOczu, { hex("#C8FFF6"), hex("#3FE7E2") }, 14, 0.3, 9, 6, 0.8)
+			wyrzut(folder, srodek, { hex("#F2D49B"), hex("#E8C890"), hex("#D49A5A") }, 30, 0.9, 4, 10, 1.6)
+			strumien(folder, srodek + Vector3.new(0, rozm.Y * 0.25, 0), { hex("#F2D49B"), hex("#E8B878") }, 70, 0.55, 1.5,
+				Vector3.new(rozm.X * 0.8, 0.4, rozm.Z * 0.8))
+		end
+		-- ciało zapada się w wydmę: każda bryła w dół o swoją wysokość, lekko się przechyla
+		for _, o in lista do
+			if not o.neon then
+				local z = math.clamp((t - T_ZAP - o.opoz) / 1.25, 0, 1)
+				local e = gladko(z)
+				o.p.CFrame = (o.cf - Vector3.new(0, e * (rozm.Y * 0.9 + o.r), 0)) * o.przechyl:Lerp(CFrame.identity, 1 - e)
+				o.p.Transparency = math.max(o.przezr, math.clamp((z - 0.75) / 0.25, 0, 1))
+			end
+		end
+		kop(math.clamp((t - 0.3) / 1.4, 0, 1), math.clamp((t - (KONIEC - 0.6)) / 0.6, 0, 1))
+		-- kryształek wyskakuje na szczyt wydmy, kręci się i błyska
+		if t > T_KLEJ then
+			if not klej then
+				klej = true
+				wyrzut(folder, szczyt, { hex("#C8FFF6"), hex("#3FE7E2") }, 12, 0.25, 6, 3, 0.7)
+			end
+			local k = math.clamp((t - T_KLEJ) / 0.35, 0, 1)
+			local s = 1.25 * sprezyscie(k)
+			local gas = math.clamp((t - (KONIEC - 0.45)) / 0.45, 0, 1)
+			klejnot.Size = Vector3.new(s * 0.7, s, s * 0.7)
+			klejnot.Transparency = gas ^ 2
+			klejnot.CFrame = CFrame.new(szczyt + Vector3.new(0, 0.5 + 0.12 * math.sin(t * 3) - gas * 0.6, 0))
+				* CFrame.Angles(0, t * 2.2, 0) * CFrame.Angles(rad(45), 0, rad(45))
+		end
+		if t >= KONIEC then
+			pol:Disconnect()
+			folder:Destroy()
+		end
+	end)
+end
+
+-- wołane z WalkaKlient na początku każdej walki: czeka na porażkę pokonanego potwora i odpala jego efekt
+function M.porazka(kontener: Instance, id: string, Odtwarzacz)
+	if id ~= "straznik_klepsydry" and id ~= "kamienny_sfinks" then
+		return
+	end
+	task.spawn(function()
+		local zrobione = false
+		local function odpal()
+			if zrobione then
+				return
+			end
+			local model = modelPokonanego(kontener, id)
+			if not model then
+				return
+			end
+			zrobione = true
+			local folder = Instance.new("Folder")
+			folder.Name = "PorazkaPustyni"
+			folder.Parent = model.Parent
+			local ok, blad = pcall(if id == "straznik_klepsydry" then rozsypStraznika else sfinksWPiasek, model, folder)
+			kontener:SetAttribute("OstatniaPorazkaPustyni", if ok then id .. "@" .. string.format("%.2f", workspace.DistributedGameTime) else tostring(blad))
+		end
+		local pol
+		if id == "straznik_klepsydry" then
+			-- silnik chowa ciało bossa, gdy wypada łup (D-292, atrybut BossRozpad)
+			pol = kontener:GetAttributeChangedSignal("BossRozpad"):Connect(function()
+				if kontener:GetAttribute("BossRozpad") == true then
+					odpal()
+				end
+			end)
+		end
+		task.wait(0.5)
+		while Odtwarzacz.czyTrwa() and not zrobione do
+			if id == "kamienny_sfinks" then
+				local st = Odtwarzacz.stan()
+				if st.pokonany == "wrog" and st.tPokonany and st.tau and st.tau >= st.tPokonany + 0.9 then
+					odpal()
+				end
+			end
+			task.wait(0.1)
+		end
+		if pol then
+			pol:Disconnect()
+		end
+	end)
 end
 
 function M.zarejestruj(Efekty)

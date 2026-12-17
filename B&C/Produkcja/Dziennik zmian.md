@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-17 16:50 · Claude Code u Pawła (porażka Strażnika i Sfinksa Pustyni)
+- **Na zlecenie Pawła** („efekt porażki dla Guardiana, niech się rozsypuje, i coś wymyślmy na Sfinksa”).
+- **Strażnik Klepsydry:** gdy wypada z niego łup (D-292), drży, świecące części gasną, a bryły walą się w stos, odbijają od ziemi i zapadają w kopczyk złotego piasku, który sypie się z klepsydry.
+- **Sfinks (propozycja agenta):** po upadku oczy rozbłyskują turkusem i gasną, ciało zapada się w wydmę, na szczycie zostaje turkusowy kryształek.
+- **Sprawdzone w Play:** walka ze Strażnikiem i ze Sfinksem na arenie Pustyni, obie wygrane, 0 błędów, efekt odpala się w obu. Słabe: kamera łupu blisko kota, panel wyniku zakrywa koniec rozpadu Strażnika.
+- Pliki: `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`, `WalkaKlient.client.luau`, `README.md`, `podglad/porazka_straznik.jpg`, `porazka_sfinks.jpg`, `porazki.mp4`.
+
 ## 2026-12-17 16:10 · Claude Code u Pawła (runda 2 efektów Pustyni, kryształy Wirowiska)
 - **Decyzja Pawła D-298:** każda walka na Pustyni odbywa się na arenie „Dziedziniec Słonecznego Zegara”.
 - **Efekty mocniejsze** (Paweł: „Strażnik bardziej spiczasty, promień bez kuli, zarys słońca jak u peta sfinksa”):

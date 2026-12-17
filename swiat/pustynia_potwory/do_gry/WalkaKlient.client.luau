@@ -30,7 +30,8 @@ local Areny = require(modulAren) :: any
 local szablony, dane = test:WaitForChild("Aktorzy"), moduly:WaitForChild("DaneAktorow")
 -- własne efekty umiejętności Pustyni (EfektyPustyni.luau): nowe nazwy w rejestrach Efekty3D tego klienta
 local Efekty = require(moduly:WaitForChild("Efekty3D")) :: any
-require(baza:WaitForChild("EfektyPustyni")).zarejestruj(Efekty)
+local EfektyPustyni = require(baza:WaitForChild("EfektyPustyni"))
+EfektyPustyni.zarejestruj(Efekty)
 
 for id, wpis in D.aktorzy do
 	Tabela.aktorzy[id] = wpis
@@ -92,6 +93,7 @@ local function walcz(id: string, klasa: string?, opcje: any?)
 	baza:SetAttribute("Walka", true) -- pokaz na mapie znika na czas walki
 	local k = klasa or KLASY[tostring(gracz:GetAttribute("Class"))] or "mag"
 	Odtwarzacz.uruchom(kontener, { klasa = k, przeciwnik = id, poziom = "auto" }, opcje)
+	EfektyPustyni.porazka(kontener, id, Odtwarzacz) -- Strażnik się rozsypuje, Sfinks zapada się w wydmę
 	while Odtwarzacz.czyTrwa() do
 		task.wait(0.2)
 	end
