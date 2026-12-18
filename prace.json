@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T02:56:30+01:00",
+ "aktualizacja": "2026-12-18T03:03:45+01:00",
  "prace": [
   {
    "id": "pustynia-zwykle",
    "tytul": "Zwykle sety Pustyni: modele i gra",
    "stan": "w_toku",
-   "etap": "modele gotowe i wypchniete; wdrozenie do gry (ikony, Roblox, kuznia)",
+   "etap": "wdrozone do Studio; proba Play i commit gry",
    "start": "2026-12-18T01:39:57+01:00",
-   "koniec_szacowany": "2026-12-18T05:30:00+01:00",
-   "aktualizacja": "2026-12-18T02:44:09+01:00",
+   "koniec_szacowany": "2026-12-18T05:00:00+01:00",
+   "aktualizacja": "2026-12-18T03:03:45+01:00",
    "obszary": [
     "swiat/kuznia",
     "swiat/postacie/zbroje_gladkie_pustynia.py",
