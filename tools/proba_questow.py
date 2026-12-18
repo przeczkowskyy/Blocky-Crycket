@@ -84,7 +84,8 @@ KOD = {
 }
 NOWE = {"d_kuznia", "d_ulepsz", "d_straznik", "o_kucie1", "o_pet", "o_sprzedaz", "o_zaklecie", "o_sakwa", "o_ocenaC",
         "o_straznik_las", "o_bagno", "o_ocenaB", "o_kucie25", "o_walki_las", "o_straznik_bagno", "o_dzungla", "o_ocenaA",
-        "o_walki_bagno", "o_jajka30", "o_straznik_dzungla", "o_walki_dzungla"}
+        "o_walki_bagno", "o_jajka30", "o_straznik_dzungla", "o_walki_dzungla",
+        "o_pustynia", "o_straznik_pustynia", "o_walki_pustynia"}  # Karol 18.12: Pustynia
 
 
 def main():
