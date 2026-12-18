@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 13:30 · Claude Code u Karola (wydanie dla testerów; ikony 20 starych broni)
+- Karol: „Próba poszła dobrze. Puszczamy do testerów”. **Opublikowana wersja 1665 (13:25)** — w niej: osobne liczby Lv 31 i 33 Pustyni, ilustrowane ikony składników Pustyni, rozpad ciała Strażnika i kot nad ziemią przy kłódce, podglądy poza światem (mniej części u gracza), zakładka SKILLS na telefonie. Kontrola przed wydaniem i próby po nim zgodne. Dwa pierwsze podejścia (12:50, 13:04) bez publikacji: okienko „Rozłączono” po próbie panelu admina zasłaniało Studio i nie dało się go zamknąć komunikatem okna — dopiero kliknięcie „Zamknij”.
+- Karol przyjął pilota starych broni („Tak”: węższy jelec i mały kołczan OK). **Ikony pozostałych 14 sztuk** (dwa arkusze Higgsfield `nano_banana_2_1`, 4 kredyty; `assets/raw/BronieStareZestawyA|B/`, wycięte do `assets/processed/BronieStareZestawy/`, biel między łęczyskiem a cięciwą usunięta) — komplet 20 ikon, jeszcze nie wgrane. Modele 17 sztuk i grubszy, ciemniejszy łuk Gaju robi agent (Blender w przerwach między próbami Play).
+- Plan wpięcia do gry (do zrobienia po modelach): nowe id przedmiotów (stare id kowal zamienia w zapisach na przedmioty puli), każda broń na istniejącym szczeblu zwykłych przedmiotów swojej krainy z tymi samymi liczbami (Lv 1–7 Las, 11–13 Bagno, 21–23 Dżungla), łuki Zwiadowcy w slocie broni, w Index zamiast starych wpisów.
+- Pliki: `assets/processed/BronieStareZestawy/*.png`; [[Zadania]].
+
 ## 2026-12-18 13:00 · Claude Code u Karola (pilot: zakładka SKILLS na telefonie)
 - Karol wybrał „Pilot: jedno okno”. Zakładka SKILLS drzewka ma na telefonie osobny układ (pliki Pawła, zmiany oznaczone `-- Karol 18.12 (zadanie: SKILLS na telefonie)`): trzy duże sloty w lewej kolumnie (kolumna IN BATTLE schowana — te same informacje są na karcie i slotach), umiejętności w pasie przewijanym w bok, szersza karta z krótszymi wierszami, napisy o stałym rozmiarze (pod skalą okna skalowanie ścinało je do 6–8 px), większe zakładki PLAYER/PETS/SKILLS, X i licznik Diamentów. Przeciąganie na slot ruchem w górę, zamiennik: dotknięcie i EQUIP.
 - Pomiar (Galaxy A06 poziomo): napisy < 11 px 40 → 0 (najmniejszy 4,0 → ok. 11,4 px), przyciski < 32 px 9 → 0, ucięte 20 → 0; komputer bez zmian (różnica zrzutów 0,1–0,2% pikseli, tło gry). Nie sprawdzone: przeciąganie dotykiem na prawdziwym telefonie, karta z najdłuższym opisem. W Studio; do graczy z publikacją.
