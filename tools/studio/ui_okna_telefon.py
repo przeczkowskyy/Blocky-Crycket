@@ -71,7 +71,7 @@ PLAN = [
     ("Kuznia", ("hud", "Forge"), ("hud", "Forge"), None),
     # Karol 18.12 (zadanie: Kuźnia na telefonie): strona UPGRADE kuźni (OknoMiejsca „ulepszanie_kuzni”)
     ("Kuznia_UPGRADE", ("miejsce", "ulepszanie_kuzni"), ("hud", "Forge"), None),
-    ("Kowal", ("hud", "Upgrade"), None, None),
+    # ("Kowal", …) — 19.12.2026 (D-304): stare okno kowala usunięte z gry
     ("Enchanter", ("hud", "Enchanter"), ("hud", "Enchanter"), None),
     ("Bizuteria", ("miejsce", "bizuteria"), ("hud", "Enchanter"), None),
     ("UlepszanieBizuterii", ("miejsce", "ulepszanie_bizuterii"), ("hud", "Enchanter"), None),

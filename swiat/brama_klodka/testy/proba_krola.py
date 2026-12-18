@@ -180,7 +180,8 @@ KOD_KW = {
                    'local pp = e and e:FindFirstChild("Podpowiedz") if not pp then return H:JSONEncode({}) end '
                    'return H:JSONEncode({ p = { e.Position.X, e.Position.Y, e.Position.Z }, wl = pp.Enabled, '
                    'zasieg = pp.MaxActivationDistance })'),
-    "okno": H + ('local pg = game:GetService("Players").LocalPlayer.PlayerGui local g = pg:FindFirstChild("OknoKowala") '
+    # 19.12.2026 (D-304): stare okno kowala usunięte — E przy kowalu otwiera okno kuźni Pawła (OknoKuzni)
+    "okno": H + ('local pg = game:GetService("Players").LocalPlayer.PlayerGui local g = pg:FindFirstChild("OknoKuzni") '
                  'local o = pg:FindFirstChild("KowalProbaOkno") '
                  'return H:JSONEncode({ jest = g ~= nil, pawel = g ~= nil and g:IsA("ScreenGui") and g.Enabled, '
                  'proba = o ~= nil and o:IsA("ScreenGui") and o.Enabled })'),
@@ -224,7 +225,7 @@ def kowal_e(call, luau, js, czekaj, punkt, zapisz, zrzut):
               % (opis, ok, odl, e.get("wl"), e.get("zasieg")))
         if ok and ok.get("pawel"):
             call("user_mouse_input", {"datamodel_type": "Client", "actions": [
-                {"action": "moveTo", "instance_path": "LocalPlayer.PlayerGui.OknoKowala.Panel.CloseButton"},
+                {"action": "moveTo", "instance_path": "LocalPlayer.PlayerGui.OknoKuzni.Holder.Panel.CloseButton"},
                 {"action": "mouseButtonClick", "mouse_button": "left"}]})
             czekaj(lambda: not js(KOD_KW["okno"], "Client").get("pawel"), 4)
         luau(KOD_KW["zamknij_probne"], "Client")

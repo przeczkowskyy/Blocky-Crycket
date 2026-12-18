@@ -172,8 +172,10 @@ local function podlaczPodpowiedz()
 		-- okno kowala Pawła (ScreenGui „OknoKowala”, src/client/OknoKowalaClient, 24.11.2026) otwiera się na to samo E
 		-- i zastępuje to okno próbne: wtedy na E nie otwieramy swojego (bez dwóch okien naraz i bez mignięcia).
 		-- Haczyk prób "otworz" działa dalej; atrybut kontenera OknoZastapione mówi próbom, czyje okno stoi.
+		-- 19.12.2026 (D-304): stare okno kowala usunięte; na to samo E otwiera się okno kuźni Pawła („OknoKuzni”,
+		-- src/client/OknoKuzniClient), więc i jemu ustępujemy
 		local pg = gracz:FindFirstChild("PlayerGui")
-		local cudze = pg and pg:FindFirstChild("OknoKowala")
+		local cudze = pg and (pg:FindFirstChild("OknoKuzni") or pg:FindFirstChild("OknoKowala"))
 		if cudze and cudze:IsA("ScreenGui") then
 			kontener:SetAttribute("OknoZastapione", cudze.Name)
 			return

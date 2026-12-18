@@ -7,7 +7,7 @@
 		• w serii nie ma pomijania walk (SerwerWalki2 odmawia „auto”), okno wyniku zamyka się samo;
 		• seria staje: po przegranej, po limicie serii, na prośbę gracza; walka z gatunkiem, którego składnik ma już
 		  limit kuźni (pełny plecak), jest odrzucana, a klient kończy serię, gdy nie ma już żadnego celu;
-		• nigdy Strażnik (pilnuje też SerwerPotworow); pierwsze 5 wygranych z każdym gatunkiem gracz robi sam — licznik
+		• nigdy Strażnik (pilnuje też SerwerPotworow); licznik własnych wygranych z gatunkiem (od D-303 próg 0, auto od pierwszej walki) — licznik
 		  wygranych w profilu (StanGracza/Sygnaly/DanePakietu, pakiet "autowalka": { w = { [gatunek] = n } }).
 
 	Atrybuty gracza (pisze tylko ten skrypt): AutoWalka (seria trwa), AutoLicznik, AutoLimit (0 = bez limitu),
@@ -38,7 +38,9 @@ local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
-local WYGRANYCH_DO_AUTO = 5
+-- Karol 19.12 (pytanie 252 (a), auto-akcept nocny wg D-301, D-303): z AUTO PASS auto-walka od pierwszej walki z każdym
+-- gatunkiem (było 5 własnych wygranych, D-287/D-291); Strażnicy dalej tylko ręcznie. Klient czyta atrybut AutoWymagane
+local WYGRANYCH_DO_AUTO = 0
 local PAKIET = "autowalka"
 -- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): PustyniaPasGra — ten sam kod potworów co trzy krainy wyżej
 local KRAINY = { LasPasGra = true, BagnoPasGra = true, DzunglaPasGra = true, PustyniaPasGra = true, LasPotwory = true }
@@ -131,6 +133,7 @@ local function publikujGatunki(gracz: Player)
 	table.sort(lista)
 	table.sort(liczby)
 	gracz:SetAttribute("AutoGatunki", table.concat(lista, ","))
+	gracz:SetAttribute("AutoWymagane", WYGRANYCH_DO_AUTO) -- D-303: 0 = bez warunku własnych wygranych
 	-- Karol 18.12 (zadanie: auto-walka): wygrane z każdym gatunkiem (do 5) — przycisk AUTO od razu mówi, ile brakuje
 	gracz:SetAttribute("AutoWygrane", table.concat(liczby, ","))
 end

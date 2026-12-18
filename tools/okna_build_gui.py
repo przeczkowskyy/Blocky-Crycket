@@ -220,7 +220,8 @@ def mistrz():
 
 
 if __name__ == "__main__":
-    kowal()
+    # kowal() — 19.12.2026 (D-304, auto-akcept nocny Karola): stare okno kowala usunięte z gry (pliki
+    # src/gui/OknoKowala.model.json i src/client/OknoKowalaClient skasowane); ulepszanie jest na stronie UPGRADE kuźni
     # jajko() — Paweł 24.11 wieczorem: bez okna jajka; panel petów z tej grafiki jest podpowiedzią nad jajkiem
     # (src/client/JajkoKoroweClient.client.luau)
     mistrz()

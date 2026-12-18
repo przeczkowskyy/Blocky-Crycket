@@ -17,9 +17,11 @@ próba ustawia ich atrybuty (AutoPass, SkipPass) na serwerze. Gracz wybiera klas
       60 Diamentów → ST_BattleSpeed = 1
   A04 las: przeniesienie do Lasu — przycisk AUTO z kłódką, stuknięcie → dymek o AUTO PASS (zrzut a1); potem próba
       ustawia AutoPass → AutoDostepna = 0, kłódki nie ma
-  A05 nowy gatunek: walka z flagą auto ze slime bez 5 własnych wygranych → odmowa serwera „auto_nowy_gatunek”
-  A06 seria bez gatunków staje sama z powodem „nowe_gatunki”
-  A07 5 własnych wygranych: jedna prawdziwa walka (E przez haczyk) + 4 sygnały WynikWalki → AutoGatunki = lesny_slime;
+  A05 (od 19.12, D-303) bez warunku własnych wygranych: serwer publikuje AutoWymagane = 0 (do 18.12: odmowa
+      „auto_nowy_gatunek” przy walce auto z gatunkiem bez 5 własnych wygranych)
+  A06 (od 19.12) start serii i stop na prośbę gracza: AutoWalka false, powód „gracz” (do 18.12: seria bez gatunków
+      stawała sama z powodem „nowe_gatunki”)
+  A07 licznik wygranych: jedna prawdziwa walka (E przez haczyk) + 4 sygnały WynikWalki → AutoGatunki = lesny_slime;
       w tej walce: pasek tempa ×1 ×2 (bez ×3 ×4), przycisku SKIP nie ma, „czy” → „brak_przepustki”; po SkipPass
       „czy” nie odmawia już z braku przepustki (zrzut a2)
   A08 seria (bez limitu, ×4 po kupnie SPEED ×3 i ×4), start STUKNIĘCIEM przycisku AUTO: postać sama podchodzi, walki
@@ -53,7 +55,7 @@ GR = 'local g = game:GetService("Players"):GetPlayers()[1] '
 LP = 'local lp = game:GetService("Players").LocalPlayer '
 KP = 'local k = workspace:FindFirstChild("LasPasGra") '
 ATR = ("AutoWalka", "AutoLicznik", "AutoLimit", "AutoPowod", "AutoDostepna", "AutoGatunki", "AutoPelne", "ST_AutoFight",
-       "PokonalStraznikaLasu", "AutoPass", "SkipPass", "ST_BattleSpeed", "PlecakPelny")
+       "AutoWymagane", "PokonalStraznikaLasu", "AutoPass", "SkipPass", "ST_BattleSpeed", "PlecakPelny")
 KOD = {
     "wybor_stan": (H + LP + 'local g = lp.PlayerGui:FindFirstChild("ClassSelect") '
                    'return H:JSONEncode({ ekran = g ~= nil and g.Enabled, klasa = lp:GetAttribute("Class") or false, '
@@ -413,16 +415,20 @@ def main():
                   "w Lesie: przycisk widać %s, kłódka %s, bok %s px; dymek „%s”; z AUTO PASS: AutoDostepna %s, kłódka %s" % (
                       p4.get("widac"), p4.get("klodka"), p4.get("bok"), p4b.get("dymek"), a4.get("AutoDostepna"), p4c.get("klodka")))
 
-            # A05 nowy gatunek → odmowa serwera; A06 seria bez gatunków staje sama
+            # A05 (19.12, D-303): z AUTO PASS bez warunku własnych wygranych — serwer mówi klientowi AutoWymagane = 0
+            # (dymek „Beat this monster 5 times yourself first” znika); A06 start serii i stop na prośbę gracza
+            a5 = atr()
+            zapisz("A05", a5)
+            punkt("A05", a5.get("AutoWymagane") == 0,
+                  "AutoWymagane %s (0 = auto-walka od pierwszej walki z gatunkiem)" % a5.get("AutoWymagane"))
             w5 = zdalna("start")
-            cel5, odm5 = odmowa_auto("lesny_slime")
-            zapisz("A05", {"start": w5, "cel": cel5, "odmowa": odm5})
-            punkt("A05", w5.get("ok") is True and w5.get("limit") == 0 and odm5 == "auto_nowy_gatunek",
-                  "start %s (limit %s); walka auto ze slime %s → odmowa %s" % (w5.get("ok"), w5.get("limit"), cel5.get("id"), odm5))
-            a6 = czekaj(lambda: (lambda a: a if a.get("AutoWalka") is False else None)(atr()), 25, 1.0) or atr()
-            zapisz("A06", a6)
-            punkt("A06", a6.get("AutoWalka") is False and a6.get("AutoPowod") == "nowe_gatunki",
-                  "seria bez gatunków: AutoWalka %s, powód %s" % (a6.get("AutoWalka"), a6.get("AutoPowod")))
+            w6 = zdalna("stop")
+            a6 = czekaj(lambda: (lambda a: a if a.get("AutoWalka") is False else None)(atr()), 10, 0.5) or atr()
+            zapisz("A06", {"start": w5, "stop": w6, "atrybuty": a6})
+            punkt("A06", w5.get("ok") is True and w5.get("limit") == 0 and a6.get("AutoWalka") is False
+                  and a6.get("AutoPowod") == "gracz",
+                  "start %s (limit %s), stop %s: AutoWalka %s, powód %s" % (
+                      w5.get("ok"), w5.get("limit"), w6.get("ok"), a6.get("AutoWalka"), a6.get("AutoPowod")))
 
             # A07 5 własnych wygranych (1 prawdziwa + 4 sygnały); w prawdziwej walce tempo ×1 ×2 i pomijanie bez SKIP PASS
             time.sleep(2.0)
@@ -461,8 +467,8 @@ def main():
             time.sleep(0.6)
             a7b = atr()
             zapisz("A07", {"prawdziwa": prawdziwa, "okno": okno7, "czy_bez_pass": czy7, "czy_z_pass": czy7b, "po_4": a7a, "po_5": a7b})
-            punkt("A07", prawdziwa is not None and "lesny_slime" not in (a7a.get("AutoGatunki") or "")
-                  and "lesny_slime" in (a7b.get("AutoGatunki") or "")
+            # 19.12 (D-303): próg 0 — slime jest w AutoGatunki już po pierwszej wygranej (a7a też go ma)
+            punkt("A07", prawdziwa is not None and "lesny_slime" in (a7b.get("AutoGatunki") or "")
                   and okno7.get("tempa") == [1, 2] and okno7.get("skip") is False and okno7.get("powod") == "brak_przepustki"
                   and okno7.get("po_x4") == 1 and okno7.get("po_x2") == 2
                   and isinstance(czy7, dict) and czy7.get("powod") == "brak_przepustki"

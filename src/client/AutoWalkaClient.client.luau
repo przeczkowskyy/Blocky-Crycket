@@ -256,6 +256,11 @@ local function zbior(a: any): { [string]: boolean }
 end
 -- nil = jest cel dla serii (albo brak potworów); tekst = czemu seria nie ma celu
 local function czemuBezCelu(): string?
+	-- Karol 19.12 (D-303): bez warunku własnych wygranych (AutoWymagane = 0) nie ma podpowiedzi „Beat this monster…”
+	local wym = gracz:GetAttribute("AutoWymagane")
+	if type(wym) == "number" and wym <= 0 then
+		return nil
+	end
 	local postac = gracz.Character
 	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
 	if not hrp or not hrp:IsA("BasePart") then

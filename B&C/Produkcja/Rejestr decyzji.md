@@ -2051,3 +2051,19 @@ Gra: bc
 - Pustynia wchodzi dla graczy w porannej publikacji 18.12 (trzy kroki z `swiat/pustynia_pas_gra/README.md`): brama po Strażniku Dżungli, walki na arenie, łup, jajko w Oazie, kuźnia Lv 31–40 (D-299).
 - Karol 17.12: „najpierw chcę zobaczyć” (plansza i filmy walk wysłane); agent zapowiedział na czacie przyjęcie stylu Pawła ok. 01:30, jeśli nie będzie odpowiedzi. **Do cofnięcia rano:** zamknięcie Pustyni = zmiana nazwy mapy i wpisu wydania; wygląd potworów bez zmian w kodzie.
 - Rozstrzyga pytanie 244 (wariant (a)).
+
+### D-303 Auto-walka z AUTO PASS od pierwszej walki, bez 5 własnych wygranych (odpowiedź (a) na pytanie 252)
+✅ zatwierdzona · walka / auto-walka / sklep Robux · 2026-12-19 · źródło: auto-akcept nocny wg D-301 (pytanie 252 bez odpowiedzi od 18.12 ok. 23:30) · zdecydował: Karol 2026-12-19 (auto-akcept nocny wg D-301, sprawy nie rozpatrywał)
+Gra: bc
+- Kto ma AUTO PASS, ten po kliknięciu AUTO od razu walczy z każdym zwykłym potworem pasa — bez warunku 5 własnych wygranych z gatunkiem (zmienia ten warunek z D-287/D-291). Strażnicy dalej tylko ręcznie, więc kolejne krainy nadal otwiera gracz sam.
+- Kod: `src/server/AutoWalka.server.luau` (`WYGRANYCH_DO_AUTO = 0`, atrybut gracza `AutoWymagane`) i `src/client/AutoWalkaClient.client.luau` (bez dymka „Beat this monster 5 times yourself first”). Licznik wygranych w profilu zostaje, nic się nie kasuje.
+- **Do cofnięcia rano:** jedna liczba w serwerze (5 albo 1, wariant (b) lub (c) pytania 252).
+- Rozstrzyga pytanie 252 (wariant (a)).
+
+### D-304 Stare okno kowala (BLACKSMITH +1 i SCRAP) usunięte z gry (odpowiedź (a) na pytanie 251)
+✅ zatwierdzona · UI / kuźnia / porządki · 2026-12-19 · źródło: auto-akcept nocny wg D-301 (pytanie 251 bez odpowiedzi od 18.12 wieczór) · zdecydował: Karol 2026-12-19 (auto-akcept nocny wg D-301, sprawy nie rozpatrywał)
+Gra: bc
+- Okno od 3.12 nie otwierało się w grze (E przy kowalu otwiera kuźnię, ulepszanie jest na jej stronie UPGRADE, rozbiórkę zastąpiła sprzedaż w EQ, D-197). Zgodnie z życzeniem Karola z 26.11 („gra ma wyglądać na gotową”) stary prototyp znika w całości.
+- Usunięte: `src/client/OknoKowalaClient.client.luau`, `src/gui/OknoKowala.model.json` (pliki Pawła, na polecenie Karola z 17.12) oraz ich kopie w Studio; próby i pomiary przestały się do niego odwoływać.
+- **Do cofnięcia rano:** pliki wracają z historii gita (commit przed usunięciem), okno w Studio wraca wraz z nimi przez wdrożenie.
+- Rozstrzyga pytanie 251 (wariant (a)).
