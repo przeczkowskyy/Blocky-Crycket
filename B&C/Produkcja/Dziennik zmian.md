@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 17:05 · Claude Code u Karola (wydanie 1700: pety i tablica questów na telefonie)
+- **Opublikowana wersja 1700 (17:00)**: pety i tablica questów ułożone na telefon (commity bb9e8a11, 1565a9e4). Kontrola przed wydaniem i próby po nim zgodne. Kowal wstrzymany — stare okno nie otwiera się w grze od 3.12, decyzja w [[Pytania otwarte]] 251. Z okien na telefon zostały okienka nad oknami (karta klejnotu, szanse zaklęć, bęben i karta wyniku kuźni, potwierdzenie zakupu).
+- Pliki: [[Zadania]].
+
 ## 2026-12-18 16:55 · Claude Code u Karola (stare okno kowala — wstrzymane)
 - Trzecie okno z partii (kowal) **nie zostało ułożone pod telefon**: okno BLACKSMITH (`OknoKowalaClient`) od 3.12 nie otwiera się w grze — E przy kowalu otwiera kuźnię, a jej UPGRADE ma własną stronę (już ułożoną pod telefon). Okno otwiera tylko zdarzenie z prób. Praca nad nim byłaby dla nikogo; pytanie do Karola: usunąć, zostawić czy przywrócić ([[Pytania otwarte]] 251).
 - Pomiar przed (dla porządku, Galaxy A06): napisy < 11 px 15, przyciski < 32 px 10, ucięte 2; komputer 0/0/0.
