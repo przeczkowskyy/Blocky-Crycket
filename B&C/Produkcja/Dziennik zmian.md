@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 03:00 · Claude Code u Karola (sesja nocna: biżuteria Pustyni — 11 przedmiotów)
+- **11 sztuk z arkusza Pawła:** naszyjniki Oasis Shell, Amber Scarab, Sphinx Eye, Nine-Lives Ankh; pierścienie Lemonade Cap Ring, Oasis Drop Ring, Caravan Signet; talizmany Pocket Cactus, Camel Bell, Sun Disc Charm, Pocket Hourglass — ikony wycięte z arkusza nowym narzędziem `tools/bizuteria_ikony_pustynia.py` (łańcuszki przycięte, Kapsel bez bazgrołów), wgrane, w manifeście.
+- **Pula:** los rzadkość → kraina → sztuka z puli krainy; Pustynia losuje tylko swoje 11, Las, Bagno i Dżungla wspólne 33 (wyniki starych krain bez zmian). Rozkład rzadkości 4/3/2/1/1, wartości robocze (pytanie 239). Sakwa Pustyni: ikona sakwy Dżungli przebarwiona na piaskowe złoto (`tools/bizuteria_worek_pustynia.py`), poświata złota w `StronaBizuterii`; model 3D sakwy jeszcze z innych krain (zadanie).
+- **Sprawdzenie:** testy 33/33 (katalog 44), próba Play B11–B12 (sakwa Pustyni daje sztuki Pustyni z ikonami, okno JEWELRY z sakwą Pustyni). Zrzut `swiat/bizuteria/testy/zrzuty/okno_jewelry_pustynia.jpg`, plansza `assets/processed/Bizuteria/_podglad_pustynia.jpg`. Commity fffef902, 035afc61.
+
 ## 2026-12-18 02:40 · Claude Code u Karola (sesja nocna: Pustynia — przelot pierwszego wejścia i drobne braki)
 - **Przelot kamery:** Pustynia czwartym biomem w `swiat/cutscenka_biomu` — 8,2 s, plansza DESERT, podpisy Rolling Dunes / Whirl Flats / Cactus Canyon / Sphinx Ruins, na końcu Hourglass Guardian z rykiem (nowe pole `straznik_odstep_st`, bo Strażnik ma 11 studów; trasy innych biomów bez zmian). Scena bramy Dżungli zamawia przelot Pustyni. Quest **DESERT EXPLORER** (700 Rybek, robocze).
 - **Poradnik:** Pustynia na liście kontenerów przelotu. **Biżuteria:** Pustynia czwartą krainą puli (wartości robocze, odblokowanie po Strażniku Dżungli, darmowa sakwa od Strażnika Klepsydry; ikona sakwy na razie z Dżungli, poświata biała — zadanie). **Kowal:** wygrane na Pustyni dają łup przedmiotów kowala. **Teleport:** płytka DESERT z miniaturą low poly (piramida, Sfinks, klepsydra, oaza, kaktusy) jak Las, Bagno i Dżungla.
