@@ -1,0 +1,20 @@
+{
+ "pustynia_zwykly_latawiec_helm": {
+  "Helm": 3364
+ },
+ "pustynia_zwykly_latawiec_klata": {
+  "Kurtka": 1576,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "pustynia_zwykly_latawiec_rekawice": {
+  "Rekawica": 1604
+ },
+ "pustynia_zwykly_latawiec_pas": {
+  "Pas": 1432
+ },
+ "pustynia_zwykly_latawiec_buty": {
+  "But_Golen": 1796,
+  "But_Stopa": 640
+ }
+}

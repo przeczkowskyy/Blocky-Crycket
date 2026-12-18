@@ -1,0 +1,18 @@
+{
+ "pustynia_zwykly_piaskownica_helm": {
+  "Helm": 3108
+ },
+ "pustynia_zwykly_piaskownica_klata": {
+  "Klata": 2904
+ },
+ "pustynia_zwykly_piaskownica_rekawice": {
+  "Rekawica": 1100
+ },
+ "pustynia_zwykly_piaskownica_pas": {
+  "Pas": 1396
+ },
+ "pustynia_zwykly_piaskownica_buty": {
+  "But_Golen": 860,
+  "But_Stopa": 640
+ }
+}

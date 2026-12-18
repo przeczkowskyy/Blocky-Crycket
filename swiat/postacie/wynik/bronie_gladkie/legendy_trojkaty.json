@@ -97,5 +97,25 @@
  },
  "pustynia_rzadki_astronom": {
   "pustynia_rzadki_astronom": 2076
+ },
+ "pustynia_zwykly_piaskownica": {
+  "pustynia_zwykly_piaskownica": 1304
+ },
+ "pustynia_zwykly_kaktus": {
+  "pustynia_zwykly_kaktus": 3218
+ },
+ "pustynia_zwykly_latawiec": {
+  "pustynia_zwykly_latawiec": 2824,
+  "Cieciwa": 144
+ },
+ "pustynia_zwykly_daktyle": {
+  "pustynia_zwykly_daktyle": 2272,
+  "Cieciwa": 144
+ },
+ "pustynia_zwykly_plazowicz": {
+  "pustynia_zwykly_plazowicz": 1668
+ },
+ "pustynia_zwykly_zaklinacz": {
+  "pustynia_zwykly_zaklinacz": 1652
  }
 }

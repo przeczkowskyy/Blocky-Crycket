@@ -1730,5 +1730,489 @@
   "efekty": "",
   "kolor_efektu": "FFFFFF",
   "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_rzadki_astronom_plansza.jpg"
+ },
+ "pustynia_zwykly_piaskownica": {
+  "nazwa": "Łopata Rycerza Piaskownicy (Rycerz Piaskownicy, zwykły Pustyni)",
+  "klasa": "wojownik",
+  "rzadkosc": "common",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_piaskownica.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_piaskownica_efekty.json",
+  "siatki": {
+   "pustynia_zwykly_piaskownica": 1304
+  },
+  "trojkaty": {
+   "czesc_stala": 1304,
+   "krazace": 0,
+   "razem": 1304
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -75.0,
+    -70.0,
+    90.0
+   ],
+   "pochylenie": [
+    0.0,
+    20.0,
+    0.0,
+    -15.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.245,
+    "bryla": "Was P1 (Head)",
+    "klatka": 19,
+    "ziemia": 0.637,
+    "klatka_ziemi": 17,
+    "czysto": true,
+    "orbita_odstep": 0.245,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 19
+   },
+   "idle_miecz": {
+    "odstep": 0.127,
+    "bryla": "Prega bok P0 (UpperTorso)",
+    "klatka": 8,
+    "ziemia": 0.507,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.127,
+    "orbita_bryla": "Prega bok P0 (UpperTorso)",
+    "orbita_klatka": 8
+   },
+   "atak": {
+    "odstep": 0.161,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 9,
+    "ziemia": 0.657,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.161,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 9
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_piaskownica_plansza.jpg"
+ },
+ "pustynia_zwykly_kaktus": {
+  "nazwa": "Kaktusowa Maczuga (Kaktusowy Zabijaka, zwykły Pustyni)",
+  "klasa": "wojownik",
+  "rzadkosc": "common",
+  "rodzaj": "mlot",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_kaktus.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_kaktus_efekty.json",
+  "siatki": {
+   "pustynia_zwykly_kaktus": 3218
+  },
+  "trojkaty": {
+   "czesc_stala": 3218,
+   "krazace": 0,
+   "razem": 3218
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -45.0,
+    -70.0,
+    90.0
+   ],
+   "pochylenie": [
+    0.0,
+    20.0,
+    0.0,
+    -45.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.163,
+    "bryla": "Was P0 (Head)",
+    "klatka": 17,
+    "ziemia": 0.744,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.163,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 17
+   },
+   "idle_miecz": {
+    "odstep": 0.114,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.116,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.114,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.123,
+    "bryla": "Was P0 (Head)",
+    "klatka": 2,
+    "ziemia": 0.624,
+    "klatka_ziemi": 14,
+    "czysto": true,
+    "orbita_odstep": 0.123,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 2
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_kaktus_plansza.jpg"
+ },
+ "pustynia_zwykly_latawiec": {
+  "nazwa": "Łuk Puszczacza Latawców (Puszczacz Latawców, zwykły Pustyni)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "common",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_latawiec.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_latawiec_efekty.json",
+  "siatki": {
+   "pustynia_zwykly_latawiec": 2824,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 2968,
+   "krazace": 0,
+   "razem": 2968
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.013,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     -1.0,
+     -0.34
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     1.0,
+     -0.34
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     0.0,
+     -0.34
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+   "kolor": "F6F0E6"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.097,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 0,
+    "ziemia": 0.372,
+    "klatka_ziemi": 30,
+    "czysto": true,
+    "orbita_odstep": 0.097,
+    "orbita_bryla": "Futro biodra (LowerTorso)",
+    "orbita_klatka": 0
+   },
+   "chod_luk": {
+    "odstep": 0.076,
+    "bryla": "Was L0 (Head)",
+    "klatka": 16,
+    "ziemia": 0.382,
+    "klatka_ziemi": 8,
+    "czysto": true,
+    "orbita_odstep": 0.076,
+    "orbita_bryla": "Was L0 (Head)",
+    "orbita_klatka": 16
+   },
+   "atak_luk": {
+    "odstep": 0.028,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 29,
+    "ziemia": 0.384,
+    "klatka_ziemi": 28,
+    "czysto": true,
+    "orbita_odstep": 0.028,
+    "orbita_bryla": "Futro biodra (LowerTorso)",
+    "orbita_klatka": 29
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_latawiec_plansza.jpg"
+ },
+ "pustynia_zwykly_daktyle": {
+  "nazwa": "Łuk Zbieracza Daktyli (Zbieracz Daktyli, zwykły Pustyni)",
+  "klasa": "zwiadowca",
+  "rzadkosc": "common",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_daktyle.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_daktyle_efekty.json",
+  "siatki": {
+   "pustynia_zwykly_daktyle": 2272,
+   "Cieciwa": 144
+  },
+  "trojkaty": {
+   "czesc_stala": 2416,
+   "krazace": 0,
+   "razem": 2416
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    90.0,
+    90.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": {
+   "siatka": "Cieciwa",
+   "stan": "spoczynek: prosta",
+   "promien": 0.013,
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     -1.0,
+     -0.34
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     1.0,
+     -0.34
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     0.0,
+     -0.34
+    ]
+   },
+   "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+   "kolor": "E3D3B0"
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.1,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 40,
+    "ziemia": 0.448,
+    "klatka_ziemi": 30,
+    "czysto": true,
+    "orbita_odstep": 0.1,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 40
+   },
+   "chod_luk": {
+    "odstep": 0.078,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 16,
+    "ziemia": 0.457,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.078,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 16
+   },
+   "atak_luk": {
+    "odstep": 0.038,
+    "bryla": "Glowa (Head)",
+    "klatka": 29,
+    "ziemia": 0.46,
+    "klatka_ziemi": 28,
+    "czysto": true,
+    "orbita_odstep": 0.038,
+    "orbita_bryla": "Glowa (Head)",
+    "orbita_klatka": 29
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_daktyle_plansza.jpg"
+ },
+ "pustynia_zwykly_plazowicz": {
+  "nazwa": "Parasol Plażowicza (Plażowicz, zwykły Pustyni)",
+  "klasa": "mag",
+  "rzadkosc": "common",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_plazowicz.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_plazowicz_efekty.json",
+  "siatki": {
+   "pustynia_zwykly_plazowicz": 1668
+  },
+  "trojkaty": {
+   "czesc_stala": 1668,
+   "krazace": 0,
+   "razem": 1668
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.243,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.225,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.243,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   },
+   "chod": {
+    "odstep": 0.255,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.173,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.255,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "atak": {
+    "odstep": 0.241,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 25,
+    "ziemia": 0.225,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.241,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 25
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_plazowicz_plansza.jpg"
+ },
+ "pustynia_zwykly_zaklinacz": {
+  "nazwa": "Kostur Zaklinacza Węży (Zaklinacz Węży, zwykły Pustyni)",
+  "klasa": "mag",
+  "rzadkosc": "common",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_zaklinacz.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_zaklinacz_efekty.json",
+  "siatki": {
+   "pustynia_zwykly_zaklinacz": 1652
+  },
+  "trojkaty": {
+   "czesc_stala": 1652,
+   "krazace": 0,
+   "razem": 1652
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.261,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.125,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.261,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
+   },
+   "chod": {
+    "odstep": 0.273,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.073,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.273,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 15
+   },
+   "atak": {
+    "odstep": 0.196,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 13,
+    "ziemia": 0.125,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.196,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 13
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_zaklinacz_plansza.jpg"
  }
 }

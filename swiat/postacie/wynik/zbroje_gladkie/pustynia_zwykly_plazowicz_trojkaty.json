@@ -1,0 +1,21 @@
+{
+ "pustynia_zwykly_plazowicz_helm": {
+  "Helm": 2752
+ },
+ "pustynia_zwykly_plazowicz_klata": {
+  "Szlafrok": 2628,
+  "Szlafrok_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "pustynia_zwykly_plazowicz_rekawice": {
+  "Rekawica": 1352
+ },
+ "pustynia_zwykly_plazowicz_pas": {
+  "Pas": 1612
+ },
+ "pustynia_zwykly_plazowicz_buty": {
+  "But_Golen": 1108,
+  "But_Stopa": 640
+ }
+}

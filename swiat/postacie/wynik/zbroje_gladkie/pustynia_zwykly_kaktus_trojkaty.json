@@ -1,0 +1,19 @@
+{
+ "pustynia_zwykly_kaktus_helm": {
+  "Helm": 3620
+ },
+ "pustynia_zwykly_kaktus_klata": {
+  "Klata": 3394,
+  "Naramiennik": 750
+ },
+ "pustynia_zwykly_kaktus_rekawice": {
+  "Rekawica": 1304
+ },
+ "pustynia_zwykly_kaktus_pas": {
+  "Pas": 2198
+ },
+ "pustynia_zwykly_kaktus_buty": {
+  "But_Golen": 1524,
+  "But_Stopa": 760
+ }
+}

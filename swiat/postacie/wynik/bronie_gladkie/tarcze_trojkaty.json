@@ -59,5 +59,11 @@
  },
  "straznik_karawany": {
   "tarcza_straznik_karawany": 4062
+ },
+ "sito": {
+  "tarcza_sito": 3632
+ },
+ "lisc_opuncji": {
+  "tarcza_lisc_opuncji": 3556
  }
 }

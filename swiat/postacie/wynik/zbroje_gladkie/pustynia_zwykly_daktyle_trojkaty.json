@@ -1,0 +1,20 @@
+{
+ "pustynia_zwykly_daktyle_helm": {
+  "Helm": 3496
+ },
+ "pustynia_zwykly_daktyle_klata": {
+  "Kamizelka": 3186,
+  "Spodnica": 1776,
+  "Naramiennik": 600
+ },
+ "pustynia_zwykly_daktyle_rekawice": {
+  "Rekawica": 1784
+ },
+ "pustynia_zwykly_daktyle_pas": {
+  "Pas": 1912
+ },
+ "pustynia_zwykly_daktyle_buty": {
+  "But_Golen": 948,
+  "But_Stopa": 640
+ }
+}

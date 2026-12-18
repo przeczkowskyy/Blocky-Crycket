@@ -43,10 +43,16 @@ KRAINA, NR_STOPNIA, PULA = "pustynia", 4, "Pustynia, Lv 31-40"
 ZESTAWY = ("pustynia_legenda_klepsydra", "pustynia_legenda_sfinks", "pustynia_legenda_faraon")   # legendy (17.12)
 ZESTAWY += ("pustynia_epik_skarabeusz", "pustynia_epik_cierniogon", "pustynia_epik_piaskowir")     # epiki Lv 38 (18.12)
 ZESTAWY += ("pustynia_rzadki_karawana", "pustynia_rzadki_wydmy", "pustynia_rzadki_astronom")      # rzadkie Lv 35 (18.12)
+# Karol 18.12 (zadanie: zwykłe Pustyni): zwykłe Lv 31 (rząd 1 arkuszy) i Lv 33 (rząd 2)
+ZESTAWY += ("pustynia_zwykly_piaskownica", "pustynia_zwykly_kaktus", "pustynia_zwykly_latawiec",
+            "pustynia_zwykly_daktyle", "pustynia_zwykly_plazowicz", "pustynia_zwykly_zaklinacz")
 # prefiks id zestawu → (rzadkość katalogu, mnożnik liczb zbroi, poziom) — D-299: 31 / 33 / 35 / 38 / 40
 RZADKOSC = {"pustynia_legenda": ("legendary", 1.0, 40), "pustynia_epik": ("epic", 0.9, 38),
-            "pustynia_rzadki": ("rare", 0.8, 35)}
-OPIS_RZADKOSCI = {"legendary": "legenda", "epic": "epicka", "rare": "rzadka"}
+            "pustynia_rzadki": ("rare", 0.8, 35), "pustynia_zwykly": ("common", 0.7, 33)}
+# poziom zwykłych per zestaw (rząd 1 = Lv 31, rząd 2 = Lv 33; D-299) — nadpisuje poziom z RZADKOSC
+POZIOM_SETU = {"pustynia_zwykly_piaskownica": 31, "pustynia_zwykly_latawiec": 31, "pustynia_zwykly_plazowicz": 31,
+               "pustynia_zwykly_kaktus": 33, "pustynia_zwykly_daktyle": 33, "pustynia_zwykly_zaklinacz": 33}
+OPIS_RZADKOSCI = {"legendary": "legenda", "epic": "epicka", "rare": "rzadka", "common": "zwykła"}
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
 SETY_EN = {"pustynia_legenda_klepsydra": "Hourglass Warden", "pustynia_legenda_sfinks": "Sphinx Gaze",
@@ -55,6 +61,9 @@ SETY_EN.update({"pustynia_epik_skarabeusz": "Scarab Plate", "pustynia_epik_ciern
                 "pustynia_epik_piaskowir": "Sandwhirl Robes"})
 SETY_EN.update({"pustynia_rzadki_karawana": "Caravan Guard", "pustynia_rzadki_wydmy": "Dune Runner",
                 "pustynia_rzadki_astronom": "Star Astronomer"})
+SETY_EN.update({"pustynia_zwykly_piaskownica": "Sandbox Knight", "pustynia_zwykly_kaktus": "Cactus Brawler",
+                "pustynia_zwykly_latawiec": "Kite Flyer", "pustynia_zwykly_daktyle": "Date Picker",
+                "pustynia_zwykly_plazowicz": "Sunbather Mage", "pustynia_zwykly_zaklinacz": "Snake Charmer"})
 # LICZBY ROBOCZE zbroi legendy Lv 40: legenda Dżungli (Lv 30) + przyrost Bagno → Dżungla (zbroje_gladkie_sklep.json)
 # (klasa, slot) → (baza, krok, cena)
 LICZBY_ZBROI = {
@@ -101,6 +110,21 @@ BRONIE.update({
     "pustynia_rzadki_astronom": ("Kostur Astronoma Gwiazd", "Star Astronomer Staff", 35, 4650,
                                  {"bron": 52, "Intelligence": 8}, {"bron": 5, "Intelligence": 1}),
 })
+# zwykłe Pustyni (Lv 31 / 33): liczby legendy × 0,7 (zaokrąglone od połowy w górę), kroki jak u legend — robocze
+BRONIE.update({
+    "pustynia_zwykly_piaskownica": ("Łopata Rycerza Piaskownicy", "Sandbox Knight Shovel", 31, 3500,
+                                    {"bron": 46, "Strength": 6}, {"bron": 5, "Strength": 1}),
+    "pustynia_zwykly_kaktus": ("Kaktusowa Maczuga", "Cactus Club", 33, 3500,
+                               {"bron": 46, "Strength": 6}, {"bron": 5, "Strength": 1}),
+    "pustynia_zwykly_latawiec": ("Łuk Puszczacza Latawców", "Kite Flyer Bow", 31, 3450,
+                                 {"bron": 46, "Luck": 6}, {"bron": 5, "Luck": 1}),
+    "pustynia_zwykly_daktyle": ("Łuk Zbieracza Daktyli", "Date Picker Bow", 33, 3450,
+                                {"bron": 46, "Luck": 6}, {"bron": 5, "Luck": 1}),
+    "pustynia_zwykly_plazowicz": ("Parasol Plażowicza", "Sunbather Parasol", 31, 4050,
+                                  {"bron": 46, "Intelligence": 7}, {"bron": 5, "Intelligence": 1}),
+    "pustynia_zwykly_zaklinacz": ("Kostur Zaklinacza Węży", "Snake Charmer Staff", 33, 4050,
+                                  {"bron": 46, "Intelligence": 7}, {"bron": 5, "Intelligence": 1}),
+})
 # tarcza setu: klucz w tarcze_wdrozenie.json → (nazwa EN, zestaw, poziom, cena, baza, krok) — Bagno 20 / Dżungla 30 → 40
 TARCZE = {"zegar_sloneczny": ("Sundial Shield", "pustynia_legenda_klepsydra", 40, 4300,
                               {"Constitution": 11, "tarcza": 0.1}, {"Constitution": 1, "tarcza": 0.01})}
@@ -108,6 +132,10 @@ TARCZE["zwiniety_skarabeusz"] = ("Curled Scarab Shield", "pustynia_epik_skarabeu
                                  {"Constitution": 10, "tarcza": 0.09}, {"Constitution": 1, "tarcza": 0.01})
 TARCZE["straznik_karawany"] = ("Caravan Guard Shield", "pustynia_rzadki_karawana", 35, 3450,
                                {"Constitution": 9, "tarcza": 0.08}, {"Constitution": 1, "tarcza": 0.01})
+TARCZE["sito"] = ("Sieve Shield", "pustynia_zwykly_piaskownica", 31, 3000,
+                  {"Constitution": 8, "tarcza": 0.07}, {"Constitution": 1, "tarcza": 0.01})
+TARCZE["lisc_opuncji"] = ("Prickly Pear Pad Shield", "pustynia_zwykly_kaktus", 33, 3000,
+                          {"Constitution": 8, "tarcza": 0.07}, {"Constitution": 1, "tarcza": 0.01})
 REJESTR = os.path.join(TU, "sety_pustynia_ikony.json")
 IKONY_ZBROI = os.path.join(REPO, "assets", "processed", "ZbrojeIkony")
 IKONY_BRONI = os.path.join(REPO, "assets", "processed", "BronieEfektyIkony")
@@ -200,6 +228,7 @@ def wpisy_zbroi():
     w = []
     for zid, z, p in przedmioty_zbroi():
         gra, mn, poziom = _rzadkosc(zid)
+        poziom = POZIOM_SETU.get(zid, poziom)   # Karol 18.12 (zadanie: zwykłe Pustyni)
         klasa, slot = z["klasa"], SLOT[p["rzecz"]]
         baza, krok, cena = LICZBY_ZBROI[(klasa, slot)]
         nazwa_setu = z["nazwa"].split(" — ")[0]

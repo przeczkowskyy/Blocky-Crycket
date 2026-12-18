@@ -357,16 +357,22 @@ def zarejestruj():
     L.IKONY.update(IKONY)
     L.IKONY.update(IKONY_E)
     L.IKONY.update(g.get("IKONY_R", {}))
+    L.IKONY.update(g.get("IKONY_Z", {}))             # Karol 18.12 (zadanie: zwykłe Pustyni)
     bron.update(g.get("BRONIE_E", {}))
     bron.update(g.get("BRONIE_R", {}))
+    bron.update(g.get("BRONIE_Z", {}))
     naz.update(g.get("NAZWY_E", {}))
     naz.update(g.get("NAZWY_R", {}))
+    naz.update(g.get("NAZWY_Z", {}))
     kl.update(g.get("KLASY_E", {}))
     kl.update(g.get("KLASY_R", {}))
+    kl.update(g.get("KLASY_Z", {}))
     rod.update(g.get("RODZAJE_E", {}))
     rod.update(g.get("RODZAJE_R", {}))
+    rod.update(g.get("RODZAJE_Z", {}))
     poch.update(g.get("POCHYLENIE_E", {}))
     poch.update(g.get("POCHYLENIE_R", {}))
+    poch.update(g.get("POCHYLENIE_Z", {}))
     L.BRONIE.update(bron)
     L.NAZWY.update(naz)
     L.KLASY.update(kl)
@@ -435,16 +441,20 @@ def zarejestruj_tarcze():
     TT.IKONY.update(T_IKONY)
     TT.IKONY.update(globals().get("T_IKONY_E", {}))
     TT.IKONY.update(globals().get("T_IKONY_R", {}))
+    TT.IKONY.update(globals().get("T_IKONY_Z", {}))             # Karol 18.12 (zadanie: zwykłe Pustyni)
     TT.NAZWY_PL.update(T_NAZWY)
     TT.NAZWY_PL.update(globals().get("T_NAZWY_E", {}))
     TT.NAZWY_PL.update(globals().get("T_NAZWY_R", {}))
+    TT.NAZWY_PL.update(globals().get("T_NAZWY_Z", {}))
     TT.ZESTAWY.update(T_ZESTAWY)
     TT.ZESTAWY.update(globals().get("T_ZESTAWY_E", {}))
     TT.ZESTAWY.update(globals().get("T_ZESTAWY_R", {}))
+    TT.ZESTAWY.update(globals().get("T_ZESTAWY_Z", {}))
     TT.ODCHYLKI.update(T_ODCHYLKI)
     TT.ODCHYLKI.update(globals().get("T_ODCHYLKI_E", {}))
     TT.ODCHYLKI.update(globals().get("T_ODCHYLKI_R", {}))
-    for s in list(T_IKONY) + list(globals().get("T_IKONY_E", {})) + list(globals().get("T_IKONY_R", {})):
+    TT.ODCHYLKI.update(globals().get("T_ODCHYLKI_Z", {}))
+    for s in list(T_IKONY) + list(globals().get("T_IKONY_E", {})) + list(globals().get("T_IKONY_R", {})) + list(globals().get("T_IKONY_Z", {})):
         TT.MIECZE[s] = None                  # młot to osobny moduł; kontrola tarczy liczy ciało kota i ziemię
         TT.POCHYLENIE[TT.idt(s)] = TT.POCHYLENIE_DOM
     if "zegar_sloneczny" not in TT.Z_EFEKTAMI:
@@ -473,8 +483,11 @@ def plansza_setu(id_):
     import tempfile
     from PIL import Image, ImageDraw, ImageFont
     epik = id_ in SETY_E
+    zwykly = id_ in globals().get("SETY_Z", {})
     rzadki = id_ in globals().get("SETY_R", {})
-    if rzadki:
+    if zwykly:
+        nazwa, klasa, pole, tarcza, ark_abs = SETY_Z[id_]
+    elif rzadki:
         nazwa, klasa, pole, tarcza, ark_abs = SETY_R[id_]
     else:
         nazwa, klasa, pole, tarcza = (SETY_E if epik else SETY)[id_]
@@ -494,7 +507,7 @@ def plansza_setu(id_):
     im = Image.new("RGB", (W, H), (244, 241, 234))
     d = ImageDraw.Draw(im)
     d.text((20, 18), "%s — %s Pustyni (%s): ikony z arkusza Pawła i modele 3D (propozycja, jeszcze nie w grze)"
-           % (nazwa, "rzadki" if rzadki else ("epik" if epik else "legenda"), klasa), font=f_t, fill=(30, 30, 40))
+           % (nazwa, "zwykły" if zwykly else ("rzadki" if rzadki else ("epik" if epik else "legenda")), klasa), font=f_t, fill=(30, 30, 40))
     im.paste(ark, ((W - ark.width) // 2, 80))
     y = 80 + ark.height + 20
     r1 = [(os.path.join(rz, "%s_kot_czlowiek_idle_przod.jpg" % id_), "zbroja: przód"),
@@ -992,7 +1005,7 @@ def _punkty_kontroli_bez_orbity():
     stara = U.punkty_kontroli
 
     def nowa(id_, punkty, katy=24):
-        if id_ in BRONIE_R:
+        if id_ in BRONIE_R or id_ in globals().get("BRONIE_Z", {}):   # Karol 18.12 (zadanie: zwykłe Pustyni)
             return [p for P in punkty.values() for p in P], []
         return stara(id_, punkty, katy)
     U.punkty_kontroli = nowa
@@ -1235,6 +1248,411 @@ def _rzadkosc_rzadki():
             json.dump(d, f, ensure_ascii=False, indent=1)
 
 
+# =========================================================================== SETY ZWYKŁE (Lv 31 i 33, D-299)
+# Arkusze pustynia_wojownik.jpg / pustynia_zwiadowca.jpg / pustynia_mag.jpg, rzędy 1 i 2, prawa kolumna: łopata i sito
+# (Rycerz Piaskownicy), kaktusowa maczuga i liść opuncji (Kaktusowy Zabijaka), dwa łuki (Puszczacz Latawców, Zbieracz
+# Daktyli), dwa kostury (Plażowicz, Zaklinacz Węży). Zwykłe bez efektów (jak rzadkie): <id>_efekty.json z pustymi słowami.
+# Karol 18.12 (zadanie: zwykłe Pustyni).
+IKONY_Z = {
+    "pustynia_zwykly_piaskownica": (ARKUSZ_RW, (2065, 60, 2350, 500), 1.6),      # srebrna łopata z niebieską rączką D
+    "pustynia_zwykly_kaktus": (ARKUSZ_RW, (2075, 540, 2355, 995), 1.6),          # maczuga z trzech kaktusowych kul
+    "pustynia_zwykly_latawiec": (ARKUSZ_RZ, (2100, 40, 2500, 550), 1.6),         # łuk w kolorowych owijkach z płetwami
+    "pustynia_zwykly_daktyle": (ARKUSZ_RZ, (2125, 565, 2500, 1122), 1.6),        # łuk z gałęzi z liśćmi
+    "pustynia_zwykly_plazowicz": (ARKUSZ_RM, (2115, 75, 2500, 555), 1.6),        # zamknięty parasol ze słońcem
+    "pustynia_zwykly_zaklinacz": (ARKUSZ_RM, (2130, 585, 2465, 1105), 1.6),      # kostur z kroplą i wężem
+}
+
+
+def _efekty_zwykly(id_, nazwa, zestaw, klasa, zaczepy=None):
+    """Zwykłe: bez efektów (puste słowa, brak części świecących)."""
+    ef = L.efekty_wzor(id_, nazwa, zestaw, klasa, "FFFFFF", "FFFFFF", "", zaczepy or {}, {}, 0.5)
+    ef["rzadkosc"] = "common"
+    return ef
+
+
+def _kolec_b(nazwa, p, n, dl=0.1, r=0.026, ton="kolec"):
+    """Kolec kaktusa: stożek od p w kierunku n (wektor jednostkowy)."""
+    return {"typ": "loft", "nazwa": nazwa, "punkty": [[_r(p[0]), _r(p[1]), _r(p[2])],
+                                                      [_r(p[0] + n[0] * dl), _r(p[1] + n[1] * dl), _r(p[2] + n[2] * dl)]],
+            "a": [r, 0.006], "b": [r, 0.006], "n": 2.0, "segm": 5, "szer": (1, 0, 0), "konce": ["kopula", "szpic"],
+            "kopula": 0.5, "ton": ton, "bez_decymacji": True}
+
+
+def _lisc_b(nazwa, p0, p1, w, ton, szer=(1, 0, 0), jasny=None, grub=0.026):
+    m = [p0[i] + (p1[i] - p0[i]) * 0.4 for i in range(3)]
+    d = {"typ": "loft", "nazwa": nazwa, "punkty": [[_r(v) for v in p0], [_r(v) for v in m], [_r(v) for v in p1]],
+         "a": [_r(w * 0.45), _r(w), _r(w * 0.08)], "b": [_r(grub * 0.8), grub, _r(grub * 0.3)], "n": 2.0, "segm": 8,
+         "szer": szer, "konce": ["kopula", "szpic"], "kopula": 0.5, "ton": ton, "bez_decymacji": True}
+    if jasny:
+        d["tony"] = [{"ton": jasny, "ny": [0.4, 1.0]}]
+    return d
+
+
+# ---------------------------------------------------------------------------- WOJOWNIK: Łopata Rycerza Piaskownicy
+def lopata_piaskownicy():
+    """Łopata Rycerza Piaskownicy: srebrne ostrze w kształcie szpicu (jaśniejszy środek, ciemniejsze brzegi) na stalowej
+    tulei, drewniane drzewce z owijką, niebieska rączka z pętlą u dołu (bez żółtego rzemyka z ikony). Ostrze skierowane
+    w górę, lekko po −X (ciało kota po +X). Chwyt w połowie drzewca."""
+    wyn = []
+    wyn.append({"typ": "loft", "nazwa": "drzewce", "punkty": [[0.0, -0.5, 0.0], [0.0, -0.1, 0.0], [0.0, 0.34, 0.0]],
+                "a": 0.062, "b": 0.062, "n": 2.0, "segm": 14, "szer": (1, 0, 0), "konce": ["plaski", "plaski"],
+                "ton": "drewno", "tony": [{"ton": "drewno_jasne", "kat": [150, 215]}], "bez_decymacji": True})
+    pts = []
+    for i in range(33):
+        t = i / 32.0
+        k = 2.0 * math.pi * 2.5 * t
+        pts.append([math.cos(k) * 0.067, -0.28 + 0.34 * t, math.sin(k) * 0.067])
+    wyn.append(BB.rurka("owijka", pts, 0.011, "owijka", konce=("kopula", "kopula"), segm=4, bez_decymacji=True))
+    wyn.append({"typ": "loft", "nazwa": "raczka poprzeczka", "punkty": [[-0.2, -0.52, 0.0], [0.0, -0.52, 0.0], [0.2, -0.52, 0.0]],
+                "a": [0.04, 0.05, 0.04], "b": [0.04, 0.05, 0.04], "n": 2.0, "segm": 10, "szer": (0, 1, 0),
+                "konce": ["kopula", "kopula"], "kopula": 0.6, "ton": "niebieski",
+                "tony": [{"ton": "niebieski_j", "ny": [0.45, 1.0]}], "bez_decymacji": True})
+    wyn.append(BB.rurka("raczka petla", [[0.1 * math.cos(2 * math.pi * i / 16.0), -0.64 + 0.1 * math.sin(2 * math.pi * i / 16.0), 0.0]
+                                         for i in range(17)], 0.03, "niebieski", [{"ton": "niebieski_j", "ny": [0.45, 1.0]}],
+                        konce=("kopula", "kopula"), segm=6, bez_decymacji=True))
+    wyn.append({"typ": "obrot", "nazwa": "tuleja", "profil": [[0.0, -0.06], [0.1, -0.05], [0.115, 0.0], [0.09, 0.07],
+                                                                [0.0, 0.09]], "srodek": [0.0, 0.34, 0.0], "segm": 14,
+                "ton": "stal_ciemna", "tony": [{"ton": "stal_jasna", "seg": [2, 3.5]}], "bez_decymacji": True})
+    yy = [0.36, 0.5, 0.68, 0.86, 1.0, 1.12]
+    wyn.append({"typ": "loft", "nazwa": "ostrze", "punkty": [[_r(-0.03 * (y - 0.36)), y, 0.0] for y in yy],
+                "a": [0.1, 0.27, 0.35, 0.31, 0.17, 0.012], "b": [0.03, 0.04, 0.042, 0.036, 0.028, 0.012], "n": 2.6,
+                "segm": 16, "szer": (1, 0, 0), "konce": ["plaski", "szpic"], "kopula": 0.5, "ton": "stal", "ile": 14,
+                "tony": [{"ton": "stal_jasna", "kat": [215, 325]}, {"ton": "stal_ciemna", "kat": [335, 25]},
+                         {"ton": "stal_ciemna", "kat": [155, 205]}], "bez_decymacji": True})
+    paleta = {"stal": "B4C0CC", "stal_jasna": "E2EBF2", "stal_ciemna": "7F8E9C", "drewno": "A8774A",
+              "drewno_jasne": "C9985F", "owijka": "5E3E24", "niebieski": "2F86D8", "niebieski_j": "6BB3F0"}
+    id_ = "pustynia_zwykly_piaskownica"
+    return dict(_opis_r(id_, paleta, wyn, 2800, "RightGripAttachment",
+                        [{"nazwa": "przod", "obrot": (0, 0, 25), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "bok", "obrot": (0, 75, 25), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "trzy_czwarte", "obrot": (-20, -35, 20), "kamera": (0.0, 0.1, 1.0)}]),
+                efekty=_efekty_zwykly(id_, "Łopata Rycerza Piaskownicy", "Rycerz Piaskownicy", "wojownik"))
+
+
+# ---------------------------------------------------------------------------- WOJOWNIK: Kaktusowa Maczuga
+def maczuga_kaktusowa():
+    """Kaktusowa Maczuga: owinięty sznurem trzonek z zieloną gałką u dołu i trzy miętowe kaktusowe kule jedna nad drugą
+    (od dołu coraz większe), z kolcami i ciemnymi rowkami. Chwyt w połowie trzonka."""
+    wyn = []
+    wyn.append({"typ": "loft", "nazwa": "trzonek", "punkty": [[0.0, -0.48, 0.0], [0.0, 0.0, 0.0], [0.0, 0.42, 0.0]],
+                "a": 0.07, "b": 0.07, "n": 2.0, "segm": 14, "szer": (1, 0, 0), "konce": ["plaski", "plaski"],
+                "ton": "sznur", "tony": [{"ton": "sznur_jasny", "kat": [150, 215]}], "bez_decymacji": True})
+    pts = []
+    for i in range(41):
+        t = i / 40.0
+        k = 2.0 * math.pi * 3.5 * t
+        pts.append([math.cos(k) * 0.075, -0.42 + 0.8 * t, math.sin(k) * 0.075])
+    wyn.append(BB.rurka("sznur", pts, 0.014, "sznur_ciemny", konce=("kopula", "kopula"), segm=4, bez_decymacji=True))
+    wyn.append(_kulka("galka", [0.0, -0.52, 0.0], 0.1, "kaktus", [{"ton": "kaktus_j", "ny": [0.4, 1.0]}], segm=12, n=7))
+    kule = ((0.0, 0.66, 0.0, 0.2), (0.0, 1.04, 0.0, 0.235), (0.0, 1.46, 0.0, 0.275))
+    for i, (x, y, z, r) in enumerate(kule):
+        wyn.append(_kulka("kula %d" % i, [x, y, z], r, "kaktus",
+                          [{"ton": "kaktus_j", "ny": [0.5, 1.0]}, {"ton": "kaktus_c", "ny": [-1.0, -0.5]}], segm=20, n=10))
+        wyn.append(BB.rurka("rowek %d" % i, [[0.0, y - r * 0.98, 0.0], [r * 0.7, y, r * 0.7], [0.0, y + r * 0.98, 0.0]],
+                            0.012, "kaktus_c", konce=("kopula", "kopula"), segm=4, bez_decymacji=True))
+        for k, (dx, dy, dz) in enumerate(((1, 0.2, 0), (-1, 0.2, 0), (0, 0.2, 1), (0, 0.2, -1), (0.7, 0.6, 0.7),
+                                           (-0.7, 0.6, 0.7), (0.7, -0.5, -0.7), (-0.7, -0.5, -0.7), (0, 1, 0))):
+            m = math.sqrt(dx * dx + dy * dy + dz * dz)
+            n = (dx / m, dy / m, dz / m)
+            wyn.append(_kolec_b("kolec %d.%d" % (i, k), (x + n[0] * r * 0.97, y + n[1] * r * 0.97, z + n[2] * r * 0.97), n,
+                                0.1, 0.026))
+    paleta = {"sznur": "C9A06A", "sznur_jasny": "E3C28E", "sznur_ciemny": "9C7848", "kaktus": "7FD2B0",
+              "kaktus_j": "A8EACE", "kaktus_c": "4FA283", "kolec": "F4EBC8"}
+    id_ = "pustynia_zwykly_kaktus"
+    return dict(_opis_r(id_, paleta, wyn, 3600, "RightGripAttachment",
+                        [{"nazwa": "przod", "obrot": (0, 0, 20), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "bok", "obrot": (0, 75, 20), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "trzy_czwarte", "obrot": (-20, -35, 15), "kamera": (0.0, 0.1, 1.0)}]),
+                efekty=_efekty_zwykly(id_, "Kaktusowa Maczuga", "Kaktusowy Zabijaka", "wojownik"))
+
+
+# ---------------------------------------------------------------------------- ZWIADOWCA: dwa łuki
+def _luk_zwykly(id_, nazwa, zestaw, paleta, wraps, prom_fn, dodatki=None, H=1.0, zc=-0.34, cieciwa_kolor="FFFFFF"):
+    """Łuk zwykły (jak łuk Biegacza Wydm): łęczysko wzdłuż Y, brzusiec po −Z, cięciwa jako osobna siatka; `wraps` =
+    lista (y0, y1, ton) owijek, `prom_fn(y)` = promień łęczyska, `dodatki(zl)` = dodatkowe części."""
+    ile = 24
+    ys = [-H - 0.06 + (2 * H + 0.12) * i / float(ile) for i in range(ile + 1)]
+
+    def zl(y):
+        return zc * min(1.0, abs(y / H)) ** 2.05
+    wyn = [{"typ": "loft", "nazwa": "leczysko", "punkty": [[0.0, _r(y), _r(zl(y))] for y in ys],
+            "a": [_r(prom_fn(y) * 0.92) for y in ys], "b": [_r(prom_fn(y)) for y in ys], "n": 2.0, "segm": 14,
+            "szer": (1, 0, 0), "konce": ["kopula", "kopula"], "ton": "drewno",
+            "tony": [{"ton": "drewno_jasne", "kat": [60, 120]}], "bez_decymacji": True}]
+    for k, (y0, y1, ton) in enumerate(wraps):
+        yy = [y0 + (y1 - y0) * i / 4.0 for i in range(5)]
+        wyn.append({"typ": "loft", "nazwa": "owijka %d" % k, "punkty": [[0.0, _r(y), _r(zl(y))] for y in yy],
+                    "a": [_r(prom_fn(y) * 0.92 + 0.016) for y in yy], "b": [_r(prom_fn(y) + 0.016) for y in yy], "n": 2.0,
+                    "segm": 14, "szer": (1, 0, 0), "konce": ["plaski", "plaski"], "ton": ton, "bez_decymacji": True})
+    if dodatki:
+        wyn += dodatki(zl)
+    wyn.append(BB.rurka("cieciwa", [[0, -H, zc], [0, 0, zc], [0, H, zc]], 0.013, "cieciwa"))
+    paleta = dict(paleta, cieciwa=cieciwa_kolor)
+    opis = _opis_r(id_, paleta, wyn, 3000, "LeftGripAttachment", BB.ujecia_luku())
+    opis["efekty"] = _efekty_zwykly(id_, nazwa, zestaw, "zwiadowca")
+    opis = L.cieciwa_osobno(opis, id_)
+    opis["efekty"]["cieciwa"]["kolor"] = cieciwa_kolor
+    return opis
+
+
+def luk_latawca():
+    """Łuk Puszczacza Latawców: łęczysko w kolorowych owijkach (koral, turkus, żółć, błękit na przemian) z dwiema płetwami
+    latawca na każdym końcu i skórzanym majdanem; cięciwa biała. Odstępstwo: wstążka ogona latawca z ikony brak."""
+    H = 1.0
+    kol = ("koral", "turkus", "zolty", "blekit")
+    wraps = [(-0.98 + 0.245 * i, -0.98 + 0.245 * (i + 1) - 0.03, kol[i % 4]) for i in range(8)]
+    wraps = [w for w in wraps if not (-0.2 < (w[0] + w[1]) / 2 < 0.24)]
+    wraps.append((-0.18, 0.2, "skora"))
+
+    def dod(zl):
+        w = []
+        for zn in (1, -1):
+            y0 = zn * 0.97
+            for j, (dz, ton) in enumerate(((0.0, "koral"), (-0.1, "turkus"))):
+                w.append({"typ": "loft", "nazwa": "pletwa %+d.%d" % (zn, j),
+                          "punkty": [[0.0, _r(y0), _r(zl(y0) + dz)], [0.0, _r(y0 + zn * 0.18), _r(zl(y0) + dz - 0.1 * (1 if j == 0 else -1))]],
+                          "a": [0.012, 0.012], "b": [0.1, 0.012], "n": 2.0, "segm": 6, "szer": (1, 0, 0),
+                          "konce": ["plaski", "szpic"], "ton": ton, "bez_decymacji": True})
+        return w
+    return _luk_zwykly("pustynia_zwykly_latawiec", "Łuk Puszczacza Latawców", "Puszczacz Latawców",
+                       {"drewno": "9A6038", "drewno_jasne": "B87D52", "koral": "F4846A", "turkus": "6CCBB0",
+                        "zolty": "F2C455", "blekit": "7DB4E0", "skora": "7A4B30"},
+                       wraps, lambda y: 0.055 - 0.022 * min(1.0, abs(y) / H) ** 1.5, dod, cieciwa_kolor="F6F0E6")
+
+
+def luk_daktyli():
+    """Łuk Zbieracza Daktyli: sękate łęczysko z gałęzi (nierówna grubość, trzy sęki), owijka z zielonych liści na majdanie
+    i pęk liści wystający w górę i w dół; cięciwa jasna. Chwyt na majdanie."""
+    H = 1.0
+
+    def prom(y):
+        return 0.062 - 0.024 * min(1.0, abs(y) / H) ** 1.4 + 0.012 * math.sin(7.0 * y) * (0.5 + abs(y))
+
+    def dod(zl):
+        w = []
+        for k, (y, dx) in enumerate(((0.55, 1), (-0.5, -1), (0.8, -1))):
+            w.append({"typ": "obrot", "nazwa": "sek %d" % k, "profil": L.kula_prof(0.075, 6),
+                      "srodek": [dx * 0.05, _r(y), _r(zl(y))], "segm": 8, "skala": (1.0, 0.8, 1.0), "ton": "drewno_ciemne",
+                      "bez_decymacji": True})
+        for k, (a, dl, ton) in enumerate(((0, 0.5, "lisc"), (40, 0.42, "lisc_j"), (-40, 0.42, "lisc_j"), (80, 0.34, "lisc"),
+                                           (-80, 0.34, "lisc"))):
+            ar = math.radians(a)
+            w.append(_lisc_b("lisc gora %d" % k, [0.0, 0.22, zl(0.22)],
+                             [math.sin(ar) * dl, 0.22 + math.cos(ar) * dl, zl(0.22) - 0.04], 0.1, ton, szer=(0, 0, 1)))
+            w.append(_lisc_b("lisc dol %d" % k, [0.0, -0.2, zl(-0.2)],
+                             [math.sin(ar) * dl * 0.7, -0.2 - math.cos(ar) * dl * 0.7, zl(-0.2) - 0.04], 0.09, ton,
+                             szer=(0, 0, 1)))
+        return w
+    return _luk_zwykly("pustynia_zwykly_daktyle", "Łuk Zbieracza Daktyli", "Zbieracz Daktyli",
+                       {"drewno": "7A4F32", "drewno_jasne": "9A6A44", "drewno_ciemne": "553320", "lisc": "5FBF8A",
+                        "lisc_j": "8FE0AE", "owijka": "A8D87A"},
+                       [(-0.2, 0.2, "owijka")], prom, dod, cieciwa_kolor="E3D3B0")
+
+
+# ---------------------------------------------------------------------------- MAG: dwa kostury
+def kostur_parasola():
+    """Parasol Plażowicza: ciemne drzewce, zamknięty parasol w paski (koral i krem) z fałdami, na szczycie złote słońce
+    z ośmioma promieniami i zawieszką-słoneczkiem. Chwyt w ok. 30% długości od dołu."""
+    wyn = []
+    yb, yt = -0.85, 1.05
+    wyn.append({"typ": "loft", "nazwa": "drzewce", "punkty": [[0.0, yb, 0.0], [0.0, 0.1, 0.0], [0.0, yt, 0.0]],
+                "a": 0.05, "b": 0.05, "n": 2.0, "segm": 12, "szer": (1, 0, 0), "konce": ["kopula", "kopula"],
+                "ton": "drewno", "tony": [{"ton": "drewno_jasne", "kat": [150, 215]}], "bez_decymacji": True})
+    yy = [0.5, 0.64, 0.85, 1.08, 1.3, 1.5, 1.66]
+    rr = [0.06, 0.2, 0.245, 0.235, 0.16, 0.08, 0.012]
+    pas = [{"ton": "krem" if k % 2 else "koral", "kat": [k * 45.0, k * 45.0 + 44.0]} for k in range(8)]
+    wyn.append({"typ": "loft", "nazwa": "parasol", "punkty": [[0.0, y, 0.0] for y in yy], "a": rr, "b": rr, "n": 2.0,
+                "segm": 16, "szer": (1, 0, 0), "konce": ["plaski", "szpic"], "kopula": 0.5, "ton": "koral",
+                "tony": pas, "ile": 16, "bez_decymacji": True})
+    wyn.append({"typ": "obrot", "nazwa": "okucie", "profil": [[0.0, -0.05], [0.07, -0.04], [0.085, 0.0], [0.06, 0.05],
+                                                               [0.0, 0.06]], "srodek": [0.0, 1.68, 0.0], "segm": 12,
+                "ton": "zloto", "bez_decymacji": True})
+    wyn.append(_kulka("slonce", [0.0, 1.88, 0.0], 0.15, "zloto", [{"ton": "zloto_jasne", "ny": [0.3, 1.0]}], segm=14, n=8))
+    for k in range(8):
+        a = math.radians(45.0 * k + 22.5)
+        wyn.append({"typ": "loft", "nazwa": "promien %d" % k,
+                    "punkty": [[_r(math.cos(a) * 0.15), _r(1.88 + math.sin(a) * 0.15), 0.0],
+                               [_r(math.cos(a) * 0.3), _r(1.88 + math.sin(a) * 0.3), 0.0]],
+                    "a": [0.055, 0.01], "b": [0.045, 0.01], "n": 2.0, "segm": 6, "szer": (0, 0, 1),
+                    "konce": ["kopula", "szpic"], "kopula": 0.5, "ton": "zloto", "bez_decymacji": True})
+    wyn.append(BB.rurka("lancuszek", [[0.1, 1.64, 0.0], [0.2, 1.5, 0.0]], 0.012, "zloto_ciemne", segm=4, bez_decymacji=True))
+    wyn.append(_kulka("slonko", [0.2, 1.4, 0.0], 0.08, "zloto", segm=10, n=6))
+    for k in range(6):
+        a = math.radians(60.0 * k)
+        wyn.append({"typ": "loft", "nazwa": "slonko promien %d" % k,
+                    "punkty": [[_r(0.2 + math.cos(a) * 0.07), _r(1.4 + math.sin(a) * 0.07), 0.0],
+                               [_r(0.2 + math.cos(a) * 0.14), _r(1.4 + math.sin(a) * 0.14), 0.0]],
+                    "a": [0.03, 0.006], "b": [0.03, 0.006], "n": 2.0, "segm": 5, "szer": (0, 0, 1),
+                    "konce": ["kopula", "szpic"], "kopula": 0.5, "ton": "zloto", "bez_decymacji": True})
+    paleta = {"drewno": "A8774A", "drewno_jasne": "C9985F", "koral": "EE8F7A", "krem": "FBF0DC", "zloto": "F2C03A",
+              "zloto_jasne": "FFE27A", "zloto_ciemne": "B88A18"}
+    id_ = "pustynia_zwykly_plazowicz"
+    return dict(_opis_r(id_, paleta, wyn, 3400, "RightGripAttachment",
+                        [{"nazwa": "przod", "obrot": (0, 0, 0), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "bok", "obrot": (0, 80, 0), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "trzy_czwarte", "obrot": (-15, -40, 0), "kamera": (0.0, 0.2, 1.0)}]),
+                efekty=_efekty_zwykly(id_, "Parasol Plażowicza", "Plażowicz", "mag"))
+
+
+def kostur_zaklinacza():
+    """Kostur Zaklinacza Węży: ciemne drzewce z wężem owiniętym wokół (żółty w brązowe pasy, głowa odchylona od drzewca),
+    złota oprawa i turkusowa kropla na szczycie, turkusowa kulka na dole. Wąż nad miejscem chwytu (chwyt ok. 30% od dołu)."""
+    wyn = []
+    yb, yt = -0.85, 1.05
+    wyn.append({"typ": "loft", "nazwa": "drzewce", "punkty": [[0.0, yb, 0.0], [0.0, 0.1, 0.0], [0.0, yt, 0.0]],
+                "a": 0.058, "b": 0.058, "n": 2.0, "segm": 12, "szer": (1, 0, 0), "konce": ["kopula", "kopula"],
+                "ton": "drewno", "tony": [{"ton": "drewno_jasne", "kat": [150, 215]}], "bez_decymacji": True})
+    wyn.append(_kulka("kulka dol", [0.0, yb - 0.05, 0.0], 0.1, "turkus", [{"ton": "turkus_j", "ny": [0.4, 1.0]}], segm=12, n=7))
+    pts = []
+    ile = 40
+    for i in range(ile + 1):
+        t = i / float(ile)
+        k = 2.0 * math.pi * 2.25 * t
+        r = 0.125 + (0.12 * max(0.0, (t - 0.85) / 0.15))
+        pts.append([_r(math.cos(k) * r), _r(0.2 + 0.66 * t), _r(math.sin(k) * r)])
+    rw = [_r(0.03 + 0.03 * min(1.0, i / 12.0)) for i in range(ile + 1)]
+    wyn.append({"typ": "loft", "nazwa": "waz", "punkty": pts, "a": rw, "b": rw, "n": 2.0, "segm": 10, "szer": (1, 0, 0),
+                "konce": ["szpic", "kopula"], "kopula": 0.6, "ton": "waz", "ile": 44,
+                "tony": [{"ton": "waz_j", "ny": [0.5, 1.0]}] + [{"ton": "waz_c", "t": [0.04 + 0.08 * k, 0.08 + 0.08 * k]} for k in range(11)],
+                "bez_decymacji": True})
+    gl = pts[-1]
+    wyn.append(_kulka("glowa weza", [gl[0], gl[1] + 0.03, gl[2]], 0.075, "waz", [{"ton": "waz_j", "ny": [0.5, 1.0]}],
+                      skala=(1.0, 0.85, 1.35), segm=10, n=6))
+    for sg in (1, -1):
+        wyn.append(_kulka("oko %+d" % sg, [gl[0] + sg * 0.035, gl[1] + 0.06, gl[2] + 0.08], 0.018, "oko", segm=6, n=4))
+    wyn.append({"typ": "obrot", "nazwa": "oprawa", "profil": [[0.0, -0.1], [0.1, -0.09], [0.14, -0.02], [0.12, 0.06],
+                                                                [0.06, 0.12], [0.0, 0.13]], "srodek": [0.0, yt, 0.0],
+                "segm": 16, "ton": "zloto", "tony": [{"ton": "zloto_jasne", "seg": [2, 4]}], "bez_decymacji": True})
+    wyn.append({"typ": "obrot", "nazwa": "kropla", "profil": [[0.0, -0.1], [0.09, -0.08], [0.15, 0.02], [0.17, 0.14],
+                                                               [0.13, 0.28], [0.07, 0.44], [0.0, 0.58]],
+                "srodek": [0.0, yt + 0.2, 0.0], "segm": 18, "ton": "turkus", "tony": [{"ton": "turkus_j", "ny": [0.3, 1.0]}],
+                "bez_decymacji": True})
+    paleta = {"drewno": "6B4326", "drewno_jasne": "8A5E3A", "turkus": "3DC8D6", "turkus_j": "9AF0F5", "zloto": "E2AB3A",
+              "zloto_jasne": "F8D062", "waz": "E5A83A", "waz_j": "F5CB6E", "waz_c": "9A5A28", "oko": "2A2230"}
+    id_ = "pustynia_zwykly_zaklinacz"
+    return dict(_opis_r(id_, paleta, wyn, 3800, "RightGripAttachment",
+                        [{"nazwa": "przod", "obrot": (0, 0, 0), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "bok", "obrot": (0, 80, 0), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "trzy_czwarte", "obrot": (-15, -40, 0), "kamera": (0.0, 0.2, 1.0)}]),
+                efekty=_efekty_zwykly(id_, "Kostur Zaklinacza Węży", "Zaklinacz Węży", "mag"))
+
+
+# ---------------------------------------------------------------------------- tarcze: Sito i Liść Opuncji
+T_IKONY_Z = {"sito": ((2355, 90, 2715, 470), 1.6, False, ARKUSZ_RW_ABS),
+             "lisc_opuncji": ((2375, 575, 2715, 975), 1.6, False, ARKUSZ_RW_ABS)}
+T_NAZWY_Z = {"sito": "Sito (zwykła, Rycerz Piaskownicy, Pustynia)",
+             "lisc_opuncji": "Liść Opuncji (zwykła, Kaktusowy Zabijaka, Pustynia)"}
+T_ZESTAWY_Z = {"sito": ("Rycerz Piaskownicy", "pustynia", "zwykła"),
+               "lisc_opuncji": ("Kaktusowy Zabijaka", "pustynia", "zwykła")}
+T_ODCHYLKI_Z = {"sito": "oczka siatki jako skośna kratka z cienkich prętów; pałąk z tyłu pominięty",
+                "lisc_opuncji": "owal ikony bez cieniowania półtonami; kolce jako małe stożki"}
+
+
+@TT.tarcza("sito")
+def tarcza_sito():
+    """Sito: okrągła płyta-siatka (skośna kratka z cienkich prętów) w grubej niebieskiej obręczy z żółtym paskiem."""
+    rim = [(0.43, 0.0), (0.5, 0.01), (0.565, 0.055), (0.575, 0.12), (0.54, 0.165), (0.48, 0.16), (0.435, 0.12),
+           (0.43, 0.04), (0.43, 0.0)]
+    cz = [obrot_t("plyta", [(0.0, 0.03), (0.45, 0.03), (0.45, 0.07), (0.0, 0.07)], "siatka", segm=40)]
+    cz.append(obrot_t("obrecz", rim, "niebieski", segm=48,
+                      tony=[{"ton": "niebieski_j", "seg": [3, 5.5]}, {"ton": "niebieski_c", "seg": [0, 1.5]}]))
+    cz.append(TT.torus("pasek", (0.0, 0.0), 0.5, 0.012, 0.014, "zolty", z=0.168, n=64, segm=6))
+    R, c = 0.43, 0.7071
+    for k in range(-5, 6):                       # skośna kratka: pręty pod +45° i −45°
+        d = k * 0.082
+        h = math.sqrt(max(0.0, R * R - d * d))
+        if h < 0.06:
+            continue
+        cz.append(rura("pret u%d" % k, [(-d * c - h * c, d * c - h * c, 0.08), (-d * c + h * c, d * c + h * c, 0.08)],
+                       0.009, "pret", konce=("kopula", "kopula"), segm=4))
+        cz.append(rura("pret v%d" % k, [(d * c + h * c, d * c - h * c, 0.08), (d * c - h * c, d * c + h * c, 0.08)],
+                       0.009, "pret", konce=("kopula", "kopula"), segm=4))
+    cz += TT.mocowanie()
+    paleta = {"siatka": "E8EEF2", "niebieski": "2F86D8", "niebieski_j": "6BB3F0", "niebieski_c": "1E5CA0",
+              "zolty": "F2C24E", "pret": "5A6672", "pas": "5A3F28", "pas_ciemny": "3E2A1A"}
+    return TT.opis_tarczy("sito", paleta, cz, 3200, {TT.idt("sito"): {"budzet": 3200}})
+
+
+@TT.tarcza("lisc_opuncji")
+def tarcza_opuncja():
+    """Liść Opuncji: owalna, wypukła płyta z mięsistego miętowego liścia z kolcami na licu i po obrzeżu, w środku różowy
+    owoc opuncji z ciemniejszą obwódką."""
+    A, B, Z0, T = 0.427, 0.52, 0.15, 0.156
+
+    def zs(x, y):
+        u = (x / A) ** 2 + (y / B) ** 2
+        return Z0 + T * math.sqrt(max(0.0, 1.0 - min(u, 1.0)))
+    cz = [kula_t("lisc", (0.0, 0.0, Z0), 0.52, "kaktus", skala=(0.82, 0.3, 1.0), segm=36, n=14,
+                 tony=[{"ton": "kaktus_j", "ny": [0.5, 1.0]}, {"ton": "kaktus_c", "ny": [-1.0, -0.4]}])]
+    for i in range(16):                                      # kolce po obrzeżu
+        a = 2.0 * math.pi * (i + 0.5) / 16.0
+        gx, gy = math.cos(a) / A, math.sin(a) / B
+        m = math.sqrt(gx * gx + gy * gy)
+        nx, ny = gx / m, gy / m
+        p0 = (0.97 * A * math.cos(a), 0.97 * B * math.sin(a), Z0)
+        r = rura("kolec obrzeza %d" % i, [p0, (p0[0] + nx * 0.12, p0[1] + ny * 0.12, Z0)], 1.0, "kolec",
+                 konce=("kopula", "szpic"), segm=5)
+        r.update({"a": [0.026, 0.006], "b": [0.026, 0.006]})
+        cz.append(r)
+    for (x, y) in ((-0.22, 0.32), (0.22, 0.32), (0.0, 0.4), (-0.3, 0.02), (0.3, 0.02), (-0.2, -0.3), (0.2, -0.3),
+                   (0.0, -0.4), (-0.32, 0.18), (0.32, -0.16)):
+        z = zs(x, y)
+        r = rura("kolec lica %.2f %.2f" % (x, y), [(x, y, z - 0.01), (x * 1.04, y * 1.04, z + 0.07)], 1.0, "kolec",
+                 konce=("kopula", "szpic"), segm=5)
+        r.update({"a": [0.022, 0.005], "b": [0.022, 0.005]})
+        cz.append(r)
+    cz.append(kula_t("owoc obwodka", (0.0, -0.02, zs(0.0, -0.02) - 0.005), 0.215, "owoc_c", skala=(0.78, 0.45, 1.1),
+                     segm=22, n=10))
+    cz.append(kula_t("owoc", (0.0, -0.02, zs(0.0, -0.02) + 0.01), 0.185, "owoc", skala=(0.74, 0.5, 1.08), segm=22, n=10,
+                     tony=[{"ton": "owoc_j", "ny": [0.55, 1.0]}]))
+    cz += TT.mocowanie()
+    paleta = {"kaktus": "7FD2B0", "kaktus_j": "A8EACE", "kaktus_c": "4FA283", "kolec": "F4EBC8", "owoc": "E8478F",
+              "owoc_j": "FF86C0", "owoc_c": "A82A66", "pas": "5A3F28", "pas_ciemny": "3E2A1A"}
+    return TT.opis_tarczy("lisc_opuncji", paleta, cz, 3200, {TT.idt("lisc_opuncji"): {"budzet": 3200}})
+
+
+BRONIE_Z = {"pustynia_zwykly_piaskownica": lopata_piaskownicy, "pustynia_zwykly_kaktus": maczuga_kaktusowa,
+            "pustynia_zwykly_latawiec": luk_latawca, "pustynia_zwykly_daktyle": luk_daktyli,
+            "pustynia_zwykly_plazowicz": kostur_parasola, "pustynia_zwykly_zaklinacz": kostur_zaklinacza}
+NAZWY_Z = {"pustynia_zwykly_piaskownica": "Łopata Rycerza Piaskownicy (Rycerz Piaskownicy, zwykły Pustyni)",
+           "pustynia_zwykly_kaktus": "Kaktusowa Maczuga (Kaktusowy Zabijaka, zwykły Pustyni)",
+           "pustynia_zwykly_latawiec": "Łuk Puszczacza Latawców (Puszczacz Latawców, zwykły Pustyni)",
+           "pustynia_zwykly_daktyle": "Łuk Zbieracza Daktyli (Zbieracz Daktyli, zwykły Pustyni)",
+           "pustynia_zwykly_plazowicz": "Parasol Plażowicza (Plażowicz, zwykły Pustyni)",
+           "pustynia_zwykly_zaklinacz": "Kostur Zaklinacza Węży (Zaklinacz Węży, zwykły Pustyni)"}
+KLASY_Z = {"pustynia_zwykly_piaskownica": "wojownik", "pustynia_zwykly_kaktus": "wojownik",
+           "pustynia_zwykly_latawiec": "zwiadowca", "pustynia_zwykly_daktyle": "zwiadowca",
+           "pustynia_zwykly_plazowicz": "mag", "pustynia_zwykly_zaklinacz": "mag"}
+RODZAJE_Z = {"pustynia_zwykly_piaskownica": "miecz", "pustynia_zwykly_kaktus": "mlot", "pustynia_zwykly_latawiec": "luk",
+             "pustynia_zwykly_daktyle": "luk", "pustynia_zwykly_plazowicz": "kostur", "pustynia_zwykly_zaklinacz": "kostur"}
+POCHYLENIE_Z = {"pustynia_zwykly_piaskownica": (0.0, 20.0, 0.0, -15.0),   # atak +0,16 (rodzajowy: −0,04 w Kepka mala)
+                "pustynia_zwykly_kaktus": (0.0, 20.0, 0.0, -45.0)}          # atak +0,13 (rodzajowy: −0,08 w Kepka)
+SETY_Z = {"pustynia_zwykly_piaskownica": ("Rycerz Piaskownicy", "Wojownik", (0, 0, 2752, 520), "sito", ARKUSZ_RW_ABS),
+          "pustynia_zwykly_kaktus": ("Kaktusowy Zabijaka", "Wojownik", (0, 500, 2752, 1020), "lisc_opuncji", ARKUSZ_RW_ABS),
+          "pustynia_zwykly_latawiec": ("Puszczacz Latawców", "Zwiadowca", (0, 20, 2528, 560), None, ARKUSZ_RZ_ABS),
+          "pustynia_zwykly_daktyle": ("Zbieracz Daktyli", "Zwiadowca", (0, 560, 2528, 1125), None, ARKUSZ_RZ_ABS),
+          "pustynia_zwykly_plazowicz": ("Plażowicz", "Mag", (0, 50, 2528, 560), None, ARKUSZ_RM_ABS),
+          "pustynia_zwykly_zaklinacz": ("Zaklinacz Węży", "Mag", (0, 580, 2528, 1110), None, ARKUSZ_RM_ABS)}
+
+
+def _rzadkosc_zwykly():
+    """legendy_wdrozenie.json wpisuje „legendary” każdej broni tego katalogu — dla zwykłych poprawia na „common”."""
+    import json
+    sc = os.path.join(L.WYNIK, "legendy_wdrozenie.json")
+    if not os.path.isfile(sc):
+        return
+    with open(sc, encoding="utf-8") as f:
+        d = json.load(f)
+    zm = False
+    for i in BRONIE_Z:
+        if i in d and d[i].get("rzadkosc") != "common":
+            d[i]["rzadkosc"] = "common"
+            zm = True
+    if zm:
+        with open(sc, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
     argv = sys.argv[1:]
     if argv and argv[0] == "zestaw":                       # zestaw <id>: plansza zbiorcza setu
@@ -1252,4 +1670,5 @@ if __name__ == "__main__":
     rc = L.main(argv)
     _rzadkosc_epik()
     _rzadkosc_rzadki()
+    _rzadkosc_zwykly()
     sys.exit(rc)

@@ -1,0 +1,18 @@
+{
+ "pustynia_zwykly_zaklinacz_helm": {
+  "Helm": 4804
+ },
+ "pustynia_zwykly_zaklinacz_klata": {
+  "Kamizelka": 3808
+ },
+ "pustynia_zwykly_zaklinacz_rekawice": {
+  "Rekawica": 1364
+ },
+ "pustynia_zwykly_zaklinacz_pas": {
+  "Pas": 1536
+ },
+ "pustynia_zwykly_zaklinacz_buty": {
+  "But_Golen": 720,
+  "But_Stopa": 640
+ }
+}
