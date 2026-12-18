@@ -32,6 +32,7 @@ local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any -- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a)
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: EQ na telefonie)
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Stan = require(script.Parent:WaitForChild("EkwipunekStan")) :: any
@@ -167,23 +168,29 @@ function M.nowy(o: { [string]: any })
 	-- krótki komunikat nad przyciskami (odmowy, puste zaznaczenie)
 	local info = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(1100, 682), Size = UDim2.fromOffset(400, 32),
 		ZIndex = 12, Visible = false, TextColor3 = Color3.fromRGB(255, 226, 120) }, 24, 2.5)
-	-- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a): na telefonie większe przyciski i napisy (MULTI SELL
-	-- ok. 10 px zamiast 7,5 px na Galaxy A06); prawy brzeg MULTI SELL kończy się przed strzałką strony (lewy brzeg 894)
+	-- Karol 17.12 (zadanie: napisy w EQ na telefonie, pytanie 246 a): na telefonie większe przyciski i napisy.
+	-- Karol 18.12 (zadanie: EQ na telefonie): okno EQ ma na Galaxy A06 skalę ok. 0,37, więc napisy ≥ 31 px projektu
+	-- (≥ 11 px ekranu) o stałym rozmiarze (TextScaled ścinał MULTI SELL do 9 px), przyciski ≥ 90 px wysokości (≥ 32 px):
+	-- MULTI SELL 190 × 90 (prawy brzeg przed strzałką strony — EQ przesuwa ją na telefonie o 32 px w prawo), CANCEL
+	-- 164 × 90, naklejka sumy i komunikat nad nimi. Na komputerze bez zmian (OknoTelefon przywraca pierwotne wartości).
+	local T = OknoTelefon.nowy()
+	local telUklad = false
 	local function ukladTelefonu()
 		local tel = CandyOkno.telefon()
-		sellBtn.Size = if tel then UDim2.fromOffset(164, 70) else UDim2.fromOffset(144, 60)
-		sellBtn.Position = if tel then UDim2.fromOffset(810, 738) else UDim2.fromOffset(815, 738)
-		anulujBtn.Size = sellBtn.Size
-		anulujBtn.Position = if tel then UDim2.fromOffset(1372, 738) else UDim2.fromOffset(1366, 738)
-		suma.Size = if tel then UDim2.fromOffset(164, 56) else UDim2.fromOffset(144, 46)
-		suma.Position = if tel then UDim2.fromOffset(810, 674) else UDim2.fromOffset(815, 682)
-		info.Size = if tel then UDim2.fromOffset(470, 42) else UDim2.fromOffset(400, 32)
-		info.Position = if tel then UDim2.fromOffset(1100, 676) else UDim2.fromOffset(1100, 682)
-		for l, px in pairs({ [sellLbl] = { 30, 36 }, [anulujLbl] = { 30, 36 }, [sumaLbl] = { 24, 30 }, [info] = { 24, 32 } }) do
-			local c = l:FindFirstChildOfClass("UITextSizeConstraint")
-			if c then
-				c.MaxTextSize = if tel then px[2] else px[1]
-			end
+		if tel == telUklad then
+			return
+		end
+		telUklad = tel
+		T:przywroc()
+		if tel then
+			T.aktywny = true
+			T:ustaw(sellBtn, { Size = UDim2.fromOffset(190, 90), Position = UDim2.fromOffset(818, 738) })
+			T:napis(sellLbl, 34, 31, { Size = UDim2.fromOffset(170, 60) })
+			T:ustaw(anulujBtn, { Size = UDim2.fromOffset(164, 90), Position = UDim2.fromOffset(1372, 738) })
+			T:napis(anulujLbl, 34, 31, { Size = UDim2.fromOffset(144, 60) })
+			T:ustaw(suma, { Size = UDim2.fromOffset(170, 56), Position = UDim2.fromOffset(818, 662) })
+			T:napis(sumaLbl, 32, 31, { Size = UDim2.fromOffset(110, 44) })
+			T:napis(info, 32, 31, { Size = UDim2.fromOffset(480, 42), Position = UDim2.fromOffset(1100, 668) })
 		end
 	end
 	ukladTelefonu()

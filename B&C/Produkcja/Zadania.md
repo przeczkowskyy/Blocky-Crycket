@@ -34,6 +34,7 @@ tags: [produkcja, zadania]
       - [x] Enchanter: zakładka ENCHANT · ✅ 2026-12-18 15:20 (napisy < 11 px 13 → 0, przyciski < 32 px 5 → 0, ucięte 1 → 0; komputer bez zmian)
       - [x] Sklep Robux · ✅ 2026-12-18 15:25 (przyciski < 32 px 3 → 0, napisy i ucięte 0 → 0; komputer bez zmian)
       - [x] Kuźnia: FORGE i UPGRADE (Karol 18.12: „Tak jest”) · ✅ 2026-12-18 16:00 (FORGE: napisy < 11 px 10 → 0, przyciski < 32 px 10 → 0, ucięte 0 → 0; UPGRADE: 4 → 0, 13 → 0; komputer bez zmian; w Studio, do graczy z publikacją)
+      - [x] Ekwipunek (EQ) · ✅ 2026-12-18 16:02 (napisy < 11 px 7 → 0, przyciski < 32 px 2 → 0, ucięte 0 → 0; komputer bez zmian; tryb sprzedaży nie mierzony; w Studio, do graczy z publikacją)
   - [ ] Stare bronie zestawów (20 sztuk: miecz i tarcza Rycerza, sztylet i łuk Zwiadowcy, kostur Kota-Maga — start, Las, Bagno, Dżungla) — gładkie modele wierne nowym ikonom i nowe ikony w stylu reszty (Karol 18.12: „wymodeluj też i zrób UI pozostałych broni”, wybrał ten wariant); najpierw pilot: 6 ikon Lasu i kostur z czaszką (Higgsfield, 2 kredyty, gotowe), 3 modele (miecz, łuk z kołczanem, kostur z korzenia); dziś te bronie są tylko w Indeksie (kuźnia zamienia je w starych zapisach na nowe) — po akceptacji dołożyć je do puli kuźni · agent: Karol · #średni #gra/bc
     - [x] Pilot przyjęty przez Karola („Tak”: węższy jelec i mały kołczan OK; łuk Gaju do pogrubienia i przyciemnienia) · ✅ 2026-12-18 12:50
     - [x] Ikony pozostałych 14 sztuk (dwa arkusze Higgsfield, 4 kredyty) — komplet 20 w `assets/processed/BronieStareZestawy/` · ✅ 2026-12-18 12:55

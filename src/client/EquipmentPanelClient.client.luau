@@ -830,48 +830,54 @@ refreshLevel()
 
 ------------------------------------------------ układ na telefon
 -- Karol 17.12 (zadanie: napisy w EQ na telefonie co najmniej ok. 11 px, pytanie 246 a): kafle kart statystyk są
--- narysowane w tle okna, więc karty zostają na miejscu, a rośnie pole liczby (do 32 px projektu zamiast 23, margines
--- 6 px zamiast 16) i skrótu (29 zamiast 25); plakietka poziomu jest o 30% większa wokół swojego środka. Ustawiane przy
--- każdym otwarciu; na komputerze wraca do wartości z modelu.
-local ukladModelu: { [Instance]: { [string]: any } } = {}
-local function zModelu(obj: Instance, klucze: { string }): { [string]: any }
-	local z = ukladModelu[obj]
-	if not z then
-		z = {}
-		for _, k in ipairs(klucze) do
-			z[k] = (obj :: any)[k]
-		end
-		ukladModelu[obj] = z
-	end
-	return z
-end
+-- narysowane w tle okna, więc karty zostają na miejscu; plakietka poziomu jest o 30% większa wokół swojego środka.
+-- Karol 18.12 (zadanie: EQ na telefonie): panel ma na Galaxy A06 skalę ok. 0,37 (CandyOkno.dopasuj „ciasno”), więc
+-- napisy ≥ 31 px projektu (≥ 11 px ekranu) o stałym rozmiarze — TextScaled w wąskich polach ścinał skróty STR/LUCK/ARM
+-- do 8–9 px. W karcie mniejsza ikona, szersze pola skrótu (LUCK) i liczby; licznik Rybek i jego „+” większe (≥ 32 px),
+-- strzałka „poprzednia strona” i kropki o 32/26 px w prawo, żeby zrobić miejsce na większy MULTI SELL (SprzedazEQ).
+-- Ustawiane przy każdym otwarciu; na komputerze wszystko wraca do wartości z modelu (OknoTelefon.przywroc).
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: EQ na telefonie)
+local T = OknoTelefon.nowy()
+local licznikRybek: GuiObject? = nil -- ustawiany niżej, przy tworzeniu licznika
 local function ukladTelefonu()
-	local tel = CandyOkno.telefon()
+	T:przywroc()
+	if not CandyOkno.telefon() then
+		return
+	end
+	T.aktywny = true
 	for _, card in ipairs(panel.Stats:GetChildren()) do
-		for nazwa, max in pairs({ StatValue = 32, StatName = 29 }) do
-			local l = card:FindFirstChild(nazwa)
-			local c = l and l:FindFirstChildOfClass("UITextSizeConstraint")
-			if l and l:IsA("TextLabel") and c then
-				local z = zModelu(l, { "Position", "Size" })
-				local zc = zModelu(c, { "MaxTextSize" })
-				local poszerz = if nazwa == "StatValue" then 0.05 else 0
-				l.Position = if tel then UDim2.new(z.Position.X.Scale, 0, 0.16, 0) else z.Position
-				l.Size = if tel then UDim2.new(z.Size.X.Scale + poszerz, 0, 0.72, 0) else z.Size
-				c.MaxTextSize = if tel then max else zc.MaxTextSize
-			end
+		T:ustaw(card:FindFirstChild("Icon"), { Position = UDim2.fromScale(0.025, 0.2), Size = UDim2.fromScale(0.165, 0.6) })
+		local nazwa = card:FindFirstChild("StatName")
+		if nazwa and nazwa:IsA("TextLabel") then
+			T:napis(nazwa, 32, 31, { Position = UDim2.fromScale(0.195, 0.08), Size = UDim2.fromScale(0.425, 0.84) })
+		end
+		local wartosc = card:FindFirstChild("StatValue")
+		if wartosc and wartosc:IsA("TextLabel") then
+			T:napis(wartosc, 34, 31, { Position = UDim2.fromScale(0.625, 0.1), Size = UDim2.fromScale(0.365, 0.8) })
 		end
 	end
 	local plakietka = panel.Character:FindFirstChild("LevelBadge")
 	if plakietka and plakietka:IsA("GuiObject") then
-		local z = zModelu(plakietka, { "Position", "Size" })
-		local s = z.Size :: UDim2
+		local s = plakietka.Size
 		local d = UDim2.new(s.X.Scale * 0.3, 0, s.Y.Scale * 0.3, 0)
-		plakietka.Size = if tel then s + d else s
-		plakietka.Position = if tel then (z.Position :: UDim2) - UDim2.new(d.X.Scale / 2, 0, d.Y.Scale / 2, 0) else z.Position
-		local c = levelLbl:FindFirstChildOfClass("UITextSizeConstraint")
-		if c then
-			local zc = zModelu(c, { "MaxTextSize" })
-			c.MaxTextSize = if tel then 34 else zc.MaxTextSize
+		T:ustaw(plakietka, { Size = s + d, Position = plakietka.Position - UDim2.new(d.X.Scale / 2, 0, d.Y.Scale / 2, 0) })
+		T:ustaw(levelLbl:FindFirstChildOfClass("UITextSizeConstraint"), { MaxTextSize = 34 })
+	end
+	local rybki = licznikRybek
+	if rybki then
+		T:ustaw(rybki, { Position = UDim2.fromOffset(1276, 104), Size = UDim2.fromOffset(300, 88) })
+		T:napis(rybki:FindFirstChild("Liczba"), 36, 31)
+		T:ustaw(rybki:FindFirstChild("Plus"), { Size = UDim2.fromOffset(90, 96) })
+	end
+	local strony = panel:FindFirstChild("Pages")
+	if strony then
+		local wstecz = strony:FindFirstChild("PrevPage")
+		if wstecz and wstecz:IsA("GuiObject") then
+			T:ustaw(wstecz, { Position = wstecz.Position + UDim2.fromScale(0.02, 0) })
+		end
+		local kropki = strony:FindFirstChild("Dots")
+		if kropki and kropki:IsA("GuiObject") then
+			T:ustaw(kropki, { Position = kropki.Position + UDim2.fromScale(0.016, 0) })
 		end
 	end
 end
@@ -913,6 +919,7 @@ do
 		close()
 		CandyRama.otworzSklep()
 	end)
+	licznikRybek = licznik -- Karol 18.12 (zadanie: EQ na telefonie): układ telefonu powiększa licznik i „+”
 	-- MULTI SELL pod plecakiem (Paweł 15.12.2026, D-277): zaznaczanie czerwonym X, suma Rybek, SELL / CANCEL, Rybki lecą do licznika
 	local ok, Modul = pcall(function()
 		return require(script.Parent:WaitForChild("SprzedazEQ", 10)) :: any

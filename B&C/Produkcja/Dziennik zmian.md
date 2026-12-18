@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 16:02 · Claude Code u Karola (ekwipunek na telefonie)
+- Drugie okno z tej serii (kuźnia, EQ, Index). Ekwipunek ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w plikach Pawła oznaczone `-- Karol 18.12 (zadanie: EQ na telefonie)`.
+- **Karty statystyk:** mniejsza ikona, szersze pola skrótu (STR, CON, INT, DEX, LUCK, ARM) i liczby, napisy o stałym rozmiarze ok. 11–12 px ekranu zamiast 8–9 px. Liczby czterocyfrowe zmieszczą się na ok. 11 px; dłuższe (np. „10.95K”) zmaleją poniżej. **MULTI SELL** wyższy i szerszy (90 px projektu, napis 11–12 px), CANCEL i naklejka sumy tak samo; strzałka „poprzednia strona” i kropki przesunięte trochę w prawo, żeby zrobić miejsce. **Licznik Rybek** większy, „+” ok. 33 px. Plakietka poziomu jak 17.12.
+- Pomiar (Galaxy A06 poziomo, 799×359), przed → po: napisy < 11 px 7 → 0, przyciski < 32 px 2 → 0, ucięte 0 → 0; X 34×34 w bezpiecznym polu. Komputer: 0/0/0, zrzuty różnią się o 0,3% pikseli (animacje tła). Jedna runda poprawek.
+- Nie sprawdzone: dotyk na prawdziwym telefonie; tryb sprzedaży (SELECT / SELL n / CONFIRM, naklejka sumy, komunikat) i plecak z przedmiotami — gracz próby jest nowy; zakładka umiejętności w plecaku. W Studio; do graczy z publikacją.
+- Pliki: `src/client/EquipmentPanelClient.client.luau`, `src/client/SprzedazEQ.luau`; [[Zadania]].
+
 ## 2026-12-18 16:00 · Claude Code u Karola (kuźnia na telefonie: FORGE i UPGRADE)
 - Karol: „Tak jest” na kolejne okna na telefon; teraz kuźnia, potem EQ i Index. Okno kuźni ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w plikach Pawła oznaczone `-- Karol 18.12 (zadanie: Kuźnia na telefonie)`.
 - **Rama:** zakładki FORGE / UPGRADE jako wysokie pigułki, większy X, licznik Rybek z większym „+”, większy komunikat. **FORGE:** WEAPONS / ARMOR po 104 px projektu nad katalogiem (katalog niższy, przewija się), większe „Found x / y”; środek ciaśniej w pionie — mniejsza sylwetka, gniazda na składniki 104 px, większe pigułki szans i licznik, FORGE i „?” wyższe; w LOOT pozycja w krainie i liczba sztuk stałym rozmiarem. **UPGRADE:** ten sam układ telefonu co UPGRADE biżuterii u maga (moduł strony jest wspólny; teraz włącza go też kuźnia), do tego kafle przedmiotów 108 zamiast 102 px projektu, wartości statystyk zmniejszane do 36 px tylko przy długich liczbach broni, a przy więcej niż trzech statystykach wiersze niższe — dotyczy obu UPGRADE na telefonie.
