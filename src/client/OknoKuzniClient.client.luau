@@ -465,6 +465,29 @@ local function rysujListy()
 	rysujSrodek()
 end
 
+-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi. Styl Candy Sky (playtest #15, Paweł 15.12):
+-- błękitny pierścień i ikony zbroi z arkusza KuzniaMenuCandy; bez wgranych grafik — dawne ciemne menu z sylwetkami
+-- Karol 18.12 (zadanie: menu ARMOR na telefonie): nazwana funkcja — woła ją zakładka ARMOR i OknoMiejsca „kuznia_armor”
+local function menuZbroi(t: any)
+	local IKONA_CANDY = { Helmet = "KuzMenuHelm", Chest = "KuzMenuNapiersnik", Gloves = "KuzMenuRekawice", Boots = "KuzMenuButy", Belt = "KuzMenuPas" }
+	local candy = Icons.KuzMenuPierscien ~= nil
+	local pola = {}
+	for _, rd in ipairs(Dane.Rodzaje) do
+		if rd.zakladka == "Armor" then
+			local ik = if candy then Icons[IKONA_CANDY[rd.id] or ""] else nil
+			-- hełm z arkusza ma środek masy w prawo od środka obrazka (pióropusz) — ikona lekko w lewo, nad środek napisu
+			table.insert(pola, { ikona = ik or Icons[rd.sylwetka], napis = rd.skrot, dx = if ik and rd.id == "Helmet" then -0.035 else nil, onClick = function()
+				zakladka, rodzaj = "Armor", rd.id
+				rysujListy()
+			end })
+		end
+	end
+	if candy then
+		Menu.otworz({ przy = t.b, styl = "candy", pierscien = Icons.KuzMenuPierscien, rOtworu = 0.25, pola = pola })
+	else
+		Menu.otworz({ przy = t.b, pierscien = Icons.MenuPierscienKuznia, pola = pola })
+	end
+end
 for id, t in pairs(tabs) do
 	t.b.Activated:Connect(function()
 		if zajete then
@@ -475,26 +498,7 @@ for id, t in pairs(tabs) do
 			rysujListy()
 			return
 		end
-		-- ARMOR: menu kołowe wokół zakładki — pole na każdy rodzaj zbroi. Styl Candy Sky (playtest #15, Paweł 15.12):
-		-- błękitny pierścień i ikony zbroi z arkusza KuzniaMenuCandy; bez wgranych grafik — dawne ciemne menu z sylwetkami
-		local IKONA_CANDY = { Helmet = "KuzMenuHelm", Chest = "KuzMenuNapiersnik", Gloves = "KuzMenuRekawice", Boots = "KuzMenuButy", Belt = "KuzMenuPas" }
-		local candy = Icons.KuzMenuPierscien ~= nil
-		local pola = {}
-		for _, rd in ipairs(Dane.Rodzaje) do
-			if rd.zakladka == "Armor" then
-				local ik = if candy then Icons[IKONA_CANDY[rd.id] or ""] else nil
-				-- hełm z arkusza ma środek masy w prawo od środka obrazka (pióropusz) — ikona lekko w lewo, nad środek napisu
-				table.insert(pola, { ikona = ik or Icons[rd.sylwetka], napis = rd.skrot, dx = if ik and rd.id == "Helmet" then -0.035 else nil, onClick = function()
-					zakladka, rodzaj = "Armor", rd.id
-					rysujListy()
-				end })
-			end
-		end
-		if candy then
-			Menu.otworz({ przy = t.b, styl = "candy", pierscien = Icons.KuzMenuPierscien, rOtworu = 0.25, pola = pola })
-		else
-			Menu.otworz({ przy = t.b, pierscien = Icons.MenuPierscienKuznia, pola = pola })
-		end
+		menuZbroi(t)
 	end)
 end
 for i, ui in ipairs(gniazdaUI) do
@@ -512,7 +516,8 @@ for i, ui in ipairs(gniazdaUI) do
 end
 
 ------------------------------------------------------------ „?”: prawdziwe szanse (D-283: stałe) i jak składnik wybiera przedmiot
-pytajnik.Activated:Connect(function()
+-- Karol 18.12 (zadanie: tabela „?” kuźni na telefonie): nazwana funkcja — woła ją „?” i OknoMiejsca „kuznia_szanse”
+local function pokazSzanse()
 	if not stan then
 		return
 	end
@@ -525,7 +530,8 @@ pytajnik.Activated:Connect(function()
 	table.insert(wiersze, { tekst = "Each ingredient over 4 adds a chance for the next, better item", opis = true })
 	table.insert(wiersze, { tekst = "Never above your level — then the best item you can wear", opis = true })
 	L.tabelaSzans(scena, nil, "REAL ODDS", wiersze)
-end)
+end
+pytajnik.Activated:Connect(pokazSzanse)
 
 ------------------------------------------------------------ FORGE
 forgeBtn.Activated:Connect(function()
@@ -792,6 +798,20 @@ task.spawn(function()
 			if id == "kuznia" or id == "ulepszanie_kuzni" then
 				open()
 				przelacz(id == "ulepszanie_kuzni", true)
+			elseif (id == "kuznia_szanse" or id == "kuznia_armor") and not zajete then
+				-- Karol 18.12 (zadanie: okienka kuźni na telefonie): „?” i menu ARMOR bez klikania (próba okienek na telefonie)
+				open()
+				przelacz(false, true)
+				if id == "kuznia_armor" then
+					task.wait(0.4) -- menu liczy środek zakładki z jej położenia na ekranie (po animacji otwarcia okna)
+					menuZbroi(tabs.Armor)
+				else
+					local t0 = os.clock()
+					while not stan and os.clock() - t0 < 5 do
+						task.wait(0.1)
+					end
+					pokazSzanse()
+				end
 			end
 		end)
 	end

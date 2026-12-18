@@ -6,6 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 00:15 · Claude Code u Karola (sesja nocna: okienka nad oknami na telefonie)
+- Dokończony układ telefonu dla okienek otwieranych nad dużymi oknami (zaczął go inny agent przed restartem sesji; jego zmiany sprawdzone i poprawione). Wzór jak w oknach: na telefonie okienko wypełnia ekran (Galaxy A06: skala ok. 0,46–0,52 zamiast 0,31), poziomy układ, napisy stałym rozmiarem; komputer bez zmian.
+- Pomiar narzędziem `tools/studio/ui_okna_telefon.py --okienka` (Galaxy A06 poziomo, 799 × 359), przed → po (napisy < 11 px / przyciski < 32 px / ucięte):
+  - kuźnia: tabela „?” 7 → 0 / 0 / 0; karta wykucia 11 → 0 / 1 → 0 / 0; menu ARMOR i bęben 0 / 0 / 0 przed i po;
+  - enchanter: ODDS 8 → 0; SPELLS 22 → 0; karta zaklęcia 1 → 0 / 1 → 0; bęben 0 przed i po;
+  - biżuteria: sakwa ×1 3 → 0 / 1 → 0; sakwa ×5 14 → 0 / 1 → 0 / 20 → 0 (na telefonie lista wierszy zamiast rzędu kafelków); karta klejnotu 6 → 0 / 1 → 0 (EQUIP 50 × 20 → ok. 88 × 40 px);
+  - koło ulepszania: trafienie w trakcie 7 → 0, na końcu 6 → 0; pudło w AUTO w trakcie 7 → 0 / 1 → 0, na końcu 6 → 0 / 1 → 0 (STOP 94 × 19 → ok. 157 × 41 px); na telefonie okienko poziome — koło z lewej, oś ocen, statystyka i zasady z prawej.
+  - Razem 15 pomiarów: napisy 98 → 0, przyciski 7 → 0, ucięte 20 → 0. Zrzuty obejrzane.
+- Poprawka tej nocy: w tabeli „?” kuźni na telefonie trzy opisy „WHICH ITEM” chowały się pod przewijaniem — teraz druga kolumna obok szans (opisy ok. 15 px ekranu).
+- Komputer bez zmian: ten sam pomiar na ekranie Studio przed i po daje identyczny odcisk geometrii dla tabeli „?”, menu ARMOR, bębna i karty kuźni, ODDS, SPELLS i karty zaklęcia; różnice tylko w animacjach (koło, bęben) i losowych łupach sakwy.
+- Znalezione przy okazji (poza zakresem): ekran wyboru klasy i rasy na telefonie ma 6-px napisy i przyciski ras 31 × 31 px — nowe zadanie w [[Zadania]].
+- Wdrożone w Studio skryptami przez MCP (z kontrolą wersji); gry nie publikowano. Próby Play ze znacznikiem próby — zapisy graczy nietknięte.
+- Pliki (częściowo Pawła, na polecenie Karola, oznaczone „Karol 18.12 (zadanie: …)”): `src/client/OknaLosowania.luau`, `KoloOcen.luau`, `OknoEnchanteraClient.client.luau`, `OknoKuzniClient.client.luau`, `StronaBizuterii.luau`, `tools/studio/ui_okna_telefon.py` (opcja `--okienka`); [[Zadania]].
+
 ## 2026-12-18 23:15 · Claude Code u Karola (wydanie 1724: poprawki z testu, sklep Robux, tarcze)
 - **Opublikowana wersja 1724 (23:10)**: poprawki z testu (commit 77c87bff — sakwa w poradniku, slime, opisy petów, PEN, Triple Hatch, EQ na telefonie, orientacja tylko pozioma), sklep Robux z prawdziwymi zakupami i AUTO PASS (f64bc3c2), tarcze bliżej ciała (a1754460). Kontrola przed wydaniem i próby po nim zgodne.
 - Po publikacji **włączona sprzedaż trzech paczek Diamentów** (Developer Products 150 / 700 / 3000 za 49 / 199 / 799 R$; Open Cloud, wcześniej celowo wyłączone, żeby stary serwer nie przyjął zakupu bez obsługi). AUTO PASS (249 R$) i SKIP PASS (299 R$) w sprzedaży od utworzenia. Ceny robocze — do akceptacji w [[Pytania otwarte]] 236.

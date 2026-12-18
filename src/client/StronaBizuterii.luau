@@ -456,53 +456,74 @@ function M.zbuduj(ctx: any): any
 	function M._karta(s: any, _naj: any)
 		local egz = egzemplarzeSztuki(s.id)
 		local W, H = 1100, 760
+		-- Karol 18.12 (zadanie: karta klejnotu na telefonie): na telefonie okienko 1240 × 640 (skala ok. 0,46 na Galaxy
+		-- A06 zamiast 0,31) — lewa karta sztuki niższa, prawa z egzemplarzami szersza; większe pigułki rzadkości i krainy,
+		-- statystyki, opis premii, EQUIP 180 × 86 (≥ 32 px ekranu) i grubszy pasek przewijania. Komputer bez zmian.
+		local tel = L.telefon()
+		if tel then
+			W, H = 1240, 640
+		end
+		local KH = if tel then 504 else 580 -- wysokość obu kart
+		local LC = if tel then 234 else 224 -- środek lewej kolumny
+		local RX, RW = if tel then 460 else 440, if tel then 746 else 626 -- prawa karta
 		local dim, plyta = L.okienko(scena, W, H, { tytul = string.upper(NAZWA_TYPU[s.typ] or s.typ), przezroczysta = true })
 		local kol = kolorRz(s.rzadkosc)
 		-- lewa kolumna: sztuka
-		L.bialaKarta(plyta, { Position = UDim2.fromOffset(34, 80), Size = rozm(380, 580), ZIndex = 52 })
+		L.bialaKarta(plyta, { Position = UDim2.fromOffset(34, 80), Size = rozm(if tel then 400 else 380, KH), ZIndex = 52 })
 		local promienie = new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Promienie[1], ImageColor3 = kol:Lerp(BIALY, 0.3), ImageTransparency = 0.45,
-			AnchorPoint = SRODEK, Position = UDim2.fromOffset(224, 240), Size = rozm(330, 330), ZIndex = 52 }, plyta)
+			AnchorPoint = SRODEK, Position = UDim2.fromOffset(LC, if tel then 210 else 240), Size = if tel then rozm(290, 290) else rozm(330, 330), ZIndex = 52 }, plyta)
 		TS:Create(promienie, TweenInfo.new(14, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Rotation = 360 }):Play()
-		local f = L.ramkaPrzedmiotu(plyta, s.rzadkosc, kol, Ikony.Przedmioty[s.id], { AnchorPoint = SRODEK, Position = UDim2.fromOffset(224, 240),
-			Size = rozm(220, 220), ZIndex = 53 })
+		local f = L.ramkaPrzedmiotu(plyta, s.rzadkosc, kol, Ikony.Przedmioty[s.id], { AnchorPoint = SRODEK, Position = UDim2.fromOffset(LC, if tel then 210 else 240),
+			Size = if tel then rozm(190, 190) else rozm(220, 220), ZIndex = 53 })
 		if not s.odkryty then
 			local ik = f:FindFirstChild("Ikona") :: ImageLabel
 			ik.ImageColor3 = Color3.fromRGB(40, 46, 70)
 		end
-		Rama.napis(plyta, if s.odkryty then s.nazwa else "???", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(224, 392), Size = rozm(350, 50),
-			TextColor3 = if s.rzadkosc == "common" then BIALY else kol:Lerp(BIALY, 0.15), ZIndex = 53 }, 40, 3.5)
-		L.pigulkaKolor(plyta, string.upper(s.rzadkosc), kol, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(224, 442), Size = rozm(200, 36), ZIndex = 53 }, 18)
+		Rama.napis(plyta, if s.odkryty then s.nazwa else "???", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(LC, if tel then 340 else 392),
+			Size = rozm(if tel then 370 else 350, 50), TextColor3 = if s.rzadkosc == "common" then BIALY else kol:Lerp(BIALY, 0.15), ZIndex = 53 }, 40, 3.5)
+		L.pigulkaKolor(plyta, string.upper(s.rzadkosc), kol, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(LC, if tel then 392 else 442),
+			Size = if tel then rozm(240, 46) else rozm(200, 36), ZIndex = 53 }, if tel then 30 else 18)
 		local staty = table.concat(s.stat or {}, "  ·  ")
-		Rama.tresc(plyta, staty, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(224, 494), Size = rozm(340, 30), TextColor3 = GRANAT, ZIndex = 53 }, 26)
+		Rama.tresc(plyta, staty, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(LC, if tel then 440 else 494), Size = rozm(if tel then 370 else 340, if tel then 36 else 30),
+			TextColor3 = GRANAT, ZIndex = 53 }, if tel then 30 else 26)
 		if s.premia then
-			Rama.tresc(plyta, s.premia.tekst .. (if s.premia.aktywna then "" else "  (soon)"), { AnchorPoint = SRODEK, Position = UDim2.fromOffset(224, 556),
-				Size = rozm(340, 60), TextWrapped = true, TextColor3 = if s.premia.aktywna then Color3.fromRGB(40, 150, 60) else NIEB, ZIndex = 53 }, 22)
+			Rama.tresc(plyta, s.premia.tekst .. (if s.premia.aktywna then "" else "  (soon)"), { AnchorPoint = SRODEK,
+				Position = UDim2.fromOffset(LC, if tel then 520 else 556), Size = rozm(if tel then 370 else 340, if tel then 76 else 60), TextWrapped = true,
+				TextColor3 = if s.premia.aktywna then Color3.fromRGB(40, 150, 60) else NIEB, ZIndex = 53 }, if tel then 28 else 22)
 		end
 		-- prawa kolumna: egzemplarze
-		L.bialaKarta(plyta, { Position = UDim2.fromOffset(440, 80), Size = rozm(626, 580), ZIndex = 52 })
-		L.pigulkaNaglowka(plyta, "YOUR COPIES", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(753, 78), Size = rozm(260, 46), ZIndex = 54 }, 24)
+		L.bialaKarta(plyta, { Position = UDim2.fromOffset(RX, 80), Size = rozm(RW, KH), ZIndex = 52 })
+		L.pigulkaNaglowka(plyta, "YOUR COPIES", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(RX + RW / 2, 78),
+			Size = if tel then rozm(330, 54) else rozm(260, 46), ZIndex = 54 }, if tel then 30 else 24)
 		if #egz == 0 then
 			Rama.tresc(plyta, if s.odkryty then "You merged or lost all copies." else "Not found yet.\nOpen pouches to find it!",
-				{ AnchorPoint = SRODEK, Position = UDim2.fromOffset(753, 360), Size = rozm(560, 120), TextWrapped = true, TextColor3 = GRANAT, ZIndex = 53 }, 30)
+				{ AnchorPoint = SRODEK, Position = UDim2.fromOffset(RX + RW / 2, if tel then 330 else 360), Size = rozm(560, 120), TextWrapped = true, TextColor3 = GRANAT,
+					ZIndex = 53 }, 30)
 		end
-		local sc = new("ScrollingFrame", { BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(456, 116), Size = rozm(594, 530),
-			CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = NIEB, ZIndex = 53 }, plyta)
+		local sc = new("ScrollingFrame", { BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(RX + 16, 116),
+			Size = if tel then rozm(RW - 28, KH - 48) else rozm(594, 530), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			ScrollBarThickness = if tel then 14 else 6, ScrollBarImageColor3 = NIEB, ZIndex = 53 }, plyta)
 		new("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, sc)
 		local WR = KZ.Wiersz
 		for i, e in ipairs(egz) do
-			local rzad = Rama.plytka(sc, WR, { LayoutOrder = i, Size = rozm(580, 120), ZIndex = 54 }, 44, 0.5)
+			local rzad = Rama.plytka(sc, WR, { LayoutOrder = i, Size = if tel then rozm(RW - 48, 132) else rozm(580, 120), ZIndex = 54 }, 44, 0.5)
 			L.pigulkaKolor(rzad, nazwaKrainy(e.kraina), Color3.fromRGB(110, 190, 120),
-				{ AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 22, 0, 30), Size = rozm(130, 32), ZIndex = 55 }, 16)
+				{ AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 22, 0, if tel then 32 else 30), Size = if tel then rozm(190, 44) else rozm(130, 32),
+					ZIndex = 55 }, if tel then 28 else 16)
 			if (e.plus or 0) > 0 then
-				Rama.napis(rzad, "+" .. e.plus, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 164, 0, 30), Size = rozm(70, 34),
-					TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(90, 220, 110), ZIndex = 55 }, 32, 2.5)
+				Rama.napis(rzad, "+" .. e.plus, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, if tel then 224 else 164, 0, if tel then 32 else 30),
+					Size = rozm(70, 34), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.fromRGB(90, 220, 110), ZIndex = 55 }, 32, 2.5)
 			end
 			local ileSt = #(e.statystyki or {})
 			local pxSt = if ileSt >= 3 then 22 elseif ileSt == 2 then 28 else 36
+			if tel then
+				pxSt = if ileSt >= 3 then 27 elseif ileSt == 2 then 30 else 36
+			end
 			pasekStatow(rzad, e.statystyki or {}, pxSt, { AnchorPoint = Vector2.new(0, 0.5),
-				Position = UDim2.new(0, 22, 0, if ileSt >= 3 then 84 else 80), Size = rozm(392, if ileSt >= 3 then 68 else 48) })
-			local g = L.zielonyGuzik(rzad, if e.zalozony then "UNEQUIP" else "EQUIP", { AnchorPoint = SRODEK, Position = UDim2.new(1, -96, 0.5, 0),
-				Size = rozm(160, 64), ZIndex = 55 }, 28)
+				Position = UDim2.new(0, 22, 0, if tel then 92 elseif ileSt >= 3 then 84 else 80),
+				Size = if tel then rozm(RW - 280, if ileSt >= 3 then 76 else 52) else rozm(392, if ileSt >= 3 then 68 else 48) })
+			local g = L.zielonyGuzik(rzad, if e.zalozony then "UNEQUIP" else "EQUIP", { AnchorPoint = SRODEK, Position = UDim2.new(1, if tel then -110 else -96, 0.5, 0),
+				Size = if tel then rozm(190, 88) else rozm(160, 64), ZIndex = 55 }, if tel then 34 else 28)
 			if e.zalozony then
 				g.ImageColor3 = Color3.fromRGB(255, 170, 120)
 			end
@@ -517,11 +538,29 @@ function M.zbuduj(ctx: any): any
 				say(if e.zalozony then "Unequipped" else "Equipped!")
 			end)
 		end
-		Rama.tresc(plyta, "TAP ANYWHERE TO CLOSE", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - 58), Size = rozm(420, 26),
-			TextColor3 = NIEB, ZIndex = 52 }, 22)
+		Rama.tresc(plyta, "TAP ANYWHERE TO CLOSE", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, if tel then H - 32 else H - 58),
+			Size = if tel then rozm(560, 38) else rozm(420, 26), TextColor3 = NIEB, ZIndex = 52 }, if tel then 30 else 22)
 		dim.Activated:Connect(function()
 			dim:Destroy()
 		end)
+	end
+
+	-- Karol 18.12 (zadanie: karta klejnotu na telefonie): karta sztuki z największą liczbą egzemplarzy (albo pierwszej
+	-- z katalogu) bez klikania — woła ją OknoMiejsca „bizuteria_karta” (próba okienek na telefonie)
+	function M._probaKarty()
+		if not stan then
+			M.odswiez()
+		end
+		local wybrana, ile = nil, -1
+		for _, s in ipairs(stan and stan.katalog or {}) do
+			local n = #egzemplarzeSztuki(s.id)
+			if n > ile then
+				wybrana, ile = s, n
+			end
+		end
+		if wybrana then
+			M._karta(wybrana, nil)
+		end
 	end
 
 	------------------------------------------------------------ otwieranie: scenka sakwy i wyniki
@@ -600,7 +639,11 @@ function M.zbuduj(ctx: any): any
 	end
 
 	-- plansza wszystkich sztuk z otwarcia x2–x10: pojawiają się po kolei, najlepsze z promieniami
+	local planszaTel -- Karol 18.12 (zadanie: wynik sakwy na telefonie): układ telefonu planszy (niżej)
 	local function plansza(wyniki: { any }, koniec: () -> ())
+		if L.telefon() then
+			return planszaTel(wyniki, koniec)
+		end
 		local n = #wyniki
 		local kol = math.min(5, n)
 		local wierszy = math.ceil(n / kol)
@@ -643,6 +686,56 @@ function M.zbuduj(ctx: any): any
 			end)
 		end
 		local ok = L.zielonyGuzik(plyta, "OK", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - 70), Size = rozm(250, 82), ZIndex = 55 }, 48)
+		ok.Activated:Connect(function()
+			dim:Destroy()
+			koniec()
+		end)
+	end
+	-- Karol 18.12 (zadanie: wynik sakwy na telefonie): na telefonie plansza x2–x10 jako lista wierszy (do 5 w kolumnie,
+	-- przy więcej niż 5 sztukach dwie kolumny): ramka sztuki z lewej, w górnej linii nazwa i NEW! / +n / MAX, w dolnej
+	-- statystyki jednym rzędem; okienko 1440 × 640 (albo 780 × 640) ma skalę ok. 0,46 na Galaxy A06, więc napisy mają
+	-- ≥ 12 px ekranu, a OK ≥ 32 px. Kolejność pojawiania się i promienie najlepszych jak na komputerze.
+	planszaTel = function(wyniki: { any }, koniec: () -> ())
+		local n = #wyniki
+		local kolumn = if n > 5 then 2 else 1
+		local wierszy = math.ceil(n / kolumn)
+		local KW, WH = 660, math.min(90, 430 / math.max(1, wierszy)) -- szerokość i wysokość wiersza
+		local W, H = 60 + kolumn * KW + (kolumn - 1) * 40, 640
+		local dim, plyta = L.okienko(scena, W, H, { tytul = "YOU GOT", przezroczysta = true })
+		for i, x in ipairs(wyniki) do
+			local c, w = (i - 1) // wierszy, (i - 1) % wierszy
+			local x0 = 30 + c * (KW + 40)
+			local y0 = 88 + w * WH
+			local kolor = kolorRz(x.rzadkosc)
+			local bok = WH - 10
+			task.delay(0.12 * i, function()
+				if not plyta.Parent then
+					return
+				end
+				local cx, cy = x0 + bok / 2, y0 + WH / 2
+				if (STOPIEN[x.rzadkosc] or 0) >= 3 then
+					local pr = new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Promienie[1], ImageColor3 = kolor, ImageTransparency = 0.05,
+						AnchorPoint = SRODEK, Position = UDim2.fromOffset(cx, cy), Size = rozm(bok * 1.5, bok * 1.5), ZIndex = 52 }, plyta)
+					TS:Create(pr, TweenInfo.new(10, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Rotation = 360 }):Play()
+				end
+				local f = L.ramkaPrzedmiotu(plyta, x.rzadkosc, kolor, Ikony.Przedmioty[x.id], { AnchorPoint = SRODEK, Position = UDim2.fromOffset(cx, cy),
+					Size = rozm(bok, bok), ZIndex = 53 })
+				local s = new("UIScale", { Scale = 0.2 }, f)
+				TS:Create(s, L.POP, { Scale = 1 }):Play()
+				L.sound("tick", 0.3, 0.9 + 0.1 * (STOPIEN[x.rzadkosc] or 1))
+				local tx = x0 + bok + 16
+				local znak = if x.nowy then "NEW!" elseif x.polaczono then (if (x.zwrot or 0) > 0 then "MAX" else "+" .. (x.plus or 0)) else nil
+				Rama.napis(plyta, x.nazwa, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx, y0 + WH * 0.3), Size = rozm(KW - bok - 130, 38),
+					TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = if x.rzadkosc == "common" then BIALY else kolor:Lerp(BIALY, 0.15), ZIndex = 53 }, 32, 3)
+				if znak then
+					Rama.napis(plyta, znak, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(x0 + KW, y0 + WH * 0.3), Size = rozm(104, 38),
+						TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(120, 255, 140), Rotation = if x.nowy then 4 else 0, ZIndex = 54 }, 32, 3)
+				end
+				pasekStatow(plyta, x.statystyki or {}, 27, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx, y0 + WH * 0.72),
+					Size = rozm(KW - bok - 16, 36) })
+			end)
+		end
+		local ok = L.zielonyGuzik(plyta, "OK", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - 66), Size = rozm(250, 86), ZIndex = 55 }, 48)
 		ok.Activated:Connect(function()
 			dim:Destroy()
 			koniec()

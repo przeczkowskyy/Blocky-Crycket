@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local Debris = game:GetService("Debris")
 local RS = game:GetService("ReplicatedStorage")
+local TextService = game:GetService("TextService") -- Karol 18.12 (zadanie: tabela „?” na telefonie): wysokość opisów
 
 local Icons = require(RS:WaitForChild("Shared"):WaitForChild("SkillTreeIcons"))
 -- wygląd Candy Sky (makiety 30–35): części z Shared.CandyKit.Kuznia, napisy i płytki z CandyRama
@@ -338,6 +339,17 @@ function M.ramkaPrzedmiotu(parent: Instance?, rzadkosc: string?, _kolor: Color3,
 end
 
 ------------------------------------------------------------ okienko Candy (karta wyniku, szanse, księga zaklęć)
+-- Karol 18.12 (zadanie: okienka na telefonie): skala, przy której okienko szer × wys (px projektu) wypełnia warstwę
+-- (95% szerokości, 93% wysokości; warstwa — obszar okna gry, a gdy jeszcze nie ma rozmiaru — ekran kamery)
+function M.skalaTel(warstwa: GuiObject?, szer: number, wys: number): number
+	local kam = workspace.CurrentCamera
+	local v = if kam then kam.ViewportSize else Vector2.new(1920, 1080)
+	if warstwa and warstwa.AbsoluteSize.X > 2 and warstwa.AbsoluteSize.Y > 2 then
+		v = Vector2.new(math.min(v.X, warstwa.AbsoluteSize.X), math.min(v.Y, warstwa.AbsoluteSize.Y))
+	end
+	return math.min(v.X * 0.95 / szer, v.Y * 0.93 / wys)
+end
+M.telefon = CandyOkno.telefon
 -- Przyciemnione tło i jasnoniebieska płyta okienka (CandyKit.Kuznia.Okienko) w ekranie projektu 1920 × 1080
 -- (UIScale jak okna). Zwraca dim, płytę i funkcję P(x, y) w pikselach płyty.
 function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): (TextButton, Frame)
@@ -348,6 +360,14 @@ function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): 
 		Size = UDim2.fromOffset(szer, wys), ZIndex = 51, Active = not (opcje and opcje.przezroczysta) }, 90, opcje and opcje.ramka or 1)
 	-- okienko żyje krótko: skala ekranu liczona raz (bez stałego podpięcia pod zmianę ekranu), z animacją pojawienia
 	local cel = CandyOkno.skala()
+	if CandyOkno.telefon() then
+		-- Karol 18.12 (zadanie: okienka na telefonie): na telefonie okienko wypełnia ekran (skala dopasowana do jego
+		-- rozmiaru z zapasem na żółty tytuł nad płytą, przesuniętą o pół tytułu w dół) zamiast ekranu projektu
+		-- 1920 × 1080 — wszystko w nim rośnie (np. tabela szans na Galaxy A06 0,46 zamiast 0,31); komputer bez zmian
+		local tytul = if opcje and opcje.tytul then 42 else 0
+		cel = math.max(cel, M.skalaTel(dim, szer, wys + tytul))
+		plyta.Position = UDim2.new(0.5, 0, 0.5, math.floor(tytul / 2 * cel))
+	end
 	local pop = new("UIScale", { Scale = cel * 0.6 }, plyta)
 	TS:Create(pop, POP, { Scale = cel }):Play()
 	if opcje and opcje.tytul then
@@ -444,14 +464,26 @@ end
 function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> ())?)
 	-- Paweł 10.12: karty wyniku „cieńsze lekko, nie takie grube” — węższa płyta (było 600) i cieńsze obwódki
 	local W, H = 560, 820
+	-- Karol 18.12 (zadanie: karta wyniku na telefonie): na telefonie karta pozioma 1060 × 600 — ramka przedmiotu
+	-- z promieniami i OK z lewej, nazwa, pigułka rzadkości i wyższa biała karta statystyk z prawej; okienko wypełnia
+	-- ekran (Galaxy A06: skala ok. 0,52 zamiast 0,31), więc napisy mają ok. 12–20 px ekranu. Komputer bez zmian.
+	local tel = CandyOkno.telefon()
+	if tel then
+		W, H = 1060, 600
+	end
+	local LX = if tel then 275 else W / 2 -- środek ramki przedmiotu i OK
+	local RX = if tel then 785 else W / 2 -- środek nazwy, pigułki i karty statystyk
+	local RW = if tel then 480 else W - 70 -- szerokość karty statystyk
+	local POLE_Y, POLE_H = if tel then 196 else 500, if tel then 318 else 188
 	local dim, card = M.okienko(warstwa, W, H, { ramka = 0.62 })
 	local kolor: Color3 = dane.kolor or Color3.new(1, 1, 1)
 	local promienie = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Kuznia.Promienie[1], ImageColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.3),
-		ImageTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 200), Size = UDim2.fromOffset(560, 560), ZIndex = 51 }, card)
+		ImageTransparency = 0.35, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(LX, if tel then 240 else 200),
+		Size = UDim2.fromOffset(if tel then 520 else 560, if tel then 520 else 560), ZIndex = 51 }, card)
 	TS:Create(promienie, TweenInfo.new(14, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Rotation = 360 }):Play()
 	-- przedmiot „wypada” w ramce swojej rzadkości: ramka wjeżdża z obrotem i rośnie
-	local tile = M.ramkaPrzedmiotu(card, dane.rzadkosc, kolor, dane.ikona, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 205),
-		Size = UDim2.fromOffset(300, 300), ZIndex = 52 })
+	local tile = M.ramkaPrzedmiotu(card, dane.rzadkosc, kolor, dane.ikona, { AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromOffset(LX, if tel then 245 else 205), Size = UDim2.fromOffset(300, 300), ZIndex = 52 })
 	local tsc = new("UIScale", { Scale = 0.3 }, tile)
 	tile.Rotation = -25
 	TS:Create(tsc, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -459,29 +491,29 @@ function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> 
 	if dane.nowy then
 		local N = Kit.Kuznia.Naklejka
 		local znak = new("ImageLabel", { BackgroundTransparency = 1, Image = N[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(W / 2 + 150, 70), Size = UDim2.fromOffset(170, 112), Rotation = 4, ZIndex = 55 }, card)
+			Position = UDim2.fromOffset(LX + 150, if tel then 110 else 70), Size = UDim2.fromOffset(170, 112), Rotation = 4, ZIndex = 55 }, card)
 		Rama.napis(znak, "NEW!", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.72, 0.5),
 			Rotation = 8, ZIndex = 56 }, 40, 3)
 		local zs = new("UIScale", { Scale = 0 }, znak)
 		TS:Create(zs, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.45), { Scale = 1 }):Play()
 	end
-	Rama.napis(card, dane.nazwa or "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 405), Size = UDim2.fromOffset(W - 80, 64),
-		TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.2), ZIndex = 52 }, 58, 4.5)
-	M.pigulkaKolor(card, string.upper(dane.podtytul or ""), kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 466),
-		Size = UDim2.fromOffset(340, 42), ZIndex = 52 }, 24)
-	local pole = M.bialaKarta(card, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(W / 2, 500), Size = UDim2.fromOffset(W - 70, 188), ZIndex = 52 }, 0.32)
+	Rama.napis(card, dane.nazwa or "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(RX, if tel then 92 else 405),
+		Size = UDim2.fromOffset(if tel then RW else W - 80, 64), TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.2), ZIndex = 52 }, 58, 4.5)
+	M.pigulkaKolor(card, string.upper(dane.podtytul or ""), kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(RX, if tel then 154 else 466),
+		Size = UDim2.fromOffset(if tel then 400 else 340, if tel then 50 else 42), ZIndex = 52 }, if tel then 30 else 24)
+	local pole = M.bialaKarta(card, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(RX, POLE_Y), Size = UDim2.fromOffset(RW, POLE_H), ZIndex = 52 }, 0.32)
 	local n = #dane.linie
 	if n == 1 and type(dane.linie[1]) == "string" then
-		wierszKarty(pole, dane.linie[1], 30, 128, 53)
+		wierszKarty(pole, dane.linie[1], 30, POLE_H - 60, 53)
 	else
-		local h = math.min(50, 160 / math.max(n, 1))
-		local gora = (188 - n * h) / 2
+		local h = math.min(if tel then 58 else 50, (POLE_H - 28) / math.max(n, 1))
+		local gora = (POLE_H - n * h) / 2
 		for i, l in ipairs(dane.linie) do
 			wierszKarty(pole, l, gora + (i - 1) * h + h * 0.06, h * 0.88, 53)
 		end
 	end
-	local ok = M.zielonyGuzik(card, "OK", { Name = "Ok", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 750), Size = UDim2.fromOffset(250, 82),
-		ZIndex = 53 }, 48)
+	local ok = M.zielonyGuzik(card, "OK", { Name = "Ok", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(LX, if tel then 512 else 750),
+		Size = UDim2.fromOffset(250, 82), ZIndex = 53 }, 48)
 	local function zamknij()
 		dim:Destroy()
 		if onClose then
@@ -495,22 +527,61 @@ end
 -- wiersze = { { tekst, procent (ułamek) albo nil dla nagłówka / opisu, kolor, ikona?, chip? = { tekst, kolor } } }
 function M.tabelaSzans(warstwa: GuiObject, _plytaImg: any, tytul: string, wiersze: { any })
 	local W, H = 760, 900
+	-- Karol 18.12 (zadanie: tabela „?” na telefonie): na telefonie tabela szeroka 1240 × 640 (skala ok. 0,46 na Galaxy
+	-- A06 zamiast 0,31: wiersze w jednej linii, napisy ≥ 11 px ekranu), większe nagłówki, opisy, pigułki i grubszy pasek
+	-- przewijania. Komputer bez zmian.
+	local tel = CandyOkno.telefon()
+	if tel then
+		W, H = 1240, 640
+	end
 	local dim, card = M.okienko(warstwa, W, H, { tytul = tytul, przezroczysta = true })
 	local pole = M.bialaKarta(card, { Position = UDim2.fromOffset(40, 70), Size = UDim2.fromOffset(W - 80, H - 150), ZIndex = 52 })
-	local list = new("ScrollingFrame", { Position = UDim2.fromOffset(22, 18), Size = UDim2.new(1, -44, 1, -36), BackgroundTransparency = 1, BorderSizePixel = 0,
-		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = Rama.NIEB_TXT, ZIndex = 53 }, pole)
-	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, list)
+	-- Karol 18.12 (zadanie: tabela „?” na telefonie): na telefonie wiersze od pierwszego nagłówka po szansach (kuźnia:
+	-- WHICH ITEM i trzy opisy) idą do drugiej kolumny obok — w jednej kolumnie opisy chowały się pod przewijaniem
+	local podzial: number? = nil
+	if tel then
+		local byly = false
+		for i, w in ipairs(wiersze) do
+			if w.procent then
+				byly = true
+			elseif byly and not w.opis then
+				podzial = i
+				break
+			end
+		end
+	end
+	local KOL = if podzial then (W - 80 - 44 - 40) / 2 else W - 80 - 44 -- szerokość kolumny listy
+	local function kolumna(x: number): ScrollingFrame
+		local l = new("ScrollingFrame", { Position = UDim2.fromOffset(22 + x, 18), Size = if podzial then UDim2.new(0, KOL, 1, -36) else UDim2.new(1, -44, 1, -36),
+			BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			ScrollBarThickness = if tel then 14 else 6, ScrollBarImageColor3 = Rama.NIEB_TXT, ZIndex = 53 }, pole)
+		new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, HorizontalAlignment = Enum.HorizontalAlignment.Center }, l)
+		return l
+	end
+	local list = kolumna(0)
+	local prawa = if podzial then kolumna(KOL + 40) else nil
+	if prawa then
+		new("Frame", { BackgroundColor3 = Rama.NIEB_TXT, BackgroundTransparency = 0.75, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromOffset(22 + KOL + 20, 26), Size = UDim2.new(0, 3, 1, -52), ZIndex = 53 }, pole)
+	end
 	for i, w in ipairs(wiersze) do
+		local cel = if prawa and podzial and i >= podzial then prawa else list
 		if not w.procent then
 			-- nagłówek grupy: niebieska pigułka; opis: zwykły tekst
-			if w.opis then
+			if w.opis and tel then
+				-- Karol 18.12 (tabela „?” na telefonie): opis stałym rozmiarem 32 (ok. 15 px ekranu), wysokość z liczby linii
+				local v = TextService:GetTextSize(w.tekst, 32, Enum.Font.FredokaOne, Vector2.new(KOL - 20, 1e4))
+				Rama.tresc(cel, w.tekst, { LayoutOrder = i, Size = UDim2.new(1, -10, 0, math.max(44, v.Y + 8)), TextWrapped = true, TextScaled = false,
+					TextSize = 32, ZIndex = 54 }, 32)
+			elseif w.opis then
 				Rama.tresc(list, w.tekst, { LayoutOrder = i, Size = UDim2.new(1, -10, 0, 52), TextWrapped = true, ZIndex = 54 }, 24)
 			else
-				M.pigulkaNaglowka(list, w.tekst, { LayoutOrder = i, Size = UDim2.fromOffset(math.min(560, 120 + #w.tekst * 16), 46), ZIndex = 54 }, 24)
+				M.pigulkaNaglowka(cel, w.tekst, { LayoutOrder = i, Size = UDim2.fromOffset(math.min(if tel then KOL - 20 else 560, 120 + #w.tekst * (if tel then 19 else 16)),
+					if tel then 52 else 46), ZIndex = 54 }, if tel then 30 else 24)
 			end
 			continue
 		end
-		local row = new("Frame", { Size = UDim2.new(1, -10, 0, 50), BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 54 }, list)
+		local row = new("Frame", { Size = UDim2.new(1, -10, 0, 50), BackgroundTransparency = 1, LayoutOrder = i, ZIndex = 54 }, cel)
 		local x = 0
 		if w.ikona then
 			M.ramkaPrzedmiotu(row, w.rzadkosc, Color3.new(), w.ikona, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5),
@@ -521,14 +592,14 @@ function M.tabelaSzans(warstwa: GuiObject, _plytaImg: any, tytul: string, wiersz
 			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = w.kolor or Rama.GRANAT, ZIndex = 55 }, 32, 3)
 		if w.chip then
 			M.pigulkaKolor(row, w.chip.tekst, w.chip.kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.68, 0.5),
-				Size = UDim2.fromOffset(140, 34), ZIndex = 54 }, 18)
+				Size = UDim2.fromOffset(if tel then 190 else 140, if tel then 46 else 34), ZIndex = 54 }, if tel then 28 else 18)
 		end
 		local p = w.procent * 100
 		Rama.napis(row, string.format(p >= 10 and "%.1f%%" or (p >= 0.1 and "%.2f%%" or "%.3f%%"), p), { AnchorPoint = Vector2.new(1, 0.5),
 			Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromScale(0.2, 0.74), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 55 }, 32, 3)
 	end
-	Rama.tresc(card, "TAP ANYWHERE TO CLOSE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, H - 40), Size = UDim2.fromOffset(400, 30),
-		TextColor3 = Rama.NIEB_TXT, ZIndex = 52 }, 24)
+	Rama.tresc(card, "TAP ANYWHERE TO CLOSE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, H - 40),
+		Size = UDim2.fromOffset(if tel then 560 else 400, if tel then 40 else 30), TextColor3 = Rama.NIEB_TXT, ZIndex = 52 }, if tel then 30 else 24)
 	dim.Activated:Connect(function()
 		dim:Destroy()
 	end)

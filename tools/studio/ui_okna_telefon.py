@@ -4,7 +4,15 @@
 
     python -B tools/studio/ui_okna_telefon.py <folder wyników poza repo> [--urzadzenie samsung_galaxy_a06]
                                               [--studio <id>] [--tylko Equipment,Pets] [--bez-telefonu]
-                                              [--czekaj 1.6] [--pety]
+                                              [--czekaj 1.6] [--pety] [--okienka]
+
+--okienka (Karol 18.12, zadanie: okienka nad oknami na telefonie): zamiast głównych okien — okienka nad nimi: bęben
+i karta wyniku wykucia, tabela „?”, menu ARMOR (kuźnia), ODDS, SPELLS, bęben i karta zaklęcia (enchanter), wynik
+otwarcia sakwy (jedna i x5) i karta klejnotu (biżuteria), koło ulepszania w trakcie i na końcu (trafienie, pudło z AUTO).
+Okienka otwierają zdarzenia OknoMiejsca (kuznia_szanse, kuznia_armor, enchanter_odds, enchanter_spells,
+bizuteria_otworz_N, bizuteria_karta) albo wprost moduły klienta (OknaLosowania.beben / karta, KoloOcen.pokaz) z danymi
+próbnymi. Mierzy się tylko to, co powstało po otwarciu (znacznik _UiPrzed na wszystkim, co było wcześniej) w podanych
+warstwach (np. OknoKuzni/Scena). Biżuteria: gracz próby stoi przy magu i dostaje Rybki (jak swiat/bizuteria/testy).
 
 --pety (Karol 18.12, zadanie: Pety na telefonie): przed oknami gracz próby dostaje pety z obu jajek (haczyk „kup”
 pakietu swiat/pety_proba z wymuszonym losem, Złoto w atrybucie jak w próbie petów) i zakłada najlepsze — okno Pets
@@ -300,12 +308,33 @@ local wynik = {
 	inset = { math.floor(inset.X), math.floor(inset.Y) },
 	vp = { math.floor(workspace.CurrentCamera.ViewportSize.X), math.floor(workspace.CurrentCamera.ViewportSize.Y) },
 	tbZeSkala = tbZeSkala, kal = KAL, okna = {}, poza = {}, wyciecie = {}, male = {}, guziki = {}, zamkniecie = {}, uciete = {},
-	ozdoby_poza = 0, calkiem_poza = 0, obiekty = 0,
+	ozdoby_poza = 0, calkiem_poza = 0, obiekty = 0, odcisk = {},
 }
 local obiekty = {}
 for _, sp in SPEC do
-	local g = pg:FindFirstChild(sp.g)
-	if g and g:IsA("LayerCollector") and g.Enabled then
+	local g = if sp.g then pg:FindFirstChild(sp.g) else nil
+	if sp.nowe then
+		-- Karol 18.12 (zadanie: okienka na telefonie): tylko to, co powstało po znaczniku _UiPrzed, w podanych warstwach
+		local CS = game:GetService("CollectionService")
+		local ile = 0
+		for _, sc in sp.pod or {} do
+			local o = pg
+			for _, n in string.split(sc, "/") do
+				o = o and o:FindFirstChild(n)
+			end
+			if o then
+				for _, d in o:GetDescendants() do
+					if d:IsA("GuiObject") and not CS:HasTag(d, "_UiPrzed") then
+						table.insert(obiekty, d)
+						ile += 1
+					end
+				end
+			end
+		end
+		if ile > 0 then
+			table.insert(wynik.okna, "nowe w " .. table.concat(sp.pod or {}, ","))
+		end
+	elseif g and g:IsA("LayerCollector") and g.Enabled then
 		table.insert(wynik.okna, sp.g .. (if sp.d then "/" .. table.concat(sp.d, ",") else ""))
 		local korzenie = {}
 		if sp.d then
@@ -334,6 +363,11 @@ for _, o in obiekty do
 		local rz = rodzaj(o)
 		if x0 and rz then
 			wynik.obiekty += 1
+			-- Karol 18.12 (zadanie: okienka na telefonie): odcisk geometrii (porównanie komputera przed i po zmianach)
+			if #wynik.odcisk < 800 then
+				table.insert(wynik.odcisk, string.format("%s|%s|%d|%d|%d|%d|%d", o.Name, o.ClassName, math.floor(x0 + 0.5), math.floor(y0 + 0.5),
+					math.floor(x1 - x0 + 0.5), math.floor(y1 - y0 + 0.5), if rz == "tekst" then math.floor(o.TextBounds.Y + 0.5) else 0))
+			end
 			local tlo = (x1 - x0) >= 0.9 * W and (y1 - y0) >= 0.9 * Hh
 			local wazny = rz == "tekst" or rz == "przycisk"
 			if not tlo then
@@ -467,6 +501,227 @@ return H:JSONEncode(z)
 '''
 
 
+# Karol 18.12 (zadanie: okienka nad oknami na telefonie): znacznik tego, co już jest na ekranie, i zamykanie nowego
+OZNACZ = r'''
+local CS = game:GetService("CollectionService")
+local pg = game:GetService("Players").LocalPlayer.PlayerGui
+local n = 0
+for _, d in pg:GetDescendants() do
+	CS:AddTag(d, "_UiPrzed")
+	n += 1
+end
+return n
+'''
+ZAMKNIJ_NOWE = H + r'''
+local CS = game:GetService("CollectionService")
+local pg = game:GetService("Players").LocalPlayer.PlayerGui
+local POD = H:JSONDecode([==[__POD__]==])
+local z = {}
+for _, sc in POD do
+	local o = pg
+	for _, n in string.split(sc, "/") do
+		o = o and o:FindFirstChild(n)
+	end
+	if o and not CS:HasTag(o, "_UiPrzed") and o:IsA("LayerCollector") then
+		o:Destroy()
+		table.insert(z, sc)
+	elseif o then
+		for _, d in o:GetDescendants() do
+			if d.Parent and not CS:HasTag(d, "_UiPrzed") and CS:HasTag(d.Parent, "_UiPrzed") then
+				table.insert(z, d.Name)
+				d:Destroy()
+			end
+		end
+	end
+end
+return H:JSONEncode(z)
+'''
+KL = r'''
+local P = game:GetService("Players").LocalPlayer
+local pg = P.PlayerGui
+local RS = game:GetService("ReplicatedStorage")
+local cl = P.PlayerScripts:WaitForChild("Client")
+local function mod(n) return require(cl:WaitForChild(n)) end
+local Dane = require(RS.Shared.KuzniaDane)
+local Kit = require(RS.Shared.CandyKit)
+local function scena(okno) return pg:WaitForChild(okno):FindFirstChild("Scena") end
+local function schowaj(okno)
+	for _, c in pg:WaitForChild(okno):GetChildren() do
+		if c:IsA("GuiObject") and c.Name ~= "Scena" and c.Visible then
+			c.Visible = false
+			c:SetAttribute("_ProbaSchowane", true)
+		end
+	end
+end
+local function pokaz(okno)
+	for _, c in pg:WaitForChild(okno):GetChildren() do
+		if c:GetAttribute("_ProbaSchowane") then
+			c.Visible = true
+			c:SetAttribute("_ProbaSchowane", nil)
+		end
+	end
+end
+'''
+# bęben w scence (OknaLosowania.beben, opcje.scenka): kuźnia — rzadkości z ikonami, enchanter — zaklęcia
+BEBEN_KUZNI = r'''
+schowaj("OknoKuzni")
+local L = mod("OknaLosowania")
+local KZ = Kit.Kuznia
+local pula, szanse = {}, {}
+for _, rz in ipairs(Dane.RzadkosciKuzni) do
+	table.insert(pula, { id = rz.id, tekst = rz.nazwa, kolor = rz.kolor, ikona = KZ.Rzadkosc and KZ.Rzadkosc[string.lower(rz.id)] or nil })
+	szanse[rz.id] = 0.2
+end
+local pola, wynik = L.polaBebna(pula, szanse, "Legendary", 26)
+L.beben(scena("OknoKuzni"), nil, pola, wynik, function() end, { scenka = true })
+return "ok"
+'''
+BEBEN_MAGA = r'''
+schowaj("OknoEnchantera")
+local L = mod("OknaLosowania")
+local pula, szanse = {}, {}
+for _, z in ipairs(Dane.Zaklecia) do
+	for _, rz in { "Common", "Rare", "Epic", "Legendary" } do
+		local rr = Dane.RzadkoscPoId[rz]
+		local id = z.id .. "|" .. rz
+		table.insert(pula, { id = id, tekst = z.nazwa, kolor = rr.kolor, ikona = L.Icons[z.ikona] })
+		szanse[id] = 0.05
+	end
+end
+local naj = pula[1].id
+for _, p in pula do
+	if #p.tekst > #string.split(naj, "|")[1] then
+		naj = p.id
+	end
+end
+local pola, wynik = L.polaBebna(pula, szanse, naj, 26)
+L.beben(scena("OknoEnchantera"), nil, pola, wynik, function() end, { scenka = true })
+return "ok"
+'''
+# karta wyniku wykucia: wiersze jak w OknoKuzniClient (plakietka oceny, skrót, liczba, ikonka), najdłuższa nazwa
+KARTA_KUZNI = r'''
+schowaj("OknoKuzni")
+local L = mod("OknaLosowania")
+local Rama = mod("CandyRama")
+local KZ = Kit.Kuznia
+local function wiersz(ocena, skrot, liczba)
+	return { zbuduj = function(row, h)
+		local px = math.floor(h * 0.8)
+		local z = row.ZIndex + 1
+		local u = Instance.new("UIListLayout")
+		u.FillDirection = Enum.FillDirection.Horizontal
+		u.HorizontalAlignment = Enum.HorizontalAlignment.Center
+		u.VerticalAlignment = Enum.VerticalAlignment.Center
+		u.Padding = UDim.new(0, math.floor(px * 0.22))
+		u.SortOrder = Enum.SortOrder.LayoutOrder
+		u.Parent = row
+		local pl = KZ.Ocena and KZ.Ocena[ocena or ""]
+		if pl then
+			local hp = px * 1.15
+			local i = Instance.new("ImageLabel")
+			i.BackgroundTransparency = 1 i.Image = pl[1] i.ScaleType = Enum.ScaleType.Fit i.LayoutOrder = 1
+			i.Size = UDim2.fromOffset(math.floor(hp * pl[2] / pl[3]), math.floor(hp)) i.ZIndex = z i.Parent = row
+		end
+		local function tekst(t, kolor, font, obrys, nr)
+			Rama.napis(row, t, { FontFace = font, TextScaled = false, TextSize = px, AutomaticSize = Enum.AutomaticSize.X,
+				Size = UDim2.fromOffset(0, px * 1.2), TextColor3 = kolor, LayoutOrder = nr, ZIndex = z }, px, obrys)
+		end
+		tekst(skrot, Rama.GRANAT, Rama.FREDOKA, 0, 2)
+		tekst(liczba, Color3.new(1, 1, 1), Rama.LG, math.max(1.5, px * 0.08), 3)
+	end }
+end
+local rz = Dane.RzadkoscPoId.Legendary
+local linie = { wiersz("S", "DMG", "1.25K-1.52K"), wiersz("A", "STR", "348"), wiersz("B", "CON", "212"), wiersz("C", "DEX", "96"),
+	wiersz("SS", "LUCK", "41") }
+L.karta(scena("OknoKuzni"), nil, { ikona = KZ.Rzadkosc and KZ.Rzadkosc.legendary or "", nazwa = "OBSIDIAN GREATSWORD", podtytul = rz.nazwa,
+	kolor = rz.kolor, rzadkosc = rz.id, linie = linie, nowy = true })
+return "ok"
+'''
+KARTA_MAGA = r'''
+schowaj("OknoEnchantera")
+local L = mod("OknaLosowania")
+local z = Dane.Zaklecia[1]
+for _, x in ipairs(Dane.Zaklecia) do
+	if #Dane.opisZaklecia(x, 3) > #Dane.opisZaklecia(z, 3) then
+		z = x
+	end
+end
+local rr = Dane.RzadkoscPoId.Epic
+L.karta(scena("OknoEnchantera"), nil, { ikona = L.Icons[z.ikona], nazwa = z.nazwa .. " III", podtytul = rr.nazwa .. "  -  TIER III",
+	kolor = rr.kolor, rzadkosc = rr.id, linie = { Dane.opisZaklecia(z, 3) }, nowy = true })
+return "ok"
+'''
+# koło ulepszania (KoloOcen.pokaz) na warstwie kuźni: trafienie F → C ręcznie, pudło w AUTO (STOP, numer próby)
+KOLO = r'''
+local K = mod("KoloOcen")
+local L = mod("OknaLosowania")
+local pudlo = __PUDLO__
+local przebieg = { { z = "F", na = "D", szansa = 0.88, los = 0.2, trafiona = true },
+	{ z = "D", na = "C", szansa = 0.76, los = if pudlo then 0.9 else 0.3, trafiona = not pudlo } }
+local d = { przebieg = przebieg, cel = "C", obecna = "F", sukces = not pudlo, nazwa = "STR", skrot = "STR",
+	kolor = Color3.fromHex("FF7A5C"), teraz = 120, potem = 144, wartosci = { F = 120, D = 132, C = 144 }, kosztRolki = 15,
+	ikony = { KuzniaPoswiata = L.Icons.KuzniaPoswiata, KuzniaRozblysk = L.Icons.KuzniaRozblysk, Rybka = Kit.Menu.Rybka },
+	auto = if pudlo then { proba = 3, stop = function() end } else nil }
+task.spawn(K.pokaz, scena("OknoKuzni"), d)
+return "ok"
+'''
+# biżuteria: gracz próby przy magu i Rybki (jak swiat/bizuteria/testy/proba_play.py „przygotuj”)
+BIZU_SERWER = GR + r'''
+local B = workspace:FindFirstChild("Bizuteria")
+if not B then return "brak Workspace/Bizuteria" end
+local M = require(B.Moduly.DaneBizuterii).mag
+local k = workspace:FindFirstChild(M.kontener)
+local gr = k and k:FindFirstChild(M.grupa)
+local i = gr and gr:FindFirstChild("_Interakcja")
+local c = i and i:FindFirstChild(M.czesc)
+local p = if c then c.Position else Vector3.new(M.zapas[1], M.zapas[2], M.zapas[3])
+gracz.Character:PivotTo(CFrame.new(p + Vector3.new(0, 3, 4)))
+local SGs = workspace.StanGracza.Sygnaly.SterowanieSerwera
+local n = SGs:Invoke("nagroda", gracz, { zloto = 20000 }, "Questy")
+task.wait(0.5)
+return "przy magu, Rybki: " .. tostring(gracz:GetAttribute("Gold"))
+'''
+JEST_OK = 'local s = scena("%s") return tostring(s ~= nil and s:FindFirstChild("Ok", true) ~= nil)'
+JEST_TEKST = ('local s = scena("%s") if not s then return "false" end for _, d in s:GetDescendants() do '
+              'if d:IsA("TextLabel") and d.Text == "%s" then return "true" end end return "false"')
+BRAK_KOLA = 'local s = scena("OknoKuzni") return tostring(s == nil or s:FindFirstChild("KoloOcen") == nil)'
+MIEJSCE = 'RS:WaitForChild("OknoMiejsca"):Fire("%s") return "ok"'
+
+# nazwa, okno (otwórz), zamknij okno, kod serwera, kod okienka (KL), pomiary [(warunek KL | None, s, przyrostek)], warstwy, po
+OKIENKA = [
+    dict(n="Kuznia_szanse", okno=("miejsce", "kuznia"), zam=("hud", "Forge"), kod=MIEJSCE % "kuznia_szanse",
+         pomiary=[(None, 2.2, "")], pod=["OknoKuzni/Scena"]),
+    dict(n="Kuznia_armor", okno=("miejsce", "kuznia"), zam=("hud", "Forge"), kod=MIEJSCE % "kuznia_armor",
+         pomiary=[(None, 1.8, "")], pod=["MenuKolowe"]),
+    dict(n="Kuznia_beben", okno=("miejsce", "kuznia"), zam=("hud", "Forge"), kod=BEBEN_KUZNI,
+         pomiary=[(None, 1.3, "")], pod=["OknoKuzni/Scena"], po='pokaz("OknoKuzni") return "ok"'),
+    dict(n="Kuznia_karta", okno=("miejsce", "kuznia"), zam=("hud", "Forge"), kod=KARTA_KUZNI,
+         pomiary=[(None, 1.4, "")], pod=["OknoKuzni/Scena"], po='pokaz("OknoKuzni") return "ok"'),
+    dict(n="Enchanter_odds", okno=("miejsce", "enchanter"), zam=("hud", "Enchanter"), kod=MIEJSCE % "enchanter_odds",
+         pomiary=[(None, 1.6, "")], pod=["OknoEnchantera/Scena"]),
+    dict(n="Enchanter_spells", okno=("miejsce", "enchanter"), zam=("hud", "Enchanter"), kod=MIEJSCE % "enchanter_spells",
+         pomiary=[(None, 1.6, "")], pod=["OknoEnchantera/Scena"]),
+    dict(n="Enchanter_beben", okno=("miejsce", "enchanter"), zam=("hud", "Enchanter"), kod=BEBEN_MAGA,
+         pomiary=[(None, 1.3, "")], pod=["OknoEnchantera/Scena"], po='pokaz("OknoEnchantera") return "ok"'),
+    dict(n="Enchanter_karta", okno=("miejsce", "enchanter"), zam=("hud", "Enchanter"), kod=KARTA_MAGA,
+         pomiary=[(None, 1.4, "")], pod=["OknoEnchantera/Scena"], po='pokaz("OknoEnchantera") return "ok"'),
+    dict(n="Bizuteria_sakwa1", okno=("miejsce", "bizuteria"), zam=("hud", "Enchanter"), serwer=BIZU_SERWER,
+         kod=MIEJSCE % "bizuteria_otworz_1", pomiary=[(JEST_OK % "OknoEnchantera", 25, "")], pod=["OknoEnchantera/Scena"],
+         po=MIEJSCE % "proba_odblokuj"),
+    dict(n="Bizuteria_sakwa5", okno=("miejsce", "bizuteria"), zam=("hud", "Enchanter"), serwer=BIZU_SERWER,
+         kod=MIEJSCE % "bizuteria_otworz_5", pomiary=[(JEST_OK % "OknoEnchantera", 25, "")], pod=["OknoEnchantera/Scena"],
+         po=MIEJSCE % "proba_odblokuj", zwloka=1.6),
+    dict(n="Bizuteria_karta", okno=("miejsce", "bizuteria"), zam=("hud", "Enchanter"), kod=MIEJSCE % "bizuteria_karta",
+         pomiary=[(None, 2.0, "")], pod=["OknoEnchantera/Scena"]),
+    dict(n="Kolo_trafienie", okno=("miejsce", "ulepszanie_kuzni"), zam=("hud", "Forge"), kod=KOLO.replace("__PUDLO__", "false"),
+         pomiary=[(None, 1.6, "_w_trakcie"), (JEST_TEKST % ("OknoKuzni", "GRADE C!"), 20, "_wynik")], pod=["OknoKuzni/Scena"],
+         koniec=BRAK_KOLA),
+    dict(n="Kolo_pudlo_auto", okno=("miejsce", "ulepszanie_kuzni"), zam=("hud", "Forge"), kod=KOLO.replace("__PUDLO__", "true"),
+         pomiary=[(None, 1.6, "_w_trakcie"), (JEST_TEKST % ("OknoKuzni", "ITEM KEEPS"), 20, "_wynik")], pod=["OknoKuzni/Scena"],
+         koniec=BRAK_KOLA),
+]
+
+
 def roznica(przed, po, pomijane=POMIJANE):
     """Co się otworzyło: ScreenGui nowo włączone (całe) albo nowo widoczne dzieci włączonych."""
     spec = []
@@ -536,6 +791,10 @@ def ocen(geo):
         inf.append("ozdoby poza ekranem: %d" % geo["ozdoby_poza"])
     if geo.get("uciete"):
         inf.append("TextFits=false: %d (%s)" % (len(geo["uciete"]), ", ".join("„%s”" % x["t"] for x in geo["uciete"][:4])))
+    if geo.get("odcisk"):  # Karol 18.12 (zadanie: okienka na telefonie): skrót geometrii do porównania przed/po
+        import hashlib
+        inf.append("odcisk %s (%d)" % (hashlib.md5("\n".join(sorted(geo["odcisk"])).encode("utf-8")).hexdigest()[:8],
+                                        len(geo["odcisk"])))
     r = geo.get("ramka")
     if r:
         W, Hh = geo["ekran"]
@@ -559,6 +818,10 @@ def main(argv):
     telefon = "--bez-telefonu" not in argv
     czekaj_okno = float(argv[argv.index("--czekaj") + 1]) if "--czekaj" in argv else 1.6
     plan = [x for x in PLAN if not tylko or x[0] in tylko]
+    okienka = "--okienka" in argv  # Karol 18.12 (zadanie: okienka nad oknami na telefonie)
+    plan_ok = [x for x in OKIENKA if not tylko or x["n"] in tylko] if okienka else []
+    if okienka:
+        plan = []
     os.makedirs(wyj, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
     from studio_mcp import StudioMCP, StudioError  # noqa: E402
@@ -703,9 +966,35 @@ def main(argv):
             if "--pety" in argv:  # Karol 18.12 (zadanie: Pety na telefonie)
                 log("pety:", luau(PETY_SERWER, "Server"), "·", luau(PETY_KLIENT, "Client"))
                 time.sleep(1.0)
-            if not tylko or "HUD" in tylko:
+            if (not tylko or "HUD" in tylko) and not okienka:
                 sprawdz("O%02d" % nr, "o%02d_HUD" % nr, "HUD po wyborze klasy", [{"g": "HUD"}])
                 nr += 1
+            # Karol 18.12 (zadanie: okienka nad oknami na telefonie): okienka losowania, szans i kart
+            for o in plan_ok:
+                luau(CHOWAJ_PORADNIK, "Client")
+                if o.get("serwer"):
+                    log("%s serwer:" % o["n"], luau(o["serwer"], "Server"))
+                luau(OTWORZ[o["okno"][0]] % o["okno"][1], "Client")
+                time.sleep(o.get("zwloka", 1.8))
+                log("%s znacznik:" % o["n"], luau(OZNACZ, "Client"))
+                log("%s otwórz:" % o["n"], luau(KL + o["kod"], "Client")[:120])
+                spec = [{"nowe": True, "pod": o["pod"]}]
+                for war, limit, suf in o["pomiary"]:
+                    if war:
+                        if not czekaj(lambda: "true" == luau(KL + war, "Client"), limit, 0.3):
+                            log("%s: warunek pomiaru nie spełniony w %d s" % (o["n"], limit))
+                    else:
+                        time.sleep(limit)
+                    sprawdz("O%02d" % nr, "o%02d_%s%s" % (nr, o["n"], suf), "okienko %s%s" % (o["n"], suf), spec)
+                    nr += 1
+                if o.get("koniec"):
+                    czekaj(lambda: "true" == luau(KL + o["koniec"], "Client"), 20, 0.5)
+                log("%s zamknięte:" % o["n"], luau(ZAMKNIJ_NOWE.replace("__POD__", json.dumps(o["pod"])), "Client")[:160])
+                if o.get("po"):
+                    luau(KL + o["po"], "Client")
+                    time.sleep(0.6)
+                luau(OTWORZ[o["zam"][0]] % o["zam"][1], "Client")
+                time.sleep(1.2)
             for nazwa, otw, zam, zakres in plan:
                 luau(CHOWAJ_PORADNIK, "Client")
                 przed = stan()

@@ -196,15 +196,34 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	TS:Create(dim, TweenInfo.new(0.25), { BackgroundTransparency = 0.45 }):Play()
 	-- okienko 832 × 890 px projektu (makieta 23) na płycie z grafiki; skala ekranu liczona raz (okienko żyje krótko)
 	local OK_W, OK_H = 832, 890
+	-- Karol 18.12 (zadanie: koło ulepszania na telefonie): na telefonie okienko poziome 1300 × 640 wypełniające ekran
+	-- (Galaxy A06: skala ok. 0,49 zamiast 0,31) — koło z lewej, z prawej tytuł, oś ocen, pigułka statystyki, licznik
+	-- rolek i Rybek oraz pigułki zasad jedna pod drugą (STOP w AUTO 320 × 84); większe GRADE, CHANCE i GOAL. Napisy
+	-- ≥ 11 px ekranu, STOP ≥ 32 px. Komputer bez zmian.
+	local tel = CandyOkno.telefon()
+	if tel then
+		OK_W, OK_H = 1300, 640
+	end
+	local PX_ = if tel then 950 else OK_W / 2 -- środek kolumny tytułu, osi, statystyki i zasad
 	local O = Kit.Kuznia.Okienko
 	local okno = new("ImageLabel", { Name = "Okienko", BackgroundTransparency = 1, Image = O[1], ScaleType = Enum.ScaleType.Slice,
 		SliceCenter = Rect.new(90, 90, O[2] - 90, O[3] - 90), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(OK_W, OK_H), ZIndex = Z, Active = true }, dim)
-	local okSkala = new("UIScale", { Scale = CandyOkno.skala() * 0.7 }, okno)
-	TS:Create(okSkala, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = CandyOkno.skala() }):Play()
+	local skalaOkna = CandyOkno.skala()
+	if tel then
+		local kam = workspace.CurrentCamera
+		local v = if kam then kam.ViewportSize else Vector2.new(1920, 1080)
+		if dim.AbsoluteSize.X > 2 and dim.AbsoluteSize.Y > 2 then
+			v = Vector2.new(math.min(v.X, dim.AbsoluteSize.X), math.min(v.Y, dim.AbsoluteSize.Y))
+		end
+		skalaOkna = math.max(skalaOkna, math.min(v.X * 0.95 / OK_W, v.Y * 0.93 / OK_H))
+	end
+	local okSkala = new("UIScale", { Scale = skalaOkna * 0.7 }, okno)
+	TS:Create(okSkala, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = skalaOkna }):Play()
 	-- pigułka tytułu: ikona statystyki i „UPGRADING INT”
 	local tytul = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaZolta, ScaleType = Enum.ScaleType.Fit,
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(OK_W / 2, 58), Size = UDim2.fromOffset(500, 84), ZIndex = Z + 8 }, okno)
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(PX_, if tel then 64 else 58), Size = UDim2.fromOffset(if tel then 520 else 500, 84),
+		ZIndex = Z + 8 }, okno)
 	if d.ikonaStat then
 		new("ImageLabel", { BackgroundTransparency = 1, Image = d.ikonaStat.obraz or "", ImageRectOffset = d.ikonaStat.wycinek or Vector2.zero,
 			ImageRectSize = d.ikonaStat.rozmiar or Vector2.zero, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
@@ -220,8 +239,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	if A then
 		-- czerwona pigułka małych elementów Candy (CandyMale: kawałki ImageRect, bo 9-slice ucina dół niskich pigułek)
 		local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
-		local stop = Male.pigulka(okno, "Czerwona", { Name = "Stop", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(602, OK_H - 66),
-			Size = UDim2.fromOffset(300, 60), ZIndex = Z + 8 }, "ImageButton")
+		local stop = Male.pigulka(okno, "Czerwona", { Name = "Stop", AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = if tel then UDim2.fromOffset(PX_, 552) else UDim2.fromOffset(602, OK_H - 66),
+			Size = if tel then UDim2.fromOffset(320, 84) else UDim2.fromOffset(300, 60), ZIndex = Z + 8 }, "ImageButton")
 		local stopNapis = napis(stop, "STOP", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.8, 0.56),
 			ZIndex = Z + 9 }, 3)
 		stop.Activated:Connect(function()
@@ -241,10 +261,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	for i, z in ipairs(dol) do
 		local cz = z[2]
 		local pg = new("ImageLabel", { BackgroundTransparency = 1, Image = cz[1], ScaleType = Enum.ScaleType.Slice,
-			SliceCenter = Rect.new(cz[3] // 2 - 2, cz[3] // 2 - 2, cz[2] - cz[3] // 2 + 2, cz[3] // 2 + 2), SliceScale = 52 / cz[3],
+			SliceCenter = Rect.new(cz[3] // 2 - 2, cz[3] // 2 - 2, cz[2] - cz[3] // 2 + 2, cz[3] // 2 + 2), SliceScale = (if tel then 64 else 52) / cz[3],
 			-- nad dolną krawędzią okienka, nie na niej (glitch z podglądu 9.12)
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(if i == 1 then 230 else 602, OK_H - 66), Size = UDim2.fromOffset(350, 52),
-			ZIndex = Z + 8 }, okno)
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = if tel then UDim2.fromOffset(PX_, 452 + (i - 1) * 84) else UDim2.fromOffset(if i == 1 then 230 else 602, OK_H - 66),
+			Size = UDim2.fromOffset(if tel then 540 else 350, if tel then 64 else 52), ZIndex = Z + 8 }, okno)
 		local t = napis(pg, z[1], { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.5), ZIndex = Z + 9 }, 2.5)
 		if A and i == 1 then
 			napisProby = t
@@ -252,8 +273,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	end
 
 	------------------------------------------------------------ scena koła
-	local scena = new("Frame", { Name = "Scena", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(OK_W / 2, 455),
-		Size = UDim2.fromOffset(500, 500), ZIndex = Z }, okno)
+	local scena = new("Frame", { Name = "Scena", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = if tel then UDim2.fromOffset(340, 330) else UDim2.fromOffset(OK_W / 2, 455),
+		Size = if tel then UDim2.fromOffset(540, 540) else UDim2.fromOffset(500, 500), ZIndex = Z }, okno)
 	new("UIAspectRatioConstraint", { AspectRatio = 1 }, scena)
 	local kolo = new("Frame", { Name = "Kolo", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(px(1000), px(1000)), ZIndex = Z }, scena)
@@ -361,18 +383,20 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	end
 
 	local PG = Kit.Kuznia.Pigulka
+	local hGrade = if tel then 86 else 62 -- Karol 18.12 (zadanie: koło na telefonie): większe GRADE i CHANCE
 	local pigGrade = new("ImageLabel", { BackgroundTransparency = 1, Image = PG[1], ScaleType = Enum.ScaleType.Slice,
-		SliceCenter = Rect.new(PG[3] // 2 - 2, PG[3] // 2 - 2, PG[2] - PG[3] // 2 + 2, PG[3] // 2 + 2), SliceScale = px(62) / PG[3],
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(322)), Size = UDim2.fromOffset(px(250), px(62)), ZIndex = Z + 3 }, kolo)
-	local napisGrade = napis(kolo, "GRADE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(320)), Size = UDim2.fromOffset(px(200), px(38)),
-		TextColor3 = BIALY, ZIndex = Z + 4 }, px(5))
+		SliceCenter = Rect.new(PG[3] // 2 - 2, PG[3] // 2 - 2, PG[2] - PG[3] // 2 + 2, PG[3] // 2 + 2), SliceScale = px(hGrade) / PG[3],
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(322)), Size = UDim2.fromOffset(px(if tel then 300 else 250), px(hGrade)), ZIndex = Z + 3 }, kolo)
+	local napisGrade = napis(kolo, "GRADE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(320)),
+		Size = UDim2.fromOffset(px(if tel then 260 else 200), px(if tel then 58 else 38)), TextColor3 = BIALY, ZIndex = Z + 4 }, px(5))
 	napisGrade:GetPropertyChangedSignal("Visible"):Connect(function()
 		pigGrade.Visible = napisGrade.Visible
 	end)
 	local szansaNapis = napis(kolo, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(648)), Size = UDim2.fromOffset(px(330), px(74)),
 		ZIndex = Z + 4 }, px(6))
 	local szansaSkala = new("UIScale", {}, szansaNapis)
-	local szansaPodpis = napis(kolo, "CHANCE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(708)), Size = UDim2.fromOffset(px(200), px(36)),
+	local szansaPodpis = napis(kolo, "CHANCE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(if tel then 716 else 708)),
+		Size = UDim2.fromOffset(px(if tel then 290 else 200), px(if tel then 56 else 36)),
 		TextColor3 = NIEB_TXT, FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"), ZIndex = Z + 4 }, px(4))
 	szansaPodpis:FindFirstChildOfClass("UIStroke").Enabled = false
 
@@ -423,9 +447,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	-- Oś mieści się w okienku także przy F → SSS (Paweł 9.12: „SSS nie może wychodzić za ekran”): najwyżej 600 px
 	-- szerokości, wyśrodkowana, przy długiej osi mniejsze plakietki; GOAL stoi pod plakietką celu, nie obok.
 	local n = math.max(1, i1 - i0)
-	local odstep = math.min(0.14, 600 / OK_W / n)
-	local x0 = 0.5 - (i1 - i0) * odstep / 2
-	local OS_Y = 0.165
+	local odstep = math.min(0.14, (if tel then 470 else 600) / OK_W / n)
+	local x0 = PX_ / OK_W - (i1 - i0) * odstep / 2
+	local OS_Y = if tel then 178 / OK_H else 0.165
 	local WYS_PL = if n >= 6 then 50 elseif n >= 4 then 56 else 60
 	-- pasek osi z grafik: pusty pod spodem, złoty odsłaniany ramką przycinającą (bez ściskania końców pigułki)
 	local dlOsi = (i1 - i0) * odstep * OK_W
@@ -443,7 +467,7 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end
 	end
 	napis(okno, "GOAL", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(x0 + (i1 - i0) * odstep, 0, OS_Y, WYS_PL * 0.5 + 10),
-		Size = UDim2.fromOffset(70, 22), TextColor3 = ZLOTY, ZIndex = Z + 8 }, 2.5)
+		Size = UDim2.fromOffset(if tel then 104 else 70, if tel then 34 else 22), TextColor3 = ZLOTY, ZIndex = Z + 8 }, 2.5)
 
 	------------------------------------------------------------ statystyka pod kołem: [litera] NAZWA liczba ▲
 	-- Pokazuje stan przedmiotu, jaki dałaby ocena, do której koło już doszło (nigdy mniej, niż przedmiot ma dziś);
@@ -459,12 +483,15 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end
 		return d.teraz + (d.potem - d.teraz) * (indeks(o) - iOb) / (i1 - iOb)
 	end
-	local PIG_Y = 0.838
+	local PIG_Y = if tel then 316 / OK_H else 0.838
+	local PIG_X = PX_ / OK_W
+	local PIG_H = if tel then 72 else 64
 	-- biała pigułka statystyki z grafiki wiersza (po dojściu do celu: złoty wiersz)
 	local WR, WZ = Kit.Kuznia.Wiersz, Kit.Kuznia.WierszZloty
 	local pigula = new("ImageLabel", { Name = "Statystyka", BackgroundTransparency = 1, Image = WR[1], ScaleType = Enum.ScaleType.Slice,
-		SliceCenter = Rect.new(WR[3] // 2, WR[3] // 2 - 1, WR[2] - WR[3] // 2, WR[3] // 2 + 1), SliceScale = 64 / WR[3],
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.97), Size = UDim2.fromOffset(700, 64), ZIndex = Z + 7 }, okno)
+		SliceCenter = Rect.new(WR[3] // 2, WR[3] // 2 - 1, WR[2] - WR[3] // 2, WR[3] // 2 + 1), SliceScale = PIG_H / WR[3],
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(PIG_X, PIG_Y + 0.132), Size = UDim2.fromOffset(if tel then 560 else 700, PIG_H),
+		ZIndex = Z + 7 }, okno)
 	local pigSkala = new("UIScale", {}, pigula)
 	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0.03, 0) }, pigula)
@@ -484,11 +511,14 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	local wGoreObrys = new("UIStroke", { Color = INK, Thickness = 2.5, Transparency = 1, LineJoinMode = Enum.LineJoinMode.Round }, wGore)
 	local wGoreSkala = new("UIScale", {}, wGore)
 	local function rozmiarNazwy()
-		pigNazwa.TextSize = math.clamp(math.floor(pigula.AbsoluteSize.Y / math.max(0.05, pigSkala.Scale) * 0.5), 8, 100)
+		-- Karol 18.12 (zadanie: koło na telefonie): na telefonie bez skali okienka (AbsoluteSize ją zawiera, a napis
+		-- i tak maleje razem z okienkiem — wychodziło ok. 3 px ekranu)
+		local skalaNapisu = pigSkala.Scale * (if tel then okSkala.Scale else 1)
+		pigNazwa.TextSize = math.clamp(math.floor(pigula.AbsoluteSize.Y / math.max(0.05, skalaNapisu) * 0.5), 8, 100)
 	end
 	table.insert(polaczenia, pigula:GetPropertyChangedSignal("AbsoluteSize"):Connect(rozmiarNazwy))
 	rozmiarNazwy()
-	TS:Create(pigula, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.5, PIG_Y) }):Play()
+	TS:Create(pigula, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromScale(PIG_X, PIG_Y) }):Play()
 	-- liczba „przewija się” jak licznik: stara wyjeżdża, nowa wjeżdża z dołu (w górę) albo z góry (cofnięcie po pudle)
 	local function zmienLiczbe(v: any, rosnie: boolean)
 		local kier1 = if rosnie then 1 else -1
@@ -514,13 +544,16 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 
 	-- po bokach statystyki: która rolka i ile Rybek poszło
 	local ileRolek = math.max(1, i1 - i0)
-	local licznik = napis(okno, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.175, PIG_Y), Size = UDim2.fromOffset(130, 30),
-		TextColor3 = NIEB_TXT, FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"), ZIndex = Z + 8 }, 2.5)
+	-- Karol 18.12 (zadanie: koło na telefonie): na telefonie licznik rolek i Rybek w wierszu pod pigułką statystyki
+	local LICZ_Y = if tel then 386 / OK_H else PIG_Y
+	local licznik = napis(okno, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(if tel then 790 / OK_W else 0.175, LICZ_Y),
+		Size = UDim2.fromOffset(if tel then 220 else 130, if tel then 42 else 30), TextColor3 = NIEB_TXT, FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"),
+		ZIndex = Z + 8 }, 2.5)
 	licznik:FindFirstChildOfClass("UIStroke").Enabled = false
 	new("ImageLabel", { BackgroundTransparency = 1, Image = I.Rybka or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.fromScale(0.83, PIG_Y), Size = UDim2.fromOffset(48, 48), ZIndex = Z + 8 }, okno)
-	local wydane = napis(okno, "0", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.82, PIG_Y), Size = UDim2.fromOffset(90, 36),
-		TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = ZLOTY, ZIndex = Z + 8 }, 3)
+		Position = UDim2.fromScale(if tel then 1112 / OK_W else 0.83, LICZ_Y), Size = UDim2.fromOffset(if tel then 56 else 48, if tel then 56 else 48), ZIndex = Z + 8 }, okno)
+	local wydane = napis(okno, "0", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(if tel then 1100 / OK_W else 0.82, LICZ_Y),
+		Size = UDim2.fromOffset(if tel then 130 else 90, if tel then 44 else 36), TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = ZLOTY, ZIndex = Z + 8 }, 3)
 	local razem = 0
 
 	------------------------------------------------------------ efekty
@@ -640,9 +673,10 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		if koszt > 0 then
 			razem += koszt
 			wydane.Text = tostring(razem)
-			local minus = napis(okno, "-" .. koszt, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.8, 0.8), Size = UDim2.fromOffset(100, 40),
+			local mx, my = if tel then 1080 / OK_W else 0.8, if tel then LICZ_Y - 0.05 else 0.8 -- Karol 18.12 (koło na telefonie): nad licznikiem Rybek
+			local minus = napis(okno, "-" .. koszt, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(mx, my), Size = UDim2.fromOffset(100, 40),
 				TextColor3 = Color3.fromRGB(255, 120, 100), ZIndex = Z + 9 }, 2.5)
-			TS:Create(minus, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.8, 0.74), TextTransparency = 1 }):Play()
+			TS:Create(minus, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.fromScale(mx, my - 0.06), TextTransparency = 1 }):Play()
 			TS:Create(minus:FindFirstChildOfClass("UIStroke") :: UIStroke, TweenInfo.new(0.8), { Transparency = 1 }):Play()
 			Debris:AddItem(minus, 0.9)
 		end
@@ -772,7 +806,7 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		wynikNapis("GRADE " .. cel .. "!", if cel == "SSS" then ZLOTY else kC)
 		pigula.Image = WZ[1]
 		pigula.SliceCenter = Rect.new(WZ[3] // 2, WZ[3] // 2 - 1, WZ[2] - WZ[3] // 2, WZ[3] // 2 + 1)
-		pigula.SliceScale = 64 / WZ[3]
+		pigula.SliceScale = PIG_H / WZ[3] -- Karol 18.12 (koło na telefonie): wysokość pigułki z układu
 		podskok(pigSkala, 1.18, 0.45)
 		if fmt(d.potem) ~= fmt(biezaca) and type(d.potem) == "number" then
 			zmienLiczbe(d.potem, true)
