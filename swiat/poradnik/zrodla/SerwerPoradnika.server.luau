@@ -230,6 +230,19 @@ local function ustawBlokade(gracz, krok)
 			local DB = modul(workspace:FindFirstChild(D.bizuteria.kontener), D.bizuteria.dane)
 			local k = DB and DB.krainy and DB.krainy[b.maks_sakwa]
 			poz.maks = if k and type(k.cena) == "number" then k.cena else nil
+			-- Karol 18.12 (zgłoszenie: „Nie mogę ukończyć tutorialu, bo paczka nie chce się otworzyć”): sakwa kosztuje
+			-- cenę najwyższej odblokowanej krainy (D-281), więc gracz z Bagnem płaci 300, a limit był ceną leśnej (120)
+			-- i serwer odrzucał x1. Limit = cena jednej sakwy tego gracza (ta sama reguła co SerwerBizuterii.krainyGracza)
+			if DB and type(DB.kolejnoscKrain) == "table" and type(DB.krainy) == "table" then
+				for _, nazwa in DB.kolejnoscKrain do
+					local kr = DB.krainy[nazwa]
+					local a = kr and kr.atrybut
+					local otwarta = a == nil or (type(a) == "string" and gracz:GetAttribute(a) == true)
+					if otwarta and type(kr.cena) == "number" then
+						poz.maks = math.max(poz.maks or 0, kr.cena)
+					end
+				end
+			end
 		end
 		table.insert(wolno, poz)
 	end

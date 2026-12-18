@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót c97fca6945b3).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót a62a86e170e9).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -690,7 +690,10 @@ return {
 		znak_obrys_px = 4,
 		znak_tetno = 1.2,
 		obrys_okres_s = 0.9,
-		obrys_wypelnienie = 0.82,
+		obrys_wypelnienie = 0.45,
+		obrys_linia = 0.3,
+		obrys_swiatlo = 3,
+		obrys_swiatlo_zasieg = 14,
 	},
 	czasy = {
 		odswiez_s = 0.2,
@@ -2580,5 +2583,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "c97fca6945b3",
+	skrot = "a62a86e170e9",
 }

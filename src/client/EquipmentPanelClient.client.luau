@@ -846,14 +846,17 @@ local function ukladTelefonu()
 	end
 	T.aktywny = true
 	for _, card in ipairs(panel.Stats:GetChildren()) do
-		T:ustaw(card:FindFirstChild("Icon"), { Position = UDim2.fromScale(0.025, 0.2), Size = UDim2.fromScale(0.165, 0.6) })
+		-- Karol 18.12 (zgłoszenie z testu na telefonie: „ucina tekst przy statach i duże są te cyfry”): mniejsza ikona,
+		-- szersze pole skrótu (CON / DEX / LUCK / ARM w całości), cyfry 30 px projektu zamiast 34; było: ikona 0.165,
+		-- skrót 0.195–0.62 (32 px), liczba 0.625–0.99 (34 px)
+		T:ustaw(card:FindFirstChild("Icon"), { Position = UDim2.fromScale(0.02, 0.22), Size = UDim2.fromScale(0.145, 0.56) })
 		local nazwa = card:FindFirstChild("StatName")
 		if nazwa and nazwa:IsA("TextLabel") then
-			T:napis(nazwa, 32, 31, { Position = UDim2.fromScale(0.195, 0.08), Size = UDim2.fromScale(0.425, 0.84) })
+			T:napis(nazwa, 31, 26, { Position = UDim2.fromScale(0.175, 0.08), Size = UDim2.fromScale(0.475, 0.84) })
 		end
 		local wartosc = card:FindFirstChild("StatValue")
 		if wartosc and wartosc:IsA("TextLabel") then
-			T:napis(wartosc, 34, 31, { Position = UDim2.fromScale(0.625, 0.1), Size = UDim2.fromScale(0.365, 0.8) })
+			T:napis(wartosc, 30, 26, { Position = UDim2.fromScale(0.655, 0.12), Size = UDim2.fromScale(0.335, 0.76) })
 		end
 	end
 	local plakietka = panel.Character:FindFirstChild("LevelBadge")

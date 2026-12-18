@@ -273,6 +273,13 @@ TweenService:Create(nowy("UIScale", {}, znacznikTekst), TweenInfo.new(0.5, Enum.
 -- Highlight na lokalnym widoku potwora (LasPasGra/Widoki/<id> — model rysuje klient potworów w zasięgu widoku)
 local obrysCelu = nowy("Highlight", { Name = "PoradnikObrys", FillColor = ZOLTY, OutlineColor = ZOLTY, FillTransparency = 1,
 	OutlineTransparency = 1, DepthMode = Enum.HighlightDepthMode.AlwaysOnTop, Enabled = false }, lokalne)
+-- Karol 18.12 (zadanie: slime w poradniku bardziej widoczny): światło celu walki — rodzic ustawiany przy zmianie celu
+local swiatloCelu = Instance.new("PointLight")
+swiatloCelu.Name = "PoradnikSwiatlo"
+swiatloCelu.Color = ZOLTY
+swiatloCelu.Range = U.obrys_swiatlo_zasieg
+swiatloCelu.Brightness = 0
+swiatloCelu.Shadows = false
 
 local function iskry(cf, ile, kol)
 	local a = nowy("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1,
@@ -931,6 +938,11 @@ local function odswiez()
 	wyswietlane.obrys = m
 	if obrysCelu.Adornee ~= m then
 		obrysCelu.Adornee = m
+		-- Karol 18.12 (zgłoszenie z testu: „Slime w tutorialu do pokonania za mało się świeci i uwidacznia”): żółte
+		-- światło przy slime'ie (lokalny widok potwora, tylko u tego gracza), pulsuje razem z obwódką
+		local czesc = if m then (if m:IsA("Model") then (m.PrimaryPart or m:FindFirstChildWhichIsA("BasePart", true))
+			elseif m:IsA("BasePart") then m else nil) else nil
+		swiatloCelu.Parent = czesc
 	end
 	obrysCelu.Enabled = m ~= nil
 	-- pokaz zakładania peta w otwartym oknie petów (krok zagrody)
@@ -1066,8 +1078,10 @@ RunService.Heartbeat:Connect(function(dt)
 	-- migająca obwódka celu walki
 	if obrysCelu.Enabled then
 		local w = 0.5 + 0.5 * math.sin(t * 2 * math.pi / U.obrys_okres_s)
-		obrysCelu.OutlineTransparency = 0.85 * (1 - w)
+		-- Karol 18.12: obwódka prawie stale widoczna (było 0.85 * (1 - w)), mocniejsze wypełnienie i światło w rytmie
+		obrysCelu.OutlineTransparency = U.obrys_linia * (1 - w)
 		obrysCelu.FillTransparency = 1 - (1 - U.obrys_wypelnienie) * w
+		swiatloCelu.Brightness = U.obrys_swiatlo * (0.4 + 0.6 * w)
 	end
 	-- pokaz zakładania peta (krok zagrody, okno petów otwarte)
 	local cz = wyswietlane.pokaz

@@ -96,6 +96,47 @@ local function zloto(gracz: Player): number
 	return if type(z) == "number" then z else 0
 end
 
+-- Karol 18.12 (zgłoszenie z testu: „W opisach petów nie widzę, co one dają. Ukryj na razie ten Bonus »Fire« i tak dalej”):
+-- okno pokazuje tylko liczby z premii peta (procent statystyki, Rybki i XP z walk), skróty statystyk jak na kartach
+-- przedmiotów (D-252). Nazwy żywiołów (Fire, Light, Venom, Crystal) i ich efekty w walce na razie nie trafiają do okna;
+-- pet bez liczbowej premii ma pusty opis (klient pisze wtedy, że zarabia Rybki w zagrodzie)
+local SKROTY_STATYSTYK = { { "Strength", "STR" }, { "Constitution", "CON" }, { "Intelligence", "INT" },
+	{ "Dexterity", "DEX" }, { "Luck", "LUCK" }, { "Armor", "ARM" } }
+local function procent(v: number): string
+	local p = v * 100
+	return if math.abs(p - math.floor(p + 0.5)) < 0.01 then tostring(math.floor(p + 0.5)) else string.format("%.1f", p)
+end
+local function opisPremii(P: any, krotki: boolean?): string
+	local m = type(P) == "table" and type(P.skill) == "table" and P.skill.mod or nil
+	if type(m) ~= "table" then
+		return ""
+	end
+	local czesci = {}
+	local pr = if type(m.procent) == "table" then m.procent else {}
+	for _, s in SKROTY_STATYSTYK do
+		local v = pr[s[1]]
+		if type(v) == "number" and v > 0 then
+			table.insert(czesci, "+" .. procent(v) .. "% " .. s[2])
+		end
+	end
+	-- krotki (pas TEAM BONUS — jedna linijka na telefonie): bez „from fights”
+	local skad = if krotki then "" else " from fights"
+	local lup = if type(m.lup) == "table" then m.lup else {}
+	local z = if type(lup.zloto) == "number" then lup.zloto else 0
+	local x = if type(lup.doswiadczenie) == "number" then lup.doswiadczenie else 0
+	if z > 0 and z == x then
+		table.insert(czesci, "+" .. procent(z) .. "% fish & XP" .. skad)
+	else
+		if z > 0 then
+			table.insert(czesci, "+" .. procent(z) .. "% fish" .. skad)
+		end
+		if x > 0 then
+			table.insert(czesci, "+" .. procent(x) .. "% XP" .. skad)
+		end
+	end
+	return table.concat(czesci, ", ")
+end
+
 -- D-292: „!” na przycisku petów — Rybek starcza na najtańsze możliwe łączenie
 local function ustawWykrzyknik(gracz: Player)
 	local c = najtansza[gracz]
@@ -162,7 +203,8 @@ local function stan(gracz: Player, tekst: string?): any
 		local rybkiS = if n > 0 then r.rybki_s * L.mnoznikGwiazdek(D, n) else r.rybki_s
 		local pol = if zGw then L.polaczenie(D, st.kopie, gw, r.pet) else nil
 		table.insert(pety, { pet = r.pet, nazwa = r.nazwa, rzadkosc = p and p.rzadkosc or "", rzadkoscNazwa = r.rzadkosc,
-			kolor = r.kolor, kopie = r.kopie, skill = r.skill, krotko = r.krotko,
+			-- Karol 18.12 (zadanie: opisy petów): skill (karta) i krotko (pas TEAM BONUS) = same liczby premii, bez żywiołów
+			kolor = r.kolor, kopie = r.kopie, skill = opisPremii(p), krotko = opisPremii(p, true),
 			rybki_s = rybkiS, rybki = if n > 0 then L.rybkiTekst(rybkiS) else r.rybki, wZagrodzie = r.w_zagrodzie == true,
 			sprzedaz = r.sprzedaz, gwiazdki = n,
 			-- D-292: cena łączenia, czy gracza stać i Rybki na sekundę po połączeniu (następna gwiazdka)

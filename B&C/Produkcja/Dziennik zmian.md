@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 21:40 · Claude Code u Karola (poprawki z testu z testerami)
+- Zgłoszenia Karola z testu (wieczór 18.12, zrzuty z gry i z telefonu testera). Zrobione i wgrane do Studio (do graczy z najbliższą publikacją):
+- **Poradnik — sakwa nie otwierała się** („Nie mogę ukończyć tutorialu, bo paczka nie chce się otworzyć”): od D-281 sakwa kosztuje cenę najwyższej odblokowanej krainy (z Bagnem 300 Rybek), a blokada poradnika przepuszczała tylko cenę sakwy leśnej (120) — x1 kończył się „Finish the tutorial first!”. Limit kroku = cena jednej sakwy tego gracza (ta sama reguła co serwer biżuterii). Nowego gracza (tylko Las) to nie dotyczyło; konta z postępem tak. `swiat/poradnik/zrodla/SerwerPoradnika.server.luau`.
+- **Slime w poradniku bardziej widoczny:** żółte wypełnienie w szczycie 55% (było 18%), obwódka prawie stale widoczna, pulsujące żółte światło przy slime'ie (tylko u gracza w poradniku). `swiat/poradnik/dane.py` (`obrys_*`), `KlientPoradnika.client.luau`, `DanePoradnika.luau`; testy poradnika 22/22.
+- **Pety — opisy:** okno pokazywało przy części petów samą nazwę żywiołu (Fire, Light, Venom, Crystal). Teraz wiersz BONUS i pas TEAM BONUS pokazują liczby, które działają w walce (np. „+50% STR, +5% fish & XP”), skróty statystyk jak na kartach przedmiotów (D-252); pet bez liczbowej premii ma „None yet”. Nazwy żywiołów i ich efekty (podpalenie, trucizna) ukryte z okna na prośbę Karola — w danych petów zostają. `src/server/OknoPetow.server.luau`, `src/client/OknoPetowClient.client.luau`.
+- **Pety — naklejka PEN zasłaniała gwiazdki:** PEN przeniesiony w lewy dolny róg kafelka (gwiazdki są u góry, licznik xN u góry z prawej); na telefonie karta peta ma wiersz BONUS w dwóch liniach.
+- **Triple Hatch wyłączony** („broken, do późniejszych etapów”): węzeł w drzewku petów ma znacznik „wkrótce” — widać go, nie da się kupić, a kupiony wcześniej nie dokłada trzeciego jajka (Double Hatch działa). `src/shared/SkillTreeData.luau`.
+- **Ekwipunek na telefonie — ucięte skróty statystyk** („CO”, „DE”, „LU”, „AR” u testera) i za duże cyfry: przyczyna — tester grał na telefonie **w pionie** (gra pozwalała: `StarterGui.ScreenOrientation = Sensor`), okno było o ok. 30% mniejsze niż w poziomie, a Roblox nie rysuje liter poniżej pewnego rozmiaru, więc napisy wychodziły większe niż pole. Zmiany: **orientacja tylko pozioma** (`LandscapeSensor`, ustawienie miejsca w Studio, nie w repo; obrót telefonu w obie strony działa), w karcie statystyki mniejsza ikona, szersze pole skrótu, cyfry 30 px projektu zamiast 34. `src/client/EquipmentPanelClient.client.luau`.
+- Pomiar (Galaxy A06 poziomo): Equipment i Pets — napisy < 11 px 0, przyciski < 32 px 0, ucięte 0.
+- Równolegle dwóch agentów: sklep Robux z prawdziwymi zakupami i AUTO PASS (auto-walka istnieje od D-287, blokuje ją tylko przepustka, której nie było w sklepie) oraz tarcza bliżej ciała — osobne wpisy.
+- Pytanie od Karola „czy przeskalowaliśmy statystyki ×10?” — nie: ×10 było w zakresie D-280, które Karol wstrzymał 15.12; odpowiedź na czacie.
+- Pliki: [[Zadania]].
+
 ## 2026-12-18 17:05 · Claude Code u Karola (wydanie 1700: pety i tablica questów na telefonie)
 - **Opublikowana wersja 1700 (17:00)**: pety i tablica questów ułożone na telefon (commity bb9e8a11, 1565a9e4). Kontrola przed wydaniem i próby po nim zgodne. Kowal wstrzymany — stare okno nie otwiera się w grze od 3.12, decyzja w [[Pytania otwarte]] 251. Z okien na telefon zostały okienka nad oknami (karta klejnotu, szanse zaklęć, bęben i karta wyniku kuźni, potwierdzenie zakupu).
 - Pliki: [[Zadania]].

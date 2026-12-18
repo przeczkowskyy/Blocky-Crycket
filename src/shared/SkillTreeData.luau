@@ -136,7 +136,9 @@ local TABS = {
 				nodes = {
 					{ "Fast", 1, -1, "", "HexEggFast", "FAST HATCH", "EggSpeed", 1, 3, "-1 click to crack an egg" },
 					{ "Double", 1, 0, "", "HexEggDouble", "DOUBLE HATCH", "EggMulti", 1, 1, "Open 2 eggs with one buy" },
-					{ "Triple", 2, 0, "Double", "HexEggTriple", "TRIPLE HATCH", "EggMulti", 1, 1, "Open 3 eggs with one buy" },
+					-- Karol 18.12 (zgłoszenie z testu: „Triple Hatch broken, dodałbym to w optymalizacji do późniejszych etapów”):
+					-- węzeł „soon” — widać, nie da się kupić, a kupiony wcześniej nie dodaje trzeciego jajka (ST_EggMulti bez soon)
+					{ "Triple", 2, 0, "Double", "HexEggTriple", "TRIPLE HATCH", "EggMulti", 1, 1, "Open 3 eggs with one buy", true },
 					-- LUCKY EGGS i AUTO HATCH, PET SLOT i BIGGER PEN: schowane z okna (D-276 C) — dane zostają (HIDDEN niżej)
 					{ "Lucky", 2, -1, "Fast", "HexEggLucky", "LUCKY EGGS", "EggLuck", 2, 5, "Better egg odds", true },
 					{ "Auto", 2, -2, "Fast", "HexEggAuto", "AUTO HATCH", "EggAuto", 1, 1, "Keeps opening eggs for you", true },

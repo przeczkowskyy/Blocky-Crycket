@@ -222,18 +222,30 @@ local function rysujGore()
 			ile += 1
 		end
 	end
+	-- Karol 18.12 (zadanie: opisy petów, „Ukryj na razie ten Bonus »Fire«”): wiersze tylko dla założonych petów
+	-- z liczbową premią (serwer: krotko = liczby, bez żywiołów), od góry, z imieniem peta (komputer); żaden — jeden wiersz
+	-- z informacją, że premii brak
+	local zPremia = {}
+	for i = 1, 2 do
+		local p = wiersz(zal[i])
+		if p and p.krotko and p.krotko ~= "" then
+			table.insert(zPremia, p)
+		end
+	end
 	for i = 1, 2 do
 		local ramka = pas:WaitForChild("Bonus" .. i) :: Frame
-		local p = wiersz(zal[i])
-		ramka.Visible = p ~= nil
+		local p = zPremia[i]
+		ramka.Visible = p ~= nil or (i == 1 and ile > 0)
+		local obrys = ramka:FindFirstChildOfClass("UIStroke")
 		if p then
 			-- D-292 (16.12 wieczór): pet ze slotu 2 daje już swoją premię (serwer: modyfikator "pety2") — było „bonus coming soon”
-			local opis = waluta(if p.krotko and p.krotko ~= "" then p.krotko else (p.skill or ""))
-			napis(ramka, "Text").Text = if i == 1 then opis else p.nazwa .. ": " .. opis
-			local obrys = ramka:FindFirstChildOfClass("UIStroke")
+			-- na telefonie bez imienia (jedna linijka ≥ 11 px), kolor obwódki wiersza = kolor peta
+			napis(ramka, "Text").Text = if CandyOkno.telefon() then waluta(p.krotko) else p.nazwa .. ": " .. waluta(p.krotko)
 			if obrys then
 				obrys.Color = kolor(p)
 			end
+		elseif i == 1 and ile > 0 then
+			napis(ramka, "Text").Text = "No fight bonus yet"
 		end
 	end
 	-- Karol 17.12 (pytanie 246 a): na telefonie samo „0/2” przy łapce (pełny napis miał 7 px), napis EQUIPPED jest na pasie niżej
@@ -254,7 +266,9 @@ local function znaczekZagrody(kom: Instance): Frame
 	local f = Instance.new("Frame")
 	f.Name = "PenTag"
 	f.AnchorPoint = Vector2.new(0.5, 0.5)
-	f.Position = UDim2.fromOffset(49, 14) -- środek znaczka założenia (Mark: 29, -6, 40 × 40)
+	-- Karol 18.12 (zgłoszenie z testu: „Przez napis PEN nie widać ilości gwiazdek”): znaczek w lewym DOLNYM rogu kafelka
+	-- (gwiazdki są u góry na środku, licznik xN u góry z prawej); było (49, 14) — róg znaczka założenia
+	f.Position = UDim2.fromOffset(49, 86)
 	f.Size = UDim2.fromOffset(80, 34)
 	f.BackgroundColor3 = ZIELONY_PEN
 	f.ZIndex = 8
@@ -345,7 +359,7 @@ local function rysujPlecak()
 			dochod.Position, dochod.Size = UDim2.fromOffset(-4, 106), UDim2.fromOffset(185, 42)
 			ikona.Visible = false
 			local tag = znaczekZagrody(kom)
-			TelP:ustaw(tag, { Position = UDim2.fromOffset(62, 10), Size = UDim2.fromOffset(88, 46) })
+			TelP:ustaw(tag, { Position = UDim2.fromOffset(52, 80), Size = UDim2.fromOffset(88, 46) }) -- Karol 18.12: dół kafelka, nie na gwiazdkach
 			local tagL = tag:FindFirstChild("Text")
 			TelP:ustaw(tagL and tagL:FindFirstChildOfClass("UIPadding"), { PaddingTop = UDim.new(0, 0), PaddingBottom = UDim.new(0, 0) })
 			TelP:napis(tagL, OknoTelefon.PX, OknoTelefon.PX_MIN)
@@ -389,7 +403,9 @@ local function rysujKarte()
 	local rz = napis(karta, "Rarity")
 	rz.Text = string.upper(p.rzadkoscNazwa or "")
 	rz.TextColor3 = k
-	napis(karta:WaitForChild("Bonus"), "Text").Text = waluta(if p.krotko and p.krotko ~= "" then p.krotko else (p.skill or ""))
+	-- Karol 18.12 (zadanie: opisy petów): BONUS = liczby premii z serwera; pet bez premii liczbowej (dziś sam żywioł,
+	-- np. Fire) — wiersz mówi wprost, że premii jeszcze nie ma (Rybki z zagrody są w wierszu niżej)
+	napis(karta:WaitForChild("Bonus"), "Text").Text = if p.skill and p.skill ~= "" then waluta(p.skill) else "None yet"
 	local dochod = (string.gsub(p.rybki or "", "/s", " fish / s"))
 	napis(karta:WaitForChild("Pen"), "Text").Text = if p.wZagrodzie then dochod .. "  (in the pen now)" else dochod
 	local w = zalozonyW(p.pet)
@@ -881,10 +897,10 @@ local function ukladTelefonuNowy(tel: boolean)
 	local y = 246
 	for _, n in ipairs({ "Bonus", "Pen", "Owned" }) do
 		local f = karta:FindFirstChild(n)
-		local h = if n == "Bonus" then 86 else 122
+		local h = 122 -- Karol 18.12 (opisy petów): BONUS też w dwóch liniach (było 86 i jedna); dół karty 666 < 686 (MERGE)
 		TelP:ustaw(f, { Position = o(20, y), Size = o(412, h) })
 		TelP:napis(f and f:FindFirstChild("Label"), PX, MIN, { Position = o(14, 2), Size = o(330, 40) })
-		TelP:napis(f and f:FindFirstChild("Text"), PX, MIN, { Position = o(14, 40), Size = o(384, h - 44), TextWrapped = n ~= "Bonus" })
+		TelP:napis(f and f:FindFirstChild("Text"), PX, MIN, { Position = o(14, 40), Size = o(384, h - 44), TextWrapped = true })
 		y += h + 4
 	end
 	TelP:napis(karta:FindFirstChild("SellHint"), PX, MIN, { Position = o(20, y), Size = o(412, 42) })

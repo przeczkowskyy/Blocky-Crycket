@@ -331,7 +331,10 @@ USTAWIENIA = {
         "znacznik_ruch": 0.9, "napis_wys": 40, "znacznik_zasieg": 5000,
         # żółty „!” nad celem (jak nad królem bramy: LuckiestGuy, gruby atramentowy obrys, pulsuje) i migająca obwódka
         # celu walki (Highlight na widoku potwora; obrys_okres_s = pełne mrugnięcie)
-        "znak_px": 78, "znak_obrys_px": 4, "znak_tetno": 1.2, "obrys_okres_s": 0.9, "obrys_wypelnienie": 0.82,
+        "znak_px": 78, "znak_obrys_px": 4, "znak_tetno": 1.2, "obrys_okres_s": 0.9,
+        # Karol 18.12 („Slime w tutorialu do pokonania za mało się świeci i uwidacznia”): wypełnienie w szczycie 55% (było
+        # 18%: obrys_wypelnienie 0.82), obwódka najwyżej w 30% przezroczysta (było 85%), żółte światło przy slime'ie
+        "obrys_wypelnienie": 0.45, "obrys_linia": 0.3, "obrys_swiatlo": 3, "obrys_swiatlo_zasieg": 14,
     },
     "czasy": {"odswiez_s": 0.2, "nagroda_s": 3.2, "rada_s": 4.0, "pozegnanie_s": 4.2,
               "odstep_zdarzen_s": 0.5, "petla_serwera_s": 1.0},
