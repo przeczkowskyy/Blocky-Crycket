@@ -31,6 +31,7 @@ local okPodp, PodpM = pcall(function()
 	return require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu", 5)) :: any
 end)
 local Podp: any = if okPodp and type(PodpM) == "table" then PodpM else nil
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: Biżuteria na telefonie)
 -- skróty statystyk biżuterii → id statystyk podpowiedzi (Shared.IndeksPrzedmioty.statystyki)
 local STAT_ID: { [string]: string } = { STR = "Strength", CON = "Constitution", INT = "Intelligence", DEX = "Dexterity",
 	LUCK = "Luck", ARM = "pancerz", DMG = "bron" }
@@ -89,6 +90,7 @@ function M.zbuduj(ctx: any): any
 
 	local stan: any = nil
 	local filtr = "ALL"
+	local telUklad = false -- Karol 18.12 (zadanie: Biżuteria na telefonie): bieżący układ (ustawia uklad przy otwarciu okna)
 	-- nazwa krainy egzemplarza dla gracza (z serwera: stan.sakwa.krainy), np. „FOREST”
 	local function nazwaKrainy(id: string?): string
 		for _, k in ipairs(stan and stan.sakwa and stan.sakwa.krainy or {}) do
@@ -101,8 +103,9 @@ function M.zbuduj(ctx: any): any
 
 	------------------------------------------------------------ lewy panel: kolekcja
 	Rama.plytka(strona, KZ.Panel, { Position = P(196, 236), Size = rozm(454, 696), ZIndex = 3 }, 40, 0.7)
-	Rama.napis(strona, "COLLECTION", { AnchorPoint = SRODEK, Position = P(423, 272), Size = rozm(400, 46), ZIndex = 4 }, 40, 3.5)
+	local tytulKolekcji = Rama.napis(strona, "COLLECTION", { AnchorPoint = SRODEK, Position = P(423, 272), Size = rozm(400, 46), ZIndex = 4 }, 40, 3.5)
 	local filtry = {}
+	local filtryNapisy = {} -- Karol 18.12 (zadanie: Biżuteria na telefonie)
 	-- 14.12.2026 (Paweł, playtest #18): filtry wyśrodkowane nad kolekcją (środek panelu x 423; dawniej od 240 — ALL
 	-- wystawało poza panel), pod nimi „studnia” kolekcji z wyraźną krawędzią — kafelki przewijają się w niej, a nie pod filtrami
 	for i, f in ipairs({ "ALL", "Amulet", "Ring", "Trinket" }) do
@@ -112,7 +115,7 @@ function M.zbuduj(ctx: any): any
 		-- aktywny filtr żółty, reszta niebieska (_rysujKolekcje); 2 px wyżej, dalej od krawędzi studni
 		local Z = Kit.Questy.ZakladkaNiebieska
 		local b = Rama.plytka(strona, Z, { AnchorPoint = SRODEK, Position = P(267 + (i - 1) * 104, 320), Size = rozm(100, 40), ZIndex = 5 }, 58, 40 / Z[3])
-		Rama.napis(b, napis, { Name = "Napis", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.56),
+		filtryNapisy[f] = Rama.napis(b, napis, { Name = "Napis", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.56),
 			ZIndex = 6 }, 20, 2)
 		local klik = new("TextButton", { Text = "", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 7 }, b)
 		Rama.sprezyna(klik)
@@ -131,7 +134,7 @@ function M.zbuduj(ctx: any): any
 	local lista = new("ScrollingFrame", { Name = "Kolekcja", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(208, 356),
 		Size = rozm(436, 502), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 		VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar, ScrollBarImageColor3 = NIEB, ZIndex = 5 }, strona)
-	new("UIGridLayout", { CellSize = rozm(96, 96), CellPadding = rozm(11, 11), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+	local siatkaKolekcji = new("UIGridLayout", { CellSize = rozm(96, 96), CellPadding = rozm(11, 11), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, lista)
 	local stopka = Rama.plytka(strona, KZ.Info, { Position = P(226, 874), Size = rozm(394, 46), ZIndex = 4 }, nil, 46 / KZ.Info[3])
 	local stopkaLbl = Rama.tresc(stopka, "", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -40, 0, 26),
@@ -153,9 +156,16 @@ function M.zbuduj(ctx: any): any
 	-- poświata i sakwa unosząca się nad kręgiem
 	local poswiata = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.KuzniaPoswiata or "", ImageColor3 = Color3.fromRGB(255, 220, 140),
 		ImageTransparency = 0.5, AnchorPoint = SRODEK, Position = P(1004, 480), Size = rozm(330, 330), ZIndex = 4 }, strona)
-	TS:Create(poswiata, TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { ImageTransparency = 0.2, Size = rozm(370, 370) }):Play()
+	-- Karol 18.12 (zadanie: Biżuteria na telefonie): animacje poświaty, unoszenia i FREE w zmiennych — układ telefonu
+	-- ma inne położenia i rozmiary, więc przy zmianie układu animacje startują od nowa (funkcja uklad niżej)
+	local INFO_POSW = TweenInfo.new(1.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+	local INFO_UNIES = TweenInfo.new(1.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+	local INFO_FREE = TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+	local tPoswiata = TS:Create(poswiata, INFO_POSW, { ImageTransparency = 0.2, Size = rozm(370, 370) })
+	tPoswiata:Play()
 	local unies = new("Frame", { BackgroundTransparency = 1, AnchorPoint = SRODEK, Position = P(1004, 474), Size = rozm(270, 270), ZIndex = 5 }, strona)
-	TS:Create(unies, TweenInfo.new(1.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = P(1004, 458) }):Play()
+	local tUnies = TS:Create(unies, INFO_UNIES, { Position = P(1004, 458) })
+	tUnies:Play()
 	local sakwa = new("ImageLabel", { Name = "Sakwa", BackgroundTransparency = 1, Image = "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 5 }, unies)
 	local sakwaSkala = new("UIScale", {}, sakwa)
@@ -165,11 +175,12 @@ function M.zbuduj(ctx: any): any
 	local podpisSakwy = Rama.tresc(strona, "1 pouch = 1 jewel", { AnchorPoint = SRODEK, Position = P(1004, 680), Size = rozm(560, 26),
 		TextColor3 = Color3.fromRGB(225, 210, 255), ZIndex = 6 }, 22)
 	local guzikiIle = {}
+	local naklejkaX10: ImageLabel?, naklejkaNapis: TextLabel? = nil, nil -- Karol 18.12 (zadanie: Biżuteria na telefonie)
 	for i, ile in ipairs({ 1, 2, 5, 10 }) do
 		local b = L.zielonyGuzik(strona, "x" .. ile, { Name = "X" .. ile, AnchorPoint = SRODEK, Position = P(758 + (i - 1) * 164, 772), Size = rozm(150, 104), ZIndex = 6 }, 44)
 		local nap = b:FindFirstChild("Napis") :: TextLabel
 		nap.Position, nap.Size = UDim2.fromScale(0.5, 0.31), UDim2.fromScale(0.7, 0.42)
-		new("ImageLabel", { BackgroundTransparency = 1, Image = RYBKA, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = UDim2.fromScale(0.24, 0.7),
+		new("ImageLabel", { Name = "Rybka", BackgroundTransparency = 1, Image = RYBKA, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = UDim2.fromScale(0.24, 0.7),
 			Size = UDim2.fromScale(0.26, 0.34), ZIndex = 8 }, b)
 		Rama.napis(b, "", { Name = "Cena", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.38, 0.7), Size = UDim2.fromScale(0.56, 0.32),
 			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 8 }, 28, 2.5)
@@ -178,7 +189,8 @@ function M.zbuduj(ctx: any): any
 			local zn = new("ImageLabel", { BackgroundTransparency = 1, Image = N[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 				-- 14.12 (#18.1): naklejka wewnątrz fioletowego panelu, nad prawą częścią guzika (dawniej wystawała poza panel)
 				Position = UDim2.new(0.72, 0, 0, -22), Size = rozm(92, 60), Rotation = 8, ZIndex = 9 }, b)
-			Rama.napis(zn, "EPIC+", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.74, 0.5), Rotation = 6,
+			naklejkaX10 = zn
+			naklejkaNapis = Rama.napis(zn, "EPIC+", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.74, 0.5), Rotation = 6,
 				TextColor3 = Color3.fromRGB(240, 200, 255), ZIndex = 10 }, 24, 2.5)
 			TS:Create(zn, TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Rotation = -2 }):Play()
 		end
@@ -189,7 +201,8 @@ function M.zbuduj(ctx: any): any
 	end
 	local guzikFree = L.zielonyGuzik(strona, "OPEN FREE", { Name = "Darmowa", AnchorPoint = SRODEK, Position = P(1004, 878), Size = rozm(420, 72), ZIndex = 6 }, 38)
 	-- darmowa sakwa „woła” gracza: przycisk lekko pulsuje
-	TS:Create(guzikFree, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Size = rozm(444, 76) }):Play()
+	local tFree = TS:Create(guzikFree, INFO_FREE, { Size = rozm(444, 76) })
+	tFree:Play()
 	guzikFree.Activated:Connect(function()
 		M._otworz(1, true)
 	end)
@@ -197,19 +210,20 @@ function M.zbuduj(ctx: any): any
 		TextColor3 = Color3.fromRGB(225, 210, 255), ZIndex = 6 }, 24)
 
 	------------------------------------------------------------ prawa strona: szanse i zasady
-	local function karta(y0: number, y1: number, naglowek: string)
+	local function karta(y0: number, y1: number, naglowek: string): GuiObject
 		L.bialaKarta(strona, { Position = P(1364, y0), Size = rozm(350, y1 - y0), ZIndex = 4 })
-		L.pigulkaNaglowka(strona, naglowek, { AnchorPoint = SRODEK, Position = P(1539, y0 - 6), Size = rozm(230, 46), ZIndex = 6 }, 24)
+		return L.pigulkaNaglowka(strona, naglowek, { AnchorPoint = SRODEK, Position = P(1539, y0 - 6), Size = rozm(230, 46), ZIndex = 6 }, 24)
 	end
-	karta(262, 560, "CHANCES")
+	local naglowkiKart = { karta(262, 560, "CHANCES") } -- Karol 18.12 (zadanie: Biżuteria na telefonie): dla układu telefonu
 	local wierszeSzans = {}
+	local pigulkiSzans = {}
 	for i, r in ipairs(RZ) do
 		local y = 316 + (i - 1) * 50
-		L.pigulkaKolor(strona, string.upper(r), kolorRz(r), { AnchorPoint = SRODEK, Position = P(1474, y), Size = rozm(170, 38), ZIndex = 5 }, 18)
+		pigulkiSzans[r] = L.pigulkaKolor(strona, string.upper(r), kolorRz(r), { AnchorPoint = SRODEK, Position = P(1474, y), Size = rozm(170, 38), ZIndex = 5 }, 18)
 		wierszeSzans[r] = Rama.napis(strona, "", { AnchorPoint = Vector2.new(1, 0.5), Position = P(1690, y), Size = rozm(120, 36),
 			TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = GRANAT, ZIndex = 5 }, 30, 0)
 	end
-	karta(602, 920, "RULES")
+	table.insert(naglowkiKart, karta(602, 920, "RULES"))
 	local zasady = {
 		{ "x10: pay 9, 1 EPIC+ guaranteed", Color3.fromRGB(150, 80, 220) },
 		{ "Same jewel = merge +1 (max +5)", GRANAT },
@@ -218,8 +232,9 @@ function M.zbuduj(ctx: any): any
 	}
 	-- 14.12.2026 (#18.1: „napisy w RULES ściśnięte i różnej wielkości”): jedna stała wielkość (bez TextScaled), wiersze
 	-- rozłożone na całą kartę; Rybki gracza zniknęły z karty — są w liczniku przed X (uwaga #37)
+	local zasadyLbl = {}
 	for i, z in ipairs(zasady) do
-		Rama.tresc(strona, z[1], { AnchorPoint = SRODEK, Position = P(1539, 670 + (i - 1) * 70), Size = rozm(330, 66), TextWrapped = true,
+		zasadyLbl[i] = Rama.tresc(strona, z[1], { AnchorPoint = SRODEK, Position = P(1539, 670 + (i - 1) * 70), Size = rozm(330, 66), TextWrapped = true,
 			TextScaled = false, TextSize = 24, TextColor3 = z[2], ZIndex = 5 }, 24)
 	end
 	local rybkiLbl = Rama.napis(strona, "", { Visible = false }, 38, 3)
@@ -272,11 +287,18 @@ function M.zbuduj(ctx: any): any
 			local egz = egzemplarzeSztuki(s.id)
 			local b = new("TextButton", { Name = s.id, Text = "", AutoButtonColor = false, BackgroundTransparency = 1, LayoutOrder = idx, ZIndex = 5 }, lista)
 			local f = L.ramkaPrzedmiotu(b, s.rzadkosc, Color3.new(), Ikony.Przedmioty[s.id], { Size = UDim2.fromScale(1, 1), ZIndex = 5 })
+			-- Karol 18.12 (zadanie: Biżuteria na telefonie): na telefonie napisy kafla stałym rozmiarem (≥ 11 px ekranu)
+			local function naTel(l: TextLabel, px: number, w: number, h: number)
+				if telUklad then
+					l.TextScaled, l.TextSize, l.Size = false, px, rozm(w, h)
+				end
+			end
 			if not s.odkryty then
 				local ik = f:FindFirstChild("Ikona") :: ImageLabel
 				ik.ImageColor3 = Color3.fromRGB(40, 46, 70)
 				ik.ImageTransparency = 0.25
-				Rama.napis(f, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.5, 0.5), ZIndex = 8 }, 44, 3)
+				naTel(Rama.napis(f, "?", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.5, 0.5), ZIndex = 8 }, 44, 3),
+					52, 60, 60)
 			end
 			local naj = egz[1]
 			local maxPlus = 0
@@ -286,12 +308,12 @@ function M.zbuduj(ctx: any): any
 				zal = zal or e.zalozony
 			end
 			if maxPlus > 0 then
-				Rama.napis(f, "+" .. maxPlus, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 2), Size = UDim2.fromScale(0.5, 0.3),
-					TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(120, 255, 140), ZIndex = 9 }, 26, 2.5)
+				naTel(Rama.napis(f, "+" .. maxPlus, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 2), Size = UDim2.fromScale(0.5, 0.3),
+					TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(120, 255, 140), ZIndex = 9 }, 26, 2.5), 38, 70, 42)
 			end
 			if #egz > 1 then
-				Rama.napis(f, "x" .. #egz, { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 6, 1, -2), Size = UDim2.fromScale(0.4, 0.28),
-					TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 9 }, 22, 2)
+				naTel(Rama.napis(f, "x" .. #egz, { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 6, 1, -2), Size = UDim2.fromScale(0.4, 0.28),
+					TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 9 }, 22, 2), 36, 64, 40)
 			end
 			if zal then
 				new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Ikona.Ptaszek, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(1, 1),
@@ -692,8 +714,93 @@ function M.zbuduj(ctx: any): any
 		end)
 	end
 
+	------------------------------------------------------------ Karol 18.12 (zadanie: Biżuteria na telefonie): układ na telefon
+	-- Okno maleje na telefonie ok. 0,32 (Galaxy A06), więc napisy mają tu ≥ 36 px projektu (≥ 11 px ekranu), a przyciski
+	-- ≥ 104 px (≥ 32 px ekranu). Lewy panel bez tytułu COLLECTION (tytuł okna mówi JEWELRY): filtry jako cztery duże
+	-- pigułki 2 × 2, kafle kolekcji 124 px po trzy w rzędzie. Środek: pula i warunek następnej krainy w dwóch liniach,
+	-- mniejsza sakwa, wyższe guziki x1–x10 z większą ceną, wyższy FREE. Prawa strona: większe pigułki szans, w RULES trzy
+	-- zasady w dwóch liniach (czwarta, o nowych krainach, mówi to samo co warunek nad sakwą). Na komputerze bez zmian:
+	-- T zapamiętuje pierwotne wartości i przywraca je, gdy ekran wróci do komputerowego.
+	local T = OknoTelefon.nowy()
+	local PX, MIN = OknoTelefon.PX, OknoTelefon.PX_MIN
+	local KOLEJ_FILTROW = { "ALL", "Amulet", "Ring", "Trinket" }
+	local function animacje(tel: boolean)
+		tPoswiata:Cancel()
+		tUnies:Cancel()
+		tFree:Cancel()
+		tPoswiata = TS:Create(poswiata, INFO_POSW, { ImageTransparency = 0.2, Size = if tel then rozm(260, 260) else rozm(370, 370) })
+		tUnies = TS:Create(unies, INFO_UNIES, { Position = if tel then P(1004, 500) else P(1004, 458) })
+		tFree = TS:Create(guzikFree, INFO_FREE, { Size = if tel then rozm(446, 104) else rozm(444, 76) })
+		tPoswiata:Play()
+		tUnies:Play()
+		tFree:Play()
+	end
+	local function uklad(tel: boolean)
+		if tel == telUklad then
+			return
+		end
+		telUklad = tel
+		T:przywroc()
+		if tel then
+			T.aktywny = true
+			-- lewy panel: filtry 2 × 2 (206 × 104), studnia i kafle niżej, stopka szersza
+			T:ustaw(tytulKolekcji, { Visible = false })
+			for i, f in ipairs(KOLEJ_FILTROW) do
+				local c, w = (i - 1) % 2, (i - 1) // 2
+				T:ustaw(filtry[f], { Position = P(311 + c * 218, 299 + w * 114), Size = rozm(206, 104),
+					SliceScale = 104 / Kit.Questy.ZakladkaNiebieska[3] })
+				T:napis(filtryNapisy[f], 40, MIN, { Position = UDim2.fromScale(0.5, 0.48), Size = rozm(186, 60) })
+			end
+			T:ustaw(studnia, { Position = P(206, 472), Size = rozm(440, 390) })
+			T:ustaw(lista, { Position = P(208, 476), Size = rozm(436, 382), ScrollBarThickness = 14 })
+			T:ustaw(siatkaKolekcji, { CellSize = rozm(124, 124), CellPadding = rozm(10, 10) })
+			T:ustaw(stopka, { Position = P(216, 872), Size = rozm(414, 52), SliceScale = 52 / KZ.Info[3] })
+			T:napis(stopkaLbl, PX, MIN, { Size = rozm(384, 46) })
+			-- środek: pula i warunek, sakwa, nazwa, guziki otwarcia, FREE
+			T:napis(pulaLbl, PX, MIN, { Position = P(1004, 280), Size = rozm(620, 84), TextWrapped = true })
+			T:napis(warunekLbl, PX, MIN, { Position = P(1004, 364), Size = rozm(620, 84), TextWrapped = true })
+			T:ustaw(poswiata, { Position = P(1004, 510), Size = rozm(230, 230) })
+			T:ustaw(unies, { Position = P(1004, 510), Size = rozm(180, 180) })
+			T:napis(nazwaSakwy, 46, 40, { Position = P(1004, 630), Size = rozm(620, 52) })
+			T:napis(podpisSakwy, PX, MIN, { Position = P(1004, 672), Size = rozm(600, 42) })
+			for i, ile in ipairs({ 1, 2, 5, 10 }) do
+				local b = guzikiIle[ile]
+				T:ustaw(b, { Position = P(761 + (i - 1) * 162, 754), Size = rozm(158, 110) })
+				T:napis(b:FindFirstChild("Napis"), 42, MIN, { Position = UDim2.fromScale(0.5, 0.3), Size = rozm(140, 50) })
+				T:ustaw(b:FindFirstChild("Rybka"), { Position = UDim2.fromScale(0.17, 0.71), Size = rozm(38, 38) })
+				T:napis(b:FindFirstChild("Cena"), PX, MIN, { Position = UDim2.fromScale(0.3, 0.71), Size = rozm(104, 46) })
+			end
+			T:ustaw(naklejkaX10, { Position = UDim2.new(0.6, 0, 0, -24), Size = rozm(140, 88) })
+			T:napis(naklejkaNapis, PX, MIN, { Size = rozm(112, 48) })
+			T:ustaw(guzikFree, { Position = P(1004, 882), Size = rozm(430, 98) })
+			T:napis(guzikFree:FindFirstChild("Napis"), 42, MIN, { Size = rozm(380, 60) })
+			T:napis(wskazowka, PX, MIN, { Position = P(1004, 882), Size = rozm(620, 46) })
+			-- prawa strona: nagłówki kart, pigułki szans i liczby, trzy zasady
+			for _, n in ipairs(naglowkiKart) do
+				T:ustaw(n, { Size = rozm(260, 58) })
+				T:napis(n:FindFirstChildOfClass("TextLabel"), PX, MIN, { Size = rozm(236, 50) })
+			end
+			for i, r in ipairs(RZ) do
+				local y = 308 + (i - 1) * 50
+				T:ustaw(pigulkiSzans[r], { Position = P(1491, y), Size = rozm(230, 46) })
+				T:napis(pigulkiSzans[r]:FindFirstChild("Napis"), PX, MIN, { Size = rozm(216, 44) })
+				T:napis(wierszeSzans[r], PX, MIN, { Position = P(1706, y), Size = rozm(100, 46) })
+			end
+			for i, l in ipairs(zasadyLbl) do
+				if i <= 3 then
+					T:napis(l, PX, MIN, { Position = P(1539, 658 + (i - 1) * 90), Size = rozm(330, 88) })
+				else
+					T:ustaw(l, { Visible = false })
+				end
+			end
+		end
+		animacje(tel)
+		M._rysujKolekcje() -- kafle z napisami w rozmiarze układu
+	end
+
 	return {
 		strona = strona,
+		uklad = uklad, -- Karol 18.12 (zadanie: Biżuteria na telefonie): uklad(telefon) przy otwarciu okna
 		-- Karol 16.12 (D-292, „po przejściu z zakładki na zakładkę miga”): najpierw dane z serwera i rysunek, potem widok —
 		-- wcześniej strona pokazywała się pusta/stara, a po chwili przerysowywała
 		pokaz = function()

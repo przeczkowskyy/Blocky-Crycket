@@ -147,6 +147,10 @@ function M.zbuduj(ctx: any): any
 			strona.Visible = false
 		end,
 		odswiez = Ulepszanie.odswiez,
+		-- Karol 18.12 (zadanie: Biżuteria na telefonie): układ telefonu strony (OknoUlepszania.uklad), woła okno maga przy otwarciu
+		uklad = function(tel: boolean)
+			Ulepszanie.uklad(tel)
+		end,
 	}
 end
 

@@ -97,7 +97,7 @@ Rama.napis(panel, "YOUR WEAPONS", { AnchorPoint = SRODEK, Position = P(423, 272)
 local lista = new("ScrollingFrame", { Name = "Przedmioty", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(208, 312),
 	Size = rozm(436, 548), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, panel)
-new("UIGridLayout", { CellSize = rozm(96, 96), CellPadding = rozm(11, 11), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+local siatkaBroni = new("UIGridLayout", { CellSize = rozm(96, 96), CellPadding = rozm(11, 11), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
 new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, lista)
 -- miętowa pigułka podpowiedzi z arkusza (KuzInfo)
 local stopka = Rama.plytka(panel, KZ.Info, { Position = P(226, 874), Size = rozm(394, 46), ZIndex = 4 }, nil, 46 / KZ.Info[3])
@@ -154,14 +154,14 @@ player:GetAttributeChangedSignal("Gold"):Connect(function()
 end)
 
 ------------------------------------------------------------ prawa strona: obecne zaklęcie, szanse, ODDS, SPELLS
-local function karta(y0: number, y1: number, naglowek: string): GuiObject
+local function karta(y0: number, y1: number, naglowek: string): (GuiObject, GuiObject)
 	local k = L.bialaKarta(panel, { Position = P(1364, y0), Size = rozm(350, y1 - y0), ZIndex = 4 })
-	L.pigulkaNaglowka(panel, naglowek, { AnchorPoint = SRODEK, Position = P(1539, y0 - 6), Size = rozm(250, 46), ZIndex = 6 }, 24)
-	return k
+	local n = L.pigulkaNaglowka(panel, naglowek, { AnchorPoint = SRODEK, Position = P(1539, y0 - 6), Size = rozm(250, 46), ZIndex = 6 }, 24)
+	return k, n
 end
 -- treść kart ciaśniej niż na makiecie: ostatnia linia nie może wchodzić na ramkę karty (glitch z podglądu 9.12)
-karta(262, 588, "CURRENT SPELL")
-karta(630, 800, "SPELL CHANCES")
+local kartaZaklecia, naglowekZaklecia = karta(262, 588, "CURRENT SPELL") -- Karol 18.12 (zadanie: Enchanter na telefonie): referencje
+local kartaSzans, naglowekSzans = karta(630, 800, "SPELL CHANCES")
 local zakIkona = new("Frame", { BackgroundTransparency = 1, AnchorPoint = SRODEK, Position = P(1539, 350), Size = rozm(108, 108), ZIndex = 5 }, panel)
 local zakNazwa = Rama.napis(panel, "", { AnchorPoint = SRODEK, Position = P(1539, 436), Size = rozm(300, 44), ZIndex = 5 }, 40, 3.5)
 local zakRzadkosc = L.pigulkaKolor(panel, "", Color3.new(1, 1, 1), { AnchorPoint = SRODEK, Position = P(1539, 476), Size = rozm(220, 30), ZIndex = 5 }, 18)
@@ -169,19 +169,21 @@ local zakOpis = Rama.tresc(panel, "", { AnchorPoint = SRODEK, Position = P(1539,
 local zakPodpis = Rama.tresc(panel, "A new spell replaces it", { AnchorPoint = SRODEK, Position = P(1539, 540), Size = rozm(280, 20), TextColor3 = NIEB,
 	ZIndex = 5 }, 18)
 local i = 0
+local pigulkiSzans: { GuiObject } = {} -- Karol 18.12 (zadanie: Enchanter na telefonie)
 for _, rz in ipairs(Dane.Rzadkosci) do
 	local udzial = Dane.SzanseRzadkosciZaklec[rz.id]
 	if udzial then
 		local x, y = 1458 + (i % 2) * 162, 684 + (i // 2) * 58
-		L.pigulkaKolor(panel, string.format("%s %d%%", SKROT_RZ[rz.id] or string.upper(rz.id), math.floor(udzial * 100 + 0.5)), rz.kolor,
-			{ AnchorPoint = SRODEK, Position = P(x, y), Size = rozm(148, 42), ZIndex = 5 }, 20)
+		table.insert(pigulkiSzans, L.pigulkaKolor(panel, string.format("%s %d%%", SKROT_RZ[rz.id] or string.upper(rz.id), math.floor(udzial * 100 + 0.5)), rz.kolor,
+			{ AnchorPoint = SRODEK, Position = P(x, y), Size = rozm(148, 42), ZIndex = 5 }, 20))
 		i += 1
 	end
 end
+local podpisyGuzikow: { [ImageButton]: TextLabel } = {} -- Karol 18.12 (zadanie: Enchanter na telefonie)
 local function okraglyGuzik(x: number, czesc: any, podpis: string): ImageButton
 	local b = new("ImageButton", { BackgroundTransparency = 1, Image = czesc[1], ScaleType = Enum.ScaleType.Fit, AutoButtonColor = false, AnchorPoint = SRODEK,
 		Position = P(x, 852), Size = rozm(88, 88), ZIndex = 5 }, panel)
-	Rama.napis(panel, podpis, { AnchorPoint = SRODEK, Position = P(x, 914), Size = rozm(140, 28), ZIndex = 5 }, 24, 2.5)
+	podpisyGuzikow[b] = Rama.napis(panel, podpis, { AnchorPoint = SRODEK, Position = P(x, 914), Size = rozm(140, 28), ZIndex = 5 }, 24, 2.5)
 	Rama.sprezyna(b)
 	return b
 end
@@ -234,6 +236,7 @@ local tabEnchant = zakladkaGuzik("ENCHANT", P(200, 133))
 local tabJewelry = zakladkaGuzik("JEWELRY", P(372, 133))
 local tabUpgrade = zakladkaGuzik("UPGRADE", P(544, 133))
 local naBizuterii = false -- strona JEWELRY albo UPGRADE (elementy enchantu schowane)
+local ukladTel = false -- Karol 18.12 (zadanie: Biżuteria na telefonie): okno w układzie telefonu (ukladTelefonu niżej)
 local tytulLbl = panel:FindFirstChild("Title") :: TextLabel?
 local TYTUL = { enchant = "ENCHANTER", bizuteria = "JEWELRY", ulepszanie = "UPGRADE" }
 local zmiana = 0
@@ -275,6 +278,9 @@ local function ustawStrone(strona: any)
 	for _, c in ipairs(stronaEnchant) do
 		c.Visible = strona == "enchant"
 	end
+	if ukladTel then
+		zakPodpis.Visible = false -- Karol 18.12 (zadanie: Enchanter na telefonie): dopisek tylko na komputerze
+	end
 end
 local function naZakladke(strona: string)
 	if not zajete and naStronie ~= strona then
@@ -291,6 +297,74 @@ end)
 tabUpgrade.Activated:Connect(function()
 	naZakladke("ulepszanie")
 end)
+
+-- Karol 18.12 (zadanie: Biżuteria na telefonie): rama okna na telefonie (wzór: pilot SKILLS) — zakładki ENCHANT /
+-- JEWELRY / UPGRADE jako wysokie pigułki 176 × 106 px projektu (napis ok. 12 px ekranu), X 112 px, większy licznik
+-- Rybek z większym polem „+”, większy toast; strony JEWELRY i UPGRADE mają własny układ (uklad(telefon)).
+-- Układ wybiera się przy otwarciu okna; na komputerze bez zmian (OknoTelefon przywraca pierwotne wartości).
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any
+local TelRama = OknoTelefon.nowy()
+local function ukladTelefonu()
+	local tel = OknoTelefon.telefon()
+	if tel == ukladTel then
+		return
+	end
+	ukladTel = tel
+	TelRama:przywroc()
+	if tel then
+		TelRama.aktywny = true
+		for i, b in ipairs({ tabEnchant, tabJewelry, tabUpgrade }) do
+			TelRama:ustaw(b, { Position = P(188 + (i - 1) * 178, 141), Size = rozm(176, 106), ScaleType = Enum.ScaleType.Slice,
+				SliceCenter = Rect.new(59, 59, 346, 61), SliceScale = 106 / 120 })
+			TelRama:napis(b:FindFirstChildOfClass("TextLabel"), 38, OknoTelefon.PX_MIN, { Position = UDim2.fromScale(0.5, 0.48),
+				Size = rozm(170, 58) })
+		end
+		TelRama:ustaw(r.zamknijPrzycisk, { Size = rozm(112, 112) })
+		local rybki = panel:FindFirstChild("Rybki")
+		if rybki then
+			TelRama:ustaw(rybki, { Position = P(1512, 133), Size = rozm(330, 97) })
+			TelRama:napis(rybki:FindFirstChild("Liczba"), 44, OknoTelefon.PX_MIN, { Size = rozm(160, 62) })
+			TelRama:ustaw(rybki:FindFirstChild("Plus"), { Size = rozm(104, 110) })
+		end
+		TelRama:napis(toast, 40, OknoTelefon.PX_MIN, { Size = rozm(1200, 52) })
+		-- Karol 18.12 (zadanie: Enchanter na telefonie): strona ENCHANT — kafle broni 124 px po trzy, wyższy ENCHANT
+		-- (≥ 32 px ekranu), karta CURRENT SPELL z ikoną, nazwą, rzadkością i opisem w dwóch liniach (bez dopisku „A new
+		-- spell replaces it” — mówi to księga SPELLS), szanse rzadkości w jednej kolumnie, ODDS i SPELLS po 104 px
+		local PX, MIN = OknoTelefon.PX, OknoTelefon.PX_MIN
+		TelRama:ustaw(lista, { ScrollBarThickness = 14 })
+		TelRama:ustaw(siatkaBroni, { CellSize = rozm(124, 124), CellPadding = rozm(10, 10) })
+		TelRama:ustaw(stopka, { Position = P(208, 872), Size = rozm(430, 52), SliceScale = 52 / KZ.Info[3] })
+		TelRama:napis(stopkaLbl, PX, MIN, { Size = rozm(404, 46) })
+		TelRama:napis(slotHint, 40, MIN, { Size = rozm(560, 52) })
+		TelRama:napis(nazwaLbl, 48, MIN, { Size = rozm(630, 60) })
+		TelRama:ustaw(guzik, { Size = rozm(580, 104) })
+		TelRama:napis(guzikLbl, 54, 40)
+		TelRama:napis(guzikCena, 44, MIN)
+		TelRama:ustaw(kartaZaklecia, { Size = rozm(350, 286) })
+		TelRama:ustaw(kartaSzans, { Position = P(1364, 584), Size = rozm(350, 214) })
+		TelRama:ustaw(naglowekSzans, { Position = P(1539, 578) })
+		for _, n in ipairs({ naglowekZaklecia, naglowekSzans }) do
+			TelRama:ustaw(n, { Size = rozm(334, 58) })
+			TelRama:napis(n:FindFirstChildOfClass("TextLabel"), PX, MIN, { Size = rozm(312, 50) })
+		end
+		TelRama:ustaw(zakIkona, { Position = P(1539, 318), Size = rozm(84, 84) })
+		TelRama:napis(zakNazwa, 40, MIN, { Position = P(1539, 382), Size = rozm(330, 46) })
+		TelRama:ustaw(zakRzadkosc, { Position = P(1539, 428), Size = rozm(300, 44) })
+		TelRama:napis(zakRzadkosc:FindFirstChild("Napis"), 36, MIN, { Size = rozm(280, 42) })
+		TelRama:napis(zakOpis, PX, MIN, { Position = P(1539, 497), Size = rozm(330, 86), TextWrapped = true })
+		for k, p in ipairs(pigulkiSzans) do
+			TelRama:ustaw(p, { Position = P(1539, 632 + (k - 1) * 46), Size = rozm(300, 44) })
+			TelRama:napis(p:FindFirstChild("Napis"), 36, MIN, { Size = rozm(280, 42) })
+		end
+		for k, b in ipairs({ pytajnik, ksiega }) do
+			local x = 1452 + (k - 1) * 174
+			TelRama:ustaw(b, { Position = P(x, 852), Size = rozm(104, 104) })
+			TelRama:napis(podpisyGuzikow[b], PX, MIN, { Position = P(x, 922), Size = rozm(170, 40) })
+		end
+	end
+	bizu.uklad(tel)
+	ulepszanieBiz.uklad(tel)
+end
 -- zakładki widać tylko, gdy serwer biżuterii działa (ReplicatedStorage/Bizuteria)
 task.spawn(function()
 	if RS:WaitForChild("Bizuteria", 60) then
@@ -380,7 +454,9 @@ local function rysuj()
 	for k = bronie + 1, math.max(12, bronie) do
 		new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit, LayoutOrder = 100000 + k, ZIndex = 5 }, lista)
 	end
-	stopkaLbl.Text = if bronie == 0 then "Forge a weapon first" else string.format("WEAPONS ONLY  -  %d owned", bronie)
+	stopkaLbl.Text = if bronie == 0 then "Forge a weapon first"
+		elseif ukladTel then string.format("WEAPONS: %d", bronie) -- Karol 18.12 (zadanie: Enchanter na telefonie): krócej
+		else string.format("WEAPONS ONLY  -  %d owned", bronie)
 
 	local p = wybrany and przedmioty[wybrany]
 	-- D-292 (bez migania): nowy kafel tylko po zmianie broni, rzadkości albo ikony; POP tylko przy innej broni
@@ -413,14 +489,15 @@ local function rysuj()
 	end
 	local z = p and p.zaklecie
 	zakRzadkosc.Visible = z ~= nil
-	zakPodpis.Visible = z ~= nil
+	zakPodpis.Visible = z ~= nil and not ukladTel -- Karol 18.12 (zadanie: Enchanter na telefonie): bez dopisku na telefonie
 	if z then
 		local rz = Dane.RzadkoscPoId[z.rzadkosc] or Dane.RzadkoscPoId.Common
 		local tier = Dane.Tiery[p.tierZaklecia or 1] or Dane.Tiery[1]
 		L.ramkaPrzedmiotu(zakIkona, rz.id, Color3.new(), Icons[z.ikona], { Size = UDim2.fromScale(1, 1), ZIndex = 5 })
 		zakNazwa.Text = z.nazwa .. " " .. tier.nazwa
 		zakRzadkosc.ImageColor3 = rz.kolor;
-		(zakRzadkosc:FindFirstChild("Napis") :: TextLabel).Text = rz.nazwa .. "  -  TIER " .. tier.nazwa
+		-- Karol 18.12 (zadanie: Enchanter na telefonie): na telefonie sama rzadkość (tier jest w nazwie nad pigułką)
+		(zakRzadkosc:FindFirstChild("Napis") :: TextLabel).Text = if ukladTel then rz.nazwa else rz.nazwa .. "  -  TIER " .. tier.nazwa
 		zakOpis.Text = Dane.opisZaklecia(z, p.tierZaklecia or 1)
 	else
 		new("ImageLabel", { BackgroundTransparency = 1, Image = KZ.Kafel[1], ScaleType = Enum.ScaleType.Fit, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, zakIkona)
@@ -692,6 +769,7 @@ local function open()
 		return
 	end
 	pokazOkno(true)
+	ukladTelefonu() -- Karol 18.12 (zadanie: Biżuteria na telefonie)
 	r.otworz()
 	rysuj()
 	if naStronie == "bizuteria" then
