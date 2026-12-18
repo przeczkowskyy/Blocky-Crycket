@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T21:52:05+01:00",
+ "aktualizacja": "2026-12-18T21:53:29+01:00",
  "prace": [
   {
    "id": "sklep-robux-real",
@@ -25,9 +25,10 @@
    "id": "tarcza-blizej",
    "tytul": "Tarcza bliżej ciała",
    "stan": "w_toku",
+   "etap": "Dobór chwytu (kontrola klatek, rasy)",
    "start": "2026-12-18T21:27:09+01:00",
-   "koniec_szacowany": "2026-12-18T22:57:09+01:00",
-   "aktualizacja": "2026-12-18T21:27:09+01:00",
+   "koniec_szacowany": "2026-12-18T23:30:00+01:00",
+   "aktualizacja": "2026-12-18T21:53:29+01:00",
    "obszary": [
     "swiat/postacie/tarcze_chwyt.py",
     "swiat/postacie/tarcze_gra.py",
