@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 23:15 · Claude Code u Karola (wydanie 1724: poprawki z testu, sklep Robux, tarcze)
+- **Opublikowana wersja 1724 (23:10)**: poprawki z testu (commit 77c87bff — sakwa w poradniku, slime, opisy petów, PEN, Triple Hatch, EQ na telefonie, orientacja tylko pozioma), sklep Robux z prawdziwymi zakupami i AUTO PASS (f64bc3c2), tarcze bliżej ciała (a1754460). Kontrola przed wydaniem i próby po nim zgodne.
+- Po publikacji **włączona sprzedaż trzech paczek Diamentów** (Developer Products 150 / 700 / 3000 za 49 / 199 / 799 R$; Open Cloud, wcześniej celowo wyłączone, żeby stary serwer nie przyjął zakupu bez obsługi). AUTO PASS (249 R$) i SKIP PASS (299 R$) w sprzedaży od utworzenia. Ceny robocze — do akceptacji w [[Pytania otwarte]] 236.
+- Zostaje dla Karola: obrazki przepustek i paczek w oknie zakupu Roblox (Creator Hub → Monetization; pliki HexAutoFight, HexSkipFight, ShopIconGemsS/M/L w `assets/processed`) — klucz nie ma uprawnień do tych zasobów.
+- Pliki: [[Zadania]].
+
 ## 2026-12-18 23:05 · Claude Code u Karola (tarcza bliżej ciała)
 - Karol (test z testerami, zrzut z walki): „Tarcza powinna leżeć bliżej do ciała”. Na zrzucie tarcza wisiała o szerokość łapy od przedramienia, pasy w powietrzu.
 - **Przyczyna — wszystkie 24 tarcze, nie tylko 4 dzisiejsze tarcze Rycerza:** w walce stałe przesunięcie tarczy od łapy z = +0,30 (3.12, żeby uniesiona łapa nie wkładała tarczy w głowę; Muszla Przypływu +0,40) — luka tarcza–łapa 0,33 st., do przedramienia 0,42 (Koło Ratunkowe). W świecie `KotRasySwiatClient` kładł środek uchwytu 0,28 grubości tarczy za przedramieniem — lico 0,24–0,35 od łapy.
