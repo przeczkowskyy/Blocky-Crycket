@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 03:50 · Claude Code u Karola (sesja nocna: publikacja — Pustynia dla graczy, wersja 1626)
+- **Opublikowane: wersja 1626** (znacznik „2026-12-18 03:43:10 wydanie, publikacja”; sprawdzenie wydania 26 pakietów, Studio zgodne przed i po). Wchodzi wszystko z nocy: Pustynia otwarta (D-302) z przelotem, teleportem i questami, kuźnia Pustyni (12 setów, 95 przedmiotów), biżuteria Pustyni, Index DESERT, portrety potworów, poprawka napisów okna Teleportu.
+- **Przeszkody:** (1) identyfikator okna Studio zmienił się po ponownym otwarciu miejsca przez agenta; (2) dwa okienka Studio „Modyfikacja pakietów wyłącza automatyczną aktualizację…” (pusta lista pakietów) blokowały wysunięcie Studio i Alt+P — zamknięte przyciskiem „OK” (zostawia stan sprawdzony próbami).
+- **Raport w panelu:** „Pustynia otwarta: wersja 1626” (r-20261218-034621-a8de), z listą auto-akceptów do cofnięcia.
+
 ## 2026-12-18 03:20 · Claude Code u Karola (sesja nocna: sześć zwykłych setów Pustyni, kuźnia Pustyni kompletna)
 - **Zwykłe sety Pustyni w grze i w kuźni:** Lv 31 — Rycerz Piaskownicy (Wojownik, łopata, tarcza Sito), Puszczacz Latawców (Zwiadowca, łuk), Plażowicz (Mag, parasol-kostur); Lv 33 — Kaktusowy Zabijaka (Wojownik, maczuga, tarcza Liść Opuncji; doniczka otwarta z przodu), Zbieracz Daktyli (Zwiadowca, łuk), Zaklinacz Węży (Mag, kostur). 38 modeli i 38 ikon wgranych (zatwierdzone). Ceny i liczby ×0,7 legendy (robocze), premie setów 8% / 5% na końcu klasy.
 - **Kuźnia Pustyni kompletna:** `zapasZPoprzedniej` Pustyni usunięty — każdy szczebel (zwykły, rzadki, epicki, legenda) bierze własne przedmioty Pustyni. `DaneKuzni.luau` 137 155 znaków, `DaneKuzniPrzypadki.luau` 184 104. Testy 23/23, próba Play 15/15 (wykucie i założenie całego zwykłego zestawu), 0 błędów.
