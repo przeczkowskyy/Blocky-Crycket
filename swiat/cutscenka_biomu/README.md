@@ -7,7 +7,7 @@
 > Wybory i pytania do ludzi: `PROJEKT.md`.
 
 ## Co robi
-Przy pierwszym wejściu gracza do biomu (las, Bagno, Dżungla) w danej sesji — przez chmury albo bramą pieszo —
+Przy pierwszym wejściu gracza do biomu (las, Bagno, Dżungla, Pustynia) w danej sesji — przez chmury albo bramą pieszo —
 gracz dostaje krótką cutscenkę; przy kolejnych wejściach jej nie ma. Widzi ją tylko ten gracz.
 
 1. **Oprawa:** zasłona, czarne pasy u góry i dołu (po 11% wysokości), plansza z nazwą biomu. HUD, pozostałe
@@ -36,10 +36,10 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
   mini-gra albo kamerę trzyma inny skrypt (serwer pyta ponownie po 1 s i **niczego nie zapisuje**) → po zgodzie
   kotwica, wczytanie mapy wzdłuż trasy (do 4 s) → start. Gdy klient nie odpowie, serwer sprząta sam.
 - **Pamięć „widział”:** tabela serwera według `UserId` (przeżywa odrodzenie i ponowne wejście na ten sam serwer)
-  oraz atrybut gracza z pakietu biomu: `WidzialPrzelotLasu`, `WidzialPrzelotBagna`, `WidzialPrzelotDzungli`.
+  oraz atrybut gracza z pakietu biomu: `WidzialPrzelotLasu`, `WidzialPrzelotBagna`, `WidzialPrzelotDzungli`, `WidzialPrzelotPustyni`.
   Zapis postępu w `swiat/stan_gracza` ma już te atrybuty na liście (`atrybuty_prefiksy`), więc po jego włączeniu
   pamięć utrwali się bez zmian w kodzie. **Zapis zostaje wyłączony** — ten pakiet go nie włącza i sam nic nie zapisuje.
-- **Odtworzenie ponownie:** w widoku serwera ustaw atrybut kontenera `Odtworz` = `las` / `bagno` / `dzungla`
+- **Odtworzenie ponownie:** w widoku serwera ustaw atrybut kontenera `Odtworz` = `las` / `bagno` / `dzungla` / `pustynia`
   (gra wszystkim graczom, atrybut sam się czyści) albo z kodu serwera:
   `workspace.CutscenkaBiomu.Sygnaly.SterowanieCutscenki:Invoke("odtworz", nazwaGracza, "las")`.
   Inne polecenia uchwytu: `"stan"`, `"gracz"`, `"zapomnij"` (cutscenka zagra przy następnym wejściu), `"oznacz"`,
@@ -77,6 +77,7 @@ próbki co 0,1 s połączone jednostajną krzywą Catmull-Rom.
 | Las | 350 st | 8,2 s (5,8 + 2,4) | 79 st/s | do 121 st/s² | do 27°/s (było 51) | 5,41 st (czapa Bramy Pniaków) | 7,2–28,0 st |
 | Bagno | 344 st | 8,2 s (5,8 + 2,4) | 77 st/s | do 119 st/s² | do 21°/s (było 50) | 5,09 st (sznurek chorągiewek) | 8,3–15,5 st |
 | Dżungla | 343 st | 8,2 s (5,8 + 2,4) | 77 st/s | do 118 st/s² | do 45°/s (było 47) | 5,77 st (liść olbrzym) | 8,9–19,3 st |
+| Pustynia (od 18.12.2026) | 354 st | 8,2 s (5,8 + 2,4) | 79 st/s | do 122 st/s² | do 27°/s | 5,31 st (Płyta Traktu) | 5,8–27,9 st |
 
 Do 16.12.2026 (dla porównania): start z miejsca, zwolnienie nad każdą przegrodą (68 → 27–31 st/s), hamowanie do
 zera przed strażnikiem, 11,2 s.
@@ -84,8 +85,17 @@ zera przed strażnikiem, 11,2 s.
 Przejście nad przegrodą (od 16.12 bez zwolnienia, 77–79 st/s): las — Zagroda Slime'ów 1,3 s, Lasek Muchomorowy
 2,2 s, Wilcze Zarośla 3,0 s, Leże Trolla 4,0 s; Bagno — Rechotne Oczka 1,3 s, Bulgotne Trzęsawisko 2,2 s, Kłapiące
 Kępy 3,0 s, Leże Ropuchy 4,0 s; Dżungla — Polana Zwijogonów 1,3 s, Kwietnik Gębokwiatów 2,2 s, Gaj Kokosów 3,0 s,
-Ruiny Pancernika 4,0 s. Strażnik na końcu zajmuje 74–80% wysokości kadru między pasami (16:9, 667 × 375, 844 × 390).
-Podglądy z góry i z boku: `podglady/trasa_las.jpg`, `trasa_bagno.jpg`, `trasa_dzungla.jpg`.
+Ruiny Pancernika 4,0 s; Pustynia — Rolling Dunes 1,3 s, Whirl Flats 2,2 s, Cactus Canyon 3,0 s, Sphinx Ruins 4,0 s. Strażnik na końcu zajmuje 74–80% wysokości kadru między pasami (16:9, 667 × 375, 844 × 390).
+Podglądy z góry i z boku: `podglady/trasa_las.jpg`, `trasa_bagno.jpg`, `trasa_dzungla.jpg`, `trasa_pustynia.jpg`.
+
+## Pustynia w przelocie (18.12.2026, Karol — zadanie „braki Pustyni”)
+Czwarty wpis `biomy` w `ustawienia.json` (`swiat/pustynia_pas/krotki` + `DanePustyni.luau`, kontener `PustyniaPasGra`) —
+trasę, węzły i podpisy liczy `dane.py` z mapy `PustyniaPas` jak dla pozostałych; angielskie nazwy przegród i strażnika
+(mapa Pustyni od początku ma angielskie) są wpisami tożsamościowymi w `nazwy_angielskie`. Jedyna zmiana w kodzie
+generatora: opcjonalny `straznik_odstep_st` przy wpisie biomu (Pustynia: 5,0 st) — Hourglass Guardian ma 11 st, więc kamera
+na połowie jego wysokości stoi 5,3–5,5 st nad posadzką areny i ogólne 6 st odrzucało każde ujęcie; inne biomy bez wpisu liczą
+się jak dotąd (ich trasy bez zmian bajt w bajt). Pustynię otwiera przelot zaraz po scenie bramy (`bramy_krain` ma
+`przelot: pustynia`) albo wejście pieszo; pamięć `WidzialPrzelotPustyni` (quest DESERT EXPLORER w `Questy.server.luau`).
 
 ## Haczyk w pakiecie lasu-pasa (jedyna zmiana poza tym pakietem)
 Pakiety gry biomów mają własny, starszy przelot kamery (bez pomijania, bez oprawy) — bez haczyka grałyby oba naraz.

@@ -6,7 +6,8 @@
   "biomy": [
     {"mapa": "swiat/las_pas/krotki", "dane_gry": "swiat/las_pas_gra/zrodla/DanePasa.luau", "kontener_gry": "LasPasGra"},
     {"mapa": "swiat/bagno_pas/krotki", "dane_gry": "swiat/bagno_pas_gra/zrodla/DaneBagna.luau", "kontener_gry": "BagnoPasGra"},
-    {"mapa": "swiat/dzungla_pas/krotki", "dane_gry": "swiat/dzungla_pas_gra/zrodla/DaneDzungli.luau", "kontener_gry": "DzunglaPasGra"}
+    {"mapa": "swiat/dzungla_pas/krotki", "dane_gry": "swiat/dzungla_pas_gra/zrodla/DaneDzungli.luau", "kontener_gry": "DzunglaPasGra"},
+    {"mapa": "swiat/pustynia_pas/krotki", "dane_gry": "swiat/pustynia_pas_gra/zrodla/DanePustyni.luau", "kontener_gry": "PustyniaPasGra", "straznik_odstep_st": 5.0}
   ],
   "trasa": {
     "krok_s": 0.1,
@@ -53,7 +54,13 @@
     "Polana Zwijogonów": "Curltail Clearing",
     "Kwietnik Gębokwiatów": "Chomp Flower Bed",
     "Gaj Kokosów": "Coconut Grove",
-    "Ruiny Pancernika": "Armadillo Ruins"
+    "Ruiny Pancernika": "Armadillo Ruins",
+    "_pustynia": "18.12.2026 (Karol, zadanie braki Pustyni): mapa Pustyni ma od początku angielskie nazwy — wpisy tożsamościowe, żeby tabela dalej pilnowała każdego napisu.",
+    "Rolling Dunes": "Rolling Dunes",
+    "Whirl Flats": "Whirl Flats",
+    "Cactus Canyon": "Cactus Canyon",
+    "Sphinx Ruins": "Sphinx Ruins",
+    "Hourglass Guardian": "Hourglass Guardian"
   },
   "oprawa": {
     "kat_widzenia": 70,

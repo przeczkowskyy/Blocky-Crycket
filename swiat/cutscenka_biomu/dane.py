@@ -163,8 +163,12 @@ class Mapa:
     """Znaczniki i bryły jednej mapy biomu (krótka mapa gry)."""
     R_MALE = 30.0
 
-    def __init__(self, folder, przezroczystosc_do):
+    def __init__(self, folder, przezroczystosc_do, straznik_odstep=None):
         self.folder = folder
+        # Karol 18.12 (zadanie: braki Pustyni): opcjonalny mniejszy odstęp kamery od brył w ujęciu strażnika
+        # (ustawienia.json → biomy[].straznik_odstep_st); strażnik Pustyni ma 11 st, więc kamera na połowie jego
+        # wysokości stoi 5,5 st nad posadzką areny — mniej niż ogólne 6 st. Bez wpisu: ogólny odstęp (inne biomy bez zmian).
+        self.straznik_odstep = straznik_odstep
         with open(os.path.join(_repo(folder), "znaczniki.json"), encoding="utf-8") as f:
             self.z = json.load(f)
         with open(os.path.join(_repo(folder), "czesci.json"), encoding="utf-8") as f:
@@ -396,7 +400,8 @@ def wezly_biomu(M, U):
     for wsp in TS["odleglosci_x_wys"]:
         for bok in TS["boki_st"]:
             oko = M.swiat(st["u"] - wsp * st["wys"], st["y"] + TS["oko_x_wys"] * st["wys"], st["v"] + bok)
-            if M.odstep(oko, odstep + 1)[0] < odstep:
+            odstep_st = M.straznik_odstep or odstep
+            if M.odstep(oko, odstep_st + 1)[0] < odstep_st:
                 continue
             miary = [_kadr(oko, M.swiat(*cel), pudlo, kadr, pr) for pr in proporcje]
             if all(x <= TS["kadr_ndc_x"] and y <= TS["kadr_ndc_y"] for x, y, _ in miary):
@@ -641,7 +646,7 @@ def dane_gry(wpis):
 def biom(wpis, U, mapa=None):
     """Wszystko o jednym biomie: nazwy z pakietu gry, trasa z mapy."""
     G = dane_gry(wpis)
-    M = mapa or Mapa(wpis["mapa"], U["trasa"]["przezroczystosc_przeszkody_do"])
+    M = mapa or Mapa(wpis["mapa"], U["trasa"]["przezroczystosc_przeszkody_do"], wpis.get("straznik_odstep_st"))
     B = G["biom"]
     if G["mapa"]["nazwa"] != M.kontener:
         raise BladDanych("%s: pakiet gry czyta mapę %s, a mapa to %s" % (wpis["mapa"], G["mapa"]["nazwa"], M.kontener))
