@@ -29,6 +29,7 @@ tags: [produkcja, zadania]
     - [x] Pilot układu na telefon: zakładka SKILLS drzewka (Karol 18.12 wybrał „Pilot: jedno okno”) · ✅ 2026-12-18 13:00 (na telefonie: napisy < 11 px 40 → 0, przyciski < 32 px 9 → 0, ucięte 20 → 0; trzy duże sloty, pas umiejętności przewijany w bok, większa karta, większe zakładki i X; komputer bez zmian; w Studio, do graczy z publikacją)
     - [x] Wydanie dla testerów (Karol: „Puszczamy do testerów”) — wersja 1665, 13:25 · ✅ 2026-12-18 13:28
     - [x] Wydanie: stare bronie w kuźni i trzy okna na telefon (biżuteria, enchanter, sklep Robux) — wersja 1681, 15:30 · ✅ 2026-12-18 15:33
+    - [x] Wydanie: kuźnia, EQ i Index na telefonie — wersja 1690, 16:20 · ✅ 2026-12-18 16:23
     - [ ] Kolejne okna na telefon po ocenie pilota przez Karola: biżuteria, kuźnia, enchanter, sklep Robux, EQ, Index, pety, tablica questów, kowal; mapa zakładki PLAYER drzewka (6 małych napisów); przeciąganie umiejętności dotykiem sprawdzić na prawdziwym telefonie · agent: Karol · #wysoki #gra/bc
       - [x] Biżuteria: zakładki JEWELRY i UPGRADE okna maga (Karol 18.12: „Tak jest”) · ✅ 2026-12-18 15:20 (JEWELRY: napisy < 11 px 28 → 0, przyciski < 32 px 24 → 0, ucięte 1 → 0; UPGRADE: 6 → 0, 13 → 0; komputer bez zmian; w Studio, do graczy z publikacją)
       - [x] Enchanter: zakładka ENCHANT · ✅ 2026-12-18 15:20 (napisy < 11 px 13 → 0, przyciski < 32 px 5 → 0, ucięte 1 → 0; komputer bez zmian)

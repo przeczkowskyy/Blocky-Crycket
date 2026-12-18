@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 16:25 · Claude Code u Karola (wydanie 1690: kuźnia, EQ i Index na telefonie)
+- **Opublikowana wersja 1690 (16:20)**: kuźnia (FORGE, UPGRADE), ekwipunek i Index (PETS, ITEMS) ułożone na telefon (commity 872a5d80, 6ec545e1, 79d9cbb6). Kontrola przed wydaniem i próby po nim zgodne. Z dużych okien zostały: pety, tablica questów, kowal; okienka nad oknami (karta klejnotu, szanse zaklęć, bęben i karta wyniku kuźni, potwierdzenie zakupu) jeszcze nie ułożone pod telefon.
+- Pliki: [[Zadania]].
+
 ## 2026-12-18 16:10 · Claude Code u Karola (Index na telefonie: PETS i ITEMS)
 - Trzecie okno z tej serii (kuźnia, EQ, Index). Index ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: Index na telefonie)`.
 - **Rama:** zakładki PETS / ITEMS jako wysokie pigułki (jak w kuźni), większy X i pasek „FOUND x / y”. **PETS:** wiersz krainy wyższy tylko wtedy, gdy ma odkrytego peta (nazwa, rzadkość i premia ok. 11–12 px ekranu), bez odkrytych niższy; „???” większe. **ITEMS:** zakładki krain wysokie (nazwa i licznik ok. 11–12 px), podpowiedź „Tap a found piece…” na telefonie schowana (brak miejsca); zestawy w jednej kolumnie, sloty ok. 36 px ekranu, podpisy slotów, „Lv”, plakietka rzadkości i licznik większe.
