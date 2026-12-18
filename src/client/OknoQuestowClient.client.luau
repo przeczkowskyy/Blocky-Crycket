@@ -221,9 +221,11 @@ local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 		w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.49), UDim2.fromOffset(600, math.min(h * 0.44, px(40)))
 		maksNapisu(w.opis, 18)
 		local bh = math.max(14, h * 0.1)
-		w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.79), UDim2.fromOffset(300, bh)
+		-- Karol 18.12 (zadanie: Tablica questów na telefonie): pasek krótszy (230 zamiast 300), a licznik szerszy (250 zamiast
+		-- 170) — „5000 / 5000” zmniejszał się w wąskim polu do 8 px ekranu
+		w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.79), UDim2.fromOffset(230, bh)
 		w.minWyp.MinSize = Vector2.new(bh, 0)
-		w.liczba.Position, w.liczba.Size = UDim2.fromOffset(440, h * 0.79 + bh / 2), UDim2.fromOffset(170, math.min(h * 0.24, px(15)))
+		w.liczba.Position, w.liczba.Size = UDim2.fromOffset(366, h * 0.79 + bh / 2), UDim2.fromOffset(250, math.min(h * 0.24, px(15)))
 		maksNapisu(w.liczba, 14)
 		w.nagroda.Position, w.nagroda.Size = UDim2.fromOffset(800, cy), UDim2.fromOffset(180, math.min(h * 0.4, px(24)))
 		maksNapisu(w.nagroda, 22)
@@ -437,10 +439,39 @@ klik = function(i: number)
 	czeka = false
 end
 
+-- Karol 18.12 (zadanie: Tablica questów na telefonie): rama okna na telefonie (wzór: kuźnia i okno maga) — X 112 px
+-- projektu (ok. 37 px ekranu), większy licznik Rybek z „+” ok. 34 px, komunikat pod listą stałym rozmiarem ≥ 11 px
+-- (był 24 px projektu, ok. 8 px ekranu). Wiersze questów i kafle DAILY / GOALS mają własny układ telefonu od 15–16.12
+-- (ulozWiersz, ulozKolumne) — pomiar 18.12: napisy ≥ 11 px, przyciski ≥ 32 px. Układ wybiera się przy otwarciu okna;
+-- na komputerze bez zmian (OknoTelefon przywraca pierwotne wartości).
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any
+local TelRama = OknoTelefon.nowy()
+local telUklad = false
+local function ukladTelefonu()
+	local tel = OknoTelefon.telefon()
+	if tel == telUklad then
+		return
+	end
+	telUklad = tel
+	TelRama:przywroc()
+	if tel then
+		TelRama.aktywny = true
+		TelRama:ustaw(r.zamknijPrzycisk, { Size = UDim2.fromOffset(112, 112) })
+		local rybki = panel:FindFirstChild("Rybki")
+		if rybki then
+			TelRama:ustaw(rybki, { Position = P(1512, 133), Size = UDim2.fromOffset(330, 97) })
+			TelRama:napis(rybki:FindFirstChild("Liczba"), 44, OknoTelefon.PX_MIN, { Size = UDim2.fromOffset(160, 62) })
+			TelRama:ustaw(rybki:FindFirstChild("Plus"), { Size = UDim2.fromOffset(104, 110) })
+		end
+		TelRama:napis(msg, OknoTelefon.PX, OknoTelefon.PX_MIN, { Size = UDim2.fromOffset(1100, 46) })
+	end
+end
+
 local function otworz()
 	if otwarte and gui.Enabled then
 		return
 	end
+	ukladTelefonu() -- Karol 18.12 (zadanie: Tablica questów na telefonie)
 	otwarte = true
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -480,6 +511,11 @@ end)
 okna.Event:Connect(function(id)
 	if id == "tablica" then
 		otworz()
+	elseif id == "tablica_cele" then
+		-- Karol 18.12 (zadanie: Tablica questów na telefonie): do prób — tablica od razu na karcie GOALS (narzędzie pomiaru
+		-- okien na telefonie mierzy tak obie karty bez klikania)
+		otworz()
+		ustawKarte("osiagniecia")
 	end
 end)
 Z.OnClientEvent:Connect(function(co: any, w: any)

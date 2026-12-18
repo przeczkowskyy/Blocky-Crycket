@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 16:50 · Claude Code u Karola (tablica questów na telefonie)
+- Druga z ostatniej partii dużych okien. Wiersze questów i kafle DAILY / GOALS miały już układ telefonu (15–16.12); teraz rama i licznik postępu. Na komputerze bez zmian. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: Tablica questów na telefonie)`.
+- **Rama:** X ok. 35 px ekranu (był 30), większy licznik Rybek z „+” ok. 34 px (był 20×26), komunikat pod listą stałym rozmiarem ok. 11–12 px (był ok. 8 px). **Wiersz:** pasek postępu krótszy, licznik szerszy — „5000 / 5000” miał 8 px, teraz mieści się w ≥ 11 px.
+- Do prób: zdarzenie `OknoMiejsca` „tablica_cele” otwiera tablicę od razu na GOALS; narzędzie pomiaru mierzy teraz obie karty (TablicaQuestow, TablicaQuestow_GOALS).
+- Pomiar (Galaxy A06 poziomo, 799×359), przed → po: napisy < 11 px 0 → 0 (z zadaniem do odbioru i dużymi liczbami: 1 → 0 na DAILY i GOALS), przyciski < 32 px 2 → 0, ucięte 0 → 0; X 35×35 w bezpiecznym polu. Komputer: 0/0/0, panel w zrzucie bez różnicy (0,00% pikseli). Dwie rundy (druga: licznik postępu).
+- Nie sprawdzone: dotyk i przewijanie listy palcem na prawdziwym telefonie; komunikat po kliknięciu (w próbie pusty); TRACK / UNTRACK po kliknięciu. W Studio; do graczy z publikacją.
+- Pliki: `src/client/OknoQuestowClient.client.luau`, `tools/studio/ui_okna_telefon.py`; [[Zadania]].
+
 ## 2026-12-18 16:45 · Claude Code u Karola (okno petów na telefonie)
 - Ostatnia partia dużych okien (pety, tablica questów, kowal; Karol: „Tak jest”). Okno petów ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: Pety na telefonie)`.
 - **Góra:** większy X, „+” plecaka ok. 33 px obok licznika. **Pas EQUIPPED:** wyższe napisy EQUIPPED i TEAM BONUS, wiersze premii ok. 11–12 px. **Plecak 6 × 3 bez zmian** (przeciąganie petów zostaje): kafelek to większa ikona, pod nią Rybki/s (w trybie sprzedaży powód: EQUIPPED, IN PEN, LAST COPY) na całą szerokość — nazwy peta na kafelku na telefonie nie ma (nie mieści się w 11 px), jest na karcie; większe znaczki x2, PEN i „!”. **Dół:** EQUIP BEST / UNEQUIP ALL / SELL PETS po ok. 33 px wysokości, same napisy (ikony gwiazdy i metki tylko na komputerze). **Karta:** mniejszy kafel, wiersze BONUS / IN PET PEN / OWNED ok. 11–12 px (dwa ostatnie w dwóch liniach), krótszy dopisek „Keeps its last copy”, SELL i MERGE po ok. 33 px.

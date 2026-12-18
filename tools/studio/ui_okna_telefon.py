@@ -65,6 +65,8 @@ PLAN = [
     ("UlepszanieBizuterii", ("miejsce", "ulepszanie_bizuterii"), ("hud", "Enchanter"), None),
     ("Questy_szuflada", ("hud", "Quests"), ("questy", "zamknij"), [{"g": "HUD", "d": ["QuestDrawer"]}]),
     ("TablicaQuestow", ("miejsce", "tablica"), None, None),
+    # Karol 18.12 (zadanie: Tablica questów na telefonie): karta GOALS (OknoMiejsca „tablica_cele”)
+    ("TablicaQuestow_GOALS", ("miejsce", "tablica_cele"), None, None),
     ("SklepZbrojowni", ("miejsce", "zbrojownia"), None, None),
     ("MistrzGier", ("miejsce", "mistrz_gier"), None, None),
     ("Teleport", ("hud", "Teleport"), None, None),
