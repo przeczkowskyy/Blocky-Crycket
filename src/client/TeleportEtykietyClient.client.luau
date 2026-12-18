@@ -65,7 +65,7 @@ local function obecnaKraina(): string?
 	return nil
 end
 
-local aktywna: { gui: ScreenGui, polaczenie: RBXScriptConnection, podpowiedz: TextLabel? }? = nil
+local aktywna: { gui: ScreenGui, polaczenie: RBXScriptConnection, podpowiedz: GuiObject? }? = nil
 
 local function zakoncz()
 	if aktywna then
@@ -77,8 +77,16 @@ end
 
 local function zacznij(podpowiedzGui: ScreenGui)
 	zakoncz()
-	local napisKarola = podpowiedzGui:FindFirstChild("Podpowiedz") :: TextLabel?
-	if napisKarola and TEKSTY_PUNKTOW[napisKarola.Text] then
+	-- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): od podpowiedzi w stylu Candy Sky „Podpowiedz” to pigułka
+	-- (ImageLabel z TextLabel „Tekst” w środku), a .Text na ImageLabel rzucał błąd i nakładka TELEPORT nie powstawała
+	local napisKarola = podpowiedzGui:FindFirstChild("Podpowiedz") :: GuiObject?
+	local tekstKarola: TextLabel? = nil
+	if napisKarola and napisKarola:IsA("TextLabel") then
+		tekstKarola = napisKarola :: any
+	elseif napisKarola then
+		tekstKarola = napisKarola:FindFirstChildWhichIsA("TextLabel", true) :: TextLabel?
+	end
+	if tekstKarola and TEKSTY_PUNKTOW[tekstKarola.Text] then
 		return -- wybór punktu w krainie: bez nakładki
 	end
 	local makieta = kontener:FindFirstChild("Makieta")

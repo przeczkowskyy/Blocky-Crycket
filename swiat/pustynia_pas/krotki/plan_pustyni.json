@@ -39,7 +39,7 @@
   "Z0": -700,
   "obrot_y": 0,
   "wzor": "świat = (X0 + u; y; Z0 + v) — bez obrotu: idąc do bramy gracz idzie w +X świata, v > 0 to +Z (południe)",
-  "kontener": "Workspace/PustyniaPasSzkic",
+  "kontener": "Workspace/PustyniaPas",
   "slonce": "słońce miejsca świeci z pn.-zach. świata (swiat/biom_las/PROJEKT.md rozdz. 2; ujęcie u11 miasteczka „na zachód, pod słońce”) → idąc na wschód gracz ma słońce za plecami, z lewej; fronty lokacji oświetlone",
   "miasteczko": {
    "srodek": [

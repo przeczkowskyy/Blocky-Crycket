@@ -2,7 +2,8 @@
 -- Uruchamia swiat/jajka_candy/wdroz.py wstaw --biom pustynia (tryb Edit), po wstawieniu GLB jako
 -- Workspace/JajkaCandyPodglad/Import_pustynia. Jajka Pustyni jeszcze nie było: model staje w Workspace/JajkaBiomowPodglad
 -- (stąd serwer jajek bierze modele z atrybutem JajkoId) na stanowisku Oazy Przybycia szkicu Pustyni (Punkty/StanowiskoJajka,
--- ok. 2388,66 / -680; w znacznikach pasa to inkubator 2852, 22), przodem w stronę punktu przybycia, i dostaje „Punkt <nazwa>” 3 study nad jajem. Mapy (PustyniaPasSzkic) nie ruszam.
+-- ok. 2388,66 / -680; w znacznikach pasa to inkubator 2852, 22), przodem w stronę punktu przybycia, i dostaje „Punkt <nazwa>” 3 study nad jajem. Mapy (PustyniaPas; do 18.12.2026 PustyniaPasSzkic) nie ruszam.
+-- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): mapa Pustyni nazywa się teraz PustyniaPas.
 -- Cofnięcie: usunąć model „Jajko Pustyni” i „Punkt Jajko Pustyni” z JajkaBiomowPodglad.
 local CHS = game:GetService("ChangeHistoryService")
 local BLASK = "__BLASK__"

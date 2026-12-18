@@ -81,8 +81,10 @@ def akcent_miasteczko(z, g, b):
 
 
 def akcent_pustynia(z, g, b):
-    pir = b.razy((-6.0, 0, -5.0), orient(0, 10, 0))
-    for i, (w, c) in enumerate(((11.0, "E2B860"), (8.0, "D9A84E"), (5.2, "E2B860"), (2.6, "D9A84E"))):
+    # Karol 18.12 (zadanie: otwarcie Pustyni, D-302): Pustynia ma punkty teleportu (figurki potworów na drodze, z 0) —
+    # piramida cofnięta (z −5 → −7,2) i węższa (11 → 9), żeby nie wchodziła w figurki sr1, sw1, ts1 (kontrola --sucho)
+    pir = b.razy((-6.0, 0, -7.2), orient(0, 10, 0))
+    for i, (w, c) in enumerate(((9.0, "E2B860"), (6.6, "D9A84E"), (4.3, "E2B860"), (2.2, "D9A84E"))):
         z.blok("Piramida — stopień", (w, 2.2, w), (0, 1.1 + i * 2.2, 0), c, g, baza=pir)
     z.blok("Złota czapa", (1.6, 1.4, 1.6), (0, 9.5, 0), P["zloto"], g, (0, 45, 0), baza=pir)
     for x, zz, wys in ((8.0, -6.0, 7.0), (11.5, 6.5, 5.0), (-11.5, 6.0, 4.0)):

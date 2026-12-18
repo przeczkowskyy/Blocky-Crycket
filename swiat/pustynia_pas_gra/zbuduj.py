@@ -10,7 +10,7 @@ co las-pas, Bagno i Dżungla (swiat/las_pas_gra/zbuduj.py, swiat/las_potwory), u
     python -B swiat/pustynia_pas_gra/zbuduj.py --studio <studio_id>
 
 Co jest inne niż w Dżungli (wszystko przez ustaw_konfiguracje budowniczego lasu):
-  • kontener PustyniaPasGra, mapa Pawła Workspace/PustyniaPasSzkic (swiat/pustynia_pas/krotki; nazwa mapy z jej
+  • kontener PustyniaPasGra, mapa Pawła Workspace/PustyniaPas (swiat/pustynia_pas/krotki; nazwa mapy z jej
     znaczników), szablony PustyniaPasGraSzablony (5 gatunków Pustyni), osobne GUI i prefiks, tytuł banera po Strażniku;
   • Moduly/DanePotworow ← zrodla/DanePotworowPustyni.luau, Moduly/DanePasa ← zrodla/DanePustyni.luau,
     Moduly/Walka/Dane ← silnik/DaneWalkiPustyni.luau;
@@ -19,8 +19,9 @@ Co jest inne niż w Dżungli (wszystko przez ustaw_konfiguracje budowniczego las
     TestWalki2 (serwer) i do tabeli odtwarzacza (klient); wspólny kod potworów wczytuje go, gdy jest;
   • uchwyt Sygnaly/PrzeniesDoPustyni zamiast PrzeniesDoLasu (przejście przez chmury);
   • poziomy bohatera w panelu testowym: auto, 30, 50, 60, 78.
-PUSTYNIA ZAMKNIĘTA (pytanie 244): mapa nazywa się PustyniaPasSzkic, więc brama Pustyni w Dżungli zostaje „coming
-soon”, a pakietu nie ma w tools/publikacja_bc.json (w opublikowanej grze kontener sam się usuwa). Otwarcie: README.
+PUSTYNIA OTWARTA (D-302, 18.12.2026, auto-akcept nocny wg D-301): mapa nazywa się PustyniaPas, więc brama Pustyni
+w Dżungli otwiera się po Strażniku Dżungli, a pakiet jest w tools/publikacja_bc.json (wydanie zdejmuje strażnika Studio).
+Do 18.12 mapa nazywała się PustyniaPasSzkic i --publikacja odmawiało (pytanie 244).
 Zasady bezpieczeństwa te same co w lesie: jeden kontener z Wygenerowane, punkty historii, tylko tryb Edit, PlaceId
 gry w każdym wysyłanym kodzie, niczego nie publikuje ani nie zapisuje, nie zmienia Lighting ani cudzych instancji.
 """
@@ -46,8 +47,9 @@ ZB = _modul("zbuduj_las_pas_gra_dla_pustyni", os.path.join(PAS, "zbuduj.py"))
 
 KONTENER = "PustyniaPasGra"
 ZRODLO = "swiat/pustynia_pas_gra"
-# mapa Pawła; nazwę zmienia otwarcie krainy (README) — generator bierze ją ze znaczników mapy
-MAPA = "PustyniaPasSzkic"
+# mapa Pawła — generator bierze nazwę ze znaczników mapy
+# Karol 18.12 (zadanie: otwarcie Pustyni, D-302): PustyniaPasSzkic → PustyniaPas
+MAPA = "PustyniaPas"
 SZABLONY = ["skarabeusz_kulacz", "piaskowir", "skorpion_cierniogon", "kamienny_sfinks", "straznik_klepsydry"]
 DANE_POTWOROW = "swiat/pustynia_pas_gra/zrodla/DanePotworowPustyni.luau"
 DANE_PASA = "swiat/pustynia_pas_gra/zrodla/DanePustyni.luau"
@@ -105,9 +107,8 @@ KONFIG = {
 }
 ZB.ustaw_konfiguracje(KONFIG)
 
-# PUSTYNIA ZAMKNIĘTA: pakietu celowo nie ma w tools/publikacja_bc.json (wydanie go nie buduje, a w opublikowanej grze
-# kontener sam się usuwa przez strażnika „tylko Studio”). Budowniczy lasu pyta jednak tę listę o haczyki testowe —
-# do czasu otwarcia dostaje wpis stąd. Otwarcie (README) dopisuje ten sam wpis do listy; wtedy ten zapas nie działa.
+# Wpis pakietu w tools/publikacja_bc.json (Karol 18.12, zadanie: otwarcie Pustyni, D-302 — dopisany do listy; test 2a
+# pilnuje, że oba są równe). Zapas poniżej działa tylko, gdyby wpisu w liście zabrakło — wtedy --publikacja odmawia.
 WPIS_WYDANIA = {
     "pakiet": "pustynia_pas_gra", "kontenery": [KONTENER], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
     "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowaniePasa", "Sygnaly/SterowaniePasaKlienta"],
@@ -123,7 +124,7 @@ def _wpis(pakiet):
         if pakiet != WPIS_WYDANIA["pakiet"]:
             raise
         if "--publikacja" in sys.argv:
-            raise SystemExit("Pustynia jest zamknięta (pytanie 244): wersji do wydania nie buduję — otwarcie: README")
+            raise SystemExit("Brak wpisu pustynia_pas_gra w tools/publikacja_bc.json — wersji do wydania nie buduję")
         return WPIS_WYDANIA
 
 

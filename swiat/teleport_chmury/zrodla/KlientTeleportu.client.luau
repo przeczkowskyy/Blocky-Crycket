@@ -1671,7 +1671,8 @@ local function scenkaTrzymaKamere(kam: Camera): boolean
 	if cb and cb:GetAttribute("KlientTrwa") == true then
 		return true -- przelot krainy (także czekanie za zasłoną na start od serwera)
 	end
-	for _, n in { "LasPasGra", "BagnoPasGra", "DzunglaPasGra" } do
+	-- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): także PustyniaPasGra
+	for _, n in { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra" } do
 		local k = workspace:FindFirstChild(n)
 		if k and k:GetAttribute("KlientPrzelot") == true then
 			return true

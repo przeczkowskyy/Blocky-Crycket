@@ -14,8 +14,8 @@ end
 
 return {
 	wersja = 1,
-	skrot = "0835b8863307",
-	biom = { nazwa = "PustyniaPasSzkic", srodek = { 1100, 0, -700 }, obrotY = 0, plyta = false },
+	skrot = "6eca8d3f73f5",
+	biom = { nazwa = "PustyniaPas", srodek = { 1100, 0, -700 }, obrotY = 0, plyta = false },
 	zasady = { odstep = 12, smycz = 10, blokadaDomu = 0, zasiegE = 8, minOdrodzenia = 10, skracanie = 0.15 },
 	gatunki = {
 		skarabeusz_kulacz = { nazwa = "Scarab Roller", predkosc = 6, promien = 2, wymiary = { 4, 3.5, 4 } },

@@ -1,7 +1,7 @@
 {
  "opis": "Znaczniki Pustyni-pasa (SZKIC, PROPOZYCJA) dla następnych etapów: potwory w przegrodach, teleport, przelot kamery, brama do Gór, mgła, streaming. Generuje swiat/pustynia_pas/generuj.py z swiat/pustynia_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v] (ten sam co las-pas, Bagno i Dżungla); pola *_swiat = świat Studio [X, Y, Z]. Układ = Dżungla + 940 = Bagno + 1880. Potworów nie ma w częściach — ich modele jeszcze nie istnieją.",
  "kontener": {
-  "nazwa": "Workspace/PustyniaPasSzkic",
+  "nazwa": "Workspace/PustyniaPas",
   "uklad": "pas: u wzdłuż (od początku lasu), v w poprzek (v > 0 po prawej ręce idącego do bramy), y w górę",
   "wzor": "swiat = (1100 + u; y; -700 + v), bez obrotu",
   "X0": 1100.0,
@@ -278,7 +278,7 @@
    0.0,
    -678.0
   ],
-  "grupa": "Workspace/PustyniaPasSzkic/Punkty/StanowiskoJajka"
+  "grupa": "Workspace/PustyniaPas/Punkty/StanowiskoJajka"
  },
  "miejsca": [
   {
@@ -2291,8 +2291,8 @@
  },
  "brama_gor": {
   "rodzaj": "brama do następnego biomu (w lesie-pasie brama_bagna, w Bagnie brama_dzungli, w Dżungli brama_pustyni)",
-  "grupa_wrot": "Workspace/PustyniaPasSzkic/BramaGor/Wrota",
-  "grupa_palisady": "Workspace/PustyniaPasSzkic/BramaGor/Palisada",
+  "grupa_wrot": "Workspace/PustyniaPas/BramaGor/Wrota",
+  "grupa_palisady": "Workspace/PustyniaPas/BramaGor/Palisada",
   "u": 3754.0,
   "otwarcie_v": [
    -8,

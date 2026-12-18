@@ -1,9 +1,11 @@
 # swiat/pustynia_pas — Pustynia jako odcinek wąskiego pasa (sama mapa, bez potworów)
 
 Status: **propozycja** (15–16.12.2026, agent Pawła) — nic tu nie jest kanonem. Od 16.12.2026 krótka mapa stoi w Studio:
-`Workspace/PustyniaPasSzkic` (6 298 części) i dalekie tło `Workspace/PustyniaPasTlo` (418). **Nazwa „Szkic” jest celowa:**
-serwer Dżungli (`DaneDzungli`: `nastepny.mapa = "PustyniaPas"`) na widok `PustyniaPas` usuwa ścianę „wkrótce” i wpuszcza
-graczy, a potworów jeszcze nie ma (`kontekst.KONTENER`).
+`Workspace/PustyniaPas` (6 298 części) i dalekie tło `Workspace/PustyniaPasTlo` (418). **Od 18.12.2026 Pustynia jest
+otwarta dla graczy (D-302, auto-akcept nocny):** mapa nazywała się `PustyniaPasSzkic`, żeby serwer Dżungli
+(`DaneDzungli`: `nastepny.mapa = "PustyniaPas"`) nie usuwał ściany „wkrótce”; agent Karola zmienił nazwę w plikach
+(`kontekst.KONTENER`, grupy w `czesci.json`, `znaczniki.json`, `plan_pustyni.json`, także w `krotki/`) i w Studio
+(sama nazwa kontenera, bez przebudowy). Potwory i walki: `swiat/pustynia_pas_gra`.
 
 Budowa w Studio:
 ```

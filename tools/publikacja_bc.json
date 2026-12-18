@@ -1,6 +1,6 @@
 {
   "opis": "Pakiety gry B&C (swiat/) w wersji do wydania — lista i kolejność dla tools/publikacja_bc.py. Pakiet = katalog swiat/<pakiet> z zbuduj.py; kontenery = to, co pakiet stawia w Workspace; wydanie/proby = argumenty zbuduj.py (do wydania narzędzie dokłada --publikacja); haczyki_testowe = BindableFunction tylko dla prób (w wydaniu ich nie ma, a kod w źródle stoi między -- @proby i -- @/proby); haczyki_gry = Sygnaly/Sterowanie*, z których korzysta kod gry (src/ Pawła albo inne pakiety) — zostają w wydaniu. BindableFunction nie przechodzi przez sieć: klient nie wywoła haczyka serwera.",
-  "stan_na": "2026-12-15",
+  "stan_na": "2026-12-18",
   "pakiety": [
     {"pakiet": "stan_gracza", "kontenery": ["StanGracza"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": [],
@@ -25,6 +25,10 @@
     {"pakiet": "dzungla_pas_gra", "kontenery": ["DzunglaPasGra"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowaniePasa", "Sygnaly/SterowaniePasaKlienta"],
      "haczyki_gry": {"Sygnaly/SterowanieKlienta": "KlientPasa i swiat/cutscenka_biomu"}},
+    {"pakiet": "pustynia_pas_gra", "kontenery": ["PustyniaPasGra"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
+     "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowaniePasa", "Sygnaly/SterowaniePasaKlienta"],
+     "haczyki_gry": {"Sygnaly/SterowanieKlienta": "KlientPasa i swiat/cutscenka_biomu"},
+     "uwagi": "Pustynia otwarta 18.12.2026 (D-302, auto-akcept nocny; agent Karola): wpis = WPIS_WYDANIA z swiat/pustynia_pas_gra/zbuduj.py. Mapa Workspace/PustyniaPas i tło PustyniaPasTlo to same części (bez skryptów). Rigi, klipy i EfektyPustyni Pawła leżą w ReplicatedStorage/PustyniaPotwory (moduły bez strażnika — idą do gry); jego trzy skrypty próbne (PokazPotworow, WalkaSerwer, WalkaKlient) mają strażnik Studio i poza Studio celowo nic nie robią — walki daje ten pakiet. Arena ArenyWalki/Pustynia — pakiet areny_walki; jajko Pustyni — JajkaBiomowPodglad; klucz bramy Dżungli — ReplicatedStorage/KluczeBram."},
     {"pakiet": "bohater_swiat", "kontenery": ["BohaterSwiat"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowanieKlienta"], "haczyki_gry": {}},
     {"pakiet": "pety_proba", "kontenery": ["PetyProba"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
@@ -84,6 +88,6 @@
     "trening_proba": "odłożone do szuflady 30.11 (trening wypadł z gry)",
     "zabawki": "osobna gra",
     "podglady": "kontenery *Podglad — nie są częścią gry. 10.12.2026 (zgoda Karola): sześć podglądów Pawła (LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad) leży w ServerStorage/Podglady — tam nie idą do graczy, a ich skrypty nie działają. W Workspace zostają: JajkaBiomowPodglad i JajkoKorowePodglad (mimo nazwy to jajka gry — czytają je skrypty jajek) oraz podglądy stojące ponad 5 000 studów od miasta (MiasteczkoJasnePodglad, EnchantCandyPodglad, KucieCandyPodglad). Nowy podgląd przed publikacją przenieść do ServerStorage/Podglady (decyzja autorów)",
-    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
+    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, PustyniaPas (od 18.12.2026), *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
   }
 }

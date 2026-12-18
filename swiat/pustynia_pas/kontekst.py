@@ -35,9 +35,10 @@ from swiat.las_pas.zasady import GRUNT_MAX, SCIEZKA_Y, SCIEZKA_ZAPAS, V_GRANICA,
 from swiat.pustynia_pas import plan as plan_pustyni  # noqa: E402
 
 D = plan_pustyni.D                    # 1880 — przesunięcie względem Bagna (Dżungla: 940)
-# Nazwa robocza, dopóki Pustynia nie ma potworów: serwer Dżungli (DaneDzungli: nastepny.mapa = "PustyniaPas") na widok
-# kontenera „PustyniaPas” usuwa ścianę i tabliczkę „wkrótce” i wpuszcza graczy. Razem z PustyniaPasGra → „Workspace/PustyniaPas”.
-KONTENER = "Workspace/PustyniaPasSzkic"
+# Serwer Dżungli (DaneDzungli: nastepny.mapa = "PustyniaPas") na widok kontenera „PustyniaPas” (z Wygenerowane) usuwa
+# ścianę i tabliczkę „wkrótce” i wpuszcza graczy. Do 18.12.2026 mapa nazywała się „PustyniaPasSzkic” (kraina zamknięta).
+# Karol 18.12 (zadanie: otwarcie Pustyni, D-302): Pustynia otwarta dla graczy — nazwa docelowa.
+KONTENER = "Workspace/PustyniaPas"
 U_MIN, U_MAX = 936.0 + D, 1906.0 + D  # części Pustyni (Dżungla-pas kończy się na u 2846; jej ZapowiedzPustyni do usunięcia)
 V_MAX = 88.0
 SIATKA_U = (932.0 + D, 1910.0 + D)

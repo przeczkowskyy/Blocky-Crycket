@@ -127,9 +127,9 @@
    },
    "pustynia": {
     "glosnosc": 0.8,
-    "uwaga": "Pustynia (swiat/pustynia_pas, szkic — kontener PustyniaPasSzkic): własny utwór muzyka_08_pustynia_petla (ciepła karawana). Dopóki nie ma identyfikatora, strefa gra utwory zastępcze: dwa utwory lasu, ciszej",
+    "uwaga": "Pustynia (swiat/pustynia_pas, kontener PustyniaPas; do 18.12.2026 PustyniaPasSzkic, otwarcie D-302): własny utwór muzyka_08_pustynia_petla (ciepła karawana). Dopóki nie ma identyfikatora, strefa gra utwory zastępcze: dwa utwory lasu, ciszej",
     "mapy": ["swiat/pustynia_pas/krotki/czesci.json"],
-    "kontener": "PustyniaPasSzkic",
+    "kontener": "PustyniaPas",
     "utwory": ["muzyka_08_pustynia_petla"],
     "zastepcze": {"glosnosc": 0.7, "utwory": ["muzyka_05_las_a_petla", "muzyka_05_las_b_petla"]}
    },

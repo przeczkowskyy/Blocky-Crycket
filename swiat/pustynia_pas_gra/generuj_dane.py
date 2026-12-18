@@ -20,8 +20,8 @@ swiat/las_pas_gra (generator), swiat/dzungla_pas_gra (punkt przed bramą Pustyni
 wejścia), przeciwnicy.py, tools/walka/dane_walki.json, swiat/pustynia_potwory/do_gry (rigi i klipy potworów Pawła:
 walka.py liczy z nich wpisy aktorów).
 
-Mapa: kontener mapy bierze się ze znaczników mapy (dziś Workspace/PustyniaPasSzkic — Pustynia zamknięta dla graczy,
-pytanie 244). Otwarcie krainy: README, rozdz. „Otwarcie Pustyni”.
+Mapa: kontener mapy bierze się ze znaczników mapy (Workspace/PustyniaPas; do 18.12.2026 PustyniaPasSzkic, gdy Pustynia
+była zamknięta — pytanie 244; otwarcie D-302, README).
 """
 import importlib.util
 import json
@@ -148,7 +148,8 @@ MAPA.update({
     "plik_planu": os.path.join(MAPA_PUSTYNI, "plan_pustyni.json"),
     "plik_znacznikow": os.path.join(MAPA_PUSTYNI, "znaczniki.json"),
     "plik_czesci": os.path.join(MAPA_PUSTYNI, "czesci.json"),
-    "kontener": "PustyniaPasSzkic", "klucz_bramy": "brama_gor", "nazwa_bramy": "brama do Gór",
+    # Karol 18.12 (zadanie: otwarcie Pustyni, D-302): PustyniaPasSzkic → PustyniaPas
+    "kontener": "PustyniaPas", "klucz_bramy": "brama_gor", "nazwa_bramy": "brama do Gór",
     "grupa_wrot": "BramaGor/Wrota", "grupa_palisady": "BramaGor/Palisada", "zapowiedz": "ZapowiedzGor",
     "opis_mapy": "swiat/pustynia_pas/krotki", "opis_planu": "plan_pustyni.json (krótki)",
 })

@@ -76,7 +76,13 @@
       "kolor_podloza": "C08A55",
       "kolor_drogi": "D9A85E",
       "obszary_xz": [[2360, 2780, -790, -610]],
-      "przybycie": [{"xz": [2374, -700], "patrz_xz": [2420, -700]}]
+      "punkty": {"plan": "swiat/pustynia_pas/krotki/plan_pustyni.json", "potwory": "swiat/pustynia_pas_gra/zrodla/DanePotworowPustyni.luau", "start": "pustynia", "arena": "pustynia_arena", "szablony": "PustyniaPasGraSzablony"},
+      "odblokowanie": {"atrybut_gracza": "PokonalStraznikaDzungli", "opis": "otwarta, gdy gracz pokonał Strażnika Dżungli (ten sam stan co brama Dżungli: atrybut gracza ustawia SerwerPasa Dżungli) — Pustynia otwarta 18.12.2026 (D-302, agent Karola)"},
+      "przybycie": [
+        {"gdy_jest": "PustyniaPasGra", "uchwyt": "PrzeniesDoPustyni", "punkt": "przybycie", "przelot_po_s": 2.4},
+        {"gdy_jest": "PustyniaPas", "xz": [2374, -700], "patrz_xz": [2420, -700]},
+        {"xz": [2374, -700], "patrz_xz": [2420, -700]}
+      ]
     },
     {
       "id": "gory",

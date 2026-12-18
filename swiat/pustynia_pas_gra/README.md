@@ -1,11 +1,11 @@
-# Pustynia w grze — czwarty biom (potwory, walki na arenie, łup, brama za przełącznikiem)
+# Pustynia w grze — czwarty biom (potwory, walki na arenie, łup, brama po Strażniku Dżungli)
 
-*Status: **propozycja** (17.12.2026, agent Karola, zadanie „Paweł na wakacjach: Pustynia”). Pustynia jest
-**ZAMKNIĘTA dla graczy** do decyzji Karola o wyglądzie potworów (pytanie 244). Pakiety `swiat/pustynia_*` są Pawła,
-tę warstwę gry prowadzi od 17.12 agent Karola. Modele potworów bez zmian.*
+*Status: **propozycja** (17.12.2026, agent Karola, zadanie „Paweł na wakacjach: Pustynia”). Od 18.12.2026 Pustynia
+jest **OTWARTA dla graczy** (D-302, auto-akcept nocny wg D-301: potwory zostają w stylu Pawła; do 18.12 zamknięta —
+pytanie 244). Pakiety `swiat/pustynia_*` są Pawła, tę warstwę gry prowadzi od 17.12 agent Karola. Modele potworów bez zmian.*
 
 > **W skrócie.** Ten sam kod gry co las, Bagno i Dżungla (`swiat/las_pas_gra`, `swiat/las_potwory`); ten pakiet daje
-> dane, konfigurację i aktorów. Kontener `Workspace/PustyniaPasGra` stoi na mapie Pawła `Workspace/PustyniaPasSzkic`.
+> dane, konfigurację i aktorów. Kontener `Workspace/PustyniaPasGra` stoi na mapie Pawła `Workspace/PustyniaPas` (do 18.12 `PustyniaPasSzkic`).
 > Pięć gatunków (Scarab Roller, Sandwhirl, Thorntail Scorpion, rzadki Sandstone Sphinx, Hourglass Guardian), poziomy 45–65,
 > XP ×11 (ok. 495 zwykłych walk jak w Dżungli), walki na arenie `ArenyWalki/Pustynia` z rigami i efektami Pawła.
 
@@ -15,22 +15,37 @@ tę warstwę gry prowadzi od 17.12 agent Karola. Modele potworów bez zmian.*
 | przeciwnicy dla silnika v3 + strojenie (BALANS) | `przeciwnicy.py` (`--ziaren 300`, `--przed`) |
 | generator danych (strefy, poziomy, mgła, brama, aktorzy) | `generuj_dane.py` (`--sprawdz`) → `zrodla/*.luau`, `silnik/DaneWalkiPustyni.luau` |
 | aktorzy z rigów `ReplicatedStorage/PustyniaPotwory`, efekty `EfektyPustyni`, rozpad bossów | `zrodla/PrzygotowanieAktorow.luau` (haczyk wspólnych `SerwerPotworow`/`KlientPotworow`; inne biomy go nie mają) |
-| budowa w Studio | `zbuduj.py` (`--sucho`; `--publikacja` odmawia, póki Pustynia zamknięta) |
+| budowa w Studio | `zbuduj.py` (`--sucho`; `--publikacja` — wydanie, wpis w `tools/publikacja_bc.json`) |
 | testy | `testy/test_pustyni.py` (offline), `testy/proba_play.py <folder poza repo>` (Play, jedna sesja) |
 
-## Dwa zamki
-1. Mapa nazywa się `PustyniaPasSzkic`, więc Dżungla trzyma „Desert coming soon” (szuka `Workspace/PustyniaPas`
-   z `Wygenerowane`).
-2. Pakietu nie ma w `tools/publikacja_bc.json`: w wersji do wydania zostaje strażnik Studio, a kontener sam się usuwa.
+## Otwarcie Pustyni (18.12.2026, D-302 — agent Karola)
+D-302 (auto-akcept nocny wg D-301): potwory zostają w stylu Pawła, Pustynia otwarta dla graczy w porannej publikacji.
+Do 18.12 trzymały ją dwa zamki (nazwa mapy `PustyniaPasSzkic` i brak pakietu w `tools/publikacja_bc.json`). Zrobione:
+1. **Mapa:** `PustyniaPasSzkic` → `PustyniaPas` — w plikach (`swiat/pustynia_pas/kontekst.py` `KONTENER`, grupy
+   w `czesci.json`, `znaczniki.json`, `plan_pustyni.json`, także `krotki/`; tekstowa zamiana nazwy, bez przebudowy) i
+   w Studio (sama nazwa kontenera, `Wygenerowane = true` było; atrybut `Otwarta`). Ta sama nazwa:
+   `swiat/dzwiek_gra/ustawienia.json` (+ `KatalogDzwiekow.luau`, wdrożone `--skrypty`) i komentarz
+   `swiat/jajka_candy/studio/ustaw_pustynia.luau`. Dżungla od startu Play zdejmuje „Desert coming soon” sama.
+2. **Ten pakiet:** `zbuduj.py` `MAPA = "PustyniaPas"`, `--publikacja` buduje (odmawia tylko bez wpisu w liście),
+   `generuj_dane.py` → nowe `DanePustyni.luau` i `DanePotworowPustyni.luau`, testy 2a–2c odwrócone, `zbuduj.py --skrypty`.
+3. **Wydanie:** `tools/publikacja_bc.json` → `pakiety`: `pustynia_pas_gra` za `dzungla_pas_gra` (wpis = `WPIS_WYDANIA`).
+4. **Teleport:** płytka DESERT odblokowana po Strażniku Dżungli (`PokonalStraznikaDzungli`), przybycie uchwytem
+   `PrzeniesDoPustyni`, punkty krainy (D-175) — `swiat/teleport_chmury/README.md`, rozdz. „Pustynia w teleporcie”.
+5. **AutoWalka:** `src/server/AutoWalka.server.luau` — `PustyniaPasGra` w `KRAINY` (reszta ogólna: `KlientPotworow`).
 
-## Jak otworzyć Pustynię (po decyzji Karola)
-1. Mapa Pawła: `swiat/pustynia_pas/kontekst.py` `KONTENER = "Workspace/PustyniaPas"`, przebudować znaczniki
-   (`krotki/`) i mapę w Studio (albo w Studio zmienić nazwę `PustyniaPasSzkic` → `PustyniaPas`, `Wygenerowane = true`).
-   Ta sama nazwa: `swiat/dzwiek_gra/ustawienia.json`, `swiat/jajka_candy/studio/ustaw_pustynia.luau` (komentarz).
-2. Tu: `zbuduj.py` `MAPA = "PustyniaPas"`, `python -B generuj_dane.py`, testy, `python -B zbuduj.py`.
-3. `tools/publikacja_bc.json` → `pakiety`: dopisać `WPIS_WYDANIA` z `zbuduj.py`; w `zbuduj.py` zdjąć odmowę `--publikacja`;
-   `test_pustyni.py` test 2a/2b/2c odwrócić.
-Dżungli nie trzeba ruszać: po pojawieniu się mapy sama zdejmuje „coming soon”. W próbie robi to „przełącznik” (punkt P02).
+Droga wydania (`tools/publikacja_bc.py --wydanie`): mapa `PustyniaPas` i tło `PustyniaPasTlo` to same części (bez
+strażnika); rigi, klipy i `EfektyPustyni` w `ReplicatedStorage/PustyniaPotwory` to moduły bez strażnika (zostają), a trzy
+skrypty próbne Pawła (`PokazPotworow`, `WalkaSerwer`, `WalkaKlient`) mają strażnik Studio i poza Studio nic nie robią
+(celowo: walki daje ten pakiet); arena `ArenyWalki/Pustynia` (model, pakiet `areny_walki`), jajko w
+`JajkaBiomowPodglad` (zostaje w Workspace) i `ReplicatedStorage/KluczeBram` — bez skryptów, wydanie ich nie rusza.
+
+Sprawdzone 18.12.2026: `testy/test_pustyni.py` 13/13, `zbuduj.py --sucho --publikacja` OK (20 źródeł bez strażnika),
+`teleport_chmury/zbuduj.py --sucho` OK (punkty i figurki bez kolizji). Próba Play bez przełącznika **18/18 OK**
+(P00–P10: mapa, Dżungla bez „coming soon” od startu, cofanie bez Strażnika Dżungli, Teleport DESERT zamknięta → otwarta,
+walki 4 gatunków, łup, Strażnik Klepsydry, jajko 5000→2300, Index, teleport z miasteczka → Start Pustyni x 2374;
+0 błędów Pustyni w konsoli). Krótka druga sesja po poprawce `src/client/TeleportEtykietyClient` (nakładka TELEPORT
+od 16.12 nie powstawała: „Text is not a valid member of ImageLabel … Podpowiedz”): nakładka jest, 0 błędów, lądowanie
+x 2374. Zrzuty: `klatki/06_brama_pustyni_otwarta.jpg`, `07_teleport_desert.jpg`, `08_teleport_punkty_pustyni.jpg`.
 
 ## Balans (300 ziaren, klasy wzorcowe W / Z / M na poziomie potwora)
 | gatunek (poziom) | przed | po |
@@ -43,9 +58,14 @@ Dżungli nie trzeba ruszać: po pojawieniu się mapy sama zdejmuje „coming soo
 
 Dżungla dziś: zwykłe 64–84%, Pancernik Ruin 30 / 42 / 52%, Wąż Stu Lian 22 / 20 / 18% (D-111: 34 / 40 / 34%).
 
-## Braki (poza tą pracą)
-Przelot pierwszego wejścia, questy Karczmy, zwykłe i epickie sety Pustyni (kuźnia Pustyni i trzy legendy są od 17.12 —
-`swiat/kuznia/README.md`), Pustynia w `AutoWalka`, `teleport_chmury`, `cutscenka_biomu`, `poradnik`, `bizuteria`.
+## Braki (poza tą pracą; stan 18.12.2026 po otwarciu)
+- przelot kamery pierwszego wejścia (`swiat/cutscenka_biomu` — brak wpisu Pustyni w `DaneCutscenki`);
+- questy Karczmy: `src/server/Questy.server.luau` nie liczy walk Pustyni (`KONTENERY_WALK`, `KRAINA_KONTENERA` bez
+  `PustyniaPasGra`) ani nie ma questów Strażnika Klepsydry;
+- `swiat/poradnik` (lista kontenerów przelotu bez `PustyniaPasGra`), `swiat/bizuteria` (`kolejnoscKrain` bez Pustyni);
+- żetony kowala (`swiat/kowal_proba` `DaneKowala.lup.kontenery`, stara droga) bez `PustyniaPasGra`;
+- zwykłe sety Pustyni (w toku, osobna praca); miniatura płytki DESERT w teleporcie (`miniatury.py`, dziś akcent);
+- brama do Gór „coming soon” — tak ma być (Gór nie ma).
 
 ## Uzupełnienia z 18.12.2026 (agent Karola, zadanie „Pustynia — braki Pawła”)
 - **Jajko Pustyni (błąd P07 z 17.12):** to nie był błąd gry. Jajko stoi za bramą Dżungli (bez `PokonalStraznikaDzungli` gracz jest

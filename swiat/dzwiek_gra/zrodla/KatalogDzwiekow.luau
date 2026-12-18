@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "0064e1c51ce9",
+	skrot = "1d9e967af2b7",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -459,7 +459,7 @@ return {
 				},
 				kontener = "DzunglaPas",
 				prostokaty = {
-					{ 1963.92, 2383.78, -784.0, -616.0 },
+					{ 1963.92, 2386.0, -784.0, -616.0 },
 				},
 			},
 			pustynia = {
@@ -484,7 +484,7 @@ return {
 						},
 					},
 				},
-				kontener = "PustyniaPasSzkic",
+				kontener = "PustyniaPas",
 				prostokaty = {
 					{ 2356.5, 2806.0, -784.0, -616.0 },
 				},

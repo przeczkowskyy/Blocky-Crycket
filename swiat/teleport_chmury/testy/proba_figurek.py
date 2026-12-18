@@ -12,7 +12,7 @@ i ikony dobre”): w Bagnie figurki tonęły w pomoście, w Dżungli stały w ko
       odwiedzone kolorowe; na ekranie figurki nie zachodzą na siebie; kadr kamery (odległość, nachylenie, przesunięcie
       względem krainy) jak w Lesie; zrzut
   F04–F06: wybór odwiedzonego punktu każdej krainy → postać ≤ 6 st od punktu lądowania, przejście sprzątnięte
-  F07: Pustynia (bez punktów, zamknięta) — tylko potrząśnięcie, wybór krain trwa, rezygnacja sprząta
+  F07: Góry (bez punktów, zamknięte; do 18.12.2026 Pustynia — od D-302 otwiera ją Strażnik Dżungli) — tylko potrząśnięcie, wybór krain trwa, rezygnacja sprząta
 """
 import io
 import json
@@ -419,7 +419,7 @@ def main():
                           kid, cel["id"], cel["nazwa"], ost.get("wynik"), odl, ks.get("kamera"), ks.get("sprzatanie")))
                 serwer("zeruj")
                 time.sleep(3.2)
-            # F07: Pustynia — zamknięta, bez punktów
+            # F07: Góry — zamknięte, bez punktów (Karol 18.12, zadanie: otwarcie Pustyni, D-302: Pustynia ma już punkty)
             przestaw(1114, -700)
             time.sleep(1.0)
             kamera_wolna()
@@ -427,7 +427,7 @@ def main():
             czekaj_na(lambda: faza() == "wybor", 15)
             time.sleep(0.5)
             od0 = (klient("stan").get("biezacy") or {}).get("odmowy", 0)
-            w7 = klient("wybierz", "pustynia")
+            w7 = klient("wybierz", "gory")
             time.sleep(0.7)
             st7 = klient("stan").get("biezacy") or {}
             klient("rezygnuj")
@@ -435,7 +435,7 @@ def main():
             ks7 = klient("stan")
             punkt("F07", w7.get("zamknieta") is True and st7.get("faza") == "wybor" and st7.get("odmowy", 0) == od0 + 1
                   and ks7.get("sprzatanie") == 0 and ks7.get("kamera") == "Custom",
-                  "pustynia: %s, faza %s, odmowy %s → %s, po rezygnacji kamera %s, sprzątanie %s" % (
+                  "góry: %s, faza %s, odmowy %s → %s, po rezygnacji kamera %s, sprzątanie %s" % (
                       w7, st7.get("faza"), od0, st7.get("odmowy"), ks7.get("kamera"), ks7.get("sprzatanie")))
         finally:
             with open(os.path.join(wyj, "pomiary.json"), "w", encoding="utf-8") as f:

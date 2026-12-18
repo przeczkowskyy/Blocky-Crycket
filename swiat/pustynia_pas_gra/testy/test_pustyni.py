@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Testy offline pakietu swiat/pustynia_pas_gra („Pustynia w grze”, czwarty biom, za zamkniętą bramą). Bez Studio.
+"""Testy offline pakietu swiat/pustynia_pas_gra („Pustynia w grze”, czwarty biom, otwarta 18.12.2026 — D-302). Bez Studio.
 
     python -B swiat/pustynia_pas_gra/testy/test_pustyni.py        (unittest; kod 1 przy błędzie)
 
 Wzór: swiat/dzungla_pas_gra/testy/test_dzungli.py, w skrócie (17.12.2026, agent Karola, zadanie „Pustynia”):
 1. Dane: generator deterministyczny i aktualny; strefy i poziomy 45–65; aktorzy = przeciwnicy = szablony.
-2. Zamknięta brama: pakiet NIE jest w tools/publikacja_bc.json (strażnik Studio zostaje → w grze kontener sam się usuwa),
-   mapa nadal nazywa się PustyniaPasSzkic (Dżungla trzyma „Desert coming soon”), zbuduj.py --publikacja odmawia.
+2. Otwarta brama (Karol 18.12, zadanie: otwarcie Pustyni, D-302; do 18.12 testy pilnowały zamknięcia — pytanie 244):
+   pakiet JEST w tools/publikacja_bc.json (za Dżunglą, wpis = zbuduj.WPIS_WYDANIA), mapa nazywa się PustyniaPas
+   (Dżungla zdejmuje „Desert coming soon”), zbuduj.py --publikacja --sucho przechodzi (źródła bez strażnika Studio).
 3. Walka: wygrane klas wzorcowych w widełkach (zwykli 60–90%, Sfinks 30–60%, Strażnik 25–45%, rozstęp klas ≤ 20 pp).
 4. Styki: haczyk PrzygotowanieAktorow we wspólnych skryptach potworów, PustyniaPasGra w stanie gracza i mostku walki,
    jajko Pustyni w scenkach jajka, ikony pięciu petów; zbuduj.py --sucho; kod Luau parsuje się; brak ścieżek lokalnych.
@@ -88,20 +89,47 @@ class TestDanych(unittest.TestCase):
                 self.assertTrue(os.path.isdir(os.path.join(REPO, "swiat", "pustynia_potwory")), "brak pakietu rigów")
 
 
-class TestZamknietejBramy(unittest.TestCase):
-    def test_2a_poza_publikacja(self):
+class TestOtwartejBramy(unittest.TestCase):
+    # Karol 18.12 (zadanie: otwarcie Pustyni, D-302): testy 2a–2c odwrócone — Pustynia otwarta dla graczy
+    def test_2a_w_publikacji(self):
         pub = json.loads(czytaj(REPO, "tools", "publikacja_bc.json"))
-        self.assertNotIn("pustynia_pas_gra", json.dumps(pub), "Pustynia jest zamknięta (pytanie 244) — otwiera ją człowiek")
+        nazwy = [p["pakiet"] for p in pub["pakiety"]]
+        self.assertIn("pustynia_pas_gra", nazwy, "Pustynia otwarta (D-302): pakiet musi iść do wydania")
+        self.assertGreater(nazwy.index("pustynia_pas_gra"), nazwy.index("dzungla_pas_gra"))
+        for wymagany in ("stan_gracza", "test_walki2", "areny_walki"):
+            self.assertLess(nazwy.index(wymagany), nazwy.index("pustynia_pas_gra"), wymagany)
+        wpis = pub["pakiety"][nazwy.index("pustynia_pas_gra")]
+        zb = czytaj(PAKIET, "zbuduj.py")
+        m = re.search(r"\nWPIS_WYDANIA = (\{.*?\n\})\n", zb, re.S)
+        self.assertTrue(m, "brak WPIS_WYDANIA w zbuduj.py")
+        oczekiwany = eval(m.group(1), {"KONTENER": "PustyniaPasGra"})  # noqa: S307 — stała z naszego pliku
+        for klucz, wartosc in oczekiwany.items():   # w liście może być jeszcze „uwagi”
+            self.assertEqual(wpis.get(klucz), wartosc, klucz)
 
-    def test_2b_mapa_nadal_szkicem(self):
-        self.assertIn('"PustyniaPasSzkic"', czytaj(PAKIET, "generuj_dane.py"))
+    def test_2b_mapa_otwarta(self):
+        gen = czytaj(PAKIET, "generuj_dane.py")
+        self.assertIn('"kontener": "PustyniaPas"', gen)
+        for plik in (("swiat", "pustynia_pas", "krotki", "znaczniki.json"), ("swiat", "pustynia_pas", "krotki", "czesci.json"),
+                     ("swiat", "pustynia_pas", "krotki", "plan_pustyni.json"), ("swiat", "pustynia_pas", "kontekst.py"),
+                     ("swiat", "pustynia_pas_gra", "zrodla", "DanePustyni.luau"),
+                     ("swiat", "pustynia_pas_gra", "zrodla", "DanePotworowPustyni.luau"), ("swiat", "dzwiek_gra", "ustawienia.json")):
+            with self.subTest(plik="/".join(plik)):
+                t = czytaj(REPO, *plik)
+                self.assertNotIn('PustyniaPasSzkic"', t)
+                self.assertNotIn("PustyniaPasSzkic/", t)
+        self.assertEqual(json.loads(czytaj(REPO, "swiat", "pustynia_pas", "krotki", "znaczniki.json"))["kontener"]["nazwa"],
+                         "Workspace/PustyniaPas")
+        self.assertIn('nazwa = "PustyniaPas"', czytaj(PAKIET, "zrodla", "DanePustyni.luau"))
+        self.assertIn('mapa = "PustyniaPas"', czytaj(REPO, "swiat", "dzungla_pas_gra", "zrodla", "DaneDzungli.luau"))
         serwer_pasa = czytaj(PAS, "zrodla", "SerwerPasa.server.luau")
         self.assertIn("Wygenerowane", serwer_pasa)   # Dżungla otwiera bramę tylko przy mapie PustyniaPas z Wygenerowane
 
-    def test_2c_publikacja_odmawia(self):
+    def test_2c_publikacja_buduje(self):
         kod, wyj = uruchom(os.path.join(PAKIET, "zbuduj.py"), "--publikacja", "--sucho")
-        self.assertNotEqual(kod, 0)
-        self.assertIn("244", wyj)
+        self.assertEqual(kod, 0, wyj[-1500:])
+        wiersze = [w for w in wyj.splitlines() if w.startswith("[wydanie]")]
+        self.assertTrue(wiersze, wyj[-800:])
+        self.assertTrue(all(w.endswith("— OK") for w in wiersze), wiersze)
 
 
 class TestWalki(unittest.TestCase):

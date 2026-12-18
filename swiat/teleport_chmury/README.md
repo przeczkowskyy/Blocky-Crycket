@@ -20,7 +20,7 @@ skrypt serwera usuwa cały kontener, tak samo jak `LasTeleport` i `LasPotwory`.
 | `2_wylonienie_z_chmur.jpg` | z rozchodzących się chmur wyłania się pas krain |
 | `3_makieta_z_gory.jpg` | pas z góry: 9 krain w jednej linii, Miasteczko i Las otwarte, reszta ciemna i z kłódką |
 | `4_podswietlony_wybor.jpg` | wskazany Las: złota obwódka, płytka podniesiona, złota strzałka |
-| `5_zamknieta_kraina.jpg`, `5b_odmowa.jpg` | wskazana zamknięta Pustynia, potem odmowa (czerwona obwódka; płytka się trzęsie) |
+| `5_zamknieta_kraina.jpg`, `5b_odmowa.jpg` | wskazana zamknięta kraina (do 18.12 Pustynia, od następnej próby Góry), potem odmowa (czerwona obwódka; płytka się trzęsie) |
 | `6_zanurzenie.jpg` | kamera nurkuje ku Lasowi, chmury się zamykają |
 | `7a_opadanie_poczatek.jpg`, `7_opadanie_na_gracza.jpg` | kamera opada z góry na gracza na Polanie Przybycia nowego lasu |
 | `8_po_przejsciu_las.jpg` | koniec: kamera za plecami gracza, HUD wrócił |
@@ -194,7 +194,8 @@ dorobić — gracz za dużo chodzi”. Status decyzji bez zmian (propozycja w `R
   - W `miniatury.py`: pomost Bagna dłuższy (28 st, z palami na końcach), dwie kępy zsunięte z drogi; w Dżungli kolumny
     po bokach świątyni, przewrócona kolumna i głaz przed drogą; w Lesie głaz za drogą, pod koroną drzewa.
   - Próba: `python -B swiat/teleport_chmury/testy/proba_figurek.py <folder poza repo>` (F01–F07: figurki, gatunki,
-    grunt, kolizje, szarość, kadr jak w Lesie, przeniesienie w każdej krainie, Pustynia bez zbliżenia).
+    grunt, kolizje, szarość, kadr jak w Lesie, przeniesienie w każdej krainie, zamknięte Góry bez zbliżenia — do 18.12
+    była to Pustynia).
 - **Cieńszy kontur miniatur.** `GR_KONTUR` w `miniatury.py` zmalał z 0,16 do 0,10 (Paweł 30.11: „ok. 0,10”).
 
 ## Miniatury Lasu, Bagna i Dżungli (D-171, 28.11.2026)
@@ -219,6 +220,20 @@ rozjaśnione (mnożnik w `Pedzel`), żeby po przyciemnieniu elementy dało się 
 Liczba części (przed → po): Las 46 → 248, Bagno 48 → 177, Dżungla 64 → 133, razem w makiecie 561 → 961 (od 1.12.2026
 Bagno 181 — cztery pale pomostu więcej, razem 965). Są to części bez kolizji i
 bez zapytań do fizyki, w jednym modelu `Persistent`; pozostałe sześć krain (miasteczko, pustynia, góry, lodowiec, wulkan, kryształ) bez zmian.
+
+## Pustynia w teleporcie (18.12.2026, D-302 — agent Karola)
+
+Pustynia jest otwarta dla graczy (D-302), więc płytka DESERT działa jak Bagno i Dżungla (`krainy.json`):
+- **Odblokowanie:** `odblokowanie.atrybut_gracza = PokonalStraznikaDzungli` — ten sam stan co brama Dżungli (atrybut
+  ustawia `SerwerPasa` Dżungli po wygranej ze Strażnikiem Dżungli).
+- **Przybycie:** uchwyt `PustyniaPasGra/Sygnaly/PrzeniesDoPustyni` (punkt „przybycie”, Oaza Przybycia x 2374), zapas:
+  punkt mapy `PustyniaPas`.
+- **Punkty (D-175):** Start, Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx, Hourglass Guardian — z
+  `swiat/pustynia_pas/krotki/plan_pustyni.json` i `DanePotworowPustyni.luau`; figurki z `PustyniaPasGraSzablony`.
+- **Makieta:** piramida w `akcent_pustynia` cofnięta i węższa (stała w miejscu figurek sr1, sw1, ts1). Pustynia nie ma
+  jeszcze miniatury jak Las, Bagno i Dżungla (`miniatury.py`) — zostaje akcent.
+- **Próby:** zamknięta kraina w `proba_play.py` (zrzut `5_zamknieta_kraina`) i F07 w `proba_figurek.py` to teraz Góry.
+  Pustynię w teleporcie sprawdza `swiat/pustynia_pas_gra/testy/proba_play.py` (P10).
 
 ## Przycisk TELEPORT w HUD (Paweł)
 

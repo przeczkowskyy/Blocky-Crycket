@@ -2,27 +2,33 @@
 """Próba „Pustyni w grze” w Roblox Studio (tryb Play) — jedna zbiorcza sesja. Sama włącza i wyłącza Play, niczego nie
 zapisuje w miejscu i niczego nie publikuje. Skrót przebiegu Dżungli (swiat/dzungla_pas_gra/testy/proba_play.py),
 17.12.2026 (agent Karola, zadanie „Pustynia”), bez przelotu pierwszego wejścia (poza zakresem).
+Od 18.12.2026 (Karol 18.12, zadanie: otwarcie Pustyni, D-302) bez „przełącznika”: mapa nazywa się PustyniaPas, więc Dżungla
+od startu Play zdejmuje „Desert coming soon”, a brama otwiera się po Strażniku Dżungli (stan gracza jak po wygranej).
 
     python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
     python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder> --tylko-jajko    # tylko P07+P08 (brama Dżungli otwarta, bez walk)
     python -B swiat/pustynia_pas_gra/testy/proba_play.py --sprawdz     # bez Studio: parsuje każdy kawałek Luau
 
-Warunki (Edit): Workspace/PustyniaPasSzkic (mapa Pawła), Workspace/PustyniaPasGra (zbuduj.py), DzunglaPasGra,
-StanGracza, TestWalki2, PetyProba, ReplicatedStorage/PustyniaPotwory, jedno „Jajko Pustyni” w JajkaBiomowPodglad.
+Warunki (Edit): Workspace/PustyniaPas z Wygenerowane (mapa Pawła; nie ma już PustyniaPasSzkic), Workspace/PustyniaPasGra
+(zbuduj.py), DzunglaPasGra, StanGracza, TestWalki2, PetyProba, TeleportChmury, ReplicatedStorage/PustyniaPotwory, jedno
+„Jajko Pustyni” w JajkaBiomowPodglad.
 Gracz = bohater wzorcowy (TestBohater) poza punktem P05; zapisy chroni znacznik próby start_stop_play (ZapisProbaDo).
 
 Punkty:
-  P00 Edit: mapa, kontener, aktorzy w ReplicatedStorage, jedno jajko Pustyni
+  P00 Edit: mapa PustyniaPas (bez szkicu), kontener, aktorzy w ReplicatedStorage, jedno jajko Pustyni
   P01 gotowość: StanMapy/StanBiomu ok, szablony, aktorzy Pustyni (serwer i klient), klient w trybie „aktorzy”;
-      Dżungla nadal trzyma „Desert coming soon” (ZaBrama), bo mapy PustyniaPas nie ma
-  P02 przełącznik próby: Folder PustyniaPas z Wygenerowane w Play → Dżungla zdejmuje ZaBrama (tak otworzy się w grze)
-  P03 prawo wejścia: bez PokonalStraznikaDzungli gracz w Pustyni wraca przed bramę; z kluczem — zostaje
+      Dżungla już bez „Desert coming soon” (ZaBrama zdjęta, NastepnyBiomJest) — sama, bez przełącznika
+  P02 brama Pustyni bez przełącznika: mapa bez atrybutu ProbaPustyni, ZaBrama nie wraca (zrzut bramy po P03)
+  P03 prawo wejścia: bez PokonalStraznikaDzungli gracz w Pustyni wraca przed bramę, a Teleport ma DESERT zamkniętą;
+      po Strażniku Dżungli (ten sam stan) — zostaje, a DESERT otwarta
   P04 walki sr1/sw1/ts1/t1 (aktorzy z rigów Pustyni, efekty EfektyPustyni), P05 łup z danych gracza (Level 50)
   P06 Strażnik Klepsydry: przegrana (wojownik 30), wygrana (zwiadowca 78) → PokonalStraznikaPustyni, baner,
       rozpad Strażnika (OstatniaPorazkaPustyni), brama Szczytów nadal „wkrótce”
   P07 jajko Pustyni: Gold 5000, E przy „Punkt Jajko Pustyni” → −2700, PetyKupioneJajkaPustyni +1, scenka się zamyka
   P08 konsola: błędy z PustyniaPasGra / Pustyni / jajek
   P09 Index: zakładka DESERT (ITEMS: kafle, zrzut) i wiersz jajka Pustyni w PETS (jajo, 5 petów z ikonami, zrzut)
+  P10 Teleport z miasteczka: płytka DESERT otwarta (zrzut makiety), wybór DESERT → (punkty krainy: Start) → lądowanie
+      w Oazie Przybycia (x 2374), bez cofnięcia przez bramę; zrzut punktów albo lądowania
 """
 import io
 import json
@@ -63,9 +69,9 @@ KOD = {
              'local akt = {} for _, n in { %s } do akt[n] = a ~= nil and a:FindFirstChild(n) ~= nil end '
              'local jaja = 0 local jb = workspace:FindFirstChild("JajkaBiomowPodglad") if jb then for _, m in jb:GetChildren() do '
              'if m:GetAttribute("JajkoId") == "jajko_pustyni" then jaja += 1 end end end '
-             'return H:JSONEncode({ mapa = workspace:FindFirstChild("PustyniaPasSzkic") ~= nil, gra = jest("PustyniaPasGra"), '
-             'mapaGry = workspace:FindFirstChild("PustyniaPas") ~= nil, dzungla = jest("DzunglaPasGra"), stan = jest("StanGracza"), '
-             'pety = workspace:FindFirstChild("PetyProba") ~= nil, aktorzy = akt, jajaPustyni = jaja })'),
+             'return H:JSONEncode({ mapa = jest("PustyniaPas"), gra = jest("PustyniaPasGra"), '
+             'szkic = workspace:FindFirstChild("PustyniaPasSzkic") ~= nil, dzungla = jest("DzunglaPasGra"), stan = jest("StanGracza"), '
+             'pety = workspace:FindFirstChild("PetyProba") ~= nil, teleport = jest("TeleportChmury"), aktorzy = akt, jajaPustyni = jaja })'),
     "kont_atr": 'local o = {} local f = workspace:FindFirstChild("%s") if not f then return H:JSONEncode({ brak = true }) end '
                 'for _, n in { %s } do o[n] = J(f:GetAttribute(n)) end return H:JSONEncode(o)',
     "gracz_atr": GR + 'local o = {} for _, n in { %s } do o[n] = J(gracz:GetAttribute(n)) end return H:JSONEncode(o)',
@@ -76,9 +82,21 @@ KOD = {
     "za_brama": ('local k = workspace:FindFirstChild("%s") '
                  'return H:JSONEncode({ nastepny = k ~= nil and k:GetAttribute("NastepnyBiomJest") == true, '
                  'zaBrama = k ~= nil and k:FindFirstChild("ZaBrama") ~= nil })'),
-    "przelacznik": ('local f = workspace:FindFirstChild("PustyniaPas") if not f then f = Instance.new("Folder") '
-                    'f.Name = "PustyniaPas" f:SetAttribute("Wygenerowane", true) '
-                    'f:SetAttribute("ProbaPustyni", "przełącznik próby, tylko w Play") f.Parent = workspace end return "ok"'),
+    # 18.12 (D-302): bez przełącznika — mapa w Play to ta z Edit (Wygenerowane, bez atrybutu próby)
+    "mapa_play": ('local H = game:GetService("HttpService") local f = workspace:FindFirstChild("PustyniaPas") '
+                  'local n = 0 for _, d in workspace:GetChildren() do if d.Name == "PustyniaPas" then n += 1 end end '
+                  'return H:JSONEncode({ jest = f ~= nil, wygenerowane = f ~= nil and f:GetAttribute("Wygenerowane") == true, '
+                  'proba = f ~= nil and f:GetAttribute("ProbaPustyni") ~= nil, ile = n, czesci = f ~= nil and #f:GetDescendants() or 0 })'),
+    "cutscenki_oznacz": ('local c = workspace:FindFirstChild("CutscenkaBiomu") local g = game:GetService("Players"):GetPlayers()[1] '
+                         'return tostring(c ~= nil and c.Sygnaly.SterowanieCutscenki:Invoke("oznacz", g.Name))'),
+    "kamera_brama": ('local cam = workspace.CurrentCamera local h = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart '
+                     'cam.CameraType = Enum.CameraType.Scriptable cam.CFrame = CFrame.lookAt(h.Position + Vector3.new(-12, 6, 0), '
+                     'h.Position + Vector3.new(30, 2, 0)) return "ok"'),
+    # Teleport (swiat/teleport_chmury): haczyki serwera i klienta
+    "tp_serwer": ('local k = workspace:FindFirstChild("TeleportChmury") if not k then return H:JSONEncode({ brak = true }) end '
+                  'return H:JSONEncode(J(k.Sygnaly.SterowanieSerwera:Invoke(%s)))'),
+    "tp_klient": ('local k = workspace:FindFirstChild("TeleportChmury") if not k then return H:JSONEncode({ brak = true }) end '
+                  'return H:JSONEncode(J(k.Sygnaly.SterowanieKlienta:Invoke(%s)))'),
     "poz": HRP + 'return H:JSONEncode(J(hrp.Position))',
     "przestaw": HRP + 'local p = Vector3.new(%f, %f, %f) hrp.Parent:PivotTo(CFrame.lookAt(p, p + Vector3.new(%f, 0, 0))) '
                       'hrp.AssemblyLinearVelocity = Vector3.zero return "ok"',
@@ -394,8 +412,8 @@ def main():
             po = kont(KONT, ["SerwerOstatniaWalka", "SerwerLicznikWalk"])
             return {"cel": cel, "przed": przed, "po": po, "scena": scena}
 
-        def p07_p08():
-            """P07 (kupno jajka) i P08 (konsola) — też osobno: --tylko-jajko."""
+        def p07_p09():
+            """P07 (kupno jajka) i P09 (Index) — też osobno: --tylko-jajko (z P08)."""
             # ================================================================ P07 jajko Pustyni
             pj = js(KOD["punkt_jajka"], "Server")
             # scenka klucza bramy startuje dopiero, gdy gracz jest w krainie bramy (za Dżunglą, tam stoi jajko) i panuje spokój
@@ -475,6 +493,64 @@ def main():
                   "wiersz Egg_pustynia %s, jajo %s, licznik %s, pety %s (ikony %s), wiersze %s" % (
                       pt.get("wiersz"), pt.get("jajo"), pt.get("licznik"), pt.get("pety"), pt.get("ikony"), pt.get("wiersze")))
 
+        def p10():
+            """P10: Teleport z miasteczka do Pustyni (Karol 18.12, zadanie: otwarcie Pustyni, D-302)."""
+            # ================================================================ P10 teleport: płytka DESERT
+            luau(KOD["kamera_zwykla"], "Client")
+            portal = js(KOD["tp_serwer"] % '"portal", "ustaw", "odblokowany"', "Server")  # D-205, bez zapisu
+            do_miasta = js(KOD["tp_serwer"] % '"przenies", "miasteczko"', "Server")
+            time.sleep(3.0)
+            st_s = js(KOD["tp_serwer"] % '"stan"', "Server")
+            cof0 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
+            o = {}
+            for _ in range(5):
+                o = js(KOD["tp_klient"] % '"otworz"', "Client")
+                if o.get("ok"):
+                    break
+                time.sleep(2.0)
+
+            def tp_stan():
+                return js(KOD["tp_klient"] % '"stan"', "Client")
+
+            wyb = czekaj_na(lambda: (lambda s: s if (s.get("biezacy") or {}).get("faza") == "wybor" else None)(tp_stan()),
+                            15, 0.3) or tp_stan()
+            js(KOD["tp_klient"] % '"kursor", "pustynia"', "Client")
+            time.sleep(0.8)
+            zrzut("07_teleport_desert")
+            w = js(KOD["tp_klient"] % '"wybierz", "pustynia"', "Client")
+            st1 = czekaj_na(lambda: (lambda s: s if ((s.get("biezacy") or {}).get("faza") == "wybor_punktu" or not s.get("trwa"))
+                                     else None)(tp_stan()), 15, 0.3) or tp_stan()
+            punkty = (st1.get("biezacy") or {}).get("faza") == "wybor_punktu"
+            pk = None
+            if punkty:
+                time.sleep(1.2)
+                zrzut("08_teleport_punkty_pustyni")
+                pk = js(KOD["tp_klient"] % '"punkt", "start"', "Client")
+            kon = czekaj_na(lambda: (lambda s: s if not s.get("trwa") else None)(tp_stan()), 30, 0.4) or tp_stan()
+            time.sleep(3.0)
+            luau(KOD["kamera_zwykla"], "Client")
+            p_po = poz()
+            if not punkty:
+                time.sleep(1.0)
+                zrzut("08_po_teleporcie_pustynia")
+            cof1 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
+            st_s2 = js(KOD["tp_serwer"] % '"stan"', "Server")
+            odl = ((p_po[0] - 2374) ** 2 + (p_po[2] + 700) ** 2) ** 0.5 if p_po else 1e9
+            zapisz("P10", {"portal": portal, "do_miasta": do_miasta, "odblokowane": st_s.get("odblokowane"),
+                           "otworz": o, "wybor": {"faza": (wyb.get("biezacy") or {}).get("faza"), "zamkniete": wyb.get("zamkniete")},
+                           "wybierz": w, "punkty": punkty, "punkt_start": pk, "koniec": {"trwa": kon.get("trwa"),
+                           "ostatnie": kon.get("ostatnie")}, "poz": p_po, "odl_od_oazy": odl, "cofniecia": [cof0, cof1],
+                           "serwer_ostatni": st_s2.get("ostatni")})
+            punkt("P10", "pustynia" in (st_s.get("odblokowane") or []) and o.get("ok") is True
+                  and (wyb.get("biezacy") or {}).get("faza") == "wybor" and "pustynia" not in (wyb.get("zamkniete") or [])
+                  and w.get("ok") is True and w.get("zamknieta") is not True and (not punkty or (pk or {}).get("ok") is True)
+                  and kon.get("trwa") is False and odl < 12 and cof1 == cof0,
+                  "DESERT odblokowana %s, otworz %s, zamknięte w oknie %s, wybierz %s, punkty krainy %s (Start %s), "
+                  "lądowanie x %.0f z %.0f (od Oazy %.1f st), cofnięć %s→%s" % (
+                      "pustynia" in (st_s.get("odblokowane") or []), o, wyb.get("zamkniete"), w, punkty, pk,
+                      (p_po or [0, 0, 0])[0], (p_po or [0, 0, 0])[2], odl, cof0, cof1))
+
+        def p08():
             # ================================================================ P08 konsola
             kons = call("get_console_output", {}, timeout=60)["text"]
             linie = [x.strip()[:240] for x in kons.splitlines() if any(n in x for n in NASZE)]
@@ -489,8 +565,8 @@ def main():
             sys.exit("Studio nie jest w trybie Edit — ta próba sama włącza Play")
         edit = json.loads(luau(KOD["edit"] % lista(AKTORZY), "Edit"))
         zapisz("P00", edit)
-        punkt("P00", edit["mapa"] and edit["gra"] and not edit["mapaGry"] and edit["dzungla"] and edit["stan"] and edit["pety"]
-              and all(edit["aktorzy"].values()) and edit["jajaPustyni"] == 1, "w Edit: %s" % edit)
+        punkt("P00", edit["mapa"] and edit["gra"] and not edit["szkic"] and edit["dzungla"] and edit["stan"] and edit["pety"]
+              and edit["teleport"] and all(edit["aktorzy"].values()) and edit["jajaPustyni"] == 1, "w Edit: %s" % edit)
         if not (edit["mapa"] and edit["gra"]):
             sys.exit(2)
 
@@ -516,12 +592,13 @@ def main():
                         break
                     nacisnij("Return")
                     time.sleep(1.5)
-                luau(KOD["przelacznik"], "Server")  # jak P02: Dżungla zdejmuje ZaBrama (bariera przed Pustynią)
+                # 18.12 (D-302): bez przełącznika — Dżungla zdejmuje ZaBrama sama (mapa PustyniaPas)
                 czekaj_na(lambda: not js(KOD["za_brama"] % "DzunglaPasGra", "Server").get("zaBrama"), 15, 0.5)
                 # jajko stoi za bramą Dżungli (cofnięcie do x 2344 bez PokonalStraznikaDzungli) — jak P03 otwieramy ją,
                 # co uruchamia scenkę klucza; P07 czeka, aż się skończy (stan „otwarta”, kamera Custom)
                 pas("DzunglaPasGra", "otworzBrame")
-                p07_p08()
+                p07_p09()
+                p08()
                 return 0
 
             # ================================================================ P01 gotowość
@@ -534,7 +611,7 @@ def main():
             zapisz("P01", {"serwer": g, "klient": kl, "dzungla": dz})
             punkt("P01", g.get("StanMapy") == "ok" and g.get("StanBiomu") == "ok" and g.get("SzablonyGotowe") is True
                   and g.get("AktorzyPustyniSerwer") == "ok" and kl.get("AktorzyPustyniKlient") == "ok"
-                  and kl.get("KlientTryb") == "aktorzy" and dz.get("zaBrama") is True and dz.get("nastepny") is False,
+                  and kl.get("KlientTryb") == "aktorzy" and dz.get("zaBrama") is False and dz.get("nastepny") is True,
                   "serwer %s | klient %s | Dżungla %s" % (g, kl, dz))
             for _ in range(20):
                 w = js(KOD["wybor_klasy"], "Client")
@@ -543,15 +620,18 @@ def main():
                 nacisnij("Return")
                 time.sleep(1.5)
 
-            # ================================================================ P02 przełącznik próby
-            luau(KOD["przelacznik"], "Server")
-            dz2 = czekaj_na(lambda: (lambda a: a if not a.get("zaBrama") else None)(js(KOD["za_brama"] % "DzunglaPasGra", "Server")),
-                            15, 0.5) or js(KOD["za_brama"] % "DzunglaPasGra", "Server")
-            zapisz("P02", dz2)
-            punkt("P02", dz2.get("zaBrama") is False and dz2.get("nastepny") is True, "Dżungla po przełączniku: %s" % dz2)
+            # ================================================================ P02 brama Pustyni bez przełącznika (18.12, D-302)
+            mp = js(KOD["mapa_play"], "Server")
+            dz2 = js(KOD["za_brama"] % "DzunglaPasGra", "Server")
+            zapisz("P02", {"mapa": mp, "dzungla": dz2})
+            punkt("P02", mp.get("jest") is True and mp.get("wygenerowane") is True and mp.get("proba") is False
+                  and mp.get("ile") == 1 and (mp.get("czesci") or 0) > 1000
+                  and dz2.get("zaBrama") is False and dz2.get("nastepny") is True,
+                  "mapa w Play %s | Dżungla bez przełącznika %s" % (mp, dz2))
 
             # ================================================================ P03 prawo wejścia
             pas("DzunglaPasGra", "zamknijBrame")
+            tp0 = js(KOD["tp_serwer"] % '"stan"', "Server").get("odblokowane") or []
             u0 = js(KOD["uchwyt"], "Server")
             cof0 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
             przestaw(2600, 3.2, -700)
@@ -559,13 +639,30 @@ def main():
             cof1 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
             p_bez = poz()
             pas("DzunglaPasGra", "otworzBrame")
+            tp1 = js(KOD["tp_serwer"] % '"stan"', "Server").get("odblokowane") or []
             u1 = js(KOD["uchwyt"], "Server")
             time.sleep(2.0)
             przestaw(2600, 3.2, -700)
             time.sleep(3.0)
             cof2 = kont(KONT, ["LicznikCofniec"]).get("LicznikCofniec") or 0
             p_z = poz()
-            zapisz("P03", {"uchwyt_bez": u0, "uchwyt_z": u1, "cofniecia": [cof0, cof1, cof2], "poz": [p_bez, p_z]})
+            zapisz("P03", {"uchwyt_bez": u0, "uchwyt_z": u1, "cofniecia": [cof0, cof1, cof2], "poz": [p_bez, p_z],
+                           "teleport_bez": tp0, "teleport_z": tp1})
+            punkt("P03_teleport", "pustynia" not in tp0 and "pustynia" in tp1,
+                  "Teleport: bez Strażnika Dżungli %s, po nim %s" % (tp0, tp1))
+            # zrzut bramy Dżungli → Pustyni (18.12): bez przelotów kamery (cutscenka biomu, przelot Dżungli), po scence klucza
+            luau(KOD["cutscenki_oznacz"], "Server")
+            pas("DzunglaPasGra", "zapomnijPrzelot")
+            przestaw(2330, 3.2, -700)
+            time.sleep(4.0)
+            czekaj_na(lambda: (lambda x: x if (x.get("brak") or (x.get("stan") == "otwarta" and x.get("kamera") == "Custom"))
+                                else None)(js(KOD["brama_krain"], "Client")), 60, 1.0)
+            przestaw(2330, 3.2, -700)
+            time.sleep(1.5)
+            luau(KOD["kamera_brama"], "Client")
+            time.sleep(1.5)
+            zrzut("06_brama_pustyni_otwarta")
+            luau(KOD["kamera_zwykla"], "Client")
             punkt("P03", cof1 > cof0 and p_bez[0] < 2560 and cof2 == cof1 and p_z[0] > 2560,
                   "bez klucza cofnięć %s→%s (x %.0f), z kluczem %s (x %.0f), uchwyt %s / %s" % (
                       cof0, cof1, p_bez[0], cof2, p_z[0], u0, u1))
@@ -627,7 +724,9 @@ def main():
                   and "straznik_klepsydry" in str(banery.get("OstatniaPorazkaPustyni")) and gory.get("zaBrama") is True,
                   "przegrana → %s, próby %s, banery %s, brama Szczytów %s" % (po_prz, proby, banery, gory))
 
-            p07_p08()
+            p07_p09()
+            p10()
+            p08()
         finally:
             log("Stop:", call("start_stop_play", {"is_start": False})["text"][:60])
             for _ in range(60):

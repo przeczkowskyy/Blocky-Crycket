@@ -11,9 +11,9 @@ end
 
 return {
 	wersja = 1,
-	skrot = "0835b8863307",
+	skrot = "6eca8d3f73f5",
 	mapa = {
-		nazwa = "PustyniaPasSzkic",
+		nazwa = "PustyniaPas",
 		zrodlo = "znaczniki",
 		X0 = 1100,
 		Z0 = -700,
