@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T00:49:42+01:00",
+ "aktualizacja": "2026-12-18T01:20:54+01:00",
  "prace": [
   {
    "id": "pustynia-rzadkie",
    "tytul": "Rzadkie sety Pustyni: modele i gra",
    "stan": "w_toku",
+   "etap": "modele gotowe i wypchniete; wdrazanie do gry (ikony, Roblox, indeks, kuznia)",
    "start": "2026-12-18T00:49:42+01:00",
-   "koniec_szacowany": "2026-12-18T04:49:42+01:00",
-   "aktualizacja": "2026-12-18T00:49:42+01:00",
+   "koniec_szacowany": "2026-12-18T04:20:54+01:00",
+   "aktualizacja": "2026-12-18T01:20:54+01:00",
    "obszary": [
     "swiat/kuznia",
     "swiat/postacie/zbroje_gladkie_pustynia.py",
