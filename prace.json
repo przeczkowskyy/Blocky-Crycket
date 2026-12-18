@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T12:10:51+01:00",
+ "aktualizacja": "2026-12-18T12:37:17+01:00",
  "prace": [
   {
    "id": "optymalizacja-18-12",
@@ -14,20 +14,6 @@
    "obszary": [
     "studio:Play",
     "swiat/przejscie_gry"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "skills-telefon",
-   "tytul": "SKILLS na telefonie (pilot)",
-   "stan": "w_toku",
-   "start": "2026-12-18T12:10:51+01:00",
-   "koniec_szacowany": "2026-12-18T14:10:51+01:00",
-   "aktualizacja": "2026-12-18T12:10:51+01:00",
-   "obszary": [
-    "src/client/SkillTreeClient.client.luau",
-    "studio:Play"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
