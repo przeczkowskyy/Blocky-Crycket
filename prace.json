@@ -2,6 +2,29 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T16:50:37+01:00",
- "prace": []
+ "aktualizacja": "2026-12-18T17:04:59+01:00",
+ "prace": [
+  {
+   "id": "okna-telefon-4",
+   "tytul": "Okienka na telefon: losowanie, szanse, karty",
+   "stan": "w_toku",
+   "start": "2026-12-18T17:04:59+01:00",
+   "koniec_szacowany": "2026-12-18T20:04:59+01:00",
+   "aktualizacja": "2026-12-18T17:04:59+01:00",
+   "obszary": [
+    "src/client/OknaLosowania.luau",
+    "src/client/OknoKuzniClient.client.luau",
+    "src/client/OknoEnchanteraClient.client.luau",
+    "src/client/StronaBizuterii.luau",
+    "src/client/KoloOcen.luau",
+    "src/client/OknoUlepszania.luau",
+    "src/client/MenuKolowe.luau",
+    "src/client/OknoTelefon.luau",
+    "tools/studio/ui_okna_telefon.py",
+    "studio:StarterPlayerScripts"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
