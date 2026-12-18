@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 16:45 · Claude Code u Karola (okno petów na telefonie)
+- Ostatnia partia dużych okien (pety, tablica questów, kowal; Karol: „Tak jest”). Okno petów ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: Pety na telefonie)`.
+- **Góra:** większy X, „+” plecaka ok. 33 px obok licznika. **Pas EQUIPPED:** wyższe napisy EQUIPPED i TEAM BONUS, wiersze premii ok. 11–12 px. **Plecak 6 × 3 bez zmian** (przeciąganie petów zostaje): kafelek to większa ikona, pod nią Rybki/s (w trybie sprzedaży powód: EQUIPPED, IN PEN, LAST COPY) na całą szerokość — nazwy peta na kafelku na telefonie nie ma (nie mieści się w 11 px), jest na karcie; większe znaczki x2, PEN i „!”. **Dół:** EQUIP BEST / UNEQUIP ALL / SELL PETS po ok. 33 px wysokości, same napisy (ikony gwiazdy i metki tylko na komputerze). **Karta:** mniejszy kafel, wiersze BONUS / IN PET PEN / OWNED ok. 11–12 px (dwa ostatnie w dwóch liniach), krótszy dopisek „Keeps its last copy”, SELL i MERGE po ok. 33 px.
+- Narzędzie pomiaru: opcja `--pety` — gracz próby dostaje pety z obu jajek (haczyk „kup” pakietu petów) i zakłada najlepsze, żeby okno mierzyć z kafelkami i kartą.
+- Pomiar (Galaxy A06 poziomo, 799×359, 10 petów), przed → po: napisy < 11 px 30 → 0, przyciski < 32 px 7 → 0, ucięte 0 → 0; X 36×36 w bezpiecznym polu. Komputer: 0/0/0, panel w zrzucie bez różnicy (0,00% pikseli). Dwie rundy (druga: „+” przesunięty z licznika).
+- Nie sprawdzone: dotyk i przeciąganie na prawdziwym telefonie; tryb sprzedaży (SELL N FOR X, powody na kafelkach) i zielone „!” łączenia — w próbie nie było trzech kopii. W Studio; do graczy z publikacją.
+- Pliki: `src/client/OknoPetowClient.client.luau`, `tools/studio/ui_okna_telefon.py`; [[Zadania]].
+
 ## 2026-12-18 16:25 · Claude Code u Karola (wydanie 1690: kuźnia, EQ i Index na telefonie)
 - **Opublikowana wersja 1690 (16:20)**: kuźnia (FORGE, UPGRADE), ekwipunek i Index (PETS, ITEMS) ułożone na telefon (commity 872a5d80, 6ec545e1, 79d9cbb6). Kontrola przed wydaniem i próby po nim zgodne. Z dużych okien zostały: pety, tablica questów, kowal; okienka nad oknami (karta klejnotu, szanse zaklęć, bęben i karta wyniku kuźni, potwierdzenie zakupu) jeszcze nie ułożone pod telefon.
 - Pliki: [[Zadania]].

@@ -48,6 +48,11 @@ end
 CandyOkno.dopasuj(panel, true) -- okno w pikselach projektu, zmniejszane do ekranu razem z obrysami i ramkami
 -- Karol 17.12 (zadanie: napisy w oknie petów na telefonie, pytanie 246 a): drugi argument — na telefonie panel wypełnia
 -- ekran własnym rozmiarem (1740 × 1000); na komputerze bez zmian. Większe napisy na telefonie: ukladTelefonu() niżej.
+-- Karol 18.12 (zadanie: Pety na telefonie): osobny układ telefonu (OknoTelefon, wzór: okno maga i kuźnia) — opis przy
+-- ukladTelefonu(); telUklad mówi rysowaniu kafelków i karty, że okno jest w układzie telefonu (nil = jeszcze nie ustawiony)
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any
+local TelP = OknoTelefon.nowy()
+local telUklad: boolean? = nil
 
 local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
 local SLOTOW_PLECAKA = 18
@@ -197,7 +202,7 @@ local function rysujStopke()
 	end
 	local ikonaTryb = guzikTryb:FindFirstChild("Icon")
 	if ikonaTryb and ikonaTryb:IsA("GuiObject") then
-		ikonaTryb.Visible = not trybSprzedazy
+		ikonaTryb.Visible = not trybSprzedazy and not telUklad -- Karol 18.12 (zadanie: Pety na telefonie): na telefonie sam napis
 	end
 end
 
@@ -333,6 +338,23 @@ local function rysujPlecak()
 			dochod.Size = UDim2.fromScale(0.46, dochod.Size.Y.Scale)
 			ikona.Visible = dochod.Text ~= ""
 		end
+		if telUklad then
+			-- Karol 18.12 (zadanie: Pety na telefonie): Rybki/s albo powód na całą szerokość kafelka (bez ikony rybki), stałym
+			-- rozmiarem ≥ 11 px ekranu; znaczek PEN i zielone „!” łączenia większe
+			dochod.TextXAlignment = Enum.TextXAlignment.Center
+			dochod.Position, dochod.Size = UDim2.fromOffset(-4, 106), UDim2.fromOffset(185, 42)
+			ikona.Visible = false
+			local tag = znaczekZagrody(kom)
+			TelP:ustaw(tag, { Position = UDim2.fromOffset(62, 10), Size = UDim2.fromOffset(88, 46) })
+			local tagL = tag:FindFirstChild("Text")
+			TelP:ustaw(tagL and tagL:FindFirstChildOfClass("UIPadding"), { PaddingTop = UDim.new(0, 0), PaddingBottom = UDim.new(0, 0) })
+			TelP:napis(tagL, OknoTelefon.PX, OknoTelefon.PX_MIN)
+			local gotowy = kom:WaitForChild("Tile"):FindFirstChild("GotowyMerge")
+			if gotowy then
+				TelP:ustaw(gotowy, { Size = UDim2.fromScale(0.46, 0.46) })
+				TelP:napis(gotowy:FindFirstChildOfClass("TextLabel"), OknoTelefon.PX, OknoTelefon.PX_MIN)
+			end
+		end
 		poswiata.Visible = if trybSprzedazy then zaznaczone[p.pet] ~= nil else p.pet == wybrany
 		poswiata.BackgroundColor3 = if trybSprzedazy then CZERWONY else ZOLTY
 	end
@@ -378,8 +400,12 @@ local function rysujKarte()
 	Gwiazdki.karta(karta:WaitForChild("Owned") :: Frame, p, guzikZaloz, karta:WaitForChild("Pen") :: Frame)
 	local sell = karta:WaitForChild("SellButton") :: GuiObject
 	sell.Position = if guzikZaloz.Visible then POZ_SELL else UDim2.new(0.5, 0, POZ_SELL.Y.Scale, POZ_SELL.Y.Offset)
+	if telUklad then -- Karol 18.12 (zadanie: Pety na telefonie): SELL obok MERGE albo sam pośrodku, w dolnym pasie karty
+		sell.Position = UDim2.fromOffset(if guzikZaloz.Visible then 84 else 226, 686)
+	end
 	local n, powod = doSprzedazy(p)
 	napis(karta, "SellHint").Text = if n > 0 then "Sell one copy: " .. Liczby.skrot(p.sprzedaz or 0)
+		elseif telUklad then "Keeps its last copy" -- Karol 18.12 (zadanie: Pety na telefonie): krócej (wiersz OWNED mówi, gdzie jest)
 		elseif powod == "EQUIPPED" then "Equipped pet keeps its last copy"
 		else "Pet in the pen keeps its last copy"
 	napis(guzikSprzedaj, "Label").Text = if os.clock() < potwierdzenieKarty then "SURE?" else "SELL"
@@ -780,8 +806,103 @@ end
 -- zmieścił), opis pustej karty łamie się na dwa wiersze, a napis LOCKED pod kłódką (5 px na Galaxy A06, nieczytelny)
 -- chowa się — kłódka mówi to samo. Na komputerze wszystko wraca do wartości z modelu. Ustawiane przy każdym otwarciu.
 local POWIEKSZ_TEL = 1.4
+
+-- Karol 18.12 (zadanie: Pety na telefonie): pigułka z trzech kawałków (ArtL / ArtM / ArtR w skali guzika) na nowy rozmiar
+-- w pikselach projektu — końce zachowują proporcje grafiki (szerokość końca rośnie z wysokością guzika)
+local function pigulkaTel(b: GuiObject, w: number, h: number, poz: UDim2?)
+	local L, M, R = b:FindFirstChild("ArtL"), b:FindFirstChild("ArtM"), b:FindFirstChild("ArtR")
+	if not (L and M and R and L:IsA("GuiObject") and M:IsA("GuiObject") and R:IsA("GuiObject")) then
+		return
+	end
+	local w0, h0 = OknoTelefon.bok(b, "X"), OknoTelefon.bok(b, "Y")
+	local k = h / math.max(1, h0) * w0 / w -- przelicznik ułamka szerokości końca
+	local koniec = L.Size.X.Scale * k
+	local zakladka = math.max(0, L.Size.X.Scale - M.Position.X.Scale) * k
+	TelP:ustaw(b, { Size = UDim2.fromOffset(w, h), Position = poz or b.Position })
+	TelP:ustaw(L, { Position = UDim2.fromScale(0, 0), Size = UDim2.fromScale(koniec, 1) })
+	TelP:ustaw(M, { Position = UDim2.fromScale(koniec - zakladka, 0), Size = UDim2.fromScale(1 - 2 * (koniec - zakladka), 1) })
+	TelP:ustaw(R, { Position = UDim2.fromScale(1 - koniec, 0), Size = UDim2.fromScale(koniec, 1) })
+end
+
+-- Karol 18.12 (zadanie: Pety na telefonie): układ telefonu — okno maleje na Galaxy A06 do ok. 0,32, więc napisy mają
+-- ≥ 36 px projektu (≥ 11 px ekranu, stały rozmiar zamiast TextScaled), a przyciski ≥ 104 px (≥ 32 px). Góra: X 112 px,
+-- „+” plecaka 104 px. Pas EQUIPPED: wyższe napisy EQUIPPED / TEAM BONUS i wiersze premii. Plecak 6 × 3 bez zmian
+-- (przeciąganie petów zostaje), ale kafelek to większa ikona i pod nią Rybki/s (albo powód w trybie sprzedaży) na całą
+-- szerokość — bez nazwy peta (nazwa jest na karcie). Dół: EQUIP BEST / UNEQUIP ALL / SELL PETS po 104 px, same napisy.
+-- Karta: mniejszy kafel, wiersze BONUS / IN PET PEN / OWNED z napisem ≥ 11 px (dwa ostatnie w dwóch liniach), krótszy
+-- dopisek sprzedaży, SELL i MERGE po 104 px. Na komputerze bez zmian (OknoTelefon przywraca pierwotne wartości).
+local function ukladTelefonuNowy(tel: boolean)
+	TelP.aktywny = true
+	local PX, MIN = OknoTelefon.PX, OknoTelefon.PX_MIN
+	local function o(x: number, y: number): UDim2
+		return UDim2.fromOffset(x, y)
+	end
+	-- góra
+	TelP:ustaw(panel:FindFirstChild("CloseButton"), { Size = o(112, 112) })
+	TelP:ustaw(panel:FindFirstChild("PlusButton"), { Position = o(374, 105), Size = o(104, 104) }) -- obok licznika, nie na nim
+	-- pas EQUIPPED (1088 × 174)
+	TelP:napis(pas:FindFirstChild("Label"), PX, MIN, { Position = o(24, 4), Size = o(230, 44) })
+	TelP:napis(pas:FindFirstChild("BonusLabel"), PX, MIN, { Position = o(526, 4), Size = o(320, 44) })
+	for i = 1, 2 do
+		local b = pas:FindFirstChild("Bonus" .. i)
+		TelP:ustaw(b, { Position = o(526, 52 + (i - 1) * 60), Size = o(542, 54) })
+		TelP:napis(b and b:FindFirstChild("Text"), PX, MIN, { Position = UDim2.fromScale(0.026, 0.08), Size = UDim2.fromScale(0.95, 0.84) })
+	end
+	-- plecak: komórki 177 × 154 (6 × 3), kafel 105 px u góry, pod nim Rybki/s (położenie ustawia rysujPlecak)
+	TelP:ustaw(plecak, { Position = o(85, 358), Size = o(1088, 462) })
+	for _, kom in ipairs(komorki) do
+		TelP:ustaw(kom:FindFirstChild("Tile"), { Position = o(36, 2), Size = o(105, 105) })
+		TelP:ustaw(kom:FindFirstChild("Glow"), { Position = o(29, -5), Size = o(119, 119) })
+		local licznik = kom:FindFirstChild("Count")
+		TelP:ustaw(licznik, { Position = o(108, -8), Size = o(68, 48) })
+		TelP:napis(licznik and licznik:FindFirstChild("Text"), PX, MIN)
+		TelP:ustaw(kom:FindFirstChild("Mark"), { Position = o(20, -10), Size = o(46, 46) })
+		TelP:ustaw(kom:FindFirstChild("PetName"), { Visible = false })
+		TelP:napis(kom:FindFirstChild("Income"), PX, MIN, { Position = o(-4, 106), Size = o(185, 42),
+			TextXAlignment = Enum.TextXAlignment.Center })
+	end
+	TelP:ustaw(komunikat, { Position = o(109, 392), Size = o(870, 58) })
+	TelP:napis(komunikat:FindFirstChild("Text"), PX, MIN, { Position = UDim2.fromScale(0.04, 0.1), Size = UDim2.fromScale(0.92, 0.8) })
+	-- dół: trzy guziki 353 × 104, same napisy (ikony gwiazdy i metki tylko na komputerze)
+	for i, b in ipairs({ guzikNajlepsze, guzikZdejmij, guzikTryb }) do
+		pigulkaTel(b, 353, 104, o(262 + (i - 1) * 367, 876))
+		TelP:napis(b:FindFirstChild("Label"), 40, MIN, { Position = UDim2.fromScale(0.07, 0.2), Size = UDim2.fromScale(0.86, 0.6) })
+		TelP:ustaw(b:FindFirstChild("Icon"), { Visible = false })
+	end
+	-- karta (452 × 752): nagłówek, kafel, rzadkość, BONUS, IN PET PEN, OWNED, dopisek, SELL / MERGE
+	TelP:ustaw(karta, { Position = o(1189, 176), Size = o(452, 752) })
+	TelP:ustaw(karta:FindFirstChild("Header"), { Position = o(10, 10), Size = o(432, 62) })
+	TelP:napis(karta:FindFirstChild("PetName"), 40, MIN, { Position = o(30, 18), Size = o(392, 46) })
+	TelP:ustaw(karta:FindFirstChild("Tile"), { Position = o(166, 78), Size = o(120, 120) })
+	local licznikK = karta:FindFirstChild("Count")
+	TelP:ustaw(licznikK, { Position = o(262, 76), Size = o(68, 48) })
+	TelP:napis(licznikK and licznikK:FindFirstChild("Text"), PX, MIN)
+	TelP:napis(karta:FindFirstChild("Rarity"), PX, MIN, { Position = o(20, 200), Size = o(412, 42) })
+	local y = 246
+	for _, n in ipairs({ "Bonus", "Pen", "Owned" }) do
+		local f = karta:FindFirstChild(n)
+		local h = if n == "Bonus" then 86 else 122
+		TelP:ustaw(f, { Position = o(20, y), Size = o(412, h) })
+		TelP:napis(f and f:FindFirstChild("Label"), PX, MIN, { Position = o(14, 2), Size = o(330, 40) })
+		TelP:napis(f and f:FindFirstChild("Text"), PX, MIN, { Position = o(14, 40), Size = o(384, h - 44), TextWrapped = n ~= "Bonus" })
+		y += h + 4
+	end
+	TelP:napis(karta:FindFirstChild("SellHint"), PX, MIN, { Position = o(20, y), Size = o(412, 42) })
+	pigulkaTel(guzikSprzedaj, 148, 104)
+	TelP:napis(guzikSprzedaj:FindFirstChild("Label"), 40, MIN, { Position = UDim2.fromScale(0.07, 0.2), Size = UDim2.fromScale(0.86, 0.6) })
+	pigulkaTel(guzikZaloz, 284, 104, o(300, 686))
+	TelP:napis(guzikZaloz:FindFirstChild("Label"), 40, MIN, { Size = UDim2.fromScale(0.86, 0.6) })
+	TelP:napis(karta:FindFirstChild("Empty"), PX, MIN, { Position = o(30, 300), Size = o(392, 130), TextWrapped = true })
+end
+
 local function ukladTelefonu()
 	local tel = CandyOkno.telefon()
+	-- Karol 18.12 (zadanie: Pety na telefonie): układ ustawia się tylko przy zmianie ekranu (telefon ↔ komputer)
+	if tel == telUklad then
+		return
+	end
+	telUklad = tel
+	TelP:przywroc()
 	for _, d in ipairs(panel:GetDescendants()) do
 		if d:IsA("UITextSizeConstraint") then
 			local model = d:GetAttribute("MaxModelu")
@@ -802,6 +923,9 @@ local function ukladTelefonu()
 	local pusta = karta:FindFirstChild("Empty")
 	if pusta and pusta:IsA("TextLabel") then
 		pusta.TextWrapped = tel
+	end
+	if tel then
+		ukladTelefonuNowy(tel) -- Karol 18.12 (zadanie: Pety na telefonie)
 	end
 end
 

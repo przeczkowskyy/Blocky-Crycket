@@ -4,7 +4,11 @@
 
     python -B tools/studio/ui_okna_telefon.py <folder wyników poza repo> [--urzadzenie samsung_galaxy_a06]
                                               [--studio <id>] [--tylko Equipment,Pets] [--bez-telefonu]
-                                              [--czekaj 1.6]
+                                              [--czekaj 1.6] [--pety]
+
+--pety (Karol 18.12, zadanie: Pety na telefonie): przed oknami gracz próby dostaje pety z obu jajek (haczyk „kup”
+pakietu swiat/pety_proba z wymuszonym losem, Złoto w atrybucie jak w próbie petów) i zakłada najlepsze — okno Pets
+mierzy się wtedy z kafelkami (nazwa, liczba kopii, Rybki/s), kartą peta i premią drużyny. Tylko w próbie (świeży gracz).
 
 Karol 18.12.2026 (zadanie: okna na telefonie). Wzór: swiat/poradnik/testy/proba_telefon.py — telefon przez
 StudioDeviceSimulatorService (LandscapeLeft) w Edit, Play przez tools/studio_mcp.py (znacznik próby: świeży gracz bez
@@ -405,6 +409,31 @@ for _, g in tymczasowe do g:Destroy() end
 return H:JSONEncode(wynik)
 '''
 
+# Karol 18.12 (zadanie: Pety na telefonie): pety dla gracza próby — Złoto, zakupy z wymuszonym losem, zwolnienie blokady
+PETY_SERWER = GR + r'''
+local k = workspace:FindFirstChild("PetyProba")
+local s = k and k:FindFirstChild("Sygnaly") and k.Sygnaly:FindFirstChild("SterowanieSerwera")
+if not s then return "brak PetyProba/Sygnaly/SterowanieSerwera" end
+gracz:SetAttribute("Gold", 1000000)
+local straznik = gracz:GetAttribute("PokonalStraznikaBagna")
+gracz:SetAttribute("PokonalStraznikaBagna", true) -- jajko Bagna (jak w próbie petów)
+local n = 0
+for _, jajko in { "jajko_lesne", "jajko_bagienne" } do
+	for _, r in { 0.1, 0.6, 0.8, 0.9, 0.995, 0.1 } do
+		pcall(function() s:Invoke("zwolnij", gracz) end)
+		local ok = pcall(function() s:Invoke("kup", gracz, jajko, r) end)
+		if ok then n += 1 end
+		task.wait(0.3)
+	end
+end
+pcall(function() s:Invoke("zwolnij", gracz) end)
+gracz:SetAttribute("PokonalStraznikaBagna", straznik)
+return "zakupy: " .. n
+'''
+PETY_KLIENT = ('local ok, w = pcall(function() return game:GetService("ReplicatedStorage"):WaitForChild("OknoPetow", 10)'
+               ':InvokeServer("najlepsze") end) '
+               'return if ok and type(w) == "table" and w.pety then "pety: " .. #w.pety else "najlepsze: " .. tostring(w)')
+
 CHOWAJ_PORADNIK = ('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("Poradnik") '
                    'if g and g.Enabled then g.Enabled = false return "schowany" end return g and "wyłączony" or "brak"')
 
@@ -669,6 +698,9 @@ def main(argv):
                                           'return tostring(h ~= nil and h.Enabled)', "Client"), 30)
             time.sleep(2.0)
             log("poradnik u klienta:", luau(CHOWAJ_PORADNIK, "Client"))
+            if "--pety" in argv:  # Karol 18.12 (zadanie: Pety na telefonie)
+                log("pety:", luau(PETY_SERWER, "Server"), "·", luau(PETY_KLIENT, "Client"))
+                time.sleep(1.0)
             if not tylko or "HUD" in tylko:
                 sprawdz("O%02d" % nr, "o%02d_HUD" % nr, "HUD po wyborze klasy", [{"g": "HUD"}])
                 nr += 1
