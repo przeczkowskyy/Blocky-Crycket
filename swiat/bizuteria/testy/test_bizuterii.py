@@ -49,10 +49,20 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(czytaj("DaneBizuterii.luau"), t, "uruchom python -B swiat/bizuteria/dane.py")
 
     def test_katalog(self):
-        self.assertEqual(len(D["przedmioty"]), 33)
+        # Karol 18.12 (zadanie: biżuteria Pustyni): 33 wspólne (3 × 11) + 11 własnych sztuk Pustyni = 44
+        self.assertEqual(len(D["przedmioty"]), 44)
+        wspolne = [p for p in D["przedmioty"].values() if "kraina" not in p]
+        pustynia = [p for p in D["przedmioty"].values() if p.get("kraina") == "pustynia"]
+        self.assertEqual((len(wspolne), len(pustynia)), (33, 11))
         for typ in ("Amulet", "Ring", "Trinket"):
-            rz = [p["rzadkosc"] for p in D["przedmioty"].values() if p["typ"] == typ]
+            rz = [p["rzadkosc"] for p in wspolne if p["typ"] == typ]
             self.assertEqual(sorted(rz), sorted(["common"] * 4 + ["rare"] * 3 + ["epic"] * 2 + ["legendary", "unique"]), typ)
+        # Pustynia: 4 naszyjniki, 3 pierścienie, 4 talizmany; rozkład 4 / 3 / 2 / 1 / 1 jak jeden typ Dżungli (D-250: tylko ikony)
+        self.assertEqual({t: len([p for p in pustynia if p["typ"] == t]) for t in ("Amulet", "Ring", "Trinket")},
+                         {"Amulet": 4, "Ring": 3, "Trinket": 4})
+        self.assertEqual(sorted(p["rzadkosc"] for p in pustynia),
+                         sorted(["common"] * 4 + ["rare"] * 3 + ["epic"] * 2 + ["legendary", "unique"]))
+        self.assertEqual(len({p["nazwa"] for p in D["przedmioty"].values()}), 44, "nazwy EN muszą być różne")
         for p in D["przedmioty"].values():
             n = {"common": 1, "rare": 1, "epic": 2, "legendary": 2, "unique": 3}[p["rzadkosc"]]
             self.assertEqual(len(p["stat"]), n, p["id"])
@@ -92,13 +102,15 @@ class TestRegul(unittest.TestCase):
 
     def test_lepszy_zostaje(self):
         d, _w, _z = L.otworz(D, L.nowe(D), LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.5], 0)
-        d, _w, _z = L.otworz(D, d, WSZYSTKIE, 1, [0.01, 0.01, 0.999, 0.0, 0.0, 0.999], 0)
+        # Karol 18.12: los 0.999 w puli z Pustynią wybiera Pustynię (własne sztuki), więc duplikat wspólnej sztuki
+        # sprawdzamy w puli trzech wspólnych krain (najwyższa = Dżungla)
+        d, _w, _z = L.otworz(D, d, KR[:3], 1, [0.01, 0.01, 0.999, 0.0, 0.0, 0.999], 0)
         e = L.egzemplarzId(d, "BizN01")
-        self.assertEqual((e["kraina"], e["oceny"]["LUCK"], e["plus"]), (KR[-1], "SSS", 1))  # Karol 18.12: najwyższa kraina puli = Pustynia
-        self.assertEqual(L.wartosci(D, e)[0]["wartosc"], D["krainy"][KR[-1]]["baza"] * 2)  # 12 × 1 × 2
+        self.assertEqual((e["kraina"], e["oceny"]["LUCK"], e["plus"]), (KR[2], "SSS", 1))
+        self.assertEqual(L.wartosci(D, e)[0]["wartosc"], D["krainy"][KR[2]]["baza"] * 2)  # 9 × 1 × 2
 
     def test_mod(self):
-        d, _w, _z = L.otworz(D, L.nowe(D), WSZYSTKIE, 1, [0.999, 0.99, 0.0, 0.0, 0.0, 0.999], 0)  # Unique talizman
+        d, _w, _z = L.otworz(D, L.nowe(D), KR[:3], 1, [0.999, 0.99, 0.0, 0.0, 0.0, 0.999], 0)  # Unique talizman (wspólne)
         e = d["egzemplarze"][0]
         self.assertEqual(e["id"], "BizT11")
         ok, d = L.zaloz(D, d, e["uid"])
@@ -107,6 +119,18 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(set(m["statystyki"]), {"Armor", "Constitution", "Luck"})
         for v in m["statystyki"].values():
             self.assertTrue(1 <= v <= 1000)
+
+    def test_mod_pustynia(self):
+        """Karol 18.12: Unique Pustyni (Ankh Dziewięciu Żyć) — statystyki z krainy Pustynia (baza 12, dodatkowa 8, ×2 Unique)."""
+        d, w, _z = L.otworz(D, L.nowe(D), WSZYSTKIE, 1, [0.999, 0.5, 0.0, 0.0, 0.0, 0.999], 0)
+        e = d["egzemplarze"][0]
+        self.assertEqual((e["id"], e["kraina"], w[0]["rzadkosc"]), ("BizN15", "pustynia", "unique"))
+        ok, d = L.zaloz(D, d, e["uid"])
+        m = L.mod(D, d)
+        self.assertEqual(set(m["statystyki"]), {"Strength", "Intelligence", "Constitution"})
+        self.assertNotIn("lup", m)   # premia Ankh to ⚙ (silnik walki), nie łup
+        K = D["krainy"]["pustynia"]
+        self.assertEqual([x["wartosc"] for x in L.wartosci(D, e)], [K["baza"] * 2, K["dodatkowa"] * 2, K["dodatkowa"] * 2])
 
     def test_czyste(self):
         c = L.czyste(D, {"egzemplarze": [{"uid": "a", "id": "BizP01", "kraina": "bagno", "oceny": {"STR": "B"}, "plus": 2},
@@ -169,14 +193,38 @@ class TestJednejSakwy(unittest.TestCase):
                     self.assertEqual(n[k], 0, (p, k))
 
     def test_szanse_rzadkosci_bez_zmian(self):
-        """Te same losy → te same rzadkości i sztuki niezależnie od puli krain (D-281: szanse bez zmian)."""
+        """Te same losy → te same rzadkości niezależnie od puli krain (D-281: szanse bez zmian); sztuki te same, o ile
+        kraina sztuki jest wspólna (Karol 18.12: Pustynia losuje własne sztuki, więc tam sztuka inna, rzadkość ta sama)."""
         r = random.Random(2811)
         for _ in range(200):
             ile = r.choice(D["otwarcia"]["ile"])
             losy = [r.random() for _ in range(6 * ile)]
-            a = [(x["rzadkosc"], x["id"]) for x in L.otworz(D, L.nowe(D), LAS, ile, losy, 0)[1]]
-            b = [(x["rzadkosc"], x["id"]) for x in L.otworz(D, L.nowe(D), WSZYSTKIE, ile, losy, 0)[1]]
-            self.assertEqual(a, b)
+            a = L.otworz(D, L.nowe(D), LAS, ile, losy, 0)[1]
+            b = L.otworz(D, L.nowe(D), WSZYSTKIE, ile, losy, 0)[1]
+            self.assertEqual([x["rzadkosc"] for x in a], [x["rzadkosc"] for x in b])
+            for i in range(ile):
+                if b[i]["kraina"] != "pustynia":
+                    self.assertEqual(L.losujPrzedmiot(D, b[i]["rzadkosc"], losy[6 * i + 1], "las"), b[i]["id"])
+
+    def test_pustynia_losuje_swoje_sztuki(self):
+        """Karol 18.12 (zadanie: biżuteria Pustyni): sztuka Pustyni tylko z krainą Pustynia i odwrotnie."""
+        wlasne = {pid for pid, p in D["przedmioty"].items() if p.get("kraina") == "pustynia"}
+        self.assertEqual(len(wlasne), 11)
+        r = random.Random(1218)
+        widziane = set()
+        for _ in range(400):
+            ile = r.choice(D["otwarcia"]["ile"])
+            wy = L.otworz(D, L.nowe(D), WSZYSTKIE, ile, [r.random() for _ in range(6 * ile)], 0)[1]
+            for x in wy:
+                widziane.add(x["id"])
+                self.assertEqual(x["id"] in wlasne, x["kraina"] == "pustynia", x)
+                self.assertEqual(D["przedmioty"][x["id"]]["rzadkosc"], x["rzadkosc"], x)
+        self.assertEqual(len(widziane), 44, "każda z 44 sztuk wypada")
+        for k in ("las", "bagno", "dzungla"):
+            for rz, lista in D["pule"][k].items():
+                self.assertTrue(lista and not (set(lista) & wlasne), (k, rz))
+        for rz, lista in D["pule"]["pustynia"].items():
+            self.assertTrue(lista and set(lista) <= wlasne, rz)
 
     def test_zwrot_po_maks_z_ceny_sakwy(self):
         d = L.nowe(D)
@@ -326,7 +374,7 @@ class TestSprzedazy(unittest.TestCase):
         e = _egz("BizN08", "bagno")
         e["oceny"] = {"INT": "F", "LUCK": "SSS"}
         self.assertEqual(L.cenaSprzedazy(D, e), math.floor(300 * 0.5 * 1.4))
-        # cała kolekcja (33 sztuki, Dżungla, SSS, +5) mieści się w limicie przychodu dwóch wywołań po maksNaRaz
+        # cała kolekcja (44 sztuki, Dżungla, SSS, +5) mieści się w limicie przychodu dwóch wywołań po maksNaRaz
         cala = sum(L.cenaSprzedazy(D, _egz(pid, "dzungla", "SSS", 5)) for pid in D["przedmioty"])
         self.assertLess(cala, 2 * self.SP["kwotaMaks"])
         self.assertEqual(self.SP["udzial"], {"common": 0.15, "rare": 0.25, "epic": 0.5, "legendary": 1.2, "unique": 2.0})

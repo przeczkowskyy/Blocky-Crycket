@@ -21,8 +21,8 @@ ZRODLA = os.path.join(TU, "zrodla")
 PLIK = os.path.join(ZRODLA, "DaneBizuterii.luau")
 # mapa ikon dla okna u maga (klient): id sztuki / sakwy krainy -> rbxassetid z assets/manifest.json
 PLIK_IKON = os.path.join(REPO, "src", "shared", "IkonyBizuterii.luau")
-# Karol 18.12 (zadanie: braki Pustyni): sakwa Pustyni dostaje na razie ikonę sakwy Dżungli — arkusz pustynia_bizuteria.jpg jeszcze nie powstał
-WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla", "pustynia": "BizWorekDzungla"}
+# Karol 18.12 (zadanie: biżuteria Pustyni): sakwa Pustyni = sakwa Dżungli przebarwiona na piaskowe złoto (tools/bizuteria_worek_pustynia.py)
+WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla", "pustynia": "BizWorekPustynia"}
 
 
 class BladDanych(Exception):
@@ -41,14 +41,21 @@ def podstawa():
     R = U["rzadkosci"]
     if abs(sum(R["szanse"].values()) - 100) > 1e-9:
         raise BladDanych("szanse rzadkości nie sumują się do 100")
-    przedmioty, kolejnosc, pule = {}, [], {r: [] for r in R["kolejnosc"]}
+    przedmioty, kolejnosc, pule = {}, [], {k: {r: [] for r in R["kolejnosc"]} for k in U["krainy"]["kolejnosc"]}
+    wlasne = {k: [] for k in U["krainy"]["kolejnosc"]}   # sztuki przypisane do krainy (pole `kraina`)
+    wspolne = []                                          # sztuki bez pola `kraina` — pula krain bez własnych sztuk
     for p in U["przedmioty"]:
         if p["id"] in przedmioty or p["typ"] not in U["typy"] or p["rzadkosc"] not in R["kolejnosc"]:
             raise BladDanych("zły przedmiot " + p["id"])
+        # Karol 18.12 (zadanie: biżuteria Pustyni): pole `kraina` = sztuka tylko z tej krainy (dziś Pustynia)
+        if "kraina" in p and p["kraina"] not in wlasne:
+            raise BladDanych("zła kraina %s w %s" % (p["kraina"], p["id"]))
         for s in p["stat"]:
             if s not in U["statystyki"]:
                 raise BladDanych("zła statystyka %s w %s" % (s, p["id"]))
         w = {"id": p["id"], "typ": p["typ"], "rzadkosc": p["rzadkosc"], "nazwa": p["nazwa"], "stat": list(p["stat"])}
+        if "kraina" in p:
+            w["kraina"] = p["kraina"]
         if "premia" in p:
             w["premia"] = {"tekst": p["premia"]["tekst"]}
             if "lup" in p["premia"]:
@@ -57,7 +64,14 @@ def podstawa():
                 w["premia"]["silnik"] = dict(p["premia"]["silnik"])
         przedmioty[p["id"]] = w
         kolejnosc.append(p["id"])
-        pule[p["rzadkosc"]].append(p["id"])
+        (wlasne[p["kraina"]] if "kraina" in p else wspolne).append(p["id"])
+    # pula krainy: jej własne sztuki, a gdy jej nie ma — wspólne (Las, Bagno, Dżungla); każda rzadkość musi mieć sztukę
+    for k in pule:
+        for pid in (wlasne[k] or wspolne):
+            pule[k][przedmioty[pid]["rzadkosc"]].append(pid)
+        for r in R["kolejnosc"]:
+            if not pule[k][r]:
+                raise BladDanych("kraina %s: pusta pula rzadkości %s" % (k, r))
     kr = {k: dict(U["krainy"][k]) for k in U["krainy"]["kolejnosc"]}
     D = {
         "kontener": U["kontener"], "zdalna": U["zdalna"], "prefiks": U["prefiks"], "stan": dict(U["stan"]),
@@ -134,8 +148,10 @@ def przypadki(D):
     for x in (0.0, 0.17, 0.5, 0.93, 0.999):
         dodaj("ocenaZLosu", x)
         dodaj("losujRzadkosc", x)
-    for r in D["rzadkosci"]["kolejnosc"]:
-        dodaj("losujPrzedmiot", r, 0.61)
+    for k in D["kolejnoscKrain"]:   # Karol 18.12: pula zależy od krainy (Pustynia ma własne sztuki)
+        for r in D["rzadkosci"]["kolejnosc"]:
+            for x in (0.0, 0.61, 0.999):
+                dodaj("losujPrzedmiot", r, x, k)
     # D-281: pula krain z atrybutów gracza (las od początku, bagno po Strażniku Lasu, dżungla po Strażniku Bagna)
     KR = D["kolejnoscKrain"]
     a_bagno, a_dzungla = D["krainy"][KR[1]]["atrybut"], D["krainy"][KR[2]]["atrybut"]
@@ -146,7 +162,7 @@ def przypadki(D):
         for x in (0.0, 0.4, 0.6, 0.999):
             dodaj("losujKraine", kr, x)
     dane = L.nowe(D)
-    for i, (n, ile) in enumerate(((1, 1), (1, 10), (2, 5), (3, 2), (1, 10), (3, 10))):
+    for i, (n, ile) in enumerate(((1, 1), (1, 10), (2, 5), (3, 2), (1, 10), (3, 10), (4, 10), (4, 5), (4, 10))):
         kr = KR[:n]
         losy = [round(los.random(), 6) for _ in range(6 * ile)]
         if i == 1:

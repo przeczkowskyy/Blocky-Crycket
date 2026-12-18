@@ -331,7 +331,8 @@ function M.zbuduj(ctx: any): any
 		pulaLbl.Text = if #otwarte > 0 then "JEWELS FROM: " .. table.concat(otwarte, " + ") else ""
 		warunekLbl.Text = warunek
 		warunekLbl.Visible = warunek ~= ""
-		local tonKrainy = { las = Color3.fromRGB(170, 255, 150), bagno = Color3.fromRGB(150, 230, 210), dzungla = Color3.fromRGB(255, 220, 120) }
+		local tonKrainy = { las = Color3.fromRGB(170, 255, 150), bagno = Color3.fromRGB(150, 230, 210), dzungla = Color3.fromRGB(255, 220, 120),
+			pustynia = Color3.fromRGB(255, 198, 90) } -- Karol 18.12 (zadanie: biżuteria Pustyni): piaskowe złoto
 		poswiata.ImageColor3 = tonKrainy[naj] or BIALY
 		local rybki = stan and stan.rybki or 0
 		for ile, b in pairs(guzikiIle) do

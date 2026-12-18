@@ -86,6 +86,7 @@ Paweł 11.12 (poprawka): na każdy typ 4 Common, 3 Rare, 2 Epic, 1 Legendary i 1
 
 ## Stan implementacji (11.12.2026, agent Pawła)
 - [x] 33 ikony i 3 sakwy krain wgrane do Roblox (manifest, `src/shared/IkonyBizuterii.luau`).
+- [x] **Pustynia (18.12.2026, Karol, wartości robocze, pytanie 239):** czwarta kraina puli (sakwa 900 Rybek, odblokowanie po Strażniku Dżungli) i 11 własnych sztuk Pustyni (4 / 3 / 2 / 1 / 1; ikony z arkusza Higgsfield, bez modeli 3D) — razem 44 sztuki w katalogu; Pustynia losuje tylko swoje 11, pozostałe krainy wspólne 33; ikona sakwy przebarwiona z Dżungli, model 3D sakwy Pustyni jeszcze nie. Szczegóły: `swiat/bizuteria/README.md`.
 - [x] Model i animacja sakwy w Blenderze (`swiat/bizuteria_scenka/sakwa_blender.py`, klucze `wynik/sakwa_anim.json`).
 - [x] Serwer `Workspace/Bizuteria` (losowanie, gwarancja Epic przy x10, łączenie +1…+5, Rybki, Modyfikatory walki, darmowa sakwa od Strażnika) — próba Play 7/7.
 - [x] Zakładka **JEWELRY** w oknie maga (`src/client/StronaBizuterii.luau`): kolekcja 33 sztuk z filtrami, sakwy Forest / Swamp / Jungle, x1 / x2 / x5 / x10 z ceną, OPEN FREE, CHANCES i RULES, karta sztuki z egzemplarzami i EQUIP / UNEQUIP. Sprawdzone w Play (x10 = 1080 Rybek, darmowa = 0).

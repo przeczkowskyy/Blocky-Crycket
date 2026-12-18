@@ -163,8 +163,10 @@ function L.losujRzadkosc(D: any, los: number): string
 	return K[1]
 end
 
-function L.losujPrzedmiot(D: any, r: string, los: number): string
-	local lista = D.pule[r]
+-- Karol 18.12 (zadanie: biżuteria Pustyni): pula sztuk zależy od krainy (D.pule[kraina][rzadkość]) — Pustynia ma własne
+-- sztuki, Las / Bagno / Dżungla wspólne
+function L.losujPrzedmiot(D: any, r: string, los: number, kraina: string): string
+	local lista = D.pule[kraina][r]
 	return lista[math.min(#lista, math.floor(los * #lista) + 1)]
 end
 
@@ -273,13 +275,13 @@ function L.otworz(D: any, dane: any, krainy: { string }, ile: number, losy: { nu
 	local LACZ = D.laczenie
 	for i = 1, ile do
 		local b = 6 * (i - 1)
-		local pid = L.losujPrzedmiot(D, rz[i], losy[b + 2])
+		local kraina = L.losujKraine(D, krainy, losy[b + 6]) -- kraina przed sztuką (ta sama liczba losu, inna kolejność)
+		local pid = L.losujPrzedmiot(D, rz[i], losy[b + 2], kraina)
 		local P = D.przedmioty[pid]
 		local oc = {}
 		for j, s in P.stat do
 			oc[s] = L.ocenaZLosu(D, losy[b + 2 + j])
 		end
-		local kraina = L.losujKraine(D, krainy, losy[b + 6])
 		local nowy = { uid = "b" .. tostring(w.nastepny), id = pid, kraina = kraina, oceny = oc, plus = 0, kiedy = kiedy }
 		local stary = L.egzemplarzId(w, pid)
 		local wyn: any = { id = pid, rzadkosc = rz[i], kraina = kraina, oceny = kopia(oc), nowy = stary == nil,

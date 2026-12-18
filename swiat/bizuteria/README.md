@@ -16,25 +16,40 @@ Spec i lista 33 sztuk: `B&C/Gra/Biżuteria — szkatułki, lista i łączenie du
 ## Pustynia w biżuterii (18.12.2026, Karol — zadanie „braki Pustyni”)
 Czwarta kraina puli (`krainy.kolejnosc`, `krainy.pustynia`): wartości **robocze** o krok wyżej niż Dżungla (baza 12, dodatkowa 8),
 waga 8 (1 / 2 / 4 / 8), cena sakwy 900 Rybek, odblokowanie `PokonalStraznikaDzungli` jak teleport DESERT; Strażnik Klepsydry
-(`straznik_klepsydry`, kontener `PustyniaPasGra`) daje darmową sakwę. Ikona sakwy Pustyni to na razie ikona sakwy Dżungli
-(`WOREK` w `dane.py`). Istniejące 33 sztuki działają na Pustyni bez zmian (sztuka dostaje wartość z krainy). Koszt ulepszania
-ocen i cennik sprzedaży miały już wpis Pustyni w `swiat/kuznia/ustawienia.json`. **Czego brakuje (nie zrobione):** 11 nowych sztuk
-biżuterii Pustyni z arkusza `assets/refs/przedmioty_pustynia/pustynia_bizuteria.jpg` (tylko ikony, bez modeli — D-250): ikony
-do `assets/manifest.json`, wpisy w `przedmioty` (id, EN/PL, typ, rzadkość, statystyki, premie legend i Unique), poprawione
-liczby w teście katalogu (dziś 33 = 3 × 11) i w spec. `B&C/Gra/Biżuteria — …`; własna ikona i model sakwy Pustyni
-(`Sakwy.pustynia`, `ReplicatedStorage/SakwyBizuterii`, `MODELE_SAKWY` i barwa poświaty `tonKrainy` w
-`src/client/StronaBizuterii.luau`).
+(`straznik_klepsydry`, kontener `PustyniaPasGra`) daje darmową sakwę. Koszt ulepszania ocen i cennik sprzedaży miały już wpis
+Pustyni w `swiat/kuznia/ustawienia.json`.
+
+**11 własnych sztuk Pustyni** (pole `kraina: "pustynia"` w `ustawienia.json`, ikony z arkusza
+`assets/refs/przedmioty_pustynia/pustynia_bizuteria.jpg`, bez modeli 3D — D-250; wartości robocze do decyzji, pytanie 239):
+naszyjniki `BizN12` Oasis Shell (C, INT), `BizN13` Amber Scarab (R, STR), `BizN14` Sphinx Eye (Legendary, DEX + INT, ⚙ krytyk
+podpala), `BizN15` Nine-Lives Ankh (Unique, STR + INT + CON, ⚙ raz na walkę poniżej 20% życia leczy 25%); pierścienie `BizP12`
+Lemonade Cap Ring (C, DEX), `BizP13` Oasis Drop Ring (R, INT), `BizP14` Caravan Signet (Epic, STR + LUCK); talizmany `BizT12`
+Pocket Cactus (C, ARM), `BizT13` Camel Bell (C, LUCK), `BizT14` Sun Disc Charm (R, CON), `BizT15` Pocket Hourglass (Epic,
+INT + ARM). Razem 4 / 3 / 2 / 1 / 1 jak jeden typ Dżungli; statystyki liczy kraina (baza 12, dodatkowa 8), więc na Pustyni
+zyskują automatycznie wzór Dżungli przeskalowany.
+- **Pula zależy od krainy:** `D.pule[kraina][rzadkość]`. Kolejność losu: rzadkość → kraina (waga) → sztuka z puli tej krainy.
+  Pustynia losuje tylko swoje 11, Las / Bagno / Dżungla tylko wspólne 33 (kraina z własnymi sztukami nie bierze wspólnych).
+  Te same liczby losu, więc szanse rzadkości i wyniki dla Lasu / Bagna / Dżungli bez zmian.
+- **Stare egzemplarze:** wspólna sztuka z krainą Pustynia, zdobyta przed tą zmianą (od otwarcia Pustyni 17.12), zostaje
+  ważna (`czyste` sprawdza tylko id i krainę); po zmianie nowe takie nie wypadają.
+- **Sakwa Pustyni:** ikona `BizWorekPustynia` = sakwa Dżungli przebarwiona na piaskowe złoto (`tools/bizuteria_worek_pustynia.py`,
+  bez generacji), poświata `tonKrainy.pustynia` w `StronaBizuterii`. Scena otwierania losuje model sakwy z trzech modeli
+  (`MODELE_SAKWY` = Las / Bagno / Dżungla, niezależnie od krainy), więc **modelu 3D sakwy Pustyni jeszcze nie ma** — wymaga
+  osobnego GLB z `swiat/bizuteria_scenka/sakwa.py` (przebarwienie palety) i wgrania zasobu.
+- Ikony: `tools/bizuteria_ikony_pustynia.py` (cięcie po kształtach, łańcuszki przycięte nad zawieszką, Kapsel bez bazgrołów).
+- Do zrobienia: premie ⚙ Oka Sfinksa i Ankh czekają na silnik walki (klucze `podpalenieKryt`, `leczeniePonizej` + `leczenie`),
+  spec w notatce sejfu (liczba sztuk, tabela Pustyni), model sakwy.
 
 ## Pliki
 | Plik | Co to |
 |---|---|
-| `ustawienia.json` | jedyne źródło liczb: sakwa, krainy (cena, wartości, waga, atrybut odblokowania), szanse, łączenie, 33 sztuki (nazwy EN dla gracza), premie, Strażnicy |
+| `ustawienia.json` | jedyne źródło liczb: sakwa, krainy (cena, wartości, waga, atrybut odblokowania), szanse, łączenie, 44 sztuki (33 wspólne + 11 Pustyni, nazwy EN dla gracza), premie, Strażnicy |
 | `dane.py` | generator `zrodla/DaneBizuterii.luau` (+ przypadki wzorcowe) i `src/shared/IkonyBizuterii.luau` (z manifestu; `--bez-ikon` pomija); oceny F–SSS bierze z `swiat/kuznia/ustawienia.json` |
 | `logika_bizuterii.py` + `zrodla/LogikaBizuterii.luau` | czysta logika z lustrem (losowanie, gwarancja, łączenie, wartości, założenie, Modyfikatory) |
 | `zrodla/SerwerBizuterii.server.luau` | `ReplicatedStorage/Bizuteria`, profil (pakiet `bizuteria`), Rybki, Modyfikatory, sakwy od Strażników |
 | `zbuduj.py` | kontener `Workspace/Bizuteria` (`--sucho`, `--skrypty`, `--usun`, `--publikacja`) |
 | `testy/test_bizuterii.py` | testy bez Studio (dane, reguły, lustro Python ↔ Luau w luau_mini, źródła, wydanie) |
-| `testy/proba_play.py` | próba w Play B01–B07 (ze znacznikiem próby — prawdziwy zapis nietknięty) |
+| `testy/proba_play.py` | próba w Play B01–B12 (ze znacznikiem próby — prawdziwy zapis nietknięty); `--tylko-pustynia` = B01, B11–B12, B07 |
 
 ## Styk — `ReplicatedStorage/Bizuteria` (RemoteFunction)
 | Wywołanie | Odpowiedź |

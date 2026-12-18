@@ -127,8 +127,10 @@ def losujRzadkosc(D, los):
     return K[0]
 
 
-def losujPrzedmiot(D, r, los):
-    lista = D["pule"][r]
+def losujPrzedmiot(D, r, los, kraina):
+    # Karol 18.12 (zadanie: biżuteria Pustyni): pula sztuk zależy od krainy (D.pule[kraina][rzadkość]) — Pustynia ma
+    # własne sztuki, Las / Bagno / Dżungla wspólne
+    lista = D["pule"][kraina][r]
     return lista[min(len(lista), _floor(los * len(lista)) + 1) - 1]
 
 
@@ -217,12 +219,12 @@ def otworz(D, dane, krainy, ile, losy, kiedy):
     zwrot = 0
     LACZ = D["laczenie"]
     for i in range(ile):
-        pid = losujPrzedmiot(D, rz[i], losy[6 * i + 1])
+        kraina = losujKraine(D, krainy, losy[6 * i + 5])   # kraina przed sztuką: ta sama liczba losu, inna kolejność
+        pid = losujPrzedmiot(D, rz[i], losy[6 * i + 1], kraina)
         P = D["przedmioty"][pid]
         oc = {}
         for j, s in enumerate(P["stat"]):
             oc[s] = ocenaZLosu(D, losy[6 * i + 2 + j])
-        kraina = losujKraine(D, krainy, losy[6 * i + 5])
         nowy = {"uid": "b%d" % w["nastepny"], "id": pid, "kraina": kraina, "oceny": oc, "plus": 0, "kiedy": kiedy}
         stary = egzemplarzId(w, pid)
         wyn = {"id": pid, "rzadkosc": rz[i], "kraina": kraina, "oceny": dict(oc), "nowy": stary is None,

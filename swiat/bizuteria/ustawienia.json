@@ -50,6 +50,7 @@
     "Trinket": {"nazwa": "Trinket", "litera": "T"}
   },
   "_premie_komentarz": "premia: lup = ułamki łupu z walk (Modyfikatory: lup.zloto / lup.doswiadczenie — działa od razu); silnik = wymaga zmian w silniku walki Karola (⚙), dziś nieaktywna — okno pokazuje ją jako 'soon'",
+  "_pustynia_przedmioty": "18.12.2026 (Karol, zadanie braki Pustyni; ROBOCZE do decyzji Pawła/Karola, notatka sejfu „Pustynia — sety, biżuteria i nowe Unique”, pytanie 239): 11 własnych sztuk Pustyni (pole `kraina`, BizN12–N15, BizP12–P14, BizT12–T15; rozkład 4 / 3 / 2 / 1 / 1 jak jeden typ Dżungli; statystyki liczone z krainy: baza 12, dodatkowa 8). Pole `kraina` = sztuka wypada tylko wtedy, gdy rzut wylosuje tę krainę, a kraina z własnymi sztukami nie losuje wspólnych 33 (Las, Bagno i Dżungla losują tylko wspólne 33). Premie legendy i Unique jak u pozostałych (⚙ — silnik walki: `podpalenieKryt`, `leczeniePonizej` + `leczenie`; dziś okno pokazuje je jako 'soon').",
   "przedmioty": [
     {"id": "BizN01", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Bell Collar", "pl": "Obroża z Dzwoneczkiem", "stat": ["LUCK"]},
     {"id": "BizN02", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Yarn String", "pl": "Sznurek z Kłębka", "stat": ["DEX"]},
@@ -83,7 +84,18 @@
     {"id": "BizT08", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Swamp Shaman Drum", "pl": "Bęben Bagiennego Szamana", "stat": ["CON", "ARM"]},
     {"id": "BizT09", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Treasure Hunter Compass", "pl": "Kompas Łowcy Skarbów", "stat": ["LUCK", "DEX"]},
     {"id": "BizT10", "typ": "Trinket", "rzadkosc": "legendary", "nazwa": "Golden Tuna Can", "pl": "Złota Puszka Tuńczyka", "stat": ["LUCK", "CON"], "premia": {"tekst": "+10% Fish from battles", "lup": {"zloto": 0.1}}},
-    {"id": "BizT11", "typ": "Trinket", "rzadkosc": "unique", "nazwa": "Royal Rattle", "pl": "Królewska Grzechotka", "stat": ["ARM", "CON", "LUCK"], "premia": {"tekst": "+10% Fish and +10% XP from battles", "lup": {"zloto": 0.1, "doswiadczenie": 0.1}}}
+    {"id": "BizT11", "typ": "Trinket", "rzadkosc": "unique", "nazwa": "Royal Rattle", "pl": "Królewska Grzechotka", "stat": ["ARM", "CON", "LUCK"], "premia": {"tekst": "+10% Fish and +10% XP from battles", "lup": {"zloto": 0.1, "doswiadczenie": 0.1}}},
+    {"id": "BizN12", "kraina": "pustynia", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Oasis Shell", "pl": "Muszelka z Oazy", "stat": ["INT"]},
+    {"id": "BizN13", "kraina": "pustynia", "typ": "Amulet", "rzadkosc": "rare", "nazwa": "Amber Scarab", "pl": "Bursztynowy Skarabeusz", "stat": ["STR"]},
+    {"id": "BizN14", "kraina": "pustynia", "typ": "Amulet", "rzadkosc": "legendary", "nazwa": "Sphinx Eye", "pl": "Oko Sfinksa", "stat": ["DEX", "INT"], "premia": {"tekst": "Critical hits set the enemy on fire", "silnik": {"podpalenieKryt": 1}}},
+    {"id": "BizN15", "kraina": "pustynia", "typ": "Amulet", "rzadkosc": "unique", "nazwa": "Nine-Lives Ankh", "pl": "Ankh Dziewięciu Żyć", "stat": ["STR", "INT", "CON"], "premia": {"tekst": "Once per battle, below 20% HP heals 25% HP", "silnik": {"leczeniePonizej": 0.2, "leczenie": 0.25}}},
+    {"id": "BizP12", "kraina": "pustynia", "typ": "Ring", "rzadkosc": "common", "nazwa": "Lemonade Cap Ring", "pl": "Pierścionek z Kapsla Lemoniady", "stat": ["DEX"]},
+    {"id": "BizP13", "kraina": "pustynia", "typ": "Ring", "rzadkosc": "rare", "nazwa": "Oasis Drop Ring", "pl": "Pierścień Kropli Oazy", "stat": ["INT"]},
+    {"id": "BizP14", "kraina": "pustynia", "typ": "Ring", "rzadkosc": "epic", "nazwa": "Caravan Signet", "pl": "Sygnet Karawany", "stat": ["STR", "LUCK"]},
+    {"id": "BizT12", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Pocket Cactus", "pl": "Kaktusik w Doniczce", "stat": ["ARM"]},
+    {"id": "BizT13", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Camel Bell", "pl": "Dzwonek Wielbłąda", "stat": ["LUCK"]},
+    {"id": "BizT14", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "rare", "nazwa": "Sun Disc Charm", "pl": "Talizman Tarczy Słońca", "stat": ["CON"]},
+    {"id": "BizT15", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Pocket Hourglass", "pl": "Kieszonkowa Klepsydra", "stat": ["INT", "ARM"]}
   ],
   "straznicy": {
     "_komentarz": "wygrana ze Strażnikiem krainy = jedna darmowa sakwa (pytanie 216, D-271; D-281: ta sama jedna sakwa, gatunki → kraina tylko do napisu OstatniaDarmowa); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",
