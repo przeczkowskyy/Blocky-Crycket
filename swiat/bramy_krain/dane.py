@@ -13,7 +13,7 @@ Bramy na końcu krain (las → Bagno, Bagno → Dżungla, Dżungla → Pustynia)
 z królem przy Bramie Leśnej (od 3.12.2026, rozmowa z przewodnikiem 2.12): z pokonanego strażnika wypada klucz krainy,
 kot gracza podchodzi i go podnosi, idzie do bramy, wbija klucz w kłódkę i przekręca, kłódka pęka z akcentem krainy,
 łańcuch spada, wrota (kopie lokalne) otwierają się na zawiasach, a zaraz potem leci przelot kamery przez krainę za bramą
-(„przelot” = id krainy w pakiecie swiat/cutscenka_biomu; Pustyni jeszcze tam nie ma — wtedy kamera wraca od razu).
+(„przelot” = id krainy w pakiecie swiat/cutscenka_biomu; od 18.12.2026 jest tam także Pustynia).
 Klucz jest tylko w scenie (sesja 30.11: „klucz nie trafia do gracza”) — do ekwipunku nic nie przybywa.
 Położeń nie ma w kodzie: brama z mapy w Workspace, przedbramie, zapora i prostokąt krainy z modułu DanePasa kontenera
 gry krainy. Bramę otwiera strażnik POPRZEDNIEJ krainy: Strażnik Gaju → brama Bagna (kłódka-żaba), Strażnik Topieli →

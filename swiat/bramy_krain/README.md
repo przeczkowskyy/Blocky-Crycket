@@ -41,8 +41,8 @@ cutscenki), gdy powstanie mapa i pakiet gry krainy (mapa z grupą `<Brama…>/Wr
    - `wrota` — skrzydła otwierają się na zawiasach (86°), kamera najeżdża w przejście;
    - `przelot` — `KotScenki.przelot` zostawia kamerę na tym ujęciu (atrybut kamery `PrzelotPoBramie`), prosi serwer
      cutscenki o przelot (`zamow`), serwer sprawdza prawo wejścia i „widział”, zapisuje „widział” (`WidzialPrzelot…`)
-     i gra przelot; kamerę za gracza oddaje klient cutscenki (Pustyni nie ma w pakiecie cutscenki — kamera wraca od
-     razu); przy wejściu do krainy przelot się już nie powtarza;
+     i gra przelot; kamerę za gracza oddaje klient cutscenki (od 18.12.2026 także Pustynia); przy wejściu do krainy przelot
+     się już nie powtarza;
    - `koniec` — kamera Custom, sterowanie, GUI, E i drążek wracają, prędkość chodu jak przed scenką.
    Przez całą scenkę tryb kinowy: czarne pasy, bez podpowiedzi E i drążka dotykowego, postacią prowadzi scenka;
    pomijanie przelotu jak w pakiecie cutscenki (przełącznik `Pomijanie`). Kod klucza (wyrzut, odbicie, podniesienie,
@@ -77,15 +77,14 @@ python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> --bramy-kra
 (ten sam Play co scenka króla; gracz 45 st przed przedbramiem, za miejscem strażnika; haczyk: atrybut strażnika jak
 z serwera pasa): B01 brama zamknięta z kłódką krainy; B02 scenka rusza sama po ok. 2,6 s, etapy po kolei (`klucz` →
 `podnosi` → `marsz` → `skok` → `wisi` → `obrot` → `pekniecie` → `wrota` → `przelot` → `koniec`, atrybut
-`BramaKrainyCzasy`), klucz widać w scenie; B03 w tej samej scenie przelot krainy za bramą (licznik +1, „widział”;
-Pustynia: bez przelotu, licznik bez zmian); B04 kamera Custom, E włączone, Animate, prędkość chodu jak przed scenką,
+`BramaKrainyCzasy`), klucz widać w scenie; B03 w tej samej scenie przelot krainy za bramą (licznik +1, „widział”; od 18.12.2026 także Pustynia); B04 kamera Custom, E włączone, Animate, prędkość chodu jak przed scenką,
 zapora, pasy i klucz zdjęte, brama otwarta; B05 wejście do krainy za bramą nie powtarza przelotu; B06 konsola bez
 błędów bram krain.
 
 Wynik 3.12.2026: **Bagno 14/14** (K01–K08 scenka króla i B01–B06; scenka: klucz 0,0 s → podnosi 3,2 → marsz 5,1 →
 skok 6,1 → obrot 7,0 → pękniecie 7,7 → wrota 8,9 → przelot 11,2 → koniec 24,9 s; na drodze do bramy stał strażnik,
 więc marsz 1 s i cięcie pod kłódkę); **Dżungla 14/14** (przelot Dżungli w tej samej scenie, koniec po 25,9 s);
-**Pustynia 14/14** (bez przelotu — kamera wraca 0,7 s po otwarciu, koniec po 13,0 s; klucz z klocków). Przelot po
+**Pustynia 14/14** (do 18.12.2026 bez przelotu — kamera wracała 0,7 s po otwarciu, koniec po 13,0 s; klucz z klocków; od 18.12 z przelotem, patrz niżej). Przelot po
 bramie zaczyna się bez czarnej zasłony (dolot kamery przez bramę, `swiat/cutscenka_biomu`). Film z próby i GIF są poza
 repo (raport w panelu). Uwaga z próby: w trybie próby strażnik stoi (nie jest naprawdę pokonany), więc w kadrze widać go całego;
 po prawdziwej walce scenka zaczyna się dopiero po powrocie kamery do krainy.

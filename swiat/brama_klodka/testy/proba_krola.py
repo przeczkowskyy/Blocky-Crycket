@@ -416,17 +416,12 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
     cs1 = js(KOD_CS["gracz"], "Server")
     zapisz("przelot_po", cs1)
     ost = cs1.get("ostatnia") or {}
-    if ID_BRAMY == "pustynia":
-        # Pustyni nie ma w pakiecie cutscenki: po otwarciu kamera wraca od razu, licznik przelotów bez zmian
-        punkt("B03", nazwy[-1:] == ["koniec"] and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0),
-              "Pustynia bez przelotu: etapy kończą się na %s, licznik przelotów %s → %s"
-              % (nazwy[-2:], cs0.get("licznik"), cs1.get("licznik")))
-    else:
-        punkt("B03", nazwy[-1:] == ["koniec"] and "przelot" in nazwy and nazwy.index("przelot") > nazwy.index("wrota")
-              and ost.get("biom") == ID_BRAMY and ost.get("wynik") == "koniec" and (cs1.get("widziane") or {}).get(ID_BRAMY) is True
-              and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0) + 1,
-              "przelot krainy %s w tej samej scenie: ostatni przelot %s, widział %s, licznik %s → %s"
-              % (ID_BRAMY, ost, (cs1.get("widziane") or {}).get(ID_BRAMY), cs0.get("licznik"), cs1.get("licznik")))
+    # Karol 18.12 (zadanie: braki Pustyni): Pustynia jest w pakiecie cutscenki, więc brama Dżungli też kończy się przelotem
+    punkt("B03", nazwy[-1:] == ["koniec"] and "przelot" in nazwy and nazwy.index("przelot") > nazwy.index("wrota")
+          and ost.get("biom") == ID_BRAMY and ost.get("wynik") == "koniec" and (cs1.get("widziane") or {}).get(ID_BRAMY) is True
+          and (cs1.get("licznik") or 0) == (cs0.get("licznik") or 0) + 1,
+          "przelot krainy %s w tej samej scenie: ostatni przelot %s, widział %s, licznik %s → %s"
+          % (ID_BRAMY, ost, (cs1.get("widziane") or {}).get(ID_BRAMY), cs0.get("licznik"), cs1.get("licznik")))
     time.sleep(1.5)  # klucz, kłódka i ogniwa znikają 2,5 s po otwarciu
     po = js(KOD_CS["po"], "Client")
     st = (js(KOD_BK["stan"], "Client") or {}).get(ID_BRAMY) or {}
@@ -446,7 +441,7 @@ def bramy_krain(call, luau, js, czekaj, punkt, zapisz, wyj, film, zrzut):
     # B08: pasy kinowe nie znikają na czas przelotu (wcześniej cutscenka chowała je z HUD-em)
     zapisz("kino_probki", kino_probki)
     w_przelocie = [v for e, v in kino_probki if e == "przelot"]
-    punkt("B08", all(v == "true" for _, v in kino_probki) and (ID_BRAMY == "pustynia" or len(w_przelocie) >= 2),
+    punkt("B08", all(v == "true" for _, v in kino_probki) and len(w_przelocie) >= 2,  # Karol 18.12: Pustynia też ma przelot
           "pasy kinowe w etapach wrota/przelot: %d próbek, wyłączone lub brak: %d (przelot: %d)"
           % (len(kino_probki), sum(1 for _, v in kino_probki if v != "true"), len(w_przelocie)))
     # ponowne wejście: gracz przechodzi przez bramę do krainy za nią — przelot się nie powtarza
