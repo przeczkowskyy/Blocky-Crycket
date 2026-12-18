@@ -21,6 +21,7 @@ local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any -- Karol 17.12 (zadanie: napisy na telefonie)
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: sklep Robux na telefonie)
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("SklepRobux") :: ScreenGui
@@ -44,7 +45,7 @@ local pssstTekst = napis(pssst, "PSSST... WANNA BUY?", { AnchorPoint = Vector2.n
 
 local licznik = new("ImageLabel", { Name = "Gems", BackgroundTransparency = 1, Image = S.Licznik[1], AnchorPoint = Vector2.new(0.5, 0.5),
 	Position = P(1530, 143), Size = UDim2.fromOffset(250, 250 * S.Licznik[3] / S.Licznik[2]), ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, panel)
-new("ImageLabel", { Name = "Gem", BackgroundTransparency = 1, Image = S.Diament[1], AnchorPoint = Vector2.new(0.5, 0.5),
+local gem = new("ImageLabel", { Name = "Gem", BackgroundTransparency = 1, Image = S.Diament[1], AnchorPoint = Vector2.new(0.5, 0.5),
 	Position = P(1404, 140), Size = UDim2.fromOffset(70, 70 * S.Diament[3] / S.Diament[2]), ScaleType = Enum.ScaleType.Fit, ZIndex = 7 }, panel)
 local liczbaGemow = napis(licznik, "0", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.47, 0.5),
 	Size = UDim2.fromScale(0.5, 0.6), ZIndex = 7 }, 32, 3)
@@ -98,9 +99,14 @@ local SZER_ETYKIETY = { Bundles = 178, Passes = 226, Gems = 196 }
 local KARTA_H, ODST = 172, 16
 local KARTA = S.Karta
 local kartyDiamentow: { GuiObject } = {}
--- rozmiary układu telefonu (piksele projektu; × ok. 0,31 = punkty na A06)
-local TEL = { kartaH = 262, kolumn = 2, odst = 20, ikona = 212, nazwa = 50, nazwaH = 56, opis = 38, opisY = 76, opisH = 104,
-	guzikW = 232, guzikH = 74, naklejkaW = 250, naklejkaPx = 36, sekcjaH = 58, sekcjaPx = 42, sekcjaMnoz = 1.5 }
+-- rozmiary układu telefonu (piksele projektu; × ok. 0,33 = punkty na A06)
+-- Karol 18.12 (zadanie: sklep Robux na telefonie): guzik ceny 104 px wysokości (≥ 32 px ekranu, wcześniej 74 → 24 px),
+-- karta wyższa (opis w trzech liniach nad guzikiem), napisy stałym rozmiarem ≥ 36 px projektu (≥ 11 px ekranu) zamiast
+-- TextScaled, który pod skalą okna ścinał je poniżej 11 px; pigułki sekcji, naklejki i nagłówek tak samo
+local TEL = { kartaH = 320, kolumn = 2, odst = 20, ikona = 212, nazwa = 48, nazwaH = 56, opis = 36, opisY = 74, opisH = 128,
+	guzikW = 240, guzikH = 104, naklejkaW = 250, naklejkaPx = 36, sekcjaH = 64, sekcjaPx = 40, sekcjaMnoz = 1.5 }
+local PX_MIN = OknoTelefon.PX_MIN
+local TelNaglowek = OknoTelefon.nowy() -- nagłówek okna na telefonie (przywracany na komputerze)
 
 local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska: boolean, sekcjaId: string, tel: boolean)
 	local kh = if tel then TEL.kartaH else KARTA_H
@@ -118,8 +124,11 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 		local n = new("ImageLabel", { Name = "Sticker", BackgroundTransparency = 1, Image = S.Naklejka[1], ScaleType = Enum.ScaleType.Fit,
 			Position = UDim2.fromOffset(if tel then -16 else -8, if tel then -22 else -12), Size = UDim2.fromOffset(nw, nw * S.Naklejka[3] / S.Naklejka[2]),
 			ZIndex = 6 }, k)
-		napis(n, p.naklejka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(if tel then 0.86 else 0.8, 0.46),
+		local nl = napis(n, p.naklejka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(if tel then 0.86 else 0.8, 0.46),
 			Rotation = -9, ZIndex = 7 }, if tel then TEL.naklejkaPx else 20, 2)
+		if tel then
+			nl.TextScaled, nl.TextSize = false, TEL.naklejkaPx -- Karol 18.12 (zadanie: sklep Robux na telefonie)
+		end
 	end
 	local tx = bok + (if tel then 38 else 26)
 	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, if tel then 14 else 12),
@@ -129,6 +138,25 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then 54 else 40), TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if tel then TEL.opis elseif waska then 21 else 25)
 	opis.TextScaled = true
+	if tel then
+		-- Karol 18.12 (zadanie: sklep Robux na telefonie): stały rozmiar nazwy i opisu (zmniejszany najwyżej do PX_MIN)
+		local nazwaL = k:FindFirstChild("Name") :: TextLabel
+		local szerTekstu = w - tx - 14
+		for _, l in ipairs({ { nazwaL, TEL.nazwa, TEL.nazwaH }, { opis, TEL.opis, TEL.opisH } }) do
+			local t: TextLabel, px: number, h: number = l[1], l[2], l[3]
+			t.TextScaled = false
+			local f = if t == opis then Enum.Font.FredokaOne else Enum.Font.LuckiestGuy
+			local r = px
+			while r > PX_MIN do
+				local v = game:GetService("TextService"):GetTextSize(t.Text, r, f, Vector2.new(if t.TextWrapped then szerTekstu * 0.95 else 1e5, 1e5))
+				if v.X <= szerTekstu * 0.95 and v.Y <= h + 2 then
+					break
+				end
+				r -= 1
+			end
+			t.TextSize = r
+		end
+	end
 	local gw, gh = if tel then TEL.guzikW elseif waska then 148 else 210, if tel then TEL.guzikH elseif waska then 52 else 60
 	local guzik = plytka(k, S.Kup, { Name = "Buy", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12),
 		Size = UDim2.fromOffset(gw, gh), ZIndex = 6 }, nil, gh / S.Kup[3], "ImageButton")
@@ -199,8 +227,12 @@ local function zbudujKarty()
 		local e = plytka(rodzic, pig, { Name = "Sekcja_" .. sekcja.id, Position = poz(x0, y), Size = UDim2.fromOffset(sw, sh), ZIndex = 4 },
 			nil, sh / pig[3])
 		table.insert(elementyListy, e)
-		napis(e, sekcja.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.66),
+		local st = napis(e, sekcja.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.66),
 			ZIndex = 5 }, if tel then TEL.sekcjaPx else 26, 2.5)
+		if tel then
+			-- Karol 18.12 (zadanie: sklep Robux na telefonie): stały rozmiar (TextScaled ścinał „BUNDLES” do ok. 10 px)
+			st.TextScaled, st.TextSize, st.Size = false, TEL.sekcjaPx, UDim2.new(0.9, 0, 0, sh - 8)
+		end
 		if sekcja.id == "Gems" then
 			yDiamentow = y
 		end
@@ -223,6 +255,7 @@ local function zbudujKarty()
 		(lista :: ScrollingFrame).CanvasSize = UDim2.fromOffset(0, y + 10)
 	end
 	-- nagłówek: napis handlarza i licznik Diamentów większe na telefonie
+	TelNaglowek:przywroc() -- Karol 18.12 (zadanie: sklep Robux na telefonie): najpierw pierwotne wartości, potem układ
 	pssst.Size = if tel then UDim2.fromOffset(500, 78) else UDim2.fromOffset(326, 52)
 	pssst.SliceScale = (if tel then 78 else 52) / S.Pssst[3]
 	local c1 = pssstTekst:FindFirstChildOfClass("UITextSizeConstraint")
@@ -232,6 +265,18 @@ local function zbudujKarty()
 	local c2 = liczbaGemow:FindFirstChildOfClass("UITextSizeConstraint")
 	if c2 then
 		c2.MaxTextSize = if tel then 40 else 32
+	end
+	-- Karol 18.12 (zadanie: sklep Robux na telefonie): napis handlarza w dwóch liniach (dłuższe odpowiedzi), stałe
+	-- napisy, licznik Diamentów i jego „+” oraz X ≥ 32 px ekranu; na komputerze pierwotne wartości wracają
+	if tel then
+		TelNaglowek.aktywny = true
+		TelNaglowek:ustaw(pssst, { Position = P(366, 143), Size = UDim2.fromOffset(510, 92), SliceScale = 92 / S.Pssst[3] })
+		TelNaglowek:napis(pssstTekst, 40, PX_MIN, { Size = UDim2.fromOffset(470, 86), TextWrapped = true })
+		TelNaglowek:ustaw(licznik, { Position = P(1512, 143), Size = UDim2.fromOffset(330, 97) })
+		TelNaglowek:ustaw(gem, { Position = P(1350, 140), Size = UDim2.fromOffset(92, 92 * S.Diament[3] / S.Diament[2]) })
+		TelNaglowek:napis(liczbaGemow, 44, PX_MIN, { Size = UDim2.fromOffset(160, 62) })
+		TelNaglowek:ustaw(plus, { Size = UDim2.fromOffset(104, 110) })
+		TelNaglowek:ustaw(r.zamknijPrzycisk, { Size = UDim2.fromOffset(112, 112) })
 	end
 end
 zbudujKarty()

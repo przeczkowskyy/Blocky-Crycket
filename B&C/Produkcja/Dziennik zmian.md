@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 15:25 · Claude Code u Karola (sklep Robux na telefonie)
+- Trzecie okno z listy Karola po pilocie SKILLS. Sklep Robux ma na telefonie wyższe karty, nazwy i opisy o stałym rozmiarze (zmniejszane do ok. 11 px tylko przy najdłuższych), guziki ceny 104 px projektu, większy X, licznik Diamentów z plusem i dymek „PSSST… WANNA BUY?”. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: sklep Robux na telefonie)`; korzysta z modułu `OknoTelefon`.
+- Pomiar (Galaxy A06 poziomo), przed → po: napisy < 11 px 0 → 0, przyciski < 32 px 3 → 0 (plus Diamentów, cztery guziki BUY, X), ucięte 0 → 0. Komputer: te same liczby, zrzuty różnią się o 0,5% pikseli (tło gry).
+- Nie sprawdzone: dotyk na prawdziwym telefonie, okienko potwierdzenia zakupu Roblox. W Studio; do graczy z publikacją.
+- Pliki: `src/client/SklepRobuxClient.client.luau`; [[Zadania]].
+
 ## 2026-12-18 15:20 · Claude Code u Karola (okno maga na telefonie: biżuteria i enchanter)
 - Karol: „Tak jest” po pilocie SKILLS — kolejne okna na telefon, najpierw biżuteria, potem enchanter (kuźni nie ruszałem: równolegle wpinane były do niej stare bronie). Okno maga (zakładki ENCHANT, JEWELRY, UPGRADE) ma na telefonie osobny układ; na komputerze bez zmian. Zmiany w plikach Pawła oznaczone `-- Karol 18.12 (zadanie: Biżuteria na telefonie)` i `(zadanie: Enchanter na telefonie)`.
 - Wspólne dla okna: większe zakładki, X i licznik Rybek; napisy o stałym rozmiarze (skalowanie pod skalą okna ścinało je do 6–8 px); nowy moduł `OknoTelefon` (zapamiętuje wygląd z komputera i przywraca go, gdy okno nie jest na telefonie) — do użycia w kolejnych oknach.
