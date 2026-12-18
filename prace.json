@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T15:54:02+01:00",
+ "aktualizacja": "2026-12-18T16:01:13+01:00",
  "prace": [
   {
    "id": "okna-telefon-2",
    "tytul": "Okna na telefon: kuźnia, EQ, Index",
    "stan": "w_toku",
-   "etap": "kuźnia gotowa; EQ",
+   "etap": "kuznia i EQ gotowe; Index",
    "start": "2026-12-18T15:35:39+01:00",
-   "koniec_szacowany": "2026-12-18T18:35:39+01:00",
-   "aktualizacja": "2026-12-18T15:54:02+01:00",
+   "koniec_szacowany": "2026-12-18T17:00:00+01:00",
+   "aktualizacja": "2026-12-18T16:01:13+01:00",
    "obszary": [
     "src/client/OknoKuzniClient.client.luau",
     "src/client/OknoUlepszania.luau",
