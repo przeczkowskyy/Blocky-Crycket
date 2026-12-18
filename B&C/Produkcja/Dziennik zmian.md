@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 02:40 · Claude Code u Karola (sesja nocna: Pustynia — przelot pierwszego wejścia i drobne braki)
+- **Przelot kamery:** Pustynia czwartym biomem w `swiat/cutscenka_biomu` — 8,2 s, plansza DESERT, podpisy Rolling Dunes / Whirl Flats / Cactus Canyon / Sphinx Ruins, na końcu Hourglass Guardian z rykiem (nowe pole `straznik_odstep_st`, bo Strażnik ma 11 studów; trasy innych biomów bez zmian). Scena bramy Dżungli zamawia przelot Pustyni. Quest **DESERT EXPLORER** (700 Rybek, robocze).
+- **Poradnik:** Pustynia na liście kontenerów przelotu. **Biżuteria:** Pustynia czwartą krainą puli (wartości robocze, odblokowanie po Strażniku Dżungli, darmowa sakwa od Strażnika Klepsydry; ikona sakwy na razie z Dżungli, poświata biała — zadanie). **Kowal:** wygrane na Pustyni dają łup przedmiotów kowala. **Teleport:** płytka DESERT z miniaturą low poly (piramida, Sfinks, klepsydra, oaza, kaktusy) jak Las, Bagno i Dżungla.
+- **Sprawdzenie:** testy cutscenki 40/40, poradnika 22/22, biżuterii 31/31, kowala 39/39; Play: próba Pustyni z nowym punktem P11 (przelot i quest) OK, 0 błędów; questy 7/7 (27 celów); bramy krain B01–B08 i K01–K08 OK. Zrzuty `swiat/pustynia_pas_gra/klatki/09–10`.
+- **Commity:** 6fabb62f, fee94be2, f847c559, 2bfeee14, 9eee2a7a, d1fe5239, 7eee21fc, a6be5e55, 7069ab88. Pliki Pawła z komentarzami „Karol 18.12 (zadanie: braki Pustyni …)”.
+
 ## 2026-12-18 02:15 · Claude Code u Karola (sesja nocna: Pustynia otwarta dla graczy — D-302, w porannej publikacji)
 - **Otwarcie (D-302):** mapa Pawła przemianowana `PustyniaPasSzkic` → `PustyniaPas` (bez przebudowy; `swiat/pustynia_pas/*`, dźwięki `swiat/dzwiek_gra`), warstwa gry `swiat/pustynia_pas_gra` bez blokady wydania, wpis w `tools/publikacja_bc.json` (sprawdzenie wydania: 26 pakietów OK). Dżungla sama zdejmuje „coming soon”; bez Strażnika Dżungli gracz jest cofany przy bramie.
 - **Teleport:** DESERT odblokowuje się po Strażniku Dżungli, przybycie do Oazy, punkty Start, cztery strefy i Strażnik; piramida w makiecie przesunięta (stała na figurkach), `TeleportChmury` przebudowany. **AutoWalka:** `PustyniaPasGra` w `src/server/AutoWalka.server.luau`.
