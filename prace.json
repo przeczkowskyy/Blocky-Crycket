@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T23:48:54+01:00",
+ "aktualizacja": "2026-12-19T00:13:52+01:00",
  "prace": [
-  {
-   "id": "okienka-telefon-noc",
-   "tytul": "Okienka na telefonie",
-   "stan": "w_toku",
-   "start": "2026-12-18T23:48:39+01:00",
-   "koniec_szacowany": "2026-12-19T01:48:39+01:00",
-   "aktualizacja": "2026-12-18T23:48:39+01:00",
-   "obszary": [
-    "src/client/KoloOcen.luau",
-    "src/client/OknaLosowania.luau",
-    "src/client/OknoEnchanteraClient.client.luau",
-    "src/client/OknoKuzniClient.client.luau",
-    "src/client/StronaBizuterii.luau",
-    "tools/studio/ui_okna_telefon.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "statystyki-x10",
    "tytul": "Statystyki x10",
