@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T00:34:25+01:00",
+ "aktualizacja": "2026-12-19T00:34:30+01:00",
  "prace": [
   {
    "id": "statystyki-x10",
@@ -22,22 +22,6 @@
     "swiat/dzungla_pas_gra",
     "swiat/pustynia_pas_gra",
     "swiat/kowal_proba"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "wybor-klasy-telefon",
-   "tytul": "Wybór klasy i rasy na telefonie",
-   "stan": "w_toku",
-   "etap": "Wdrożone i sprawdzone, wpisy w sejfie i commit",
-   "start": "2026-12-19T00:16:31+01:00",
-   "koniec_szacowany": "2026-12-19T01:03:30+01:00",
-   "aktualizacja": "2026-12-19T00:33:30+01:00",
-   "obszary": [
-    "src/client/ClassSelectClient.client.luau",
-    "tools/studio/ui_okna_telefon.py",
-    "studio:ClassSelect"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
