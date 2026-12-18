@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T09:48:59+01:00",
- "prace": []
+ "aktualizacja": "2026-12-18T10:24:52+01:00",
+ "prace": [
+  {
+   "id": "rozpad-bossa-skok",
+   "tytul": "Bramy krain: rozpad ciala Straznika, kot nie wchodzi w ziemie przy klodce",
+   "stan": "w_toku",
+   "start": "2026-12-18T10:24:52+01:00",
+   "koniec_szacowany": "2026-12-18T11:24:52+01:00",
+   "aktualizacja": "2026-12-18T10:24:52+01:00",
+   "obszary": [
+    "swiat/bramy_krain",
+    "studio:BramyKrain"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
