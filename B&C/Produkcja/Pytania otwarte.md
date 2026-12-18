@@ -2619,6 +2619,9 @@ Szczegóły: nowe potwory Lasu w walce: `swiat/las_potwory_candy/podglad/walka_p
 
 **Dopisek 2026-12-17 wieczór:** Karol (czat z agentem): „Najpierw chcę zobaczyć” — dostał planszę piątki (`swiat/pustynia_potwory/podglad/runda_3.jpg`) i filmy walk; do jego odpowiedzi agent robi tylko części Pustyni niezależne od wyglądu, a kraina zostaje zamknięta dla graczy.
 
+**Odpowiedź:** (a) — każda kraina ma swój styl, potwory Pustyni zostają w stylu Pawła (D-293, D-295); Pustynia otwarta dla graczy w porannej publikacji 18.12 (auto-akcept nocny wg D-301 — Karol sprawy nie rozpatrywał, do cofnięcia rano; Karol 17.12: „najpierw chcę zobaczyć”, agent zapowiedział na czacie przyjęcie stylu Pawła ok. 01:30 bez odpowiedzi).
+Rozstrzyga: D-302
+
 ## 245. Karol, Paweł: pierwsza umiejętność klasy za darmo — zostawić?
 - Od 17.12 każdy gracz ma od startu SKILL SLOT I i pierwszą umiejętność klasy (POWER SLASH / DIVE STRIKE / FIREBALL) w slocie 1; wcześniej kosztowały 15 + 20 Diamentów i poradnik ich nie kupował.
 - (a) zostaje tak; (b) poradnik kupuje slot i umiejętność za dar Diamentów (gracz uczy się drzewka); (c) jak przed zmianą.
@@ -2659,6 +2662,8 @@ Szczegóły: zmiana w `src/client/PodpowiedzPrzedmiotu.luau` (plik Pawła, na po
 
 **Dopisek agenta 17.12, po próbie w Play:** plansza A/B (raport panelu z 17.12 wieczór) pokazuje, że w prawdziwej wielkości oba kroje czytają się podobnie — Fredoka jest grubsza, BuilderSans węższy, z wyraźniej rozróżnionymi literami. Najwięcej dały wielkość, ciemniejszy kolor i to, że karta na telefonie nie maleje już poniżej 90% (było 72%; opis ok. 15 px zamiast ok. 9). Warunek mojej zmiany zdania jest więc prawie spełniony: (b) jest równie dobrym wyborem, jeśli chcemy trzymać jeden krój zwykłego tekstu z D-254. W grze zostaje (a), bo o zmianę kroju prosił Karol.
 
+**Dopisek 2026-12-18 01:40 (auto-akcept nocny wg D-301 — Karol sprawy nie rozpatrywał, do cofnięcia rano):** strona Karola — (a), BuilderSans zostaje w opisach (w grze bez zmian). Pytanie zostaje otwarte dla Pawła: (a) odchodzi od jego D-254, a D-301 nie dotyczy pytań do Pawła — decyzji w rejestrze brak.
+
 ## 249. Karol, Paweł: sloty umiejętności — tylko w drzewku czy też w EQ?
 - Karol 11.12: „brakuje mi w moim equipmencie slotów na skille… umówiliśmy się, że skille też są zakładane”; D-279 (Paweł 15.12): umiejętności zakłada się w zakładce SKILLS drzewka.
 - Od 17.12 (agent Karola, tymczasowo): nagłówek plecaka w EQ pokazuje 3 heksy slotów tylko do podglądu; dotknięcie otwiera drzewko na zakładce SKILLS.
@@ -2675,3 +2680,4 @@ Rozstrzyga: D-300
 Gra: bc
 
 Szczegóły: `swiat/kuznia/ustawienia.json` (kraina `pustynia`), README kuźni. Zdanie agenta (D-114): (a) — Pustynia jest zamknięta dla graczy, a pełny balans i tak przyjdzie z optymalizacją ekonomii; liczby są w jednym pliku. Zmienię zdanie, jeśli testerzy po otwarciu Pustyni nie będą mieli Rybek na pierwsze wykucie po 20 minutach gry.
+**Odpowiedź:** (a) — koszty 650 / 1000 Rybek zostają, do sprawdzenia przy balansie (D-280) (auto-akcept nocny wg D-301 — Karol sprawy nie rozpatrywał, do cofnięcia rano).

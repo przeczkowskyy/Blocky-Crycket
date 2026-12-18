@@ -2044,3 +2044,10 @@ Gra: wspolne
 - Zapis jawny: pod pytaniem „Odpowiedź (auto-akcept nocny wg D-301)”, w rejestrze podpis `zdecydował: Karol <data> (auto-akcept nocny wg D-301, sprawy nie rozpatrywał)`; rano lista auto-akceptów w raporcie, każdy do cofnięcia.
 - Nie dotyczy pytań do Pawła, wydatków poza istniejącymi zgodami ani rzeczy nieodwracalnych; zasady z CLAUDE.md (sekrety, publiczne repo, cudze pliki) bez zmian.
 
+### D-302 Potwory Pustyni zostają w stylu Pawła, Pustynia otwarta dla graczy (odpowiedź (a) na pytanie 244)
+✅ zatwierdzona · styl / Pustynia / potwory · 2026-12-18 · źródło: auto-akcept nocny wg D-301 (pytanie 244 bez odpowiedzi od 17.12 wieczór) · zdecydował: Karol 2026-12-18 (auto-akcept nocny wg D-301, sprawy nie rozpatrywał)
+Gra: bc
+- Każda kraina ma swój styl: Las, Bagno i Dżungla w starym wyglądzie (D-296), Pustynia w nowym stylu Pawła (D-293, D-295) — pięć potworów, Strażnik Klepsydry jako wzór.
+- Pustynia wchodzi dla graczy w porannej publikacji 18.12 (trzy kroki z `swiat/pustynia_pas_gra/README.md`): brama po Strażniku Dżungli, walki na arenie, łup, jajko w Oazie, kuźnia Lv 31–40 (D-299).
+- Karol 17.12: „najpierw chcę zobaczyć” (plansza i filmy walk wysłane); agent zapowiedział na czacie przyjęcie stylu Pawła ok. 01:30, jeśli nie będzie odpowiedzi. **Do cofnięcia rano:** zamknięcie Pustyni = zmiana nazwy mapy i wpisu wydania; wygląd potworów bez zmian w kodzie.
+- Rozstrzyga pytanie 244 (wariant (a)).

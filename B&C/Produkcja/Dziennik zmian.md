@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 01:45 · Claude Code u Karola (sesja nocna: auto-akcepty wg D-301; rzadkie sety Pustyni w grze)
+- **Auto-akcepty nocne (D-301; Karol nie odpowiedział od 17.12 wieczór, sprawy nie rozpatrywał — każdy do cofnięcia rano):**
+  - pytanie 244 → (a): potwory Pustyni zostają w stylu Pawła, Pustynia otwarta dla graczy w porannej publikacji — **D-302**;
+  - pytanie 250 → (a): koszty kuźni Pustyni 650 / 1000 Rybek zostają do balansu (bez decyzji, liczby w jednym pliku);
+  - pytanie 248: strona Karola (a), BuilderSans zostaje; pytanie otwarte dla Pawła (odchodzi od jego D-254, a D-301 nie dotyczy pytań do Pawła).
+- **Rzadkie sety Pustyni (Lv 35) w grze i w kuźni:** Straż Karawany (Wojownik: turban, kamizelka, rękawice, pas, sandały, szabla, tarcza), Biegacz Wydm (Zwiadowca: kaptur z goglami, kurtka, łuk), Astronom Gwiazd (Mag: kapelusz z lunetą, szata w gwiazdy, kostur z klepsydrą) — 19 modeli i 19 ikon wgranych (zatwierdzone), bez efektów (rzadkość rare). Index +19, premie setów rzadkich na końcu klasy (+9% / +6%, robocze), przymierzalnia, walki; szczebel rzadki Pustyni bierze rzadkie Pustyni, zwykłe dalej pożyczane z Dżungli. `DaneKuzniPrzypadki` 183 926 znaków. Testy 23/23, próba Play 12/12 (wykucie i założenie rzadkiego). Commity 9fafa41c, 849230a1. Uwaga: hełmy i kaptury z tyłu walcowate — zadanie na koniec serii.
+
 ## 2026-12-18 00:50 · Claude Code u Karola (sesja nocna: trzy epickie sety Pustyni w grze)
 - **Epiki Pustyni (Lv 38) w grze i w kuźni:** Pancerz Skarabeusza (Wojownik, korbacz i tarcza), Strój Cierniogona (Zwiadowca, łuk), Szaty Piaskowira (Mag, kostur) — 15 części zbroi, 3 bronie, tarcza; 19 modeli i 19 ikon wgranych (zatwierdzone przez Roblox), w `ZbrojeKota` i `BronieKlas`; Index (+19 pozycji), premie setów (epiki na końcu klasy, istniejące sety bez zmian), przymierzalnia, walki, `IkonyPrzedmiotow`. Liczby epików robocze (×0,9 legendy).
 - **Kaptur Cierniogona:** kołnierz wystawał przed głowę i zasłaniał pyszczek; teraz tylko na barkach i karku, twarz odsłonięta, kontrola 7 ras czysta. Uwaga agenta głównego: kaptur i hełm Skarabeusza z tyłu wyglądają jak wiaderko — do poprawki na końcu serii (zadanie).
