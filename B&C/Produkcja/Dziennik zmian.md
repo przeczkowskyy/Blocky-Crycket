@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 10:35 · Claude Code u Karola (brama po Strażniku: rozpad ciała, kot nad ziemią przy kłódce)
+- Karol po filmie przeglądowym dla Pawła: „animacja zabijania bossa dalej jest zła… Korpus bossa powinien się rozpaść, żeby kto przez niego nie przenikał. Tak samo podczas skoku to kłódki postać lekko się zapada pod ziemię”.
+- Ciało: zaraz po wyskoku klucza leżący Strażnik rozsypuje się na klocki (części bez złączy, rozrzut z obrotem i grawitacją, lądują na gruncie, gasną), po ok. 1,1 s znika; obłok piaskowych iskier. Kot idzie pod bramę po pustym placu.
+- Skok: wysokość liczona była od spodu desek bramy, który leży niżej niż grunt przed bramą — stąd łapy w ziemi. Teraz grunt brany promieniem w dół spod kota, a biodra kota nie schodzą niżej niż grunt + wysokość nóg (wybicie, łuk, zawis, zejście, obrót); ogniwa i klucz spadają na ten sam grunt.
+- Sprawdzone: testy pakietu 8/8, wdrożone w Studio (`swiat/bramy_krain/zbuduj.py --skrypty`, skrót b9dbe0a32883), próba Play z nagraniem — atrybuty: „rozpadl sie, wysokość 0.9 z 16.8”, „grunt 0.38, spód desek 0.00, dziurka 3.70”. Plansza przed/po i krótki film wysłane Karolowi. Do graczy z następną publikacją.
+- Pliki: `swiat/bramy_krain/zrodla/ZwlokStraznika.luau` (`Z:rozpad`), `swiat/bramy_krain/zrodla/ScenkaKrainy.luau`, `swiat/bramy_krain/README.md`; [[Zadania]].
+
 ## 2026-12-18 10:20 · Claude Code u Karola (raport dla Pawła na powrót z urlopu)
 - Karol rano: „leć z tymi poprawkami” (w tym lista zmian dla Pawła). Nowa notatka [[Raport dla Pawła 2026-12-18 — zmiany w Twojej części podczas urlopu]]: co Paweł zobaczy w grze (Pustynia otwarta, kuźnia i biżuteria Pustyni, jego okna), decyzje, które go dotyczą (D-299, D-300, D-302 jako auto-akcept, pytanie 248 czeka na niego), tabela commitów 17.12 15:00 – 18.12 10:00 i na co uważać w kodzie (generator kuźni, martwy kod paska umiejętności w EQ, generator ikon).
 - [[Zadania]]: pozycja „Po powrocie Pawła: lista zmian” odhaczona.

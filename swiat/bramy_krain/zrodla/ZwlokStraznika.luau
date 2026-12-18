@@ -19,8 +19,10 @@
 		z:pad(czas) → rusza upadek trwający `czas` s; z:krok(a) → a od 0 do 1 (przyciemnienie, pojawianie się, bryła);
 		z:srodek() → środek leżącego ciała (stąd wypada klucz); z:wysokosc() → rozstęp pionowy części (stoi ok. 12, leży ok. 4);
 		z:opis() → napis do atrybutu BramaKrainyZwlok; z:usun()
+		z:rozpad(czas) → (Karol 18.12) zwłoki rozsypują się na klocki i gasną, potem znikają; czeka do końca (task.spawn)
 ]]
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Z = {}
 Z.__index = Z
@@ -227,6 +229,90 @@ function Z:krok(a: number)
 	if self.tryb == "bryla" then
 		local o = self.ziemia - self.ku * 2.4 -- tylna krawędź stóp: plecy lądują na ziemi
 		self.model:PivotTo(CFrame.new(o) * CFrame.fromAxisAngle(self.ku:Cross(UP), katBryly(a)) * CFrame.new(-o) * self.cf0)
+	end
+end
+
+--[[ Karol 18.12 (zadanie: rozpad ciała Strażnika): „animacja zabijania bossa dalej jest zła… korpus bossa powinien się
+	rozpaść, żeby kot przez niego nie przenikał” (film dla Pawła: kot szedł po klucz przez leżące ciało Węża). Po wyskoku
+	klucza zwłoki rozsypują się na klocki: każda bryła odskakuje od środka ciała w bok i w górę, kręci się, spada na
+	grunt i gaśnie (LocalTransparencyModifier) — całość `czas` s, potem model znika. Klip upadku i stawy zdejmujemy
+	po zapamiętaniu pozy (części kotwiczone, ruch przez BulkMoveTo — ponad tysiąc brył w jednym wywołaniu na klatkę).
+	Działa w miejscu (czeka do końca): wołający puszcza go przez task.spawn. Z:usun w trakcie przerywa rozpad. ]]
+local GRAWITACJA = 46
+function Z:rozpad(czas: number)
+	local model = self.model
+	if not model or self.tryb == "rozpad" then
+		return
+	end
+	self.tryb = "rozpad"
+	czas = math.max(0.4, czas)
+	local czesci, cf0 = {}, {}
+	for _, c in self.czesci do
+		if c.p.Parent then
+			table.insert(czesci, c.p)
+			table.insert(cf0, c.p.CFrame)
+		end
+	end
+	if self.klipy then
+		pcall(function()
+			self.klipy:zniszcz()
+		end)
+		self.klipy = nil
+	end
+	for _, d in model:GetDescendants() do
+		if d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("Constraint") then
+			d:Destroy()
+		end
+	end
+	for _, p in czesci do
+		p.Anchored = true
+	end
+	pcall(function()
+		workspace:BulkMoveTo(czesci, cf0, Enum.BulkMoveMode.FireCFrameChanged)
+	end)
+	local ok, box = pcall(function()
+		return (model:GetBoundingBox())
+	end)
+	local srodek = if ok and box then box.Position else self.ziemia + UP * 2
+	local los = Random.new(7)
+	local ruch = {}
+	for i, p in czesci do
+		local d = cf0[i].Position - srodek
+		local poz = Vector3.new(d.X, 0, d.Z)
+		local kier = if poz.Magnitude > 0.2 then poz.Unit else Vector3.new(los:NextNumber(-1, 1), 0, los:NextNumber(-1, 1)).Unit
+		ruch[i] = {
+			v = kier * los:NextNumber(3, 8) + UP * los:NextNumber(5, 11),
+			w = Vector3.new(los:NextNumber(-7, 7), los:NextNumber(-7, 7), los:NextNumber(-7, 7)),
+			dol = self.ziemia.Y + math.min(p.Size.X, p.Size.Y, p.Size.Z) * 0.5,
+		}
+	end
+	local cele = table.create(#czesci)
+	local t0 = os.clock()
+	while self.model == model do
+		local t = math.min(czas, os.clock() - t0)
+		local zgas = math.clamp((t / czas - 0.25) / 0.75, 0, 1)
+		zgas = zgas * zgas * (3 - 2 * zgas)
+		for i, p in czesci do
+			local r = ruch[i]
+			local poz = cf0[i].Position + r.v * t - UP * (0.5 * GRAWITACJA * t * t)
+			if poz.Y < r.dol then
+				poz = Vector3.new(poz.X, r.dol, poz.Z)
+			end
+			cele[i] = CFrame.new(poz) * cf0[i].Rotation * CFrame.Angles(r.w.X * t, r.w.Y * t, r.w.Z * t)
+			p.LocalTransparencyModifier = zgas
+		end
+		pcall(function()
+			workspace:BulkMoveTo(czesci, cele, Enum.BulkMoveMode.FireCFrameChanged)
+		end)
+		if t >= czas then
+			break
+		end
+		RunService.Heartbeat:Wait()
+	end
+	if self.model == model then
+		self.tryb = "rozpadl sie"
+		model:Destroy()
+		self.model = nil
 	end
 end
 

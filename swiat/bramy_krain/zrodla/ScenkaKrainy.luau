@@ -635,6 +635,15 @@ function SK.otwarcie(b, Dk, o, kontener)
 		end
 		-- błysk w miejscu strażnika (leżącego), klucz wyskakuje w górę i wiruje
 		iskry(kotwica(o.folder, zrodloKlucza), 30, kolor, 1.2, 10)
+		-- Karol 18.12 (zadanie: rozpad ciała Strażnika): z wyskokiem klucza ciało rozsypuje się na klocki w obłoku kurzu
+		-- i gaśnie, zanim kot ruszy po klucz — kot nie przechodzi przez zwłoki
+		if zwlok then
+			iskry(kotwica(o.folder, zrodloKlucza), 40, Color3.fromRGB(214, 200, 168), 2.2, 15)
+			task.spawn(function()
+				zwlok:rozpad(SC.rozpad_straznika_s or 1.1)
+				kontener:SetAttribute("BramaKrainyZwlok", zwlok:opis())
+			end)
+		end
 		S.dzwiek(Dk, "zlapanie")
 		local gora = zrodloKlucza + UP * 5
 		czekaj(0.4, function(a)
@@ -739,7 +748,18 @@ function SK.otwarcie(b, Dk, o, kontener)
 
 		-- 4. skok i wbicie klucza w kłódkę (cięcie: z boku przedbramia na kłódkę)
 		etap("skok")
-		local y = if reszta > 4 then b.ziemia + hum.HipHeight + hrp.Size.Y / 2 else hrp.Position.Y
+		-- Karol 18.12 (zadanie: skok do kłódki): „podczas skoku do kłódki postać lekko się zapada pod ziemię” — b.ziemia
+		-- to spód desek bramy (wkopanych w grunt), a wiszący kot był 1,9 studa pod dziurką bez względu na grunt. Grunt
+		-- bierzemy promieniem pod kotem przed kłódką; środek kota nigdy niżej niż stoi na tym gruncie.
+		local rG = workspace:Raycast(Vector3.new(stoi.X, b.dziurkaPoz.Y + 2, stoi.Z), -UP * 30, promien(wyklucz))
+		local grunt = if rG and rG.Position.Y < b.dziurkaPoz.Y - 0.5 then rG.Position.Y else b.ziemia
+		local yMin = grunt + hum.HipHeight + hrp.Size.Y / 2 + 0.05
+		local function nadGruntem(p: Vector3): Vector3
+			return if p.Y < yMin then Vector3.new(p.X, yMin, p.Z) else p
+		end
+		kontener:SetAttribute("BramaKrainyGrunt", string.format("grunt %.2f, spód desek %.2f, dziurka %.2f", grunt,
+			b.ziemia, b.dziurkaPoz.Y))
+		local y = math.max(yMin, if reszta > 4 then grunt + hum.HipHeight + hrp.Size.Y / 2 else hrp.Position.Y)
 		local start = Vector3.new(stoi.X, y, stoi.Z)
 		sprzatnijZwloki() -- kamera odchodzi od strażnika (cięcie pod kłódkę w tej samej klatce): leżącego już nie potrzeba
 		hrp.CFrame = CFrame.lookAt(start, start + b.las)
@@ -751,10 +771,11 @@ function SK.otwarcie(b, Dk, o, kontener)
 		local cz = klucz.czubek or -0.86
 		local wbity = CFrame.fromMatrix(b.dziurkaPoz + b.las * 0.25 - b.przod * cz, UP, b.przod)
 		local chwyt = wbity * Vector3.new(0, 0.55 * (Dk.modele.skala_klucza or 1), 0)
-		local wisi = CFrame.lookAt(chwyt - UP * 1.9 + b.przod * 0.35, chwyt - UP * 1.9 + b.przod * 0.35 + b.las)
+		local wPoz = nadGruntem(chwyt - UP * 1.9 + b.przod * 0.35) -- Karol 18.12: niska kłódka — kot nie wisi pod ziemią
+		local wisi = CFrame.lookAt(wPoz, wPoz + b.las)
 		local z0, kZ = hrp.CFrame, klucz.cf
 		czekaj(0.38, function(a)
-			local p = z0.Position:Lerp(wisi.Position, S.wyjscie(a, 2)) + UP * (0.8 * math.sin(math.pi * a))
+			local p = nadGruntem(z0.Position:Lerp(wisi.Position, S.wyjscie(a, 2)) + UP * (0.8 * math.sin(math.pi * a)))
 			hrp.CFrame = CFrame.lookAt(p, p + b.las)
 			if a > 0.55 then
 				kl.tryb = nil
@@ -775,7 +796,7 @@ function SK.otwarcie(b, Dk, o, kontener)
 			local _, l = Kot.kotGracza()
 			if l then
 				doLapy += (chwyt - l.Position) * 0.25
-				local p = wisi.Position + doLapy
+				local p = nadGruntem(wisi.Position + doLapy)
 				hrp.CFrame = CFrame.lookAt(p, p + b.las)
 			end
 		end)
@@ -791,7 +812,8 @@ function SK.otwarcie(b, Dk, o, kontener)
 		czekaj(SC.obrot_s, function(a)
 			local e = S.wolno(a)
 			klucz.ustawPunkt(wbity * CFrame.Angles(0, -math.rad(90) * e, 0))
-			hrp.CFrame = CFrame.new(chwyt) * CFrame.fromAxisAngle(b.przod, -e * math.rad(25)) * wzgl
+			local cfO = CFrame.new(chwyt) * CFrame.fromAxisAngle(b.przod, -e * math.rad(25)) * wzgl
+			hrp.CFrame = cfO + (nadGruntem(cfO.Position) - cfO.Position)
 		end)
 		task.wait(0.15)
 
@@ -815,7 +837,7 @@ function SK.otwarcie(b, Dk, o, kontener)
 			table.insert(spadaja, { p = p, cf0 = p.CFrame, v = b.przod * (1 + i * 0.3) + UP * 2, w = Vector3.new(3, i, 2) })
 		end
 		S.dzwiek(Dk, "lancuchy")
-		local ziemia = b.ziemia + 0.3
+		local ziemia = grunt + 0.3 -- Karol 18.12: kłódka, łańcuch i klucz spadają na grunt, nie na spód desek
 		czekaj(1.1, function(a)
 			local t = a * 1.1
 			for _, s in spadaja do

@@ -96,6 +96,13 @@ po prawdziwej walce scenka zaczyna się dopiero po powrocie kamery do krainy.
   wysokości), przyciemnia się i zostaje na ziemi do cięcia pod kłódkę (etap `skok`); klucz wyskakuje ze środka leżącego ciała.
   Bez klipu (brak prototypu): przewrócenie bryły na plecy z odbiciem. W próbie żywy widok strażnika jest na czas scenki schowany
   (lokalnie) i wraca po niej; po prawdziwej walce widoku już nie ma. Czas upadku: `scena.upadek_straznika_s` (1,6 s).
+  **18.12 (Karol: „korpus bossa powinien się rozpaść, żeby kot przez niego nie przenikał”):** zaraz po wyskoku klucza
+  `zwlok:rozpad(czas)` rozsypuje ciało na klocki — części tracą złącza, rozlatują się z obrotem i grawitacją, lądują na gruncie,
+  gasną (`LocalTransparencyModifier`) i znikają po `scena.rozpad_straznika_s` (domyślnie 1,1 s); do tego obłok piaskowych iskier.
+  Kot idzie pod bramę po pustym placu. Atrybut kontrolny `BramaKrainyZwlok` (np. „rozpadl sie, wysokość 0.9 z 16.8”).
+- **Kot nie zapada się przy skoku do kłódki (18.12).** `b.ziemia` to spód desek bramy, nie grunt; etap `skok` bierze grunt
+  promieniem w dół spod kota i trzyma biodra co najmniej `grunt + HipHeight + pół HumanoidRootPart` (wybicie, łuk skoku, zawis,
+  zejście i obrót). Spadające ogniwa i klucz lądują na tym samym gruncie. Atrybut kontrolny `BramaKrainyGrunt`.
 - **Czarne paski.** Dwie przyczyny: (1) części „Szczelina” (tusz, 0,1 × 8,6 × 0,25) pośrodku skrzydeł mapy, w zbliżeniu ucięte listwami
   wyglądały jak czarne paski — nakładka chowa je u klienta, a kopie skrzydeł sceny ich nie mają (mapy pasów bez zmian);
   (2) pasy kinowe sceny znikały na ok. 1,7 s przy przelocie (`KlientCutscenki` chował `BramaKino` razem z HUD-em) — teraz zostają
