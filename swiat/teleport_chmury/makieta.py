@@ -34,7 +34,7 @@ TUSZ = P["tusz"]
 
 
 from geom import (Rama, Zbior, JEDN, kolumny, ku_kamerze, mm, mv, orient, _krzyz, _norm, _rx, _ry, _rz)  # noqa: E402,F401
-import miniatury  # noqa: E402  (Las, Bagno, Dżungla: miniatury w stylu „kreskówka low poly”, D-171)
+import miniatury  # noqa: E402  (Las, Bagno, Dżungla, Pustynia: miniatury w stylu „kreskówka low poly”, D-171)
 
 
 # ------------------------------------------------------------------ akcenty krain (współrzędne względem środka płytki)
@@ -78,26 +78,6 @@ def akcent_miasteczko(z, g, b):
     drzewo(z, g, b, 11.5, 7.0, 3.0, 4.6, obr=-8)
     z.blok("Chorągiewka", (0.4, 6.0, 0.4), (4.0, 3.0, 8.5), TUSZ, g, baza=b)
     z.blok("Płat", (2.6, 1.6, 0.3), (5.3, 5.2, 8.5), P["dach_twierdza"], g, (0, 0, -12), baza=b)
-
-
-def akcent_pustynia(z, g, b):
-    # Karol 18.12 (zadanie: otwarcie Pustyni, D-302): Pustynia ma punkty teleportu (figurki potworów na drodze, z 0) —
-    # piramida cofnięta (z −5 → −7,2) i węższa (11 → 9), żeby nie wchodziła w figurki sr1, sw1, ts1 (kontrola --sucho)
-    pir = b.razy((-6.0, 0, -7.2), orient(0, 10, 0))
-    for i, (w, c) in enumerate(((9.0, "E2B860"), (6.6, "D9A84E"), (4.3, "E2B860"), (2.2, "D9A84E"))):
-        z.blok("Piramida — stopień", (w, 2.2, w), (0, 1.1 + i * 2.2, 0), c, g, baza=pir)
-    z.blok("Złota czapa", (1.6, 1.4, 1.6), (0, 9.5, 0), P["zloto"], g, (0, 45, 0), baza=pir)
-    for x, zz, wys in ((8.0, -6.0, 7.0), (11.5, 6.5, 5.0), (-11.5, 6.0, 4.0)):
-        k = b.razy((x, 0, zz))
-        z.walec("Kaktus", wys, 1.7, (0, wys / 2, 0), "3E9A4A", g, baza=k)
-        z.blok("Ramię kaktusa", (2.2, 0.9, 0.9), (1.4, wys * 0.45, 0), "3E9A4A", g, baza=k)
-        z.blok("Ramię kaktusa", (0.9, 2.4, 0.9), (2.1, wys * 0.45 + 1.2, 0), "3E9A4A", g, baza=k)
-        z.blok("Ramię kaktusa", (1.8, 0.8, 0.8), (-1.2, wys * 0.62, 0), "3E9A4A", g, baza=k)
-        z.blok("Ramię kaktusa", (0.8, 1.8, 0.8), (-1.8, wys * 0.62 + 0.9, 0), "3E9A4A", g, baza=k)
-    for x, zz, d in ((4.0, 7.0, 8.0), (-3.0, 8.5, 6.0), (11.0, -10.0, 6.5)):
-        z.kula("Wydma", d, (x, -d * 0.28, zz), "E8B860", g, baza=b)
-    z.blok("Kość", (3.0, 0.5, 0.5), (1.5, 0.3, 4.0), P["biel"], g, (0, 30, 0), baza=b)
-    z.kula("Kość — główka", 0.9, (2.8, 0.4, 3.25), P["biel"], g, baza=b)
 
 
 def akcent_gory(z, g, b):
@@ -173,7 +153,7 @@ def akcent_krysztal(z, g, b):
 
 
 AKCENTY = {"miasteczko": akcent_miasteczko, "las": miniatury.akcent_las, "bagno": miniatury.akcent_bagno,
-           "dzungla": miniatury.akcent_dzungla, "pustynia": akcent_pustynia, "gory": akcent_gory, "lodowiec": akcent_lodowiec, "wulkan": akcent_wulkan,
+           "dzungla": miniatury.akcent_dzungla, "pustynia": miniatury.akcent_pustynia, "gory": akcent_gory, "lodowiec": akcent_lodowiec, "wulkan": akcent_wulkan,
            "krysztal": akcent_krysztal}
 
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Miniatury krain na makiecie Teleportu w stylu „kreskówka low poly” (D-171, Karol podpisał 28.11.2026).
 
-Las, Bagno i Dżungla: proste bryły (ostrosłupy ze świerków z czterech CornerWedgePart jak w podglądzie Pawła
+Las, Bagno, Dżungla i Pustynia (od 18.12.2026): proste bryły (ostrosłupy ze świerków z czterech CornerWedgePart jak w podglądzie Pawła
 tools/studio/las_lowpoly_podglad.luau), czyste kolory, nasze tekstury Lp (las, miasto) i LpB (bagno, dżungla) półprzezroczyste na
 kolorze części oraz ciemny kontur z geometrii — nie Highlight (silnik rysuje naraz najwyżej 31, a gra ma już ponad 30).
 
@@ -377,7 +377,101 @@ def akcent_dzungla(z, g, b, nach):
         p.blok("Środek kwiatu", (0.35, 0.35, 0.35), (x, 0.75, zz), "FAC846", kontur=False, cien=False)
 
 
-NAKLADKI = {"las": akcent_las, "bagno": akcent_bagno, "dzungla": akcent_dzungla}
+# ---------------------------------------------------------------------------------------------------- pustynia
+# Karol 18.12.2026 (zadanie: braki Pustyni, D-302): miniatura Pustyni w tym samym stylu co Las, Bagno i Dżungla — bez tekstur
+# (paczka LowPolyTextures nie ma tekstur pustyni), kolory i ciemny kontur z geometrii. Wszystko poza drogą (|z| ≥ 4), żeby nie
+# wchodzić w figurki punktów krainy (sr1, sw1, ts1, t1, strażnik) — kontrola w zbuduj.py --sucho.
+def _kaktus(p, x, zz, wys, sk=1.0, ry=0.0):
+    f = _ramka(p.b, x, zz, ry)
+    zielen = "3E9A4A"
+    p.walec("Kaktus", wys, 1.5 * sk, (0, wys / 2, 0), zielen, baza=f)
+    p.kula("Kaktus — czub", 1.5 * sk, (0, wys, 0), zielen, baza=f)
+    for sgn, yy in ((1, 0.45), (-1, 0.62)):
+        y0 = wys * yy
+        p.blok("Ramię kaktusa", (1.5 * sk, 0.8 * sk, 0.8 * sk), (sgn * 1.1 * sk, y0, 0), zielen, baza=f)
+        p.blok("Ramię kaktusa — pion", (0.8 * sk, 1.9 * sk, 0.8 * sk), (sgn * 1.75 * sk, y0 + 1.0 * sk, 0), zielen, baza=f)
+    p.kula("Kwiat kaktusa", 0.6, (0.3, wys + 0.55, 0), "F08ABC", baza=f, kontur=False)
+
+
+def _palma_pustynna(p, x, zz, kier=1, sk=1.0):
+    f = _ramka(p.b, x, zz)
+    y, przes = 0.0, 0.0
+    for i in range(3):
+        pochyl = kier * (4 + 5 * i)
+        p.blok("Pień palmy", (1.0 * sk, 3.2 * sk, 1.0 * sk), (przes, y + 1.6 * sk, 0), "B98A55", (0, 0, -pochyl), baza=f)
+        przes += math.sin(math.radians(pochyl)) * 3.0 * sk
+        y += 3.0 * sk
+    sz = f.razy((przes, y + 0.2, 0))
+    for j in range(6):
+        p.blok("Liść palmy", (5.4 * sk, 0.3, 1.7 * sk), (2.4 * sk, -0.5, 0), "3FC060" if j % 2 else "2EA848", (0, 0, 0),
+               baza=sz.razy((0, 0, 0), orient(0, j * 60 + 18, -34)))
+    p.kula("Daktyle", 0.8, (przes, y - 0.2, 0.5), "8B5A3C", baza=f, kontur=False)
+
+
+def _sfinks(p, x, zz):
+    f = _ramka(p.b, x, zz, 0)
+    kam = "E0A848"
+    p.blok("Sfinks — korpus", (3.0, 2.0, 5.0), (0, 1.0, 0), kam, baza=f)
+    for sx in (-0.95, 0.95):
+        p.blok("Sfinks — łapa", (0.95, 0.8, 2.4), (sx, 0.4, 3.4), kam, baza=f)
+    p.blok("Sfinks — głowa", (2.0, 2.1, 2.0), (0, 3.0, 1.6), kam, baza=f)
+    p.blok("Sfinks — nemes", (3.0, 2.5, 0.9), (0, 2.9, 0.7), "4FB6E8", baza=f)
+    p.blok("Sfinks — pasek", (2.1, 0.35, 0.2), (0, 3.9, 2.62), "F2C14E", baza=f, kontur=False)
+    for sx in (-0.45, 0.45):
+        p.blok("Sfinks — oko", (0.32, 0.32, 0.12), (sx, 3.3, 2.64), "2E2022", baza=f, kontur=False, cien=False)
+
+
+def _klepsydra(p, x, zz):
+    f = _ramka(p.b, x, zz, 0)
+    zl = "F2C14E"
+    p.blok("Klepsydra — podstawa", (4.0, 0.6, 4.0), (0, 0.3, 0), "C98B3C", baza=f)
+    p.blok("Klepsydra — wieko", (4.0, 0.6, 4.0), (0, 8.3, 0), "C98B3C", baza=f)
+    for sx in (-1.6, 1.6):
+        for sz in (-1.6, 1.6):
+            p.walec("Klepsydra — słupek", 7.7, 0.45, (sx, 4.45, sz), zl, baza=f, kontur=False)
+    p.piramida("Klepsydra — piasek", 3.4, 3.4, (x, 0.6, zz), "E8B860")
+    p.piramida("Klepsydra — szkło", 3.4, 3.4, (0, 0, 0), "FFF0C8", baza=p.b.razy((x, 8.0, zz), orient(180, 0, 0)))
+    p.kula("Klepsydra — strumyk", 0.6, (0, 4.1, 0), "E8B860", baza=f, kontur=False)
+
+
+def akcent_pustynia(z, g, b, nach):
+    p = Pedzel(z, g, b, nach)
+    # piramida na cokole (ostrosłup z czterech CornerWedgePart) ze złotą czapą
+    p.blok("Cokół piramidy", (9.8, 0.8, 9.8), (-6.2, 0.4, -7.8), "C98B3C", (0, 10, 0))
+    p.piramida("Piramida", 9.0, 8.4, (-6.2, 0.8, -7.8), "E9B95A", ry=10)
+    p.piramida("Piramida — złota czapa", 2.0, 1.9, (-6.2, 0.8 + 8.4 - 1.9, -7.8), "F2C14E", ry=10)
+    p.blok("Piramida — wejście", (1.3, 1.7, 0.3), (-6.2 + 0.9, 1.65, -7.8 + 4.55), "2E2022", (0, 10, 0), kontur=False)
+    _sfinks(p, 4.2, -8.0)
+    _klepsydra(p, 11.8, -8.0)
+    # kaktusy
+    for x, zz, wys, sk, ry in ((8.0, -5.4, 5.2, 1.0, 20), (12.4, 6.6, 4.6, 0.95, -15), (-12.2, 6.2, 4.2, 0.9, 35),
+                               (-12.6, -2.9, 3.0, 0.75, 10)):
+        _kaktus(p, x, zz, wys, sk, ry)
+    # oaza: staw w pierścieniu trawy, dwie palmy i trzcina
+    p.plaski("Brzeg oazy", 9.2, 0.3, (-4.4, 0.15, 7.2), "9ED05A")
+    p.plaski("Oaza", 7.2, 0.34, (-4.4, 0.17, 7.2), "4FB6E8")
+    p.plaski("Oaza — blask", 4.2, 0.36, (-4.9, 0.18, 7.5), "7ED3F5")
+    _palma_pustynna(p, -8.4, 6.0, 1, 1.0)
+    _palma_pustynna(p, -0.6, 5.6, -1, 0.7)
+    for x, zz in ((-7.6, 9.6), (-1.4, 9.0), (-2.2, 4.6)):
+        p.blok("Trzcina", (0.3, 2.6, 0.3), (x, 1.3, zz), "9AB04A", kontur=False)
+        p.blok("Pałka", (0.5, 0.8, 0.5), (x, 2.7, zz), "6B4630", kontur=False)
+    # wydmy (spłaszczone kule), głazy piaskowca, kolumny ruin, skarabeusz z kulą
+    for x, zz, d in ((5.2, 7.6, 8.0), (13.2, -11.6, 5.6), (-12.0, 9.0, 5.0)):
+        p.kula("Wydma", d, (x, -d * 0.28, zz), "F7D98A")
+    for x, zz, r, ry in ((0.4, -5.4, (2.0, 1.4, 1.8), 25), (13.2, 3.9, (1.8, 1.3, 1.8), -20), (-10.4, -4.6, (2.2, 1.6, 2.0), 40)):
+        p.blok("Głaz piaskowca", r, (x, r[1] / 2 - 0.15, zz), "D9A64E", (0, ry, 0))
+    p.walec("Kolumna ruin", 3.4, 1.3, (-1.8, 1.7, -5.0), "EAD3A0")
+    p.blok("Kolumna ruin — głowica", (1.9, 0.5, 1.9), (-1.8, 3.65, -5.0), "EAD3A0", (0, 20, 0))
+    p.walec("Przewrócona kolumna", 2.8, 1.2, (1.5, 0.6, -4.3), "EAD3A0", (0, 25, 90))
+    p.kula("Kula skarabeusza", 1.5, (9.8, 0.75, 4.9), "7A4B2A")
+    p.blok("Skarabeusz", (1.1, 0.55, 0.8), (8.7, 0.35, 4.9), "2E4A7A", (0, 15, 0))
+    p.blok("Kość", (3.0, 0.5, 0.5), (3.6, 0.3, 4.6), "FFF6E0", (0, 30, 0), kontur=False)
+    p.kula("Kość — główka", 0.9, (4.9, 0.4, 3.95), "FFF6E0", kontur=False)
+    p.kula("Kość — główka", 0.9, (2.3, 0.4, 5.25), "FFF6E0", kontur=False)
+
+
+NAKLADKI = {"las": akcent_las, "bagno": akcent_bagno, "dzungla": akcent_dzungla, "pustynia": akcent_pustynia}
 
 # tekstury płytek (grunt, droga, boki podłoża): kod, ściana, studów, przezroczystość
 TEKSTURY_PLYTEK = {

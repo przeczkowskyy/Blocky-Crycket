@@ -8,6 +8,7 @@ od startu Play zdejmuje „Desert coming soon”, a brama otwiera się po Straż
 
     python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
     python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder> --tylko-jajko    # tylko P07+P08 (brama Dżungli otwarta, bez walk)
+    python -B swiat/pustynia_pas_gra/testy/proba_play.py <folder> --tylko-teleport # tylko P10+P08 (płytka DESERT w teleporcie)
     python -B swiat/pustynia_pas_gra/testy/proba_play.py --sprawdz     # bez Studio: parsuje każdy kawałek Luau
 
 Warunki (Edit): Workspace/PustyniaPas z Wygenerowane (mapa Pawła; nie ma już PustyniaPasSzkic), Workspace/PustyniaPasGra
@@ -259,6 +260,7 @@ def main():
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     bez_zrzutow = "--bez-zrzutow" in argv
     tylko_jajko = "--tylko-jajko" in argv  # 18.12: tylko P07+P08 (z otwarciem bramy Dżungli, bez walk)
+    tylko_tp = "--tylko-teleport" in argv  # 18.12: tylko P10+P08 (płytka DESERT w teleporcie, np. po zmianie miniatury)
     os.makedirs(wyj, exist_ok=True)
     os.makedirs(KLATKI, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
@@ -653,7 +655,7 @@ def main():
             # 18.12 (zadanie: braki Pustyni): przelot pierwszego wejścia (CutscenkaBiomu) sprawdza dopiero P11 — wcześniej
             # wszystkie biomy „widziane”, bo przelot trzyma kamerę i blokuje walki (także po scence bramy Dżungli: „zamów”)
             PP.oznacz(luau, ["las", "bagno", "dzungla", "pustynia"])
-            if tylko_jajko:                   # sama próba kupna jajka: bramy Dżungli nie otwieramy, scenka klucza nie startuje
+            if tylko_jajko or tylko_tp:       # sama próba kupna jajka / teleportu: bez walk
                 for _ in range(20):
                     w = js(KOD["wybor_klasy"], "Client")
                     if not w["ekran"] and w["kamera"] == "Custom" and w["podpowiedzi"]:
@@ -665,6 +667,13 @@ def main():
                 # jajko stoi za bramą Dżungli (cofnięcie do x 2344 bez PokonalStraznikaDzungli) — jak P03 otwieramy ją,
                 # co uruchamia scenkę klucza; P07 czeka, aż się skończy (stan „otwarta”, kamera Custom)
                 pas("DzunglaPasGra", "otworzBrame")
+                if tylko_tp:                  # po scence klucza (stan „otwarta”, kamera Custom) — jak P07 przed P10
+                    czekaj_na(lambda: (lambda x: x if (x.get("brak") or (x.get("stan") == "otwarta" and x.get("kamera") == "Custom"))
+                                        else None)(js(KOD["brama_krain"], "Client")), 60, 1.0)
+                    time.sleep(3.0)
+                    p10()
+                    p08()
+                    return 0
                 p07_p09()
                 p08()
                 return 0

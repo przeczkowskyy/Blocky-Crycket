@@ -67,11 +67,12 @@ Domknięte 18.12.2026 (agent Karola, zadanie „Pustynia — braki Pawła”, ws
   do P10 wszystkie biomy są w próbie oznaczone „widziane”, żeby przelot nie blokował walk;
 - quest **DESERT EXPLORER** (`atr:WidzialPrzelotPustyni`, 700 rybek) w `src/server/Questy.server.luau`; walki i Strażnik Pustyni
   liczą się do questów od 18.12 (DESERT GUARDIAN, DESERT HUNTER);
+- miniatura płytki DESERT w teleporcie (`swiat/teleport_chmury/miniatury.py`, 190 części, zrzut `klatki/07_teleport_desert.jpg`);
 - `swiat/poradnik` (Pustynia na liście kontenerów przelotu), `swiat/bizuteria` (czwarta kraina puli, wartości robocze) i żetony kowala
   (`swiat/kowal_proba` `kontenery_walk` + `PustyniaPasGra`; kowal działa w grze i losuje łup przedmiotów z walk).
 Zostaje:
 - 11 nowych sztuk biżuterii Pustyni (arkusz `pustynia_bizuteria.jpg`, tylko ikony) i ikona/model sakwy Pustyni — lista w `swiat/bizuteria/README.md`;
-- zwykłe sety Pustyni (w toku, osobna praca); miniatura płytki DESERT w teleporcie (`miniatury.py`, dziś akcent);
+- zwykłe sety Pustyni (w toku, osobna praca);
 - brama do Gór „coming soon” — tak ma być (Gór nie ma).
 
 ## Uzupełnienia z 18.12.2026 (agent Karola, zadanie „Pustynia — braki Pawła”)

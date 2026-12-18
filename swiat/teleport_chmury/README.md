@@ -219,7 +219,7 @@ rozjaśnione (mnożnik w `Pedzel`), żeby po przyciemnieniu elementy dało się 
 
 Liczba części (przed → po): Las 46 → 248, Bagno 48 → 177, Dżungla 64 → 133, razem w makiecie 561 → 961 (od 1.12.2026
 Bagno 181 — cztery pale pomostu więcej, razem 965). Są to części bez kolizji i
-bez zapytań do fizyki, w jednym modelu `Persistent`; pozostałe sześć krain (miasteczko, pustynia, góry, lodowiec, wulkan, kryształ) bez zmian.
+bez zapytań do fizyki, w jednym modelu `Persistent`; pozostałe sześć krain (miasteczko, pustynia, góry, lodowiec, wulkan, kryształ) bez zmian (pustynia dostała miniaturę 18.12.2026, niżej).
 
 ## Pustynia w teleporcie (18.12.2026, D-302 — agent Karola)
 
@@ -230,8 +230,12 @@ Pustynia jest otwarta dla graczy (D-302), więc płytka DESERT działa jak Bagno
   punkt mapy `PustyniaPas`.
 - **Punkty (D-175):** Start, Scarab Roller, Sandwhirl, Thorntail Scorpion, Sandstone Sphinx, Hourglass Guardian — z
   `swiat/pustynia_pas/krotki/plan_pustyni.json` i `DanePotworowPustyni.luau`; figurki z `PustyniaPasGraSzablony`.
-- **Makieta:** piramida w `akcent_pustynia` cofnięta i węższa (stała w miejscu figurek sr1, sw1, ts1). Pustynia nie ma
-  jeszcze miniatury jak Las, Bagno i Dżungla (`miniatury.py`) — zostaje akcent.
+- **Makieta:** piramida w `akcent_pustynia` cofnięta i węższa (stała w miejscu figurek sr1, sw1, ts1).
+- **Miniatura (18.12.2026, Karol — zadanie „braki Pustyni”):** `miniatury.akcent_pustynia` w tym samym stylu „kreskówka low poly”
+  z konturem co Las, Bagno i Dżungla (stary akcent z `makieta.py` usunięty): piramida na cokole ze złotą czapą, Sfinks, klepsydra
+  (dwa ostrosłupy w ramie), kaktusy, oaza z dwiema palmami, wydmy, głazy piaskowca, kolumny ruin, skarabeusz z kulą i kość —
+  wszystko poza drogą (|z| ≥ 4), 190 części (było 43; razem w makiecie 1112). Bez tekstur (paczka `LowPolyTextures` nie ma
+  tekstur pustyni; gdyby powstały — `TEKSTURY_PLYTEK` i pola `tex`). Zrzut: `swiat/pustynia_pas_gra/klatki/07_teleport_desert.jpg`.
 - **Próby:** zamknięta kraina w `proba_play.py` (zrzut `5_zamknieta_kraina`) i F07 w `proba_figurek.py` to teraz Góry.
   Pustynię w teleporcie sprawdza `swiat/pustynia_pas_gra/testy/proba_play.py` (P10).
 
