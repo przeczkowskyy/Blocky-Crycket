@@ -352,14 +352,21 @@ POCHYLENIE = {"pustynia_legenda_klepsydra": (-10.0, 20.0, 0.0, 0.0),   # chód +
 
 def zarejestruj():
     g = globals()
+    _punkty_kontroli_bez_orbity()
     bron, naz, kl, rod, poch = (dict(BRONIE), dict(NAZWY), dict(KLASY), dict(RODZAJE), dict(POCHYLENIE))
     L.IKONY.update(IKONY)
     L.IKONY.update(IKONY_E)
+    L.IKONY.update(g.get("IKONY_R", {}))
     bron.update(g.get("BRONIE_E", {}))
+    bron.update(g.get("BRONIE_R", {}))
     naz.update(g.get("NAZWY_E", {}))
+    naz.update(g.get("NAZWY_R", {}))
     kl.update(g.get("KLASY_E", {}))
+    kl.update(g.get("KLASY_R", {}))
     rod.update(g.get("RODZAJE_E", {}))
+    rod.update(g.get("RODZAJE_R", {}))
     poch.update(g.get("POCHYLENIE_E", {}))
+    poch.update(g.get("POCHYLENIE_R", {}))
     L.BRONIE.update(bron)
     L.NAZWY.update(naz)
     L.KLASY.update(kl)
@@ -427,13 +434,17 @@ def zegar_sloneczny():
 def zarejestruj_tarcze():
     TT.IKONY.update(T_IKONY)
     TT.IKONY.update(globals().get("T_IKONY_E", {}))
+    TT.IKONY.update(globals().get("T_IKONY_R", {}))
     TT.NAZWY_PL.update(T_NAZWY)
     TT.NAZWY_PL.update(globals().get("T_NAZWY_E", {}))
+    TT.NAZWY_PL.update(globals().get("T_NAZWY_R", {}))
     TT.ZESTAWY.update(T_ZESTAWY)
     TT.ZESTAWY.update(globals().get("T_ZESTAWY_E", {}))
+    TT.ZESTAWY.update(globals().get("T_ZESTAWY_R", {}))
     TT.ODCHYLKI.update(T_ODCHYLKI)
     TT.ODCHYLKI.update(globals().get("T_ODCHYLKI_E", {}))
-    for s in list(T_IKONY) + list(globals().get("T_IKONY_E", {})):
+    TT.ODCHYLKI.update(globals().get("T_ODCHYLKI_R", {}))
+    for s in list(T_IKONY) + list(globals().get("T_IKONY_E", {})) + list(globals().get("T_IKONY_R", {})):
         TT.MIECZE[s] = None                  # młot to osobny moduł; kontrola tarczy liczy ciało kota i ziemię
         TT.POCHYLENIE[TT.idt(s)] = TT.POCHYLENIE_DOM
     if "zegar_sloneczny" not in TT.Z_EFEKTAMI:
@@ -462,7 +473,12 @@ def plansza_setu(id_):
     import tempfile
     from PIL import Image, ImageDraw, ImageFont
     epik = id_ in SETY_E
-    nazwa, klasa, pole, tarcza = (SETY_E if epik else SETY)[id_]
+    rzadki = id_ in globals().get("SETY_R", {})
+    if rzadki:
+        nazwa, klasa, pole, tarcza, ark_abs = SETY_R[id_]
+    else:
+        nazwa, klasa, pole, tarcza = (SETY_E if epik else SETY)[id_]
+        ark_abs = ARKUSZ_E_ABS if epik else ARKUSZ_ABS
     tmp = tempfile.gettempdir()
     rz, rb, rt = (os.path.join(tmp, k) for k in ("zbroje_gladkie_rendery", "gladkie_legendy_rendery",
                                                    "gladkie_tarcze_rendery"))
@@ -472,13 +488,13 @@ def plansza_setu(id_):
     except OSError:
         f_t = f_p = ImageFont.load_default()
     W, K = 2200, 420
-    ark = Image.open(ARKUSZ_E_ABS if epik else ARKUSZ_ABS).convert("RGB").crop(pole)
+    ark = Image.open(ark_abs).convert("RGB").crop(pole)
     ark.thumbnail((W - 40, 420), Image.LANCZOS)
     H = 80 + ark.height + 20 + 2 * (K + 46) + 20
     im = Image.new("RGB", (W, H), (244, 241, 234))
     d = ImageDraw.Draw(im)
     d.text((20, 18), "%s — %s Pustyni (%s): ikony z arkusza Pawła i modele 3D (propozycja, jeszcze nie w grze)"
-           % (nazwa, "epik" if epik else "legenda", klasa), font=f_t, fill=(30, 30, 40))
+           % (nazwa, "rzadki" if rzadki else ("epik" if epik else "legenda"), klasa), font=f_t, fill=(30, 30, 40))
     im.paste(ark, ((W - ark.width) // 2, 80))
     y = 80 + ark.height + 20
     r1 = [(os.path.join(rz, "%s_kot_czlowiek_idle_przod.jpg" % id_), "zbroja: przód"),
@@ -944,6 +960,281 @@ def _rzadkosc_epik():
             json.dump(d, f, ensure_ascii=False, indent=1)
 
 
+# =========================================================================== SETY RZADKIE (Lv 35, D-299)
+# Arkusze pustynia_wojownik.jpg / pustynia_zwiadowca.jpg / pustynia_mag.jpg, trzeci rząd, prawa kolumna: Szabla Strażnika
+# Karawany + tarcza (Wojownik), Łuk Biegacza Wydm (Zwiadowca), Kostur Astronoma Gwiazd (Mag). Rzadkie nie mają efektów:
+# <id>_efekty.json ma puste słowa efektów (tylko zaczepy cięciwy łuku), piaskowy wir wokół łuku i poświata klepsydry z ikon
+# to efekty, nie geometria. Karol 18.12 (zadanie: rzadkie Pustyni).
+ARKUSZ_RW = os.path.join("..", "przedmioty_pustynia", "pustynia_wojownik.jpg")
+ARKUSZ_RW_ABS = os.path.join(REPO, "assets", "refs", "przedmioty_pustynia", "pustynia_wojownik.jpg")
+ARKUSZ_RZ = os.path.join("..", "przedmioty_pustynia", "pustynia_zwiadowca.jpg")
+ARKUSZ_RZ_ABS = os.path.join(REPO, "assets", "refs", "przedmioty_pustynia", "pustynia_zwiadowca.jpg")
+ARKUSZ_RM = os.path.join("..", "przedmioty_pustynia", "pustynia_mag.jpg")
+ARKUSZ_RM_ABS = os.path.join(REPO, "assets", "refs", "przedmioty_pustynia", "pustynia_mag.jpg")
+IKONY_R = {
+    "pustynia_rzadki_karawana": (ARKUSZ_RW, (2075, 1020, 2345, 1480), 1.6),     # szabla z turkusowym kamieniem w jelcu
+    "pustynia_rzadki_wydmy": (ARKUSZ_RZ, (2125, 1125, 2485, 1665), 1.6),        # brązowy łuk z turkusowymi owijkami
+    "pustynia_rzadki_astronom": (ARKUSZ_RM, (2125, 1145, 2495, 1650), 1.6),     # kostur z klepsydrą
+}
+
+
+def _efekty_rzadki(id_, nazwa, zestaw, klasa, zaczepy=None):
+    """Rzadkie: bez efektów (puste słowa, brak części świecących); zaczepy tylko tam, gdzie model ich wymaga."""
+    ef = L.efekty_wzor(id_, nazwa, zestaw, klasa, "FFFFFF", "FFFFFF", "", zaczepy or {}, {}, 0.5)
+    ef["rzadkosc"] = "rare"
+    return ef
+
+
+def _punkty_kontroli_bez_orbity():
+    """Rzadkie nie mają efektów, więc i osi Efekt_Orbita: kontrola chwytu bierze wtedy wszystkie punkty jako stałe
+    (bronie_gladkie_unique.punkty_kontroli czyta tę oś zawsze)."""
+    from swiat.postacie import bronie_gladkie_unique as U
+    stara = U.punkty_kontroli
+
+    def nowa(id_, punkty, katy=24):
+        if id_ in BRONIE_R:
+            return [p for P in punkty.values() for p in P], []
+        return stara(id_, punkty, katy)
+    U.punkty_kontroli = nowa
+
+
+def _opis_r(id_, paleta, wyn, budzet, zaczep, ujecia):
+    return {"id": id_, "klucz": id_, "paleta": paleta, "budzet": budzet, "czesci": wyn, "zaczep": zaczep,
+            "skala_px": 1.0, "ujecia": ujecia, "siatki": {id_: {"budzet": budzet}}}
+
+
+# ---------------------------------------------------------------------------- WOJOWNIK: Szabla Strażnika Karawany
+def szabla_karawany():
+    """Szabla Strażnika Karawany: szeroka, wygięta klinga ze stali (jaśniejszy środek, ciemniejsze krawędzie), złoty
+    jelec z zawijasem i turkusowym kamieniem, rękojeść z drewna owinięta spiralą, złota głowica z turkusową kulką.
+    Kontur i proporcje z ikony (punkty ikony obrócone tak, by rękojeść stała pionowo, klinga wygina się na zewnątrz,
+    po −X — ciało kota jest po +X). Odstępstwo: pętli kabłąka (złoty drut od jelca do głowicy) brak, bo przechodziłaby
+    przez pięść. Chwyt w połowie rękojeści."""
+    s = 0.0041
+    cx, cy = 2125.0, 1395.0
+    al = math.radians(28.7)
+
+    def q(x, y, z=0.0):
+        X, Y = x - cx, -(y - cy)
+        return [_r(-(X * math.cos(al) - Y * math.sin(al)) * s), _r((X * math.sin(al) + Y * math.cos(al)) * s), _r(z)]
+
+    wyn = []
+    cl = [(2183, 1348), (2205, 1302), (2228, 1252), (2252, 1196), (2274, 1140), (2290, 1086), (2300, 1030)]
+    szer = [21, 29, 36, 39, 35, 25, 3]
+    grub = [0.04, 0.045, 0.045, 0.042, 0.038, 0.03, 0.012]
+    wyn.append({"typ": "loft", "nazwa": "klinga", "punkty": [q(x, y) for x, y in cl], "a": [_r(v * s) for v in szer],
+                "b": grub, "n": 2.6, "segm": 16, "szer": (1, 0, 0), "konce": ["plaski", "szpic"], "kopula": 0.5,
+                "ton": "stal", "tony": [{"ton": "stal_jasna", "kat": [215, 325]}, {"ton": "stal_ciemna", "kat": [335, 25]},
+                                        {"ton": "stal_ciemna", "kat": [155, 205]}], "bez_decymacji": True})
+    yh0, yh1 = q(2097, 1447)[1], q(2162, 1336)[1]
+    wyn.append({"typ": "loft", "nazwa": "rekojesc", "punkty": [[0.0, yh0, 0.0], [0.0, (yh0 + yh1) / 2, 0.0], [0.0, yh1, 0.0]],
+                "a": 0.07, "b": 0.07, "n": 2.0, "segm": 14, "szer": (1, 0, 0), "konce": ["plaski", "plaski"],
+                "ton": "drewno", "tony": [{"ton": "drewno_jasne", "kat": [150, 215]}], "bez_decymacji": True})
+    pts = []
+    for i in range(41):
+        t = i / 40.0
+        k = 2.0 * math.pi * 3.0 * t
+        pts.append([math.cos(k) * 0.073, yh0 + (yh1 - yh0) * t, math.sin(k) * 0.073])
+    wyn.append(BB.rurka("owijka", pts, 0.012, "drewno_ciemne", konce=("kopula", "kopula"), segm=4, bez_decymacji=True))
+    zl = [{"ton": "zloto_jasne", "seg": [2, 3.5]}, {"ton": "zloto_ciemne", "seg": [0, 1.2]}]
+    wyn.append({"typ": "obrot", "nazwa": "glowica", "profil": [[0.0, -0.08], [0.1, -0.075], [0.12, 0.0], [0.1, 0.07],
+                                                                  [0.0, 0.085]], "srodek": [0.0, yh0 - 0.03, 0.0],
+                "segm": 14, "ton": "zloto", "tony": zl, "bez_decymacji": True})
+    wyn.append(_kulka("kamien glowicy", [0.0, yh0 - 0.1, 0.0], 0.055, "turkus", [{"ton": "turkus_j", "ny": [0.4, 1.0]}],
+                      segm=10, n=6))
+    # jelec: złota poprzeczka z kulami na końcach i zawijasem po stronie ciała, kamień pośrodku
+    yg = yh1 + 0.02
+    wyn.append({"typ": "loft", "nazwa": "jelec", "punkty": [[-0.2, yg, 0.0], [0.0, yg, 0.0], [0.2, yg, 0.0]],
+                "a": [0.045, 0.06, 0.045], "b": [0.055, 0.075, 0.055], "n": 2.2, "segm": 12, "szer": (0, 1, 0),
+                "konce": ["kopula", "kopula"], "kopula": 0.6, "ton": "zloto",
+                "tony": [{"ton": "zloto_jasne", "ny": [0.45, 1.0]}, {"ton": "zloto_ciemne", "ny": [-1.0, -0.5]}],
+                "bez_decymacji": True})
+    wyn.append(_kulka("zawijas", [0.22, yg + 0.04, 0.0], 0.075, "zloto", [{"ton": "zloto_jasne", "ny": [0.4, 1.0]}],
+                      segm=12, n=6))
+    wyn.append(_kulka("kamien jelca", [0.0, yg + 0.01, 0.07], 0.055, "turkus", [{"ton": "turkus_j", "ny": [0.4, 1.0]}],
+                      skala=(1.0, 1.0, 0.7), segm=10, n=6))
+    wyn.append({"typ": "obrot", "nazwa": "nasada klingi", "profil": [[0.0, -0.05], [0.09, -0.05], [0.1, 0.0], [0.08, 0.06],
+                                                                   [0.0, 0.07]], "srodek": [0.0, yg + 0.08, 0.0],
+                "segm": 12, "ton": "zloto", "skala": (1.1, 1.0, 0.45), "tony": zl, "bez_decymacji": True})
+    paleta = {"stal": "BCC8D2", "stal_jasna": "E2EBF2", "stal_ciemna": "8896A4", "drewno": "8A5E3A",
+              "drewno_jasne": "AE7D52", "drewno_ciemne": "5E3E24", "zloto": "DFA838", "zloto_jasne": "F6CE62",
+              "zloto_ciemne": "A87A1E", "turkus": "3FC6D2", "turkus_j": "9AF0F5"}
+    id_ = "pustynia_rzadki_karawana"
+    return dict(_opis_r(id_, paleta, wyn, 3400, "RightGripAttachment",
+                        [{"nazwa": "przod", "obrot": (0, 0, 25), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "bok", "obrot": (0, 75, 25), "kamera": (0.0, 0.2, 1.0)},
+                         {"nazwa": "trzy_czwarte", "obrot": (-20, -35, 20), "kamera": (0.0, 0.1, 1.0)}]),
+                efekty=_efekty_rzadki(id_, "Szabla Strażnika Karawany", "Straż Karawany", "wojownik"))
+
+
+# ---------------------------------------------------------------------------- ZWIADOWCA: Łuk Biegacza Wydm
+def luk_wydm():
+    """Łuk Biegacza Wydm: brązowe łęczysko (jaśniejszy grzbiet), turkusowa owijka majdanu z ciemnymi pasami, turkusowe
+    owijki przy obu końcach i dwa złote kołnierze nad i pod majdanem; cięciwa turkusowa jako osobny obiekt (w grze dwa
+    odcinki). Odstępstwa: piaskowy wir i poświata cięciwy z ikony to efekty, nie geometria (brak). Wysokość 2,0 studa,
+    głębokość łuku 0,34 (z ikony: 87 px na 519 px cięciwy). Chwyt na majdanie."""
+    H, zc = 1.0, -0.34
+    ile = 24
+    ys = [-H - 0.06 + (2 * H + 0.12) * i / float(ile) for i in range(ile + 1)]
+
+    def zl(y):
+        a = abs(y / H)
+        return zc * min(1.0, a) ** 2.05 + (zc * 0.0 if a <= 1.0 else 0.0)
+
+    def prom(y):
+        return 0.058 - 0.026 * min(1.0, abs(y) / H) ** 1.5
+    wyn = [{"typ": "loft", "nazwa": "leczysko", "punkty": [[0.0, _r(y), _r(zl(y))] for y in ys],
+            "a": [_r(prom(y) * 0.92) for y in ys], "b": [_r(prom(y)) for y in ys], "n": 2.0, "segm": 14,
+            "szer": (1, 0, 0), "konce": ["kopula", "kopula"], "ton": "drewno",
+            "tony": [{"ton": "drewno_jasne", "kat": [60, 120]}], "bez_decymacji": True}]
+
+    def pasmo(nazwa, y0, y1, ton, dod=0.014, tony=None):
+        yy = [y0 + (y1 - y0) * i / 6.0 for i in range(7)]
+        return {"typ": "loft", "nazwa": nazwa, "punkty": [[0.0, _r(y), _r(zl(y))] for y in yy],
+                "a": [_r(prom(y) * 0.92 + dod) for y in yy], "b": [_r(prom(y) + dod) for y in yy], "n": 2.0, "segm": 14,
+                "szer": (1, 0, 0), "konce": ["plaski", "plaski"], "ton": ton, "tony": tony or [], "bez_decymacji": True}
+    wyn.append(pasmo("owijka majdanu", -0.2, 0.13, "turkus", 0.018,
+                     [{"ton": "turkus_ciemny", "t": [0.2 + 0.15 * k, 0.26 + 0.15 * k]} for k in range(5)]))
+    wyn.append(pasmo("kolnierz gora", 0.25, 0.32, "zloto", 0.024, [{"ton": "zloto_jasne", "kat": [150, 215]}]))
+    wyn.append(pasmo("kolnierz dol", -0.34, -0.27, "zloto", 0.024, [{"ton": "zloto_jasne", "kat": [150, 215]}]))
+    for zn in (1, -1):
+        wyn.append(pasmo("owijka konca %+d" % zn, zn * 0.9, zn * 0.99, "turkus", 0.016,
+                         [{"ton": "turkus_ciemny", "t": [0.45, 0.55]}]))
+    wyn.append(BB.rurka("cieciwa", [[0, -H, zc], [0, 0, zc], [0, H, zc]], 0.013, "cieciwa"))
+    paleta = {"drewno": "8A5A34", "drewno_jasne": "AE7D52", "turkus": "3EC8BE", "turkus_ciemny": "1F8A82",
+              "zloto": "DFA838", "zloto_jasne": "F6CE62", "cieciwa": "2FC2B6"}
+    id_ = "pustynia_rzadki_wydmy"
+    opis = _opis_r(id_, paleta, wyn, 3000, "LeftGripAttachment", BB.ujecia_luku())
+    opis["efekty"] = _efekty_rzadki(id_, "Łuk Biegacza Wydm", "Biegacz Wydm", "zwiadowca")
+    opis = L.cieciwa_osobno(opis, id_)
+    opis["efekty"]["cieciwa"]["kolor"] = "2FC2B6"
+    return opis
+
+
+# ---------------------------------------------------------------------------- MAG: Kostur Astronoma Gwiazd
+def kostur_astronoma():
+    """Kostur Astronoma Gwiazd: kręte drzewce z ciemnego drewna (sęki, lekki zakręt jak na ikonie), złota obejma, na
+    szczycie klepsydra w złotej ramie (dwie płyty, cztery słupki), szkło turkusowe, piasek (złoty, wystaje ponad szkło) w dolnej i dolnej części górnej bańki
+    i cieniutka struga. Poświata klepsydry z ikony to efekt, nie geometria (brak). Chwyt w ok. 33% długości od dołu."""
+    wyn = []
+    yb, yt = -0.8, 0.92
+    ile = 20
+    ys = [yb + (yt - yb) * i / float(ile) for i in range(ile + 1)]
+    pts = [[_r(0.05 * math.sin(2.2 * math.pi * (y - yb) / (yt - yb))), _r(y), 0.0] for y in ys]
+    rr = [_r(0.072 + 0.012 * math.sin(11.0 * (y - yb)) + 0.02 * ((y - yb) / (yt - yb)) ** 3) for y in ys]
+    wyn.append({"typ": "loft", "nazwa": "drzewce", "punkty": pts, "a": rr, "b": rr, "n": 2.0, "segm": 14, "szer": (1, 0, 0),
+                "konce": ["kopula", "kopula"], "ton": "drewno",
+                "tony": [{"ton": "drewno_jasne", "kat": [150, 215]}, {"ton": "drewno_ciemne", "kat": [330, 30]}],
+                "bez_decymacji": True})
+    zl = [{"ton": "zloto_jasne", "seg": [2, 3.5]}, {"ton": "zloto_ciemne", "seg": [0, 1.2]}]
+    xo = pts[-1][0]
+    wyn.append({"typ": "obrot", "nazwa": "obejma", "profil": [[0.0, -0.06], [0.11, -0.06], [0.125, 0.0], [0.11, 0.06],
+                                                                [0.0, 0.06]], "srodek": [xo, yt - 0.02, 0.0], "segm": 16,
+                "ton": "zloto", "tony": zl, "bez_decymacji": True})
+    # klepsydra: płyty, słupki, bańki, piasek (oś pionowa; środek nad obejmą)
+    yc, hh, R = yt + 0.55, 0.43, 0.25
+    for nazwa, y in (("plyta dolna", yc - hh), ("plyta gorna", yc + hh)):
+        wyn.append({"typ": "obrot", "nazwa": nazwa, "profil": [[0.0, -0.04], [R, -0.04], [R + 0.025, 0.0], [R, 0.04],
+                                                             [0.0, 0.04]], "srodek": [xo, y, 0.0], "segm": 20,
+                    "ton": "zloto", "tony": zl, "bez_decymacji": True})
+    for k in range(4):
+        a = math.radians(45.0 + 90.0 * k)
+        wyn.append(BB.rurka("slupek %d" % k, [[xo + math.cos(a) * (R - 0.04), yc - hh, math.sin(a) * (R - 0.04)],
+                                              [xo + math.cos(a) * (R - 0.04), yc + hh, math.sin(a) * (R - 0.04)]],
+                            0.026, "zloto", [{"ton": "zloto_jasne", "kat": [60, 120]}], konce=("plaski", "plaski"),
+                            segm=8, bez_decymacji=True))
+    szklo = [[0.0, -0.36], [0.1, -0.35], [0.165, -0.24], [0.15, -0.12], [0.07, -0.03], [0.035, 0.0], [0.07, 0.03],
+             [0.15, 0.12], [0.165, 0.24], [0.1, 0.35], [0.0, 0.36]]
+    wyn.append({"typ": "obrot", "nazwa": "szklo", "profil": szklo, "srodek": [xo, yc, 0.0], "segm": 18, "ton": "szklo",
+                "tony": [{"ton": "szklo_jasne", "ny": [0.3, 1.0]}], "bez_decymacji": True})
+    wyn.append({"typ": "obrot", "nazwa": "piasek dol", "profil": [[0.0, -0.345], [0.1, -0.34], [0.172, -0.24], [0.158, -0.15],
+                                                                    [0.0, -0.1]], "srodek": [xo, yc, 0.0], "segm": 16,
+                "ton": "piasek", "tony": [{"ton": "piasek_jasny", "ny": [0.4, 1.0]}], "bez_decymacji": True})
+    wyn.append({"typ": "obrot", "nazwa": "piasek gora", "profil": [[0.0, 0.12], [0.1, 0.14], [0.165, 0.2], [0.172, 0.25],
+                                                                     [0.0, 0.26]], "srodek": [xo, yc, 0.0], "segm": 14,
+                "ton": "piasek", "bez_decymacji": True})
+    wyn.append(BB.rurka("struga", [[xo, yc + 0.1, 0.0], [xo, yc - 0.12, 0.0]], 0.012, "piasek_jasny", segm=6,
+                        bez_decymacji=True))
+    paleta = {"drewno": "5E4030", "drewno_jasne": "7E5A42", "drewno_ciemne": "3E2A1E", "zloto": "E2AB3A",
+              "zloto_jasne": "F8D062", "zloto_ciemne": "A87A1C", "szklo": "BFE8F0", "szklo_jasne": "EAFBFF",
+              "piasek": "E0A558", "piasek_jasny": "F4C985"}
+    id_ = "pustynia_rzadki_astronom"
+    opis = _opis_r(id_, paleta, wyn, 3600, "RightGripAttachment",
+                   [{"nazwa": "przod", "obrot": (0, 0, 0), "kamera": (0.0, 0.2, 1.0)},
+                    {"nazwa": "bok", "obrot": (0, 80, 0), "kamera": (0.0, 0.2, 1.0)},
+                    {"nazwa": "trzy_czwarte", "obrot": (-15, -40, 0), "kamera": (0.0, 0.2, 1.0)}])
+    opis["efekty"] = _efekty_rzadki(id_, "Kostur Astronoma Gwiazd", "Astronom Gwiazd", "mag")
+    return opis
+
+
+# ---------------------------------------------------------------------------- tarcza: Tarcza Strażnika Karawany
+T_IKONY_R = {"straznik_karawany": ((2370, 1070, 2700, 1475), 1.6, False, ARKUSZ_RW_ABS)}
+T_NAZWY_R = {"straznik_karawany": "Tarcza Strażnika Karawany (rzadka, Straż Karawany, Pustynia)"}
+T_ZESTAWY_R = {"straznik_karawany": ("Straż Karawany", "pustynia", "rzadka")}
+T_ODCHYLKI_R = {"straznik_karawany": "owalny kształt ikony uproszczony do koła; wzór sześciokątów jako płaskie wąskie listwy"}
+
+
+@TT.tarcza("straznik_karawany")
+def tarcza_karawany():
+    """Tarcza Strażnika Karawany: okrągła złota płyta z grubym brzegiem, czternaście brązowych nitów na obrzeżu, na licu
+    trzy sześciokątne obwody z listew i sześć promieni, w środku sześciokątny garb z kopułką. Bez efektów (rzadka)."""
+    prof = [(0.0, 0.0), (0.48, 0.0), (0.545, 0.022), (0.57, 0.075), (0.56, 0.135), (0.525, 0.158), (0.49, 0.142),
+            (0.465, 0.118), (0.3, 0.112), (0.0, 0.108)]
+    cz = [obrot_t("plyta", prof, "zloto", segm=48,
+                  tony=[{"ton": "zloto_c", "seg": [0, 1.5]}, {"ton": "zloto_j", "seg": [3, 5.5]},
+                        {"ton": "zloto", "seg": [6, 9]}])]
+    cz.append(TT.torus("obwod", (0.0, 0.0), 0.455, 0.012, 0.016, "zloto_c", z=0.112, n=64, segm=6))
+    for k in range(14):
+        a = 360.0 * k / 14.0
+        cz.append(kula_t("nit %d" % k, polar(a, 0.51, 0.158), 0.03, "nit", skala=(1.0, 0.6, 1.0), segm=8, n=5))
+    for ri, r in enumerate((0.2, 0.3, 0.4)):
+        pk = [polar(30.0 + 60.0 * i, r, 0.114) for i in range(7)]
+        cz.append(rura("szesciokat %d" % ri, pk, 0.013, "zloto_c", konce=("kopula", "kopula"), segm=5))
+    for i in range(6):
+        k = 30.0 + 60.0 * i
+        cz.append(rura("promien %d" % i, [polar(k, 0.2, 0.114), polar(k, 0.4, 0.114)], 0.012, "zloto_c",
+                       konce=("kopula", "kopula"), segm=5))
+    cz.append(obrot_t("garb", [(0.0, 0.0), (0.21, 0.0), (0.21, 0.025), (0.175, 0.06), (0.0, 0.085)], "zloto_j",
+                      c=(0, 0, 0.11), segm=6))
+    cz.append(kula_t("kopulka", (0.0, 0.0, 0.18), 0.1, "zloto_j", skala=(1.0, 0.75, 1.0), segm=14, n=8))
+    cz += TT.mocowanie()
+    paleta = {"zloto": "D9A94A", "zloto_j": "F2D07A", "zloto_c": "A87A30", "nit": "8A5E34", "pas": "5A3F28",
+              "pas_ciemny": "3E2A1A"}
+    return TT.opis_tarczy("straznik_karawany", paleta, cz, 3200, {TT.idt("straznik_karawany"): {"budzet": 3200}})
+
+
+BRONIE_R = {"pustynia_rzadki_karawana": szabla_karawany, "pustynia_rzadki_wydmy": luk_wydm,
+            "pustynia_rzadki_astronom": kostur_astronoma}
+NAZWY_R = {"pustynia_rzadki_karawana": "Szabla Strażnika Karawany (Straż Karawany, rzadki Pustyni)",
+           "pustynia_rzadki_wydmy": "Łuk Biegacza Wydm (Biegacz Wydm, rzadki Pustyni)",
+           "pustynia_rzadki_astronom": "Kostur Astronoma Gwiazd (Astronom Gwiazd, rzadki Pustyni)"}
+KLASY_R = {"pustynia_rzadki_karawana": "wojownik", "pustynia_rzadki_wydmy": "zwiadowca", "pustynia_rzadki_astronom": "mag"}
+RODZAJE_R = {"pustynia_rzadki_karawana": "szabla", "pustynia_rzadki_wydmy": "luk", "pustynia_rzadki_astronom": "kostur"}
+# własne pochylenie w łapie (szukaj_pochylenia 18.12): szabla chód +0,28, idle +0,15, atak +0,13, ziemia +0,79 (rodzajowy: atak +0,00)
+POCHYLENIE_R = {"pustynia_rzadki_karawana": (0.0, 0.0, 0.0, -15.0)}
+SETY_R = {"pustynia_rzadki_karawana": ("Straż Karawany", "Wojownik", (0, 1030, 2752, 1500), "straznik_karawany", ARKUSZ_RW_ABS),
+          "pustynia_rzadki_wydmy": ("Biegacz Wydm", "Zwiadowca", (0, 1110, 2528, 1670), None, ARKUSZ_RZ_ABS),
+          "pustynia_rzadki_astronom": ("Astronom Gwiazd", "Mag", (0, 1130, 2528, 1660), None, ARKUSZ_RM_ABS)}
+
+
+def _rzadkosc_rzadki():
+    """legendy_wdrozenie.json wpisuje „legendary” każdej broni tego katalogu — dla rzadkich poprawia na „rare”."""
+    import json
+    sc = os.path.join(L.WYNIK, "legendy_wdrozenie.json")
+    if not os.path.isfile(sc):
+        return
+    with open(sc, encoding="utf-8") as f:
+        d = json.load(f)
+    zm = False
+    for i in BRONIE_R:
+        if i in d and d[i].get("rzadkosc") != "rare":
+            d[i]["rzadkosc"] = "rare"
+            zm = True
+    if zm:
+        with open(sc, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
     argv = sys.argv[1:]
     if argv and argv[0] == "zestaw":                       # zestaw <id>: plansza zbiorcza setu
@@ -960,4 +1251,5 @@ if __name__ == "__main__":
         argv += ["--tylko", ",".join(BRONIE)]
     rc = L.main(argv)
     _rzadkosc_epik()
+    _rzadkosc_rzadki()
     sys.exit(rc)

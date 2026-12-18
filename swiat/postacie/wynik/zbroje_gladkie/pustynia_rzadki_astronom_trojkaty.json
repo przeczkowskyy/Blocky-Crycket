@@ -1,0 +1,21 @@
+{
+ "pustynia_rzadki_astronom_helm": {
+  "Helm": 3040
+ },
+ "pustynia_rzadki_astronom_klata": {
+  "Szata": 2692,
+  "Szata_Dol": 768,
+  "Rekaw": 600,
+  "Rekaw_Gora": 504
+ },
+ "pustynia_rzadki_astronom_rekawice": {
+  "Rekawica": 1328
+ },
+ "pustynia_rzadki_astronom_pas": {
+  "Pas": 1276
+ },
+ "pustynia_rzadki_astronom_buty": {
+  "But_Golen": 996,
+  "But_Stopa": 640
+ }
+}

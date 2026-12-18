@@ -18,7 +18,7 @@ import math
 
 from swiat.postacie import zbroje_gladkie as ZG
 from swiat.postacie import zbroje_gladkie_szablony as SZ
-from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, SZATA_PRZECHODZI, Zestaw, _pierscien, _s
+from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, KAMERA, SZATA_PRZECHODZI, Zestaw, _pierscien, _s
 from swiat.postacie.zbroje_gladkie_las_epickie import NEON as NEON_E, NEON2 as NEON2_E, SE as SE_E  # noqa: E402
 from swiat.postacie.zbroje_gladkie_las_epickie import ZestawEpik, _ametyst, _sznurek  # noqa: E402
 
@@ -588,7 +588,7 @@ LEGENDY = {"pustynia_legenda_klepsydra": straznik_klepsydry,
 
 def zarejestruj(zg=None):
     zg = zg or ZG
-    for id_, fn in {**LEGENDY, **EPIKI}.items():
+    for id_, fn in {**LEGENDY, **EPIKI, **globals().get("RZADKIE", {})}.items():
         zg.ZESTAWY[id_] = fn
 
 
@@ -1040,3 +1040,409 @@ def szaty_piaskowira():
 
 EPIKI = {"pustynia_epik_skarabeusz": pancerz_skarabeusza, "pustynia_epik_cierniogon": stroj_cierniogona,
          "pustynia_epik_piaskowir": szaty_piaskowira}
+
+
+# =========================================================================== SETY RZADKIE PUSTYNI (Lv 35, D-299)
+# Arkusze pustynia_wojownik.jpg / pustynia_zwiadowca.jpg / pustynia_mag.jpg (trzeci rząd, seed 4401-4403): Caravan Guard
+# (Wojownik, z tarczą), Dune Runner (Zwiadowca), Star Astronomer (Mag). Rzadkie nie mają efektów ani świecących siatek
+# (efekty zaczynają się od legend i epików); kolory z ikon, własne palety (stałe legend SE i epików SA bez zmian).
+# Karol 18.12 (zadanie: rzadkie Pustyni).
+ARKUSZ_RW = "../przedmioty_pustynia/pustynia_wojownik.jpg"
+ARKUSZ_RZ = "../przedmioty_pustynia/pustynia_zwiadowca.jpg"
+ARKUSZ_RM = "../przedmioty_pustynia/pustynia_mag.jpg"
+SZCZYT_R = 3.72
+
+
+class ZestawRzadki(ZestawEpik):
+    """Zestaw rzadki: bez efektów i bez świecących siatek, rzadkość „rare”."""
+
+    def rzecz(self, rzecz, nazwa, nazwa_en, pole, siatki, czesci, zaczepy, swiec, slowa, **kw):
+        id_ = self.id + "_" + rzecz
+        return SZ.przedmiot(id_, rzecz, nazwa, nazwa_en, self.paleta, SZ.ikona(self.arkusz, pole), siatki, czesci,
+                            ujecia=[{"nazwa": "czesc", "kamera": KAMERA[rzecz]}], **kw)
+
+    def zestaw(self, opis, przedmioty):
+        d = Zestaw.zestaw(self, opis, przedmioty)
+        d["nazwa"] = "%s — zbroja rzadka (%s)" % (self.nazwa, opis)
+        d["rzadkosc"] = "rare"
+        return d
+
+
+def _cpr(x, y, wys=0.0):
+    return SZ.czolo_pkt(x, y, wys, szczyt=SZCZYT_R)
+
+
+def _kolnierz_tyl(S, ton, jasny, spod):
+    """Kołnierz tylko na barkach i karku (przód schowany w głowie, jak w kapturze Cierniogona): twarz odsłonięta."""
+    return loft(S, [(0, 1.86, -0.25), (0, 1.92, -0.25), (0, 1.99, -0.27)], [1.18, 1.22, 1.1], [0.79, 0.82, 0.72],
+                ton, n=2.6, segm=28, kopula=0.35, ile=6,
+                tony=[{"ny": [0.45, 1.0], "ton": jasny}, {"ny": [-1.0, -0.5], "ton": spod}])
+
+
+def _ogon_szala(S, ton, jasny, x=0.55):
+    """Koniec szala zwisający na plecach (płaska wstęga, nie dotyka pleców)."""
+    return loft(S, [(x, 1.98, -0.8), (x + 0.12, 1.62, -0.92), (x + 0.2, 1.26, -0.9)], [0.2, 0.23, 0.18],
+                [0.035, 0.035, 0.03], ton, n=2.2, segm=10, szer=(1, 0, 0), konce=("kopula", "szpic"), kopula=0.5,
+                ile=7, tony=[{"ny": [0.4, 1.0], "ton": jasny}], bez_decymacji=True)
+
+
+# ---------------------------------------------------------------------------- STRAŻNIK KARAWANY (Wojownik) — Caravan Guard
+# Rząd 3: łososiowy turban z brązowymi uszami kota i złotą blaszką z owalnym klejnotem, łososiowy szal; beżowa
+# kamizelka z czerwono-białym pasiastym kołnierzem, złotymi płytkami z nitami i dwoma chwostami; skórzane rękawice
+# bez palców owinięte liną; skórzany pas z lnianą sakiewką i workiem; sandały z lnianych owijek i skórzanych rzemieni.
+# Broń: szabla z turkusowym kamieniem w jelcu, tarcza: okrągła, złota, z sześciokątnym wzorem (bronie_gladkie_pustynia.py).
+PRK = {"a": "EE9A80", "aj": "FBBDA3", "ad": "C26E56",                           # turban łososiowy
+       "e": "8A5A3A", "u": "F0A6B4",                                            # uszy
+       "g": "DFA838", "gj": "F6CE62", "gd": "A87A1E",                           # złoto
+       "k": "C8A478", "kj": "E2C79B", "kd": "9C7C54",                           # kamizelka
+       "r": "D8473F", "rj": "F07068", "w": "F6F0E6",                            # pasy i chwosty
+       "b": "8E6038", "bj": "AE8052", "bd": "5E3E24",                           # skóra
+       "l": "D6BC8E", "lj": "EAD6AE", "ld": "A98F64",                           # len i lina
+       "s": "C2CCD6", "sj": "E8EEF4", "sd": "8794A0",                           # stal
+       "z": "CDC2A0", "zj": "E4DBBE", "c": "3A2A1E"}
+KR_ = ZestawRzadki("pustynia_rzadki_karawana", "Straż Karawany", "wojownik", ARKUSZ_RW, PRK, "FFFFFF", "FFFFFF", uszy="e")
+
+
+_TF = [0.0, 0.12, 0.3, 0.48, 0.64, 0.78, 0.9, 1.0]
+_FF = [0.985, 1.01, 1.0, 0.95, 0.86, 0.72, 0.52, 0.28]
+
+
+def _ff(t):
+    t = min(1.0, max(0.0, t))
+    i = max(j for j in range(len(_TF) - 1) if _TF[j] <= t)
+    return _FF[i] + (_FF[i + 1] - _FF[i]) * (t - _TF[i]) / (_TF[i + 1] - _TF[i])
+
+
+def _cpt(x, y, wys=0.0, okap=3.06, szczyt=4.05, n=2.4):
+    """Punkt na przedniej ścianie okrągłej kopuły turbanu (jak SZ.czolo_pkt, własna tabela promieni)."""
+    ff = _ff((y - okap) / (szczyt - okap))
+    a = 1.17 * ff
+    px, pz = SZ.czolo(max(-0.97 * a, min(0.97 * a, x)), a=a, b=1.05 * ff, cz=-0.02, n=n, wys=wys)
+    return (px, y, pz)
+
+
+def karawana_helm():
+    S = "Helm"
+    cz = SZ.skorupa(S, "a", "aj", "ad", rant="ad", policzki=None, plyty=0)
+    # okrągła kopuła turbanu (wyższa i bardziej zaokrąglona niż domyślne sklepienie): sześć zwojów jako pasy tonu
+    okap, szczyt = 3.06, 4.05
+    cz.append(loft(S, [(0, okap + (szczyt - okap) * t, -0.02) for t in _TF], [1.17 * f for f in _FF],
+                   [1.05 * f for f in _FF], "a", n=2.4, segm=32, konce=("plaski", "kopula"), kopula=0.5, ile=14,
+                   bez_decymacji=True, tony=[{"ny": [0.55, 1.0], "ton": "aj"}, {"y": [okap - 0.16, okap + 0.06], "ton": "ad"}]))
+    # zwoje turbanu: dwie ukośne wstęgi na czole (przeciwne skosy) i zwój nad brwiami
+    for x0, y0, x1, y1, ton in ((-0.9, 3.0, 0.9, 3.4, "aj"), (-0.9, 3.5, 0.9, 3.15, "ad"), (-0.7, 3.75, 0.7, 3.62, "aj")):
+        pts = [_cpt(x0 + (x1 - x0) * i / 8.0, y0 + (y1 - y0) * i / 8.0, 0.035) for i in range(9)]
+        cz.append(loft(S, pts, 0.05, 0.1, ton, segm=6, szer=(0, 0, 1), kopula=0.5, ile=17,
+                       tony=[{"ny": [0.5, 1.0], "ton": "aj"}], bez_decymacji=True))
+    cz.append(SZ.opaska(S, "a", y=3.0, pol=0.1, wys=0.05, tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))
+    # złota blaszka z owalnym klejnotem na czole
+    cz.append(kula(S, _cpt(0.0, 3.4, 0.03), 0.2, "g", skala=(0.85, 1.2, 0.4), segm=12, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    cz.append(kula(S, _cpt(0.0, 3.4, 0.08), 0.115, "gj", skala=(0.85, 1.2, 0.4), segm=10, n=5))
+    cz.append(_kolnierz_tyl(S, "a", "aj", "ad"))
+    cz.append(_ogon_szala(S, "a", "aj"))
+    return KR_.rzecz("helm", "Turban Strażnika Karawany", "Caravan Guard Turban", (80, 1040, 415, 1505),
+                     {S: _s("Head", 5000)}, cz, {}, {}, None, uszy=KR_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def karawana_klata():
+    S = "Klata"
+    pasy = [{"y": [1.6, 1.85], "kat": [k, k + 11], "ton": "r"} for k in range(0, 360, 23)]
+    K = SZ.Kirys(S, "k", "kj", rabek="g", kolnierz="w", n=3.6, tony=pasy)
+    cz = [K.bryla()]
+    # złote płyty: środkowa z nitami i dwie boczne
+    cz.append(K.zyla(S, [(0.0, 1.76), (0.0, 1.4), (0.0, 1.02)], "g", s0=0.1, grub=0.03, wys=0.012))
+    for y in (1.62, 1.46, 1.3, 1.14):
+        cz.append(K.guz(S, 0.0, y, 0.04, "gj", plaski=0.6, segm=8, n=4, wys=0.03))
+    for zn in (1, -1):
+        cz.append(K.zyla(S, [(zn * 0.4, 1.68), (zn * 0.4, 1.3), (zn * 0.4, 1.05)], "g", s0=0.045, grub=0.025, wys=0.01))
+        cz.append(K.guz(S, zn * 0.72, 1.1, 0.2, "g", plaski=0.3, skala=(0.7, 1.0), segm=10, n=5, wys=0.01,
+                        tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))                        # płytki na biodrach
+        cz.append(K.guz(S, zn * 0.72, 1.1, 0.045, "gj", plaski=0.6, segm=8, n=4, wys=0.05))
+        # chwost: złote kółko, czerwony stożek z białą końcówką
+        p0 = K.punkt(zn * 0.52, 1.62, 0.05)
+        cz.append(kula(S, p0, 0.04, "g", segm=8, n=5))
+        cz.append(stozek(S, (p0[0], p0[1] - 0.02, p0[2]), (p0[0], p0[1] - 0.3, p0[2] + 0.02), 0.06, "r",
+                         tony=[{"t": [0.6, 1.0], "ton": "w"}]))
+    # grzbiet: złota płyta między łopatkami
+    cz.append(K.zyla(S, [(0.0, 1.7), (0.0, 1.4), (0.0, 1.05)], "g", s0=0.09, grub=0.026, tyl=True, wys=0.01))
+    return KR_.rzecz("klata", "Kamizelka Strażnika Karawany", "Caravan Guard Vest", (500, 1060, 840, 1465),
+                     {S: _s("UpperTorso", 4000)}, cz, {}, {}, None, zakrywa=["UpperTorso"])
+
+
+def karawana_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet="l", mankiet_cien="ld", pasy=False)
+    for y, pr in ((0.72, 0.06), (0.82, -0.06), (0.92, 0.06), (1.03, -0.06)):          # owijka linowa na krzyż
+        cz.append(_pierscien(S, (RX, y, 0.0), 0.31, 0.028, "l", przechyl=pr, tony=[{"ny": [0.5, 1.0], "ton": "lj"}]))
+    for dx in (-0.17, 0.0, 0.17):
+        cz.append(kula(S, (RX + dx, 0.775, 0.275), 0.07, "bj", skala=(1.0, 1.1, 0.8), segm=8, n=5))
+    return KR_.rzecz("rekawice", "Rękawice Strażnika Karawany", "Caravan Guard Wraps", (900, 1120, 1280, 1415),
+                     {S: _s("LeftHand", 1800, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def karawana_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "bj"}])]
+    zf = P.przod(0.0)[2]
+    cz.append(klejnot(S, (0.0, P.ys, zf + 0.04), 0.17, 0.15, "s", segm=4, skala=(1.0, 1.0, 0.32),
+                      tony=[{"ny": [0.3, 1.0], "ton": "sj"}]))                          # stalowa sprzączka
+    cz.append(kula(S, (0.0, P.ys, zf + 0.085), 0.045, "sd", skala=(1.0, 1.0, 0.6), segm=8, n=4))
+    p = P.punkt(-0.55, wys=0.04)                                                           # sakiewka z klapką
+    cz.append(kula(S, (p[0], P.y0 - 0.1, p[2] + 0.06), 0.2, "l", skala=(1.0, 0.95, 0.62), segm=10, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "lj"}, {"y": [P.y0 - 0.05, P.y0 + 0.2], "ton": "ld"}]))
+    cz.append(kula(S, (p[0], P.y0 - 0.05, p[2] + 0.18), 0.045, "g", segm=6, n=4))
+    q = P.punkt(0.55, wys=0.04)                                                            # worek na sznurku
+    cz.append(loft(S, [(q[0], P.y0 + 0.02, q[2]), (q[0], P.y0 - 0.1, q[2] + 0.03)], 0.025, 0.02, "bd", segm=6,
+                   bez_decymacji=True))
+    cz.append(kula(S, (q[0], P.y0 - 0.3, q[2] + 0.06), 0.17, "z", skala=(1.0, 1.2, 1.0), segm=10, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "zj"}]))
+    return KR_.rzecz("pas", "Pas Strażnika Karawany", "Caravan Guard Belt", (1290, 1125, 1695, 1420),
+                     {S: _s("LowerTorso", 2300)}, cz, {}, {}, None, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def karawana_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "l", "lj", "ld", mankiet="lj")
+    for y, pr in ((0.18, 0.07), (0.28, -0.07), (0.38, 0.07), (0.46, -0.07)):             # rzemienie na krzyż
+        cz.append(_pierscien(SG, (BX, y, 0.0), 0.297, 0.03, "b", przechyl=pr, tony=[{"ny": [0.5, 1.0], "ton": "bj"}]))
+    cz += SZ.stopa(SS, "b", "bj", "bd", rodzaj="but", nosek="bj")
+    return KR_.rzecz("buty", "Sandały Strażnika Karawany", "Caravan Guard Sandals", (1715, 1090, 2060, 1480),
+                     {SG: _s("LeftLowerLeg", 1700, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz, {}, {}, None,
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def straz_karawany():
+    return KR_.zestaw("Wojownik, Pustynia", [karawana_helm(), karawana_klata(), karawana_rekawice(), karawana_pas(),
+                                             karawana_buty()])
+
+
+# ---------------------------------------------------------------------------- BIEGACZ WYDM (Zwiadowca) — Dune Runner
+# Rząd 3: kremowy kaptur z kocimi uszami i brązowymi goglami (pusty w środku — twarz kota odsłonięta), kremowy szal;
+# kremowo-łososiowa kurtka z turkusowymi wstawkami i trójkątnym turkusowym kamieniem pod szyją; brązowe rękawice bez
+# palców ze złotymi nitami; pas z kompasem i manierką; wysokie kremowe buty z turkusowym mankietem i łososiowymi plamami.
+# Broń: brązowy łuk z turkusowymi owijkami (bronie_gladkie_pustynia.py).
+PRD = {"a": "EBD2A8", "aj": "F8E6C6", "ad": "BFA074",                           # krem
+       "b": "8A5A34", "bj": "A97A4C", "bd": "5E3A20",                           # skóra
+       "g": "E0A72E", "gj": "F7CF5E", "gd": "A87818",                           # złoto
+       "t": "3EC8BE", "tj": "86EBDD", "td": "26948C",                           # turkus
+       "r": "F0907A", "rj": "FFB59F", "rd": "C06650",                           # łosoś
+       "q": "C9E4E8", "qj": "F0FBFD", "o": "8E9078", "oj": "B0B296",            # szkło gogli, manierka
+       "s": "C2CCD6", "sd": "8794A0", "d": "B58C52", "dj": "D1AA70",            # stal, piasek podeszwy
+       "w": "F6F0E6", "c": "3A2A1E", "u": "F0A6B4"}
+DR_ = ZestawRzadki("pustynia_rzadki_wydmy", "Biegacz Wydm", "zwiadowca", ARKUSZ_RZ, PRD, "FFFFFF", "FFFFFF", uszy="a")
+
+
+def wydmy_helm():
+    S = "Helm"
+    cz = SZ.kaptur(S, "a", "aj", "ad", rant="ad", szpic=0.0, kolnierz=False, wys=3.66)
+    cz.append(_kolnierz_tyl(S, "a", "aj", "ad"))
+    cz.append(_ogon_szala(S, "a", "aj", x=-0.5))
+    # gogle podsunięte na czoło: pasek wokół głowy, dwie oprawki i szkła (oczy kota zostają odsłonięte)
+    cz.append(SZ.obrecz(S, "b", y0=3.06, y1=3.22, jasny="bj"))
+    for zn in (1, -1):
+        p = _cpr(0.44 * zn, 3.34, 0.0)
+        cz.append(kula(S, p, 0.27, "b", skala=(1.0, 0.82, 0.42), segm=14, n=6, tony=[{"ny": [0.5, 1.0], "ton": "bj"}]))
+        cz.append(kula(S, (p[0], p[1], p[2] + 0.065), 0.19, "q", skala=(1.0, 0.82, 0.35), segm=14, n=6,
+                       tony=[{"ny": [0.4, 1.0], "ton": "qj"}]))
+    cz.append(kula(S, _cpr(0.0, 3.34, 0.03), 0.07, "bd", skala=(1.2, 0.8, 0.5), segm=8, n=4))
+    return DR_.rzecz("helm", "Kaptur Biegacza Wydm", "Dune Runner Hood", (85, 1160, 420, 1655),
+                     {S: _s("Head", 4800)}, cz, {}, {}, None, uszy=DR_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def wydmy_klata():
+    S, SN = "Klata", "Naramiennik"
+    pasy = [{"y": [1.0, 1.84], "kat": [k, k + 11], "ton": "r"} for k in list(range(196, 345, 23)) + list(range(16, 165, 23))]
+    K = SZ.Kirys(S, "a", "aj", rabek="r", kolnierz="g", n=3.6, tony=pasy + [{"y": [1.0, 1.22], "kat": [228, 312], "ton": "t"}])
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                               # złote brzegi rozcięcia kurtki
+        cz.append(K.zyla(S, [(zn * 0.2, 1.84), (zn * 0.2, 1.4), (zn * 0.2, 1.0)], "g", s0=0.035, grub=0.026, wys=0.012))
+        cz.append(K.guz(S, zn * 0.52, 1.18, 0.15, "t", plaski=0.22, skala=(1.3, 0.55), segm=10, n=5, wys=0.01,
+                        tony=[{"ny": [0.4, 1.0], "ton": "tj"}]))                    # kieszenie
+        cz.append(K.zyla(S, [(zn * 0.62, 1.78), (zn * 0.4, 1.7), (zn * 0.22, 1.62)], "t", s0=0.035, grub=0.026, wys=0.012))
+    gem = klejnot(S, K.punkt(0.0, 1.66, 0.04), 0.13, 0.16, "t", segm=3, skala=(1.0, 1.0, 0.3), rot=(0, 0, 180))
+    gem["tony"] = [{"ny": [0.4, 1.0], "ton": "tj"}]
+    cz.append(gem)
+    cz.append(K.zyla(S, [(0.0, 1.8), (0.0, 1.4), (0.0, 1.02)], "g", s0=0.02, grub=0.02, tyl=True, wys=0.01))
+    cz += SZ.naramiennik(SN, "a", "aj", rant="g", spod="c", skala=1.04)
+    cz.append(kula(SN, (1.1, 2.09, 0.0), 0.1, "t", skala=(1.2, 0.5, 1.0), segm=8, n=4,
+                   tony=[{"ny": [0.4, 1.0], "ton": "tj"}]))
+    return DR_.rzecz("klata", "Kurtka Biegacza Wydm", "Dune Runner Jacket", (460, 1180, 915, 1635),
+                     {S: _s("UpperTorso", 3800), SN: _s("LeftUpperArm", 1300, para="y180")}, cz, {}, {}, None,
+                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
+
+
+def wydmy_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "b", "bj", "bd", mankiet=None, pasy=False)
+    cz.append(_pierscien(S, (RX, 1.0, 0.0), 0.305, 0.03, "bd", przechyl=0.0))
+    for dx in (-0.17, 0.0, 0.17):                                                      # złote nity na kłykciach
+        cz.append(kula(S, (RX + dx, 0.775, 0.28), 0.065, "g", skala=(1.0, 1.0, 0.8), segm=8, n=5,
+                       tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    for dx, dy in ((-0.14, 0.12), (0.14, 0.12), (0.0, -0.08)):
+        cz.append(kula(S, SZ.na_dloni(dx, dy, -0.01), 0.055, "g", skala=(1.0, 1.0, 0.6), segm=8, n=4,
+                       tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    return DR_.rzecz("rekawice", "Rękawice Biegacza Wydm", "Dune Runner Gloves", (930, 1220, 1300, 1590),
+                     {S: _s("LeftHand", 1800, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def wydmy_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "b", brzeg="bd")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "bj"}])]
+    zf = P.przod(0.0)[2]
+    cz.append(klejnot(S, (0.0, P.ys, zf + 0.04), 0.17, 0.13, "g", segm=4, skala=(1.0, 1.0, 0.3),
+                      tony=[{"ny": [0.3, 1.0], "ton": "gj"}]))
+    cz.append(kula(S, (0.0, P.ys, zf + 0.08), 0.05, "bd", skala=(1.0, 1.0, 0.6), segm=8, n=4))
+    p = P.punkt(-0.5, wys=0.04)                                                          # kompas na łańcuszku
+    cz.append(loft(S, [(p[0], P.y0 + 0.02, p[2]), (p[0], P.y0 - 0.1, p[2] + 0.04)], 0.018, 0.015, "gd", segm=6,
+                   bez_decymacji=True))
+    cz.append(kula(S, (p[0], P.y0 - 0.28, p[2] + 0.06), 0.17, "g", skala=(1.0, 1.0, 0.32), segm=14, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    cz.append(kula(S, (p[0], P.y0 - 0.28, p[2] + 0.1), 0.125, "w", skala=(1.0, 1.0, 0.3), segm=12, n=5))
+    cz.append(stozek(S, (p[0], P.y0 - 0.28, p[2] + 0.14), (p[0] + 0.06, P.y0 - 0.2, p[2] + 0.14), 0.03, "r"))
+    q = P.punkt(0.5, wys=0.04)                                                           # manierka na pasku
+    cz.append(loft(S, [(q[0], P.y0 + 0.02, q[2]), (q[0] + 0.02, P.y0 - 0.1, q[2] + 0.05)], 0.03, 0.02, "bd", segm=6,
+                   bez_decymacji=True))
+    cz.append(kula(S, (q[0] + 0.02, P.y0 - 0.3, q[2] + 0.07), 0.17, "o", skala=(0.85, 1.15, 0.85), segm=12, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "oj"}]))
+    cz.append(loft(S, [(q[0] + 0.02, P.y0 - 0.46, q[2] + 0.07), (q[0] + 0.02, P.y0 - 0.54, q[2] + 0.07)], 0.05, 0.05,
+                   "s", segm=8, konce=("plaski", "kopula")))
+    return DR_.rzecz("pas", "Pas Biegacza Wydm", "Dune Runner Belt", (1335, 1310, 1710, 1590),
+                     {S: _s("LowerTorso", 2300)}, cz, {}, {}, None, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def wydmy_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "a", "aj", "ad", mankiet="t")
+    cz[0]["tony"].append({"y": [0.2, 0.34], "ton": "r"})
+    cz.append(_pierscien(SG, (BX, 0.17, 0.0), 0.302, 0.035, "t", przechyl=0.0, tony=[{"ny": [0.5, 1.0], "ton": "tj"}]))
+    cz.append(kula(SG, (BX, 0.17, 0.3), 0.045, "g", skala=(1.0, 1.0, 0.6), segm=8, n=4))
+    cz += SZ.stopa(SS, "a", "aj", "d", rodzaj="but", nosek="aj", podeszwa="d")
+    return DR_.rzecz("buty", "Buty Biegacza Wydm", "Dune Runner Boots", (1740, 1225, 2120, 1630),
+                     {SG: _s("LeftLowerLeg", 1700, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz, {}, {}, None,
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def stroj_biegacza():
+    return DR_.zestaw("Zwiadowca, Pustynia", [wydmy_helm(), wydmy_klata(), wydmy_rekawice(), wydmy_pas(), wydmy_buty()])
+
+
+# ---------------------------------------------------------------------------- ASTRONOM GWIAZD (Mag) — Star Astronomer
+# Rząd 3: granatowo-turkusowy kapelusz z kocim uchem, złotą wstęgą i lunetą na rondzie (pusty w środku — twarz odsłonięta);
+# turkusowa szata w złotych gwiazdach i konstelacjach, złote lamówki, granatowy środek; ciemne rękawice ze złotymi
+# konstelacjami; pas z kompasem i gwiazdką; granatowe buty w gwiazdach ze złotym mankietem. Broń: kostur z klepsydrą.
+PRA = {"n": "2F5E8C", "nj": "4A86AE", "nd": "20406A",                           # kapelusz
+       "y": "E2AB3A", "yj": "F8D062", "yd": "A87A1C",                           # złoto
+       "t": "3FB8A8", "tj": "7ADCC8", "td": "2A8478",                           # szata turkusowa
+       "v": "2C3A78", "vj": "42549A", "vd": "1E2756",                           # granat
+       "k": "3A3454", "kj": "56507A", "kd": "262238",                           # rękawice
+       "m": "7A4A2A", "mj": "9A6438", "md": "553320",                           # pas
+       "q": "9AD8F0", "qj": "D4F2FF", "w": "FFE680", "c": "20243A", "u": "F0A6B4", "s": "C2CCD6"}
+AM_ = ZestawRzadki("pustynia_rzadki_astronom", "Astronom Gwiazd", "mag", ARKUSZ_RM, PRA, "FFFFFF", "FFFFFF", uszy="n")
+
+
+def _gwiazdka(S, p, r, ton="w", rot=(0, 0, 0)):
+    return klejnot(S, p, r, r * 1.25, ton, segm=4, skala=(1.0, 1.0, 0.25), rot=rot)
+
+
+def astronom_helm():
+    S = "Helm"
+    cz = SZ.skorupa(S, "n", "nj", "nd", rant="y", policzki=None, plyty=0)                # tył i boki: kaptur pod kapeluszem
+    czubek = ((0.0, 3.2, 0.0, 0.93), (0.0, 3.76, -0.06, 0.68), (0.05, 4.24, -0.1, 0.46), (0.2, 4.62, -0.14, 0.28),
+              (0.46, 4.93, -0.1, 0.13), (0.7, 5.06, -0.03, 0.03))
+    kap = SZ.kapelusz(S, "n", "nj", "nd", wstega="y", rondo=1.66, czubek=czubek)
+    kap[0]["tony"].append({"ny": [-0.2, 0.5], "ton": "y"})                               # złoty rant ronda
+    cz += kap
+    # luneta na rondzie: złota tuba, ciemniejszy pierścień, szkło na szerszym końcu
+    a0, a1 = (-0.45, 3.5, 0.66), (0.78, 4.0, 0.52)
+    sr = tuple((a0[i] + a1[i]) / 2.0 for i in range(3))
+    cz.append(loft(S, [a0, sr, a1], [0.1, 0.13, 0.18], [0.1, 0.13, 0.18], "y", segm=12, konce=("kopula", "plaski"),
+                   ile=9, bez_decymacji=True, tony=[{"t": [0.45, 0.55], "ton": "yd"}, {"ny": [0.45, 1.0], "ton": "yj"}]))
+    cz.append(kula(S, (a1[0] + 0.03, a1[1] + 0.01, a1[2] - 0.01), 0.15, "q", skala=(0.5, 1.0, 1.0), rot=(0, 0, -22),
+                   segm=12, n=6, tony=[{"ny": [0.4, 1.0], "ton": "qj"}]))
+    cz.append(kula(S, (-0.05, 3.42, 0.5), 0.1, "yd", skala=(1.0, 1.0, 1.0), segm=8, n=4))   # trzymak lunety
+    return AM_.rzecz("helm", "Kapelusz Astronoma Gwiazd", "Star Astronomer Hat", (10, 1150, 480, 1650),
+                     {S: _s("Head", 5200)}, cz, {}, {}, None, uszy=AM_.uszy, okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
+
+
+def astronom_klata():
+    S, SD, SR, SRG = "Szata", "Szata_Dol", "Rekaw", "Rekaw_Gora"
+    K = SZ.Kirys(S, "t", "tj", rabek="y", kolnierz="td", n=3.2)
+    cz = [K.bryla()]
+    for zn in (1, -1):                                                                   # złote lamówki rozcięcia
+        cz.append(K.zyla(S, [(0.26 * zn, 1.84), (0.2 * zn, 1.5), (0.16 * zn, 1.0)], "y", s0=0.05, grub=0.03))
+        cz.append(K.zyla(S, [(0.6 * zn, 1.76), (0.42 * zn, 1.7), (0.28 * zn, 1.66)], "y", s0=0.04, grub=0.026, wys=0.012))
+    cz.append(K.zyla(S, [(0.0, 1.5), (0.0, 1.25), (0.0, 1.0)], "v", s0=0.14, grub=0.024, wys=0.006))   # granatowy środek
+    cz.append(_gwiazdka(S, K.punkt(0.0, 1.72, 0.05), 0.1, "y"))
+    for (x, y, r) in ((0.45, 1.5, 0.06), (-0.5, 1.25, 0.05), (0.55, 1.15, 0.045), (-0.38, 1.62, 0.05), (0.7, 1.7, 0.04)):
+        cz.append(_gwiazdka(S, K.punkt(x, y, 0.02), r, "w"))
+    cz.append(K.zyla(S, [(-0.5, 1.25), (-0.38, 1.4), (-0.38, 1.62)], "yj", s0=0.012, grub=0.012, wys=0.014))
+    cz.append(K.zyla(S, [(0.45, 1.5), (0.55, 1.3), (0.55, 1.15)], "yj", s0=0.012, grub=0.012, wys=0.014))
+    for (x, y, r) in ((-0.4, 1.5, 0.06), (0.3, 1.25, 0.05), (0.5, 1.6, 0.045)):
+        cz.append(_gwiazdka(S, K.punkt(x, y, 0.02, tyl=True), r, "w"))
+    cz.append(SZ.zwoj_kaptura(S, "td", "tj"))
+    cz += SZ.dol_szaty(SD, "t", "tj", rant="y", spod="c", pas_przod="v")
+    cz += SZ.rekaw(SR, "t", "tj", rant="y", spod="c", dol=0.46)
+    cz += SZ.rekaw_gora(SRG, "t", "tj", "c")
+    return AM_.rzecz("klata", "Szata Astronoma Gwiazd", "Star Astronomer Robe", (485, 1175, 895, 1645),
+                     {S: _s("UpperTorso", 3400), SD: _s("LowerTorso", 1000), SR: _s("LeftLowerArm", 800, para="x"),
+                      SRG: _s("LeftUpperArm", 600, para="x")}, cz, {}, {}, None,
+                     zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA, przechodzi=SZATA_PRZECHODZI)
+
+
+def astronom_rekawice():
+    S = "Rekawica"
+    cz = SZ.rekawica(S, "k", "kj", "kd", mankiet=None, pasy=False, rozchyl=0.33)
+    cz.append(_pierscien(S, (RX, 0.99, 0.0), 0.305, 0.026, "y", przechyl=0.0))
+    pkt = lambda x, y: SZ.na_dloni(x, y, 0.004)                                           # noqa: E731
+    cz += SZ.kreski(S, pkt, [[(-0.16, -0.12), (-0.04, 0.06), (0.1, -0.02), (0.15, 0.16)], [(0.1, -0.02), (0.06, -0.15)]],
+                    "y", szer=0.014, grub=0.01)
+    for x, y in ((-0.16, -0.12), (-0.04, 0.06), (0.1, -0.02), (0.15, 0.16), (0.06, -0.15)):
+        cz.append(kula(S, SZ.na_dloni(x, y, 0.01), 0.032, "w", skala=(1.0, 1.0, 0.7), segm=6, n=4))
+    return AM_.rzecz("rekawice", "Rękawice Astronoma Gwiazd", "Star Astronomer Gloves", (930, 1220, 1300, 1585),
+                     {S: _s("LeftHand", 1800, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def astronom_pas():
+    S = "Pas"
+    P = SZ.Pas(S, "m", brzeg="md")
+    cz = [P.bryla(tony=[{"ny": [0.5, 1.0], "ton": "mj"}])]
+    zf = P.przod(0.0)[2]
+    cz.append(klejnot(S, (0.0, P.ys, zf + 0.04), 0.17, 0.13, "y", segm=4, skala=(1.0, 1.0, 0.3),
+                      tony=[{"ny": [0.3, 1.0], "ton": "yj"}]))
+    cz.append(kula(S, (0.0, P.ys, zf + 0.08), 0.05, "md", skala=(1.0, 1.0, 0.6), segm=8, n=4))
+    p = P.punkt(-0.5, wys=0.04)                                                          # kompas
+    cz.append(loft(S, [(p[0], P.y0 + 0.02, p[2]), (p[0], P.y0 - 0.1, p[2] + 0.04)], 0.018, 0.015, "yd", segm=6,
+                   bez_decymacji=True))
+    cz.append(kula(S, (p[0], P.y0 - 0.28, p[2] + 0.06), 0.17, "y", skala=(1.0, 1.0, 0.32), segm=14, n=6,
+                   tony=[{"ny": [0.4, 1.0], "ton": "yj"}]))
+    cz.append(kula(S, (p[0], P.y0 - 0.28, p[2] + 0.1), 0.125, "q", skala=(1.0, 1.0, 0.3), segm=12, n=5))
+    q = P.punkt(0.5, wys=0.04)                                                           # gwiazdka na wisiorku
+    cz.append(loft(S, [(q[0], P.y0 + 0.02, q[2]), (q[0], P.y0 - 0.1, q[2] + 0.04)], 0.018, 0.015, "yd", segm=6,
+                   bez_decymacji=True))
+    cz.append(_gwiazdka(S, (q[0], P.y0 - 0.26, q[2] + 0.06), 0.16, "y"))
+    return AM_.rzecz("pas", "Pas Astronoma Gwiazd", "Star Astronomer Belt", (1330, 1305, 1690, 1625),
+                     {S: _s("LowerTorso", 2200)}, cz, {}, {}, None, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def astronom_buty():
+    SG, SS = "But_Golen", "But_Stopa"
+    cz = SZ.cholewa(SG, "v", "vj", "vd", mankiet="y")
+    cz.append(_pierscien(SG, (BX, 0.43, 0.0), 0.305, 0.026, "yd", przechyl=0.0))
+    for (y, r, dx) in ((0.34, 0.05, 0.0), (0.24, 0.035, 0.12), (0.4, 0.03, -0.14)):
+        cz.append(_gwiazdka(SG, (BX + dx, y, 0.285), r, "w"))
+    cz += SZ.stopa(SS, "v", "vj", "vd", rodzaj="szpic", nosek="vj", podeszwa="md")
+    return AM_.rzecz("buty", "Buty Astronoma Gwiazd", "Star Astronomer Boots", (1730, 1230, 2120, 1625),
+                     {SG: _s("LeftLowerLeg", 1700, para="x"), SS: _s("LeftFoot", 900, para="x")}, cz, {}, {}, None,
+                     zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def szaty_astronoma():
+    return AM_.zestaw("Mag, Pustynia", [astronom_helm(), astronom_klata(), astronom_rekawice(), astronom_pas(),
+                                        astronom_buty()])
+
+
+RZADKIE = {"pustynia_rzadki_karawana": straz_karawany, "pustynia_rzadki_wydmy": stroj_biegacza,
+           "pustynia_rzadki_astronom": szaty_astronoma}

@@ -3269,5 +3269,197 @@
    "czysto": true
   },
   "odbiega_od_ikony": "kwiatu i kropek na pancerzu brak; tarcza o skali 0,8 ikony (nogi i czułki mieszczą się w obrysie)"
+ },
+ "straznik_karawany": {
+  "id": "tarcza_straznik_karawany",
+  "nazwa": "Tarcza Strażnika Karawany",
+  "zestaw": "Straż Karawany",
+  "kraina": "pustynia",
+  "rzadkosc": "rzadka",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": null,
+  "glb": "swiat/postacie/wynik/bronie_gladkie/tarcza_straznik_karawany.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_straznik_karawany_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_straznik_karawany_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "tarcza_straznik_karawany": 4062
+  },
+  "trojkaty": 4062,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.41,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 38,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.589,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.24,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 15,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.528,
+    "klatka_ziemi": 17,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 11,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.703,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.046,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.396,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.372,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.539,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.324,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 6,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.08,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.133,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 28,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.348,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 7,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.316,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.066,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.079,
+    "bryla": "Kepka (Head)",
+    "klatka": 29,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.616,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.504,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "miecz": null,
+    "miecz_klatka": -1,
+    "ziemia": 0.593,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.24,
+   "odstep_miecza": null,
+   "ziemia": 0.528,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "owalny kształt ikony uproszczony do koła; wzór sześciokątów jako płaskie wąskie listwy"
  }
 }

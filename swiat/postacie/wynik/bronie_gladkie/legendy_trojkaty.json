@@ -87,5 +87,15 @@
  "pustynia_epik_piaskowir": {
   "pustynia_epik_piaskowir": 2538,
   "Swiec_Ametyst": 8
+ },
+ "pustynia_rzadki_karawana": {
+  "pustynia_rzadki_karawana": 1488
+ },
+ "pustynia_rzadki_wydmy": {
+  "pustynia_rzadki_wydmy": 2408,
+  "Cieciwa": 144
+ },
+ "pustynia_rzadki_astronom": {
+  "pustynia_rzadki_astronom": 2076
  }
 }

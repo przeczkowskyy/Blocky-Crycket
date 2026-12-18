@@ -42,14 +42,19 @@ if REPO not in sys.path:
 KRAINA, NR_STOPNIA, PULA = "pustynia", 4, "Pustynia, Lv 31-40"
 ZESTAWY = ("pustynia_legenda_klepsydra", "pustynia_legenda_sfinks", "pustynia_legenda_faraon")   # legendy (17.12)
 ZESTAWY += ("pustynia_epik_skarabeusz", "pustynia_epik_cierniogon", "pustynia_epik_piaskowir")     # epiki Lv 38 (18.12)
+ZESTAWY += ("pustynia_rzadki_karawana", "pustynia_rzadki_wydmy", "pustynia_rzadki_astronom")      # rzadkie Lv 35 (18.12)
 # prefiks id zestawu → (rzadkość katalogu, mnożnik liczb zbroi, poziom) — D-299: 31 / 33 / 35 / 38 / 40
-RZADKOSC = {"pustynia_legenda": ("legendary", 1.0, 40), "pustynia_epik": ("epic", 0.9, 38)}
+RZADKOSC = {"pustynia_legenda": ("legendary", 1.0, 40), "pustynia_epik": ("epic", 0.9, 38),
+            "pustynia_rzadki": ("rare", 0.8, 35)}
+OPIS_RZADKOSCI = {"legendary": "legenda", "epic": "epicka", "rare": "rzadka"}
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
 SETY_EN = {"pustynia_legenda_klepsydra": "Hourglass Warden", "pustynia_legenda_sfinks": "Sphinx Gaze",
            "pustynia_legenda_faraon": "Cat Pharaoh"}
 SETY_EN.update({"pustynia_epik_skarabeusz": "Scarab Plate", "pustynia_epik_cierniogon": "Thorntail Garb",
                 "pustynia_epik_piaskowir": "Sandwhirl Robes"})
+SETY_EN.update({"pustynia_rzadki_karawana": "Caravan Guard", "pustynia_rzadki_wydmy": "Dune Runner",
+                "pustynia_rzadki_astronom": "Star Astronomer"})
 # LICZBY ROBOCZE zbroi legendy Lv 40: legenda Dżungli (Lv 30) + przyrost Bagno → Dżungla (zbroje_gladkie_sklep.json)
 # (klasa, slot) → (baza, krok, cena)
 LICZBY_ZBROI = {
@@ -87,11 +92,22 @@ BRONIE.update({
     "pustynia_epik_piaskowir": ("Kostur z Piaskową Planetą", "Sand Planet Staff", 38, 5200,
                                 {"bron": 59, "Intelligence": 9}, {"bron": 5, "Intelligence": 1}),
 })
+# rzadkie Pustyni (Lv 35): liczby legendy × 0,8 (zaokrąglone od połowy w górę), kroki jak u legend — robocze
+BRONIE.update({
+    "pustynia_rzadki_karawana": ("Szabla Strażnika Karawany", "Caravan Guard Scimitar", 35, 4000,
+                                 {"bron": 52, "Strength": 7}, {"bron": 5, "Strength": 1}),
+    "pustynia_rzadki_wydmy": ("Łuk Biegacza Wydm", "Dune Runner Bow", 35, 3900, {"bron": 52, "Luck": 7},
+                              {"bron": 5, "Luck": 1}),
+    "pustynia_rzadki_astronom": ("Kostur Astronoma Gwiazd", "Star Astronomer Staff", 35, 4650,
+                                 {"bron": 52, "Intelligence": 8}, {"bron": 5, "Intelligence": 1}),
+})
 # tarcza setu: klucz w tarcze_wdrozenie.json → (nazwa EN, zestaw, poziom, cena, baza, krok) — Bagno 20 / Dżungla 30 → 40
 TARCZE = {"zegar_sloneczny": ("Sundial Shield", "pustynia_legenda_klepsydra", 40, 4300,
                               {"Constitution": 11, "tarcza": 0.1}, {"Constitution": 1, "tarcza": 0.01})}
 TARCZE["zwiniety_skarabeusz"] = ("Curled Scarab Shield", "pustynia_epik_skarabeusz", 38, 3900,
                                  {"Constitution": 10, "tarcza": 0.09}, {"Constitution": 1, "tarcza": 0.01})
+TARCZE["straznik_karawany"] = ("Caravan Guard Shield", "pustynia_rzadki_karawana", 35, 3450,
+                               {"Constitution": 9, "tarcza": 0.08}, {"Constitution": 1, "tarcza": 0.01})
 REJESTR = os.path.join(TU, "sety_pustynia_ikony.json")
 IKONY_ZBROI = os.path.join(REPO, "assets", "processed", "ZbrojeIkony")
 IKONY_BRONI = os.path.join(REPO, "assets", "processed", "BronieEfektyIkony")
@@ -190,7 +206,7 @@ def wpisy_zbroi():
         e = collections.OrderedDict([
             ("id", p["id"]), ("nazwa", p["nazwa"]),
             ("opis", "zbroja gładka %s (%s Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją "
-                     "src/shared/StrojeKotaSiatki.luau" % (nazwa_setu, "legenda" if gra == "legendary" else "epicka")),
+                     "src/shared/StrojeKotaSiatki.luau" % (nazwa_setu, OPIS_RZADKOSCI[gra])),
             ("klasa", klasa), ("stopien", KRAINA), ("nr_stopnia", NR_STOPNIA), ("slot", slot), ("sprzedawany", True),
             ("cena", int(round(cena * mn / 50.0)) * 50), ("poziom", poziom), ("podstawowy", False),
             ("waga", WAGA[klasa]), ("baza", {k: max(1, _w_gore(v * mn)) for k, v in baza.items()}), ("krok", dict(krok)),
@@ -220,7 +236,7 @@ def wpisy_broni():
         e = collections.OrderedDict([
             ("id", bid), ("nazwa", nazwa), ("nazwa_en", nazwa_en),
             ("opis", "broń setu %s (%s Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni"
-                     % (z["nazwa"].split(" — ")[0], "legenda" if gra == "legendary" else "epicka")),
+                     % (z["nazwa"].split(" — ")[0], OPIS_RZADKOSCI[gra])),
             ("klasa", z["klasa"]), ("stopien", KRAINA), ("nr_stopnia", NR_STOPNIA), ("slot", "Weapon"),
             ("sprzedawany", True), ("cena", cena), ("poziom", poziom), ("podstawowy", False), ("waga", WAGA[z["klasa"]]),
             ("baza", baza), ("krok", krok), ("kategoria", "Weapons"), ("cialo", "dowolne"), ("klasy", [z["klasa"]]),
@@ -246,7 +262,8 @@ def wpisy_broni():
         d = TG.PRZESUNIECIE.get(klucz, TG.PRZESUNIECIE_DOM)
         e = collections.OrderedDict([
             ("id", t["id"]), ("nazwa", t["nazwa"]), ("nazwa_en", nazwa_en),
-            ("opis", "tarcza setu %s (legenda Pustyni, D-299): model z ikony arkusza, w lewej łapie kota" % t["zestaw"]),
+            ("opis", "tarcza setu %s (%s Pustyni, D-299): model z ikony arkusza, w lewej łapie kota"
+                     % (t["zestaw"], OPIS_RZADKOSCI[_rzadkosc(zid)[0]])),
             ("klasa", t["klasa"]), ("stopien", KRAINA), ("nr_stopnia", NR_STOPNIA), ("slot", "OffHand"),
             ("sprzedawany", True), ("cena", cena), ("poziom", poziom), ("podstawowy", False), ("waga", WAGA[t["klasa"]]),
             ("baza", baza), ("krok", krok), ("kategoria", "Weapons"), ("cialo", "dowolne"), ("klasy", [t["klasa"]]),
