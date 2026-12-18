@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 03:20 · Claude Code u Karola (sesja nocna: sześć zwykłych setów Pustyni, kuźnia Pustyni kompletna)
+- **Zwykłe sety Pustyni w grze i w kuźni:** Lv 31 — Rycerz Piaskownicy (Wojownik, łopata, tarcza Sito), Puszczacz Latawców (Zwiadowca, łuk), Plażowicz (Mag, parasol-kostur); Lv 33 — Kaktusowy Zabijaka (Wojownik, maczuga, tarcza Liść Opuncji; doniczka otwarta z przodu), Zbieracz Daktyli (Zwiadowca, łuk), Zaklinacz Węży (Mag, kostur). 38 modeli i 38 ikon wgranych (zatwierdzone). Ceny i liczby ×0,7 legendy (robocze), premie setów 8% / 5% na końcu klasy.
+- **Kuźnia Pustyni kompletna:** `zapasZPoprzedniej` Pustyni usunięty — każdy szczebel (zwykły, rzadki, epicki, legenda) bierze własne przedmioty Pustyni. `DaneKuzni.luau` 137 155 znaków, `DaneKuzniPrzypadki.luau` 184 104. Testy 23/23, próba Play 15/15 (wykucie i założenie całego zwykłego zestawu), 0 błędów.
+- **Uwagi agenta głównego:** hełmy i kaptury kilku setów z tyłu są walcowate (zadanie z listą); dwa zwykłe poziomy mają te same liczby. Commity 7070d779, 341b779a.
+
 ## 2026-12-18 03:00 · Claude Code u Karola (sesja nocna: biżuteria Pustyni — 11 przedmiotów)
 - **11 sztuk z arkusza Pawła:** naszyjniki Oasis Shell, Amber Scarab, Sphinx Eye, Nine-Lives Ankh; pierścienie Lemonade Cap Ring, Oasis Drop Ring, Caravan Signet; talizmany Pocket Cactus, Camel Bell, Sun Disc Charm, Pocket Hourglass — ikony wycięte z arkusza nowym narzędziem `tools/bizuteria_ikony_pustynia.py` (łańcuszki przycięte, Kapsel bez bazgrołów), wgrane, w manifeście.
 - **Pula:** los rzadkość → kraina → sztuka z puli krainy; Pustynia losuje tylko swoje 11, Las, Bagno i Dżungla wspólne 33 (wyniki starych krain bez zmian). Rozkład rzadkości 4/3/2/1/1, wartości robocze (pytanie 239). Sakwa Pustyni: ikona sakwy Dżungli przebarwiona na piaskowe złoto (`tools/bizuteria_worek_pustynia.py`), poświata złota w `StronaBizuterii`; model 3D sakwy jeszcze z innych krain (zadanie).
