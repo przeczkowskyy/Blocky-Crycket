@@ -2,6 +2,24 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T01:36:41+01:00",
- "prace": []
+ "aktualizacja": "2026-12-18T01:39:53+01:00",
+ "prace": [
+  {
+   "id": "pustynia-otwarcie",
+   "tytul": "Otwarcie Pustyni dla graczy",
+   "stan": "w_toku",
+   "start": "2026-12-18T01:39:53+01:00",
+   "koniec_szacowany": "2026-12-18T04:39:53+01:00",
+   "aktualizacja": "2026-12-18T01:39:53+01:00",
+   "obszary": [
+    "swiat/pustynia_pas",
+    "swiat/pustynia_pas_gra",
+    "tools/publikacja_bc.json",
+    "studio:PustyniaPas",
+    "studio:PustyniaPasSzkic"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
