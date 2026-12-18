@@ -2690,3 +2690,11 @@ Szczegóły: `swiat/kuznia/ustawienia.json` (kraina `pustynia`), README kuźni. 
 Gra: bc
 
 Szczegóły: `src/client/OknoKowalaClient.client.luau` + `src/gui/OknoKowala.model.json` (pliki Pawła) słuchają `HUDButtonPressed` „Upgrade”; strzał „Upgrade” usunął commit Pawła b5a2fe98 (3.12, strona UPGRADE w kuźni). Z okna korzysta jeszcze próba `swiat/brama_klodka/testy/proba_krola.py` i pomiar `tools/studio/ui_okna_telefon.py` (Kowal). Zdanie agenta (D-114): (a) — okna nikt nie widzi, a utrzymanie go kosztuje przy każdej zmianie okien; zmienię zdanie, jeśli rozbiórka ma wrócić.
+
+## 252. Karol: auto-walka od pierwszej walki czy po 5 wygranych?
+- Po kupnie AUTO PASS auto-walka nie rusza z potworem, którego gracz nie pokonał sam 5 razy (D-287/D-291); dymek mówi „Beat this monster 5 times yourself first: n/5”. Twój opis z 18.12 („po kliknięciu bohater sam atakuje najbliższego wroga”) tego warunku nie ma.
+- (a) **Zdanie agenta:** z AUTO PASS bez warunku 5 wygranych — kupujący od razu widzi, że przepustka działa; Strażnicy dalej tylko ręcznie (krainy i tak otwiera pokonany Strażnik).
+- (b) zostawić 5 wygranych; (c) zmniejszyć do 1 wygranej z każdym gatunkiem.
+Gra: bc
+
+Szczegóły: warunek miał zatrzymać farmienie nowych potworów bez poznania ich, ale postęp między krainami i tak pilnują Strażnicy, a płatna funkcja, która po kliknięciu „nic nie robi”, to ryzyko zwrotów i złych ocen. Zmiana to jedna liczba w `src/server/AutoWalka.server.luau` (`WYGRANYCH_DO_AUTO`) i tekst dymka.
