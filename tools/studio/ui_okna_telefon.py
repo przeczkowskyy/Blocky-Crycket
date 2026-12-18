@@ -125,8 +125,16 @@ local us = Instance.new("UIScale") us.Scale = 0.5 us.Parent = fKal
 local kl = Instance.new("TextLabel")
 kl.Size = UDim2.fromOffset(400, 200) kl.TextSize = 40 kl.Text = "Ag" kl.BackgroundTransparency = 1 kl.TextTransparency = 1
 kl.Parent = fKal
-task.wait(0.15)
-local tbZeSkala = kl.TextBounds.Y < 30 -- czy TextBounds już zawiera UIScale (kalibracja: 40 px w UIScale 0,5)
+-- Karol 18.12 (zadanie: SKILLS na telefonie): kalibracja względna — próg „< 30” nie działał (40 px pod UIScale 0,5 daje
+-- dokładnie 30), więc wysokości napisów wychodziły zaniżone ok. 3 razy; porównanie z tym samym napisem bez UIScale
+local kl2 = Instance.new("TextLabel")
+kl2.Size = UDim2.fromOffset(400, 200) kl2.TextSize = 40 kl2.Text = "Ag" kl2.BackgroundTransparency = 1 kl2.TextTransparency = 1
+kl2.Parent = fPelny
+local t0 = os.clock()
+repeat task.wait(0.1) until (kl.TextBounds.Y > 0 and kl2.TextBounds.Y > 0) or os.clock() - t0 > 2
+task.wait(0.2)
+local KAL = { kl.TextBounds.Y, kl2.TextBounds.Y }
+local tbZeSkala = kl.TextBounds.Y < 0.75 * kl2.TextBounds.Y -- czy TextBounds już zawiera UIScale
 local E0, ES = fPelny.AbsolutePosition, fPelny.AbsoluteSize
 local W, Hh = ES.X, ES.Y
 local B0, BS = fBezp.AbsolutePosition, fBezp.AbsoluteSize
@@ -281,7 +289,7 @@ local wynik = {
 	core = rel(C0.X, C0.Y, C0.X + CS.X, C0.Y + CS.Y),
 	inset = { math.floor(inset.X), math.floor(inset.Y) },
 	vp = { math.floor(workspace.CurrentCamera.ViewportSize.X), math.floor(workspace.CurrentCamera.ViewportSize.Y) },
-	tbZeSkala = tbZeSkala, okna = {}, poza = {}, wyciecie = {}, male = {}, guziki = {}, zamkniecie = {}, uciete = {},
+	tbZeSkala = tbZeSkala, kal = KAL, okna = {}, poza = {}, wyciecie = {}, male = {}, guziki = {}, zamkniecie = {}, uciete = {},
 	ozdoby_poza = 0, calkiem_poza = 0, obiekty = 0,
 }
 local obiekty = {}

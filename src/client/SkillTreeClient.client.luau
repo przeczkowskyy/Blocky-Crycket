@@ -1211,6 +1211,33 @@ local function updateAlert()
 end
 
 ------------------------------------------------------------ zakładki, otwieranie, zamykanie
+-- Karol 18.12 (zadanie: SKILLS na telefonie): na telefonie (CandyOkno.telefon(), okno ok. 0,32 ekranu) pigułki zakładek
+-- 160 × 106 px projektu (ok. 50 × 33 px ekranu, napisy ok. 13 px), X 112 px, większe pole licznika Diamentów i „!”.
+-- Na komputerze bez zmian (funkcja nic nie robi, dopóki okno nie było w układzie telefonu).
+local oknoTel = false
+local function ukladOknaTel()
+	local tel = CandyOkno.telefon()
+	if not tel and not oknoTel then
+		return
+	end
+	oknoTel = tel
+	local w, h = if tel then 160 else TAB_W, if tel then 106 else TAB_H
+	local xs = if tel then { 200, 368, 536 } else TAB_X
+	for i, tab in ipairs(zakladki) do
+		local tb = tabButtons[tab.id]
+		if tb then
+			tb.b.Size = UDim2.fromOffset(w, h)
+			tb.b.Position = P(xs[i] or (xs[1] + (i - 1) * (w + if tel then 8 else 10)), 141)
+			tb.t.Size = if tel then UDim2.fromScale(0.9, 0.5) else UDim2.fromScale(0.8, 0.62)
+		end
+	end
+	closeButton.Size = if tel then UDim2.fromOffset(112, 112) else UDim2.fromOffset(96, 96)
+	gemText.Size = if tel then UDim2.fromScale(0.7, 0.86) else UDim2.fromScale(0.66, 0.66)
+	if skillsAlert then
+		skillsAlert.Size = if tel then UDim2.fromOffset(48, 48) else UDim2.fromOffset(30, 30)
+	end
+end
+
 local function selectTab(tab: string)
 	currentTab = tab
 	hoverId = nil
@@ -1224,6 +1251,7 @@ local function selectTab(tab: string)
 	hint.Visible = not naSkills
 	hintHold.Visible = not naSkills
 	ukladWskazowek() -- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a)
+	ukladOknaTel() -- Karol 18.12 (zadanie: SKILLS na telefonie)
 	if naSkills then
 		cancelHold(nil)
 		dragging = false

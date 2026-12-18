@@ -25,6 +25,10 @@
 	  jedno wywołanie na 0,2 s, dlatego kolejka). Stan liczony tu z atrybutów gracza SkillTree, Class i SkillLoadout
 	  tym samym sposobem co serwer (sloty z węzłów SkillSlots, umiejętności z gałęzi Skills własnej klasy).
 
+	- Telefon (Karol 18.12, zadanie: SKILLS na telefonie): gdy CandyOkno.telefon(), osobny układ — sloty na całą lewą
+	  kolumnę bez IN BATTLE, umiejętności w pasie przewijanym w bok (przeciąganie na slot ruchem w górę), karta szersza
+	  bez heksa ikony, napisy stałym rozmiarem ≥ 36 px projektu (≥ 11 px ekranu), przyciski i heksy ≥ 104 px projektu.
+
 	local Z = require(script.Parent.ZakladkaUmiejetnosci).nowa({
 		rodzic = panel, pozycja = UDim2, doDrzewa = function(idWezla) end, zmiana = function() end })
 	Z.pokaz(true | false)   Z.wykrzyknik() -> boolean (wolny otwarty slot i kupiona, niezałożona umiejętność)
@@ -46,6 +50,9 @@ local okSD, wynikSD = pcall(function()
 	return require(Shared:WaitForChild("SkilleDane", 10) :: any)
 end)
 local SkilleDane: any = if okSD and type(wynikSD) == "table" then wynikSD else {}
+-- Karol 18.12 (zadanie: SKILLS na telefonie): osobny układ zakładki na małym ekranie (CandyOkno.telefon())
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
+local TextService = game:GetService("TextService")
 
 local player = Players.LocalPlayer
 
@@ -123,6 +130,42 @@ local K_PRZYCISK_H = 58
 local K_PRZYCISK_Y = KARTA_H - K_DOL - 20 - K_PRZYCISK_H
 local K_STAN_Y = K_PRZYCISK_Y - 44
 
+-- Karol 18.12 (zadanie: SKILLS na telefonie): układ na telefon. Okno jest tam zmniejszane ok. 0,32 (Galaxy A06), więc
+-- napisy mają 36–52 px projektu (11–16 px ekranu), a heksy, sloty i przyciski ok. 104 px (≥ 32 px ekranu). Mniej
+-- rzeczy naraz: bez kolumny IN BATTLE (te same informacje są na karcie i na slotach), umiejętności w jednym
+-- przewijanym w bok pasie, karta szersza i bez heksa ikony, jej wiersze przewijane, gdy opis jest długi.
+-- Napisy bez TextScaled: pod UIScale okna TextScaled liczy w pikselach ekranu i ścinał je do ok. 6–8 px.
+local TEL_LEWA_W = 860
+local TEL_SLOTY_H = 300
+local TEL_SLOT_W = 144
+local TEL_SLOT_TOP = 74 -- numery slotów pod wierszem tytułu
+local TEL_SIATKA_Y = GORA + TEL_SLOTY_H + 12
+local TEL_SIATKA_H = POLE_H - GORA - TEL_SIATKA_Y -- 439
+local TEL_WIERSZ_H = 104 -- wiersz tytułu siatki = wysokość UNEQUIP ALL
+local TEL_ZDEJMIJ_W = 300
+local TEL_PAS_Y = 10 + TEL_WIERSZ_H + 4
+local TEL_PAS_H = 272
+local TEL_KAF_W = 136
+local TEL_KROK = 186 -- odstęp heksów w pasie (4 z kawałkiem piątego widać naraz — znak, że pas się przewija)
+local TEL_KAF_TOP = 10
+local TEL_KARTA_X = M + TEL_LEWA_W + M
+local TEL_KARTA_W = POLE_W - TEL_KARTA_X - M -- 679
+local TEL_KF = 0.85
+local TEL_KFR = TEL_KF * 0.62
+local TEL_NX, TEL_NY = KK.NaglowekRect[1] * TEL_KFR, KK.NaglowekRect[2] * TEL_KFR
+local TEL_NDOL = TEL_NY + KK.NaglowekRect[4] * TEL_KF
+local TEL_GORA_K = TEL_NDOL + (KK.SliceGora - KK.NaglowekRect[2] - KK.NaglowekRect[4]) * TEL_KF
+local TEL_NAZWA_Y = TEL_NY + (KK.Fiolet[1] - KK.NaglowekRect[2]) * TEL_KF
+local TEL_PRZYCISK_H = 104
+local TEL_PRZYCISK_Y = KARTA_H - KK.DolWnetrza * TEL_KFR - 16 - TEL_PRZYCISK_H
+local TEL_STAN_H = 84
+local TEL_STAN_Y = TEL_PRZYCISK_Y - 6 - TEL_STAN_H
+local TEL_WIERSZE_Y = TEL_GORA_K + 4
+local TEL_WIERSZE_H = TEL_STAN_Y - 4 - TEL_WIERSZE_Y
+local PX_TEL = 38 -- zwykły napis na telefonie (ok. 12 px ekranu)
+local PX_TEL_MIN = 36 -- najmniejszy (ok. 11,4 px ekranu)
+local LG, FR = Enum.Font.LuckiestGuy, Enum.Font.FredokaOne
+
 ------------------------------------------------------------ pomocnicze
 local function new(class: string, props: { [string]: any }, parent: Instance?): any
 	local o = Instance.new(class)
@@ -175,12 +218,35 @@ local function ramka(parent: Instance, x: number, y: number, w: number, h: numbe
 end
 
 -- kółko z napisem (numer slotu) albo z ikoną (ptaszek)
-local function kolko(parent: Instance, cx: number, cy: number, r: number, kolor: Color3, s: string?, px: number?, obraz: string?): Frame
+-- Karol 18.12 (zadanie: SKILLS na telefonie): napis o stałym rozmiarze (bez TextScaled) — największy od px w dół
+-- do min, przy którym tekst mieści się w polu (szer: szerokość pola, gdy Size nie jest w pikselach)
+local function dopasujTel(t: TextLabel, px: number, min: number, czcionka: Enum.Font, szer: number?)
+	t.TextScaled = false
+	local w = (szer or t.Size.X.Offset) * 0.95 - 2 -- zapas: napis na ekranie bywa o kilka % szerszy niż GetTextSize
+	local h = t.Size.Y.Offset
+	local r = px
+	while r > min do
+		local v = TextService:GetTextSize(t.Text, r, czcionka, Vector2.new(if t.TextWrapped then w else 1e5, 1e5))
+		if v.X <= w and (h <= 0 or v.Y <= h + 2) then
+			break
+		end
+		r -= 1
+	end
+	t.TextSize = r
+end
+
+local function kolko(parent: Instance, cx: number, cy: number, r: number, kolor: Color3, s: string?, px: number?, obraz: string?,
+	staly: boolean?): Frame
 	local k = new("Frame", { Name = "Badge", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy),
 		Size = UDim2.fromOffset(2 * r, 2 * r), BackgroundColor3 = kolor, BorderSizePixel = 0, ZIndex = 6 }, parent)
 	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, k)
 	new("UIStroke", { Color = INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, k)
-	if s then
+	if s and staly then
+		-- Karol 18.12 (zadanie: SKILLS na telefonie): numer slotu stałym rozmiarem (TextScaled pod UIScale ścinał go)
+		local t = napis(k, s, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.56),
+			Size = UDim2.fromOffset(2 * r, 2 * r), TextScaled = false, ZIndex = 7 }, px or PX_TEL, 2)
+		dopasujTel(t, px or PX_TEL, PX_TEL_MIN, LG, 2 * r)
+	elseif s then
 		napis(k, s, { Position = UDim2.fromScale(0.1, 0.12), Size = UDim2.fromScale(0.8, 0.8), ZIndex = 7 }, px or 20, 2)
 	elseif obraz then
 		new("ImageLabel", { BackgroundTransparency = 1, Image = obraz, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
@@ -401,7 +467,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		Size = UDim2.fromOffset(BITWA_X - M - 16, 36) }, boxSloty)
 	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center,
 		Padding = UDim.new(0, 16), SortOrder = Enum.SortOrder.LayoutOrder }, wierszSlotow)
-	napis(wierszSlotow, "BATTLE SLOTS", { Size = UDim2.fromOffset(0, 36), AutomaticSize = Enum.AutomaticSize.X, TextScaled = false,
+	local tytulSlotow = napis(wierszSlotow, "BATTLE SLOTS", { Size = UDim2.fromOffset(0, 36), AutomaticSize = Enum.AutomaticSize.X, TextScaled = false,
 		LayoutOrder = 1 }, 30)
 	local licznikSlotow = tresc(wierszSlotow, "", { Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X,
 		TextScaled = false, TextColor3 = SZARY_TXT, LayoutOrder = 2 }, 22)
@@ -409,7 +475,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		TextScaled = false, TextColor3 = ZLOTY, LayoutOrder = 3, Visible = false }, 22)
 	local warstwaSlotow = new("Frame", { Name = "SlotLayer", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 2 }, boxSloty)
 
-	napis(boxSloty, "IN BATTLE", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(BITWA_X, 30), Size = UDim2.fromOffset(BITWA_W, 36),
+	local naglowekBitwy = napis(boxSloty, "IN BATTLE", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(BITWA_X, 30), Size = UDim2.fromOffset(BITWA_W, 36),
 		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = ZLOTY }, 28)
 	local wierszeBitwy = {}
 	for i, s in ipairs({ "Active: cast when mana is full", "Passive: works the whole fight", "" }) do
@@ -440,12 +506,12 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 	-- dół ramki siatki: podpowiedź po lewej, UNEQUIP ALL po prawej (oba M od krawędzi)
 	local DOL_H = 48
 	local dolY = SIATKA_H - M - DOL_H
-	tresc(boxSiatka, if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP A SKILL, THEN EQUIP  ·  OR DRAG IT ONTO A SLOT"
+	local podpowiedzSiatki = tresc(boxSiatka, if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP A SKILL, THEN EQUIP  ·  OR DRAG IT ONTO A SLOT"
 		else "CLICK A SKILL, THEN EQUIP  ·  OR DRAG IT ONTO A SLOT", { Position = UDim2.fromOffset(M + 4, dolY + 9),
 		Size = UDim2.fromOffset(LEWA_W - 2 * M - 240 - 24, 30), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = PODPOWIEDZ, ZIndex = 3 }, 22)
 	local zdejmijWszystko = Male.pigulka(boxSiatka, "Niebieska", { Name = "UnequipAll", Position = UDim2.fromOffset(LEWA_W - M - 230, dolY),
 		Size = UDim2.fromOffset(230, DOL_H), ZIndex = 3 }, "ImageButton")
-	napis(zdejmijWszystko, "UNEQUIP ALL", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46),
+	local zdejmijNapis = napis(zdejmijWszystko, "UNEQUIP ALL", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46),
 		Size = UDim2.new(1, -36, 0, 30), ZIndex = 4 }, 26)
 	local zdejmijSc = new("UIScale", {}, zdejmijWszystko)
 
@@ -457,7 +523,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		Position = UDim2.fromOffset(K_NX, K_NY), Size = UDim2.fromOffset(KARTA_W - 2 * K_NX, KK.NaglowekRect[4] * KF),
 		ScaleType = Enum.ScaleType.Slice, SliceCenter = Rect.new(28, 28, KK.NaglowekRect[3] - 28, KK.NaglowekRect[4] - 12),
 		SliceScale = KFR, ZIndex = 2 }, karta)
-	new("Frame", { Name = "HeaderLine", BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(84, 136, 156), ZIndex = 1,
+	local liniaNaglowka = new("Frame", { Name = "HeaderLine", BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(84, 136, 156), ZIndex = 1,
 		Position = UDim2.fromOffset(K_NX + 3 * KFR, K_NDOL - 3 * KF), Size = UDim2.new(1, -2 * (K_NX + 3 * KFR), 0, math.max(2, 6 * KF)) }, karta)
 	local NY, NH = K_NY + (KK.Fiolet[1] - KK.NaglowekRect[2]) * KF, (KK.Fiolet[2] - KK.Fiolet[1]) * KF
 	local kNazwa = napis(karta, "", { Position = UDim2.fromOffset(KM, NY + NH * 0.12), Size = UDim2.fromOffset(KARTA_W - 2 * KM, NH * 0.46),
@@ -469,6 +535,114 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 
 	-- duch przeciąganej umiejętności (nad wszystkim w zakładce)
 	local warstwaDucha = new("Frame", { Name = "DragLayer", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, root)
+
+	------------------------------------------------ Karol 18.12 (zadanie: SKILLS na telefonie): układ na telefon
+	-- pas umiejętności (przewijany w bok) i przewijane wiersze karty — widoczne tylko na telefonie
+	local pasek = new("ScrollingFrame", { Name = "Strip", Position = UDim2.fromOffset(M, TEL_PAS_Y),
+		Size = UDim2.fromOffset(TEL_LEWA_W - 2 * M, TEL_PAS_H), BackgroundTransparency = 1, BorderSizePixel = 0, Visible = false,
+		ScrollingDirection = Enum.ScrollingDirection.X, ScrollBarThickness = 10, ScrollBarImageColor3 = RAMKA_LINIA,
+		HorizontalScrollBarInset = Enum.ScrollBarInset.Always, CanvasSize = UDim2.new(), ZIndex = 2 }, boxSiatka)
+	local kWiersze = new("ScrollingFrame", { Name = "Rows", Position = UDim2.fromOffset(KM - 6, TEL_WIERSZE_Y),
+		Size = UDim2.fromOffset(TEL_KARTA_W - 2 * KM + 22, TEL_WIERSZE_H), BackgroundTransparency = 1, BorderSizePixel = 0,
+		Visible = false, ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 10, ScrollBarImageColor3 = RAMKA_LINIA,
+		CanvasSize = UDim2.new(), ZIndex = 3 }, karta)
+	local warstwaPc = warstwaSiatki
+	local tel = false -- bieżący układ (ustawia ulozStale przy każdym pokazaniu zakładki)
+	local ulozony = false
+	local zapis: { [Instance]: { [string]: any } } = {} -- wartości z komputera, przywracane po powrocie z telefonu
+
+	local function ustawTel(o: Instance?, props: { [string]: any })
+		if not o then
+			return
+		end
+		local z = zapis[o]
+		if not z then
+			z = {}
+			zapis[o] = z
+		end
+		for k, v in pairs(props) do
+			if z[k] == nil then
+				z[k] = (o :: any)[k]
+			end
+			(o :: any)[k] = v
+		end
+	end
+
+	-- części stałe na telefon (albo z powrotem na komputer); na komputerze przy pierwszym pokazaniu nic się nie zmienia
+	local function ulozStale()
+		local t = CandyOkno.telefon()
+		if not ulozony and not t then
+			ulozony = true
+			return
+		end
+		if ulozony and t == tel then
+			return
+		end
+		ulozony = true
+		tel = t
+		for o, z in pairs(zapis) do
+			for k, v in pairs(z) do
+				(o :: any)[k] = v
+			end
+		end
+		table.clear(zapis)
+		warstwaSiatki = warstwaPc
+		pasek.Visible, kWiersze.Visible = false, false
+		warstwaPc:ClearAllChildren()
+		pasek:ClearAllChildren()
+		kWiersze:ClearAllChildren()
+		if not t then
+			return
+		end
+		warstwaSiatki = pasek
+		pasek.Visible, kWiersze.Visible = true, true
+		local function bezSkali(o: Instance?)
+			local c = o and o:FindFirstChildOfClass("UITextSizeConstraint")
+			ustawTel(c, { MaxTextSize = 100, MinTextSize = 1 })
+		end
+		-- BATTLE SLOTS: sloty na całą szerokość lewej kolumny, bez kolumny IN BATTLE
+		ustawTel(boxSloty, { Size = UDim2.fromOffset(TEL_LEWA_W, TEL_SLOTY_H) })
+		ustawTel(wierszSlotow, { Position = UDim2.fromOffset(M, 8), Size = UDim2.fromOffset(TEL_LEWA_W - 2 * M, 50) })
+		ustawTel(tytulSlotow, { TextSize = 44, Size = UDim2.fromOffset(0, 50) })
+		ustawTel(licznikSlotow, { TextSize = PX_TEL, Size = UDim2.fromOffset(0, 44), Visible = true })
+		ustawTel(napisZamiany, { TextSize = PX_TEL, Size = UDim2.fromOffset(0, 44) })
+		ustawTel(naglowekBitwy, { Visible = false })
+		for _, w in ipairs(wierszeBitwy) do
+			ustawTel(w.f, { Visible = false })
+		end
+		-- siatka: tytuł i UNEQUIP ALL w jednym wierszu, pod nimi pas, na dole krótka podpowiedź
+		ustawTel(boxSiatka, { Position = UDim2.fromOffset(M, TEL_SIATKA_Y), Size = UDim2.fromOffset(TEL_LEWA_W, TEL_SIATKA_H) })
+		ustawTel(wierszSiatki, { Position = UDim2.fromOffset(M, 10),
+			Size = UDim2.fromOffset(TEL_LEWA_W - 2 * M - TEL_ZDEJMIJ_W - 16, TEL_WIERSZ_H) })
+		ustawTel(tytulSiatki, { TextSize = 44, Size = UDim2.fromOffset(0, 50) })
+		ustawTel(licznikSiatki, { TextSize = PX_TEL, Size = UDim2.fromOffset(0, 44) })
+		ustawTel(warstwaPc, { Visible = false })
+		bezSkali(podpowiedzSiatki)
+		ustawTel(podpowiedzSiatki, { Position = UDim2.fromOffset(M + 4, TEL_PAS_Y + TEL_PAS_H + 2),
+			Size = UDim2.fromOffset(TEL_LEWA_W - 2 * M - 8, 40), TextScaled = false,
+			Text = if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP A SKILL, THEN EQUIP" else "CLICK A SKILL, THEN EQUIP" })
+		dopasujTel(podpowiedzSiatki, PX_TEL, PX_TEL_MIN, FR)
+		ustawTel(zdejmijWszystko, { Position = UDim2.fromOffset(TEL_LEWA_W - M - TEL_ZDEJMIJ_W, 10),
+			Size = UDim2.fromOffset(TEL_ZDEJMIJ_W, TEL_WIERSZ_H) })
+		bezSkali(zdejmijNapis)
+		ustawTel(zdejmijNapis, { Size = UDim2.new(1, -40, 0, 56), TextScaled = false, TextSize = 40 })
+		dopasujTel(zdejmijNapis, 40, PX_TEL_MIN, LG, TEL_ZDEJMIJ_W - 40)
+		-- karta: szersza, niższy nagłówek, wiersze w przewijanym polu
+		ustawTel(karta, { Position = UDim2.fromOffset(TEL_KARTA_X, GORA), Size = UDim2.fromOffset(TEL_KARTA_W, KARTA_H), SliceScale = TEL_KFR })
+		ustawTel(naglowek, { Position = UDim2.fromOffset(TEL_NX, TEL_NY),
+			Size = UDim2.fromOffset(TEL_KARTA_W - 2 * TEL_NX, KK.NaglowekRect[4] * TEL_KF), SliceScale = TEL_KFR })
+		ustawTel(liniaNaglowka, { Position = UDim2.fromOffset(TEL_NX + 3 * TEL_KFR, TEL_NDOL - 3 * TEL_KF),
+			Size = UDim2.new(1, -2 * (TEL_NX + 3 * TEL_KFR), 0, math.max(2, 6 * TEL_KF)) })
+		bezSkali(kNazwa)
+		ustawTel(kNazwa, { Position = UDim2.fromOffset(KM, TEL_NAZWA_Y + 4), Size = UDim2.fromOffset(TEL_KARTA_W - 2 * KM, 60),
+			TextScaled = false, TextSize = 52 })
+		bezSkali(kRodzaj)
+		ustawTel(kRodzaj, { Position = UDim2.fromOffset(KM, TEL_NAZWA_Y + 66), Size = UDim2.fromOffset(TEL_KARTA_W - 2 * KM, 44),
+			TextScaled = false, TextSize = PX_TEL })
+		bezSkali(kStan)
+		ustawTel(kStan, { Position = UDim2.fromOffset(KM, TEL_STAN_Y), Size = UDim2.fromOffset(TEL_KARTA_W - 2 * KM, TEL_STAN_H),
+			TextScaled = false, TextWrapped = true, TextSize = PX_TEL })
+	end
 
 	------------------------------------------------ serwer (SkillSloty, bez zmian)
 	local zdalne: RemoteFunction? = nil
@@ -559,7 +733,78 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 	local klikSlot: (number) -> ()
 	local klikKafel: (string) -> ()
 
+	-- Karol 18.12 (zadanie: SKILLS na telefonie): sloty na telefonie — trzy duże heksy na całą szerokość lewej kolumny,
+	-- nazwy w dwóch liniach, numery slotów i LV stałym rozmiarem; reszta (kolory, poświaty, kliknięcia) jak na komputerze
+	local function rysujSlotyTel()
+		warstwaSlotow:ClearAllChildren()
+		slotRamki, slotTrafienia = {}, {}
+		licznikSlotow.Text = slotow .. " / " .. SLOTOW .. " open"
+		napisZamiany.Visible = trybZamiany
+		licznikSlotow.Visible = not trybZamiany -- na telefonie wiersz tytułu jest za wąski na oba napisy
+		local w = TEL_SLOT_W
+		local h = w * PROP
+		local fc = h * FACE_CY
+		local kolW = TEL_LEWA_W / SLOTOW
+		for i = 1, SLOTOW do
+			local cx = kolW * (i - 0.5)
+			local otwarty = i <= slotow
+			local id = if otwarty then wybrane[i] else ""
+			local node = if id ~= "" then Data.Nodes[id] else nil
+			local g, sc = heks(warstwaSlotow, if not otwarty then "Szary" elseif node then "Fioletowy" else "Bialy", cx, TEL_SLOT_TOP + fc, w)
+			g.Name = "Slot" .. i
+			slotRamki[i] = g
+			local nazwa, kolorNazwy = "", BIALY
+			if trybZamiany and otwarty then
+				local p = poswiata(g, w, ZLOTY, 0.15)
+				TS:Create(p, MIG, { ImageTransparency = 0.75 }):Play()
+				TS:Create(sc, MIG, { Scale = 1.05 }):Play()
+			elseif otwarty and not node and mozeWejsc() then
+				poswiata(g, w, ZIELONA_POSWIATA, 0.1)
+			end
+			if node then
+				naSrodku(g, w, Icons[node.icon] or "", 0.5)
+				if node.max > 1 then
+					local lv = napis(g, "LV " .. poziom(id), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(w / 2 + w * 0.4, fc - w * 0.3),
+						Size = UDim2.fromOffset(116, 44), TextScaled = false, TextColor3 = LV_KOLOR, ZIndex = 5 }, PX_TEL)
+					dopasujTel(lv, PX_TEL, PX_TEL_MIN, LG)
+				end
+				nazwa = node.name
+			elseif otwarty then
+				local plus = naSrodku(g, w, IK.Plus, 0.3)
+				plus.ImageTransparency = 0.15
+				nazwa, kolorNazwy = "EMPTY", Color3.fromRGB(150, 186, 216)
+			else
+				naSrodku(g, w, IK.Klodka, 0.36)
+				nazwa, kolorNazwy = "SKILL TREE", ZLOTY
+			end
+			kolko(g, w / 2 - w * 0.4, fc - w * 0.3, 31, GRANAT_KOLKO, RZYM[i], PX_TEL, nil, true)
+			local n = napis(warstwaSlotow, nazwa, { Name = "SlotName" .. i, AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.fromOffset(cx, TEL_SLOT_TOP + h + 4), Size = UDim2.fromOffset(kolW - 16, 84), TextScaled = false,
+				TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = kolorNazwy, ZIndex = 3 }, PX_TEL)
+			dopasujTel(n, PX_TEL, PX_TEL_MIN, LG)
+			local hit = new("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(w / 2, fc), Size = UDim2.fromOffset(w * 0.9, h * 0.9),
+				ZIndex = 9 }, g)
+			slotTrafienia[i] = hit
+			if not (trybZamiany and otwarty) then
+				podepnijNajechanie(hit, sc, 1.06)
+			end
+			hit.Activated:Connect(function()
+				klikSlot(i)
+			end)
+			if popSlot == i then
+				sc.Scale = 1.25
+				TS:Create(sc, POP, { Scale = 1 }):Play()
+			end
+		end
+		popSlot = nil
+	end
+
 	local function rysujSloty()
+		if tel then
+			rysujSlotyTel() -- Karol 18.12 (zadanie: SKILLS na telefonie)
+			return
+		end
 		warstwaSlotow:ClearAllChildren()
 		slotRamki, slotTrafienia = {}, {}
 		licznikSlotow.Text = slotow .. " / " .. SLOTOW .. " open"
@@ -633,7 +878,93 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		end
 	end
 
+	-- Karol 18.12 (zadanie: SKILLS na telefonie): umiejętności w jednym pasie przewijanym w bok (heksy 136 px projektu,
+	-- nazwy w dwóch liniach, pod nimi krótki podpis); kolejność, kolory i kliknięcia jak w siatce na komputerze
+	local function rysujSiatkeTel()
+		pasek:ClearAllChildren()
+		kafleTrafienia = {}
+		local mam = 0
+		for _, id in ipairs(wszystkie) do
+			if poziom(id) >= 1 then
+				mam += 1
+			end
+		end
+		tytulSiatki.Text = if KLASA_NAZWA[klasa] then KLASA_NAZWA[klasa] .. " SKILLS" else "SKILLS"
+		-- licznik z „unlocked”, gdy mieści się obok tytułu (wiersz kończy się przed UNEQUIP ALL)
+		local pelny = mam .. " / " .. #wszystkie .. " unlocked"
+		local szerWiersza = TEL_LEWA_W - 2 * M - TEL_ZDEJMIJ_W - 16
+		local zajete = TextService:GetTextSize(tytulSiatki.Text, 44, LG, Vector2.new(1e5, 1e5)).X + 16
+			+ TextService:GetTextSize(pelny, PX_TEL, FR, Vector2.new(1e5, 1e5)).X
+		licznikSiatki.Text = if zajete <= szerWiersza - 8 then pelny else mam .. " / " .. #wszystkie
+		if #kolejnosc == 0 then
+			tresc(pasek, "Pick a class to see its skills", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset((TEL_LEWA_W - 2 * M) / 2, 110),
+				Size = UDim2.fromOffset(TEL_LEWA_W - 2 * M - 40, 44), TextScaled = false, TextColor3 = SZARY_TXT }, PX_TEL)
+		end
+		pasek.CanvasSize = UDim2.fromOffset(TEL_KROK * #kolejnosc, 0)
+		local w = TEL_KAF_W
+		local h = w * PROP
+		local fc = h * FACE_CY
+		for n, id in ipairs(kolejnosc) do
+			local node = Data.Nodes[id]
+			local cx = TEL_KROK * (n - 0.5)
+			local top = TEL_KAF_TOP
+			local l = poziom(id)
+			local kupiony = l >= 1
+			local slot = zalozony(id)
+			local g, sc = heks(pasek, if not kupiony then "Szary" elseif slot then "Fioletowy" else "Bialy", cx, top + fc, w)
+			g.Name = id
+			if id == wybrany then
+				poswiata(g, w, ZLOTY, 0.05)
+			end
+			local ik = naSrodku(g, w, Icons[node.icon] or "", 0.5)
+			if not kupiony then
+				ik.ImageTransparency = 0.45
+				ik.ImageColor3 = Color3.fromRGB(205, 205, 210)
+				new("ImageLabel", { Name = "Lock", BackgroundTransparency = 1, Image = IK.Klodka, ScaleType = Enum.ScaleType.Fit,
+					AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(w / 2 + w * 0.25, fc + w * 0.19),
+					Size = UDim2.fromOffset(w * 0.28, w * 0.28), ZIndex = 4 }, g)
+			end
+			if slot then
+				kolko(g, w / 2 - w * 0.36, fc - w * 0.32, 24, ZIELONY, nil, nil, IK.Ptaszek)
+				kolko(g, w / 2 + w * 0.37, fc - w * 0.34, 27, GRANAT_KOLKO, RZYM[slot], PX_TEL_MIN, nil, true)
+			end
+			local nz = napis(pasek, node.name, { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, top + h + 2),
+				Size = UDim2.fromOffset(TEL_KROK - 12, 80), TextScaled = false, TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top,
+				TextColor3 = if kupiony then BIALY else Color3.fromRGB(200, 208, 220), ZIndex = 3 }, PX_TEL)
+			dopasujTel(nz, PX_TEL, PX_TEL_MIN, LG)
+			-- podpis krótszy niż na komputerze (rodzaj widać po kolorze i na karcie)
+			local rz = rodzaj(node)
+			local podpis, kolorPodpisu
+			if not kupiony then
+				podpis, kolorPodpisu = "IN TREE", SZARY_TXT
+			else
+				podpis = if node.max > 1 then "LV " .. l .. "/" .. node.max else rz
+				kolorPodpisu = if rz == "PASSIVE" then FIOLET else NIEB
+			end
+			local pd = tresc(pasek, podpis, { Name = "Sub", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, top + h + 84),
+				Size = UDim2.fromOffset(TEL_KROK - 12, 38), TextScaled = false, TextColor3 = kolorPodpisu, ZIndex = 3 }, PX_TEL_MIN)
+			dopasujTel(pd, PX_TEL_MIN, PX_TEL_MIN, FR)
+			local hit = new("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false,
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(w / 2, fc), Size = UDim2.fromOffset(w * 0.9, h * 0.9),
+				ZIndex = 9 }, g)
+			kafleTrafienia[id] = hit
+			podepnijNajechanie(hit, sc, 1.06)
+			hit.Activated:Connect(function()
+				klikKafel(id)
+			end)
+		end
+		local cos = false
+		for i = 1, SLOTOW do
+			cos = cos or wybrane[i] ~= ""
+		end
+		Male.ustawKolor(zdejmijWszystko, if cos then "Niebieska" else "Szara")
+	end
+
 	local function rysujSiatke()
+		if tel then
+			rysujSiatkeTel() -- Karol 18.12 (zadanie: SKILLS na telefonie)
+			return
+		end
 		warstwaSiatki:ClearAllChildren()
 		kafleTrafienia = {}
 		local mam = 0
@@ -756,6 +1087,77 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		return b
 	end
 
+	-- Karol 18.12 (zadanie: SKILLS na telefonie): wiersz karty na telefonie w przewijanym polu kWiersze. Krótki tekst w
+	-- jednej linii obok etykiety (52 px); dłuższy (EFFECT) — etykieta nad tekstem, linie zawijane na całą szerokość.
+	local function wierszTel(y: number, etykieta: string, linie: { string }, ikona: string?, cena: number?): number
+		local szer = TEL_KARTA_W - 2 * KM
+		local ETY_W = 216
+		local prawo = if cena then 150 elseif ikona then 58 else 0
+		local wolne = szer - 28 - ETY_W - prawo
+		local jedna = #linie <= 1 and TextService:GetTextSize(linie[1] or "", PX_TEL, FR, Vector2.new(1e5, 1e5)).X * 1.05 <= wolne
+		local f = new("Frame", { Name = etykieta, Position = UDim2.fromOffset(6, y), BackgroundColor3 = BIALY, BorderSizePixel = 0,
+			ZIndex = 3 }, kWiersze)
+		new("UICorner", { CornerRadius = UDim.new(0, 16) }, f)
+		new("UIStroke", { Color = RAMKA_LINIA, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
+		local h
+		if jedna then
+			h = 52
+			local e = tresc(f, etykieta, { Position = UDim2.fromOffset(14, 4), Size = UDim2.fromOffset(ETY_W, 44), TextScaled = false,
+				TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = SZARY_TXT, ZIndex = 4 }, PX_TEL_MIN)
+			dopasujTel(e, PX_TEL_MIN, PX_TEL_MIN, FR)
+			local v = tresc(f, linie[1] or "", { Position = UDim2.fromOffset(14 + ETY_W, 4), Size = UDim2.fromOffset(wolne, 44),
+				TextScaled = false, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = CIEMNY, ZIndex = 4 }, PX_TEL)
+			dopasujTel(v, PX_TEL, PX_TEL_MIN, FR)
+		else
+			local e = tresc(f, etykieta, { Position = UDim2.fromOffset(14, 6), Size = UDim2.fromOffset(szer - 28 - prawo, 40), TextScaled = false,
+				TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = SZARY_TXT, ZIndex = 4 }, PX_TEL_MIN)
+			dopasujTel(e, PX_TEL_MIN, PX_TEL_MIN, FR)
+			local ly = 46
+			local lw = szer - 28 - prawo
+			for j, s in ipairs(linie) do
+				local lh = TextService:GetTextSize(s, PX_TEL, FR, Vector2.new(lw - 4, 1e5)).Y + 2
+				tresc(f, s, { Position = UDim2.fromOffset(14, ly), Size = UDim2.fromOffset(lw, lh), TextScaled = false, TextWrapped = true,
+					TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+					TextColor3 = if j == 1 then CIEMNY else SZARY_TXT, ZIndex = 4 }, PX_TEL)
+				ly += lh + 2
+			end
+			h = ly + 8
+		end
+		f.Size = UDim2.fromOffset(szer, h)
+		if cena then
+			local stac = (tonumber(player:GetAttribute("Gems")) or 0) >= cena
+			new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0, 0.5),
+				Position = UDim2.fromOffset(szer - 14 - 98 - 48, h / 2), Size = UDim2.fromOffset(46, 42), ZIndex = 4 }, f)
+			local c = napis(f, Liczby.skrot(cena), { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 14, h / 2),
+				Size = UDim2.fromOffset(98, 46), TextScaled = false, TextXAlignment = Enum.TextXAlignment.Right,
+				TextColor3 = if stac then BIALY else NO_MONEY, ZIndex = 4 }, 40, 2.5)
+			dopasujTel(c, 40, PX_TEL_MIN, LG)
+		elseif ikona then
+			new("ImageLabel", { BackgroundTransparency = 1, Image = ikona, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.fromOffset(szer - 12, h / 2), Size = UDim2.fromOffset(46, 46), ZIndex = 4 }, f)
+		end
+		return y + h + 6
+	end
+
+	-- Karol 18.12 (zadanie: SKILLS na telefonie): przycisk karty na telefonie — 104 px projektu (ok. 33 px ekranu)
+	local function przyciskTel(nr: number, tekst: string, kolor: string, akcja: () -> ()): any
+		local szer = (TEL_KARTA_W - 2 * KM - 14) / 2
+		local b = Male.pigulka(kTresc, kolor, { Name = "Button" .. nr, Position = UDim2.fromOffset(KM + (nr - 1) * (szer + 14), TEL_PRZYCISK_Y),
+			Size = UDim2.fromOffset(szer, TEL_PRZYCISK_H), ZIndex = 4 }, "ImageButton")
+		local t = napis(b, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromOffset(szer - 40, 56),
+			TextScaled = false, ZIndex = 5 }, 44)
+		dopasujTel(t, 44, PX_TEL_MIN, LG)
+		local sc = new("UIScale", {}, b)
+		podepnijNajechanie(b, sc, 1.05)
+		b.Activated:Connect(function()
+			if klikZablokowany() then
+				return
+			end
+			akcja()
+		end)
+		return b
+	end
+
 	local function odswiezStan()
 		local id = wybrany
 		if komunikatTekst then
@@ -772,6 +1174,9 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 			kStan.Text, kStan.TextColor3 = "UNLOCK A SKILL SLOT FIRST", Color3.fromRGB(200, 208, 220)
 		else
 			kStan.Text, kStan.TextColor3 = "NOT IN A SLOT", Color3.fromRGB(200, 208, 220)
+		end
+		if tel then
+			dopasujTel(kStan, PX_TEL, PX_TEL_MIN, LG) -- Karol 18.12 (zadanie: SKILLS na telefonie): do dwóch linii
 		end
 	end
 
@@ -814,7 +1219,93 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		rysuj()
 	end
 
+	-- Karol 18.12 (zadanie: SKILLS na telefonie): karta na telefonie — bez heksa ikony (ikona jest w pasie i na slocie),
+	-- poziom w wierszu LEVEL, krótsze teksty wierszy, wiersze przewijane, gdy opis jest długi; przyciski 104 px
+	local kartaTelId: string? = nil -- przewijanie wierszy wraca na górę tylko przy zmianie umiejętności
+	local function rysujKarteTel()
+		kTresc:ClearAllChildren()
+		kWiersze:ClearAllChildren()
+		local id = wybrany
+		if id ~= kartaTelId then
+			kartaTelId = id
+			kWiersze.CanvasPosition = Vector2.zero
+		end
+		local node = id and Data.Nodes[id]
+		if not node then
+			kNazwa.Text = "SKILLS"
+			kRodzaj.Text = ""
+			naglowek.ImageColor3 = FIOLET
+			tresc(kWiersze, "Tap a skill to see it here", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset((TEL_KARTA_W - 2 * KM) / 2 + 6, 120),
+				Size = UDim2.fromOffset(TEL_KARTA_W - 2 * KM - 20, 90), TextScaled = false, TextWrapped = true, TextColor3 = SZARY_TXT, ZIndex = 3 }, PX_TEL)
+			kWiersze.CanvasSize = UDim2.new()
+			dopasujTel(kNazwa, 52, 40, LG)
+			odswiezStan()
+			return
+		end
+		local l = poziom(id :: string)
+		local kupiony = l >= 1
+		local slot = zalozony(id)
+		local rz = rodzaj(node)
+		local d = SkilleDane[node.stat]
+		kNazwa.Text = node.name
+		kRodzaj.Text = rz .. "  ·  " .. (KLASA_NAZWA[node.klasa or klasa] or "SKILL")
+		dopasujTel(kNazwa, 52, 40, LG)
+		dopasujTel(kRodzaj, PX_TEL, PX_TEL_MIN, FR)
+		naglowek.ImageColor3 = if kupiony then FIOLET else SZARY_NAGLOWEK
+		local y = 4
+		local premia = node.per * math.max(0, l - 1)
+		local poziomTekst
+		if not kupiony then
+			poziomTekst = "LOCKED"
+		elseif node.max > 1 then
+			poziomTekst = l .. " / " .. node.max .. "  ·  " .. (if l <= 1 then "base power" else "power +" .. premia .. "%")
+		else
+			poziomTekst = "UNLOCKED"
+		end
+		y = wierszTel(y, "LEVEL", { poziomTekst })
+		local mana = if d and type(d.mana) == "number" then d.mana else 0
+		if mana > 0 then
+			y = wierszTel(y, "MANA", { Liczby.skrot(mana) .. " to cast" }, Icons.HexMana)
+		else
+			y = wierszTel(y, "MANA", { "No mana  ·  always on" })
+		end
+		y = wierszTel(y, "EFFECT", efekt(node, math.max(l, 1)))
+		if not kupiony then
+			y = wierszTel(y, "UNLOCK", { "in the tree" }, nil, Data.cost(node, 1))
+		elseif l < node.max then
+			y = wierszTel(y, "NEXT LEVEL", { "power +" .. (node.per * l) .. "%" }, nil, Data.cost(node, l + 1))
+		else
+			y = wierszTel(y, "NEXT LEVEL", { "MAX LEVEL" })
+		end
+		kWiersze.CanvasSize = UDim2.fromOffset(0, y)
+		if not kupiony then
+			przyciskTel(1, "UNLOCK", "Niebieska", function()
+				opcje.doDrzewa(id :: string)
+			end)
+		elseif l < node.max then
+			przyciskTel(1, "UPGRADE", "Niebieska", function()
+				opcje.doDrzewa(id :: string)
+			end)
+		else
+			przyciskTel(1, "MAX", "Szara", function()
+				komunikat("This skill is at max level", Color3.fromRGB(200, 208, 220))
+			end)
+		end
+		if slot then
+			przyciskTel(2, "UNEQUIP", "Czerwona", function()
+				zdejmij(slot :: number)
+			end)
+		else
+			przyciskTel(2, "EQUIP", if kupiony and slotow > 0 then "Zielona" else "Szara", zalozWybrany)
+		end
+		odswiezStan()
+	end
+
 	local function rysujKarte()
+		if tel then
+			rysujKarteTel() -- Karol 18.12 (zadanie: SKILLS na telefonie)
+			return
+		end
 		kTresc:ClearAllChildren()
 		local id = wybrany
 		local node = id and Data.Nodes[id]
@@ -1009,6 +1500,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 			drag.duch:Destroy()
 		end
 		drag = nil
+		pasek.ScrollingEnabled = true -- Karol 18.12 (zadanie: SKILLS na telefonie)
 	end
 
 	UIS.InputBegan:Connect(function(input)
@@ -1024,10 +1516,14 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 			end
 			return
 		end
+		-- Karol 18.12 (zadanie: SKILLS na telefonie): w pasie liczą się tylko heksy w jego widocznej części
+		if tel and not wSrodku(pasek, p) then
+			return
+		end
 		for id, hit in pairs(kafleTrafienia) do
 			if hit.Parent and wSrodku(hit, p) then
 				if poziom(id) >= 1 then
-					drag = { id = id, start = p }
+					drag = { id = id, start = p, zPaska = tel }
 				end
 				return
 			end
@@ -1044,9 +1540,19 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		end
 		local p = Vector2.new(input.Position.X, input.Position.Y)
 		if not drag.duch and (p - drag.start).Magnitude >= 12 then
+			-- Karol 18.12 (zadanie: SKILLS na telefonie): z pasa przeciąga ruch w górę/w dół; ruch w bok przewija pas
+			if drag.zPaska then
+				local d = p - drag.start
+				if math.abs(d.X) > math.abs(d.Y) then
+					drag = nil
+					return
+				end
+				pasek.ScrollingEnabled = false
+			end
 			local node = Data.Nodes[drag.id]
+			local bok = if tel then 150 else 96
 			drag.duch = new("ImageLabel", { Name = "DragGhost", BackgroundTransparency = 1, Image = node and Icons[node.icon] or "",
-				ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(96, 96), Rotation = -8,
+				ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(bok, bok), Rotation = -8,
 				ZIndex = 20 }, warstwaDucha)
 			trybZamiany = false
 			napisZamiany.Visible = false
@@ -1065,6 +1571,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		local d = drag
 		if not d.duch then
 			drag = nil
+			pasek.ScrollingEnabled = true -- Karol 18.12 (zadanie: SKILLS na telefonie)
 			return
 		end
 		zgasDucha()
@@ -1116,6 +1623,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		end
 		root.Visible = on
 		if on then
+			ulozStale() -- Karol 18.12 (zadanie: SKILLS na telefonie): układ na telefon albo komputer przed rysowaniem
 			wczytajWybor()
 			przelicz()
 			rysuj()
