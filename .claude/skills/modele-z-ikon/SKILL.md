@@ -47,7 +47,7 @@ Wzorzec: `swiat/postacie/bronie_gladkie.py`. Najpierw przeczytaj sekcję „JAK 
   - Proca ma to samo z przedrostkiem `Guma_`.
     Koszyczek procy to osobna siatka `Guma_Kieszonka` w tym samym GLB (wdrożenie robi z niej MeshPart z `RuchEfektu`); plansza z gumką i koszyczkiem: `bronie_gladkie_proce.py`, plansza przed/po: komenda `przedpo`.
   - Postawa łucznika v3 jest w `kot_zwiadowca.py`.
-- **Tarcza:** stałe przesunięcie od głowy jest w `swiat/postacie/tarcze_chwyt.py`.
+- **Tarcza:** siedzi na łapie, pasy obejmują przedramię (Karol 18.12: „Tarcza powinna leżeć bliżej do ciała”). Chwyt w grze (przesunięcie i pochylenie w łapie, osobno dla dużych tarcz) jest w `swiat/postacie/tarcze_gra.py` (`PRZESUNIECIE`, `POCHYLENIE_W_LAPIE`, `kot_tarczy`), tarcza w świecie w `KotRasySwiatClient.dajTarcze`. Kontrola klatek walki i świata na 7 rasach: `python -B swiat/postacie/tarcze_chwyt.py kontrola --rasy --swiat`.
 - **Zbroje Wojownika na kocie:** `swiat/postacie/pula_wojownika_stroje.py`, `pula_wojownika.py` oraz moduł `swiat/stroje_proba/zrodla/StrojeKotaWojownika.luau`.
   - Przenikanie ma wynosić 0 na 7 rasach.
   - Poziom detalu, który Karol przyjął: plansza `swiat/postacie/wynik/_pula_wojownika/d0312_helmy_przed_po.jpg`.

@@ -456,12 +456,19 @@ local function dajTarcze(s: any, klasa: string, gracz: Player?)
 	-- na zewnątrz): korekta KotPos/KotRot jest z pozy walki (łapa wysunięta), a w świecie łapa wisi przy boku, więc tarcza
 	-- obracała się kantem za kota. W świecie tarcza siedzi na zewnętrznej stronie lewego przedramienia: lico (−Z uchwytu)
 	-- na zewnątrz i lekko do przodu, góra (+Y) wzdłuż przedramienia, uchwyty (+Z) przy łapie. Walka ma własny chwyt.
+	-- agent Karola, 18.12.2026 (Karol po teście: „Tarcza powinna leżeć bliżej do ciała”): środek uchwytu leżał 0,28 grubości
+	-- tarczy za powierzchnią przedramienia, więc lico wisiało 0,24–0,35 st. od łapy. Teraz kładziemy punkt chwytu modelu
+	-- (LeftGripAttachment uchwytu = środek łapy, oś pasów) na osi przedramienia przy pięści (y = −0,50) i odsuwamy go o 0,12
+	-- wzdłuż lica: pasy obejmują przedramię, lico 0,15–0,21 od łapy. Skręt −5° zamiast −15°, bo przy bliższej tarczy
+	-- krawędź Parasola trafiała w ucho goblina w skoku. Liczby trzymać równo z tarcze_chwyt.SWIAT (swiat/postacie): kontrola
+	-- klatek 24 tarcz na 7 rasach (kontrola --swiat) — ciało ≥ +0,01 (kolczyk goblina z Parasolem w skoku), chód ≥ +0,033
+	-- i spoczynek ≥ +0,049 (kępka ogona goblina), bieg ≥ +0,10, spadanie ≥ +0,07.
 	local przedramie = s.model:FindFirstChild("LeftLowerArm", true)
 	if przedramie and przedramie:IsA("BasePart") then
 		local osie = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, 0, -1), Vector3.new(0, 1, 0), Vector3.new(1, 0, 0))
-		local x = -(przedramie.Size.X / 2 + uchwyt.Size.Z * 0.28)
+		local g = zaczepTarczy.Position
 		czesc0 = przedramie
-		c0 = CFrame.new(x, -0.08, 0) * CFrame.Angles(0, math.rad(-15), 0) * osie
+		c0 = CFrame.new(0, -0.50, 0) * CFrame.Angles(0, math.rad(-5), 0) * osie * CFrame.new(-g.X, -g.Y, -g.Z - 0.12)
 	end
 	h.CFrame = czesc0.CFrame * c0
 	local w = Instance.new("Weld")

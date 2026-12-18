@@ -292,7 +292,7 @@ def wpisy_broni():
         if t.get("efekty_json"):
             with open(os.path.join(REPO, t["efekty_json"]), encoding="utf-8") as f:
                 ef = json.load(f)
-        d = TG.PRZESUNIECIE.get(klucz, TG.PRZESUNIECIE_DOM)
+        kpos, krot = TG.kot_tarczy(c["pos"], c["rot"], klucz)      # przesunięcie i pochylenie w łapie jak w grze
         e = collections.OrderedDict([
             ("id", t["id"]), ("nazwa", t["nazwa"]), ("nazwa_en", nazwa_en),
             ("opis", "tarcza setu %s (%s Pustyni, D-299): model z ikony arkusza, w lewej łapie kota"
@@ -303,7 +303,7 @@ def wpisy_broni():
             ("czesc_od", None), ("ukrywa", []), ("zestaw", None), ("czesci", []), ("ikona", t["ikona"]), ("pula", PULA),
             ("akcesorium", t["id"]), ("chwyt", "tarcza"), ("lapa", "lewa"), ("zaczep", "LeftGripAttachment"),
             ("ikona_roblox", _roblox(t["id"])), ("rodzaj", "tarcza"),
-            ("kot", {"zaczep": c["zaczep"], "pos": TG.pos_z_przesunieciem(c["pos"], c["rot"], d), "rot": list(c["rot"])}),
+            ("kot", {"zaczep": c["zaczep"], "pos": kpos, "rot": krot}),
             ("rzadkosc", _rzadkosc(zid)[0]), ("set", t["zestaw"]), ("set_en", SETY_EN.get(zid)), ("kraina", KRAINA),
             ("efekty", ef)])
         w.append(e)

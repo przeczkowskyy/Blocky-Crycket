@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 828b575f8d78.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót eb046bb6dfe7.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "828b575f8d78"
+D.skrot = "eb046bb6dfe7"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -1775,7 +1775,7 @@ D.przedmioty["tarcza_wieko_beczki"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_wieko_beczki"].segmenty = {}
@@ -1807,7 +1807,7 @@ D.przedmioty["klasyk_rycerz_tarcza"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["klasyk_rycerz_tarcza"].segmenty = {}
@@ -1839,7 +1839,7 @@ D.przedmioty["tarcza_szalka_wagi"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0506, 0.1085, 0.4089 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_szalka_wagi"].segmenty = {}
@@ -1855,7 +1855,7 @@ D.przedmioty["klasyk_rycerz_las_tarcza"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["klasyk_rycerz_las_tarcza"].segmenty = {}
@@ -1887,7 +1887,7 @@ D.przedmioty["tarcza_pokrywka_garnka"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_pokrywka_garnka"].segmenty = {}
@@ -1935,7 +1935,7 @@ D.przedmioty["tarcza_dno_banki"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_dno_banki"].segmenty = {}
@@ -1999,7 +1999,7 @@ D.przedmioty["tarcza_giermka"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_giermka"].segmenty = {}
@@ -2031,7 +2031,7 @@ D.przedmioty["tarcza_kolo_ratunkowe"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0163, 0.0349, 0.332 }, rot = { 70.88, 11.12, -161.14 } },
 	},
 }
 D.przedmioty["tarcza_kolo_ratunkowe"].segmenty = {}
@@ -2079,7 +2079,7 @@ D.przedmioty["klasyk_rycerz_bagno_tarcza"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["klasyk_rycerz_bagno_tarcza"].segmenty = {}
@@ -2095,7 +2095,7 @@ D.przedmioty["tarcza_kapelusz_muchomora"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_kapelusz_muchomora"].segmenty = {}
@@ -2127,7 +2127,7 @@ D.przedmioty["tarcza_packa_na_muchy"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0361, 0.0775, 0.3149 }, rot = { 67.06, 30.87, -142.68 } },
 	},
 }
 D.przedmioty["tarcza_packa_na_muchy"].segmenty = {}
@@ -2159,7 +2159,7 @@ D.przedmioty["tarcza_pancerz_klodoklapa"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0452, 0.0969, 0.52 }, rot = { 71.49, 42.38, -131.9 } },
 	},
 }
 D.przedmioty["tarcza_pancerz_klodoklapa"].segmenty = {}
@@ -2191,7 +2191,7 @@ D.przedmioty["tarcza_muszla_przyplywu"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.156, -0.3345, 0.2356 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0253, -0.0542, 0.2082 }, rot = { 65.13, 6.52, -165.42 } },
 	},
 }
 D.przedmioty["tarcza_muszla_przyplywu"].segmenty = {}
@@ -2223,7 +2223,7 @@ D.przedmioty["klasyk_rycerz_dzungla_tarcza"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0506, 0.1085, 0.4089 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["klasyk_rycerz_dzungla_tarcza"].segmenty = {}
@@ -2239,7 +2239,7 @@ D.przedmioty["tarcza_parasol_plazowy"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0043, -0.0092, 0.2859 }, rot = { 63.85, 15.27, -157.1 } },
 	},
 }
 D.przedmioty["tarcza_parasol_plazowy"].segmenty = {}
@@ -2287,7 +2287,7 @@ D.przedmioty["tarcza_plaster_ananasa"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_plaster_ananasa"].segmenty = {}
@@ -2319,7 +2319,7 @@ D.przedmioty["tarcza_kolo_sterowe"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0532, 0.114, 0.5131 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_kolo_sterowe"].segmenty = {}
@@ -2367,7 +2367,7 @@ D.przedmioty["tarcza_skrzydlo_smoka"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.1292, -0.2771, 0.3509 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0506, 0.1085, 0.4089 }, rot = { 58.39, 49.26, -126.26 } },
 	},
 }
 D.przedmioty["tarcza_skrzydlo_smoka"].segmenty = {}
@@ -2383,7 +2383,7 @@ D.przedmioty["tarcza_zwiniety_pancernik"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_zwiniety_pancernik"].segmenty = {}
@@ -2431,7 +2431,7 @@ D.przedmioty["tarcza_sito"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_sito"].segmenty = {}
@@ -2463,7 +2463,7 @@ D.przedmioty["tarcza_lisc_opuncji"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_lisc_opuncji"].segmenty = {}
@@ -2495,7 +2495,7 @@ D.przedmioty["tarcza_straznik_karawany"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0506, 0.1085, 0.4089 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_straznik_karawany"].segmenty = {}
@@ -2527,7 +2527,7 @@ D.przedmioty["tarcza_zwiniety_skarabeusz"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_zwiniety_skarabeusz"].segmenty = {}
@@ -2559,7 +2559,7 @@ D.przedmioty["tarcza_zegar_sloneczny"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
 	},
 }
 D.przedmioty["tarcza_zegar_sloneczny"].segmenty = {}

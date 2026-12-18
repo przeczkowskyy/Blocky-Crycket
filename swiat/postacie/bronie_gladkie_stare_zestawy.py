@@ -1593,7 +1593,8 @@ for _i in BRONIE:
 AKTORZY["rycerz_bagno_miecz"].update(klipy=_KLIPY_W + ("atak_topor",), atak=("atak_topor", 15))
 CHOD = {i: ("chod_luk", 6) if i in KOLCZANY else ("chod", 6) for i in BRONIE}
 # pochylenie w łapie (do przodu, na zewnątrz, skręt, własny): miecz pilota z przeszukania; tarcze — baza tarcz Wojownika
-# (lico na zewnątrz, bronie_gladkie_tarcze.POCHYLENIE_DOM), w grze z przesunięciem tarcze_gra.PRZESUNIECIE_DOM
+# (lico na zewnątrz, bronie_gladkie_tarcze.POCHYLENIE_DOM), w grze z przesunięciem i pochyleniem w łapie z tarcze_gra
+# (PRZESUNIECIE, POCHYLENIE_W_LAPIE — tarcze_gra.kot_tarczy)
 POCHYLENIE = {"rycerz_las_miecz": (5.0, 5.0, 0.0, -15.0)}
 POCHYLENIE.update({i: (20.0, 0.0, 155.0, 0.0) for i in TARCZE})
 # z przeszukania siatki pochyleń (szukaj_pochylenia_broni, 18.12.2026): odstęp ≥ 0,05 w spoczynku, chodzie i ataku
@@ -1668,9 +1669,17 @@ def _ramka_kolczana(p):
     return kosc, [list(r) for r in R0], t0
 
 
-def _przesuniecie_tarczy():
+def _przesuniecie_tarczy(i):
     from swiat.postacie import tarcze_gra as TG
-    return tuple(TG.PRZESUNIECIE_DOM)
+    return tuple(TG.PRZESUNIECIE.get(i, TG.PRZESUNIECIE_DOM))
+
+
+def _tarcza_jak_w_grze(i, R0, t0):
+    """Rama tarczy `i` jak w grze: R0·K, t0 + R0·d (tarcze_gra: pochylenie w łapie K i przesunięcie d)."""
+    from swiat.postacie import tarcze_gra as TG
+    K, d = TG._macierz_pochylenia(i), _przesuniecie_tarczy(i)
+    t = [t0[q] + sum(R0[q][j] * d[j] for j in range(3)) for q in range(3)]
+    return [[sum(R0[q][k] * K[k][j] for k in range(3)) for j in range(3)] for q in range(3)], t
 
 
 def _klipy_kota(i):
@@ -1705,12 +1714,11 @@ def buduj(ids, tmp):
     with open(os.path.join(tmp, "bronie_wynik.json"), encoding="utf-8") as f:
         wynik = json.load(f)
     koty = []
-    d_t = _przesuniecie_tarczy()
     for i in ids:
         w = AKTORZY[i]
         p, kosc, R0, t0, _kor = bg.kot_z_bronia(i, klipy=_klipy_kota(i))
-        if i in TARCZE:                                    # przesunięcie tarczy jak w grze (tarcze_gra)
-            t0 = [t0[q] + sum(R0[q][j] * d_t[j] for j in range(3)) for q in range(3)]
+        if i in TARCZE:                                    # tarcza jak w grze (tarcze_gra: przesunięcie i pochylenie)
+            R0, t0 = _tarcza_jak_w_grze(i, R0, t0)
         pak = os.path.join(tmp, "kot_%s.json" % i)
         zapisz_json(pakiet([p]), pak)
         glby = [{"glb": wynik[i]["glb"], "kosc": kosc, "R0": R0, "t0": t0}]
@@ -1784,7 +1792,7 @@ def kontrola_kolczana(i, punkty_k, punkty_luku=None):
 
 
 def kontrola_tarczy(i, punkty_t, punkty_m=None, n_max=3000, pochylenie=None):
-    """Tarcza w lewej łapie Kota-Wojownika (punkty powierzchni GLB) PRZESUNIĘTA jak w grze (tarcze_gra.PRZESUNIECIE_DOM;
+    """Tarcza w lewej łapie Kota-Wojownika (punkty powierzchni GLB) ułożona jak w grze (tarcze_gra.punkty_w_grze;
     pasy na przedramieniu pominięte jak w tarcze_chwyt.py) względem ciała (z prawą łapą), miecza zestawu w prawej łapie
     i ziemi — każda klatka klipów obowiązkowych, klipów miecza i wspólnych klipów walki (bronie_gladkie_tarcze)."""
     import numpy as np
@@ -1801,8 +1809,9 @@ def kontrola_tarczy(i, punkty_t, punkty_m=None, n_max=3000, pochylenie=None):
     druga = ("RightUpperArm", "RightLowerArm", "RightHand")
     br = [b for b in KM._bryly(p) if b["zrodlo"] == "cialo" and b["kosc"] in tuple(bg.CIALO_KONTROLI) + druga]
     Rs, ts = PW._rama_korekty(p, zaczep, pos, ob)
-    P0 = np.asarray(punkty_t, float) + np.asarray(_przesuniecie_tarczy())
-    P0 = P0[P0[:, 2] >= TT.ZB - TT.Z_MOCOWANIA]
+    from swiat.postacie import tarcze_gra as TG
+    P0 = np.asarray(punkty_t, float)
+    P0 = TG.punkty_w_grze(P0[P0[:, 2] >= TT.ZB - TT.Z_MOCOWANIA], i)
     if len(P0) > n_max:
         P0 = P0[np.linspace(0, len(P0) - 1, n_max).astype(int)]
     Pt = P0 @ Rs.T + ts
@@ -1912,7 +1921,7 @@ def kontrole(ids, wynik):
         if i in TARCZE:
             pt, pm = _punkty_tarczy(i)
             k = {"tarcza": kontrola_tarczy(i, pt, pm), "miecz_zestawu": TARCZE[i],
-                 "przesuniecie": list(_przesuniecie_tarczy())}
+                 "przesuniecie": list(_przesuniecie_tarczy(i))}
         else:
             pk = []
             for v in wynik[i]["punkty"].values():
@@ -2107,13 +2116,15 @@ def wdrozenie():
              "obrot": [_r(v, 2) for v in rot], "pochylenie": list(POCHYLENIE[i]) if i in POCHYLENIE else None}
         if i in TARCZE:
             from swiat.postacie import tarcze_gra as TG
-            d = _przesuniecie_tarczy()
+            d = _przesuniecie_tarczy(i)
             c["rot"] = c["obrot"]
-            c["uwaga"] = ("GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos "
-                          "przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)")
+            c["uwaga"] = ("GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos i rot "
+                          "z przesunięciem i pochyleniem w łapie z tarcze_gra (kot_tarczy; pole kot)")
             e["przesuniecie"] = list(d)
+            e["pochylenie_w_lapie"] = list(TG.POCHYLENIE_W_LAPIE.get(i, TG.POCHYLENIE_W_LAPIE_DOM))
             e["miecz_zestawu"] = TARCZE[i]
-            e["kot"] = {"zaczep": zaczep, "pos": TG.pos_z_przesunieciem(pos, rot, d), "rot": c["obrot"]}
+            kpos, krot = TG.kot_tarczy(pos, rot, i)
+            e["kot"] = {"zaczep": zaczep, "pos": kpos, "rot": krot}
         else:
             e["kot"] = {"zaczep": zaczep, "pos": c["pos"], "rot": c["obrot"]}
         e["chwyt"] = c

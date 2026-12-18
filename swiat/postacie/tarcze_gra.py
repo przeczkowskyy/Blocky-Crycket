@@ -52,9 +52,29 @@ LICZBY = {
 # nadgarstkowi, dodatnie z = od przedramienia. Dobrane kontrolą klatek (tarcze_chwyt.py kontrola, 3.12.2026): przy samym
 # chwycie z bronie_gladkie_tarcze.py tarcza wchodziła o 0,08 st w czapkę/głowę w klipach z uniesioną lewą łapą (wiwat, unik,
 # ciosy specjalne atak_mlot, miazdzacy_cios, kamienna_skora). Jedno przesunięcie na stałe (bez przełączania w klipach) —
-# w żadnym klipie nie wchodzi w ciało (≥ +0,0), idle/chód/atak z zapasem ≥ 0,3, ziemia ≥ 0. Zmienia tylko `pos` kota.
-PRZESUNIECIE_DOM = (0.0, -0.15, 0.30)
-PRZESUNIECIE = {"skrzydlo_smoka": (0.0, -0.15, 0.38), "muszla_przyplywu": (0.0, -0.02, 0.40)}
+# w żadnym klipie nie wchodzi w ciało (≥ +0,0), idle/chód/atak z zapasem ≥ 0,3, ziemia ≥ 0 (zmieniało tylko `pos` kota).
+# Karol 18.12.2026 (test z testerami, zrzut z walki: „Tarcza powinna leżeć bliżej do ciała”): z = +0,30 dawało lukę
+# 0,33 st. między tarczą a łapą i 0,42 do przedramienia (wzdłuż przedramienia 0,49 / 0,55 / 0,61; pasy wisiały
+# w powietrzu). Bliska tarcza wchodziła w głowę przy uniesionej łapie, bo jej środek leżał w połowie przedramienia —
+# teraz siedzi na łapie (punkt chwytu przy pięści: y = −0,45, z = 0, pasy obejmują przedramię) i jest lekko odchylona
+# (POCHYLENIE_W_LAPIE). Duże tarcze mają własne wartości z przeszukania siatki (t, y, z, psi) na klatkach klipów walki.
+# Kontrola (tarcze_chwyt.py kontrola --rasy --swiat, 24 tarcze): luka do łapy −0,01…+0,06 (duże do 0,18), do
+# przedramienia 0,04–0,14 (duże do 0,29); każdy klip walki ≥ +0,05 na gołym kocie i na 7 rasach, ziemia ≥ 0.
+PRZESUNIECIE_DOM = (0.0, -0.45, 0.0)
+PRZESUNIECIE = {
+    "kolo_ratunkowe": (0.0, -0.25, 0.05), "packa_na_muchy": (0.0, -0.25, 0.0), "skrzydlo_smoka": (0.0, -0.35, 0.0),
+    "straznik_karawany": (0.0, -0.35, 0.0), "szalka_wagi": (0.0, -0.35, 0.0), "rycerz_dzungla_tarcza": (0.0, -0.35, 0.0),
+    "pancerz_klodoklapa": (0.0, -0.45, 0.05), "kolo_sterowe": (0.0, -0.45, 0.03),
+    "parasol_plazowy": (0.0, -0.19, 0.08), "muszla_przyplywu": (0.0, -0.10, 0.10),
+}
+# pochylenie tarczy w łapie w układzie MODELU tarczy, stopnie: (t wokół osi X — ujemne = góra tarczy bliżej
+# przedramienia, psi wokół osi Y — osi przedramienia); K = Ry(psi)·Rx(t), obrót wokół punktu chwytu (0, 0, 0) GLB
+POCHYLENIE_W_LAPIE_DOM = (-6.0, 0.0)
+POCHYLENIE_W_LAPIE = {
+    "kolo_ratunkowe": (0.0, 20.0), "packa_na_muchy": (0.0, 12.0), "skrzydlo_smoka": (0.0, 0.0),
+    "pancerz_klodoklapa": (-6.0, 12.0),
+    "parasol_plazowy": (6.0, 16.0), "muszla_przyplywu": (6.0, 20.0),
+}
 
 
 def pos_z_przesunieciem(pos, rot, d):
@@ -62,6 +82,34 @@ def pos_z_przesunieciem(pos, rot, d):
     from swiat.postacie.biblioteka.postac import macierz_obrotu
     R = macierz_obrotu(*rot)
     return [round(float(pos[i] + sum(R[i][j] * d[j] for j in range(3))), 4) for i in range(3)]
+
+
+def _macierz_pochylenia(klucz):
+    """K = Ry(psi)·Rx(t) — pochylenie tarczy w łapie (układ modelu tarczy)."""
+    import math
+    t, psi = POCHYLENIE_W_LAPIE.get(klucz, POCHYLENIE_W_LAPIE_DOM)
+    ct, st = math.cos(math.radians(t)), math.sin(math.radians(t))
+    cp, sp = math.cos(math.radians(psi)), math.sin(math.radians(psi))
+    rx = ((1.0, 0.0, 0.0), (0.0, ct, -st), (0.0, st, ct))
+    ry = ((cp, 0.0, sp), (0.0, 1.0, 0.0), (-sp, 0.0, cp))
+    return tuple(tuple(sum(ry[i][k] * rx[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+
+
+def kot_tarczy(pos, rot, klucz):
+    """(pos, rot) korekty kota w grze dla tarczy `klucz` z chwytu modelu (pos, rot z tarcze_wdrozenie.json /
+    stare_zestawy_wdrozenie.json): punkt modelu P trafia do K·P + d (K — POCHYLENIE_W_LAPIE, d — PRZESUNIECIE), czyli
+    obrót R(rot)·K i pos + R(rot)·d. Ten sam wzór liczy kontrola klatek (punkty_w_grze)."""
+    from swiat.postacie.biblioteka.postac import katy_z_macierzy, macierz_obrotu, mnoz
+    d = PRZESUNIECIE.get(klucz, PRZESUNIECIE_DOM)
+    R = mnoz(macierz_obrotu(*rot), _macierz_pochylenia(klucz))
+    return pos_z_przesunieciem(pos, rot, d), [round(float(a), 2) for a in katy_z_macierzy(R)]
+
+
+def punkty_w_grze(P, klucz):
+    """Punkty modelu tarczy (N×3, układ GLB) tak, jak leżą w grze względem chwytu modelu: K·P + d."""
+    import numpy as np
+    d = PRZESUNIECIE.get(klucz, PRZESUNIECIE_DOM)
+    return np.asarray(P, float) @ np.asarray(_macierz_pochylenia(klucz)).T + np.asarray(d, float)
 
 
 def _json(p):
@@ -91,8 +139,8 @@ def tarcze_do_gry(tylko=None):
             "id": w["id"], "klucz": klucz, "nazwa": w["nazwa"], "zestaw": w["zestaw"], "klasa": w["klasa"],
             "kraina": w.get("kraina"), "rzadkosc": RZADKOSC[w["rzadkosc"]], "rzadkosc_zrodlo": w["rzadkosc"],
             "glb": glb, "efekty_json": os.path.join(REPO, w["efekty_json"]) if w.get("efekty_json") else None,
-            "efekty": ef, "kot": {"zaczep": c["zaczep"], "pos": pos_z_przesunieciem(c["pos"], c["rot"], d), "rot": list(c["rot"])},
-            "przesuniecie": list(d),
+            "efekty": ef, "kot": dict(zip(("zaczep", "pos", "rot"), (c["zaczep"],) + kot_tarczy(c["pos"], c["rot"], klucz))),
+            "przesuniecie": list(d), "pochylenie_w_lapie": list(POCHYLENIE_W_LAPIE.get(klucz, POCHYLENIE_W_LAPIE_DOM)),
             "poziom": poziom, "cena": cena, "baza": dict(baza), "krok": dict(krok),
             "pula": PULE[w["kraina"]] if w.get("kraina") else POLA_UNIQUE, "miecz_zestawu": w.get("miecz_zestawu"),
             "ikona_plik": w["ikona"]})

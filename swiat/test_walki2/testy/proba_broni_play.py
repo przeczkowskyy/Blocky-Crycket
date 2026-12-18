@@ -551,8 +551,9 @@ def main():
                             'w.rozmiar = { t.Size.X, t.Size.Y, t.Size.Z } end return H:JSONEncode(w)')
                     if sw.get("tarcza"):
                         break
-                punkt("TS", bool(sw.get("tarcza")) and sw.get("spaw") == "LeftHand" and bool(sw.get("widoczna")),
-                      "świat: kot gracza z tarczą Koło Ratunkowe na lewej łapie: %s" % sw, sw)
+                # od 14.12 tarcza w świecie jest spawana do przedramienia (LeftLowerArm), od 18.12 przylega do niego
+                punkt("TS", bool(sw.get("tarcza")) and sw.get("spaw") == "LeftLowerArm" and bool(sw.get("widoczna")),
+                      "świat: kot gracza z tarczą Koło Ratunkowe na lewym przedramieniu: %s" % sw, sw)
             except Exception as e:  # noqa: BLE001
                 punkt("TS", False, "świat: wyjątek %s" % str(e)[:300])
         # przywrócenie atrybutów gracza (broń od kowala, rasa) i znaczników lasu

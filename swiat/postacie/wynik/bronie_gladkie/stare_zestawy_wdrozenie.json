@@ -816,21 +816,21 @@
   },
   "przesuniecie": [
    0.0,
-   -0.15,
-   0.3
+   -0.45,
+   0.0
   ],
   "miecz_zestawu": "rycerz_miecz",
   "kot": {
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.0975,
-    -0.209,
-    0.3236
+    -0.0651,
+    0.1395,
+    0.5029
    ],
    "rot": [
-    58.39,
-    49.26,
-    -126.26
+    61.57,
+    59.46,
+    -117.42
    ]
   },
   "chwyt": {
@@ -859,7 +859,7 @@
     49.26,
     -126.26
    ],
-   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos i rot z przesunięciem i pochyleniem w łapie z tarcze_gra (kot_tarczy; pole kot)"
   },
   "kontrola": {
    "idle": {
@@ -986,7 +986,11 @@
    "atak_mlot",
    0.031
   ],
-  "czysto": true
+  "czysto": true,
+  "pochylenie_w_lapie": [
+   -6.0,
+   0.0
+  ]
  },
  "rycerz_las_tarcza": {
   "id": "rycerz_las_tarcza",
@@ -1011,21 +1015,21 @@
   },
   "przesuniecie": [
    0.0,
-   -0.15,
-   0.3
+   -0.45,
+   0.0
   ],
   "miecz_zestawu": "rycerz_las_miecz",
   "kot": {
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.0975,
-    -0.209,
-    0.3236
+    -0.0651,
+    0.1395,
+    0.5029
    ],
    "rot": [
-    58.39,
-    49.26,
-    -126.26
+    61.57,
+    59.46,
+    -117.42
    ]
   },
   "chwyt": {
@@ -1054,7 +1058,7 @@
     49.26,
     -126.26
    ],
-   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos i rot z przesunięciem i pochyleniem w łapie z tarcze_gra (kot_tarczy; pole kot)"
   },
   "kontrola": {
    "idle": {
@@ -1181,7 +1185,11 @@
    "atak_mlot",
    0.105
   ],
-  "czysto": true
+  "czysto": true,
+  "pochylenie_w_lapie": [
+   -6.0,
+   0.0
+  ]
  },
  "rycerz_bagno_tarcza": {
   "id": "rycerz_bagno_tarcza",
@@ -1206,21 +1214,21 @@
   },
   "przesuniecie": [
    0.0,
-   -0.15,
-   0.3
+   -0.45,
+   0.0
   ],
   "miecz_zestawu": "rycerz_bagno_miecz",
   "kot": {
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.0975,
-    -0.209,
-    0.3236
+    -0.0651,
+    0.1395,
+    0.5029
    ],
    "rot": [
-    58.39,
-    49.26,
-    -126.26
+    61.57,
+    59.46,
+    -117.42
    ]
   },
   "chwyt": {
@@ -1249,7 +1257,7 @@
     49.26,
     -126.26
    ],
-   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos i rot z przesunięciem i pochyleniem w łapie z tarcze_gra (kot_tarczy; pole kot)"
   },
   "kontrola": {
    "idle": {
@@ -1376,7 +1384,11 @@
    "atak_mlot",
    0.023
   ],
-  "czysto": true
+  "czysto": true,
+  "pochylenie_w_lapie": [
+   -6.0,
+   0.0
+  ]
  },
  "rycerz_dzungla_tarcza": {
   "id": "rycerz_dzungla_tarcza",
@@ -1401,21 +1413,21 @@
   },
   "przesuniecie": [
    0.0,
-   -0.15,
-   0.3
+   -0.35,
+   0.0
   ],
   "miecz_zestawu": "rycerz_dzungla_miecz",
   "kot": {
    "zaczep": "LeftGripAttachment",
    "pos": [
-    0.0975,
-    -0.209,
-    0.3236
+    -0.0506,
+    0.1085,
+    0.4089
    ],
    "rot": [
-    58.39,
-    49.26,
-    -126.26
+    61.57,
+    59.46,
+    -117.42
    ]
   },
   "chwyt": {
@@ -1444,7 +1456,7 @@
     49.26,
     -126.26
    ],
-   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos i rot z przesunięciem i pochyleniem w łapie z tarcze_gra (kot_tarczy; pole kot)"
   },
   "kontrola": {
    "idle": {
@@ -1571,7 +1583,11 @@
    "atak_mlot",
    0.041
   ],
-  "czysto": true
+  "czysto": true,
+  "pochylenie_w_lapie": [
+   -6.0,
+   0.0
+  ]
  },
  "zwiadowca_sztylet": {
   "id": "zwiadowca_sztylet",
