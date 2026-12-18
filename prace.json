@@ -2,28 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T02:10:04+01:00",
+ "aktualizacja": "2026-12-18T02:36:31+01:00",
  "prace": [
-  {
-   "id": "pustynia-braki2",
-   "tytul": "Pustynia: przelot i drobne braki",
-   "stan": "w_toku",
-   "start": "2026-12-18T02:10:04+01:00",
-   "koniec_szacowany": "2026-12-18T05:40:04+01:00",
-   "aktualizacja": "2026-12-18T02:10:04+01:00",
-   "obszary": [
-    "swiat/pustynia_pas_gra",
-    "swiat/teleport_chmury",
-    "swiat/bizuteria",
-    "swiat/kowal_proba",
-    "swiat/cutscenka_biomu",
-    "swiat/poradnik",
-    "src/server/Questy.server.luau",
-    "tools/proba_questow.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "pustynia-zwykle",
    "tytul": "Zwykle sety Pustyni: modele i gra",
