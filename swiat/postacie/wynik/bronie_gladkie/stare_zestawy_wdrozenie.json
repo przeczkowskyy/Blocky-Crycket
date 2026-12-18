@@ -1,0 +1,3061 @@
+{
+ "rycerz_las_miecz": {
+  "id": "rycerz_las_miecz",
+  "nazwa": "Leafy Grove Sword",
+  "klasa": "wojownik",
+  "zestaw": "rycerz_las",
+  "kraina": "las",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_las_miecz.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_las_miecz.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_las_miecz_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_las_miecz": 4286
+  },
+  "trojkaty": {
+   "czesc_stala": 4286,
+   "swiecace": 0,
+   "razem": 4286
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -74.21,
+    -66.98,
+    71.32
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -74.21,
+    -66.98,
+    71.32
+   ],
+   "pochylenie": [
+    5.0,
+    5.0,
+    0.0,
+    -15.0
+   ]
+  },
+  "kontrola": {
+   "chod": {
+    "odstep": 0.089,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 9,
+    "ziemia": 0.598,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.074,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 11,
+    "ziemia": 0.623,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.099,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.547,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.071,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.628,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": -0.05,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 10,
+    "ziemia": 0.628,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": -0.055,
+    "bryla": "Glowa (Head)",
+    "klatka": 4,
+    "ziemia": 0.628,
+    "czysto": false
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.071,
+  "ziemia_min": 0.547,
+  "inne_klipy_najgorszy": [
+   "blok",
+   -0.055
+  ],
+  "czysto": true
+ },
+ "zwiadowca_las_luk": {
+  "id": "zwiadowca_las_luk",
+  "nazwa": "Grove Bow with Quiver",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca_las",
+  "kraina": "las",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_las_luk.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_las_luk": 3952
+  },
+  "trojkaty": {
+   "czesc_stala": 3952,
+   "swiecace": 0,
+   "razem": 3952
+  },
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "rot": [
+    75.89,
+    -134.56,
+    134.56
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    75.89,
+    -134.56,
+    134.56
+   ],
+   "pochylenie": [
+    -100.0,
+    100.0,
+    -90.0,
+    180.0
+   ]
+  },
+  "cieciwa": {
+   "gora": [
+    0.0,
+    0.84,
+    -0.2888
+   ],
+   "dol": [
+    0.0,
+    -0.736,
+    -0.4312
+   ],
+   "srodek": [
+    0.0,
+    0.0,
+    -0.3647
+   ],
+   "promien": 0.014,
+   "kolor": "D8C8A8",
+   "swieci": false,
+   "zrodlo": "swiat/postacie/bronie_gladkie.py (cieciwa_osobno): część „cieciwa” opisu, poza siatką GLB",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_cieciwa.json",
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.84,
+     -0.2888
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.736,
+     -0.4312
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     0.0,
+     -0.3647
+    ]
+   }
+  },
+  "kolczan": {
+   "id": "zwiadowca_las_luk_kolczan",
+   "przedmiot": "zwiadowca_las_luk",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_kolczan.glb",
+   "kosc": "UpperTorso",
+   "zaczep": "BodyBackAttachment",
+   "pos": [
+    -0.38,
+    -0.3,
+    -0.38
+   ],
+   "rot": [
+    -40.0,
+    0.0,
+    65.0
+   ],
+   "skala_modelu": 0.7,
+   "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_kolczan.json",
+   "trojkaty": 3226
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.197,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 18,
+    "ziemia": 0.564,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.147,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 15,
+    "ziemia": 0.565,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.148,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 4,
+    "ziemia": 0.582,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.138,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 29,
+    "ziemia": 0.576,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": -0.128,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 19,
+    "ziemia": 0.7,
+    "czysto": false
+   },
+   "unik_luk": {
+    "odstep": -0.133,
+    "bryla": "Ogon srodek (TailTip)",
+    "klatka": 5,
+    "ziemia": 0.588,
+    "czysto": false
+   },
+   "trafienie_luk": {
+    "odstep": -0.139,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 2,
+    "ziemia": 0.511,
+    "czysto": false
+   }
+  },
+  "kontrola_kolczana": {
+   "idle_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.548,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.501,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.351,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.35,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.786,
+    "czysto": true
+   },
+   "unik_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.768,
+    "czysto": true
+   },
+   "trafienie_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.621,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_luk",
+   "chod_luk",
+   "atak_luk"
+  ],
+  "margines_min": 0.061,
+  "ziemia_min": 0.564,
+  "inne_klipy_najgorszy": [
+   "trafienie_luk",
+   -0.139
+  ],
+  "czysto": true
+ },
+ "kot_mag_las_kostur": {
+  "id": "kot_mag_las_kostur",
+  "nazwa": "Root Staff",
+  "klasa": "mag",
+  "zestaw": "kot_mag_las",
+  "kraina": "las",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/kot_mag_las_kostur.glb",
+  "ikona": "assets/processed/BronieStareZestawy/kot_mag_las_kostur.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/kot_mag_las_kostur_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/kot_mag_las_kostur_efekty.json",
+  "siatki": {
+   "kot_mag_las_kostur": 3798,
+   "Swiec_krysztal": 24
+  },
+  "trojkaty": {
+   "czesc_stala": 3798,
+   "swiecace": 24,
+   "razem": 3822
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -90.0,
+    5.0,
+    0.0
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "efekty": "puls",
+  "kolor_efektu": "F4F0A6",
+  "kontrola": {
+   "idle": {
+    "odstep": 0.132,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.075,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.144,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.023,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.127,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 25,
+    "ziemia": 0.075,
+    "czysto": true
+   },
+   "kula_ognia": {
+    "odstep": 0.124,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "ziemia": 0.075,
+    "czysto": true
+   },
+   "lodowy_pocisk": {
+    "odstep": 0.139,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 46,
+    "ziemia": 0.075,
+    "czysto": true
+   },
+   "bariera": {
+    "odstep": 0.121,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "ziemia": 0.075,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.127,
+  "ziemia_min": 0.023,
+  "inne_klipy_najgorszy": [
+   "bariera",
+   0.121
+  ],
+  "czysto": true
+ },
+ "rycerz_miecz": {
+  "id": "rycerz_miecz",
+  "nazwa": "Knight's Greatsword",
+  "klasa": "wojownik",
+  "zestaw": "rycerz",
+  "kraina": null,
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_miecz.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_miecz.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_miecz_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_miecz": 2520
+  },
+  "trojkaty": {
+   "czesc_stala": 2520,
+   "swiecace": 0,
+   "razem": 2520
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -90.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "pochylenie": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "kontrola": {
+   "chod": {
+    "odstep": 0.15,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.622,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.154,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 0,
+    "ziemia": 0.653,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.061,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.635,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.082,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.654,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": -0.04,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 10,
+    "ziemia": 0.654,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": -0.12,
+    "bryla": "Glowa (Head)",
+    "klatka": 4,
+    "ziemia": 0.654,
+    "czysto": false
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.061,
+  "ziemia_min": 0.622,
+  "inne_klipy_najgorszy": [
+   "blok",
+   -0.12
+  ],
+  "czysto": true
+ },
+ "rycerz_bagno_miecz": {
+  "id": "rycerz_bagno_miecz",
+  "nazwa": "Bone Cleaver",
+  "klasa": "wojownik",
+  "zestaw": "rycerz_bagno",
+  "kraina": "bagno",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "topor",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_bagno_miecz.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_bagno_miecz.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_bagno_miecz_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_bagno_miecz": 2916
+  },
+  "trojkaty": {
+   "czesc_stala": 2916,
+   "swiecace": 0,
+   "razem": 2916
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -45.16,
+    -82.93,
+    93.65
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -45.16,
+    -82.93,
+    93.65
+   ],
+   "pochylenie": [
+    0.0,
+    10.0,
+    -15.0,
+    -30.0
+   ]
+  },
+  "kontrola": {
+   "chod": {
+    "odstep": 0.095,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 16,
+    "ziemia": 0.653,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.118,
+    "bryla": "Was P1 (Head)",
+    "klatka": 16,
+    "ziemia": 0.666,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.066,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.346,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.081,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 1,
+    "ziemia": 0.677,
+    "czysto": true
+   },
+   "atak_topor": {
+    "odstep": 0.055,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "ziemia": 0.432,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": -0.019,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 10,
+    "ziemia": 0.677,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": -0.016,
+    "bryla": "Glowa (Head)",
+    "klatka": 17,
+    "ziemia": 0.677,
+    "czysto": false
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak_topor"
+  ],
+  "margines_min": 0.055,
+  "ziemia_min": 0.346,
+  "inne_klipy_najgorszy": [
+   "ciecie",
+   -0.019
+  ],
+  "czysto": true
+ },
+ "rycerz_dzungla_miecz": {
+  "id": "rycerz_dzungla_miecz",
+  "nazwa": "Toothed Sun Sword",
+  "klasa": "wojownik",
+  "zestaw": "rycerz_dzungla",
+  "kraina": "dzungla",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_dzungla_miecz.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_dzungla_miecz.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_dzungla_miecz_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_dzungla_miecz": 4000
+  },
+  "trojkaty": {
+   "czesc_stala": 4000,
+   "swiecace": 0,
+   "razem": 4000
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -74.21,
+    -66.98,
+    71.32
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -74.21,
+    -66.98,
+    71.32
+   ],
+   "pochylenie": [
+    5.0,
+    5.0,
+    0.0,
+    -15.0
+   ]
+  },
+  "kontrola": {
+   "chod": {
+    "odstep": 0.143,
+    "bryla": "Was P1 (Head)",
+    "klatka": 8,
+    "ziemia": 0.666,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.132,
+    "bryla": "Was P1 (Head)",
+    "klatka": 11,
+    "ziemia": 0.691,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.102,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.443,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.078,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.597,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.013,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 10,
+    "ziemia": 0.695,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": -0.009,
+    "bryla": "Kepka (Head)",
+    "klatka": 17,
+    "ziemia": 0.695,
+    "czysto": false
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.078,
+  "ziemia_min": 0.443,
+  "inne_klipy_najgorszy": [
+   "blok",
+   -0.009
+  ],
+  "czysto": true
+ },
+ "rycerz_tarcza": {
+  "id": "rycerz_tarcza",
+  "nazwa": "Knight's Shield",
+  "klasa": "wojownik",
+  "zestaw": "rycerz",
+  "kraina": null,
+  "rzadkosc": "zestaw",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_tarcza.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_tarcza.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_tarcza_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_tarcza": 2604
+  },
+  "trojkaty": {
+   "czesc_stala": 2604,
+   "swiecace": 0,
+   "razem": 2604
+  },
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "miecz_zestawu": "rycerz_miecz",
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0975,
+    -0.209,
+    0.3236
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "obrot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.522,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 36,
+    "ziemia": 0.449,
+    "miecz": 2.268,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.404,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 16,
+    "ziemia": 0.377,
+    "miecz": 2.307,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.032,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "ziemia": 0.55,
+    "miecz": 2.085,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": 0.091,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "ziemia": 0.492,
+    "miecz": 2.095,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.487,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 4,
+    "ziemia": 0.492,
+    "miecz": 2.352,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "ziemia": 0.225,
+    "miecz": 2.078,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.438,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 6,
+    "ziemia": 0.492,
+    "miecz": 2.323,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": 0.031,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.431,
+    "miecz": 2.276,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.374,
+    "bryla": "Was L1 (Head)",
+    "klatka": 19,
+    "ziemia": 0.428,
+    "miecz": 2.198,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.465,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 7,
+    "ziemia": 0.484,
+    "miecz": 2.151,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.532,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 8,
+    "ziemia": 0.492,
+    "miecz": 1.765,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.114,
+    "bryla": "Kepka (Head)",
+    "klatka": 20,
+    "ziemia": 0.358,
+    "miecz": 2.319,
+    "czysto": true
+   },
+   "kamienna_skora": {
+    "odstep": 0.059,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.492,
+    "miecz": 2.21,
+    "czysto": true
+   },
+   "blok": {
+    "odstep": 0.54,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "ziemia": 0.459,
+    "miecz": 2.033,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.385,
+  "ziemia_min": 0.225,
+  "inne_klipy_najgorszy": [
+   "atak_mlot",
+   0.031
+  ],
+  "czysto": true
+ },
+ "rycerz_las_tarcza": {
+  "id": "rycerz_las_tarcza",
+  "nazwa": "Oak Shield",
+  "klasa": "wojownik",
+  "zestaw": "rycerz_las",
+  "kraina": "las",
+  "rzadkosc": "zestaw",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_las_tarcza.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_las_tarcza.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_las_tarcza_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_las_tarcza": 3608
+  },
+  "trojkaty": {
+   "czesc_stala": 3608,
+   "swiecace": 0,
+   "razem": 3608
+  },
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "miecz_zestawu": "rycerz_las_miecz",
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0975,
+    -0.209,
+    0.3236
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "obrot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.522,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 36,
+    "ziemia": 0.419,
+    "miecz": 2.314,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.397,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 16,
+    "ziemia": 0.311,
+    "miecz": 2.352,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.129,
+    "bryla": "Kepka (Head)",
+    "klatka": 17,
+    "ziemia": 0.485,
+    "miecz": 2.115,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.217,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "ziemia": 0.448,
+    "miecz": 2.12,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.496,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 4,
+    "ziemia": 0.448,
+    "miecz": 2.397,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "ziemia": 0.335,
+    "miecz": 2.123,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.438,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 6,
+    "ziemia": 0.448,
+    "miecz": 2.342,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": 0.105,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.448,
+    "miecz": 2.374,
+    "czysto": true
+   },
+   "atak_topor": {
+    "odstep": 0.432,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 4,
+    "ziemia": 0.448,
+    "miecz": 2.251,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.465,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 7,
+    "ziemia": 0.448,
+    "miecz": 2.155,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.532,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 8,
+    "ziemia": 0.448,
+    "miecz": 1.759,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.173,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "ziemia": 0.448,
+    "miecz": 2.375,
+    "czysto": true
+   },
+   "kamienna_skora": {
+    "odstep": 0.134,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.448,
+    "miecz": 2.334,
+    "czysto": true
+   },
+   "blok": {
+    "odstep": 0.537,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "ziemia": 0.422,
+    "miecz": 2.018,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.385,
+  "ziemia_min": 0.311,
+  "inne_klipy_najgorszy": [
+   "atak_mlot",
+   0.105
+  ],
+  "czysto": true
+ },
+ "rycerz_bagno_tarcza": {
+  "id": "rycerz_bagno_tarcza",
+  "nazwa": "Shell Shield",
+  "klasa": "wojownik",
+  "zestaw": "rycerz_bagno",
+  "kraina": "bagno",
+  "rzadkosc": "zestaw",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_bagno_tarcza.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_bagno_tarcza.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_bagno_tarcza_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_bagno_tarcza": 3976
+  },
+  "trojkaty": {
+   "czesc_stala": 3976,
+   "swiecace": 0,
+   "razem": 3976
+  },
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "miecz_zestawu": "rycerz_bagno_miecz",
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0975,
+    -0.209,
+    0.3236
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "obrot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.533,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 36,
+    "ziemia": 0.451,
+    "miecz": 2.318,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.399,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 16,
+    "ziemia": 0.298,
+    "miecz": 2.343,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.103,
+    "bryla": "Kepka (Head)",
+    "klatka": 16,
+    "ziemia": 0.48,
+    "miecz": 2.079,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.199,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "ziemia": 0.458,
+    "miecz": 2.08,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.492,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 4,
+    "ziemia": 0.458,
+    "miecz": 2.397,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.385,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "ziemia": 0.2,
+    "miecz": 2.039,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.448,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 6,
+    "ziemia": 0.458,
+    "miecz": 2.351,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": 0.023,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.399,
+    "miecz": 2.277,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.43,
+    "bryla": "Kepka (Head)",
+    "klatka": 13,
+    "ziemia": 0.404,
+    "miecz": 2.286,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.475,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 7,
+    "ziemia": 0.458,
+    "miecz": 2.128,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.546,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 8,
+    "ziemia": 0.457,
+    "miecz": 1.533,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.104,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "ziemia": 0.327,
+    "miecz": 2.271,
+    "czysto": true
+   },
+   "kamienna_skora": {
+    "odstep": 0.12,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.458,
+    "miecz": 2.326,
+    "czysto": true
+   },
+   "blok": {
+    "odstep": 0.537,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "ziemia": 0.443,
+    "miecz": 1.952,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.385,
+  "ziemia_min": 0.2,
+  "inne_klipy_najgorszy": [
+   "atak_mlot",
+   0.023
+  ],
+  "czysto": true
+ },
+ "rycerz_dzungla_tarcza": {
+  "id": "rycerz_dzungla_tarcza",
+  "nazwa": "Sun Shield",
+  "klasa": "wojownik",
+  "zestaw": "rycerz_dzungla",
+  "kraina": "dzungla",
+  "rzadkosc": "zestaw",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/rycerz_dzungla_tarcza.glb",
+  "ikona": "assets/processed/BronieStareZestawy/rycerz_dzungla_tarcza.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/rycerz_dzungla_tarcza_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "rycerz_dzungla_tarcza": 3616
+  },
+  "trojkaty": {
+   "czesc_stala": 3616,
+   "swiecace": 0,
+   "razem": 3616
+  },
+  "przesuniecie": [
+   0.0,
+   -0.15,
+   0.3
+  ],
+  "miecz_zestawu": "rycerz_dzungla_miecz",
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0975,
+    -0.209,
+    0.3236
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "obrot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "uwaga": "GLB: lico +Z, (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; w grze pos przesunięty o tarcze_gra.PRZESUNIECIE_DOM w układzie tarczy (pole kot)"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.524,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 36,
+    "ziemia": 0.453,
+    "miecz": 2.348,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.396,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 16,
+    "ziemia": 0.338,
+    "miecz": 2.38,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.097,
+    "bryla": "Kepka (Head)",
+    "klatka": 16,
+    "ziemia": 0.516,
+    "miecz": 2.128,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.208,
+    "bryla": "Kepka (Head)",
+    "klatka": 7,
+    "ziemia": 0.467,
+    "miecz": 2.118,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.492,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 4,
+    "ziemia": 0.467,
+    "miecz": 2.429,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.386,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "ziemia": 0.292,
+    "miecz": 2.152,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.438,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 6,
+    "ziemia": 0.397,
+    "miecz": 2.274,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": 0.041,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.402,
+    "miecz": 2.249,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.333,
+    "bryla": "Glowa (Head)",
+    "klatka": 13,
+    "ziemia": 0.339,
+    "miecz": 2.183,
+    "czysto": true
+   },
+   "atak_pchniecie": {
+    "odstep": 0.466,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 7,
+    "ziemia": 0.384,
+    "miecz": 2.139,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.52,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "ziemia": 0.467,
+    "miecz": 1.643,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.128,
+    "bryla": "Kepka (Head)",
+    "klatka": 18,
+    "ziemia": 0.323,
+    "miecz": 2.28,
+    "czysto": true
+   },
+   "kamienna_skora": {
+    "odstep": 0.107,
+    "bryla": "Kepka (Head)",
+    "klatka": 8,
+    "ziemia": 0.467,
+    "miecz": 2.336,
+    "czysto": true
+   },
+   "blok": {
+    "odstep": 0.537,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 9,
+    "ziemia": 0.448,
+    "miecz": 2.086,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_miecz",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.386,
+  "ziemia_min": 0.292,
+  "inne_klipy_najgorszy": [
+   "atak_mlot",
+   0.041
+  ],
+  "czysto": true
+ },
+ "zwiadowca_sztylet": {
+  "id": "zwiadowca_sztylet",
+  "nazwa": "Scout's Dagger",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca",
+  "kraina": null,
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "sztylet",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_sztylet.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_sztylet.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_sztylet_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_sztylet": 2252
+  },
+  "trojkaty": {
+   "czesc_stala": 2252,
+   "swiecace": 0,
+   "razem": 2252
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -41.64,
+    -71.12,
+    62.76
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -41.64,
+    -71.12,
+    62.76
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.271,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.721,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.295,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.689,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.163,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 0,
+    "ziemia": 0.895,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.146,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 8,
+    "ziemia": 0.721,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.239,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 4,
+    "ziemia": 0.714,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.109,
+    "bryla": "Glowa (Head)",
+    "klatka": 7,
+    "ziemia": 0.721,
+    "czysto": true
+   },
+   "atak_ciecie": {
+    "odstep": 0.234,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 7,
+    "ziemia": 0.588,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.109,
+  "ziemia_min": 0.689,
+  "inne_klipy_najgorszy": [
+   "unik",
+   0.146
+  ],
+  "czysto": true
+ },
+ "zwiadowca_las_sztylet": {
+  "id": "zwiadowca_las_sztylet",
+  "nazwa": "Hunting Knife",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca_las",
+  "kraina": "las",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "sztylet",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_sztylet.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_las_sztylet.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_sztylet_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_las_sztylet": 2876
+  },
+  "trojkaty": {
+   "czesc_stala": 2876,
+   "swiecace": 0,
+   "razem": 2876
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -44.78,
+    -85.02,
+    82.95
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -44.78,
+    -85.02,
+    82.95
+   ],
+   "pochylenie": [
+    5.0,
+    0.0,
+    0.0,
+    -45.0
+   ]
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.243,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.777,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.26,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.736,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.265,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 0,
+    "ziemia": 0.895,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.235,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 8,
+    "ziemia": 0.777,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.253,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 0,
+    "ziemia": 0.777,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.124,
+    "bryla": "Was P1 (Head)",
+    "klatka": 13,
+    "ziemia": 0.777,
+    "czysto": true
+   },
+   "atak_ciecie": {
+    "odstep": 0.253,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 0,
+    "ziemia": 0.777,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.124,
+  "ziemia_min": 0.736,
+  "inne_klipy_najgorszy": [
+   "unik",
+   0.235
+  ],
+  "czysto": true
+ },
+ "zwiadowca_bagno_sztylet": {
+  "id": "zwiadowca_bagno_sztylet",
+  "nazwa": "Drowned Fang",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca_bagno",
+  "kraina": "bagno",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "sztylet",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_sztylet.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_bagno_sztylet.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_sztylet_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_bagno_sztylet": 2524
+  },
+  "trojkaty": {
+   "czesc_stala": 2524,
+   "swiecace": 0,
+   "razem": 2524
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -60.0,
+    -90.0,
+    90.0
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -60.0,
+    -90.0,
+    90.0
+   ],
+   "pochylenie": [
+    0.0,
+    0.0,
+    0.0,
+    -30.0
+   ]
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.27,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.766,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.294,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 9,
+    "ziemia": 0.725,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.232,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 6,
+    "ziemia": 0.882,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.263,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 8,
+    "ziemia": 0.766,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.275,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "ziemia": 0.766,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.096,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 7,
+    "ziemia": 0.766,
+    "czysto": true
+   },
+   "atak_ciecie": {
+    "odstep": 0.218,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.766,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.096,
+  "ziemia_min": 0.725,
+  "inne_klipy_najgorszy": [
+   "atak_ciecie",
+   0.218
+  ],
+  "czysto": true
+ },
+ "zwiadowca_dzungla_sztylet": {
+  "id": "zwiadowca_dzungla_sztylet",
+  "nazwa": "Jade Sickle",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca_dzungla",
+  "kraina": "dzungla",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "sztylet",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_sztylet.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_dzungla_sztylet.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_sztylet_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_dzungla_sztylet": 2456
+  },
+  "trojkaty": {
+   "czesc_stala": 2456,
+   "swiecace": 0,
+   "razem": 2456
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -28.02,
+    -78.83,
+    67.2
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -28.02,
+    -78.83,
+    67.2
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    0.0,
+    -60.0
+   ]
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.257,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.755,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.283,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.722,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": 0.193,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 0,
+    "ziemia": 0.926,
+    "czysto": true
+   },
+   "unik": {
+    "odstep": 0.179,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 8,
+    "ziemia": 0.755,
+    "czysto": true
+   },
+   "trafienie": {
+    "odstep": 0.27,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 4,
+    "ziemia": 0.75,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.121,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 6,
+    "ziemia": 0.755,
+    "czysto": true
+   },
+   "atak_ciecie": {
+    "odstep": 0.266,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 7,
+    "ziemia": 0.62,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.121,
+  "ziemia_min": 0.722,
+  "inne_klipy_najgorszy": [
+   "unik",
+   0.179
+  ],
+  "czysto": true
+ },
+ "zwiadowca_luk": {
+  "id": "zwiadowca_luk",
+  "nazwa": "Bow with Quiver",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca",
+  "kraina": null,
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_luk.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_luk": 3292
+  },
+  "trojkaty": {
+   "czesc_stala": 3292,
+   "swiecace": 0,
+   "razem": 3292
+  },
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "rot": [
+    75.89,
+    -134.56,
+    134.56
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    75.89,
+    -134.56,
+    134.56
+   ],
+   "pochylenie": [
+    -100.0,
+    100.0,
+    -90.0,
+    180.0
+   ]
+  },
+  "cieciwa": {
+   "gora": [
+    0.0,
+    0.8325,
+    -0.3091
+   ],
+   "dol": [
+    0.0,
+    -0.786,
+    -0.3984
+   ],
+   "srodek": [
+    0.0,
+    0.0,
+    -0.355
+   ],
+   "promien": 0.014,
+   "kolor": "D8C8A8",
+   "swieci": false,
+   "zrodlo": "swiat/postacie/bronie_gladkie.py (cieciwa_osobno): część „cieciwa” opisu, poza siatką GLB",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_cieciwa.json",
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.8325,
+     -0.3091
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.786,
+     -0.3984
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     0.0,
+     -0.355
+    ]
+   }
+  },
+  "kolczan": {
+   "id": "zwiadowca_luk_kolczan",
+   "przedmiot": "zwiadowca_luk",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_kolczan.glb",
+   "kosc": "UpperTorso",
+   "zaczep": "BodyBackAttachment",
+   "pos": [
+    -0.38,
+    -0.3,
+    -0.38
+   ],
+   "rot": [
+    -40.0,
+    0.0,
+    65.0
+   ],
+   "skala_modelu": 0.7,
+   "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_kolczan.json",
+   "trojkaty": 3226
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.184,
+    "bryla": "Was L0 (Head)",
+    "klatka": 38,
+    "ziemia": 0.65,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.149,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 15,
+    "ziemia": 0.645,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.144,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 4,
+    "ziemia": 0.668,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.139,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 29,
+    "ziemia": 0.662,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": -0.129,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 19,
+    "ziemia": 0.794,
+    "czysto": false
+   },
+   "unik_luk": {
+    "odstep": -0.136,
+    "bryla": "Ogon srodek (TailTip)",
+    "klatka": 5,
+    "ziemia": 0.674,
+    "czysto": false
+   },
+   "trafienie_luk": {
+    "odstep": -0.138,
+    "bryla": "Ogon srodek (TailTip)",
+    "klatka": 5,
+    "ziemia": 0.595,
+    "czysto": false
+   }
+  },
+  "kontrola_kolczana": {
+   "idle_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.562,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.514,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.373,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.372,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.84,
+    "czysto": true
+   },
+   "unik_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.84,
+    "czysto": true
+   },
+   "trafienie_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.681,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_luk",
+   "chod_luk",
+   "atak_luk"
+  ],
+  "margines_min": 0.061,
+  "ziemia_min": 0.645,
+  "inne_klipy_najgorszy": [
+   "trafienie_luk",
+   -0.138
+  ],
+  "czysto": true
+ },
+ "zwiadowca_bagno_luk": {
+  "id": "zwiadowca_bagno_luk",
+  "nazwa": "Bone Bow with Quiver",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca_bagno",
+  "kraina": "bagno",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_bagno_luk.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_bagno_luk": 3792
+  },
+  "trojkaty": {
+   "czesc_stala": 3792,
+   "swiecace": 0,
+   "razem": 3792
+  },
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "rot": [
+    63.11,
+    -158.23,
+    112.21
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    63.11,
+    -158.23,
+    112.21
+   ],
+   "pochylenie": [
+    -100.0,
+    100.0,
+    -90.0,
+    195.0
+   ]
+  },
+  "cieciwa": {
+   "gora": [
+    0.0,
+    0.8064,
+    -0.2957
+   ],
+   "dol": [
+    0.0,
+    -0.7688,
+    -0.3948
+   ],
+   "srodek": [
+    0.0,
+    -0.0,
+    -0.3464
+   ],
+   "promien": 0.014,
+   "kolor": "D8CFB8",
+   "swieci": false,
+   "zrodlo": "swiat/postacie/bronie_gladkie.py (cieciwa_osobno): część „cieciwa” opisu, poza siatką GLB",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_cieciwa.json",
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.8064,
+     -0.2957
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.7688,
+     -0.3948
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     -0.0,
+     -0.3464
+    ]
+   }
+  },
+  "kolczan": {
+   "id": "zwiadowca_bagno_luk_kolczan",
+   "przedmiot": "zwiadowca_bagno_luk",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_kolczan.glb",
+   "kosc": "UpperTorso",
+   "zaczep": "BodyBackAttachment",
+   "pos": [
+    -0.38,
+    -0.3,
+    -0.38
+   ],
+   "rot": [
+    -40.0,
+    0.0,
+    65.0
+   ],
+   "skala_modelu": 0.7,
+   "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_kolczan.json",
+   "trojkaty": 3998
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.235,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.575,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.17,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 15,
+    "ziemia": 0.564,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.14,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 4,
+    "ziemia": 0.592,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.14,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 27,
+    "ziemia": 0.587,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": -0.125,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 21,
+    "ziemia": 0.771,
+    "czysto": false
+   },
+   "unik_luk": {
+    "odstep": -0.137,
+    "bryla": "Ogon srodek (TailTip)",
+    "klatka": 10,
+    "ziemia": 0.599,
+    "czysto": false
+   },
+   "trafienie_luk": {
+    "odstep": -0.139,
+    "bryla": "Ogon srodek (TailTip)",
+    "klatka": 5,
+    "ziemia": 0.574,
+    "czysto": false
+   }
+  },
+  "kontrola_kolczana": {
+   "idle_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.556,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.525,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.418,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.417,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.787,
+    "czysto": true
+   },
+   "unik_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.815,
+    "czysto": true
+   },
+   "trafienie_luk": {
+    "odstep": 0.067,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.651,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_luk",
+   "chod_luk",
+   "atak_luk"
+  ],
+  "margines_min": 0.067,
+  "ziemia_min": 0.564,
+  "inne_klipy_najgorszy": [
+   "trafienie_luk",
+   -0.139
+  ],
+  "czysto": true
+ },
+ "zwiadowca_dzungla_luk": {
+  "id": "zwiadowca_dzungla_luk",
+  "nazwa": "Sun Bow with Quiver",
+  "klasa": "zwiadowca",
+  "zestaw": "zwiadowca_dzungla",
+  "kraina": "dzungla",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "luk",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk.glb",
+  "ikona": "assets/processed/BronieStareZestawy/zwiadowca_dzungla_luk.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_plansza.jpg",
+  "efekty_json": null,
+  "siatki": {
+   "zwiadowca_dzungla_luk": 3600
+  },
+  "trojkaty": {
+   "czesc_stala": 3600,
+   "swiecace": 0,
+   "razem": 3600
+  },
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "rot": [
+    67.66,
+    -116.74,
+    153.26
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "luk",
+   "aktor": "kot_zwiadowca",
+   "zaczep": "LeftGripAttachment",
+   "lapa": "lewa",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "obrot": [
+    67.66,
+    -116.74,
+    153.26
+   ],
+   "pochylenie": [
+    -100.0,
+    100.0,
+    -80.0,
+    180.0
+   ]
+  },
+  "cieciwa": {
+   "gora": [
+    0.0,
+    0.7978,
+    -0.3147
+   ],
+   "dol": [
+    0.0,
+    -0.7533,
+    -0.3627
+   ],
+   "srodek": [
+    0.0,
+    -0.0,
+    -0.3394
+   ],
+   "promien": 0.014,
+   "kolor": "E8DCBC",
+   "swieci": false,
+   "zrodlo": "swiat/postacie/bronie_gladkie.py (cieciwa_osobno): część „cieciwa” opisu, poza siatką GLB",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_cieciwa.json",
+   "punkty": {
+    "Cieciwa_Gora": [
+     0.0,
+     0.7978,
+     -0.3147
+    ],
+    "Cieciwa_Dol": [
+     0.0,
+     -0.7533,
+     -0.3627
+    ],
+    "Cieciwa_Srodek": [
+     0.0,
+     -0.0,
+     -0.3394
+    ]
+   }
+  },
+  "kolczan": {
+   "id": "zwiadowca_dzungla_luk_kolczan",
+   "przedmiot": "zwiadowca_dzungla_luk",
+   "glb": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_kolczan.glb",
+   "kosc": "UpperTorso",
+   "zaczep": "BodyBackAttachment",
+   "pos": [
+    -0.38,
+    -0.3,
+    -0.38
+   ],
+   "rot": [
+    -40.0,
+    0.0,
+    65.0
+   ],
+   "skala_modelu": 0.7,
+   "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
+   "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_kolczan.json",
+   "trojkaty": 3818
+  },
+  "kontrola": {
+   "idle_luk": {
+    "odstep": 0.214,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 2,
+    "ziemia": 0.766,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.146,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 15,
+    "ziemia": 0.759,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.141,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 4,
+    "ziemia": 0.784,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.151,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 27,
+    "ziemia": 0.778,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": -0.129,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 4,
+    "ziemia": 0.898,
+    "czysto": false
+   },
+   "unik_luk": {
+    "odstep": -0.177,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 26,
+    "ziemia": 0.79,
+    "czysto": false
+   },
+   "trafienie_luk": {
+    "odstep": -0.218,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 2,
+    "ziemia": 0.697,
+    "czysto": false
+   }
+  },
+  "kontrola_kolczana": {
+   "idle_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.581,
+    "czysto": true
+   },
+   "chod_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.53,
+    "czysto": true
+   },
+   "strzal_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.362,
+    "czysto": true
+   },
+   "atak_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 1.366,
+    "czysto": true
+   },
+   "wiwat_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.846,
+    "czysto": true
+   },
+   "unik_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.785,
+    "czysto": true
+   },
+   "trafienie_luk": {
+    "odstep": 0.061,
+    "bryla": "Prega plecy 1 (UpperTorso)",
+    "od_luku": 0.696,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle_luk",
+   "chod_luk",
+   "atak_luk"
+  ],
+  "margines_min": 0.061,
+  "ziemia_min": 0.759,
+  "inne_klipy_najgorszy": [
+   "trafienie_luk",
+   -0.218
+  ],
+  "czysto": true
+ },
+ "kot_mag_kostur": {
+  "id": "kot_mag_kostur",
+  "nazwa": "Cat Mage Staff",
+  "klasa": "mag",
+  "zestaw": "kot_mag",
+  "kraina": null,
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/kot_mag_kostur.glb",
+  "ikona": "assets/processed/BronieStareZestawy/kot_mag_kostur.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/kot_mag_kostur_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/kot_mag_kostur_efekty.json",
+  "siatki": {
+   "kot_mag_kostur": 1796,
+   "Swiec_krysztal": 24
+  },
+  "trojkaty": {
+   "czesc_stala": 1796,
+   "swiecace": 24,
+   "razem": 1820
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -90.0,
+    5.0,
+    0.0
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "efekty": "puls",
+  "kolor_efektu": "A64CF0",
+  "kontrola": {
+   "idle": {
+    "odstep": 0.265,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.066,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.273,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 15,
+    "ziemia": 0.013,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.168,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 13,
+    "ziemia": 0.066,
+    "czysto": true
+   },
+   "kula_ognia": {
+    "odstep": 0.094,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 34,
+    "ziemia": 0.066,
+    "czysto": true
+   },
+   "lodowy_pocisk": {
+    "odstep": 0.247,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 24,
+    "ziemia": 0.066,
+    "czysto": true
+   },
+   "bariera": {
+    "odstep": 0.264,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 4,
+    "ziemia": 0.066,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.168,
+  "ziemia_min": 0.013,
+  "inne_klipy_najgorszy": [
+   "kula_ognia",
+   0.094
+  ],
+  "czysto": true
+ },
+ "kot_mag_bagno_kostur": {
+  "id": "kot_mag_bagno_kostur",
+  "nazwa": "Skull Staff",
+  "klasa": "mag",
+  "zestaw": "kot_mag_bagno",
+  "kraina": "bagno",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/kot_mag_bagno_kostur.glb",
+  "ikona": "assets/processed/BronieStareZestawy/kot_mag_bagno_kostur.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/kot_mag_bagno_kostur_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/kot_mag_bagno_kostur_efekty.json",
+  "siatki": {
+   "kot_mag_bagno_kostur": 3786,
+   "Swiec_oczy": 240
+  },
+  "trojkaty": {
+   "czesc_stala": 3786,
+   "swiecace": 240,
+   "razem": 4026
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -90.0,
+    5.0,
+    0.0
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "efekty": "puls",
+  "kolor_efektu": "FFE45A",
+  "kontrola": {
+   "idle": {
+    "odstep": 0.277,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 18,
+    "ziemia": 0.078,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.273,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "ziemia": 0.025,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.147,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 13,
+    "ziemia": 0.078,
+    "czysto": true
+   },
+   "kula_ognia": {
+    "odstep": 0.057,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 34,
+    "ziemia": 0.078,
+    "czysto": true
+   },
+   "lodowy_pocisk": {
+    "odstep": 0.204,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 24,
+    "ziemia": 0.078,
+    "czysto": true
+   },
+   "bariera": {
+    "odstep": 0.278,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 0,
+    "ziemia": 0.078,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.147,
+  "ziemia_min": 0.025,
+  "inne_klipy_najgorszy": [
+   "kula_ognia",
+   0.057
+  ],
+  "czysto": true
+ },
+ "kot_mag_dzungla_kostur": {
+  "id": "kot_mag_dzungla_kostur",
+  "nazwa": "Sun Scepter",
+  "klasa": "mag",
+  "zestaw": "kot_mag_dzungla",
+  "kraina": "dzungla",
+  "rzadkosc": "zestaw",
+  "slot": "Weapon",
+  "rodzaj": "berlo",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/kot_mag_dzungla_kostur.glb",
+  "ikona": "assets/processed/BronieStareZestawy/kot_mag_dzungla_kostur.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/kot_mag_dzungla_kostur_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/kot_mag_dzungla_kostur_efekty.json",
+  "siatki": {
+   "kot_mag_dzungla_kostur": 3780,
+   "Swiec_klejnot": 24
+  },
+  "trojkaty": {
+   "czesc_stala": 3780,
+   "swiecace": 24,
+   "razem": 3804
+  },
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    -90.0,
+    5.0,
+    0.0
+   ]
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "lapa": "prawa",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "efekty": "puls",
+  "kolor_efektu": "3FE08A",
+  "kontrola": {
+   "idle": {
+    "odstep": 0.073,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 16,
+    "ziemia": 0.071,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.081,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 14,
+    "ziemia": 0.018,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.074,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 25,
+    "ziemia": 0.071,
+    "czysto": true
+   },
+   "kula_ognia": {
+    "odstep": 0.073,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 52,
+    "ziemia": 0.071,
+    "czysto": true
+   },
+   "lodowy_pocisk": {
+    "odstep": 0.074,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 46,
+    "ziemia": 0.071,
+    "czysto": true
+   },
+   "bariera": {
+    "odstep": 0.074,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 0,
+    "ziemia": 0.071,
+    "czysto": true
+   }
+  },
+  "klipy_wymagane": [
+   "idle",
+   "chod",
+   "atak"
+  ],
+  "margines_min": 0.073,
+  "ziemia_min": 0.018,
+  "inne_klipy_najgorszy": [
+   "kula_ognia",
+   0.073
+  ],
+  "czysto": true
+ }
+}

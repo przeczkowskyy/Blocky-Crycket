@@ -1,0 +1,55 @@
+{
+ "id": "kot_mag_dzungla_kostur",
+ "nazwa": "Sun Scepter",
+ "set": "kot_mag_dzungla",
+ "klasa": "mag",
+ "rzadkosc": "zestaw",
+ "kolor_efektu": "3FE08A",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    1.012,
+    0.27
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "szmaragd na licu słońca"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.012,
+    0.27
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "szmaragd na licu słońca"
+  }
+ },
+ "czesci": {
+  "Swiec_klejnot": {
+   "neon": "3FE08A",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.25,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 0,
+  "wlasna_ruch_max": 0,
+  "inni": "bez cząsteczek",
+  "niska_jakosc": "same Swiec_"
+ }
+}

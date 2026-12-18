@@ -1,0 +1,55 @@
+{
+ "id": "kot_mag_bagno_kostur",
+ "nazwa": "Skull Staff",
+ "set": "kot_mag_bagno",
+ "klasa": "mag",
+ "rzadkosc": "zestaw",
+ "kolor_efektu": "FFE45A",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.962,
+    0.17
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "między oczodołami czaszki"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.962,
+    0.17
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "między oczodołami czaszki"
+  }
+ },
+ "czesci": {
+  "Swiec_oczy": {
+   "neon": "FFE45A",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.25,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 0,
+  "wlasna_ruch_max": 0,
+  "inni": "bez cząsteczek",
+  "niska_jakosc": "same Swiec_"
+ }
+}

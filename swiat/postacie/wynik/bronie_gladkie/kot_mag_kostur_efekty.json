@@ -1,0 +1,55 @@
+{
+ "id": "kot_mag_kostur",
+ "nazwa": "Cat Mage Staff",
+ "set": "kot_mag",
+ "klasa": "mag",
+ "rzadkosc": "zestaw",
+ "kolor_efektu": "A64CF0",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    1.192,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek kryształu w złotej łapie"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.192,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek kryształu w złotej łapie"
+  }
+ },
+ "czesci": {
+  "Swiec_krysztal": {
+   "neon": "A64CF0",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.25,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 0,
+  "wlasna_ruch_max": 0,
+  "inni": "bez cząsteczek",
+  "niska_jakosc": "same Swiec_"
+ }
+}

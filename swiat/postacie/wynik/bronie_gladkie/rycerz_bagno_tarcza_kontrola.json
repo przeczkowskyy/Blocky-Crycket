@@ -1,0 +1,150 @@
+{
+ "tarcza": {
+  "idle": {
+   "odstep": 0.533,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 36,
+   "miecz": 2.318,
+   "miecz_klatka": 30,
+   "ziemia": 0.451,
+   "klatka_ziemi": 24,
+   "czysto": true
+  },
+  "chod": {
+   "odstep": 0.399,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 16,
+   "miecz": 2.343,
+   "miecz_klatka": 18,
+   "ziemia": 0.298,
+   "klatka_ziemi": 17,
+   "czysto": true
+  },
+  "wiwat": {
+   "odstep": 0.103,
+   "bryla": "Kepka (Head)",
+   "klatka": 16,
+   "miecz": 2.079,
+   "miecz_klatka": 0,
+   "ziemia": 0.48,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "unik": {
+   "odstep": 0.199,
+   "bryla": "Kepka (Head)",
+   "klatka": 7,
+   "miecz": 2.08,
+   "miecz_klatka": 11,
+   "ziemia": 0.458,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "trafienie": {
+   "odstep": 0.492,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 4,
+   "miecz": 2.397,
+   "miecz_klatka": 16,
+   "ziemia": 0.458,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "idle_miecz": {
+   "odstep": 0.385,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 32,
+   "miecz": 2.039,
+   "miecz_klatka": 0,
+   "ziemia": 0.2,
+   "klatka_ziemi": 30,
+   "czysto": true
+  },
+  "atak": {
+   "odstep": 0.448,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 6,
+   "miecz": 2.351,
+   "miecz_klatka": 4,
+   "ziemia": 0.458,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "atak_mlot": {
+   "odstep": 0.023,
+   "bryla": "Kepka (Head)",
+   "klatka": 8,
+   "miecz": 2.277,
+   "miecz_klatka": 8,
+   "ziemia": 0.399,
+   "klatka_ziemi": 15,
+   "czysto": false
+  },
+  "atak_topor": {
+   "odstep": 0.43,
+   "bryla": "Kepka (Head)",
+   "klatka": 13,
+   "miecz": 2.286,
+   "miecz_klatka": 12,
+   "ziemia": 0.404,
+   "klatka_ziemi": 18,
+   "czysto": true
+  },
+  "atak_pchniecie": {
+   "odstep": 0.475,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 7,
+   "miecz": 2.128,
+   "miecz_klatka": 7,
+   "ziemia": 0.458,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "ciecie": {
+   "odstep": 0.546,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 8,
+   "miecz": 1.533,
+   "miecz_klatka": 18,
+   "ziemia": 0.457,
+   "klatka_ziemi": 22,
+   "czysto": true
+  },
+  "miazdzacy_cios": {
+   "odstep": 0.104,
+   "bryla": "Kepka (Head)",
+   "klatka": 18,
+   "miecz": 2.271,
+   "miecz_klatka": 16,
+   "ziemia": 0.327,
+   "klatka_ziemi": 30,
+   "czysto": true
+  },
+  "kamienna_skora": {
+   "odstep": 0.12,
+   "bryla": "Kepka (Head)",
+   "klatka": 8,
+   "miecz": 2.326,
+   "miecz_klatka": 23,
+   "ziemia": 0.458,
+   "klatka_ziemi": 0,
+   "czysto": true
+  },
+  "blok": {
+   "odstep": 0.537,
+   "bryla": "Ogon zawijas (TailTip)",
+   "klatka": 9,
+   "miecz": 1.952,
+   "miecz_klatka": 4,
+   "ziemia": 0.443,
+   "klatka_ziemi": 15,
+   "czysto": true
+  }
+ },
+ "miecz_zestawu": "rycerz_bagno_miecz",
+ "przesuniecie": [
+  0.0,
+  -0.15,
+  0.3
+ ]
+}

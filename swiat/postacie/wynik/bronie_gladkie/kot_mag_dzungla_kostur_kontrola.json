@@ -1,0 +1,50 @@
+{
+ "idle": {
+  "odstep": 0.073,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 16,
+  "ziemia": 0.071,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "chod": {
+  "odstep": 0.081,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 14,
+  "ziemia": 0.018,
+  "klatka_ziemi": 7,
+  "czysto": true
+ },
+ "atak": {
+  "odstep": 0.074,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 25,
+  "ziemia": 0.071,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "kula_ognia": {
+  "odstep": 0.073,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 52,
+  "ziemia": 0.071,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "lodowy_pocisk": {
+  "odstep": 0.074,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 46,
+  "ziemia": 0.071,
+  "klatka_ziemi": 0,
+  "czysto": true
+ },
+ "bariera": {
+  "odstep": 0.074,
+  "bryla": "Kepka mala (Head)",
+  "klatka": 0,
+  "ziemia": 0.071,
+  "klatka_ziemi": 0,
+  "czysto": true
+ }
+}
