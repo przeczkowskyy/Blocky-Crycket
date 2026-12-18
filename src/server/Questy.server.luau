@@ -19,7 +19,7 @@
 	Inne skrypty serwera mogą zgłaszać postęp tak samo: ServerStorage.QuestPostep:Fire(gracz, licznik, ile).
 
 	15.12.2026 (D-280, Karol: więcej questów do wydania; zmiana w pliku Pawła w porozumieniu, D-275) — nowe liczniki:
-	  walki_las / walki_bagno / walki_dzungla — wygrana w krainie (kontener serwera potworów → KRAINA_KONTENERA)
+	  walki_las / walki_bagno / walki_dzungla / walki_pustynia — wygrana w krainie (kontener serwera potworów → KRAINA_KONTENERA)
 	  straznicy — wygrana ze Strażnikiem (info.straznik z Sygnaly/WynikWalki)
 	  wykucia, zaklecia, ocena_<X> (udane ulepszenie do oceny X), sprzedaz — swiat/kuznia/zrodla/SerwerKuzni
 	  sakwy, sprzedaz — swiat/bizuteria/zrodla/SerwerBizuterii; pet_zalozony — src/server/OknoPetow.server.luau
@@ -58,9 +58,10 @@ local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez za
 -- (do DataStore zapisuje stan gracza po swojemu), więc częsty zapis nic nie kosztuje, a przy wyjściu ginie najwyżej tyle
 local ZAPIS_CO = 1
 local PAKIET = "questy"
-local KONTENERY_WALK = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory" }
+-- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): walki Pustyni liczą się do questów (kontener PustyniaPasGra)
+local KONTENERY_WALK = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "LasPotwory" }
 -- D-280: kraina kontenera walk (licznik walki_<kraina>)
-local KRAINA_KONTENERA: { [string]: string } = { LasPasGra = "las", LasPotwory = "las", BagnoPasGra = "bagno", DzunglaPasGra = "dzungla" }
+local KRAINA_KONTENERA: { [string]: string } = { LasPasGra = "las", LasPotwory = "las", BagnoPasGra = "bagno", DzunglaPasGra = "dzungla", PustyniaPasGra = "pustynia" }
 -- kolejność ocen jak swiat/kuznia (D.oceny.kolejnosc) — licznik „ocena>=X”
 local OCENY = { "F", "D", "C", "B", "A", "S", "SS", "SSS" }
 
@@ -108,6 +109,9 @@ local NAGRODY: { [string]: { any } } = {
 	o_jajka30 = { 20, "gems" },
 	o_straznik_dzungla = { 20, "gems" },
 	o_walki_dzungla = { 1500, "fish" },
+	-- Karol 18.12 (D-302): Pustynia — robocze, do przeliczenia przy optymalizacji (D-280)
+	o_straznik_pustynia = { 25, "gems" },
+	o_walki_pustynia = { 2000, "fish" },
 }
 
 -- definicje (nagroda i waluta z NAGRODY); kolejność = kolejność w oknie (osiągnięcia mniej więcej po drodze gry)
@@ -146,6 +150,9 @@ local OSIAGNIECIA: { any } = {
 	{ id = "o_jajka30", nazwa = "PET MASTER", opis = "Hatch eggs", licznik = "jajka", cel = 30 },
 	{ id = "o_straznik_dzungla", nazwa = "JUNGLE GUARDIAN", opis = "Defeat the Jungle Guardian", licznik = "atr:PokonalStraznikaDzungli", cel = 1 },
 	{ id = "o_walki_dzungla", nazwa = "JUNGLE HUNTER", opis = "Win fights in the Jungle", licznik = "walki_dzungla", cel = 50 },
+	-- Karol 18.12 (D-302): bez „DESERT EXPLORER” — Pustynia nie ma jeszcze przelotu pierwszego wejścia (WidzialPrzelotPustyni)
+	{ id = "o_straznik_pustynia", nazwa = "DESERT GUARDIAN", opis = "Defeat the Hourglass Guardian", licznik = "atr:PokonalStraznikaPustyni", cel = 1 },
+	{ id = "o_walki_pustynia", nazwa = "DESERT HUNTER", opis = "Win fights in the Desert", licznik = "walki_pustynia", cel = 50 },
 }
 local DEF: { [string]: Def } = {}
 local CZY_DZIENNY: { [string]: boolean } = {}

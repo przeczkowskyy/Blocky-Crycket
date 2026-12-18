@@ -13,7 +13,7 @@ Gracz wybiera klasę, potem serwer próby:
   Q04 udane ulepszenie do B (ServerStorage.QuestPostep "ocena_B", jak serwer kuźni) → SHARP EDGE, FINE STEEL gotowe,
       MASTERWORK nie, WHETSTONE 1/3
   Q05 odbiór pięciu nowych questów przez ReplicatedStorage.Questy "odbierz" (klient) — Rybki i Diamenty rosną o nagrodę
-  Q06 okno tablicy: DAILY (8 wierszy) i GOALS (24 wiersze) w przewijanej liście, kolejność CLAIM → w toku → DONE,
+  Q06 okno tablicy: DAILY (8 wierszy) i GOALS (26 wierszy; +2 Pustyni 18.12, D-302) w przewijanej liście, kolejność CLAIM → w toku → DONE,
       zrzuty góry i dołu listy
   Q07 konsola bez błędów questów i kuźni.
 Nazwy kont w zapisanych wynikach są maskowane.
@@ -273,7 +273,7 @@ def main():
             wg = okg.get("wiersze") or []
             przyciski = [x.get("b") for x in wg]
             kolejnosc = przyciski == sorted(przyciski, key=lambda b: {"CLAIM": 0, "DONE": 2}.get(b, 1))
-            punkt("Q06", bool(ok_d) and len(okd.get("wiersze") or []) == 8 and len(wg) == 24 and okg.get("plotno", 0) > okg.get("wys", 1e9)
+            punkt("Q06", bool(ok_d) and len(okd.get("wiersze") or []) == 8 and len(wg) == 26 and okg.get("plotno", 0) > okg.get("wys", 1e9)
                   and okk.get("przewiniete", 0) > 0 and kolejnosc,
                   "DAILY %d wierszy, GOALS %d wierszy; lista %s px, płótno %s px, przewinięcie na dół %s px; przyciski GOALS: %s" % (
                       len(okd.get("wiersze") or []), len(wg), okg.get("wys"), okg.get("plotno"), okk.get("przewiniete"), przyciski))
