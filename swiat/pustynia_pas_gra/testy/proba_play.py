@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Próba „Pustyni w grze” w Roblox Studio (tryb Play) — jedna zbiorcza sesja. Sama włącza i wyłącza Play, niczego nie
 zapisuje w miejscu i niczego nie publikuje. Skrót przebiegu Dżungli (swiat/dzungla_pas_gra/testy/proba_play.py),
-17.12.2026 (agent Karola, zadanie „Pustynia”), bez przelotu pierwszego wejścia (poza zakresem).
+17.12.2026 (agent Karola, zadanie „Pustynia”). Od 18.12.2026 (zadanie: braki Pustyni) z przelotem pierwszego wejścia (P11,
+swiat/cutscenka_biomu); do P10 wszystkie biomy są oznaczone jako „widziane”, żeby przelot nie przeszkadzał walkom.
 Od 18.12.2026 (Karol 18.12, zadanie: otwarcie Pustyni, D-302) bez „przełącznika”: mapa nazywa się PustyniaPas, więc Dżungla
 od startu Play zdejmuje „Desert coming soon”, a brama otwiera się po Strażniku Dżungli (stan gracza jak po wygranej).
 
@@ -29,6 +30,9 @@ Punkty:
   P09 Index: zakładka DESERT (ITEMS: kafle, zrzut) i wiersz jajka Pustyni w PETS (jajo, 5 petów z ikonami, zrzut)
   P10 Teleport z miasteczka: płytka DESERT otwarta (zrzut makiety), wybór DESERT → (punkty krainy: Start) → lądowanie
       w Oazie Przybycia (x 2374), bez cofnięcia przez bramę; zrzut punktów albo lądowania
+  P11 przelot pierwszego wejścia (Karol 18.12, zadanie: braki Pustyni): „zapomnij” Pustynię, wejście z Dżungli → CutscenkaBiomu
+      przejmuje biom (nie stary przelot pasa), fazy trwa → brak, lot ok. 8,2 s, ryk Strażnika Klepsydry, kamera wraca na Custom,
+      WidzialPrzelotPustyni (atrybut gracza), licznik cutscenek +1; quest DESERT EXPLORER gotowy (przed: nie); zrzuty 09–10
 """
 import io
 import json
@@ -50,8 +54,14 @@ KONT = "PustyniaPasGra"
 GATUNKI = {"sr1": "skarabeusz_kulacz", "sw1": "piaskowir", "ts1": "skorpion_cierniogon", "t1": "kamienny_sfinks",
            "straznik": "straznik_klepsydry"}
 AKTORZY = list(GATUNKI.values())
-NASZE = ("PustyniaPasGra", "Pustyni", "JajkoKorowe", "WyklucieCandy", "IkonyPetow", "OknoIndeksu", "Indeks")
+NASZE = ("PustyniaPasGra", "Pustyni", "CutscenkaBiomu", "JajkoKorowe", "WyklucieCandy", "IkonyPetow", "OknoIndeksu", "Indeks")
 CENA_JAJKA = 2700
+
+# 18.12.2026 (swiat/cutscenka_biomu): punkt P11 sprawdza przelot pierwszego wejścia przez wspólną pomoc prób biomów
+import importlib.util as _ilu  # noqa: E402
+_sp = _ilu.spec_from_file_location("cutscenka_pomoc_prob", os.path.join(REPO, "swiat", "cutscenka_biomu", "pomoc_prob.py"))
+PP = _ilu.module_from_spec(_sp)
+_sp.loader.exec_module(PP)
 
 KB = 'local k = workspace:FindFirstChild("PustyniaPasGra") local H = game:GetService("HttpService") '
 GR = 'local gracz = game:GetService("Players"):GetPlayers()[1] '
@@ -87,6 +97,12 @@ KOD = {
                   'local n = 0 for _, d in workspace:GetChildren() do if d.Name == "PustyniaPas" then n += 1 end end '
                   'return H:JSONEncode({ jest = f ~= nil, wygenerowane = f ~= nil and f:GetAttribute("Wygenerowane") == true, '
                   'proba = f ~= nil and f:GetAttribute("ProbaPustyni") ~= nil, ile = n, czesci = f ~= nil and #f:GetDescendants() or 0 })'),
+    "cutscenki_zapomnij": ('local c = workspace:FindFirstChild("CutscenkaBiomu") local g = game:GetService("Players"):GetPlayers()[1] '
+                           'return tostring(c ~= nil and c.Sygnaly.SterowanieCutscenki:Invoke("zapomnij", g.Name, "pustynia"))'),
+    "quest_pustynia": ('local w = game:GetService("ReplicatedStorage"):WaitForChild("Questy"):InvokeServer("stan") local r = {} '
+                       'for _, l in { w.dzienne or {}, w.osiagniecia or {} } do for _, q in l do if q.id == "o_pustynia" then '
+                       'r = { nazwa = q.nazwa, p = q.postep, c = q.cel, g = q.gotowe, o = q.odebrane, n = q.nagroda, w = q.waluta } end end end '
+                       'return H:JSONEncode({ ok = w.ok, q = r })'),
     "cutscenki_oznacz": ('local c = workspace:FindFirstChild("CutscenkaBiomu") local g = game:GetService("Players"):GetPlayers()[1] '
                          'return tostring(c ~= nil and c.Sygnaly.SterowanieCutscenki:Invoke("oznacz", g.Name))'),
     "kamera_brama": ('local cam = workspace.CurrentCamera local h = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart '
@@ -550,6 +566,55 @@ def main():
                       "pustynia" in (st_s.get("odblokowane") or []), o, wyb.get("zamkniete"), w, punkty, pk,
                       (p_po or [0, 0, 0])[0], (p_po or [0, 0, 0])[2], odl, cof0, cof1))
 
+        def p11():
+            """P11: przelot pierwszego wejścia w Pustyni i quest DESERT EXPLORER (Karol 18.12, zadanie: braki Pustyni)."""
+            # ================================================================ P11 przelot pierwszego wejścia
+            luau(KOD["kamera_zwykla"], "Client")
+            G11 = {"przelot": None, "zatrzymanie": None}
+            nowa = PP.dopasuj(luau, "pustynia", G11)            # False = Pustynia gra stary przelot pasa (brak wpisu cutscenki)
+            przestaw(2330, 3.2, -700)                             # Dżungla tuż przed Pustynią (prostokąt Pustyni od x 2356)
+            time.sleep(1.5)
+            luau(KOD["cutscenki_zapomnij"], "Server")
+            time.sleep(0.8)
+            a0 = gracz(["WidzialPrzelotPustyni"]).get("WidzialPrzelotPustyni")
+            q0 = js(KOD["quest_pustynia"], "Client").get("q") or {}      # po „zapomnij” atrybut jest false → quest nie jest gotowy
+            licz0 = PP.licznik(luau, "pustynia", 0)
+            przestaw(2380, 3.2, -700)                             # wejście do Oazy Przybycia
+            fazy, t_trwa, t0 = [], None, time.time()
+            plan = [(1.4, "09_przelot_wydmy"), (6.9, "10_przelot_straznik")]   # plansza „DESERT” + podpis przystanku; arena ze Strażnikiem
+            while time.time() - t0 < 40:
+                gs = PP.scal_gracza(luau, "pustynia", {})
+                if not fazy or fazy[-1][0] != gs.get("faza"):
+                    fazy.append((gs.get("faza"), round(time.time() - t0, 1)))
+                if gs.get("faza") == "trwa" and t_trwa is None:
+                    t_trwa = time.time()
+                if plan and PP.pora_na_zrzut(luau, "pustynia", plan, t_trwa, time.time()):
+                    zrzut(plan.pop(0)[1])
+                    continue
+                if gs.get("faza") == "brak" and len(fazy) > 1:
+                    break
+                time.sleep(0.3)
+            time.sleep(1.5)
+            gs = PP.scal_gracza(luau, "pustynia", {})
+            kp = PP.scal_klienta(luau, "pustynia", {})
+            ost = kp.get("ostatniPrzelot") or {}
+            a1 = gracz(["WidzialPrzelotPustyni"]).get("WidzialPrzelotPustyni")
+            licz1 = PP.licznik(luau, "pustynia", 0)
+            time.sleep(1.5)
+            q1 = js(KOD["quest_pustynia"], "Client").get("q") or {}
+            nazwy = [f[0] for f in fazy]
+            zapisz("P11", {"cutscenka_przejela": nowa, "fazy": fazy, "ostatni": ost, "kamera": kp.get("kamera"), "atrybut": [a0, a1],
+                           "pamiec": (gs.get("pamiec") or {}), "liczniki": [licz0, licz1], "quest": [q0, q1]})
+            punkt("P11", nowa and "trwa" in nazwy and nazwy[-1] == "brak" and ost.get("ok") is True and ost.get("ryk") is True
+                  and abs((ost.get("czas") or 0) - (G11["przelot"] + 0.5)) < 1.5 and kp.get("kamera") == "Custom"
+                  and a0 is not True and a1 is True and (gs.get("pamiec") or {}).get("widzialPrzelotPustyni") is True
+                  and licz1 == licz0 + 1,
+                  "przejęła cutscenka %s, fazy %s, lot %s s, ryk %s, napis %s, kamera %s, WidzialPrzelotPustyni %s→%s, "
+                  "licznik %s→%s" % (nowa, nazwy, ost.get("czas"), ost.get("ryk"), ost.get("napisStraznika"), kp.get("kamera"),
+                                     a0, a1, licz0, licz1))
+            punkt("P11_quest", bool(q1.get("g")) and not q0.get("g") and q1.get("nazwa") == "DESERT EXPLORER",
+                  "DESERT EXPLORER przed %s, po %s (nagroda %s %s)" % (q0, q1, q1.get("n"), q1.get("w")))
+
         def p08():
             # ================================================================ P08 konsola
             kons = call("get_console_output", {}, timeout=60)["text"]
@@ -584,7 +649,10 @@ def main():
             time.sleep(3)
             for n in ("LasPasGra", "BagnoPasGra"):
                 pas(n, "otworzBrame")
-            pas(KONT, "zapomnijPrzelot")      # przelot pierwszego wejścia — poza zakresem tej pracy
+            pas(KONT, "zapomnijPrzelot")      # stary przelot pasa nie przeszkadza (przejmuje go CutscenkaBiomu)
+            # 18.12 (zadanie: braki Pustyni): przelot pierwszego wejścia (CutscenkaBiomu) sprawdza dopiero P11 — wcześniej
+            # wszystkie biomy „widziane”, bo przelot trzyma kamerę i blokuje walki (także po scence bramy Dżungli: „zamów”)
+            PP.oznacz(luau, ["las", "bagno", "dzungla", "pustynia"])
             if tylko_jajko:                   # sama próba kupna jajka: bramy Dżungli nie otwieramy, scenka klucza nie startuje
                 for _ in range(20):
                     w = js(KOD["wybor_klasy"], "Client")
@@ -726,6 +794,7 @@ def main():
 
             p07_p09()
             p10()
+            p11()
             p08()
         finally:
             log("Stop:", call("start_stop_play", {"is_start": False})["text"][:60])

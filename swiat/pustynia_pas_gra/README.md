@@ -58,12 +58,19 @@ x 2374. Zrzuty: `klatki/06_brama_pustyni_otwarta.jpg`, `07_teleport_desert.jpg`,
 
 Dżungla dziś: zwykłe 64–84%, Pancernik Ruin 30 / 42 / 52%, Wąż Stu Lian 22 / 20 / 18% (D-111: 34 / 40 / 34%).
 
-## Braki (poza tą pracą; stan 18.12.2026 po otwarciu)
-- przelot kamery pierwszego wejścia (`swiat/cutscenka_biomu` — brak wpisu Pustyni w `DaneCutscenki`);
-- questy Karczmy: `src/server/Questy.server.luau` nie liczy walk Pustyni (`KONTENERY_WALK`, `KRAINA_KONTENERA` bez
-  `PustyniaPasGra`) ani nie ma questów Strażnika Klepsydry;
-- `swiat/poradnik` (lista kontenerów przelotu bez `PustyniaPasGra`), `swiat/bizuteria` (`kolejnoscKrain` bez Pustyni);
-- żetony kowala (`swiat/kowal_proba` `DaneKowala.lup.kontenery`, stara droga) bez `PustyniaPasGra`;
+## Braki (stan 18.12.2026 po otwarciu i po zadaniu „braki Pustyni”)
+Domknięte 18.12.2026 (agent Karola, zadanie „Pustynia — braki Pawła”, wszystko wdrożone do Studio):
+- **przelot kamery pierwszego wejścia** — Pustynia jest czwartym biomem `swiat/cutscenka_biomu` (trasa 354 st, 8,2 s, plansza DESERT,
+  podpisy Rolling Dunes / Whirl Flats / Cactus Canyon / Sphinx Ruins, zbliżenie na Hourglass Guardian z rykiem); zamawia go też scena
+  bramy Dżungli (`bramy_krain` ma `przelot: pustynia`). Próba `testy/proba_play.py` punkt **P11** (zrzuty `klatki/09_przelot_wydmy.jpg`,
+  `10_przelot_straznik.jpg`): fazy brak → uspokaja → pyta → trwa → brak, lot 8,2 s, ryk, kamera Custom, `WidzialPrzelotPustyni`;
+  do P10 wszystkie biomy są w próbie oznaczone „widziane”, żeby przelot nie blokował walk;
+- quest **DESERT EXPLORER** (`atr:WidzialPrzelotPustyni`, 700 rybek) w `src/server/Questy.server.luau`; walki i Strażnik Pustyni
+  liczą się do questów od 18.12 (DESERT GUARDIAN, DESERT HUNTER);
+- `swiat/poradnik` (Pustynia na liście kontenerów przelotu), `swiat/bizuteria` (czwarta kraina puli, wartości robocze) i żetony kowala
+  (`swiat/kowal_proba` `kontenery_walk` + `PustyniaPasGra`; kowal działa w grze i losuje łup przedmiotów z walk).
+Zostaje:
+- 11 nowych sztuk biżuterii Pustyni (arkusz `pustynia_bizuteria.jpg`, tylko ikony) i ikona/model sakwy Pustyni — lista w `swiat/bizuteria/README.md`;
 - zwykłe sety Pustyni (w toku, osobna praca); miniatura płytki DESERT w teleporcie (`miniatury.py`, dziś akcent);
 - brama do Gór „coming soon” — tak ma być (Gór nie ma).
 
