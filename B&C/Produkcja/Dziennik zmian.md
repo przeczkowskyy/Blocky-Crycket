@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 00:40 · Claude Code u Karola (sesja nocna: wybór klasy i rasy na telefonie)
+- Pierwszy ekran nowego gracza ma na telefonie osobny układ (jak okna od 18.12): obie karty — klasy z lewej, rasy z prawej — są większe (Galaxy A06: ok. 203 × 302 px zamiast 140 × 208, do 90% wysokości ekranu, karta klasy kończy się przed lewą strzałką koła) i stoją przy krawędziach, więc koty na kole zostają odkryte. Napisy stałym rozmiarem 12–13 px (zmniejszane do 12, gdy się nie mieszczą), nazwa statystyki w wyższym polu nad paskiem (paski bez zmian), kolumny ras szerzej (nazwy pod portretami się nie stykają), rząd premii rasy stałymi napisami, większa plakietka PREMIUM; Półbóg (bez premii) ma opis w dwóch liniach na całym kaflu, bez nagłówka RACE BONUS. Liczby statystyk i premii bez zmian (tylko układ).
+- Pomiar `tools/studio/ui_okna_telefon.py --tylko ClassSelect` (Galaxy A06 poziomo, 799 × 359), przed → po (napisy < 11 px / przyciski < 32 px): wybór klasy 7 → 0 / 0 (nazwy statystyk 6 px → 13 px, SHIELD & SWORD 8 → 13 px); wybór rasy 17 → 0 / 7 → 0 (przyciski ras 31 × 31 → 46 × 46 px, RACE BONUS i PREMIUM 5 → 12 px, nazwy ras → 13 px). Nowa opcja `--wybor`: pomiar każdej klasy (3) i każdej rasy (7) — Galaxy A06 10/10, iPhone 14 10/10, nic pod wycięciem ani poza ekranem. Zrzuty obejrzane.
+- Komputer bez zmian: pomiar na ekranie Studio przed i po daje identyczny odcisk geometrii (klasa i rasa).
+- Wdrożone w Studio skryptem przez MCP (z kontrolą „Studio == HEAD”); gry nie publikowano. Próby Play ze znacznikiem próby — zapisy graczy nietknięte.
+- Pliki (Pawła, na polecenie Karola, oznaczone „Karol 19.12 (zadanie: wybór klasy i rasy na telefonie)”): `src/client/ClassSelectClient.client.luau`; `tools/studio/ui_okna_telefon.py` (opcja `--wybor`); [[Zadania]].
+
 ## 2026-12-19 00:15 · Claude Code u Karola (sesja nocna: okienka nad oknami na telefonie)
 - Dokończony układ telefonu dla okienek otwieranych nad dużymi oknami (zaczął go inny agent przed restartem sesji; jego zmiany sprawdzone i poprawione). Wzór jak w oknach: na telefonie okienko wypełnia ekran (Galaxy A06: skala ok. 0,46–0,52 zamiast 0,31), poziomy układ, napisy stałym rozmiarem; komputer bez zmian.
 - Pomiar narzędziem `tools/studio/ui_okna_telefon.py --okienka` (Galaxy A06 poziomo, 799 × 359), przed → po (napisy < 11 px / przyciski < 32 px / ucięte):

@@ -42,6 +42,14 @@ local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Ou
 local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local LOADING_TIMEOUT = 25
 
+-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): osobny układ telefonu — sekcja „układ na telefon” niżej
+local TextService = game:GetService("TextService")
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any
+local T = OknoTelefon.nowy()
+local NAPIS_TEL, NAPIS_TEL_MIN = 13, 12 -- napisy na telefonie w px ekranu (≥ 11 px)
+local WYS_KARTY_TEL = 0.9 -- najwyższe karty na telefonie (część ekranu; w modelu 0,614)
+local KARTA_TEL = 1 -- ile razy karty są na telefonie większe niż w modelu (obrysy w kartach rosną razem z nimi)
+
 ------------------------------------------------------------ części Candy Sky (10.12.2026, makiety 13 i 14; GUI: tools/wybor_candy_gui.py)
 -- Paski, nagłówki i kafle są złożone z kawałków ImageRect L / M / R (src/gui/ClassSelect.model.json).
 local NAGLOWEK_KLASY = { Warrior = "WybNaglowekNiebieski", Scout = "WybNaglowekZielony", Mage = "WybNaglowekFioletowy" }
@@ -90,9 +98,12 @@ end
 -- obrysy napisów rosną z ekranem (projekt 1920 px)
 local function obrysy()
 	local k = gui.AbsoluteSize.X / 1920
+	local panelRas = gui:FindFirstChild("RacePanel")
 	for _, d in ipairs(gui:GetDescendants()) do
 		if d:IsA("UIStroke") then
-			d.Thickness = (d:GetAttribute("BaseThickness") or 1) * k
+			-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): w powiększonych kartach obrys rośnie z kartą
+			local w = if KARTA_TEL ~= 1 and (d:IsDescendantOf(card) or (panelRas and d:IsDescendantOf(panelRas))) then KARTA_TEL else 1
+			d.Thickness = (d:GetAttribute("BaseThickness") or 1) * k * w
 		end
 	end
 end
@@ -768,15 +779,24 @@ local function napisPremii(rodzic: Instance, nazwa: string, tekst: string, kolor
 	t.TextColor3 = kolor
 	t.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 	t.TextXAlignment = Enum.TextXAlignment.Left
-	local a = Instance.new("UIAspectRatioConstraint")
-	a.AspectRatio = proporcja
-	a.DominantAxis = Enum.DominantAxis.Height
-	a.Parent = t
+	if T.aktywny then
+		-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): stały rozmiar (TextScaled w polu 1,95 × wysokość ścinał
+		-- „+10%” do ok. 9 px), szerokość z napisu
+		t.TextScaled = false
+		t.TextSize = NAPIS_TEL
+		t.AutomaticSize = Enum.AutomaticSize.X
+		t.Size = UDim2.fromScale(0, 1)
+	else
+		local a = Instance.new("UIAspectRatioConstraint")
+		a.AspectRatio = proporcja
+		a.DominantAxis = Enum.DominantAxis.Height
+		a.Parent = t
+	end
 	local o = Instance.new("UIStroke")
 	o.Color = INK
 	o.LineJoinMode = Enum.LineJoinMode.Round
 	o:SetAttribute("BaseThickness", 2.2)
-	o.Thickness = 2.2 * gui.AbsoluteSize.X / 1920
+	o.Thickness = 2.2 * gui.AbsoluteSize.X / 1920 * KARTA_TEL
 	o.Parent = t
 	t.Parent = rodzic
 end
@@ -788,6 +808,15 @@ local function pokazPremie(r: any)
 		rzad:Destroy()
 	end
 	local b = r.bonus
+	if T.aktywny then
+		-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): rasa bez premii (Półbóg) — opis w dwóch liniach na całym
+		-- kaflu, bez nagłówka RACE BONUS (w jednej linii 12 px „PREMIUM RACE — COMING SOON” nie mieści się w kaflu)
+		T:ustaw(racePanel:FindFirstChild("BonusLabel"), { Visible = b ~= nil })
+		if not b then
+			T:ustaw(trait, { TextScaled = false, TextSize = NAPIS_TEL_MIN, TextWrapped = true,
+				Position = UDim2.fromScale(0.148, 0.24), Size = UDim2.fromScale(0.71, 0.088) })
+		end
+	end
 	if not b then
 		trait.Visible = true
 		trait.Text = r.trait
@@ -802,6 +831,12 @@ local function pokazPremie(r: any)
 	f.AnchorPoint = trait.AnchorPoint
 	f.Position = UDim2.fromScale(trait.Position.X.Scale - 6 * px, trait.Position.Y.Scale - 4 * py)
 	f.Size = UDim2.fromScale(330 * px, 33 * py)
+	if T.aktywny then
+		-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): rząd pod nagłówkiem RACE BONUS, ok. 15 px wysokości
+		f.AnchorPoint = Vector2.zero
+		f.Position = UDim2.fromScale(0.1345, 0.284)
+		f.Size = UDim2.fromScale(0.74, 0.048)
+	end
 	f.ZIndex = trait.ZIndex
 	local l = Instance.new("UIListLayout")
 	l.FillDirection = Enum.FillDirection.Horizontal
@@ -1066,6 +1101,160 @@ UIS.InputBegan:Connect(function(input, processed)
 		else
 			confirmRace()
 		end
+	end
+end)
+
+------------------------------------------------------------ układ na telefon
+-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie). Ekran jest w skali ekranu (nie w pikselach projektu jak okna
+-- Candy), więc na Galaxy A06 (pole 705 × 338 px) karty miały 140 × 208 px: nazwy statystyk 6 px, „RACE BONUS”
+-- i PREMIUM 5 px, przyciski ras 31 px. Na telefonie (OknoTelefon.telefon()) obie karty mają do 90% wysokości ekranu
+-- (A06 ok. 203 × 302 px) i stoją przy krawędziach — środek z kotami na kole zostaje odkryty; napisy mają stały rozmiar
+-- 12–13 px (≥ 11 px ekranu), zmniejszany do 12, gdy się nie mieści; nazwa statystyki w wyższym polu nad paskiem
+-- (paski bez zmian); kolumny ras szerzej (nazwy pod portretami się nie stykają), plakietka PREMIUM większa.
+-- Na komputerze wszystko wraca do wartości z modelu (T:przywroc).
+
+-- czcionka napisu do pomiaru szerokości (napisy ekranu: Fredoka One albo Luckiest Guy)
+local function czcionkaNapisu(t: any): Enum.Font
+	return if string.find(tostring(t.FontFace.Family), "Fredoka") then Enum.Font.FredokaOne else Enum.Font.LuckiestGuy
+end
+
+-- dopasowanie po prawdziwej szerokości pola: OknoTelefon liczy w pikselach projektu 1920 × 1080 (okna Candy), a ten
+-- ekran jest w skali ekranu; UIScale przodków jest odliczany (przyciski ras wjeżdżają od skali 0, karta pulsuje)
+function T:dopasuj(t: Instance?)
+	local c = t and self._napisy[t]
+	if not (c and t and self.aktywny) then
+		return
+	end
+	local l = t :: any
+	local s, p = 1, t :: Instance?
+	while p and p ~= gui do
+		local u = p:FindFirstChildOfClass("UIScale")
+		if u then
+			s *= u.Scale
+		end
+		p = p.Parent
+	end
+	if s < 0.05 or l.AbsoluteSize.X < 1 then
+		return
+	end
+	local w = l.AbsoluteSize.X / s * 0.95 - 1
+	local r = c.px
+	local f = czcionkaNapisu(l)
+	while r > c.min do
+		if TextService:GetTextSize(l.Text, r, f, Vector2.new(1e5, 1e5)).X <= w then
+			break
+		end
+		r -= 1
+	end
+	l.TextSize = r
+end
+
+local podpietyRozmiar: { [Instance]: boolean } = {}
+local function napisTel(t: Instance?, px: number, props: { [string]: any })
+	if not (t and t:IsA("TextLabel")) then
+		return
+	end
+	T:napis(t, px, NAPIS_TEL_MIN, props)
+	if not podpietyRozmiar[t] then
+		podpietyRozmiar[t] = true
+		t:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+			T:dopasuj(t)
+		end)
+	end
+end
+
+-- wysokość kart na telefonie (część ekranu): do 90%, ale karta klasy kończy się 8 px przed lewą strzałką koła
+-- (iPhone 14: przy 90% zachodziła na strzałkę)
+local wysModelu = card.Size.Y.Scale
+local function wysokoscKartTel(): number
+	local v = gui.AbsoluteSize
+	if v.X < 2 or v.Y < 2 then
+		v = cam.ViewportSize
+	end
+	local wys = WYS_KARTY_TEL
+	local strzalka = gui:FindFirstChild("ArrowLeft")
+	local proporcja = card:FindFirstChildOfClass("UIAspectRatioConstraint")
+	if strzalka and strzalka:IsA("GuiObject") and proporcja and v.X > 2 and v.Y > 2 then
+		local bokStrzalki = math.min(strzalka.Size.X.Scale * v.X, strzalka.Size.Y.Scale * v.Y)
+		local lewa = strzalka.Position.X.Scale * v.X - bokStrzalki / 2
+		wys = math.clamp((lewa - 10 - 8) / proporcja.AspectRatio / v.Y, wysModelu, WYS_KARTY_TEL)
+	end
+	return wys
+end
+local function rozmiarKartTel()
+	if not T.aktywny then
+		return
+	end
+	local wys = wysokoscKartTel()
+	KARTA_TEL = wys / wysModelu
+	-- UIAspectRatioConstraint kart trzyma proporcje, więc o rozmiarze decyduje wysokość
+	T:ustaw(card, { Size = UDim2.fromScale(1, wys) })
+	if racePanel then
+		T:ustaw(racePanel, { Size = UDim2.fromScale(1, wys) })
+	end
+end
+
+local function ukladTelefonu()
+	T:przywroc()
+	KARTA_TEL = 1
+	if OknoTelefon.telefon() then
+		T.aktywny = true
+		-- karty przy krawędziach, w połowie wysokości ekranu (rozmiar: rozmiarKartTel, także po zmianie ekranu)
+		T:ustaw(card, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0) })
+		rozmiarKartTel()
+		napisTel(card:FindFirstChild("Subtitle"), NAPIS_TEL, { Position = UDim2.fromScale(0.296, 0.152), Size = UDim2.fromScale(0.61, 0.05) })
+		for s = 1, 6 do
+			local l = card:FindFirstChild("Label" .. s)
+			if l and l:IsA("GuiObject") then
+				-- kafel ma 0,0995 karty: nazwa 0,046 od góry kafla, pasek (bez zmian) 0,0528 od góry kafla
+				napisTel(l, NAPIS_TEL, {
+					Position = UDim2.fromScale(l.Position.X.Scale, l.Position.Y.Scale - 0.008),
+					Size = UDim2.fromScale(l.Size.X.Scale, 0.046),
+				})
+			end
+		end
+		if racePanel then
+			T:ustaw(racePanel, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0) })
+			napisTel(racePanel:FindFirstChild("RaceSub"), NAPIS_TEL, { Position = UDim2.fromScale(0.0897, 0.152), Size = UDim2.fromScale(0.8206, 0.05) })
+			napisTel(racePanel:FindFirstChild("BonusLabel"), NAPIS_TEL_MIN, { Position = UDim2.fromScale(0.148, 0.238), Size = UDim2.fromScale(0.6726, 0.044) })
+			for _, r in ipairs(RaceData.Races) do
+				local b = racePanel:FindFirstChild("Race" .. r.id)
+				if b and b:IsA("GuiObject") then
+					-- kolumny 0,18 / 0,5 / 0,82 zamiast 0,20 / 0,5 / 0,79: odstęp ok. 65 px na nazwy 13 px pod portretami
+					local x = b.Position.X.Scale
+					T:ustaw(b, { Position = UDim2.fromScale(if x < 0.4 then 0.18 elseif x > 0.6 then 0.82 else 0.5, b.Position.Y.Scale) })
+					napisTel(b:FindFirstChild("NameLabel"), NAPIS_TEL, { Position = UDim2.fromScale(-0.2, 1.03), Size = UDim2.fromScale(1.4, 0.3) })
+					local plak = b:FindFirstChild("PremiumBadge")
+					if plak then
+						T:ustaw(plak, { Position = UDim2.fromScale(-0.25, 0.92), Size = UDim2.fromScale(1.5, 0.5) })
+						napisTel(plak:FindFirstChild("Text"), NAPIS_TEL_MIN, { Position = UDim2.fromScale(0.07, 0.19), Size = UDim2.fromScale(0.86, 0.62) })
+					end
+				end
+			end
+		end
+	end
+	if racePanel and mode == "race" then
+		-- pierścień na wybranym przycisku i rząd premii w układzie tego ekranu
+		local btn = racePanel:FindFirstChild("Race" .. RaceData.Races[raceIndex].id)
+		if btn and btn:IsA("GuiObject") then
+			racePanel.SelectedRing.Position = btn.Position
+		end
+		pokazPremie(RaceData.Races[raceIndex])
+	end
+	obrysy()
+end
+ukladTelefonu()
+-- zmiana ekranu w trakcie (np. symulator telefonu w Studio włączony albo wyłączony): cały układ tylko przy zmianie
+-- rodzaju ekranu, a przy innej wielkości ekranu sam rozmiar kart (pozycje kart animują wejście, więc zostają)
+cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+	if OknoTelefon.telefon() ~= (T.aktywny == true) and not finished then
+		ukladTelefonu()
+	end
+end)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+	if T.aktywny and not finished then
+		rozmiarKartTel()
+		obrysy()
 	end
 end)
 

@@ -4,7 +4,11 @@
 
     python -B tools/studio/ui_okna_telefon.py <folder wyników poza repo> [--urzadzenie samsung_galaxy_a06]
                                               [--studio <id>] [--tylko Equipment,Pets] [--bez-telefonu]
-                                              [--czekaj 1.6] [--pety] [--okienka]
+                                              [--czekaj 1.6] [--pety] [--okienka] [--wybor]
+
+--wybor (Karol 19.12, zadanie: wybór klasy i rasy na telefonie): na ekranie wyboru pomiar każdej klasy i każdej rasy
+(strzałka w prawo z klawiatury między pomiarami — premie ras mają różne długości, Półbóg ma opis zamiast premii); potem
+powrót na pierwszą klasę i rasę (Półboga, rasy premium, nie da się wybrać). Z --tylko ClassSelect tylko ten ekran.
 
 --okienka (Karol 18.12, zadanie: okienka nad oknami na telefonie): zamiast głównych okien — okienka nad nimi: bęben
 i karta wyniku wykucia, tabela „?”, menu ARMOR (kuźnia), ODDS, SPELLS, bęben i karta zaklęcia (enchanter), wynik
@@ -937,16 +941,37 @@ def main(argv):
             nr = 1
             # ekran wyboru klasy (pierwsze, co widzi nowy gracz)
             w = czekaj(lambda: (lambda v: v if v.get("ekran") or v.get("klasa") else None)(js(KOD["wybor_stan"], "Client")), 40, 0.5)
+            wybor = "--wybor" in argv  # Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): każda klasa i rasa
+
+            def klawisz(k):
+                call("user_keyboard_input", {"datamodel_type": "Client", "actions": [{"action": "keyPress", "key_code": k}]})
+
             if w and w.get("ekran") and (not tylko or "ClassSelect" in tylko):
                 time.sleep(1.5)
                 sprawdz("O%02d" % nr, "o%02d_ClassSelect_klasa" % nr, "wybór klasy", [{"g": "ClassSelect"}])
                 nr += 1
-                call("user_keyboard_input", {"datamodel_type": "Client", "actions": [{"action": "keyPress", "key_code": "Return"}]})
+                if wybor:  # 3 klasy: dwie kolejne, potem trzecia strzałka wraca na pierwszą
+                    for i in (2, 3):
+                        klawisz("Right")
+                        time.sleep(1.0)
+                        sprawdz("O%02d" % nr, "o%02d_ClassSelect_klasa%d" % (nr, i), "wybór klasy (%d.)" % i, [{"g": "ClassSelect"}])
+                        nr += 1
+                    klawisz("Right")
+                    time.sleep(0.8)
+                klawisz("Return")
                 time.sleep(1.8)
                 w = js(KOD["wybor_stan"], "Client")
                 if w.get("ekran"):
                     sprawdz("O%02d" % nr, "o%02d_ClassSelect_rasa" % nr, "wybór rasy", [{"g": "ClassSelect"}])
                     nr += 1
+                    if wybor:  # 7 ras: sześć kolejnych (ostatni Półbóg), siódma strzałka wraca na pierwszą
+                        for i in range(2, 8):
+                            klawisz("Right")
+                            time.sleep(1.0)
+                            sprawdz("O%02d" % nr, "o%02d_ClassSelect_rasa%d" % (nr, i), "wybór rasy (%d.)" % i, [{"g": "ClassSelect"}])
+                            nr += 1
+                        klawisz("Right")
+                        time.sleep(0.8)
             for _ in range(12):
                 w = js(KOD["wybor_stan"], "Client")
                 if w.get("klasa") and w.get("rasa") and not w.get("ekran") and w.get("kamera") == "Custom":
