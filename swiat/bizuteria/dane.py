@@ -21,7 +21,8 @@ ZRODLA = os.path.join(TU, "zrodla")
 PLIK = os.path.join(ZRODLA, "DaneBizuterii.luau")
 # mapa ikon dla okna u maga (klient): id sztuki / sakwy krainy -> rbxassetid z assets/manifest.json
 PLIK_IKON = os.path.join(REPO, "src", "shared", "IkonyBizuterii.luau")
-WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla"}
+# Karol 18.12 (zadanie: braki Pustyni): sakwa Pustyni dostaje na razie ikonę sakwy Dżungli — arkusz pustynia_bizuteria.jpg jeszcze nie powstał
+WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla", "pustynia": "BizWorekDzungla"}
 
 
 class BladDanych(Exception):

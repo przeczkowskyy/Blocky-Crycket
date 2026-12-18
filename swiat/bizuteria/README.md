@@ -13,6 +13,18 @@ sakwy = najwyższa cena odblokowanej krainy (robocze), darmowe sakwy od Strażni
 Spec i lista 33 sztuk: `B&C/Gra/Biżuteria — szkatułki, lista i łączenie duplikatów.md`. Model i animacja sakwy:
 `swiat/bizuteria_scenka/` (`sakwa_blender.py`, klucze ruchu `wynik/sakwa_anim.json`).
 
+## Pustynia w biżuterii (18.12.2026, Karol — zadanie „braki Pustyni”)
+Czwarta kraina puli (`krainy.kolejnosc`, `krainy.pustynia`): wartości **robocze** o krok wyżej niż Dżungla (baza 12, dodatkowa 8),
+waga 8 (1 / 2 / 4 / 8), cena sakwy 900 Rybek, odblokowanie `PokonalStraznikaDzungli` jak teleport DESERT; Strażnik Klepsydry
+(`straznik_klepsydry`, kontener `PustyniaPasGra`) daje darmową sakwę. Ikona sakwy Pustyni to na razie ikona sakwy Dżungli
+(`WOREK` w `dane.py`). Istniejące 33 sztuki działają na Pustyni bez zmian (sztuka dostaje wartość z krainy). Koszt ulepszania
+ocen i cennik sprzedaży miały już wpis Pustyni w `swiat/kuznia/ustawienia.json`. **Czego brakuje (nie zrobione):** 11 nowych sztuk
+biżuterii Pustyni z arkusza `assets/refs/przedmioty_pustynia/pustynia_bizuteria.jpg` (tylko ikony, bez modeli — D-250): ikony
+do `assets/manifest.json`, wpisy w `przedmioty` (id, EN/PL, typ, rzadkość, statystyki, premie legend i Unique), poprawione
+liczby w teście katalogu (dziś 33 = 3 × 11) i w spec. `B&C/Gra/Biżuteria — …`; własna ikona i model sakwy Pustyni
+(`Sakwy.pustynia`, `ReplicatedStorage/SakwyBizuterii`, `MODELE_SAKWY` i barwa poświaty `tonKrainy` w
+`src/client/StronaBizuterii.luau`).
+
 ## Pliki
 | Plik | Co to |
 |---|---|

@@ -64,7 +64,7 @@ class TestDanych(unittest.TestCase):
     def test_ceny(self):
         self.assertEqual(L.koszt(D, LAS, 1), 120)
         self.assertEqual(L.koszt(D, LAS, 10), 1080)
-        self.assertEqual(L.koszt(D, WSZYSTKIE, 2), 1100)
+        self.assertEqual(L.koszt(D, WSZYSTKIE, 2), 1800)  # Karol 18.12: najwyższa kraina = Pustynia (900); wcześniej Dżungla 550 → 1100
 
 
 class TestRegul(unittest.TestCase):
@@ -94,8 +94,8 @@ class TestRegul(unittest.TestCase):
         d, _w, _z = L.otworz(D, L.nowe(D), LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.5], 0)
         d, _w, _z = L.otworz(D, d, WSZYSTKIE, 1, [0.01, 0.01, 0.999, 0.0, 0.0, 0.999], 0)
         e = L.egzemplarzId(d, "BizN01")
-        self.assertEqual((e["kraina"], e["oceny"]["LUCK"], e["plus"]), ("dzungla", "SSS", 1))
-        self.assertEqual(L.wartosci(D, e)[0]["wartosc"], 18)  # 9 × 1 × 2
+        self.assertEqual((e["kraina"], e["oceny"]["LUCK"], e["plus"]), (KR[-1], "SSS", 1))  # Karol 18.12: najwyższa kraina puli = Pustynia
+        self.assertEqual(L.wartosci(D, e)[0]["wartosc"], D["krainy"][KR[-1]]["baza"] * 2)  # 12 × 1 × 2
 
     def test_mod(self):
         d, _w, _z = L.otworz(D, L.nowe(D), WSZYSTKIE, 1, [0.999, 0.99, 0.0, 0.0, 0.0, 0.999], 0)  # Unique talizman
@@ -144,7 +144,7 @@ class TestJednejSakwy(unittest.TestCase):
 
     def test_cena_najwyzszej_krainy(self):
         ceny = {k: D["krainy"][k]["cena"] for k in KR}
-        self.assertEqual([L.cenaSakwy(D, p) for p in (LAS, LAS_BAGNO, WSZYSTKIE)], [ceny["las"], ceny["bagno"], ceny["dzungla"]])
+        self.assertEqual([L.cenaSakwy(D, p) for p in (LAS, LAS_BAGNO, WSZYSTKIE)], [ceny["las"], ceny["bagno"], ceny[KR[-1]]])  # Karol 18.12: najwyższa kraina = Pustynia
         self.assertEqual(L.cenaSakwy(D, ["las", "dzungla"]), ceny["dzungla"])
         for p in (LAS, LAS_BAGNO, WSZYSTKIE):
             for ile in D["otwarcia"]["ile"]:
@@ -152,7 +152,7 @@ class TestJednejSakwy(unittest.TestCase):
         self.assertEqual(L.koszt(D, LAS_BAGNO, 10), 9 * 300)
 
     def test_pula_rosnie_z_krainami(self):
-        self.assertEqual([D["krainy"][k].get("waga", 1) for k in KR], [1, 2, 4])   # D-285 (pytanie 231 a)
+        self.assertEqual([D["krainy"][k].get("waga", 1) for k in KR], [1, 2, 4, 8])   # D-285 (pytanie 231 a); Karol 18.12: Pustynia 8 (robocze)
         r = random.Random(281)
         for p in (LAS, LAS_BAGNO, WSZYSTKIE):
             n = {k: 0 for k in KR}
@@ -185,7 +185,7 @@ class TestJednejSakwy(unittest.TestCase):
         self.assertEqual(L.egzemplarzId(d, "BizN01")["plus"], 4)
         d = L.otworz(D, d, LAS, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.0], 0)[0]
         _d, _w, zw = L.otworz(D, d, WSZYSTKIE, 1, [0.01, 0.01, 0.0, 0.0, 0.0, 0.0], 0)  # duplikat leśny w puli 3 krain
-        self.assertEqual(zw, D["krainy"]["dzungla"]["cena"] // 2)
+        self.assertEqual(zw, D["krainy"][KR[-1]]["cena"] // 2)  # Karol 18.12: pula całych krain kończy się na Pustyni
 
     def test_darmowa_jedna_i_stary_zapis(self):
         d = L.nowe(D)

@@ -40,5 +40,6 @@ return {
 		las = "rbxassetid://106731108569080",
 		bagno = "rbxassetid://123305554302522",
 		dzungla = "rbxassetid://75242151526059",
+		pustynia = "rbxassetid://75242151526059",
 	},
 }

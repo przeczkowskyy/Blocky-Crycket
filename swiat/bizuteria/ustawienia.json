@@ -14,10 +14,12 @@
   "sakwa": {"_komentarz": "D-281 (Paweł 15.12.2026): jedna sakwa zamiast sakiew krain; cena = cena najwyższej odblokowanej krainy (robocze)", "nazwa": "Jewel Pouch"},
   "krainy": {
     "_komentarz": "kraina = poziom wartości sztuki (baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa Epic+ przy ocenie F). D-281: jedna sakwa — pula to sztuki odblokowanych krain (atrybut gracza, to samo źródło co teleport: swiat/teleport_chmury/krainy.json → odblokowanie.atrybut_gracza; brak atrybutu = od początku); kraina sztuki losowana z wagą `waga` spośród odblokowanych (D-285, Karol 16.12.2026, pytanie 231 a: wagi 1 / 2 / 4 — najnowsza kraina wypada najczęściej; dawniej po równo); cena sakwy = najwyższa `cena` spośród odblokowanych; `cena` krainy egzemplarza liczy też sprzedaż (D-277) i zwrot po +5. `warunek` = podpowiedź dla gracza przy zamkniętej krainie",
-    "kolejnosc": ["las", "bagno", "dzungla"],
+    "kolejnosc": ["las", "bagno", "dzungla", "pustynia"],
     "las": {"nazwa": "Forest", "cena": 120, "baza": 3, "dodatkowa": 2, "waga": 1},
     "bagno": {"nazwa": "Swamp", "cena": 300, "baza": 6, "dodatkowa": 4, "waga": 2, "atrybut": "PokonalStraznikaLasu", "warunek": "Defeat the Forest Guardian"},
-    "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 4, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"}
+    "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 4, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"},
+    "_pustynia": "18.12.2026 (Karol, zadanie braki Pustyni; ROBOCZE do decyzji Pawła/Karola): wartości o krok wyżej niż Dżungla (baza +3, dodatkowa +2), waga 8 (1/2/4/8 — najnowsza kraina najczęściej), cena sakwy ok. +350 do Dżungli; odblokowanie jak teleport (PokonalStraznikaDzungli). Ikona sakwy Pustyni to na razie ikona Dżungli (brak arkusza pustynia_bizuteria.jpg).",
+    "pustynia": {"nazwa": "Desert", "cena": 900, "baza": 12, "dodatkowa": 8, "waga": 8, "atrybut": "PokonalStraznikaDzungli", "warunek": "Defeat the Jungle Guardian"}
   },
   "otwarcia": {
     "_komentarz": "ile sakiew naraz i ile kosztują (w sztukach ceny): x10 w cenie 9 i gwarantuje co najmniej jeden Epic",
@@ -85,9 +87,9 @@
   ],
   "straznicy": {
     "_komentarz": "wygrana ze Strażnikiem krainy = jedna darmowa sakwa (pytanie 216, D-271; D-281: ta sama jedna sakwa, gatunki → kraina tylko do napisu OstatniaDarmowa); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",
-    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
+    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "LasPotwory"],
     "sygnal": "WynikWalki",
-    "gatunki": {"straznik_lasu": "las", "straznik_topieli": "bagno", "waz_stu_lian": "dzungla"}
+    "gatunki": {"straznik_lasu": "las", "straznik_topieli": "bagno", "waz_stu_lian": "dzungla", "straznik_klepsydry": "pustynia"}
   },
   "teksty": {
     "za_malo_rybek": "Not enough Fish (missing %d).",
