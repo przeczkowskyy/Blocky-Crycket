@@ -14070,78 +14070,113 @@
     },
     "KuzniaSklSkorupka": {
       "created_at": "2026-12-17T22:56:07+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "88368414491900",
+          "replaced_at": "2026-12-18T08:01:39+00:00"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
-      "usage": "okna kuźni i EQ: składnik Pustyni Scarab Shell (Scarab Roller) (D-299)",
-      "raw": "swiat/pustynia_potwory/podglad/runda_3.jpg",
+      "usage": "okna kuzni i EQ: skladnik Pustyni Scarab Shell (D-299)",
+      "raw": "assets/raw/KuzniaSkladnikiPustyni",
       "processed": "assets/processed/Kuznia/KuzniaSklSkorupka.png",
-      "notes": "Karol 17.12 (zadanie: kuźnia Pustyni): wycinek potwora z planszy renderów 3D (runda 3, styl Pawła), tło usunięte GrabCut; render 3D, nie ilustracja jak pozostałe składniki — do podmiany na arkusz Higgsfield, jeśli zechcecie jeden styl; zmienić też, jeśli Karol wybierze inny styl potworów (pytanie 244). Wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json)",
-      "updated_at": "2026-12-17T22:56:07+00:00",
+      "notes": "Karol 18.12 (czat: 'prawidlowe ikony materialu ktory wypada z potworow, obecnie sa tylko miniaturki'): ilustracja jak pozostale 15 skladnikow zamiast wycinka potwora; Higgsfield nano_banana_2_1, 1 arkusz 3x2 (2 kredyty), tools/kuznia_assets.siatka; wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json) na stala zgode Karola z 29.11 na ikony do gry",
+      "updated_at": "2026-12-18T08:01:39+00:00",
       "approved_by_user": true,
       "approved_at": "2026-12-17T22:56:07+00:00",
       "approved_sha256": "855b4cdaf3b0b28f86a7eb9f48bb353956b4f847a7eebaf4c7de8ab68f4b936d",
-      "roblox_image": "88368414491900"
+      "roblox_image": "89041370678883",
+      "prompt": "assets/raw/KuzniaSkladnikiPustyni/prompt.txt (Glossy Ink, nano_banana_2_1 2k 3:2, refs KeyArt + 6 starych skladnikow)",
+      "roblox_decal": "125112143165275"
     },
     "KuzniaSklSol": {
       "created_at": "2026-12-17T22:56:07+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "131533668676693",
+          "replaced_at": "2026-12-18T08:01:39+00:00"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
-      "usage": "okna kuźni i EQ: składnik Pustyni Whirl Salt (Sandwhirl) (D-299)",
-      "raw": "swiat/pustynia_potwory/podglad/runda_3.jpg",
+      "usage": "okna kuzni i EQ: skladnik Pustyni Whirl Salt (D-299)",
+      "raw": "assets/raw/KuzniaSkladnikiPustyni",
       "processed": "assets/processed/Kuznia/KuzniaSklSol.png",
-      "notes": "Karol 17.12 (zadanie: kuźnia Pustyni): wycinek potwora z planszy renderów 3D (runda 3, styl Pawła), tło usunięte GrabCut; render 3D, nie ilustracja jak pozostałe składniki — do podmiany na arkusz Higgsfield, jeśli zechcecie jeden styl; zmienić też, jeśli Karol wybierze inny styl potworów (pytanie 244). Wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json)",
-      "updated_at": "2026-12-17T22:56:07+00:00",
+      "notes": "Karol 18.12 (czat: 'prawidlowe ikony materialu ktory wypada z potworow, obecnie sa tylko miniaturki'): ilustracja jak pozostale 15 skladnikow zamiast wycinka potwora; Higgsfield nano_banana_2_1, 1 arkusz 3x2 (2 kredyty), tools/kuznia_assets.siatka; wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json) na stala zgode Karola z 29.11 na ikony do gry",
+      "updated_at": "2026-12-18T08:01:39+00:00",
       "approved_by_user": true,
       "approved_at": "2026-12-17T22:56:07+00:00",
       "approved_sha256": "cfe7ca5329a9f445f132be77161df7917002a38b90ad13af815f1b06af918b5d",
-      "roblox_image": "131533668676693"
+      "roblox_image": "71453544859492",
+      "prompt": "assets/raw/KuzniaSkladnikiPustyni/prompt.txt (Glossy Ink, nano_banana_2_1 2k 3:2, refs KeyArt + 6 starych skladnikow)",
+      "roblox_decal": "128160809844990"
     },
     "KuzniaSklKolec": {
       "created_at": "2026-12-17T22:56:07+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "106759512605119",
+          "replaced_at": "2026-12-18T08:01:39+00:00"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
-      "usage": "okna kuźni i EQ: składnik Pustyni Cactus Stinger (Thorntail Scorpion) (D-299)",
-      "raw": "swiat/pustynia_potwory/podglad/runda_3.jpg",
+      "usage": "okna kuzni i EQ: skladnik Pustyni Cactus Stinger (D-299)",
+      "raw": "assets/raw/KuzniaSkladnikiPustyni",
       "processed": "assets/processed/Kuznia/KuzniaSklKolec.png",
-      "notes": "Karol 17.12 (zadanie: kuźnia Pustyni): wycinek potwora z planszy renderów 3D (runda 3, styl Pawła), tło usunięte GrabCut; render 3D, nie ilustracja jak pozostałe składniki — do podmiany na arkusz Higgsfield, jeśli zechcecie jeden styl; zmienić też, jeśli Karol wybierze inny styl potworów (pytanie 244). Wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json)",
-      "updated_at": "2026-12-17T22:56:07+00:00",
+      "notes": "Karol 18.12 (czat: 'prawidlowe ikony materialu ktory wypada z potworow, obecnie sa tylko miniaturki'): ilustracja jak pozostale 15 skladnikow zamiast wycinka potwora; Higgsfield nano_banana_2_1, 1 arkusz 3x2 (2 kredyty), tools/kuznia_assets.siatka; wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json) na stala zgode Karola z 29.11 na ikony do gry",
+      "updated_at": "2026-12-18T08:01:39+00:00",
       "approved_by_user": true,
       "approved_at": "2026-12-17T22:56:07+00:00",
       "approved_sha256": "d5b95e97f8f62d94be4a61917b8882587e17ec55559853ed8a8fb1b3f139f75a",
-      "roblox_image": "106759512605119"
+      "roblox_image": "112777171312082",
+      "prompt": "assets/raw/KuzniaSkladnikiPustyni/prompt.txt (Glossy Ink, nano_banana_2_1 2k 3:2, refs KeyArt + 6 starych skladnikow)",
+      "roblox_decal": "78476986142931"
     },
     "KuzniaSklWas": {
       "created_at": "2026-12-17T22:56:07+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "80219579076754",
+          "replaced_at": "2026-12-18T08:01:39+00:00"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
-      "usage": "okna kuźni i EQ: składnik Pustyni Sphinx Whisker (Sandstone Sphinx) (D-299)",
-      "raw": "swiat/pustynia_potwory/podglad/runda_3.jpg",
+      "usage": "okna kuzni i EQ: skladnik Pustyni Sphinx Whisker (D-299)",
+      "raw": "assets/raw/KuzniaSkladnikiPustyni",
       "processed": "assets/processed/Kuznia/KuzniaSklWas.png",
-      "notes": "Karol 17.12 (zadanie: kuźnia Pustyni): wycinek potwora z planszy renderów 3D (runda 3, styl Pawła), tło usunięte GrabCut; render 3D, nie ilustracja jak pozostałe składniki — do podmiany na arkusz Higgsfield, jeśli zechcecie jeden styl; zmienić też, jeśli Karol wybierze inny styl potworów (pytanie 244). Wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json)",
-      "updated_at": "2026-12-17T22:56:07+00:00",
+      "notes": "Karol 18.12 (czat: 'prawidlowe ikony materialu ktory wypada z potworow, obecnie sa tylko miniaturki'): ilustracja jak pozostale 15 skladnikow zamiast wycinka potwora; Higgsfield nano_banana_2_1, 1 arkusz 3x2 (2 kredyty), tools/kuznia_assets.siatka; wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json) na stala zgode Karola z 29.11 na ikony do gry",
+      "updated_at": "2026-12-18T08:01:39+00:00",
       "approved_by_user": true,
       "approved_at": "2026-12-17T22:56:07+00:00",
       "approved_sha256": "354285d8d66fd7f8807d4b1926e1e59ca3b6bc51c414a2eb1eb0dde1d37a81e4",
-      "roblox_image": "80219579076754"
+      "roblox_image": "119241697704138",
+      "prompt": "assets/raw/KuzniaSkladnikiPustyni/prompt.txt (Glossy Ink, nano_banana_2_1 2k 3:2, refs KeyArt + 6 starych skladnikow)",
+      "roblox_decal": "112408631473568"
     },
     "KuzniaSklPiasekKlepsydry": {
       "created_at": "2026-12-17T22:56:07+00:00",
-      "history": [],
+      "history": [
+        {
+          "roblox_image": "107276362465646",
+          "replaced_at": "2026-12-18T08:01:39+00:00"
+        }
+      ],
       "category": "icon",
       "status": "in_roblox",
-      "usage": "okna kuźni i EQ: składnik Pustyni Hourglass Sand (Hourglass Guardian) (D-299)",
-      "raw": "swiat/pustynia_potwory/podglad/runda_3.jpg",
+      "usage": "okna kuzni i EQ: skladnik Pustyni Hourglass Sand (D-299)",
+      "raw": "assets/raw/KuzniaSkladnikiPustyni",
       "processed": "assets/processed/Kuznia/KuzniaSklPiasekKlepsydry.png",
-      "notes": "Karol 17.12 (zadanie: kuźnia Pustyni): wycinek potwora z planszy renderów 3D (runda 3, styl Pawła), tło usunięte GrabCut; render 3D, nie ilustracja jak pozostałe składniki — do podmiany na arkusz Higgsfield, jeśli zechcecie jeden styl; zmienić też, jeśli Karol wybierze inny styl potworów (pytanie 244). Wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json)",
-      "updated_at": "2026-12-17T22:56:07+00:00",
+      "notes": "Karol 18.12 (czat: 'prawidlowe ikony materialu ktory wypada z potworow, obecnie sa tylko miniaturki'): ilustracja jak pozostale 15 skladnikow zamiast wycinka potwora; Higgsfield nano_banana_2_1, 1 arkusz 3x2 (2 kredyty), tools/kuznia_assets.siatka; wgrane tools/wgraj_obrazy.py (rejestr swiat/kuznia/ikony_skladnikow_pustyni.json) na stala zgode Karola z 29.11 na ikony do gry",
+      "updated_at": "2026-12-18T08:01:39+00:00",
       "approved_by_user": true,
       "approved_at": "2026-12-17T22:56:07+00:00",
       "approved_sha256": "47d040b506f4312431d0aadba9d80495d575cde7bddc2b4a0402f7300ad8f0b7",
-      "roblox_image": "107276362465646"
+      "roblox_image": "108214157040456",
+      "prompt": "assets/raw/KuzniaSkladnikiPustyni/prompt.txt (Glossy Ink, nano_banana_2_1 2k 3:2, refs KeyArt + 6 starych skladnikow)",
+      "roblox_decal": "84717091080220"
     },
     "BizN12": {
       "created_at": "2026-12-18T01:45:30+00:00",
@@ -14324,5 +14359,5 @@
       "updated_at": "2026-12-18T01:49:03+00:00"
     }
   },
-  "updated_at": "2026-12-18T01:49:03+00:00"
+  "updated_at": "2026-12-18T08:01:39+00:00"
 }

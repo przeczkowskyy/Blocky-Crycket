@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 10:00 · Claude Code u Karola (ikony składników Pustyni: ilustracje zamiast miniatur potworów)
+- Karol: „Musimy również zadbać o prawidłowe ikony materiału, który wypada z potworów. Obecnie są tylko miniaturki”. Pięć składników Pustyni miało za ikonę wycinki potworów z renderów 3D. Teraz mają ilustracje w stylu pozostałych 15 składników: Scarab Shell (pancerzyk skarabeusza), Whirl Salt (kryształy soli z wirem piasku), Cactus Stinger (kaktusowe żądło z kwiatem), Sphinx Whisker (złoty wąs z turkusowym koralikiem), Hourglass Sand (kupka złotego piasku z klepsydrą).
+- Jak: Higgsfield `nano_banana_2_1`, jeden arkusz 3×2 (2 kredyty), prompt Glossy Ink, referencje: key-art i 6 starych ikon składników; cięcie `tools/kuznia_assets.siatka`; szósty wariant (fiolka z piaskiem) odrzucony, bo wyglądał jak mikstura. Wgrane `tools/wgraj_obrazy.py` (stała zgoda Karola z 29.11 na ikony do gry), 5/5 zatwierdzone przez moderację.
+- W Studio: `Shared.SkillTreeIcons` (nowe numery) i `Shared.KuzniaDane` (komentarz). Okna EQ, kuźni i karta łupu biorą ikonę z tego modułu. Do graczy z następną publikacją.
+- Przy okazji: `tools/drzewko_heksy_build.py` gubił sześć ikon menu kuźni (`KuzMenu*`, dopisane ręcznie poza generatorem) — dodany przedrostek, wynik generatora = obecny moduł.
+- Pliki: `assets/processed/Kuznia/KuzniaSkl{Skorupka,Sol,Kolec,Was,PiasekKlepsydry}.png`, `assets/manifest.json`, `swiat/kuznia/ikony_skladnikow_pustyni.json`, `src/shared/SkillTreeIcons.luau`, `src/shared/KuzniaDane.luau`, `tools/drzewko_heksy_build.py`; [[Zadania]].
+
 ## 2026-12-18 09:30 · Claude Code u Karola (zwykłe Pustyni: osobne liczby Lv 31 i Lv 33; okno EQ bez skilli potwierdzone)
 - Karol rano: „leć z tymi poprawkami”. Zwykłe sety Pustyni z poziomu 31 (Rycerz Piaskownicy, Puszczacz Latawców, Plażowicz) dostały słabsze liczby: liczby legendy × 0,6 zamiast × 0,7 (Lv 33 bez zmian); ceny katalogowe też × 0,6. Zmienione 19 przedmiotów (15 części zbroi, 3 bronie, tarcza Sito). Liczby robocze do balansu.
 - Wdrożone w Studio: kuźnia (`zbuduj.py --skrypty`, skrót danych 7db59c5c6c1e) i `Shared.IndeksPrzedmioty`; sprawdzone odczytem w Studio (łopata Lv 31 DMG 39 / STR 5, maczuga Lv 33 DMG 46 / STR 6, tarcza Sito CON 7). Testy kuźni 23/23. Do graczy z następną publikacją.

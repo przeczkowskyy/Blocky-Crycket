@@ -13,7 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAN = json.loads((ROOT / "assets/manifest.json").read_text(encoding="utf-8"))["assets"]
-PRZEDROSTKI = ("Node", "SkillTree", "Hex", "Sklep", "ShopIcon", "Kuznia", "Enchanter", "LosPlyta", "LosRamka", "Menu")
+# Karol 18.12 (zadanie: ikony składników Pustyni): + "KuzMenu" — ikony menu kuźni są w manifeście, a generator je gubił
+PRZEDROSTKI = ("Node", "SkillTree", "Hex", "Sklep", "ShopIcon", "Kuznia", "KuzMenu", "Enchanter", "LosPlyta", "LosRamka", "Menu")
 DODATKI = {"Gem", "EqClose", "HudWideSkills"}
 
 

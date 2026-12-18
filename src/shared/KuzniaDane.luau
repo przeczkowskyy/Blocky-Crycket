@@ -71,8 +71,8 @@ Dane.Skladniki = {
 	{ id = "lupina_kokosa", nazwa = "Coconut Shell", kraina = "dzungla", ranga = "zwykly", ikona = "KuzniaSklLupina" },
 	{ id = "plyta_pancernika", nazwa = "Armadillo Plate", kraina = "dzungla", ranga = "rzadki", ikona = "KuzniaSklPlyta" },
 	{ id = "luska_weza", nazwa = "Serpent Scale", kraina = "dzungla", ranga = "straznik", ikona = "KuzniaSklLuskaWeza" },
-	-- Karol 17.12 (zadanie: kuźnia Pustyni): składniki Pustyni (swiat/kuznia/ustawienia.json, nazwa_en); ikony to wycinki
-	-- potworów z renderów 3D (assets/manifest.json), nie ilustracje jak wyżej
+	-- Karol 17.12 (zadanie: kuźnia Pustyni): składniki Pustyni (swiat/kuznia/ustawienia.json, nazwa_en); Karol 18.12
+	-- (zadanie: ikony składników Pustyni): ilustracje jak wyżej zamiast wycinków potworów (assets/manifest.json)
 	{ id = "skorupka_skarabeusza", nazwa = "Scarab Shell", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklSkorupka" },
 	{ id = "sol_wiru", nazwa = "Whirl Salt", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklSol" },
 	{ id = "kolec_kwiatogona", nazwa = "Cactus Stinger", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklKolec" },
