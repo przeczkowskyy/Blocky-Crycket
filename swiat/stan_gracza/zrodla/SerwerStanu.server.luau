@@ -1590,6 +1590,52 @@ zapiszWkrotce = function(gracz: any)
 	task.delay(D.zapis.pilny_s, strzal)
 end
 
+-- Karol 18.12.2026 (zadanie: sklep Robux — prawdziwe zakupy; agent Karola): Sygnaly/ZapiszTeraz — zapis profilu
+-- z odpowiedzią. src/server/SklepRobux potwierdza Robloxowi paragon (PurchaseGranted) dopiero po udanym zapisie, który
+-- objął Diamenty i PurchaseId. Invoke(gracz) czeka na odstęp zapisów klucza (D.zapis.odstep_klucza_s), zapisuje dane
+-- z tej chwili i oddaje { ok = true } albo { ok = false, powod = "bez_zapisu" | "wyjscie" | "czas" | "blad" |
+-- "zly_gracz" }.
+do
+	local f = sygnaly:WaitForChild("ZapiszTeraz") -- buduje go zbuduj.py, jak pozostałe sygnały
+	f.OnInvoke = function(gracz: any)
+		if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") then
+			return { ok = false, powod = "zly_gracz" }
+		end
+		local t0 = os.clock()
+		while true do
+			local z = zapisy[gracz]
+			if not zapis or not z or z.stan ~= "aktywny" then
+				return { ok = false, powod = "bez_zapisu" }
+			end
+			if z.wyszedl or z.zwalnia or z.reset then
+				return { ok = false, powod = "wyjscie" }
+			end
+			local czekaj = D.zapis.odstep_klucza_s - (os.clock() - (z.ostatni or 0))
+			if czekaj <= 0 then
+				break
+			end
+			if os.clock() - t0 > 30 then
+				return { ok = false, powod = "czas" }
+			end
+			task.wait(math.min(czekaj, 1))
+		end
+		local gotowe, wynik = false, false
+		zapiszGracza(gracz, false, function(ok: boolean)
+			wynik = ok == true
+			gotowe = true
+		end)
+		local t1 = os.clock()
+		while not gotowe and os.clock() - t1 < 45 do
+			task.wait(0.1)
+		end
+		if not gotowe then
+			return { ok = false, powod = "czas" }
+		end
+		dolicz("LicznikZapisowTeraz")
+		return if wynik then { ok = true } else { ok = false, powod = "blad" }
+	end
+end
+
 local function rodzajOdmowy(stan: string, powod: string?): string?
 	if stan == "zajety" or stan == "blad" then
 		return stan

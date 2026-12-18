@@ -110,6 +110,29 @@ do
 			local px, pz = plyta.pozycja[1], plyta.pozycja[3]
 			local rx, rz = plyta.rozmiar[1] / 2 + z, plyta.rozmiar[3] / 2 + z
 			obszarLasu = { x1 = px - rx, x2 = px + rx, z1 = pz - rz, z2 = pz + rz }
+		elseif type(dane.strefy) == "table" then
+			-- 18.12.2026 (agent Karola, zadanie: auto-walka): biom bez płyty w danych (Pustynia: plyta = false, bo mapa ma
+			-- kilka części „Płyta”) dawał obszarLasu = nil, a wtedy wLesie() = true wszędzie — przycisk AUTO w mieście
+			-- i ten klient kończył serię w innej krainie („brak celu” po 12 s). Prostokąt ze stref potworów + zapas.
+			local x1, x2, z1, z2 = math.huge, -math.huge, math.huge, -math.huge
+			for _, st in dane.strefy do
+				local pole = type(st) == "table" and st.pole
+				local sr = type(st) == "table" and st.srodek
+				if type(pole) == "table" and type(pole.x1) == "number" and type(pole.x2) == "number"
+					and type(pole.z1) == "number" and type(pole.z2) == "number" then
+					x1, x2 = math.min(x1, pole.x1), math.max(x2, pole.x2)
+					z1, z2 = math.min(z1, pole.z1), math.max(z2, pole.z2)
+				end
+				if type(sr) == "table" and type(sr[1]) == "number" and type(sr[3]) == "number" then
+					local r = if type(st.r) == "number" then st.r else 0
+					x1, x2 = math.min(x1, sr[1] - r), math.max(x2, sr[1] + r)
+					z1, z2 = math.min(z1, sr[3] - r), math.max(z2, sr[3] + r)
+				end
+			end
+			if x1 <= x2 and z1 <= z2 then
+				local z = Stale.PANEL_ZAPAS or 0
+				obszarLasu = { x1 = x1 - z, x2 = x2 + z, z1 = z1 - z, z2 = z2 + z }
+			end
 		end
 	else
 		warn(P .. "brak modułu DanePotworow albo pola gatunki — klient używa wymiarów zapasowych (" .. tostring(dane) .. ")")

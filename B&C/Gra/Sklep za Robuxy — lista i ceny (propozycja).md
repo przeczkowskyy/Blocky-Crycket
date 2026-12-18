@@ -7,7 +7,7 @@ gra: bc
 # Sklep za Robuxy — lista i ceny (propozycja)
 
 > [!info] Co to jest
-> Propozycja listy i cen do okna sklepu ([[Okno sklepu Robux (propozycja)]], wygląd przyjęty w D-260). Dziś w grze są atrapy z makiety. **Nic tu nie jest decyzją** — Karol i Paweł wybierają wariant (pytanie 236 w [[Pytania otwarte]]). Przed wyborem nic nie wgrywamy do Roblox (D-288).
+> Propozycja listy i cen do okna sklepu ([[Okno sklepu Robux (propozycja)]], wygląd przyjęty w D-260). **Nic tu nie jest decyzją** — Karol i Paweł wybierają wariant (pytanie 236 w [[Pytania otwarte]]). D-288 mówiło „nic nie wgrywamy do Roblox przed wyborem”; 18.12 Karol polecił, żeby w sklepie dało się już naprawdę kupić, więc od tego dnia w Roblox są karnety i paczki z cenami roboczymi — sekcja „W grze od 18.12”.
 
 ## W skrócie
 - **Polecam wariant środkowy:**
@@ -18,6 +18,23 @@ gra: bc
   - jajko w MEGA PACK: jajka są tylko za Rybki (D-086).
 - **Rybek nie sprzedajemy za Robuxy.** Dzięki temu jajka, kuźnia, koło ocen i sakwa nie są „płatnymi przedmiotami losowymi” w rozumieniu zasad Roblox. Szanse i tak pokazujemy (D-052, D-283).
 - **Sufit:** gracz z całym sklepem przechodzi grę ok. 2,5 raza szybciej. Strażników nie przeskakuje i nie ma niczego, czego nie zdobyłby darmowy gracz.
+
+## W grze od 18.12 (agent Karola, robocze)
+Karol 18.12 wieczór: „Zaprojektuj i optymalizuj sklep roblox, tak aby faktycznie już można było w nim kupić fizycznie”. W oknie zostało tylko to, co po zakupie naprawdę działa; wariant z pytania 236 nadal czeka na wybór, ceny zmienia się w Creator Hub bez kodu.
+
+| Pozycja | Rodzaj | Numer w Roblox | Cena | Co daje |
+|---|---|---|---|---|
+| AUTO PASS | Game Pass | 2130740975 | 249 R$ | AUTO w krainach: kot sam podchodzi do najbliższego potwora, walczy i idzie dalej (D-287, D-291) |
+| SKIP PASS | Game Pass | 2128976976 | 299 R$ | SKIP w walkach krain: wynik od razu, bez oglądania walki (D-291) |
+| Handful of Diamonds | Developer Product | 3747707587 | 49 R$ | 150 Diamentów |
+| Bag of Diamonds | Developer Product | 3747707591 | 199 R$ | 700 Diamentów |
+| Chest of Diamonds | Developer Product | 3747707592 | 799 R$ | 3 000 Diamentów |
+
+- **Wypadły atrapy bez działania w grze:** STARTER, MEGA, VIP, 2X GOLD, 2X LUCK (kłóci się z D-283), PET STORAGE. Rybek dalej nie sprzedajemy (jajka, kuźnia i koło za Rybki byłyby wtedy płatnymi losowaniami).
+- **SKIP PASS droższy od AUTO PASS:** pomijanie skraca grę mocniej niż auto-walka, która gra walki w normalnym tempie.
+- **Diamenty a zasady Roblox:** drzewko ma węzeł LUCKY FIND (lepsze łupy), więc gracz z kraju z ograniczeniem płatnych losowań (`PolicyService`) dostaje zamiast okna zakupu odmowę; karnety są dla wszystkich.
+- **Ikony** w oknie zakupu Roblox są na razie domyślne — wgrywa się je w Creator Hub (pliki `ShopIconGemsS/M/L`, `HexAutoFight`, `HexSkipFight` w `assets/processed`).
+- **Technika:** `src/shared/SklepRobuxDane.luau` (oferta), `src/server/SklepRobux.server.luau` (jedyny `ProcessReceipt` w grze, numer zakupu w profilu gracza przed przyznaniem, zapis od razu), `src/server/Przepustki.server.luau` (karnety przy wejściu i po zakupie), `swiat/stan_gracza` (`Sygnaly/ZapiszTeraz`). Opis w [[Okno sklepu Robux (propozycja)]].
 
 ## Na czym opieram ceny
 - **Tempo:** cel to ok. 6 h na trzy krainy (D-280). Testerzy przeszli je jednak w ok. 1,5 h (pytanie 232), więc gra jest dziś krótsza od celu. Każdy przyspieszacz skraca ją jeszcze bardziej — to główne ryzyko, niżej.

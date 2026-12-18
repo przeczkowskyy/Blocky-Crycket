@@ -6,8 +6,11 @@
 
 	- Okno buduje ten skrypt z części wygenerowanych według makiety (Shared.CandyKit.Okna, rama: CandyRama);
 	  ScreenGui „SklepRobux” z src/gui/SklepRobux.model.json jest pustą powłoką.
-	- Oferta: Shared.SklepRobuxDane — ATRAPY (produkt = 0): guzik ceny tylko zmienia napis handlarza. Prawdziwy
-	  zakup dojdzie razem z serwerem (ProcessReceipt); ten skrypt sam niczego nie sprzedaje.
+	- Oferta: Shared.SklepRobuxDane — prawdziwe Game Passy i Developer Products (Karol 18.12.2026: „tak aby faktycznie
+	  już można było w nim kupić”). Guzik ceny prosi serwer o zakup podając tylko `id` pozycji
+	  (ReplicatedStorage/SklepRobuxZdalna, src/server/SklepRobux) — okno zakupu Roblox otwiera serwer, Diamenty i karnety
+	  przyznaje tylko serwer; handlarz odpowiada napisem (dziękuje po zakupie: SklepRobuxZdarzenie „przyznano”).
+	  Cena na guziku z Roblox (GetProductInfoAsync — ceny regionalne), zapas: `cena` z danych. Kupiony karnet: „OWNED”.
 	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Shop”.
 ]]
 local Players = game:GetService("Players")
@@ -78,14 +81,99 @@ local function powiedz(s: string)
 	end)
 end
 
+-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): odpowiedzi handlarza na prośbę o zakup i po zakupie
+local ODMOWY = {
+	masz_juz = "YOU ALREADY HAVE IT!",
+	region = "SORRY... DIAMONDS ARE NOT SOLD IN YOUR REGION",
+	profil = "WAIT A MOMENT... YOUR BAG IS STILL LOADING",
+	za_szybko = "EASY, EASY... ONE AT A TIME!",
+}
+local zakupZdalna: RemoteFunction? = nil
 local function kup(pozycja: any)
-	if pozycja.produkt == 0 then
-		powiedz("NOT YET... COME BACK SOON!")
+	if pozycja.rodzaj == "pass" and pozycja.atrybut and player:GetAttribute(pozycja.atrybut) == true then
+		powiedz(ODMOWY.masz_juz)
 		return
 	end
-	-- prawdziwy zakup: dopiero z serwerem (ProcessReceipt) — do tego czasu nic nie wywołujemy
-	powiedz("COMING SOON!")
+	if not zakupZdalna then
+		local z = RS:FindFirstChild("SklepRobuxZdalna")
+		zakupZdalna = if z and z:IsA("RemoteFunction") then z else nil
+	end
+	if not zakupZdalna then
+		powiedz("THE SHOP IS OPENING... TRY AGAIN!")
+		return
+	end
+	powiedz(if pozycja.rodzaj == "pass" then "GOOD CHOICE..." else "SHINY, ISN'T IT?")
+	task.spawn(function()
+		local ok, w = pcall((zakupZdalna :: RemoteFunction).InvokeServer, zakupZdalna :: RemoteFunction, "kup", pozycja.id)
+		if not ok or type(w) ~= "table" then
+			powiedz("HMM... TRY AGAIN IN A MOMENT")
+		elseif w.ok ~= true then
+			powiedz(ODMOWY[w.powod] or "HMM... TRY AGAIN IN A MOMENT")
+		end
+	end)
 end
+
+-- cena z Roblox (ceny regionalne) i stan kupionego karnetu na guzikach kart
+local MS = game:GetService("MarketplaceService")
+local cenyRoblox: { [string]: number } = {}
+local guzikiCen: { [string]: { cena: TextLabel, robux: ImageLabel, p: any } } = {}
+local function odswiezGuzik(id: string)
+	local g = guzikiCen[id]
+	if not g or not g.cena.Parent then
+		return
+	end
+	local p = g.p
+	local ma = p.rodzaj == "pass" and p.atrybut and player:GetAttribute(p.atrybut) == true
+	g.robux.Visible = not ma
+	g.cena.Text = if ma then "OWNED" else Liczby.skrot(cenyRoblox[id] or p.cena)
+end
+task.spawn(function()
+	for _, s in ipairs(Dane.Sekcje) do
+		for _, p in ipairs(s.pozycje) do
+			if type(p.produkt) == "number" and p.produkt > 0 then
+				local typ = if p.rodzaj == "pass" then Enum.InfoType.GamePass else Enum.InfoType.Product
+				local ok, info = pcall(function()
+					return (MS :: any):GetProductInfoAsync(p.produkt, typ)
+				end)
+				if not ok then
+					ok, info = pcall(MS.GetProductInfo, MS, p.produkt, typ)
+				end
+				if ok and type(info) == "table" and type(info.PriceInRobux) == "number" and info.PriceInRobux > 0 then
+					cenyRoblox[p.id] = info.PriceInRobux
+					odswiezGuzik(p.id)
+				end
+			end
+		end
+	end
+end)
+for _, s in ipairs(Dane.Sekcje) do
+	for _, p in ipairs(s.pozycje) do
+		if p.atrybut then
+			player:GetAttributeChangedSignal(p.atrybut):Connect(function()
+				odswiezGuzik(p.id)
+			end)
+		end
+	end
+end
+task.spawn(function()
+	local e = RS:WaitForChild("SklepRobuxZdarzenie", 60)
+	if e and e:IsA("RemoteEvent") then
+		e.OnClientEvent:Connect(function(rodzaj: any, id: any, ile: any)
+			if rodzaj ~= "przyznano" then
+				return
+			end
+			local p = Dane.pozycja(id)
+			if p and p.rodzaj == "produkt" and type(ile) == "number" then
+				powiedz("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS")
+			elseif p then
+				powiedz("THANK YOU! " .. p.nazwa .. " IS YOURS")
+			end
+			if p then
+				odswiezGuzik(p.id)
+			end
+		end)
+	end
+end)
 
 ------------------------------------------------------------ sekcje i karty (piksele makiety, pole okna Kit.Okna.Wnetrze)
 -- Karol 17.12 (zadanie: napisy w oknach na telefonie co najmniej ok. 11 px — pytanie 246, wariant a): okno jest
@@ -108,8 +196,10 @@ local TEL = { kartaH = 320, kolumn = 2, odst = 20, ikona = 212, nazwa = 48, nazw
 local PX_MIN = OknoTelefon.PX_MIN
 local TelNaglowek = OknoTelefon.nowy() -- nagłówek okna na telefonie (przywracany na komputerze)
 
-local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska: boolean, sekcjaId: string, tel: boolean)
-	local kh = if tel then TEL.kartaH else KARTA_H
+local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska: boolean, sekcjaId: string, tel: boolean,
+	khKomputer: number?)
+	-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): mniej sekcji = wyższe karty na komputerze (khKomputer)
+	local kh = if tel then TEL.kartaH else (khKomputer or KARTA_H)
 	local k = plytka(rodzic, KARTA, { Name = "Karta_" .. p.id, Position = pozycja, Size = UDim2.fromOffset(w, kh), ZIndex = 3 }, 34, 0.8)
 	if sekcjaId == "Gems" then
 		table.insert(kartyDiamentow, k)
@@ -135,7 +225,8 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 		Size = UDim2.new(1, -tx - 12, 0, if tel then TEL.nazwaH elseif waska then 36 else 44),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if tel then TEL.nazwa elseif waska then 34 else 42, 3)
 	local opis = tresc(k, p.opis, { Name = "Desc", Position = UDim2.fromOffset(tx, if tel then TEL.opisY elseif waska then 50 else 60),
-		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then 54 else 40), TextXAlignment = Enum.TextXAlignment.Left,
+		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then 54 else math.max(40, kh - 60 - 60 - 24)),
+		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if tel then TEL.opis elseif waska then 21 else 25)
 	opis.TextScaled = true
 	if tel then
@@ -168,14 +259,16 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 	cena.ZIndex = 7
 	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, cena)
-	new("ImageLabel", { Name = "Robux", BackgroundTransparency = 1, Image = S.Robux[1], ScaleType = Enum.ScaleType.Fit, LayoutOrder = 1,
-		Size = UDim2.fromOffset(gh * 0.5, gh * 0.5), ZIndex = 7 }, cena)
+	local robux = new("ImageLabel", { Name = "Robux", BackgroundTransparency = 1, Image = S.Robux[1], ScaleType = Enum.ScaleType.Fit,
+		LayoutOrder = 1, Size = UDim2.fromOffset(gh * 0.5, gh * 0.5), ZIndex = 7 }, cena)
 	local t = napis(cena, tostring(p.cena), { Name = "Price", LayoutOrder = 2, Size = UDim2.fromOffset(gw * 0.5, gh * 0.62),
 		TextXAlignment = Enum.TextXAlignment.Left, AutomaticSize = Enum.AutomaticSize.X, ZIndex = 7 }, gh * 0.6, 3)
 	t.TextScaled = false
 	t.TextSize = math.floor(gh * 0.56)
 	t.Size = UDim2.fromOffset(0, gh * 0.62)
 	cena.Parent = guzik
+	guzikiCen[p.id] = { cena = t, robux = robux, p = p }
+	odswiezGuzik(p.id)
 	Rama.sprezyna(guzik)
 	guzik.Activated:Connect(function()
 		kup(p)
@@ -207,6 +300,14 @@ local function zbudujKarty()
 		return P(x, y)
 	end
 	local y = W[2] + 10
+	-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): na komputerze karty wypełniają okno (dziś 2 sekcje po
+	-- jednym rzędzie), cała oferta wyśrodkowana w pionie
+	local nSek = #Dane.Sekcje
+	local khKomputer = math.clamp(math.floor((W[4] - W[2] - 20 - nSek * 58 + 12) / math.max(nSek, 1)), KARTA_H, 250)
+	if not tel then
+		local razem = nSek * (46 + khKomputer + 12) - 12
+		y = W[2] + math.max(10, math.floor((W[4] - W[2] - razem) / 2))
+	end
 	if tel then
 		local l = new("ScrollingFrame", { Name = "Lista", Position = P(W[1], W[2]), Size = UDim2.fromOffset(W[3] - W[1], W[4] - W[2]),
 			BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 22,
@@ -240,11 +341,12 @@ local function zbudujKarty()
 		local n = #sekcja.pozycje
 		local kol = if tel then TEL.kolumn else n
 		local odst = if tel then TEL.odst else ODST
-		local kh = if tel then TEL.kartaH else KARTA_H
+		local kh = if tel then TEL.kartaH else khKomputer
 		local w = (x1 - x0 - (kol - 1) * odst) / kol
 		for i, p in ipairs(sekcja.pozycje) do
 			local c, rz = (i - 1) % kol, (i - 1) // kol
-			local k = karta(p, rodzic, poz(x0 + c * (w + odst), y + rz * (kh + odst)), w, not tel and n >= 4, sekcja.id, tel)
+			local k = karta(p, rodzic, poz(x0 + c * (w + odst), y + rz * (kh + odst)), w, not tel and n >= 4, sekcja.id, tel,
+				khKomputer)
 			if not tel then
 				table.insert(elementyListy, k) -- na telefonie karty giną razem z listą
 			end

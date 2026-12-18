@@ -12,7 +12,8 @@
 
 	Atrybuty gracza (pisze tylko ten skrypt): AutoWalka (seria trwa), AutoLicznik, AutoLimit (0 = bez limitu),
 	AutoPowod (powód ostatniego końca serii), AutoDostepna (limit serii, gdy odblokowana; nil = zablokowana),
-	AutoGatunki (gatunki z ≥ 5 wygranymi, po przecinku), AutoPelne (gatunki z pełnym składnikiem).
+	AutoGatunki (gatunki z ≥ 5 wygranymi, po przecinku), AutoPelne (gatunki z pełnym składnikiem), AutoWygrane
+	(18.12: „gatunek:n” po przecinku — wygrane z każdym gatunkiem, najwyżej 5; podpowiedź przycisku AUTO).
 
 	Zdalne: ReplicatedStorage/AutoWalkaZdalna (RemoteFunction):
 		"start"         → { ok = true, limit } | { ok = false, powod = "zablokowana" | "za_szybko" }
@@ -28,9 +29,9 @@
 		"nowy_gatunek" | "pelny_plecak" }
 	Licznik serii i stop po przegranej: sygnał Sygnaly/WynikWalki kontenerów krain (pole auto = true).
 
-	Przepustka: SklepRobuxDane, pozycja "autopass" — produkt = 0 (jeszcze nie ma Game Passa w Roblox, D-288), więc
-	atrybut AutoPass ustawia dziś tylko próba w Studio. Posiadanie i zakup Game Passa sprawdza src/server/Przepustki
-	(D-291: wspólny dla AUTO PASS i SKIP PASS) — po założeniu Game Passa wystarczy wpisać jego numer w danych.
+	Przepustka: SklepRobuxDane, pozycja "autopass" — prawdziwy Game Pass od 18.12.2026 (Karol: „sklep Robux, tak aby
+	faktycznie już można było w nim kupić”). Posiadanie i zakup sprawdza src/server/Przepustki (D-291: wspólny dla
+	AUTO PASS i SKIP PASS) i ustawia atrybut AutoPass; okno zakupu otwiera src/server/SklepRobux.
 ]]
 
 local Players = game:GetService("Players")
@@ -120,14 +121,18 @@ end
 
 ------------------------------------------------------------ wygrane z gatunkami (5 własnych, potem AUTO)
 local function publikujGatunki(gracz: Player)
-	local lista = {}
+	local lista, liczby = {}, {}
 	for gat, n in wygrane[gracz] or {} do
 		if n >= WYGRANYCH_DO_AUTO then
 			table.insert(lista, gat)
 		end
+		table.insert(liczby, gat .. ":" .. tostring(math.clamp(math.floor(n), 0, WYGRANYCH_DO_AUTO)))
 	end
 	table.sort(lista)
+	table.sort(liczby)
 	gracz:SetAttribute("AutoGatunki", table.concat(lista, ","))
+	-- Karol 18.12 (zadanie: auto-walka): wygrane z każdym gatunkiem (do 5) — przycisk AUTO od razu mówi, ile brakuje
+	gracz:SetAttribute("AutoWygrane", table.concat(liczby, ","))
 end
 
 local function zapiszWygrane(gracz: Player)

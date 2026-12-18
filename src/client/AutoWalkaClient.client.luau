@@ -9,8 +9,9 @@
 	AutoKoniecKlienta („powód#czas”) — „stop” z tym powodem wysyła stąd przycisk.
 
 	Przycisk widać w krainie z potworami albo gdy seria trwa — także w walce (OdtwarzaczWalki2 nie chowa ScreenGui
-	„AutoWalka”). Napis: „AUTO” (wyłączona), z przepustką seria „AUTO 7/∞”. Zablokowany: kłódka, a po stuknięciu dymek,
-	jak go odblokować — D-291 (Karol 16.12.2026): tylko przepustką AUTO PASS za Robuxy (węzła w drzewku już nie ma).
+	„AutoWalka”). Napis: „AUTO” (wyłączona), z przepustką seria „AUTO 7/∞”. Zablokowany: kłódka, a po stuknięciu dymek
+	i od razu okno zakupu AUTO PASS (D-291: tylko przepustką za Robuxy; Karol 18.12: zakup prawdziwy, po nim seria
+	rusza sama). Po starcie serii dymek mówi od razu, gdy w zasięgu są tylko gatunki bez 5 własnych wygranych (n/5).
 	Seria poza krainą dłużej niż POZA_KRAINA_S staje (gracz wrócił do miasteczka).
 ]]
 
@@ -29,7 +30,12 @@ local CO_S = 0.3
 local POZA_KRAINA_S = 4
 local ODSTEP_STUKNIEC = 0.6
 local DYMEK_S = 3.2
-local DYMEK_PRZEPUSTKI = "AUTO FIGHT needs the AUTO PASS. Coming soon to the shop!"
+-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): AUTO PASS jest w sklepie — stuknięcie zablokowanego AUTO
+-- otwiera od razu okno zakupu Roblox (src/server/SklepRobux, pozycja "autopass"); po zakupie seria rusza sama
+local DYMEK_PRZEPUSTKI = "AUTO FIGHT needs the AUTO PASS!"
+local DYMEK_KUPIONA = "AUTO PASS unlocked! AUTO is on."
+local SKLEP_ZDALNA = "SklepRobuxZdalna"
+local CZEKAJ_NA_ZAKUP_S = 300 -- tyle po stuknięciu zakup AUTO PASS sam włącza serię
 local FONT = Enum.Font.LuckiestGuy
 local ZIELONY = Color3.fromHex("#3AA848")
 local GRANAT = Color3.fromHex("#22305A")
@@ -40,7 +46,7 @@ local KONIEC = {
 	koniec_serii = "AUTO series done!",
 	przegrana = "AUTO stopped: you lost a fight",
 	pelny_plecak = "AUTO stopped: ingredient bag is full",
-	nowe_gatunki = "AUTO stopped: win 5 fights with each monster yourself first",
+	nowe_gatunki = "AUTO stopped: beat each monster 5 times yourself first",
 	brak_celu = "AUTO stopped: no monsters nearby",
 	zablokowana = "AUTO is locked",
 }
@@ -222,6 +228,112 @@ gracz:GetAttributeChangedSignal("AutoKoniecKlienta"):Connect(function()
 	end
 end)
 
+------------------------------------------------------------ podpowiedź: 5 własnych wygranych z gatunkiem (D-287)
+-- Karol 18.12 (zadanie: auto-walka): po starcie serii gracz od razu widzi, czemu postać stoi — gdy w zasięgu serii
+-- (90 studs, jak KlientPotworow) są tylko potwory gatunków bez 5 własnych wygranych, dymek mówi, ile brakuje
+local ZASIEG_SERII = 90
+-- wszystkie krainy, w których klient potworów widzi postać (AutoKraina_<kontener> = true bywa naraz w kilku kontenerach)
+local function konteneryKrainy(): { Instance }
+	local w = {}
+	for nazwa, v in gracz:GetAttributes() do
+		if v == true and string.sub(nazwa, 1, 11) == "AutoKraina_" then
+			local k = workspace:FindFirstChild(string.sub(nazwa, 12))
+			if k then
+				table.insert(w, k)
+			end
+		end
+	end
+	return w
+end
+local function zbior(a: any): { [string]: boolean }
+	local z = {}
+	if type(a) == "string" then
+		for x in string.gmatch(a, "[^,]+") do
+			z[x] = true
+		end
+	end
+	return z
+end
+-- nil = jest cel dla serii (albo brak potworów); tekst = czemu seria nie ma celu
+local function czemuBezCelu(): string?
+	local postac = gracz.Character
+	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+	if not hrp or not hrp:IsA("BasePart") then
+		return nil
+	end
+	local gotowe = zbior(gracz:GetAttribute("AutoGatunki"))
+	local wygrane = {}
+	local w = gracz:GetAttribute("AutoWygrane")
+	if type(w) == "string" then
+		for gat, n in string.gmatch(w, "([^,:]+):(%d+)") do
+			wygrane[gat] = tonumber(n)
+		end
+	end
+	local najblizszy, d0 = nil, math.huge
+	for _, k in konteneryKrainy() do
+		local stan = k:FindFirstChild("Stan")
+		for _, cfg in (if stan then stan:GetChildren() else {}) do
+			local gat = cfg:GetAttribute("Gatunek")
+			local pc = cfg:GetAttribute("Pozycja")
+			if cfg:IsA("Configuration") and type(gat) == "string" and typeof(pc) == "Vector3" and cfg:GetAttribute("Straznik") ~= true
+				and gat ~= "straznik_lasu" then
+				local d = Vector2.new(pc.X - hrp.Position.X, pc.Z - hrp.Position.Z).Magnitude
+				if d <= ZASIEG_SERII then
+					if gotowe[gat] then
+						return nil -- jest potwór, z którym seria walczy
+					end
+					if d < d0 then
+						najblizszy, d0 = gat, d
+					end
+				end
+			end
+		end
+	end
+	if not najblizszy then
+		return nil
+	end
+	local n = math.clamp(wygrane[najblizszy] or 0, 0, 5)
+	return string.format("Beat this monster 5 times yourself first: %d/5", n)
+end
+local function podpowiedzPoStarcie(po: number?)
+	task.delay(po or 0.8, function()
+		if gracz:GetAttribute("AutoWalka") == true then
+			local t = czemuBezCelu()
+			if t then
+				pokazDymek(t)
+			end
+		end
+	end)
+end
+
+-- okno zakupu AUTO PASS (serwer sklepu otwiera je sam; klient podaje tylko id pozycji)
+local czekaNaZakup = -math.huge
+local function kupPrzepustke()
+	local r = RS:FindFirstChild(SKLEP_ZDALNA)
+	if not r or not r:IsA("RemoteFunction") then
+		return
+	end
+	czekaNaZakup = os.clock()
+	task.spawn(function()
+		pcall((r :: RemoteFunction).InvokeServer, r :: RemoteFunction, "kup", "autopass")
+	end)
+end
+-- zakup przyszedł (serwer ustawił AutoPass → AutoDostepna): dymek znika, seria rusza w krainie
+gracz:GetAttributeChangedSignal("AutoDostepna"):Connect(function()
+	if type(gracz:GetAttribute("AutoDostepna")) == "number" and os.clock() - czekaNaZakup < CZEKAJ_NA_ZAKUP_S then
+		czekaNaZakup = -math.huge
+		pokazDymek(DYMEK_KUPIONA)
+		if wKrainie() and gracz:GetAttribute("AutoWalka") ~= true then
+			task.spawn(function()
+				local w = prosba("start")
+				if type(w) == "table" and w.ok == true then
+					podpowiedzPoStarcie(2.4) -- najpierw „AUTO PASS unlocked!”, potem ewentualna podpowiedź
+				end
+			end)
+		end
+	end
+end)
+
 local ostatnieStukniecie = -math.huge
 przycisk.Activated:Connect(function()
 	local teraz = os.clock()
@@ -238,15 +350,19 @@ przycisk.Activated:Connect(function()
 		task.spawn(prosba, "stop", "gracz")
 		return
 	end
-	-- D-291: auto-walka tylko z przepustką AUTO PASS (sklep Robux; dziś pozycja „wkrótce”, D-288)
+	-- D-291: auto-walka tylko z przepustką AUTO PASS — Karol 18.12: stuknięcie otwiera od razu okno zakupu Roblox
 	if type(gracz:GetAttribute("AutoDostepna")) ~= "number" then
 		pokazDymek(DYMEK_PRZEPUSTKI)
+		kupPrzepustke()
 		return
 	end
 	task.spawn(function()
 		local w = prosba("start")
 		if type(w) == "table" and w.ok ~= true and w.powod == "zablokowana" then
 			pokazDymek(DYMEK_PRZEPUSTKI)
+			kupPrzepustke()
+		elseif type(w) == "table" and w.ok == true then
+			podpowiedzPoStarcie()
 		end
 	end)
 end)

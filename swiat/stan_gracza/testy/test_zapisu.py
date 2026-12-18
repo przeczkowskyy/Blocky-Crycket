@@ -768,6 +768,32 @@ class TestZapisuB3(unittest.TestCase):
         self.assertIsNone(g3.atrybuty.get("SekretSkrzyniaLasu"), "flaga na gracza, nie na serwer")
         self.assertEqual(b.ostrzezenia(), [])
 
+    def test_b12_zapisz_teraz_dla_sklepu(self):
+        """Sklep Robux (Karol 18.12.2026: „tak aby faktycznie już można było w nim kupić”): Sygnaly/ZapiszTeraz zapisuje
+        profil od razu (Diamenty i numer zakupu w pakiecie) i odpowiada; paragon dostaje „przyznane” dopiero po ok."""
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.sw.krok(G["odstep_klucza_s"] + 1)
+        g.ustaw("Gems", 700)
+        self.assertEqual(s.wywolaj("DanePakietu", "zapisz", g.t, "sklep_robux", {"p": {"PROBA-1": 1}, "n": 1, "g": 700}),
+                         {"ok": True})
+        n0 = len(m.wywolania)
+        self.assertEqual(s.wywolaj("ZapiszTeraz", g.t), {"ok": True})
+        self.assertEqual(len(m.wywolania), n0 + 1, "jeden zapis od razu, bez czekania na pilny")
+        p = m.rekordy[klucz(101)]["profil"]
+        self.assertEqual(p["gemy"], 700)
+        self.assertEqual(p["pakiety"]["sklep_robux"]["p"], {"PROBA-1": 1})
+        self.assertEqual(s.k.atrybuty["LicznikZapisowTeraz"], 1)
+        # drugi raz tuż po pierwszym: czeka na odstęp klucza, ale zapisuje
+        t0 = s.sw.czas
+        self.assertEqual(s.wywolaj("ZapiszTeraz", g.t), {"ok": True})
+        self.assertGreaterEqual(s.sw.czas - t0, G["odstep_klucza_s"] - 1.01, "dwa zapisy klucza nie bliżej niż odstęp")
+        self.assertEqual(s.wywolaj("ZapiszTeraz", "nie gracz"), {"ok": False, "powod": "zly_gracz"})
+        s.wyjdz(g)
+        self.assertEqual(s.wywolaj("ZapiszTeraz", g.t)["ok"], False, "gracz wyszedł: brak zapisu z tej sesji")
+        self.assertEqual(s.ostrzezenia(), [])
+
 
 def klucz_kopii(uid):
     return G["kopie"]["klucz"] + str(uid)

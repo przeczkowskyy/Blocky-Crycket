@@ -1,62 +1,73 @@
 --!strict
--- Oferta sklepu Robux — ATRAPY (D-202, D-260). Nazwy, opisy, ceny i naklejki przepisane z przyjętej makiety
--- assets/makiety/candy-sky/11_okno_sklepu.jpg; co naprawdę sprzedajemy i za ile, ustala D-036 / D-086
--- (notatka B&C/UI/Okno sklepu Robux (propozycja).md) — produkty i ceny dalej są robocze.
--- `produkt = 0` = produkt jeszcze nie istnieje w Roblox: przycisk kupna pokazuje tylko napis handlarza.
--- Prawdziwy zakup wymaga serwera (ProcessReceipt / sprawdzanie Game Passów) — klient sam niczego nie sprzedaje.
+-- Oferta sklepu Robux — PRAWDZIWE produkty (Karol 18.12.2026, zadanie: „sklep Robux, tak aby faktycznie już można było
+-- w nim kupić”; agent Karola). Wygląd okna z makiety 11 (D-260). W oknie są TYLKO rzeczy, które po zakupie naprawdę
+-- działają w grze:
+--   • AUTO PASS (Game Pass) — auto-walka w krainach (atrybut gracza AutoPass, src/server/AutoWalka; D-287, D-291);
+--   • SKIP PASS (Game Pass) — przycisk SKIP w walkach w krainach (atrybut SkipPass, swiat/test_walki2/SerwerWalki2; D-291);
+--   • trzy paczki Diamentów (Developer Products) — Diamenty (atrybut Gems) kupują tylko węzły drzewka (D-031).
+-- Z atrap z makiety wypadły (bez działania w grze albo wbrew decyzjom): STARTER PACK, MEGA PACK (jajko za Robuxy —
+-- D-015, D-086), VIP, 2X GOLD, 2X LUCK (płatna zmiana szans — D-283), PET STORAGE. Paczek Rybek nie ma: Rybki kupują
+-- jajka, kuźnię i koło, więc Rybki za Robuxy zrobiłyby z nich płatne losowania (PolicyService) — pytanie 236.
+-- Ceny: propozycja agenta (wariant środkowy z pytania 236; SKIP PASS wyżej niż AUTO PASS, wniosek z „Ile realnie daje
+-- każdy produkt”) — do akceptacji Karola i Pawła. Okno pokazuje cenę z Roblox (GetProductInfoAsync, ceny regionalne);
+-- `cena` niżej to tylko zapas, gdy Roblox nie odpowie. Cenę zmienia się w Creator Hub, nie tutaj.
+--
+-- `produkt` = numer w Roblox (uniwersum 10776202722): Game Pass (`rodzaj = "pass"`) albo Developer Product
+-- (`rodzaj = "produkt"`). Klient tylko prosi serwer o zakup podając `id` pozycji (src/server/SklepRobux) — numer,
+-- cenę i to, co gracz dostaje, bierze serwer z tego modułu. Diamenty przyznaje jedyny ProcessReceipt w grze
+-- (src/server/SklepRobux.server.luau), karnety — src/server/Przepustki.server.luau (pole `atrybut`).
 -- Bez losowań za Robuxy (D-015).
--- Sekcje leżą na jednym ekranie (makieta 11): `kolor` = pigułka nagłówka sekcji (Pomaranczowa / Fioletowa / Niebieska).
 
 export type Pozycja = { id: string, nazwa: string, opis: string, ikona: string, cena: number, produkt: number,
-	naklejka: string?, atrybut: string? } -- atrybut: przepustka, która odblokowuje coś atrybutem gracza (D-291)
+	rodzaj: string, naklejka: string?, atrybut: string?, gemy: number? }
 export type Sekcja = { id: string, tytul: string, kolor: string, pozycje: { Pozycja } }
 
 local Dane = {}
 
+Dane.UNIWERSUM = 10776202722
+
 Dane.Sekcje = {
-	{
-		id = "Bundles", tytul = "BUNDLES", kolor = "Pomaranczowa",
-		pozycje = {
-			{ id = "starter", nazwa = "STARTER PACK", opis = "Sword, potions and 500 Diamonds. One per player.",
-				ikona = "ShopIconStarter", cena = 99, produkt = 0, naklejka = "ONE TIME" },
-			{ id = "mega", nazwa = "MEGA PACK", opis = "Legendary egg, 5K Diamonds and a pile of gold.",
-				ikona = "ShopIconMega", cena = 399, produkt = 0 },
-		},
-	},
 	{
 		id = "Passes", tytul = "GAME PASSES", kolor = "Fioletowa",
 		pozycje = {
-			{ id = "vip", nazwa = "VIP", opis = "VIP tag, daily gift, +10% gold.", ikona = "ShopIconVip", cena = 299, produkt = 0,
-				naklejka = "POPULAR" },
-			{ id = "gold2x", nazwa = "2X GOLD", opis = "Double gold from every fight.", ikona = "ShopIconGold2x", cena = 149, produkt = 0 },
-			{ id = "luck2x", nazwa = "2X LUCK", opis = "Better eggs and loot.", ikona = "ShopIconLuck2x", cena = 149, produkt = 0 },
-			{ id = "petbag", nazwa = "PET STORAGE", opis = "+30 pet slots.", ikona = "ShopIconPetBag", cena = 99, produkt = 0 },
+			{ id = "autopass", nazwa = "AUTO PASS", rodzaj = "pass", produkt = 2130740975, cena = 249, atrybut = "AutoPass",
+				ikona = "HexAutoFight", naklejka = "POPULAR",
+				opis = "Tap AUTO in a biome: your cat walks to the nearest monster, fights and moves on by itself. "
+					.. "Beat each monster 5 times first. Guardians: by hand." },
+			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 299, atrybut = "SkipPass",
+				ikona = "HexSkipFight",
+				opis = "SKIP button in biome fights: see the result at once instead of watching the fight. Forever." },
 		},
 	},
 	{
 		id = "Gems", tytul = "DIAMONDS", kolor = "Niebieska",
 		pozycje = {
-			{ id = "gems_s", nazwa = "HANDFUL", opis = "500 Diamonds", ikona = "ShopIconGemsS", cena = 49, produkt = 0 },
-			{ id = "gems_m", nazwa = "BAG", opis = "2.5K Diamonds", ikona = "ShopIconGemsM", cena = 199, produkt = 0 },
-			{ id = "gems_l", nazwa = "CHEST", opis = "12K Diamonds", ikona = "ShopIconGemsL", cena = 799, produkt = 0,
-				naklejka = "BEST VALUE" },
+			{ id = "gems_s", nazwa = "HANDFUL", rodzaj = "produkt", produkt = 3747707587, cena = 49, gemy = 150,
+				ikona = "ShopIconGemsS", opis = "150 Diamonds for your skill tree" },
+			{ id = "gems_m", nazwa = "BAG", rodzaj = "produkt", produkt = 3747707591, cena = 199, gemy = 700,
+				ikona = "ShopIconGemsM", opis = "700 Diamonds for your skill tree" },
+			{ id = "gems_l", nazwa = "CHEST", rodzaj = "produkt", produkt = 3747707592, cena = 799, gemy = 3000,
+				ikona = "ShopIconGemsL", opis = "3K Diamonds for your skill tree", naklejka = "BEST VALUE" },
 		},
 	},
 } :: { Sekcja }
 
--- D-287, agent Karola 16.12: pozycje gotowe w kodzie, ale jeszcze NIE w oknie sklepu — lista i ceny czekają na wybór
--- ludzi (D-288, pytanie 236). Po wyborze przenieść pozycję do sekcji wyżej (okno sklepu rysuje tylko Dane.Sekcje).
--- AUTO PASS: serię auto-walki bez limitu daje src/server/AutoWalka.server.luau — gdy `produkt` dostanie numer
--- Game Passa, serwer sam sprawdzi posiadanie (UserOwnsGamePassAsync) i zakup w grze; do tego czasu tylko próby.
--- Cena roboczo z wariantu (b) D-288.
--- D-291, agent Karola 16.12: auto-walka TYLKO z AUTO PASS (węzeł AUTO FIGHT w drzewku wypadł), a pomijanie walk
--- w krainach tylko z SKIP PASS. Atrybut gracza ustawia src/server/Przepustki.server.luau (pole `atrybut`).
--- Cena SKIP PASS roboczo — do wyboru listy i cen (D-288, pytanie 236).
-Dane.Wkrotce = {
-	{ id = "autopass", nazwa = "AUTO PASS", opis = "Auto-fight in a biome with no series limit.", ikona = "HexAutoFight",
-		cena = 249, produkt = 0, atrybut = "AutoPass" },
-	{ id = "skippass", nazwa = "SKIP PASS", opis = "Skip any biome fight and get the result at once.",
-		ikona = "HexSkipFight", cena = 149, produkt = 0, atrybut = "SkipPass" },
-} :: { Pozycja }
+-- dawna lista pozycji „wkrótce” (D-287 / D-291) — AUTO PASS i SKIP PASS są już w oknie; zostaje pusta dla zgodności
+Dane.Wkrotce = {} :: { Pozycja }
+
+-- pozycja po `id` (klient wysyła tylko to) albo nil
+function Dane.pozycja(id: any): Pozycja?
+	if type(id) ~= "string" then
+		return nil
+	end
+	for _, s in Dane.Sekcje do
+		for _, p in s.pozycje do
+			if p.id == id then
+				return p
+			end
+		end
+	end
+	return nil
+end
 
 return Dane

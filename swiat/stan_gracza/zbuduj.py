@@ -71,6 +71,7 @@ INNE = [
     ("BindableFunction", "Sygnaly/Modyfikatory"),     # 18.11.2026: modyfikatory bohatera z pakietów (pety, Kowal)
     ("BindableFunction", "Sygnaly/DanePakietu"),      # 18.11.2026: dane pakietów w profilu
     ("BindableFunction", "Sygnaly/ZapisAdmina"),      # 5.12.2026: nowa gra / przywróć zapis (swiat/panel_admina)
+    ("BindableFunction", "Sygnaly/ZapiszTeraz"),      # 18.12.2026: zapis od razu z odpowiedzią (src/server/SklepRobux)
 ]
 ATRYBUTY_TESTOWE = ["StatystykiKlasy", "KaraPrzegranej", "PunktyStatystyk", "SzczesciePoczatkujacego", "ZapisPostepu",
                     "RozkladyKlas",  # KaraPrzegranej (17.11.2026): false / ułamek kary w Edit
