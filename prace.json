@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T00:16:31+01:00",
+ "aktualizacja": "2026-12-19T00:16:37+01:00",
  "prace": [
   {
    "id": "statystyki-x10",
    "tytul": "Statystyki x10",
    "stan": "w_toku",
+   "etap": "Dane x10 wygenerowane, testy pakietow",
    "start": "2026-12-18T23:48:54+01:00",
-   "koniec_szacowany": "2026-12-19T02:48:54+01:00",
-   "aktualizacja": "2026-12-18T23:48:54+01:00",
+   "koniec_szacowany": "2026-12-19T02:16:36+01:00",
+   "aktualizacja": "2026-12-19T00:16:36+01:00",
    "obszary": [
     "swiat/kuznia",
     "swiat/bizuteria",
