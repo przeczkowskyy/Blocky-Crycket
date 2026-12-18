@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 10:20 · Claude Code u Karola (raport dla Pawła na powrót z urlopu)
+- Karol rano: „leć z tymi poprawkami” (w tym lista zmian dla Pawła). Nowa notatka [[Raport dla Pawła 2026-12-18 — zmiany w Twojej części podczas urlopu]]: co Paweł zobaczy w grze (Pustynia otwarta, kuźnia i biżuteria Pustyni, jego okna), decyzje, które go dotyczą (D-299, D-300, D-302 jako auto-akcept, pytanie 248 czeka na niego), tabela commitów 17.12 15:00 – 18.12 10:00 i na co uważać w kodzie (generator kuźni, martwy kod paska umiejętności w EQ, generator ikon).
+- [[Zadania]]: pozycja „Po powrocie Pawła: lista zmian” odhaczona.
+
 ## 2026-12-18 10:00 · Claude Code u Karola (ikony składników Pustyni: ilustracje zamiast miniatur potworów)
 - Karol: „Musimy również zadbać o prawidłowe ikony materiału, który wypada z potworów. Obecnie są tylko miniaturki”. Pięć składników Pustyni miało za ikonę wycinki potworów z renderów 3D. Teraz mają ilustracje w stylu pozostałych 15 składników: Scarab Shell (pancerzyk skarabeusza), Whirl Salt (kryształy soli z wirem piasku), Cactus Stinger (kaktusowe żądło z kwiatem), Sphinx Whisker (złoty wąs z turkusowym koralikiem), Hourglass Sand (kupka złotego piasku z klepsydrą).
 - Jak: Higgsfield `nano_banana_2_1`, jeden arkusz 3×2 (2 kredyty), prompt Glossy Ink, referencje: key-art i 6 starych ikon składników; cięcie `tools/kuznia_assets.siatka`; szósty wariant (fiolka z piaskiem) odrzucony, bo wyglądał jak mikstura. Wgrane `tools/wgraj_obrazy.py` (stała zgoda Karola z 29.11 na ikony do gry), 5/5 zatwierdzone przez moderację.
