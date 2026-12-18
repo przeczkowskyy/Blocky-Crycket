@@ -1750,13 +1750,13 @@
    "nr_stopnia": 4,
    "slot": "Helmet",
    "sprzedawany": true,
-   "cena": 1650,
+   "cena": 1400,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "pancerz": 8,
-    "Constitution": 8
+    "pancerz": 7,
+    "Constitution": 7
    },
    "krok": {
     "Constitution": 4
@@ -1789,12 +1789,12 @@
    "nr_stopnia": 4,
    "slot": "Chest",
    "sprzedawany": true,
-   "cena": 2750,
+   "cena": 2350,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "pancerz": 14
+    "pancerz": 12
    },
    "krok": {
     "pancerz": 6
@@ -1827,12 +1827,12 @@
    "nr_stopnia": 4,
    "slot": "Gloves",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Strength": 10
+    "Strength": 8
    },
    "krok": {
     "Strength": 4
@@ -1865,12 +1865,12 @@
    "nr_stopnia": 4,
    "slot": "Belt",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Constitution": 8
+    "Constitution": 7
    },
    "krok": {
     "Constitution": 4
@@ -1903,12 +1903,12 @@
    "nr_stopnia": 4,
    "slot": "Boots",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Dexterity": 10
+    "Dexterity": 8
    },
    "krok": {
     "Dexterity": 4
@@ -2132,13 +2132,13 @@
    "nr_stopnia": 4,
    "slot": "Helmet",
    "sprzedawany": true,
-   "cena": 1650,
+   "cena": 1400,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "pancerz": 8,
-    "Dexterity": 10
+    "pancerz": 7,
+    "Dexterity": 8
    },
    "krok": {
     "Luck": 4
@@ -2171,12 +2171,12 @@
    "nr_stopnia": 4,
    "slot": "Chest",
    "sprzedawany": true,
-   "cena": 2750,
+   "cena": 2350,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "pancerz": 14
+    "pancerz": 12
    },
    "krok": {
     "pancerz": 6
@@ -2209,12 +2209,12 @@
    "nr_stopnia": 4,
    "slot": "Gloves",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Strength": 10
+    "Strength": 8
    },
    "krok": {
     "Strength": 4
@@ -2247,12 +2247,12 @@
    "nr_stopnia": 4,
    "slot": "Belt",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Constitution": 8
+    "Constitution": 7
    },
    "krok": {
     "Constitution": 4
@@ -2285,12 +2285,12 @@
    "nr_stopnia": 4,
    "slot": "Boots",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Dexterity": 10
+    "Dexterity": 8
    },
    "krok": {
     "Dexterity": 4
@@ -2514,13 +2514,13 @@
    "nr_stopnia": 4,
    "slot": "Helmet",
    "sprzedawany": true,
-   "cena": 2300,
+   "cena": 2000,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "Constitution": 8,
-    "Intelligence": 10
+    "Constitution": 7,
+    "Intelligence": 8
    },
    "krok": {
     "Constitution": 4,
@@ -2554,13 +2554,13 @@
    "nr_stopnia": 4,
    "slot": "Chest",
    "sprzedawany": true,
-   "cena": 3350,
+   "cena": 2900,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "pancerz": 18,
-    "Constitution": 8
+    "pancerz": 16,
+    "Constitution": 7
    },
    "krok": {
     "pancerz": 6,
@@ -2594,12 +2594,12 @@
    "nr_stopnia": 4,
    "slot": "Gloves",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "Intelligence": 10
+    "Intelligence": 8
    },
    "krok": {
     "Intelligence": 4
@@ -2632,13 +2632,13 @@
    "nr_stopnia": 4,
    "slot": "Belt",
    "sprzedawany": true,
-   "cena": 1850,
+   "cena": 1600,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "Constitution": 8,
-    "Strength": 8
+    "Constitution": 7,
+    "Strength": 7
    },
    "krok": {
     "Constitution": 4,
@@ -2672,12 +2672,12 @@
    "nr_stopnia": 4,
    "slot": "Boots",
    "sprzedawany": true,
-   "cena": 850,
+   "cena": 700,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "Dexterity": 10
+    "Dexterity": 8
    },
    "krok": {
     "Dexterity": 4

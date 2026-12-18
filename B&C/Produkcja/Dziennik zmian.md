@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 09:30 · Claude Code u Karola (zwykłe Pustyni: osobne liczby Lv 31 i Lv 33; okno EQ bez skilli potwierdzone)
+- Karol rano: „leć z tymi poprawkami”. Zwykłe sety Pustyni z poziomu 31 (Rycerz Piaskownicy, Puszczacz Latawców, Plażowicz) dostały słabsze liczby: liczby legendy × 0,6 zamiast × 0,7 (Lv 33 bez zmian); ceny katalogowe też × 0,6. Zmienione 19 przedmiotów (15 części zbroi, 3 bronie, tarcza Sito). Liczby robocze do balansu.
+- Wdrożone w Studio: kuźnia (`zbuduj.py --skrypty`, skrót danych 7db59c5c6c1e) i `Shared.IndeksPrzedmioty`; sprawdzone odczytem w Studio (łopata Lv 31 DMG 39 / STR 5, maczuga Lv 33 DMG 46 / STR 6, tarcza Sito CON 7). Testy kuźni 23/23. Do graczy z następną publikacją.
+- Okno EQ: Karol czytał raport z wersji 1589 (podgląd slotów umiejętności); podgląd zniknął już 17.12 o 23:35 (D-300), wersja 1626 ma stare okno — zrzut z próby nocnej wysłany na czat.
+- Pliki: `swiat/postacie/sety_pustynia_sklep.py` (`MNOZNIK_SETU`), `zbroje_gladkie_pustynia_sklep.json`, `bronie_pustynia_sklep.json`, `swiat/kuznia/zrodla/DaneKuzni.luau`, `src/shared/IndeksPrzedmioty.luau`; [[Zadania]].
+
 ## 2026-12-18 03:50 · Claude Code u Karola (sesja nocna: publikacja — Pustynia dla graczy, wersja 1626)
 - **Opublikowane: wersja 1626** (znacznik „2026-12-18 03:43:10 wydanie, publikacja”; sprawdzenie wydania 26 pakietów, Studio zgodne przed i po). Wchodzi wszystko z nocy: Pustynia otwarta (D-302) z przelotem, teleportem i questami, kuźnia Pustyni (12 setów, 95 przedmiotów), biżuteria Pustyni, Index DESERT, portrety potworów, poprawka napisów okna Teleportu.
 - **Przeszkody:** (1) identyfikator okna Studio zmienił się po ponownym otwarciu miejsca przez agenta; (2) dwa okienka Studio „Modyfikacja pakietów wyłącza automatyczną aktualizację…” (pusta lista pakietów) blokowały wysunięcie Studio i Alt+P — zamknięte przyciskiem „OK” (zostawia stan sprawdzony próbami).

@@ -52,6 +52,9 @@ RZADKOSC = {"pustynia_legenda": ("legendary", 1.0, 40), "pustynia_epik": ("epic"
 # poziom zwykłych per zestaw (rząd 1 = Lv 31, rząd 2 = Lv 33; D-299) — nadpisuje poziom z RZADKOSC
 POZIOM_SETU = {"pustynia_zwykly_piaskownica": 31, "pustynia_zwykly_latawiec": 31, "pustynia_zwykly_plazowicz": 31,
                "pustynia_zwykly_kaktus": 33, "pustynia_zwykly_daktyle": 33, "pustynia_zwykly_zaklinacz": 33}
+# Karol 18.12 (zadanie: osobne liczby zwykłych 31 i 33): rząd Lv 31 słabszy — mnożnik zbroi 0,6 zamiast 0,7
+# (krok ok. 0,05 na poziom jak między 38 a 40); bronie i tarcze Lv 31 niżej mają liczby legendy × 0,6 — robocze
+MNOZNIK_SETU = {"pustynia_zwykly_piaskownica": 0.6, "pustynia_zwykly_latawiec": 0.6, "pustynia_zwykly_plazowicz": 0.6}
 OPIS_RZADKOSCI = {"legendary": "legenda", "epic": "epicka", "rare": "rzadka", "common": "zwykła"}
 SLOT = {"helm": "Helmet", "klata": "Chest", "rekawice": "Gloves", "pas": "Belt", "buty": "Boots"}
 WAGA = {"wojownik": 1, "zwiadowca": 1, "mag": 1.75}
@@ -110,18 +113,18 @@ BRONIE.update({
     "pustynia_rzadki_astronom": ("Kostur Astronoma Gwiazd", "Star Astronomer Staff", 35, 4650,
                                  {"bron": 52, "Intelligence": 8}, {"bron": 5, "Intelligence": 1}),
 })
-# zwykłe Pustyni (Lv 31 / 33): liczby legendy × 0,7 (zaokrąglone od połowy w górę), kroki jak u legend — robocze
+# zwykłe Pustyni: Lv 33 liczby legendy × 0,7, Lv 31 × 0,6 (Karol 18.12; zaokrąglone od połowy w górę), kroki jak u legend — robocze
 BRONIE.update({
-    "pustynia_zwykly_piaskownica": ("Łopata Rycerza Piaskownicy", "Sandbox Knight Shovel", 31, 3500,
-                                    {"bron": 46, "Strength": 6}, {"bron": 5, "Strength": 1}),
+    "pustynia_zwykly_piaskownica": ("Łopata Rycerza Piaskownicy", "Sandbox Knight Shovel", 31, 3000,
+                                    {"bron": 39, "Strength": 5}, {"bron": 5, "Strength": 1}),
     "pustynia_zwykly_kaktus": ("Kaktusowa Maczuga", "Cactus Club", 33, 3500,
                                {"bron": 46, "Strength": 6}, {"bron": 5, "Strength": 1}),
-    "pustynia_zwykly_latawiec": ("Łuk Puszczacza Latawców", "Kite Flyer Bow", 31, 3450,
-                                 {"bron": 46, "Luck": 6}, {"bron": 5, "Luck": 1}),
+    "pustynia_zwykly_latawiec": ("Łuk Puszczacza Latawców", "Kite Flyer Bow", 31, 2950,
+                                 {"bron": 39, "Luck": 5}, {"bron": 5, "Luck": 1}),
     "pustynia_zwykly_daktyle": ("Łuk Zbieracza Daktyli", "Date Picker Bow", 33, 3450,
                                 {"bron": 46, "Luck": 6}, {"bron": 5, "Luck": 1}),
-    "pustynia_zwykly_plazowicz": ("Parasol Plażowicza", "Sunbather Parasol", 31, 4050,
-                                  {"bron": 46, "Intelligence": 7}, {"bron": 5, "Intelligence": 1}),
+    "pustynia_zwykly_plazowicz": ("Parasol Plażowicza", "Sunbather Parasol", 31, 3500,
+                                  {"bron": 39, "Intelligence": 6}, {"bron": 5, "Intelligence": 1}),
     "pustynia_zwykly_zaklinacz": ("Kostur Zaklinacza Węży", "Snake Charmer Staff", 33, 4050,
                                   {"bron": 46, "Intelligence": 7}, {"bron": 5, "Intelligence": 1}),
 })
@@ -132,8 +135,8 @@ TARCZE["zwiniety_skarabeusz"] = ("Curled Scarab Shield", "pustynia_epik_skarabeu
                                  {"Constitution": 10, "tarcza": 0.09}, {"Constitution": 1, "tarcza": 0.01})
 TARCZE["straznik_karawany"] = ("Caravan Guard Shield", "pustynia_rzadki_karawana", 35, 3450,
                                {"Constitution": 9, "tarcza": 0.08}, {"Constitution": 1, "tarcza": 0.01})
-TARCZE["sito"] = ("Sieve Shield", "pustynia_zwykly_piaskownica", 31, 3000,
-                  {"Constitution": 8, "tarcza": 0.07}, {"Constitution": 1, "tarcza": 0.01})
+TARCZE["sito"] = ("Sieve Shield", "pustynia_zwykly_piaskownica", 31, 2600,
+                  {"Constitution": 7, "tarcza": 0.06}, {"Constitution": 1, "tarcza": 0.01})
 TARCZE["lisc_opuncji"] = ("Prickly Pear Pad Shield", "pustynia_zwykly_kaktus", 33, 3000,
                           {"Constitution": 8, "tarcza": 0.07}, {"Constitution": 1, "tarcza": 0.01})
 REJESTR = os.path.join(TU, "sety_pustynia_ikony.json")
@@ -229,6 +232,7 @@ def wpisy_zbroi():
     for zid, z, p in przedmioty_zbroi():
         gra, mn, poziom = _rzadkosc(zid)
         poziom = POZIOM_SETU.get(zid, poziom)   # Karol 18.12 (zadanie: zwykłe Pustyni)
+        mn = MNOZNIK_SETU.get(zid, mn)          # Karol 18.12 (zadanie: osobne liczby zwykłych 31 i 33)
         klasa, slot = z["klasa"], SLOT[p["rzecz"]]
         baza, krok, cena = LICZBY_ZBROI[(klasa, slot)]
         nazwa_setu = z["nazwa"].split(" — ")[0]

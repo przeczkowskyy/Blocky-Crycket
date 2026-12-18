@@ -1272,13 +1272,13 @@
    "nr_stopnia": 4,
    "slot": "Weapon",
    "sprzedawany": true,
-   "cena": 3500,
+   "cena": 3000,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 46,
-    "Strength": 6
+    "bron": 39,
+    "Strength": 5
    },
    "krok": {
     "bron": 5,
@@ -1432,13 +1432,13 @@
    "nr_stopnia": 4,
    "slot": "Weapon",
    "sprzedawany": true,
-   "cena": 3450,
+   "cena": 2950,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "bron": 46,
-    "Luck": 6
+    "bron": 39,
+    "Luck": 5
    },
    "krok": {
     "bron": 5,
@@ -1720,13 +1720,13 @@
    "nr_stopnia": 4,
    "slot": "Weapon",
    "sprzedawany": true,
-   "cena": 4050,
+   "cena": 3500,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1.75,
    "baza": {
-    "bron": 46,
-    "Intelligence": 7
+    "bron": 39,
+    "Intelligence": 6
    },
    "krok": {
     "bron": 5,
@@ -2216,13 +2216,13 @@
    "nr_stopnia": 4,
    "slot": "OffHand",
    "sprzedawany": true,
-   "cena": 3000,
+   "cena": 2600,
    "poziom": 31,
    "podstawowy": false,
    "waga": 1,
    "baza": {
-    "Constitution": 8,
-    "tarcza": 0.07
+    "Constitution": 7,
+    "tarcza": 0.06
    },
    "krok": {
     "Constitution": 1,
