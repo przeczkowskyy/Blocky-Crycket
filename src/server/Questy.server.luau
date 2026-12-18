@@ -110,6 +110,8 @@ local NAGRODY: { [string]: { any } } = {
 	o_straznik_dzungla = { 20, "gems" },
 	o_walki_dzungla = { 1500, "fish" },
 	-- Karol 18.12 (D-302): Pustynia — robocze, do przeliczenia przy optymalizacji (D-280)
+	-- Karol 18.12 (zadanie: braki Pustyni — przelot): DESERT EXPLORER jak o_dzungla (300 → 500 → 700 rybek)
+	o_pustynia = { 700, "fish" },
 	o_straznik_pustynia = { 25, "gems" },
 	o_walki_pustynia = { 2000, "fish" },
 }
@@ -150,7 +152,8 @@ local OSIAGNIECIA: { any } = {
 	{ id = "o_jajka30", nazwa = "PET MASTER", opis = "Hatch eggs", licznik = "jajka", cel = 30 },
 	{ id = "o_straznik_dzungla", nazwa = "JUNGLE GUARDIAN", opis = "Defeat the Jungle Guardian", licznik = "atr:PokonalStraznikaDzungli", cel = 1 },
 	{ id = "o_walki_dzungla", nazwa = "JUNGLE HUNTER", opis = "Win fights in the Jungle", licznik = "walki_dzungla", cel = 50 },
-	-- Karol 18.12 (D-302): bez „DESERT EXPLORER” — Pustynia nie ma jeszcze przelotu pierwszego wejścia (WidzialPrzelotPustyni)
+	-- Karol 18.12 (zadanie: braki Pustyni): przelot pierwszego wejścia w Pustyni działa (swiat/cutscenka_biomu → WidzialPrzelotPustyni)
+	{ id = "o_pustynia", nazwa = "DESERT EXPLORER", opis = "Enter the Desert", licznik = "atr:WidzialPrzelotPustyni", cel = 1 },
 	{ id = "o_straznik_pustynia", nazwa = "DESERT GUARDIAN", opis = "Defeat the Hourglass Guardian", licznik = "atr:PokonalStraznikaPustyni", cel = 1 },
 	{ id = "o_walki_pustynia", nazwa = "DESERT HUNTER", opis = "Win fights in the Desert", licznik = "walki_pustynia", cel = 50 },
 }
