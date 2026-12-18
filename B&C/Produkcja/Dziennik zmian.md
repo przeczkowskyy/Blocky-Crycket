@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 02:15 · Claude Code u Karola (sesja nocna: Pustynia otwarta dla graczy — D-302, w porannej publikacji)
+- **Otwarcie (D-302):** mapa Pawła przemianowana `PustyniaPasSzkic` → `PustyniaPas` (bez przebudowy; `swiat/pustynia_pas/*`, dźwięki `swiat/dzwiek_gra`), warstwa gry `swiat/pustynia_pas_gra` bez blokady wydania, wpis w `tools/publikacja_bc.json` (sprawdzenie wydania: 26 pakietów OK). Dżungla sama zdejmuje „coming soon”; bez Strażnika Dżungli gracz jest cofany przy bramie.
+- **Teleport:** DESERT odblokowuje się po Strażniku Dżungli, przybycie do Oazy, punkty Start, cztery strefy i Strażnik; piramida w makiecie przesunięta (stała na figurkach), `TeleportChmury` przebudowany. **AutoWalka:** `PustyniaPasGra` w `src/server/AutoWalka.server.luau`.
+- **Questy:** walki Pustyni liczą się do questów (wcześniej `Questy.server.luau` ich nie widział); nowe cele DESERT GUARDIAN (25 Diamentów) i DESERT HUNTER (50 walk, 2000 Rybek) — nagrody robocze do D-280; bez DESERT EXPLORER, póki brak przelotu. Próba questów 7/7.
+- **Poprawka przy okazji:** `src/client/TeleportEtykietyClient` — od 16.12 otwarcie Teleportu dawało błąd i nakładka TELEPORT (tytuł, napisy, LOCKED) się nie pokazywała; naprawione.
+- **Sprawdzenie:** testy Pustyni 13/13, próba Play bez przełącznika 18/18 (brama, walki 4 gatunków, łup, Strażnik Klepsydry, jajko, Index, teleport z miasta), 0 błędów Pustyni. Zrzuty `swiat/pustynia_pas_gra/klatki/06–08`.
+- **Braki po otwarciu** (zadanie): przelot pierwszego wejścia, poradnik, biżuteria, żetony kowala, miniatura płytki DESERT.
+- **Pliki Pawła** (na polecenie Karola, komentarze „Karol 18.12”): `swiat/pustynia_pas*`, `swiat/jajka_candy/studio/ustaw_pustynia.luau`, `src/server/{AutoWalka,Questy}`, `src/client/TeleportEtykietyClient`. Commity 83d9011d, a89069ff.
+
 ## 2026-12-18 01:45 · Claude Code u Karola (sesja nocna: auto-akcepty wg D-301; rzadkie sety Pustyni w grze)
 - **Auto-akcepty nocne (D-301; Karol nie odpowiedział od 17.12 wieczór, sprawy nie rozpatrywał — każdy do cofnięcia rano):**
   - pytanie 244 → (a): potwory Pustyni zostają w stylu Pawła, Pustynia otwarta dla graczy w porannej publikacji — **D-302**;
