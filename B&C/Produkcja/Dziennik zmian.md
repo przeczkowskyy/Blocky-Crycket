@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 15:35 · Claude Code u Karola (wydanie 1681: stare bronie w kuźni, okna na telefonie)
+- **Opublikowana wersja 1681 (15:30)**: 20 starych broni zestawów jako przedmioty kuźni (`klasyk_*`, szczeble zwykłych przedmiotów Lasu, Bagna i Dżungli, kołczan na plecach w świecie i walce, Index z nowymi wpisami zamiast starych) oraz biżuteria, enchanter i sklep Robux ułożone na telefon (Karol: „Tak jest” na kolejne okna). Kontrola przed wydaniem i próby po nim zgodne.
+- Modele 17 sztuk (agent, 12:57–13:56): wszystkie z odstępem od ciała ≥ +0,05 studa w spoczynku, chodzie i ataku; słabsze miejsca do ewentualnej poprawki — tasak z kości odwrócony względem ikony (szeroka strona od ciała), uproszczone płytki tarczy ze skorupy i kolce złotego miecza Dżungli, miecz Gaju 4286 trójkątów (ponad 4000).
+- Kuźnia na telefon czeka na kolejny krok; okienka nad oknami (karta klejnotu, szanse zaklęć, potwierdzenie zakupu) jeszcze nie są ułożone pod telefon.
+- Pliki: [[Zadania]].
+
 ## 2026-12-18 15:25 · Claude Code u Karola (sklep Robux na telefonie)
 - Trzecie okno z listy Karola po pilocie SKILLS. Sklep Robux ma na telefonie wyższe karty, nazwy i opisy o stałym rozmiarze (zmniejszane do ok. 11 px tylko przy najdłuższych), guziki ceny 104 px projektu, większy X, licznik Diamentów z plusem i dymek „PSSST… WANNA BUY?”. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: sklep Robux na telefonie)`; korzysta z modułu `OknoTelefon`.
 - Pomiar (Galaxy A06 poziomo), przed → po: napisy < 11 px 0 → 0, przyciski < 32 px 3 → 0 (plus Diamentów, cztery guziki BUY, X), ucięte 0 → 0. Komputer: te same liczby, zrzuty różnią się o 0,5% pikseli (tło gry).
