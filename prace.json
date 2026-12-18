@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T21:24:24+01:00",
+ "aktualizacja": "2026-12-18T21:27:09+01:00",
  "prace": [
   {
    "id": "poprawki-testerow-1812",
@@ -32,6 +32,24 @@
     "src/server/Przepustki.server.luau",
     "src/client/SklepRobuxClient.client.luau",
     "src/server/AutoWalka.server.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "tarcza-blizej",
+   "tytul": "Tarcza bliżej ciała",
+   "stan": "w_toku",
+   "start": "2026-12-18T21:27:09+01:00",
+   "koniec_szacowany": "2026-12-18T22:57:09+01:00",
+   "aktualizacja": "2026-12-18T21:27:09+01:00",
+   "obszary": [
+    "swiat/postacie/tarcze_chwyt.py",
+    "swiat/postacie/tarcze_gra.py",
+    "swiat/postacie/wynik/bronie_gladkie/tarcze_*.json",
+    "swiat/postacie/wynik/bronie_gladkie/stare_zestawy_wdrozenie.json",
+    "swiat/stroje_proba/zrodla/DaneStrojow*.luau",
+    "studio:BronieKlas"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
