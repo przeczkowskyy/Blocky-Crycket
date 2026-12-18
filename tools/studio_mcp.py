@@ -22,6 +22,7 @@ import base64
 import json
 import os
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -179,6 +180,17 @@ class StudioMCP:
                 sys.path.insert(0, tu)
             import zapis_prob  # noqa: E402
             return zapis_prob.play(self._call, arguments, timeout, StudioError)
+        if name == "screen_capture" and not (arguments or {}).get("datamodel_type"):
+            # Karol 18.12 (zadanie: regresja): narzędzie Studio wymaga teraz datamodel_type („datamodel_type is
+            # required”) — ok. 30 prób woła zrzut bez niego; domyślnie widok gracza w Play (Client), inaczej Edit
+            arguments = dict(arguments or {})
+            st = self._call("get_studio_state", {k: v for k, v in arguments.items() if k == "studio_id"}, 60)
+            tekst = st.get("text") or ""
+            m = re.search(r"Focused DataModel in the viewport:\s*(\w+)", tekst)
+            if m and m.group(1) in ("Edit", "Client"):
+                arguments["datamodel_type"] = m.group(1)
+            else:
+                arguments["datamodel_type"] = "Client" if "Client" in tekst.split("Focused DataModel")[0] else "Edit"
         return self._call(name, arguments, timeout)
 
     def _call(self, name, arguments=None, timeout=None):

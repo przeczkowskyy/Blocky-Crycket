@@ -529,8 +529,11 @@ def main():
             zapisz("B03", w3)
             zn = w3.get("znacznikNad")
             odl_zn = math.hypot(zn[0] - gn_b[0], zn[2] - gn_b[2]) if isinstance(zn, list) else None
-            punkt("B03", w3.get("krok") == "f_jajko_" + kraina_b and w3.get("cel") == "jajko" and odl_zn is not None
-                  and odl_zn < 6.0, "krok %s (%r), kraina %s, jajko %s, kupione %s, znacznik %s st od jajka" % (
+            # Karol 18.12 (zadanie: regresja): podpowiedzi celu (Workspace/WskazowkiGry) zdjęte 17.12 („Wywal zupełnie te
+            # GOALE”) — bez kontenera punkt „?” (nie dotyczy), nie BŁĄD
+            punkt("B03", None if w3.get("brak") else (w3.get("krok") == "f_jajko_" + kraina_b and w3.get("cel") == "jajko"
+                  and odl_zn is not None and odl_zn < 6.0), "nie dotyczy: brak Workspace/WskazowkiGry (podpowiedzi celu zdjęte 17.12)"
+                  if w3.get("brak") else "krok %s (%r), kraina %s, jajko %s, kupione %s, znacznik %s st od jajka" % (
                       w3.get("krok"), w3.get("tekst"), w3.get("kraina"), w3.get("jajko"), w3.get("kupione"),
                       None if odl_zn is None else round(odl_zn, 1)))
             # ============================================================ B04 kupno prawdziwym E + wyklucie

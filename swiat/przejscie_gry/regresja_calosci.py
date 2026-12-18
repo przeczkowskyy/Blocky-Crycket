@@ -32,6 +32,8 @@ PROBY = [
     ("las-pas", ["swiat/las_pas_gra/testy/proba_play.py", "{w}/las_pas", "--bez-zrzutow"], 1500),
     ("bagno", ["swiat/bagno_pas_gra/testy/proba_play.py", "{w}/bagno", "--bez-zrzutow"], 1800),
     ("dzungla", ["swiat/dzungla_pas_gra/testy/proba_play.py", "{w}/dzungla", "--bez-zrzutow"], 1800),
+    # 18.12.2026: Pustynia otwarta dla graczy (D-302, wersja 1626)
+    ("pustynia", ["swiat/pustynia_pas_gra/testy/proba_play.py", "{w}/pustynia", "--bez-zrzutow"], 1800),
     ("stan gracza", ["swiat/stan_gracza/testy/proba_play.py", "{w}/stan", "--bez-m6", "--bez-zrzutow"], 1500),
     ("pety", ["swiat/pety_proba/testy/proba_play.py", "{w}/pety", "--bez-zrzutow"], 1500),
     ("pety bagno", ["swiat/pety_proba/testy/proba_play.py", "{w}/pety_bagno", "--bagno", "--bez-zrzutow"], 1500),
