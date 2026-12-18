@@ -2681,3 +2681,11 @@ Gra: bc
 
 Szczegóły: `swiat/kuznia/ustawienia.json` (kraina `pustynia`), README kuźni. Zdanie agenta (D-114): (a) — Pustynia jest zamknięta dla graczy, a pełny balans i tak przyjdzie z optymalizacją ekonomii; liczby są w jednym pliku. Zmienię zdanie, jeśli testerzy po otwarciu Pustyni nie będą mieli Rybek na pierwsze wykucie po 20 minutach gry.
 **Odpowiedź:** (a) — koszty 650 / 1000 Rybek zostają, do sprawdzenia przy balansie (D-280) (auto-akcept nocny wg D-301 — Karol sprawy nie rozpatrywał, do cofnięcia rano).
+
+## 251. Karol: stare okno kowala — usunąć czy przywrócić?
+- Okno BLACKSMITH (ulepszanie +1 i SCRAP, z 24.11) od 3.12 nie otwiera się w grze: E przy kowalu otwiera kuźnię, a jej strona UPGRADE ma własne okno. Okno otwiera już tylko zdarzenie z prób.
+- Dlatego nie układałem go pod telefon (pety i tablica questów zrobione). Jego SCRAP to rozbiórka, którą propozycja D-197 zastępuje sprzedażą w EQ (ta już działa).
+- (a) usunąć okno i jego skrypt (gra bez starych prototypów, jak chciałeś 26.11); (b) zostawić, jak jest; (c) przywrócić w grze i ułożyć pod telefon.
+Gra: bc
+
+Szczegóły: `src/client/OknoKowalaClient.client.luau` + `src/gui/OknoKowala.model.json` (pliki Pawła) słuchają `HUDButtonPressed` „Upgrade”; strzał „Upgrade” usunął commit Pawła b5a2fe98 (3.12, strona UPGRADE w kuźni). Z okna korzysta jeszcze próba `swiat/brama_klodka/testy/proba_krola.py` i pomiar `tools/studio/ui_okna_telefon.py` (Kowal). Zdanie agenta (D-114): (a) — okna nikt nie widzi, a utrzymanie go kosztuje przy każdej zmianie okien; zmienię zdanie, jeśli rozbiórka ma wrócić.

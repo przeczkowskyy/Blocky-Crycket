@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 16:55 · Claude Code u Karola (stare okno kowala — wstrzymane)
+- Trzecie okno z partii (kowal) **nie zostało ułożone pod telefon**: okno BLACKSMITH (`OknoKowalaClient`) od 3.12 nie otwiera się w grze — E przy kowalu otwiera kuźnię, a jej UPGRADE ma własną stronę (już ułożoną pod telefon). Okno otwiera tylko zdarzenie z prób. Praca nad nim byłaby dla nikogo; pytanie do Karola: usunąć, zostawić czy przywrócić ([[Pytania otwarte]] 251).
+- Pomiar przed (dla porządku, Galaxy A06): napisy < 11 px 15, przyciski < 32 px 10, ucięte 2; komputer 0/0/0.
+- Pliki: [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-18 16:50 · Claude Code u Karola (tablica questów na telefonie)
 - Druga z ostatniej partii dużych okien. Wiersze questów i kafle DAILY / GOALS miały już układ telefonu (15–16.12); teraz rama i licznik postępu. Na komputerze bez zmian. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: Tablica questów na telefonie)`.
 - **Rama:** X ok. 35 px ekranu (był 30), większy licznik Rybek z „+” ok. 34 px (był 20×26), komunikat pod listą stałym rozmiarem ok. 11–12 px (był ok. 8 px). **Wiersz:** pasek postępu krótszy, licznik szerszy — „5000 / 5000” miał 8 px, teraz mieści się w ≥ 11 px.
