@@ -48,9 +48,13 @@ PLAN = [
     ("SkillTree", ("hud", "Skills"), ("hud", "Skills"), None),
     ("SkillTree_SKILLS", ("hud", "SkillsTab"), ("hud", "Skills"), None),
     ("Index", ("hud", "Index"), ("hud", "Index"), None),
+    # Karol 18.12 (zadanie: Index na telefonie): zakładka ITEMS (HUD „IndexItems” otwiera Index wprost na niej)
+    ("Index_ITEMS", ("hud", "IndexItems"), ("hud", "Index"), None),
     ("Pets", ("hud", "Pets"), ("hud", "Pets"), None),
     ("SklepRobux", ("hud", "Shop"), ("hud", "Shop"), None),
     ("Kuznia", ("hud", "Forge"), ("hud", "Forge"), None),
+    # Karol 18.12 (zadanie: Kuźnia na telefonie): strona UPGRADE kuźni (OknoMiejsca „ulepszanie_kuzni”)
+    ("Kuznia_UPGRADE", ("miejsce", "ulepszanie_kuzni"), ("hud", "Forge"), None),
     ("Kowal", ("hud", "Upgrade"), None, None),
     ("Enchanter", ("hud", "Enchanter"), ("hud", "Enchanter"), None),
     ("Bizuteria", ("miejsce", "bizuteria"), ("hud", "Enchanter"), None),

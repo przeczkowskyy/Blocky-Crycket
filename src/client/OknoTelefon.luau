@@ -15,6 +15,9 @@
 	                                                -- przy zmianie tekstu dopasowuje się sam (póki układ telefonu trwa)
 	T:przywroc()                                    -- wszystko z powrotem (komputer)
 	OknoTelefon.telefon()                           -- czy ekran jest telefonem (CandyOkno.telefon())
+	OknoTelefon.napisStaly(t, px, min?, props?)     -- Karol 18.12 (zadanie: kuźnia, EQ, Index na telefonie): to samo co
+	                                                -- T:napis dla napisu rysowanego na nowo przy każdym odświeżeniu
+	                                                -- (kafle, wiersze) — bez zapamiętywania, bo napis ginie przy przerysowaniu
 ]]
 local RS = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
@@ -61,6 +64,44 @@ local function bok(o: Instance?, os: string): number
 end
 M.bok = bok
 
+-- największy rozmiar od px w dół do min, przy którym tekst mieści się w polu napisu (wspólne dla T:dopasuj i napisStaly)
+function M._rozmiar(t: Instance, px: number, min: number)
+	local l = t :: any
+	local w = bok(l, "X") * 0.95 - 2 -- zapas: napis na ekranie bywa o kilka % szerszy niż GetTextSize
+	local h = bok(l, "Y")
+	if l.AutomaticSize == Enum.AutomaticSize.X or l.AutomaticSize == Enum.AutomaticSize.XY then
+		w = 1e5
+	end
+	local r = px
+	local f = czcionka(l)
+	while r > min do
+		local v = TextService:GetTextSize(l.Text, r, f, Vector2.new(if l.TextWrapped then w else 1e5, 1e5))
+		if v.X <= w and (h <= 0 or v.Y <= h + 2) then
+			break
+		end
+		r -= 1
+	end
+	l.TextSize = r
+end
+
+-- Karol 18.12 (zadanie: kuźnia, EQ, Index na telefonie): napis rysowany na nowo przy każdym odświeżeniu — stały rozmiar
+-- (bez TextScaled) zmniejszany do min, gdy się nie mieści; bez zapamiętywania wartości (napis ginie przy przerysowaniu)
+function M.napisStaly(t: Instance?, px: number, min: number?, props: { [string]: any }?)
+	if not t then
+		return
+	end
+	local l = t :: any
+	for k, v in pairs(props or {}) do
+		l[k] = v
+	end
+	l.TextScaled = false
+	local c = t:FindFirstChildOfClass("UITextSizeConstraint")
+	if c then
+		c.MaxTextSize, c.MinTextSize = 100, 1
+	end
+	M._rozmiar(t, px, min or M.PX_MIN)
+end
+
 export type Uklad = {
 	aktywny: boolean,
 	ustaw: (self: Uklad, o: Instance?, props: { [string]: any }) -> (),
@@ -95,22 +136,7 @@ function M.nowy(): any
 		if not (c and t and self.aktywny) then
 			return
 		end
-		local l = t :: any
-		local w = bok(l, "X") * 0.95 - 2 -- zapas: napis na ekranie bywa o kilka % szerszy niż GetTextSize
-		local h = bok(l, "Y")
-		if l.AutomaticSize == Enum.AutomaticSize.X or l.AutomaticSize == Enum.AutomaticSize.XY then
-			w = 1e5
-		end
-		local r = c.px
-		local f = czcionka(l)
-		while r > c.min do
-			local v = TextService:GetTextSize(l.Text, r, f, Vector2.new(if l.TextWrapped then w else 1e5, 1e5))
-			if v.X <= w and (h <= 0 or v.Y <= h + 2) then
-				break
-			end
-			r -= 1
-		end
-		l.TextSize = r
+		M._rozmiar(t, c.px, c.min)
 	end
 
 	function T:napis(t: Instance?, px: number, min: number?, props: { [string]: any }?)

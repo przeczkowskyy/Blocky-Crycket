@@ -32,6 +32,7 @@ local Atrapa = require(script.Parent:WaitForChild("KuzniaAtrapa"))
 local Serwer = require(script.Parent:WaitForChild("KuzniaSerwer")) :: any
 local Dostawca: any = if Serwer.dostepny() then Serwer else Atrapa
 local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: Kuźnia na telefonie)
 -- ekwipunek gracza: wykuty przedmiot trafia do plecaka (Paweł 1.12)
 local okStan, Ekwipunek = pcall(function()
 	return require(script.Parent:WaitForChild("EkwipunekStan", 10)) :: any
@@ -136,8 +137,8 @@ end
 
 -- FORGE / UPGRADE na płycie okna, nad polem (makieta 21)
 -- 14.12.2026: zakładki 10 px wyżej (y 143 → 133), jak u maga (#18.1: „przyklejone do ramki”)
-local tabForge = zakladkaGuzik(panel, "FORGE", P(242, 133), 214, 60, 32)
-local tabUpgrade = zakladkaGuzik(panel, "UPGRADE", P(474, 133), 214, 60, 32)
+local tabForge, tabForgeLbl = zakladkaGuzik(panel, "FORGE", P(242, 133), 214, 60, 32) -- Karol 18.12 (zadanie: Kuźnia na telefonie): napisy dla układu telefonu
+local tabUpgrade, tabUpgradeLbl = zakladkaGuzik(panel, "UPGRADE", P(474, 133), 214, 60, 32)
 ustawZakladke(tabForge, true)
 
 ------------------------------------------------------------ FORGE: lewy panel — zakładki i katalog
@@ -156,6 +157,7 @@ local katalog = new("ScrollingFrame", { Name = "Katalog", BackgroundTransparency
 	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, stronaKuzni)
 new("UIGridLayout", { CellSize = rozm(88, 88), CellPadding = rozm(14, 14), HorizontalAlignment = Enum.HorizontalAlignment.Center,
 	SortOrder = Enum.SortOrder.LayoutOrder }, katalog)
+local telUklad = false -- Karol 18.12 (zadanie: Kuźnia na telefonie): okno w układzie telefonu (ukladTelefonu niżej)
 new("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, katalog)
 local znalezione = Rama.tresc(stronaKuzni, "", { AnchorPoint = SRODEK, Position = Q(421, 878), Size = rozm(380, 30), TextColor3 = NIEB, ZIndex = 4 }, 24)
 
@@ -190,6 +192,7 @@ local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodpowiedzWsadu", Ancho
 local SZANSA_PX = 34
 local SZANSA_W, SZANSA_H, SZANSA_ODST = 98, 46, 9
 local szanseLbl: { [string]: TextLabel } = {}
+local pigulkiSzans: { GuiObject } = {} -- Karol 18.12 (zadanie: Kuźnia na telefonie): w kolejności rzadkości
 do
 	local n = #Dane.RzadkosciKuzni
 	for i, rz in ipairs(Dane.RzadkosciKuzni) do
@@ -199,6 +202,7 @@ do
 		local napis = p:FindFirstChild("Napis") :: TextLabel
 		napis.Size = UDim2.fromScale(0.86, 0.8)
 		szanseLbl[rz.id] = napis
+		pigulkiSzans[i] = p
 	end
 end
 local licznik = Rama.tresc(stronaKuzni, "", { Name = "Licznik", AnchorPoint = SRODEK, Position = Q(945, 756), Size = rozm(300, 32), TextColor3 = NIEB, ZIndex = 4 }, 28)
@@ -240,7 +244,7 @@ Rama.napis(stronaKuzni, "LOOT", { AnchorPoint = SRODEK, Position = Q(1483, 272),
 local lup = new("ScrollingFrame", { Name = "Lup", BackgroundTransparency = 1, BorderSizePixel = 0, Position = Q(1268, 306),
 	Size = rozm(440, 610), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6,
 	ScrollBarImageColor3 = NIEB, ZIndex = 4 }, stronaKuzni)
-new("UIGridLayout", { CellSize = rozm(112, 112), CellPadding = rozm(18, 24), SortOrder = Enum.SortOrder.LayoutOrder }, lup)
+local siatkaLupu = new("UIGridLayout", { CellSize = rozm(112, 112), CellPadding = rozm(18, 24), SortOrder = Enum.SortOrder.LayoutOrder }, lup) -- Karol 18.12 (zadanie: Kuźnia na telefonie): referencja
 -- odstęp u góry na plakietki „+n” wystające nad kafel (Paweł 15.12: ucięte plusiki w górnym rzędzie)
 new("UIPadding", { PaddingLeft = UDim.new(0, 23), PaddingTop = UDim.new(0, 24), PaddingBottom = UDim.new(0, 10) }, lup)
 -- ramka składnika według rangi potwora, z którego wypada
@@ -397,10 +401,15 @@ local function rysujListy()
 			Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.66, 0.66), ImageTransparency = if jest then 0 else 0.55, ZIndex = 6 }, ramka)
 		-- D-283: zamiast „+szczęście” pozycja składnika w krainie (I zwykły z początku krainy … V Strażnik) w kolorze krainy
 		local kr = Dane.KrainaPoId[s.kraina or ""]
-		Rama.napis(b, RZYMSKIE[s.pozycja or 0] or "", { Position = UDim2.fromScale(-0.08, -0.08), Size = UDim2.fromScale(0.5, 0.26),
+		local rzymska = Rama.napis(b, RZYMSKIE[s.pozycja or 0] or "", { Position = UDim2.fromScale(-0.08, -0.08), Size = UDim2.fromScale(0.5, 0.26),
 			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = if kr then kr.kolor else ZIELONY_TXT, ZIndex = 8 }, 24, 2.5)
-		Rama.napis(b, "x" .. Liczby.skrot(s.ile), { AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1.06, 1.04), Size = UDim2.fromScale(0.6, 0.26),
+		local ileLbl = Rama.napis(b, "x" .. Liczby.skrot(s.ile), { AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1.06, 1.04), Size = UDim2.fromScale(0.6, 0.26),
 			TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 8 }, 22, 2.5)
+		if telUklad then
+			-- Karol 18.12 (zadanie: Kuźnia na telefonie): pozycja w krainie i liczba sztuk stałym rozmiarem (≥ 11 px ekranu)
+			OknoTelefon.napisStaly(rzymska, OknoTelefon.PX, OknoTelefon.PX_MIN, { Position = UDim2.fromOffset(-8, -12), Size = rozm(76, 44) })
+			OknoTelefon.napisStaly(ileLbl, OknoTelefon.PX, OknoTelefon.PX_MIN, { Position = UDim2.new(1, 8, 1, 8), Size = rozm(118, 44) })
+		end
 		Rama.sprezyna(b)
 		b.Activated:Connect(function()
 			if zajete then
@@ -676,12 +685,80 @@ tabForge.Activated:Connect(function()
 	przelacz(false)
 end)
 
+------------------------------------------------------------ Karol 18.12 (zadanie: Kuźnia na telefonie): układ na telefon
+-- Wzór: okno maga (OknoEnchanteraClient, ukladTelefonu). Okno maleje na Galaxy A06 do ok. 0,31, więc napisy mają tu
+-- ≥ 36 px projektu (≥ 11 px ekranu), a przyciski ≥ 104 px (≥ 32 px). Rama: zakładki FORGE / UPGRADE jako wysokie
+-- pigułki 212 × 104, X 112 px, większy licznik Rybek z większym „+”, większy komunikat. FORGE: WEAPONS / ARMOR po
+-- 212 × 104 nad katalogiem (katalog niższy, przewija się), większe „Found x / y”; środek ciaśniej w pionie — mniejsza
+-- sylwetka, gniazda 104 px, pigułki szans 104 × 54, większy licznik, FORGE i „?” po 104 px wysokości; LOOT: pozycja
+-- w krainie i liczba sztuk stałym rozmiarem, większe odstępy rzędów. Strona UPGRADE: układ telefonu OknoUlepszania (ten
+-- sam co UPGRADE biżuterii u maga). Układ wybiera się przy otwarciu okna; na komputerze bez zmian (OknoTelefon
+-- przywraca pierwotne wartości).
+local TelRama = OknoTelefon.nowy()
+local function ukladTelefonu()
+	local tel = OknoTelefon.telefon()
+	if tel == telUklad then
+		return
+	end
+	telUklad = tel
+	TelRama:przywroc()
+	if tel then
+		local PX, MIN = OknoTelefon.PX, OknoTelefon.PX_MIN
+		TelRama.aktywny = true
+		-- zakładka z grafiki pigułki rozciągana 9-polowo (jak u maga), napis 40 px
+		local function zakladkaTel(b: ImageButton, t: TextLabel, pos: UDim2)
+			TelRama:ustaw(b, { Position = pos, Size = rozm(212, 104), ScaleType = Enum.ScaleType.Slice, SliceCenter = Rect.new(59, 59, 346, 61),
+				SliceScale = 104 / 120 })
+			TelRama:napis(t, 40, MIN, { Position = UDim2.fromScale(0.5, 0.48), Size = rozm(196, 60) })
+		end
+		zakladkaTel(tabForge, tabForgeLbl, P(206, 141))
+		zakladkaTel(tabUpgrade, tabUpgradeLbl, P(424, 141))
+		TelRama:ustaw(r.zamknijPrzycisk, { Size = rozm(112, 112) })
+		local rybki = panel:FindFirstChild("Rybki")
+		if rybki then
+			TelRama:ustaw(rybki, { Position = P(1512, 133), Size = rozm(330, 97) })
+			TelRama:napis(rybki:FindFirstChild("Liczba"), 44, MIN, { Size = rozm(160, 62) })
+			TelRama:ustaw(rybki:FindFirstChild("Plus"), { Size = rozm(104, 110) })
+		end
+		TelRama:napis(toast, 40, MIN, { Size = rozm(1200, 52) })
+		-- FORGE, lewy panel: WEAPONS / ARMOR, katalog, „Found x / y”
+		zakladkaTel(tabs.Weapons.b, tabs.Weapons.t, Q(313, 298))
+		zakladkaTel(tabs.Armor.b, tabs.Armor.t, Q(529, 298))
+		TelRama:ustaw(katalog, { Position = Q(207, 360), Size = rozm(428, 476), ScrollBarThickness = 14 })
+		TelRama:napis(znalezione, PX, MIN, { Position = Q(421, 878), Size = rozm(410, 46) })
+		-- środek: sylwetka, rodzaj, gniazda, podpowiedź, szanse, licznik, FORGE i „?”
+		TelRama:ustaw(sylwetka, { Position = Q(945, 330), Size = rozm(170, 170) })
+		TelRama:ustaw(znakSylwetki, { Position = Q(952, 322), Size = rozm(110, 110) })
+		TelRama:napis(rodzajLbl, 40, MIN, { Position = Q(945, 440), Size = rozm(540, 48) })
+		for i, ui in ipairs(gniazdaUI) do
+			TelRama:ustaw(ui.b, { Position = Q(945 + (i - (Dane.SLOTY + 1) / 2) * 120, 526), Size = rozm(104, 104) })
+			TelRama:napis(ui.n, PX, MIN, { Position = UDim2.fromScale(0.97, 0.84), Size = rozm(84, 42) })
+		end
+		TelRama:napis(podgladLbl, PX, MIN, { Position = Q(945, 606), Size = rozm(540, 46) })
+		local n = #pigulkiSzans
+		for i, p in ipairs(pigulkiSzans) do
+			TelRama:ustaw(p, { Position = Q(945 + (i - (n + 1) / 2) * 109, 666), Size = rozm(104, 54) })
+		end
+		for _, l in pairs(szanseLbl) do
+			TelRama:napis(l, PX, MIN, { Size = rozm(98, 48) })
+		end
+		TelRama:napis(licznik, PX, MIN, { Position = Q(945, 722), Size = rozm(440, 44) })
+		TelRama:ustaw(forgeBtn, { Position = Q(876, 826), Size = rozm(392, 104) })
+		TelRama:ustaw(pytajnik, { Position = Q(1150, 826), Size = rozm(104, 104) })
+		-- LOOT: napisy kafli rysuje rysujListy (telUklad); tu pasek przewijania i odstęp rzędów na większe napisy
+		TelRama:ustaw(lup, { ScrollBarThickness = 14 })
+		TelRama:ustaw(siatkaLupu, { CellPadding = rozm(18, 34) })
+	end
+	Ulepszanie.uklad(tel)
+end
+
 ------------------------------------------------------------ otwieranie i zamykanie
 local function open()
 	if r.otwarte() then
 		return
 	end
 	pokazOkno(true)
+	ukladTelefonu() -- Karol 18.12 (zadanie: Kuźnia na telefonie)
 	r.otworz()
 	if naUlepszaniu then
 		task.spawn(Ulepszanie.odswiez)
@@ -702,6 +779,19 @@ task.spawn(function()
 		e.Event:Connect(function(name)
 			if name == "Forge" then
 				przelaczOkno()
+			end
+		end)
+	end
+end)
+-- Karol 18.12 (zadanie: Kuźnia na telefonie): OknoMiejsca „kuznia” otwiera kuźnię na FORGE, „ulepszanie_kuzni” — wprost
+-- na UPGRADE (jak „ulepszanie_bizuterii” u maga); próba okien na telefonie otwiera tak obie strony bez klikania
+task.spawn(function()
+	local okna = RS:WaitForChild("OknoMiejsca", 120)
+	if okna and okna:IsA("BindableEvent") then
+		okna.Event:Connect(function(id)
+			if id == "kuznia" or id == "ulepszanie_kuzni" then
+				open()
+				przelacz(id == "ulepszanie_kuzni", true)
 			end
 		end)
 	end

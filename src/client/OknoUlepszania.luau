@@ -118,7 +118,7 @@ function M.zbuduj(ctx: any): any
 	local strona: GuiObject = ctx.strona
 	local KZ = Kit.Kuznia
 	-- Karol 18.12 (zadanie: Biżuteria na telefonie): układ telefonu włącza tylko strona, która woła uklad(true)
-	-- (UPGRADE biżuterii u maga); UPGRADE kuźni go nie woła, więc wygląda jak dotąd
+	-- (UPGRADE biżuterii u maga; od zadania „Kuźnia na telefonie” także UPGRADE kuźni — OknoKuzniClient.ukladTelefonu)
 	local telUklad = false
 	local Y_OS = 621 -- wysokość osi ocen (na telefonie niżej, pod wierszami statystyk)
 
@@ -132,7 +132,7 @@ function M.zbuduj(ctx: any): any
 	Rama.napis(strona, "YOUR ITEMS", { AnchorPoint = SRODEK, Position = Q(446, 272), Size = rozm(400, 46), ZIndex = 4 }, 40, 3.5)
 	local lista = new("ScrollingFrame", { Name = "Lista", Position = Q(212, 310), Size = rozm(470, 606), BackgroundTransparency = 1, BorderSizePixel = 0,
 		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 6, ScrollBarImageColor3 = NIEB, ZIndex = 4 }, strona)
-	new("UIGridLayout", { CellSize = rozm(102, 102), CellPadding = rozm(14, 14), SortOrder = Enum.SortOrder.LayoutOrder }, lista)
+	local siatkaListy = new("UIGridLayout", { CellSize = rozm(102, 102), CellPadding = rozm(14, 14), SortOrder = Enum.SortOrder.LayoutOrder }, lista) -- Karol 18.12 (zadanie: Kuźnia na telefonie): referencja
 	new("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingTop = UDim.new(0, 9), PaddingBottom = UDim.new(0, 9) }, lista)
 	local pusto = Rama.tresc(strona, ctx.pusto or "Forge items first", { AnchorPoint = SRODEK, Position = Q(446, 560), Size = rozm(400, 34), TextColor3 = NIEB,
 		Visible = false, ZIndex = 4 }, 28)
@@ -319,10 +319,17 @@ function M.zbuduj(ctx: any): any
 		local szer, xPl, xIk, xSk = 616, 36, 92, 124
 		if telUklad then
 			krok, h, szer, xPl, xIk, xSk = 110, 104, 646, 48, 116, 154
+			-- Karol 18.12 (zadanie: Kuźnia na telefonie): więcej niż trzy statystyki — wiersze niższe, wszystkie w polu 330 px
+			if n > 3 then
+				krok = math.floor(330 / n)
+				h = krok - 6
+			end
 		end
+		-- Karol 18.12 (zadanie: Kuźnia na telefonie): napis zmniejsza się do 36 px, gdy się nie mieści (długie wartości
+		-- broni „20  +5% > +10%”)
 		local function naTel(l: TextLabel, w: number)
 			if telUklad then
-				l.TextScaled, l.TextSize, l.Size = false, 40, rozm(w, 56)
+				OknoTelefon.napisStaly(l, 40, OknoTelefon.PX_MIN, { Size = rozm(w, 56) })
 			end
 		end
 		for i, s in ipairs(lst) do
@@ -351,7 +358,7 @@ function M.zbuduj(ctx: any): any
 				tekst ..= "  MAX"
 			end
 			naTel(Rama.napis(row, tekst, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 12, h / 2), Size = rozm(260, h * 0.64),
-				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3), 330)
+				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3), 370) -- Karol 18.12 (zadanie: Kuźnia na telefonie): 330 → 370
 			Rama.sprezyna(row)
 			row.Activated:Connect(function()
 				if ctx.zajete() then
@@ -800,6 +807,8 @@ function M.zbuduj(ctx: any): any
 		if tel then
 			T.aktywny = true
 			T:ustaw(lista, { ScrollBarThickness = 14 })
+			-- Karol 18.12 (zadanie: Kuźnia na telefonie): kafle przedmiotów 108 px (102 px dawało 31,9 px ekranu)
+			T:ustaw(siatkaListy, { CellSize = rozm(108, 108), CellPadding = rozm(9, 12) })
 			T:napis(pusto, PX, MIN, { Size = rozm(440, 90), TextWrapped = true })
 			T:napis(slotHint, 40, MIN, { Size = rozm(280, 50) })
 			T:napis(nazwaLbl, 44, MIN, { Position = Q(1060, 268), Size = rozm(646, 54) })
