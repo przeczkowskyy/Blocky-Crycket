@@ -473,6 +473,41 @@ local function dajTarcze(s: any, klasa: string, gracz: Player?)
 	s.tarczaId = a.Name
 end
 
+-- Karol 18.12 (zadanie: stare bronie zestawów): kołczan łuku na plecach kota. To część „Kolczan” akcesorium łuku w
+-- BronieKlas (obok Handle — świat klonuje sam Handle) z zaczepem ZaczepKolczana i atrybutami KotKosc, KotZaczep, KotPos,
+-- KotRot (układ biblioteki postaci, jak tarcza: pos (−x, y, −z), kąty (−rx, ry, −rz)). Łuk w świecie jest schowany
+-- (D-244), a kołczan zostaje na plecach jak część stroju — widać, że kot nosi łuk.
+local function dajKolczan(s: any, klasa: string, gracz: Player?)
+	local a = bronZKowala(gracz, klasa)
+	local k = a and a:FindFirstChild("Kolczan")
+	local z = k and k:FindFirstChild("ZaczepKolczana")
+	if not (k and k:IsA("BasePart") and z and z:IsA("Attachment")) then
+		return
+	end
+	local p, r = trzyLiczby(k:GetAttribute("KotPos")), trzyLiczby(k:GetAttribute("KotRot"))
+	local kosc = s.model:FindFirstChild(k:GetAttribute("KotKosc") or "UpperTorso")
+	local cel = kosc and kosc:FindFirstChild(k:GetAttribute("KotZaczep") or "BodyBackAttachment")
+	if not (p and r and kosc and kosc:IsA("BasePart") and cel and cel:IsA("Attachment")) then
+		return
+	end
+	local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
+	local c0 = cel.CFrame * korekta * z.CFrame:Inverse()
+	local h = k:Clone()
+	for _, d in ipairs(h:GetDescendants()) do
+		if d:IsA("LuaSourceContainer") or d:IsA("JointInstance") or d:IsA("WeldConstraint") then
+			d:Destroy()
+		end
+	end
+	h.Anchored, h.CanCollide, h.CanQuery, h.CanTouch, h.Massless = false, false, false, false, true
+	h.CFrame = kosc.CFrame * c0
+	local w = Instance.new("Weld")
+	w.Name = "SpawKolczana"
+	w.Part0, w.Part1, w.C0 = kosc, h, c0
+	w.Parent = h
+	h.Parent = s.model
+	table.insert(s.czesci, h)
+end
+
 -- agent Karola, 11.12.2026 (Karol: „po założeniu / odłożeniu itemu jest lag”): każda zmiana stroju buduje kota od
 -- nowa, a w Studio wzór rasy niesie AnimSaves (ok. 10 tys. obiektów Pose / Keyframe; w opublikowanej grze usuwa je
 -- serwer — KotyKlatkiPorzadki). Kopia takiego wzoru i natychmiastowe usunięcie klatek w KlipyKota.nowy dawały przy
@@ -526,6 +561,7 @@ local function zbuduj(gracz: Player, rasa: string, klasa: string, char: Model)
 	end
 	dajBron(s, klasa, gracz) -- w pozie spoczynkowej, zanim ruszą klipy
 	dajTarcze(s, klasa, gracz) -- agent Karola, 3.12: tarcza Wojownika na lewej łapie
+	dajKolczan(s, klasa, gracz) -- Karol 18.12 (zadanie: stare bronie zestawów): kołczan łuku na plecach
 	ubierz(s, gracz, klasa, skala) -- strój na kocie (też w pozie spoczynkowej)
 	m.Parent = lokalne
 	if KlipyKota then

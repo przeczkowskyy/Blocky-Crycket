@@ -1,0 +1,1433 @@
+{
+ "status": "propozycja",
+ "wersja": 1,
+ "zrodlo": "Karol 18.12.2026 („2. Tak” po pilocie): 20 starych broni zestawów z gładkimi modelami jako przedmioty kuźni, szczeble jak zwykłe przedmioty krain",
+ "uwaga": "WYGENEROWANE przez swiat/postacie/bronie_stare_zestawy_sklep.py — nie edytować ręcznie. Pula kuźni (swiat/kuznia/dane.py → KATALOGI_BRONI_KUZNI); kowal tego katalogu nie czyta.",
+ "opis": "Stare bronie zestawów pod nowymi id klasyk_<stare id> (format bronie_klas_sklep.json).",
+ "kontener": "ReplicatedStorage/BronieKlas",
+ "przedmioty": [
+  {
+   "id": "klasyk_rycerz_miecz",
+   "nazwa": "Wielki miecz Rycerza",
+   "nazwa_en": "Knight's Greatsword",
+   "opis": "dawna broń zestawu rycerz_miecz z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak kot_rycerz_targowy_miecz (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 150,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_miecz.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_rycerz_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://81010050184802",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -90.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "rycerz_miecz",
+   "szczebel": "kot_rycerz_targowy_miecz"
+  },
+  {
+   "id": "klasyk_rycerz_las_miecz",
+   "nazwa": "Liściasty Miecz Gaju",
+   "nazwa_en": "Leafy Grove Sword",
+   "opis": "dawna broń zestawu rycerz_las_miecz z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak kot_rycerz_mleczarz_miecz (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 425,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 10,
+    "Strength": 2
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_las_miecz.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_rycerz_las_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://134298782898121",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -74.21,
+     -66.98,
+     71.32
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "rycerz_las_miecz",
+   "szczebel": "kot_rycerz_mleczarz_miecz"
+  },
+  {
+   "id": "klasyk_rycerz_bagno_miecz",
+   "nazwa": "Kościany Tasak Topieli",
+   "nazwa_en": "Bone Cleaver",
+   "opis": "dawna broń zestawu rycerz_bagno_miecz z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak bagno_miecz_z_huby (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 20,
+    "Strength": 3
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_bagno_miecz.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "klasyk_rycerz_bagno_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://106183910666893",
+   "rodzaj": "topor",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -45.16,
+     -82.93,
+     93.65
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "bagno",
+   "stare_id": "rycerz_bagno_miecz",
+   "szczebel": "bagno_miecz_z_huby"
+  },
+  {
+   "id": "klasyk_rycerz_dzungla_miecz",
+   "nazwa": "Zębaty Miecz Słońca",
+   "nazwa_en": "Toothed Sun Sword",
+   "opis": "dawna broń zestawu rycerz_dzungla_miecz z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak dzungla_ananasowy_miecz (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1900,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 35,
+    "Strength": 5
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_dzungla_miecz.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "klasyk_rycerz_dzungla_miecz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://126471744550422",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -74.21,
+     -66.98,
+     71.32
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "dzungla",
+   "stare_id": "rycerz_dzungla_miecz",
+   "szczebel": "dzungla_ananasowy_miecz"
+  },
+  {
+   "id": "klasyk_rycerz_tarcza",
+   "nazwa": "Tarcza Rycerza",
+   "nazwa_en": "Knight's Shield",
+   "opis": "dawna broń zestawu rycerz_tarcza z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak tarcza_szalka_wagi (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 110,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.025
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_tarcza.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_rycerz_tarcza",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://78618239304267",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0975,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "rycerz_tarcza",
+   "szczebel": "tarcza_szalka_wagi"
+  },
+  {
+   "id": "klasyk_rycerz_las_tarcza",
+   "nazwa": "Dębowa Tarcza",
+   "nazwa_en": "Oak Shield",
+   "opis": "dawna broń zestawu rycerz_las_tarcza z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak tarcza_pokrywka_garnka (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 200,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 1,
+    "tarcza": 0.03
+   },
+   "krok": {
+    "tarcza": 0.005
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_las_tarcza.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_rycerz_las_tarcza",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://117580470602495",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0975,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "rycerz_las_tarcza",
+   "szczebel": "tarcza_pokrywka_garnka"
+  },
+  {
+   "id": "klasyk_rycerz_bagno_tarcza",
+   "nazwa": "Tarcza ze Skorupy",
+   "nazwa_en": "Shell Shield",
+   "opis": "dawna broń zestawu rycerz_bagno_tarcza z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak tarcza_kapelusz_muchomora (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 750,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 3,
+    "tarcza": 0.05
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_bagno_tarcza.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "klasyk_rycerz_bagno_tarcza",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://92592552118742",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0975,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "bagno",
+   "stare_id": "rycerz_bagno_tarcza",
+   "szczebel": "tarcza_kapelusz_muchomora"
+  },
+  {
+   "id": "klasyk_rycerz_dzungla_tarcza",
+   "nazwa": "Tarcza Słońca",
+   "nazwa_en": "Sun Shield",
+   "opis": "dawna broń zestawu rycerz_dzungla_tarcza z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak tarcza_parasol_plazowy (Karol 18.12.2026)",
+   "klasa": "wojownik",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 1400,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 5,
+    "tarcza": 0.06
+   },
+   "krok": {
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/rycerz_dzungla_tarcza.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "klasyk_rycerz_dzungla_tarcza",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://95377076124464",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0975,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "dzungla",
+   "stare_id": "rycerz_dzungla_tarcza",
+   "szczebel": "tarcza_parasol_plazowy"
+  },
+  {
+   "id": "klasyk_zwiadowca_sztylet",
+   "nazwa": "Sztylet Zwiadowcy",
+   "nazwa_en": "Scout's Dagger",
+   "opis": "dawna broń zestawu zwiadowca_sztylet z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak zwiad_proca_z_galezi (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 35,
+   "poziom": 1,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 5
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_sztylet.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_zwiadowca_sztylet",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://136342241782570",
+   "rodzaj": "sztylet",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -41.64,
+     -71.12,
+     62.76
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "zwiadowca_sztylet",
+   "szczebel": "zwiad_proca_z_galezi"
+  },
+  {
+   "id": "klasyk_zwiadowca_luk",
+   "nazwa": "Łuk z kołczanem",
+   "nazwa_en": "Bow with Quiver",
+   "opis": "dawna broń zestawu zwiadowca_luk z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak zwiad_luk_z_wieszaka (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 125,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 5,
+    "Luck": 1
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_luk.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_zwiadowca_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://89984496576157",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     75.89,
+     -134.56,
+     134.56
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "zwiadowca_luk",
+   "szczebel": "zwiad_luk_z_wieszaka",
+   "kolczan": {
+    "model": "zwiadowca_luk_kolczan",
+    "kosc": "UpperTorso",
+    "zaczep": "BodyBackAttachment",
+    "pos": [
+     -0.38,
+     -0.3,
+     -0.38
+    ],
+    "rot": [
+     -40.0,
+     0.0,
+     65.0
+    ]
+   }
+  },
+  {
+   "id": "klasyk_zwiadowca_las_luk",
+   "nazwa": "Łuk Gaju z Kołczanem",
+   "nazwa_en": "Grove Bow with Quiver",
+   "opis": "dawna broń zestawu zwiadowca_las_luk z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak zwiad_noz_do_masla (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 225,
+   "poziom": 5,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 10,
+    "Luck": 1
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_las_luk.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_zwiadowca_las_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://134825195562101",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     75.89,
+     -134.56,
+     134.56
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "zwiadowca_las_luk",
+   "szczebel": "zwiad_noz_do_masla",
+   "kolczan": {
+    "model": "zwiadowca_las_luk_kolczan",
+    "kosc": "UpperTorso",
+    "zaczep": "BodyBackAttachment",
+    "pos": [
+     -0.38,
+     -0.3,
+     -0.38
+    ],
+    "rot": [
+     -40.0,
+     0.0,
+     65.0
+    ]
+   }
+  },
+  {
+   "id": "klasyk_zwiadowca_las_sztylet",
+   "nazwa": "Nóż Myśliwski",
+   "nazwa_en": "Hunting Knife",
+   "opis": "dawna broń zestawu zwiadowca_las_sztylet z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak zwiad_sztylet_z_szyszki (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 350,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 10,
+    "Luck": 2
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_las_sztylet.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_zwiadowca_las_sztylet",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://125722778432812",
+   "rodzaj": "sztylet",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -44.78,
+     -85.02,
+     82.95
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "zwiadowca_las_sztylet",
+   "szczebel": "zwiad_sztylet_z_szyszki"
+  },
+  {
+   "id": "klasyk_zwiadowca_bagno_luk",
+   "nazwa": "Kościany Łuk z Kołczanem",
+   "nazwa_en": "Bone Bow with Quiver",
+   "opis": "dawna broń zestawu zwiadowca_bagno_luk z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak bagno_proca_z_drewna (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 700,
+   "poziom": 11,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 20,
+    "Luck": 2
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_bagno_luk.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "klasyk_zwiadowca_bagno_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://83835737849642",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     63.11,
+     -158.23,
+     112.21
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "bagno",
+   "stare_id": "zwiadowca_bagno_luk",
+   "szczebel": "bagno_proca_z_drewna",
+   "kolczan": {
+    "model": "zwiadowca_bagno_luk_kolczan",
+    "kosc": "UpperTorso",
+    "zaczep": "BodyBackAttachment",
+    "pos": [
+     -0.38,
+     -0.3,
+     -0.38
+    ],
+    "rot": [
+     -40.0,
+     0.0,
+     65.0
+    ]
+   }
+  },
+  {
+   "id": "klasyk_zwiadowca_bagno_sztylet",
+   "nazwa": "Kieł Topielca",
+   "nazwa_en": "Drowned Fang",
+   "opis": "dawna broń zestawu zwiadowca_bagno_sztylet z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak bagno_trzcinowy_luk (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 20,
+    "Luck": 3
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_bagno_sztylet.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "klasyk_zwiadowca_bagno_sztylet",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://125796490709734",
+   "rodzaj": "sztylet",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -60.0,
+     -90.0,
+     90.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "bagno",
+   "stare_id": "zwiadowca_bagno_sztylet",
+   "szczebel": "bagno_trzcinowy_luk"
+  },
+  {
+   "id": "klasyk_zwiadowca_dzungla_luk",
+   "nazwa": "Łuk Słońca z Kołczanem",
+   "nazwa_en": "Sun Bow with Quiver",
+   "opis": "dawna broń zestawu zwiadowca_dzungla_luk z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak dzungla_luk_z_mapa (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1600,
+   "poziom": 21,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 35,
+    "Luck": 4
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_dzungla_luk.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "klasyk_zwiadowca_dzungla_luk",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://133723271709086",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     67.66,
+     -116.74,
+     153.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "dzungla",
+   "stare_id": "zwiadowca_dzungla_luk",
+   "szczebel": "dzungla_luk_z_mapa",
+   "kolczan": {
+    "model": "zwiadowca_dzungla_luk_kolczan",
+    "kosc": "UpperTorso",
+    "zaczep": "BodyBackAttachment",
+    "pos": [
+     -0.38,
+     -0.3,
+     -0.38
+    ],
+    "rot": [
+     -40.0,
+     0.0,
+     65.0
+    ]
+   }
+  },
+  {
+   "id": "klasyk_zwiadowca_dzungla_sztylet",
+   "nazwa": "Jadeitowy Sierp",
+   "nazwa_en": "Jade Sickle",
+   "opis": "dawna broń zestawu zwiadowca_dzungla_sztylet z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak dzungla_bananowy_luk (Karol 18.12.2026)",
+   "klasa": "zwiadowca",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1800,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 35,
+    "Luck": 5
+   },
+   "krok": {
+    "bron": 5
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/zwiadowca_dzungla_sztylet.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "klasyk_zwiadowca_dzungla_sztylet",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://132873610224209",
+   "rodzaj": "sztylet",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -28.02,
+     -78.83,
+     67.2
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "dzungla",
+   "stare_id": "zwiadowca_dzungla_sztylet",
+   "szczebel": "dzungla_bananowy_luk"
+  },
+  {
+   "id": "klasyk_kot_mag_kostur",
+   "nazwa": "Kostur Kota-Maga",
+   "nazwa_en": "Cat Mage Staff",
+   "opis": "dawna broń zestawu kot_mag_kostur z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak mag_kostur_z_miotly (Karol 18.12.2026)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 175,
+   "poziom": 3,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/kot_mag_kostur.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_kot_mag_kostur",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://130638514211519",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "kot_mag_kostur",
+   "szczebel": "mag_kostur_z_miotly",
+   "efekty": {
+    "id": "kot_mag_kostur",
+    "nazwa": "Cat Mage Staff",
+    "set": "kot_mag",
+    "klasa": "mag",
+    "rzadkosc": "common",
+    "kolor_efektu": "A64CF0",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "puls",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       1.192,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek kryształu w złotej łapie"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0,
+       1.192,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek kryształu w złotej łapie"
+     }
+    },
+    "czesci": {
+     "Swiec_krysztal": {
+      "neon": "A64CF0",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.25,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 0,
+     "wlasna_ruch_max": 0,
+     "inni": "bez cząsteczek",
+     "niska_jakosc": "same Swiec_"
+    }
+   }
+  },
+  {
+   "id": "klasyk_kot_mag_las_kostur",
+   "nazwa": "Kostur z Korzenia",
+   "nazwa_en": "Root Staff",
+   "opis": "dawna broń zestawu kot_mag_las_kostur z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak mag_rozdzka_ze_swieczki (Karol 18.12.2026)",
+   "klasa": "mag",
+   "stopien": "las",
+   "nr_stopnia": 1,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 500,
+   "poziom": 7,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 10,
+    "Intelligence": 2
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/kot_mag_las_kostur.png",
+   "pula": "Lv 1-10",
+   "akcesorium": "klasyk_kot_mag_las_kostur",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://72885321546473",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "las",
+   "stare_id": "kot_mag_las_kostur",
+   "szczebel": "mag_rozdzka_ze_swieczki",
+   "efekty": {
+    "id": "kot_mag_las_kostur",
+    "nazwa": "Root Staff",
+    "set": "kot_mag_las",
+    "klasa": "mag",
+    "rzadkosc": "common",
+    "kolor_efektu": "F4F0A6",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "puls",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       -0.0764,
+       1.1099,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek kryształu w haku"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       -0.0764,
+       1.1099,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek kryształu w haku"
+     }
+    },
+    "czesci": {
+     "Swiec_krysztal": {
+      "neon": "F4F0A6",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.25,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 0,
+     "wlasna_ruch_max": 0,
+     "inni": "bez cząsteczek",
+     "niska_jakosc": "same Swiec_"
+    }
+   }
+  },
+  {
+   "id": "klasyk_kot_mag_bagno_kostur",
+   "nazwa": "Kostur z Czaszką",
+   "nazwa_en": "Skull Staff",
+   "opis": "dawna broń zestawu kot_mag_bagno_kostur z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak bagno_kostur_zarodnikow (Karol 18.12.2026)",
+   "klasa": "mag",
+   "stopien": "bagno",
+   "nr_stopnia": 2,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 1100,
+   "poziom": 13,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 20,
+    "Intelligence": 4
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/kot_mag_bagno_kostur.png",
+   "pula": "Bagno, Lv 11-20",
+   "akcesorium": "klasyk_kot_mag_bagno_kostur",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://123068628471512",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "bagno",
+   "stare_id": "kot_mag_bagno_kostur",
+   "szczebel": "bagno_kostur_zarodnikow",
+   "efekty": {
+    "id": "kot_mag_bagno_kostur",
+    "nazwa": "Skull Staff",
+    "set": "kot_mag_bagno",
+    "klasa": "mag",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFE45A",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "puls",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       0.962,
+       0.17
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "między oczodołami czaszki"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0,
+       0.962,
+       0.17
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "między oczodołami czaszki"
+     }
+    },
+    "czesci": {
+     "Swiec_oczy": {
+      "neon": "FFE45A",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.25,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 0,
+     "wlasna_ruch_max": 0,
+     "inni": "bez cząsteczek",
+     "niska_jakosc": "same Swiec_"
+    }
+   }
+  },
+  {
+   "id": "klasyk_kot_mag_dzungla_kostur",
+   "nazwa": "Berło Słońca",
+   "nazwa_en": "Sun Scepter",
+   "opis": "dawna broń zestawu kot_mag_dzungla_kostur z nowym gładkim modelem (bronie_gladkie_stare_zestawy.py); szczebel kuźni jak dzungla_kokosowa_laska (Karol 18.12.2026)",
+   "klasa": "mag",
+   "stopien": "dzungla",
+   "nr_stopnia": 3,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 2250,
+   "poziom": 23,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 35,
+    "Intelligence": 6
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieStareZestawy/kot_mag_dzungla_kostur.png",
+   "pula": "Dżungla, Lv 21-30",
+   "akcesorium": "klasyk_kot_mag_dzungla_kostur",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://140604302004047",
+   "rodzaj": "berlo",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": null,
+   "kraina": "dzungla",
+   "stare_id": "kot_mag_dzungla_kostur",
+   "szczebel": "dzungla_kokosowa_laska",
+   "efekty": {
+    "id": "kot_mag_dzungla_kostur",
+    "nazwa": "Sun Scepter",
+    "set": "kot_mag_dzungla",
+    "klasa": "mag",
+    "rzadkosc": "common",
+    "kolor_efektu": "3FE08A",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "puls",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       1.012,
+       0.27
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "szmaragd na licu słońca"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0,
+       1.012,
+       0.27
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "szmaragd na licu słońca"
+     }
+    },
+    "czesci": {
+     "Swiec_klejnot": {
+      "neon": "3FE08A",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.25,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 0,
+     "wlasna_ruch_max": 0,
+     "inni": "bez cząsteczek",
+     "niska_jakosc": "same Swiec_"
+    }
+   }
+  }
+ ]
+}

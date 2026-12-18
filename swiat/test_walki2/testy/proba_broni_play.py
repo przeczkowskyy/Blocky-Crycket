@@ -155,6 +155,16 @@ PARTIE = {
         ("P6", "wojownik", "legenda_pancernik+tarcza_zwiniety_pancernik", "mlot", "atak_mlot", False),
         ("P7", "wojownik", "unique_smok+tarcza_skrzydlo_smoka", "miecz", "atak", False),
     ),
+    # Karol 18.12 (zadanie: stare bronie zestawów): dawne bronie zestawów jako przedmioty kuźni klasyk_* (gładkie modele,
+    # bronie_stare_zestawy_sklep.py) — miecz z tarczą, topór, łuk z kołczanem na plecach, sztylet, kostur
+    "klasyki": (
+        ("K1", "wojownik", "klasyk_rycerz_las_miecz+klasyk_rycerz_las_tarcza", "miecz", "atak", False),
+        ("K2", "wojownik", "klasyk_rycerz_bagno_miecz", "topor", "atak_topor", False),
+        ("K3", "zwiadowca", "klasyk_zwiadowca_las_luk", "luk", "atak_luk", True),
+        ("K4", "zwiadowca", "klasyk_zwiadowca_dzungla_sztylet", "sztylet", "atak", False),   # Zwiadowca: sztylet = domyślny „atak”
+        ("K5", "mag", "klasyk_kot_mag_bagno_kostur", "kostur", "atak", True),
+        ("K6", "zwiadowca", "klasyk_zwiadowca_dzungla_luk", "luk", "atak_luk", True),
+    ),
 }
 
 # próbnik z proba_kotow_play + pociski w scenie, przesunięcie aktora gracza i rodzaj broni
@@ -438,6 +448,11 @@ def main():
                 if spaw:                                  # kieszonka i kamyk procy: spaw RuchEfektu do uchwytu (3.12)
                     spaw = [x for x in spaw if x in kosci]
                 oczek_spaw = ["LeftHand"] if rodzaj == "luk" else ["StaffPivot"]
+                if rodzaj == "luk" and (bron or "").startswith("klasyk_"):
+                    # Karol 18.12 (zadanie: stare bronie zestawów): łuk klasyk_* ma w tej samej grupie kołczan
+                    # przyspawany do UpperTorso (plecy kota)
+                    oczek_spaw = ["LeftHand", "UpperTorso"]
+                    spaw = sorted(spaw or [])
                 oczek_grupa = ("Bron_" + bron) if bron else None
                 kl = w.get("klient") or {}
                 atak_zagrany = klip in nazwy

@@ -109,7 +109,10 @@ KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_skle
 # (tylko przy rzucie Unique, w każdej krainie) — kowal nadal ich nie czyta
 KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json",
                         "bronie_las_legendy_sklep.json",   # D-285 (16.12): bronie setów Lasu, stopień „las” (sety_las_sklep.py)
-                        "bronie_pustynia_sklep.json"]      # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze setów Pustyni
+                        "bronie_pustynia_sklep.json",      # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze setów Pustyni
+                        # Karol 18.12 (zadanie: stare bronie zestawów): 20 dawnych broni zestawów pod id klasyk_*, na
+                        # szczeblach zwykłych przedmiotów krain (swiat/postacie/bronie_stare_zestawy_sklep.py)
+                        "bronie_stare_zestawy_sklep.json"]
 
 
 def _przedmioty_katalogu(nazwa):

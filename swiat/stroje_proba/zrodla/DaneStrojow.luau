@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 0ddf0e114875.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 828b575f8d78.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "0ddf0e114875"
+D.skrot = "828b575f8d78"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -238,10 +238,14 @@ D.klasy["wojownik"] = {
 				"kot_rycerz_kamien_na_kijku",
 				"kot_rycerz_podworkowy_miecz",
 				"tarcza_wieko_beczki",
+				"klasyk_rycerz_miecz",
+				"klasyk_rycerz_tarcza",
 				"kot_rycerz_targowy_miecz",
 				"tarcza_szalka_wagi",
+				"klasyk_rycerz_las_tarcza",
 				"kot_rycerz_kuchenny_miecz",
 				"tarcza_pokrywka_garnka",
+				"klasyk_rycerz_las_miecz",
 				"kot_rycerz_mleczarz_miecz",
 				"tarcza_dno_banki",
 				"las_epik_troll",
@@ -251,6 +255,8 @@ D.klasy["wojownik"] = {
 				"bagno_miecz_z_wiosla",
 				"tarcza_kolo_ratunkowe",
 				"bagno_miecz_z_huby",
+				"klasyk_rycerz_bagno_miecz",
+				"klasyk_rycerz_bagno_tarcza",
 				"tarcza_kapelusz_muchomora",
 				"bagno_komarza_szpada",
 				"tarcza_packa_na_muchy",
@@ -259,8 +265,10 @@ D.klasy["wojownik"] = {
 				"legenda_krol_topieli",
 				"tarcza_muszla_przyplywu",
 				"dzungla_maczeta_turysty",
+				"klasyk_rycerz_dzungla_tarcza",
 				"tarcza_parasol_plazowy",
 				"dzungla_ananasowy_miecz",
+				"klasyk_rycerz_dzungla_miecz",
 				"tarcza_plaster_ananasa",
 				"dzungla_pierzasta_szabla",
 				"tarcza_kolo_sterowe",
@@ -610,20 +618,28 @@ D.klasy["zwiadowca"] = {
 			id = "pula",
 			nazwa = "broń Lv 1–10",
 			przedmioty = {
+				"klasyk_zwiadowca_sztylet",
 				"zwiad_proca_z_galezi",
+				"klasyk_zwiadowca_luk",
 				"zwiad_luk_z_wieszaka",
+				"klasyk_zwiadowca_las_luk",
 				"zwiad_noz_do_masla",
+				"klasyk_zwiadowca_las_sztylet",
 				"zwiad_sztylet_z_szyszki",
 				"las_epik_wilk",
 				"las_legenda_jelen",
 				"zwiad_luk_tropiciela",
 				"bagno_proca_z_drewna",
+				"klasyk_zwiadowca_bagno_luk",
 				"bagno_trzcinowy_luk",
+				"klasyk_zwiadowca_bagno_sztylet",
 				"bagno_luk_wazki",
 				"bagno_luk_rechotka",
 				"legenda_lowca_ognikow",
 				"dzungla_luk_z_mapa",
+				"klasyk_zwiadowca_dzungla_luk",
 				"dzungla_bananowy_luk",
+				"klasyk_zwiadowca_dzungla_sztylet",
 				"dzungla_teczowy_luk",
 				"dzungla_luk_jaguara",
 				"legenda_jaguar",
@@ -886,19 +902,23 @@ D.klasy["mag"] = {
 			nazwa = "broń Lv 1–10",
 			przedmioty = {
 				"mag_rozdzka_z_patyka",
+				"klasyk_kot_mag_kostur",
 				"mag_kostur_z_miotly",
 				"mag_walek_czarodziejski",
+				"klasyk_kot_mag_las_kostur",
 				"mag_rozdzka_ze_swieczki",
 				"las_epik_szlam",
 				"las_legenda_zoladz",
 				"mag_kostur_ucznia",
 				"bagno_wedka_czarodzieja",
 				"bagno_kostur_zarodnikow",
+				"klasyk_kot_mag_bagno_kostur",
 				"bagno_kostur_swietlikow",
 				"bagno_kostur_bulgotnika",
 				"legenda_arcydruid",
 				"dzungla_kij_do_selfie",
 				"dzungla_kokosowa_laska",
+				"klasyk_kot_mag_dzungla_kostur",
 				"dzungla_papuzi_kostur",
 				"dzungla_kostur_slonca",
 				"legenda_kaplan_zacmienia",
@@ -1759,6 +1779,38 @@ D.przedmioty["tarcza_wieko_beczki"] = {
 	},
 }
 D.przedmioty["tarcza_wieko_beczki"].segmenty = {}
+D.przedmioty["klasyk_rycerz_miecz"] = {
+	nazwa = "Knight's Greatsword",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -90, 0, 0 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_miecz"].segmenty = {}
+D.przedmioty["klasyk_rycerz_tarcza"] = {
+	nazwa = "Knight's Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_tarcza",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_tarcza"].segmenty = {}
 D.przedmioty["kot_rycerz_targowy_miecz"] = {
 	nazwa = "Butcher Bob's Cleaver",
 	slot = "Weapon",
@@ -1791,6 +1843,22 @@ D.przedmioty["tarcza_szalka_wagi"] = {
 	},
 }
 D.przedmioty["tarcza_szalka_wagi"].segmenty = {}
+D.przedmioty["klasyk_rycerz_las_tarcza"] = {
+	nazwa = "Oak Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_las_tarcza",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_las_tarcza"].segmenty = {}
 D.przedmioty["kot_rycerz_kuchenny_miecz"] = {
 	nazwa = "Fireplace Poker",
 	slot = "Weapon",
@@ -1823,6 +1891,22 @@ D.przedmioty["tarcza_pokrywka_garnka"] = {
 	},
 }
 D.przedmioty["tarcza_pokrywka_garnka"].segmenty = {}
+D.przedmioty["klasyk_rycerz_las_miecz"] = {
+	nazwa = "Leafy Grove Sword",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_las_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -74.21, -66.98, 71.32 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_las_miecz"].segmenty = {}
 D.przedmioty["kot_rycerz_mleczarz_miecz"] = {
 	nazwa = "Rusty Cutlass",
 	slot = "Weapon",
@@ -1967,6 +2051,38 @@ D.przedmioty["bagno_miecz_z_huby"] = {
 	},
 }
 D.przedmioty["bagno_miecz_z_huby"].segmenty = {}
+D.przedmioty["klasyk_rycerz_bagno_miecz"] = {
+	nazwa = "Bone Cleaver",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_bagno_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -45.16, -82.93, 93.65 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_bagno_miecz"].segmenty = {}
+D.przedmioty["klasyk_rycerz_bagno_tarcza"] = {
+	nazwa = "Shell Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_bagno_tarcza",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_bagno_tarcza"].segmenty = {}
 D.przedmioty["tarcza_kapelusz_muchomora"] = {
 	nazwa = "Toadstool Cap",
 	slot = "OffHand",
@@ -2095,6 +2211,22 @@ D.przedmioty["dzungla_maczeta_turysty"] = {
 	},
 }
 D.przedmioty["dzungla_maczeta_turysty"].segmenty = {}
+D.przedmioty["klasyk_rycerz_dzungla_tarcza"] = {
+	nazwa = "Sun Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_dzungla_tarcza",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0975, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_dzungla_tarcza"].segmenty = {}
 D.przedmioty["tarcza_parasol_plazowy"] = {
 	nazwa = "Beach Umbrella",
 	slot = "OffHand",
@@ -2127,6 +2259,22 @@ D.przedmioty["dzungla_ananasowy_miecz"] = {
 	},
 }
 D.przedmioty["dzungla_ananasowy_miecz"].segmenty = {}
+D.przedmioty["klasyk_rycerz_dzungla_miecz"] = {
+	nazwa = "Toothed Sun Sword",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_rycerz_dzungla_miecz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -74.21, -66.98, 71.32 } },
+	},
+}
+D.przedmioty["klasyk_rycerz_dzungla_miecz"].segmenty = {}
 D.przedmioty["tarcza_plaster_ananasa"] = {
 	nazwa = "Pineapple Slice",
 	slot = "OffHand",
@@ -2415,6 +2563,22 @@ D.przedmioty["tarcza_zegar_sloneczny"] = {
 	},
 }
 D.przedmioty["tarcza_zegar_sloneczny"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_sztylet"] = {
+	nazwa = "Scout's Dagger",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_sztylet",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -41.64, -71.12, 62.76 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_sztylet"].segmenty = {}
 D.przedmioty["zwiad_proca_z_galezi"] = {
 	nazwa = "Branch Slingshot",
 	slot = "Weapon",
@@ -2431,6 +2595,22 @@ D.przedmioty["zwiad_proca_z_galezi"] = {
 	},
 }
 D.przedmioty["zwiad_proca_z_galezi"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_luk"] = {
+	nazwa = "Bow with Quiver",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_luk",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 75.89, -134.56, 134.56 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_luk"].segmenty = {}
 D.przedmioty["zwiad_luk_z_wieszaka"] = {
 	nazwa = "Coat Hanger Bow",
 	slot = "Weapon",
@@ -2447,6 +2627,22 @@ D.przedmioty["zwiad_luk_z_wieszaka"] = {
 	},
 }
 D.przedmioty["zwiad_luk_z_wieszaka"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_las_luk"] = {
+	nazwa = "Grove Bow with Quiver",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_las_luk",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 75.89, -134.56, 134.56 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_las_luk"].segmenty = {}
 D.przedmioty["zwiad_noz_do_masla"] = {
 	nazwa = "Butter Knife",
 	slot = "Weapon",
@@ -2463,6 +2659,22 @@ D.przedmioty["zwiad_noz_do_masla"] = {
 	},
 }
 D.przedmioty["zwiad_noz_do_masla"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_las_sztylet"] = {
+	nazwa = "Hunting Knife",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_las_sztylet",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -44.78, -85.02, 82.95 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_las_sztylet"].segmenty = {}
 D.przedmioty["zwiad_sztylet_z_szyszki"] = {
 	nazwa = "Pinecone Dagger",
 	slot = "Weapon",
@@ -2544,6 +2756,22 @@ D.przedmioty["bagno_proca_z_drewna"] = {
 	},
 }
 D.przedmioty["bagno_proca_z_drewna"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_bagno_luk"] = {
+	nazwa = "Bone Bow with Quiver",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_bagno_luk",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 63.11, -158.23, 112.21 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_bagno_luk"].segmenty = {}
 D.przedmioty["bagno_trzcinowy_luk"] = {
 	nazwa = "Reed Bow",
 	slot = "Weapon",
@@ -2560,6 +2788,22 @@ D.przedmioty["bagno_trzcinowy_luk"] = {
 	},
 }
 D.przedmioty["bagno_trzcinowy_luk"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_bagno_sztylet"] = {
+	nazwa = "Drowned Fang",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_bagno_sztylet",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -60, -90, 90 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_bagno_sztylet"].segmenty = {}
 D.przedmioty["bagno_luk_wazki"] = {
 	nazwa = "Dragonfly Bow",
 	slot = "Weapon",
@@ -2624,6 +2868,22 @@ D.przedmioty["dzungla_luk_z_mapa"] = {
 	},
 }
 D.przedmioty["dzungla_luk_z_mapa"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_dzungla_luk"] = {
+	nazwa = "Sun Bow with Quiver",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_dzungla_luk",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 67.66, -116.74, 153.26 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_dzungla_luk"].segmenty = {}
 D.przedmioty["dzungla_bananowy_luk"] = {
 	nazwa = "Banana Bow",
 	slot = "Weapon",
@@ -2640,6 +2900,22 @@ D.przedmioty["dzungla_bananowy_luk"] = {
 	},
 }
 D.przedmioty["dzungla_bananowy_luk"].segmenty = {}
+D.przedmioty["klasyk_zwiadowca_dzungla_sztylet"] = {
+	nazwa = "Jade Sickle",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_zwiadowca_dzungla_sztylet",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -28.02, -78.83, 67.2 } },
+	},
+}
+D.przedmioty["klasyk_zwiadowca_dzungla_sztylet"].segmenty = {}
 D.przedmioty["dzungla_teczowy_luk"] = {
 	nazwa = "Rainbow Bow",
 	slot = "Weapon",
@@ -2800,6 +3076,22 @@ D.przedmioty["mag_rozdzka_z_patyka"] = {
 	},
 }
 D.przedmioty["mag_rozdzka_z_patyka"].segmenty = {}
+D.przedmioty["klasyk_kot_mag_kostur"] = {
+	nazwa = "Cat Mage Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_kot_mag_kostur",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["klasyk_kot_mag_kostur"].segmenty = {}
 D.przedmioty["mag_kostur_z_miotly"] = {
 	nazwa = "Broomstick Staff",
 	slot = "Weapon",
@@ -2832,6 +3124,22 @@ D.przedmioty["mag_walek_czarodziejski"] = {
 	},
 }
 D.przedmioty["mag_walek_czarodziejski"].segmenty = {}
+D.przedmioty["klasyk_kot_mag_las_kostur"] = {
+	nazwa = "Root Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_kot_mag_las_kostur",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["klasyk_kot_mag_las_kostur"].segmenty = {}
 D.przedmioty["mag_rozdzka_ze_swieczki"] = {
 	nazwa = "Candle Wand",
 	slot = "Weapon",
@@ -2929,6 +3237,22 @@ D.przedmioty["bagno_kostur_zarodnikow"] = {
 	},
 }
 D.przedmioty["bagno_kostur_zarodnikow"].segmenty = {}
+D.przedmioty["klasyk_kot_mag_bagno_kostur"] = {
+	nazwa = "Skull Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_kot_mag_bagno_kostur",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["klasyk_kot_mag_bagno_kostur"].segmenty = {}
 D.przedmioty["bagno_kostur_swietlikow"] = {
 	nazwa = "Firefly Net Staff",
 	slot = "Weapon",
@@ -3009,6 +3333,22 @@ D.przedmioty["dzungla_kokosowa_laska"] = {
 	},
 }
 D.przedmioty["dzungla_kokosowa_laska"].segmenty = {}
+D.przedmioty["klasyk_kot_mag_dzungla_kostur"] = {
+	nazwa = "Sun Scepter",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "klasyk_kot_mag_dzungla_kostur",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["klasyk_kot_mag_dzungla_kostur"].segmenty = {}
 D.przedmioty["dzungla_papuzi_kostur"] = {
 	nazwa = "Parrot Staff",
 	slot = "Weapon",

@@ -519,4 +519,26 @@ return {
 	pustynia_zwykly_zaklinacz_rekawice = "rbxassetid://136401257513872", -- Snake Charmer Gloves
 	tarcza_lisc_opuncji = "rbxassetid://122575830110837", -- Prickly Pear Pad Shield
 	tarcza_sito = "rbxassetid://84609177518504", -- Sieve Shield
+	-- Karol 18.12 (zadanie: stare bronie zestawów): 20 dawnych broni zestawów pod nowymi id klasyk_<stare id> — nowe
+	-- ikony (rejestr swiat/postacie/bronie_stare_zestawy_ikony.json), katalog bronie_stare_zestawy_sklep.json
+	klasyk_rycerz_miecz = "rbxassetid://81010050184802", -- Knight's Greatsword
+	klasyk_rycerz_las_miecz = "rbxassetid://134298782898121", -- Leafy Grove Sword
+	klasyk_rycerz_bagno_miecz = "rbxassetid://106183910666893", -- Bone Cleaver
+	klasyk_rycerz_dzungla_miecz = "rbxassetid://126471744550422", -- Toothed Sun Sword
+	klasyk_rycerz_tarcza = "rbxassetid://78618239304267", -- Knight's Shield
+	klasyk_rycerz_las_tarcza = "rbxassetid://117580470602495", -- Oak Shield
+	klasyk_rycerz_bagno_tarcza = "rbxassetid://92592552118742", -- Shell Shield
+	klasyk_rycerz_dzungla_tarcza = "rbxassetid://95377076124464", -- Sun Shield
+	klasyk_zwiadowca_sztylet = "rbxassetid://136342241782570", -- Scout's Dagger
+	klasyk_zwiadowca_luk = "rbxassetid://89984496576157", -- Bow with Quiver
+	klasyk_zwiadowca_las_luk = "rbxassetid://134825195562101", -- Grove Bow with Quiver
+	klasyk_zwiadowca_las_sztylet = "rbxassetid://125722778432812", -- Hunting Knife
+	klasyk_zwiadowca_bagno_luk = "rbxassetid://83835737849642", -- Bone Bow with Quiver
+	klasyk_zwiadowca_bagno_sztylet = "rbxassetid://125796490709734", -- Drowned Fang
+	klasyk_zwiadowca_dzungla_luk = "rbxassetid://133723271709086", -- Sun Bow with Quiver
+	klasyk_zwiadowca_dzungla_sztylet = "rbxassetid://132873610224209", -- Jade Sickle
+	klasyk_kot_mag_kostur = "rbxassetid://130638514211519", -- Cat Mage Staff
+	klasyk_kot_mag_las_kostur = "rbxassetid://72885321546473", -- Root Staff
+	klasyk_kot_mag_bagno_kostur = "rbxassetid://123068628471512", -- Skull Staff
+	klasyk_kot_mag_dzungla_kostur = "rbxassetid://140604302004047", -- Sun Scepter
 }

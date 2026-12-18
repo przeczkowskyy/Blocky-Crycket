@@ -61,7 +61,16 @@ def main():
         linie.append(f"\t\t{{ id = {lua_str(k)}, nazwa = {lua_str(NAZWY_STAT.get(k, k))} }},")
     linie += ["\t},", f"\tobrazy = {{ podpowiedz = {lua_str(obraz('PodpowiedzPeta'))}, rybka = {lua_str(obraz('CandyMenuRybka'))} }},",
               "\tprzedmioty = {"]
+    # Karol 18.12 (zadanie: stare bronie zestawów): 20 dawnych broni zestawów jest w grze pod nowymi id klasyk_<stare id>
+    # (katalog bronie_stare_zestawy_sklep.json niżej, w pętli puli) — stare wpisy znikają z Index (nic ich już nie daje:
+    # kowal i kuźnia zamieniają je w zapisach graczy), żeby nie było starego obok nowego
+    zastapione = set()
+    sciezka_klasykow = ROOT / "swiat/postacie/bronie_stare_zestawy_sklep.json"
+    if sciezka_klasykow.exists():
+        zastapione = {x["stare_id"] for x in json.loads(sciezka_klasykow.read_text(encoding="utf-8"))["przedmioty"]}
     for x in it:
+        if x["id"] in zastapione:
+            continue
         klasy = x.get("klasy") or [x["klasa"]]
         linie.append(
             f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(x['nazwa'])}, "
@@ -97,7 +106,8 @@ def main():
                 if z.get("set") and z.get("zestaw"):
                     zestaw_setu[(z["klasa"], z["set"])] = z["zestaw"]
     for plik in ("bronie_unique_sklep.json", "bronie_las_legendy_sklep.json",   # + bronie setów Lasu (D-285, 16.12)
-                 "bronie_pustynia_sklep.json"):   # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze Pustyni
+                 "bronie_pustynia_sklep.json",   # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze Pustyni
+                 "bronie_stare_zestawy_sklep.json"):   # Karol 18.12 (zadanie: stare bronie zestawów): klasyk_*
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             znane = {x["id"] for x in pula}
@@ -135,7 +145,7 @@ def main():
             f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
     linie += ["\t},", "}", ""]
     LUAU.write_text("\n".join(linie), encoding="utf-8")
-    print("ok", LUAU.relative_to(ROOT), len(it), "przedmiotów katalogu +", len(pula), "z puli +", len(gladkie), "zbroi gładkich")
+    print("ok", LUAU.relative_to(ROOT), len(it) - len(zastapione), "przedmiotów katalogu +", len(pula), "z puli +", len(gladkie), "zbroi gładkich")
     if "--bez-ikon" in sys.argv:   # same dane (bez ponownego przycinania ikon z renderów Blendera)
         return
 

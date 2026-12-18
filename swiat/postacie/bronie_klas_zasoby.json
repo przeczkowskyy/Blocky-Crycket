@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 14
+      "Y180": 19
     },
-    "sprawdzono": "2026-12-18 03:01"
+    "sprawdzono": "2026-12-18 14:12"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3669,6 +3669,582 @@
         0.0,
         -0.3,
         0.2425
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_miecz.glb",
+    "sha256": "1ffa49c06f3fd56de0a3caaabbcd9d4b1badd18752d443844e91abc71b9de332",
+    "czas": "2026-12-18 14:07",
+    "operacja": "b88c1009-a7b6-4cb4-bf2d-ba668a1fe5fa",
+    "asset": "88039805124919",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.035,
+        -0.775,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_las_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_las_miecz.glb",
+    "sha256": "d246cd7d9ad75d89903f2dec7a5c3a85f4c7b105b6327c237c52846b5e54b3ab",
+    "czas": "2026-12-18 14:07",
+    "operacja": "8e399370-d4e2-43ab-a789-7ee04b7d89fc",
+    "asset": "101996281136671",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_las_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0235,
+        -0.632,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_bagno_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_bagno_miecz.glb",
+    "sha256": "c9265e163beb51dcc1c7f8c354f8e0e66cf07132628a2a689e43f89bedaaa1bf",
+    "czas": "2026-12-18 14:08",
+    "operacja": "6d5b91cb-38b6-425b-aa98-720c0058bec0",
+    "asset": "75739181870056",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_bagno_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.045,
+        -0.7025,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_dzungla_miecz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_dzungla_miecz.glb",
+    "sha256": "3185ef9e1a905a8fa1520fc96a1f28ef52b7090a431bdc606c9b1cda1b5132a3",
+    "czas": "2026-12-18 14:08",
+    "operacja": "d52f2621-d079-4c52-b587-d5f21002f39c",
+    "asset": "99232201402506",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_dzungla_miecz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.785,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_tarcza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_tarcza.glb",
+    "sha256": "1ecd501cd1dc850e09f6fe21226fc13dfce14063dd6c5f2bb19b63823e3dd33c",
+    "czas": "2026-12-18 14:08",
+    "operacja": "aafb31da-b6bf-4c50-97b6-9922b2a2b3b2",
+    "asset": "103970470216996",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_tarcza",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.2555,
+        0.1225
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_las_tarcza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_las_tarcza.glb",
+    "sha256": "f53dbbdebdab5de3b65919be4f46d66ab374923936db15f185580ee7fb7950b4",
+    "czas": "2026-12-18 14:08",
+    "operacja": "ed7d1098-6d15-47ca-b97f-5e48d59b25a4",
+    "asset": "77823613832203",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_las_tarcza",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1665
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_bagno_tarcza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_bagno_tarcza.glb",
+    "sha256": "b4a1a5b380b0799c0132b005a10da417d3667eaef3465c2eef1f5fd11488b363",
+    "czas": "2026-12-18 14:08",
+    "operacja": "ced209b1-3dd5-492c-8ad8-b1cf622a0119",
+    "asset": "105173527713453",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_bagno_tarcza",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.022,
+        -0.3,
+        0.186
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_rycerz_dzungla_tarcza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/rycerz_dzungla_tarcza.glb",
+    "sha256": "bf85164d821b883595dd192382631fb3f67eb6174a9b967ff4ca6892ecaf61d4",
+    "czas": "2026-12-18 14:08",
+    "operacja": "bdaf61b4-6bc3-4021-8b08-8d0e1b2dd16e",
+    "asset": "116159736739627",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_rycerz_dzungla_tarcza",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0225,
+        -0.332,
+        0.1785
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_sztylet": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_sztylet.glb",
+    "sha256": "12a366808a927b35b3f7d331b9aa4878b654897b2204db976d5833f0bd148f2a",
+    "czas": "2026-12-18 14:08",
+    "operacja": "6c6564a6-e0a2-412a-83b0-da8cca6cfaae",
+    "asset": "134115333506844",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_sztylet",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0115,
+        -0.349,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk.glb",
+    "sha256": "333b8635ddd77e741e9313ae12cc843a72e2fb377526eeb8b16911de92f14423",
+    "czas": "2026-12-18 14:08",
+    "operacja": "df333758-9fc2-4055-aa17-0d1b27c7076b",
+    "asset": "111764814239491",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.0645,
+        -0.1785
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_luk_kolczan": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_kolczan.glb",
+    "sha256": "1ab7c176e7ef6adab6fc246b05cc20b8639394f37c8d4b2bd5754badf867e7d6",
+    "czas": "2026-12-18 14:08",
+    "operacja": "04d1c3ba-51e8-4f1d-b20b-9f04bbb3f30b",
+    "asset": "111069551825334",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_luk_kolczan",
+    "zaczep": {
+      "nazwa": "BodyBackAttachment",
+      "pos": [
+        0.0025,
+        -0.1385,
+        0.0905
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_las_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk.glb",
+    "sha256": "852e1679d1c8a0a30ea9c6c9d5b6193f7cd347897a9c9ef3f04e42493905e703",
+    "czas": "2026-12-18 14:08",
+    "operacja": "efff8685-eb70-4df6-8c86-e1f1b5aec85d",
+    "asset": "76810376736642",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_las_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.001,
+        -0.0735,
+        -0.2055
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_las_luk_kolczan": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_kolczan.glb",
+    "sha256": "6cefcc8befa305e0220ae26436ed384fc885e0b34fb8b8ecfe5d408b1f287400",
+    "czas": "2026-12-18 14:08",
+    "operacja": "504c0d34-1231-4d24-adfe-0a35ac02c7aa",
+    "asset": "93862403959296",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_las_luk_kolczan",
+    "zaczep": {
+      "nazwa": "BodyBackAttachment",
+      "pos": [
+        0.0025,
+        -0.1385,
+        0.0905
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_las_sztylet": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_sztylet.glb",
+    "sha256": "5625103ea83518f45b0fd7c545fd9b61578509e2b369800ff46f472d8e773507",
+    "czas": "2026-12-18 14:08",
+    "operacja": "8877b9ac-a79e-4656-ba19-bcbb844f9aeb",
+    "asset": "89124707998097",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_las_sztylet",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0225,
+        -0.4345,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_bagno_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk.glb",
+    "sha256": "e631135ae4dad3b32423c080ea3bea875b8fa8a85dbc1ada339b26f911e23489",
+    "czas": "2026-12-18 14:09",
+    "operacja": "b0033b8f-75d5-4758-b456-00715076b052",
+    "asset": "95019449865951",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_bagno_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.0645,
+        -0.154
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_bagno_luk_kolczan": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_kolczan.glb",
+    "sha256": "63e6ba7374a3f5eb8724ff00722cbf8b4e5d8af87adfed321bae2aa30c517ecd",
+    "czas": "2026-12-18 14:09",
+    "operacja": "0350f9ca-1be8-4025-a863-f814b0ec633d",
+    "asset": "131061309484148",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_bagno_luk_kolczan",
+    "zaczep": {
+      "nazwa": "BodyBackAttachment",
+      "pos": [
+        0.0,
+        -0.1395,
+        0.0775
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_bagno_sztylet": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_sztylet.glb",
+    "sha256": "700d83fd51fa7c4c37e40defad5d6c7e75a2c990ef2c86d2f4795ea5bd903df7",
+    "czas": "2026-12-18 14:09",
+    "operacja": "fb0d3a64-ad0c-4b34-917a-07a106627394",
+    "asset": "110239058320113",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_bagno_sztylet",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.4285,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_dzungla_luk": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk.glb",
+    "sha256": "8655848e4cf2597c7f9b9c484e3493741503f8616c6ab360675d68e9153d456d",
+    "czas": "2026-12-18 14:09",
+    "operacja": "d0f88bb9-ec1a-4e59-a7ff-b5589d06866d",
+    "asset": "116720912192576",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_dzungla_luk",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.0665,
+        -0.159
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_dzungla_luk_kolczan": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_kolczan.glb",
+    "sha256": "e9fba27e6b35e6af6009b9c54a2bfbd3a9ab32f5f93884ec88ece0be7d4c48fc",
+    "czas": "2026-12-18 14:09",
+    "operacja": "3420b41a-6885-4824-bf17-56eda7acd5f5",
+    "asset": "105992467786355",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_dzungla_luk_kolczan",
+    "zaczep": {
+      "nazwa": "BodyBackAttachment",
+      "pos": [
+        0.0025,
+        -0.1385,
+        0.0905
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_zwiadowca_dzungla_sztylet": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_sztylet.glb",
+    "sha256": "d203f0fc83d3cf9e584b1d6551c4338370c16edfbf03977a0e4953b9f9184913",
+    "czas": "2026-12-18 14:09",
+    "operacja": "20bb477a-63f5-467c-84d1-d0d030e60a7b",
+    "asset": "133890382254956",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_dzungla_sztylet",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.017,
+        -0.38,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_kot_mag_kostur": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_mag_kostur.glb",
+    "sha256": "809b084a5768e20407d76b167173a8b34f6cbc7e007f293fe67fcb7c5acf034e",
+    "czas": "2026-12-18 14:09",
+    "operacja": "c7de0fb9-655f-472f-9d80-b7605f7179db",
+    "asset": "133456246698388",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_kot_mag_kostur",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.0455,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_kot_mag_las_kostur": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_mag_las_kostur.glb",
+    "sha256": "20030b6c6c76a386e7e292fd3eb4ab1d0ccc2446c6a8634947ebafb2f5291c2e",
+    "czas": "2026-12-18 14:09",
+    "operacja": "119c8529-72d9-48aa-b371-8a9cb0cc7036",
+    "asset": "82503591727202",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_kot_mag_las_kostur",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.096,
+        -0.2555,
+        -0.004
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_kot_mag_bagno_kostur": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_mag_bagno_kostur.glb",
+    "sha256": "17263086f95b81e01a8e368dfcb586b91ac76cbbc1104ad462d452efccdf8d20",
+    "czas": "2026-12-18 14:09",
+    "operacja": "1989f3ab-f2d4-49b8-8f00-c6d19185d522",
+    "asset": "83384116526514",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_kot_mag_bagno_kostur",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.172,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "klasyk_kot_mag_dzungla_kostur": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/kot_mag_dzungla_kostur.glb",
+    "sha256": "bbd318d7b156d7c3a8ea163d2098246fad1e350acbbd136e9aa82846f31241cf",
+    "czas": "2026-12-18 14:09",
+    "operacja": "184a2a2f-91b2-459c-800f-e734680416e6",
+    "asset": "75702075800703",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/klasyk_kot_mag_dzungla_kostur",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.222,
+        0.0
       ],
       "rot": [
         0,

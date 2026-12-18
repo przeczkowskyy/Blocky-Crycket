@@ -350,6 +350,55 @@ end
 	akcesorium wgrane z obrotem Y180 — ta sama korekta w układzie Roblox = pos (−x, y, −z), kąty (−rx, ry, −rz)), grupa
 	Bron_<nazwa>. Broń szablonu (startowa w łapie) znika; ze stroju tylko broń (bez ubrań — jak u Maga z rasą).
 	stroj: tabela id | nil = strój lokalnego gracza z atrybutu | false = bez. true = broń założona. ]]
+-- Karol 18.12 (zadanie: stare bronie zestawów): kołczan łuku na plecach kota — część „Kolczan” akcesorium łuku
+-- (obok Handle) z zaczepem ZaczepKolczana i atrybutami KotKosc, KotZaczep, KotPos, KotRot („x,y,z”, układ biblioteki
+-- postaci — w Roblox pos (−x, y, −z), kąty (−rx, ry, −rz), jak chwyt broni). Idzie do tej samej grupy Bron_<nazwa>
+-- (naRase zostawia grupy Bron_*), spawem SpawKolczana do kości z KotKosc (UpperTorso), więc idzie za klipami.
+local function trzyLiczby(v: any): { number }?
+	if type(v) ~= "string" then
+		return nil
+	end
+	local t = {}
+	for x in string.gmatch(v, "[^,]+") do
+		local n = tonumber(x)
+		if not n then
+			return nil
+		end
+		table.insert(t, n)
+	end
+	return if #t == 3 then t else nil
+end
+local function kolczanLuku(wzorBroni: Instance, model: Model, g: Model)
+	local k = wzorBroni:FindFirstChild("Kolczan")
+	local z = k and k:FindFirstChild("ZaczepKolczana")
+	if not (k and k:IsA("BasePart") and z and z:IsA("Attachment")) then
+		return
+	end
+	local p, r = trzyLiczby(k:GetAttribute("KotPos")), trzyLiczby(k:GetAttribute("KotRot"))
+	local kosc = model:FindFirstChild(k:GetAttribute("KotKosc") or "UpperTorso")
+	local cel = kosc and kosc:FindFirstChild(k:GetAttribute("KotZaczep") or "BodyBackAttachment")
+	if not (p and r and kosc and kosc:IsA("BasePart") and cel and cel:IsA("Attachment")) then
+		return
+	end
+	local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
+	local c0 = cel.CFrame * korekta * z.CFrame:Inverse()
+	local h = k:Clone()
+	h.Anchored = false
+	h.CanCollide, h.CanTouch, h.CanQuery, h.Massless = false, false, false, true
+	for _, x in h:GetChildren() do
+		if spaw(x) or x:IsA("LuaSourceContainer") then
+			x:Destroy()
+		end
+	end
+	h.CFrame = kosc.CFrame * c0
+	local w = Instance.new("Weld")
+	w.Name = "SpawKolczana"
+	w.Part0, w.Part1, w.C0 = kosc, h, c0
+	w.Parent = h
+	h.Parent = g
+	model:SetAttribute("KolczanLuku", true)
+end
+
 local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: any): boolean
 	if stroj == false then
 		return false
@@ -421,6 +470,9 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		g.Name = (if tarcza then "Tarcza_" else "Bron_") .. a.nazwa
 		h.Parent = g
 		g.Parent = model
+		if not tarcza then
+			kolczanLuku(wzorBroni, model, g) -- Karol 18.12 (zadanie: stare bronie zestawów): kołczan na plecach
+		end
 		if tarcza then
 			maTarcze = true
 			model:SetAttribute("TarczaKowala", id)
