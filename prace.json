@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T15:08:21+01:00",
+ "aktualizacja": "2026-12-18T15:08:55+01:00",
  "prace": [
   {
    "id": "okna-telefon",
    "tytul": "Okna na telefon: biżuteria, enchanter, sklep Robux",
    "stan": "w_toku",
+   "etap": "pomiar przed zmianami (Studio)",
    "start": "2026-12-18T15:08:21+01:00",
    "koniec_szacowany": "2026-12-18T17:45:00+01:00",
-   "aktualizacja": "2026-12-18T15:08:21+01:00",
+   "aktualizacja": "2026-12-18T15:08:25+01:00",
    "obszary": [
     "src/client/BizuteriaEkwipunek.luau",
     "src/client/StronaBizuterii.luau",
@@ -20,24 +21,6 @@
     "swiat/bizuteria",
     "src/client/OknoUlepszania.luau",
     "src/client/OknoTelefon.luau"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "stare-bronie-gra",
-   "tytul": "Stare bronie zestawów: wpięcie do kuźni",
-   "stan": "w_toku",
-   "etap": "wdrozenie skryptow i proby Play",
-   "start": "2026-12-18T13:58:11+01:00",
-   "koniec_szacowany": "2026-12-18T15:19:34+01:00",
-   "aktualizacja": "2026-12-18T14:19:34+01:00",
-   "obszary": [
-    "swiat/postacie/bronie_stare_zestawy_sklep.py",
-    "swiat/kuznia",
-    "tools/indeks_dane.py",
-    "src/shared/IkonyPrzedmiotow.luau",
-    "studio:BronieKlas"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
