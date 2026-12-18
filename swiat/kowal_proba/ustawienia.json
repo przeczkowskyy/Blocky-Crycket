@@ -46,7 +46,7 @@
   "progi": {"rzadki": 3, "straznik": 5, "maks": 6},
   "szansa": {"zwykly": 0.10, "rzadki": 0.30, "straznik": 0.50},
   "ochrona": 10,
-  "kontenery_walk": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory"],
+  "kontenery_walk": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "LasPotwory"],
   "sygnal": "WynikWalki",
   "atrybut_pokazu": "XP",
   "wstrzymanie_atrybut": "PoradnikTrwa",
