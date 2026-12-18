@@ -2,26 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-18T01:32:45+01:00",
- "prace": [
-  {
-   "id": "pustynia-rzadkie",
-   "tytul": "Rzadkie sety Pustyni: modele i gra",
-   "stan": "w_toku",
-   "etap": "wdrozone do Studio; proba Play z rzadkim",
-   "start": "2026-12-18T00:49:42+01:00",
-   "koniec_szacowany": "2026-12-18T03:32:44+01:00",
-   "aktualizacja": "2026-12-18T01:32:44+01:00",
-   "obszary": [
-    "swiat/kuznia",
-    "swiat/postacie/zbroje_gladkie_pustynia.py",
-    "swiat/postacie/bronie_gladkie_pustynia.py",
-    "swiat/postacie/sety_pustynia_sklep.py",
-    "studio:ZbrojeKota",
-    "studio:BronieKlas"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-18T01:36:41+01:00",
+ "prace": []
 }
