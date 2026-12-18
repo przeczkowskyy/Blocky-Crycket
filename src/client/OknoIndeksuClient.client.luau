@@ -39,6 +39,7 @@ if not okIk or type(Ikony) ~= "table" then
 end
 local Podpowiedz = require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: Index na telefonie)
 
 local I = Kit.Okna.Indeks
 local new, napis, tresc, plytka = Rama.new, Rama.napis, Rama.tresc, Rama.plytka
@@ -60,6 +61,13 @@ local KRAINY_PASKA = {
 	{ id = "unique", nazwa = "UNIQUE", czesc = "KrainaUnique" },
 }
 local KROK_KRAIN = 222 -- odstęp zakładek krain w pasku (212 px zakładka + 10, bez nakładania się wybranej o 8 %; pięć zakładek mieści się obok podpowiedzi)
+-- Karol 18.12 (zadanie: Index na telefonie): okno ma na Galaxy A06 skalę ok. 0,31, więc na telefonie osobny układ —
+-- napisy ≥ 36 px projektu (≥ 11 px ekranu) o stałym rozmiarze, przyciski ≥ 104 px (≥ 32 px): wysokie zakładki
+-- PETS / ITEMS i krain (bez podpowiedzi „Tap a found piece…”), większy pasek FOUND i X, zestawy w jednej kolumnie
+-- z większymi slotami i podpisami, wyższe wiersze petów. Na komputerze bez zmian (telUklad = false, T:przywroc()).
+local telUklad = false
+local T = OknoTelefon.nowy()
+local krokKrain = KROK_KRAIN
 
 local zakladka = "pets"
 local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / pustynia / unique)
@@ -90,7 +98,7 @@ for i, z in ipairs({ { id = "pets", t = "PETS" }, { id = "items", t = "ITEMS" } 
 end
 
 -- pasek FOUND x / y: granatowy tor, zielone wypełnienie (pigułka), napis na wierzchu
-local PASEK_W, PASEK_H = 306, 46
+local PASEK_W, PASEK_H = 306, 46 -- Karol 18.12 (zadanie: Index na telefonie): zmienne, bo telefon ma większy pasek
 local pasek = plytka(panel, I.Pasek, { Name = "Found", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(1477, 143),
 	Size = UDim2.fromOffset(PASEK_W, PASEK_H), ZIndex = 6 }, nil, PASEK_H / I.Pasek[3])
 local wypelnienie = plytka(pasek, I.KrainaLas, { Name = "Fill", Position = UDim2.fromOffset(3, 3), Size = UDim2.fromOffset(PASEK_H - 6, PASEK_H - 6),
@@ -144,7 +152,7 @@ local lista = new("ScrollingFrame", { Name = "List", BackgroundTransparency = 1,
 	ScrollBarImageColor3 = Color3.fromHex("84B2D6"), ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(),
 	ZIndex = 3 }, r.wnetrze)
 local function ustawListe(zPaskiem: boolean)
-	local gora = if zPaskiem then 74 else 10
+	local gora = if zPaskiem then (if telUklad then 130 else 74) else 10 -- Karol 18.12 (zadanie: Index na telefonie)
 	lista.Position = UDim2.fromOffset(M, gora)
 	lista.Size = UDim2.fromOffset(WW - 2 * M + 10, WH - gora - 10)
 	pasekKrain.Visible = zPaskiem
@@ -159,8 +167,11 @@ local function wyczysc()
 end
 
 local function komunikat(tekst: string)
-	tresc(lista, tekst, { Name = "Empty", Size = UDim2.new(1, -10, 0, 60), Position = UDim2.fromOffset(0, 40), TextColor3 = Rama.NIEB_TXT,
+	local t = tresc(lista, tekst, { Name = "Empty", Size = UDim2.new(1, -10, 0, 60), Position = UDim2.fromOffset(0, 40), TextColor3 = Rama.NIEB_TXT,
 		ZIndex = 4 }, 30)
+	if telUklad then -- Karol 18.12 (zadanie: Index na telefonie)
+		OknoTelefon.napisStaly(t, 38, 36, { Size = UDim2.new(1, -10, 0, 80) })
+	end
 end
 
 ------------------------------------------------------------------ PETS (makieta 09)
@@ -183,10 +194,30 @@ local function rysujPety()
 	local szer = WW - 2 * M
 	local odst = 14
 	-- Karol 18.12: przy czterech krainach (z DESERT) wiersz nie schodzi poniżej 205 px — lista się przewija
-	local wys = math.max(205, math.floor((WH - 20 - (n - 1) * odst) / n))
-	lista.CanvasSize = UDim2.fromOffset(0, n * wys + (n - 1) * odst)
+	local wysStala = math.max(205, math.floor((WH - 20 - (n - 1) * odst) / n))
+	-- Karol 18.12 (zadanie: Index na telefonie): na telefonie wiersz z odkrytym petem ma 350 px (nazwa, rzadkość
+	-- i premia napisami ≥ 36 px), wiersz bez odkrytych 236 px (jajko, licznik i „???”)
+	local function wysWiersza(k: any): number
+		if not telUklad then
+			return wysStala
+		end
+		for _, p in ipairs(k.pety) do
+			if p.mam then
+				return 350
+			end
+		end
+		return 236
+	end
+	local wysLacznie = 0
 	for ri, k in ipairs(krainy) do
-		local y = (ri - 1) * (wys + odst)
+		wysLacznie += wysWiersza(k) + (if ri > 1 then odst else 0)
+	end
+	lista.CanvasSize = UDim2.fromOffset(0, wysLacznie)
+	local yWiersza = 0
+	for _, k in ipairs(krainy) do
+		local wys = wysWiersza(k)
+		local y = yWiersza
+		yWiersza += wys + odst
 		local rz = plytka(lista, I.Panel, { Name = "Egg_" .. tostring(k.id), Position = UDim2.fromOffset(0, y), Size = UDim2.fromOffset(szer, wys),
 			ZIndex = 3 }, 30, 0.8)
 		local mam = 0
@@ -213,17 +244,24 @@ local function rysujPety()
 				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.68, 0.68), ZIndex = 5 }, t)
 			local ny = 10 + kaf + 2
 			if p.mam then
-				napis(rz, string.upper(p.nazwa), { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),
+				local nz = napis(rz, string.upper(p.nazwa), { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),
 					Size = UDim2.fromOffset(kol - 8, 30), ZIndex = 4 }, 28, 2.5)
 				local kolor = Kit.Kolor[p.rzadkosc]
-				tresc(rz, string.upper(p.rzadkoscNazwa or p.rzadkosc or ""), { Name = "Rarity", AnchorPoint = Vector2.new(0.5, 0),
+				local rzl = tresc(rz, string.upper(p.rzadkoscNazwa or p.rzadkosc or ""), { Name = "Rarity", AnchorPoint = Vector2.new(0.5, 0),
 					Position = UDim2.fromOffset(cx, ny + 30), Size = UDim2.fromOffset(kol - 8, 22),
 					TextColor3 = if kolor then Color3.fromHex(kolor) else Color3.fromHex(p.kolor or "808A98"), ZIndex = 4 }, 22)
+				if telUklad then -- Karol 18.12 (zadanie: Index na telefonie)
+					OknoTelefon.napisStaly(nz, 38, 36, { Size = UDim2.fromOffset(kol - 8, 46) })
+					OknoTelefon.napisStaly(rzl, 36, 36, { Position = UDim2.fromOffset(cx, ny + 48), Size = UDim2.fromOffset(kol - 8, 42) })
+				end
 				if p.skill and p.skill ~= "" then
 					local s = tresc(rz, p.skill, { Name = "Bonus", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny + 53),
 						Size = UDim2.fromOffset(kol - 6, math.max(18, wys - ny - 58)), TextWrapped = true,
 						TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 4 }, 19)
 					s.TextScaled = true
+					if telUklad then
+						OknoTelefon.napisStaly(s, 36, 36, { Position = UDim2.fromOffset(cx, ny + 94), Size = UDim2.fromOffset(kol - 6, wys - ny - 100) })
+					end
 				end
 			else
 				-- sylwetka peta pod pytajnikiem (D-257: jak dotychczas, bez rzadkości)
@@ -231,8 +269,11 @@ local function rysujPety()
 				ik.ImageTransparency = 0.15
 				napis(t, "?", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.6, 0.62),
 					ZIndex = 6 }, 80, 4)
-				napis(rz, "???", { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),
+				local nz = napis(rz, "???", { Name = "Name", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, ny),
 					Size = UDim2.fromOffset(kol - 8, 30), ZIndex = 4 }, 28, 2.5)
+				if telUklad then
+					OknoTelefon.napisStaly(nz, 38, 36, { Size = UDim2.fromOffset(kol - 8, 46) }) -- Karol 18.12 (zadanie: Index na telefonie)
+				end
 			end
 		end
 	end
@@ -569,6 +610,12 @@ local NAGL_H = 60      -- nagłówek panelu zestawu
 local SLOT = 90
 local SLOT_H = SLOT + 30
 local ODST = 16
+-- Karol 18.12 (zadanie: Index na telefonie): na telefonie wyższy nagłówek, sloty ≥ 104 px i podpisy ≥ 36 px
+local function ustawSloty(tel: boolean)
+	NAGL_H = if tel then 78 else 60
+	SLOT = if tel then 116 else 90
+	SLOT_H = if tel then SLOT + 52 else SLOT + 30
+end
 
 local function kafelekPrzedmiotu(rodzic: Instance, x: number, y: number, cw: number, o: Kafel, nosi: boolean)
 	local mam = czyZnaleziony(o.id)
@@ -593,13 +640,17 @@ local function kafelekPrzedmiotu(rodzic: Instance, x: number, y: number, cw: num
 			t.TextScaled = true
 		end
 		if nosi then
+			local d = if telUklad then 44 else 32 -- Karol 18.12 (zadanie: Index na telefonie)
 			new("ImageLabel", { Name = "OnCat", BackgroundTransparency = 1, Image = Kit.Ikona.Ptaszek, ScaleType = Enum.ScaleType.Fit,
-				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -6, 0, 6), Size = UDim2.fromOffset(32, 32), ZIndex = 7 }, b)
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -6, 0, 6), Size = UDim2.fromOffset(d, d), ZIndex = 7 }, b)
 		end
 	end
-	tresc(rodzic, if mam then nazwaSlotu else "???", { Name = "Slot_" .. o.id, AnchorPoint = Vector2.new(0.5, 0),
+	local podpisSlotu = tresc(rodzic, if mam then nazwaSlotu else "???", { Name = "Slot_" .. o.id, AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromOffset(x + cw / 2, y + SLOT + 4), Size = UDim2.fromOffset(cw - 2, 24),
 		TextColor3 = if not mam then NIEZNANY_TXT elseif nosi then NOSZONY_TXT else Rama.GRANAT, ZIndex = 5 }, 22)
+	if telUklad then
+		OknoTelefon.napisStaly(podpisSlotu, 38, 36, { Size = UDim2.fromOffset(cw - 2, 44) }) -- Karol 18.12 (zadanie: Index na telefonie)
+	end
 	if not mam then
 		return
 	end
@@ -630,28 +681,50 @@ local function panelGrupy(g: Grupa, x: number, y: number, w: number, nosi: { [st
 	local pelny = razem > 0 and mam == razem
 	local p = plytka(lista, if pelny then I.PanelZloty else I.Panel, { Name = "Set_" .. g.nazwa, Position = UDim2.fromOffset(x, y),
 		Size = UDim2.fromOffset(w, h), ZIndex = 3 }, 30, 0.8)
-	napis(p, g.nazwa, { Name = "Title", Position = UDim2.fromOffset(20, 12), Size = UDim2.fromOffset(w * 0.5, 40),
+	local tytul = napis(p, g.nazwa, { Name = "Title", Position = UDim2.fromOffset(20, 12), Size = UDim2.fromOffset(w * 0.5, 40),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 36, 3)
 	local prawo = new("Frame", { Name = "Info", BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -18, 0, 12),
 		Size = UDim2.fromOffset(w * 0.48, 40), ZIndex = 4 }, p)
+	if telUklad then -- Karol 18.12 (zadanie: Index na telefonie)
+		OknoTelefon.napisStaly(tytul, 42, 36, { Size = UDim2.fromOffset(w * 0.5, 54) })
+		prawo.Size = UDim2.fromOffset(w * 0.48, 56)
+	end
 	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Right,
 		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, prawo)
 	if g.lv then
 		local l = tresc(prawo, g.lv, { Name = "Level", LayoutOrder = 1, Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X,
 			TextColor3 = Rama.NIEB_TXT, ZIndex = 5 }, 26)
 		l.TextScaled = false
-		l.TextSize = 26
+		l.TextSize = if telUklad then 38 else 26 -- Karol 18.12 (zadanie: Index na telefonie)
+		if telUklad then
+			l.Size = UDim2.fromOffset(0, 46)
+			local ogr = l:FindFirstChildOfClass("UITextSizeConstraint")
+			if ogr then
+				ogr.MaxTextSize = 100
+			end
+		end
 	end
 	if g.rzadkosc then
-		local pl = plytka(prawo, I.Plakietka, { Name = "Rarity", LayoutOrder = 2, Size = UDim2.fromOffset(130, 34),
-			ImageColor3 = Color3.fromHex(Kit.Kolor[g.rzadkosc] or "808A98"), ZIndex = 5 }, nil, 34 / I.Plakietka[3])
-		napis(pl, string.upper(g.rzadkosc), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+		local plW, plH = if telUklad then 236 else 130, if telUklad then 56 else 34 -- Karol 18.12 (zadanie: Index na telefonie)
+		local pl = plytka(prawo, I.Plakietka, { Name = "Rarity", LayoutOrder = 2, Size = UDim2.fromOffset(plW, plH),
+			ImageColor3 = Color3.fromHex(Kit.Kolor[g.rzadkosc] or "808A98"), ZIndex = 5 }, nil, plH / I.Plakietka[3])
+		local plL = napis(pl, string.upper(g.rzadkosc), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromScale(0.84, 0.64), ZIndex = 6 }, 22, 2)
+		if telUklad then
+			OknoTelefon.napisStaly(plL, 38, 36, { Size = UDim2.fromScale(0.9, 0.78) })
+		end
 	end
 	local c = napis(prawo, string.format("%d/%d", mam, razem), { Name = "Count", LayoutOrder = 3, Size = UDim2.fromOffset(0, 38),
 		AutomaticSize = Enum.AutomaticSize.X, TextColor3 = if pelny then ZLOTY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3)
 	c.TextScaled = false
-	c.TextSize = 36
+	c.TextSize = if telUklad then 42 else 36 -- Karol 18.12 (zadanie: Index na telefonie)
+	if telUklad then
+		c.Size = UDim2.fromOffset(0, 50)
+		local ogr = c:FindFirstChildOfClass("UITextSizeConstraint")
+		if ogr then
+			ogr.MaxTextSize = 100
+		end
+	end
 	local cw = (w - 28) / KOL
 	for i, o in ipairs(g.kafle) do
 		local rz, k = (i - 1) // KOL, (i - 1) % KOL
@@ -677,7 +750,7 @@ local function rysujPrzedmioty()
 		local pk = przyciskiKrain[k.id]
 		local widoczna = k.id ~= "unique" or unique
 		pk.b.Visible = widoczna
-		pk.b.Position = UDim2.new(0, (i - 1) * KROK_KRAIN, 0.5, 0)
+		pk.b.Position = UDim2.new(0, (i - 1) * krokKrain, 0.5, 0) -- Karol 18.12 (zadanie: Index na telefonie): krok zależny od ekranu
 		if widoczna then
 			local g = grupyKrainy(klasa, k.id)
 			local a, b = policz(g)
@@ -703,10 +776,12 @@ local function rysujPrzedmioty()
 		nosi[x] = true
 	end
 	local szer = WW - 2 * M
-	local kw = (szer - ODST) / 2
+	-- Karol 18.12 (zadanie: Index na telefonie): na telefonie jedna kolumna (sloty ≥ 104 px mieszczą się po 7 w rzędzie)
+	local kolumny = if telUklad then 1 else 2
+	local kw = (szer - (kolumny - 1) * ODST) / kolumny
 	local wysK = { 0, 0 }
 	for _, g in ipairs(grupyTu) do
-		local k = if wysK[1] <= wysK[2] then 1 else 2
+		local k = if kolumny == 1 or wysK[1] <= wysK[2] then 1 else 2
 		local h = panelGrupy(g, (k - 1) * (kw + ODST), wysK[k], kw, nosi)
 		wysK[k] += h + 14
 	end
@@ -715,6 +790,46 @@ local function rysujPrzedmioty()
 	end
 	lista.CanvasSize = UDim2.fromOffset(0, math.max(wysK[1], wysK[2]))
 	lista.CanvasPosition = przewiniecie
+end
+
+------------------------------------------------------------------ układ na telefon
+-- Karol 18.12 (zadanie: Index na telefonie): elementy stałe zmienia T (z zapamiętaniem wartości z komputera),
+-- kafle i panele rysowane na nowo czytają telUklad
+local function ukladTelefonu()
+	local tel = OknoTelefon.telefon()
+	if tel == telUklad then
+		return
+	end
+	telUklad = tel
+	T:przywroc()
+	ustawSloty(tel)
+	krokKrain = if tel then 304 else KROK_KRAIN
+	PASEK_W, PASEK_H = if tel then 380 else 306, if tel then 70 else 46
+	if not tel then
+		return
+	end
+	T.aktywny = true
+	-- PETS / ITEMS: pigułki rozciągane 9-polowo jak w kuźni, napis 40 px
+	for id, b in pairs(zakladki) do
+		T:ustaw(b, { Position = P(if id == "pets" then 206 else 424, 141), Size = UDim2.fromOffset(212, 104), ScaleType = Enum.ScaleType.Slice,
+			SliceCenter = Rect.new(59, 59, 346, 61), SliceScale = 104 / 120 })
+		T:napis(b:FindFirstChild("Label"), 40, 36, { Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromOffset(196, 60) })
+	end
+	T:ustaw(r.zamknijPrzycisk, { Size = UDim2.fromOffset(112, 112) })
+	-- FOUND x / y: większy pasek między banerem a X
+	T:ustaw(pasek, { Position = P(1510, 143), Size = UDim2.fromOffset(PASEK_W, PASEK_H), SliceScale = PASEK_H / I.Pasek[3] })
+	T:ustaw(wypelnienie, { SliceScale = (PASEK_H - 6) / I.KrainaLas[3] })
+	T:napis(postep, 38, 36, { Size = UDim2.fromScale(0.9, 0.72) })
+	-- zakładki krain: 294 × 104, nazwa i licznik ≥ 36 px; podpowiedź schowana (brak miejsca w pasku)
+	T:ustaw(pasekKrain, { Size = UDim2.fromOffset(WW - 2 * M, 112) })
+	T:ustaw(podpis, { Visible = false })
+	for _, k in ipairs(KRAINY_PASKA) do
+		local pk = przyciskiKrain[k.id]
+		T:ustaw(pk.b, { Size = UDim2.fromOffset(294, 104), SliceScale = 104 / I[k.czesc][3] })
+		T:napis(pk.t, 38, 36, { Position = UDim2.fromScale(0.07, 0.5), Size = UDim2.fromScale(0.52, 0.6) })
+		T:napis(pk.l, 36, 36, { Position = UDim2.fromScale(0.94, 0.52), Size = UDim2.fromScale(0.36, 0.5) })
+	end
+	T:ustaw(lista, { ScrollBarThickness = 14 })
 end
 
 ------------------------------------------------------------------ zakładki, otwieranie i zamykanie
@@ -748,6 +863,7 @@ local function otworz()
 		return
 	end
 	r.otworz()
+	ukladTelefonu() -- Karol 18.12 (zadanie: Index na telefonie)
 	rysuj()
 	task.spawn(function()
 		pobierzPety()
@@ -777,6 +893,15 @@ if hud and hud:IsA("BindableEvent") then
 		if nazwa == "Index" then
 			if r.otwarte() then
 				r.zamknij()
+			else
+				otworz()
+			end
+		elseif nazwa == "IndexItems" then
+			-- Karol 18.12 (zadanie: Index na telefonie): Index wprost na zakładce ITEMS (próba okien na telefonie otwiera
+			-- tak obie zakładki bez klikania)
+			zakladka = "items"
+			if r.otwarte() then
+				rysuj()
 			else
 				otworz()
 			end

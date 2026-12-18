@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-18 16:10 · Claude Code u Karola (Index na telefonie: PETS i ITEMS)
+- Trzecie okno z tej serii (kuźnia, EQ, Index). Index ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w pliku Pawła oznaczone `-- Karol 18.12 (zadanie: Index na telefonie)`.
+- **Rama:** zakładki PETS / ITEMS jako wysokie pigułki (jak w kuźni), większy X i pasek „FOUND x / y”. **PETS:** wiersz krainy wyższy tylko wtedy, gdy ma odkrytego peta (nazwa, rzadkość i premia ok. 11–12 px ekranu), bez odkrytych niższy; „???” większe. **ITEMS:** zakładki krain wysokie (nazwa i licznik ok. 11–12 px), podpowiedź „Tap a found piece…” na telefonie schowana (brak miejsca); zestawy w jednej kolumnie, sloty ok. 36 px ekranu, podpisy slotów, „Lv”, plakietka rzadkości i licznik większe.
+- Do prób: zdarzenie HUD „IndexItems” otwiera Index od razu na ITEMS (narzędzie pomiaru mierzy tak obie zakładki).
+- Pomiar (Galaxy A06 poziomo, 799×359), przed → po: PETS napisy < 11 px 2 → 0, przyciski < 32 px 3 → 0; ITEMS 49 → 0, 40 → 0, ucięte 1 → 0 (LEGENDARY); X 35×35 w bezpiecznym polu. Komputer: 0/0/0, zrzuty różnią się o 0,3% pikseli (animacje tła). Dwie rundy (druga: niższe wiersze petów bez odkrytych).
+- Nie sprawdzone: dotyk na prawdziwym telefonie; odkryte pety i przedmioty (nazwy, premie, przymiarka, podpowiedź przedmiotu) — gracz próby jest nowy; zakładka UNIQUE (gracz jej nie ma). W Studio; do graczy z publikacją.
+- Pliki: `src/client/OknoIndeksuClient.client.luau`; [[Zadania]].
+
 ## 2026-12-18 16:02 · Claude Code u Karola (ekwipunek na telefonie)
 - Drugie okno z tej serii (kuźnia, EQ, Index). Ekwipunek ma na telefonie osobny układ, na komputerze bez zmian. Zmiany w plikach Pawła oznaczone `-- Karol 18.12 (zadanie: EQ na telefonie)`.
 - **Karty statystyk:** mniejsza ikona, szersze pola skrótu (STR, CON, INT, DEX, LUCK, ARM) i liczby, napisy o stałym rozmiarze ok. 11–12 px ekranu zamiast 8–9 px. Liczby czterocyfrowe zmieszczą się na ok. 11 px; dłuższe (np. „10.95K”) zmaleją poniżej. **MULTI SELL** wyższy i szerszy (90 px projektu, napis 11–12 px), CANCEL i naklejka sumy tak samo; strzałka „poprzednia strona” i kropki przesunięte trochę w prawo, żeby zrobić miejsce. **Licznik Rybek** większy, „+” ok. 33 px. Plakietka poziomu jak 17.12.
