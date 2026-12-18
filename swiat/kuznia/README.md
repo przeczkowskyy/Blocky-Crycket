@@ -14,8 +14,8 @@ a najlepszy składnik wsadu wskazuje przedmiot w puli swojej krainy. Reguła, ta
 
 **Pustynia (D-299, agent Karola 17.12.2026, Paweł na wakacjach).** Czwarta kraina (`krainy.pustynia`, Lv 31–40),
 5 składników z łupu Pustyni (Scarab Shell, Whirl Salt, Cactus Stinger, Sphinx Whisker, Hourglass Sand). W puli są na
-razie trzy legendy Lv 40 i trzy epiki Lv 38 (`swiat/postacie/sety_pustynia_sklep.py`, epiki od 18.12.2026, Karol); brakujące
-szczeble pożycza `zapasZPoprzedniej` (zwykłe i rzadkie z Dżungli; epicki szczebel ma już własne epiki Pustyni), żeby Common
+razie trzy legendy Lv 40, trzy epiki Lv 38 i trzy rzadkie Lv 35 (`swiat/postacie/sety_pustynia_sklep.py`, epiki i rzadkie od 18.12.2026, Karol); brakujące
+szczeble pożycza `zapasZPoprzedniej` (tylko zwykłe z Dżungli; epicki i rzadki szczebel mają już własne przedmioty Pustyni), żeby Common
 nie dawał legendy. Kolejny set Pustyni: dopisać
 go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI”), potem `python -B swiat/kuznia/dane.py`;
 gdy Pustynia ma wszystkie szczeble, usunąć `zapasZPoprzedniej`. Próba w Play: `testy/proba_play_pustynia.py`.

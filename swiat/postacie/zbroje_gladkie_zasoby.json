@@ -3889,5 +3889,155 @@
     "asset": "77188870953369",
     "moderacja": "Approved",
     "use": true
+  },
+  "pustynia_rzadki_karawana_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_helm.glb",
+    "sha256": "b38d612e422e47dc9876c6bf5a43a2d9285a2575306bf0dd70cbcb68ad2c5bc3",
+    "czas": "2026-12-18 01:26",
+    "operacja": "c9c8e185-0328-4e87-a663-7c926b11fdfe",
+    "asset": "82212654415107",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_karawana_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_klata.glb",
+    "sha256": "b58e67bb73913518010f17a0a05767014dad2d3755352314a8bd53541d39df84",
+    "czas": "2026-12-18 01:26",
+    "operacja": "5fcff0f7-1a67-4375-aa1c-834a2edef269",
+    "asset": "119553164416610",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_karawana_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_rekawice.glb",
+    "sha256": "cce75a437b7e2c567d822f71d024c243bc2fe90ce8408b4032fa567a076c5486",
+    "czas": "2026-12-18 01:26",
+    "operacja": "adb8cc5b-1586-43a9-883c-6d498514d665",
+    "asset": "76068179509535",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_karawana_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_pas.glb",
+    "sha256": "57c63950632f36c5c0b7f02851bcfd4ea36a2f9903ac27b765e1dd006f116bce",
+    "czas": "2026-12-18 01:26",
+    "operacja": "fc9f3bc5-8ade-45f7-a7f3-e3c2c64e49aa",
+    "asset": "96750653381643",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_karawana_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_buty.glb",
+    "sha256": "90fce3852c45bb5f6e060921394b2076dea7890d639d4c4e425869488777f1b5",
+    "czas": "2026-12-18 01:26",
+    "operacja": "be783428-3fd5-4a2f-9bdc-3cc6d25ac5f9",
+    "asset": "127356627981797",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_wydmy_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_helm.glb",
+    "sha256": "45170ed74295b629e574216f0e06d266fc7987abd53437591f294eb2cf066623",
+    "czas": "2026-12-18 01:26",
+    "operacja": "0e89511b-c7b2-4d39-aea9-328dbe75dc4c",
+    "asset": "87813572915956",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_wydmy_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_klata.glb",
+    "sha256": "8d529604c26213be05f00adf4108a88c3b9b222a92c4b036945b7884417dc9ab",
+    "czas": "2026-12-18 01:26",
+    "operacja": "bac2b261-27f4-42b8-80d3-f489235946c1",
+    "asset": "96173136823749",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_wydmy_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_rekawice.glb",
+    "sha256": "46aa17ead06a8c241d3b633c2692e33b7232496fdf54096db7a2318e2db80238",
+    "czas": "2026-12-18 01:26",
+    "operacja": "818b10a4-12d9-4edd-a554-3e2b0c87ffc8",
+    "asset": "121975999117850",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_wydmy_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_pas.glb",
+    "sha256": "93559297dc60f0e7e05990f0cb9b2b65f298b000c8fa2ca89cb0fa66fcf2f4a4",
+    "czas": "2026-12-18 01:27",
+    "operacja": "b670f361-2dad-4e3f-a7b7-5db7dc25d45d",
+    "asset": "105618867908724",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_wydmy_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_buty.glb",
+    "sha256": "e56c01db87bc6bb44f53b06b3d7310aeb4581f3f66dae44f78a89676e66f9db0",
+    "czas": "2026-12-18 01:27",
+    "operacja": "7a954cce-5591-421f-a354-91658df65d5f",
+    "asset": "111555979222245",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_astronom_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_astronom_helm.glb",
+    "sha256": "9237185569373d4529e1373e42610dc97fa99b9e09d93e5b0b61f6f3d5135eb3",
+    "czas": "2026-12-18 01:27",
+    "operacja": "83da5847-a555-4c40-8ab7-2e3c3b5ecbfb",
+    "asset": "114788443047943",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_astronom_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_astronom_klata.glb",
+    "sha256": "44594e428f17688ca057108b8016f602611b7e3af07dc73a89ee15644c6ef512",
+    "czas": "2026-12-18 01:27",
+    "operacja": "4dca75d7-0333-4223-878f-3755526c2bab",
+    "asset": "130714465311425",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_astronom_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_astronom_rekawice.glb",
+    "sha256": "4145a9286e4f20bf60de79af788a6e4a9488fc05984d7fe7bbe8287febcb2b5c",
+    "czas": "2026-12-18 01:27",
+    "operacja": "92664f8b-4b4c-4ef4-8a77-a488abef83b2",
+    "asset": "86633977095932",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_astronom_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_astronom_pas.glb",
+    "sha256": "6fabdd7ada263663c2864308a07d1c4c3a5a2f63c46246adb4b1a64d68dba141",
+    "czas": "2026-12-18 01:27",
+    "operacja": "f79f4305-6445-461d-bc47-56a4cc38401a",
+    "asset": "103098783697268",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_rzadki_astronom_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_astronom_buty.glb",
+    "sha256": "224ce36d602e5e18d7cad5111762e8d557e8c25d8c8aecf32faeb16d8b47bd6a",
+    "czas": "2026-12-18 01:27",
+    "operacja": "980074a2-0df9-4879-9339-d20598a78bdf",
+    "asset": "74274903502310",
+    "moderacja": "Approved",
+    "use": true
   }
 }

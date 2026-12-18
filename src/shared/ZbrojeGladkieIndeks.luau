@@ -256,6 +256,27 @@ return {
 			{ id = "legenda_kaplan_zacmienia_pas", nazwa = "Eclipse Priest Belt", slot = "Belt" },
 			{ id = "legenda_kaplan_zacmienia_buty", nazwa = "Eclipse Priest Boots", slot = "Boots" },
 		} },
+		{ id = "pustynia_rzadki_karawana", nazwa = "Caravan Guard", klasa = "Warrior", kraina = "pustynia", rzadkosc = "rare", poziom = 35, przedmioty = {
+			{ id = "pustynia_rzadki_karawana_helm", nazwa = "Caravan Guard Turban", slot = "Helmet" },
+			{ id = "pustynia_rzadki_karawana_klata", nazwa = "Caravan Guard Vest", slot = "Chest" },
+			{ id = "pustynia_rzadki_karawana_rekawice", nazwa = "Caravan Guard Wraps", slot = "Gloves" },
+			{ id = "pustynia_rzadki_karawana_pas", nazwa = "Caravan Guard Belt", slot = "Belt" },
+			{ id = "pustynia_rzadki_karawana_buty", nazwa = "Caravan Guard Sandals", slot = "Boots" },
+		} },
+		{ id = "pustynia_rzadki_wydmy", nazwa = "Dune Runner", klasa = "Scout", kraina = "pustynia", rzadkosc = "rare", poziom = 35, przedmioty = {
+			{ id = "pustynia_rzadki_wydmy_helm", nazwa = "Dune Runner Hood", slot = "Helmet" },
+			{ id = "pustynia_rzadki_wydmy_klata", nazwa = "Dune Runner Jacket", slot = "Chest" },
+			{ id = "pustynia_rzadki_wydmy_rekawice", nazwa = "Dune Runner Gloves", slot = "Gloves" },
+			{ id = "pustynia_rzadki_wydmy_pas", nazwa = "Dune Runner Belt", slot = "Belt" },
+			{ id = "pustynia_rzadki_wydmy_buty", nazwa = "Dune Runner Boots", slot = "Boots" },
+		} },
+		{ id = "pustynia_rzadki_astronom", nazwa = "Star Astronomer", klasa = "Mage", kraina = "pustynia", rzadkosc = "rare", poziom = 35, przedmioty = {
+			{ id = "pustynia_rzadki_astronom_helm", nazwa = "Star Astronomer Hat", slot = "Helmet" },
+			{ id = "pustynia_rzadki_astronom_klata", nazwa = "Star Astronomer Robe", slot = "Chest" },
+			{ id = "pustynia_rzadki_astronom_rekawice", nazwa = "Star Astronomer Gloves", slot = "Gloves" },
+			{ id = "pustynia_rzadki_astronom_pas", nazwa = "Star Astronomer Belt", slot = "Belt" },
+			{ id = "pustynia_rzadki_astronom_buty", nazwa = "Star Astronomer Boots", slot = "Boots" },
+		} },
 		{ id = "pustynia_epik_skarabeusz", nazwa = "Scarab Plate", klasa = "Warrior", kraina = "pustynia", rzadkosc = "epic", poziom = 38, przedmioty = {
 			{ id = "pustynia_epik_skarabeusz_helm", nazwa = "Scarab Helm", slot = "Helmet" },
 			{ id = "pustynia_epik_skarabeusz_klata", nazwa = "Scarab Plate", slot = "Chest" },

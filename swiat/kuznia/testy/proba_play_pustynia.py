@@ -15,6 +15,8 @@
   P07 EQ: okno ekwipunku otwarte, ikona legendy (Shared.IkonyPrzedmiotow) w oknie; zrzuty
   P05b epik (Karol 18.12, zadanie: epiki Pustyni): ziarno z epikiem Pustyni (rzadkość epic, id pustynia_epik_*) →
       wykuj_ziarno; P06b: jego założenie → siatki wzoru na kocie, zrzut 03_epik_na_kocie
+  P05c rzadki (Karol 18.12, zadanie: rzadkie Pustyni): ziarno z rzadkim Lv 35 Pustyni (rzadkość rare, id pustynia_rzadki_*) →
+      wykuj_ziarno; P06c: jego założenie → siatki wzoru na kocie, zrzut 04_rzadki_na_kocie
   P08 konsola bez błędów kuźni, stanu, strojów
 Wynik: testy/wynik_play_pustynia.json (bez nazwy konta), zrzuty: testy/klatki_pustynia/*.jpg.
 """
@@ -148,6 +150,10 @@ return string.format("%f,%f,%f,%f,%f,%f", k.X, k.Y, k.Z, h.X, h.Y - 0.6, h.Z)'''
 KODY["epik"] = KODY["legenda"].replace('e.rzadkosc == "legendary" and string.find(e.id, "^pustynia_legenda")',
                                        'e.rzadkosc == "epic" and string.find(e.id, "^pustynia_epik")')
 KODY["zaloz_epik"] = KODY["zaloz"].replace("^pustynia_legenda", "^pustynia_epik")
+# Karol 18.12 (zadanie: rzadkie Pustyni): rzadki Lv 35 — rzut rzadkości rare w puli Pustyni (własne rzadkie, nie z Dżungli)
+KODY["rzadki"] = KODY["legenda"].replace('e.rzadkosc == "legendary" and string.find(e.id, "^pustynia_legenda")',
+                                         'e.rzadkosc == "rare" and string.find(e.id, "^pustynia_rzadki")')
+KODY["zaloz_rzadki"] = KODY["zaloz"].replace("^pustynia_legenda", "^pustynia_rzadki")
 
 
 def main():
@@ -218,6 +224,17 @@ def main():
                     S.zrzut(k[:3], k[3:]).save(os.path.join(KLATKI, "03_epik_na_kocie.jpg"), quality=88)
                 except Exception as e:  # noqa: BLE001
                     print("  zrzut 3:", e)
+            rz = luau("rzadki", "Server")
+            ocen("P05c rzadki Pustyni", rz.get("ok") and str((rz.get("przedmiot") or {}).get("id", "")).startswith("pustynia_rzadki")
+                 and (rz.get("przedmiot") or {}).get("rzadkosc") == "rare", json.dumps(rz, ensure_ascii=False))
+            zr = luau("zaloz_rzadki", "Client")
+            ocen("P06c rzadki na kocie", zr.get("ok") and (zr.get("siatki") or zr.get("wzory")), json.dumps(zr, ensure_ascii=False))
+            if not a.bez_zrzutow:
+                k = [float(x) for x in S.luau(KODY["kamera"], "Client").strip().split(",")]
+                try:
+                    S.zrzut(k[:3], k[3:]).save(os.path.join(KLATKI, "04_rzadki_na_kocie.jpg"), quality=88)
+                except Exception as e:  # noqa: BLE001
+                    print("  zrzut 4:", e)
             eq = luau("eq", "Client")
             ocen("P07 EQ i ikony", eq.get("otwarte") and any(str(x).startswith(("piasek_klepsydry", "skorupka_skarabeusza"))
                                                              for x in eq.get("ikony") or []) and eq.get("ikonaLegendy"),

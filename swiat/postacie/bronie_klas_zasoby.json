@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 8
+      "Y180": 10
     },
-    "sprawdzono": "2026-12-18 00:43"
+    "sprawdzono": "2026-12-18 01:30"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3381,6 +3381,102 @@
         0.0,
         -0.3005,
         0.186
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_rzadki_karawana": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_rzadki_karawana.glb",
+    "sha256": "cb6bfaea663c38837f586d17d390547e270e3ad7e50807c5008e807e2529ad1e",
+    "czas": "2026-12-18 01:28",
+    "operacja": "f9488932-dcbc-4643-a657-b1ea1bfdab43",
+    "asset": "93216591377292",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_rzadki_karawana",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0275,
+        -0.632,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_rzadki_wydmy": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_rzadki_wydmy.glb",
+    "sha256": "f0ec0a31c2ea2535a668e32d70dac490b536475eec9acc59ed6d6a12ef9c84e4",
+    "czas": "2026-12-18 01:28",
+    "operacja": "b9240276-e692-437c-92ae-8147b6589e06",
+    "asset": "99947130953003",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_rzadki_wydmy",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.149
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_rzadki_astronom": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_rzadki_astronom.glb",
+    "sha256": "9ac268df08e53c733f6a51c9c2aaec1950b942ee24539c715f98f1d3c3e068d7",
+    "czas": "2026-12-18 01:28",
+    "operacja": "e9fda3a8-e3ce-4c4d-9016-c0ae5dea93f7",
+    "asset": "126174731964001",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_rzadki_astronom",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.029,
+        -0.538,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_straznik_karawany": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_straznik_karawany.glb",
+    "sha256": "f482447c5b469427e79e3cb4ff3e732017aef693633ce8b214e035588e7a8d29",
+    "czas": "2026-12-18 01:28",
+    "operacja": "b20e98fc-2e50-4d81-bf34-692a656ac2a4",
+    "asset": "83386136948564",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_straznik_karawany",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.166
       ],
       "rot": [
         0,

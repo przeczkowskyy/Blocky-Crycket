@@ -460,4 +460,24 @@ return {
 	pustynia_epik_skarabeusz_pas = "rbxassetid://116411528201328", -- Scarab Belt
 	pustynia_epik_skarabeusz_rekawice = "rbxassetid://93816992264287", -- Scarab Gauntlets
 	tarcza_zwiniety_skarabeusz = "rbxassetid://72939992566668", -- Curled Scarab Shield
+	-- Karol 18.12.2026 (zadanie: rzadkie Pustyni — D-299): rzadkie Pustyni Lv 35 — rejestr swiat/postacie/sety_pustynia_ikony.json
+	pustynia_rzadki_astronom = "rbxassetid://111644891067994", -- Star Astronomer Staff
+	pustynia_rzadki_astronom_buty = "rbxassetid://98864652555773", -- Star Astronomer Boots
+	pustynia_rzadki_astronom_helm = "rbxassetid://78436131509426", -- Star Astronomer Hat
+	pustynia_rzadki_astronom_klata = "rbxassetid://124144256735090", -- Star Astronomer Robe
+	pustynia_rzadki_astronom_pas = "rbxassetid://103805064126186", -- Star Astronomer Belt
+	pustynia_rzadki_astronom_rekawice = "rbxassetid://118158533678180", -- Star Astronomer Gloves
+	pustynia_rzadki_karawana = "rbxassetid://76292902195502", -- Caravan Guard Scimitar
+	pustynia_rzadki_karawana_buty = "rbxassetid://109590974099937", -- Caravan Guard Sandals
+	pustynia_rzadki_karawana_helm = "rbxassetid://72292022884717", -- Caravan Guard Turban
+	pustynia_rzadki_karawana_klata = "rbxassetid://101684676169958", -- Caravan Guard Vest
+	pustynia_rzadki_karawana_pas = "rbxassetid://81959151226882", -- Caravan Guard Belt
+	pustynia_rzadki_karawana_rekawice = "rbxassetid://85204614704471", -- Caravan Guard Wraps
+	pustynia_rzadki_wydmy = "rbxassetid://107089127503651", -- Dune Runner Bow
+	pustynia_rzadki_wydmy_buty = "rbxassetid://109207911427947", -- Dune Runner Boots
+	pustynia_rzadki_wydmy_helm = "rbxassetid://130630064879949", -- Dune Runner Hood
+	pustynia_rzadki_wydmy_klata = "rbxassetid://78858557255024", -- Dune Runner Jacket
+	pustynia_rzadki_wydmy_pas = "rbxassetid://72150838266219", -- Dune Runner Belt
+	pustynia_rzadki_wydmy_rekawice = "rbxassetid://95154076890660", -- Dune Runner Gloves
+	tarcza_straznik_karawany = "rbxassetid://72634639858841", -- Caravan Guard Shield
 }

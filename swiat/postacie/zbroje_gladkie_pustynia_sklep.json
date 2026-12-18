@@ -1162,6 +1162,584 @@
    "set_en": "Sandwhirl Robes",
    "kraina": "pustynia",
    "ikona_roblox": "rbxassetid://137853707245754"
+  },
+  {
+   "id": "pustynia_rzadki_karawana_helm",
+   "nazwa": "Turban Strażnika Karawany",
+   "opis": "zbroja gładka Straż Karawany (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1900,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9,
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_karawana",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_karawana_helm",
+   "nazwa_en": "Caravan Guard Turban",
+   "rzadkosc": "rare",
+   "set": "Straż Karawany",
+   "set_en": "Caravan Guard",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://72292022884717"
+  },
+  {
+   "id": "pustynia_rzadki_karawana_klata",
+   "nazwa": "Kamizelka Strażnika Karawany",
+   "opis": "zbroja gładka Straż Karawany (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3150,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 16
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_karawana",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_karawana_klata",
+   "nazwa_en": "Caravan Guard Vest",
+   "rzadkosc": "rare",
+   "set": "Straż Karawany",
+   "set_en": "Caravan Guard",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://101684676169958"
+  },
+  {
+   "id": "pustynia_rzadki_karawana_rekawice",
+   "nazwa": "Rękawice Strażnika Karawany",
+   "opis": "zbroja gładka Straż Karawany (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 11
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_karawana",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_karawana_rekawice",
+   "nazwa_en": "Caravan Guard Wraps",
+   "rzadkosc": "rare",
+   "set": "Straż Karawany",
+   "set_en": "Caravan Guard",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://85204614704471"
+  },
+  {
+   "id": "pustynia_rzadki_karawana_pas",
+   "nazwa": "Pas Strażnika Karawany",
+   "opis": "zbroja gładka Straż Karawany (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_karawana",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_karawana_pas",
+   "nazwa_en": "Caravan Guard Belt",
+   "rzadkosc": "rare",
+   "set": "Straż Karawany",
+   "set_en": "Caravan Guard",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://81959151226882"
+  },
+  {
+   "id": "pustynia_rzadki_karawana_buty",
+   "nazwa": "Sandały Strażnika Karawany",
+   "opis": "zbroja gładka Straż Karawany (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 11
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_karawana",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_karawana_buty",
+   "nazwa_en": "Caravan Guard Sandals",
+   "rzadkosc": "rare",
+   "set": "Straż Karawany",
+   "set_en": "Caravan Guard",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://109590974099937"
+  },
+  {
+   "id": "pustynia_rzadki_wydmy_helm",
+   "nazwa": "Kaptur Biegacza Wydm",
+   "opis": "zbroja gładka Biegacz Wydm (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1900,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9,
+    "Dexterity": 11
+   },
+   "krok": {
+    "Luck": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_wydmy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_wydmy_helm",
+   "nazwa_en": "Dune Runner Hood",
+   "rzadkosc": "rare",
+   "set": "Biegacz Wydm",
+   "set_en": "Dune Runner",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://130630064879949"
+  },
+  {
+   "id": "pustynia_rzadki_wydmy_klata",
+   "nazwa": "Kurtka Biegacza Wydm",
+   "opis": "zbroja gładka Biegacz Wydm (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3150,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 16
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_wydmy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_wydmy_klata",
+   "nazwa_en": "Dune Runner Jacket",
+   "rzadkosc": "rare",
+   "set": "Biegacz Wydm",
+   "set_en": "Dune Runner",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://78858557255024"
+  },
+  {
+   "id": "pustynia_rzadki_wydmy_rekawice",
+   "nazwa": "Rękawice Biegacza Wydm",
+   "opis": "zbroja gładka Biegacz Wydm (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 11
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_wydmy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_wydmy_rekawice",
+   "nazwa_en": "Dune Runner Gloves",
+   "rzadkosc": "rare",
+   "set": "Biegacz Wydm",
+   "set_en": "Dune Runner",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://95154076890660"
+  },
+  {
+   "id": "pustynia_rzadki_wydmy_pas",
+   "nazwa": "Pas Biegacza Wydm",
+   "opis": "zbroja gładka Biegacz Wydm (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_wydmy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_wydmy_pas",
+   "nazwa_en": "Dune Runner Belt",
+   "rzadkosc": "rare",
+   "set": "Biegacz Wydm",
+   "set_en": "Dune Runner",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://72150838266219"
+  },
+  {
+   "id": "pustynia_rzadki_wydmy_buty",
+   "nazwa": "Buty Biegacza Wydm",
+   "opis": "zbroja gładka Biegacz Wydm (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 11
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_wydmy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_wydmy_buty",
+   "nazwa_en": "Dune Runner Boots",
+   "rzadkosc": "rare",
+   "set": "Biegacz Wydm",
+   "set_en": "Dune Runner",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://109207911427947"
+  },
+  {
+   "id": "pustynia_rzadki_astronom_helm",
+   "nazwa": "Kapelusz Astronoma Gwiazd",
+   "opis": "zbroja gładka Astronom Gwiazd (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2650,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 9,
+    "Intelligence": 11
+   },
+   "krok": {
+    "Constitution": 4,
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_astronom",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_astronom_helm",
+   "nazwa_en": "Star Astronomer Hat",
+   "rzadkosc": "rare",
+   "set": "Astronom Gwiazd",
+   "set_en": "Star Astronomer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://78436131509426"
+  },
+  {
+   "id": "pustynia_rzadki_astronom_klata",
+   "nazwa": "Szata Astronoma Gwiazd",
+   "opis": "zbroja gładka Astronom Gwiazd (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3850,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 21,
+    "Constitution": 9
+   },
+   "krok": {
+    "pancerz": 6,
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_astronom",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_astronom_klata",
+   "nazwa_en": "Star Astronomer Robe",
+   "rzadkosc": "rare",
+   "set": "Astronom Gwiazd",
+   "set_en": "Star Astronomer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://124144256735090"
+  },
+  {
+   "id": "pustynia_rzadki_astronom_rekawice",
+   "nazwa": "Rękawice Astronoma Gwiazd",
+   "opis": "zbroja gładka Astronom Gwiazd (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 11
+   },
+   "krok": {
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_astronom",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_astronom_rekawice",
+   "nazwa_en": "Star Astronomer Gloves",
+   "rzadkosc": "rare",
+   "set": "Astronom Gwiazd",
+   "set_en": "Star Astronomer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://118158533678180"
+  },
+  {
+   "id": "pustynia_rzadki_astronom_pas",
+   "nazwa": "Pas Astronoma Gwiazd",
+   "opis": "zbroja gładka Astronom Gwiazd (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 2100,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 9,
+    "Strength": 9
+   },
+   "krok": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_astronom",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_astronom_pas",
+   "nazwa_en": "Star Astronomer Belt",
+   "rzadkosc": "rare",
+   "set": "Astronom Gwiazd",
+   "set_en": "Star Astronomer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://103805064126186"
+  },
+  {
+   "id": "pustynia_rzadki_astronom_buty",
+   "nazwa": "Buty Astronoma Gwiazd",
+   "opis": "zbroja gładka Astronom Gwiazd (rzadka Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 950,
+   "poziom": 35,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 11
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_rzadki_astronom",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_rzadki_astronom_buty",
+   "nazwa_en": "Star Astronomer Boots",
+   "rzadkosc": "rare",
+   "set": "Astronom Gwiazd",
+   "set_en": "Star Astronomer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://98864652555773"
   }
  ]
 }
