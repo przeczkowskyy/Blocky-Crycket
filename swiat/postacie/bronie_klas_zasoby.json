@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 10
+      "Y180": 14
     },
-    "sprawdzono": "2026-12-18 01:30"
+    "sprawdzono": "2026-12-18 03:01"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3477,6 +3477,198 @@
         0.0,
         -0.3,
         0.166
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_zwykly_piaskownica": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_piaskownica.glb",
+    "sha256": "ebea845e950916f2bdd8ea6f34ea7273955b851ad23b556c57c1a5548c749556",
+    "czas": "2026-12-18 02:58",
+    "operacja": "fd9d48f3-c73c-4aa4-b504-a5c33a99fd71",
+    "asset": "91969520814341",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_zwykly_piaskownica",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0095,
+        -0.177,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_zwykly_kaktus": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_kaktus.glb",
+    "sha256": "58250c82e3991509393a02d613fd6b86567cbd5e518e9d83df0fcc1d55d32315",
+    "czas": "2026-12-18 02:58",
+    "operacja": "ab652529-3eba-4d98-9e2e-4a55c076212b",
+    "asset": "109369931605434",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_zwykly_kaktus",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.6035,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_zwykly_latawiec": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_latawiec.glb",
+    "sha256": "4fdad8caa2e89d5a827376b4a42195dab8a5da58815e72daa872caaa710dc611",
+    "czas": "2026-12-18 02:58",
+    "operacja": "15bafafb-ee09-48e6-be65-3d783ec969da",
+    "asset": "70724957978966",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_zwykly_latawiec",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_zwykly_daktyle": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_daktyle.glb",
+    "sha256": "a4cb20b8cf9e57e4c3c7974b039f3178ff07cc8e67df59956e538194bd48f88e",
+    "czas": "2026-12-18 02:58",
+    "operacja": "eece3e9a-ba35-4879-bb15-36c77382ff78",
+    "asset": "88349321767664",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_zwykly_daktyle",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.0145,
+        -0.158
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_zwykly_plazowicz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_plazowicz.glb",
+    "sha256": "453b5def80e81d8e70cf33540f9d4bf8395bca12193f26caa66be52be465682b",
+    "czas": "2026-12-18 02:58",
+    "operacja": "28d2797c-a0ef-4cda-bbf3-8e6bf3ef7c4a",
+    "asset": "72699033672893",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_zwykly_plazowicz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0295,
+        -0.633,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "pustynia_zwykly_zaklinacz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_zaklinacz.glb",
+    "sha256": "d0edadf7df4ef7b48963be3cc54796b06ed922c5621f81e8c331cf31fc96c637",
+    "czas": "2026-12-18 02:58",
+    "operacja": "4d2e057a-2996-4032-af47-f4447263241c",
+    "asset": "122732585971975",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/pustynia_zwykly_zaklinacz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.019,
+        -0.415,
+        0.0775
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_sito": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_sito.glb",
+    "sha256": "460c920e5f74368ccbb0e6f32e91ae41e8b067c3ccd4da64504b1c2141af30aa",
+    "czas": "2026-12-18 02:59",
+    "operacja": "cd73d2fc-0574-48fc-9540-c30bc7e0ccf6",
+    "asset": "125145809160712",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_sito",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1285
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_lisc_opuncji": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_lisc_opuncji.glb",
+    "sha256": "4900aef29f97b49a32b9d644f708da95839fbd45ade464deb8c716f9494bc870",
+    "czas": "2026-12-18 02:59",
+    "operacja": "8e773a1b-ee1e-4c24-b7cc-0f9b617c0ecd",
+    "asset": "124508544517814",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_lisc_opuncji",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.2425
       ],
       "rot": [
         0,

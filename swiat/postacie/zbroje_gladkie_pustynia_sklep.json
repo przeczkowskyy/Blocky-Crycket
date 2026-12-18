@@ -1740,6 +1740,1162 @@
    "set_en": "Star Astronomer",
    "kraina": "pustynia",
    "ikona_roblox": "rbxassetid://98864652555773"
+  },
+  {
+   "id": "pustynia_zwykly_piaskownica_helm",
+   "nazwa": "Wiaderko Rycerza Piaskownicy",
+   "opis": "zbroja gładka Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1650,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_piaskownica",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_piaskownica_helm",
+   "nazwa_en": "Sandbox Knight Bucket",
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://98428519434132"
+  },
+  {
+   "id": "pustynia_zwykly_piaskownica_klata",
+   "nazwa": "Kamizelka Rycerza Piaskownicy",
+   "opis": "zbroja gładka Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2750,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_piaskownica",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_piaskownica_klata",
+   "nazwa_en": "Sandbox Knight Vest",
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://99011176983603"
+  },
+  {
+   "id": "pustynia_zwykly_piaskownica_rekawice",
+   "nazwa": "Rękawice Rycerza Piaskownicy",
+   "opis": "zbroja gładka Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_piaskownica",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_piaskownica_rekawice",
+   "nazwa_en": "Sandbox Knight Gloves",
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://134643287959035"
+  },
+  {
+   "id": "pustynia_zwykly_piaskownica_pas",
+   "nazwa": "Pas Rycerza Piaskownicy",
+   "opis": "zbroja gładka Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_piaskownica",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_piaskownica_pas",
+   "nazwa_en": "Sandbox Knight Belt",
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://73143396073554"
+  },
+  {
+   "id": "pustynia_zwykly_piaskownica_buty",
+   "nazwa": "Gumiaki Rycerza Piaskownicy",
+   "opis": "zbroja gładka Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_piaskownica",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_piaskownica_buty",
+   "nazwa_en": "Sandbox Knight Boots",
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://81225644295551"
+  },
+  {
+   "id": "pustynia_zwykly_kaktus_helm",
+   "nazwa": "Doniczka Kaktusowego Zabijaki",
+   "opis": "zbroja gładka Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1650,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_kaktus",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_kaktus_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_kaktus_helm",
+   "nazwa_en": "Cactus Brawler Pot",
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://119184921675596"
+  },
+  {
+   "id": "pustynia_zwykly_kaktus_klata",
+   "nazwa": "Pancerz z Opuncji",
+   "opis": "zbroja gładka Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2750,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_kaktus",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_kaktus_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_kaktus_klata",
+   "nazwa_en": "Prickly Pear Plate",
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://123024074535653"
+  },
+  {
+   "id": "pustynia_zwykly_kaktus_rekawice",
+   "nazwa": "Rękawice Kaktusowego Zabijaki",
+   "opis": "zbroja gładka Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_kaktus",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_kaktus_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_kaktus_rekawice",
+   "nazwa_en": "Cactus Brawler Gloves",
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://125659284579237"
+  },
+  {
+   "id": "pustynia_zwykly_kaktus_pas",
+   "nazwa": "Opaska Kaktusowego Zabijaki",
+   "opis": "zbroja gładka Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_kaktus",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_kaktus_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_kaktus_pas",
+   "nazwa_en": "Cactus Brawler Belt",
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://91712305994502"
+  },
+  {
+   "id": "pustynia_zwykly_kaktus_buty",
+   "nazwa": "Buty z Kaktusowych Kul",
+   "opis": "zbroja gładka Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_kaktus",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_kaktus_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_kaktus_buty",
+   "nazwa_en": "Cactus Brawler Boots",
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://94630474058545"
+  },
+  {
+   "id": "pustynia_zwykly_latawiec_helm",
+   "nazwa": "Czapka Puszczacza Latawców",
+   "opis": "zbroja gładka Puszczacz Latawców (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1650,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Dexterity": 10
+   },
+   "krok": {
+    "Luck": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_latawiec",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_latawiec_helm",
+   "nazwa_en": "Kite Flyer Cap",
+   "rzadkosc": "common",
+   "set": "Puszczacz Latawców",
+   "set_en": "Kite Flyer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://131905413456321"
+  },
+  {
+   "id": "pustynia_zwykly_latawiec_klata",
+   "nazwa": "Kurtka Puszczacza Latawców",
+   "opis": "zbroja gładka Puszczacz Latawców (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2750,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_latawiec",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_latawiec_klata",
+   "nazwa_en": "Kite Flyer Jacket",
+   "rzadkosc": "common",
+   "set": "Puszczacz Latawców",
+   "set_en": "Kite Flyer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://92056984758924"
+  },
+  {
+   "id": "pustynia_zwykly_latawiec_rekawice",
+   "nazwa": "Rękawice Puszczacza Latawców",
+   "opis": "zbroja gładka Puszczacz Latawców (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_latawiec",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_latawiec_rekawice",
+   "nazwa_en": "Kite Flyer Gloves",
+   "rzadkosc": "common",
+   "set": "Puszczacz Latawców",
+   "set_en": "Kite Flyer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://84727118155159"
+  },
+  {
+   "id": "pustynia_zwykly_latawiec_pas",
+   "nazwa": "Pas Puszczacza Latawców",
+   "opis": "zbroja gładka Puszczacz Latawców (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_latawiec",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_latawiec_pas",
+   "nazwa_en": "Kite Flyer Belt",
+   "rzadkosc": "common",
+   "set": "Puszczacz Latawców",
+   "set_en": "Kite Flyer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://75150993592650"
+  },
+  {
+   "id": "pustynia_zwykly_latawiec_buty",
+   "nazwa": "Trampki Puszczacza Latawców",
+   "opis": "zbroja gładka Puszczacz Latawców (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_latawiec",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_latawiec_buty",
+   "nazwa_en": "Kite Flyer Sneakers",
+   "rzadkosc": "common",
+   "set": "Puszczacz Latawców",
+   "set_en": "Kite Flyer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://91939829900742"
+  },
+  {
+   "id": "pustynia_zwykly_daktyle_helm",
+   "nazwa": "Słomkowy Kapelusz Zbieracza Daktyli",
+   "opis": "zbroja gładka Zbieracz Daktyli (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1650,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Dexterity": 10
+   },
+   "krok": {
+    "Luck": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_daktyle",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_daktyle_helm",
+   "nazwa_en": "Date Picker Straw Hat",
+   "rzadkosc": "common",
+   "set": "Zbieracz Daktyli",
+   "set_en": "Date Picker",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://112824969641478"
+  },
+  {
+   "id": "pustynia_zwykly_daktyle_klata",
+   "nazwa": "Kamizelka Zbieracza Daktyli",
+   "opis": "zbroja gładka Zbieracz Daktyli (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 2750,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14
+   },
+   "krok": {
+    "pancerz": 6
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_daktyle",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_daktyle_klata",
+   "nazwa_en": "Date Picker Vest",
+   "rzadkosc": "common",
+   "set": "Zbieracz Daktyli",
+   "set_en": "Date Picker",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://116074720283586"
+  },
+  {
+   "id": "pustynia_zwykly_daktyle_rekawice",
+   "nazwa": "Rękawice Zbieracza Daktyli",
+   "opis": "zbroja gładka Zbieracz Daktyli (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_daktyle",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_daktyle_rekawice",
+   "nazwa_en": "Date Picker Gloves",
+   "rzadkosc": "common",
+   "set": "Zbieracz Daktyli",
+   "set_en": "Date Picker",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://133166744764810"
+  },
+  {
+   "id": "pustynia_zwykly_daktyle_pas",
+   "nazwa": "Pas Zbieracza Daktyli",
+   "opis": "zbroja gładka Zbieracz Daktyli (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_daktyle",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_daktyle_pas",
+   "nazwa_en": "Date Picker Belt",
+   "rzadkosc": "common",
+   "set": "Zbieracz Daktyli",
+   "set_en": "Date Picker",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://127554263404632"
+  },
+  {
+   "id": "pustynia_zwykly_daktyle_buty",
+   "nazwa": "Plecione Buty Zbieracza Daktyli",
+   "opis": "zbroja gładka Zbieracz Daktyli (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_daktyle",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_daktyle_buty",
+   "nazwa_en": "Date Picker Boots",
+   "rzadkosc": "common",
+   "set": "Zbieracz Daktyli",
+   "set_en": "Date Picker",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://74167376258543"
+  },
+  {
+   "id": "pustynia_zwykly_plazowicz_helm",
+   "nazwa": "Kapelusz Plażowicza",
+   "opis": "zbroja gładka Plażowicz (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2300,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Intelligence": 10
+   },
+   "krok": {
+    "Constitution": 4,
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_plazowicz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_plazowicz_helm",
+   "nazwa_en": "Sunbather Hat",
+   "rzadkosc": "common",
+   "set": "Plażowicz",
+   "set_en": "Sunbather Mage",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://123715823494213"
+  },
+  {
+   "id": "pustynia_zwykly_plazowicz_klata",
+   "nazwa": "Szlafrok Plażowicza",
+   "opis": "zbroja gładka Plażowicz (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3350,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 18,
+    "Constitution": 8
+   },
+   "krok": {
+    "pancerz": 6,
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_plazowicz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_plazowicz_klata",
+   "nazwa_en": "Sunbather Robe",
+   "rzadkosc": "common",
+   "set": "Plażowicz",
+   "set_en": "Sunbather Mage",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://102553590572646"
+  },
+  {
+   "id": "pustynia_zwykly_plazowicz_rekawice",
+   "nazwa": "Rękawice Plażowicza",
+   "opis": "zbroja gładka Plażowicz (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 10
+   },
+   "krok": {
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_plazowicz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_plazowicz_rekawice",
+   "nazwa_en": "Sunbather Gloves",
+   "rzadkosc": "common",
+   "set": "Plażowicz",
+   "set_en": "Sunbather Mage",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://75155424241878"
+  },
+  {
+   "id": "pustynia_zwykly_plazowicz_pas",
+   "nazwa": "Pas Plażowicza",
+   "opis": "zbroja gładka Plażowicz (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Strength": 8
+   },
+   "krok": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_plazowicz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_plazowicz_pas",
+   "nazwa_en": "Sunbather Belt",
+   "rzadkosc": "common",
+   "set": "Plażowicz",
+   "set_en": "Sunbather Mage",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://126049257577408"
+  },
+  {
+   "id": "pustynia_zwykly_plazowicz_buty",
+   "nazwa": "Ręczniki i Japonki Plażowicza",
+   "opis": "zbroja gładka Plażowicz (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_plazowicz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_plazowicz_buty",
+   "nazwa_en": "Sunbather Flip-flops",
+   "rzadkosc": "common",
+   "set": "Plażowicz",
+   "set_en": "Sunbather Mage",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://91709731511668"
+  },
+  {
+   "id": "pustynia_zwykly_zaklinacz_helm",
+   "nazwa": "Turban Zaklinacza Węży",
+   "opis": "zbroja gładka Zaklinacz Węży (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2300,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Intelligence": 10
+   },
+   "krok": {
+    "Constitution": 4,
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_zaklinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_helm.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_zaklinacz_helm",
+   "nazwa_en": "Snake Charmer Turban",
+   "rzadkosc": "common",
+   "set": "Zaklinacz Węży",
+   "set_en": "Snake Charmer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://91638759341833"
+  },
+  {
+   "id": "pustynia_zwykly_zaklinacz_klata",
+   "nazwa": "Kamizelka Zaklinacza Węży",
+   "opis": "zbroja gładka Zaklinacz Węży (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3350,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 18,
+    "Constitution": 8
+   },
+   "krok": {
+    "pancerz": 6,
+    "Constitution": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_zaklinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_klata.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_zaklinacz_klata",
+   "nazwa_en": "Snake Charmer Vest",
+   "rzadkosc": "common",
+   "set": "Zaklinacz Węży",
+   "set_en": "Snake Charmer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://101658913896392"
+  },
+  {
+   "id": "pustynia_zwykly_zaklinacz_rekawice",
+   "nazwa": "Rękawice Zaklinacza Węży",
+   "opis": "zbroja gładka Zaklinacz Węży (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 10
+   },
+   "krok": {
+    "Intelligence": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_zaklinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_rekawice.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_zaklinacz_rekawice",
+   "nazwa_en": "Snake Charmer Gloves",
+   "rzadkosc": "common",
+   "set": "Zaklinacz Węży",
+   "set_en": "Snake Charmer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://136401257513872"
+  },
+  {
+   "id": "pustynia_zwykly_zaklinacz_pas",
+   "nazwa": "Szarfa Zaklinacza Węży",
+   "opis": "zbroja gładka Zaklinacz Węży (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Strength": 8
+   },
+   "krok": {
+    "Constitution": 4,
+    "Strength": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_zaklinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_pas.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_zaklinacz_pas",
+   "nazwa_en": "Snake Charmer Sash",
+   "rzadkosc": "common",
+   "set": "Zaklinacz Węży",
+   "set_en": "Snake Charmer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://137802365721092"
+  },
+  {
+   "id": "pustynia_zwykly_zaklinacz_buty",
+   "nazwa": "Buty Zaklinacza Węży",
+   "opis": "zbroja gładka Zaklinacz Węży (zwykła Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 850,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 4
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "pustynia_zwykly_zaklinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_buty.png",
+   "pula": "Pustynia, Lv 31-40",
+   "stroj_kota": "pustynia_zwykly_zaklinacz_buty",
+   "nazwa_en": "Snake Charmer Boots",
+   "rzadkosc": "common",
+   "set": "Zaklinacz Węży",
+   "set_en": "Snake Charmer",
+   "kraina": "pustynia",
+   "ikona_roblox": "rbxassetid://83072982901616"
   }
  ]
 }

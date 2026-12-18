@@ -17,6 +17,8 @@
       wykuj_ziarno; P06b: jego założenie → siatki wzoru na kocie, zrzut 03_epik_na_kocie
   P05c rzadki (Karol 18.12, zadanie: rzadkie Pustyni): ziarno z rzadkim Lv 35 Pustyni (rzadkość rare, id pustynia_rzadki_*) →
       wykuj_ziarno; P06c: jego założenie → siatki wzoru na kocie, zrzut 04_rzadki_na_kocie
+  P05d zwykły (Karol 18.12, zadanie: zwykłe Pustyni): ziarno ze zwykłym Lv 31/33 Pustyni (rzadkość common, id pustynia_zwykly_*) →
+      wykuj_ziarno; P06d: jego założenie → siatki wzoru na kocie, zrzut 05_zwykly_na_kocie (cały strój, nie sam hełm)
   P08 konsola bez błędów kuźni, stanu, strojów
 Wynik: testy/wynik_play_pustynia.json (bez nazwy konta), zrzuty: testy/klatki_pustynia/*.jpg.
 """
@@ -154,6 +156,87 @@ KODY["zaloz_epik"] = KODY["zaloz"].replace("^pustynia_legenda", "^pustynia_epik"
 KODY["rzadki"] = KODY["legenda"].replace('e.rzadkosc == "legendary" and string.find(e.id, "^pustynia_legenda")',
                                          'e.rzadkosc == "rare" and string.find(e.id, "^pustynia_rzadki")')
 KODY["zaloz_rzadki"] = KODY["zaloz"].replace("^pustynia_legenda", "^pustynia_rzadki")
+# Karol 18.12 (zadanie: zwykłe Pustyni): zwykły Lv 31/33 — rzut rzadkości common w puli Pustyni (własne zwykłe, bez zapasu z Dżungli)
+KODY["zwykly"] = KODY["legenda"].replace('e.rzadkosc == "legendary" and string.find(e.id, "^pustynia_legenda")',
+                                         'e.rzadkosc == "common" and string.find(e.id, "^pustynia_zwykly")')
+KODY["zaloz_zwykly"] = KODY["zaloz"].replace("^pustynia_legenda", "^pustynia_zwykly")
+# kamera na cały strój kota (od uszu do łap), dalej niż "kamera"; kandydaci ustawień sprawdzani promieniem, żeby kamera
+# nie wchodziła w teren ani ściany (na Pustyni 8 studów za graczem bywa wydma)
+KODY["kamera_cala"] = """
+local ch = game:GetService("Players").LocalPlayer.Character
+local hrp = ch.HumanoidRootPart
+local op = OverlapParams.new()
+op.FilterType = Enum.RaycastFilterType.Exclude
+op.FilterDescendantsInstances = { ch }
+local rp = RaycastParams.new()
+rp.FilterType = Enum.RaycastFilterType.Exclude
+rp.FilterDescendantsInstances = { ch }
+-- tylko do zrzutu (kopia klienta próby): ze stroju kota znikają modele spoza zwykłego zestawu Pustyni — konto próby może
+-- mieć założone inne siatki (np. zestaw Unique ze stanu gracza), które zasłaniają zwykłe
+for _, d in ch:GetDescendants() do
+	if d:IsA("Model") and d.Parent and d.Parent.Name == "StrojKota" and not string.find(d.Name, "^pustynia_zwykly_kaktus_") then
+		d:Destroy()
+	end
+end
+local o = hrp.Position
+local wybrane
+for _, r in { 24, 34, 46, 60 } do
+	for a = 0, 330, 30 do
+		local x, z = o.X + r * math.cos(math.rad(a)), o.Z + r * math.sin(math.rad(a))
+		local h = workspace:Raycast(Vector3.new(x, o.Y + 80, z), Vector3.new(0, -160, 0), rp)
+		if h and h.Instance.CanCollide and h.Normal.Y > 0.9 then
+			local p = h.Position + Vector3.new(0, 3, 0)
+			local f = Vector3.new(math.cos(math.rad(a + 90)), 0, math.sin(math.rad(a + 90)))
+			local k = p + f * 8.5 + Vector3.new(0, 1.6, 0)
+			local srodek = p + Vector3.new(0, 0.7, 0)
+			if #workspace:GetPartBoundsInRadius(p + Vector3.new(0, 2.6, 0), 4, op) == 0
+				and #workspace:GetPartBoundsInRadius(k, 2, op) == 0
+				and not workspace:Raycast(srodek, k - srodek, rp) then
+				wybrane = { p = p, f = f, k = k }
+				break
+			end
+		end
+	end
+	if wybrane then break end
+end
+if wybrane then
+	ch:PivotTo(CFrame.lookAt(wybrane.p, wybrane.p + wybrane.f))
+	task.wait(1.5)
+end
+local c = hrp.Position + Vector3.new(0, 0.7, 0)
+local k = wybrane and wybrane.k or (c + hrp.CFrame.LookVector * 5.5 + Vector3.new(0, 1, 0))
+return string.format("%f,%f,%f,%f,%f,%f", k.X, k.Y, k.Z, c.X, c.Y + 0.2, c.Z)
+"""
+# reszta zwykłego zestawu (klata, rękawice, pas, buty) bez kosztów — do zrzutu całego stroju
+KODY["zwykly_reszta"] = SRV + """
+local uids = {}
+for _, sl in { "klata", "rekawice", "pas", "buty" } do
+	local r = SK:Invoke("daj_przedmiot", g, "pustynia_zwykly_kaktus_" .. sl, "common", "pustynia")
+	table.insert(uids, r.ok and r.przedmiot.uid or ("BLAD:" .. tostring(r.powod)))
+end
+return js({ uids = uids })
+"""
+KODY["zaloz_reszta"] = KL + """
+local uids = __UIDS__
+local wynik = {}
+for _, u in uids do
+	local r = w("zaloz", u)
+	table.insert(wynik, r.ok and "ok" or tostring(r.powod))
+	task.wait(0.4)
+end
+task.wait(2.5)
+local modele = {}
+for _, d in workspace:GetDescendants() do
+	if d:IsA("Model") and d.Parent and d.Parent.Name == "StrojKota" and string.find(d.Name, "^pustynia_zwykly_kaktus_") then
+		table.insert(modele, d.Name)
+	end
+end
+local wszystkie = {}
+for _, d in workspace:GetDescendants() do
+	if d:IsA("Model") and d.Parent and d.Parent.Name == "StrojKota" then table.insert(wszystkie, d.Name) end
+end
+return js({ zalozone = wynik, modele = modele, wszystkie = wszystkie })
+"""
 
 
 def main():
@@ -192,7 +275,7 @@ def main():
             ok_ = luau("okno", "Client")
             pg = ok_.get("podglad") or {}
             # "stan" pokazuje tylko składniki, które gracz ma (tu: Scarab Shell i Hourglass Sand); podgląd przy Common
-            # z Hourglass Sand celuje w zapas szczebli (przedmiot Dżungli), nie w legendę ani Unique
+            # z Hourglass Sand celuje w szczebel zwykły Pustyni (własny przedmiot — zapas z Dżungli usunięty 18.12), nie w legendę ani Unique
             ps = {x.get("id"): x for x in ok_.get("pustynia") or []}
             ocen("P03 okno", len(ps) >= 2 and all(x.get("ikona") for x in ps.values())
                  and (ps.get("piasek_klepsydry") or {}).get("pozycja") == 5
@@ -235,6 +318,23 @@ def main():
                     S.zrzut(k[:3], k[3:]).save(os.path.join(KLATKI, "04_rzadki_na_kocie.jpg"), quality=88)
                 except Exception as e:  # noqa: BLE001
                     print("  zrzut 4:", e)
+            zw = luau("zwykly", "Server")
+            ocen("P05d zwykły Pustyni", zw.get("ok") and str((zw.get("przedmiot") or {}).get("id", "")).startswith("pustynia_zwykly")
+                 and (zw.get("przedmiot") or {}).get("rzadkosc") == "common", json.dumps(zw, ensure_ascii=False))
+            zz = luau("zaloz_zwykly", "Client")
+            ocen("P06d zwykły na kocie", zz.get("ok") and (zz.get("siatki") or zz.get("wzory")), json.dumps(zz, ensure_ascii=False))
+            rs = luau("zwykly_reszta", "Server")
+            uids = rs.get("uids") or []
+            KODY["zaloz_reszta_" ] = KODY["zaloz_reszta"].replace("__UIDS__", "{ " + ", ".join('"%s"' % u for u in uids) + " }")
+            zr5 = luau("zaloz_reszta_", "Client")
+            ocen("P06e zwykły — cały zestaw na kocie", len(uids) == 4 and all(not str(u).startswith("BLAD") for u in uids)
+                 and len(zr5.get("modele") or []) >= 4, json.dumps({"uids": uids, "wynik": zr5}, ensure_ascii=False))
+            if not a.bez_zrzutow:
+                k = [float(x) for x in S.luau(KODY["kamera_cala"], "Client").strip().split(",")]
+                try:
+                    S.zrzut(k[:3], k[3:]).save(os.path.join(KLATKI, "05_zwykly_na_kocie.jpg"), quality=88)
+                except Exception as e:  # noqa: BLE001
+                    print("  zrzut 5:", e)
             eq = luau("eq", "Client")
             ocen("P07 EQ i ikony", eq.get("otwarte") and any(str(x).startswith(("piasek_klepsydry", "skorupka_skarabeusza"))
                                                              for x in eq.get("ikony") or []) and eq.get("ikonaLegendy"),

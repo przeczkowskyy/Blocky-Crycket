@@ -1263,6 +1263,614 @@
    }
   },
   {
+   "id": "pustynia_zwykly_piaskownica",
+   "nazwa": "Łopata Rycerza Piaskownicy",
+   "nazwa_en": "Sandbox Knight Shovel",
+   "opis": "broń setu Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3500,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 46,
+    "Strength": 6
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_piaskownica_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_zwykly_piaskownica",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://87125225072718",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -75.0,
+     -70.0,
+     90.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_zwykly_piaskownica",
+    "nazwa": "Łopata Rycerza Piaskownicy",
+    "set": "Rycerz Piaskownicy",
+    "klasa": "wojownik",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
+   "id": "pustynia_zwykly_kaktus",
+   "nazwa": "Kaktusowa Maczuga",
+   "nazwa_en": "Cactus Club",
+   "opis": "broń setu Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3500,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 46,
+    "Strength": 6
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_kaktus_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_zwykly_kaktus",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://72021062572287",
+   "rodzaj": "mlot",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -45.0,
+     -70.0,
+     90.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_zwykly_kaktus",
+    "nazwa": "Kaktusowa Maczuga",
+    "set": "Kaktusowy Zabijaka",
+    "klasa": "wojownik",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
+   "id": "pustynia_zwykly_latawiec",
+   "nazwa": "Łuk Puszczacza Latawców",
+   "nazwa_en": "Kite Flyer Bow",
+   "opis": "broń setu Puszczacz Latawców (zwykła Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3450,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 46,
+    "Luck": 6
+   },
+   "krok": {
+    "bron": 5,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_latawiec_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_zwykly_latawiec",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://121780995466324",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Puszczacz Latawców",
+   "set_en": "Kite Flyer",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_zwykly_latawiec",
+    "nazwa": "Łuk Puszczacza Latawców",
+    "set": "Puszczacz Latawców",
+    "klasa": "zwiadowca",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {
+     "Cieciwa_Gora": {
+      "pos": [
+       0.0,
+       -1.0,
+       -0.34
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Dol": {
+      "pos": [
+       0.0,
+       1.0,
+       -0.34
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Srodek": {
+      "pos": [
+       0.0,
+       0.0,
+       -0.34
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+     }
+    },
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "cieciwa": {
+     "siatka": "Cieciwa",
+     "stan": "spoczynek: prosta",
+     "promien": 0.013,
+     "punkty": {
+      "Cieciwa_Gora": [
+       0.0,
+       -1.0,
+       -0.34
+      ],
+      "Cieciwa_Dol": [
+       0.0,
+       1.0,
+       -0.34
+      ],
+      "Cieciwa_Srodek": [
+       0.0,
+       0.0,
+       -0.34
+      ]
+     },
+     "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+     "kolor": "F6F0E6"
+    }
+   }
+  },
+  {
+   "id": "pustynia_zwykly_daktyle",
+   "nazwa": "Łuk Zbieracza Daktyli",
+   "nazwa_en": "Date Picker Bow",
+   "opis": "broń setu Zbieracz Daktyli (zwykła Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "zwiadowca",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3450,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 46,
+    "Luck": 6
+   },
+   "krok": {
+    "bron": 5,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_daktyle_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_zwykly_daktyle",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://99478460464477",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     90.0,
+     90.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Zbieracz Daktyli",
+   "set_en": "Date Picker",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_zwykly_daktyle",
+    "nazwa": "Łuk Zbieracza Daktyli",
+    "set": "Zbieracz Daktyli",
+    "klasa": "zwiadowca",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {
+     "Cieciwa_Gora": {
+      "pos": [
+       0.0,
+       -1.0,
+       -0.34
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Dol": {
+      "pos": [
+       0.0,
+       1.0,
+       -0.34
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Srodek": {
+      "pos": [
+       0.0,
+       0.0,
+       -0.34
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+     }
+    },
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "cieciwa": {
+     "siatka": "Cieciwa",
+     "stan": "spoczynek: prosta",
+     "promien": 0.013,
+     "punkty": {
+      "Cieciwa_Gora": [
+       0.0,
+       -1.0,
+       -0.34
+      ],
+      "Cieciwa_Dol": [
+       0.0,
+       1.0,
+       -0.34
+      ],
+      "Cieciwa_Srodek": [
+       0.0,
+       0.0,
+       -0.34
+      ]
+     },
+     "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+     "kolor": "E3D3B0"
+    }
+   }
+  },
+  {
+   "id": "pustynia_zwykly_plazowicz",
+   "nazwa": "Parasol Plażowicza",
+   "nazwa_en": "Sunbather Parasol",
+   "opis": "broń setu Plażowicz (zwykła Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 4050,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 46,
+    "Intelligence": 7
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_plazowicz_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_zwykly_plazowicz",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://87715903590277",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Plażowicz",
+   "set_en": "Sunbather Mage",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_zwykly_plazowicz",
+    "nazwa": "Parasol Plażowicza",
+    "set": "Plażowicz",
+    "klasa": "mag",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
+   "id": "pustynia_zwykly_zaklinacz",
+   "nazwa": "Kostur Zaklinacza Węży",
+   "nazwa_en": "Snake Charmer Staff",
+   "opis": "broń setu Zaklinacz Węży (zwykła Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "mag",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 4050,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 46,
+    "Intelligence": 7
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_zaklinacz_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "pustynia_zwykly_zaklinacz",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://114778654949874",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Zaklinacz Węży",
+   "set_en": "Snake Charmer",
+   "kraina": "pustynia",
+   "efekty": {
+    "id": "pustynia_zwykly_zaklinacz",
+    "nazwa": "Kostur Zaklinacza Węży",
+    "set": "Zaklinacz Węży",
+    "klasa": "mag",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
    "id": "tarcza_zegar_sloneczny",
    "nazwa": "Tarcza Zegara Słonecznego",
    "nazwa_en": "Sundial Shield",
@@ -1595,6 +2203,122 @@
    "rzadkosc": "rare",
    "set": "Straż Karawany",
    "set_en": "Caravan Guard",
+   "kraina": "pustynia",
+   "efekty": null
+  },
+  {
+   "id": "tarcza_sito",
+   "nazwa": "Sito",
+   "nazwa_en": "Sieve Shield",
+   "opis": "tarcza setu Rycerz Piaskownicy (zwykła Pustyni, D-299): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 31,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8,
+    "tarcza": 0.07
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_sito_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "tarcza_sito",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://84609177518504",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Rycerz Piaskownicy",
+   "set_en": "Sandbox Knight",
+   "kraina": "pustynia",
+   "efekty": null
+  },
+  {
+   "id": "tarcza_lisc_opuncji",
+   "nazwa": "Liść Opuncji",
+   "nazwa_en": "Prickly Pear Pad Shield",
+   "opis": "tarcza setu Kaktusowy Zabijaka (zwykła Pustyni, D-299): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "pustynia",
+   "nr_stopnia": 4,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 33,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8,
+    "tarcza": 0.07
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_lisc_opuncji_ikona.png",
+   "pula": "Pustynia, Lv 31-40",
+   "akcesorium": "tarcza_lisc_opuncji",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://122575830110837",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0974,
+     -0.209,
+     0.3236
+    ],
+    "rot": [
+     58.39,
+     49.26,
+     -126.26
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Kaktusowy Zabijaka",
+   "set_en": "Cactus Brawler",
    "kraina": "pustynia",
    "efekty": null
   }

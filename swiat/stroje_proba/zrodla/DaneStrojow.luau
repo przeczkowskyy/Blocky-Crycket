@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 6de027016ddd.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 0ddf0e114875.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "6de027016ddd"
+D.skrot = "0ddf0e114875"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -269,6 +269,10 @@ D.klasy["wojownik"] = {
 				"tarcza_skrzydlo_smoka",
 				"tarcza_zwiniety_pancernik",
 				"unique_smok",
+				"pustynia_zwykly_piaskownica",
+				"tarcza_sito",
+				"pustynia_zwykly_kaktus",
+				"tarcza_lisc_opuncji",
 				"pustynia_rzadki_karawana",
 				"tarcza_straznik_karawany",
 				"pustynia_epik_skarabeusz",
@@ -624,6 +628,8 @@ D.klasy["zwiadowca"] = {
 				"dzungla_luk_jaguara",
 				"legenda_jaguar",
 				"unique_ninja",
+				"pustynia_zwykly_latawiec",
+				"pustynia_zwykly_daktyle",
 				"pustynia_rzadki_wydmy",
 				"pustynia_epik_cierniogon",
 				"pustynia_legenda_sfinks",
@@ -897,6 +903,8 @@ D.klasy["mag"] = {
 				"dzungla_kostur_slonca",
 				"legenda_kaplan_zacmienia",
 				"unique_arcykot",
+				"pustynia_zwykly_plazowicz",
+				"pustynia_zwykly_zaklinacz",
 				"pustynia_rzadki_astronom",
 				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
@@ -2247,6 +2255,70 @@ D.przedmioty["unique_smok"] = {
 	},
 }
 D.przedmioty["unique_smok"].segmenty = {}
+D.przedmioty["pustynia_zwykly_piaskownica"] = {
+	nazwa = "Sandbox Knight Shovel",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_zwykly_piaskownica",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -75, -70, 90 } },
+	},
+}
+D.przedmioty["pustynia_zwykly_piaskownica"].segmenty = {}
+D.przedmioty["tarcza_sito"] = {
+	nazwa = "Sieve Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_sito",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_sito"].segmenty = {}
+D.przedmioty["pustynia_zwykly_kaktus"] = {
+	nazwa = "Cactus Club",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_zwykly_kaktus",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -45, -70, 90 } },
+	},
+}
+D.przedmioty["pustynia_zwykly_kaktus"].segmenty = {}
+D.przedmioty["tarcza_lisc_opuncji"] = {
+	nazwa = "Prickly Pear Pad Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_lisc_opuncji",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0974, -0.209, 0.3236 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_lisc_opuncji"].segmenty = {}
 D.przedmioty["pustynia_rzadki_karawana"] = {
 	nazwa = "Caravan Guard Scimitar",
 	slot = "Weapon",
@@ -2632,6 +2704,38 @@ D.przedmioty["unique_ninja"] = {
 	},
 }
 D.przedmioty["unique_ninja"].segmenty = {}
+D.przedmioty["pustynia_zwykly_latawiec"] = {
+	nazwa = "Kite Flyer Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_zwykly_latawiec",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+	},
+}
+D.przedmioty["pustynia_zwykly_latawiec"].segmenty = {}
+D.przedmioty["pustynia_zwykly_daktyle"] = {
+	nazwa = "Date Picker Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_zwykly_daktyle",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+	},
+}
+D.przedmioty["pustynia_zwykly_daktyle"].segmenty = {}
 D.przedmioty["pustynia_rzadki_wydmy"] = {
 	nazwa = "Dune Runner Bow",
 	slot = "Weapon",
@@ -2969,6 +3073,38 @@ D.przedmioty["unique_arcykot"] = {
 	},
 }
 D.przedmioty["unique_arcykot"].segmenty = {}
+D.przedmioty["pustynia_zwykly_plazowicz"] = {
+	nazwa = "Sunbather Parasol",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_zwykly_plazowicz",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["pustynia_zwykly_plazowicz"].segmenty = {}
+D.przedmioty["pustynia_zwykly_zaklinacz"] = {
+	nazwa = "Snake Charmer Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "pustynia_zwykly_zaklinacz",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["pustynia_zwykly_zaklinacz"].segmenty = {}
 D.przedmioty["pustynia_rzadki_astronom"] = {
 	nazwa = "Star Astronomer Staff",
 	slot = "Weapon",

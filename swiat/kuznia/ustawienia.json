@@ -69,7 +69,7 @@
     "las": {"nr": 1, "nazwa": "Las", "stopien": "las"},
     "bagno": {"nr": 2, "nazwa": "Bagno", "stopien": "bagno"},
     "dzungla": {"nr": 3, "nazwa": "Dżungla", "stopien": "dzungla"},
-    "pustynia": {"nr": 4, "nazwa": "Pustynia", "stopien": "pustynia", "zapasZPoprzedniej": ["zwykly", "rzadki", "epicki"], "_komentarz": "Karol 17.12.2026 (zadanie: kuźnia Pustyni, D-299): przedmioty Lv 31-40; pula na razie tylko legendy Lv 40 (swiat/postacie/sety_pustynia_sklep.py). zapasZPoprzedniej: brakujące stopnie (zwykły, rzadki, epicki) w danym slocie biorą przedmioty Dżungli, póki Pustynia nie ma własnych (dane.py zapas_szczebli) — bez tego rzut Common dawałby legendę albo Unique. Usunąć pole, gdy Pustynia dostanie pełne sety."}
+    "pustynia": {"nr": 4, "nazwa": "Pustynia", "stopien": "pustynia", "_komentarz": "Karol 17.12.2026 (zadanie: kuźnia Pustyni, D-299): przedmioty Lv 31-40; pula to sety z swiat/postacie/sety_pustynia_sklep.py: zwykłe Lv 31 i 33 (Karol 18.12.2026, zwykłe Pustyni), rzadkie Lv 35, epiki Lv 38, legendy Lv 40 i Unique. Karol 18.12.2026 (zadanie: zwykłe Pustyni): pole zapasZPoprzedniej usunięte — wszystkie szczeble Pustyni mają własne przedmioty, nic nie jest już pożyczane z Dżungli (dane.py zapas_szczebli zostaje na przyszłe krainy; kraina bez tego pola nic nie pożycza)."}
   },
   "skladniki": [
     {"id": "kula_slime", "nazwa": "Kula slime'a", "nazwa_en": "Slime Goo", "gatunek": "lesny_slime", "kraina": "las", "ranga": "zwykly"},

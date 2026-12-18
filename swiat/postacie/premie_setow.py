@@ -35,7 +35,10 @@ PROCENTY = {("common", "las"): (5, 3), ("common", "bagno"): (6, 4), ("common", "
             ("rare", "las"): (7, 4), ("rare", "bagno"): (8, 5), ("rare", "dzungla"): (9, 6),
             # Karol 18.12.2026 (zadanie: rzadkie Pustyni): rzadki set Lv 35 jak w Dżungli (9, 6) — musi zostać poniżej
             # epickiego (10, 6); liczby robocze do balansu v4
-            ("rare", "pustynia"): (9, 6)}
+            ("rare", "pustynia"): (9, 6),
+            # Karol 18.12.2026 (zadanie: zwykłe Pustyni): zwykły set Lv 31/33 — ponad zwykłymi Dżungli (7, 5), poniżej
+            # rzadkich Pustyni (9, 6); liczby robocze do balansu v4
+            ("common", "pustynia"): (8, 5)}
 # sety dopisane w D-285 (Ucznia, Tropiciela, epickie zbroje Dżungli Wojownika i Zwiadowcy) — liczone na końcu
 # rotacji drugiej statystyki, żeby druga statystyka dotychczasowych setów się nie przesunęła
 DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty_jaguar",
@@ -50,6 +53,10 @@ DOPISANE_D299E = ("pustynia_epik_skarabeusz", "pustynia_epik_cierniogon", "pusty
 # Karol 18.12.2026 (zadanie: rzadkie Pustyni): rzadkie Lv 35 — po epikach, na samym końcu klasy (druga statystyka
 # wcześniejszych setów się nie przesuwa)
 DOPISANE_D299R = ("pustynia_rzadki_karawana", "pustynia_rzadki_wydmy", "pustynia_rzadki_astronom")
+# Karol 18.12.2026 (zadanie: zwykłe Pustyni): zwykłe Lv 31 i 33 — po rzadkich, na samym końcu klasy (druga statystyka
+# wcześniejszych setów się nie przesuwa)
+DOPISANE_D299Z = ("pustynia_zwykly_piaskownica", "pustynia_zwykly_kaktus", "pustynia_zwykly_latawiec",
+                  "pustynia_zwykly_daktyle", "pustynia_zwykly_plazowicz", "pustynia_zwykly_zaklinacz")
 RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
              "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}
@@ -101,7 +108,7 @@ def sety():
     wynik, licz = [], {}
     # kolejność jak przed D-285 (Rare liczony jak zwykły, sety dopisane w D-285 na końcu klasy) —
     # druga statystyka dotychczasowych setów się nie przesuwa
-    for sid in sorted(S, key=lambda i: (S[i]["klasa"], (i in DOPISANE_D285) + 2 * (i in DOPISANE_D299E) + 3 * (i in DOPISANE_D299R), ["common", "epic", "legendary", "unique"].index(
+    for sid in sorted(S, key=lambda i: (S[i]["klasa"], (i in DOPISANE_D285) + 2 * (i in DOPISANE_D299E) + 3 * (i in DOPISANE_D299R) + 4 * (i in DOPISANE_D299Z), ["common", "epic", "legendary", "unique"].index(
                                             "common" if S[i]["rzadkosc"] == "rare" else S[i]["rzadkosc"]),
                                         S[i]["kraina"] or "~", i)):
         s = S[sid]

@@ -4039,5 +4039,305 @@
     "asset": "74274903502310",
     "moderacja": "Approved",
     "use": true
+  },
+  "pustynia_zwykly_piaskownica_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_piaskownica_helm.glb",
+    "sha256": "61fbe1bfe2ed34b6a4b9a829a0b5d2632e88dfa5a8d9f59933f09c2413d6f828",
+    "czas": "2026-12-18 02:55",
+    "operacja": "ad89b536-e467-4a52-8a2d-57338b3b9519",
+    "asset": "105351580904409",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_piaskownica_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_piaskownica_klata.glb",
+    "sha256": "a381e1346e766bc9018e68eef71ba9fe6a919136a849f841fee1ed129c5c1d1c",
+    "czas": "2026-12-18 02:55",
+    "operacja": "3e619ad2-ec8d-4d20-9428-5d754e8de964",
+    "asset": "100439012300804",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_piaskownica_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_piaskownica_rekawice.glb",
+    "sha256": "26c954818f3bff68bcf27bc6e7eb3251b400cd9b11cebe27cdac968b31d6c4db",
+    "czas": "2026-12-18 02:55",
+    "operacja": "bfc397a2-78f9-4d56-ac55-58b44e2ec341",
+    "asset": "87107521293479",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_piaskownica_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_piaskownica_pas.glb",
+    "sha256": "9d4b21c0d38588faca12ed7a0e8e5fa039ea427d66173187bfec704be257e7ed",
+    "czas": "2026-12-18 02:55",
+    "operacja": "83bfb959-8104-40ab-9c8f-d0c8c13fc990",
+    "asset": "129470145833664",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_piaskownica_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_piaskownica_buty.glb",
+    "sha256": "c2efd0af8c36422023a8396b1354717eb9b81f2d27310851f991a35a08739d1b",
+    "czas": "2026-12-18 02:56",
+    "operacja": "448c18a9-ce33-4c0e-983f-021245bd666c",
+    "asset": "101860589723194",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_kaktus_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_kaktus_helm.glb",
+    "sha256": "0714aa609c53467ab05e87f16403d9f84994218f76bda8ccaba81dabd28cc5ce",
+    "czas": "2026-12-18 02:56",
+    "operacja": "63c4a60e-8e63-4829-9058-626c9b3bd879",
+    "asset": "97020834974780",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_kaktus_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_kaktus_klata.glb",
+    "sha256": "b6866c3efe37e351fb8e8c4279f0ec79e4b4610a8e1cc53add2cc2da09dff12b",
+    "czas": "2026-12-18 02:56",
+    "operacja": "b480ef1f-5b7a-4fb3-8079-681094d4ebcb",
+    "asset": "88546993445503",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_kaktus_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_kaktus_rekawice.glb",
+    "sha256": "b3daf8eb3dbfa16616c74156d371ac167f54a7bdad85f0a618c8cc27be11289f",
+    "czas": "2026-12-18 02:56",
+    "operacja": "c6765cfd-cd6c-49c2-ac9a-154cd595fac4",
+    "asset": "114695443486202",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_kaktus_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_kaktus_pas.glb",
+    "sha256": "e09d527b33264640e1d654d88b982af9357cac0addc997d82906036615bbd645",
+    "czas": "2026-12-18 02:56",
+    "operacja": "80dd55ed-1014-45db-be81-7903277a945f",
+    "asset": "104642723630965",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_kaktus_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_kaktus_buty.glb",
+    "sha256": "6e015840ec5cb4af96cccb6fc15caff98c16b468be3c9856d185b0cc833a3bb4",
+    "czas": "2026-12-18 02:56",
+    "operacja": "9fae3c3f-13f4-42e7-83d2-930c5e8f9184",
+    "asset": "82277887781837",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_latawiec_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_helm.glb",
+    "sha256": "8815a3e2d4a37c572a34dfe67188c52081fe1d4379e5b51d893184fd643b3573",
+    "czas": "2026-12-18 02:56",
+    "operacja": "d0972bce-6f5c-4b5d-9ee2-9ada92672465",
+    "asset": "107877872805154",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_latawiec_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_klata.glb",
+    "sha256": "2a788254ac1ede6fe778e2505c5e52b9d4978f3a99afad5c95985cdd35621c4d",
+    "czas": "2026-12-18 02:56",
+    "operacja": "df89f0e9-db74-4d5b-a02a-577883737499",
+    "asset": "79158988394191",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_latawiec_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_rekawice.glb",
+    "sha256": "36f4b0c434ef87ef6fa2069822226f10483b2e8c5da5046dfb4e0de2ea9e8265",
+    "czas": "2026-12-18 02:56",
+    "operacja": "c78cf3ad-ad58-4fd9-8c28-a34efb1e8969",
+    "asset": "116410060935596",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_latawiec_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_pas.glb",
+    "sha256": "49448c6d7599b1ee221e141f2dac7fc24015f539f331fba8ad02cec04db973f0",
+    "czas": "2026-12-18 02:56",
+    "operacja": "ffa022c7-c814-434d-ad6c-6378c590b9e5",
+    "asset": "74633353412976",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_latawiec_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_buty.glb",
+    "sha256": "9788d15ce706637d5759ab13635f27e84fa6694ca5b39efc84fc912d529d197a",
+    "czas": "2026-12-18 02:56",
+    "operacja": "e6d79f24-75d5-40bf-93ba-be4b6d08255b",
+    "asset": "101278192117496",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_daktyle_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_daktyle_helm.glb",
+    "sha256": "e66b20d2551d8b66572d27a9431e09d477a692fe274343910cc07e1702a8087b",
+    "czas": "2026-12-18 02:57",
+    "operacja": "f6e63c00-2119-46cc-94a7-5afb317f5a65",
+    "asset": "128657940520884",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_daktyle_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_daktyle_klata.glb",
+    "sha256": "483d3eec2cc4bc95003339d6058b0ebcacb26294a876c615e1f664e5afd35691",
+    "czas": "2026-12-18 02:57",
+    "operacja": "3507ac68-a058-47d1-8203-6295d9b5496e",
+    "asset": "133645721105244",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_daktyle_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_daktyle_rekawice.glb",
+    "sha256": "ad7f19d0fb16214081b4d8fbbe5fb780fa63a8a4237f237905bbf45cca338256",
+    "czas": "2026-12-18 02:57",
+    "operacja": "0add6362-642e-46e2-bb2d-cd40562167b2",
+    "asset": "95256733653261",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_daktyle_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_daktyle_pas.glb",
+    "sha256": "4cf0d5a1ba9a5b3bb05f73789b2b18291b8b338f934638156cd35c3f9cddc5be",
+    "czas": "2026-12-18 02:57",
+    "operacja": "4e89e25c-e9a9-47a2-8fb5-13872e1d6728",
+    "asset": "103037021185033",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_daktyle_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_daktyle_buty.glb",
+    "sha256": "8a194d93529a893fbcdaa8570eb3b8c1a5b3620fd47c4233f4f9117a835199e0",
+    "czas": "2026-12-18 02:57",
+    "operacja": "405f59f8-68e7-4276-a86d-d7146fd955e1",
+    "asset": "99946418837718",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_plazowicz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_plazowicz_helm.glb",
+    "sha256": "ea3a42a518655bcb604e97220561105e7e912b0a96924795d11c6b93835f5527",
+    "czas": "2026-12-18 02:57",
+    "operacja": "bd31618d-9f23-47c8-8a8f-799949f80f99",
+    "asset": "76461498601740",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_plazowicz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_plazowicz_klata.glb",
+    "sha256": "433391eeb6667dc9a12671956278c9353ac826dd832f7d4faf7ffcaecb97ebe0",
+    "czas": "2026-12-18 02:57",
+    "operacja": "6f8d5abd-1cdd-465d-81f4-f5a6efab6ff5",
+    "asset": "110699519764976",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_plazowicz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_plazowicz_rekawice.glb",
+    "sha256": "1febb0b0409a6f8fee51c9588cc242d2d53a95feb96c5fa704255a3efe177398",
+    "czas": "2026-12-18 02:57",
+    "operacja": "c648bb74-654d-4734-be6d-453f568eba3c",
+    "asset": "139636272015082",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_plazowicz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_plazowicz_pas.glb",
+    "sha256": "aec1d37dab1df84d245bc544f18b740ab3ad94f58107a7985900347016bb60af",
+    "czas": "2026-12-18 02:57",
+    "operacja": "7f5a4bdd-4d2c-4c5e-a681-9ab332bb0116",
+    "asset": "114498857279963",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_plazowicz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_plazowicz_buty.glb",
+    "sha256": "a36df0eb167a99e067a8ce55d4c44ec571ed8671e139660df9cdd3d9dc404a5c",
+    "czas": "2026-12-18 02:57",
+    "operacja": "1dab801a-80ea-45ff-9699-7fb3a7f8a1bf",
+    "asset": "136621392385841",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_zaklinacz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_helm.glb",
+    "sha256": "b0d6afb6b0fcecf9cb0a5e796001cc58f1db1c85e7e4b41bbdab7d38d801a4f9",
+    "czas": "2026-12-18 02:58",
+    "operacja": "0996a3a8-67ee-4dac-acbc-43b5b12a096a",
+    "asset": "109860785636843",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_zaklinacz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_klata.glb",
+    "sha256": "4cb2769e4ac6a789fa1012cc21199bd52ae63e282b8c58b71d87e4f677edf1a6",
+    "czas": "2026-12-18 02:58",
+    "operacja": "7faa679f-5b73-4188-9184-2461befaf91b",
+    "asset": "113338075830534",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_zaklinacz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_rekawice.glb",
+    "sha256": "711f73f3f0e2c4d5c06abf37c7fe5039f17b882946d3c4c9d0c7d6d07dad9dfd",
+    "czas": "2026-12-18 02:58",
+    "operacja": "c5444fa9-4324-452f-a497-eaf7e76abbbe",
+    "asset": "97551825169825",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_zaklinacz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_pas.glb",
+    "sha256": "d3ab36a2e822a09b3be4cb7f63015186d35b5cb3d045dc7c7663f804aa842c4e",
+    "czas": "2026-12-18 02:58",
+    "operacja": "de3df96b-21fd-4948-8b40-1306bf87ce3b",
+    "asset": "72571948371299",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pustynia_zwykly_zaklinacz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_buty.glb",
+    "sha256": "78f0e60afca763ad20f4d13cc771c638247add0918aae6c626334d21107b4b97",
+    "czas": "2026-12-18 02:58",
+    "operacja": "cd429bc1-d2df-4ef8-b1d8-f9e8e464251f",
+    "asset": "91741263954804",
+    "moderacja": "Approved",
+    "use": true
   }
 }

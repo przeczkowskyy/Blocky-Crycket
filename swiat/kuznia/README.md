@@ -13,12 +13,11 @@ a najlepszy składnik wsadu wskazuje przedmiot w puli swojej krainy. Reguła, ta
 `B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md` (symulacja `symulacja_d283.py`, plansza `plansza_d283.py`).
 
 **Pustynia (D-299, agent Karola 17.12.2026, Paweł na wakacjach).** Czwarta kraina (`krainy.pustynia`, Lv 31–40),
-5 składników z łupu Pustyni (Scarab Shell, Whirl Salt, Cactus Stinger, Sphinx Whisker, Hourglass Sand). W puli są na
-razie trzy legendy Lv 40, trzy epiki Lv 38 i trzy rzadkie Lv 35 (`swiat/postacie/sety_pustynia_sklep.py`, epiki i rzadkie od 18.12.2026, Karol); brakujące
-szczeble pożycza `zapasZPoprzedniej` (tylko zwykłe z Dżungli; epicki i rzadki szczebel mają już własne przedmioty Pustyni), żeby Common
-nie dawał legendy. Kolejny set Pustyni: dopisać
-go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI”), potem `python -B swiat/kuznia/dane.py`;
-gdy Pustynia ma wszystkie szczeble, usunąć `zapasZPoprzedniej`. Próba w Play: `testy/proba_play_pustynia.py`.
+5 składników z łupu Pustyni (Scarab Shell, Whirl Salt, Cactus Stinger, Sphinx Whisker, Hourglass Sand). W puli są trzy legendy Lv 40,
+trzy epiki Lv 38, trzy rzadkie Lv 35 i sześć zwykłych (Lv 31 i 33) — `swiat/postacie/sety_pustynia_sklep.py` (epiki, rzadkie i zwykłe od
+18.12.2026, Karol). Wszystkie szczeble mają własne przedmioty Pustyni, więc **pole `zapasZPoprzedniej` jest usunięte** (18.12.2026, zwykłe Pustyni) —
+nic nie jest już pożyczane z Dżungli; `dane.py zapas_szczebli` zostaje na przyszłe krainy (kraina bez tego pola nic nie pożycza). Kolejny set Pustyni:
+dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI”), potem `python -B swiat/kuznia/dane.py`. Próba w Play: `testy/proba_play_pustynia.py`.
 
 ## Pliki
 | Plik | Co to |

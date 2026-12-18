@@ -24,7 +24,7 @@ POLA_UNIQUE = "Unique (wspólna dla wszystkich krain)"
 PULE = {"las": "Lv 1-10", "bagno": "Bagno, Lv 11-20", "dzungla": "Dżungla, Lv 21-30"}
 ZASOBY = os.path.join(TU, "bronie_klas_zasoby.json")
 # rzadkość tarczy z notatki sejfu → rzadkość pola „rzadkosc” katalogów (jak bronie setów: zwykły / epicki / legendary / unique)
-RZADKOSC = {"rzadka": "zwykly", "epicka": "epicki", "legendarna": "legendary", "unique": "unique"}
+RZADKOSC = {"rzadka": "zwykly", "zwykła": "zwykly", "epicka": "epicki", "legendarna": "legendary", "unique": "unique"}   # Karol 18.12 (zadanie: zwykłe Pustyni): „zwykła” — tarcze zwykłych setów Pustyni
 # LICZBY ROBOCZE: klucz wdrożenia -> (wymagany poziom, cena w Rybkach, baza +0, krok za ulepszenie). Poziomy jak broń tego
 # samego setu (Bagno 11 / 13 / 15, epicka 18, legenda 20; Dżungla 21 / 23 / 25, legenda 30), cena ok. 3/4 ceny broni setu;
 # Kondycja i blok tarczy (ułamek 0–0,1) rosną z poziomem; Unique poza łańcuchem, mocniejsza od legend.
