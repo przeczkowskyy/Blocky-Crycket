@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T09:47:05+01:00",
+ "aktualizacja": "2026-12-19T09:59:12+01:00",
  "prace": [
   {
    "id": "poprawki-modeli-1912",
    "tytul": "Poprawki modeli broni starych zestawow",
    "stan": "w_toku",
-   "etap": "analiza: kolczan, luki w klipach, tasak",
+   "etap": "kolczan: szukanie pozycji, potem tasak i wdrozenie",
    "start": "2026-12-19T09:34:17+01:00",
-   "koniec_szacowany": "2026-12-19T12:00:00+01:00",
-   "aktualizacja": "2026-12-19T09:47:05+01:00",
+   "koniec_szacowany": "2026-12-19T13:30:00+01:00",
+   "aktualizacja": "2026-12-19T09:59:12+01:00",
    "obszary": [
     "swiat/postacie",
     "studio:BronieKlas"
