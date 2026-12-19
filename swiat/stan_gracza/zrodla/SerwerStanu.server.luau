@@ -755,8 +755,19 @@ local function przyjmijLup(gracz: any, info: any)
 	local bezPremii = { zloto = 0, doswiadczenie = 0 }
 	local dodatek = if nagroda then bezPremii else L.premiaLupu(D, lup, zl.lup)
 	local dodatekPeta = if nagroda then bezPremii else L.premiaLupu(D, lup, lupPetow(gracz))
+	local bazaXp = lup.doswiadczenie
 	lup.zloto += dodatek.zloto
 	lup.doswiadczenie += dodatek.doswiadczenie
+	-- Karol 19.12 (zadanie: D-306 — 2X EXP, VIP, 2X EXP 30 MIN): premia ze sklepu za Robuxy — atrybut gracza
+	-- PremiaXPSklep (pisze go TYLKO serwer src/server/SklepRobux: karnet 2X EXP +1, boost 30 min +1, VIP +0,1) to
+	-- ułamek doświadczenia z samej walki (przed premiami petów i drzewka, więc premie się nie mnożą nawzajem): wszystko
+	-- naraz = ×3,1. Nagrody z questów i plansz bez premii, jak przy modyfikatorach.
+	if not nagroda then
+		local ps = gracz:GetAttribute("PremiaXPSklep")
+		if type(ps) == "number" and ps == ps and ps > 0 then
+			lup.doswiadczenie += math.floor(bazaXp * math.min(ps, 5) + 0.5)
+		end
+	end
 	local t = teraz()
 	-- kara za przegraną (D-098): tylko walki lasu-pasa, starego lasu i Bagna; ułamek ustalony przy przyjęciu, Złoto
 	-- zabierane przy pokazaniu; poziom przeciwnika od serwera potworów (brak → poziom gracza)

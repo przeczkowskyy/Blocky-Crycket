@@ -14357,7 +14357,35 @@
       "approved_sha256": "4975ed15aa65ad05d45170f16919e1941c4dcb051fb579cd041cf167e51f1ca6",
       "roblox_image": "97871256306056",
       "updated_at": "2026-12-18T01:49:03+00:00"
+    },
+    "ShopIconExp2x": {
+      "created_at": "2026-12-19T12:22:31+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/SklepRobux/ShopIconExp2x.png",
+      "usage": "sklep Robux D-306: karta 2X EXP (przepustka)",
+      "notes": "19.12.2026 Karol (D-306): złożone skryptem tools/ikony_sklepu_d306.py z gotowych grafik gry (HexExp + naklejka x2), bez nowych generacji; wgrane tools/wgraj_obrazy.py, rejestr assets/processed/SklepRobux/obrazy.json",
+      "updated_at": "2026-12-19T12:22:31+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-19T12:22:31+00:00",
+      "approved_sha256": "330f72c48abd0fd6594afc2b669a1679a629ce578ed64f2824cfdf5875ca15a5",
+      "roblox_image": "137875468757417"
+    },
+    "ShopIconExp30": {
+      "created_at": "2026-12-19T12:22:31+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/SklepRobux/ShopIconExp30.png",
+      "usage": "sklep Robux D-306: karta 2X EXP 30 MIN (produkt) i plakietka HUD",
+      "notes": "19.12.2026 Karol (D-306): złożone skryptem tools/ikony_sklepu_d306.py z gotowych grafik gry (HexExp + naklejka x2), bez nowych generacji; wgrane tools/wgraj_obrazy.py, rejestr assets/processed/SklepRobux/obrazy.json",
+      "updated_at": "2026-12-19T12:22:31+00:00",
+      "approved_by_user": true,
+      "approved_at": "2026-12-19T12:22:31+00:00",
+      "approved_sha256": "466cc167dec8495435d46769fedd27377f2ad7f7ba48c46a33a874070ff5ef7b",
+      "roblox_image": "97693374818052"
     }
   },
-  "updated_at": "2026-12-18T08:01:39+00:00"
+  "updated_at": "2026-12-19T12:22:31+00:00"
 }

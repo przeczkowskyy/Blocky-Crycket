@@ -1,0 +1,35 @@
+{
+  "obrazy": {
+    "ShopIconExp2x": {
+      "plik": "assets/processed/SklepRobux/ShopIconExp2x.png",
+      "sha256": "330f72c48abd0fd6594afc2b669a1679a629ce578ed64f2824cfdf5875ca15a5",
+      "operacja": "71bbd99c-4484-4d76-aa9d-497d3861940d",
+      "operacja_sha256": "330f72c48abd0fd6594afc2b669a1679a629ce578ed64f2824cfdf5875ca15a5",
+      "wgrano": "2026-12-19 13:21",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania; zlecenie D-306 (Karol 19.12.2026)",
+      "decal": "118230380862879",
+      "moderacja_decal": "Approved",
+      "obraz": "137875468757417",
+      "wgrany_sha256": "330f72c48abd0fd6594afc2b669a1679a629ce578ed64f2824cfdf5875ca15a5",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "ShopIconExp30": {
+      "plik": "assets/processed/SklepRobux/ShopIconExp30.png",
+      "sha256": "466cc167dec8495435d46769fedd27377f2ad7f7ba48c46a33a874070ff5ef7b",
+      "operacja": "ac708664-63f7-4826-aa0e-3fb0c9ade022",
+      "operacja_sha256": "466cc167dec8495435d46769fedd27377f2ad7f7ba48c46a33a874070ff5ef7b",
+      "wgrano": "2026-12-19 13:21",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania; zlecenie D-306 (Karol 19.12.2026)",
+      "decal": "85592732896793",
+      "moderacja_decal": "Approved",
+      "obraz": "97693374818052",
+      "wgrany_sha256": "466cc167dec8495435d46769fedd27377f2ad7f7ba48c46a33a874070ff5ef7b",
+      "uzycie_gry": true,
+      "moderacja": "Reviewing"
+    }
+  },
+  "opis_zestawu": "ikony sklepu za Robuxy (D-306)",
+  "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania; zlecenie D-306 (Karol 19.12.2026)",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

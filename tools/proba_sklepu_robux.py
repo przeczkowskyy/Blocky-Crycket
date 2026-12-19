@@ -241,8 +241,11 @@ def main():
             zrzut("s1_sklep_komputer")
             karty = k2.get("karty") or {}
             oczek = {"autopass", "skippass", "gems_s", "gems_m", "gems_l"}
+            # Karol 19.12 (zadanie: D-306): nowe produkty (STARTER PACK, 2X EXP 30 MIN, VIP, 2X EXP) są w oknie, gdy Roblox
+            # ma je w sprzedaży — próba ich nie wymaga (sprawdza je tools/proba_sklepu_d306.py)
+            d306 = {"starter", "exp30", "vip", "exp2x"}
             zapisz("S02", k2)
-            punkt("S02", set(karty) == oczek and all(v not in ("?", "", "0") for v in karty.values()),
+            punkt("S02", set(karty) - d306 == oczek and all(v not in ("?", "", "0") for v in karty.values()),
                   "karty %s (oczekiwane %s); ceny %s" % (sorted(karty), sorted(oczek), karty))
 
             # S03 paragon 700 Diamentów

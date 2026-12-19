@@ -840,6 +840,17 @@ local function ustawPetyZagrody()
 		return
 	end
 	local miejsca = D.polozenia.miejsca_petow -- tyle miejsc, ile znaczników zagroda_miejsce_N na mapie (6 albo 8)
+	-- Karol 19.12 (zadanie: D-306 — VIP): serwer daje graczowi z karnetem VIP o jedno miejsce więcej niż znaczników na
+	-- mapie (dziś 5) — dodatkowy pet startuje ze środka wybiegu i dalej spaceruje jak reszta
+	local zg = wierszeZagrody.zagroda
+	local miejscSerwera = if type(zg) == "table" and type(zg.miejsc) == "number" then zg.miejsc else 0
+	local wb = D.polozenia.wybieg
+	if miejscSerwera > #miejsca and type(wb) == "table" and type(wb.srodek) == "table" then
+		miejsca = table.clone(miejsca)
+		for _ = #miejsca + 1, math.min(miejscSerwera, #miejsca + 3) do
+			table.insert(miejsca, wb.srodek)
+		end
+	end
 	local e = v3(D.polozenia.zagroda_e)
 	-- na miejscach pety, które STOJĄ w zagrodzie (dają Rybki), w kolejności od serwera; bez listy — najrzadsze
 	local stoja = stojaWZagrodzie()

@@ -20,6 +20,7 @@ gra: bc
 - **Sufit:** gracz z całym sklepem przechodzi grę ok. 2,5 raza szybciej. Strażników nie przeskakuje i nie ma niczego, czego nie zdobyłby darmowy gracz.
 - **19.12: nowe produkty do wyboru** (Karol: „Dodajmy wiele więcej pasywek i passów…”) — sekcja „Nowe produkty (19.12, propozycja)” niżej, wybór w pytaniu 255.
 - **19.12 po południu: D-306** (Karol: czasowe boosty tak, większy plecak nie, mniej produktów) — do wdrożenia: STARTER PACK 99, VIP 249, 2X EXP 499, 2X EXP na 30 min (cena według kryterium z D-305). Bez BIG BAG i ULTIMATE. 2× Rybek na czas nie sprzedajemy (D-307, Karol 19.12: wariant (a) pytania 256).
+- **19.12 14:00: D-306 wdrożone w Studio i w kodzie** — sekcja „W grze od 19.12 (D-306)” niżej. 2X EXP na 30 min kosztuje 79 R$. Cztery nowe produkty są w Roblox **zdjęte ze sprzedaży**, dopóki kod nie trafi do wydanej gry. Włącza je ten, kto publikuje.
 
 ## W grze od 18.12 (agent Karola, robocze)
 > [!success] Ceny przyjęte 19.12 (D-305)
@@ -40,6 +41,49 @@ Karol 18.12 wieczór: „Zaprojektuj i optymalizuj sklep roblox, tak aby faktycz
 - **Diamenty a zasady Roblox:** drzewko ma węzeł LUCKY FIND (lepsze łupy), więc gracz z kraju z ograniczeniem płatnych losowań (`PolicyService`) dostaje zamiast okna zakupu odmowę; karnety są dla wszystkich.
 - **Ikony** w oknie zakupu Roblox: od 19.12 własne (z plików `ShopIconGemsS/M/L`, `HexAutoFight`, `HexSkipFight` w `assets/processed`, ustawione przez Open Cloud ze Studio).
 - **Technika:** `src/shared/SklepRobuxDane.luau` (oferta), `src/server/SklepRobux.server.luau` (jedyny `ProcessReceipt` w grze, numer zakupu w profilu gracza przed przyznaniem, zapis od razu), `src/server/Przepustki.server.luau` (karnety przy wejściu i po zakupie), `swiat/stan_gracza` (`Sygnaly/ZapiszTeraz`). Opis w [[Okno sklepu Robux (propozycja)]].
+
+## W grze od 19.12 (D-306)
+> [!warning] Czekają na włączenie sprzedaży
+> Produkty istnieją w Roblox, ale są **zdjęte ze sprzedaży** (`isForSale = false`). Główny agent 19.12: „nie sprzedajemy czegoś, co jeszcze nie działa”. Kto publikuje grę z tym kodem, włącza je potem w Creator Hub albo przez Open Cloud. Do tego czasu okno sklepu ich nie pokazuje: pozycja zdjęta ze sprzedaży znika z okna sama.
+
+| Pozycja | Rodzaj | Numer w Roblox | Cena | Co daje |
+|---|---|---|---|---|
+| STARTER PACK | Game Pass | 2132109692 | 99 R$ | Raz na konto: broń Rare poziomu 1 dla klasy gracza, każda statystyka z oceną B (np. Picket Fence Sword wojownika, DMG 81), i 150 Diamentów |
+| VIP | Game Pass | 2129033695 | 249 R$ | +10% EXP z walk, 6. miejsce w zagrodzie petów, 30 Diamentów raz na dzień UTC, napis „[VIP]” przed nazwą |
+| 2X EXP | Game Pass | 2129925709 | 499 R$ | EXP z walk ×2 na zawsze |
+| 2X EXP 30 MIN | Developer Product | 3748111936 | 79 R$ | +100% EXP z walk przez 30 min gry; każdy zakup dokłada 30 min |
+
+**Jak działa:**
+- **Premie EXP się dodają, nie mnożą:** 2X EXP +100%, boost +100%, VIP +10%. Ze wszystkimi trzema walka daje **×3,1** doświadczenia (100 → 310). Premia liczy się od EXP samej walki, przed premiami petów i drzewka. Nagrody questów jej nie dostają.
+- **Boost 30 min liczy czas gry, nie zegar.** Koniec boostu trzyma atrybut gracza `BoostXPDo`, a profil (pakiet `sklep_robux`, pole `b`) trzyma resztę sekund. Reszta zapisuje się co 30 s i przy wyjściu, więc poza grą boost stoi. Nad paskiem EXP w HUD jest plakietka „2X EXP mm:ss”.
+- **STARTER PACK i VIP dają korzyści z profilu**, także gdy karnet kupiono na stronie gry:
+  - STARTER: broń daje kuźnia (uid `STARTER`, najwyżej jedna), ale dopiero gdy gracz wybrał klasę. Pełny plecak: komunikat i próba co 30 s;
+  - flagi „broń dana” i „Diamenty dane” są w profilu, więc nic nie przychodzi drugi raz;
+  - VIP: w profilu zapisany dzień UTC ostatnich Diamentów.
+- **Diamenty z karnetów tylko tam, gdzie wolno** (`PolicyService`, jak paczki Diamentów, bo drzewko ma LUCKY FIND):
+  - gracz z ograniczeniem dostaje resztę (broń, EXP, miejsce, napis), a karty pokazują opis bez Diamentów;
+  - gdy usługa nie odpowiada, Diamenty przychodzą przy następnej próbie.
+- **2X EXP 30 MIN** idzie tym samym `ProcessReceipt` co Diamenty: numer zakupu w profilu przed przyznaniem, zapis od razu, potem dopiero PurchaseGranted.
+- **Okno:** nowa sekcja BUNDLES (STARTER PACK, 2X EXP 30 MIN), w GAME PASSES doszły VIP i 2X EXP. Na telefonie opisy kart mają teraz ok. 12,6 px (było ok. 11), karty są wyższe.
+- **Ikony:** STARTER i VIP z istniejących grafik sklepu. Gwiazdę EXP z naklejką „x2” i pigułką „30 MIN” złożył skrypt `tools/ikony_sklepu_d306.py` z grafik gry, bez nowych generacji. Wgrane jako `ShopIconExp2x`, `ShopIconExp30`.
+
+**Cena 2X EXP 30 MIN** (`swiat/przejscie_gry/produkty_po_x10.py`, produkty `boost30_*`, 60 graczy na produkt):
+
+| Kiedy kupiony | Oszczędza, 3 krainy: typowy | Oszczędza, 3 krainy: pospieszny |
+|---|---:|---:|
+| na starcie | 22 min | 25 min |
+| po 1 h gry | 29 min | 42 min |
+| po 2 h gry | 11 min | 13 min |
+| po 4 h gry | 26 min | 10 min |
+| średnio | ok. 22 min | ok. 22 min |
+
+- **Typowy gracz, 79 R$:** godzina oszczędzonej gry kosztuje ok. 215 R$ (przy najlepszym momencie ok. 160). AUTO PASS kosztuje 170 R$, więc kryterium z D-305 jest spełnione. Przy 59 R$ godzina kosztowałaby ok. 160 R$ i boost byłby najtańszą drogą do skrócenia gry.
+- **Pospieszny gracz:** ok. 211 R$ za godzinę, a AUTO PASS u niego 267 R$, czyli trochę taniej. Zrównałoby to dopiero 99 R$.
+- Pojedyncze wyniki mają szum ok. ±5–10 min.
+
+**Do sprawdzenia przy publikacji:**
+- konto, do którego należą karnety, ma je w Roblox „z urzędu”. W prawdziwym zapisie dostanie więc broń STARTER, Diamenty i stałe ×2,1 EXP — jak dotąd AUTO PASS i SKIP PASS;
+- przy próbach tempa gry na tym koncie trzeba pamiętać, że EXP jest wtedy podwójny.
 
 ## Nowe produkty (19.12, propozycja)
 > [!info] Zlecenie i stan

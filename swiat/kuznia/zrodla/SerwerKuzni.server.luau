@@ -80,6 +80,10 @@
 	  trzyma bon na wykucie, zapis, OstatnieWykucie, samo założenie); tylko gracz z PoradnikTrwa = true;
 	• questy (src/server/Questy.server.luau): ServerStorage.QuestPostep — "wykucia", "ocena_<ocena>" (udane ulepszenie),
 	  "zaklecia", "sprzedaz" (sztuk).
+	Karol 19.12 (zadanie: D-306 — STARTER PACK): Sygnaly/Sklep (BindableFunction, tylko serwer, zostaje w wydaniu) —
+	  ("starter", gracz) → { ok, juz?, przedmiot? } | { ok = false, powod = "pelno" | "zajety" | "nieczynna" | … }: broń
+	  Rare poziomu 1 klasy gracza, każda statystyka z oceną B, uid "STARTER" (najwyżej jedna na gracza); woła ją tylko
+	  src/server/SklepRobux.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -1453,6 +1457,87 @@ sygnalPoradnika.OnInvoke = function(polecenie, gracz, a)
 	end)
 	if not ok then
 		warn(P .. "Poradnik: " .. tostring(w))
+		return { ok = false, powod = "blad" }
+	end
+	return w
+end
+
+------------------------------------------------------------------ sklep za Robuxy: STARTER PACK (D-306, 19.12.2026)
+-- Karol 19.12 (zadanie: D-306 — STARTER PACK): Sygnaly/Sklep (BindableFunction, tylko serwer — klient jej nie wywoła;
+-- woła ją wyłącznie src/server/SklepRobux, gdy gracz ma karnet STARTER PACK). ("starter", gracz) → broń Rare
+-- najniższego poziomu z puli klasy gracza w pierwszej krainie, KAŻDA statystyka z oceną B, bez losowania (rozrzut ze
+-- środka przedziału). Egzemplarz ma uid "STARTER": drugie wywołanie nic nie daje ({ ok = true, juz = true }).
+-- Pełny plecak → { ok = false, powod = "pelno" } (sklep ponawia później). Flagę „broń dana” trzyma pakiet sklep_robux.
+local UID_STARTERA = "STARTER"
+local OCENA_STARTERA = "B"
+local RZADKOSC_STARTERA = "rare"
+local sygnalSklepu = kontener:WaitForChild("Sygnaly"):FindFirstChild("Sklep")
+if not sygnalSklepu then
+	sygnalSklepu = Instance.new("BindableFunction")
+	sygnalSklepu.Name = "Sklep"
+	sygnalSklepu.Parent = kontener:WaitForChild("Sygnaly")
+end
+
+local function bronStartera(gracz, st)
+	for _, e in st.dane.egzemplarze do
+		if e.uid == UID_STARTERA then
+			return { ok = true, juz = true, przedmiot = widokEgzemplarza(st, e) }
+		end
+	end
+	if st.zajety then
+		return { ok = false, powod = "zajety" }
+	end
+	if #st.dane.egzemplarze >= D.egzemplarzeMaks then
+		return { ok = false, powod = "pelno" }
+	end
+	local kraina = D.kolejnoscKrain[1]
+	local pid = nil
+	for _, id in L.pula(D, klasaGracza(gracz), SLOT_BRONI, kraina) do
+		local Pd = D.przedmioty[id]
+		if Pd and Pd.slot == SLOT_BRONI and (pid == nil or (Pd.poziom or 1) < (D.przedmioty[pid].poziom or 1)) then
+			pid = id
+		end
+	end
+	if not pid then
+		return { ok = false, powod = "brak_broni" }
+	end
+	local losy = {}
+	for i = 1, 6 + 2 * #D.statystyki do
+		losy[i] = 0.5
+	end
+	local rz = L.rzutStatystyk(D, pid, RZADKOSC_STARTERA, kraina, losy)
+	for s in rz.oceny do
+		rz.oceny[s] = OCENA_STARTERA
+		rz.statystyki[s] = L.wartoscOceny(D, pid, RZADKOSC_STARTERA, kraina, s, OCENA_STARTERA, s == rz.dod, rz.bazy)
+	end
+	local w = L.kopia(st.dane)
+	local e = { uid = UID_STARTERA, id = pid, rzadkosc = RZADKOSC_STARTERA, kraina = kraina, kiedy = os.time(),
+		statystyki = rz.statystyki, oceny = rz.oceny, dod = rz.dod, bazy = rz.bazy, rozrzut = rz.rozrzut }
+	table.insert(w.egzemplarze, e)
+	w.odkryte[pid] = true
+	if not zapisz(gracz, st, w) then
+		return { ok = false, powod = "blad" }
+	end
+	dolicz("LicznikStarterow")
+	return { ok = true, przedmiot = widokEgzemplarza(st, e) }
+end
+
+sygnalSklepu.OnInvoke = function(polecenie, gracz)
+	if not graczZ(gracz) then
+		return { ok = false, powod = "zly_gracz" }
+	end
+	local st = zaladuj(gracz)
+	if not st then
+		return { ok = false, powod = "nieczynna" }
+	end
+	local ok, w = pcall(function()
+		if polecenie == "starter" then
+			return bronStartera(gracz, st)
+		end
+		return { ok = false, powod = "nieznane_polecenie" }
+	end)
+	if not ok then
+		warn(P .. "Sklep: " .. tostring(w))
 		return { ok = false, powod = "blad" }
 	end
 	return w

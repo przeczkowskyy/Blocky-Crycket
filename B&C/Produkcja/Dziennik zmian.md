@@ -6,6 +6,44 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 14:00 · Claude Code u Karola (D-306: nowe produkty za Robuxy wdrożone)
+- Cztery produkty z D-306 są w kodzie gry, w Studio i w Roblox:
+  - STARTER PACK 99 R$, VIP 249 R$, 2X EXP 499 R$ (Game Passy);
+  - 2X EXP 30 MIN za 79 R$ (Developer Product, do kupowania wiele razy).
+  - Numery, działanie i cena: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „W grze od 19.12 (D-306)”.
+- **W Roblox są zdjęte ze sprzedaży, dopóki kod nie trafi do wydanej gry** (polecenie głównego agenta). Włącza je ten, kto publikuje. Do tego czasu okno sklepu ich nie pokazuje.
+- **Jak działa:**
+  - wszystko nadaje serwer, klient prosi tylko o zakup;
+  - boost idzie przez jedyny `ProcessReceipt` (numer zakupu w profilu przed przyznaniem) i liczy czas gry, nie zegar;
+  - STARTER PACK: broń Rare poziomu 1 dla klasy z oceną B wszędzie, z kuźni, i 150 Diamentów, raz na konto;
+  - VIP: +10% EXP, 6. miejsce w zagrodzie, 30 Diamentów na dzień UTC, napis „[VIP]”;
+  - premie EXP się dodają: najwyżej ×3,1;
+  - Diamenty z karnetów tylko tam, gdzie pozwala `PolicyService`.
+- **Cena boostu:** 79 R$ według kryterium z D-305 (`swiat/przejscie_gry/produkty_po_x10.py`, nowe produkty `boost30_*`). U typowego gracza godzina oszczędzonej gry kosztuje ok. 215 R$, AUTO PASS 170 R$.
+- **Okno sklepu:**
+  - sekcja BUNDLES;
+  - VIP i 2X EXP w GAME PASSES;
+  - opis bez Diamentów dla graczy z ograniczeniem;
+  - plakietka „2X EXP mm:ss” nad paskiem EXP;
+  - na telefonie opisy kart ok. 12,6 px zamiast ok. 11.
+- **Ikony:** z istniejących grafik gry (bez nowych generacji). Złożone przez `tools/ikony_sklepu_d306.py`, wgrane jako `ShopIconExp2x` i `ShopIconExp30`.
+- **Pliki Pawła zmienione na polecenie Karola**, oznaczone komentarzem „Karol 19.12 (zadanie: D-306 …)”:
+  - kuźnia: broń startowa;
+  - pety: 6. miejsce w zagrodzie z VIP;
+  - stan gracza: premia EXP ze sklepu.
+- **Próby:**
+  - `tools/proba_sklepu_d306.py` w Play: 14 z 15 kroków OK. Piętnasty miał za ciasny próg w samej próbie (zapis trwa kilka sekund, a boost w tym czasie leci); próg poprawiony, zachowanie gry było dobre;
+  - pomiar na telefonie (`ui_okna_telefon.py`, próg 12 px): OK po powiększeniu napisów;
+  - razem trzy uruchomienia Play.
+- Konto twórcy ma w Roblox wszystkie karnety. W jego zapisie przy grze pojawią się więc broń STARTER, Diamenty i stałe ×2,1 EXP, jak dotąd AUTO PASS i SKIP PASS.
+- Pliki:
+  - `src/shared/SklepRobuxDane.luau`, `src/server/SklepRobux.server.luau`, `src/client/SklepRobuxClient.client.luau`, `src/shared/SkillTreeIcons.luau`;
+  - `swiat/kuznia/zrodla/SerwerKuzni.server.luau`, `swiat/pety_proba/zrodla/SerwerPetow.server.luau`, `swiat/pety_proba/zrodla/KlientPetow.client.luau`, `swiat/stan_gracza/zrodla/SerwerStanu.server.luau`;
+  - `swiat/przejscie_gry/produkty_po_x10.py`, `tools/ikony_sklepu_d306.py`, `tools/proba_sklepu_d306.py`, `tools/proba_sklepu_robux.py`;
+  - `assets/manifest.json`, `assets/processed/SklepRobux/`;
+  - `DOKUMENTACJA.md`.
+- Notatki: [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Okno sklepu Robux (propozycja)]], [[Zadania]].
+
 ## 2026-12-19 13:35 · Claude Code u Karola (mniej tekstu naraz na telefonie)
 - Karol przysłał zrzuty z iPhone’a: kuźnia, krok 11 poradnika, koło ulepszeń, wyklucie jajka i zakładka questów. Zmiany są w Studio i na GitHubie (commit 9fa43c4a), do graczy trafią z najbliższą publikacją.
   - **Dymek króla w poradniku:**

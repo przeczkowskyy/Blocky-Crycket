@@ -244,6 +244,8 @@ return {
 	NodeStatInt = "rbxassetid://90817468221682",
 	NodeStatLuck = "rbxassetid://129896376166227",
 	NodeStatStr = "rbxassetid://106981744911518",
+	ShopIconExp2x = "rbxassetid://137875468757417",
+	ShopIconExp30 = "rbxassetid://97693374818052",
 	ShopIconGemsL = "rbxassetid://134200491832227",
 	ShopIconGemsM = "rbxassetid://103976302008937",
 	ShopIconGemsS = "rbxassetid://124875154209275",

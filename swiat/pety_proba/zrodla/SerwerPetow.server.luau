@@ -301,9 +301,26 @@ local function naWyprawie(_gracz: Player): any
 	return nil
 end
 
+-- Karol 19.12 (zadanie: D-306 — VIP): karnet VIP (atrybut gracza Vip — nadaje go tylko serwer src/server/Przepustki)
+-- daje jedno miejsce w zagrodzie więcej. Dane z +1 miejscem na każdym poziomie zagrody (dziś jeden poziom: 5 → 6);
+-- wszystko, co liczy miejsca gracza (stan, wybór, ulepszenie), bierze dane przez dZagrody.
+local ATR_VIP = "Vip"
+local DVip = table.clone(D)
+DVip.zagroda = table.clone(D.zagroda)
+DVip.zagroda.poziomy = {}
+for i, poz in D.zagroda.poziomy do
+	local k = table.clone(poz)
+	k.miejsc = poz.miejsc + 1
+	DVip.zagroda.poziomy[i] = k
+end
+local function dZagrody(gracz: Player): any
+	return if gracz:GetAttribute(ATR_VIP) == true then DVip else D
+end
+
 -- FISH FEAST (D-276 C): stawka zagrody z premią drzewka — z niej idzie naliczanie (tik) i napis „+N fish/min” w oknach
 local function stanZagrody(gracz: Player, st)
-	local z = L.stanZagrody(D, st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz), gwiazdkiG[gracz])
+	local z = L.stanZagrody(dZagrody(gracz), st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz),
+		gwiazdkiG[gracz]) -- Karol 19.12 (zadanie: D-306 — VIP): dZagrody zamiast D
 	local premia = zDrzewka(gracz, D.drzewko.atrybut_premii_zagrody)
 	if premia > 0 then
 		z.stawka_s = L.premiaZagrody(D, z.stawka_s, premia)
@@ -553,8 +570,8 @@ local function zmienZagrode(gracz: Player, pet: any, tak: boolean, bezZasiegu: b
 	if not st or not st.ok or not wczytanyWybor[gracz] then
 		return odmowa(gracz, "brak_stanu", D.teksty.brak_stanu)
 	end
-	local nowy, powod = L.zmienWybor(D, st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki, naWyprawie(gracz),
-		pet, tak)
+	local nowy, powod = L.zmienWybor(dZagrody(gracz), st.kopie, st.aktywny, wyborZagrody[gracz], st.wydatki,
+		naWyprawie(gracz), pet, tak) -- Karol 19.12 (zadanie: D-306 — VIP): dZagrody zamiast D
 	if powod == "ok" then
 		zapiszWybor(gracz, nowy)
 		dolicz("LicznikZmianZagrody")
@@ -594,7 +611,8 @@ local function ulepszZagrode(gracz: Player, bezZasiegu: boolean?)
 		local poziom = L.poziomZagrody(D, st.wydatki)
 		local cena = L.cenaUlepszenia(D, poziom)
 		if cena == nil then
-			return odmowa(gracz, "max", string.format(D.teksty.ulepsz_max, L.miejscaZagrody(D, poziom)))
+			-- Karol 19.12 (zadanie: D-306 — VIP): liczba miejsc z dZagrody (u VIP o jedno więcej)
+			return odmowa(gracz, "max", string.format(D.teksty.ulepsz_max, L.miejscaZagrody(dZagrody(gracz), poziom)))
 		end
 		local r = wolajSygnal(S.sygnal_wydatkow, gracz, { ile = cena, zrodlo = D.kontener, cel = D.zagroda.cel_ulepszenia })
 		if type(r) ~= "table" then
@@ -607,7 +625,7 @@ local function ulepszZagrode(gracz: Player, bezZasiegu: boolean?)
 			return odmowa(gracz, tostring(r.powod), D.teksty.blad)
 		end
 		local nowy = L.poziomZagrody(D, { [D.zagroda.cel_ulepszenia] = r.licznik })
-		local miejsc = L.miejscaZagrody(D, nowy)
+		local miejsc = L.miejscaZagrody(dZagrody(gracz), nowy) -- Karol 19.12 (zadanie: D-306 — VIP)
 		dolicz("LicznikUlepszen")
 		kontener:SetAttribute("OstatnieUlepszenie", string.format("%s:%d:%d:%dz", gracz.Name, nowy, miejsc, cena))
 		zdarzenia:FireClient(gracz, "zagroda_ulepszona", miejsc)
@@ -946,6 +964,15 @@ local function nowyGracz(gracz: Player)
 	gracz:GetAttributeChangedSignal(ATR_WCZYTANIA):Connect(function()
 		if gracz:GetAttribute(ATR_WCZYTANIA) == true and graczOk(gracz) and sygnalPetow() then
 			zProfilu(gracz)
+		end
+	end)
+	-- Karol 19.12 (zadanie: D-306 — VIP): karnet VIP przyszedł (wejście albo zakup) — odśwież zagrodę (6. miejsce)
+	gracz:GetAttributeChangedSignal(ATR_VIP):Connect(function()
+		if graczOk(gracz) and wczytanyWybor[gracz] then
+			local ok, blad = pcall(wyslijListe, gracz)
+			if not ok then
+				warn(P .. "zagroda po VIP: " .. tostring(blad))
+			end
 		end
 	end)
 	-- stan gracza może ruszyć później (kolejność skryptów) — cena z profilu, gdy będzie

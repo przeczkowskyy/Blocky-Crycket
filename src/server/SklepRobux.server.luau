@@ -9,22 +9,45 @@
 	    "region" — Diamenty kupują węzły drzewka, wśród nich LUCKY FIND (szansa na dodatkowy składnik = „probability
 	    modifier” w zasadach Roblox o płatnych losowaniach). Graczom z PolicyService.ArePaidRandomItemsRestricted (albo
 	    gdy usługa nie odpowie) paczek Diamentów nie sprzedajemy — wtedy żaden ich Diament nie jest kupiony za Robuxy.
-	    "profil" — profil gracza jeszcze się wczytuje albo gra bez zapisu: Diamentów nie dałoby się bezpiecznie zapisać.
+	    "profil" — profil gracza jeszcze się wczytuje albo gra bez zapisu: zakupu nie dałoby się bezpiecznie zapisać.
 	• Podziękowanie: ReplicatedStorage/SklepRobuxZdarzenie (RemoteEvent, serwer → klient) "przyznano", id, ile.
-	• Diamenty: JEDYNY MarketplaceService.ProcessReceipt w grze (sprawdzone 18.12: żaden inny skrypt miejsca go nie
-	  ustawia; Telemetria tylko liczy zakup). Idempotentnie, według zasad Roblox:
+	• Developer Products: JEDYNY MarketplaceService.ProcessReceipt w grze (sprawdzone 18.12: żaden inny skrypt miejsca
+	  go nie ustawia; Telemetria tylko liczy zakup). Idempotentnie, według zasad Roblox:
 	    1. gracza nie ma na serwerze → NotProcessedYet (Roblox poda paragon znowu przy jego wejściu);
 	    2. nieznany produkt → NotProcessedYet (nic nie przepada, ostrzeżenie w konsoli);
 	    3. profil niegotowy (Workspace/StanGracza: StanGraczaWczytany ≠ true albo StanGraczaZapis ≠ "aktywny") →
 	       czekamy do 20 s, potem NotProcessedYet;
 	    4. PurchaseId już w profilu (pakiet "sklep_robux" w DanePakietu) → bez drugiego przyznania;
-	       inaczej Diamenty + PurchaseId w profilu w JEDNYM kroku bez przerwy (jeden rekord zapisu);
+	       inaczej korzyść + PurchaseId w profilu w JEDNYM kroku bez przerwy (jeden rekord zapisu);
 	    5. zapis profilu TERAZ (StanGracza/Sygnaly/ZapiszTeraz) — PurchaseGranted dopiero po udanym zapisie; błąd zapisu
-	       → NotProcessedYet (Diamenty i PurchaseId zostają w pamięci i pójdą z następnym zapisem; następny paragon
+	       → NotProcessedYet (korzyść i PurchaseId zostają w pamięci i pójdą z następnym zapisem; następny paragon
 	       znajdzie PurchaseId i nie doda drugi raz).
 	  W Studio bez zapisu (próby ze znacznikiem ZapisProbaDo) krok 3 i 5 przepuszcza zakup testowy bez zapisu.
 	• Próba w Studio: ServerStorage/SklepRobux/ProbaParagonu (BindableFunction, tylko Studio) — Invoke(paragon) woła ten
 	  sam kod co ProcessReceipt i zwraca nazwę decyzji (zakupów testowych narzędzie nie kliknie).
+
+	Karol 19.12.2026 (zadanie: D-306 — nowe produkty za Robuxy; agent Karola). Karnety nadaje jak dotąd
+	src/server/Przepustki (atrybut gracza = pole `atrybut` w danych), a ten skrypt daje ich korzyści z profilu:
+	• pakiet profilu "sklep_robux" = { p = { [PurchaseId] = os.time() }, n = paragonów, g = Diamentów z paczek,
+	  b = sekundy boostu 2X EXP, które zostały (czas GRY), s = { b = true (broń STARTER dana), g = true (Diamenty
+	  STARTER dane) }, v = dzień UTC ostatnich Diamentów VIP }. Każdy zapis czyta cały pakiet i zmienia tylko swoje pole.
+	• STARTER PACK (atrybut StarterPack): broń z kuźni (Workspace/Kuznia/Sygnaly/Sklep "starter": Rare poziomu 1 klasy
+	  gracza, wszystkie oceny B, uid "STARTER") — dopiero gdy gracz ma klasę (atrybut Class); potem flaga s.b. Diamenty
+	  (Dane.STARTER.gemy) + flaga s.g w jednym kroku, tylko gdy PolicyService pozwala (jak paczki Diamentów); gdy nie
+	  pozwala — sama broń, gdy nie odpowiada — próba co 30 s. Raz na konto (flagi w profilu), po zakupie w grze, przy
+	  wejściu (karnet kupiony na stronie gry) i ponownie co 30 s, póki się nie uda (np. pełny plecak).
+	• VIP (atrybut Vip): Dane.VIP.gemyDziennie Diamentów raz na dzień UTC (pole v), na tych samych zasadach PolicyService;
+	  napis „[VIP]” przed nazwą (Humanoid.DisplayName); 6. miejsce w zagrodzie daje swiat/pety_proba (atrybut Vip);
+	  +10% EXP — niżej.
+	• 2X EXP 30 MIN (Developer Product, pole boostS): paragon dokłada boostS sekund do boostu; koniec boostu =
+	  atrybut gracza BoostXPDo (czas serwera, workspace:GetServerTimeNow()); w profilu (pole b) zostaje reszta czasu —
+	  zapis co 30 s i przy wyjściu, więc czas płynie tylko w grze.
+	• Premie EXP (Dane.PREMIE_XP) się dodają: karnet 2X EXP +1, boost +1, VIP +0,1 → atrybut gracza PremiaXPSklep (np.
+	  2,1 = ×3,1); dolicza ją swiat/stan_gracza przy łupie z walki (nie przy nagrodach questów). Atrybut pisze tylko ten
+	  skrypt (pętla co sekundę), klient go nie zmieni.
+	• Atrybut DiamentyZakazane (true / false, gdy PolicyService odpowie) — okno pokazuje wtedy opis bez Diamentów.
+	• Próba w Studio: ServerStorage/SklepRobux/ProbaD306 (BindableFunction, tylko Studio) — "stan", gracz · "korzysci",
+	  gracz (STARTER i VIP od razu) · "zapisz_boost", gracz · "polityka", gracz, true/false/nil · "dzien_plus", n.
 ]]
 
 local Players = game:GetService("Players")
@@ -49,6 +72,24 @@ local ODSTEP_PROSB = 1
 local PROFIL_S = 20
 local STUDIO = RunService:IsStudio()
 
+-- Karol 19.12 (zadanie: D-306): atrybuty i liczby nowych produktów (z danych)
+local function atrybutPozycji(id: string): string
+	local p = Dane.pozycja(id)
+	return if p and type(p.atrybut) == "string" then p.atrybut else ""
+end
+local ATR_STARTER = atrybutPozycji("starter")
+local ATR_VIP = atrybutPozycji("vip")
+local ATR_EXP2X = atrybutPozycji("exp2x")
+local ATR_BOOST: string = Dane.BOOST_ATRYBUT or "BoostXPDo"
+local ATR_PREMII = "PremiaXPSklep"
+local ATR_BEZ_DIAMENTOW = "DiamentyZakazane"
+local PREMIE = Dane.PREMIE_XP or { Exp2x = 1, Vip = 0.1, boost = 1 }
+local STARTER = Dane.STARTER or { gemy = 150 }
+local VIP = Dane.VIP or { gemyDziennie = 30 }
+local BOOST_MAKS_S = 7 * 24 * 3600 -- zapas przeciw zepsutej liczbie w profilu (tydzień gry = ok. 336 zakupów)
+local CO_ILE_KORZYSCI = 30 -- s: ponowienie STARTER / VIP, zapis reszty boostu
+local TAG_VIP = "[VIP] "
+
 ------------------------------------------------------------ obiekty
 local function obiekt(rodzic: Instance, klasa: string, nazwa: string): any
 	local o = rodzic:FindFirstChild(nazwa)
@@ -62,11 +103,12 @@ end
 local zdalna: RemoteFunction = obiekt(RS, "RemoteFunction", "SklepRobuxZdalna")
 local zdarzenie: RemoteEvent = obiekt(RS, "RemoteEvent", "SklepRobuxZdarzenie")
 
--- { [numer Developer Product] = pozycja }
+-- { [numer Developer Product] = pozycja } — Diamenty (gemy) albo boost 2X EXP (boostS, D-306)
 local PRODUKTY: { [number]: any } = {}
 for _, s in Dane.Sekcje do
 	for _, p in s.pozycje do
-		if p.rodzaj == "produkt" and type(p.produkt) == "number" and p.produkt > 0 and type(p.gemy) == "number" then
+		if p.rodzaj == "produkt" and type(p.produkt) == "number" and p.produkt > 0
+			and (type(p.gemy) == "number" or type(p.boostS) == "number") then
 			PRODUKTY[p.produkt] = p
 		end
 	end
@@ -115,20 +157,65 @@ local function profilPrzyjmie(gracz: Player): boolean
 	return s == "gotowy" or (STUDIO and (s == "bez_zapisu" or s == "brak"))
 end
 
+-- Karol 19.12 (zadanie: D-306): odczyt całego pakietu (nil = błąd sygnału) i zapis całego pakietu — każdy, kto
+-- zmienia jedno pole, zachowuje pozostałe (paragony, boost, flagi STARTER, dzień VIP)
+local function czytajPakiet(gracz: Player): any
+	local ok, v = wolaj("DanePakietu", "czytaj", gracz, PAKIET)
+	if not ok then
+		return nil
+	end
+	return if type(v) == "table" then v else {}
+end
+
+local function zapiszPakiet(gracz: Player, v: any): boolean
+	local ok, w = wolaj("DanePakietu", "zapisz", gracz, PAKIET, v)
+	if not ok or type(w) ~= "table" or w.ok ~= true then
+		warn(P .. "zapis pakietu: " .. tostring(if type(w) == "table" then w.powod else w))
+		return false
+	end
+	return true
+end
+
+-- zapis profilu od razu po przyznaniu korzyści karnetu (błąd = pójdzie ze zwykłym zapisem; Diamenty i flaga są
+-- w tym samym profilu, więc przepadają albo zostają razem — nic się nie podwoi)
+local function zapiszTerazCicho(gracz: Player)
+	if stanProfilu(gracz) == "gotowy" then
+		local ok, w = wolaj("ZapiszTeraz", gracz)
+		if not ok or type(w) ~= "table" or w.ok ~= true then
+			warn(P .. "zapis po korzyści karnetu: " .. tostring(if type(w) == "table" then w.powod else w))
+		end
+	end
+end
+
+local function dodajGemy(gracz: Player, ile: number)
+	local gemy = gracz:GetAttribute("Gems")
+	gracz:SetAttribute("Gems", (if type(gemy) == "number" then gemy else 0) + ile)
+end
+
 ------------------------------------------------------------ PolicyService (płatne losowania)
-local polityka: { [Player]: boolean } = {} -- true = wolno sprzedać Diamenty
-local function wolnoDiamenty(gracz: Player): boolean
-	if polityka[gracz] ~= nil then
-		return polityka[gracz]
+local polityka: { [Player]: boolean } = {} -- true = wolno dać / sprzedać Diamenty
+-- Karol 19.12 (zadanie: D-306): trzy odpowiedzi — "tak", "nie" (zapamiętane) albo "?" (usługa nie odpowiedziała;
+-- następne pytanie zapyta znowu)
+local function politykaDiamentow(gracz: Player): string
+	local z = polityka[gracz]
+	if z ~= nil then
+		return if z then "tak" else "nie"
 	end
 	local ok, info = pcall(PolicyService.GetPolicyInfoForPlayerAsync, PolicyService, gracz)
 	if not ok or type(info) ~= "table" then
 		warn(P .. "PolicyService: " .. tostring(info))
-		return false -- nie wiadomo: ostrożnie (bez zapamiętania — następna prośba zapyta znowu)
+		return "?"
 	end
 	local wolno = info.ArePaidRandomItemsRestricted ~= true
 	polityka[gracz] = wolno
-	return wolno
+	if gracz.Parent then
+		gracz:SetAttribute(ATR_BEZ_DIAMENTOW, not wolno)
+	end
+	return if wolno then "tak" else "nie"
+end
+
+local function wolnoDiamenty(gracz: Player): boolean
+	return politykaDiamentow(gracz) == "tak" -- nie wiadomo = ostrożnie
 end
 
 ------------------------------------------------------------ prośba o zakup (klient podaje tylko id pozycji)
@@ -153,7 +240,8 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any)
 		MarketplaceService:PromptGamePassPurchase(gracz, p.produkt)
 		return { ok = true }
 	elseif p.rodzaj == "produkt" then
-		if not wolnoDiamenty(gracz) then
+		-- Karol 19.12 (zadanie: D-306): PolicyService tylko przy Diamentach (boost 2X EXP to nie losowanie)
+		if type(p.gemy) == "number" and not wolnoDiamenty(gracz) then
 			return { ok = false, powod = "region" }
 		end
 		if not profilPrzyjmie(gracz) then
@@ -165,9 +253,73 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any)
 	return { ok = false, powod = "nieznana" }
 end
 
------------------------------------------------------------- paragony Developer Products (jedyny ProcessReceipt)
+------------------------------------------------------------ blokada odczyt → zmiana → zapis pakietu
 local zajety: { [Player]: boolean } = {}
+local function zablokuj(gracz: Player, czekajS: number): boolean
+	local t = os.clock()
+	while zajety[gracz] and gracz.Parent and os.clock() - t < czekajS do
+		task.wait(0.2)
+	end
+	if zajety[gracz] or not gracz.Parent then
+		return false
+	end
+	zajety[gracz] = true
+	return true
+end
 
+------------------------------------------------------------ boost 2X EXP 30 MIN (D-306): czas gry w profilu
+local boostWczytany: { [Player]: boolean } = {}
+
+local function resztaBoostu(gracz: Player): number
+	local d = gracz:GetAttribute(ATR_BOOST)
+	if type(d) ~= "number" or d ~= d then
+		return 0
+	end
+	return math.max(0, d - workspace:GetServerTimeNow())
+end
+
+-- reszta boostu z profilu → atrybut BoostXPDo (raz po wczytaniu profilu; woła się pod blokadą)
+local function wczytajBoost(gracz: Player, pakiet: any)
+	if boostWczytany[gracz] then
+		return
+	end
+	local b = if type(pakiet) == "table" then pakiet.b else nil
+	if type(b) == "number" and b == b and b > 0 then
+		gracz:SetAttribute(ATR_BOOST, workspace:GetServerTimeNow() + math.min(b, BOOST_MAKS_S))
+	end
+	boostWczytany[gracz] = true
+end
+
+-- reszta boostu (w sekundach, w górę) → pole b profilu; czekajS = ile czekać na blokadę
+local function zapiszBoost(gracz: Player, czekajS: number): boolean
+	if not boostWczytany[gracz] or not profilPrzyjmie(gracz) then
+		return false
+	end
+	if not zablokuj(gracz, czekajS) then
+		return false
+	end
+	local ok, w = pcall(function(): boolean
+		local pakiet = czytajPakiet(gracz)
+		if not pakiet then
+			return false
+		end
+		local reszta = math.ceil(resztaBoostu(gracz))
+		local nowe = if reszta > 0 then reszta else nil
+		if pakiet.b == nowe then
+			return true
+		end
+		pakiet.b = nowe
+		return zapiszPakiet(gracz, pakiet)
+	end)
+	zajety[gracz] = nil
+	if not ok then
+		warn(P .. "zapis boostu: " .. tostring(w))
+		return false
+	end
+	return w
+end
+
+------------------------------------------------------------ paragony Developer Products (jedyny ProcessReceipt)
 local function przetworz(info: any): Enum.ProductPurchaseDecision
 	if type(info) ~= "table" then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -198,22 +350,16 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 	if not gracz.Parent or not profilPrzyjmie(gracz) then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
-	-- jeden paragon gracza naraz (odczyt → dopisanie → zapis)
-	local t1 = os.clock()
-	while zajety[gracz] and gracz.Parent and os.clock() - t1 < 30 do
-		task.wait(0.2)
-	end
-	if zajety[gracz] or not gracz.Parent then
+	-- jeden zapis pakietu gracza naraz (odczyt → dopisanie → zapis)
+	if not zablokuj(gracz, 30) then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
-	zajety[gracz] = true
 	local ok, decyzja = pcall(function(): Enum.ProductPurchaseDecision
 		-- 4. odczyt pakietu i przyznanie bez przerwy (bez task.wait między odczytem a zapisem w pamięci)
-		local okC, pakiet = wolaj("DanePakietu", "czytaj", gracz, PAKIET)
-		if not okC then
+		local pakiet = czytajPakiet(gracz)
+		if not pakiet then
 			return Enum.ProductPurchaseDecision.NotProcessedYet
 		end
-		pakiet = if type(pakiet) == "table" then pakiet else {}
 		local paragony = if type(pakiet.p) == "table" then pakiet.p else {}
 		local nowy = paragony[idZakupu] == nil
 		if nowy then
@@ -231,22 +377,37 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 					paragony[lista[i][1]] = nil
 				end
 			end
-			local nowyPakiet = { p = paragony, n = (tonumber(pakiet.n) or 0) + 1, g = (tonumber(pakiet.g) or 0) + p.gemy }
-			local okZ, w = wolaj("DanePakietu", "zapisz", gracz, PAKIET, nowyPakiet)
-			if not okZ or type(w) ~= "table" or w.ok ~= true then
-				warn(P .. "zapis pakietu: " .. tostring(if type(w) == "table" then w.powod else w))
+			-- Karol 19.12 (zadanie: D-306): nowy pakiet = stary z dopisanym paragonem (zostają pola b, s, v)
+			local nowyPakiet = table.clone(pakiet)
+			nowyPakiet.p = paragony
+			nowyPakiet.n = (tonumber(pakiet.n) or 0) + 1
+			local doBoostu = nil
+			if type(p.gemy) == "number" then
+				nowyPakiet.g = (tonumber(pakiet.g) or 0) + p.gemy
+			end
+			if type(p.boostS) == "number" then
+				wczytajBoost(gracz, pakiet) -- reszta z profilu, jeśli pętla jeszcze jej nie wczytała
+				doBoostu = math.min(math.ceil(resztaBoostu(gracz)) + p.boostS, BOOST_MAKS_S)
+				nowyPakiet.b = doBoostu
+			end
+			if not zapiszPakiet(gracz, nowyPakiet) then
 				return Enum.ProductPurchaseDecision.NotProcessedYet
 			end
-			local gemy = gracz:GetAttribute("Gems")
-			gracz:SetAttribute("Gems", (if type(gemy) == "number" then gemy else 0) + p.gemy)
-			print(string.format("%s+%d Diamentów (%s)", P, p.gemy, p.id))
+			if type(p.gemy) == "number" then
+				dodajGemy(gracz, p.gemy)
+				print(string.format("%s+%d Diamentów (%s)", P, p.gemy, p.id))
+			end
+			if doBoostu then
+				gracz:SetAttribute(ATR_BOOST, workspace:GetServerTimeNow() + doBoostu)
+				print(string.format("%s+%d s boostu 2X EXP (%s), razem %d s", P, p.boostS, p.id, doBoostu))
+			end
 		end
 		-- 5. trwały zapis przed potwierdzeniem (także dla paragonu już w pamięci — mógł jeszcze nie trafić do zapisu)
 		if stanProfilu(gracz) == "gotowy" then
 			local okS, w = wolaj("ZapiszTeraz", gracz)
 			if not okS or type(w) ~= "table" or w.ok ~= true then
 				warn(P .. "zapis po zakupie nie wyszedł (" .. tostring(if type(w) == "table" then w.powod else w)
-					.. ") — paragon czeka, Diamenty pójdą z następnym zapisem")
+					.. ") — paragon czeka, zakup pójdzie z następnym zapisem")
 				return Enum.ProductPurchaseDecision.NotProcessedYet
 			end
 		elseif not STUDIO then
@@ -256,7 +417,7 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 			if Telemetria and type(Telemetria.zakup) == "function" then
 				pcall(Telemetria.zakup, gracz, info.ProductId, info.CurrencySpent, p.nazwa)
 			end
-			zdarzenie:FireClient(gracz, "przyznano", p.id, p.gemy)
+			zdarzenie:FireClient(gracz, "przyznano", p.id, if type(p.gemy) == "number" then p.gemy else p.boostS)
 		end
 		return Enum.ProductPurchaseDecision.PurchaseGranted
 	end)
@@ -270,16 +431,290 @@ end
 
 MarketplaceService.ProcessReceipt = przetworz
 
-Players.PlayerRemoving:Connect(function(g)
-	polityka[g] = nil
-	ostatnio[g] = nil
+------------------------------------------------------------ korzyści karnetów STARTER PACK i VIP (D-306)
+local przesuniecieDnia = 0 -- tylko próby w Studio (ProbaD306 "dzien_plus")
+local function dzienUTC(): number
+	return os.time() // 86400 + przesuniecieDnia
+end
+
+local function sygnalKuzni(): BindableFunction?
+	local k = workspace:FindFirstChild("Kuznia")
+	if not k or k:GetAttribute("SerwerKuzniGotowy") ~= true then
+		return nil
+	end
+	local sy = k:FindFirstChild("Sygnaly")
+	local f = sy and sy:FindFirstChild("Sklep")
+	return if f and f:IsA("BindableFunction") then f else nil
+end
+
+local pelnyPlecak: { [Player]: boolean } = {} -- komunikat „zrób miejsce” najwyżej raz na sesję
+
+-- STARTER PACK: broń (kuźnia) i Diamenty — każda część z własną flagą w pakiecie; zwraca opis tego, co dano teraz
+local function korzysciStartera(gracz: Player): any
+	if ATR_STARTER == "" or gracz:GetAttribute(ATR_STARTER) ~= true then
+		return nil
+	end
+	local pakiet = czytajPakiet(gracz)
+	if not pakiet then
+		return nil
+	end
+	local bylo = if type(pakiet.s) == "table" then pakiet.s else {}
+	local s = table.clone(bylo)
+	local dano: { bron: string?, gemy: number? } = {}
+	-- broń: dopiero gdy gracz wybrał klasę (inaczej dostałby broń klasy domyślnej)
+	local klasa = gracz:GetAttribute("Class")
+	if s.b ~= true and type(klasa) == "string" and klasa ~= "" then
+		local f = sygnalKuzni()
+		if f then
+			local okK, w = pcall(function()
+				return (f :: BindableFunction):Invoke("starter", gracz)
+			end)
+			if okK and type(w) == "table" and w.ok == true then
+				s.b = true
+				if w.juz ~= true then
+					dano.bron = if type(w.przedmiot) == "table" and type(w.przedmiot.nazwa) == "string" then w.przedmiot.nazwa
+						else "Rare weapon"
+				end
+			elseif okK and type(w) == "table" and w.powod == "pelno" and not pelnyPlecak[gracz] then
+				pelnyPlecak[gracz] = true
+				zdarzenie:FireClient(gracz, "starter_pelno")
+			elseif not okK then
+				warn(P .. "kuźnia (starter): " .. tostring(w))
+			end
+		end
+	end
+	-- Diamenty: tylko gdy PolicyService pozwala ("nie" = bez Diamentów, "?" = następnym razem)
+	local dodacGemy = s.g ~= true and politykaDiamentow(gracz) == "tak"
+	if dodacGemy then
+		s.g = true
+	end
+	if s.b ~= bylo.b or dodacGemy then
+		local nowy = table.clone(pakiet)
+		nowy.s = s
+		if not zapiszPakiet(gracz, nowy) then
+			return nil -- broń (jeśli dana) ma uid STARTER: następna próba znajdzie ją i postawi flagę
+		end
+		if dodacGemy then
+			dodajGemy(gracz, STARTER.gemy)
+			dano.gemy = STARTER.gemy
+		end
+	end
+	if dano.bron or dano.gemy then
+		print(string.format("%sSTARTER PACK: broń %s, Diamenty %s", P, tostring(dano.bron), tostring(dano.gemy)))
+		return dano
+	end
+	return nil
+end
+
+-- VIP: Diamenty raz na dzień UTC (pole v)
+local function korzysciVip(gracz: Player): number?
+	if ATR_VIP == "" or gracz:GetAttribute(ATR_VIP) ~= true then
+		return nil
+	end
+	local pakiet = czytajPakiet(gracz)
+	if not pakiet then
+		return nil
+	end
+	local dzis = dzienUTC()
+	if pakiet.v == dzis or politykaDiamentow(gracz) ~= "tak" then
+		return nil
+	end
+	local nowy = table.clone(pakiet)
+	nowy.v = dzis
+	if not zapiszPakiet(gracz, nowy) then
+		return nil
+	end
+	dodajGemy(gracz, VIP.gemyDziennie)
+	print(string.format("%sVIP: +%d Diamentów (dzień %d)", P, VIP.gemyDziennie, dzis))
+	return VIP.gemyDziennie
+end
+
+local korzysciTrwaja: { [Player]: boolean } = {}
+local function korzysci(gracz: Player, czekajS: number): boolean
+	if korzysciTrwaja[gracz] or not profilPrzyjmie(gracz) then
+		return false
+	end
+	if gracz:GetAttribute(ATR_STARTER) ~= true and gracz:GetAttribute(ATR_VIP) ~= true then
+		return true
+	end
+	korzysciTrwaja[gracz] = true
+	local ok, blad = pcall(function()
+		if not zablokuj(gracz, czekajS) then
+			return
+		end
+		local okW, st, vip = pcall(function()
+			return korzysciStartera(gracz), korzysciVip(gracz)
+		end)
+		zajety[gracz] = nil
+		if not okW then
+			warn(P .. "korzyści karnetów: " .. tostring(st))
+			return
+		end
+		if st or vip then
+			zapiszTerazCicho(gracz)
+		end
+		if st then
+			zdarzenie:FireClient(gracz, "starter", st.bron, st.gemy)
+		end
+		if vip then
+			zdarzenie:FireClient(gracz, "vip_dzienne", vip)
+		end
+	end)
+	korzysciTrwaja[gracz] = nil
+	if not ok then
+		warn(P .. "korzyści: " .. tostring(blad))
+	end
+	return ok
+end
+
+------------------------------------------------------------ premia EXP, napis VIP, pętla
+local function premiaGracza(gracz: Player): number
+	local p = 0
+	if ATR_EXP2X ~= "" and gracz:GetAttribute(ATR_EXP2X) == true then
+		p += PREMIE.Exp2x
+	end
+	if ATR_VIP ~= "" and gracz:GetAttribute(ATR_VIP) == true then
+		p += PREMIE.Vip
+	end
+	if resztaBoostu(gracz) > 0 then
+		p += PREMIE.boost
+	end
+	return p
+end
+
+local function tagVip(gracz: Player)
+	if ATR_VIP == "" or gracz:GetAttribute(ATR_VIP) ~= true then
+		return
+	end
+	local ch = gracz.Character
+	local h = ch and ch:FindFirstChildOfClass("Humanoid")
+	if h then
+		local chce = TAG_VIP .. gracz.DisplayName
+		if h.DisplayName ~= chce then
+			h.DisplayName = chce
+		end
+	end
+end
+
+local pilne: { [Player]: boolean } = {} -- karnet przyszedł: korzyści przy najbliższym tiku, nie za 30 s
+local function tik(gracz: Player, licznik: number)
+	if not gracz.Parent then
+		return
+	end
+	-- boost skończony: atrybut znika, reszta 0 idzie do profilu
+	local d = gracz:GetAttribute(ATR_BOOST)
+	if type(d) == "number" and d <= workspace:GetServerTimeNow() then
+		gracz:SetAttribute(ATR_BOOST, nil)
+		task.spawn(zapiszBoost, gracz, 5)
+	end
+	local p = premiaGracza(gracz)
+	local chce = if p > 0 then p else nil
+	if gracz:GetAttribute(ATR_PREMII) ~= chce then
+		gracz:SetAttribute(ATR_PREMII, chce)
+	end
+	tagVip(gracz)
+	if not profilPrzyjmie(gracz) then
+		return
+	end
+	if not boostWczytany[gracz] and not zajety[gracz] then
+		zajety[gracz] = true
+		local ok, blad = pcall(function()
+			local pakiet = czytajPakiet(gracz)
+			if pakiet then
+				wczytajBoost(gracz, pakiet)
+			end
+		end)
+		zajety[gracz] = nil
+		if not ok then
+			warn(P .. "wczytanie boostu: " .. tostring(blad))
+		end
+	end
+	if pilne[gracz] or licznik % CO_ILE_KORZYSCI == 0 then
+		pilne[gracz] = nil
+		task.spawn(korzysci, gracz, 5)
+	end
+	if licznik % CO_ILE_KORZYSCI == 15 and resztaBoostu(gracz) > 0 then
+		task.spawn(zapiszBoost, gracz, 5)
+	end
+end
+
+local function nowyGracz(gracz: Player)
+	pilne[gracz] = true
+	for _, a in { ATR_STARTER, ATR_VIP, "Class", "StanGraczaWczytany" } do
+		if a ~= "" then
+			gracz:GetAttributeChangedSignal(a):Connect(function()
+				pilne[gracz] = true
+			end)
+		end
+	end
+	gracz.CharacterAdded:Connect(function()
+		task.defer(tagVip, gracz)
+	end)
+end
+Players.PlayerAdded:Connect(nowyGracz)
+for _, g in Players:GetPlayers() do
+	nowyGracz(g)
+end
+
+task.spawn(function()
+	local licznik = 0
+	while true do
+		task.wait(1)
+		licznik += 1
+		for _, g in Players:GetPlayers() do
+			local ok, blad = pcall(tik, g, licznik)
+			if not ok then
+				warn(P .. "tik: " .. tostring(blad))
+			end
+		end
+	end
 end)
 
--- haczyk próby (tylko Studio): paragon tą samą ścieżką co ProcessReceipt
+Players.PlayerRemoving:Connect(function(g)
+	-- reszta boostu do profilu (kolejność słuchaczy wyjścia nie jest pewna: gdy stan gracza zapisał profil wcześniej,
+	-- zostaje reszta z zapisu sprzed najwyżej 30 s — gracz zyskuje te sekundy, nie traci)
+	if boostWczytany[g] then
+		pcall(zapiszBoost, g, 2)
+	end
+	polityka[g] = nil
+	ostatnio[g] = nil
+	boostWczytany[g] = nil
+	pilne[g] = nil
+	pelnyPlecak[g] = nil
+	korzysciTrwaja[g] = nil
+end)
+
+-- haczyki próby (tylko Studio): paragon tą samą ścieżką co ProcessReceipt; D-306 — korzyści karnetów i boost
 if STUDIO then
 	local folder = obiekt(ServerStorage, "Folder", "SklepRobux")
 	local f: BindableFunction = obiekt(folder, "BindableFunction", "ProbaParagonu")
 	f.OnInvoke = function(info: any)
 		return przetworz(info).Name
+	end
+	local f2: BindableFunction = obiekt(folder, "BindableFunction", "ProbaD306")
+	f2.OnInvoke = function(polecenie: any, gracz: any, a: any)
+		if polecenie == "dzien_plus" then
+			przesuniecieDnia += if type(gracz) == "number" then math.floor(gracz) else 1
+			return { ok = true, dzien = dzienUTC() }
+		end
+		if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or gracz.Parent ~= Players then
+			return { ok = false, powod = "zly_gracz" }
+		end
+		if polecenie == "stan" then
+			local h = gracz.Character and gracz.Character:FindFirstChildOfClass("Humanoid")
+			return { ok = true, pakiet = czytajPakiet(gracz), premia = gracz:GetAttribute(ATR_PREMII),
+				resztaBoostu = resztaBoostu(gracz), boostWczytany = boostWczytany[gracz] == true,
+				bezDiamentow = gracz:GetAttribute(ATR_BEZ_DIAMENTOW), gemy = gracz:GetAttribute("Gems"),
+				nazwa = if h then h.DisplayName else nil, profil = stanProfilu(gracz), dzien = dzienUTC() }
+		elseif polecenie == "korzysci" then
+			return { ok = korzysci(gracz, 10) }
+		elseif polecenie == "zapisz_boost" then
+			return { ok = zapiszBoost(gracz, 10) }
+		elseif polecenie == "polityka" then
+			polityka[gracz] = if a == nil then nil else a == true
+			gracz:SetAttribute(ATR_BEZ_DIAMENTOW, if a == nil then nil else a ~= true)
+			return { ok = true }
+		end
+		return { ok = false, powod = "nieznane_polecenie" }
 	end
 end

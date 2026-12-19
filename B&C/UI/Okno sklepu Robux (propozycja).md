@@ -53,6 +53,14 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
 - [ ] Prawdziwy dźwięk szeptu „Pssst” (dziś zastępcze magiczne „dzyń”)
 - [x] 2026-12-18 wieczór (agent Karola, Karol: „Zaprojektuj i optymalizuj sklep roblox, tak aby faktycznie już można było w nim kupić fizycznie”): **prawdziwe produkty i zakupy na serwerze.** W oknie tylko to, co po zakupie działa: AUTO PASS i SKIP PASS (Game Passy), Diamenty 150 / 700 / 3 000 (Developer Products); atrapy usunięte. Numery i ceny robocze: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „W grze od 18.12”. Guzik pokazuje cenę z Roblox (cena w kraju gracza), kupiony karnet ma „OWNED”, po zakupie handlarz dziękuje („THANK YOU! +700 DIAMONDS”). Klient podaje serwerowi tylko id pozycji; okno zakupu otwiera serwer (`src/server/SklepRobux.server.luau`). Paczki Diamentów: jeden `ProcessReceipt` w całej grze, numer zakupu trafia do profilu gracza razem z Diamentami i profil zapisuje się od razu (`StanGracza/Sygnaly/ZapiszTeraz`), dopiero potem Roblox dostaje „przyznane” — ten sam zakup drugi raz nic nie daje, a przy kłopocie z zapisem Roblox ponawia. Karnety: sprawdzenie przy wejściu (z ponowieniami) i po zakupie (`src/server/Przepustki.server.luau`). Gracze z krajów z ograniczeniem płatnych losowań nie kupią Diamentów (węzeł LUCKY FIND w drzewku), karnety tak.
 - [ ] Ikony karnetów i paczek w oknie zakupu Roblox (dziś domyślne) — wgrać w Creator Hub z `assets/processed` (`HexAutoFight`, `HexSkipFight`, `ShopIconGemsS/M/L`)
+- [x] 2026-12-19 14:00 (agent Karola, D-306): **cztery nowe produkty w oknie.**
+  - Sekcja BUNDLES: STARTER PACK (naklejka „ONE TIME”) i 2X EXP 30 MIN.
+  - W GAME PASSES doszły VIP i 2X EXP.
+  - Okno pokazuje tylko produkty, które Roblox ma w sprzedaży. Produkt zdjęty ze sprzedaży znika z okna, a pusta sekcja się chowa.
+  - Graczowi bez prawa do Diamentów karty pokazują opis bez Diamentów.
+  - Nad paskiem EXP w HUD jest plakietka „2X EXP mm:ss” z odliczaniem boostu.
+  - Na telefonie opisy i naklejki mają ok. 12,6 px (było ok. 11), karty są wyższe: pomiar `ui_okna_telefon.py`, próg 12 px, wynik OK.
+  - Produkty, ceny i działanie: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „W grze od 19.12 (D-306)”.
 
 ## Powiązane
 - [[Okno drzewka umiejętności]] · [[HUD]] · [[Retencja i monetyzacja — co wolno i co działa]] · [[Rejestr decyzji]] · [[Pipeline assetów]] · [[00 Start]]

@@ -12,6 +12,9 @@
 	  przyznaje tylko serwer; handlarz odpowiada napisem (dziękuje po zakupie: SklepRobuxZdarzenie „przyznano”).
 	  Cena na guziku z Roblox (GetProductInfoAsync — ceny regionalne), zapas: `cena` z danych. Kupiony karnet: „OWNED”.
 	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Shop”.
+	- Karol 19.12 (zadanie: D-306): sekcja BUNDLES (STARTER PACK, 2X EXP 30 MIN), karnety VIP i 2X EXP; pozycje zdjęte
+	  ze sprzedaży w Roblox nie pokazują się; opisy bez Diamentów, gdy serwer ustawi DiamentyZakazane; nad paskiem EXP
+	  w HUD plakietka „2X EXP mm:ss” trwającego boostu i krótkie komunikaty (STARTER PACK, VIP, boost).
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -113,9 +116,114 @@ local function kup(pozycja: any)
 	end)
 end
 
+------------------------------------------------------------ HUD: plakietka boostu 2X EXP i krótkie komunikaty (D-306)
+-- Karol 19.12 (zadanie: D-306 — 2X EXP 30 MIN): nad paskiem doświadczenia (HUD/XPPanel — skaluje się razem z nim,
+-- na telefonie też) plakietka „2X EXP mm:ss”, póki trwa boost (atrybut gracza BoostXPDo = koniec w czasie serwera,
+-- workspace:GetServerTimeNow()); nad nią przez kilka sekund komunikat (STARTER PACK, VIP, boost). Napisy ≥ 12 px
+-- (UITextSizeConstraint.MinTextSize). Czas liczy serwer — plakietka tylko go pokazuje.
+local ATR_BOOST: string = Dane.BOOST_ATRYBUT or "BoostXPDo"
+local MIN_PX_HUD = 12
+local plakietka: Frame? = nil
+local plakietkaTekst: TextLabel? = nil
+local komunikatHud: TextLabel? = nil
+
+local function napisHud(rodzic: Instance, nazwa: string, wlasciwosci: { [string]: any }): TextLabel
+	local t = Instance.new("TextLabel")
+	t.Name = nazwa
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.LuckiestGuy
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextScaled = true
+	for k, v in wlasciwosci do
+		(t :: any)[k] = v
+	end
+	new("UITextSizeConstraint", { MinTextSize = MIN_PX_HUD, MaxTextSize = 40 }, t)
+	new("UIStroke", { Color = Rama.GRANAT, Thickness = 2 }, t)
+	t.Parent = rodzic
+	return t
+end
+
+local function zbudujHud(): boolean
+	if plakietka and plakietka.Parent and komunikatHud and komunikatHud.Parent then
+		return true
+	end
+	local hud = player:WaitForChild("PlayerGui"):FindFirstChild("HUD")
+	local xp = hud and hud:FindFirstChild("XPPanel")
+	if not xp or not xp:IsA("GuiObject") then
+		return false
+	end
+	local f = new("Frame", { Name = "BoostXP", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(0.98, 0, 0, -4),
+		Size = UDim2.fromScale(0.36, 0.8), BackgroundColor3 = Color3.fromHex("8A3FD1"), BorderSizePixel = 0, Visible = false,
+		ZIndex = 8 }, xp)
+	new("UISizeConstraint", { MinSize = Vector2.new(96, 24) }, f)
+	new("UICorner", { CornerRadius = UDim.new(0.35, 0) }, f)
+	new("UIStroke", { Color = Rama.GRANAT, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
+	new("UIGradient", { Color = ColorSequence.new(Color3.fromHex("B66BFF"), Color3.fromHex("7A2FC4")), Rotation = 90 }, f)
+	new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = Icons.ShopIconExp30 or "", ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -6, 0.5, 0), Size = UDim2.fromScale(1.3, 1.3), SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = 9 }, f)
+	plakietkaTekst = napisHud(f, "Czas", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0),
+		Size = UDim2.new(0.68, 0, 0.78, 0), TextXAlignment = Enum.TextXAlignment.Right, Text = "2X EXP", ZIndex = 9 })
+	komunikatHud = napisHud(xp, "KomunikatSklepu", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.85, -10),
+		Size = UDim2.new(1.1, 0, 0.9, 0), TextColor3 = ZOLTY, Visible = false, ZIndex = 8, Text = "" })
+	plakietka = f
+	return true
+end
+
+local function odswiezPlakietke()
+	if not zbudujHud() or not plakietka or not plakietkaTekst then
+		return
+	end
+	local d = player:GetAttribute(ATR_BOOST)
+	local reszta = if type(d) == "number" then d - workspace:GetServerTimeNow() else 0
+	if reszta <= 0 then
+		plakietka.Visible = false
+		return
+	end
+	local s = math.ceil(reszta)
+	local h, m, sek = s // 3600, (s % 3600) // 60, s % 60
+	plakietkaTekst.Text = "2X EXP " .. (if h > 0 then string.format("%d:%02d:%02d", h, m, sek) else string.format("%d:%02d", m, sek))
+	plakietka.Visible = true
+end
+task.spawn(function()
+	while true do
+		local ok, blad = pcall(odswiezPlakietke)
+		if not ok then
+			warn("[SklepRobuxClient] plakietka boostu: " .. tostring(blad))
+			task.wait(5)
+		end
+		task.wait(0.5)
+	end
+end)
+
+local komunikatId = 0
+local function komunikat(s: string)
+	if r.otwarte() then
+		powiedz(s)
+	end
+	if not zbudujHud() or not komunikatHud then
+		return
+	end
+	komunikatId += 1
+	local moj = komunikatId
+	local k = komunikatHud :: TextLabel
+	k.Text = s
+	k.Visible = true
+	task.delay(5, function()
+		if moj == komunikatId then
+			k.Visible = false
+		end
+	end)
+end
+
 -- cena z Roblox (ceny regionalne) i stan kupionego karnetu na guzikach kart
 local MS = game:GetService("MarketplaceService")
 local cenyRoblox: { [string]: number } = {}
+-- Karol 19.12 (zadanie: D-306): produkt zdjęty ze sprzedaży w Roblox (IsForSale = false) nie pokazuje się w oknie —
+-- nowe produkty czekają poza sprzedażą, aż kod trafi do wydanej gry. Próby w Studio: atrybut ScreenGui
+-- PokazWszystko = true pokazuje i takie.
+local niedostepne: { [string]: boolean } = {}
+local przebudujKarty: () -> () = function() end
 local guzikiCen: { [string]: { cena: TextLabel, robux: ImageLabel, p: any } } = {}
 local function odswiezGuzik(id: string)
 	local g = guzikiCen[id]
@@ -142,6 +250,11 @@ task.spawn(function()
 					cenyRoblox[p.id] = info.PriceInRobux
 					odswiezGuzik(p.id)
 				end
+				local zdjety = ok and type(info) == "table" and info.IsForSale == false
+				if zdjety ~= (niedostepne[p.id] == true) then
+					niedostepne[p.id] = if zdjety then true else nil
+					przebudujKarty()
+				end
 			end
 		end
 	end
@@ -162,8 +275,32 @@ task.spawn(function()
 			if rodzaj ~= "przyznano" then
 				return
 			end
+			-- Karol 19.12 (zadanie: D-306): podziękowania za boost 2X EXP, STARTER PACK i dzienne Diamenty VIP
+			if rodzaj == "starter" then
+				local czesci = {}
+				if type(id) == "string" then
+					table.insert(czesci, string.upper(id))
+				end
+				if type(ile) == "number" then
+					table.insert(czesci, "+" .. Liczby.skrot(ile) .. " DIAMONDS")
+				end
+				if #czesci > 0 then
+					komunikat("STARTER PACK: " .. table.concat(czesci, " & "))
+				end
+				return
+			elseif rodzaj == "starter_pelno" then
+				komunikat("STARTER PACK: FREE A SLOT IN YOUR BAG FOR YOUR RARE WEAPON")
+				return
+			elseif rodzaj == "vip_dzienne" then
+				if type(id) == "number" then
+					komunikat("VIP: +" .. Liczby.skrot(id) .. " DIAMONDS TODAY")
+				end
+				return
+			end
 			local p = Dane.pozycja(id)
-			if p and p.rodzaj == "produkt" and type(ile) == "number" then
+			if p and type(p.boostS) == "number" then
+				komunikat("THANK YOU! +" .. tostring(math.floor((tonumber(ile) or p.boostS) / 60)) .. " MIN OF 2X EXP")
+			elseif p and p.rodzaj == "produkt" and type(ile) == "number" then
 				powiedz("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS")
 			elseif p then
 				powiedz("THANK YOU! " .. p.nazwa .. " IS YOURS")
@@ -191,8 +328,10 @@ local kartyDiamentow: { GuiObject } = {}
 -- Karol 18.12 (zadanie: sklep Robux na telefonie): guzik ceny 104 px wysokości (≥ 32 px ekranu, wcześniej 74 → 24 px),
 -- karta wyższa (opis w trzech liniach nad guzikiem), napisy stałym rozmiarem ≥ 36 px projektu (≥ 11 px ekranu) zamiast
 -- TextScaled, który pod skalą okna ścinał je poniżej 11 px; pigułki sekcji, naklejki i nagłówek tak samo
-local TEL = { kartaH = 320, kolumn = 2, odst = 20, ikona = 212, nazwa = 48, nazwaH = 56, opis = 36, opisY = 74, opisH = 128,
-	guzikW = 240, guzikH = 104, naklejkaW = 250, naklejkaPx = 36, sekcjaH = 64, sekcjaPx = 40, sekcjaMnoz = 1.5 }
+-- Karol 19.12 (zadanie: D-306 — okno na telefonie, pomiar --min-napis 12): opis i naklejka 40 px projektu (≈ 12,6 px
+-- na A06, było 36 ≈ 11 px), opis do czterech linii (opisH 168), karta wyższa (360), żeby opis nie wchodził pod guzik
+local TEL = { kartaH = 360, kolumn = 2, odst = 20, ikona = 212, nazwa = 48, nazwaH = 56, opis = 40, opisY = 74, opisH = 168,
+	guzikW = 240, guzikH = 104, naklejkaW = 250, naklejkaPx = 40, sekcjaH = 64, sekcjaPx = 40, sekcjaMnoz = 1.5 }
 local PX_MIN = OknoTelefon.PX_MIN
 local TelNaglowek = OknoTelefon.nowy() -- nagłówek okna na telefonie (przywracany na komputerze)
 
@@ -224,7 +363,10 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, if tel then 14 else 12),
 		Size = UDim2.new(1, -tx - 12, 0, if tel then TEL.nazwaH elseif waska then 36 else 44),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if tel then TEL.nazwa elseif waska then 34 else 42, 3)
-	local opis = tresc(k, p.opis, { Name = "Desc", Position = UDim2.fromOffset(tx, if tel then TEL.opisY elseif waska then 50 else 60),
+	-- Karol 19.12 (zadanie: D-306): bez Diamentów w regionie gracza (atrybut DiamentyZakazane od serwera) — opis bez nich
+	local tekstOpisu = if player:GetAttribute("DiamentyZakazane") == true and type(p.opisBezDiamentow) == "string"
+		then p.opisBezDiamentow else p.opis
+	local opis = tresc(k, tekstOpisu, { Name = "Desc", Position = UDim2.fromOffset(tx, if tel then TEL.opisY elseif waska then 50 else 60),
 		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then 54 else math.max(40, kh - 60 - 60 - 24)),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if tel then TEL.opis elseif waska then 21 else 25)
@@ -282,9 +424,9 @@ local ukladTelefonu: boolean? = nil
 local lista: ScrollingFrame? = nil
 local yDiamentow = 0 -- telefon: gdzie na liście zaczyna się sekcja DIAMONDS („+” przewija do niej)
 
-local function zbudujKarty()
+local function zbudujKarty(wymus: boolean?)
 	local tel = CandyOkno.telefon() -- skala okna < 0,45: iPhone 14 0,36, Galaxy A06 0,31; iPad 0,53+ bez zmian
-	if tel == ukladTelefonu then
+	if tel == ukladTelefonu and not wymus then
 		return
 	end
 	ukladTelefonu = tel
@@ -300,9 +442,23 @@ local function zbudujKarty()
 		return P(x, y)
 	end
 	local y = W[2] + 10
+	-- Karol 19.12 (zadanie: D-306): tylko pozycje w sprzedaży w Roblox (próby w Studio: PokazWszystko), bez pustych sekcji
+	local wszystko = gui:GetAttribute("PokazWszystko") == true
+	local sekcje = {}
+	for _, s in ipairs(Dane.Sekcje) do
+		local pozycje = {}
+		for _, p in ipairs(s.pozycje) do
+			if wszystko or not niedostepne[p.id] then
+				table.insert(pozycje, p)
+			end
+		end
+		if #pozycje > 0 then
+			table.insert(sekcje, { id = s.id, tytul = s.tytul, kolor = s.kolor, pozycje = pozycje })
+		end
+	end
 	-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): na komputerze karty wypełniają okno (dziś 2 sekcje po
 	-- jednym rzędzie), cała oferta wyśrodkowana w pionie
-	local nSek = #Dane.Sekcje
+	local nSek = #sekcje
 	local khKomputer = math.clamp(math.floor((W[4] - W[2] - 20 - nSek * 58 + 12) / math.max(nSek, 1)), KARTA_H, 250)
 	if not tel then
 		local razem = nSek * (46 + khKomputer + 12) - 12
@@ -321,7 +477,7 @@ local function zbudujKarty()
 		end
 		y = 18
 	end
-	for _, sekcja in ipairs(Dane.Sekcje) do
+	for _, sekcja in ipairs(sekcje) do
 		local sw = (SZER_ETYKIETY[sekcja.id] or 200) * (if tel then TEL.sekcjaMnoz else 1)
 		local sh = if tel then TEL.sekcjaH else 40
 		local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
@@ -382,6 +538,17 @@ local function zbudujKarty()
 	end
 end
 zbudujKarty()
+-- Karol 19.12 (zadanie: D-306): zmiana oferty (produkt zdjęty / wrócił do sprzedaży) albo regionu (opisy bez Diamentów)
+-- — otwarte okno przebudowuje się od razu, zamknięte przy następnym otwarciu
+przebudujKarty = function()
+	if r.otwarte() then
+		zbudujKarty(true)
+	else
+		ukladTelefonu = nil
+	end
+end
+player:GetAttributeChangedSignal("DiamentyZakazane"):Connect(przebudujKarty)
+gui:GetAttributeChangedSignal("PokazWszystko"):Connect(przebudujKarty)
 
 plus.Activated:Connect(function()
 	for _, k in ipairs(kartyDiamentow) do
