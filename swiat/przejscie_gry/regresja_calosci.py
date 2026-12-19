@@ -57,6 +57,9 @@ PROBY = [
     # 6.12.2026: pakiety od 1.12 (panel admina, niebo, brama z kłódką, jajka biomów, kuźnia Pawła); kuźnia pisze wynik
     # do śledzonego swiat/kuznia/testy/wynik_play.json — po regresji nie commitować go razem z naszymi plikami
     ("panel admina", ["swiat/panel_admina/testy/proba_play.py", "{w}/panel_admina"], 1200),
+    # 19.12.2026: próba panelu admina kończy Play wyrzuceniem gracza — Studio zostawia okienko „Rozłączono”, które blokuje
+    # wysuwanie okna na wierzch i publikację Alt+P; zamykamy je od razu
+    ("zamknij rozlaczono", ["tools/studio_okno.py", "--zamknij-rozlaczono"], 60),
     ("niebo", ["swiat/niebo/testy/proba_play.py", "{w}/niebo"], 900),
     ("brama klodka", ["swiat/brama_klodka/testy/proba_play.py", "{w}/brama_klodka", "--bez-zrzutow"], 1500),
     ("jajka", ["swiat/jajka_biomow/testy/proba_play.py", "{w}/jajka", "--bez-zrzutow"], 1500),

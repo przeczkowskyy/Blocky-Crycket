@@ -5,11 +5,16 @@
     python -B tools/studio_okno.py            # pokaż stan okien Studio
     python -B tools/studio_okno.py --przywroc # przywróć zminimalizowane okna (bez zabierania klawiatury)
     python -B tools/studio_okno.py --na-wierzch  # wysuń Studio na wierzch z fokusem (do pomiaru czasu klatki)
+    python -B tools/studio_okno.py --zamknij-rozlaczono  # zamknij okienka „Rozłączono” (klik w „Zamknij”)
 
 Po co: zminimalizowane okno Studio nie rysuje świata 3D, więc zrzuty ekranu (screen_capture) wychodzą czarne —
 widać na nich tylko interfejs. Przed serią zrzutów albo nagraniem filmu uruchom to z --przywroc.
 Okno Studio w tle albo zasłonięte innym oknem rysuje tylko ok. 15 klatek na sekundę — pomiar czasu klatki ma sens
 dopiero po --na-wierzch (zabiera fokus, więc tylko gdy przy komputerze nikt nie pracuje).
+Okienko „Rozłączono” (19.12.2026): próba „panel admina” kończy Play wyrzuceniem gracza, a Studio zostawia małe modalne
+okno (tytuł „RobloxStudio”, ok. 366×226, właściciel: główne okno). Dopóki wisi, główne okno nie wyjdzie na wierzch, więc
+pomiary klatek i publikacja Alt+P stoją. WM_CLOSE i Enter go nie zamykają — pomaga klik w „Zamknij” (prawy dolny róg);
+--zamknij-rozlaczono klika tylko w okienka o tym tytule i rozmiarze, innych okien Studio nie rusza.
 Kod wyjścia: 0 — wszystkie okna są widoczne (albo zostały przywrócone); 1 — nie ma okna Studio; 2 — inny system;
 3 — nie udało się wysunąć okna na wierzch.
 """
@@ -68,6 +73,53 @@ def na_wierzch(h):
     return u.GetForegroundWindow() == h
 
 
+def okienka_rozlaczono(h_glowne):
+    """Widoczne okna podrzędne głównego okna Studio o tytule „RobloxStudio” i rozmiarze okienka „Rozłączono”."""
+    u = ctypes.windll.user32
+    wynik = []
+    typ = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+    class RECT(ctypes.Structure):
+        _fields_ = [("l", ctypes.c_long), ("t", ctypes.c_long), ("r", ctypes.c_long), ("b", ctypes.c_long)]
+
+    def jedno(h, _):
+        if not u.IsWindowVisible(h) or u.GetWindow(h, 4) != h_glowne:  # 4 = GW_OWNER
+            return True
+        b = ctypes.create_unicode_buffer(64)
+        u.GetWindowTextW(h, b, 64)
+        r = RECT()
+        u.GetWindowRect(h, ctypes.byref(r))
+        if b.value == "RobloxStudio" and 300 <= r.r - r.l <= 460 and 180 <= r.b - r.t <= 300:
+            wynik.append((h, r.r, r.b))
+        return True
+
+    u.EnumWindows(typ(jedno), 0)
+    return wynik
+
+
+def zamknij_rozlaczono(h_glowne):
+    """Klika „Zamknij” (prawy dolny róg) w każdym okienku „Rozłączono”. → liczba zamkniętych."""
+    import time
+    u = ctypes.windll.user32
+    zamkniete = 0
+    for _ in range(6):
+        okienka = okienka_rozlaczono(h_glowne)
+        if not okienka:
+            break
+        h, prawo, dol = okienka[0]
+        u.SwitchToThisWindow(ctypes.c_void_p(h), True)
+        time.sleep(0.4)
+        u.SetCursorPos(prawo - 54, dol - 33)
+        time.sleep(0.2)
+        u.mouse_event(2, 0, 0, 0, 0)   # lewy w dół
+        time.sleep(0.05)
+        u.mouse_event(4, 0, 0, 0, 0)   # lewy w górę
+        time.sleep(1.0)
+        if not u.IsWindowVisible(ctypes.c_void_p(h)):
+            zamkniete += 1
+    return zamkniete
+
+
 def czy_na_wierzchu(h):
     return ctypes.windll.user32.GetForegroundWindow() == h
 
@@ -80,6 +132,8 @@ def main():
     ap.add_argument("--na-wierzch", action="store_true",
                     help="wysuń okno Studio na wierzch z fokusem (do pomiaru czasu klatki: Studio w tle albo "
                          "zasłonięte innym oknem rysuje tylko ok. 15 klatek na sekundę)")
+    ap.add_argument("--zamknij-rozlaczono", action="store_true",
+                    help="zamknij okienka „Rozłączono” po próbie panelu admina (klik w „Zamknij”; blokują Alt+P)")
     a = ap.parse_args()
     if sys.platform != "win32":
         print("To narzędzie działa tylko w Windows.")
@@ -89,9 +143,18 @@ def main():
         print("Nie ma okna Roblox Studio.")
         sys.exit(1)
     for h, tytul, zmin in okna:
+        if a.zamknij_rozlaczono:
+            n = zamknij_rozlaczono(h)
+            zostalo = len(okienka_rozlaczono(h))
+            print("okienka „Rozłączono”: zamknięte %d, zostało %d" % (n, zostalo))
+            if zostalo:
+                sys.exit(3)
+            continue
         if a.na_wierzch:
             ok = na_wierzch(h) and czy_na_wierzchu(h)
             print("%s: %s" % ("na wierzchu" if ok else "NIE UDAŁO SIĘ wysunąć", tytul))
+            if not ok and okienka_rozlaczono(h):
+                print("  na wierzchu wisi okienko „Rozłączono” — zamknij je: python -B tools/studio_okno.py --zamknij-rozlaczono")
             if not ok:
                 sys.exit(3)
             break
