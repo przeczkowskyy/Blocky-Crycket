@@ -1,0 +1,14 @@
+{
+ "id": "r-20261219-095519-d768",
+ "tytul": "Kaptury Pustyni: pilot v2 — runda 3 z zaokrąglonym tyłem?",
+ "opis_md": "**Pilot kapturów Pustyni (próbka v2 z 18.12, jeszcze nie w grze).** Plansza nie trafiła wcześniej do panelu, stąd „nie widzę hełmów”.\n\n- Lewa para: modele dziś w grze. Prawa para: próbka v2. Kaptur Cierniogona i turban Straży Karawany, widok z tyłu i z boku.\n- v2 ma fałdy materiału, owinięty zawój i kołnierz na karku, ale **z tyłu dalej wygląda jak walec**.\n- **Zdanie agenta:** zrobić rundę 3 z zaokrąglonym tyłem (węższy przy karku, miękki łuk zamiast prostej ściany) na tych dwóch sztukach, a dopiero potem przerobić resztę (Skarabeusz, kaptur Biegacza Wydm, czapka Puszczacza Latawców, turban Zaklinacza Węży).\n- Błąd z butami: potrzebuję opisu (która zbroja, rasa, co widać), żeby go odtworzyć.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-19T09:55:19+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Robić rundę 3 (zaokrąglony tył) na dwóch sztukach, czy v2 wystarczy i przerabiać pozostałe cztery?",
+ "gra": "bc"
+}
