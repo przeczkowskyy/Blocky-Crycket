@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T16:23:26+01:00",
+ "aktualizacja": "2026-12-19T16:41:01+01:00",
  "prace": [
   {
    "id": "kolczan-bark-b",
    "tytul": "Kołczan: lotki nad barkiem (wariant B)",
    "stan": "w_toku",
+   "etap": "Blender: 4 łuki z nowym kołczanem",
    "start": "2026-12-19T16:23:26+01:00",
-   "koniec_szacowany": "2026-12-19T17:23:26+01:00",
-   "aktualizacja": "2026-12-19T16:23:26+01:00",
+   "koniec_szacowany": "2026-12-19T17:21:01+01:00",
+   "aktualizacja": "2026-12-19T16:41:01+01:00",
    "obszary": [
     "swiat/postacie/bronie_gladkie_stare_zestawy.py",
     "swiat/postacie/wynik/bronie_gladkie/zwiadowca_*",
