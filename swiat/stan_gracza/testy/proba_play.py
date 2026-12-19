@@ -532,6 +532,16 @@ def main():
                 walki = {}
                 zrodla0 = (stan_hak("stan") or {}).get("zrodlaModyfikatorow") or []
                 luau(KOD["sledz_baner"], "Client")
+                # 19.12.2026 (diagnoza S04): kiedy HUD się włącza/wyłącza i kiedy Złoto rośnie — łup Wojownika (pierwsza
+                # walka zaraz po wyborze klasy) trafiał do atrybutów przed końcem walki
+                luau('local lp = game:GetService("Players").LocalPlayer local h = lp.PlayerGui:FindFirstChild("HUD") '
+                     'local t0 = os.clock() local w = {} local function dopisz(s) table.insert(w, string.format("%.1f:%s", os.clock() - t0, s)) '
+                     'lp:SetAttribute("ProbaDziennikHud", table.concat(w, " ")) end '
+                     'if h then h:GetPropertyChangedSignal("Enabled"):Connect(function() dopisz("hud=" .. tostring(h.Enabled)) end) end '
+                     'lp:GetAttributeChangedSignal("Gold"):Connect(function() dopisz("gold=" .. tostring(lp:GetAttribute("Gold"))) end) '
+                     'local sc = lp.PlayerGui:WaitForChild("TestWalki2Cutscenka", 2) '
+                     'if sc then sc:GetPropertyChangedSignal("Enabled"):Connect(function() dopisz("walka=" .. tostring(sc.Enabled)) end) end '
+                     'dopisz("start") return "ok"', "Client")
                 for nr, id_klasy in enumerate(("Warrior", "Scout", "Mage")):
                     if nr > 0:
                         luau(KOD["zmien_klase"] % id_klasy, "Client")
@@ -557,6 +567,7 @@ def main():
                     w["klasa_przed"] = a0.get("Class")
                     walki[id_klasy] = w
                 zapisz("S03_S04", walki)
+                zapisz("S04_dziennik_hud", luau('return tostring(game:GetService("Players").LocalPlayer:GetAttribute("ProbaDziennikHud"))', "Client"))
                 zrodla1 = (stan_hak("stan") or {}).get("zrodlaModyfikatorow") or []
                 pierwsza = str(((walki.get("Warrior") or {}).get("po") or {}).get("walka", {}).get("SerwerOstatniaWalka") or "")
                 zr = D["poczatek"]["zrodlo"]

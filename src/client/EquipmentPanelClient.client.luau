@@ -359,6 +359,12 @@ do
 			if moje ~= czekaNa then
 				return
 			end
+			-- Karol 19.12 (zadanie: regresja, próba S04): podgląd tylko przy otwartym oknie. Zapytanie idzie przez
+			-- StanGracza/Sygnaly/Bohater, które wypłaca łup poprzedniej walki — wołane w tle (zmiana atrybutu, synchronizacja
+			-- kuźni) wypłacało łup jeszcze w trakcie walki. Po otwarciu okna pobierz(0) i tak przychodzi.
+			if not gui.Enabled then
+				return
+			end
 			local rf = RS:FindFirstChild("PodgladBohatera")
 			if not (rf and rf:IsA("RemoteFunction")) then
 				return
