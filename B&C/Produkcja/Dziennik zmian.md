@@ -6,6 +6,25 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 12:30 · Claude Code u Karola (uwagi z gry na telefonie)
+- Karol zagrał na telefonie i podał 9 uwag („Reszta na razie git”). Zrobione w kodzie, wdrożone do Studio i zmierzone na Galaxy A06 (`tools/studio/ui_okna_telefon.py`); do graczy trafi z najbliższą publikacją:
+  - **Drzewko:**
+    - przybliżanie dwoma palcami już nie miga (drugi palec kończy przesuwanie mapy);
+    - stuknięcie heksa pokazuje dużą kartę z opisem (ok. 14 px), stuknięcie w puste miejsce ją chowa.
+  - **Szuflada questów:**
+    - otwarta dochodzi do prawej krawędzi ekranu;
+    - zakładka 33 × 36 px stoi przy krawędzi bezpiecznego obszaru, bo w poziomie na jej wysokości wypada wycięcie aparatu.
+  - **Przyciski Robloxa (logo, menu, mikrofon):**
+    - okna z zakładkami w lewym górnym rogu odsuwają się w prawo, poza te przyciski;
+    - okno czatu na telefonie otwiera się na środku u góry, a nie na panelu gracza.
+  - **Grafiki:** 102 grafiki walki, poradnika, bram i potworów wczytują się z góry na ekranie ładowania, więc w grze nie są już przez kilka sekund rozpikselowane.
+- W toku:
+  - białe prześwity w ikonach broni — agent w tle;
+  - nowe produkty za Robuxy — propozycja z cenami, agent w tle;
+  - za dużo tekstu w poradniku — zrzut od Karola nie doszedł, trwa próba poradnika na telefonie krok po kroku.
+- Pliki: `src/client/SkillTreeClient.client.luau` i `src/client/QuestyClient.client.luau` (pliki Pawła, zmiany oznaczone „Karol 19.12”), `src/client/HUDClient.client.luau`, `src/client/PreloadUI.client.luau`, `src/shared/CandyOkno.luau`, nowe `src/shared/GrafikiDoWczytania.luau` i `tools/grafiki_do_wczytania.py`, `tools/studio/ui_okna_telefon.py` (zrzut karty heksa). Commit 184da3b8.
+- Notatki: [[HUD]], [[Okno drzewka umiejętności]], [[Zadania]].
+
 ## 2026-12-19 12:25 · Claude Code u Karola (białe prześwity w ikonach przedmiotów)
 - Uwaga Karola z gry na telefonie: „Niektóre bronie UI nie są dobrze wycięte — mają przesmyki białego”.
 - **Przyczyna:** tło arkuszy usuwano wypełnieniem od krawędzi obrazu. Biel zamknięta w konturze zostawała nieprzezroczysta: między cięciwą a łukiem, w kabłąku szabli, w uchwycie łopaty i procy, w oczku tasaka, między butami, we wnętrzu pasów i w oczkach łańcucha.
