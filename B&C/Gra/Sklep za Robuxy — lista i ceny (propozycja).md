@@ -21,6 +21,7 @@ gra: bc
 - **19.12: nowe produkty do wyboru** (Karol: „Dodajmy wiele więcej pasywek i passów…”) — sekcja „Nowe produkty (19.12, propozycja)” niżej, wybór w pytaniu 255.
 - **19.12 po południu: D-306** (Karol: czasowe boosty tak, większy plecak nie, mniej produktów) — do wdrożenia: STARTER PACK 99, VIP 249, 2X EXP 499, 2X EXP na 30 min (cena według kryterium z D-305). Bez BIG BAG i ULTIMATE. 2× Rybek na czas nie sprzedajemy (D-307, Karol 19.12: wariant (a) pytania 256).
 - **19.12 14:00: D-306 wdrożone w Studio i w kodzie** — sekcja „W grze od 19.12 (D-306)” niżej. 2X EXP na 30 min kosztuje 79 R$. Cztery nowe produkty są w Roblox **zdjęte ze sprzedaży**, dopóki kod nie trafi do wydanej gry. Włącza je ten, kto publikuje.
+  **Aktualizacja 19.12 14:00:** gra z tym kodem opublikowana (wersja 1810), a sprzedaż czterech produktów włączona przez Open Cloud — sprawdzone GET-em (`isForSale` true).
 
 ## W grze od 18.12 (agent Karola, robocze)
 > [!success] Ceny przyjęte 19.12 (D-305)
