@@ -1316,8 +1316,12 @@ local function wykluj(sc: any, j: any, nr: number)
 		elseif type(w.kopie) == "number" and w.kopie > 1 then
 			table.insert(napisy, haslo(sc, "COPY ×" .. tostring(w.kopie), 0.2, 0.4, 0.085, Color3.fromRGB(120, 200, 255), { obrot = -8 }))
 		end
+		-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „bardzo dużo tekstu wyskakuje… nie wiem, co się dzieje”): na telefonie
+		-- bez haseł premii przy odsłonie — pięć dużych napisów naraz zasłaniało peta i wchodziło na AUTO, a premia i tak
+		-- jest sekundę później na karcie peta
+		local telefonOdslona = sc.gui and sc.gui.AbsoluteSize.Y < 600
 		for i, pr in w.premie do
-			if i <= 2 then
+			if i <= 2 and not telefonOdslona then
 				czekaj(sc, 0.22 * T)
 				dzw(sc, "pyk", 0.4, 1.2 + 0.15 * i)
 				table.insert(napisy, haslo(sc, pr, 0.8, 0.34 + 0.12 * (i - 1), 0.08, Color3.fromRGB(130, 245, 150), { obrot = 6 }))

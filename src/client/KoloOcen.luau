@@ -258,6 +258,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end)
 	end
 	local napisProby: TextLabel? = nil -- „AUTO - TRY n”, zmienia się przy każdej próbie serii
+	-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „bardzo dużo tekstu… nie wiem, co się dzieje”): pigułki zasad
+	-- („HIT = GRADE UP”, „MISS = …”) tłumaczą rzut przed nim; przy wyniku chowają się, żeby został sam wynik
+	local pigulkiZasad: { GuiObject } = {}
 	for i, z in ipairs(dol) do
 		local cz = z[2]
 		local pg = new("ImageLabel", { BackgroundTransparency = 1, Image = cz[1], ScaleType = Enum.ScaleType.Slice,
@@ -269,6 +272,8 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		local t = napis(pg, z[1], { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.86, 0.5), ZIndex = Z + 9 }, 2.5)
 		if A and i == 1 then
 			napisProby = t
+		elseif not A then
+			table.insert(pigulkiZasad, pg)
 		end
 	end
 
@@ -613,6 +618,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		Debris:AddItem(t, 0.95)
 	end
 	local function wynikNapis(tekst: string, barwa: Color3): TextLabel
+		for _, pz in pigulkiZasad do
+			pz.Visible = false
+		end
 		local t = napis(kolo, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(128)), Size = UDim2.fromOffset(px(760), px(150)),
 			TextColor3 = barwa, Rotation = -4, ZIndex = Z + 9 }, px(10))
 		podskok(new("UIScale", {}, t), 0.2, 0.4)

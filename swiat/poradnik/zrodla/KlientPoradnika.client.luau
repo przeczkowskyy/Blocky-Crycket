@@ -316,7 +316,9 @@ end
 local function skalaDymku()
 	local kam = workspace.CurrentCamera
 	local h = if kam then kam.ViewportSize.Y else 800
-	return if h < U.telefon_wys then math.clamp(h / 480, 0.6, 1) else skalaEkranu() -- 338 px wysokości → 0,7
+	-- Karol 19.12 (uwagi z gry na telefonie, zrzut z kroku 11): na iPhonie dymek miał ok. 275 × 92 pkt i zasłaniał liczniki
+	-- HUD — teraz 338 px wysokości → 0,56, 393 px → 0,66 (napis dalej ok. 15 pkt)
+	return if h < U.telefon_wys then math.clamp(h / 600, 0.5, 0.8) else skalaEkranu()
 end
 
 local function dymek(k, tekst)
@@ -1111,8 +1113,10 @@ RunService.Heartbeat:Connect(function(dt)
 				end)
 			end
 		end
-		if k.dymek then
-			local mowi = d < D.krol.mowi_z and not zajety() and oknoOtwarte() == nil
+		if k.dymek and not k.zegna then
+			-- Karol 19.12: przy samym królu (i celu kroku obok niego) dymek znika — wtedy liczy się napis i przycisk celu
+			-- (na zrzucie z kroku 11 dymek, GAME MASTER i PLAY nachodziły na siebie)
+			local mowi = d < D.krol.mowi_z and d > (D.krol.cisza_z or 11) and not zajety() and oknoOtwarte() == nil
 			if mowi and not k.dymek.Enabled then
 				k.dymek.Enabled = true
 				k.dymekSkala.Scale = 0.2
@@ -1175,6 +1179,7 @@ local function pozegnanie()
 			end
 		end
 		dymek(k, T.krol_mowi.koniec)
+		k.zegna = true -- pożegnanie mówi z bliska — pętla klatek nie chowa wtedy dymku
 		k.dymek.Enabled = true
 		k.dymekSkala.Scale = 0.2
 		TweenService:Create(k.dymekSkala, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
