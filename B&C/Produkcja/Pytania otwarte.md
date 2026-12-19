@@ -2702,3 +2702,11 @@ Gra: bc
 Szczegóły: warunek miał zatrzymać farmienie nowych potworów bez poznania ich, ale postęp między krainami i tak pilnują Strażnicy, a płatna funkcja, która po kliknięciu „nic nie robi”, to ryzyko zwrotów i złych ocen. Zmiana to jedna liczba w `src/server/AutoWalka.server.luau` (`WYGRANYCH_DO_AUTO`) i tekst dymka.
 **Odpowiedź:** (a) — z AUTO PASS auto-walka od pierwszej walki, Strażnicy dalej ręcznie (auto-akcept nocny wg D-301 — Karol sprawy nie rozpatrywał, do cofnięcia rano).
 Rozstrzyga: D-303
+
+## 253. Karol: próg poziomu przed walką ze Strażnikiem?
+- Symulacja po ×10: trzy krainy trwają 4,6 h, gdy gracz idzie na Strażnika przy pierwszej szansie, albo 6,9 h, gdy dobija prawie do jego poziomu. Cel z D-280 to ok. 6 h; testerzy 14–15.12 przeszli grę w 1–1,5 h.
+- (a) **Zdanie agenta:** próg na arenie Strażnika — Las 7, Bagno 20, Dżungla 40, Pustynia 55 (napis „REACH LEVEL 40”). Pospieszny gracz: trzy krainy 6,2 h. Praca ok. 1–2 h z próbą.
+- (b) łagodniej: Bagno 17, Dżungla 37, Pustynia 57 (5,9 h); (c) bez progu — najpierw zmierzyć czasy prawdziwych graczy.
+Gra: bc
+
+Szczegóły: liczby i założenia w [[Tempo gry po ×10 — tabela (propozycja)]]. Próg nie zabiera doświadczenia (to inny mechanizm niż odrzucony w D-272 miękki próg „wykuj sprzęt”), tylko nie wpuszcza na Strażnika za wcześnie. W tej samej notatce są jeszcze dwie osobne propozycje: tempo ×2 po Strażniku Lasu zamiast Bagna (zmienia D-292; typowy gracz 6,3 h) i droższe wykucie w Dżungli i Pustyni (bez wpływu na czas) — zapytam o nie osobno, jeśli próg nie wystarczy. Niezależnie od wyboru warto zapisywać w grze moment i poziom pokonania każdego Strażnika: bez tego model zgaduje styl gracza.

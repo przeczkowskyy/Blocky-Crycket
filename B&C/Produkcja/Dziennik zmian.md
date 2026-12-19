@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 09:45 · Claude Code u Karola (czytelność na telefonie, ikony zakupów, pytanie o próg Strażnika)
+- Karol rano (zrzut EQ z iPhone’a w pionie): „Musimy poprawić czcionki i ich wielkość na telefonie. Przechodzimy do ostatniej fazy”. Zrzut był sprzed wersji 1724 (od 18.12 wieczorem gra jest tylko poziomo, pola statystyk poszerzone), więc ucięte „CO 22, DE 27” już nie występują; zrobiona druga runda czytelności całości.
+- **HUD na telefonie:** siatka 3 × 2 okrągłych ikon (`CandyHudIcon*`, wycięte z grafik przycisków, wgrane i zatwierdzone, rejestr `assets/processed/CandyHud/ikony_telefon_rejestr.json`) z napisem pod każdą — 12 px Fredoka zamiast 6–10 px na przyciskach 71 × 20 px; „EQUIP” zamiast „EQUIPMENT” (najdłuższy napis wymuszał 8 px na wszystkich). Panel gracza ×1,3, pasek XP ×1,25, szuflada questów ×1,35. Komputer bez zmian. `src/client/HUDClient.client.luau` (plik Pawła, oznaczone „Karol 19.12”).
+- **Okna na telefonie:** drobna treść (poniżej 48 px projektu) krojem Fredoka zamiast Luckiest Guy (D-254: Luckiest w tytułach) i o 15% większa; dopasowanie zmniejsza napis, gdy nie mieści się w polu (`src/client/OknoTelefon.luau`, ekran klasy `ClassSelectClient`). Pomiar Galaxy A06, napisy < 14 px: wybór klasy 7 → najwyżej 6, rasa 17 → 15, EQ 14 → 13, kuźnia 20 → 15, enchanter 16 → 13, biżuteria 37 → 28, pety 8 → 2, Index 4 → 2, sklep Robux 9 → 7 i bez uciętych. Wszystko ≥ 11 px.
+- `tools/studio/ui_okna_telefon.py`: opcja `--min-napis N`, krój każdego małego napisu w raporcie, w próbie telefonu HUD dostaje atrybut `TelefonProba`.
+- **Okno zakupu Roblox:** AUTO PASS, SKIP PASS i trzy paczki Diamentów mają własne ikony (Open Cloud przez Studio, obrazy 512 px z grafik sklepu); opis AUTO PASS na stronie przepustki i w sklepie bez warunku 5 wygranych (D-303). Nic nie trzeba robić w Creator Hub.
+- **Opublikowana wersja 1787 (09:30)** z tymi zmianami; kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
+- **Pytanie 253** (próg poziomu przed walką ze Strażnikiem) z tabeli tempa po ×10 — zdanie agenta: Las 7, Bagno 20, Dżungla 40, Pustynia 55.
+- Notatki: [[HUD]], [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-19 09:20 · Claude Code u Karola (tabela tempa po ×10)
 - Zadanie Karola z listy („leć wszystko z listy”): ile trwa każda kraina po statystykach ×10 wobec celu D-280 (ok. 6 h na trzy krainy). Model przejścia na plikach gry (`swiat/przejscie_gry/dlugosc_z_plikow.py` → `balans_v5.py`, silnik walki) z nakładką w pamięci: katalogi przedmiotów ×10, bez darmowego pomijania (D-291), tempo z drzewka (D-292), Pustynia jako czwarta kraina. Plików gry i narzędzi nie zmieniałem.
 - Wynik: ×10 nie zmieniło tempa (stare założenia 5,4 h jak 14.12). Na zasadach z 16.12 trzy krainy trwają 6,9 h u gracza, który dobija do poziomu Strażnika, i 4,6 h u gracza, który idzie na Strażnika przy pierwszej szansie (Strażnik Dżungli Lv 45 pada na ok. 30. poziomie, Pustyni Lv 65 na ok. 44.). Pustynia dokłada 1,2–2,8 h. Rybki nie hamują: po Dżungli ok. 130 tys. zapasu.
