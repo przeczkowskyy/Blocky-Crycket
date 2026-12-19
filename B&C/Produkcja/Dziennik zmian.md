@@ -6,6 +6,25 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 14:05 · Claude Code u Karola (wydanie 1810 i sprzedaż produktów D-306)
+- **Opublikowana wersja 1810 (13:59).** Weszły:
+  - nowe produkty z D-306 (commit 892f1562);
+  - mniej tekstu naraz na telefonie: dymek króla, wyklucie, koło ulepszeń (commit 9fa43c4a);
+  - ikony broni w slocie na dole ekranu bez prześwitów.
+- Kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
+- **Sprzedaż włączona po publikacji** (Open Cloud, sprawdzone GET-em: `isForSale` true). Do czasu publikacji produkty były zdjęte ze sprzedaży, żeby nikt nie kupił czegoś, co jeszcze nie działa.
+
+  | Produkt | Rodzaj | Cena |
+  |---|---|---|
+  | STARTER PACK | karnet | 99 R$ |
+  | VIP | karnet | 249 R$ |
+  | 2X EXP | karnet | 499 R$ |
+  | 2X EXP 30 MIN | produkt do kupowania wiele razy | 79 R$ |
+- Cena boostu 79 R$ według kryterium z D-305:
+  - typowy gracz: ok. 215 R$ za godzinę oszczędzonej gry, AUTO PASS ok. 170 R$;
+  - pospieszny gracz: boost trochę tańszy od AUTO PASS (211 wobec 267 R$).
+- Notatki: [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Zadania]].
+
 ## 2026-12-19 14:00 · Claude Code u Karola (D-306: nowe produkty za Robuxy wdrożone)
 - Cztery produkty z D-306 są w kodzie gry, w Studio i w Roblox:
   - STARTER PACK 99 R$, VIP 249 R$, 2X EXP 499 R$ (Game Passy);
