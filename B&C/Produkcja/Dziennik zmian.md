@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 13:35 · Claude Code u Karola (mniej tekstu naraz na telefonie)
+- Karol przysłał zrzuty z iPhone’a: kuźnia, krok 11 poradnika, koło ulepszeń, wyklucie jajka i zakładka questów. Zmiany są w Studio i na GitHubie (commit 9fa43c4a), do graczy trafią z najbliższą publikacją.
+  - **Dymek króla w poradniku:**
+    - mniejszy na telefonie (na iPhonie miał ok. 275 × 92 pkt i zasłaniał liczniki Rybek i Diamentów);
+    - chowa się, gdy gracz stoi przy królu i celu kroku, bo nachodził na napis GAME MASTER i przycisk PLAY;
+    - pożegnanie na końcu poradnika zostaje widoczne.
+  - **Wyklucie jajka na telefonie:** bez dwóch dużych haseł premii („+50% STR”, „+5% FISH AND XP”), które zasłaniały peta i wchodziły na AUTO. Premia jest sekundę później na karcie peta.
+  - **Koło ulepszeń:** pigułki zasad („HIT = GRADE UP”, „MISS = …”) znikają, gdy pokazuje się wynik.
+- Zakładki kuźni pod przyciskami Robloxa i czarna kreska przy zakładce questów to stan sprzed wersji 1801. Pomiar na iPhonie 14: okno kuźni odsunięte w prawo od przycisków.
+- Pliki: `src/client/WyklucieCandy.luau`, `src/client/KoloOcen.luau` (pliki Pawła, zmiany oznaczone „Karol 19.12”), `swiat/poradnik/zrodla/KlientPoradnika.client.luau`.
+- Notatki: [[Zadania]].
+
 ## 2026-12-19 13:25 · Claude Code u Karola (D-307: bez 2× Rybek na czas)
 - Karol na pytanie 256: „okej a”. Czasowego 2× farmy Rybek nie sprzedajemy, D-015 zostaje bez zmian. Zapisane jako D-307 (zdecydował: Karol 2026-12-19), pytanie 256 zamknięte.
 - Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Zadania]].
