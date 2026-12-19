@@ -157,6 +157,7 @@ S.KOMUNIKATY_ODMOWY = {
 S.AUTO_FOLDER = "AutoWalka"            -- ServerStorage/AutoWalka/Sprawdz (BindableFunction, tylko serwer)
 S.ATRYBUT_AUTO = "AutoWalka"           -- atrybut gracza (serwer): seria trwa
 S.ATRYBUT_AUTO_GATUNKI = "AutoGatunki" -- atrybut gracza (serwer): gatunki z ≥ 5 wygranymi, po przecinku
+S.ATRYBUT_AUTO_WYMAGANE = "AutoWymagane" -- atrybut gracza (serwer, D-303 19.12): próg własnych wygranych; 0 = każdy gatunek
 S.ATRYBUT_AUTO_PELNE = "AutoPelne"     -- atrybut gracza (serwer): gatunki, których składnik ma już limit
 S.ATRYBUT_AUTO_KONIEC = "AutoKoniecKlienta" -- lokalny atrybut gracza: „powód#czas” — przycisk AUTO wysyła „stop”
 S.AUTO_ZASIEG = 90                     -- studs: cel serii szukany w tym promieniu od postaci

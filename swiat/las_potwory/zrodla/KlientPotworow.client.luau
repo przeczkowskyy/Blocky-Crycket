@@ -1666,6 +1666,8 @@ local function autoKrok()
 	local teraz = os.clock()
 	local p = hrp.Position
 	local gatunki = zbiorZListy(gracz:GetAttribute(Stale.ATRYBUT_AUTO_GATUNKI))
+	local wymagane = gracz:GetAttribute(Stale.ATRYBUT_AUTO_WYMAGANE)
+	local bezWarunku = type(wymagane) == "number" and wymagane <= 0
 	local pelne = zbiorZListy(gracz:GetAttribute(Stale.ATRYBUT_AUTO_PELNE))
 	-- cel: najbliższy wolny potwór gatunku z ≥ 5 wygranymi, bez pełnego składnika, nie Strażnik, w zasięgu
 	local najlepszy, najblizej, poz = nil, math.huge, nil
@@ -1686,7 +1688,8 @@ local function autoKrok()
 		if d > Stale.AUTO_ZASIEG then
 			continue
 		end
-		if not gatunki[klucz] then
+		-- 19.12.2026 (D-303): serwer publikuje AutoWymagane = 0 — bez warunku własnych wygranych każdy gatunek jest celem
+		if not gatunki[klucz] and not bezWarunku then
 			nowe = true
 			continue
 		end

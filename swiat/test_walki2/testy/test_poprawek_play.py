@@ -301,6 +301,28 @@ return game:GetService("HttpService"):JSONEncode(w)
 '''
 
 
+def _skrot(n):
+    """Lustro src/shared/Liczby.luau (D-252): poniżej 10 000 pełna liczba, od 10 000 skrót z literą, najwyżej cztery cyfry,
+    ucięte (nie zaokrąglone). 19.12.2026: po statystykach ×10 (D-280) życie trolla Lv 10 to 10 014 → pasek „10.01K”."""
+    v = abs(n or 0)
+    znak = "-" if (n or 0) < 0 else ""
+    if v < 10000:
+        return znak + str(int(v + 1e-9))
+    litery, rzad = ["K", "M", "B", "T"], 1
+    while rzad < len(litery) and v >= 10 ** ((rzad + 1) * 3):
+        rzad += 1
+    x = v / 10 ** (rzad * 3)
+    miejsca = 0 if x >= 1000 else 1 if x >= 100 else 2 if x >= 10 else 3
+    m = 10 ** miejsca
+    u = int(x * m + 1e-9) / m
+    if miejsca > 0:
+        u = min(u, 10 ** (4 - miejsca) - 1 / m)
+    s = "%.*f" % (miejsca, u)
+    if miejsca > 0:
+        s = s.rstrip("0").rstrip(".")
+    return znak + s + litery[rzad - 1]
+
+
 def test_paski(s, Z):
     proby = [("wojownik", "cierniowy_wilk", 1, 53484), ("mag", "cierniowy_wilk", 5, 910854),
              ("zwiadowca", "lesny_troll", 10, 950601), ("wojownik", "lesny_slime", 10, 4043),
@@ -319,7 +341,7 @@ def test_paski(s, Z):
             n += 1
             m = mig[i]
             for strona, hp in (("gracz", z["hp_gracz"]), ("wrog", z["hp_wrog"])):
-                if e[strona]["liczba"] != "%d / %d" % (hp, maks[strona]):
+                if e[strona]["liczba"] != "%s / %s" % (_skrot(hp), _skrot(maks[strona])):
                     zle.append("zd. %d %s: pasek %r, silnik %d" % (i + 1, strona, e[strona]["liczba"], hp))
                 ekran = {k: v for k, v in (e[strona]["efekty"] or {}).items()}
                 silnik = {k: max(1, v) for k, v in m["efekty"][strona].items()}

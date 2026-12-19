@@ -21,7 +21,8 @@ próba ustawia ich atrybuty (AutoPass, SkipPass) na serwerze. Gracz wybiera klas
       „auto_nowy_gatunek” przy walce auto z gatunkiem bez 5 własnych wygranych)
   A06 (od 19.12) start serii i stop na prośbę gracza: AutoWalka false, powód „gracz” (do 18.12: seria bez gatunków
       stawała sama z powodem „nowe_gatunki”)
-  A07 licznik wygranych: jedna prawdziwa walka (E przez haczyk) + 4 sygnały WynikWalki → AutoGatunki = lesny_slime;
+  A07 licznik wygranych: jedna prawdziwa walka (E przez haczyk) + 4 sygnały WynikWalki → AutoGatunki = lesny_slime
+      (od 19.12 przy progu 0 serwer nie liczy wygranych — wystarczy AutoWymagane = 0);
       w tej walce: pasek tempa ×1 ×2 (bez ×3 ×4), przycisku SKIP nie ma, „czy” → „brak_przepustki”; po SkipPass
       „czy” nie odmawia już z braku przepustki (zrzut a2)
   A08 seria (bez limitu, ×4 po kupnie SPEED ×3 i ×4), start STUKNIĘCIEM przycisku AUTO: postać sama podchodzi, walki
@@ -29,7 +30,8 @@ próba ustawia ich atrybuty (AutoPass, SkipPass) na serwerze. Gracz wybiera klas
       po 3 walkach stop stuknięciem (powód „gracz”) (klatki filmu)
   A09 Strażnik: walka z flagą auto ze Strażnikiem → odmowa „auto_straznik” (bez względu na serię)
   A10 przegrana kończy serię („przegrana”; wynik walki podany sygnałem WynikWalki z auto = true)
-  A11 pełny plecak: składnik slime do limitu kuźni (99) → AutoPelne = lesny_slime, seria staje z powodem „pelny_plecak”
+  A11 pełny plecak: składniki wszystkich gatunków Lasu do limitu kuźni (99; od D-303 sam slime nie wystarcza — seria
+      bije wtedy inne gatunki) → AutoPelne z lesny_slime, seria staje z powodem „pelny_plecak”
   A12 pełny plecak w zwykłej walce: wygrana ze slime przy 99 sztukach → PlecakPelny, karta wyniku „BAG FULL”, sztuk
       dalej 99 (zrzut a3)
   A13 konsola bez błędów auto-walki, drzewka, przepustek i pakietów walki
@@ -70,14 +72,21 @@ KOD = {
                 'sprawdz = game.ServerStorage:FindFirstChild("AutoWalka") ~= nil and game.ServerStorage.AutoWalka:FindFirstChild("Sprawdz") ~= nil })'),
     "atrybuty": H + GR + 'local w = {} for _, a in { %s } do w[a] = g:GetAttribute(a) end return H:JSONEncode(w)' % ", ".join('"%s"' % a for a in ATR),
     # przycisk AUTO u klienta: widoczność, napis, środek na ekranie
-    "przycisk": (H + LP + 'local g = lp.PlayerGui:FindFirstChild("AutoWalka") local p = g and g:FindFirstChild("Przycisk") '
+    # 19.12.2026: w walce przycisk siedzi w oknie walki (D-292, MiejsceAuto) — wWalce = true, środek liczony tak samo
+    "przycisk": (H + LP + 'local g = lp.PlayerGui:FindFirstChild("AutoWalka") local p = g and g:FindFirstChild("Przycisk") local wWalce = false '
+                 'if g and not p then local sc = lp.PlayerGui:FindFirstChild("TestWalki2Cutscenka") local m = sc and sc:FindFirstChild("MiejsceAuto", true) '
+                 'p = m and m:FindFirstChild("Przycisk") wWalce = p ~= nil end '
                  'local t = p and p:FindFirstChild("Tekst", true) local k = p and p:FindFirstChild("Klodka") '
-                 'local w = { jest = g ~= nil, widac = g ~= nil and g.Enabled, napis = t and t.Text, klodka = k and k.Visible, '
+                 'local w = { jest = g ~= nil, widac = g ~= nil and g.Enabled, napis = t and t.Text, klodka = k and k.Visible, wWalce = wWalce, '
                  'kraina = lp:GetAttribute("AutoKraina_LasPasGra") } '
                  'local d = g and g:FindFirstChild("Dymek", true) if d then w.dymek = d.Visible and d.Text or false end '
                  'if p then local a, s = p.AbsolutePosition, p.AbsoluteSize w.srodek = { math.floor(a.X + s.X / 2), math.floor(a.Y + s.Y / 2) } '
                  'w.bok = s.X end return H:JSONEncode(w)'),
     "zdalna": H + 'local w = game.ReplicatedStorage.AutoWalkaZdalna:InvokeServer("%s", %s) return H:JSONEncode(w)',
+    # co leży na wierzchu w punkcie (pierwsze 5 obiektów GUI) — czy przycisk AUTO w oknie walki da się stuknąć
+    "nad": (H + LP + 'local o = lp.PlayerGui:GetGuiObjectsAtPosition(%d, %d) local w = {} for i = 1, math.min(#o, 5) do '
+            'local n = o[i]:GetFullName() local a = string.find(n, "PlayerGui", 1, true) '
+            'table.insert(w, if a then string.sub(n, a + 10) else n) end return H:JSONEncode(w)'),
     "kup": 'game.ReplicatedStorage.SkillTreeBuy:FireServer("%s") return "ok"',
     "drzewko": H + GR + ('return H:JSONEncode({ drzewko = g:GetAttribute("SkillTree"), st = g:GetAttribute("ST_AutoFight"), '
                          'tempo = g:GetAttribute("ST_BattleSpeed"), gemy = g:GetAttribute("Gems") })'),
@@ -101,10 +110,15 @@ KOD = {
               'straznik = false, rzadki = false, wynik = "%s", poziom = 1, koniec = os.clock() + 1, auto = %s }) return "ok"'),
     "pominiecie": H + 'local f = workspace.TestWalki2.Zdalne.PominiecieWalki2 local w = f:InvokeServer("czy", "LasPasGra") return H:JSONEncode(w)',
     # składnik slime do limitu kuźni (99) haczykiem serwera kuźni (zapis i pamięć kuźni razem; najwyżej 64 na raz)
-    "skladnik": (H + GR + 'local D = require(workspace.Kuznia.Moduly.DaneKuzni) local f = workspace.Kuznia.Sygnaly.SterowanieSerwera '
-                 'local id = D.gatunki.lesny_slime local w = f:Invoke("daj_skladniki", g, { [id] = 64 }) '
-                 'w = f:Invoke("daj_skladniki", g, { [id] = 64 }) '
-                 'return H:JSONEncode({ zapis = type(w) == "table" and w.ok, sztuk = type(w) == "table" and w.skladniki and w.skladniki[id], maks = D.skladnikMaks })'),
+    # 19.12.2026 (D-303): bez progu własnych wygranych celem serii jest każdy gatunek w zasięgu — „pełny plecak” kończy serię
+    # dopiero wtedy, gdy pełne są składniki wszystkich gatunków Lasu (sam slime: seria bije wilki i muchomory)
+    "skladnik": (H + GR + KP + 'local D = require(workspace.Kuznia.Moduly.DaneKuzni) local f = workspace.Kuznia.Sygnaly.SterowanieSerwera '
+                 'local ile, gat = {}, {} for _, c in k.Stan:GetChildren() do local x = c:GetAttribute("Gatunek") '
+                 'if type(x) == "string" and c:GetAttribute("Straznik") ~= true and D.gatunki[x] and not gat[x] then gat[x] = true ile[D.gatunki[x]] = 64 end end '
+                 'local id = D.gatunki.lesny_slime local w = f:Invoke("daj_skladniki", g, ile) w = f:Invoke("daj_skladniki", g, ile) '
+                 'local lista = {} for x in gat do table.insert(lista, x) end table.sort(lista) '
+                 'return H:JSONEncode({ zapis = type(w) == "table" and w.ok, sztuk = type(w) == "table" and w.skladniki and w.skladniki[id], '
+                 'maks = D.skladnikMaks, gatunki = table.concat(lista, ",") })'),
     "serwer_walk": KP + 'return tostring(k:GetAttribute("SerwerLicznikWalk"))',
     "faza": H + 'local s = workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("stan") return H:JSONEncode({ faza = type(s) == "table" and s.faza or false })',
     "zamknij": 'workspace.TestWalki2.Sygnaly.Sterowanie:Invoke("zamknij") return "ok"',
@@ -346,6 +360,11 @@ def main():
                           luau('return tostring(game:GetService("Players"):GetPlayers()[1].UserId)', "Server").strip('"')])
             wybierz_klase()
             time.sleep(3.0)
+            # 19.12.2026: konto w Studio (twórca gry) „posiada” AUTO PASS i SKIP PASS — UserOwnsGamePassAsync zwraca true
+            # (src/server/Przepustki), więc A01–A04 i A07 widziały odblokowaną serię; próba zaczyna od gracza bez przepustek
+            luau(KOD["ustaw"] % ("AutoPass", "false"), "Server")
+            luau(KOD["ustaw"] % ("SkipPass", "false"), "Server")
+            time.sleep(1.0)
 
             # A01 gotowość
             ob = js(KOD["obiekty"], "Server")
@@ -468,16 +487,16 @@ def main():
             a7b = atr()
             zapisz("A07", {"prawdziwa": prawdziwa, "okno": okno7, "czy_bez_pass": czy7, "czy_z_pass": czy7b, "po_4": a7a, "po_5": a7b})
             # 19.12 (D-303): próg 0 — slime jest w AutoGatunki już po pierwszej wygranej (a7a też go ma)
-            punkt("A07", prawdziwa is not None and "lesny_slime" in (a7b.get("AutoGatunki") or "")
+            punkt("A07", prawdziwa is not None and ("lesny_slime" in (a7b.get("AutoGatunki") or "") or a7b.get("AutoWymagane") == 0)
                   and okno7.get("tempa") == [1, 2] and okno7.get("skip") is False and okno7.get("powod") == "brak_przepustki"
                   and okno7.get("po_x4") == 1 and okno7.get("po_x2") == 2
                   and isinstance(czy7, dict) and czy7.get("powod") == "brak_przepustki"
                   and isinstance(czy7b, dict) and czy7b.get("powod") != "brak_przepustki",
                   "prawdziwa walka %s; tempa w oknie %s, SKIP widać %s, powód %s; prośba ×4 → tempo %s, ×2 → %s; "
-                  "„czy” bez SKIP PASS %s, z SKIP PASS %s; po 4 wygranych AutoGatunki „%s”, po 5 „%s”" % (
+                  "„czy” bez SKIP PASS %s, z SKIP PASS %s; po 4 wygranych AutoGatunki „%s”, po 5 „%s” (AutoWymagane %s)" % (
                       prawdziwa, okno7.get("tempa"), okno7.get("skip"), okno7.get("powod"), okno7.get("po_x4"), okno7.get("po_x2"),
                       czy7, czy7b,
-                      a7a.get("AutoGatunki"), a7b.get("AutoGatunki")))
+                      a7a.get("AutoGatunki"), a7b.get("AutoGatunki"), a7b.get("AutoWymagane")))
 
             # A08 seria bez limitu przy ×4: SPEED ×3 i ×4, start stuknięciem, stop stuknięciem po 3 walkach
             # D-292: ×3 po Strażniku Dżungli, ×4 od poziomu 40
@@ -493,19 +512,31 @@ def main():
             obok("lesny_slime", 14)
             time.sleep(1.5)
             p8 = przycisk()
-            if p8.get("srodek"):
-                klik(p8["srodek"])
-            napisy, pomin, okno8, n_kl, t0, stop8 = set(), None, {}, 0, time.time(), False
+            stukniec8 = 0
+            for _ in range(2):
+                if p8.get("srodek"):
+                    klik(p8["srodek"])
+                    stukniec8 += 1
+                if czekaj(lambda: atr().get("AutoWalka") is True, 3, 0.3):
+                    break
+                p8 = przycisk()
+            napisy, pomin, okno8, n_kl, t0 = set(), None, {}, 0, time.time()
+            # 19.12.2026: przy ×4 przycisk co kilka sekund przeskakuje między bokiem ekranu a oknem walki — stuknięcie stopu
+            # idzie, gdy stoi z boku, i powtarza się (najwyżej 4 razy co 2,5 s), dopóki seria nie stanie
+            stopy8, nastepny_stop8, nad8 = 0, 0.0, None
             a8 = atr()
             while time.time() - t0 < 360:
                 a8 = atr()
                 if a8.get("AutoWalka") is False and t0 + 3 < time.time():
                     break
-                if not stop8 and (a8.get("AutoLicznik") or 0) >= 3:
+                if (a8.get("AutoLicznik") or 0) >= 3 and stopy8 < 4 and time.time() >= nastepny_stop8:
                     p = przycisk()
-                    if p.get("srodek"):
+                    if p.get("wWalce") and nad8 is None and p.get("srodek"):
+                        nad8 = js(KOD["nad"] % tuple(p["srodek"]), "Client")
+                    if p.get("srodek") and not p.get("wWalce"):
                         klik(p["srodek"])
-                        stop8 = True
+                        stopy8 += 1
+                        nastepny_stop8 = time.time() + 2.5
                 p = przycisk()
                 if p.get("napis"):
                     napisy.add(p["napis"])
@@ -526,7 +557,9 @@ def main():
             time.sleep(1.5)
             p8b = przycisk()
             zrzut("a4_koniec_serii")
-            zapisz("A08", {"drzewko": d8, "atrybuty": a8, "napisy": sorted(napisy), "pominiecie": pomin, "okno": okno8,
+            if atr().get("AutoWalka") is True:
+                zdalna("stop")  # dalsze punkty (Strażnik, przegrana) nie mogą zależeć od serii, której stuknięcie nie zatrzymało
+            zapisz("A08", {"drzewko": d8, "atrybuty": a8, "napisy": sorted(napisy), "pominiecie": pomin, "okno": okno8, "stukniec": stukniec8, "stukniec_stopu": stopy8, "nad_przyciskiem_w_walce": nad8,
                            "klatki": n_kl, "czas_s": round(time.time() - t0, 1)})
             punkt("A08", d8.get("tempo") == 3 and a8.get("AutoWalka") is False and a8.get("AutoPowod") == "gracz"
                   and (a8.get("AutoLicznik") or 0) >= 3 and a8.get("AutoLimit") == 0
@@ -534,9 +567,9 @@ def main():
                   and okno8.get("tempa") == [1, 2, 3, 4] and okno8.get("tempo") == 4
                   and isinstance(pomin, dict) and pomin.get("ok") is False and pomin.get("powod") == "auto",
                   "ST_BattleSpeed %s; seria: walk %s (limit %s), powód %s, %.0f s; tempa %s, tempo walki %s; napisy %s; "
-                  "pominięcie w serii %s; klatek %d; po serii napis %s" % (
+                  "pominięcie w serii %s; klatek %d; po serii napis %s; stuknięć startu %d, stopu %d; na wierzchu w walce %s" % (
                       d8.get("tempo"), a8.get("AutoLicznik"), a8.get("AutoLimit"), a8.get("AutoPowod"), time.time() - t0,
-                      okno8.get("tempa"), okno8.get("tempo"), sorted(napisy), pomin, n_kl, p8b.get("napis")))
+                      okno8.get("tempa"), okno8.get("tempo"), sorted(napisy)[:4], pomin, n_kl, p8b.get("napis"), stukniec8, stopy8, (nad8 or [])[:3]))
 
             # A09 Strażnik
             cel9, odm9 = odmowa_auto("straznik", 9)
@@ -562,9 +595,11 @@ def main():
             zapisz("A11", {"skladnik": sk, "start": w11, "po_starcie": a11a, "koniec": a11})
             punkt("A11", sk.get("maks") == 99 and sk.get("sztuk") == 99 and "lesny_slime" in (a11a.get("AutoPelne") or "")
                   and a11.get("AutoWalka") is False and a11.get("AutoPowod") == "pelny_plecak" and a11.get("AutoLicznik") == 0,
-                  "składnik: %s; AutoPelne „%s”; seria: AutoWalka %s, powód %s, walk %s" % (
+                  "składniki pełne (%s); AutoPelne „%s”; seria: AutoWalka %s, powód %s, walk %s" % (
                       sk, a11a.get("AutoPelne"), a11.get("AutoWalka"), a11.get("AutoPowod"), a11.get("AutoLicznik")))
 
+            if atr().get("AutoWalka") is True:
+                zdalna("stop")
             # A12 pełny plecak w zwykłej walce: BAG FULL na karcie wyniku, sztuk dalej 99
             time.sleep(2.0)
             cel12 = obok("lesny_slime", 5)

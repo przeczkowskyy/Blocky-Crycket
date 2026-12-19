@@ -256,6 +256,9 @@ def test_pomijanie(s, Z, mostek):
     s.luau(kod % "lesny_slime", "Server")
     # 17.12.2026 (D-291): walki z krain pomija tylko przepustka SKIP PASS (atrybut gracza SkipPass, serwer src/server/Przepustki)
     # — bez niej odmowa „brak_przepustki”; dalsze punkty P8/P8b sprawdzają pamięć pomijania z przepustką
+    # 19.12.2026: konto twórcy w Studio posiada swoje przepustki (UserOwnsGamePassAsync = true od sklepu z prawdziwymi
+    # zakupami), więc serwer daje mu SkipPass = true — próba „bez przepustki” najpierw ją zdejmuje
+    s.luau('game:GetService("Players"):GetPlayers()[1]:SetAttribute("SkipPass", false) return "ok"', "Server")
     time.sleep(0.25)
     c0 = zdalna_pominiecia(s, "czy", "LasPasGra")
     wynik("P8a. D-291: bez SKIP PASS walki z krain nie da się pominąć", c0 == {"ok": False, "powod": "brak_przepustki"}, "(%s)" % c0)
