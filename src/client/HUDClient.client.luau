@@ -381,7 +381,9 @@ do
 	local PANEL_TEL, XP_TEL, SZUFLADA_TEL = 1.3, 1.25, 1.35
 	local FREDOKA = Font.new("rbxasset://fonts/families/FredokaOne.json")
 	local drawer = hud:FindFirstChild("QuestDrawer") :: GuiObject?
-	local rozmiary0 = { panel = panel.Size, xp = xpPanel and xpPanel.Size, szuflada = drawer and drawer.Size }
+	local zakladka = drawer and drawer:FindFirstChild("Tab") :: GuiObject?
+	local rozmiary0 = { panel = panel.Size, xp = xpPanel and xpPanel.Size, szuflada = drawer and drawer.Size,
+		zakladka = zakladka and zakladka.Size }
 
 	local zapis: { [Instance]: { [string]: any } } = {}
 	local function ustaw(o: Instance?, props: { [string]: any })
@@ -496,6 +498,15 @@ do
 		if drawer then
 			ustaw(drawer, { Size = razy(rozmiary0.szuflada, SZUFLADA_TEL) })
 		end
+		if zakladka then
+			-- Karol 19.12: zakładka szuflady ×1,15 (29 × 31 px na A06, pod progiem 32 px na palec)
+			ustaw(zakladka, { Size = razy(rozmiary0.zakladka, 1.15) })
+		end
+		-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „przyciski z lewego górnego rogu nachodzą na chat robloxowy”):
+		-- okno czatu Robloxa otwiera się domyślnie w lewym górnym rogu, na panelu gracza i siatce ikon — na telefonie
+		-- przesunięte na środek u góry (tam HUD nie ma nic); na komputerze wraca na miejsce
+		local oknoCzatu = game:GetService("TextChatService"):FindFirstChildOfClass("ChatWindowConfiguration")
+		ustaw(oknoCzatu, { HorizontalAlignment = Enum.HorizontalAlignment.Center })
 	end
 
 	przywrocTelefonHud = function()

@@ -465,6 +465,9 @@ local tipLine = new("Frame", { Name = "Divider", BorderSizePixel = 0, Background
 local tipGem = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
 	Size = UDim2.fromOffset(26, 24), ZIndex = 22 }, tip)
 local tipCost = label(tip, "", { Size = UDim2.fromOffset(100, 26), TextSize = 22, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 22 }, 2.5)
+-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „nie mogę podejrzeć, co dany skill daje — tekst za mały”): na
+-- telefonie karta dostaje własną skalę, tak żeby treść miała na ekranie ok. 14 px (okno jest zmniejszone do ok. 0,32)
+local tipSkala = new("UIScale", { Scale = 1 }, tip)
 local tipHint = label(tip, "", { FontFace = FONT_MALY, Size = UDim2.fromOffset(TIP_W - 140, 22), TextSize = 15,
 	TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 22 }, 0)
 tipHint:FindFirstChildOfClass("UIStroke"):Destroy()
@@ -540,20 +543,40 @@ local function placeTooltip()
 	tip.Visible = true
 	-- pozycja: obok heksa, w pikselach panelu (panel ma UIScale)
 	local s = skalaPanelu()
+	local k = if CandyOkno.telefon() then math.clamp(14 / (17 * s), 1, 3) else 1 -- Karol 19.12: karta czytelna na telefonie
+	tipSkala.Scale = k
 	local a = wPanelu(rec.g.AbsolutePosition)
 	local gs = rec.g.AbsoluteSize / s
-	local tw, th = TIP_W, tip.Size.Y.Offset
+	local tw, th = TIP_W * k, tip.Size.Y.Offset * k
 	local x = a.X + gs.X * 0.92
 	if x + tw > PW - 30 then
 		x = a.X + gs.X * 0.08 - tw -- brak miejsca po prawej: karta po lewej stronie heksa
 	end
-	local yk = math.clamp(a.Y + gs.Y * 0.5 - th * 0.45, 20, PH - th - 20)
+	x = math.clamp(x, 20, math.max(20, PW - tw - 20))
+	local yk = math.clamp(a.Y + gs.Y * 0.5 - th * 0.45, 20, math.max(20, PH - th - 20))
 	tip.Position = UDim2.fromOffset(x, yk)
 end
 
 ------------------------------------------------------------ przeciąganie i zoom
 local dragging, dragStart, mapStart = false, Vector2.zero, Vector2.zero
 local lastDragEnd = 0
+-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „nie mogę dwoma palcami przybliżyć widoku — ekran miga”): przy dwóch
+-- palcach przeciąganie reagowało na ruch obu (każdy liczony od punktu startu pierwszego), więc mapa skakała między nimi
+-- co klatkę, a równolegle działało szczypanie. Teraz mapę ciągnie tylko palec, który zaczął, a drugi palec przełącza
+-- na samo szczypanie aż do puszczenia wszystkich palców.
+local dragInput: InputObject? = nil
+local dotyki: { [InputObject]: boolean } = {}
+local liczbaDotykow, szczypanie = 0, false
+local trafionyHeks = false
+local function naDotyku(): boolean
+	local ok, pref = pcall(function()
+		return (UIS :: any).PreferredInput
+	end)
+	if ok and pref ~= nil then
+		return pref == (Enum :: any).PreferredInput.Touch
+	end
+	return UIS.TouchEnabled and not UIS.MouseEnabled
+end
 local bounds = { minX = 0, maxX = 0, minY = 0, maxY = 0 }
 local cancelHold: (string?) -> ()
 
@@ -617,7 +640,32 @@ UIS.InputBegan:Connect(function(input)
 	local t = input.UserInputType
 	local p = screenPos(input)
 	if (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch) and content.Visible and inside(content, p) then
+		if t == Enum.UserInputType.Touch then
+			if not dotyki[input] then
+				dotyki[input] = true
+				liczbaDotykow += 1
+			end
+			if liczbaDotykow >= 2 then
+				-- drugi palec: koniec przeciągania, dalej tylko szczypanie (dragMoved chowa kartę i blokuje „stuknięcie”)
+				dragging, dragInput, szczypanie, dragMoved = false, nil, true, true
+				cancelHold(nil)
+				placeTooltip()
+				return
+			end
+			-- stuknięcie w puste miejsce mapy chowa kartę heksa (na telefonie karta zostaje po puszczeniu palca)
+			trafionyHeks = false
+			task.delay(0.08, function()
+				if not trafionyHeks and hoverId and not szczypanie then
+					hoverId = nil
+					placeTooltip()
+				end
+			end)
+		end
+		if szczypanie then
+			return
+		end
 		dragging, dragMoved = true, false
+		dragInput = input
 		dragStart = p
 		mapStart = Vector2.new(map.Position.X.Offset, map.Position.Y.Offset)
 	end
@@ -628,7 +676,7 @@ UIS.InputChanged:Connect(function(input)
 		return
 	end
 	local t = input.UserInputType
-	if dragging and (t == Enum.UserInputType.MouseMovement or t == Enum.UserInputType.Touch) then
+	if dragging and (t == Enum.UserInputType.MouseMovement or (t == Enum.UserInputType.Touch and input == dragInput)) then
 		local d = screenPos(input) - dragStart
 		if d.Magnitude > 8 and not dragMoved then
 			dragMoved = true
@@ -648,9 +696,25 @@ end)
 UIS.InputEnded:Connect(function(input)
 	local t = input.UserInputType
 	if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch then
+		if t == Enum.UserInputType.Touch and dotyki[input] then
+			dotyki[input] = nil
+			liczbaDotykow = math.max(0, liczbaDotykow - 1)
+		end
+		if szczypanie then
+			-- koniec szczypania dopiero po puszczeniu wszystkich palców
+			if liczbaDotykow == 0 then
+				szczypanie, dragMoved = false, false
+				lastDragEnd = os.clock()
+				placeTooltip()
+			end
+			return
+		end
+		if t == Enum.UserInputType.Touch and input ~= dragInput then
+			return
+		end
 		cancelHold(nil) -- puszczenie poza heksem też przerywa napełnianie
 		if dragging then
-			dragging = false
+			dragging, dragInput = false, nil
 			if dragMoved then
 				lastDragEnd = os.clock()
 				dragMoved = false
@@ -675,6 +739,12 @@ end)
 content:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 	applyScale()
 	clampMap()
+end)
+-- próba w Studio (tools/studio/ui_okna_telefon.py): atrybut okna „ProbaPodglad” = id heksa pokazuje jego kartę
+gui:GetAttributeChangedSignal("ProbaPodglad"):Connect(function()
+	local v = gui:GetAttribute("ProbaPodglad")
+	hoverId = if type(v) == "string" and v ~= "" then v else nil
+	placeTooltip()
 end)
 
 ------------------------------------------------------------ efekty (warstwa nad heksami, przeżywa przerysowanie)
@@ -1141,7 +1211,8 @@ local function render(animate: string?, pulseId: string?)
 				placeTooltip()
 			end)
 			hit.MouseLeave:Connect(function()
-				if hoverId == id then
+				-- na dotyku MouseLeave przychodzi po puszczeniu palca: karta zostaje do stuknięcia gdzie indziej (Karol 19.12)
+				if hoverId == id and not naDotyku() then
 					hoverId = nil
 				end
 				g.ZIndex = st == "hid" and 1 or 2
@@ -1152,6 +1223,7 @@ local function render(animate: string?, pulseId: string?)
 				placeTooltip()
 			end)
 			hit.MouseButton1Down:Connect(function()
+				trafionyHeks = true
 				hoverId = id -- telefon: dotknięcie pokazuje dymek
 				placeTooltip()
 				if st == "hid" or st == "soon" then

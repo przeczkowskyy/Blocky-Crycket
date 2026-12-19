@@ -88,6 +88,19 @@ PLAN = [
 ]
 POMIJANE = ("_UiProba", "Poradnik", "Freecam", "BubbleChat", "TouchGui")
 
+KARTA_HEKSA = r'''
+local D = require(game:GetService("ReplicatedStorage").Shared.SkillTreeData)
+local wybor
+for id, n in pairs(D.Nodes) do
+	if n.tab == "Player" and n.depth == 1 and not n.hidden and not n.soon and n.stat then
+		if not wybor or id < wybor then wybor = id end
+	end
+end
+local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("SkillTree")
+if g and wybor then g:SetAttribute("ProbaPodglad", wybor) end
+return tostring(wybor)
+'''
+
 OTWORZ = {
     "hud": 'game:GetService("ReplicatedStorage").HUDButtonPressed:Fire("%s") return "ok"',
     "miejsce": 'game:GetService("ReplicatedStorage"):WaitForChild("OknoMiejsca"):Fire("%s") return "ok"',
@@ -1058,6 +1071,15 @@ def main(argv):
                     continue
                 sprawdz("O%02d" % nr, "o%02d_%s" % (nr, nazwa), opis, spec)
                 nr += 1
+                if nazwa == "SkillTree" and telefon:
+                    # Karol 19.12 (zadanie: karta heksa na telefonie): karta pierwszego widocznego heksa statystyk
+                    # (haczyk okna „ProbaPodglad” = id heksa — to samo, co stuknięcie palcem)
+                    log("karta heksa:", luau(KARTA_HEKSA, "Client"))
+                    time.sleep(1.0)
+                    sprawdz("O%02d" % nr, "o%02d_%s_karta" % (nr, nazwa), "karta heksa po stuknięciu", spec)
+                    nr += 1
+                    luau('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("SkillTree") '
+                         'if g then g:SetAttribute("ProbaPodglad", "") end return "ok"', "Client")
                 # zamykanie: tym samym zdarzeniem (przełącznik), inaczej wprost
                 if zam:
                     luau(OTWORZ[zam[0]] % zam[1], "Client")

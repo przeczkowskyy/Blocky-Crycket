@@ -13,6 +13,9 @@
 ]]
 local CandyOkno = {}
 
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+
 CandyOkno.EKRAN = Vector2.new(1920, 1080)
 
 -- ile razy ekran gracza jest mniejszy (albo większy) od ekranu projektu
@@ -47,6 +50,82 @@ function CandyOkno.skalaPanelu(panel: Instance, ciasno: boolean?): number
 	return s
 end
 
+-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „przyciski z lewego górnego rogu nachodzą na chat robloxowy
+-- i mikrofon”): ramki odniesienia — cały ekran i bezpieczny obszar urządzenia w pikselach ekranu. Kamera tego nie daje:
+-- w symulatorze telefonu ViewportSize to sam bezpieczny obszar (A06: 705 × 338 zamiast 799 × 359).
+local ramkiOdniesienia: { [string]: Frame } = {}
+local function ramka(nazwa: string, insets: Enum.ScreenInsets): Frame?
+	local f = ramkiOdniesienia[nazwa]
+	if f and f.Parent and f.Parent.Parent then
+		return f
+	end
+	local gracz = Players.LocalPlayer
+	local pg = gracz and gracz:FindFirstChildOfClass("PlayerGui")
+	if not pg then
+		return nil
+	end
+	local g = Instance.new("ScreenGui")
+	g.Name = "_CandyOkno" .. nazwa
+	g.ResetOnSpawn = false
+	g.IgnoreGuiInset = true
+	pcall(function()
+		(g :: any).ScreenInsets = insets
+	end)
+	g.DisplayOrder = -1000
+	local nowa = Instance.new("Frame")
+	nowa.Size = UDim2.fromScale(1, 1)
+	nowa.BackgroundTransparency = 1
+	nowa.Active = false
+	nowa.Parent = g
+	g.Parent = pg
+	ramkiOdniesienia[nazwa] = nowa
+	return nowa
+end
+
+-- prawa krawędź całego ekranu i bezpiecznego obszaru (piksele ekranu)
+function CandyOkno.prawaKrawedz(): (number?, number?)
+	local e, b = ramka("Ekran", Enum.ScreenInsets.None), ramka("Bezp", Enum.ScreenInsets.DeviceSafeInsets)
+	if not e or not b or e.AbsoluteSize.X < 2 then
+		return nil, nil
+	end
+	return e.AbsolutePosition.X + e.AbsoluteSize.X, b.AbsolutePosition.X + b.AbsoluteSize.X
+end
+
+-- o ile przesunąć panel w prawo, żeby jego lewy górny róg nie wchodził pod przyciski Robloxa (logo, menu, czat,
+-- mikrofon) — tylko na telefonie i tylko tyle, ile mieści się do prawej krawędzi bezpiecznego obszaru
+local function przesuniecieOdPaska(panel: GuiObject, obecne: number): number
+	if not CandyOkno.telefon() then
+		return 0
+	end
+	local ok, r = pcall(function()
+		return (GuiService :: any).TopbarInset
+	end)
+	if not ok or typeof(r) ~= "Rect" or r.Min.X <= 0 or r.Max.Y <= 0 then
+		return 0
+	end
+	local _, prawaBezp = CandyOkno.prawaKrawedz()
+	local a, s = panel.AbsolutePosition, panel.AbsoluteSize
+	if not prawaBezp or s.X < 10 then
+		return obecne
+	end
+	local gui = panel:FindFirstAncestorWhichIsA("ScreenGui")
+	local gora = a.Y + (if gui and not gui.IgnoreGuiInset then GuiService:GetGuiInset().Y else 0)
+	if gora >= r.Max.Y then
+		return 0
+	end
+	local lewo = a.X - obecne
+	-- prawy zasięg z dziećmi wystającymi poza panel (krzyżyk zamykania), bez dużych teł i zasłon
+	local prawa = a.X + s.X
+	for _, d in panel:GetChildren() do
+		if d:IsA("GuiObject") and d.Visible and d.AbsoluteSize.X < s.X * 1.2 then
+			prawa = math.max(prawa, d.AbsolutePosition.X + d.AbsoluteSize.X)
+		end
+	end
+	local potrzeba = r.Min.X + 6 - lewo
+	local miejsce = prawaBezp - (prawa - obecne)
+	return math.floor(math.max(0, math.min(potrzeba, miejsce)))
+end
+
 -- pilnuje UIScale panelu przy każdej zmianie wielkości ekranu (obrót telefonu, zmiana okna)
 function CandyOkno.dopasuj(panel: Instance, ciasno: boolean?)
 	local s = panel:FindFirstChild("UIScale")
@@ -55,8 +134,27 @@ function CandyOkno.dopasuj(panel: Instance, ciasno: boolean?)
 	end
 	local uiScale: UIScale = s
 	local polaczenie: RBXScriptConnection? = nil
+	-- Karol 19.12: przesunięcie w prawo od przycisków Robloxa (opis przy przesuniecieOdPaska)
+	local baza: UDim2? = if panel:IsA("GuiObject") then panel.Position else nil
+	local function omin()
+		if not baza or not panel:IsA("GuiObject") then
+			return
+		end
+		local obecne = panel.Position.X.Offset - baza.X.Offset
+		local dx = przesuniecieOdPaska(panel, obecne)
+		if dx ~= obecne then
+			panel.Position = baza + UDim2.fromOffset(dx, 0)
+		end
+	end
+	if panel:IsA("GuiObject") then
+		panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(omin)
+		pcall(function()
+			GuiService:GetPropertyChangedSignal("TopbarInset" :: any):Connect(omin)
+		end)
+	end
 	local function ustaw()
 		uiScale.Scale = CandyOkno.skalaPanelu(panel, ciasno)
+		task.defer(omin)
 	end
 	local function podepnij()
 		if polaczenie then

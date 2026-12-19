@@ -297,4 +297,17 @@ if shared then
 		end
 	end
 end
+-- 4) Karol 19.12 (zadanie: uwagi z gry na telefonie, „grafiki, banery, dymki wolno się wczytują — przez parę sekund są
+-- rozpikselowane”): obrazy wpisane w skrypty klienta i moduły pakietów świata (walka, poradnik, potwory, pety), które
+-- leżą w Workspace albo w samych skryptach — lista generowana przez tools/grafiki_do_wczytania.py
+if shared then
+	local m = shared:FindFirstChild("GrafikiDoWczytania")
+	if m and m:IsA("ModuleScript") then
+		local ok, t = pcall(require, m)
+		if ok and typeof(t) == "table" then
+			zTabeli(pilne, (t :: any).pilne, 0)
+			zTabeli(reszta, (t :: any).reszta, 0)
+		end
+	end
+end
 zaplanuj()

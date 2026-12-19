@@ -19,10 +19,10 @@ local player = Players.LocalPlayer
 local hud = player:WaitForChild("PlayerGui"):WaitForChild("HUD") :: ScreenGui
 local drawer = hud:WaitForChild("QuestDrawer") :: Frame
 local tab = drawer:WaitForChild("Tab") :: ImageButton
+local TAB_X = tab.Position.X.Scale -- Karol 19.12: zakładka przesuwana przy zamkniętej szufladzie (opis przy ustaw)
 local WYSUN = tab.Image
 local SCHOWAJ = (drawer:WaitForChild("TabOpenArt") :: ImageLabel).Image
 local IKONY = { fish = "rbxassetid://140692028894580", gems = "rbxassetid://130974323293639" }
-local MARGINES = 8
 local RUCH = TweenInfo.new(0.28, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 
 type Quest = { nazwa: string, opis: string, postep: number, cel: number, nagroda: number, waluta: string, gotowe: boolean? }
@@ -91,8 +91,8 @@ local function rysujCandy()
 	-- panel kończy się pod ostatnim wierszem; zakładka trzyma się środka widocznej części
 	local wys = if n == 0 then 96 + 150 + 14 else 96 + n * 144 + 14
 	local panel = drawer:WaitForChild("Panel") :: Frame
-	panel.Size = UDim2.fromScale(1, wys / SZUFLADA_H)
-	tab.Position = UDim2.fromScale(tab.Position.X.Scale, wys / SZUFLADA_H / 2)
+	panel.Size = UDim2.new(1, panel.Size.X.Offset, wys / SZUFLADA_H, 0) -- Karol 19.12: X offset = tło do krawędzi ekranu
+	tab.Position = UDim2.new(tab.Position.X.Scale, tab.Position.X.Offset, wys / SZUFLADA_H / 2, 0)
 	local rog = panel:FindFirstChildOfClass("UICorner")
 	if rog then
 		rog.CornerRadius = UDim.new(36 / math.min(SZUFLADA_W, wys), 0)
@@ -127,15 +127,58 @@ local function rysuj()
 	end
 end
 
+-- Karol 19.12 (zadanie: uwagi z gry na telefonie, „pole questów po prawej powinno być przyklejone do boku ekranu”):
+-- HUD leży w bezpiecznym obszarze (ScreenInsets = CoreUISafeInsets), więc na telefonach z wycięciem szuflada wisiała
+-- ok. 47–59 px od prawej krawędzi. Teraz otwarta szuflada stoi przy krawędzi bezpiecznego obszaru (treść nie wchodzi
+-- pod wycięcie), a jej tło sięga samej krawędzi ekranu (HUD bez przycinania do bezpiecznego obszaru). Zamknięta
+-- szuflada chowa się cała za ekran, a zakładka zostaje przy krawędzi bezpiecznego obszaru: w poziomie wycięcie
+-- telefonu (kropla, wyspa) wypada na środku boku ekranu — dokładnie na wysokości zakładki.
+local CandyOknoMod = require(RS:WaitForChild("Shared"):WaitForChild("CandyOkno"))
+local function prawyMargines(): number
+	-- prawa krawędź HUD (bezpiecznego obszaru) z położenia samej szuflady: kotwica X = 1 + przesunięcie
+	local prawaHud = drawer.AbsolutePosition.X + drawer.AbsoluteSize.X - drawer.Position.X.Offset
+	local prawaEkranu = CandyOknoMod.prawaKrawedz()
+	if not prawaEkranu or drawer.AbsoluteSize.X < 2 then
+		return 0
+	end
+	return math.max(0, math.floor(prawaEkranu - prawaHud + 0.5))
+end
+
 local function ustaw(animuj: boolean)
 	kropka()
 	local y = drawer.Position.Y
-	local cel = if otwarta then UDim2.new(1, -MARGINES, y.Scale, y.Offset) else UDim2.new(1, drawer.AbsoluteSize.X, y.Scale, y.Offset)
+	local w = drawer.AbsoluteSize.X
+	local m = prawyMargines()
+	local tlo = drawer:FindFirstChild("Panel") :: Frame?
+	if tlo then
+		-- tło dalej w prawo o margines i o zapas na zaokrąglone rogi (te wypadają za ekran)
+		tlo.Size = UDim2.new(1, m + math.floor(w * 0.1), tlo.Size.Y.Scale, tlo.Size.Y.Offset)
+	end
+	if m > 0 then
+		pcall(function()
+			hud.ClipToDeviceSafeArea = false
+		end)
+	end
+	local cel, celZakladki
+	local ty = tab.Position.Y
+	if otwarta then
+		cel = UDim2.new(1, 0, y.Scale, y.Offset)
+		celZakladki = UDim2.new(TAB_X, 0, ty.Scale, ty.Offset)
+	elseif m > 0 then
+		-- szuflada cała za ekranem (z tłem), zakładka z powrotem przy krawędzi bezpiecznego obszaru
+		cel = UDim2.new(1, w + m + 2, y.Scale, y.Offset)
+		celZakladki = UDim2.new(0, -(m + 2), ty.Scale, ty.Offset)
+	else
+		cel = UDim2.new(1, math.floor(w * 0.98), y.Scale, y.Offset)
+		celZakladki = UDim2.new(TAB_X, 0, ty.Scale, ty.Offset)
+	end
 	tab.Image = if otwarta then SCHOWAJ else WYSUN
 	if animuj then
 		TS:Create(drawer, RUCH, { Position = cel }):Play()
+		TS:Create(tab, RUCH, { Position = celZakladki }):Play()
 	else
 		drawer.Position = cel
+		tab.Position = celZakladki
 	end
 end
 
@@ -149,9 +192,10 @@ tab.Activated:Connect(function()
 	end
 end)
 drawer:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-	if not otwarta then
-		ustaw(false)
-	end
+	ustaw(false)
+end)
+hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+	ustaw(false)
 end)
 
 local api = Instance.new("BindableFunction")
