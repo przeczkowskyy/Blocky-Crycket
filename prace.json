@@ -2,6 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T01:12:47+01:00",
- "prace": []
+ "aktualizacja": "2026-12-19T08:54:09+01:00",
+ "prace": [
+  {
+   "id": "czytelnosc-telefon",
+   "tytul": "Czytelne napisy na telefonie",
+   "stan": "w_toku",
+   "start": "2026-12-19T08:54:09+01:00",
+   "koniec_szacowany": "2026-12-19T11:54:09+01:00",
+   "aktualizacja": "2026-12-19T08:54:09+01:00",
+   "obszary": [
+    "src/client/**",
+    "src/shared/**",
+    "tools/studio/ui_okna_telefon.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
