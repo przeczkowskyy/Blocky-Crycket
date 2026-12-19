@@ -1,0 +1,91 @@
+{
+  "obrazy": {
+    "CandyHudIconTeleport": {
+      "plik": "assets/processed/CandyHud/CandyHudIconTeleport.png",
+      "sha256": "0b7268d9d73099063a3545527073f2f135fc2ed05c0c100c8381d778eb1b9ba3",
+      "operacja": "d4bb9be4-1189-4183-8db2-d01a180fa747",
+      "operacja_sha256": "0b7268d9d73099063a3545527073f2f135fc2ed05c0c100c8381d778eb1b9ba3",
+      "wgrano": "2026-12-19 09:03",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+      "decal": "80450891398755",
+      "moderacja_decal": "Approved",
+      "obraz": "85910015842568",
+      "wgrany_sha256": "0b7268d9d73099063a3545527073f2f135fc2ed05c0c100c8381d778eb1b9ba3",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "CandyHudIconEquipment": {
+      "plik": "assets/processed/CandyHud/CandyHudIconEquipment.png",
+      "sha256": "0545d5a6770ff2798693f32033f1b6f38c137682cfb89d3c35c32dcd4522c38f",
+      "operacja": "f0bbf5f8-ff4a-4528-b93f-efc90cc70107",
+      "operacja_sha256": "0545d5a6770ff2798693f32033f1b6f38c137682cfb89d3c35c32dcd4522c38f",
+      "wgrano": "2026-12-19 09:03",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+      "decal": "110641908547237",
+      "moderacja_decal": "Approved",
+      "obraz": "111396636625255",
+      "wgrany_sha256": "0545d5a6770ff2798693f32033f1b6f38c137682cfb89d3c35c32dcd4522c38f",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "CandyHudIconSkills": {
+      "plik": "assets/processed/CandyHud/CandyHudIconSkills.png",
+      "sha256": "dbd1cdeddd856b344ea6d9cbb3bc4ddb533dd03a9051bcada305a28e4f3b2e93",
+      "operacja": "75fa7341-7bea-4db6-a976-b4bd3f4fc237",
+      "operacja_sha256": "dbd1cdeddd856b344ea6d9cbb3bc4ddb533dd03a9051bcada305a28e4f3b2e93",
+      "wgrano": "2026-12-19 09:03",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+      "decal": "121094688185703",
+      "moderacja_decal": "Approved",
+      "obraz": "118365556807974",
+      "wgrany_sha256": "dbd1cdeddd856b344ea6d9cbb3bc4ddb533dd03a9051bcada305a28e4f3b2e93",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "CandyHudIconPets": {
+      "plik": "assets/processed/CandyHud/CandyHudIconPets.png",
+      "sha256": "87c102bfb7d5b3b53227299d5b882c2eea6d2177682a26f11fd9cee7d3db2ce3",
+      "operacja": "c20e19e1-fb00-4646-8c16-ba6639f8ef9b",
+      "operacja_sha256": "87c102bfb7d5b3b53227299d5b882c2eea6d2177682a26f11fd9cee7d3db2ce3",
+      "wgrano": "2026-12-19 09:03",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+      "decal": "102629601892363",
+      "moderacja_decal": "Approved",
+      "obraz": "96025743560638",
+      "wgrany_sha256": "87c102bfb7d5b3b53227299d5b882c2eea6d2177682a26f11fd9cee7d3db2ce3",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "CandyHudIconIndex": {
+      "plik": "assets/processed/CandyHud/CandyHudIconIndex.png",
+      "sha256": "e4a1ba7ea6dc763e87b72d4b53053fbca92ca17791ac91bca3b212dfcd86ca30",
+      "operacja": "5c32fe73-7006-4fb3-84ce-8054b7d5e024",
+      "operacja_sha256": "e4a1ba7ea6dc763e87b72d4b53053fbca92ca17791ac91bca3b212dfcd86ca30",
+      "wgrano": "2026-12-19 09:03",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+      "decal": "78903025673582",
+      "moderacja_decal": "Approved",
+      "obraz": "78683479752974",
+      "wgrany_sha256": "e4a1ba7ea6dc763e87b72d4b53053fbca92ca17791ac91bca3b212dfcd86ca30",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "CandyHudIconShop": {
+      "plik": "assets/processed/CandyHud/CandyHudIconShop.png",
+      "sha256": "dfde1d95546314a95dbee68dfcc2137f4414226b04c5fe46b0b0d05aa4efbaf3",
+      "operacja": "f6d8a4e9-8646-4211-a6c6-48c02313220a",
+      "operacja_sha256": "dfde1d95546314a95dbee68dfcc2137f4414226b04c5fe46b0b0d05aa4efbaf3",
+      "wgrano": "2026-12-19 09:03",
+      "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+      "decal": "96281108505971",
+      "moderacja_decal": "Approved",
+      "obraz": "92389540078201",
+      "wgrany_sha256": "dfde1d95546314a95dbee68dfcc2137f4414226b04c5fe46b0b0d05aa4efbaf3",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "HUD na telefonie: okrągła ikona przycisku",
+  "zgoda": "Karol 29.11.2026: ikony i obrazy do gry wgrywać bez pytania (pamięć zgód); zadanie 19.12: czytelny HUD na telefonie",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

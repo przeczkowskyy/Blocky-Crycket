@@ -294,6 +294,9 @@ local columns = { column }
 -- a przycisk przejmuje dotyk). Telefon rozpoznaje też PreferredInput = Touch; atrybut HUD „TelefonProba” (ustawiany
 -- w Play przez próbę na symulatorze, gdzie Studio zgłasza klawiaturę) włącza ten sam układ.
 local ukladKomputera = { anchor = column.AnchorPoint, size = column.Size, pos = column.Position }
+-- Karol 19.12 (zadanie: czytelne napisy na telefonie): siatka ikon telefonu — funkcje niżej, po zebraniu przycisków
+local ukladTelefonuHud: (() -> ())? = nil
+local przywrocTelefonHud: (() -> ())? = nil
 local function jestTelefon(): boolean
 	if hud:GetAttribute("TelefonProba") == true then
 		return true
@@ -322,8 +325,14 @@ local function ukladKolumny()
 		-- Telefon: kolumna zaczyna się tuż pod panelem gracza
 		column.AnchorPoint = Vector2.new(0, 0)
 		column.Size = UDim2.fromScale(1, COLUMN_H_MOBILE)
+		if ukladTelefonuHud then
+			ukladTelefonuHud() -- Karol 19.12: siatka 3 × 2 okrągłych ikon z napisami
+		end
 		podPanel()
 	else
+		if przywrocTelefonHud then
+			przywrocTelefonHud()
+		end
 		column.AnchorPoint, column.Size, column.Position = ukladKomputera.anchor, ukladKomputera.size, ukladKomputera.pos
 	end
 end
@@ -347,6 +356,170 @@ for _, row in ipairs(columns) do
 			b.Position = UDim2.fromScale(0.5, 0.5)
 			b.ImageTransparency = 0
 		end
+	end
+end
+
+------------------------------------------------ telefon: siatka okrągłych ikon, większy panel, pasek XP i szuflada
+-- Karol 19.12 (zadanie: czytelne napisy na telefonie — „Musimy poprawić czcionki i ich wielkość na telefonie”): na
+-- Galaxy A06 poziomo podłużne przyciski miały 71 × 20 px, a napisy na nich 6–10 px (pomiar
+-- tools/studio/ui_okna_telefon.py --min-napis 14). Na telefonie kolumna staje się siatką 3 × 2 okrągłych ikon
+-- (CandyHudIcon*, wycięte z grafik przycisków, ok. 13% wysokości ekranu = 47 px) z napisem pod każdą krojem Fredoka
+-- (D-254: Luckiest Guy w tytułach, Fredoka w treści) we wspólnym rozmiarze dobranym do najdłuższego napisu. Siatka
+-- kończy się mniej więcej w połowie ekranu, wyżej niż dawna kolumna, więc drążek ma więcej miejsca (Karol 17.12:
+-- „bloki zakładek … niewygodnie się chodzi”). Panel gracza ×1,3, pasek XP ×1,25 z wyższym napisem, szuflada questów
+-- ×1,35 (zakładka 22 px była za mała na palec). Na komputerze wszystko wraca do wartości z modelu.
+do
+	local TextService = game:GetService("TextService")
+	local IKONY_TELEFON = {
+		Teleport = "rbxassetid://85910015842568", Equipment = "rbxassetid://111396636625255",
+		Skills = "rbxassetid://118365556807974", Pets = "rbxassetid://96025743560638",
+		Index = "rbxassetid://78683479752974", Shop = "rbxassetid://92389540078201",
+	}
+	-- krótsze napisy na telefonie (jak skróty statystyk D-252): „EQUIPMENT” wymuszał 8 px na wszystkich napisach
+	local NAPISY_TELEFON = { Equipment = "EQUIP" }
+	local IKONA_H, NAPIS_H, ODSTEP_X, ODSTEP_Y = 0.13, 0.046, 0.05, 0.012 -- ułamki wysokości ekranu
+	local PANEL_TEL, XP_TEL, SZUFLADA_TEL = 1.3, 1.25, 1.35
+	local FREDOKA = Font.new("rbxasset://fonts/families/FredokaOne.json")
+	local drawer = hud:FindFirstChild("QuestDrawer") :: GuiObject?
+	local rozmiary0 = { panel = panel.Size, xp = xpPanel and xpPanel.Size, szuflada = drawer and drawer.Size }
+
+	local zapis: { [Instance]: { [string]: any } } = {}
+	local function ustaw(o: Instance?, props: { [string]: any })
+		if not o then
+			return
+		end
+		local z = zapis[o]
+		if not z then
+			z = {}
+			zapis[o] = z
+		end
+		for k, v in pairs(props) do
+			if z[k] == nil then
+				z[k] = (o :: any)[k]
+			end
+			(o :: any)[k] = v
+		end
+	end
+	local function razy(u: UDim2?, k: number): UDim2?
+		return u and UDim2.new(u.X.Scale * k, u.X.Offset * k, u.Y.Scale * k, u.Y.Offset * k)
+	end
+
+	-- ikony telefonu wczytane z góry (inaczej pierwsze otwarcie HUD pokazuje puste kółka)
+	local wczytane = false
+	local function wczytajIkony()
+		if wczytane then
+			return
+		end
+		wczytane = true
+		task.spawn(function()
+			local lista = {}
+			for _, id in pairs(IKONY_TELEFON) do
+				local o = Instance.new("ImageLabel")
+				o.Image = id
+				table.insert(lista, o)
+			end
+			pcall(function()
+				game:GetService("ContentProvider"):PreloadAsync(lista)
+			end)
+		end)
+	end
+
+	ukladTelefonuHud = function()
+		-- wysokość całego ekranu (warstwa HUD bywa niższa o pasek Robloxa — na A06 ok. 280 zamiast 359 px)
+		local kamera = workspace.CurrentCamera
+		local H = if kamera then kamera.ViewportSize.Y else hud.AbsoluteSize.Y
+		if H <= 2 then
+			return
+		end
+		wczytajIkony()
+		local D = math.floor(IKONA_H * H + 0.5)
+		local L = math.floor(NAPIS_H * H + 0.5)
+		local gx = math.floor(ODSTEP_X * H + 0.5)
+		local gy = math.floor(ODSTEP_Y * H + 0.5)
+		local szer, wys = 3 * D + 2 * gx, 2 * (D + L) + gy
+		ustaw(column, { Size = UDim2.fromOffset(szer, wys) })
+		ustaw(column:FindFirstChildWhichIsA("UIAspectRatioConstraint"), { AspectRatio = szer / wys })
+		ustaw(column:FindFirstChildWhichIsA("UIGridLayout"), {
+			CellSize = UDim2.fromOffset(D, D + L), CellPadding = UDim2.fromOffset(gx, gy),
+			FillDirection = Enum.FillDirection.Horizontal, FillDirectionMaxCells = 3,
+		})
+		for _, e in ipairs(buttons) do
+			local krotki = NAPISY_TELEFON[e.btn.Name]
+			if krotki then
+				for _, n in ipairs({ "Label", "LabelShadow" }) do
+					local l = e.btn:FindFirstChild(n)
+					if l and l:IsA("TextLabel") then
+						ustaw(l, { Text = krotki })
+					end
+				end
+			end
+		end
+		-- wspólny rozmiar napisu: największy ≤ 0,9 L, przy którym najdłuższy napis mieści się w D + gx
+		local rozm = math.max(math.floor(L * 0.9), 8)
+		while rozm > 8 do
+			local miesci = true
+			for _, e in ipairs(buttons) do
+				local l = e.btn:FindFirstChild("Label")
+				if l and l:IsA("TextLabel")
+					and TextService:GetTextSize(l.Text, rozm, Enum.Font.FredokaOne, Vector2.new(1e4, 1e4)).X > (D + gx) * 0.96 then
+					miesci = false
+					break
+				end
+			end
+			if miesci then
+				break
+			end
+			rozm -= 1
+		end
+		for _, e in ipairs(buttons) do
+			local b = e.btn
+			ustaw(b, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0),
+				Size = UDim2.fromScale(1, D / (D + L)), Image = IKONY_TELEFON[b.Name] or b.Image })
+			for _, n in ipairs({ "Label", "LabelShadow" }) do
+				local l = b:FindFirstChild(n)
+				if l and l:IsA("TextLabel") then
+					local dy = if n == "Label" then 1 else 1 + math.max(1, math.floor(rozm * 0.12 + 0.5))
+					ustaw(l, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, dy),
+						Size = UDim2.fromOffset(D + gx, L), TextScaled = false, TextSize = rozm, FontFace = FREDOKA,
+						TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center })
+				end
+			end
+		end
+		ustaw(panel, { Size = razy(rozmiary0.panel, PANEL_TEL) })
+		if xpPanel then
+			ustaw(xpPanel, { Size = razy(rozmiary0.xp, XP_TEL) })
+		end
+		if xpText then
+			-- napis XP wyższy niż sam pasek (0,62 zamiast 0,42 wysokości panelu), wyśrodkowany na pasku
+			ustaw(xpText, { Size = UDim2.fromScale(0.7168, 0.62), Position = UDim2.fromScale(0.1696, 0.213), FontFace = FREDOKA })
+		end
+		if drawer then
+			ustaw(drawer, { Size = razy(rozmiary0.szuflada, SZUFLADA_TEL) })
+		end
+	end
+
+	przywrocTelefonHud = function()
+		for o, z in pairs(zapis) do
+			for k, v in pairs(z) do
+				(o :: any)[k] = v
+			end
+		end
+		table.clear(zapis)
+	end
+
+	ukladKolumny()
+	hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		if jestTelefon() then
+			ukladKolumny()
+		end
+	end)
+	local kamera = workspace.CurrentCamera
+	if kamera then
+		kamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if jestTelefon() then
+				ukladKolumny()
+			end
+		end)
 	end
 end
 

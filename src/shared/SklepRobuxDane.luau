@@ -32,8 +32,9 @@ Dane.Sekcje = {
 		pozycje = {
 			{ id = "autopass", nazwa = "AUTO PASS", rodzaj = "pass", produkt = 2130740975, cena = 249, atrybut = "AutoPass",
 				ikona = "HexAutoFight", naklejka = "POPULAR",
-				opis = "Tap AUTO in a biome: your cat walks to the nearest monster, fights and moves on by itself. "
-					.. "Beat each monster 5 times first. Guardians: by hand." },
+				-- Karol 19.12 (zadanie: opis po D-303 — auto-walka od pierwszej walki, bez 5 własnych wygranych)
+				-- (krótko: na telefonie dłuższy opis nie mieścił się w karcie nawet w 8 px)
+				opis = "Tap AUTO in a biome: your cat finds monsters and fights by itself. Guardians: by hand." },
 			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 299, atrybut = "SkipPass",
 				ikona = "HexSkipFight",
 				opis = "SKIP button in biome fights: see the result at once instead of watching the fight. Forever." },

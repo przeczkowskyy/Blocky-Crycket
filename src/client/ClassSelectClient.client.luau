@@ -1147,6 +1147,13 @@ function T:dopasuj(t: Instance?)
 		r -= 1
 	end
 	l.TextSize = r
+	-- Karol 19.12 (zadanie: czytelne napisy na telefonie): OknoTelefon celuje teraz o 15% wyżej, a to dopasowanie
+	-- liczy tylko szerokość — docisk według prawdziwego TextFits pilnuje też wysokości pola
+	local n = 0
+	while l.TextFits == false and l.TextSize > c.min and n < 40 do
+		l.TextSize -= 1
+		n += 1
+	end
 end
 
 local podpietyRozmiar: { [Instance]: boolean } = {}

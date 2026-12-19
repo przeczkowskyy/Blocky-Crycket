@@ -29,6 +29,14 @@ local M = {}
 M.PX = 38 -- zwykły napis na telefonie (ok. 12,6 px ekranu A06)
 M.PX_MIN = 36 -- najmniejszy (ok. 11,4 px; okno na A06 ma skalę ok. 0,316, a TextBounds liczy całe piksele)
 M.GUZIK = 104 -- najmniejszy bok przycisku (ok. 34 px)
+-- Karol 19.12 (zadanie: czytelne napisy na telefonie — „Musimy poprawić czcionki i ich wielkość na telefonie”):
+-- każdy napis układu telefonu celuje o 15% wyżej niż podany rozmiar (dopasowanie i tak zmniejsza go do pola, najniżej
+-- do podanego minimum, więc nic nie wychodzi poza pole), a drobna treść (poniżej KROJ_PROG px projektu) w kroju
+-- Luckiest Guy przechodzi na Fredoka — D-254: Luckiest Guy w tytułach, Fredoka w treści; Luckiest Guy w kilku px
+-- zlewa się w plamy. Na komputerze bez zmian (T:przywroc oddaje krój; napisy napisStaly rysują się od nowa).
+M.SKALA_NAPISOW = 1.15
+M.KROJ_PROG = 48
+M.FREDOKA = Font.new("rbxasset://fonts/families/FredokaOne.json")
 
 function M.telefon(): boolean
 	return CandyOkno.telefon()
@@ -82,10 +90,34 @@ function M._rozmiar(t: Instance, px: number, min: number)
 		r -= 1
 	end
 	l.TextSize = r
+	-- Karol 19.12 (zadanie: czytelne napisy na telefonie): rozmiar pola liczony z Size bywa za duży (proporcje rodzica,
+	-- listy), więc na koniec docisk według prawdziwego TextFits silnika — od razu i po klatce, gdy pole ma już rozmiar
+	-- (tylko gdy pole ma już rozmiar na ekranie — okno schowane może mieć 0 × 0 i wtedy TextFits nic nie znaczy)
+	local function docisnij()
+		local a = l.AbsoluteSize
+		if not l.Parent or a.X < 2 or a.Y < 2 then
+			return
+		end
+		local n = 0
+		while l.TextFits == false and l.TextSize > min and n < 40 do
+			l.TextSize -= 1
+			n += 1
+		end
+	end
+	docisnij()
+	task.delay(0.1, docisnij)
 end
 
 -- Karol 18.12 (zadanie: kuźnia, EQ, Index na telefonie): napis rysowany na nowo przy każdym odświeżeniu — stały rozmiar
 -- (bez TextScaled) zmniejszany do min, gdy się nie mieści; bez zapamiętywania wartości (napis ginie przy przerysowaniu)
+-- Karol 19.12 (zadanie: czytelne napisy na telefonie): Luckiest Guy → Fredoka w drobnej treści (tytuły zostają)
+local function krojTresci(t: Instance, px: number, props: { [string]: any }?): Font?
+	if px >= M.KROJ_PROG or (props and props.FontFace ~= nil) then
+		return nil
+	end
+	return if czcionka(t) == Enum.Font.LuckiestGuy then M.FREDOKA else nil
+end
+
 function M.napisStaly(t: Instance?, px: number, min: number?, props: { [string]: any }?)
 	if not t then
 		return
@@ -94,6 +126,11 @@ function M.napisStaly(t: Instance?, px: number, min: number?, props: { [string]:
 	for k, v in pairs(props or {}) do
 		l[k] = v
 	end
+	local kroj = krojTresci(t, px, props)
+	if kroj then
+		l.FontFace = kroj
+	end
+	px = math.floor(px * M.SKALA_NAPISOW + 0.5) -- Karol 19.12: o 15% wyżej, dopasowanie pilnuje pola
 	l.TextScaled = false
 	local c = t:FindFirstChildOfClass("UITextSizeConstraint")
 	if c then
@@ -143,7 +180,12 @@ function M.nowy(): any
 		if not t then
 			return
 		end
+		local kroj = krojTresci(t, px, props) -- Karol 19.12: drobna treść krojem Fredoka
+		px = math.floor(px * M.SKALA_NAPISOW + 0.5) -- Karol 19.12: o 15% wyżej, dopasowanie pilnuje pola
 		local p: { [string]: any } = { TextScaled = false, TextSize = px }
+		if kroj then
+			p.FontFace = kroj
+		end
 		for k, v in pairs(props or {}) do
 			p[k] = v
 		end

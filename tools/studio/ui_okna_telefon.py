@@ -4,7 +4,10 @@
 
     python -B tools/studio/ui_okna_telefon.py <folder wyników poza repo> [--urzadzenie samsung_galaxy_a06]
                                               [--studio <id>] [--tylko Equipment,Pets] [--bez-telefonu]
-                                              [--czekaj 1.6] [--pety] [--okienka] [--wybor]
+                                              [--czekaj 1.6] [--pety] [--okienka] [--wybor] [--min-napis 11]
+
+--min-napis N (Karol 19.12, zadanie: czytelne napisy na telefonie): próg małego napisu w px ekranu (domyślnie 11);
+przy każdym małym napisie w wyniki.json jest też krój pisma („f”: LuckiestGuy, FredokaOne …).
 
 --wybor (Karol 19.12, zadanie: wybór klasy i rasy na telefonie): na ekranie wyboru pomiar każdej klasy i każdej rasy
 (strzałka w prawo z klawiatury między pomiarami — premie ras mają różne długości, Półbóg ma opis zamiast premii); potem
@@ -402,7 +405,10 @@ for _, o in obiekty do
 					local t = string.sub(tekst(o), 1, 30)
 					local k = t .. "|" .. o.Name
 					if not maleT[k] or maleT[k].h > h then
-						maleT[k] = { t = t, h = math.floor(h * 10 + 0.5) / 10, l = L, p = sciezka(o) }
+						-- Karol 19.12 (zadanie: czytelne napisy na telefonie): krój pisma małego napisu (Luckiest / Fredoka …)
+						local okR, ff = pcall(function() return o.FontFace.Family end)
+						local kroj = if okR and ff then (string.match(tostring(ff), "families/(%w+)") or tostring(ff)) else "?"
+						maleT[k] = { t = t, h = math.floor(h * 10 + 0.5) / 10, l = L, p = sciezka(o), f = kroj }
 					end
 				end
 				local okF, fits = pcall(function() return o.TextFits end)
@@ -440,6 +446,8 @@ while #wynik.wyciecie > 10 do table.remove(wynik.wyciecie) end
 for _, v in maleT do table.insert(wynik.male, v) end
 table.sort(wynik.male, function(a, b) return a.h < b.h end)
 wynik.male_n = #wynik.male
+wynik.male_kroje = {} -- Karol 19.12 (zadanie: czytelne napisy na telefonie): ile małych napisów w każdym kroju
+for _, v in wynik.male do wynik.male_kroje[v.f or "?"] = (wynik.male_kroje[v.f or "?"] or 0) + 1 end
 while #wynik.male > 16 do table.remove(wynik.male) end
 for _, v in guzT do table.insert(wynik.guziki, v) end
 table.sort(wynik.guziki, function(a, b) return math.min(a.s[1], a.s[2]) < math.min(b.s[1], b.s[2]) end)
@@ -773,7 +781,8 @@ def ocen(geo):
     male = geo.get("male") or []
     if male:
         uw.append("małe napisy (<%d px) %d: %s" % (MIN_TXT, geo.get("male_n", len(male)), ", ".join(
-            "„%s” %.1f px%s" % (x["t"], x["h"], (" (%d l.)" % x["l"]) if x.get("l", 1) > 1 else "") for x in male[:8])))
+            "„%s” %.1f px%s%s" % (x["t"], x["h"], (" (%d l.)" % x["l"]) if x.get("l", 1) > 1 else "",
+                                 (" " + x["f"][:4]) if x.get("f") else "") for x in male[:8])))
     guz = geo.get("guziki") or []
     if guz:
         uw.append("małe przyciski (<%d px) %d: %s" % (MIN_BTN, geo.get("guziki_n", len(guz)), ", ".join(
@@ -819,6 +828,10 @@ def main(argv):
     urz = argv[argv.index("--urzadzenie") + 1] if "--urzadzenie" in argv else "samsung_galaxy_a06"
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     tylko = argv[argv.index("--tylko") + 1].split(",") if "--tylko" in argv else None
+    # Karol 19.12 (zadanie: czytelne napisy na telefonie): wyższy próg małego napisu, np. --min-napis 14
+    global MIN_TXT
+    if "--min-napis" in argv:
+        MIN_TXT = int(argv[argv.index("--min-napis") + 1])
     telefon = "--bez-telefonu" not in argv
     czekaj_okno = float(argv[argv.index("--czekaj") + 1]) if "--czekaj" in argv else 1.6
     plan = [x for x in PLAN if not tylko or x[0] in tylko]
@@ -988,6 +1001,13 @@ def main(argv):
                                           'return tostring(h ~= nil and h.Enabled)', "Client"), 30)
             time.sleep(2.0)
             log("poradnik u klienta:", luau(CHOWAJ_PORADNIK, "Client"))
+            if telefon:
+                # Karol 19.12 (zadanie: czytelne napisy na telefonie): HUD rozpoznaje telefon po dotyku, a symulator
+                # Studio zgłasza klawiaturę — atrybut HUD „TelefonProba” włącza ten sam układ co na prawdziwym telefonie
+                log("HUD telefon:", luau('local h = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("HUD") '
+                                         'if h then h:SetAttribute("TelefonProba", true) end return tostring(h ~= nil)',
+                                         "Client"))
+                time.sleep(0.5)
             if "--pety" in argv:  # Karol 18.12 (zadanie: Pety na telefonie)
                 log("pety:", luau(PETY_SERWER, "Server"), "·", luau(PETY_KLIENT, "Client"))
                 time.sleep(1.0)
