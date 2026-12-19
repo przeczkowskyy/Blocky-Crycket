@@ -1,0 +1,19 @@
+{
+ "id": "r-20261219-093418-7718",
+ "tytul": "Telefon: czytelniejsze napisy — HUD z ikonami, okna Fredoka +15% (wersja 1787)",
+ "opis_md": "**Wersja 1787 (19.12, 09:30): czytelniejsze napisy na telefonie.**\n\n- **HUD:** zamiast sześciu wąskich przycisków (napisy 6–10 px) jest siatka 3 × 2 okrągłych ikon z napisem pod każdą (12 px). Na telefonie „EQUIP” zamiast „EQUIPMENT”, bo najdłuższy napis zmniejszał wszystkie. Panel gracza, pasek XP i szuflada questów są większe. Na komputerze nic się nie zmienia.\n- **Okna:** drobne napisy są krojem Fredoka (Luckiest Guy zostaje w tytułach, D-254) i o 15% większe. Jeśli napis nie mieści się w polu, sam się zmniejsza, więc nic nie jest ucięte. Najmniejszy napis ma teraz 11 px.\n- **Ograniczenie:** okna już zajmują całą wysokość ekranu telefonu, więc w EQ, kuźni i enchanterze różnica jest niewielka. Większych napisów nie da się zrobić bez osobnego układu telefonu dla każdego okna (tak jak 18.12 zrobiłem zakładkę SKILLS).\n- **Zrzut z iPhone’a w pionie** był sprzed wersji 1724. Od 18.12 wieczorem gra działa tylko poziomo, więc obcięte „CO 22, DE 27” już się nie pojawiają.\n- **Okno zakupu Roblox:** AUTO PASS, SKIP PASS i paczki Diamentów mają własne ikony. Opis AUTO PASS nie wspomina już o 5 wygranych.\n\nPomiar: Galaxy A06 poziomo, 799 × 359 (`tools/studio/ui_okna_telefon.py`).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-19T09:34:18+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "HUD",
+   "etykieta": "HUD"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
