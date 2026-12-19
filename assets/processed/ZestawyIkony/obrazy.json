@@ -14,17 +14,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Mag1_Helm": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png",
-      "sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
-      "operacja": "5eff951e-b57a-46e7-b84c-c139093ceee2",
-      "operacja_sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
-      "wgrano": "2026-11-28 23:49",
-      "decal": "125195533680911",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag1_Helm.png",
+      "sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "operacja": "7f433cca-3f30-4205-93f4-0e8b91e14350",
+      "operacja_sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "80906258096220",
       "moderacja_decal": "Approved",
-      "obraz": "90437744569730",
-      "wgrany_sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
+      "obraz": "125003704909187",
+      "wgrany_sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png",
+          "sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
+          "obraz": "90437744569730",
+          "decal": "125195533680911",
+          "wgrany_sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "5eff951e-b57a-46e7-b84c-c139093ceee2",
+          "operacja_sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
+          "wgrano": "2026-11-28 23:49",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag1_Klata": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Mag1_Klata.png",
@@ -105,17 +121,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Mag2_Pas": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png",
-      "sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
-      "operacja": "d6009b91-e13f-495a-821e-81622927047f",
-      "operacja_sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
-      "wgrano": "2026-11-28 23:49",
-      "decal": "101156466401039",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag2_Pas.png",
+      "sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "operacja": "f34f986b-35d2-432a-880f-a1f0d8e2b5de",
+      "operacja_sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "123824356560334",
       "moderacja_decal": "Approved",
-      "obraz": "121413074134141",
-      "wgrany_sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
+      "obraz": "127779041779483",
+      "wgrany_sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png",
+          "sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
+          "obraz": "121413074134141",
+          "decal": "101156466401039",
+          "wgrany_sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "d6009b91-e13f-495a-821e-81622927047f",
+          "operacja_sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
+          "wgrano": "2026-11-28 23:49",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag2_Rekawice": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Mag2_Rekawice.png",
@@ -131,17 +163,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Mag3_Buty": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png",
-      "sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
-      "operacja": "56b9835d-cb7f-40b4-ac0e-9ac4cd643988",
-      "operacja_sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
-      "wgrano": "2026-11-28 23:49",
-      "decal": "139879571659292",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag3_Buty.png",
+      "sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "operacja": "17422435-575a-4bc0-ba51-92ce10a0ae5f",
+      "operacja_sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "87883339665181",
       "moderacja_decal": "Approved",
-      "obraz": "127247430382773",
-      "wgrany_sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
+      "obraz": "117207764234495",
+      "wgrany_sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png",
+          "sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
+          "obraz": "127247430382773",
+          "decal": "139879571659292",
+          "wgrany_sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "56b9835d-cb7f-40b4-ac0e-9ac4cd643988",
+          "operacja_sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
+          "wgrano": "2026-11-28 23:49",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag3_Helm": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Helm.png",
@@ -170,17 +218,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Mag3_Pas": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png",
-      "sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
-      "operacja": "d03a9cac-07a5-43a5-86c9-a2776a98d1ef",
-      "operacja_sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
-      "wgrano": "2026-11-28 23:49",
-      "decal": "115304140535509",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag3_Pas.png",
+      "sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "operacja": "2e7c3325-2a86-4dba-b614-38eda6314faa",
+      "operacja_sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "116586309530317",
       "moderacja_decal": "Approved",
-      "obraz": "79230987774161",
-      "wgrany_sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
+      "obraz": "119219898438751",
+      "wgrany_sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png",
+          "sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
+          "obraz": "79230987774161",
+          "decal": "115304140535509",
+          "wgrany_sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "d03a9cac-07a5-43a5-86c9-a2776a98d1ef",
+          "operacja_sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
+          "wgrano": "2026-11-28 23:49",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag3_Rekawice": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Rekawice.png",
@@ -235,17 +299,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Mag4_Pas": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png",
-      "sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
-      "operacja": "cf0b262e-285c-4eee-89a8-2214e663fb19",
-      "operacja_sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
-      "wgrano": "2026-11-28 23:50",
-      "decal": "98015626150377",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag4_Pas.png",
+      "sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "operacja": "30959ab5-1ab2-4004-8cfd-b83ca1285801",
+      "operacja_sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "126874835274358",
       "moderacja_decal": "Approved",
-      "obraz": "104268898754120",
-      "wgrany_sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
+      "obraz": "117507326730474",
+      "wgrany_sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png",
+          "sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
+          "obraz": "104268898754120",
+          "decal": "98015626150377",
+          "wgrany_sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "cf0b262e-285c-4eee-89a8-2214e663fb19",
+          "operacja_sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
+          "wgrano": "2026-11-28 23:50",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag4_Rekawice": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Mag4_Rekawice.png",
@@ -365,17 +445,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Zwiadowca2_Pas": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png",
-      "sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
-      "operacja": "a97ef2df-2707-4630-baac-1433b5ebfa8e",
-      "operacja_sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
-      "wgrano": "2026-11-28 23:50",
-      "decal": "117889238174449",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca2_Pas.png",
+      "sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "operacja": "aae9f92c-6f00-4d71-a138-09cf198d7389",
+      "operacja_sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "139296156797702",
       "moderacja_decal": "Approved",
-      "obraz": "90045178771057",
-      "wgrany_sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
+      "obraz": "121945840619598",
+      "wgrany_sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png",
+          "sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
+          "obraz": "90045178771057",
+          "decal": "117889238174449",
+          "wgrany_sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "a97ef2df-2707-4630-baac-1433b5ebfa8e",
+          "operacja_sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
+          "wgrano": "2026-11-28 23:50",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Zwiadowca2_Rekawice": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Rekawice.png",
@@ -404,17 +500,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Zwiadowca3_Helm": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png",
-      "sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
-      "operacja": "c42136f3-a5c2-45ce-b96c-ddbe92003205",
-      "operacja_sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
-      "wgrano": "2026-11-28 23:51",
-      "decal": "90174531312681",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca3_Helm.png",
+      "sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "operacja": "35f891c7-9bb4-4c56-bdad-ca8540ef9465",
+      "operacja_sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "100134841109954",
       "moderacja_decal": "Approved",
-      "obraz": "94182440168085",
-      "wgrany_sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
+      "obraz": "111232405304866",
+      "wgrany_sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png",
+          "sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
+          "obraz": "94182440168085",
+          "decal": "90174531312681",
+          "wgrany_sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "c42136f3-a5c2-45ce-b96c-ddbe92003205",
+          "operacja_sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
+          "wgrano": "2026-11-28 23:51",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Zwiadowca3_Klata": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Klata.png",
@@ -508,17 +620,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Zwiadowca4_Rekawice": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png",
-      "sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
-      "operacja": "c69e5ff4-a617-4167-865e-53a91eb3eb0b",
-      "operacja_sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
-      "wgrano": "2026-11-28 23:51",
-      "decal": "114552556367067",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca4_Rekawice.png",
+      "sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "operacja": "01d5f6e9-e3d1-490a-bd7d-2877465f92fa",
+      "operacja_sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "126091478865224",
       "moderacja_decal": "Approved",
-      "obraz": "118480537717648",
-      "wgrany_sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
+      "obraz": "72587241329444",
+      "wgrany_sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png",
+          "sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
+          "obraz": "118480537717648",
+          "decal": "114552556367067",
+          "wgrany_sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "c69e5ff4-a617-4167-865e-53a91eb3eb0b",
+          "operacja_sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
+          "wgrano": "2026-11-28 23:51",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     }
   },
   "opis_zestawu": "Ikony zestawów zbroi Lasu (Mag, Zwiadowca) — Higgsfield Glossy Ink, 28.11.2026",

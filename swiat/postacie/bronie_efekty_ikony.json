@@ -57,18 +57,34 @@
       "moderacja": "Approved"
     },
     "legenda_lowca_ognikow": {
-      "plik": "assets/processed/BronieEfektyIkony/legenda_lowca_ognikow.png",
-      "sha256": "30bced674195a26ede8bbb8246e576ce2e8a8dc9b61f9f224f2b87acf2d1c496",
-      "operacja": "f28d1210-da24-4932-8d43-d85968c625fc",
-      "operacja_sha256": "30bced674195a26ede8bbb8246e576ce2e8a8dc9b61f9f224f2b87acf2d1c496",
-      "wgrano": "2026-12-03 16:57",
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_lowca_ognikow.png",
+      "sha256": "35b479fc980789c2f331289bfd76649a2f687f0ef057703395e4f445b5518996",
+      "operacja": "f2cc7b51-10eb-4918-a082-c29e5c891b91",
+      "operacja_sha256": "35b479fc980789c2f331289bfd76649a2f687f0ef057703395e4f445b5518996",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (ikony legend, Unique i tarcz Wojownika do okien gry): wgrywanie ikon dozwolone",
-      "decal": "102928344256702",
+      "decal": "79895573262133",
       "moderacja_decal": "Approved",
-      "obraz": "116672786450974",
-      "wgrany_sha256": "30bced674195a26ede8bbb8246e576ce2e8a8dc9b61f9f224f2b87acf2d1c496",
+      "obraz": "106772955730757",
+      "wgrany_sha256": "35b479fc980789c2f331289bfd76649a2f687f0ef057703395e4f445b5518996",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/legenda_lowca_ognikow.png",
+          "sha256": "30bced674195a26ede8bbb8246e576ce2e8a8dc9b61f9f224f2b87acf2d1c496",
+          "obraz": "116672786450974",
+          "decal": "102928344256702",
+          "wgrany_sha256": "30bced674195a26ede8bbb8246e576ce2e8a8dc9b61f9f224f2b87acf2d1c496",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "f28d1210-da24-4932-8d43-d85968c625fc",
+          "operacja_sha256": "30bced674195a26ede8bbb8246e576ce2e8a8dc9b61f9f224f2b87acf2d1c496",
+          "wgrano": "2026-12-03 16:57",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "legenda_pancernik": {
       "plik": "assets/processed/BronieEfektyIkony/legenda_pancernik.png",
@@ -169,18 +185,34 @@
       "moderacja": "Approved"
     },
     "tarcza_parasol_plazowy": {
-      "plik": "assets/processed/BronieEfektyIkony/tarcza_parasol_plazowy.png",
-      "sha256": "0b1be6bdd777eaf2757fd9308927710d159c0159f003041b55b3d0fd611fb08d",
-      "operacja": "840bd790-34da-4f3b-9e10-88859fa2983f",
-      "operacja_sha256": "0b1be6bdd777eaf2757fd9308927710d159c0159f003041b55b3d0fd611fb08d",
-      "wgrano": "2026-12-03 16:57",
+      "plik": "assets/processed/IkonyPrzeswity1912/tarcza_parasol_plazowy.png",
+      "sha256": "4af0d7e607ebe3958a22679ef3a7377d9c28673cfc129c8010b9a3fb03571d08",
+      "operacja": "cb8ed2bf-4e84-4817-813b-81a53817bf3d",
+      "operacja_sha256": "4af0d7e607ebe3958a22679ef3a7377d9c28673cfc129c8010b9a3fb03571d08",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 14.11 i 29.11.2026: modele, tekstury i ikony do gry B&C bez pytania, póki gra jest w testach; zlecenie 3.12.2026 (ikony legend, Unique i tarcz Wojownika do okien gry): wgrywanie ikon dozwolone",
-      "decal": "125663318083570",
+      "decal": "80003753620973",
       "moderacja_decal": "Approved",
-      "obraz": "85102310828535",
-      "wgrany_sha256": "0b1be6bdd777eaf2757fd9308927710d159c0159f003041b55b3d0fd611fb08d",
+      "obraz": "100730021329397",
+      "wgrany_sha256": "4af0d7e607ebe3958a22679ef3a7377d9c28673cfc129c8010b9a3fb03571d08",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/tarcza_parasol_plazowy.png",
+          "sha256": "0b1be6bdd777eaf2757fd9308927710d159c0159f003041b55b3d0fd611fb08d",
+          "obraz": "85102310828535",
+          "decal": "125663318083570",
+          "wgrany_sha256": "0b1be6bdd777eaf2757fd9308927710d159c0159f003041b55b3d0fd611fb08d",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "840bd790-34da-4f3b-9e10-88859fa2983f",
+          "operacja_sha256": "0b1be6bdd777eaf2757fd9308927710d159c0159f003041b55b3d0fd611fb08d",
+          "wgrano": "2026-12-03 16:57",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "tarcza_plaster_ananasa": {
       "plik": "assets/processed/BronieEfektyIkony/tarcza_plaster_ananasa.png",

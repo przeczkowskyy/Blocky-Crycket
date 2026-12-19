@@ -91,12 +91,12 @@ return {
 	unique_smok_helm = "rbxassetid://104378648616482", -- Hełm Smoczego Rycerza Burzy
 	unique_smok_klata = "rbxassetid://82707981585926", -- Zbroja Smoczego Rycerza Burzy
 	unique_smok_rekawice = "rbxassetid://71237656186053", -- Rękawice Smoczego Rycerza Burzy
-	unique_smok_pas = "rbxassetid://78129795906418", -- Pas Smoczego Rycerza Burzy
+	unique_smok_pas = "rbxassetid://113881759480712", -- Pas Smoczego Rycerza Burzy
 	unique_smok_buty = "rbxassetid://124854094541548", -- Buty Smoczego Rycerza Burzy
 	unique_ninja_helm = "rbxassetid://78135695723720", -- Kaptur Ninja Księżycowego Cienia
 	unique_ninja_klata = "rbxassetid://107941106289417", -- Strój Ninja Księżycowego Cienia
 	unique_ninja_rekawice = "rbxassetid://128501946680584", -- Rękawice Ninja Księżycowego Cienia
-	unique_ninja_pas = "rbxassetid://81594623351517", -- Pas Ninja Księżycowego Cienia
+	unique_ninja_pas = "rbxassetid://128097618389079", -- Pas Ninja Księżycowego Cienia
 	unique_ninja_buty = "rbxassetid://101204368859569", -- Buty Ninja Księżycowego Cienia
 	unique_arcykot_helm = "rbxassetid://123675472489112", -- Kapelusz Kosmicznego Arcykota
 	unique_arcykot_klata = "rbxassetid://126318439558050", -- Szata Kosmicznego Arcykota
@@ -106,23 +106,23 @@ return {
 	legenda_krol_topieli_helm = "rbxassetid://81044660662212", -- Hełm Króla Topieli
 	legenda_krol_topieli_klata = "rbxassetid://138855671621254", -- Kirys Króla Topieli
 	legenda_krol_topieli_rekawice = "rbxassetid://128339688223359", -- Rękawice Króla Topieli
-	legenda_krol_topieli_pas = "rbxassetid://134388421443890", -- Pas Króla Topieli
+	legenda_krol_topieli_pas = "rbxassetid://116534126294144", -- Pas Króla Topieli
 	legenda_krol_topieli_buty = "rbxassetid://71510325030565", -- Buty Króla Topieli
 	legenda_lowca_ognikow_helm = "rbxassetid://87327926517264", -- Kaptur Łowcy Błędnych Ogników
 	legenda_lowca_ognikow_klata = "rbxassetid://103826822625012", -- Strój Łowcy Błędnych Ogników
 	legenda_lowca_ognikow_rekawice = "rbxassetid://76987649883042", -- Rękawice Łowcy Błędnych Ogników
-	legenda_lowca_ognikow_pas = "rbxassetid://117557714453580", -- Pas Łowcy Błędnych Ogników
+	legenda_lowca_ognikow_pas = "rbxassetid://118602692198421", -- Pas Łowcy Błędnych Ogników
 	legenda_lowca_ognikow_buty = "rbxassetid://124771668925479", -- Buty Łowcy Błędnych Ogników
 	legenda_arcydruid_helm = "rbxassetid://124197765621357", -- Kapelusz Arcydruida Pradawnej Ropuchy
 	legenda_arcydruid_klata = "rbxassetid://91232953568347", -- Szata Arcydruida Pradawnej Ropuchy
 	legenda_arcydruid_rekawice = "rbxassetid://106295240158243", -- Rękawice Arcydruida Pradawnej Ropuchy
 	legenda_arcydruid_pas = "rbxassetid://118619031357561", -- Pas Arcydruida Pradawnej Ropuchy
-	legenda_arcydruid_buty = "rbxassetid://117624355345106", -- Buty Arcydruida Pradawnej Ropuchy
+	legenda_arcydruid_buty = "rbxassetid://115222550059953", -- Buty Arcydruida Pradawnej Ropuchy
 	legenda_pancernik_helm = "rbxassetid://104213270778936", -- Hełm Pancernika Ruin
 	legenda_pancernik_klata = "rbxassetid://115913916641932", -- Kirys Pancernika Ruin
 	legenda_pancernik_rekawice = "rbxassetid://115414708019642", -- Rękawice Pancernika Ruin
 	legenda_pancernik_pas = "rbxassetid://86890838177815", -- Pas Pancernika Ruin
-	legenda_pancernik_buty = "rbxassetid://73030003533822", -- Buty Pancernika Ruin
+	legenda_pancernik_buty = "rbxassetid://71974247746931", -- Buty Pancernika Ruin
 	legenda_jaguar_helm = "rbxassetid://118280685141693", -- Maska Jaguara Cienia
 	legenda_jaguar_klata = "rbxassetid://127143087138263", -- Peleryna Jaguara Cienia
 	legenda_jaguar_rekawice = "rbxassetid://73337418531891", -- Pazury Jaguara Cienia
@@ -136,7 +136,7 @@ return {
 	-- zbroje gładkie krain, zestawy zwykłe i epickie — Bagno (swiat/postacie/zbroje_gladkie_ikony.py luau)
 	bagno_flisak_helm = "rbxassetid://91343258338430", -- Słomkowy Kapelusz Flisaka
 	bagno_flisak_klata = "rbxassetid://135030550968158", -- Kamizelka Ratunkowa z Korków
-	bagno_flisak_rekawice = "rbxassetid://83747432215576", -- Rękawice z Dętki
+	bagno_flisak_rekawice = "rbxassetid://82500577945698", -- Rękawice z Dętki
 	bagno_flisak_pas = "rbxassetid://121897707901671", -- Pas z Liny Cumowniczej
 	bagno_flisak_buty = "rbxassetid://82045077243975", -- Kalosze z Kotwiczką
 	bagno_muchomor_helm = "rbxassetid://101700848752357", -- Hełm z Kapelusza Muchomora
@@ -154,7 +154,7 @@ return {
 	bagno_klodoklap_rekawice = "rbxassetid://92458988052658", -- Rękawice-Paszcze
 	bagno_klodoklap_pas = "rbxassetid://71281592054101", -- Pas z Zębów
 	bagno_klodoklap_buty = "rbxassetid://71362648514608", -- Buty z Pazurami
-	bagno_szperacz_helm = "rbxassetid://126103538732264", -- Kaptur z Sieci Rybackiej
+	bagno_szperacz_helm = "rbxassetid://93155378937112", -- Kaptur z Sieci Rybackiej
 	bagno_szperacz_klata = "rbxassetid://135707031331427", -- Kurtka z Worka Jutowego
 	bagno_szperacz_rekawice = "rbxassetid://82864485117761", -- Rękawice Wędkarskie bez Palców
 	bagno_szperacz_pas = "rbxassetid://117962357413172", -- Pas z Pływakami
@@ -203,7 +203,7 @@ return {
 	dzungla_ananas_helm = "rbxassetid://136600254666397", -- Hełm z Ananasa
 	dzungla_ananas_klata = "rbxassetid://89324811031891", -- Zbroja z Łusek Ananasa
 	dzungla_ananas_rekawice = "rbxassetid://126242463348831", -- Rękawice z Liści
-	dzungla_ananas_pas = "rbxassetid://139332727495815", -- Pas z Plastrami Ananasa
+	dzungla_ananas_pas = "rbxassetid://140321211166850", -- Pas z Plastrami Ananasa
 	dzungla_ananas_buty = "rbxassetid://110578345832021", -- Buty z Łupin
 	dzungla_pirat_helm = "rbxassetid://85092925013045", -- Kapelusz Pirata z Papugą na Rondzie
 	dzungla_pirat_klata = "rbxassetid://140458373695306", -- Kamizelka w Pióra
@@ -213,9 +213,9 @@ return {
 	dzungla_poszukiwacz_helm = "rbxassetid://109257708493759", -- Kapelusz z Lupą przy Rondzie
 	dzungla_poszukiwacz_klata = "rbxassetid://101400976718773", -- Kamizelka z Kieszeniami na Mapy
 	dzungla_poszukiwacz_rekawice = "rbxassetid://137632096041392", -- Rękawice bez Palców
-	dzungla_poszukiwacz_pas = "rbxassetid://78135774571261", -- Pas z Kompasem i Latarką
+	dzungla_poszukiwacz_pas = "rbxassetid://80770865149131", -- Pas z Kompasem i Latarką
 	dzungla_poszukiwacz_buty = "rbxassetid://97724756610573", -- Buty Trekkingowe
-	dzungla_banan_helm = "rbxassetid://77778641028108", -- Opaska z Liścia Banana
+	dzungla_banan_helm = "rbxassetid://93318779123616", -- Opaska z Liścia Banana
 	dzungla_banan_klata = "rbxassetid://133765492016766", -- Kurtka z Liści Bananowca
 	dzungla_banan_rekawice = "rbxassetid://131838807222660", -- Rękawice ze Skórki Banana
 	dzungla_banan_pas = "rbxassetid://139297997642034", -- Pas z Kiścią Bananów
@@ -243,22 +243,22 @@ return {
 	dzungla_kaplan_slonca_helm = "rbxassetid://85827779700639", -- Tiara Słońca
 	dzungla_kaplan_slonca_klata = "rbxassetid://88139689124606", -- Szata Kapłana Słońca
 	dzungla_kaplan_slonca_rekawice = "rbxassetid://79963296942719", -- Rękawice ze Złotymi Pierścieniami
-	dzungla_kaplan_slonca_pas = "rbxassetid://101451126148830", -- Szarfa z Jadeitem
+	dzungla_kaplan_slonca_pas = "rbxassetid://129736639097598", -- Szarfa z Jadeitem
 	dzungla_kaplan_slonca_buty = "rbxassetid://136863034817947", -- Sandały z Jadeitem
 	-- D-285 (16.12.2026): epickie zbroje Dżungli Wojownika i Zwiadowcy
 	dzungla_straznik_slonca_helm = "rbxassetid://129863703825929", -- Hełm Strażnika Słońca
 	dzungla_straznik_slonca_klata = "rbxassetid://95275109415901", -- Kirys Strażnika Słońca
 	dzungla_straznik_slonca_rekawice = "rbxassetid://107017456611659", -- Rękawice Strażnika Słońca
-	dzungla_straznik_slonca_pas = "rbxassetid://79084527774592", -- Szarfa z Krążkiem Jadeitu
+	dzungla_straznik_slonca_pas = "rbxassetid://102887658798038", -- Szarfa z Krążkiem Jadeitu
 	dzungla_straznik_slonca_buty = "rbxassetid://126225335143249", -- Buty Strażnika Słońca
 	dzungla_zloty_jaguar_helm = "rbxassetid://78947841748463", -- Kaptur Złotego Jaguara
 	dzungla_zloty_jaguar_klata = "rbxassetid://123256712368126", -- Kamizelka Złotego Jaguara
 	dzungla_zloty_jaguar_rekawice = "rbxassetid://103198298786846", -- Rękawice Złotego Jaguara
-	dzungla_zloty_jaguar_pas = "rbxassetid://106282198820797", -- Pas z Głową Jaguara
+	dzungla_zloty_jaguar_pas = "rbxassetid://124776069584711", -- Pas z Głową Jaguara
 	dzungla_zloty_jaguar_buty = "rbxassetid://79433755973622", -- Buty Złotego Jaguara
 	-- bronie legend i Unique oraz tarcze (ikony z bronie_efekty_ikony.py, wgrane 3.12; dopisane 5.12.2026)
 	legenda_krol_topieli = "rbxassetid://74326997345861", -- Szabla Króla Topieli
-	legenda_lowca_ognikow = "rbxassetid://116672786450974", -- Łuk Łowcy Błędnych Ogników
+	legenda_lowca_ognikow = "rbxassetid://106772955730757", -- Łuk Łowcy Błędnych Ogników
 	legenda_arcydruid = "rbxassetid://111716705929837", -- Kostur Pradawnej Ropuchy
 	legenda_pancernik = "rbxassetid://88225851621591", -- Kamienny Młot Pancernika Ruin
 	legenda_jaguar = "rbxassetid://95255994129198", -- Łuk Jaguara Cienia
@@ -268,7 +268,7 @@ return {
 	tarcza_packa_na_muchy = "rbxassetid://81221437771537", -- Wielka Packa na Muchy
 	tarcza_pancerz_klodoklapa = "rbxassetid://83674522778272", -- Tarcza z Pancerza Kłodokłapa
 	tarcza_muszla_przyplywu = "rbxassetid://90844639567320", -- Muszla Przypływu
-	tarcza_parasol_plazowy = "rbxassetid://85102310828535", -- Parasol Plażowy
+	tarcza_parasol_plazowy = "rbxassetid://100730021329397", -- Parasol Plażowy
 	tarcza_plaster_ananasa = "rbxassetid://115684515434168", -- Plaster Ananasa
 	tarcza_kolo_sterowe = "rbxassetid://105185378092680", -- Koło Sterowe
 	tarcza_zwiniety_pancernik = "rbxassetid://83051618119419", -- Zwinięty Pancernik
@@ -281,7 +281,7 @@ return {
 
 	-- Paweł 5.12: przedmioty z puli kuźni bez ikony w EQ — numery ikon już wgranych (bronie_klas_sklep.json,
 	-- pula_wojownika_sklep.json: pole ikona_roblox; Shared.StrojeKota: zestawy Maga i Zwiadowcy).
-	bagno_komarza_szpada = "rbxassetid://117674847525009",
+	bagno_komarza_szpada = "rbxassetid://95236233748581",
 	bagno_kostur_bulgotnika = "rbxassetid://135963095953779",
 	bagno_kostur_swietlikow = "rbxassetid://90167252582020",
 	bagno_kostur_zarodnikow = "rbxassetid://132085132957457",
@@ -289,9 +289,9 @@ return {
 	bagno_luk_wazki = "rbxassetid://80724430664324",
 	bagno_miecz_z_huby = "rbxassetid://93201803467754",
 	bagno_miecz_z_wiosla = "rbxassetid://72364528640454",
-	bagno_proca_z_drewna = "rbxassetid://95675667681300",
+	bagno_proca_z_drewna = "rbxassetid://93305522399956",
 	bagno_trzcinowy_luk = "rbxassetid://124155063451310",
-	bagno_wedka_czarodzieja = "rbxassetid://128320871571268",
+	bagno_wedka_czarodzieja = "rbxassetid://96233050814726",
 	bagno_zebata_szabla = "rbxassetid://111575403425962",
 	dzungla_ananasowy_miecz = "rbxassetid://86113164738546",
 	dzungla_bananowy_luk = "rbxassetid://95271794710209",
@@ -300,55 +300,55 @@ return {
 	dzungla_kostur_slonca = "rbxassetid://116719499137381",
 	dzungla_luk_jaguara = "rbxassetid://116735594395482",
 	dzungla_luk_z_mapa = "rbxassetid://115590358257710",
-	dzungla_maczeta_turysty = "rbxassetid://121803418052850",
+	dzungla_maczeta_turysty = "rbxassetid://140583302350274",
 	dzungla_ostrze_slonca = "rbxassetid://114795956570772",
 	dzungla_papuzi_kostur = "rbxassetid://115654964529174",
-	dzungla_pierzasta_szabla = "rbxassetid://117583096104106",
+	dzungla_pierzasta_szabla = "rbxassetid://112188354018266",
 	dzungla_teczowy_luk = "rbxassetid://135072666030727",
 	kot_rycerz_giermek_buty = "rbxassetid://97259880437856",
 	kot_rycerz_giermek_helm = "rbxassetid://129875560833568",
 	kot_rycerz_giermek_pas = "rbxassetid://78187700762075",
 	kot_rycerz_giermek_rekawice = "rbxassetid://72289604538265",
 	kot_rycerz_giermek_zbroja = "rbxassetid://122604405046313",
-	kot_rycerz_kuchenny_buty = "rbxassetid://86835381189285",
+	kot_rycerz_kuchenny_buty = "rbxassetid://75503365640109",
 	kot_rycerz_kuchenny_helm = "rbxassetid://77738192299272",
-	kot_rycerz_kuchenny_pas = "rbxassetid://102847764474829",
+	kot_rycerz_kuchenny_pas = "rbxassetid://71948742040455",
 	kot_rycerz_kuchenny_rekawice = "rbxassetid://94923959709983",
 	kot_rycerz_kuchenny_zbroja = "rbxassetid://101390785026876",
-	kot_rycerz_mleczarz_buty = "rbxassetid://77280736882200",
-	kot_rycerz_mleczarz_helm = "rbxassetid://108546333540156",
-	kot_rycerz_mleczarz_pas = "rbxassetid://101400027083085",
+	kot_rycerz_mleczarz_buty = "rbxassetid://91922687123907",
+	kot_rycerz_mleczarz_helm = "rbxassetid://81264707907618",
+	kot_rycerz_mleczarz_pas = "rbxassetid://131522532744728",
 	kot_rycerz_mleczarz_rekawice = "rbxassetid://109413311140494",
 	kot_rycerz_mleczarz_zbroja = "rbxassetid://81662841201487",
 	kot_rycerz_podworkowy_buty = "rbxassetid://113802568434461",
-	kot_rycerz_podworkowy_helm = "rbxassetid://106507236896997",
-	kot_rycerz_podworkowy_pas = "rbxassetid://138913063631490",
+	kot_rycerz_podworkowy_helm = "rbxassetid://78494036904170",
+	kot_rycerz_podworkowy_pas = "rbxassetid://85040849242537",
 	kot_rycerz_podworkowy_rekawice = "rbxassetid://111823587101810",
-	kot_rycerz_podworkowy_zbroja = "rbxassetid://107257965435487",
+	kot_rycerz_podworkowy_zbroja = "rbxassetid://120753870272992",
 	kot_rycerz_targowy_buty = "rbxassetid://80931693461587",
-	kot_rycerz_targowy_helm = "rbxassetid://85448560282548",
-	kot_rycerz_targowy_pas = "rbxassetid://113347002587646",
+	kot_rycerz_targowy_helm = "rbxassetid://84034481672965",
+	kot_rycerz_targowy_pas = "rbxassetid://78841238191882",
 	kot_rycerz_targowy_rekawice = "rbxassetid://123998222649177",
-	kot_rycerz_targowy_zbroja = "rbxassetid://83691518909884",
+	kot_rycerz_targowy_zbroja = "rbxassetid://138039569574098",
 	mag_filcowe_buty = "rbxassetid://129947272813512",
 	mag_kamizelka_alchemika = "rbxassetid://77479542618705",
 	mag_kapcie_z_pomponem = "rbxassetid://129150219589015",
 	mag_kapelusz_z_gazety = "rbxassetid://129405089441086",
 	mag_mitenki_w_gwiazdki = "rbxassetid://78943014467997",
-	mag_pantofle_z_zawijasem = "rbxassetid://127247430382773",
-	mag_pas_alchemika = "rbxassetid://104268898754120",
-	mag_pas_z_fiolkami = "rbxassetid://79230987774161",
+	mag_pantofle_z_zawijasem = "rbxassetid://117207764234495",
+	mag_pas_alchemika = "rbxassetid://117507326730474",
+	mag_pas_z_fiolkami = "rbxassetid://119219898438751",
 	mag_peleryna_z_obrusa = "rbxassetid://133138002626959",
 	mag_rekawice_alchemika = "rbxassetid://128746503555394",
 	mag_rekawice_do_zmywania = "rbxassetid://114480681049219",
 	mag_rekawiczki_kuglarza = "rbxassetid://124470476283721",
 	mag_sandaly_pielgrzyma = "rbxassetid://126354225583221",
-	mag_szarfa_w_gwiazdki = "rbxassetid://121413074134141",
+	mag_szarfa_w_gwiazdki = "rbxassetid://127779041779483",
 	mag_szata_z_zaslony = "rbxassetid://104095275220528",
 	mag_szlafmyca_medrca = "rbxassetid://102652518917669",
 	mag_szlafrok_w_gwiazdki = "rbxassetid://104149953303796",
 	mag_sznur_od_szlafroka = "rbxassetid://78941108705922",
-	mag_szpiczasty_lejek = "rbxassetid://90437744569730",
+	mag_szpiczasty_lejek = "rbxassetid://125003704909187",
 	mag_turban_z_recznika = "rbxassetid://123670045689634",
 	zwiad_buty_klusownika = "rbxassetid://101295966689043",
 	zwiad_czapka_grzybiarza = "rbxassetid://109275688056238",
@@ -359,21 +359,21 @@ return {
 	zwiad_kurtka_z_kory = "rbxassetid://106027991326372",
 	zwiad_lapcie_z_lyka = "rbxassetid://96746354595308",
 	zwiad_mokasyny_z_lisci = "rbxassetid://103050476060534",
-	zwiad_opaska_z_lopianu = "rbxassetid://94182440168085",
+	zwiad_opaska_z_lopianu = "rbxassetid://111232405304866",
 	zwiad_opaski_lucznika = "rbxassetid://136581914737467",
 	zwiad_pas_klusownika = "rbxassetid://135195733772087",
 	zwiad_pas_z_szyszkami = "rbxassetid://105122953562143",
-	zwiad_pas_zbieracza = "rbxassetid://90045178771057",
+	zwiad_pas_zbieracza = "rbxassetid://121945840619598",
 	zwiad_pasek_z_pnacza = "rbxassetid://90066664659030",
 	zwiad_plaszcz_z_mchu = "rbxassetid://123584891660857",
-	zwiad_rekawice_z_pajeczyny = "rbxassetid://118480537717648",
+	zwiad_rekawice_z_pajeczyny = "rbxassetid://72587241329444",
 	zwiad_rekawice_zbieracza_jagod = "rbxassetid://126948012934357",
 	zwiad_rekawiczki_bez_palcow = "rbxassetid://120742399007443",
 	zwiad_trampki_wiewiorki = "rbxassetid://93811294216306",
 	-- 10.12.2026 (Paweł: przedmioty bez ikon w oknach): ikony były wgrane 2–3.12, brakowało ich tylko w tym rejestrze;
 	-- obrazy z swiat/postacie/ikony_pula_wojownika.json (miecze Wojownika) i bronie_efekty_ikony.json (Unique, tarcza)
 	kot_rycerz_podworkowy_miecz = "rbxassetid://114765253048783", -- Picket Fence Sword
-	kot_rycerz_targowy_miecz = "rbxassetid://107844754088946", -- Butcher Bob's Cleaver
+	kot_rycerz_targowy_miecz = "rbxassetid://108093884918688", -- Butcher Bob's Cleaver
 	kot_rycerz_kuchenny_miecz = "rbxassetid://122677540930082", -- Fireplace Poker
 	kot_rycerz_mleczarz_miecz = "rbxassetid://78066438015897", -- Rusty Cutlass
 	kot_rycerz_giermek_miecz = "rbxassetid://136911362770737", -- Squire's Sword
@@ -396,20 +396,20 @@ return {
 	las_legenda_jelen_pas = "rbxassetid://101633749400598", -- Spirit Stag Belt
 	las_legenda_jelen_rekawice = "rbxassetid://71489196981225", -- Spirit Stag Gloves
 	las_legenda_zoladz = "rbxassetid://114848185450772", -- Golden Acorn Scepter
-	las_legenda_zoladz_buty = "rbxassetid://83838454281710", -- Golden Acorn Boots
+	las_legenda_zoladz_buty = "rbxassetid://120158757260410", -- Golden Acorn Boots
 	las_legenda_zoladz_helm = "rbxassetid://78205034047148", -- Golden Acorn Helm
 	las_legenda_zoladz_klata = "rbxassetid://108415646771550", -- Golden Acorn Robe
 	las_legenda_zoladz_pas = "rbxassetid://108716892334218", -- Golden Acorn Belt
 	las_legenda_zoladz_rekawice = "rbxassetid://132336922439418", -- Golden Acorn Gloves
 	-- 16.12.2026 (D-285, agent Karola): epiki Lasu „Leśny Troll” (Wojownik), „Cierniowy Wilk” (Zwiadowca), „Leśny Szlam” (Mag) — rejestr swiat/postacie/sety_las_ikony.json
 	las_epik_szlam = "rbxassetid://88969828072200", -- Slime Staff
-	las_epik_szlam_buty = "rbxassetid://133482819885332", -- Slime Sorcerer Boots
+	las_epik_szlam_buty = "rbxassetid://70725097392176", -- Slime Sorcerer Boots
 	las_epik_szlam_helm = "rbxassetid://100230541970663", -- Slime Sorcerer Hat
 	las_epik_szlam_klata = "rbxassetid://99226800865687", -- Slime Sorcerer Robes
 	las_epik_szlam_pas = "rbxassetid://133709970109986", -- Slime Sorcerer Sash
 	las_epik_szlam_rekawice = "rbxassetid://104417144180321", -- Slime Sorcerer Mittens
-	las_epik_troll = "rbxassetid://135471481149977", -- Troll Stone Cleaver
-	las_epik_troll_buty = "rbxassetid://97921916460355", -- Forest Troll Boots
+	las_epik_troll = "rbxassetid://82755956222253", -- Troll Stone Cleaver
+	las_epik_troll_buty = "rbxassetid://71551092935473", -- Forest Troll Boots
 	las_epik_troll_helm = "rbxassetid://83880502573395", -- Forest Troll Skull
 	las_epik_troll_klata = "rbxassetid://132643904071254", -- Forest Troll Armor
 	las_epik_troll_pas = "rbxassetid://88343966791853", -- Forest Troll Belt
@@ -418,7 +418,7 @@ return {
 	las_epik_wilk_buty = "rbxassetid://72513849338062", -- Thorn Wolf Boots
 	las_epik_wilk_helm = "rbxassetid://103459119379318", -- Thorn Wolf Hood
 	las_epik_wilk_klata = "rbxassetid://135465559868317", -- Thorn Wolf Garb
-	las_epik_wilk_pas = "rbxassetid://123749294604944", -- Thorn Wolf Belt
+	las_epik_wilk_pas = "rbxassetid://128919107074090", -- Thorn Wolf Belt
 	las_epik_wilk_rekawice = "rbxassetid://132726463710950", -- Thorn Wolf Paws
 	-- Karol 17.12.2026 (zadanie: kuźnia Pustyni — D-299): legendy Pustyni Lv 40 — rejestr swiat/postacie/sety_pustynia_ikony.json
 	pustynia_legenda_faraon = "rbxassetid://73711964221258", -- Cat Pharaoh Scepter
@@ -442,10 +442,10 @@ return {
 	tarcza_zegar_sloneczny = "rbxassetid://139374683909591", -- Sundial Shield
 	-- Karol 18.12.2026 (zadanie: epiki Pustyni — D-299): epiki Pustyni Lv 38 — rejestr swiat/postacie/sety_pustynia_ikony.json
 	pustynia_epik_cierniogon = "rbxassetid://131019617218599", -- Cactus Bead Bow
-	pustynia_epik_cierniogon_buty = "rbxassetid://117122050041732", -- Thorntail Boots
+	pustynia_epik_cierniogon_buty = "rbxassetid://103682642844208", -- Thorntail Boots
 	pustynia_epik_cierniogon_helm = "rbxassetid://74147820048013", -- Thorntail Hood
 	pustynia_epik_cierniogon_klata = "rbxassetid://82929264563607", -- Thorntail Vest
-	pustynia_epik_cierniogon_pas = "rbxassetid://104552709735979", -- Thorntail Belt
+	pustynia_epik_cierniogon_pas = "rbxassetid://74336856823432", -- Thorntail Belt
 	pustynia_epik_cierniogon_rekawice = "rbxassetid://106172330842393", -- Thorntail Mitts
 	pustynia_epik_piaskowir = "rbxassetid://102951923124528", -- Sand Planet Staff
 	pustynia_epik_piaskowir_buty = "rbxassetid://137853707245754", -- Sandwhirl Boots
@@ -453,8 +453,8 @@ return {
 	pustynia_epik_piaskowir_klata = "rbxassetid://101998597008683", -- Sandwhirl Robe
 	pustynia_epik_piaskowir_pas = "rbxassetid://81852157333036", -- Sandwhirl Sash
 	pustynia_epik_piaskowir_rekawice = "rbxassetid://125918402165682", -- Dust Vortex Gloves
-	pustynia_epik_skarabeusz = "rbxassetid://118326126925370", -- Sand Flail
-	pustynia_epik_skarabeusz_buty = "rbxassetid://117863882165726", -- Scarab Boots
+	pustynia_epik_skarabeusz = "rbxassetid://83688069187358", -- Sand Flail
+	pustynia_epik_skarabeusz_buty = "rbxassetid://78258241988131", -- Scarab Boots
 	pustynia_epik_skarabeusz_helm = "rbxassetid://87880164991917", -- Scarab Helm
 	pustynia_epik_skarabeusz_klata = "rbxassetid://134526370004487", -- Scarab Plate
 	pustynia_epik_skarabeusz_pas = "rbxassetid://116411528201328", -- Scarab Belt
@@ -462,19 +462,19 @@ return {
 	tarcza_zwiniety_skarabeusz = "rbxassetid://72939992566668", -- Curled Scarab Shield
 	-- Karol 18.12.2026 (zadanie: rzadkie Pustyni — D-299): rzadkie Pustyni Lv 35 — rejestr swiat/postacie/sety_pustynia_ikony.json
 	pustynia_rzadki_astronom = "rbxassetid://111644891067994", -- Star Astronomer Staff
-	pustynia_rzadki_astronom_buty = "rbxassetid://98864652555773", -- Star Astronomer Boots
+	pustynia_rzadki_astronom_buty = "rbxassetid://89652256815318", -- Star Astronomer Boots
 	pustynia_rzadki_astronom_helm = "rbxassetid://78436131509426", -- Star Astronomer Hat
 	pustynia_rzadki_astronom_klata = "rbxassetid://124144256735090", -- Star Astronomer Robe
 	pustynia_rzadki_astronom_pas = "rbxassetid://103805064126186", -- Star Astronomer Belt
 	pustynia_rzadki_astronom_rekawice = "rbxassetid://118158533678180", -- Star Astronomer Gloves
-	pustynia_rzadki_karawana = "rbxassetid://76292902195502", -- Caravan Guard Scimitar
+	pustynia_rzadki_karawana = "rbxassetid://139646544822752", -- Caravan Guard Scimitar
 	pustynia_rzadki_karawana_buty = "rbxassetid://109590974099937", -- Caravan Guard Sandals
-	pustynia_rzadki_karawana_helm = "rbxassetid://72292022884717", -- Caravan Guard Turban
+	pustynia_rzadki_karawana_helm = "rbxassetid://107146549914708", -- Caravan Guard Turban
 	pustynia_rzadki_karawana_klata = "rbxassetid://101684676169958", -- Caravan Guard Vest
 	pustynia_rzadki_karawana_pas = "rbxassetid://81959151226882", -- Caravan Guard Belt
 	pustynia_rzadki_karawana_rekawice = "rbxassetid://85204614704471", -- Caravan Guard Wraps
 	pustynia_rzadki_wydmy = "rbxassetid://107089127503651", -- Dune Runner Bow
-	pustynia_rzadki_wydmy_buty = "rbxassetid://109207911427947", -- Dune Runner Boots
+	pustynia_rzadki_wydmy_buty = "rbxassetid://81557532272105", -- Dune Runner Boots
 	pustynia_rzadki_wydmy_helm = "rbxassetid://130630064879949", -- Dune Runner Hood
 	pustynia_rzadki_wydmy_klata = "rbxassetid://78858557255024", -- Dune Runner Jacket
 	pustynia_rzadki_wydmy_pas = "rbxassetid://72150838266219", -- Dune Runner Belt
@@ -483,7 +483,7 @@ return {
 	-- Karol 18.12.2026 (zadanie: zwykłe Pustyni — D-299): zwykłe Pustyni Lv 31 i 33 — rejestr swiat/postacie/sety_pustynia_ikony.json
 	pustynia_zwykly_daktyle = "rbxassetid://99478460464477", -- Date Picker Bow
 	pustynia_zwykly_daktyle_buty = "rbxassetid://74167376258543", -- Date Picker Boots
-	pustynia_zwykly_daktyle_helm = "rbxassetid://112824969641478", -- Date Picker Straw Hat
+	pustynia_zwykly_daktyle_helm = "rbxassetid://114217350553880", -- Date Picker Straw Hat
 	pustynia_zwykly_daktyle_klata = "rbxassetid://116074720283586", -- Date Picker Vest
 	pustynia_zwykly_daktyle_pas = "rbxassetid://127554263404632", -- Date Picker Belt
 	pustynia_zwykly_daktyle_rekawice = "rbxassetid://133166744764810", -- Date Picker Gloves
@@ -494,19 +494,19 @@ return {
 	pustynia_zwykly_kaktus_pas = "rbxassetid://91712305994502", -- Cactus Brawler Belt
 	pustynia_zwykly_kaktus_rekawice = "rbxassetid://125659284579237", -- Cactus Brawler Gloves
 	pustynia_zwykly_latawiec = "rbxassetid://121780995466324", -- Kite Flyer Bow
-	pustynia_zwykly_latawiec_buty = "rbxassetid://91939829900742", -- Kite Flyer Sneakers
-	pustynia_zwykly_latawiec_helm = "rbxassetid://131905413456321", -- Kite Flyer Cap
+	pustynia_zwykly_latawiec_buty = "rbxassetid://82427812541102", -- Kite Flyer Sneakers
+	pustynia_zwykly_latawiec_helm = "rbxassetid://88993708361507", -- Kite Flyer Cap
 	pustynia_zwykly_latawiec_klata = "rbxassetid://92056984758924", -- Kite Flyer Jacket
 	pustynia_zwykly_latawiec_pas = "rbxassetid://75150993592650", -- Kite Flyer Belt
-	pustynia_zwykly_latawiec_rekawice = "rbxassetid://84727118155159", -- Kite Flyer Gloves
-	pustynia_zwykly_piaskownica = "rbxassetid://87125225072718", -- Sandbox Knight Shovel
+	pustynia_zwykly_latawiec_rekawice = "rbxassetid://88662578524911", -- Kite Flyer Gloves
+	pustynia_zwykly_piaskownica = "rbxassetid://126823311409246", -- Sandbox Knight Shovel
 	pustynia_zwykly_piaskownica_buty = "rbxassetid://81225644295551", -- Sandbox Knight Boots
-	pustynia_zwykly_piaskownica_helm = "rbxassetid://98428519434132", -- Sandbox Knight Bucket
+	pustynia_zwykly_piaskownica_helm = "rbxassetid://101410320188489", -- Sandbox Knight Bucket
 	pustynia_zwykly_piaskownica_klata = "rbxassetid://99011176983603", -- Sandbox Knight Vest
 	pustynia_zwykly_piaskownica_pas = "rbxassetid://73143396073554", -- Sandbox Knight Belt
 	pustynia_zwykly_piaskownica_rekawice = "rbxassetid://134643287959035", -- Sandbox Knight Gloves
 	pustynia_zwykly_plazowicz = "rbxassetid://87715903590277", -- Sunbather Parasol
-	pustynia_zwykly_plazowicz_buty = "rbxassetid://91709731511668", -- Sunbather Flip-flops
+	pustynia_zwykly_plazowicz_buty = "rbxassetid://131458599478952", -- Sunbather Flip-flops
 	pustynia_zwykly_plazowicz_helm = "rbxassetid://123715823494213", -- Sunbather Hat
 	pustynia_zwykly_plazowicz_klata = "rbxassetid://102553590572646", -- Sunbather Robe
 	pustynia_zwykly_plazowicz_pas = "rbxassetid://126049257577408", -- Sunbather Belt
@@ -515,10 +515,10 @@ return {
 	pustynia_zwykly_zaklinacz_buty = "rbxassetid://83072982901616", -- Snake Charmer Boots
 	pustynia_zwykly_zaklinacz_helm = "rbxassetid://91638759341833", -- Snake Charmer Turban
 	pustynia_zwykly_zaklinacz_klata = "rbxassetid://101658913896392", -- Snake Charmer Vest
-	pustynia_zwykly_zaklinacz_pas = "rbxassetid://137802365721092", -- Snake Charmer Sash
+	pustynia_zwykly_zaklinacz_pas = "rbxassetid://98199706732890", -- Snake Charmer Sash
 	pustynia_zwykly_zaklinacz_rekawice = "rbxassetid://136401257513872", -- Snake Charmer Gloves
 	tarcza_lisc_opuncji = "rbxassetid://122575830110837", -- Prickly Pear Pad Shield
-	tarcza_sito = "rbxassetid://84609177518504", -- Sieve Shield
+	tarcza_sito = "rbxassetid://134980202505867", -- Sieve Shield
 	-- Karol 18.12 (zadanie: stare bronie zestawów): 20 dawnych broni zestawów pod nowymi id klasyk_<stare id> — nowe
 	-- ikony (rejestr swiat/postacie/bronie_stare_zestawy_ikony.json), katalog bronie_stare_zestawy_sklep.json
 	klasyk_rycerz_miecz = "rbxassetid://81010050184802", -- Knight's Greatsword
@@ -530,10 +530,10 @@ return {
 	klasyk_rycerz_bagno_tarcza = "rbxassetid://92592552118742", -- Shell Shield
 	klasyk_rycerz_dzungla_tarcza = "rbxassetid://95377076124464", -- Sun Shield
 	klasyk_zwiadowca_sztylet = "rbxassetid://136342241782570", -- Scout's Dagger
-	klasyk_zwiadowca_luk = "rbxassetid://89984496576157", -- Bow with Quiver
+	klasyk_zwiadowca_luk = "rbxassetid://75365862073221", -- Bow with Quiver
 	klasyk_zwiadowca_las_luk = "rbxassetid://134825195562101", -- Grove Bow with Quiver
 	klasyk_zwiadowca_las_sztylet = "rbxassetid://125722778432812", -- Hunting Knife
-	klasyk_zwiadowca_bagno_luk = "rbxassetid://83835737849642", -- Bone Bow with Quiver
+	klasyk_zwiadowca_bagno_luk = "rbxassetid://110239621815852", -- Bone Bow with Quiver
 	klasyk_zwiadowca_bagno_sztylet = "rbxassetid://125796490709734", -- Drowned Fang
 	klasyk_zwiadowca_dzungla_luk = "rbxassetid://133723271709086", -- Sun Bow with Quiver
 	klasyk_zwiadowca_dzungla_sztylet = "rbxassetid://132873610224209", -- Jade Sickle
@@ -541,4 +541,8 @@ return {
 	klasyk_kot_mag_las_kostur = "rbxassetid://72885321546473", -- Root Staff
 	klasyk_kot_mag_bagno_kostur = "rbxassetid://123068628471512", -- Skull Staff
 	klasyk_kot_mag_dzungla_kostur = "rbxassetid://140604302004047", -- Sun Scepter
+
+	-- Karol 19.12.2026 (gra na telefonie: „bronie UI mają przesmyki białego”): 67 ikon bez białego tła zamkniętego w
+	-- konturze (łuk, kabłąki, uchwyty, między butami, wnętrza pasów) — nowe numery podmienione w wierszach wyżej; rejestr
+	-- assets/processed/IkonyPrzeswity1912/obrazy.json (pole zastepuje = stary numer), narzędzie tools/ikony_przeswity.py
 }

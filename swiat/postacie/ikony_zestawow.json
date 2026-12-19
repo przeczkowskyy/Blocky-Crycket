@@ -22,23 +22,39 @@
       "zestaw_bron": "Różdżka z Patyka",
       "bron_ikona": "ItemStickWand",
       "slot": "hełm",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png",
-      "sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag1_Helm.png",
+      "sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_mag.png",
       "komorka_arkusza": {
         "wiersz": 1,
         "kolumna": 1
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "125195533680911",
-      "moderacja_decal": null,
-      "obraz": "90437744569730",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "7f433cca-3f30-4205-93f4-0e8b91e14350",
+      "operacja_sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "80906258096220",
+      "moderacja_decal": "Approved",
+      "obraz": "125003704909187",
+      "wgrany_sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png",
+          "sha256": "0c3187270889451888913e05a5b46a8706541f099c0cc0aca3f391f56473cdca",
+          "obraz": "90437744569730",
+          "decal": "125195533680911",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag1_Klata": {
       "nazwa": "Szlafrok w Gwiazdki",
@@ -222,23 +238,39 @@
       "zestaw_bron": "Kostur z Miotły",
       "bron_ikona": "ItemBroomStaff",
       "slot": "pas",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png",
-      "sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag2_Pas.png",
+      "sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_mag.png",
       "komorka_arkusza": {
         "wiersz": 2,
         "kolumna": 4
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "101156466401039",
-      "moderacja_decal": null,
-      "obraz": "121413074134141",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "f34f986b-35d2-432a-880f-a1f0d8e2b5de",
+      "operacja_sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "123824356560334",
+      "moderacja_decal": "Approved",
+      "obraz": "127779041779483",
+      "wgrany_sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png",
+          "sha256": "34009d92196d021599174b601724fd4daa94507de5a065cd053f9406ebf64174",
+          "obraz": "121413074134141",
+          "decal": "101156466401039",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag2_Buty": {
       "nazwa": "Sandały Pielgrzyma",
@@ -347,23 +379,39 @@
       "zestaw_bron": "Wałek Czarodziejski",
       "bron_ikona": "ItemMagicRollingPin",
       "slot": "pas",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png",
-      "sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag3_Pas.png",
+      "sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_mag.png",
       "komorka_arkusza": {
         "wiersz": 3,
         "kolumna": 4
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "115304140535509",
-      "moderacja_decal": null,
-      "obraz": "79230987774161",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "2e7c3325-2a86-4dba-b614-38eda6314faa",
+      "operacja_sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "116586309530317",
+      "moderacja_decal": "Approved",
+      "obraz": "119219898438751",
+      "wgrany_sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png",
+          "sha256": "9b38e885fc14d1095a094554195999d93b7dc6035c86ae7986aa4f9f4516ac7d",
+          "obraz": "79230987774161",
+          "decal": "115304140535509",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag3_Buty": {
       "nazwa": "Pantofle z Zawijasem",
@@ -372,23 +420,39 @@
       "zestaw_bron": "Wałek Czarodziejski",
       "bron_ikona": "ItemMagicRollingPin",
       "slot": "buty",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png",
-      "sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag3_Buty.png",
+      "sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_mag.png",
       "komorka_arkusza": {
         "wiersz": 3,
         "kolumna": 5
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "139879571659292",
-      "moderacja_decal": null,
-      "obraz": "127247430382773",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "17422435-575a-4bc0-ba51-92ce10a0ae5f",
+      "operacja_sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "87883339665181",
+      "moderacja_decal": "Approved",
+      "obraz": "117207764234495",
+      "wgrany_sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png",
+          "sha256": "84bc98fff27fc7ada3914c77164b52d0eef7208b9aa5df48a70dbbace70587af",
+          "obraz": "127247430382773",
+          "decal": "139879571659292",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag4_Helm": {
       "nazwa": "Turban z Ręcznika",
@@ -472,23 +536,39 @@
       "zestaw_bron": "Różdżka ze Świeczki",
       "bron_ikona": "ItemCandleWand",
       "slot": "pas",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png",
-      "sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag4_Pas.png",
+      "sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_mag.png",
       "komorka_arkusza": {
         "wiersz": 4,
         "kolumna": 4
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "98015626150377",
-      "moderacja_decal": null,
-      "obraz": "104268898754120",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "30959ab5-1ab2-4004-8cfd-b83ca1285801",
+      "operacja_sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "126874835274358",
+      "moderacja_decal": "Approved",
+      "obraz": "117507326730474",
+      "wgrany_sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png",
+          "sha256": "26ba2639c804c9bc8feaff26651bad99857567bff66001fbaddb620a778ef85e",
+          "obraz": "104268898754120",
+          "decal": "98015626150377",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Mag4_Buty": {
       "nazwa": "Filcowe Buty",
@@ -722,23 +802,39 @@
       "zestaw_bron": "Łuk z Wieszaka",
       "bron_ikona": "ItemHangerBow",
       "slot": "pas",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png",
-      "sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca2_Pas.png",
+      "sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_zwiadowca.png",
       "komorka_arkusza": {
         "wiersz": 2,
         "kolumna": 4
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "117889238174449",
-      "moderacja_decal": null,
-      "obraz": "90045178771057",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "aae9f92c-6f00-4d71-a138-09cf198d7389",
+      "operacja_sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "139296156797702",
+      "moderacja_decal": "Approved",
+      "obraz": "121945840619598",
+      "wgrany_sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png",
+          "sha256": "35f79199b4f31259e725462711945247977a69d1a268834451aa3e7bb29a2ca8",
+          "obraz": "90045178771057",
+          "decal": "117889238174449",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Zwiadowca2_Buty": {
       "nazwa": "Łapcie z Łyka",
@@ -772,23 +868,39 @@
       "zestaw_bron": "Nóż do Masła",
       "bron_ikona": "ItemButterKnife",
       "slot": "hełm",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png",
-      "sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca3_Helm.png",
+      "sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_zwiadowca.png",
       "komorka_arkusza": {
         "wiersz": 3,
         "kolumna": 1
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "90174531312681",
-      "moderacja_decal": null,
-      "obraz": "94182440168085",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "35f891c7-9bb4-4c56-bdad-ca8540ef9465",
+      "operacja_sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "100134841109954",
+      "moderacja_decal": "Approved",
+      "obraz": "111232405304866",
+      "wgrany_sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png",
+          "sha256": "d9594cdfe99078db0f73f82b95b888778d6e5f59ab21113b2a20d8b91e391f38",
+          "obraz": "94182440168085",
+          "decal": "90174531312681",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Zwiadowca3_Klata": {
       "nazwa": "Kubrak Drwala",
@@ -947,23 +1059,39 @@
       "zestaw_bron": "Sztylet z Szyszki",
       "bron_ikona": "ItemPineconeDagger",
       "slot": "rękawice",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png",
-      "sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca4_Rekawice.png",
+      "sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_zwiadowca.png",
       "komorka_arkusza": {
         "wiersz": 4,
         "kolumna": 3
       },
-      "operacja": null,
-      "operacja_sha256": null,
-      "wgrano": null,
-      "decal": "114552556367067",
-      "moderacja_decal": null,
-      "obraz": "118480537717648",
-      "wgrany_sha256": null,
-      "uzycie_gry": false,
+      "operacja": "01d5f6e9-e3d1-490a-bd7d-2877465f92fa",
+      "operacja_sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "126091478865224",
+      "moderacja_decal": "Approved",
+      "obraz": "72587241329444",
+      "wgrany_sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "uzycie_gry": true,
       "moderacja": "Approved",
-      "moderacja_sprawdzona": null
+      "moderacja_sprawdzona": null,
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png",
+          "sha256": "8edafcd316ce2d8ecca3d2e2e7a7ed273d71ea74255f6daa2d09f33960da3aa1",
+          "obraz": "118480537717648",
+          "decal": "114552556367067",
+          "wgrany_sha256": null,
+          "moderacja": "Approved",
+          "moderacja_decal": null,
+          "operacja": null,
+          "operacja_sha256": null,
+          "wgrano": null,
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Zwiadowca4_Pas": {
       "nazwa": "Pas Kłusownika",
@@ -1926,18 +2054,34 @@
       "pula": "Bagno, Lv 11–20",
       "stopien": 1,
       "slot": "broń",
-      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
-      "sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno1_Mag.png",
+      "sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
       "komorka_arkusza": {
         "wiersz": 1,
         "kolumna": 2
       },
-      "obraz": "128320871571268",
-      "decal": "121577316991824",
+      "obraz": "96233050814726",
+      "decal": "89826314815628",
       "moderacja": "Approved",
-      "uzycie_gry": false,
-      "wgrano": "2026-11-29 11:34"
+      "uzycie_gry": true,
+      "wgrano": "2026-12-19 12:14",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
+          "sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+          "obraz": "128320871571268",
+          "decal": "121577316991824",
+          "moderacja": "Approved",
+          "wgrano": "2026-11-29 11:34",
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ],
+      "wgrany_sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
+      "moderacja_decal": "Approved",
+      "operacja": "bdfc0fc0-3cf0-4137-b813-aca9ecfa2f31",
+      "operacja_sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9"
     },
     "Bron_Bagno1_Zwiadowca": {
       "nazwa": "Proca z Wyrzuconego Drewna",
@@ -1946,18 +2090,34 @@
       "pula": "Bagno, Lv 11–20",
       "stopien": 1,
       "slot": "broń",
-      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
-      "sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno1_Zwiadowca.png",
+      "sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
       "komorka_arkusza": {
         "wiersz": 1,
         "kolumna": 3
       },
-      "obraz": "95675667681300",
-      "decal": "120155815801762",
+      "obraz": "93305522399956",
+      "decal": "119639936406708",
       "moderacja": "Approved",
-      "uzycie_gry": false,
-      "wgrano": "2026-11-29 11:34"
+      "uzycie_gry": true,
+      "wgrano": "2026-12-19 12:14",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
+          "sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+          "obraz": "95675667681300",
+          "decal": "120155815801762",
+          "moderacja": "Approved",
+          "wgrano": "2026-11-29 11:34",
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ],
+      "wgrany_sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
+      "moderacja_decal": "Approved",
+      "operacja": "1b18f359-d786-456f-bfa9-c6e92cad2e0f",
+      "operacja_sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c"
     },
     "Bron_Dzungla1_Wojownik": {
       "nazwa": "Maczeta Turysty",
@@ -1966,18 +2126,34 @@
       "pula": "Dżungla, Lv 21–30",
       "stopien": 1,
       "slot": "broń",
-      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
-      "sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Dzungla1_Wojownik.png",
+      "sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
       "komorka_arkusza": {
         "wiersz": 1,
         "kolumna": 4
       },
-      "obraz": "121803418052850",
-      "decal": "94983729965422",
+      "obraz": "140583302350274",
+      "decal": "78868868764172",
       "moderacja": "Approved",
-      "uzycie_gry": false,
-      "wgrano": "2026-11-29 11:36"
+      "uzycie_gry": true,
+      "wgrano": "2026-12-19 12:20",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
+          "sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+          "obraz": "121803418052850",
+          "decal": "94983729965422",
+          "moderacja": "Approved",
+          "wgrano": "2026-11-29 11:36",
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ],
+      "wgrany_sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
+      "moderacja_decal": "Approved",
+      "operacja": "eb7b4ece-7518-4aa8-a772-4c1638039bb8",
+      "operacja_sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca"
     },
     "Bron_Dzungla1_Mag": {
       "nazwa": "Kij do Selfie",
@@ -2146,18 +2322,34 @@
       "pula": "Bagno, Lv 11–20",
       "stopien": 3,
       "slot": "broń",
-      "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
-      "sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno3_Wojownik.png",
+      "sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
       "komorka_arkusza": {
         "wiersz": 3,
         "kolumna": 1
       },
-      "obraz": "117674847525009",
-      "decal": "94595606463098",
+      "obraz": "95236233748581",
+      "decal": "140434589387179",
       "moderacja": "Approved",
-      "uzycie_gry": false,
-      "wgrano": "2026-11-29 11:34"
+      "uzycie_gry": true,
+      "wgrano": "2026-12-19 12:14",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
+          "sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+          "obraz": "117674847525009",
+          "decal": "94595606463098",
+          "moderacja": "Approved",
+          "wgrano": "2026-11-29 11:34",
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ],
+      "wgrany_sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
+      "moderacja_decal": "Approved",
+      "operacja": "21a05ce2-9525-4c04-84ca-6c1fd63a9c68",
+      "operacja_sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac"
     },
     "Bron_Bagno3_Mag": {
       "nazwa": "Kostur z Siatką na Świetliki",
@@ -2206,18 +2398,34 @@
       "pula": "Dżungla, Lv 21–30",
       "stopien": 3,
       "slot": "broń",
-      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
-      "sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Dzungla3_Wojownik.png",
+      "sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_bronie.png",
       "komorka_arkusza": {
         "wiersz": 3,
         "kolumna": 4
       },
-      "obraz": "117583096104106",
-      "decal": "128605060340098",
+      "obraz": "112188354018266",
+      "decal": "97334139596726",
       "moderacja": "Approved",
-      "uzycie_gry": false,
-      "wgrano": "2026-11-29 11:36"
+      "uzycie_gry": true,
+      "wgrano": "2026-12-19 12:21",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
+          "sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+          "obraz": "117583096104106",
+          "decal": "128605060340098",
+          "moderacja": "Approved",
+          "wgrano": "2026-11-29 11:36",
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ],
+      "wgrany_sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
+      "moderacja_decal": "Approved",
+      "operacja": "5e847fb5-e391-457f-86e5-35e86a9ea6af",
+      "operacja_sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a"
     },
     "Bron_Dzungla3_Mag": {
       "nazwa": "Papuzi Kostur",
@@ -2586,18 +2794,34 @@
       "zestaw_nazwa_en": "Tracker Set",
       "bron_ikona": "ItemTrackerBow",
       "slot": "buty",
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
-      "sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Tropiciel_Buty.png",
+      "sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
       "wycinek_arkusza": "assets/raw/ZestawyKlas/arkusz_wyjatkowe.png",
       "komorka_arkusza": {
         "wiersz": 2,
         "kolumna": 5
       },
-      "obraz": "94250604434680",
-      "decal": "121511931836376",
+      "obraz": "125023486118339",
+      "decal": "77636097139167",
       "moderacja": "Approved",
-      "uzycie_gry": false,
-      "wgrano": "2026-11-29 11:37"
+      "uzycie_gry": true,
+      "wgrano": "2026-12-19 12:15",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
+          "sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+          "obraz": "94250604434680",
+          "decal": "121511931836376",
+          "moderacja": "Approved",
+          "wgrano": "2026-11-29 11:37",
+          "uzycie_gry": false,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ],
+      "wgrany_sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
+      "moderacja_decal": "Approved",
+      "operacja": "a154541e-d96c-4f0d-9c04-9ffe08b2512a",
+      "operacja_sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff"
     },
     "Zestaw_Karton_Helm": {
       "nazwa": "Hełm z Pudła",

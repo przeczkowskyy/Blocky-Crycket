@@ -786,6 +786,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Ikony czarów i umiejętności w stylu Candy Sky — jeden arkusz Higgsfield (gruby granatowy obrys, połysk, jasne kolory; dziś np. Fireball malowany w ciemnej ramce odstaje) — propozycja agenta 10.12, czeka na zgodę Pawła albo Karola (pytanie 214) #gra/bc
 
 ## ✅ Zrobione
+- [x] 2026-12-19: Białe prześwity w ikonach przedmiotów (Karol z telefonu: „bronie UI mają przesmyki białego”). Sprawdzone 459 ikon 2D, poprawione 67: łuki, szable, maczeta, szpada, wędka, proce, tasaki, buty, pasy i hełmy. Wgrane (Approved), numery podmienione w `IkonyPrzedmiotow`, `Items`, `StrojeKota`, `IndeksPrzedmioty` i w katalogach sklepu, moduły w Studio. Do graczy trafią z najbliższą publikacją. Narzędzie `tools/ikony_przeswity.py` · agent Karola · #gra/bc
 - [x] 2026-12-19: Wydanie 1793 (10:52) — poprawki starych broni zestawów (łuk w trafieniu, radości i uniku, ogon goblina i kita elfa, kołczan wyżej) i SKIP PASS 399 R$ (D-305) · agent Karola · #gra/bc
 - [x] 2026-12-19: Ikony w oknie zakupu Roblox — AUTO PASS, SKIP PASS i trzy paczki Diamentów mają własne ikony (512 px z grafik sklepu, ustawione przez Open Cloud ze Studio); opis AUTO PASS na stronie przepustki bez warunku 5 wygranych (D-303) — nic do zrobienia w Creator Hub · agent Karola · #gra/bc
 - [x] 2026-12-19: Wydanie 1776 — łup nie wpada już do HUD w trakcie walki (podgląd statystyk okna ekwipunku tylko przy otwartym oknie; próba stanu gracza S04 zaliczona po raz pierwszy od 16.12) · agent Karola · #gra/bc

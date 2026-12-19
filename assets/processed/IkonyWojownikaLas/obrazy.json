@@ -85,18 +85,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_kuchenny_buty": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_buty.png",
-      "sha256": "940ae6e2aa68dd16d12e360e74a00f999d34bd66b4ab3b288b286caf2151e1bb",
-      "operacja": "9c5b03bd-6ea4-4a82-bf8e-8d53b7908745",
-      "operacja_sha256": "940ae6e2aa68dd16d12e360e74a00f999d34bd66b4ab3b288b286caf2151e1bb",
-      "wgrano": "2026-12-14 22:14",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_kuchenny_buty.png",
+      "sha256": "86f975c15e2cbda6c8f1101c03c082dd51334a9aab0f1a201d4546b2e4ff4032",
+      "operacja": "2ef419c1-20d0-4be9-8158-6490d2096f01",
+      "operacja_sha256": "86f975c15e2cbda6c8f1101c03c082dd51334a9aab0f1a201d4546b2e4ff4032",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "108202572544480",
+      "decal": "81761498025539",
       "moderacja_decal": "Approved",
-      "obraz": "86835381189285",
-      "wgrany_sha256": "940ae6e2aa68dd16d12e360e74a00f999d34bd66b4ab3b288b286caf2151e1bb",
+      "obraz": "75503365640109",
+      "wgrany_sha256": "86f975c15e2cbda6c8f1101c03c082dd51334a9aab0f1a201d4546b2e4ff4032",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_buty.png",
+          "sha256": "940ae6e2aa68dd16d12e360e74a00f999d34bd66b4ab3b288b286caf2151e1bb",
+          "obraz": "86835381189285",
+          "decal": "108202572544480",
+          "wgrany_sha256": "940ae6e2aa68dd16d12e360e74a00f999d34bd66b4ab3b288b286caf2151e1bb",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "9c5b03bd-6ea4-4a82-bf8e-8d53b7908745",
+          "operacja_sha256": "940ae6e2aa68dd16d12e360e74a00f999d34bd66b4ab3b288b286caf2151e1bb",
+          "wgrano": "2026-12-14 22:14",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_kuchenny_helm": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_helm.png",
@@ -127,18 +143,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_kuchenny_pas": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_pas.png",
-      "sha256": "a1f3358cda58329aff937f957ead5900058e7185158e50587bbea00b1ccfcaad",
-      "operacja": "95dbe69c-9248-4e7f-b53b-024518e26ab7",
-      "operacja_sha256": "a1f3358cda58329aff937f957ead5900058e7185158e50587bbea00b1ccfcaad",
-      "wgrano": "2026-12-14 22:14",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_kuchenny_pas.png",
+      "sha256": "e52d00732f4ddc81b057bc5bf41e11a7b08ef67b80edad2c4d7f885f90ec48d0",
+      "operacja": "59e72d83-784e-4950-b569-7c1ea903e3bd",
+      "operacja_sha256": "e52d00732f4ddc81b057bc5bf41e11a7b08ef67b80edad2c4d7f885f90ec48d0",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "133852765232903",
+      "decal": "80802913882002",
       "moderacja_decal": "Approved",
-      "obraz": "102847764474829",
-      "wgrany_sha256": "a1f3358cda58329aff937f957ead5900058e7185158e50587bbea00b1ccfcaad",
+      "obraz": "71948742040455",
+      "wgrany_sha256": "e52d00732f4ddc81b057bc5bf41e11a7b08ef67b80edad2c4d7f885f90ec48d0",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_pas.png",
+          "sha256": "a1f3358cda58329aff937f957ead5900058e7185158e50587bbea00b1ccfcaad",
+          "obraz": "102847764474829",
+          "decal": "133852765232903",
+          "wgrany_sha256": "a1f3358cda58329aff937f957ead5900058e7185158e50587bbea00b1ccfcaad",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "95dbe69c-9248-4e7f-b53b-024518e26ab7",
+          "operacja_sha256": "a1f3358cda58329aff937f957ead5900058e7185158e50587bbea00b1ccfcaad",
+          "wgrano": "2026-12-14 22:14",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_kuchenny_rekawice": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_rekawice.png",
@@ -169,32 +201,64 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_mleczarz_buty": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_buty.png",
-      "sha256": "b7186db66d6e1ba9370d7a5b5809028f6322120eb1e0fbb202c25e207e7b9317",
-      "operacja": "23ea057b-1886-4ff9-87d2-42f011a4a267",
-      "operacja_sha256": "b7186db66d6e1ba9370d7a5b5809028f6322120eb1e0fbb202c25e207e7b9317",
-      "wgrano": "2026-12-14 22:14",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_mleczarz_buty.png",
+      "sha256": "d4b56226e003079132e0418b06ac0e62a09a3d637b8ee015103f0a99e869a94a",
+      "operacja": "feea9d60-d41f-41c2-b496-01eab9f28e11",
+      "operacja_sha256": "d4b56226e003079132e0418b06ac0e62a09a3d637b8ee015103f0a99e869a94a",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "112020708861222",
+      "decal": "133654156633266",
       "moderacja_decal": "Approved",
-      "obraz": "77280736882200",
-      "wgrany_sha256": "b7186db66d6e1ba9370d7a5b5809028f6322120eb1e0fbb202c25e207e7b9317",
+      "obraz": "91922687123907",
+      "wgrany_sha256": "d4b56226e003079132e0418b06ac0e62a09a3d637b8ee015103f0a99e869a94a",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_buty.png",
+          "sha256": "b7186db66d6e1ba9370d7a5b5809028f6322120eb1e0fbb202c25e207e7b9317",
+          "obraz": "77280736882200",
+          "decal": "112020708861222",
+          "wgrany_sha256": "b7186db66d6e1ba9370d7a5b5809028f6322120eb1e0fbb202c25e207e7b9317",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "23ea057b-1886-4ff9-87d2-42f011a4a267",
+          "operacja_sha256": "b7186db66d6e1ba9370d7a5b5809028f6322120eb1e0fbb202c25e207e7b9317",
+          "wgrano": "2026-12-14 22:14",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_mleczarz_helm": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_helm.png",
-      "sha256": "6b6e58d3cc680a1ba2fc04d352344089fab516efa487d971c5523d46b7cd492c",
-      "operacja": "77f8bc18-70d4-46aa-9455-e92c6241ba3d",
-      "operacja_sha256": "6b6e58d3cc680a1ba2fc04d352344089fab516efa487d971c5523d46b7cd492c",
-      "wgrano": "2026-12-14 22:14",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_mleczarz_helm.png",
+      "sha256": "c4f1bd268e3f2bf750849463c8dafe670eeef19ecee192375a5be70ee3572e0a",
+      "operacja": "c79626c3-a7d3-4d68-9dcc-d698adc72780",
+      "operacja_sha256": "c4f1bd268e3f2bf750849463c8dafe670eeef19ecee192375a5be70ee3572e0a",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "102659444270950",
+      "decal": "74952672798729",
       "moderacja_decal": "Approved",
-      "obraz": "108546333540156",
-      "wgrany_sha256": "6b6e58d3cc680a1ba2fc04d352344089fab516efa487d971c5523d46b7cd492c",
+      "obraz": "81264707907618",
+      "wgrany_sha256": "c4f1bd268e3f2bf750849463c8dafe670eeef19ecee192375a5be70ee3572e0a",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_helm.png",
+          "sha256": "6b6e58d3cc680a1ba2fc04d352344089fab516efa487d971c5523d46b7cd492c",
+          "obraz": "108546333540156",
+          "decal": "102659444270950",
+          "wgrany_sha256": "6b6e58d3cc680a1ba2fc04d352344089fab516efa487d971c5523d46b7cd492c",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "77f8bc18-70d4-46aa-9455-e92c6241ba3d",
+          "operacja_sha256": "6b6e58d3cc680a1ba2fc04d352344089fab516efa487d971c5523d46b7cd492c",
+          "wgrano": "2026-12-14 22:14",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_mleczarz_miecz": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_miecz.png",
@@ -211,18 +275,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_mleczarz_pas": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_pas.png",
-      "sha256": "7b3f8e31da79c35a5cbb110184c8d51547760e7263fc35d210e38f3508b73919",
-      "operacja": "789094ff-b957-4c7c-98fd-7617b062011b",
-      "operacja_sha256": "7b3f8e31da79c35a5cbb110184c8d51547760e7263fc35d210e38f3508b73919",
-      "wgrano": "2026-12-14 22:15",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_mleczarz_pas.png",
+      "sha256": "8ed26c504f6f52fafca03cf56f0c8d98b95d79083984e4c4b64e09433cbef9ad",
+      "operacja": "9337b760-652a-4c6f-bbbc-ba6e90395c12",
+      "operacja_sha256": "8ed26c504f6f52fafca03cf56f0c8d98b95d79083984e4c4b64e09433cbef9ad",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "73045396384107",
+      "decal": "94490368088777",
       "moderacja_decal": "Approved",
-      "obraz": "101400027083085",
-      "wgrany_sha256": "7b3f8e31da79c35a5cbb110184c8d51547760e7263fc35d210e38f3508b73919",
+      "obraz": "131522532744728",
+      "wgrany_sha256": "8ed26c504f6f52fafca03cf56f0c8d98b95d79083984e4c4b64e09433cbef9ad",
       "uzycie_gry": true,
-      "moderacja": "Reviewing"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_pas.png",
+          "sha256": "7b3f8e31da79c35a5cbb110184c8d51547760e7263fc35d210e38f3508b73919",
+          "obraz": "101400027083085",
+          "decal": "73045396384107",
+          "wgrany_sha256": "7b3f8e31da79c35a5cbb110184c8d51547760e7263fc35d210e38f3508b73919",
+          "moderacja": "Reviewing",
+          "moderacja_decal": "Approved",
+          "operacja": "789094ff-b957-4c7c-98fd-7617b062011b",
+          "operacja_sha256": "7b3f8e31da79c35a5cbb110184c8d51547760e7263fc35d210e38f3508b73919",
+          "wgrano": "2026-12-14 22:15",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_mleczarz_rekawice": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_rekawice.png",
@@ -267,18 +347,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_podworkowy_helm": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_helm.png",
-      "sha256": "bdcbe94c1294ccb9b058381324b8a3b92ebc4277841e7fe365f3b7714565ae08",
-      "operacja": "27b61970-6cab-4dd9-97cf-97af862dcecd",
-      "operacja_sha256": "bdcbe94c1294ccb9b058381324b8a3b92ebc4277841e7fe365f3b7714565ae08",
-      "wgrano": "2026-12-14 22:15",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_podworkowy_helm.png",
+      "sha256": "4b40b01909fcba1048fdd9f47b72b3513a8ae463530c83c59493328c07b39cdf",
+      "operacja": "6799f0c3-f132-4e36-94e0-d115dc4256c4",
+      "operacja_sha256": "4b40b01909fcba1048fdd9f47b72b3513a8ae463530c83c59493328c07b39cdf",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "101189559673286",
+      "decal": "93932591286733",
       "moderacja_decal": "Approved",
-      "obraz": "106507236896997",
-      "wgrany_sha256": "bdcbe94c1294ccb9b058381324b8a3b92ebc4277841e7fe365f3b7714565ae08",
+      "obraz": "78494036904170",
+      "wgrany_sha256": "4b40b01909fcba1048fdd9f47b72b3513a8ae463530c83c59493328c07b39cdf",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_helm.png",
+          "sha256": "bdcbe94c1294ccb9b058381324b8a3b92ebc4277841e7fe365f3b7714565ae08",
+          "obraz": "106507236896997",
+          "decal": "101189559673286",
+          "wgrany_sha256": "bdcbe94c1294ccb9b058381324b8a3b92ebc4277841e7fe365f3b7714565ae08",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "27b61970-6cab-4dd9-97cf-97af862dcecd",
+          "operacja_sha256": "bdcbe94c1294ccb9b058381324b8a3b92ebc4277841e7fe365f3b7714565ae08",
+          "wgrano": "2026-12-14 22:15",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_podworkowy_miecz": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_miecz.png",
@@ -295,18 +391,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_podworkowy_pas": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_pas.png",
-      "sha256": "6fc425b95ce9d3d90d74d44f39e473342b9c9add68e5aa06ab0ec266a9546f45",
-      "operacja": "6efbe614-b77f-434d-9624-2e9c462ff0e4",
-      "operacja_sha256": "6fc425b95ce9d3d90d74d44f39e473342b9c9add68e5aa06ab0ec266a9546f45",
-      "wgrano": "2026-12-14 22:15",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_podworkowy_pas.png",
+      "sha256": "0e1fce521920d49ac896be3929918a9a8d7173fcaa1a6b5e8e6184337054d6ef",
+      "operacja": "1d47889d-91f4-4d79-8138-3dfd7d3b8844",
+      "operacja_sha256": "0e1fce521920d49ac896be3929918a9a8d7173fcaa1a6b5e8e6184337054d6ef",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "77673622871433",
+      "decal": "77337247518789",
       "moderacja_decal": "Approved",
-      "obraz": "138913063631490",
-      "wgrany_sha256": "6fc425b95ce9d3d90d74d44f39e473342b9c9add68e5aa06ab0ec266a9546f45",
+      "obraz": "85040849242537",
+      "wgrany_sha256": "0e1fce521920d49ac896be3929918a9a8d7173fcaa1a6b5e8e6184337054d6ef",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_pas.png",
+          "sha256": "6fc425b95ce9d3d90d74d44f39e473342b9c9add68e5aa06ab0ec266a9546f45",
+          "obraz": "138913063631490",
+          "decal": "77673622871433",
+          "wgrany_sha256": "6fc425b95ce9d3d90d74d44f39e473342b9c9add68e5aa06ab0ec266a9546f45",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "6efbe614-b77f-434d-9624-2e9c462ff0e4",
+          "operacja_sha256": "6fc425b95ce9d3d90d74d44f39e473342b9c9add68e5aa06ab0ec266a9546f45",
+          "wgrano": "2026-12-14 22:15",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_podworkowy_rekawice": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_rekawice.png",
@@ -323,18 +435,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_podworkowy_zbroja": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_zbroja.png",
-      "sha256": "e52c7fa0df8db978c8bf93d1eec5b3df4f566bd297d9c423d4890ba8a51745b0",
-      "operacja": "b7e0cb4c-9cd5-4eaa-bfa9-afb45eb23fdb",
-      "operacja_sha256": "e52c7fa0df8db978c8bf93d1eec5b3df4f566bd297d9c423d4890ba8a51745b0",
-      "wgrano": "2026-12-14 22:15",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_podworkowy_zbroja.png",
+      "sha256": "38d304a03270c061c2cd7f5f96680c79cce1d16e14b37cf672fee681d7fc2d06",
+      "operacja": "f8f278c6-6464-4a0b-85d7-130808a8946a",
+      "operacja_sha256": "38d304a03270c061c2cd7f5f96680c79cce1d16e14b37cf672fee681d7fc2d06",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "137829082730698",
+      "decal": "103558880197718",
       "moderacja_decal": "Approved",
-      "obraz": "107257965435487",
-      "wgrany_sha256": "e52c7fa0df8db978c8bf93d1eec5b3df4f566bd297d9c423d4890ba8a51745b0",
+      "obraz": "120753870272992",
+      "wgrany_sha256": "38d304a03270c061c2cd7f5f96680c79cce1d16e14b37cf672fee681d7fc2d06",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_zbroja.png",
+          "sha256": "e52c7fa0df8db978c8bf93d1eec5b3df4f566bd297d9c423d4890ba8a51745b0",
+          "obraz": "107257965435487",
+          "decal": "137829082730698",
+          "wgrany_sha256": "e52c7fa0df8db978c8bf93d1eec5b3df4f566bd297d9c423d4890ba8a51745b0",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "b7e0cb4c-9cd5-4eaa-bfa9-afb45eb23fdb",
+          "operacja_sha256": "e52c7fa0df8db978c8bf93d1eec5b3df4f566bd297d9c423d4890ba8a51745b0",
+          "wgrano": "2026-12-14 22:15",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_targowy_buty": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_buty.png",
@@ -351,46 +479,94 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_targowy_helm": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_helm.png",
-      "sha256": "eff49707ea270c199182a89f19bcff158d767af1c5a88596acf9d02c88c082d6",
-      "operacja": "2b00186b-c260-4bf6-ae41-85b5aa38fb08",
-      "operacja_sha256": "eff49707ea270c199182a89f19bcff158d767af1c5a88596acf9d02c88c082d6",
-      "wgrano": "2026-12-14 22:15",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_helm.png",
+      "sha256": "e60efbb54e2545a8128c1c4a403b741cedcb7b325a3f8296c99ff24c18f55e2e",
+      "operacja": "82c23e23-53c3-4f04-a60d-c6c05f71b48d",
+      "operacja_sha256": "e60efbb54e2545a8128c1c4a403b741cedcb7b325a3f8296c99ff24c18f55e2e",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "92634171579236",
+      "decal": "79083289842330",
       "moderacja_decal": "Approved",
-      "obraz": "85448560282548",
-      "wgrany_sha256": "eff49707ea270c199182a89f19bcff158d767af1c5a88596acf9d02c88c082d6",
+      "obraz": "84034481672965",
+      "wgrany_sha256": "e60efbb54e2545a8128c1c4a403b741cedcb7b325a3f8296c99ff24c18f55e2e",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_helm.png",
+          "sha256": "eff49707ea270c199182a89f19bcff158d767af1c5a88596acf9d02c88c082d6",
+          "obraz": "85448560282548",
+          "decal": "92634171579236",
+          "wgrany_sha256": "eff49707ea270c199182a89f19bcff158d767af1c5a88596acf9d02c88c082d6",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "2b00186b-c260-4bf6-ae41-85b5aa38fb08",
+          "operacja_sha256": "eff49707ea270c199182a89f19bcff158d767af1c5a88596acf9d02c88c082d6",
+          "wgrano": "2026-12-14 22:15",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_targowy_miecz": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_miecz.png",
-      "sha256": "95b3683bf5de8d2c46610726c964b9b868cf4d7f37afd1c520d7da142e2facab",
-      "operacja": "7284d424-0930-4fd4-94d0-bcd2d39f9787",
-      "operacja_sha256": "95b3683bf5de8d2c46610726c964b9b868cf4d7f37afd1c520d7da142e2facab",
-      "wgrano": "2026-12-14 22:15",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_miecz.png",
+      "sha256": "5d23f8d3082cd6a4f8e07f0384e4509e57dc3c35a20d5793dc127a4723b731c4",
+      "operacja": "ae7b9eb3-a8c9-4fba-b7bc-f0b1c86847cb",
+      "operacja_sha256": "5d23f8d3082cd6a4f8e07f0384e4509e57dc3c35a20d5793dc127a4723b731c4",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "82501017604942",
+      "decal": "115205497277026",
       "moderacja_decal": "Approved",
-      "obraz": "107844754088946",
-      "wgrany_sha256": "95b3683bf5de8d2c46610726c964b9b868cf4d7f37afd1c520d7da142e2facab",
+      "obraz": "108093884918688",
+      "wgrany_sha256": "5d23f8d3082cd6a4f8e07f0384e4509e57dc3c35a20d5793dc127a4723b731c4",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_miecz.png",
+          "sha256": "95b3683bf5de8d2c46610726c964b9b868cf4d7f37afd1c520d7da142e2facab",
+          "obraz": "107844754088946",
+          "decal": "82501017604942",
+          "wgrany_sha256": "95b3683bf5de8d2c46610726c964b9b868cf4d7f37afd1c520d7da142e2facab",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "7284d424-0930-4fd4-94d0-bcd2d39f9787",
+          "operacja_sha256": "95b3683bf5de8d2c46610726c964b9b868cf4d7f37afd1c520d7da142e2facab",
+          "wgrano": "2026-12-14 22:15",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_targowy_pas": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_pas.png",
-      "sha256": "8af09b8dcdf2ac33afb40257e993c2fd117b3f4224c420bd2de470a426026d7c",
-      "operacja": "13bf24fb-281b-4300-a8b8-1cc566217d62",
-      "operacja_sha256": "8af09b8dcdf2ac33afb40257e993c2fd117b3f4224c420bd2de470a426026d7c",
-      "wgrano": "2026-12-14 22:16",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_pas.png",
+      "sha256": "7dd0f87a7925025a27e6efbed6433b8dd4b2dccaf2ee9418b66e9391db7f70fe",
+      "operacja": "b6226c72-9267-450d-98d7-2f6aa1f97057",
+      "operacja_sha256": "7dd0f87a7925025a27e6efbed6433b8dd4b2dccaf2ee9418b66e9391db7f70fe",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "115272935374098",
+      "decal": "130224601988674",
       "moderacja_decal": "Approved",
-      "obraz": "113347002587646",
-      "wgrany_sha256": "8af09b8dcdf2ac33afb40257e993c2fd117b3f4224c420bd2de470a426026d7c",
+      "obraz": "78841238191882",
+      "wgrany_sha256": "7dd0f87a7925025a27e6efbed6433b8dd4b2dccaf2ee9418b66e9391db7f70fe",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_pas.png",
+          "sha256": "8af09b8dcdf2ac33afb40257e993c2fd117b3f4224c420bd2de470a426026d7c",
+          "obraz": "113347002587646",
+          "decal": "115272935374098",
+          "wgrany_sha256": "8af09b8dcdf2ac33afb40257e993c2fd117b3f4224c420bd2de470a426026d7c",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "13bf24fb-281b-4300-a8b8-1cc566217d62",
+          "operacja_sha256": "8af09b8dcdf2ac33afb40257e993c2fd117b3f4224c420bd2de470a426026d7c",
+          "wgrano": "2026-12-14 22:16",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "kot_rycerz_targowy_rekawice": {
       "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_rekawice.png",
@@ -407,18 +583,34 @@
       "moderacja": "Approved"
     },
     "kot_rycerz_targowy_zbroja": {
-      "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_zbroja.png",
-      "sha256": "cebd4422d39e2e682a81e206cc7b179b36a5ab060425f06211e244c133bd5f32",
-      "operacja": "51e21cd1-39a5-40f7-beb3-2a3e870a8cda",
-      "operacja_sha256": "cebd4422d39e2e682a81e206cc7b179b36a5ab060425f06211e244c133bd5f32",
-      "wgrano": "2026-12-14 22:16",
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_zbroja.png",
+      "sha256": "873a8a9b54d89097171bdc5d6d0cf5bb184cffa1400ada0a0e5cc1221d8c716f",
+      "operacja": "64f06ed8-2f1d-4fef-8fd5-848a1a8ed984",
+      "operacja_sha256": "873a8a9b54d89097171bdc5d6d0cf5bb184cffa1400ada0a0e5cc1221d8c716f",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Pawel 2026-12-14: dobra dawaj dalej, wgraj ikony (playtest #24, 30 ikon lesnych zestawow Wojownika)",
-      "decal": "98837593952605",
+      "decal": "88698809538402",
       "moderacja_decal": "Approved",
-      "obraz": "83691518909884",
-      "wgrany_sha256": "cebd4422d39e2e682a81e206cc7b179b36a5ab060425f06211e244c133bd5f32",
+      "obraz": "138039569574098",
+      "wgrany_sha256": "873a8a9b54d89097171bdc5d6d0cf5bb184cffa1400ada0a0e5cc1221d8c716f",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_zbroja.png",
+          "sha256": "cebd4422d39e2e682a81e206cc7b179b36a5ab060425f06211e244c133bd5f32",
+          "obraz": "83691518909884",
+          "decal": "98837593952605",
+          "wgrany_sha256": "cebd4422d39e2e682a81e206cc7b179b36a5ab060425f06211e244c133bd5f32",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "51e21cd1-39a5-40f7-beb3-2a3e870a8cda",
+          "operacja_sha256": "cebd4422d39e2e682a81e206cc7b179b36a5ab060425f06211e244c133bd5f32",
+          "wgrano": "2026-12-14 22:16",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     }
   },
   "opis_zestawu": "Ikona przedmiotu Wojownika Lasu (styl gry)",

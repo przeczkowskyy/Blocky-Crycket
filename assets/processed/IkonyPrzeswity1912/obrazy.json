@@ -1,0 +1,1213 @@
+{
+  "obrazy": {
+    "Bron_Bagno1_Mag": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno1_Mag.png",
+      "sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
+      "operacja": "bdfc0fc0-3cf0-4137-b813-aca9ecfa2f31",
+      "operacja_sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "89826314815628",
+      "moderacja_decal": "Approved",
+      "obraz": "96233050814726",
+      "wgrany_sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "128320871571268",
+        "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png"
+      }
+    },
+    "Bron_Bagno1_Zwiadowca": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno1_Zwiadowca.png",
+      "sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
+      "operacja": "1b18f359-d786-456f-bfa9-c6e92cad2e0f",
+      "operacja_sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "119639936406708",
+      "moderacja_decal": "Approved",
+      "obraz": "93305522399956",
+      "wgrany_sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "95675667681300",
+        "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png"
+      }
+    },
+    "Bron_Bagno3_Wojownik": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno3_Wojownik.png",
+      "sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
+      "operacja": "21a05ce2-9525-4c04-84ca-6c1fd63a9c68",
+      "operacja_sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "140434589387179",
+      "moderacja_decal": "Approved",
+      "obraz": "95236233748581",
+      "wgrany_sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "117674847525009",
+        "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png"
+      }
+    },
+    "Bron_Dzungla1_Wojownik": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Dzungla1_Wojownik.png",
+      "sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
+      "operacja": "eb7b4ece-7518-4aa8-a772-4c1638039bb8",
+      "operacja_sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
+      "wgrano": "2026-12-19 12:20",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "78868868764172",
+      "moderacja_decal": "Approved",
+      "obraz": "140583302350274",
+      "wgrany_sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "121803418052850",
+        "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png"
+      }
+    },
+    "Bron_Dzungla3_Wojownik": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Dzungla3_Wojownik.png",
+      "sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
+      "operacja": "5e847fb5-e391-457f-86e5-35e86a9ea6af",
+      "operacja_sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
+      "wgrano": "2026-12-19 12:21",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "97334139596726",
+      "moderacja_decal": "Approved",
+      "obraz": "112188354018266",
+      "wgrany_sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "117583096104106",
+        "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png"
+      }
+    },
+    "ItemBranchSlingshot": {
+      "plik": "assets/processed/IkonyPrzeswity1912/ItemBranchSlingshot.png",
+      "sha256": "83dfd8910e6a98b8db011c6a54786900fe20a5a7fe3c131bef383219255e74d2",
+      "operacja": "1f0d39c5-f917-4293-89b8-18aaf4e3b231",
+      "operacja_sha256": "83dfd8910e6a98b8db011c6a54786900fe20a5a7fe3c131bef383219255e74d2",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "80505619920841",
+      "moderacja_decal": "Approved",
+      "obraz": "117232454233651",
+      "wgrany_sha256": "83dfd8910e6a98b8db011c6a54786900fe20a5a7fe3c131bef383219255e74d2",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "88443827869989",
+        "plik": "assets/processed/ItemBranchSlingshot.png"
+      }
+    },
+    "Zestaw_Mag1_Helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag1_Helm.png",
+      "sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "operacja": "7f433cca-3f30-4205-93f4-0e8b91e14350",
+      "operacja_sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "80906258096220",
+      "moderacja_decal": "Approved",
+      "obraz": "125003704909187",
+      "wgrany_sha256": "2fb0faeea0d64c85256b0d7654db036f3ff61113df41a674d21f3d48d824aa42",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "90437744569730",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png"
+      }
+    },
+    "Zestaw_Mag2_Pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag2_Pas.png",
+      "sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "operacja": "f34f986b-35d2-432a-880f-a1f0d8e2b5de",
+      "operacja_sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "123824356560334",
+      "moderacja_decal": "Approved",
+      "obraz": "127779041779483",
+      "wgrany_sha256": "f55723aabe3026311c8878960db194906bee0f4ef0d94854292d47ad2179c8f4",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "121413074134141",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png"
+      }
+    },
+    "Zestaw_Mag3_Buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag3_Buty.png",
+      "sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "operacja": "17422435-575a-4bc0-ba51-92ce10a0ae5f",
+      "operacja_sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "wgrano": "2026-12-19 12:14",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "87883339665181",
+      "moderacja_decal": "Approved",
+      "obraz": "117207764234495",
+      "wgrany_sha256": "92b0c96073cb9ef1a3039e946234c474e0f1e74ccf19880641be589d05b8bfb4",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "127247430382773",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png"
+      }
+    },
+    "Zestaw_Mag3_Pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag3_Pas.png",
+      "sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "operacja": "2e7c3325-2a86-4dba-b614-38eda6314faa",
+      "operacja_sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "116586309530317",
+      "moderacja_decal": "Approved",
+      "obraz": "119219898438751",
+      "wgrany_sha256": "aabad5f359f2aa8a50fc3a723e52d313f6e839683229cf155c64ccd87d4d59a1",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "79230987774161",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png"
+      }
+    },
+    "Zestaw_Mag4_Pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Mag4_Pas.png",
+      "sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "operacja": "30959ab5-1ab2-4004-8cfd-b83ca1285801",
+      "operacja_sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "126874835274358",
+      "moderacja_decal": "Approved",
+      "obraz": "117507326730474",
+      "wgrany_sha256": "c7729ff5d67474145ae5015b23882b97f0e03440d7d16a66c39a972d9fa23612",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "104268898754120",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png"
+      }
+    },
+    "Zestaw_Tropiciel_Buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Tropiciel_Buty.png",
+      "sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
+      "operacja": "a154541e-d96c-4f0d-9c04-9ffe08b2512a",
+      "operacja_sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "77636097139167",
+      "moderacja_decal": "Approved",
+      "obraz": "125023486118339",
+      "wgrany_sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "94250604434680",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png"
+      }
+    },
+    "Zestaw_Zwiadowca2_Pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca2_Pas.png",
+      "sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "operacja": "aae9f92c-6f00-4d71-a138-09cf198d7389",
+      "operacja_sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "139296156797702",
+      "moderacja_decal": "Approved",
+      "obraz": "121945840619598",
+      "wgrany_sha256": "2049d3aebdf2ea12d25c9df427e82e933404964f56ef28ad463f33ae20020bdf",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "90045178771057",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png"
+      }
+    },
+    "Zestaw_Zwiadowca3_Helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca3_Helm.png",
+      "sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "operacja": "35f891c7-9bb4-4c56-bdad-ca8540ef9465",
+      "operacja_sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "100134841109954",
+      "moderacja_decal": "Approved",
+      "obraz": "111232405304866",
+      "wgrany_sha256": "9217754bf16794ef44254a98c9200fbcbfdf194ccebb99780c7abab474bc301b",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "94182440168085",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png"
+      }
+    },
+    "Zestaw_Zwiadowca4_Rekawice": {
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Zwiadowca4_Rekawice.png",
+      "sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "operacja": "01d5f6e9-e3d1-490a-bd7d-2877465f92fa",
+      "operacja_sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "126091478865224",
+      "moderacja_decal": "Approved",
+      "obraz": "72587241329444",
+      "wgrany_sha256": "2d9de7a5abb0405ef2c581aa6b0056507aaf8a6ad2db11b22b79ab3137dfa1e0",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "118480537717648",
+        "plik": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png"
+      }
+    },
+    "bagno_flisak_rekawice": {
+      "plik": "assets/processed/IkonyPrzeswity1912/bagno_flisak_rekawice.png",
+      "sha256": "c752f491aa767e1b5ec583e69619d7730beaa50e79af51969787e28c250c9b66",
+      "operacja": "ceffec61-9b7c-483c-9efc-c293ddf923ac",
+      "operacja_sha256": "c752f491aa767e1b5ec583e69619d7730beaa50e79af51969787e28c250c9b66",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "112466564784220",
+      "moderacja_decal": "Approved",
+      "obraz": "82500577945698",
+      "wgrany_sha256": "c752f491aa767e1b5ec583e69619d7730beaa50e79af51969787e28c250c9b66",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "83747432215576",
+        "plik": "assets/processed/ZbrojeIkony/bagno_flisak_rekawice.png"
+      }
+    },
+    "bagno_szperacz_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/bagno_szperacz_helm.png",
+      "sha256": "aab366a2bd1d5c66cee450db051156c7c263b623866bc1035d1064997dd6171e",
+      "operacja": "ffac6bae-4282-4b9d-bd24-0a59565b197f",
+      "operacja_sha256": "aab366a2bd1d5c66cee450db051156c7c263b623866bc1035d1064997dd6171e",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "103223101399246",
+      "moderacja_decal": "Approved",
+      "obraz": "93155378937112",
+      "wgrany_sha256": "aab366a2bd1d5c66cee450db051156c7c263b623866bc1035d1064997dd6171e",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "126103538732264",
+        "plik": "assets/processed/ZbrojeIkony/bagno_szperacz_helm.png"
+      }
+    },
+    "dzungla_ananas_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_ananas_pas.png",
+      "sha256": "6a26dc31995794bff4415f331626f8998b38c93ffebc52964821eff9d11dafe4",
+      "operacja": "599b9ef9-1b67-4ea8-b14b-e32fd02961de",
+      "operacja_sha256": "6a26dc31995794bff4415f331626f8998b38c93ffebc52964821eff9d11dafe4",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "112093672637948",
+      "moderacja_decal": "Approved",
+      "obraz": "140321211166850",
+      "wgrany_sha256": "6a26dc31995794bff4415f331626f8998b38c93ffebc52964821eff9d11dafe4",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "139332727495815",
+        "plik": "assets/processed/ZbrojeIkony/dzungla_ananas_pas.png"
+      }
+    },
+    "dzungla_banan_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_banan_helm.png",
+      "sha256": "5d21816daba38ee928a3c89f8a696e23f7593e1f291413bdeac2653ff28fefb1",
+      "operacja": "45cef370-2421-4203-8342-c4091cab73fe",
+      "operacja_sha256": "5d21816daba38ee928a3c89f8a696e23f7593e1f291413bdeac2653ff28fefb1",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "124043069524032",
+      "moderacja_decal": "Approved",
+      "obraz": "93318779123616",
+      "wgrany_sha256": "5d21816daba38ee928a3c89f8a696e23f7593e1f291413bdeac2653ff28fefb1",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "77778641028108",
+        "plik": "assets/processed/ZbrojeIkony/dzungla_banan_helm.png"
+      }
+    },
+    "dzungla_kaplan_slonca_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_kaplan_slonca_pas.png",
+      "sha256": "134c6197ae6289f25e78e4c04eaf058affa65a41dd18469c61072d803c648c0f",
+      "operacja": "9e0bbf54-31fb-4a28-8417-842da129d948",
+      "operacja_sha256": "134c6197ae6289f25e78e4c04eaf058affa65a41dd18469c61072d803c648c0f",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "89846245156079",
+      "moderacja_decal": "Approved",
+      "obraz": "129736639097598",
+      "wgrany_sha256": "134c6197ae6289f25e78e4c04eaf058affa65a41dd18469c61072d803c648c0f",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "101451126148830",
+        "plik": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_pas.png"
+      }
+    },
+    "dzungla_poszukiwacz_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_poszukiwacz_pas.png",
+      "sha256": "71d27c865d35b54e72bafee1abcdb3636c002c16c1fa2d93cf0f9d80a3ed53f5",
+      "operacja": "f645ea22-9736-48d6-b6fb-e259f11a4149",
+      "operacja_sha256": "71d27c865d35b54e72bafee1abcdb3636c002c16c1fa2d93cf0f9d80a3ed53f5",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "117910278825939",
+      "moderacja_decal": "Approved",
+      "obraz": "80770865149131",
+      "wgrany_sha256": "71d27c865d35b54e72bafee1abcdb3636c002c16c1fa2d93cf0f9d80a3ed53f5",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "78135774571261",
+        "plik": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_pas.png"
+      }
+    },
+    "dzungla_straznik_slonca_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_straznik_slonca_pas.png",
+      "sha256": "0532e788eac040e66d639bd1ba0b7addd72be41c2b7cd4d9f637c2ed72f52f74",
+      "operacja": "a9739d17-6e15-4210-a461-064d2e39ac54",
+      "operacja_sha256": "0532e788eac040e66d639bd1ba0b7addd72be41c2b7cd4d9f637c2ed72f52f74",
+      "wgrano": "2026-12-19 12:15",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "123266999770977",
+      "moderacja_decal": "Approved",
+      "obraz": "102887658798038",
+      "wgrany_sha256": "0532e788eac040e66d639bd1ba0b7addd72be41c2b7cd4d9f637c2ed72f52f74",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "79084527774592",
+        "plik": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_pas.png"
+      }
+    },
+    "dzungla_zloty_jaguar_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_zloty_jaguar_pas.png",
+      "sha256": "8c846974e3937b4ce9d19806f2525c4fd0b36472a7c5d5bd66678d33c63702da",
+      "operacja": "9d78f1c7-1733-4d30-9f00-360c367ff3df",
+      "operacja_sha256": "8c846974e3937b4ce9d19806f2525c4fd0b36472a7c5d5bd66678d33c63702da",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "120243251803547",
+      "moderacja_decal": "Approved",
+      "obraz": "124776069584711",
+      "wgrany_sha256": "8c846974e3937b4ce9d19806f2525c4fd0b36472a7c5d5bd66678d33c63702da",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "106282198820797",
+        "plik": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_pas.png"
+      }
+    },
+    "kot_rycerz_kuchenny_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_kuchenny_buty.png",
+      "sha256": "86f975c15e2cbda6c8f1101c03c082dd51334a9aab0f1a201d4546b2e4ff4032",
+      "operacja": "2ef419c1-20d0-4be9-8158-6490d2096f01",
+      "operacja_sha256": "86f975c15e2cbda6c8f1101c03c082dd51334a9aab0f1a201d4546b2e4ff4032",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "81761498025539",
+      "moderacja_decal": "Approved",
+      "obraz": "75503365640109",
+      "wgrany_sha256": "86f975c15e2cbda6c8f1101c03c082dd51334a9aab0f1a201d4546b2e4ff4032",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "86835381189285",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_buty.png"
+      }
+    },
+    "kot_rycerz_kuchenny_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_kuchenny_pas.png",
+      "sha256": "e52d00732f4ddc81b057bc5bf41e11a7b08ef67b80edad2c4d7f885f90ec48d0",
+      "operacja": "59e72d83-784e-4950-b569-7c1ea903e3bd",
+      "operacja_sha256": "e52d00732f4ddc81b057bc5bf41e11a7b08ef67b80edad2c4d7f885f90ec48d0",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "80802913882002",
+      "moderacja_decal": "Approved",
+      "obraz": "71948742040455",
+      "wgrany_sha256": "e52d00732f4ddc81b057bc5bf41e11a7b08ef67b80edad2c4d7f885f90ec48d0",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "102847764474829",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_kuchenny_pas.png"
+      }
+    },
+    "kot_rycerz_mleczarz_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_mleczarz_buty.png",
+      "sha256": "d4b56226e003079132e0418b06ac0e62a09a3d637b8ee015103f0a99e869a94a",
+      "operacja": "feea9d60-d41f-41c2-b496-01eab9f28e11",
+      "operacja_sha256": "d4b56226e003079132e0418b06ac0e62a09a3d637b8ee015103f0a99e869a94a",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "133654156633266",
+      "moderacja_decal": "Approved",
+      "obraz": "91922687123907",
+      "wgrany_sha256": "d4b56226e003079132e0418b06ac0e62a09a3d637b8ee015103f0a99e869a94a",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "77280736882200",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_buty.png"
+      }
+    },
+    "kot_rycerz_mleczarz_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_mleczarz_helm.png",
+      "sha256": "c4f1bd268e3f2bf750849463c8dafe670eeef19ecee192375a5be70ee3572e0a",
+      "operacja": "c79626c3-a7d3-4d68-9dcc-d698adc72780",
+      "operacja_sha256": "c4f1bd268e3f2bf750849463c8dafe670eeef19ecee192375a5be70ee3572e0a",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "74952672798729",
+      "moderacja_decal": "Approved",
+      "obraz": "81264707907618",
+      "wgrany_sha256": "c4f1bd268e3f2bf750849463c8dafe670eeef19ecee192375a5be70ee3572e0a",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "108546333540156",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_helm.png"
+      }
+    },
+    "kot_rycerz_mleczarz_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_mleczarz_pas.png",
+      "sha256": "8ed26c504f6f52fafca03cf56f0c8d98b95d79083984e4c4b64e09433cbef9ad",
+      "operacja": "9337b760-652a-4c6f-bbbc-ba6e90395c12",
+      "operacja_sha256": "8ed26c504f6f52fafca03cf56f0c8d98b95d79083984e4c4b64e09433cbef9ad",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "94490368088777",
+      "moderacja_decal": "Approved",
+      "obraz": "131522532744728",
+      "wgrany_sha256": "8ed26c504f6f52fafca03cf56f0c8d98b95d79083984e4c4b64e09433cbef9ad",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "101400027083085",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_mleczarz_pas.png"
+      }
+    },
+    "kot_rycerz_podworkowy_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_podworkowy_helm.png",
+      "sha256": "4b40b01909fcba1048fdd9f47b72b3513a8ae463530c83c59493328c07b39cdf",
+      "operacja": "6799f0c3-f132-4e36-94e0-d115dc4256c4",
+      "operacja_sha256": "4b40b01909fcba1048fdd9f47b72b3513a8ae463530c83c59493328c07b39cdf",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "93932591286733",
+      "moderacja_decal": "Approved",
+      "obraz": "78494036904170",
+      "wgrany_sha256": "4b40b01909fcba1048fdd9f47b72b3513a8ae463530c83c59493328c07b39cdf",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "106507236896997",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_helm.png"
+      }
+    },
+    "kot_rycerz_podworkowy_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_podworkowy_pas.png",
+      "sha256": "0e1fce521920d49ac896be3929918a9a8d7173fcaa1a6b5e8e6184337054d6ef",
+      "operacja": "1d47889d-91f4-4d79-8138-3dfd7d3b8844",
+      "operacja_sha256": "0e1fce521920d49ac896be3929918a9a8d7173fcaa1a6b5e8e6184337054d6ef",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "77337247518789",
+      "moderacja_decal": "Approved",
+      "obraz": "85040849242537",
+      "wgrany_sha256": "0e1fce521920d49ac896be3929918a9a8d7173fcaa1a6b5e8e6184337054d6ef",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "138913063631490",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_pas.png"
+      }
+    },
+    "kot_rycerz_podworkowy_zbroja": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_podworkowy_zbroja.png",
+      "sha256": "38d304a03270c061c2cd7f5f96680c79cce1d16e14b37cf672fee681d7fc2d06",
+      "operacja": "f8f278c6-6464-4a0b-85d7-130808a8946a",
+      "operacja_sha256": "38d304a03270c061c2cd7f5f96680c79cce1d16e14b37cf672fee681d7fc2d06",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "103558880197718",
+      "moderacja_decal": "Approved",
+      "obraz": "120753870272992",
+      "wgrany_sha256": "38d304a03270c061c2cd7f5f96680c79cce1d16e14b37cf672fee681d7fc2d06",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "107257965435487",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_podworkowy_zbroja.png"
+      }
+    },
+    "kot_rycerz_targowy_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_helm.png",
+      "sha256": "e60efbb54e2545a8128c1c4a403b741cedcb7b325a3f8296c99ff24c18f55e2e",
+      "operacja": "82c23e23-53c3-4f04-a60d-c6c05f71b48d",
+      "operacja_sha256": "e60efbb54e2545a8128c1c4a403b741cedcb7b325a3f8296c99ff24c18f55e2e",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "79083289842330",
+      "moderacja_decal": "Approved",
+      "obraz": "84034481672965",
+      "wgrany_sha256": "e60efbb54e2545a8128c1c4a403b741cedcb7b325a3f8296c99ff24c18f55e2e",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "85448560282548",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_helm.png"
+      }
+    },
+    "kot_rycerz_targowy_miecz": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_miecz.png",
+      "sha256": "5d23f8d3082cd6a4f8e07f0384e4509e57dc3c35a20d5793dc127a4723b731c4",
+      "operacja": "ae7b9eb3-a8c9-4fba-b7bc-f0b1c86847cb",
+      "operacja_sha256": "5d23f8d3082cd6a4f8e07f0384e4509e57dc3c35a20d5793dc127a4723b731c4",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "115205497277026",
+      "moderacja_decal": "Approved",
+      "obraz": "108093884918688",
+      "wgrany_sha256": "5d23f8d3082cd6a4f8e07f0384e4509e57dc3c35a20d5793dc127a4723b731c4",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "107844754088946",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_miecz.png"
+      }
+    },
+    "kot_rycerz_targowy_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_pas.png",
+      "sha256": "7dd0f87a7925025a27e6efbed6433b8dd4b2dccaf2ee9418b66e9391db7f70fe",
+      "operacja": "b6226c72-9267-450d-98d7-2f6aa1f97057",
+      "operacja_sha256": "7dd0f87a7925025a27e6efbed6433b8dd4b2dccaf2ee9418b66e9391db7f70fe",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "130224601988674",
+      "moderacja_decal": "Approved",
+      "obraz": "78841238191882",
+      "wgrany_sha256": "7dd0f87a7925025a27e6efbed6433b8dd4b2dccaf2ee9418b66e9391db7f70fe",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "113347002587646",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_pas.png"
+      }
+    },
+    "kot_rycerz_targowy_zbroja": {
+      "plik": "assets/processed/IkonyPrzeswity1912/kot_rycerz_targowy_zbroja.png",
+      "sha256": "873a8a9b54d89097171bdc5d6d0cf5bb184cffa1400ada0a0e5cc1221d8c716f",
+      "operacja": "64f06ed8-2f1d-4fef-8fd5-848a1a8ed984",
+      "operacja_sha256": "873a8a9b54d89097171bdc5d6d0cf5bb184cffa1400ada0a0e5cc1221d8c716f",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "88698809538402",
+      "moderacja_decal": "Approved",
+      "obraz": "138039569574098",
+      "wgrany_sha256": "873a8a9b54d89097171bdc5d6d0cf5bb184cffa1400ada0a0e5cc1221d8c716f",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "83691518909884",
+        "plik": "assets/processed/IkonyWojownikaLas/kot_rycerz_targowy_zbroja.png"
+      }
+    },
+    "las_epik_szlam_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_szlam_buty.png",
+      "sha256": "7fe590c621d1c55976cba9e27f4be7b284a8e6041e1088255a86efcda68d2a16",
+      "operacja": "3acb850c-c640-45f7-bd6f-0e6897e39a85",
+      "operacja_sha256": "7fe590c621d1c55976cba9e27f4be7b284a8e6041e1088255a86efcda68d2a16",
+      "wgrano": "2026-12-19 12:16",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "86766759556157",
+      "moderacja_decal": "Approved",
+      "obraz": "70725097392176",
+      "wgrany_sha256": "7fe590c621d1c55976cba9e27f4be7b284a8e6041e1088255a86efcda68d2a16",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "133482819885332",
+        "plik": "assets/processed/ZbrojeIkony/las_epik_szlam_buty.png"
+      }
+    },
+    "las_epik_troll": {
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_troll.png",
+      "sha256": "e25853012cf5d19d80f788b474a95f62b0f2d815b8a8d49f21a5919370606934",
+      "operacja": "ffa3710d-b248-4d03-b98b-3e80c7dcc9a0",
+      "operacja_sha256": "e25853012cf5d19d80f788b474a95f62b0f2d815b8a8d49f21a5919370606934",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "75413492887477",
+      "moderacja_decal": "Approved",
+      "obraz": "82755956222253",
+      "wgrany_sha256": "e25853012cf5d19d80f788b474a95f62b0f2d815b8a8d49f21a5919370606934",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "135471481149977",
+        "plik": "assets/processed/BronieEfektyIkony/las_epik_troll.png"
+      }
+    },
+    "las_epik_troll_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_troll_buty.png",
+      "sha256": "e4667662dae514e75553883047ce7bcc758ac3293465b863efcd9dfd4cb20cb8",
+      "operacja": "694d5be9-2d34-455d-96d6-f5cdec1f7f25",
+      "operacja_sha256": "e4667662dae514e75553883047ce7bcc758ac3293465b863efcd9dfd4cb20cb8",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "101165300380854",
+      "moderacja_decal": "Approved",
+      "obraz": "71551092935473",
+      "wgrany_sha256": "e4667662dae514e75553883047ce7bcc758ac3293465b863efcd9dfd4cb20cb8",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "97921916460355",
+        "plik": "assets/processed/ZbrojeIkony/las_epik_troll_buty.png"
+      }
+    },
+    "las_epik_wilk_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_wilk_pas.png",
+      "sha256": "e1d884347fd83c00ee3340db10a049ee367c4f5ccfb076618634c3c797ff8e90",
+      "operacja": "5bba04c3-29a8-43c6-a0f1-d4e5ea8dd22a",
+      "operacja_sha256": "e1d884347fd83c00ee3340db10a049ee367c4f5ccfb076618634c3c797ff8e90",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "98070639247444",
+      "moderacja_decal": "Approved",
+      "obraz": "128919107074090",
+      "wgrany_sha256": "e1d884347fd83c00ee3340db10a049ee367c4f5ccfb076618634c3c797ff8e90",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "123749294604944",
+        "plik": "assets/processed/ZbrojeIkony/las_epik_wilk_pas.png"
+      }
+    },
+    "las_legenda_zoladz_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/las_legenda_zoladz_buty.png",
+      "sha256": "b06464885951d344b60cd818baf3b73f770279b499ed1d72eeb9de396cdae2a8",
+      "operacja": "73f175be-fb6e-4ff0-bcdf-89dc200c206d",
+      "operacja_sha256": "b06464885951d344b60cd818baf3b73f770279b499ed1d72eeb9de396cdae2a8",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "120307450419925",
+      "moderacja_decal": "Approved",
+      "obraz": "120158757260410",
+      "wgrany_sha256": "b06464885951d344b60cd818baf3b73f770279b499ed1d72eeb9de396cdae2a8",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "83838454281710",
+        "plik": "assets/processed/ZbrojeIkony/las_legenda_zoladz_buty.png"
+      }
+    },
+    "legenda_arcydruid_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_arcydruid_buty.png",
+      "sha256": "63eef8c88c03fb6b0d3707051de1acac2e0ccfd142a2bc993aec08f1a58d64c9",
+      "operacja": "9859481f-900a-4d1c-b4a2-cf8b57d8795f",
+      "operacja_sha256": "63eef8c88c03fb6b0d3707051de1acac2e0ccfd142a2bc993aec08f1a58d64c9",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "97041750768469",
+      "moderacja_decal": "Approved",
+      "obraz": "115222550059953",
+      "wgrany_sha256": "63eef8c88c03fb6b0d3707051de1acac2e0ccfd142a2bc993aec08f1a58d64c9",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "117624355345106",
+        "plik": "assets/processed/ZbrojeIkony/legenda_arcydruid_buty.png"
+      }
+    },
+    "legenda_krol_topieli_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_krol_topieli_pas.png",
+      "sha256": "0a7c6ffeaec0541fa7dc44ec73e9fcf227ef7bea16c2c87b731d77e0820f560b",
+      "operacja": "1389f830-8a94-4376-b4b9-09ca3b8121d8",
+      "operacja_sha256": "0a7c6ffeaec0541fa7dc44ec73e9fcf227ef7bea16c2c87b731d77e0820f560b",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "88178835919975",
+      "moderacja_decal": "Approved",
+      "obraz": "116534126294144",
+      "wgrany_sha256": "0a7c6ffeaec0541fa7dc44ec73e9fcf227ef7bea16c2c87b731d77e0820f560b",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "134388421443890",
+        "plik": "assets/processed/ZbrojeIkony/legenda_krol_topieli_pas.png"
+      }
+    },
+    "legenda_lowca_ognikow": {
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_lowca_ognikow.png",
+      "sha256": "35b479fc980789c2f331289bfd76649a2f687f0ef057703395e4f445b5518996",
+      "operacja": "f2cc7b51-10eb-4918-a082-c29e5c891b91",
+      "operacja_sha256": "35b479fc980789c2f331289bfd76649a2f687f0ef057703395e4f445b5518996",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "79895573262133",
+      "moderacja_decal": "Approved",
+      "obraz": "106772955730757",
+      "wgrany_sha256": "35b479fc980789c2f331289bfd76649a2f687f0ef057703395e4f445b5518996",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "116672786450974",
+        "plik": "assets/processed/BronieEfektyIkony/legenda_lowca_ognikow.png"
+      }
+    },
+    "legenda_lowca_ognikow_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_lowca_ognikow_pas.png",
+      "sha256": "e6df1708e9d0b8e3bb1247720032b2df640ed4f09abf3554808438af2327d82a",
+      "operacja": "cb28f3b5-60e2-4706-8733-90a5187f8023",
+      "operacja_sha256": "e6df1708e9d0b8e3bb1247720032b2df640ed4f09abf3554808438af2327d82a",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "76970076342700",
+      "moderacja_decal": "Approved",
+      "obraz": "118602692198421",
+      "wgrany_sha256": "e6df1708e9d0b8e3bb1247720032b2df640ed4f09abf3554808438af2327d82a",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "117557714453580",
+        "plik": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_pas.png"
+      }
+    },
+    "legenda_pancernik_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_pancernik_buty.png",
+      "sha256": "9698ea4a11b0f4e9ede5bbcaadcdb326dd50af32a45b8a226adb013c93007f54",
+      "operacja": "48ec5b71-e0d3-49f7-bb84-0a527636abe9",
+      "operacja_sha256": "9698ea4a11b0f4e9ede5bbcaadcdb326dd50af32a45b8a226adb013c93007f54",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "124640972004277",
+      "moderacja_decal": "Approved",
+      "obraz": "71974247746931",
+      "wgrany_sha256": "9698ea4a11b0f4e9ede5bbcaadcdb326dd50af32a45b8a226adb013c93007f54",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "73030003533822",
+        "plik": "assets/processed/ZbrojeIkony/legenda_pancernik_buty.png"
+      }
+    },
+    "pustynia_epik_cierniogon_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_cierniogon_buty.png",
+      "sha256": "42c487730683e5857c82dd15326265e1c1631beeb74ee7cb981695f782d13f9c",
+      "operacja": "10d0a839-8750-4b81-80d0-eadf04277b45",
+      "operacja_sha256": "42c487730683e5857c82dd15326265e1c1631beeb74ee7cb981695f782d13f9c",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "135493828780266",
+      "moderacja_decal": "Approved",
+      "obraz": "103682642844208",
+      "wgrany_sha256": "42c487730683e5857c82dd15326265e1c1631beeb74ee7cb981695f782d13f9c",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "117122050041732",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_buty.png"
+      }
+    },
+    "pustynia_epik_cierniogon_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_cierniogon_pas.png",
+      "sha256": "9e6025cf21643958bd0eead9d410ddab14ac962242b128dd8b16d6e7156c88d2",
+      "operacja": "fa320615-3119-4b76-95eb-959e3df7fa03",
+      "operacja_sha256": "9e6025cf21643958bd0eead9d410ddab14ac962242b128dd8b16d6e7156c88d2",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "88961415832493",
+      "moderacja_decal": "Approved",
+      "obraz": "74336856823432",
+      "wgrany_sha256": "9e6025cf21643958bd0eead9d410ddab14ac962242b128dd8b16d6e7156c88d2",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "104552709735979",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_pas.png"
+      }
+    },
+    "pustynia_epik_skarabeusz": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_skarabeusz.png",
+      "sha256": "cfce79fb706dc3b497ac66f5b5e8b50a17b6cfefe2bb36da4a7a86f4c24c16d4",
+      "operacja": "f541f186-1f70-437c-aba9-f1f2051ec0b5",
+      "operacja_sha256": "cfce79fb706dc3b497ac66f5b5e8b50a17b6cfefe2bb36da4a7a86f4c24c16d4",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "81442683480671",
+      "moderacja_decal": "Approved",
+      "obraz": "83688069187358",
+      "wgrany_sha256": "cfce79fb706dc3b497ac66f5b5e8b50a17b6cfefe2bb36da4a7a86f4c24c16d4",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "118326126925370",
+        "plik": "assets/processed/BronieEfektyIkony/pustynia_epik_skarabeusz.png"
+      }
+    },
+    "pustynia_epik_skarabeusz_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_skarabeusz_buty.png",
+      "sha256": "52cf86d8c06e45245bf8dc76952d3421b408993478b8223cb17c90bc6bbb087f",
+      "operacja": "aa032944-50e5-4812-aaef-d115a5850c25",
+      "operacja_sha256": "52cf86d8c06e45245bf8dc76952d3421b408993478b8223cb17c90bc6bbb087f",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "109900455176494",
+      "moderacja_decal": "Approved",
+      "obraz": "78258241988131",
+      "wgrany_sha256": "52cf86d8c06e45245bf8dc76952d3421b408993478b8223cb17c90bc6bbb087f",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "117863882165726",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_buty.png"
+      }
+    },
+    "pustynia_rzadki_astronom_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_astronom_buty.png",
+      "sha256": "3cafbd3860cba01364a9e04e96760f0fed15d6d9762305aadcdebbcaa47d6875",
+      "operacja": "31132a46-06c3-43f8-90cd-8a80adc03eff",
+      "operacja_sha256": "3cafbd3860cba01364a9e04e96760f0fed15d6d9762305aadcdebbcaa47d6875",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "78253131929334",
+      "moderacja_decal": "Approved",
+      "obraz": "89652256815318",
+      "wgrany_sha256": "3cafbd3860cba01364a9e04e96760f0fed15d6d9762305aadcdebbcaa47d6875",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "98864652555773",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_buty.png"
+      }
+    },
+    "pustynia_rzadki_karawana": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_karawana.png",
+      "sha256": "da62b61e21da76b791932a847f49527727299c781db20694f5df8c76ee68b5eb",
+      "operacja": "55ab50e9-143c-498a-aba8-06a8312c95df",
+      "operacja_sha256": "da62b61e21da76b791932a847f49527727299c781db20694f5df8c76ee68b5eb",
+      "wgrano": "2026-12-19 12:17",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "115266191238703",
+      "moderacja_decal": "Approved",
+      "obraz": "139646544822752",
+      "wgrany_sha256": "da62b61e21da76b791932a847f49527727299c781db20694f5df8c76ee68b5eb",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "76292902195502",
+        "plik": "assets/processed/BronieEfektyIkony/pustynia_rzadki_karawana.png"
+      }
+    },
+    "pustynia_rzadki_karawana_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_karawana_helm.png",
+      "sha256": "7ab372b2985b97938987ac8d018fb32494a4804345a535c2aa2eb15d31afaab0",
+      "operacja": "456be402-5d02-48da-b0c0-7c30d25a69cf",
+      "operacja_sha256": "7ab372b2985b97938987ac8d018fb32494a4804345a535c2aa2eb15d31afaab0",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "110243745203027",
+      "moderacja_decal": "Approved",
+      "obraz": "107146549914708",
+      "wgrany_sha256": "7ab372b2985b97938987ac8d018fb32494a4804345a535c2aa2eb15d31afaab0",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "72292022884717",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_helm.png"
+      }
+    },
+    "pustynia_rzadki_wydmy_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_wydmy_buty.png",
+      "sha256": "99d0c9f0b847cfa3db13d2f907b54871d4bba6b0a20fa86da18a80803acd8528",
+      "operacja": "3e4f98db-712d-4ef0-b431-7b23f9a719b5",
+      "operacja_sha256": "99d0c9f0b847cfa3db13d2f907b54871d4bba6b0a20fa86da18a80803acd8528",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "80147037562412",
+      "moderacja_decal": "Approved",
+      "obraz": "81557532272105",
+      "wgrany_sha256": "99d0c9f0b847cfa3db13d2f907b54871d4bba6b0a20fa86da18a80803acd8528",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "109207911427947",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_buty.png"
+      }
+    },
+    "pustynia_zwykly_daktyle_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_daktyle_helm.png",
+      "sha256": "80f4b6661914eaf1bbf51d0c3acdb40ac38abca104cb7fe56c86d681d1dd1096",
+      "operacja": "cd22f6ed-6fc7-443e-82ab-dea5c10104cb",
+      "operacja_sha256": "80f4b6661914eaf1bbf51d0c3acdb40ac38abca104cb7fe56c86d681d1dd1096",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "94545267362944",
+      "moderacja_decal": "Approved",
+      "obraz": "114217350553880",
+      "wgrany_sha256": "80f4b6661914eaf1bbf51d0c3acdb40ac38abca104cb7fe56c86d681d1dd1096",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "112824969641478",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_helm.png"
+      }
+    },
+    "pustynia_zwykly_latawiec_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_latawiec_buty.png",
+      "sha256": "9c5a0889778f10bae18d815745213abf5ffb4ef2baf137839b1aed979c487432",
+      "operacja": "f2abe311-21c0-49c9-aa06-d38960c73566",
+      "operacja_sha256": "9c5a0889778f10bae18d815745213abf5ffb4ef2baf137839b1aed979c487432",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "135053433506652",
+      "moderacja_decal": "Approved",
+      "obraz": "82427812541102",
+      "wgrany_sha256": "9c5a0889778f10bae18d815745213abf5ffb4ef2baf137839b1aed979c487432",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "91939829900742",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_buty.png"
+      }
+    },
+    "pustynia_zwykly_latawiec_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_latawiec_helm.png",
+      "sha256": "2228e774fd7c329410935e11111e9a461f26bb2aea50eac129ddc303a79d48bf",
+      "operacja": "2c3758aa-1710-466f-9d68-f82358937f2c",
+      "operacja_sha256": "2228e774fd7c329410935e11111e9a461f26bb2aea50eac129ddc303a79d48bf",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "111666762317635",
+      "moderacja_decal": "Approved",
+      "obraz": "88993708361507",
+      "wgrany_sha256": "2228e774fd7c329410935e11111e9a461f26bb2aea50eac129ddc303a79d48bf",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "131905413456321",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_helm.png"
+      }
+    },
+    "pustynia_zwykly_latawiec_rekawice": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_latawiec_rekawice.png",
+      "sha256": "a19f59dbbc7a2acb89e25c912304391c87778eab8e073c89c79c433d74be158c",
+      "operacja": "4acf77ad-1e03-49d8-b0ac-28d2d079257c",
+      "operacja_sha256": "a19f59dbbc7a2acb89e25c912304391c87778eab8e073c89c79c433d74be158c",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "136848392998223",
+      "moderacja_decal": "Approved",
+      "obraz": "88662578524911",
+      "wgrany_sha256": "a19f59dbbc7a2acb89e25c912304391c87778eab8e073c89c79c433d74be158c",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "84727118155159",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_rekawice.png"
+      }
+    },
+    "pustynia_zwykly_piaskownica": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_piaskownica.png",
+      "sha256": "08de28adfa13b353eb09730efa1a3531c99848877dada22854eb5aa96e7990e9",
+      "operacja": "2cda66ab-d8a1-474a-81cb-403ae8ec21bc",
+      "operacja_sha256": "08de28adfa13b353eb09730efa1a3531c99848877dada22854eb5aa96e7990e9",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "81057331929778",
+      "moderacja_decal": "Approved",
+      "obraz": "126823311409246",
+      "wgrany_sha256": "08de28adfa13b353eb09730efa1a3531c99848877dada22854eb5aa96e7990e9",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "87125225072718",
+        "plik": "assets/processed/BronieEfektyIkony/pustynia_zwykly_piaskownica.png"
+      }
+    },
+    "pustynia_zwykly_piaskownica_helm": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_piaskownica_helm.png",
+      "sha256": "bf1424f934e9d860eebac80bd8cea7d48169a6287724a6cd90a590add30d3d33",
+      "operacja": "20956117-ea5f-4b49-b8d3-30120be40994",
+      "operacja_sha256": "bf1424f934e9d860eebac80bd8cea7d48169a6287724a6cd90a590add30d3d33",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "103171263856739",
+      "moderacja_decal": "Approved",
+      "obraz": "101410320188489",
+      "wgrany_sha256": "bf1424f934e9d860eebac80bd8cea7d48169a6287724a6cd90a590add30d3d33",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "98428519434132",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_helm.png"
+      }
+    },
+    "pustynia_zwykly_plazowicz_buty": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_plazowicz_buty.png",
+      "sha256": "47c543d0fc6b7664ec9a5e703a8ad23de516075cb9c06a4ced60f53fd602b3e9",
+      "operacja": "44c64487-b896-4b2a-be37-e74c32fe4375",
+      "operacja_sha256": "47c543d0fc6b7664ec9a5e703a8ad23de516075cb9c06a4ced60f53fd602b3e9",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "122760750311310",
+      "moderacja_decal": "Approved",
+      "obraz": "131458599478952",
+      "wgrany_sha256": "47c543d0fc6b7664ec9a5e703a8ad23de516075cb9c06a4ced60f53fd602b3e9",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "91709731511668",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_buty.png"
+      }
+    },
+    "pustynia_zwykly_zaklinacz_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_zaklinacz_pas.png",
+      "sha256": "eceaf88924e4471c92c56468ddc8c3826a12e54104a97f14a0e3830ca31d08ac",
+      "operacja": "1b49edda-f922-4a22-ae36-e36b9cac8579",
+      "operacja_sha256": "eceaf88924e4471c92c56468ddc8c3826a12e54104a97f14a0e3830ca31d08ac",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "119558173977099",
+      "moderacja_decal": "Approved",
+      "obraz": "98199706732890",
+      "wgrany_sha256": "eceaf88924e4471c92c56468ddc8c3826a12e54104a97f14a0e3830ca31d08ac",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "137802365721092",
+        "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_pas.png"
+      }
+    },
+    "tarcza_parasol_plazowy": {
+      "plik": "assets/processed/IkonyPrzeswity1912/tarcza_parasol_plazowy.png",
+      "sha256": "4af0d7e607ebe3958a22679ef3a7377d9c28673cfc129c8010b9a3fb03571d08",
+      "operacja": "cb8ed2bf-4e84-4817-813b-81a53817bf3d",
+      "operacja_sha256": "4af0d7e607ebe3958a22679ef3a7377d9c28673cfc129c8010b9a3fb03571d08",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "80003753620973",
+      "moderacja_decal": "Approved",
+      "obraz": "100730021329397",
+      "wgrany_sha256": "4af0d7e607ebe3958a22679ef3a7377d9c28673cfc129c8010b9a3fb03571d08",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "85102310828535",
+        "plik": "assets/processed/BronieEfektyIkony/tarcza_parasol_plazowy.png"
+      }
+    },
+    "tarcza_sito": {
+      "plik": "assets/processed/IkonyPrzeswity1912/tarcza_sito.png",
+      "sha256": "ece6702b19e01ac3e230a9f26069719fd3cf47754f970c557b139612ad171524",
+      "operacja": "af35a6ee-47cd-462f-bfdd-ef40a0fbf8a8",
+      "operacja_sha256": "ece6702b19e01ac3e230a9f26069719fd3cf47754f970c557b139612ad171524",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "113648178858488",
+      "moderacja_decal": "Approved",
+      "obraz": "134980202505867",
+      "wgrany_sha256": "ece6702b19e01ac3e230a9f26069719fd3cf47754f970c557b139612ad171524",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "84609177518504",
+        "plik": "assets/processed/BronieEfektyIkony/tarcza_sito.png"
+      }
+    },
+    "unique_ninja_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/unique_ninja_pas.png",
+      "sha256": "19a8787ef9891170753a61b1bdce8b97f1f781b91a2e09ee6d0895e877d2c83f",
+      "operacja": "0eb42065-5d72-4752-a568-320f772209dd",
+      "operacja_sha256": "19a8787ef9891170753a61b1bdce8b97f1f781b91a2e09ee6d0895e877d2c83f",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "120687854883496",
+      "moderacja_decal": "Approved",
+      "obraz": "128097618389079",
+      "wgrany_sha256": "19a8787ef9891170753a61b1bdce8b97f1f781b91a2e09ee6d0895e877d2c83f",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "81594623351517",
+        "plik": "assets/processed/ZbrojeIkony/unique_ninja_pas.png"
+      }
+    },
+    "unique_smok_pas": {
+      "plik": "assets/processed/IkonyPrzeswity1912/unique_smok_pas.png",
+      "sha256": "2afd9d8af354ec9e3332fb6dd96a68eb008423d05691086a4ef3cbc35b100778",
+      "operacja": "e9978445-8117-4119-99cf-13813bcba944",
+      "operacja_sha256": "2afd9d8af354ec9e3332fb6dd96a68eb008423d05691086a4ef3cbc35b100778",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "111889391260041",
+      "moderacja_decal": "Approved",
+      "obraz": "113881759480712",
+      "wgrany_sha256": "2afd9d8af354ec9e3332fb6dd96a68eb008423d05691086a4ef3cbc35b100778",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "78129795906418",
+        "plik": "assets/processed/ZbrojeIkony/unique_smok_pas.png"
+      }
+    },
+    "zwiadowca_bagno_luk": {
+      "plik": "assets/processed/IkonyPrzeswity1912/zwiadowca_bagno_luk.png",
+      "sha256": "517cb1393b8c295e5d9a55b47d5852797be32601988721b2e17f3f3f318bb86b",
+      "operacja": "180c5b0c-2a9b-4f94-91e9-d25d8f71325b",
+      "operacja_sha256": "517cb1393b8c295e5d9a55b47d5852797be32601988721b2e17f3f3f318bb86b",
+      "wgrano": "2026-12-19 12:18",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "76585108304955",
+      "moderacja_decal": "Approved",
+      "obraz": "110239621815852",
+      "wgrany_sha256": "517cb1393b8c295e5d9a55b47d5852797be32601988721b2e17f3f3f318bb86b",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "83835737849642",
+        "plik": "assets/processed/BronieStareZestawy/zwiadowca_bagno_luk.png"
+      }
+    },
+    "zwiadowca_luk": {
+      "plik": "assets/processed/IkonyPrzeswity1912/zwiadowca_luk.png",
+      "sha256": "8437e314870b7daa0cfae504443b180f0e6574845943e3bf7c02cd6565efe3dd",
+      "operacja": "b724e7e7-5e29-438c-bc31-968cb9ed981a",
+      "operacja_sha256": "8437e314870b7daa0cfae504443b180f0e6574845943e3bf7c02cd6565efe3dd",
+      "wgrano": "2026-12-19 12:19",
+      "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+      "decal": "116658437323944",
+      "moderacja_decal": "Approved",
+      "obraz": "75365862073221",
+      "wgrany_sha256": "8437e314870b7daa0cfae504443b180f0e6574845943e3bf7c02cd6565efe3dd",
+      "uzycie_gry": true,
+      "moderacja": "Approved",
+      "zastepuje": {
+        "obraz": "89984496576157",
+        "plik": "assets/processed/BronieStareZestawy/zwiadowca_luk.png"
+      }
+    }
+  },
+  "opis_zestawu": "Ikony przedmiotow bez bialych przeswitow (zamkniete tlo i jasna obwodka usuniete, tools/ikony_przeswity.py), 19.12.2026",
+  "zgoda": "Karol 29.11.2026: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testow; zlecenie Karola 19.12.2026 (gra na telefonie: bronie w UI maja przesmyki bialego) — poprawione ikony bez zamknietego tla",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

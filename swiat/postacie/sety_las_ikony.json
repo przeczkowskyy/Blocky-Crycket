@@ -211,18 +211,34 @@
       "moderacja": "Approved"
     },
     "las_legenda_zoladz_buty": {
-      "plik": "assets/processed/ZbrojeIkony/las_legenda_zoladz_buty.png",
-      "sha256": "5aaa5792ac76db15c1beff69dbc9050920a1f650d94123780920ed14d639f42c",
-      "operacja": "ed3130eb-10d6-4237-bc5d-3bbdf515424e",
-      "operacja_sha256": "5aaa5792ac76db15c1beff69dbc9050920a1f650d94123780920ed14d639f42c",
-      "wgrano": "2026-12-16 14:58",
+      "plik": "assets/processed/IkonyPrzeswity1912/las_legenda_zoladz_buty.png",
+      "sha256": "b06464885951d344b60cd818baf3b73f770279b499ed1d72eeb9de396cdae2a8",
+      "operacja": "73f175be-fb6e-4ff0-bcdf-89dc200c206d",
+      "operacja_sha256": "b06464885951d344b60cd818baf3b73f770279b499ed1d72eeb9de396cdae2a8",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
-      "decal": "136399112356317",
+      "decal": "120307450419925",
       "moderacja_decal": "Approved",
-      "obraz": "83838454281710",
-      "wgrany_sha256": "5aaa5792ac76db15c1beff69dbc9050920a1f650d94123780920ed14d639f42c",
+      "obraz": "120158757260410",
+      "wgrany_sha256": "b06464885951d344b60cd818baf3b73f770279b499ed1d72eeb9de396cdae2a8",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/las_legenda_zoladz_buty.png",
+          "sha256": "5aaa5792ac76db15c1beff69dbc9050920a1f650d94123780920ed14d639f42c",
+          "obraz": "83838454281710",
+          "decal": "136399112356317",
+          "wgrany_sha256": "5aaa5792ac76db15c1beff69dbc9050920a1f650d94123780920ed14d639f42c",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "ed3130eb-10d6-4237-bc5d-3bbdf515424e",
+          "operacja_sha256": "5aaa5792ac76db15c1beff69dbc9050920a1f650d94123780920ed14d639f42c",
+          "wgrano": "2026-12-16 14:58",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "las_legenda_jelen": {
       "plik": "assets/processed/BronieEfektyIkony/las_legenda_jelen.png",
@@ -309,18 +325,34 @@
       "moderacja": "Approved"
     },
     "las_epik_troll_buty": {
-      "plik": "assets/processed/ZbrojeIkony/las_epik_troll_buty.png",
-      "sha256": "6bbe352e9814ca6ebc18ee14401f55da7d93e85b5a80738ab7ec5f953e5ecfcf",
-      "operacja": "6be41052-caa7-405c-b706-fc026e277b6d",
-      "operacja_sha256": "6bbe352e9814ca6ebc18ee14401f55da7d93e85b5a80738ab7ec5f953e5ecfcf",
-      "wgrano": "2026-12-16 15:16",
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_troll_buty.png",
+      "sha256": "e4667662dae514e75553883047ce7bcc758ac3293465b863efcd9dfd4cb20cb8",
+      "operacja": "694d5be9-2d34-455d-96d6-f5cdec1f7f25",
+      "operacja_sha256": "e4667662dae514e75553883047ce7bcc758ac3293465b863efcd9dfd4cb20cb8",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
-      "decal": "89620103305611",
+      "decal": "101165300380854",
       "moderacja_decal": "Approved",
-      "obraz": "97921916460355",
-      "wgrany_sha256": "6bbe352e9814ca6ebc18ee14401f55da7d93e85b5a80738ab7ec5f953e5ecfcf",
+      "obraz": "71551092935473",
+      "wgrany_sha256": "e4667662dae514e75553883047ce7bcc758ac3293465b863efcd9dfd4cb20cb8",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/las_epik_troll_buty.png",
+          "sha256": "6bbe352e9814ca6ebc18ee14401f55da7d93e85b5a80738ab7ec5f953e5ecfcf",
+          "obraz": "97921916460355",
+          "decal": "89620103305611",
+          "wgrany_sha256": "6bbe352e9814ca6ebc18ee14401f55da7d93e85b5a80738ab7ec5f953e5ecfcf",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "6be41052-caa7-405c-b706-fc026e277b6d",
+          "operacja_sha256": "6bbe352e9814ca6ebc18ee14401f55da7d93e85b5a80738ab7ec5f953e5ecfcf",
+          "wgrano": "2026-12-16 15:16",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "las_epik_wilk_helm": {
       "plik": "assets/processed/ZbrojeIkony/las_epik_wilk_helm.png",
@@ -365,18 +397,34 @@
       "moderacja": "Approved"
     },
     "las_epik_wilk_pas": {
-      "plik": "assets/processed/ZbrojeIkony/las_epik_wilk_pas.png",
-      "sha256": "5037713776abed552b1594ed510967e2d70170195c9ad80870140914135d8e59",
-      "operacja": "2692efbe-47ca-4304-84cc-89bf2a338b6c",
-      "operacja_sha256": "5037713776abed552b1594ed510967e2d70170195c9ad80870140914135d8e59",
-      "wgrano": "2026-12-16 15:16",
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_wilk_pas.png",
+      "sha256": "e1d884347fd83c00ee3340db10a049ee367c4f5ccfb076618634c3c797ff8e90",
+      "operacja": "5bba04c3-29a8-43c6-a0f1-d4e5ea8dd22a",
+      "operacja_sha256": "e1d884347fd83c00ee3340db10a049ee367c4f5ccfb076618634c3c797ff8e90",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
-      "decal": "122870412210858",
+      "decal": "98070639247444",
       "moderacja_decal": "Approved",
-      "obraz": "123749294604944",
-      "wgrany_sha256": "5037713776abed552b1594ed510967e2d70170195c9ad80870140914135d8e59",
+      "obraz": "128919107074090",
+      "wgrany_sha256": "e1d884347fd83c00ee3340db10a049ee367c4f5ccfb076618634c3c797ff8e90",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/las_epik_wilk_pas.png",
+          "sha256": "5037713776abed552b1594ed510967e2d70170195c9ad80870140914135d8e59",
+          "obraz": "123749294604944",
+          "decal": "122870412210858",
+          "wgrany_sha256": "5037713776abed552b1594ed510967e2d70170195c9ad80870140914135d8e59",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "2692efbe-47ca-4304-84cc-89bf2a338b6c",
+          "operacja_sha256": "5037713776abed552b1594ed510967e2d70170195c9ad80870140914135d8e59",
+          "wgrano": "2026-12-16 15:16",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "las_epik_wilk_buty": {
       "plik": "assets/processed/ZbrojeIkony/las_epik_wilk_buty.png",
@@ -449,32 +497,64 @@
       "moderacja": "Approved"
     },
     "las_epik_szlam_buty": {
-      "plik": "assets/processed/ZbrojeIkony/las_epik_szlam_buty.png",
-      "sha256": "2ccd540882db5e61f3470a82aca73c49e2aaaeda4ae88de093281cb715a4b7c2",
-      "operacja": "5c9646d3-ed53-43c1-876e-7d68938fe8ba",
-      "operacja_sha256": "2ccd540882db5e61f3470a82aca73c49e2aaaeda4ae88de093281cb715a4b7c2",
-      "wgrano": "2026-12-16 15:16",
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_szlam_buty.png",
+      "sha256": "7fe590c621d1c55976cba9e27f4be7b284a8e6041e1088255a86efcda68d2a16",
+      "operacja": "3acb850c-c640-45f7-bd6f-0e6897e39a85",
+      "operacja_sha256": "7fe590c621d1c55976cba9e27f4be7b284a8e6041e1088255a86efcda68d2a16",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
-      "decal": "139203806100449",
+      "decal": "86766759556157",
       "moderacja_decal": "Approved",
-      "obraz": "133482819885332",
-      "wgrany_sha256": "2ccd540882db5e61f3470a82aca73c49e2aaaeda4ae88de093281cb715a4b7c2",
+      "obraz": "70725097392176",
+      "wgrany_sha256": "7fe590c621d1c55976cba9e27f4be7b284a8e6041e1088255a86efcda68d2a16",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/las_epik_szlam_buty.png",
+          "sha256": "2ccd540882db5e61f3470a82aca73c49e2aaaeda4ae88de093281cb715a4b7c2",
+          "obraz": "133482819885332",
+          "decal": "139203806100449",
+          "wgrany_sha256": "2ccd540882db5e61f3470a82aca73c49e2aaaeda4ae88de093281cb715a4b7c2",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "5c9646d3-ed53-43c1-876e-7d68938fe8ba",
+          "operacja_sha256": "2ccd540882db5e61f3470a82aca73c49e2aaaeda4ae88de093281cb715a4b7c2",
+          "wgrano": "2026-12-16 15:16",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "las_epik_troll": {
-      "plik": "assets/processed/BronieEfektyIkony/las_epik_troll.png",
-      "sha256": "2e5393a12008c0036f0406109bbcc4839832f471f43e21c41e2442f118144c82",
-      "operacja": "e8ced83d-cdbf-4149-8338-d7b3d38c024a",
-      "operacja_sha256": "2e5393a12008c0036f0406109bbcc4839832f471f43e21c41e2442f118144c82",
-      "wgrano": "2026-12-16 15:16",
+      "plik": "assets/processed/IkonyPrzeswity1912/las_epik_troll.png",
+      "sha256": "e25853012cf5d19d80f788b474a95f62b0f2d815b8a8d49f21a5919370606934",
+      "operacja": "ffa3710d-b248-4d03-b98b-3e80c7dcc9a0",
+      "operacja_sha256": "e25853012cf5d19d80f788b474a95f62b0f2d815b8a8d49f21a5919370606934",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): sety Lasu",
-      "decal": "121719045970411",
+      "decal": "75413492887477",
       "moderacja_decal": "Approved",
-      "obraz": "135471481149977",
-      "wgrany_sha256": "2e5393a12008c0036f0406109bbcc4839832f471f43e21c41e2442f118144c82",
+      "obraz": "82755956222253",
+      "wgrany_sha256": "e25853012cf5d19d80f788b474a95f62b0f2d815b8a8d49f21a5919370606934",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/las_epik_troll.png",
+          "sha256": "2e5393a12008c0036f0406109bbcc4839832f471f43e21c41e2442f118144c82",
+          "obraz": "135471481149977",
+          "decal": "121719045970411",
+          "wgrany_sha256": "2e5393a12008c0036f0406109bbcc4839832f471f43e21c41e2442f118144c82",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "e8ced83d-cdbf-4149-8338-d7b3d38c024a",
+          "operacja_sha256": "2e5393a12008c0036f0406109bbcc4839832f471f43e21c41e2442f118144c82",
+          "wgrano": "2026-12-16 15:16",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "las_epik_wilk": {
       "plik": "assets/processed/BronieEfektyIkony/las_epik_wilk.png",

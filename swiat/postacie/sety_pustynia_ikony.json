@@ -323,18 +323,34 @@
       "moderacja": "Approved"
     },
     "pustynia_epik_skarabeusz_buty": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_buty.png",
-      "sha256": "7ea3e2303450e4feefe5a35cd5b9ba9b588bc3fcd34b4175cbf5e3c50b6c18ef",
-      "operacja": "55e6ec62-86ed-43bb-8a14-fa92682ef6cf",
-      "operacja_sha256": "7ea3e2303450e4feefe5a35cd5b9ba9b588bc3fcd34b4175cbf5e3c50b6c18ef",
-      "wgrano": "2026-12-18 00:38",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_skarabeusz_buty.png",
+      "sha256": "52cf86d8c06e45245bf8dc76952d3421b408993478b8223cb17c90bc6bbb087f",
+      "operacja": "aa032944-50e5-4812-aaef-d115a5850c25",
+      "operacja_sha256": "52cf86d8c06e45245bf8dc76952d3421b408993478b8223cb17c90bc6bbb087f",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): epiki Pustyni, D-299",
-      "decal": "114369340271841",
+      "decal": "109900455176494",
       "moderacja_decal": "Approved",
-      "obraz": "117863882165726",
-      "wgrany_sha256": "7ea3e2303450e4feefe5a35cd5b9ba9b588bc3fcd34b4175cbf5e3c50b6c18ef",
+      "obraz": "78258241988131",
+      "wgrany_sha256": "52cf86d8c06e45245bf8dc76952d3421b408993478b8223cb17c90bc6bbb087f",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_epik_skarabeusz_buty.png",
+          "sha256": "7ea3e2303450e4feefe5a35cd5b9ba9b588bc3fcd34b4175cbf5e3c50b6c18ef",
+          "obraz": "117863882165726",
+          "decal": "114369340271841",
+          "wgrany_sha256": "7ea3e2303450e4feefe5a35cd5b9ba9b588bc3fcd34b4175cbf5e3c50b6c18ef",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "55e6ec62-86ed-43bb-8a14-fa92682ef6cf",
+          "operacja_sha256": "7ea3e2303450e4feefe5a35cd5b9ba9b588bc3fcd34b4175cbf5e3c50b6c18ef",
+          "wgrano": "2026-12-18 00:38",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_epik_cierniogon_helm": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_helm.png",
@@ -379,32 +395,64 @@
       "moderacja": "Approved"
     },
     "pustynia_epik_cierniogon_pas": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_pas.png",
-      "sha256": "5051e198a8157971194e195db9564065e1f32f3ef8344861ba889818c4c3ebf9",
-      "operacja": "613793de-15cc-4a62-8085-d4fc820ddb5f",
-      "operacja_sha256": "5051e198a8157971194e195db9564065e1f32f3ef8344861ba889818c4c3ebf9",
-      "wgrano": "2026-12-18 00:38",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_cierniogon_pas.png",
+      "sha256": "9e6025cf21643958bd0eead9d410ddab14ac962242b128dd8b16d6e7156c88d2",
+      "operacja": "fa320615-3119-4b76-95eb-959e3df7fa03",
+      "operacja_sha256": "9e6025cf21643958bd0eead9d410ddab14ac962242b128dd8b16d6e7156c88d2",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): epiki Pustyni, D-299",
-      "decal": "83832256883888",
+      "decal": "88961415832493",
       "moderacja_decal": "Approved",
-      "obraz": "104552709735979",
-      "wgrany_sha256": "5051e198a8157971194e195db9564065e1f32f3ef8344861ba889818c4c3ebf9",
+      "obraz": "74336856823432",
+      "wgrany_sha256": "9e6025cf21643958bd0eead9d410ddab14ac962242b128dd8b16d6e7156c88d2",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_pas.png",
+          "sha256": "5051e198a8157971194e195db9564065e1f32f3ef8344861ba889818c4c3ebf9",
+          "obraz": "104552709735979",
+          "decal": "83832256883888",
+          "wgrany_sha256": "5051e198a8157971194e195db9564065e1f32f3ef8344861ba889818c4c3ebf9",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "613793de-15cc-4a62-8085-d4fc820ddb5f",
+          "operacja_sha256": "5051e198a8157971194e195db9564065e1f32f3ef8344861ba889818c4c3ebf9",
+          "wgrano": "2026-12-18 00:38",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_epik_cierniogon_buty": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_buty.png",
-      "sha256": "192e0f35deb7353455fdc0b330bc79ea7f0493883bd134ee1ac18ecf0b5ba7b5",
-      "operacja": "86c978c3-0c82-40dd-bace-b2dd8309640f",
-      "operacja_sha256": "192e0f35deb7353455fdc0b330bc79ea7f0493883bd134ee1ac18ecf0b5ba7b5",
-      "wgrano": "2026-12-18 00:38",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_cierniogon_buty.png",
+      "sha256": "42c487730683e5857c82dd15326265e1c1631beeb74ee7cb981695f782d13f9c",
+      "operacja": "10d0a839-8750-4b81-80d0-eadf04277b45",
+      "operacja_sha256": "42c487730683e5857c82dd15326265e1c1631beeb74ee7cb981695f782d13f9c",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): epiki Pustyni, D-299",
-      "decal": "96930922701888",
+      "decal": "135493828780266",
       "moderacja_decal": "Approved",
-      "obraz": "117122050041732",
-      "wgrany_sha256": "192e0f35deb7353455fdc0b330bc79ea7f0493883bd134ee1ac18ecf0b5ba7b5",
+      "obraz": "103682642844208",
+      "wgrany_sha256": "42c487730683e5857c82dd15326265e1c1631beeb74ee7cb981695f782d13f9c",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_epik_cierniogon_buty.png",
+          "sha256": "192e0f35deb7353455fdc0b330bc79ea7f0493883bd134ee1ac18ecf0b5ba7b5",
+          "obraz": "117122050041732",
+          "decal": "96930922701888",
+          "wgrany_sha256": "192e0f35deb7353455fdc0b330bc79ea7f0493883bd134ee1ac18ecf0b5ba7b5",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "86c978c3-0c82-40dd-bace-b2dd8309640f",
+          "operacja_sha256": "192e0f35deb7353455fdc0b330bc79ea7f0493883bd134ee1ac18ecf0b5ba7b5",
+          "wgrano": "2026-12-18 00:38",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_epik_piaskowir_helm": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_epik_piaskowir_helm.png",
@@ -477,18 +525,34 @@
       "moderacja": "Approved"
     },
     "pustynia_epik_skarabeusz": {
-      "plik": "assets/processed/BronieEfektyIkony/pustynia_epik_skarabeusz.png",
-      "sha256": "0462cf488180dfc3eca662492ac61e5ad231564fd305b06dc392aeecdc8ef2c9",
-      "operacja": "46a8a732-9166-4c58-b7c2-c1295cdd9b36",
-      "operacja_sha256": "0462cf488180dfc3eca662492ac61e5ad231564fd305b06dc392aeecdc8ef2c9",
-      "wgrano": "2026-12-18 00:39",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_epik_skarabeusz.png",
+      "sha256": "cfce79fb706dc3b497ac66f5b5e8b50a17b6cfefe2bb36da4a7a86f4c24c16d4",
+      "operacja": "f541f186-1f70-437c-aba9-f1f2051ec0b5",
+      "operacja_sha256": "cfce79fb706dc3b497ac66f5b5e8b50a17b6cfefe2bb36da4a7a86f4c24c16d4",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): epiki Pustyni, D-299",
-      "decal": "115501487320399",
+      "decal": "81442683480671",
       "moderacja_decal": "Approved",
-      "obraz": "118326126925370",
-      "wgrany_sha256": "0462cf488180dfc3eca662492ac61e5ad231564fd305b06dc392aeecdc8ef2c9",
+      "obraz": "83688069187358",
+      "wgrany_sha256": "cfce79fb706dc3b497ac66f5b5e8b50a17b6cfefe2bb36da4a7a86f4c24c16d4",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/pustynia_epik_skarabeusz.png",
+          "sha256": "0462cf488180dfc3eca662492ac61e5ad231564fd305b06dc392aeecdc8ef2c9",
+          "obraz": "118326126925370",
+          "decal": "115501487320399",
+          "wgrany_sha256": "0462cf488180dfc3eca662492ac61e5ad231564fd305b06dc392aeecdc8ef2c9",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "46a8a732-9166-4c58-b7c2-c1295cdd9b36",
+          "operacja_sha256": "0462cf488180dfc3eca662492ac61e5ad231564fd305b06dc392aeecdc8ef2c9",
+          "wgrano": "2026-12-18 00:39",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_epik_cierniogon": {
       "plik": "assets/processed/BronieEfektyIkony/pustynia_epik_cierniogon.png",
@@ -533,18 +597,34 @@
       "moderacja": "Approved"
     },
     "pustynia_rzadki_karawana_helm": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_helm.png",
-      "sha256": "ac4c61b5fe7af9989886206fc7787817b24a1dce7ef8f6ec3934cdc8689a0655",
-      "operacja": "f904cd74-4933-4f87-a411-02e2e52c11e1",
-      "operacja_sha256": "ac4c61b5fe7af9989886206fc7787817b24a1dce7ef8f6ec3934cdc8689a0655",
-      "wgrano": "2026-12-18 01:24",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_karawana_helm.png",
+      "sha256": "7ab372b2985b97938987ac8d018fb32494a4804345a535c2aa2eb15d31afaab0",
+      "operacja": "456be402-5d02-48da-b0c0-7c30d25a69cf",
+      "operacja_sha256": "7ab372b2985b97938987ac8d018fb32494a4804345a535c2aa2eb15d31afaab0",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): rzadkie Pustyni, D-299",
-      "decal": "98617886110414",
+      "decal": "110243745203027",
       "moderacja_decal": "Approved",
-      "obraz": "72292022884717",
-      "wgrany_sha256": "ac4c61b5fe7af9989886206fc7787817b24a1dce7ef8f6ec3934cdc8689a0655",
+      "obraz": "107146549914708",
+      "wgrany_sha256": "7ab372b2985b97938987ac8d018fb32494a4804345a535c2aa2eb15d31afaab0",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_helm.png",
+          "sha256": "ac4c61b5fe7af9989886206fc7787817b24a1dce7ef8f6ec3934cdc8689a0655",
+          "obraz": "72292022884717",
+          "decal": "98617886110414",
+          "wgrany_sha256": "ac4c61b5fe7af9989886206fc7787817b24a1dce7ef8f6ec3934cdc8689a0655",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "f904cd74-4933-4f87-a411-02e2e52c11e1",
+          "operacja_sha256": "ac4c61b5fe7af9989886206fc7787817b24a1dce7ef8f6ec3934cdc8689a0655",
+          "wgrano": "2026-12-18 01:24",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_rzadki_karawana_klata": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_karawana_klata.png",
@@ -659,18 +739,34 @@
       "moderacja": "Approved"
     },
     "pustynia_rzadki_wydmy_buty": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_buty.png",
-      "sha256": "0c1c8f1785a49c4dd5514f1062024b1f1e555f2e40bf590e1da59cbb3b34c3b5",
-      "operacja": "b245ff8e-71da-4368-a4d8-9960288c89ec",
-      "operacja_sha256": "0c1c8f1785a49c4dd5514f1062024b1f1e555f2e40bf590e1da59cbb3b34c3b5",
-      "wgrano": "2026-12-18 01:24",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_wydmy_buty.png",
+      "sha256": "99d0c9f0b847cfa3db13d2f907b54871d4bba6b0a20fa86da18a80803acd8528",
+      "operacja": "3e4f98db-712d-4ef0-b431-7b23f9a719b5",
+      "operacja_sha256": "99d0c9f0b847cfa3db13d2f907b54871d4bba6b0a20fa86da18a80803acd8528",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): rzadkie Pustyni, D-299",
-      "decal": "89837315135095",
+      "decal": "80147037562412",
       "moderacja_decal": "Approved",
-      "obraz": "109207911427947",
-      "wgrany_sha256": "0c1c8f1785a49c4dd5514f1062024b1f1e555f2e40bf590e1da59cbb3b34c3b5",
+      "obraz": "81557532272105",
+      "wgrany_sha256": "99d0c9f0b847cfa3db13d2f907b54871d4bba6b0a20fa86da18a80803acd8528",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_wydmy_buty.png",
+          "sha256": "0c1c8f1785a49c4dd5514f1062024b1f1e555f2e40bf590e1da59cbb3b34c3b5",
+          "obraz": "109207911427947",
+          "decal": "89837315135095",
+          "wgrany_sha256": "0c1c8f1785a49c4dd5514f1062024b1f1e555f2e40bf590e1da59cbb3b34c3b5",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "b245ff8e-71da-4368-a4d8-9960288c89ec",
+          "operacja_sha256": "0c1c8f1785a49c4dd5514f1062024b1f1e555f2e40bf590e1da59cbb3b34c3b5",
+          "wgrano": "2026-12-18 01:24",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_rzadki_astronom_helm": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_helm.png",
@@ -729,32 +825,64 @@
       "moderacja": "Approved"
     },
     "pustynia_rzadki_astronom_buty": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_buty.png",
-      "sha256": "00c14a8e02dab0948e6c41cd4cfce1430dbfda40ac5ea83b338ef4417f093e78",
-      "operacja": "a44e9e45-4c07-4cf3-90cc-11e0f30cf341",
-      "operacja_sha256": "00c14a8e02dab0948e6c41cd4cfce1430dbfda40ac5ea83b338ef4417f093e78",
-      "wgrano": "2026-12-18 01:25",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_astronom_buty.png",
+      "sha256": "3cafbd3860cba01364a9e04e96760f0fed15d6d9762305aadcdebbcaa47d6875",
+      "operacja": "31132a46-06c3-43f8-90cd-8a80adc03eff",
+      "operacja_sha256": "3cafbd3860cba01364a9e04e96760f0fed15d6d9762305aadcdebbcaa47d6875",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): rzadkie Pustyni, D-299",
-      "decal": "120980239461514",
+      "decal": "78253131929334",
       "moderacja_decal": "Approved",
-      "obraz": "98864652555773",
-      "wgrany_sha256": "00c14a8e02dab0948e6c41cd4cfce1430dbfda40ac5ea83b338ef4417f093e78",
+      "obraz": "89652256815318",
+      "wgrany_sha256": "3cafbd3860cba01364a9e04e96760f0fed15d6d9762305aadcdebbcaa47d6875",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_rzadki_astronom_buty.png",
+          "sha256": "00c14a8e02dab0948e6c41cd4cfce1430dbfda40ac5ea83b338ef4417f093e78",
+          "obraz": "98864652555773",
+          "decal": "120980239461514",
+          "wgrany_sha256": "00c14a8e02dab0948e6c41cd4cfce1430dbfda40ac5ea83b338ef4417f093e78",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "a44e9e45-4c07-4cf3-90cc-11e0f30cf341",
+          "operacja_sha256": "00c14a8e02dab0948e6c41cd4cfce1430dbfda40ac5ea83b338ef4417f093e78",
+          "wgrano": "2026-12-18 01:25",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_rzadki_karawana": {
-      "plik": "assets/processed/BronieEfektyIkony/pustynia_rzadki_karawana.png",
-      "sha256": "97c9cd79ada7ce060a02ffaf6fab6c5a3ee4dc8d08780e132c2704590cdf3ad7",
-      "operacja": "a9f2c18e-f013-494f-80cd-ec6c14d1666a",
-      "operacja_sha256": "97c9cd79ada7ce060a02ffaf6fab6c5a3ee4dc8d08780e132c2704590cdf3ad7",
-      "wgrano": "2026-12-18 01:25",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_rzadki_karawana.png",
+      "sha256": "da62b61e21da76b791932a847f49527727299c781db20694f5df8c76ee68b5eb",
+      "operacja": "55ab50e9-143c-498a-aba8-06a8312c95df",
+      "operacja_sha256": "da62b61e21da76b791932a847f49527727299c781db20694f5df8c76ee68b5eb",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): rzadkie Pustyni, D-299",
-      "decal": "102364175709796",
+      "decal": "115266191238703",
       "moderacja_decal": "Approved",
-      "obraz": "76292902195502",
-      "wgrany_sha256": "97c9cd79ada7ce060a02ffaf6fab6c5a3ee4dc8d08780e132c2704590cdf3ad7",
+      "obraz": "139646544822752",
+      "wgrany_sha256": "da62b61e21da76b791932a847f49527727299c781db20694f5df8c76ee68b5eb",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/pustynia_rzadki_karawana.png",
+          "sha256": "97c9cd79ada7ce060a02ffaf6fab6c5a3ee4dc8d08780e132c2704590cdf3ad7",
+          "obraz": "76292902195502",
+          "decal": "102364175709796",
+          "wgrany_sha256": "97c9cd79ada7ce060a02ffaf6fab6c5a3ee4dc8d08780e132c2704590cdf3ad7",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "a9f2c18e-f013-494f-80cd-ec6c14d1666a",
+          "operacja_sha256": "97c9cd79ada7ce060a02ffaf6fab6c5a3ee4dc8d08780e132c2704590cdf3ad7",
+          "wgrano": "2026-12-18 01:25",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_rzadki_wydmy": {
       "plik": "assets/processed/BronieEfektyIkony/pustynia_rzadki_wydmy.png",
@@ -799,18 +927,34 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_piaskownica_helm": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_helm.png",
-      "sha256": "38de6cc0463d8ea3706d0439006d6d67253590d726d023b2e74f93f8114e1455",
-      "operacja": "dc985cfc-6e55-4152-9693-862a121e26a3",
-      "operacja_sha256": "38de6cc0463d8ea3706d0439006d6d67253590d726d023b2e74f93f8114e1455",
-      "wgrano": "2026-12-18 02:44",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_piaskownica_helm.png",
+      "sha256": "bf1424f934e9d860eebac80bd8cea7d48169a6287724a6cd90a590add30d3d33",
+      "operacja": "20956117-ea5f-4b49-b8d3-30120be40994",
+      "operacja_sha256": "bf1424f934e9d860eebac80bd8cea7d48169a6287724a6cd90a590add30d3d33",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "128954986330776",
+      "decal": "103171263856739",
       "moderacja_decal": "Approved",
-      "obraz": "98428519434132",
-      "wgrany_sha256": "38de6cc0463d8ea3706d0439006d6d67253590d726d023b2e74f93f8114e1455",
+      "obraz": "101410320188489",
+      "wgrany_sha256": "bf1424f934e9d860eebac80bd8cea7d48169a6287724a6cd90a590add30d3d33",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_helm.png",
+          "sha256": "38de6cc0463d8ea3706d0439006d6d67253590d726d023b2e74f93f8114e1455",
+          "obraz": "98428519434132",
+          "decal": "128954986330776",
+          "wgrany_sha256": "38de6cc0463d8ea3706d0439006d6d67253590d726d023b2e74f93f8114e1455",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "dc985cfc-6e55-4152-9693-862a121e26a3",
+          "operacja_sha256": "38de6cc0463d8ea3706d0439006d6d67253590d726d023b2e74f93f8114e1455",
+          "wgrano": "2026-12-18 02:44",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_piaskownica_klata": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_piaskownica_klata.png",
@@ -939,18 +1083,34 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_latawiec_helm": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_helm.png",
-      "sha256": "75dfb3a7861aca3bc8e5c713ffa1cc6d76f3a969a618ba273d988269f6917609",
-      "operacja": "1bace8a8-1dcf-41f1-b264-f5bf25f26bdf",
-      "operacja_sha256": "75dfb3a7861aca3bc8e5c713ffa1cc6d76f3a969a618ba273d988269f6917609",
-      "wgrano": "2026-12-18 02:45",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_latawiec_helm.png",
+      "sha256": "2228e774fd7c329410935e11111e9a461f26bb2aea50eac129ddc303a79d48bf",
+      "operacja": "2c3758aa-1710-466f-9d68-f82358937f2c",
+      "operacja_sha256": "2228e774fd7c329410935e11111e9a461f26bb2aea50eac129ddc303a79d48bf",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "123797960621285",
+      "decal": "111666762317635",
       "moderacja_decal": "Approved",
-      "obraz": "131905413456321",
-      "wgrany_sha256": "75dfb3a7861aca3bc8e5c713ffa1cc6d76f3a969a618ba273d988269f6917609",
+      "obraz": "88993708361507",
+      "wgrany_sha256": "2228e774fd7c329410935e11111e9a461f26bb2aea50eac129ddc303a79d48bf",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_helm.png",
+          "sha256": "75dfb3a7861aca3bc8e5c713ffa1cc6d76f3a969a618ba273d988269f6917609",
+          "obraz": "131905413456321",
+          "decal": "123797960621285",
+          "wgrany_sha256": "75dfb3a7861aca3bc8e5c713ffa1cc6d76f3a969a618ba273d988269f6917609",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "1bace8a8-1dcf-41f1-b264-f5bf25f26bdf",
+          "operacja_sha256": "75dfb3a7861aca3bc8e5c713ffa1cc6d76f3a969a618ba273d988269f6917609",
+          "wgrano": "2026-12-18 02:45",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_latawiec_klata": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_klata.png",
@@ -967,18 +1127,34 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_latawiec_rekawice": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_rekawice.png",
-      "sha256": "0ab8580aded015b4113cb0eaa0da53e9ecb5314f762293d7699d163ddedcd117",
-      "operacja": "aa9c79c0-5b63-4109-a3c2-5f8a250e42d1",
-      "operacja_sha256": "0ab8580aded015b4113cb0eaa0da53e9ecb5314f762293d7699d163ddedcd117",
-      "wgrano": "2026-12-18 02:45",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_latawiec_rekawice.png",
+      "sha256": "a19f59dbbc7a2acb89e25c912304391c87778eab8e073c89c79c433d74be158c",
+      "operacja": "4acf77ad-1e03-49d8-b0ac-28d2d079257c",
+      "operacja_sha256": "a19f59dbbc7a2acb89e25c912304391c87778eab8e073c89c79c433d74be158c",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "83850807202312",
+      "decal": "136848392998223",
       "moderacja_decal": "Approved",
-      "obraz": "84727118155159",
-      "wgrany_sha256": "0ab8580aded015b4113cb0eaa0da53e9ecb5314f762293d7699d163ddedcd117",
+      "obraz": "88662578524911",
+      "wgrany_sha256": "a19f59dbbc7a2acb89e25c912304391c87778eab8e073c89c79c433d74be158c",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_rekawice.png",
+          "sha256": "0ab8580aded015b4113cb0eaa0da53e9ecb5314f762293d7699d163ddedcd117",
+          "obraz": "84727118155159",
+          "decal": "83850807202312",
+          "wgrany_sha256": "0ab8580aded015b4113cb0eaa0da53e9ecb5314f762293d7699d163ddedcd117",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "aa9c79c0-5b63-4109-a3c2-5f8a250e42d1",
+          "operacja_sha256": "0ab8580aded015b4113cb0eaa0da53e9ecb5314f762293d7699d163ddedcd117",
+          "wgrano": "2026-12-18 02:45",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_latawiec_pas": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_pas.png",
@@ -995,32 +1171,64 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_latawiec_buty": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_buty.png",
-      "sha256": "d1262ab9b38b2a7c8beadf39b605ed1b6998ddd3f2a4bec5adb0ecad497c8747",
-      "operacja": "74d30c66-73e6-42ae-a5de-c75406ce45d8",
-      "operacja_sha256": "d1262ab9b38b2a7c8beadf39b605ed1b6998ddd3f2a4bec5adb0ecad497c8747",
-      "wgrano": "2026-12-18 02:45",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_latawiec_buty.png",
+      "sha256": "9c5a0889778f10bae18d815745213abf5ffb4ef2baf137839b1aed979c487432",
+      "operacja": "f2abe311-21c0-49c9-aa06-d38960c73566",
+      "operacja_sha256": "9c5a0889778f10bae18d815745213abf5ffb4ef2baf137839b1aed979c487432",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "124045009885250",
+      "decal": "135053433506652",
       "moderacja_decal": "Approved",
-      "obraz": "91939829900742",
-      "wgrany_sha256": "d1262ab9b38b2a7c8beadf39b605ed1b6998ddd3f2a4bec5adb0ecad497c8747",
+      "obraz": "82427812541102",
+      "wgrany_sha256": "9c5a0889778f10bae18d815745213abf5ffb4ef2baf137839b1aed979c487432",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_latawiec_buty.png",
+          "sha256": "d1262ab9b38b2a7c8beadf39b605ed1b6998ddd3f2a4bec5adb0ecad497c8747",
+          "obraz": "91939829900742",
+          "decal": "124045009885250",
+          "wgrany_sha256": "d1262ab9b38b2a7c8beadf39b605ed1b6998ddd3f2a4bec5adb0ecad497c8747",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "74d30c66-73e6-42ae-a5de-c75406ce45d8",
+          "operacja_sha256": "d1262ab9b38b2a7c8beadf39b605ed1b6998ddd3f2a4bec5adb0ecad497c8747",
+          "wgrano": "2026-12-18 02:45",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_daktyle_helm": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_helm.png",
-      "sha256": "8af778b505e16d7f40248b7e9b516bfc984eb1ae71c59f7800f1658db0047d9e",
-      "operacja": "001f5a25-aee0-4788-b840-a2890b5e60a7",
-      "operacja_sha256": "8af778b505e16d7f40248b7e9b516bfc984eb1ae71c59f7800f1658db0047d9e",
-      "wgrano": "2026-12-18 02:46",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_daktyle_helm.png",
+      "sha256": "80f4b6661914eaf1bbf51d0c3acdb40ac38abca104cb7fe56c86d681d1dd1096",
+      "operacja": "cd22f6ed-6fc7-443e-82ab-dea5c10104cb",
+      "operacja_sha256": "80f4b6661914eaf1bbf51d0c3acdb40ac38abca104cb7fe56c86d681d1dd1096",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "75832516507055",
+      "decal": "94545267362944",
       "moderacja_decal": "Approved",
-      "obraz": "112824969641478",
-      "wgrany_sha256": "8af778b505e16d7f40248b7e9b516bfc984eb1ae71c59f7800f1658db0047d9e",
+      "obraz": "114217350553880",
+      "wgrany_sha256": "80f4b6661914eaf1bbf51d0c3acdb40ac38abca104cb7fe56c86d681d1dd1096",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_helm.png",
+          "sha256": "8af778b505e16d7f40248b7e9b516bfc984eb1ae71c59f7800f1658db0047d9e",
+          "obraz": "112824969641478",
+          "decal": "75832516507055",
+          "wgrany_sha256": "8af778b505e16d7f40248b7e9b516bfc984eb1ae71c59f7800f1658db0047d9e",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "001f5a25-aee0-4788-b840-a2890b5e60a7",
+          "operacja_sha256": "8af778b505e16d7f40248b7e9b516bfc984eb1ae71c59f7800f1658db0047d9e",
+          "wgrano": "2026-12-18 02:46",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_daktyle_klata": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_daktyle_klata.png",
@@ -1135,18 +1343,34 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_plazowicz_buty": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_buty.png",
-      "sha256": "11afb811e4b61e805f6c55ca19d74a477a7c3c07e88265276863c6235d1bcbaf",
-      "operacja": "36aabe4a-52f2-4e66-8a02-23dc8c4ab170",
-      "operacja_sha256": "11afb811e4b61e805f6c55ca19d74a477a7c3c07e88265276863c6235d1bcbaf",
-      "wgrano": "2026-12-18 02:46",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_plazowicz_buty.png",
+      "sha256": "47c543d0fc6b7664ec9a5e703a8ad23de516075cb9c06a4ced60f53fd602b3e9",
+      "operacja": "44c64487-b896-4b2a-be37-e74c32fe4375",
+      "operacja_sha256": "47c543d0fc6b7664ec9a5e703a8ad23de516075cb9c06a4ced60f53fd602b3e9",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "98127123454846",
+      "decal": "122760750311310",
       "moderacja_decal": "Approved",
-      "obraz": "91709731511668",
-      "wgrany_sha256": "11afb811e4b61e805f6c55ca19d74a477a7c3c07e88265276863c6235d1bcbaf",
+      "obraz": "131458599478952",
+      "wgrany_sha256": "47c543d0fc6b7664ec9a5e703a8ad23de516075cb9c06a4ced60f53fd602b3e9",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_plazowicz_buty.png",
+          "sha256": "11afb811e4b61e805f6c55ca19d74a477a7c3c07e88265276863c6235d1bcbaf",
+          "obraz": "91709731511668",
+          "decal": "98127123454846",
+          "wgrany_sha256": "11afb811e4b61e805f6c55ca19d74a477a7c3c07e88265276863c6235d1bcbaf",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "36aabe4a-52f2-4e66-8a02-23dc8c4ab170",
+          "operacja_sha256": "11afb811e4b61e805f6c55ca19d74a477a7c3c07e88265276863c6235d1bcbaf",
+          "wgrano": "2026-12-18 02:46",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_zaklinacz_helm": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_helm.png",
@@ -1191,18 +1415,34 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_zaklinacz_pas": {
-      "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_pas.png",
-      "sha256": "1a38223426a8961a3932886933a013be8e7a12af5cf083f7f698748153bb5cea",
-      "operacja": "d0426f66-e264-4903-b2f1-d9b6a20a01b8",
-      "operacja_sha256": "1a38223426a8961a3932886933a013be8e7a12af5cf083f7f698748153bb5cea",
-      "wgrano": "2026-12-18 02:46",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_zaklinacz_pas.png",
+      "sha256": "eceaf88924e4471c92c56468ddc8c3826a12e54104a97f14a0e3830ca31d08ac",
+      "operacja": "1b49edda-f922-4a22-ae36-e36b9cac8579",
+      "operacja_sha256": "eceaf88924e4471c92c56468ddc8c3826a12e54104a97f14a0e3830ca31d08ac",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "123296754702509",
+      "decal": "119558173977099",
       "moderacja_decal": "Approved",
-      "obraz": "137802365721092",
-      "wgrany_sha256": "1a38223426a8961a3932886933a013be8e7a12af5cf083f7f698748153bb5cea",
+      "obraz": "98199706732890",
+      "wgrany_sha256": "eceaf88924e4471c92c56468ddc8c3826a12e54104a97f14a0e3830ca31d08ac",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_pas.png",
+          "sha256": "1a38223426a8961a3932886933a013be8e7a12af5cf083f7f698748153bb5cea",
+          "obraz": "137802365721092",
+          "decal": "123296754702509",
+          "wgrany_sha256": "1a38223426a8961a3932886933a013be8e7a12af5cf083f7f698748153bb5cea",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "d0426f66-e264-4903-b2f1-d9b6a20a01b8",
+          "operacja_sha256": "1a38223426a8961a3932886933a013be8e7a12af5cf083f7f698748153bb5cea",
+          "wgrano": "2026-12-18 02:46",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_zaklinacz_buty": {
       "plik": "assets/processed/ZbrojeIkony/pustynia_zwykly_zaklinacz_buty.png",
@@ -1219,18 +1459,34 @@
       "moderacja": "Approved"
     },
     "pustynia_zwykly_piaskownica": {
-      "plik": "assets/processed/BronieEfektyIkony/pustynia_zwykly_piaskownica.png",
-      "sha256": "bfa8e7b64195c52f048f4ff43c0f90915e8127b07dea2369bbca2fc8db9d0ad7",
-      "operacja": "5b496f30-0d9a-4ac8-a745-2404c60956b3",
-      "operacja_sha256": "bfa8e7b64195c52f048f4ff43c0f90915e8127b07dea2369bbca2fc8db9d0ad7",
-      "wgrano": "2026-12-18 02:47",
+      "plik": "assets/processed/IkonyPrzeswity1912/pustynia_zwykly_piaskownica.png",
+      "sha256": "08de28adfa13b353eb09730efa1a3531c99848877dada22854eb5aa96e7990e9",
+      "operacja": "2cda66ab-d8a1-474a-81cb-403ae8ec21bc",
+      "operacja_sha256": "08de28adfa13b353eb09730efa1a3531c99848877dada22854eb5aa96e7990e9",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "106281950070313",
+      "decal": "81057331929778",
       "moderacja_decal": "Approved",
-      "obraz": "87125225072718",
-      "wgrany_sha256": "bfa8e7b64195c52f048f4ff43c0f90915e8127b07dea2369bbca2fc8db9d0ad7",
+      "obraz": "126823311409246",
+      "wgrany_sha256": "08de28adfa13b353eb09730efa1a3531c99848877dada22854eb5aa96e7990e9",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/pustynia_zwykly_piaskownica.png",
+          "sha256": "bfa8e7b64195c52f048f4ff43c0f90915e8127b07dea2369bbca2fc8db9d0ad7",
+          "obraz": "87125225072718",
+          "decal": "106281950070313",
+          "wgrany_sha256": "bfa8e7b64195c52f048f4ff43c0f90915e8127b07dea2369bbca2fc8db9d0ad7",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "5b496f30-0d9a-4ac8-a745-2404c60956b3",
+          "operacja_sha256": "bfa8e7b64195c52f048f4ff43c0f90915e8127b07dea2369bbca2fc8db9d0ad7",
+          "wgrano": "2026-12-18 02:47",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "pustynia_zwykly_kaktus": {
       "plik": "assets/processed/BronieEfektyIkony/pustynia_zwykly_kaktus.png",
@@ -1303,18 +1559,34 @@
       "moderacja": "Approved"
     },
     "tarcza_sito": {
-      "plik": "assets/processed/BronieEfektyIkony/tarcza_sito.png",
-      "sha256": "6cccf8706805e2ef63337b351b83772e65b3b60c7cca500b8dc968e6fcc70bbc",
-      "operacja": "406d93a9-4442-4b7b-a71f-5ef89ff16fb4",
-      "operacja_sha256": "6cccf8706805e2ef63337b351b83772e65b3b60c7cca500b8dc968e6fcc70bbc",
-      "wgrano": "2026-12-18 02:47",
+      "plik": "assets/processed/IkonyPrzeswity1912/tarcza_sito.png",
+      "sha256": "ece6702b19e01ac3e230a9f26069719fd3cf47754f970c557b139612ad171524",
+      "operacja": "af35a6ee-47cd-462f-bfdd-ef40a0fbf8a8",
+      "operacja_sha256": "ece6702b19e01ac3e230a9f26069719fd3cf47754f970c557b139612ad171524",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie Karola 2026-12-18 (Paweł na wakacjach): zwykłe Pustyni, D-299",
-      "decal": "132557947293748",
+      "decal": "113648178858488",
       "moderacja_decal": "Approved",
-      "obraz": "84609177518504",
-      "wgrany_sha256": "6cccf8706805e2ef63337b351b83772e65b3b60c7cca500b8dc968e6fcc70bbc",
+      "obraz": "134980202505867",
+      "wgrany_sha256": "ece6702b19e01ac3e230a9f26069719fd3cf47754f970c557b139612ad171524",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieEfektyIkony/tarcza_sito.png",
+          "sha256": "6cccf8706805e2ef63337b351b83772e65b3b60c7cca500b8dc968e6fcc70bbc",
+          "obraz": "84609177518504",
+          "decal": "132557947293748",
+          "wgrany_sha256": "6cccf8706805e2ef63337b351b83772e65b3b60c7cca500b8dc968e6fcc70bbc",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "406d93a9-4442-4b7b-a71f-5ef89ff16fb4",
+          "operacja_sha256": "6cccf8706805e2ef63337b351b83772e65b3b60c7cca500b8dc968e6fcc70bbc",
+          "wgrano": "2026-12-18 02:47",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "tarcza_lisc_opuncji": {
       "plik": "assets/processed/BronieEfektyIkony/tarcza_lisc_opuncji.png",

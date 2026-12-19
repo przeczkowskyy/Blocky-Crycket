@@ -169,18 +169,34 @@
       "moderacja": "Approved"
     },
     "zwiadowca_bagno_luk": {
-      "plik": "assets/processed/BronieStareZestawy/zwiadowca_bagno_luk.png",
-      "sha256": "c3bd1437a85749c4573d04a847e65212572638f540047d1b185d4768c1e6e442",
-      "operacja": "97743d46-9af4-494e-9ad8-d757b927d427",
-      "operacja_sha256": "c3bd1437a85749c4573d04a847e65212572638f540047d1b185d4768c1e6e442",
-      "wgrano": "2026-12-18 13:29",
+      "plik": "assets/processed/IkonyPrzeswity1912/zwiadowca_bagno_luk.png",
+      "sha256": "517cb1393b8c295e5d9a55b47d5852797be32601988721b2e17f3f3f318bb86b",
+      "operacja": "180c5b0c-2a9b-4f94-91e9-d25d8f71325b",
+      "operacja_sha256": "517cb1393b8c295e5d9a55b47d5852797be32601988721b2e17f3f3f318bb86b",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Karol 18.12.2026: wybrał „20 starych broni zestawów” (nowe ikony w stylu reszty) i „2. Tak” po pilocie; ikony do gry wgrywane bez pytania od 29.11.2026",
-      "decal": "135623843351388",
+      "decal": "76585108304955",
       "moderacja_decal": "Approved",
-      "obraz": "83835737849642",
-      "wgrany_sha256": "c3bd1437a85749c4573d04a847e65212572638f540047d1b185d4768c1e6e442",
+      "obraz": "110239621815852",
+      "wgrany_sha256": "517cb1393b8c295e5d9a55b47d5852797be32601988721b2e17f3f3f318bb86b",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieStareZestawy/zwiadowca_bagno_luk.png",
+          "sha256": "c3bd1437a85749c4573d04a847e65212572638f540047d1b185d4768c1e6e442",
+          "obraz": "83835737849642",
+          "decal": "135623843351388",
+          "wgrany_sha256": "c3bd1437a85749c4573d04a847e65212572638f540047d1b185d4768c1e6e442",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "97743d46-9af4-494e-9ad8-d757b927d427",
+          "operacja_sha256": "c3bd1437a85749c4573d04a847e65212572638f540047d1b185d4768c1e6e442",
+          "wgrano": "2026-12-18 13:29",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "zwiadowca_bagno_sztylet": {
       "plik": "assets/processed/BronieStareZestawy/zwiadowca_bagno_sztylet.png",
@@ -253,18 +269,34 @@
       "moderacja": "Approved"
     },
     "zwiadowca_luk": {
-      "plik": "assets/processed/BronieStareZestawy/zwiadowca_luk.png",
-      "sha256": "fd549d2f7aa5ea352f43a9a01d0a33671abd8e52b58867ca80e9cfdfe1298d13",
-      "operacja": "a9dfd461-a3b8-4216-8b8b-155f3b1eceab",
-      "operacja_sha256": "fd549d2f7aa5ea352f43a9a01d0a33671abd8e52b58867ca80e9cfdfe1298d13",
-      "wgrano": "2026-12-18 13:30",
+      "plik": "assets/processed/IkonyPrzeswity1912/zwiadowca_luk.png",
+      "sha256": "8437e314870b7daa0cfae504443b180f0e6574845943e3bf7c02cd6565efe3dd",
+      "operacja": "b724e7e7-5e29-438c-bc31-968cb9ed981a",
+      "operacja_sha256": "8437e314870b7daa0cfae504443b180f0e6574845943e3bf7c02cd6565efe3dd",
+      "wgrano": "2026-12-19 12:19",
       "zgoda": "Karol 18.12.2026: wybrał „20 starych broni zestawów” (nowe ikony w stylu reszty) i „2. Tak” po pilocie; ikony do gry wgrywane bez pytania od 29.11.2026",
-      "decal": "120629756136505",
+      "decal": "116658437323944",
       "moderacja_decal": "Approved",
-      "obraz": "89984496576157",
-      "wgrany_sha256": "fd549d2f7aa5ea352f43a9a01d0a33671abd8e52b58867ca80e9cfdfe1298d13",
+      "obraz": "75365862073221",
+      "wgrany_sha256": "8437e314870b7daa0cfae504443b180f0e6574845943e3bf7c02cd6565efe3dd",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/BronieStareZestawy/zwiadowca_luk.png",
+          "sha256": "fd549d2f7aa5ea352f43a9a01d0a33671abd8e52b58867ca80e9cfdfe1298d13",
+          "obraz": "89984496576157",
+          "decal": "120629756136505",
+          "wgrany_sha256": "fd549d2f7aa5ea352f43a9a01d0a33671abd8e52b58867ca80e9cfdfe1298d13",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "a9dfd461-a3b8-4216-8b8b-155f3b1eceab",
+          "operacja_sha256": "fd549d2f7aa5ea352f43a9a01d0a33671abd8e52b58867ca80e9cfdfe1298d13",
+          "wgrano": "2026-12-18 13:30",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "zwiadowca_sztylet": {
       "plik": "assets/processed/BronieStareZestawy/zwiadowca_sztylet.png",

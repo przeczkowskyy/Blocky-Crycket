@@ -50,6 +50,7 @@ Przed generowaniem skill sprawdza żelazne zasady instrukcji: nic nie wystaje po
 - [x] Manifest: 10 istniejących assetów (6 przycisków HUD, ramka portretu, moneta, diament, key-art) z ID z Roblox, status `in_roblox`.
 - [x] Test narzędzi: generator `AssetIds` i obróbka obrazka działają.
 - ⚠️ `rembg` (lepsze wycinanie tła) jest blokowany przez Windows (Inteligentna kontrola aplikacji). Obróbka automatycznie używa flood fill, które dobrze działa przy białym tle wymuszanym przez prompt.
+- ⚠️ **Flood fill nie sięga tła zamkniętego w konturze** (19.12.2026, Karol na telefonie: „bronie UI mają przesmyki białego”): biel między cięciwą a łukiem, w kabłąku szabli, w uchwycie łopaty, między butami, w środku pasa i w oczkach łańcucha zostaje nieprzezroczysta. Po wycięciu nowej serii ikon uruchom `python -B tools/ikony_przeswity.py sprawdz <pliki.png>` (wykrywa zamknięte tło i jasną obwódkę), potem `napraw --do <folder>` i obejrzyj `plansza` przed/po; fałszywe trafienia wyklucza `--pomin` (np. siatka packi na muchy i sita zostaje biała celowo). 19.12 poprawiono 67 ikon z 459 (folder `assets/processed/IkonyPrzeswity1912/`).
 
 ## Do ustalenia
 - **Gdzie ma żyć moduł `AssetIds`.** Paczka wstawia `ReplicatedStorage.AssetIds` przez Studio, więc istniałby tylko w miejscu gry, a nie w plikach. Projekt trzyma kod w Rojo. Propozycja: plik `src/shared/AssetIds.luau` → `ReplicatedStorage.Shared.AssetIds`.

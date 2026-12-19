@@ -38,7 +38,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag1_Helm.png",
    "pula": "Lv 1-10",
    "stroj_kota": "mag_szpiczasty_lejek",
-   "ikona_roblox": "rbxassetid://90437744569730"
+   "ikona_roblox": "rbxassetid://125003704909187"
   },
   {
    "id": "mag_szlafrok_w_gwiazdki",
@@ -316,7 +316,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag2_Pas.png",
    "pula": "Lv 1-10",
    "stroj_kota": "mag_szarfa_w_gwiazdki",
-   "ikona_roblox": "rbxassetid://121413074134141"
+   "ikona_roblox": "rbxassetid://127779041779483"
   },
   {
    "id": "mag_sandaly_pielgrzyma",
@@ -490,7 +490,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Pas.png",
    "pula": "Lv 1-10",
    "stroj_kota": "mag_pas_z_fiolkami",
-   "ikona_roblox": "rbxassetid://79230987774161"
+   "ikona_roblox": "rbxassetid://119219898438751"
   },
   {
    "id": "mag_pantofle_z_zawijasem",
@@ -524,7 +524,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag3_Buty.png",
    "pula": "Lv 1-10",
    "stroj_kota": "mag_pantofle_z_zawijasem",
-   "ikona_roblox": "rbxassetid://127247430382773"
+   "ikona_roblox": "rbxassetid://117207764234495"
   },
   {
    "id": "mag_turban_z_recznika",
@@ -664,7 +664,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Mag4_Pas.png",
    "pula": "Lv 1-10",
    "stroj_kota": "mag_pas_alchemika",
-   "ikona_roblox": "rbxassetid://104268898754120"
+   "ikona_roblox": "rbxassetid://117507326730474"
   },
   {
    "id": "mag_filcowe_buty",
@@ -1006,7 +1006,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca2_Pas.png",
    "pula": "Lv 1-10",
    "stroj_kota": "zwiad_pas_zbieracza",
-   "ikona_roblox": "rbxassetid://90045178771057"
+   "ikona_roblox": "rbxassetid://121945840619598"
   },
   {
    "id": "zwiad_lapcie_z_lyka",
@@ -1075,7 +1075,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca3_Helm.png",
    "pula": "Lv 1-10",
    "stroj_kota": "zwiad_opaska_z_lopianu",
-   "ikona_roblox": "rbxassetid://94182440168085"
+   "ikona_roblox": "rbxassetid://111232405304866"
   },
   {
    "id": "zwiad_kubrak_drwala",
@@ -1314,7 +1314,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Zwiadowca4_Rekawice.png",
    "pula": "Lv 1-10",
    "stroj_kota": "zwiad_rekawice_z_pajeczyny",
-   "ikona_roblox": "rbxassetid://118480537717648"
+   "ikona_roblox": "rbxassetid://72587241329444"
   },
   {
    "id": "zwiad_pas_klusownika",
@@ -1736,7 +1736,7 @@
    "ikona": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
    "pula": "Lv 1-10",
    "stroj_kota": "tropiciel_buty",
-   "ikona_roblox": "rbxassetid://94250604434680",
+   "ikona_roblox": "rbxassetid://125023486118339",
    "rzadkosc": "rzadki"
   }
  ]

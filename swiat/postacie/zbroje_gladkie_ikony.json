@@ -1,18 +1,34 @@
 {
   "obrazy": {
     "legenda_arcydruid_buty": {
-      "plik": "assets/processed/ZbrojeIkony/legenda_arcydruid_buty.png",
-      "sha256": "1b6346817302502a4f3ece840f525654e3762db4351b54ab5e7097b1407c5bca",
-      "operacja": "a5faa0f2-012d-44a5-9e52-efa2f727cfb7",
-      "operacja_sha256": "1b6346817302502a4f3ece840f525654e3762db4351b54ab5e7097b1407c5bca",
-      "wgrano": "2026-12-04 19:58",
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_arcydruid_buty.png",
+      "sha256": "63eef8c88c03fb6b0d3707051de1acac2e0ccfd142a2bc993aec08f1a58d64c9",
+      "operacja": "9859481f-900a-4d1c-b4a2-cf8b57d8795f",
+      "operacja_sha256": "63eef8c88c03fb6b0d3707051de1acac2e0ccfd142a2bc993aec08f1a58d64c9",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Paweł 4.12.2026: „zbuduj mi te modele w grze wraz z ikonami powinienes miec juz dostep” — ikony 45 części zbroi gładkich (3 Unique, 6 legend)",
-      "decal": "88807196802135",
+      "decal": "97041750768469",
       "moderacja_decal": "Approved",
-      "obraz": "117624355345106",
-      "wgrany_sha256": "1b6346817302502a4f3ece840f525654e3762db4351b54ab5e7097b1407c5bca",
+      "obraz": "115222550059953",
+      "wgrany_sha256": "63eef8c88c03fb6b0d3707051de1acac2e0ccfd142a2bc993aec08f1a58d64c9",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/legenda_arcydruid_buty.png",
+          "sha256": "1b6346817302502a4f3ece840f525654e3762db4351b54ab5e7097b1407c5bca",
+          "obraz": "117624355345106",
+          "decal": "88807196802135",
+          "wgrany_sha256": "1b6346817302502a4f3ece840f525654e3762db4351b54ab5e7097b1407c5bca",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "a5faa0f2-012d-44a5-9e52-efa2f727cfb7",
+          "operacja_sha256": "1b6346817302502a4f3ece840f525654e3762db4351b54ab5e7097b1407c5bca",
+          "wgrano": "2026-12-04 19:58",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "legenda_arcydruid_helm": {
       "plik": "assets/processed/ZbrojeIkony/legenda_arcydruid_helm.png",
@@ -253,18 +269,34 @@
       "uzycie_gry": true
     },
     "legenda_krol_topieli_pas": {
-      "plik": "assets/processed/ZbrojeIkony/legenda_krol_topieli_pas.png",
-      "sha256": "941fea3530d39450bbb1570e5caefcfa852fdad94b2600d99b1d865d6c0c45ed",
-      "operacja": "90423e07-4790-4a56-a58b-de58686bf0e6",
-      "operacja_sha256": "941fea3530d39450bbb1570e5caefcfa852fdad94b2600d99b1d865d6c0c45ed",
-      "wgrano": "2026-12-04 19:59",
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_krol_topieli_pas.png",
+      "sha256": "0a7c6ffeaec0541fa7dc44ec73e9fcf227ef7bea16c2c87b731d77e0820f560b",
+      "operacja": "1389f830-8a94-4376-b4b9-09ca3b8121d8",
+      "operacja_sha256": "0a7c6ffeaec0541fa7dc44ec73e9fcf227ef7bea16c2c87b731d77e0820f560b",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Paweł 4.12.2026: „zbuduj mi te modele w grze wraz z ikonami powinienes miec juz dostep” — ikony 45 części zbroi gładkich (3 Unique, 6 legend)",
-      "decal": "135582576965245",
+      "decal": "88178835919975",
       "moderacja_decal": "Approved",
-      "obraz": "134388421443890",
-      "wgrany_sha256": "941fea3530d39450bbb1570e5caefcfa852fdad94b2600d99b1d865d6c0c45ed",
+      "obraz": "116534126294144",
+      "wgrany_sha256": "0a7c6ffeaec0541fa7dc44ec73e9fcf227ef7bea16c2c87b731d77e0820f560b",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/legenda_krol_topieli_pas.png",
+          "sha256": "941fea3530d39450bbb1570e5caefcfa852fdad94b2600d99b1d865d6c0c45ed",
+          "obraz": "134388421443890",
+          "decal": "135582576965245",
+          "wgrany_sha256": "941fea3530d39450bbb1570e5caefcfa852fdad94b2600d99b1d865d6c0c45ed",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "90423e07-4790-4a56-a58b-de58686bf0e6",
+          "operacja_sha256": "941fea3530d39450bbb1570e5caefcfa852fdad94b2600d99b1d865d6c0c45ed",
+          "wgrano": "2026-12-04 19:59",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "legenda_krol_topieli_rekawice": {
       "plik": "assets/processed/ZbrojeIkony/legenda_krol_topieli_rekawice.png",
@@ -323,18 +355,34 @@
       "uzycie_gry": true
     },
     "legenda_lowca_ognikow_pas": {
-      "plik": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_pas.png",
-      "sha256": "411586b63779f7887d2da4e136cd4a5c2d1cd93f4f34273ffed9ed9230249518",
-      "operacja": "2b68d647-4a63-4e32-8b35-4e02f4aee51d",
-      "operacja_sha256": "411586b63779f7887d2da4e136cd4a5c2d1cd93f4f34273ffed9ed9230249518",
-      "wgrano": "2026-12-04 20:00",
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_lowca_ognikow_pas.png",
+      "sha256": "e6df1708e9d0b8e3bb1247720032b2df640ed4f09abf3554808438af2327d82a",
+      "operacja": "cb28f3b5-60e2-4706-8733-90a5187f8023",
+      "operacja_sha256": "e6df1708e9d0b8e3bb1247720032b2df640ed4f09abf3554808438af2327d82a",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Paweł 4.12.2026: „zbuduj mi te modele w grze wraz z ikonami powinienes miec juz dostep” — ikony 45 części zbroi gładkich (3 Unique, 6 legend)",
-      "decal": "138263295570182",
+      "decal": "76970076342700",
       "moderacja_decal": "Approved",
-      "obraz": "117557714453580",
-      "wgrany_sha256": "411586b63779f7887d2da4e136cd4a5c2d1cd93f4f34273ffed9ed9230249518",
+      "obraz": "118602692198421",
+      "wgrany_sha256": "e6df1708e9d0b8e3bb1247720032b2df640ed4f09abf3554808438af2327d82a",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_pas.png",
+          "sha256": "411586b63779f7887d2da4e136cd4a5c2d1cd93f4f34273ffed9ed9230249518",
+          "obraz": "117557714453580",
+          "decal": "138263295570182",
+          "wgrany_sha256": "411586b63779f7887d2da4e136cd4a5c2d1cd93f4f34273ffed9ed9230249518",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "2b68d647-4a63-4e32-8b35-4e02f4aee51d",
+          "operacja_sha256": "411586b63779f7887d2da4e136cd4a5c2d1cd93f4f34273ffed9ed9230249518",
+          "wgrano": "2026-12-04 20:00",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "legenda_lowca_ognikow_rekawice": {
       "plik": "assets/processed/ZbrojeIkony/legenda_lowca_ognikow_rekawice.png",
@@ -351,18 +399,34 @@
       "uzycie_gry": true
     },
     "legenda_pancernik_buty": {
-      "plik": "assets/processed/ZbrojeIkony/legenda_pancernik_buty.png",
-      "sha256": "7d7e5bcd4794bc0df5fafd6b7e8c51896156205b0046ab9c3214c0cba176d60f",
-      "operacja": "56c6c7ff-0afb-4950-a357-3b6330e453f6",
-      "operacja_sha256": "7d7e5bcd4794bc0df5fafd6b7e8c51896156205b0046ab9c3214c0cba176d60f",
-      "wgrano": "2026-12-04 20:00",
+      "plik": "assets/processed/IkonyPrzeswity1912/legenda_pancernik_buty.png",
+      "sha256": "9698ea4a11b0f4e9ede5bbcaadcdb326dd50af32a45b8a226adb013c93007f54",
+      "operacja": "48ec5b71-e0d3-49f7-bb84-0a527636abe9",
+      "operacja_sha256": "9698ea4a11b0f4e9ede5bbcaadcdb326dd50af32a45b8a226adb013c93007f54",
+      "wgrano": "2026-12-19 12:17",
       "zgoda": "Paweł 4.12.2026: „zbuduj mi te modele w grze wraz z ikonami powinienes miec juz dostep” — ikony 45 części zbroi gładkich (3 Unique, 6 legend)",
-      "decal": "133229787603344",
+      "decal": "124640972004277",
       "moderacja_decal": "Approved",
-      "obraz": "73030003533822",
-      "wgrany_sha256": "7d7e5bcd4794bc0df5fafd6b7e8c51896156205b0046ab9c3214c0cba176d60f",
+      "obraz": "71974247746931",
+      "wgrany_sha256": "9698ea4a11b0f4e9ede5bbcaadcdb326dd50af32a45b8a226adb013c93007f54",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/legenda_pancernik_buty.png",
+          "sha256": "7d7e5bcd4794bc0df5fafd6b7e8c51896156205b0046ab9c3214c0cba176d60f",
+          "obraz": "73030003533822",
+          "decal": "133229787603344",
+          "wgrany_sha256": "7d7e5bcd4794bc0df5fafd6b7e8c51896156205b0046ab9c3214c0cba176d60f",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "56c6c7ff-0afb-4950-a357-3b6330e453f6",
+          "operacja_sha256": "7d7e5bcd4794bc0df5fafd6b7e8c51896156205b0046ab9c3214c0cba176d60f",
+          "wgrano": "2026-12-04 20:00",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "legenda_pancernik_helm": {
       "plik": "assets/processed/ZbrojeIkony/legenda_pancernik_helm.png",
@@ -533,18 +597,34 @@
       "uzycie_gry": true
     },
     "unique_ninja_pas": {
-      "plik": "assets/processed/ZbrojeIkony/unique_ninja_pas.png",
-      "sha256": "d95fb2c2b6494431baf64b7d4459b1c8d867b8f23106330973d80ec6b5979d2e",
-      "operacja": "63e6ba9c-ebd7-4bc6-ab36-bfbed92db805",
-      "operacja_sha256": "d95fb2c2b6494431baf64b7d4459b1c8d867b8f23106330973d80ec6b5979d2e",
-      "wgrano": "2026-12-04 20:01",
+      "plik": "assets/processed/IkonyPrzeswity1912/unique_ninja_pas.png",
+      "sha256": "19a8787ef9891170753a61b1bdce8b97f1f781b91a2e09ee6d0895e877d2c83f",
+      "operacja": "0eb42065-5d72-4752-a568-320f772209dd",
+      "operacja_sha256": "19a8787ef9891170753a61b1bdce8b97f1f781b91a2e09ee6d0895e877d2c83f",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Paweł 4.12.2026: „zbuduj mi te modele w grze wraz z ikonami powinienes miec juz dostep” — ikony 45 części zbroi gładkich (3 Unique, 6 legend)",
-      "decal": "107465719208106",
+      "decal": "120687854883496",
       "moderacja_decal": "Approved",
-      "obraz": "81594623351517",
-      "wgrany_sha256": "d95fb2c2b6494431baf64b7d4459b1c8d867b8f23106330973d80ec6b5979d2e",
+      "obraz": "128097618389079",
+      "wgrany_sha256": "19a8787ef9891170753a61b1bdce8b97f1f781b91a2e09ee6d0895e877d2c83f",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/unique_ninja_pas.png",
+          "sha256": "d95fb2c2b6494431baf64b7d4459b1c8d867b8f23106330973d80ec6b5979d2e",
+          "obraz": "81594623351517",
+          "decal": "107465719208106",
+          "wgrany_sha256": "d95fb2c2b6494431baf64b7d4459b1c8d867b8f23106330973d80ec6b5979d2e",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "63e6ba9c-ebd7-4bc6-ab36-bfbed92db805",
+          "operacja_sha256": "d95fb2c2b6494431baf64b7d4459b1c8d867b8f23106330973d80ec6b5979d2e",
+          "wgrano": "2026-12-04 20:01",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "unique_ninja_rekawice": {
       "plik": "assets/processed/ZbrojeIkony/unique_ninja_rekawice.png",
@@ -603,18 +683,34 @@
       "uzycie_gry": true
     },
     "unique_smok_pas": {
-      "plik": "assets/processed/ZbrojeIkony/unique_smok_pas.png",
-      "sha256": "c4042b577b57573321f6fc34d5bbf3eebdcabf2fad87cefcd43919ef8d19f9af",
-      "operacja": "65ec846d-2cf6-4fc5-99d2-650233bc1692",
-      "operacja_sha256": "c4042b577b57573321f6fc34d5bbf3eebdcabf2fad87cefcd43919ef8d19f9af",
-      "wgrano": "2026-12-04 20:01",
+      "plik": "assets/processed/IkonyPrzeswity1912/unique_smok_pas.png",
+      "sha256": "2afd9d8af354ec9e3332fb6dd96a68eb008423d05691086a4ef3cbc35b100778",
+      "operacja": "e9978445-8117-4119-99cf-13813bcba944",
+      "operacja_sha256": "2afd9d8af354ec9e3332fb6dd96a68eb008423d05691086a4ef3cbc35b100778",
+      "wgrano": "2026-12-19 12:18",
       "zgoda": "Paweł 4.12.2026: „zbuduj mi te modele w grze wraz z ikonami powinienes miec juz dostep” — ikony 45 części zbroi gładkich (3 Unique, 6 legend)",
-      "decal": "124431548250605",
+      "decal": "111889391260041",
       "moderacja_decal": "Approved",
-      "obraz": "78129795906418",
-      "wgrany_sha256": "c4042b577b57573321f6fc34d5bbf3eebdcabf2fad87cefcd43919ef8d19f9af",
+      "obraz": "113881759480712",
+      "wgrany_sha256": "2afd9d8af354ec9e3332fb6dd96a68eb008423d05691086a4ef3cbc35b100778",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/unique_smok_pas.png",
+          "sha256": "c4042b577b57573321f6fc34d5bbf3eebdcabf2fad87cefcd43919ef8d19f9af",
+          "obraz": "78129795906418",
+          "decal": "124431548250605",
+          "wgrany_sha256": "c4042b577b57573321f6fc34d5bbf3eebdcabf2fad87cefcd43919ef8d19f9af",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "65ec846d-2cf6-4fc5-99d2-650233bc1692",
+          "operacja_sha256": "c4042b577b57573321f6fc34d5bbf3eebdcabf2fad87cefcd43919ef8d19f9af",
+          "wgrano": "2026-12-04 20:01",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "unique_smok_rekawice": {
       "plik": "assets/processed/ZbrojeIkony/unique_smok_rekawice.png",
@@ -659,18 +755,34 @@
       "uzycie_gry": true
     },
     "bagno_flisak_rekawice": {
-      "plik": "assets/processed/ZbrojeIkony/bagno_flisak_rekawice.png",
-      "sha256": "981dead5d0e7d661a7e780ed9644624dd8bc4bdfed9a7ec2993f2c840885dbcb",
-      "operacja": "fb7c4095-6ed4-4e8c-b3a0-1d4d280147fb",
-      "operacja_sha256": "981dead5d0e7d661a7e780ed9644624dd8bc4bdfed9a7ec2993f2c840885dbcb",
-      "wgrano": "2026-12-04 23:49",
+      "plik": "assets/processed/IkonyPrzeswity1912/bagno_flisak_rekawice.png",
+      "sha256": "c752f491aa767e1b5ec583e69619d7730beaa50e79af51969787e28c250c9b66",
+      "operacja": "ceffec61-9b7c-483c-9efc-c293ddf923ac",
+      "operacja_sha256": "c752f491aa767e1b5ec583e69619d7730beaa50e79af51969787e28c250c9b66",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Paweł 2026-12-04: Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push",
-      "decal": "96239699987993",
+      "decal": "112466564784220",
       "moderacja_decal": "Approved",
-      "obraz": "83747432215576",
-      "wgrany_sha256": "981dead5d0e7d661a7e780ed9644624dd8bc4bdfed9a7ec2993f2c840885dbcb",
+      "obraz": "82500577945698",
+      "wgrany_sha256": "c752f491aa767e1b5ec583e69619d7730beaa50e79af51969787e28c250c9b66",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/bagno_flisak_rekawice.png",
+          "sha256": "981dead5d0e7d661a7e780ed9644624dd8bc4bdfed9a7ec2993f2c840885dbcb",
+          "obraz": "83747432215576",
+          "decal": "96239699987993",
+          "wgrany_sha256": "981dead5d0e7d661a7e780ed9644624dd8bc4bdfed9a7ec2993f2c840885dbcb",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "fb7c4095-6ed4-4e8c-b3a0-1d4d280147fb",
+          "operacja_sha256": "981dead5d0e7d661a7e780ed9644624dd8bc4bdfed9a7ec2993f2c840885dbcb",
+          "wgrano": "2026-12-04 23:49",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "bagno_flisak_pas": {
       "plik": "assets/processed/ZbrojeIkony/bagno_flisak_pas.png",
@@ -911,18 +1023,34 @@
       "uzycie_gry": true
     },
     "bagno_szperacz_helm": {
-      "plik": "assets/processed/ZbrojeIkony/bagno_szperacz_helm.png",
-      "sha256": "b02cae3ce235a1b5ccef1f7c982db489ff3a7c434c15b8d9962e0c3c5ab081da",
-      "operacja": "e612ed38-e016-468c-bfa0-190fe55306d8",
-      "operacja_sha256": "b02cae3ce235a1b5ccef1f7c982db489ff3a7c434c15b8d9962e0c3c5ab081da",
-      "wgrano": "2026-12-04 23:50",
+      "plik": "assets/processed/IkonyPrzeswity1912/bagno_szperacz_helm.png",
+      "sha256": "aab366a2bd1d5c66cee450db051156c7c263b623866bc1035d1064997dd6171e",
+      "operacja": "ffac6bae-4282-4b9d-bd24-0a59565b197f",
+      "operacja_sha256": "aab366a2bd1d5c66cee450db051156c7c263b623866bc1035d1064997dd6171e",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Paweł 2026-12-04: Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push",
-      "decal": "128054300524648",
+      "decal": "103223101399246",
       "moderacja_decal": "Approved",
-      "obraz": "126103538732264",
-      "wgrany_sha256": "b02cae3ce235a1b5ccef1f7c982db489ff3a7c434c15b8d9962e0c3c5ab081da",
+      "obraz": "93155378937112",
+      "wgrany_sha256": "aab366a2bd1d5c66cee450db051156c7c263b623866bc1035d1064997dd6171e",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/bagno_szperacz_helm.png",
+          "sha256": "b02cae3ce235a1b5ccef1f7c982db489ff3a7c434c15b8d9962e0c3c5ab081da",
+          "obraz": "126103538732264",
+          "decal": "128054300524648",
+          "wgrany_sha256": "b02cae3ce235a1b5ccef1f7c982db489ff3a7c434c15b8d9962e0c3c5ab081da",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "e612ed38-e016-468c-bfa0-190fe55306d8",
+          "operacja_sha256": "b02cae3ce235a1b5ccef1f7c982db489ff3a7c434c15b8d9962e0c3c5ab081da",
+          "wgrano": "2026-12-04 23:50",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "bagno_szperacz_klata": {
       "plik": "assets/processed/ZbrojeIkony/bagno_szperacz_klata.png",
@@ -1583,18 +1711,34 @@
       "uzycie_gry": true
     },
     "dzungla_ananas_pas": {
-      "plik": "assets/processed/ZbrojeIkony/dzungla_ananas_pas.png",
-      "sha256": "88bdc919f679270e3d8578b474c3de51259b02b0aa5e80a2f405ad2dec46d75f",
-      "operacja": "81a1fe85-f23f-47db-9c86-c7d3ad05db64",
-      "operacja_sha256": "88bdc919f679270e3d8578b474c3de51259b02b0aa5e80a2f405ad2dec46d75f",
-      "wgrano": "2026-12-05 00:43",
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_ananas_pas.png",
+      "sha256": "6a26dc31995794bff4415f331626f8998b38c93ffebc52964821eff9d11dafe4",
+      "operacja": "599b9ef9-1b67-4ea8-b14b-e32fd02961de",
+      "operacja_sha256": "6a26dc31995794bff4415f331626f8998b38c93ffebc52964821eff9d11dafe4",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Paweł 2026-12-04: Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push",
-      "decal": "86345160010355",
+      "decal": "112093672637948",
       "moderacja_decal": "Approved",
-      "obraz": "139332727495815",
-      "wgrany_sha256": "88bdc919f679270e3d8578b474c3de51259b02b0aa5e80a2f405ad2dec46d75f",
+      "obraz": "140321211166850",
+      "wgrany_sha256": "6a26dc31995794bff4415f331626f8998b38c93ffebc52964821eff9d11dafe4",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/dzungla_ananas_pas.png",
+          "sha256": "88bdc919f679270e3d8578b474c3de51259b02b0aa5e80a2f405ad2dec46d75f",
+          "obraz": "139332727495815",
+          "decal": "86345160010355",
+          "wgrany_sha256": "88bdc919f679270e3d8578b474c3de51259b02b0aa5e80a2f405ad2dec46d75f",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "81a1fe85-f23f-47db-9c86-c7d3ad05db64",
+          "operacja_sha256": "88bdc919f679270e3d8578b474c3de51259b02b0aa5e80a2f405ad2dec46d75f",
+          "wgrano": "2026-12-05 00:43",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "dzungla_ananas_buty": {
       "plik": "assets/processed/ZbrojeIkony/dzungla_ananas_buty.png",
@@ -1723,18 +1867,34 @@
       "uzycie_gry": true
     },
     "dzungla_poszukiwacz_pas": {
-      "plik": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_pas.png",
-      "sha256": "8c9c6653b4c355274c853707cb4cda83e0ca2bbc6b164f5e68b927abb1dff397",
-      "operacja": "296c3631-287b-40ec-95e2-8bd2271d3dc8",
-      "operacja_sha256": "8c9c6653b4c355274c853707cb4cda83e0ca2bbc6b164f5e68b927abb1dff397",
-      "wgrano": "2026-12-05 00:43",
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_poszukiwacz_pas.png",
+      "sha256": "71d27c865d35b54e72bafee1abcdb3636c002c16c1fa2d93cf0f9d80a3ed53f5",
+      "operacja": "f645ea22-9736-48d6-b6fb-e259f11a4149",
+      "operacja_sha256": "71d27c865d35b54e72bafee1abcdb3636c002c16c1fa2d93cf0f9d80a3ed53f5",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Paweł 2026-12-04: Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push",
-      "decal": "123196066422647",
+      "decal": "117910278825939",
       "moderacja_decal": "Approved",
-      "obraz": "78135774571261",
-      "wgrany_sha256": "8c9c6653b4c355274c853707cb4cda83e0ca2bbc6b164f5e68b927abb1dff397",
+      "obraz": "80770865149131",
+      "wgrany_sha256": "71d27c865d35b54e72bafee1abcdb3636c002c16c1fa2d93cf0f9d80a3ed53f5",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_pas.png",
+          "sha256": "8c9c6653b4c355274c853707cb4cda83e0ca2bbc6b164f5e68b927abb1dff397",
+          "obraz": "78135774571261",
+          "decal": "123196066422647",
+          "wgrany_sha256": "8c9c6653b4c355274c853707cb4cda83e0ca2bbc6b164f5e68b927abb1dff397",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "296c3631-287b-40ec-95e2-8bd2271d3dc8",
+          "operacja_sha256": "8c9c6653b4c355274c853707cb4cda83e0ca2bbc6b164f5e68b927abb1dff397",
+          "wgrano": "2026-12-05 00:43",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "dzungla_poszukiwacz_buty": {
       "plik": "assets/processed/ZbrojeIkony/dzungla_poszukiwacz_buty.png",
@@ -1751,18 +1911,34 @@
       "uzycie_gry": true
     },
     "dzungla_banan_helm": {
-      "plik": "assets/processed/ZbrojeIkony/dzungla_banan_helm.png",
-      "sha256": "ceb4c9e592cc54f327655b2739e85ba709ea42a8d18d6535f9e4699296fe6f2b",
-      "operacja": "eb6651fb-b984-4e9b-883b-93d486762c99",
-      "operacja_sha256": "ceb4c9e592cc54f327655b2739e85ba709ea42a8d18d6535f9e4699296fe6f2b",
-      "wgrano": "2026-12-05 00:44",
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_banan_helm.png",
+      "sha256": "5d21816daba38ee928a3c89f8a696e23f7593e1f291413bdeac2653ff28fefb1",
+      "operacja": "45cef370-2421-4203-8342-c4091cab73fe",
+      "operacja_sha256": "5d21816daba38ee928a3c89f8a696e23f7593e1f291413bdeac2653ff28fefb1",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Paweł 2026-12-04: Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push",
-      "decal": "113398657495315",
+      "decal": "124043069524032",
       "moderacja_decal": "Approved",
-      "obraz": "77778641028108",
-      "wgrany_sha256": "ceb4c9e592cc54f327655b2739e85ba709ea42a8d18d6535f9e4699296fe6f2b",
+      "obraz": "93318779123616",
+      "wgrany_sha256": "5d21816daba38ee928a3c89f8a696e23f7593e1f291413bdeac2653ff28fefb1",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/dzungla_banan_helm.png",
+          "sha256": "ceb4c9e592cc54f327655b2739e85ba709ea42a8d18d6535f9e4699296fe6f2b",
+          "obraz": "77778641028108",
+          "decal": "113398657495315",
+          "wgrany_sha256": "ceb4c9e592cc54f327655b2739e85ba709ea42a8d18d6535f9e4699296fe6f2b",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "eb6651fb-b984-4e9b-883b-93d486762c99",
+          "operacja_sha256": "ceb4c9e592cc54f327655b2739e85ba709ea42a8d18d6535f9e4699296fe6f2b",
+          "wgrano": "2026-12-05 00:44",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "dzungla_banan_klata": {
       "plik": "assets/processed/ZbrojeIkony/dzungla_banan_klata.png",
@@ -2143,18 +2319,34 @@
       "uzycie_gry": true
     },
     "dzungla_kaplan_slonca_pas": {
-      "plik": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_pas.png",
-      "sha256": "aadac39b7988e65b71e738f67c2699dad1034b052df33647ad53aba768a950d0",
-      "operacja": "2f631b9d-99b1-4a06-b0a5-e5ed0139ae6e",
-      "operacja_sha256": "aadac39b7988e65b71e738f67c2699dad1034b052df33647ad53aba768a950d0",
-      "wgrano": "2026-12-05 00:46",
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_kaplan_slonca_pas.png",
+      "sha256": "134c6197ae6289f25e78e4c04eaf058affa65a41dd18469c61072d803c648c0f",
+      "operacja": "9e0bbf54-31fb-4a28-8417-842da129d948",
+      "operacja_sha256": "134c6197ae6289f25e78e4c04eaf058affa65a41dd18469c61072d803c648c0f",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Paweł 2026-12-04: Muchomor popraw 2 każda kraina po kolei dodawaj też do indeksu, potem push",
-      "decal": "76767220250429",
+      "decal": "89846245156079",
       "moderacja_decal": "Approved",
-      "obraz": "101451126148830",
-      "wgrany_sha256": "aadac39b7988e65b71e738f67c2699dad1034b052df33647ad53aba768a950d0",
+      "obraz": "129736639097598",
+      "wgrany_sha256": "134c6197ae6289f25e78e4c04eaf058affa65a41dd18469c61072d803c648c0f",
       "moderacja": "Approved",
-      "uzycie_gry": true
+      "uzycie_gry": true,
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_pas.png",
+          "sha256": "aadac39b7988e65b71e738f67c2699dad1034b052df33647ad53aba768a950d0",
+          "obraz": "101451126148830",
+          "decal": "76767220250429",
+          "wgrany_sha256": "aadac39b7988e65b71e738f67c2699dad1034b052df33647ad53aba768a950d0",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "2f631b9d-99b1-4a06-b0a5-e5ed0139ae6e",
+          "operacja_sha256": "aadac39b7988e65b71e738f67c2699dad1034b052df33647ad53aba768a950d0",
+          "wgrano": "2026-12-05 00:46",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "dzungla_kaplan_slonca_buty": {
       "plik": "assets/processed/ZbrojeIkony/dzungla_kaplan_slonca_buty.png",
@@ -2213,18 +2405,34 @@
       "moderacja": "Approved"
     },
     "dzungla_straznik_slonca_pas": {
-      "plik": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_pas.png",
-      "sha256": "f8bf16167ba7ab78b25ec0eba72ba36a266596ae5a74373438cd2e66cc3c2e7a",
-      "operacja": "c646bce4-37d3-4f26-8e75-b32ab42f82f3",
-      "operacja_sha256": "f8bf16167ba7ab78b25ec0eba72ba36a266596ae5a74373438cd2e66cc3c2e7a",
-      "wgrano": "2026-12-16 14:42",
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_straznik_slonca_pas.png",
+      "sha256": "0532e788eac040e66d639bd1ba0b7addd72be41c2b7cd4d9f637c2ed72f52f74",
+      "operacja": "a9739d17-6e15-4210-a461-064d2e39ac54",
+      "operacja_sha256": "0532e788eac040e66d639bd1ba0b7addd72be41c2b7cd4d9f637c2ed72f52f74",
+      "wgrano": "2026-12-19 12:15",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): epickie zbroje Dżungli",
-      "decal": "94186440623850",
+      "decal": "123266999770977",
       "moderacja_decal": "Approved",
-      "obraz": "79084527774592",
-      "wgrany_sha256": "f8bf16167ba7ab78b25ec0eba72ba36a266596ae5a74373438cd2e66cc3c2e7a",
+      "obraz": "102887658798038",
+      "wgrany_sha256": "0532e788eac040e66d639bd1ba0b7addd72be41c2b7cd4d9f637c2ed72f52f74",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_pas.png",
+          "sha256": "f8bf16167ba7ab78b25ec0eba72ba36a266596ae5a74373438cd2e66cc3c2e7a",
+          "obraz": "79084527774592",
+          "decal": "94186440623850",
+          "wgrany_sha256": "f8bf16167ba7ab78b25ec0eba72ba36a266596ae5a74373438cd2e66cc3c2e7a",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "c646bce4-37d3-4f26-8e75-b32ab42f82f3",
+          "operacja_sha256": "f8bf16167ba7ab78b25ec0eba72ba36a266596ae5a74373438cd2e66cc3c2e7a",
+          "wgrano": "2026-12-16 14:42",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "dzungla_straznik_slonca_rekawice": {
       "plik": "assets/processed/ZbrojeIkony/dzungla_straznik_slonca_rekawice.png",
@@ -2283,18 +2491,34 @@
       "moderacja": "Approved"
     },
     "dzungla_zloty_jaguar_pas": {
-      "plik": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_pas.png",
-      "sha256": "7da9833d2dc5e1fd711b7267b4ef36d7d6cb8930b4cb14eae6382803afd424a9",
-      "operacja": "d95d76dd-20a0-4319-a0a6-d1d020be824e",
-      "operacja_sha256": "7da9833d2dc5e1fd711b7267b4ef36d7d6cb8930b4cb14eae6382803afd424a9",
-      "wgrano": "2026-12-16 14:42",
+      "plik": "assets/processed/IkonyPrzeswity1912/dzungla_zloty_jaguar_pas.png",
+      "sha256": "8c846974e3937b4ce9d19806f2525c4fd0b36472a7c5d5bd66678d33c63702da",
+      "operacja": "9d78f1c7-1733-4d30-9f00-360c367ff3df",
+      "operacja_sha256": "8c846974e3937b4ce9d19806f2525c4fd0b36472a7c5d5bd66678d33c63702da",
+      "wgrano": "2026-12-19 12:16",
       "zgoda": "Karol 2026-11-29: ikony i tekstury do gry B&C wgrywane bez pytania w czasie testów; zlecenie D-285 (Karol 2026-12-16): epickie zbroje Dżungli",
-      "decal": "135464727523806",
+      "decal": "120243251803547",
       "moderacja_decal": "Approved",
-      "obraz": "106282198820797",
-      "wgrany_sha256": "7da9833d2dc5e1fd711b7267b4ef36d7d6cb8930b4cb14eae6382803afd424a9",
+      "obraz": "124776069584711",
+      "wgrany_sha256": "8c846974e3937b4ce9d19806f2525c4fd0b36472a7c5d5bd66678d33c63702da",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_pas.png",
+          "sha256": "7da9833d2dc5e1fd711b7267b4ef36d7d6cb8930b4cb14eae6382803afd424a9",
+          "obraz": "106282198820797",
+          "decal": "135464727523806",
+          "wgrany_sha256": "7da9833d2dc5e1fd711b7267b4ef36d7d6cb8930b4cb14eae6382803afd424a9",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "d95d76dd-20a0-4319-a0a6-d1d020be824e",
+          "operacja_sha256": "7da9833d2dc5e1fd711b7267b4ef36d7d6cb8930b4cb14eae6382803afd424a9",
+          "wgrano": "2026-12-16 14:42",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "dzungla_zloty_jaguar_rekawice": {
       "plik": "assets/processed/ZbrojeIkony/dzungla_zloty_jaguar_rekawice.png",

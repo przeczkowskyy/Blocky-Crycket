@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 12:35 · Claude Code u Karola (białe prześwity w ikonach przedmiotów)
+- Uwaga Karola z gry na telefonie: „Niektóre bronie UI nie są dobrze wycięte — mają przesmyki białego”.
+- **Przyczyna:** tło arkuszy usuwano wypełnieniem od krawędzi obrazu. Biel zamknięta w konturze zostawała nieprzezroczysta: między cięciwą a łukiem, w kabłąku szabli, w uchwycie łopaty i procy, w oczku tasaka, między butami, we wnętrzu pasów i w oczkach łańcucha.
+- **Sprawdzone:** 459 ikon 2D przedmiotów (wszystkie numery z `IkonyPrzedmiotow`, `Items`, `IndeksPrzedmioty`, `StrojeKota`). Rendery z Blendera (`assets/processed/IkonyPrzedmiotow/`) nie mają tła, więc ich to nie dotyczy.
+- **Poprawione: 67 ikon.** Wśród nich bronie: łuk Łowcy Ogników, szable Straży Karawany i Dżungli, maczeta Dżungli, szpada Bagna, wędka Maga, proca z gałęzi, proca kościana, tasaki, łopatka, kiścień Skarabeusza i łuki Zwiadowcy. Reszta to hełmy, buty, pasy i dwie tarcze (sito, parasol).
+  - Zamknięte tło stało się przezroczyste, szare przejście do konturu zlewa się z czernią, a cienka jasna obwódka na brzegu zniknęła.
+  - Rysowana biel zostaje: kości, kły, mleko, gumowce.
+  - Siatki packi na muchy i sita zostają białe celowo.
+- **Wgrane do Roblox:** 67 obrazów, wszystkie z moderacją Approved i prawem Use dla gry. Dwa pierwsze wysłania (maczeta i szabla Dżungli) skończyły się niewiadomym wynikiem i wysłano je ponownie, więc na koncie mogą być dwa zbędne obrazy.
+  - Nowe pliki leżą obok starych w `assets/processed/IkonyPrzeswity1912/` (rejestr `obrazy.json`, pole `zastepuje` = stary numer). Oryginały zostały bez zmian.
+  - Rejestry źródłowe (zestawy, sety Lasu i Pustyni, zbroje gładkie, bronie efektów, stare bronie, Wojownik Lasu) wskazują nowy plik i numer, a stary trafił do pola `historia`. Generatory `luau` i `zapisz` dadzą więc nowe numery.
+- **Numery w grze:** podmienione w `src/shared/IkonyPrzedmiotow.luau` (65), `Items.luau` (1), `StrojeKota.luau` (9) i `IndeksPrzedmioty.luau` (24) oraz w katalogach `swiat/postacie/*_sklep.json` (`ikona_roblox`).
+  - Wyjątek: w `zbroje_gladkie_sklep.json` i `zbroje_gladkie_unique_sklep.json` są cudze, niezapisane zmiany, więc tych plików nie ruszałem. Zostało w nich 6 starych numerów, które wrócą przy ponownym wygenerowaniu Indexu z tych katalogów.
+  - Moduły wgrane do Studio (Studio było równe ostatniej wersji). Gra nie jest opublikowana i próby Play nie było.
+- **Narzędzie na przyszłe serie:** `tools/ikony_przeswity.py` (`sprawdz`, `napraw`, `plansza`, `podmien`). Opis przy obróbce w [[Pipeline assetów]].
+- Plansza przed/po na ciemnym i jasnym tle: `swiat/postacie/wynik/_ikony_przeswity/plansza_przed_po_1912.jpg`.
+- Notatki: [[Pipeline assetów]], [[Zadania]].
+
 ## 2026-12-19 10:55 · Claude Code u Karola (wydanie 1793)
 - **Opublikowana wersja 1793 (10:52)**: poprawki starych broni zestawów (łuk przy trafieniu, radości i uniku bez wchodzenia w ciało, ogon goblina i kita elfa z dala od przedramienia, kołczan wyżej i ukośniej — commit 268a80b3) oraz zapasowa cena SKIP PASS 399 R$ (D-305). Kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
 - Otwarte: kołczan nad barkiem (pytanie 254 — zdanie głównego agenta: wariant (b), lotki nad barkiem kosztem kilku klatek przenikania przy strzale; agent od modeli zalecał (a)), warkocz elfa przy przejściu do strzału (osobne zadanie), kaptury Pustyni — runda 3 (raport w panelu).

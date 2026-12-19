@@ -521,17 +521,33 @@
       "moderacja": "Approved"
     },
     "Bron_Bagno1_Mag": {
-      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
-      "sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
-      "operacja": "83882a94-18fe-404a-aced-71065cc68862",
-      "operacja_sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
-      "wgrano": "2026-11-29 11:34",
-      "decal": "121577316991824",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno1_Mag.png",
+      "sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
+      "operacja": "bdfc0fc0-3cf0-4137-b813-aca9ecfa2f31",
+      "operacja_sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "89826314815628",
       "moderacja_decal": "Approved",
-      "obraz": "128320871571268",
-      "wgrany_sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+      "obraz": "96233050814726",
+      "wgrany_sha256": "df811f6b24a4fff8226c1d0abd87101163a708ae12a0e8c07024310c25a334f9",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Mag.png",
+          "sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+          "obraz": "128320871571268",
+          "decal": "121577316991824",
+          "wgrany_sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "83882a94-18fe-404a-aced-71065cc68862",
+          "operacja_sha256": "a9e7363c0f7d69522615e76f47a8df67f7479e3bab4e5310f72e77911360384a",
+          "wgrano": "2026-11-29 11:34",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Bron_Bagno1_Wojownik": {
       "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Wojownik.png",
@@ -547,17 +563,33 @@
       "moderacja": "Approved"
     },
     "Bron_Bagno1_Zwiadowca": {
-      "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
-      "sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
-      "operacja": "28834894-42ca-430d-80db-fd641423b77d",
-      "operacja_sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
-      "wgrano": "2026-11-29 11:34",
-      "decal": "120155815801762",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno1_Zwiadowca.png",
+      "sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
+      "operacja": "1b18f359-d786-456f-bfa9-c6e92cad2e0f",
+      "operacja_sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "119639936406708",
       "moderacja_decal": "Approved",
-      "obraz": "95675667681300",
-      "wgrany_sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+      "obraz": "93305522399956",
+      "wgrany_sha256": "82f7f9f186e4de32b3e909d06d1f43e46bf0f45e47462f283fcbff5a9363f52c",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Bagno1_Zwiadowca.png",
+          "sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+          "obraz": "95675667681300",
+          "decal": "120155815801762",
+          "wgrany_sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "28834894-42ca-430d-80db-fd641423b77d",
+          "operacja_sha256": "dddd6df7cbd1393fca68fb5539731bb3fb4b0f201c30b3531e78b0c700840733",
+          "wgrano": "2026-11-29 11:34",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Bron_Bagno2_Mag": {
       "plik": "assets/processed/ZestawyIkony/Bron_Bagno2_Mag.png",
@@ -612,17 +644,33 @@
       "moderacja": "Approved"
     },
     "Bron_Bagno3_Wojownik": {
-      "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
-      "sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
-      "operacja": "df895a6e-3939-4652-8943-40c861f1ec6b",
-      "operacja_sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
-      "wgrano": "2026-11-29 11:34",
-      "decal": "94595606463098",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Bagno3_Wojownik.png",
+      "sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
+      "operacja": "21a05ce2-9525-4c04-84ca-6c1fd63a9c68",
+      "operacja_sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
+      "wgrano": "2026-12-19 12:14",
+      "decal": "140434589387179",
       "moderacja_decal": "Approved",
-      "obraz": "117674847525009",
-      "wgrany_sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+      "obraz": "95236233748581",
+      "wgrany_sha256": "ebcfc1701791ac240d64ec2da7ac3e1b990c1c3ed0fc1e396e145d0588a2dfac",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Wojownik.png",
+          "sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+          "obraz": "117674847525009",
+          "decal": "94595606463098",
+          "wgrany_sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "df895a6e-3939-4652-8943-40c861f1ec6b",
+          "operacja_sha256": "7fa688cdc1c98227d8e1e8313bc3ab4eadfed1a4cc3a5974a5888b848171783b",
+          "wgrano": "2026-11-29 11:34",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Bron_Bagno3_Zwiadowca": {
       "plik": "assets/processed/ZestawyIkony/Bron_Bagno3_Zwiadowca.png",
@@ -690,17 +738,33 @@
       "moderacja": "Approved"
     },
     "Bron_Dzungla1_Wojownik": {
-      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
-      "sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
-      "operacja": "012ff298-cd87-44b4-a86d-edd5fe7ad264",
-      "operacja_sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
-      "wgrano": "2026-11-29 11:36",
-      "decal": "94983729965422",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Dzungla1_Wojownik.png",
+      "sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
+      "operacja": "eb7b4ece-7518-4aa8-a772-4c1638039bb8",
+      "operacja_sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
+      "wgrano": "2026-12-19 12:20",
+      "decal": "78868868764172",
       "moderacja_decal": "Approved",
-      "obraz": "121803418052850",
-      "wgrany_sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+      "obraz": "140583302350274",
+      "wgrany_sha256": "52bed20c5607c9e94cbf9e99b893d03d9b19a3b66b40917c44483bf752b2ddca",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Wojownik.png",
+          "sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+          "obraz": "121803418052850",
+          "decal": "94983729965422",
+          "wgrany_sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "012ff298-cd87-44b4-a86d-edd5fe7ad264",
+          "operacja_sha256": "2db8e742f2ee258ca0cd66485c160550b646066f0991d51a4d5bc39a699ad805",
+          "wgrano": "2026-11-29 11:36",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Bron_Dzungla1_Zwiadowca": {
       "plik": "assets/processed/ZestawyIkony/Bron_Dzungla1_Zwiadowca.png",
@@ -768,17 +832,33 @@
       "moderacja": "Approved"
     },
     "Bron_Dzungla3_Wojownik": {
-      "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
-      "sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
-      "operacja": "e4ee1416-6402-4238-b9ca-bfbd4744655e",
-      "operacja_sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
-      "wgrano": "2026-11-29 11:36",
-      "decal": "128605060340098",
+      "plik": "assets/processed/IkonyPrzeswity1912/Bron_Dzungla3_Wojownik.png",
+      "sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
+      "operacja": "5e847fb5-e391-457f-86e5-35e86a9ea6af",
+      "operacja_sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
+      "wgrano": "2026-12-19 12:21",
+      "decal": "97334139596726",
       "moderacja_decal": "Approved",
-      "obraz": "117583096104106",
-      "wgrany_sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+      "obraz": "112188354018266",
+      "wgrany_sha256": "617775f922c91d7a731d3732a601a3935f266345411783f6089e1ca303d4c61a",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Wojownik.png",
+          "sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+          "obraz": "117583096104106",
+          "decal": "128605060340098",
+          "wgrany_sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "e4ee1416-6402-4238-b9ca-bfbd4744655e",
+          "operacja_sha256": "a8d30fbae798e20bc2eb7b6aaec2cb5c6a24769d813b6bb258be209e905a08b6",
+          "wgrano": "2026-11-29 11:36",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Bron_Dzungla3_Zwiadowca": {
       "plik": "assets/processed/ZestawyIkony/Bron_Dzungla3_Zwiadowca.png",
@@ -898,17 +978,33 @@
       "moderacja": "Approved"
     },
     "Zestaw_Tropiciel_Buty": {
-      "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
-      "sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
-      "operacja": "b672727f-c444-4b6b-a4e4-def1712c9334",
-      "operacja_sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
-      "wgrano": "2026-11-29 11:37",
-      "decal": "121511931836376",
+      "plik": "assets/processed/IkonyPrzeswity1912/Zestaw_Tropiciel_Buty.png",
+      "sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
+      "operacja": "a154541e-d96c-4f0d-9c04-9ffe08b2512a",
+      "operacja_sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
+      "wgrano": "2026-12-19 12:15",
+      "decal": "77636097139167",
       "moderacja_decal": "Approved",
-      "obraz": "94250604434680",
-      "wgrany_sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+      "obraz": "125023486118339",
+      "wgrany_sha256": "78689bac09880d1acfe8bcf884196943b8ffb359fef674ca21da84ff20e52cff",
       "uzycie_gry": true,
-      "moderacja": "Approved"
+      "moderacja": "Approved",
+      "historia": [
+        {
+          "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Buty.png",
+          "sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+          "obraz": "94250604434680",
+          "decal": "121511931836376",
+          "wgrany_sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+          "moderacja": "Approved",
+          "moderacja_decal": "Approved",
+          "operacja": "b672727f-c444-4b6b-a4e4-def1712c9334",
+          "operacja_sha256": "47c777db856d9ff7aa19c3eab4811c4bca5f0fe8ee8ed20f615aad5e43b0cbcc",
+          "wgrano": "2026-11-29 11:37",
+          "uzycie_gry": true,
+          "zastapiono": "2026-12-19 12:21 — 19.12.2026: białe prześwity usunięte (tools/ikony_przeswity.py), poprawiony plik w assets/processed/IkonyPrzeswity1912"
+        }
+      ]
     },
     "Zestaw_Tropiciel_Helm": {
       "plik": "assets/processed/ZestawyIkony/Zestaw_Tropiciel_Helm.png",
