@@ -1,0 +1,11 @@
+{
+ "id": "r-20261219-040219-5bd9",
+ "tytul": "Noc 19.12, dopisek: łup nie wpada już w trakcie walki (wersja 1776)",
+ "opis_md": "Dopisek do raportu nocy: jeden ze „starych błędów” z poprzedniego raportu jest już naprawiony i w grze (**wersja 1776**, 3:58).\n\n**Co było źle.** W pierwszej walce Złoto i doświadczenie trafiały do gracza ok. 2 sekundy po jej starcie, jeszcze w trakcie walki, a nie po powrocie HUD. Próba stanu gracza (S04) oblewała to od 16.12.\n\n**Przyczyna.** Okno ekwipunku pytało serwer o podgląd statystyk także wtedy, gdy było zamknięte (np. przy zmianie atrybutu albo synchronizacji kuźni). Każde takie pytanie przy okazji wypłacało łup poprzedniej walki.\n\n**Poprawka.** Podgląd liczy się tylko przy otwartym oknie (plik Pawła, zmiana oznaczona). Po otwarciu okna i tak pobiera się od nowa. Przy okazji serwer dostaje mniej zapytań w tle.\n\n**Próba.** Złoto rośnie teraz dokładnie wtedy, gdy po walce wraca HUD — u wszystkich trzech klas.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-19T04:02:19+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [],
+ "gra": "bc"
+}

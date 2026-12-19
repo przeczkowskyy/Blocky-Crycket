@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 04:00 · Claude Code u Karola (sesja nocna: łup przed końcem walki, próba S04; wydanie 1776)
+- Próba stanu gracza oblewała S04 od 16.12: w pierwszej walce Złoto i XP trafiały do atrybutów ok. 1,8 s po starcie walki, a nie po powrocie HUD. Dziennik przełączeń HUD i Złota w próbie pokazał, że łupu nie wypłacał zegar ani zgłoszenie „HUD widać”, tylko podgląd statystyk okna ekwipunku: `EquipmentPanelClient` pytał serwer (`PodgladBohatera` → `StanGracza/Sygnaly/Bohater`) także przy zamkniętym oknie (zmiana atrybutu, synchronizacja kuźni), a każde takie zapytanie wypłaca łup poprzedniej walki.
+- Poprawka w `src/client/EquipmentPanelClient.client.luau` (plik Pawła, oznaczony „Karol 19.12 (zadanie: regresja, próba S04)”): podgląd tylko przy otwartym oknie; po otwarciu i tak pobiera się od nowa. Mniej zapytań do serwera w tle. Próba stanu gracza: S04 OK (wszystkie trzy klasy), Złoto rośnie razem z powrotem HUD; reszta bez zmian. `swiat/stan_gracza/testy/proba_play.py` zapisuje teraz ten dziennik (`S04_dziennik_hud`).
+- **Opublikowana wersja 1776 (03:58)** z tą poprawką; kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
+- Notatki: [[Zadania]].
+
 ## 2026-12-19 03:40 · Claude Code u Karola (sesja nocna: wydanie 1770)
 - **Opublikowana wersja 1770 (03:35)**: statystyki ×10 (D-280, commit 309b2416), auto-walka od pierwszej walki z poprawką klienta potworów (D-303, de2e461e i cecbc198), bez starego okna kowala (D-304), ranking bazaru ze skrótem liczb (0384f8e1). Kontrola przed wydaniem zgodna, wersja potwierdzona świeżym znacznikiem wydania.
 - Pierwsze podejście (03:12) skończyło się bez Alt+P: po regresji wisiało okienko Studio „Rozłączono” (próba panelu admina wyrzuca gracza) i główne okno nie mogło wyjść na wierzch. Nowa opcja `python -B tools/studio_okno.py --zamknij-rozlaczono` klika „Zamknij” tylko w takich okienkach, a `swiat/przejscie_gry/regresja_calosci.py` woła ją sama zaraz po próbie panelu admina.
