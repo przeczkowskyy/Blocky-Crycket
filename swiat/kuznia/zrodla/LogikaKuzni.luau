@@ -75,8 +75,26 @@ function L.zaokr4(v)
 end
 
 function L.nowe(D)
+	-- Karol 18.12 (zadanie: statystyki ×10): skalaStatystyk = skala, w której są liczby egzemplarzy (D.skalaStatystyk)
 	return { wersja = D.wersjaDanych, skladniki = {}, egzemplarze = {}, zalozone = {}, odkryte = {}, wykuc = 0,
-		bezEpika = 0, nastepny = 1, bilansTokenow = {} }
+		bezEpika = 0, nastepny = 1, bilansTokenow = {}, skalaStatystyk = D.skalaStatystyk }
+end
+
+-- Karol 18.12 (statystyki ×10): ile razy pomnożyć liczby egzemplarzy zapisu v — zapis bez pola skalaStatystyk (sprzed
+-- skali) = skala 1; zapis w bieżącej skali = 1 (nic się nie mnoży drugi raz). Lustro: mnoznik_skali w logika_kuzni.py
+function L.mnoznikSkali(D, v)
+	local s = if type(v) == "table" then v.skalaStatystyk else nil
+	if not liczba(s) or s <= 0 then
+		s = 1
+	end
+	return D.skalaStatystyk / s
+end
+
+local function skaluj(s, v, mn)
+	if mn == 1 or s == "tarcza" then
+		return v
+	end
+	return math.floor(v * mn + 0.5)
 end
 
 local function naLiscie(lista, v)
@@ -88,7 +106,7 @@ local function naLiscie(lista, v)
 	return false
 end
 
-local function czystyEgzemplarz(D, e)
+local function czystyEgzemplarz(D, e, mn)
 	if type(e) ~= "table" then
 		return nil
 	end
@@ -116,7 +134,7 @@ local function czystyEgzemplarz(D, e)
 			local s = D.statystyki[i]
 			local v = e.statystyki[s]
 			if liczba(v) and math.abs(v) <= 100000 then
-				st[s] = v
+				st[s] = skaluj(s, v, mn)
 			end
 		end
 	end
@@ -151,7 +169,7 @@ local function czystyEgzemplarz(D, e)
 			local s = D.statystyki[i]
 			local v = e.bazy[s]
 			if st[s] ~= nil and liczba(v) and v ~= 0 and math.abs(v) <= 100000 then
-				bz[s] = v
+				bz[s] = skaluj(s, v, mn)
 				jest = true
 			end
 		end
@@ -190,9 +208,10 @@ function L.czyste(D, v)
 		end
 	end
 	local uidy = {}
+	local mn = L.mnoznikSkali(D, v)
 	if type(v.egzemplarze) == "table" then
 		for i = 1, #v.egzemplarze do
-			local c = czystyEgzemplarz(D, v.egzemplarze[i])
+			local c = czystyEgzemplarz(D, v.egzemplarze[i], mn)
 			if c ~= nil and uidy[c.uid] == nil and #w.egzemplarze < D.egzemplarzeMaks then
 				uidy[c.uid] = c
 				table.insert(w.egzemplarze, c)

@@ -40,6 +40,7 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
 - **Profil:** `StanGracza/Sygnaly/DanePakietu`, pakiet `kuznia`: `{ skladniki = {id = n}, egzemplarze = { {uid, id,
   rzadkosc, statystyki, kraina, kiedy, zaklecie?} }, zalozone = {slot = uid}, odkryte = {id = true}, wykuc, bezEpika,
   nastepny, bilansTokenow }`. Najwyżej 80 egzemplarzy (`egzemplarzeMaks`).
+- **Skala statystyk (Karol 18.12, statystyki ×10, D-280):** pakiet ma pole `skalaStatystyk` (dziś 10, z `tools/walka/dane_walki.json`). `czyste()` mnoży `statystyki` i `bazy` egzemplarzy z pakietu bez tego pola (zapis sprzed skali = 1) przez bieżącą skalę jeden raz; tarcza (ułamek bloku) zostaje. Zapis w bieżącej skali nie mnoży się drugi raz (test `test_4j`, przypadek lustra „czyste”).
 - **Tokeny:** dostępne = atrybut `TokenyKrainy_<kraina>` (pisze StanGracza z łupu) + `bilansTokenow` (wykucie −1).
   Kuźnia atrybutu nie zmienia, więc łup kowala z przyrostu tokenów działa jak dawniej.
 - **Rybki:** `WydajZloto` (źródło `Kuznia`, cel `wykucie`) **przed** losowaniem; odmowa = nic nie zabrane.

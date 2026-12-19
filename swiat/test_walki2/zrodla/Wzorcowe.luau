@@ -13,8 +13,11 @@ end
 
 local W = {}
 
-W.PUNKTY_START = 30
-W.PUNKTY_NA_POZIOM = 10
+-- Karol 18.12 (zadanie: statystyki ×10, D-280): skala jak stale.skala_statystyk w tools/walka/dane_walki.json (test
+-- test_odtwarzacza pilnuje równości z tools/walka/wzorcowe.py) — pula, broń i Pancerz postaci wzorcowej ×SKALA
+W.SKALA = 10
+W.PUNKTY_START = 300
+W.PUNKTY_NA_POZIOM = 100
 W.BLOK_TARCZY = 0.2828
 W.STATYSTYKI = { "sila", "kondycja", "inteligencja", "zrecznosc", "szczescie", "pancerz" }
 W.KLASY = { "wojownik", "zwiadowca", "mag" }
@@ -94,8 +97,8 @@ function W.postacZPula(klasa: string, poziom: number, punkty: number)
 		klasa = klasa,
 		poziom = poziom,
 		statystyki = st,
-		bron = { obrazenia = 8 + 4 * poziom },
-		pancerz_przedmiotow = 3 + 1.5 * poziom,
+		bron = { obrazenia = (8 + 4 * poziom) * W.SKALA },
+		pancerz_przedmiotow = (3 + 1.5 * poziom) * W.SKALA,
 		umiejetnosci = um,
 	}
 	if klasa == "wojownik" then

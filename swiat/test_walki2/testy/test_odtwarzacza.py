@@ -665,8 +665,9 @@ class Pokrycie(unittest.TestCase):
 
     def test_wzorcowe_luau_jak_python(self):
         t = Zrodla.wzorcowe_luau
+        # Karol 18.12 (zadanie: statystyki ×10): także W.SKALA = stale.skala_statystyk (wzorcowe.SKALA)
         for nazwa, wart in (("PUNKTY_START", WZ.PUNKTY_START), ("PUNKTY_NA_POZIOM", WZ.PUNKTY_NA_POZIOM),
-                            ("BLOK_TARCZY", WZ.BLOK_TARCZY)):
+                            ("BLOK_TARCZY", WZ.BLOK_TARCZY), ("SKALA", WZ.SKALA)):
             m = re.search(r"W\.%s\s*=\s*([0-9.]+)" % nazwa, t)
             self.assertIsNotNone(m, nazwa)
             self.assertAlmostEqual(float(m.group(1)), float(wart), msg=nazwa)

@@ -10,8 +10,16 @@ Postac wzorcowa (funkcja postac bez dodatkowych argumentow) jest TA SAMA co w si
 (premie z przedmiotow, pasywki broni, pasywne umiejetnosci w slotach, buildy) sa dodatkowymi argumentami.
 """
 
-PUNKTY_START = 30       # pula punktow statystyk na 1. poziomie
-PUNKTY_NA_POZIOM = 10   # tyle punktow daje kazdy kolejny poziom (D-057: poziom daje punkty statystyk)
+import json as _json
+import os as _os
+
+# Karol 18.12 (zadanie: statystyki x10, D-280): jedna stala skali z dane_walki.json (stale.skala_statystyk) — pula
+# punktow, bron i Pancerz postaci wzorcowej sa x SKALA (silnik mnozy przez nia stale zycia i polowy oraz potwory)
+with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "dane_walki.json"), encoding="utf-8") as _f:
+    SKALA = _json.load(_f)["stale"]["skala_statystyk"]
+
+PUNKTY_START = 30 * SKALA       # pula punktow statystyk na 1. poziomie (dawniej 30)
+PUNKTY_NA_POZIOM = 10 * SKALA   # tyle punktow daje kazdy kolejny poziom (D-057; dawniej 10)
 BLOK_TARCZY = 0.2828       # stala szansa bloku zwyklej tarczy (cecha przedmiotu, D-062)
 
 # styl klasy = rozklad puli (udzialy sumuja sie do 1); kolejnosc statystyk jak w dane_walki.json
@@ -59,11 +67,11 @@ def rozdziel(rozklad, punkty):
 
 
 def bron(poziom):
-    return 8 + 4 * poziom
+    return (8 + 4 * poziom) * SKALA
 
 
 def pancerz_przedmiotow(poziom):
-    return 3 + 1.5 * poziom
+    return (3 + 1.5 * poziom) * SKALA
 
 
 # Etap 2 balansu (11.12.2026, D-242 „przedmioty mają dawać dużo więcej z poziomem”): bron(poziom) i
@@ -76,11 +84,11 @@ def pancerz_przedmiotow(poziom):
 # kowala i kuźni mnoży swiat/stan_gracza (modyfikatory.sprzet, ×2,5). Symulacja na plikach gry: z kuźnią ok. 5,4 h,
 # bez kuźni ok. 127 h (swiat/przejscie_gry/dlugosc_z_plikow.py --bez-kuzni).
 def bron_z_poziomu(poziom):
-    return 8 + 1 * poziom
+    return (8 + 1 * poziom) * SKALA
 
 
 def pancerz_z_poziomu(poziom):
-    return 3 + 0.375 * poziom
+    return (3 + 0.375 * poziom) * SKALA
 
 
 def postac(klasa, poziom, rozklad=None, ile_slotow=None, zaklecie=None, tarcza=True, dodatkowe=None,

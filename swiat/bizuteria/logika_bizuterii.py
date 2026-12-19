@@ -149,7 +149,8 @@ def wartosci(D, e):
         v = max(1, _floor(v0 * D["oceny"]["mnoznik"][o] + 0.5))
         plus = 0
         if e["plus"] > 0:
-            plus = max(1, _floor(v0 * (D["laczenie"]["procentNaPoziom"] * e["plus"]) + 0.5))
+            # Karol 18.12 (statystyki ×10): „co najmniej +1” = dawny punkt = +skala (balans bez zmian)
+            plus = max(D["skalaStatystyk"], _floor(v0 * (D["laczenie"]["procentNaPoziom"] * e["plus"]) + 0.5))
         out.append({"s": s, "wartosc": v, "plus": plus, "ocena": o})
     return out
 

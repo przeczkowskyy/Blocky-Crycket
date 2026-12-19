@@ -186,7 +186,8 @@ function L.wartosci(D: any, e: any): { any }
 		local v = math.max(1, math.floor(v0 * D.oceny.mnoznik[o] + 0.5))
 		local plus = 0
 		if e.plus > 0 then
-			plus = math.max(1, math.floor(v0 * (D.laczenie.procentNaPoziom * e.plus) + 0.5))
+			-- Karol 18.12 (statystyki ×10): „co najmniej +1” = dawny punkt = +skala (balans bez zmian)
+			plus = math.max(D.skalaStatystyk, math.floor(v0 * (D.laczenie.procentNaPoziom * e.plus) + 0.5))
 		end
 		table.insert(out, { s = s, wartosc = v, plus = plus, ocena = o })
 	end

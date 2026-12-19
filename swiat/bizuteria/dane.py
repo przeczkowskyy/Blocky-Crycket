@@ -29,6 +29,13 @@ class BladDanych(Exception):
     pass
 
 
+# Karol 18.12 (zadanie: statystyki ×10, D-280): skala statystyk silnika (tools/walka/dane_walki.json,
+# stale.skala_statystyk) — ustawienia.json zostają w DAWNYCH punktach, dane gry mają baza i dodatkowa krain × SKALA,
+# a „co najmniej +1” plusa z łączenia to dawny punkt = +SKALA (D["skalaStatystyk"], logika_bizuterii.wartosci)
+with open(os.path.join(REPO, "tools", "walka", "dane_walki.json"), encoding="utf-8") as _f:
+    SKALA = json.load(_f)["stale"]["skala_statystyk"]
+
+
 def _json(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -90,10 +97,13 @@ def podstawa():
         "przedmioty": przedmioty, "kolejnoscPrzedmiotow": kolejnosc, "pule": pule,
         "straznicy": {k: v for k, v in U["straznicy"].items() if not k.startswith("_")},
         "teksty": dict(U["teksty"]),
+        "skalaStatystyk": SKALA,
     }
     for i, k in enumerate(D["kolejnoscKrain"]):
         D["krainy"][k] = {x: v for x, v in D["krainy"][k].items() if not x.startswith("_")}
         K = D["krainy"][k]
+        K["baza"] = K["baza"] * SKALA            # Karol 18.12 (statystyki ×10)
+        K["dodatkowa"] = K["dodatkowa"] * SKALA
         if K.get("waga", 1) <= 0:
             raise BladDanych("kraina %s: waga ≤ 0" % k)
         if i == 0 and "atrybut" in K:

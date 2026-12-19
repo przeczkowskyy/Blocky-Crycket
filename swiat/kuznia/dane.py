@@ -221,8 +221,10 @@ def podstawa():
         for k in gdzie:
             if k not in krainy:
                 raise BladDanych("zbroja gładka %s: kraina %s" % (pid, k))
+        # Karol 18.12 (zadanie: statystyki ×10): katalogi w dawnych punktach, baza × skala jak u kowala (skaluj_staty)
         przedmioty[pid] = {"id": pid, "nazwa": z.get("nazwa_en") or z["nazwa"], "slot": z["slot"], "klasa": z["klasa"],
-                           "kraina": gdzie[-1], "poziom": z["poziom"], "baza": dict(z["baza"]), "stopien": st}
+                           "kraina": gdzie[-1], "poziom": z["poziom"], "baza": DK.skaluj_staty(dict(z["baza"])),
+                           "stopien": st}
         for k in gdzie:
             pule.setdefault(z["klasa"], {}).setdefault(z["slot"], {}).setdefault(k, []).append(pid)
         katalog.setdefault(z["klasa"], []).append(pid)
@@ -276,7 +278,11 @@ def podstawa():
         "ochrona": dict(U["ochrona"]),
         "rzadkosci": {"kolejnosc": list(R["kolejnosc"]), **{r: dict(R[r]) for r in R["kolejnosc"]}},
         "rzut": dict(U["rzut"]),
-        "dodatkowa": U["dodatkowa"],
+        # Karol 18.12 (zadanie: statystyki ×10, D-280): wartość statystyki dodatkowej (ustawienia w dawnych punktach)
+        # × skala; skalaStatystyk = skala egzemplarzy w profilu — czyste() mnoży egzemplarze zapisane przed skalą
+        "dodatkowa": dict(U["dodatkowa"], wartosc={k: v * DK.SKALA for k, v in U["dodatkowa"]["wartosc"].items()
+                                                   if not k.startswith("_")}),
+        "skalaStatystyk": DK.SKALA,
         "limity": dict(U["limity"]),
         "egzemplarzeMaks": U["egzemplarzeMaks"], "skladnikMaks": U["skladnikMaks"],
         "testy": dict(U["testy"]),
@@ -722,6 +728,7 @@ def przypadki(D):
     # cudza klasa, limit uid na wywołanie i kwotaMaks sprawdza test_kuzni.py (lustro na losowych listach)
     # czyste: dobre, zepsute, nadmiar
     dodaj("czyste", zal)
+    dodaj("czyste", dict(zal, skalaStatystyk=1))   # Karol 18.12 (statystyki ×10): zapis sprzed skali — liczby ×10 raz
     dodaj("czyste", None)
     dodaj("czyste", {"skladniki": {las[0]: 3, "x": 2, las[1]: -1, las[2]: 1.5}, "egzemplarze": [
         e1, {"uid": "Z", "id": "nie_ma", "rzadkosc": "rare", "kraina": "las"}, dict(e1),

@@ -428,7 +428,8 @@ local function zastosujBaze(gracz: Player)
 	end
 	local dodatki = {}
 	for _, s in D.statystyki do
-		dodatki[s] = p.wytrenowane[s] + p.punkty.rozdane[s]
+		-- Karol 18.12 (zadanie: statystyki ×10): wytrenowane i rozdane są w profilu w dawnych punktach — ×skala
+		dodatki[s] = (p.wytrenowane[s] + p.punkty.rozdane[s]) * D.skala_statystyk
 	end
 	local nowe = L.noweStatystyki(D, obecne, if p.baza then p.baza.st else nil, cel, dodatki)
 	p.baza = { klasa = klasa, poziom = poziom, st = cel, tryb = tryb, rozklady = trybR }
@@ -495,6 +496,8 @@ local function pilnujStatystyki(gracz: Player, s: string)
 		end
 		if d > 0 then
 			p.punkty.pula = pula
+			-- Karol 18.12 (statystyki ×10): ścieżka martwa od 27.11 (PUNKTY_DO_ROZDANIA = 0, pula zawsze 0); przy powrocie
+			-- punktów do rozdania `rozdane` trzeba trzymać w dawnych punktach (d / skala), bo zastosujBaze mnoży je przez skalę
 			p.punkty.rozdane[s] += d
 			gracz:SetAttribute(D.punkty.atrybut, pula)
 			dolicz("LicznikRozdanychPunktow")
@@ -1261,7 +1264,7 @@ local function bohater(gracz: any)
 	local st = {}
 	for _, s in D.statystyki do
 		st[s] = L.statystykaZ(D, gracz:GetAttribute(D.atrybuty_statystyk[s]))
-			or (zapas[s] + p.wytrenowane[s] + p.punkty.rozdane[s])
+			or (zapas[s] + (p.wytrenowane[s] + p.punkty.rozdane[s]) * D.skala_statystyk) -- Karol 18.12 (statystyki ×10)
 	end
 	dolicz("LicznikBohaterow")
 	kontener:SetAttribute("OstatniBohater", string.format("%s:%s:%d", gracz.Name, klasa, poziom))

@@ -30,6 +30,9 @@ with open(SCIEZKA_DANYCH, encoding="utf-8") as _plik:
     DANE = json.load(_plik)
 
 STALE = DANE["stale"]
+# Karol 18.12 (zadanie: statystyki x10, D-280): punkty statystyk, bron i Pancerz gracza i potworow sa x SKALA; stale
+# zycia i polowy zostaja w dawnych jednostkach i wzory mnoza je przez SKALA (lustro Statystyki.SKALA w Luau)
+SKALA = STALE["skala_statystyk"]
 KLASY = DANE["klasy"]
 KLASY_POTWOROW = DANE["klasy_potworow"]
 EFEKTY = DANE["efekty"]
@@ -287,8 +290,8 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
     wsk = 0
     for u in pasywne:
         wsk = max(wsk, PASYWNE[u]["wskrzeszenie"])
-    polowa = STALE["polowa_baza"] + STALE["polowa_na_poziom"] * poziom
-    zycie = zaokraglij(klasa["mnoznik_zycia"] * (STALE["zycie_baza"] + STALE["zycie_na_poziom"] * poziom
+    polowa = (STALE["polowa_baza"] + STALE["polowa_na_poziom"] * poziom) * SKALA
+    zycie = zaokraglij(klasa["mnoznik_zycia"] * ((STALE["zycie_baza"] + STALE["zycie_na_poziom"] * poziom) * SKALA
                                                  + STALE["zycie_za_kondycje"] * e["kondycja"]) * (1 + m["zycie"]))
     p_zr = premia(e["zrecznosc"], polowa)
     zysk = 1 + m["zysk_many"] + STALE["mana_premia_za_aktywna"] * max(0, len(aktywne) - 1)
@@ -335,8 +338,9 @@ def wartosci_postaci(p):
         z_pasywka = st[nazwa] * (1 + pasywki.get(nazwa, 0))
         v = zaokraglij(z_pasywka * (1 + pet.get(nazwa, 0)))
         # playtest #28 (15.12.2026), jak D-267: dodatnia premia peta daje co najmniej +1 punkt, gdy statystyka > 0
+        # Karol 18.12 (statystyki x10): „+1 punkt” to dawny punkt = +SKALA
         if pet.get(nazwa, 0) > 0 and st[nazwa] > 0:
-            v = max(v, zaokraglij(z_pasywka) + 1)
+            v = max(v, zaokraglij(z_pasywka) + SKALA)
         e[nazwa] = v
     bron = p["bron"]
     tarcza = p.get("tarcza")
@@ -377,12 +381,12 @@ def wartosci_potwora(identyfikator, poziom, mnozniki=None):
     d = PRZECIWNICY[identyfikator]
     e = {}
     for nazwa in STATYSTYKI:
-        v = skala(d["statystyki"][nazwa], poziom)
+        v = skala(d["statystyki"][nazwa], poziom) * SKALA
         if mnozniki is not None:
             v = v * mnozniki[nazwa]
         e[nazwa] = max(0, zaokraglij(v))
-    w = bojowe(klasa_potwora(d), poziom, e, skala(d["bron"], poziom), "", skala(d["pancerz_przedmiotow"], poziom),
-               d["tarcza"], [d["modyfikatory"]], d["umiejetnosci"])
+    w = bojowe(klasa_potwora(d), poziom, e, skala(d["bron"], poziom) * SKALA, "",
+               skala(d["pancerz_przedmiotow"], poziom) * SKALA, d["tarcza"], [d["modyfikatory"]], d["umiejetnosci"])
     w["nazwa"] = d["nazwa"]
     w["rodzaj"] = "potwor"
     w["id"] = d["id"]

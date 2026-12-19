@@ -32,6 +32,9 @@ local BEZ_STANU_S = 15 -- tyle czekamy na kontener StanGracza (potem tylko pami�
 local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez zapisu (próba w Studio)
 local STATS = { "Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor" }
 local PROCENT_MAKS, LUP_MAKS = 1, 0.5 -- granice jednego źródła w StanGracza (D.modyfikatory)
+-- Karol 18.12 (zadanie: statystyki ×10): skala statystyk silnika (Walka/Dane, stale.skala_statystyk) — minimum
+-- „liczba rang” z D-267 to dawne punkty, więc w walce rangi × SKALA (balans bez zmian)
+local SKALA = ((require(script.Parent:WaitForChild("Walka"):WaitForChild("Dane")) :: any).stale.skala_statystyk or 1) :: number
 local ATR_ZNALEZISKO = "DrzewkoZnalezisko" -- LUCKY FIND (D-276 D): % szansy na dodatkowy łup po wygranej walce
 local ATR_PORADNIKA = "PoradnikTrwa" -- Karol 17.12 (D-297): poradnik trwa (swiat/poradnik, atrybuty.trwa)
 
@@ -137,7 +140,7 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 		if p > 0 then
 			local baza = player:GetAttribute(stat)
 			local zProcentu = if typeof(baza) == "number" then math.floor(baza * p + 0.5) else 0
-			procent[stat] = math.max(rangi[stat] or 0, zProcentu)
+			procent[stat] = math.max((rangi[stat] or 0) * SKALA, zProcentu) -- Karol 18.12 (statystyki ×10)
 		end
 		-- okno ekwipunku pokazuje tę samą premię co walka (atrybut STP_<stat> = płaskie punkty z drzewka)
 		player:SetAttribute("STP_" .. stat, procent[stat])

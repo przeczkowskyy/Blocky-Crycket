@@ -600,7 +600,8 @@ end
 -- broń na dzisiejszym poziomie gracza: (wzór poziomu stanu gracza + premia Damage przedmiotu) × rozrzut ciosu.
 -- To te same liczby co w walce (swiat/stan_gracza: wzor.bron_baza / bron_na_poziom; silnik walki: rozrzut_min /
 -- rozrzut_zakres), bez Siły i mnożnika klasy — dochodzą w walce. Wzór czytamy z modułu stanu gracza, gdy jest.
-local WZOR_BRONI = { baza = 8, na_poziom = 4, rozrzut_min = 0.9, rozrzut_maks = 1.1 }
+-- Karol 18.12 (zadanie: statystyki ×10): zapas jak DaneStanu.wzor po skali (bron_baza 80, bron_na_poziom 10)
+local WZOR_BRONI = { baza = 80, na_poziom = 10, rozrzut_min = 0.9, rozrzut_maks = 1.1 }
 local wzorWczytany = false
 local function wzorBroni()
 	if not wzorWczytany then

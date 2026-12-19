@@ -77,6 +77,9 @@ local Interfejs = require(moduly:WaitForChild("InterfejsWalki2"))
 local Dziennik = require(moduly:WaitForChild("Dziennik"))
 local Dane = require(moduly:WaitForChild("Walka"):WaitForChild("Dane"))
 local PlanWalki = require(moduly:WaitForChild("PlanWalki"))
+-- Karol 18.12 (zadanie: statystyki ×10): liczby nad głowami przez Liczby.skrot (C.skrot, D-252) — po ×10 ciosy
+-- na wyższych poziomach przekraczają 10 000
+local C = require(moduly:WaitForChild("CandyWalki"))
 local NAZWA_PROTOTYPU = moduly.Parent.Name -- TestWalki2: zdalne pomijania są w kontenerze tego modułu
 
 -- zdalna funkcja pomijania prototypu (D-078): "czy" (walki z lasu) i "pomin"; nil, gdy kontener jej nie ma
@@ -1586,7 +1589,7 @@ function Sesja:powierzchnia(strona: string, od: Vector3, do_: Vector3): Vector3?
 end
 
 function Sesja:liczba(z, strona: string): (string, string, Color3?)
-	local tekst = "−" .. tostring(z.obrazenia)
+	local tekst = "−" .. C.skrot(z.obrazenia)
 	if z.rodzaj == "magiczne" then
 		return tekst, "magiczne", nil
 	end
@@ -1659,7 +1662,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 	elseif z.krytyk then
 		self.ui:napis(glowa, "CRIT!", "krytyk", nil, -6, nil, cel)
 		if liczbaWidoczna then
-			self.ui:napis(glowa, "−" .. tostring(z.obrazenia), "krytykLiczba", nil, 4, kolorLiczby, cel)
+			self.ui:napis(glowa, "−" .. C.skrot(z.obrazenia), "krytykLiczba", nil, 4, kolorLiczby, cel)
 		end
 		self.fx:wybuch("krytyk", piers, s)
 		-- agent Karola, 3.12 (swiat/efekty_broni): krytyk bronią z efektami — licznik EfektKrytyk na uchwycie
@@ -1705,7 +1708,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		self:wstrzas(math.max(0.22, ev.choreo and ev.choreo.wstrzas or 0.24))
 	end
 	if z.pochloniete > 0 then
-		self.ui:napis(glowa, "SHIELD −" .. tostring(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), cel)
+		self.ui:napis(glowa, "SHIELD −" .. C.skrot(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), cel)
 		self.fx:wybuch("tarcza", piers, s)
 	end
 	-- dodatki umiejętności
@@ -1987,14 +1990,14 @@ Obsluga.tykniecie = function(self, ev)
 		end
 		if z.obrazenia > 0 then
 			-- trucizna w stosach: „−24 ×3” (tyknięcie ze wszystkimi stosami, liczba stosów z dziennika)
-			local tekst = "−" .. tostring(z.obrazenia)
+			local tekst = "−" .. C.skrot(z.obrazenia)
 			if ch.znaczek == "stosy" and z.stosy > 1 then
 				tekst = tekst .. " ×" .. tostring(z.stosy)
 			end
 			self.ui:napis(glowa, tekst, "tyk", nil, los:NextNumber(-6, 6), Color3.fromHex(ch.kolor), z.kto)
 		end
 		if z.pochloniete > 0 then
-			self.ui:napis(glowa, "SHIELD −" .. tostring(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), z.kto)
+			self.ui:napis(glowa, "SHIELD −" .. C.skrot(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), z.kto)
 		end
 		local o = self.ozdoby[z.kto .. ":" .. z.efekt]
 		if o then
@@ -2122,7 +2125,7 @@ Obsluga.wskrzeszenie = function(self, ev)
 			return
 		end
 		self.ui:napis(self:glowa(z.kto), "REVIVE!", "wskrzeszenie", nil, -4, nil, z.kto)
-		self.ui:napis(self:glowa(z.kto), "+" .. tostring(z.wartosc), "zadane", nil, 4, Color3.fromHex(w.kolor), z.kto)
+		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "zadane", nil, 4, Color3.fromHex(w.kolor), z.kto)
 		self:wstrzas(0.3)
 	end)
 end

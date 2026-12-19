@@ -24,8 +24,11 @@
 	Wzory (liczby w Dane.stale i Dane.klasy, do strojenia; m = suma modyfikatorów):
 		statystyka efektywna = zaokrąglij(punkty × (1 + pasywka) × (1 + premia peta)); premia peta > 0 przy punktach > 0
 		                       daje co najmniej +1 ponad zaokrąglij(punkty × (1 + pasywka)) (playtest #28, jak D-267)
-		polowa      = polowa_baza + polowa_na_poziom × poziom      -- ile punktów daje połowę drogi do limitu
-		życie       = mnożnik życia klasy × (zycie_baza + zycie_na_poziom × poziom + zycie_za_kondycje × Kondycja) × (1 + m.zycie)
+		S           = skala_statystyk (Karol 18.12, zadanie: statystyki ×10 — D-280): punkty statystyk, broń i Pancerz
+		              gracza i potworów są ×S; stałe niżej zostają w dawnych jednostkach, a wzory mnożą je przez S, więc
+		              procenty (unik, krytyk, moc) i długość walki się nie zmieniają, a życie i obrażenia są ×S
+		polowa      = (polowa_baza + polowa_na_poziom × poziom) × S   -- ile punktów daje połowę drogi do limitu
+		życie       = mnożnik życia klasy × ((zycie_baza + zycie_na_poziom × poziom) × S + zycie_za_kondycje × Kondycja) × (1 + m.zycie)
 		cios        = mnożnik ciosu klasy × (obrażenia broni + sila_za_punkt × Siła) × (1 + m.cios)
 		Pancerz     = mnożnik Pancerza klasy × (pancerz_za_punkt × Pancerz + Pancerz z przedmiotów) × (1 + m.pancerz)
 		odporność   = mnożnik odporności klasy × odpornosc_za_inteligencje × Inteligencja × (1 + m.odpornosc)
@@ -54,6 +57,13 @@ Statystyki.ATRYBUTY_GRACZA = {
 }
 
 local STALE = Dane.stale
+-- Karol 18.12 (zadanie: statystyki ×10): jedna stała skali z tools/walka/dane_walki.json (stale.skala_statystyk); brak
+-- pola = stare Dane obok nowego silnika — błąd od razu, zamiast walki z bohaterem ×10 przeciw potworowi ×1
+local SKALA = STALE.skala_statystyk
+if type(SKALA) ~= "number" or SKALA < 1 then
+	error("Walka: brak stale.skala_statystyk w Dane (przebuduj dane silnika)", 0)
+end
+Statystyki.SKALA = SKALA
 
 -- słownik id → opis modyfikatora, zbudowany z LISTY (lista niesie kolejność dodawania, słownik służy do szukania)
 local MODYFIKATORY_PO_ID = {}
@@ -359,10 +369,11 @@ function Statystyki.bojowe(
 	for _, u in pasywne do
 		wsk = math.max(wsk, Dane.pasywne[u].wskrzeszenie)
 	end
-	local polowa = STALE.polowa_baza + STALE.polowa_na_poziom * poziom
+	-- Karol 18.12 (zadanie: statystyki ×10): stałe życia i połowy × SKALA (punkty statystyk są już ×SKALA)
+	local polowa = (STALE.polowa_baza + STALE.polowa_na_poziom * poziom) * SKALA
 	local zycie = Los.zaokraglij(
 		klasa.mnoznik_zycia
-			* (STALE.zycie_baza + STALE.zycie_na_poziom * poziom + STALE.zycie_za_kondycje * e.kondycja)
+			* ((STALE.zycie_baza + STALE.zycie_na_poziom * poziom) * SKALA + STALE.zycie_za_kondycje * e.kondycja)
 			* (1 + m.zycie)
 	)
 	local pZr = Los.premia(e.zrecznosc, polowa)
@@ -414,8 +425,9 @@ function Statystyki.wartosciPostaci(p: any)
 		-- playtest #28 (15.12.2026), ta sama reguła co D-267 dla drzewka: dodatnia premia peta (pole pet = procent
 		-- ze stanu gracza: pet, komplety kuźni) daje co najmniej +1 punkt, gdy statystyka > 0 — bez tego +3% przy
 		-- 8 STR ginęło w zaokrągleniu (8 × 1,03 = 8,24 → 8)
+		-- Karol 18.12 (zadanie: statystyki ×10): „+1 punkt” to dawny punkt, czyli +SKALA (balans bez zmian)
 		if (pet[nazwa] or 0) > 0 and st[nazwa] > 0 then
-			v = math.max(v, Los.zaokraglij(zPasywka) + 1)
+			v = math.max(v, Los.zaokraglij(zPasywka) + SKALA)
 		end
 		e[nazwa] = v
 	end

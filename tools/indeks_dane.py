@@ -31,6 +31,15 @@ def lua_tab(d):
     return "{ " + ", ".join(f"{k} = {v}" for k, v in d.items()) + " }"
 
 
+# Karol 18.12 (zadanie: statystyki ×10, D-280): katalogi są w DAWNYCH punktach — Index pokazuje to samo co gra, więc
+# baza i krok × skala statystyk silnika (tools/walka/dane_walki.json, stale.skala_statystyk); tarcza (ułamek) bez zmian
+SKALA = json.loads((ROOT / "tools/walka/dane_walki.json").read_text(encoding="utf-8"))["stale"]["skala_statystyk"]
+
+
+def lua_staty(d):
+    return lua_tab({k: (v if k == "tarcza" else v * SKALA) for k, v in d.items()})
+
+
 def obraz(nazwa):
     m = json.loads((ROOT / "assets/manifest.json").read_text(encoding="utf-8"))["assets"]
     i = m.get(nazwa, {}).get("roblox_image")
@@ -80,7 +89,7 @@ def main():
             # D-285 (Karol 16.12.2026, pytanie 228 a): od 14.12 start bez przedmiotów — przedmiotów stopnia startowego
             # nie ma skąd wziąć, więc Index pokazuje je tylko temu, kto już je ma (znacznik jak broń D-240)
             + ("tylkoStart = true, " if x["stopien"] == "start" else "")
-            + f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+            + f"baza = {lua_staty(x.get('baza') or {})}, krok = {lua_staty(x.get('krok') or {})} }},")
     # 29.11.2026 (Paweł, D-182): przedmioty puli Lv 1–10 — bronie Maga i Zwiadowcy (bronie_klas_sklep.json) i zbroje
     # zestawów Lasu (zestawy_sklep.json) — żeby podpowiedź w sklepie i ekwipunku znała ich statystyki. Zbroje mają
     # w grze nazwy angielskie z src/shared/StrojeKota.luau (tabela OPISY). Ikon tu nie ma: są 2D w Shared.Items.
@@ -124,7 +133,7 @@ def main():
             + (f"zestaw = {lua_str(zestaw)}, " if zestaw else "")
             + (f"ikona = {lua_str(x['ikona_roblox'])}, " if x.get("ikona_roblox") else "")
             + ("tylkoStart = true, " if x.get("tylko_start") else "")   # D-240: broń tylko z zestawu podstawowego
-            + f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+            + f"baza = {lua_staty(x.get('baza') or {})}, krok = {lua_staty(x.get('krok') or {})} }},")
     # 4.12.2026 (Paweł: „każda kraina po kolei dodawaj też do indeksu”): zbroje gładkie — zwykłe i epickie krain,
     # legendy i Unique (katalogi swiat/postacie/zbroje_gladkie_sklep.py). Znacznik gladka = true: okno Index rysuje
     # je zestawami z Shared.ZbrojeGladkieIndeks, a w starej liście według stopni je pomija; tu są dla podpowiedzi.
@@ -142,7 +151,7 @@ def main():
             f"klasy = {{ {', '.join(lua_str(KLASA_GRY.get(k, k)) for k in klasy)} }}, slot = {lua_str(x['slot'])}, "
             f"stopien = {lua_str(x.get('stopien') or '')}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = {'true' if x.get('sprzedawany') else 'false'}, pula = true, gladka = true, "
-            f"baza = {lua_tab(x.get('baza') or {})}, krok = {lua_tab(x.get('krok') or {})} }},")
+            f"baza = {lua_staty(x.get('baza') or {})}, krok = {lua_staty(x.get('krok') or {})} }},")
     linie += ["\t},", "}", ""]
     LUAU.write_text("\n".join(linie), encoding="utf-8")
     print("ok", LUAU.relative_to(ROOT), len(it) - len(zastapione), "przedmiotów katalogu +", len(pula), "z puli +", len(gladkie), "zbroi gładkich")

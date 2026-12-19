@@ -969,6 +969,7 @@ return {
 		rozrzut_min = 0.9,
 		rozrzut_zakres = 0.2,
 		sila_za_punkt = 0.75,
+		skala_statystyk = 10,
 		statystyka_maks = 1000000,
 		szansa_pierwszego_ruchu = 0.5,
 		udzial_doswiadczenia_przy_przegranej = 0.2,

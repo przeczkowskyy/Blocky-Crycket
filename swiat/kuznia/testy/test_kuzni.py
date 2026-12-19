@@ -492,10 +492,11 @@ class TestRegul(unittest.TestCase):
         K = G["kolejnosc"]
         self.assertEqual(G["start"], "obecna")
         pid = "dzungla_kij_do_selfie"
+        LUCK = D["dodatkowa"]["wartosc"]["dzungla"]  # Karol 18.12 (statystyki ×10): dawniej 6, teraz 6 × skala
         dane = LK.nowe(D)
         dane["egzemplarze"] = [
             {"uid": "K1", "id": pid, "rzadkosc": "epic", "kraina": "dzungla", "kiedy": 1,
-             "statystyki": {"bron": LK.wartosc_oceny(D, pid, "epic", "dzungla", "bron", "C", False), "Luck": 6},
+             "statystyki": {"bron": LK.wartosc_oceny(D, pid, "epic", "dzungla", "bron", "C", False), "Luck": LUCK},
              "oceny": {"bron": "C", "Luck": "F"}, "dod": "Luck"}]
         dane["zalozone"] = {"Weapon": "K1"}
         dane = LK.czyste(D, dane)
@@ -520,7 +521,7 @@ class TestRegul(unittest.TestCase):
                          [("C", "B", True), ("B", "A", True)])
         e = w["egzemplarze"][0]
         self.assertEqual((e["oceny"]["bron"], e["statystyki"]["bron"], e["ulepszen"]), ("A", pl["potem"], 1))
-        self.assertEqual((e["oceny"]["Luck"], e["statystyki"]["Luck"]), ("F", 6))    # inne statystyki bez zmian
+        self.assertEqual((e["oceny"]["Luck"], e["statystyki"]["Luck"]), ("F", LUCK))    # inne statystyki bez zmian
         self.assertEqual(w["zalozone"], {"Weapon": "K1"})
         self.assertEqual(dane["egzemplarze"][0]["oceny"]["bron"], "C")                # wejście nietknięte
         # pudło na każdej rolce: nic się nie zmienia, przebieg kończy się na pudle
@@ -535,7 +536,7 @@ class TestRegul(unittest.TestCase):
         ok, pl2 = LK.plan_ulepszenia(D, w, "K1", "Luck", "SSS")
         self.assertTrue(ok)
         self.assertEqual(len(pl2["kroki"]), len(K) - 1)
-        self.assertEqual(pl2["potem"], math.floor(6 * 1 * G["mnoznik"]["SSS"] + 0.5))
+        self.assertEqual(pl2["potem"], math.floor(LUCK * 1 * G["mnoznik"]["SSS"] + 0.5))
         # najwyższa ocena: dalej się nie da
         w3, _s, _p = LK.ulepsz(D, dane, pl2, [0.0] * 7)
         self.assertEqual(LK.plan_ulepszenia(D, w3, "K1", "Luck", "SSS"), (False, "ocena_maks"))
@@ -543,6 +544,29 @@ class TestRegul(unittest.TestCase):
         los = random.Random(77)
         traf = sum(1 for _ in range(20000) if LK.ulepsz(D, dane, pl, [los.random() for _ in range(2)])[1])
         self.assertAlmostEqual(traf / 20000, pl["szansa"], delta=0.012)
+
+    def test_4j_zapis_sprzed_skali_mnozony_raz(self):
+        """Karol 18.12 (zadanie: statystyki ×10): egzemplarze zapisane przed skalą (pakiet bez skalaStatystyk) mają
+        statystyki i bazy × skala po wczytaniu; zapis w bieżącej skali nie mnoży się drugi raz; tarcza bez zmian."""
+        X = D["skalaStatystyk"]
+        self.assertEqual(X, 10)
+        self.assertEqual(LK.nowe(D)["skalaStatystyk"], X)
+        stary = {"egzemplarze": [
+            {"uid": "K1", "id": "dzungla_kij_do_selfie", "rzadkosc": "epic", "kraina": "dzungla", "kiedy": 1,
+             "statystyki": {"bron": 17, "Luck": 6, "tarcza": 0.05}, "bazy": {"bron": 9, "Luck": 6, "tarcza": 0.05},
+             "oceny": {"bron": "C", "Luck": "F"}, "dod": "Luck"}],
+            "zalozone": {"Weapon": "K1"}}
+        raz = LK.czyste(D, stary)
+        e = raz["egzemplarze"][0]
+        self.assertEqual(raz["skalaStatystyk"], X)
+        self.assertEqual(e["statystyki"], {"bron": 17 * X, "Luck": 6 * X, "tarcza": 0.05})
+        self.assertEqual(e["bazy"], {"bron": 9 * X, "Luck": 6 * X, "tarcza": 0.05})
+        self.assertEqual(e["oceny"], {"bron": "C", "Luck": "F"})
+        self.assertEqual(raz["zalozone"], {"Weapon": "K1"})
+        self.assertEqual(LK.czyste(D, raz), raz, "drugie wczytanie nic nie mnoży")
+        self.assertEqual(LK.czyste(D, dict(stary, skalaStatystyk=X))["egzemplarze"][0]["statystyki"]["bron"], 17)
+        for zle in ("10", -1, 0, float("nan")):
+            self.assertEqual(LK.mnoznik_skali(D, {"skalaStatystyk": zle}), X)  # złe pole = zapis sprzed skali
 
     def test_4f_enchanter(self):
         E = D["enchanter"]

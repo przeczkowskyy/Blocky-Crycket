@@ -120,15 +120,27 @@ def _sprawdz_liczby(pid, u, klasa, slot, staty, tarcze):
         raise BladDanych("przedmiot %s: waga 0,5..3" % pid)
 
 
+# Karol 18.12 (zadanie: statystyki ×10, D-280): katalogi przedmiotów (swiat/postacie/*_sklep.json) zostają w DAWNYCH
+# punktach; dane gry mnożą je tu przez skalę statystyk silnika (wzorcowe.SKALA = stale.skala_statystyk) — broń,
+# pancerz i statystyki; tarcza (ułamek bloku) bez zmian. Kuźnia bierze pulę z tej funkcji (swiat/kuznia/dane.py).
+SKALA = wzorcowe.SKALA
+
+
+def skaluj_staty(t):
+    """{statystyka: liczba z katalogu} → to samo × SKALA (bez tarczy — ułamek bloku)."""
+    return {k: (v if k == "tarcza" else v * SKALA) for k, v in t.items()}
+
+
 def _wpis(G, staty, pid, nazwa, slot, klasa, u, sklep):
-    """Wpis przedmiotu w danych: liczby kowala (u: podstawowy, waga, baza, krok) + pola sklepu z katalogu."""
+    """Wpis przedmiotu w danych: liczby kowala (u: podstawowy, waga, baza, krok) + pola sklepu z katalogu.
+    Karol 18.12 (statystyki ×10): baza i krok × SKALA (skaluj_staty)."""
     waga = u["waga"]
     zl = [int(G["zaokraglenie_zlota"] * math.floor(x * waga / G["zaokraglenie_zlota"] + 0.5)) for x in G["zloto"]]
     mat = [int(math.floor(x * waga + 0.5)) for x in G["materialy"]]
     return {"id": pid, "nazwa": nazwa, "slot": slot, "klasa": klasa,
             "podstawowy": bool(u["podstawowy"]), "waga": waga,
-            "baza": {k: u["baza"][k] for k in staty if k in u["baza"]},
-            "krok": {k: u["krok"][k] for k in staty if k in u["krok"]},
+            "baza": skaluj_staty({k: u["baza"][k] for k in staty if k in u["baza"]}),
+            "krok": skaluj_staty({k: u["krok"][k] for k in staty if k in u["krok"]}),
             "koszt": {"zloto": zl, "materialy": mat},
             "cena": sklep["cena"], "poziom": sklep["poziom"], "stopien": sklep["stopien"],
             "nrStopnia": sklep["nr_stopnia"], "rzadkosc": rzadkosc_okna(pid, sklep.get("rzadkosc")),

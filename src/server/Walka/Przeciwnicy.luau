@@ -4,7 +4,8 @@
 
 	Potwór jest opisany jak postać: ma KLASĘ (klasę gracza — zwiadowca, mag, wojownik — albo klasę tylko dla potworów
 	z Dane.klasy_potworow, np. strażnik biomu), punkty sześciu statystyk, broń i Pancerz z przedmiotów (pary
-	[baza, na_poziom]: wartość na poziomie L = baza + na_poziom × (L − 1)), szansę bloku tarczy, modyfikatory
+	[baza, na_poziom]: wartość na poziomie L = baza + na_poziom × (L − 1); Karol 18.12, zadanie: statystyki ×10 —
+	pary są w dawnych jednostkach, a wartość × Statystyki.SKALA, jak punkty gracza), szansę bloku tarczy, modyfikatory
 	(np. więcej życia, słabsze ciosy) i umiejętności w slotach. Przechodzi przez TEN SAM wzór (Statystyki.bojowe),
 	ataki, obronę i manę co postać gracza.
 	Ranga ("zwykly", "rzadki", "straznik") to WYŁĄCZNIE informacja dla interfejsu i łupu: nie zmienia zasad walki.
@@ -20,6 +21,7 @@ local Statystyki = require(script.Parent.Statystyki)
 local Przeciwnicy = {}
 
 local STALE = Dane.stale
+local SKALA = Statystyki.SKALA -- Karol 18.12 (zadanie: statystyki ×10): ta sama stała co u gracza (Dane.stale)
 
 -- słownik id → opis, zbudowany z listy (lista niesie kolejność dla interfejsu, słownik służy tylko do szukania)
 local PO_ID = {}
@@ -47,7 +49,7 @@ function Przeciwnicy.wartosciPotwora(identyfikator: string, poziom: number, mnoz
 	local d = PO_ID[identyfikator]
 	local e = {}
 	for _, nazwa in Dane.statystyki do
-		local v = skala(d.statystyki[nazwa], poziom)
+		local v = skala(d.statystyki[nazwa], poziom) * SKALA
 		if mnozniki ~= nil then
 			v = v * mnozniki[nazwa]
 		end
@@ -57,9 +59,9 @@ function Przeciwnicy.wartosciPotwora(identyfikator: string, poziom: number, mnoz
 		klasaPotwora(d),
 		poziom,
 		e,
-		skala(d.bron, poziom),
+		skala(d.bron, poziom) * SKALA,
 		"",
-		skala(d.pancerz_przedmiotow, poziom),
+		skala(d.pancerz_przedmiotow, poziom) * SKALA,
 		d.tarcza,
 		{ d.modyfikatory },
 		d.umiejetnosci

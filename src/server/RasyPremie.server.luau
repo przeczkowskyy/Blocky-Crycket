@@ -14,6 +14,9 @@ local RaceData = require(RS:WaitForChild("Shared"):WaitForChild("RaceData"))
 local ZRODLO = "rasa"
 local STATS = { "Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor" }
 local LUP_MAKS = 0.5 -- granica jednego źródła w stanie gracza (D.modyfikatory.lup_maks_zrodla)
+-- Karol 18.12 (zadanie: statystyki ×10): skala statystyk silnika (Walka/Dane, stale.skala_statystyk) — „co najmniej ±1”
+-- to dawny punkt, więc ±SKALA (balans bez zmian)
+local SKALA = ((require(script.Parent:WaitForChild("Walka"):WaitForChild("Dane")) :: any).stale.skala_statystyk or 1) :: number
 
 local function sygnal(nazwa: string): BindableFunction?
 	local k = workspace:FindFirstChild("StanGracza")
@@ -55,7 +58,7 @@ local function zastosuj(player: Player)
 		if p and p ~= 0 then
 			local baza = player:GetAttribute(s)
 			local z = if typeof(baza) == "number" then math.floor(math.abs(baza) * math.abs(p) / 100 + 0.5) else 0
-			punkty = math.max(1, z) * (if p > 0 then 1 else -1)
+			punkty = math.max(SKALA, z) * (if p > 0 then 1 else -1) -- Karol 18.12 (statystyki ×10)
 			stat[s] = punkty
 		end
 		player:SetAttribute("RP_" .. s, punkty)

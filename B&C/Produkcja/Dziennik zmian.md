@@ -6,6 +6,39 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 01:15 · Claude Code u Karola (sesja nocna: statystyki ×10, D-280)
+- Zadanie Karola z listy optymalizacji: „przeskalowanie wszystkich statystyk razy 10… damage się w ogóle zmieniał z 2 na 2 na 2”. Zmieniona jest tylko skala liczb. Ekonomia (6 h, ceny) i balans walk bez zmian.
+- **Jedna stała:** `stale.skala_statystyk = 10` w `tools/walka/dane_walki.json`, w obu silnikach (`silnik.py`, `Statystyki.luau` / `Przeciwnicy.luau`). Stałe życia i połowy oraz punkty potworów silnik mnoży przez skalę. Bohater ma liczby ×10 u źródła:
+  - pula poziomu 300 + 50 na poziom;
+  - wzór broni 80 + 10 na poziom;
+  - katalog kowala, gładkie przedmioty i statystyka dodatkowa kuźni, biżuteria krain, indeks przedmiotów, punkty drzewka.
+  - Procenty, Rybki, XP, Złoto, ceny i tarcza bez zmian.
+- **Przykłady przed → po:**
+  - statystyka dodatkowa Lasu na ocenach F → D → C → B: 2 → 2 → 2 → 3, teraz 20 → 22 → 24 → 26;
+  - Common miecz Lasu: 10 → 11 → 12, teraz 100 → 110 → 120;
+  - skorpion Pustyni na 35. poziomie: życie 1617 → 16 158, cios 278–340 → 2784–3403, STR 126 → 1261;
+  - mag na 23. poziomie w Common z kuźni: STR 34 → 336, CON 151 → 1463, INT 76 → 749, broń 135 → 1336.
+- **Walki bez zmian:** 450 par bohater–potwór (Las–Pustynia, 3 klasy, 150 ziaren). Średnio wygrane 84,9% → 84,5%, tury 18,8 → 18,9, życie i ciosy ×9,9–10. Zgodność Luau z Pythonem 660/660 identycznych dzienników.
+- **Zapisy graczy bez migracji w magazynie:**
+  - stan gracza trzyma dawne punkty (`wytrenowane`, `punkty.rozdane`) i mnoży je przy składaniu statystyk;
+  - kuźnia ma pole pakietu `skalaStatystyk`: egzemplarze sprzed skali wczytują się raz ×10 (test i przypadek lustra „czyste” w Play: zgodność 450/450);
+  - biżuteria i kowal zapisują tylko id, oceny i plusy.
+- **Przyjęte nocą, do zmiany:**
+  - „co najmniej +1 punkt” (pet, drzewko, rasy, plus biżuterii) to teraz +10;
+  - dwa testy silnika na granicy szumu dostały wyjątki: mag pod truciznę na 5. poziomie 43,8% (próg 45%, przed skalą 45,1%) i troll na 5. poziomie (rozstęp 7,1 pp przy progu 7 tylko na ziarnach testu).
+- Liczby nad głowami w walce i zapas wzoru broni na karcie przedmiotu idą teraz przez skrót D-252 (`OdtwarzaczWalki2`, `PodpowiedzPrzedmiotu`).
+- **Do zrobienia osobno:** ranking w bazarze pokazuje „Power” (sumę statystyk) bez skrótu, a późną grą wyjdzie ponad 10 000.
+- **Testy:** silnik 80/80, progresja 12/15 (3 błędy odczytu drzewka były już przed zmianą); stan gracza 63 i 32, kowal 39, kuźnia 24, biżuteria 33, walka na ekranie 23 i 27, krainy, potwory i poradnik — wszystkie zaliczone. Pety, stroje i strażnik Bagna mają te same niezaliczenia co przed zmianą.
+- **Próby Play** (znacznik próby, zapisy graczy nietknięte, dźwięk wyciszony):
+  - kuźnia K01–K09, Pustynia 15/15, enchanter 13/13;
+  - biżuteria 12/12;
+  - Las: wszystkie OK (dwa „?” oceniane przez człowieka);
+  - Pustynia: wszystkie OK, konsola bez błędów;
+  - stroje: 5 × OK, 6 × „?” (przymierzalni nie ma w miejscu), konsola bez błędów;
+  - stan gracza: OK poza S04 („łup dopiero po walce”, u Wojownika łup widać już w trakcie pierwszej walki). Ten sam wynik w próbach 16, 17 i 18.12 przed zmianą skali, więc to nie skutek ×10. Statystyki startu Wojownika i +50 punktów na poziom zgodne.
+- Wdrożone w Studio: skrypty `src/` z kontrolą „Studio = HEAD” i dziewięć pakietów `--skrypty`. Gry nie publikowaliśmy.
+- Pliki: `tools/walka/` (dane, silnik, wzorcowe, wzorce, testy, progresja), `src/server/Walka/`, `src/server/SkillTree.server.luau` i `RasyPremie.server.luau` (Pawła, oznaczone „Karol 18.12 (zadanie: statystyki ×10)”), `src/shared/IndeksPrzedmioty.luau`, `tools/indeks_dane.py`, `src/client/PodpowiedzPrzedmiotu.luau`, `swiat/{stan_gracza,kowal_proba,kuznia,bizuteria,test_walki2}`, dane walk krain. Notatki: [[Walka v2 — silnik, klasy i umiejętności]], [[Rejestr decyzji]] (D-280), [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-19 00:50 · Claude Code u Karola (sesja nocna: auto-akcepty pytań 251 i 252)
 - Pytania 251 i 252 bez odpowiedzi od wieczora 18.12 — przyjęte zalecane warianty (a) zgodnie z D-301 (Karol sprawy nie rozpatrywał, każdy do cofnięcia rano): **D-303** auto-walka z AUTO PASS od pierwszej walki z każdym gatunkiem (bez 5 własnych wygranych; Strażnicy dalej ręcznie), **D-304** stare okno kowala BLACKSMITH usunięte z gry.
 - Auto-walka: `src/server/AutoWalka.server.luau` (`WYGRANYCH_DO_AUTO = 0`, nowy atrybut gracza `AutoWymagane`), `src/client/AutoWalkaClient.client.luau` (bez dymka „Beat this monster 5 times yourself first” przy progu 0); licznik wygranych w profilu zostaje. Próba `tools/proba_auto_walki.py`: A05 sprawdza `AutoWymagane = 0`, A06 start i stop serii na prośbę gracza, A07 bez warunku „po 4 wygranych jeszcze nie”.

@@ -773,17 +773,17 @@ class TestSerweraOffline(unittest.TestCase):
                          bool(ROZNE_OD_WZORCA) and TRYB == "classdata", "„balans!” tylko w trybie classdata")
         # XPMax z krzywej (nie 100 Pawła); bez klasy — rozkład klasy domyślnej (z ClassData) zamiast wartości testowych
         self.assertEqual(self.atr("XPMax"), LS.xp_do_nastepnego(D, 1))
-        self.assertEqual(self.staty(), LS.rozdziel(D, ROZKLADY_GRY["wojownik"], 30))
+        self.assertEqual(self.staty(), LS.rozdziel(D, ROZKLADY_GRY["wojownik"], D["pula"]["baza"]))
         self.assertEqual(self.atr("Gems"), 1000)
 
     def test_8b_klasa_lup_awans_i_plus_pawla(self):
         self.uruchom()
         self.g.ustaw("Class", "Mage")
-        self.assertEqual(self.staty(), LS.rozdziel(D, ROZKLADY_GRY["mag"], 30))
+        self.assertEqual(self.staty(), LS.rozdziel(D, ROZKLADY_GRY["mag"], D["pula"]["baza"]))
         self.assertEqual(self.atr("PunktyDoRozdania"), 0)
         # „+” w oknie ekwipunku (StatPoints Pawła) bez punktów — cofnięty, komunikat (D-097)
         self.g.ustaw("Luck", self.atr("Luck") + 1)
-        self.assertEqual(self.staty(), LS.rozdziel(D, ROZKLADY_GRY["mag"], 30))
+        self.assertEqual(self.staty(), LS.rozdziel(D, ROZKLADY_GRY["mag"], D["pula"]["baza"]))
         self.assertIn(["brak_punktow"], [x[1] for x in self.sw.do_klienta])
         opis = self.wywolaj("Bohater", self.g.t)
         self.assertEqual(norm(opis), norm(LS.opis_bohatera(D, "mag", 1, self.staty())))
@@ -1359,7 +1359,7 @@ class TestSerweraOffline(unittest.TestCase):
         los = random.Random(41)
         poziom_slime = 2 if TRYB == "wzorcowe" else 1   # gołe łapy: slime 3. poziomu 89–95% (swiat/poradnik/README.md)
         for k in D["klasy"]:
-            st = LS.rozdziel(D, ROZKLADY_GRY[k], 30)
+            st = LS.rozdziel(D, ROZKLADY_GRY[k], D["pula"]["baza"])
             o = LS.opis_bohatera(D, k, 1, st)
             # 15.12.2026: pusty zestaw startowy (Karol 14.12) — nowy gracz walczy gołymi łapami
             startowa = [bronie[i] for i in podstawowe[k] if i in bronie]
@@ -1378,9 +1378,9 @@ class TestSerweraOffline(unittest.TestCase):
             self.assertEqual(any(OSTRZEZENIE_ROZKLADOW in o for o in self.sw.ostrzezenia),
                              bool(ROZNE_OD_WZORCA) and tryb == "classdata", tryb)
             self.g.ustaw("Class", "Mage")
-            self.assertEqual(self.staty(), LS.rozdziel(D, R["mag"], 30), tryb)
+            self.assertEqual(self.staty(), LS.rozdziel(D, R["mag"], D["pula"]["baza"]), tryb)
             opis = self.wywolaj("Bohater", self.g.t)
-            self.assertEqual(norm(opis), norm(LS.opis_bohatera(D, "mag", 1, LS.rozdziel(D, R["mag"], 30))), tryb)
+            self.assertEqual(norm(opis), norm(LS.opis_bohatera(D, "mag", 1, LS.rozdziel(D, R["mag"], D["pula"]["baza"]))), tryb)
         # przełączenie w czasie gry: classdata → wzorcowe, z rozdanym punktem (30.11.2026: bez treningu)
         self.uruchom(rozklady="classdata")
         self.g.ustaw("Class", "Mage")

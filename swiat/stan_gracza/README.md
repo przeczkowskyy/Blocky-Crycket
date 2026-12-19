@@ -3,6 +3,8 @@ status: propozycja
 ---
 # Stan gracza — jeden właściciel stanu gracza między systemami gry
 
+> **19.12.2026 — statystyki ×10 (D-280, Karol 18.12).** `D.skala_statystyk = 10`: pula poziomu 300 + 50 na poziom, wzór broni 80 + 10 na poziom, granice statystyk ×10. Pola profilu `wytrenowane` i `punkty.rozdane` zostają w dawnych punktach (zapis bez zmian, `wersja_profilu` 4); `SerwerStanu` mnoży je przez skalę przy składaniu atrybutów statystyk. Martwa dziś ścieżka „+” (punkty do rozdania = 0) dopisuje różnicę do `rozdane` bez dzielenia przez skalę — do poprawy, gdy punkty do rozdania wrócą.
+
 > **30.11.2026 — bez treningu (sesja główna Karola i Pawła: trening wypadł z gry).** Serwer stanu nie słucha już `Workspace/TreningProba/Sygnaly/PrzyrostStatystyki`, nie wystawia atrybutów `Wytrenowane…` (limit treningu AFK) ani licznika `LicznikTreningu`/`TreningPodlaczony`; `TreningAFK` zniknął z `wydatki.zrodla`, klucz `trening` z danych. Pole profilu `wytrenowane` i stare pakiety (`TreningAFK`, `trening`) zostają do odczytu — punkty wytrenowane przed 30.11 dalej liczą się do statystyk (zgodność zapisów). Próby w Play: S07 i krok mini-gry/sklepu trenera w `proba_zapisu.py` usunięte („nie dotyczy”).
 
 **Status: propozycja** (zlecenie Karola z 17.11.2026: „Upewnijmy się nad grywalnością już gry”). Nic tu nie jest

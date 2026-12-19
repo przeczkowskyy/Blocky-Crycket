@@ -10,6 +10,8 @@
     "pancerz"
   ],
   "stale": {
+    "_skala_statystyk": "Karol 18.12.2026 (zadanie: statystyki ×10, D-280): punkty statystyk, broń i Pancerz gracza, przedmiotów i potworów są × skala_statystyk. Pary potworów i stałe zycie_baza, zycie_na_poziom, polowa_baza, polowa_na_poziom zostają w dawnych jednostkach — silnik mnoży je przez skalę (życie i obrażenia ×10, procenty i długość walki bez zmian). Generatory (stan gracza, kowal, kuźnia, biżuteria, Index) czytają skalę stąd.",
+    "skala_statystyk": 10,
     "poziom_maks": 1000,
     "statystyka_maks": 1000000,
     "premia_maks": 10,

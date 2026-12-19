@@ -198,6 +198,16 @@ Punkty 20, 31, 32, 36, 37 i 38 listy D-292. W Studio od 16.12 wieczorem, gry nie
 - **Wyrównanie klas i buildów po zmianach:** odporność Zwiadowcy na magię 1,0 → 0,6, Furia +10,8% → +13% zwykłego ciosu. Testy silnika pilnują tego, żeby klasy, buildy i zestawy slotów były równe. Przechodzą wszystkie poza jednym, który przekracza próg o 0,03 pp: zestaw Wojownika „Cięcie + Mur tarczy + Bitewny rytm” wygrywa z wzorcową 63,03%, a próg to 63%. Na starych danych było 61%. Osłabienie Bitewnego rytmu psuło build pod manę, więc zostało cofnięte.
 - **Dżungla w Studio:** kontener Pawła `DzunglaPasGra` nie dostał nowych danych (plik `swiat/dzungla_pas_gra/silnik/DaneWalkiDzungli.luau` jest wygenerowany i w repo) — do wdrożenia przy najbliższym budowaniu Dżungli.
 
+## Statystyki ×10 (D-280, noc 18/19.12.2026)
+Karol w [[Zadania]] (lista z 14.12): „przeskalowanie wszystkich statystyk razy 10, bo… damage się w ogóle zmieniał z 2 na 2 na 2”. W Studio od nocy 18/19.12, gry nie publikowaliśmy.
+- **Jedna stała:** `stale.skala_statystyk = 10` w `tools/walka/dane_walki.json` (Python: `silnik.SKALA`, Luau: `Statystyki.SKALA`). Punkty statystyk, broń i Pancerz są ×10 u źródła: pula poziomu (300 + 50 na poziom), wzór broni z poziomu (80 + 10 na poziom), katalogi kowala, kuźni, biżuterii i indeksu, punkty drzewka. Potwory mają dane w dawnych punktach, a silnik mnoży je przez skalę.
+- **Wzory:** stałe życia i „połowy” zostają w dawnych liczbach i silnik mnoży je przez skalę. Połowa = (4 + 2 × poziom) × 10, życie = mnożnik klasy × ((66 + 40 × poziom) × 10 + 11,5 × Kondycja). Procenty (pety, drzewko %, sety, rasy %), Rybki, XP, Złoto, ceny i tarcza (ułamek bloku) bez zmian.
+- **„Co najmniej +1 punkt”** (pet #28, drzewko D-267, rasy, plus biżuterii) to teraz +10, czyli dawny punkt. Przyjęte nocą, do zmiany: można zejść do +1 nowego punktu, wtedy małe premie będą słabsze niż dziś.
+- **Walki bez zmian** (450 par bohater–potwór, 150 ziaren, Las–Pustynia): średnio wygrane 84,9% → 84,5%, tury 18,8 → 18,9; życie i ciosy ×9,9–10. Na niskich poziomach różnice do kilku punktów procentowych, bo drobne liczby nie gubią się już w zaokrągleniu.
+- **Oceny kuźni widać:** statystyka dodatkowa Lasu F → D → C → B: 2 → 2 → 2 → 3, teraz 20 → 22 → 24 → 26. Broń Common „kuchenny miecz”: 10 → 11 → 12, teraz 100 → 110 → 120.
+- **Zapisy graczy:** stan gracza zapisuje tylko dawne punkty (`wytrenowane`, `punkty.rozdane`), więc bez zmian w zapisie. Serwer mnoży je przez skalę przy składaniu statystyk. Egzemplarze kuźni mają pole pakietu `skalaStatystyk`: zapis bez tego pola wczytuje się raz ×10 i drugi raz się nie mnoży. Biżuteria i kowal zapisują tylko id, oceny i plusy.
+- **Testy z progiem na granicy** (przyjęte nocą, do zmiany): mag pod truciznę na 5. poziomie ma z wzorcową 43,8% przy progu 45% (przed skalą 45,1%, a na 5000 innych ziarnach 44,8%), więc dla tego buildu próg w teście to 43%. Rozstęp klas z trollem na 5. poziomie na ziarnach testu wynosi 7,1 pp (próg 7). Na 5000 innych ziarnach jest 4,9 pp przed skalą i po niej, więc w teście jest wyjątek 7,5.
+
 ## Wybory do decyzji
 
 Zrobione tak, jak w pierwszej opcji — każdą da się zmienić w danych albo w kilku liniach kodu.

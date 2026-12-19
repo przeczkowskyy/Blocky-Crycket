@@ -261,7 +261,8 @@ class Trening:
     def __init__(self, **zm):
         z = dict(ZALOZENIA)
         z.update(zm)
-        self.r = z["trafienia_na_min"] * z["combo_srednie"] / z["trafien_na_punkt"]  # punkty/min, swieza stat.
+        # Karol 18.12 (zadanie: statystyki x10): „+1 punkt” treningu to dawny punkt = SKALA nowych (pula(L) tez x SKALA)
+        self.r = z["trafienia_na_min"] * z["combo_srednie"] / z["trafien_na_punkt"] * wzorcowe.SKALA  # punkty/min, swieza stat.
         self.h = z["polowa_udzialu"]
         self.p = z["wykladnik"]
         self.centrum = z["centrum"]

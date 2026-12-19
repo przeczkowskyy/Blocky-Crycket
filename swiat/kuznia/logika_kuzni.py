@@ -36,11 +36,28 @@ def zaokr4(v):
 
 
 def nowe(D):
+    # Karol 18.12 (zadanie: statystyki ×10): skalaStatystyk = skala, w której są liczby egzemplarzy (D["skalaStatystyk"])
     return {"wersja": D["wersjaDanych"], "skladniki": {}, "egzemplarze": [], "zalozone": {}, "odkryte": {},
-            "wykuc": 0, "bezEpika": 0, "nastepny": 1, "bilansTokenow": {}}
+            "wykuc": 0, "bezEpika": 0, "nastepny": 1, "bilansTokenow": {}, "skalaStatystyk": D["skalaStatystyk"]}
 
 
-def _czysty_egzemplarz(D, e):
+def mnoznik_skali(D, v):
+    """Karol 18.12 (statystyki ×10): ile razy pomnożyć liczby egzemplarzy zapisu `v` — zapis bez pola skalaStatystyk
+    (sprzed skali) = skala 1; zapis w bieżącej skali = 1 (nic się nie mnoży drugi raz)."""
+    s = v.get("skalaStatystyk") if isinstance(v, dict) else None
+    if not _liczba(s) or s <= 0:
+        s = 1
+    return D["skalaStatystyk"] / s
+
+
+def _skaluj(s, v, mn):
+    """Liczba statystyki egzemplarza × mnożnik skali (tarcza — ułamek bloku — bez zmian), do całości jak w Luau."""
+    if mn == 1 or s == "tarcza":
+        return v
+    return math.floor(v * mn + 0.5)
+
+
+def _czysty_egzemplarz(D, e, mn=1):
     if not isinstance(e, dict):
         return None
     uid, pid, r, k = e.get("uid"), e.get("id"), e.get("rzadkosc"), e.get("kraina")
@@ -60,7 +77,7 @@ def _czysty_egzemplarz(D, e):
         for s in D["statystyki"]:
             v = s0.get(s)
             if _liczba(v) and abs(v) <= 100000:
-                st[s] = v
+                st[s] = _skaluj(s, v, mn)
     w = {"uid": uid, "id": pid, "rzadkosc": r, "statystyki": st, "kraina": k,
          "kiedy": e["kiedy"] if _liczba(e.get("kiedy")) else 0}
     z = e.get("zaklecie")
@@ -79,7 +96,7 @@ def _czysty_egzemplarz(D, e):
     # bazy statystyk egzemplarza (Paweł 10.12.2026: statystyki dodatkowe losowane przy wykuciu)
     b0 = e.get("bazy")
     if isinstance(b0, dict):
-        bz = {s: b0[s] for s in D["statystyki"]
+        bz = {s: _skaluj(s, b0[s], mn) for s in D["statystyki"]
               if s in st and _liczba(b0.get(s)) and b0[s] != 0 and abs(b0[s]) <= 100000}
         if bz:
             w["bazy"] = bz
@@ -107,10 +124,11 @@ def czyste(D, v):
             if _calkowita(n, 1):
                 w["skladniki"][S["id"]] = min(n, D["skladnikMaks"])
     uidy = {}
+    mn = mnoznik_skali(D, v)
     lista = v.get("egzemplarze")
     if isinstance(lista, list):
         for e in lista:
-            c = _czysty_egzemplarz(D, e)
+            c = _czysty_egzemplarz(D, e, mn)
             if c is not None and c["uid"] not in uidy and len(w["egzemplarze"]) < D["egzemplarzeMaks"]:
                 uidy[c["uid"]] = c
                 w["egzemplarze"].append(c)

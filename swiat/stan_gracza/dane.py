@@ -64,8 +64,11 @@ PAKIETY_PRZYCHODOW = ["PetyProba", "Kuznia", "Bizuteria"]   # 25.11: zagroda pet
 PUNKTY_DO_ROZDANIA = 0
 # 14.12.2026 (D-272, Karol): punkty z poziomu o połowę (10 → 5) — statystyki ma dawać sprzęt (mnożnik niżej), nie poziom;
 # postać wzorcowa (tools/walka/wzorcowe.pula, pod nią strojone potwory) dalej liczy 10 na poziom
-PUNKTY_SAMO_NA_POZIOM = 5
-PULA_NA_POZIOM_GRACZA = 5
+# Karol 18.12 (zadanie: statystyki ×10, D-280): punkty ×SKALA (wzorcowe.SKALA = stale.skala_statystyk silnika) — 5 dawnych
+# punktów na poziom = 50; pula startowa (wzorcowe.PUNKTY_START) i wzór broni / pancerza z poziomu też są ×SKALA
+SKALA = wzorcowe.SKALA
+PUNKTY_SAMO_NA_POZIOM = 5 * SKALA
+PULA_NA_POZIOM_GRACZA = 5 * SKALA
 # D-272: wpisy źródeł sprzętu (kowal: przedmioty katalogu, kuźnia: wykute egzemplarze) mnożone przy złożeniu bohatera —
 # broń, pancerz i statystyki ×MNOZNIK_SPRZETU (blok tarczy, mnożnik i rozrzut ciosu, procenty, łup — bez zmian)
 MNOZNIK_SPRZETU = 2.5
@@ -206,6 +209,9 @@ def podstawa():
         # 27.11.2026: pole idRasy (atrybut Race) bez zmiany wersji — pole nieobowiązkowe: profil bez niego = gracz bez rasy
         # (ekran wyboru jak dotąd), a starszy kod przy zapisie je pomija (nie odrzuca profilu)
         "wersja_profilu": 4,
+        # Karol 18.12 (zadanie: statystyki ×10): skala statystyk silnika; pola profilu `wytrenowane` i `punkty.rozdane`
+        # zostają w DAWNYCH punktach (zapis bez zmian) — serwer mnoży je przez skalę przy składaniu atrybutów
+        "skala_statystyk": SKALA,
         "krzywa": {"a": tempo.DOMYSLNE_A, "b": tempo.DOMYSLNE_B},
         "pula": {"baza": wzorcowe.PUNKTY_START, "na_poziom": PULA_NA_POZIOM_GRACZA},
         "sloty": progi_slotow(),
@@ -229,7 +235,7 @@ def podstawa():
         "pola_lupu": ["zloto", "doswiadczenie", "tokeny_krainy", "gemy", "shard_ewolucji"],
         "limity": {
             "poziom_maks": 999,             # silnik przyjmuje do 1000
-            "statystyka_maks": 9999,        # jak MAX_VALUE w src/server/StatPoints.server.luau
+            "statystyka_maks": 9999 * SKALA,  # Karol 18.12 (statystyki ×10): dawniej 9999 jak MAX_VALUE w StatPoints
             "waluta_maks": 999999999999,
             "przyrost_maks": 100,           # jeden przyrost z Training Center
             "dlugosc_nazwy": 24,            # kraina w łupie
@@ -282,8 +288,10 @@ def podstawa():
                  "formy_rybki": ["fish", "fish", "fish"]},
         # modyfikatory bohatera (18.11.2026, Sygnaly/Modyfikatory — pety D-101, Kowal D-102): granice jednego wpisu
         # źródła i złożenia; pasywki = nazwy z silnika z ich modyfikatorami (pole premie opisu postaci)
-        "modyfikatory": {"zrodel_maks": 16, "statystyka_maks": 1000, "procent_maks": 1, "procent_suma_maks": 3,
-                         "lup_maks_zrodla": 0.5, "lup_suma_maks": 1, "bron_maks": 1000, "pancerz_maks": 1000,
+        # Karol 18.12 (statystyki ×10): granice statystyk, broni i pancerza jednego wpisu ×SKALA (dawniej 1000)
+        "modyfikatory": {"zrodel_maks": 16, "statystyka_maks": 1000 * SKALA, "procent_maks": 1, "procent_suma_maks": 3,
+                         "lup_maks_zrodla": 0.5, "lup_suma_maks": 1, "bron_maks": 1000 * SKALA,
+                         "pancerz_maks": 1000 * SKALA,
                          "tarcza_maks": 0.5, "pasywek_maks": 6, "blok_maks": silnik_stala("blok_maks"),
                          # D-269 (Paweł 10.12.2026): kuźnia — ocena obrażeń broni mnoży cios, broń ma własny rozrzut
                          "mnoznik_broni_maks": 3, "rozrzut_broni_maks": 0.5,
