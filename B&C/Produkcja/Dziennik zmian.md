@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-19 12:35 · Claude Code u Karola (białe prześwity w ikonach przedmiotów)
+## 2026-12-19 12:25 · Claude Code u Karola (białe prześwity w ikonach przedmiotów)
 - Uwaga Karola z gry na telefonie: „Niektóre bronie UI nie są dobrze wycięte — mają przesmyki białego”.
 - **Przyczyna:** tło arkuszy usuwano wypełnieniem od krawędzi obrazu. Biel zamknięta w konturze zostawała nieprzezroczysta: między cięciwą a łukiem, w kabłąku szabli, w uchwycie łopaty i procy, w oczku tasaka, między butami, we wnętrzu pasów i w oczkach łańcucha.
 - **Sprawdzone:** 459 ikon 2D przedmiotów (wszystkie numery z `IkonyPrzedmiotow`, `Items`, `IndeksPrzedmioty`, `StrojeKota`). Rendery z Blendera (`assets/processed/IkonyPrzedmiotow/`) nie mają tła, więc ich to nie dotyczy.
