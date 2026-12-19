@@ -8,8 +8,9 @@
 -- Z atrap z makiety wypadły (bez działania w grze albo wbrew decyzjom): STARTER PACK, MEGA PACK (jajko za Robuxy —
 -- D-015, D-086), VIP, 2X GOLD, 2X LUCK (płatna zmiana szans — D-283), PET STORAGE. Paczek Rybek nie ma: Rybki kupują
 -- jajka, kuźnię i koło, więc Rybki za Robuxy zrobiłyby z nich płatne losowania (PolicyService) — pytanie 236.
--- Ceny: propozycja agenta (wariant środkowy z pytania 236; SKIP PASS wyżej niż AUTO PASS, wniosek z „Ile realnie daje
--- każdy produkt”) — do akceptacji Karola i Pawła. Okno pokazuje cenę z Roblox (GetProductInfoAsync, ceny regionalne);
+-- Ceny (D-305, Karol 19.12: „Tak na ceny, jeżeli spełniają kryterium optymalizacji”): AUTO PASS 249, SKIP PASS 399
+-- (z 299 — najmocniejszy przyspieszacz, godzina oszczędzonej gry ma kosztować tyle co przy AUTO PASS), Diamenty
+-- 150 / 700 / 3 000 za 49 / 199 / 799. Okno pokazuje cenę z Roblox (GetProductInfoAsync, ceny regionalne);
 -- `cena` niżej to tylko zapas, gdy Roblox nie odpowie. Cenę zmienia się w Creator Hub, nie tutaj.
 --
 -- `produkt` = numer w Roblox (uniwersum 10776202722): Game Pass (`rodzaj = "pass"`) albo Developer Product
@@ -35,7 +36,7 @@ Dane.Sekcje = {
 				-- Karol 19.12 (zadanie: opis po D-303 — auto-walka od pierwszej walki, bez 5 własnych wygranych)
 				-- (krótko: na telefonie dłuższy opis nie mieścił się w karcie nawet w 8 px)
 				opis = "Tap AUTO in a biome: your cat finds monsters and fights by itself. Guardians: by hand." },
-			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 299, atrybut = "SkipPass",
+			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 399, atrybut = "SkipPass",
 				ikona = "HexSkipFight",
 				opis = "SKIP button in biome fights: see the result at once instead of watching the fight. Forever." },
 		},

@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 10:05 · Claude Code u Karola (ceny sklepu za Robuxy — D-305)
+- Karol: „Tak na ceny, jeżeli spełniają kryterium optymalizacji.” Agent sprawdził warunek na tabeli „Ile realnie daje każdy produkt”: AUTO PASS 249 R$ i paczki Diamentów 49 / 199 / 799 R$ spełniają; SKIP PASS za 299 R$ był najtańszą godziną oszczędzonej gry (ok. 155 R$), więc cena podniesiona do **399 R$** (ok. 210 R$, jak AUTO PASS) — w Roblox przez Open Cloud (sprawdzone: 399) i w zapasowej cenie `src/shared/SklepRobuxDane.luau` (w Studio, do graczy z najbliższą publikacją; okno i tak bierze cenę z Roblox).
+- Decyzja D-305 (zdecydował: Karol 2026-12-19, zgoda warunkowa), pytanie 236 zamknięte.
+- Karol nie widział pilota kapturów Pustyni z 18.12 — plansza przed/po leżała tylko lokalnie; wysłana na czat.
+- Notatki: [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Rejestr decyzji]], [[Pytania otwarte]].
+
 ## 2026-12-19 09:45 · Claude Code u Karola (czytelność na telefonie, ikony zakupów, pytanie o próg Strażnika)
 - Karol rano (zrzut EQ z iPhone’a w pionie): „Musimy poprawić czcionki i ich wielkość na telefonie. Przechodzimy do ostatniej fazy”. Zrzut był sprzed wersji 1724 (od 18.12 wieczorem gra jest tylko poziomo, pola statystyk poszerzone), więc ucięte „CO 22, DE 27” już nie występują; zrobiona druga runda czytelności całości.
 - **HUD na telefonie:** siatka 3 × 2 okrągłych ikon (`CandyHudIcon*`, wycięte z grafik przycisków, wgrane i zatwierdzone, rejestr `assets/processed/CandyHud/ikony_telefon_rejestr.json`) z napisem pod każdą — 12 px Fredoka zamiast 6–10 px na przyciskach 71 × 20 px; „EQUIP” zamiast „EQUIPMENT” (najdłuższy napis wymuszał 8 px na wszystkich). Panel gracza ×1,3, pasek XP ×1,25, szuflada questów ×1,35. Komputer bez zmian. `src/client/HUDClient.client.luau` (plik Pawła, oznaczone „Karol 19.12”).

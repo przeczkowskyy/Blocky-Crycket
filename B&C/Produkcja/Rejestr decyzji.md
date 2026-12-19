@@ -2068,3 +2068,13 @@ Gra: bc
 - Usunięte: `src/client/OknoKowalaClient.client.luau`, `src/gui/OknoKowala.model.json` (pliki Pawła, na polecenie Karola z 17.12) oraz ich kopie w Studio; próby i pomiary przestały się do niego odwoływać.
 - **Do cofnięcia rano:** pliki wracają z historii gita (commit przed usunięciem), okno w Studio wraca wraz z nimi przez wdrożenie.
 - Rozstrzyga pytanie 251 (wariant (a)).
+
+### D-305 Ceny sklepu za Robuxy: AUTO PASS 249, SKIP PASS 399, Diamenty 150 / 700 / 3 000 za 49 / 199 / 799 R$ (odpowiedź na pytanie 236)
+✅ zatwierdzona · monetyzacja / sklep · 2026-12-19 · źródło: Karol na czacie z agentem 19.12: „Tak na ceny, jeżeli spełniają kryterium optymalizacji.” · zdecydował: Karol 2026-12-19 (zgoda warunkowa; sprawdzenie warunku i cena SKIP PASS — agent)
+Gra: bc
+- Kryterium optymalizacji (D-280, tabela „Ile realnie daje każdy produkt” w [[Sklep za Robuxy — lista i ceny (propozycja)]]): przyspieszacz nie może być najtańszą drogą do skrócenia gry, a większa paczka Diamentów ma być opłacalniejsza za sztukę.
+- Spełniają bez zmian: AUTO PASS 249 R$ (ok. 210 R$ za godzinę oszczędzonej gry, oszczędza klikanie, nie omija gry), paczki 150 / 700 / 3 000 Diamentów za 49 / 199 / 799 R$ (3,1 / 3,5 / 3,8 Diamentu za 1 R$; największa to ok. 40% drzewka, więcej nie sprzedajemy).
+- Nie spełniał: SKIP PASS za 299 R$ — najmocniejszy przyspieszacz (−29% czasu przejścia) i najtańsza godzina oszczędzonej gry (ok. 155 R$). **Agent podniósł cenę do 399 R$** (ok. 210 R$ za godzinę, tyle co AUTO PASS) w Roblox przez Open Cloud i w zapasowej cenie `src/shared/SklepRobuxDane.luau`.
+- Pozostałe produkty z wariantu środkowego (STARTER, VIP, 2X EXP, 2X FISH, +2 PEN SLOTS, ULTIMATE) nie są w grze i ta decyzja ich nie obejmuje; 2X EXP i ULTIMATE dalej czekają, aż gra potrwa ok. 6 h.
+- Do cofnięcia: cenę SKIP PASS zmienia się w Creator Hub (albo Open Cloud) bez kodu. Zmienię zdanie, jeśli pierwsze dane sprzedaży pokażą, że przy 399 R$ SKIP PASS prawie nikt nie kupuje, a AUTO PASS tak.
+- Rozstrzyga pytanie 236.

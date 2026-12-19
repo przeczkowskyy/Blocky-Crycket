@@ -20,12 +20,15 @@ gra: bc
 - **Sufit:** gracz z całym sklepem przechodzi grę ok. 2,5 raza szybciej. Strażników nie przeskakuje i nie ma niczego, czego nie zdobyłby darmowy gracz.
 
 ## W grze od 18.12 (agent Karola, robocze)
+> [!success] Ceny przyjęte 19.12 (D-305)
+> Karol: „Tak na ceny, jeżeli spełniają kryterium optymalizacji.” AUTO PASS 249 i Diamenty 49 / 199 / 799 spełniają; SKIP PASS podniesiony do 399 R$ (najmocniejszy przyspieszacz, godzina oszczędzonej gry kosztuje teraz tyle co przy AUTO PASS). Ikony w oknie zakupu Roblox ustawione 19.12.
+
 Karol 18.12 wieczór: „Zaprojektuj i optymalizuj sklep roblox, tak aby faktycznie już można było w nim kupić fizycznie”. W oknie zostało tylko to, co po zakupie naprawdę działa; wariant z pytania 236 nadal czeka na wybór, ceny zmienia się w Creator Hub bez kodu.
 
 | Pozycja | Rodzaj | Numer w Roblox | Cena | Co daje |
 |---|---|---|---|---|
 | AUTO PASS | Game Pass | 2130740975 | 249 R$ | AUTO w krainach: kot sam podchodzi do najbliższego potwora, walczy i idzie dalej (D-287, D-291) |
-| SKIP PASS | Game Pass | 2128976976 | 299 R$ | SKIP w walkach krain: wynik od razu, bez oglądania walki (D-291) |
+| SKIP PASS | Game Pass | 2128976976 | 399 R$ (do 19.12: 299) | SKIP w walkach krain: wynik od razu, bez oglądania walki (D-291) |
 | Handful of Diamonds | Developer Product | 3747707587 | 49 R$ | 150 Diamentów |
 | Bag of Diamonds | Developer Product | 3747707591 | 199 R$ | 700 Diamentów |
 | Chest of Diamonds | Developer Product | 3747707592 | 799 R$ | 3 000 Diamentów |
@@ -33,7 +36,7 @@ Karol 18.12 wieczór: „Zaprojektuj i optymalizuj sklep roblox, tak aby faktycz
 - **Wypadły atrapy bez działania w grze:** STARTER, MEGA, VIP, 2X GOLD, 2X LUCK (kłóci się z D-283), PET STORAGE. Rybek dalej nie sprzedajemy (jajka, kuźnia i koło za Rybki byłyby wtedy płatnymi losowaniami).
 - **SKIP PASS droższy od AUTO PASS:** pomijanie skraca grę mocniej niż auto-walka, która gra walki w normalnym tempie.
 - **Diamenty a zasady Roblox:** drzewko ma węzeł LUCKY FIND (lepsze łupy), więc gracz z kraju z ograniczeniem płatnych losowań (`PolicyService`) dostaje zamiast okna zakupu odmowę; karnety są dla wszystkich.
-- **Ikony** w oknie zakupu Roblox są na razie domyślne — wgrywa się je w Creator Hub (pliki `ShopIconGemsS/M/L`, `HexAutoFight`, `HexSkipFight` w `assets/processed`).
+- **Ikony** w oknie zakupu Roblox: od 19.12 własne (z plików `ShopIconGemsS/M/L`, `HexAutoFight`, `HexSkipFight` w `assets/processed`, ustawione przez Open Cloud ze Studio).
 - **Technika:** `src/shared/SklepRobuxDane.luau` (oferta), `src/server/SklepRobux.server.luau` (jedyny `ProcessReceipt` w grze, numer zakupu w profilu gracza przed przyznaniem, zapis od razu), `src/server/Przepustki.server.luau` (karnety przy wejściu i po zakupie), `swiat/stan_gracza` (`Sygnaly/ZapiszTeraz`). Opis w [[Okno sklepu Robux (propozycja)]].
 
 ## Na czym opieram ceny
