@@ -5,14 +5,14 @@
  "kosc": "UpperTorso",
  "zaczep": "BodyBackAttachment",
  "pos": [
-  -0.38,
-  -0.3,
-  -0.38
+  -0.45,
+  -0.24,
+  -0.48
  ],
  "rot": [
-  -40.0,
+  -25.0,
   0.0,
-  65.0
+  50.0
  ],
  "skala_modelu": 0.7,
  "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)"

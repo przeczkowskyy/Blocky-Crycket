@@ -6,6 +6,27 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 10:45 · Claude Code u Karola (poprawki modeli starych broni zestawów po kontroli klatek 18.12)
+- Zadanie Karola z listy („leć wszystko z listy”), cztery poprawki po kontroli klatek z 18.12.
+- **Bone Cleaver** (`rycerz_bagno_miecz`): „lustro ikony” to ta sama płaska bryła oglądana z drugiej strony (obrót o 180° wokół rękojeści). Model w grze zostaje bez zmian (GLB bajt w bajt jak wgrany), kły dalej od kota. Plansza patrzy teraz od strony ikony: rękojeść w dole po lewej, kły na dolnej krawędzi. Odstęp od ciała bez zmian: chód +0,10, spoczynek +0,07, atak +0,06. Próba z klingą rozszerzaną ku sztychowi odrzucona: wykrzywiała bryłę, a kieł wchodził w głowę w bloku (−0,18).
+- **Łuki w trafieniu, radości i uniku** (4 łuki starych zestawów, tylko one mają te klipy w kontroli): lewa łapa trzyma łuk przez cały klip jak w spoczynku z łukiem. Ogon dostaje odchylenie spoczynku z łukiem. Trafienie z łukiem na gołym kocie:
+
+  | łuk | przed | po |
+  |---|---|---|
+  | Bow | −0,14 | +0,19 |
+  | Grove | −0,14 | +0,19 |
+  | Bone | −0,14 | +0,21 |
+  | Sun | −0,22 | +0,19 |
+
+  Radość i unik mają teraz ≥ +0,15. Przy okazji zniknęły dotknięcia przedramienia przez ogon: u goblina było do −0,08, kita elfa do −0,17, teraz wszędzie ≥ +0,065. Klipy obowiązkowe bez zmian. Dane walki Zwiadowcy przeliczone; przed zmianą przeliczenie dawało plik identyczny z 3.12. Wdrożone do Studio (`TestWalki2`, aktor zwiadowca).
+- **Kołczan:** wyżej i bardziej ukośnie (50° zamiast 65°, wylot ok. 0,2 studa wyżej, odchylony do tyłu 25°). Odstęp od ciała na wszystkich rasach i w klipach świata ≥ +0,02 (było +0,006). Atrybuty `KotPos`/`KotRot` w `BronieKlas` w Studio zmienione; modele kołczanów i łuków bez zmian (bez ponownego wgrania).
+  - **Lotek nad prawym barkiem nie da się dać** bez wejścia w ciało: duża głowa kota w obrocie do strzału i przy trafieniu sięga ok. 1 studa za bark. Przy takim położeniu kołczan wchodzi w głowę na −0,17…−0,28. Ogon w radości i uniku zajmuje miejsce pod lewą łopatką.
+  - Peleryny (Pierzasta, Jaguara Cienia, Świetlikarza) i tak przebija każde położenie na plecach — także dawne.
+  - Do decyzji, wpisane w [[Pytania otwarte]] (pytanie 254): chować kołczan przy pelerynie albo zmienić animację strzału.
+- **Nie zrobione:** warkocz elfa dotyka lewego przedramienia w przejściu do strzału (atak i strzał z łukiem, −0,09; klipy obowiązkowe łuku, wszystkie łuki). Sprawdzone pozy obrotu i poza pośrednia — dotknięcie tylko się przesuwa, bo warkocz wisi na drodze łapy z łukiem. Do poprawy fryzura elfa (warkocz za bark) albo cała postawa strzału.
+- Pliki: `swiat/postacie/kot_zwiadowca.py`, `swiat/postacie/bronie_gladkie_stare_zestawy.py`, `swiat/postacie/bronie_stare_zestawy_sklep.json`, `swiat/test_walki2/dane/kot_zwiadowca.json`, `swiat/postacie/wynik/bronie_gladkie/` (kołczany, kontrole, plansze, wdrożenie), plansza serii; plansza przed/po: `swiat/postacie/wynik/_pilot_stare_bronie/plansza_poprawki_1912.jpg`.
+- Notatki: [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-19 10:05 · Claude Code u Karola (ceny sklepu za Robuxy — D-305)
 - Karol: „Tak na ceny, jeżeli spełniają kryterium optymalizacji.” Agent sprawdził warunek na tabeli „Ile realnie daje każdy produkt”: AUTO PASS 249 R$ i paczki Diamentów 49 / 199 / 799 R$ spełniają; SKIP PASS za 299 R$ był najtańszą godziną oszczędzonej gry (ok. 155 R$), więc cena podniesiona do **399 R$** (ok. 210 R$, jak AUTO PASS) — w Roblox przez Open Cloud (sprawdzone: 399) i w zapasowej cenie `src/shared/SklepRobuxDane.luau` (w Studio, do graczy z najbliższą publikacją; okno i tak bierze cenę z Roblox).
 - Decyzja D-305 (zdecydował: Karol 2026-12-19, zgoda warunkowa), pytanie 236 zamknięte.

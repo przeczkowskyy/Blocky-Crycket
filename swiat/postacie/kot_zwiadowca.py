@@ -484,11 +484,29 @@ def skupienie(p, dl=36):
 # z łukiem (idle_luk), a lewa łapa trzyma łuk pionowo, lekko na zewnątrz (KW.luk) zamiast wolnej łapki — inaczej łuk
 # wchodził w tułów (koszulka do 0,45 studa). W upadku leżący kot ma łuk częściowo w ziemi (do 0,7 studa, kl. 25–40).
 WARIANTY_LUKU = ("wiwat", "unik", "trafienie", "upadek", "uderzenie_z_gory", "skupienie")
+# Karol 19.12.2026 (poprawki modeli starych broni, kontrola klatek 18.12): w radości, uniku i trafieniu z łukiem lewa
+# łapa trzyma łuk CAŁY CZAS jak w spoczynku z łukiem (idle_luk) — dawniej w 2–4 klatki przechodziła do ułożenia
+# LUK_WARIANTOW i po drodze łuk wchodził w tułów (trafienie_luk do −0,22 studa, unik_luk −0,17), a ogon (pozy Kota-Maga
+# bez odchylenia z OGON_LUK) wchodził w łuk i w lewe przedramię (golas −0,13, goblin −0,08). W tych klipach ogon
+# dostaje odchylenie spoczynku z łukiem (OGON_LUK, obrót „ry” kości Tail) dodane do każdej pozy.
+WARIANTY_LUK_JAK_SPOCZYNEK = ("wiwat", "unik", "trafienie")
+OGON_WARIANTOW_RY = OGON_LUK["Tail"][1]
+
+
+def _z_ogon_luku(baza, **zmiany):
+    """KM._z w wariantach WARIANTY_LUK_JAK_SPOCZYNEK: ogon z odchyleniem spoczynku z łukiem (OGON_WARIANTOW_RY)."""
+    d = dict(baza)
+    if "Tail" in zmiany:
+        t = zmiany["Tail"]
+        zmiany = dict(zmiany, Tail=(t[0], t[1] + OGON_WARIANTOW_RY, t[2]))
+    d.update(zmiany)
+    return d
 
 
 def _warianty_z_lukiem(p):
     import swiat.postacie.kot_zwiadowca as ja
     stary_baza, stary_koniec, stary_lapka_km, stary_lapka = KM._baza, KM._koniec, KM._lapka, ja._lapka
+    stary_z = KM._z
     # pierwsza i ostatnia klatka = spoczynek z łukiem (idle_luk); pozy pośrednie, które nie ustawiają lewej łapy,
     # biorą ją z dawnego spoczynku z łukiem (LUK_WARIANTOW: łuk przy boku, lico do przodu), łapki wariantów (KW.luk)
     # mają to samo ułożenie łuku — środek tych klipów jak przed poprawką postawy łucznika (3.12.2026)
@@ -505,18 +523,28 @@ def _warianty_z_lukiem(p):
 
     def lapka_z_lukiem(q, pz, cel, palce=(0, -1, 0), wnetrze=KM.PRZOD, biegun=(1, -1, 0)):
         return KW.luk(q, pz, cel=cel, os=LUK_WARIANTOW["os"], przod=LUK_WARIANTOW["przod"], biegun=biegun)
+
+    def baza_spoczynku(q):
+        return dict(B_idle)
+
+    def lapka_jak_w_spoczynku(q, pz, *a, **kw):
+        return None                                   # lewa łapa z łukiem zostaje jak w idle_luk (B_idle)
     funkcje = {"wiwat": KM.wiwat, "unik": KM.unik, "trafienie": KM.trafienie, "upadek": KM.upadek,
                "uderzenie_z_gory": uderzenie_z_gory, "skupienie": skupienie}
     for nazwa in WARIANTY_LUKU:
         stary = next(k for k in p.klipy if k.nazwa == nazwa)
         stary.nazwa = nazwa + "__zwykly"
-        KM._baza, KM._koniec = baza_luku, koniec_luku
-        KM._lapka = ja._lapka = lapka_z_lukiem
+        jak_spoczynek = nazwa in WARIANTY_LUK_JAK_SPOCZYNEK
+        KM._baza, KM._koniec = (baza_spoczynku if jak_spoczynek else baza_luku), koniec_luku
+        KM._lapka = ja._lapka = lapka_jak_w_spoczynku if jak_spoczynek else lapka_z_lukiem
+        if jak_spoczynek:
+            KM._z = _z_ogon_luku
         KW._ODCHYL[0] = KW.ODCHYL_WSPOLNYCH if nazwa in ("wiwat", "unik", "trafienie", "upadek") else (0.0, 0.0, 0.0)
         try:
             funkcje[nazwa](p)
         finally:
             KM._baza, KM._koniec, KM._lapka, ja._lapka = stary_baza, stary_koniec, stary_lapka_km, stary_lapka
+            KM._z = stary_z
             KW._ODCHYL[0] = (0.0, 0.0, 0.0)
         nowy = next(k for k in p.klipy if k.nazwa == nazwa)
         nowy.nazwa = nazwa + "_luk"

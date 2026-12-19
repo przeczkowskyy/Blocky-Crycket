@@ -2712,3 +2712,11 @@ Rozstrzyga: D-303
 Gra: bc
 
 Szczegóły: liczby i założenia w [[Tempo gry po ×10 — tabela (propozycja)]]. Próg nie zabiera doświadczenia (to inny mechanizm niż odrzucony w D-272 miękki próg „wykuj sprzęt”), tylko nie wpuszcza na Strażnika za wcześnie. W tej samej notatce są jeszcze dwie osobne propozycje: tempo ×2 po Strażniku Lasu zamiast Bagna (zmienia D-292; typowy gracz 6,3 h) i droższe wykucie w Dżungli i Pustyni (bez wpływu na czas) — zapytam o nie osobno, jeśli próg nie wystarczy. Niezależnie od wyboru warto zapisywać w grze moment i poziom pokonania każdego Strażnika: bez tego model zgaduje styl gracza.
+
+## 254. Karol: kołczan nad barkiem — co ustąpić?
+- Kołczan łuków starych zestawów (`klasyk_zwiadowca_*luk`) jest od 19.12 wyżej i bardziej ukośnie. Lotek nad prawym barkiem nie da się dać bez wejścia w ciało: duża głowa kota w obrocie do strzału i przy trafieniu sięga ok. 1 studa za bark (wejście −0,17…−0,28 studa).
+- (a) **Zdanie agenta:** zostawić dzisiejsze położenie, a przy pelerynie chować kołczan — każde położenie na plecach przebija peleryny (Pierzasta, Jaguara Cienia, Świetlikarza). Praca ok. 30 min w świecie i w walce.
+- (b) lotki nad barkiem i zgoda, że przez kilka klatek strzału przechodzą przez głowę; (c) nowa postawa strzału (głowa obraca się mniej) — kilka godzin, zmienia wygląd strzału.
+Gra: bc
+
+Szczegóły: przeszukanie dokładne (bryły ciała, goły kot i 6 ras w 9 klipach łuku walki, 7 ras w klipach świata). Dzisiejsze położenie: odstęp od ciała ≥ +0,02 na wszystkich ciałach. Dawne (65°, niżej) miało +0,006. Ogon w radości i uniku zajmuje miejsce pod lewą łopatką, więc dolny koniec też nie może zejść niżej w lewo. Zmiana położenia to dwie liczby w `swiat/postacie/bronie_gladkie_stare_zestawy.py` (`KOLCZAN_POS`, `KOLCZAN_ROT`), potem `bronie_stare_zestawy_sklep.py zapisz` i atrybuty `KotPos`/`KotRot` części `Kolczan` w `BronieKlas`. Plansza przed/po z 19.12: `swiat/postacie/wynik/_pilot_stare_bronie/plansza_poprawki_1912.jpg`.

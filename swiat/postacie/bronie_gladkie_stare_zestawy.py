@@ -363,9 +363,14 @@ SKALA_LUKU = 1.0
 # pos / rot (stopnie, kolejność Roblox). Przeszukanie położeń na klipach Zwiadowcy (18.12): głowa kota sięga 0,5 studa
 # za plecy, a zawijas ogona podchodzi pod lewą łopatkę — kołczan leży nisko i ukośnie (65°), wylotem nad PRAWYM
 # barkiem, odchylony do tyłu (−40°), w skali 0,7 (pełny ~1 stud wchodzi w głowę albo ogon)
+# Poprawka 19.12.2026 (Karol: „wyżej i ukośnie, lotki nad barkiem”): przeszukanie dokładne (bryły ciała, golas + 6 ras
+# w 9 klipach łuku walki i 7 ras w klipach świata) — kołczan stoi bardziej pionowo (50° zamiast 65°), wylot o ~0,2 studa
+# wyżej, odchylony do tyłu 25°; odstęp od ciała ≥ +0,02 na wszystkich ciałach (było +0,006, pas orka). Lotek nad barkiem
+# nie da się dać: głowa kota w obrocie do strzału i przy trafieniu sięga ~1 stud za prawy bark (−0,17…−0,28 studa
+# w głowę przy wylocie nad barkiem), a zawijas ogona w radości i uniku zajmuje miejsce pod lewą łopatką
 KOLCZAN_ZACZEP = "BodyBackAttachment"
-KOLCZAN_POS = (-0.38, -0.30, -0.38)
-KOLCZAN_ROT = (-40.0, 0.0, 65.0)
+KOLCZAN_POS = (-0.45, -0.24, -0.48)
+KOLCZAN_ROT = (-25.0, 0.0, 50.0)
 KOLCZAN_UCHWYT = (0.06, 0.26)            # długość skórzanych uchwytów (górny, dolny) od tuby ku plecom (przed skalą)
 KOLCZAN_SKALA = 0.7                      # kołczan ~1 stud dłuższy od tułowia kota (0,85) wchodzi w głowę i ogon
 GLEBIA_LUKU = (0.75, 1.15)                # mnożnik wygięcia łęczyska (z) górą / dołem — głębsze C zbliża górny koniec
@@ -735,9 +740,12 @@ def miecz_rycerza():
 
 def tasak_kosciany():
     """Bone Cleaver: szeroka prostokątna klinga z ciemnego morskiego żelaza (grzbiet gruby po +X, ostrze z jaśniejszą
-    fazą po −X — lustro ikony, żeby kły i szerokość szły od kota), skośny sztych, cztery kościane kły wyrastające z ostrza
-    ku górze, złoto-morski krążek jelca, rękojeść z kości owinięta morskimi pasami ze złotym pierścieniem, dwuguzowa
-    nasada kości na końcu."""
+    fazą po −X, żeby kły szły od kota), skośny sztych, cztery kościane kły wyrastające z ostrza ku górze, złoto-morski
+    krążek jelca, rękojeść z kości owinięta morskimi pasami ze złotym pierścieniem, dwuguzowa nasada kości na końcu.
+    Poprawka 19.12.2026 (kontrola klatek 18.12: „odbity lustrzanie względem ikony”): bryła jest płaska i symetryczna
+    względem lica (±Z), więc lustro ikony to ta sama bryła oglądana z drugiej strony (obrót o 180° wokół osi
+    rękojeści) — model w grze bez zmian (kły po −X, od kota), a ujęcia planszy (UJECIA_TASAKA) patrzą od strony −Z,
+    jak ikona: rękojeść w dole po lewej, kły na dolnej krawędzi."""
     cz = []
     xs = [0.22, 0.19, 0.12, 0.02, -0.08, -0.17, -0.23, -0.28]
     gb = [0.064, 0.064, 0.060, 0.052, 0.043, 0.032, 0.020, 0.010]
@@ -764,7 +772,15 @@ def tasak_kosciany():
         cz.append(_kula("nasada %+.2f" % x, (x, y, 0.0), r, "kosc", tony=[{"ton": "kosc_ciemna", "ny": [-1.0, -0.5]}]))
     paleta = dict(ZLOTO, **KOSC)
     paleta.update(teal="2E6A63", teal_jasny="4F9488", teal_ciemny="1C4743")
-    return _opis("rycerz_bagno_miecz", paleta, cz, 3600)
+    return _opis("rycerz_bagno_miecz", paleta, cz, 3600, ujecia=[dict(u) for u in UJECIA_TASAKA])
+
+
+# ujęcia planszy tasaka od strony −Z (ikona pokazuje tę stronę płaskiej klingi): UJECIA_MIECZA · obrót 180° wokół osi
+# rękojeści (kolejność obrot_dane: Ry·Rx·Rz) — przód (0, 0, −45) → (0, 180, 45), bok (0, 75, −45) → (0, 255, 45),
+# 3/4 (−35, −35, −40) → (35, 145, 40)
+UJECIA_TASAKA = [{"nazwa": "przod", "obrot": (0, 180, 45), "kamera": (0.0, 0.3, 1.0)},
+                 {"nazwa": "bok", "obrot": (0, 255, 45), "kamera": (0.0, 0.3, 1.0)},
+                 {"nazwa": "trzy_czwarte", "obrot": (35, 145, 40), "kamera": (0.0, 0.1, 1.0)}]
 
 
 def miecz_slonca_zebaty():

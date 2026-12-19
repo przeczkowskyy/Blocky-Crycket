@@ -33,99 +33,99 @@
    "czysto": true
   },
   "wiwat_luk": {
-   "odstep": -0.125,
-   "bryla": "Ogon zawijas (TailTip)",
-   "klatka": 21,
-   "ziemia": 0.771,
-   "klatka_ziemi": 0,
-   "czysto": false
+   "odstep": 0.222,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 16,
+   "ziemia": 0.619,
+   "klatka_ziemi": 22,
+   "czysto": true
   },
   "unik_luk": {
-   "odstep": -0.137,
-   "bryla": "Ogon srodek (TailTip)",
-   "klatka": 10,
+   "odstep": 0.194,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 16,
    "ziemia": 0.599,
    "klatka_ziemi": 0,
-   "czysto": false
+   "czysto": true
   },
   "trafienie_luk": {
-   "odstep": -0.139,
-   "bryla": "Ogon srodek (TailTip)",
-   "klatka": 5,
-   "ziemia": 0.574,
-   "klatka_ziemi": 11,
-   "czysto": false
+   "odstep": 0.213,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 4,
+   "ziemia": 0.599,
+   "klatka_ziemi": 0,
+   "czysto": true
   }
  },
  "kolczan": {
   "idle_luk": {
-   "odstep": 0.067,
+   "odstep": 0.139,
    "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 24,
-   "od_luku": 1.556,
-   "klatka_luku": 30,
+   "klatka": 0,
+   "od_luku": 1.689,
+   "klatka_luku": 0,
    "czysto": true
   },
   "chod_luk": {
-   "odstep": 0.067,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 14,
-   "od_luku": 1.525,
+   "odstep": 0.135,
+   "bryla": "Ogon pasek 2 (TailTip)",
+   "klatka": 4,
+   "od_luku": 1.655,
    "klatka_luku": 14,
    "czysto": true
   },
   "strzal_luk": {
-   "odstep": 0.067,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 2,
-   "od_luku": 1.418,
+   "odstep": 0.064,
+   "bryla": "Glowa (Head)",
+   "klatka": 6,
+   "od_luku": 1.514,
    "klatka_luku": 28,
    "czysto": true
   },
   "atak_luk": {
-   "odstep": 0.067,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 2,
-   "od_luku": 1.417,
+   "odstep": 0.064,
+   "bryla": "Glowa (Head)",
+   "klatka": 3,
+   "od_luku": 1.512,
    "klatka_luku": 18,
    "czysto": true
   },
   "wiwat_luk": {
-   "odstep": 0.067,
+   "odstep": 0.139,
    "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 9,
-   "od_luku": 0.787,
-   "klatka_luku": 6,
+   "klatka": 16,
+   "od_luku": 1.689,
+   "klatka_luku": 2,
    "czysto": true
   },
   "unik_luk": {
-   "odstep": 0.067,
+   "odstep": 0.139,
    "bryla": "Prega plecy 1 (UpperTorso)",
    "klatka": 8,
-   "od_luku": 0.815,
-   "klatka_luku": 25,
+   "od_luku": 1.684,
+   "klatka_luku": 17,
    "czysto": true
   },
   "trafienie_luk": {
-   "odstep": 0.067,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 2,
-   "od_luku": 0.651,
-   "klatka_luku": 3,
+   "odstep": 0.125,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 4,
+   "od_luku": 1.686,
+   "klatka_luku": 1,
    "czysto": true
   }
  },
  "kolczan_zaczep": {
   "zaczep": "BodyBackAttachment",
   "pos": [
-   -0.38,
-   -0.3,
-   -0.38
+   -0.45,
+   -0.24,
+   -0.48
   ],
   "rot": [
-   -40.0,
+   -25.0,
    0.0,
-   65.0
+   50.0
   ]
  }
 }
