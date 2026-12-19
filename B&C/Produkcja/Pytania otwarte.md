@@ -2720,6 +2720,8 @@ Szczegóły: liczby i założenia w [[Tempo gry po ×10 — tabela (propozycja)]
 Gra: bc
 
 Szczegóły: przeszukanie dokładne (bryły ciała, goły kot i 6 ras w 9 klipach łuku walki, 7 ras w klipach świata). Dzisiejsze położenie: odstęp od ciała ≥ +0,02 na wszystkich ciałach. Dawne (65°, niżej) miało +0,006. Ogon w radości i uniku zajmuje miejsce pod lewą łopatką, więc dolny koniec też nie może zejść niżej w lewo. Zmiana położenia to dwie liczby w `swiat/postacie/bronie_gladkie_stare_zestawy.py` (`KOLCZAN_POS`, `KOLCZAN_ROT`), potem `bronie_stare_zestawy_sklep.py zapisz` i atrybuty `KotPos`/`KotRot` części `Kolczan` w `BronieKlas`. Plansza przed/po z 19.12: `swiat/postacie/wynik/_pilot_stare_bronie/plansza_poprawki_1912.jpg`.
+**Odpowiedź:** Karol (czat z agentem, 2026-12-19): „Okej lec z B”. Agent wdraża (b): lotki ok. 0,16 studa nad barkiem. Przy strzale lotki wchodzą płytko w tył głowy, do 0,10–0,14 studa, przez większą część klipu ataku. Reszta ciała nie przenika.
+Rozstrzyga: D-308
 
 ## 255. Karol: nowe produkty za Robuxy — który zestaw na start?
 - (a) **Zdanie agenta:** pięć karnetów bez losowań — 2X EXP 499, VIP 249, STARTER PACK 99, BIG BAG 99, ULTIMATE 799 (VIP + 2X EXP + AUTO PASS). Każdy spełnia kryterium z D-305. Praca ok. 1,5–2 dni.

@@ -6,6 +6,26 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 16:55 · Claude Code u Karola (D-308: kołczan z lotkami nad barkiem, wersja 1815)
+- Karol wybrał wariant (b) pytania 254: „Okej lec z B”. Zapisane jako D-308. W grze od wersji 1815 (opublikowana 16:52, potwierdzona znacznikiem).
+- **Kołczan czterech łuków starych zestawów** (Bow, Grove Bow, Bone Bow, Sun Bow) wisi wyżej i bardziej w prawo:
+  - lotki ok. 0,16 studa nad szczytem prawego barku (rano były ok. 0,34 studa pod nim);
+  - pochylenie 35° od pionu, bez odchylenia do tyłu;
+  - przerwa od pleców 0,13 studa, jak dotąd.
+- **Przenikanie:**
+  - przy ataku i strzale z łuku lotki wchodzą płytko w tył głowy: do 0,10 studa na gołym kocie i do 0,14 na rasach;
+  - wchodzą przez większą część klipu (24 z 31 i 36 z 43 klatek), a nie przez kilka klatek, jak zakładało pytanie;
+  - przy trafieniu wchodzą do 0,05 studa;
+  - reszta ciała nigdzie nie przenika (co najmniej +0,07 studa na 7 rasach, w walce i w świecie);
+  - w biegu po świecie lotki tylko muskają głowę (0,01 studa).
+- Wyżej (0,22 nad barkiem) lotki dotykały głowy także w skoku i spadaniu w świecie, więc to położenie odpadło.
+- Wdrożone:
+  - Studio: atrybuty `KotPos` i `KotRot` części `Kolczan` w `ReplicatedStorage/BronieKlas`;
+  - repo: `swiat/postacie/bronie_gladkie_stare_zestawy.py` (`KOLCZAN_POS`, `KOLCZAN_ROT`), `bronie_stare_zestawy_sklep.json`, dane wdrożenia, kontrole i plansze łuków.
+  - Modele (GLB) bez zmian, nic nie wgrywano.
+- Plansza przed/po z tyłu: `swiat/postacie/wynik/_pilot_stare_bronie/plansza_kolczan_bark_d308.jpg`.
+- Notatki: [[Rejestr decyzji]] (D-308), [[Pytania otwarte]] (254), [[Zadania]].
+
 ## 2026-12-19 14:05 · Claude Code u Karola (wydanie 1810 i sprzedaż produktów D-306)
 - **Opublikowana wersja 1810 (13:59).** Weszły:
   - nowe produkty z D-306 (commit 892f1562);

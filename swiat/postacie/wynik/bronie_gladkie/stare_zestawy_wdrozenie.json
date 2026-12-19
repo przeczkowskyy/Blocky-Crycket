@@ -214,14 +214,14 @@
    "kosc": "UpperTorso",
    "zaczep": "BodyBackAttachment",
    "pos": [
-    -0.45,
-    -0.24,
-    -0.48
+    -0.7,
+    0.16,
+    -0.44
    ],
    "rot": [
-    -25.0,
     0.0,
-    50.0
+    0.0,
+    35.0
    ],
    "skala_modelu": 0.7,
    "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
@@ -281,46 +281,46 @@
   },
   "kontrola_kolczana": {
    "idle_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.673,
+    "odstep": 0.078,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.883,
     "czysto": true
    },
    "chod_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.626,
+    "odstep": 0.058,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.847,
     "czysto": true
    },
    "strzal_luk": {
-    "odstep": 0.064,
+    "odstep": -0.1,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.445,
-    "czysto": true
+    "od_luku": 1.513,
+    "czysto": false
    },
    "atak_luk": {
-    "odstep": 0.064,
+    "odstep": -0.1,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.443,
-    "czysto": true
+    "od_luku": 1.51,
+    "czysto": false
    },
    "wiwat_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.672,
+    "odstep": 0.059,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.883,
     "czysto": true
    },
    "unik_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.669,
+    "odstep": 0.052,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.878,
     "czysto": true
    },
    "trafienie_luk": {
-    "odstep": 0.121,
-    "bryla": "Futro biodra (LowerTorso)",
-    "od_luku": 1.669,
-    "czysto": true
+    "odstep": -0.011,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.882,
+    "czysto": false
    }
   },
   "klipy_wymagane": [
@@ -2171,14 +2171,14 @@
    "kosc": "UpperTorso",
    "zaczep": "BodyBackAttachment",
    "pos": [
-    -0.45,
-    -0.24,
-    -0.48
+    -0.7,
+    0.16,
+    -0.44
    ],
    "rot": [
-    -25.0,
     0.0,
-    50.0
+    0.0,
+    35.0
    ],
    "skala_modelu": 0.7,
    "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
@@ -2238,46 +2238,46 @@
   },
   "kontrola_kolczana": {
    "idle_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.68,
+    "odstep": 0.078,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.896,
     "czysto": true
    },
    "chod_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.639,
+    "odstep": 0.058,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.862,
     "czysto": true
    },
    "strzal_luk": {
-    "odstep": 0.064,
+    "odstep": -0.1,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.469,
-    "czysto": true
+    "od_luku": 1.548,
+    "czysto": false
    },
    "atak_luk": {
-    "odstep": 0.064,
+    "odstep": -0.1,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.468,
-    "czysto": true
+    "od_luku": 1.546,
+    "czysto": false
    },
    "wiwat_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.679,
+    "odstep": 0.059,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.896,
     "czysto": true
    },
    "unik_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.676,
+    "odstep": 0.052,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.891,
     "czysto": true
    },
    "trafienie_luk": {
-    "odstep": 0.121,
-    "bryla": "Futro biodra (LowerTorso)",
-    "od_luku": 1.676,
-    "czysto": true
+    "odstep": -0.011,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.894,
+    "czysto": false
    }
   },
   "klipy_wymagane": [
@@ -2395,14 +2395,14 @@
    "kosc": "UpperTorso",
    "zaczep": "BodyBackAttachment",
    "pos": [
-    -0.45,
-    -0.24,
-    -0.48
+    -0.7,
+    0.16,
+    -0.44
    ],
    "rot": [
-    -25.0,
     0.0,
-    50.0
+    0.0,
+    35.0
    ],
    "skala_modelu": 0.7,
    "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
@@ -2462,46 +2462,46 @@
   },
   "kontrola_kolczana": {
    "idle_luk": {
-    "odstep": 0.139,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.689,
+    "odstep": 0.082,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.9,
     "czysto": true
    },
    "chod_luk": {
-    "odstep": 0.135,
-    "bryla": "Ogon pasek 2 (TailTip)",
-    "od_luku": 1.655,
+    "odstep": 0.065,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.863,
     "czysto": true
    },
    "strzal_luk": {
-    "odstep": 0.064,
+    "odstep": -0.094,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.514,
-    "czysto": true
+    "od_luku": 1.605,
+    "czysto": false
    },
    "atak_luk": {
-    "odstep": 0.064,
+    "odstep": -0.094,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.512,
-    "czysto": true
+    "od_luku": 1.602,
+    "czysto": false
    },
    "wiwat_luk": {
-    "odstep": 0.139,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.689,
+    "odstep": 0.064,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.9,
     "czysto": true
    },
    "unik_luk": {
-    "odstep": 0.139,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.684,
+    "odstep": 0.06,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.896,
     "czysto": true
    },
    "trafienie_luk": {
-    "odstep": 0.125,
-    "bryla": "Futro biodra (LowerTorso)",
-    "od_luku": 1.686,
-    "czysto": true
+    "odstep": -0.008,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.899,
+    "czysto": false
    }
   },
   "klipy_wymagane": [
@@ -2619,14 +2619,14 @@
    "kosc": "UpperTorso",
    "zaczep": "BodyBackAttachment",
    "pos": [
-    -0.45,
-    -0.24,
-    -0.48
+    -0.7,
+    0.16,
+    -0.44
    ],
    "rot": [
-    -25.0,
     0.0,
-    50.0
+    0.0,
+    35.0
    ],
    "skala_modelu": 0.7,
    "uwaga": "kołczan rusza się z tułowiem; łuk osobno w LeftGripAttachment (chwyt rodzaju luk)",
@@ -2686,46 +2686,46 @@
   },
   "kontrola_kolczana": {
    "idle_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.7,
+    "odstep": 0.078,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.877,
     "czysto": true
    },
    "chod_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.655,
+    "odstep": 0.058,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.832,
     "czysto": true
    },
    "strzal_luk": {
-    "odstep": 0.064,
+    "odstep": -0.1,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.458,
-    "czysto": true
+    "od_luku": 1.527,
+    "czysto": false
    },
    "atak_luk": {
-    "odstep": 0.064,
+    "odstep": -0.1,
     "bryla": "Glowa (Head)",
-    "od_luku": 1.462,
-    "czysto": true
+    "od_luku": 1.526,
+    "czysto": false
    },
    "wiwat_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.7,
+    "odstep": 0.059,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.877,
     "czysto": true
    },
    "unik_luk": {
-    "odstep": 0.134,
-    "bryla": "Prega plecy 1 (UpperTorso)",
-    "od_luku": 1.696,
+    "odstep": 0.052,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.872,
     "czysto": true
    },
    "trafienie_luk": {
-    "odstep": 0.121,
-    "bryla": "Futro biodra (LowerTorso)",
-    "od_luku": 1.697,
-    "czysto": true
+    "odstep": -0.011,
+    "bryla": "Glowa (Head)",
+    "od_luku": 1.876,
+    "czysto": false
    }
   },
   "klipy_wymagane": [

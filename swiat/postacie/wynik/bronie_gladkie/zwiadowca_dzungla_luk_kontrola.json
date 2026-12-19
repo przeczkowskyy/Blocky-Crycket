@@ -59,73 +59,73 @@
  },
  "kolczan": {
   "idle_luk": {
-   "odstep": 0.134,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 4,
-   "od_luku": 1.7,
+   "odstep": 0.078,
+   "bryla": "Glowa (Head)",
+   "klatka": 8,
+   "od_luku": 1.877,
    "klatka_luku": 0,
    "czysto": true
   },
   "chod_luk": {
-   "odstep": 0.134,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 2,
-   "od_luku": 1.655,
-   "klatka_luku": 13,
+   "odstep": 0.058,
+   "bryla": "Glowa (Head)",
+   "klatka": 5,
+   "od_luku": 1.832,
+   "klatka_luku": 14,
    "czysto": true
   },
   "strzal_luk": {
-   "odstep": 0.064,
+   "odstep": -0.1,
    "bryla": "Glowa (Head)",
    "klatka": 6,
-   "od_luku": 1.458,
-   "klatka_luku": 22,
-   "czysto": true
+   "od_luku": 1.527,
+   "klatka_luku": 28,
+   "czysto": false
   },
   "atak_luk": {
-   "odstep": 0.064,
+   "odstep": -0.1,
    "bryla": "Glowa (Head)",
    "klatka": 3,
-   "od_luku": 1.462,
+   "od_luku": 1.526,
    "klatka_luku": 18,
-   "czysto": true
+   "czysto": false
   },
   "wiwat_luk": {
-   "odstep": 0.134,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 25,
-   "od_luku": 1.7,
-   "klatka_luku": 2,
+   "odstep": 0.059,
+   "bryla": "Glowa (Head)",
+   "klatka": 10,
+   "od_luku": 1.877,
+   "klatka_luku": 10,
    "czysto": true
   },
   "unik_luk": {
-   "odstep": 0.134,
-   "bryla": "Prega plecy 1 (UpperTorso)",
-   "klatka": 11,
-   "od_luku": 1.696,
+   "odstep": 0.052,
+   "bryla": "Glowa (Head)",
+   "klatka": 10,
+   "od_luku": 1.872,
    "klatka_luku": 17,
    "czysto": true
   },
   "trafienie_luk": {
-   "odstep": 0.121,
-   "bryla": "Futro biodra (LowerTorso)",
+   "odstep": -0.011,
+   "bryla": "Glowa (Head)",
    "klatka": 4,
-   "od_luku": 1.697,
-   "klatka_luku": 1,
-   "czysto": true
+   "od_luku": 1.876,
+   "klatka_luku": 8,
+   "czysto": false
   }
  },
  "kolczan_zaczep": {
   "zaczep": "BodyBackAttachment",
   "pos": [
-   -0.45,
-   -0.24,
-   -0.48
+   -0.7,
+   0.16,
+   -0.44
   ],
   "rot": [
-   -25.0,
    0.0,
-   50.0
+   0.0,
+   35.0
   ]
  }
 }

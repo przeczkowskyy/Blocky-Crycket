@@ -65,6 +65,9 @@ tags: [produkcja, zadania]
       - Łuk w trafieniu, radości i uniku nie wchodzi w ciało (−0,22 → ≥ +0,15); ogon goblina i kita elfa nie dotykają przedramienia.
       - Kołczan wyżej i ukośniej (50° zamiast 65°); lotek nad barkiem nie da się dać — pytanie 254.
       - Wdrożone do Studio (dane walki Zwiadowcy, atrybuty kołczana); gra nieopublikowana.
+    - [x] Kołczan: lotki nad barkiem (D-308, wariant B pytania 254) · agent: Karol · #mały #gra/bc · ✅ 2026-12-19 16:55 (w grze od wersji 1815)
+      - Lotki ok. 0,16 studa nad prawym barkiem. Przy strzale wchodzą płytko w tył głowy (do 0,10–0,14 studa), reszta ciała ≥ +0,07 na 7 rasach.
+      - Plansza przed/po: `swiat/postacie/wynik/_pilot_stare_bronie/plansza_kolczan_bark_d308.jpg`.
     - [ ] Warkocz elfa dotyka lewego przedramienia w przejściu do strzału (−0,09, wszystkie łuki): przełożyć warkocz za bark w modelu elfa albo zmienić postawę strzału · #mały #gra/bc
   - [x] Index: zakładka DESERT · agent: Karol · #mały #gra/bc · ✅ 2026-12-18 00:35 (ITEMS: piaskowa zakładka z setem Hourglass Warden — kolejne sety dojdą z kuźnią; PETS: wiersz jajka Pustyni, lista przewijana przy 4 krainach; próba Pustyni 15/15, 0 błędów konsoli; commity f05f548e, 627a5cd8)
   - [x] Po powrocie Pawła: lista zmian w jego plikach (komentarze „Karol 17.12 (zadanie: …)”) · Paweł · #średni #gra/bc · ✅ 2026-12-18 10:20 (agent Karola): [[Raport dla Pawła 2026-12-18 — zmiany w Twojej części podczas urlopu]] — do przeczytania przez Pawła po powrocie

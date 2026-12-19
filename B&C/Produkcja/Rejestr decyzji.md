@@ -2100,3 +2100,15 @@ Gra: bc
 - Powód: po ×10 Rybek jest nadmiar, więc boost nic nie skraca (model przejścia: ok. 0 min). Rybki zdobyte dzięki Robuxom zrobiłyby z tych miejsc płatne losowania.
 - Wrócić do tematu, jeśli po zmianie balansu Rybek zacznie brakować. Wtedy wariant (b) pytania 256: blokada zakupu dla graczy z ograniczeniem i okna szans we wszystkich sześciu miejscach.
 - Rozstrzyga pytanie 256.
+
+### D-308 Kołczan: lotki nad barkiem, płytkie wejście w głowę przy strzale dopuszczone (odpowiedź na pytanie 254)
+✅ zatwierdzona · postacie / bronie · 2026-12-19 · źródło: Karol na czacie z agentem 19.12: „Okej lec z B” (wariant (b) pytania 254) · zdecydował: Karol 2026-12-19
+Gra: bc
+- Kołczan łuków starych zestawów wisi wyżej i bardziej w prawo. Lotki wystają ok. 0,16 studa nad prawy bark. Kołczan jest pochylony 35° od pionu i przylega do pleców jak dotąd.
+- Dopuszczone jest płytkie wejście lotek w tył głowy kota, gdy kot obraca głowę do strzału. Pomiar agenta pokazuje, że to nie jest kilka klatek, tylko większa część strzału:
+  - atak i strzał z łuku: 24 z 31 i 36 z 43 klatek, do 0,10 studa na gołym kocie i do 0,14 na rasach;
+  - trafienie: do 0,05 studa.
+- Reszta ciała nigdzie nie przenika (odstęp co najmniej 0,07 studa na 7 rasach, w walce i w świecie). W biegu po świecie lotki tylko muskają głowę (0,01 studa).
+- Peleryny bez zmian: kołczan przebija je w każdym położeniu na plecach, tak jak dotąd.
+- Do cofnięcia: dwie liczby w `swiat/postacie/bronie_gladkie_stare_zestawy.py` i atrybuty części `Kolczan` w Studio.
+- Rozstrzyga pytanie 254.

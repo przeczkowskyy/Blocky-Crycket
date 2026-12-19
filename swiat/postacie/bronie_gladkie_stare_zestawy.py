@@ -368,9 +368,14 @@ SKALA_LUKU = 1.0
 # wyżej, odchylony do tyłu 25°; odstęp od ciała ≥ +0,02 na wszystkich ciałach (było +0,006, pas orka). Lotek nad barkiem
 # nie da się dać: głowa kota w obrocie do strzału i przy trafieniu sięga ~1 stud za prawy bark (−0,17…−0,28 studa
 # w głowę przy wylocie nad barkiem), a zawijas ogona w radości i uniku zajmuje miejsce pod lewą łopatką
+# Wariant B pytania 254 (D-308, Karol 19.12.2026: „lec z B”): lotki ~0,16 studa nad szczytem prawego barku, kołczan
+# o 0,25 studa bardziej w prawo, 35° od pionu, bez odchylenia do tyłu (przerwa od pleców 0,13 jak dotąd). Dopuszczone
+# płytkie wejście lotek w tył głowy w ataku i strzale z łuku (24/31 i 36/43 klatek, do −0,10 golas, −0,14 rasy) i przy
+# trafieniu (do −0,05); reszta ciała ≥ +0,068 (7 ras, walka i świat), w biegu świata lotki muskają głowę (−0,01).
+# Wyżej (0,22 nad barkiem) lotki dotykają głowy także w skoku i spadaniu w świecie — odrzucone
 KOLCZAN_ZACZEP = "BodyBackAttachment"
-KOLCZAN_POS = (-0.45, -0.24, -0.48)
-KOLCZAN_ROT = (-25.0, 0.0, 50.0)
+KOLCZAN_POS = (-0.7, 0.16, -0.44)
+KOLCZAN_ROT = (0.0, 0.0, 35.0)
 KOLCZAN_UCHWYT = (0.06, 0.26)            # długość skórzanych uchwytów (górny, dolny) od tuby ku plecom (przed skalą)
 KOLCZAN_SKALA = 0.7                      # kołczan ~1 stud dłuższy od tułowia kota (0,85) wchodzi w głowę i ogon
 GLEBIA_LUKU = (0.75, 1.15)                # mnożnik wygięcia łęczyska (z) górą / dołem — głębsze C zbliża górny koniec
