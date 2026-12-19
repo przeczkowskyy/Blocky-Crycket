@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T12:09:50+01:00",
+ "aktualizacja": "2026-12-19T12:14:21+01:00",
  "prace": [
   {
    "id": "ikony-przeswity-1912",
    "tytul": "Biale przeswity w ikonach broni",
    "stan": "w_toku",
+   "etap": "wgrywanie 67 poprawionych ikon",
    "start": "2026-12-19T12:02:02+01:00",
-   "koniec_szacowany": "2026-12-19T13:17:02+01:00",
-   "aktualizacja": "2026-12-19T12:02:02+01:00",
+   "koniec_szacowany": "2026-12-19T12:54:21+01:00",
+   "aktualizacja": "2026-12-19T12:14:21+01:00",
    "obszary": [
     "assets/processed",
     "src/shared/Items.luau",
