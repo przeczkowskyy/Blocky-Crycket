@@ -195,9 +195,52 @@ function L.ranking(gracze, n)
 	return wynik
 end
 
+-- 19.12.2026 (statystyki ×10, D-280): od 10 000 skrót z literą jak src/shared/Liczby.skrot (D-252) — najwyżej cztery
+-- cyfry, ucięte, nie zaokrąglone (10 959 → 10.95K); poniżej progu jak dawniej
+local LITERY = { "K", "M", "B", "T" }
+
+local function czteryCyfry(v: number): string
+	local miejsca = 3
+	if v >= 1e3 then
+		miejsca = 0
+	elseif v >= 1e2 then
+		miejsca = 1
+	elseif v >= 10 then
+		miejsca = 2
+	end
+	local mnoznik = 10 ^ miejsca
+	local uciete = math.floor(v * mnoznik + 1e-9) / mnoznik
+	if miejsca > 0 then
+		uciete = math.min(uciete, 10 ^ (4 - miejsca) - 1 / mnoznik)
+	end
+	local s = string.format("%." .. tostring(miejsca) .. "f", uciete)
+	if miejsca > 0 then
+		-- bez zer na końcu części ułamkowej i bez samej kropki (10.50 → 10.5, 12.00 → 12)
+		while string.sub(s, -1) == "0" do
+			s = string.sub(s, 1, -2)
+		end
+		if string.sub(s, -1) == "." then
+			s = string.sub(s, 1, -2)
+		end
+	end
+	return s
+end
+
 function L.liczba(x): string
 	if x == nil then
 		return "—"
+	end
+	if math.abs(x) >= 1e4 then -- próg skrótu (Liczby.PROG)
+		local znak = ""
+		if x < 0 then
+			znak = "-"
+		end
+		local v = math.abs(x)
+		local rzad = 1
+		while rzad < #LITERY and v >= 10 ^ ((rzad + 1) * 3) do
+			rzad += 1
+		end
+		return znak .. czteryCyfry(v / 10 ^ (rzad * 3)) .. LITERY[rzad]
 	end
 	if x == math.floor(x) then
 		return string.format("%d", x)

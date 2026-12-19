@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 01:40 · Claude Code u Karola (sesja nocna: ranking bazaru ze skrótem liczb)
+- Po statystykach ×10 „Power” w rankingu na tablicy bazaru urośnie ponad 10 000, więc od tego progu dostaje skrót z literą jak w reszcie UI (D-252, `src/shared/Liczby.luau`): 10 959 → 10.95K, 12 345 678 → 12.34M, ucięte, nie zaokrąglone; poniżej 10 000 bez zmian (131.5 zostaje). Kod: `swiat/miasteczko_bazar_gra/zrodla/LogikaBazaru.luau` (`L.liczba`) i lustro `logika_bazaru.py`; test `testy/test_bazaru.py` (3h: wartości, 4c: Luau = Python na 14 liczbach). Do Studio wejdzie z porannym wydaniem (teraz trwa regresja).
+- Testy bazaru 36/38 — dwa niezaliczone (`test_1d` przyciski HUD, `test_5e` zdarzenie okien w kliencie enchantera) były takie same przed zmianą: odwołują się do plików okien Pawła, nie do tej poprawki.
+- Notatki: [[Zadania]].
+
 ## 2026-12-19 01:15 · Claude Code u Karola (sesja nocna: statystyki ×10, D-280)
 - Zadanie Karola z listy optymalizacji: „przeskalowanie wszystkich statystyk razy 10… damage się w ogóle zmieniał z 2 na 2 na 2”. Zmieniona jest tylko skala liczb. Ekonomia (6 h, ceny) i balans walk bez zmian.
 - **Jedna stała:** `stale.skala_statystyk = 10` w `tools/walka/dane_walki.json`, w obu silnikach (`silnik.py`, `Statystyki.luau` / `Przeciwnicy.luau`). Stałe życia i połowy oraz punkty potworów silnik mnoży przez skalę. Bohater ma liczby ×10 u źródła:

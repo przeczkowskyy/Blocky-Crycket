@@ -139,9 +139,33 @@ def ranking(gracze, n):
     return wynik
 
 
+_LITERY = ["K", "M", "B", "T"]
+
+
+def _cztery_cyfry(v):
+    """Lustro czteryCyfry z zrodla/LogikaBazaru.luau (i src/shared/Liczby.luau, D-252): ucina, nie zaokrągla."""
+    miejsca = 0 if v >= 1000 else 1 if v >= 100 else 2 if v >= 10 else 3
+    mnoznik = 10 ** miejsca
+    uciete = math.floor(v * mnoznik + 1e-9) / mnoznik
+    if miejsca > 0:
+        uciete = min(uciete, 10 ** (4 - miejsca) - 1 / mnoznik)
+    s = "%.*f" % (miejsca, uciete)
+    if miejsca > 0:
+        s = s.rstrip("0").rstrip(".")
+    return s
+
+
 def liczba(x):
     if x is None:
         return "—"
+    # 19.12.2026 (statystyki ×10, D-280): od 10 000 skrót z literą (D-252), jak src/shared/Liczby.skrot
+    if abs(x) >= 10000:
+        znak = "-" if x < 0 else ""
+        v = abs(x)
+        rzad = 1
+        while rzad < len(_LITERY) and v >= 10 ** ((rzad + 1) * 3):
+            rzad += 1
+        return znak + _cztery_cyfry(v / 10 ** (rzad * 3)) + _LITERY[rzad - 1]
     if float(x) == math.floor(x):
         return "%d" % x
     return "%.1f" % x

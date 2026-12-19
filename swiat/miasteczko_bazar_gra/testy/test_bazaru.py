@@ -485,6 +485,10 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(LB.wiersz({"miejsce": 1, "nazwa": "Ala", "poziom": 3, "moc": 130}), "1. Ala — Lv 3 · Power 130")
         self.assertEqual(LB.wiersz({"miejsce": 2, "nazwa": "Duch"}), "2. Duch — Lv — · Power —")
         self.assertEqual(LB.liczba(131.5), "131.5")
+        # 19.12.2026 (statystyki ×10): od 10 000 skrót D-252 jak src/shared/Liczby.skrot — ucięty, nie zaokrąglony
+        for x, napis in ((9999, "9999"), (10000, "10K"), (10959, "10.95K"), (123456, "123.4K"), (999999, "999.9K"),
+                         (1000000, "1M"), (12345678, "12.34M"), (2.5e9, "2.5B")):
+            self.assertEqual(LB.liczba(x), napis, x)
         # tablica czyta prawdziwe atrybuty gracza z src/ (PlayerStatsDefaults — placeholder do czasu DataStore)
         domyslne = czytaj(REPO, "src", "server", "PlayerStatsDefaults.server.luau")
         blok = domyslne.split("local DEFAULTS = {", 1)[1].split("\n}", 1)[0]
@@ -561,6 +565,8 @@ class TestLuau(unittest.TestCase):
             self.assertEqual(norm(self.py(wolaj(self.it, self.L, "ranking", gracze, n)[0])), norm(LB.ranking(gracze, n)))
             for w in LB.ranking(gracze, n):
                 self.assertEqual(wolaj(self.it, self.L, "wiersz", w)[0], LB.wiersz(w))
+        for x in (0, 7, 131.5, 9999, 10000, 10959, 99999, 123456, 999999, 1000000, 12345678, 2.5e9, 1.5e12, 4.2e15):
+            self.assertEqual(wolaj(self.it, self.L, "liczba", x)[0], LB.liczba(x), x)
         for _ in range(150):
             powod = rnd.choice(sorted(D["teksty"]) + ["inne"])
             z = rnd.uniform(0, 6)
