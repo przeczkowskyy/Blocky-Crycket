@@ -2078,3 +2078,17 @@ Gra: bc
 - Pozostałe produkty z wariantu środkowego (STARTER, VIP, 2X EXP, 2X FISH, +2 PEN SLOTS, ULTIMATE) nie są w grze i ta decyzja ich nie obejmuje; 2X EXP i ULTIMATE dalej czekają, aż gra potrwa ok. 6 h.
 - Do cofnięcia: cenę SKIP PASS zmienia się w Creator Hub (albo Open Cloud) bez kodu. Zmienię zdanie, jeśli pierwsze dane sprzedaży pokażą, że przy 399 R$ SKIP PASS prawie nikt nie kupuje, a AUTO PASS tak.
 - Rozstrzyga pytanie 236.
+
+### D-306 Nowe produkty za Robuxy: czasowe boosty, bez większego plecaka, mniej produktów (odpowiedź na pytanie 255)
+✅ zatwierdzona · monetyzacja / sklep · 2026-12-19 · źródło: Karol na czacie z agentem 19.12: „Ok, stwórzmy też czasowe bundle, na przykład, nie wiem, masz 2 razy expa, albo 2 razy farmę rybek na sekundę przez jakiś tam czas, albo takie czasowe też rzeczy. Nie podoba mi się większy plecak, nie wiem, czy to realnie przynosi jakąś wartość. Nie musi być aż tak dużo tych rzeczy, ale okej. Za dużo troszkę tego teraz zaproponowałeś, mi się wydaje.” · zdecydował: Karol 2026-12-19 (kierunek; lista niżej to wykonanie agenta, do zmiany jednym zdaniem)
+Gra: bc
+- Karol: czasowe boosty tak, BIG BAG nie, produktów mniej niż w wariancie (a) z pytania 255.
+- Agent wdraża najmniejszy zestaw zgodny z tym kierunkiem:
+  - STARTER PACK 99 R$ (raz na konto);
+  - VIP 249 R$;
+  - 2X EXP na zawsze 499 R$;
+  - **2X EXP na 30 min** (do kupowania wiele razy; cenę dobiera agent według kryterium z D-305, około 59 R$).
+- Odpadają: BIG BAG (Karol) oraz ULTIMATE i dodatki z wariantów (b) i (c) (Karol: „za dużo”). ULTIMATE można dodać później.
+- **2× Rybki na czas: wstrzymane**, bo kłóci się z D-015. Rybki idą na jajka, kuźnię, koło, sakwy, enchantera i mistrza gier, więc Rybki zdobyte dzięki Robuxom zrobiłyby z tych miejsc płatne losowania. Dodatkowo model po ×10 daje temu boostowi około 0 min oszczędności, bo Rybek jest nadmiar. Konflikt opisany w pytaniu 256.
+- Do cofnięcia: każdy produkt wyłącza się w Creator Hub bez kodu.
+- Rozstrzyga pytanie 255.

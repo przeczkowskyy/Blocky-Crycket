@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 13:10 · Claude Code u Karola (D-306: nowe produkty za Robuxy)
+- Karol o propozycji nowych produktów: czasowe boosty tak (np. 2× EXP, 2× farma Rybek na czas), większy plecak nie, „za dużo troszkę tego teraz zaproponowałeś”.
+- Zapisane jako D-306 (zdecydował: Karol 2026-12-19). Agent wdraża STARTER PACK 99, VIP 249, 2X EXP 499 i 2X EXP na 30 min. Odpadają BIG BAG i ULTIMATE.
+- 2× Rybki na czas jest wstrzymane: Rybki zdobyte za Robuxy zrobiłyby płatne losowania z jajek, kuźni i koła, wbrew D-015, a według modelu po ×10 boost nic nie skraca. Pytanie 256.
+- Pytanie 255 zamknięte.
+- Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Zadania]].
+
 ## 2026-12-19 12:50 · Claude Code u Karola (nowe produkty za Robuxy — propozycja)
 - Uwaga 9 Karola z gry na telefonie: „Dodajmy wiele więcej pasywek i passów do gry za Robuxy. Rybki też można kupić, material bundle w zależności jakie gracz ma krainy odblokowane.” Zrobiona propozycja do wyboru z cenami i liczbami. Bez kodu gry, bez produktów w Roblox i bez Studio.
 - **Jak liczone:** model przejścia po ×10 (nakładka z [[Tempo gry po ×10 — tabela (propozycja)]]), 30 graczy na produkt, dwa style gracza (trzy krainy bez zakupów 7,0 h i 5,2 h). Kryterium D-305 po ×10: przy AUTO PASS godzina oszczędzonej gry kosztuje 180 / 249 R$.

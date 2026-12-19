@@ -2729,3 +2729,14 @@ Szczegóły: przeszukanie dokładne (bryły ciała, goły kot i 6 ras w 9 klipac
 Gra: bc
 
 Szczegóły: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Nowe produkty (19.12, propozycja)” — tabele z liczbami. Liczone modelem przejścia po ×10 (30 graczy na produkt, dwa style gracza; trzy krainy bez zakupów 7,0 h i 5,2 h). Kryterium po ×10: przy AUTO PASS godzina oszczędzonej gry kosztuje 180 / 249 R$ (typowy / pospieszny); 2X EXP za 299 R$ byłby najtańszą drogą do skrócenia gry (104 R$), stąd 499. 2X FISH i +2 PEN SLOTS nic nie dają, bo Rybek jest za dużo — nie polecam. Zmienię zdanie o 2X EXP, jeśli pomiar w grze pokaże darmowe trzy krainy krótsze niż ok. 5 h; wtedy 2X EXP i ULTIMATE zdjąć ze sprzedaży w Creator Hub, bez kodu. Odpowiedź może łączyć warianty, np. „a + c”.
+**Odpowiedź:** Karol (czat z agentem, 2026-12-19): „Ok, stwórzmy też czasowe bundle, na przykład… 2 razy expa, albo 2 razy farmę rybek na sekundę przez jakiś tam czas… Nie podoba mi się większy plecak… Nie musi być aż tak dużo tych rzeczy, ale okej. Za dużo troszkę tego teraz zaproponowałeś.” Agent wdraża STARTER 99, VIP 249, 2X EXP 499 i 2X EXP na 30 min. Bez BIG BAG i ULTIMATE. 2× Rybki na czas jest wstrzymane (pytanie 256).
+Rozstrzyga: D-306
+
+## 256. Karol: 2× Rybki na czas — mimo zakazu płatnych losowań?
+- Karol 19.12 chce czasowego 2× farmy Rybek. D-015 (Karol 13.11) mówi, że losowania są tylko za walutę zdobytą w grze, bez Robuxów.
+- (a) **Zdanie agenta:** nie robimy. Po ×10 Rybek jest nadmiar, więc boost nic nie skraca, a łamie D-015.
+- (b) Robimy z blokadą zakupu dla graczy z ograniczeniem (PolicyService) i z oknami szans we wszystkich sześciu miejscach wydawania Rybek. To ok. 1–1,5 dnia pracy.
+- (c) Zamiast Rybek inny boost na czas bez losowania, np. 2× Diamenty z poziomów (Diamenty idą tylko na drzewko, gdzie nic nie jest losowe).
+Gra: bc
+
+Szczegóły: Rybki wydaje się na jajka, kuźnię, koło ulepszeń, sakwy biżuterii, enchantera i mistrza gier — wszystko to losowania. Według zasad Roblox losowanie za walutę, którą da się zdobyć za Robuxy, jest płatnym przedmiotem losowym: wymaga procentów przed zakupem (kuźnia pokazuje dziś „???” przy Unique, D-283) i osobnego traktowania graczy z ograniczeniem. Model przejścia po ×10 ([[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Nowe produkty (19.12, propozycja)”) daje 2X FISH ok. 0 min oszczędności, a paczkom Rybek ok. 15 min tylko w Lesie. Zmienię zdanie, jeśli po zmianie balansu Rybek zacznie brakować — wtedy boost ma wartość, ale dalej wymaga wariantu (b).
