@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-19 13:35 · Claude Code u Karola (nowe produkty za Robuxy — propozycja)
+## 2026-12-19 12:50 · Claude Code u Karola (nowe produkty za Robuxy — propozycja)
 - Uwaga 9 Karola z gry na telefonie: „Dodajmy wiele więcej pasywek i passów do gry za Robuxy. Rybki też można kupić, material bundle w zależności jakie gracz ma krainy odblokowane.” Zrobiona propozycja do wyboru z cenami i liczbami. Bez kodu gry, bez produktów w Roblox i bez Studio.
 - **Jak liczone:** model przejścia po ×10 (nakładka z [[Tempo gry po ×10 — tabela (propozycja)]]), 30 graczy na produkt, dwa style gracza (trzy krainy bez zakupów 7,0 h i 5,2 h). Kryterium D-305 po ×10: przy AUTO PASS godzina oszczędzonej gry kosztuje 180 / 249 R$.
 - **Wyniki:**
