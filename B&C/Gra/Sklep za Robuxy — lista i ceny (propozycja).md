@@ -46,6 +46,7 @@ Karol 18.12 wieczór: „Zaprojektuj i optymalizuj sklep roblox, tak aby faktycz
 ## W grze od 19.12 (D-306)
 > [!warning] Czekają na włączenie sprzedaży
 > Produkty istnieją w Roblox, ale są **zdjęte ze sprzedaży** (`isForSale = false`). Główny agent 19.12: „nie sprzedajemy czegoś, co jeszcze nie działa”. Kto publikuje grę z tym kodem, włącza je potem w Creator Hub albo przez Open Cloud. Do tego czasu okno sklepu ich nie pokazuje: pozycja zdjęta ze sprzedaży znika z okna sama.
+> **Aktualizacja 19.12 14:00:** wersja 1810 opublikowana, sprzedaż włączona (Open Cloud, sprawdzone GET-em).
 
 | Pozycja | Rodzaj | Numer w Roblox | Cena | Co daje |
 |---|---|---|---|---|
