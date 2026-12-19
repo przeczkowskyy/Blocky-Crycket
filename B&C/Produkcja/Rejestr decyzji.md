@@ -2092,3 +2092,11 @@ Gra: bc
 - **2× Rybki na czas: wstrzymane**, bo kłóci się z D-015. Rybki idą na jajka, kuźnię, koło, sakwy, enchantera i mistrza gier, więc Rybki zdobyte dzięki Robuxom zrobiłyby z tych miejsc płatne losowania. Dodatkowo model po ×10 daje temu boostowi około 0 min oszczędności, bo Rybek jest nadmiar. Konflikt opisany w pytaniu 256.
 - Do cofnięcia: każdy produkt wyłącza się w Creator Hub bez kodu.
 - Rozstrzyga pytanie 255.
+
+### D-307 Bez 2× Rybek na czas za Robuxy (odpowiedź na pytanie 256)
+✅ zatwierdzona · monetyzacja / sklep · 2026-12-19 · źródło: Karol na czacie z agentem 19.12: „okej a” (wariant (a) pytania 256) · zdecydował: Karol 2026-12-19
+Gra: bc
+- Czasowego 2× farmy Rybek nie sprzedajemy. D-015 zostaje bez zmian: losowania (jajka, kuźnia, koło, sakwy, enchanter, mistrz gier) tylko za Rybki zdobyte w grze.
+- Powód: po ×10 Rybek jest nadmiar, więc boost nic nie skraca (model przejścia: ok. 0 min). Rybki zdobyte dzięki Robuxom zrobiłyby z tych miejsc płatne losowania.
+- Wrócić do tematu, jeśli po zmianie balansu Rybek zacznie brakować. Wtedy wariant (b) pytania 256: blokada zakupu dla graczy z ograniczeniem i okna szans we wszystkich sześciu miejscach.
+- Rozstrzyga pytanie 256.

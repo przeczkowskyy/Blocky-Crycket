@@ -2740,3 +2740,5 @@ Rozstrzyga: D-306
 Gra: bc
 
 Szczegóły: Rybki wydaje się na jajka, kuźnię, koło ulepszeń, sakwy biżuterii, enchantera i mistrza gier — wszystko to losowania. Według zasad Roblox losowanie za walutę, którą da się zdobyć za Robuxy, jest płatnym przedmiotem losowym: wymaga procentów przed zakupem (kuźnia pokazuje dziś „???” przy Unique, D-283) i osobnego traktowania graczy z ograniczeniem. Model przejścia po ×10 ([[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Nowe produkty (19.12, propozycja)”) daje 2X FISH ok. 0 min oszczędności, a paczkom Rybek ok. 15 min tylko w Lesie. Zmienię zdanie, jeśli po zmianie balansu Rybek zacznie brakować — wtedy boost ma wartość, ale dalej wymaga wariantu (b).
+**Odpowiedź:** Karol (czat z agentem, 2026-12-19): „okej a” — nie robimy 2× Rybek na czas.
+Rozstrzyga: D-307

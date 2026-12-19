@@ -19,7 +19,7 @@ gra: bc
 - **Rybek nie sprzedajemy za Robuxy.** Dzięki temu jajka, kuźnia, koło ocen i sakwa nie są „płatnymi przedmiotami losowymi” w rozumieniu zasad Roblox. Szanse i tak pokazujemy (D-052, D-283).
 - **Sufit:** gracz z całym sklepem przechodzi grę ok. 2,5 raza szybciej. Strażników nie przeskakuje i nie ma niczego, czego nie zdobyłby darmowy gracz.
 - **19.12: nowe produkty do wyboru** (Karol: „Dodajmy wiele więcej pasywek i passów…”) — sekcja „Nowe produkty (19.12, propozycja)” niżej, wybór w pytaniu 255.
-- **19.12 po południu: D-306** (Karol: czasowe boosty tak, większy plecak nie, mniej produktów) — do wdrożenia: STARTER PACK 99, VIP 249, 2X EXP 499, 2X EXP na 30 min (cena według kryterium z D-305). Bez BIG BAG i ULTIMATE. 2× Rybki na czas wstrzymane, bo kłóci się z D-015 (pytanie 256).
+- **19.12 po południu: D-306** (Karol: czasowe boosty tak, większy plecak nie, mniej produktów) — do wdrożenia: STARTER PACK 99, VIP 249, 2X EXP 499, 2X EXP na 30 min (cena według kryterium z D-305). Bez BIG BAG i ULTIMATE. 2× Rybek na czas nie sprzedajemy (D-307, Karol 19.12: wariant (a) pytania 256).
 
 ## W grze od 18.12 (agent Karola, robocze)
 > [!success] Ceny przyjęte 19.12 (D-305)

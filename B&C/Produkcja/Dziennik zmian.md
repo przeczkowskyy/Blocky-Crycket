@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 13:25 · Claude Code u Karola (D-307: bez 2× Rybek na czas)
+- Karol na pytanie 256: „okej a”. Czasowego 2× farmy Rybek nie sprzedajemy, D-015 zostaje bez zmian. Zapisane jako D-307 (zdecydował: Karol 2026-12-19), pytanie 256 zamknięte.
+- Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Zadania]].
+
 ## 2026-12-19 13:10 · Claude Code u Karola (D-306: nowe produkty za Robuxy)
 - Karol o propozycji nowych produktów: czasowe boosty tak (np. 2× EXP, 2× farma Rybek na czas), większy plecak nie, „za dużo troszkę tego teraz zaproponowałeś”.
 - Zapisane jako D-306 (zdecydował: Karol 2026-12-19). Agent wdraża STARTER PACK 99, VIP 249, 2X EXP 499 i 2X EXP na 30 min. Odpadają BIG BAG i ULTIMATE.
