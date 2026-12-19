@@ -47,9 +47,9 @@ tags: [produkcja, zadania]
       - [ ] Uwagi Karola z gry na telefonie (19.12 po południu, 9 punktów; „Reszta na razie git”) · agent: Karol · #wysoki #gra/bc
         - [x] 1. Przybliżanie drzewka dwoma palcami — ekran migał · ✅ 2026-12-19 12:25 (drugi palec kończy przesuwanie mapy, przybliżanie bez skoków; `SkillTreeClient`)
         - [x] 2. Szuflada questów przyklejona do prawej krawędzi ekranu · ✅ 2026-12-19 12:25 (tło otwartej szuflady sięga krawędzi ekranu, treść w bezpiecznym obszarze; zakładka 29 × 31 → 33 × 36 px, przy krawędzi bezpiecznego obszaru, bo w poziomie na tej wysokości wypada wycięcie aparatu)
-        - [ ] 3. Białe prześwity w wycięciu ikon broni — agent w tle (wyszukanie, poprawka, ponowne wgranie)
+        - [x] 3. Białe prześwity w wycięciu ikon broni · ✅ 2026-12-19 12:30 (sprawdzone 459 ikon 2D, poprawione 67 — biel zamknięta w konturze: cięciwa łuku, kabłąki, ogniwa łańcuchów, między butami, wnętrza pasów; wgrane, numery podmienione; plansza `swiat/postacie/wynik/_ikony_przeswity/plansza_przed_po_1912.jpg`; commit 6a42b92b)
         - [x] 4. Grafiki, banery i dymki przez kilka sekund rozpikselowane · ✅ 2026-12-19 12:25 (102 grafiki walki, poradnika, bram i potworów wczytywane z góry na ekranie ładowania; lista z `tools/grafiki_do_wczytania.py`)
-        - [ ] 5. Za dużo tekstu w poradniku — zrzut od Karola nie doszedł; próba poradnika na telefonie krok po kroku
+        - [ ] 5. Za dużo tekstu w poradniku — zrzut od Karola nie doszedł. Próba poradnika na telefonie 12:27: 20/20, w każdym kroku jedna linijka celu i jeden dymek przy wskazanym przycisku — nadmiar jest pewnie w chwili, której próba nie pokazuje (pierwsza walka, scenka klucza przy bramie, nagrody naraz); czekam na zrzut albo opis chwili
         - [x] 7. Drzewko na telefonie: nie widać, co daje umiejętność · ✅ 2026-12-19 12:25 (stuknięcie heksa pokazuje dużą kartę z opisem, ok. 14 px; stuknięcie w puste miejsce ją chowa)
         - [x] 8. Przyciski w lewym górnym rogu nachodzą na czat i mikrofon Robloxa · ✅ 2026-12-19 12:25 (okna z zakładkami w lewym górnym rogu odsunięte w prawo od przycisków Robloxa, okno czatu na środku u góry; `CandyOkno`, `HUDClient`)
         - [ ] 9. Więcej pasywek i przepustek za Robuxy, Rybki, paczka materiałów według odblokowanych krain — propozycja z ceną (agent w tle), potem decyzja Karola
