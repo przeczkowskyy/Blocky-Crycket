@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 10:55 · Claude Code u Karola (wydanie 1793)
+- **Opublikowana wersja 1793 (10:52)**: poprawki starych broni zestawów (łuk przy trafieniu, radości i uniku bez wchodzenia w ciało, ogon goblina i kita elfa z dala od przedramienia, kołczan wyżej i ukośniej — commit 268a80b3) oraz zapasowa cena SKIP PASS 399 R$ (D-305). Kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
+- Otwarte: kołczan nad barkiem (pytanie 254 — zdanie głównego agenta: wariant (b), lotki nad barkiem kosztem kilku klatek przenikania przy strzale; agent od modeli zalecał (a)), warkocz elfa przy przejściu do strzału (osobne zadanie), kaptury Pustyni — runda 3 (raport w panelu).
+- Notatki: [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-19 10:45 · Claude Code u Karola (poprawki modeli starych broni zestawów po kontroli klatek 18.12)
 - Zadanie Karola z listy („leć wszystko z listy”), cztery poprawki po kontroli klatek z 18.12.
 - **Bone Cleaver** (`rycerz_bagno_miecz`): „lustro ikony” to ta sama płaska bryła oglądana z drugiej strony (obrót o 180° wokół rękojeści). Model w grze zostaje bez zmian (GLB bajt w bajt jak wgrany), kły dalej od kota. Plansza patrzy teraz od strony ikony: rękojeść w dole po lewej, kły na dolnej krawędzi. Odstęp od ciała bez zmian: chód +0,10, spoczynek +0,07, atak +0,06. Próba z klingą rozszerzaną ku sztychowi odrzucona: wykrzywiała bryłę, a kieł wchodził w głowę w bloku (−0,18).
