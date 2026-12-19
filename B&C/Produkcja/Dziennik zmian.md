@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 12:45 · Claude Code u Karola (wydanie 1801)
+- **Opublikowana wersja 1801 (12:42)**:
+  - poprawki z uwag Karola z gry na telefonie (drzewko, szuflada questów, przyciski Robloxa, czat, wczytywanie grafik — commit 184da3b8);
+  - 67 ikon przedmiotów bez białych prześwitów (commit 6a42b92b).
+- Kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
+- Próba poradnika na telefonie przed wydaniem: 20/20.
+- Notatki: [[Zadania]].
+
 ## 2026-12-19 12:30 · Claude Code u Karola (uwagi z gry na telefonie)
 - Karol zagrał na telefonie i podał 9 uwag („Reszta na razie git”). Zrobione w kodzie, wdrożone do Studio i zmierzone na Galaxy A06 (`tools/studio/ui_okna_telefon.py`); do graczy trafi z najbliższą publikacją:
   - **Drzewko:**
