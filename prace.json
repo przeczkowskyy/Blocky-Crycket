@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-19T16:43:56+01:00",
- "prace": [
-  {
-   "id": "kolczan-bark-b",
-   "tytul": "Kołczan: lotki nad barkiem (wariant B)",
-   "stan": "w_toku",
-   "etap": "Publikacja gry",
-   "start": "2026-12-19T16:23:26+01:00",
-   "koniec_szacowany": "2026-12-19T17:08:56+01:00",
-   "aktualizacja": "2026-12-19T16:43:56+01:00",
-   "obszary": [
-    "swiat/postacie/bronie_gladkie_stare_zestawy.py",
-    "swiat/postacie/wynik/bronie_gladkie/zwiadowca_*",
-    "studio:BronieKlas"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-19T16:55:38+01:00",
+ "prace": []
 }
