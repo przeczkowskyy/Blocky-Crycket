@@ -2720,3 +2720,12 @@ Szczegóły: liczby i założenia w [[Tempo gry po ×10 — tabela (propozycja)]
 Gra: bc
 
 Szczegóły: przeszukanie dokładne (bryły ciała, goły kot i 6 ras w 9 klipach łuku walki, 7 ras w klipach świata). Dzisiejsze położenie: odstęp od ciała ≥ +0,02 na wszystkich ciałach. Dawne (65°, niżej) miało +0,006. Ogon w radości i uniku zajmuje miejsce pod lewą łopatką, więc dolny koniec też nie może zejść niżej w lewo. Zmiana położenia to dwie liczby w `swiat/postacie/bronie_gladkie_stare_zestawy.py` (`KOLCZAN_POS`, `KOLCZAN_ROT`), potem `bronie_stare_zestawy_sklep.py zapisz` i atrybuty `KotPos`/`KotRot` części `Kolczan` w `BronieKlas`. Plansza przed/po z 19.12: `swiat/postacie/wynik/_pilot_stare_bronie/plansza_poprawki_1912.jpg`.
+
+## 255. Karol: nowe produkty za Robuxy — który zestaw na start?
+- (a) **Zdanie agenta:** pięć karnetów bez losowań — 2X EXP 499, VIP 249, STARTER PACK 99, BIG BAG 99, ULTIMATE 799 (VIP + 2X EXP + AUTO PASS). Każdy spełnia kryterium z D-305. Praca ok. 1,5–2 dni.
+- (b) (a) i do tego SWIFT PAWS 149, MASTER SMITH 249 (kuźnia z każdego miejsca), +1 PET 149 — ok. 1 dzień więcej. Gracz z całym sklepem przejdzie trzy krainy ok. 6 razy szybciej (dziś 2,5 raza).
+- (c) (a) i paczki składników z najwyższej odblokowanej krainy za 49 / 149 / 349 R$. Prawie nie skracają gry, a wymagają okna ODDS w kuźni z wszystkimi przedmiotami i Unique z nazwy (zmienia „???” z D-283) oraz blokady w krajach z ograniczeniem — ok. 1–1,5 dnia więcej.
+- Paczek Rybek nie polecam teraz: poza Lasem nic nie dają, a jajka, kuźnia, koło, sakwy, enchanter i mistrz gier stałyby się płatnymi losowaniami (wbrew D-015).
+Gra: bc
+
+Szczegóły: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Nowe produkty (19.12, propozycja)” — tabele z liczbami. Liczone modelem przejścia po ×10 (30 graczy na produkt, dwa style gracza; trzy krainy bez zakupów 7,0 h i 5,2 h). Kryterium po ×10: przy AUTO PASS godzina oszczędzonej gry kosztuje 180 / 249 R$ (typowy / pospieszny); 2X EXP za 299 R$ byłby najtańszą drogą do skrócenia gry (104 R$), stąd 499. 2X FISH i +2 PEN SLOTS nic nie dają, bo Rybek jest za dużo — nie polecam. Zmienię zdanie o 2X EXP, jeśli pomiar w grze pokaże darmowe trzy krainy krótsze niż ok. 5 h; wtedy 2X EXP i ULTIMATE zdjąć ze sprzedaży w Creator Hub, bez kodu. Odpowiedź może łączyć warianty, np. „a + c”.

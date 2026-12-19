@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 13:35 · Claude Code u Karola (nowe produkty za Robuxy — propozycja)
+- Uwaga 9 Karola z gry na telefonie: „Dodajmy wiele więcej pasywek i passów do gry za Robuxy. Rybki też można kupić, material bundle w zależności jakie gracz ma krainy odblokowane.” Zrobiona propozycja do wyboru z cenami i liczbami. Bez kodu gry, bez produktów w Roblox i bez Studio.
+- **Jak liczone:** model przejścia po ×10 (nakładka z [[Tempo gry po ×10 — tabela (propozycja)]]), 30 graczy na produkt, dwa style gracza (trzy krainy bez zakupów 7,0 h i 5,2 h). Kryterium D-305 po ×10: przy AUTO PASS godzina oszczędzonej gry kosztuje 180 / 249 R$.
+- **Wyniki:**
+  - na start polecam pięć karnetów bez losowań: 2X EXP 499 (za 299 byłby najtańszą drogą), VIP 249 (+10% doświadczenia, 6. miejsce w zagrodzie, 30 Diamentów dziennie), STARTER PACK 99, BIG BAG 99, ULTIMATE 799 (VIP + 2X EXP + AUTO);
+  - opcjonalnie SWIFT PAWS 149, MASTER SMITH 249, +1 PET 149 — spełniają kryterium, ale mnożą się z AUTO i SKIP: gracz z całym sklepem przeszedłby trzy krainy ok. 6 razy szybciej (dziś 2,5 raza, z zestawem na start ok. 4);
+  - paczki składników (z najwyższej odblokowanej krainy, 24 / 80 / 200 sztuk za 49 / 149 / 349 R$) prawie nie skracają gry, a robią z kuźni płatne losowanie — najpierw okno ODDS w kuźni z wszystkimi przedmiotami i Unique z nazwy (zmienia „???” z D-283);
+  - paczki Rybek pomagają tylko w Lesie (ok. −15 min), od Bagna nic; robią płatne losowania z sześciu miejsc wydawania Rybek — nie polecam teraz; 2X FISH i +2 PEN SLOTS też nic nie dają.
+- Zasady Roblox o płatnych losowaniach (strona Roblox z 18.12) opisane w notatce: co się liczy, co już jest w grze, czego brakuje przed sprzedażą.
+- Pliki: nowe narzędzie analizy `swiat/przejscie_gry/produkty_po_x10.py` (kopia nakładki ×10 z produktami; nie kod gry).
+- Notatki: [[Sklep za Robuxy — lista i ceny (propozycja)]] (nowa sekcja „Nowe produkty (19.12, propozycja)”, status bez zmian: propozycja), [[Pytania otwarte]] (pytanie 255), [[Zadania]] (uwaga 9).
+
 ## 2026-12-19 12:45 · Claude Code u Karola (wydanie 1801)
 - **Opublikowana wersja 1801 (12:42)**:
   - poprawki z uwag Karola z gry na telefonie (drzewko, szuflada questów, przyciski Robloxa, czat, wczytywanie grafik — commit 184da3b8);
