@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-19 09:20 · Claude Code u Karola (tabela tempa po ×10)
+- Zadanie Karola z listy („leć wszystko z listy”): ile trwa każda kraina po statystykach ×10 wobec celu D-280 (ok. 6 h na trzy krainy). Model przejścia na plikach gry (`swiat/przejscie_gry/dlugosc_z_plikow.py` → `balans_v5.py`, silnik walki) z nakładką w pamięci: katalogi przedmiotów ×10, bez darmowego pomijania (D-291), tempo z drzewka (D-292), Pustynia jako czwarta kraina. Plików gry i narzędzi nie zmieniałem.
+- Wynik: ×10 nie zmieniło tempa (stare założenia 5,4 h jak 14.12). Na zasadach z 16.12 trzy krainy trwają 6,9 h u gracza, który dobija do poziomu Strażnika, i 4,6 h u gracza, który idzie na Strażnika przy pierwszej szansie (Strażnik Dżungli Lv 45 pada na ok. 30. poziomie, Pustyni Lv 65 na ok. 44.). Pustynia dokłada 1,2–2,8 h. Rybki nie hamują: po Dżungli ok. 130 tys. zapasu.
+- Propozycje (do decyzji Karola, nic nie wdrożone): próg poziomu przed Strażnikiem (Bagno 20, Dżungla 40, Pustynia 55) i tempo ×2 po Strażniku Lasu (zmienia D-292) — oba style 5,8–6,3 h; droższe wykucie w Dżungli i Pustyni jako wydatek Rybek (czas bez zmian). Sprawdzone i odradzane: mniejszy łup składników, Strażnicy ×1,3.
+- Notatki: [[Tempo gry po ×10 — tabela (propozycja)]] (nowa, `status: propozycja`).
+
 ## 2026-12-19 04:00 · Claude Code u Karola (sesja nocna: łup przed końcem walki, próba S04; wydanie 1776)
 - Próba stanu gracza oblewała S04 od 16.12: w pierwszej walce Złoto i XP trafiały do atrybutów ok. 1,8 s po starcie walki, a nie po powrocie HUD. Dziennik przełączeń HUD i Złota w próbie pokazał, że łupu nie wypłacał zegar ani zgłoszenie „HUD widać”, tylko podgląd statystyk okna ekwipunku: `EquipmentPanelClient` pytał serwer (`PodgladBohatera` → `StanGracza/Sygnaly/Bohater`) także przy zamkniętym oknie (zmiana atrybutu, synchronizacja kuźni), a każde takie zapytanie wypłaca łup poprzedniej walki.
 - Poprawka w `src/client/EquipmentPanelClient.client.luau` (plik Pawła, oznaczony „Karol 19.12 (zadanie: regresja, próba S04)”): podgląd tylko przy otwartym oknie; po otwarciu i tak pobiera się od nowa. Mniej zapytań do serwera w tle. Próba stanu gracza: S04 OK (wszystkie trzy klasy), Złoto rośnie razem z powrotem HUD; reszta bez zmian. `swiat/stan_gracza/testy/proba_play.py` zapisuje teraz ten dziennik (`S04_dziennik_hud`).
