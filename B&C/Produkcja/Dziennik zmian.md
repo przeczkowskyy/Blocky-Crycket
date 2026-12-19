@@ -12,6 +12,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
   - 67 ikon przedmiotów bez białych prześwitów (commit 6a42b92b).
 - Kontrola przed wydaniem zgodna, wersja potwierdzona znacznikiem wydania.
 - Próba poradnika na telefonie przed wydaniem: 20/20.
+- Po wydaniu: w Studio podmienione stare numery ikon w atrybutach 14 broni w `ReplicatedStorage/BronieKlas` (slot broni na dole ekranu pokazywał jeszcze starą ikonę z prześwitem); do graczy z następną publikacją.
 - Notatki: [[Zadania]].
 
 ## 2026-12-19 12:30 · Claude Code u Karola (uwagi z gry na telefonie)
