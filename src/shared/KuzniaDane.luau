@@ -104,7 +104,9 @@ end
 -- D-283, Karol 15.12: szanse rzadkości STAŁE (ułamki; ta sama tabela przy każdym wykuciu, podnosi je tylko drzewko
 -- gracza). Prawdziwe liczby przychodzą z serwera (odpowiedź „stan” / „szanse”) — ta kopia z swiat/kuznia/ustawienia.json
 -- (szanse.stale, liczby robocze) służy atrapie i pierwszemu rysowaniu okna, zanim serwer odpowie.
-Dane.SZANSE_STALE = { Common = 0.635, Rare = 0.25, Epic = 0.085, Legendary = 0.025, Unique = 0.005 }
+-- Karol 20.12 (zadanie: D-309 litość Legendary): Legendary 2,5% → 2% (różnica do Common). Ukrytej litości okno nie
+-- pokazuje — liczy ją tylko serwer przy rzucie; tu zawsze szanse bazowe.
+Dane.SZANSE_STALE = { Common = 0.64, Rare = 0.25, Epic = 0.085, Legendary = 0.02, Unique = 0.005 }
 function Dane.szanseStale(): { [string]: number }
 	return table.clone(Dane.SZANSE_STALE)
 end

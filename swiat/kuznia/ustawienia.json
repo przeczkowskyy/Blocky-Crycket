@@ -187,7 +187,8 @@
   },
   "szanse": {
     "_komentarz": "D-283 (Karol 15.12.2026): szanse rzadkości STAŁE — ta sama tabela przy każdym wykuciu, niezależnie od składników (liczby robocze, status propozycja; symulacja w notatce D-283). Unique: stała mała szansa, widoczna w oknie jako procent, przedmiot jako „???”. Ochrona (pierwsze wykucie Rare, Epic po 10 bez Epica) działa jak dotąd.",
-    "stale": {"common": 63.5, "rare": 25, "epic": 8.5, "legendary": 2.5, "unique": 0.5},
+    "_D309": "D-309 (Karol 20.12.2026): Legendary 2,5% → 2% (różnica do Common); po pechowej serii rośnie ukryta litość (ochrona.litosc). Okno pokazuje te szanse bazowe — licznika i litości nie widać.",
+    "stale": {"common": 64, "rare": 25, "epic": 8.5, "legendary": 2, "unique": 0.5},
     "drzewko": {
       "_komentarz": "Punkt zaczepienia na drzewko gracza (D-283: „chyba że zostaną te szanse ulepszone w drzewku gracza”). Dziś drzewko (src/shared/SkillTreeData.luau) nie ma węzłów szans kuźni — premia = 0. Serwer czyta atrybuty gracza <atrybut><rzadkość> (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego Legendary), każdy najwyżej maks, dodane punkty zabiera Common. Węzeł drzewka ma tylko publikować taki atrybut (jak DrzewkoZnalezisko).",
       "atrybut": "DrzewkoKuzni_",
@@ -203,7 +204,9 @@
       "unique": [["unique"], ["legendary"], ["epicki", "rzadki", "zwykly"]]
     }
   },
-  "ochrona": {"pierwszeWykucie": "rare", "bezEpikaMaks": 10, "gwarancjaPoLimicie": "epic"},
+  "_d309_komentarz": "D-309 (Karol 20.12.2026, zadanie agenta: litość Legendary): ochrona.litosc — UKRYTA litość. Licznik bezLegendy w zapisie gracza (jak bezEpika; stary zapis bez pola = 0) = wykucia od ostatniego Legendary albo Unique (wyższej lub równej rzadkosc); zeruje go Legendary albo Unique. Wykucie nr i (1 = pierwsze po ostatnim Legendary/Unique) ma Legendary = baza (z premią drzewka) + max(0, i − od) × naWykucie pkt %, dodane punkty zabrane po kolei z listy zabiera (Common, potem Rare, potem Epic); Unique bez litości. Działa tylko w rzucie serwera — okno (stan, szanse) pokazuje szanse bazowe. Ochrona Epica działa dalej (gwarancja nakłada się po litości). Model: symulacja_d309.py.",
+  "ochrona": {"pierwszeWykucie": "rare", "bezEpikaMaks": 10, "gwarancjaPoLimicie": "epic",
+    "litosc": {"rzadkosc": "legendary", "od": 60, "naWykucie": 2, "zabiera": ["common", "rare", "epic"]}},
   "rzadkosci": {
     "kolejnosc": ["common", "rare", "epic", "legendary", "unique"],
     "_kolor_komentarz": "kolor (scenki, etap 2): paleta rzadkości gry z pakietu petów (swiat/pety_proba: Common B8C2CC, Rare 4FB3FF, Epic C27BFF, Legendary FFC23D); Unique — propozycja (czerwień).",

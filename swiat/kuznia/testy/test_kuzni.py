@@ -217,6 +217,8 @@ class TestLustra(unittest.TestCase):
             dane = LK.dodaj_skladniki(D, dane, {i: los.randint(2, 8) for i in ids if los.random() < 0.8})
             dane["wykuc"] = los.choice([0, 1, 5, 20])
             dane["bezEpika"] = los.randint(0, 11)
+            # Karol 20.12 (zadanie: D-309 litość Legendary): licznik litości przed progiem, na progu, w litości, pewność
+            dane["bezLegendy"] = los.choice([0, 0, 30, 59, 60, 61, 75, 90, 108, 150])
             wsad = {}
             for i in los.sample(ids, los.choice([1, 2, 3, 4, 4, 4, 5])):
                 wsad[i] = los.choice([1, 2, 3, 4, 4, 4, 4, 5])
@@ -288,6 +290,9 @@ class TestRegul(unittest.TestCase):
             ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=3), None, w)
             self.assertTrue(ok)
             self.assertEqual(o["szanse"], s)                    # składnik nie zmienia rzadkości
+            # Karol 20.12 (zadanie: D-309 litość Legendary): okno (ocena) pokazuje bazę także w środku litości
+            ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=90, bezLegendy=75), None, w)
+            self.assertEqual(o["szanse"], s)
         maks = D["szanse"]["drzewko"]["maks"]
         p = LK.szanse_stale(D, {"legendary": 1.5, "epic": 999, "rare": -5, "x": 4})
         self.assertAlmostEqual(p["legendary"], T["legendary"] + 1.5, places=6)
@@ -379,8 +384,89 @@ class TestRegul(unittest.TestCase):
         for r in rz[1:]:
             bez = 0 if r in ("epic", "legendary", "unique") else bez + 1
             self.assertLessEqual(bez, 10)
-        self.assertGreater(rz.count("common") / len(rz), 0.5)  # D-283: stałe 63,5% Common (minus ochrona)
+        self.assertGreater(rz.count("common") / len(rz), 0.5)  # D-283 / D-309: 64% Common (minus ochrona i litość)
         self.assertLess(rz.count("common") / len(rz), 0.7)
+
+    def test_4k_litosc_legendary(self):
+        """Karol 20.12 (zadanie: D-309 litość Legendary): baza 2%; wykucie nr i od ostatniego Legendary/Unique ma
+        Legendary 2 + max(0, i − 60) × 2 pkt % (61. → 4%, 62. → 6%), punkty z Common, potem Rare, Epic; Unique stałe
+        0,5%; premia drzewka dodaje się; ochrona Epica działa dalej; licznik zeruje Legendary albo Unique, stary zapis
+        bez pola = 0; okno (ocena, widok serwera) pokazuje bazę, licznik nigdzie nie wychodzi do klienta."""
+        T = D["szanse"]["stale"]
+        self.assertEqual((T["legendary"], T["common"], T["rare"], T["epic"], T["unique"]), (2, 64, 25, 8.5, 0.5))
+        Li = D["ochrona"]["litosc"]
+        self.assertEqual((Li["rzadkosc"], Li["od"], Li["naWykucie"]), ("legendary", 60, 2))
+        pelne = LK.dodaj_skladniki(D, LK.nowe(D), {"kula_slime": 4})
+        tok = {"las": 9}
+
+        def plan(n, bez_epika=0, premia=None):
+            ok, pl = LK.plan(D, dict(pelne, wykuc=200, bezEpika=bez_epika, bezLegendy=n), "wojownik", "las", "Weapon",
+                             {"kula_slime": 4}, tok, 10, premia)
+            self.assertTrue(ok, pl)
+            self.assertAlmostEqual(sum(pl["szanse"].values()), 100, places=6)
+            return pl["szanse"]
+        for n in (0, 30, 59):                                   # wykucia 1–60: baza
+            self.assertEqual(plan(n), LK.szanse_stale(D, None))
+        for n, leg in ((60, 4), (61, 6), (75, 34), (100, 84)):  # wykucie 61 → 4%, 62 → 6%, 76 → 34%, 101 → 84%
+            s = plan(n)
+            self.assertAlmostEqual(s["legendary"], leg, places=6)
+            self.assertAlmostEqual(s["unique"], 0.5, places=6)
+            self.assertAlmostEqual(s["epic"], 8.5, places=6)
+            self.assertAlmostEqual(s["common"] + s["rare"], 89 - (leg - 2), places=6)
+        s = plan(100)                                           # Common skończony → z Rare
+        self.assertEqual(s["common"], 0)
+        self.assertAlmostEqual(s["rare"], 7, places=6)
+        for n in (108, 150):                                    # wszystko poniżej zabrane → Legendary albo Unique pewne
+            s = plan(n)
+            self.assertEqual((s["common"], s["rare"], s["epic"]), (0, 0, 0))
+            self.assertAlmostEqual(s["legendary"], 99.5, places=6)
+        s = plan(75, bez_epika=10)                              # ochrona Epica nakłada się po litości
+        self.assertEqual((s["common"], s["rare"]), (0, 0))
+        self.assertAlmostEqual(s["epic"], 65.5, places=6)
+        self.assertAlmostEqual(s["legendary"], 34, places=6)
+        s = plan(60, premia={"legendary": 1.5})                 # premia drzewka dodaje się jak dotąd
+        self.assertAlmostEqual(s["legendary"], 2 + 1.5 + 2, places=6)
+        self.assertAlmostEqual(s["common"], 64 - 1.5 - 2, places=6)
+        # licznik 75: jedno wykucie 34%, ale Legendary (albo Unique) w ciągu 10 kolejnych wykuć prawie pewna (≥ 99%)
+        bez = 1.0
+        for n in range(75, 85):
+            s = plan(n)
+            bez *= 1 - (s["legendary"] + s["unique"]) / 100
+        self.assertLess(bez, 0.01)
+        # licznik: Legendary i Unique zerują, reszta +1 (Epic zeruje tylko ochronę Epica); stary zapis bez pola = 0
+        d = dict(pelne, wykuc=200, bezLegendy=75)
+        ok, pl = LK.plan(D, d, "wojownik", "las", "Weapon", {"kula_slime": 4}, tok, 10)
+        for x, r, po in ((0.1, "common", 76), (0.5, "rare", 76), (0.6, "epic", 76), (0.9, "legendary", 0),
+                         (0.999, "unique", 0)):
+            w, e, _n = LK.wykonaj(D, d, pl, {"kula_slime": 4}, [x] + [0.5] * 12, 0)
+            self.assertEqual((e["rzadkosc"], w["bezLegendy"]), (r, po), x)
+        stary = {k: v for k, v in d.items() if k != "bezLegendy"}
+        self.assertEqual(LK.czyste(D, stary)["bezLegendy"], 0)
+        self.assertEqual(LK.czyste(D, d)["bezLegendy"], 75)
+        for zle in (-1, 2.5, "75", True):
+            self.assertEqual(LK.czyste(D, dict(d, bezLegendy=zle))["bezLegendy"], 0)
+        self.assertEqual(LK.nowe(D)["bezLegendy"], 0)
+        # rozkład na logice gry (symulacja_d309.py, mniej graczy): średnio ok. 33 wykuć do Legendary albo Unique,
+        # 90% graczy do ok. 68, nikt ponad 109 (od 109. wykucia Legendary albo Unique jest pewna)
+        SY = _modul("symulacja_d309", os.path.join(PAKIET, "symulacja_d309.py"))
+        r = SY.licz(D, 1500, 309)
+        lu, le = r["legendaLubUnique"], r["legenda"]
+        self.assertTrue(30 <= lu["srednia"] <= 36, lu)
+        self.assertTrue(62 <= lu["p90"] <= 74, lu)
+        self.assertLessEqual(lu["maks"], 109, lu)
+        self.assertTrue(36 <= le["srednia"] <= 44, le)
+        # serwer: okno dostaje szanse z oceny / bez litości, licznik nie wychodzi do klienta
+        s = czytaj(ZRODLA, "SerwerKuzni.server.luau")
+        self.assertNotIn("bezLegendy", s)
+        self.assertNotIn("L.litosc", s)
+        self.assertNotIn("L.szanseZLitoscia", s)
+        f = s[s.index('elseif akcja == "szanse" then'):]
+        self.assertIn("L.ocena(D, st.dane", f[:600])
+        f = s[s.index("local function widok("):s.index("local function widok(") + 3000]
+        self.assertIn("L.szanseZGwarancja(D, L.szanseStale(D, premiaDrzewka(gracz)), L.gwarancja(D, st.dane))", f)
+        f = s[s.index("local function wykuj("):s.index("local function zaloz(")]
+        r_ = f[f.rindex("return {"):]
+        self.assertNotIn("szanse", r_)
 
     def test_4e_statystyki(self):
         pid = "dzungla_kij_do_selfie"      # 6.12.2026: dawny rycerz_dzungla_miecz wypadł z puli (propozycja Karola 5.12)

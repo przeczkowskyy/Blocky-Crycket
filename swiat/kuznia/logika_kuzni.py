@@ -6,7 +6,7 @@ przypadki wzorcowe z dane.py i losowe wywołania w testach dawały w obu języka
 D = słownik danych z dane.py (to samo, co trafia do DaneKuzni.luau). „dane” = tabela pakietu „kuznia” w profilu
 StanGracza (Sygnaly/DanePakietu):
     { wersja, skladniki = {id: n}, egzemplarze = [ {uid, id, rzadkosc, statystyki, kraina, kiedy, zaklecie?} ],
-      zalozone = {slot: uid}, odkryte = {id: True}, wykuc, bezEpika, nastepny, bilansTokenow = {kraina: n} }
+      zalozone = {slot: uid}, odkryte = {id: True}, wykuc, bezEpika, bezLegendy, nastepny, bilansTokenow = {kraina: n} }
 Funkcje zmieniające zwracają NOWĄ tabelę (serwer podmienia swoją po udanym zapisie). Losy podaje serwer (Random):
 losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] rzut i-tej statystyki z D["statystyki"], losy[3 + len] dodatkowa,
 losy[6 + 2·len] skok na następny szczebel puli (D-283; numeracja od 1 jak w Luau).
@@ -38,7 +38,8 @@ def zaokr4(v):
 def nowe(D):
     # Karol 18.12 (zadanie: statystyki ×10): skalaStatystyk = skala, w której są liczby egzemplarzy (D["skalaStatystyk"])
     return {"wersja": D["wersjaDanych"], "skladniki": {}, "egzemplarze": [], "zalozone": {}, "odkryte": {},
-            "wykuc": 0, "bezEpika": 0, "nastepny": 1, "bilansTokenow": {}, "skalaStatystyk": D["skalaStatystyk"]}
+            "wykuc": 0, "bezEpika": 0, "bezLegendy": 0, "nastepny": 1, "bilansTokenow": {},
+            "skalaStatystyk": D["skalaStatystyk"]}   # Karol 20.12 (zadanie: D-309 litość Legendary): bezLegendy
 
 
 def mnoznik_skali(D, v):
@@ -144,7 +145,7 @@ def czyste(D, v):
         for pid, x in o.items():
             if isinstance(pid, str) and pid in D["przedmioty"] and x is True:
                 w["odkryte"][pid] = True
-    for pole in ("wykuc", "bezEpika"):
+    for pole in ("wykuc", "bezEpika", "bezLegendy"):   # Karol 20.12 (zadanie: D-309 litość Legendary): + bezLegendy
         if _calkowita(v.get(pole), 0, 1000000000):
             w[pole] = v[pole]
     if _calkowita(v.get("nastepny"), 1, 1000000000):
@@ -296,6 +297,35 @@ def szanse_z_gwarancja(D, s, gw):
             break
         przed = przed + s[r]
         w[r] = 0
+    return w
+
+
+# Karol 20.12 (zadanie: D-309 litość Legendary): UKRYTA litość — tylko rzut serwera (plan), okno pokazuje bazę.
+def litosc(D, dane):
+    """Punkty procentowe litości dla najbliższego wykucia: wykucie nr i = bezLegendy + 1 od ostatniego Legendary albo
+    Unique; max(0, i − od) × naWykucie. Brak litości w danych albo licznika w zapisie = 0."""
+    Li = D["ochrona"].get("litosc")
+    if Li is None or not isinstance(dane, dict):
+        return 0
+    n = dane.get("bezLegendy")
+    if not _liczba(n):
+        n = 0
+    return max(0, n + 1 - Li["od"]) * Li["naWykucie"]
+
+
+def szanse_z_litoscia(D, s, punkty):
+    """Szanse + punkty litości dla rzadkości litości, zabrane po kolei z listy zabiera (Common, potem Rare, Epic);
+    gdy niższe rzadkości się skończą, litość rośnie tylko o to, co zabrano."""
+    w = dict(s)
+    Li = D["ochrona"].get("litosc")
+    if Li is None or not _liczba(punkty) or punkty <= 0:
+        return w
+    zostalo = punkty
+    for r in Li["zabiera"]:
+        z = min(w.get(r, 0), zostalo)
+        w[r] = w.get(r, 0) - z
+        zostalo = zostalo - z
+    w[Li["rzadkosc"]] = w[Li["rzadkosc"]] + (punkty - zostalo)
     return w
 
 
@@ -576,6 +606,11 @@ def plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom=1, premia=None):
     o["slot"] = slot
     o["pula"] = p
     o["poziom"] = poziom if _liczba(poziom) else 1
+    # Karol 20.12 (zadanie: D-309 litość Legendary): rzut idzie z ukrytą litością (ocena — okno — zostaje przy bazie);
+    # gwarancja ochrony nakłada się po litości
+    lit = litosc(D, dane)
+    if lit > 0:
+        o["szanse"] = szanse_z_gwarancja(D, szanse_z_litoscia(D, szanse_stale(D, premia), lit), o.get("gwarancja"))
     return True, o
 
 
@@ -622,6 +657,13 @@ def wykonaj(D, dane, pl, wsad, losy, kiedy):
         w["bezEpika"] = 0
     else:
         w["bezEpika"] += 1
+    # Karol 20.12 (zadanie: D-309 litość Legendary): licznik litości zeruje Legendary albo Unique
+    Li = D["ochrona"].get("litosc")
+    if Li is not None:
+        if ranga(D, r) >= ranga(D, Li["rzadkosc"]):
+            w["bezLegendy"] = 0
+        else:
+            w["bezLegendy"] = w.get("bezLegendy", 0) + 1
     return w, e, nowy
 
 

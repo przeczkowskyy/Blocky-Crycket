@@ -7,7 +7,8 @@
 	D = require(DaneKuzni). „dane” = tabela pakietu „kuznia” w profilu StanGracza (Sygnaly/DanePakietu):
 		{ wersja, skladniki = { [id] = n }, egzemplarze = { { uid, id, rzadkosc, statystyki, kraina, kiedy, zaklecie?,
 		  oceny? = { [statystyka] = "F"…"SSS" }, dod? = statystyka dodatkowa } },
-		  zalozone = { [slot] = uid }, odkryte = { [id] = true }, wykuc, bezEpika, nastepny, bilansTokenow = { [kraina] = n } }
+		  zalozone = { [slot] = uid }, odkryte = { [id] = true }, wykuc, bezEpika, bezLegendy, nastepny,
+		  bilansTokenow = { [kraina] = n } }
 	Funkcje zmieniające zwracają NOWĄ tabelę — serwer podmienia swoją po udanym zapisie. Losy podaje serwer:
 	losy[1] rzadkość, losy[2] przedmiot z puli, losy[2 + i] ocena i-tej statystyki z D.statystyki, losy[3 + #D.statystyki]
 	dodatkowa statystyka (Epic i wyżej), losy[4 + #D.statystyki] jej ocena, gdy przedmiot nie ma jej w bazie,
@@ -18,6 +19,7 @@
 	L.sprawdzWsad(D, wsad) → ok, powod, razem · L.krainaWykucia(D, kraina | nil, wsad) → kraina | nil
 	D-283 (Karol 15.12.2026, bez szczęścia): L.najlepszySkladnik(D, wsad) · L.szanseStale(D, premia?) · L.szansaWyzej(D, razem)
 	L.gwarancja(D, dane) · L.szanseZGwarancja(D, szanse, gw) · L.losujRzadkosc(D, szanse, los) · L.pula(D, klasa, slot, kraina)
+	D-309 (Karol 20.12.2026, ukryta litość Legendary): L.litosc(D, dane) → punkty · L.szanseZLitoscia(D, szanse, punkty)
 	L.drabina(D, pula, grupa) · L.szczebel(D, n, pozycja) · L.celWPuli(D, pula, r, pozycja, razem, poziom)
 	L.podglad(D, klasa, slot, kraina, wsad, poziom) · L.rzutStatystyk(D, id, rzadkosc, kraina, losy)
 	L.ocena(D, dane, kraina, wsad, premia?) → true, { kraina, skladnik, pozycja, razem, szansaWyzej, koszt, szanse,
@@ -76,8 +78,9 @@ end
 
 function L.nowe(D)
 	-- Karol 18.12 (zadanie: statystyki ×10): skalaStatystyk = skala, w której są liczby egzemplarzy (D.skalaStatystyk)
+	-- Karol 20.12 (zadanie: D-309 litość Legendary): bezLegendy = wykucia od ostatniego Legendary albo Unique
 	return { wersja = D.wersjaDanych, skladniki = {}, egzemplarze = {}, zalozone = {}, odkryte = {}, wykuc = 0,
-		bezEpika = 0, nastepny = 1, bilansTokenow = {}, skalaStatystyk = D.skalaStatystyk }
+		bezEpika = 0, bezLegendy = 0, nastepny = 1, bilansTokenow = {}, skalaStatystyk = D.skalaStatystyk }
 end
 
 -- Karol 18.12 (statystyki ×10): ile razy pomnożyć liczby egzemplarzy zapisu v — zapis bez pola skalaStatystyk (sprzed
@@ -235,7 +238,7 @@ function L.czyste(D, v)
 			end
 		end
 	end
-	for _, pole in { "wykuc", "bezEpika" } do
+	for _, pole in { "wykuc", "bezEpika", "bezLegendy" } do -- Karol 20.12 (zadanie: D-309 litość Legendary): + bezLegendy
 		if calkowita(v[pole], 0, 1000000000) then
 			w[pole] = v[pole]
 		end
@@ -441,6 +444,40 @@ function L.szanseZGwarancja(D, s, gw)
 		przed = przed + s[r]
 		w[r] = 0
 	end
+	return w
+end
+
+-- Karol 20.12 (zadanie: D-309 litość Legendary): UKRYTA litość — tylko rzut serwera (L.plan), okno pokazuje bazę.
+-- Punkty litości najbliższego wykucia: wykucie nr i = bezLegendy + 1 od ostatniego Legendary albo Unique;
+-- max(0, i − od) × naWykucie. Brak litości w danych albo licznika w zapisie = 0. Lustro: litosc w logika_kuzni.py
+function L.litosc(D, dane)
+	local Li = D.ochrona.litosc
+	if Li == nil or type(dane) ~= "table" then
+		return 0
+	end
+	local n = dane.bezLegendy
+	if not liczba(n) then
+		n = 0
+	end
+	return math.max(0, n + 1 - Li.od) * Li.naWykucie
+end
+
+-- szanse + punkty litości dla rzadkości litości, zabrane po kolei z listy zabiera (Common, potem Rare, Epic); gdy niższe
+-- rzadkości się skończą, litość rośnie tylko o to, co zabrano. Lustro: szanse_z_litoscia
+function L.szanseZLitoscia(D, s, punkty)
+	local w = kopia(s)
+	local Li = D.ochrona.litosc
+	if Li == nil or not liczba(punkty) or punkty <= 0 then
+		return w
+	end
+	local zostalo = punkty
+	for i = 1, #Li.zabiera do
+		local r = Li.zabiera[i]
+		local z = math.min(w[r] or 0, zostalo)
+		w[r] = (w[r] or 0) - z
+		zostalo = zostalo - z
+	end
+	w[Li.rzadkosc] = w[Li.rzadkosc] + (punkty - zostalo)
 	return w
 end
 
@@ -805,6 +842,12 @@ function L.plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom, premia)
 	o.slot = slot
 	o.pula = p
 	o.poziom = if liczba(poziom) then poziom else 1
+	-- Karol 20.12 (zadanie: D-309 litość Legendary): rzut idzie z ukrytą litością (ocena — okno — zostaje przy bazie);
+	-- gwarancja ochrony nakłada się po litości
+	local lit = L.litosc(D, dane)
+	if lit > 0 then
+		o.szanse = L.szanseZGwarancja(D, L.szanseZLitoscia(D, L.szanseStale(D, premia), lit), o.gwarancja)
+	end
 	return true, o
 end
 
@@ -844,6 +887,15 @@ function L.wykonaj(D, dane, pl, wsad, losy, kiedy)
 		w.bezEpika = 0
 	else
 		w.bezEpika += 1
+	end
+	-- Karol 20.12 (zadanie: D-309 litość Legendary): licznik litości zeruje Legendary albo Unique
+	local Li = D.ochrona.litosc
+	if Li ~= nil then
+		if L.ranga(D, r) >= L.ranga(D, Li.rzadkosc) then
+			w.bezLegendy = 0
+		else
+			w.bezLegendy = (w.bezLegendy or 0) + 1
+		end
 	end
 	return w, e, nowy
 end

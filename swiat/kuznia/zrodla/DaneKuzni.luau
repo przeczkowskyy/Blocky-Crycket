@@ -6206,10 +6206,15 @@ pustynia = {
 		zaklecie = { las = 150, bagno = 400, dzungla = 700, pustynia = 1000 },
 	},
 	szanse = {
-		stale = { common = 63.5, rare = 25, epic = 8.5, legendary = 2.5, unique = 0.5 },
+		stale = { common = 64, rare = 25, epic = 8.5, legendary = 2, unique = 0.5 },
 		drzewko = { atrybut = "DrzewkoKuzni_", maks = 10 },
 	},
-	ochrona = { pierwszeWykucie = "rare", bezEpikaMaks = 10, gwarancjaPoLimicie = "epic" },
+	ochrona = {
+		pierwszeWykucie = "rare",
+		bezEpikaMaks = 10,
+		gwarancjaPoLimicie = "epic",
+		litosc = { rzadkosc = "legendary", od = 60, naWykucie = 2, zabiera = { "common", "rare", "epic" } },
+	},
 	rzadkosci = {
 		kolejnosc = { "common", "rare", "epic", "legendary", "unique" },
 		common = { nazwa = "Common", mnoznik = 1, dodatkowe = 0, mnoznikDodatkowej = 1, kolor = "B8C2CC" },
@@ -6355,5 +6360,5 @@ koniec = "sfx_umiejetnosc_rzut",
 koniecMocny = "sfx_awans_poziom",
 },
 	},
-	skrot = "27226b79d1c7",
+	skrot = "c1ce21415405",
 }

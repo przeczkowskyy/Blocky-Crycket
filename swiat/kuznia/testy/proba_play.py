@@ -23,6 +23,8 @@ Warunki (tryb Edit): zbudowane Workspace/Kuznia, StanGracza, KowalProba, LasPasG
   K07 zakładanie: bez wymogu poziomu (D-255); K07c walka z bronią z kuźni (D-269: mnożnik i rozrzut); po awansie "zaloz" → wpis Modyfikatory źródła „kuznia” = egzemplarz minus
       przedmiot kowala w slocie, złożenie modyfikatorów walki zmienione o ten wpis; "zdejmij" → wpis znika
   K08 haczyk „wykuj z ziarnem” (Bagno, hełm) → egzemplarz
+  K08b ukryta litość (D-309, Karol 20.12): licznik bezLegendy w profilu rośnie o 1 przy wykuciu poniżej Legendary
+      (zeruje go Legendary albo Unique); okno („stan”) dostaje Legendary 2% i nie dostaje licznika
   K09 konsola bez błędów skryptów kuźni, stanu i kowala
 Wynik: testy/wynik_play.json.
 """
@@ -107,7 +109,8 @@ local s = w("stan")
 return js({ ok = s.ok, katalog = #(s.katalog or {}), odkryte = (function() local n = 0 for _, k in s.katalog or {} do if k.odkryty then n += 1 end end return n end)(),
 	przyklad = s.katalog and s.katalog[1], skladniki = s.skladniki, szanse = s.szanse, unique = s.unique, gwarancja = s.gwarancja,
 	tokeny = s.tokeny, rybki = s.rybki, koszty = s.koszty, granice = s.granice, egzemplarze = #(s.egzemplarze or {}),
-	klasa = s.klasa, klasaKatalogu = s.klasaKatalogu, pozycji = s.pozycji, wyzej = s.wyzej, poziomGracza = s.poziom })''',
+	klasa = s.klasa, klasaKatalogu = s.klasaKatalogu, pozycji = s.pozycji, wyzej = s.wyzej, poziomGracza = s.poziom,
+	licznikWOknie = s.bezLegendy ~= nil or s.dane ~= nil or s.litosc ~= nil }) -- Karol 20.12 (zadanie: D-309 litość Legendary)''',
     "zle": KL + '''
 local r = {}
 r.trzy = w("wykuj", "las", "Weapon", { kula_slime = 3 })
@@ -195,9 +198,11 @@ return js(w("zdejmij", s.egzemplarze[1].uid))''',
     "poZdjeciu": SRV + '''
 task.wait(2.5)
 local z = SG.Modyfikatory:Invoke("czytaj", g)
+local lPrzed = SK:Invoke("stan", g).dane.bezLegendy -- Karol 20.12 (zadanie: D-309 litość Legendary)
 local r = SK:Invoke("wykuj_ziarno", g, 42, "bagno", "Helmet", { komin_ropuchy = 4, pecherz_rechotka = 4 })
+local lPo = SK:Invoke("stan", g).dane.bezLegendy
 local zg = SK:Invoke("zgodnosc")
-return js({ zlozenie = z, ziarno = r, zgodnosc = { ok = zg.ok, n = zg.n }, liczniki = { wykuc = workspace.Kuznia:GetAttribute("LicznikWykuc"),
+return js({ zlozenie = z, ziarno = r, litosc = { przed = lPrzed, po = lPo }, zgodnosc = { ok = zg.ok, n = zg.n }, liczniki = { wykuc = workspace.Kuznia:GetAttribute("LicznikWykuc"),
 	odmow = workspace.Kuznia:GetAttribute("LicznikOdmow"), skladnikow = workspace.Kuznia:GetAttribute("LicznikSkladnikow") } })''',
 }
 
@@ -343,6 +348,14 @@ def main():
             zr = pz.get("ziarno") or {}
             ocen("K08 wykuj z ziarnem", zr.get("ok") and (zr.get("przedmiot") or {}).get("kraina") == "bagno",
                  json.dumps({"przedmiot": zr.get("przedmiot"), "liczniki": pz.get("liczniki")}, ensure_ascii=False))
+            # Karol 20.12 (zadanie: D-309 litość Legendary): licznik ukrytej litości w profilu, okno bez licznika
+            li = pz.get("litosc") or {}
+            rz8 = (zr.get("przedmiot") or {}).get("rzadkosc")
+            oczek_li = 0 if rz8 in ("legendary", "unique") else (li.get("przed") or 0) + 1
+            ocen("K08b ukryta litość (D-309)", isinstance(li.get("przed"), int) and li.get("po") == oczek_li
+                 and abs((sz.get("legendary") or 0) - 2) < 1e-6 and sn.get("licznikWOknie") is False,
+                 json.dumps({"licznik": li, "rzadkosc": rz8, "legendaryWOknie": sz.get("legendary"),
+                             "licznikWOknie": sn.get("licznikWOknie")}, ensure_ascii=False))
         finally:
             kon = s.call("get_console_output", {"studio_id": sid}, timeout=60)["text"]
             print("Play: stop")

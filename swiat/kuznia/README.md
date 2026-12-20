@@ -31,6 +31,7 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
 | `testy/test_kuzni.py` | testy bez Studio (dane, kontrola Luau, lustro Python ↔ Luau, reguły i balans) |
 | `testy/proba_play.py` | celowana próba w Play (K01–K09, z K07d — składnik wybiera przedmiot), wynik w `testy/wynik_play.json` |
 | `symulacja_d283.py`, `plansza_d283.py` | symulacja tempa D-283 (3 krainy × 250 walk, trzy sposoby wsadu, `--tabele` porównuje stałe szanse) i plansza PNG z jej wynikami |
+| `symulacja_d309.py` | symulacja ukrytej litości Legendary (D-309) na logice gry: wykucia nowego gracza do pierwszego Legendary albo Unique i do samego Legendary, dziś i dawniej (2,5% bez litości); domyślnie 40 000 graczy |
 | `testy/proba_play_enchanter.py` | próba etapu 2 w Play (E01–E11: enchanter, odmowy, Modyfikatory, scenki), wynik w `testy/wynik_play_enchanter.json` |
 
 ## Jak to działa (serwer rozstrzyga wszystko)
@@ -39,7 +40,7 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
   przegrana nic. Kod walk i stanu gracza bez zmian.
 - **Profil:** `StanGracza/Sygnaly/DanePakietu`, pakiet `kuznia`: `{ skladniki = {id = n}, egzemplarze = { {uid, id,
   rzadkosc, statystyki, kraina, kiedy, zaklecie?} }, zalozone = {slot = uid}, odkryte = {id = true}, wykuc, bezEpika,
-  nastepny, bilansTokenow }`. Najwyżej 80 egzemplarzy (`egzemplarzeMaks`).
+  bezLegendy, nastepny, bilansTokenow }` (`bezLegendy` — licznik ukrytej litości, D-309; zapis bez pola = 0). Najwyżej 80 egzemplarzy (`egzemplarzeMaks`).
 - **Skala statystyk (Karol 18.12, statystyki ×10, D-280):** pakiet ma pole `skalaStatystyk` (dziś 10, z `tools/walka/dane_walki.json`). `czyste()` mnoży `statystyki` i `bazy` egzemplarzy z pakietu bez tego pola (zapis sprzed skali = 1) przez bieżącą skalę jeden raz; tarcza (ułamek bloku) zostaje. Zapis w bieżącej skali nie mnoży się drugi raz (test `test_4j`, przypadek lustra „czyste”).
 - **Tokeny:** dostępne = atrybut `TokenyKrainy_<kraina>` (pisze StanGracza z łupu) + `bilansTokenow` (wykucie −1).
   Kuźnia atrybutu nie zmienia, więc łup kowala z przyrostu tokenów działa jak dawniej.
@@ -50,10 +51,18 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
   za brak tarczy). Przedmioty kowala czytamy jego modułami (tylko odczyt), co 2 s i po każdym założeniu.
   Założyć można egzemplarz własnej klasy przy poziomie ≥ wymaganego poziomu przedmiotu.
 - **Wykucie (D-283, Karol 15.12.2026):**
-  - *Rzadkość* — stałe szanse `szanse.stale` (Common 63,5 / Rare 25 / Epic 8,5 / Legendary 2,5 / Unique 0,5 %), takie
-    same przy każdym wsadzie. Drzewko gracza może je podnieść: atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty
+  - *Rzadkość* — szanse bazowe `szanse.stale` (Common 64 / Rare 25 / Epic 8,5 / Legendary 2 / Unique 0,5 %, od D-309),
+    takie same przy każdym wsadzie. Drzewko gracza może je podnieść: atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty
     procentowe, najwyżej `szanse.drzewko.maks` = 10 na rzadkość, zabierane z Common). Węzłów drzewka, które to piszą,
     jeszcze nie ma — haczyk czeka (premia 0). Ochrona bez zmian: pierwsze wykucie Rare, Epic najpóźniej po 10 bez Epica.
+  - *Ukryta litość na Legendary (D-309, Karol 20.12.2026)* — `ochrona.litosc`: licznik `bezLegendy` w profilu liczy
+    wykucia od ostatniego Legendary albo Unique (zeruje go każde z nich). Wykucie nr i (1 = pierwsze po ostatnim)
+    ma Legendary = baza (z premią drzewka) + max(0, i − 60) × 2 pkt % (61. → 4%, 62. → 6% … od 109. Legendary albo
+    Unique pewne); punkty idą z Common, potem Rare, potem Epic. Unique zawsze 0,5%, bez litości. Liczy to tylko
+    `L.plan` (rzut serwera); okno (`stan`, `szanse`) pokazuje szanse bazowe — licznika ani paska nie ma (wariant bez
+    licznika). Ochrona Epica nakłada się po litości. Test `test_4k`, symulacja `symulacja_d309.py` (40 000 graczy,
+    20.12): do Legendary albo Unique średnio 32,8 wykucia, 90% graczy do 68, najdłużej 86 (dawniej 33,2 / 76 / 342);
+    do samego Legendary średnio 39,4, 90% do 72, najdłużej 266 — Unique po drodze zeruje licznik (dawniej 39,9 / 92 / 427).
   - *Przedmiot* — składnik ma `pozycja` 1–5 w swojej krainie (trzy zwykłe gatunki w kolejności stref, rzadki potwór,
     Strażnik; `dane.py` sprawdza kolejność ze strefami potworów). Najlepszy składnik wsadu = najdalsza kraina, potem
     najwyższa pozycja; wyznacza krainę wykucia (token i koszt tej krainy). Drabina = przedmioty puli krainy w grupie

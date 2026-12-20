@@ -243,6 +243,15 @@ def podstawa():
         raise BladDanych("drabina.wyzej: odSztuk ≥ 0, naSztuke i maks 0..100")
     if not (0 <= U["szanse"]["drzewko"]["maks"] <= 100):
         raise BladDanych("szanse.drzewko.maks 0..100")
+    # Karol 20.12 (zadanie: D-309 litość Legendary): ukryta litość — rzadkość z listy, od ≥ 1 wykucia, przyrost 0..100 pkt
+    # na wykucie, zabiera = rzadkości niższe od litości (bez niej samej)
+    LI = U["ochrona"].get("litosc")
+    if LI is not None:
+        Kr = U["rzadkosci"]["kolejnosc"]
+        if LI.get("rzadkosc") not in Kr or not (isinstance(LI.get("od"), int) and LI["od"] >= 1) or \
+                not (0 < LI.get("naWykucie", 0) <= 100) or not LI.get("zabiera") or \
+                any(r not in Kr or Kr.index(r) >= Kr.index(LI["rzadkosc"]) for r in LI["zabiera"]):
+            raise BladDanych("ochrona.litosc: rzadkosc z kolejności, od ≥ 1, naWykucie 0..100, zabiera = niższe rzadkości")
     for k in krainy:
         if U["koszty"]["wykucie"].get(k, 0) < 1:
             raise BladDanych("koszty.wykucie.%s ≥ 1" % k)
@@ -275,7 +284,8 @@ def podstawa():
         "statystyki": staty,
         "koszty": U["koszty"],
         "szanse": U["szanse"],
-        "ochrona": dict(U["ochrona"]),
+        # Karol 20.12 (zadanie: D-309 litość Legendary): ochrona z litością (bez pól komentarza)
+        "ochrona": {k: (dict(v) if isinstance(v, dict) else v) for k, v in U["ochrona"].items() if not k.startswith("_")},
         "rzadkosci": {"kolejnosc": list(R["kolejnosc"]), **{r: dict(R[r]) for r in R["kolejnosc"]}},
         "rzut": dict(U["rzut"]),
         # Karol 18.12 (zadanie: statystyki ×10, D-280): wartość statystyki dodatkowej (ustawienia w dawnych punktach)
@@ -458,6 +468,7 @@ FUNKCJE = {
     "tokenyDostepne": LK.tokeny_dostepne, "sprawdzWsad": LK.sprawdz_wsad, "krainaWykucia": LK.kraina_wykucia,
     "najlepszySkladnik": LK.najlepszy_skladnik, "szanseStale": LK.szanse_stale, "szansaWyzej": LK.szansa_wyzej,
     "gwarancja": LK.gwarancja,
+    "litosc": LK.litosc, "szanseZLitoscia": LK.szanse_z_litoscia,   # Karol 20.12 (zadanie: D-309 litość Legendary)
     "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
     "drabina": LK.drabina, "szczebel": LK.szczebel, "celWPuli": LK.cel_w_puli, "podglad": LK.podglad,
     "rzutStatystyk": LK.rzut_statystyk, "ocena": LK.ocena, "plan": LK.plan, "wykonaj": LK.wykonaj,
@@ -532,6 +543,16 @@ def przypadki(D):
     for x in (0, 0.5, 0.66, 0.7, 0.8799, 0.88, 0.99, 0.999999):
         dodaj("losujRzadkosc", s16, x)
     dodaj("losujRzadkosc", LK.szanse_z_gwarancja(D, s16, "epic"), 0.1)
+    # Karol 20.12 (zadanie: D-309 litość Legendary): punkty litości (licznik przed progiem, na progu, 75, pewność, stary
+    # zapis bez pola, zła wartość), litość z Common → Rare → Epic, plan z litością i ochroną Epica naraz — małe stany
+    # (limit Source 200 000 znaków; plan bez ochrony i wykucie z litością sprawdza test_kuzni.py losowo w lustrze)
+    for n in (0, 59, 60, 75, 108, "x"):
+        dodaj("litosc", {"bezLegendy": n})
+    dodaj("litosc", {})
+    for pkt in (0, 2, 32, 70, 120):
+        dodaj("szanseZLitoscia", s16, pkt)
+    maly = LK.dodaj_skladniki(D, dict(nowe, wykuc=80, bezEpika=10, bezLegendy=75), {las[0]: 4})
+    dodaj("plan", maly, "wojownik", "las", "Weapon", {las[0]: 4}, tok, 5, None)
     # D-283: szczeble puli (Q166 b / D-230 — grupy stopni wg rzadkości), pozycja → szczebel, cel w puli z granicą
     # poziomu gracza (Unique L30 poniżej 30. poziomu → zapas), podgląd okna
     for kl, sl, k in (("wojownik", "Helmet", "bagno"), ("mag", "Weapon", "dzungla"), ("wojownik", "Weapon", "las")):
