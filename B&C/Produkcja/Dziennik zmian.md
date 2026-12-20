@@ -6,6 +6,25 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 15:45 · Claude Code u Karola (D-309: ukryta litość w kuźni i jajkach)
+- Karol przysłał rolkę o „pity” (pech przy rzadkich łupach odbiera graczy, a średnia go ukrywa) i wybrał wariant (a) bez widocznego licznika. Zapisane jako D-309 w [[Rejestr decyzji]].
+- **Kuźnia** (commit 5e82f8f4, pliki Pawła oznaczone „Karol 20.12 (zadanie: D-309 litość Legendary)”):
+  - Legendary 2,5% → 2%, Common 63,5% → 64%;
+  - od 60. wykucia bez Legendary +2 pkt % przy każdym kolejnym, punkty schodzą z Common;
+  - licznik `bezLegendy` w zapisie obok licznika ochrony Epica, zeruje go Legendary albo Unique; Unique zostaje 0,5% bez litości;
+  - okno pokazuje szanse bazowe, bez licznika;
+  - model na logice gry (40 tys. graczy): do Legendary albo Unique średnio 33 wykucia (jak dawniej), 9 na 10 graczy po 68 (dawniej 76), najdłużej 86 (dawniej 342);
+  - testy 25/25 (nowy test litości), próba Play K01–K09 i K08b 15/15, 463 przypadki wzorcowe zgodne w Studio. `DaneKuzniPrzypadki` ma 197 656 znaków przy limicie 199 000.
+- **Jajka** (commity 79280c2d i 21916801, `swiat/pety_proba`):
+  - 4 jajka (Las, Bagno, Dżungla, Pustynia), szanse 50/25/15/8/2%;
+  - litość: baza 2% bez zmian, od 150. otwarcia bez legendarnego +2 pkt %, osobny licznik na jajko, Double i Triple Hatch liczą każde jajko;
+  - model (40 tys.): średnio 48 otwarć (dawniej 50), 9 na 10 po 114 (bez zmian), najdłużej ok. 175 (dawniej ok. 500);
+  - pierwsza wersja agenta (1,4% od 75.) odpadła, bo obniżała szansę typowego gracza (ok. 4 jajka na krainę) z 7,8% do 5,5%;
+  - testy 61/65 (4 niezaliczenia były już przed zmianą: nieaktualna ekonomia po ×10 i brak planszy petów Pustyni); w testach brakowało `table.clone` od D-306, uzupełnione;
+  - próba Play `--litosc` 10/10 na pierwszej wersji liczb. Nowe liczby są w repo, ale nie w Studio, bo Studio zostało zamknięte o 15:25.
+- **Gra nieopublikowana.** Miejsce w chmurze ma kuźnię z litością i jajka z pierwszą wersją liczb (wersje do prób). Wydanie (`tools/publikacja_bc.py --wydanie`) zbuduje oba pakiety z repo, już z właściwymi liczbami.
+- Notatki: [[Rejestr decyzji]] (D-309), [[Zadania]]; `swiat/kuznia/symulacja_d309.py`, `swiat/pety_proba/litosc_jajek.py`, `swiat/pety_proba/PROJEKT.md`.
+
 ## 2026-12-19 16:55 · Claude Code u Karola (D-308: kołczan z lotkami nad barkiem, wersja 1815)
 - Karol wybrał wariant (b) pytania 254: „Okej lec z B”. Zapisane jako D-308. W grze od wersji 1815 (opublikowana 16:52, potwierdzona znacznikiem).
 - **Kołczan czterech łuków starych zestawów** (Bow, Grove Bow, Bone Bow, Sun Bow) wisi wyżej i bardziej w prawo:

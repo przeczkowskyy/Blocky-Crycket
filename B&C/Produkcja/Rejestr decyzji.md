@@ -2122,7 +2122,12 @@ Gra: bc
   - od 60. wykucia bez Legendary szansa rośnie o 2 pkt % przy każdym kolejnym wykuciu, aż Legendary wypadnie;
   - licznik zeruje Legendary albo Unique.
   - Model na 40 tys. graczy: średnio 38 wykuć do Legendary (dziś 40), 9 na 10 graczy ma ją po 69 (dziś 91), najdłużej 86 (dziś ponad 400).
-- **Jajka:** ta sama zasada dla legendarnego peta, osobny licznik dla każdego jajka. Liczby dobiera agent tak, żeby średnia została prawie ta sama, a najdłuższe czekanie było mniej więcej dwa razy dłuższe od średniej. Wpisuje je tutaj po wdrożeniu.
+- **Jajka:** ta sama zasada dla legendarnego peta, osobny licznik dla każdego z 4 jajek. Liczby dobrał agent:
+  - szansa bazowa zostaje 2%, bo typowy gracz otwiera ok. 4 jajka na krainę i jego szansa (7,8% w 4 jajkach) ma się nie zmienić;
+  - od 150. otwarcia bez legendarnego +2 pkt % przy każdym kolejnym, pewny najpóźniej przy 199.;
+  - model na 40 tys. graczy: średnio 48 otwarć (dziś 50), 9 na 10 graczy po 114 (bez zmian), najdłużej ok. 175 (dziś ok. 500).
+  - Pierwsza wersja agenta (1,4% od 75.) odpadła: obniżała szansę typowego gracza do 5,5%, a pomagała tylko tym, którzy farmią jajka.
+- Wynik w kuźni (model na logice gry, 40 tys. graczy): do Legendary albo Unique średnio 33 wykucia (dawniej 33), 9 na 10 graczy po 68 (dawniej 76), najdłużej 86 (dawniej 342).
 - **Unique bez litości.** Zostaje sekretnym łupem „???”.
 - **Licznik ukryty:** okna pokazują szanse bazowe, bez paska litości (wariant (a) bez licznika). Losowania idą tylko za Rybki zdobyte w grze (D-015, D-307), więc reguła Robloxa o opisie litości w liczbach (dotyczy losowań za Robuxy) tego nie obejmuje. Jeśli kiedyś losowanie będzie za Robuxy, litość trzeba opisać w oknie.
 - Zmienia D-283 w jednym punkcie: tabela szans w kuźni nie jest już taka sama przy każdym wykuciu, bo po pechowej serii rośnie Legendary. Niezależność od składników zostaje.
