@@ -2,6 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-20T22:47:09+01:00",
- "prace": []
+ "aktualizacja": "2026-12-20T23:44:49+01:00",
+ "prace": [
+  {
+   "id": "zapowiedz-film-noc",
+   "tytul": "Zapowiedź gry: film w Roblox (plany, animacje, nagranie)",
+   "stan": "w_toku",
+   "start": "2026-12-20T23:44:49+01:00",
+   "koniec_szacowany": "2026-12-21T07:30:00+01:00",
+   "aktualizacja": "2026-12-20T23:44:49+01:00",
+   "obszary": [
+    "swiat/zapowiedz_film/**",
+    "studio:FilmZapowiedz",
+    "B&C/Marketing/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
