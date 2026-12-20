@@ -2,6 +2,20 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-20T15:26:58+01:00",
- "prace": []
+ "aktualizacja": "2026-12-20T15:28:39+01:00",
+ "prace": [
+  {
+   "id": "litosc-jajka-2",
+   "tytul": "Jajka: litość od 150 (D-309, poprawka liczb)",
+   "stan": "w_toku",
+   "start": "2026-12-20T15:28:39+01:00",
+   "koniec_szacowany": "2026-12-20T16:28:39+01:00",
+   "aktualizacja": "2026-12-20T15:28:39+01:00",
+   "obszary": [
+    "swiat/pety_proba"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
