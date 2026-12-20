@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-20 23:30 · Claude Code u Karola (marketing: ścieżka dźwiękowa zapowiedzi „In this town”)
+## 2026-12-20 22:45 · Claude Code u Karola (marketing: ścieżka dźwiękowa zapowiedzi „In this town”)
 - **Karol (czat):** „Akceptuję, rób ścieżkę dźwiękową” — przyjął wersję 2 scenariusza zapowiedzi i sześć kwestii lektora (dopisek pod D-273 w [[Rejestr decyzji]]).
 - **Zrobione:** ścieżka 20,000 s w dwóch wariantach muzyki (A bębny w stylu phonku, B bębny zwiastunowe): lektor „Arthur” (6 kwestii), 21 efektów, 3 utwory z Higgsfield, ciosy z dźwięków gry; osobne ścieżki lektora, efektów i muzyki; dwa podglądy wideo z planszami zastępczymi wysłane Karolowi. Wszystkie media poza repozytorium.
 - **Pomiary:** bębny na siatce 0,5 s z odchyleniem 1–6 ms; lektor 10–15 dB ponad tłem (przy „Except him.” ok. 7 dB); głośność −14 LUFS; agent nie słyszy — wybór muzyki i ocena „mew”, chrapania i oddechu należą do Karola (pytanie 263).
