@@ -2,6 +2,20 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-20T17:01:05+01:00",
- "prace": []
+ "aktualizacja": "2026-12-20T22:32:14+01:00",
+ "prace": [
+  {
+   "id": "marketing-zapowiedz-dzwiek",
+   "tytul": "Zapowiedź gry: ścieżka dźwiękowa",
+   "stan": "w_toku",
+   "start": "2026-12-20T22:32:14+01:00",
+   "koniec_szacowany": "2026-12-20T23:22:14+01:00",
+   "aktualizacja": "2026-12-20T22:32:14+01:00",
+   "obszary": [
+    "B&C/Marketing/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
