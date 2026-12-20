@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-20T22:00:42+01:00",
+ "aktualizacja": "2026-12-20T22:07:11+01:00",
  "prace": [
   {
    "id": "gory-koncept-i-opcje",
@@ -17,20 +17,6 @@
     "src/client/OknoOpcji*",
     "src/client/SklepRobuxClient.client.luau",
     "src/client/HUDClient.client.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "kody-zrodlo-nagrody",
-   "tytul": "Stan gracza: zrodlo nagrod Kody",
-   "stan": "w_toku",
-   "start": "2026-12-20T22:00:42+01:00",
-   "koniec_szacowany": "2026-12-20T22:30:42+01:00",
-   "aktualizacja": "2026-12-20T22:00:42+01:00",
-   "obszary": [
-    "swiat/stan_gracza/**",
-    "studio:StanGracza"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
