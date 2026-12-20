@@ -3,7 +3,8 @@
 
 Czysta logika petów — bez Roblox: cena jajka (rosnąca z liczbą kupionych; licznik osobny dla każdego jajka albo
 wspólny — przełącznik D["licznik_ceny"]["tryb"]), losowanie peta z jawnymi szansami (r ∈ [0, 1) podaje serwer
-z Random), teksty szans, skilli i braku Złota, premia peta, wiersze tablicy zagrody (z jajkiem peta), decyzja serwera
+z Random; od 20.12.2026 z ukrytą litością na legendarnego peta — D-309, licznik n otwarć jajka od ostatniego
+legendarnego), teksty szans, skilli i braku Złota, premia peta, wiersze tablicy zagrody (z jajkiem peta), decyzja serwera
 przed zakupem. testy/test_petow.py porównuje to lustro z LogikaPetow.luau w interpreterze tools/walka/luau_mini.py;
 przypadki wzorcowe (D["przypadki"]) liczy ten plik, a LogikaPetow.sprawdzPrzypadki sprawdza je w Studio (atrybut
 kontenera ZgodnoscLogikiPetow).
@@ -130,16 +131,80 @@ def opis_ceny(D, j, tryb=None):
     return T["cena_tablica"] % ile_rybek(D, cena(D, j, 0, tryb))
 
 
-def losuj(D, j, r):
-    """r ∈ [0, 1) (Random:NextNumber na serwerze) → id peta z puli jajka; szanse po kolei (pospolity … legendarny)."""
+def losuj(D, j, r, n=None):
+    """r ∈ [0, 1) (Random:NextNumber na serwerze) → id peta z puli jajka; szanse po kolei (pospolity … legendarny).
+    n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — None albo 0 = szanse bazowe."""
     if isinstance(r, bool) or not isinstance(r, (int, float)) or r != r or r < 0:
         r = 0.0
+    szanse = j["szanse"] if n is None else szanse_z_litoscia(D, j, n)
     suma = 0.0
-    for s in j["szanse"]:
+    for s in szanse:
         suma += s["szansa"]
         if r < suma:
             return s["pet"]
-    return j["szanse"][-1]["pet"]
+    return szanse[-1]["pet"]
+
+
+# ------------------------------------------------------------------------------------------------ litość (D-309)
+def litosc(D, j):
+    """Wpis ukrytej litości jajka {pet, od, krok, maks} (D-309, Karol 20.12.2026) albo None (jajko bez litości)."""
+    w = j.get("litosc") if isinstance(j, dict) else None
+    return w if isinstance(w, dict) else None
+
+
+def szanse_z_litoscia(D, j, n):
+    """Szanse jajka po n otwarciach bez peta litości (legendarnego). Do n < od — szanse bazowe (te pokazuje gra); od
+    n ≥ od szansa peta litości rośnie o krok × (n − od + 1), najwyżej do 1, a dodane punkty schodzą z najczęstszej
+    rzadkości (przy równych — wcześniejszej w puli), gdy jej zabraknie — z następnej. n śmieci / ujemne = 0."""
+    L = litosc(D, j)
+    m = int(n) if _calkowita_nieujemna(n) else 0
+    if L is None or m < L["od"]:
+        return j["szanse"]
+    w = [{"pet": s["pet"], "szansa": s["szansa"]} for s in j["szanse"]]
+    cel = None
+    for s in w:
+        if s["pet"] == L["pet"]:
+            cel = s
+    if cel is None:
+        return j["szanse"]
+    dodaj = min(L["krok"] * (m - L["od"] + 1), 1 - cel["szansa"])
+    cel["szansa"] = cel["szansa"] + dodaj
+    while dodaj > 0:
+        naj = None
+        for s in w:
+            if s is not cel and s["szansa"] > 0 and (naj is None or s["szansa"] > naj["szansa"]):
+                naj = s
+        if naj is None:
+            break
+        z = min(dodaj, naj["szansa"])
+        naj["szansa"] = naj["szansa"] - z
+        dodaj = dodaj - z
+    return w
+
+
+def licznik_po(D, j, n, pid):
+    """Licznik litości jajka po otwarciu, z którego wyszedł pid: pet litości → 0, inny → n + 1 (najwyżej maks);
+    jajko bez litości → 0. n śmieci / ujemne = 0."""
+    L = litosc(D, j)
+    if L is None or pid == L["pet"]:
+        return 0
+    m = int(n) if _calkowita_nieujemna(n) else 0
+    return min(m + 1, L["maks"])
+
+
+def czysta_litosc(D, v):
+    """Liczniki litości z pakietu zapisu → {id jajka: 1..maks} tylko jajek z litością (stare zapisy bez pola,
+    śmieci, zera i obce jajka odpadają — liczą się jak 0)."""
+    w = {}
+    if not isinstance(v, dict):
+        return w
+    for k, n in v.items():
+        j = jajko(D, k) if isinstance(k, str) else None
+        L = litosc(D, j) if j else None
+        if L is None or not _calkowita_nieujemna(n) or n < 1:
+            continue
+        w[k] = int(min(n, L["maks"]))
+    return w
 
 
 def procent(szansa):
@@ -672,11 +737,27 @@ def przypadki(D):
             granice.append(suma)
         for r in [0.0, 0.25, 0.4999, 0.5, 0.74, 0.75, 0.899, 0.9, 0.979, 0.98, 0.999999, -1, None] + granice:
             P["losuj"].append({"jajko": j["id"], "r": r, "wynik": losuj(D, j, r)})
+        # D-309: ukryta litość — szanse po n otwarciach bez legendarnego, losowanie z licznikiem, licznik po otwarciu
+        L = litosc(D, j)
+        if L is not None:
+            od = L["od"]
+            for n in (0, od - 1, od, od + 1, od + 25, od + 49, 10 ** 6, -3, 2.5, None):
+                P.setdefault("litosc", []).append(_bez_none({"jajko": j["id"], "n": n,
+                                                             "wynik": szanse_z_litoscia(D, j, n)}))
+                for r in (0.0, 0.5, 0.8, 0.95, 0.999999):
+                    P.setdefault("losuj_litosc", []).append(_bez_none({"jajko": j["id"], "r": r, "n": n,
+                                                                       "wynik": losuj(D, j, r, n)}))
+                for pid in (j["pula"][0], L["pet"], "obcy"):
+                    P.setdefault("licznik_po", []).append(_bez_none({"jajko": j["id"], "n": n, "pet": pid,
+                                                                     "wynik": licznik_po(D, j, n, pid)}))
         P["szanse"].append({"jajko": j["id"], "wynik": wiersze_szans(D, j)})
         st = {"stan_gracza": True, "jajko": j["id"]}
         for zmiana in ({}, {"stan_gracza": False}, {"zajety": True}):
             P["decyzja"].append({"stan": dict(st, **zmiana), "wynik": decyzja(D, dict(st, **zmiana))})
     ids = [j["id"] for j in D["jajka"]]
+    P["czysta_litosc"] = [_bez_none({"v": v, "wynik": czysta_litosc(D, v)}) for v in (
+        None, "x", {}, {ids[0]: 5, ids[-1]: 120, "jajko_smoka": 9}, {ids[0]: 0, ids[1]: -2, ids[2]: 2.5},
+        {ids[0]: "7", ids[1]: 10 ** 9, ids[2]: 1})]
     wydatki = ({}, {ids[0]: 3}, {ids[-1]: 2}, {ids[0]: 4, ids[-1]: 1, "inny_cel": 7}, {ids[0]: -1, ids[-1]: 2.5},
                {ids[0]: "3"})
     for j in D["jajka"]:

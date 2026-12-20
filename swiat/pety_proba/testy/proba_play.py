@@ -7,7 +7,20 @@ i wyłącza Play, niczego nie zapisuje i nie publikuje.
     python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --dzungla # jajko Dżungli (te same B00–B09)
     python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --zagroda # zagroda daje Rybki i wybieg (Z01–Z11)
     python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --okno    # D-292: okno Pets — MERGE za Rybki, „!”, przeciąganie (O01–O08)
+    python -B swiat/pety_proba/testy/proba_play.py <folder wyników POZA repo> --litosc  # D-309: ukryta litość jajek (L01–L06)
     python -B swiat/pety_proba/testy/proba_play.py --sprawdz      # bez Studio: parsuje każdy kawałek Luau (luau_mini)
+
+LISTA --litosc (20.12.2026, D-309 — ukryta litość na legendarnego peta; warunki jak wyżej; P00–P02 i P15 jak zawsze):
+  L01 świeży gracz próby (bez prawdziwego zapisu): licznik litości pusty (haczyk "litosc" — tylko w wersji do prób)
+  L02 zakupy haczykiem z wymuszonym losem (r = 0,1 / 0,6 → pospolity / zwykły): dwa leśne i jedno Bagna → liczniki
+      osobne: las 2, Bagno 1
+  L03 licznik w pakiecie zapisu StanGracza (DanePakietu PetyProba → pole litosc) = licznik serwera
+  L04 litość działa: licznik lasu 120 (ustawiony haczykiem) → r = 0,5 daje legendarnego (bez litości to pospolity),
+      licznik lasu się zeruje, licznik Bagna zostaje
+  L05 okno jajka (JajkoKorowe „info” u klienta) pokazuje szanse BAZOWE (legendarny i pospolity z danych), bez pola o
+      litości; haczyk "stan" (czytają go okna) bez licznika
+  L06 otwarcie wielokrotne: prawdziwe E przy leśnym jajku z Triple Hatch (atrybut ST_EggMulti = 2) → trzy jajka, każde
+      liczy się osobno (licznik lasu +3, gdy nie wypadł legendarny); 5 × spacja otwiera jajo
 
 Warunki (tryb Edit): Workspace/PetyProba (swiat/pety_proba/zbuduj.py — od 26.11.2026 BEZ starych inkubatorów),
 Workspace/StanGracza (z sygnałami WydajZloto i Pety z poleceniem „sprzedaj” — swiat/stan_gracza/zbuduj.py --skrypty),
@@ -133,6 +146,10 @@ J = ('local H = game:GetService("HttpService") local function J(v) local t = typ
 
 # Kawałki Luau (szablony %s / %d / %f) — --sprawdz parsuje każdy po podstawieniu zer (tools/walka/luau_mini.py).
 KOD = {
+    # D-309 (20.12.2026): pakiet zapisu petów gracza próby (licznik litości) i karta szans jajka u klienta (okno jajka)
+    "pakiet_petow": GR + 'local f = workspace.StanGracza.Sygnaly.DanePakietu '
+                    'return H:JSONEncode(J(f:Invoke("czytaj", gracz, "%s") or {}))',
+    "info_jajka": 'return H:JSONEncode(J(game:GetService("ReplicatedStorage").JajkoKorowe:InvokeServer("info", "%s")))',
     "edit": ('local H = game:GetService("HttpService") local function jest(n) local o = workspace:FindFirstChild(n) '
              'return o ~= nil and o:GetAttribute("Wygenerowane") == true end '
              'return H:JSONEncode({ pety = jest("PetyProba"), stan = jest("StanGracza"), pas = jest("LasPasGra"), '
@@ -272,6 +289,7 @@ def main():
     tylko_bagno = "--bagno" in argv or "--dzungla" in argv
     tylko_okno = "--okno" in argv                                  # 16.12.2026 D-292: okno Pets (O01–O08)
     tylko_zagroda = "--zagroda" in argv                            # 25.11.2026: zagroda daje Rybki (Z01–Z10)
+    tylko_litosc = "--litosc" in argv                              # 20.12.2026 D-309: ukryta litość jajek (L01–L06)
     kraina_b = "dzungla" if "--dzungla" in argv else "bagno"      # biom próby jajka spoza lasu
     os.makedirs(wyj, exist_ok=True)
     os.makedirs(KLATKI, exist_ok=True)
@@ -982,6 +1000,78 @@ def main():
                          {"action": "moveTo", "instance_path": SCIEZKA + do}, {"action": "wait", "wait_time_ms": 250},
                          {"action": "mouseButtonUp", "mouse_button": "left"}])
 
+        def proba_litosci():
+            """D-309 (Karol 20.12.2026): ukryta litość na legendarnego peta — L01–L06 (lista w nagłówku pliku)."""
+            las, bagno = D["jajka"][0], D["jajka"][1]
+            leg = las["pula"][-1]
+
+            def kup_hakiem(jj, r):
+                serwer('"zwolnij"')
+                w = serwer('"kup", nil, "%s", %s' % (jj["id"], repr(float(r))))
+                serwer('"zwolnij"')
+                return w
+
+            # ================================================================ L01
+            l1 = serwer('"litosc"')
+            zapisz("L01", l1)
+            punkt("L01", l1 == {}, "licznik litości świeżego gracza próby: %s (ma być pusty)" % l1)
+            # ================================================================ L02
+            luau(KOD["ustaw_atr"] % ("Gold", "100000"), "Server")
+            wyn = [kup_hakiem(jj, r).get("pet") for jj, r in ((las, 0.1), (bagno, 0.1), (las, 0.6))]
+            l2 = serwer('"litosc"')
+            zapisz("L02", {"pety": wyn, "licznik": l2})
+            punkt("L02", wyn == [las["pula"][0], bagno["pula"][0], las["pula"][1]] and l2 == {las["id"]: 2, bagno["id"]: 1},
+                  "pety %s, licznik %s (ma być las 2, Bagno 1)" % (wyn, l2))
+            # ================================================================ L03
+            pk = js(KOD["pakiet_petow"] % D["zagroda"]["pakiet_danych"], "Server")
+            zapisz("L03", pk)
+            punkt("L03", pk.get("litosc") == l2, "pakiet zapisu %s → litosc %s" % (D["zagroda"]["pakiet_danych"],
+                                                                              pk.get("litosc")))
+            # ================================================================ L04
+            ust = serwer('"litosc", nil, { %s = 120, %s = 1 }' % (las["id"], bagno["id"]))
+            w4 = kup_hakiem(las, 0.5)
+            l4 = serwer('"litosc"')
+            zapisz("L04", {"ustawiony": ust, "zakup": w4, "licznik": l4})
+            punkt("L04", ust == {las["id"]: 120, bagno["id"]: 1} and w4.get("pet") == leg
+                  and LP.losuj(D, las, 0.5) == las["pula"][0] and l4 == {bagno["id"]: 1},
+                  "licznik lasu 120, r = 0,5 → %s (bez litości byłby %s), licznik po: %s" % (
+                      w4.get("pet"), LP.losuj(D, las, 0.5), l4))
+            # ================================================================ L05
+            inf = js(KOD["info_jajka"] % las["id"], "Client")
+            sz = {x.get("pet"): x.get("szansa") for x in (inf.get("szanse") or [])}
+            oczek = {s["pet"]: s["szansa"] for s in las["szanse"]}
+            st5 = serwer('"stan"')
+            zapisz("L05", {"info": inf, "stan_klucze": sorted(st5)})
+            punkt("L05", bool(sz) and all(abs((sz.get(p) or -1) - v) < 1e-9 for p, v in oczek.items())
+                  and "litosc" not in json.dumps(inf) and "litosc" not in st5,
+                  "karta jajka: %s (bazowe: legendarny %s, pospolity %s); „stan” bez licznika: %s" % (
+                      sz, LP.procent(oczek[leg]), LP.procent(oczek[las["pula"][0]]), "litosc" not in st5))
+            # ================================================================ L06
+            serwer('"litosc", nil, {}')
+            przed = (serwer('"stan"').get("pety") or {}).get("kopie") or {}
+            n_przed = (kont("PetyProba", ["LicznikZakupow"]) or {}).get("LicznikZakupow") or 0
+            luau(KOD["ustaw_atr"] % ("ST_EggMulti", "2"), "Server")
+            do_inkubatora()
+            kamera(*oko_inkubatora())
+            nacisnij("E")
+            time.sleep(2.0)
+            n_po = (kont("PetyProba", ["LicznikZakupow"]) or {}).get("LicznikZakupow") or 0
+            otworz_scenke()
+            zrzut("l06_litosc_triple_hatch")
+            po = (serwer('"stan"').get("pety") or {}).get("kopie") or {}
+            l6 = serwer('"litosc"')
+            luau(KOD["ustaw_atr"] % ("ST_EggMulti", "nil"), "Server")
+            ile = int(n_po) - int(n_przed)
+
+            def kop(t, p):
+                v = t.get(p)
+                return v.get("kopie", 0) if isinstance(v, dict) else (v or 0)
+            nowe_leg = kop(po, leg) - kop(przed, leg)
+            ok6 = ile == 3 and (l6 == {las["id"]: 3} if nowe_leg == 0 else (l6.get(las["id"], 0) <= 2))
+            zapisz("L06", {"zakupow": ile, "legendarnych": nowe_leg, "licznik": l6})
+            punkt("L06", ok6, "Triple Hatch: %d jajek, nowych legendarnych %d, licznik lasu %s (bez legendarnego ma być 3)"
+                  % (ile, nowe_leg, l6))
+
         def proba_okna():
             """D-292: płatne łączenie (Rybki), wykrzyknik Wykrzyknik_Pety, premia drugiego peta, przeciąganie na miejsca."""
             PET = "mchowy_slimak"
@@ -1166,6 +1256,8 @@ def main():
             punkt("P02", bool(wk.get("klasa")) and not wk.get("ekran"), "wybór klasy: %s" % wk)
             if tylko_okno:
                 proba_okna()
+            elif tylko_litosc:
+                proba_litosci()
             elif tylko_bagno:
                 proba_bagna()
             elif tylko_zagroda:

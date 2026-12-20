@@ -9,7 +9,9 @@ JEDNA PRAWDA (tylko odczyt cudzych plików, nic nie jest przepisane ręcznie):
   • ustawienia.json (ten pakiet) — pety, skille, rzadkości, jajka (każde jajko = wpis: pula, cena, atrybuty), sprzedaż,
     licznik ceny, teksty, czasy;
   • tools/walka/progresja.py — szanse jajek (ZALOZENIA["szanse_jajka"], te same dla każdego jajka) i cena z kalkulatora
-    (ceny_jajek[0] — tylko jajko lasu; kalkulator nie ma jajek dalszych biomów);
+    (ceny_jajek[0] — tylko jajko lasu; kalkulator nie ma jajek dalszych biomów); od 20.12.2026 (D-309) szansa
+    bazowa legendarnego z ustawienia.json → litosc.baza (różnica do najczęstszej rzadkości), a jajko dostaje wpis
+    ukrytej litości (litosc_jajka);
   • swiat/miasteczko_bazar/znaczniki.json — zagroda petów (punkt E, kierunek, sześć miejsc na pety);
   • swiat/postacie/<pet>.py — modele petów z klocków → rigi (roblox_klocki.rig, próbki liniowe co 2. klatkę).
 26.11.2026: starych inkubatorów (jajko z klocków, tablica szans, punkt E na stanowisku mapy biomu) już nie ma — jajka
@@ -187,11 +189,15 @@ def szanse_i_cena(U):
                 and v is not None}
         if any(tr not in potrzebne or any(c.get(k) is None for k in potrzebne[tr]) for tr in c.get("tryby", [c["tryb"]])):
             raise BladDanych("jajko %s: tryb z „tryby” bez wartości" % j["id"])
-        jajka.append({"id": j["id"], "nazwa": j["nazwa"], "kraina": j["kraina"], "tytul": j["tytul"], "pula": j["pula"],
-                      "cena": cena, "atrybuty": j["atrybuty"], "opis_miejsca": j["opis_miejsca"],
-                      "kolor": j["kolor"],
-                      "podloga_ceny": podloga_ceny(j),
-                      "szanse": [{"pet": p, "szansa": s} for p, s in zip(j["pula"], szanse)]})
+        szanse_j, lit = litosc_jajka(U, j, szanse, rz)
+        wpis = {"id": j["id"], "nazwa": j["nazwa"], "kraina": j["kraina"], "tytul": j["tytul"], "pula": j["pula"],
+                "cena": cena, "atrybuty": j["atrybuty"], "opis_miejsca": j["opis_miejsca"],
+                "kolor": j["kolor"],
+                "podloga_ceny": podloga_ceny(j),
+                "szanse": [{"pet": p, "szansa": s} for p, s in zip(j["pula"], szanse_j)]}
+        if lit is not None:
+            wpis["litosc"] = lit
+        jajka.append(wpis)
     bez = sorted(set(pety) - set(gdzie))
     if bez:
         raise BladDanych("pety bez jajka: %s" % ", ".join(bez))
@@ -199,6 +205,40 @@ def szanse_i_cena(U):
         if len({j[nazwa] for j in jajka}) != len(jajka):
             raise BladDanych("jajka muszą mieć różne „%s”" % nazwa)
     return jajka
+
+
+def litosc_jajka(U, j, szanse, rz):
+    """D-309 (Karol 20.12.2026): ukryta litość jajka `j` → (szanse bazowe, wpis litości albo None).
+    Ustawienia: U["litosc"] (rzadkosc, baza, od, krok, licznik_maks), jajko może je nadpisać polem „litosc”
+    ({baza?, od?, krok?}) albo litości nie mieć („litosc”: false). Szansa bazowa rzadkości litości = baza, różnica do
+    szansy z progresja.py idzie do najczęstszej rzadkości (te szanse pokazuje gra). Wpis litości w danych: {pet, od,
+    krok, maks} — LogikaPetow.szanseZLitoscia liczy z niego szanse po n otwarciach bez tego peta."""
+    L = U.get("litosc")
+    wlasne = j.get("litosc")
+    if not L or wlasne is False:
+        return list(szanse), None
+    if wlasne is not None and not (isinstance(wlasne, dict) and set(wlasne) <= {"baza", "od", "krok"}):
+        raise BladDanych("jajko %s: „litosc” to false albo {baza?, od?, krok?}" % j["id"])
+    P = dict(L, **(wlasne or {}))
+    if P.get("rzadkosc") not in rz:
+        raise BladDanych("litosc.rzadkosc %r spoza rzadkości %s" % (P.get("rzadkosc"), rz))
+    i = rz.index(P["rzadkosc"])
+    baza, od, krok, maks = P.get("baza"), P.get("od"), P.get("krok"), P.get("licznik_maks")
+    if not (isinstance(baza, (int, float)) and not isinstance(baza, bool) and 0 < baza <= szanse[i]):
+        raise BladDanych("jajko %s: litość — baza %r musi być w (0, %s] (szansa z progresja.py)" % (j["id"], baza, szanse[i]))
+    if not (isinstance(od, int) and not isinstance(od, bool) and 1 <= od <= 10000):
+        raise BladDanych("jajko %s: litość — od %r musi być liczbą całkowitą 1…10000" % (j["id"], od))
+    if not (isinstance(krok, (int, float)) and not isinstance(krok, bool) and 0 < krok <= 1):
+        raise BladDanych("jajko %s: litość — krok %r musi być w (0, 1]" % (j["id"], krok))
+    if not (isinstance(maks, int) and not isinstance(maks, bool) and od < maks <= 10 ** 7):
+        raise BladDanych("litosc.licznik_maks %r musi być liczbą całkowitą > od (najwyżej 10 mln)" % maks)
+    w = list(szanse)
+    naj = max(range(len(w)), key=lambda k: (w[k] if k != i else -1, -k))
+    w[naj] = round(w[naj] + (w[i] - baza), 9)
+    w[i] = baza
+    if abs(sum(w) - 1.0) > 1e-9:
+        raise BladDanych("jajko %s: szanse po litości nie sumują się do 1: %s" % (j["id"], w))
+    return w, {"pet": j["pula"][i], "od": od, "krok": krok, "maks": maks}
 
 
 def podloga_ceny(j):

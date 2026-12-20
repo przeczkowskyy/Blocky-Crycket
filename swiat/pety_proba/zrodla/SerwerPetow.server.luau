@@ -10,7 +10,9 @@
 		   w tym czasie dostaje odmowę „trwa wyklucie” (scenka zdejmuje ją haczykiem „zwolnij”);
 		   cena = LogikaPetow.cena(…) — od 17.11 stała dla każdego jajka (decyzja Karola; licznik kupionych z profilu
 		   liczy się tylko w trybie „rosnaca”, osobny albo wspólny — D.licznik_ceny);
-		   pet = LogikaPetow.losuj(Random:NextNumber()) z jawnych szans; Złoto i pet — JEDNYM wywołaniem
+		   pet = LogikaPetow.losuj(Random:NextNumber(), n) z jawnych szans; od 20.12.2026 (D-309) z UKRYTĄ litością na
+		   legendarnego peta: n = otwarcia tego jajka od ostatniego legendarnego z niego (osobno dla każdego jajka,
+		   pakiet zapisu PetyProba → litosc, zapisywany przy każdym otwarciu; gracz go nie widzi); Złoto i pet — JEDNYM wywołaniem
 		   Workspace/StanGracza/Sygnaly/Pety("kup") (właściciel stanu gracza: wydatek + kopia peta bez przerwy);
 		   za mało Złota → odmowa z kwotą, której brakuje; potem "wyklucie" do klienta (animację gra klient).
 		2. Zdalne/ZdarzeniaPetow od klienta: "lista" (pety gracza do zagrody), "wybierz", id (aktywny pet — tylko
@@ -56,6 +58,7 @@
 	| ("wybierz", gracz?, pet, bezZasiegu?) | ("odstaw", gracz?, bezZasiegu?) | ("zgodnosc") | ("zagroda", gracz?) | ("nalicz", gracz?)
 	| ("ulepsz", gracz?) | ("zagroda_zmien", gracz?, pet, tak) | ("zagroda_auto", gracz?) — bez sprawdzania zasięgu.
 	| ("polacz", gracz?, pet) | ("offline", gracz?, { widziany = os.time() próby }) — D-286 (łączenie, dochód poza grą).
+	| ("litosc", gracz?, { [id jajka] = n }?) — D-309, tylko próby (w wydaniu wycięte): odczyt / ustawienie licznika litości.
 	Działa tylko w Roblox Studio: poza Studio usuwa cały kontener, jak pozostałe prototypy.
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -216,6 +219,12 @@ end
 
 ------------------------------------------------------------------ kupno i wyklucie
 local zajety: { [Player]: number } = {}
+-- D-309 (Karol 20.12.2026, „bez widocznego licznika”): ukryta litość na legendarnego peta — licznik otwarć każdego
+-- jajka od ostatniego legendarnego z niego ({ [id jajka] = n }, pakiet zapisu PetyProba, pole litosc; stare zapisy bez
+-- pola = 0). Pakiet czytają i zapisują wczytajWybor / zapiszPakiet niżej (przy zagrodzie) — kup() woła je wcześniej.
+local wczytanyWybor: { [Player]: boolean } = {}
+local litoscG: { [Player]: any } = {}
+local wczytajWybor, zapiszPakiet
 
 local function odmowa(gracz: Player, powod: string, tekst: string)
 	dolicz("LicznikOdmow")
@@ -252,7 +261,13 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 	local wyd = wydatki(st)
 	local cena = cenaJajka(gracz, j, wyd)
 	local r = if type(wymuszoneR) == "number" and wymuszoneR >= 0 and wymuszoneR < 1 then wymuszoneR else los:NextNumber()
-	local pet = L.losuj(D, j, r)
+	-- D-309: losowanie z ukrytym licznikiem litości tego jajka (każde jajko z Double / Triple Hatch to osobne kup())
+	if not wczytanyWybor[gracz] then
+		wczytajWybor(gracz)
+	end
+	local li = litoscG[gracz] or {}
+	local n = li[j.id] or 0
+	local pet = L.losuj(D, j, r, n)
 	local w = wolajPety("kup", gracz, { ile = cena, zrodlo = D.kontener, cel = j.id, pet = pet,
 		premia = L.premiaPeta(D, pet) })
 	if not w or not w.ok then
@@ -262,6 +277,10 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 		end
 		return odmowa(gracz, if w then tostring(w.powod) else "brak_stanu", if w then D.teksty.blad else D.teksty.brak_stanu)
 	end
+	local poLitosci = L.licznikPo(D, j, n, pet)
+	li[j.id] = if poLitosci > 0 then poLitosci else nil
+	litoscG[gracz] = li
+	zapiszPakiet(gracz, true)
 	local poZakupie = {}
 	for k, v in wyd do
 		poZakupie[k] = v
@@ -281,8 +300,9 @@ end
 
 ------------------------------------------------------------------ zagroda: Rybki, miejsca, wybór (25.11.2026)
 local wyborZagrody: { [Player]: any } = {} -- lista id (wybór gracza) albo nil (najrzadsze)
-local wczytanyWybor: { [Player]: boolean } = {}
--- D-286 (16.12.2026): pakiet zapisu PetyProba = { zagroda = wybór?, gwiazdki = { [id] = 1..maks }?, widziany = os.time()? }
+-- (wczytanyWybor i litoscG — wyżej, przy kupnie jajka; D-309)
+-- D-286 (16.12.2026): pakiet zapisu PetyProba = { zagroda = wybór?, gwiazdki = { [id] = 1..maks }?, widziany = os.time()?,
+-- litosc = { [id jajka] = n }? (D-309) }
 local OF = D.zagroda.offline
 local gwiazdkiG: { [Player]: any } = {} -- gwiazdki gatunków (łączenie)
 local widzianyG: { [Player]: number } = {} -- znacznik obecności z zegara serwera (dochód poza grą)
@@ -330,17 +350,19 @@ local function stanZagrody(gracz: Player, st)
 end
 
 -- wybór gracza z profilu (Sygnaly/DanePakietu); bez sygnału (starszy stan gracza) — tylko w pamięci serwera
-local function wczytajWybor(gracz: Player)
+-- (funkcja zadeklarowana wyżej, przy kupnie jajka — D-309)
+function wczytajWybor(gracz: Player)
 	local v = wolajSygnal(S.sygnal_danych, "czytaj", gracz, D.zagroda.pakiet_danych)
 	wyborZagrody[gracz] = if type(v) == "table" then L.czystyWybor(D, v.zagroda) else nil
 	gwiazdkiG[gracz] = L.czysteGwiazdki(D, if type(v) == "table" then v.gwiazdki else nil)
 	widzianyG[gracz] = if type(v) == "table" and type(v.widziany) == "number" then v.widziany else nil
+	litoscG[gracz] = L.czystaLitosc(D, if type(v) == "table" then v.litosc else nil) -- D-309: stare zapisy bez pola = 0
 	wczytanyWybor[gracz] = true
 end
 
--- cały pakiet naraz (wybór zagrody, gwiazdki, znacznik obecności); przed wczytaniem profilu nic nie zapisujemy —
--- częściowy pakiet nadpisałby zapisane gwiazdki
-local function zapiszPakiet(gracz: Player, cicho: boolean?)
+-- cały pakiet naraz (wybór zagrody, gwiazdki, znacznik obecności, licznik litości); przed wczytaniem profilu nic nie
+-- zapisujemy — częściowy pakiet nadpisałby zapisane gwiazdki (funkcja zadeklarowana wyżej, przy kupnie jajka — D-309)
+function zapiszPakiet(gracz: Player, cicho: boolean?)
 	if not wczytanyWybor[gracz] or gracz:GetAttribute(S.atrybut_wczytania) == false then
 		return -- profil się (prze)wczytuje: stan gracza i tak odmówi, pakiet zapisze się przy następnej zmianie
 	end
@@ -354,6 +376,10 @@ local function zapiszPakiet(gracz: Player, cicho: boolean?)
 	end
 	if widzianyG[gracz] ~= nil then
 		t.widziany = widzianyG[gracz]
+	end
+	local li = litoscG[gracz]
+	if type(li) == "table" and next(li) ~= nil then
+		t.litosc = li
 	end
 	local r = wolajSygnal(S.sygnal_danych, "zapisz", gracz, D.zagroda.pakiet_danych, t)
 	if not cicho and r ~= nil and (type(r) ~= "table" or not r.ok) then
@@ -1010,6 +1036,7 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	laczyTeraz[gracz] = nil
 	wyborZagrody[gracz] = nil
 	wczytanyWybor[gracz] = nil
+	litoscG[gracz] = nil -- D-309: licznik jest już w pakiecie zapisu (zapisywany przy każdym otwarciu jajka)
 	tikZagrody[gracz] = nil
 	resztaZagrody[gracz] = nil
 	zmianaZagrody[gracz] = nil
@@ -1060,6 +1087,22 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		return polacz(g, b)
 	elseif polecenie == "offline" then -- D-286, tylko próby: b = { widziany = os.time() sprzed przerwy }
 		return dochodPozaGra(g, if type(b) == "table" and type(b.widziany) == "number" then b.widziany else nil)
+	-- @proby: D-309, tylko próby (w wydaniu wycięte — tools/publikacja_bc.py): ukryty licznik litości gracza;
+	-- b = { [id jajka] = n } ustawia liczniki (czystaLitosc) i zapisuje pakiet; zwraca kopię liczników
+	elseif polecenie == "litosc" then
+		if not wczytanyWybor[g] then
+			wczytajWybor(g)
+		end
+		if type(b) == "table" then
+			litoscG[g] = L.czystaLitosc(D, b)
+			zapiszPakiet(g, true)
+		end
+		local kopia = {}
+		for k, v in litoscG[g] or {} do
+			kopia[k] = v
+		end
+		return kopia
+	-- @/proby
 	elseif polecenie == "stan" then
 		local st = wolajPety("stan", g)
 		local ceny, kupioneJ = {}, {}

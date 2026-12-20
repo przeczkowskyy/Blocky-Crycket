@@ -14,7 +14,10 @@
 		opisCeny(D, jajko, tryb?)                 → „cena: 300 Rybek” albo „od 300 Rybek · rośnie z każdym jajkiem”
 		forma(formy, n), ileRybek(D, n, przypadek?) → „3 Rybki” (waluta Rybki = atrybut Gold, D-146; przypadek "m"
 		                                            mianownik — domyślnie, "b" biernik „Kup za 1 Rybkę”, "d" dopełniacz)
-		losuj(D, jajko, r)                        → id peta (r ∈ [0, 1), jawne szanse po kolei)
+		losuj(D, jajko, r, n?)                    → id peta (r ∈ [0, 1), jawne szanse po kolei; n = ukryty licznik
+		                                            litości, D-309 — nil = szanse bazowe)
+		litosc(D, jajko), szanseZLitoscia(D, jajko, n), licznikPo(D, jajko, n, pet), czystaLitosc(D, v)
+		                                          → ukryta litość na legendarnego peta (D-309, Karol 20.12.2026)
 		procent(szansa), opisSkilla(D, pet), premiaPeta(D, id), tekstBraku(D, brakuje, zloto, cena)
 		modPeta(D, id)                            → modyfikator bohatera od peta (Sygnaly/Modyfikatory stanu gracza)
 		wierszeSzans(D, jajko), wierszeZagrody(D, kopie, aktywny, stoja?), decyzja(D, stan)
@@ -171,18 +174,95 @@ function L.opisCeny(D, j, tryb): string
 	return string.format(T.cena_tablica, L.ileRybek(D, L.cena(D, j, 0, t)))
 end
 
-function L.losuj(D, j, r): string
+-- n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — nil albo 0 = szanse bazowe
+function L.losuj(D, j, r, n): string
 	if not liczba(r) or r < 0 then
 		r = 0
 	end
+	local szanse = if n == nil then j.szanse else L.szanseZLitoscia(D, j, n)
 	local suma = 0
-	for _, s in j.szanse do
+	for _, s in szanse do
 		suma += s.szansa
 		if r < suma then
 			return s.pet
 		end
 	end
-	return j.szanse[#j.szanse].pet
+	return szanse[#szanse].pet
+end
+
+------------------------------------------------------------------ litość (D-309, Karol 20.12.2026)
+-- wpis ukrytej litości jajka { pet, od, krok, maks } albo nil (jajko bez litości)
+function L.litosc(D, j)
+	local w = if type(j) == "table" then j.litosc else nil
+	return if type(w) == "table" then w else nil
+end
+
+-- szanse jajka po n otwarciach bez peta litości (legendarnego). Do n < od — szanse bazowe (te pokazuje gra); od n ≥ od
+-- szansa peta litości rośnie o krok × (n − od + 1), najwyżej do 1, a dodane punkty schodzą z najczęstszej rzadkości
+-- (przy równych — wcześniejszej w puli), gdy jej zabraknie — z następnej. n śmieci / ujemne = 0. Gracz tego nie widzi.
+function L.szanseZLitoscia(D, j, n)
+	local Li = L.litosc(D, j)
+	local m = if calkowitaNieujemna(n) then n else 0
+	if Li == nil or m < Li.od then
+		return j.szanse
+	end
+	local w = {}
+	local cel = nil
+	for _, s in j.szanse do
+		local k = { pet = s.pet, szansa = s.szansa }
+		table.insert(w, k)
+		if s.pet == Li.pet then
+			cel = k
+		end
+	end
+	if cel == nil then
+		return j.szanse
+	end
+	local dodaj = math.min(Li.krok * (m - Li.od + 1), 1 - cel.szansa)
+	cel.szansa = cel.szansa + dodaj
+	while dodaj > 0 do
+		local naj = nil
+		for _, s in w do
+			if s ~= cel and s.szansa > 0 and (naj == nil or s.szansa > naj.szansa) then
+				naj = s
+			end
+		end
+		if naj == nil then
+			break
+		end
+		local z = math.min(dodaj, naj.szansa)
+		naj.szansa = naj.szansa - z
+		dodaj = dodaj - z
+	end
+	return w
+end
+
+-- licznik litości jajka po otwarciu, z którego wyszedł pet: pet litości → 0, inny → n + 1 (najwyżej maks); jajko bez
+-- litości → 0
+function L.licznikPo(D, j, n, pet): number
+	local Li = L.litosc(D, j)
+	if Li == nil or pet == Li.pet then
+		return 0
+	end
+	local m = if calkowitaNieujemna(n) then n else 0
+	return math.min(m + 1, Li.maks)
+end
+
+-- liczniki litości z pakietu zapisu → { [id jajka] = 1..maks } tylko jajek z litością (stare zapisy bez pola, śmieci,
+-- zera i obce jajka odpadają — liczą się jak 0)
+function L.czystaLitosc(D, v)
+	local w = {}
+	if type(v) ~= "table" then
+		return w
+	end
+	for k, n in v do
+		local j = if type(k) == "string" then L.jajko(D, k) else nil
+		local Li = if j then L.litosc(D, j) else nil
+		if Li ~= nil and calkowitaNieujemna(n) and n >= 1 then
+			w[k] = math.min(n, Li.maks)
+		end
+	end
+	return w
 end
 
 function L.procent(szansa: number): string
@@ -854,6 +934,19 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, c in P.losuj do
 		sprawdz("losuj", i, L.losuj(D, L.jajko(D, c.jajko), c.r) == c.wynik)
+	end
+	-- D-309: ukryta litość
+	for i, c in P.litosc or {} do
+		sprawdz("litosc", i, L.rowne(L.szanseZLitoscia(D, L.jajko(D, c.jajko), c.n), c.wynik))
+	end
+	for i, c in P.losuj_litosc or {} do
+		sprawdz("losuj_litosc", i, L.losuj(D, L.jajko(D, c.jajko), c.r, c.n) == c.wynik)
+	end
+	for i, c in P.licznik_po or {} do
+		sprawdz("licznik_po", i, L.licznikPo(D, L.jajko(D, c.jajko), c.n, c.pet) == c.wynik)
+	end
+	for i, c in P.czysta_litosc or {} do
+		sprawdz("czysta_litosc", i, L.rowne(L.czystaLitosc(D, c.v), c.wynik))
 	end
 	for i, c in P.procent do
 		sprawdz("procent", i, L.procent(c.szansa) == c.wynik)

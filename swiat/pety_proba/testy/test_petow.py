@@ -98,7 +98,11 @@ class TestDanych(unittest.TestCase):
         rz = [r["id"] for r in U["rzadkosci"]]
         w_pulach = []
         for j in D["jajka"]:
-            self.assertEqual([s["szansa"] for s in j["szanse"]], list(progresja.ZALOZENIA["szanse_jajka"]), j["id"])
+            oczek = list(progresja.ZALOZENIA["szanse_jajka"])
+            if j.get("litosc"):  # D-309: baza legendarnego z ustawień, różnica do najczęstszej rzadkości (pospolity)
+                oczek[0] = round(oczek[0] + oczek[-1] - U["litosc"]["baza"], 9)
+                oczek[-1] = U["litosc"]["baza"]
+            self.assertEqual([s["szansa"] for s in j["szanse"]], oczek, j["id"])
             self.assertAlmostEqual(sum(s["szansa"] for s in j["szanse"]), 1.0, places=12)
             # rzadkości w kolejności puli (pospolity … legendarny) — rzadszy pet = mniejsza szansa
             self.assertEqual([LP.pet(D, s["pet"])["rzadkosc"] for s in j["szanse"]], rz, j["id"])
@@ -157,7 +161,8 @@ class TestDanych(unittest.TestCase):
         # nowych jajkach ze scenką Pawła); położenia w danych ma tylko zagroda w bazarze
         for j in D["jajka"]:
             self.assertEqual(set(j), {"id", "nazwa", "kraina", "tytul", "pula", "cena", "atrybuty", "opis_miejsca",
-                                      "kolor", "podloga_ceny", "szanse"}, j["id"])
+                                      "kolor", "podloga_ceny", "szanse"} | ({"litosc"} if U.get("litosc") else set()),
+                             j["id"])   # D-309: wpis ukrytej litości
         for ju in U["jajka"]:
             self.assertFalse({"model", "stanowisko", "folder", "punkt_e"} & set(ju), ju["id"])
         G = D["polozenia"]
@@ -535,6 +540,132 @@ class TestLogiki(unittest.TestCase):
             self.assertEqual(LP.sprzedaz(D, kop, None, [], zla)["powod"], "zla_lista")
 
 
+class TestLitosci(unittest.TestCase):
+    """D-309 (Karol 20.12.2026): ukryta litość na legendarnego peta — osobny licznik dla każdego jajka, średnia prawie
+    ta sama, najdłuższe czekanie ok. 2 × średnia, licznik ukryty (gra pokazuje szanse bazowe)."""
+
+    def test_3k_dane_i_szanse_bazowe_na_tablicy(self):
+        L = U["litosc"]
+        self.assertEqual(L["rzadkosc"], "legendarny")
+        for j in D["jajka"]:
+            Lj = LP.litosc(D, j)
+            self.assertIsNotNone(Lj, j["id"])
+            self.assertEqual(Lj, {"pet": j["pula"][-1], "od": L["od"], "krok": L["krok"], "maks": L["licznik_maks"]})
+            self.assertEqual(LP.pet(D, Lj["pet"])["rzadkosc"], "legendarny")
+            # tablica szans (okno jajka) = szanse bazowe, bez litości
+            self.assertEqual([w["szansa"] for w in LP.wiersze_szans(D, j)], [LP.procent(s["szansa"]) for s in j["szanse"]])
+            self.assertEqual(LP.wiersze_szans(D, j)[-1]["szansa"], LP.procent(L["baza"]))
+        # litość ukryta: klient, okno jajka i scenka wyklucia nie znają licznika
+        for plik in (KLIENT, czytaj(REPO, "src", "client", "JajkoKoroweClient.client.luau"),
+                     czytaj(REPO, "src", "client", "WyklucieCandy.luau"), czytaj(REPO, "src", "server", "JajkoKorowe.server.luau"),
+                     czytaj(REPO, "src", "server", "OknoPetow.server.luau")):
+            self.assertNotIn("litosc", plik.lower().replace("ś", "s").replace("ć", "c"))
+        # haczyk "stan" (czytają go okna) nie podaje licznika; haczyk "litosc" tylko w próbach (blok @proby)
+        s = SERWER
+        i = s.index('polecenie == "stan"')
+        self.assertNotIn("litosc", s[i:s.index("warn(P", i)])
+        j = s.index('polecenie == "litosc"')
+        a = s.rfind("-- @proby", 0, j)
+        self.assertGreater(a, 0)
+        self.assertEqual(s.find("-- @/proby", a, j), -1)
+        self.assertGreater(s.find("-- @/proby", j), j)
+
+    def test_3l_szanse_po_litosci(self):
+        for j in D["jajka"]:
+            Lj = LP.litosc(D, j)
+            baza = {s["pet"]: s["szansa"] for s in j["szanse"]}
+            leg = j["pula"][-1]
+            poprz = None
+            for n in range(0, 200):
+                sz = {s["pet"]: s["szansa"] for s in LP.szanse_z_litoscia(D, j, n)}
+                self.assertAlmostEqual(sum(sz.values()), 1.0, places=9, msg=(j["id"], n))
+                self.assertTrue(all(v >= -1e-12 for v in sz.values()), (j["id"], n, sz))
+                if n < Lj["od"]:
+                    self.assertEqual(sz, baza, n)
+                else:
+                    oczek = min(1.0, baza[leg] + Lj["krok"] * (n - Lj["od"] + 1))
+                    self.assertAlmostEqual(sz[leg], oczek, places=9, msg=(j["id"], n))
+                    # najpierw schodzi najczęstsza rzadkość (pospolity), dopiero gdy jej zabraknie — następne
+                    # (pula idzie od najczęstszej: zmienione są tylko pierwsze, wszystkie poza ostatnią z nich — do zera)
+                    inne = j["pula"][:-1]
+                    zmienione = [p for p in inne if abs(sz[p] - baza[p]) > 1e-12]
+                    self.assertEqual(zmienione, inne[:len(zmienione)], (j["id"], n, sz))
+                    for p in zmienione[:-1]:
+                        self.assertAlmostEqual(sz[p], 0.0, places=12, msg=(j["id"], n, p))
+                if poprz is not None:
+                    self.assertGreaterEqual(sz[leg], poprz - 1e-12)
+                poprz = sz[leg]
+            self.assertAlmostEqual(LP.szanse_z_litoscia(D, j, Lj["od"] + 10)[0]["szansa"],
+                                   baza[j["pula"][0]] - 11 * Lj["krok"], places=9)
+            self.assertEqual(LP.szanse_z_litoscia(D, j, 10 ** 6)[-1]["szansa"], 1.0)
+            for zle in (-5, 2.5, "90", None, True, float("nan")):
+                self.assertEqual(LP.szanse_z_litoscia(D, j, zle), j["szanse"], zle)
+        bez = dict(D["jajka"][0])
+        bez.pop("litosc")
+        self.assertEqual(LP.szanse_z_litoscia(D, bez, 500), bez["szanse"])
+        self.assertEqual(LP.licznik_po(D, bez, 7, "zoledziak"), 0)
+
+    def test_3m_licznik_zeruje_legendarny_i_osobny_dla_jajka(self):
+        las, bagno = D["jajka"][0], D["jajka"][1]
+        self.assertEqual(LP.licznik_po(D, las, 0, "zoledziak"), 1)
+        self.assertEqual(LP.licznik_po(D, las, 74, "swietlikowka"), 75)
+        self.assertEqual(LP.licznik_po(D, las, 90, "jelonek_gaju"), 0, "legendarny zeruje licznik")
+        self.assertEqual(LP.licznik_po(D, las, 90, "perlowa_wydra"), 91, "legendarny z innego jajka nie zeruje")
+        self.assertEqual(LP.licznik_po(D, las, LP.litosc(D, las)["maks"], "zoledziak"), LP.litosc(D, las)["maks"])
+        self.assertEqual(LP.licznik_po(D, las, "x", "zoledziak"), 1)
+        # gracz otwiera na zmianę dwa jajka (także po trzy naraz — Triple Hatch to trzy osobne otwarcia): liczniki osobne
+        los = random.Random(309)
+        licz = {las["id"]: 0, bagno["id"]: 0}
+        czekania = {las["id"]: [], bagno["id"]: []}
+        od_ost = {las["id"]: 0, bagno["id"]: 0}
+        for _ in range(60000):
+            j = los.choice((las, bagno))
+            for _ in range(los.choice((1, 3))):
+                n = licz[j["id"]]
+                pet = LP.losuj(D, j, los.random(), n)
+                self.assertIn(pet, j["pula"])
+                licz[j["id"]] = LP.licznik_po(D, j, n, pet)
+                od_ost[j["id"]] += 1
+                self.assertEqual(licz[j["id"]], 0 if pet == j["pula"][-1] else od_ost[j["id"]])
+                if pet == j["pula"][-1]:
+                    czekania[j["id"]].append(od_ost[j["id"]])
+                    od_ost[j["id"]] = 0
+        gwarancja = LP.litosc(D, las)["od"] + int(math.ceil((1 - las["szanse"][-1]["szansa"]) / LP.litosc(D, las)["krok"] - 1e-9))
+        for jid, w in czekania.items():
+            self.assertGreater(len(w), 1000, jid)
+            self.assertLessEqual(max(w), gwarancja, jid)
+            self.assertLess(abs(sum(w) / len(w) - 49.37), 2.5, jid)
+        self.assertEqual(LP.czysta_litosc(D, {"jajko_lesne": 12, "jajko_bagienne": 0, "jajko_smoka": 4, "jajko_dzungli": -1,
+                                              "jajko_pustyni": 2.5}), {"jajko_lesne": 12})
+        self.assertEqual(LP.czysta_litosc(D, None), {})
+        self.assertEqual(LP.czysta_litosc(D, {"jajko_lesne": 10 ** 9}), {"jajko_lesne": LP.litosc(D, las)["maks"]})
+
+    def test_3n_rozklad_40_tysiecy_graczy(self):
+        """Ta sama reguła co kuźnia (D-309): średnia ±5% dzisiejszej (2% → 50 otwarć), początek litości ok. 1,5 ×
+        średnia, najdłuższe czekanie ok. 2–2,2 × średnia (w 40 tys. graczy); bez litości ogon jest kilka razy dłuższy."""
+        import litosc_jajek as LJ
+        dzis = 1.0 / progresja.ZALOZENIA["szanse_jajka"][-1]
+        for nr, j in enumerate(D["jajka"]):
+            srednia, p90, gwar = LJ.rozklad(D, j)
+            self.assertLess(abs(srednia / dzis - 1), 0.05, (j["id"], srednia))
+            self.assertLess(abs(LP.litosc(D, j)["od"] / srednia - 1.5), 0.1)
+            self.assertIsNotNone(gwar)
+            self.assertLessEqual(gwar, 2.6 * srednia)
+            self.assertLess(p90, LJ.rozklad(D, LJ.jajko_przed(j))[1])
+        los = random.Random(2012)
+        j = D["jajka"][0]
+        w = [LJ.czekanie(D, j, los) for _ in range(40000)]
+        st = LJ.statystyki(w)
+        self.assertLess(abs(st["srednia"] / dzis - 1), 0.05, st)
+        self.assertTrue(1.8 <= st["maks"] / st["srednia"] <= 2.3, st)
+        przed = [LJ.czekanie(D, LJ.jajko_przed(j), los) for _ in range(40000)]
+        self.assertGreater(max(przed), 3 * st["maks"])
+        # rzadki łup zostaje tak samo rzadki: udział legendarnych w długiej serii ≈ 1 / średnia (dziś 2%)
+        ud = LJ.udzialy(D, j, random.Random(7), 200000)
+        self.assertLess(abs(ud[j["pula"][-1]] - 1.0 / LJ.rozklad(D, j)[0]), 0.002)
+        self.assertLess(abs(ud[j["pula"][-1]] - progresja.ZALOZENIA["szanse_jajka"][-1]), 0.002)
+
+
 def luau_logika():
     it = LM.Interpreter()
     rs = LM.Tabela()
@@ -645,6 +776,30 @@ class TestLuau(unittest.TestCase):
                 w = {x["id"]: los.choice([0, 1, 3, 8]) for x in D["jajka"] if los.random() < 0.7}
                 for tryb in ("osobny", "wspolny"):
                     self.assertEqual(self.wolaj("kupione", self.Dl, j, w, tryb)[0], LP.kupione(D, jp, w, tryb), (w, tryb))
+
+    def test_3o_litosc_luau_jak_python(self):
+        """D-309: szanse po litości, losowanie z licznikiem, licznik po otwarciu i czyszczenie zapisu — Luau = Python."""
+        los = random.Random(2012)
+        for i, jp in enumerate(D["jajka"]):
+            j = self.Dl.get("jajka").get(float(i + 1))
+            od = LP.litosc(D, jp)["od"]
+            for _ in range(600):
+                n = los.choice([0, los.randint(0, od - 1), od - 1, od, los.randint(od, od + 60), 10 ** 6, -2, 3.5])
+                r = los.random()
+                self.assertEqual(self.wolaj("losuj", self.Dl, j, r, n)[0], LP.losuj(D, jp, r, n), (r, n))
+                pet = LP.losuj(D, jp, r, n)
+                self.assertEqual(self.wolaj("licznikPo", self.Dl, j, n, pet)[0], LP.licznik_po(D, jp, n, pet), (n, pet))
+            for n in list(range(od - 2, od + 55)) + [None, "x"]:
+                wl = self.wolaj("szanseZLitoscia", self.Dl, j, n)[0]
+                wp = LP.szanse_z_litoscia(D, jp, n)
+                self.assertEqual(len(wl), len(wp))
+                for a, b in zip(wl, wp):
+                    self.assertEqual(a["pet"], b["pet"])
+                    self.assertAlmostEqual(a["szansa"], b["szansa"], places=12, msg=(jp["id"], n))
+        ids = [j["id"] for j in D["jajka"]] + ["jajko_smoka", "x"]
+        for _ in range(300):
+            v = {k: los.choice([0, 1, 7, 80, 2.5, -1, "3", 10 ** 8]) for k in ids if los.random() < 0.6}
+            self.assertEqual(self.wolaj("czystaLitosc", self.Dl, v)[0] or {}, LP.czysta_litosc(D, v), v)
 
     def test_3f_zagroda_jak_python(self):
         los = random.Random(9)
@@ -775,6 +930,14 @@ class TestSerweraOffline(unittest.TestCase):
         sw = AR.Swiat()
         g = sw.it.globalne.z
         g["task"].set("wait", lambda *a: None)
+        if g["table"].get("clone") is None:
+            # 20.12.2026: SerwerPetow używa table.clone (D-306, VIP: dane zagrody z +1 miejscem), luau_mini go nie zna —
+            # płytka kopia jak w Luau (bez tego żaden test prawdziwego serwera nie startował)
+            def klon(t):
+                k = LM.Tabela()
+                k.d = dict(t.d)
+                return k
+            g["table"].set("clone", klon)
         rnd = random.Random(5)
         losy = LM.Tabela()
 
@@ -892,6 +1055,62 @@ class TestSerweraOffline(unittest.TestCase):
         # od razu można spróbować znowu (blokada zdjęta po odmowie)
         self.e_jajka()
         self.assertEqual(len(self.od_serwera("odmowa")), 2)
+
+    def test_5s_litosc_na_prawdziwym_serwerze(self):
+        """D-309: ukryty licznik litości w prawdziwym SerwerPetow + SerwerStanu — osobny dla każdego jajka, legendarny
+        zeruje, odmowa (brak Rybek) nic nie zmienia, licznik w pakiecie zapisu (stary zapis bez pola = 0, inne pola
+        pakietu zostają), wysoki licznik daje legendarnego przy losie, który bez litości daje pospolitego."""
+        las, bagno = D["jajka"][0], D["jajka"][1]
+        self.uruchom(zloto=las["cena"]["stala"] * 3 + bagno["cena"]["stala"] * 2 + 100)   # 3 leśne, 2 Bagna, reszta 100
+
+        def pakiet():
+            w = self.sw.wolaj(self.inne["DanePakietu"].t.get("OnInvoke"), "czytaj", self.gracz.t,
+                              D["zagroda"]["pakiet_danych"])
+            return LM.z_luau(w[0]) if w and w[0] is not None else None
+
+        def kup(jajko, r):
+            w = self.hak("kup", self.gracz.t, jajko["id"], r)
+            self.hak("zwolnij", self.gracz.t)
+            return w
+
+        # stary zapis: pakiet z wyborem zagrody i gwiazdkami, bez pola litosc → licznik 0, pola zostają
+        self.sw.wolaj(self.inne["DanePakietu"].t.get("OnInvoke"), "zapisz", self.gracz.t, D["zagroda"]["pakiet_danych"],
+                      LM.do_luau({"zagroda": ["zoledziak"], "gwiazdki": {"zoledziak": 1}}))
+        self.gracz.ustaw("StanGraczaWczytany", False)
+        self.gracz.ustaw("StanGraczaWczytany", True)
+        self.assertEqual(self.hak("litosc", self.gracz.t), {})
+        self.assertEqual(kup(las, 0.1)["pet"], "zoledziak")
+        self.assertEqual(kup(bagno, 0.1)["pet"], "palkus")
+        self.assertEqual(kup(las, 0.6)["pet"], "mchowy_slimak")
+        self.assertEqual(self.hak("litosc", self.gracz.t), {las["id"]: 2, bagno["id"]: 1})
+        p = pakiet()
+        self.assertEqual(p["litosc"], {las["id"]: 2, bagno["id"]: 1})
+        self.assertEqual((p.get("zagroda"), p.get("gwiazdki")), (["zoledziak"], {"zoledziak": 1}), "inne pola pakietu zostały")
+        # legendarny z lasu zeruje tylko licznik lasu
+        self.assertEqual(kup(las, 0.999999)["pet"], "jelonek_gaju")
+        self.assertEqual(self.hak("litosc", self.gracz.t), {bagno["id"]: 1})
+        # po ponownym wczytaniu profilu licznik z pakietu
+        self.gracz.ustaw("StanGraczaWczytany", False)
+        self.gracz.ustaw("StanGraczaWczytany", True)
+        self.assertEqual(self.hak("litosc", self.gracz.t), {bagno["id"]: 1})
+        # litość działa: 120 otwarć bagna bez legendarnego — r = 0,5 daje legendarnego (bez litości: pospolity)
+        self.assertEqual(LP.losuj(D, bagno, 0.5), "palkus")
+        self.assertEqual(LP.losuj(D, bagno, 0.5, 120), "perlowa_wydra")
+        self.assertEqual(self.hak("litosc", self.gracz.t, {bagno["id"]: 120}), {bagno["id"]: 120})
+        self.assertEqual(pakiet()["litosc"], {bagno["id"]: 120})
+        self.assertEqual(kup(bagno, 0.5)["pet"], "perlowa_wydra")
+        self.assertEqual(self.hak("litosc", self.gracz.t), {})
+        self.assertNotIn("litosc", pakiet() or {})
+        # odmowa (brak Rybek) nie rusza licznika
+        self.hak("litosc", self.gracz.t, {las["id"]: 80})
+        zl = self.atr("Gold")
+        self.assertLess(zl, las["cena"]["stala"])
+        w = kup(las, 0.1)
+        self.assertEqual((w["ok"], w["powod"]), (False, "za_malo"))
+        self.assertEqual(self.hak("litosc", self.gracz.t), {las["id"]: 80})
+        # stan dla okien (haczyk "stan") nie zdradza licznika
+        self.assertNotIn("litosc", self.hak("stan", self.gracz.t))
+        self.assertEqual([x for x in self.sw.ostrzezenia if "zgodno" not in x], [])
 
     def test_5c0_cena_stala(self):
         # domyślnie (decyzja 17.11): każde jajko leśne za 300, cena nie rośnie z zakupami
@@ -1116,7 +1335,7 @@ class TestSerweraOffline(unittest.TestCase):
 
     def test_5f_premia_peta_przy_lupie(self):
         self.uruchom(zloto=1000)
-        self.hak("kup", self.gracz.t, "jajko_lesne", 0.9)   # r = 0,9 → epicka Świetlikówka (+5% doświadczenia)
+        self.hak("kup", self.gracz.t, "jajko_lesne", 0.95)  # r = 0,95 → epicka Świetlikówka (+5% doświadczenia; D-309: epicki 90,6–98,6%)
         self.assertEqual(self.atr("PetAktywny"), "swietlikowka")
         lup = {"zloto": 20, "doswiadczenie": 40, "tokeny_krainy": 0, "gemy": 0, "shard_ewolucji": 0, "kraina": "las"}
         fn = self.inne["PrzyznajLup"].t.get("OnInvoke")
@@ -1136,7 +1355,7 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertTrue(st["ok"])
         self.assertNotIn(zr, st.get("zrodla") or [], "bez peta — źródło zdjęte (i przejęte) już przy wejściu")
         self.assertEqual(self.kp.atrybuty["LicznikModyfikatorow"], 1)
-        w = self.hak("kup", self.gracz.t, "jajko_bagienne", 0.9)  # r = 0,9 → epicki Ognik: podpalenie przy ciosie
+        w = self.hak("kup", self.gracz.t, "jajko_bagienne", 0.95)  # r = 0,95 → epicki Ognik: podpalenie przy ciosie
         self.assertEqual(w["pet"], "ognik")
         m = self.hak("stan", self.gracz.t)["modyfikatory"]
         self.assertEqual(m["zrodla"], [zr])
@@ -1350,7 +1569,7 @@ class TestSerweraOffline(unittest.TestCase):
         w = self.hak("polacz", self.gracz.t, "mchowy_slimak")
         self.assertEqual((w["ok"], w["gwiazdki"], w["mnoznik"]), (True, 1, G["mnozniki"][0]), w)
         self.assertEqual(pety()["mchowy_slimak"], 3 - (G["kopii_na_krok"] - 1))
-        self.assertEqual(self.atr("Gold"), zl, "łączenie nie płaci i nie kosztuje Rybek")
+        self.assertEqual(self.atr("Gold"), zl - LP.cena_laczenia(D, "mchowy_slimak", 1), "D-292: łączenie kosztuje cenę gwiazdki")
         self.assertEqual(self.hak("stan", self.gracz.t)["gwiazdki"], {"mchowy_slimak": 1})
         dane = self.sw.wolaj(self.inne["DanePakietu"].t.get("OnInvoke"), "czytaj", self.gracz.t,
                              D["zagroda"]["pakiet_danych"])

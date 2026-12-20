@@ -285,6 +285,26 @@ Licznik kupionych jajek (wydatki na cel = id jajka w profilu StanGracza) wpływa
 biomów; testy `5e2b` i `5e3` na prawdziwym serwerze), a liczba kupionych jajek biomu i tak trafia do atrybutu gracza
 `PetyKupioneJajka*` (wskazówka celu „pierwsze jajko biomu”).
 
+## Ukryta litość na legendarnego peta (D-309, Karol 20.12.2026)
+
+Każde jajko (biom) ma w zapisie gracza własny licznik otwarć od ostatniego legendarnego z tego jajka
+(`PetyProba.litosc = {[jajko_id] = n}`; stary zapis bez pola = 0; każde jajko z Double/Triple Hatch liczy się osobno).
+Szansa legendarnego: baza **1,4%** (było 2%; pospolity 50% → 50,6%), od **75.** otwarcia bez legendarnego
+**+2 punkty procentowe** za każde kolejne; dodane punkty odejmowane od najczęstszej rzadkości; legendarny zeruje licznik;
+pewny najpóźniej przy 125. otwarciu. Licznik jest **ukryty**: tablica jajka pokazuje szanse bazowe, bez paska i napisu
+(haczyk testowy `litosc` tylko w bloku `@proby`). Liczby w `ustawienia.json` → `litosc` (można nadpisać per jajko:
+`jajka[].litosc`), model przed/po: `python -B swiat/pety_proba/litosc_jajek.py --graczy 40000`.
+
+| Wszystkie 4 jajka (te same szanse) | średnio otwarć do legendarnego | 90% graczy do | najdłużej (40 tys. graczy) |
+|---|---|---|---|
+| przed (2%) | 50,0 | 114 | ok. 500–570 |
+| po (1,4% + litość od 75) | 49,4 | 85 | ok. 100–103 (pewność przy 125) |
+
+Udział legendarnych przy długim otwieraniu bez zmian (2,02% → 2,04%). Koszt: mniej szczęścia na starcie — szansa na
+legendarnego w pierwszych 4 jajkach biomu 7,8% → 5,5%. Plan tempa zakłada 4 jajka na biom (najwyżej ok. 20–65 przy wydaniu
+wszystkich wolnych Rybek biomu), więc litość działa głównie u graczy, którzy celowo farmią legendarnego.
+Testy: `test_petow.py` 3k–3o i 5s; próba Play `proba_play.py <folder> --litosc` (L01–L06).
+
 ## Zagroda daje Rybki (25.11.2026 noc, część A bez Studio — propozycja D-153, LICZBY ROBOCZE)
 
 Ustalenia z sesji głównej 25.11 (Karol i Paweł na głos, w sejfie jako propozycja D-153): **pety stojące w zagrodzie

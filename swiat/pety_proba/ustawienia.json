@@ -103,6 +103,15 @@
     "uwaga": "przy cenie stałej (domyślnej od 17.11, decyzja Karola) licznik NIE wpływa na cenę — liczy się tylko w trybie ceny „rosnaca”; licznik kupionych jajek biomu i tak trafia do atrybutu gracza (wskazówka „pierwsze jajko biomu”)",
     "uzasadnienie": "osobny: każde jajko ma własny licznik kupionych (cena jajka Bagna nie rośnie od jajek z lasu ani odwrotnie). Gracz wchodzi do Bagna zwykle po kilku jajkach leśnych — przy wspólnym liczniku pierwsze jajko Bagna kosztowałoby od razu kilka kroków więcej i przyszłoby dużo później niż po 5–10 min Bagna, a jajko leśne drożałoby od zakupów w Bagnie (tani start w lesie przestałby działać dla tych, którzy wracają). Przełącznik: „wspolny” = cena każdego jajka liczona od sumy kupionych jajek wszystkich biomów (każde jajko dalej ze swoją krzywą)."
   },
+  "litosc": {
+    "_opis": "D-309 (zdecydował: Karol 2026-12-20, „a, ale bez widocznego licznika”): ukryta litość na legendarnego peta. Każde jajko ma osobny licznik: otwarcia tego jajka od ostatniego legendarnego peta z niego (pakiet zapisu PetyProba, pole „litosc”; stare zapisy bez pola = 0). Każde jajko z otwarcia wielokrotnego (Double / Triple Hatch) liczy się osobno. Po „od” otwarciach bez legendarnego szansa rośnie o „krok” przy każdym kolejnym otwarciu (n otwarć bez legendarnego: baza + krok × (n − od + 1), najwyżej 100%); dodane punkty schodzą z najczęstszej rzadkości (gdy jej zabraknie — z następnej). Legendarny zeruje licznik. Szansa bazowa legendarnego = „baza”, różnica do szansy z tools/walka/progresja.py idzie do najczęstszej rzadkości. Licznik UKRYTY: okno jajka, karta wyklucia i tablice pokazują szanse bazowe (jajka[].szanse w DanePetow), bez paska i napisu o litości. Jajko może mieć własne liczby albo litości nie mieć: jajka[].litosc = {baza?, od?, krok?} albo false.",
+    "rzadkosc": "legendarny",
+    "baza": 0.014,
+    "od": 75,
+    "krok": 0.02,
+    "licznik_maks": 100000,
+    "uzasadnienie": "Ta sama reguła co kuźnia (D-309: średnia prawie ta sama, początek litości ok. 1,5 × średnia, najdłuższe czekanie ok. 2 × średnia, krok 2 pkt % jak w kuźni). Bez litości (2%): średnio 50 otwarć do legendarnego, 9 na 10 graczy po 114, najdłużej ok. 525 na 40 tys. graczy. Z litością 1,4% od 75. +2 pkt %: średnio 49,4, 9 na 10 po 85, najdłużej ok. 102 (model: python -B swiat/pety_proba/litosc_jajek.py). Te same liczby we wszystkich czterech jajkach, bo każde ma te same szanse (progresja.py) — średnia i ogon są w otwarciach takie same."
+  },
   "jajka": [
     {"id": "jajko_lesne", "nazwa": "Forest Egg", "kraina": "las", "tytul": "FOREST EGG",
      "pula": ["zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju"],
