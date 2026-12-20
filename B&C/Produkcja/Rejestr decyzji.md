@@ -2112,3 +2112,17 @@ Gra: bc
 - Peleryny bez zmian: kołczan przebija je w każdym położeniu na plecach, tak jak dotąd.
 - Do cofnięcia: dwie liczby w `swiat/postacie/bronie_gladkie_stare_zestawy.py` i atrybuty części `Kolczan` w Studio.
 - Rozstrzyga pytanie 254.
+
+### D-309 Ukryta litość na Legendary w kuźni i legendarnego peta w jajkach
+✅ zatwierdzona · balans / losowania · 2026-12-20 · źródło: Karol na czacie z agentem 20.12, po rolce o „pity”: „a, ale bez widocznego licznika” · zdecydował: Karol 2026-12-20
+Gra: bc
+- Cel: rzadki łup ma zostać tak samo rzadki średnio, ale nikt nie ma czekać bez końca. Pech odbiera graczy, a średnia go ukrywa.
+- **Kuźnia, Legendary:**
+  - szansa bazowa 2,5% → 2% (różnica idzie do Common);
+  - od 60. wykucia bez Legendary szansa rośnie o 2 pkt % przy każdym kolejnym wykuciu, aż Legendary wypadnie;
+  - licznik zeruje Legendary albo Unique.
+  - Model na 40 tys. graczy: średnio 38 wykuć do Legendary (dziś 40), 9 na 10 graczy ma ją po 69 (dziś 91), najdłużej 86 (dziś ponad 400).
+- **Jajka:** ta sama zasada dla legendarnego peta, osobny licznik dla każdego jajka. Liczby dobiera agent tak, żeby średnia została prawie ta sama, a najdłuższe czekanie było mniej więcej dwa razy dłuższe od średniej. Wpisuje je tutaj po wdrożeniu.
+- **Unique bez litości.** Zostaje sekretnym łupem „???”.
+- **Licznik ukryty:** okna pokazują szanse bazowe, bez paska litości (wariant (a) bez licznika). Losowania idą tylko za Rybki zdobyte w grze (D-015, D-307), więc reguła Robloxa o opisie litości w liczbach (dotyczy losowań za Robuxy) tego nie obejmuje. Jeśli kiedyś losowanie będzie za Robuxy, litość trzeba opisać w oknie.
+- Zmienia D-283 w jednym punkcie: tabela szans w kuźni nie jest już taka sama przy każdym wykuciu, bo po pechowej serii rośnie Legendary. Niezależność od składników zostaje.
