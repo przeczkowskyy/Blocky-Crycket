@@ -3,6 +3,7 @@
 
     python -B swiat/gory_potwory/render.py robocze [id,id]     # dwa ujęcia każdego modelu → folder tymczasowy
     python -B swiat/gory_potwory/render.py straznik            # plansza: Kamienny Pasterz i skala z kotem oraz Strażnikiem Pustyni
+    python -B swiat/gory_potwory/render.py potwory             # plansza: cztery potwory z przodu i z tyłu, niżej jedna skala
 
 Silnik renderu jest wspólny z `swiat/pustynia_potwory/render.py` (te same bryły i cieniowanie).
 """
@@ -18,7 +19,9 @@ os.environ.setdefault("PUSTYNIA_TMP", os.path.join(os.environ.get("TEMP", "."), 
 
 from swiat.pustynia_potwory import render as pr  # noqa: E402
 
-NOWE = ["kamienny_pasterz"]
+NOWE = ["kamienny_pasterz", "baran_dzwonnik", "swistak_skalnik", "kopczyk_wichrow", "yeti_szronobrody"]
+POTWORY = (("baran_dzwonnik", "Bellhorn Ram", "Wojownik · Bell Meadows"), ("swistak_skalnik", "Cragtooth Marmot", "Zwiadowca · Whistle Burrows"),
+           ("kopczyk_wichrow", "Windcairn", "Mag · Windy Pass"), ("yeti_szronobrody", "Rimebeard Yeti", "rzadki · Avalanche Ledge"))
 POD = os.path.join(TU, "podglad")
 TMP = pr.TMP
 
@@ -72,9 +75,40 @@ def straznik():
     print(os.path.join(POD, "straznik.jpg"))
 
 
+def potwory():
+    """Plansza do oceny: cztery potwory (przód i tył), niżej rząd w jednej skali z kotem i Pasterzem."""
+    from PIL import Image, ImageDraw
+    sys.path.insert(0, os.path.join(REPO, "swiat", "pustynia_potwory"))
+    import plansze
+    P, ids = "kamienny_pasterz", [n for n, _, _ in POTWORY]
+    kier, W, H = ((0.55, 0.22, 1.0), (-0.6, 0.25, -1.0)), 385, 430
+    uj = [{"t": "portret", "ids": [n], "plik": "g_%s_%d.png" % (n, i), "kier": k, "wym": [W, H]} for n in ids for i, k in enumerate(kier)]
+    uj.append({"t": "rzad", "ids": ["kot_mag"] + ids + [P], "plik": "g_skala4.png", "wym": [1560, 560], "odstep": 3.0, "margines": 1.06})
+    pr.blender({"modele": {n: model(n) for n in ["kot_mag", P] + ids}, "ujecia": uj})
+    S = Image.new("RGB", (1600, 1750), plansze.TLO)
+    d = ImageDraw.Draw(S)
+    d.text((24, 10), "Góry — cztery potwory, szkic 1", font=plansze.f(40), fill=plansze.TUSZ)
+    d.text((24, 66), "Budowane od zera z brył Gór: głazy, łupek, turnie, spirala, oczy w mroku. Góra: przód, dół: tył", font=plansze.f(23, False), fill=plansze.SZARY)
+    for j, (n, nazwa, rola) in enumerate(POTWORY):
+        x = 20 + 393 * j
+        d.text((x + 4, 108), nazwa, font=plansze.f(26), fill=plansze.TUSZ)
+        d.text((x + 4, 140), rola, font=plansze.f(19, False), fill=plansze.SZARY)
+        for i in range(2):
+            S.paste(Image.open(os.path.join(TMP, "g_%s_%d.png" % (n, i))).convert("RGB"), (x, 172 + (H + 6) * i))
+    d.text((24, 1056), "Skala: gracz, cztery potwory, Strażnik Gór", font=plansze.f(26), fill=plansze.SZARY)
+    podpisy = {"kot_mag": "Gracz (kot)", P: "Stone Shepherd"}
+    podpisy.update({n: nazwa.replace(" ", "\n") for n, nazwa, _ in POTWORY})
+    plansze.rzad(S, TMP, "g_skala4.png", 1098, podpisy, 21)
+    os.makedirs(POD, exist_ok=True)
+    S.save(os.path.join(POD, "potwory.jpg"), quality=90)
+    print(os.path.join(POD, "potwory.jpg"))
+
+
 if __name__ == "__main__":
     tryb = sys.argv[1] if len(sys.argv) > 1 else "robocze"
     if tryb == "straznik":
         straznik()
+    elif tryb == "potwory":
+        potwory()
     else:
         robocze(sys.argv[2].split(",") if len(sys.argv) > 2 else NOWE)

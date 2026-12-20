@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 22:53 · Claude Code u Pawła (D-314; Góry: Pasterz przyjęty, szkice czterech potworów)
+- **Paweł (czat):** „strażnik teraz spoko, przy budowie kolejnych przeciwników również chciałbym, żebyś nie kopiował ułożenia itp. z pustyni, jak było przy strażnikach, tylko budował je jakby na nowo, tak jak nową wersję strażnika gór”. Zapisane jako D-314 (zdecydował: Paweł 2026-12-20).
+- **Cztery potwory, szkic 1 (nic w Studio):** Bellhorn Ram (`baran_dzwonnik.py`), Cragtooth Marmot (`swistak_skalnik.py`), Windcairn (`kopczyk_wichrow.py`), Rimebeard Yeti (`yeti_szronobrody.py`) — każdy z własną bryłą i układem, z brył Gór; do potworów Pustyni nie zaglądałem. Plansza `swiat/gory_potwory/podglad/potwory.jpg` (przód, tył, jedna skala z kotem i Pasterzem). Bez klipów.
+- **`granit.py`:** doszły `dachowka` (płyta łupka na obłej bryle, jak gont) i `podmuch` (łuk wiatru ze śniegu); `slepia` ma płytką powiekę w kolorze łba dla potworów bez wnęki.
+- **Zdanie agenta do własnych szkiców:** świstak z przodu może kojarzyć się z niedźwiadkiem; baran ma 4,0 tys. trójkątów (dużo jak na zwykłego potwora, do odchudzenia przed grą); powieki oczu dają „gniewną minę” — jeśli mają zniknąć, to jedna zmiana.
+- Pliki: `swiat/gory_potwory/`. Notatki: [[Rejestr decyzji]] (D-314), [[Góry — plan krainy (propozycja)]] (§3 i Szkice), [[Zadania]]. Praca w `praca.py`: `gory-potwory`.
+
 ## 2026-12-20 22:45 · Claude Code u Karola (marketing: ścieżka dźwiękowa zapowiedzi „In this town”)
 - **Karol (czat):** „Akceptuję, rób ścieżkę dźwiękową” — przyjął wersję 2 scenariusza zapowiedzi i sześć kwestii lektora (dopisek pod D-273 w [[Rejestr decyzji]]).
 - **Zrobione:** ścieżka 20,000 s w dwóch wariantach muzyki (A bębny w stylu phonku, B bębny zwiastunowe): lektor „Arthur” (6 kwestii), 21 efektów, 3 utwory z Higgsfield, ciosy z dźwięków gry; osobne ścieżki lektora, efektów i muzyki; dwa podglądy wideo z planszami zastępczymi wysłane Karolowi. Wszystkie media poza repozytorium.

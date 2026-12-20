@@ -15,8 +15,10 @@ tags: [produkcja, zadania]
   - [x] Kamienny Pasterz, szkic 2: własna bryła w kształcie góry · agent Pawła · ✅ 2026-12-20
   - [x] Paweł: ocena szkicu 2 Kamiennego Pasterza · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (wygląd i atrybuty w porządku, ale ma mieć własny styl, nie być „przerysowaną kopią strażnika pustyni”; nowa bryła)
   - [x] Kamienny Pasterz, szkic 3: własny język brył Gór (głazy, łupek, turnie, spirala) i sylwetka starca z górą na plecach · agent Pawła · ✅ 2026-12-20
-  - [ ] Paweł: ocena szkicu 3 Kamiennego Pasterza (`swiat/gory_potwory/podglad/straznik.jpg`) · Paweł · #wysoki #gra/bc
-  - [ ] Cztery pozostałe potwory Gór w tym samym języku, potem jajko, pety i klucz · agent Pawła · #średni #gra/bc
+  - [x] Paweł: ocena szkicu 3 Kamiennego Pasterza · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-314: „strażnik teraz spoko”; kolejne potwory budować od nowa, bez układów z Pustyni)
+  - [x] Cztery potwory Gór, szkic 1: Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti (`swiat/gory_potwory/podglad/potwory.jpg`) · agent Pawła · ✅ 2026-12-20
+  - [ ] Paweł: ocena szkiców czterech potworów Gór (`swiat/gory_potwory/podglad/potwory.jpg`) · Paweł · #wysoki #gra/bc
+  - [ ] Po ocenie potworów: jajko, pety, klucz i wrota, sety, pas mapy `swiat/gory_pas/` (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20
   - [x] Paweł: trzy wybory przed budową (pytanie 260) · Paweł · #średni #gra/bc · ✅ 2026-12-20 (D-312)

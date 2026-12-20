@@ -2165,3 +2165,11 @@ Gra: bc
 - Makieta `assets/makiety/candy-sky/47_okno_opcji.jpg` jest wzorem okna OPTIONS, karty CODES i przycisku z zębatką.
 - Zgoda na wgranie części tej makiety do Roblox. Wgrany jeden arkusz ikon (`OpcjeIkony`); reszta okna to części wspólne Candy.
 - Stan budowy i różnice względem makiety: [[Okno opcji, changelog i kody (propozycja)]].
+
+### D-314 Góry: Kamienny Pasterz (szkic 3) wzorem stylu; potwory Gór budowane od nowa, bez układów z Pustyni
+✅ zatwierdzona · gra / świat / potwory · 2026-12-20 · źródło: Paweł na czacie z agentem 20.12 („strażnik teraz spoko, przy budowie kolejnych przeciwników również chciałbym, żebyś nie kopiował ułożenia itp. z pustyni, jak było przy strażnikach, tylko budował je jakby na nowo, tak jak nową wersję strażnika gór”) · zdecydował: Paweł 2026-12-20
+Gra: bc
+- Szkic 3 Kamiennego Pasterza (`swiat/gory_potwory/podglad/straznik.jpg`) jest wzorem stylu potworów Gór.
+- **Zasada:** każdy potwór Gór dostaje własną bryłę i układ ciała budowane od zera. Nie przerabiamy modeli ani układów potworów Pustyni. Język brył Gór (głazy, łupek, turnie, spirala, oczy w mroku): `swiat/gory_potwory/README.md`.
+- **Co nie jest tym przyjęte:** wygląd czterech pozostałych potworów (plansza `swiat/gory_potwory/podglad/potwory.jpg` czeka na ocenę), nazwy, liczby i klipy.
+- Opis: [[Góry — plan krainy (propozycja)]] („Szkice (stan)”).

@@ -1,0 +1,20 @@
+{
+ "id": "r-20261220-225408-1845",
+ "tytul": "Góry: cztery potwory, szkic 1 (Ram, Marmot, Windcairn, Yeti)",
+ "opis_md": "**Co to jest:** pierwsze szkice czterech potworów Gór (Blender, nic w Studio, bez klipów). Kamienny Pasterz jest przyjęty jako wzór stylu (D-314, Paweł 20.12) — poprzedni raport o szkicu 3 jest tym samym rozstrzygnięty.\n\n**Jak są zbudowane:** każdy od zera, z brył Gór (głazy, łupek, spirala, oczy w mroku), bez układów z Pustyni.\n- **Bellhorn Ram** — taran z opuszczonym łbem, runo z kamiennych loków z mchem, rogi-ślimaki, pęknięty dzwon na czerwonej wstążce.\n- **Cragtooth Marmot** — stoi słupka, grzbiet z dachówek łupka, siekacze z błękitnego kryształu, pazury jak kilofy, czerwona chusta.\n- **Windcairn** — pięć wiszących kamieni, największy z oczami w szczelinie, łuki śniegu, chorągiewki.\n- **Rimebeard Yeti** — kopuła z płatów śniegu na granitowych pięściach, rogi, szeroka broda z sopli.\n\n**Do oceny:** które przyjąć, a które poprawić i w którą stronę.\n\nSzczegóły: zastrzeżenia agenta — świstak z przodu może kojarzyć się z niedźwiadkiem; baran ma ok. 4,0 tys. trójkątów (do odchudzenia przed grą). Opis: notatka „Góry — plan krainy (propozycja)”, sekcja „Szkice (stan)”; zasady rodziny: `swiat/gory_potwory/README.md`.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-20T22:54:08+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_potwory/podglad/potwory.jpg",
+   "etykieta": "Plansza"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Które z czterech potworów Gór przyjmujemy, a które poprawić?",
+ "gra": "bc"
+}

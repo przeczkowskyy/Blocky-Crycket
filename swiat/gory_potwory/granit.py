@@ -7,6 +7,8 @@ Góry to SKAŁA: nic stąd nie korzysta z cegiełek Pustyni (`blok`, `pylon`, `r
     glaz     nieregularny głaz w fasetach (każdy inny, zależnie od ziarna)
     turnia   poszarpany szczyt z krzywym czubkiem i czapą śniegu o nierównej linii
     lupek    płyta łupka o nierównym obrysie — układana w warstwy i dachówki
+    dachowka płyta łupka położona na obłej bryle jak łuska albo gont (grzbiet świstaka, płaty śniegu yeti)
+    podmuch  cienki łuk wiatru ze śniegu wokół osi (zamiast wstęg piasku)
     sopel    sześciokątny sopel (stożek), nie kwadratowy kolec
     runa     świecąca spirala (znak wiatru i rogu) zamiast zygzakowatej rysy
     slepia   dwa świecące półksiężyce w czarnej wnęce kaptura, bez brwi i bez maski
@@ -74,6 +76,26 @@ def lupek(p, nazwa, pos, size, kolor, ziarno=1, boki=6, rot=(0, 0, 0), skos=0.1,
     p.warstwy(nazwa, pos, plan, [(-g, 1.0 - skos), (-g * 0.2, 1.0), (g, 1.0 - skos * 0.6, r.uniform(-0.04, 0.04) * size[0], 0.0)], kolor, mat, rot)
 
 
+def dachowka(p, nazwa, el, az, wzn, size, kolor, ziarno=1, uniesienie=16, wysun=0.0, boki=6):
+    """Płyta łupka na elipsoidzie el = ((środek), (średnice)): az 0 = przód, 90 = lewy bok, 180 = tył; dolna krawędź
+    odstaje o `uniesienie` stopni, więc rzędy zachodzą na siebie jak gont."""
+    from swiat.pustynia_potwory.ksztalty import na_el               # sama geometria elipsoidy, nie bryła Pustyni
+    pt, rot = na_el(el, az, wzn, wysun)
+    with p.uklad(pos=pt, obrot=rot):
+        lupek(p, nazwa, (0, 0, 0), size, kolor, ziarno, boki, rot=(90 - uniesienie, 0, 0))
+
+
+def podmuch(p, nazwa, srodek, R, a0, a1, wznios=0.0, gr=0.11, kolor="snieg", ile=9):
+    """Łuk wiatru wokół pionowej osi: od kąta a0 do a1 (stopnie), cienki na końcach, z lekkim wzniosem."""
+    pk, pr = [], []
+    for i in range(ile):
+        t = i / (ile - 1.0)
+        a = math.radians(a0 + (a1 - a0) * t)
+        pk.append((srodek[0] + R * (1 + 0.08 * t) * math.sin(a), srodek[1] + wznios * t, srodek[2] + R * (1 + 0.08 * t) * math.cos(a)))
+        pr.append(gr * (0.25 + 0.75 * math.sin(math.pi * t) ** 0.7))
+    p.rura(nazwa, pk, pr, kolor, "matowy", segm=4, gest=1)
+
+
 def sopel(p, nazwa, pos, gr, dl, kolor="lod", mat="polysk", rot=(0, 0, 0)):
     """Sześciokątny sopel wiszący w dół: pos = miejsce zaczepu (góra), gr = grubość u góry, dl = długość."""
     with p.uklad(pos=pos, obrot=rot):
@@ -96,12 +118,13 @@ def runa(p, pos, rot, R, zwoje=1.7, gr=0.1, kolor="lod", ile=22):
         p.rura("Runa", pk, [gr * 0.6] + [gr] * (ile - 1) + [gr * 0.5], kolor, "swiecacy", segm=4, gest=1)
 
 
-def slepia(p, x, y, z, r, kolor="lod", rdzen="lod_jasny", kat=19):
-    """Dwa świecące półksiężyce w mroku: krążek oka przycięty od góry czarną powieką opadającą do środka."""
+def slepia(p, x, y, z, r, kolor="lod", rdzen="lod_jasny", kat=19, powieka="szczelina", pow_szer=2.9, pow_gl=0.5):
+    """Dwa świecące półksiężyce w mroku: krążek oka przycięty od góry powieką opadającą do środka. Na łbie bez wnęki
+    powieka ma kolor łba i jest płytka (pow_gl), żeby nie sterczała jak brew."""
     for zn in (1, -1):
         p.kula("Oko", (zn * x, y, z), (2.3 * r, 1.3 * r, 0.3 * r), kolor, "swiecacy", segm=12, dokladnie=True)
         p.kula("Oko srodek", (zn * x * 0.88, y - 0.2 * r, z + 0.08 * r), (0.62 * r, 0.42 * r, 0.26 * r), rdzen, "swiecacy", segm=8, dokladnie=True)
-        p.blok("Powieka", (zn * x, y + 0.52 * r, z + 0.06 * r), (2.9 * r, 0.95 * r, 0.5 * r), "szczelina", "matowy", rot=(0, 0, zn * kat), faza=0.0)
+        p.blok("Powieka", (zn * x, y + 0.52 * r, z + 0.06 * r), (pow_szer * r, 0.95 * r, pow_gl * r), powieka, "matowy", rot=(0, 0, zn * kat), faza=0.0)
 
 
 def dzwon(p, nazwa, pos, sz=1.0, kolor="braz", ciemny="braz_ciemny", serce="lod"):
