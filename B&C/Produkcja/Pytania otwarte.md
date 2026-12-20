@@ -2754,3 +2754,13 @@ Gra: wspolne
 
 Szczegóły: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]]. Roblox nie ma zapisów na grę przed premierą — jest tylko „Notify Me” przy wydarzeniach istniejącej strony gry. Zapowiedź potrzebuje też ostatecznej nazwy gry (pytanie 97, propozycja D-148 — nadal bez wyboru) i kont TikTok i Instagram ([[Konta — zestaw startowy]]). Pierwsza zapowiedź („In this town”, ok. 115 kredytów) czeka na zgodę Karola.
 **Odpowiedź:**
+
+## 258. Karol: zapowiedź — w naszym Roblox czy w Higgsfield?
+- Karol 20.12 rozważa własną animację w Roblox zamiast obrazu z generatora. Scenariusz (20 s, 14 ujęć) pasuje do obu dróg.
+- (a) **Zdanie agenta:** Roblox z bramką — najpierw próba wyglądu dwóch ujęć do oceny; dźwięk z Higgsfield (ok. 10 kredytów); 2–3 nocne sesje.
+- (b) Całość w Higgsfield: ok. 200–300 kredytów, ok. 3 godziny, plakietka „AI” w kadrze.
+- (c) Mieszane: montaż z gry, trzy ujęcia bohaterskie ruchem z Higgsfield (ok. 85–125 kredytów).
+Gra: wspolne
+
+Szczegóły: [[Zapowiedź gry — In this town (scenariusz, propozycja)]] (porównanie, ryzyka, plan produkcji). Wybór (a) albo (c) zmienia dla tego filmu zasadę „każda rolka generowana w AI” (D-273, Karol 14.12). Produkcja rusza, gdy sesja budująca grę zwolni Studio.
+**Odpowiedź:**

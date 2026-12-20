@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 21:20 · Claude Code u Karola (marketing: scenariusz zapowiedzi „In this town”, Roblox czy Higgsfield)
+- **Skąd:** Karol na czacie: „Okej. Opracuj bardzo szczegółowo scenariusz i schemat naszego pierwszego filmu. Zastanówmy się, czy chcemy Higgsfield, czy nie zrobimy po prostu custom animacji w naszym Roblox (bardzo custom). Gdy osobne okno skończy prace, to zrobimy nasz nowy film.”
+- **Scenariusz:** nowa notatka [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — 20 s, 14 ujęć w pięciu częściach na siatce 0,5 s, lektor (6 kwestii), napisy, muzyka z trzech kawałków, efekty; tabela „co jest w grze, a co trzeba dorobić” (scenki klucza, bramy, wyklucia, kowala, Strażnik Gaju i klipy ciosów są; do zrobienia klipy snu, hamowanie, pyszczek).
+- **Roblox czy Higgsfield:** porównanie w notatce; zdanie agenta — Roblox z bramką po próbie wyglądu dwóch ujęć, Higgsfield do dźwięku i odcinków z historią. Wycena w Higgsfield poprawiona: 14 ujęć to ok. 200–300 kredytów (115 dotyczyło wersji z 5 ujęciami). Wybór należy do Karola — pytanie 258 w [[Pytania otwarte]]; droga przez Roblox zmienia dla tego filmu D-273, więc bez jego decyzji nic nie ruszone.
+- **Schemat:** oś czasu filmu jako obraz, wysłana Karolowi na czacie (plik poza repozytorium, katalog marketingu).
+- **Zadania:** scenariusz odhaczony; wybór drogi i produkcja w [[Zadania]]. Nic nie wygenerowano, Studio nietknięte.
+
 ## 2026-12-20 20:45 · Claude Code u Karola (marketing: trendy TikToka i Instagrama, decyzja o zapowiedziach gry)
 - **Skąd:** Karol na czacie: gra jest prawie skończona, chce prześwietlenia TikToka i Instagrama (co z Roblox jest popularne, jaka muzyka) i pomysłu na następne wideo; w trakcie dopisał: „Zaczniemy robić zapowiedzi do gry.”
 - **Badanie:** nowa notatka [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]] — trend numer jeden TikToka wyszedł z filmiku w Roblox („In this town…”, „huss, huss, huss”), na Roblox prowadzą RPG i gry z jajkami, brainroty opadają, listy przebojów do 25.12 zajmują kolędy, a poza nimi rosną głównie cudze nagrania głosu; Instagram bez trendów o grach; Roblox nie ma zapisów przed premierą. Publicznych danych o formatach filmików o Roblox nie ma — zapisane wprost.

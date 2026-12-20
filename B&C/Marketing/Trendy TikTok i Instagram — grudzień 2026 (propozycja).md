@@ -58,6 +58,8 @@ tags: [marketing, trendy, tiktok, instagram, muzyka, zapowiedz]
 ## Pomysł na następne wideo: zapowiedź „IN THIS TOWN”
 Zapowiedź gry, ok. 18 s, pion, ten sam lektor („Arthur”), wygląd z odcinka 1. Nie dodaje nowej fabuły: korzysta z tego, co już jest (miasteczko, zamknięte bramy, start od zera).
 
+> Karol 20.12: „Okej” na pomysł. Szczegółowy scenariusz (20 s, 14 ujęć), schemat i wybór drogi produkcji: [[Zapowiedź gry — In this town (scenariusz, propozycja)]]. Tabela i wycena niżej dotyczą pierwszej, krótszej wersji.
+
 | Czas | Obraz | Lektor | Napis |
 |---|---|---|---|
 | 0–2,5 | Świt. Pusty plac, rudy kot tyłem, przed nim wielka brama z kłódką; kamera najeżdża nisko | „In this town, every gate is locked.” | „IN THIS TOWN…” |
