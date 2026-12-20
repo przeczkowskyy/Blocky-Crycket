@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 00:50 · Claude Code u Karola (modele z gry do zapowiedzi w Roblox)
+- **Prośba sesji marketingowej (polecenie Karola: „Bronie, moby i jajko nie są takie same jak w grze!”):** raport, jakie modele są teraz w grze, w lokalnym katalogu marketingu (`raport_modeli.md`, poza repo).
+- **Ustalenia:** w filmie były potwory Lasu w wersji „candy” wycofanej 16.12 (D-296) — w grze są stare z brył (`Workspace/TestWalki2/Aktorzy/<klucz>`, Strażnik `straznik_lasu`); Wojownik zaczyna z Rock on a Stick, nie z mieczem. Siatki gry (bronie, jajko, klucz) nie wczytują się w lokalnym pliku: `game:GetObjects` zwraca brak prawa do zasobu (właściciel gry), więc na nie zostaje Import 3D z GLB albo nagranie tych ujęć w grze.
+- **Nowe narzędzie `tools/marketing/modele_z_gry.py`:** `zrzut` (miejsce gry tylko do odczytu, SerializationService, base64 po kawałkach przez Studio MCP), `wczytaj` (do `Workspace/ModeleZGry`, odmawia w miejscu gry), `sprawdz`, `szukaj`, `lista`; zestaw `zapowiedz`. Sprawdzone na lokalnym pliku zapowiedzi tylko do odczytu: 4913 instancji tam i z powrotem bez strat. Zrzutu z gry jeszcze nie było (Studio z grą zamknięte, mało pamięci).
+
 ## 2026-12-21 00:08 · Claude Code u Pawła (Góry: szkic 1 pasa mapy)
 - **Paweł (czat, 20.12):** „no dobra, a możemy w tym czasie dać drugiemu agentowi, żeby składał mapę gór, te strefy itp.?”. To zlecenie pracy, nie akceptacja: szkic ma status propozycji.
 - **Co powstało (drugi agent, równolegle do klipów):** `swiat/gory_pas/` — `plan.py` → `plan_gor.json` (strefy, przejścia, zagrody, arena, landmarki), własne bryły i teren, `generuj.py` → `czesci.json` (5228 części; cel ok. 9000, limit 12 000) i `znaczniki.json`, `podglad.py` → trzy plansze w `podglad/`. Kontener w częściach nazywa się `GoryPasSzkic`.
