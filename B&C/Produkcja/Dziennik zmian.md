@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 21:50 · Claude Code u Karola (marketing: zapowiedź „In this town”, wersja 2 po uwagach Karola)
+- **Uwagi Karola (czat):** „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?”; „Nazwę gry już mamy. Zobacz ją z main sesji. Data to comming soon.”; „Jak będziemy chcieli robić to Robloxem, to robimy wszystko od nowa. Wszystkie animacje i surrounding.”; „Zróbmy może najpierw w Roblox”.
+- **Scenariusz, wersja 2:** [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — śpiący nie budzą się do końca (kot ma klucz od początku i sam otwiera kłódkę, miecz kuje sam obok chrapiącego kowala); napisy montażu ze wstęgi logo (FIGHT, HATCH, FORGE, UPGRADE, REPEAT), poziom na tabliczce nad kotem; plansza z logo CatCraftia i „COMING SOON ON ROBLOX”; sprint wypadł.
+- **Droga produkcji:** Roblox od zera — osobne miejsce filmowe, cztery plany zdjęciowe pod pionowy kadr, ok. 20 nowych klipów, nagrywanie w zwolnieniu; etapy z bramką po pierwszym gotowym ujęciu. Szacunek agenta: 4–6 nocnych sesji. Zdanie agenta w notatce: zgoda, z zastrzeżeniem o koszcie i o rytmie publikacji.
+- **Sejf:** słowa Karola pod pytaniami 258 (droga), 257 (data) i 97 (nazwa — pytanie zostawione otwarte) w [[Pytania otwarte]]; dopisek pod D-273 w [[Rejestr decyzji]] bez zmiany statusu; zadania w [[Zadania]].
+- **Schemat:** oś czasu w wersji 2 wysłana Karolowi (plik poza repozytorium). Nic nie wygenerowano, Studio nietknięte.
+
 ## 2026-12-20 21:20 · Claude Code u Karola (marketing: scenariusz zapowiedzi „In this town”, Roblox czy Higgsfield)
 - **Skąd:** Karol na czacie: „Okej. Opracuj bardzo szczegółowo scenariusz i schemat naszego pierwszego filmu. Zastanówmy się, czy chcemy Higgsfield, czy nie zrobimy po prostu custom animacji w naszym Roblox (bardzo custom). Gdy osobne okno skończy prace, to zrobimy nasz nowy film.”
 - **Scenariusz:** nowa notatka [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — 20 s, 14 ujęć w pięciu częściach na siatce 0,5 s, lektor (6 kwestii), napisy, muzyka z trzech kawałków, efekty; tabela „co jest w grze, a co trzeba dorobić” (scenki klucza, bramy, wyklucia, kowala, Strażnik Gaju i klipy ciosów są; do zrobienia klipy snu, hamowanie, pyszczek).
