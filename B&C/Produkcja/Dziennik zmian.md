@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 00:08 · Claude Code u Pawła (Góry: szkic 1 pasa mapy)
+- **Paweł (czat, 20.12):** „no dobra, a możemy w tym czasie dać drugiemu agentowi, żeby składał mapę gór, te strefy itp.?”. To zlecenie pracy, nie akceptacja: szkic ma status propozycji.
+- **Co powstało (drugi agent, równolegle do klipów):** `swiat/gory_pas/` — `plan.py` → `plan_gor.json` (strefy, przejścia, zagrody, arena, landmarki), własne bryły i teren, `generuj.py` → `czesci.json` (5228 części; cel ok. 9000, limit 12 000) i `znaczniki.json`, `podglad.py` → trzy plansze w `podglad/`. Kontener w częściach nazywa się `GoryPasSzkic`.
+- **Czego nie sprawdzono:** przycinarki (wpisu „gory” w `swiat/biomy/wymiary_pasa.json` nie ma — pliku nie ruszaliśmy), budowy w Studio, przejścia postacią, telefonu, kolorów pod światło gry. Generator zgłasza dwa znane ostrzeżenia (lina kolejki, niewidzialna ściana przy wodospadzie) — opisane w README.
+- **Zastrzeżenia agenta do własnego szkicu:** Przełęcz Wiatrów jest jednobarwna, Skalne Wrota to dwie piramidalne turnie, grań wygląda jak równy rząd zębów, zagrody Hali słabo widać z kamery gracza, potwory mają ten sam liliowy granit co skały.
+- Pliki: `swiat/gory_pas/`. Notatki: [[Góry — plan krainy (propozycja)]] (Szkice), [[Zadania]], [[Pytania otwarte]] (#264). Praca w `praca.py`: `gory-pas` (zamknięta, bez kolizji).
+
 ## 2026-12-20 23:50 · Claude Code u Pawła (D-315; Góry: poprawki czterech potworów i ich klipy)
 - **Paweł (czat):** „przebudowa rama, żeby może miał więcej kamieni i może trochę śniegu niż zielonego; świstak ma jeden kawałek zielonego oraz pomarańczowy prześwituje; windcairn — usunąłbym to drewniane coś, co z niego wystaje; tak to spoko są; jak zrobisz moje uwagi, możesz brać się za ich animacje chodu/walki oraz umiejętności; jeśli gdzieś bardziej pasuje przy jakimś skillu, to nie zważaj na zasadę o niechęci do stożków”. Zapisane jako D-315 (zdecydował: Paweł 2026-12-20).
 - **Poprawki modeli:** Bellhorn Ram — runo z 31 kamieni w trzech tonach granitu i śnieg na grzbiecie, bez zieleni; Cragtooth Marmot — bez zielonej dachówki, chusta tylko z przodu (z tyłu prześwitywała między dachówkami); Windcairn — bez sznura z chorągiewkami, wiatr na własnej kości. Plansza `swiat/gory_potwory/podglad/potwory.jpg` odświeżona.

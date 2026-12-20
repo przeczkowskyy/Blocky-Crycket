@@ -1,0 +1,2503 @@
+{
+ "opis": "Znaczniki Gór-pasa (SZKIC 1, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
+ "kontener": {
+  "nazwa": "Workspace/GoryPasSzkic",
+  "wzor": "swiat = (1100 + u; y; -700 + v), bez obrotu",
+  "X0": 1100.0,
+  "Z0": -700.0,
+  "obrot_y": 0
+ },
+ "plan": "swiat/gory_pas/plan_gor.json",
+ "styl": "język Gór od razu w generatorze (skała z bloków i klinów, kolory pod światło gry) — bez styl_lowpoly i styl_candy",
+ "pas": {
+  "szerokosc": 72,
+  "kulisy": 24,
+  "niewidzialna_sciana_v": 38,
+  "u_od": 3754.0,
+  "u_do": 4700.0,
+  "y": 0,
+  "przesuniecie_wzgledem_pustyni_u": 940,
+  "zakres_czesci_u": [
+   3756.0,
+   4726.0
+  ],
+  "zakres_czesci_v": [
+   -90,
+   90
+  ],
+  "teren": "płasko (y = 0); wyjątki: koryto potoku (dno −0,85) i szczelina pod mostem linowym; za prawą krawędzią urwisko do y −18 i morze chmur na y ok. −12 (głębiej niż −4 z kontroli poprzednich pasów — do decyzji)",
+  "sciezka": "Szlak Dzwonków (Bell Trail): płyty kamienne 7,5 szer., kopczyki i chorągiewki co ok. 32 st"
+ },
+ "sasiad_pustynia": "przed budową usunąć Workspace/PustyniaPas/ZapowiedzGor (u 3756–3786) i koniec dalekiego tła Pustyni",
+ "przegrody": [
+  {
+   "id": "oboz",
+   "nazwa": "Base Camp",
+   "u": [
+    3756.0,
+    3824.0
+   ],
+   "strefy": []
+  },
+  {
+   "id": "hala",
+   "nazwa": "Bell Meadows",
+   "u": [
+    3836.0,
+    4028.0
+   ],
+   "strefy": [
+    "br1",
+    "br2",
+    "br3"
+   ]
+  },
+  {
+   "id": "nory",
+   "nazwa": "Whistle Burrows",
+   "u": [
+    4048.0,
+    4240.0
+   ],
+   "strefy": [
+    "cm1",
+    "cm2",
+    "cm3"
+   ]
+  },
+  {
+   "id": "przelecz",
+   "nazwa": "Windy Pass",
+   "u": [
+    4256.0,
+    4448.0
+   ],
+   "strefy": [
+    "wc1",
+    "wc2",
+    "wc3"
+   ]
+  },
+  {
+   "id": "polka",
+   "nazwa": "Avalanche Ledge",
+   "u": [
+    4464.0,
+    4564.0
+   ],
+   "strefy": [
+    "ry1"
+   ]
+  },
+  {
+   "id": "krag",
+   "nazwa": "Shepherd's Ring",
+   "u": [
+    4580.0,
+    4668.0
+   ],
+   "strefy": []
+  },
+  {
+   "id": "brama",
+   "nazwa": "Gate to the Glacier",
+   "u": [
+    4668.0,
+    4726.0
+   ],
+   "strefy": []
+  }
+ ],
+ "przejscia": [
+  {
+   "id": "furtka_hali",
+   "nazwa": "Meadow Gate",
+   "u": [
+    3824.0,
+    3836.0
+   ],
+   "otwarcie_v": [
+    -10,
+    10
+   ],
+   "blokuje": false
+  },
+  {
+   "id": "potok",
+   "nazwa": "Log Bridge",
+   "u": [
+    4028.0,
+    4048.0
+   ],
+   "otwarcie_v": [
+    -36,
+    36
+   ],
+   "blokuje": false
+  },
+  {
+   "id": "skalne_wrota",
+   "nazwa": "Stone Jaws",
+   "u": [
+    4240.0,
+    4256.0
+   ],
+   "otwarcie_v": [
+    -15,
+    15
+   ],
+   "blokuje": false
+  },
+  {
+   "id": "szczelina",
+   "nazwa": "Rope Bridge",
+   "u": [
+    4448.0,
+    4464.0
+   ],
+   "otwarcie_v": [
+    -5,
+    5
+   ],
+   "blokuje": true
+  },
+  {
+   "id": "brama_kopczykow",
+   "nazwa": "Cairn Gate",
+   "u": [
+    4564.0,
+    4580.0
+   ],
+   "otwarcie_v": [
+    -13,
+    13
+   ],
+   "blokuje": false
+  }
+ ],
+ "start": {
+  "punkt": [
+   3774.0,
+   0.0,
+   0
+  ],
+  "punkt_swiat": [
+   4874.0,
+   0.0,
+   -700.0
+  ]
+ },
+ "przybycie": {
+  "punkt": [
+   3774.0,
+   0.0,
+   0
+  ],
+  "punkt_swiat": [
+   4874.0,
+   0.0,
+   -700.0
+  ],
+  "patrz_na": [
+   3820.0,
+   0.0,
+   0
+  ],
+  "patrz_na_swiat": [
+   4920.0,
+   0.0,
+   -700.0
+  ]
+ },
+ "inkubator": {
+  "opis": "stanowisko jajka (Peak Egg): podest 12 × 12 o wierzchu 0,5 i gniazdo z kopczyka; jajko zrobi agent petów",
+  "punkt": [
+   3792.0,
+   0.0,
+   -21
+  ],
+  "punkt_swiat": [
+   4892.0,
+   0.0,
+   -721.0
+  ],
+  "grupa": "Workspace/GoryPasSzkic/Punkty/StanowiskoJajka"
+ },
+ "kamien_powrotu": {
+  "punkt": [
+   3768.0,
+   0.0,
+   22
+  ],
+  "punkt_swiat": [
+   4868.0,
+   0.0,
+   -678.0
+  ],
+  "grupa": "Workspace/GoryPasSzkic/Punkty/KamienPowrotu"
+ },
+ "miejsca": [
+  {
+   "id": "przybycie",
+   "nazwa": "Przybycie (teleport i wejście z Pustyni)",
+   "u": 3774.0,
+   "v": 0,
+   "y": 0,
+   "patrz": [
+    3820.0,
+    0
+   ],
+   "punkt_swiat": [
+    4874.0,
+    0,
+    -700.0
+   ]
+  },
+  {
+   "id": "jajko",
+   "nazwa": "Stanowisko jajka (Peak Egg) — gniazdo z kopczyka",
+   "u": 3792.0,
+   "v": -21,
+   "y": 0,
+   "r": 6,
+   "e": true,
+   "punkt_swiat": [
+    4892.0,
+    0,
+    -721.0
+   ]
+  },
+  {
+   "id": "kamien_powrotu",
+   "nazwa": "Kamień Powrotu",
+   "u": 3768.0,
+   "v": 22,
+   "y": 0,
+   "r": 3,
+   "e": true,
+   "punkt_swiat": [
+    4868.0,
+    0,
+    -678.0
+   ]
+  },
+  {
+   "id": "brama_pustyni",
+   "nazwa": "Brama do Gór (Pustynia-pas)",
+   "u": 3754.0,
+   "v": 0,
+   "otwarcie": [
+    -8,
+    8
+   ],
+   "opis": "mur Pustyni za plecami przybywającego — Góry go nie budują",
+   "punkt_swiat": [
+    4854.0,
+    0.0,
+    -700.0
+   ]
+  },
+  {
+   "id": "brama_lodowca",
+   "nazwa": "Gate to the Glacier",
+   "u": 4694.0,
+   "v": 0,
+   "otwarcie": [
+    -7,
+    7
+   ],
+   "punkt_swiat": [
+    5794.0,
+    0.0,
+    -700.0
+   ]
+  }
+ ],
+ "strefy_spokoju": [
+  {
+   "id": "oboz",
+   "u": [
+    3756.0,
+    3824.0
+   ],
+   "v": [
+    -36,
+    36
+   ],
+   "opis": "cały Obóz pod Przełęczą",
+   "prostokat_swiat": {
+    "x": [
+     4856.0,
+     4924.0
+    ],
+    "z": [
+     -736.0,
+     -664.0
+    ]
+   }
+  }
+ ],
+ "strefy": [
+  {
+   "id": "br1",
+   "podbiom": "hala",
+   "potwor": "Bellhorn Ram",
+   "klasa": "Wojownik",
+   "poziomy": [
+    65,
+    67
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    3868.0,
+    0.0,
+    -11.5
+   ],
+   "polosie": [
+    20,
+    12.5
+   ],
+   "r": 26,
+   "y": 0,
+   "trasa": [
+    [
+     3888.0,
+     -11.5
+    ],
+    [
+     3882.1,
+     -2.7
+    ],
+    [
+     3868.0,
+     1.0
+    ],
+    [
+     3853.9,
+     -2.7
+    ],
+    [
+     3848.0,
+     -11.5
+    ],
+    [
+     3853.9,
+     -20.3
+    ],
+    [
+     3868.0,
+     -24.0
+    ],
+    [
+     3882.1,
+     -20.3
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      3860.0,
+      -31.0
+     ],
+     [
+      3878.0,
+      -31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     3888.0,
+     0.0,
+     -11.5
+    ],
+    [
+     3882.1,
+     0.0,
+     -2.7
+    ],
+    [
+     3868.0,
+     0.0,
+     1.0
+    ],
+    [
+     3853.9,
+     0.0,
+     -2.7
+    ],
+    [
+     3848.0,
+     0.0,
+     -11.5
+    ],
+    [
+     3853.9,
+     0.0,
+     -20.3
+    ],
+    [
+     3868.0,
+     0.0,
+     -24.0
+    ],
+    [
+     3882.1,
+     0.0,
+     -20.3
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     4988.0,
+     0.0,
+     -711.5
+    ],
+    [
+     4982.1,
+     0.0,
+     -702.7
+    ],
+    [
+     4968.0,
+     0.0,
+     -699.0
+    ],
+    [
+     4953.9,
+     0.0,
+     -702.7
+    ],
+    [
+     4948.0,
+     0.0,
+     -711.5
+    ],
+    [
+     4953.9,
+     0.0,
+     -720.3
+    ],
+    [
+     4968.0,
+     0.0,
+     -724.0
+    ],
+    [
+     4982.1,
+     0.0,
+     -720.3
+    ]
+   ],
+   "domy": [
+    [
+     3860.0,
+     0.0,
+     -31.0
+    ],
+    [
+     3878.0,
+     0.0,
+     -31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     4960.0,
+     0.0,
+     -731.0
+    ],
+    [
+     4978.0,
+     0.0,
+     -731.5
+    ]
+   ]
+  },
+  {
+   "id": "br2",
+   "podbiom": "hala",
+   "potwor": "Bellhorn Ram",
+   "klasa": "Wojownik",
+   "poziomy": [
+    67,
+    69
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    3932.0,
+    0.0,
+    11.5
+   ],
+   "polosie": [
+    20,
+    12.5
+   ],
+   "r": 26,
+   "y": 0,
+   "trasa": [
+    [
+     3952.0,
+     11.5
+    ],
+    [
+     3946.1,
+     20.3
+    ],
+    [
+     3932.0,
+     24.0
+    ],
+    [
+     3917.9,
+     20.3
+    ],
+    [
+     3912.0,
+     11.5
+    ],
+    [
+     3917.9,
+     2.7
+    ],
+    [
+     3932.0,
+     -1.0
+    ],
+    [
+     3946.1,
+     2.7
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      3924.0,
+      31.0
+     ],
+     [
+      3942.0,
+      31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     3952.0,
+     0.0,
+     11.5
+    ],
+    [
+     3946.1,
+     0.0,
+     20.3
+    ],
+    [
+     3932.0,
+     0.0,
+     24.0
+    ],
+    [
+     3917.9,
+     0.0,
+     20.3
+    ],
+    [
+     3912.0,
+     0.0,
+     11.5
+    ],
+    [
+     3917.9,
+     0.0,
+     2.7
+    ],
+    [
+     3932.0,
+     0.0,
+     -1.0
+    ],
+    [
+     3946.1,
+     0.0,
+     2.7
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5052.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5046.1,
+     0.0,
+     -679.7
+    ],
+    [
+     5032.0,
+     0.0,
+     -676.0
+    ],
+    [
+     5017.9,
+     0.0,
+     -679.7
+    ],
+    [
+     5012.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5017.9,
+     0.0,
+     -697.3
+    ],
+    [
+     5032.0,
+     0.0,
+     -701.0
+    ],
+    [
+     5046.1,
+     0.0,
+     -697.3
+    ]
+   ],
+   "domy": [
+    [
+     3924.0,
+     0.0,
+     31.0
+    ],
+    [
+     3942.0,
+     0.0,
+     31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5024.0,
+     0.0,
+     -669.0
+    ],
+    [
+     5042.0,
+     0.0,
+     -668.5
+    ]
+   ]
+  },
+  {
+   "id": "br3",
+   "podbiom": "hala",
+   "potwor": "Bellhorn Ram",
+   "klasa": "Wojownik",
+   "poziomy": [
+    69,
+    71
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    3996.0,
+    0.0,
+    -11.5
+   ],
+   "polosie": [
+    20,
+    12.5
+   ],
+   "r": 26,
+   "y": 0,
+   "trasa": [
+    [
+     4016.0,
+     -11.5
+    ],
+    [
+     4010.1,
+     -2.7
+    ],
+    [
+     3996.0,
+     1.0
+    ],
+    [
+     3981.9,
+     -2.7
+    ],
+    [
+     3976.0,
+     -11.5
+    ],
+    [
+     3981.9,
+     -20.3
+    ],
+    [
+     3996.0,
+     -24.0
+    ],
+    [
+     4010.1,
+     -20.3
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      3988.0,
+      -31.0
+     ],
+     [
+      4006.0,
+      -31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4016.0,
+     0.0,
+     -11.5
+    ],
+    [
+     4010.1,
+     0.0,
+     -2.7
+    ],
+    [
+     3996.0,
+     0.0,
+     1.0
+    ],
+    [
+     3981.9,
+     0.0,
+     -2.7
+    ],
+    [
+     3976.0,
+     0.0,
+     -11.5
+    ],
+    [
+     3981.9,
+     0.0,
+     -20.3
+    ],
+    [
+     3996.0,
+     0.0,
+     -24.0
+    ],
+    [
+     4010.1,
+     0.0,
+     -20.3
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5116.0,
+     0.0,
+     -711.5
+    ],
+    [
+     5110.1,
+     0.0,
+     -702.7
+    ],
+    [
+     5096.0,
+     0.0,
+     -699.0
+    ],
+    [
+     5081.9,
+     0.0,
+     -702.7
+    ],
+    [
+     5076.0,
+     0.0,
+     -711.5
+    ],
+    [
+     5081.9,
+     0.0,
+     -720.3
+    ],
+    [
+     5096.0,
+     0.0,
+     -724.0
+    ],
+    [
+     5110.1,
+     0.0,
+     -720.3
+    ]
+   ],
+   "domy": [
+    [
+     3988.0,
+     0.0,
+     -31.0
+    ],
+    [
+     4006.0,
+     0.0,
+     -31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5088.0,
+     0.0,
+     -731.0
+    ],
+    [
+     5106.0,
+     0.0,
+     -731.5
+    ]
+   ]
+  },
+  {
+   "id": "cm1",
+   "podbiom": "nory",
+   "potwor": "Cragtooth Marmot",
+   "klasa": "Zwiadowca",
+   "poziomy": [
+    71,
+    73
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4080.0,
+    0.0,
+    11.5
+   ],
+   "polosie": [
+    20,
+    12.5
+   ],
+   "r": 26,
+   "y": 0,
+   "trasa": [
+    [
+     4100.0,
+     11.5
+    ],
+    [
+     4094.1,
+     20.3
+    ],
+    [
+     4080.0,
+     24.0
+    ],
+    [
+     4065.9,
+     20.3
+    ],
+    [
+     4060.0,
+     11.5
+    ],
+    [
+     4065.9,
+     2.7
+    ],
+    [
+     4080.0,
+     -1.0
+    ],
+    [
+     4094.1,
+     2.7
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4072.0,
+      31.0
+     ],
+     [
+      4090.0,
+      31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4100.0,
+     0.0,
+     11.5
+    ],
+    [
+     4094.1,
+     0.0,
+     20.3
+    ],
+    [
+     4080.0,
+     0.0,
+     24.0
+    ],
+    [
+     4065.9,
+     0.0,
+     20.3
+    ],
+    [
+     4060.0,
+     0.0,
+     11.5
+    ],
+    [
+     4065.9,
+     0.0,
+     2.7
+    ],
+    [
+     4080.0,
+     0.0,
+     -1.0
+    ],
+    [
+     4094.1,
+     0.0,
+     2.7
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5200.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5194.1,
+     0.0,
+     -679.7
+    ],
+    [
+     5180.0,
+     0.0,
+     -676.0
+    ],
+    [
+     5165.9,
+     0.0,
+     -679.7
+    ],
+    [
+     5160.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5165.9,
+     0.0,
+     -697.3
+    ],
+    [
+     5180.0,
+     0.0,
+     -701.0
+    ],
+    [
+     5194.1,
+     0.0,
+     -697.3
+    ]
+   ],
+   "domy": [
+    [
+     4072.0,
+     0.0,
+     31.0
+    ],
+    [
+     4090.0,
+     0.0,
+     31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5172.0,
+     0.0,
+     -669.0
+    ],
+    [
+     5190.0,
+     0.0,
+     -668.5
+    ]
+   ]
+  },
+  {
+   "id": "cm2",
+   "podbiom": "nory",
+   "potwor": "Cragtooth Marmot",
+   "klasa": "Zwiadowca",
+   "poziomy": [
+    73,
+    75
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4144.0,
+    0.0,
+    -11.5
+   ],
+   "polosie": [
+    20,
+    12.5
+   ],
+   "r": 26,
+   "y": 0,
+   "trasa": [
+    [
+     4164.0,
+     -11.5
+    ],
+    [
+     4158.1,
+     -2.7
+    ],
+    [
+     4144.0,
+     1.0
+    ],
+    [
+     4129.9,
+     -2.7
+    ],
+    [
+     4124.0,
+     -11.5
+    ],
+    [
+     4129.9,
+     -20.3
+    ],
+    [
+     4144.0,
+     -24.0
+    ],
+    [
+     4158.1,
+     -20.3
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4136.0,
+      -31.0
+     ],
+     [
+      4154.0,
+      -31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4164.0,
+     0.0,
+     -11.5
+    ],
+    [
+     4158.1,
+     0.0,
+     -2.7
+    ],
+    [
+     4144.0,
+     0.0,
+     1.0
+    ],
+    [
+     4129.9,
+     0.0,
+     -2.7
+    ],
+    [
+     4124.0,
+     0.0,
+     -11.5
+    ],
+    [
+     4129.9,
+     0.0,
+     -20.3
+    ],
+    [
+     4144.0,
+     0.0,
+     -24.0
+    ],
+    [
+     4158.1,
+     0.0,
+     -20.3
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5264.0,
+     0.0,
+     -711.5
+    ],
+    [
+     5258.1,
+     0.0,
+     -702.7
+    ],
+    [
+     5244.0,
+     0.0,
+     -699.0
+    ],
+    [
+     5229.9,
+     0.0,
+     -702.7
+    ],
+    [
+     5224.0,
+     0.0,
+     -711.5
+    ],
+    [
+     5229.9,
+     0.0,
+     -720.3
+    ],
+    [
+     5244.0,
+     0.0,
+     -724.0
+    ],
+    [
+     5258.1,
+     0.0,
+     -720.3
+    ]
+   ],
+   "domy": [
+    [
+     4136.0,
+     0.0,
+     -31.0
+    ],
+    [
+     4154.0,
+     0.0,
+     -31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5236.0,
+     0.0,
+     -731.0
+    ],
+    [
+     5254.0,
+     0.0,
+     -731.5
+    ]
+   ]
+  },
+  {
+   "id": "cm3",
+   "podbiom": "nory",
+   "potwor": "Cragtooth Marmot",
+   "klasa": "Zwiadowca",
+   "poziomy": [
+    75,
+    77
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4206.0,
+    0.0,
+    11.5
+   ],
+   "polosie": [
+    18,
+    12.5
+   ],
+   "r": 24,
+   "y": 0,
+   "trasa": [
+    [
+     4224.0,
+     11.5
+    ],
+    [
+     4218.7,
+     20.3
+    ],
+    [
+     4206.0,
+     24.0
+    ],
+    [
+     4193.3,
+     20.3
+    ],
+    [
+     4188.0,
+     11.5
+    ],
+    [
+     4193.3,
+     2.7
+    ],
+    [
+     4206.0,
+     -1.0
+    ],
+    [
+     4218.7,
+     2.7
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4198.0,
+      31.0
+     ],
+     [
+      4216.0,
+      31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4224.0,
+     0.0,
+     11.5
+    ],
+    [
+     4218.7,
+     0.0,
+     20.3
+    ],
+    [
+     4206.0,
+     0.0,
+     24.0
+    ],
+    [
+     4193.3,
+     0.0,
+     20.3
+    ],
+    [
+     4188.0,
+     0.0,
+     11.5
+    ],
+    [
+     4193.3,
+     0.0,
+     2.7
+    ],
+    [
+     4206.0,
+     0.0,
+     -1.0
+    ],
+    [
+     4218.7,
+     0.0,
+     2.7
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5324.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5318.7,
+     0.0,
+     -679.7
+    ],
+    [
+     5306.0,
+     0.0,
+     -676.0
+    ],
+    [
+     5293.3,
+     0.0,
+     -679.7
+    ],
+    [
+     5288.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5293.3,
+     0.0,
+     -697.3
+    ],
+    [
+     5306.0,
+     0.0,
+     -701.0
+    ],
+    [
+     5318.7,
+     0.0,
+     -697.3
+    ]
+   ],
+   "domy": [
+    [
+     4198.0,
+     0.0,
+     31.0
+    ],
+    [
+     4216.0,
+     0.0,
+     31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5298.0,
+     0.0,
+     -669.0
+    ],
+    [
+     5316.0,
+     0.0,
+     -668.5
+    ]
+   ]
+  },
+  {
+   "id": "wc1",
+   "podbiom": "przelecz",
+   "potwor": "Windcairn",
+   "klasa": "Mag",
+   "poziomy": [
+    77,
+    79
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4291.0,
+    0.0,
+    11.5
+   ],
+   "polosie": [
+    18,
+    12.5
+   ],
+   "r": 24,
+   "y": 0,
+   "trasa": [
+    [
+     4309.0,
+     11.5
+    ],
+    [
+     4303.7,
+     20.3
+    ],
+    [
+     4291.0,
+     24.0
+    ],
+    [
+     4278.3,
+     20.3
+    ],
+    [
+     4273.0,
+     11.5
+    ],
+    [
+     4278.3,
+     2.7
+    ],
+    [
+     4291.0,
+     -1.0
+    ],
+    [
+     4303.7,
+     2.7
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4283.0,
+      31.0
+     ],
+     [
+      4301.0,
+      31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4309.0,
+     0.0,
+     11.5
+    ],
+    [
+     4303.7,
+     0.0,
+     20.3
+    ],
+    [
+     4291.0,
+     0.0,
+     24.0
+    ],
+    [
+     4278.3,
+     0.0,
+     20.3
+    ],
+    [
+     4273.0,
+     0.0,
+     11.5
+    ],
+    [
+     4278.3,
+     0.0,
+     2.7
+    ],
+    [
+     4291.0,
+     0.0,
+     -1.0
+    ],
+    [
+     4303.7,
+     0.0,
+     2.7
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5409.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5403.7,
+     0.0,
+     -679.7
+    ],
+    [
+     5391.0,
+     0.0,
+     -676.0
+    ],
+    [
+     5378.3,
+     0.0,
+     -679.7
+    ],
+    [
+     5373.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5378.3,
+     0.0,
+     -697.3
+    ],
+    [
+     5391.0,
+     0.0,
+     -701.0
+    ],
+    [
+     5403.7,
+     0.0,
+     -697.3
+    ]
+   ],
+   "domy": [
+    [
+     4283.0,
+     0.0,
+     31.0
+    ],
+    [
+     4301.0,
+     0.0,
+     31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5383.0,
+     0.0,
+     -669.0
+    ],
+    [
+     5401.0,
+     0.0,
+     -668.5
+    ]
+   ]
+  },
+  {
+   "id": "wc2",
+   "podbiom": "przelecz",
+   "potwor": "Windcairn",
+   "klasa": "Mag",
+   "poziomy": [
+    79,
+    81
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4352.0,
+    0.0,
+    -11.5
+   ],
+   "polosie": [
+    20,
+    12.5
+   ],
+   "r": 26,
+   "y": 0,
+   "trasa": [
+    [
+     4372.0,
+     -11.5
+    ],
+    [
+     4366.1,
+     -2.7
+    ],
+    [
+     4352.0,
+     1.0
+    ],
+    [
+     4337.9,
+     -2.7
+    ],
+    [
+     4332.0,
+     -11.5
+    ],
+    [
+     4337.9,
+     -20.3
+    ],
+    [
+     4352.0,
+     -24.0
+    ],
+    [
+     4366.1,
+     -20.3
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4344.0,
+      -31.0
+     ],
+     [
+      4362.0,
+      -31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4372.0,
+     0.0,
+     -11.5
+    ],
+    [
+     4366.1,
+     0.0,
+     -2.7
+    ],
+    [
+     4352.0,
+     0.0,
+     1.0
+    ],
+    [
+     4337.9,
+     0.0,
+     -2.7
+    ],
+    [
+     4332.0,
+     0.0,
+     -11.5
+    ],
+    [
+     4337.9,
+     0.0,
+     -20.3
+    ],
+    [
+     4352.0,
+     0.0,
+     -24.0
+    ],
+    [
+     4366.1,
+     0.0,
+     -20.3
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5472.0,
+     0.0,
+     -711.5
+    ],
+    [
+     5466.1,
+     0.0,
+     -702.7
+    ],
+    [
+     5452.0,
+     0.0,
+     -699.0
+    ],
+    [
+     5437.9,
+     0.0,
+     -702.7
+    ],
+    [
+     5432.0,
+     0.0,
+     -711.5
+    ],
+    [
+     5437.9,
+     0.0,
+     -720.3
+    ],
+    [
+     5452.0,
+     0.0,
+     -724.0
+    ],
+    [
+     5466.1,
+     0.0,
+     -720.3
+    ]
+   ],
+   "domy": [
+    [
+     4344.0,
+     0.0,
+     -31.0
+    ],
+    [
+     4362.0,
+     0.0,
+     -31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5444.0,
+     0.0,
+     -731.0
+    ],
+    [
+     5462.0,
+     0.0,
+     -731.5
+    ]
+   ]
+  },
+  {
+   "id": "wc3",
+   "podbiom": "przelecz",
+   "potwor": "Windcairn",
+   "klasa": "Mag",
+   "poziomy": [
+    81,
+    83
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4414.0,
+    0.0,
+    11.5
+   ],
+   "polosie": [
+    18,
+    12.5
+   ],
+   "r": 24,
+   "y": 0,
+   "trasa": [
+    [
+     4432.0,
+     11.5
+    ],
+    [
+     4426.7,
+     20.3
+    ],
+    [
+     4414.0,
+     24.0
+    ],
+    [
+     4401.3,
+     20.3
+    ],
+    [
+     4396.0,
+     11.5
+    ],
+    [
+     4401.3,
+     2.7
+    ],
+    [
+     4414.0,
+     -1.0
+    ],
+    [
+     4426.7,
+     2.7
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4406.0,
+      31.0
+     ],
+     [
+      4424.0,
+      31.5
+     ]
+    ]
+   },
+   "naraz": 4,
+   "max": 5,
+   "odrodzenie_s": 12,
+   "wezly": [
+    [
+     4432.0,
+     0.0,
+     11.5
+    ],
+    [
+     4426.7,
+     0.0,
+     20.3
+    ],
+    [
+     4414.0,
+     0.0,
+     24.0
+    ],
+    [
+     4401.3,
+     0.0,
+     20.3
+    ],
+    [
+     4396.0,
+     0.0,
+     11.5
+    ],
+    [
+     4401.3,
+     0.0,
+     2.7
+    ],
+    [
+     4414.0,
+     0.0,
+     -1.0
+    ],
+    [
+     4426.7,
+     0.0,
+     2.7
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5532.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5526.7,
+     0.0,
+     -679.7
+    ],
+    [
+     5514.0,
+     0.0,
+     -676.0
+    ],
+    [
+     5501.3,
+     0.0,
+     -679.7
+    ],
+    [
+     5496.0,
+     0.0,
+     -688.5
+    ],
+    [
+     5501.3,
+     0.0,
+     -697.3
+    ],
+    [
+     5514.0,
+     0.0,
+     -701.0
+    ],
+    [
+     5526.7,
+     0.0,
+     -697.3
+    ]
+   ],
+   "domy": [
+    [
+     4406.0,
+     0.0,
+     31.0
+    ],
+    [
+     4424.0,
+     0.0,
+     31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5506.0,
+     0.0,
+     -669.0
+    ],
+    [
+     5524.0,
+     0.0,
+     -668.5
+    ]
+   ]
+  },
+  {
+   "id": "ry1",
+   "podbiom": "polka",
+   "potwor": "Rimebeard Yeti",
+   "klasa": "Wojownik/Mag (rzadki)",
+   "poziomy": [
+    84,
+    84
+   ],
+   "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
+   "srodek": [
+    4514.0,
+    0.0,
+    -8
+   ],
+   "polosie": [
+    22,
+    12
+   ],
+   "r": 28,
+   "y": 0,
+   "trasa": [
+    [
+     4536.0,
+     -8.0
+    ],
+    [
+     4529.6,
+     0.5
+    ],
+    [
+     4514.0,
+     4.0
+    ],
+    [
+     4498.4,
+     0.5
+    ],
+    [
+     4492.0,
+     -8.0
+    ],
+    [
+     4498.4,
+     -16.5
+    ],
+    [
+     4514.0,
+     -20.0
+    ],
+    [
+     4529.6,
+     -16.5
+    ]
+   ],
+   "liczba_wezlow": 8,
+   "dom": {
+    "opis": "po stronie ściany / urwiska, poza pętlą",
+    "pts": [
+     [
+      4506.0,
+      -31.0
+     ],
+     [
+      4524.0,
+      -31.5
+     ]
+    ]
+   },
+   "naraz": 1,
+   "max": 1,
+   "odrodzenie_s": 300,
+   "wezly": [
+    [
+     4536.0,
+     0.0,
+     -8.0
+    ],
+    [
+     4529.6,
+     0.0,
+     0.5
+    ],
+    [
+     4514.0,
+     0.0,
+     4.0
+    ],
+    [
+     4498.4,
+     0.0,
+     0.5
+    ],
+    [
+     4492.0,
+     0.0,
+     -8.0
+    ],
+    [
+     4498.4,
+     0.0,
+     -16.5
+    ],
+    [
+     4514.0,
+     0.0,
+     -20.0
+    ],
+    [
+     4529.6,
+     0.0,
+     -16.5
+    ]
+   ],
+   "wezly_swiat": [
+    [
+     5636.0,
+     0.0,
+     -708.0
+    ],
+    [
+     5629.6,
+     0.0,
+     -699.5
+    ],
+    [
+     5614.0,
+     0.0,
+     -696.0
+    ],
+    [
+     5598.4,
+     0.0,
+     -699.5
+    ],
+    [
+     5592.0,
+     0.0,
+     -708.0
+    ],
+    [
+     5598.4,
+     0.0,
+     -716.5
+    ],
+    [
+     5614.0,
+     0.0,
+     -720.0
+    ],
+    [
+     5629.6,
+     0.0,
+     -716.5
+    ]
+   ],
+   "domy": [
+    [
+     4506.0,
+     0.0,
+     -31.0
+    ],
+    [
+     4524.0,
+     0.0,
+     -31.5
+    ]
+   ],
+   "domy_swiat": [
+    [
+     5606.0,
+     0.0,
+     -731.0
+    ],
+    [
+     5624.0,
+     0.0,
+     -731.5
+    ]
+   ]
+  }
+ ],
+ "straznik": {
+  "potwor": "Stone Shepherd",
+  "poziom": 85,
+  "miejsce": [
+   4634.0,
+   0
+  ],
+  "y": 0.3,
+  "patrzy": "w stronę wejścia (−u)",
+  "arena": {
+   "srodek": [
+    4640.0,
+    0
+   ],
+   "r": 26,
+   "opis": "posadzka z płyt łupka (wierzch 0,3) ze spiralą z jasnych kamieni, krąg dziewięciu menhirów na r 30, trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"
+  },
+  "otwiera": "brama_lodowca (osobno dla gracza)",
+  "miejsce_swiat": [
+   5734.0,
+   0.3,
+   -700.0
+  ],
+  "arena_srodek_swiat": [
+   5740.0,
+   0.3,
+   -700.0
+  ]
+ },
+ "rozmiary": {
+  "Bellhorn Ram": {
+   "wys": 5.2,
+   "dl": 8.0
+  },
+  "Cragtooth Marmot": {
+   "wys": 3.5,
+   "dl": 3.0
+  },
+  "Windcairn": {
+   "wys": 5.8,
+   "szer": 3.6
+  },
+  "Rimebeard Yeti": {
+   "wys": 7.7,
+   "szer": 10.7
+  },
+  "Stone Shepherd": {
+   "wys": 16.0,
+   "szer": 17.0
+  }
+ },
+ "zasady": {
+  "plac_walki_r": 12,
+  "plac_walki_wys_max": 1.6,
+  "sciezka_wolna_y": [
+   0.6,
+   7.0
+  ],
+  "sznury_nad_szlakiem_min_y": 12.0
+ },
+ "brama_lodowca": {
+  "grupa_wrot": "Workspace/GoryPasSzkic/BramaLodowca/Wrota",
+  "grupa_palisady": "Workspace/GoryPasSzkic/BramaLodowca/Palisada",
+  "u": 4694.0,
+  "otwarcie_v": [
+   -7,
+   7
+  ],
+  "za_brama": "ZapowiedzLodowca (u 4696–4726) z niewidzialną ścianą na u 4725 — do usunięcia, gdy powstanie Lodowiec"
+ },
+ "punkty_orientacyjne": [
+  {
+   "id": "kolejka",
+   "nazwa": "Cable Car",
+   "nazwa_robocza": "Dolna stacja kolejki",
+   "u": 3796.0,
+   "v": 27,
+   "wys": 11,
+   "opis": "stacja z czerwonym kołem i wagonikiem; lina idzie ukosem nad pasem na lewe tarasy",
+   "punkt_swiat": [
+    4896.0,
+    0.0,
+    -673.0
+   ]
+  },
+  {
+   "id": "drzewo_dzwonkow",
+   "nazwa": "Bell Tree",
+   "nazwa_robocza": "Drzewo Dzwonków",
+   "u": 3878.0,
+   "v": 26,
+   "wys": 17,
+   "opis": "maszt z poprzeczkami i dzwonami z brązu, od czubka sznury chorągiewek; stoi na tle nieba po stronie urwiska",
+   "punkt_swiat": [
+    4978.0,
+    0.0,
+    -674.0
+   ]
+  },
+  {
+   "id": "zebata_skala",
+   "nazwa": "Cragtooth Rock",
+   "nazwa_robocza": "Zębata Skała",
+   "u": 4086.0,
+   "v": -29,
+   "wys": 15,
+   "opis": "głazowisko z nawisem i dwoma kryształowymi „siekaczami” — skała wygląda jak pysk świstaka",
+   "punkt_swiat": [
+    5186.0,
+    0.0,
+    -729.0
+   ]
+  },
+  {
+   "id": "wodospad",
+   "nazwa": "Veil Falls",
+   "nazwa_robocza": "Wodospad Welon",
+   "u": 4294.0,
+   "v": -42,
+   "wys": 36,
+   "opis": "wodospad w wyrwie lewej ściany przełęczy, staw u stóp (miejsce na sekret krainy)",
+   "punkt_swiat": [
+    5394.0,
+    0.0,
+    -742.0
+   ]
+  },
+  {
+   "id": "jaskinia",
+   "nazwa": "Icicle Cave",
+   "nazwa_robocza": "Jaskinia Sopli",
+   "u": 4514.0,
+   "v": -40,
+   "wys": 15,
+   "opis": "paszcza jaskini z soplami pod nawisem śniegu — leże Yeti",
+   "punkt_swiat": [
+    5614.0,
+    0.0,
+    -740.0
+   ]
+  },
+  {
+   "id": "dzwonnica",
+   "nazwa": "Great Bell",
+   "nazwa_robocza": "Wielki Dzwon",
+   "u": 4656.0,
+   "v": -45,
+   "wys": 34,
+   "opis": "drewniana wieża z wielkim dzwonem z brązu nad areną Strażnika",
+   "punkt_swiat": [
+    5756.0,
+    0.0,
+    -745.0
+   ]
+  },
+  {
+   "id": "krzywy_rog",
+   "nazwa": "The Crooked Horn",
+   "nazwa_robocza": "Krzywy Róg",
+   "u": 4686.0,
+   "v": -72,
+   "wys": 112,
+   "opis": "szczyt wygięty jak róg barana, z obręczami łupka i czapą bitej śmietany; stoi za areną, po lewej od Bramy Lodowca — cel całej krainy",
+   "punkt_swiat": [
+    5786.0,
+    0.0,
+    -772.0
+   ]
+  },
+  {
+   "id": "brama_lodowca",
+   "nazwa": "Gate to the Glacier",
+   "nazwa_robocza": "Brama Lodowca",
+   "u": 4694.0,
+   "v": 0,
+   "wys": 22,
+   "opis": "łuk z granitu i lodu, za nim błękitny jęzor lodu",
+   "punkt_swiat": [
+    5794.0,
+    0.0,
+    -700.0
+   ]
+  }
+ ],
+ "kolejka": {
+  "grupa_wagonika": "Workspace/GoryPasSzkic/Punkty/Kolejka/Lina",
+  "uwaga": "części „Wagonik*” — w grze ruch po stronie klienta wzdłuż liny"
+ },
+ "niewidzialne_sciany": "Kulisy/Niewidzialne: |v| = 38 od u 3757 do 4725, koniec zapowiedzi Lodowca (u 4725), brzegi szczeliny (u 4451 i 4461, poza mostem) i boki mostu linowego",
+ "mgla": {
+  "opis": "bez mgły z części; chłodna mgła lokalna u gracza (skrypt klienta jak w poprzednich krainach)",
+  "propozycja": {
+   "FogColor": "DDEBFA",
+   "FogEnd": 550
+  }
+ },
+ "grupy_stale_wczytane": [
+  "BramaLodowca/Luk",
+  "BramaLodowca/Palisada",
+  "BramaLodowca/Wrota",
+  "Punkty/DrzewoDzwonkow",
+  "Punkty/JaskiniaSopli",
+  "Punkty/KamienPowrotu",
+  "Punkty/Kolejka",
+  "Punkty/KrzywyRog",
+  "Punkty/Przybycie",
+  "Punkty/StanowiskoJajka",
+  "Punkty/WielkiDzwon",
+  "Punkty/Wodospad",
+  "Punkty/ZebataSkala"
+ ],
+ "grupy_niski_detal": [
+  "Kulisy/Lewa/O_00",
+  "Kulisy/Lewa/O_01",
+  "Kulisy/Lewa/O_02",
+  "Kulisy/Lewa/O_03",
+  "Kulisy/Lewa/O_04",
+  "Kulisy/Lewa/O_05",
+  "Kulisy/Lewa/O_06",
+  "Kulisy/Lewa/O_07",
+  "Kulisy/Lewa/O_08",
+  "Kulisy/Lewa/O_09",
+  "Kulisy/Lewa/O_10",
+  "Kulisy/Lewa/O_11",
+  "Kulisy/Lewa/O_12",
+  "Kulisy/Lewa/O_13",
+  "Kulisy/Lewa/O_14",
+  "Kulisy/Prawa/Barierka",
+  "Kulisy/Prawa/MorzeChmur",
+  "Kulisy/Prawa/Przelecz",
+  "Kulisy/Prawa/SzczytyWChmurach",
+  "Kulisy/Prawa/Urwisko"
+ ],
+ "przycinarka_propozycja_wpisu": {
+  "uwaga": "NIE wpisane do swiat/biomy/wymiary_pasa.json (plik wspólny) — propozycja dla właściciela przycinarki; nie próbowano",
+  "id": "gory",
+  "plan": "swiat/gory_pas/plan_gor.json",
+  "czesci": "swiat/gory_pas/czesci.json",
+  "znaczniki": "swiat/gory_pas/znaczniki.json",
+  "wyj": "swiat/gory_pas/krotki",
+  "plik_planu": "plan_gor.json",
+  "kotwica_u": 3774.0,
+  "po_biomie": "pustynia",
+  "wejscie_u": 3754.0,
+  "brama_u": 4694.0,
+  "zostaw": [
+   [
+    3754.0,
+    3805.0
+   ],
+   [
+    3818.0,
+    3900.0
+   ],
+   [
+    4024.0,
+    4108.0
+   ],
+   [
+    4240.0,
+    4320.0
+   ],
+   [
+    4448.0,
+    4582.0
+   ],
+   [
+    4608.0,
+    4676.0
+   ],
+   [
+    4682.0,
+    4726.0
+   ]
+  ],
+  "pomin_grupy": [],
+  "styl_wlasny": true,
+  "wstegi": [
+   "Szlak",
+   "Szlak obrzeże",
+   "Szlak płyty"
+  ],
+  "strefy": {
+   "br1": [
+    "br1",
+    "br2",
+    "br3"
+   ],
+   "cm1": [
+    "cm1",
+    "cm2",
+    "cm3"
+   ],
+   "wc1": [
+    "wc1",
+    "wc2",
+    "wc3"
+   ],
+   "ry1": [
+    "ry1"
+   ]
+  }
+ },
+ "statystyka": {
+  "liczby": {
+   "czesci": 5228,
+   "neon": 57,
+   "kule": 565,
+   "walce": 347,
+   "kliny": 1643,
+   "bloki": 2673,
+   "przezroczyste": 0,
+   "z_kolizja_proc": 46.5
+  },
+  "na_odcinek": {
+   "Base Camp": 488,
+   "Bell Meadows": 1118,
+   "Whistle Burrows": 858,
+   "Windy Pass": 849,
+   "Avalanche Ledge": 485,
+   "Shepherd's Ring": 436,
+   "Gate to the Glacier": 356,
+   "przejście: Potok z kładką z bali": 118,
+   "przejście: Szczelina z mostem linowym": 126,
+   "przejście: Furtka Hali": 111,
+   "przejście: Skalne Wrota": 141,
+   "przejście: Brama Kopczyków": 142
+  },
+  "na_grupe": {
+   "Teren": 716,
+   "Przejscia": 390,
+   "Oboz": 144,
+   "Punkty": 430,
+   "Polka": 42,
+   "Krag": 149,
+   "BramaLodowca": 97,
+   "Przedbramie": 50,
+   "ZapowiedzLodowca": 51,
+   "Zagrody": 362,
+   "Kulisy": 2283,
+   "Szlak": 78,
+   "Ozdoby": 436
+  },
+  "kontrola": {
+   "zakres": 0,
+   "plac_walki": 1,
+   "szlak": 0,
+   "sznury_nad_szlakiem": 0
+  },
+  "ostrzezenia_biblioteki": 1
+ }
+}

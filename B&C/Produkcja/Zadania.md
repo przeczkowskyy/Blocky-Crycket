@@ -22,7 +22,9 @@ tags: [produkcja, zadania]
   - [x] Klipy czterech potworów, wersja 1: 37 klipów, filmy `swiat/gory_potwory/podglad/klipy_<id>.mp4` · agent Pawła · ✅ 2026-12-20
   - [ ] Paweł: ocena klipów czterech potworów Gór (cztery filmy w `swiat/gory_potwory/podglad/`) · Paweł · #wysoki #gra/bc
   - [ ] Klipy Kamiennego Pasterza (komplet z §3.5) · agent Pawła · #średni #gra/bc
-  - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy `swiat/gory_pas/` (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
+  - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł, Karol: ocena szkicu pasa Gór ([[Pytania otwarte]] #264) · Paweł, Karol · #wysoki #gra/bc
+  - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy — szkic 2, wpis przycinarki i budowa w Studio (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20
   - [x] Paweł: trzy wybory przed budową (pytanie 260) · Paweł · #średni #gra/bc · ✅ 2026-12-20 (D-312)

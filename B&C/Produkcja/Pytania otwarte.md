@@ -2815,3 +2815,13 @@ Gra: wspolne
 
 Szczegóły: podglądy do odsłuchu `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp4` w katalogu marketingu (wysłane Karolowi na czacie 20.12); pomiary i lista rzeczy do oceny na słuch w [[Zapowiedź gry — In this town (scenariusz, propozycja)]], sekcja „Ścieżka dźwiękowa”. Można też odrzucić oba — nowy utwór to ok. 3,5 kredytu i kilka minut.
 **Odpowiedź:**
+
+## 264. Paweł, Karol: Góry — szkic pasa mapy, co zmienić?
+- Szkic 1 pasa Gór jest na trzech planszach (`swiat/gory_pas/podglad/`): 7 stref, 940 st, 5228 części. Nic nie stoi w Studio.
+- **Układ:** (a) **zdanie agenta:** zostaje niesymetryczny — tarasy i grań po lewej, urwisko z morzem chmur po prawej; (b) ściany po obu stronach, jak w poprzednich krainach.
+- **Długości stref:** (a) **zdanie agenta:** na razie szkielet Pustyni (strefy po 192 st), bo pasuje do przycinarki; (b) własny szkielet Gór.
+- **Co poprawić w szkicu 2:** wskazać strefę albo landmark; agent sam zgłasza Przełęcz Wiatrów (jednobarwna), Skalne Wrota (dwie piramidalne turnie) i zagrody Hali (słabo widać z kamery gracza).
+Gra: bc
+
+Szczegóły: plansze `plansza_pas.jpg`, `plansza_strefy.jpg`, `plansza_landmarki.jpg`; opis i lista rzeczy niesprawdzonych w `swiat/gory_pas/README.md`; plan stref w [[Góry — plan krainy (propozycja)]] §2 i §8. Mniejsze sprawy do wskazania przy okazji: gdzie ma stać Krzywy Róg (teraz za areną, po lewej od Bramy Lodowca), czy Przełęcz ma dostać kolor (mech, porosty), czy zapas ok. 3700 części wydać na zagrody i grań. Przycinarka, Studio i przejście postacią nie były sprawdzane; wpisu „gory” w `swiat/biomy/wymiary_pasa.json` nie ma (plik jest Karola).
+**Odpowiedź:**

@@ -1,0 +1,27 @@
+{
+ "id": "r-20261221-000835-ed09",
+ "tytul": "Góry: szkic 1 pasa mapy (7 stref, plansze z Blendera)",
+ "opis_md": "**Co jest do obejrzenia** — trzy plansze z Blendera: cały pas z góry i z ukosa, 12 ujęć z wysokości kamery gracza, 8 zbliżeń na landmarki.\n\n**Co to jest**\n- Szkic 1 pasa Gór: 7 stref na 940 st, 5228 części (limit 12 000).\n- Układ niesymetryczny: po lewej trzy tarasy i grań turni, po prawej urwisko z barierką i morze chmur.\n- Landmarki: stacja kolejki, Drzewo Dzwonków, Zębata Skała, Wodospad Welon, Jaskinia Sopli, krąg menhirów z Wielkim Dzwonem, Krzywy Róg, Brama Lodowca.\n- Zagrody: po trzy dla barana, świstaka i kopczyka, jedna dla yeti; arena Strażnika o promieniu 26 st.\n\n**Czego nie sprawdzono:** przycinarki (nie ma wpisu „gory” w `swiat/biomy/wymiary_pasa.json`), budowy w Studio, przejścia postacią, telefonu, kolorów pod światło gry.\n\n**Słabe miejsca (zdanie agenta):** Przełęcz Wiatrów jest jednobarwna; Skalne Wrota to dwie piramidalne turnie; grań wygląda jak równy rząd zębów; zagrody Hali słabo widać z kamery gracza.\n\nSzczegóły: `swiat/gory_pas/README.md`, pytanie #264 w Pytaniach otwartych.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T00:08:35+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_pas",
+   "etykieta": "Pas Gór"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Góry — plan krainy (propozycja)",
+   "etykieta": "Plan krainy"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Układ niesymetryczny (tarasy po lewej, urwisko z chmurami po prawej) zostaje? Co poprawić w szkicu 2 — która strefa albo landmark?",
+ "gra": "bc"
+}
