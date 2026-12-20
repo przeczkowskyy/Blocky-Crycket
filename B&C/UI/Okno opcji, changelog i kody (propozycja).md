@@ -96,6 +96,7 @@ Okno sklepu jest ostatnio zmieniane przez agenta Karola (D-306). D-275 pozwala P
 - Auto-sprzedaż na przedmiotach z haczyka testowego kuźni: wyłączona — nic; nowy przedmiot — nic; Common poniżej progu — sprzedany (+16 Rybek); Epic przy progu Epic — nic; Unique — nic; Epic z oceną SS — nic.
 - Telefon (symulator Galaxy A06): okno się mieści, przyciski co najmniej ok. 32 px, pole suwaka 44 px.
 - Konsola bez nowych błędów.
+- **21.12.2026, wykucie w oknie kuźni (mysz, Play):** pierwsza próba nic nie sprzedała — okno kuźni podaje rzadkość z wielkiej litery („Common”), a auto-sprzedaż porównywała małymi. Poprawka w `src/client/AutoSprzedaz.luau`. Druga próba: Common „Stick Wand” wykuty przy progu Legendary, po OK napis „AUTO-SOLD: STICK WAND +17”, plecak bez nowej sztuki. Bezpieczniki w formacie okna: ocena S, Legendary, Unique, nowy, z zaklęciem, założony, Rare przy progu Rare — nic; Epic przy progu Legendary — sprzedany z potwierdzeniem.
 
 ## Powiązane
 - [[HUD]] · [[Okno sklepu Robux (propozycja)]] · [[Okno ekwipunku]] · [[Góry — plan krainy (propozycja)]]

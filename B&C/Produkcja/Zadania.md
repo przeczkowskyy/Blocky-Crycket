@@ -22,7 +22,8 @@ tags: [produkcja, zadania]
   - [x] Paweł: akceptacja makiety i zgoda na wgranie jej części · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-313)
   - [x] Budowa okna opcji, auto-sprzedaży, changelogu i sekcji kodów; próby w Play · agent Pawła · #wysoki #gra/bc · ✅ 2026-12-20
   - [ ] Paweł: obejrzeć okno opcji i kartę CODES w grze; pytania 261 i 262 · Paweł · #wysoki #gra/bc
-  - [ ] Wykucie z włączoną auto-sprzedażą od początku do końca w oknie kuźni; okno opcji na prawdziwym telefonie · agent Pawła · #średni #gra/bc
+  - [x] Wykucie z włączoną auto-sprzedażą od początku do końca w oknie kuźni · agent Pawła · ✅ 2026-12-21 (znaleziony i poprawiony błąd: okno kuźni podaje rzadkość z wielkiej litery, auto-sprzedaż nic nie sprzedawała)
+  - [ ] Okno opcji na prawdziwym telefonie · Paweł · #średni #gra/bc
 - [ ] **Paweł na wakacjach — dokończyć jego część** (Karol, czat 17.12 wieczór: „Teraz Paweł jest na wakacjach. Prosił, żeby dokończyć jego część”; wybrany zakres „Pustynia + zaległe okna Pawła”) · agent: Karol · #wysoki #gra/bc
   - [x] Pustynia grywalna za zamkniętą bramą: warstwa gry `swiat/pustynia_pas_gra` (walki na arenie, łup, brama po kluczu Dżungli), balans Sfinksa i Strażnika, jajko w Oazie z ikonami i premiami petów, teleport, Index — agent w tle od 17.12 22:00 · agent: Karol · #wysoki #gra/bc · ✅ 2026-12-17 23:00 (testy offline 13/13, próba Play 12/13, 0 błędów konsoli; jak otworzyć: `swiat/pustynia_pas_gra/README.md`)
   - [x] Pustynia: kupno jajka w Oazie klawiszem E nie zadziałało w próbie Play (P07, brak zdarzenia, nawet odmowy) — prawdopodobnie scenka klucza bramy trzymała postać; sprawdzić ręcznie przed otwarciem (Gold ≥ 2700, E przy jajku) · agent: Karol · #wysoki #gra/bc · ✅ 2026-12-18 00:35 (to nie błąd gry: w scence klucza bramy podpowiedzi E są wyłączone; po scence E kupuje i wykluwa peta, Gold −2700 — trzy próby; próba Pustyni ma `--tylko-jajko`; commit 627a5cd8)

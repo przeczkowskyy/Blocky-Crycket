@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 00:30 · Claude Code u Pawła (auto-sprzedaż: poprawka po próbie w kuźni)
+- **Próba w Play (wykucie myszą w oknie kuźni, próg Legendary):** auto-sprzedaż nic nie sprzedała, bo okno kuźni podaje rzadkość z wielkiej litery („Common”), a moduł porównywał małymi. Wcześniejsze próby szły na przedmiotach w formacie serwera i tego nie złapały.
+- **Poprawka:** `src/client/AutoSprzedaz.luau` porównuje rzadkość małymi literami; wdrożone do Studio (Edit). Po poprawce: „AUTO-SOLD: STICK WAND +17”, plecak bez nowej sztuki; bezpieczniki (S+, Legendary, Unique, nowy, zaklęcie, założony, próg) działają.
+- Profil testowy w Studio: ustawienia przywrócone (auto OFF, próg Rare); zostało 8 Slime Goo z haczyka testowego.
+- Notatki: [[Okno opcji, changelog i kody (propozycja)]] (Próby), [[Zadania]].
+
 ## 2026-12-20 23:30 · Claude Code u Pawła (D-313; okno opcji, changelog i kody zbudowane; Kamienny Pasterz, szkic 2)
 - **Paweł (czat):** o szkicu Pasterza — „zmieńmy jego całą bryłę, bo styl jest spoko, ale moim zdaniem wygląda jak przerobiony strażnik pustyni… mieć coś nowego z zachowaniem tych jego atrybutów”; o makiecie okna opcji — „akceptuję makiety, możesz budować w studio” (D-313).
 - **Kamienny Pasterz, szkic 2 (nic w Studio):** nowa bryła w kształcie góry — płaszcz z mchu w trzech piętrach, kaptur ze szczytem, broda z sopli, latarnia i kostur z dzwonem. Plansza `swiat/gory_potwory/podglad/straznik.jpg`. Czeka na ocenę Pawła.

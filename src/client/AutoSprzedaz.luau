@@ -37,8 +37,10 @@ function M.czySprzedac(p: any, nowy: any): (boolean, boolean)
 	if not wlaczona or type(p) ~= "table" or type(p.uid) ~= "string" then
 		return false, false
 	end
-	local ranga = D.Ranga[p.rzadkosc]
-	if not ranga or p.rzadkosc == "unique" or ranga >= D.Ranga[prog] then
+	-- okno kuźni (KuzniaSerwer) podaje rzadkość z wielkiej litery („Common”), serwer małymi — porównujemy małymi
+	local rz = if type(p.rzadkosc) == "string" then string.lower(p.rzadkosc) else ""
+	local ranga = D.Ranga[rz]
+	if not ranga or rz == "unique" or ranga >= D.Ranga[prog] then
 		return false, false
 	end
 	if nowy == true or p.zalozony == true or p.zaklecie ~= nil then
