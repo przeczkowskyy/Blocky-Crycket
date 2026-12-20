@@ -2805,3 +2805,13 @@ Gra: bc
 
 Szczegóły: `src/server/Opcje.server.luau` (tabela KODY), [[Okno opcji, changelog i kody (propozycja)]]. Paweł 20.12: „kody będą potem”.
 **Odpowiedź:**
+
+## 263. Karol: zapowiedź — która muzyka, A czy B?
+- Ścieżka dźwiękowa zapowiedzi „In this town” jest gotowa w dwóch wariantach; lektor, efekty i układ są w obu takie same.
+- (a) A — bębny w stylu phonku: bliżej trendu, z którego wyszedł pomysł.
+- (b) B — bębny zwiastunowe: bliżej brzmienia odcinka 1.
+- **Zdanie agenta:** A, bo pasuje do trendu i równiej trzyma rytm cięć — ale agent nie słyszy, rozstrzyga ucho Karola.
+Gra: wspolne
+
+Szczegóły: podglądy do odsłuchu `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp4` w katalogu marketingu (wysłane Karolowi na czacie 20.12); pomiary i lista rzeczy do oceny na słuch w [[Zapowiedź gry — In this town (scenariusz, propozycja)]], sekcja „Ścieżka dźwiękowa”. Można też odrzucić oba — nowy utwór to ok. 3,5 kredytu i kilka minut.
+**Odpowiedź:**

@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 23:30 · Claude Code u Karola (marketing: ścieżka dźwiękowa zapowiedzi „In this town”)
+- **Karol (czat):** „Akceptuję, rób ścieżkę dźwiękową” — przyjął wersję 2 scenariusza zapowiedzi i sześć kwestii lektora (dopisek pod D-273 w [[Rejestr decyzji]]).
+- **Zrobione:** ścieżka 20,000 s w dwóch wariantach muzyki (A bębny w stylu phonku, B bębny zwiastunowe): lektor „Arthur” (6 kwestii), 21 efektów, 3 utwory z Higgsfield, ciosy z dźwięków gry; osobne ścieżki lektora, efektów i muzyki; dwa podglądy wideo z planszami zastępczymi wysłane Karolowi. Wszystkie media poza repozytorium.
+- **Pomiary:** bębny na siatce 0,5 s z odchyleniem 1–6 ms; lektor 10–15 dB ponad tłem (przy „Except him.” ok. 7 dB); głośność −14 LUFS; agent nie słyszy — wybór muzyki i ocena „mew”, chrapania i oddechu należą do Karola (pytanie 263).
+- **Zmiany w scenariuszu po złożeniu:** czasy kilku kwestii i efektów (cios po „Except him.” w 7,8 s; „The Guardian…” jeszcze na Strażnika, pomruk w pauzie, „…is not.” na pyszczek kota; „mew” w 15,9 s).
+- **Nowe narzędzie:** `tools/marketing/sciezka.py` (ścieżka z planu co do klatki: tempo i siatka uderzeń utworu, ściszanie pod lektorem, osobne ścieżki, wykres, kontrola siatki); dopisek w skillu marketingu (cena efektu rośnie z długością polecenia; ciche wyniki generować ponownie).
+- **Koszt:** ok. 25 kredytów Higgsfield (zapowiadane ok. 10) — sam dźwięk; saldo 876,9. Praca w `praca.py`: `marketing-zapowiedz-dzwiek`.
+- Notatki: [[Zapowiedź gry — In this town (scenariusz, propozycja)]] (nowa sekcja „Ścieżka dźwiękowa”, tabela ujęć, etap 0 zrobiony), [[Zadania]], [[Pytania otwarte]] (263), [[Rejestr decyzji]]. Pliki: `tools/marketing/sciezka.py`, `.claude/skills/marketing/SKILL.md`, `DOKUMENTACJA.md`.
+
 ## 2026-12-20 22:35 · Claude Code u Pawła (Góry: Kamienny Pasterz, szkic 3 — własny styl)
 - **Paweł (czat):** o szkicu 2 — „wygląda spoko i atrybuty też okej, tylko żeby bardziej miał swój look/styl, niż był przerysowaną kopią strażnika pustyni z lekko zmienionymi modelami”; zakres: nowa bryła.
 - **Przyczyna podobieństwa:** rodzina Gór importowała cegiełki Strażnika Pustyni (równe płyty z fazą, zygzakowate rysy, brew i oczy maski, pięści z palcami), więc zmiana samej sylwetki w szkicu 2 nie wystarczyła.

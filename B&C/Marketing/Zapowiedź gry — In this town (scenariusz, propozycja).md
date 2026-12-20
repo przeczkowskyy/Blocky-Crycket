@@ -6,7 +6,7 @@ tags: [marketing, zapowiedz, scenariusz, tiktok, instagram, roblox, animacja]
 # Zapowiedź gry — In this town (scenariusz, propozycja)
 
 > [!info] W skrócie
-> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Produkcja rusza, gdy sesja budująca grę zwolni Studio; pierwszy etap to jedno gotowe ujęcie do oceny.
+> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; ścieżka dźwiękowa jest gotowa do odsłuchu w dwóch wariantach muzyki. Zdjęcia ruszają, gdy sesja budująca grę zwolni Studio; pierwszy etap to jedno gotowe ujęcie do oceny.
 
 ## Uwagi Karola do wersji 1 (20.12.2026) i co zmieniono
 - „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?” — błąd agenta w scenariuszu. **Nowa zasada filmu: śpiący nie budzą się do końca.** Kot ma klucz od króla już w pierwszym kadrze (jak w odcinku 1) i sam otwiera kłódkę; miecz kuje sam, obok chrapiącego kowala.
@@ -43,21 +43,32 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 | 4 | 4,33–5,0 (130–150) | Mag śpi z twarzą w księdze, kapelusz unosi się od oddechu | nieruchoma; ostatnie 4 klatki szarpnięcie w bok | — | „MAGE · ASLEEP” |
 | 5 | 5,0–6,0 (150–180) | Zbliżenie: łapa wkłada klucz w kłódkę, obrót, kłódka odskakuje | bardzo blisko, lekkie pchnięcie | 5,1–6,6: „Nobody is locked in.” | tabliczka nad kotem „LVL 1” |
 | 6 | 6,0–7,0 (180–210) | Łańcuchy spadają, brama rozwiera się, zza niej światło i Las; kot wbiega | zza pleców kota, pchnięcie do przodu | (ciąg dalszy) | — |
-| 7 | 7,0–8,0 (210–240) | Polana: cięcie mieczem w leśnego potwora, błysk trafienia | z boku, wstrząs przy trafieniu | 7,0–8,0: „Except him.” | „FIGHT.” · LVL 2 |
+| 7 | 7,0–8,0 (210–240) | Polana: cięcie mieczem w leśnego potwora, błysk trafienia | z boku, wstrząs przy trafieniu | 6,9–7,8: „Except him.” (cios pada tuż po kwestii, w 7,8 s) | „FIGHT.” · LVL 2 |
 | 8 | 8,0–9,0 (240–270) | Jajko pęka, wyskakuje mały pet i ląduje kotu na głowie | najazd na jajko, odjazd przy wyskoku | — | „HATCH.” · LVL 4 |
 | 9 | 9,0–10,0 (270–300) | Kot sam wali młotem w rozżarzone ostrze; na drugim końcu kowadła głowa kowala podskakuje przy każdym uderzeniu, a on dalej chrapie | od dołu, iskry lecą w obiektyw | — | „FORGE.” · LVL 6 |
 | 10 | 10,0–11,0 (300–330) | Kot unosi nowy miecz, ostrze rozbłyska, nad nim wyskakuje „+1” | od dołu, miecz wchodzi w kadr | — | „UPGRADE.” · LVL 8 |
 | 11 | 11,0–12,0 (330–360) | Trzy ciosy po 0,33 s w trzy różne potwory; pet kibicuje | trzy strony, każde cięcie bliżej | — | „REPEAT.” · LVL 9 |
-| 12 | 12,0–14,5 (360–435) | Cisza. Kot hamuje z poślizgiem, miecz w górze. Na ziemię pada wielki cień. Kamera unosi się: nad kotem stoi Strażnik Gaju, za nim druga brama z kłódką. Pet chowa się za kota | zza pleców kota, nisko; uniesienie od kota do twarzy Strażnika (1,5 s) | 12,6–14,0: „He is level nine.” | tabliczki: „LVL 9” nad kotem, „LVL ???” nad Strażnikiem |
-| 13 | 14,5–16,5 (435–495) | Pyszczek kota od góry: uszy opadają, mrugnięcie, ciche „mew” w 16,1 s | od strony Strażnika, powolny najazd | 14,6–16,1: „The Guardian… is not.” | — |
+| 12 | 12,0–14,5 (360–435) | Cisza. Kot hamuje z poślizgiem, miecz w górze. Na ziemię pada wielki cień. Kamera unosi się: nad kotem stoi Strażnik Gaju, za nim druga brama z kłódką. Pet chowa się za kota | zza pleców kota, nisko; uniesienie od kota do twarzy Strażnika (1,5 s) | 12,45–13,6: „He is level nine.” · 13,75–14,5: „The Guardian…” (jeszcze na Strażnika) | tabliczki: „LVL 9” nad kotem, „LVL ???” nad Strażnikiem |
+| 13 | 14,5–16,5 (435–495) | Pyszczek kota od góry: uszy opadają, mrugnięcie, ciche „mew” w 15,9 s | od strony Strażnika, powolny najazd | 14,5–15,2: pomruk Strażnika w pauzie · 15,1–15,8: „…is not.” | — |
 | 14 | 16,5–20,0 (495–600) | Szeroki plan placu o świcie: król, kowal i mag śpią dalej, brama stoi. Logo CATCRAFTIA ze wstęgą, pod nim „COMING SOON ON ROBLOX”, mniejszym „FOLLOW” | jak ujęcie 1, bardzo wolny odjazd | — | plansza z logo |
 
 ## Dźwięk
 - **Lektor (6 kwestii, ok. 9,5 s mowy):** tempo jak w odcinku 1. Między „level nine” a „is not” pauza — puenta pada na pyszczek kota.
 - **Muzyka z trzech kawałków**, żeby cięcia trafiały w uderzenia: (1) 0–5 s niski ton z wiatrem, bez bębnów; (2) 5–12 s ciężkie bębny, 120 uderzeń na minutę, urwane dokładnie w 12,0 s; (3) 16,5–20 s powrót bębnów z ostatnim uderzeniem w 19,5 s.
 - **Nasz „huss”:** krótki ostry wydech ze świstem miecza na każdym cięciu montażu, w ujęciu 11 trzy razy.
-- **Efekty:** łańcuch 1,6 s, błysk klucza 2,4 s, chrapanie w ujęciach 2–4 (i cicho w 9 oraz 14), klucz w zamku 5,3 s, brama 6,0 s, trafienie 7,4 s, jajko 8,3 s, młot 9,2 s, blask 10,4 s, tupnięcie 12,3 s, pomruk 13,0 s, „mew” 16,1 s.
+- **Efekty:** łańcuch 1,6 s, błysk klucza 2,4 s, chrapanie w ujęciach 2–4 (i cicho w 9 oraz 14), klucz w kłódce 5,0–5,9 s (odskok 5,9 s), brama 6,0 s, trafienie 7,8 s, jajko 8,05–8,65 s i pisk peta 8,7 s, młot 9,25 i 9,75 s, blask 10,3 s, trzy ciosy 11,0 / 11,33 / 11,67 s, poślizg 12,0 s, tupnięcie 12,3 s, pomruk 14,5 s, „mew” 15,9 s (czasy po złożeniu ścieżki; chrapania w ujęciach 9 i 14 jeszcze nie ma).
 - Agent nie słyszy dźwięku: ścieżka idzie do odsłuchu Karola przed nagraniem obrazu, bo obraz tniemy pod nią.
+
+## Ścieżka dźwiękowa — gotowa do odsłuchu (20.12.2026)
+- **Zgoda:** Karol na czacie 20.12.2026: „Akceptuję, rób ścieżkę dźwiękową” — przyjął wersję 2 scenariusza i sześć kwestii lektora.
+- **Co jest:** jeden plik 20,000 s (48 kHz, stereo, głośność −14 LUFS) w dwóch wariantach muzyki — **A:** bębny w stylu phonku (bliżej trendu), **B:** bębny zwiastunowe (bliżej brzmienia odcinka 1). Lektor, efekty i układ są w obu takie same. Do tego osobne ścieżki lektora, efektów i muzyki (do poprawek w montażu) i podgląd wideo z planszami zastępczymi.
+- **Pomiary (agent nie słyszy):** uderzenia bębnów trafiają w siatkę 0,5 s z odchyleniem 1–6 ms, więc cięcia montażu wypadają na uderzeniach; lektor jest 10–15 dB ponad muzyką i efektami w każdej kwestii poza „Except him.” (ok. 7 dB); bębny urywają się w 12,0 s do pełnej ciszy; dźwięk w podglądzie zgadza się z miksem co do 5 ms.
+- **Zmiany czasów względem scenariusza** (wynikły z długości nagranych kwestii, tabela wyżej już je ma): „Except him.” zaczyna się w 6,9 s, a cios pada tuż po nim; „The Guardian…” pada jeszcze na Strażnika, cięcie na pyszczek kota wypada w pauzie, w pauzie słychać pomruk Strażnika, potem „…is not.” i „mew”.
+- **Skąd dźwięki:** lektor „Arthur” (jak w odcinku 1), muzyka i efekty z Higgsfield; ciosy to prawdziwe dźwięki z gry (`assets/audio/dzwieki`). Nazwy gry nie ma w żadnym poleceniu do generatora.
+- **Do odsłuchu przez Karola:** wybór muzyki A albo B ([[Pytania otwarte]], pytanie 263); „mew” (pierwsze nagranie wyszło prawie nieme, w miksie jest trzecie, podwyższone i skrócone); chrapanie króla, kowala i maga; oddech „huss” na cięciach; czy „Except him.” jest wyraźne. Pomysł agenta do decyzji: chrapnięcie jako ostatni dźwięk filmu, po końcowym uderzeniu.
+- **Pliki (poza repozytorium, katalog marketingu):** `muzyka/zap1_sciezka_a.wav` i `muzyka/zap1_sciezka_b.wav` (z dopiskami `_lektor`, `_efekty`, `_muzyka` osobne ścieżki), plany `scenariusze/zap1_sciezka_a.json` i `_b.json`, podglądy `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp4`, źródła w `lektor/zap1`, `efekty/zap1` i `muzyka/zap1_*`.
+- **Narzędzie:** `tools/marketing/sciezka.py` — składa ścieżkę z planu co do klatki: rozciąga utwór do zadanego tempa i ustawia go na siatce uderzeń, ścisza muzykę pod lektorem, zapisuje osobne ścieżki i wykres, sprawdza siatkę.
+- **Koszt:** ok. 25 kredytów (zapowiadane ok. 10). Cena efektu rośnie z długością polecenia: długie opisy kosztowały ok. 0,8 kredytu za sztukę zamiast 0,3; cztery efekty generowane drugi raz.
 
 ## Roblox czy Higgsfield
 | | Nasz Roblox, wszystko od nowa | Higgsfield |
@@ -83,7 +94,7 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 3. **Klipy od nowa (ok. 20):** kot — stanie z kluczem, klucz w kłódkę, wbieg, cięcie, reakcja na peta, kucie, miecz w górę, trzy ciosy, hamowanie, spojrzenie w górę, opadające uszy; król, kowal, mag — sen (kowal z podskokiem głowy); pet — wyskok i chowanie się; potwory — trafienie; Strażnik — pochylenie; rekwizyty — łańcuch, kłódka, brama, jajko.
 4. **Narzędzie filmowe:** lista ujęć w pliku (aktorzy, klipy, klucze kamery, światło, głębia ostrości), nagrywanie w zwolnieniu i przyspieszenie w montażu (usuwa szarpanie; narzędzie Studio daje ok. 30 klatek i 30 s na nagranie).
 5. **Pion:** okno gry na monitorze 2560 × 1440 ma ok. 1100 pikseli wysokości. Do sprawdzenia: obrócenie obrazu monitora na czas nocnego nagrania (pełne 1080 × 1920) albo powiększenie 1,7 raza.
-6. **Etapy z bramkami:** (0) ścieżka dźwiękowa do odsłuchu — bez Studio; (1) plan A i ujęcie 1 w całości — ocena Karola, tu zapada „dalej w Roblox albo nie”; (2) pozostałe plany i klipy; (3) nagranie; (4) montaż i kolejka w zakładce Marketing.
+6. **Etapy z bramkami:** (0) ścieżka dźwiękowa do odsłuchu — bez Studio (**zrobione 20.12.2026**, czeka na odsłuch Karola); (1) plan A i ujęcie 1 w całości — ocena Karola, tu zapada „dalej w Roblox albo nie”; (2) pozostałe plany i klipy; (3) nagranie; (4) montaż i kolejka w zakładce Marketing.
 
 ## Fakty z gry do filmu (sprawdzone w sejfie i danych 20.12.2026)
 - **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. Napis „4 LOCKED GATES” zgadza się, jeśli Pustynia jest w grze w dniu publikacji filmu; gdyby nie była — napis bez liczby: „EVERY GATE. LOCKED.”
