@@ -7,6 +7,7 @@ tags: [produkcja, dziennik]
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
 ## 2026-12-20 21:50 · Claude Code u Karola (marketing: zapowiedź „In this town”, wersja 2 po uwagach Karola)
+- Dopisek 22:10: fakty do filmu sprawdzone w sejfie i danych (cztery krainy ze Strażnikiem: 10, 25, 45, 65; ulepszenie „+1” prawdziwe wg D-187; kot ma osobne uszy i ogon) — sekcja „Fakty z gry do filmu” w notatce scenariusza; do drugiego okna zostały dwa pytania (Pustynia przed publikacją, kowal i mag na placu).
 - **Uwagi Karola (czat):** „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?”; „Nazwę gry już mamy. Zobacz ją z main sesji. Data to comming soon.”; „Jak będziemy chcieli robić to Robloxem, to robimy wszystko od nowa. Wszystkie animacje i surrounding.”; „Zróbmy może najpierw w Roblox”.
 - **Scenariusz, wersja 2:** [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — śpiący nie budzą się do końca (kot ma klucz od początku i sam otwiera kłódkę, miecz kuje sam obok chrapiącego kowala); napisy montażu ze wstęgi logo (FIGHT, HATCH, FORGE, UPGRADE, REPEAT), poziom na tabliczce nad kotem; plansza z logo CatCraftia i „COMING SOON ON ROBLOX”; sprint wypadł.
 - **Droga produkcji:** Roblox od zera — osobne miejsce filmowe, cztery plany zdjęciowe pod pionowy kadr, ok. 20 nowych klipów, nagrywanie w zwolnieniu; etapy z bramką po pierwszym gotowym ujęciu. Szacunek agenta: 4–6 nocnych sesji. Zdanie agenta w notatce: zgoda, z zastrzeżeniem o koszcie i o rytmie publikacji.

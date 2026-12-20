@@ -85,11 +85,15 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 5. **Pion:** okno gry na monitorze 2560 × 1440 ma ok. 1100 pikseli wysokości. Do sprawdzenia: obrócenie obrazu monitora na czas nocnego nagrania (pełne 1080 × 1920) albo powiększenie 1,7 raza.
 6. **Etapy z bramkami:** (0) ścieżka dźwiękowa do odsłuchu — bez Studio; (1) plan A i ujęcie 1 w całości — ocena Karola, tu zapada „dalej w Roblox albo nie”; (2) pozostałe plany i klipy; (3) nagranie; (4) montaż i kolejka w zakładce Marketing.
 
-## Do potwierdzenia z sesją budującą grę
-- Liczba bram w grze (napis „4 LOCKED GATES”).
-- Realny poziom gracza przy pierwszym Strażniku (napis „LVL 9”).
-- Jak w grze wygląda ulepszenie przedmiotu (ujęcie 10) i czy „+1” jest prawdziwe.
-- Czy rig kota ma kości uszu i powiek (ujęcie 13); w zapasie pochylenie głowy i skulenie.
+## Fakty z gry do filmu (sprawdzone w sejfie i danych 20.12.2026)
+- **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. Napis „4 LOCKED GATES” zgadza się, jeśli Pustynia jest w grze w dniu publikacji filmu; gdyby nie była — napis bez liczby: „EVERY GATE. LOCKED.”
+- **Poziom przy Strażniku Gaju:** Strażnik ma 10. poziom, a typowy gracz staje przed nim 2–3 poziomy niżej ([[Sklep za Robuxy — lista i ceny (propozycja)]]). „LVL 9” nad kotem jest więc prawdziwe. „LVL ???” nad Strażnikiem to zabieg filmowy (w grze tabliczka pokaże 10) — do decyzji Karola, czy zostaje, czy dajemy prawdziwe „LVL 10”.
+- **Ulepszenie „+1”:** prawdziwe — pasek doświadczenia przedmiotu za składniki, 100% = +1, zakładka UPGRADE w kuźni (D-187; [[Kuźnia i enchanter — dane i balans (propozycja)]]). Ujęcie 10 zostaje.
+- **Uszy i powieki kota:** model kota ma osobne uszy i ogon; powiek w danych nie znalazłem. Skoro animacje robimy od nowa, filmowa kopia kota dostaje własny ruch uszu, a mrugnięcie robimy podmianą oczu albo przymknięciem bryłą.
+
+## Zostaje do potwierdzenia z sesją budującą grę
+- Czy Pustynia wchodzi do gry przed publikacją zapowiedzi (liczba bram w napisie).
+- Czy kowal i mag stoją w grze na tym samym placu co brama (plan A pokazuje ich razem z królem).
 
 ## Powiązane
 - [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Formaty klipów]] · [[Strażnik Gaju]] · [[Ekran ładowania]] · [[Rejestr decyzji]]
