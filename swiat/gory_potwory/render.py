@@ -50,19 +50,19 @@ def robocze(ids):
 
 
 def straznik():
-    """Plansza do oceny: trzy ujęcia Pasterza, niżej rząd w jednej skali (kot, Strażnik Pustyni, Pasterz)."""
+    """Plansza do oceny: trzy ujęcia Pasterza (przód, bok, tył), niżej rząd w jednej skali (kot, Strażnik Pustyni, Pasterz)."""
     from PIL import Image, ImageDraw
     sys.path.insert(0, os.path.join(REPO, "swiat", "pustynia_potwory"))
     import plansze
     P, K = "kamienny_pasterz", "straznik_klepsydry"
-    kier = ((0.5, 0.2, 1.0), (-0.75, 0.25, 0.7), (0.0, 0.1, -1.0))
+    kier = ((0.5, 0.2, 1.0), (1.0, 0.12, 0.12), (-0.45, 0.2, -1.0))
     uj = [{"t": "portret", "ids": [P], "plik": "g_pasterz_%d.png" % i, "kier": k, "wym": [520, 620]} for i, k in enumerate(kier)]
     uj.append({"t": "rzad", "ids": ["kot_mag", K, P], "plik": "g_skala.png", "wym": [1560, 800], "odstep": 1.8, "margines": 1.06})
     pr.blender({"modele": {n: model(n) for n in ("kot_mag", K, P)}, "ujecia": uj})
     S = Image.new("RGB", (1600, 1640), plansze.TLO)
     d = ImageDraw.Draw(S)
-    d.text((24, 10), "Góry — Stone Shepherd (Kamienny Pasterz), szkic 2: własna bryła", font=plansze.f(40), fill=plansze.TUSZ)
-    d.text((24, 70), "Sylwetka góry: płaszcz w trzech piętrach, kaptur ze szczytem, latarnia i kostur z dzwonem", font=plansze.f(24, False), fill=plansze.SZARY)
+    d.text((24, 10), "Góry — Stone Shepherd (Kamienny Pasterz), szkic 3: własny styl", font=plansze.f(40), fill=plansze.TUSZ)
+    d.text((24, 70), "Zgarbiony starzec z górą na plecach. Głazy, łupek i mech zamiast płyt Pustyni; twarz w mroku kaptura", font=plansze.f(24, False), fill=plansze.SZARY)
     for i in range(3):
         S.paste(Image.open(os.path.join(TMP, "g_pasterz_%d.png" % i)).convert("RGB"), (20 + 527 * i, 112))
     d.text((24, 748), "Skala: gracz, Strażnik Pustyni, Strażnik Gór", font=plansze.f(26), fill=plansze.SZARY)

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 22:35 · Claude Code u Pawła (Góry: Kamienny Pasterz, szkic 3 — własny styl)
+- **Paweł (czat):** o szkicu 2 — „wygląda spoko i atrybuty też okej, tylko żeby bardziej miał swój look/styl, niż był przerysowaną kopią strażnika pustyni z lekko zmienionymi modelami”; zakres: nowa bryła.
+- **Przyczyna podobieństwa:** rodzina Gór importowała cegiełki Strażnika Pustyni (równe płyty z fazą, zygzakowate rysy, brew i oczy maski, pięści z palcami), więc zmiana samej sylwetki w szkicu 2 nie wystarczyła.
+- **Szkic 3 (nic w Studio):** `swiat/gory_potwory/granit.py` ma własne bryły (`glaz`, `turnia`, `lupek`, sześciokątny `sopel`, spirala `runa`, `slepia` w mroku) i nie korzysta z brył Pustyni. Pasterz: zgarbiony starzec z górą na plecach, twarz w czarnej wnęce kaptura z łupka, broda z sopli, gunia z mchu, kostur z dzwonem i latarnia. 18 kości, ok. 6,0 tys. trójkątów, 16 studów ze szczytem.
+- **Propozycja zasady rodziny** (czeka na Pawła): Pustynia to budowla, Góry to skała — `swiat/gory_potwory/README.md`.
+- Pliki: `swiat/gory_potwory/` (`granit.py`, `kamienny_pasterz.py`, `render.py`, `README.md`, `podglad/straznik.jpg`). Notatki: [[Góry — plan krainy (propozycja)]] (Szkice), [[Zadania]]. Praca w `praca.py`: `gory-potwory`.
+
 ## 2026-12-21 00:30 · Claude Code u Pawła (auto-sprzedaż: poprawka po próbie w kuźni)
 - **Próba w Play (wykucie myszą w oknie kuźni, próg Legendary):** auto-sprzedaż nic nie sprzedała, bo okno kuźni podaje rzadkość z wielkiej litery („Common”), a moduł porównywał małymi. Wcześniejsze próby szły na przedmiotach w formacie serwera i tego nie złapały.
 - **Poprawka:** `src/client/AutoSprzedaz.luau` porównuje rzadkość małymi literami; wdrożone do Studio (Edit). Po poprawce: „AUTO-SOLD: STICK WAND +17”, plecak bez nowej sztuki; bezpieczniki (S+, Legendary, Unique, nowy, zaklęcie, założony, próg) działają.

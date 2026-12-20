@@ -1,0 +1,20 @@
+{
+ "id": "r-20261220-223541-d2ec",
+ "tytul": "Góry: Kamienny Pasterz, szkic 3 — własny styl",
+ "opis_md": "**Co to jest:** trzeci szkic Strażnika Gór (Blender, nic w Studio). Paweł o szkicu 2: wygląd i atrybuty w porządku, ale ma mieć własny styl, a nie być przerysowaną kopią Strażnika Pustyni.\n\n**Co się zmieniło:**\n- Szkice 1 i 2 były złożone z tych samych cegiełek co Strażnik Pustyni (równe płyty, zygzakowate rysy, brew i oczy maski, pięści z palcami). Szkic 3 ich nie używa.\n- Własny język Gór: głazy w fasetach, warstwy łupka, poszarpane szczyty, spirala zamiast zygzaka, twarz w mroku kaptura (dwa świecące półksiężyce).\n- Sylwetka: zgarbiony starzec, który niesie górę na plecach. Zostały atrybuty: kostur z dzwonem, latarnia, mech, broda z sopli, czerwony sznur.\n\n**Do oceny:** czy ten styl przyjmujemy jako wzór dla czterech potworów Gór (Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti).\n\nSzczegóły: `swiat/gory_potwory/README.md`, notatka „Góry — plan krainy (propozycja)”, sekcja „Szkice (stan)”.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-20T22:35:41+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_potwory/podglad/straznik.jpg",
+   "etykieta": "Plansza"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy szkic 3 Kamiennego Pasterza przyjmujemy jako wzór stylu Gór?",
+ "gra": "bc"
+}

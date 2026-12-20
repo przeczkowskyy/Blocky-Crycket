@@ -13,7 +13,9 @@ tags: [produkcja, zadania]
   - [x] Szkic Strażnika jako wzór stylu (`swiat/gory_potwory/podglad/straznik.jpg`) · agent Pawła · ✅ 2026-12-20
   - [x] Paweł: ocena szkicu Kamiennego Pasterza · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (styl i atrybuty dobre, bryła do zmiany: „wygląda jak przerobiony strażnik pustyni”)
   - [x] Kamienny Pasterz, szkic 2: własna bryła w kształcie góry · agent Pawła · ✅ 2026-12-20
-  - [ ] Paweł: ocena szkicu 2 Kamiennego Pasterza (`swiat/gory_potwory/podglad/straznik.jpg`) · Paweł · #wysoki #gra/bc
+  - [x] Paweł: ocena szkicu 2 Kamiennego Pasterza · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (wygląd i atrybuty w porządku, ale ma mieć własny styl, nie być „przerysowaną kopią strażnika pustyni”; nowa bryła)
+  - [x] Kamienny Pasterz, szkic 3: własny język brył Gór (głazy, łupek, turnie, spirala) i sylwetka starca z górą na plecach · agent Pawła · ✅ 2026-12-20
+  - [ ] Paweł: ocena szkicu 3 Kamiennego Pasterza (`swiat/gory_potwory/podglad/straznik.jpg`) · Paweł · #wysoki #gra/bc
   - [ ] Cztery pozostałe potwory Gór w tym samym języku, potem jajko, pety i klucz · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20
