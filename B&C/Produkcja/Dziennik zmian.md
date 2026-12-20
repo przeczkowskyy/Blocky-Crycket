@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 22:15 · Claude Code u Pawła (koncept Gór; opis okna opcji, changelogu i kodów)
+- **Paweł (czat):** „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę” oraz „przycisk opcji… autosell itemów po rarity… kartę na changelogi… w okienku sklepu miejsce na kody”.
+- **Góry (propozycja, nic nie zbudowane):** Whipcream Peaks jako piąta kraina — sześć stref, potwory Bellhorn Ram, Cragtooth Marmot, Windcairn, rzadki Rimebeard Yeti i Strażnik Stone Shepherd (dzwon z sygnałem turę wcześniej), klucz Peak Key z kłódką-baranem, jajko Peak Egg z pięcioma petami, 15 setów Lv 41–50, 11 sztuk biżuterii.
+- **Zdanie agenta (D-114):** zgoda z poprawkami — mało bieli (następny jest Lodowiec), kopczyk kamieni zamiast duszka wiatru (za bliski Sandwhirlowi), najpierw opcje, kody i changelog.
+- **Opcje, changelog, kody (propozycja, nic nie zbudowane):** przycisk z zębatką w HUD, okno z zakładkami SETTINGS, AUTO-SELL i CHANGELOG, sekcja CODES w oknie sklepu; kody tylko na serwerze, auto-sprzedaż z bezpiecznikami.
+- Nowe pytania: 259 (koncept Gór), 260 (auto-sprzedaż, pierwsze kody, kto pisze changelog).
+- Notatki: [[Góry — plan krainy (propozycja)]], [[Okno opcji, changelog i kody (propozycja)]], [[Biomy — zarys siedmiu kolejnych]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-20 21:50 · Claude Code u Karola (marketing: zapowiedź „In this town”, wersja 2 po uwagach Karola)
 - Dopisek 22:10: fakty do filmu sprawdzone w sejfie i danych (cztery krainy ze Strażnikiem: 10, 25, 45, 65; ulepszenie „+1” prawdziwe wg D-187; kot ma osobne uszy i ogon) — sekcja „Fakty z gry do filmu” w notatce scenariusza; do drugiego okna zostały dwa pytania (Pustynia przed publikacją, kowal i mag na placu).
 - **Uwagi Karola (czat):** „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?”; „Nazwę gry już mamy. Zobacz ją z main sesji. Data to comming soon.”; „Jak będziemy chcieli robić to Robloxem, to robimy wszystko od nowa. Wszystkie animacje i surrounding.”; „Zróbmy może najpierw w Roblox”.

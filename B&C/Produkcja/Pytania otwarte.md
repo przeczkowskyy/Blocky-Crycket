@@ -2765,3 +2765,23 @@ Gra: wspolne
 
 Szczegóły: [[Zapowiedź gry — In this town (scenariusz, propozycja)]] (porównanie, ryzyka, plan produkcji). Wybór (a) albo (c) zmienia dla tego filmu zasadę „każda rolka generowana w AI” (D-273, Karol 14.12). Produkcja rusza, gdy sesja budująca grę zwolni Studio.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-20): „Zróbmy może najpierw w Roblox” — z warunkiem: „Jak będziemy chcieli robić to Robloxem, to robimy wszystko od nowa. Wszystkie animacje i surrounding.” Wariant (a), plan zdjęciowy i klipy od zera; bramka po pierwszym gotowym ujęciu zostaje ([[Zapowiedź gry — In this town (scenariusz, propozycja)]]).
+
+## 259. Paweł: Góry — czy ten koncept krainy zostaje?
+- Koncept piątej krainy (Whipcream Peaks) jest gotowy: strefy, potwory, klucz, jajko, pety, sety. Nic nie jest zbudowane.
+- (a) **Zdanie agenta:** przyjąć całość jako podstawę i od razu zrobić szkice wyglądu (arkusz potworów, arkusz jajka z petami i kluczem).
+- (b) Przyjąć z poprawkami — wskazać, co wymienić (nazwa krainy, któryś potwór, pet albo set).
+- (c) Odłożyć Góry do czasu, aż gracze dojdą do końca Pustyni.
+Gra: bc
+
+Szczegóły: [[Góry — plan krainy (propozycja)]]. Rzeczy do wskazania osobno: nazwa (Whipcream Peaks / Bellhorn Peaks / Snowcap Meadows), Windcairn zamiast duszka wiatru, Little Yeti jako legendarny pet, dzwon Strażnika jako nowa reguła w silniku albo stała kolejność umiejętności, poziomy potworów 65–85 i przedmiotów Lv 41–50.
+**Odpowiedź:**
+
+## 260. Paweł: opcje, auto-sprzedaż i kody — trzy szczegóły
+- Okno opcji, changelog i kody są opisane; przed budową trzeba trzech wyborów.
+- **Auto-sprzedaż:** (a) **zdanie agenta:** tylko przedmioty z kuźni i łupu, bez biżuterii i składników; (b) także biżuteria.
+- **Pierwsze kody:** (a) **zdanie agenta:** `CATCRAFTIA` (500 Rybek, 10 Diamentów) i `DISCORD` (25 Diamentów); (b) inne kody albo nagrody.
+- **Changelog:** (a) **zdanie agenta:** pisze agent przy każdej publikacji z dziennika, ludzie poprawiają; (b) piszą tylko ludzie.
+Gra: bc
+
+Szczegóły: [[Okno opcji, changelog i kody (propozycja)]]. Auto-sprzedaż ma bezpieczniki niezależnie od wyboru: domyślnie wyłączona, nie rusza rzeczy założonych, Unique ani pierwszego egzemplarza spoza Indexu.
+**Odpowiedź:**
