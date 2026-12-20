@@ -541,8 +541,9 @@ class TestLogiki(unittest.TestCase):
 
 
 class TestLitosci(unittest.TestCase):
-    """D-309 (Karol 20.12.2026): ukryta litość na legendarnego peta — osobny licznik dla każdego jajka, średnia prawie
-    ta sama, najdłuższe czekanie ok. 2 × średnia, licznik ukryty (gra pokazuje szanse bazowe)."""
+    """D-309 (Karol 20.12.2026): ukryta litość na legendarnego peta — osobny licznik dla każdego jajka, szansa bazowa
+    bez zmian (2%), litość tnie tylko skrajny pech (od 150. otwarcia, pewny przy 199.; poprawka liczb 20.12), licznik
+    ukryty (gra pokazuje szanse bazowe)."""
 
     def test_3k_dane_i_szanse_bazowe_na_tablicy(self):
         L = U["litosc"]
@@ -576,7 +577,7 @@ class TestLitosci(unittest.TestCase):
             baza = {s["pet"]: s["szansa"] for s in j["szanse"]}
             leg = j["pula"][-1]
             poprz = None
-            for n in range(0, 200):
+            for n in range(0, 260):
                 sz = {s["pet"]: s["szansa"] for s in LP.szanse_z_litoscia(D, j, n)}
                 self.assertAlmostEqual(sum(sz.values()), 1.0, places=9, msg=(j["id"], n))
                 self.assertTrue(all(v >= -1e-12 for v in sz.values()), (j["id"], n, sz))
@@ -634,32 +635,35 @@ class TestLitosci(unittest.TestCase):
         for jid, w in czekania.items():
             self.assertGreater(len(w), 1000, jid)
             self.assertLessEqual(max(w), gwarancja, jid)
-            self.assertLess(abs(sum(w) / len(w) - 49.37), 2.5, jid)
+            self.assertLess(abs(sum(w) / len(w) - 47.96), 2.5, jid)
         self.assertEqual(LP.czysta_litosc(D, {"jajko_lesne": 12, "jajko_bagienne": 0, "jajko_smoka": 4, "jajko_dzungli": -1,
                                               "jajko_pustyni": 2.5}), {"jajko_lesne": 12})
         self.assertEqual(LP.czysta_litosc(D, None), {})
         self.assertEqual(LP.czysta_litosc(D, {"jajko_lesne": 10 ** 9}), {"jajko_lesne": LP.litosc(D, las)["maks"]})
 
     def test_3n_rozklad_40_tysiecy_graczy(self):
-        """Ta sama reguła co kuźnia (D-309): średnia ±5% dzisiejszej (2% → 50 otwarć), początek litości ok. 1,5 ×
-        średnia, najdłuższe czekanie ok. 2–2,2 × średnia (w 40 tys. graczy); bez litości ogon jest kilka razy dłuższy."""
+        """D-309 z poprawką liczb 20.12: szansa bazowa legendarnego bez zmian (2% z progresja.py — szczęście na starcie,
+        np. w pierwszych 4 jajkach biomu, zostaje), średnia najwyżej 5% krótsza, litość dopiero za 90. percentylem
+        (90% graczy dostaje legendarnego jak dziś), pewny najpóźniej ok. 200. otwarcia; bez litości ogon jest dużo dłuższy."""
         import litosc_jajek as LJ
         dzis = 1.0 / progresja.ZALOZENIA["szanse_jajka"][-1]
         for nr, j in enumerate(D["jajka"]):
+            self.assertEqual(j["szanse"][-1]["szansa"], progresja.ZALOZENIA["szanse_jajka"][-1], j["id"])
             srednia, p90, gwar = LJ.rozklad(D, j)
-            self.assertLess(abs(srednia / dzis - 1), 0.05, (j["id"], srednia))
-            self.assertLess(abs(LP.litosc(D, j)["od"] / srednia - 1.5), 0.1)
+            p90_przed = LJ.rozklad(D, LJ.jajko_przed(j))[1]
+            self.assertTrue(-0.05 <= srednia / dzis - 1 <= 0, (j["id"], srednia))
+            self.assertGreater(LP.litosc(D, j)["od"], p90_przed)
             self.assertIsNotNone(gwar)
-            self.assertLessEqual(gwar, 2.6 * srednia)
-            self.assertLess(p90, LJ.rozklad(D, LJ.jajko_przed(j))[1])
+            self.assertLessEqual(gwar, 200)
+            self.assertLessEqual(p90, p90_przed)
         los = random.Random(2012)
         j = D["jajka"][0]
         w = [LJ.czekanie(D, j, los) for _ in range(40000)]
         st = LJ.statystyki(w)
-        self.assertLess(abs(st["srednia"] / dzis - 1), 0.05, st)
-        self.assertTrue(1.8 <= st["maks"] / st["srednia"] <= 2.3, st)
+        self.assertLess(abs(st["srednia"] / dzis - 1), 0.06, st)
+        self.assertLessEqual(st["maks"], LJ.rozklad(D, j)[2])
         przed = [LJ.czekanie(D, LJ.jajko_przed(j), los) for _ in range(40000)]
-        self.assertGreater(max(przed), 3 * st["maks"])
+        self.assertGreater(max(przed), 2 * st["maks"])
         # rzadki łup zostaje tak samo rzadki: udział legendarnych w długiej serii ≈ 1 / średnia (dziś 2%)
         ud = LJ.udzialy(D, j, random.Random(7), 200000)
         self.assertLess(abs(ud[j["pula"][-1]] - 1.0 / LJ.rozklad(D, j)[0]), 0.002)
@@ -1093,12 +1097,13 @@ class TestSerweraOffline(unittest.TestCase):
         self.gracz.ustaw("StanGraczaWczytany", False)
         self.gracz.ustaw("StanGraczaWczytany", True)
         self.assertEqual(self.hak("litosc", self.gracz.t), {bagno["id"]: 1})
-        # litość działa: 120 otwarć bagna bez legendarnego — r = 0,5 daje legendarnego (bez litości: pospolity)
-        self.assertEqual(LP.losuj(D, bagno, 0.5), "palkus")
-        self.assertEqual(LP.losuj(D, bagno, 0.5, 120), "perlowa_wydra")
-        self.assertEqual(self.hak("litosc", self.gracz.t, {bagno["id"]: 120}), {bagno["id"]: 120})
-        self.assertEqual(pakiet()["litosc"], {bagno["id"]: 120})
-        self.assertEqual(kup(bagno, 0.5)["pet"], "perlowa_wydra")
+        # litość działa: od + 30 otwarć bagna bez legendarnego — r = 0,4 daje legendarnego (bez litości: pospolity)
+        dl = LP.litosc(D, bagno)["od"] + 30
+        self.assertEqual(LP.losuj(D, bagno, 0.4), "palkus")
+        self.assertEqual(LP.losuj(D, bagno, 0.4, dl), "perlowa_wydra")
+        self.assertEqual(self.hak("litosc", self.gracz.t, {bagno["id"]: dl}), {bagno["id"]: dl})
+        self.assertEqual(pakiet()["litosc"], {bagno["id"]: dl})
+        self.assertEqual(kup(bagno, 0.4)["pet"], "perlowa_wydra")
         self.assertEqual(self.hak("litosc", self.gracz.t), {})
         self.assertNotIn("litosc", pakiet() or {})
         # odmowa (brak Rybek) nie rusza licznika

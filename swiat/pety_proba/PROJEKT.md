@@ -289,21 +289,23 @@ biomów; testy `5e2b` i `5e3` na prawdziwym serwerze), a liczba kupionych jajek 
 
 Każde jajko (biom) ma w zapisie gracza własny licznik otwarć od ostatniego legendarnego z tego jajka
 (`PetyProba.litosc = {[jajko_id] = n}`; stary zapis bez pola = 0; każde jajko z Double/Triple Hatch liczy się osobno).
-Szansa legendarnego: baza **1,4%** (było 2%; pospolity 50% → 50,6%), od **75.** otwarcia bez legendarnego
-**+2 punkty procentowe** za każde kolejne; dodane punkty odejmowane od najczęstszej rzadkości; legendarny zeruje licznik;
-pewny najpóźniej przy 125. otwarciu. Licznik jest **ukryty**: tablica jajka pokazuje szanse bazowe, bez paska i napisu
-(haczyk testowy `litosc` tylko w bloku `@proby`). Liczby w `ustawienia.json` → `litosc` (można nadpisać per jajko:
-`jajka[].litosc`), model przed/po: `python -B swiat/pety_proba/litosc_jajek.py --graczy 40000`.
+Szansa legendarnego zostaje **2%** (pospolity 50%), od **150.** otwarcia bez legendarnego **+2 punkty procentowe** za
+każde kolejne; dodane punkty odejmowane od najczęstszej rzadkości; legendarny zeruje licznik; pewny najpóźniej przy
+**199.** otwarciu. Licznik jest **ukryty**: tablica jajka pokazuje szanse bazowe, bez paska i napisu (haczyk testowy
+`litosc` tylko w bloku `@proby`). Liczby w `ustawienia.json` → `litosc` (można nadpisać per jajko: `jajka[].litosc`),
+model przed/po: `python -B swiat/pety_proba/litosc_jajek.py --graczy 40000`.
+
+**Poprawka liczb (20.12, główny agent, w ramach D-309):** pierwsza wersja (baza 1,4%, litość od 75.) obniżała szansę
+typowego gracza, który otwiera ok. 4 jajka na biom, na legendarnego z 7,8% do 5,5%, a pomagała tylko farmiącym ponad 75
+jajek. Teraz szczęście na starcie zostaje bez zmian, a litość tnie tylko skrajny pech.
 
 | Wszystkie 4 jajka (te same szanse) | średnio otwarć do legendarnego | 90% graczy do | najdłużej (40 tys. graczy) |
 |---|---|---|---|
 | przed (2%) | 50,0 | 114 | ok. 500–570 |
-| po (1,4% + litość od 75) | 49,4 | 85 | ok. 100–103 (pewność przy 125) |
+| po (2% + litość od 150) | 48,0 (−4%) | 114 | ok. 174–177 (pewność przy 199) |
 
-Udział legendarnych przy długim otwieraniu bez zmian (2,02% → 2,04%). Koszt: mniej szczęścia na starcie — szansa na
-legendarnego w pierwszych 4 jajkach biomu 7,8% → 5,5%. Plan tempa zakłada 4 jajka na biom (najwyżej ok. 20–65 przy wydaniu
-wszystkich wolnych Rybek biomu), więc litość działa głównie u graczy, którzy celowo farmią legendarnego.
-Testy: `test_petow.py` 3k–3o i 5s; próba Play `proba_play.py <folder> --litosc` (L01–L06).
+Udział legendarnych przy długim otwieraniu 2,02% → 2,10%. Szansa na legendarnego w pierwszych 4 jajkach biomu bez
+zmian (7,8%). Testy: `test_petow.py` 3k–3o i 5s; próba Play `proba_play.py <folder> --litosc` (L01–L06).
 
 ## Zagroda daje Rybki (25.11.2026 noc, część A bez Studio — propozycja D-153, LICZBY ROBOCZE)
 

@@ -15,7 +15,7 @@ LISTA --litosc (20.12.2026, D-309 — ukryta litość na legendarnego peta; waru
   L02 zakupy haczykiem z wymuszonym losem (r = 0,1 / 0,6 → pospolity / zwykły): dwa leśne i jedno Bagna → liczniki
       osobne: las 2, Bagno 1
   L03 licznik w pakiecie zapisu StanGracza (DanePakietu PetyProba → pole litosc) = licznik serwera
-  L04 litość działa: licznik lasu 120 (ustawiony haczykiem) → r = 0,5 daje legendarnego (bez litości to pospolity),
+  L04 litość działa: licznik lasu od + 30 (180; ustawiony haczykiem) → r = 0,4 daje legendarnego (bez litości to pospolity),
       licznik lasu się zeruje, licznik Bagna zostaje
   L05 okno jajka (JajkoKorowe „info” u klienta) pokazuje szanse BAZOWE (legendarny i pospolity z danych), bez pola o
       litości; haczyk "stan" (czytają go okna) bez licznika
@@ -1028,14 +1028,15 @@ def main():
             punkt("L03", pk.get("litosc") == l2, "pakiet zapisu %s → litosc %s" % (D["zagroda"]["pakiet_danych"],
                                                                               pk.get("litosc")))
             # ================================================================ L04
-            ust = serwer('"litosc", nil, { %s = 120, %s = 1 }' % (las["id"], bagno["id"]))
-            w4 = kup_hakiem(las, 0.5)
+            dl = LP.litosc(D, las)["od"] + 30
+            ust = serwer('"litosc", nil, { %s = %d, %s = 1 }' % (las["id"], dl, bagno["id"]))
+            w4 = kup_hakiem(las, 0.4)
             l4 = serwer('"litosc"')
             zapisz("L04", {"ustawiony": ust, "zakup": w4, "licznik": l4})
-            punkt("L04", ust == {las["id"]: 120, bagno["id"]: 1} and w4.get("pet") == leg
-                  and LP.losuj(D, las, 0.5) == las["pula"][0] and l4 == {bagno["id"]: 1},
-                  "licznik lasu 120, r = 0,5 → %s (bez litości byłby %s), licznik po: %s" % (
-                      w4.get("pet"), LP.losuj(D, las, 0.5), l4))
+            punkt("L04", ust == {las["id"]: dl, bagno["id"]: 1} and w4.get("pet") == leg
+                  and LP.losuj(D, las, 0.4) == las["pula"][0] and l4 == {bagno["id"]: 1},
+                  "licznik lasu %d, r = 0,4 → %s (bez litości byłby %s), licznik po: %s" % (
+                      dl, w4.get("pet"), LP.losuj(D, las, 0.4), l4))
             # ================================================================ L05
             inf = js(KOD["info_jajka"] % las["id"], "Client")
             sz = {x.get("pet"): x.get("szansa") for x in (inf.get("szanse") or [])}

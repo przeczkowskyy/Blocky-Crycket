@@ -106,11 +106,11 @@
   "litosc": {
     "_opis": "D-309 (zdecydował: Karol 2026-12-20, „a, ale bez widocznego licznika”): ukryta litość na legendarnego peta. Każde jajko ma osobny licznik: otwarcia tego jajka od ostatniego legendarnego peta z niego (pakiet zapisu PetyProba, pole „litosc”; stare zapisy bez pola = 0). Każde jajko z otwarcia wielokrotnego (Double / Triple Hatch) liczy się osobno. Po „od” otwarciach bez legendarnego szansa rośnie o „krok” przy każdym kolejnym otwarciu (n otwarć bez legendarnego: baza + krok × (n − od + 1), najwyżej 100%); dodane punkty schodzą z najczęstszej rzadkości (gdy jej zabraknie — z następnej). Legendarny zeruje licznik. Szansa bazowa legendarnego = „baza”, różnica do szansy z tools/walka/progresja.py idzie do najczęstszej rzadkości. Licznik UKRYTY: okno jajka, karta wyklucia i tablice pokazują szanse bazowe (jajka[].szanse w DanePetow), bez paska i napisu o litości. Jajko może mieć własne liczby albo litości nie mieć: jajka[].litosc = {baza?, od?, krok?} albo false.",
     "rzadkosc": "legendarny",
-    "baza": 0.014,
-    "od": 75,
+    "baza": 0.02,
+    "od": 150,
     "krok": 0.02,
     "licznik_maks": 100000,
-    "uzasadnienie": "Ta sama reguła co kuźnia (D-309: średnia prawie ta sama, początek litości ok. 1,5 × średnia, najdłuższe czekanie ok. 2 × średnia, krok 2 pkt % jak w kuźni). Bez litości (2%): średnio 50 otwarć do legendarnego, 9 na 10 graczy po 114, najdłużej ok. 525 na 40 tys. graczy. Z litością 1,4% od 75. +2 pkt %: średnio 49,4, 9 na 10 po 85, najdłużej ok. 102 (model: python -B swiat/pety_proba/litosc_jajek.py). Te same liczby we wszystkich czterech jajkach, bo każde ma te same szanse (progresja.py) — średnia i ogon są w otwarciach takie same."
+    "uzasadnienie": "Poprawka liczb 20.12 (główny agent, w ramach D-309 „liczby dobiera agent”): typowy gracz otwiera ok. 4 jajka na biom, więc obniżenie bazy (wcześniej 1,4% od 75.) zabierało mu szczęście na starcie (szansa na legendarnego w 4 jajkach 7,8% → 5,5%), a pomagało tylko farmiącym ponad 75 jajek. Teraz baza zostaje 2% (pospolity 50%, szansa w pierwszych 4 jajkach bez zmian 7,8%), litość tnie tylko skrajny pech: od 150. otwarcia bez legendarnego +2 pkt % za każde kolejne, pewny przy 199. Bez litości (2%): średnio 50 otwarć do legendarnego, 9 na 10 graczy po 114, najdłużej ok. 500–570 na 40 tys. graczy. Z litością: średnio 48,0 (−4%), 9 na 10 po 114, najdłużej ok. 174–177; udział legendarnych w długiej serii 2,02% → 2,10% (model: python -B swiat/pety_proba/litosc_jajek.py). Te same liczby we wszystkich czterech jajkach, bo każde ma te same szanse (progresja.py) — średnia i ogon są w otwarciach takie same."
   },
   "jajka": [
     {"id": "jajko_lesne", "nazwa": "Forest Egg", "kraina": "las", "tytul": "FOREST EGG",
