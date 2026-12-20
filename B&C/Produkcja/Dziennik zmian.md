@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 20:45 · Claude Code u Karola (marketing: trendy TikToka i Instagrama, decyzja o zapowiedziach gry)
+- **Skąd:** Karol na czacie: gra jest prawie skończona, chce prześwietlenia TikToka i Instagrama (co z Roblox jest popularne, jaka muzyka) i pomysłu na następne wideo; w trakcie dopisał: „Zaczniemy robić zapowiedzi do gry.”
+- **Badanie:** nowa notatka [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]] — trend numer jeden TikToka wyszedł z filmiku w Roblox („In this town…”, „huss, huss, huss”), na Roblox prowadzą RPG i gry z jajkami, brainroty opadają, listy przebojów do 25.12 zajmują kolędy, a poza nimi rosną głównie cudze nagrania głosu; Instagram bez trendów o grach; Roblox nie ma zapisów przed premierą. Publicznych danych o formatach filmików o Roblox nie ma — zapisane wprost.
+- **Pomysł:** zapowiedź „IN THIS TOWN” (ok. 18 s, ok. 115 kredytów) — scenariusz w notatce; czeka na zgodę Karola.
+- **Decyzja:** D-310 w [[Rejestr decyzji]] — zapowiedzi gry dozwolone (zmienia w D-216 punkt „bez coming soon”), podpis Karola z czatu; dopisek pod D-216.
+- **Pytanie:** 257 w [[Pytania otwarte]] — data premiery i miejsce dla widza w zapowiedzi; nazwa gry zostaje w pytaniu 97.
+- **Zadania:** badanie odhaczone; nowe: zgoda Karola na zapowiedź, produkcja zapowiedzi; zadanie o kontach oznaczone jako pilne ([[Zadania]]).
+- **Zasady:** skill `marketing` i [[Formaty klipów]] — zasada „bez coming soon” zastąpiona zasadą zapowiedzi; wskazanie migawki trendów.
+- Bez kosztu w Higgsfield; nic nie wygenerowano.
+
 ## 2026-12-20 17:25 · Claude Code u Karola (uwagi testerów i D-309 w wersji 1829)
 - Karol przekazał uwagi testerów: „1. Drzewko bohatera powinno być troszkę lepiej spersonalizowane per klasa. Po co w drzewku magowi na przykład siła — powinien mieć inteligencję, a zwiadowca dex. 2. W tutorialu strzałki nad przyciskami nie nadążają za graczem. 3. Powinno być więcej kropek alertów, na przykład jak gracz ma dużo niewykorzystanych diamentów -> zakładka Skille, albo do mergowania, albo coś. Albo jak ma questy do zabrania i ma puste.”
 - **Drzewko według klasy** (commit f0762992, pliki Pawła oznaczone „Karol 20.12 (zadanie: drzewko per klasa)”):

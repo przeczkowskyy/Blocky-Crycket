@@ -2744,3 +2744,13 @@ Gra: bc
 Szczegóły: Rybki wydaje się na jajka, kuźnię, koło ulepszeń, sakwy biżuterii, enchantera i mistrza gier — wszystko to losowania. Według zasad Roblox losowanie za walutę, którą da się zdobyć za Robuxy, jest płatnym przedmiotem losowym: wymaga procentów przed zakupem (kuźnia pokazuje dziś „???” przy Unique, D-283) i osobnego traktowania graczy z ograniczeniem. Model przejścia po ×10 ([[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „Nowe produkty (19.12, propozycja)”) daje 2X FISH ok. 0 min oszczędności, a paczkom Rybek ok. 15 min tylko w Lesie. Zmienię zdanie, jeśli po zmianie balansu Rybek zacznie brakować — wtedy boost ma wartość, ale dalej wymaga wariantu (b).
 **Odpowiedź:** Karol (czat z agentem, 2026-12-19): „okej a” — nie robimy 2× Rybek na czas.
 Rozstrzyga: D-307
+
+## 257. Karol: zapowiedzi gry — data i dokąd kierujemy widza?
+- Karol 20.12: zaczynamy zapowiedzi gry (D-310). Zapowiedź musi powiedzieć widzowi, kiedy i co ma zrobić.
+- (a) **Zdanie agenta:** konkretny dzień premiery na planszy końcowej, „Follow” na koncie, a na stronie gry w Roblox wydarzenie z przyciskiem „Notify Me”; pierwsza zapowiedź najwcześniej dwa tygodnie przed premierą.
+- (b) Samo „coming soon” bez daty, widz ma tylko obserwować konto.
+- (c) Dodatkowo serwer Discord jako miejsce zbiórki przed premierą.
+Gra: wspolne
+
+Szczegóły: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]]. Roblox nie ma zapisów na grę przed premierą — jest tylko „Notify Me” przy wydarzeniach istniejącej strony gry. Zapowiedź potrzebuje też ostatecznej nazwy gry (pytanie 97, propozycja D-148 — nadal bez wyboru) i kont TikTok i Instagram ([[Konta — zestaw startowy]]). Pierwsza zapowiedź („In this town”, ok. 115 kredytów) czeka na zgodę Karola.
+**Odpowiedź:**

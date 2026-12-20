@@ -19,7 +19,7 @@ tags: [marketing, klipy, formaty, tiktok, instagram]
 ## Co zmienił Karol (1.12 wieczór)
 - Podglądy z 1.12 „bardzo lagują, mało profesjonalne” — przyczyna: stare nagranie walki miało 10 klatek na sekundę. Od teraz nagrania z gry co najmniej 30 klatek/s, najlepiej 60.
 - **Nie musi być 1:1 z gry** — mogą być ujęcia filmowe i mała seria z historią.
-- **Bez „coming soon”** — „rób tak, jakby ta gra już była wypuszczona”.
+- **Bez „coming soon”** — „rób tak, jakby ta gra już była wypuszczona”. *Zmienione 20.12.2026: Karol zaczyna zapowiedzi gry (D-310) — zob. [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]].*
 - Korzystać ze wszystkich pobranych skilli (`.claude/skills/marketing/biblioteka/`).
 
 Uwagi agenta (D-114), jedno zdanie każda: ujęcia filmowe trzymamy **w wyglądzie gry** (kadry powstają z prawdziwych zrzutów i renderów), bo film ładniejszy od gry kończy się szybkim wyjściem gracza; wezwanie „Play now” i link dodajemy w dniu, w którym gra jest dostępna — do tego czasu klip po prostu nie mówi nic o dacie.

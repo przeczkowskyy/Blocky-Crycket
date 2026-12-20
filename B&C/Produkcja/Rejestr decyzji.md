@@ -1276,6 +1276,7 @@ Gra: wspolne
 ✅ zatwierdzona · marketing · 2026-12-01 · źródło: Karol na czacie 1.12 wieczorem, po obejrzeniu podglądów w zakładce Marketing („słabo to wygląda… To nie ma być 1:1 z gry. To może być cinematic… może zrobimy jakąś małą serię z lorem… Nie rób żadnego coming soon… skorzystaj z wszystkich tych skilli… Przebudowuj to”) · zaproponował: Karol Balucki · zdecydował: Karol Balucki 2026-12-01 · potwierdzenie Pawła: czeka (D-043)
 Gra: wspolne
 - **Treść:** trzy filary — seria filmowa z historią, momenty z gry z reakcją wirtualnego streamera, trendy ([[Formaty klipów]]). Konta zachowują się jak przy wypuszczonej grze: bez „coming soon”, bez logo i plansz na początku.
+- **Zmiana 20.12.2026:** punkt „bez coming soon” zastąpiony przez D-310 (Karol: „Zaczniemy robić zapowiedzi do gry”); reszta bez zmian.
 - **Poprzeczka jakości:** klip ma wyglądać jak profesjonalne nagranie — hak w pierwszej klatce, płynny obraz (nagrania z gry co najmniej 30 klatek/s; stare miały 10), dźwięk, animowane napisy, pętla. Wiedza z pobranych skilli: `.claude/skills/marketing/biblioteka/`.
 - **Seria:** [[Seria z historią — Zamknięte bramy (propozycja)]] — odcinek pilotażowy powstał 1.12 i czeka na ocenę Karola. Fabuła nie jest kanonem gry (pytanie 150).
 - Uwaga agenta (D-114): **zgadzam się z poprawkami** — (1) ujęcia filmowe powstają z prawdziwych zrzutów i renderów gry, żeby film nie obiecywał innej gry; (2) wezwanie „Play now” i link dopiero od dnia, w którym gra jest dostępna — wcześniej klip nic nie mówi o dostępności; (3) obraz z generatora ma etykietę AI (wykonanie D-126). Rozwija D-215.
@@ -2131,3 +2132,11 @@ Gra: bc
 - **Unique bez litości.** Zostaje sekretnym łupem „???”.
 - **Licznik ukryty:** okna pokazują szanse bazowe, bez paska litości (wariant (a) bez licznika). Losowania idą tylko za Rybki zdobyte w grze (D-015, D-307), więc reguła Robloxa o opisie litości w liczbach (dotyczy losowań za Robuxy) tego nie obejmuje. Jeśli kiedyś losowanie będzie za Robuxy, litość trzeba opisać w oknie.
 - Zmienia D-283 w jednym punkcie: tabela szans w kuźni nie jest już taka sama przy każdym wykuciu, bo po pechowej serii rośnie Legendary. Niezależność od składników zostaje.
+
+### D-310 Marketing: zaczynamy zapowiedzi gry (zmienia w D-216 punkt „bez coming soon”)
+✅ zatwierdzona · marketing · 2026-12-20 · źródło: Karol na czacie z agentem 20.12 ok. 20:05 · zdecydował: Karol 2026-12-20
+Gra: wspolne
+- Karol: „Gra jest praktycznie na skończeniu. Za niedługo zaczniemy tutaj większą pracę.” i zaraz potem: „Zaczniemy robić zapowiedzi do gry.”
+- Co się zmienia: według D-216 (Karol 1.12) konta miały zachowywać się jak przy wypuszczonej grze, bez „coming soon”. Od 20.12 rolki mogą zapowiadać grę przed premierą. Reszta D-216 i D-273 zostaje: rolki generowane i filmowe, poprzeczka jakości, etykieta AI, ten sam lektor; wezwanie „Play now” i link dopiero od dnia premiery.
+- Czego Karol nie powiedział: czy zapowiedź pokazuje datę i dokąd kieruje widza (pytanie 257 w [[Pytania otwarte]]) oraz pod jaką nazwą idzie gra (pytanie 97, D-148).
+- Uwaga agenta (D-114): zgoda pod dwoma warunkami — krótki odstęp od premiery (do ok. dwóch tygodni) i jedno miejsce, do którego widz ma pójść; zapowiedź bez nazwy i bez celu zużywa pierwsze wrażenie nowego konta. Badanie trendów i pomysł na pierwszą zapowiedź: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]].
