@@ -7,7 +7,7 @@ from swiat.pustynia_potwory.kamien import belka, brwi, slepia  # noqa: F401
 from swiat.pustynia_potwory.straznik_klepsydry import blok, pylon, rysa  # noqa: F401
 
 GRANIT = {"granit": "77738F", "granit_jasny": "A19DBE", "granit_ciemny": "4F4B66", "bazalt": "33303F", "szczelina": "1B1926",
-          "snieg": "F4F8FF", "snieg_cien": "C9DDF2", "mech": "5C8C4B", "mech_jasny": "8ABB66", "mech_ciemny": "3E6638",
+          "snieg": "F4F8FF", "snieg_cien": "C9DDF2", "mech": "4C7745", "mech_jasny": "7CAA5E", "mech_ciemny": "355539",
           "braz": "D0902C", "braz_ciemny": "8C5B1F", "drewno": "6E4C36", "drewno_jasne": "93694A",
           "lod": "6CCBFF", "lod_jasny": "E2F7FF", "sznur": "D8452E"}
 

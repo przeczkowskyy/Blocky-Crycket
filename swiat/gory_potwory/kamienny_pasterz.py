@@ -1,204 +1,201 @@
 # -*- coding: utf-8 -*-
-"""STONE SHEPHERD (Kamienny Pasterz) — strażnik krainy Góry, Shepherd's Ring 85. SZKIC, wzór stylu dla potworów Gór.
+"""STONE SHEPHERD (Kamienny Pasterz) — strażnik krainy Góry, Shepherd's Ring 85. SZKIC, wersja 2 (własna bryła).
 
-Sylwetka: zgarbiony kolos z granitowych płyt. Barki to dwa szczyty ze śnieżnymi czapami (lewy wyższy i krzywy),
-na plecach płaszcz z mchu, głowa w kapturze wysunięta do przodu: ciężka brew, wąskie lodowobłękitne oczy, broda z sopli.
-Prawa ręka trzyma przed sobą krzywy kostur z pnia; na haku kostura wisi wielki pęknięty dzwon z brązu, niżej latarnia
-z błękitnym płomieniem. Lewa ręka zwisa z pięścią przy ziemi.
+Paweł 20.12.2026: styl i atrybuty dobre, ale wersja 1 wyglądała jak przerobiony Strażnik Pustyni — bryła ma być nowa.
 
-Kości: Root > Cialo > {Piers > {Glowa, RamieL > PrzedramieL > DlonL, RamieP > PrzedramieP > DlonP > Kostur > {Dzwon,
-Latarnia}}, NogaL > StopaL, NogaP > StopaP}. Dzwon i latarnia kołyszą się na własnych kościach.
+Sylwetka: GÓRA, nie klepsydra. Szeroki u dołu, wąski u góry: długi płaszcz z mchu ułożony w trzy piętra jak warstwy
+skały (nóg nie widać, spod płaszcza wystają tylko stopy), na głowie kaptur, z którego wyrasta krzywy szczyt z czapą śniegu,
+w cieniu kaptura duża twarz z ciężką brwią, lodowymi oczami i długą brodą z sopli. Ręce długie i chude: lewa niesie przed sobą
+latarnię z błękitnym płomieniem, prawa trzyma krzywy kostur wyższy od niego, z hakiem na zewnątrz i wielkim dzwonem.
+Na lewym barku mały szczyt, na prawym kopczyk z kamieni.
+
+Kości: Root > Cialo > {Brzuch > Piers > {Glowa, RamieL > PrzedramieL > DlonL > Latarnia,
+RamieP > PrzedramieP > DlonP > Kostur > Dzwon}, StopaL, StopaP}.
 """
 from swiat.gory_potwory.granit import GRANIT, belka, blok, brwi, czapa, dzwon, pylon, rysa, slepia, sopel
 from swiat.pustynia_potwory.ksztalty import STRONY, Stwor, lu
 
 ID, NAZWA, ROLA = "kamienny_pasterz", "Stone Shepherd", "Realm guardian · tolls the bell"
 PALETA = dict(GRANIT)
-KX, KZ = -4.6, 3.55                                          # oś kostura (prawa ręka trzyma go przed sobą)
-HAK = (-2.25, 14.35, KZ)                                     # koniec haka: tu wisi dzwon
+KX, KZ = -4.7, 3.6                                           # oś kostura (prawa ręka)
+HAK = (KX - 2.35, 14.5, KZ)                                  # koniec haka: tu wisi dzwon
+LX, LY, LZ = 4.2, 6.55, 3.75                                 # lewa dłoń z latarnią
 
 
 def zbuduj():
     p = Stwor(ID, NAZWA, PALETA)
-    p.kosc("Cialo", "Root", (0, 4.2, 0), dl=1.0)
-    p.kosc("Piers", "Cialo", (0, 5.1, 0), dl=1.2)
-    p.kosc("Glowa", "Piers", (0, 10.1, 0.9), dl=0.8)
+    p.kosc("Cialo", "Root", (0, 0.4, 0), dl=1.5)
+    p.kosc("Brzuch", "Cialo", (0, 3.5, 0.1), dl=1.5)
+    p.kosc("Piers", "Brzuch", (0, 6.5, 0.3), dl=1.5)
+    p.kosc("Glowa", "Piers", (0, 9.9, 1.2), dl=1.0)
     for s, zn in STRONY:
-        p.kosc("Ramie" + s, "Piers", lu((3.3, 9.3, 0), zn), dl=0.8)
-        p.kosc("Noga" + s, "Cialo", lu((1.35, 3.9, 0), zn), dl=0.8)
-        p.kosc("Stopa" + s, "Noga" + s, lu((1.75, 1.2, 0.1), zn), dl=0.6)
-    p.kosc("PrzedramieL", "RamieL", (4.55, 6.75, 0.1), dl=0.8)
-    p.kosc("DlonL", "PrzedramieL", (4.75, 3.95, 0.45), dl=0.6)
-    p.kosc("PrzedramieP", "RamieP", (-4.6, 6.75, 0.1), dl=0.8)
-    p.kosc("DlonP", "PrzedramieP", (KX, 7.0, 2.9), dl=0.6)
-    p.kosc("Kostur", "DlonP", (KX, 7.0, KZ), dl=1.0)
+        p.kosc("Ramie" + s, "Piers", lu((3.3, 9.5, 0.6), zn), dl=0.8)
+        p.kosc("Stopa" + s, "Cialo", lu((1.7, 0.6, 2.7), zn), dl=0.6)
+    p.kosc("PrzedramieL", "RamieL", (4.5, 7.4, 1.6), dl=0.8)
+    p.kosc("DlonL", "PrzedramieL", (LX, LY, LZ - 0.4), dl=0.5)
+    p.kosc("Latarnia", "DlonL", (LX, LY - 0.6, LZ), dl=0.6)
+    p.kosc("PrzedramieP", "RamieP", (-4.75, 8.0, 1.5), dl=0.8)
+    p.kosc("DlonP", "PrzedramieP", (KX, 8.9, KZ - 0.5), dl=0.5)
+    p.kosc("Kostur", "DlonP", (KX, 8.9, KZ), dl=1.0)
     p.kosc("Dzwon", "Kostur", HAK, dl=0.6)
-    p.kosc("Latarnia", "Kostur", (KX, 10.6, KZ + 0.9), dl=0.5)
-    _nogi(p)
+    _plaszcz(p)
     _piers(p)
     _glowa(p)
-    _barki(p)
-    _reka_lewa(p)
-    _reka_prawa(p)
+    _rece(p)
     _kostur(p)
+    _latarnia(p)
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
-    p.zaczep_w("GlowaAttachment", "Piers", (0, 7.6, 2.5))
+    p.zaczep_w("GlowaAttachment", "Piers", (0, 8.4, 3.4))
     p.zaczep_w("DzwonAttachment", "Dzwon", (HAK[0], HAK[1] - 2.2, HAK[2]))
+    p.zaczep_w("LatarniaAttachment", "Latarnia", (LX, LY - 2.0, LZ))
     return p
 
 
-def _nogi(p):
+def _szczyt(p, nazwa, pos, szer, gl, wys, krzywy=(0.0, 0.0), snieg_od=0.55, jezory=True):
+    """Skalny szczyt ze śnieżną czapą: pos = środek podstawy, krzywy = przesunięcie czubka (x, z)."""
+    x, y, z = pos
+    pylon(p, nazwa, (x, y + wys / 2, z), (szer, wys, gl), (szer * 0.14, gl * 0.15), "granit_jasny", przes=krzywy, f=0.12)
+    pylon(p, nazwa + " cien", (x - 0.2 * szer, y + wys * 0.32, z - 0.16 * gl), (szer * 0.68, wys * 0.64, gl * 0.76), (szer * 0.12, gl * 0.14), "granit_ciemny",
+          przes=(krzywy[0] * 0.6, krzywy[1] * 0.6), f=0.08)
+    t = snieg_od
+    sx, sz = szer * (1 - 0.86 * t), gl * (1 - 0.85 * t)
+    pylon(p, nazwa + " czapa", (x + krzywy[0] * t, y + wys * (t + (1 - t) / 2), z + krzywy[1] * t), (sx * 1.14, wys * (1 - t) * 1.03, sz * 1.14),
+          (szer * 0.19, gl * 0.2), "snieg", przes=(krzywy[0] * (1 - t), krzywy[1] * (1 - t)), f=0.12)
+    if jezory:
+        for dx, dz, dl in ((0.5, 0.62, 0.22), (-0.35, 0.7, 0.3), (0.0, -0.7, 0.18), (0.75, 0.1, 0.24), (-0.75, -0.1, 0.2)):
+            sopel(p, nazwa + " jezor", (x + krzywy[0] * t + dx * sx * 0.5, y + wys * t + 0.1, z + krzywy[1] * t + dz * sz * 0.5), szer * 0.17, wys * dl, "snieg", "matowy")
+
+
+def _plaszcz(p):
+    """Trzy piętra płaszcza jak warstwy skały: mech po bokach i z tyłu, granitowe płyty z przodu."""
     with p.model("Cialo"):
-        pylon(p, "Biodra", (0, 4.35, 0), (4.2, 1.35, 3.0), (3.0, 2.4), "granit")
-        # poła płaszcza z przodu, sznur z trzema dzwonkami
-        pylon(p, "Pola", (0, 3.3, 1.45), (2.0, 2.5, 0.5), (1.5, 0.42), "mech", rot=(-4, 0, 0), f=0.1)
-        for x, dl in ((-0.6, 0.6), (0.0, 0.85), (0.6, 0.55)):
-            sopel(p, "Pola strzep", (x, 2.15, 1.6), 0.6, dl, "mech_ciemny", "matowy")
-        blok(p, "Sznur", (0, 4.5, 1.52), (2.3, 0.3, 0.6), "sznur", f=0.08)
-        for x in (-0.75, 0.0, 0.75):
-            dzwon(p, "Dzwonek pasa", (x, 3.9 - 0.08 * abs(x), 1.98), 0.3)
-        for s, zn in STRONY:
-            pylon(p, "Plyta biodra", lu((2.05, 3.85, 0.0), zn), (0.55, 1.7, 2.3), (0.5, 1.8), "granit_ciemny", rot=(0, 0, zn * 9))
+        pylon(p, "Plaszcz dol", (0, 1.9, 0), (7.0, 3.2, 6.0), (5.6, 4.8), "mech_ciemny", f=0.25)
+        blok(p, "Gzyms dol", (0, 3.5, 0.06), (5.95, 0.42, 5.15), "granit_ciemny", f=0.12)
+        pylon(p, "Plyta dol", (0, 1.95, 2.86), (2.7, 2.9, 0.5), (2.3, 0.45), "granit", rot=(-10, 0, 0), f=0.1)
+        rysa(p, [(-0.5, 3.0, 2.95), (-0.1, 2.4, 3.08), (-0.6, 1.8, 3.2), (-0.2, 1.1, 3.34)])
+        for x, z, w, g in ((-3.3, 1.2, 1.5, 2.6), (3.3, 0.6, 1.5, 2.8), (-2.2, -2.9, 2.6, 1.3), (2.0, -2.9, 2.4, 1.3), (2.6, 2.7, 1.6, 1.1), (-2.7, 2.7, 1.4, 1.0)):
+            czapa(p, "Zaspa", (x, 0.45, z), (w, 0.7, g), 0.35, "snieg" if (x + z) % 2 < 1 else "snieg_cien")
+        for x, y, z, w, r in ((-3.05, 2.3, 0.6, 1.4, 12), (3.0, 1.6, -0.6, 1.6, -12), (-1.4, 2.0, -2.75, 1.7, 0), (1.6, 2.6, -2.6, 1.3, 0)):
+            p.miekki("Mech lata", (x, y, z), (0.4 if abs(x) > 2.5 else w, w * 0.75, w if abs(x) > 2.5 else 0.4), "mech", rot=(0, 0, r), kw=0.4, segm=2)
     for s, zn in STRONY:
-        with p.model("Noga" + s):
-            pylon(p, "Udo", lu((1.42, 3.2, 0), zn), (1.95, 1.8, 2.15), (1.7, 1.9), "granit_ciemny", rot=(0, 0, zn * 6))
-            pylon(p, "Golen", lu((1.72, 1.75, 0.05), zn), (2.3, 1.7, 2.4), (1.75, 1.85), "granit")
-            blok(p, "Kolano", lu((1.6, 2.62, 1.0), zn), (1.35, 0.85, 0.6), "granit_jasny", rot=(-10, 0, zn * 4))
-            p.miekki("Mech kolano", lu((1.6, 3.08, 0.95), zn), (1.2, 0.32, 0.7), "mech_jasny", kw=0.3, segm=2)
-            rysa(p, [lu(v, zn) for v in ((2.07, 2.1, 1.08), (2.32, 1.75, 1.13), (2.02, 1.45, 1.17), (2.22, 1.1, 1.22))])
         with p.model("Stopa" + s):
-            pylon(p, "Stopa", lu((1.85, 0.5, 0.3), zn), (2.75, 1.0, 3.3), (2.35, 2.7), "granit_ciemny", przes=(0, -0.15))
-            for i, dx in enumerate((-0.86, 0.0, 0.86)):
-                pylon(p, "Palec stopy", lu((1.85 + dx, 0.36, 1.95 - 0.14 * abs(i - 1)), zn), (0.78, 0.72, 0.9), (0.62, 0.55), "granit_jasny", przes=(0, -0.12), f=0.09)
-            czapa(p, "Snieg stopa", lu((1.85, 1.06, 0.1), zn), (1.9, 0.36, 2.0), 0.3, "snieg")
+            pylon(p, "Stopa", lu((1.7, 0.5, 3.2), zn), (2.2, 1.0, 1.9), (1.9, 1.4), "granit_ciemny", przes=(0, -0.15), f=0.14)
+            for i, dx in enumerate((-0.68, 0.0, 0.68)):
+                pylon(p, "Palec stopy", lu((1.7 + dx, 0.36, 4.2 - 0.12 * abs(i - 1)), zn), (0.62, 0.72, 0.8), (0.5, 0.5), "granit_jasny", przes=(0, -0.1), f=0.09)
+    with p.model("Brzuch"):
+        pylon(p, "Plaszcz srodek", (0, 5.0, 0.15), (5.6, 3.0, 4.8), (4.5, 3.9), "mech", f=0.22)
+        blok(p, "Gzyms gora", (0, 6.5, 0.3), (4.85, 0.42, 4.25), "granit_ciemny", f=0.12)
+        pylon(p, "Plyta srodek", (0, 5.0, 2.48), (2.3, 2.7, 0.46), (1.95, 0.4), "granit_jasny", rot=(-8, 0, 0), f=0.1)
+        rysa(p, [(0.35, 6.1, 2.52), (0.0, 5.5, 2.64), (0.4, 4.9, 2.74), (0.1, 4.2, 2.86)], "lod", 0.12, "swiecacy")
+        # sznur z trzema dzwonkami
+        blok(p, "Sznur", (0, 6.5, 2.46), (2.9, 0.32, 0.36), "sznur", f=0.08)
+        for x in (-0.85, 0.0, 0.85):
+            p.rura("Sznurek", [(x, 6.4, 2.66), (x, 6.0, 2.82)], [0.06, 0.06], "sznur", "matowy", segm=4, gest=1)
+            dzwon(p, "Dzwonek pasa", (x, 5.68, 2.86), 0.3)
+        for x, y, z, w, r in ((-2.5, 5.2, 0.4, 1.3, 10), (2.45, 4.6, -0.2, 1.2, -10), (0.6, 5.3, -2.28, 1.5, 0), (-1.3, 4.4, -2.34, 1.1, 0)):
+            p.miekki("Mech lata", (x, y, z), (0.36 if abs(x) > 2 else w, w * 0.75, w if abs(x) > 2 else 0.36), "mech_jasny", rot=(0, 0, r), kw=0.4, segm=2)
 
 
 def _piers(p):
     with p.model("Piers"):
-        blok(p, "Pas", (0, 5.25, 0), (3.0, 0.9, 2.2), "bazalt")
-        pylon(p, "Brzuch", (0, 6.55, 0.15), (3.3, 1.9, 2.7), (4.7, 3.0), "granit", f=0.16)
-        pylon(p, "Tulow", (0, 8.35, 0.2), (4.7, 1.8, 3.0), (5.6, 3.2), "granit", f=0.18)
-        blok(p, "Belka barkow", (0, 9.7, -0.2), (5.7, 1.0, 3.0), "granit", f=0.18)
+        pylon(p, "Tulow", (0, 8.0, 0.45), (4.5, 3.0, 3.9), (5.4, 3.7), "granit", f=0.2)
         for s, zn in STRONY:
-            pylon(p, "Plyta piersi", lu((1.35, 8.45, 1.72), zn), (2.4, 1.7, 0.6), (2.7, 0.7), "granit_jasny", rot=(6, zn * 9, zn * 5), przes=(zn * 0.12, 0))
-            pylon(p, "Plyta brzucha", lu((0.95, 6.6, 1.5), zn), (1.5, 1.5, 0.5), (1.9, 0.55), "granit_jasny", rot=(-2, zn * 8, zn * 4))
-            rysa(p, [(zn * 1.0, 9.3, -1.6), (zn * 1.6, 8.5, -1.58)])
-        # świecące pęknięcie przez pierś: tu Pasterz „słyszy” dzwon
-        rysa(p, [(-1.05, 9.15, 2.08), (-0.35, 8.6, 2.2), (0.25, 8.15, 2.2), (-0.1, 7.5, 2.02), (0.45, 6.9, 1.85), (0.2, 6.3, 1.72)], "lod", 0.13, "swiecacy")
-        rysa(p, [(0.25, 8.15, 2.2), (0.9, 7.95, 2.16), (1.35, 7.5, 2.02)], "lod", 0.1, "swiecacy")
-        # płaszcz z mchu na plecach: szeroki u barków, postrzępiony u dołu
-        pylon(p, "Plaszcz", (0, 6.5, -1.85), (5.2, 7.8, 1.0), (6.5, 1.5), "mech", rot=(3, 0, 0), f=0.2)
-        for x, dl, k in ((-2.1, 1.3, "mech_ciemny"), (-1.0, 1.9, "mech"), (0.1, 1.4, "mech_ciemny"), (1.2, 2.1, "mech"), (2.2, 1.2, "mech_ciemny")):
-            sopel(p, "Plaszcz strzep", (x, 2.75, -2.05), 1.05, dl, k, "matowy")
-        for x, y, w in ((-1.6, 7.9, 1.5), (1.3, 6.2, 1.8), (-0.6, 4.7, 1.4), (1.9, 8.9, 1.2)):
-            p.miekki("Mech lata", (x, y, -2.42), (w, w * 0.8, 0.35), "mech_jasny", kw=0.4, segm=2)
-        p.miekki("Kolnierz mchu", (0, 10.15, -0.75), (5.0, 0.7, 2.2), "mech", kw=0.35, segm=3)
-        czapa(p, "Snieg kark", (0, 10.5, -0.95), (3.6, 0.5, 1.6))
+            pylon(p, "Plyta piersi", lu((1.2, 8.1, 2.36), zn), (2.1, 2.3, 0.5), (2.5, 0.55), "granit_jasny", rot=(4, zn * 8, zn * 4), przes=(zn * 0.1, 0), f=0.1)
+            pylon(p, "Pola plaszcza", lu((2.45, 8.0, 0.5), zn), (0.7, 3.1, 3.6), (0.9, 3.4), "mech", rot=(0, 0, zn * -7), f=0.14)
+        pylon(p, "Plaszcz plecy", (0, 8.0, -1.6), (4.3, 3.1, 0.8), (5.3, 0.9), "mech", f=0.16)
+        rysa(p, [(-0.9, 9.2, 2.66), (-0.3, 8.6, 2.74), (0.3, 8.9, 2.74)], "lod", 0.11, "swiecacy")
+        # jarzmo barków z kołnierzem z mchu
+        blok(p, "Jarzmo", (0, 9.75, 0.4), (7.6, 1.1, 4.0), "granit", f=0.2)
+        for zn in (1, -1):
+            pylon(p, "Naramiennik", (zn * 3.35, 9.0, 0.5), (1.5, 1.4, 3.6), (1.9, 4.0), "granit_ciemny", rot=(0, 0, zn * -8), f=0.14)
+        p.miekki("Kolnierz mchu", (0, 10.3, -0.1), (6.2, 0.75, 3.5), "mech", kw=0.35, segm=3)
+        czapa(p, "Snieg kark", (0, 10.72, -0.9), (3.4, 0.5, 1.7))
+        # lewy bark: mały szczyt; prawy: kopczyk z płaskich kamieni
+        _szczyt(p, "Szczyt barku", (3.35, 10.25, 0.0), 2.4, 2.5, 2.3, (0.4, 0.0), 0.5)
+        for i, (w, h, r) in enumerate(((2.3, 0.62, 8), (1.8, 0.52, 26), (1.3, 0.46, -14))):
+            p.miekki("Kopczyk", (-3.4 + 0.12 * (i % 2), 10.6 + 0.56 * i, 0.1), (w, h, w * 0.95), "granit_jasny" if i != 1 else "granit_ciemny", rot=(0, r, 0), kw=0.3, segm=2)
+        czapa(p, "Snieg kopczyk", (-3.35, 12.05, 0.1), (1.0, 0.36, 0.95), 0.3)
 
 
 def _glowa(p):
     with p.model("Glowa"):
-        # kaptur: ciemny mech, wnęka na twarz
-        pylon(p, "Kaptur", (0, 11.05, 1.0), (3.0, 2.4, 2.7), (1.5, 1.6), "mech_ciemny", przes=(0, 0.3), f=0.22)
-        blok(p, "Kaptur wneka", (0, 10.72, 2.2), (2.0, 1.55, 0.36), "szczelina", f=0.0)
-        pylon(p, "Twarz", (0, 10.55, 2.0), (1.7, 1.35, 0.9), (1.5, 0.8), "granit_ciemny", f=0.12)
-        pylon(p, "Nos", (0, 10.38, 2.52), (0.46, 0.8, 0.44), (0.28, 0.24), "granit_jasny", przes=(0, -0.06), f=0.07)
-        blok(p, "Usta", (0, 9.98, 2.42), (1.1, 0.14, 0.16), "szczelina", f=0.0)
-        slepia(p, 0.46, 10.74, 2.46, 0.7, kolor="lod", rdzen="lod_jasny")
-        brwi(p, 0.54, 11.12, 2.36, (1.3, 0.48, 0.9), kolor="granit_jasny")
+        # kaptur z mchu: twarz w ciemnej wnęce, widać brew, oczy, nos i brodę
+        pylon(p, "Kaptur", (0, 11.0, 1.55), (4.1, 3.0, 3.7), (3.3, 3.1), "mech_ciemny", f=0.24)
+        blok(p, "Kaptur wneka", (0, 10.72, 3.32), (2.95, 2.15, 0.3), "szczelina", f=0.0)
+        pylon(p, "Twarz", (0, 10.5, 3.12), (2.5, 1.85, 0.7), (2.2, 0.6), "granit_ciemny", f=0.12)
+        pylon(p, "Nos", (0, 10.32, 3.62), (0.72, 1.25, 0.72), (0.44, 0.38), "granit_jasny", przes=(0, -0.08), f=0.08)
+        slepia(p, 0.72, 10.92, 3.52, 1.05, kolor="lod", rdzen="lod_jasny")
+        brwi(p, 0.8, 11.4, 3.36, (1.75, 0.62, 1.1), kolor="granit_jasny")
         for s, zn in STRONY:
-            blok(p, "Policzek", lu((0.8, 10.3, 2.22), zn), (0.48, 0.5, 0.46), "granit_jasny", rot=(0, zn * 20, zn * 12), f=0.09)
-            pylon(p, "Kaptur bok", lu((1.3, 10.5, 1.75), zn), (0.55, 2.1, 1.2), (0.4, 0.8), "mech", rot=(0, zn * -8, zn * 10), f=0.1)
-        # broda z sopli
-        for x, dl, gr in ((-0.62, 1.2, 0.36), (-0.32, 1.9, 0.42), (0.0, 2.5, 0.5), (0.32, 1.8, 0.42), (0.62, 1.1, 0.36)):
-            sopel(p, "Broda sopel", (x, 9.95, 2.5 - 0.1 * abs(x)), gr, dl)
-        for zn in (1, -1):
-            sopel(p, "Was sopel", (zn * 0.72, 10.12, 2.55), 0.26, 0.75, rot=(0, 0, zn * -28))
-        czapa(p, "Snieg kaptur", (0, 12.2, 1.2), (1.9, 0.5, 1.9))
-        czapa(p, "Snieg kaptur rant", (0, 11.62, 2.2), (1.6, 0.34, 0.6), 0.3, "snieg_cien")
+            blok(p, "Policzek", lu((1.12, 10.2, 3.3), zn), (0.66, 0.66, 0.5), "granit_jasny", rot=(0, zn * 18, zn * 10), f=0.1)
+            sopel(p, "Was", lu((0.66, 9.98, 3.62), zn), 0.46, 1.7, rot=(0, 0, zn * -36))
+            pylon(p, "Kaptur pola", lu((1.85, 9.6, 2.3), zn), (0.7, 1.7, 2.0), (0.6, 1.6), "mech", rot=(0, 0, zn * -6), f=0.12)
+        # broda: dwa rzędy sopli, najdłuższy pośrodku sięga pasa
+        for x, dl, gr in ((-1.2, 1.6, 0.56), (-0.8, 2.6, 0.64), (-0.4, 3.5, 0.72), (0.0, 4.3, 0.8), (0.4, 3.4, 0.72), (0.8, 2.5, 0.64), (1.2, 1.5, 0.56)):
+            sopel(p, "Broda sopel", (x, 9.82, 3.46 - 0.12 * abs(x)), gr, dl)
+        for x, dl in ((-0.6, 1.8), (0.0, 2.5), (0.6, 1.9)):
+            sopel(p, "Broda tyl", (x, 9.8, 3.05), 0.7, dl, "snieg_cien")
+        # okap kaptura ocienia oczy, wiszą z niego sople
+        pylon(p, "Okap", (0, 12.05, 2.95), (3.7, 0.62, 1.5), (3.1, 1.0), "mech", rot=(10, 0, 0), f=0.14)
+        for x, dl in ((-1.5, 0.6), (-1.05, 0.9), (1.1, 0.75), (1.55, 0.55)):
+            sopel(p, "Sopel okapu", (x, 11.78, 3.62), 0.26, dl)
+        # szczyt wyrasta wprost z kaptura: krzywy czubek, czapa śniegu
+        p.miekki("Mech szczytu", (0, 12.55, 1.2), (4.5, 0.7, 4.2), "mech", kw=0.35, segm=3)
+        _szczyt(p, "Szczyt glowy", (0, 12.4, 1.2), 4.1, 3.8, 4.9, (1.25, -0.4), 0.5)
 
 
-def _szczyt(p, zn, wys, krzywy):
-    """Bark jako góra: ciosana podstawa, szczyt ze śnieżną czapą. krzywy = przesunięcie czubka w bok."""
-    pylon(p, "Bark", (0, 0, 0), (3.5, 1.5, 3.7), (3.0, 3.2), "granit", f=0.18)
-    blok(p, "Bark listwa", (0, -0.68, 0), (3.7, 0.34, 3.9), "granit_jasny", f=0.1)
-    pylon(p, "Szczyt", (0, 0.75 + wys / 2, 0), (2.8, wys, 3.0), (0.5, 0.55), "granit_jasny", przes=(krzywy, -0.1), f=0.1)
-    pylon(p, "Szczyt cien", (-zn * 0.55, 0.75 + wys * 0.33, -0.5), (1.9, wys * 0.66, 2.3), (0.4, 0.5), "granit_ciemny", przes=(krzywy * 0.6, 0), f=0.08)
-    t = 0.58                                                  # czapa śniegu od tej części wysokości w górę
-    sx, sz = 2.8 + (0.5 - 2.8) * t, 3.0 + (0.55 - 3.0) * t
-    pylon(p, "Czapa", (krzywy * t, 0.75 + wys * (t + (1 - t) / 2), -0.1 * t), (sx * 1.14, wys * (1 - t) * 1.03, sz * 1.14), (0.62, 0.66), "snieg",
-          przes=(krzywy * (1 - t), -0.1 * (1 - t)), f=0.12)
-    for dx, dz, dl in ((0.5, 0.62, 0.7), (-0.35, 0.7, 1.0), (0.0, -0.7, 0.6), (zn * 0.75, 0.1, 0.8)):
-        sopel(p, "Jezor sniegu", (krzywy * t + dx * sx * 0.5, 0.75 + wys * t + 0.1, dz * sz * 0.5), 0.6, dl, "snieg", "matowy")
-    p.miekki("Mech bark", (-zn * 0.9, 0.86, 0.9), (1.3, 0.36, 1.6), "mech_jasny", kw=0.3, segm=2)
-    rysa(p, [(zn * 0.5, 0.5, 1.72), (zn * 0.15, 0.15, 1.8), (zn * 0.6, -0.2, 1.84), (zn * 0.3, -0.55, 1.88)])
-
-
-def _barki(p):
-    for s, zn in STRONY:
-        with p.model("Ramie" + s):
-            with p.uklad(pos=lu((4.2, 9.45, 0.0), zn), obrot=(0, 0, -zn * 8)):
-                _szczyt(p, zn, 3.9 if zn > 0 else 2.7, 0.95 if zn > 0 else -0.3)
-            pylon(p, "Ramie", lu((4.45, 7.6, 0.05), zn), (1.6, 1.9, 1.7), (1.8, 1.9), "bazalt", rot=(0, 0, zn * 5))
-
-
-def _reka_lewa(p):
-    zn = 1
+def _rece(p):
+    # lewa: niesie latarnię przed sobą
+    with p.model("RamieL"):
+        belka(p, "Rekaw", (3.35, 9.6, 0.6), (4.5, 7.5, 1.55), 1.6, 2.0, "mech", f=0.14)
     with p.model("PrzedramieL"):
-        blok(p, "Lokiec", lu((4.6, 6.75, 0.0), zn), (1.85, 0.8, 1.95), "granit_ciemny", rot=(0, 0, zn * 4))
-        pylon(p, "Przedramie", lu((4.72, 5.35, 0.3), zn), (2.75, 2.5, 2.85), (1.9, 2.0), "granit", rot=(-6, 0, zn * 3), f=0.18)
-        blok(p, "Przedramie obrecz", lu((4.75, 4.3, 0.42), zn), (2.95, 0.36, 3.05), "braz", rot=(-6, 0, zn * 3), f=0.09, mat="zwykly")
-        pylon(p, "Przedramie plyta", lu((4.72, 5.5, 1.55), zn), (1.5, 1.6, 0.4), (1.05, 0.36), "granit_jasny", rot=(-16, 0, zn * 3), f=0.1)
-        rysa(p, [lu(v, zn) for v in ((4.6, 6.1, 1.62), (4.95, 5.7, 1.73), (4.5, 5.35, 1.83), (4.8, 4.9, 1.95))], "lod", 0.1, "swiecacy")
-        p.miekki("Mech lokiec", lu((4.6, 7.2, -0.2), zn), (1.5, 0.34, 1.5), "mech_jasny", kw=0.3, segm=2)
+        belka(p, "Przedramie", (4.5, 7.4, 1.6), (LX + 0.05, LY + 0.12, LZ - 0.45), 1.35, 1.5, "granit", f=0.14)
+        belka(p, "Obrecz", (4.35, 6.95, 2.75), (4.29, 6.8, 3.05), 1.72, 1.72, "braz", f=0.06, mat="zwykly")
     with p.model("DlonL"):
-        pylon(p, "Piesc", lu((4.78, 2.95, 0.6), zn), (2.35, 2.0, 2.4), (2.6, 2.6), "granit_ciemny", rot=(-4, 0, zn * 3), f=0.2)
-        for i, dx in enumerate((-0.87, -0.29, 0.29, 0.87)):
-            pylon(p, "Knykiec", lu((4.8 + dx, 3.05 - 0.05 * abs(i - 1.5), 1.9), zn), (0.54, 1.15, 0.62), (0.52, 0.5), "granit_jasny", rot=(-6, 0, zn * 3), f=0.08)
-            blok(p, "Palec", lu((4.78 + dx, 2.18, 1.55), zn), (0.52, 0.6, 1.0), "granit", rot=(6, 0, zn * 3), f=0.08)
-        blok(p, "Kciuk", lu((3.5, 2.9, 1.2), zn), (0.6, 1.15, 0.85), "granit_jasny", rot=(-12, 0, zn * -10), f=0.1)
-
-
-def _reka_prawa(p):
+        blok(p, "Dlon", (LX, LY, LZ), (1.8, 1.5, 1.5), "granit_ciemny", rot=(12, 0, 0), f=0.16)
+        for i in range(3):
+            blok(p, "Palec", (LX - 0.56 + 0.56 * i, LY - 0.82, LZ + 0.25), (0.48, 0.55, 1.15), "granit_jasny", rot=(12, 0, 0), f=0.08)
+    # prawa: trzyma kostur
+    with p.model("RamieP"):
+        belka(p, "Rekaw", (-3.35, 9.6, 0.6), (-4.75, 8.05, 1.5), 1.6, 2.0, "mech", f=0.14)
     with p.model("PrzedramieP"):
-        blok(p, "Lokiec", (KX, 6.7, 0.0), (1.9, 1.1, 2.0), "granit_ciemny")
-        belka(p, "Przedramie", (KX, 6.72, 0.5), (KX, 6.95, 2.75), 1.9, 2.4, "granit", f=0.16)
-        belka(p, "Przedramie obrecz", (KX, 6.92, 2.2), (KX, 6.96, 2.6), 2.62, 2.62, "braz", f=0.08, mat="zwykly")
-        rysa(p, [(KX - 0.3, 7.95, 0.9), (KX + 0.1, 8.0, 1.4), (KX - 0.2, 8.05, 1.9)], "lod", 0.1, "swiecacy")
+        belka(p, "Przedramie", (-4.75, 8.0, 1.5), (KX, 8.82, KZ - 0.55), 1.35, 1.5, "granit", f=0.14)
+        belka(p, "Obrecz", (KX - 0.02, 8.6, 2.55), (KX - 0.01, 8.7, 2.85), 1.72, 1.72, "braz", f=0.06, mat="zwykly")
     with p.model("DlonP"):
-        blok(p, "Piesc", (KX, 7.0, KZ - 0.1), (2.4, 2.1, 1.9), "granit_ciemny", f=0.2)
-        for i in range(4):
-            blok(p, "Palec", (KX, 7.78 - 0.5 * i, KZ + 0.95), (2.3, 0.42, 0.5), "granit_jasny", f=0.08)
-        blok(p, "Kciuk", (KX + 1.0, 8.15, KZ + 0.35), (0.7, 0.6, 1.2), "granit_jasny", rot=(0, 0, 12), f=0.1)
+        blok(p, "Dlon", (KX, 8.9, KZ - 0.05), (1.9, 1.7, 1.4), "granit_ciemny", f=0.16)
+        for i in range(3):
+            blok(p, "Palec", (KX, 9.42 - 0.5 * i, KZ + 0.68), (1.8, 0.42, 0.5), "granit_jasny", f=0.08)
+        blok(p, "Kciuk", (KX + 0.72, 9.55, KZ + 0.1), (0.5, 0.5, 0.95), "granit_jasny", rot=(0, 0, 12), f=0.08)
 
 
 def _kostur(p):
     with p.model("Kostur"):
-        # krzywy pień: od ziemi przez pięść do haka nad głową
-        pkt = [(KX + 0.15, 0.5, KZ + 0.1), (KX - 0.1, 2.6, KZ), (KX + 0.12, 5.2, KZ - 0.05), (KX, 7.0, KZ), (KX - 0.14, 9.4, KZ + 0.05), (KX + 0.1, 11.8, KZ),
-               (KX + 0.05, 13.6, KZ), (KX + 0.45, 14.9, KZ), (KX + 1.15, 15.6, KZ), (KX + 1.9, 15.55, KZ), (HAK[0] + 0.05, 15.0, KZ), HAK]
-        p.rura("Kostur", pkt, [0.5, 0.46, 0.44, 0.42, 0.4, 0.38, 0.36, 0.34, 0.31, 0.28, 0.25, 0.2], "drewno", "matowy", segm=7, gest=2)
-        for y, a in ((3.4, 30), (9.9, -40), (12.6, 55)):                           # sęki
+        pkt = [(KX + 0.15, 0.5, KZ + 0.1), (KX - 0.1, 3.0, KZ), (KX + 0.12, 6.0, KZ - 0.05), (KX, 8.9, KZ), (KX - 0.12, 11.4, KZ + 0.05), (KX + 0.08, 13.6, KZ),
+               (KX - 0.2, 15.0, KZ), (KX - 0.85, 15.95, KZ), (KX - 1.6, 16.1, KZ), (HAK[0] - 0.05, 15.5, KZ), HAK]
+        p.rura("Kostur", pkt, [0.5, 0.47, 0.44, 0.42, 0.4, 0.38, 0.35, 0.32, 0.29, 0.25, 0.2], "drewno", "matowy", segm=7, gest=2)
+        for y, a in ((4.2, 30), (11.9, -40), (13.9, 55)):                           # sęki
             p.miekki("Sek", (KX + 0.36, y, KZ + 0.2), (0.5, 0.42, 0.5), "drewno_jasne", rot=(0, a, 20), kw=0.5, segm=2)
         blok(p, "Korzen", (KX + 0.5, 0.25, KZ + 0.35), (0.9, 0.5, 0.6), "drewno_jasne", rot=(0, 30, 14), f=0.1)
         blok(p, "Korzen", (KX - 0.45, 0.22, KZ - 0.2), (0.8, 0.44, 0.55), "drewno_jasne", rot=(0, -40, -12), f=0.1)
-        czapa(p, "Snieg hak", (KX + 1.3, 15.95, KZ), (1.7, 0.36, 0.7), 0.3)
-        # wspornik latarni
-        belka(p, "Wspornik", (KX, 11.2, KZ + 0.2), (KX, 11.35, KZ + 1.05), 0.26, 0.2, "braz_ciemny", f=0.04, mat="zwykly")
+        czapa(p, "Snieg hak", (KX - 1.25, 16.42, KZ), (1.7, 0.36, 0.7), 0.3)
     with p.model("Dzwon"):
         p.rura("Dzwon sznur", [HAK, (HAK[0], HAK[1] - 0.5, HAK[2])], [0.12, 0.12], "sznur", "matowy", segm=5, gest=1)
-        srodek = (HAK[0], HAK[1] - 2.2, HAK[2])
-        dzwon(p, "Dzwon", srodek, 1.5)
-        blok(p, "Dzwon ucho", (HAK[0], HAK[1] - 0.52, HAK[2]), (0.5, 0.34, 0.5), "braz_ciemny", f=0.08, mat="zwykly")
+        s = (HAK[0], HAK[1] - 2.1, HAK[2])
+        dzwon(p, "Dzwon", s, 1.36)
+        blok(p, "Dzwon ucho", (HAK[0], HAK[1] - 0.6, HAK[2]), (0.5, 0.34, 0.5), "braz_ciemny", f=0.08, mat="zwykly")
         # pęknięcie świeci lodowym błękitem (sygnał przed ogłuszeniem)
-        rysa(p, [(HAK[0] + 0.5, srodek[1] + 0.95, HAK[2] + 1.2), (HAK[0] + 0.25, srodek[1] + 0.3, HAK[2] + 1.42), (HAK[0] + 0.6, srodek[1] - 0.5, HAK[2] + 1.62),
-                 (HAK[0] + 0.3, srodek[1] - 1.3, HAK[2] + 2.0)], "lod", 0.13, "swiecacy")
+        rysa(p, [(s[0] + 0.45, s[1] + 0.9, s[2] + 1.05), (s[0] + 0.2, s[1] + 0.3, s[2] + 1.26), (s[0] + 0.55, s[1] - 0.45, s[2] + 1.45), (s[0] + 0.25, s[1] - 1.2, s[2] + 1.8)],
+             "lod", 0.13, "swiecacy")
+
+
+def _latarnia(p):
     with p.model("Latarnia"):
-        lx, ly, lz = KX, 10.6, KZ + 1.05
-        p.rura("Latarnia lancuch", [(lx, ly + 0.7, lz), (lx, ly + 0.15, lz)], [0.07, 0.07], "braz_ciemny", "zwykly", segm=4, gest=1)
-        pylon(p, "Latarnia dach", (lx, ly, lz), (0.95, 0.42, 0.95), (0.2, 0.2), "braz_ciemny", f=0.04, mat="zwykly")
-        blok(p, "Latarnia plomien", (lx, ly - 0.72, lz), (0.6, 0.95, 0.6), "lod", f=0.1, mat="swiecacy")
-        blok(p, "Latarnia rdzen", (lx, ly - 0.75, lz), (0.3, 0.6, 0.3), "lod_jasny", f=0.05, mat="swiecacy")
-        for dx, dz in ((0.36, 0.36), (-0.36, 0.36), (0.36, -0.36), (-0.36, -0.36)):
-            blok(p, "Latarnia slupek", (lx + dx, ly - 0.72, lz + dz), (0.12, 1.0, 0.12), "braz_ciemny", f=0.0, mat="zwykly")
-        blok(p, "Latarnia dno", (lx, ly - 1.28, lz), (0.9, 0.16, 0.9), "braz_ciemny", f=0.04, mat="zwykly")
+        x, y, z = LX, LY - 0.95, LZ + 0.15
+        p.toczony("Latarnia kolko", (x, y + 0.55, z), [(0.2, -0.08), (0.36, -0.08), (0.36, 0.08), (0.2, 0.08)], "braz_ciemny", "zwykly", rot=(90, 0, 0), segm=10)
+        pylon(p, "Latarnia dach", (x, y, z), (1.6, 0.7, 1.6), (0.3, 0.3), "braz", f=0.05, mat="zwykly")
+        blok(p, "Latarnia okap", (x, y - 0.36, z), (1.75, 0.16, 1.75), "braz_ciemny", f=0.04, mat="zwykly")
+        blok(p, "Latarnia plomien", (x, y - 1.3, z), (1.05, 1.7, 1.05), "lod", f=0.12, mat="swiecacy")
+        blok(p, "Latarnia rdzen", (x, y - 1.35, z), (0.5, 1.1, 0.5), "lod_jasny", f=0.06, mat="swiecacy")
+        for dx, dz in ((0.62, 0.62), (-0.62, 0.62), (0.62, -0.62), (-0.62, -0.62)):
+            blok(p, "Latarnia slupek", (x + dx, y - 1.3, z + dz), (0.16, 1.8, 0.16), "braz_ciemny", f=0.0, mat="zwykly")
+        blok(p, "Latarnia dno", (x, y - 2.26, z), (1.6, 0.22, 1.6), "braz_ciemny", f=0.05, mat="zwykly")

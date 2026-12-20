@@ -12,6 +12,8 @@ Status: **szkic do oceny**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozy
     python -B swiat/gory_potwory/render.py robocze            # trzy ujęcia do folderu tymczasowego
     python -B swiat/gory_potwory/render.py straznik           # plansza podglad/straznik.jpg
 
+**Wersja 2 (20.12.2026):** Paweł odrzucił bryłę wersji 1 („wygląda jak przerobiony strażnik pustyni”), styl i atrybuty zostały. Nowa sylwetka to góra: szeroki dół, płaszcz w trzech piętrach, kaptur ze szczytem, chude ręce z latarnią i kosturem. Potwory Gór nie kopiują brył z Pustyni.
+
 ## Zasady rodziny Gór (wzór: `kamienny_pasterz.py`)
 - **Bryła:** ciosane płyty granitu z fazą, jak w rodzinie Pustyni.
 - **Kolor:** liliowy granit w trzech tonach, mech w trzech tonach, śnieg tylko jako czapy na wierzchu brył, stary brąz oszczędnie.

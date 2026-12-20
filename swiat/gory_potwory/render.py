@@ -61,8 +61,8 @@ def straznik():
     pr.blender({"modele": {n: model(n) for n in ("kot_mag", K, P)}, "ujecia": uj})
     S = Image.new("RGB", (1600, 1640), plansze.TLO)
     d = ImageDraw.Draw(S)
-    d.text((24, 10), "Góry — Stone Shepherd (Kamienny Pasterz), szkic stylu", font=plansze.f(40), fill=plansze.TUSZ)
-    d.text((24, 70), "Granit, mech, śnieg na barkach-szczytach, dzwon z brązu, lodowe oczy", font=plansze.f(24, False), fill=plansze.SZARY)
+    d.text((24, 10), "Góry — Stone Shepherd (Kamienny Pasterz), szkic 2: własna bryła", font=plansze.f(40), fill=plansze.TUSZ)
+    d.text((24, 70), "Sylwetka góry: płaszcz w trzech piętrach, kaptur ze szczytem, latarnia i kostur z dzwonem", font=plansze.f(24, False), fill=plansze.SZARY)
     for i in range(3):
         S.paste(Image.open(os.path.join(TMP, "g_pasterz_%d.png" % i)).convert("RGB"), (20 + 527 * i, 112))
     d.text((24, 748), "Skala: gracz, Strażnik Pustyni, Strażnik Gór", font=plansze.f(26), fill=plansze.SZARY)
