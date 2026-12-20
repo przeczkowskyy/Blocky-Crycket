@@ -2774,7 +2774,8 @@ Szczegóły: [[Zapowiedź gry — In this town (scenariusz, propozycja)]] (poró
 Gra: bc
 
 Szczegóły: [[Góry — plan krainy (propozycja)]]. Rzeczy do wskazania osobno: nazwa (Whipcream Peaks / Bellhorn Peaks / Snowcap Meadows), Windcairn zamiast duszka wiatru, Little Yeti jako legendarny pet, dzwon Strażnika jako nowa reguła w silniku albo stała kolejność umiejętności, poziomy potworów 65–85 i przedmiotów Lv 41–50.
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-20): „dawaj zacznij budować koncept” — wariant (a).
+Rozstrzyga: D-311
 
 ## 260. Paweł: opcje, auto-sprzedaż i kody — trzy szczegóły
 - Okno opcji, changelog i kody są opisane; przed budową trzeba trzech wyborów.
@@ -2784,4 +2785,5 @@ Szczegóły: [[Góry — plan krainy (propozycja)]]. Rzeczy do wskazania osobno:
 Gra: bc
 
 Szczegóły: [[Okno opcji, changelog i kody (propozycja)]]. Auto-sprzedaż ma bezpieczniki niezależnie od wyboru: domyślnie wyłączona, nie rusza rzeczy założonych, Unique ani pierwszego egzemplarza spoza Indexu.
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-20): „auto sprzedaż dla wszystkiego”, „kody będą potem, na razie zależy mi na samym oknie w sklepie”, changelog: „okej, będzie git w taki sposób”.
+Rozstrzyga: D-312

@@ -2141,3 +2141,19 @@ Gra: wspolne
 - Co się zmienia: według D-216 (Karol 1.12) konta miały zachowywać się jak przy wypuszczonej grze, bez „coming soon”. Od 20.12 rolki mogą zapowiadać grę przed premierą. Reszta D-216 i D-273 zostaje: rolki generowane i filmowe, poprzeczka jakości, etykieta AI, ten sam lektor; wezwanie „Play now” i link dopiero od dnia premiery.
 - Czego Karol nie powiedział: czy zapowiedź pokazuje datę i dokąd kieruje widza (pytanie 257 w [[Pytania otwarte]]) oraz pod jaką nazwą idzie gra (pytanie 97, D-148).
 - Uwaga agenta (D-114): zgoda pod dwoma warunkami — krótki odstęp od premiery (do ok. dwóch tygodni) i jedno miejsce, do którego widz ma pójść; zapowiedź bez nazwy i bez celu zużywa pierwsze wrażenie nowego konta. Badanie trendów i pomysł na pierwszą zapowiedź: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]].
+
+### D-311 Góry: budujemy piątą krainę według konceptu, wygląd przyjmowany etapami
+✅ zatwierdzona · gra / świat / potwory · 2026-12-20 · źródło: Paweł na czacie z agentem 20.12, odpowiedź na pytanie 259 („dawaj zacznij budować koncept”) · zdecydował: Paweł 2026-12-20
+Gra: bc
+- Podstawą budowy jest [[Góry — plan krainy (propozycja)]]: sześć stref, pięć potworów, klucz, jajko z pięcioma petami, 15 setów.
+- **Co nie jest tym przyjęte:** nazwy, liczby i wygląd zostają robocze. Wygląd Paweł przyjmuje etapami, po szkicach (najpierw Strażnik jako wzór stylu, jak w D-295).
+- Uwaga agenta (D-114): zgoda z poprawkami zapisanymi w notatce — mało bieli przed Lodowcem, kopczyk kamieni zamiast duszka wiatru.
+
+### D-312 Okno opcji: auto-sprzedaż także biżuterii, sekcja kodów bez kodów, changelog pisze agent
+✅ zatwierdzona · ui / gra · 2026-12-20 · źródło: Paweł na czacie z agentem 20.12, odpowiedź na pytanie 260 („auto sprzedaż dla wszystkiego”, „kody będą potem, na razie zależy mi na samym oknie w sklepie”, „okej, będzie git w taki sposób”) · zdecydował: Paweł 2026-12-20
+Gra: bc
+- **Auto-sprzedaż:** obejmuje przedmioty i biżuterię. Bezpieczniki zostają: domyślnie wyłączona, nie rusza rzeczy założonych, Unique ani pierwszego egzemplarza spoza Indexu.
+- **Kody:** teraz sama sekcja CODES w oknie sklepu z działającym mechanizmem; lista kodów pusta, kody dojdą później.
+- **Changelog:** pisze agent przy każdej publikacji, ludzie poprawiają.
+- **Robocze (agent):** składniki kuźni nie wchodzą do auto-sprzedaży, bo są potrzebne do kucia; do zmiany na jedno słowo Pawła.
+- Opis: [[Okno opcji, changelog i kody (propozycja)]].

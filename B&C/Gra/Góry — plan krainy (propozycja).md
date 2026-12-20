@@ -351,7 +351,7 @@ Generator `swiat/gory_pas/` na wzór `swiat/pustynia_pas/`.
 - **Questy (robocze):** PEAKS EXPLORER, PEAKS HUNTER, PEAKS GUARDIAN.
 
 ## 10. Do decyzji (przed budową)
-Pytania są w [[Pytania otwarte]] (259).
+Paweł 20.12.2026: budujemy według tego konceptu (D-311); nazwy, liczby i wygląd zostają robocze.
 - **Nazwa krainy:** Whipcream Peaks, Bellhorn Peaks czy Snowcap Meadows.
 - **Potwory:** piątka zostaje czy coś wymienić (np. Windcairn zamiast duszka wiatru).
 - **Pety:** piątka zostaje; w szczególności Little Yeti jako legendarny.
@@ -360,7 +360,7 @@ Pytania są w [[Pytania otwarte]] (259).
 - **Poziomy 65–85 i Lv 41–50:** do potwierdzenia przy liczeniu D-280.
 
 ## 11. Kolejność prac i koszt (szacunek)
-1. **Szkice wyglądu:** jeden arkusz potworów, jeden arkusz jajka z petami i kluczem (Higgsfield, po jednym wariancie). Akceptacja przed modelami.
+1. **Szkice wyglądu z modeli w Blenderze**, bez generatora grafik (jak przy Pustyni): najpierw Strażnik jako wzór stylu, potem reszta. Akceptacja przed klipami.
 2. **Plan pasa i podglądy offline** (generator, kontrola, rzut z góry): ok. 1 dzień.
 3. **Strażnik jako wzór stylu** (jak przy Pustyni), potem cztery potwory z klipami: ok. 3–4 dni.
 4. **Dane walki i kalkulator D-069:** ok. 1 dzień.
@@ -375,3 +375,6 @@ Razem ok. 2–3 tygodnie pracy agentów. Pas i przycinarka to działka Karola (D
 - [[Pety Pustyni — wersja Candy Sky (propozycja)]] · [[Pety]] · [[Walka — umiejętności, efekty i przeciwnicy (zestawienie)]]
 - [[Okno opcji, changelog i kody (propozycja)]]
 - [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-193, D-214, D-271, D-278, D-281, D-285, D-295)
+
+## Szkice (stan)
+- **20.12.2026 — Kamienny Pasterz, szkic wzoru stylu:** `swiat/gory_potwory/podglad/straznik.jpg` (trzy ujęcia i skala z kotem oraz Strażnikiem Pustyni). Wysokość 16 studów z kosturem, 17 kości, ok. 6,9 tys. trójkątów. Czeka na ocenę Pawła; po niej cztery pozostałe potwory w tym samym języku (`swiat/gory_potwory/README.md`).

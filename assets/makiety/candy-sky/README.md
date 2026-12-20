@@ -51,6 +51,7 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `44a_walka_start.jpg`, `44b_walka_schowane.jpg`, `44c_walka_panele.gif` | Ekran walki na arenie leśnej Karola przemalowanej na Candy Sky: panele statystyk na starcie walki, potem schowane za krawędzie ekranu; wysuwa je zakładka ze strzałką z szuflady questów (zaokrąglony bok przy karcie) | pytanie 214 | do rozmowy z Karolem |
 | `45_troll_candy_model.jpg` | Nowy model Leśnego Trolla w stylu Candy Sky (szkielet i klipy trolla Karola, bryły nowe; bez generowania AI) obok obecnego — generator `swiat/troll_candy_podglad/troll_candy.py` | pytanie 214 | propozycja |
 | `46_zakladka_umiejetnosci.jpg` | Okno drzewka, trzecia zakładka SKILLS: trzy sloty walki (zajęty, pusty, zamknięty z ceną), siatka umiejętności klasy (niekupione IN TREE), karta umiejętności z liczbami D-276, EQUIP / UPGRADE — z istniejących części, bez generacji | pytanie 227 | propozycja |
+| `47_okno_opcji.jpg` | Okno OPTIONS: zakładki SETTINGS (dźwięk, auto-sprzedaż) i CHANGELOG, sekcja CODES do okna sklepu, przycisk z zębatką do HUD | D-312 | makieta 20.12.2026 · czeka na akceptację Pawła |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).

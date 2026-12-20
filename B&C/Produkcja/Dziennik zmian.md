@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 22:40 · Claude Code u Pawła (D-311 i D-312; szkic Kamiennego Pasterza; makieta okna opcji)
+- **Paweł (czat):** „dawaj zacznij budować koncept”, „auto sprzedaż dla wszystkiego”, „kody będą potem, na razie zależy mi na samym oknie w sklepie”, changelog „okej, będzie git w taki sposób”. Zapisane jako D-311 i D-312; pytania 259 i 260 zamknięte.
+- **Kamienny Pasterz (szkic, nic w Studio):** nowy pakiet `swiat/gory_potwory` — model Strażnika Gór w Blenderze jako wzór stylu rodziny (granit, mech, śnieg na barkach-szczytach, dzwon z brązu, lodowe oczy), plansza `podglad/straznik.jpg` ze skalą do kota i Strażnika Pustyni. Bez generatora grafik.
+- **Makieta okna opcji:** jeden arkusz Higgsfield (Nano Banana 2.1, jeden wariant; wzór: makiety HUD i sklepu) — `assets/makiety/candy-sky/47_okno_opcji.jpg`. Okno ma dwie zakładki: SETTINGS (dźwięk i auto-sprzedaż) i CHANGELOG; osobno sekcja CODES i przycisk z zębatką. Nic nie jest wgrane do Roblox.
+- Czeka na Pawła: ocena szkicu Pasterza, akceptacja makiety i zgoda na wgranie jej części.
+- Pliki: `swiat/gory_potwory/` (`granit.py`, `kamienny_pasterz.py`, `render.py`, README), `assets/makiety/candy-sky/47_okno_opcji.jpg`. Notatki: [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], [[Góry — plan krainy (propozycja)]], [[Okno opcji, changelog i kody (propozycja)]], `DOKUMENTACJA.md`.
+
 ## 2026-12-20 22:15 · Claude Code u Pawła (koncept Gór; opis okna opcji, changelogu i kodów)
 - **Paweł (czat):** „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę” oraz „przycisk opcji… autosell itemów po rarity… kartę na changelogi… w okienku sklepu miejsce na kody”.
 - **Góry (propozycja, nic nie zbudowane):** Whipcream Peaks jako piąta kraina — sześć stref, potwory Bellhorn Ram, Cragtooth Marmot, Windcairn, rzadki Rimebeard Yeti i Strażnik Stone Shepherd (dzwon z sygnałem turę wcześniej), klucz Peak Key z kłódką-baranem, jajko Peak Egg z pięcioma petami, 15 setów Lv 41–50, 11 sztuk biżuterii.

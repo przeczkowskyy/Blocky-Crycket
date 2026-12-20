@@ -1,0 +1,25 @@
+{
+ "id": "r-20261220-213740-d6cf",
+ "tytul": "Gory: szkic Kamiennego Pasterza; makieta okna opcji",
+ "opis_md": "**Dwie rzeczy do oceny Pawła.** Nic nie jest w Studio ani w Roblox.\n\n- **Kamienny Pasterz (Strażnik Gór), szkic wzoru stylu:** granit, mech, śnieg na barkach-szczytach, wielki dzwon z brązu na kosturze, lodowe oczy. Na drugim obrazie w jednej skali z kotem i Strażnikiem Pustyni.\n- **Makieta okna opcji:** zakładki SETTINGS (dźwięk, auto-sprzedaż) i CHANGELOG, sekcja CODES do okna sklepu, przycisk z zębatką do HUD.\n\nPo akceptacji: cztery pozostałe potwory Gór w tym samym języku oraz budowa okna opcji.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-20T21:37:40+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Góry — plan krainy (propozycja)",
+   "etykieta": "Koncept Gór"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Okno opcji, changelog i kody (propozycja)",
+   "etykieta": "Opis okna opcji"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

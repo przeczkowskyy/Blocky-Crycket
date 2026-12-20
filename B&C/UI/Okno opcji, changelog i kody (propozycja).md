@@ -18,24 +18,24 @@ Zamówienie Pawła z 20.12.2026: „dodać nowy przycisk… w prawym rogu przy s
 - Grafika z Higgsfield w stylu przycisków HUD (jeden arkusz razem z częściami okna). Wgranie do Roblox po „tak” Pawła.
 - Czerwona kropka na przycisku, gdy jest nieprzeczytany changelog.
 
-## 2. Okno OPTIONS — trzy zakładki
+## 2. Okno OPTIONS — dwie zakładki
 Rama jak pozostałe okna Candy Sky (`CandyRama`), części wygenerowane w Higgsfield, nie rysowane kodem.
 
-**SETTINGS**
+**SETTINGS** (dźwięk i auto-sprzedaż na jednej stronie, jak na makiecie)
 - Suwak **Music** i suwak **Sounds** (0–100%). Dziś głośność jest stała (`swiat/dzwiek_gra`, `DzwiekiUIClient`).
 - Zapis w profilu gracza, więc ustawienia wracają po ponownym wejściu.
 - Na później (nie w pierwszej wersji): mniej efektów na słabym telefonie, pomijanie scenek.
 
-**AUTO-SELL**
+Sekcja AUTO-SELL:
 - Przełącznik włącz / wyłącz. Domyślnie wyłączony.
 - Wybór progu: **Sell everything below** Uncommon / Rare / Epic / Legendary.
-- Dotyczy przedmiotów z kuźni i z łupu. Sprzedaje serwer, zaraz po otrzymaniu przedmiotu, po zwykłej cenie.
+- Dotyczy przedmiotów z kuźni i z łupu oraz biżuterii (D-312); osobne pola wyboru Items i Jewelry. Sprzedaje serwer, zaraz po otrzymaniu przedmiotu, po zwykłej cenie.
 - Bezpieczniki:
   - nigdy rzeczy założone;
   - nigdy pierwszy egzemplarz przedmiotu, którego gracz nie ma w Indexie;
   - Unique nigdy.
 - Po sprzedaży krótka informacja: „Auto-sold: Cactus Club +120” z ikoną Rybek.
-- Biżuteria i składniki: poza pierwszą wersją (pytanie 260).
+- Składniki kuźni: poza auto-sprzedażą (robocze, D-312).
 
 **CHANGELOG**
 - Lista wpisów od najnowszego: tytuł, data, 3–6 punktów po angielsku.
@@ -51,10 +51,10 @@ Rama jak pozostałe okna Candy Sky (`CandyRama`), części wygenerowane w Higgsf
 - Wielkość liter bez znaczenia.
 - Nagrody: Rybki, Diamenty, mikstura. Bez losowych nagród za pieniądze.
 - Licznik użyć każdego kodu w telemetrii, do pomiaru klipów (D-219).
-- Pierwsze kody robocze (pytanie 260): `CATCRAFTIA` (500 Rybek, 10 Diamentów), `DISCORD` (25 Diamentów).
+- Na start lista kodów jest pusta (D-312): budujemy sekcję i mechanizm, kody dojdą później.
 
 ## 4. Jak to zbuduję
-1. Makieta: jeden arkusz Higgsfield (przycisk, okno z trzema zakładkami, sekcja kodów). Akceptacja Pawła.
+1. Makieta: jeden arkusz Higgsfield — **gotowa 20.12.2026:** `assets/makiety/candy-sky/47_okno_opcji.jpg`. Czeka na akceptację Pawła.
 2. Części wycięte z arkusza, wgranie po „tak”.
 3. Kod: `src/gui`, `src/client` (okno), `src/server` (ustawienia, auto-sprzedaż, kody), profil gracza.
 4. Próby w Play: suwaki, auto-sprzedaż z bezpiecznikami, kody (dobry, zły, użyty, wygasły), changelog przy pierwszym i drugim wejściu, telefon.
@@ -62,10 +62,11 @@ Rama jak pozostałe okna Candy Sky (`CandyRama`), części wygenerowane w Higgsf
 Okno sklepu jest ostatnio zmieniane przez agenta Karola (D-306). D-275 pozwala Pawłowi je edytować; praca będzie zgłoszona w `praca.py`.
 
 ## Do ustalenia
-- [[Pytania otwarte]] 260.
+- Rozstrzygnięte 20.12.2026: D-312 (pytanie 260). Otwarte: akceptacja makiety.
 
 ## Stan implementacji
-- [ ] Makieta i akceptacja
+- [x] 2026-12-20: makieta (`47_okno_opcji.jpg`, Nano Banana 2.1, jeden wariant)
+- [ ] Akceptacja makiety przez Pawła
 - [ ] Przycisk w HUD
 - [ ] SETTINGS: suwaki dźwięku z zapisem
 - [ ] AUTO-SELL z bezpiecznikami
