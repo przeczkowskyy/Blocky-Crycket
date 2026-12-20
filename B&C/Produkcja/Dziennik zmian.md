@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 23:50 · Claude Code u Pawła (D-315; Góry: poprawki czterech potworów i ich klipy)
+- **Paweł (czat):** „przebudowa rama, żeby może miał więcej kamieni i może trochę śniegu niż zielonego; świstak ma jeden kawałek zielonego oraz pomarańczowy prześwituje; windcairn — usunąłbym to drewniane coś, co z niego wystaje; tak to spoko są; jak zrobisz moje uwagi, możesz brać się za ich animacje chodu/walki oraz umiejętności; jeśli gdzieś bardziej pasuje przy jakimś skillu, to nie zważaj na zasadę o niechęci do stożków”. Zapisane jako D-315 (zdecydował: Paweł 2026-12-20).
+- **Poprawki modeli:** Bellhorn Ram — runo z 31 kamieni w trzech tonach granitu i śnieg na grzbiecie, bez zieleni; Cragtooth Marmot — bez zielonej dachówki, chusta tylko z przodu (z tyłu prześwitywała między dachówkami); Windcairn — bez sznura z chorągiewkami, wiatr na własnej kości. Plansza `swiat/gory_potwory/podglad/potwory.jpg` odświeżona.
+- **Klipy, wersja 1 (nic w Studio):** 37 klipów (po 9 na potwora, yeti 10 z `przebudzenie`), 30 kl./s, klucz w każdej klatce, bez kanału skali. Źródła `swiat/gory_potwory/klipy/` (własne narzędzia `narzedzia.py`, bez pliku klipów Pustyni), filmy `swiat/gory_potwory/podglad/klipy_<id>.mp4`, podgląd `swiat/gory_potwory/podglad_klipu.py`.
+- **Czego klipy nie mają:** efektów umiejętności (sopel, zaspa, stożek szronu, kręgi dzwonu), dźwięku, prób w grze. Odległości doskoku są robocze, bo nie były mierzone na scenie walki.
+- **Do potwierdzenia przez Pawła:** jak rozumieć „zasadę o niechęci do stożków” (agent: przy umiejętnościach wolno użyć stożka albo sprawdzonego rozwiązania, jeśli pasuje).
+- Pliki: `swiat/gory_potwory/`. Notatki: [[Rejestr decyzji]] (D-315), [[Góry — plan krainy (propozycja)]] (Szkice), [[Zadania]]. Praca w `praca.py`: `gory-potwory-klipy`.
+
 ## 2026-12-20 22:53 · Claude Code u Pawła (D-314; Góry: Pasterz przyjęty, szkice czterech potworów)
 - **Paweł (czat):** „strażnik teraz spoko, przy budowie kolejnych przeciwników również chciałbym, żebyś nie kopiował ułożenia itp. z pustyni, jak było przy strażnikach, tylko budował je jakby na nowo, tak jak nową wersję strażnika gór”. Zapisane jako D-314 (zdecydował: Paweł 2026-12-20).
 - **Cztery potwory, szkic 1 (nic w Studio):** Bellhorn Ram (`baran_dzwonnik.py`), Cragtooth Marmot (`swistak_skalnik.py`), Windcairn (`kopczyk_wichrow.py`), Rimebeard Yeti (`yeti_szronobrody.py`) — każdy z własną bryłą i układem, z brył Gór; do potworów Pustyni nie zaglądałem. Plansza `swiat/gory_potwory/podglad/potwory.jpg` (przód, tył, jedna skala z kotem i Pasterzem). Bez klipów.

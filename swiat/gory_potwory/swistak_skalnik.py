@@ -29,6 +29,8 @@ def zbuduj():
     _tulow(p)
     _glowa(p)
     _lapy(p)
+    from swiat.gory_potwory.klipy import swistak_skalnik as klipy
+    klipy.dodaj(p)
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 2.7, 1.3))
     p.zaczep_w("ZebyAttachment", "Glowa", (0, 1.7, 1.35))
@@ -43,12 +45,11 @@ def _tulow(p):
         i = 0
         for wzn, azy in ((50, (125, 180, 235)), (20, (100, 140, 180, 220, 260)), (-10, (120, 160, 200, 240)), (-38, (100, 140, 180, 220, 260))):
             for az in azy:
-                kolor = "mech" if i in (4, 13) else ("granit_ciemny", "bazalt")[i % 2]
-                dachowka(p, "Dachowka", EL, az, wzn, (1.0, 0.2, 0.9), kolor, 50 + i, 18)
+                dachowka(p, "Dachowka", EL, az, wzn, (1.0, 0.2, 0.9), ("granit_ciemny", "bazalt")[i % 2], 50 + i, 18)
                 i += 1
-        # czerwona chusta: pętla na szyi i dwa postrzępione końce z lewej strony
+        # czerwona chusta: tylko z przodu, końce chowają się pod dachówkami na bokach; dwa postrzępione końce z lewej strony
         p.rura("Chusta", [(1.0 * math.sin(math.radians(a)), 2.08 - 0.14 * math.cos(math.radians(a)), 0.2 + 0.95 * math.cos(math.radians(a)))
-                          for a in range(0, 360, 45)], 0.2, "sznur", "matowy", segm=5, gest=2, zamk=True)
+                          for a in range(-64, 65, 32)], [0.1, 0.19, 0.2, 0.19, 0.1], "sznur", "matowy", segm=5, gest=2)
         p.rura("Chusta koniec", [(0.6, 2.0, 1.05), (0.85, 1.55, 1.22), (0.78, 1.12, 1.2)], [0.17, 0.15, 0.06], "sznur", "matowy", segm=4, gest=2)
         p.rura("Chusta koniec", [(0.35, 2.0, 1.15), (0.4, 1.6, 1.32), (0.55, 1.3, 1.3)], [0.16, 0.13, 0.05], "sznur", "matowy", segm=4, gest=2)
     with p.model("Ogon"):

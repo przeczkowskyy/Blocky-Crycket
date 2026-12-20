@@ -35,6 +35,8 @@ def zbuduj():
     _leb(p)
     _rece(p)
     _nogi(p)
+    from swiat.gory_potwory.klipy import yeti_szronobrody as klipy
+    klipy.dodaj(p)
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 4.4, 4.1))
     p.zaczep_w("PiersAttachment", "Piers", (0, 1.3, 3.3))

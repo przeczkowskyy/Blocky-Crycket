@@ -17,8 +17,12 @@ tags: [produkcja, zadania]
   - [x] Kamienny Pasterz, szkic 3: własny język brył Gór (głazy, łupek, turnie, spirala) i sylwetka starca z górą na plecach · agent Pawła · ✅ 2026-12-20
   - [x] Paweł: ocena szkicu 3 Kamiennego Pasterza · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-314: „strażnik teraz spoko”; kolejne potwory budować od nowa, bez układów z Pustyni)
   - [x] Cztery potwory Gór, szkic 1: Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti (`swiat/gory_potwory/podglad/potwory.jpg`) · agent Pawła · ✅ 2026-12-20
-  - [ ] Paweł: ocena szkiców czterech potworów Gór (`swiat/gory_potwory/podglad/potwory.jpg`) · Paweł · #wysoki #gra/bc
-  - [ ] Po ocenie potworów: jajko, pety, klucz i wrota, sety, pas mapy `swiat/gory_pas/` (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
+  - [x] Paweł: ocena szkiców czterech potworów Gór · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-315: przyjęte po trzech poprawkach; zgoda na klipy)
+  - [x] Poprawki z D-315 (baran: kamień i śnieg; świstak: bez zieleni i prześwitu; kopczyk: bez chorągiewek) · agent Pawła · ✅ 2026-12-20
+  - [x] Klipy czterech potworów, wersja 1: 37 klipów, filmy `swiat/gory_potwory/podglad/klipy_<id>.mp4` · agent Pawła · ✅ 2026-12-20
+  - [ ] Paweł: ocena klipów czterech potworów Gór (cztery filmy w `swiat/gory_potwory/podglad/`) · Paweł · #wysoki #gra/bc
+  - [ ] Klipy Kamiennego Pasterza (komplet z §3.5) · agent Pawła · #średni #gra/bc
+  - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy `swiat/gory_pas/` (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20
   - [x] Paweł: trzy wybory przed budową (pytanie 260) · Paweł · #średni #gra/bc · ✅ 2026-12-20 (D-312)

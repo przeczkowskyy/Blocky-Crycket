@@ -1,0 +1,28 @@
+{
+ "id": "r-20261220-235026-22dc",
+ "tytul": "Góry: klipy czterech potworów (wersja 1) i poprawki z D-315",
+ "opis_md": "**Co jest do obejrzenia**\n- Film: wszystkie klipy czterech potworów po kolei (baran, świstak, kopczyk, yeti), ok. 100 s.\n- Plansza: cztery potwory po trzech poprawkach z D-315 (baran — kamienie i śnieg zamiast zieleni; świstak — bez zielonej dachówki, chusta nie prześwituje; kopczyk — bez sznura z chorągiewkami).\n\n**Klipy (wersja 1, 37 sztuk)** — każdy potwór: stanie, chód, atak, dwie umiejętności, trafienie, unik, upadek, wiwat; yeti dodatkowo przebudzenie z zaspy.\n- Bellhorn Ram: szarża z dzwonem, ogłuszające uderzenie (staje dęba i wali łbem).\n- Cragtooth Marmot: rozszarpanie pazurami, skupienie; unik = nurkuje pod ziemię.\n- Windcairn: lodowy pocisk (kamienie rozstępują się wokół głowy), zaspa; upadek = stos się rozsypuje.\n- Rimebeard Yeti: mroźny oddech, miażdżący cios obiema pięściami.\n\n**Czego jeszcze nie ma:** efektów umiejętności (sopel, zaspa, szron, kręgi dzwonu), dźwięku, prób w grze. Nic nie trafiło do Studio. Odległości doskoków są robocze.\n\nSzczegóły: źródła `swiat/gory_potwory/klipy/`, filmy osobno dla każdego potwora w `swiat/gory_potwory/podglad/klipy_<id>.mp4`. Kamienny Pasterz klipów jeszcze nie ma.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-20T23:50:26+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_potwory/klipy",
+   "etykieta": "Klipy"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Góry — plan krainy (propozycja)",
+   "etykieta": "Plan krainy"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Które klipy poprawić (potwór + klip + co nie gra), a które zostają? I czy przy efektach umiejętności wolno używać stożków tam, gdzie pasują (np. mroźny oddech yeti)?",
+ "gra": "bc"
+}

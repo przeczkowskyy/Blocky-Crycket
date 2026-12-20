@@ -2,14 +2,14 @@
 """BELLHORN RAM (Baran Dzwonnik) — Wojownik, Bell Meadows 65–71. SZKIC.
 
 Zbudowany od zera z brył Gór (`granit.py`), bez układów z Pustyni. Sylwetka: TARAN. Ciężki przód, łeb opuszczony do
-ziemi, na czole jasna płyta do bicia. Tułów to dwa głazy, runo z omszałych kęp, śnieg na grzbiecie. Rogi-ślimaki są
+ziemi, na czole jasna płyta do bicia. Tułów to dwa głazy, runo z kamiennych loków, śnieg na grzbiecie (bez zieleni — Paweł 20.12). Rogi-ślimaki są
 spiralą (znak krainy) z trzema obręczami z brązu. Pod szyją pęknięty dzwon na czerwonej wstążce.
 
 Kości: Root > Cialo > {Glowa > Dzwon, Ogon, NogaPrzodL, NogaPrzodP, NogaTylL, NogaTylP}.
 """
 import math
 
-from swiat.gory_potwory.granit import GRANIT, LEZACY, czapa, dzwon, glaz, lupek, runa, slepia
+from swiat.gory_potwory.granit import GRANIT, LEZACY, dzwon, glaz, lupek, runa, slepia
 from swiat.pustynia_potwory.ksztalty import STRONY, Stwor, lu
 
 ID, NAZWA, ROLA = "baran_dzwonnik", "Bellhorn Ram", "Warrior · charges and stuns"
@@ -28,6 +28,8 @@ def zbuduj():
     _tulow(p)
     _leb(p)
     _nogi(p)
+    from swiat.gory_potwory.klipy import baran_dzwonnik as klipy
+    klipy.dodaj(p)
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 3.3, 4.0))
     p.zaczep_w("DzwonAttachment", "Dzwon", (0, 0.7, 2.45))
@@ -38,21 +40,20 @@ def _tulow(p):
     with p.model("Cialo"):
         glaz(p, "Tulow", (0, 2.7, -0.6), (3.5, 2.6, 4.9), "granit_ciemny", 3, 7)
         glaz(p, "Kark", (0, 3.35, 0.95), (3.1, 2.4, 2.5), "granit", 4, 6, rot=(-12, 0, 0))
-        # runo: omszałe kępy w rzędach, wyżej na karku niż na zadzie; na szczycie grzbietu śnieg
-        kol = ("granit_jasny", "mech", "granit", "mech_jasny", "granit_jasny", "mech_ciemny")
+        # runo: kamienne loki w sześciu rzędach, wyżej na karku niż na zadzie; na szczycie grzbietu leży śnieg
+        kol = ("granit_jasny", "granit", "granit_jasny", "granit_ciemny", "granit")
         i = 0
-        for z, wys, katy in ((1.5, 3.55, (-62, -22, 22, 62)), (0.45, 3.45, (-78, -40, 0, 40, 78)), (-0.65, 3.1, (-62, -22, 22, 62)),
-                             (-1.7, 3.0, (-78, -40, 0, 40, 78)), (-2.7, 2.85, (-50, 0, 50))):
+        for z, wys, katy in ((1.7, 3.5, (-75, -45, -15, 15, 45, 75)), (0.8, 3.45, (-60, -30, 0, 30, 60)), (-0.1, 3.2, (-75, -45, -15, 15, 45, 75)),
+                             (-1.0, 3.05, (-60, -30, 0, 30, 60)), (-1.9, 2.95, (-75, -45, -15, 15, 45, 75)), (-2.8, 2.8, (-45, 0, 45))):
             for a in katy:
-                x, y = 1.85 * math.sin(math.radians(a)), wys - 0.45 + 1.35 * math.cos(math.radians(a))
-                w = 1.6 + 0.14 * ((i * 5) % 3)
-                glaz(p, "Runo", (x, y, z), (w, w * 0.8, w), kol[(i * 5 + (2 if a < 0 else 0)) % 6], 60 + i, 6, rot=(0, 25 * (i % 3), a * 0.5), ostrosc=0.09)
+                x, y = 1.9 * math.sin(math.radians(a)), wys - 0.45 + 1.4 * math.cos(math.radians(a))
+                w = 1.28 + 0.12 * ((i * 5) % 3)
+                kolor = "snieg" if abs(a) <= 15 else "snieg_cien" if abs(a) == 30 and i % 2 else kol[(i * 3 + (1 if a < 0 else 0)) % 5]
+                glaz(p, "Runo", (x, y, z), (w, w * 0.8, w), kolor, 60 + i, 6, rot=(0, 25 * (i % 3), a * 0.5), ostrosc=0.09)
                 i += 1
-        czapa(p, "Snieg grzbietu", (0.1, 4.62, 0.6), (1.7, 0.5, 1.9), 0.3)
-        czapa(p, "Snieg grzbietu", (-0.15, 4.2, -1.5), (1.4, 0.45, 1.5), 0.3)
         runa(p, (-1.62, 2.2, -0.75), (0, -90, 0), 0.4, gr=0.07)
     with p.model("Ogon"):
-        glaz(p, "Ogon", (0, 3.2, -3.25), (0.95, 0.9, 0.9), "mech_jasny", 90, 5)
+        glaz(p, "Ogon", (0, 3.1, -3.45), (0.85, 0.8, 0.8), "granit_jasny", 90, 5)
 
 
 def _rog(p, zn):

@@ -2173,3 +2173,11 @@ Gra: bc
 - **Zasada:** każdy potwór Gór dostaje własną bryłę i układ ciała budowane od zera. Nie przerabiamy modeli ani układów potworów Pustyni. Język brył Gór (głazy, łupek, turnie, spirala, oczy w mroku): `swiat/gory_potwory/README.md`.
 - **Co nie jest tym przyjęte:** wygląd czterech pozostałych potworów (plansza `swiat/gory_potwory/podglad/potwory.jpg` czeka na ocenę), nazwy, liczby i klipy.
 - Opis: [[Góry — plan krainy (propozycja)]] („Szkice (stan)”).
+
+### D-315 Góry: cztery potwory przyjęte po trzech poprawkach; zgoda na klipy chodu, walki i umiejętności
+✅ zatwierdzona · gra / świat / potwory · 2026-12-20 · źródło: Paweł na czacie z agentem 20.12 („przebudowa rama, żeby może miał więcej kamieni i może trochę śniegu niż zielonego; świstak ma jeden kawałek zielonego oraz pomarańczowy prześwituje; windcairn — usunąłbym to drewniane coś, co z niego wystaje; tak to spoko są; jak zrobisz moje uwagi, możesz brać się za ich animacje chodu/walki oraz umiejętności; jeśli gdzieś bardziej pasuje przy jakimś skillu, to nie zważaj na zasadę o niechęci do stożków”) · zdecydował: Paweł 2026-12-20
+Gra: bc
+- Bellhorn Ram, Cragtooth Marmot, Windcairn i Rimebeard Yeti (`swiat/gory_potwory/podglad/potwory.jpg`) są przyjęte po poprawkach: baran ma runo z kamieni i śnieg zamiast zieleni; świstak nie ma zielonej dachówki, a chusta nie prześwituje z tyłu; kopczyk nie ma sznura z chorągiewkami.
+- Zgoda na klipy: chód, walka, umiejętności.
+- **„Zasada o niechęci do stożków” — tak to rozumie agent:** przy umiejętnościach wolno użyć stożka albo sprawdzonego wcześniej rozwiązania, jeśli tam pasuje (np. mroźny oddech yeti jako stożek szronu). Do potwierdzenia przez Pawła przy efektach; same klipy efektów nie zawierają.
+- **Co nie jest tym przyjęte:** klipy (czekają na ocenę), nazwy, liczby, efekty umiejętności.

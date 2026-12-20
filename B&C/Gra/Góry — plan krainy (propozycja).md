@@ -380,7 +380,9 @@ Razem ok. 2–3 tygodnie pracy agentów. Pas i przycinarka to działka Karola (D
 - [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-193, D-214, D-271, D-278, D-281, D-285, D-295)
 
 ## Szkice (stan)
-- **20.12.2026 — cztery potwory, szkic 1:** plansza `swiat/gory_potwory/podglad/potwory.jpg` (przód, tył i jedna skala z kotem i Pasterzem). Budowane od zera z brył Gór, bez układów z Pustyni (D-314). Czekają na ocenę Pawła.
+- **20.12.2026 — klipy czterech potworów, wersja 1:** filmy `swiat/gory_potwory/podglad/klipy_<id>.mp4`, źródło `swiat/gory_potwory/klipy/<id>.py`. Komplet z §3: `idle`, `ruch`, `atak`, dwie umiejętności, `trafienie`, `unik`, `upadek`, `wiwat` (yeti także `przebudzenie`) — razem 37 klipów, 30 kl./s, klatki trafień w `CHWILE`. Bez efektów (sopel, zaspa, stożek szronu, kręgi dzwonu dojdą w grze). Czekają na ocenę Pawła.
+- **20.12.2026 — cztery potwory przyjęte po poprawkach (D-315):** baran — runo z kamieni i śnieg zamiast zieleni; świstak — bez zielonej dachówki, chusta tylko z przodu; kopczyk — bez sznura z chorągiewkami (została zaspa pod spodem; czerwonego akcentu już nie ma).
+- **20.12.2026 — cztery potwory, szkic 1:** plansza `swiat/gory_potwory/podglad/potwory.jpg` (przód, tył i jedna skala z kotem i Pasterzem). Budowane od zera z brył Gór, bez układów z Pustyni (D-314). Opisy niżej to stan sprzed poprawek z D-315.
   - **Bellhorn Ram** — taran: łeb opuszczony do ziemi, jasna płyta na czole, runo z kamiennych loków z mchem, rogi-ślimaki z obręczami z brązu, pod szyją pęknięty dzwon na czerwonej wstążce. 5,2 studa, 9 kości, ok. 4,0 tys. trójkątów.
   - **Cragtooth Marmot** — stoi słupka: tułów jak gruszka, grzbiet kryją dachówki z łupka, dwa siekacze z błękitnego kryształu, pazury jak kilofy, czerwona chusta. 3,5 studa, 8 kości, ok. 2,0 tys. trójkątów.
   - **Windcairn** — pięć wiszących kamieni w krzywym stosie, największy to „głowa” z czarną szczeliną i oczami; między kamieniami łuki śniegu, spirale i sznur z chorągiewkami; pod spodem zaspa. 5,8 studa, 9 kości (każdy kamień osobno), ok. 2,2 tys. trójkątów.

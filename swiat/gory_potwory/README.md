@@ -1,6 +1,6 @@
 # Potwory Gór — szkice (Blender, bez Higgsfielda)
 
-Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026); cztery potwory — szkic do oceny**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozycja).md` (§3). W grze i w Studio tego nie ma.
+Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026); cztery potwory przyjęte po poprawkach (D-315); klipy czterech potworów — wersja 1 do oceny**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozycja).md` (§3). W grze i w Studio tego nie ma.
 
 | Plik | Co |
 |---|---|
@@ -9,6 +9,9 @@ Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026)
 | `baran_dzwonnik.py`, `swistak_skalnik.py`, `kopczyk_wichrow.py`, `yeti_szronobrody.py` | Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti: `zbuduj()` zwraca `Stwor`; bez klipów |
 | `kamienny_pasterz.py` | model: `zbuduj()` zwraca `Stwor` (18 kości, zaczepy, bryły); bez klipów |
 | `granit.py` | własny język brył rodziny Gór: `glaz`, `turnia`, `lupek`, `dachowka`, `podmuch`, `sopel`, `runa`, `slepia`, `czapa`, `dzwon` i paleta |
+| `klipy/<id>.py` | klipy potwora: `dodaj(p)`, `CHWILE` (klatki trafień), `KROK_STUDY` (studów na cykl chodu); `klipy/narzedzia.py` — krzywe, poza z warstw, zapis klucza co klatkę |
+| `podglad/klipy_<id>.mp4` | film wszystkich klipów potwora, jeden po drugim |
+| `podglad_klipu.py` | filmy i arkusze klatek klipów; `--zloz` skleja film do `podglad/` |
 | `render.py` | rendery i plansza; silnik wspólny z `swiat/pustynia_potwory/render.py` |
 
     python -B swiat/gory_potwory/render.py robocze            # trzy ujęcia do folderu tymczasowego
@@ -31,5 +34,16 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 - **Każdy potwór od zera (D-314):** własna bryła i układ ciała; nie przerabiać modeli ani układów potworów Pustyni i nie importować brył z `swiat/pustynia_potwory/` poza klasą `Stwor`, geometrią elipsoidy (`na_el`) i silnikiem renderu.
 - **Oczy bez wnęki:** na łbie z ciemnego głazu powieka ma kolor łba i jest płytka (`slepia(..., powieka="bazalt", pow_gl=0.2)`).
 
+## Klipy (wersja 1, 20.12.2026)
+    python -B swiat/gory_potwory/podglad_klipu.py <id> <folder poza repo> wszystkie     # film i arkusz 8 klatek każdego klipu (ok. 30 s na klip)
+    python -B swiat/gory_potwory/podglad_klipu.py <id> <folder poza repo> --zloz        # arkusz wszystkich klipów + podglad/klipy_<id>.mp4
+
+- Klip to funkcja `fn(q, f)`: dopisuje obroty (`q.obr`) i przesunięcia (`q.prz`) kości w klatce `f`; warstwy się sumują. `q.wokol` pochyla tułów wokół linii stóp albo bioder, żeby stopy zostały na ziemi.
+- Rig nie ma skali w klipach. Rzeczy, które mają zniknąć (wiatr kopczyka przy upadku), zjeżdżają pod ziemię; w grze kod je wygasi.
+- Pętla z pełnym obrotem kończy się na 360°, nie na 0. Kontrola biblioteki pisze wtedy „pętla skoczy” — to fałszywy alarm (kopczyk).
+- Kamień 3 kopczyka (głowa z oczami) nigdy nie kręci się wokół osi.
+- Doskoki (szarża barana, skok świstaka, dysk i krąg kopczyka) mają robocze odległości; do zmierzenia na scenie walki.
+- Efektów w klipach nie ma: sopel, zaspa, stożek szronu, kręgi dzwonu, błysk zębów dojdą w grze.
+
 ## Do zrobienia
-Ocena czterech potworów przez Pawła i poprawki; potem klipy i droga do Studio (osobny pakiet `do_gry/`, pisany dla Gór).
+Ocena klipów przez Pawła i poprawki; klipy Kamiennego Pasterza; efekty umiejętności i droga do Studio (osobny pakiet `do_gry/`, pisany dla Gór).
