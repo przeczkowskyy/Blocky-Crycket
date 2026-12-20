@@ -43,6 +43,14 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 - **Do wydania (D-280, Karol 15.12):** kto dostaje poradnik — gracz bez wpisu poradnika w profilu i bez postępu (poziom 1, zero wygranych); wpis „ukończony” albo „pominięty” w profilu (pakiet `poradnik` stanu gracza) i poradnik nie wraca. Ponowne wejście w połowie wraca do bieżącego kroku z profilu (dary nie drugi raz). ~~Przycisk **SKIP TUTORIAL**~~ (był tylko w wersji 1365 — od D-282 poradnik jest obowiązkowy; gracze, którzy wtedy pominęli, zostają z ukończonym poradnikiem). Znacznik próby gry dalej wyłącza poradnik (wyjątek `PoradnikWProbie` tylko w próbach, zakazany w wydaniu). Kuźnia przez wydawalny sygnał `Workspace/Kuznia/Sygnaly/Poradnik` („stan”, „dar” — tylko gracz z aktywnym poradnikiem, raz na sesję, tylko pierwsza kraina) zamiast haczyków testowych; pierwszą broń zakłada sama kuźnia, dla wszystkich graczy.
 
 ## Stan implementacji
+### Strzałki przyklejone do celu (20.12.2026, uwaga testerów)
+Karol przekazał uwagę testerów: „W tutorialu strzałki nad przyciskami nie nadążają za graczem.”
+- Przyczyny:
+  - położenie strzałek liczyła pętla `Heartbeat`, która biegnie po narysowaniu klatki, więc przy obrocie kamery i przeciąganiu okna strzałka była klatkę za celem;
+  - wybór celu siedział w jednej pętli z wyskokami nagrody i rady (3–4 s), więc strzałka stała na starym przycisku.
+- Teraz strzałki, „!” w świecie, strzałkę przy krawędzi i kursor pokazu peta rysuje `BindToRenderStep` (po kamerze, tuż przed obrazem). Położenie i widoczność celu są brane w tej samej klatce. Wybór celu ma własną pętlę (0,2 s) i odpala się też zaraz po kliknięciu lub dotknięciu. Po końcu poradnika rysowanie co klatkę się wyłącza.
+- Plik: `swiat/poradnik/zrodla/KlientPoradnika.client.luau`. Próba Play 19/19 (20.12, 16:57): w każdym kroku gracz klika przycisk wskazany strzałką i przechodzi dalej, także przy wyskoku rady (kuźnia, enchanter, biżuteria). Telefon: `testy/proba_telefon.py`.
+
 ### Znaki, slime i krok petów (17.12.2026 wieczór)
 Karol (uwagi z gry ze zrzutami): „Wywal tą strzałkę. Wystarczy żółty wykrzyknik”, „temu slimowi po prostu żółtą migającą obwódkę zamiast takiej strzałki”, „Tutorial przy zwierzakach dalej zbugowany. Po prostu pokaż, jak się zakłada, i tyle. W oknie UI petów ruch muszką”.
 - [x] Nad postacią celu (kowal, mag, jajko, karczmarz, mistrz gier) zamiast żółtej strzałki-trójkąta jest sam żółty „!” z obrysem, lekko pulsujący. Nad królem nic (`znak_bez`).

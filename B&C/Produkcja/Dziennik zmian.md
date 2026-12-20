@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 17:25 · Claude Code u Karola (uwagi testerów i D-309 w wersji 1829)
+- Karol przekazał uwagi testerów: „1. Drzewko bohatera powinno być troszkę lepiej spersonalizowane per klasa. Po co w drzewku magowi na przykład siła — powinien mieć inteligencję, a zwiadowca dex. 2. W tutorialu strzałki nad przyciskami nie nadążają za graczem. 3. Powinno być więcej kropek alertów, na przykład jak gracz ma dużo niewykorzystanych diamentów -> zakładka Skille, albo do mergowania, albo coś. Albo jak ma questy do zabrania i ma puste.”
+- **Drzewko według klasy** (commit f0762992, pliki Pawła oznaczone „Karol 20.12 (zadanie: drzewko per klasa)”):
+  - heksy STRENGTH I i II dają u Maga INT, a u Zwiadowcy DEX (Mag INT I–III, Zwiadowca DEX I–III); Wojownik bez zmian;
+  - id heksów te same, więc kupione poziomy liczą się od razu; po zmianie klasy premia przechodzi na statystykę nowej klasy;
+  - model walki: martwych statystyk nie było (STR jest ciosem każdej klasy), więc zmiana porządkuje klasy i lekko osłabia Zwiadowcę (73,9 → 71,6% wygranych) i Maga (75,0 → 73,8%) przy pełnej gałęzi Stats.
+- **Strzałki samouczka** (commit 99d73582, `swiat/poradnik`): rysowane w `BindToRenderStep` po kamerze zamiast w `Heartbeat`, a wybór celu nie czeka już na wyskoki nagrody i rady.
+- **Znaki „!”** (commit 99d73582, `src/client/Wykrzykniki`, `OknoQuestowClient`):
+  - nowy „!” na Skills, gdy Diamentów starcza na heks do kupienia;
+  - „!” questów także przy pustej szufladzie z celem do wzięcia;
+  - „!” łączenia petów był już od D-292.
+- **Próby w Studio:**
+  - samouczek 19/19, telefon 20/20;
+  - znaki „!” i drzewko według klasy sprawdzone osobnymi próbami Play, bez błędów w konsoli;
+  - litość jajek na ostatecznych liczbach `--litosc` 10/10.
+- **Wydanie 1829** (17:18): litość z D-309 (kuźnia i jajka) i trzy poprawki testerów; `publikacja=1 wydanie=0`, kontrola w Studio zgodna. Po wydaniu Studio zapisane (wersja 1831) i zamknięte na prośbę Karola z sesji Sagi (pamięć na rendery).
+- Notatki: [[Okno drzewka umiejętności]], [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[HUD]], [[Zadania]].
+
 ## 2026-12-20 15:45 · Claude Code u Karola (D-309: ukryta litość w kuźni i jajkach)
 - Karol przysłał rolkę o „pity” (pech przy rzadkich łupach odbiera graczy, a średnia go ukrywa) i wybrał wariant (a) bez widocznego licznika. Zapisane jako D-309 w [[Rejestr decyzji]].
 - **Kuźnia** (commit 5e82f8f4, pliki Pawła oznaczone „Karol 20.12 (zadanie: D-309 litość Legendary)”):
