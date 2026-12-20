@@ -67,7 +67,7 @@ return {
 	},
 	publikacja = { zapas_s = 6, min_s = 1.5, odstep_pokaz_s = 0.5 },
 	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra" },
-	nagrody = { zrodla = { "Questy", "MistrzGier", "Poradnik" } },
+	nagrody = { zrodla = { "Questy", "MistrzGier", "Poradnik", "Kody" } },
 	wydatki = { zrodla = { "PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria" }, kwota_maks = 1000000 },
 	bony = { maks_s = 3600 },
 	poradnik = { atrybut_odmowy = "PoradnikOdmowa", sprzedaz = { "Kuznia", "Bizuteria" } },
@@ -2706,5 +2706,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 10000, 4, "ok" } },
 		},
 	},
-	skrot = "3404c5ff8962",
+	skrot = "5afc0dd4be30",
 }

@@ -11,14 +11,18 @@ tags: [produkcja, zadania]
   - [x] Koncept: strefy, potwory, klucz, jajko, pety, sety, biżuteria ([[Góry — plan krainy (propozycja)]]) · ✅ 2026-12-20
   - [x] Paweł: ocena konceptu (pytanie 259) · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-311: budujemy)
   - [x] Szkic Strażnika jako wzór stylu (`swiat/gory_potwory/podglad/straznik.jpg`) · agent Pawła · ✅ 2026-12-20
-  - [ ] Paweł: ocena szkicu Kamiennego Pasterza · Paweł · #wysoki #gra/bc
+  - [x] Paweł: ocena szkicu Kamiennego Pasterza · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (styl i atrybuty dobre, bryła do zmiany: „wygląda jak przerobiony strażnik pustyni”)
+  - [x] Kamienny Pasterz, szkic 2: własna bryła w kształcie góry · agent Pawła · ✅ 2026-12-20
+  - [ ] Paweł: ocena szkicu 2 Kamiennego Pasterza (`swiat/gory_potwory/podglad/straznik.jpg`) · Paweł · #wysoki #gra/bc
   - [ ] Cztery pozostałe potwory Gór w tym samym języku, potem jajko, pety i klucz · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20
   - [x] Paweł: trzy wybory przed budową (pytanie 260) · Paweł · #średni #gra/bc · ✅ 2026-12-20 (D-312)
   - [x] Makieta okna i przycisku (`assets/makiety/candy-sky/47_okno_opcji.jpg`) · agent Pawła · ✅ 2026-12-20
-  - [ ] Paweł: akceptacja makiety i zgoda na wgranie jej części · Paweł · #wysoki #gra/bc
-  - [ ] Budowa okna opcji, auto-sprzedaży, changelogu i sekcji kodów; próby w Play · agent Pawła · #wysoki #gra/bc
+  - [x] Paweł: akceptacja makiety i zgoda na wgranie jej części · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-313)
+  - [x] Budowa okna opcji, auto-sprzedaży, changelogu i sekcji kodów; próby w Play · agent Pawła · #wysoki #gra/bc · ✅ 2026-12-20
+  - [ ] Paweł: obejrzeć okno opcji i kartę CODES w grze; pytania 261 i 262 · Paweł · #wysoki #gra/bc
+  - [ ] Wykucie z włączoną auto-sprzedażą od początku do końca w oknie kuźni; okno opcji na prawdziwym telefonie · agent Pawła · #średni #gra/bc
 - [ ] **Paweł na wakacjach — dokończyć jego część** (Karol, czat 17.12 wieczór: „Teraz Paweł jest na wakacjach. Prosił, żeby dokończyć jego część”; wybrany zakres „Pustynia + zaległe okna Pawła”) · agent: Karol · #wysoki #gra/bc
   - [x] Pustynia grywalna za zamkniętą bramą: warstwa gry `swiat/pustynia_pas_gra` (walki na arenie, łup, brama po kluczu Dżungli), balans Sfinksa i Strażnika, jajko w Oazie z ikonami i premiami petów, teleport, Index — agent w tle od 17.12 22:00 · agent: Karol · #wysoki #gra/bc · ✅ 2026-12-17 23:00 (testy offline 13/13, próba Play 12/13, 0 błędów konsoli; jak otworzyć: `swiat/pustynia_pas_gra/README.md`)
   - [x] Pustynia: kupno jajka w Oazie klawiszem E nie zadziałało w próbie Play (P07, brak zdarzenia, nawet odmowy) — prawdopodobnie scenka klucza bramy trzymała postać; sprawdzić ręcznie przed otwarciem (Gold ≥ 2700, E przy jajku) · agent: Karol · #wysoki #gra/bc · ✅ 2026-12-18 00:35 (to nie błąd gry: w scence klucza bramy podpowiedzi E są wyłączone; po scence E kupuje i wykluwa peta, Gold −2700 — trzy próby; próba Pustyni ma `--tylko-jajko`; commit 627a5cd8)

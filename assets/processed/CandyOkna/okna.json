@@ -133,5 +133,63 @@
    400,
    307
   ]
+ },
+ "opcje": {
+  "arkusz": "OpcjeIkony.png",
+  "rozmiar": [
+   1024,
+   512
+  ],
+  "czesci": {
+   "Zebatka": [
+    8,
+    8,
+    236,
+    240
+   ],
+   "Nuta": [
+    260,
+    8,
+    167,
+    176
+   ],
+   "Glosnik": [
+    443,
+    8,
+    176,
+    153
+   ],
+   "Bilet": [
+    635,
+    8,
+    176,
+    151
+   ],
+   "Pole": [
+    827,
+    8,
+    176,
+    173
+   ],
+   "Miecz": [
+    8,
+    264,
+    169,
+    176
+   ],
+   "Pierscien": [
+    193,
+    264,
+    139,
+    176
+   ],
+   "Galka": [
+    348,
+    264,
+    176,
+    176
+   ]
+  },
+  "zrodlo": "makieta 47 (assets/makiety/candy-sky/47_okno_opcji.jpg)"
  }
 }

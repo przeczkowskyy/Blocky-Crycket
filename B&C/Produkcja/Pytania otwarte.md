@@ -2787,3 +2787,21 @@ Gra: bc
 Szczegóły: [[Okno opcji, changelog i kody (propozycja)]]. Auto-sprzedaż ma bezpieczniki niezależnie od wyboru: domyślnie wyłączona, nie rusza rzeczy założonych, Unique ani pierwszego egzemplarza spoza Indexu.
 **Odpowiedź:** Paweł (czat z agentem, 2026-12-20): „auto sprzedaż dla wszystkiego”, „kody będą potem, na razie zależy mi na samym oknie w sklepie”, changelog: „okej, będzie git w taki sposób”.
 Rozstrzyga: D-312
+
+## 261. Paweł: auto-sprzedaż biżuterii — zostawić wyłączoną?
+- D-312 mówi „także biżuteria”, ale duplikat biżuterii sam łączy się w +1 albo wraca jako Rybki. Osobnej sztuki do sprzedania nie ma.
+- Zostaje tylko pierwsza sztuka, a tej auto-sprzedaż nie rusza (bezpiecznik z D-312). Pole „Jewelry” nic by nie robiło.
+- (a) **zdanie agenta, tak zbudowane:** auto-sprzedaż tylko dla przedmiotów z kuźni, bez pól Items i Jewelry; (b) biżuteria też — sprzedawana byłaby wtedy sztuka, którą gracz już kiedyś miał i sprzedał.
+Gra: bc
+
+Szczegóły: [[Okno opcji, changelog i kody (propozycja)]], `swiat/bizuteria` (łączenie duplikatów). Z potworów lecą tylko składniki, więc auto-sprzedaż działa dziś po wykuciu przedmiotu u kowala.
+**Odpowiedź:**
+
+## 262. Paweł, Karol: gdzie trzymać listę kodów?
+- Repozytorium jest publiczne: kod wpisany do pliku widać na GitHubie, zanim go ogłosimy.
+- (a) **zdanie agenta:** lista poza repozytorium — ustawienia gry zmieniane na żywo albo magazyn danych; nowy kod bez publikacji gry; (b) lista w pliku serwera — prościej, ale kod wycieka w dniu wpisania.
+- Do decyzji lista jest pusta. Mechanizm działa (próba w Studio kodem próbnym).
+Gra: bc
+
+Szczegóły: `src/server/Opcje.server.luau` (tabela KODY), [[Okno opcji, changelog i kody (propozycja)]]. Paweł 20.12: „kody będą potem”.
+**Odpowiedź:**

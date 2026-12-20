@@ -33,6 +33,7 @@ local Serwer = require(script.Parent:WaitForChild("KuzniaSerwer")) :: any
 local Dostawca: any = if Serwer.dostepny() then Serwer else Atrapa
 local Menu = require(script.Parent:WaitForChild("MenuKolowe"))
 local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: Kuźnia na telefonie)
+local AutoSprzedaz = require(script.Parent:WaitForChild("AutoSprzedaz")) :: any -- D-312 (Paweł 20.12): auto-sprzedaż z okna opcji
 -- ekwipunek gracza: wykuty przedmiot trafia do plecaka (Paweł 1.12)
 local okStan, Ekwipunek = pcall(function()
 	return require(script.Parent:WaitForChild("EkwipunekStan", 10)) :: any
@@ -623,8 +624,16 @@ forgeBtn.Activated:Connect(function()
 			end
 			L.karta(scena, nil, { ikona = w.przedmiot.ikona, nazwa = string.upper(w.przedmiot.nazwa), podtytul = rz.nazwa, kolor = rz.kolor, rzadkosc = rz.id,
 				linie = linie, nowy = w.nowy }, function()
+				-- D-312 (Paweł 20.12.2026): auto-sprzedaż z okna opcji — przedmiot poniżej wybranej rzadkości (nie nowy, nie
+				-- założony, bez oceny S+) idzie od razu na sprzedaż zwykłym żądaniem „sprzedaj” i nie trafia do plecaka
+				local autoSprzedany, autoRybki = false, 0
+				if Dostawca == Serwer then
+					autoSprzedany, autoRybki = AutoSprzedaz.wykuty(w.przedmiot, w.nowy)
+				end
 				-- OK na karcie: przedmiot ląduje w plecaku (zakładka ITEMS); pełny plecak — napis zamiast cichej straty
-				if Ekwipunek and not Ekwipunek.zKuzni(w.przedmiot) then
+				if autoSprzedany then
+					task.delay(0.35, say, "AUTO-SOLD: " .. string.upper(w.przedmiot.nazwa) .. "  +" .. Liczby.skrot(autoRybki))
+				elseif Ekwipunek and not Ekwipunek.zKuzni(w.przedmiot) then
 					local ekran = workspace.CurrentCamera.ViewportSize
 					Menu.napis(Vector2.new(ekran.X / 2, ekran.Y * 0.4), "BACKPACK FULL!", Color3.fromRGB(255, 110, 90))
 				elseif Ekwipunek and w.przedmiot.zalozony and Dostawca.wczytajDoEkwipunku then

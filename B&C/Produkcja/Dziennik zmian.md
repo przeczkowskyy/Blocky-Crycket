@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-20 23:30 · Claude Code u Pawła (D-313; okno opcji, changelog i kody zbudowane; Kamienny Pasterz, szkic 2)
+- **Paweł (czat):** o szkicu Pasterza — „zmieńmy jego całą bryłę, bo styl jest spoko, ale moim zdaniem wygląda jak przerobiony strażnik pustyni… mieć coś nowego z zachowaniem tych jego atrybutów”; o makiecie okna opcji — „akceptuję makiety, możesz budować w studio” (D-313).
+- **Kamienny Pasterz, szkic 2 (nic w Studio):** nowa bryła w kształcie góry — płaszcz z mchu w trzech piętrach, kaptur ze szczytem, broda z sopli, latarnia i kostur z dzwonem. Plansza `swiat/gory_potwory/podglad/straznik.jpg`. Czeka na ocenę Pawła.
+- **Okno opcji (Studio, tryb Edit; gra nieopublikowana):** przycisk z zębatką w prawym górnym rogu HUD; okno OPTIONS z zakładkami SETTINGS (suwaki Music i Sounds, auto-sprzedaż z progiem rzadkości) i CHANGELOG (samo otwiera się po wejściu, gdy jest nowy wpis); w sklepie przycisk CODES z kartą na kod. Ustawienia, ostatni widziany wpis i zużyte kody są w profilu gracza (pakiet „opcje”).
+- **Różnice względem D-312 i makiety (zdanie agenta, pytania 261 i 262):** auto-sprzedaż działa dla przedmiotów wykutych u kowala, bez biżuterii (duplikaty biżuterii gra sama łączy albo zwraca) i bez pól Items / Jewelry; dodatkowy bezpiecznik — ocena S, SS, SSS i zaklęcie; CODES to przycisk na ramie sklepu z kartą, nie sekcja listy; lista kodów pusta i nie w publicznym repozytorium.
+- **Wgrane do Roblox (zgoda D-313):** jeden arkusz ikon `OpcjeIkony` wycięty z makiety 47.
+- **Cudzy pakiet (D-275):** `swiat/stan_gracza` — „Kody” dopisane do źródeł nagród spoza walki; testy pakietu przeszły (32 testy zapisu, test stanu), skrypty wdrożone przez `zbuduj.py --skrypty`. Prace zgłoszone w `praca.py` (`gory-koncept-i-opcje`, `kody-zrodlo-nagrody`).
+- **Próby w Play:** komputer i symulator Galaxy A06 — wyniki w notatce okna. Nie sprawdzone: wykucie z włączoną auto-sprzedażą od początku do końca w oknie kuźni i prawdziwy telefon (zadania).
+- Pliki: `src/client/OknoOpcjiClient.client.luau`, `src/client/AutoSprzedaz.luau`, `src/client/SklepRobuxClient.client.luau`, `src/client/OknoKuzniClient.client.luau`, `src/server/Opcje.server.luau`, `src/shared/OpcjeDane.luau`, `src/shared/Changelog.luau`, `tools/opcje_candy_czesci.py`, `assets/processed/CandyOkna/OpcjeIkony.png`, `assets/manifest.json`, `swiat/stan_gracza/dane.py`, `swiat/stan_gracza/zrodla/DaneStanu.luau`, `swiat/gory_potwory/`. Notatki: [[Okno opcji, changelog i kody (propozycja)]], [[HUD]], [[Góry — plan krainy (propozycja)]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-20 22:40 · Claude Code u Pawła (D-311 i D-312; szkic Kamiennego Pasterza; makieta okna opcji)
 - **Paweł (czat):** „dawaj zacznij budować koncept”, „auto sprzedaż dla wszystkiego”, „kody będą potem, na razie zależy mi na samym oknie w sklepie”, changelog „okej, będzie git w taki sposób”. Zapisane jako D-311 i D-312; pytania 259 i 260 zamknięte.
 - **Kamienny Pasterz (szkic, nic w Studio):** nowy pakiet `swiat/gory_potwory` — model Strażnika Gór w Blenderze jako wzór stylu rodziny (granit, mech, śnieg na barkach-szczytach, dzwon z brązu, lodowe oczy), plansza `podglad/straznik.jpg` ze skalą do kota i Strażnika Pustyni. Bez generatora grafik.

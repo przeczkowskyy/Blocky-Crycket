@@ -12,6 +12,8 @@
 	  przyznaje tylko serwer; handlarz odpowiada napisem (dziękuje po zakupie: SklepRobuxZdarzenie „przyznano”).
 	  Cena na guziku z Roblox (GetProductInfoAsync — ceny regionalne), zapas: `cena` z danych. Kupiony karnet: „OWNED”.
 	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Shop”.
+	- Paweł 20.12 (D-312): guzik CODES na dolnej ramie okna i karta z polem na kod (serwer: src/server/Opcje, lista
+	  kodów na razie pusta).
 	- Karol 19.12 (zadanie: D-306): sekcja BUNDLES (STARTER PACK, 2X EXP 30 MIN), karnety VIP i 2X EXP; pozycje zdjęte
 	  ze sprzedaży w Roblox nie pokazują się; opisy bez Diamentów, gdy serwer ustawi DiamentyZakazane; nad paskiem EXP
 	  w HUD plakietka „2X EXP mm:ss” trwającego boostu i krótkie komunikaty (STARTER PACK, VIP, boost).
@@ -561,6 +563,129 @@ plus.Activated:Connect(function()
 	end
 	powiedz("DIAMONDS? RIGHT HERE!")
 end)
+
+------------------------------------------------------------ CODES (D-312, Paweł 20.12.2026)
+-- Miejsce na kody (np. z Discorda) według makiety 47: różowy guzik CODES na dolnej ramie okna otwiera kartę z polem
+-- na kod i guzikiem REDEEM. Kod sprawdza i nagradza tylko serwer (ReplicatedStorage/Opcje „kod”, src/server/Opcje);
+-- lista kodów jest dziś pusta, więc każdy kod kończy się napisem „Invalid code”. Jedna droga wysyłki (guzik i Enter),
+-- bez drugiego żądania, dopóki pierwsze trwa.
+do
+	local OpcjeDane = require(Shared:WaitForChild("OpcjeDane")) :: any
+	local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
+	local ROZ = Color3.fromHex("F0569E")
+	local SR = Vector2.new(0.5, 0.5)
+	local function ikonaOpcji(rodzic: Instance, nazwa: string, props: { [string]: any }): ImageLabel
+		local c = OpcjeDane.Ikony[nazwa]
+		local pr: { [string]: any } = { BackgroundTransparency = 1, Image = OpcjeDane.Arkusz, ImageRectOffset = Vector2.new(c[1], c[2]),
+			ImageRectSize = Vector2.new(c[3], c[4]), ScaleType = Enum.ScaleType.Fit }
+		for k, v in pairs(props) do
+			pr[k] = v
+		end
+		return new("ImageLabel", pr, rodzic)
+	end
+	local function staly(t: TextLabel, px: number): TextLabel
+		t.TextScaled, t.TextSize = false, px -- pod UIScale okna TextScaled ścinał napisy na telefonie
+		return t
+	end
+
+	local guzik = Male.pigulka(panel, "Biala", { Name = "CodesButton", AnchorPoint = SR, Position = P(1500, 987), Size = UDim2.fromOffset(300, 70),
+		ImageColor3 = ROZ, ZIndex = 9 }, "ImageButton")
+	local guzikIkona = ikonaOpcji(guzik, "Bilet", { Name = "Icon", AnchorPoint = SR, Position = UDim2.new(0, 52, 0.5, -2), Size = UDim2.fromOffset(64, 64), ZIndex = 11 })
+	local guzikNapis = staly(napis(guzik, "CODES", { Name = "Label", AnchorPoint = SR, Position = UDim2.new(0.5, 30, 0.46, 0), Size = UDim2.new(1, -110, 1, -10), ZIndex = 11 }, 40, 3), 40)
+	Rama.sprezyna(guzik)
+
+	local zaslona = new("TextButton", { Name = "CodesBackdrop", Position = P(W[1] - 26, W[2] - 26), Size = UDim2.fromOffset(W[3] - W[1] + 52, W[4] - W[2] + 52),
+		BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 20, Visible = false }, panel)
+	zaslona:SetAttribute("BezDzwieku", true)
+	new("UICorner", { CornerRadius = UDim.new(0, 44) }, zaslona)
+	-- karta leży w górnej połowie okna: na telefonie dół ekranu zasłania klawiatura
+	local KW, KH = 1040, 340
+	local karta = plytka(panel, Kit.Okna.Indeks.Panel, { Name = "CodesCard", AnchorPoint = Vector2.new(0.5, 0), Position = P(960, 300), Size = UDim2.fromOffset(KW, KH),
+		Active = true, ZIndex = 21, Visible = false }, 40)
+	local etykieta = Male.pigulka(karta, "Biala", { Name = "Label", Position = UDim2.fromOffset(26, -34), Size = UDim2.fromOffset(250, 70), ImageColor3 = ROZ, ZIndex = 23 })
+	staly(napis(etykieta, "CODES", { AnchorPoint = SR, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.new(1, -30, 1, -10), ZIndex = 25 }, 42, 3), 42)
+	ikonaOpcji(karta, "Bilet", { Name = "Ticket", AnchorPoint = SR, Position = UDim2.fromOffset(100, 135), Size = UDim2.fromOffset(124, 124), ZIndex = 23 })
+	local tloPola = Male.pigulka(karta, "Biala", { Name = "InputBack", Position = UDim2.fromOffset(180, 78), Size = UDim2.fromOffset(500, 114), ZIndex = 22 })
+	local pole = new("TextBox", { Name = "Input", Position = UDim2.fromOffset(40, 10), Size = UDim2.new(1, -80, 1, -24), BackgroundTransparency = 1,
+		FontFace = Rama.FREDOKA, TextSize = 46, TextColor3 = Rama.GRANAT, PlaceholderText = "Enter code...", PlaceholderColor3 = Color3.fromHex("9BB3CE"),
+		Text = "", ClearTextOnFocus = false, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 24 }, tloPola)
+	local wykup = plytka(karta, S.Kup, { Name = "Redeem", Position = UDim2.fromOffset(700, 78), Size = UDim2.fromOffset(310, 114), ZIndex = 22 },
+		nil, 114 / S.Kup[3], "ImageButton")
+	local wykupNapis = staly(napis(wykup, "REDEEM", { AnchorPoint = SR, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.new(1, -30, 1, -20), ZIndex = 24 }, 46, 4), 46)
+	Rama.sprezyna(wykup)
+	local wynik = staly(napis(karta, "", { Name = "Result", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 222), Size = UDim2.new(1, -60, 0, 70), ZIndex = 23 }, 44, 4), 44)
+
+	local function pokazKody(widac: boolean)
+		zaslona.Visible, karta.Visible = widac, widac
+		if widac then
+			wynik.Text = ""
+			local sc = karta:FindFirstChildOfClass("UIScale") or new("UIScale", {}, karta)
+			sc.Scale = 0.9
+			TS:Create(sc, POP, { Scale = 1 }):Play()
+		else
+			pole:ReleaseFocus()
+		end
+	end
+	guzik.Activated:Connect(function()
+		pokazKody(not karta.Visible)
+	end)
+	zaslona.Activated:Connect(function()
+		pokazKody(false)
+	end)
+	pole:GetPropertyChangedSignal("Text"):Connect(function()
+		local t = string.upper(string.sub((string.gsub(pole.Text, "[%s%c]+", "")), 1, OpcjeDane.KodMaks))
+		if t ~= pole.Text then
+			pole.Text = t
+		end
+	end)
+
+	local wTrakcie = false
+	local function wyslijKod()
+		local t = pole.Text
+		if wTrakcie or t == "" then
+			return
+		end
+		wTrakcie = true
+		wykupNapis.Text = "..."
+		local w: any = nil
+		local rf = RS:WaitForChild("Opcje", 5)
+		if rf and rf:IsA("RemoteFunction") then
+			local ok, odp = pcall(function()
+				return (rf :: RemoteFunction):InvokeServer("kod", t)
+			end)
+			w = if ok and type(odp) == "table" then odp else nil
+		end
+		wTrakcie = false
+		wykupNapis.Text = "REDEEM"
+		local dobrze = w ~= nil and w.ok == true
+		wynik.Text = if w and type(w.tekst) == "string" then w.tekst else OpcjeDane.Teksty.kod_blad
+		wynik.TextColor3 = if dobrze then Color3.fromRGB(92, 214, 84) else Color3.fromRGB(255, 110, 90)
+		if dobrze then
+			pole.Text = ""
+			powiedz("A CODE! NICE ONE!")
+		end
+	end
+	wykup.Activated:Connect(wyslijKod)
+	pole.FocusLost:Connect(function(enter)
+		if enter then
+			wyslijKod()
+		end
+	end)
+
+	-- telefon: guzik co najmniej ok. 32 px ekranu wysokości; układ wybierany przy otwarciu sklepu
+	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if not gui.Enabled then
+			pokazKody(false)
+			return
+		end
+		local tel = CandyOkno.telefon()
+		guzik.Size = if tel then UDim2.fromOffset(400, 104) else UDim2.fromOffset(300, 70)
+		guzik.Position = if tel then P(1440, 975) else P(1500, 987)
+		guzikIkona.Size = if tel then UDim2.fromOffset(92, 92) else UDim2.fromOffset(64, 64)
+		guzikIkona.Position = UDim2.new(0, if tel then 70 else 52, 0.5, -2)
+		guzikNapis.TextSize = if tel then 52 else 40
+	end)
+end
 
 ------------------------------------------------------------ otwieranie (przycisk Shop w HUD)
 -- Paweł 1.12: „przy wchodzeniu do enchantera nie ma się otwierać sklep za Robuxy”. Pakiet bazaru Karola przy E

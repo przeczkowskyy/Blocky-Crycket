@@ -2157,3 +2157,10 @@ Gra: bc
 - **Changelog:** pisze agent przy każdej publikacji, ludzie poprawiają.
 - **Robocze (agent):** składniki kuźni nie wchodzą do auto-sprzedaży, bo są potrzebne do kucia; do zmiany na jedno słowo Pawła.
 - Opis: [[Okno opcji, changelog i kody (propozycja)]].
+
+### D-313 Okno opcji: makieta 47 przyjęta, zgoda na wgranie jej części
+✅ zatwierdzona · ui · 2026-12-20 · źródło: Paweł na czacie z agentem 20.12 („akceptuję makiety, możesz budować w studio” — odpowiedź na pytanie agenta o przyjęcie makiety i wgranie jej części do Roblox) · zdecydował: Paweł 2026-12-20
+Gra: bc
+- Makieta `assets/makiety/candy-sky/47_okno_opcji.jpg` jest wzorem okna OPTIONS, karty CODES i przycisku z zębatką.
+- Zgoda na wgranie części tej makiety do Roblox. Wgrany jeden arkusz ikon (`OpcjeIkony`); reszta okna to części wspólne Candy.
+- Stan budowy i różnice względem makiety: [[Okno opcji, changelog i kody (propozycja)]].

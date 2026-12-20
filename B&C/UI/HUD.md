@@ -38,6 +38,7 @@ implementacja: wersja z Figmy (panel gracza + 6 przycisków) w Roblox, 2026-11-1
 - Pliki: `tools/hud_pety_build_gui.py` (przerabia `src/gui/HUD.model.json`), `src/client/HUDClient.client.luau`, `src/client/QuestyClient.client.luau`. Kolumna nazywa się nadal `LeftColumn`, bo wskazówki Karola szukają `HUD/LeftColumn/TeleportSlot/Teleport`.
 
 ## Stan implementacji
+- [x] 2026-12-20 (agent Pawła, D-312 i D-313): w prawym górnym rogu przycisk opcji z zębatką (`HUD/OptionsButton`, tworzy go `src/client/OknoOpcjiClient.client.luau`; sygnał `HUDButtonPressed` „Options”). Czerwona kropka, gdy jest nieprzeczytany wpis changelogu. U administratorów stoi na lewo od znaczka ADM. Opis: [[Okno opcji, changelog i kody (propozycja)]].
 - [x] 2026-12-20 17:30 (agent Karola, uwaga testerów przekazana przez Karola: „Powinno być więcej kropek alertów, na przykład jak gracz ma dużo niewykorzystanych diamentów -> zakładka Skille, albo do mergowania, albo coś. Albo jak ma questy do zabrania i ma puste”): **więcej czerwonych „!” na przyciskach HUD** (wspólny mechanizm `src/client/Wykrzykniki.client.luau`, atrybuty `Wykrzyknik_*`).
   - **Skills:** nowy `Wykrzyknik_Skills`, gdy Diamentów starcza na heks, który serwer drzewka teraz by sprzedał (klasa, rodzic, poziom, warunek Strażnika lub poziomu). Liczony przy zmianie atrybutów, nie co klatkę.
   - **Questy:** `Wykrzyknik_Questy` pali się też przy pustej szufladzie (nic nie jest śledzone), gdy w GOALS jest cel do wzięcia; ten sam „!” nad karczmarzem (`src/client/OknoQuestowClient.client.luau`).

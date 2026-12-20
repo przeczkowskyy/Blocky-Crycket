@@ -14385,7 +14385,20 @@
       "approved_at": "2026-12-19T12:22:31+00:00",
       "approved_sha256": "466cc167dec8495435d46769fedd27377f2ad7f7ba48c46a33a874070ff5ef7b",
       "roblox_image": "97693374818052"
+    },
+    "OpcjeIkony": {
+      "created_at": "2026-12-20T20:48:29+00:00",
+      "history": [],
+      "category": "icon",
+      "status": "in_roblox",
+      "processed": "assets/processed/CandyOkna/OpcjeIkony.png",
+      "updated_at": "2026-12-20T20:48:35+00:00",
+      "note": "Arkusz ikon okna opcji wyciętych z przyjętej makiety 47 (Paweł 20.12.2026: akceptuję makiety, możesz budować w studio); tools/opcje_candy_czesci.py",
+      "approved_by_user": true,
+      "approved_at": "2026-12-20T20:48:34+00:00",
+      "approved_sha256": "3233554791183505d1b6c9e71c59e1afb521a668f5c0702c61107600c26496f1",
+      "roblox_image": "139160402415470"
     }
   },
-  "updated_at": "2026-12-19T12:22:31+00:00"
+  "updated_at": "2026-12-20T20:48:35+00:00"
 }
