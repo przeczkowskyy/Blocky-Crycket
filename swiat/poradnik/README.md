@@ -75,6 +75,13 @@ przygotowanie, warunek końca (atrybut gracza, atrybut kontenera, walka, pakiet 
 i haczyk „potem”. Strzałki w oknach Pawła to reguły w `okna.wskazowki` (pierwsza pasująca wygrywa; otwarte okno bez
 reguły → strzałka na X albo LEAVE).
 
+**Strzałki przyklejone do celu (Karol 20.12.2026, uwaga testerów „strzałki nad przyciskami nie nadążają za graczem”):**
+położenie strzałek, „!” w świecie, strzałki przy krawędzi i kursora pokazu rysuje `BindToRenderStep` (priorytet Last,
+po kamerze, tuż przed obrazem) z `AbsolutePosition` celu w tej samej klatce — wcześniej Heartbeat, klatkę za kamerą
+i przeciąganym oknem; przycisk schowany między odświeżeniami gasi strzałkę od razu. Wybór celu (`odswiez`) ma własną
+pętlę co `czasy.odswiez_s` i dodatkowo zaraz po kliknięciu, dotknięciu albo klawiszu — wyskoki nagrody i rady (3–4 s)
+oraz przejście z zasłoną czekają w osobnej pętli i nie zatrzymują strzałek. Bujanie to przesunięcie względem celu.
+
 Krok **drzewko** (D-297, Karol 17.12.2026): dar króla = `TUTORIAL_COST` (35 Diamentów) — gracz kupuje SKILL SLOT I
 (15), potem pierwszą umiejętność swojej klasy (20, `SkillTreeData.FIRST_CLASS_SKILL`); warunek końca
 `atrybut_gracza_wezly` (oba węzły w `SkillTree`), strzałki z warunkiem `wezel_nie_kupiony` i szukaniem po id węzła

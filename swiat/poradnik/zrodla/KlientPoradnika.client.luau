@@ -970,15 +970,23 @@ local function odswiez()
 	wskazTekst.Text = bTekst or ""
 end
 
--- co klatkę: strzałki i ramka idą za celem, król oddycha i patrzy na gracza
-RunService.Heartbeat:Connect(function(dt)
+-- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika) — testerzy: „strzałki nad przyciskami nie nadążają za
+-- graczem”. Przyczyny: (1) położenie liczone w Heartbeat, czyli PO klatce obrazu — kamera i przeciągane okna (drzewko,
+-- listy) były już klatkę dalej, więc strzałka ciągnęła się za celem; (2) wybór celu (odswiez) szedł w tej samej pętli
+-- co wyskoki nagrody i rady (task.wait 3–4 s) i przejście z zasłoną — przez ten czas strzałka stała na starym przycisku.
+-- Teraz: strzałki, znacznik i pokaz rysuje BindToRenderStep tuż przed obrazem (po kamerze, priorytet Last), z
+-- AbsolutePosition celu w tej samej klatce i ze sprawdzeniem widoczności co klatkę (bez tworzenia obiektów);
+-- „bujanie” to tylko przesunięcie względem celu. Odświeżanie ma własną pętlę, a po kliknięciu/dotknięciu idzie od razu.
+local function rysujWskazniki(dt)
 	local t = os.clock()
 	local kam = workspace.CurrentCamera
 	-- znacznik w świecie
-	if wyswietlane.cel then
+	if wyswietlane.cel and kam then
 		local p = wyswietlane.cel
 		if biezacy and biezacy.id == "slime" and slimeCel and slimeCel.Parent then
-			local q = slimeCel:GetAttribute(W.pozycja)
+			-- lokalny widok slime'a (rysuje go klient potworów płynnie), a bez niego położenie z serwera
+			local m = wyswietlane.obrys
+			local q = if m and m.Parent then m:GetPivot().Position else slimeCel:GetAttribute(W.pozycja)
 			if typeof(q) == "Vector3" then
 				p = q
 			end
@@ -1013,7 +1021,8 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	-- wskaźnik w oknie: ramka na przycisku, strzałka nad nim (albo pod, gdy przycisk przy górze ekranu)
 	local b = wyswietlane.okno
-	if b and b.Parent then
+	-- Karol 20.12: przycisk schowany między odświeżeniami (zamknięte okno, inna strona) — strzałka znika od razu
+	if b and b.Parent and gui.Enabled and widoczny(b) then
 		local poz, roz = prostokat(b)
 		-- grafiki przycisków Pawła bywają mniejsze od ich pola (Fit, przezroczyste brzegi), więc bez ramki na polu:
 		-- grot strzałki wchodzi lekko w przycisk (środek minus 20% wysokości), podpis nad strzałką
@@ -1077,6 +1086,27 @@ RunService.Heartbeat:Connect(function(dt)
 		wskazStrzalka.Visible = false
 		wskazPodpis.Visible = false
 	end
+	-- pokaz zakładania peta (krok zagrody, okno petów otwarte)
+	local cz = wyswietlane.pokaz
+	if cz and cz.z.Parent and cz["do"].Parent and gui.Enabled and widoczny(cz.z) and widoczny(cz["do"]) then
+		rysujPokaz(cz, dt)
+	elseif cz then
+		schowajPokaz() -- Karol 20.12: okno petów zamknięte między odświeżeniami — kursor nie wisi nad pustym miejscem
+	end
+end
+local WSKAZNIKI = "PoradnikWskazniki" -- nazwa w BindToRenderStep (zwalniana przy końcu poradnika)
+local bladWskaznikow = false
+RunService:BindToRenderStep(WSKAZNIKI, Enum.RenderPriority.Last.Value, function(dt)
+	local ok, blad = pcall(rysujWskazniki, dt)
+	if not ok and not bladWskaznikow then
+		bladWskaznikow = true -- jedno ostrzeżenie zamiast co klatkę
+		warn(D.prefiks .. "wskaźniki: " .. tostring(blad))
+	end
+end)
+
+-- co klatkę (po fizyce): obwódka celu walki, puls linijki celu, król oddycha i patrzy na gracza
+RunService.Heartbeat:Connect(function(dt)
+	local t = os.clock()
 	-- migająca obwódka celu walki
 	if obrysCelu.Enabled then
 		local w = 0.5 + 0.5 * math.sin(t * 2 * math.pi / U.obrys_okres_s)
@@ -1084,11 +1114,6 @@ RunService.Heartbeat:Connect(function(dt)
 		obrysCelu.OutlineTransparency = U.obrys_linia * (1 - w)
 		obrysCelu.FillTransparency = 1 - (1 - U.obrys_wypelnienie) * w
 		swiatloCelu.Brightness = U.obrys_swiatlo * (0.4 + 0.6 * w)
-	end
-	-- pokaz zakładania peta (krok zagrody, okno petów otwarte)
-	local cz = wyswietlane.pokaz
-	if cz and cz.z.Parent and cz["do"].Parent and gui.Enabled then
-		rysujPokaz(cz, dt)
 	end
 	-- puls linijki celu przy nowym celu
 	local u = math.clamp((t - puls) / 0.35, 0, 1)
@@ -1397,6 +1422,7 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 		odswiez()
 		kontener:SetAttribute("KlientKoniec", if type(dane) == "table" and dane.pominiety == true then "pominiety" else "ukonczony")
 		task.delay(4, function()
+			RunService:UnbindFromRenderStep(WSKAZNIKI) -- Karol 20.12: po poradniku bez rysowania co klatkę
 			gui:Destroy()
 			znacznik:Destroy()
 			lokalne:Destroy()
@@ -1404,6 +1430,8 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 	end
 end)
 
+-- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): odświeżanie celu we własnej pętli — wyskoki nagrody
+-- i rady (3–4 s) oraz przejście z zasłoną czekają w drugiej pętli i nie zatrzymują już strzałek
 task.spawn(function()
 	while kontener.Parent and not koniec do
 		local ok, blad = pcall(odswiez)
@@ -1411,9 +1439,47 @@ task.spawn(function()
 			warn(D.prefiks .. "odświeżenie: " .. tostring(blad))
 			task.wait(1)
 		end
+		task.wait(CZ.odswiez_s)
+	end
+end)
+
+-- po kliknięciu albo dotknięciu okno zwykle od razu zmienia stronę albo przycisk — cel strzałki liczymy zaraz potem
+-- (jedno odświeżenie na serię kliknięć), nie dopiero w następnym obiegu pętli
+do
+	local UIS = game:GetService("UserInputService")
+	local czeka = false
+	local function poKliknieciu()
+		if czeka or koniec then
+			return
+		end
+		czeka = true
+		task.delay(CZ.odswiez_s / 4, function()
+			czeka = false
+			local ok, blad = pcall(odswiez)
+			if not ok then
+				warn(D.prefiks .. "odświeżenie po kliknięciu: " .. tostring(blad))
+			end
+		end)
+	end
+	-- klik, dotknięcie, klawisz (E przy kowalu i magu) i przycisk pada
+	UIS.InputEnded:Connect(function(wejscie)
+		local t = wejscie.UserInputType
+		if t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch or t == Enum.UserInputType.Keyboard
+			or t == Enum.UserInputType.Gamepad1 then
+			poKliknieciu()
+		end
+	end)
+end
+
+task.spawn(function()
+	while kontener.Parent and not koniec do
 		if #nagrody > 0 and not scenka() and not skokTrwa then
 			local n = table.remove(nagrody, 1)
-			pokazNagrode(n)
+			local okN, bladN = pcall(pokazNagrode, n)
+			if not okN then
+				warn(D.prefiks .. "wyskok: " .. tostring(bladN))
+				nagroda.Visible = false
+			end
 		end
 		if skokCzeka and not skokTrwa and gotowyDoSkoku() then
 			local okS, bladS = pcall(przejscie)

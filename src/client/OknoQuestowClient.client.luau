@@ -31,6 +31,8 @@
 	CLAIM / DONE; większy opis zadania (na komputerze do 32 px projektu zamiast 23, na telefonie do 18 pkt zamiast 15).
 	Wykrzyknik: czerwone „!” na kaflu karty, w której coś czeka na odbiór, atrybut gracza Wykrzyknik_Questy (rysuje go
 	src/client/Wykrzykniki.client.luau na zakładce szuflady questów) i „!” nad karczmarzem (punkt „E karczma”).
+	Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): ten sam „!” także wtedy, gdy szuflada jest pusta (nic nie
+	jest śledzone), a na karcie GOALS jest cel do wzięcia — poza poradnikiem (doWziecia).
 ]]
 
 local Players = game:GetService("Players")
@@ -386,13 +388,32 @@ do
 	end
 end
 
+-- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika) — testerzy: „kropka, gdy ma questy do zabrania i ma
+-- puste”: szuflada pusta (żaden quest nie jest śledzony), a na karcie GOALS jest nieodebrany cel do wzięcia (TRACK).
+-- Zadania dzienne się nie liczą (bez TRACK, D-292). W trakcie poradnika bez tego powodu — krok „karczmarz” sam prowadzi
+-- do tablicy (inaczej nad karczmarzem stałyby dwa znaki naraz).
+local function doWziecia(): boolean
+	if not stan or #(stan.sledzone or {}) > 0 or player:GetAttribute("PoradnikTrwa") == true then
+		return false
+	end
+	for _, q in ipairs(stan.osiagniecia or {}) do
+		if not q.odebrane and not q.sledzone then
+			return true
+		end
+	end
+	return false
+end
+
 -- D-292: „!” dla HUD (Wykrzykniki.client) i nad tablicą w karczmie — gdy jakieś zadanie czeka na odbiór
+-- (Karol 20.12, zadanie: kropki alertów / strzałki poradnika: albo gdy szuflada jest pusta, a jest cel do wzięcia)
 local function ustawWykrzyknik()
-	local jest = stan ~= nil and (czekaNaOdbior(stan.dzienne) or czekaNaOdbior(stan.osiagniecia))
+	local jest = stan ~= nil and (czekaNaOdbior(stan.dzienne) or czekaNaOdbior(stan.osiagniecia) or doWziecia())
 	if player:GetAttribute("Wykrzyknik_Questy") ~= jest then
 		player:SetAttribute("Wykrzyknik_Questy", jest)
 	end
 end
+-- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): koniec poradnika — przelicz od razu
+player:GetAttributeChangedSignal("PoradnikTrwa"):Connect(ustawWykrzyknik)
 
 local function przyjmij(w: any)
 	if type(w) == "table" and w.ok then
@@ -590,6 +611,7 @@ end)
 
 -- D-292: czerwone „!” nad karczmarzem (okno questów otwiera E przy nim — MiasteczkoBazarGra/Punkty/„E karczma”), gdy
 -- jakieś zadanie czeka na odbiór (atrybut Wykrzyknik_Questy). Tablica na placu to tylko ozdoba z rankingiem.
+-- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): ten sam znak także przy pustej szufladzie i celu do wzięcia.
 task.spawn(function()
 	local gra = workspace:WaitForChild("MiasteczkoBazarGra", 120)
 	local punkty = gra and gra:WaitForChild("Punkty", 30)
