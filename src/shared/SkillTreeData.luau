@@ -181,6 +181,27 @@ local LABELS = {
 
 -- statystyki postaci (skróty D-252): premia drzewka to punkty max(liczba rang, baza × %) — D-267, SkillTree.server
 local STATY = { Strength = true, Constitution = true, Armor = true, Dexterity = true, Luck = true, Intelligence = true }
+-- Karol 20.12 (zadanie: drzewko per klasa): skala statystyk silnika (src/server/Walka/Dane.luau, stale.skala_statystyk;
+-- serwer drzewka ostrzega, gdy się różnią) — minimum „liczba rang” z D-267 to rangi × skala, więc opis mówi „at least +10”
+SkillTreeData.STAT_SCALE = 10
+
+-- Karol 20.12 (zadanie: drzewko per klasa): uwaga testerów „po co w drzewku magowi siła — powinien mieć inteligencję,
+-- a zwiadowca DEX”. Węzły STRENGTH z gałęzi Stats dają statystykę klasy gracza (atrybut Class): Zwiadowca DEX, Mag INT;
+-- Wojownik i gracz bez klasy po staremu. Id węzłów (klucze zapisu graczy) zostają: kupione poziomy liczą się od razu po
+-- nowemu, a po zmianie klasy idą za klasą (serwer drzewka przelicza premie przy zmianie atrybutu Class). Nazwa, ikona
+-- i skrót węzła biorą się ze statystyki klasy, numeracja I, II, III od środka (Mag: INT I, INT II, INT III).
+-- Silnik walki: STR to cios każdej klasy (także magiczny cios Maga), więc zamiana nieco osłabia Zwiadowcę i Maga:
+-- model walki 20.12 (postać wzorcowa + punkty drzewka, 40 par Las–Pustynia × 150 ziaren, pełna gałąź Stats) — wygrane
+-- Zwiadowca 73,9 → 71,6%, Mag 75,0 → 73,8%, Wojownik bez zmian (całe drzewko Stats daje +13–16 pkt %).
+SkillTreeData.CLASS_STATS = {
+	Scout = { Strength = "Dexterity" },
+	Mage = { Strength = "Intelligence" },
+} :: { [string]: { [string]: string } }
+local STAT_NAZWA: { [string]: string } = { Strength = "STRENGTH", Constitution = "CONSTITUTION", Intelligence = "INTELLIGENCE",
+	Dexterity = "DEXTERITY", Luck = "LUCK", Armor = "ARMOR" }
+local STAT_IKONA: { [string]: string } = { Strength = "HexStr", Constitution = "HexCon", Intelligence = "HexInt", Dexterity = "HexDex",
+	Luck = "HexLuck", Armor = "HexArmor" }
+local RZYMSKIE = { "I", "II", "III", "IV", "V", "VI" }
 
 -- SHIELD BLOCK i WAR CRY: modyfikatory pasywki silnika na poziomie 1 (swiat/stan_gracza/zrodla/DaneStanu.luau →
 -- pasywki_silnika mur_tarczy / furia, src/server/Walka/Dane.luau); w opisie × (1 + per% × (poziom − 1)) — D-276 A.
@@ -380,8 +401,10 @@ function SkillTreeData.describe(node: Node, level: number): string
 			now = if level <= 1 then "now base power" else string.format("now +%d%%", premia)
 		end
 	elseif STATY[stat] then
-		s = string.format("+%d%% %s per level (at least +1)", node.per, node.label or stat)
-		now = string.format("now +%d%% (at least +%d %s)", node.per * level, level, node.label or stat)
+		-- Karol 20.12 (zadanie: drzewko per klasa): minimum rangi × STAT_SCALE (po ×10 było „at least +1”)
+		local sk = SkillTreeData.STAT_SCALE
+		s = string.format("+%d%% %s per level (at least +%d)", node.per, node.label or stat, sk)
+		now = string.format("now +%d%% (at least +%d %s)", node.per * level, level * sk, node.label or stat)
 	elseif stat == "AllStats" then
 		s = "+1 to all stats per level"
 		now = string.format("now +%d to all stats", level)
@@ -403,6 +426,60 @@ end
 -- węzeł dla klasy gracza (atrybut Class: "Warrior" | "Scout" | "Mage"); bez klasy gracza widać tylko węzły wspólne
 function SkillTreeData.forClass(node: Node, klasa: any): boolean
 	return node.klasa == nil or node.klasa == klasa
+end
+
+-- Karol 20.12 (zadanie: drzewko per klasa): statystyka, którą węzeł daje graczowi tej klasy (CLASS_STATS wyżej);
+-- poza gałęzią Stats i bez klasy — stat z danych
+function SkillTreeData.statFor(node: Node, klasa: any): string?
+	local stat = node.stat
+	local zamiana = if node.branch == "Stats" and stat and type(klasa) == "string"
+		then SkillTreeData.CLASS_STATS[klasa] else nil
+	if zamiana and zamiana[stat :: string] then
+		return zamiana[stat :: string]
+	end
+	return stat
+end
+
+-- Karol 20.12 (zadanie: drzewko per klasa): widoki węzłów Stats dla klas z CLASS_STATS — kopia węzła z inną statystyką,
+-- nazwą (numeracja I, II, III od środka w obrębie statystyki), ikoną i skrótem; reszta pól (id, heks, cena) ta sama
+local WIDOKI: { [string]: { [string]: Node } } = {}
+for klasa in pairs(SkillTreeData.CLASS_STATS) do
+	local wg: { [string]: { Node } } = {}
+	for _, id in ipairs(SkillTreeData.Order.Player or {}) do
+		local n = SkillTreeData.Nodes[id]
+		local eff = SkillTreeData.statFor(n, klasa)
+		if n.branch == "Stats" and eff and STAT_NAZWA[eff] then
+			wg[eff] = wg[eff] or {}
+			table.insert(wg[eff], n)
+		end
+	end
+	local widoki: { [string]: Node } = {}
+	for eff, lista in pairs(wg) do
+		table.sort(lista, function(a: Node, b: Node): boolean
+			if a.depth ~= b.depth then
+				return a.depth < b.depth
+			end
+			return a.id < b.id
+		end)
+		for k, n in ipairs(lista) do
+			local nazwa = STAT_NAZWA[eff] .. " " .. (RZYMSKIE[k] or tostring(k))
+			if eff ~= n.stat or nazwa ~= n.name then
+				local kopia: any = {}
+				for pole, v in pairs(n :: any) do
+					kopia[pole] = v
+				end
+				kopia.stat, kopia.name, kopia.icon, kopia.label = eff, nazwa, STAT_IKONA[eff] or n.icon, (LABELS :: any)[eff]
+				widoki[n.id] = kopia :: Node
+			end
+		end
+	end
+	WIDOKI[klasa] = widoki
+end
+
+-- węzeł tak, jak widzi go gracz klasy `klasa` (okno drzewka: nazwa, ikona, opis; ten sam id) — bez zmiany: ten sam węzeł
+function SkillTreeData.forPlayer(node: Node, klasa: any): Node
+	local w = if type(klasa) == "string" then WIDOKI[klasa] else nil
+	return (w and w[node.id]) or node
 end
 
 -- dostępny = rodzic kupiony (węzeł startowy zawsze dostępny)
@@ -449,12 +526,14 @@ function SkillTreeData.reqMet(node: Node, player: Player?): boolean
 end
 
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)
-function SkillTreeData.sums(levels: { [string]: number }): { [string]: number }
+-- Karol 20.12 (zadanie: drzewko per klasa): `klasa` (atrybut Class) — węzły Stats liczą się do statystyki klasy (statFor)
+function SkillTreeData.sums(levels: { [string]: number }, klasa: any?): { [string]: number }
 	local sums: { [string]: number } = {}
 	for id, lvl in pairs(levels) do
 		local node = SkillTreeData.Nodes[id]
 		if node and node.stat and not node.soon and not node.hidden and type(lvl) == "number" and lvl > 0 then
-			sums[node.stat] = (sums[node.stat] or 0) + node.per * math.min(lvl, node.max)
+			local stat = SkillTreeData.statFor(node, klasa) :: string
+			sums[stat] = (sums[stat] or 0) + node.per * math.min(lvl, node.max)
 		end
 	end
 	return sums

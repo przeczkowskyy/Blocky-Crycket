@@ -1091,8 +1091,11 @@ local function render(animate: string?, pulseId: string?)
 		end
 	end
 	local nowShown = {}
+	local klasa = player:GetAttribute("Class")
 	for _, id in ipairs(order) do
-		local node = Data.Nodes[id]
+		-- Karol 20.12 (zadanie: drzewko per klasa): węzeł tak, jak widzi go klasa gracza — u Maga STRENGTH I to INT I,
+		-- u Zwiadowcy DEX I (nazwa, ikona, opis i TREE TOTAL na karcie; id, heks i cena bez zmian)
+		local node = Data.forPlayer(Data.Nodes[id], klasa)
 		local st = states[id]
 		if st then
 			nowShown[id] = true

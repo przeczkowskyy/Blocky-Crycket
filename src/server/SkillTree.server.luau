@@ -35,6 +35,11 @@ local PROCENT_MAKS, LUP_MAKS = 1, 0.5 -- granice jednego źródła w StanGracza 
 -- Karol 18.12 (zadanie: statystyki ×10): skala statystyk silnika (Walka/Dane, stale.skala_statystyk) — minimum
 -- „liczba rang” z D-267 to dawne punkty, więc w walce rangi × SKALA (balans bez zmian)
 local SKALA = ((require(script.Parent:WaitForChild("Walka"):WaitForChild("Dane")) :: any).stale.skala_statystyk or 1) :: number
+-- Karol 20.12 (zadanie: drzewko per klasa): opis węzła w oknie mówi „at least +STAT_SCALE” — ma się zgadzać z silnikiem
+if (Data :: any).STAT_SCALE ~= SKALA then
+	warn("[SkillTree] SkillTreeData.STAT_SCALE (" .. tostring((Data :: any).STAT_SCALE) .. ") różny od skali silnika ("
+		.. tostring(SKALA) .. ") — opis minimum premii w oknie drzewka kłamie")
+end
 local ATR_ZNALEZISKO = "DrzewkoZnalezisko" -- LUCKY FIND (D-276 D): % szansy na dodatkowy łup po wygranej walce
 local ATR_PORADNIKA = "PoradnikTrwa" -- Karol 17.12 (D-297): poradnik trwa (swiat/poradnik, atrybuty.trwa)
 
@@ -76,29 +81,32 @@ end
 
 ------------------------------------------------------------ premie
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)
-local function sumy(levels: { [string]: number }): { [string]: number }
+-- Karol 20.12 (zadanie: drzewko per klasa): węzły Stats liczą się do statystyki klasy gracza (Data.statFor, CLASS_STATS)
+local function sumy(levels: { [string]: number }, klasa: any): { [string]: number }
 	local sums: { [string]: number } = {}
 	for id, lvl in pairs(levels) do
 		local node = Data.Nodes[id]
 		if node and node.stat and not (node :: any).soon and type(lvl) == "number" and lvl > 0 then
-			sums[node.stat] = (sums[node.stat] or 0) + node.per * math.min(lvl, node.max)
+			local stat = Data.statFor(node, klasa) :: string
+			sums[stat] = (sums[stat] or 0) + node.per * math.min(lvl, node.max)
 		end
 	end
 	return sums
 end
 
 -- liczba kupionych rang na statystykę (węzły statystyki + „wszystkie statystyki”) — dolna granica premii (wariant b)
-local function rangiStatystyk(levels: { [string]: number }): { [string]: number }
+local function rangiStatystyk(levels: { [string]: number }, klasa: any): { [string]: number }
 	local r: { [string]: number } = {}
 	local wszystkie = 0
 	for id, lvl in pairs(levels) do
 		local node = Data.Nodes[id]
 		if node and node.stat and not (node :: any).soon and type(lvl) == "number" and lvl > 0 then
 			local n = math.min(math.floor(lvl), node.max)
-			if node.stat == "AllStats" then
+			local stat = Data.statFor(node, klasa) :: string -- Karol 20.12 (zadanie: drzewko per klasa)
+			if stat == "AllStats" then
 				wszystkie += n
 			else
-				r[node.stat] = (r[node.stat] or 0) + n
+				r[stat] = (r[stat] or 0) + n
 			end
 		end
 	end
@@ -111,7 +119,8 @@ local function rangiStatystyk(levels: { [string]: number }): { [string]: number 
 end
 
 local function applyBonuses(player: Player, levels: { [string]: number })
-	local sums = sumy(levels)
+	local klasa = player:GetAttribute("Class") -- Karol 20.12 (zadanie: drzewko per klasa): Mag INT, Zwiadowca DEX
+	local sums = sumy(levels, klasa)
 	local bylo = opublikowane[player] or {}
 	local jest: { [string]: boolean } = {}
 	for stat, v in pairs(sums) do
@@ -134,7 +143,7 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 	-- Baza = atrybut statystyki gracza (stan gracza, bez modyfikatorów); zmiana bazy przelicza premię.
 	local procent, lup = {}, {}
 	local wszystkie = (sums.AllStats or 0) / 100
-	local rangi = rangiStatystyk(levels)
+	local rangi = rangiStatystyk(levels, klasa)
 	for _, stat in ipairs(STATS) do
 		local p = math.min((sums[stat] or 0) / 100 + wszystkie, PROCENT_MAKS)
 		if p > 0 then
@@ -294,20 +303,25 @@ end)
 -- żeby seria zmian po awansie dała jedno przeliczenie)
 local przeliczanie: { [Player]: boolean } = {}
 local function sledzBaze(p: Player)
-	for _, stat in ipairs(STATS) do
-		p:GetAttributeChangedSignal(stat):Connect(function()
-			if not loaded[p] or przeliczanie[p] then
-				return
+	-- Karol 20.12 (zadanie: drzewko per klasa): jedno przeliczenie dla zmiany bazy statystyk i zmiany klasy (niżej)
+	local function przelicz()
+		if not loaded[p] or przeliczanie[p] then
+			return
+		end
+		przeliczanie[p] = true
+		task.delay(0.3, function()
+			przeliczanie[p] = nil
+			if loaded[p] and p.Parent then
+				applyBonuses(p, czyste(levelsOf(p)))
 			end
-			przeliczanie[p] = true
-			task.delay(0.3, function()
-				przeliczanie[p] = nil
-				if loaded[p] and p.Parent then
-					applyBonuses(p, czyste(levelsOf(p)))
-				end
-			end)
 		end)
 	end
+	for _, stat in ipairs(STATS) do
+		p:GetAttributeChangedSignal(stat):Connect(przelicz)
+	end
+	-- Karol 20.12 (zadanie: drzewko per klasa): węzły Stats dają statystykę klasy (Mag INT, Zwiadowca DEX), więc klasa
+	-- ustawiona po wczytaniu drzewka (wybór klasy, profil, nowa gra) przelicza premie — kupione węzły idą za klasą
+	p:GetAttributeChangedSignal("Class"):Connect(przelicz)
 end
 
 -- Karol 17.12 (D-297, zastrzeżenie agenta): gracz, który poradnik skończył (albo go nie dostał: weteran D-280) zanim
