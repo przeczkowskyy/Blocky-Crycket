@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-20T22:35:51+01:00",
+ "aktualizacja": "2026-12-20T22:48:19+01:00",
  "prace": [
   {
    "id": "gory-potwory",
    "tytul": "Gory: poprawki Kamiennego Pasterza i szkice czterech potworow",
    "stan": "w_toku",
-   "etap": "Pasterz szkic 3 czeka na ocene",
+   "etap": "Cztery potwory Gor: szkice",
    "start": "2026-12-20T22:16:54+01:00",
-   "koniec_szacowany": "2026-12-21T00:05:51+01:00",
-   "aktualizacja": "2026-12-20T22:35:51+01:00",
+   "koniec_szacowany": "2026-12-21T00:48:19+01:00",
+   "aktualizacja": "2026-12-20T22:48:19+01:00",
    "obszary": [
     "swiat/gory_potwory/**"
    ],
