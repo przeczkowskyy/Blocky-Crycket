@@ -622,36 +622,55 @@ PE = {"a": "C47A32", "aj": "E5A456", "ad": "8E5220",                            
 SC_ = ZestawEpik("pustynia_epik_skarabeusz", "Pancerz Skarabeusza", "wojownik", ARKUSZ_E, PE, NEON_E, NEON2_E, uszy="a")
 
 
+# Karol 21.12 (zadanie: kaptury Pustyni v3) — dawny SZ.skorupa + SZ.sklepienie (walec z wieczkiem, z tyłu „wiaderko”)
+# zastąpiony kroplą v3. Ikona pokazuje metalowy hełm, nie tkaninę: ta sama bryła co kaptur v3 (KP.KAPTUR, z boku łuk do
+# karku), ale bez fałd i bez zwoju pod brodą — gładka miedź, gruby rant otworu na twarz (policzki jak na ikonie),
+# metalowy rąbek u dołu, wypukłe żebro elytr w tonie miedzi (bez ciemnego rowka — pionowy pas czytał się jak ściana).
 def skarabeusz_helm():
+    """Hełm Skarabeusza (v3): miedziana kropla z rantem wokół twarzy, żebro elytr od czoła przez czubek do potylicy,
+    dwie czułki z kulkami, fioletowy romb w miedzianej oprawie nad czołem (świeci: Swiec_Ametyst)."""
+    from swiat.postacie import zbroje_gladkie_kaptury as KP
     S = "Helm"
-    cz = SZ.skorupa(S, "a", "aj", "ad", rant="ad", policzki="aj", plyty=0)
-    cz += SZ.sklepienie(S, "a", "aj", rant="ad", wys=SZCZYT_E, tony=[{"ny": [0.5, 1.0], "ton": "aj"}])
-    cz.append(SZ.opaska(S, "ad", y=3.1, pol=0.09, wys=0.04, tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))
-    # policzkowe klapy po bokach otworu na twarz (rant jaśniejszy), jak złoty rant otworu w ikonie
-    cz += obie(loft(S, [(0.97, 1.95, 0.4), (1.0, 2.45, 0.45), (0.99, 3.05, 0.52)], [0.13, 0.145, 0.13],
-                    [0.24, 0.26, 0.28], "a", n=2.4, segm=12, kopula=0.4, ile=7,
-                    tony=[{"kat": [240, 300], "ton": "aj"}, {"y": [1.9, 2.02], "ton": "ad"}]))
-    # grzbiet elytr: ciemny rowek środkiem kopuły (od czoła do karku)
-    gora = [_kp(270, t, -0.012) for t in (0.45, 0.7, 0.9)] + [(0.0, SZCZYT + 0.05, -0.02)] + \
-        [_kp(90, t, -0.012) for t in (0.9, 0.7, 0.45)]
-    cz.append(loft(S, gora, 0.05, 0.045, "ad", n=2.4, segm=6, szer=(1, 0, 0), kopula=0.5, ile=13,
-                   bez_decymacji=True))
-    # czułki: cienkie pręty z czoła w górę i na zewnątrz, kulki na końcach
+    # okrąglejsza niż kaptur (wykładnik n mniejszy — metal bez fałd z n kaptura czytał się z tyłu jak skrzynka, runda 1);
+    # dół zostaje prawie prostokątny (obejmuje dolne rogi klocka głowy), na y 3,02–3,42 n jak w kapturze (przednie górne
+    # rogi klocka głowy pod rantem — zapas pokrycia ≥ 0,05)
+    # N na y 3,30–3,42 = 4,6 / 4,4 (pełniejsze przednie rogi: zapas nad rogiem głowy ≥ 0,05; było 4,3 / 4,1 → 0,0496)
+    O = KP.Oslona(**dict(KP.KAPTUR, N=[5.5, 5.0, 3.8, 3.1, 3.0, 3.5, 3.8, 4.6, 4.4, 3.3, 3.0, 2.7, 2.5, 2.35, 2.25, 2.15,
+                                        2.1]))
+    cz, O = KP.kaptur_miekki(S, "a", "aj", "ad", wnetrze="c", oslona=O, brzeg=KP.BRZEG_V3, faldy=False, zwoj=False,
+                             ile_brzegu=21, brzeg_staly=True, segm=32, kopula=0.3, swiatlo=0.86,
+                             tony=[{"ny": [-1.0, -0.6], "ton": "ad"}])
+    cz += KP.rabek_i_faldy(S, O, "a", "aj", "ad", y_rabka=1.87, faldy=(), boki=False, r_rabka=0.055, ile_rabka=1.0,
+                           segm=8)                                                   # rąbek z tyłu i po bokach
+    # pokrywy skrzydeł (elytra) na tyle hełmu: dwie wypukłe płyty od czubka do karku, zbiegające się ku dołowi;
+    # między nimi żebro — sylwetka skarabeusza zamiast płaskiej ściany
     for zn in (1, -1):
-        p0 = _cpe(0.36 * zn, 3.55, 0.01)
-        pts = [p0, (p0[0] + 0.1 * zn, p0[1] + 0.45, p0[2] + 0.08), (p0[0] + 0.24 * zn, p0[1] + 0.9, p0[2] + 0.12),
-               (p0[0] + 0.28 * zn, p0[1] + 1.2, p0[2] + 0.1)]
+        cz.append(O.grzbiet(S, 90 - 26 * zn, 90 - 13 * zn, 3.74, 2.2, [0.2, 0.4, 0.2], [0.025, 0.05, 0.025], "a",
+                            zanurz=0.02, segm=10, ile_loftu=11, tony=[{"ny": [0.35, 1.0], "ton": "aj"},
+                                                                      {"ny": [-1.0, -0.55], "ton": "ad"}]))
+    # żebro elytr: od czoła przez czubek do karku — wypukłe, w tonie miedzi z jasnym grzbietem
+    zebro = [O.punkt(270, y, 0.0) for y in (3.58, 3.70, 3.80)] + [(0.0, 3.905, -0.13)] + \
+        [O.punkt(90, y, 0.03) for y in (3.80, 3.62, 3.3, 2.9, 2.4)]
+    cz.append(loft(S, zebro, 0.045, 0.04, "a", n=2.4, segm=8, szer=(1, 0, 0), kopula=0.5, ile=19, bez_decymacji=True,
+                   tony=[{"ny": [0.55, 1.0], "ton": "aj"}, {"n": [0, 0, -1, 0.75], "ton": "aj"}]))
+    # czułki: cienkie pręty z czoła w górę i na zewnątrz, kulki na końcach (przed uszami — uszy z ≤ 0,18)
+    for zn in (1, -1):
+        p0 = O.punkt(270 + 13 * zn, 3.62, -0.01)
+        pts = [p0, (p0[0] + 0.1 * zn, p0[1] + 0.45, p0[2] + 0.06), (p0[0] + 0.24 * zn, p0[1] + 0.88, p0[2] + 0.09),
+               (p0[0] + 0.28 * zn, p0[1] + 1.16, p0[2] + 0.07)]
         cz.append(loft(S, pts, [0.05, 0.04, 0.035, 0.03], [0.05, 0.04, 0.035, 0.03], "ad", segm=8,
                        konce=("kopula", "kopula"), ile=9, bez_decymacji=True,
                        tony=[{"t": [0.0, 0.2], "ton": "a"}]))
         cz.append(kula(S, pts[-1], 0.1, "a", segm=10, n=6, tony=[{"ny": [0.3, 1.0], "ton": "aj"}]))
-    # fioletowy romb na czole w miedzianej oprawie
-    cz.append(kula(S, _cpe(0.0, 3.5, -0.01), 0.2, "ad", skala=(0.8, 1.0, 0.3), segm=12, n=6))
-    cz.append(_ametyst(_cpe(0.0, 3.5, 0.04), 0.115, 0.165))
-    zf = _cpe(0.0, 3.5)[2]
+    # fioletowy romb w miedzianej oprawie na środku rantu nad czołem (jak na ikonie: nad otworem na twarz)
+    pg = (0.0, 3.25, 0.975)
+    cz.append(kula(S, pg, 0.21, "ad", skala=(0.78, 1.0, 0.3), rot=(-12, 0, 0), segm=12, n=6,
+                   tony=[{"ny": [0.6, 1.0], "ton": "a"}]))
+    gem = (0.0, 3.255, 1.025)
+    cz.append(_ametyst(gem, 0.12, 0.17, rot=(-12, 0, 0)))
     return SC_.rzecz("helm", "Hełm Skarabeusza", "Scarab Helm", (40, 30, 480, 510),
-                     {S: _s("Head", 5000), SA: _s("Head", 100, NEON_E)}, cz,
-                     {"Efekt_Iskry": (0.0, 3.5, zf + 0.15)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
+                     {S: _s("Head", 5500), SA: _s("Head", 100, NEON_E)}, cz,
+                     {"Efekt_Iskry": (0.0, gem[1], gem[2] + 0.12)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
                      uszy=SC_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
 
@@ -778,25 +797,23 @@ def _kwiat_plaski(S, srodek, r, ile=8, ton_a="f", ton_aj="fj", ton_b="v", ton_bj
     return cz
 
 
+# Karol 21.12 (zadanie: kaptury Pustyni v3) — w grze od wdrożenia; dawny SZ.kaptur (walec, „wiaderko”) usunięty
 def cierniogon_helm():
+    """Miękki kaptur z fałdami (zbroje_gladkie_kaptury.kaptur_miekki, v3 przyjęte przez Karola 21.12): sylwetka
+    kropli (KP.KAPTUR) — z tyłu i z boku zwęża się do karku, fałdy wachlarzem zbiegają się do karku (KP.FALDY_V3), brzeg
+    KP.BRZEG_V3 przykrywa pas czoła; łuk z kaktusowych kulek na większym promieniu niż przy starym walcu."""
+    from swiat.postacie import zbroje_gladkie_kaptury as KP
     S = "Helm"
-    cz = SZ.kaptur(S, "g", "gj", "gd", rant="gd", szpic=0.0, kolnierz=False, wys=3.66)
-    # kołnierz tylko na barkach i karku (jak w kaptur_bez_maski, helmy_nowe.py): domyślny wystawał z przodu (z 0,87)
-    # przed głowę kota i zasłaniał pyszczek i brodę; tu przód schowany w głowie (z ≤ 0,57)
-    cz.append(loft(S, [(0, 1.86, -0.25), (0, 1.92, -0.25), (0, 1.99, -0.27)], [1.18, 1.22, 1.1], [0.79, 0.82, 0.72],
-                   "g", n=2.6, segm=28, kopula=0.35, ile=6,
-                   tony=[{"ny": [0.45, 1.0], "ton": "gj"}, {"ny": [-1.0, -0.5], "ton": "gd"}]))
-    # łuk z kaktusowych kulek wokół kaptura (ogon skorpiona): od prawego boku nad ramieniem, przez wierzch, do lewego
-    # górnego rogu; kulki maleją, między nimi cienka łodyga
-    R0, CY, CZ_ = 1.34, 3.02, -0.5
+    cz, _O = KP.kaptur_miekki(S, "g", "gj", "gd", wnetrze="c", brzeg=KP.BRZEG_V3, faldy_kw=KP.FALDY_V3, bruzdy=(),
+                              ile_brzegu=21, ile_zwoju=9, brzeg_staly=True, segm=32, kopula=0.3, swiatlo=0.86)
+    R0, CY, CZ_ = 1.46, 3.0, -0.56                    # łuk szerszy niż przy starym walcu: kulki nie toną w tkaninie
     pts, rr, k = [], [], math.radians(-34.0)
     r_a, r_b = 0.2, 0.095
     while k < math.radians(128.0):
         t = (k - math.radians(-34.0)) / math.radians(162.0)
-        r = r_a + (r_b - r_a) * t
         pts.append((R0 * math.cos(k), CY + R0 * math.sin(k), CZ_))
-        rr.append(r)
-        k += 1.45 * (r + (r_a + (r_b - r_a) * min(1.0, t + 0.06))) / 2.0 / R0
+        rr.append(r_a + (r_b - r_a) * t)
+        k += 1.45 * (rr[-1] + (r_a + (r_b - r_a) * min(1.0, t + 0.06))) / 2.0 / R0
     for (px, py, pz), r in zip(pts, rr):
         cz.append(kula(S, (px, py, pz), r, "k", segm=9, n=5,
                        tony=[{"ny": [0.45, 1.0], "ton": "kj"}, {"ny": [-1.0, -0.6], "ton": "kd"}]))
@@ -807,7 +824,7 @@ def cierniogon_helm():
                       szer=(0.7, 0.7, 0.0), grub=0.03, tony=[{"t": [0.45, 1.0], "ton": "pj"}]))
     sw = [kula(SA, (ke[0] - 0.12, ke[1] + 0.12, ke[2] + 0.19), 0.045, "n", skala=(1.0, 1.0, 0.7), segm=8, n=4)]
     return CG_.rzecz("helm", "Kaptur Cierniogona", "Thorntail Hood", (40, 500, 520, 1010),
-                     {S: _s("Head", 5000), SA: _s("Head", 60, NEON_E)}, cz + sw,
+                     {S: _s("Head", 5500), SA: _s("Head", 60, NEON_E)}, cz + sw,
                      {"Efekt_Iskry": (ke[0] - 0.12, ke[1] + 0.12, ke[2] + 0.3)}, {SA: {"neon": NEON_E, "puls": 0.6}}, "puls",
                      uszy=CG_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
@@ -1103,46 +1120,30 @@ PRK = {"a": "EE9A80", "aj": "FBBDA3", "ad": "C26E56",                           
 KR_ = ZestawRzadki("pustynia_rzadki_karawana", "Straż Karawany", "wojownik", ARKUSZ_RW, PRK, "FFFFFF", "FFFFFF", uszy="e")
 
 
-_TF = [0.0, 0.12, 0.3, 0.48, 0.64, 0.78, 0.9, 1.0]
-_FF = [0.985, 1.01, 1.0, 0.95, 0.86, 0.72, 0.52, 0.28]
-
-
-def _ff(t):
-    t = min(1.0, max(0.0, t))
-    i = max(j for j in range(len(_TF) - 1) if _TF[j] <= t)
-    return _FF[i] + (_FF[i + 1] - _FF[i]) * (t - _TF[i]) / (_TF[i + 1] - _TF[i])
-
-
-def _cpt(x, y, wys=0.0, okap=3.06, szczyt=4.05, n=2.4):
-    """Punkt na przedniej ścianie okrągłej kopuły turbanu (jak SZ.czolo_pkt, własna tabela promieni)."""
-    ff = _ff((y - okap) / (szczyt - okap))
-    a = 1.17 * ff
-    px, pz = SZ.czolo(max(-0.97 * a, min(0.97 * a, x)), a=a, b=1.05 * ff, cz=-0.02, n=n, wys=wys)
-    return (px, y, pz)
-
-
+# Karol 21.12 (zadanie: kaptury Pustyni v3) — w grze od wdrożenia; dawna kopuła na SZ.skorupa („wiaderko”) usunięta
 def karawana_helm():
+    """Zawój (zbroje_gladkie_kaptury.zawoj, v3 przyjęte przez Karola 21.12): chusta na tyle i bokach głowy zwężona
+    do karku (KP.CHUSTA), okrągła kopuła (KP.KOPULA_ZAWOJU), cztery zwoje skośne na przemian (KP.ZWOJE_V3), fałdy
+    chusty wachlarzem do karku, szal pod brodą z końcem na prawym boku; złoty medalion na styku zwojów, nad brwiami
+    mała złota blaszka (bez nosala — twarz odsłonięta)."""
+    from swiat.postacie import zbroje_gladkie_kaptury as KP
     S = "Helm"
-    cz = SZ.skorupa(S, "a", "aj", "ad", rant="ad", policzki=None, plyty=0)
-    # okrągła kopuła turbanu (wyższa i bardziej zaokrąglona niż domyślne sklepienie): sześć zwojów jako pasy tonu
-    okap, szczyt = 3.06, 4.05
-    cz.append(loft(S, [(0, okap + (szczyt - okap) * t, -0.02) for t in _TF], [1.17 * f for f in _FF],
-                   [1.05 * f for f in _FF], "a", n=2.4, segm=32, konce=("plaski", "kopula"), kopula=0.5, ile=14,
-                   bez_decymacji=True, tony=[{"ny": [0.55, 1.0], "ton": "aj"}, {"y": [okap - 0.16, okap + 0.06], "ton": "ad"}]))
-    # zwoje turbanu: dwie ukośne wstęgi na czole (przeciwne skosy) i zwój nad brwiami
-    for x0, y0, x1, y1, ton in ((-0.9, 3.0, 0.9, 3.4, "aj"), (-0.9, 3.5, 0.9, 3.15, "ad"), (-0.7, 3.75, 0.7, 3.62, "aj")):
-        pts = [_cpt(x0 + (x1 - x0) * i / 8.0, y0 + (y1 - y0) * i / 8.0, 0.035) for i in range(9)]
-        cz.append(loft(S, pts, 0.05, 0.1, ton, segm=6, szer=(0, 0, 1), kopula=0.5, ile=17,
-                       tony=[{"ny": [0.5, 1.0], "ton": "aj"}], bez_decymacji=True))
-    cz.append(SZ.opaska(S, "a", y=3.0, pol=0.1, wys=0.05, tony=[{"ny": [0.4, 1.0], "ton": "aj"}]))
-    # złota blaszka z owalnym klejnotem na czole
-    cz.append(kula(S, _cpt(0.0, 3.4, 0.03), 0.2, "g", skala=(0.85, 1.2, 0.4), segm=12, n=6,
-                   tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
-    cz.append(kula(S, _cpt(0.0, 3.4, 0.08), 0.115, "gj", skala=(0.85, 1.2, 0.4), segm=10, n=5))
-    cz.append(_kolnierz_tyl(S, "a", "aj", "ad"))
-    cz.append(_ogon_szala(S, "a", "aj"))
+    cz, K = KP.zawoj(S, "a", "aj", "ad", wnetrze="c", zwoje=KP.ZWOJE_V3, bruzdy=(),
+                     faldy_kw=dict(KP.FALDY_V3, y_gora=2.98, glebia=1.1, boki=False), ile_zwoju=29, segm_zwoju=10,
+                     ile_wstegi=11, segm=32, swiatlo=0.86)
+    p = K.punkt(270, 3.31, 0.2)                                                 # medalion na skrzyżowaniu zwojów
+    cz.append(kula(S, p, 0.2, "g", skala=(0.85, 1.2, 0.4), segm=12, n=6, tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    cz.append(kula(S, (p[0], p[1], p[2] + 0.05), 0.115, "gj", skala=(0.85, 1.2, 0.4), segm=10, n=5))
+    q = K.punkt(270, 3.07, 0.14)                                                # blaszka nad brwiami
+    cz.append(kula(S, q, 0.13, "g", skala=(1.45, 0.62, 0.35), segm=12, n=6, tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    # koniec szala: wychodzi spod chusty na prawym boku szyi, zwisa w tył i w dół za barkiem (wstęga płaska bokiem
+    # do głowy — tak kontrola nie myli znaku głębokości przy detalach twarzy, pilot 18.12)
+    cz.append(loft(S, [(-1.24, 1.98, 0.02), (-1.37, 1.86, -0.3), (-1.32, 1.6, -0.64), (-1.12, 1.28, -0.88)],
+                   [0.2, 0.22, 0.24, 0.2], [0.04, 0.04, 0.036, 0.03], "a", n=2.2, segm=10, szer=(0, 0, 1),
+                   konce=("kopula", "szpic"), kopula=0.5, ile=11, tony=[{"ny": [0.3, 1.0], "ton": "aj"},
+                                                                       {"y": [1.2, 1.42], "ton": "ad"}]))
     return KR_.rzecz("helm", "Turban Strażnika Karawany", "Caravan Guard Turban", (80, 1040, 415, 1505),
-                     {S: _s("Head", 5000)}, cz, {}, {}, None, uszy=KR_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+                     {S: _s("Head", 5500)}, cz, {}, {}, None, uszy=KR_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
 
 def karawana_klata():
@@ -1234,21 +1235,41 @@ PRD = {"a": "EBD2A8", "aj": "F8E6C6", "ad": "BFA074",                           
 DR_ = ZestawRzadki("pustynia_rzadki_wydmy", "Biegacz Wydm", "zwiadowca", ARKUSZ_RZ, PRD, "FFFFFF", "FFFFFF", uszy="a")
 
 
+# Karol 21.12 (zadanie: kaptury Pustyni v3) — dawny SZ.kaptur (walec z wieczkiem, „wiaderko”) zastąpiony kaptur_miekki v3
 def wydmy_helm():
+    """Kaptur Biegacza Wydm (v3): kremowy miękki kaptur jak Cierniogon v3 (kropla, fałdy wachlarzem do karku, brzeg
+    BRZEG_V3), szal pod brodą (dwa wałki zwoju) z końcem zwisającym za prawym barkiem; gogle podsunięte na czoło:
+    dwie oprawki ze szkłami na brzegu kaptura, mostek i pasek po kapturze — skośnie w dół do potylicy (nie pozioma
+    obręcz, która z tyłu czytała się jak brzeg wiaderka)."""
+    from swiat.postacie import zbroje_gladkie_kaptury as KP
     S = "Helm"
-    cz = SZ.kaptur(S, "a", "aj", "ad", rant="ad", szpic=0.0, kolnierz=False, wys=3.66)
-    cz.append(_kolnierz_tyl(S, "a", "aj", "ad"))
-    cz.append(_ogon_szala(S, "a", "aj", x=-0.5))
-    # gogle podsunięte na czoło: pasek wokół głowy, dwie oprawki i szkła (oczy kota zostają odsłonięte)
-    cz.append(SZ.obrecz(S, "b", y0=3.06, y1=3.22, jasny="bj"))
+    cz, O = KP.kaptur_miekki(S, "a", "aj", "ad", wnetrze="c", brzeg=KP.BRZEG_V3, faldy_kw=KP.FALDY_V3, bruzdy=(),
+                             ile_brzegu=21, ile_zwoju=9, brzeg_staly=True, segm=32, kopula=0.3, swiatlo=0.86)
+    # paski gogli: od oprawek po skroniach kaptura do nitów przed uszami (runda 1: pasek dookoła głowy był z tyłu
+    # poziomą obręczą jak brzeg wiaderka)
     for zn in (1, -1):
-        p = _cpr(0.44 * zn, 3.34, 0.0)
-        cz.append(kula(S, p, 0.27, "b", skala=(1.0, 0.82, 0.42), segm=14, n=6, tony=[{"ny": [0.5, 1.0], "ton": "bj"}]))
-        cz.append(kula(S, (p[0], p[1], p[2] + 0.065), 0.19, "q", skala=(1.0, 0.82, 0.35), segm=14, n=6,
-                       tony=[{"ny": [0.4, 1.0], "ton": "qj"}]))
-    cz.append(kula(S, _cpr(0.0, 3.34, 0.03), 0.07, "bd", skala=(1.2, 0.8, 0.5), segm=8, n=4))
+        pas = [O.punkt(270 + zn * k, 3.47 - 0.11 * (k - 20) / 30.0, 0.012) for k in (20, 27, 34, 42, 50)]
+        cz.append(loft(S, pas, 0.06, 0.026, "b", n=2.4, segm=8, szer=(0, 1, 0), konce=("kopula", "kopula"),
+                       kopula=0.5, ile=9, bez_decymacji=True, tony=[{"ny": [0.3, 1.0], "ton": "bj"}]))
+        cz.append(kula(S, O.punkt(270 + zn * 50, 3.36, 0.03), 0.055, "g", skala=(1.0, 1.0, 0.6), segm=8, n=5,
+                       rot=(0, -40 * zn, 0), tony=[{"ny": [0.4, 1.0], "ton": "gj"}]))
+    # gogle: oprawki i szkła na brzegu kaptura nad oczami (oczy kota do y 2,94 zostają odsłonięte)
+    for zn in (1, -1):
+        p = O.punkt(270 + 17 * zn, 3.47, 0.06)
+        p = (p[0], p[1], p[2] + 0.05)
+        cz.append(kula(S, p, 0.25, "b", skala=(1.0, 0.8, 0.42), rot=(-22, 0, 0), segm=14, n=6,
+                       tony=[{"ny": [0.5, 1.0], "ton": "bj"}]))
+        cz.append(kula(S, (p[0], p[1] + 0.012, p[2] + 0.06), 0.175, "q", skala=(1.0, 0.8, 0.35), rot=(-22, 0, 0),
+                       segm=14, n=6, tony=[{"ny": [0.4, 1.0], "ton": "qj"}]))
+    m = O.punkt(270, 3.47, 0.06)
+    cz.append(kula(S, (m[0], m[1], m[2] + 0.06), 0.075, "bd", skala=(1.2, 0.8, 0.5), rot=(-22, 0, 0), segm=8, n=4))
+    # koniec szala: spod zwoju na prawym boku szyi, w tył i w dół za barkiem (jak w turbanie Strażnika Karawany)
+    cz.append(loft(S, [(-1.2, 1.94, 0.06), (-1.34, 1.84, -0.28), (-1.3, 1.6, -0.62), (-1.1, 1.3, -0.86)],
+                   [0.18, 0.2, 0.22, 0.18], [0.04, 0.04, 0.036, 0.03], "a", n=2.2, segm=10, szer=(0, 0, 1),
+                   konce=("kopula", "szpic"), kopula=0.5, ile=11, tony=[{"ny": [0.3, 1.0], "ton": "aj"},
+                                                                       {"y": [1.22, 1.42], "ton": "ad"}]))
     return DR_.rzecz("helm", "Kaptur Biegacza Wydm", "Dune Runner Hood", (85, 1160, 420, 1655),
-                     {S: _s("Head", 4800)}, cz, {}, {}, None, uszy=DR_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+                     {S: _s("Head", 5500)}, cz, {}, {}, None, uszy=DR_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
 
 def wydmy_klata():
@@ -1873,27 +1894,50 @@ PZ6 = {"a": "EDA987", "aj": "F8C4A6", "ad": "C27B60", "u": "F0A6B4",
 ZW_ = ZestawZwykly("pustynia_zwykly_zaklinacz", "Zaklinacz Węży", "mag", ARKUSZ_ZM, PZ6, "FFFFFF", "FFFFFF", uszy="a")
 
 
+# Karol 21.12 (zadanie: kaptury Pustyni v3) — dawny SZ.kaptur z naklejonymi wstęgami („wiaderko”) zastąpiony zawojem v3
 def zaklinacz_helm():
+    """Turban Zaklinacza Węży (v3): zawój jak turban Strażnika Karawany v3 (chusta zwężona do karku, okrągła kopuła,
+    cztery zwoje skośne na przemian, szal pod brodą), bez medalionu — styki zwojów chowa supeł tkaniny nad czołem
+    (na ikonie zakładka) i wąż; luźny koniec turbanu zwisa za lewym barkiem (na ikonie po prawej stronie obrazka).
+    Wąż jak na ikonie: na wierzchu z przodu po lewej stronie kota (prawa strona obrazka), łeb uniesiony w bok —
+    przed uchem (uszy z ≤ 0,18), nie przez nie."""
+    from swiat.postacie import zbroje_gladkie_kaptury as KP
     S = "Helm"
-    cz = SZ.kaptur(S, "a", "aj", "ad", rant="ad", szpic=0.0, kolnierz=False, wys=3.66)
-    cz.append(_kolnierz_tyl(S, "a", "aj", "ad"))
-    # zwoje turbanu: dwie ukośne wstęgi na czole i zwój nad brwiami (jak w turbanie Strażnika Karawany)
-    for x0, y0, x1, y1, ton in ((-0.9, 3.0, 0.9, 3.4, "aj"), (-0.9, 3.5, 0.9, 3.15, "ad"), (-0.7, 3.62, 0.7, 3.5, "aj")):
-        pts = [SZ.czolo_pkt(x0 + (x1 - x0) * i / 8.0, y0 + (y1 - y0) * i / 8.0, 0.035, szczyt=3.66) for i in range(9)]
-        cz.append(loft(S, pts, 0.05, 0.1, ton, segm=6, szer=(0, 0, 1), kopula=0.5, ile=17,
-                       tony=[{"ny": [0.5, 1.0], "ton": "aj"}], bez_decymacji=True))
-    # wąż owinięty na prawej stronie głowy: ciało po kopule, głowa przy czole
-    dr = [SZ.kopula_pkt(kat, t, 0.07, wys=3.66) for kat, t in ((95, 0.65), (125, 0.6), (155, 0.5), (180, 0.45), (205, 0.38),
-                                                               (225, 0.3))]
-    cz.append(loft(S, dr, [0.05, 0.08, 0.085, 0.085, 0.08, 0.07], [0.05, 0.08, 0.085, 0.085, 0.08, 0.07], "s", n=2.0,
-                   segm=10, konce=("szpic", "kopula"), kopula=0.6, ile=14, bez_decymacji=True,
-                   tony=[{"ny": [0.5, 1.0], "ton": "sj"}] + [{"t": [0.1 + 0.16 * k, 0.17 + 0.16 * k], "ton": "sd"} for k in range(5)]))
-    gl = SZ.kopula_pkt(232, 0.26, 0.1, wys=3.66)
-    cz.append(kula(S, gl, 0.1, "s", skala=(1.0, 0.8, 1.25), segm=10, n=6, tony=[{"ny": [0.5, 1.0], "ton": "sj"}]))
-    for dx in (-0.045, 0.045):
-        cz.append(kula(S, (gl[0] + dx, gl[1] + 0.05, gl[2] + 0.11), 0.022, "c", segm=6, n=4))
+    cz, K = KP.zawoj(S, "a", "aj", "ad", wnetrze="c", zwoje=KP.ZWOJE_V3, bruzdy=(),
+                     faldy_kw=dict(KP.FALDY_V3, y_gora=2.98, glebia=1.1, boki=False), ile_zwoju=29, segm_zwoju=10,
+                     ile_wstegi=11, segm=32, swiatlo=0.86, starty=(270, 270, 270, 330))
+    # supeł tkaniny na skrzyżowaniu zwojów nad czołem i mała zakładka niżej (chowają styki zwojów)
+    p = K.punkt(270, 3.31, 0.17)
+    cz.append(kula(S, p, 0.17, "a", skala=(1.1, 1.35, 0.55), segm=12, n=6,
+                   tony=[{"ny": [0.35, 1.0], "ton": "aj"}, {"ny": [-1.0, -0.45], "ton": "ad"}]))
+    q = K.punkt(270, 3.11, 0.15)
+    cz.append(kula(S, q, 0.12, "a", skala=(1.35, 0.75, 0.55), segm=10, n=5,
+                   tony=[{"ny": [0.35, 1.0], "ton": "aj"}, {"ny": [-1.0, -0.45], "ton": "ad"}]))
+    # wąż: od wierzchu (z przodu, między uszami) w prawo i w dół po przodzie kopuły, na górnym zwoju, łeb uniesiony
+    cialo = [K.punkt(258, 3.81, 0.06), K.punkt(276, 3.79, 0.12), K.punkt(294, 3.73, 0.17), K.punkt(308, 3.66, 0.2),
+             K.punkt(320, 3.6, 0.2)]
+    e = cialo[-1]
+    cialo += [(e[0] + 0.07, e[1] + 0.1, e[2] + 0.04), (e[0] + 0.13, e[1] + 0.2, e[2] + 0.05)]
+    rr = [0.035, 0.065, 0.08, 0.085, 0.085, 0.075, 0.065]
+    cz.append(loft(S, cialo, rr, rr, "s", n=2.0, segm=10, konce=("szpic", "kopula"), kopula=0.6, ile=17,
+                   bez_decymacji=True, tony=[{"ny": [0.5, 1.0], "ton": "sj"}] +
+                   [{"t": [0.12 + 0.15 * k, 0.19 + 0.15 * k], "ton": "sd"} for k in range(5)]))
+    h = cialo[-1]
+    gl = (h[0] + 0.05, h[1] + 0.06, h[2] + 0.03)                        # łeb: patrzy w bok i do przodu
+    cz.append(kula(S, gl, 0.1, "s", skala=(1.0, 0.8, 1.3), rot=(0, 55, 0), segm=10, n=6,
+                   tony=[{"ny": [0.5, 1.0], "ton": "sj"}]))
+    d, bok = (math.sin(math.radians(55)), 0.0, math.cos(math.radians(55))), (math.cos(math.radians(55)), 0.0,
+                                                                            -math.sin(math.radians(55)))
+    for zn in (1, -1):                                                  # oczy
+        cz.append(kula(S, (gl[0] + 0.07 * d[0] + 0.045 * zn * bok[0], gl[1] + 0.055, gl[2] + 0.07 * d[2]
+                           + 0.045 * zn * bok[2]), 0.022, "c", segm=6, n=4))
+    # luźny koniec turbanu: spod chusty na lewym boku szyi, w tył i w dół za barkiem (lustro końca szala Karawany)
+    cz.append(loft(S, [(1.24, 1.98, 0.02), (1.37, 1.86, -0.3), (1.32, 1.6, -0.64), (1.12, 1.28, -0.88)],
+                   [0.2, 0.22, 0.24, 0.2], [0.04, 0.04, 0.036, 0.03], "a", n=2.2, segm=10, szer=(0, 0, 1),
+                   konce=("kopula", "szpic"), kopula=0.5, ile=11, tony=[{"ny": [0.3, 1.0], "ton": "aj"},
+                                                                       {"y": [1.2, 1.42], "ton": "ad"}]))
     return ZW_.rzecz("helm", "Turban Zaklinacza Węży", "Snake Charmer Turban", (70, 640, 455, 1055),
-                     {S: _s("Head", 4800)}, cz, {}, {}, None, uszy=ZW_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+                     {S: _s("Head", 5500)}, cz, {}, {}, None, uszy=ZW_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
 
 def zaklinacz_klata():
@@ -1979,22 +2023,36 @@ LF_ = ZestawZwykly("pustynia_zwykly_latawiec", "Puszczacz Latawców", "zwiadowca
                    uszy="a")
 
 
+# Karol 21.12 (zadanie: kaptury Pustyni v3) — dawny SZ.skorupa + SZ.sklepienie (walec z wieczkiem) zastąpiony czapką v3
 def latawiec_helm():
+    """Czapka Puszczacza Latawców (v3): czapka z łat (KP.czapka — kropla jak kaptur v3, z boku łuk do karku, niższa
+    kopuła, z tyłu kończy się na karku), sześć klinów w kolorach ikony, żółty guzik, daszek, nauszniki z dziurką
+    (miętowy po lewej stronie kota, ceglasty po prawej — jak na ikonie) i sznurki zawiązane na supeł pod brodą."""
+    from swiat.postacie import zbroje_gladkie_kaptury as KP
     S = "Helm"
-    cz = SZ.skorupa(S, "a", "aj", "ad", rant="ad", policzki=None, plyty=0)
-    panele = [{"kat": [60 * k, 60 * k + 58], "ton": c} for k, c in enumerate(("t", "y", "q", "a", "t", "y"))]
-    cz += SZ.sklepienie(S, "a", "aj", rant="ad", wys=3.62, a=1.14, b=1.02, tony=panele)
-    cz.append(kula(S, (0.0, 3.14, 0.92), 1.0, "b", skala=(0.92, 0.07, 0.5), segm=22, n=6,
-                   tony=[{"ny": [0.5, 1.0], "ton": "bj"}]))                                   # daszek
-    cz.append(kula(S, (0.0, 3.66, -0.02), 0.08, "y", segm=8, n=5))
-    for zn in (1, -1):                                                                        # klapy na uszy
-        cz.append(loft(S, [(zn * 0.95, 3.05, 0.1), (zn * 0.99, 2.6, 0.2), (zn * 0.97, 2.15, 0.3)], [0.3, 0.34, 0.26],
-                       0.05, "t", n=2.4, segm=10, szer=(0, 0, 1), konce=("kopula", "kopula"), kopula=0.5, ile=7,
-                       bez_decymacji=True, tony=[{"ny": [0.5, 1.0], "ton": "tj"}]))
-        cz.append(_rurka_z(S, [(zn * 0.98, 2.12, 0.3), (zn * 1.0, 2.0, 0.32)], 0.025, "l"))
-        cz.append(kula(S, (zn * 1.0, 1.98, 0.32), 0.05, "y", segm=8, n=5))
+    # osiem klinów: z przodu ceglasty, po lewej stronie kota miętowy, po prawej żółty (jak na ikonie); z tyłu trzy łaty
+    # zamiast jednej płaskiej (runda 2: jednolity klin na całe plecy czytał się jak ściana)
+    panele = ((270, "a"), (315, "t"), (0, "q"), (45, "y"), (90, "a"), (135, "t"), (180, "q"), (225, "y"))
+    cz, O = KP.czapka(S, "a", "aj", "ad", wnetrze="c", panele=panele, brzeg_ton="b", brzeg_jasny="bj", guzik="y",
+                      szwy="w")
+    # daszek nad oczami (oczy kota do y 2,94): spłaszczona kula, przód lekko w dół
+    cz.append(kula(S, (0.0, 3.29, 1.04), 1.0, "g", skala=(0.92, 0.065, 0.5), rot=(9, 0, 0), segm=24, n=6,
+                   tony=[{"ny": [0.5, 1.0], "ton": "gj"}, {"ny": [-1.0, -0.3], "ton": "gd"}]))
+    for zn in (1, -1):                                                  # nauszniki z dziurką
+        t, tj = ("t", "tj") if zn > 0 else ("ad", "a")
+        cz.append(loft(S, [(zn * 1.1, 2.62, 0.12), (zn * 1.12, 2.3, 0.14), (zn * 1.09, 2.02, 0.16),
+                           (zn * 1.04, 1.93, 0.17)], [0.07, 0.08, 0.075, 0.06], [0.3, 0.32, 0.28, 0.18], t, n=2.6,
+                       segm=12, szer=(1, 0, 0), konce=("kopula", "kopula"), kopula=0.5, ile=9, bez_decymacji=True,
+                       tony=[{"n": [zn, 0, 0, 0.6], "ton": tj}, {"ny": [-1.0, -0.5], "ton": "b"}]))
+        cz.append(kula(S, (zn * 1.178, 2.31, 0.14), 0.13, "w", skala=(0.3, 1.1, 0.8), segm=10, n=5))
+        cz.append(kula(S, (zn * 1.19, 2.31, 0.14), 0.095, "c", skala=(0.3, 1.1, 0.8), segm=10, n=5))
+        # sznurek od nausznika pod brodę
+        cz.append(_rurka_z(S, [(zn * 1.03, 1.95, 0.2), (zn * 0.93, 1.83, 0.45), (zn * 0.6, 1.77, 0.72),
+                               (zn * 0.14, 1.765, 0.85)], 0.022, "l"))
+        cz.append(_rurka_z(S, [(zn * 0.03, 1.75, 0.87), (zn * 0.06, 1.68, 0.9), (zn * 0.08, 1.62, 0.9)], 0.02, "l"))
+    cz.append(kula(S, (0.0, 1.765, 0.86), 0.055, "l", skala=(1.3, 1.0, 1.0), segm=8, n=5))     # supeł pod brodą
     return LF_.rzecz("helm", "Czapka Puszczacza Latawców", "Kite Flyer Cap", (15, 110, 378, 520),
-                     {S: _s("Head", 4400)}, cz, {}, {}, None, uszy=LF_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+                     {S: _s("Head", 5500)}, cz, {}, {}, None, uszy=LF_.uszy, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
 
 
 def latawiec_klata():

@@ -3743,10 +3743,22 @@
   "pustynia_epik_skarabeusz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_helm.glb",
-    "sha256": "896df0f188f804bc258e0e6e3b728717852970009141af335306a728ad4b43f8",
-    "czas": "2026-12-18 00:40",
-    "operacja": "6b93ad7b-108c-4727-a6bb-d1daf1a01179",
-    "asset": "126541883185987",
+    "sha256": "5af14fd8810a976025253cba3eff76d059cfc47ce33db03c6d11b4cd082e7384",
+    "czas": "2026-12-21 11:20",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_skarabeusz_helm.glb",
+        "sha256": "896df0f188f804bc258e0e6e3b728717852970009141af335306a728ad4b43f8",
+        "czas": "2026-12-18 00:40",
+        "operacja": "6b93ad7b-108c-4727-a6bb-d1daf1a01179",
+        "asset": "126541883185987",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "9d21cc8a-8cc4-4bcf-a495-3171c5ffe422",
+    "asset": "72896858892958",
     "moderacja": "Approved",
     "use": true
   },
@@ -3793,10 +3805,22 @@
   "pustynia_epik_cierniogon_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_helm.glb",
-    "sha256": "8ba502a3413d66a74ec6d766ffb3eeeeb7c3b92ea72e2eedcddde035b9433ba8",
-    "czas": "2026-12-18 00:40",
-    "operacja": "d9655a86-881b-4a86-a418-69f9ac525ebf",
-    "asset": "96590968112612",
+    "sha256": "f23ca360db87bb818dd72bb1ea6c8da7d42ed600c15a68fe8060556a90e12a3b",
+    "czas": "2026-12-21 11:19",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_epik_cierniogon_helm.glb",
+        "sha256": "8ba502a3413d66a74ec6d766ffb3eeeeb7c3b92ea72e2eedcddde035b9433ba8",
+        "czas": "2026-12-18 00:40",
+        "operacja": "d9655a86-881b-4a86-a418-69f9ac525ebf",
+        "asset": "96590968112612",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "835751ce-fcb1-44a2-9436-9e041c4a3672",
+    "asset": "108590457091361",
     "moderacja": "Approved",
     "use": true
   },
@@ -3893,10 +3917,22 @@
   "pustynia_rzadki_karawana_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_helm.glb",
-    "sha256": "b38d612e422e47dc9876c6bf5a43a2d9285a2575306bf0dd70cbcb68ad2c5bc3",
-    "czas": "2026-12-18 01:26",
-    "operacja": "c9c8e185-0328-4e87-a663-7c926b11fdfe",
-    "asset": "82212654415107",
+    "sha256": "c01f8199dfc6acd86927721305dabf4fd2309dcd9026107a82f46671151dab44",
+    "czas": "2026-12-21 11:19",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_karawana_helm.glb",
+        "sha256": "b38d612e422e47dc9876c6bf5a43a2d9285a2575306bf0dd70cbcb68ad2c5bc3",
+        "czas": "2026-12-18 01:26",
+        "operacja": "c9c8e185-0328-4e87-a663-7c926b11fdfe",
+        "asset": "82212654415107",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "b828f01b-b088-4983-9c95-92ca1a89bbc5",
+    "asset": "106268106874703",
     "moderacja": "Approved",
     "use": true
   },
@@ -3943,10 +3979,22 @@
   "pustynia_rzadki_wydmy_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_helm.glb",
-    "sha256": "45170ed74295b629e574216f0e06d266fc7987abd53437591f294eb2cf066623",
-    "czas": "2026-12-18 01:26",
-    "operacja": "0e89511b-c7b2-4d39-aea9-328dbe75dc4c",
-    "asset": "87813572915956",
+    "sha256": "3b19c05c5db629586e2e5faf69555064fc59844df9442c136a4f2a0419d9350d",
+    "czas": "2026-12-21 11:20",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_rzadki_wydmy_helm.glb",
+        "sha256": "45170ed74295b629e574216f0e06d266fc7987abd53437591f294eb2cf066623",
+        "czas": "2026-12-18 01:26",
+        "operacja": "0e89511b-c7b2-4d39-aea9-328dbe75dc4c",
+        "asset": "87813572915956",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "f7da1eae-6baa-43ea-84f4-7f7f3710177a",
+    "asset": "81364806867972",
     "moderacja": "Approved",
     "use": true
   },
@@ -4143,10 +4191,22 @@
   "pustynia_zwykly_latawiec_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_helm.glb",
-    "sha256": "8815a3e2d4a37c572a34dfe67188c52081fe1d4379e5b51d893184fd643b3573",
-    "czas": "2026-12-18 02:56",
-    "operacja": "d0972bce-6f5c-4b5d-9ee2-9ada92672465",
-    "asset": "107877872805154",
+    "sha256": "4afcdae4c89f122288cc87e490e26e8b2663b5a536f16f0e7ce28ee06577d07d",
+    "czas": "2026-12-21 11:20",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_latawiec_helm.glb",
+        "sha256": "8815a3e2d4a37c572a34dfe67188c52081fe1d4379e5b51d893184fd643b3573",
+        "czas": "2026-12-18 02:56",
+        "operacja": "d0972bce-6f5c-4b5d-9ee2-9ada92672465",
+        "asset": "107877872805154",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "0d6d895c-c4c6-48d4-a3a4-c6c4ea5f2964",
+    "asset": "95352220581169",
     "moderacja": "Approved",
     "use": true
   },
@@ -4293,10 +4353,22 @@
   "pustynia_zwykly_zaklinacz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_helm.glb",
-    "sha256": "b0d6afb6b0fcecf9cb0a5e796001cc58f1db1c85e7e4b41bbdab7d38d801a4f9",
-    "czas": "2026-12-18 02:58",
-    "operacja": "0996a3a8-67ee-4dac-acbc-43b5b12a096a",
-    "asset": "109860785636843",
+    "sha256": "3e6d3fad1a5e1c4770e032272138134643a149c46a2657248d232cee61536e12",
+    "czas": "2026-12-21 11:20",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/pustynia_zwykly_zaklinacz_helm.glb",
+        "sha256": "b0d6afb6b0fcecf9cb0a5e796001cc58f1db1c85e7e4b41bbdab7d38d801a4f9",
+        "czas": "2026-12-18 02:58",
+        "operacja": "0996a3a8-67ee-4dac-acbc-43b5b12a096a",
+        "asset": "109860785636843",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "2f7727d1-884d-4c6e-8bfe-99a78c4c6d5f",
+    "asset": "83908387975295",
     "moderacja": "Approved",
     "use": true
   },

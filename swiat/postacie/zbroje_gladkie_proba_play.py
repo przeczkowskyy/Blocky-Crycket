@@ -11,7 +11,7 @@ do serwera ani do zapisu). Sprawdzamy danymi z gry, nie obrazem:
   Z1 kontener ReplicatedStorage/ZbrojeKota (tyle wzorów i zestawów, ile ma numer w zbroje_gladkie_zasoby.json) i moduł
      Shared.StrojeKotaSiatki ładuje się u klienta
   Z2 kot w świecie w każdym z 9 zestawów Unique i legend: 5 przedmiotów w folderze StrojKota, siatki przyspawane do kości
-  Z2b to samo dla zestawów zwykłych i epickich krain (bagno_*, dzungla_*), które są już w grze
+  Z2b to samo dla zestawów krain (bagno_*, dzungla_*, pustynia_*), które są już w grze
   Z3 części ruchome (tag RuchZbroi): spaw RuchZbroi zmienia C0 w czasie (pętla klienta działa)
   Z3b ruch zależny od biegu (skrzydła Smoka, szal Ninja): największy kąt części, gdy kot stoi i gdy się porusza
       (postać gracza wodzona po kole o promieniu 3 studów, potem wraca na miejsce)
@@ -46,13 +46,14 @@ def w_grze():
     ids = [k for k, v in d.items() if isinstance(v, dict) and v.get("asset")]
     zest, las = [], 0
     for k in ids:
-        if not k.startswith(("unique_", "legenda_", "bagno_", "dzungla_")):
+        # Karol 21.12 (zadanie: kaptury Pustyni v3): zestawy Pustyni liczone jak Bagno i Dżungla (wcześniej szły do Lasu)
+        if not k.startswith(("unique_", "legenda_", "bagno_", "dzungla_", "pustynia_")):
             las += 1                     # zestawy Lasu mają id przedmiotów z katalogu gry (po 5 części na zestaw)
             continue
         z = k.rsplit("_", 1)[0]
         if z not in zest:
             zest.append(z)
-    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_"))]
+    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_", "pustynia_"))]
 
 
 # okno Index: otwarcie, zakładka ITEMS, kafelki zbroi gładkich, przymiarka kliknięciem

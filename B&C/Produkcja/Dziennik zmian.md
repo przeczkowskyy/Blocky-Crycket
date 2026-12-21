@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 11:40 · Claude Code u Karola (kaptury Pustyni v3 w grze — wersja 1856)
+- **Polecenie Karola (czat, ok. 9:40):** „A” — przyjąć v3 kapturów Pustyni, przerobić tak samo pozostałe cztery nakrycia i wgrać wszystkie sześć.
+- **Sześć nakryć głowy v3** (agent Opus w tle, moduł `swiat/postacie/zbroje_gladkie_kaptury.py` — szablony miękkiego kaptura, zawoju i czapki; funkcje hełmów w `swiat/postacie/zbroje_gladkie_pustynia.py` z dopiskiem `# Karol 21.12 (zadanie: kaptury Pustyni v3)`): Kaptur Cierniogona, Turban Strażnika Karawany, Hełm Skarabeusza (gładka kopuła z płytami skrzydeł, żebrem i czułkami), Kaptur Biegacza Wydm (gogle na czole, szal z boku), Czapka Puszczacza Latawców (nowy szablon `czapka`: kolorowe kliny, daszek, nauszniki), Turban Zaklinacza Węży (wąż z przodu, luźny koniec).
+- **Kontrola na 7 rasach:** głowa zakryta z zapasem +0,052–0,055, twarz odsłonięta; w klipach klasy ciało wchodzi w nakrycie 0,19–0,20 (stare 0,23), latawiec 0,04. Trójkąty 4608–6062. Słabiej: z tyłu turbany Karawany i Zaklinacza nadal trochę „skrzynkowe”; Skarabeusz w spoczynku dotyka barków (0,20, stary nie dotykał) — osobne zadanie.
+- **W grze:** sześć nowych zasobów Model (zatwierdzone, prawo użycia dla gry; stare w historii `swiat/postacie/zbroje_gladkie_zasoby.json`), w `ReplicatedStorage/ZbrojeKota` podmienione tylko te hełmy; rozmiary i środki zgodne ze wzorem.
+- **Próba Play** `swiat/postacie/zbroje_gladkie_proba_play.py --bez-walki` (Z2b liczy teraz także zestawy Pustyni — dopisek Karola 21.12): Z1, Z2, Z2b (39 zestawów krain, w tym 15 Pustyni, każdy 5 przedmiotów na kocie), Z3b, Z4, Z6, Z8 OK, konsola czysta; Z7 „?” jak dotąd (gracz próby nie ma znalezionych części).
+- **Opublikowane:** wersja 1856 (21.12 11:35).
+- **Studio:** sesja marketingowa na naszą prośbę zapisała i zamknęła zapowiedź na czas wdrożenia; po publikacji Studio oddane.
+- Plansza: `swiat/postacie/wynik/_pilot_kaptury_pustyni/_szesc_v3.jpg` (lokalnie), raport w panelu. Zadania: kaptury odhaczone, nowe — hełm Skarabeusza nad barki.
+
 ## 2026-12-21 08:45 · Claude Code u Karola (premie ⚙ biżuterii w walce — wersja 1849; kaptury Pustyni — runda 3)
 - **Polecenie Karola (czat):** „kontynuuj to, czego nie skończyłeś”; potem „zapytaj sąsiednią sesję i zaczynaj” (sesja marketingowa zamknęła swoje Studio, wdrożenie ruszyło od razu).
 - **Premie ⚙ biżuterii działają w walce** — wszystkie sześć z `swiat/bizuteria/ustawienia.json` (dotąd w oknie z dopiskiem „(soon)”): Serce Wielkiego Tuńczyka +8% obrażeń, Tęczowa Obroża pełna mana na start, Pazur Lwiego Serca +6% krytyka, Pierścień Kociej Fortuny +8% krytyka i uniku, **Oko Sfinksa** — krytyk podpala, **Ankh Dziewięciu Żyć** — raz na walkę poniżej 20% życia leczy 25%.

@@ -1,0 +1,13 @@
+{
+ "id": "r-20261221-113957-75dd",
+ "tytul": "Kaptury Pustyni v3 w grze — wszystkie sześć (wersja 1856)",
+ "opis_md": "**Wszystkie sześć nakryć głowy Pustyni w nowej, miękkiej wersji (v3) jest w grze.** Karol 21.12 wybrał „A”: przyjąć v3 i przerobić tak samo pozostałe cztery.\n\n| Nakrycie | Co nowego |\n|---|---|\n| Kaptur Cierniogona | miękki kaptur zwężony do karku, łuk kulek z iskrą |\n| Turban Strażnika Karawany | zawój ze zwojami zamiast walca |\n| Hełm Skarabeusza | gładka kopuła z płytami skrzydeł, żebrem i czułkami |\n| Kaptur Biegacza Wydm | kaptur z goglami na czole, szal z boku |\n| Czapka Puszczacza Latawców | czapka z kolorowych klinów, daszek, nauszniki |\n| Turban Zaklinacza Węży | zawój z wężem z przodu i luźnym końcem |\n\n- **Kontrola na 7 rasach:** głowa zakryta z zapasem (+0,05), twarz odsłonięta. W ruchu nakrycia wchodzą w ciało mniej niż stare (0,19–0,20 zamiast 0,23).\n- **Słabiej:** z tyłu turbany Karawany i Zaklinacza nadal trochę „skrzynkowe”. Skarabeusz w spoczynku dotyka barków, a stary nie dotykał (poprawka ok. 15 min, zapisana w zadaniach).\n- W grze od wersji 1856 (21.12, 11:35). Plansza: gra (stary) i v3 — tył, bok, 3/4.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-21T11:39:57+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
