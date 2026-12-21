@@ -4,6 +4,8 @@
 
     python -B swiat/jajka_candy/plansza_gory.py jajko      → filmy/gory_jajko_plansza.jpg
     python -B swiat/jajka_candy/plansza_gory.py pety       → filmy/gory_pety_plansza.jpg
+    python -B swiat/jajka_candy/plansza_gory.py klipy      → filmy/gory_klipy_plansza.jpg + gory_klipy.mp4
+                                                             (z gotowych wyników swiat/postacie/przebuduj.py)
 """
 import glob
 import os
@@ -96,7 +98,47 @@ def pety(tmp):
     print("ok", os.path.join(FILMY, "gory_pety_plansza.jpg"))
 
 
+def klipy(tmp):
+    """Popisowe klipy petów (psota Common–Rare, popis Epic/Legendary): plansza klatek i jeden film po kolei."""
+    sys.path.insert(0, REPO)
+    from swiat.postacie import pety_gor_candy as P
+    import shutil
+    ff = shutil.which("ffmpeg")
+    WYN = os.path.join(REPO, "swiat", "postacie", "wynik")
+    ids = list(P.PETY)
+    S = Image.new("RGB", (1000, 90 + len(ids) * 540), TLO)
+    d = ImageDraw.Draw(S)
+    d.text((24, 10), "Pety Peak Egg — popisowe klipy (szkic)", font=f(40), fill=TUSZ)
+    czesci = []
+    for i, pid in enumerate(ids):
+        o = P.PETY[pid]
+        klip = "popis" if o["rzadkosc"] in ("epicki", "legendarny") else "psota"
+        nazwa, kol = RZADKOSC[o["rzadkosc"]]
+        y = 80 + i * 540
+        d.text((24, y), "%s  ·  %s  ·  %s" % (o["nazwa"], nazwa, klip), font=f(30), fill="#" + kol)
+        karta(S, Image.open(os.path.join(WYN, pid, "%s_%s_klatki.jpg" % (pid, klip))), 20, y + 46, 960, 480)
+        # film: pasek z nazwą nad klipem
+        pas = Image.new("RGB", (480, 64), TLO)
+        dp = ImageDraw.Draw(pas)
+        srodek(dp, 240, 4, o["nazwa"], f(26))
+        srodek(dp, 240, 36, "%s · %s" % (nazwa, klip), f(18), "#" + kol)
+        pp = os.path.join(tmp, "pas%d.png" % i)
+        pas.save(pp)
+        wy = os.path.join(tmp, "c%d.mp4" % i)
+        subprocess.run([ff, "-y", "-v", "error", "-i", os.path.join(WYN, pid, "%s_%s.mp4" % (pid, klip)), "-i", pp,
+                        "-filter_complex", "[0:v]scale=480:480,pad=480:544:0:64[a];[a][1:v]overlay=0:0,fps=30,format=yuv420p",
+                        "-an", "-c:v", "libx264", "-crf", "20", wy], check=True)
+        czesci.append(wy)
+    S.save(os.path.join(FILMY, "gory_klipy_plansza.jpg"), quality=88)
+    lista = os.path.join(tmp, "lista.txt")
+    with open(lista, "w", encoding="utf-8") as fl:
+        fl.write("".join("file '%s'\n" % c.replace("\\", "/") for c in czesci))
+    subprocess.run([ff, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy",
+                    os.path.join(FILMY, "gory_klipy.mp4")], check=True)
+    print("ok", os.path.join(FILMY, "gory_klipy_plansza.jpg"), os.path.join(FILMY, "gory_klipy.mp4"))
+
+
 if __name__ == "__main__":
     co = sys.argv[1] if len(sys.argv) > 1 else "jajko"
     with tempfile.TemporaryDirectory() as tmp:
-        {"jajko": jajko, "pety": pety}[co](tmp)
+        {"jajko": jajko, "pety": pety, "klipy": klipy}[co](tmp)

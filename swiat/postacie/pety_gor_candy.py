@@ -21,7 +21,8 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from swiat.postacie.pety_lasu_candy import STRONY, TUSZ, Bryly, zapisz  # noqa: E402
+from swiat.postacie.pety_bagna_candy import _glowa_skoku  # noqa: E402
+from swiat.postacie.pety_lasu_candy import MRUG, STRONY, STRONY_, TUSZ, Bryly, _klucze, _mrugniecia, _skok, zapisz  # noqa: E402
 
 ROZ = "FF9DB0"                 # róż wnętrza uszu
 SNIEG, SNIEG_C = "F6F9FF", "D4E5FF"
@@ -310,7 +311,306 @@ PETY = {
         ("Latarenka", "RekaL", (3.0, 1.55, 1.75)),
         ("Sniezynka1", "Tulow", (2.45, 7.4, -0.4)), ("Sniezynka2", "Tulow", (-2.6, 6.5, 0.3))]},
 }
-KLIPY = {}
+# ==================================================================== klipy (zasady i kierunki: pety_lasu_candy.py)
+# obrót X + = nos w dół, − = w tył; obrót Z + = góra w prawą stronę peta (−X); ręka L na zewnątrz = +Z, P = −Z;
+# przesunięcia w studach modelu w grze (sk = study na jednostkę roboczą). 30 kl./s.
+def klipy_swistaczek(p, sk):
+    k = p.klip("spoczynek", 90, petla=True)                 # siedzi słupka: oddech, rozgląda się, łapki przebierają
+    k.cykl("Tulow", "przes", (0, 0.03, 0), czestosc=3)
+    k.cykl("Tulow", "obrot", (0, 0, 2), czestosc=1)
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (14, (0, 0, 0)), (22, (-4, 26, 5)), (40, (-4, 26, 5)), (48, (-2, -22, -4)),
+                                  (66, (-2, -22, -4)), (74, (0, 0, 0)), (90, (0, 0, 0))])
+    for s, zn in STRONY_:
+        a = 30 if s == "L" else 34
+        _klucze(k, "Reka" + s, "obrot", [(0, (0, 0, 0)), (a, (0, 0, 0)), (a + 3, (-14, 0, 0)), (a + 6, (0, 0, 0)), (a + 9, (-12, 0, 0)),
+                                         (a + 12, (0, 0, 0)), (90, (0, 0, 0))])
+    k.cykl("Ogon", "obrot", (0, 12, 0), czestosc=3)
+    _mrugniecia(k, (10, 58), sk)
+
+    k = p.klip("chod", 20, petla=True)                      # kaczkowaty chód na tylnych łapkach, brzuszek się kołysze
+    k.cykl("NogaL", "obrot", (32, 0, 0), czestosc=1)
+    k.cykl("NogaP", "obrot", (32, 0, 0), czestosc=1, faza=0.5)
+    k.cykl("RekaL", "obrot", (18, 0, 0), czestosc=1, faza=0.5)
+    k.cykl("RekaP", "obrot", (18, 0, 0), czestosc=1)
+    k.cykl("Tulow", "obrot", (0, 5, 8), czestosc=1)
+    k.cykl("Tulow", "przes", (0, 0.07, 0), czestosc=2, srodek=(0, 0.06, 0), faza=-0.25)
+    k.cykl("Glowa", "obrot", (3, 0, -5), czestosc=1, faza=-0.12)
+    k.cykl("Ogon", "obrot", (0, 18, 0), czestosc=1, faza=-0.3)
+
+    def dod(k, f):
+        for s, zn in STRONY_:
+            _klucze(k, "Reka" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (10, 0, 0)), (f(0.42), (-110, 0, zn * 30)), (f(0.62), (-80, 0, zn * 20)),
+                                             (f(0.76), (4, 0, 0)), (f(1), (0, 0, 0))])
+            _klucze(k, "Noga" + s, "obrot", [(0, (0, 0, 0)), (f(0.42), (-20, 0, zn * 10)), (f(0.62), (0, 0, 0))])
+        _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (f(0.42), (-30, 0, 0)), (f(0.62), (10, 0, 0)), (f(1), (0, 0, 0))])
+        _glowa_skoku(k, f, "Glowa", 0.12)
+    _skok(p, "radosc", 36, "Tulow", 0.85, 0.07, dod)
+    _skok(p, "wyklucie", 30, "Tulow", 1.05, 0.07, dod, glebokosc=0.95)
+
+    # psota: staje słupka (wyprostowany jak strażnik), rozgląda się w dwie strony i gwiżdże — głowa w górę, drgający
+    # pyszczek, ogonek sztywno; potem opada z ulgą
+    k = p.klip("psota", 90, petla=False)
+    _klucze(k, "Tulow", "przes", [(0, (0, 0, 0)), (6, (0, -0.06, 0)), (14, (0, 0.26, 0)), (18, (0, 0.24, 0)), (70, (0, 0.24, 0)),
+                                  (78, (0, -0.05, 0)), (84, (0, 0.02, 0)), (90, (0, 0, 0))])
+    _klucze(k, "Tulow", "obrot", [(0, (0, 0, 0)), (6, (5, 0, 0)), (14, (-6, 0, 0)), (70, (-6, 0, 0)), (78, (4, 0, 0)), (90, (0, 0, 0))])
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (14, (4, 0, 0)), (20, (0, 34, 0)), (28, (0, 34, 0)), (32, (0, -34, 0)), (40, (0, -34, 0)),
+                                  (44, (0, 0, 0)), (48, (-22, 0, 0)), (66, (-22, 0, 0)), (74, (6, 0, 0)), (82, (0, 0, 0)), (90, (0, 0, 0))])
+    for f0 in range(48, 66, 2):                              # gwizd: drobne drgania głowy
+        k.klucz(f0 + 1, "Glowa", przes=(0, 0.02 if f0 % 4 else -0.01, 0))
+    k.klucz(0, "Glowa", przes=(0, 0, 0))
+    k.klucz(47, "Glowa", przes=(0, 0, 0))
+    k.klucz(67, "Glowa", przes=(0, 0, 0))
+    k.klucz(90, "Glowa", przes=(0, 0, 0))
+    for s, zn in STRONY_:
+        _klucze(k, "Reka" + s, "obrot", [(0, (0, 0, 0)), (14, (-34, 0, zn * -6)), (70, (-34, 0, zn * -6)), (78, (8, 0, zn * 14)),
+                                         (90, (0, 0, 0))])
+    _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (14, (-28, 0, 0)), (48, (-28, 0, 0)), (52, (-34, 10, 0)), (56, (-34, -10, 0)),
+                                 (60, (-34, 10, 0)), (66, (-28, 0, 0)), (78, (6, 0, 0)), (90, (0, 0, 0))])
+    _mrugniecia(k, (44, 84), sk)
+
+
+def klipy_owieczka_chmurka(p, sk):
+    k = p.klip("spoczynek", 96, petla=True)                 # wełna oddycha wolniej niż ciało, przeżuwa, ogonek merda
+    k.cykl("Tulow", "przes", (0, 0.02, 0), czestosc=3)
+    k.cykl("Welna", "przes", (0, 0.035, 0), czestosc=3, faza=-0.12)
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (20, (0, 0, 0)), (28, (6, 0, 6)), (34, (4, 0, 2)), (40, (6, 0, 6)), (46, (4, 0, 2)),
+                                  (54, (0, 0, 0)), (66, (-4, -18, -4)), (82, (-4, -18, -4)), (90, (0, 0, 0)), (96, (0, 0, 0))])
+    _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (60, (0, 0, 0)), (63, (0, 24, 0)), (66, (0, -24, 0)), (69, (0, 24, 0)), (72, (0, 0, 0)),
+                                 (96, (0, 0, 0))])
+    _mrugniecia(k, (14, 76), sk)
+
+    k = p.klip("chod", 20, petla=True)                      # drobny trucht, wełna podskakuje z opóźnieniem
+    for s, _zn in STRONY_:
+        k.cykl("LapaPrzod" + s, "obrot", (34, 0, 0), czestosc=1, faza=0.0 if s == "L" else 0.5)
+        k.cykl("LapaTyl" + s, "obrot", (34, 0, 0), czestosc=1, faza=0.5 if s == "L" else 0.0)
+    k.cykl("Tulow", "przes", (0, 0.07, 0), czestosc=2, srodek=(0, 0.06, 0), faza=-0.2)
+    k.cykl("Welna", "przes", (0, 0.05, 0), czestosc=2, faza=-0.35)
+    k.cykl("Tulow", "obrot", (0, 3, 3), czestosc=1)
+    k.cykl("Glowa", "obrot", (4, 0, -3), czestosc=2, faza=-0.15)
+    k.cykl("Ogon", "obrot", (0, 16, 0), czestosc=1, faza=-0.3)
+
+    def dod(k, f):
+        for s, zn in STRONY_:
+            _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (8, 0, 0)), (f(0.42), (-50, 0, zn * 8)), (f(0.6), (-10, 0, 0)), (f(0.7), (0, 0, 0))])
+            _klucze(k, "LapaTyl" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (-8, 0, 0)), (f(0.42), (44, 0, zn * 8)), (f(0.6), (6, 0, 0)), (f(0.7), (0, 0, 0))])
+        _klucze(k, "Welna", "przes", [(0, (0, 0, 0)), (f(0.2), (0, -0.06, 0)), (f(0.42), (0, -0.08, 0)), (f(0.55), (0, 0.1, 0)),
+                                      (f(0.7), (0, -0.06, 0)), (f(0.85), (0, 0.03, 0)), (f(1), (0, 0, 0))])
+        _glowa_skoku(k, f, "Glowa", 0.1)
+    _skok(p, "radosc", 36, "Tulow", 0.9, 0.06, dod)
+    _skok(p, "wyklucie", 30, "Tulow", 1.1, 0.06, dod, glebokosc=1.1)
+
+    # psota: chowa nóżki i głowę w wełnę — zostaje sama puchata kula — i skacze jak piłka (trzy odbicia, przy
+    # pierwszym obrót), potem wysuwa nóżki i otrząsa się
+    k = p.klip("psota", 110, petla=False)
+    nogi, w_dol = 1.35 * sk, 1.05 * sk
+    for s, _zn in STRONY_:
+        for para in ("Przod", "Tyl"):
+            _klucze(k, "Lapa%s%s" % (para, s), "przes", [(0, (0, 0, 0)), (6, (0, 0, 0)), (14, (0, nogi, 0)), (86, (0, nogi, 0)), (94, (0, 0, 0)),
+                                                         (110, (0, 0, 0))])
+    _klucze(k, "Glowa", "przes", [(0, (0, 0, 0)), (6, (0, 0, 0)), (14, (0, -0.35 * sk, -0.95 * sk)), (86, (0, -0.35 * sk, -0.95 * sk)),
+                                  (94, (0, 0, 0)), (110, (0, 0, 0))])
+    _klucze(k, "Welna", "przes", [(0, (0, 0, 0)), (6, (0, -0.04, 0)), (14, (0, 0.1, 0)), (86, (0, 0.1, 0)), (94, (0, 0, 0)), (110, (0, 0, 0))])
+    pk = [(0, (0, 0, 0)), (6, (0, 0.04, 0)), (14, (0, -w_dol, 0))]
+    for f0, h in ((16, 1.1), (44, 0.65), (64, 0.35)):           # odbicia: przysiad → lot (zawis) → spadek → przysiad
+        d = {16: 26, 44: 18, 64: 14}[f0]
+        pk += [(f0, (0, -w_dol - 0.06, 0)), (f0 + d * 0.45, (0, -w_dol + h * 0.95, 0)), (f0 + d * 0.55, (0, -w_dol + h, 0)),
+               (f0 + d, (0, -w_dol, 0), "liniowo"), (f0 + d + 2, (0, -w_dol - 0.08 * h, 0))]
+    pk += [(86, (0, -w_dol, 0)), (94, (0, 0.06, 0)), (100, (0, 0, 0)), (110, (0, 0, 0))]
+    _klucze(k, "Tulow", "przes", pk)
+    _klucze(k, "Tulow", "obrot", [(0, (0, 0, 0)), (16, (0, 0, 0)), (28, (-20, 180, 0)), (42, (0, 360, 0)), (54, (0, 360, 8)), (62, (0, 360, -6)),
+                                  (78, (0, 360, 0)), (94, (0, 360, 0)), (97, (0, 360, 7)), (100, (0, 360, -7)), (103, (0, 360, 4)), (110, (0, 360, 0))])
+    _mrugniecia(k, (100,), sk)
+
+
+def klipy_pandka(p, sk):
+    k = p.klip("spoczynek", 96, petla=True)                 # ogon jak wachlarz, szalik na wietrze, przechyla główkę
+    k.cykl("Tulow", "przes", (0, 0.018, 0), czestosc=3)
+    k.cykl("Ogon", "obrot", (0, 14, 0), czestosc=2)
+    k.cykl("OgonKoniec", "obrot", (0, 0, 12), czestosc=2, faza=-0.15)
+    k.cykl("Szalik", "obrot", (4, 0, 3), czestosc=4, faza=0.1)
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (24, (0, 0, 0)), (32, (0, 8, -18)), (52, (0, 8, -18)), (60, (0, 0, 0)), (96, (0, 0, 0))])
+    _mrugniecia(k, (16, 40, 80), sk)
+
+    k = p.klip("chod", 20, petla=True)
+    for s, _zn in STRONY_:
+        k.cykl("LapaPrzod" + s, "obrot", (34, 0, 0), czestosc=1, faza=0.0 if s == "L" else 0.5)
+        k.cykl("LapaTyl" + s, "obrot", (34, 0, 0), czestosc=1, faza=0.5 if s == "L" else 0.0)
+    k.cykl("Tulow", "przes", (0, 0.06, 0), czestosc=2, srodek=(0, 0.05, 0), faza=-0.2)
+    k.cykl("Tulow", "obrot", (0, 3, 3), czestosc=1)
+    k.cykl("Glowa", "obrot", (-3, -3, -3), czestosc=1, faza=-0.05)
+    k.cykl("Ogon", "obrot", (6, 18, 0), czestosc=1, faza=-0.25, srodek=(-6, 0, 0))
+    k.cykl("OgonKoniec", "obrot", (0, 0, 14), czestosc=1, faza=-0.45)
+    k.cykl("Szalik", "obrot", (10, 0, 6), czestosc=2, faza=-0.3, srodek=(-8, 0, 0))
+
+    def dod(k, f):
+        for s, zn in STRONY_:
+            _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (8, 0, 0)), (f(0.42), (-62, 0, zn * 8)), (f(0.6), (-12, 0, 0)), (f(0.7), (0, 0, 0))])
+            _klucze(k, "LapaTyl" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (-8, 0, 0)), (f(0.42), (48, 0, zn * 8)), (f(0.6), (6, 0, 0)), (f(0.7), (0, 0, 0))])
+        _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (f(0.42), (30, 0, 0)), (f(0.62), (-20, 0, 0)), (f(0.82), (8, 0, 0)), (f(1), (0, 0, 0))])
+        _klucze(k, "Szalik", "obrot", [(0, (0, 0, 0)), (f(0.42), (-24, 0, 0)), (f(0.62), (18, 0, 0)), (f(0.82), (-8, 0, 0)), (f(1), (0, 0, 0))])
+        _glowa_skoku(k, f, "Glowa", 0.13)
+    _skok(p, "radosc", 36, "Tulow", 0.9, 0.06, dod)
+    _skok(p, "wyklucie", 30, "Tulow", 1.15, 0.06, dod, glebokosc=1.1)
+
+    # psota: staje na tylnych łapach z łapkami w górze („jestem groźna!”), chwieje się, opada i chowa nos w ogon
+    k = p.klip("psota", 120, petla=False)
+    wst = 0.85 * sk
+    _klucze(k, "Tulow", "obrot", [(0, (0, 0, 0)), (8, (6, 0, 0)), (18, (-58, 0, 0)), (22, (-54, 0, 0)), (30, (-58, 0, 4)), (38, (-56, 0, -4)),
+                                  (46, (-58, 0, 0)), (54, (4, 0, 0)), (60, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Tulow", "przes", [(0, (0, 0, 0)), (8, (0, -0.05, 0)), (18, (0, wst, -0.55 * sk)), (46, (0, wst, -0.55 * sk)), (54, (0, -0.04, 0)),
+                                  (60, (0, 0, 0)), (120, (0, 0, 0))])
+    for s, zn in STRONY_:
+        _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (10, (0, 0, 0)), (18, (-120, 0, zn * 26)), (24, (-128, 0, zn * 34)), (30, (-116, 0, zn * 22)),
+                                              (38, (-128, 0, zn * 34)), (46, (-118, 0, zn * 26)), (54, (10, 0, 0)), (60, (0, 0, 0)), (120, (0, 0, 0))])
+        _klucze(k, "LapaTyl" + s, "obrot", [(0, (0, 0, 0)), (10, (0, 0, 0)), (18, (56, 0, zn * 6)), (46, (56, 0, zn * 6)), (54, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (18, (44, 0, 0)), (46, (44, 0, 0)), (54, (0, 0, 0)), (62, (0, 0, 0)),
+                                  (72, (18, 62, 10)), (100, (18, 62, 10)), (110, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Ogon", "obrot", [(0, (0, 0, 0)), (18, (24, 0, 0)), (46, (24, 0, 0)), (60, (0, 0, 0)), (70, (-10, 118, 0)), (100, (-10, 118, 0)),
+                                 (110, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "OgonKoniec", "obrot", [(0, (0, 0, 0)), (60, (0, 0, 0)), (72, (30, 40, 0)), (100, (30, 40, 0)), (112, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Szalik", "obrot", [(0, (0, 0, 0)), (18, (-20, 0, 0)), (26, (8, 0, 0)), (34, (-12, 0, 0)), (54, (6, 0, 0)), (62, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Powieki", "przes", [(0, (0, 0, 0)), (74, (0, 0, 0)), (78, (0, 0, MRUG * sk)), (100, (0, 0, MRUG * sk)), (104, (0, 0, 0)), (120, (0, 0, 0))])
+
+
+def _ogon_kota(k, dl, czest=1, amp=(8, 16, 14)):
+    k.cykl("Ogon", "obrot", (0, amp[0], 0), czestosc=czest)
+    k.cykl("Ogon2", "obrot", (0, amp[1], 0), czestosc=czest, faza=-0.12)
+    k.cykl("OgonKoniec", "obrot", (amp[2] * 0.5, amp[2], 0), czestosc=czest, faza=-0.25)
+
+
+def klipy_irbis(p, sk):
+    k = p.klip("spoczynek", 96, petla=True)                 # kocię: długi ogon faluje esem, uszy strzygą, oddech
+    k.cykl("Tulow", "przes", (0, 0.016, 0), czestosc=3)
+    _ogon_kota(k, 96)
+    for s, zn in STRONY_:
+        a = 30 if s == "L" else 64
+        _klucze(k, "Ucho" + s, "obrot", [(0, (0, 0, 0)), (a, (0, 0, 0)), (a + 3, (-14, 0, zn * 12)), (a + 7, (4, 0, 0)), (a + 10, (0, 0, 0)), (96, (0, 0, 0))])
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (40, (0, 0, 0)), (48, (0, -10, 14)), (62, (0, -10, 14)), (70, (0, 0, 0)), (96, (0, 0, 0))])
+    _mrugniecia(k, (20, 84), sk)
+
+    k = p.klip("chod", 20, petla=True)                      # miękki, koci krok; ogon wysoko z haczykiem na końcu
+    for s, _zn in STRONY_:
+        k.cykl("LapaPrzod" + s, "obrot", (32, 0, 0), czestosc=1, faza=0.0 if s == "L" else 0.5)
+        k.cykl("LapaTyl" + s, "obrot", (32, 0, 0), czestosc=1, faza=0.5 if s == "L" else 0.0)
+    k.cykl("Tulow", "przes", (0, 0.045, 0), czestosc=2, srodek=(0, 0.04, 0), faza=-0.2)
+    k.cykl("Tulow", "obrot", (0, 3, 2), czestosc=1)
+    k.cykl("Glowa", "obrot", (-2, -3, -2), czestosc=1, faza=-0.05)
+    _ogon_kota(k, 20, 1, (6, 12, 10))
+
+    def dod(k, f):
+        for s, zn in STRONY_:
+            _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (8, 0, 0)), (f(0.42), (-64, 0, zn * 8)), (f(0.6), (-12, 0, 0)), (f(0.7), (0, 0, 0))])
+            _klucze(k, "LapaTyl" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (-8, 0, 0)), (f(0.42), (50, 0, zn * 8)), (f(0.6), (6, 0, 0)), (f(0.7), (0, 0, 0))])
+            _klucze(k, "Ucho" + s, "obrot", [(0, (0, 0, 0)), (f(0.42), (-20, 0, zn * 10)), (f(0.62), (14, 0, 0)), (f(1), (0, 0, 0))])
+        for kosc, opoz in (("Ogon", 0.0), ("Ogon2", 0.04), ("OgonKoniec", 0.08)):
+            _klucze(k, kosc, "obrot", [(0, (0, 0, 0)), (f(0.42 + opoz), (24, 0, 0)), (f(0.62 + opoz), (-18, 0, 0)), (f(0.85), (6, 0, 0)), (f(1), (0, 0, 0))])
+        _glowa_skoku(k, f, "Glowa", 0.12)
+    _skok(p, "radosc", 36, "Tulow", 0.95, 0.06, dod)
+    _skok(p, "wyklucie", 30, "Tulow", 1.15, 0.06, dod, glebokosc=1.1)
+
+    # popis „Snowflake Pounce”: przyczaja się, kręci zadkiem, ogon drga — skok wysoko w przód — lądowanie (uderzenie
+    # 0,62: pod łapami rozkwita płatek śniegu, krąg szronu, fala) — dumna poza z ogonem w górze — powrót na miejsce
+    k = p.klip("popis", 110, petla=False)
+    _klucze(k, "Tulow", "przes", [(0, (0, 0, 0)), (10, (0, -0.1, -0.05)), (34, (0, -0.1, -0.05)), (38, (0, -0.14, -0.08)),
+                                  (46, (0, 1.15, 0.55)), (50, (0, 1.22, 0.7)), (54, (0, 1.15, 0.85)), (68, (0, 0.0, 1.1), "liniowo"),
+                                  (71, (0, -0.12, 1.1)), (76, (0, 0.04, 1.1)), (80, (0, 0, 1.1)), (96, (0, 0, 1.1)), (108, (0, 0, 0)), (110, (0, 0, 0))])
+    pk = [(0, (0, 0, 0)), (10, (4, 0, 0))]
+    for i, f0 in enumerate(range(14, 34, 4)):                 # kręci zadkiem przed skokiem
+        pk.append((f0, (4, 0, 6 if i % 2 else -6)))
+    pk += [(34, (4, 0, 0)), (38, (8, 0, 0)), (46, (-24, 0, 0)), (54, (6, 0, 0)), (66, (18, 0, 0)), (71, (6, 0, 0)), (78, (-6, 0, 0)), (96, (-6, 0, 0)),
+           (104, (0, 0, 0)), (110, (0, 0, 0))]
+    _klucze(k, "Tulow", "obrot", pk)
+    for s, zn in STRONY_:
+        _klucze(k, "LapaPrzod" + s, "obrot", [(0, (0, 0, 0)), (10, (22, 0, 0)), (38, (26, 0, 0)), (46, (-78, 0, zn * 6)), (56, (-58, 0, 0)), (66, (-8, 0, 0)),
+                                              (71, (10, 0, 0)), (78, (0, 0, 0)), (110, (0, 0, 0))])
+        _klucze(k, "LapaTyl" + s, "obrot", [(0, (0, 0, 0)), (10, (-14, 0, 0)), (38, (-20, 0, 0)), (46, (64, 0, zn * 6)), (56, (34, 0, 0)), (66, (-8, 0, 0)),
+                                            (71, (0, 0, 0)), (110, (0, 0, 0))])
+        _klucze(k, "Ucho" + s, "obrot", [(0, (0, 0, 0)), (10, (-24, 0, zn * -14)), (38, (-24, 0, zn * -14)), (50, (20, 0, 0)), (71, (-16, 0, 0)),
+                                         (80, (6, 0, 0)), (90, (0, 0, 0)), (110, (0, 0, 0))])
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (10, (-8, 0, 0)), (38, (-8, 0, 0)), (46, (14, 0, 0)), (60, (-10, 0, 0)), (71, (10, 0, 0)), (78, (-16, 0, 6)),
+                                  (96, (-16, 0, 6)), (104, (0, 0, 0)), (110, (0, 0, 0))])
+    for kosc, d in (("Ogon", 0), ("Ogon2", 2), ("OgonKoniec", 4)):
+        pk = [(0, (0, 0, 0)), (10, (-10, 0, 0))]
+        if kosc == "OgonKoniec":
+            for i, f0 in enumerate(range(14, 34, 3)):
+                pk.append((f0, (-10, 0, 22 if i % 2 else -22)))
+        pk += [(38 + d, (-10, 0, 0)), (48 + d, (40, 0, 0)), (66 + d, (-20, 0, 0)), (74 + d, (-34, 0, 0)), (96, (-30, 0, 0)), (106, (0, 0, 0)), (110, (0, 0, 0))]
+        _klucze(k, kosc, "obrot", pk)
+    _mrugniecia(k, (86,), sk)
+
+
+def klipy_yeti_maluch(p, sk):
+    def platki(k, dl, obroty=1):
+        for i, kosc in enumerate(("Sniezynka1", "Sniezynka2")):
+            kier = 1 if i == 0 else -1
+            _klucze(k, kosc, "obrot", [(0, (0, 0, 0)), (dl / 2.0, (0, 180 * kier * obroty, 0)), (dl, (0, 360 * kier * obroty, 0))], "liniowo")
+            k.cykl(kosc, "przes", (0.22, 0, 0), czestosc=obroty, faza=0.5 * i)
+            k.cykl(kosc, "przes", (0, 0.12, 0.22), czestosc=obroty, faza=0.25 + 0.5 * i)
+
+    k = p.klip("spoczynek", 96, petla=True)                 # ciężki oddech, pięści się kołyszą, latarenka buja, płatki krążą
+    k.cykl("Tulow", "przes", (0, 0.03, 0), czestosc=2)
+    k.cykl("Tulow", "obrot", (0, 0, 2), czestosc=1)
+    k.cykl("RekaL", "obrot", (5, 0, 2), czestosc=2, faza=-0.1)
+    k.cykl("RekaP", "obrot", (5, 0, -2), czestosc=2, faza=-0.1)
+    k.cykl("Latarenka", "obrot", (9, 0, 5), czestosc=2, faza=-0.3)
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (30, (0, 0, 0)), (38, (-6, 18, 0)), (52, (-6, 18, 0)), (60, (4, 0, 10)), (72, (4, 0, 10)),
+                                  (80, (0, 0, 0)), (96, (0, 0, 0))])
+    platki(k, 96)
+    _mrugniecia(k, (14, 64), sk)
+
+    k = p.klip("chod", 24, petla=True)                      # tupiący marsz kołyszącego się bałwanka
+    k.cykl("NogaL", "obrot", (30, 0, 0), czestosc=1)
+    k.cykl("NogaP", "obrot", (30, 0, 0), czestosc=1, faza=0.5)
+    k.cykl("RekaL", "obrot", (22, 0, 4), czestosc=1, faza=0.5)
+    k.cykl("RekaP", "obrot", (22, 0, -4), czestosc=1)
+    k.cykl("Tulow", "obrot", (0, 5, 7), czestosc=1)
+    k.cykl("Tulow", "przes", (0, 0.08, 0), czestosc=2, srodek=(0, 0.06, 0), faza=-0.25)
+    k.cykl("Glowa", "obrot", (3, 0, -4), czestosc=1, faza=-0.12)
+    k.cykl("Latarenka", "obrot", (16, 0, 0), czestosc=1, faza=0.2)
+    platki(k, 24)
+
+    def dod(k, f):
+        for s, zn in STRONY_:
+            _klucze(k, "Reka" + s, "obrot", [(0, (0, 0, 0)), (f(0.2), (14, 0, 0)), (f(0.42), (-130, 0, zn * 30)), (f(0.62), (-100, 0, zn * 20)),
+                                             (f(0.76), (6, 0, 0)), (f(1), (0, 0, 0))])
+            _klucze(k, "Noga" + s, "obrot", [(0, (0, 0, 0)), (f(0.42), (-18, 0, zn * 10)), (f(0.62), (0, 0, 0))])
+        _klucze(k, "Latarenka", "obrot", [(0, (0, 0, 0)), (f(0.42), (60, 0, 0)), (f(0.62), (-30, 0, 0)), (f(0.82), (14, 0, 0)), (f(1), (0, 0, 0))])
+        _glowa_skoku(k, f, "Glowa", 0.15)
+    for nazwa, dl, wys, gleb in (("radosc", 36, 0.95, None), ("wyklucie", 30, 1.2, 1.25)):
+        kk = _skok(p, nazwa, dl, "Tulow", wys, 0.08, dod, glebokosc=gleb)
+        platki(kk, dl)
+
+    # popis „Avalanche Roar”: tupnięcie lewą, tupnięcie prawą (kule śniegu ruszają), zamach — RYK z rękami szeroko
+    # (uderzenie 0,5: słup światła, kryształy z ziemi, dwie fale) — drży — potem zawstydzone „mew” z główką w ramionach
+    k = p.klip("popis", 120, petla=False)
+    _klucze(k, "NogaL", "obrot", [(0, (0, 0, 0)), (8, (-40, 0, 8)), (14, (-44, 0, 8)), (18, (6, 0, 0), "liniowo"), (22, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "NogaP", "obrot", [(0, (0, 0, 0)), (22, (0, 0, 0)), (28, (-40, 0, -8)), (32, (-44, 0, -8)), (36, (6, 0, 0), "liniowo"), (40, (0, 0, 0)),
+                                  (120, (0, 0, 0))])
+    _klucze(k, "Tulow", "przes", [(0, (0, 0, 0)), (8, (0, 0.06, 0)), (18, (0, -0.08, 0)), (22, (0, 0, 0)), (28, (0, 0.06, 0)), (36, (0, -0.08, 0)),
+                                  (40, (0, 0, 0)), (50, (0, 0.1, -0.05)), (60, (0, -0.06, 0.12)), (82, (0, -0.06, 0.12)), (92, (0, -0.1, 0)),
+                                  (108, (0, -0.1, 0)), (116, (0, 0, 0)), (120, (0, 0, 0))])
+    pk = [(0, (0, 0, 0)), (8, (0, 0, -6)), (18, (4, 0, 2)), (28, (0, 0, 6)), (36, (4, 0, -2)), (40, (0, 0, 0)), (50, (-18, 0, 0)), (60, (14, 0, 0))]
+    for i, f0 in enumerate(range(62, 82, 2)):                  # drży od ryku
+        pk.append((f0, (14, 0, 2 if i % 2 else -2)))
+    pk += [(82, (14, 0, 0)), (92, (8, 0, 0)), (108, (8, 0, 0)), (116, (0, 0, 0)), (120, (0, 0, 0))]
+    _klucze(k, "Tulow", "obrot", pk)
+    _klucze(k, "Glowa", "obrot", [(0, (0, 0, 0)), (40, (0, 0, 0)), (50, (-26, 0, 0)), (60, (10, 0, 0)), (82, (10, 0, 0)), (90, (24, 0, 14)),
+                                  (108, (24, 0, 14)), (116, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Glowa", "przes", [(0, (0, 0, 0)), (82, (0, 0, 0)), (90, (0, -0.16, 0)), (108, (0, -0.16, 0)), (116, (0, 0, 0)), (120, (0, 0, 0))])
+    for s, zn in STRONY_:
+        _klucze(k, "Reka" + s, "obrot", [(0, (0, 0, 0)), (8 if s == "L" else 28, (-20, 0, zn * 10)), (18 if s == "L" else 36, (10, 0, 0)),
+                                         (40, (0, 0, 0)), (50, (-150, 0, zn * 40)), (60, (-70, 0, zn * 70)), (82, (-70, 0, zn * 70)),
+                                         (90, (-40, 0, zn * -30)), (108, (-40, 0, zn * -30)), (116, (0, 0, 0)), (120, (0, 0, 0))])
+    _klucze(k, "Latarenka", "obrot", [(0, (0, 0, 0)), (18, (24, 0, 0)), (24, (-14, 0, 0)), (36, (18, 0, 0)), (50, (-40, 0, 0)), (62, (30, 0, 0)),
+                                      (72, (-16, 0, 0)), (82, (8, 0, 0)), (96, (0, 0, 0)), (120, (0, 0, 0))])
+    platki(k, 120)
+    _mrugniecia(k, (88, 100), sk, pol=0.0)
+    k.klucz(84, "Powieki", przes=(0, 0, 0))
+
+
+KLIPY = {"swistaczek": klipy_swistaczek, "owieczka_chmurka": klipy_owieczka_chmurka, "pandka": klipy_pandka, "irbis": klipy_irbis,
+         "yeti_maluch": klipy_yeti_maluch}
+
 
 
 def sprawdz():

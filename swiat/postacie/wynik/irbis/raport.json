@@ -1,0 +1,365 @@
+{
+ "modul": "irbis",
+ "modele": [
+  {
+   "id": "irbis",
+   "nazwa": "Irbis",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 3320,
+     "wierzcholki": 1728,
+     "wymiary": [
+      1.26,
+      1.224,
+      2.006
+     ],
+     "min": [
+      -0.63,
+      0.365,
+      -1.206
+     ],
+     "max": [
+      0.63,
+      1.589,
+      0.8
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 2684,
+     "wierzcholki": 1388,
+     "wymiary": [
+      1.572,
+      1.342,
+      1.487
+     ],
+     "min": [
+      -0.786,
+      1.096,
+      -0.146
+     ],
+     "max": [
+      0.786,
+      2.438,
+      1.341
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      1.288,
+      0.548,
+      0.328
+     ],
+     "min": [
+      -0.644,
+      1.605,
+      0.62
+     ],
+     "max": [
+      0.644,
+      2.153,
+      0.948
+     ]
+    },
+    {
+     "nazwa": "UchoL_Geo",
+     "kosc": "UchoL",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.52,
+      0.537,
+      0.304
+     ],
+     "min": [
+      0.288,
+      2.063,
+      0.23
+     ],
+     "max": [
+      0.808,
+      2.6,
+      0.534
+     ]
+    },
+    {
+     "nazwa": "UchoP_Geo",
+     "kosc": "UchoP",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.52,
+      0.537,
+      0.304
+     ],
+     "min": [
+      -0.808,
+      2.063,
+      0.23
+     ],
+     "max": [
+      -0.288,
+      2.6,
+      0.534
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodL_Geo",
+     "kosc": "LapaPrzodL",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.431,
+      0.804,
+      0.557
+     ],
+     "min": [
+      0.113,
+      0.0,
+      -0.009
+     ],
+     "max": [
+      0.544,
+      0.804,
+      0.548
+     ]
+    },
+    {
+     "nazwa": "LapaTylL_Geo",
+     "kosc": "LapaTylL",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.431,
+      0.804,
+      0.558
+     ],
+     "min": [
+      0.113,
+      0.0,
+      -1.051
+     ],
+     "max": [
+      0.544,
+      0.804,
+      -0.493
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodP_Geo",
+     "kosc": "LapaPrzodP",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.431,
+      0.804,
+      0.557
+     ],
+     "min": [
+      -0.544,
+      0.0,
+      -0.009
+     ],
+     "max": [
+      -0.113,
+      0.804,
+      0.548
+     ]
+    },
+    {
+     "nazwa": "LapaTylP_Geo",
+     "kosc": "LapaTylP",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.431,
+      0.804,
+      0.558
+     ],
+     "min": [
+      -0.544,
+      0.0,
+      -1.051
+     ],
+     "max": [
+      -0.113,
+      0.804,
+      -0.493
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 720,
+     "wierzcholki": 372,
+     "wymiary": [
+      0.478,
+      0.502,
+      0.939
+     ],
+     "min": [
+      -0.243,
+      0.72,
+      -1.898
+     ],
+     "max": [
+      0.235,
+      1.222,
+      -0.959
+     ]
+    },
+    {
+     "nazwa": "Ogon2_Geo",
+     "kosc": "Ogon2",
+     "trojkaty": 840,
+     "wierzcholki": 434,
+     "wymiary": [
+      0.554,
+      1.033,
+      0.898
+     ],
+     "min": [
+      -0.277,
+      0.804,
+      -2.47
+     ],
+     "max": [
+      0.277,
+      1.837,
+      -1.572
+     ]
+    },
+    {
+     "nazwa": "OgonKoniec_Geo",
+     "kosc": "OgonKoniec",
+     "trojkaty": 972,
+     "wierzcholki": 506,
+     "wymiary": [
+      0.622,
+      1.298,
+      0.998
+     ],
+     "min": [
+      -0.311,
+      1.441,
+      -2.478
+     ],
+     "max": [
+      0.311,
+      2.739,
+      -1.48
+     ]
+    }
+   ],
+   "trojkaty_razem": 11176,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 13
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    1.616,
+    2.739,
+    3.819
+   ],
+   "wymiary_z_akcesoriami": [
+    1.616,
+    2.739,
+    3.819
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -0.808,
+     0.0,
+     -2.478
+    ],
+    [
+     0.808,
+     2.739,
+     1.341
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Glowa",
+    "Powieki",
+    "UchoL",
+    "UchoP",
+    "LapaPrzodL",
+    "LapaTylL",
+    "LapaPrzodP",
+    "LapaTylP",
+    "Ogon",
+    "Ogon2",
+    "OgonKoniec"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 96,
+     "fps": 30,
+     "sekundy": 3.2,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 20,
+     "fps": 30,
+     "sekundy": 0.67,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 36,
+     "fps": 30,
+     "sekundy": 1.2,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "popis",
+     "dlugosc": 110,
+     "fps": 30,
+     "sekundy": 3.67,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [],
+ "kontrola": [
+  "irbis.fbx: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje brak -> ZGODNE",
+  "irbis__spoczynek.fbx: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje irbis|Scene 1-97 -> ZGODNE",
+  "irbis__chod.fbx: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje irbis|Scene 1-21 -> ZGODNE",
+  "irbis__radosc.fbx: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje irbis|Scene 1-37 -> ZGODNE",
+  "irbis__wyklucie.fbx: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje irbis|Scene 1-31 -> ZGODNE",
+  "irbis__popis.fbx: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje irbis|Scene 1-111 -> ZGODNE",
+  "irbis.glb: siatki 14, kości 13, trójkąty 11200, wzrost 2.74 st., akcje chod 0-20, popis 0-110, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE"
+ ]
+}

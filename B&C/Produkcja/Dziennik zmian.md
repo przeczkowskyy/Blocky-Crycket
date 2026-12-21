@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 18:45 · Claude Code u Pawła (Góry: klipy petów i scenka wyklucia Peak Egg — szkic 1)
+- **Dalej to samo zlecenie Pawła (21.12):** klipy pięciu petów i scenka wyklucia jajka Gór. Nadal propozycja — czeka na ocenę ([[Pytania otwarte]] #266).
+- **Klipy:** w `swiat/postacie/pety_gor_candy.py` klipy spoczynek, chód, radość, wyklucie oraz psota (Whistle Pup, Cloud Lamb, Scarf Panda) albo popis (Frostpaw Leopard „Snowflake Pounce”, Little Yeti „Avalanche Roar”). Moduły `swiat/postacie/{swistaczek,owieczka_chmurka,pandka,irbis,yeti_maluch}.py`; we wspólnym `swiat/postacie/przebudowa_pawla.py` dopisany `pety_gor_candy` do listy modułów z klipami (jedna linia importu i jedna w pętli). Wyniki w `swiat/postacie/wynik/<id>/` (filmy, klatki, plansze, ikony robocze; FBX/GLB/.blend poza repo). Zbiorczo: `swiat/jajka_candy/filmy/gory_klipy.mp4` i `gory_klipy_plansza.jpg` (`plansza_gory.py klipy`).
+- **Scenka wyklucia:** `swiat/jajka_candy/scena_gory.py` — nakładka na `scena.py` (układy `gory_x1_*`, `gory_x2`, `gory_x3`), która dodaje górskie akcenty: śnieg z czapy przy kliknięciach, szron, prujące się nitki pasa, zimną parę, unoszący się śnieg, zamieć zmieniającą barwę na kolor rzadkości, czapę wylatującą w górę i zaspę wokół sylwetki. W `swiat/jajka_candy/film.py` dopisane pety Gór (robocze nazwy umiejętności i premie na napisach — do decyzji, nie liczby z gry) i barwa energii Gór. Film `filmy/gory_x1_legendary.mp4` z planszą.
+- **Notatki:** [[Góry — plan krainy (propozycja)]] (Szkice), [[Zadania]] (zadanie klipów i scenki odhaczone).
+
 ## 2026-12-21 18:30 · Claude Code u Pawła (Góry: jajko Peak Egg i pięć petów — szkic 1)
 - **Polecenie Pawła (21.12):** „…następnie zbudować jajko gór, animacje oraz pety tego jaja […] te pety też musimy zbudować ich modele”; praca w drugiej sesji, równolegle z pracą `gory-umiejetnosci-2`. To zlecenie pracy, nie akceptacja wyglądu — wszystko jest propozycją.
 - **Jajko (szkic 1):** tekstura `swiat/jajka_candy/tekstura_gory.py` (liliowe dachówki, wełniany pas z norweskim wzorem, szronowe pęknięcia; pas leży pod linią podziału skorupy), gniazdo i czapa śniegu `gniazdo_gory.py` (rejestruje biom „gory” w `scena.py`, jak Pustynia), ujęcia `jajko_gory_blender.py`. Plansza `filmy/gory_jajko_plansza.jpg`: przód, 3/4, tył, z góry i rząd obok jajek Lasu, Bagna, Dżungli i Pustyni.

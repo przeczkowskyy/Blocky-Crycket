@@ -1,0 +1,321 @@
+{
+ "modul": "pandka",
+ "modele": [
+  {
+   "id": "pandka",
+   "nazwa": "Pandka",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      1.172,
+      1.035,
+      1.656
+     ],
+     "min": [
+      -0.586,
+      0.362,
+      -1.173
+     ],
+     "max": [
+      0.586,
+      1.397,
+      0.483
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 3000,
+     "wierzcholki": 1550,
+     "wymiary": [
+      1.724,
+      1.449,
+      1.418
+     ],
+     "min": [
+      -0.862,
+      1.052,
+      -0.155
+     ],
+     "max": [
+      0.862,
+      2.501,
+      1.263
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      1.162,
+      0.495,
+      0.289
+     ],
+     "min": [
+      -0.581,
+      1.543,
+      0.563
+     ],
+     "max": [
+      0.581,
+      2.038,
+      0.852
+     ]
+    },
+    {
+     "nazwa": "Szalik_Geo",
+     "kosc": "Szalik",
+     "trojkaty": 712,
+     "wierzcholki": 378,
+     "wymiary": [
+      1.166,
+      1.191,
+      1.405
+     ],
+     "min": [
+      -0.583,
+      0.486,
+      -0.666
+     ],
+     "max": [
+      0.583,
+      1.677,
+      0.739
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodL_Geo",
+     "kosc": "LapaPrzodL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.397,
+      0.707,
+      0.501
+     ],
+     "min": [
+      0.129,
+      -0.0,
+      -0.035
+     ],
+     "max": [
+      0.526,
+      0.707,
+      0.466
+     ]
+    },
+    {
+     "nazwa": "LapaTylL_Geo",
+     "kosc": "LapaTylL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.397,
+      0.707,
+      0.5
+     ],
+     "min": [
+      0.129,
+      -0.0,
+      -1.035
+     ],
+     "max": [
+      0.526,
+      0.707,
+      -0.535
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodP_Geo",
+     "kosc": "LapaPrzodP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.397,
+      0.707,
+      0.501
+     ],
+     "min": [
+      -0.526,
+      -0.0,
+      -0.035
+     ],
+     "max": [
+      -0.129,
+      0.707,
+      0.466
+     ]
+    },
+    {
+     "nazwa": "LapaTylP_Geo",
+     "kosc": "LapaTylP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.397,
+      0.707,
+      0.5
+     ],
+     "min": [
+      -0.526,
+      -0.0,
+      -1.035
+     ],
+     "max": [
+      -0.129,
+      0.707,
+      -0.535
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.672,
+      0.819,
+      0.906
+     ],
+     "min": [
+      -0.336,
+      0.647,
+      -1.863
+     ],
+     "max": [
+      0.336,
+      1.466,
+      -0.957
+     ]
+    },
+    {
+     "nazwa": "OgonKoniec_Geo",
+     "kosc": "OgonKoniec",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.62,
+      1.061,
+      0.624
+     ],
+     "min": [
+      -0.31,
+      1.069,
+      -1.987
+     ],
+     "max": [
+      0.31,
+      2.13,
+      -1.363
+     ]
+    }
+   ],
+   "trojkaty_razem": 5992,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 12
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    1.724,
+    2.501,
+    3.25
+   ],
+   "wymiary_z_akcesoriami": [
+    1.724,
+    2.501,
+    3.25
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -0.862,
+     -0.0,
+     -1.987
+    ],
+    [
+     0.862,
+     2.501,
+     1.263
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Glowa",
+    "Powieki",
+    "Szalik",
+    "LapaPrzodL",
+    "LapaTylL",
+    "LapaPrzodP",
+    "LapaTylP",
+    "Ogon",
+    "OgonKoniec"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 96,
+     "fps": 30,
+     "sekundy": 3.2,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 20,
+     "fps": 30,
+     "sekundy": 0.67,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 36,
+     "fps": 30,
+     "sekundy": 1.2,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "psota",
+     "dlugosc": 120,
+     "fps": 30,
+     "sekundy": 4.0,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [],
+ "kontrola": [
+  "pandka.fbx: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje brak -> ZGODNE",
+  "pandka__spoczynek.fbx: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje pandka|Scene 1-97 -> ZGODNE",
+  "pandka__chod.fbx: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje pandka|Scene 1-21 -> ZGODNE",
+  "pandka__radosc.fbx: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje pandka|Scene 1-37 -> ZGODNE",
+  "pandka__wyklucie.fbx: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje pandka|Scene 1-31 -> ZGODNE",
+  "pandka__psota.fbx: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje pandka|Scene 1-121 -> ZGODNE",
+  "pandka.glb: siatki 12, kości 11, trójkąty 6016, wzrost 2.50 st., akcje chod 0-20, psota 0-120, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE"
+ ]
+}

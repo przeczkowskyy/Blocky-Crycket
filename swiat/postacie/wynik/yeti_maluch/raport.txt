@@ -1,0 +1,69 @@
+RAPORT — yeti_maluch
+Yeti Maluch (Little Yeti) — pet jajka Gór (Peak Egg), styl Candy Sky; PROPOZYCJA (Paweł, 21.12.2026: „zbudować jajko gór, animacje oraz pety tego jaja”).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/yeti_maluch.py · wygenerowano 21.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py yeti_maluch
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: yeti_maluch
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 4
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL yeti_maluch „YetiMaluch” (stwor)
+  wymiary ciała: 2,83 × 3,06 × 2,26; z akcesoriami: 2,83 × 3,06 × 2,26
+  trójkąty: 10876 (siatek: 10)
+  kości (11): Root, Tulow, Glowa, Powieki, RekaL, RekaP, NogaL, NogaP, Latarenka, Sniezynka1, Sniezynka2
+  klipy: spoczynek 96 kl. 3,20 s pętla, chod 24 kl. 0,80 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, popis 120 kl. 4,00 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+UWAGI PODGLĄDU
+- klip chod: Sniezynka1.obrot — klatka 0 ≠ klatka 24, pętla skoczy
+- klip chod: Sniezynka2.obrot — klatka 0 ≠ klatka 24, pętla skoczy
+- klip spoczynek: Sniezynka1.obrot — klatka 0 ≠ klatka 96, pętla skoczy
+- klip spoczynek: Sniezynka2.obrot — klatka 0 ≠ klatka 96, pętla skoczy
+
+KONTROLA EKSPORTÓW
+- yeti_maluch.fbx: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje brak -> ZGODNE
+- yeti_maluch__spoczynek.fbx: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje yeti_maluch|Scene 1-97 -> ZGODNE
+- yeti_maluch__chod.fbx: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje yeti_maluch|Scene 1-25 -> ZGODNE
+- yeti_maluch__radosc.fbx: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje yeti_maluch|Scene 1-37 -> ZGODNE
+- yeti_maluch__wyklucie.fbx: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje yeti_maluch|Scene 1-31 -> ZGODNE
+- yeti_maluch__popis.fbx: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje yeti_maluch|Scene 1-121 -> ZGODNE
+- yeti_maluch.glb: siatki 12, kości 11, trójkąty 10900, wzrost 3.06 st., akcje chod 0-24, popis 0-120, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE
+
+PLIKI
+- yeti_maluch.blend
+- yeti_maluch.fbx
+- yeti_maluch.glb
+- yeti_maluch__chod.fbx
+- yeti_maluch__popis.fbx
+- yeti_maluch__radosc.fbx
+- yeti_maluch__spoczynek.fbx
+- yeti_maluch__wyklucie.fbx
+- yeti_maluch_bohater.jpg
+- yeti_maluch_ikona.png
+- yeti_maluch_plansza.jpg
+- yeti_maluch_tekstury/
+- yeti_maluch_spoczynek.mp4
+- yeti_maluch_spoczynek_klatki.jpg
+- yeti_maluch_spoczynek_z_filmu.jpg
+- yeti_maluch_chod.mp4
+- yeti_maluch_chod_klatki.jpg
+- yeti_maluch_chod_z_filmu.jpg
+- yeti_maluch_radosc.mp4
+- yeti_maluch_radosc_klatki.jpg
+- yeti_maluch_radosc_z_filmu.jpg
+- yeti_maluch_wyklucie.mp4
+- yeti_maluch_wyklucie_klatki.jpg
+- yeti_maluch_wyklucie_z_filmu.jpg
+- yeti_maluch_popis.mp4
+- yeti_maluch_popis_klatki.jpg
+- yeti_maluch_popis_z_filmu.jpg
+- raport.json
+- raport.txt

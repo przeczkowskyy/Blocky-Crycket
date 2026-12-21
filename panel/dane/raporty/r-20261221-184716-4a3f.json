@@ -1,0 +1,25 @@
+{
+ "id": "r-20261221-184716-4a3f",
+ "tytul": "Góry: klipy pięciu petów i scenka wyklucia Peak Egg — szkic 1",
+ "opis_md": "Ciąg dalszy zlecenia z 21.12 (szkic 1, propozycja).\n\n**Klipy petów:** każdy z pięciu petów ma spoczynek, chód, radość, wyklucie i klip popisowy.\n- Whistle Pup (psota): staje słupka, rozgląda się, gwiżdże.\n- Cloud Lamb (psota): chowa nogi i głowę w wełnę, odbija się jak piłka z obrotem.\n- Scarf Panda (psota): staje na tylnych łapach, potem chowa nos w ogon.\n- Frostpaw Leopard (popis „Snowflake Pounce”): kręci zadkiem, skacze, ląduje dumnie.\n- Little Yeti (popis „Avalanche Roar”): tupie, ryczy, drży, potem zawstydzone „miau”.\n\n**Scenka wyklucia Peak Egg:** etapy jak w innych jajkach, a do tego rzeczy tylko z Gór: śnieg z czapy przy kliknięciach, szron na pęknięciach, prujący się wełniany pas, zimna para, zamieć płatków w kolorze rzadkości, czapa wylatuje w górę, pet wyłania się z zaspy.\n\nNazwy umiejętności i premie na napisach są robocze. Wgrywanie do gry dopiero po ocenie i Twoim „tak”.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T18:47:16+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Gra/Góry — plan krainy (propozycja).md",
+   "etykieta": "Plan Gór"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "pytanie": "Co zmienić w klipach i scenie wyklucia? (szczegóły w #266)",
+ "gra": "bc"
+}

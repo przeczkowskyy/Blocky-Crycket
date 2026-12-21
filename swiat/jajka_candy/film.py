@@ -42,10 +42,16 @@ PETY = {       # nazwa, umiejętność, opis, krótkie premie (DanePetow.luau); 
     "tukanik": ("Toucanet", "Hunter's Beak", "+15% Strength, +5% Luck", ["+15% STR", "+5% LUCK"]),
     "posazek": ("Ruin Idol", "Ruin Stone", "+30% Constitution, skills come more often", ["+30% CON", "FASTER SKILLS"]),
     "jaguarek": ("Jaguar Cub", "Call of the Jungle", "+20% Luck, +5% Fish and XP from fights", ["+20% LUCK", "+5% FISH & XP"]),
+    # Góry (21.12.2026, PROPOZYCJA): umiejętności i premie robocze — tylko do filmu scenki, w grze jeszcze ich nie ma
+    "swistaczek": ("Whistle Pup", "Alarm Whistle", "+3% Dexterity", ["+3% DEX"]),
+    "owieczka_chmurka": ("Cloud Lamb", "Woolly Coat", "+3% Constitution", ["+3% CON"]),
+    "pandka": ("Scarf Panda", "Warm Scarf", "+15% Constitution, +5% Dexterity", ["+15% CON", "+5% DEX"]),
+    "irbis": ("Frostpaw Leopard", "Snowflake Pounce", "Freezes the enemy on hit (25%)", ["FREEZE HITS!"]),
+    "yeti_maluch": ("Little Yeti", "Avalanche Roar", "+20% Constitution, +5% Fish and XP from fights", ["+20% CON", "+5% FISH & XP"]),
 }
 SZANSE = {"pospolity": ("50%", "1 IN 2"), "zwykly": ("25%", "1 IN 4"), "rzadki": ("15%", "1 IN 7"),
           "epicki": ("8%", "1 IN 12"), "legendarny": ("2%", "1 IN 50")}      # te same w trzech jajkach
-ENERGIA = {"las": (110, 240, 228), "bagno": (170, 255, 80), "dzungla": (255, 140, 205)}
+ENERGIA = {"las": (110, 240, 228), "bagno": (170, 255, 80), "dzungla": (255, 140, 205), "gory": (214, 240, 255)}
 # zapowiedź przed wybuchem: kolor energii zdradza rzadkość (tak będzie w grze)
 ZAPOWIEDZ = {0: "ALMOST!", 1: "ALMOST!", 2: "OOH! BLUE GLOW?!", 3: "WHOA! PURPLE GLOW?!", 4: "NO WAY! GOLD GLOW?!"}
 KONTUR = (26, 30, 58)

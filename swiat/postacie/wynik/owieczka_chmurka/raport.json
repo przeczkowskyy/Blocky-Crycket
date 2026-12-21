@@ -1,0 +1,299 @@
+{
+ "modul": "owieczka_chmurka",
+ "modele": [
+  {
+   "id": "owieczka_chmurka",
+   "nazwa": "OwieczkaChmurka",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 448,
+     "wierzcholki": 234,
+     "wymiary": [
+      1.22,
+      0.995,
+      2.089
+     ],
+     "min": [
+      -0.61,
+      0.61,
+      -0.98
+     ],
+     "max": [
+      0.61,
+      1.605,
+      1.109
+     ]
+    },
+    {
+     "nazwa": "Welna_Geo",
+     "kosc": "Welna",
+     "trojkaty": 3000,
+     "wierzcholki": 1550,
+     "wymiary": [
+      1.864,
+      1.553,
+      2.111
+     ],
+     "min": [
+      -0.932,
+      0.61,
+      -1.296
+     ],
+     "max": [
+      0.932,
+      2.163,
+      0.815
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 3120,
+     "wierzcholki": 1612,
+     "wymiary": [
+      1.726,
+      1.299,
+      1.135
+     ],
+     "min": [
+      -0.863,
+      1.201,
+      0.351
+     ],
+     "max": [
+      0.863,
+      2.5,
+      1.486
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      0.954,
+      0.405,
+      0.309
+     ],
+     "min": [
+      -0.477,
+      1.645,
+      0.809
+     ],
+     "max": [
+      0.477,
+      2.05,
+      1.118
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodL_Geo",
+     "kosc": "LapaPrzodL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.362,
+      0.885,
+      0.399
+     ],
+     "min": [
+      0.207,
+      0.002,
+      0.152
+     ],
+     "max": [
+      0.569,
+      0.887,
+      0.551
+     ]
+    },
+    {
+     "nazwa": "LapaTylL_Geo",
+     "kosc": "LapaTylL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.362,
+      0.885,
+      0.4
+     ],
+     "min": [
+      0.207,
+      0.002,
+      -0.921
+     ],
+     "max": [
+      0.569,
+      0.887,
+      -0.521
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodP_Geo",
+     "kosc": "LapaPrzodP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.362,
+      0.885,
+      0.399
+     ],
+     "min": [
+      -0.569,
+      0.002,
+      0.152
+     ],
+     "max": [
+      -0.207,
+      0.887,
+      0.551
+     ]
+    },
+    {
+     "nazwa": "LapaTylP_Geo",
+     "kosc": "LapaTylP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.362,
+      0.885,
+      0.4
+     ],
+     "min": [
+      -0.569,
+      0.002,
+      -0.921
+     ],
+     "max": [
+      -0.207,
+      0.887,
+      -0.521
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 120,
+     "wierzcholki": 62,
+     "wymiary": [
+      0.462,
+      0.443,
+      0.443
+     ],
+     "min": [
+      -0.231,
+      1.091,
+      -1.423
+     ],
+     "max": [
+      0.231,
+      1.534,
+      -0.98
+     ]
+    }
+   ],
+   "trojkaty_razem": 8128,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 15
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    1.864,
+    2.498,
+    2.909
+   ],
+   "wymiary_z_akcesoriami": [
+    1.864,
+    2.498,
+    2.909
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -0.932,
+     0.002,
+     -1.423
+    ],
+    [
+     0.932,
+     2.5,
+     1.486
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Welna",
+    "Glowa",
+    "Powieki",
+    "LapaPrzodL",
+    "LapaTylL",
+    "LapaPrzodP",
+    "LapaTylP",
+    "Ogon"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 96,
+     "fps": 30,
+     "sekundy": 3.2,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 20,
+     "fps": 30,
+     "sekundy": 0.67,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 36,
+     "fps": 30,
+     "sekundy": 1.2,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "psota",
+     "dlugosc": 110,
+     "fps": 30,
+     "sekundy": 3.67,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [],
+ "kontrola": [
+  "owieczka_chmurka.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje brak -> ZGODNE",
+  "owieczka_chmurka__spoczynek.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-97 -> ZGODNE",
+  "owieczka_chmurka__chod.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-21 -> ZGODNE",
+  "owieczka_chmurka__radosc.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-37 -> ZGODNE",
+  "owieczka_chmurka__wyklucie.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-31 -> ZGODNE",
+  "owieczka_chmurka__psota.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-111 -> ZGODNE",
+  "owieczka_chmurka.glb: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje chod 0-20, psota 0-110, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE"
+ ]
+}

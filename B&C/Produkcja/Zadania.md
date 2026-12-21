@@ -32,7 +32,7 @@ tags: [produkcja, zadania]
   - [x] Jajko Gór (Peak Egg), szkic 1: model z gniazdem-kopczykiem i czapą śniegu, plansza `swiat/jajka_candy/filmy/gory_jajko_plansza.jpg` · agent Pawła · ✅ 2026-12-21
   - [x] Pety Peak Egg, szkic 1: pięć modeli (`swiat/postacie/pety_gor_candy.py`), plansza `swiat/jajka_candy/filmy/gory_pety_plansza.jpg` · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: ocena jajka Gór i pięciu petów ([[Pytania otwarte]] #266) · Paweł · #wysoki #gra/bc
-  - [ ] Klipy petów Gór (spoczynek, chód, radość, wyklucie, psota / popis) i scenka wyklucia jajka Gór (śnieg z czapy, szron, zamieć, czapa w górę) · agent Pawła · #średni #gra/bc
+  - [x] Klipy petów Gór (spoczynek, chód, radość, wyklucie, psota / popis) i scenka wyklucia jajka Gór (śnieg z czapy, szron, zamieć, czapa w górę), szkic 1: `swiat/jajka_candy/filmy/gory_klipy.mp4`, `gory_x1_legendary.mp4` · agent Pawła · ✅ 2026-12-21
   - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy — szkic 2, wpis przycinarki i budowa w Studio (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20

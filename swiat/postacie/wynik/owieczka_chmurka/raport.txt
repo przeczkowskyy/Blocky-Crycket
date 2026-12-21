@@ -1,0 +1,63 @@
+RAPORT — owieczka_chmurka
+Owieczka-Chmurka (Cloud Lamb) — pet jajka Gór (Peak Egg), styl Candy Sky; PROPOZYCJA (Paweł, 21.12.2026: „zbudować jajko gór, animacje oraz pety tego jaja”).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/owieczka_chmurka.py · wygenerowano 21.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py owieczka_chmurka
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: owieczka_chmurka
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 0
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL owieczka_chmurka „OwieczkaChmurka” (stwor)
+  wymiary ciała: 1,86 × 2,50 × 2,91; z akcesoriami: 1,86 × 2,50 × 2,91
+  trójkąty: 8128 (siatek: 9)
+  kości (10): Root, Tulow, Welna, Glowa, Powieki, LapaPrzodL, LapaTylL, LapaPrzodP, LapaTylP, Ogon
+  klipy: spoczynek 96 kl. 3,20 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, psota 110 kl. 3,67 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+KONTROLA EKSPORTÓW
+- owieczka_chmurka.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje brak -> ZGODNE
+- owieczka_chmurka__spoczynek.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-97 -> ZGODNE
+- owieczka_chmurka__chod.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-21 -> ZGODNE
+- owieczka_chmurka__radosc.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-37 -> ZGODNE
+- owieczka_chmurka__wyklucie.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-31 -> ZGODNE
+- owieczka_chmurka__psota.fbx: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje owieczka_chmurka|Scene 1-111 -> ZGODNE
+- owieczka_chmurka.glb: siatki 11, kości 10, trójkąty 8152, wzrost 2.50 st., akcje chod 0-20, psota 0-110, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE
+
+PLIKI
+- owieczka_chmurka.blend
+- owieczka_chmurka.fbx
+- owieczka_chmurka.glb
+- owieczka_chmurka__chod.fbx
+- owieczka_chmurka__psota.fbx
+- owieczka_chmurka__radosc.fbx
+- owieczka_chmurka__spoczynek.fbx
+- owieczka_chmurka__wyklucie.fbx
+- owieczka_chmurka_bohater.jpg
+- owieczka_chmurka_ikona.png
+- owieczka_chmurka_plansza.jpg
+- owieczka_chmurka_tekstury/
+- owieczka_chmurka_spoczynek.mp4
+- owieczka_chmurka_spoczynek_klatki.jpg
+- owieczka_chmurka_spoczynek_z_filmu.jpg
+- owieczka_chmurka_chod.mp4
+- owieczka_chmurka_chod_klatki.jpg
+- owieczka_chmurka_chod_z_filmu.jpg
+- owieczka_chmurka_radosc.mp4
+- owieczka_chmurka_radosc_klatki.jpg
+- owieczka_chmurka_radosc_z_filmu.jpg
+- owieczka_chmurka_wyklucie.mp4
+- owieczka_chmurka_wyklucie_klatki.jpg
+- owieczka_chmurka_wyklucie_z_filmu.jpg
+- owieczka_chmurka_psota.mp4
+- owieczka_chmurka_psota_klatki.jpg
+- owieczka_chmurka_psota_z_filmu.jpg
+- raport.json
+- raport.txt

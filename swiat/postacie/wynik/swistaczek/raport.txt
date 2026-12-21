@@ -1,0 +1,63 @@
+RAPORT — swistaczek
+Świstaczek (Whistle Pup) — pet jajka Gór (Peak Egg), styl Candy Sky; PROPOZYCJA (Paweł, 21.12.2026: „zbudować jajko gór, animacje oraz pety tego jaja”).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/swistaczek.py · wygenerowano 21.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py swistaczek
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: swistaczek
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 0
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL swistaczek „Swistaczek” (stwor)
+  wymiary ciała: 1,38 × 2,25 × 1,93; z akcesoriami: 1,38 × 2,25 × 1,93
+  trójkąty: 5216 (siatek: 8)
+  kości (9): Root, Tulow, Glowa, Powieki, RekaL, NogaL, RekaP, NogaP, Ogon
+  klipy: spoczynek 90 kl. 3,00 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, psota 90 kl. 3,00 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+KONTROLA EKSPORTÓW
+- swistaczek.fbx: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje brak -> ZGODNE
+- swistaczek__spoczynek.fbx: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje swistaczek|Scene 1-91 -> ZGODNE
+- swistaczek__chod.fbx: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje swistaczek|Scene 1-21 -> ZGODNE
+- swistaczek__radosc.fbx: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje swistaczek|Scene 1-37 -> ZGODNE
+- swistaczek__wyklucie.fbx: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje swistaczek|Scene 1-31 -> ZGODNE
+- swistaczek__psota.fbx: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje swistaczek|Scene 1-91 -> ZGODNE
+- swistaczek.glb: siatki 10, kości 9, trójkąty 5240, wzrost 2.25 st., akcje chod 0-20, psota 0-90, radosc 0-36, spoczynek 0-90, wyklucie 0-30 -> ZGODNE
+
+PLIKI
+- swistaczek.blend
+- swistaczek.fbx
+- swistaczek.glb
+- swistaczek__chod.fbx
+- swistaczek__psota.fbx
+- swistaczek__radosc.fbx
+- swistaczek__spoczynek.fbx
+- swistaczek__wyklucie.fbx
+- swistaczek_bohater.jpg
+- swistaczek_ikona.png
+- swistaczek_plansza.jpg
+- swistaczek_tekstury/
+- swistaczek_spoczynek.mp4
+- swistaczek_spoczynek_klatki.jpg
+- swistaczek_spoczynek_z_filmu.jpg
+- swistaczek_chod.mp4
+- swistaczek_chod_klatki.jpg
+- swistaczek_chod_z_filmu.jpg
+- swistaczek_radosc.mp4
+- swistaczek_radosc_klatki.jpg
+- swistaczek_radosc_z_filmu.jpg
+- swistaczek_wyklucie.mp4
+- swistaczek_wyklucie_klatki.jpg
+- swistaczek_wyklucie_z_filmu.jpg
+- swistaczek_psota.mp4
+- swistaczek_psota_klatki.jpg
+- swistaczek_psota_z_filmu.jpg
+- raport.json
+- raport.txt

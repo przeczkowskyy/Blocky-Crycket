@@ -2839,6 +2839,7 @@ Szczegóły: `swiat/gory_pas/README.md`; tła nie ruszaliśmy. Dotyczy też wpis
 - Szkic 1 jajka Peak Egg (plansza `swiat/jajka_candy/filmy/gory_jajko_plansza.jpg`) i pięciu petów (`gory_pety_plansza.jpg`), z Blendera, bez generatora.
 - **Jajko:** (a) zostaje — liliowe dachówki, czapa z bitej śmietany, wełniany pas z norweskim wzorem, gniazdo-kopczyk; (b) wskazać zmianę.
 - **Pety:** (a) cała piątka zostaje (Whistle Pup, Cloud Lamb, Scarf Panda, Frostpaw Leopard, Little Yeti); (b) wskazać peta i co poprawić.
+- **Klipy i scenka wyklucia** (`gory_klipy.mp4`, `gory_x1_legendary.mp4`): (a) zostają; (b) wskazać klip lub efekt do zmiany.
 - **Wgranie:** po przyjęciu agent zapyta osobno o „tak” na wgranie modeli do Roblox.
 Gra: bc
 

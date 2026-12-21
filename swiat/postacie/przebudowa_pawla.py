@@ -21,7 +21,7 @@ według nazwy i położenia części, bez efektów rzadkości z podglądu, któr
 import json
 import os
 
-from swiat.postacie import pety_bagna_candy, pety_dzungli_candy, pety_lasu_candy, pety_pustyni_candy
+from swiat.postacie import pety_bagna_candy, pety_dzungli_candy, pety_gor_candy, pety_lasu_candy, pety_pustyni_candy
 from swiat.postacie.biblioteka.postac import Postac, macierz_obrotu
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -85,7 +85,7 @@ PETY = {
 
 # od 15.12.2026 wszystkie piętnaście petów w stylu Candy Sky: bryły, kości i klipy z jednego pliku na jajko
 KLIPY = {}
-for _m in (pety_lasu_candy, pety_bagna_candy, pety_dzungli_candy, pety_pustyni_candy):
+for _m in (pety_lasu_candy, pety_bagna_candy, pety_dzungli_candy, pety_pustyni_candy, pety_gor_candy):   # Góry: 21.12.2026, propozycja
     KLIPY.update(_m.KLIPY)
     for _id, _o in _m.PETY.items():
         PETY[_id] = {k: _o[k] for k in ("wysokosc", "glowa", "kosci")}
