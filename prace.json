@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-21T11:05:55+01:00",
+ "aktualizacja": "2026-12-21T11:13:28+01:00",
  "prace": [
   {
    "id": "kaptury-pustyni-v3",
@@ -20,23 +20,6 @@
     "model:pustynia_zwykly_latawiec",
     "swiat/postacie/zbroje_gladkie_kaptury.py",
     "swiat/postacie/zbroje_gladkie_pustynia.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "kaptury-pustyni-v3-szesc",
-   "tytul": "Kaptury Pustyni v3: szesc nakryc glowy do gry",
-   "stan": "w_toku",
-   "etap": "kontrole w klipach klasy, plansze",
-   "start": "2026-12-21T09:44:52+01:00",
-   "koniec_szacowany": "2026-12-21T11:40:55+01:00",
-   "aktualizacja": "2026-12-21T11:05:55+01:00",
-   "obszary": [
-    "model:pustynia_helmy",
-    "swiat/postacie/zbroje_gladkie_kaptury.py",
-    "swiat/postacie/zbroje_gladkie_pustynia.py",
-    "swiat/postacie/wynik/zbroje_gladkie/pustynia_*_helm*"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
