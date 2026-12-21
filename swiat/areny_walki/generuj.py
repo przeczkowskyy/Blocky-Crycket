@@ -162,11 +162,26 @@ RODZINY = {
     "klepsydra_areny": (lambda b, s, r, p, k, ry, o: R.klepsydra_areny(s, r, p, k, ry), lambda k: 36.3 * k, lambda k: 8.6 * k),
     "namiot_pustyni": (lambda b, s, r, p, k, ry, o: R.mie_pustyni.namiot(s, r, p, k, ry, tuple(o.get("kolory", ("pu_czerwien", "pu_biel")))),
                        lambda k: 9.3 * k, lambda k: 4.8 * k),
+    # Góry (21.12.2026): bryły mapy Gór (swiat/gory_pas/bryly.py) w opakowaniach rekwizyty.py
+    "glaz_gor": (lambda b, s, r, p, k, ry, o: R.glaz_gor(s, r, p, k, ry), lambda k: 2.4 * k, lambda k: 2.4 * k),
+    "wrzos_gor": (lambda b, s, r, p, k, ry, o: R.wrzos_gor(s, r, p, k, ry), lambda k: 0.5 * k, lambda k: 1.3 * k),
+    "kosowka_gor": (lambda b, s, r, p, k, ry, o: R.kosowka_gor(s, r, p, k, ry), lambda k: 0.9 * k, lambda k: 2.6 * k),
+    "kopczyk_gor": (lambda b, s, r, p, k, ry, o: R.kopczyk_gor(s, r, p, k, ry), lambda k: 5.0 * k, lambda k: 1.2 * k),
+    "bela_siana_gor": (lambda b, s, r, p, k, ry, o: R.bela_siana_gor(s, r, p, k, ry), lambda k: 2.5 * k, lambda k: 1.6 * k),
+    "owca_gor": (lambda b, s, r, p, k, ry, o: R.owca_gor(s, r, p, k, ry), lambda k: 3.4 * k, lambda k: 2.2 * k),
+    "slup_dzwonka_gor": (lambda b, s, r, p, k, ry, o: R.slup_dzwonka_gor(s, r, p, k, ry), lambda k: 5.6 * k, lambda k: 1.8 * k),
+    "swierk_gor": (lambda b, s, r, p, k, ry, o: R.swierk_gor(s, r, p, k, ry), lambda k: 14.0 * k, lambda k: 3.6 * k),
+    "menhir_gor": (lambda b, s, r, p, k, ry, o: R.menhir_gor(s, r, p, k, ry), lambda k: 7.8 * k, lambda k: 1.8 * k),
+    "turnia_gor": (lambda b, s, r, p, k, ry, o: R.turnia_gor(s, r, p, k, ry), lambda k: 27.6 * k, lambda k: 10.0 * k),
+    "dzwonnica_hali": (lambda b, s, r, p, k, ry, o: R.dzwonnica_hali(s, r, p, k, ry), lambda k: 13.5 * k, lambda k: 6.0 * k),
+    "szalas_gor": (lambda b, s, r, p, k, ry, o: R.szalas_gor(s, r, p, k, ry), lambda k: 8.2 * k, lambda k: 5.6 * k),
+    "krzywy_rog": (lambda b, s, r, p, k, ry, o: R.krzywy_rog(s, r, p, k, ry), lambda k: 52.0 * k, lambda k: 36.0 * k),
 }
 
 TWARZA = ("chata_na_palach", "trybuna", "namiot", "domek_tla", "manekin", "stojak_broni", "tarcza_lucznicza", "brama_miejska", "stragan",
           "posag_dzungli", "swiatynia", "wodospad", "brama_ruin",
-          "posag_sfinksa", "piramida_areny", "klepsydra_areny", "namiot_pustyni", "skala_pustyni")
+          "posag_sfinksa", "piramida_areny", "klepsydra_areny", "namiot_pustyni", "skala_pustyni",
+          "owca_gor", "menhir_gor", "turnia_gor", "dzwonnica_hali", "szalas_gor", "krzywy_rog")
 DACHY = ["dach_karczma", "dach_dom_ceglasty", "dach_twierdza", "dach_sklep", "dach_wylegarnia", "dach_stajnia", "dach_dom_lupek"]
 SCIANY = ["tynk_krem", "tynk_brzoskwinia", "tynk_mieta", "tynk_lawenda", "tynk_blekit"]
 WYS_DRZEW = {"dab": (21.0, 7.0), "okraglak": (15.0, 5.3), "sosna": (19.0, 5.0), "smukly": (23.0, 3.6), "swierk": (21.0, 4.8),
@@ -360,6 +375,29 @@ class Budowa:
                 for i in range(8):
                     with s.uklad(obrot=(0, 45 * i, 0)):
                         s.blok("Promień słońca", (5.0, 0.098, 0.0), (5.0 if i % 2 else 6.0, 0.04, 0.7), "pu_zloto")
+            elif styl == "hala":
+                # Góry: okrągła hala z niskiej murawy obłożona płytami łupka (pierścień), w środku kremowy krąg
+                # z ośmioramienną gwiazdą norweską w czerwieni — ten sam wzór co wełniany pas jajka Gór. Płyty pierścienia
+                # lekko obrócone i nierówne (skała, nie budowla); poziomy co 0,02, najwyższy wierzch 0,098.
+                dol = y - 0.4
+                s.walec("Hala", (0, dol / 2.0, 0), Rp, -dol, k0, os="y")
+                s.walec("Hala obrys", (0, (dol + y + 0.32) / 2.0, 0), Rp + 0.55, (y + 0.32) - dol, k2, os="y")
+                for i in range(18):
+                    a = 2 * math.pi * (i + 0.5) / 18
+                    rr = Rp - 1.6 + self.rnd.uniform(-0.25, 0.25)
+                    s.blok("Hala płyta", (rr * math.cos(a), 0.018, rr * math.sin(a)), (self.rnd.uniform(3.6, 4.6), 0.04, 2.3), k1,
+                           rot=(0, -math.degrees(a) + 90 + self.rnd.uniform(-9, 9), 0))
+                s.walec("Hala murawa", (0, 0.038, 0), Rp - 3.3, 0.04, k0, os="y")
+                s.walec("Hala krąg", (0, 0.058, 0), 4.4, 0.04, "go_krem", os="y")
+                for i in range(8):
+                    with s.uklad(obrot=(0, 45 * i + 22.5, 0)):
+                        s.blok("Gwiazda ramię", (1.95, 0.078, 0.0), (2.5, 0.04, 0.9), "go_dach")
+                s.walec("Gwiazda środek", (0, 0.098, 0), 0.8, 0.04, "go_krem", os="y")
+                for i in range(6):
+                    a = self.rnd.uniform(0, 2 * math.pi)
+                    rr = self.rnd.uniform(9.0, 17.0)
+                    s.walec("Hala kępka", (rr * math.cos(a), 0.058, rr * math.sin(a)), self.rnd.uniform(0.9, 1.6), 0.04,
+                            self.rnd.choice(("go_laka_jasna", "go_murawa")), os="y")
             elif styl == "pomost":
                 s.walec("Pomost", (0, -0.25, 0), Rp, 0.5, k0, "WoodPlanks", os="y")
                 s.walec("Pomost spód", (0, -1.45, 0), Rp - 0.4, 1.9, k1, "Wood", os="y")
@@ -634,6 +672,8 @@ class Budowa:
                         R.dach_daleki(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), 90.0 - kat)
                     elif rod == "mesa_daleka":
                         R.mesa_daleka(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"])
+                    elif rod == "turnia_daleka":
+                        R.turnia_daleka(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"], 90.0 - kat + rnd.uniform(-25, 25))
                     elif rod == "piramida_daleka":
                         R.piramida_daleka(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"], 90.0 - kat + rnd.uniform(-20, 20))
                     else:

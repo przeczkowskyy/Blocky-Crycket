@@ -89,6 +89,23 @@ ZAPASOWI = {
     "straznik_klepsydry": {"rola": "przeciwnik", "h": 13.08, "szer": 12.46, "gleb": 4.89, "przod": 2.83,
                            "lezy": {"mn": [-10.13, -0.72, -13.4], "mx": [7.98, 6.47, 3.97]}},
 }
+# Góry (21.12.2026): wymiary z rigów (swiat/postacie/wynik/gory_potwory/siatki.json, obwiednia brył w pozie spoczynku);
+# „lezy” SZACUNKOWE (potwór na plecach: długość = wysokość, grubość = głębokość) — klipy upadku Gór jeszcze się zmieniają,
+# więc te potwory nie są w Z_RIGOW (profil oznacza je jako szacunkowe)
+ZAPASOWI.update({
+    "baran_dzwonnik": {"rola": "przeciwnik", "h": 5.20, "szer": 5.15, "gleb": 8.24, "przod": 4.39,
+                       "lezy": {"mn": [-3.6, -0.7, -5.5], "mx": [3.6, 5.4, 5.4]}},
+    "swistak_skalnik": {"rola": "przeciwnik", "h": 3.54, "szer": 3.19, "gleb": 4.30, "przod": 1.69,
+                        "lezy": {"mn": [-2.6, -0.7, -3.9], "mx": [2.6, 3.4, 2.8]}},
+    "kopczyk_wichrow": {"rola": "przeciwnik", "h": 5.81, "szer": 4.89, "gleb": 4.52, "przod": 2.23,
+                        "lezy": {"mn": [-3.5, -0.7, -6.1], "mx": [3.5, 4.0, 3.3]}},
+    "orzel_wichroskrzydly": {"rola": "przeciwnik", "h": 6.59, "szer": 8.04, "gleb": 5.24, "przod": 2.58,
+                             "lezy": {"mn": [-5.0, -0.7, -6.9], "mx": [5.0, 4.6, 3.7]}},
+    "yeti_szronobrody": {"rola": "przeciwnik", "h": 7.71, "szer": 10.66, "gleb": 9.96, "przod": 5.23,
+                         "lezy": {"mn": [-6.4, -0.7, -8.0], "mx": [6.3, 7.0, 6.3]}},
+    "kamienny_pasterz": {"rola": "przeciwnik", "h": 16.09, "szer": 17.01, "gleb": 10.93, "przod": 6.33,
+                         "lezy": {"mn": [-10.7, -0.7, -16.4], "mx": [8.4, 8.0, 7.4]}},
+})
 # potwory z wymiarami z rigów (nie szacunkowe) — profil i sprawdz.py nie oznaczają ich jako „szacunkowi”
 Z_RIGOW = {"skarabeusz_kulacz", "piaskowir", "skorpion_cierniogon", "kamienny_sfinks", "straznik_klepsydry"}
 

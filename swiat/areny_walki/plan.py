@@ -426,6 +426,92 @@ ARENY = {
             {"typ": "ogniki", "n": 6, "r": [30, 70], "y": [1.0, 6.0], "kolor": "7FE3D6", "swiatla": 1},
         ],
     },
+    # Góry (21.12.2026, propozycja, zlecenie Pawła „arena gór, która będzie przy każdej walce w tej strefie”): hala pod
+    # Krzywym Rogiem. Język mapy Gór (D-314): skała, nie budowla; bryły z swiat/gory_pas/bryly.py (tylko import).
+    "gory": {
+        "nazwa": "Hala pod Krzywym Rogiem",
+        "model": "Gory",
+        "biom": "gory",
+        "zrodla": ["GoryPasGra", "GoryWalka"],
+        "O": (-3000.0, 0.0, 5000.0),
+        "ziarno": 6511,
+        # potwory Gór (swiat/gory_potwory; wymiary z rigów w kamery.ZAPASOWI); orzeł = szkic zastępcy kopczyka (D-316)
+        "przeciwnicy": ["baran_dzwonnik", "swistak_skalnik", "kopczyk_wichrow", "orzel_wichroskrzydly", "yeti_szronobrody",
+                        "kamienny_pasterz"],
+        "grunt": {"y": -0.5, "kolor": "go_laka_cien", "mat": "SmoothPlastic",
+                  "laty": [{"r": 44.0, "kolor": "go_laka", "mat": "SmoothPlastic"}],
+                  "plamy": {"n": 14, "r": (50, 190), "rozmiar": (8, 22), "kolory": ["go_laka_jasna", "go_murawa", "go_laka"]}},
+        "plac": {"styl": "hala", "kolory": ["go_murawa_krag", "go_plyta_jasna", "go_skala_cien"]},
+        "obrecz": {"rodzina": "kamien_obreczy", "r": 23.7, "n": 20, "k": (0.8, 1.0), "przerwy": [(262, 278)], "kolor": "go_skala_jasna"},
+        "warstwy": [
+            # bliskie: wrzos z szarotkami, kosodrzewina, głazy, kopczyki z chorągiewkami, kamienne owce i bele siana
+            {"grupa": "Bliskie", "rodzina": "wrzos_gor", "luki": [(0, 360)], "r": (26, 64), "n": 9, "k": (0.9, 1.3)},
+            {"grupa": "Bliskie", "rodzina": "kosowka_gor", "luki": [(195, 250), (290, 345)], "r": (30, 52), "n": 4, "k": (0.9, 1.2),
+             "min_odstep": 8.0},
+            {"grupa": "Bliskie", "rodzina": "glaz_gor", "luki": [(190, 350)], "r": (30, 56), "n": 4, "k": (0.8, 1.2), "min_odstep": 10.0},
+            {"grupa": "Bliskie", "rodzina": "kopczyk_gor", "luki": [(205, 250), (290, 335)], "r": (32, 50), "n": 3, "k": (0.9, 1.1),
+             "dosun": True, "min_odstep": 12.0},
+            {"grupa": "Bliskie", "rodzina": "owca_gor", "luki": [(200, 250), (290, 340)], "r": (36, 56), "n": 3, "k": (0.8, 1.0),
+             "dosun": True, "min_odstep": 9.0},
+            {"grupa": "Bliskie", "rodzina": "bela_siana_gor", "luki": [(30, 150)], "r": (38, 80), "n": 3, "k": (0.9, 1.1)},
+            {"grupa": "Bliskie", "rodzina": "kosowka_gor", "luki": [(30, 150)], "r": (40, 86), "n": 3, "k": (1.0, 1.3), "min_odstep": 12.0},
+            {"grupa": "Bliskie", "rodzina": "glaz_gor", "luki": [(0, 360)], "r": (56, 90), "n": 4, "k": (1.0, 1.5), "min_odstep": 14.0},
+            # ściana Gór: turnie z czapami śniegu (front ku placowi), świerki przed nimi, kosodrzewina u stóp; wolny łuk
+            # 255–285° — nic nie zasłania dzwonnicy i Krzywego Rogu na osi tła
+            {"grupa": "Sciana", "rodzina": "turnia_gor", "luki": [(195, 255), (285, 345)], "r": (82, 112), "n": 5, "k": (0.9, 1.2),
+             "dosun": True, "twarza": True, "min_odstep": 20.0},
+            {"grupa": "Sciana", "rodzina": "turnia_gor", "luki": [(345, 195)], "r": (86, 116), "n": 6, "k": (0.9, 1.25), "dosun": True,
+             "twarza": True, "min_odstep": 20.0},
+            {"grupa": "Sciana", "rodzina": "swierk_gor", "luki": [(285, 255)], "r": (60, 96), "n": 12, "k": (0.85, 1.25), "dosun": True,
+             "min_odstep": 8.0},
+            {"grupa": "Sciana", "rodzina": "glaz_gor", "luki": [(285, 255)], "r": (64, 100), "n": 6, "k": (1.6, 2.4), "dosun": True,
+             "min_odstep": 12.0},
+            {"grupa": "Sciana", "rodzina": "turnia_gor", "luki": [(0, 360)], "r": (124, 146), "n": 7, "k": (1.3, 1.7), "dosun": True,
+             "twarza": True, "min_odstep": 26.0},
+        ],
+        "punkty": [
+            # kulisy boczne (±X): menhiry z runami, świerki, słupy z dzwonkami, kopczyki tuż za walczącymi
+            {"grupa": "Menhiry", "rodzina": "menhir_gor", "kat": 4, "r": 30, "k": 1.0},
+            {"grupa": "Menhiry", "rodzina": "menhir_gor", "kat": 176, "r": 30, "k": 1.0},
+            {"grupa": "Kulisy", "rodzina": "swierk_gor", "kat": 352, "r": 40, "k": 1.0},
+            {"grupa": "Kulisy", "rodzina": "swierk_gor", "kat": 188, "r": 40, "k": 0.95},
+            {"grupa": "Kulisy", "rodzina": "swierk_gor", "kat": 12, "r": 46, "k": 1.15},
+            {"grupa": "Kulisy", "rodzina": "swierk_gor", "kat": 168, "r": 46, "k": 1.1},
+            {"grupa": "Kulisy", "rodzina": "slup_dzwonka_gor", "kat": 357, "r": 26.5, "k": 0.9, "ry": 200},
+            {"grupa": "Kulisy", "rodzina": "slup_dzwonka_gor", "kat": 183, "r": 26.5, "k": 0.9, "ry": 340},
+            {"grupa": "Kulisy", "rodzina": "kopczyk_gor", "kat": 9, "r": 27, "k": 1.0},
+            {"grupa": "Kulisy", "rodzina": "kopczyk_gor", "kat": 171, "r": 27, "k": 1.0},
+            {"grupa": "Menhiry", "rodzina": "menhir_gor", "kat": 356, "r": 34, "k": 0.8},
+            {"grupa": "Menhiry", "rodzina": "menhir_gor", "kat": 184, "r": 34, "k": 0.8},
+            # tło: szlak z placu do dzwonnicy na osi, kopczyki przy szlaku, Krzywy Róg za dzwonnicą
+            {"grupa": "Dzwonnica", "rodzina": "trakt", "kat": 270, "r_od": 22.9, "r_do": 64.0, "szer": 5.0,
+             "kolor": "go_szlak", "obrzeze": "go_szlak_obrzeze", "kafel": "go_szlak_plyta"},
+            {"grupa": "Dzwonnica", "rodzina": "dzwonnica_hali", "kat": 270, "r": 72, "k": 1.0},
+            {"grupa": "Dzwonnica", "rodzina": "kopczyk_gor", "kat": 262, "r": 50, "k": 1.0},
+            {"grupa": "Dzwonnica", "rodzina": "kopczyk_gor", "kat": 278, "r": 54, "k": 0.9},
+            {"grupa": "Menhiry", "rodzina": "menhir_gor", "kat": 258, "r": 62, "k": 1.1},
+            {"grupa": "Menhiry", "rodzina": "menhir_gor", "kat": 282, "r": 62, "k": 1.1},
+            {"grupa": "Rog", "rodzina": "krzywy_rog", "kat": 270, "r": 150, "k": 1.0},
+            # od strony widowni: szałas z czerwonym dachem na osi (znak tła w ujęciu z drugiej strony), owce, słup z dzwonkiem
+            {"grupa": "Szalas", "rodzina": "szalas_gor", "kat": 90, "r": 96, "k": 1.4},
+            {"grupa": "Szalas", "rodzina": "owca_gor", "kat": 78, "r": 84, "k": 1.0},
+            {"grupa": "Szalas", "rodzina": "owca_gor", "kat": 104, "r": 86, "k": 0.9},
+            {"grupa": "Szalas", "rodzina": "slup_dzwonka_gor", "kat": 98, "r": 74, "k": 1.1},
+        ],
+        "sylwety": [
+            {"rodzina": "turnia_daleka", "r": (168, 192), "krok_kata": 20.0, "k": (1.0, 1.4), "kolor": "gory_sylweta_1"},
+            {"rodzina": "wzgorze", "r": (172, 196), "krok_kata": 24.0, "szer": (70, 110), "wys": (16, 26), "kolor": "arena_wzgorze_gory"},
+            {"rodzina": "turnia_daleka", "r": (206, 226), "krok_kata": 26.0, "k": (1.5, 2.1), "kolor": "gory_sylweta_2"},
+            {"rodzina": "wal", "r": 240.0, "wys": 40.0, "kolor": "arena_mgla_gory", "n": 24},
+        ],
+        "nastroj": {"Density": 0.26, "Offset": 0.18, "Haze": 1.0, "Glare": 0.1, "Color": "DDEBFA", "Decay": "B7C4EC"},
+        "detale": [
+            {"typ": "pylki", "punkty": "Menhiry", "kolor": "FFFFFF", "tempo": 3},
+            {"typ": "ogniki", "n": 4, "r": [30, 60], "y": [1.0, 5.0], "kolor": "9FE6FF", "swiatla": 1},
+            {"typ": "ptaki", "n": 3, "r": [70, 120], "y": [44, 60]},
+            {"typ": "choragiewki", "grupa": "Kulisy"},
+        ],
+    },
 }
 
 # źródło walki (nazwa kontenera) → arena; kontener może też mieć atrybut BiomAreny (np. "dzungla") — ma pierwszeństwo

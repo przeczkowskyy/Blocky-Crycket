@@ -37,6 +37,8 @@ from swiat.pustynia_pas import rosliny as ros_pustyni  # noqa: E402  (palmy, kak
 from swiat.pustynia_pas import struktury as str_pustyni  # noqa: E402  (piramida Candy, mesy A–E — tylko import)
 from swiat.pustynia_pas.kontekst import KOLORY_PUSTYNI  # noqa: E402
 from swiat.krzywe_miasteczko.zestaw import lamana  # noqa: E402
+from swiat.gory_pas import bryly as bry_gor  # noqa: E402  (głazy, turnie, świerki, szałas, dzwony mapy Gór — tylko import)
+from swiat.gory_pas.kontekst import FLAGI as FLAGI_GOR, PALETA as PALETA_GOR  # noqa: E402
 
 # paleta aren: paleta lasu (z miasteczkiem) + Bagno + kilka kolorów aren (tylko nowe klucze)
 KOLORY_AREN = {
@@ -85,12 +87,18 @@ KOLORY_AREN = {
     "pustynia_lila_cien": "B7A3D6",   # lila w głębokim cieniu (ściana za walczącymi)
     "arena_mgla_pustynia": "F4DDBA",
     "arena_wzgorze_pustynia": "EBC496",
+    "gory_sylweta_1": "B9BCE2",       # bliższe turnie w mgle (liliowa skała)
+    "gory_sylweta_2": "C9CFEC",       # dalsze turnie
+    "gory_sylweta_3": "D7DEF3",       # najdalsze
+    "gory_sylweta_snieg": "EEF3FC",   # czapy śniegu w mgle
+    "arena_mgla_gory": "DDE6F7",
+    "arena_wzgorze_gory": "A9D49A",
 }
 PALETA = dict(PALETA_LASU)
 # + paleta mapy Dżungli (klucze dz_, swiat/dzungla_pas/kontekst.py) — rośliny areny Dżungli to rośliny mapy
 # + paleta Candy Sky mapy Pustyni (klucze pu_, swiat/pustynia_pas/kontekst.py) — arena Pustyni to kawałek tej samej krainy
 for _k, _v in (list(KOLORY_BAGNA.items()) + list(KOLORY_AREN.items()) + list(KOLORY_DZUNGLI.items())
-               + list(KOLORY_PUSTYNI.items())):
+               + list(KOLORY_PUSTYNI.items()) + list(PALETA_GOR.items())):
     assert _k not in PALETA, "klucz zderza się z istniejącym kluczem palety: " + _k
     PALETA[_k] = _v
 
@@ -967,3 +975,129 @@ def piramida_daleka(s, rnd, pos, k, kolor, ry=0.0):
             s.blok("Piramida daleka", (0, h * (i + 0.5), 0), (w, h, w), cien(s, kolor, 1.0 - 0.03 * i))
         s.ostroslup("Piramida daleka szczyt", (0, 3 * h, 0), b * 0.26, b * 0.26, h * 1.3, mieszaj(s, kolor, "pu_zloto", 0.25))
     return 4.3 * h, b / 2.0
+
+
+# ------------------------------------------------------------------ Góry (21.12.2026, propozycja)
+# Bryły mapy Gór (swiat/gory_pas/bryly.py, język D-314: skała, nie budowla — głazy z obróconych bloków, turnie z krzywym
+# czubkiem, śnieg tylko jako czapy) są tylko importowane. bryly.* biorą (x, z) w bieżącym układzie, więc każde
+# opakowanie stawia je w s.uklad(pos, obrot, skala) w punkcie (0, 0). Front (+Z) ku placowi tam, gdzie ma znaczenie.
+
+def glaz_gor(s, rnd, pos, k=1.0, ry=0.0, snieg=None):
+    """Poszarpany głaz z odłamkiem, czasem z mchem albo czapą śniegu. Wys. ok. 2,4·k. 2–4 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
+        bry_gor.glaz(s, rnd, 0.0, 0.0, 1.4, mech=rnd.choice((None, "gr_mech_jasny")) if snieg is None else None,
+                     snieg=rnd.random() < 0.4 if snieg is None else snieg)
+    return 2.4 * k, 2.4 * k
+
+
+def wrzos_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Kępa wrzosu, co druga z szarotką. 3–5 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k), s.cechy(cien=False):
+        bry_gor.wrzos(s, rnd, 0.0, 0.0, 0.0, szarotka=rnd.random() < 0.5)
+    return 0.5 * k, 1.3 * k
+
+
+def kosowka_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Kosodrzewina z trzech niskich kul. 3 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        bry_gor.kosowka(s, rnd, 0.0, 0.0, 0.0, k)
+    return 0.9 * k, 2.6 * k
+
+
+def kopczyk_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Szlakowy kopczyk z płaskich kamieni z chorągiewką w barwie cukierka. 5–7 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
+        bry_gor.kopczyk(s, rnd, 0.0, 0.0, 2.6, flaga=rnd.choice(FLAGI_GOR), snieg=rnd.random() < 0.4)
+    return 5.0 * k, 1.2 * k
+
+
+def bela_siana_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Bela siana jak pianka (krem z różowym paskiem). 2 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
+        bry_gor.bela_siana(s, rnd, 0.0, 0.0, 0.0)
+    return 2.5 * k, 1.6 * k
+
+
+def owca_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Kamienna owca-głaz z mchem na grzbiecie (łeb na +Z). 8 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        bry_gor.owca(s, rnd, 0.0, 0.0, 0.0, k)
+    return 3.4 * k, 2.2 * k
+
+
+def slup_dzwonka_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Słup z dzwonkiem z brązu na czerwonej wstążce. 6 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
+        bry_gor.slup_dzwonka(s, rnd, 0.0, 0.0, 5.2)
+    return 5.6 * k, 1.8 * k
+
+
+def swierk_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Kanciasty świerk z ostrosłupów w trzech piętrach, czasem z czapą śniegu. 4–5 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        bry_gor.swierk(s, rnd, 0.0, 0.0, -0.2, 14.0 * k, pietra=3, snieg=rnd.random() < 0.5)
+    return 14.0 * k, 3.6 * k
+
+
+def menhir_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Menhir z granitu z czapą śniegu i świecącą runą po stronie +Z (ku placowi). Wys. ok. 7,6·k. 9–10 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
+        bry_gor.menhir(s, rnd, 0.0, 0.0, 7.0, 0.0, snieg=True, mech=True, runa=True)
+    return 7.8 * k, 1.8 * k
+
+
+def turnia_gor(s, rnd, pos, k=1.0, ry=0.0, t=0.0):
+    """Turnia ściany areny: szczyt z krzywym czubkiem, nierówną czapą śniegu i głazem u stóp. Wys. ok. 24·k. 7–9 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        wys = 24.0 * k * rnd.uniform(0.85, 1.15)
+        bry_gor.turnia(s, rnd, 0.0, 0.0, -0.5, 18.0 * k, 14.0 * k, wys, czubek=(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.3, 0.3)),
+                       snieg=rnd.uniform(0.28, 0.4), ry=rnd.uniform(-20, 20))
+        bry_gor.glaz(s, rnd, rnd.uniform(-5, 5) * k, 6.5 * k, 2.4 * k, snieg=False, odlamki=0)
+    return 24.0 * k * 1.15, 10.0 * k
+
+
+def dzwonnica_hali(s, rnd, pos, k=1.0, ry=0.0):
+    """Znak tła areny: na kopcu z głazów drewniana dzwonnica z czerwonym daszkiem i wielkim dzwonem z brązu
+    (dzwon Strażnika Gór — Kamienny Pasterz bije w niego przy pierwszym wejściu). Front +Z. Wys. ok. 15·k. ok. 22 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0), skala=k):
+        for i, (x, z, r) in enumerate(((0, 0, 3.4), (-3.2, 1.0, 2.2), (3.0, 1.4, 2.0), (0.6, -2.6, 2.4))):
+            bry_gor.glaz(s, rnd, x, z, r, wys=r * 0.9, y=-0.6, snieg=(i == 3), odlamki=0, pochyl=8.0)
+        y0 = 2.0
+        for zn in (-1, 1):
+            s.blok("Dzwonnica słup", (zn * 2.6, y0 + 4.2, 0), (0.7, 8.4, 0.7), "go_bal", rot=(0, 0, zn * -4))
+            s.blok("Dzwonnica zastrzał", (zn * 2.0, y0 + 1.6, 0), (0.4, 3.4, 0.4), "go_bal_ciemny", rot=(0, 0, zn * 32))
+        s.blok("Dzwonnica belka", (0, y0 + 8.3, 0), (6.6, 0.7, 0.8), "go_bal_ciemny")
+        s.dach_dwuspadowy("Dzwonnica dach", (0, y0 + 8.7, 0), 7.6, 1.6, 2.2, 0.4, "go_dach", "SmoothPlastic", okap=0.6, kalenica="go_dach_cien")
+        s.blok("Dzwonnica śnieg", (0, y0 + 11.0, 0), (7.4, 0.4, 1.0), "go_snieg")
+        bry_gor.dzwon(s, 0.0, y0 + 7.95, 0.0, 2.1, serce=True)
+        with s.cechy(kolizja=False, cien=False):
+            bry_gor.choragiewki(s, rnd, (-2.6, y0 + 7.6, 0.4), (-7.5, 1.6, 3.0), zwis=0.8, n=5)
+            bry_gor.choragiewki(s, rnd, (2.6, y0 + 7.6, 0.4), (7.5, 1.6, 3.0), zwis=0.8, n=5)
+    return 13.5 * k, 6.0 * k
+
+
+def szalas_gor(s, rnd, pos, k=1.0, ry=0.0):
+    """Szałas pasterski z czerwonym dachem (front z drzwiami +Z) i belą siana obok. ok. 12 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        bry_gor.szalas(s, rnd, 0.0, 0.0, -0.2, 0.0, k, snieg=True)
+        bry_gor.bela_siana(s, rnd, 5.6 * k, 2.4 * k, 70.0)
+    return 8.2 * k, 5.6 * k
+
+
+def krzywy_rog(s, rnd, pos, k=1.0, ry=0.0):
+    """Krzywy Róg — szczyt na osi tła (kulisa mapy Gór w wersji areny): wysoka turnia z czubkiem przegiętym w bok,
+    dwie niższe turnie u ramion i czapy śniegu. Wys. ok. 52·k. ok. 25 części."""
+    with s.uklad(pos=pos, obrot=(0, ry, 0)):
+        bry_gor.turnia(s, rnd, 0.0, 0.0, -1.0, 46.0 * k, 34.0 * k, 52.0 * k, czubek=(0.62, 0.1), snieg=0.36)
+        bry_gor.turnia(s, rnd, -24.0 * k, -4.0 * k, -1.0, 30.0 * k, 24.0 * k, 30.0 * k, czubek=(-0.3, 0.0), snieg=0.3, ry=12.0)
+        bry_gor.turnia(s, rnd, 23.0 * k, -2.0 * k, -1.0, 28.0 * k, 22.0 * k, 26.0 * k, czubek=(0.4, 0.2), snieg=0.3, ry=-15.0)
+    return 52.0 * k, 36.0 * k
+
+
+def turnia_daleka(s, rnd, pos, k, kolor, ry=0.0):
+    """Daleka sylweta turni w mgle: krzywy szczyt i czapa śniegu w kolorach mgły (bez cienia). 5 części."""
+    with s.cechy(cien=False):
+        bry_gor.turnia(s, rnd, pos[0], pos[2], pos[1] - 1.0, 40.0 * k, 32.0 * k, 38.0 * k * rnd.uniform(0.8, 1.25),
+                       czubek=(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.3, 0.3)), kolory=(kolor, kolor, cien(s, kolor, 0.96), kolor),
+                       snieg=rnd.uniform(0.25, 0.4), ry=ry, snieg_kolor="gory_sylweta_snieg")
+    return 38.0 * k, 20.0 * k

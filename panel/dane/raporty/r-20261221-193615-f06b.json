@@ -1,0 +1,33 @@
+{
+ "id": "r-20261221-193615-f06b",
+ "tytul": "Góry: arena walk i ikony przedmiotów z trzema nowymi Unique",
+ "opis_md": "**Arena walk Gór — „Hala pod Krzywym Rogiem”** (propozycja, jeszcze nie w Studio): krąg z płyt łupka na hali i kremowy krąg z czerwoną gwiazdą. Za walczącymi szlak między menhirami prowadzi do dzwonnicy, nad nią stoi Krzywy Róg w śniegu. Dookoła owce, świerki, kosówka i kopczyki. Rekwizyty to bryły mapy Gór. 1136 / 1200 części, kontrola kamer bez naruszeń, testy 15/15.\n\n**Ikony przedmiotów:** 8 arkuszy, 125 ikon: 15 setów Gór, 11 sztuk biżuterii i trzy nowe Unique (Kosmokot, Kapitan Kocia Bródka, Szef Kuchni Magii). Wszystkie arkusze leżą w `assets/refs/przedmioty_gory/`, a usterki są spisane w `CZYTAJ.md`.\n\nOcena: [[Pytania otwarte]] #270 (arena) i #271 (ikony i Unique).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T19:36:15+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Góry — plan krainy (propozycja)",
+   "etykieta": "Góry — plan krainy (propozycja)"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/areny_walki/PROJEKT.md",
+   "etykieta": "PROJEKT.md"
+  },
+  {
+   "typ": "plik",
+   "cel": "assets/refs/przedmioty_gory/CZYTAJ.md",
+   "etykieta": "CZYTAJ.md"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "Arena zostaje? Ikony i trzy Unique przyjęte? (pytania 270 i 271)",
+ "gra": "bc"
+}

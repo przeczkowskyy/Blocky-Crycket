@@ -38,6 +38,11 @@ tags: [produkcja, zadania]
   - [ ] Paweł: set Maga „Windcairn Robes” po wymianie kopczyka ([[Pytania otwarte]] #269) · Paweł · #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
+  - [x] Arena walk Gór, szkic 1: „Hala pod Krzywym Rogiem” (`swiat/areny_walki/gory/`, 1136 części, podglądy z Blendera; bez Studio) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: ocena areny walk Gór ([[Pytania otwarte]] #270) · Paweł · #wysoki #gra/bc
+  - [ ] Arena Gór w Studio (`zbuduj.py --tylko gory`) i próbne walki na niej — po ocenie; pakiet prób walk Gór ustawia dziś własny `BiomAreny` · agent Pawła · #średni #gra/bc
+  - [x] Arkusze ikon przedmiotów Gór, biżuterii i trzech nowych Unique (8 arkuszy, 125 ikon, `assets/refs/przedmioty_gory/`) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: ocena arkuszy ikon i trzech nowych Unique ([[Pytania otwarte]] #271) · Paweł · #wysoki #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
   - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, porosty w kępkach, 5716 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł, Karol: ocena szkicu pasa Gór ([[Pytania otwarte]] #264) i dalekie tło w miejscu Gór (#265) · Paweł, Karol · #wysoki #gra/bc

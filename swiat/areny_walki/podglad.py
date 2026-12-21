@@ -34,12 +34,14 @@ import kamery  # noqa: E402
 import plan as P  # noqa: E402
 
 PARA = {"las": ("wojownik", "lesny_troll"), "bagno": ("wojownik", "ropucha_z_chatka"), "proba": ("zwiadowca", "lesny_slime"),
-        "dzungla": ("mag", "kokosowy_silacz"), "pustynia": ("wojownik", "kamienny_sfinks")}
+        "dzungla": ("mag", "kokosowy_silacz"), "pustynia": ("wojownik", "kamienny_sfinks"),
+        "gory": ("wojownik", "yeti_szronobrody")}
 NIEBO = {"las": ((0.52, 0.72, 0.93), (0.81, 0.89, 0.80), 430.0),
          "bagno": ((0.55, 0.64, 0.62), (0.64, 0.68, 0.59), 290.0),
          "proba": ((0.50, 0.70, 0.95), (0.92, 0.86, 0.76), 540.0),
          "dzungla": ((0.50, 0.72, 0.86), (0.66, 0.82, 0.68), 460.0),
-         "pustynia": ((0.55, 0.76, 0.95), (0.96, 0.87, 0.73), 520.0)}
+         "pustynia": ((0.55, 0.76, 0.95), (0.96, 0.87, 0.73), 520.0),
+         "gory": ((0.58, 0.78, 0.98), (0.87, 0.92, 0.98), 520.0)}
 NISKI_PRIORYTET = False
 KADRY = ["szeroki_przod", "szeroki_tyl", "objazd_1", "objazd_2", "objazd_3", "objazd_4", "gora", "pocztowka"]
 OPISY = {"szeroki_przod": "plan ogólny walki (kąt 40°) od strony widowni",

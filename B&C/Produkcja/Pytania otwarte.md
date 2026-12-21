@@ -2876,3 +2876,20 @@ Gra: bc
 
 Szczegóły: tabela setów w [[Góry — plan krainy (propozycja)]] §7. Składnik łupu po kopczyku („Humming Pebble”) agent zamienił w planie na propozycję „Frosted Feather / Oszronione pióro” — do potwierdzenia przy tej samej okazji.
 **Odpowiedź:**
+
+## 270. Paweł: arena walk Gór — zostaje czy zmienić?
+- „Hala pod Krzywym Rogiem”: krąg z łupka na hali, za walczącymi dzwonnica i Krzywy Róg w śniegu, owce, świerki, menhiry. Podglądy: `swiat/areny_walki/gory/podglad/plansza.jpg` (wysłane na telefon 21.12).
+- (a) zostaje — agent buduje ją w Studio i podpina pod próbne walki Gór; (b) wskazać, co zmienić (plac, tło, kolory, rekwizyty).
+Gra: bc
+
+Szczegóły: [[Góry — plan krainy (propozycja)]] §8 „Arena walk” i `swiat/areny_walki/PROJEKT.md` rozdz. „Góry”. 1136 / 1200 części, kontrola kamer bez naruszeń. Próbne walki Gór z pakietu `swiat/gory_potwory` ustawiają dziś `BiomAreny` na zagrodę potwora — po budowie trzeba to tam zmienić.
+**Odpowiedź:**
+
+## 271. Paweł: ikony przedmiotów Gór i trzy nowe Unique — co zmienić?
+- 8 arkuszy w `assets/refs/przedmioty_gory/` (125 ikon: 95 Gór, 19 Unique, 11 biżuterii), wysłane na telefon 21.12.
+- Unique: Kosmokot (Zwiadowca), Kapitan Kocia Bródka (Wojownik), Szef Kuchni Magii (Mag) — opis i premie w planie §7.
+- (a) przyjęte — dalej modele 3D (najpierw legendy i Unique) i osobne „tak” na wgranie; (b) wskazać arkusz lub set do zmiany.
+Gra: bc
+
+Szczegóły: znane usterki arkuszy (hełmy z ramą wokół twarzy, poświaty, litery na kompasie) i jak je obejść przy modelach — `assets/refs/przedmioty_gory/CZYTAJ.md`. Koszt: ok. 16 kredytów Higgsfield.
+**Odpowiedź:**

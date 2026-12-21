@@ -346,7 +346,39 @@ Motyw krainy: **chłód i ogłuszenie** (⚙ = wymaga silnika walki).
 ### Ile tego jest
 - 15 setów: 90 przedmiotów i 5 tarcz, czyli ok. **95 modeli 3D z ikonami** (ok. 5–6 arkuszy Higgsfield).
 - 11 ikon biżuterii (1 arkusz), 5 ikon składników, ikony klucza, kłódki i ogniwa, 5 ikon petów.
-- Nowych Unique w tym koncepcie nie ma: pula ma dziś propozycje sześciu i żaden nie należy do krainy.
+- Trzy nowe Unique, po jednym na klasę (Paweł 21.12: „dodając jeden unique”, potem „zróbmy jeszcze unique dla wojownika i maga”) — niżej; 19 przedmiotów z tarczą.
+- **Arkusze ikon (21.12.2026, propozycja):** 8 arkuszy Higgsfield (ok. 16 kredytów), 125 ikon: 95 Gór, 19 Unique, 11 biżuterii. Pliki, seedy i lista poprawek: `assets/refs/przedmioty_gory/CZYTAJ.md`. Nic nie jest wgrane do Roblox.
+
+### Nowe Unique (propozycja)
+Jak inne Unique — bez krainy, Lv jak obecne Unique; po nich każda klasa ma trzy (Wojownik: Smoczy Rycerz, Samuraj Kwitnącej Wiśni, Kapitan; Zwiadowca: Ninja, Strzelec Feniksa, Kosmokot; Mag: Arcykot, Wielki Kotdini, Szef Kuchni).
+
+**Kosmokot / Cosmo Ranger (Zwiadowca).** Kolory nie dublują obecnych ani motywów przyszłych krain (lód, wulkan, kryształ): granat, biel, mięta i koral jak zabawka-rakieta z lat 60.
+
+| Część | Wygląd |
+|---|---|
+| Hełm | kosmiczna bańka z otwartym przodem, kopułki na uszy i dwie antenki z gwiazdkami |
+| Klata | biały kombinezon z małym plecakiem odrzutowym (koralowe stateczniki) i miętowym panelem z guzikami |
+| Rękawice / pas / buty | grube białe rękawice z miętowym mankietem; pas z klamrą-planetą z pierścieniem i sakiewką z gwiazdką; granatowe księżycowe buty z koralową podeszwą |
+| Broń | **Łuk Półksiężyca**: łęczysko jak sierp księżyca, cięciwa ze światła gwiazd, strzały to małe komety |
+
+- **Spoczynek / ruch:** kot lekko unosi się jak w nieważkości, wokół krążą dwie małe planety; przy biegu z plecaka lecą iskierki.
+- **Krytyk:** strzała-kometa rozbija się w pył gwiazd.
+- **Pełna mana (finał) — Deszcz Meteorów:** niebo areny ciemnieje, cztery meteory spadają na przeciwnika (4 × 60% ciosu, ostatni ogłusza — wielokrotne trafienie jak u Klonów Cienia).
+- **Premia za komplet (robocza):** +25% DEX, +15% CON.
+
+**Kapitan Kocia Bródka / Captain Whiskerbeard (Wojownik)** — morska zieleń, bordo i złoto (pirat).
+- Wygląd: pirackie trójgraniaste nakrycie z rybią ością i skrzyżowanymi kośćmi; bordowy surdut kapitana ze złotymi guzikami; rękawice ze złotymi mankietami; pas z mapą skarbu i lunetą; wysokie buty z klamrami; **Kordelas Złotej Ryby** (jelec jak złota ryba); tarcza **Ster Okrętu**.
+- Spoczynek / ruch: na ramieniu siedzi mewa, przy biegu za kotem zostaje kilka monet.
+- Krytyk: kula armatnia rozbryzguje się w fontannę złotych monet.
+- Pełna mana — **Salwa z Burty:** przez arenę przepływa widmowy okręt i strzela trzy razy (3 × 80% ciosu, ostatnia ogłusza).
+- Premia za komplet (robocza): +25% STR, +15% LUCK.
+
+**Szef Kuchni Magii / Master Chef Mage (Mag)** — krem, masło, mięta i pomidorowa czerwień (z humorem).
+- Wygląd: wysoka czapka kucharska z płomykiem; kremowa kurtka kucharza z miętowym fartuchem i czerwoną chustką; miętowe rękawice kuchenne; pas ze słoiczkami przypraw i trzepaczką; chodaki z pasiastymi podkolanówkami; **Chochla Mistrza** (kostur-chochla ze złotą kroplą zupy).
+- Spoczynek / ruch: nad czapką unosi się para i zapach (falujące kreski), czasem podrzuca naleśnik.
+- Krytyk: trafienie rozpryskuje się w złotą zupę i pianki.
+- Pełna mana — **Magiczny Gar:** z nieba spada wielki garnek na przeciwnika, bulgocze, przeciwnik wyskakuje oszołomiony (300% mocy i Ogłuszenie).
+- Premia za komplet (robocza): +25% INT, +15% CON; raz na walkę leczy 10% życia „przekąską” ⚙.
 
 ---
 
@@ -360,6 +392,11 @@ Generator `swiat/gory_pas/` na wzór `swiat/pustynia_pas/`.
 - **Budżet:** jak Pustynia — ok. 9 000–10 000 części w długim projekcie, ok. 5 500–6 300 w krótkiej mapie.
 - **Postacie:** 5 potworów, 5 petów, jajko, klucz z kłódką i łańcuchem.
 - **Gra:** `swiat/gory_pas_gra/` na wzór `pustynia_pas_gra`: poziomy 65–85, Diamenty 10 / 20 / 20, atrybut `PokonalStraznikaGor`, wpis w teleporcie, kuźni, Indexie, questach, AutoWalce, przelocie i biżuterii.
+
+### Arena walk — Hala pod Krzywym Rogiem (propozycja, 21.12.2026)
+Każda walka w Górach toczy się na jednej arenie (jak w lesie, Bagnie, Dżungli i Pustyni, D-095): okrągła hala z kręgiem płyt łupka w murawie i kremowym kręgiem z czerwoną gwiazdą (motyw chorągiewek). Za walczącymi szlak między menhirami prowadzi do dzwonnicy hali, nad nią Krzywy Róg w śniegu; po bokach świerki, kosówka, wrzos, kopczyki, owce i bele siana; od widowni szałas pasterski. W walce pyłki przy menhirach, lodowe ogniki i ptaki. Rekwizyty to te same bryły co mapa Gór (`swiat/gory_pas/bryly.py`), więc arena wygląda jak kawałek pasa.
+- Pliki: `swiat/areny_walki/gory/` (podglądy w `podglad/`), opis w `swiat/areny_walki/PROJEKT.md` (rozdz. „Góry”). 1136 / 1200 części, kontrola kamer bez naruszeń.
+- W Studio jeszcze jej nie ma — budowa po ocenie Pawła ([[Pytania otwarte]] #270).
 
 ## 9. Teksty w grze (angielski)
 - **Baner krainy:** „WHIPCREAM PEAKS”. Płytka teleportu: „PEAKS”.
@@ -394,6 +431,7 @@ Razem ok. 2–3 tygodnie pracy agentów. Pas i przycinarka to działka Karola (D
 - [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-193, D-214, D-271, D-278, D-281, D-285, D-295)
 
 ## Szkice (stan)
+- **21.12.2026 noc — arena walk Gór i arkusze ikon przedmiotów (polecenie Pawła 21.12: „zaprojektować arenę gór która będzie przy każdej walce w tej strefie, oraz koncepty przedmiotów ilościowo jak było wcześniej, dodając jeden unique”, potem „zróbmy jeszcze unique dla wojownika i maga”; czeka na ocenę, [[Pytania otwarte]] #270 i #271):** arena „Hala pod Krzywym Rogiem” w §8; 8 arkuszy ikon (125 ikon: 95 Gór, 19 Unique, 11 biżuterii) w `assets/refs/przedmioty_gory/`, trzy nowe Unique w §7.
 - **21.12.2026 wieczór — Pasterz: Bell Toll w wersji 3 i nowy model kamiennej owcy (polecenie Pawła 21.12; czeka na ocenę, [[Pytania otwarte]] #268):** fala to trzy grzebienie dźwięku drgające jak wykres dźwięku, grubsze pierścienie z dzwonu, przy celu dźwięk bije w górę; owca ma 39 brył (runo, łeb z pyskiem, lodowe ślepia, rogi-ślimaki, kopyta, dzwonek na czerwonym sznurze) i opuszcza łeb przed uderzeniem. Film `swiat/gory_potwory/podglad/efekty_kamienny_pasterz.mp4`.
 - **21.12.2026 — umiejętności, wersja 2 (polecenie Pawła 21.12; czeka na ocenę, [[Pytania otwarte]] #268):** filmy `swiat/gory_potwory/podglad/efekty_<id>.mp4`.
   - **Pasterz — Bell Toll:** stoi w miejscu, bije kosturem w ziemię, dzwon się kołysze; od kostura idzie po ziemi fala (trzy łuki z brązu i lodu, pękająca skała), z dzwonu lecą pierścienie dźwięku; fala przechodzi za cel. Obrażenia i ogłuszenie jak dotąd.

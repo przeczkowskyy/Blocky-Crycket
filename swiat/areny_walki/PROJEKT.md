@@ -11,7 +11,7 @@ stawia scenę na arenie biomu źródła walki. Bez kontenera `Workspace/ArenyWal
 
 Trzy pierwsze (las, Bagno, plac) są przyjęte i stoją w Studio; czwarta (Dżungla, noc 17/18.11) stoi w Studio od
 18.11 ok. 02:00 i przeszła walki z prawdziwymi potworami pasa (rozdz. „Dżungla”); piąta (Pustynia, 17.12.2026, rozdz.
-„Pustynia”) — propozycja do oceny Pawła.
+„Pustynia”) i szósta (Góry, 21.12.2026, rozdz. „Góry”) — propozycje do oceny Pawła.
 
 | Arena | Charakter | Z czego |
 |---|---|---|
@@ -19,6 +19,7 @@ Trzy pierwsze (las, Bagno, plac) są przyjęte i stoją w Studio; czwarta (Dżun
 | **Pomost Nad Topielą** (Bagno) | okrągły pomost z desek nad ciemną wodą, mgła przy wodzie | kładka prowadzi do krzywej chatki na palach w środku tła (między walczącymi w planie ogólnym), dwie kolejne chatki i wieża z zieloną latarnią, korzeniaki, trzcina i pale z latarniami po bokach, kępy z grzybieniami, cypryśniki z brodą mchu i wierzby, sylwety cypryśników w mgle |
 | **Plac Ćwiczeń Pod Murem** (tablica prototypu) | piaszczysty krąg z kredowym pierścieniem pod murem miasteczka | manekiny, stojaki z drewnianą bronią, tarcze łucznicze i bele po bokach walczących; trybuna, namioty, chorągwie z girlandą; mur z bramą na osi tła i basztami, dachy domków za murem, twierdza na wzgórzu; od strony widowni jarmark i drzewa |
 | **Dziedziniec Słonecznego Zegara** (Pustynia) | plac z jasnego piaskowca z mozaiką zegara słonecznego przed Pastelową Piramidą, ciepła jasna mgiełka | posadzka jak Krąg Klepsydry mapy (pierścień lila, 12 znaków godzin, turkusowy krąg, złote słońce na jasnej lila), obręcz z bloków piaskowca z kremowymi czapkami; na osi tła piramida mapy (najniższy stopień w lila w cieniu), jasny trakt do niej między obeliskami z kryształami i aleją kotów-sfinksów w lila; kulisy: obeliski, posągi kotów, palmy, kaktusy, kryształy; ściana z mes-tortów i skał A–E (za walczącymi koral i lila), wydm-bez, palm i kaktusów; od widowni Wielka Klepsydra i namioty w paski; dalekie mesy, wydmy i piramidy, wysoki wał (34); kurz, złote iskry przy obeliskach, turkusowe ogniki |
+| **Hala pod Krzywym Rogiem** (Góry) | górska hala z murawą i kręgiem z płyt łupka, za nią turnie w śniegu, chłodna jasna mgiełka | plac z płyt łupka w kręgu, murawa, kremowy krąg z czerwoną gwiazdą jak na chorągiewkach mapy; na osi tła szlak między menhirami do dzwonnicy hali (kopiec głazów, dwa słupy, daszek, dzwon z sercem, chorągiewki), za nią Krzywy Róg (turnia 52 wys. z dwoma ramionami); kulisy: menhiry z runami, świerki, kosówka, wrzos, kopczyki, owce, bele siana, słupy dzwonka; ściana z turni w łukach i świerków; od widowni szałas pasterski; dalekie turnie w śniegu i zielone wzgórza w mgle, wał 40; pyłki przy menhirach, lodowe ogniki, ptaki |
 | **Dziedziniec Zarośniętej Świątyni** (Dżungla) | kamienny dziedziniec przed schodkową świątynią zarośniętą dżunglą, wilgotna zielona mgła, sklepienie liści | plac z płyt z fugami, złotym znakiem i plamami mchu; na osi tła między walczącymi czteropiętrowa świątynia ze schodami, ciemnym wejściem i świecącymi znakami, po jej bokach dwa posągi, z prawej wodospad ze skały do sadzawki; kulisy: posągi z lianami i świecącymi oczami, liście-parasole i świecące kwiaty; złamane i stojące kolumny, palmy i drzewa dżungli z lianami, sklepienie koron nad placem; spadające płatki, świetliki, mgiełka przy wodospadzie |
 
 Rodziny drzew, grzybów, skał, roślin Bagna i rekwizytów miasteczka są **importowane** z map (`swiat/biom_las`,
@@ -70,7 +71,7 @@ i Neonu (uwaga powyżej 12 % / 4 %). Wyniki ostatniego przebiegu: `sprawdz_wynik
 
 ## Budżet części
 
-**1200 na arenę** (twardy limit 1500); dziś las 1126, Bagno 1194, plac ćwiczeń 1108, Dżungla 1199, Pustynia 1187. Uzasadnienie: w walce na ekranie
+**1200 na arenę** (twardy limit 1500); dziś las 1126, Bagno 1194, plac ćwiczeń 1108, Dżungla 1199, Pustynia 1187, Góry 1136. Uzasadnienie: w walce na ekranie
 jest jedna arena (pozostałe stoją ≥ 800 studów dalej i telefon na niższej jakości ich nie rysuje), dwóch aktorów
 (do ok. 1100 brył Strażnika Gaju), efekty i interfejs. Mapy biomów mają 8–9 tys. części i chodzą na telefonie, a arena
 to ok. 1/8 tego. Wszystkie części: Anchored, bez CanCollide, CanQuery i CanTouch (poza fizyką i zapytaniami), dalej niż
@@ -79,7 +80,7 @@ ok. 3,4 tys. części u każdego gracza przez całą grę (rzędu kilku MB), z D
 
 ## Gdzie stoją i streaming
 
-`Workspace/ArenyWalki/{Las, Bagno, Proba, Dzungla, Pustynia}` w (−3000, 0, 1000 / 1800 / 2600 / 3400 / 4200) — z dala od wszystkich map (najbliżej
+`Workspace/ArenyWalki/{Las, Bagno, Proba, Dzungla, Pustynia, Gory}` w (−3000, 0, 1000 / 1800 / 2600 / 3400 / 4200 / 5000) — z dala od wszystkich map (najbliżej
 teleport krain i demo, > 2,5 tys. studów) i od siebie (800). Modele mają **`ModelStreamingMode = Persistent`**: przychodzą
 do klienta po dołączeniu i nie są wypychane, więc wejście w walkę nigdy nie pokazuje pustej areny, choć postać gracza
 stoi tysiące studów dalej (dziś serwery lasów co sekundę proszą o streaming starej areny — dla nowych aren nie trzeba).
@@ -93,7 +94,7 @@ doszła do klienta (pierwsze sekundy po dołączeniu), moduł zwraca „arena_ni
 `pcall` przed chowaniem obcych, `cfSceny` = znacznik `Scena` areny albo `U.scena()`, pudło chowania obcych z areny, model
 areny wykluczony. Źródła: `TestWalki2` → plac ćwiczeń, `LasPotwory` i `LasPasGra` → las, `BagnoPasGra` → Bagno,
 `DzunglaPasGra` → Dżungla (gdy ten kontener powstanie i serwer walki go przyjmie, rozdz. „Dżungla”), `PustyniaWalka`
-(próbne walki Pustyni w Studio) i `PustyniaPasGra` (przyszły pakiet krainy) → Pustynia; atrybut
+(próbne walki Pustyni w Studio) i `PustyniaPasGra` (przyszły pakiet krainy) → Pustynia, `GoryWalka` i `GoryPasGra` → Góry; atrybut
 `BiomAreny` kontenera źródła ma pierwszeństwo. Atrybuty klienta: `OstatniaArena`, `OstatniaArenaPowod`. Wyłączenie bez
 usuwania: atrybut `Wylaczone = true` na `Workspace/ArenyWalki`.
 
@@ -274,3 +275,35 @@ Klepsydra i namioty w paski. W walce unosi się kurz, przy obeliskach skrzą si�
   w jasnej lila; kremowe pole i środek świeciły za postaciami (L* 96) → pole z jasnego piaskowca, środek lila; wał
   24 → 34 (horyzont); skały za walczącymi bez ochry.
 
+## Góry — część A (21.12.2026)
+
+**Hala pod Krzywym Rogiem** — propozycja do oceny Pawła. Walka toczy się na górskiej hali: krąg z płyt łupka
+w murawie, w środku kremowy krąg z czerwoną gwiazdą (motyw chorągiewek mapy). Szlak prowadzi wzrok od placu między
+menhirami z runami do dzwonnicy hali na osi tła, a nad nią stoi Krzywy Róg. Po bokach walczących świerki, kosówka,
+wrzos, kopczyki, owce i bele siana; od widowni szałas pasterski. Za ścianą turni dalekie turnie w śniegu i zielone
+wzgórza w chłodnej mgiełce. W walce pyłki przy menhirach, lodowe ogniki i ptaki.
+
+- **Plan** (`plan.py`, wpis `gory`): model `Gory` w (−3000, 0, 5000), źródła `GoryPasGra` i `GoryWalka`, biom `gory`,
+  ziarno 6511. Plac w nowym stylu `hala` (`generuj.Budowa.plac`): murawa, 18 płyt łupka w kręgu, krąg kremowy r 4,4,
+  8 ramion czerwonej gwiazdy, kremowy środek, kępki trawy. Obręcz `kamien_obreczy` (r 23,7, 20 kamieni, przerwa 262–278
+  na szlak).
+- **Rodziny mapy Gór (tylko import, `swiat/gory_pas/bryly.py`, ta sama klasa `Scena`):** opakowania w `rekwizyty.py` —
+  `glaz_gor`, `wrzos_gor`, `kosowka_gor`, `kopczyk_gor`, `bela_siana_gor`, `owca_gor`, `slup_dzwonka_gor`, `swierk_gor`
+  (3 piętra, 14 wys.), `menhir_gor` (runa, śnieg, mech), `turnia_gor`, `szalas_gor`. Własne: `dzwonnica_hali` (kopiec
+  głazów, dwa słupy, belka, daszek ze śniegiem, dzwon z sercem, dwie linki chorągiewek), `krzywy_rog` (turnia 46×34×52
+  z dwoma ramionami), daleka `turnia_daleka`. Paleta mapy Gór (`gory_pas.kontekst.PALETA`) dołączona do palety aren bez
+  kolizji kluczy; nowe kolory aren: `gory_sylweta_1..3`, `gory_sylweta_snieg`, `arena_mgla_gory`, `arena_wzgorze_gory`.
+- **Kamery:** wymiary sześciu potworów Gór z `swiat/postacie/wynik/gory_potwory/siatki.json` w `kamery.ZAPASOWI`
+  (bez `Z_RIGOW` — obwiednie leżenia są szacunkowe, profil to mówi). `gory/profil_kamer.json`: 83 700 położeń, kamery
+  do r 89,7 i wys. 25,9 (wyznacza Kamienny Pasterz, 16,1 wys.). Odcisk pozostałych profili przeliczony (1 wiersz).
+- **Kontrola:** 1136 / 1200 części (pierwsze 1377 — przerzedzone sylwety: dwa pierścienie zamiast trzech), 0 naruszeń
+  wolnej przestrzeni, horyzont domknięty do ≥ 2° z 27 kamer, tło L* 76–78, uwaga „jasne 15–19 %” przy kamerach świstaka,
+  orła i Pasterza. `testy/test_aren.py` 15/15 (test źródeł zaktualizowany: Góry to już znana arena; lista `ZRODLA`
+  w `SerwerWalki2` od 21.12 w dwóch wierszach z `PustyniaPasGra`).
+- **Podglądy** (Blender): `gory/podglad/` — 8 ujęć i `plansza.jpg` (para wojownik ↔ Yeti Szronobrody).
+- **Poprawki po obejrzeniu:** czerwona gwiazda dominowała plac → mniejsza, mniejszy krąg kremowy; lila kępki i plamy
+  śniegu wyglądały jak kałuże → kolory murawy.
+- **Uwaga do prób walk:** `swiat/gory_potwory/do_gry/WalkaKlient.client.luau` (pierwsza sesja) ustawia na `GoryWalka`
+  `BiomAreny = "Gory_"..id` i dopisuje w locie arenę-zagrodę potwora na szkicu pasa; atrybut ma pierwszeństwo, więc
+  póki tak jest, próbne walki idą w zagrodzie, nie na Hali — do zmiany w tamtym pakiecie (`BiomAreny = "gory"`).
+- **Studio:** jeszcze nie zbudowana (`zbuduj.py --tylko gory` po ocenie Pawła).

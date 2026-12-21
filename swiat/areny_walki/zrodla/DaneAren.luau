@@ -6,7 +6,7 @@ if not game:GetService("RunService"):IsStudio() then
 end
 
 return {
-	wersja = "2026-12-17",
+	wersja = "2026-12-21",
 	rPlacu = 22.0,
 	zrodla = {
 		LasPotwory = "las",
@@ -16,6 +16,8 @@ return {
 		DzunglaPasGra = "dzungla",
 		PustyniaPasGra = "pustynia",
 		PustyniaWalka = "pustynia",
+		GoryPasGra = "gory",
+		GoryWalka = "gory",
 	},
 	areny = {
 		las = {
@@ -327,6 +329,84 @@ return {
 					{ -33.52, 92.09, 8.84 },
 					{ 12.25, 87.14, 18.92 },
 					{ -13.59, 85.82, 17.2 },
+				},
+			},
+		},
+		gory = {
+			nazwa = "Hala pod Krzywym Rogiem",
+			model = "Gory",
+			biom = "gory",
+			czesci = 1136,
+			yGruntu = -0.5,
+			scena = { -3000.0, 0.0, 5000.0 },
+			pudloSrodek = { -3000.0, 60.0, 5000.0 },
+			pudloRozmiar = { 500.0, 220.0, 500.0 },
+			nastroj = {
+				Density = 0.26,
+				Offset = 0.18,
+				Haze = 1.0,
+				Glare = 0.1,
+				Color = "DDEBFA",
+				Decay = "B7C4EC",
+			},
+			detale = {
+				{
+					typ = "pylki",
+					punkty = "Menhiry",
+					kolor = "FFFFFF",
+					tempo = 3,
+				},
+				{
+					typ = "ogniki",
+					n = 4,
+					r = { 30, 60 },
+					y = { 1.0, 5.0 },
+					kolor = "9FE6FF",
+					swiatla = 1,
+				},
+				{
+					typ = "ptaki",
+					n = 3,
+					r = { 70, 120 },
+					y = { 44, 60 },
+				},
+				{
+					typ = "choragiewki",
+					grupa = "Kulisy",
+				},
+			},
+			kotwice = {
+				Menhiry = {
+					{ 29.93, 2.09, 7.8 },
+					{ -29.93, 2.09, 7.8 },
+					{ 33.92, -2.37, 6.24 },
+					{ -33.92, -2.37, 6.24 },
+					{ -13.24, -62.3, 8.58 },
+					{ 13.31, -62.6, 8.58 },
+				},
+				Kulisy = {
+					{ 39.91, -5.61, 14.0 },
+					{ -39.61, -5.57, 13.3 },
+					{ 44.99, 9.56, 16.1 },
+					{ -44.99, 9.56, 15.4 },
+					{ 26.46, -1.39, 5.04 },
+					{ -26.46, -1.39, 5.04 },
+					{ 26.67, 4.22, 5.0 },
+					{ -26.67, 4.22, 5.0 },
+				},
+				Dzwonnica = {
+					{ -0.0, -72.0, 13.5 },
+					{ -6.96, -49.51, 5.0 },
+					{ 7.52, -53.47, 4.5 },
+				},
+				Rog = {
+					{ -0.0, -150.0, 52.0 },
+				},
+				Szalas = {
+					{ 0.0, 100.18, 11.48 },
+					{ 17.46, 82.16, 3.4 },
+					{ -20.81, 83.45, 3.06 },
+					{ -12.32, 87.68, 6.16 },
 				},
 			},
 		},

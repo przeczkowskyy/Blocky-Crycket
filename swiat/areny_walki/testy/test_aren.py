@@ -108,11 +108,12 @@ class Logika(unittest.TestCase):
 
     def test_zrodla_serwera_maja_arene(self):
         serwer = czytaj(SERWER)
-        m = re.search(r"local ZRODLA = \{ \[kontener\.Name\] = true, (.*?) \}", serwer)
+        m = re.search(r"local ZRODLA = \{ \[kontener\.Name\] = true, (.*?) \}", serwer, re.S)
         self.assertTrue(m, "nie znalazłem listy ZRODLA w SerwerWalki2")
         zrodla = ["TestWalki2"] + re.findall(r"([A-Za-z]+) = true", m.group(1))
         # 18.11: pakiet Dżungli dopisał DzunglaPasGra do SerwerWalki2.ZRODLA
-        oczek = {"TestWalki2": "proba", "LasPotwory": "las", "LasPasGra": "las", "BagnoPasGra": "bagno", "DzunglaPasGra": "dzungla"}
+        oczek = {"TestWalki2": "proba", "LasPotwory": "las", "LasPasGra": "las", "BagnoPasGra": "bagno", "DzunglaPasGra": "dzungla",
+                 "PustyniaPasGra": "pustynia"}  # 21.12: Karol dopisał PustyniaPasGra (lista w dwóch wierszach)
         self.assertEqual(set(zrodla), set(oczek))
         for z, k in oczek.items():
             self.assertEqual(self.wybierz(z), k, z)
@@ -121,17 +122,21 @@ class Logika(unittest.TestCase):
         self.assertEqual(self.wybierz("PustyniaWalka"), "pustynia")
         self.assertEqual(self.wybierz("PustyniaPasGra"), "pustynia")
         self.assertEqual(self.wybierz("CokolwiekInnego", "pustynia"), "pustynia")
+        # 21.12: arena Gór — pakiet krainy GoryPasGra i próbne walki GoryWalka
+        self.assertEqual(self.wybierz("GoryPasGra"), "gory")
+        self.assertEqual(self.wybierz("GoryWalka"), "gory")
+        self.assertEqual(self.wybierz("CokolwiekInnego", "gory"), "gory")
 
     def test_nieznane_zrodlo_to_stara_arena(self):
-        self.assertIsNone(self.wybierz("GoryPasGra"))
+        self.assertIsNone(self.wybierz("NiebiosaPasGra"))
         self.assertIsNone(self.wybierz(None))
         self.assertIsNone(wolaj(self.I, self.L, "wybierz", None, "TestWalki2", None)[0])
 
     def test_biom_z_atrybutu_ma_pierwszenstwo(self):
         self.assertEqual(self.wybierz("LasPasGra", "bagno"), "bagno")
         self.assertEqual(self.wybierz("PustyniaPasGra", "las"), "las")
-        self.assertEqual(self.wybierz("BagnoPasGra", "gory"), "bagno")        # nieznany biom → mapa źródeł
-        self.assertIsNone(self.wybierz("GoryPasGra", "gory"))                 # nowa arena = nowe dane, nie kod
+        self.assertEqual(self.wybierz("BagnoPasGra", "niebiosa"), "bagno")    # nieznany biom → mapa źródeł
+        self.assertIsNone(self.wybierz("NiebiosaPasGra", "niebiosa"))         # nowa arena = nowe dane, nie kod
 
     def test_wczytana(self):
         w = lambda o, j: LM.prawda(wolaj(self.I, self.L, "wczytana", float(o), float(j))[0])
