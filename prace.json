@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-21T22:44:13+01:00",
- "prace": []
+ "aktualizacja": "2026-12-21T23:16:29+01:00",
+ "prace": [
+  {
+   "id": "modele-gory",
+   "tytul": "Góry: ikony do gry i modele 3D przedmiotów",
+   "stan": "w_toku",
+   "start": "2026-12-21T23:16:29+01:00",
+   "koniec_szacowany": "2026-12-22T07:16:29+01:00",
+   "aktualizacja": "2026-12-21T23:16:29+01:00",
+   "obszary": [
+    "swiat/postacie/*gory*",
+    "swiat/postacie/sety_gory_sklep.py",
+    "assets/refs/przedmioty_gory",
+    "assets/processed/ZbrojeIkony",
+    "studio:ZbrojeKota",
+    "studio:BronieKlas"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
