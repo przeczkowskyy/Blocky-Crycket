@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T23:34:48+01:00",
+ "aktualizacja": "2026-12-21T23:50:56+01:00",
  "prace": [
   {
    "id": "efekty-jajek-krain",
    "tytul": "Efekty wyklucia jajek krain",
    "stan": "w_toku",
+   "etap": "Wdrozone, proba w Play i filmy",
    "start": "2026-12-21T23:34:48+01:00",
    "koniec_szacowany": "2026-12-22T01:34:48+01:00",
-   "aktualizacja": "2026-12-21T23:34:48+01:00",
+   "aktualizacja": "2026-12-21T23:50:56+01:00",
    "obszary": [
     "src/client/WyklucieCandy.luau"
    ],
