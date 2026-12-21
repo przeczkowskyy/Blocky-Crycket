@@ -1,0 +1,30 @@
+{
+ "id": "r-20261221-022645-2d13",
+ "tytul": "Góry w Studio: szkic 2 mapy, potwory na mapie, klipy Pasterza",
+ "opis_md": "**Co jest do obejrzenia**\n- Film: klipy Kamiennego Pasterza (10 klipów, ok. 19 s).\n- Zrzuty ze Studio: Obóz i Skalne Wrota w szkicu 2 mapy; barany chodzące po zagrodzie (zrzut z Play, jeszcze na szkicu 1).\n\n**Co się zmieniło w nocy**\n- **Mapa, szkic 2:** kolory dosycone pod światło gry, Skalne Wrota z opartych płyt łupka, grań w grupach, zagrody z wyraźną podłogą, 20 słupów Szlaku Dzwonków. Stoi w Studio jako `Workspace/GoryPasSzkic`.\n- **Potwory w Studio:** pięć modeli wgranych (zgoda Pawła: „Tak, wgraj”), rigi i 47 klipów. W Play (tylko w Studio) krążą po zagrodach i pokazują ruchy, gdy podejdziesz.\n- **Kamienny Pasterz:** stanie, chód, pchnięcie kosturem, sygnał dzwonu, Bicie Dzwonu, owca, Wiatr ze Szczytu, trafienie, upadek, wiwat.\n\n**Jak obejrzeć w Studio:** Play, potem przejdź kamerą albo postacią na x ok. 5460–6430, z −700 (szkic stoi 600 studów dalej niż planowane miejsce, bo tam jest dalekie tło gór — pytanie #265).\n\n**Czego jeszcze nie ma:** efektów umiejętności i próbnych walk (w toku), przycinarki pasa. Porosty na skałach Przełęczy wychodzą w grze jak płaskie prostokąty — poprawka w toku. Granit potworów jest w grze bledszy niż w Blenderze.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T02:26:45+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/GoryPasSzkic",
+   "etykieta": "Szkic pasa"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_potwory/do_gry",
+   "etykieta": "Droga do Studio"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Klipy Pasterza: które poprawić? Mapa w grze: co zmienić po obejrzeniu szkicu 2?",
+ "gra": "bc"
+}

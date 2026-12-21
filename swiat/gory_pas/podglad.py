@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """Plansze poglądowe Gór-pasa z Blendera (bez okna, wspólna blokada z swiat/biblioteka/podglad.py).
 
-    python -B swiat/gory_pas/podglad.py                       # trzy plansze → swiat/gory_pas/podglad/*.jpg
+    python -B swiat/gory_pas/podglad.py                       # trzy plansze → swiat/gory_pas/podglad/*.jpg (kolory projektu)
+    python -B swiat/gory_pas/podglad.py --kolory-gry --robocze   # klatki z czesci.json (kolory dosycone pod światło gry)
     python -B swiat/gory_pas/podglad.py --robocze --tylko oczy_krag,z_gory_3   # klatki próbne do folderu tymczasowego
 
 Plansze:
@@ -45,7 +46,7 @@ OCZY = [
     ("oczy_oboz", 7, (70, 6.5, 3), "0 · Base Camp — stacja kolejki (prawo), szałas, Kamień Powrotu, gniazdo jajka"),
     ("oczy_hala", 84, (132, 8.5, 12), "1 · Bell Meadows — Drzewo Dzwonków na tle nieba, zagroda z murków po lewej"),
     ("oczy_potok", 258, (300, 5.0, -4), "przejście · potok z kładką z bali"),
-    ("oczy_nory", 296, (338, 7.5, -16), "2 · Whistle Burrows — Zębata Skała z kryształowymi siekaczami"),
+    ("oczy_nory", 309, (340, 7.5, -19), "2 · Whistle Burrows — Zębata Skała z kryształowymi siekaczami"),
     ("oczy_wrota", 458, (496, 10.0, 0), "przejście · Skalne Wrota — wejście na przełęcz"),
     ("oczy_przelecz", 503, (546, 15.0, -30), "3 · Windy Pass — Wodospad Welon w lewej ścianie"),
     ("oczy_most", 672, (704, 6.0, 0), "przejście · most linowy nad szczeliną"),
@@ -224,9 +225,9 @@ def plansza_pas(folder, wyj, liczba_czesci):
     H = gora + etyk + pas.height + 40 + ((len(kaf) + 1) // 2) * (kh + 48) + mar
     pl = Image.new("RGB", (W + 2 * mar, H), TLO)
     dr = ImageDraw.Draw(pl)
-    dr.text((mar, 16), "Góry — Whipcream Peaks: szkic 1 pasa mapy (swiat/gory_pas)", fill=TUSZ, font=_font(40, True))
+    dr.text((mar, 16), "Góry — Whipcream Peaks: szkic 2 pasa mapy (swiat/gory_pas)", fill=TUSZ, font=_font(40, True))
     dr.text((mar, 64), "Rzut z góry: wejście z Pustyni po lewej, brama Lodowca po prawej; u góry lewa ściana tarasów, u dołu urwisko i morze chmur. "
-                       "%d części, pas 940 st (do skrócenia przycinarką)." % liczba_czesci, fill=SZARY, font=_font(21))
+                       "%d części, pas 940 st. Kolory projektu — czesci.json ma je dosycone pod światło gry." % liczba_czesci, fill=SZARY, font=_font(21))
     y_pas = gora + etyk
     pl.paste(pas, (mar, y_pas))
     na_stud = W / 976.0                                         # sklejka obejmuje o 0…976
@@ -262,7 +263,8 @@ def plansza_pas(folder, wyj, liczba_czesci):
 
 def main():
     ap = argparse.ArgumentParser(description="Plansze poglądowe Gór-pasa (Blender w tle)")
-    ap.add_argument("--czesci", default=os.path.join(TU, "czesci.json"))
+    ap.add_argument("--czesci", default=None, help="plik części; domyślnie świeża kopia w KOLORACH PROJEKTU (generuj.py --bez-swiatla)")
+    ap.add_argument("--kolory-gry", action="store_true", help="renderuj czesci.json z repozytorium (kolory dosycone pod światło gry)")
     ap.add_argument("--robocze", action="store_true", help="tylko klatki do folderu tymczasowego, bez plansz w repozytorium")
     ap.add_argument("--folder", default=os.path.join(tempfile.gettempdir(), "gory_pas_robocze", "klatki"))
     ap.add_argument("--szer", type=int, default=None)
@@ -274,6 +276,15 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     szer = a.szer or (640 if a.robocze else 1280)
     probki = a.probki or (8 if a.robocze else 24)
+    if a.kolory_gry:
+        a.czesci = os.path.join(TU, "czesci.json")
+    elif not a.czesci:
+        # Blender nie ma światła gry: plansze pokazują kolory projektu, a czesci.json w repozytorium ma je dosycone (swiatlo.py)
+        a.czesci = os.path.join(os.path.dirname(a.folder), "czesci_projekt.json")
+        if not a.bez_renderu:
+            r = subprocess.run([sys.executable, "-B", os.path.join(TU, "generuj.py"), "--bez-swiatla", "--wyj", a.czesci], stdout=subprocess.DEVNULL)
+            if r.returncode:
+                return r.returncode
     if not a.bez_renderu:
         kod = renderuj(a.czesci, a.folder, szer, probki, a.tylko)
         if kod:
@@ -286,10 +297,10 @@ def main():
     with open(a.czesci, encoding="utf-8") as f:
         n = len(json.load(f)["czesci"])
     print(plansza_pas(a.folder, os.path.join(wyj, "plansza_pas.jpg"), n))
-    print(_siatka(a.folder, [(x[0], x[3]) for x in OCZY], 3, 860, "Góry — z wysokości kamery gracza (szkic 1)",
+    print(_siatka(a.folder, [(x[0], x[3]) for x in OCZY], 3, 860, "Góry — z wysokości kamery gracza (szkic 2)",
                   "Kamera 6 st nad Szlakiem Dzwonków, patrzy wzdłuż pasa. Fioletowo-pomarańczowa figurka = gracz (5 st); ciemne bryły z błękitnym "
                   "paskiem = wymiary potworów (Ram 5 × 8, Marmot 3,5, Windcairn 5,8, Yeti 7,7 × 10,7, Strażnik 16 × 17).", os.path.join(wyj, "plansza_strefy.jpg")))
-    print(_siatka(a.folder, [(x[0], x[4]) for x in LAND], 2, 1290, "Góry — landmarki z ukosa (szkic 1)",
+    print(_siatka(a.folder, [(x[0], x[4]) for x in LAND], 2, 1290, "Góry — landmarki z ukosa (szkic 2)",
                   "Jeden landmark na strefę + Krzywy Róg jako punkt orientacyjny całej krainy.", os.path.join(wyj, "plansza_landmarki.jpg")))
     return 0
 

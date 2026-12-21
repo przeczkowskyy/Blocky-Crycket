@@ -12,6 +12,8 @@ Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026)
 | `klipy/<id>.py` | klipy potwora: `dodaj(p)`, `CHWILE` (klatki trafień), `KROK_STUDY` (studów na cykl chodu); `klipy/narzedzia.py` — krzywe, poza z warstw, zapis klucza co klatkę |
 | `podglad/klipy_<id>.mp4` | film wszystkich klipów potwora, jeden po drugim |
 | `podglad_klipu.py` | filmy i arkusze klatek klipów; `--zloz` skleja film do `podglad/` |
+| `do_gry/wdroz.py` | droga do Studio: `siatki` → `wgraj` → `wstaw` → `szablon` → `klipy` → `pokaz` (potwory na szkicu pasa), `walka`, `usun`; stan zasobów w `do_gry/zasoby.json`, próbki klipów w `do_gry/dane/` |
+| `do_gry/PokazPotworow.client.luau` | pokaz na mapie, tylko w Studio: potwory krążą po zagrodach i pokazują ruchy, gdy gracz podejdzie |
 | `render.py` | rendery i plansza; silnik wspólny z `swiat/pustynia_potwory/render.py` |
 
     python -B swiat/gory_potwory/render.py robocze            # trzy ujęcia do folderu tymczasowego
@@ -45,5 +47,14 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 - Doskoki (szarża barana, skok świstaka, dysk i krąg kopczyka) mają robocze odległości; do zmierzenia na scenie walki.
 - Efektów w klipach nie ma: sopel, zaspa, stożek szronu, kręgi dzwonu, błysk zębów dojdą w grze.
 
+## W Studio (21.12.2026)
+    python -B swiat/gory_potwory/do_gry/wdroz.py siatki|wgraj|wstaw|szablon|klipy|pokaz [id …]
+
+- Wgrywanie tylko w trybie Edit i tylko za zgodą człowieka (Paweł 21.12: „Tak, wgraj”). Zmieniony klip: samo `klipy <id>`; zmienione kości albo zaczepy: także `szablon <id>`.
+- Kontenery: `ReplicatedStorage/GoryPotwory` (rigi, dane klipów, skrypty; atrybut `Wygenerowane`) i wspólna biblioteka `ReplicatedStorage/SiatkiPotworow`.
+- Strefy pokazu pochodzą z `swiat/gory_pas/znaczniki.json`, przesunięte o `PRZESUN_X = 600` tak jak szkic pasa w Studio.
+- Kamienny Pasterz: kostur, dzwon i latarnia są w klipach ustawiane na końcu klatki (`_wbity`, `_wreku`, `_wisi` w `klipy/kamienny_pasterz.py`); tułów i prawa ręka nie dostają obrotów ry / rz w klipach z wbitym kosturem.
+- W świetle gry granit potworów jest bledszy niż w Blenderze.
+
 ## Do zrobienia
-Ocena klipów przez Pawła i poprawki; klipy Kamiennego Pasterza; efekty umiejętności i droga do Studio (osobny pakiet `do_gry/`, pisany dla Gór).
+Ocena klipów przez Pawła i poprawki; efekty umiejętności i próbne walki (`EfektyGor.luau`, `wdroz.py walka`); kolory potworów pod światło gry.

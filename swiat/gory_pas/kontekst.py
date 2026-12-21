@@ -41,12 +41,19 @@ except Exception:                                        # plik bywa w trakcie e
 
 PALETA = {("gr_" + k): v for k, v in GRANIT.items()}
 PALETA.update({
-    # grunt stref (każda strefa własny kolor; kolory od razu „pod światło gry”: nasycone, jasność ok. 0,75–0,85)
+    # grunt stref (każda strefa własny kolor). To są kolory PROJEKTU; generuj.py na końcu dosyca je pod światło gry (swiatlo.py)
     "go_laka": "8ED16E", "go_laka_cien": "74BC5E", "go_laka_jasna": "A8DE80", "go_ubita": "D8C08F", "go_ubita_cien": "C2A776",
     "go_murawa": "A2D398", "go_murawa_cien": "87C287", "go_murawa_krag": "93C9A6", "go_murawa_krag_cien": "7DB894",
     "go_piarg": "B3ADD0", "go_piarg_cien": "9B95C0", "go_piarg_jasny": "C9C4E2",
-    "go_lupek": "93A1D2", "go_lupek_cien": "7C8ABF", "go_snieg_grunt": "CFE3F8", "go_snieg": "F4F8FF", "go_snieg_cien": "C9DDF2",
+    "go_lupek": "ADBDE8", "go_lupek_cien": "93A5DA", "go_lupek_jasny": "C6D2F0", "go_snieg_grunt": "CFE3F8", "go_snieg": "F4F8FF", "go_snieg_cien": "C9DDF2",
     "go_plyta": "8B86B5", "go_plyta_jasna": "A9A4CF", "go_lod_grunt": "A9DBF7",
+    # podłogi zagród i areny — mają kontrastować z potworem, który na nich stoi (szkic 2)
+    "go_wybieg": "E0C592", "go_wybieg_cien": "C9A973", "go_darn": "6CC06A", "go_darn_cien": "58AB5E", "go_ziemia": "D9B184",
+    "go_ziemia_cien": "B98F62", "go_firn": "EEF4FC", "go_firn_cien": "D3E1F6", "go_lod_ciemny_grunt": "8AA2DC",
+    "go_lod_ciemny_grunt_cien": "6F88CB", "go_arena": "E6DFF4", "go_arena_cien": "CDC3E9",
+    # Wietrzna Przełęcz: ciemniejsza ściana i plamy koloru
+    "go_skala_przel": "9690C2", "go_skala_przel_cien": "827CAE", "go_porost_ochra": "C2A56C", "go_porost_rdza": "B3856C",
+    "go_porost_zielony": "9AAB8C",   # stonowane: po dosyceniu ochra, rdza i szarozielony, nie neon
     # Szlak Dzwonków
     "go_szlak": "F3E9D2", "go_szlak_plyta": "FFF7E6", "go_szlak_obrzeze": "C9B88F", "go_szlak_obrzeze_ciemne": "77738F",
     # skała kulis: jaśniejsza od potworów (granit 77738F), żeby potwór odcinał się od ściany

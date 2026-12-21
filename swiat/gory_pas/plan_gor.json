@@ -1,6 +1,6 @@
 {
- "opis": "Góry („Whipcream Peaks”) jako odcinek wąskiego pasa — SZKIC 1, PROPOZYCJA (20.12.2026), bez budowy w Studio. Szkielet wzdłuż pasa = Pustynia + 940; kompozycja własna: lewa strona rośnie tarasami do Krzywego Rogu, prawa to urwisko z barierką i morzem chmur, zagrody leżą na przemian po jednej stronie Szlaku Dzwonków.",
- "wersja": 1,
+ "opis": "Góry („Whipcream Peaks”) jako odcinek wąskiego pasa — SZKIC 2, PROPOZYCJA (21.12.2026), bez budowy w Studio. Szkielet wzdłuż pasa = Pustynia + 940; kompozycja własna: lewa strona rośnie tarasami do Krzywego Rogu, prawa to urwisko z barierką i morzem chmur, zagrody leżą na przemian po jednej stronie Szlaku Dzwonków.",
+ "wersja": 2,
  "status": "propozycja",
  "nazwa_robocza": "Whipcream Peaks (Hale Pod Czapą)",
  "zrodlo": "B&C/Gra/Góry — plan krainy (propozycja).md §2, §8; D-311, D-314, D-315",
@@ -144,11 +144,11 @@
    "u_od": 4240.0,
    "u_do": 4256.0,
    "otwarcie": [
-    -15,
-    15
+    -9,
+    8
    ],
    "blokuje": false,
-   "opis": "dwie turnie zwężają pas do 30 — wejście na przełęcz; między nimi sznury chorągiewek"
+   "opis": "wachlarze pochylonych płyt łupka zwężają pas do ok. 17–20 st, nad Szlakiem zaklinowany głaz (spód 13 st) — wejście na przełęcz"
   },
   {
    "id": "szczelina",
@@ -1054,7 +1054,7 @@
     0
    ],
    "r": 26,
-   "opis": "posadzka z płyt łupka (wierzch 0,3) ze spiralą z jasnych kamieni, krąg dziewięciu menhirów na r 30, trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"
+   "opis": "jasna posadzka (kontrast ze Strażnikiem) z ciemnym obrzeżem z łupka (wierzch 0,3), dwunastoma promieniami i spiralą, krąg dziesięciu menhirów na r 30, trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"
   },
   "otwiera": "brama_lodowca (osobno dla gracza)"
  },
@@ -1192,15 +1192,15 @@
    0
   ],
   [
-   4192.0,
+   4190.0,
    -4
   ],
   [
-   4208.0,
+   4206.0,
    -6.5
   ],
   [
-   4224.0,
+   4222.0,
    -3
   ],
   [
@@ -1212,15 +1212,15 @@
    0
   ],
   [
-   4274.0,
+   4275.0,
    -4
   ],
   [
-   4288.0,
+   4291.0,
    -6.5
   ],
   [
-   4304.0,
+   4307.0,
    -4
   ],
   [
@@ -1244,15 +1244,15 @@
    0
   ],
   [
-   4400.0,
+   4399.0,
    -4
   ],
   [
-   4416.0,
+   4414.0,
    -6.5
   ],
   [
-   4432.0,
+   4430.0,
    -3
   ],
   [

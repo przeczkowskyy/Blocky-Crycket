@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Plan Gór-pasa (SZKIC 1, PROPOZYCJA) → plan_gor.json.
+"""Plan Gór-pasa (SZKIC 2, PROPOZYCJA) → plan_gor.json.
 
 Treść według `B&C/Gra/Góry — plan krainy (propozycja).md` (§2 i §8, D-311). Szkielet wzdłuż pasa = Pustynia + 940
 (Dżungla + 1880), żeby `swiat/biomy/przycinarka.py` mogła ciąć Góry tymi samymi odcinkami co poprzednie krainy.
@@ -36,8 +36,8 @@ PRZEJSCIA = [
     ("potok", "Log Bridge", "Potok z kładką z bali", 274, 294, [-36, 36], False,
      "potok w prawdziwym korycie (dno −0,85 z kolizją, lustro −0,30): wypływa spod lewej ściany, spada z urwiska "
      "w morze chmur; wypukła kładka z bali 11 szer. w osi"),
-    ("skalne_wrota", "Stone Jaws", "Skalne Wrota", 486, 502, [-15, 15], False,
-     "dwie turnie zwężają pas do 30 — wejście na przełęcz; między nimi sznury chorągiewek"),
+    ("skalne_wrota", "Stone Jaws", "Skalne Wrota", 486, 502, [-9, 8], False,
+     "wachlarze pochylonych płyt łupka zwężają pas do ok. 17–20 st, nad Szlakiem zaklinowany głaz (spód 13 st) — wejście na przełęcz"),
     ("szczelina", "Rope Bridge", "Szczelina z mostem linowym", 694, 710, [-5, 5], True,
      "szczelina 10 st w poprzek pasa (dno w chmurach), most linowy 10 szer. w osi; brzegi szczeliny zamknięte "
      "głazami i niewidzialną ścianą — przejście tylko mostem"),
@@ -75,8 +75,8 @@ LANDMARKI = [
 # oś Szlaku Dzwonków: punkty kontrolne (o, v); między nimi gładko. W osi (v = 0) przy przejściach i na brzegach cięć.
 OS_SZLAKU = [(0, 0), (51, 0), (64, 0), (84, 0), (100, 4), (114, 6.5), (130, 4), (146, 0), (162, -4), (178, -6.5), (196, -4),
              (212, 0), (226, 4), (242, 6.5), (256, 3), (266, 0), (304, 0), (314, -4), (326, -6.5), (340, -4), (354, 0),
-             (374, 4), (390, 6.5), (406, 4), (420, 0), (438, -4), (454, -6.5), (470, -3), (482, 0), (506, 0), (520, -4),
-             (534, -6.5), (550, -4), (566, 0), (582, 4), (598, 6.5), (614, 4), (630, 0), (646, -4), (662, -6.5), (678, -3),
+             (374, 4), (390, 6.5), (406, 4), (420, 0), (436, -4), (452, -6.5), (468, -3), (482, 0), (506, 0), (521, -4),
+             (537, -6.5), (553, -4), (566, 0), (582, 4), (598, 6.5), (614, 4), (630, 0), (645, -4), (660, -6.5), (676, -3),
              (688, 0), (716, 0), (736, 5), (760, 7.5), (784, 5), (806, 0), (972, 0)]
 ZOSTAW = [[0, 51], [64, 146], [270, 354], [486, 566], [694, 828], [854, 922], [928, 972]]   # jak Pustynia (o = u − wejście)
 
@@ -112,10 +112,10 @@ def zbuduj():
                        "dom": {"opis": "po stronie ściany / urwiska, poza pętlą", "pts": [[U0 + oc - 8, strona * 31.0], [U0 + oc + 10, strona * 31.5]]},
                        "naraz": 1 if i == "ry1" else 4, "max": 1 if i == "ry1" else 5, "odrodzenie_s": 300 if i == "ry1" else 12})
     return {
-        "opis": "Góry („Whipcream Peaks”) jako odcinek wąskiego pasa — SZKIC 1, PROPOZYCJA (20.12.2026), bez budowy w Studio. "
+        "opis": "Góry („Whipcream Peaks”) jako odcinek wąskiego pasa — SZKIC 2, PROPOZYCJA (21.12.2026), bez budowy w Studio. "
                 "Szkielet wzdłuż pasa = Pustynia + 940; kompozycja własna: lewa strona rośnie tarasami do Krzywego Rogu, "
                 "prawa to urwisko z barierką i morzem chmur, zagrody leżą na przemian po jednej stronie Szlaku Dzwonków.",
-        "wersja": 1, "status": "propozycja", "nazwa_robocza": "Whipcream Peaks (Hale Pod Czapą)",
+        "wersja": 2, "status": "propozycja", "nazwa_robocza": "Whipcream Peaks (Hale Pod Czapą)",
         "zrodlo": "B&C/Gra/Góry — plan krainy (propozycja).md §2, §8; D-311, D-314, D-315",
         "pas": {"szerokosc": 72, "kulisy": 24, "niewidzialna_sciana_v": 38, "u_od": U0, "u_do": BRAMA_U + 6, "y": 0,
                 "przesuniecie_wzgledem_pustyni_u": 940, "zakres_czesci_u": [U0 + 2, U0 + 972], "zakres_czesci_v": [-90, 90],
@@ -139,7 +139,7 @@ def zbuduj():
         "strefy": strefy,
         "straznik": {"potwor": "Stone Shepherd", "poziom": STRAZNIK["poziom"], "miejsce": [U0 + STRAZNIK["o_miejsca"], 0], "y": 0.3,
                      "patrzy": "w stronę wejścia (−u)", "arena": {"srodek": [U0 + STRAZNIK["o_areny"], 0], "r": STRAZNIK["r"],
-                     "opis": "posadzka z płyt łupka (wierzch 0,3) ze spiralą z jasnych kamieni, krąg dziewięciu menhirów na r 30, "
+                     "opis": "jasna posadzka (kontrast ze Strażnikiem) z ciemnym obrzeżem z łupka (wierzch 0,3), dwunastoma promieniami i spiralą, krąg dziesięciu menhirów na r 30, "
                              "trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"},
                      "otwiera": "brama_lodowca (osobno dla gracza)"},
         "rozmiary": ROZMIARY, "rozmiary_zrodlo": "szkice modeli swiat/gory_potwory (20.12.2026)",

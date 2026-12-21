@@ -20,10 +20,13 @@ tags: [produkcja, zadania]
   - [x] Paweł: ocena szkiców czterech potworów Gór · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-315: przyjęte po trzech poprawkach; zgoda na klipy)
   - [x] Poprawki z D-315 (baran: kamień i śnieg; świstak: bez zieleni i prześwitu; kopczyk: bez chorągiewek) · agent Pawła · ✅ 2026-12-20
   - [x] Klipy czterech potworów, wersja 1: 37 klipów, filmy `swiat/gory_potwory/podglad/klipy_<id>.mp4` · agent Pawła · ✅ 2026-12-20
-  - [ ] Paweł: ocena klipów czterech potworów Gór (cztery filmy w `swiat/gory_potwory/podglad/`) · Paweł · #wysoki #gra/bc
-  - [ ] Klipy Kamiennego Pasterza (komplet z §3.5) · agent Pawła · #średni #gra/bc
+  - [ ] Paweł: ocena klipów potworów Gór i Kamiennego Pasterza (pięć filmów w `swiat/gory_potwory/podglad/`) · Paweł · #wysoki #gra/bc
+  - [x] Klipy Kamiennego Pasterza, wersja 1 (10 klipów, film `klipy_kamienny_pasterz.mp4`) · agent Pawła · ✅ 2026-12-21
+  - [x] Potwory Gór w Studio: siatki wgrane (zgoda Pawła 21.12), rigi, 47 klipów, pokaz na szkicu pasa (`swiat/gory_potwory/do_gry/wdroz.py`) · agent Pawła · ✅ 2026-12-21
+  - [ ] Efekty umiejętności i próbne walki potworów Gór (`EfektyGor.luau`, `wdroz.py walka`) · agent Pawła · #wysoki #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
-  - [ ] Paweł, Karol: ocena szkicu pasa Gór ([[Pytania otwarte]] #264) · Paweł, Karol · #wysoki #gra/bc
+  - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, 5698 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł, Karol: ocena szkicu pasa Gór ([[Pytania otwarte]] #264) i dalekie tło w miejscu Gór (#265) · Paweł, Karol · #wysoki #gra/bc
   - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy — szkic 2, wpis przycinarki i budowa w Studio (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20

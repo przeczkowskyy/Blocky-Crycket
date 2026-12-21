@@ -2817,11 +2817,20 @@ Szczegóły: podglądy do odsłuchu `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp
 **Odpowiedź:** Karol (czat z agentem, 2026-12-20): „A jest lepsze.” — muzyka A (bębny w stylu phonku).
 
 ## 264. Paweł, Karol: Góry — szkic pasa mapy, co zmienić?
-- Szkic 1 pasa Gór jest na trzech planszach (`swiat/gory_pas/podglad/`): 7 stref, 940 st, 5228 części. Nic nie stoi w Studio.
+- Szkic 2 pasa Gór (21.12, po poprawie słabych miejsc szkicu 1) jest na trzech planszach (`swiat/gory_pas/podglad/`) i stoi w Studio do obejrzenia jako `Workspace/GoryPasSzkic`: 7 stref, 940 st, 5698 części.
 - **Układ:** (a) **zdanie agenta:** zostaje niesymetryczny — tarasy i grań po lewej, urwisko z morzem chmur po prawej; (b) ściany po obu stronach, jak w poprzednich krainach.
 - **Długości stref:** (a) **zdanie agenta:** na razie szkielet Pustyni (strefy po 192 st), bo pasuje do przycinarki; (b) własny szkielet Gór.
-- **Co poprawić w szkicu 2:** wskazać strefę albo landmark; agent sam zgłasza Przełęcz Wiatrów (jednobarwna), Skalne Wrota (dwie piramidalne turnie) i zagrody Hali (słabo widać z kamery gracza).
+- **Co jeszcze poprawić:** wskazać strefę albo landmark. Słabe miejsca szkicu 1 (Przełęcz, Skalne Wrota, grań, zagrody, kolory pod światło gry) są poprawione w szkicu 2; zostają długie płaskie czoła tarasów i zagrody Przełęczy (biały firn na jasnym gruncie).
 Gra: bc
 
 Szczegóły: plansze `plansza_pas.jpg`, `plansza_strefy.jpg`, `plansza_landmarki.jpg`; opis i lista rzeczy niesprawdzonych w `swiat/gory_pas/README.md`; plan stref w [[Góry — plan krainy (propozycja)]] §2 i §8. Mniejsze sprawy do wskazania przy okazji: gdzie ma stać Krzywy Róg (teraz za areną, po lewej od Bramy Lodowca), czy Przełęcz ma dostać kolor (mech, porosty), czy zapas ok. 3700 części wydać na zagrody i grań. Przycinarka, Studio i przejście postacią nie były sprawdzane; wpisu „gory” w `swiat/biomy/wymiary_pasa.json` nie ma (plik jest Karola).
+**Odpowiedź:**
+
+## 265. Karol: dalekie tło gór stoi tam, gdzie mają stanąć Góry
+- W Studio miejsce początku pasa Gór (x ok. 4850–5250) zajmuje dalekie tło mapy `Workspace/OtoczenieMapy/Gory` („Daleka góra”, „Daleki cokół gór”, „Daleka ziemia”).
+- Dlatego szkic pasa stoi teraz przesunięty o +600 w X i nie łączy się z bramą Pustyni.
+- (a) **Zdanie agenta:** przed prawdziwą budową Gór przesunąć albo zdjąć to tło (pas Gór ma własne kulisy); (b) zostawić tło i przesunąć cały pas Gór dalej.
+Gra: bc
+
+Szczegóły: `swiat/gory_pas/README.md`; tła nie ruszaliśmy. Dotyczy też wpisu „gory” w `swiat/biomy/wymiary_pasa.json` (jeszcze go nie ma) i zapowiedzi `ZapowiedzGor` przy bramie Pustyni.
 **Odpowiedź:**

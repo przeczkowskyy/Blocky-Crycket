@@ -5,7 +5,7 @@ Brama Lodowca z zapowiedzią Lodowca. Wszystko zaprojektowane dla Gór — bez b
 import math
 
 from swiat.gory_pas import bryly
-from swiat.gory_pas.kontekst import POLE, U, U0
+from swiat.gory_pas.kontekst import FLAGI, POLE, U, U0
 
 
 def _osmiokat(s, nazwa, u, v, a, b, kolor, y_wierzch, ry=6.0):
@@ -136,22 +136,71 @@ def _obwod(K, st, da, db, n):
     return [(uc + (a + da) * math.cos(2 * math.pi * i / n), vc + (b + db) * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
+def _znak_zagrody(s, K, rnd, sid, u, v, i):
+    """Znak na obrzeżu zagrody, 3–4 st wysokości, stoi poza kołem walki (≥ 13,6 st od węzłów). Zwraca True, gdy stanął."""
+    o = u - U0
+    if K.od_wezla(u, v) < 13.6 or abs(v) > POLE - 2.0 or abs(v - K.os(u)) < 6.2 or 482 < o < 506 or 806 < o < 830:
+        return False
+    if not K.wolne(u, v, 1.6, wys=1.0, od_szlaku=5.0):
+        return False
+    if sid == "hala":                                                     # palik z dzwonkiem i czerwoną wstążką
+        ry = 90 if v < K.os(u) else -90                                   # ramię od Szlaku
+        bryly.slup_dzwonka(s, rnd, u, v, wys=3.9, ry=ry, dzwonek=0.5)
+        s.blok("Palik zagrody kamień", (u, 0.3, v), (1.5, 0.7, 1.3), "go_skala_jasna", rot=(0, rnd.uniform(0, 90), 0))
+    elif sid == "nory":
+        bryly.kopczyk(s, rnd, u, v, 3.2, flaga=FLAGI[i % len(FLAGI)])
+    elif sid == "przelecz":
+        bryly.kopczyk(s, rnd, u, v, 3.6, flaga=FLAGI[(i + 2) % len(FLAGI)], snieg=True)
+    else:                                                                 # Półka Lawin: tyczka lawinowa w czerwono-białe pasy
+        with s.uklad(pos=(u, 0.0, v), obrot=(rnd.uniform(-5, 5), rnd.uniform(0, 360), rnd.uniform(-5, 5))):
+            for k in range(4):
+                s.walec("Tyczka lawinowa", (0, 0.5 + k * 1.0, 0), 0.2, 1.02, ("gr_sznur", "go_snieg")[k % 2])
+            with s.cechy(kolizja=False, cien=False):
+                s.klin("Tyczka lawinowa flaga", (0, 3.9, 0.6), (0.1, 0.9, 1.2), "gr_sznur", rot=(180, 0, 0))
+        s.kula("Tyczka lawinowa zaspa", (u, -0.5, v), 2.2, "go_snieg")
+    K.zajmij(u, v, 1.9)
+    return True
+
+
+# podłoga zagrody ma kontrastować z potworem: (środek, obrzeże)
+PODLOGI = {"hala": ("go_wybieg", "go_wybieg_cien"),                    # Bellhorn Ram (liliowy granit) → wydeptany wybieg
+           "nory": ("go_darn", "go_darn_cien"),                          # Cragtooth Marmot (liliowy, ciemny) → soczysta darń
+           "przelecz": ("go_firn", "go_lupek_cien"),                     # Windcairn (liliowy, ciemny) → jasny firn
+           "polka": ("go_lod_ciemny_grunt", "go_lod_ciemny_grunt_cien")}  # Rimebeard Yeti (biały) → ciemny lód
+
+
 def zagrody(s, K):
-    """Zagroda leży po JEDNEJ stronie Szlaku (pętla potworów 40 × 28 st); druga strona zostaje na wysokie rzeczy.
-    W promieniu 12 od węzłów pętli nic wyższego niż 1,6 — obrzeża są niskie."""
+    """Zagroda leży po JEDNEJ stronie Szlaku (pętla potworów 36–44 × 24–25 st); druga strona zostaje na wysokie rzeczy.
+    W promieniu 12 od węzłów pętli nic wyższego niż 1,6 — obrzeża są niskie; czytelność z kamery gracza dają podłoga
+    w kolorze kontrastującym z potworem i cztery znaki 3–4 st na obrzeżu, już poza kołem walki (szkic 2)."""
     rnd = K.rnd
-    licz = {}
+    licz = {"znaki": 0}
     for st in K.P["strefy"]:
         sid, (uc, vc), (a, b) = st["podbiom"], st["srodek"], st["polosie"]
         strona = -1 if vc < 0 else 1
         with s.grupa("Zagrody/" + st["id"]):
-            podloga = {"hala": "go_laka_cien", "nory": "go_piarg_cien", "przelecz": "go_lupek_cien", "polka": "go_snieg"}[sid]
+            podloga, obrzeze = PODLOGI[sid]
             with s.cechy(kolizja=False, cien=False):
-                _osmiokat(s, "Zagroda podłoga", uc, vc, a + 3, b + 3, podloga, 0.12, ry=7 * strona)
-                if sid == "polka":
-                    _osmiokat(s, "Zagroda podłoga", uc, vc, a - 7, b - 5, "go_snieg_cien", 0.14, ry=-10)
+                _osmiokat(s, "Zagroda obrzeże", uc, vc, a + 4.5, b + 4.0, obrzeze, 0.07, ry=7 * strona)
+                _osmiokat(s, "Zagroda podłoga", uc, vc, a + 2.5, b + 2.2, podloga, 0.12, ry=7 * strona)
+                if sid == "polka":                                        # pęknięcia w lodzie
+                    for i in range(7):
+                        x, z = uc + rnd.uniform(-a, a) * 0.75, vc + rnd.uniform(-b, b) * 0.6
+                        s.blok("Zagroda pęknięcie lodu", (x, 0.15, z), (rnd.uniform(5, 10), 0.1, 0.4), "go_lod", rot=(0, rnd.uniform(0, 180), 0))
+                elif sid == "przelecz":                                   # smugi wiatru na firnie
+                    for i in range(5):
+                        x, z = uc + rnd.uniform(-a, a) * 0.7, vc + rnd.uniform(-b, b) * 0.6
+                        s.blok("Zagroda smuga firnu", (x, 0.15, z), (rnd.uniform(6, 11), 0.1, 0.7), "go_firn_cien", rot=(0, 14, 0))
+                elif sid == "hala":                                       # siano rozrzucone po wybiegu
+                    for i in range(5):
+                        x, z = uc + rnd.uniform(-a, a) * 0.75, vc + rnd.uniform(-b, b) * 0.6
+                        s.blok("Zagroda siano", (x, 0.15, z), (rnd.uniform(2.5, 4.5), 0.1, rnd.uniform(1.5, 2.6)), "go_siano", rot=(0, rnd.uniform(0, 180), 0))
+            # cztery znaki poza kołem walki: dwa zewnętrzne naroża i dwa końce zagrody
+            for i, (du, dv) in enumerate(((-(a + 5.5), b + 7.5), (a + 5.5, b + 7.5), (-(a + 13.6), 2.0), (a + 13.6, 2.0))):
+                if _znak_zagrody(s, K, rnd, sid, uc + du, vc + strona * dv, i + int(uc)):
+                    licz["znaki"] += 1
             obw = _obwod(K, st, 6.5, 5.5, 18)
-            if sid == "hala":                                             # murek na sucho z przerwami + wrzos w środku
+            if sid == "hala":                                             # murek na sucho z przerwami
                 kaw, n = [], 0
                 for i, (x, z) in enumerate(obw + obw[:1]):
                     blisko = abs(z - K.os(x)) < 7.0 or abs(z) > POLE - 1.0 or i % 9 == 4
@@ -164,21 +213,18 @@ def zagrody(s, K):
                         kaw.append((x + rnd.uniform(-0.5, 0.5), z + rnd.uniform(-0.5, 0.5)))
                 if len(kaw) > 1:
                     bryly.murek(s, rnd, kaw, wys=1.0)
-                for i in range(5):
-                    x, z = uc + rnd.uniform(-a, a) * 0.7, vc + rnd.uniform(-b, b) * 0.6
-                    bryly.wrzos(s, rnd, x, z, szarotka=i % 2 == 0)
-            elif sid == "nory":                                           # niskie głazy na obwodzie + kopce nor
+            elif sid == "nory":                                           # niskie głazy na obwodzie + kopce nor z ziemi
                 for i, (x, z) in enumerate(obw):
                     if abs(z - K.os(x)) < 7.0 or abs(z) > POLE - 1.5 or i % 5 == 2:
                         continue
                     bryly.glaz(s, rnd, x + rnd.uniform(-1, 1), z + rnd.uniform(-1, 1), rnd.uniform(0.9, 1.3), wys=rnd.uniform(0.9, 1.2),
                                odlamki=i % 2, pochyl=10, mech="gr_mech_jasny" if i % 3 == 0 else None)
-                for i in range(6):                                        # nory: kopiec z brązowym otworem (dziury areny)
+                for i in range(6):                                        # nory: kopiec ziemi z ciemnym otworem
                     aa = 2 * math.pi * (i + 0.5) / 6.0
                     x, z = uc + a * 0.55 * math.cos(aa) + rnd.uniform(-2, 2), vc + b * 0.5 * math.sin(aa) + rnd.uniform(-1.5, 1.5)
                     if abs(z - K.os(x)) < 6.0:
                         continue
-                    s.kula("Nora kopiec", (x, -0.55, z), 3.4, "go_piarg_jasny")
+                    s.kula("Nora kopiec", (x, -0.55, z), 3.4, "go_ziemia")
                     with s.cechy(kolizja=False, cien=False):
                         s.walec("Nora otwór", (x + 0.25, 1.13, z + 0.2), 0.78, 0.12, "go_jama", rot=(rnd.uniform(-12, 12), 0, rnd.uniform(-12, 12)))
             elif sid == "przelecz":                                       # stojące płyty łupka (wiatrochrony) i zaspy
@@ -186,11 +232,8 @@ def zagrody(s, K):
                     if abs(z - K.os(x)) < 7.0 or abs(z) > POLE - 1.5 or i % 6 == 1:
                         continue
                     ry = -math.degrees(2 * math.pi * i / 18.0)
-                    s.blok("Płyta łupka", (x, 0.5, z), (0.5, rnd.uniform(1.3, 1.7), rnd.uniform(2.2, 3.2)), ("go_lupek_warstwa", "gr_granit", "go_skala_cien")[i % 3],
+                    s.blok("Płyta łupka", (x, 0.5, z), (0.5, rnd.uniform(1.3, 1.7), rnd.uniform(2.2, 3.2)), ("go_lupek_warstwa", "gr_granit", "go_skala_przel_cien")[i % 3],
                            rot=(rnd.uniform(-6, 6), ry + rnd.uniform(-12, 12), rnd.uniform(-14, 14)))
-                    if i % 3 == 0:
-                        with s.cechy(kolizja=False, cien=False):
-                            s.blok("Zaspa", (x + 0.8, 0.1, z + 0.4), (3.2, 0.35, 2.2), "go_snieg", rot=(0, rnd.uniform(0, 90), 0))
                 for i in range(3):
                     x, z = uc + rnd.uniform(-a, a) * 0.6, vc + rnd.uniform(-b, b) * 0.5
                     bryly.kopczyk(s, rnd, x, z, 1.3)
@@ -205,7 +248,7 @@ def zagrody(s, K):
                     s.walec("Legowisko z siana", (du + 0.4, 0.75, dv - strona * 0.3), 1.3, 0.4, "go_siano_pas")
                     s.blok("Koryto", (du + 3.6, 0.5, dv), (1.1, 1.0, 2.8), "go_bal", rot=(0, rnd.uniform(-20, 20), 0))
                 elif sid == "nory":
-                    s.kula("Nora kopiec", (du, -1.0, dv), 4.8, "go_piarg_jasny")
+                    s.kula("Nora kopiec", (du, -1.0, dv), 4.8, "go_ziemia")
                     with s.cechy(kolizja=False, cien=False):
                         s.walec("Nora otwór", (du, 0.55, dv - strona * 1.95), 0.85, 0.3, "go_jama", os="z")
                 elif sid == "przelecz":
@@ -273,28 +316,52 @@ def zebata_skala(s, K):
 
 
 # =========================================================================== przejście 3: Skalne Wrota
+def _plyta_wrot(s, rnd, u, vc, wys, grub, dl, pochyl, skret, kolor, snieg=True):
+    """Jedna wielka płyta łupka Skalnych Wrót, pochylona ku Szlakowi (góra bliżej osi pasa); spód 1,2 st pod gruntem."""
+    zn = -1.0 if vc < 0 else 1.0
+    th = math.radians(pochyl)
+    yc = wys / 2.0 * math.cos(th) + grub / 2.0 * math.sin(th) - 1.2
+    with s.uklad(pos=(u, yc, vc), obrot=(-zn * pochyl, skret, 0)):
+        s.blok("Skalne Wrota płyta", (0, 0, 0), (dl, wys, grub), kolor)
+        k = rnd.choice((-1, 1))                                           # wyszczerbiony wierzch: dwa stopnie różnej wysokości
+        s.blok("Skalne Wrota płyta", (k * dl * 0.22, wys / 2.0 + wys * 0.05, 0), (dl * 0.52, wys * 0.14, grub * 0.92), kolor, rot=(0, 0, k * 5))
+        s.blok("Skalne Wrota płyta", (-k * dl * 0.3, wys / 2.0 + wys * 0.015, 0), (dl * 0.3, wys * 0.07, grub * 0.8), "go_skala_jasna", rot=(0, 0, -k * 8))
+        # ciemna warstwa łupka po zewnętrznej stronie (szczelina między płytami) i dwie żyły na licu od strony Szlaku
+        s.blok("Skalne Wrota łupek", (0, -wys * 0.03, zn * (grub / 2.0 + 0.3)), (dl * 0.94, wys * 0.9, 0.6), "go_lupek_warstwa")
+        for j in range(2):
+            s.blok("Skalne Wrota żyła", (rnd.uniform(-0.2, 0.2) * dl, wys * (-0.2 + 0.36 * j), -zn * (grub / 2.0 + 0.06)),
+                   (dl * rnd.uniform(0.45, 0.8), rnd.uniform(0.5, 0.9), 0.12), "go_lupek_warstwa", rot=(0, 0, rnd.uniform(-7, 7)))
+        if snieg:
+            s.blok("Skalne Wrota śnieg", (k * dl * 0.22, wys / 2.0 + wys * 0.12 + 0.2, 0), (dl * 0.46, 0.6, grub * 1.04), "go_snieg", rot=(0, 0, k * 5))
+
+
 def skalne_wrota(s, K):
+    """Skalne Wrota (szkic 2): po obu stronach Szlaku wachlarz wielkich płyt łupka opartych o siebie i pochylonych ku
+    przejściu; nad Szlakiem zaklinowany głaz (spód ≥ 12,5 st). Bez ostrosłupów — ma być skała, nie piramida."""
     rnd = K.rnd
     u = U(494)
+    # (środek v, wysokość, grubość, długość wzdłuż pasa, pochylenie ku Szlakowi, skręt, przesunięcie u, kolor)
+    lewe = ((-10.0, 21.0, 4.4, 13.0, 15, 3, 0.0, "go_skala_cien"), (-16.6, 28.0, 5.0, 16.0, 8, -5, 1.6, "go_skala"),
+            (-22.6, 21.5, 5.0, 14.0, 20, 6, -1.6, "go_skala_jasna"), (-28.6, 15.5, 5.0, 15.5, 28, -4, 1.0, "go_skala_cien"),
+            (-33.6, 10.0, 4.4, 12.0, 36, 5, -0.6, "go_skala"))
+    prawe = ((9.7, 18.5, 4.6, 12.0, 13, -3, 0.6, "go_skala"), (16.8, 24.0, 5.2, 15.0, 9, 5, -1.2, "go_skala_cien"),
+             (23.2, 17.0, 5.0, 13.5, 23, -7, 1.6, "go_skala_jasna"), (30.0, 11.5, 5.0, 14.5, 33, 3, 0.0, "go_skala"))
     with s.grupa("Przejscia/SkalneWrota"):
-        bryly.turnia(s, rnd, u, -22.0, -1.0, 17.0, 20.5, 25.0, czubek=(0.12, 0.37), snieg=0.3, ry=-6, nazwa="Skalne Wrota")
-        bryly.turnia(s, rnd, u + 0.5, 22.0, -1.0, 13.0, 20.5, 21.0, czubek=(-0.18, -0.37), snieg=0.26, ry=5, nazwa="Skalne Wrota",
-                     kolory=("go_skala", "go_skala_cien", "go_skala_jasna", "go_skala"))
-        bryly.turnia(s, rnd, u - 7.5, -31.0, -1.0, 11.0, 10.0, 13.0, czubek=(0.3, 0.2), snieg=None, ry=20, nazwa="Skalne Wrota")
-        bryly.turnia(s, rnd, u + 5.5, 31.5, -1.0, 8.0, 8.0, 11.5, czubek=(-0.3, -0.1), snieg=0.25, ry=-8, nazwa="Skalne Wrota")
-        for zn in (-1, 1):
-            s.blok("Skalne Wrota łupek", (u + zn * 0.5, 3.4, zn * 20.5), (13.0, 0.8, 9.5), "go_lupek_warstwa", rot=(0, zn * 7, 0))
-            # warstwy łupka i odłupane płyty łamią gładkie ściany turni (ma być skała, nie piramida)
-            s.blok("Skalne Wrota łupek", (u + zn * 0.8, 8.6, zn * 21.4), (9.6, 0.7, 7.6), "go_lupek_warstwa", rot=(zn * 3, -zn * 9, 4))
-            s.blok("Skalne Wrota łupek", (u + zn * 0.4, 13.4, zn * 21.8), (6.2, 0.6, 5.2), "go_lupek_warstwa", rot=(-zn * 4, zn * 12, -3))
-            s.blok("Skalne Wrota płyta", (u - 4.6, 4.6, zn * 14.6), (3.0, 10.5, 2.2), "go_skala_cien", rot=(zn * 9, zn * 14, -8))
-            s.blok("Skalne Wrota płyta", (u + 4.2, 3.6, zn * 14.2), (2.6, 8.0, 2.0), "go_skala_jasna", rot=(zn * 12, -zn * 10, 9))
-            s.blok("Skalne Wrota ramię", (u + zn * 1.5, 6.5, zn * 27.5), (10.5, 14.0, 7.0), "go_skala", rot=(zn * 6, zn * 17, zn * 5))
-            s.blok("Skalne Wrota ramię mech", (u + zn * 1.5, 13.4, zn * 27.9), (8.6, 0.5, 5.6), "go_murawa_cien", rot=(zn * 6, zn * 17, zn * 5))
-            bryly.glaz(s, rnd, u - 5.5, zn * 16.6, 1.5, mech="gr_mech_jasny")
-            bryly.glaz(s, rnd, u + 6.0, zn * 16.9, 1.2, snieg=True)
-        bryly.choragiewki(s, rnd, (u - 0.5, 17.6, -20.2), (u + 0.5, 16.0, 20.6), zwis=1.8, n=14, nazwa="Skalne Wrota flagi")
-        bryly.choragiewki(s, rnd, (u + 1.0, 15.4, -19.7), (u + 1.5, 14.4, 20.2), zwis=1.0, n=12, nazwa="Skalne Wrota flagi")
+        for i, (vc, wys, grub, dl, pochyl, skret, du, kolor) in enumerate(lewe + prawe):
+            _plyta_wrot(s, rnd, u + du, vc, wys, grub, dl, pochyl, skret, kolor, snieg=i not in (4, 8))
+        # zaklinowany głaz nad przejściem + mniejszy kamień i czapa śniegu
+        s.blok("Zaklinowany głaz", (u + 0.4, 18.1, 0.2), (8.6, 7.0, 11.4), "gr_granit_jasny", rot=(7, 10, -5))
+        s.blok("Zaklinowany głaz", (u - 1.2, 21.6, -1.8), (5.4, 3.4, 5.6), "go_skala_cien", rot=(-9, 35, 6))
+        s.blok("Zaklinowany głaz łupek", (u + 0.4, 16.6, 0.2), (8.7, 0.7, 11.5), "go_lupek_warstwa", rot=(7, 10, -5))
+        with s.cechy(kolizja=False):
+            s.blok("Zaklinowany głaz śnieg", (u + 0.9, 21.9, 1.4), (7.0, 0.7, 6.4), "go_snieg", rot=(7, 10, -5))
+        for zn in (-1, 1):                                                 # odłamki u stóp płyt (poza Szlakiem)
+            bryly.glaz(s, rnd, u - 8.5, zn * 8.4, 1.5, mech="gr_mech_jasny")
+            bryly.glaz(s, rnd, u + 9.0, zn * 8.8, 1.2, snieg=True)
+            s.blok("Skalne Wrota odłamek", (u + zn * 6.0, 1.0, zn * 37.0), (6.0, 4.0, 3.0), "go_skala_cien", rot=(zn * 8, zn * 20, 6))
+        bryly.choragiewki(s, rnd, (u - 6.0, 19.6, -5.6), (u - 5.8, 17.6, 5.8), zwis=1.4, n=9, nazwa="Skalne Wrota flagi")
+    K.zajmij(u, -22.0, 16.0)
+    K.zajmij(u, 21.0, 15.0)
 
 
 # =========================================================================== strefa 4: Półka Lawin
@@ -373,17 +440,24 @@ def krag_pasterza(s, K):
         for ry in (4, 34, 64):                                             # posadzka z płyt łupka: dwunastokąt z trzech bloków
             s.blok("Posadzka Kręgu", (cu, 0.05, cv), (47, 0.5, 47), "go_plyta", rot=(0, ry, 0))
         with s.cechy(kolizja=False):
-            for ry in (19, 64):
-                s.blok("Posadzka Kręgu środek", (cu, 0.27, cv), (29, 0.14, 29), "go_plyta_jasna", rot=(0, ry, 0))
-            for i in range(30):                                            # spirala z jasnych kamieni — znak krainy
+            # szkic 2: jasna, wzorzysta posadzka — ciemnogranitowy Strażnik ma się od niej odcinać
+            for ry in (19, 49, 79):
+                s.blok("Posadzka Kręgu jasna", (cu, 0.34, cv), (38.0, 0.14, 38.0), "go_arena", rot=(0, ry, 0))
+            for i in range(12):                                            # dwanaście ciemnych promieni z łupka
+                a = 2 * math.pi * (i + 0.5) / 12.0
+                s.blok("Posadzka Kręgu promień", (cu + 16.6 * math.cos(a), 0.44, cv + 16.6 * math.sin(a)), (3.6, 0.1, 1.2), "go_plyta",
+                       rot=(0, -math.degrees(a), 0))
+            for ry in (4, 49):
+                s.blok("Posadzka Kręgu środek", (cu, 0.44, cv), (20.0, 0.1, 20.0), "go_arena_cien", rot=(0, ry, 0))
+            for i in range(30):                                            # spirala z kamieni — znak krainy
                 t = i / 29.0
                 a = 2 * math.pi * 1.9 * t + 0.6
-                r = 1.6 + 10.6 * t
-                s.blok("Spirala Kręgu", (cu + r * math.cos(a), 0.37, cv + r * math.sin(a)), (1.7 + 0.5 * t, 0.1, 1.0 + 0.3 * t),
-                       "gr_lod_jasny" if i % 5 else "gr_lod", "SmoothPlastic", rot=(0, -math.degrees(a) + 90 + 12, 0))
+                r = 1.6 + 8.4 * t
+                s.blok("Spirala Kręgu", (cu + r * math.cos(a), 0.54, cv + r * math.sin(a)), (1.6 + 0.4 * t, 0.1, 1.0 + 0.2 * t),
+                       "go_plyta" if i % 5 else "gr_lod", "SmoothPlastic", rot=(0, -math.degrees(a) + 90 + 12, 0))
             for i in range(12):                                            # mech w fugach na brzegu
                 a = 2 * math.pi * i / 12.0 + 0.2
-                s.blok("Posadzka Kręgu mech", (cu + 21.5 * math.cos(a), 0.33, cv + 21.5 * math.sin(a)), (rnd.uniform(2.5, 4.5), 0.1, 0.7), "gr_mech_jasny",
+                s.blok("Posadzka Kręgu mech", (cu + 21.8 * math.cos(a), 0.42, cv + 21.8 * math.sin(a)), (rnd.uniform(2.5, 4.5), 0.1, 0.7), "gr_mech_jasny",
                        rot=(0, -math.degrees(a) + rnd.uniform(-25, 25), 0))
     with s.grupa("Krag/Menhiry"):
         katy = [(34, 9.5, True), (63, 7.5, False), (96, 11.0, False), (127, 8.0, True), (153, 10.0, False),

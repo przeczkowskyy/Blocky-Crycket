@@ -1,0 +1,44 @@
+{
+  "baran_dzwonnik": {
+    "etap": "zasob",
+    "sha256": "7135aa8670a4ce66cbdbaa3584858a5782c486816ec153d34e1098a43995dfb4",
+    "czas": "2026-12-21 02:20",
+    "asset": "112941443163551",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "opis": "Zasoby Model potworów Gór (siatka na kość). Pisze swiat/gory_potwory/do_gry/wdroz.py.",
+  "zgoda": "Paweł 2026-12-21: „Tak, wgraj” (pytanie agenta o wgranie siatek pięciu potworów Gór)",
+  "swistak_skalnik": {
+    "etap": "zasob",
+    "sha256": "9e25bb014cf39bfde1809f09fd63eabf3f97c473e8768204f96c4046ae728fe9",
+    "czas": "2026-12-21 02:20",
+    "asset": "95735342591925",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kopczyk_wichrow": {
+    "etap": "zasob",
+    "sha256": "48077a9c0a9237e92d53e67211a09984506ee3876c37b3abecbdf959eebfaedd",
+    "czas": "2026-12-21 02:20",
+    "asset": "115045341336748",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "yeti_szronobrody": {
+    "etap": "zasob",
+    "sha256": "ab79786df521ff38d22928bb22a70eae6a6f30da88c7ff916fcc5b64b815ef1c",
+    "czas": "2026-12-21 02:21",
+    "asset": "138259818281161",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kamienny_pasterz": {
+    "etap": "zasob",
+    "sha256": "852ac2e597d121c6b9a7120cc1f4bd9e05efbad0c1c65b5992d5ee54d39878e0",
+    "czas": "2026-12-21 02:21",
+    "asset": "100020119966393",
+    "moderacja": "Approved",
+    "use": true
+  }
+}

@@ -1,5 +1,5 @@
 {
- "opis": "Znaczniki Gór-pasa (SZKIC 1, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
+ "opis": "Znaczniki Gór-pasa (SZKIC 2, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
  "kontener": {
   "nazwa": "Workspace/GoryPasSzkic",
   "wzor": "swiat = (1100 + u; y; -700 + v), bez obrotu",
@@ -8,7 +8,7 @@
   "obrot_y": 0
  },
  "plan": "swiat/gory_pas/plan_gor.json",
- "styl": "język Gór od razu w generatorze (skała z bloków i klinów, kolory pod światło gry) — bez styl_lowpoly i styl_candy",
+ "styl": "język Gór od razu w generatorze (skała z bloków i klinów); ostatni krok: swiatlo.pod_swiatlo_gry (nasycenie w górę, jasność w dół) — bez styl_lowpoly i styl_candy",
  "pas": {
   "szerokosc": 72,
   "kulisy": 24,
@@ -143,8 +143,8 @@
     4256.0
    ],
    "otwarcie_v": [
-    -15,
-    15
+    -9,
+    8
    ],
    "blokuje": false
   },
@@ -2164,7 +2164,7 @@
     0
    ],
    "r": 26,
-   "opis": "posadzka z płyt łupka (wierzch 0,3) ze spiralą z jasnych kamieni, krąg dziewięciu menhirów na r 30, trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"
+   "opis": "jasna posadzka (kontrast ze Strażnikiem) z ciemnym obrzeżem z łupka (wierzch 0,3), dwunastoma promieniami i spiralą, krąg dziesięciu menhirów na r 30, trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"
   },
   "otwiera": "brama_lodowca (osobno dla gracza)",
   "miejsce_swiat": [
@@ -2361,6 +2361,7 @@
   "Punkty/ZebataSkala"
  ],
  "grupy_niski_detal": [
+  "Kulisy/Lewa/Gran",
   "Kulisy/Lewa/O_00",
   "Kulisy/Lewa/O_01",
   "Kulisy/Lewa/O_02",
@@ -2454,50 +2455,50 @@
  },
  "statystyka": {
   "liczby": {
-   "czesci": 5228,
+   "czesci": 5712,
    "neon": 57,
-   "kule": 565,
-   "walce": 347,
-   "kliny": 1643,
-   "bloki": 2673,
+   "kule": 547,
+   "walce": 460,
+   "kliny": 1642,
+   "bloki": 3063,
    "przezroczyste": 0,
-   "z_kolizja_proc": 46.5
+   "z_kolizja_proc": 46.7
   },
   "na_odcinek": {
-   "Base Camp": 488,
-   "Bell Meadows": 1118,
-   "Whistle Burrows": 858,
-   "Windy Pass": 849,
-   "Avalanche Ledge": 485,
-   "Shepherd's Ring": 436,
-   "Gate to the Glacier": 356,
-   "przejście: Potok z kładką z bali": 118,
-   "przejście: Szczelina z mostem linowym": 126,
-   "przejście: Furtka Hali": 111,
-   "przejście: Skalne Wrota": 141,
-   "przejście: Brama Kopczyków": 142
+   "Base Camp": 470,
+   "Bell Meadows": 1202,
+   "Whistle Burrows": 966,
+   "Windy Pass": 1160,
+   "Avalanche Ledge": 492,
+   "Shepherd's Ring": 414,
+   "Gate to the Glacier": 386,
+   "przejście: Potok z kładką z bali": 89,
+   "przejście: Szczelina z mostem linowym": 121,
+   "przejście: Furtka Hali": 135,
+   "przejście: Skalne Wrota": 148,
+   "przejście: Brama Kopczyków": 129
   },
   "na_grupe": {
-   "Teren": 716,
-   "Przejscia": 390,
+   "Teren": 694,
+   "Przejscia": 394,
    "Oboz": 144,
-   "Punkty": 430,
+   "Punkty": 468,
    "Polka": 42,
-   "Krag": 149,
+   "Krag": 165,
    "BramaLodowca": 97,
    "Przedbramie": 50,
    "ZapowiedzLodowca": 51,
-   "Zagrody": 362,
-   "Kulisy": 2283,
-   "Szlak": 78,
-   "Ozdoby": 436
+   "Zagrody": 569,
+   "Kulisy": 2419,
+   "Szlak": 168,
+   "Ozdoby": 451
   },
   "kontrola": {
-   "zakres": 0,
+   "zakres": 1,
    "plac_walki": 1,
    "szlak": 0,
    "sznury_nad_szlakiem": 0
   },
-  "ostrzezenia_biblioteki": 1
+  "ostrzezenia_biblioteki": 6
  }
 }

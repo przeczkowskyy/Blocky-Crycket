@@ -11,7 +11,7 @@ LATY = {   # łaty gruntu strefy: (kolor, ile na 100 st, rozmiar od–do, poziom
     "oboz": [("go_laka_jasna", 5, (7, 13), 0.05), ("go_laka_cien", 4, (6, 11), 0.05)],
     "hala": [("go_laka_jasna", 6, (8, 15), 0.05), ("go_laka_cien", 5, (7, 12), 0.05), ("go_wrzos", 3, (4, 7), 0.1)],
     "nory": [("go_piarg", 7, (8, 15), 0.05), ("go_piarg_jasny", 4, (6, 11), 0.1), ("go_murawa_cien", 4, (6, 11), 0.05), ("gr_mech_jasny", 2, (4, 7), 0.1)],
-    "przelecz": [("go_lupek_cien", 6, (7, 14), 0.05), ("go_snieg", 4, (5, 9), 0.1), ("go_piarg", 3, (6, 10), 0.05)],
+    "przelecz": [("go_lupek_cien", 5, (7, 13), 0.05), ("go_lupek_jasny", 5, (6, 12), 0.05)],
     "polka": [("go_snieg", 7, (8, 15), 0.05), ("go_snieg_cien", 4, (6, 11), 0.1)],
     "krag": [("go_snieg", 7, (6, 11), 0.1), ("go_murawa_krag_cien", 5, (6, 10), 0.05), ("go_piarg", 3, (6, 10), 0.05)],
     "brama": [("go_snieg", 6, (6, 11), 0.05), ("go_lod", 3, (4, 8), 0.1)],
@@ -37,6 +37,11 @@ def laty(s, K):
                     r = rnd.uniform(r0, r1)
                     if abs(v - K.os(u)) < SZLAK_SZER / 2.0 + 1.0 + r * 0.45:
                         continue
+                    if sid == "krag" and math.hypot(u - K.P["straznik"]["arena"]["srodek"][0], v - K.P["straznik"]["arena"]["srodek"][1]) < 33.0 + r * 0.6:
+                        continue                                           # wokół posadzki Kręgu czysta murawa — obrys areny ma być widać
+                    if any(((u - z["srodek"][0]) / (z["polosie"][0] + 7.0 + r * 0.6)) ** 2 + ((v - z["srodek"][1]) / (z["polosie"][1] + 7.0 + r * 0.6)) ** 2 < 1.0
+                           for z in K.P["strefy"]):                        # podłoga zagrody ma własny kolor — łaty jej nie przykrywają
+                        continue
                     ry = rnd.uniform(0, 90)
                     for k in (0, 45):
                         s.blok("Łata", (u, yw - 0.1, v), (r, 0.2, r * rnd.uniform(0.55, 0.8)), kolor, rot=(0, ry + k, 0))
@@ -52,6 +57,29 @@ def laty(s, K):
                 s.blok("Łata szew", (U(b) + zn * rnd.uniform(1.5, 4.0), -0.05, v), (rnd.uniform(7, 11), 0.2, rnd.uniform(5, 9)), kol,
                        rot=(0, rnd.uniform(15, 75), 0))
                 n += 1
+    return n
+
+
+def smugi_wiatru(s, K):
+    """Wietrzna Przełęcz: smugi nawianego śniegu, wszystkie w jednym kierunku (wiatr wieje ukosem wzdłuż pasa), i zaspy
+    po zawietrznej. Płaskie, bez kolizji i cienia. Zwraca liczbę smug."""
+    rnd = K.rnd
+    n, proby = 0, 0
+    with s.grupa("Teren/SmugiWiatru"), s.cechy(kolizja=False, cien=False):
+        while n < 46 and proby < 600:
+            proby += 1
+            u, v = U(rnd.uniform(508, 690)), rnd.uniform(-POLE + 2, POLE - 2)
+            dl = rnd.uniform(7, 16)
+            if abs(v - K.os(u)) < SZLAK_SZER / 2.0 + 2.6 + dl * 0.13 or not K.wolne(u, v, 2.0, wys=1.0, od_szlaku=0.0):
+                continue
+            if any(((u - z["srodek"][0]) / (z["polosie"][0] + 8.0 + dl * 0.5)) ** 2 + ((v - z["srodek"][1]) / (z["polosie"][1] + 8.0)) ** 2 < 1.0
+                   for z in K.P["strefy"]):
+                continue
+            s.blok("Smuga śniegu", (u, 0.12, v), (dl, 0.2, rnd.uniform(0.8, 1.7)), "go_snieg", rot=(0, 14 + rnd.uniform(-2, 2), 0))
+            if rnd.random() < 0.4:                                         # cieńsza smuga obok
+                s.blok("Smuga śniegu", (u + rnd.uniform(-2, 2), 0.12, v + rnd.uniform(1.4, 2.4)), (dl * 0.6, 0.2, 0.6), "go_firn_cien",
+                       rot=(0, 14 + rnd.uniform(-2, 2), 0))
+            n += 1
     return n
 
 
@@ -193,12 +221,16 @@ def urwisko(s, K):
             o = o2
     with s.grupa("Kulisy/Prawa/MorzeChmur"), s.cechy(kolizja=False, cien=False):
         s.blok("Morze chmur", (U(487.5), CHMURY_Y - 0.5, 67.0), (968.0, 1.0, 46.0), "go_chmura_cien")
+        def klab(oo, y, v, d):                                             # kłąb nie wychodzi poza końce pasa
+            oo = min(max(oo, 3.0 + d / 2.0), 971.0 - d / 2.0)
+            s.kula("Kłąb chmur", (U(oo), y, v), d, "go_chmura")
+
         o = 16.0
         while o < 958.0:                                                  # kłęby: rząd przy urwisku i dwa dalsze
-            s.kula("Kłąb chmur", (U(o + rnd.uniform(-3, 3)), CHMURY_Y - rnd.uniform(0, 1.5), rnd.uniform(48, 53)), rnd.uniform(10, 15), "go_chmura")
-            s.kula("Kłąb chmur", (U(o + rnd.uniform(4, 12)), CHMURY_Y - 1.0 - rnd.uniform(0, 2), rnd.uniform(58, 68)), rnd.uniform(15, 22), "go_chmura")
+            klab(o + rnd.uniform(-3, 3), CHMURY_Y - rnd.uniform(0, 1.5), rnd.uniform(48, 53), rnd.uniform(10, 15))
+            klab(o + rnd.uniform(4, 12), CHMURY_Y - 1.0 - rnd.uniform(0, 2), rnd.uniform(58, 68), rnd.uniform(15, 22))
             if rnd.random() < 0.75:
-                s.kula("Kłąb chmur", (U(min(max(o + rnd.uniform(-4, 8), 15.0), 958.0)), CHMURY_Y - 2.0 - rnd.uniform(0, 2), rnd.uniform(70, 77)), rnd.uniform(18, 24), "go_chmura")
+                klab(o + rnd.uniform(-4, 8), CHMURY_Y - 2.0 - rnd.uniform(0, 2), rnd.uniform(70, 77), rnd.uniform(18, 24))
             n += 3
             o += rnd.uniform(13, 18)
     return n

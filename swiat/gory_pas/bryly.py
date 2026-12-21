@@ -185,14 +185,26 @@ def dzwon(s, x, y, z, sk=1.0, serce=False, nazwa="Dzwon"):
         s.kula(nazwa + " serce", (x, y - 1.95 * sk, z), 0.42 * sk, "gr_lod", "Neon")
 
 
-def slup_dzwonka(s, rnd, x, z, wys=5.2, ry=0.0, y0=0.0, wstazka=True):
+def slup_dzwonka(s, rnd, x, z, wys=5.2, ry=0.0, y0=0.0, wstazka=True, dzwonek=0.62):
     """Słup z dzwonkiem: pal, ramię i dzwonek z brązu na czerwonej wstążce."""
     with s.uklad(pos=(x, y0, z), obrot=(rnd.uniform(-3, 3), ry, rnd.uniform(-3, 3))):
         s.walec("Słup dzwonka", (0, wys / 2.0 - 0.3, 0), 0.26, wys + 0.6, "go_bal")
         s.blok("Słup dzwonka ramię", (0.75, wys - 0.35, 0), (2.1, 0.3, 0.3), "go_bal_ciemny")
         if wstazka:
             s.blok("Słup dzwonka wstążka", (1.5, wys - 0.75, 0), (0.14, 0.6, 0.14), "gr_sznur")
-        dzwon(s, 1.5, wys - 0.95, 0, 0.62)
+        dzwon(s, 1.5, wys - 0.95, 0, dzwonek)
+
+
+def porost(s, rnd, x, y, z_lico, zn, kolor, rozrzut=(0.9, 0.7), n=None, nazwa="Porost"):
+    """Plama porostu na pionowym licu skały: kępka 3–6 małych, nieregularnych kawałków (0,5–1,4 st, różne proporcje
+    i obroty, zachodzą na siebie), wtopionych w skałę na 0,1 st i wystających 0,1–0,3 st. Lico leży w płaszczyźnie
+    z = z_lico bieżącego układu; zn = +1, gdy patrzy w +z. Jedna barwa na kępkę (bez migotania)."""
+    for i in range(n or rnd.randint(3, 6)):
+        w = rnd.uniform(0.5, 1.4)
+        h = max(0.5, w * rnd.uniform(0.45, 1.1))
+        g = 0.2 + 0.04 * i
+        s.blok(nazwa, (x + rnd.uniform(-1, 1) * rozrzut[0], y + rnd.uniform(-1, 1) * rozrzut[1], z_lico + zn * (g / 2.0 - 0.1)), (w, h, g), kolor,
+               rot=(0, 0, rnd.uniform(0, 90)))
 
 
 def sopel(s, rnd, x, y, z, gr, dl, kolor="go_lod", nazwa="Sopel"):

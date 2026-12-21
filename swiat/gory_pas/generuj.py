@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generator mapy „Góry jako wąski pas” (SZKIC 1, PROPOZYCJA, bez Studio).
+"""Generator mapy „Góry jako wąski pas” (SZKIC 2, PROPOZYCJA).
 
     python -B swiat/gory_pas/generuj.py              # → plan_gor.json, czesci.json, znaczniki.json + raport i kontrola
     python -B swiat/gory_pas/generuj.py --wyj X.json # części do innego pliku
+    python -B swiat/gory_pas/generuj.py --bez-swiatla --wyj X.json   # kolory projektu (bez dosycenia pod światło gry) — do renderów
 
 Kontener w Studio (kiedyś): Workspace/GoryPasSzkic. Układ pasa jak wszystkie krainy: świat = (1100 + u; y; −700 + v);
 Góry zajmują u 3757…4726 (za bramą do Gór Pustyni-pasa, u 3754) — szkielet Pustyni przesunięty o +940.
@@ -24,7 +25,7 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 from swiat.biblioteka.scena import KULA, WALEC, Scena, macierz_obrotu  # noqa: E402
-from swiat.gory_pas import kulisy, miejsca, plan as plan_gor, teren  # noqa: E402
+from swiat.gory_pas import kulisy, miejsca, plan as plan_gor, swiatlo, teren  # noqa: E402
 from swiat.gory_pas.kontekst import (KONTENER, PALETA, PLAC_R, PLAC_WYS, SZLAK_SZER, U0, URWISKO_Y, U_MAX, U_MIN, Y_MIN, Gory)  # noqa: E402
 
 LIMIT = 12000
@@ -134,12 +135,12 @@ def znaczniki(s, K, plik, statystyka):
     m = {x["id"]: x for x in P["miejsca"]}
     pr, st_ = m["przybycie"], P["straznik"]
     d = {
-        "opis": "Znaczniki Gór-pasa (SZKIC 1, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, "
+        "opis": "Znaczniki Gór-pasa (SZKIC 2, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, "
                 "mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; "
                 "pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
         "kontener": {"nazwa": KONTENER, "wzor": "swiat = (%g + u; y; %g + v), bez obrotu" % (X0, Z0), "X0": X0, "Z0": Z0, "obrot_y": 0},
         "plan": "swiat/gory_pas/plan_gor.json",
-        "styl": "język Gór od razu w generatorze (skała z bloków i klinów, kolory pod światło gry) — bez styl_lowpoly i styl_candy",
+        "styl": "język Gór od razu w generatorze (skała z bloków i klinów); ostatni krok: swiatlo.pod_swiatlo_gry (nasycenie w górę, jasność w dół) — bez styl_lowpoly i styl_candy",
         "pas": dict(P["pas"]),
         "sasiad_pustynia": P["swiat"]["sasiad_pustynia"],
         "przegrody": [{"id": q["id"], "nazwa": q["nazwa"], "u": [q["u_od"], q["u_do"]], "strefy": q["strefy"]} for q in P["przegrody"]],
@@ -202,6 +203,7 @@ def generuj(ziarno=21):
         miejsca.brama_lodowca(s, K)
         stat["zagrody"] = miejsca.zagrody(s, K)
         stat["lewa"] = kulisy.lewa_sciana(s, K)
+        stat["gran"] = kulisy.gran(s, K)
         stat["prawa"] = kulisy.prawa_strona(s, K)
         kulisy.krzywy_rog(s, K)
         stat["kolejka_slupy"] = kulisy.kolejka(s, K)
@@ -209,6 +211,7 @@ def generuj(ziarno=21):
         stat["okruszki"] = kulisy.okruszki(s, K)
         stat["drobiazgi"] = kulisy.drobiazgi(s, K)
         stat["laty"] = teren.laty(s, K)
+        stat["smugi"] = teren.smugi_wiatru(s, K)
         kulisy.niewidzialne(s, K)
     return s, K, P, stat
 
@@ -217,14 +220,26 @@ def main():
     ap = argparse.ArgumentParser(description="Generator Gór-pasa (Workspace/GoryPasSzkic) — szkic offline")
     ap.add_argument("--ziarno", type=int, default=21)
     ap.add_argument("--wyj", default=os.path.join(TU, "czesci.json"))
+    ap.add_argument("--bez-swiatla", action="store_true", help="zostaw kolory projektu (do renderów w Blenderze); wymaga --wyj")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if a.bez_swiatla and os.path.abspath(a.wyj) == os.path.join(TU, "czesci.json"):
+        sys.exit("--bez-swiatla tylko z --wyj: czesci.json w repozytorium ma mieć kolory do gry")
     s, K, P, stat = generuj(a.ziarno)
-    plan_gor.zapisz(P)
+    m0 = swiatlo.mediany(s)
+    zmienione = 0 if a.bez_swiatla else swiatlo.pod_swiatlo_gry(s)
+    m1 = swiatlo.mediany(s)
+    if not a.bez_swiatla:
+        plan_gor.zapisz(P)
     s.zapisz(a.wyj)
+    print("KOLORY: projekt — mediana nasycenia %.2f, jasności %.2f; %s" % (m0[0], m0[1], "bez dosycenia (kolory projektu)" if a.bez_swiatla else
+          "pod światło gry — %.2f i %.2f (przemalowane części: %d)" % (m1[0], m1[1], zmienione)))
     gl, od, L = raport(s, K)
-    print("KULISY: lewa ściana %(czlony)d członów × 3 tarasy, turnie %(turnie)d, świerki %(swierki)d, szałasy %(szalasy)d" % stat["lewa"]
+    print("GRAŃ: %(grupy)d grup, %(szczyty)d szczytów pierwszego planu (w tym %(dominanty)d dominujące), %(drugi_plan)d drugiego planu, "
+          "%(przelaczki)d przełączek" % stat["gran"])
+    print("ZAGRODY: %s; smugi śniegu na przełęczy: %d" % (stat["zagrody"], stat["smugi"]))
+    print("KULISY: lewa ściana %(czlony)d członów × 3 tarasy, turnie na 2. tarasie %(turnie)d, świerki %(swierki)d, szałasy %(szalasy)d" % stat["lewa"]
           + "; prawa: barierka %(barierka)d słupków, szczyty w chmurach %(szczyty)d, ściana przełęczy %(sciana_przeleczy)d członów" % stat["prawa"])
     print("SZLAK: %d odcinków; okruszki: %s; drobiazgi: %s" % (stat["szlak"], stat["okruszki"], stat["drobiazgi"]))
     B = kontrola(s, K)
@@ -236,9 +251,11 @@ def main():
     print("SPRAWDZ (biblioteka: duplikaty, migotanie, budżet): %d ostrzeżeń" % len(uwagi))
     for u in uwagi[:14]:
         print("   UWAGA:", u)
-    znaczniki(s, K, os.path.join(TU, "znaczniki.json"),
+    if not a.bez_swiatla:
+        znaczniki(s, K, os.path.join(TU, "znaczniki.json"),
               {"liczby": L, "na_odcinek": od, "na_grupe": gl, "kontrola": {k: len(v) for k, v in B.items()}, "ostrzezenia_biblioteki": len(uwagi)})
-    print("ZAPISANO:", os.path.relpath(a.wyj, REPO).replace(os.sep, "/"), "+ swiat/gory_pas/znaczniki.json, plan_gor.json")
+    print("ZAPISANO:", os.path.relpath(a.wyj, REPO).replace(os.sep, "/"),
+          "(kolory projektu; znaczniki i plan bez zmian)" if a.bez_swiatla else "+ swiat/gory_pas/znaczniki.json, plan_gor.json")
     return 1 if len(s.czesci) > LIMIT else 0
 
 

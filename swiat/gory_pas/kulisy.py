@@ -6,7 +6,7 @@ stref i niewidzialne ściany."""
 import math
 
 from swiat.gory_pas import bryly
-from swiat.gory_pas.kontekst import CHMURY_Y, FLAGI, POLE, POTOK, SCIANA_V, SZCZELINA, U, U0
+from swiat.gory_pas.kontekst import CHMURY_Y, FLAGI, POLE, POTOK, SCIANA_V, SZCZELINA, TARASY, U, U0
 
 WODOSPAD = (531.0, 549.0)
 JASKINIA = (749.0, 771.0)
@@ -47,6 +47,7 @@ def lewa_sciana(s, K):
     rnd = K.rnd
     st = {"czlony": 0, "turnie": 0, "swierki": 0, "szalasy": 0}
     ostatni_szalas = -99.0
+    K.h3_czlony = []
     for o, o2, znak in _czlony(rnd=rnd, wymuszone=((WODOSPAD[0], WODOSPAD[1], "wodospad"), (JASKINIA[0], JASKINIA[1], "jaskinia"))):
         um = U((o + o2) / 2.0)
         sid = K.strefa(um)
@@ -58,10 +59,17 @@ def lewa_sciana(s, K):
         f2 = -52.0 if prosto else -51.0 - rnd.uniform(0, 2.6)
         f3 = -68.0 if prosto else -66.5 - rnd.uniform(0, 2.6)
         w1, w2, w3 = WIERZCH[sid]
+        K.h3_czlony.append((o - 1.4, o2 + 1.4, h3))
         with s.grupa("Kulisy/Lewa/O_%02d" % int(o // 64)):
             sk = 0.0 if prosto else None
-            bryly.lawa_skalna(s, rnd, U(o) - 1.0, U(o2) + 1.0, f1, -54.0, h1, rnd.choice(("go_skala", "go_skala_cien")), wierzch=w1,
-                              warstwy=2 if h1 > 10 else 1, skret=sk, nazwa="Taras 1")
+            k1 = rnd.choice(("go_skala_przel", "go_skala_przel_cien") if sid == "przelecz" else ("go_skala", "go_skala_cien"))
+            cu1, cv1, ry1 = bryly.lawa_skalna(s, rnd, U(o) - 1.0, U(o2) + 1.0, f1, -54.0, h1, k1, wierzch=w1,
+                                              warstwy=2 if h1 > 10 else 1, skret=sk, nazwa="Taras 1")
+            if sid == "przelecz" and znak != "wodospad":                   # porosty na czole: nieliczne kępki (ochra, rdza, szarozielony)
+                with s.cechy(kolizja=False, cien=False), s.uklad(pos=(cu1, 0.0, cv1), obrot=(0, ry1, 0)):
+                    for _ in range(rnd.choice((0, 1, 1, 2))):
+                        bryly.porost(s, rnd, rnd.uniform(-0.4, 0.4) * (o2 - o), rnd.uniform(2.0, min(9.0, max(3.0, h1 - 2.0))), abs(-54.0 - f1) / 2.0, 1.0,
+                                     rnd.choice(("go_porost_ochra", "go_porost_rdza", "go_porost_zielony", "go_porost_zielony")))
             with s.cechy(kolizja=False):
                 bryly.lawa_skalna(s, rnd, U(o) - 1.2, U(o2) + 1.2, f2, -70.0, h2, rnd.choice(("go_skala", "go_skala_jasna")), wierzch=w2,
                                   warstwy=1, skret=sk, nazwa="Taras 2", y_spod=-0.9)
@@ -76,6 +84,7 @@ def lewa_sciana(s, K):
                 with s.cechy(kolizja=False):
                     if rnd.random() < 0.45:                                 # mniejsza turnia na tyle drugiego tarasu
                         w2t = rnd.uniform(8, 13)
+                        st["turnie"] += 1
                         bryly.turnia(s, rnd, um + rnd.uniform(-0.3, 0.3) * (o2 - o), -63.5, h2 - 1.0, w2t * 1.1, 9.0, w2t,
                                      czubek=(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.2)), snieg=None if sid in ("oboz", "hala", "nory") else 0.4,
                                      ry=rnd.uniform(-10, 10), kolory=("go_skala_jasna", "go_skala", "go_skala_cien", "go_skala"))
@@ -87,15 +96,7 @@ def lewa_sciana(s, K):
             dl = o2 - o
             with s.cechy(kolizja=False):
                 # turnia na trzecim tarasie
-                szansa, t0, t1, sn = TURNIE[sid]
-                if rnd.random() < szansa and not (ROG[0] < (o + o2) / 2.0 < ROG[1]):
-                    wys = rnd.uniform(t0, t1)
-                    with s.cechy(cien=False):                              # grań: turnia na każdym członie, podstawy zachodzą na siebie
-                        bryly.turnia(s, rnd, um + rnd.uniform(-3, 3), -76.5 + rnd.uniform(-0.5, 1.5), h3 - 1.0, dl * rnd.uniform(1.15, 1.45),
-                                     19.0, wys, czubek=(rnd.uniform(-0.45, 0.45), rnd.uniform(-0.2, 0.2)), snieg=sn,
-                                     ry=rnd.uniform(-5, 5), kolory=("go_skala_dal", "go_skala_jasna", "go_skala_dal_cien", "go_skala_jasna"))
-                    st["turnie"] += 1
-                elif rnd.random() < 0.5:
+                if rnd.random() < 0.35:                                     # szczyty trzeciego tarasu stawia gran()
                     bryly.glaz(s, rnd, um + rnd.uniform(-5, 5), -76.0, rnd.uniform(3.0, 4.6), y=h3, kolor="go_skala_dal",
                                snieg=sid in ("przelecz", "polka", "krag", "brama"), odlamki=1)
                 # wierzch tarasu 1 i 2: zależnie od strefy
@@ -169,7 +170,90 @@ def _wodospad(s, K, um, h1, h2, h3):
         for zn in (-1, 1):                                                 # żebra skalne — rama wodospadu
             s.blok("Wodospad żebro", (um + zn * 6.2, h1 * 0.55, -37.6), (3.4, h1 * 1.2, 2.6), "gr_granit_jasny", rot=(0, zn * 10, zn * 5))
             s.blok("Wodospad żebro", (um + zn * 5.0, h1 + (h2 - h1) * 0.5, -51.2), (2.8, (h2 - h1) * 1.1, 2.2), "go_skala_cien", rot=(0, zn * 8, zn * 4))
+    with s.grupa("Punkty/Wodospad"), s.cechy(kolizja=False, cien=False):   # mech przy wodzie: jedyna zieleń przełęczy
+        for dx, dv, a, b, kol in ((-11.5, -33.0, 7.0, 4.6, "go_murawa"), (11.0, -33.4, 8.0, 4.2, "go_murawa_cien"), (-5.0, -30.0, 6.0, 3.0, "gr_mech_jasny"),
+                                  (6.5, -29.6, 5.0, 2.6, "go_murawa"), (0.5, -28.6, 4.0, 2.2, "go_murawa_cien")):
+            s.blok("Mech przy wodzie", (um + dx, 0.18, dv), (a, 0.2, b), kol, rot=(0, rnd.uniform(-25, 25), 0))
+        for dx, y in ((-8.9, 2.4), (-8.7, 5.0), (8.8, 3.2), (8.6, 6.4), (-7.6, h1 + 3.0), (7.7, h1 + 4.5)):   # mech na licu przy wodzie: kępki
+            bryly.porost(s, rnd, um + dx, y, -38.6 if y < h1 else -52.0, 1.0, ("gr_mech_jasny", "go_porost_zielony")[int(abs(dx) * 10) % 2],
+                         rozrzut=(0.6, 1.2), nazwa="Mech przy wodzie")
+        for dx in (-9.5, 9.0):
+            bryly.kosowka(s, rnd, um + dx, -35.0, 0.0, sk=1.1)
     K.zajmij(um, -35, 9.0)
+
+
+# o najwyższego szczytu strefy (poza landmarkami); w Kręgu dominuje Krzywy Róg
+DOMINANTY = {"hala": 200.0, "nory": 412.0, "przelecz": 618.0, "polka": 728.0}
+
+
+def _h3(o):
+    """Nominalna wysokość trzeciego tarasu w o (bez losowej różnicy członu)."""
+    P = TARASY
+    for (a, _, _, ha), (b, _, _, hb) in zip(P, P[1:]):
+        if a <= o <= b:
+            return ha + (hb - ha) * (o - a) / float(b - a)
+    return P[-1][3]
+
+
+def gran(s, K):
+    """Grań nad trzecim tarasem (szkic 2): grupy po 2–4 szczyty rozdzielone przełączkami, wyraźne różnice wysokości,
+    jeden szczyt dominujący na strefę i drugi, bledszy plan w głębi (widać go w przełączkach i nad niższymi szczytami)."""
+    rnd = K.rnd
+    st = {"grupy": 0, "szczyty": 0, "dominanty": 0, "drugi_plan": 0, "przelaczki": 0}
+    kol1 = ("go_skala_jasna", "go_skala", "go_skala_cien", "go_skala")
+    kol1b = ("go_skala", "go_skala_cien", "go_skala_jasna", "go_skala_cien")
+    kol2 = ("go_skala_dal", "go_skala_dal", "go_skala_dal_cien", "go_skala_dal")
+
+    def baza(o, szer):
+        hs = [h for a, b, h in getattr(K, "h3_czlony", []) if a < o + szer / 2.0 and b > o - szer / 2.0]
+        return (min(hs) if hs else _h3(o) * 0.86) - 1.0
+
+    def szczyt(o, szer, wys, gl=17.0, v=-76.0, kol=kol1, snieg=0.3, plan2=False, skret=3.0):
+        if ROG[0] - szer / 2.0 < o < ROG[1] + szer / 2.0 or o - szer / 2.0 < 4.0 or o + szer / 2.0 > 970.0:
+            return False
+        bryly.turnia(s, rnd, U(o), v, baza(o, szer), szer, gl, wys, czubek=(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.2, 0.2)),
+                     snieg=snieg, ry=0.0 if plan2 else rnd.uniform(-skret, skret), kolory=kol, nazwa="Grań plan 2" if plan2 else "Grań")
+        st["drugi_plan" if plan2 else "szczyty"] += 1
+        return True
+
+    with s.grupa("Kulisy/Lewa/Gran"), s.cechy(kolizja=False, cien=False):
+        for sid, dom in sorted(DOMINANTY.items(), key=lambda kv: kv[1]):   # najpierw szczyty dominujące stref
+            sn = TURNIE[sid][3]
+            wys = rnd.uniform(46, 52)
+            szczyt(dom, 40.0, wys, gl=20.0, v=-75.5, snieg=min(0.7, sn + 0.15), skret=2.0)
+            szczyt(dom + rnd.choice((-1, 1)) * 15.0, 20.0, wys * 0.55, gl=15.0, v=-73.5, kol=kol1b, snieg=sn)   # bark
+            s.blok("Grań łupek", (U(dom) + 1.0, baza(dom, 40.0) + wys * 0.2, -73.0), (22.0, 1.0, 9.0), "go_lupek_warstwa", rot=(0, 5, 3))
+            st["dominanty"] += 1
+        o = 9.0
+        while o < 962.0:
+            sid = K.strefa(U(o))
+            sn = TURNIE[sid][3]
+            skala = {"oboz": 0.8, "hala": 0.9, "nory": 1.0, "przelecz": 1.12, "polka": 1.1, "krag": 0.8, "brama": 0.7}[sid]
+            ile = rnd.choice((2, 3, 3, 4))
+            glowny = rnd.randrange(ile)
+            x = o
+            for i in range(ile):
+                if i == glowny:
+                    szer, wys = rnd.uniform(26, 33), rnd.uniform(25, 33) * skala
+                else:
+                    szer, wys = rnd.uniform(14, 21), rnd.uniform(10, 18) * skala
+                c = x + szer / 2.0
+                if not any(abs(c - d) < 26.0 + szer / 2.0 for d in DOMINANTY.values()):   # dominant ma wolne boki
+                    szczyt(c, szer, wys, v=-76.0 + rnd.uniform(-0.5, 1.5), kol=kol1 if i % 2 else kol1b, snieg=sn if wys > 15 else None)
+                x += szer * rnd.uniform(0.62, 0.8)                         # podstawy w grupie zachodzą na siebie
+            st["grupy"] += 1
+            przerwa = rnd.uniform(13, 24)                                  # przełączka
+            srodek = x + przerwa / 2.0 + 4.0
+            st["przelaczki"] += 1
+            if 12 < srodek < 960:
+                # drugi plan: wysoki, blady szczyt w głębi za przełączką
+                szczyt(srodek + rnd.uniform(-5, 5), rnd.uniform(30, 42), rnd.uniform(30, 44) * skala, gl=9.5, v=-83.5, kol=kol2,
+                       snieg=min(0.75, sn + 0.2), plan2=True)
+                if not (ROG[0] < srodek < ROG[1]):
+                    bryly.glaz(s, rnd, U(srodek), -75.0, rnd.uniform(2.6, 4.0), y=baza(srodek, 6.0) + 1.0, kolor="go_skala_dal",
+                               snieg=sid in ("przelecz", "polka", "krag", "brama"), odlamki=1)
+            o = x + przerwa + 8.0
+    return st
 
 
 def prawa_strona(s, K):
@@ -186,8 +270,13 @@ def prawa_strona(s, K):
                 continue
             um, dl = U((o + o2) / 2.0), o2 - o
             h = rnd.uniform(9.0, 15.5)
-            bryly.lawa_skalna(s, rnd, U(o) - 0.8, U(o2) + 0.8, 38.5 + rnd.uniform(0, 1.6), 49.0, h, rnd.choice(("go_skala", "go_skala_cien", "go_skala_jasna")),
-                              wierzch="go_snieg_cien", warstwy=1, nazwa="Ściana przełęczy")
+            fp = 38.5 + rnd.uniform(0, 1.6)
+            cu1, cv1, ry1 = bryly.lawa_skalna(s, rnd, U(o) - 0.8, U(o2) + 0.8, fp, 49.0, h, rnd.choice(("go_skala_przel", "go_skala_przel_cien")),
+                                              wierzch="go_snieg_cien", warstwy=1, nazwa="Ściana przełęczy")
+            with s.cechy(kolizja=False, cien=False), s.uklad(pos=(cu1, 0.0, cv1), obrot=(0, ry1, 0)):
+                for _ in range(rnd.choice((0, 1, 1))):
+                    bryly.porost(s, rnd, rnd.uniform(-0.4, 0.4) * dl, rnd.uniform(1.8, min(8.0, max(2.5, h - 2.0))), -(49.0 - fp) / 2.0, -1.0,
+                                 rnd.choice(("go_porost_ochra", "go_porost_rdza", "go_porost_zielony")))
             with s.cechy(kolizja=False):
                 if rnd.random() < 0.7:
                     wys = rnd.uniform(9, 17)
@@ -286,33 +375,61 @@ def niewidzialne(s, K):
 
 
 def okruszki(s, K):
-    """Okruszki Szlaku Dzwonków co ok. 32 st, na przemian po obu stronach: kopczyk z chorągiewką albo słup z dzwonkiem.
-    Blisko zagrody (r 12 od węzłów) staje tylko niski kopczyk."""
+    """Szlak Dzwonków (szkic 2): słup z dzwonkiem co 32 st — z każdego miejsca Szlaku widać następny. Słup stoi 6,4–9,6 st
+    od osi, po tej stronie i z ramieniem w tę stronę, gdzie do węzłów pętli potworów jest ponad 13 st (koło walki 12);
+    gdy takiego miejsca nie ma — niski kopczyk (≤ 1,6). Nad Szlakiem nic nie wisi."""
     rnd = K.rnd
-    n = {"kopczyki": 0, "slupy": 0, "niskie": 0}
+    n = {"slupy": 0, "niskie": 0}
     with s.grupa("Szlak/Okruszki"):
+        def w_przerwie(oo):
+            return (POTOK[0] - 8 < oo < POTOK[1] + 8 or SZCZELINA[0] - 8 < oo < SZCZELINA[1] + 8 or 484 < oo < 504 or 808 < oo < 828
+                    or 852 < oo < 920)
+
+        def zaslania(uu, zn):
+            """Słup po stronie niskiego landmarku (skała, jaskinia) na podejściu do niego zasłaniałby go z kamery gracza."""
+            return any((1 if L["v"] > 0 else -1) == zn and 20.0 < abs(L["v"]) < 44.0 and L["wys"] <= 15.5 and -24.0 < uu - L["u"] < 8.0
+                       for L in K.P["punkty_orientacyjne"])
+
         for i, o in enumerate(range(86, 930, 32)):
-            if POTOK[0] - 8 < o < POTOK[1] + 8 or SZCZELINA[0] - 8 < o < SZCZELINA[1] + 8 or 484 < o < 504 or 808 < o < 828 or 852 < o < 920:
+            if w_przerwie(o):
                 continue
-            u = U(o)
-            zn = 1 if i % 2 else -1
-            v = K.os(u) + zn * 6.4
-            sid = K.strefa(u)
-            if K.od_wezla(u, v) < 13.4:
-                v2 = K.os(u) - zn * 6.4
-                if K.od_wezla(u, v2) >= 13.4:
-                    v = v2
-                else:
-                    bryly.kopczyk(s, rnd, u, v, 1.35, snieg=sid in ("polka", "krag"))
-                    n["niskie"] += 1
+            zn0 = 1 if i % 2 else -1
+            miejsce = None
+            for do in (0, -4, 4, -8, 8):                                   # słup wolno przesunąć wzdłuż Szlaku o kilka studów
+                u = U(o + do)
+                if w_przerwie(o + do):
                     continue
-            if (sid == "hala" or (sid == "nory" and i % 4 == 0)) and K.od_wezla(u, v) >= 14.8:
-                bryly.slup_dzwonka(s, rnd, u, v, wys=5.4, ry=90 if zn > 0 else -90)
-                n["slupy"] += 1
-            else:
-                bryly.kopczyk(s, rnd, u, v, rnd.uniform(2.6, 3.3), flaga=FLAGI[i % len(FLAGI)], snieg=sid in ("przelecz", "polka", "krag", "brama"))
-                n["kopczyki"] += 1
-            K.zajmij(u, v, 1.6)
+                for odl in (6.4, 8.0, 9.6):
+                    for zn in (zn0, -zn0):
+                        if zaslania(u, zn):
+                            continue
+                        v = K.os(u) + zn * odl
+                        for kier in (0, 180):
+                            du = 1.6 if kier == 0 else -1.6
+                            if K.od_wezla(u, v) >= 13.1 and K.od_wezla(u + du, v) >= 13.3 and K.wolne(u, v, 1.0, wys=1.0, od_szlaku=5.0):
+                                miejsce = (u, v, kier)
+                                break
+                        if miejsce:
+                            break
+                    if miejsce:
+                        break
+                if miejsce:
+                    break
+            u = U(o)
+            sid = K.strefa(u)
+            if not miejsce:
+                bryly.kopczyk(s, rnd, u, K.os(u) + zn0 * 6.4, 1.35, snieg=sid in ("polka", "krag"))
+                n["niskie"] += 1
+                continue
+            u, v, kier = miejsce
+            bryly.slup_dzwonka(s, rnd, u, v, wys=6.4, ry=kier, dzwonek=0.85)
+            with s.cechy(kolizja=False, cien=False):                       # chorągiewka na czubku i kamienie u stóp
+                s.klin("Słup dzwonka chorągiewka", (u, 6.6, v + 0.6), (0.1, 0.9, 1.2), FLAGI[i % len(FLAGI)], rot=(180, 0, 0))
+            s.blok("Słup dzwonka kamień", (u + 0.2, 0.35, v - 0.3), (1.7, 0.8, 1.4), "go_skala_jasna", rot=(0, rnd.uniform(0, 90), 0))
+            if sid in ("przelecz", "polka", "krag"):
+                s.blok("Słup dzwonka śnieg", (u + 0.2, 0.8, v - 0.3), (1.3, 0.25, 1.1), "go_snieg", rot=(0, rnd.uniform(0, 90), 0))
+            K.zajmij(u, v, 1.8)
+            n["slupy"] += 1
     return n
 
 
