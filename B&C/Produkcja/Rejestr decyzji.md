@@ -2198,3 +2198,13 @@ Gra: bc
 - Razem z tym zlecenie: efekty orła w lepszym stylu. Wersja 2 zrobiona 21.12 i pokazana na filmie `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4`.
 - **Co nie jest tym przyjęte:** efekty w wersji 2 (do oceny), liczby orła (robocze, po kopczyku), nazwa składnika łupu, nazwa i motyw seta Maga „Windcairn Robes” ([[Pytania otwarte]] #269).
 - Opis: [[Góry — plan krainy (propozycja)]] (§3.3 i „Szkice (stan)”).
+
+### D-318 Marka studia: konta „Blocky Crycket Studio”, nasze koty w każdej kolejnej grze
+✅ zatwierdzona · marketing / marka studia · 2026-12-21 · źródło: Karol na czacie z agentem 21.12 („Nazwa naszego studio (profilu na insta) to stare Blocky Crycket Studio - w każdej naszej następnej grze zawsze będziemy używali tych kotów - to będzie nasza marka rospoznawalna”; o zdjęciu profilowym, wskazując ikonę gry CatCraftia: „Chodzi mi o ten avatar”) · zdecydował: Karol 2026-12-21
+Gra: wspolne
+- **Nazwa kont** na TikToku i Instagramie (konta ogólne studia z D-273): **Blocky Crycket Studio**.
+- **Koty z klocków są znakiem rozpoznawczym studia:** każda nasza kolejna gra ma te koty. To warunek także dla nowych pomysłów w [[00 Wytwórnia pomysłów]].
+- **Zdjęcie profilowe:** ikona gry CatCraftia (kot w hełmie Smoczego Rycerza Burzy z Mieczem Gromu, `assets/makiety/miniatura/ikona_gry_v1.jpg`).
+- **Co nie jest tym przyjęte:** uchwyt (@) i teksty bio — propozycja agenta w [[Konta — zestaw startowy]].
+- Uwaga agenta (D-114): **zgadzam się** — jedna rozpoznawalna postać we wszystkich grach to najtańszy sposób, żeby widz łączył kolejne filmy i gry z jednym kontem, a nazwa studia nie zależy od nazwy gry. Do pilnowania: konto nazywa się inaczej niż gra (CatCraftia), więc bio i opisy muszą podawać nazwę gry; awatar z wyposażeniem jednej gry przy następnej grze warto zamienić na samego kota studia.
+

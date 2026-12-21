@@ -24,6 +24,7 @@ Gra Roblox, która **zarabia i ma realną szansę na viral**: prosta i logiczna 
 7. **Lekcja** — wpis w [[Lekcje z prototypów]], niezależnie od wyniku.
 
 ## Zasady wytwórni (propozycja agenta)
+- **Nasze koty w każdej grze (D-318, Karol 21.12.2026 — obowiązuje):** koty z klocków są marką studia Blocky Crycket Studio; każdy nowy pomysł na grę ma je w roli głównej.
 - **Jedna gra w budowie naraz**; pomysłów może być wiele, ale buduje się ten z najlepszą oceną i najtańszym testem.
 - **Prawdziwi gracze rozstrzygają spory.** Opinia (także agenta) to hipoteza; każdy pomysł ma w notatce „Najtańszy test”.
 - **Wytwórnia ma skracać drogę do testu, a nie ją wydłużać** — narzędzia (panel, mózg) robimy tylko w takim zakresie, w jakim przyspieszają decyzję, co budować.

@@ -5,43 +5,40 @@ tags: [marketing, konta, tiktok, instagram]
 ---
 # Konta — zestaw startowy
 
-> [!warning] Do przepisania od 14.12.2026
-> Konta na TikToku i Instagramie są ogólne — Roblox i wszystkie gry naszego studia, nie tylko BLOCKY & CRYCKET (decyzja Karola, D-273). Nazwa, uchwyt i bio niżej były pisane pod konto jednej gry; nowe teksty powstaną, gdy Karol poda nazwę kont. Zasady (limity znaków, rozgrzewanie, zdjęcie czytelne w małym kółku) zostają.
-
 > [!info] W skrócie
-> Gotowe teksty i obraz do założenia kont TikTok i Instagram pod nazwą BLOCKY & CRYCKET: nazwa, uchwyt, bio, zdjęcie profilowe, przypięte filmy i rozgrzewanie konta. Konta zakłada Karol; agent ich nie zakłada. Wszystko do wklejenia bez poprawek, mieści się w limitach znaków.
+> Gotowe teksty i obraz do założenia kont TikTok i Instagram studia **Blocky Crycket Studio** (D-318, Karol 21.12.2026): nazwa, uchwyt, bio, zdjęcie profilowe i rozgrzewanie konta. Konta są ogólne — wszystkie gry studia, a znakiem rozpoznawczym są nasze koty (D-273, D-318). Konta zakłada Karol; agent ich nie zakłada. Teksty mieszczą się w limitach znaków (policzone skryptem). Nazwa i awatar są decyzją Karola; uchwyt i bio to propozycja agenta.
 
-## Jedno zdanie, któremu wszystko służy
-„Mały kot kontra wielkie zamknięte bramy — przygodowa gra Roblox, którą robimy we dwóch.” Zdjęcie, nazwa, bio i przypięte filmy mają to mówić w sekundę.
+## Gdzie są pliki do wklejenia
+Folder filmów Karola `OneDrive\Dokumenty\Roblox filmy\` (od 21.12.2026): `Konto\` — awatar i plik „Dane profilu - TikTok i Instagram.txt”; `Reklamy\`, `Lore\`, `Gameplay\` — gotowe filmy, każdy z okładką i plikiem opisów (TikTok, Instagram, pierwszy komentarz, kroki publikacji).
 
 ## Zdjęcie profilowe
-- Plik: `%LOCALAPPDATA%\BlockyCrycket\marketing\konta\avatar_kot_1080.png` (1080 × 1080) — zbliżenie na rudego kota z zadziornym uśmiechem z odcinka 1. Sprawdzone jako małe kółko: twarz czytelna.
-- To samo zdjęcie na obu platformach (rozpoznawalność przy każdym filmie).
+- Ikona gry CatCraftia: kot w hełmie Smoczego Rycerza Burzy z Mieczem Gromu na złotych promieniach (`assets/makiety/miniatura/ikona_gry_v1.jpg`, w folderze konta jako PNG 1080 × 1080). Karol 21.12: „Chodzi mi o ten avatar”. Sprawdzone jako małe kółko: pyszczek i miecz czytelne.
+- To samo zdjęcie na obu platformach.
+
+## Nazwa i uchwyt (obie platformy)
+| Pole | Tekst | Limit |
+|---|---|---|
+| Nazwa (to pole przeszukuje wyszukiwarka) | `Blocky Crycket Studio \| Roblox` | 30 z 30 |
+| Uchwyt — w kolejności prób | `@blockycrycketstudio` · `@blockycrycket` · `@blockycrycket.studio` | ten sam na obu |
 
 ## TikTok
 | Pole | Tekst | Limit |
 |---|---|---|
-| Nazwa (to pole przeszukuje wyszukiwarka) | `Blocky & Crycket \| Roblox` | 25 z 30 |
-| Uchwyt — w kolejności prób | `@blockycrycket` · `@blockyandcrycket` · `@playblockycrycket` | krótki, bez cyfr |
-| Bio teraz | `Tiny cat vs. giant locked gates 🐱 Official Roblox RPG. Story shorts made with AI` | 80 z 80 |
-| Bio od dnia premiery | `Tiny cat vs. giant locked gates 🐱 Play free on Roblox. Shorts made with AI` | 74 z 80 |
+| Bio teraz | `We make Roblox games with blocky cats 🐱 Next: CatCraftia. Some videos use AI` | 77 z 80 |
+| Bio od dnia premiery | `We make Roblox games with blocky cats 🐱 CatCraftia: play free on Roblox` | — |
 
-- **Link:** pole linku odblokowuje się dopiero od 1000 obserwujących. Do tego czasu nazwa gry w bio wystarcza — gracz znajdzie ją w wyszukiwarce Roblox.
-- **Przypięte (do trzech):** 1) najlepszy odcinek serii, 2) najlepszy moment z gry, 3) po premierze: krótki film „jak zacząć”.
-- **Ustawienia:** konto firmowe albo twórcy; przy każdym filmie z obrazem z generatora etykieta AI (panel ustawia ją sam).
+- **Konto twórcy, nie firmowe** — firmowe nie ma dostępu do popularnych dźwięków.
+- **Link:** pole linku odblokowuje się od 1000 obserwujących; do tego czasu wystarczy nazwa gry w bio.
+- **Przypięte (do trzech):** zapowiedź gry, najlepszy odcinek serii, po premierze film „jak zacząć”.
 
 ## Instagram
 | Pole | Tekst | Limit |
 |---|---|---|
-| Nazwa (przeszukiwana) | `Blocky & Crycket \| Roblox RPG` | 29 z 30 |
-| Uchwyt | ten sam co na TikToku | — |
+| Bio teraz (trzy linijki) | `We make Roblox games starring blocky cats 🐱` / `Next up: CatCraftia: forge, upgrade, fight. Coming soon` / `🤖 Official studio account · some videos use AI` | 148 z 150 |
+| Bio od dnia premiery | druga linijka: `CatCraftia: play free on Roblox ↓` + link do gry | — |
 | Kategoria | Video Game | — |
-| Bio teraz | `A tiny cat. Giant locked gates. One Roblox RPG 🐱⚔️` / `🎬 The Locked Gate — new episode every week` / `🤖 Official account. Story shorts are made with AI` (trzy linijki) | 143 z 150 |
-| Bio od dnia premiery | trzecia linijka: `🤖 Shorts made with AI · Play free on Roblox ↓` + link do gry | 139 z 150 |
 
-- Konto profesjonalne, połączone ze stroną na Facebooku (bez tego Postiz nie doda muzyki z biblioteki Instagrama).
-- **Wyróżnione relacje (później):** „Episodes”, „Gameplay”, „Cats”, „Updates”.
-- **Pierwsze dziewięć kafli:** na zmianę odcinek serii i moment z gry, żeby siatka od razu pokazywała oba rodzaje treści.
+- Konto profesjonalne (twórca). **Wyróżnione relacje (później):** „Teasers”, „Story”, „Cats”, „Updates”.
 
 ## Rozgrzewanie (robi Karol, ręcznie)
 1. Dni 1–4 po założeniu: **bez postów**. 15 minut dziennie oglądania Roblox i gier na tym koncie: oglądać do końca, polubić, zostawić kilka prawdziwych komentarzy, zaobserwować kilka kont z niszy.

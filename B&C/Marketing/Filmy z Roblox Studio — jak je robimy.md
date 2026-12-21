@@ -83,6 +83,7 @@ tags: [marketing, film, roblox, studio, know-how, pipeline]
 
 ## Oddanie
 - Film idzie do Karola plikiem na telefon, a w [[Panel zespołu|panelu]] powstaje raport z filmem i planszą klatek.
+- **Wersja do publikacji** trafia do folderu filmów Karola `OneDrive\Dokumenty\Roblox filmy\` (Karol 21.12.2026): podfoldery `Lore` (seria z historią), `Reklamy` (zapowiedzi, zwiastuny), `Gameplay`; obok filmu okładka (`… - okladka.jpg`) i plik opisów (`… - opisy.txt`: opis na TikToka, opis na Instagram z hakiem w pierwszej linijce, pierwszy komentarz, kroki publikacji, etykieta AI, pora). `Konto\` ma awatar i dane profilu. Folder jest w OneDrive, więc Karol ma go od razu na telefonie.
 - W kolejce zakładki Marketing film zostaje pod jednym wpisem; nowa wersja podmienia plik, a opis dostaje dopisek, co się zmieniło.
 - Akceptuje i publikuje człowiek. Pochwała na czacie nie jest akceptacją w kolejce.
 - Obraz jest w całości naszą grą; etykieta AI w kolejce jest włączona z powodu lektora z generatora i człowiek może ją zdjąć.
