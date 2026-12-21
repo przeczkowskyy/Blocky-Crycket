@@ -26,6 +26,9 @@
 	  omijają Pancerz, odporność i tarczę, nie da się ich uniknąć ani zablokować. Spowolnienie obniża unik i zysk many
 	  (nie zabiera tury); ogłuszenie zabiera najbliższą turę; zdarcie zmniejsza Pancerz; tarcza (osłona) zmniejsza
 	  trafienia o procent; wzmocnienie zwiększa obrażenia. Ten sam efekt się odświeża (trucizna dokłada przy tym stos).
+	• Premie biżuterii (Karol 21.12, zadanie: premie ⚙ biżuterii w walce), bez nowych rzutów: podpalenie_kryt — krytyk
+	  (zwykły cios i umiejętność) podpala żywy cel; leczenie_prog + leczenie — raz na walkę żywa strona poniżej progu
+	  życia odzyskuje część maks. życia (zdarzenie "leczenie").
 ]]
 
 local Dane = require(script.Parent.Dane)
@@ -145,6 +148,24 @@ local function wskrzes(w, strona: string)
 end
 Umiejetnosci.wskrzes = wskrzes
 
+-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): leczenie raz na walkę (Ankh Dziewięciu Żyć, modyfikatory
+-- leczenie_prog i leczenie; stan.leczenie = próg albo 0) — gdy ŻYWA strona po obrażeniach (także od tyknięcia) ma mniej
+-- niż próg × maks. życia, wraca jej leczenie × maks. życia (do maks.), bez losowania; zdarzenie "leczenie" z wartosc =
+-- ile życia wróciło. Woła się zaraz po wskrzes, więc ze wskrzeszeniem nie koliduje (każde działa raz, niezależnie).
+local function lecz(w, strona: string)
+	local s = w.stan[strona]
+	if (s.leczenie or 0) > 0 and s.hp > 0 then
+		local W = w.strony[strona]
+		if s.hp < W.zycie * s.leczenie then
+			local przed = s.hp
+			s.hp = math.min(W.zycie, s.hp + math.max(1, Los.zaokraglij(W.zycie * W.mod.leczenie)))
+			s.leczenie = 0
+			zdarzenie(w, "leczenie", strona, strona, CZASY.leczenie, { wartosc = s.hp - przed })
+		end
+	end
+end
+Umiejetnosci.lecz = lecz
+
 -- życie schodzi o obrażenia; żywy cel ładuje manę proporcjonalnie do utraconego ULAMKA maks. życia
 local function przyjmij(w, cel: string, obrazenia: number): number
 	local s = w.stan[cel]
@@ -260,6 +281,17 @@ local function nalozEfekt(w, zrodlo: string, cel: string, idEfektu: string, moc:
 	})
 end
 
+-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): podpalenie przy krytyku (Oko Sfinksa, modyfikator podpalenie_kryt)
+-- BEZ nowego rzutu: krytyk padł, bo rKryt < szansaKrytyka, więc rKryt < szansaKrytyka × podpalenie_kryt zachodzi
+-- z prawdopodobieństwem podpalenie_kryt (1 = każdy krytyk); kolejność i liczba rzutów walki się nie zmieniają.
+-- `or 0`: stare Dane bez tego modyfikatora (kopia w kontenerze krainy) działają jak dotąd
+local function podpalKrytykiem(w, kto: string, cel: string, rKryt: number, szansaKrytyka: number, obrazenia: number)
+	local p = w.strony[kto].mod.podpalenie_kryt or 0
+	if p > 0 and w.stan[cel].hp > 0 and rKryt < szansaKrytyka * p then
+		nalozEfekt(w, kto, cel, "podpalenie", 1, obrazenia)
+	end
+end
+
 local function zwyklyCios(w, kto: string, cel: string)
 	local A = w.strony[kto]
 	local D = w.strony[cel]
@@ -300,11 +332,18 @@ local function zwyklyCios(w, kto: string, cel: string)
 		krytyk = typ == "krytyk",
 	})
 	wskrzes(w, cel)
+	lecz(w, cel) -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce)
+	local nalozone = ""
 	if w.stan[cel].hp > 0 and A.zaklecie ~= "" and typ ~= "blok" then
 		local z = Dane.zaklecia[A.zaklecie]
 		if rZakl < z.szansa + A.mod.szansa_zaklecia then
 			nalozEfekt(w, kto, cel, z.efekt, 1, obrazenia)
+			nalozone = z.efekt
 		end
+	end
+	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): krytyk podpala (podpalenie już z zaklęcia broni — bez drugiego)
+	if typ == "krytyk" and nalozone ~= "podpalenie" then
+		podpalKrytykiem(w, kto, cel, rKryt, A.krytyk, obrazenia)
 	end
 end
 
@@ -359,12 +398,21 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 		wartosc = koszt,
 	})
 	wskrzes(w, cel)
+	lecz(w, cel) -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce)
 	if w.stan[cel].hp > 0 and not zablokowana then
+		local nalozone = ""
 		for i = 1, #U.efekty do
 			local wpis = U.efekty[i]
 			if rEfekty[i] < wpis.szansa then
 				nalozEfekt(w, kto, cel, wpis.efekt, moc, obrazenia)
+				if wpis.efekt == "podpalenie" then
+					nalozone = wpis.efekt
+				end
 			end
+		end
+		-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): krytyczna umiejętność podpala (bez drugiego podpalenia)
+		if krytyk and nalozone ~= "podpalenie" then
+			podpalKrytykiem(w, kto, cel, rKryt, A.krytyk + U.premia_krytyka, obrazenia)
 		end
 	end
 end
@@ -409,6 +457,7 @@ function Umiejetnosci.tykniecia(w, kto: string)
 				stosy = ef.stosy,
 			})
 			wskrzes(w, kto)
+			lecz(w, kto) -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce)
 		end
 	end
 end

@@ -37,8 +37,13 @@ zyskują automatycznie wzór Dżungli przeskalowany.
   (`MODELE_SAKWY` = Las / Bagno / Dżungla, niezależnie od krainy), więc **modelu 3D sakwy Pustyni jeszcze nie ma** — wymaga
   osobnego GLB z `swiat/bizuteria_scenka/sakwa.py` (przebarwienie palety) i wgrania zasobu.
 - Ikony: `tools/bizuteria_ikony_pustynia.py` (cięcie po kształtach, łańcuszki przycięte nad zawieszką, Kapsel bez bazgrołów).
-- Do zrobienia: premie ⚙ Oka Sfinksa i Ankh czekają na silnik walki (klucze `podpalenieKryt`, `leczeniePonizej` + `leczenie`),
-  spec w notatce sejfu (liczba sztuk, tabela Pustyni), model sakwy.
+- **Premie ⚙ w walce (21.12.2026):** `dane.py` tłumaczy `premia.silnik` z `ustawienia.json` na modyfikatory silnika
+  (`MAPA_PREMII`: obrazenia → cios, kryt → krytyk, unik → unik, pelnaMana → mana_startowa 100, podpalenieKryt →
+  podpalenie_kryt, leczeniePonizej → leczenie_prog, leczenie → leczenie) i zapisuje je w polu `premia.premie`;
+  `L.mod` sumuje je z założonych sztuk i wysyła w polu `premie` modyfikatora StanuGracza. Premia z kluczem spoza mapy
+  zostaje „(soon)” (bez pola `premie`). Kolejność wdrożenia: StanGracza → silnik (src i kopie w kontenerach krain) →
+  Bizuteria — stary kontener z dawnymi danymi silnika odrzuci walkę gracza z taką premią („nieznany modyfikator”).
+- Do zrobienia: model sakwy Pustyni.
 
 ## Pliki
 | Plik | Co to |

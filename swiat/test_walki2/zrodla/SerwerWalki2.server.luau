@@ -21,7 +21,8 @@
 	dziesiątki walk pod rząd; zmiana atrybutu u klienta się nie replikuje, więc klient go nie ustawi).
 
 	v3 (17.11.2026):
-		• wybór ma czwarte, OPCJONALNE pole zestaw = "wzorcowa" | "mana" | "pasywki" | "wskrzeszenie" (brak = wzorcowa;
+		• wybór ma czwarte, OPCJONALNE pole zestaw = "wzorcowa" | "mana" | "pasywki" | "wskrzeszenie" | "bizuteria" (Karol 21.12:
+		  premie ⚙ biżuterii — krytyk podpala, leczenie raz na walkę; brak = wzorcowa;
 		  Moduly/Wzorcowe → W.zestaw, wzorzec swiat/test_walki2/zestawy.py) i przeciwnika "lustro" (postać tej samej
 		  klasy i zestawu — wskrzeszenie przeciwnika). Nic z liczb nie przychodzi od klienta.
 		• odpowiedź z walką niesie też pomijanie (D-078, decyzja serwera) i pasywki stron (do zapowiedzi na starcie).

@@ -552,6 +552,21 @@ def wskrzes(w, strona):
         zdarzenie(w, "wskrzeszenie", strona, strona, STALE["czasy"]["wskrzeszenie"], {"wartosc": s["hp"]})
 
 
+def lecz(w, strona):
+    """Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): leczenie raz na walke (Ankh Dziewieciu Zyc, modyfikatory
+    leczenie_prog i leczenie; stan "leczenie" = prog albo 0) — gdy ZYWA strona po obrazeniach (takze od tykniecia) ma
+    mniej niz prog x maks. zycia, wraca jej leczenie x maks. zycia (do maks.), bez losowania; zdarzenie "leczenie"
+    z wartosc = ile zycia wrocilo. Wola sie zaraz po wskrzes (kazde dziala raz, niezaleznie)."""
+    s = w["stan"][strona]
+    if (s.get("leczenie") or 0) > 0 and s["hp"] > 0:
+        W = w["strony"][strona]
+        if s["hp"] < W["zycie"] * s["leczenie"]:
+            przed = s["hp"]
+            s["hp"] = min(W["zycie"], s["hp"] + max(1, zaokraglij(W["zycie"] * W["mod"]["leczenie"])))
+            s["leczenie"] = 0
+            zdarzenie(w, "leczenie", strona, strona, STALE["czasy"]["leczenie"], {"wartosc": s["hp"] - przed})
+
+
 def przyjmij(w, cel, obrazenia):
     # zycie schodzi o obrazenia; zywy cel laduje mane proporcjonalnie do utraconego ULAMKA maks. zycia
     s = w["stan"][cel]
@@ -627,6 +642,15 @@ def naloz_efekt(w, zrodlo, cel, id_efektu, moc, trafienie):
               {"efekt": id_efektu, "wartosc": pokaz, "tury": trwa, "stosy": nowy["stosy"]})
 
 
+def podpal_krytykiem(w, kto, cel, r_kryt, szansa_krytyka, obrazenia):
+    """Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): podpalenie przy krytyku (Oko Sfinksa, modyfikator
+    podpalenie_kryt) BEZ nowego rzutu — krytyk padl, bo r_kryt < szansa_krytyka, wiec r_kryt < szansa_krytyka x
+    podpalenie_kryt zachodzi z prawdopodobienstwem podpalenie_kryt (1 = kazdy krytyk)."""
+    p = w["strony"][kto]["mod"].get("podpalenie_kryt") or 0
+    if p > 0 and w["stan"][cel]["hp"] > 0 and r_kryt < szansa_krytyka * p:
+        naloz_efekt(w, kto, cel, "podpalenie", 1, obrazenia)
+
+
 def zwykly_cios(w, kto, cel):
     A = w["strony"][kto]
     D = w["strony"][cel]
@@ -655,10 +679,16 @@ def zwykly_cios(w, kto, cel):
     zdarzenie(w, typ, kto, cel, STALE["czasy"][typ],
               {"obrazenia": obrazenia, "pochloniete": pochloniete, "rodzaj": A["rodzaj_ciosu"], "krytyk": typ == "krytyk"})
     wskrzes(w, cel)
+    lecz(w, cel)  # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce)
+    nalozone = ""
     if w["stan"][cel]["hp"] > 0 and A["zaklecie"] != "" and typ != "blok":
         z = ZAKLECIA[A["zaklecie"]]
         if r_zakl < z["szansa"] + A["mod"]["szansa_zaklecia"]:
             naloz_efekt(w, kto, cel, z["efekt"], 1, obrazenia)
+            nalozone = z["efekt"]
+    # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): krytyk podpala (podpalenie juz z zaklecia broni — bez drugiego)
+    if typ == "krytyk" and nalozone != "podpalenie":
+        podpal_krytykiem(w, kto, cel, r_kryt, A["krytyk"], obrazenia)
 
 
 def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
@@ -697,11 +727,18 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
               {"umiejetnosc": id_um, "obrazenia": obrazenia, "pochloniete": pochloniete,
                "rodzaj": U["rodzaj"], "krytyk": krytyk, "wartosc": koszt})
     wskrzes(w, cel)
+    lecz(w, cel)  # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce)
     if w["stan"][cel]["hp"] > 0 and not zablokowana:
+        nalozone = ""
         for i in range(len(U["efekty"])):
             wpis = U["efekty"][i]
             if r_efekty[i] < wpis["szansa"]:
                 naloz_efekt(w, kto, cel, wpis["efekt"], moc, obrazenia)
+                if wpis["efekt"] == "podpalenie":
+                    nalozone = wpis["efekt"]
+        # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): krytyczna umiejetnosc podpala (bez drugiego podpalenia)
+        if krytyk and nalozone != "podpalenie":
+            podpal_krytykiem(w, kto, cel, r_kryt, A["krytyk"] + U["premia_krytyka"], obrazenia)
 
 
 def koszt_umiejetnosci(walczacy, id_um):
@@ -738,6 +775,7 @@ def tykniecia(w, kto):
             zdarzenie(w, "efekt_tick", kto, kto, STALE["czasy"]["efekt_tick"],
                       {"efekt": ef["id"], "obrazenia": obr, "rodzaj": ef["rodzaj"], "stosy": ef["stosy"]})
             wskrzes(w, kto)
+            lecz(w, kto)  # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce)
 
 
 def koniec_tury(w, kto):
@@ -756,8 +794,12 @@ def koniec_tury(w, kto):
 
 # ---------------------------------------------------------------- Silnik.luau
 def nowy_stan(walczacy):
+    # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): leczenie raz na walke gotowe (= prog zycia), gdy strona ma oba
+    # modyfikatory leczenie_prog i leczenie (lustro Silnik.nowyStan)
+    prog = walczacy["mod"].get("leczenie_prog") or 0
+    ile = walczacy["mod"].get("leczenie") or 0
     return {"hp": walczacy["zycie"], "efekty": [], "mana": walczacy["mana_start"], "nastepna": 0,
-            "wskrzeszenie": walczacy["wskrzeszenie"]}
+            "wskrzeszenie": walczacy["wskrzeszenie"], "leczenie": prog if prog > 0 and ile > 0 else 0}
 
 
 def opis_strony(walczacy):

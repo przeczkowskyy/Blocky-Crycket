@@ -4,7 +4,7 @@ import math
 
 WERSJA = 3
 TYPY = ["cios", "krytyk", "blok", "unik", "umiejetnosc", "efekt_tick", "efekt_nalozony", "efekt_koniec", "utrata_tury",
-        "wskrzeszenie"]
+        "wskrzeszenie", "leczenie"]  # leczenie: Karol 21.12 (zadanie: premie ⚙ bizuterii w walce)
 RANGI = ["gracz", "zwykly", "rzadki", "straznik"]
 POLA_LUPU = ["zloto", "doswiadczenie", "tokeny_krainy", "gemy", "shard_ewolucji"]
 
@@ -58,6 +58,7 @@ def sprawdz(walka):
         return False, "pusty dziennik"
     aktywne = {"gracz": {}, "wrog": {}}
     wskrzeszony = {"gracz": False, "wrog": False}
+    uleczony = {"gracz": False, "wrog": False}
     t = _setne(walka["czas_wstepu"])
     for i in range(1, n + 1):
         z = d[i - 1]
@@ -91,10 +92,10 @@ def sprawdz(walka):
                 return False, gdzie + "blok przepuszcza czesc ciosu, a obrazen nie ma"
             if blok_przepuszcza == 0 and (z["obrazenia"] != 0 or z["pochloniete"] != 0):
                 return False, gdzie + "blok zatrzymuje caly cios, a sa obrazenia"
-        if typ in ("efekt_nalozony", "efekt_koniec", "utrata_tury", "wskrzeszenie") \
+        if typ in ("efekt_nalozony", "efekt_koniec", "utrata_tury", "wskrzeszenie", "leczenie") \
                 and (z["obrazenia"] != 0 or z["pochloniete"] != 0):
             return False, gdzie + "zdarzenie bez obrazen ma obrazenia"
-        if typ in ("efekt_tick", "efekt_koniec", "utrata_tury", "wskrzeszenie") and z["kto"] != z["cel"]:
+        if typ in ("efekt_tick", "efekt_koniec", "utrata_tury", "wskrzeszenie", "leczenie") and z["kto"] != z["cel"]:
             return False, gdzie + "tykniecie, koniec efektu i utrata tury dotycza nosiciela"
         if typ == "efekt_tick" and (z["obrazenia"] < 1 or z["pochloniete"] != 0 or z["stosy"] < 1):
             return False, gdzie + "tykniecie: obrazenia >= 1, bez tarczy, co najmniej jeden stos"
@@ -126,6 +127,16 @@ def sprawdz(walka):
                 return False, gdzie + "wskrzeszenie: zle zycie po powrocie"
             hp[z["kto"]] = z["wartosc"]
             wskrzeszony[z["kto"]] = True
+        elif typ == "leczenie":
+            # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): raz na walke, tylko zywa strona; wartosc = ile zycia
+            # wrocilo (co najmniej 1, najwyzej do maks. zycia)
+            if hp[z["kto"]] <= 0 or uleczony[z["kto"]]:
+                return False, gdzie + "leczenie bez zycia albo drugi raz"
+            if not _calkowita(z["wartosc"]) or z["wartosc"] < 1 \
+                    or hp[z["kto"]] + z["wartosc"] > walka["strony"][z["kto"]]["zycie"]:
+                return False, gdzie + "leczenie: zla wartosc"
+            hp[z["kto"]] = hp[z["kto"]] + z["wartosc"]
+            uleczony[z["kto"]] = True
         else:
             hp[z["cel"]] = max(0, hp[z["cel"]] - z["obrazenia"])
         if z.get("hp_gracz") != hp["gracz"] or z.get("hp_wrog") != hp["wrog"]:

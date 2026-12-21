@@ -410,7 +410,7 @@ def czysty_modyfikator(D, mod):
         return None, "zly_mod"
     for k in mod:
         if k not in ("statystyki", "procent", "lup", "bron", "pancerz", "tarcza", "pasywki", "zaklecie",
-                     "mnoznik_broni", "rozrzut_broni"):
+                     "mnoznik_broni", "rozrzut_broni", "premie"):  # premie: Karol 21.12 (premie ⚙ biżuterii w walce)
             return None, "nieznane_pole"
     atrybuty = list(D["atrybuty_statystyk"].values())
     w = {}
@@ -477,6 +477,22 @@ def czysty_modyfikator(D, mod):
         if not _liczba(rb) or rb < 0 or rb > G["rozrzut_broni_maks"]:
             return None, "zle_rozrzut_broni"
         w["rozrzut_broni"] = rb
+    # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika walki (biżuteria) — klucz
+    # z D["granice_modyfikatorow"], wartość w jego granicach; zera odpadają (lustro LogikaStanu.czystyModyfikator)
+    pr = mod.get("premie")
+    if pr is not None:
+        if not isinstance(pr, dict):
+            return None, "zle_premie"
+        kopia = {}
+        for k, v in pr.items():
+            g = D["granice_modyfikatorow"].get(k) if isinstance(k, str) else None
+            if g is None:
+                return None, "nieznana_premia"
+            if not _liczba(v) or v < g[0] or v > g[1]:
+                return None, "zle_premie"
+            if v != 0:
+                kopia[k] = v
+        w["premie"] = kopia
     return w, "ok"
 
 
@@ -503,7 +519,7 @@ def zloz_modyfikatory(D, mody):
     pasywki bez powtórzeń w kolejności pierwszego wystąpienia."""
     G = D["modyfikatory"]
     w = {"statystyki": {}, "procent": {}, "lup": {"zloto": 0, "doswiadczenie": 0}, "bron": 0, "pancerz": 0, "tarcza": 0,
-         "pasywki": [], "zaklecie": None, "mnoznik_broni": 1, "rozrzut_broni": None}
+         "pasywki": [], "zaklecie": None, "mnoznik_broni": 1, "rozrzut_broni": None, "premie": {}}
     for m in mody:
         for pole in ("statystyki", "procent"):
             for a, v in (m.get(pole) or {}).items():
@@ -522,6 +538,9 @@ def zloz_modyfikatory(D, mody):
         w["mnoznik_broni"] *= m.get("mnoznik_broni") or 1
         if w["rozrzut_broni"] is None and m.get("rozrzut_broni") is not None:
             w["rozrzut_broni"] = m["rozrzut_broni"]
+        # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): modyfikatory silnika się sumują
+        for k, v in (m.get("premie") or {}).items():
+            w["premie"][k] = w["premie"].get(k, 0) + v
     w["mnoznik_broni"] = min(w["mnoznik_broni"], G["mnoznik_broni_maks"])
     for a in list(w["procent"]):
         w["procent"][a] = min(w["procent"][a], G["procent_suma_maks"])
@@ -571,6 +590,9 @@ def opis_z_modyfikatorami(D, opis, z):
         if p["klasa"] == "" or p["klasa"] == opis["klasa"]:
             for k, v in p["modyfikatory"].items():
                 premie[k] = premie.get(k, 0) + v
+    # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika ze źródeł (biżuteria)
+    for k, v in (z.get("premie") or {}).items():
+        premie[k] = premie.get(k, 0) + v
     if premie:
         w["premie"] = {k: min(max(v, D["granice_modyfikatorow"][k][0]), D["granice_modyfikatorow"][k][1])
                        for k, v in premie.items()}

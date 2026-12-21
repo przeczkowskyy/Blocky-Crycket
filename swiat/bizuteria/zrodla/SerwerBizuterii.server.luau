@@ -3,7 +3,8 @@
 	Rybki: Sygnaly/WydajZloto (źródło D.stan.zrodloWydatku, cel D.stan.celWydatku) PO losowaniu w pamięci, PRZED zapisem —
 	odmowa płatności = nic się nie zmienia. Duplikat po +5 obniża cenę otwarcia o połowę ceny swojej sakwy.
 	Walka: Sygnaly/Modyfikatory ("ustaw", gracz, D.stan.zrodloModyfikatorow) — statystyki założonych sztuk (z plusem)
-	i premie do łupu (Rybki, XP). Premie ⚙ (obrażenia, krytyk, unik, mana) czekają na silnik walki.
+	i premie do łupu (Rybki, XP). Premie ⚙ (Karol 21.12, zadanie: premie ⚙ biżuterii w walce) idą w polu premie
+	(modyfikatory silnika walki: obrażenia, krytyk, unik, pełna mana, podpalenie przy krytyku, leczenie raz na walkę).
 	Strażnicy: Sygnaly/WynikWalki serwerów potworów — wygrana ze Strażnikiem krainy = jedna darmowa sakwa.
 	D-281 (Paweł 15.12.2026): JEDNA sakwa zamiast sakiew krain. Pula = sztuki odblokowanych krain: Las od początku,
 	reszta, gdy gracz ma atrybut D.krainy[k].atrybut == true (PokonalStraznikaLasu → Bagno, PokonalStraznikaBagna →
@@ -161,6 +162,19 @@ local function publikujMod(gracz)
 		ok, w = wolaj(f, "usun", gracz, S.zrodloModyfikatorow)
 	else
 		ok, w = wolaj(f, "ustaw", gracz, S.zrodloModyfikatorow, m)
+		-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): starszy StanGracza nie zna pola premie — wtedy wpis bez
+		-- premii ⚙ (statystyki i łup działają dalej), z ostrzeżeniem
+		if not (ok and type(w) == "table" and w.ok == true) and m.premie ~= nil then
+			warn(P .. "Modyfikatory nie przyjęły premii ⚙ biżuterii (" .. tostring(type(w) == "table" and w.powod or w)
+				.. ") — wpis bez nich")
+			local bez = {}
+			for k, v in m do
+				if k ~= "premie" then
+					bez[k] = v
+				end
+			end
+			ok, w = wolaj(f, "ustaw", gracz, S.zrodloModyfikatorow, bez)
+		end
 	end
 	if ok and type(w) == "table" and w.ok == true then
 		st.modNapis = napis
@@ -188,7 +202,9 @@ local function widokPremii(Pz)
 	if Pz.premia == nil then
 		return nil
 	end
-	return { tekst = Pz.premia.tekst, aktywna = Pz.premia.silnik == nil }
+	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): premia ⚙ działa, gdy dane.py przemapował ją na modyfikatory
+	-- silnika (pole premie); bez tego okno dopisuje „(soon)”
+	return { tekst = Pz.premia.tekst, aktywna = Pz.premia.silnik == nil or Pz.premia.premie ~= nil }
 end
 
 local function widokEgzemplarza(st, e)

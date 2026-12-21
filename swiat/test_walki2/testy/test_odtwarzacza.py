@@ -298,6 +298,10 @@ def odtworz(walka):
             if paski[z["kto"]] != 0:
                 bledy.append("zd. %d: wskrzeszenie, a pasek nie stoi na 0" % i)
             paski[z["kto"]] = z["wartosc"]           # pasek życia wraca z 0 do życia po powrocie
+        elif z["typ"] == "leczenie":                  # Karol 21.12 (premie ⚙ biżuterii): Ankh — pasek rośnie o wartosc
+            if paski[z["kto"]] <= 0:
+                bledy.append("zd. %d: leczenie, a pasek stoi na 0" % i)
+            paski[z["kto"]] += z["wartosc"]
         else:
             paski[z["cel"]] = max(0, paski[z["cel"]] - z["obrazenia"])
         if paski["gracz"] != z["hp_gracz"] or paski["wrog"] != z["hp_wrog"]:
@@ -991,7 +995,7 @@ def szukaj_ziaren():
     wynik["krotka"] = sorted(wzorcowe, key=lambda p: (p["tury"], -len(p["typy"])))[0]
     wynik["wszystkie_typy"] = {}
     for klasa in WZ.KLASY:
-        mozliwe = set(Zrodla.TYPY) - {"wskrzeszenie"}
+        mozliwe = set(Zrodla.TYPY) - {"wskrzeszenie", "leczenie"}  # Karol 21.12: leczenie tylko z premią biżuterii
         kand = [p for p in wzorcowe if p["klasa"] == klasa]
         kand.sort(key=lambda p: (-len(set(p["typy"]) & mozliwe), p["tury"] < 8, p["tury"]))
         wynik["wszystkie_typy"][klasa] = dict(kand[0], brakuje=sorted(mozliwe - set(kand[0]["typy"])))

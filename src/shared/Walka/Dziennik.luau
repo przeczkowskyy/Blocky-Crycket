@@ -15,7 +15,7 @@
 
 	Zdarzenie (każde ma wszystkie pola):
 		typ          — "cios" | "krytyk" | "blok" | "unik" | "umiejetnosc" | "efekt_tick" | "efekt_nalozony"
-		               | "efekt_koniec" | "utrata_tury" | "wskrzeszenie"
+		               | "efekt_koniec" | "utrata_tury" | "wskrzeszenie" | "leczenie"
 		kto          — strona, która działa ("gracz" | "wrog"); przy tyknięciu, końcu efektu i utracie tury: nosiciel
 		cel          — strona, która przyjmuje skutek (przy umiejętności na siebie: ta sama co kto)
 		obrazenia    — ile życia stracił cel (0 przy uniku; przy bloku 0 tylko, gdy czesc_przez_blok = 0)
@@ -29,6 +29,8 @@
 		               tyknięcia ze wszystkimi stosami albo procent); przy wskrzeszeniu: życie po powrocie
 		wskrzeszenie — (propozycja D-094) zaraz po zdarzeniu, które zbiło życie strony do zera: strona wraca z życiem
 		               `wartosc`; raz na walkę, tylko gdy ma w slocie legendarną pasywkę Wskrzeszenie
+		leczenie     — (Karol 21.12, zadanie: premie ⚙ biżuterii w walce — Ankh) żywa strona odzyskuje `wartosc` życia
+		               (do maks.); raz na walkę, kto = cel, bez obrażeń
 		tury         — przy nałożeniu efektu: czas w turach nosiciela
 		stosy        — przy nałożeniu i tyknięciu efektu: liczba stosów (trucizna do limitu, inne 1), inaczej 0
 		hp_gracz, hp_wrog     — życie OBU stron po zdarzeniu
@@ -50,6 +52,7 @@ Dziennik.TYPY = {
 	"efekt_koniec",
 	"utrata_tury",
 	"wskrzeszenie",
+	"leczenie", -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce)
 }
 Dziennik.RANGI = { "gracz", "zwykly", "rzadki", "straznik" }
 Dziennik.POLA_LUPU = { "zloto", "doswiadczenie", "tokeny_krainy", "gemy", "shard_ewolucji" }
@@ -110,6 +113,7 @@ function Dziennik.sprawdz(walka: any): (boolean, string?)
 	end
 	local aktywne = { gracz = {}, wrog = {} }
 	local wskrzeszony = { gracz = false, wrog = false }
+	local uleczony = { gracz = false, wrog = false } -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce)
 	local t = setne(walka.czas_wstepu)
 	for i = 1, n do
 		local z = walka.dziennik[i]
@@ -161,14 +165,25 @@ function Dziennik.sprawdz(walka: any): (boolean, string?)
 				return false, gdzie .. "blok zatrzymuje cały cios, a są obrażenia"
 			end
 		end
-		if z.typ == "efekt_nalozony" or z.typ == "efekt_koniec" or z.typ == "utrata_tury" or z.typ == "wskrzeszenie" then
+		if
+			z.typ == "efekt_nalozony"
+			or z.typ == "efekt_koniec"
+			or z.typ == "utrata_tury"
+			or z.typ == "wskrzeszenie"
+			or z.typ == "leczenie"
+		then
 			if z.obrazenia ~= 0 or z.pochloniete ~= 0 then
 				return false, gdzie .. "zdarzenie bez obrażeń ma obrażenia"
 			end
 		end
 		if
-			(z.typ == "efekt_tick" or z.typ == "efekt_koniec" or z.typ == "utrata_tury" or z.typ == "wskrzeszenie")
-			and z.kto ~= z.cel
+			(
+				z.typ == "efekt_tick"
+				or z.typ == "efekt_koniec"
+				or z.typ == "utrata_tury"
+				or z.typ == "wskrzeszenie"
+				or z.typ == "leczenie"
+			) and z.kto ~= z.cel
 		then
 			return false, gdzie .. "tyknięcie, koniec efektu i utrata tury dotyczą nosiciela"
 		end
@@ -213,6 +228,17 @@ function Dziennik.sprawdz(walka: any): (boolean, string?)
 			end
 			hp[z.kto] = z.wartosc
 			wskrzeszony[z.kto] = true
+		elseif z.typ == "leczenie" then
+			-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): raz na walkę, tylko żywa strona; wartosc = ile życia
+			-- wróciło (co najmniej 1, najwyżej do maks. życia)
+			if hp[z.kto] <= 0 or uleczony[z.kto] then
+				return false, gdzie .. "leczenie bez życia albo drugi raz"
+			end
+			if not calkowita(z.wartosc) or z.wartosc < 1 or hp[z.kto] + z.wartosc > walka.strony[z.kto].zycie then
+				return false, gdzie .. "leczenie: zła wartość"
+			end
+			hp[z.kto] = hp[z.kto] + z.wartosc
+			uleczony[z.kto] = true
 		else
 			hp[z.cel] = math.max(0, hp[z.cel] - z.obrazenia)
 		end

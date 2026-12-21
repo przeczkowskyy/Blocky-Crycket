@@ -49,7 +49,7 @@
     "Ring": {"nazwa": "Ring", "litera": "P"},
     "Trinket": {"nazwa": "Trinket", "litera": "T"}
   },
-  "_premie_komentarz": "premia: lup = ułamki łupu z walk (Modyfikatory: lup.zloto / lup.doswiadczenie — działa od razu); silnik = wymaga zmian w silniku walki Karola (⚙), dziś nieaktywna — okno pokazuje ją jako 'soon'",
+  "_premie_komentarz": "premia: lup = ułamki łupu z walk (Modyfikatory: lup.zloto / lup.doswiadczenie — działa od razu); silnik = premia ⚙ silnika walki — od 21.12.2026 (Karol, zadanie: premie ⚙ biżuterii w walce) dane.py przemapowuje klucze (MAPA_PREMII: obrazenia → cios, kryt → krytyk, unik → unik, pelnaMana → mana_startowa = mana_maks, podpalenieKryt → podpalenie_kryt, leczeniePonizej → leczenie_prog, leczenie → leczenie) na pole premie wpisu Modyfikatory; klucz spoza mapy zostaje 'soon'",
   "_pustynia_przedmioty": "18.12.2026 (Karol, zadanie braki Pustyni; ROBOCZE do decyzji Pawła/Karola, notatka sejfu „Pustynia — sety, biżuteria i nowe Unique”, pytanie 239): 11 własnych sztuk Pustyni (pole `kraina`, BizN12–N15, BizP12–P14, BizT12–T15; rozkład 4 / 3 / 2 / 1 / 1 jak jeden typ Dżungli; statystyki liczone z krainy: baza 12, dodatkowa 8). Pole `kraina` = sztuka wypada tylko wtedy, gdy rzut wylosuje tę krainę, a kraina z własnymi sztukami nie losuje wspólnych 33 (Las, Bagno i Dżungla losują tylko wspólne 33). Premie legendy i Unique jak u pozostałych (⚙ — silnik walki: `podpalenieKryt`, `leczeniePonizej` + `leczenie`; dziś okno pokazuje je jako 'soon').",
   "przedmioty": [
     {"id": "BizN01", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Bell Collar", "pl": "Obroża z Dzwoneczkiem", "stat": ["LUCK"]},

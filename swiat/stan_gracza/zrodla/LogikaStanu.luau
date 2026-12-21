@@ -29,7 +29,8 @@
 	                                            i Sygnaly/DanePakietu)
 	zlozModyfikatory(D, mody)                 → złożenie wpisów wszystkich źródeł
 	sprzetZeSkala(D, zrodlo, mod)             → wpis sprzętu (kowal, kuźnia) × mnożnik sprzętu (D-272, 14.12.2026)
-	opisZModyfikatorami(D, opis, z)           → opis bohatera dla silnika z modyfikatorami (bez nich — ten sam)
+	opisZModyfikatorami(D, opis, z)           → opis bohatera dla silnika z modyfikatorami (bez nich — ten sam);
+	                                            pole premie wpisu (Karol 21.12, biżuteria) → pole premie opisu
 	pulaSama(D, poziom, punktyWlaczone)       → punkty rozdzielane samo rozkładem klasy (18.11.2026, D-097)
 	czyStraznik(D, gatunek)                   → strażnik biomu (Gemy za pierwsze pokonanie, D-099)
 	zapisywalne(D, v, G), migrujProfil(D, dane), czystyProfil(D, p) → kopia albo nil, powód   (zapis postępu)
@@ -549,8 +550,9 @@ function L.karaPrzegranej(D, zloto, poziomPotwora, procent): number
 end
 
 ------------------------------------------------------------------ modyfikatory bohatera (18.11.2026, pety D-101, Kowal D-102)
+-- premie: Karol 21.12 (zadanie: premie ⚙ biżuterii w walce) — surowe modyfikatory silnika walki źródła
 local POLA_MODU = { statystyki = true, procent = true, lup = true, bron = true, pancerz = true, tarcza = true, pasywki = true,
-	zaklecie = true, mnoznik_broni = true, rozrzut_broni = true }
+	zaklecie = true, mnoznik_broni = true, rozrzut_broni = true, premie = true }
 
 local function jestAtrybutem(D, a): boolean
 	for _, n in D.atrybuty_statystyk do
@@ -685,6 +687,29 @@ function L.czystyModyfikator(D, mod)
 		end
 		w.rozrzut_broni = rb
 	end
+	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika walki (biżuteria: podpalenie przy
+	-- krytyku, leczenie raz na walkę, mana na starcie, obrażenia, krytyk, unik) — klucz z D.granice_modyfikatorow,
+	-- wartość w jego granicach; zera odpadają. Silnik dostaje je w polu premie opisu postaci (opisZModyfikatorami).
+	local pr = mod.premie
+	if pr ~= nil then
+		if type(pr) ~= "table" then
+			return nil, "zle_premie"
+		end
+		local kopia = {}
+		for k, v in pr do
+			local g = if type(k) == "string" then D.granice_modyfikatorow[k] else nil
+			if g == nil then
+				return nil, "nieznana_premia"
+			end
+			if not liczba(v) or v < g[1] or v > g[2] then
+				return nil, "zle_premie"
+			end
+			if v ~= 0 then
+				kopia[k] = v
+			end
+		end
+		w.premie = kopia
+	end
 	return w, "ok"
 end
 
@@ -725,7 +750,7 @@ end
 function L.zlozModyfikatory(D, mody)
 	local G = D.modyfikatory
 	local w = { statystyki = {}, procent = {}, lup = { zloto = 0, doswiadczenie = 0 }, bron = 0, pancerz = 0, tarcza = 0,
-		pasywki = {}, mnoznik_broni = 1 }
+		pasywki = {}, mnoznik_broni = 1, premie = {} }
 	for _, m in mody do
 		for _, pole in { "statystyki", "procent" } do
 			for a, v in m[pole] or {} do
@@ -751,6 +776,10 @@ function L.zlozModyfikatory(D, mody)
 		w.mnoznik_broni *= m.mnoznik_broni or 1
 		if w.rozrzut_broni == nil and m.rozrzut_broni ~= nil then
 			w.rozrzut_broni = m.rozrzut_broni
+		end
+		-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): modyfikatory silnika się sumują (granice: opisZModyfikatorami)
+		for k, v in m.premie or {} do
+			w.premie[k] = (w.premie[k] or 0) + v
 		end
 	end
 	w.mnoznik_broni = math.min(w.mnoznik_broni, G.mnoznik_broni_maks)
@@ -826,6 +855,12 @@ function L.opisZModyfikatorami(D, opis, z)
 				sa = true
 			end
 		end
+	end
+	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika ze źródeł (biżuteria) — ta sama
+	-- suma co pasywki, przycięta do granic silnika
+	for k, v in z.premie or {} do
+		premie[k] = (premie[k] or 0) + v
+		sa = true
 	end
 	if sa then
 		local przyciete = {}

@@ -110,7 +110,7 @@ end
 --[[ Zestawy postaci na tablicy prototypu (v3) — dokładny port swiat/test_walki2/zestawy.py (opis zestawów tam;
 	test bez Studio porównuje W.zestaw z Pythonem dla każdej klasy, poziomu i zestawu). Liczby buildu „pod manę”
 	są z tools/walka/wzorcowe.py (KOSZT_MANY, BRON_MANY, PASYWKA_MANY, PREMIE_MANY). ]]
-W.ZESTAWY = { "wzorcowa", "mana", "pasywki", "wskrzeszenie" }
+W.ZESTAWY = { "wzorcowa", "mana", "pasywki", "wskrzeszenie", "bizuteria" }
 W.KOSZT_MANY = { wojownik = 0.225, zwiadowca = 0.20, mag = 0.26 }
 W.BRON_MANY = { wojownik = "miecz_runiczny", zwiadowca = "luk_runiczny", mag = "kostur_many" }
 W.PASYWKA_MANY = { wojownik = "bitewny_rytm", zwiadowca = "przyplyw_adrenaliny", mag = "przeplyw_many" }
@@ -119,6 +119,8 @@ W.PASYWKI_ZESTAWU = { wojownik = { "kolos", "rozdzieracz" }, zwiadowca = { "oko_
 W.BRON_ZESTAWU = { wojownik = "topor_rzeznika", zwiadowca = "luk_wiatru", mag = "ognista_rozdzka" }
 W.LUSTRO = "lustro"
 W.NAZWY_LUSTRA = { wojownik = "Lustrzany Wojownik", zwiadowca = "Lustrzany Zwiadowca", mag = "Lustrzany Mag" }
+-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): pokaz premii ⚙ biżuterii (krytyk podpala, leczenie raz na walkę)
+W.PREMIE_BIZUTERII = { podpalenie_kryt = 1, leczenie_prog = 0.2, leczenie = 0.25, krytyk = 0.08, unik = 0.08 }
 
 -- round() Pythona (przy równym .5 do parzystej) — build „pod manę” w wzorcowe.py liczy pulę tak
 local function zaokraglijJakPython(x: number): number
@@ -162,6 +164,10 @@ function W.zestaw(nazwa: string, klasa: string, poziom: number)
 		local um = pierwsze(akt, n - 1)
 		table.insert(um, "wskrzeszenie")
 		p.umiejetnosci = um
+		return p
+	elseif nazwa == "bizuteria" then
+		local p = W.postac(klasa, poziom)
+		p.premie = table.clone(W.PREMIE_BIZUTERII)
 		return p
 	end
 	return nil

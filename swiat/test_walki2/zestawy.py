@@ -14,6 +14,9 @@ poziom i ZESTAW postaci. Zestawy biorą się z tools/walka/wzorcowe.py i z dokum
                 (1 / 2 / 3 na poziomach 1 / 5 / 10), więc na 1. poziomie zostaje sama aktywna i pasywka broni
   wskrzeszenie  postać wzorcowa ze wskrzeszeniem (legendarna pasywka, propozycja D-094) w ostatnim slocie — tak
                 jak tabela (k) w tools/walka/balans.py (na 1.–4. poziomie to jedyny slot)
+  bizuteria     Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): postać wzorcowa z premiami ⚙ biżuterii z silnika —
+                POKAZ obu nowości naraz: krytyk podpala (Oko Sfinksa) i leczenie raz na walkę (Ankh Dziewięciu Żyć),
+                + krytyk i unik Pierścienia Kociej Fortuny (w grze Oko i Ankh to dwa naszyjniki — jeden slot)
 
 Przeciwnik „lustro” = postać tej samej klasy i z tym samym zestawem (pojedynek; jedyny sposób, żeby na tablicy
 zobaczyć wskrzeszenie PRZECIWNIKA — potwory lasu nie mają wskrzeszenia w danych). Nazwa: NAZWY_LUSTRA.
@@ -28,8 +31,11 @@ if _W not in sys.path:
     sys.path.insert(0, _W)
 import wzorcowe as WZ  # noqa: E402
 
-ZESTAWY = ["wzorcowa", "mana", "pasywki", "wskrzeszenie"]
-NAZWY = {"wzorcowa": "WZORCOWA", "mana": "POD MANĘ", "pasywki": "PASYWKI", "wskrzeszenie": "WSKRZESZENIE"}
+ZESTAWY = ["wzorcowa", "mana", "pasywki", "wskrzeszenie", "bizuteria"]
+NAZWY = {"wzorcowa": "WZORCOWA", "mana": "POD MANĘ", "pasywki": "PASYWKI", "wskrzeszenie": "WSKRZESZENIE",
+         "bizuteria": "BIŻUTERIA"}
+# Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): modyfikatory silnika z swiat/bizuteria (dane.py, MAPA_PREMII)
+PREMIE_BIZUTERII = {"podpalenie_kryt": 1, "leczenie_prog": 0.2, "leczenie": 0.25, "krytyk": 0.08, "unik": 0.08}
 PASYWKI_ZESTAWU = {"wojownik": ["kolos", "rozdzieracz"], "zwiadowca": ["oko_lowcy", "zwinnosc"],
                    "mag": ["skupiona_magia", "magiczny_pocisk"]}
 BRON_ZESTAWU = {"wojownik": "topor_rzeznika", "zwiadowca": "luk_wiatru", "mag": "ognista_rozdzka"}
@@ -49,6 +55,8 @@ def postac(zestaw, klasa, poziom):
     if zestaw == "wskrzeszenie":
         n = WZ.sloty(poziom)
         return WZ.postac(klasa, poziom, umiejetnosci=WZ.UMIEJETNOSCI[klasa][:n - 1] + ["wskrzeszenie"])
+    if zestaw == "bizuteria":
+        return WZ.postac(klasa, poziom, premie=dict(PREMIE_BIZUTERII))
     return None
 
 

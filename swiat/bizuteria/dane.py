@@ -33,7 +33,38 @@ class BladDanych(Exception):
 # stale.skala_statystyk) — ustawienia.json zostają w DAWNYCH punktach, dane gry mają baza i dodatkowa krain × SKALA,
 # a „co najmniej +1” plusa z łączenia to dawny punkt = +SKALA (D["skalaStatystyk"], logika_bizuterii.wartosci)
 with open(os.path.join(REPO, "tools", "walka", "dane_walki.json"), encoding="utf-8") as _f:
-    SKALA = json.load(_f)["stale"]["skala_statystyk"]
+    _SILNIK = json.load(_f)
+SKALA = _SILNIK["stale"]["skala_statystyk"]
+
+# Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): klucze premii ⚙ z ustawienia.json (premia.silnik) → modyfikatory
+# silnika walki (tools/walka/dane_walki.json, lista modyfikatory) i mnożnik wartości. Pełna mana = mana_maks silnika.
+# Premia z kluczem spoza tej mapy zostaje „soon” (bez pola premie — okno dopisuje „(soon)”, walka jej nie widzi).
+MAPA_PREMII = {
+    "obrazenia": ("cios", 1),                                     # +8% damage → +8% całego ciosu
+    "kryt": ("krytyk", 1),                                        # punkty procentowe szansy na krytyk
+    "unik": ("unik", 1),                                          # punkty procentowe uniku
+    "pelnaMana": ("mana_startowa", _SILNIK["stale"]["mana_maks"]),  # 1 = pełny pasek many na starcie
+    "podpalenieKryt": ("podpalenie_kryt", 1),                     # krytyk podpala (1 = każdy)
+    "leczeniePonizej": ("leczenie_prog", 1),                      # raz na walkę: próg życia
+    "leczenie": ("leczenie", 1),                                  # raz na walkę: ile życia wraca
+}
+GRANICE_SILNIKA = {m["id"]: (m["min"], m["max"]) for m in _SILNIK["modyfikatory"]}
+
+
+def premie_silnika(pid, silnik):
+    """premia.silnik z ustawienia.json → {modyfikator silnika: wartość} albo None (klucz bez obsługi = „soon”)."""
+    w = {}
+    for k, v in silnik.items():
+        if k not in MAPA_PREMII:
+            print("UWAGA: %s — premia ⚙ %s bez obsługi w silniku walki (zostaje „soon”)" % (pid, k))
+            return None
+        mid, mnoznik = MAPA_PREMII[k]
+        x = v * mnoznik
+        lo, hi = GRANICE_SILNIKA[mid]
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= x <= hi:
+            raise BladDanych("%s: premia ⚙ %s = %r poza granicami modyfikatora silnika %s [%s, %s]" % (pid, k, v, mid, lo, hi))
+        w[mid] = w.get(mid, 0) + x
+    return w
 
 
 def _json(p):
@@ -69,6 +100,10 @@ def podstawa():
                 w["premia"]["lup"] = dict(p["premia"]["lup"])
             if "silnik" in p["premia"]:
                 w["premia"]["silnik"] = dict(p["premia"]["silnik"])
+                # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): te same premie jako modyfikatory silnika walki
+                pr = premie_silnika(p["id"], p["premia"]["silnik"])
+                if pr is not None:
+                    w["premia"]["premie"] = pr
         przedmioty[p["id"]] = w
         kolejnosc.append(p["id"])
         (wlasne[p["kraina"]] if "kraina" in p else wspolne).append(p["id"])
@@ -187,6 +222,17 @@ def przypadki(D):
     for e in dane["egzemplarze"]:
         z = L.zaloz(D, z, e["uid"])[1]
     dodaj("mod", z)
+    # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): założone sztuki z premiami ⚙ (Oko Sfinksa + Pierścień Kociej
+    # Fortuny + Królewska Grzechotka; Ankh + Pazur Lwiego Serca) → pole premie wpisu Modyfikatory
+    for ids in (("BizN14", "BizP11", "BizT11"), ("BizN15", "BizP10", "BizT10"), ("BizN11", "BizP05")):
+        db = L.nowe(D)
+        for i, pid in enumerate(ids):
+            P = D["przedmioty"][pid]
+            uid = "pm%d" % i
+            db["egzemplarze"].append({"uid": uid, "id": pid, "kraina": P.get("kraina", "las"), "plus": i,
+                                      "oceny": {s: D["oceny"]["kolejnosc"][i] for s in P["stat"]}, "kiedy": 0})
+            db["zalozone"][P["typ"]] = uid
+        dodaj("mod", db)
     dodaj("zdejmij", z, "Ring")
     dodaj("czyste", {"egzemplarze": [{"uid": "x", "id": "BizN01", "kraina": "las", "oceny": {"LUCK": "Z"}, "plus": 9},
                                      {"uid": "y", "id": "BizN01", "kraina": "las"}, {"uid": "z", "id": "Nope"}],

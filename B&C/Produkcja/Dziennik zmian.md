@@ -6,7 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-21 07:50 · Claude Code u Karola (sprostowanie: siatki z gry w pliku zapowiedzi)
+## 2026-12-21 08:40 · Claude Code u Karola (premie ⚙ biżuterii w walce; kaptury Pustyni — runda 3)
+- **Polecenie Karola (czat):** „kontynuuj to, czego nie skończyłeś”; potem „zapytaj sąsiednią sesję i zaczynaj” (sesja marketingowa zamknęła swoje Studio, wdrożenie ruszyło od razu).
+- **Premie ⚙ biżuterii działają w walce** — wszystkie sześć z `swiat/bizuteria/ustawienia.json` (dotąd w oknie z dopiskiem „(soon)”): Serce Wielkiego Tuńczyka +8% obrażeń, Tęczowa Obroża pełna mana na start, Pazur Lwiego Serca +6% krytyka, Pierścień Kociej Fortuny +8% krytyka i uniku, **Oko Sfinksa** — krytyk podpala, **Ankh Dziewięciu Żyć** — raz na walkę poniżej 20% życia leczy 25%.
+  - Silnik walki (`src/server/Walka/{Dane,Silnik,Umiejetnosci}.luau`, `src/shared/Walka/Dziennik.luau`, lustro `tools/walka/{silnik,dziennik}.py`, `dane_walki.json`): modyfikatory `podpalenie_kryt`, `leczenie_prog`, `leczenie`, zdarzenie `leczenie`; **bez nowych rzutów** — 660 starych przypadków wzorcowych bajt w bajt takich samych, wzorców jest 768.
+  - Kanał: pole `premie` w modyfikatorze StanuGracza (`LogikaStanu.luau` + `logika_stanu.py`, walidacja według granic silnika); biżuteria tłumaczy klucze w `dane.py` (`MAPA_PREMII`) i sumuje premie założonych sztuk (`L.mod`).
+  - Odtwarzacz walki (`swiat/test_walki2`): zielone „+N” i rosnący pasek przy leczeniu; zestaw próbny „bizuteria” (przycisk JEWELRY w próbie walki).
+  - Kopie silnika w kontenerach krain: dane walki Bagna, Dżungli i Pustyni (pliki `DaneWalki*.luau`).
+  - Testy: walka 89 OK, stan gracza 95 OK, biżuteria 35 OK, Luau = Python 768/768, złe wejścia 72/72. Studio (moduły wdrożone): Oko podpaliło po każdym krytyku (170/170), Ankh leczył raz na walkę (119 ze 150 walk), nieznana premia odrzucona. Próba Play TestWalki2 z zestawem „bizuteria” (3 walki, w tym jedna z leczeniem): wszystkie zdarzenia obsłużone, 0 błędów, paski i mana zgodne.
+  - Wdrożone do Studio: StanGracza, silnik w `ServerScriptService`/`ReplicatedStorage` (Studio było równe HEAD), kontenery TestWalki2, LasPasGra, Bagno, Dżungla, Pustynia, Bizuteria (`--skrypty`).
+  - Symulacja agenta (sama premia, bohater na poziomie potwora): wygrane ze Strażnikiem Lasu 16% → Oko 25%, Ankh 28%; z Leśnym Trollem 50% → 59% / 65%; pełna mana przy Strażniku bez zmian. Ankh to Unique, liczby zostawione.
+  - Przy okazji: `tools/walka/test_progresja.py` pada od 30.11 (narzędzie czyta stary układ drzewka) — zadanie w [[Zadania]].
+- **Kaptury Pustyni, runda 3 (próbka, nic w grze):** Kaptur Cierniogona i turban Straży Karawany — tył łukiem do karku, bez dzwonu, okrągły wierzch, fałdy wachlarzem; kontrola 7 ras +0,052 / +0,054 studa; trójkąty 6062 / 5530. Z tyłu nadal lekko „skrzynka” (szeroki klocek głowy nie pozwala zwęzić dołu). Plansza `swiat/postacie/wynik/_pilot_kaptury_pustyni/_przed_po_v3.jpg` (lokalnie) wysłana Karolowi; propozycja rundy 4: szal na karku.
+- Notatki: [[Zadania]], [[Pustynia — sety, biżuteria i nowe Unique (propozycja)]]; `swiat/bizuteria/README.md`.
+
+## 2026-12-21 07:38 · Claude Code u Karola (sprostowanie: siatki z gry w pliku zapowiedzi)
 - W opisie `tools/marketing/modele_z_gry.py` stało, że siatki gry (MeshPart, tekstury) zostaną puste w lokalnym pliku. To było błędne: w zapowiedzi „In this town” bronie, zbroje kota i jajko leśne wyświetliły się z siatkami (zrzut z raportu filmu). Odmawia tylko wstawianie całych modeli-zasobów przez `GetObjects`; na innym koncie siatki mogą zostać puste. Opis poprawiony, kod bez zmian.
 
 ## 2026-12-21 06:15 · Claude Code u Pawła (Góry: filmy efektów umiejętności)

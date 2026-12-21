@@ -296,8 +296,9 @@ def zdejmij(D, dane, cel):
 
 
 def mod(D, dane):
-    """Wpis Modyfikatory źródła bizuteria: statystyki założonych sztuk (z plusem) + premie do łupu."""
-    st, lup = {}, {}
+    """Wpis Modyfikatory źródła bizuteria: statystyki założonych sztuk (z plusem) + premie do łupu + premie ⚙ silnika
+    walki (Karol 21.12: pole premie — modyfikatory silnika z dane.py, sumowane po slotach)."""
+    st, lup, premie = {}, {}, {}
     for slot in D["sloty"]:
         uid = dane["zalozone"].get(slot)
         e = egzemplarz(dane, uid) if uid is not None else None
@@ -310,11 +311,16 @@ def mod(D, dane):
                 for k in ("zloto", "doswiadczenie"):
                     if k in pr["lup"]:
                         lup[k] = lup.get(k, 0) + pr["lup"][k]
+            if pr and pr.get("premie"):
+                for k, v in pr["premie"].items():
+                    premie[k] = premie.get(k, 0) + v
     w = {}
     if st:
         w["statystyki"] = st
     if lup:
         w["lup"] = lup
+    if premie:
+        w["premie"] = premie
     return w
 
 

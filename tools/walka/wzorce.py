@@ -83,6 +83,10 @@ def postacie_i_przeciwnicy():
     p = wzorcowe.postac("mag", 5, umiejetnosci=["kula_ognia", "bariera"], zaklecie="podpalenie")
     p["poziomy_umiejetnosci"] = {"kula_ognia": 2, "bariera": 5}
     postacie.append(p)
+    n_dawnych = len(postacie)
+    # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): premie biżuterii z silnika — podpalenie przy krytyku (Oko
+    # Sfinksa), leczenie raz na walke (Ankh), pelna mana (Teczowa Obroza); na KONCU list (dawne numery bez zmian)
+    postacie += bizuteria_postacie()
     for L in POZIOMY:
         for p in silnik.PRZECIWNICY_LISTA:
             przeciwnicy.append({"potwor": p["id"], "poziom": L})
@@ -97,7 +101,7 @@ def postacie_i_przeciwnicy():
                 przypadki.append([ip, jp, z])
     # postacie specjalne: z kazdym przeciwnikiem 5. poziomu, dwa ziarna
     baza5 = POZIOMY.index(5) * na_poziom
-    for ip in range(9, len(postacie)):
+    for ip in range(9, n_dawnych):
         for jp in range(baza5, baza5 + na_poziom):
             for z in ZIARNA[:2]:
                 przypadki.append([ip, jp, z])
@@ -112,7 +116,33 @@ def postacie_i_przeciwnicy():
             for jp in range(od, len(przeciwnicy)):
                 for z in ZIARNA[:2]:
                     przypadki.append([ip, jp, z])
+    # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): postacie z premiami biżuterii z kazdym przeciwnikiem 5. poziomu
+    # (trzy ziarna) i z postacia-przeciwnikiem z Ankhiem (obie strony moga sie leczyc)
+    od = len(przeciwnicy)
+    przeciwnicy.append({"postac": dict(wzorcowe.postac("wojownik", 5,
+                                                       premie={"leczenie_prog": 0.2, "leczenie": 0.25}),
+                                       nazwa="Kot z Ankhiem")})
+    for ip in range(n_dawnych, len(postacie)):
+        for jp in list(range(baza5, baza5 + na_poziom)) + [od]:
+            for z in ZIARNA[:3]:
+                przypadki.append([ip, jp, z])
     return postacie, przeciwnicy, przypadki
+
+
+def bizuteria_postacie():
+    """Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): postacie wzorce z premiami biżuterii (modyfikatory silnika
+    z swiat/bizuteria/ustawienia.json po przemapowaniu: podpalenie_kryt, leczenie_prog + leczenie, mana_startowa)."""
+    lista = []
+    # Oko Sfinksa + Pierscien Kociej Fortuny: kazdy krytyk podpala, wiecej krytykow
+    lista.append(wzorcowe.postac("zwiadowca", 5, premie={"podpalenie_kryt": 1, "krytyk": 0.08, "unik": 0.08}))
+    # pol szansy na podpalenie przy krytyku + bron z podpaleniem (bez podwojnego nalozenia) i Kula ognia (podpala sama)
+    lista.append(wzorcowe.postac("mag", 5, zaklecie="podpalenie", premie={"podpalenie_kryt": 0.5, "krytyk": 0.06}))
+    # Ankh Dziewieciu Zyc + Teczowa Obroza: leczenie raz na walke, pelna mana na starcie
+    lista.append(wzorcowe.postac("wojownik", 5, premie={"leczenie_prog": 0.2, "leczenie": 0.25, "mana_startowa": 100}))
+    # Ankh i Wskrzeszenie w slocie razem (oba dzialaja raz, niezaleznie) + trucizna (leczenie po tyknieciu)
+    lista.append(wzorcowe.postac("zwiadowca", 5, umiejetnosci=["uderzenie_z_gory", "wskrzeszenie"], zaklecie="trucizna",
+                                 premie={"leczenie_prog": 0.5, "leczenie": 0.1, "podpalenie_kryt": 1}))
+    return lista
 
 
 # Zle wejscia: baza (klasa wzorcowa na 5. poziomie przeciw Lesnemu Slime'owi 5. poziomu) + jedna zmiana.
@@ -221,6 +251,13 @@ ZLE_WEJSCIA = [
     {"opis": "rozrzut NaN", "baza": "wojownik", "strona": "przeciwnik", "sciezka": ["rozrzut"], "wartosc": {"specjalna": "nan"}},
     {"opis": "rozrzut u postaci-przeciwnika", "baza": "wojownik", "strona": "przeciwnik", "sciezka": [],
      "wartosc": "POSTAC_Z_ROZRZUTEM"},
+    # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): granice nowych modyfikatorow
+    {"opis": "premie: podpalenie przy krytyku ponad 1", "baza": "zwiadowca", "strona": "gracz", "sciezka": ["premie"],
+     "wartosc": {"podpalenie_kryt": 1.5}},
+    {"opis": "premie: prog leczenia ponad 0,5", "baza": "wojownik", "strona": "gracz", "sciezka": ["premie"],
+     "wartosc": {"leczenie_prog": 0.9, "leczenie": 0.25}},
+    {"opis": "premie: ujemne leczenie", "baza": "mag", "strona": "gracz", "sciezka": ["premie"],
+     "wartosc": {"leczenie_prog": 0.2, "leczenie": -0.1}},
 ]
 
 

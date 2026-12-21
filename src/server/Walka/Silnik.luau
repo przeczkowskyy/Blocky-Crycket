@@ -45,7 +45,18 @@ Silnik.WERSJA = 3
 local STALE = Dane.stale
 
 local function nowyStan(walczacy)
-	return { hp = walczacy.zycie, efekty = {}, mana = walczacy.mana_start, nastepna = 1, wskrzeszenie = walczacy.wskrzeszenie }
+	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): leczenie raz na walkę gotowe (= próg życia), gdy strona ma oba
+	-- modyfikatory leczenie_prog i leczenie; `or 0` — stare Dane bez nich (kopia w kontenerze krainy) jak dotąd
+	local prog = walczacy.mod.leczenie_prog or 0
+	local ile = walczacy.mod.leczenie or 0
+	return {
+		hp = walczacy.zycie,
+		efekty = {},
+		mana = walczacy.mana_start,
+		nastepna = 1,
+		wskrzeszenie = walczacy.wskrzeszenie,
+		leczenie = if prog > 0 and ile > 0 then prog else 0,
+	}
 end
 
 local function opisStrony(walczacy)

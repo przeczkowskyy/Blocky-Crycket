@@ -333,6 +333,24 @@ return {
 			min = 0,
 			opis = "+ tury podpalenia",
 		},
+		{
+			id = "podpalenie_kryt",
+			max = 1,
+			min = 0,
+			opis = "Karol 21.12 (premie ⚙ biżuterii, Oko Sfinksa): szansa, że krytyk (zwykły cios i umiejętność) podpali żywy cel (1 = każdy krytyk); bez nowego rzutu — to ten sam rzut co krytyk",
+		},
+		{
+			id = "leczenie_prog",
+			max = 0.5,
+			min = 0,
+			opis = "Karol 21.12 (premie ⚙ biżuterii, Ankh): raz na walkę — próg życia (ułamek maks.), poniżej którego żywa strona po obrażeniach się leczy (razem z modyfikatorem leczenie)",
+		},
+		{
+			id = "leczenie",
+			max = 1,
+			min = 0,
+			opis = "Karol 21.12 (premie ⚙ biżuterii, Ankh): raz na walkę — ile życia (ułamek maks.) wraca po spadku poniżej leczenie_prog; zdarzenie dziennika „leczenie”",
+		},
 	},
 	pasywki_broni = {
 		ciezka_rozdzka = {
@@ -943,6 +961,7 @@ return {
 			efekt_nalozony = 40,
 			efekt_tick = 60,
 			krytyk = 160,
+			leczenie = 120,
 			umiejetnosc = 170,
 			unik = 100,
 			utrata_tury = 80,

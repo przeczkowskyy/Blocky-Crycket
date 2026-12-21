@@ -255,6 +255,8 @@ def sprawdz_mane(w, V):
             obrazenia(kto, z["obrazenia"])
         elif typ == "wskrzeszenie":
             hp[kto] = z["wartosc"]
+        elif typ == "leczenie":  # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): zycie wraca, mana bez zmian
+            hp[kto] += z["wartosc"]
         elif typ == "efekt_nalozony" and silnik.EFEKTY[z["efekt"]]["typ"] == "spowolnienie":
             spow[cel][z["efekt"]] = silnik.EFEKTY[z["efekt"]]["mana_kara"]
         elif typ == "efekt_koniec":
@@ -1114,6 +1116,191 @@ class TestWskrzeszenie(unittest.TestCase):
                 z["dziennik"][i]["wartosc"] += 1
             else:
                 del z["dziennik"][i]
+            self.assertFalse(dziennik.sprawdz(z)[0], psuj)
+
+
+class TestPremieBizuterii(unittest.TestCase):
+    """Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): modyfikatory podpalenie_kryt (Oko Sfinksa: krytyk podpala
+    zywy cel), leczenie_prog + leczenie (Ankh Dziewieciu Zyc: raz na walke ponizej progu wraca czesc zycia) i
+    mana_startowa = mana_maks (Teczowa Obroza). Bez nowych rzutow: do pierwszego skutku premii dziennik jest taki sam
+    jak bez premii."""
+
+    WROGOWIE = ("lesny_troll", "straznik_lasu", "muchomornik", "lesny_slime")
+
+    def _sprawdz_wyrocznie(self, g, prz, w):
+        ok, opis = dziennik.sprawdz(w)
+        self.assertTrue(ok, opis)
+        self.assertIsNone(sprawdz_przebieg_efektow(w))
+        self.assertIsNone(sprawdz_naturalne_czasy(w))
+        self.assertIsNone(sprawdz_mane(w, wartosci_stron(g, prz)))
+
+    def test_krytyk_podpala_zywy_cel(self):
+        g = wzorcowe.postac("zwiadowca", 5, premie={"podpalenie_kryt": 1, "krytyk": 0.1})
+        kryt_ciosy = kryt_um = 0
+        for wrog in self.WROGOWIE:
+            prz = {"potwor": wrog, "poziom": 5}
+            for w in _walki(g, prz, range(1, 80)):
+                self._sprawdz_wyrocznie(g, prz, w)
+                d = w["dziennik"]
+                for i, e in enumerate(d):
+                    if e["kto"] != "gracz":
+                        continue
+                    krytyczny = e["typ"] == "krytyk" or (e["typ"] == "umiejetnosc" and e["krytyk"] and e["cel"] != "gracz")
+                    if krytyczny and e["hp_wrog"] > 0:
+                        # po krytyku: (wskrzeszenie / leczenie celu), potem nalozenia — wsrod nich podpalenie od gracza
+                        j = i + 1
+                        while j < len(d) and d[j]["typ"] in ("wskrzeszenie", "leczenie"):
+                            j += 1
+                        nal = []
+                        while j < len(d) and d[j]["typ"] == "efekt_nalozony":
+                            nal.append((d[j]["kto"], d[j]["cel"], d[j]["efekt"]))
+                            j += 1
+                        self.assertEqual(nal.count(("gracz", "wrog", "podpalenie")), 1, (wrog, i, nal))
+                        if e["typ"] == "krytyk":
+                            kryt_ciosy += 1
+                        else:
+                            kryt_um += 1
+                    if e["typ"] == "efekt_nalozony" and e["efekt"] == "podpalenie":
+                        # bez zaklecia broni i bez umiejetnosci z podpaleniem gracz podpala TYLKO krytykiem
+                        poprz = [x for x in d[:i] if x["kto"] == "gracz" and x["typ"] in ("cios", "krytyk", "blok", "unik", "umiejetnosc")]
+                        self.assertTrue(poprz and poprz[-1]["krytyk"], (wrog, i))
+        self.assertGreater(kryt_ciosy, 100)
+        self.assertGreater(kryt_um, 5)
+
+    def test_bez_nowych_rzutow_dziennik_ten_sam_do_pierwszego_skutku(self):
+        for k, premie, skutek in (("zwiadowca", {"podpalenie_kryt": 1}, "efekt_nalozony"),
+                                  ("mag", {"podpalenie_kryt": 1}, "efekt_nalozony"),
+                                  ("wojownik", {"leczenie_prog": 0.3, "leczenie": 0.25}, "leczenie")):
+            bez, z = wzorcowe.postac(k, 5), wzorcowe.postac(k, 5, premie=premie)
+            rozne = 0
+            for wrog in self.WROGOWIE:
+                for ziarno in range(1, 60):
+                    a = silnik.symuluj(bez, {"potwor": wrog, "poziom": 6}, ziarno)["dziennik"]
+                    b = silnik.symuluj(z, {"potwor": wrog, "poziom": 6}, ziarno)["dziennik"]
+                    n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), None)
+                    if n is None:
+                        self.assertEqual(len(a), len(b), (k, wrog, ziarno))
+                        continue
+                    rozne += 1
+                    # pierwsza roznica to sam skutek premii (podpalenie gracza po krytyku albo leczenie gracza)
+                    self.assertEqual(b[n]["typ"], skutek, (k, wrog, ziarno, b[n]))
+                    self.assertEqual(b[n]["kto"], "gracz")
+            self.assertGreater(rozne, 20, k)
+
+    def test_szansa_podpalenia_ulamkowa_bez_nowego_rzutu(self):
+        # podpalenie_kryt = 0,5: ok. polowa krytykow zwyklego ciosu podpala (warunek na tym samym rzucie co krytyk)
+        g = wzorcowe.postac("zwiadowca", 5, ile_slotow=0, premie={"podpalenie_kryt": 0.5, "krytyk": 0.2})
+        kryt = pod = 0
+        for w in _walki(g, {"potwor": "straznik_lasu", "poziom": 5}, range(1, 400)):
+            d = w["dziennik"]
+            for i, e in enumerate(d):
+                if e["kto"] == "gracz" and e["typ"] == "krytyk" and e["hp_wrog"] > 0:
+                    kryt += 1
+                    pod += any(x["typ"] == "efekt_nalozony" and x["kto"] == "gracz" for x in d[i + 1:i + 3])
+        self.assertGreater(kryt, 300)
+        self.assertAlmostEqual(pod / kryt, 0.5, delta=0.08)
+
+    def test_zaklecie_broni_i_krytyk_nie_podpalaja_dwa_razy(self):
+        g = wzorcowe.postac("mag", 5, zaklecie="podpalenie", premie={"podpalenie_kryt": 1, "krytyk": 0.2})
+        prz = {"potwor": "lesny_troll", "poziom": 5}
+        for w in _walki(g, prz, range(1, 120)):
+            self._sprawdz_wyrocznie(g, prz, w)
+            d = w["dziennik"]
+            for i, e in enumerate(d):
+                if e["kto"] == "gracz" and e["typ"] in ("cios", "krytyk", "blok", "unik", "umiejetnosc"):
+                    j, ile = i + 1, 0
+                    while j < len(d) and d[j]["typ"] in ("wskrzeszenie", "leczenie", "efekt_nalozony"):
+                        ile += d[j]["typ"] == "efekt_nalozony" and d[j]["efekt"] == "podpalenie" and d[j]["kto"] == "gracz"
+                        j += 1
+                    self.assertLessEqual(ile, 1, (i, e))
+
+    def test_leczenie_raz_na_walke_ponizej_progu(self):
+        prog, ile = 0.2, 0.25
+        g = wzorcowe.postac("wojownik", 5, premie={"leczenie_prog": prog, "leczenie": ile})
+        zycie = silnik.wartosci_postaci(g)["zycie"]
+        razem = po_ticku = 0
+        for prz in [{"potwor": w, "poziom": 6} for w in self.WROGOWIE] + [
+                {"postac": wzorcowe.postac("zwiadowca", 6, zaklecie="trucizna")},
+                {"postac": wzorcowe.postac("mag", 6, zaklecie="podpalenie")}]:
+            for w in _walki(g, prz, range(1, 80)):
+                self._sprawdz_wyrocznie(g, prz, w)
+                d = w["dziennik"]
+                idx = [i for i, e in enumerate(d) if e["typ"] == "leczenie"]
+                self.assertLessEqual(len(idx), 1, "najwyzej raz na walke")
+                self.assertFalse(any(e["kto"] == "wrog" for e in (d[i] for i in idx)), "przeciwnik bez Ankhu")
+                for i in idx:
+                    e, przed = d[i], d[i - 1]
+                    hp = przed["hp_gracz"]
+                    self.assertEqual((e["kto"], e["cel"]), ("gracz", "gracz"))
+                    self.assertGreater(hp, 0)
+                    self.assertLess(hp, zycie * prog)
+                    self.assertEqual(e["wartosc"], min(zycie - hp, max(1, silnik.zaokraglij(zycie * ile))))
+                    self.assertEqual(e["hp_gracz"], hp + e["wartosc"])
+                    self.assertEqual((e["mana_gracz"], e["mana_wrog"]), (przed["mana_gracz"], przed["mana_wrog"]))
+                    self.assertGreater(przed["obrazenia"], 0, "leczenie tylko zaraz po stracie zycia")
+                    # przed leczeniem zycie gracza ani razu nie spadlo ponizej progu (leczenie przy pierwszym spadku)
+                    self.assertTrue(all(x["hp_gracz"] >= zycie * prog for x in d[:i - 1]))
+                    razem += 1
+                    po_ticku += przed["typ"] == "efekt_tick"
+                if not idx:
+                    self.assertTrue(all(x["hp_gracz"] == 0 or x["hp_gracz"] >= zycie * prog for x in d))
+        self.assertGreater(razem, 100)
+        self.assertGreater(po_ticku, 0, "tykniecie tez wyzwala leczenie")
+
+    def test_leczenie_i_wskrzeszenie_dzialaja_niezaleznie(self):
+        g = wzorcowe.postac("zwiadowca", 5, umiejetnosci=["uderzenie_z_gory", "wskrzeszenie"],
+                            premie={"leczenie_prog": 0.5, "leczenie": 0.1})
+        prz = {"potwor": "straznik_lasu", "poziom": 7}
+        oba = po_wskrzeszeniu = 0
+        for w in _walki(g, prz, range(1, 200)):
+            self._sprawdz_wyrocznie(g, prz, w)
+            d = w["dziennik"]
+            typy = [e["typ"] for e in d]
+            self.assertLessEqual(typy.count("leczenie"), 1)
+            self.assertLessEqual(typy.count("wskrzeszenie"), 1)
+            if "leczenie" in typy and "wskrzeszenie" in typy:
+                oba += 1
+            for i, t in enumerate(typy):
+                if t == "leczenie" and typy[i - 1] == "wskrzeszenie":
+                    po_wskrzeszeniu += 1
+        self.assertGreater(oba, 10)
+
+    def test_pelna_mana_na_starcie(self):
+        g = wzorcowe.postac("mag", 5, premie={"mana_startowa": silnik.STALE["mana_maks"]})
+        for z in range(1, 20):
+            w = silnik.symuluj(g, {"potwor": "lesny_troll", "poziom": 5}, z)
+            self.assertEqual(w["strony"]["gracz"]["mana"], silnik.STALE["mana_maks"])
+            pierwsza = next(e for e in w["dziennik"] if e["kto"] == "gracz" and e["typ"] in ("cios", "krytyk", "blok", "unik", "umiejetnosc"))
+            self.assertNotEqual(pierwsza["umiejetnosc"], "", "pierwsza akcja z pelna mana to umiejetnosc")
+
+    def test_granice_i_stare_dane(self):
+        for zle in ({"podpalenie_kryt": 1.01}, {"leczenie_prog": 0.51}, {"leczenie": -0.1}, {"leczenie": 1.2}):
+            with self.assertRaises(ValueError):
+                silnik.symuluj(wzorcowe.postac("zwiadowca", 5, premie=zle), {"potwor": "lesny_slime", "poziom": 5}, 1)
+        # sam prog albo samo leczenie nie wlacza leczenia
+        for premie in ({"leczenie_prog": 0.5}, {"leczenie": 0.5}):
+            for w in _walki(wzorcowe.postac("mag", 5, premie=premie), {"potwor": "straznik_lasu", "poziom": 7}, range(1, 40)):
+                self.assertFalse(any(e["typ"] == "leczenie" for e in w["dziennik"]))
+
+    def test_dziennik_odrzuca_zle_leczenie(self):
+        g = wzorcowe.postac("wojownik", 5, premie={"leczenie_prog": 0.3, "leczenie": 0.25})
+        w = next(w for w in _walki(g, {"potwor": "straznik_lasu", "poziom": 6}, range(1, 100))
+                 if any(e["typ"] == "leczenie" for e in w["dziennik"]))
+        i = next(i for i, e in enumerate(w["dziennik"]) if e["typ"] == "leczenie")
+        self.assertTrue(dziennik.sprawdz(w)[0])
+        for psuj in ("drugi_raz", "za_duzo", "zero", "cudze", "usuniete"):
+            z = copy.deepcopy(w)
+            d = z["dziennik"]
+            if psuj == "drugi_raz":
+                d.insert(i + 1, copy.deepcopy(d[i]))
+            elif psuj == "za_duzo":
+                d[i]["wartosc"] += z["strony"]["gracz"]["zycie"]
+            elif psuj == "zero":
+                d[i]["wartosc"] = 0
+            elif psuj == "cudze":
+                d[i]["cel"] = "wrog"
+            else:
+                del d[i]
             self.assertFalse(dziennik.sprawdz(z)[0], psuj)
 
 

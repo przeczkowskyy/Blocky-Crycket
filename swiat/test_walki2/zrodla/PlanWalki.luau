@@ -37,6 +37,7 @@ P.TYPY = {
 	"efekt_koniec",
 	"utrata_tury",
 	"wskrzeszenie",
+	"leczenie", -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): leczenie raz na walkę (Ankh)
 }
 -- pola zdarzenia v3 i ich rodzaj (test: zbiór pól = pola każdego zdarzenia z silnika — nowe pole silnika = błąd testu)
 P.POLA_ZDARZENIA = {
@@ -370,7 +371,8 @@ function P.plan(w: any): any
 			local zrodlo = ""
 			while j >= 1 do
 				local p = d[j]
-				if p.typ ~= "efekt_nalozony" and p.typ ~= "wskrzeszenie" then
+				-- Karol 21.12: leczenie celu (Ankh) też stoi między atakiem a nałożeniem — przeskakujemy je jak wskrzeszenie
+				if p.typ ~= "efekt_nalozony" and p.typ ~= "wskrzeszenie" and p.typ ~= "leczenie" then
 					if p.kto == z.kto then
 						zrodlo = p.umiejetnosc
 					end

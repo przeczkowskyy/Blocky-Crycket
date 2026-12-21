@@ -362,9 +362,11 @@ function L.zdejmij(D: any, dane: any, cel: any): (boolean, any)
 	return true, w
 end
 
+-- wpis Modyfikatory: statystyki założonych sztuk (z plusem), premie do łupu i — Karol 21.12 (zadanie: premie ⚙
+-- biżuterii w walce) — premie ⚙ silnika walki (pole premie: modyfikatory silnika z dane.py, sumowane po slotach)
 function L.mod(D: any, dane: any): any
-	local st, lup = {}, {}
-	local jestSt, jestLup = false, false
+	local st, lup, premie = {}, {}, {}
+	local jestSt, jestLup, jestPremie = false, false, false
 	for _, slot in D.sloty do
 		local uid = dane.zalozone[slot]
 		local e = if uid ~= nil then L.egzemplarz(dane, uid) else nil
@@ -383,6 +385,12 @@ function L.mod(D: any, dane: any): any
 					end
 				end
 			end
+			if pr ~= nil and pr.premie ~= nil then
+				for k, v in pr.premie do
+					premie[k] = (premie[k] or 0) + v
+					jestPremie = true
+				end
+			end
 		end
 	end
 	local w = {}
@@ -391,6 +399,9 @@ function L.mod(D: any, dane: any): any
 	end
 	if jestLup then
 		w.lup = lup
+	end
+	if jestPremie then
+		w.premie = premie
 	end
 	return w
 end

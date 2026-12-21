@@ -48,6 +48,7 @@ Ch.ZDARZENIA = {
 	efekt_koniec = "koniec",
 	utrata_tury = "utrata",
 	wskrzeszenie = "wskrzeszenie", -- v3 (propozycja D-094): powalony wstaje z częścią życia, raz na walkę
+	leczenie = "leczenie", -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): Ankh — raz na walkę część życia wraca
 }
 -- zdarzenie nieznane odtwarzaczowi (nowszy silnik): ostrzeżenie w konsoli, paski i mana z dziennika, bez animacji
 Ch.NIEZNANE = "nieznane"
@@ -211,7 +212,7 @@ Ch.MODYFIKATORY = {
 	kolejnosc = {
 		"zycie", "cios", "cios_zwykly", "moc", "pancerz", "odpornosc", "unik", "blok", "krytyk", "mnoznik_krytyka",
 		"zysk_many", "koszt_many", "mana_startowa", "pancerz_wroga", "szansa_zaklecia", "stosy_trucizny",
-		"sila_trucizny", "trwanie_podpalenia",
+		"sila_trucizny", "trwanie_podpalenia", "podpalenie_kryt", "leczenie_prog", "leczenie",
 	},
 	-- 28.11.2026: teksty po angielsku (pytanie 120) — PlanWalki.opisPasywki składa „+4% HP · +2% damage”
 	zycie = { tekst = "HP", jednostka = "%" },
@@ -232,7 +233,15 @@ Ch.MODYFIKATORY = {
 	stosy_trucizny = { tekst = "poison", jednostka = "stosy" },
 	sila_trucizny = { tekst = "poison strength", jednostka = "%" },
 	trwanie_podpalenia = { tekst = "burn", jednostka = "tury" },
+	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce)
+	podpalenie_kryt = { tekst = "chance that crits burn", jednostka = "%" },
+	leczenie_prog = { tekst = "HP heal threshold (once per fight)", jednostka = "%" },
+	leczenie = { tekst = "HP healed once per fight", jednostka = "%" },
 }
+
+-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): leczenie raz na walkę (Ankh) — kiedy w zdarzeniu (ułamek trwania)
+-- rośnie pasek życia i pojawia się zielone „+N”, kolor napisu i blask
+Ch.LECZENIE = { zycie = 0.25, kolor = "#5BE37A", wybuch = "blask" }
 
 -- wskrzeszenie (v3): ile trwa każda faza sceny (ułamek trwania zdarzenia z dziennika — czas jest z silnika).
 -- Wstawanie = klip upadku odegrany WSTECZ od `wstaje` do `stoi` (przy 1,5 s zdarzenia: 0,33 → 1,17 s, czyli 0,84 s —

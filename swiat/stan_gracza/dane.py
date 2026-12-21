@@ -514,7 +514,12 @@ def przypadki(D):
                 {}, {"lup": {"zloto": 0.6}}, {"statystyki": {"Mana": 1}}, {"statystyki": {"Strength": 1.5}},
                 {"procent": {"Luck": -0.1}}, {"bron": 5000}, {"pasywki": ["wskrzeszenie"]}, {"pasywki": ["nie_ma"]},
                 {"pasywki": ["a", "b", "c", "d", "e", "f", "g"]}, {"cos": 1}, {"statystyki": {"Armor": 0}},
-                {"zaklecie": "podpalenie"}, {"zaklecie": "lod"}, {"zaklecie": 5}):
+                {"zaklecie": "podpalenie"}, {"zaklecie": "lod"}, {"zaklecie": 5},
+                # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika (pole premie)
+                {"premie": {"podpalenie_kryt": 1, "leczenie_prog": 0.2, "leczenie": 0.25, "mana_startowa": 100,
+                            "cios": 0.08}, "statystyki": {"Dexterity": 12}},
+                {"premie": {"nie_ma": 1}}, {"premie": {"leczenie_prog": 0.9}}, {"premie": 5}, {"premie": {"krytyk": 0}},
+                {"premie": {"unik": "0.1"}}, {"premie": {"podpalenie_kryt": -0.5}}, {"premie": {"mana_startowa": 101}}):
         w, powod = LS.czysty_modyfikator(D, mod)
         P["mod"].append({"mod": mod, "wynik": nil(w), "powod": powod})
     m1 = LS.czysty_modyfikator(D, {"statystyki": {"Strength": 5}, "procent": {"Strength": 0.1, "Armor": 0.9},
@@ -524,6 +529,11 @@ def przypadki(D):
                                    "pasywki": ["seria", "mur_tarczy", "kolos"]})[0]
     m3 = LS.czysty_modyfikator(D, {"procent": {"Armor": 1}, "tarcza": 0.4, "bron": -1000, "zaklecie": "trucizna"})[0]
     m4 = LS.czysty_modyfikator(D, {"zaklecie": "podpalenie", "lup": {"doswiadczenie": 0.05}})[0]
+    # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): biżuteria z premiami silnika (Oko Sfinksa, Pierścień Kociej
+    # Fortuny, Ankh) — suma z pasywkami (furia, seria) i przycięcie do granic silnika
+    m5 = LS.czysty_modyfikator(D, {"premie": {"podpalenie_kryt": 1, "krytyk": 0.06}, "statystyki": {"Dexterity": 30}})[0]
+    m6 = LS.czysty_modyfikator(D, {"premie": {"krytyk": 0.48, "unik": 0.08, "leczenie_prog": 0.2, "leczenie": 0.25},
+                                   "pasywki": ["furia", "seria"]})[0]
     # D-272 (14.12.2026): mnożnik sprzętu dla wpisów kowala i kuźni
     P["sprzet"] = []
     for zrodlo, mod in (("kowal", {"bron": 5, "pancerz": 3, "tarcza": 0.02, "statystyki": {"Constitution": 2, "Strength": 1}}),
@@ -534,7 +544,7 @@ def przypadki(D):
                         ("kowal", {"statystyki": {"Luck": -1}, "bron": -2})):
         P["sprzet"].append({"zrodlo": zrodlo, "mod": mod, "wynik": LS.sprzet_ze_skala(D, zrodlo, mod)})
     P["zloz"], P["opis_mod"] = [], []
-    for lista in ([], [m1], [m1, m2], [m2, m1, m3], [m4, m3], [m3, m4]):
+    for lista in ([], [m1], [m1, m2], [m2, m1, m3], [m4, m3], [m3, m4], [m5], [m5, m6], [m6, m1, m5]):
         zl = LS.zloz_modyfikatory(D, lista)
         P["zloz"].append({"mody": lista, "wynik": zl})
         for k, L in (("wojownik", 1), ("zwiadowca", 5), ("mag", 10)):

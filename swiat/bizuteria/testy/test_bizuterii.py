@@ -132,6 +132,62 @@ class TestRegul(unittest.TestCase):
         K = D["krainy"]["pustynia"]
         self.assertEqual([x["wartosc"] for x in L.wartosci(D, e)], [K["baza"] * 2, K["dodatkowa"] * 2, K["dodatkowa"] * 2])
 
+    def test_premie_silnika_z_ustawien(self):
+        """Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): każda premia ⚙ (premia.silnik) ma modyfikatory silnika
+        (premia.premie) w granicach silnika; pełna mana = mana_maks silnika."""
+        import silnik as S
+        gr = {m["id"]: (m["min"], m["max"]) for m in S.MODYFIKATORY}
+        oczek = {"BizN10": {"cios": 0.08}, "BizN11": {"mana_startowa": S.STALE["mana_maks"]},
+                 "BizP10": {"krytyk": 0.06}, "BizP11": {"krytyk": 0.08, "unik": 0.08},
+                 "BizN14": {"podpalenie_kryt": 1}, "BizN15": {"leczenie_prog": 0.2, "leczenie": 0.25}}
+        for pid, p in D["przedmioty"].items():
+            pr = p.get("premia") or {}
+            if "silnik" in pr:
+                self.assertIn("premie", pr, pid)
+                for k, v in pr["premie"].items():
+                    self.assertTrue(gr[k][0] <= v <= gr[k][1], (pid, k, v))
+            else:
+                self.assertNotIn("premie", pr, pid)
+        self.assertEqual({pid: D["przedmioty"][pid]["premia"]["premie"] for pid in oczek}, oczek)
+
+    def test_premie_od_mod_do_walki(self):
+        """Wpis biżuterii z premiami ⚙ → Modyfikatory stanu gracza (czysty_modyfikator, złożenie, opis bohatera) →
+        silnik walki: pole premie opisu ma sumę premii; walka przechodzi i dziennik jest poprawny."""
+        import silnik as S
+        import dziennik as DZ
+        sys.path.insert(0, os.path.join(REPO, "swiat", "stan_gracza"))
+        _sp = importlib.util.spec_from_file_location("dane_stanu_biz", os.path.join(REPO, "swiat", "stan_gracza", "dane.py"))
+        DS = importlib.util.module_from_spec(_sp)
+        _sp.loader.exec_module(DS)
+        import logika_stanu as LS
+        Ds = DS.podstawa()
+        d = L.nowe(D)
+        for i, pid in enumerate(("BizN15", "BizP11", "BizT11")):
+            P = D["przedmioty"][pid]
+            d["egzemplarze"].append({"uid": "e%d" % i, "id": pid, "kraina": P.get("kraina", "las"), "plus": 0,
+                                     "oceny": {s: D["oceny"]["kolejnosc"][0] for s in P["stat"]}, "kiedy": 0})
+            d["zalozone"][P["typ"]] = "e%d" % i
+        m = L.mod(D, d)
+        self.assertEqual(m["premie"], {"leczenie_prog": 0.2, "leczenie": 0.25, "krytyk": 0.08, "unik": 0.08})
+        self.assertEqual(m["lup"], {"zloto": 0.1, "doswiadczenie": 0.1})
+        czysty, powod = LS.czysty_modyfikator(Ds, m)
+        self.assertEqual(powod, "ok")
+        z = LS.zloz_modyfikatory(Ds, [czysty])
+        opis = LS.opis_z_modyfikatorami(Ds, LS.opis_bohatera(Ds, "wojownik", 20, LS.rozdziel(Ds, Ds["rozklady"]["wojownik"],
+                                                                                              LS.pula(Ds, 20))), z)
+        self.assertEqual(opis["premie"], m["premie"])
+        leczenia = 0
+        for ziarno in range(1, 60):
+            w = S.symuluj(opis, {"potwor": "straznik_lasu", "poziom": 22}, ziarno)
+            ok, blad = DZ.sprawdz(w)
+            self.assertTrue(ok, blad)
+            leczenia += sum(1 for e in w["dziennik"] if e["typ"] == "leczenie")
+        self.assertGreater(leczenia, 0, "Ankh nie uleczył ani razu")
+        # zdjęte premie ⚙: wpis bez pola premie
+        d["zalozone"].pop("Amulet")
+        d["zalozone"].pop("Ring")
+        self.assertNotIn("premie", L.mod(D, d))
+
     def test_czyste(self):
         c = L.czyste(D, {"egzemplarze": [{"uid": "a", "id": "BizP01", "kraina": "bagno", "oceny": {"STR": "B"}, "plus": 2},
                                          {"uid": "a", "id": "BizP02", "kraina": "bagno"}, "zle"],

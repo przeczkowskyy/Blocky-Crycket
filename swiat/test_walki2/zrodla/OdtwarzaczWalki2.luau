@@ -2130,6 +2130,24 @@ Obsluga.wskrzeszenie = function(self, ev)
 	end)
 end
 
+-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): leczenie raz na walkę (Ankh) — pasek życia rośnie do życia
+-- z dziennika, zielone „+N” nad głową, blask paska i rozbłysk na piersi; bez ujęcia kamery (krótkie zdarzenie)
+Obsluga.leczenie = function(self, ev)
+	local z = ev.z
+	local k = Ch.LECZENIE
+	self:ustawManeZdarzenia(ev, "obie", false)
+	self:zaplanujAkcje(ev.t + ev.trwa * k.zycie, function()
+		self.ui:ustawZycie(z.kto, if z.kto == "gracz" then z.hp_gracz else z.hp_wrog)
+		if self.pominieto then
+			return
+		end
+		self.ui:blaskZycia(z.kto)
+		self.fx:wybuch(k.wybuch, self:piers(z.kto), 1)
+		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "zadane", nil, 4, Color3.fromHex(k.kolor), z.kto)
+		self:dzwiek("czar", 1.2) -- wyższy ton niż wskrzeszenie (0,85)
+	end)
+end
+
 -- zdarzenie, którego odtwarzacz nie zna (nowszy silnik): ostrzeżenie (już przy normalizacji), paski i mana
 -- z dziennika, żadnej animacji — walka gra dalej
 Obsluga.nieznane = function(self, ev)

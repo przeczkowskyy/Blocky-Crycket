@@ -80,6 +80,8 @@ Proporcja jak w każdym typie z D-271. Statystyki są liczbowe, a procent mają 
 | Legendary | Oko Sfinksa / Sphinx Eye | Amulet | DEX + INT | ciosy krytyczne podpalają ⚙ |
 | Unique | Ankh Dziewięciu Żyć / Nine-Lives Ankh (ankh z kocimi uszami) | Amulet | STR + INT + CON | raz na walkę, poniżej 20% życia, leczy 25% życia ⚙ |
 
+- **Premie ⚙ działają w walce od 21.12.2026** (agent Karola, zadanie z listy): Oko Sfinksa — każdy krytyk (cios i umiejętność) podpala żywy cel; Ankh — raz na walkę, gdy życie spadnie poniżej 20%, wraca 25% maks. życia (zielone „+N” w walce). Symulacja agenta (sama premia, bohater na poziomie potwora): wygrane ze Strażnikiem Lasu 16% → Oko 25%, Ankh 28%. Liczby robocze; gdyby Ankh był za mocny — próg 15% albo leczenie 20%.
+
 - **Skąd (propozycja, pytanie 239):** te sztuki wypadają z tej samej sakwy (D-281), ale tylko wtedy, gdy rzut wylosuje Pustynię. Waga Pustyni 8 (dalej wzór 1 / 2 / 4); baza 12 i dodatkowa 8, cena ok. 850 Rybek — liczby robocze.
 - Jedenaście ikon to jeden arkusz Higgsfield, bez modeli 3D (D-250).
 

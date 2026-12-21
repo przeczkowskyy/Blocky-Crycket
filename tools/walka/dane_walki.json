@@ -55,7 +55,8 @@
       "efekt_nalozony": 40,
       "efekt_koniec": 30,
       "utrata_tury": 80,
-      "wskrzeszenie": 150
+      "wskrzeszenie": 150,
+      "leczenie": 120
     }
   },
   "klasy": {
@@ -266,6 +267,24 @@
       "min": 0,
       "max": 10,
       "opis": "+ tury podpalenia"
+    },
+    {
+      "id": "podpalenie_kryt",
+      "min": 0,
+      "max": 1,
+      "opis": "Karol 21.12 (premie ⚙ biżuterii, Oko Sfinksa): szansa, że krytyk (zwykły cios i umiejętność) podpali żywy cel (1 = każdy krytyk); bez nowego rzutu — to ten sam rzut co krytyk"
+    },
+    {
+      "id": "leczenie_prog",
+      "min": 0,
+      "max": 0.5,
+      "opis": "Karol 21.12 (premie ⚙ biżuterii, Ankh): raz na walkę — próg życia (ułamek maks.), poniżej którego żywa strona po obrażeniach się leczy (razem z modyfikatorem leczenie)"
+    },
+    {
+      "id": "leczenie",
+      "min": 0,
+      "max": 1,
+      "opis": "Karol 21.12 (premie ⚙ biżuterii, Ankh): raz na walkę — ile życia (ułamek maks.) wraca po spadku poniżej leczenie_prog; zdarzenie dziennika „leczenie”"
     }
   ],
   "efekty": {

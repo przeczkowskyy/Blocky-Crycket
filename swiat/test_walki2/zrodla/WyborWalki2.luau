@@ -52,7 +52,9 @@ local STYLE_KLAS = {
 }
 local POZIOMY = { "1", "5", "10" }
 -- zestawy postaci (klucze jak w Wzorcowe.ZESTAWY i swiat/test_walki2/zestawy.py) i ich napisy
-local ZESTAWY = { { "wzorcowa", "STANDARD" }, { "mana", "MANA" }, { "pasywki", "PASSIVES" }, { "wskrzeszenie", "REVIVE" } }
+-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): piąty zestaw — premie ⚙ biżuterii (krytyk podpala, leczenie)
+local ZESTAWY = { { "wzorcowa", "STANDARD" }, { "mana", "MANA" }, { "pasywki", "PASSIVES" }, { "wskrzeszenie", "REVIVE" },
+	{ "bizuteria", "JEWELRY" } }
 local NAZWY_ZESTAWOW = {}
 for _, z in ZESTAWY do
 	NAZWY_ZESTAWOW[z[1]] = z[2]
@@ -340,9 +342,11 @@ function Wybor.pokaz(playerGui: Instance, opcje)
 	self:_naglowekRzedu(karta, "CHARACTER SET", 0.56)
 	local rzadZ = self:_nowy("Frame", { Name = "Zestawy", BackgroundTransparency = 1, Position = UDim2.fromScale(0.035, 0.605),
 		Size = UDim2.fromScale(0.93, 0.085), ZIndex = 3 }, karta)
+	local krokZ = 1 / #ZESTAWY -- Karol 21.12: szerokość z liczby zestawów (było 4 × 0,25)
 	for i, z in ZESTAWY do
 		local b = self:_opcja(rzadZ, "Zestaw_" .. z[1], nil, z[2], nil, {
-			Position = UDim2.fromScale((i - 1) * 0.25, 0), Size = UDim2.fromScale(0.235, 1), Rotation = ({ -0.8, 0.6, -0.6, 0.8 })[i] })
+			Position = UDim2.fromScale((i - 1) * krokZ, 0), Size = UDim2.fromScale(krokZ - 0.015, 1),
+			Rotation = ({ -0.8, 0.6, -0.6, 0.8, -0.5 })[i] or 0 })
 		self.zestawy[z[1]] = b
 		table.insert(self.polaczenia, b.Activated:Connect(function()
 			self.wybor.zestaw = z[1]
