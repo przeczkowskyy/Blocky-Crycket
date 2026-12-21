@@ -2,25 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T20:23:24+01:00",
+ "aktualizacja": "2026-12-21T20:34:54+01:00",
  "prace": [
-  {
-   "id": "bizuteria-gor",
-   "tytul": "Bizuteria Gor w grze (zamknieta do Straznika Gor)",
-   "stan": "w_toku",
-   "start": "2026-12-21T20:23:24+01:00",
-   "koniec_szacowany": "2026-12-21T21:53:24+01:00",
-   "aktualizacja": "2026-12-21T20:23:24+01:00",
-   "obszary": [
-    "swiat/bizuteria/**",
-    "src/shared/IkonyBizuterii.luau",
-    "assets/manifest.json",
-    "assets/processed/Bizuteria/**",
-    "studio:Bizuteria"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
