@@ -1,0 +1,29 @@
+{
+ "id": "r-20261222-001243-4abe",
+ "tytul": "Jajko: Bagno — własne efekty otwierania",
+ "opis_md": "Jajko Bagna ma już w scence wyklucia własne efekty otwierania, tak jak Peak Egg Gór (Twoje polecenie z 21.12). Motyw: **bąble i mgła**.\n\n**Co widać w scence:**\n- przy każdym kliknięciu: u czubka pękają bąbelki, a na skorupie nabrzmiewają bąble;\n- od trzeciego kliknięcia: z czubka sączy się mgła i pełznie nisko z gniazda, a wokół jaja po spirali wznoszą się i rosną półprzezroczyste bąble w barwie rzadkości;\n- przy wybuchu: plusk szlamu, chmura bąbli i dźwięk „plusk”;\n- od Epic nad petem: bąble w barwie rzadkości wznoszą się z ziemi.\n\n**Filmy:** pierwszy to Legendary (Pearl Otter), drugi Epic (Wisp). Oba nagrane w Play, w konsoli bez błędów, 60 kl./s.\n\nWygląd Gór się nie zmienił. Nic nowego nie trzeba wgrywać: liście i bąble to grafiki już wgrane, dźwięki pochodzą z arkusza gry.\nOcena wszystkich czterech krain to jedno pytanie w sejfie: **Pytania otwarte #272**. Opis motywów: notatka „Efekty otwierania jajek krain”.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T00:12:43+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/WyklucieCandy.luau",
+   "etykieta": "Scenka wyklucia"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Efekty otwierania jajek krain (propozycja).md",
+   "etykieta": "Motywy krain"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

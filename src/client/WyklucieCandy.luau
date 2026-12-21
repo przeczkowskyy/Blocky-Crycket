@@ -27,6 +27,7 @@ local WC = {}
 local POSWIATA = "rbxassetid://124841234571968"
 local PROMIENIE = "rbxassetid://133887688365140"
 local PIERSCIEN = "rbxassetid://138711758310934"
+local LISC = "rbxassetid://74456731614971" -- KuzniaSklLisc (assets/manifest.json, wgrany wcześniej; zielony, nie do barwienia)
 local KULA = "rbxasset://textures/particles/explosion01_implosion_main.dds"
 local DYM = "rbxasset://textures/particles/smoke_main.dds"
 local LG = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
@@ -44,6 +45,8 @@ local EF = {
 	[3] = { tempo = 0.92, lad = 0.95, odl = 16, iskry = 32, konf = 30, prom = 8.0, slup = 6, blysk = 6.5, wstrzas = 0.25 },
 	[4] = { tempo = 1.0, lad = 1.35, odl = 18, iskry = 40, konf = 60, prom = 9.6, slup = 9.5, blysk = 8, wstrzas = 0.4 },
 }
+-- kraina jajka (motyw efektów otwierania): atrybut Biom modelu, bez niego JajkoId, bez obu — Las (jajko korowe)
+local KRAINA_JAJKA = { jajko_lesne = "las", jajko_bagienne = "bagno", jajko_dzungli = "dzungla", jajko_pustyni = "pustynia", jajko_gor = "gory" }
 local ZAPOWIEDZ = { [0] = "ALMOST!", [1] = "ALMOST!", [2] = "OOH! BLUE GLOW?!", [3] = "WHOA! PURPLE GLOW?!", [4] = "NO WAY! GOLD GLOW?!" }
 local CZEKAJ_NA_KLIK = 5 -- bez kliknięcia scenka idzie dalej sama
 local SZYBKO = 2.6 -- ile razy szybciej idzie końcówka po kliknięciu gracza
@@ -140,6 +143,10 @@ function WC.nowe(m: Model): any
 	local ko = m:GetAttribute("KolorOdlamka")
 	j.odlamek = if typeof(ko) == "Color3" then ko else jasniej(j.energia, 0.2)
 	j.barwa, j.barwaCel = j.energia, j.energia
+	local biom = m:GetAttribute("Biom")
+	local id = m:GetAttribute("JajkoId")
+	-- jajko leśne (JajkoKorowePodglad) nie ma ani Biom, ani JajkoId — tak samo w wynikach serwera bez id jajka (LESNE.id)
+	j.kraina = if type(biom) == "string" then biom elseif type(id) == "string" then KRAINA_JAJKA[id] else "las"
 	return j
 end
 
@@ -267,6 +274,329 @@ local function bilbord(rodzic: Instance, przy: BasePart, obraz: string, wglab: n
 	return { gui = b, im = im }
 end
 
+------------------------------------------------------------------ motywy krain (efekty otwierania jajka)
+--[[
+	Paweł 21.12: „każde jajko krainy ma mieć własne efekty otwierania, tak jak Peak Egg Gór”. Jeden motyw na krainę
+	i ten sam przebieg co śnieg Gór (plan Gór §5): przy kliknięciu osyp i obłok z czubka, od 2. etapu nalot na skorupie,
+	od 3. para z czubka, coś unosi się z gniazda i rój krąży wokół skorupy, w 4. rój gęstnieje i bierze barwę rzadkości,
+	przy ładowaniu się zacieśnia, przy wybuchu rozlatuje; od Epic opad nad petem. Same miękkie kulki, liście, bąble
+	i dym, bez gwiazdek (skill animacje-i-efekty).
+	Góry: śnieg i zamieć (wygląd bez zmian). Las: liście i świetliki. Bagno: bąble i mgła. Dżungla: pyłek i motyle.
+	Pustynia: piasek i żar. Kraina: atrybut Biom, bez niego JajkoId (KRAINA_JAJKA), bez obu Las.
+	Motyw zwraca stół: osyp, oblok, nalot, para, grunt, wybuch, opad (do tego wybuch2 i opad2), platki (rój), ruch (jak
+	krąży rój), tempa (para i grunt w etapach 3 i 4), smuga (barwa smug przed rzadkością), dzw (dźwięk przy wybuchu).
+]]
+local function emiter(rodzic: Instance, w: any): ParticleEmitter
+	local e: any = Instance.new("ParticleEmitter")
+	e.Enabled = false
+	e.Rate = 0
+	e.LightInfluence = 0
+	e.Texture = KULA
+	for k, v in w do
+		e[k] = v
+	end
+	e.Parent = rodzic
+	return e
+end
+
+-- miejsca efektów: czubek jaja (osyp, obłok, para), skorupa (nalot), gniazdo (grunt) i niebo nad jajem (opad)
+local function miejscaMotywu(j: any, f: Instance, x: any): any
+	local s = j.skala
+	local M: any = {}
+	M.gora = Instance.new("Attachment")
+	local czubek = if j.czapa then j.czapa.rel.Position.Y else j.srodekY + j.cz.Egg.roz.Y * 0.42
+	M.gora.Position = Vector3.new(0, czubek - j.srodekY + 0.15 * s, 0)
+	M.gora.Parent = x.srodek
+	M.skorupa = czesc("NalotSkorupy", f)
+	M.skorupa.Size = Vector3.new(1.9, 2.5, 1.9) * s
+	M.skorupa.CFrame = x.srodek.CFrame
+	M.gniazdo = czesc("ZGniazda", f)
+	M.gniazdo.Size = Vector3.new(3.4 * s, 0.1, 3.4 * s)
+	M.gniazdo.CFrame = j.korzen.CFrame * CFrame.new(0, 0.15 * s, 0)
+	M.niebo = czesc("Opad", f)
+	M.niebo.Size = Vector3.new(6 * s, 0.1, 5 * s)
+	M.niebo.CFrame = j.korzen.CFrame * CFrame.new(0, j.srodekY + 5 * s, 0)
+	return M
+end
+
+-- ruch roju: tempo krążenia, bujanie w pionie, krycie, mruganie (świetliki), wznoszenie po spirali od dol do gora
+-- (bąble, piasek) z lejkiem (promień u dołu względem góry) i rośnięciem w czasie wznoszenia (bąble)
+local function nowyMotyw(baza: Color3, ruch: any?): any
+	local r = ruch or {}
+	return { moc = 0, mocCel = 0, ciasno = 0, baza = baza, kol = baza, kolCel = baza, platki = {},
+		tempa = { para = { 6, 9 }, grunt = { 12, 20 } },
+		ruch = { tempo = r.tempo or 1, buja = r.buja or 0.2, krycie = r.krycie or 0.95, mrug = r.mrug or 0, wznos = r.wznos or 0,
+			dol = r.dol or -1.2, gora = r.gora or 1.4, lejek = r.lejek or 1, rosnie = r.rosnie or false } }
+end
+
+-- rój kulek wokół skorupy (płatki śniegu, świetliki, bąble, ziarnka piasku); w.smuga = długość smugi albo nic
+local function roj(sn: any, f: Instance, s: number, ile: number, w: any)
+	for i = 1, ile do
+		local p = czesc(w.nazwa, f)
+		p.Shape = Enum.PartType.Ball
+		p.Size = Vector3.one * los(w.roz[1], w.roz[2]) * s
+		p.Color = sn.baza
+		if w.neon then
+			p.Material = Enum.Material.Neon
+		end
+		local tr: any = nil
+		if w.smuga then
+			local g, d = Instance.new("Attachment"), Instance.new("Attachment")
+			g.Position, d.Position = Vector3.new(0, 0.05 * s, 0), Vector3.new(0, -0.05 * s, 0)
+			g.Parent, d.Parent = p, p
+			tr = Instance.new("Trail")
+			tr.Attachment0, tr.Attachment1 = g, d
+			tr.Lifetime, tr.FaceCamera = w.smuga, true
+			tr.LightEmission, tr.LightInfluence = w.blask or 0.15, 0
+			tr.Transparency = ciag(0, 0.35, 1, 1)
+			tr.Color = ColorSequence.new(w.smugaKol or sn.baza)
+			tr.Enabled = false
+			tr.Parent = p
+		end
+		local rr, hh = w.r or { 1.35, 1.95 }, w.h or { -1.1, 1.0 }
+		sn.platki[i] = { c = p, t = tr, roz = p.Size, kat = los(0, math.pi * 2), wir = los(2.6, 3.6), r = los(rr[1], rr[2]),
+			h = los(hh[1], hh[2]), fal = los(1.5, 3), prog = (i - 1) / ile * 0.7, mix = los(0.55, 1) }
+	end
+end
+
+-- motyle Dżungli: ciałko i dwa skrzydła na zawiasie wzdłuż ciała, lecą przodem w kierunku krążenia
+local function motyle(sn: any, f: Instance, s: number, barwy: { Color3 })
+	for i, kol in barwy do
+		local cialo = czesc("Motyl", f)
+		cialo.Shape = Enum.PartType.Ball
+		cialo.Size = Vector3.one * 0.1 * s
+		cialo.Color = Color3.fromRGB(70, 44, 80)
+		local sk = {}
+		for k = 1, 2 do
+			local p = czesc("Skrzydlo", f)
+			p.Size = Vector3.new(0.34, 0.03, 0.27) * s -- 0,21 × 0,17 ginęło w Play (22.12)
+			p.Color = kol
+			sk[k] = { c = p }
+		end
+		sn.platki[i] = { c = cialo, skrzydla = sk, baza = kol, kat = los(0, math.pi * 2), wir = los(1.6, 2.4), r = los(1.5, 2.1),
+			h = los(0.1, 1.7), fal = los(1.2, 2.2), trzep = los(15, 19), prog = (i - 1) / #barwy * 0.7, mix = los(0.3, 0.6) }
+	end
+end
+
+local MOTYWY: any = {}
+
+-- Góry (Paweł 21.12, plan Gór §5 „Scenka wyklucia”): śnieżne akcenty jajka z czapą śniegu (Cap). Osyp z czapy przy
+-- kliknięciu, szron na skorupie, zimna para z czubka i śnieg unoszący się z gniazda, zamieć płatków wokół skorupy
+-- (z bieli w barwę rzadkości), wybuch śniegu, od Epic opad płatków.
+MOTYWY.gory = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local s = j.skala
+	local SNIEG, LOD = Color3.fromRGB(244, 250, 255), Color3.fromRGB(150, 214, 255)
+	local sn = nowyMotyw(SNIEG)
+	local M = miejscaMotywu(j, f, x)
+	sn.osyp = emiter(M.gora, { Size = ciag(0, 0.24 * s, 1, 0.12 * s), Speed = NumberRange.new(1.6 * s, 3.2 * s), Drag = 1.2,
+		SpreadAngle = Vector2.new(70, 70), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -9 * s, 0),
+		Lifetime = NumberRange.new(0.6, 1.0), LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD),
+		Transparency = ciag(0, 0, 0.8, 0.15, 1, 1) })
+	sn.oblok = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.5 * s), Speed = NumberRange.new(1 * s, 2.2 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.45, 0.75), Color = ColorSequence.new(BIEL),
+		Transparency = ciag(0, 0.25, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
+	sn.para = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.7 * s, 1, 2.4 * s), Speed = NumberRange.new(1.2 * s, 2.4 * s), Drag = 1.5,
+		SpreadAngle = Vector2.new(20, 20), EmissionDirection = Enum.NormalId.Top, Lifetime = NumberRange.new(0.9, 1.4),
+		Color = ColorSequence.new(Color3.fromRGB(236, 248, 255), Color3.fromRGB(196, 230, 255)), Transparency = ciag(0, 1, 0.2, 0.35, 1, 1),
+		RotSpeed = NumberRange.new(-30, 30), Rotation = NumberRange.new(0, 360) })
+	sn.nalot = emiter(M.skorupa, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+		Speed = NumberRange.new(0), Lifetime = NumberRange.new(1.2, 2.0), LightEmission = 0.25, Color = ColorSequence.new(BIEL, LOD),
+		Size = ciag(0, 0, 0.2, 0.22 * s, 0.8, 0.16 * s, 1, 0), Transparency = ciag(0, 0.1, 0.8, 0.2, 1, 1) })
+	sn.grunt = emiter(M.gniazdo, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.2 * s, 2.6 * s), Drag = 0.8,
+		Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(1.0, 1.6), LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD),
+		Size = ciag(0, 0, 0.2, 0.2 * s, 1, 0), Transparency = ciag(0, 1, 0.15, 0.1, 0.8, 0.3, 1, 1) })
+	sn.wybuch = emiter(przyS, { Size = ciag(0, 0.2 * s, 1, 0.08 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -6 * s, 0), Lifetime = NumberRange.new(1.0, 1.8),
+		LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
+	sn.opad = emiter(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1.2 * s, 2.2 * s),
+		Acceleration = Vector3.new(0, -0.8 * s, 0), Lifetime = NumberRange.new(2.4, 3.4), LightEmission = 0.1,
+		Size = ciag(0, 0.12 * s, 1, 0.1 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1),
+		RotSpeed = NumberRange.new(-60, 60) })
+	-- zamieć: pula płatków krążących wokół skorupy, każdy ze smugą wiatru
+	roj(sn, f, s, 14, { nazwa = "Zamiec", roz = { 0.12, 0.2 }, smuga = 0.28 })
+	sn.dzw = { "dzingiel", 0.3, 1.7 } -- mały dzwonek
+	return sn
+end
+
+-- liście jako cząstki (grafika zielona, więc bez barwienia)
+local function liscie(rodzic: Instance, w: any): ParticleEmitter
+	w.Texture, w.LightInfluence = LISC, 0.4
+	w.Rotation = w.Rotation or NumberRange.new(0, 360)
+	return emiter(rodzic, w)
+end
+
+-- Las („las się budzi”): liście sypią się z czubka, skorupę porasta świetlisty mech, z gniazda podrywają się liście,
+-- wokół skorupy krążą mrugające świetliki; wybuch liści i świetlików; od Epic świetliste kulki w barwie rzadkości i liście z góry
+MOTYWY.las = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local s = j.skala
+	local SWIATLO, ZIELEN, MECH = Color3.fromRGB(222, 246, 84), Color3.fromRGB(120, 214, 90), Color3.fromRGB(54, 150, 80)
+	local sn = nowyMotyw(SWIATLO, { mrug = 2.6, buja = 0.35, tempo = 0.7 })
+	sn.smuga = SWIATLO
+	local M = miejscaMotywu(j, f, x)
+	sn.osyp = liscie(M.gora, { Size = ciag(0, 0.2 * s, 1, 0.16 * s), Speed = NumberRange.new(1.4 * s, 2.8 * s), Drag = 1.6,
+		SpreadAngle = Vector2.new(70, 70), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -5 * s, 0),
+		Lifetime = NumberRange.new(0.9, 1.4), RotSpeed = NumberRange.new(-220, 220), Transparency = ciag(0, 0, 0.8, 0.1, 1, 1) })
+	sn.oblok = emiter(M.gora, { Size = ciag(0, 0.16 * s, 1, 0), Speed = NumberRange.new(1.5 * s, 3 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 180), Lifetime = NumberRange.new(0.5, 0.9), LightEmission = 0.3,
+		Color = ColorSequence.new(SWIATLO, ZIELEN), Transparency = ciag(0, 0, 0.7, 0.2, 1, 1) })
+	-- świetliki wzlatują z czubka i mrugają
+	sn.para = emiter(M.gora, { Size = ciag(0, 0, 0.15, 0.14 * s, 0.85, 0.12 * s, 1, 0), Speed = NumberRange.new(0.8 * s, 1.6 * s), Drag = 1,
+		SpreadAngle = Vector2.new(35, 35), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, 0.3 * s, 0),
+		Lifetime = NumberRange.new(1.3, 2.0), LightEmission = 0.3, Color = ColorSequence.new(SWIATLO),
+		Transparency = ciag(0, 1, 0.15, 0.1, 0.35, 0.65, 0.5, 0.1, 0.7, 0.6, 0.85, 0.15, 1, 1) })
+	-- świetlisty mech porasta skorupę
+	sn.nalot = emiter(M.skorupa, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+		Speed = NumberRange.new(0), Lifetime = NumberRange.new(1.2, 2.0), LightEmission = 0.2, Color = ColorSequence.new(SWIATLO, MECH),
+		Size = ciag(0, 0, 0.2, 0.2 * s, 0.8, 0.15 * s, 1, 0), Transparency = ciag(0, 0.1, 0.8, 0.2, 1, 1) })
+	sn.grunt = liscie(M.gniazdo, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.2 * s, 2.4 * s), Drag = 0.8,
+		Acceleration = Vector3.new(0, 0.3 * s, 0), Lifetime = NumberRange.new(1.1, 1.7), RotSpeed = NumberRange.new(-180, 180),
+		Size = ciag(0, 0, 0.2, 0.17 * s, 1, 0.12 * s), Transparency = ciag(0, 1, 0.15, 0, 0.8, 0.2, 1, 1) })
+	sn.tempa = { para = { 5, 8 }, grunt = { 5, 9 } }
+	sn.wybuch = liscie(przyS, { Size = ciag(0, 0.26 * s, 1, 0.18 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -5 * s, 0), Lifetime = NumberRange.new(1.2, 2.0),
+		RotSpeed = NumberRange.new(-260, 260), Transparency = ciag(0, 0, 0.8, 0.1, 1, 1) })
+	sn.wybuch2 = emiter(przyS, { Size = ciag(0, 0.16 * s, 1, 0.06 * s), Speed = NumberRange.new(3 * s, 7 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(1.0, 1.8),
+		LightEmission = 0.3, Color = ColorSequence.new(SWIATLO), Transparency = ciag(0, 0, 0.5, 0.5, 0.7, 0.1, 1, 1) })
+	sn.opad = emiter(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1 * s, 2 * s),
+		Acceleration = Vector3.new(0, -0.5 * s, 0), Lifetime = NumberRange.new(2.4, 3.4), LightEmission = 0.2,
+		Size = ciag(0, 0.14 * s, 1, 0.1 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1) })
+	sn.opad2 = liscie(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1 * s, 1.8 * s),
+		Acceleration = Vector3.new(0, -0.6 * s, 0), Lifetime = NumberRange.new(2.6, 3.6), RotSpeed = NumberRange.new(-140, 140),
+		Size = ciag(0, 0.2 * s, 1, 0.16 * s), Transparency = ciag(0, 1, 0.1, 0, 0.85, 0.1, 1, 1) })
+	roj(sn, f, s, 12, { nazwa = "Swietlik", roz = { 0.16, 0.22 }, neon = true, smuga = 0.45, blask = 0.3, h = { -0.5, 1.4 } })
+	sn.dzw = { "czar", 0.3, 1.5 }
+	return sn
+end
+
+-- Bagno („bagno bulgocze”): bąbelki pękają u czubka, na skorupie nabrzmiewają bąble, z czubka sączy się mgła, a z gniazda
+-- pełznie nisko nad ziemią; wokół skorupy wznoszą się po spirali półprzezroczyste bąble; wybuch to plusk szlamu i chmura
+-- bąbli; od Epic bąble w barwie rzadkości wznoszą się z bagna wokół peta
+MOTYWY.bagno = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local s = j.skala
+	local BANKA, LIMONKA = Color3.fromRGB(196, 255, 150), Color3.fromRGB(150, 236, 70)
+	local MGLA, BLOTO = Color3.fromRGB(176, 214, 168), Color3.fromRGB(96, 150, 70)
+	local sn = nowyMotyw(BANKA, { krycie = 0.75, wznos = 0.3, dol = -1.1, gora = 1.7, lejek = 0.85, rosnie = true, tempo = 0.45 })
+	local M = miejscaMotywu(j, f, x)
+	M.niebo.CFrame = j.korzen.CFrame * CFrame.new(0, 0.2 * s, 0) -- bąble wznoszą się z ziemi zamiast opadać
+	sn.osyp = emiter(M.gora, { Texture = PIERSCIEN, Size = ciag(0, 0.06 * s, 0.7, 0.2 * s, 1, 0.28 * s), Speed = NumberRange.new(1 * s, 2.2 * s),
+		Drag = 1.5, SpreadAngle = Vector2.new(60, 60), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, 1 * s, 0),
+		Lifetime = NumberRange.new(0.5, 0.9), LightEmission = 0.3, Color = ColorSequence.new(BANKA, LIMONKA),
+		Transparency = ciag(0, 0.1, 0.85, 0.25, 1, 1) })
+	sn.oblok = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.6 * s), Speed = NumberRange.new(0.8 * s, 1.8 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.6, 1.0), Color = ColorSequence.new(MGLA),
+		Transparency = ciag(0, 0.35, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
+	sn.para = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.8 * s, 1, 2.8 * s), Speed = NumberRange.new(0.6 * s, 1.4 * s), Drag = 1.2,
+		SpreadAngle = Vector2.new(25, 25), EmissionDirection = Enum.NormalId.Top, Lifetime = NumberRange.new(1.4, 2.2),
+		Color = ColorSequence.new(MGLA, Color3.fromRGB(150, 200, 140)), Transparency = ciag(0, 1, 0.25, 0.3, 1, 1),
+		RotSpeed = NumberRange.new(-20, 20), Rotation = NumberRange.new(0, 360) })
+	sn.nalot = emiter(M.skorupa, { Texture = PIERSCIEN, Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+		Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.7, 1.3), LightEmission = 0.3, Color = ColorSequence.new(BANKA, LIMONKA),
+		Size = ciag(0, 0, 0.85, 0.22 * s, 1, 0.3 * s), Transparency = ciag(0, 0.2, 0.85, 0.25, 1, 1) })
+	sn.grunt = emiter(M.gniazdo, { Texture = DYM, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.4 * s, 1 * s),
+		SpreadAngle = Vector2.new(75, 75), Drag = 1, Acceleration = Vector3.new(0, -0.15 * s, 0), Lifetime = NumberRange.new(1.8, 2.6),
+		Color = ColorSequence.new(MGLA), Size = ciag(0, 1.2 * s, 1, 3.4 * s), Transparency = ciag(0, 1, 0.3, 0.5, 1, 1),
+		RotSpeed = NumberRange.new(-15, 15), Rotation = NumberRange.new(0, 360) })
+	sn.tempa = { para = { 5, 8 }, grunt = { 4, 7 } }
+	sn.wybuch = emiter(przyS, { Size = ciag(0, 0.2 * s, 1, 0.08 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -9 * s, 0), Lifetime = NumberRange.new(0.8, 1.4),
+		LightEmission = 0.1, Color = ColorSequence.new(LIMONKA, BLOTO), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
+	sn.wybuch2 = emiter(przyS, { Texture = PIERSCIEN, Size = ciag(0, 0.1 * s, 0.8, 0.34 * s, 1, 0.42 * s), Speed = NumberRange.new(2 * s, 5 * s),
+		Drag = 3, SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, 1.2 * s, 0), Lifetime = NumberRange.new(0.9, 1.5),
+		LightEmission = 0.3, Color = ColorSequence.new(BANKA), Transparency = ciag(0, 0.1, 0.85, 0.25, 1, 1) })
+	sn.opad = emiter(M.niebo, { Texture = PIERSCIEN, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.8 * s, 1.6 * s),
+		Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(2.2, 3.2), LightEmission = 0.3,
+		Size = ciag(0, 0.08 * s, 0.8, 0.24 * s, 1, 0.32 * s), Transparency = ciag(0, 1, 0.1, 0.1, 0.85, 0.25, 1, 1) })
+	roj(sn, f, s, 10, { nazwa = "Babel", roz = { 0.2, 0.34 } })
+	sn.dzw = { "plusk", 0.45, 0.8 }
+	return sn
+end
+
+-- Dżungla („dżungla kwitnie”): pyłek prószy z czubka, na skorupie rozkwitają różowe i pomarańczowe kropki, złoty pyłek
+-- unosi się z czubka, z gniazda podrywają się liście, wokół skorupy krążą motyle; wybuch płatków, pyłku i liści;
+-- od Epic pyłek w barwie rzadkości i liście z góry
+MOTYWY.dzungla = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local s = j.skala
+	local PYLEK, ROZ = Color3.fromRGB(255, 214, 70), Color3.fromRGB(255, 104, 186)
+	local POMAR, TURKUS = Color3.fromRGB(255, 150, 50), Color3.fromRGB(70, 200, 255)
+	local sn = nowyMotyw(PYLEK, { buja = 0.45, tempo = 0.55 })
+	local M = miejscaMotywu(j, f, x)
+	sn.osyp = emiter(M.gora, { Size = ciag(0, 0.13 * s, 1, 0.06 * s), Speed = NumberRange.new(1.2 * s, 2.6 * s), Drag = 2,
+		SpreadAngle = Vector2.new(70, 70), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -2.5 * s, 0),
+		Lifetime = NumberRange.new(0.8, 1.3), LightEmission = 0.2, Color = ColorSequence.new(PYLEK, POMAR),
+		Transparency = ciag(0, 0, 0.8, 0.15, 1, 1) })
+	sn.oblok = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.4 * s, 1, 1.3 * s), Speed = NumberRange.new(0.8 * s, 2 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.5, 0.8), Color = ColorSequence.new(Color3.fromRGB(255, 232, 140)),
+		Transparency = ciag(0, 0.4, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
+	sn.para = emiter(M.gora, { Size = ciag(0, 0, 0.2, 0.11 * s, 1, 0), Speed = NumberRange.new(0.6 * s, 1.4 * s), Drag = 1,
+		SpreadAngle = Vector2.new(40, 40), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, 0.4 * s, 0),
+		Lifetime = NumberRange.new(1.4, 2.2), LightEmission = 0.25, Color = ColorSequence.new(PYLEK),
+		Transparency = ciag(0, 1, 0.2, 0.1, 0.8, 0.3, 1, 1) })
+	sn.nalot = emiter(M.skorupa, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+		Speed = NumberRange.new(0), Lifetime = NumberRange.new(1.2, 2.0), LightEmission = 0.15, Color = ColorSequence.new(ROZ, POMAR),
+		Size = ciag(0, 0, 0.25, 0.24 * s, 0.8, 0.18 * s, 1, 0), Transparency = ciag(0, 0.05, 0.8, 0.2, 1, 1) })
+	sn.grunt = liscie(M.gniazdo, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.2 * s, 2.4 * s), Drag = 0.8,
+		Acceleration = Vector3.new(0, 0.3 * s, 0), Lifetime = NumberRange.new(1.1, 1.7), RotSpeed = NumberRange.new(-180, 180),
+		Size = ciag(0, 0, 0.2, 0.17 * s, 1, 0.12 * s), Transparency = ciag(0, 1, 0.15, 0, 0.8, 0.2, 1, 1) })
+	sn.tempa = { para = { 6, 9 }, grunt = { 4, 7 } }
+	sn.wybuch = emiter(przyS, { Size = ciag(0, 0.2 * s, 1, 0.1 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -4 * s, 0), Lifetime = NumberRange.new(1.0, 1.8),
+		LightEmission = 0.15, Color = ColorSequence.new(ROZ, PYLEK), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
+	sn.wybuch2 = liscie(przyS, { Size = ciag(0, 0.24 * s, 1, 0.16 * s), Speed = NumberRange.new(4 * s, 8 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -5 * s, 0), Lifetime = NumberRange.new(1.2, 2.0),
+		RotSpeed = NumberRange.new(-260, 260), Transparency = ciag(0, 0, 0.8, 0.1, 1, 1) })
+	sn.opad = emiter(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1 * s, 2 * s),
+		Acceleration = Vector3.new(0, -0.5 * s, 0), Lifetime = NumberRange.new(2.4, 3.4), LightEmission = 0.2,
+		Size = ciag(0, 0.12 * s, 1, 0.08 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1) })
+	sn.opad2 = liscie(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1 * s, 1.8 * s),
+		Acceleration = Vector3.new(0, -0.6 * s, 0), Lifetime = NumberRange.new(2.6, 3.6), RotSpeed = NumberRange.new(-140, 140),
+		Size = ciag(0, 0.2 * s, 1, 0.16 * s), Transparency = ciag(0, 1, 0.1, 0, 0.85, 0.1, 1, 1) })
+	motyle(sn, f, s, { ROZ, POMAR, TURKUS, PYLEK, ROZ, TURKUS, POMAR, PYLEK })
+	sn.dzw = { "brzdek", 0.35, 1.2 }
+	return sn
+end
+
+-- Pustynia („piasek i żar”): piasek sypie się z czubka, na skorupie żarzy się żar, z czubka wzlatują iskry żaru, piasek
+-- podrywa się z gniazda, wokół skorupy wiruje piaskowy wir (lejek, wąski u dołu); wybuch piasku i iskier;
+-- od Epic złoty piasek w barwie rzadkości z góry
+MOTYWY.pustynia = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local s = j.skala
+	local PIASEK, PIASEK2 = Color3.fromRGB(242, 204, 128), Color3.fromRGB(214, 160, 90)
+	local ZAR, ZLOTO = Color3.fromRGB(255, 120, 40), Color3.fromRGB(255, 196, 60)
+	local sn = nowyMotyw(PIASEK, { wznos = 0.55, dol = -1.4, gora = 1.5, lejek = 0.5, tempo = 1.7, buja = 0 })
+	local M = miejscaMotywu(j, f, x)
+	sn.osyp = emiter(M.gora, { Size = ciag(0, 0.1 * s, 1, 0.06 * s), Speed = NumberRange.new(0.8 * s, 2.2 * s), Drag = 1,
+		SpreadAngle = Vector2.new(55, 55), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -10 * s, 0),
+		Lifetime = NumberRange.new(0.6, 1.0), LightEmission = 0, Color = ColorSequence.new(PIASEK, PIASEK2),
+		Transparency = ciag(0, 0, 0.8, 0.1, 1, 1) })
+	sn.oblok = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.5 * s), Speed = NumberRange.new(1 * s, 2.2 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.45, 0.75), Color = ColorSequence.new(Color3.fromRGB(236, 206, 150)),
+		Transparency = ciag(0, 0.3, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
+	sn.para = emiter(M.gora, { Size = ciag(0, 0.12 * s, 1, 0), Speed = NumberRange.new(1 * s, 2.2 * s), Drag = 1.2,
+		SpreadAngle = Vector2.new(30, 30), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, 0.8 * s, 0),
+		Lifetime = NumberRange.new(1.0, 1.6), LightEmission = 0.35, Color = ColorSequence.new(ZLOTO, ZAR),
+		Transparency = ciag(0, 0, 0.5, 0.3, 0.6, 0, 1, 1) })
+	sn.nalot = emiter(M.skorupa, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+		Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.8, 1.4), LightEmission = 0.35, Color = ColorSequence.new(ZLOTO, ZAR),
+		Size = ciag(0, 0, 0.2, 0.18 * s, 1, 0), Transparency = ciag(0, 0.1, 0.5, 0.4, 0.7, 0.1, 1, 1) })
+	sn.grunt = emiter(M.gniazdo, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.4 * s, 2.8 * s), Drag = 1,
+		SpreadAngle = Vector2.new(30, 30), Acceleration = Vector3.new(0, -2 * s, 0), Lifetime = NumberRange.new(1.0, 1.5),
+		Color = ColorSequence.new(PIASEK, PIASEK2), Size = ciag(0, 0, 0.15, 0.12 * s, 1, 0.06 * s), Transparency = ciag(0, 1, 0.15, 0.1, 0.8, 0.3, 1, 1) })
+	sn.tempa = { para = { 8, 12 }, grunt = { 14, 22 } }
+	sn.wybuch = emiter(przyS, { Size = ciag(0, 0.18 * s, 1, 0.08 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -8 * s, 0), Lifetime = NumberRange.new(1.0, 1.6),
+		LightEmission = 0, Color = ColorSequence.new(PIASEK, PIASEK2), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
+	sn.wybuch2 = emiter(przyS, { Size = ciag(0, 0.14 * s, 1, 0), Speed = NumberRange.new(2 * s, 5 * s), Drag = 2,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, 1.5 * s, 0), Lifetime = NumberRange.new(1.0, 1.7),
+		LightEmission = 0.4, Color = ColorSequence.new(ZLOTO, ZAR), Transparency = ciag(0, 0, 0.6, 0.2, 1, 1) })
+	sn.opad = emiter(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1.4 * s, 2.4 * s),
+		Acceleration = Vector3.new(0, -1 * s, 0), Lifetime = NumberRange.new(2.2, 3.2), LightEmission = 0.2,
+		Size = ciag(0, 0.09 * s, 1, 0.07 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1) })
+	roj(sn, f, s, 16, { nazwa = "Ziarno", roz = { 0.08, 0.14 }, smuga = 0.3, r = { 1.3, 1.9 } })
+	sn.dzw = { "swist", 0.4, 0.75 }
+	return sn
+end
+
 local function fx(j: any)
 	local s = j.skala
 	local f = Instance.new("Folder")
@@ -328,18 +658,6 @@ local function fx(j: any)
 		x.slupy[i] = { b = b, szer = szer }
 	end
 	-- cząstki
-	local function emiter(rodzic: Instance, w: any): ParticleEmitter
-		local e: any = Instance.new("ParticleEmitter")
-		e.Enabled = false
-		e.Rate = 0
-		e.LightInfluence = 0
-		e.Texture = KULA
-		for k, v in w do
-			e[k] = v
-		end
-		e.Parent = rodzic
-		return e
-	end
 	x.iskry = emiter(przyS, { Size = ciag(0, 0.34 * s, 0.6, 0.2 * s, 1, 0), Speed = NumberRange.new(6 * s, 12 * s), Drag = 4,
 		SpreadAngle = Vector2.new(180, 180), Lifetime = NumberRange.new(0.5, 1.1), LightEmission = 0.35,
 		Transparency = ciag(0, 0.1, 0.7, 0.2, 1, 1), Orientation = Enum.ParticleOrientation.VelocityParallel, Squash = ciag(0, -0.8, 1, 0) })
@@ -392,80 +710,22 @@ local function fx(j: any)
 		t.Parent = p
 		x.wstegi[i] = { p = p, t = t }
 	end
-	-- Paweł 21.12 (jajko Gór, plan Gór §5 „Scenka wyklucia”): śnieżne akcenty — tylko jajko z czapą śniegu (Cap).
-	-- Osyp z czapy przy kliknięciu, szron na skorupie, zimna para z czubka i śnieg unoszący się z gniazda, zamieć płatków
-	-- wokół skorupy (z bieli w barwę rzadkości), wybuch śniegu, od Epic opad płatków. Same miękkie kulki, bez gwiazdek.
-	if j.czapa then
-		local SNIEG, LOD = Color3.fromRGB(244, 250, 255), Color3.fromRGB(150, 214, 255)
-		local sn: any = { moc = 0, mocCel = 0, ciasno = 0, kol = SNIEG, kolCel = SNIEG, platki = {} }
-		x.snieg = sn
-		local gora = Instance.new("Attachment")
-		gora.Position = Vector3.new(0, j.czapa.rel.Position.Y - j.srodekY + 0.15 * s, 0)
-		gora.Parent = x.srodek
-		sn.osyp = emiter(gora, { Size = ciag(0, 0.24 * s, 1, 0.12 * s), Speed = NumberRange.new(1.6 * s, 3.2 * s), Drag = 1.2,
-			SpreadAngle = Vector2.new(70, 70), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -9 * s, 0),
-			Lifetime = NumberRange.new(0.6, 1.0), LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD),
-			Transparency = ciag(0, 0, 0.8, 0.15, 1, 1) })
-		sn.oblok = emiter(gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.5 * s), Speed = NumberRange.new(1 * s, 2.2 * s), Drag = 3,
-			SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.45, 0.75), Color = ColorSequence.new(BIEL),
-			Transparency = ciag(0, 0.25, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
-		sn.para = emiter(gora, { Texture = DYM, Size = ciag(0, 0.7 * s, 1, 2.4 * s), Speed = NumberRange.new(1.2 * s, 2.4 * s), Drag = 1.5,
-			SpreadAngle = Vector2.new(20, 20), EmissionDirection = Enum.NormalId.Top, Lifetime = NumberRange.new(0.9, 1.4),
-			Color = ColorSequence.new(Color3.fromRGB(236, 248, 255), Color3.fromRGB(196, 230, 255)), Transparency = ciag(0, 1, 0.2, 0.35, 1, 1),
-			RotSpeed = NumberRange.new(-30, 30), Rotation = NumberRange.new(0, 360) })
-		local skor = czesc("SzronSkorupy", f)
-		skor.Size = Vector3.new(1.9, 2.5, 1.9) * s
-		skor.CFrame = x.srodek.CFrame
-		sn.szron = emiter(skor, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
-			Speed = NumberRange.new(0), Lifetime = NumberRange.new(1.2, 2.0), LightEmission = 0.25, Color = ColorSequence.new(BIEL, LOD),
-			Size = ciag(0, 0, 0.2, 0.22 * s, 0.8, 0.16 * s, 1, 0), Transparency = ciag(0, 0.1, 0.8, 0.2, 1, 1) })
-		local zaspa = czesc("Zaspa", f)
-		zaspa.Size = Vector3.new(3.4 * s, 0.1, 3.4 * s)
-		zaspa.CFrame = j.korzen.CFrame * CFrame.new(0, 0.15 * s, 0)
-		sn.zaspa = emiter(zaspa, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.2 * s, 2.6 * s), Drag = 0.8,
-			Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(1.0, 1.6), LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD),
-			Size = ciag(0, 0, 0.2, 0.2 * s, 1, 0), Transparency = ciag(0, 1, 0.15, 0.1, 0.8, 0.3, 1, 1) })
-		sn.wybuch = emiter(przyS, { Size = ciag(0, 0.2 * s, 1, 0.08 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
-			SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -6 * s, 0), Lifetime = NumberRange.new(1.0, 1.8),
-			LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
-		local niebo = czesc("OpadPlatkow", f)
-		niebo.Size = Vector3.new(6 * s, 0.1, 5 * s)
-		niebo.CFrame = j.korzen.CFrame * CFrame.new(0, j.srodekY + 5 * s, 0)
-		sn.opad = emiter(niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1.2 * s, 2.2 * s),
-			Acceleration = Vector3.new(0, -0.8 * s, 0), Lifetime = NumberRange.new(2.4, 3.4), LightEmission = 0.1,
-			Size = ciag(0, 0.12 * s, 1, 0.1 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1),
-			RotSpeed = NumberRange.new(-60, 60) })
-		-- zamieć: pula płatków krążących wokół skorupy, każdy ze smugą wiatru
-		for i = 1, 14 do
-			local p = czesc("Zamiec", f)
-			p.Shape = Enum.PartType.Ball
-			p.Size = Vector3.one * los(0.12, 0.2) * s
-			p.Color = SNIEG
-			local g, d = Instance.new("Attachment"), Instance.new("Attachment")
-			g.Position, d.Position = Vector3.new(0, 0.05 * s, 0), Vector3.new(0, -0.05 * s, 0)
-			g.Parent, d.Parent = p, p
-			local tr = Instance.new("Trail")
-			tr.Attachment0, tr.Attachment1 = g, d
-			tr.Lifetime, tr.FaceCamera = 0.28, true
-			tr.LightEmission, tr.LightInfluence = 0.15, 0
-			tr.Transparency = ciag(0, 0.35, 1, 1)
-			tr.Color = ColorSequence.new(SNIEG)
-			tr.Enabled = false
-			tr.Parent = p
-			sn.platki[i] = { c = p, t = tr, kat = los(0, math.pi * 2), wir = los(2.6, 3.6), r = los(1.35, 1.95), h = los(-1.1, 1.0),
-				fal = los(1.5, 3), prog = (i - 1) / 14 * 0.7, mix = los(0.55, 1) }
-		end
+	-- motyw krainy (Paweł 21.12): Góry — śnieg z czapy, inne krainy — swój motyw (MOTYWY); bez motywu scenka jak dawniej
+	local motyw = MOTYWY[if j.czapa then "gory" else (j.kraina or "")]
+	if motyw then
+		x.mot = motyw(j, f, x, przyS)
 	end
 	f.Parent = workspace
 end
 
--- zamieć Gór co klatkę: krąg płatków gęstnieje z mocą, przy ładowaniu się zacieśnia, po wybuchu rozlatuje się na boki
-local function krokSniegu(j: any, t: number, dt: number)
-	local sn = j.x.snieg
+-- rój motywu co klatkę (zamieć Gór, świetliki, bąble, motyle, piasek): gęstnieje z mocą, przy ładowaniu się zacieśnia,
+-- po wybuchu rozlatuje się na boki
+local function krokMotywu(j: any, t: number, dt: number)
+	local sn = j.x.mot
 	if not sn then
 		return
 	end
-	local s, root = j.skala, j.korzen.CFrame
+	local s, root, R = j.skala, j.korzen.CFrame, sn.ruch
 	sn.moc = lerp(sn.moc, sn.mocCel, 1 - math.exp(-4 * dt))
 	sn.kol = sn.kol:Lerp(sn.kolCel, 1 - math.exp(-3 * dt))
 	local boom = if sn.boomT then t - sn.boomT else -1
@@ -474,21 +734,59 @@ local function krokSniegu(j: any, t: number, dt: number)
 		if boom >= 0 then
 			widac *= 1 - zacisk(boom / 0.8)
 		end
+		local u = 0
+		if R.wznos > 0 then -- bąble i piasek: wznoszą się po spirali od dołu, u góry gasną i zaczynają od nowa
+			u = (t * R.wznos * p.fal / 2.25 + p.prog * 5) % 1
+			widac *= zacisk(u / 0.12) * zacisk((1 - u) / 0.12)
+		end
 		if widac > 0.02 then
-			p.kat += dt * p.wir * (0.6 + 1.4 * sn.moc + 1.2 * sn.ciasno)
+			p.kat += dt * p.wir * (0.6 + 1.4 * sn.moc + 1.2 * sn.ciasno) * R.tempo
 			local r = p.r * s * lerp(1.1, 0.78, sn.ciasno)
-			local y = j.srodekY + (p.h + 0.2 * math.sin(t * p.fal + i)) * s
+			local h = p.h + R.buja * math.sin(t * p.fal + i)
+			if R.wznos > 0 then
+				h = lerp(R.dol, R.gora, u) + 0.08 * math.sin(t * p.fal * 2 + i)
+				r *= lerp(R.lejek, 1, u)
+			end
+			local y = j.srodekY + h * s
 			if boom >= 0 then
 				r += wyjscie(boom / 0.8) * 5 * s
 				y += boom * 1.2 * s
 			end
-			p.c.CFrame = root * CFrame.new(math.cos(p.kat) * r, y, math.sin(p.kat) * r)
-			p.c.Transparency = 1 - 0.95 * widac
-			p.c.Color = Color3.fromRGB(244, 250, 255):Lerp(sn.kol, p.mix)
-			p.t.Enabled = widac > 0.3
-		elseif p.t.Enabled or p.c.Transparency < 1 then
+			local poz = Vector3.new(math.cos(p.kat) * r, y, math.sin(p.kat) * r)
+			local krycie = R.krycie * widac
+			if R.mrug > 0 then -- świetliki mrugają, każdy w swoim rytmie
+				krycie *= 0.2 + 0.8 * (0.5 + 0.5 * math.sin(t * R.mrug * p.fal + i * 2.3)) ^ 2
+			end
+			local kol = (p.baza or sn.baza):Lerp(sn.kol, p.mix)
+			if p.skrzydla then -- motyl: przodem w kierunku lotu, skrzydła trzepoczą na zawiasie wzdłuż ciała
+				local cf = root * CFrame.lookAt(poz, poz + Vector3.new(-math.sin(p.kat), 0.15 * math.cos(t * p.fal), math.cos(p.kat)))
+				p.c.CFrame = cf
+				local mach = 0.25 + 0.75 * math.sin(t * p.trzep + i)
+				for k, sk in p.skrzydla do
+					local st = if k == 1 then 1 else -1
+					sk.c.CFrame = cf * CFrame.Angles(0, 0, st * mach) * CFrame.new(st * sk.c.Size.X / 2, 0, 0)
+					sk.c.Transparency = 1 - krycie
+					sk.c.Color = kol
+				end
+			else
+				p.c.CFrame = root * CFrame.new(poz)
+				p.c.Color = kol
+				if R.rosnie then -- bąbel rośnie w drodze w górę
+					p.c.Size = p.roz * lerp(0.6, 1.25, u)
+				end
+			end
+			p.c.Transparency = 1 - krycie
+			if p.t then
+				p.t.Enabled = widac > 0.3
+			end
+		elseif p.c.Transparency < 1 or (p.t and p.t.Enabled) then
 			p.c.Transparency = 1
-			p.t.Enabled = false
+			if p.t then
+				p.t.Enabled = false
+			end
+			for _, sk in p.skrzydla or {} do
+				sk.c.Transparency = 1
+			end
 		end
 	end
 end
@@ -709,74 +1007,87 @@ local function krokFx(j: any, t: number, dt: number)
 			w.b.Width0, w.b.Width1 = 0, 0
 		end
 	end
-	krokSniegu(j, t, dt)
+	krokMotywu(j, t, dt)
 end
 
 local function blysk(j: any, r: number)
 	j.x.blyskT, j.x.blyskR = os.clock(), r
 end
 
--- jajko Gór: osyp śniegu z czapy przy kliknięciu, od drugiego etapu szron rośnie na skorupie
-local function sniegKlik(j: any, i: number, et: number)
-	local sn = j.x and j.x.snieg
+-- kliknięcie: osyp i obłok z czubka, od drugiego etapu nalot na skorupie (Góry: śnieg z czapy i szron)
+local function motywKlik(j: any, i: number, et: number)
+	local sn = j.x and j.x.mot
 	if not sn then
 		return
 	end
 	sn.osyp:Emit(10 + 3 * i)
 	sn.oblok:Emit(3)
 	if et >= 2 then
-		sn.szron:Emit(14 + 4 * i)
+		sn.nalot:Emit(14 + 4 * i)
 	end
 end
 
--- etapy: 3 — zimna para z czubka, śnieg z gniazda w górę, zamieć; 4 — zamieć gęstnieje i bierze barwę rzadkości
-local function sniegEtap(j: any, nr: number)
-	local sn = j.x and j.x.snieg
+-- etapy: 3 — para z czubka, coś z gniazda w górę, rój; 4 — rój gęstnieje i bierze barwę rzadkości
+local function motywEtap(j: any, nr: number)
+	local sn = j.x and j.x.mot
 	if not sn then
 		return
 	end
 	if nr == 3 then
 		sn.mocCel = 0.5
-		sn.para.Rate, sn.para.Enabled = 6, true
-		sn.zaspa.Rate, sn.zaspa.Enabled = 12, true
+		sn.para.Rate, sn.para.Enabled = sn.tempa.para[1], true
+		sn.grunt.Rate, sn.grunt.Enabled = sn.tempa.grunt[1], true
 	elseif nr >= 4 then
 		sn.mocCel = 1
-		sn.para.Rate = 9
-		sn.zaspa.Rate = 20
+		sn.para.Rate = sn.tempa.para[2]
+		sn.grunt.Rate = sn.tempa.grunt[2]
 		if j.w.ranga > 0 then
 			sn.kolCel = jasniej(j.w.kol, 0.15)
-			local cs = ColorSequence.new(BIEL, sn.kolCel)
+			local cs = ColorSequence.new(sn.smuga or BIEL, sn.kolCel)
 			for _, p in sn.platki do
-				p.t.Color = cs
+				if p.t then
+					p.t.Color = cs
+				end
 			end
 		end
 	end
 end
 
-local function sniegBoom(j: any)
-	local sn = j.x and j.x.snieg
+local function motywBoom(j: any)
+	local sn = j.x and j.x.mot
 	if not sn then
 		return
 	end
 	sn.boomT = os.clock()
 	sn.mocCel = 0
-	sn.para.Enabled, sn.zaspa.Enabled = false, false
+	sn.para.Enabled, sn.grunt.Enabled = false, false
 	sn.wybuch:Emit(30 + 8 * j.w.ranga)
 	sn.osyp:Emit(14)
+	if sn.wybuch2 then
+		sn.wybuch2:Emit(10 + 4 * j.w.ranga)
+	end
 end
 
--- od Epic: opad płatków śniegu w bieli i barwie rzadkości (zamiast zwykłego konfetti nad pupilem)
-local function sniegOpad(j: any, wlacz: boolean)
-	local sn = j.x and j.x.snieg
+-- od Epic: opad motywu w bieli i barwie rzadkości (zamiast zwykłego konfetti nad pupilem), do tego opad2 (np. liście)
+local function motywOpad(j: any, wlacz: boolean)
+	local sn = j.x and j.x.mot
 	if not sn then
 		return
 	end
 	if wlacz then
+		local r = j.w.ranga - 3
 		sn.opad.Color = ColorSequence.new(BIEL, jasniej(j.w.kol, 0.2))
-		sn.opad:Emit(18 + 10 * (j.w.ranga - 3))
-		sn.opad.Rate, sn.opad.Enabled = 8 + 6 * (j.w.ranga - 3), true
+		sn.opad:Emit(18 + 10 * r)
+		sn.opad.Rate, sn.opad.Enabled = 8 + 6 * r, true
+		if sn.opad2 then
+			sn.opad2:Emit(6 + 4 * r)
+			sn.opad2.Rate, sn.opad2.Enabled = 3 + 2 * r, true
+		end
 	else
 		sn.opad.Enabled = false
+		if sn.opad2 then
+			sn.opad2.Enabled = false
+		end
 	end
 end
 
@@ -1317,7 +1628,7 @@ local function etap(sc: any, nr: number)
 			j.barwaCel, j.tintCel = j.w.kol, 0.6
 			barwaFx(j, j.w.kol)
 		end
-		sniegEtap(j, nr)
+		motywEtap(j, nr)
 	end
 	local naj = sc.naj
 	if nr == 3 then
@@ -1401,9 +1712,12 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	x.iskry:Emit(ef.iskry)
 	x.kurz:Emit(10)
-	if x.snieg then -- Góry: wybuch śniegu i dźwięk małego dzwonka (plan Gór §5)
-		sniegBoom(j)
-		dzw(sc, "dzingiel", 0.3, 1.7)
+	if x.mot then -- motyw krainy: wybuch (Góry: śnieg i mały dzwonek, plan Gór §5) i dźwięk motywu
+		motywBoom(j)
+		local d = x.mot.dzw
+		if d then
+			dzw(sc, d[1], d[2], d[3])
+		end
 	end
 	x.lampa.Brightness, x.lampaCel = 8, 2.5
 	blyskEkranu(sc, (0.35 + 0.1 * w.ranga) * (if ile > 1 then 0.45 else 1), 0.3)
@@ -1474,7 +1788,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	if w.ranga >= 3 then
 		fala(j, 1, 3 + 0.5 * w.ranga)
-		sniegOpad(j, true)
+		motywOpad(j, true)
 		if sc.kino then
 			sc.N.konfetti(sc.kino, w.kol, ef.konf, 2.8 + 0.5 * (w.ranga - 3))
 		end
@@ -1529,7 +1843,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	x.cel = { promienie = 0.75, luna = 0.6, tlo = if sc.kino then 0.55 else 1 }
 	x.lampaCel = 0.8
 	x.pyl.Rate = 3
-	sniegOpad(j, false)
+	motywOpad(j, false)
 	sc.wyladowane = (sc.wyladowane or 0) + 1
 	if sc.wyladowane == ile then
 		swiat(sc, 0.15, 0.6)
@@ -1717,7 +2031,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			for n, e in sc.jajka do
 				e.klik, e.nr = os.clock() + (n - 1) * 0.05, i
 				e.x.iskry:Emit(2 + 2 * i)
-				sniegKlik(e, i, et)
+				motywKlik(e, i, et)
 			end
 			if et ~= sc.etap then
 				sc.etap = et
@@ -1748,8 +2062,8 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			for _, e in sc.jajka do
 				e.amp, e.blaskCel, e.roz = lerp(7.5, 11.5, u), lerp(1.7, 2.4, u), lerp(0.045, 0.15, u)
 				e.x.zbior:Emit(if e.w.ranga >= 3 then 4 else 2)
-				if e.x.snieg then
-					e.x.snieg.ciasno = u -- zamieć Gór zacieśnia się wokół skorupy
+				if e.x.mot then
+					e.x.mot.ciasno = u -- rój motywu (zamieć Gór, świetliki, bąble…) zacieśnia się wokół skorupy
 				end
 				if math.random() < 0.3 + 0.12 * e.w.ranga then
 					piorun(e, los(0.9, 1.5) * (1 + 0.08 * e.w.ranga))

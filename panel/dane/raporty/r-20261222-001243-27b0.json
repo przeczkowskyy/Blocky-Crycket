@@ -1,0 +1,29 @@
+{
+ "id": "r-20261222-001243-27b0",
+ "tytul": "Jajko: Pustynia — własne efekty otwierania",
+ "opis_md": "Jajko Pustyni ma już w scence wyklucia własne efekty otwierania, tak jak Peak Egg Gór (Twoje polecenie z 21.12). Motyw: **piasek i żar**.\n\n**Co widać w scence:**\n- przy każdym kliknięciu: z czubka sypie się piasek z kurzem, a na skorupie żarzy się żar;\n- od trzeciego kliknięcia: z czubka wzlatują iskry żaru, z gniazda podrywa się piasek, a wokół jaja kręci się piaskowy wir (lejek wąski u dołu), który przybiera barwę rzadkości;\n- przy wybuchu: piasek i iskry oraz dźwięk wiatru;\n- od Epic nad petem: złoty piasek w barwie rzadkości.\n\n**Filmy:** pierwszy to Legendary (Little Sphinx), drugi Epic (Sun Scarab). Oba nagrane w Play, w konsoli bez błędów, 60 kl./s.\n\nWygląd Gór się nie zmienił. Nic nowego nie trzeba wgrywać: liście i bąble to grafiki już wgrane, dźwięki pochodzą z arkusza gry.\nOcena wszystkich czterech krain to jedno pytanie w sejfie: **Pytania otwarte #272**. Opis motywów: notatka „Efekty otwierania jajek krain”.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T00:12:43+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/WyklucieCandy.luau",
+   "etykieta": "Scenka wyklucia"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Efekty otwierania jajek krain (propozycja).md",
+   "etykieta": "Motywy krain"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

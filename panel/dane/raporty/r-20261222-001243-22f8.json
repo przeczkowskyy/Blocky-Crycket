@@ -1,0 +1,29 @@
+{
+ "id": "r-20261222-001243-22f8",
+ "tytul": "Jajko: Dżungla — własne efekty otwierania",
+ "opis_md": "Jajko Dżungli ma już w scence wyklucia własne efekty otwierania, tak jak Peak Egg Gór (Twoje polecenie z 21.12). Motyw: **pyłek i motyle**.\n\n**Co widać w scence:**\n- przy każdym kliknięciu: z czubka prószy złoty pyłek, a na skorupie rozkwitają różowe i pomarańczowe kropki;\n- od trzeciego kliknięcia: pyłek wzlatuje z czubka, z gniazda podrywają się liście, a wokół jaja krąży 8 motyli trzepoczących skrzydłami, które przybierają odcień rzadkości;\n- przy wybuchu: płatki, pyłek, liście i dźwięk „brzdęk”;\n- od Epic nad petem: pyłek w barwie rzadkości i zielone liście.\n\n**Filmy:** pierwszy to Legendary (Jaguar Cub), drugi Epic (Ruin Idol). Oba nagrane w Play, w konsoli bez błędów, 60 kl./s.\n\nWygląd Gór się nie zmienił. Nic nowego nie trzeba wgrywać: liście i bąble to grafiki już wgrane, dźwięki pochodzą z arkusza gry.\nOcena wszystkich czterech krain to jedno pytanie w sejfie: **Pytania otwarte #272**. Opis motywów: notatka „Efekty otwierania jajek krain”.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T00:12:43+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/WyklucieCandy.luau",
+   "etykieta": "Scenka wyklucia"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Efekty otwierania jajek krain (propozycja).md",
+   "etykieta": "Motywy krain"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}
