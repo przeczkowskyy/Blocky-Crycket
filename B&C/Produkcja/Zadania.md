@@ -27,6 +27,7 @@ tags: [produkcja, zadania]
   - [x] Paweł: ocena efektów umiejętności Gór w próbnych walkach (Play w Studio) · Paweł · #wysoki #gra/bc · ✅ 2026-12-21 (lista zmian do wersji 2; kopczyk do wymiany — D-316)
   - [x] Umiejętności Gór, wersja 2: Pasterz (fala od kostura, owca z powaleniem, wiatr z latarni), świstak (gwizd z echem, unik do nory), yeti (sople z ziemi), baran (klipy); filmy `swiat/gory_potwory/podglad/efekty_<id>.mp4` · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: ocena umiejętności Gór w wersji 2 ([[Pytania otwarte]] #268) · Paweł · #wysoki #gra/bc
+  - [x] Pasterz: Bell Toll w wersji 3 (grzebienie dźwięku) i nowy model kamiennej owcy (polecenie Pawła 21.12); film `swiat/gory_potwory/podglad/efekty_kamienny_pasterz.mp4`, do oceny w #268 · agent Pawła · ✅ 2026-12-21
   - [x] Zastępca kopczyka, szkic 1: Galewing Eagle (`swiat/gory_potwory/podglad/orzel.jpg`) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: orzeł zamiast kopczyka — pasuje? ([[Pytania otwarte]] #267) · Paweł · #wysoki #gra/bc
   - [x] Orzeł: klipy w wersji 1 (9 klipów, film `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`) i efekty dwóch umiejętności (`piora`, `klatka_pior`) · agent Pawła · ✅ 2026-12-21

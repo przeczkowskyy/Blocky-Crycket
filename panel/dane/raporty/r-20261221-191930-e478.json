@@ -1,0 +1,21 @@
+{
+ "id": "r-20261221-191930-e478",
+ "tytul": "Góry: fala dzwonu Pasterza w wersji 3 i nowy model owcy",
+ "opis_md": "Polecenie Pawła z 21.12: lepszy efekt fali z dzwonu i lepszy model baranka.\n\n- **Bell Toll, wersja 3:** po ziemi idą trzy grzebienie dźwięku (drgają jak wykres dźwięku), z dzwonu lecą grubsze pierścienie, przy kocie dźwięk bije w górę.\n- **Kamienna owca:** nowy model z 39 brył — runo, łeb z pyskiem, lodowe ślepia, zakręcone rogi, kopyta, dzwonek na czerwonym sznurze; przed uderzeniem opuszcza łeb.\n- Film z próbnej walki w Play (najpierw dzwon, potem owca). W Studio: Play → przycisk „Fight” przy Kamiennym Pasterzu.\n\nSzczegóły: `swiat/gory_potwory/do_gry/EfektyGor.luau`; owca nadal jest z brył Roblox (bez wgrywania zasobów). Ocena w pytaniu 268.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T19:19:30+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_potwory/do_gry/EfektyGor.luau",
+   "etykieta": "Efekty Gór"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Fala dzwonu i nowa owca Pasterza: zostają, czy coś jeszcze poprawić?",
+ "gra": "bc"
+}

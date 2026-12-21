@@ -381,6 +381,7 @@ Razem ok. 2–3 tygodnie pracy agentów. Pas i przycinarka to działka Karola (D
 - [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-193, D-214, D-271, D-278, D-281, D-285, D-295)
 
 ## Szkice (stan)
+- **21.12.2026 wieczór — Pasterz: Bell Toll w wersji 3 i nowy model kamiennej owcy (polecenie Pawła 21.12; czeka na ocenę, [[Pytania otwarte]] #268):** fala to trzy grzebienie dźwięku drgające jak wykres dźwięku, grubsze pierścienie z dzwonu, przy celu dźwięk bije w górę; owca ma 39 brył (runo, łeb z pyskiem, lodowe ślepia, rogi-ślimaki, kopyta, dzwonek na czerwonym sznurze) i opuszcza łeb przed uderzeniem. Film `swiat/gory_potwory/podglad/efekty_kamienny_pasterz.mp4`.
 - **21.12.2026 — umiejętności, wersja 2 (polecenie Pawła 21.12; czeka na ocenę, [[Pytania otwarte]] #268):** filmy `swiat/gory_potwory/podglad/efekty_<id>.mp4`.
   - **Pasterz — Bell Toll:** stoi w miejscu, bije kosturem w ziemię, dzwon się kołysze; od kostura idzie po ziemi fala (trzy łuki z brązu i lodu, pękająca skała), z dzwonu lecą pierścienie dźwięku; fala przechodzi za cel. Obrażenia i ogłuszenie jak dotąd.
   - **Pasterz — Stone Sheep:** owca wyskakuje z Pasterza, w dwóch susach dobiega do kota i bodzie rogami; kot pada na plecy i wstaje (zablokowana owca nie powala), owca odbija się, otrząsa i rozsypuje.

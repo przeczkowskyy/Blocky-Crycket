@@ -2858,6 +2858,7 @@ Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżn�
 
 ## 268. Paweł: umiejętności Gór w wersji 2 — co zmienić?
 - Filmy z próbnych walk: `swiat/gory_potwory/podglad/efekty_<id>.mp4` (Pasterz, świstak, yeti, baran), wysłane na telefon 21.12. (a) zostają; (b) wskazać umiejętność i co poprawić.
+- **Pasterz po poprawce (21.12 wieczór):** Bell Toll w wersji 3 (grzebienie dźwięku zamiast płaskich łuków) i nowy model kamiennej owcy; nowy film `efekty_kamienny_pasterz.mp4`. (a) zostają; (b) co jeszcze poprawić.
 - **Bell Toll:** fala bije obrażenia i ogłusza, tak jak dotąd w silniku (Pasterz ma już osobny sygnał dzwonem). (a) zostaje; (b) ma dawać Pasterzowi wzmocnienie.
 - **Silnik walki (wspólny):** powalenie kota przez owcę, nora przy uniku świstaka i style „z miejsca” są dziś tylko w próbnej warstwie Studio. (a) przenieść do silnika przy warstwie gry; (b) zostawić jako pokaz.
 Gra: bc

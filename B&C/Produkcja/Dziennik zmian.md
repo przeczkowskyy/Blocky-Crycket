@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+
+## 2026-12-21 19:19 · Claude Code u Pawła (Góry: Bell Toll w wersji 3 i nowy model kamiennej owcy)
+- **Polecenie Pawła (21.12, czat):** „Popraw jeszcze animacje straznika zeby ta fala z dzownka miala lepszy efekt oraz zeby baranek mial lepszy model”. To zlecenie pracy — wygląd czeka na ocenę ([[Pytania otwarte]] #268).
+- **Bell Toll, wersja 3:** zamiast trzech płaskich łuków po ziemi idą trzy grzebienie dźwięku (słupki z pełną stopą i półprzezroczystą taflą, drgają jak wykres dźwięku; wysokość 3,8 / 2,7 / 1,7 studa, brąz i lodowy błękit na zmianę), dzwon bije łuną i dwoma pierścieniami, z dzwonu lecą cztery grubsze pierścienie, skała pęka szerzej (14 płyt). Przy celu dźwięk bije w górę trzema pierścieniami (`dzwon_wielki`).
+- **Kamienna owca, model w wersji 3:** 39 brył zamiast 12 — runo z dziesięciu głazów w trzech tonach, śnieg na grzbiecie, ciemny łeb z pyskiem, lodowe ślepia, rogi-ślimaki z trzech krążków brązu, uszy, nogi z kopytami, ogon, dzwonek na czerwonym sznurze. Łeb, nogi, dzwonek i ogon mają własne osie: owca wyrasta z Pasterza, w drugim susie opuszcza łeb i bodzie rogami; odległość uderzenia poprawiona (stara owca wchodziła w kota). Nadal z brył Roblox, bez wgrywania zasobów.
+- **Sprawdzone:** podgląd klatka po klatce w Edit i próbna walka w Play (ziarno 3, konsola bez błędów); nowy film `swiat/gory_potwory/podglad/efekty_kamienny_pasterz.mp4` (dzwon i owca).
+- **Narzędzie:** `swiat/gory_potwory/do_gry/proba_film.luau` czeka 6 s po starcie walki — scena pokazuje się z opóźnieniem i dwa nagrania złapały samo niebo.
+- **Pliki:** `swiat/gory_potwory/do_gry/EfektyGor.luau` (`OWCA`, `grzebienFali`, `pierscienLot`, `falaDzwonu`, `wDzwonFala`, `owcaBieg`); w Studio `ReplicatedStorage/GoryPotwory/EfektyGor` (`wdroz.py walka`). **Notatki:** [[Góry — plan krainy (propozycja)]] („Szkice (stan)”), [[Pytania otwarte]] #268, [[Zadania]]; `swiat/gory_potwory/README.md`, `DOKUMENTACJA.md`.
+
 ## 2026-12-21 20:10 · Claude Code u Pawła (Góry: orzeł w Studio — próbna walka i film)
 - **Polecenie Pawła (21.12, czat):** „pokaż mi walkę z orłem, jak wyglądają jego umiejętności; jak zaakceptuję, możesz dodawać”. Zgoda na wgranie: „Tak, wgraj” (pytanie agenta o siatkę orła, 21.12) — dotyczy tylko tej siatki. Orzeł nadal jest propozycją ([[Pytania otwarte]] #267); do gry i na mapę nic nie dodane.
 - **Studio:** siatka orła wgrana jako zasób Model (`swiat/gory_potwory/do_gry/zasoby.json`), rig i 9 klipów w `ReplicatedStorage/GoryPotwory`; w próbnych walkach jest dodatkowym przeciwnikiem `orzel_wichroskrzydly` (scena w zagrodzie Windy Pass), kopczyk zostaje na szkicu pasa i w walkach.
