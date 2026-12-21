@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T19:04:04+01:00",
+ "aktualizacja": "2026-12-21T19:05:03+01:00",
  "prace": [
   {
    "id": "gory-fala-dzwonu-owca",
@@ -28,6 +28,25 @@
    "obszary": [
     "swiat/gory_potwory/**",
     "studio:GoryPotwory"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "jajko-gor-w-grze",
+   "tytul": "Jajko Gor i piec petow w grze",
+   "stan": "w_toku",
+   "start": "2026-12-21T19:05:03+01:00",
+   "koniec_szacowany": "2026-12-21T21:05:03+01:00",
+   "aktualizacja": "2026-12-21T19:05:03+01:00",
+   "obszary": [
+    "studio:JajkaBiomowPodglad",
+    "studio:JajkaCandyPodglad",
+    "swiat/pety_proba/**",
+    "swiat/jajka_candy/**",
+    "src/shared/IkonyPetow.luau",
+    "src/client/JajkoKoroweClient.client.luau",
+    "src/server/JajkoKorowe.server.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
