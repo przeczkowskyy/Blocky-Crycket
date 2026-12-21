@@ -1,0 +1,25 @@
+{
+ "id": "r-20261221-193241-036a",
+ "tytul": "Góry: orzeł zamiast kopczyka, efekty orła w wersji 2",
+ "opis_md": "**Orzeł stoi na miejscu kopczyka** (D-317, Paweł 21.12): w Studio jest w trzech zagrodach Windy Pass i w próbnych walkach; kopczyka w Studio już nie ma (model zostaje w repo jako archiwum).\n\n**Efekty w wersji 2 — do oceny (film):**\n- **Icicle Feathers:** uderzenie skrzydeł wyrzuca pierścień wiatru, pięć piór rozkłada się w wachlarz i strzela łukami; dwa skrajne wbijają się w ziemię przy celu, po trafieniu opadają piórka.\n- **Feather Cage:** siedem piór wbija się kolejno wokół celu, między nimi wyrastają lodowe pręty; klatka stoi przez całe ogłuszenie (zamiast pnączy silnika) i na koniec pęka.\n\n**Znane braki:** przy trafieniu krytycznym odrzut silnika wypycha kota na chwilę poza klatkę; liczby orła są robocze (po kopczyku); szkic pasa ma jeszcze starą nazwę strefy.\n\nDo decyzji: set Maga „Windcairn Robes” — pytanie 269.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T19:32:41+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "GoryPotwory",
+   "etykieta": "GoryPotwory"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Góry — plan krainy (propozycja)",
+   "etykieta": "Góry — plan krainy (propozycja)"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}
