@@ -1,0 +1,23 @@
+{
+ "wyjscie": "assets/raw/GorySetyV2",
+ "model": "nano_banana_2_1",
+ "rozdzielczosc": "4k",
+ "referencje": [
+  "assets/refs/KeyArt_ref.jpg",
+  "assets/raw/GorySetyV2/ref/kot_z_gry.jpg"
+ ],
+ "wspolne": "Character lineup for a cartoon cat RPG, {siatka}, full body, standing side by side with empty white space between them, no text, no letters, no numbers, no frames. The body, proportions and face of every cat are exactly those of the hero cat in the SECOND reference image: a chibi blocky cat with a very big boxy head, big dark eyes, cream muzzle, long whiskers, short stubby body, short legs, orange-brown fur and a tail; replace its Egyptian clothes completely. Rendering like the item icons in the following reference images: thick black ink outline, soft painterly shading, glossy highlights, chunky rounded toy-like shapes. Each cat wears the complete armor set from its own reference image, every piece with the same shapes and colors as its icon; the whole face stays open and visible.",
+ "arkusze": {
+  "na_kocie_legendy": {
+   "seed": 4621,
+   "proporcje": "16:9",
+   "siatka": "three cats in one row",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/rz_pasterz.jpg",
+    "assets/raw/GorySetyV2/ref/rz_yeti.jpg",
+    "assets/raw/GorySetyV2/ref/rz_burza.jpg"
+   ],
+   "srodek": "Left cat, a stone guardian warrior wearing the THIRD reference image: slate slab hood with a snow cap and icicles above the open face, dry-stone wall cuirass with a bronze medallion with a cyan spiral, snow-capped mountain peak shoulder pads with tiny pine trees, green cape, red woven belt with bells and a cyan lantern, lilac stone paw mitts, slate boots with snow; the bronze bell hammer in one paw and the cairn stone shield in the other. Middle cat, a yeti hunter archer wearing the FOURTH reference image: white-lilac yeti fur hood with two dark curved horns with white tips and ice brow plates above the open face, open dark coat with ice plate shoulders and red lacing, white fur trim with icicles, ice crystal belt, white clawed paw mitts, white yeti-paw boots, the ice bow held upright in one paw. Right cat, a storm oracle mage wearing the FIFTH reference image: golden mountain-peak crown rising from a dark violet storm cloud with cat ears, long violet-pink robe with white cloud trim and golden lightning edges, golden belt with a violet thunder drum, violet paw mitts with golden bolts, violet cloud boots, the storm cloud staff in one paw. Friendly heroic poses, front three-quarter view."
+  }
+ }
+}

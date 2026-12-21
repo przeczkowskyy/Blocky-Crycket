@@ -1,0 +1,887 @@
+{
+ "wyjscie": "assets/raw/GorySetyV2/ikony",
+ "arkusze": {
+  "gory_wojownik": {
+   "plik": "assets/refs/przedmioty_gory/gory_wojownik.jpg",
+   "rzedy": [
+    7,
+    7,
+    7
+   ]
+  },
+  "gory_zwiadowca": {
+   "plik": "assets/refs/przedmioty_gory/gory_zwiadowca.jpg",
+   "rzedy": [
+    6,
+    6,
+    6
+   ]
+  },
+  "gory_mag": {
+   "plik": "assets/refs/przedmioty_gory/gory_mag.jpg",
+   "rzedy": [
+    6,
+    6,
+    6
+   ]
+  },
+  "unique_kapitan_szef": {
+   "plik": "assets/refs/przedmioty_gory/unique_kapitan_szef.jpg",
+   "rzedy": [
+    7,
+    6
+   ]
+  },
+  "unique_kosmokot": {
+   "plik": "assets/refs/przedmioty_gory/unique_kosmokot.jpg",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "legenda_pasterz": {
+   "plik": "assets/raw/GorySetyV2/legenda_pasterz_s4601.png",
+   "rzedy": [
+    4,
+    3
+   ]
+  },
+  "legenda_yeti": {
+   "plik": "assets/raw/GorySetyV2/legenda_yeti_s4602.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "legenda_burza": {
+   "plik": "assets/raw/GorySetyV2/legenda_burza_s4603.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "epik_dzwonnik": {
+   "plik": "assets/raw/GorySetyV2/epik_dzwonnik_s4604.png",
+   "rzedy": [
+    4,
+    3
+   ]
+  },
+  "epik_skalnik": {
+   "plik": "assets/raw/GorySetyV2/epik_skalnik_s4605.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "epik_orzel": {
+   "plik": "assets/raw/GorySetyV2/epik_orzel_s4606.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "pogodynka": {
+   "plik": "assets/raw/GorySetyV2/pogodynka_s4607.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "wspinacz": {
+   "plik": "assets/raw/GorySetyV2/wspinacz_s4608.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "poprawki": {
+   "plik": "assets/raw/GorySetyV2/poprawki_s4609.png",
+   "rzedy": [
+    4,
+    4,
+    4
+   ]
+  },
+  "poprawki2": {
+   "plik": "assets/raw/GorySetyV2/poprawki2_s4611.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  },
+  "poprawki3": {
+   "plik": "assets/raw/GorySetyV2/poprawki3_s4613.png",
+   "rzedy": [
+    3
+   ]
+  },
+  "poprawki4": {
+   "plik": "assets/raw/GorySetyV2/poprawki4_s4615.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  }
+ },
+ "sety": {
+  "ski_rookie": {
+   "klasa": "Wojownik",
+   "nazwa": "Ski Rookie",
+   "pl": "Narciarz Żółtodziób",
+   "rzadkosc": "Common",
+   "lv": 41,
+   "czesci": {
+    "helm": [
+     "gory_wojownik",
+     0,
+     0
+    ],
+    "klata": [
+     "gory_wojownik",
+     0,
+     1
+    ],
+    "rekawice": [
+     "gory_wojownik",
+     0,
+     2
+    ],
+    "pas": [
+     "gory_wojownik",
+     0,
+     3
+    ],
+    "buty": [
+     "gory_wojownik",
+     0,
+     4
+    ],
+    "bron": [
+     "gory_wojownik",
+     0,
+     5
+    ],
+    "tarcza": [
+     "gory_wojownik",
+     0,
+     6
+    ]
+   }
+  },
+  "highland_herder": {
+   "klasa": "Wojownik",
+   "nazwa": "Highland Herder",
+   "pl": "Baca z Hal",
+   "rzadkosc": "Common",
+   "lv": 43,
+   "czesci": {
+    "helm": [
+     "poprawki",
+     0,
+     0
+    ],
+    "klata": [
+     "gory_wojownik",
+     1,
+     1
+    ],
+    "rekawice": [
+     "gory_wojownik",
+     1,
+     2
+    ],
+    "pas": [
+     "gory_wojownik",
+     1,
+     3
+    ],
+    "buty": [
+     "gory_wojownik",
+     1,
+     4
+    ],
+    "bron": [
+     "poprawki",
+     0,
+     1
+    ],
+    "tarcza": [
+     "gory_wojownik",
+     1,
+     6
+    ]
+   }
+  },
+  "summit_rescuer": {
+   "klasa": "Wojownik",
+   "nazwa": "Summit Rescuer",
+   "pl": "Ratownik Szczytów",
+   "rzadkosc": "Rare",
+   "lv": 45,
+   "czesci": {
+    "helm": [
+     "poprawki",
+     0,
+     2
+    ],
+    "klata": [
+     "gory_wojownik",
+     2,
+     1
+    ],
+    "rekawice": [
+     "poprawki",
+     0,
+     3
+    ],
+    "pas": [
+     "gory_wojownik",
+     2,
+     3
+    ],
+    "buty": [
+     "gory_wojownik",
+     2,
+     4
+    ],
+    "bron": [
+     "gory_wojownik",
+     2,
+     5
+    ],
+    "tarcza": [
+     "gory_wojownik",
+     2,
+     6
+    ]
+   }
+  },
+  "bellhorn_plate": {
+   "klasa": "Wojownik",
+   "nazwa": "Bellhorn Plate",
+   "pl": "Zbroja Dzwonnika",
+   "rzadkosc": "Epic",
+   "lv": 48,
+   "czesci": {
+    "helm": [
+     "poprawki2",
+     0,
+     1
+    ],
+    "klata": [
+     "epik_dzwonnik",
+     0,
+     1
+    ],
+    "rekawice": [
+     "poprawki2",
+     0,
+     2
+    ],
+    "pas": [
+     "epik_dzwonnik",
+     0,
+     3
+    ],
+    "buty": [
+     "epik_dzwonnik",
+     1,
+     0
+    ],
+    "bron": [
+     "epik_dzwonnik",
+     1,
+     1
+    ],
+    "tarcza": [
+     "epik_dzwonnik",
+     1,
+     2
+    ]
+   }
+  },
+  "stone_shepherd": {
+   "klasa": "Wojownik",
+   "nazwa": "Stone Shepherd",
+   "pl": "Kamienny Pasterz",
+   "rzadkosc": "Legendary",
+   "lv": 50,
+   "czesci": {
+    "helm": [
+     "legenda_pasterz",
+     0,
+     0
+    ],
+    "klata": [
+     "poprawki3",
+     0,
+     0
+    ],
+    "rekawice": [
+     "legenda_pasterz",
+     0,
+     2
+    ],
+    "pas": [
+     "legenda_pasterz",
+     0,
+     3
+    ],
+    "buty": [
+     "legenda_pasterz",
+     1,
+     0
+    ],
+    "bron": [
+     "legenda_pasterz",
+     1,
+     1
+    ],
+    "tarcza": [
+     "legenda_pasterz",
+     1,
+     2
+    ]
+   }
+  },
+  "snowboarder": {
+   "klasa": "Zwiadowca",
+   "nazwa": "Snowboarder",
+   "pl": "Deskarz",
+   "rzadkosc": "Common",
+   "lv": 41,
+   "czesci": {
+    "helm": [
+     "gory_zwiadowca",
+     0,
+     0
+    ],
+    "klata": [
+     "gory_zwiadowca",
+     0,
+     1
+    ],
+    "rekawice": [
+     "poprawki4",
+     0,
+     0
+    ],
+    "pas": [
+     "gory_zwiadowca",
+     0,
+     3
+    ],
+    "buty": [
+     "gory_zwiadowca",
+     0,
+     4
+    ],
+    "bron": [
+     "gory_zwiadowca",
+     0,
+     5
+    ]
+   }
+  },
+  "alpine_yodeler": {
+   "klasa": "Zwiadowca",
+   "nazwa": "Alpine Yodeler",
+   "pl": "Jodłujący",
+   "rzadkosc": "Common",
+   "lv": 43,
+   "czesci": {
+    "helm": [
+     "poprawki",
+     1,
+     0
+    ],
+    "klata": [
+     "gory_zwiadowca",
+     1,
+     1
+    ],
+    "rekawice": [
+     "poprawki",
+     2,
+     3
+    ],
+    "pas": [
+     "gory_zwiadowca",
+     1,
+     3
+    ],
+    "buty": [
+     "gory_zwiadowca",
+     1,
+     4
+    ],
+    "bron": [
+     "gory_zwiadowca",
+     1,
+     5
+    ]
+   }
+  },
+  "cliff_climber": {
+   "klasa": "Zwiadowca",
+   "nazwa": "Cliff Climber",
+   "pl": "Wspinacz",
+   "rzadkosc": "Rare",
+   "lv": 45,
+   "czesci": {
+    "helm": [
+     "wspinacz",
+     0,
+     0
+    ],
+    "klata": [
+     "wspinacz",
+     0,
+     1
+    ],
+    "rekawice": [
+     "wspinacz",
+     0,
+     2
+    ],
+    "pas": [
+     "wspinacz",
+     1,
+     0
+    ],
+    "buty": [
+     "wspinacz",
+     1,
+     1
+    ],
+    "bron": [
+     "wspinacz",
+     1,
+     2
+    ]
+   }
+  },
+  "cragtooth_garb": {
+   "klasa": "Zwiadowca",
+   "nazwa": "Cragtooth Garb",
+   "pl": "Strój Skalnika",
+   "rzadkosc": "Epic",
+   "lv": 48,
+   "czesci": {
+    "helm": [
+     "poprawki3",
+     0,
+     1
+    ],
+    "klata": [
+     "epik_skalnik",
+     0,
+     1
+    ],
+    "rekawice": [
+     "epik_skalnik",
+     0,
+     2
+    ],
+    "pas": [
+     "epik_skalnik",
+     1,
+     0
+    ],
+    "buty": [
+     "epik_skalnik",
+     1,
+     1
+    ],
+    "bron": [
+     "poprawki3",
+     0,
+     2
+    ]
+   },
+   "na_wylot": [
+    "bron"
+   ]
+  },
+  "rimebeard_stalker": {
+   "klasa": "Zwiadowca",
+   "nazwa": "Rimebeard Stalker",
+   "pl": "Łowca Yeti",
+   "rzadkosc": "Legendary",
+   "lv": 50,
+   "czesci": {
+    "helm": [
+     "legenda_yeti",
+     0,
+     0
+    ],
+    "klata": [
+     "legenda_yeti",
+     0,
+     1
+    ],
+    "rekawice": [
+     "legenda_yeti",
+     0,
+     2
+    ],
+    "pas": [
+     "legenda_yeti",
+     1,
+     0
+    ],
+    "buty": [
+     "legenda_yeti",
+     1,
+     1
+    ],
+    "bron": [
+     "legenda_yeti",
+     1,
+     2
+    ]
+   },
+   "na_wylot": [
+    "bron"
+   ]
+  },
+  "hot_cocoa_wizard": {
+   "klasa": "Mag",
+   "nazwa": "Hot Cocoa Wizard",
+   "pl": "Czarodziej Kakao",
+   "rzadkosc": "Common",
+   "lv": 41,
+   "czesci": {
+    "helm": [
+     "gory_mag",
+     0,
+     0
+    ],
+    "klata": [
+     "gory_mag",
+     0,
+     1
+    ],
+    "rekawice": [
+     "gory_mag",
+     0,
+     2
+    ],
+    "pas": [
+     "poprawki4",
+     1,
+     1
+    ],
+    "buty": [
+     "gory_mag",
+     0,
+     4
+    ],
+    "bron": [
+     "gory_mag",
+     0,
+     5
+    ]
+   }
+  },
+  "weather_wizard": {
+   "klasa": "Mag",
+   "nazwa": "Weather Wizard",
+   "pl": "Pogodynka",
+   "rzadkosc": "Common",
+   "lv": 43,
+   "czesci": {
+    "helm": [
+     "pogodynka",
+     0,
+     0
+    ],
+    "klata": [
+     "pogodynka",
+     0,
+     1
+    ],
+    "rekawice": [
+     "pogodynka",
+     0,
+     2
+    ],
+    "pas": [
+     "pogodynka",
+     1,
+     0
+    ],
+    "buty": [
+     "pogodynka",
+     1,
+     1
+    ],
+    "bron": [
+     "pogodynka",
+     1,
+     2
+    ]
+   }
+  },
+  "alpine_herbalist": {
+   "klasa": "Mag",
+   "nazwa": "Alpine Herbalist",
+   "pl": "Zielarka Hal",
+   "rzadkosc": "Rare",
+   "lv": 45,
+   "czesci": {
+    "helm": [
+     "gory_mag",
+     2,
+     0
+    ],
+    "klata": [
+     "gory_mag",
+     2,
+     1
+    ],
+    "rekawice": [
+     "poprawki",
+     1,
+     1
+    ],
+    "pas": [
+     "gory_mag",
+     2,
+     3
+    ],
+    "buty": [
+     "gory_mag",
+     2,
+     4
+    ],
+    "bron": [
+     "poprawki4",
+     0,
+     2
+    ]
+   }
+  },
+  "galewing_robes": {
+   "klasa": "Mag",
+   "nazwa": "Galewing Robes",
+   "pl": "Szaty Orła",
+   "rzadkosc": "Epic",
+   "lv": 48,
+   "czesci": {
+    "helm": [
+     "epik_orzel",
+     0,
+     0
+    ],
+    "klata": [
+     "epik_orzel",
+     0,
+     1
+    ],
+    "rekawice": [
+     "epik_orzel",
+     0,
+     2
+    ],
+    "pas": [
+     "epik_orzel",
+     1,
+     0
+    ],
+    "buty": [
+     "epik_orzel",
+     1,
+     1
+    ],
+    "bron": [
+     "poprawki4",
+     1,
+     2
+    ]
+   }
+  },
+  "stormcrown_oracle": {
+   "klasa": "Mag",
+   "nazwa": "Stormcrown Oracle",
+   "pl": "Wyrocznia Burzy",
+   "rzadkosc": "Legendary",
+   "lv": 50,
+   "czesci": {
+    "helm": [
+     "legenda_burza",
+     0,
+     0
+    ],
+    "klata": [
+     "legenda_burza",
+     0,
+     1
+    ],
+    "rekawice": [
+     "legenda_burza",
+     0,
+     2
+    ],
+    "pas": [
+     "legenda_burza",
+     1,
+     0
+    ],
+    "buty": [
+     "legenda_burza",
+     1,
+     1
+    ],
+    "bron": [
+     "legenda_burza",
+     1,
+     2
+    ]
+   }
+  },
+  "captain_whiskerbeard": {
+   "klasa": "Wojownik",
+   "nazwa": "Captain Whiskerbeard",
+   "pl": "Kapitan Kocia Bródka",
+   "rzadkosc": "Unique",
+   "lv": 0,
+   "czesci": {
+    "helm": [
+     "poprawki",
+     1,
+     2
+    ],
+    "klata": [
+     "unique_kapitan_szef",
+     [
+      259,
+      20,
+      545,
+      360
+     ]
+    ],
+    "rekawice": [
+     "poprawki4",
+     0,
+     1
+    ],
+    "pas": [
+     "unique_kapitan_szef",
+     [
+      796,
+      20,
+      1068,
+      160
+     ]
+    ],
+    "buty": [
+     "unique_kapitan_szef",
+     [
+      852,
+      165,
+      1081,
+      380
+     ]
+    ],
+    "bron": [
+     "unique_kapitan_szef",
+     [
+      1090,
+      10,
+      1222,
+      360
+     ]
+    ],
+    "tarcza": [
+     "unique_kapitan_szef",
+     [
+      1224,
+      20,
+      1486,
+      340
+     ]
+    ]
+   }
+  },
+  "cosmo_ranger": {
+   "klasa": "Zwiadowca",
+   "nazwa": "Cosmo Ranger",
+   "pl": "Kosmokot",
+   "rzadkosc": "Unique",
+   "lv": 0,
+   "czesci": {
+    "helm": [
+     "poprawki",
+     2,
+     1
+    ],
+    "klata": [
+     "unique_kosmokot",
+     0,
+     1
+    ],
+    "rekawice": [
+     "poprawki",
+     2,
+     2
+    ],
+    "pas": [
+     "unique_kosmokot",
+     1,
+     0
+    ],
+    "buty": [
+     "unique_kosmokot",
+     1,
+     1
+    ],
+    "bron": [
+     "poprawki4",
+     1,
+     0
+    ]
+   }
+  },
+  "master_chef_mage": {
+   "klasa": "Mag",
+   "nazwa": "Master Chef Mage",
+   "pl": "Szef Kuchni Magii",
+   "rzadkosc": "Unique",
+   "lv": 0,
+   "czesci": {
+    "helm": [
+     "poprawki",
+     1,
+     3
+    ],
+    "klata": [
+     "unique_kapitan_szef",
+     1,
+     1
+    ],
+    "rekawice": [
+     "unique_kapitan_szef",
+     1,
+     2
+    ],
+    "pas": [
+     "unique_kapitan_szef",
+     1,
+     3
+    ],
+    "buty": [
+     "unique_kapitan_szef",
+     1,
+     4
+    ],
+    "bron": [
+     "poprawki",
+     2,
+     0
+    ]
+   }
+  }
+ }
+}

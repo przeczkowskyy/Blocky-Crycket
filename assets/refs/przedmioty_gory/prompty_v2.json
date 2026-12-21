@@ -1,0 +1,123 @@
+{
+ "wyjscie": "assets/raw/GorySetyV2",
+ "model": "nano_banana_2_1",
+ "rozdzielczosc": "4k",
+ "referencje": [
+  "assets/refs/KeyArt_ref.jpg",
+  "assets/refs/przedmioty_pustynia/pustynia_legendy.jpg"
+ ],
+ "wspolne": "Sheet of separate equipment item icons for a cartoon cat RPG, one item per cell, arranged in a clean {siatka} with wide empty white space between the items, no frames, no tiles, no background shapes, no text, no letters, no numbers, no runes. Match the rendering of the SECOND reference image (armor set icons) exactly: thick black ink outline, soft painterly shading, glossy highlights, chunky rounded toy-like proportions, bold silhouette readable at 64 px; do not copy its items. Every item is empty gear without a wearer, made for a chibi cat with a big round head. Rules for every set: the headgear has a wide, completely open front so the whole cat face stays visible, with no visor, no nose guard, no cheek plates and no mask, and it has two cat-ear shaped pockets on top; the gloves are always a matching PAIR of short chunky cat-paw mitts with three rounded toe bumps that cover only the paw, never human hands and never five fingers; the boots are a pair, at most knee-high; the belt is one closed belt seen from the front; the weapon is drawn diagonally with one straight grip for a paw. Glowing parts are flat bright color inside the ink outline, with no aura, no glow cloud, no sparkles and no floating particles around the item.",
+ "arkusze": {
+  "legenda_pasterz": {
+   "seed": 4601,
+   "proporcje": "16:9",
+   "siatka": "2-row grid, 4 items in the top row and 3 items in the bottom row",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/straznik.png"
+   ],
+   "srodek": "LEGENDARY warrior set made from the mountain guardian in the THIRD reference image: it must be recognizable as his armor, redrawn smooth and rounded. Materials: lilac-grey boulders and dark slate slabs, thick snow caps, fresh green moss with tiny pine trees, light-blue icicles, warm bronze bells, a red woven strap, and one signature mark, a bright glowing cyan spiral. Top row, left to right: (1) helmet: a hood of overlapping slate slabs with a thick snow cap between two stone cat ears, a brow edge trimmed with short light-blue icicles, small moss tufts at the sides; (2) chest armor: a broad breastplate of big lilac boulders with a large glowing cyan spiral in the middle, two huge shoulder pads shaped like snow-capped mountain peaks with tiny pine trees and moss at their feet, a red woven sash across the chest with three small bronze bells, a short mossy green cape behind; (3) gloves: a pair of rounded boulder paw mitts with a small cyan spiral on the back and a bronze cuff; (4) belt: a red woven belt with a bronze buckle, a bronze lantern with a bright cyan flame hanging in the middle and two small bronze bells. Bottom row, left to right: (5) boots: a pair of boots made of stacked slate stones with snow on top, moss at the ankle and a bronze band; (6) weapon: Tolling Maul, a heavy two-handed war hammer whose massive head is a big bronze bell lying sideways with a jagged glowing cyan crack and a little snow on top, straight dark wooden shaft wrapped with a red ribbon; (7) shield: Cairn Wall, a tall rounded shield built of tightly stacked flat cairn stones held by a bronze rim, a glowing cyan spiral in the center, a snow cap on the top edge and moss at the bottom."
+  },
+  "legenda_yeti": {
+   "seed": 4602,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/yeti.png"
+   ],
+   "srodek": "LEGENDARY archer set made from the yeti in the THIRD reference image: it must be recognizable as his gear, redrawn smooth and rounded. Materials: fluffy snow-white fur with pale lilac shadows, layered snow plates like roof shingles, dark slate leather, dark horns with white tips, a fringe of bright-blue icicles, red woven cord accents, and a small glowing cyan spiral. Top row, left to right: (1) hood: a thick fluffy white fur hood with two dark curved horns with white tips next to the cat ears, a thick rounded brow of snow plates and a short icicle beard hanging only below the chin edge, wide open front; (2) coat: a short fluffy archer coat, shoulders and back covered with big overlapping snow plates with thin glowing cyan cracks between them, dark slate leather front, a red cord lacing and an icicle fringe at the hem; (3) gloves: a pair of fluffy white yeti paw mitts with three short dark claws and a cuff of small blue icicles. Bottom row, left to right: (4) belt: a dark slate leather belt with a white fur trim, a big faceted ice crystal buckle holding a cyan spiral inside; (5) boots: a pair of fluffy white yeti-foot boots with three dark rounded claws, snow plates on the shin and a red cord tied around; (6) weapon: Avalanche Bow, a big sturdy recurve bow with limbs carved from dark slate and thick blue ice, snow lying on the upper limb, short icicles along the lower limb, white fur and red cord wrapped around the grip, a thin cyan bowstring, no arrow."
+  },
+  "legenda_burza": {
+   "seed": 4603,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [],
+   "srodek": "LEGENDARY mage set of a mountain storm oracle, majestic and colorful. Materials: deep indigo and violet storm clouds with puffy rounded edges, a heather-pink sunset glow in the lower parts, snow-white trims, polished warm gold and chunky golden lightning bolts. Top row, left to right: (1) crown: a tall golden crown whose five points are small snow-capped mountain peaks, sitting on a thick puffy ring of indigo storm cloud with two cloud cat-ear pockets, one big golden lightning bolt in the middle of the forehead, worn on top of the head so the face is free; (2) robe: a wide layered wizard robe like a stormy evening sky, deep indigo at the shoulders fading through violet to heather pink at the hem, a big puffy white cloud collar, golden zigzag lightning embroidery along both front edges, puffy cloud cuffs, a snow-white scalloped hem and a golden cloud clasp; (3) gloves: a pair of indigo paw mitts with puffy white cloud cuffs and a golden lightning bolt on the back. Bottom row, left to right: (4) belt: a wide golden belt whose buckle is a small round thunder drum with a violet skin and a golden bolt on it, two short violet tassels at the sides; (5) boots: a pair of indigo boots with puffy white cloud cuffs, golden soles and a golden bolt on the side; (6) weapon: Lightning Rod, a long straight dark-violet staff with a golden wire spiraling around it, topped by a golden two-pronged fork that holds a small puffy indigo storm cloud with a chunky golden lightning bolt in front of it."
+  },
+  "epik_dzwonnik": {
+   "seed": 4604,
+   "proporcje": "16:9",
+   "siatka": "2-row grid, 4 items in the top row and 3 items in the bottom row",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/baran.png"
+   ],
+   "srodek": "EPIC warrior set made from the stone ram in the THIRD reference image: it must be recognizable as his armor, redrawn smooth and rounded. Materials: lilac-grey rounded boulders like curly wool, dark slate, big curled ram horns with golden-bronze tips, fluffy cream wool, a red leather collar, and a warm bronze bell with a glowing cyan crack. Top row, left to right: (1) helmet: a rounded dark slate helmet with a curly boulder-wool crest and two huge curled ram horns with bronze tips at the sides, cat ears between the horns, a cream wool trim around the wide open front; (2) chest armor: a round breastplate of dark slate with a thick cream wool collar, shoulders covered with rounded lilac boulders like curly wool, a red leather collar strap and one medium bronze bell with a cyan crack hanging on the chest; (3) gloves: a pair of dark slate paw mitts shaped like rounded hooves with cream wool cuffs and a bronze ring; (4) belt: a wide red leather belt with a round bronze buckle shaped like a curled horn and three small bronze bells. Bottom row, left to right: (5) boots: a pair of dark slate hoof boots with a split toe, cream wool cuffs and a red strap; (6) weapon: Battering Horn, a heavy hammer whose head is one big curled lilac ram horn with a bronze cap on the striking side, thick dark wooden shaft with a red leather wrap; (7) shield: Curled Horn, a round shield formed by one giant curled ram horn coiled into a spiral, with a bronze rim and a bronze boss with a glowing cyan crack in the center."
+  },
+  "epik_skalnik": {
+   "seed": 4605,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/swistak.png"
+   ],
+   "srodek": "EPIC archer set made from the marmot in the THIRD reference image: it must be recognizable as his gear, redrawn smooth, rounded and cute. Materials: charcoal-brown short fur, lilac-grey belly fur, overlapping dark slate roof shingles, two big light-blue ice front teeth, a red scarf, small brass whistles, and a small glowing cyan spiral. Top row, left to right: (1) hood: a soft charcoal fur hood that is the top of a cute marmot head, small sleepy eyes and a little nose above the forehead, round marmot ears, two big light-blue ice teeth hanging from the upper edge like a small fringe, a red scarf tied under the hood, wide open front; (2) vest: a sleeveless archer vest of overlapping rounded slate shingles in lilac and charcoal, charcoal fur collar, a red scarf knot at the neck and a small cyan spiral badge; (3) gloves: a pair of charcoal fur paw mitts with three big rounded slate digging claws and a red wrist wrap. Bottom row, left to right: (4) belt: a brown leather belt with a round slate buckle carrying a cyan spiral, a brass whistle and a small coil of rope hanging from it; (5) boots: a pair of charcoal fur boots with rounded slate toe caps, three short claws and red laces; (6) weapon: Whistle Bow, a sturdy bow with limbs carved from dark slate and brown wood, the two limb tips are light-blue ice teeth, one brass whistle on a short red ribbon at the grip, a thin plain bowstring, no arrow."
+  },
+  "epik_orzel": {
+   "seed": 4606,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/orzel.png"
+   ],
+   "srodek": "EPIC mage set made from the eagle in the THIRD reference image: it must be recognizable as his robes, redrawn smooth, rounded and elegant. Materials: long dark slate-violet feathers with light-blue ice tips, fluffy snow-white feathers, a golden-orange beak and talons, a red cord with three small pennants in yellow, red and green, and a glowing cyan wind spiral. Top row, left to right: (1) hat: a wizard hood shaped like the top of a white eagle head, a big golden beak sticking out over the forehead like a cap peak, fierce dark brows with small cyan eyes above it, a swept-back crest of three dark feathers forming a pointed wizard tip, wide open front below the beak; (2) robe: a wizard robe made of layered dark slate-violet feathers like folded wings, a fluffy white feather collar, light-blue ice tips along the hem, a red cord with three small yellow, red and green pennants across the chest, a round cyan wind-spiral clasp; (3) gloves: a pair of white feather paw mitts with three rounded golden talons and a dark feather cuff. Bottom row, left to right: (4) belt: a dark violet leather belt with a golden beak-shaped buckle and two dark feathers with ice tips hanging at the side; (5) boots: a pair of white feather boots with golden eagle toes and small dark talons, a red cord around the ankle; (6) weapon: Gale Staff, a long straight dark wooden staff topped with two small spread dark feather wings with ice tips around a round glowing cyan wind spiral, a red ribbon tied below."
+  },
+  "pogodynka": {
+   "seed": 4607,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [],
+   "srodek": "COMMON mage set of a funny weather forecaster cat, simple, cheerful, made of cloth and rubber. Colors: sunny yellow, sky blue, white clouds and shiny brass. Top row, left to right: (1) hat: a soft floppy sky-blue wizard hat with a wide yellow brim, a white cloud patch and a smiling sun patch without a face, a tiny brass rooster weathervane on the tip, two cat-ear pockets coming through the brim; (2) robe: a short bright yellow raincoat cape with a big sky-blue collar, sewn-on white cloud and orange sun patches, big round brass buttons; (3) gloves: a pair of sky-blue rubber paw mitts with white raindrop pattern and yellow cuffs. Bottom row, left to right: (4) belt: a navy fabric belt with a big round brass barometer as the buckle, its dial shows only a red needle, a small sun and a small raindrop, and a tiny folded yellow umbrella hanging at the side; (5) boots: a pair of shiny yellow rubber rain boots with sky-blue soles and a white cloud on the side; (6) weapon: Weathervane Staff, a straight wooden staff topped with a shiny brass rooster standing on one brass arrow, a small sky-blue ribbon below, no compass letters."
+  },
+  "wspinacz": {
+   "seed": 4608,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [],
+   "srodek": "RARE archer set of a cool rock climber cat, sporty and colorful. Colors: bright teal, vivid orange, violet rope with yellow flecks, polished light steel. Top row, left to right: (1) helmet: a glossy teal climbing helmet with an orange stripe and cat-ear shaped shells, a white chalk cat-paw print on the side, an orange-framed pair of climbing goggles pushed up on the forehead, a thin strap, wide open front; (2) chest: a teal climbing vest with orange harness straps crossing over the chest, a thick coil of violet rope worn over one shoulder, two big steel carabiners on the front, ends at the waist with no leg loops; (3) gloves: a pair of teal paw mitts with orange palm pads, white chalk dust on the toes and an orange wrist strap. Bottom row, left to right: (4) belt: an orange webbing belt with a steel buckle, a round teal chalk bag with a white cat-paw print and three colorful quickdraw carabiners hanging from it; (5) boots: a pair of teal climbing boots with orange rubber toes and soles, violet laces and rolled white socks; (6) weapon: Carabiner Bow, a solid rigid bow whose two thick limbs are curved polished steel ice-axe arcs with orange tips, joined in the middle by one large orange carabiner and a violet rope-wrapped grip, a thin bowstring, no chain, no arrow."
+  },
+  "poprawki": {
+   "seed": 4609,
+   "proporcje": "3:2",
+   "siatka": "4 columns x 3 rows grid",
+   "ref": [
+    "assets/refs/przedmioty_gory/gory_wojownik.jpg",
+    "assets/refs/przedmioty_gory/unique_kapitan_szef.jpg"
+   ],
+   "srodek": "Corrected single items; keep the ideas and colors of the THIRD and FOURTH reference images but redraw these items correctly. Row 1, left to right: (1) a soft olive-green felt highlander hat with a small brim, a braided cord with cream shells and one big orange feather, cat ears coming through the brim, no ear flaps and no straps; (2) a shepherd's hatchet: a long slender carved light-wood walking-stick shaft with a small elegant brass axe head at the top and a brass tip; (3) a glossy red rescue helmet with a bright headlamp on a dark strap, a white cat-paw print on the side and two cat-ear shaped shells, wide open front; (4) a pair of chunky red and dark-grey rescue paw mitts with three rounded toe bumps and one small steel carabiner. Row 2, left to right: (5) a dark green felt Tyrolean hat with a white edelweiss flower, a thin red cord and a small orange feather, cat ears coming through the brim, no ear flaps and no straps; (6) a pair of brown and green gardener paw mitts with three rounded toe bumps, a blue ribbon and two fresh leaves; (7) a pirate captain tricorn hat in dark sea-green with a golden rim, a cream fishbone emblem above two crossed bones, a burgundy band, cat ears behind the brim, only a hat and no helmet below it; (8) a tall puffy white chef hat with a red and yellow zigzag band and cat ears at the sides, only a hat and no helmet below it. Row 3, left to right: (9) a magic chef staff: a long straight polished wooden handle with a mint ribbon, ending at the top with one big golden soup ladle full of glossy golden soup, no runes and no orb; (10) an open space helmet: a white and navy round helmet shell with a coral rim, two mint cat-ear domes, two small antennas with mint stars, the front is a big empty opening without any glass, light grey padding visible inside; (11) a pair of chunky white and mint astronaut paw mitts with three rounded toe bumps; (12) a pair of cream knitted fingerless paw mitts with a red and green snowflake pattern and three rounded toe bumps."
+  },
+  "poprawki2": {
+   "seed": 4611,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [
+    "assets/raw/GorySetyV2/_p_legenda_pasterz_s4601.jpg",
+    "assets/raw/GorySetyV2/_p_epik_dzwonnik_s4604.jpg",
+    "assets/raw/GorySetyV2/_p_epik_skalnik_s4605.jpg",
+    "assets/raw/GorySetyV2/_p_legenda_burza_s4603.jpg"
+   ],
+   "srodek": "Corrected single items that must fit into the sets shown in the THIRD, FOURTH, FIFTH and SIXTH reference images: same materials, same colors, same rendering, better design. Top row, left to right: (1) chest armor of the stone guardian set from the THIRD image: the front is ONE single wide flat shield-shaped plate of lilac-grey stone with straight chiselled facets and one glowing cyan spiral carved exactly in the center, never two round shapes side by side, below it two rows of flat dark slate plates over the belly, a red woven sash with three small bronze bells at the waist, two huge shoulder pads shaped like snow-capped mountain peaks with tiny pine trees and moss, a short mossy green cape behind; (2) helmet of the stone ram set from the FOURTH image: a symmetrical front view, a rounded dark slate helmet with a curly lilac boulder-wool crest, two identical big curled lilac ram horns, one on each side, each horn is one continuous spiral that ends in its own golden-bronze tip, two cat ears on top between the horns, a cream wool trim around the wide completely open front; (3) gloves of the stone ram set from the FOURTH image: a pair of dark slate paw mitts, each mitt has three rounded lilac toe bumps only at the top, a bronze ring on the back, and at the bottom a simple straight cream wool cuff with nothing below the cuff. Bottom row, left to right: (4) hood of the marmot set from the FIFTH image: a soft charcoal fur hood that is the top of a cute marmot head with small sleepy eyes and a little nose above the forehead, exactly TWO ears in total, one rounded cat ear on each side of the top, no other ears, two big light-blue ice teeth hanging from the upper edge like a small fringe, a red scarf tied under the hood, wide open front; (5) Whistle Bow of the marmot set from the FIFTH image: a sturdy bow with limbs of dark slate and brown wood, limb tips made of light-blue ice teeth, a red wrapped grip in the middle, one small brass whistle hanging on a short red ribbon tied directly to the grip and touching it, a thin plain empty bowstring with nothing on it, no arrow; (6) staff of the storm set from the SIXTH image: a long straight dark purple staff with a thin golden wire wound around it, a golden two-pronged fork at the top firmly holding one puffy dark violet storm cloud, one big golden lightning bolt fixed on the front of the cloud and two small golden bolts growing out of the top of the cloud and touching it, no separate floating pieces."
+  },
+  "poprawki3": {
+   "seed": 4613,
+   "proporcje": "16:9",
+   "siatka": "single row with 3 items side by side",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/pasterz_bez_klaty.jpg",
+    "assets/raw/GorySetyV2/ref/skalnik_bez_kaptura.jpg"
+   ],
+   "srodek": "Three missing items that complete the two sets shown in the THIRD and FOURTH reference images; same materials, colors and rendering as those sets. Left to right: (1) the missing chest armor of the stone guardian set from the THIRD image: a sturdy cuirass built like a dry-stone wall, neat horizontal rows of flat dark slate and lilac stone blocks covering the whole front, flat and boxy like a barrel, in the center one large round flat bronze-rimmed medallion with a glowing cyan spiral, a red woven sash with three small bronze bells at the waist, two huge shoulder pads shaped like snow-capped mountain peaks with tiny pine trees and moss at their feet, a short mossy green cape behind; no big round boulders on the front; (2) the missing hood of the marmot set from the FOURTH image: a soft charcoal-brown fur hood with a cute sleepy marmot face above the forehead, two small sleepy eyes and a little nose, a smooth round head silhouette with only two pointed cat ears on top and perfectly smooth sides, two big light-blue ice front teeth hanging from the upper edge like a small fringe, a red scarf knotted under the hood, wide open empty front; (3) the missing bow of the marmot set from the FOURTH image: a sturdy recurve bow drawn diagonally, limbs of dark slate plates over brown wood, both limb tips made of light-blue ice teeth, a thick red wrapped grip in the middle, a small brass whistle strapped flat onto the wood right above the grip with a red cord, a thin straight bowstring with empty space between the string and the bow, no arrow, no ribbons in the air."
+  },
+  "poprawki4": {
+   "seed": 4615,
+   "proporcje": "3:2",
+   "siatka": "3 columns x 2 rows grid",
+   "ref": [
+    "assets/raw/GorySetyV2/ref/deskarz.jpg",
+    "assets/raw/GorySetyV2/ref/kapitan.jpg",
+    "assets/raw/GorySetyV2/ref/zielarka.jpg",
+    "assets/raw/GorySetyV2/ref/kosmokot.jpg",
+    "assets/raw/GorySetyV2/_p_epik_orzel_s4606.jpg"
+   ],
+   "srodek": "Six missing single items, each completes one set shown in the reference images after the second one; same materials, colors and rendering as that set. Top row, left to right: (1) gloves for the snowboarder set of the THIRD image: a pair of chunky padded winter paw mitts in pink, violet and light blue with three rounded toe bumps, a wide light-blue cuff and a grey strap; (2) gloves for the pirate captain set of the FOURTH image: a pair of brown leather paw mitts with three rounded toe bumps and wide dark sea-green cuffs with a golden zigzag trim; (3) staff for the herbalist set of the FIFTH image: a gnarled brown wooden staff drawn diagonally with one big white edelweiss flower with a yellow center on top, two green leaves and a blue ribbon below the flower, clean white background right around the flower, no glow and no sparkles. Bottom row, left to right: (4) Crescent Bow for the space ranger set of the SIXTH image: a bow drawn diagonally, shaped like a navy crescent moon with a glossy mint edge, a small coral ring on both sides of a mint wrapped grip, one mint star on each limb, a thin plain bowstring, no arrow, no glow, no sparkles; (5) belt for a hot cocoa wizard: a brown leather belt with a silver buckle and a light-blue enamel mug full of cocoa with two white marshmallows hanging from it on a cord, no steam; (6) staff for the eagle set of the SEVENTH image: a straight dark wooden shaft drawn diagonally, on top one round flat glossy cyan disc with a darker carved spiral inside a thick ink outline, two dark violet feathered eagle wings with light-blue tips spread from below the disc, a red ribbon under it, no glow around the disc."
+  }
+ }
+}

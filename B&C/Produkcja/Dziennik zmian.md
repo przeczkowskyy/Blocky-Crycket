@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 22:50 · Claude Code u Karola (Góry: komplet ikon przedmiotów, wersja 2, do akceptacji)
+- **Polecenie Karola (21.12, czat):** „Paweł zrobił nowy biom - robimy nowy set itemów […] Robimy UI w higgfiled jak zwykle i modele w roblox po zariwerszeniu wszystkich UI”.
+- **Ikony:** 18 setów (15 Gór i 3 Unique), 114 ikon; 67 nowych, 47 zostało z arkuszy agenta Pawła. Od nowa: trzy legendy i trzy epiki (każdy set z motywem potwora krainy), Pogodynka, Wspinacz; poprawione pojedyncze nakrycia, rękawice i bronie (ludzkie palce, ramy wokół twarzy, litery, poświaty). Epicki Mag jest z orła zamiast kopczyka — propozycja do pytania #269.
+- **Pliki:** `assets/refs/przedmioty_gory/` — `v2_plansza_*.jpg`, `v2_legendy_na_kocie.jpg`, `v2/*.jpg`, `komplet_v2.json`, `prompty_v2.json`, `CZYTAJ.md` (sekcja „Wersja 2”).
+- **Narzędzia:** `tools/arkusze_higgsfield.py` (arkusze z pliku JSON), `tools/arkusze_wytnij.py` (cięcie na ikony 512 px z przezroczystym tłem), `tools/plansza_setow.py` (plansze do akceptacji) — do użycia przy każdej następnej krainie.
+- **Koszt:** 39 kredytów Higgsfield; dodatkowe 13,5 stracone na pierwszej próbie (błąd agenta: polecenie ucinało prompt na znaku „&”, naprawione).
+- **Nie zrobione celowo:** nic nie wgrane do Roblox i żadnego modelu 3D — czeka na akceptację wszystkich ikon ([[Pytania otwarte]] #271, [[Zadania]]).
+
 ## 2026-12-21 21:55 · Claude Code u Karola (marka studia, folder filmów, dane kont TikTok i Instagram)
 - **Karol (czat, 21.12):** „Utwórz specjalny folder na Roblox filmy, a w nim podfoldery tematycznie: Lore, Reklamy, gameplay”; „Przygotuj mi też dane, avatary i opisy jakie dam na tiktoika i insta”; „Musimy złapać Hook i viral”; „Nazwa naszego studio (profilu na insta) to stare Blocky Crycket Studio - w każdej naszej następnej grze zawsze będziemy używali tych kotów - to będzie nasza marka rospoznawalna”; o awatarze, wskazując ikonę gry: „Chodzi mi o ten avatar”.
 - **Decyzja:** D-318 w [[Rejestr decyzji]] — konta „Blocky Crycket Studio”, nasze koty w każdej kolejnej grze, awatar = ikona gry CatCraftia (zdecydował: Karol 2026-12-21). Zasada dopisana w [[00 Wytwórnia pomysłów]] i [[00 Marketing]].

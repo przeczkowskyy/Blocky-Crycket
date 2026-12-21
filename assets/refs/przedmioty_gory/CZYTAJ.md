@@ -32,3 +32,40 @@ Razem **125 ikon** (95 Gór, 19 Unique, 11 biżuterii) — tyle samo co przy Pus
 - Kamienny Pasterz — kaptur bez naramienników-szczytów (jeden mały szczyt na czubku); przy modelu dodać naramienniki z klaty.
 
 Upload do Roblox dopiero po akceptacji i wyraźnym „tak” (skill `asset`, krok 5b).
+
+---
+
+## Wersja 2 — komplet do akceptacji (agent Karola, 21.12.2026)
+Polecenie Karola (czat, 21.12): „robimy nowy set itemów […] Robimy UI w higgfiled jak zwykle i modele w roblox po zariwerszeniu wszystkich UI”. **Modele 3D i wgranie ikon dopiero po akceptacji wszystkich ikon.** Status: propozycja.
+
+**Do oglądania:** `v2_plansza_wojownik.jpg`, `v2_plansza_zwiadowca.jpg`, `v2_plansza_mag.jpg` (18 setów, 114 ikon; wiersz = numer setu, kolumna = litera części, np. „5B”) i `v2_legendy_na_kocie.jpg` (szkic, jak trzy legendy leżą na kocie; twarz jak z key-artu, nie z modelu w grze).
+
+**Skład kompletu** (który przedmiot z którego arkusza): `komplet_v2.json`. Z wersji 1 zostało 47 ikon, nowych jest 67. Wersja 1 legend, epików, Pogodynki i Wspinacza jest nieaktualna.
+- **Legendy od nowa** — każda ma motyw potwora: Pasterz (mur z łupka, szczyty na barkach, spirala, dzwony, latarnia), Łowca Yeti (futro, rogi, lodowe płyty), Wyrocznia (korona-szczyt na chmurze, pioruny).
+- **Epiki od nowa** — baran (wełna z głazów, rogi, dzwon), świstak (lodowe zęby, łupkowe dachówki, gwizdek), **orzeł zamiast kopczyka** (pytanie #269, wariant c; robocza nazwa „Szaty Orła / Galewing Robes”).
+- **Pogodynka i Wspinacz od nowa** — bez hełmu z ramą, bez ludzkich dłoni i bez liter na wiatrowskazie.
+- **Pojedyncze poprawki:** kapelusz Bacy i Jodłującego, ciupaga, kask i rękawice Ratownika, rękawice Deskarza, Jodłującego i Zielarki, kostur z szarotką, pas z kakao, nakrycia i rękawice Kapitana, Szefa i Kosmokota, chochla, Łuk Półksiężyca (bez poświaty i strzały).
+
+| Arkusz | Seed | Zadanie Higgsfield |
+|---|---|---|
+| `v2/legenda_pasterz.jpg` | 4601 | 69d808fe |
+| `v2/legenda_yeti.jpg` | 4602 | 00793f18 |
+| `v2/legenda_burza.jpg` | 4603 | 619bd4b1 |
+| `v2/epik_dzwonnik.jpg` | 4604 | a30dd6f1 |
+| `v2/epik_skalnik.jpg` | 4605 | 9038a4c6 |
+| `v2/epik_orzel.jpg` | 4606 | 84adcfb3 |
+| `v2/pogodynka.jpg` | 4607 | 0d6b6ab4 |
+| `v2/wspinacz.jpg` | 4608 | 8d55f19d |
+| `v2/poprawki.jpg` | 4609 | f19b09ea |
+| `v2/poprawki2.jpg` | 4611 | 99ebafc5 |
+| `v2/poprawki3.jpg` | 4613 | 3ec1a4a6 |
+| `v2/poprawki4.jpg` | 4615 | a82e4a49 |
+
+Arkusze `poprawki2` i `legenda_pasterz` / `epik_dzwonnik` / `epik_skalnik` mają też sztuki, których nie używamy — zawsze patrz na `komplet_v2.json`.
+
+**Narzędzia (działają dla każdej krainy):**
+- `python -B tools/arkusze_higgsfield.py assets/refs/przedmioty_gory/prompty_v2.json --tylko <id>` — generuje arkusze (prompty w pliku JSON). Wadliwą sztukę trzeba zamalować na białym w pliku wzoru, inaczej model kopiuje ją z wadą.
+- `python -B tools/arkusze_wytnij.py assets/refs/przedmioty_gory/komplet_v2.json` — tnie na ikony 512 px z przezroczystym tłem (poświaty poza konturem i prześwity usuwa samo). Czyta PNG 4K z `assets/raw/GorySetyV2/` (poza gitem, komputer Karola); na innym komputerze zmień w JSON `plik` na `assets/refs/przedmioty_gory/v2/<id>.jpg`.
+- `python -B tools/plansza_setow.py <komplet.json> <folder>` — plansze do akceptacji.
+
+Koszt: 39 kredytów (12 arkuszy ikon i szkic na kocie, 4K po 3 kredyty) i dodatkowo 13,5 kredytu stracone na pierwszej próbie, w której system ucinał prompt na znaku „&” (naprawione w narzędziu).
