@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-21T10:18:40+01:00",
+ "aktualizacja": "2026-12-21T10:30:10+01:00",
  "prace": [
   {
    "id": "kaptury-pustyni-v3",
@@ -28,10 +28,10 @@
    "id": "kaptury-pustyni-v3-szesc",
    "tytul": "Kaptury Pustyni v3: szesc nakryc glowy do gry",
    "stan": "w_toku",
-   "etap": "budowa do gry i kontrole",
+   "etap": "kontrole w klipach i plansze",
    "start": "2026-12-21T09:44:52+01:00",
-   "koniec_szacowany": "2026-12-21T11:18:40+01:00",
-   "aktualizacja": "2026-12-21T10:18:40+01:00",
+   "koniec_szacowany": "2026-12-21T11:20:10+01:00",
+   "aktualizacja": "2026-12-21T10:30:10+01:00",
    "obszary": [
     "model:pustynia_helmy",
     "swiat/postacie/zbroje_gladkie_kaptury.py",
