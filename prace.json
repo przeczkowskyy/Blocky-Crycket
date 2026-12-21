@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T02:44:03+01:00",
+ "aktualizacja": "2026-12-21T18:14:19+01:00",
  "prace": [
+  {
+   "id": "gory-umiejetnosci-2",
+   "tytul": "Gory: dopracowanie umiejetnosci potworow i nowy potwor zamiast kopczyka",
+   "stan": "w_toku",
+   "start": "2026-12-21T18:14:19+01:00",
+   "koniec_szacowany": "2026-12-21T21:14:19+01:00",
+   "aktualizacja": "2026-12-21T18:14:19+01:00",
+   "obszary": [
+    "swiat/gory_potwory/**",
+    "studio:GoryPotwory"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
