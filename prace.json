@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T23:50:56+01:00",
+ "aktualizacja": "2026-12-22T00:01:46+01:00",
  "prace": [
   {
    "id": "efekty-jajek-krain",
@@ -30,22 +30,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "ui-outline-okna",
-   "tytul": "UI: outline okien i teksty w ramkach",
-   "stan": "w_toku",
-   "start": "2026-12-21T23:34:07+01:00",
-   "koniec_szacowany": "2026-12-22T01:34:07+01:00",
-   "aktualizacja": "2026-12-21T23:34:07+01:00",
-   "obszary": [
-    "src/client/CandyRama.luau",
-    "src/client/CandyMale.luau",
-    "src/client/Okno*",
-    "src/gui"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
