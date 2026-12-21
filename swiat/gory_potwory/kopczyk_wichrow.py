@@ -56,4 +56,5 @@ def zbuduj():
     klipy.dodaj(p)
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Kamien3", (0, 3.25, 1.8))
+    p.zaczep_w("PociskAttachment", "Kamien3", (0, 3.3, 3.0))        # tu rośnie sopel przed głową
     return p

@@ -2455,50 +2455,50 @@
  },
  "statystyka": {
   "liczby": {
-   "czesci": 5712,
+   "czesci": 5716,
    "neon": 57,
-   "kule": 547,
-   "walce": 460,
-   "kliny": 1642,
-   "bloki": 3063,
+   "kule": 548,
+   "walce": 467,
+   "kliny": 1618,
+   "bloki": 3083,
    "przezroczyste": 0,
-   "z_kolizja_proc": 46.7
+   "z_kolizja_proc": 46.4
   },
   "na_odcinek": {
-   "Base Camp": 470,
-   "Bell Meadows": 1202,
-   "Whistle Burrows": 966,
-   "Windy Pass": 1160,
-   "Avalanche Ledge": 492,
-   "Shepherd's Ring": 414,
-   "Gate to the Glacier": 386,
-   "przejście: Potok z kładką z bali": 89,
-   "przejście: Szczelina z mostem linowym": 121,
-   "przejście: Furtka Hali": 135,
-   "przejście: Skalne Wrota": 148,
-   "przejście: Brama Kopczyków": 129
+   "Base Camp": 477,
+   "Bell Meadows": 1198,
+   "Whistle Burrows": 986,
+   "Windy Pass": 1149,
+   "Avalanche Ledge": 493,
+   "Shepherd's Ring": 424,
+   "Gate to the Glacier": 358,
+   "przejście: Potok z kładką z bali": 90,
+   "przejście: Szczelina z mostem linowym": 130,
+   "przejście: Furtka Hali": 132,
+   "przejście: Skalne Wrota": 142,
+   "przejście: Brama Kopczyków": 137
   },
   "na_grupe": {
-   "Teren": 694,
+   "Teren": 730,
    "Przejscia": 394,
    "Oboz": 144,
-   "Punkty": 468,
+   "Punkty": 463,
    "Polka": 42,
    "Krag": 165,
    "BramaLodowca": 97,
    "Przedbramie": 50,
    "ZapowiedzLodowca": 51,
    "Zagrody": 569,
-   "Kulisy": 2419,
+   "Kulisy": 2400,
    "Szlak": 168,
-   "Ozdoby": 451
+   "Ozdoby": 443
   },
   "kontrola": {
-   "zakres": 1,
+   "zakres": 0,
    "plac_walki": 1,
    "szlak": 0,
    "sznury_nad_szlakiem": 0
   },
-  "ostrzezenia_biblioteki": 6
+  "ostrzezenia_biblioteki": 2
  }
 }

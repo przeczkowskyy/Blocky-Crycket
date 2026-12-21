@@ -7,13 +7,13 @@ i przesunięcia y, z): `_wbity` trzyma koniec kostura w ziemi i prowadzi kij prz
 trzymanego w powietrzu, `_wisi` wiesza dzwon i latarnię pionowo. Tułów i prawa ręka nie dostają więc obrotów ry / rz
 w klipach z wbitym kosturem (inaczej kij by pływał).
 
-CHWILE = klatka trafienia (dla `sygnal`: klatka, w której dzwon ma zacząć świecić). Uników Strażnik nie ma.
+CHWILE = klatka trafienia (dla `sygnal`: klatka, w której dzwon ma zacząć świecić). `unik` to odchylenie za kostur, bez odskoku.
 """
 import math
 
 from swiat.gory_potwory.klipy.narzedzia import drg, fala, kr, luk, nagraj
 
-CHWILE = {"atak": 15, "sygnal": 18, "ogluszajace_uderzenie": 34, "miazdzacy_cios": 36, "lodowy_pocisk": 31, "trafienie": 4}
+CHWILE = {"atak": 15, "sygnal": 18, "ogluszajace_uderzenie": 34, "miazdzacy_cios": 36, "lodowy_pocisk": 31, "trafienie": 4, "unik": 6}
 KROK_STUDY = 3.6
 RECE = (("L", 1), ("P", -1))
 # stawy kości w spoczynku (y, z) — z kamienny_pasterz.zbuduj
@@ -194,6 +194,19 @@ def trafienie(q, f):                                         # 0,7 s: cofa się 
     _wisi(q, dzw_rx=drg(f, 3, 16, 8, 7), dzw_rz=drg(f, 3, 12, 7, 7), lat_rx=drg(f, 3, 18, 9, 7))
 
 
+def unik(q, f):                                              # 0,6 s: nie odskakuje — odchyla się za kostur (silnik walki wymaga klipu uniku)
+    g = kr(f, (0, 0), (6, 1, "wy"), (11, 1), (18, 0))
+    q.prz("Cialo", z=-0.7 * g, y=-0.1 * g)
+    q.obr("Piers", rx=-9 * g)
+    q.obr("Glowa", rx=8 * g, ry=-10 * g)
+    q.obr("Broda", rx=drg(f, 6, 8, 7, 5))
+    q.obr("RamieL", rx=-16 * g)
+    q.prz("NogaL", z=0.7 * g)
+    q.prz("NogaP", z=0.7 * g)
+    _wbity(q)
+    _wisi(q, dzw_rz=drg(f, 4, 10, 8, 7), lat_rx=drg(f, 4, 12, 9, 6))
+
+
 def upadek(q, f):                                            # 3,0 s: dzwon spada z haka, Pasterz osuwa się po kosturze w stos głazów; kostur zostaje wbity
     cof = kr(f, (0, 0), (10, -0.6, "wy"), (90, -0.6))
     os_ = kr(f, (0, 0), (30, 0), (42, 0.45, "we"), (48, 0.4), (60, 1.0, "we"), (64, 0.94), (68, 1.0), (90, 1.0))   # osuwanie na kolana
@@ -252,5 +265,6 @@ def dodaj(p):
     nagraj(p, "miazdzacy_cios", 57, owca)
     nagraj(p, "lodowy_pocisk", 51, wiatr_ze_szczytu)
     nagraj(p, "trafienie", 21, trafienie)
+    nagraj(p, "unik", 18, unik)
     nagraj(p, "upadek", 90, upadek)
     nagraj(p, "wiwat", 75, wiwat)

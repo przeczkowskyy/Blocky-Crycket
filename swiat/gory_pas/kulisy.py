@@ -4,6 +4,7 @@ Rogu, prawa to urwisko z barierką, morzem chmur i szczytami w chmurach; tylko n
 po prawej. Do tego wodospad, kolejka linowa, okruszki Szlaku (kopczyki, słupy z dzwonkami, chorągiewki), drobiazgi
 stref i niewidzialne ściany."""
 import math
+import random
 
 from swiat.gory_pas import bryly
 from swiat.gory_pas.kontekst import CHMURY_Y, FLAGI, POLE, POTOK, SCIANA_V, SZCZELINA, TARASY, U, U0
@@ -18,6 +19,13 @@ WIERZCH = {   # kolor wierzchu tarasów 1–3 w strefie
     "brama": ("go_snieg", "go_snieg", "go_snieg")}
 TURNIE = {"oboz": (1.0, 13, 22, 0.2), "hala": (1.0, 14, 26, 0.22), "nory": (1.0, 15, 28, 0.3), "przelecz": (1.0, 17, 31, 0.42),
           "polka": (1.0, 17, 31, 0.55), "krag": (1.0, 15, 27, 0.55), "brama": (1.0, 13, 23, 0.6)}   # (szansa, wys od, do, śnieg)
+
+
+def _los_porostow(K):
+    """Osobne losowanie dla porostów i mchu — zmiana ich liczby nie przestawia reszty mapy."""
+    if not hasattr(K, "rnd_porosty"):
+        K.rnd_porosty = random.Random(4721)
+    return K.rnd_porosty
 
 
 def _czlony(a=6.0, b=968.0, rnd=None, wymuszone=()):
@@ -67,9 +75,12 @@ def lewa_sciana(s, K):
                                               warstwy=2 if h1 > 10 else 1, skret=sk, nazwa="Taras 1")
             if sid == "przelecz" and znak != "wodospad":                   # porosty na czole: nieliczne kępki (ochra, rdza, szarozielony)
                 with s.cechy(kolizja=False, cien=False), s.uklad(pos=(cu1, 0.0, cv1), obrot=(0, ry1, 0)):
-                    for _ in range(rnd.choice((0, 1, 1, 2))):
-                        bryly.porost(s, rnd, rnd.uniform(-0.4, 0.4) * (o2 - o), rnd.uniform(2.0, min(9.0, max(3.0, h1 - 2.0))), abs(-54.0 - f1) / 2.0, 1.0,
-                                     rnd.choice(("go_porost_ochra", "go_porost_rdza", "go_porost_zielony", "go_porost_zielony")))
+                    for _ in range(rnd.choice((2, 3, 3, 4))):              # losowania jak w szkicu 2 — reszta mapy zostaje bez zmian
+                        _ = (rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.choice((0, 1, 2, 3)), rnd.uniform(0, 1))
+                    rp = _los_porostow(K)
+                    for _ in range(rp.choice((0, 1, 1, 2))):
+                        bryly.porost(s, rp, rp.uniform(-0.4, 0.4) * (o2 - o), rp.uniform(2.0, min(9.0, max(3.0, h1 - 2.0))), abs(-54.0 - f1) / 2.0, 1.0,
+                                     rp.choice(("go_porost_ochra", "go_porost_rdza", "go_porost_zielony", "go_porost_zielony")))
             with s.cechy(kolizja=False):
                 bryly.lawa_skalna(s, rnd, U(o) - 1.2, U(o2) + 1.2, f2, -70.0, h2, rnd.choice(("go_skala", "go_skala_jasna")), wierzch=w2,
                                   warstwy=1, skret=sk, nazwa="Taras 2", y_spod=-0.9)
@@ -175,7 +186,7 @@ def _wodospad(s, K, um, h1, h2, h3):
                                   (6.5, -29.6, 5.0, 2.6, "go_murawa"), (0.5, -28.6, 4.0, 2.2, "go_murawa_cien")):
             s.blok("Mech przy wodzie", (um + dx, 0.18, dv), (a, 0.2, b), kol, rot=(0, rnd.uniform(-25, 25), 0))
         for dx, y in ((-8.9, 2.4), (-8.7, 5.0), (8.8, 3.2), (8.6, 6.4), (-7.6, h1 + 3.0), (7.7, h1 + 4.5)):   # mech na licu przy wodzie: kępki
-            bryly.porost(s, rnd, um + dx, y, -38.6 if y < h1 else -52.0, 1.0, ("gr_mech_jasny", "go_porost_zielony")[int(abs(dx) * 10) % 2],
+            bryly.porost(s, _los_porostow(K), um + dx, y, -38.6 if y < h1 else -52.0, 1.0, ("gr_mech_jasny", "go_porost_zielony")[int(abs(dx) * 10) % 2],
                          rozrzut=(0.6, 1.2), nazwa="Mech przy wodzie")
         for dx in (-9.5, 9.0):
             bryly.kosowka(s, rnd, um + dx, -35.0, 0.0, sk=1.1)
@@ -274,9 +285,12 @@ def prawa_strona(s, K):
             cu1, cv1, ry1 = bryly.lawa_skalna(s, rnd, U(o) - 0.8, U(o2) + 0.8, fp, 49.0, h, rnd.choice(("go_skala_przel", "go_skala_przel_cien")),
                                               wierzch="go_snieg_cien", warstwy=1, nazwa="Ściana przełęczy")
             with s.cechy(kolizja=False, cien=False), s.uklad(pos=(cu1, 0.0, cv1), obrot=(0, ry1, 0)):
-                for _ in range(rnd.choice((0, 1, 1))):
-                    bryly.porost(s, rnd, rnd.uniform(-0.4, 0.4) * dl, rnd.uniform(1.8, min(8.0, max(2.5, h - 2.0))), -(49.0 - fp) / 2.0, -1.0,
-                                 rnd.choice(("go_porost_ochra", "go_porost_rdza", "go_porost_zielony")))
+                for _ in range(rnd.choice((2, 3))):                        # losowania jak w szkicu 2 — reszta mapy zostaje bez zmian
+                    _ = (rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.choice((0, 1, 2)), rnd.uniform(0, 1))
+                rp = _los_porostow(K)
+                for _ in range(rp.choice((0, 1, 1))):
+                    bryly.porost(s, rp, rp.uniform(-0.4, 0.4) * dl, rp.uniform(1.8, min(8.0, max(2.5, h - 2.0))), -(49.0 - fp) / 2.0, -1.0,
+                                 rp.choice(("go_porost_ochra", "go_porost_rdza", "go_porost_zielony")))
             with s.cechy(kolizja=False):
                 if rnd.random() < 0.7:
                     wys = rnd.uniform(9, 17)

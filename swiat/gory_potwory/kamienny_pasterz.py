@@ -53,6 +53,7 @@ def zbuduj():
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 8.5, 5.4))
     p.zaczep_w("DzwonAttachment", "Dzwon", (HAK[0], HAK[1] - 2.0, HAK[2]))
     p.zaczep_w("LatarniaAttachment", "Latarnia", (LX, LY - 2.3, LZ + 0.2))
+    p.zaczep_w("KosturAttachment", "Kostur", (KX, 0.6, KZ))           # koniec kostura, którym pcha
     from swiat.gory_potwory.klipy import kamienny_pasterz as klipy
     klipy.dodaj(p)
     return p

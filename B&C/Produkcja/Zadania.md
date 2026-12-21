@@ -23,9 +23,11 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena klipów potworów Gór i Kamiennego Pasterza (pięć filmów w `swiat/gory_potwory/podglad/`) · Paweł · #wysoki #gra/bc
   - [x] Klipy Kamiennego Pasterza, wersja 1 (10 klipów, film `klipy_kamienny_pasterz.mp4`) · agent Pawła · ✅ 2026-12-21
   - [x] Potwory Gór w Studio: siatki wgrane (zgoda Pawła 21.12), rigi, 47 klipów, pokaz na szkicu pasa (`swiat/gory_potwory/do_gry/wdroz.py`) · agent Pawła · ✅ 2026-12-21
-  - [ ] Efekty umiejętności i próbne walki potworów Gór (`EfektyGor.luau`, `wdroz.py walka`) · agent Pawła · #wysoki #gra/bc
+  - [x] Efekty umiejętności i próbne walki potworów Gór w Studio (`EfektyGor.luau`, `wdroz.py walka`; przycisk „Fight” przy potworze w Play) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: ocena efektów umiejętności Gór w próbnych walkach (Play w Studio) · Paweł · #wysoki #gra/bc
+  - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
-  - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, 5698 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
+  - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, porosty w kępkach, 5716 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł, Karol: ocena szkicu pasa Gór ([[Pytania otwarte]] #264) i dalekie tło w miejscu Gór (#265) · Paweł, Karol · #wysoki #gra/bc
   - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy — szkic 2, wpis przycinarki i budowa w Studio (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc

@@ -40,6 +40,8 @@ def zbuduj():
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 4.4, 4.1))
     p.zaczep_w("PiersAttachment", "Piers", (0, 1.3, 3.3))
+    p.zaczep_w("PiescAttachment", "DlonP", (-4.15, 0.6, 3.3))       # pięść, którą bije
+    p.zaczep_w("PaszczaAttachment", "Glowa", (0, 3.6, 4.5))         # stąd idzie mroźny oddech
     return p
 
 

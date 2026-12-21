@@ -34,6 +34,7 @@ def zbuduj():
     p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
     p.zaczep_w("GlowaAttachment", "Glowa", (0, 2.7, 1.3))
     p.zaczep_w("ZebyAttachment", "Glowa", (0, 1.7, 1.35))
+    p.zaczep_w("PazuryAttachment", "RekaP", (-1.9, 1.0, 1.5))        # pazury-kilofy prawej łapy
     return p
 
 

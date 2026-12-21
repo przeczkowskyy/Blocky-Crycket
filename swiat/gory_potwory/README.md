@@ -56,5 +56,16 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 - Kamienny Pasterz: kostur, dzwon i latarnia są w klipach ustawiane na końcu klatki (`_wbity`, `_wreku`, `_wisi` w `klipy/kamienny_pasterz.py`); tułów i prawa ręka nie dostają obrotów ry / rz w klipach z wbitym kosturem.
 - W świetle gry granit potworów jest bledszy niż w Blenderze.
 
+## Próbne walki i efekty (21.12.2026)
+    python -B swiat/gory_potwory/do_gry/walka.py [--ziaren 300]     # tabela wygranych klas wzorcowych (bez Studio)
+    python -B swiat/gory_potwory/do_gry/wdroz.py walka              # do Studio (tylko Edit)
+
+- W Play (tylko Studio) przy potworze na szkicu pasa jest przycisk „Fight”. Walka idzie na prawdziwym silniku i odtwarzaczu, bez łupu i zapisu.
+- `walka.py` → `POTWORY`: baza z Lasu, klasa, poziom, modyfikatory i wygląd umiejętności (`um`: umiejętność silnika → klip i nazwy efektów). Liczby są robocze (`K_KRAINY = 1.3`).
+- `EfektyGor.luau`: pociski `sopel`, `oddech`, `wiatr`; wybuchy `lod_gor`, `szron`, `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca`; aura `gwizd`. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
+- Podgląd efektu bez Play: `do_gry/podglad_efektu.luau` (wiersz `USTAW`, tryb Edit; na końcu `usun = true`).
+- Próba w Play w czasie ręcznym: `do_gry/proba_skan.luau` (lista umiejętności potwora w walce) i `do_gry/proba_krok.luau` (przewiń do chwili τ i podaj kamerę do zrzutu), oba w datamodelu Client. Ziarno walki: atrybut `ZiarnoTestowe` na `Workspace/GoryWalka` po stronie serwera. Konsola Studio dostaje z `require` osobną kopię modułów, dlatego sceną steruje uchwyt `Proba`.
+- Zmiana efektu wymaga `wdroz.py walka` w Edit i nowego Play.
+
 ## Do zrobienia
-Ocena klipów przez Pawła i poprawki; efekty umiejętności i próbne walki (`EfektyGor.luau`, `wdroz.py walka`); kolory potworów pod światło gry.
+Ocena klipów i efektów przez Pawła i poprawki; liczby potworów i własna arena walk (warstwa gry); kolory potworów pod światło gry; film Pasterza bez nowego klipu `unik`.

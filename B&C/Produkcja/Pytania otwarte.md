@@ -2817,7 +2817,7 @@ Szczegóły: podglądy do odsłuchu `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp
 **Odpowiedź:** Karol (czat z agentem, 2026-12-20): „A jest lepsze.” — muzyka A (bębny w stylu phonku).
 
 ## 264. Paweł, Karol: Góry — szkic pasa mapy, co zmienić?
-- Szkic 2 pasa Gór (21.12, po poprawie słabych miejsc szkicu 1) jest na trzech planszach (`swiat/gory_pas/podglad/`) i stoi w Studio do obejrzenia jako `Workspace/GoryPasSzkic`: 7 stref, 940 st, 5698 części.
+- Szkic 2 pasa Gór (21.12, po poprawie słabych miejsc szkicu 1) jest na trzech planszach (`swiat/gory_pas/podglad/`) i stoi w Studio do obejrzenia jako `Workspace/GoryPasSzkic`: 7 stref, 940 st, 5716 części (porosty poprawione 21.12).
 - **Układ:** (a) **zdanie agenta:** zostaje niesymetryczny — tarasy i grań po lewej, urwisko z morzem chmur po prawej; (b) ściany po obu stronach, jak w poprzednich krainach.
 - **Długości stref:** (a) **zdanie agenta:** na razie szkielet Pustyni (strefy po 192 st), bo pasuje do przycinarki; (b) własny szkielet Gór.
 - **Co jeszcze poprawić:** wskazać strefę albo landmark. Słabe miejsca szkicu 1 (Przełęcz, Skalne Wrota, grań, zagrody, kolory pod światło gry) są poprawione w szkicu 2; zostają długie płaskie czoła tarasów i zagrody Przełęczy (biały firn na jasnym gruncie).

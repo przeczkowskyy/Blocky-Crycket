@@ -20,7 +20,7 @@ python -B swiat/gory_pas/podglad.py --robocze --tylko oczy_krag,land_rog   # kla
 python -B swiat/gory_pas/podglad.py --robocze --kolory-gry                # to samo z czesci.json (kolory dosycone)
 ```
 
-Generator jest deterministyczny (ziarno 21). Stan szkicu 2: **5698 części** (bloki 3065, kliny 1618, walce 467, kule 548; Neon 57,
+Generator jest deterministyczny (ziarno 21). Stan szkicu 2: **5716 części** (bloki 3083, kliny 1618, walce 467, kule 548; Neon 57,
 bez półprzezroczystych; 46% z kolizją) przy celu ok. 9000 i limicie 12 000. Pliki:
 
 | Plik | Co robi |
@@ -75,10 +75,13 @@ Brama Kopczyków (810–826).
 ## Co zmienił szkic 2
 
 1. **Kolory pod światło gry** — `swiatlo.py`, opis wyżej.
-2. **Wietrzna Przełęcz** — grunt jaśniejszy i chłodniejszy, czoło ścian po obu stronach ciemniejsze; porosty (ochra, rdza, zieleń) na
-   czołach, mech i kosodrzewina przy stawie wodospadu, 46 smug nawianego śniegu w jednym kierunku.
+2. **Wietrzna Przełęcz** — grunt jaśniejszy i chłodniejszy, czoło ścian po obu stronach ciemniejsze; mech i kosodrzewina przy
+   stawie wodospadu, 46 smug nawianego śniegu w jednym kierunku. Porosty na czołach to nieliczne kępki po 3–6 małych kawałków
+   (0,5–1,4 st, wtopione w skałę na 0,1 st) w stonowanej ochrze, rdzy i szarozieleni (`bryly.porost`; po dosyceniu pod światło gry
+   B38D43, 9A5D3B, 7D9868). Pierwsza wersja — duże płaskie prostokąty — wyglądała w grze jak jaskrawe naklejki; poprawka 21.12
+   po obejrzeniu w Studio. Porosty mają własne losowanie (`kulisy._los_porostow`), więc zmiana ich liczby nie przestawia reszty mapy.
 3. **Skalne Wrota** — zamiast dwóch turni: po pięć (lewo) i cztery (prawo) wielkie płyty łupka oparte o siebie i pochylone ku
-   przejściu, nad Szlakiem zaklinowany głaz (spód ok. 13 st). Prześwit przy gruncie ok. 20 st, na wysokości głowy ok. 17 st
+   przejściu, nad Szlakiem zaklinowany głaz z czapą śniegu, bez porostów (spód ok. 13 st). Prześwit przy gruncie ok. 20 st, na wysokości głowy ok. 17 st
    (w szkicu 1 było 30) — `plan.py` ma to wpisane.
 4. **Grań** — `kulisy.gran`: 14 grup po 2–4 szczyty, 14 przełączek, 4 szczyty dominujące (po jednym na Halę, Nory, Przełęcz
    i Półkę; w Kręgu dominuje Krzywy Róg), 12 bledszych szczytów drugiego planu za przełączkami.

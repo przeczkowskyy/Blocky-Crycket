@@ -1,0 +1,27 @@
+{
+ "id": "r-20261221-024348-fd9f",
+ "tytul": "Góry: efekty umiejętności i próbne walki w Studio",
+ "opis_md": "**Co jest do obejrzenia**\n- Trzy zrzuty z próbnych walk w Studio: Bicie Dzwonu Pasterza, mroźny oddech yeti, kamienna owca.\n- W Studio: Play, podejdź do potwora na szkicu Gór (x ok. 5560–6340, z −700) i naciśnij „Fight”.\n\n**Co zrobione**\n- **Efekty umiejętności** dla pięciu potworów: sopel i zaspa (Windcairn), szarża i kręgi dzwonu (Bellhorn Ram), pazury z odpryskami kryształu i gwizd (Cragtooth Marmot), mroźny oddech i śnieżny głaz (Rimebeard Yeti), Bicie Dzwonu, kamienna owca i wiatr ze szczytu (Stone Shepherd).\n- **Próbne walki** na prawdziwym silniku, bez łupu i zapisu. Każdy efekt odpalił się w walce, konsola bez błędów.\n- **Mapa:** porosty poprawione (kępki zamiast płaskich prostokątów), szkic w Studio przebudowany.\n\n**Co jest robocze**\n- Liczby potworów: yeti i Pasterz wygrywają z bohaterem w ok. 80–90% walk, baran w ok. 70–80%. Do ustawienia w warstwie gry.\n- Tło walki jest puste (śnieg i mgła), bo Góry nie mają jeszcze własnej areny walk.\n- Mroźny oddech yeti to stożek kłębów — zgodnie z Twoją uwagą o stożkach przy umiejętnościach; potwierdź, czy tak ma być.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T02:43:48+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/GoryPotwory",
+   "etykieta": "Potwory Gór"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/gory_potwory/do_gry/EfektyGor.luau",
+   "etykieta": "Efekty"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Które efekty poprawić? Czy stożek oddechu yeti zostaje?",
+ "gra": "bc"
+}

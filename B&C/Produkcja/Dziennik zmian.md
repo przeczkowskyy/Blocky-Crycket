@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 02:43 · Claude Code u Pawła (Góry: efekty umiejętności, próbne walki, porosty na mapie)
+- **Polecenie Pawła (czat, 21.12):** „niech jedna sesja kontynuuje przeciwników gór, animacje, efekty ataków itp.” i praca do rana bez pytań. To zlecenie pracy, nie akceptacja wyglądu.
+- **Efekty umiejętności:** nowy `swiat/gory_potwory/do_gry/EfektyGor.luau` (pociski `sopel`, `oddech`, `wiatr`; wybuchy `lod_gor`, `szron`, `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca`; aura `gwizd`). Tylko klocki i materiały wbudowane, bez uploadów. Mroźny oddech yeti jest stożkiem kłębów (Paweł 20.12 dopuścił stożki przy umiejętnościach; odczytanie agenta, do potwierdzenia).
+- **Próbne walki:** `walka.py` (aktorzy i przeciwnicy dla prawdziwego silnika; liczby robocze), `WalkaSerwer.server.luau`, `WalkaKlient.client.luau`, `wdroz.py walka`. Tylko w Studio, bez łupu i zapisu; wspólnych plików walk nie zmienia. Scena staje w zagrodzie potwora na szkicu pasa (Góry nie mają jeszcze areny walk).
+- **Modele:** nowe punkty zaczepu do walki (pięść i paszcza yeti, koniec kostura Pasterza, punkt sopla kopczyka, pazury świstaka) i klip `unik` Pasterza (odchylenie za kostur — silnik wymaga uniku). Siatki bez zmian, więc bez nowego wgrywania.
+- **Narzędzia prób:** `podglad_efektu.luau` (efekt klatka po klatce w Edit), `proba_skan.luau` i `proba_krok.luau` (walka w czasie ręcznym przez uchwyt `Proba` w `Workspace/GoryWalka`).
+- **Sprawdzone:** w Play 11 walk w czasie ręcznym na trzech ziarnach — każdy efekt się odpalił, konsola bez błędów; zrzuty w raporcie. Play uruchamiał i zatrzymywał agent.
+- **Mapa:** porosty poprawione przez drugiego agenta (kępki zamiast płaskich prostokątów, głaz Skalnych Wrót bez mchu), 5716 części, `GoryPasSzkic` przebudowany w Studio i obejrzany na zrzutach.
+- Pliki: `swiat/gory_potwory/do_gry/`, `swiat/gory_potwory/*.py`, `swiat/gory_potwory/klipy/kamienny_pasterz.py`, `swiat/gory_pas/`. Notatki: [[Góry — plan krainy (propozycja)]] (Szkice), [[Zadania]], [[Pytania otwarte]] (#264). Prace w `praca.py`: `gory-potwory-studio`, `gory-pas-studio`.
+
 ## 2026-12-21 02:26 · Claude Code u Pawła (Góry: klipy Pasterza, potwory w Studio, szkic 2 pasa)
 - **Paweł (czat, 21.12):** „połóż mnie tam w studio, żebym obejrzał te strefy”, „popraw też od razu słabe miejsca twoim zdaniem”, „niech jedna sesja kontynuuje przeciwników gór, animacje, efekty ataków itp., a druga poprawia błędy w górach”; na pytanie o wgranie siatek pięciu potworów: „Tak, wgraj”. To zlecenia pracy i zgoda na wgranie, nie akceptacja wyglądu.
 - **Szkic pasa w Studio:** `Workspace/GoryPasSzkic` (atrybut `Wygenerowane`), zbudowany `tools/studio_buduj.py` z kopii `czesci.json` przesuniętej o +600 w X — w planowanym miejscu stoi dalekie tło `Workspace/OtoczenieMapy/Gory` (nie ruszane; [[Pytania otwarte]] #265). Paweł przeszedł się po szkicu 1 w Play.
