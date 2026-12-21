@@ -1,0 +1,14 @@
+{
+ "id": "r-20261221-083332-52f8",
+ "tytul": "Kaptury Pustyni: runda 3 — v3 na resztę czy runda 4 z szalem?",
+ "opis_md": "**Kaptury Pustyni, runda 3 (próbka, w grze nadal stary model).** Kolumny: model w grze | v2 | v3; tył, bok i v3 w 3/4 z przodu.\n\n- **Kaptur Cierniogona i turban Straży Karawany:** z boku tył schodzi łukiem do karku, bez dzwonu; wierzch okrągły; fałdy wachlarzem do karku.\n- **Z tyłu nadal lekko „skrzynka”**, mniej niż w grze i w v2: szeroki klocek głowy kota (1,7 studa) nie pozwala zwęzić dołu bardziej.\n- Kontrola 7 ras: +0,052 / +0,054 studa (v2 miała −0,02 przy kapturze), twarz odsłonięta; trójkąty 6062 / 5530.\n- **Zdanie agenta:** jeśli v3 jest „dość dobre”, przerobić tak samo pozostałe cztery (Skarabeusz, kaptur Biegacza Wydm, czapka Puszczacza Latawców, turban Zaklinacza Węży) i wgrać wszystkie sześć. Runda 4 z szalem na karku dałaby kroplę z tyłu, ale to kolejna godzina na dwóch sztukach.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-21T08:33:32+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "v3 wystarczy i przerabiać pozostałe cztery, czy runda 4 z szalem na karku na tych dwóch?",
+ "gra": "bc"
+}

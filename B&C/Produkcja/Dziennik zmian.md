@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-21 08:40 · Claude Code u Karola (premie ⚙ biżuterii w walce; kaptury Pustyni — runda 3)
+## 2026-12-21 08:45 · Claude Code u Karola (premie ⚙ biżuterii w walce — wersja 1849; kaptury Pustyni — runda 3)
 - **Polecenie Karola (czat):** „kontynuuj to, czego nie skończyłeś”; potem „zapytaj sąsiednią sesję i zaczynaj” (sesja marketingowa zamknęła swoje Studio, wdrożenie ruszyło od razu).
 - **Premie ⚙ biżuterii działają w walce** — wszystkie sześć z `swiat/bizuteria/ustawienia.json` (dotąd w oknie z dopiskiem „(soon)”): Serce Wielkiego Tuńczyka +8% obrażeń, Tęczowa Obroża pełna mana na start, Pazur Lwiego Serca +6% krytyka, Pierścień Kociej Fortuny +8% krytyka i uniku, **Oko Sfinksa** — krytyk podpala, **Ankh Dziewięciu Żyć** — raz na walkę poniżej 20% życia leczy 25%.
   - Silnik walki (`src/server/Walka/{Dane,Silnik,Umiejetnosci}.luau`, `src/shared/Walka/Dziennik.luau`, lustro `tools/walka/{silnik,dziennik}.py`, `dane_walki.json`): modyfikatory `podpalenie_kryt`, `leczenie_prog`, `leczenie`, zdarzenie `leczenie`; **bez nowych rzutów** — 660 starych przypadków wzorcowych bajt w bajt takich samych, wzorców jest 768.
@@ -15,6 +15,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
   - Kopie silnika w kontenerach krain: dane walki Bagna, Dżungli i Pustyni (pliki `DaneWalki*.luau`).
   - Testy: walka 89 OK, stan gracza 95 OK, biżuteria 35 OK, Luau = Python 768/768, złe wejścia 72/72. Studio (moduły wdrożone): Oko podpaliło po każdym krytyku (170/170), Ankh leczył raz na walkę (119 ze 150 walk), nieznana premia odrzucona. Próba Play TestWalki2 z zestawem „bizuteria” (3 walki, w tym jedna z leczeniem): wszystkie zdarzenia obsłużone, 0 błędów, paski i mana zgodne.
   - Wdrożone do Studio: StanGracza, silnik w `ServerScriptService`/`ReplicatedStorage` (Studio było równe HEAD), kontenery TestWalki2, LasPasGra, Bagno, Dżungla, Pustynia, Bizuteria (`--skrypty`).
+  - **Opublikowane: wersja 1849, 21.12 08:42** (kontrola w Studio zgodna przed wydaniem i po nim, wersja potwierdzona świeżym znacznikiem); commit d8e42f03.
   - Symulacja agenta (sama premia, bohater na poziomie potwora): wygrane ze Strażnikiem Lasu 16% → Oko 25%, Ankh 28%; z Leśnym Trollem 50% → 59% / 65%; pełna mana przy Strażniku bez zmian. Ankh to Unique, liczby zostawione.
   - Przy okazji: `tools/walka/test_progresja.py` pada od 30.11 (narzędzie czyta stary układ drzewka) — zadanie w [[Zadania]].
 - **Kaptury Pustyni, runda 3 (próbka, nic w grze):** Kaptur Cierniogona i turban Straży Karawany — tył łukiem do karku, bez dzwonu, okrągły wierzch, fałdy wachlarzem; kontrola 7 ras +0,052 / +0,054 studa; trójkąty 6062 / 5530. Z tyłu nadal lekko „skrzynka” (szeroki klocek głowy nie pozwala zwęzić dołu). Plansza `swiat/postacie/wynik/_pilot_kaptury_pustyni/_przed_po_v3.jpg` (lokalnie) wysłana Karolowi; propozycja rundy 4: szal na karku.
