@@ -1189,10 +1189,139 @@ function M.nowaWalka(fx)
 	straznikNory(fx)
 end
 
+------------------------------------------------------------------ Galewing Eagle (zastępca kopczyka, propozycja 21.12)
+-- pióro orła: ciemna łopatka z łupka, jasna stosina i lodowy grot (ostrosłup); oś −Z = grot
+local function pioro(fx, s: number)
+	local lopatka = fx:czesc({ Name = "PioroOrla", Size = Vector3.new(0.52 * s, 0.14 * s, 1.9 * s), Color = hex("#3E4160"), Material = Enum.Material.SmoothPlastic })
+	local stosina = fx:czesc({ Name = "PioroOrla", Size = Vector3.new(0.13 * s, 0.19 * s, 2.0 * s), Color = hex("#8E8AA8"), Material = Enum.Material.SmoothPlastic })
+	local cz, grot = ostroslup(fx, false)
+	return { lopatka = lopatka, ustaw = function(cf: CFrame, tr: number)
+		lopatka.CFrame = cf
+		stosina.CFrame = cf
+		lopatka.Transparency = tr
+		stosina.Transparency = tr
+		grot(cf * CFrame.new(0, 0, -0.9 * s) * CFrame.Angles(-math.pi / 2, 0, 0), 0.2 * s, 0.95 * s, tr)
+	end, zniszcz = function()
+		lopatka:Destroy()
+		stosina:Destroy()
+		for _, p in cz do
+			p:Destroy()
+		end
+	end }
+end
+
+-- Icicle Feathers: po zamachu skrzydeł pięć piór z lodowymi grotami leci wachlarzem i zbiega się na celu; lodowe smugi
+local function pioraSople(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	opcje = opcje or {}
+	local kier = do_ - od
+	local jedn = if kier.Magnitude > 1e-3 then kier.Unit else Vector3.zAxis
+	local bok = jedn:Cross(Vector3.yAxis)
+	bok = if bok.Magnitude > 1e-3 then bok.Unit else Vector3.xAxis
+	local gora = bok:Cross(jedn)
+	local cel = if opcje.chybiony then do_ + jedn * 6 - Vector3.new(0, 1.2, 0) else do_
+	local lista = {}
+	for i = 1, 5 do
+		local a = i - 3
+		local p = pioro(fx, 1.0)
+		local start = od + bok * a * 0.9 + gora * (1.2 - 0.35 * math.abs(a))
+		local t = fx:trail(p.lopatka, Vector3.new(0.24, 0, 0.7), Vector3.new(-0.24, 0, 0.7), hex(LOD_KRAG), 0.2, 0.6)
+		t.LightEmission = 0.15
+		lista[i] = { p = p, a = start, b = start:Lerp(cel, 0.5) + bok * a * 1.4 + gora * (1.0 + 0.3 * math.abs(a)),
+			c = cel + bok * a * 0.25 + gora * los:NextNumber(-0.3, 0.5), opoz = math.abs(a) * 0.05, faza = i * 1.3 }
+	end
+	fx:kula(od, hex("#DDEFFC"), 0.6, 2.4, 0.2, Enum.Material.SmoothPlastic, 0.35)
+	fx:iskry(od, SNIEG, 6, 9, 0.8, 10)
+	local wiek = 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			for _, o in lista do
+				local t = (wiek - o.opoz) / math.max(czas - o.opoz, 0.05)
+				if t < 0 or t > 1 then
+					o.p.ustaw(CFrame.new(if t < 0 then o.a else o.c), 1)
+				else
+					local e = t ^ 1.5
+					local e2 = e + 0.03
+					local p0 = o.a:Lerp(o.b, e):Lerp(o.b:Lerp(o.c, e), e)
+					local p1 = o.a:Lerp(o.b, e2):Lerp(o.b:Lerp(o.c, e2), e2)
+					o.p.ustaw(CFrame.lookAt(p0, p1) * CFrame.Angles(0, 0, wiek * 9 + o.faza), 0)
+				end
+			end
+			return wiek < czas + 0.05
+		end,
+		zniszcz = function()
+			for _, o in lista do
+				o.p.zniszcz()
+			end
+		end,
+	})
+end
+
+-- Feather Cage: orzeł wisi w powietrzu i zrzuca siedem wielkich piór — wbijają się wokół celu jedno po drugim
+-- i zamykają go w klatce (ogłuszenie); pióra drgają po wbiciu, po chwili gasną. Pod orłem krąg podmuchu.
+local function klatkaPior(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	local g = ziemia(fx, do_, 1)
+	local S, N = 1.35, 7
+	local TRZYMA, ZNIKA, LOT = 0.95, 0.3, 0.3
+	local lista = {}
+	for i = 1, N do
+		local kat = (i + 0.3) / N * 2 * math.pi
+		local na = Vector3.new(math.cos(kat), 0, math.sin(kat))
+		local stop = g + na * 1.75
+		lista[i] = { p = pioro(fx, S), a = stop + Vector3.new(0, 11, 0) - na * 1.5, c = stop, laduje = czas - 0.3 + 0.3 * (i - 1) / (N - 1), wbite = false }
+	end
+	local podOrlem = Vector3.new(od.X, g.Y + 0.12, od.Z)
+	krag(fx, podOrlem, "#F2F7FF", 0.5, 4.6, 0.5, 0, 0.4)
+	krag(fx, podOrlem, LOD_KRAG, 0.5, 3.6, 0.5, 0.3, 0.3)
+	fx:iskry(podOrlem + Vector3.new(0, 0.3, 0), SNIEG, 10, 10, 0.9, 16)
+	local wiek = 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			for _, o in lista do
+				local kierL = (o.c - o.a).Unit
+				local t = (wiek - (o.laduje - LOT)) / LOT
+				if t < 0 then
+					o.p.ustaw(CFrame.new(o.a), 1)
+				elseif t < 1 then
+					local poz = o.a:Lerp(o.c - kierL * 1.5 * S, t * t)
+					o.p.ustaw(CFrame.lookAt(poz, poz + kierL), 0)
+				else
+					if not o.wbite then
+						o.wbite = true
+						fx:iskry(o.c + Vector3.new(0, 0.2, 0), SNIEG, 4, 7, 0.7, 22)
+						fx:kula(o.c + Vector3.new(0, 0.2, 0), hex("#F2F7FF"), 0.4, 1.5, 0.2, Enum.Material.SmoothPlastic, 0.4)
+					end
+					local po = wiek - o.laduje
+					local drga = math.exp(-po / 0.12) * math.sin(po * 42) * 0.14
+					local z = math.clamp((po - TRZYMA) / ZNIKA, 0, 1)
+					local poz = o.c - kierL * 1.5 * S
+					o.p.ustaw(CFrame.lookAt(poz, poz + kierL) * CFrame.new(0, 0, 1.5 * S) * CFrame.Angles(drga, 0, 0) * CFrame.new(0, 0, -1.5 * S), z * z)
+				end
+			end
+			return wiek < czas + TRZYMA + ZNIKA + 0.1
+		end,
+		zniszcz = function()
+			for _, o in lista do
+				o.p.zniszcz()
+			end
+		end,
+	})
+end
+
+local function wKlatka(fx, poz: Vector3, s: number)
+	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.12, 0)
+	fx:kula(poz, hex("#DDEFFC"), 0.8 * s, 3.4 * s, 0.26, Enum.Material.SmoothPlastic, 0.45)
+	krag(fx, g, LOD_KRAG, 0.4 * s, 3.4 * s, 0.5, 0, 0.35)
+	odpryski(fx, poz, LOD, 6, 11 * s, 0.45 * s, Enum.Material.Glass, 0.65, true)
+	fx:iskry(poz, SNIEG, 8, 8, 0.8 * s, 18)
+end
+
 ------------------------------------------------------------------ rejestracja
-M.POCISKI = { sopel = sopel, oddech = oddechSople, wiatr = wiatrLatarni, fala_dzwonu = falaDzwonu, owca_bieg = owcaBieg }
+M.POCISKI = { sopel = sopel, oddech = oddechSople, wiatr = wiatrLatarni, fala_dzwonu = falaDzwonu, owca_bieg = owcaBieg,
+	piora = pioraSople, klatka_pior = klatkaPior }
 M.WYBUCHY = { lod_gor = wLod, szron = wSzronSople, granit = wGranit, dzwon = wDzwon, dzwon_wielki = wDzwonFala, krysztal = wKrysztal,
-	gwizd = aGwizdEcho, zaspa = wZaspa, sniezny_glaz = wSnieznyGlaz, owca = wOwcaTrafienie }
+	gwizd = aGwizdEcho, zaspa = wZaspa, sniezny_glaz = wSnieznyGlaz, owca = wOwcaTrafienie, klatka_trafienie = wKlatka }
 M.WYGLADY = {}
 
 -- dziennik do prób: atrybut OstatnieEfektyGor kontenera walki = „nazwa@czas gry;…” (workspace.DistributedGameTime)

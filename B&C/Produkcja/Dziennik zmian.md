@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 19:40 · Claude Code u Pawła (Góry: orzeł — klipy w wersji 1 i efekty umiejętności)
+- **Dalej to samo zlecenie Pawła (21.12):** nowy przeciwnik zamiast kopczyka „z nowymi efektami i animacjami”. Orzeł to nadal propozycja ([[Pytania otwarte]] #267).
+- **Klipy:** `swiat/gory_potwory/klipy/orzel_wichroskrzydly.py` — 9 klipów (idle, ruch, atak, Icicle Feathers, Feather Cage, trafienie, unik, upadek, wiwat); film `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4` (Blender), wysłany Pawłowi na telefon. Obie umiejętności grają z miejsca (wypuszczenie w klatce 13).
+- **Efekty:** `swiat/gory_potwory/do_gry/EfektyGor.luau` — pociski `piora` i `klatka_pior`, wybuch `klatka_trafienie`. Sprawdzone w Play (Studio) na zastępczym aktorze: odpalają się, konsola bez błędów; ustawienie próbne cofnięte, kopczyk w próbnych walkach bez zmian.
+- **Nie zrobione:** orła nie ma w Studio — siatka nie jest wgrana (potrzebne „tak” Pawła), więc nie ma jeszcze filmu jego umiejętności w walce.
+- **Notatki:** [[Góry — plan krainy (propozycja)]] („Szkice (stan)”), [[Pytania otwarte]] #267, [[Zadania]]; `swiat/gory_potwory/README.md`.
+
 ## 2026-12-21 19:05 · Claude Code u Pawła (Góry: umiejętności potworów w wersji 2, kopczyk do wymiany, szkic orła)
 - **Polecenie Pawła (21.12, czat):** dopracować efekty umiejętności — Bell Toll („uderza tym kijem jakby w ziemię, dzwon zaczyna się pochylać i wytwarza się […] fala uderzeniowa”), Stone Sheep („fajnie jakby ona wybiega z tego Sheparda […] że on wtedy jest powalany”), Summit Wind („leciał z tej jego latarni […] zaczął machać tą latarnią”), gwizd świstaka „trochę ładniej”, unik „w norkę jakby się zakopuje”, Frost Breath („sopelki z ziemi wysuwają się na gracza”), baran „trochę poprawić animację”; kopczyk zastąpić innym przeciwnikiem. To zlecenie pracy — wygląd wersji 2 czeka na ocenę ([[Pytania otwarte]] #268).
 - **Decyzja D-316 (zdecydował: Paweł 2026-12-21):** Windcairn wypada z Gór, zastąpi go inny przeciwnik. Propozycja zastępcy: Galewing Eagle, szkic 1 — `swiat/gory_potwory/orzel_wichroskrzydly.py`, plansza `podglad/orzel.jpg` (`render.py orzel`); pytanie #267. Kopczyk zostaje w Studio do czasu wymiany.
