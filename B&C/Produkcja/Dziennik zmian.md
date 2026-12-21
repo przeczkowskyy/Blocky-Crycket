@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 19:45 · Claude Code u Pawła (Góry: arena walk w Studio i film walki na niej)
+- **Polecenie Pawła (21.12, czat):** „Pokaż mi walkę na arenie”.
+- **Studio (Edit, po wyjściu cudzego Play):** `swiat/areny_walki/zbuduj.py --tylko gory` → `Workspace/ArenyWalki/Gory` (1136 części, Persistent) i moduły DaneAren / LogikaAren / ArenyWalki; inne areny bez zmian. Punkty cofania przed i po (skrypt).
+- **Film:** własny Play; na czas walki klient trzymał na `GoryWalka` atrybut `BiomAreny = "gory"` (próbne walki Gór ustawiają zagrodę) — tylko w tej sesji Play, pliki drugiej sesji nietknięte. Walka wojownika z Rimebeard Yeti w czasie ręcznym, panele statystyk schowane, dwa nagrania sklejone: `swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4` (34 s). Arena „gory / ok”. Play wyłączony.
+- **Sejf:** [[Zadania]], plan Gór §8, [[Pytania otwarte]] #270, `swiat/areny_walki/PROJEKT.md`.
+
 ## 2026-12-21 19:39 · Claude Code u Pawła (Góry: jajko Peak Egg i pięć petów w grze, efekty Epic i Legendary)
 - **Polecenie Pawła (21.12, czat):** „jesli jajo gor oraz pety sa skonczone mozesz je dodac do gry ew. dla epickiego i legendarnego peta dodac jakas specjalne animacje zeby bylo widac ze to sa rzadsze pety”. To zlecenie wdrożenia i zgoda na wgranie modeli i ikon tej serii; wygląd nadal czeka na ocenę ([[Pytania otwarte]] #266).
 - **Jajko:** `eksport.py -- gory` (gniazdo mocniej uproszczone, czapa śniegu jako osobna siatka `Cap`), wgrane: model 99263201493592, maska blasku 120022910264158. Stoi w `Workspace/JajkaBiomowPodglad` jako „Jajko Gór” na stanowisku szkicu Gór (`GoryPasSzkic/Punkty/StanowiskoJajka`), `JajkoId = jajko_gor`, kupno klawiszem E. Cena 4000 i mnożnik zagrody 10 — robocze. Scenka wyklucia: czapa drży z jajem i wylatuje w górę przy wybuchu (`src/client/WyklucieCandy.luau`), napis „PEAK EGG” (`JajkoKoroweClient`), podpowiedź „Peak Egg” (`JajkoKorowe.server`).

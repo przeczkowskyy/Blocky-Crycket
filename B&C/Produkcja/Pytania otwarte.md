@@ -2878,7 +2878,7 @@ Szczegóły: tabela setów w [[Góry — plan krainy (propozycja)]] §7. Składn
 **Odpowiedź:**
 
 ## 270. Paweł: arena walk Gór — zostaje czy zmienić?
-- „Hala pod Krzywym Rogiem”: krąg z łupka na hali, za walczącymi dzwonnica i Krzywy Róg w śniegu, owce, świerki, menhiry. Podglądy: `swiat/areny_walki/gory/podglad/plansza.jpg` (wysłane na telefon 21.12).
+- „Hala pod Krzywym Rogiem”: krąg z łupka na hali, za walczącymi dzwonnica i Krzywy Róg w śniegu, owce, świerki, menhiry. Podglądy: `swiat/areny_walki/gory/podglad/plansza.jpg` i film walki z Play `swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4` (wysłane na telefon 21.12).
 - (a) zostaje — agent buduje ją w Studio i podpina pod próbne walki Gór; (b) wskazać, co zmienić (plac, tło, kolory, rekwizyty).
 Gra: bc
 

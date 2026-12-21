@@ -396,7 +396,7 @@ Generator `swiat/gory_pas/` na wzór `swiat/pustynia_pas/`.
 ### Arena walk — Hala pod Krzywym Rogiem (propozycja, 21.12.2026)
 Każda walka w Górach toczy się na jednej arenie (jak w lesie, Bagnie, Dżungli i Pustyni, D-095): okrągła hala z kręgiem płyt łupka w murawie i kremowym kręgiem z czerwoną gwiazdą (motyw chorągiewek). Za walczącymi szlak między menhirami prowadzi do dzwonnicy hali, nad nią Krzywy Róg w śniegu; po bokach świerki, kosówka, wrzos, kopczyki, owce i bele siana; od widowni szałas pasterski. W walce pyłki przy menhirach, lodowe ogniki i ptaki. Rekwizyty to te same bryły co mapa Gór (`swiat/gory_pas/bryly.py`), więc arena wygląda jak kawałek pasa.
 - Pliki: `swiat/areny_walki/gory/` (podglądy w `podglad/`), opis w `swiat/areny_walki/PROJEKT.md` (rozdz. „Góry”). 1136 / 1200 części, kontrola kamer bez naruszeń.
-- W Studio jeszcze jej nie ma — budowa po ocenie Pawła ([[Pytania otwarte]] #270).
+- Stoi w Studio (`Workspace/ArenyWalki/Gory`, 21.12 na prośbę Pawła „Pokaż mi walkę na arenie”); film walki: `swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4`. Ocena: [[Pytania otwarte]] #270.
 
 ## 9. Teksty w grze (angielski)
 - **Baner krainy:** „WHIPCREAM PEAKS”. Płytka teleportu: „PEAKS”.

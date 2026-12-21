@@ -1,0 +1,20 @@
+{
+ "id": "r-20261221-194544-dc20",
+ "tytul": "Góry: arena walk w Studio — film walki wojownika z Yeti",
+ "opis_md": "Hala pod Krzywym Rogiem stoi w Studio (Workspace/ArenyWalki/Gory). Film z Play: próbna walka wojownika z Rimebeard Yeti na arenie. Ocena areny: pytanie 270.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T19:45:44+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/ArenyWalki/Gory",
+   "etykieta": "Arena Gór"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

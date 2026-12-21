@@ -40,7 +40,8 @@ tags: [produkcja, zadania]
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Arena walk Gór, szkic 1: „Hala pod Krzywym Rogiem” (`swiat/areny_walki/gory/`, 1136 części, podglądy z Blendera; bez Studio) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: ocena areny walk Gór ([[Pytania otwarte]] #270) · Paweł · #wysoki #gra/bc
-  - [ ] Arena Gór w Studio (`zbuduj.py --tylko gory`) i próbne walki na niej — po ocenie; pakiet prób walk Gór ustawia dziś własny `BiomAreny` · agent Pawła · #średni #gra/bc
+  - [x] Arena Gór w Studio (`Workspace/ArenyWalki/Gory`, Edit) i film walki wojownika z Yeti na niej (`swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4`; Paweł: „Pokaż mi walkę na arenie”) · agent Pawła · ✅ 2026-12-21
+  - [ ] Próbne walki Gór na Hali na stałe: `swiat/gory_potwory/do_gry/WalkaKlient.client.luau` ustawia `BiomAreny = "Gory_"..id` (zagroda) — zmienić na `"gory"` po ocenie areny (pakiet drugiej sesji) · agent Pawła · #średni #gra/bc
   - [x] Arkusze ikon przedmiotów Gór, biżuterii i trzech nowych Unique (8 arkuszy, 125 ikon, `assets/refs/przedmioty_gory/`) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: ocena arkuszy ikon i trzech nowych Unique ([[Pytania otwarte]] #271) · Paweł · #wysoki #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21

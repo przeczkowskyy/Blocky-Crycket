@@ -306,4 +306,4 @@ wzgórza w chłodnej mgiełce. W walce pyłki przy menhirach, lodowe ogniki i pt
 - **Uwaga do prób walk:** `swiat/gory_potwory/do_gry/WalkaKlient.client.luau` (pierwsza sesja) ustawia na `GoryWalka`
   `BiomAreny = "Gory_"..id` i dopisuje w locie arenę-zagrodę potwora na szkicu pasa; atrybut ma pierwszeństwo, więc
   póki tak jest, próbne walki idą w zagrodzie, nie na Hali — do zmiany w tamtym pakiecie (`BiomAreny = "gory"`).
-- **Studio:** jeszcze nie zbudowana (`zbuduj.py --tylko gory` po ocenie Pawła).
+- **Studio (21.12):** zbudowana (`zbuduj.py --tylko gory`). Film walki z Play: `swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4` — na czas nagrania klient trzymał `BiomAreny = "gory"` na `GoryWalka` (wynik „gory / ok”).
