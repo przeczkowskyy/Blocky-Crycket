@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 07:50 · Claude Code u Karola (sprostowanie: siatki z gry w pliku zapowiedzi)
+- W opisie `tools/marketing/modele_z_gry.py` stało, że siatki gry (MeshPart, tekstury) zostaną puste w lokalnym pliku. To było błędne: w zapowiedzi „In this town” bronie, zbroje kota i jajko leśne wyświetliły się z siatkami (zrzut z raportu filmu). Odmawia tylko wstawianie całych modeli-zasobów przez `GetObjects`; na innym koncie siatki mogą zostać puste. Opis poprawiony, kod bez zmian.
+
 ## 2026-12-21 06:15 · Claude Code u Pawła (Góry: filmy efektów umiejętności)
 - **Polecenie Pawła (czat, 21.12):** „wyślij mi filmiki oraz screeny krainy na telefon … zarówno animacje, jak i efekty umiejętności”. Wysłane na telefon: pięć filmów klipów, pięć filmów efektów, trzy plansze szkicu pasa i trzy zrzuty ze Studio.
 - **Nowe pliki:** `swiat/gory_potwory/podglad/efekty_<id>.mp4` (pięć potworów, 11 umiejętności w próbnych walkach: ziarno 7, Snowdrift z ziarna 41) i `do_gry/proba_film.luau` (odtwarzanie okien walki w prawdziwym tempie pod nagranie). Play włączony i wyłączony przez agenta; w grze i w Studio nic się nie zmieniło.

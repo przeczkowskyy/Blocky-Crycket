@@ -7,10 +7,12 @@ są serializowane w pamięci, nic w miejscu gry się nie zmienia. Wczytanie odma
 miejsce gry (PlaceId 129485428021967) — modele trafiają tylko do innego miejsca, do folderu `Workspace/ModeleZGry`
 (punkt historii: Ctrl+Z cofa całość).
 
-Uwaga o siatkach: MeshPart, Decal, Texture i obrazy z numerami zasobów gry wczytają się w innym miejscu tylko wtedy,
-gdy zalogowane konto ma do nich prawo. Zasoby gry należą do właściciela gry, więc w lokalnym pliku siatki
-zostaną puste — zrzut je wylicza (plik .json obok .b64). Bryły (Part, WedgePart, SpecialMesh z kształtem
-wbudowanym) przenoszą się 1:1.
+Uwaga o siatkach: MeshPart, Decal, Texture i obrazy przenoszą się z numerami zasobów gry i wyświetlają się w innym
+miejscu, gdy konto zalogowane w Studio ma do nich prawo. Sprawdzone 21.12.2026 (zapowiedź „In this town”): na koncie
+Karola bronie, zbroje kota i jajko leśne wyświetliły się w lokalnym pliku z siatkami i teksturami. Odmawia tylko
+`game:GetObjects` całych modeli-zasobów z gry („Requester does not have permission”), dlatego narzędzie kopiuje
+instancje z otwartego miejsca gry zamiast wstawiać zasoby. Na innym koncie siatki mogą zostać puste — zrzut wylicza
+numery zasobów (plik .json obok .b64). Bryły (Part, WedgePart, SpecialMesh z kształtem wbudowanym) przenoszą się 1:1.
 
 Użycie (z głównego folderu repo):
     python -B tools/marketing/modele_z_gry.py szukaj --studio <id gry> lisciolis [--pod Workspace/PetyProba]
