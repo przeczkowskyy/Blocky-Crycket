@@ -69,7 +69,8 @@
     "las": {"nr": 1, "nazwa": "Las", "stopien": "las"},
     "bagno": {"nr": 2, "nazwa": "Bagno", "stopien": "bagno"},
     "dzungla": {"nr": 3, "nazwa": "Dżungla", "stopien": "dzungla"},
-    "pustynia": {"nr": 4, "nazwa": "Pustynia", "stopien": "pustynia", "_komentarz": "Karol 17.12.2026 (zadanie: kuźnia Pustyni, D-299): przedmioty Lv 31-40; pula to sety z swiat/postacie/sety_pustynia_sklep.py: zwykłe Lv 31 i 33 (Karol 18.12.2026, zwykłe Pustyni), rzadkie Lv 35, epiki Lv 38, legendy Lv 40 i Unique. Karol 18.12.2026 (zadanie: zwykłe Pustyni): pole zapasZPoprzedniej usunięte — wszystkie szczeble Pustyni mają własne przedmioty, nic nie jest już pożyczane z Dżungli (dane.py zapas_szczebli zostaje na przyszłe krainy; kraina bez tego pola nic nie pożycza)."}
+    "pustynia": {"nr": 4, "nazwa": "Pustynia", "stopien": "pustynia", "_komentarz": "Karol 17.12.2026 (zadanie: kuźnia Pustyni, D-299): przedmioty Lv 31-40; pula to sety z swiat/postacie/sety_pustynia_sklep.py: zwykłe Lv 31 i 33 (Karol 18.12.2026, zwykłe Pustyni), rzadkie Lv 35, epiki Lv 38, legendy Lv 40 i Unique. Karol 18.12.2026 (zadanie: zwykłe Pustyni): pole zapasZPoprzedniej usunięte — wszystkie szczeble Pustyni mają własne przedmioty, nic nie jest już pożyczane z Dżungli (dane.py zapas_szczebli zostaje na przyszłe krainy; kraina bez tego pola nic nie pożycza)."},
+    "gory": {"nr": 5, "nazwa": "Góry", "stopien": "gory", "otwarta": false, "_komentarz": "Karol 21.12.2026 (zadanie: Góry, D-319): przedmioty Lv 41-50 z swiat/postacie/sety_gory_sklep.py. otwarta = false: kraina, jej składniki i przedmioty NIE wchodzą do danych gry (dane.py ustawienia()). Przy otwieraniu Gór usuń to pole, gdy istnieje swiat/gory_pas_gra/zrodla/DanePotworowGor.luau z gatunkami składników, i wygeneruj dane. Liczby (koszty, wartosc) robocze: ten sam krok co Dżungla → Pustynia."}
   },
   "skladniki": [
     {"id": "kula_slime", "nazwa": "Kula slime'a", "nazwa_en": "Slime Goo", "gatunek": "lesny_slime", "kraina": "las", "ranga": "zwykly"},
@@ -154,13 +155,18 @@
     {"id": "sol_wiru", "nazwa": "Kryształ soli wiru", "nazwa_en": "Whirl Salt", "gatunek": "piaskowir", "kraina": "pustynia", "ranga": "zwykly"},
     {"id": "kolec_kwiatogona", "nazwa": "Kolec kwiatogona", "nazwa_en": "Cactus Stinger", "gatunek": "skorpion_cierniogon", "kraina": "pustynia", "ranga": "zwykly"},
     {"id": "was_sfinksa", "nazwa": "Wąs sfinksa", "nazwa_en": "Sphinx Whisker", "gatunek": "kamienny_sfinks", "kraina": "pustynia", "ranga": "rzadki"},
-    {"id": "piasek_klepsydry", "nazwa": "Złoty piasek klepsydry", "nazwa_en": "Hourglass Sand", "gatunek": "straznik_klepsydry", "kraina": "pustynia", "ranga": "straznik"}
+    {"id": "piasek_klepsydry", "nazwa": "Złoty piasek klepsydry", "nazwa_en": "Hourglass Sand", "gatunek": "straznik_klepsydry", "kraina": "pustynia", "ranga": "straznik"},
+    {"id": "pekniety_dzwonek", "nazwa": "Pęknięty dzwonek", "nazwa_en": "Cracked Bell", "gatunek": "baran_dzwonnik", "kraina": "gory", "ranga": "zwykly"},
+    {"id": "krysztalowy_zab", "nazwa": "Kryształowy ząb", "nazwa_en": "Crystal Tooth", "gatunek": "swistak_skalnik", "kraina": "gory", "ranga": "zwykly"},
+    {"id": "oszronione_pioro", "nazwa": "Oszronione pióro", "nazwa_en": "Frosted Feather", "gatunek": "orzel_wichroskrzydly", "kraina": "gory", "ranga": "zwykly"},
+    {"id": "kosmyk_yeti", "nazwa": "Kosmyk yeti", "nazwa_en": "Yeti Tuft", "gatunek": "yeti_szronobrody", "kraina": "gory", "ranga": "rzadki"},
+    {"id": "odlamek_dzwonu", "nazwa": "Odłamek dzwonu", "nazwa_en": "Bell Shard", "gatunek": "kamienny_pasterz", "kraina": "gory", "ranga": "straznik"}
   ],
   "_gatunki_komentarz": "Pole gatunek = identyfikator z danych potworów (swiat/las_pas_gra, bagno_pas_gra, dzungla_pas_gra; stary las LasPotwory ma te same id). dane.py sprawdza zgodność z DanePotworow*.luau (1.12.2026: las poprawiony na lesny_slime, cierniowy_wilk, lesny_troll, straznik_lasu).",
   "sloty": ["Weapon", "OffHand", "Helmet", "Chest", "Gloves", "Boots", "Belt"],
   "zakladki": {"WEAPONS": ["Weapon", "OffHand"], "ARMOR": ["Helmet", "Chest", "Gloves", "Boots", "Belt"]},
   "pulaBezStartowych": true,
-  "koszty": {"wykucie": {"las": 100, "bagno": 250, "dzungla": 450, "pustynia": 650}, "zaklecie": {"las": 150, "bagno": 400, "dzungla": 700, "pustynia": 1000}},
+  "koszty": {"wykucie": {"las": 100, "bagno": 250, "dzungla": 450, "pustynia": 650, "gory": 850}, "zaklecie": {"las": 150, "bagno": 400, "dzungla": 700, "pustynia": 1000, "gory": 1300}},
   "sprzedaz": {
     "_komentarz": "D-277 (Paweł 15.12.2026, cennik B; liczby i uzasadnienie: B&C/Produkcja/Sprzedaż przedmiotów — cennik (propozycja).md). cena = koszty.wykucie[kraina] × udzial[rzadkosc] × średnia mnoznikOcen ze statystyk egzemplarza (+ udzialZaklecia × koszty.zaklecie[kraina], gdy broń ma zaklęcie), zaokrąglona w dół, najmniej `najmniej`. Biżuteria (swiat/bizuteria) bierze stąd udzial, mnoznikOcen, najmniej, potwierdzanie, limity i teksty (jedno źródło), a zamiast kosztu wykucia — cenę sakwy krainy i własny mnożnik plusa. Sprzedaż przez Rybki StanGracza (Sygnaly/Pety „przychod”, źródło stan.zrodloPrzychodu). potwierdzOd / potwierdzOcenaOd: bez potwierdzenia gracza serwer nie sprzedaje rzadkości od Epic, broni z zaklęciem ani przedmiotu z oceną od S. maksNaRaz = uid w jednym wywołaniu, kwotaMaks ≤ przychody.kwota_maks stanu gracza.",
     "udzial": {"common": 0.15, "rare": 0.25, "epic": 0.5, "legendary": 1.2, "unique": 2.0},
@@ -219,7 +225,7 @@
   "rzut": {"min": 0.85, "max": 1.15, "najmniej": 1},
   "dodatkowa": {
     "statystyki": ["Strength", "Constitution", "Intelligence", "Dexterity", "Luck"],
-    "wartosc": {"las": 2, "bagno": 4, "dzungla": 6, "pustynia": 8}
+    "wartosc": {"las": 2, "bagno": 4, "dzungla": 6, "pustynia": 8, "gory": 10}
   },
   "oceny": {
     "_komentarz": "D-245 (Paweł 7.12.2026; liczby to propozycja agenta — pytanie 185). Każda statystyka egzemplarza ma ocenę z kolejnosc. Wartość = baza przedmiotu × mnożnik rzadkości × mnoznik[ocena], zaokrąglona (tarcza w punktach procentowych). Przy wykuciu ocenę każdej statystyki losuje serwer według wagiWykucia. Ulepszanie u kowala: gracz wybiera statystykę i ocenę docelową; koło losuje od oceny start („F” = zawsze od F, „obecna” = od obecnej oceny) po jednym stopniu, szansa stopnia = szansaAwansu[ocena, z której wychodzi]; każda rolka kosztuje kosztRolki[kraina] Rybek; pierwsze pudło kończy próbę i przedmiot zostaje bez zmian; komplet trafień daje ocenę docelową. Od D-270 start = obecna ocena (szanse stopnia w szansaAwansu).",

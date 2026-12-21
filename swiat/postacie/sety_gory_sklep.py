@@ -88,9 +88,11 @@ def komplet():
 def braki(zid, zestaw):
     from swiat.postacie import zbroje_gladkie as ZG
     w = []
-    if zid not in ZG.ZESTAWY:
+    try:
+        opis = ZG.opis_zestawu(zid)
+    except (KeyError, SystemExit):
         return ["zbroja: brak modułu"]
-    for p in ZG.opis_zestawu(zid)["przedmioty"]:
+    for p in opis["przedmioty"]:
         if not os.path.isfile(os.path.join(WYNIK_ZBROI, p["id"] + ".glb")):
             w.append("zbroja: brak " + p["id"] + ".glb")
     if zid not in _json(os.path.join(S.WYNIK_BRONI, "legendy_wdrozenie.json")):

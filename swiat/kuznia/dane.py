@@ -37,7 +37,10 @@ POTWORY = [os.path.join(REPO, "swiat", "las_pas_gra", "zrodla", "DanePotworowPas
            os.path.join(REPO, "swiat", "bagno_pas_gra", "zrodla", "DanePotworowBagna.luau"),
            os.path.join(REPO, "swiat", "dzungla_pas_gra", "zrodla", "DanePotworowDzungli.luau"),
            # Karol 17.12 (zadanie: kuźnia Pustyni — D-299): czwarta kraina
-           os.path.join(REPO, "swiat", "pustynia_pas_gra", "zrodla", "DanePotworowPustyni.luau")]
+           os.path.join(REPO, "swiat", "pustynia_pas_gra", "zrodla", "DanePotworowPustyni.luau"),
+           # Karol 21.12 (zadanie: Góry — D-319): piąta kraina; plik powstanie razem z warstwą gry pasa Gór
+           os.path.join(REPO, "swiat", "gory_pas_gra", "zrodla", "DanePotworowGor.luau")]
+POTWORY = [p for p in POTWORY if os.path.isfile(p) or "gory_pas_gra" not in p]
 RANGI = ("zwykly", "rzadki", "straznik")
 NIL = LK.NIL
 
@@ -64,8 +67,23 @@ def kowal():
 
 
 def ustawienia():
+    """Ustawienia kuźni bez krain z „otwarta”: false (Karol 21.12, zadanie: Góry — D-319): taka kraina, jej składniki i
+    przedmioty nie wchodzą do danych gry. Otwarcie = usunięcie pola „otwarta” (albo true) i ponowne wygenerowanie."""
     with open(os.path.join(TU, "ustawienia.json"), encoding="utf-8") as f:
-        return json.load(f)
+        U = json.load(f)
+    zamkniete = {k for k, v in U["krainy"].items() if v.get("otwarta") is False}
+    U["krainy"] = {k: v for k, v in U["krainy"].items() if k not in zamkniete}
+    U["skladniki"] = [s for s in U["skladniki"] if s["kraina"] not in zamkniete]
+    for tabela in (U["koszty"]["wykucie"], U["koszty"]["zaklecie"], U["dodatkowa"]["wartosc"]):
+        for k in zamkniete:
+            tabela.pop(k, None)
+    U["_zamkniete"] = sorted(zamkniete)
+    return U
+
+
+def _otwarte(przedmioty):
+    zamkniete = set(ustawienia()["_zamkniete"])
+    return [p for p in przedmioty if p.get("stopien") not in zamkniete]
 
 
 def gatunki_potworow():
@@ -104,7 +122,8 @@ KATALOGI_STOPNI = ["bronie_klas_sklep.json", "zestawy_sklep.json", "pula_wojowni
 KATALOGI_ZBROI_KUZNI = ["zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json",
                         "zbroje_gladkie_unique_sklep.json",
                         "zbroje_gladkie_las_sklep.json",   # D-285 (16.12): sety epickie i legendarne Lasu (sety_las_sklep.py)
-                        "zbroje_gladkie_pustynia_sklep.json"]   # Karol 17.12 (zadanie: kuźnia Pustyni — D-299): sety_pustynia_sklep.py
+                        "zbroje_gladkie_pustynia_sklep.json",   # Karol 17.12 (zadanie: kuźnia Pustyni — D-299): sety_pustynia_sklep.py
+                        "zbroje_gladkie_gory_sklep.json"]   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
 # Paweł 15.12.2026 („nie widzę unique broni, a są”): bronie i tarcza Unique w puli kuźni na zasadach D-230
 # (tylko przy rzucie Unique, w każdej krainie) — kowal nadal ich nie czyta
 KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json",
@@ -112,7 +131,8 @@ KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json",
                         "bronie_pustynia_sklep.json",      # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze setów Pustyni
                         # Karol 18.12 (zadanie: stare bronie zestawów): 20 dawnych broni zestawów pod id klasyk_*, na
                         # szczeblach zwykłych przedmiotów krain (swiat/postacie/bronie_stare_zestawy_sklep.py)
-                        "bronie_stare_zestawy_sklep.json"]
+                        "bronie_stare_zestawy_sklep.json",
+                        "bronie_gory_sklep.json"]          # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
 
 
 def _przedmioty_katalogu(nazwa):
@@ -139,7 +159,7 @@ def zbroje_kuzni():
     w = []
     for nazwa in KATALOGI_ZBROI_KUZNI:
         w += [p for p in _przedmioty_katalogu(nazwa) if not p.get("czesci") and p["slot"] != "Weapon"]
-    return w
+    return _otwarte(w)
 
 
 def bronie_kuzni():
@@ -147,7 +167,7 @@ def bronie_kuzni():
     w = []
     for nazwa in KATALOGI_BRONI_KUZNI:
         w += [p for p in _przedmioty_katalogu(nazwa) if p["slot"] in ("Weapon", "OffHand")]
-    return w
+    return _otwarte(w)
 
 
 def podstawa():

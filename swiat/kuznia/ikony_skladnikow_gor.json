@@ -1,0 +1,77 @@
+{
+  "obrazy": {
+    "KuzniaSklDzwonek": {
+      "plik": "assets/processed/Kuznia/KuzniaSklDzwonek.png",
+      "sha256": "41557c4f379c9a1fc23c4c87d78d327ec2f95f16a9074c52722bf3b43b9ff72c",
+      "operacja": "468bc942-b4f3-469c-b3d1-ab5c9d01f34b",
+      "operacja_sha256": "41557c4f379c9a1fc23c4c87d78d327ec2f95f16a9074c52722bf3b43b9ff72c",
+      "wgrano": "2026-12-22 00:12",
+      "zgoda": "stala zgoda Karola z 29.11 na wgrywanie ikon do gry; skladniki kuzni Gor (zlecenie D-319, noc 21/22.12)",
+      "decal": "98430524858630",
+      "moderacja_decal": "Approved",
+      "obraz": "119662265880543",
+      "wgrany_sha256": "41557c4f379c9a1fc23c4c87d78d327ec2f95f16a9074c52722bf3b43b9ff72c",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklZabKrysztal": {
+      "plik": "assets/processed/Kuznia/KuzniaSklZabKrysztal.png",
+      "sha256": "fa70b62088a2b02ba6a7c82850678635d83495fca95c6806b04babbb3e9e4e35",
+      "operacja": "c245d805-3d5b-4621-9c28-c26b7da8c12c",
+      "operacja_sha256": "fa70b62088a2b02ba6a7c82850678635d83495fca95c6806b04babbb3e9e4e35",
+      "wgrano": "2026-12-22 00:12",
+      "zgoda": "stala zgoda Karola z 29.11 na wgrywanie ikon do gry; skladniki kuzni Gor (zlecenie D-319, noc 21/22.12)",
+      "decal": "134480366299822",
+      "moderacja_decal": "Approved",
+      "obraz": "73820325069280",
+      "wgrany_sha256": "fa70b62088a2b02ba6a7c82850678635d83495fca95c6806b04babbb3e9e4e35",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklPioroSzron": {
+      "plik": "assets/processed/Kuznia/KuzniaSklPioroSzron.png",
+      "sha256": "e198d1dab31de1672f9e7422447e97905d90443174bb29025fe6528e2624cb23",
+      "operacja": "f9e118a7-7acc-4c52-9dea-d1c8776f1e7e",
+      "operacja_sha256": "e198d1dab31de1672f9e7422447e97905d90443174bb29025fe6528e2624cb23",
+      "wgrano": "2026-12-22 00:12",
+      "zgoda": "stala zgoda Karola z 29.11 na wgrywanie ikon do gry; skladniki kuzni Gor (zlecenie D-319, noc 21/22.12)",
+      "decal": "116274597133586",
+      "moderacja_decal": "Approved",
+      "obraz": "89540350694447",
+      "wgrany_sha256": "e198d1dab31de1672f9e7422447e97905d90443174bb29025fe6528e2624cb23",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklKosmykYeti": {
+      "plik": "assets/processed/Kuznia/KuzniaSklKosmykYeti.png",
+      "sha256": "4eecf26921be7bf7f10501511ac0ede7c19c5c0dcbbad1d7498d237e0a424940",
+      "operacja": "8115880a-45f1-4c7a-ad29-22bc8b157921",
+      "operacja_sha256": "4eecf26921be7bf7f10501511ac0ede7c19c5c0dcbbad1d7498d237e0a424940",
+      "wgrano": "2026-12-22 00:12",
+      "zgoda": "stala zgoda Karola z 29.11 na wgrywanie ikon do gry; skladniki kuzni Gor (zlecenie D-319, noc 21/22.12)",
+      "decal": "134965455751299",
+      "moderacja_decal": "Approved",
+      "obraz": "122742576745313",
+      "wgrany_sha256": "4eecf26921be7bf7f10501511ac0ede7c19c5c0dcbbad1d7498d237e0a424940",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    },
+    "KuzniaSklOdlamekDzwonu": {
+      "plik": "assets/processed/Kuznia/KuzniaSklOdlamekDzwonu.png",
+      "sha256": "9efa834104fa229f7542286d8abc355a3e1bdfe8ec2fbc5f02f454dd22826d1c",
+      "operacja": "1fd76e6d-0d4a-4238-ad1d-3d9acbab0df0",
+      "operacja_sha256": "9efa834104fa229f7542286d8abc355a3e1bdfe8ec2fbc5f02f454dd22826d1c",
+      "wgrano": "2026-12-22 00:12",
+      "zgoda": "stala zgoda Karola z 29.11 na wgrywanie ikon do gry; skladniki kuzni Gor (zlecenie D-319, noc 21/22.12)",
+      "decal": "89208712112124",
+      "moderacja_decal": "Approved",
+      "obraz": "122291773443367",
+      "wgrany_sha256": "9efa834104fa229f7542286d8abc355a3e1bdfe8ec2fbc5f02f454dd22826d1c",
+      "uzycie_gry": true,
+      "moderacja": "Approved"
+    }
+  },
+  "opis_zestawu": "Ikony skladnikow kuzni Gor",
+  "zgoda": "stala zgoda Karola z 29.11 na wgrywanie ikon do gry; skladniki kuzni Gor (zlecenie D-319, noc 21/22.12)",
+  "opis": "Obrazy wgrane do Roblox. Rejestr pisze tools/wgraj_obrazy.py — nie edytować ręcznie."
+}

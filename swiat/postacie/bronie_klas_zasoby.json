@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 19
+      "Y180": 2
     },
-    "sprawdzono": "2026-12-18 14:12"
+    "sprawdzono": "2026-12-22 00:12"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -4245,6 +4245,54 @@
         0.0,
         -0.222,
         0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_legenda_pasterz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_pasterz_cien.glb",
+    "sha256": "8a23eea15f5dde0b7b40714d4ec07038230f0d7ca6dd6b54de395dcda4e25d47",
+    "czas": "2026-12-22 00:11",
+    "operacja": "d6742a75-360f-457f-8ca0-98401aef5c23",
+    "asset": "98548003281093",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_legenda_pasterz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.1315,
+        -0.629,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_mur_kopczykow": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_mur_kopczykow_cien.glb",
+    "sha256": "18e264306a7f77a3afd5c07fb2cd2c7364624189891fb54b38e855422526798e",
+    "czas": "2026-12-22 00:11",
+    "operacja": "9f456cd4-87ec-4c37-b829-e9ba34beb871",
+    "asset": "83913002933067",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_mur_kopczykow",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.341,
+        0.17
       ],
       "rot": [
         0,

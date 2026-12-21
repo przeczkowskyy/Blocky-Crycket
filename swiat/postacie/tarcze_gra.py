@@ -74,6 +74,7 @@ POCHYLENIE_W_LAPIE = {
     "kolo_ratunkowe": (0.0, 20.0), "packa_na_muchy": (0.0, 12.0), "skrzydlo_smoka": (0.0, 0.0),
     "pancerz_klodoklapa": (-6.0, 12.0),
     "parasol_plazowy": (6.0, 16.0), "muszla_przyplywu": (6.0, 20.0),
+    "mur_kopczykow": (-3.0, 16.0),   # Karol 21.12 (zadanie: Góry): każdy klip walki ≥ +0,056 na gołym kocie i 7 rasach
 }
 
 
