@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 18:30 · Claude Code u Pawła (Góry: jajko Peak Egg i pięć petów — szkic 1)
+- **Polecenie Pawła (21.12):** „…następnie zbudować jajko gór, animacje oraz pety tego jaja […] te pety też musimy zbudować ich modele”; praca w drugiej sesji, równolegle z pracą `gory-umiejetnosci-2`. To zlecenie pracy, nie akceptacja wyglądu — wszystko jest propozycją.
+- **Jajko (szkic 1):** tekstura `swiat/jajka_candy/tekstura_gory.py` (liliowe dachówki, wełniany pas z norweskim wzorem, szronowe pęknięcia; pas leży pod linią podziału skorupy), gniazdo i czapa śniegu `gniazdo_gory.py` (rejestruje biom „gory” w `scena.py`, jak Pustynia), ujęcia `jajko_gory_blender.py`. Plansza `filmy/gory_jajko_plansza.jpg`: przód, 3/4, tył, z góry i rząd obok jajek Lasu, Bagna, Dżungli i Pustyni.
+- **Pety (szkic 1):** `swiat/postacie/pety_gor_candy.py` — Whistle Pup, Cloud Lamb, Scarf Panda, Frostpaw Leopard, Little Yeti; dane `swiat/postacie/przebudowa_dane/{swistaczek,owieczka_chmurka,pandka,irbis,yeti_maluch}.json`. 46–109 części, 8–12 kości (limity 150 i 13); świecą tylko Epic (17 części) i Legendary (24). Plansza `filmy/gory_pety_plansza.jpg` (`pety_gor_blender.py`, `plansza_gory.py`).
+- Obie plansze wysłane Pawłowi na telefon. Bez Higgsfield, 0 kredytów, nic nie wgrane do Roblox, Studio nieruszane.
+- **Sejf:** [[Góry — plan krainy (propozycja)]] („Szkice (stan)”), [[Pytania otwarte]] #266, [[Zadania]] (Góry — piąta kraina).
+
 ## 2026-12-21 15:05 · Claude Code u Karola (zapowiedź „In this town” — wersja 3b: buty króla; know-how filmów z Roblox Studio)
 - **Uwaga Karola (czat, 21.12):** „Buty króla lekko zbugowane. Reklama wspaniała. Proszę zapisz know how w obsydjanie jak to robimy aby to nigdy nie uciekło”. Pochwała nie jest akceptacją w kolejce — wpis w zakładce Marketing nadal czeka na kliknięcie Karola.
 - **Buty króla:** w ujęciu 2 spody butów śpiącego króla migały (podeszwa i stopa z rigu gry mają spód w jednej płaszczyźnie; w grze tego nie widać). `swiat/zapowiedz_film/zrodla/Aktorzy.luau`: nowe `Aktorzy.odmigotaj` — przy tworzeniu każdego aktora i potwora mniejsza bryła z pary o wspólnej ściance rośnie o 0,016 studa; wołane też przy klonowaniu potworów w `zrodla/Ujecia.luau`. Rigi gry bez zmian. Zniknęło także migotanie u kowala (szelka, okucia butów), przy uchu króla i na zębach Strażnika.

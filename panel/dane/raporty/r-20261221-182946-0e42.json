@@ -1,0 +1,26 @@
+{
+ "id": "r-20261221-182946-0e42",
+ "tytul": "Góry: jajko Peak Egg i pięć petów — szkic 1",
+ "opis_md": "**Jajko Gór (Peak Egg) i pięć petów — szkic 1 do oceny.** Modele z Blendera, bez generatora i bez kredytów; w grze jeszcze nic się nie zmieniło.\n\n**Jajko:** skorupa z liliowej skały w łuski jak dachówki (ku dołowi ciemniej), na czubku czapa z bitej śmietany, która spływa językami (osobna bryła — przy wybuchu może wylecieć w górę), w połowie wysokości wełniany pas z norweskim wzorem, dwa pęknięcia ze szronem. Gniazdo: krąg liliowych głazów ze śniegiem, szarotki, wrzos, dwie chorągiewki i dzwonek.\n\n**Pety:**\n- **Whistle Pup** (Common) — pękaty świstak siedzi słupka, duże zęby, czerwona chustka.\n- **Cloud Lamb** (Uncommon) — owieczka z wełną z kłębków bitej śmietany, liliowa buzia, dzwonek.\n- **Scarf Panda** (Rare) — panda czerwona w niebieskim pasiastym szaliku, ogon w pręgi.\n- **Frostpaw Leopard** (Epic) — kocię irbisa w cętkach, długi puszysty ogon; świecą szronowe łapy, kryształek na czole i płatek na obroży.\n- **Little Yeti** (Legendary) — mała wersja Rimebeard Yeti: biała kopuła ze śniegu, granitowa buzia i pięści, rogi z lodowymi czubkami, broda z sopli, kryształ na piersi, latarenka i dwa unoszące się płatki śniegu.\n\nLimity spełnione (46–109 części, 8–12 kości). W tym czasie robię klipy petów i scenkę wyklucia; wgranie do Roblox dopiero po „tak”.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-21T18:29:46+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Góry — plan krainy (propozycja).md",
+   "etykieta": "Plan Gór (§5, §6)"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/pety_gor_candy.py",
+   "etykieta": "Modele petów"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Jajko i pety zostają czy coś zmienić (pytanie 266)?",
+ "gra": "bc"
+}

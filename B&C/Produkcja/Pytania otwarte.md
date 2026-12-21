@@ -2834,3 +2834,13 @@ Gra: bc
 
 Szczegóły: `swiat/gory_pas/README.md`; tła nie ruszaliśmy. Dotyczy też wpisu „gory” w `swiat/biomy/wymiary_pasa.json` (jeszcze go nie ma) i zapowiedzi `ZapowiedzGor` przy bramie Pustyni.
 **Odpowiedź:**
+
+## 266. Paweł: jajko Gór i pięć petów — co zmienić?
+- Szkic 1 jajka Peak Egg (plansza `swiat/jajka_candy/filmy/gory_jajko_plansza.jpg`) i pięciu petów (`gory_pety_plansza.jpg`), z Blendera, bez generatora.
+- **Jajko:** (a) zostaje — liliowe dachówki, czapa z bitej śmietany, wełniany pas z norweskim wzorem, gniazdo-kopczyk; (b) wskazać zmianę.
+- **Pety:** (a) cała piątka zostaje (Whistle Pup, Cloud Lamb, Scarf Panda, Frostpaw Leopard, Little Yeti); (b) wskazać peta i co poprawić.
+- **Wgranie:** po przyjęciu agent zapyta osobno o „tak” na wgranie modeli do Roblox.
+Gra: bc
+
+Szczegóły: opis w [[Góry — plan krainy (propozycja)]] §5, §6 i „Szkice (stan)”; źródła `swiat/jajka_candy/tekstura_gory.py`, `gniazdo_gory.py`, `swiat/postacie/pety_gor_candy.py`. Klipy petów i scenka wyklucia powstają w tym czasie na tych modelach; zmiana bryły po ocenie może wymagać poprawki klipów.
+**Odpowiedź:**

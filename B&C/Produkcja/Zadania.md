@@ -29,6 +29,10 @@ tags: [produkcja, zadania]
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
   - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, porosty w kępkach, 5716 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł, Karol: ocena szkicu pasa Gór ([[Pytania otwarte]] #264) i dalekie tło w miejscu Gór (#265) · Paweł, Karol · #wysoki #gra/bc
+  - [x] Jajko Gór (Peak Egg), szkic 1: model z gniazdem-kopczykiem i czapą śniegu, plansza `swiat/jajka_candy/filmy/gory_jajko_plansza.jpg` · agent Pawła · ✅ 2026-12-21
+  - [x] Pety Peak Egg, szkic 1: pięć modeli (`swiat/postacie/pety_gor_candy.py`), plansza `swiat/jajka_candy/filmy/gory_pety_plansza.jpg` · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: ocena jajka Gór i pięciu petów ([[Pytania otwarte]] #266) · Paweł · #wysoki #gra/bc
+  - [ ] Klipy petów Gór (spoczynek, chód, radość, wyklucie, psota / popis) i scenka wyklucia jajka Gór (śnieg z czapy, szron, zamieć, czapa w górę) · agent Pawła · #średni #gra/bc
   - [ ] Po ocenie klipów: efekty umiejętności i droga do Studio; dalej jajko, pety, klucz i wrota, sety, pas mapy — szkic 2, wpis przycinarki i budowa w Studio (z Karolem), warstwa gry · agent Pawła · #średni #gra/bc
 - [ ] **Okno opcji, changelog i kody** (Paweł, czat 20.12; [[Okno opcji, changelog i kody (propozycja)]]) · agent Pawła · #wysoki #gra/bc
   - [x] Opis: przycisk w HUD, SETTINGS, AUTO-SELL, CHANGELOG, CODES w sklepie · ✅ 2026-12-20
