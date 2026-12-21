@@ -197,8 +197,9 @@ def indeks_luau():
     with open(ZASOBY, encoding="utf-8") as f:
         zasoby = json.load(f)
     lista = [x for x in zestawy() + zestawy_lasu() + zestawy_lasu("zbroje_gladkie_pustynia_sklep.json", "pustynia")
+             + zestawy_lasu("zbroje_gladkie_gory_sklep.json", "gory")   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
              if all((zasoby.get(p["id"]) or {}).get("asset") for p in x[1]["przedmioty"])]
-    lista.sort(key=lambda x: ({"las": 0, "bagno": 1, "dzungla": 2, "pustynia": 3}.get(x[2], 4), KOLEJNOSC[x[3]]))   # stabilne
+    lista.sort(key=lambda x: ({"las": 0, "bagno": 1, "dzungla": 2, "pustynia": 3, "gory": 4}.get(x[2], 5), KOLEJNOSC[x[3]]))   # stabilne
     linie = ["-- WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytuj ręcznie.",
              "-- Zbroje gładkie (wzory w ReplicatedStorage.ZbrojeKota, ubiera je Shared.StrojeKotaSiatki) w oknie Index:",
              "-- zestaw po zestawie według krain i rzadkości; ikony w Shared.IkonyPrzedmiotow, statystyki w",

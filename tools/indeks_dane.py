@@ -108,7 +108,8 @@ def main():
     # 16.12.2026 (D-285, agent Karola): sety epickie i legendarne Lasu — osobne katalogi swiat/postacie/sety_las_sklep.py
     for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
                  "zbroje_gladkie_las_sklep.json",
-                 "zbroje_gladkie_pustynia_sklep.json"):   # Karol 17.12 (zadanie: kuźnia Pustyni): sety Pustyni
+                 "zbroje_gladkie_pustynia_sklep.json",   # Karol 17.12 (zadanie: kuźnia Pustyni): sety Pustyni
+                 "zbroje_gladkie_gory_sklep.json"):   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             for z in json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]:
@@ -116,6 +117,7 @@ def main():
                     zestaw_setu[(z["klasa"], z["set"])] = z["zestaw"]
     for plik in ("bronie_unique_sklep.json", "bronie_las_legendy_sklep.json",   # + bronie setów Lasu (D-285, 16.12)
                  "bronie_pustynia_sklep.json",   # Karol 17.12 (zadanie: kuźnia Pustyni): bronie i tarcze Pustyni
+                 "bronie_gory_sklep.json",   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
                  "bronie_stare_zestawy_sklep.json"):   # Karol 18.12 (zadanie: stare bronie zestawów): klasyk_*
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
@@ -140,7 +142,8 @@ def main():
     gladkie = []
     for plik in ("zbroje_gladkie_krainy_sklep.json", "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
                  "zbroje_gladkie_las_sklep.json",
-                 "zbroje_gladkie_pustynia_sklep.json"):   # Karol 17.12 (zadanie: kuźnia Pustyni): sety Pustyni
+                 "zbroje_gladkie_pustynia_sklep.json",   # Karol 17.12 (zadanie: kuźnia Pustyni): sety Pustyni
+                 "zbroje_gladkie_gory_sklep.json"):   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
         sciezka = ROOT / "swiat/postacie" / plik
         if sciezka.exists():
             gladkie += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]

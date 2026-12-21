@@ -1,0 +1,46 @@
+{
+ "_opis": "Pięć ikon składników kuźni z potworów Gór (arkusz: skladniki.json, seed 4621). Odłamek dzwonu = wersja druga (trójkątny, ze spiralą), żeby nie mylił się z pękniętym dzwonkiem.",
+ "margines": 0.06,
+ "wyjscie": "assets/raw/GorySetyV2/ikony",
+ "arkusze": {
+  "skladniki": {
+   "plik": "assets/raw/GorySetyV2/skladniki_s4621.png",
+   "rzedy": [
+    3,
+    3
+   ]
+  }
+ },
+ "sety": {
+  "skladniki": {
+   "na_wylot": [],
+   "czesci": {
+    "KuzniaSklDzwonek": [
+     "skladniki",
+     0,
+     0
+    ],
+    "KuzniaSklZabKrysztal": [
+     "skladniki",
+     0,
+     1
+    ],
+    "KuzniaSklPioroSzron": [
+     "skladniki",
+     0,
+     2
+    ],
+    "KuzniaSklKosmykYeti": [
+     "skladniki",
+     1,
+     0
+    ],
+    "KuzniaSklOdlamekDzwonu": [
+     "skladniki",
+     1,
+     2
+    ]
+   }
+  }
+ }
+}

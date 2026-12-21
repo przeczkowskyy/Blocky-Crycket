@@ -1,0 +1,13 @@
+{
+ "wyjscie": "assets/raw/GorySetyV2",
+ "model": "nano_banana_2_1",
+ "rozdzielczosc": "2k",
+ "referencje": ["assets/refs/KeyArt_ref.jpg", "assets/raw/KuzniaSkladnikiPustyni/ref_styl.png"],
+ "wspolne": "Sheet of 6 separate crafting material item icons for a cartoon RPG, arranged in a clean {siatka} with wide empty white space between them, each object centered in its own cell, no frames, no tiles, no background shapes, no text, no letters, no numbers, no runes. Match exactly the look of the SECOND reference image (slime ball, wolf fang, pearl, coconut shell, armadillo plate, serpent scale): one single loot object per cell, thick black ink outline, soft painterly shading, glossy highlight, chunky rounded toy-like proportions, bold silhouette readable at 64 px, no glow outside the outline.",
+ "arkusze": {
+  "skladniki": {
+   "seed": 4621, "proporcje": "3:2", "siatka": "3 columns x 2 rows grid", "ref": [],
+   "srodek": "Snowy mountain land palette: lilac-grey stone, cream snow, light-blue ice, warm bronze, red woven cord. Row 1, left to right: (1) Cracked Bell: one small round bronze cow bell with a clear zigzag crack and a chipped rim, hanging on a short knotted red woven cord; (2) Crystal Tooth: one big chunky marmot front tooth made of light-blue crystal ice, slightly curved, with a lilac-grey stone root; (3) Frosted Feather: one wide fluffy eagle feather, dark slate at the tip and cream near the quill, its edge covered with thick light-blue frost crystals. Row 2, left to right: (4) Yeti Tuft: one thick curly tuft of fluffy snow-white fur with pale lilac shadows, tied at the bottom with a red woven cord, with one tiny blue icicle hanging; (5) Bell Shard: one large jagged broken piece of a massive ancient bronze bell, thick curved metal with a glowing cyan crack across it and a little snow on the top edge; (6) Bell Shard, second version: a triangular thick bronze bell fragment with a small cyan spiral engraved on it and moss on one corner."
+  }
+ }
+}

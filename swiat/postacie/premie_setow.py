@@ -38,7 +38,13 @@ PROCENTY = {("common", "las"): (5, 3), ("common", "bagno"): (6, 4), ("common", "
             ("rare", "pustynia"): (9, 6),
             # Karol 18.12.2026 (zadanie: zwykłe Pustyni): zwykły set Lv 31/33 — ponad zwykłymi Dżungli (7, 5), poniżej
             # rzadkich Pustyni (9, 6); liczby robocze do balansu v4
-            ("common", "pustynia"): (8, 5)}
+            ("common", "pustynia"): (8, 5),
+            # Karol 21.12.2026 (zadanie: Góry — D-319): zwykłe Lv 41/43 o punkt lepsze od Pustyni, rzadkie jak w Pustyni
+            # (muszą zostać poniżej epickich 10, 6); liczby robocze
+            ("common", "gory"): (8, 6), ("rare", "gory"): (9, 6)}
+# Karol 21.12.2026 (zadanie: Góry): druga statystyka wpisana wprost (plan krainy §7), nie z rotacji
+DRUGA_JAWNA = {"gory_legenda_pasterz": "Constitution", "gory_legenda_yeti": "Luck", "gory_legenda_burza": "Dexterity",
+               "unique_kapitan": "Luck", "unique_kosmokot": "Constitution", "unique_szef": "Constitution"}
 # sety dopisane w D-285 (Ucznia, Tropiciela, epickie zbroje Dżungli Wojownika i Zwiadowcy) — liczone na końcu
 # rotacji drugiej statystyki, żeby druga statystyka dotychczasowych setów się nie przesunęła
 DOPISANE_D285 = ("uczen", "tropiciel", "dzungla_straznik_slonca", "dzungla_zloty_jaguar",
@@ -57,6 +63,9 @@ DOPISANE_D299R = ("pustynia_rzadki_karawana", "pustynia_rzadki_wydmy", "pustynia
 # wcześniejszych setów się nie przesuwa)
 DOPISANE_D299Z = ("pustynia_zwykly_piaskownica", "pustynia_zwykly_kaktus", "pustynia_zwykly_latawiec",
                   "pustynia_zwykly_daktyle", "pustynia_zwykly_plazowicz", "pustynia_zwykly_zaklinacz")
+# Karol 21.12.2026 (zadanie: Góry): sety Gór i trzy nowe Unique na samym końcu klasy — druga statystyka wcześniejszych
+# setów się nie przesuwa
+DOPISANE_D319 = ("gory_", "unique_kapitan", "unique_kosmokot", "unique_szef")
 RZADKOSCI = {None: "common", "common": "common", "zwykly": "common", "rare": "rare", "rzadki": "rare",
              "epic": "epic", "epicki": "epic",
              "legendary": "legendary", "unique": "unique"}
@@ -94,7 +103,9 @@ def sety():
     zrodla = ["zestawy_sklep.json", "pula_wojownika_sklep.json", "zbroje_gladkie_krainy_sklep.json",
               "zbroje_gladkie_sklep.json", "zbroje_gladkie_unique_sklep.json",
               "zbroje_gladkie_las_sklep.json",     # D-285 (16.12.2026): sety epickie i legendarne Lasu
-              "zbroje_gladkie_pustynia_sklep.json"]   # Karol 17.12.2026 (zadanie: kuźnia Pustyni): sety Pustyni
+              "zbroje_gladkie_pustynia_sklep.json",   # Karol 17.12.2026 (zadanie: kuźnia Pustyni): sety Pustyni
+              "zbroje_gladkie_gory_sklep.json"]   # Karol 21.12.2026 (zadanie: Góry): sety Gór
+    zrodla = [p for p in zrodla if os.path.isfile(os.path.join(TU, p))]
     S = {}
     for plik in zrodla:
         for p in _json(plik):
@@ -108,7 +119,7 @@ def sety():
     wynik, licz = [], {}
     # kolejność jak przed D-285 (Rare liczony jak zwykły, sety dopisane w D-285 na końcu klasy) —
     # druga statystyka dotychczasowych setów się nie przesuwa
-    for sid in sorted(S, key=lambda i: (S[i]["klasa"], (i in DOPISANE_D285) + 2 * (i in DOPISANE_D299E) + 3 * (i in DOPISANE_D299R) + 4 * (i in DOPISANE_D299Z), ["common", "epic", "legendary", "unique"].index(
+    for sid in sorted(S, key=lambda i: (S[i]["klasa"], (i in DOPISANE_D285) + 2 * (i in DOPISANE_D299E) + 3 * (i in DOPISANE_D299R) + 4 * (i in DOPISANE_D299Z) + 5 * i.startswith(DOPISANE_D319), ["common", "epic", "legendary", "unique"].index(
                                             "common" if S[i]["rzadkosc"] == "rare" else S[i]["rzadkosc"]),
                                         S[i]["kraina"] or "~", i)):
         s = S[sid]
@@ -120,7 +131,7 @@ def sety():
         a, b = PROCENTY[(r, s["kraina"])] if r in ("common", "rare") else PROCENTY[(r, None)]
         i = licz.get(s["klasa"], 0)
         licz[s["klasa"]] = i + 1
-        druga = DRUGIE[s["klasa"]][i % 3]
+        druga = DRUGA_JAWNA.get(sid) or DRUGIE[s["klasa"]][i % 3]
         premia = {GLOWNA[s["klasa"]]: a / 100, druga: b / 100}
         opis = "+%d%% %s, +%d%% %s" % (a, GLOWNA[s["klasa"]], b, druga)
         wynik.append(dict(s, nazwa=nazwy[sid], czesci=[s["czesci"][sl] for sl in SLOTY_ZBROI], premia=premia, opis=opis))

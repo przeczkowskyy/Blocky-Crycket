@@ -420,7 +420,8 @@ def rodzaje_broni():
     # Karol 17.12.2026 (zadanie: kuźnia Pustyni): i bronie legend Pustyni (bronie_pustynia_sklep.json)
     # Karol 18.12 (zadanie: stare bronie zestawów): i 20 dawnych broni zestawów klasyk_* (bronie_stare_zestawy_sklep.json)
     for nazwa in ("bronie_klas_sklep.json", "bronie_unique_sklep.json", "bronie_las_legendy_sklep.json",
-                  "bronie_pustynia_sklep.json", "bronie_stare_zestawy_sklep.json"):
+                  "bronie_pustynia_sklep.json", "bronie_stare_zestawy_sklep.json",
+                  "bronie_gory_sklep.json"):   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
         katalog = os.path.join(REPO, "swiat", "postacie", nazwa)
         if os.path.isfile(katalog):
             with open(katalog, encoding="utf-8") as fk:
