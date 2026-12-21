@@ -6,7 +6,7 @@ tags: [marketing, zapowiedz, scenariusz, tiktok, instagram, roblox, animacja]
 # Zapowiedź gry — In this town (scenariusz, propozycja)
 
 > [!info] W skrócie
-> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; ścieżka dźwiękowa jest gotowa do odsłuchu w dwóch wariantach muzyki. Zdjęcia ruszają, gdy sesja budująca grę zwolni Studio; pierwszy etap to jedno gotowe ujęcie do oceny.
+> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; Karol wybrał muzykę A („A jest lepsze.”, 20.12). **Film jest gotowy (21.12.2026, noc)** i czeka na akceptację w zakładce Marketing — zob. „Film gotowy” niżej.
 
 ## Uwagi Karola do wersji 1 (20.12.2026) i co zmieniono
 - „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?” — błąd agenta w scenariuszu. **Nowa zasada filmu: śpiący nie budzą się do końca.** Kot ma klucz od króla już w pierwszym kadrze (jak w odcinku 1) i sam otwiera kłódkę; miecz kuje sam, obok chrapiącego kowala.
@@ -94,11 +94,24 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 3. **Klipy od nowa (ok. 20):** kot — stanie z kluczem, klucz w kłódkę, wbieg, cięcie, reakcja na peta, kucie, miecz w górę, trzy ciosy, hamowanie, spojrzenie w górę, opadające uszy; król, kowal, mag — sen (kowal z podskokiem głowy); pet — wyskok i chowanie się; potwory — trafienie; Strażnik — pochylenie; rekwizyty — łańcuch, kłódka, brama, jajko.
 4. **Narzędzie filmowe:** lista ujęć w pliku (aktorzy, klipy, klucze kamery, światło, głębia ostrości), nagrywanie w zwolnieniu i przyspieszenie w montażu (usuwa szarpanie; narzędzie Studio daje ok. 30 klatek i 30 s na nagranie).
 5. **Pion:** okno gry na monitorze 2560 × 1440 ma ok. 1100 pikseli wysokości. Do sprawdzenia: obrócenie obrazu monitora na czas nocnego nagrania (pełne 1080 × 1920) albo powiększenie 1,7 raza.
-6. **Etapy z bramkami:** (0) ścieżka dźwiękowa do odsłuchu — bez Studio (**zrobione 20.12.2026**, czeka na odsłuch Karola); (1) plan A i ujęcie 1 w całości — ocena Karola, tu zapada „dalej w Roblox albo nie”; (2) pozostałe plany i klipy; (3) nagranie; (4) montaż i kolejka w zakładce Marketing.
+6. **Etapy z bramkami:** (0) ścieżka dźwiękowa do odsłuchu — bez Studio (**zrobione 20.12.2026**, Karol wybrał A); etapy 1–4 zrobione w nocy 20/21.12.2026 jednym ciągiem na polecenie Karola („Leć przez noc i zbuduj te animacje”); (1) plan A i ujęcie 1 w całości — ocena Karola, tu zapada „dalej w Roblox albo nie”; (2) pozostałe plany i klipy; (3) nagranie; (4) montaż i kolejka w zakładce Marketing.
+
+## Film gotowy (21.12.2026)
+- **Plik:** `gotowe/zapowiedz1_in_this_town.mp4` w katalogu marketingu (20,0 s, 1080 × 1920, 30 kl./s, H.264 + AAC); w kolejce panelu jako „Zapowiedź 1: In this town”, termin roboczy 21.12, 19:00. Raport z filmem w panelu.
+- **Jak powstał:** osobne miejsce filmowe (plik lokalny, nie gra w Team Create), 14 ujęć w kodzie (`swiat/zapowiedz_film/`, README w folderze), nagranie w zwolnieniu ×0,5 bez powtórzonych klatek, montaż z napisami czcionką gry, ścieżką A i planszą z logo.
+- **Modele 1:1 z gry** (po uwagach Karola z nocy: „Bronie, moby i jajko nie są takie same jak w grze!”, „Czemu zbroja i miecz są inne niż z gry? To są tylko makiety?”): bronie Rock on a Stick i Heartwood Blade z chwytem z gry; zbroja podwórkowa, a po ulepszeniu zestaw Strażnika Gaju; Forest Slime, Shroomling, Thorn Wolf i Strażnik Gaju z klipami z gry; jajko leśne z gry; tabliczki i liczby obrażeń w stylu gry.
+- **Różnice względem tabeli ujęć (wybór agenta, do cofnięcia):**
+  - nad Strażnikiem prawdziwa tabliczka gry „BOSS · LV 10” zamiast „LVL ???” — po prośbie Karola o zgodność 1:1 z grą;
+  - obrażenia w skali gry na 9. poziomie (46, 52, krytyk 118), nie w tysiącach — inaczej film obiecywałby inną grę;
+  - w ujęciu 9 kot stoi na skrzynce, bo kowadło sięga mu do głowy; kowal chrapie obok, ale poza kadrem (widać go w ujęciu 3);
+  - napisy niżej w kadrze (ok. ¾ wysokości), żeby nie zasłaniały pyszczka;
+  - plansza końcowa: logo CATCRAFTIA wjeżdża z góry, „COMING SOON / ON ROBLOX”, potem „FOLLOW”.
+- **Etykieta AI:** w kolejce włączona, bo lektor pochodzi z generatora; obraz to w całości nasza gra — Karol może ją zdjąć przy akceptacji.
+- **Koszt nocy:** 0 kredytów Higgsfield (sam Roblox i ffmpeg).
 
 ## Fakty z gry do filmu (sprawdzone w sejfie i danych 20.12.2026)
 - **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. Napis „4 LOCKED GATES” zgadza się, jeśli Pustynia jest w grze w dniu publikacji filmu; gdyby nie była — napis bez liczby: „EVERY GATE. LOCKED.”
-- **Poziom przy Strażniku Gaju:** Strażnik ma 10. poziom, a typowy gracz staje przed nim 2–3 poziomy niżej ([[Sklep za Robuxy — lista i ceny (propozycja)]]). „LVL 9” nad kotem jest więc prawdziwe. „LVL ???” nad Strażnikiem to zabieg filmowy (w grze tabliczka pokaże 10) — do decyzji Karola, czy zostaje, czy dajemy prawdziwe „LVL 10”.
+- **Poziom przy Strażniku Gaju:** Strażnik ma 10. poziom, a typowy gracz staje przed nim 2–3 poziomy niżej ([[Sklep za Robuxy — lista i ceny (propozycja)]]). „LVL 9” nad kotem jest więc prawdziwe. „LVL ???” nad Strażnikiem to zabieg filmowy (w grze tabliczka pokaże 10) — do decyzji Karola, czy zostaje, czy dajemy prawdziwe „LVL 10”. W filmie z 21.12 jest prawdziwe „LV 10” (zob. „Film gotowy”).
 - **Ulepszenie „+1”:** prawdziwe — pasek doświadczenia przedmiotu za składniki, 100% = +1, zakładka UPGRADE w kuźni (D-187; [[Kuźnia i enchanter — dane i balans (propozycja)]]). Ujęcie 10 zostaje.
 - **Uszy i powieki kota:** model kota ma osobne uszy i ogon; powiek w danych nie znalazłem. Skoro animacje robimy od nowa, filmowa kopia kota dostaje własny ruch uszu, a mrugnięcie robimy podmianą oczu albo przymknięciem bryłą.
 

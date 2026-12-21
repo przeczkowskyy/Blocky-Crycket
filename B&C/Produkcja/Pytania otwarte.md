@@ -2814,7 +2814,7 @@ Szczegóły: `src/server/Opcje.server.luau` (tabela KODY), [[Okno opcji, changel
 Gra: wspolne
 
 Szczegóły: podglądy do odsłuchu `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp4` w katalogu marketingu (wysłane Karolowi na czacie 20.12); pomiary i lista rzeczy do oceny na słuch w [[Zapowiedź gry — In this town (scenariusz, propozycja)]], sekcja „Ścieżka dźwiękowa”. Można też odrzucić oba — nowy utwór to ok. 3,5 kredytu i kilka minut.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-20): „A jest lepsze.” — muzyka A (bębny w stylu phonku).
 
 ## 264. Paweł, Karol: Góry — szkic pasa mapy, co zmienić?
 - Szkic 1 pasa Gór jest na trzech planszach (`swiat/gory_pas/podglad/`): 7 stref, 940 st, 5228 części. Nic nie stoi w Studio.

@@ -1,0 +1,22 @@
+{
+ "id": "r-20261221-011552-fd65",
+ "tytul": "Zapowiedź „In this town” gotowa — 20 s z Roblox Studio, modele 1:1 z gry",
+ "opis_md": "Pierwsza zapowiedź CatCraftii jest gotowa: **20 s, pion 1080 × 1920, 30 kl./s, ścieżka dźwiękowa A**. Całość powstała w Roblox Studio, w osobnym pliku miejsca (gra w Team Create nietknięta). Klip czeka na akceptację w zakładce Marketing.\n\n**Wszystko jest 1:1 z gry** (po uwadze Karola „bronie, moby i jajko nie są takie same jak w grze”):\n- bronie: Rock on a Stick (kucie) → Heartwood Blade (legenda), z chwytem jak w grze;\n- zbroje kota: zestaw podwórkowy (garnek na głowie), potem zestaw Strażnika Gaju po ulepszeniu;\n- potwory Lasu z gry z ich własnymi animacjami: Forest Slime, Shroomling, Thorn Wolf i Strażnik Gaju (BOSS, LV 10 — jak w grze);\n- jajko leśne z gry i pękanie skorupek jak w grze;\n- tabliczki nad głowami i liczby obrażeń w stylu gry (czcionka, kolory, krytyk na żółto).\n- poziomy potworów z danych Lasu, a obrażenia w skali gry na 9. poziomie (46, 52, krytyk 118 — bez tysięcy, których gra nie daje).\n\n**Przebieg:** miasteczko śpi → kot sam otwiera kłódkę → FIGHT → HATCH → FORGE (stoi na skrzynce przy kowadle, kowal dalej chrapie) → UPGRADE → REPEAT → Strażnik „He is level nine. The Guardian… is not.” → plansza z logo CATCRAFTIA, „COMING SOON ON ROBLOX”, „FOLLOW”.\n\n**Do decyzji przy akceptacji:**\n- etykieta AI jest włączona, bo lektor pochodzi z generatora; obraz to w całości nasza gra, więc można ją zdjąć;\n- termin w kolejce: 21.12, 19:00 (do zmiany w karcie klipu);\n- ponowny montaż w panelu zgubi logo z końca — film składa `swiat/zapowiedz_film/montuj.py`.\n\nKoszt nocy: 0 kredytów Higgsfield (ścieżka dźwiękowa była zrobiona wcześniej).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-21T01:15:52+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Zapowiedź gry — In this town (scenariusz, propozycja).md",
+   "etykieta": "Scenariusz"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "wspolne"
+}
