@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T20:34:54+01:00",
+ "aktualizacja": "2026-12-21T21:49:43+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -31,6 +31,20 @@
    "obszary": [
     "src/client/OknoUlepszania.luau",
     "src/client/OknoKuzniClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "wyklucie-gor-snieg",
+   "tytul": "Jajko Gór: śnieżne efekty wyklucia",
+   "stan": "w_toku",
+   "start": "2026-12-21T21:49:43+01:00",
+   "koniec_szacowany": "2026-12-21T22:49:43+01:00",
+   "aktualizacja": "2026-12-21T21:49:43+01:00",
+   "obszary": [
+    "src/client/WyklucieCandy.luau",
+    "studio:Client"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
