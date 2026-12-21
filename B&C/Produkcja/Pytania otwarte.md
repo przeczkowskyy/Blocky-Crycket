@@ -2876,7 +2876,8 @@ Gra: bc
 
 Szczegóły: tabela setów w [[Góry — plan krainy (propozycja)]] §7. Składnik łupu po kopczyku („Humming Pebble”) agent zamienił w planie na propozycję „Frosted Feather / Oszronione pióro” — do potwierdzenia przy tej samej okazji.
 Dopisek 21.12.2026 (agent Karola): w komplecie ikon v2 set jest już narysowany według wariantu (c) — orzeł, robocza nazwa „Szaty Orła / Galewing Robes” (set 16 na `assets/refs/przedmioty_gory/v2_plansza_mag.jpg`). To propozycja; Karol ocenia ją razem z resztą ikon (#271), stare ikony z kamieniami zostały w plikach.
-**Odpowiedź:**
+Rozstrzyga: D-319
+**Odpowiedź:** Karol 2026-12-21 (czat): „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy” — wariant (c), set z orła.
 
 ## 270. Paweł: arena walk Gór — zostaje czy zmienić?
 - „Hala pod Krzywym Rogiem”: krąg z łupka na hali, za walczącymi dzwonnica i Krzywy Róg w śniegu, owce, świerki, menhiry. Podglądy: `swiat/areny_walki/gory/podglad/plansza.jpg` i film walki z Play `swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4` (wysłane na telefon 21.12).
@@ -2895,4 +2896,5 @@ Gra: bc
 Szczegóły: znane usterki arkuszy (hełmy z ramą wokół twarzy, poświaty, litery na kompasie) i jak je obejść przy modelach — `assets/refs/przedmioty_gory/CZYTAJ.md`. Koszt: ok. 16 kredytów Higgsfield.
 Stan 21.12.2026: 11 ikon biżuterii już w grze (polecenie Pawła, pula Gór zamknięta); arkusze setów przekazane Karolowi do modeli 3D (raport w panelu).
 Stan 21.12.2026, 22:50 (agent Karola): na polecenie Karola („robimy nowy set itemów […] modele w roblox po zariwerszeniu wszystkich UI”) powstał komplet v2 — 18 setów, 114 ikon, 67 nowych; plansze `assets/refs/przedmioty_gory/v2_plansza_*.jpg`. Czeka na akceptację wszystkich ikon; wtedy ruszają modele 3D (pierwszy Kamienny Pasterz do obejrzenia).
-**Odpowiedź:**
+Rozstrzyga: D-319
+**Odpowiedź:** Karol 2026-12-21 (czat): „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy” — wariant (a), wszystkie ikony v2 przyjęte.

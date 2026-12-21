@@ -40,6 +40,10 @@ if REPO not in sys.path:
     sys.path.insert(0, REPO)
 
 KRAINA, NR_STOPNIA, PULA = "pustynia", 4, "Pustynia, Lv 31-40"
+# napisy krainy w katalogach — nadpisuje je sety_gory_sklep.py, który używa kodu tego pliku (Karol 21.12, zadanie: Góry)
+KRAINY_DOP, DECYZJA, PLIK = "Pustyni", "D-299", "sety_pustynia_sklep.py"
+ZRODLO = "D-299 (Karol 17.12.2026): przedmioty Pustyni w kuźni Lv 31-40"
+IKONA_BRONI = "swiat/postacie/wynik/bronie_gladkie/%s_ikona.png"
 ZESTAWY = ("pustynia_legenda_klepsydra", "pustynia_legenda_sfinks", "pustynia_legenda_faraon")   # legendy (17.12)
 ZESTAWY += ("pustynia_epik_skarabeusz", "pustynia_epik_cierniogon", "pustynia_epik_piaskowir")     # epiki Lv 38 (18.12)
 ZESTAWY += ("pustynia_rzadki_karawana", "pustynia_rzadki_wydmy", "pustynia_rzadki_astronom")      # rzadkie Lv 35 (18.12)
@@ -238,8 +242,8 @@ def wpisy_zbroi():
         nazwa_setu = z["nazwa"].split(" — ")[0]
         e = collections.OrderedDict([
             ("id", p["id"]), ("nazwa", p["nazwa"]),
-            ("opis", "zbroja gładka %s (%s Pustyni, D-299): model z ikony arkusza, na kocie rysuje ją "
-                     "src/shared/StrojeKotaSiatki.luau" % (nazwa_setu, OPIS_RZADKOSCI[gra])),
+            ("opis", "zbroja gładka %s (%s %s, %s): model z ikony arkusza, na kocie rysuje ją "
+                     "src/shared/StrojeKotaSiatki.luau" % (nazwa_setu, OPIS_RZADKOSCI[gra], KRAINY_DOP, DECYZJA)),
             ("klasa", klasa), ("stopien", KRAINA), ("nr_stopnia", NR_STOPNIA), ("slot", slot), ("sprzedawany", True),
             ("cena", int(round(cena * mn / 50.0)) * 50), ("poziom", poziom), ("podstawowy", False),
             ("waga", WAGA[klasa]), ("baza", {k: max(1, _w_gore(v * mn)) for k, v in baza.items()}), ("krok", dict(krok)),
@@ -268,13 +272,13 @@ def wpisy_broni():
         lewa = c["rodzaj"] == "luk"
         e = collections.OrderedDict([
             ("id", bid), ("nazwa", nazwa), ("nazwa_en", nazwa_en),
-            ("opis", "broń setu %s (%s Pustyni, D-299): model z ikony arkusza, efekty według swiat/efekty_broni"
-                     % (z["nazwa"].split(" — ")[0], OPIS_RZADKOSCI[gra])),
+            ("opis", "broń setu %s (%s %s, %s): model z ikony arkusza, efekty według swiat/efekty_broni"
+                     % (z["nazwa"].split(" — ")[0], OPIS_RZADKOSCI[gra], KRAINY_DOP, DECYZJA)),
             ("klasa", z["klasa"]), ("stopien", KRAINA), ("nr_stopnia", NR_STOPNIA), ("slot", "Weapon"),
             ("sprzedawany", True), ("cena", cena), ("poziom", poziom), ("podstawowy", False), ("waga", WAGA[z["klasa"]]),
             ("baza", baza), ("krok", krok), ("kategoria", "Weapons"), ("cialo", "dowolne"), ("klasy", [z["klasa"]]),
             ("czesc_od", None), ("ukrywa", []), ("zestaw", None), ("czesci", []),
-            ("ikona", "swiat/postacie/wynik/bronie_gladkie/%s_ikona.png" % bid), ("pula", PULA), ("akcesorium", bid),
+            ("ikona", IKONA_BRONI % bid), ("pula", PULA), ("akcesorium", bid),
             ("chwyt", c["rodzaj"]), ("lapa", "lewa" if lewa else "prawa"),
             ("zaczep", "LeftGripAttachment" if lewa else "RightGripAttachment"),
             ("ikona_roblox", _roblox(bid)), ("rodzaj", wd[bid]["rodzaj"]),
@@ -295,8 +299,8 @@ def wpisy_broni():
         kpos, krot = TG.kot_tarczy(c["pos"], c["rot"], klucz)      # przesunięcie i pochylenie w łapie jak w grze
         e = collections.OrderedDict([
             ("id", t["id"]), ("nazwa", t["nazwa"]), ("nazwa_en", nazwa_en),
-            ("opis", "tarcza setu %s (%s Pustyni, D-299): model z ikony arkusza, w lewej łapie kota"
-                     % (t["zestaw"], OPIS_RZADKOSCI[_rzadkosc(zid)[0]])),
+            ("opis", "tarcza setu %s (%s %s, %s): model z ikony arkusza, w lewej łapie kota"
+                     % (t["zestaw"], OPIS_RZADKOSCI[_rzadkosc(zid)[0]], KRAINY_DOP, DECYZJA)),
             ("klasa", t["klasa"]), ("stopien", KRAINA), ("nr_stopnia", NR_STOPNIA), ("slot", "OffHand"),
             ("sprzedawany", True), ("cena", cena), ("poziom", poziom), ("podstawowy", False), ("waga", WAGA[t["klasa"]]),
             ("baza", baza), ("krok", krok), ("kategoria", "Weapons"), ("cialo", "dowolne"), ("klasy", [t["klasa"]]),
@@ -311,13 +315,13 @@ def wpisy_broni():
 
 
 def zapisz():
-    glowa = {"status": "propozycja", "wersja": 1, "zrodlo": "D-299 (Karol 17.12.2026): przedmioty Pustyni w kuźni Lv 31-40",
-             "uwaga": "WYGENEROWANE przez swiat/postacie/sety_pustynia_sklep.py — nie edytować ręcznie. Pula kuźni "
-                      "Pustyni (swiat/kuznia/dane.py). LICZBY ROBOCZE."}
-    zb = dict(glowa, opis="Zbroje gładkie setów Pustyni jako przedmioty gry (format zbroje_gladkie_sklep.json).",
+    glowa = {"status": "propozycja", "wersja": 1, "zrodlo": ZRODLO,
+             "uwaga": "WYGENEROWANE przez swiat/postacie/%s — nie edytować ręcznie. Pula kuźni "
+                      "%s (swiat/kuznia/dane.py). LICZBY ROBOCZE." % (PLIK, KRAINY_DOP)}
+    zb = dict(glowa, opis="Zbroje gładkie setów %s jako przedmioty gry (format zbroje_gladkie_sklep.json)." % KRAINY_DOP,
               modul_strojow="src/shared/StrojeKotaSiatki.luau", kontener="ReplicatedStorage/ZbrojeKota",
               przedmioty=wpisy_zbroi())
-    br = dict(glowa, opis="Bronie i tarcze setów Pustyni (format bronie_klas_sklep.json).",
+    br = dict(glowa, opis="Bronie i tarcze setów %s (format bronie_klas_sklep.json)." % KRAINY_DOP,
               kontener="ReplicatedStorage/BronieKlas", przedmioty=wpisy_broni())
     for sciezka, dane in ((KATALOG_ZBROI, zb), (KATALOG_BRONI, br)):
         with open(sciezka, "w", encoding="utf-8", newline="\n") as f:

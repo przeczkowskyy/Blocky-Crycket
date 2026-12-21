@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 23:35 · Claude Code u Karola (Góry: ikony przedmiotów przyjęte i wgrane, start modeli 3D)
+- **Karol (czat, 21.12):** „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy” — D-319 w [[Rejestr decyzji]] (zdecydował: Karol 2026-12-21). Pytania #269 i #271 w [[Pytania otwarte]] rozstrzygnięte; Paweł nadal może się nie zgodzić.
+- **Ikony:** 114 ikon 512 px (`assets/processed/ZbrojeIkony`, `assets/processed/BronieEfektyIkony`) wgranych do Roblox, numery w `swiat/postacie/sety_gory_ikony.json`. Gracze ich jeszcze nie widzą — przedmioty wejdą do gry razem z modelami.
+- **Pod modele:** czyste arkusze setów `assets/refs/przedmioty_gory/sety/`, wspólne zlecenie `swiat/postacie/ZLECENIE_GORY.md`, generator katalogów `swiat/postacie/sety_gory_sklep.py` (liczby robocze, ten sam przyrost co między Dżunglą i Pustynią; wspólny kod z Pustynią, jej katalogi bez zmian).
+- **Kolejność:** najpierw Kamienny Pasterz na kocie do pokazania Karolowi, potem pozostałe sety i trzy Unique.
+
 ## 2026-12-21 22:50 · Claude Code u Karola (Góry: komplet ikon przedmiotów, wersja 2, do akceptacji)
 - **Polecenie Karola (21.12, czat):** „Paweł zrobił nowy biom - robimy nowy set itemów […] Robimy UI w higgfiled jak zwykle i modele w roblox po zariwerszeniu wszystkich UI”.
 - **Ikony:** 18 setów (15 Gór i 3 Unique), 114 ikon; 67 nowych, 47 zostało z arkuszy agenta Pawła. Od nowa: trzy legendy i trzy epiki (każdy set z motywem potwora krainy), Pogodynka, Wspinacz; poprawione pojedyncze nakrycia, rękawice i bronie (ludzkie palce, ramy wokół twarzy, litery, poświaty). Epicki Mag jest z orła zamiast kopczyka — propozycja do pytania #269.

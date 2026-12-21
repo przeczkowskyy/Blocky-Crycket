@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Arkusze ikon -> pojedyncze ikony na przezroczystym tle (kontur Glossy Ink, białe tło).
 
-Użycie: python -B tools/arkusze_wytnij.py <komplet.json> [--tylko set1,set2] [--bok 512]
+Użycie: python -B tools/arkusze_wytnij.py <komplet.json> [--tylko set1,set2] [--bok 512] [--wyjscie folder]
 komplet.json: {"wyjscie": folder, "arkusze": {id: {"plik", "rzedy": [liczba sztuk w rzędzie, ...]}},
-  "sety": {id: {..., "czesci": {slot: [arkusz, rząd, kolumna] albo [arkusz, [x0, y0, x1, y1]]}}}}
+  "margines": 0.06 (część boku; sylwetka w grze zajmuje 88%), "sety": {id: {..., "czesci": {slot: [arkusz, rząd, kolumna] albo [arkusz, [x0, y0, x1, y1]]}}}}
 W secie "na_wylot": [sloty] = duże białe pole w środku zawsze jest prześwitem (łuk z cienką albo świecącą cięciwą).
 Klata nigdy nie ma prześwitów (białe łatki i śnieg to nie dziury).
 Pole [x0..y1] liczy się w skali arkusza o szerokości 1500 px. Kolumny i rzędy od 0.
@@ -49,7 +49,7 @@ def siatka(plamy, rzedy, wys):
     return wynik
 
 
-def wytnij(im, L, numery, bok, na_wylot=False, pelne=False):
+def wytnij(im, L, numery, bok, na_wylot=False, pelne=False, margines=0.04):
     s = im.width / 1500
     m = np.isin(L, numery)
     ys, xs = np.where(m)
@@ -104,7 +104,7 @@ def wytnij(im, L, numery, bok, na_wylot=False, pelne=False):
     w = Image.fromarray(rgba, "RGBA")
     w = w.crop(w.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
     # zmniejszanie na kolorach przemnożonych przez alfę, żeby brzeg nie zszarzał
-    q = (bok - 2 * round(bok * 0.04)) / max(w.size)
+    q = (bok - 2 * round(bok * margines)) / max(w.size)
     w = w.convert("RGBa").resize((max(1, round(w.width * q)), max(1, round(w.height * q))), Image.LANCZOS).convert("RGBA")
     c = Image.new("RGBA", (bok, bok), (0, 0, 0, 0))
     c.paste(w, ((bok - w.width) // 2, (bok - w.height) // 2))
@@ -112,9 +112,9 @@ def wytnij(im, L, numery, bok, na_wylot=False, pelne=False):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("komplet"); p.add_argument("--tylko"); p.add_argument("--bok", type=int, default=512)
+    p = argparse.ArgumentParser(); p.add_argument("komplet"); p.add_argument("--tylko"); p.add_argument("--bok", type=int, default=512); p.add_argument("--wyjscie")
     o = p.parse_args()
-    d = json.load(open(o.komplet, encoding="utf-8")); wyj = os.path.join(REPO, d["wyjscie"]); os.makedirs(wyj, exist_ok=True)
+    d = json.load(open(o.komplet, encoding="utf-8")); wyj = os.path.join(REPO, o.wyjscie or d["wyjscie"]); os.makedirs(wyj, exist_ok=True)
     pamiec, kontrola, bledy = {}, {}, 0
     for sid, zestaw in d["sety"].items():
         if o.tylko and sid not in o.tylko.split(","):
@@ -132,7 +132,7 @@ def main():
                 nr = sia[skad[1]][skad[2]][0] if skad[2] < len(sia[skad[1]]) else []
             if not nr:
                 print(f"BRAK: {sid}/{slot} {skad}"); bledy += 1; continue
-            ik, prz, dz = wytnij(im, L, nr, o.bok, slot in zestaw.get("na_wylot", []), slot == "klata")
+            ik, prz, dz = wytnij(im, L, nr, o.bok, slot in zestaw.get("na_wylot", []), slot == "klata", d.get("margines", 0.04))
             ik.save(os.path.join(wyj, sid, slot + ".png"))
             kontrola[f"{sid}/{slot}"] = {"przeciek": prz, "przeswity": dz}
             if prz > 0.04:

@@ -185,12 +185,15 @@ def kod(szablon, **zm):
 
 
 def przedmioty(zestaw_id):
+    from swiat.postacie import cien_wierzcholkow as CW
     from swiat.postacie import zbroje_gladkie as ZG
     z = ZG.opis_zestawu(zestaw_id)
     lista = []
     for p in z["przedmioty"]:
         ZG._uzupelnij(p)
-        lista.append({"id": p["id"], "glb": os.path.join(ZG.WYNIK, p["id"] + ".glb"), "nazwa": p["nazwa"],
+        # Karol 21.12 (zadanie: Góry): cień zagłębień w kolorach wierzchołków, tylko przedmioty z listy modułu
+        glb = CW.dla_gry(p["id"], os.path.join(ZG.WYNIK, p["id"] + ".glb"))
+        lista.append({"id": p["id"], "glb": glb, "nazwa": p["nazwa"],
                       "klasa": z["klasa"], "opis": p, "zestaw": z})
     return z, lista
 

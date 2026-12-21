@@ -932,10 +932,15 @@ def _dolacz():
                       "zbroje_gladkie_las_wojownik", "zbroje_gladkie_las_legendy",   # legendy Lasu (D-285, 16.12)
                       "zbroje_gladkie_las_epickie",                                  # epiki Lasu (D-285, 16.12)
                       "zbroje_gladkie_pustynia",                     # legendy Pustyni (zlecenie Pawła, 16.12)
+                      # Karol 21.12 (zadanie: przedmioty Gór i trzy nowe Unique, D-319): po jednym module na rzadkość
+                      "zbroje_gladkie_gory_legendy", "zbroje_gladkie_gory_epickie", "zbroje_gladkie_gory_rzadkie",
+                      "zbroje_gladkie_gory_zwykle41", "zbroje_gladkie_gory_zwykle43", "zbroje_gladkie_unique_gory",
                       "zbroje_gladkie_sala"):                  # zwykłe i epickie zestawy krain; sala: stroje pokazowe
             try:
                 modul = __import__("swiat.postacie." + nazwa, fromlist=["zarejestruj"])
-            except ImportError:
+            except ImportError as e:
+                if getattr(e, "name", None) not in (None, "swiat.postacie." + nazwa) and "gory" in nazwa:
+                    raise                    # błąd w środku modułu Gór ma być widoczny, nie pominięty
                 continue
             modul.zarejestruj(ja)
 

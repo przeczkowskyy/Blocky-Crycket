@@ -1,4 +1,5 @@
 {
+ "margines": 0.06,
  "wyjscie": "assets/raw/GorySetyV2/ikony",
  "arkusze": {
   "gory_wojownik": {
@@ -167,7 +168,9 @@
      0,
      6
     ]
-   }
+   },
+   "id_gry": "gory_zwykly_narciarz",
+   "tarcza_gry": "sanki_talerz"
   },
   "highland_herder": {
    "klasa": "Wojownik",
@@ -211,7 +214,9 @@
      1,
      6
     ]
-   }
+   },
+   "id_gry": "gory_zwykly_baca",
+   "tarcza_gry": "krazek_sera"
   },
   "summit_rescuer": {
    "klasa": "Wojownik",
@@ -255,7 +260,9 @@
      2,
      6
     ]
-   }
+   },
+   "id_gry": "gory_rzadki_ratownik",
+   "tarcza_gry": "lopata_lawinowa"
   },
   "bellhorn_plate": {
    "klasa": "Wojownik",
@@ -299,7 +306,9 @@
      1,
      2
     ]
-   }
+   },
+   "id_gry": "gory_epik_dzwonnik",
+   "tarcza_gry": "zwiniety_rog"
   },
   "stone_shepherd": {
    "klasa": "Wojownik",
@@ -343,7 +352,9 @@
      1,
      2
     ]
-   }
+   },
+   "id_gry": "gory_legenda_pasterz",
+   "tarcza_gry": "mur_kopczykow"
   },
   "snowboarder": {
    "klasa": "Zwiadowca",
@@ -382,7 +393,8 @@
      0,
      5
     ]
-   }
+   },
+   "id_gry": "gory_zwykly_deskarz"
   },
   "alpine_yodeler": {
    "klasa": "Zwiadowca",
@@ -421,7 +433,8 @@
      1,
      5
     ]
-   }
+   },
+   "id_gry": "gory_zwykly_jodlujacy"
   },
   "cliff_climber": {
    "klasa": "Zwiadowca",
@@ -460,7 +473,8 @@
      1,
      2
     ]
-   }
+   },
+   "id_gry": "gory_rzadki_wspinacz"
   },
   "cragtooth_garb": {
    "klasa": "Zwiadowca",
@@ -502,7 +516,8 @@
    },
    "na_wylot": [
     "bron"
-   ]
+   ],
+   "id_gry": "gory_epik_skalnik"
   },
   "rimebeard_stalker": {
    "klasa": "Zwiadowca",
@@ -544,7 +559,8 @@
    },
    "na_wylot": [
     "bron"
-   ]
+   ],
+   "id_gry": "gory_legenda_yeti"
   },
   "hot_cocoa_wizard": {
    "klasa": "Mag",
@@ -583,7 +599,8 @@
      0,
      5
     ]
-   }
+   },
+   "id_gry": "gory_zwykly_kakao"
   },
   "weather_wizard": {
    "klasa": "Mag",
@@ -622,7 +639,8 @@
      1,
      2
     ]
-   }
+   },
+   "id_gry": "gory_zwykly_pogodynka"
   },
   "alpine_herbalist": {
    "klasa": "Mag",
@@ -661,7 +679,8 @@
      0,
      2
     ]
-   }
+   },
+   "id_gry": "gory_rzadki_zielarka"
   },
   "galewing_robes": {
    "klasa": "Mag",
@@ -700,7 +719,8 @@
      1,
      2
     ]
-   }
+   },
+   "id_gry": "gory_epik_orzel"
   },
   "stormcrown_oracle": {
    "klasa": "Mag",
@@ -739,7 +759,8 @@
      1,
      2
     ]
-   }
+   },
+   "id_gry": "gory_legenda_burza"
   },
   "captain_whiskerbeard": {
    "klasa": "Wojownik",
@@ -803,7 +824,9 @@
       340
      ]
     ]
-   }
+   },
+   "id_gry": "unique_kapitan",
+   "tarcza_gry": "ster_okretu"
   },
   "cosmo_ranger": {
    "klasa": "Zwiadowca",
@@ -842,7 +865,8 @@
      1,
      0
     ]
-   }
+   },
+   "id_gry": "unique_kosmokot"
   },
   "master_chef_mage": {
    "klasa": "Mag",
@@ -881,7 +905,8 @@
      2,
      0
     ]
-   }
+   },
+   "id_gry": "unique_szef"
   }
  }
 }

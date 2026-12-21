@@ -43,7 +43,7 @@ tags: [produkcja, zadania]
   - [ ] Peak Egg: prujący się wełniany pas i sylwetka w zaspie (plan §5, etapy 2 i 6) — jeśli Paweł zechce · agent Pawła · #gra/bc
   - [ ] **Modele 3D przedmiotów Gór z ikon** (sugestia Pawła 21.12: „rzućmy agentowi Karola referencje przedmiotów i zasugerujmy, żeby zaczął prace nad nimi”) — 8 arkuszy w `assets/refs/przedmioty_gory/` (lista poprawek w `CZYTAJ.md`), skill `modele-z-ikon`; ikony czekają na ocenę Pawła ([[Pytania otwarte]] #271), set „Windcairn Robes” i tarcza „Mur Kopczyków” mogą się zmienić (#269) — zacząć od pozostałych · Karol / agent Karola · #gra/bc
     - [x] Ikony przedmiotów Gór, wersja 2: 18 setów, 114 ikon (67 nowych), plansze do akceptacji i szkic legend na kocie (`assets/refs/przedmioty_gory/v2_plansza_*.jpg`) · agent Karola · ✅ 2026-12-21
-    - [ ] Karol: akceptacja wszystkich ikon Gór albo numery kafelków do zmiany ([[Pytania otwarte]] #271) · Karol · #wysoki #gra/bc
+    - [x] Karol: akceptacja wszystkich ikon Gór ([[Pytania otwarte]] #271) · Karol · #wysoki #gra/bc · ✅ 2026-12-21 (D-319)
     - [ ] Po akceptacji: pilot modeli 3D — Kamienny Pasterz (hełm, klata, młot, tarcza), potem seria · agent Karola · #wysoki #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc

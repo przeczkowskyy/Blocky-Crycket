@@ -666,6 +666,9 @@ def main():
     a = ap.parse_args()
     tylko = set(x for x in a.tylko.split(",") if x)
     lista = bronie(tylko)
+    from swiat.postacie import cien_wierzcholkow as CW
+    for b in lista:        # Karol 21.12 (zadanie: Góry): cień zagłębień, tylko przedmioty z listy modułu
+        b["glb"] = CW.dla_gry(b["id"], b["glb"])
     st = stan()
     bledy = []
     print("Kontener: ReplicatedStorage/%s · placeId %d" % (KONTENER, MIEJSCE))

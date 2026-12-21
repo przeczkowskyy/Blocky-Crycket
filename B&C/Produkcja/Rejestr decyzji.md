@@ -2208,3 +2208,10 @@ Gra: wspolne
 - **Co nie jest tym przyjęte:** uchwyt (@) i teksty bio — propozycja agenta w [[Konta — zestaw startowy]].
 - Uwaga agenta (D-114): **zgadzam się** — jedna rozpoznawalna postać we wszystkich grach to najtańszy sposób, żeby widz łączył kolejne filmy i gry z jednym kontem, a nazwa studia nie zależy od nazwy gry. Do pilnowania: konto nazywa się inaczej niż gra (CatCraftia), więc bio i opisy muszą podawać nazwę gry; awatar z wyposażeniem jednej gry przy następnej grze warto zamienić na samego kota studia.
 
+### D-319 Góry: ikony przedmiotów v2 przyjęte (18 setów, 114 ikon); wgranie i modele 3D
+✅ zatwierdzona · gra / przedmioty / Góry · 2026-12-21 · źródło: Karol na czacie z agentem 21.12, po obejrzeniu plansz („Akcpetuje i wgrywamy. Robimy modele 3D i budujemy”) · zdecydował: Karol 2026-12-21
+Gra: bc
+- Przyjęte są wszystkie ikony z plansz `assets/refs/przedmioty_gory/v2_plansza_*.jpg`: 15 setów Gór (Lv 41, 43, 45, 48, 50) i trzy nowe Unique (Kapitan Kocia Bródka, Kosmokot, Szef Kuchni Magii). Rozstrzyga [[Pytania otwarte]] #271.
+- Epicki set Maga Gór jest z orła (robocza nazwa „Szaty Orła / Galewing Robes”), nie z kopczyka. Rozstrzyga #269, wariant (c).
+- Ikony idą do Roblox, a agent Karola buduje z nich modele 3D i wdraża je do gry.
+- **Co nie jest tym przyjęte:** liczby przedmiotów (robocze), wygląd modeli 3D (do oceny po budowie), otwarcie Gór dla graczy.
