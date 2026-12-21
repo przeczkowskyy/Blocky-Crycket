@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 00:15 · Claude Code u Pawła (jajka czterech krain: własne efekty otwierania)
+- **Polecenie Pawła (21.12, czat):** „każde jajko krainy ma mieć własne efekty otwierania, tak jak Peak Egg Gór… Las liście i świetliki, Bagno bąble i mgła, Dżungla pyłek i motyle, Pustynia piasek i żar”. Sejf nie opisywał wcześniej takich efektów dla tych czterech krain, był tylko plan Gór §5.
+- **Kod:** `src/client/WyklucieCandy.luau`. Śnieg Gór stał się jednym z pięciu motywów (`MOTYWY.gory`), z tymi samymi liczbami co wcześniej. Doszły motywy `las`, `bagno`, `dzungla` i `pustynia` oraz wspólny przebieg `krokMotywu` / `motywKlik` / `motywEtap` / `motywBoom` / `motywOpad`, który zastąpił funkcje `snieg*`. Kraina wynika z atrybutu `Biom`, bez niego z `JajkoId`, a bez obu to Las.
+- **Grafiki:** wyłącznie wbudowane i już wgrane (`KuzniaSklLisc`, `KuzniaPierscien`), więc nic nie trzeba wgrywać.
+- **Studio:** przed wdrożeniem moduł w Studio był identyczny z HEAD. Wdrożony w Edit (`deploy_gui.py --moduly WyklucieCandy`) i sprawdzony przez `loadstring`. Próba w Play (`proba_scenki.py`) objęła Legendary i Epic każdej krainy oraz Peak Egg do kontroli: 60 kl./s, konsola bez błędów, po scenkach nic nie zostaje w Workspace. Po pierwszym nagraniu motyle Dżungli były niewidoczne, a świetliki i bąble blade, więc je powiększyłem i nagrałem jeszcze raz.
+- **Panel:** 4 raporty z filmami (`r-20261222-001243-af29`, `-4abe`, `-22f8`, `-27b0`).
+- **Sejf:** nowa notatka [[Efekty otwierania jajek krain (propozycja)]], [[Pytania otwarte]] #272, [[Góry — plan krainy (propozycja)]] (odnośnik do kodu), [[Zadania]], `DOKUMENTACJA.md`.
+
+
 ## 2026-12-22 00:05 · Claude Code u Pawła (UI: ciemne obrysy okien, teksty w ramkach)
 - **Polecenie Pawła (21.12, czat, ze zrzutem okna UPGRADE biżuterii):** „przerabiamy UI — poprawa błędów okien, gdzie tekst wystaje, wychodzi za ekran, dodanie ciemnych outlinów okien lekkich, żeby były odróżniane, oraz lekka zmiana w upgrade menu”; potem: „sam posprawdzaj okna i dodaj te outliny oraz popraw błędy, gdzie coś się nie mieści w ramkach itp., tak żeby okna się nie zlewały”. Efekty jajek krain robi osobna sesja.
 - **Przegląd:** `tools/studio/ui_okna_telefon.py` (zrzuty i pomiar napisów) — 21 okien na komputerze i 22 na telefonie, przed zmianą i po niej; UPGRADE biżuterii dodatkowo z prawdziwym przedmiotem (gracz próbny, znacznik próby zapisu).

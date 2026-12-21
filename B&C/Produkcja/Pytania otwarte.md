@@ -2898,3 +2898,12 @@ Stan 21.12.2026: 11 ikon biżuterii już w grze (polecenie Pawła, pula Gór zam
 Stan 21.12.2026, 22:50 (agent Karola): na polecenie Karola („robimy nowy set itemów […] modele w roblox po zariwerszeniu wszystkich UI”) powstał komplet v2 — 18 setów, 114 ikon, 67 nowych; plansze `assets/refs/przedmioty_gory/v2_plansza_*.jpg`. Czeka na akceptację wszystkich ikon; wtedy ruszają modele 3D (pierwszy Kamienny Pasterz do obejrzenia).
 Rozstrzyga: D-319
 **Odpowiedź:** Karol 2026-12-21 (czat): „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy” — wariant (a), wszystkie ikony v2 przyjęte.
+
+## 272. Paweł: efekty otwierania jajek czterech krain — co zmienić?
+- Las, Bagno, Dżungla i Pustynia mają w scenkach wyklucia własne efekty, tak jak Peak Egg Gór (polecenie Pawła 21.12). Filmy Legendary i Epic każdej krainy są w panelu.
+- (a) motywy zostają: Las — liście i świetliki, Bagno — bąble i mgła, Dżungla — pyłek i motyle, Pustynia — piasek i żar.
+- (b) wskazać krainę i co zmienić (więcej lub mniej, inny kolor, inny rój).
+Gra: bc
+
+Szczegóły: opis motywów w [[Efekty otwierania jajek krain (propozycja)]]; kod `src/client/WyklucieCandy.luau` (sekcja „motywy krain”), wygląd Gór bez zmian. Bez nowych grafik do wgrania. Raporty z filmami w panelu: `r-20261222-001243-af29` (Las), `-4abe` (Bagno), `-22f8` (Dżungla), `-27b0` (Pustynia).
+**Odpowiedź:**
