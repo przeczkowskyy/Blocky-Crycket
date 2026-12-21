@@ -1,0 +1,27 @@
+{
+ "id": "r-20261221-150108-8add",
+ "tytul": "Zapowiedź „In this town” — wersja 3b: buty króla nie migają, know-how spisane",
+ "opis_md": "**Co się zmieniło (po uwadze Karola: „Buty króla lekko zbugowane”)**\n- W ujęciu ze śpiącym królem spody butów migały brązowo-czarnymi trójkątami. Teraz obie podeszwy są jednolicie ciemne.\n- Przyczyna: w modelu z gry podeszwa i stopa mają spód w jednej płaszczyźnie. W grze tego nie widać (król stoi na ziemi), a kamera filmu patrzy prosto na podeszwy.\n- Poprawka działa dla wszystkich postaci filmu, nie tylko dla króla — przy okazji zniknęło to samo u kowala (szelka, okucia butów), przy uchu króla i na zębach Strażnika. Modele w grze zostały bez zmian.\n- Pięć ujęć nagranych od nowa (król, kowal, wejście w bramę, kucie, Strażnik), reszta filmu bez zmian. Długość ta sama: 33,5 s.\n\n**Jak sprawdzone**\n- Nowe narzędzie szuka migających ścianek zwróconych do kamery: przed poprawką 17 miejsc w pięciu ujęciach, po poprawce zero we wszystkich czternastu.\n- Plansza poniżej to klatki z gotowego pliku (pierwszy rząd: król i kowal).\n\n**Know-how zapisane (prośba Karola)**\n- Cała metoda robienia takich filmów jest w sejfie: notatka „Filmy z Roblox Studio — jak je robimy” (od scenariusza po plik na telefonie, lista kontroli przed pokazaniem, pułapki, koszt, ściąga na następny film).\n\n**Czeka na Karola**\n- Akceptacja filmu w zakładce Marketing (wpis „Zapowiedź 1: In this town” ma już wersję 3b).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-21T15:01:08+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Filmy z Roblox Studio — jak je robimy.md",
+   "etykieta": "Know-how filmów z Roblox Studio"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Zapowiedź gry — In this town (scenariusz, propozycja).md",
+   "etykieta": "Scenariusz i wersje zapowiedzi"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "wspolne"
+}

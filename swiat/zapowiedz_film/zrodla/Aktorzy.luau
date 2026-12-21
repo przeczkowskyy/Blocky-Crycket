@@ -128,12 +128,115 @@ end
 local Aktor = {}
 Aktor.__index = Aktor
 
+-- Migotanie ścianek (z-fighting). W rigach z gry drobne bryły (podeszwa, czubek buta, szelka, zęby, ucho) mają
+-- ścianki w jednej płaszczyźnie z bryłą, na której leżą: karta rysuje wtedy raz jedną, raz drugą. W grze tego nie
+-- widać (spód buta stoi na ziemi, kamera jest daleko), a kamera filmu potrafi patrzeć prosto na takie miejsce —
+-- śpiący król pokazywał podeszwy w ujęciu 2. Lekarstwo: w każdej parze brył tej samej kości (ten sam rodzic, więc
+-- ich wzajemne położenie nie zależy od pozy) mniejsza bryła rośnie o włos na osi wspólnej ścianki i wychodzi przed
+-- większą. Wołane dla każdego klonu aktora i potwora; kontrola całego filmu: swiat/zapowiedz_film/migotanie.py.
+function Aktorzy.odmigotaj(m: Instance): number
+	local EPS, WLOS, POLE = 0.004, 0.016, 0.02
+	local grupy: { [Instance]: { Part } } = {}
+	local function doGrupy(klucz: Instance, p: Part)
+		local g = grupy[klucz]
+		if not g then
+			g = {}
+			grupy[klucz] = g
+		end
+		table.insert(g, p)
+	end
+	for _, d in m:GetDescendants() do
+		if d:IsA("Part") and d.Shape == Enum.PartType.Block and d.Transparency < 0.5
+			and not d:FindFirstChildWhichIsA("SpecialMesh") then
+			doGrupy(d, d)
+			if d.Parent then
+				doGrupy(d.Parent, d)
+			end
+		end
+	end
+	local function osie(p: Part): { Vector3 }
+		local c = p.CFrame
+		return { c.XVector, c.YVector, c.ZVector }
+	end
+	local function wym(p: Part, i: number): number
+		return if i == 1 then p.Size.X elseif i == 2 then p.Size.Y else p.Size.Z
+	end
+	local function pol(p: Part, ox: { Vector3 }, u: Vector3): number
+		return (math.abs(ox[1]:Dot(u)) * p.Size.X + math.abs(ox[2]:Dot(u)) * p.Size.Y + math.abs(ox[3]:Dot(u)) * p.Size.Z) / 2
+	end
+	local rosnie: { [Part]: { boolean } } = {}
+	for _, g in grupy do
+		for i = 1, #g do
+			for j = i + 1, #g do
+				local a, b = g[i], g[j]
+				if a.Color ~= b.Color or a.Material ~= b.Material then
+					local oa, ob = osie(a), osie(b)
+					local rowne = true
+					for k = 1, 3 do
+						if math.max(math.abs(oa[k]:Dot(ob[1])), math.abs(oa[k]:Dot(ob[2])), math.abs(oa[k]:Dot(ob[3]))) < 0.9995 then
+							rowne = false
+							break
+						end
+					end
+					if rowne then
+						for k = 1, 3 do
+							for _, znak in { 1, -1 } do
+								local nrm = oa[k] * znak
+								local sa = a.Position:Dot(nrm) + wym(a, k) / 2
+								local sb = b.Position:Dot(nrm) + pol(b, ob, nrm)
+								if math.abs(sa - sb) < EPS then
+									local pole = 1
+									for o = 1, 3 do
+										if o ~= k then
+											local u = oa[o]
+											local ca, cb = a.Position:Dot(u), b.Position:Dot(u)
+											local ha, hb = wym(a, o) / 2, pol(b, ob, u)
+											pole *= math.max(0, math.min(ca + ha, cb + hb) - math.max(ca - ha, cb - hb))
+										end
+									end
+									if pole >= POLE then
+										local va, vb = a.Size.X * a.Size.Y * a.Size.Z, b.Size.X * b.Size.Y * b.Size.Z
+										local mala, osM = a, k
+										if vb <= va then
+											mala = b
+											local naj = -1
+											for o = 1, 3 do
+												local zg = math.abs(ob[o]:Dot(nrm))
+												if zg > naj then
+													naj, osM = zg, o
+												end
+											end
+										end
+										local r = rosnie[mala]
+										if not r then
+											r = { false, false, false }
+											rosnie[mala] = r
+										end
+										r[osM] = true
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	local ile = 0
+	for p, r in rosnie do
+		p.Size += Vector3.new(if r[1] then WLOS else 0, if r[2] then WLOS else 0, if r[3] then WLOS else 0)
+		ile += 1
+	end
+	return ile
+end
+
 -- Klonuje szablon `nazwa` z FilmAktorzy. Zwraca aktora z polami model, korzen, stawy, wys (korzeń nad ziemią).
 function Aktorzy.nowy(nazwa: string, imie: string?): any
 	local wzor = RS.FilmAktorzy:FindFirstChild(nazwa) :: Model
 	assert(wzor, "brak aktora " .. nazwa)
 	local m = wzor:Clone()
 	m.Name = imie or nazwa
+	Aktorzy.odmigotaj(m)
 	local korzen = (m.PrimaryPart or m:FindFirstChild("HumanoidRootPart") or m:FindFirstChild("Korzen")) :: BasePart
 	assert(korzen, "brak korzenia w " .. nazwa)
 	local stawy: { [string]: Motor6D } = {}

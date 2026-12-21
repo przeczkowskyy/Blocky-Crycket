@@ -18,6 +18,7 @@ python -B swiat/zapowiedz_film/nagraj.py 1-14 --studio <id> --skala 0.5 --rozbie
 python -B swiat/zapowiedz_film/montuj.py --scenariusz scenariusze/zap2_final.json --wyjscie gotowe/zapowiedz1_v2.mp4 --start-planszy 29.5 --logo-po 0.1 --logo-y 170 --cien-srodek 430 --cien-zasieg 560
 # kontrola przenikania brył (Play musi trwać)
 python -B swiat/zapowiedz_film/kolizje.py <id> 0.08 6 "5:1.0,5:1.5,6:1.5"                  # najgłębsze pary brył w stopklatkach
+python -B swiat/zapowiedz_film/migotanie.py <id> 0.02 40 "2:0.5,3:0.6,12:3.0"            # migotanie ścianek zwróconych do kamery
 python -B swiat/zapowiedz_film/kadr_pomocniczy.py <id> wyj.jpg "6:1.5:59,404,4803:61.5,400.5,4800.5:55"  # stopklatka z własnej kamery
 python swiat/zapowiedz_film/plansza_filmu.py gotowe/zapowiedz1_v2.mp4 plansza 6 "0.3,1.2,2.2"   # klatki z gotowego pliku
 ```
@@ -44,3 +45,11 @@ python swiat/zapowiedz_film/plansza_filmu.py gotowe/zapowiedz1_v2.mp4 plansza 6 
 - Kot stoi pyszczkiem ku kamerze, więc w ujęciu 7 i w cięciach 1 i 3 ujęcia 11 ostrze nakłada się na potwora w kadrze, a w przestrzeni potwór jest głębiej — po zmianie kamery sprawdź stopklatką, czy ostrze nadal trafia w potwora na ekranie.
 - Media wersji 3: `scenariusze\zap3_final.json`, `scenariusze\zap3_sciezka.json`, `muzyka\zap3_sciezka.wav`, `lektor\zap3\`, `gotowe\zapowiedz1_v3.mp4`; ujęcia nadal w `ujecia\zap2\` (u07 i u11 nagrane od nowa, poprzednie w `ujecia\zap2_przed_ciosem\`). Napis otwarcia bez liczby bram: „EVERY GATE. LOCKED.”.
 - Lektor wersji 3 (z nagrań źródłowych `lektor\zap1\`): `asetrate=44100*1.30,aresample=48000,atempo=1.0615,loudnorm=I=-16:TP=-1.5:LRA=11`.
+
+## Wersja 3b (21.12.2026): migotanie ścianek (buty króla)
+- Karol o wersji 3: „Buty króla lekko zbugowane”. W ujęciu 2 śpiący król pokazuje kamerze spody butów, a podeszwa i stopa mają w rigu z gry spód w jednej płaszczyźnie — karta rysowała raz jedną, raz drugą bryłę (z-fighting). W grze tego nie widać, bo postać stoi na ziemi.
+- `zrodla/Aktorzy.luau`: `Aktorzy.odmigotaj(model)` — w każdej parze brył tej samej kości (ten sam rodzic), które mają ścianki w jednej płaszczyźnie, zwrócone w tę samą stronę i różny kolor albo materiał, mniejsza bryła rośnie o 0,016 studa na tej osi. Wołane w `Aktorzy.nowy` i przy klonowaniu potworów w `Ujecia.luau`; rigi gry zostają bez zmian. Naprawiło też szelkę i okucia butów kowala, ucho króla i zęby Strażnika.
+- `migotanie.py <id> <pole> <ile wierszy> "n:t,…"` (Play musi trwać): wiersz `KAMERA` = para ścianek zwrócona do kamery ujęcia, w kadrze i niezasłonięta inną bryłą. Po każdej zmianie aktorów albo planu wynik ma być pusty we wszystkich 14 ujęciach. Sprawdza zwykłe bryły (nie siatki) sceny i planu do 60 studów od kamery; ścianki przykryte inną bryłą (np. okucie nadproża wystające o 0,005) pomija.
+- W planie (`Plany.luau`) nowe bryły stawiaj tak, żeby widoczne ścianki różnych kolorów nie leżały w jednej płaszczyźnie — odsuń o co najmniej 0,02.
+- Media wersji 3b: `gotowe\zapowiedz1_v3b.mp4` (scenariusz bez zmian: `scenariusze\zap3_final.json`); ujęcia 2, 3, 5, 9 i 12 nagrane od nowa, poprzednie w `ujecia\zap2_przed_butami\`.
+- Cała metoda (od scenariusza po oddanie) jest spisana w sejfie: `B&C/Marketing/Filmy z Roblox Studio — jak je robimy.md`.

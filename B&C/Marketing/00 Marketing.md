@@ -21,6 +21,8 @@ tags: [marketing, hub]
 - [[Studio marketingowe — plan]] — jak działa studio, co zrobić raz, stan wdrożenia.
 - [[Formaty klipów]] — trzy filary treści, poprzeczka jakości, haki, kadencja.
 - [[Seria z historią — Zamknięte bramy (propozycja)]] — seria filmowa, odcinek pilotażowy, sposób produkcji i koszt.
+- [[Filmy z Roblox Studio — jak je robimy]] — know-how zapowiedzi i zwiastunów nagrywanych w Roblox Studio: od scenariusza po plik na telefonie, kontrola przed pokazaniem, pułapki, koszt (spisane 21.12.2026 na prośbę Karola).
+- [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — pierwsza zapowiedź CatCraftii: scenariusz, wersje 1–3b i uwagi Karola.
 - [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.
 - [[Plan treści — pierwsze dwa tygodnie]] — kalendarz klipów, lista nagrań z gry, propozycja dziennika twórców.
 - [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.

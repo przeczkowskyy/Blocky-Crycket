@@ -49,6 +49,14 @@ Osobna sesja, żeby nie mieszać marketingu z budową gry. Marketing prowadzi Ka
 2. **Reakcja** z biblioteki `reakcje\<postać>\…` ([[Obsada]] w sejfie); brakującą generuj z portretu postaci jak w przepływie A (ruch z głosem wymaga modelu z dźwiękiem — wyceń przed użyciem).
 3. **Montaż:** układ `reakcja` (kamerka u góry, gra pod spodem) albo `pelny` (gra na cały ekran, reakcja w okienku), hak, napisy, muzyka, plakietka „AI streamer”.
 
+## Przepływ C — film z Roblox Studio (zapowiedź, zwiastun)
+Film-wizytówka nagrywany w osobnym miejscu Studio z modeli gry, z ruchem i kamerą w kodzie (pierwszy: zapowiedź „In this town”, 21.12.2026). **Zanim zaczniesz, przeczytaj `B&C/Marketing/Filmy z Roblox Studio — jak je robimy.md`** (cała metoda, lista kontroli przed pokazaniem, pułapki, koszt) i `swiat/zapowiedz_film/README.md` (polecenia). W skrócie:
+- scenariusz sprawdzony pod kątem logiki i faktów z gry, bez liczb, które się zmienią (bramy, krainy); ścieżka dźwiękowa do odsłuchu człowieka przed obrazem;
+- modele 1:1 z gry (`tools/marketing/modele_z_gry.py`), czynności z gry klipami z gry (cios = klip ataku), plan zdjęciowy pod pionowy kadr;
+- praca na planszach stopklatek (`nagraj.py --stopklatki`), nagranie w zwolnieniu ×0,5 bez powtórzonych klatek, montaż `montuj.py`;
+- przed pokazaniem człowiekowi: `kolizje.py` (przenikanie brył) i `migotanie.py` (migające ścianki) po wszystkich ujęciach, właściwa łapa w chwili ciosu, krawędzie kadru, plansza z gotowego pliku;
+- poprawka = nowy plik wersji, nagrane od nowa tylko zmienione ujęcia, film na telefon, raport w panelu, podmiana pod tym samym wpisem kolejki.
+
 ## Każdy klip przed kolejką
 - Poprzeczka jakości z `Formaty klipów.md` (10 punktów) i pięć przejść z `biblioteka/viral/SKILL.md`.
 - Obejrzyj klatki gotowego pliku (hak, środek, koniec) i sprawdź `ffprobe` (1080 × 1920, klatki/s, dźwięk).

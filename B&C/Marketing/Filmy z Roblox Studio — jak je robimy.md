@@ -1,0 +1,125 @@
+---
+status: propozycja
+tags: [marketing, film, roblox, studio, know-how, pipeline]
+źródło: "Karol 21.12.2026 na czacie: „Reklama wspaniała. Proszę zapisz know how w obsydjanie jak to robimy aby to nigdy nie uciekło”; zapis metody z pracy nad zapowiedzią „In this town” (20–21.12.2026, wersje 1–3b), uwagi Karola cytowane dosłownie"
+---
+# Filmy z Roblox Studio — jak je robimy
+
+> [!info] W skrócie
+> Zapis całej metody, którą powstała zapowiedź „In this town” (33,5 s, pion, 14 ujęć) — od decyzji „Roblox czy generator” po plik na telefonie Karola. Film jest w całości nagrany w Roblox Studio z modeli gry, a ruch postaci, kamera i efekty są kodem, więc każdą poprawkę da się powtórzyć co do klatki. Notatka jest po to, żeby następny film (kolejna zapowiedź, zwiastun, film na stronę gry) zacząć od tego miejsca, a nie od zera. Polecenia i pułapki techniczne ma też `swiat/zapowiedz_film/README.md`; historia tego jednego filmu: [[Zapowiedź gry — In this town (scenariusz, propozycja)]].
+
+## Kiedy film w Roblox, a kiedy z generatora
+- **Roblox Studio** dla filmów-wizytówek: zapowiedź, zwiastun, film na stronę gry. Widz widzi dokładnie tę grę, którą dostanie, rytm jest pod kontrolą co do klatki, a obraz nie potrzebuje plakietki „AI”. Plan zdjęciowy i narzędzia zostają na kolejne filmy.
+- **Generator (Higgsfield)** dla szybkich rolek i odcinków z historią ([[Seria z historią — Zamknięte bramy (propozycja)]]): mocniejsza gra postaci, ale losowy wynik, poprawki za kredyty i obowiązkowa etykieta AI.
+- Koszt pierwszego filmu w Roblox był duży (jedna noc i dzień poprawek, zob. „Czas i koszt”), bo powstawały narzędzia. Kolejny film korzysta z gotowego planu, aktorów i narzędzi.
+
+## Zanim ruszy obraz
+1. **Scenariusz w tabeli**: czas, obraz, lektor, napis. Lektor mówi co innego niż napis. Hak w pierwszej sekundzie, jedna puenta, jedno wezwanie na końcu.
+2. **Logika.** Karol do pierwszego scenariusza (20.12): „Król śpi, ale podrzuca klucz? Wszyacy śpią, a nagle coś się wykuwa?”. Każde ujęcie sprawdzamy z regułą filmu (tu: śpiący nie budzą się do końca), zanim cokolwiek powstanie.
+3. **Fakty z gry.** Nazwy, poziomy, liczby obrażeń, tabliczki i przedmioty bierzemy z sejfu i danych gry. Bez liczb, które się zmienią — Karol (21.12): „nie mówmy że 4 bramy, bo jest i będzie ich więcej - nie podawaj liczbt”. Dotyczy napisów i lektora.
+4. **Dźwięk przed obrazem.** Ścieżka (lektor, muzyka, efekty) powstaje pierwsza i idzie do odsłuchu człowieka, bo cięcia obrazu ustawiamy pod uderzenia muzyki. Agent nie słyszy dźwięku: mierzy długość, głośność i trafienie w siatkę, a o brzmieniu decyduje Karol.
+5. **Bramka po pierwszym ujęciu.** Jedno ujęcie w całości i ocena człowieka, zanim powstanie reszta.
+
+## Miejsce filmowe i modele z gry
+- Film powstaje w **osobnym pliku miejsca** (`%LOCALAPPDATA%\BlockyCrycket\marketing\film\zapowiedz1.rbxlx`), nie we wspólnym miejscu gry. Tu wolno zmieniać światło, nic nie trafia do graczy i nie ma kolizji z sesją budującą grę.
+- **Wszystko 1:1 z gry.** Karol w nocy 21.12: „Bronie, moby i jajako nie są takie same jak w grze!” oraz „Czemu zbroja i miecz są inne niż z gry? To dą tylko makiety?”. Nie budujemy podobnych modeli — kopiujemy prawdziwe: `tools/marketing/modele_z_gry.py` zrzuca instancje z otwartego miejsca gry (tylko do odczytu) i wczytuje je do miejsca filmu (`ReplicatedStorage.FilmAktorzy`, `FilmRekwizyty`, `ZbrojeKota`). Kot powstaje tym samym narzędziem co w grze (`swiat/zapowiedz_film/aktor_kot.py`).
+- **Plan zdjęciowy od nowa, z klocków i kolorów gry**, ustawiony pod pionowy kadr (trzy plany głębi, wysoka brama). Mapy gry są ułożone pod kamerę gracza i w pionie wyglądają pusto.
+
+## Jak zbudowany jest kod filmu
+Źródła leżą w `swiat/zapowiedz_film/zrodla/`, a `wdroz.py` wgrywa je do miejsca jako moduły `ReplicatedStorage.FilmZapowiedz`.
+| Moduł | Co robi |
+|---|---|
+| `Film.luau` | jeden zegar filmu (z nastawą zwolnienia), kamera z kluczami, znacznik synchronizacji w rogu ekranu |
+| `Aktorzy.luau` | klony postaci, pozy na stawach, mieszanie póz i klipów, usuwanie migotania ścianek |
+| `Plany.luau` | plany zdjęciowe (plac z bramą, tron, kuźnia, polana) budowane kodem |
+| `Ujecia.luau` | wszystkie ujęcia; każde buduje swoich aktorów od zera i ma funkcję „ustaw film w chwili t” |
+- **Każde ujęcie jest funkcją czasu.** Dzięki temu można ustawić dowolną chwilę (stopklatkę), obejrzeć ją i zmierzyć, bez odtwarzania filmu.
+- **Nastawy na wierzchu.** Pozycje kamer, miejsca postaci i tempo ciosów to małe tabele (`U.kam2`, `U.kot7`, `U.cios`), które można podmienić jednym wierszem przed stopklatką i porównać kilka wariantów na jednej planszy.
+
+## Animacje
+- **Poza** to tabela kątów stawów albo gotowych obrotów; **klip** to pozy w czasie z wygładzeniem. Tempo trzyma zegar filmu, nie silnik animacji.
+- **Czynność, którą gra już ma, gramy klipem z gry.** Karol o wersji 2: „TYLKO KOTEK UDERZA MOBY ZŁĄ RĘKĄ”. Miecz był w prawej łapie, ale własny zamach agenta kończył się ostrzem przed piersią, a ku potworowi szła pusta lewa łapa. Od wersji 3 cios to klip ataku z gry (`src/shared/KlipyKota/atak.luau`, wdrażany bez zmian), rozciągnięty w czasie: wolny zamach, szybkie cięcie, spokojny powrót.
+- **Trudne trafienia liczymy, nie zgadujemy.** Klucz w dziurce kłódki, czubek miecza na potworze, młot na ostrzu: położenie końcówki liczy kinematyka ze stawów, a postać staje tam, gdzie wynik wypada w celu (`zasiegCiosu`, `stanowiskoCiosu`).
+- **Tempo.** Karol o wersji 1: „Animacje idą dużo za szybko, niepotrzebny pośpiech”, „Wszystko idzie za szybko”. Ta sama historia ma 33,5 s zamiast 20 s. Krótkie żarty 1,1–1,2 s, czynność 2 s, ujęcia z grą postaci 3–4 s.
+- **Postać stoi na prawdziwym podłożu** (promień w dół), a rzeczy trzymane i odkładane mają wyliczone miejsca spoczynku.
+
+## Kadr pionowy
+- Kamera jest obrócona o 90° wokół osi patrzenia, więc poziome okno Studio daje pion prawie w pełnej rozdzielczości (nagranie 2544 × 1104, wycinek 1052 × 1870 skalowany do 1080 × 1920) zamiast powiększania wąskiego paska ze środka.
+- Pion jest wąski: w głębi mieści się mniej więcej ćwierć odległości w każdą stronę. Akcję „obok siebie” (kot i potwór) filmujemy ukosem.
+- Wolno użyć złudzenia głębi (ostrze nakłada się na potwora w kadrze, a w przestrzeni potwór stoi dalej), ale po każdej zmianie kamery trzeba to sprawdzić stopklatką.
+- Napisy ok. ¾ wysokości kadru, żeby nie zasłaniały pyszczka; tabliczki i liczby obrażeń jak w grze.
+
+## Tani podgląd: stopklatki i plansze
+- `nagraj.py … --stopklatki "ujęcie:czas[:wariant],…"` składa kilkanaście klatek w jeden obraz. To podstawowe narzędzie pracy: jedna plansza kosztuje kilkanaście sekund, nagranie ujęcia ponad minutę.
+- `kadr_pomocniczy.py` robi stopklatkę z własnej kamery (z góry, z boku), gdy trzeba zobaczyć, co naprawdę dzieje się w przestrzeni.
+- `plansza_filmu.py` wycina klatki z gotowego pliku — ostatnia kontrola przed wysłaniem.
+
+## Kontrola przed pokazaniem
+Żadna wersja nie idzie do człowieka, dopóki nie przejdzie całej listy. Każdy punkt wziął się z uwagi Karola.
+1. **Przenikanie brył** — „Niekótre klatki kolidują. Na przykład twarz maga przenika przez stół.” (21.12). `kolizje.py` wypisuje najgłębsze pary brył w podanych chwilach; zostają tylko zamierzone styki (łapa na kluczu, miecz w potworze).
+2. **Migotanie ścianek** — „Buty króla lekko zbugowane.” (21.12). Dwie bryły ze ściankami w jednej płaszczyźnie rysują się na zmianę; w grze tego nie widać, a kamera filmu patrzyła prosto na podeszwy śpiącego króla. `migotanie.py` wypisuje takie pary zwrócone do kamery (wiersz `KAMERA`); `Aktorzy.odmigotaj` usuwa je u każdego aktora i potwora przy tworzeniu. Wynik ma być pusty we wszystkich ujęciach.
+3. **Właściwa łapa i przedmiot w dłoni** — stopklatka chwili trafienia w każdej walce.
+4. **Logika i fakty** — śpiący śpią, brak liczb, nazwy i poziomy z gry.
+5. **Krawędzie kadru** — postać, liczba obrażeń i napis nie są ucięte.
+6. **Cały film, nie tylko poprawione ujęcie** — zmiana pozy jednego aktora potrafi zepsuć inne ujęcie z nim.
+7. **Plansza z gotowego pliku** i pomiar: 1080 × 1920, 30 klatek na sekundę, długość, dźwięk obecny.
+
+## Nagranie
+- `nagraj.py <ujęcia> --skala 0.5 --rozbieg 6 --jakosc`: film gra w zwolnieniu ×0,5, a `skladaj.py` wybiera klatki według zegara i znacznika w rogu (magenta przed startem, zielony od zera). To usuwa szarpanie; narzędzie Studio daje ok. 30 klatek na sekundę i najwyżej 30 s nagrania. Miarą jest wiersz „powtórzonych 0”.
+- `--rozbieg` daje światłu i cieniom czas na ustalenie przed startem zegara; `--jakosc` wymusza najwyższą jakość grafiki (wraca do domyślnej przy każdym starcie Play).
+- Okno Studio musi być na wierzchu. W trakcie nagrania nie puszczamy montażu ani innych ciężkich zadań.
+- Po poprawce nagrywamy tylko ujęcia, których dotyczy; poprzednie pliki zostają w osobnym folderze (`ujecia/zap2_przed_…`).
+
+## Dźwięk i lektor
+- `tools/marketing/sciezka.py` składa ścieżkę z planu co do klatki: kwestie lektora w wyznaczonych chwilach, muzyka wyrównana do siatki uderzeń (cięcia co 0,5 s), cisza na puentę, osobne ścieżki do poprawek. Głośność −14 LUFS, lektor 10–15 dB ponad muzyką.
+- Lektor to stały głos serii („Arthur”) z generatora; ciosy to prawdziwe dźwięki gry. Cudzych piosenek nie wmontowujemy.
+- **Głos pod trend.** Karol o wersji 1: głos „nie jest taki sam jak to bywa w popularnych rolach na tiktoku (wysoki pitch, przyspieszony lekko)”; o wersji 2: „Szybcej żeby mówił troche (moze byc kosztem pitcha)”. Przepis wersji 3 z nagrań źródłowych: wysokość ×1,30, tempo razem ok. 1,38 (`asetrate=44100*1.30,aresample=48000,atempo=1.0615,loudnorm=I=-16:TP=-1.5:LRA=11`). Do wyboru człowieka zawsze dwie–trzy próbki w jednym pliku.
+- Zmiana tempa lektora nie przesuwa początków kwestii — plan ścieżki trzyma czasy.
+
+## Montaż i wersje pliku
+- `montuj.py` skleja ujęcia, kładzie napisy czcionką gry, ścieżkę i planszę końcową z logo. Scenariusz montażu to plik JSON w katalogu marketingu.
+- Każda wersja ma własny plik (`zapowiedz1_v2.mp4`, `_v3.mp4`, `_v3b.mp4`); poprzednich nie nadpisujemy.
+- Dwie kopie do oddania: na telefon (ok. 15 MB) i do raportu w panelu (720 × 1280, do 8 MB).
+
+## Oddanie
+- Film idzie do Karola plikiem na telefon, a w [[Panel zespołu|panelu]] powstaje raport z filmem i planszą klatek.
+- W kolejce zakładki Marketing film zostaje pod jednym wpisem; nowa wersja podmienia plik, a opis dostaje dopisek, co się zmieniło.
+- Akceptuje i publikuje człowiek. Pochwała na czacie nie jest akceptacją w kolejce.
+- Obraz jest w całości naszą grą; etykieta AI w kolejce jest włączona z powodu lektora z generatora i człowiek może ją zdjąć.
+
+## Pułapki
+- Zmiany wgrane w trybie edycji nie docierają do trwającego Play: zatrzymać, wdrożyć, uruchomić.
+- Po zamknięciu i otwarciu miejsca Studio ma nowy identyfikator.
+- `SurfaceGui` i `CanvasGroup` nie rysują się przy obróconej kamerze — tabliczki i liczby to ramki ekranowe obrócone o 90°.
+- Pudełka siatek są większe niż ich kształt: wynik wykrywacza przenikania 0,1–0,3 przy hełmie albo rękawicy potwierdzamy obrazem.
+- Wykrywacz migotania patrzy tylko na zwykłe bryły; siatek nie sprawdza.
+- Duże wycinanie z `Ujecia.luau` tylko skryptem, który sprawdza, że wycinany fragment występuje dokładnie raz.
+- `ffmpeg` na tym komputerze nie rysuje tekstu (`drawtext`) — plansze klatek robi `plansza_filmu.py`.
+
+## Czas i koszt (zapowiedź „In this town”)
+| Etap | Kiedy | Kredyty Higgsfield |
+|---|---|---|
+| ścieżka dźwiękowa (dwa warianty muzyki) | 20.12.2026 | ok. 25 |
+| wersja 1: plan, aktorzy, 14 ujęć, narzędzia | noc 20/21.12 | 0 |
+| wersja 2: tempo, animacje od nowa, przenikanie brył, nowy głos | 21.12 do ok. 12:50 | 4,9 |
+| wersja 3: cios klipem z gry, napis, szybszy lektor | 21.12 do ok. 14:00 | 0 |
+| wersja 3b: migotanie ścianek, pięć ujęć od nowa | 21.12 do ok. 15:10 | 0 |
+Tokenów nie mierzyliśmy; szacunek sprzed pracy to 4–7 mln na film robiony od zera. Poprawka jednego–dwóch ujęć z nagraniem, montażem i raportem to ok. godziny.
+
+## Nowy film — ściąga
+1. Scenariusz w tabeli → kontrola logiki i faktów → akceptacja człowieka.
+2. Ścieżka dźwiękowa (`sciezka.py`) → odsłuch człowieka.
+3. Otworzyć miejsce filmowe, skopiować brakujące modele z gry (`modele_z_gry.py`), dobudować plan (`Plany.luau`, `wdroz.py --plany`).
+4. Ujęcia w `Ujecia.luau`: najpierw jedno w całości i ocena, potem reszta. Czynności z gry — klipami z gry.
+5. Plansze stopklatek każdego ujęcia; nastawy kamery i póz dobierane wariantami.
+6. `kolizje.py` i `migotanie.py` po wszystkich ujęciach, potem lista „Kontrola przed pokazaniem”.
+7. Nagranie (`nagraj.py`), montaż (`montuj.py`), kopie na telefon i do panelu, plansza z gotowego pliku.
+8. Plik do człowieka, raport w panelu, wpis w kolejce Marketing, zapis w sejfie, zapisanie miejsca filmowego.
+
+## Gdzie co leży
+- Kod i narzędzia filmu: `swiat/zapowiedz_film/` (README z poleceniami), narzędzia wspólne: `tools/marketing/` (`montaz.py`, `sciezka.py`, `modele_z_gry.py`).
+- Media poza repozytorium: `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `film` (miejsce), `ujecia`, `lektor`, `efekty`, `muzyka`, `scenariusze`, `gotowe`, `kolejka`.
+- Zasady marketingu i formaty: [[00 Marketing]], [[Formaty klipów]], [[Studio marketingowe — plan]]; trendy: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]].
+
+## Powiązane
+- [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[00 Marketing]] · [[Postacie 3D — Blender i Roblox]] · [[Panel zespołu]] · [[Dziennik zmian]]

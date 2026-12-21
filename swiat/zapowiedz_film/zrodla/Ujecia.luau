@@ -1318,6 +1318,7 @@ local function potwor(klucz: string, poz: Vector3, patrz: Vector3): any
 		end
 	end
 	local m = wzor:Clone()
+	A.odmigotaj(m) -- zęby, pazury i inne drobne bryły potworów nie migają (zob. Aktorzy.odmigotaj)
 	local hrp = m:FindFirstChild("HumanoidRootPart") :: BasePart
 	for _, d in m:GetDescendants() do
 		if d:IsA("BasePart") then
