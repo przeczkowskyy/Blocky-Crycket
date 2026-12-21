@@ -1,13 +1,13 @@
 # Potwory Gór — szkice (Blender, bez Higgsfielda)
 
-Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026); cztery potwory przyjęte po poprawkach (D-315); klipy — wersja 1; umiejętności — wersja 2 do oceny (21.12); Windcairn do wymiany (D-316), szkic zastępcy: Galewing Eagle**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozycja).md` (§3). W grze i w Studio tego nie ma.
+Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026); cztery potwory przyjęte po poprawkach (D-315); klipy — wersja 1; umiejętności — wersja 2 do oceny (21.12); Galewing Eagle zastąpił Windcairna (D-316, D-317; efekty orła w wersji 2 do oceny)**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozycja).md` (§3). W grze i w Studio tego nie ma.
 
 | Plik | Co |
 |---|---|
 | `podglad/straznik.jpg` | Kamienny Pasterz: przód, bok, tył i jedna skala z kotem oraz Strażnikiem Pustyni |
 | `podglad/potwory.jpg` | Cztery potwory: przód, tył i jedna skala z kotem oraz Pasterzem |
-| `baran_dzwonnik.py`, `swistak_skalnik.py`, `kopczyk_wichrow.py`, `yeti_szronobrody.py` | Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti: `zbuduj()` zwraca `Stwor`; bez klipów |
-| `orzel_wichroskrzydly.py`, `podglad/orzel.jpg` | Galewing Eagle — szkic zastępcy kopczyka (D-316, propozycja): model, 9 klipów w `klipy/orzel_wichroskrzydly.py`; plansza z `render.py orzel`; w Studio od 21.12 jako dodatkowy przeciwnik próbnych walk (`IDS[5]` w `wdroz.py`, scena z `strefy_mapy(True)`), bez pokazu na mapie — tam dalej stoi kopczyk |
+| `baran_dzwonnik.py`, `swistak_skalnik.py`, `kopczyk_wichrow.py`, `yeti_szronobrody.py` | Bellhorn Ram, Cragtooth Marmot, Windcairn (archiwum: wymieniony na orła, D-317; nie ma go w `IDS`), Rimebeard Yeti: `zbuduj()` zwraca `Stwor`; bez klipów |
+| `orzel_wichroskrzydly.py`, `podglad/orzel.jpg` | Galewing Eagle — Mag Gór zamiast kopczyka (D-317): model, 9 klipów w `klipy/orzel_wichroskrzydly.py`; plansza z `render.py orzel`; w Studio od 21.12 na miejscu kopczyka (`IDS[2]` w `wdroz.py`): pokaz w trzech zagrodach Windy Pass i próbne walki |
 | `kamienny_pasterz.py` | model: `zbuduj()` zwraca `Stwor` (18 kości, zaczepy, bryły); bez klipów |
 | `granit.py` | własny język brył rodziny Gór: `glaz`, `turnia`, `lupek`, `dachowka`, `podmuch`, `sopel`, `runa`, `slepia`, `czapa`, `dzwon` i paleta |
 | `klipy/<id>.py` | klipy potwora: `dodaj(p)`, `CHWILE` (klatki trafień), `KROK_STUDY` (studów na cykl chodu); `klipy/narzedzia.py` — krzywe, poza z warstw, zapis klucza co klatkę |
@@ -64,7 +64,7 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 
 - W Play (tylko Studio) przy potworze na szkicu pasa jest przycisk „Fight”. Walka idzie na prawdziwym silniku i odtwarzaczu, bez łupu i zapisu.
 - `walka.py` → `POTWORY`: baza z Lasu, klasa, poziom, modyfikatory i wygląd umiejętności (`um`: umiejętność silnika → klip i nazwy efektów). Liczby są robocze (`K_KRAINY = 1.3`).
-- `EfektyGor.luau`: pociski `sopel`, `oddech` (oddech yeti i rząd sopli z ziemi), `wiatr` (z latarni Pasterza), `fala_dzwonu`, `owca_bieg`, `piora` i `klatka_pior` (orzeł); wybuchy `lod_gor`, `szron` (szczęki z sopli), `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca` (powala cel), `klatka_trafienie`; aura `gwizd` (z echem); `M.nowaWalka(fx)` — strażnik nory świstaka przy uniku. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
+- `EfektyGor.luau`: pociski `sopel`, `oddech` (oddech yeti i rząd sopli z ziemi), `wiatr` (z latarni Pasterza), `fala_dzwonu`, `owca_bieg`, `piora` i `klatka_pior` (orzeł, wersja 2: wachlarz piór ze smugami wiatru i trafienie `piora_trafienie`; klatka z lodowymi prętami stoi przez całe ogłuszenie — ozdoba `klatka_pior` w `M.WYGLADY` zamiast pnączy silnika, podpięta polem `wyglady` w `walka.py`); wybuchy `lod_gor`, `szron` (szczęki z sopli), `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca` (powala cel), `klatka_trafienie`; aura `gwizd` (z echem); `M.nowaWalka(fx)` — strażnik nory świstaka przy uniku. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
 - **Pasterz, 21.12 wieczór (do oceny, pytanie 268):** Bell Toll w wersji 3 — `grzebienFali` (słupki ze stopą i półprzezroczystą taflą, drgają jak wykres dźwięku) zamiast płaskich łuków, grubsze pierścienie (`pierscienLot` działa też w pionie), przy celu dźwięk bije w górę. Kamienna owca: tabela `OWCA` (39 brył, kształty `kula` / `blok` / `walec`, grupy z osiami w `OWCA_OSIE`: łeb, nogi, dzwonek, ogon; `OWCA_LEB` powiększa łeb). Owca zatrzymuje się 3,5 studa przed środkiem celu, bo rogi sięgają 3,2 studa przed jej środek.
 - Nagrywanie (`proba_film.luau`): scena pokazuje się kilka sekund po starcie walki, skrypt czeka 6 s na stojącym czasie; przed nagraniem warto raz puścić `proba_skan.luau`. Ekran wyboru rasy (`PlayerGui.ClassSelect`) trzeba ukryć u klienta.
 - Podgląd efektu bez Play: `do_gry/podglad_efektu.luau` (wiersz `USTAW`, tryb Edit; na końcu `usun = true`).
@@ -76,4 +76,4 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 - `WalkaKlient` stawia pod sceną tymczasową posadzkę w modelu areny (odtwarzacz chowa obce części w pudle sceny); zniknie, gdy Góry dostaną arenę walk.
 
 ## Do zrobienia
-Ocena klipów i umiejętności w wersji 2 przez Pawła (pytanie 268); zastępca kopczyka: klipy, efekty, wgranie po „tak” (pytanie 267); liczby potworów i własna arena walk (warstwa gry); kolory potworów pod światło gry; film Pasterza bez nowego klipu `unik`.
+Ocena klipów i umiejętności w wersji 2 przez Pawła (pytanie 268); ocena efektów orła w wersji 2; nazwa „Windcairn” w strefie Windy Pass na szkicu pasa (`swiat/gory_pas/plan.py`); set Maga (pytanie 269); liczby potworów i własna arena walk (warstwa gry); kolory potworów pod światło gry; film Pasterza bez nowego klipu `unik`.

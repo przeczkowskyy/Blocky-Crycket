@@ -29,11 +29,14 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena umiejętności Gór w wersji 2 ([[Pytania otwarte]] #268) · Paweł · #wysoki #gra/bc
   - [x] Pasterz: Bell Toll w wersji 3 (grzebienie dźwięku) i nowy model kamiennej owcy (polecenie Pawła 21.12); film `swiat/gory_potwory/podglad/efekty_kamienny_pasterz.mp4`, do oceny w #268 · agent Pawła · ✅ 2026-12-21
   - [x] Zastępca kopczyka, szkic 1: Galewing Eagle (`swiat/gory_potwory/podglad/orzel.jpg`) · agent Pawła · ✅ 2026-12-21
-  - [ ] Paweł: orzeł zamiast kopczyka — pasuje? ([[Pytania otwarte]] #267) · Paweł · #wysoki #gra/bc
+  - [x] Paweł: orzeł zamiast kopczyka — pasuje? ([[Pytania otwarte]] #267) · Paweł · #wysoki #gra/bc · ✅ 2026-12-21 (orzeł zostaje — D-317)
   - [x] Orzeł: klipy w wersji 1 (9 klipów, film `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`) i efekty dwóch umiejętności (`piora`, `klatka_pior`) · agent Pawła · ✅ 2026-12-21
   - [x] Paweł: „tak” na wgranie siatki orła do Roblox · Paweł · #wysoki #gra/bc · ✅ 2026-12-21 („Tak, wgraj” — tylko siatka orła, żeby pokazać walkę; orzeł nadal do oceny)
   - [x] Orzeł w Studio: siatka wgrana, rig i 9 klipów, próbne walki (obok kopczyka), film `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` · agent Pawła · ✅ 2026-12-21
-  - [ ] Po przyjęciu orła (pytanie 267): podmiana kopczyka na szkicu pasa i w pokazie, nazwy seta Maga i składnika, usunięcie kopczyka z próbnych walk · agent Pawła · #wysoki #gra/bc
+  - [x] Orzeł na miejscu kopczyka (D-317): pokaz w zagrodach Windy Pass i próbne walki z orłem, rig i klipy kopczyka zdjęte ze Studio, efekty orła w wersji 2 (wachlarz piór ze smugami wiatru, klatka z lodowymi prętami na czas ogłuszenia) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: ocena efektów orła w wersji 2 (film `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4`) · Paweł · #wysoki #gra/bc
+  - [ ] Paweł: set Maga „Windcairn Robes” po wymianie kopczyka ([[Pytania otwarte]] #269) · Paweł · #gra/bc
+  - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
   - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, porosty w kępkach, 5716 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21

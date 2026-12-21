@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 19:32 · Claude Code u Pawła (Góry: orzeł zamiast kopczyka, efekty orła w wersji 2)
+- **Decyzja Pawła (21.12, czat, po filmie z próbnej walki):** „Podmień ulepszając jeszcze jego efekty bardziej żeby ich styl był lepszy” → **D-317**: Galewing Eagle zastępuje Windcairna jako Mag z Windy Pass. [[Pytania otwarte]] #267 zamknięte (Rozstrzyga: D-317). Efekty w wersji 2 i liczby nie są tym przyjęte.
+- **Kod:** `swiat/gory_potwory/do_gry/wdroz.py` (orzeł w `IDS[2]` w miejscu kopczyka, nazwa strefy „Galewing Eagle”), `walka.py` (wpis kopczyka usunięty; orzeł: trafienie `piora_trafienie`, ozdoba ogłuszenia `klatka_pior`), `EfektyGor.luau` (sekcja orła napisana od nowa: pióro w trzech barwach, wachlarz i smugi wiatru, opadające piórka, klatka z lodowymi prętami prowadzona jednym obiektem, `M.WYGLADY.klatka_pior`). Silnik walki bez zmian.
+- **Studio (Edit, własny kontener `ReplicatedStorage/GoryPotwory`):** wdrożona warstwa walki i pokaz; rig i klipy kopczyka usunięte z kontenera (punkty cofania przed i po). Biblioteka siatek bez zmian.
+- **Sprawdzone w Play:** ziarna 7 i 41 (Mag, Zwiadowca) — obie umiejętności, klatka trzyma przez ogłuszenie i pęka, konsola bez błędów; w pokazie 9 orłów w trzech zagrodach, kopczyków 0. Film `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` wysłany Pawłowi na telefon.
+- **Otwarte:** ocena efektów w wersji 2; set Maga „Windcairn Robes” — [[Pytania otwarte]] #269; nazwa strefy na szkicu pasa (`swiat/gory_pas`); odrzut przy trafieniu krytycznym wypycha kota z klatki.
+- **Notatki:** [[Rejestr decyzji]] (D-317), [[Góry — plan krainy (propozycja)]] (§3.3, tabele, „Szkice (stan)”), [[Pytania otwarte]] #267 i #269, [[Zadania]]; `swiat/gory_potwory/README.md`, `DOKUMENTACJA.md`.
+
 
 ## 2026-12-21 19:19 · Claude Code u Pawła (Góry: Bell Toll w wersji 3 i nowy model kamiennej owcy)
 - **Polecenie Pawła (21.12, czat):** „Popraw jeszcze animacje straznika zeby ta fala z dzownka miala lepszy efekt oraz zeby baranek mial lepszy model”. To zlecenie pracy — wygląd czeka na ocenę ([[Pytania otwarte]] #268).

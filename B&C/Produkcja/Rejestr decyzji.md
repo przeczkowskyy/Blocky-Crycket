@@ -2190,3 +2190,11 @@ Gra: bc
 - **Co nie jest tym przyjęte:** który to przeciwnik. Propozycja agenta: Galewing Eagle (Orzeł Wichroskrzydły), szkic `swiat/gory_potwory/podglad/orzel.jpg` — [[Pytania otwarte]] #267.
 - Do uporządkowania po wyborze: set Maga „Windcairn Robes”, składnik „Humming Pebble”, kopczyk w Studio i w próbnych walkach (zostają do czasu wymiany).
 - Opis: [[Góry — plan krainy (propozycja)]] (§3.3 i „Szkice (stan)”).
+
+### D-317 Góry: Galewing Eagle (orzeł) zastępuje kopczyka jako Mag z Windy Pass
+✅ zatwierdzona · gra / świat / potwory · 2026-12-21 · źródło: Paweł na czacie z agentem 21.12, po filmie z próbnej walki (wcześniej: „pokaz mi walke z orlem jak wygladaja jego umiejetnosci jak zaacpetuje mozesz dodawac”; po filmie: „Podmień ulepszając jeszcze jego efekty bardziej żeby ich styl był lepszy”) · zdecydował: Paweł 2026-12-21
+Gra: bc
+- Galewing Eagle (Orzeł Wichroskrzydły) wchodzi na miejsce Windcairna (D-316): Mag, Windy Pass, poziomy 77–83, umiejętności Icicle Feathers (spowolnienie) i Feather Cage (ogłuszenie). Rozstrzyga [[Pytania otwarte]] #267, wariant (a).
+- Razem z tym zlecenie: efekty orła w lepszym stylu. Wersja 2 zrobiona 21.12 i pokazana na filmie `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4`.
+- **Co nie jest tym przyjęte:** efekty w wersji 2 (do oceny), liczby orła (robocze, po kopczyku), nazwa składnika łupu, nazwa i motyw seta Maga „Windcairn Robes” ([[Pytania otwarte]] #269).
+- Opis: [[Góry — plan krainy (propozycja)]] (§3.3 i „Szkice (stan)”).

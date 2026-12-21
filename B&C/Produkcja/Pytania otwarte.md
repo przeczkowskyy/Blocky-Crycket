@@ -2853,8 +2853,9 @@ Szczegóły: opis w [[Góry — plan krainy (propozycja)]] §5, §6 i „Szkice 
 - (c) inne zwierzę albo stwór — wskazać (np. kozica, sowa śnieżna, żywa lawina).
 Gra: bc
 
-Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżną głowę, dziób z brązu i szal z trójkątnych chorągiewek; 12 kości, 6,6 studa (`swiat/gory_potwory/orzel_wichroskrzydly.py`). Rola bez zmian: Mag, spowalnia i ogłusza (`lodowy_pocisk`, `uscisk_korzeni`), poziomy 77–83. Film z próbnej walki w Studio: `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` (wysłany na telefon 21.12). Klipy w wersji 1: `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`; umiejętności „Icicle Feathers” (pióra z lodowymi grotami) i „Feather Cage” (klatka z piór spadających z góry). Do czasu odpowiedzi kopczyk zostaje w Studio i w próbnych walkach. Po wyborze trzeba też przemianować set Maga „Windcairn Robes” i składnik „Humming Pebble”.
-**Odpowiedź:**
+Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżną głowę, dziób z brązu i szal z trójkątnych chorągiewek; 12 kości, 6,6 studa (`swiat/gory_potwory/orzel_wichroskrzydly.py`). Rola bez zmian: Mag, spowalnia i ogłusza (`lodowy_pocisk`, `uscisk_korzeni`), poziomy 77–83. Film z próbnej walki w Studio: `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` (21.12 wieczorem podmieniony na wersję 2 efektów). Klipy w wersji 1: `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`; umiejętności „Icicle Feathers” (pióra z lodowymi grotami) i „Feather Cage” (klatka z piór spadających z góry). Do czasu odpowiedzi kopczyk zostaje w Studio i w próbnych walkach. Po wyborze trzeba też przemianować set Maga „Windcairn Robes” i składnik „Humming Pebble”.
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-21, po filmie z walki): „Podmień ulepszając jeszcze jego efekty bardziej żeby ich styl był lepszy” — wariant (a), orzeł zostaje.
+Rozstrzyga: D-317
 
 ## 268. Paweł: umiejętności Gór w wersji 2 — co zmienić?
 - Filmy z próbnych walk: `swiat/gory_potwory/podglad/efekty_<id>.mp4` (Pasterz, świstak, yeti, baran), wysłane na telefon 21.12. (a) zostają; (b) wskazać umiejętność i co poprawić.
@@ -2864,4 +2865,14 @@ Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżn�
 Gra: bc
 
 Szczegóły: co zmienione względem wersji 1 — [[Góry — plan krainy (propozycja)]] („Szkice (stan)”, wpis 21.12 „umiejętności, wersja 2”). W próbnej warstwie umiejętności Pasterza i Frost Breath yeti grają w stylu „pocisk” (potwór stoi w miejscu, klip wypuszcza efekt w klatce 13); w grze potrzebne będą własne wpisy umiejętności Gór w `Choreografie.luau` albo zgoda na zmianę stylu dla aktora. Pod próbną walką stoi tymczasowa posadzka — Góry nie mają jeszcze areny walk.
+**Odpowiedź:**
+
+## 269. Paweł: set Maga „Windcairn Robes” po wymianie kopczyka na orła?
+- Kopczyka już nie ma (D-317), a epicki set Maga Gór nosi jego nazwę i motyw (lewitujące kamienie, runy); ikony tego seta są już na arkuszu `assets/refs/przedmioty_gory/gory_epickie.jpg`.
+- (a) zostaje bez zmian — to szaty wędrowca od szlakowych kopczyków, które dalej stoją na mapie; zero kosztu. Rada agenta.
+- (b) sama nazwa na orła (np. Galewing Robes), wygląd z kamieniami zostaje.
+- (c) nowy motyw z piór i lodowych grotów — nowe ikony seta (kredyty Higgsfield).
+Gra: bc
+
+Szczegóły: tabela setów w [[Góry — plan krainy (propozycja)]] §7. Składnik łupu po kopczyku („Humming Pebble”) agent zamienił w planie na propozycję „Frosted Feather / Oszronione pióro” — do potwierdzenia przy tej samej okazji.
 **Odpowiedź:**

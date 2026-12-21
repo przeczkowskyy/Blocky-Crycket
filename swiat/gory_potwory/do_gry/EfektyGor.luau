@@ -1289,20 +1289,33 @@ function M.nowaWalka(fx)
 	straznikNory(fx)
 end
 
------------------------------------------------------------------- Galewing Eagle (zastępca kopczyka, propozycja 21.12)
--- pióro orła: ciemna łopatka z łupka, jasna stosina i lodowy grot (ostrosłup); oś −Z = grot
+------------------------------------------------------------------ Galewing Eagle (Mag Gór zamiast kopczyka; efekty w wersji 2)
+-- Zdanie o postaci: „orzeł bije skrzydłami, a wiatr niesie jego pióra z lodowymi grotami”. Pióro ma trzy barwy jak
+-- skrzydło modelu: śnieżna nasada, łupek, lodowy grot. Po każdym trafieniu w powietrzu zostają opadające piórka.
+local PIORO_LUPEK, PIORO_PAS, PIORO_NASADA, PIORO_STOSINA = "#34385C", "#565A8A", "#E6EEFA", "#B9B6D2"
+
+-- pióro orła: oś −Z = grot. Chorągiewka z trzech pól (nasada, pas, łupek), stosina i lodowy grot (ostrosłup, dwa odcienie)
 local function pioro(fx, s: number)
-	local lopatka = fx:czesc({ Name = "PioroOrla", Size = Vector3.new(0.52 * s, 0.14 * s, 1.9 * s), Color = hex("#3E4160"), Material = Enum.Material.SmoothPlastic })
-	local stosina = fx:czesc({ Name = "PioroOrla", Size = Vector3.new(0.13 * s, 0.19 * s, 2.0 * s), Color = hex("#8E8AA8"), Material = Enum.Material.SmoothPlastic })
-	local cz, grot = ostroslup(fx, false)
-	return { lopatka = lopatka, ustaw = function(cf: CFrame, tr: number)
-		lopatka.CFrame = cf
+	local pola = {}
+	for i, w in { { 0.5, 0.62, 0.64, PIORO_NASADA }, { 0.66, 0.6, 0.02, PIORO_PAS }, { 0.56, 0.74, -0.58, PIORO_LUPEK } } do
+		pola[i] = { p = fx:czesc({ Name = "PioroOrla", Size = Vector3.new(w[1] * s, 0.13 * s, w[2] * s), Color = hex(w[4]), Material = Enum.Material.SmoothPlastic,
+			Transparency = 1 }), z = w[3] * s }
+	end
+	local stosina = fx:czesc({ Name = "PioroOrla", Size = Vector3.new(0.12 * s, 0.2 * s, 2.0 * s), Color = hex(PIORO_STOSINA), Material = Enum.Material.SmoothPlastic,
+		Transparency = 1 })
+	local cz, grot = ostroslup(fx, true)
+	return { lopatka = pola[3].p, ustaw = function(cf: CFrame, tr: number)
+		for _, o in pola do
+			o.p.CFrame = cf * CFrame.new(0, 0, o.z)
+			o.p.Transparency = tr
+		end
 		stosina.CFrame = cf
-		lopatka.Transparency = tr
 		stosina.Transparency = tr
-		grot(cf * CFrame.new(0, 0, -0.9 * s) * CFrame.Angles(-math.pi / 2, 0, 0), 0.2 * s, 0.95 * s, tr)
+		grot(cf * CFrame.new(0, 0, -0.9 * s) * CFrame.Angles(-math.pi / 2, 0, 0), 0.26 * s, 1.0 * s, tr)
 	end, zniszcz = function()
-		lopatka:Destroy()
+		for _, o in pola do
+			o.p:Destroy()
+		end
 		stosina:Destroy()
 		for _, p in cz do
 			p:Destroy()
@@ -1310,7 +1323,84 @@ local function pioro(fx, s: number)
 	end }
 end
 
--- Icicle Feathers: po zamachu skrzydeł pięć piór z lodowymi grotami leci wachlarzem i zbiega się na celu; lodowe smugi
+-- piórka po trafieniu: wybite w górę i na boki, potem opadają powoli, kołysząc się jak prawdziwe pióra
+local function piorkaOpadaja(fx, poz: Vector3, ile: number, rozrzut: number, czas: number, podloga: number)
+	local lista = {}
+	for i = 1, ile do
+		local kat = los:NextNumber(0, 2 * math.pi)
+		local p = fx:czesc({ Name = "PiorkoOrla", Size = Vector3.new(0.34, 0.07, 0.95), Color = hex(if i % 3 == 0 then PIORO_NASADA else if i % 3 == 1 then PIORO_LUPEK else PIORO_PAS),
+			Material = Enum.Material.SmoothPlastic })
+		lista[i] = { p = p, poz = poz, v = Vector3.new(math.cos(kat) * rozrzut, los:NextNumber(5, 9), math.sin(kat) * rozrzut) * los:NextNumber(0.6, 1.1),
+			bok = Vector3.new(-math.sin(kat), 0, math.cos(kat)), faza = los:NextNumber(0, 6), obr = los:NextNumber(0, 6), tempo = los:NextNumber(4, 6) }
+	end
+	local wiek = 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local u = wiek / czas
+			if u >= 1 then
+				return false
+			end
+			for _, o in lista do
+				o.v = o.v * math.max(1 - 4.5 * d, 0) + Vector3.new(0, -10, 0) * d -- opór powietrza: wybicie gaśnie, zostaje wolne opadanie
+				o.poz += o.v * d
+				if o.poz.Y < podloga + 0.12 then
+					o.poz = Vector3.new(o.poz.X, podloga + 0.12, o.poz.Z)
+				end
+				local kol = math.sin(wiek * o.tempo + o.faza)
+				o.p.CFrame = CFrame.new(o.poz + o.bok * kol * 0.55) * CFrame.Angles(0, o.obr + wiek * 1.4, 0)
+					* CFrame.Angles(kol * 0.55, 0, math.cos(wiek * o.tempo + o.faza) * 0.45)
+				o.p.Transparency = if u > 0.6 then ((u - 0.6) / 0.4) ^ 2 else 0
+			end
+			return true
+		end,
+		zniszcz = function()
+			for _, o in lista do
+				o.p:Destroy()
+			end
+		end,
+	})
+end
+
+-- smugi wiatru spod skrzydeł: cienkie białe kreski lecą z piórami, lekko falują, gasną przed celem
+local function smugiWiatru(fx, od: Vector3, do_: Vector3, bok: Vector3, gora: Vector3, czas: number, ile: number, opoz: number)
+	local lista = {}
+	for i = 1, ile do
+		local dl = los:NextNumber(1.6, 2.8)
+		lista[i] = { p = fx:czesc({ Name = "WiatrOrla", Size = Vector3.new(0.09, 0.09, dl), Color = hex(if i % 2 == 0 then "#F2F7FF" else "#BFE6FA"),
+			Material = Enum.Material.SmoothPlastic, Transparency = 1 }), b = los:NextNumber(-2.1, 2.1), g = los:NextNumber(-0.7, 1.5),
+			opoz = opoz + los:NextNumber(0, 0.16), faza = los:NextNumber(0, 6), tempo = los:NextNumber(0.75, 1.0) }
+	end
+	local wiek = 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			for _, o in lista do
+				local t = (wiek - o.opoz) / (czas * o.tempo)
+				if t < 0 or t >= 1 then
+					o.p.Transparency = 1
+				else
+					local e = 1 - (1 - t) ^ 2
+					local fal = math.sin(t * 7 + o.faza) * 0.25
+					local poz = od:Lerp(do_, e) + bok * (o.b * (1 - 0.55 * e)) + gora * (o.g + fal)
+					local nast = od:Lerp(do_, math.min(e + 0.05, 1.05)) + bok * (o.b * (1 - 0.55 * (e + 0.05))) + gora * (o.g + math.sin((t + 0.04) * 7 + o.faza) * 0.25)
+					o.p.CFrame = CFrame.lookAt(poz, nast)
+					o.p.Transparency = 0.25 + 0.75 * math.abs(2 * t - 1) ^ 2.5
+				end
+			end
+			return wiek < czas + opoz + 0.2
+		end,
+		zniszcz = function()
+			for _, o in lista do
+				o.p:Destroy()
+			end
+		end,
+	})
+end
+
+-- Icicle Feathers, wersja 2: uderzenie skrzydeł wyrzuca pierścień wiatru; pięć piór rozkłada się w wachlarz przed orłem
+-- (krótki zawis), po czym strzela łukami. Trzy środkowe biją w cel, dwa skrajne wbijają się w ziemię po bokach celu
+-- i drgają jeszcze chwilę. Z piórami lecą smugi wiatru i lodowe ślady.
 local function pioraSople(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	opcje = opcje or {}
 	local kier = do_ - od
@@ -1319,35 +1409,68 @@ local function pioraSople(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	bok = if bok.Magnitude > 1e-3 then bok.Unit else Vector3.xAxis
 	local gora = bok:Cross(jedn)
 	local cel = if opcje.chybiony then do_ + jedn * 6 - Vector3.new(0, 1.2, 0) else do_
+	local g = ziemia(fx, do_, 1)
+	local ZAWIS = math.min(0.16, czas * 0.3)
+	local STOI, ZNIKA = 0.6, 0.3
 	local lista = {}
 	for i = 1, 5 do
 		local a = i - 3
-		local p = pioro(fx, 1.0)
-		local start = od + bok * a * 0.9 + gora * (1.2 - 0.35 * math.abs(a))
-		local t = fx:trail(p.lopatka, Vector3.new(0.24, 0, 0.7), Vector3.new(-0.24, 0, 0.7), hex(LOD_KRAG), 0.2, 0.6)
+		local skrajne = math.abs(a) == 2
+		local p = pioro(fx, 1.15)
+		local wachlarz = od + jedn * 0.6 + bok * a * 1.05 + gora * (1.5 - 0.4 * math.abs(a))
+		local koniec = if skrajne then Vector3.new(do_.X, g.Y, do_.Z) + bok * a * 0.95 + jedn * 0.5 else cel + bok * a * 0.3 + gora * (0.35 - 0.3 * math.abs(a))
+		local t = fx:trail(p.lopatka, Vector3.new(0.3, 0, 0.5), Vector3.new(-0.3, 0, 0.5), hex(LOD_KRAG), 0.22, 0.75)
 		t.LightEmission = 0.15
-		lista[i] = { p = p, a = start, b = start:Lerp(cel, 0.5) + bok * a * 1.4 + gora * (1.0 + 0.3 * math.abs(a)),
-			c = cel + bok * a * 0.25 + gora * los:NextNumber(-0.3, 0.5), opoz = math.abs(a) * 0.05, faza = i * 1.3 }
+		t.Color = ColorSequence.new(hex("#DDF4FF"), hex(LOD_KRAG))
+		lista[i] = { p = p, start = od + bok * a * 0.3, a = wachlarz, b = wachlarz:Lerp(koniec, 0.5) + bok * a * 1.3 + gora * (1.5 + 0.3 * math.abs(a)),
+			c = koniec, opoz = math.abs(a) * 0.035, faza = i * 1.3, skrajne = skrajne, wbite = false }
 	end
-	fx:kula(od, hex("#DDEFFC"), 0.6, 2.4, 0.2, Enum.Material.SmoothPlastic, 0.35)
-	fx:iskry(od, SNIEG, 6, 9, 0.8, 10)
+	pierscienLot(fx, od - jedn * 0.4, od + jedn * 2.8, "#F2F7FF", 0.5, 2.7, 0.32, 0, 0.2)
+	pierscienLot(fx, od - jedn * 0.4, od + jedn * 2.0, LOD_KRAG, 0.3, 1.8, 0.3, 0.07, 0.16)
+	fx:iskry(od, SNIEG, 7, 9, 0.8, 10)
+	smugiWiatru(fx, od, cel, bok, gora, czas, 7, ZAWIS * 0.6)
 	local wiek = 0
 	return fx:dodaj({
 		krok = function(_, d)
 			wiek += d
+			local zyje = false
 			for _, o in lista do
-				local t = (wiek - o.opoz) / math.max(czas - o.opoz, 0.05)
-				if t < 0 or t > 1 then
-					o.p.ustaw(CFrame.new(if t < 0 then o.a else o.c), 1)
-				else
-					local e = t ^ 1.5
+				local t0 = wiek - o.opoz
+				local tl = (t0 - ZAWIS) / math.max(czas - o.opoz - ZAWIS, 0.05)
+				if t0 < 0 then
+					o.p.ustaw(CFrame.new(o.start), 1)
+					zyje = true
+				elseif tl < 0 then
+					-- rozkładanie wachlarza: pióro wyskakuje spod skrzydła i celuje (sprężyście), lekko się cofa przed strzałem
+					local k = sprezyscie(t0 / ZAWIS)
+					local poz = o.start:Lerp(o.a, k) - jedn * 0.35 * (t0 / ZAWIS) ^ 2
+					o.p.ustaw(CFrame.lookAt(poz, poz + (o.b - o.a).Unit), 1 - math.min(t0 / ZAWIS * 3, 1))
+					zyje = true
+				elseif tl < 1 then
+					local e = tl ^ 1.7
 					local e2 = e + 0.03
 					local p0 = o.a:Lerp(o.b, e):Lerp(o.b:Lerp(o.c, e), e)
 					local p1 = o.a:Lerp(o.b, e2):Lerp(o.b:Lerp(o.c, e2), e2)
-					o.p.ustaw(CFrame.lookAt(p0, p1) * CFrame.Angles(0, 0, wiek * 9 + o.faza), 0)
+					o.p.ustaw(CFrame.lookAt(p0, p1) * CFrame.Angles(0, 0, tl * math.pi * 2 + o.faza), 0)
+					zyje = true
+				elseif o.skrajne then
+					-- skrajne pióro siedzi w ziemi: drga, po chwili gaśnie
+					local po = t0 - (czas - o.opoz)
+					local kierL = (o.c - o.b).Unit
+					if not o.wbite then
+						o.wbite = true
+						fx:iskry(o.c + Vector3.new(0, 0.2, 0), SNIEG, 4, 7, 0.7, 22)
+					end
+					local drga = math.exp(-po / 0.13) * math.sin(po * 40) * 0.2
+					local poz = o.c - kierL * 1.25
+					local z = math.clamp((po - STOI) / ZNIKA, 0, 1)
+					o.p.ustaw(CFrame.lookAt(poz, poz + kierL) * CFrame.new(0, 0, -1.25) * CFrame.Angles(drga, 0, 0) * CFrame.new(0, 0, 1.25), z * z)
+					zyje = zyje or po < STOI + ZNIKA
+				else
+					o.p.ustaw(CFrame.new(o.c), 1)
 				end
 			end
-			return wiek < czas + 0.05
+			return zyje
 		end,
 		zniszcz = function()
 			for _, o in lista do
@@ -1357,72 +1480,218 @@ local function pioraSople(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	})
 end
 
--- Feather Cage: orzeł wisi w powietrzu i zrzuca siedem wielkich piór — wbijają się wokół celu jedno po drugim
--- i zamykają go w klatce (ogłuszenie); pióra drgają po wbiciu, po chwili gasną. Pod orłem krąg podmuchu.
-local function klatkaPior(fx, od: Vector3, do_: Vector3, czas: number, opcje)
-	local g = ziemia(fx, do_, 1)
-	local S, N = 1.35, 7
-	local TRZYMA, ZNIKA, LOT = 0.95, 0.3, 0.3
+-- trafienie piórami: lodowe groty pękają w odłamki, szron na ziemi, a w powietrzu zostają opadające piórka
+local function wPioraTrafienie(fx, poz: Vector3, s: number)
+	local g = ziemia(fx, poz, s)
+	fx:kula(poz, hex("#DDEFFC"), 0.7 * s, 2.8 * s, 0.22, Enum.Material.SmoothPlastic, 0.4)
+	krag(fx, g + Vector3.new(0, 0.12, 0), LOD_KRAG, 0.4 * s, 3.3 * s, 0.5, 0, 0.32)
+	krag(fx, g + Vector3.new(0, 0.12, 0), "#F2F7FF", 0.3 * s, 2.2 * s, 0.45, 0.1, 0.22)
+	odpryski(fx, poz, LOD, 8, 12 * s, 0.42 * s, Enum.Material.Glass, 0.6, true)
+	fx:iskry(poz, SNIEG, 8, 9, 0.8 * s, 20)
+	piorkaOpadaja(fx, poz + Vector3.new(0, 0.4, 0), 6, 5, 1.7, g.Y)
+end
+
+-- Feather Cage, wersja 2. Jedna klatka = jeden obiekt, który prowadzi ją od początku do końca:
+--   spadanie — osiem wielkich piór wbija się po kolei wokół celu (krąg śniegu ściąga się wcześniej w to miejsce);
+--   zamknięcie — gdy cel jest ogłuszony, ozdoba efektu (M.WYGLADY.klatka_pior) ustawia K.trzyma: między piórami
+--                wyrastają dwa rzędy lodowych prętów i szron na ziemi; klatka stoi tak długo, jak trwa ogłuszenie;
+--   szarpnięcie — K.pulsT (stracona tura): pióra się trzęsą, pręty błyskają;
+--   wypuszczenie — K.puszczaj albo brak ogłuszenia: pręty pękają w odłamki, pióra wyskakują z ziemi, opadają piórka.
+-- Klatka jest ażurowa (pióra zajmują mniej niż połowę obwodu), żeby było widać, kto w niej siedzi.
+-- czeka = ile sekund sceny stoi bez ozdoby ogłuszenia (odtwarzacz zakłada ją dopiero po reakcji celu na trafienie)
+local KLATKA_N, KLATKA_S, KLATKA_R = 7, 1.45, 2.3
+local function klatka(fx, g: Vector3, czas: number, czeka: number)
+	local N, S, R = KLATKA_N, KLATKA_S, KLATKA_R
+	local DL = 1.45 * S -- od środka pióra do poziomu ziemi (grot wbity na ok. pół długości)
+	local K = { trzyma = false, puszczaj = false, pulsT = 0, koniec = false, wypuszczana = false }
 	local lista = {}
 	for i = 1, N do
 		local kat = (i + 0.3) / N * 2 * math.pi
 		local na = Vector3.new(math.cos(kat), 0, math.sin(kat))
-		local stop = g + na * 1.75
-		lista[i] = { p = pioro(fx, S), a = stop + Vector3.new(0, 11, 0) - na * 1.5, c = stop, laduje = czas - 0.3 + 0.3 * (i - 1) / (N - 1), wbite = false }
+		local stop = g + na * R
+		local laduje = math.max(czas - 0.04 - 0.3 * (N - i) / (N - 1), 0.04)
+		local a = stop + Vector3.new(0, 11, 0) - na * 1.4
+		lista[i] = { p = pioro(fx, S), a = a, c = stop, na = na, kierL = (stop - a).Unit, dl = (stop - a).Magnitude, laduje = laduje,
+			lot = math.min(0.24, laduje), wbite = false, faza = i * 1.7 }
 	end
+	krag(fx, g + Vector3.new(0, 0.12, 0), "#F2F7FF", R + 2.6, R + 0.2, math.max(czas, 0.2), 0, 0.3)
+	-- pióro stojące w ziemi: wnik < 0 = wysunięte w górę, kat = wychylenie wokół miejsca wbicia
+	local function ustaw(o, wnik: number, kat: number, tr: number)
+		local poz = o.c - o.kierL * (DL - wnik)
+		o.p.ustaw(CFrame.lookAt(poz, poz + o.kierL, o.na) * CFrame.new(0, 0, -DL) * CFrame.Angles(kat, 0, 0) * CFrame.new(0, 0, DL), tr)
+	end
+	local prety, szron = {}, nil
+	local function zamknij()
+		for rzad, w in { { 0.8, 0.26, "#5CC8F0" }, { 2.15, 0.2, "#8AD8F8" } } do
+			for i = 1, N do
+				local o, n = lista[i], lista[i % N + 1]
+				local a, b = o.c - o.kierL * (w[1] * S), n.c - n.kierL * (w[1] * S)
+				table.insert(prety, { p = fx:czesc({ Name = "PretKlatki", Size = Vector3.new(w[2], w[2], 0.05), Color = hex(w[3]),
+					Material = Enum.Material.SmoothPlastic, Transparency = 1 }), a = a, b = b, gr = w[2], kolor = hex(w[3]), opoz = (i - 1) * 0.022 + (rzad - 1) * 0.09 })
+			end
+		end
+		szron = fx:czesc({ Name = "SzronKlatki", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.1, 0.2, 0.2), Color = hex("#DDEFFC"),
+			Material = Enum.Material.SmoothPlastic, Transparency = 0.35, CFrame = CFrame.new(g + Vector3.new(0, 0.07, 0)) * CFrame.Angles(0, 0, math.pi / 2) })
+		fx:kula(g + Vector3.new(0, 1.6, 0), hex("#DDEFFC"), 1.2, 4.6, 0.24, Enum.Material.SmoothPlastic, 0.55)
+	end
+	local function sprzataj()
+		for _, o in lista do
+			o.p.zniszcz()
+		end
+		for _, pr in prety do
+			pr.p:Destroy()
+		end
+		table.clear(prety)
+		if szron then
+			szron:Destroy()
+			szron = nil
+		end
+		K.koniec = true
+	end
+	local wiek, tZamk, tPusc = 0, nil, nil
+	fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			if K.pulsT > 0 then
+				K.pulsT -= d
+			end
+			-- stany
+			if not tPusc then
+				if K.trzyma and not tZamk and wiek >= czas then
+					tZamk = wiek
+					zamknij()
+				end
+				if K.puszczaj or (not K.trzyma and wiek > czas + czeka) or (tZamk and wiek - tZamk > 30) then
+					tPusc = wiek
+					K.wypuszczana = true
+					-- pęknięcie klatki
+					if tZamk then
+						for i = 1, #prety, 4 do
+							odpryski(fx, prety[i].a:Lerp(prety[i].b, 0.5), LOD, 3, 9, 0.4, Enum.Material.Glass, 0.6, true)
+						end
+						krag(fx, g + Vector3.new(0, 0.12, 0), LOD_KRAG, R * 0.6, R + 2.8, 0.5, 0, 0.32)
+					end
+					for _, pr in prety do
+						pr.p:Destroy()
+					end
+					table.clear(prety)
+					if szron then
+						szron:Destroy()
+						szron = nil
+					end
+					fx:iskry(g + Vector3.new(0, 0.5, 0), SNIEG, 10, 9, 0.9, 18)
+					piorkaOpadaja(fx, g + Vector3.new(0, 2.2, 0), if tZamk then 8 else 4, 6, 1.8, g.Y)
+				end
+			end
+			-- pióra
+			local szarp = if K.pulsT > 0 then K.pulsT / 0.45 else 0
+			for _, o in lista do
+				if tPusc then
+					local u = math.clamp((wiek - tPusc) / 0.42, 0, 1)
+					ustaw(o, -(1 - (1 - u) ^ 3) * 1.9 * S, -u * 0.55, u * u)
+				else
+					local t = (wiek - (o.laduje - o.lot)) / o.lot
+					if t < 0 then
+						o.p.ustaw(CFrame.new(o.a), 1)
+					elseif t < 1 then
+						ustaw(o, -(1 - t * t) * o.dl, 0, 1 - math.min(t * 4, 1))
+					else
+						if not o.wbite then
+							o.wbite = true
+							fx:iskry(o.c + Vector3.new(0, 0.2, 0), SNIEG, 4, 7, 0.7, 22)
+							fx:kula(o.c + Vector3.new(0, 0.2, 0), hex("#F2F7FF"), 0.4, 1.6, 0.2, Enum.Material.SmoothPlastic, 0.4)
+						end
+						local po = wiek - o.laduje
+						local kat = math.exp(-po / 0.14) * math.sin(po * 40) * 0.16 + math.sin(wiek * 2.1 + o.faza) * 0.015
+							+ szarp * math.sin(wiek * 46 + o.faza) * 0.1
+						ustaw(o, 0, kat, 0)
+					end
+				end
+			end
+			-- pręty i szron
+			if tZamk and not tPusc then
+				local po = wiek - tZamk
+				for _, pr in prety do
+					local k = math.clamp((po - pr.opoz) / 0.14, 0, 1)
+					k = 1 - (1 - k) ^ 3
+					if k <= 0 then
+						pr.p.Transparency = 1
+					else
+						local koniec = pr.a:Lerp(pr.b, k)
+						pr.p.Size = Vector3.new(pr.gr, pr.gr, math.max((koniec - pr.a).Magnitude, 0.05))
+						pr.p.CFrame = CFrame.lookAt(pr.a:Lerp(koniec, 0.5), pr.b)
+						pr.p.Transparency = 0.08
+						pr.p.Color = pr.kolor:Lerp(Color3.new(1, 1, 1), math.max(szarp * 0.8, math.clamp(1 - (po - pr.opoz) / 0.3, 0, 1) * 0.7))
+					end
+				end
+				if szron then
+					local r = (R + 0.5) * (1 - (1 - math.clamp(po / 0.25, 0, 1)) ^ 3)
+					szron.Size = Vector3.new(0.1, math.max(2 * r, 0.2), math.max(2 * r, 0.2))
+				end
+			end
+			return not (tPusc and wiek - tPusc > 0.45)
+		end,
+		zniszcz = sprzataj,
+	})
+	return K
+end
+
+-- pocisk Feather Cage: krąg podmuchu pod orłem, pióra spadają na cel (przy uniku — w miejsce, gdzie stał)
+local function klatkaPior(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	local g = ziemia(fx, do_, 1)
 	local podOrlem = Vector3.new(od.X, g.Y + 0.12, od.Z)
-	krag(fx, podOrlem, "#F2F7FF", 0.5, 4.6, 0.5, 0, 0.4)
-	krag(fx, podOrlem, LOD_KRAG, 0.5, 3.6, 0.5, 0.3, 0.3)
+	krag(fx, podOrlem, "#F2F7FF", 0.5, 4.8, 0.5, 0, 0.42)
+	krag(fx, podOrlem, LOD_KRAG, 0.5, 3.6, 0.5, 0.12, 0.3)
 	fx:iskry(podOrlem + Vector3.new(0, 0.3, 0), SNIEG, 10, 10, 0.9, 16)
+	piorkaOpadaja(fx, od + Vector3.new(0, 0.5, 0), 4, 4, 1.6, g.Y)
+	fx.gorKlatka = klatka(fx, g, czas, if opcje and opcje.chybiony then 0.3 else 2.0)
+	-- klatka żyje własnym obiektem; ten tylko odlicza lot (odtwarzacz czeka na koniec pocisku)
 	local wiek = 0
 	return fx:dodaj({
 		krok = function(_, d)
 			wiek += d
-			for _, o in lista do
-				local kierL = (o.c - o.a).Unit
-				local t = (wiek - (o.laduje - LOT)) / LOT
-				if t < 0 then
-					o.p.ustaw(CFrame.new(o.a), 1)
-				elseif t < 1 then
-					local poz = o.a:Lerp(o.c - kierL * 1.5 * S, t * t)
-					o.p.ustaw(CFrame.lookAt(poz, poz + kierL), 0)
-				else
-					if not o.wbite then
-						o.wbite = true
-						fx:iskry(o.c + Vector3.new(0, 0.2, 0), SNIEG, 4, 7, 0.7, 22)
-						fx:kula(o.c + Vector3.new(0, 0.2, 0), hex("#F2F7FF"), 0.4, 1.5, 0.2, Enum.Material.SmoothPlastic, 0.4)
-					end
-					local po = wiek - o.laduje
-					local drga = math.exp(-po / 0.12) * math.sin(po * 42) * 0.14
-					local z = math.clamp((po - TRZYMA) / ZNIKA, 0, 1)
-					local poz = o.c - kierL * 1.5 * S
-					o.p.ustaw(CFrame.lookAt(poz, poz + kierL) * CFrame.new(0, 0, 1.5 * S) * CFrame.Angles(drga, 0, 0) * CFrame.new(0, 0, -1.5 * S), z * z)
-				end
-			end
-			return wiek < czas + TRZYMA + ZNIKA + 0.1
-		end,
-		zniszcz = function()
-			for _, o in lista do
-				o.p.zniszcz()
-			end
+			return wiek < czas + 0.05
 		end,
 	})
 end
 
 local function wKlatka(fx, poz: Vector3, s: number)
 	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.12, 0)
-	fx:kula(poz, hex("#DDEFFC"), 0.8 * s, 3.4 * s, 0.26, Enum.Material.SmoothPlastic, 0.45)
-	krag(fx, g, LOD_KRAG, 0.4 * s, 3.4 * s, 0.5, 0, 0.35)
-	odpryski(fx, poz, LOD, 6, 11 * s, 0.45 * s, Enum.Material.Glass, 0.65, true)
+	krag(fx, g, LOD_KRAG, 0.4 * s, 3.6 * s, 0.5, 0, 0.36)
 	fx:iskry(poz, SNIEG, 8, 8, 0.8 * s, 18)
+end
+
+-- ozdoba ogłuszenia po Feather Cage: zamiast pnączy silnika cel siedzi w klatce z piór (ta sama, która właśnie spadła;
+-- gdy jej nie ma — np. efekt odświeżony — spada nowa). Koniec ogłuszenia = klatka pęka.
+local function wygladKlatka(fx, aktor)
+	local K = fx.gorKlatka
+	if not K or K.koniec or K.wypuszczana or K.trzyma then
+		K = klatka(fx, aktor:cfZiemi().Position, 0.34, 2.0)
+		fx.gorKlatka = K
+	end
+	K.trzyma = true
+	local o = { aktor = aktor, czesci = {}, zniszczona = false, wiek = 0, pulsy = 0 }
+	function o:zniszcz()
+		if not self.zniszczona then
+			self.zniszczona = true
+			K.puszczaj = true
+		end
+	end
+	function o:puls()
+		K.pulsT = 0.45
+	end
+	function o:krok(_d) end
+	table.insert(fx.ozdoby, o)
+	return o
 end
 
 ------------------------------------------------------------------ rejestracja
 M.POCISKI = { sopel = sopel, oddech = oddechSople, wiatr = wiatrLatarni, fala_dzwonu = falaDzwonu, owca_bieg = owcaBieg,
 	piora = pioraSople, klatka_pior = klatkaPior }
 M.WYBUCHY = { lod_gor = wLod, szron = wSzronSople, granit = wGranit, dzwon = wDzwon, dzwon_wielki = wDzwonFala, krysztal = wKrysztal,
-	gwizd = aGwizdEcho, zaspa = wZaspa, sniezny_glaz = wSnieznyGlaz, owca = wOwcaTrafienie, klatka_trafienie = wKlatka }
-M.WYGLADY = {}
+	gwizd = aGwizdEcho, zaspa = wZaspa, sniezny_glaz = wSnieznyGlaz, owca = wOwcaTrafienie, klatka_trafienie = wKlatka,
+	piora_trafienie = wPioraTrafienie }
+M.WYGLADY = { klatka_pior = wygladKlatka }
 
 -- dziennik do prób: atrybut OstatnieEfektyGor kontenera walki = „nazwa@czas gry;…” (workspace.DistributedGameTime)
 local function zDziennikiem(nazwa: string, f)

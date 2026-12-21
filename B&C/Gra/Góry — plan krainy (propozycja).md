@@ -62,7 +62,7 @@ Ten sam wzór co Pustynia (D-076): pas 72 studów szerokości, kulisy po 24, nie
 | 0 | **Base Camp** / Obóz pod Przełęczą | punkt przybycia, **Kamień Powrotu** z granitu ze śnieżną czapą, **inkubator z Peak Egg** w gnieździe z kopczyka, szałas z czerwonym dachem, ognisko, sznury chorągiewek, dolna stacja kolejki linowej z wagonikiem | — (strefa spokoju) | — |
 | 1 | **Bell Meadows** / Hala Dzwonków | zielona hala z wrzosem i szarotkami, bele siana jak pianki, drewniane płotki, zagrody z niskich murków, słupy z dzwonkami | **Bellhorn Ram** (Wojownik) | 65–71 |
 | 2 | **Whistle Burrows** / Kamienne Nory | rumowisko głazów z otworami nor, kopczyki, kosodrzewina z niskich kul, potok z kładką z bali | **Cragtooth Marmot** (Zwiadowca) | 71–77 |
-| 3 | **Windy Pass** / Wietrzna Przełęcz | wąska przełęcz między ścianami, most linowy nad szczeliną, łopoczące chorągiewki, pierwsze płaty śniegu, wodospad w kulisach | **Windcairn** (Mag) | 77–83 |
+| 3 | **Windy Pass** / Wietrzna Przełęcz | wąska przełęcz między ścianami, most linowy nad szczeliną, łopoczące chorągiewki, pierwsze płaty śniegu, wodospad w kulisach | **Galewing Eagle** (Mag; do 21.12 Windcairn) | 77–83 |
 | 4 | **Avalanche Ledge** / Półka Lawin | zaśnieżona półka pod nawisem, wielkie kule śniegu, połamane świerki, jaskinia z soplami | **Rimebeard Yeti** (rzadki) | 84 |
 | 5 | **Shepherd's Ring** / Krąg Pasterza | płaskowyż pod szczytem: krąg z menhirów i kopczyków, kamienne owce-głazy, w tle wielki dzwon na drewnianej wieży | **Stone Shepherd** (Strażnik) | 85 |
 | 6 | **Gate to the Glacier** / Brama Lodowca | łuk z granitu i lodu z kłódką Lodowca. Za nim zapowiedź: błękitny jęzor lodu | — | — |
@@ -125,8 +125,21 @@ Przepis jak w Pustyni: potwór z Lasu o podobnej roli razy mnożnik krainy, plus
   - `wiwat` (2 s): stoi słupka i gwiżdże w górę.
 - **Łup:** składnik **Crystal Tooth** (Kryształowy ząb, Common), Diamenty przy 10% szans, 10 sztuk.
 
-### 3.3 Windcairn — Kopczyk Wichrów (Mag, Windy Pass, 77–83)
-> **21.12.2026 (D-316, Paweł):** Windcairn wypada — za podobny do Sandwhirla z Pustyni. Zastąpi go inny przeciwnik; propozycja agenta to **Galewing Eagle** (Orzeł Wichroskrzydły), szkic `swiat/gory_potwory/podglad/orzel.jpg`, [[Pytania otwarte]] #267. Opis poniżej zostaje do czasu wyboru (rola, poziomy i umiejętności przechodzą na zastępcę).
+### 3.3 Galewing Eagle — Orzeł Wichroskrzydły (Mag, Windy Pass, 77–83)
+> **21.12.2026 (D-317, Paweł):** orzeł zastąpił Windcairna, który wypadł jako za podobny do Sandwhirla z Pustyni (D-316). Rola, poziomy, baza i modyfikatory przeszły z kopczyka bez zmian; liczby są robocze.
+- **Wygląd:** skrzydła z płyt łupka z soplami na końcach lotek, śnieżna głowa, dziób z brązu, szal z trójkątnych chorągiewek. 6,6 studa, 12 kości (`swiat/gory_potwory/orzel_wichroskrzydly.py`, plansza `swiat/gory_potwory/podglad/orzel.jpg`).
+- **Charakter:** dumny gospodarz przełęczy. Kruchy, ale zatrzymuje gracza w miejscu.
+- **Baza:** Muchomornik. **Modyfikatory:** `odpornosc` +0,3, `zycie` −0,3, `moc` +0,1.
+- **Cecha:** jedyny zwykły potwór, który łączy spowolnienie z pewnym ogłuszeniem. Ma wysoką odporność na magię, więc Magowi idzie tu trudniej, a Wojownikowi i Zwiadowcy łatwiej.
+- **Umiejętności (efekty w wersji 2, do oceny):**
+  - **Icicle Feathers** (`lodowy_pocisk`, spowalnia): uderzenie skrzydeł wyrzuca pierścień wiatru, pięć piór z lodowymi grotami rozkłada się w wachlarz, zawisa na mgnienie i strzela łukami. Trzy środkowe biją w cel, dwa skrajne wbijają się w ziemię po bokach i drgają. Przy trafieniu groty pękają w odłamki, a w powietrzu zostają opadające piórka.
+  - **Feather Cage** (`uscisk_korzeni`, ogłusza): orzeł wybija się w górę, krąg śniegu ściąga się pod celem i siedem wielkich piór wbija się kolejno wokół niego. Między piórami wyrastają lodowe pręty. Klatka stoi tak długo, jak trwa ogłuszenie (zamiast pnączy silnika), trzęsie się przy straconej turze, a na koniec pęka.
+- **Animacje:** 9 klipów w `swiat/gory_potwory/klipy/orzel_wichroskrzydly.py` — `idle`, `ruch`, `atak` (cięcie skrzydłem, trafienie w klatce 12), `umiejetnosc` (zamach obu skrzydeł, klatka 13), `uscisk_korzeni` (wybicie w górę, klatka 13), `trafienie`, `unik`, `upadek`, `wiwat`. Film: `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`.
+- **Łup:** składnik **Frosted Feather** (Oszronione pióro, Common) — propozycja nazwy w miejsce Humming Pebble; Diamenty przy 10% szans, 10 sztuk.
+- **Set Maga** nosi jeszcze nazwę kopczyka („Windcairn Robes”) — [[Pytania otwarte]] #269.
+
+#### Archiwum: Windcairn — Kopczyk Wichrów (wypadł, D-316)
+Model i klipy zostają w repo (`swiat/gory_potwory/kopczyk_wichrow.py`); w Studio i w próbnych walkach go nie ma.
 - **Wygląd:** pięć płaskich kamieni lewitujących jeden nad drugim, jak szlakowy kopczyk. Trzyma je wir wiatru i śniegu. Na największym kamieniu wąskie świecące oczy, na pozostałych błękitne runy. Akcent: strzęp kolorowej chorągiewki uwięziony między kamieniami. Wysokość ok. 5,5 studa.
 - **Charakter:** zimny i cierpliwy. Kruchy, ale zatrzymuje gracza w miejscu.
 - **Baza:** Muchomornik. **Umiejętności:** `lodowy_pocisk` (odłamek lodu, spowalnia) i `uscisk_korzeni` jako „Zaspa” (śnieg unieruchamia nogi, ogłuszenie).
@@ -309,7 +322,7 @@ Legenda: nad kotem wisi mała chmurka, z której prószy śnieg, po szacie biega
 |---|---|---|
 | Cracked Bell / Pęknięty dzwonek | Bellhorn Ram | Common |
 | Crystal Tooth / Kryształowy ząb | Cragtooth Marmot | Common |
-| Humming Pebble / Szumiący kamyk | Windcairn | Common |
+| Frosted Feather / Oszronione pióro (propozycja nazwy; do 21.12 Humming Pebble) | Galewing Eagle | Common |
 | Yeti Tuft / Kosmyk yeti | Rimebeard Yeti | Rare |
 | Bell Shard / Odłamek dzwonu | Stone Shepherd | Strażnik |
 
@@ -390,6 +403,7 @@ Razem ok. 2–3 tygodnie pracy agentów. Pas i przycinarka to działka Karola (D
   - **Yeti — Frost Breath:** krótki wdech, dmucha nisko po ziemi; za czołem oddechu z ziemi wysuwa się rząd sopli, coraz większych, a pod kotem zamykają się szczęki z sześciu sopli; mgła szronu i płatki śniegu w strumieniu, szron na ziemi. Sople to prawdziwe ostrosłupy (kliny narożne), nie beleczki.
   - **Baran:** poprawione klipy `atak`, szarża i Bell Slam (przysiad przed ciosem, parskanie, otrząsanie łba po hamowaniu, przebieranie nogami na dębie, odbicie łba). Efekty bez zmian.
   - **Technika:** umiejętności grane „z miejsca” (Pasterz, Frost Breath) mają wypuszczenie efektu w klatce 13 klipu — przy dłuższym zamachu silnik przyspiesza klip ponad dwukrotnie. Pasterz i yeti stoją dalej od kota (`odstep` w `walka.py`). Pod próbną walką stoi tymczasowa posadzka: scena wisiała w powietrzu, bo Góry nie mają areny walk. Wspólne pliki silnika bez zmian.
+- **21.12.2026 wieczór — orzeł na miejscu kopczyka, efekty w wersji 2 (D-317; Paweł: „Podmień ulepszając jeszcze jego efekty bardziej żeby ich styl był lepszy”):** w Studio orzeł stoi w trzech zagrodach Windy Pass (pokaz) i jest przeciwnikiem próbnych walk; rig i klipy kopczyka zdjęte z `ReplicatedStorage/GoryPotwory` (siatki zostają w bibliotece, model w repo jako archiwum). Efekty: pióro w trzech barwach skrzydła (śnieżna nasada, łupek, lodowy grot), Icicle Feathers z wachlarzem, pierścieniem i smugami wiatru oraz własnym trafieniem `piora_trafienie`; Feather Cage jako jedna klatka od spadania do pęknięcia — ozdoba ogłuszenia `klatka_pior` zastępuje pnącza silnika (wpis `wyglady` umiejętności, bez zmian w silniku). Sprawdzone w Play na ziarnach 7 i 41, konsola bez błędów. Film: `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4`. Zostaje: przy trafieniu krytycznym odrzut silnika wypycha kota na chwilę poza klatkę; nazwa strefy na szkicu pasa (`swiat/gory_pas`) to nadal „Windcairn”; set Maga — [[Pytania otwarte]] #269.
 - **21.12.2026 — zastępca kopczyka, szkic 1 (D-316):** Galewing Eagle (Orzeł Wichroskrzydły) — skrzydła z płyt łupka z soplami na końcach, śnieżna głowa, dziób z brązu, szal z chorągiewek; 12 kości, 6,6 studa; plansza `swiat/gory_potwory/podglad/orzel.jpg`. Czeka na odpowiedź Pawła ([[Pytania otwarte]] #267).
   - **Klipy, wersja 1 (21.12):** film `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`, źródło `klipy/orzel_wichroskrzydly.py` — `idle` (ptasie zerknięcia, stroszy pióra), `ruch` (podskoki), `atak` (cięcie lewym skrzydłem, klatka 12), `umiejetnosc` „Icicle Feathers” (zamach obu skrzydeł w przód, klatka 13), `uscisk_korzeni` „Feather Cage” (owija się skrzydłami, wybija w górę i wisi na dwóch uderzeniach skrzydeł), `trafienie`, `unik` (wyskok w górę i w tył), `upadek` (pada na pierś ze skrzydłami na boki), `wiwat`.
   - **Efekty (21.12):** w `EfektyGor.luau` pociski `piora` (pięć piór z lodowymi grotami leci wachlarzem) i `klatka_pior` (siedem wielkich piór spada z góry i zamyka cel w klatce), wybuch `klatka_trafienie`. Sprawdzone w Play.
