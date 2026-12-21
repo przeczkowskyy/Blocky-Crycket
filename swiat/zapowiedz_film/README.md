@@ -36,3 +36,11 @@ python swiat/zapowiedz_film/plansza_filmu.py gotowe/zapowiedz1_v2.mp4 plansza 6 
 - Rzeczy trzymane przez śpiących (młot, szczypce, kostur) opiera `oprzyjGrupe`; kłódka i ogniwa mają miejsca spoczynku z `klodkaLezy` i `celeOgniw` (poza kotem, poza pasem wejścia, na prawdziwym bruku).
 - Po każdej zmianie pozy albo ustawienia: `kolizje.py` na kilku chwilach ujęcia, potem stopklatki. Pudełka siatek są większe niż ich kształt — wynik 0,1–0,3 przy hełmie, rękawicy albo napierśniku potwierdzaj obrazem.
 - Zmiana pozy jednego aktora potrafi zepsuć inne ujęcie (głowa śpiącego kowala trafiła w kota kującego przy kowadle) — po poprawce sprawdzaj wszystkie ujęcia z tym aktorem.
+
+## Wersja 3 (21.12.2026): cios mieczem klipem z gry
+- Karol o wersji 2: kot „uderza moby złą ręką”. Miecz był w prawej łapie, ale własny zamach kończył się ostrzem pionowo przed piersią, a ku potworowi szła pusta lewa łapa. Od wersji 3 ujęcia 7 i 11 grają **klipem ataku z gry** (`src/shared/KlipyKota/atak.luau`; `wdroz.py` wdraża go bez zmian jako moduł `KlipAtakKota`).
+- W `zrodla/Ujecia.luau`: `atakGry(klatka)` — poza klipu (klatka 9 = trafienie), `klatkaAtaku(t, tc)` — tempo filmu (nastawa `U.cios`), `zasiegCiosu(kot, bron)` — gdzie w klatce trafienia jest czubek broni, `stanowiskoCiosu(cel, kierunek, zasieg)` — gdzie postawić kota, żeby czubek spadł nad punktem `cel`. Nastawy: `U.kot7`, `U.slime7`, `U.liczba7`, `U.cios11`, `U.pet11`.
+- `zrodla/Aktorzy.luau`: poza może zawierać gotowe obroty `CFrame` obok kątów; `Aktorzy.mieszCF` miesza pozę z kątów z klatką klipu, `Aktorzy.zlozCF` dokłada warstwę (np. ogon).
+- Kot stoi pyszczkiem ku kamerze, więc w ujęciu 7 i w cięciach 1 i 3 ujęcia 11 ostrze nakłada się na potwora w kadrze, a w przestrzeni potwór jest głębiej — po zmianie kamery sprawdź stopklatką, czy ostrze nadal trafia w potwora na ekranie.
+- Media wersji 3: `scenariusze\zap3_final.json`, `scenariusze\zap3_sciezka.json`, `muzyka\zap3_sciezka.wav`, `lektor\zap3\`, `gotowe\zapowiedz1_v3.mp4`; ujęcia nadal w `ujecia\zap2\` (u07 i u11 nagrane od nowa, poprzednie w `ujecia\zap2_przed_ciosem\`). Napis otwarcia bez liczby bram: „EVERY GATE. LOCKED.”.
+- Lektor wersji 3 (z nagrań źródłowych `lektor\zap1\`): `asetrate=44100*1.30,aresample=48000,atempo=1.0615,loudnorm=I=-16:TP=-1.5:LRA=11`.

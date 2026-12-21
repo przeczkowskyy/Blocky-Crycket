@@ -34,6 +34,8 @@ DODATKI = {
     # potwory z gry (D-296: klockowe) grają klipami gry; kot w zbrojach gry (moduł zakładania z src/shared)
     "Klipy": "swiat/test_walki2/zrodla/Klipy.luau",
     "StrojeKotaSiatki": "src/shared/StrojeKotaSiatki.luau",
+    # cios kota = klip ataku z gry (próbki pozy co 1/30 s), odtwarzany w filmie we własnym tempie
+    "KlipAtakKota": "src/shared/KlipyKota/atak.luau",
 }
 # potwory z miejsca gry (Workspace/TestWalki2/Aktorzy, przeniesione narzędziem tools/marketing/modele_z_gry.py do
 # ReplicatedStorage.FilmAktorzy); ich klipy: moduły DaneAktorow z swiat/test_walki2/zbuduj.py (te same co w grze)

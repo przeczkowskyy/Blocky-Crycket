@@ -1,0 +1,22 @@
+{
+ "id": "r-20261221-135613-53ad",
+ "tytul": "Zapowiedź „In this town” — wersja 3: cios mieczem, napis bez liczby bram, szybszy lektor",
+ "opis_md": "Zapowiedź „In this town” ma **wersję 3** (33,5 s, pion 1080 × 1920). Karol o wersji 2: „ZAJEBISTE”, z trzema poprawkami — wszystkie są w tym pliku. Film w załączniku (wersja do podglądu; pełna jakość czeka w zakładce Marketing pod tym samym wpisem).\n\n**Co zmienione**\n- **Kot tnie mieczem prawą łapą.** W wersji 2 miecz kończył pionowo przed piersią, a ku potworowi wysuwała się pusta lewa łapa. Teraz obie walki (FIGHT i REPEAT) grają **ruchem ataku z gry**: miecz idzie zza głowy do przodu i kładzie się na potworze. Zamach jest wolniejszy niż w grze, samo cięcie tak samo szybkie.\n- **Napis bez liczby bram:** „EVERY GATE. LOCKED.” zamiast „4 LOCKED GATES.” — bram jest i będzie więcej. Lektor liczby nie mówił („every gate is locked”).\n- **Lektor ok. 15% szybciej**, ten sam głos i ta sama wysokość. Dwa inne warianty (wyższy głos; jeszcze szybciej) Karol dostał do odsłuchu na czacie.\n\n**Kontrola:** wykrywacz przenikania brył przeszedł po obu ujęciach walki — zostaje tylko zamierzony styk miecza z muchomorem; plansza klatek z gotowego pliku w załączniku.\n\n**Do oceny Karola:** czy tempo lektora już pasuje (albo który z trzech wariantów), i akceptacja w zakładce Marketing.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-21T13:56:13+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Zapowiedź gry — In this town (scenariusz, propozycja).md",
+   "etykieta": "Scenariusz i wersja 3"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "wspolne"
+}

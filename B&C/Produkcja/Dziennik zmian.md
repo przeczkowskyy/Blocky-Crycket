@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 14:00 · Claude Code u Karola (zapowiedź „In this town” — wersja 3 po uwagach Karola do wersji 2)
+- **Uwagi Karola (czat, 21.12):** „ZAJEBISTE. TYLKO KOTEK UDERZA MOBY ZŁĄ RĘKĄ, oraz nie mówmy że 4 bramy, bo jest i będzie ich więcej - nie podawaj liczbt”; potem: „Poprawiłbym tez lekko lektora. Szybcej żeby mówił troche (moze byc kosztem pitcha). Troche ten głos jeszcze nie wpisuje się w taki sam trend jaki jest”.
+- **Cios mieczem:** ujęcia 7 i 11 grają klipem ataku z gry (`src/shared/KlipyKota/atak.luau`, w filmie jako moduł `KlipAtakKota` — dopisany do `swiat/zapowiedz_film/wdroz.py`). `zrodla/Ujecia.luau`: odtwarzanie klipu we własnym tempie (wolny zamach, szybkie cięcie), wyliczanie zasięgu ostrza z łańcucha stawów i stanowiska kota, błysk i liczby przy czubku ostrza, nastawy `U.kot7`, `U.slime7`, `U.liczba7`, `U.cios11`, `U.pet11`; `zrodla/Aktorzy.luau`: pozy zapisane obrotami (`naCF`, `mieszCF`, `zlozCF`). Muchomor i wilk odsunięte o ok. pół studa.
+- **Napis:** „EVERY GATE. LOCKED.” zamiast „4 LOCKED GATES.” — liczby bram nie podajemy (Karol: bram „jest i będzie ich więcej”). Lektor liczby nie mówił.
+- **Lektor:** tempo o ok. 15% wyższe przy tej samej wysokości głosu (wariant „1b” przyspieszony); dwa inne warianty wysłane Karolowi do odsłuchu. Ścieżka złożona od nowa `tools/marketing/sciezka.py`.
+- **Kontrola:** wykrywacz przenikania brył po obu ujęciach walki (zostaje zamierzony styk miecza z muchomorem), plansze stopklatek i plansza z gotowego pliku obejrzane; ujęcia 7 i 11 nagrane od nowa (30 kl./s, bez powtórzonych klatek).
+- **Pliki poza repozytorium (katalog marketingu):** `gotowe/zapowiedz1_v3.mp4` (33,5 s), `scenariusze/zap3_final.json`, `scenariusze/zap3_sciezka.json`, `muzyka/zap3_sciezka.wav`, `lektor/zap3/`; w kolejce Marketing film podmieniony pod wpisem „Zapowiedź 1: In this town”. Koszt: 0 kredytów.
+- **Sejf:** [[Zapowiedź gry — In this town (scenariusz, propozycja)]] (sekcja „Wersja 3”, napis w tabeli, fakt o bramach), [[Zadania]] (obejrzenie wersji 2 odhaczone, wersja 3 zrobiona, nowe zadanie dla Karola). Raport w panelu: „Zapowiedź „In this town” — wersja 3”.
+
 ## 2026-12-21 12:55 · Claude Code u Karola (zapowiedź „In this town” — wersja 2 po uwagach Karola)
 - **Uwagi Karola (czat, 21.12):** wersja 1 — „Bardzo słabo - do poprawy.” (głos nie jak w popularnych rolkach, „Animacje idą dużo za szybko”, „zbugowane - na przykład brama”, ostatnia scena, „Animacje są słabe”); głos: „Glos 1 najlepszy, ale może być trochę wyższy pitch”, potem „1b”; do planszy klatek wersji 2: „Niekótre klatki kolidują. Na przykład twarz maga przenika przez stół. Itd. Zwróc na to uwage”.
 - **Wersja 2 filmu:** 33,5 s zamiast 20 s (te same 14 ujęć, wolniej), animacje bramy, zawisu na kluczu, siadu, rzutu klucza i finału od nowa, lektor w wariancie „1b”, plansza końcowa z logo. Plik `gotowe/zapowiedz1_v2.mp4` w katalogu marketingu (poza repozytorium); w kolejce Marketing podmieniony pod wpisem „Zapowiedź 1: In this town” (wersja 1 zachowana obok).

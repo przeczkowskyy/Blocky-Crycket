@@ -88,6 +88,43 @@ function Aktorzy.dodaj(...: Poza): Poza
 	return w
 end
 
+-- Wartość stawu jako CFrame: kąty {rx, ry, rz, dy} albo gotowy CFrame (klipy z gry zapisane obrotami)
+local function naCF(v: any): CFrame
+	if typeof(v) == "CFrame" then
+		return v
+	end
+	return CFrame.new(0, v[4] or 0, 0) * CFrame.Angles(math.rad(v[1] or 0), math.rad(v[2] or 0), math.rad(v[3] or 0))
+end
+Aktorzy.naCF = naCF
+
+-- mieszanie dwóch póz po stawach jako CFrame (poza z kątów ↔ klatka klipu z gry); brak stawu = spoczynek
+function Aktorzy.mieszCF(a: any, b: any, u: number): any
+	local w = {}
+	for nazwa, va in a do
+		w[nazwa] = naCF(va):Lerp(if b[nazwa] ~= nil then naCF(b[nazwa]) else CFrame.identity, u)
+	end
+	for nazwa, vb in b do
+		if a[nazwa] == nil then
+			w[nazwa] = CFrame.identity:Lerp(naCF(vb), u)
+		end
+	end
+	return w
+end
+
+-- warstwa na wierzch: obrót `b` dokładany po obrocie `a` (np. oddech i ogon na klatce klipu z gry)
+function Aktorzy.zlozCF(a: any, b: any): any
+	local w = {}
+	for nazwa, va in a do
+		w[nazwa] = if b[nazwa] ~= nil then naCF(va) * naCF(b[nazwa]) else naCF(va)
+	end
+	for nazwa, vb in b do
+		if a[nazwa] == nil then
+			w[nazwa] = naCF(vb)
+		end
+	end
+	return w
+end
+
 local Aktor = {}
 Aktor.__index = Aktor
 
@@ -170,7 +207,7 @@ function Aktor.poza(self: any, p: Poza, zostaw: boolean?)
 		local s = self.stawy[nazwa]
 		if s and not uzyte[s] then
 			uzyte[s] = true
-			s.Transform = CFrame.new(0, v[4] or 0, 0) * CFrame.Angles(math.rad(v[1] or 0), math.rad(v[2] or 0), math.rad(v[3] or 0))
+			s.Transform = naCF(v)
 		end
 	end
 	if not zostaw then

@@ -6,7 +6,7 @@ tags: [marketing, zapowiedz, scenariusz, tiktok, instagram, roblox, animacja]
 # Zapowiedź gry — In this town (scenariusz, propozycja)
 
 > [!info] W skrócie
-> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; Karol wybrał muzykę A („A jest lepsze.”, 20.12). **Film jest gotowy (21.12.2026, noc)** — zob. „Film gotowy” niżej. Karol odrzucił wersję 1 („Bardzo słabo - do poprawy.”, 21.12); **wersja 2 (33,5 s, wolniejsza, z nowym głosem lektora i bez przenikających się brył) jest gotowa od 21.12.2026, ok. 12:50** i czeka na jego ocenę w zakładce Marketing — zob. „Wersja 2” niżej.
+> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; Karol wybrał muzykę A („A jest lepsze.”, 20.12). **Film jest gotowy (21.12.2026, noc)** — zob. „Film gotowy” niżej. Karol odrzucił wersję 1 („Bardzo słabo - do poprawy.”, 21.12); **wersja 2 (33,5 s, wolniejsza, z nowym głosem lektora i bez przenikających się brył) jest gotowa od 21.12.2026, ok. 12:50** — zob. „Wersja 2” niżej. Karol o wersji 2 (21.12): „ZAJEBISTE”, z trzema poprawkami; **wersja 3 (cios mieczem prawą łapą, napis bez liczby bram, lektor szybciej) jest gotowa od 21.12.2026, ok. 14:00** i czeka na jego ocenę w zakładce Marketing — zob. „Wersja 3” niżej.
 
 ## Uwagi Karola do wersji 1 (20.12.2026) i co zmieniono
 - „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?” — błąd agenta w scenariuszu. **Nowa zasada filmu: śpiący nie budzą się do końca.** Kot ma klucz od króla już w pierwszym kadrze (jak w odcinku 1) i sam otwiera kłódkę; miecz kuje sam, obok chrapiącego kowala.
@@ -37,7 +37,7 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 ## Scenariusz ujęcie po ujęciu
 | Nr | Czas (klatki) | Obraz i akcja | Kamera | Lektor | Napis |
 |---|---|---|---|---|---|
-| 1 | 0,0–3,0 (0–90) | Świt, pusty plac. Rudy kot stoi tyłem, w łapie trzyma klucz (błysk w 2,4 s); przed nim wielka brama z kłódką i łańcuchami. Ogon chodzi, łańcuch drga | nisko, na wysokości kolan kota; powolny najazd i uniesienie ku kłódce; wąski kąt, tło rozmyte | 0,2–2,8: „In this town, every gate is locked.” | 0,0–1,5: „IN THIS TOWN…” · 1,5–3,0: „4 LOCKED GATES.” |
+| 1 | 0,0–3,0 (0–90) | Świt, pusty plac. Rudy kot stoi tyłem, w łapie trzyma klucz (błysk w 2,4 s); przed nim wielka brama z kłódką i łańcuchami. Ogon chodzi, łańcuch drga | nisko, na wysokości kolan kota; powolny najazd i uniesienie ku kłódce; wąski kąt, tło rozmyte | 0,2–2,8: „In this town, every gate is locked.” | 0,0–1,5: „IN THIS TOWN…” · 1,5–3,0: „EVERY GATE. LOCKED.” (od wersji 3; wcześniej „4 LOCKED GATES.”) |
 | 2 | 3,0–3,67 (90–110) | Król śpi na siedząco, korona zjechała mu na oczy | nieruchoma, lekki dryf | 3,2–4,5: „Everyone gave up.” | tabliczka „KING · ASLEEP” |
 | 3 | 3,67–4,33 (110–130) | Kowal chrapie z policzkiem na kowadle | nieruchoma | (ciąg dalszy) | „BLACKSMITH · ASLEEP” |
 | 4 | 4,33–5,0 (130–150) | Mag śpi z twarzą w księdze, kapelusz unosi się od oddechu | nieruchoma; ostatnie 4 klatki szarpnięcie w bok | — | „MAGE · ASLEEP” |
@@ -125,14 +125,24 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 - **Koszt wersji 2:** 4,9 kredytu Higgsfield (lektor i efekty dźwiękowe); obraz w całości z Roblox Studio.
 - **Słabiej, do oceny Karola:** kot ma bardzo krótkie łapy, więc „zawis” na kluczu to trzymanie klucza pod brodą, nie wyprostowane ramiona; czerwona chusta kowala zajmuje dużą część kadru w ujęciach 3 i 9.
 
+## Wersja 3 (21.12.2026) — po uwagach Karola do wersji 2
+- **Uwagi Karola do wersji 2 (czat, 21.12):** „ZAJEBISTE. TYLKO KOTEK UDERZA MOBY ZŁĄ RĘKĄ, oraz nie mówmy że 4 bramy, bo jest i będzie ich więcej - nie podawaj liczbt”, a chwilę później: „Poprawiłbym tez lekko lektora. Szybcej żeby mówił troche (moze byc kosztem pitcha). Troche ten głos jeszcze nie wpisuje się w taki sam trend jaki jest”.
+- **Cios mieczem:** miecz był w prawej łapie, ale własny zamach z wersji 2 kończył się ostrzem pionowo przed piersią, a ku potworowi wysuwała się pusta lewa łapa — stąd wrażenie „złej ręki”. Obie walki (ujęcia 7 i 11) grają teraz **klipem ataku z gry** (`src/shared/KlipyKota/atak.luau`, wdrażany do filmu bez zmian): miecz idzie zza głowy do przodu i kładzie się poziomo na potworze. Zamach jest wolniejszy niż w grze, samo cięcie tak samo szybkie, potem spokojny powrót do gardy. Kot stoi jak w wersji 2 (pyszczkiem ku kamerze przy zamachu i po ciosie).
+- **Jak to jest ustawione:** w ujęciu 7 i w pierwszym oraz trzecim cięciu ujęcia 11 ostrze nakłada się na potwora w kadrze (kamera stoi w miejscu; w przestrzeni potwór jest głębiej), w drugim cięciu ujęcia 11 ostrze naprawdę wchodzi w muchomora. Błysk, iskry i liczba obrażeń wyskakują przy czubku ostrza. Muchomor i wilk odsunięte o ok. pół studa, żeby hełm kota i ostrze nie wchodziły w nie poza chwilą ciosu.
+- **Napis bez liczby bram:** „EVERY GATE. LOCKED.” zamiast „4 LOCKED GATES.”. Lektor liczby nie mówił („In this town, every gate is locked.”).
+- **Lektor szybciej:** ten sam głos i ta sama wysokość co w wariancie „1b”, tempo o ok. 15% wyższe (łącznie ok. 1,38 × nagranie źródłowe); kwestie zaczynają się w tych samych chwilach. Karol dostał do odsłuchu jeszcze dwa warianty: to samo tempo z wyższym głosem (przyspieszenie „jak taśma”) i tempo o ok. 25% wyższe — agent nie słyszy dźwięku, wybór należy do Karola.
+- **Kontrola:** wykrywacz przenikania brył po obu ujęciach walki — ujęcie 7 czyste, w ujęciu 11 zostaje tylko zamierzony styk miecza z muchomorem (do 0,11); plansze stopklatek z kamer filmu, z góry i z gotowego pliku obejrzane. Ujęcia 7 i 11 nagrane od nowa, reszta bez zmian.
+- **Plik:** `gotowe/zapowiedz1_v3.mp4` w katalogu marketingu (33,5 s, 1080 × 1920, 30 kl./s); w kolejce panelu podmieniony pod tym samym wpisem „Zapowiedź 1: In this town”. Wersja 2 została jako `gotowe/zapowiedz1_v2.mp4`.
+- **Koszt wersji 3:** 0 kredytów Higgsfield (sam Roblox i ffmpeg).
+
 ## Fakty z gry do filmu (sprawdzone w sejfie i danych 20.12.2026)
-- **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. Napis „4 LOCKED GATES” zgadza się, jeśli Pustynia jest w grze w dniu publikacji filmu; gdyby nie była — napis bez liczby: „EVERY GATE. LOCKED.”
+- **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. **Karol 21.12.2026:** „nie mówmy że 4 bramy, bo jest i będzie ich więcej” — liczby bram nie podajemy; w filmie od wersji 3 napis „EVERY GATE. LOCKED.”
 - **Poziom przy Strażniku Gaju:** Strażnik ma 10. poziom, a typowy gracz staje przed nim 2–3 poziomy niżej ([[Sklep za Robuxy — lista i ceny (propozycja)]]). „LVL 9” nad kotem jest więc prawdziwe. „LVL ???” nad Strażnikiem to zabieg filmowy (w grze tabliczka pokaże 10) — do decyzji Karola, czy zostaje, czy dajemy prawdziwe „LVL 10”. W filmie z 21.12 jest prawdziwe „LV 10” (zob. „Film gotowy”).
 - **Ulepszenie „+1”:** prawdziwe — pasek doświadczenia przedmiotu za składniki, 100% = +1, zakładka UPGRADE w kuźni (D-187; [[Kuźnia i enchanter — dane i balans (propozycja)]]). Ujęcie 10 zostaje.
 - **Uszy i powieki kota:** model kota ma osobne uszy i ogon; powiek w danych nie znalazłem. Skoro animacje robimy od nowa, filmowa kopia kota dostaje własny ruch uszu, a mrugnięcie robimy podmianą oczu albo przymknięciem bryłą.
 
 ## Zostaje do potwierdzenia z sesją budującą grę
-- Czy Pustynia wchodzi do gry przed publikacją zapowiedzi (liczba bram w napisie).
+- (Zamknięte 21.12.2026: liczby bram w napisie nie ma, więc termin Pustyni nie ma znaczenia dla filmu.)
 - Czy kowal i mag stoją w grze na tym samym placu co brama (plan A pokazuje ich razem z królem).
 
 ## Powiązane

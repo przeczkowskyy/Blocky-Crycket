@@ -68,9 +68,15 @@ U.kam7 = { Vector3.new(-5.9, 2.7, 8.2), Vector3.new(-0.7, 2.2, 0), Vector3.new(-
 	Vector3.new(-5.65, 2.65, 7.8), Vector3.new(-0.55, 2.2, 0), 46, 45 }
 -- ujęcie 11: kamera po skosie zza kota {wzdłuż osi walki, w bok, cel wzdłuż osi} dla trzech cięć; skręt kota ku kamerze
 U.kam11 = { { -3.3, 8.2, 1.9 }, { -3.3, 8.2, 1.8 }, { -2.6, 10.2, 2.4 } }
-U.skret11 = 2.6
-U.kot7z = 6
+U.pet11 = 2.2 -- ujęcie 11: pet stoi tyle w bok od kota, od strony kamery
+-- ujęcie 11, na każde cięcie: gdzie ląduje czubek broni {wzdłuż osi ku potworowi, w bok ku kamerze} licząc od środka
+-- polany, i skręt kota ku kamerze (jak w wersji 2: pyszczek widać przy zamachu i po ciosie)
+U.cios11 = { { 2.36, 2.46, 2.6 }, { 3.37, 0.52, 2.6 }, { 2.36, 3.46, 2.6 } }
+U.kot7 = { -0.53, 3.73, 38 } -- ujęcie 7: gdzie ląduje czubek miecza {x, z} względem miejsca walki; skręt kota ku kamerze (stopnie)
 U.schowaj7 = { Vector3.new(-6.5, 8, 6.5), Vector3.new(7, 16, 7) }
+U.schowaj7a = { Vector3.new(-6.5, 8, 6.5), Vector3.new(7, 16, 7) } -- ujęcie 7: co znika sprzed kamery
+U.slime7 = { Vector3.new(1.4, 0, 0), Vector3.new(-5, 0, 4.0) } -- ujęcie 7: gdzie stoi slime i dokąd patrzy
+U.liczba7 = Vector3.new(-0.9, 0, -0.6) -- ujęcie 7: skąd wyskakuje liczba obrażeń, względem miejsca trafienia
 -- ujęcie 8: kamera po wykluciu {poz, cel, fov} × 2 względem gniazda; wysokość łuku skoku peta
 U.kam8 = { Vector3.new(0.3, 2.2, -4.6), Vector3.new(0, 2.6, 1.6), 43, Vector3.new(0.33, 2.5, -4.0), Vector3.new(0, 2.95, 2.4), 43 }
 U.luk8 = 2.0
@@ -1976,27 +1982,85 @@ zrob[6] = function()
 	}
 end
 
--- wspólne dla walk w lesie: kot z mieczem, cios w chwili `tc`; `wolno` = dłuższy zamach i wyraźny powrót (wersja 2)
-local function pozaCiosu(t: number, tc: number, kierunek: number?, wolno: boolean?): any
-	local zam = if wolno then back(przedz(t, tc - 0.52, tc - 0.14), 1.2) else g(przedz(t, tc - 0.32, tc - 0.06))
-	local cios = g(przedz(t, tc - 0.07, tc + 0.03))
-	local pow = if wolno then g(przedz(t, tc + 0.3, tc + 0.85)) else g(przedz(t, tc + 0.15, tc + 0.6))
-	local d = kierunek or 1
-	return A.dodaj(zycieKota(t, 0.5), {
-		RightUpperArm = { 20 + 140 * zam - 120 * cios - 0 * pow, 0, 20 + 15 * zam - 55 * cios + 20 * pow },
-		RightLowerArm = { 30 + 10 * zam - 20 * cios, 0, 0 },
-		RightHand = { -10 - 50 * cios + 40 * pow, 0, 0 },
-		UpperTorso = { -6 + 8 * zam - 14 * cios + 8 * pow, (20 * zam - 45 * cios + 25 * pow) * d, 0 },
-		LowerTorso = { 0, (10 * zam - 20 * cios + 10 * pow) * d, 0, -0.15 * cios },
-		LeftUpperArm = { 10 - 20 * cios, 0, -20 - 25 * cios },
-		LeftUpperLeg = { 25 * cios, 0, -6 },
-		RightUpperLeg = { -20 * cios, 0, 6 },
-		LeftLowerLeg = { -25 * cios, 0, 0 },
-		Head = { 4, (-10 * zam + 15 * cios) * d, 0 },
+-- Cios kota = klip ataku z gry (src/shared/KlipyKota/atak.luau, wdrażany bez zmian jako moduł KlipAtakKota):
+-- miecz w prawej łapie idzie zza głowy do przodu i w klatce 9 kładzie się poziomo przed kotem, potem wraca do
+-- gardy. Własny zamach z wersji 2 kończył się mieczem pionowo przed piersią, a ku potworowi wysuwała się pusta
+-- lewa łapa (Karol 21.12: „kotek uderza moby złą ręką”).
+local ATAK = require(F:WaitForChild("KlipAtakKota")) :: any
+local atakKl: { { [string]: CFrame } } = {}
+for f, wiersz in ATAK.klatki do
+	local poza: { [string]: CFrame } = {}
+	local i = 1
+	for j, tryb in ATAK.tryb do
+		if tryb == 0 then
+			poza[ATAK.kosci[j]] = CF()
+		else
+			local p = V(0, 0, 0)
+			if tryb == 2 then
+				p = V(wiersz[i], wiersz[i + 1], wiersz[i + 2])
+				i += 3
+			end
+			local r = V(wiersz[i], wiersz[i + 1], wiersz[i + 2])
+			i += 3
+			local kat = r.Magnitude
+			poza[ATAK.kosci[j]] = CF(p) * (if kat > 1e-6 then CFrame.fromAxisAngle(r / kat, kat) else CF())
+		end
+	end
+	atakKl[f] = poza
+end
+local KLATKA_TRAFIENIA = 9
+-- poza klipu ataku w klatce `f` (0..26, ułamkowa)
+local function atakGry(f: number): any
+	f = clamp(f, 0, #atakKl - 1)
+	local a = math.floor(f)
+	local b = math.min(a + 1, #atakKl - 1)
+	local w = {}
+	for nazwa, ca in atakKl[a + 1] do
+		w[nazwa] = ca:Lerp(atakKl[b + 1][nazwa], f - a)
+	end
+	return w
+end
+-- klatka klipu dla chwili `t` wokół trafienia `tc`: zamach wolniej niż w grze (wersja 2 — bez pośpiechu),
+-- samo cięcie tak szybkie jak w grze, potem miecz zostaje w dole i spokojnie wraca do gardy
+U.cios = { 0.52, 0.13, 0.3, 0.95 } -- start zamachu przed trafieniem, start cięcia, koniec dociągnięcia, koniec powrotu
+local function klatkaAtaku(t: number, tc: number): number
+	local d, C = t - tc, U.cios
+	if d < -C[2] then
+		return 5 * g(przedz(d, -C[1], -C[2]))
+	elseif d < 0 then
+		return 5 + (KLATKA_TRAFIENIA - 5) * przedz(d, -C[2], 0) ^ 1.6
+	elseif d < C[3] then
+		return KLATKA_TRAFIENIA + 4 * przedz(d, 0, C[3])
+	end
+	return 13 + 13 * g(przedz(d, C[3], C[4]))
+end
+local function pozaCiosu(t: number, tc: number): any
+	return A.zlozCF(atakGry(klatkaAtaku(t, tc)), {
+		Tail = { 0, sin(t * 2.6) * 10, 0 },
+		TailTip = { 0, sin(t * 2.6 - 0.9) * 14, 0 },
 	})
 end
-local function ciosKota(k: any, t: number, tc: number, kierunek: number?, wolno: boolean?): ()
-	k:poza(pozaCiosu(t, tc, kierunek, wolno))
+local function ciosKota(k: any, t: number, tc: number): ()
+	k:poza(pozaCiosu(t, tc))
+end
+-- Gdzie w klatce trafienia jest czubek broni względem korzenia kota: V(w prawo, w górę od ziemi, w przód).
+-- Liczone z łańcucha stawów, żeby kot stawał tak, by ostrze spadało na potwora, a nie obok niego.
+local function zasiegCiosu(k: any, h: BasePart): Vector3
+	local spaw = h:FindFirstChildOfClass("Weld") :: Weld
+	local chwyt = (h:FindFirstChild("RightGripAttachment") :: Attachment).Position
+	local r = h.Size
+	local os = if r.Y >= r.X and r.Y >= r.Z then V(0, r.Y / 2, 0) elseif r.X >= r.Z then V(r.X / 2, 0, 0) else V(0, 0, r.Z / 2)
+	local czub = if (os - chwyt).Magnitude >= (-os - chwyt).Magnitude then os else -os
+	k:poza(atakGry(KLATKA_TRAFIENIA))
+	local swiat = fk(k, (spaw.Part0 :: BasePart).Name) * spaw.C0 * czub
+	local lok = (k.korzen.CFrame :: CFrame):PointToObjectSpace(swiat)
+	k:poza({})
+	return V(lok.X, swiat.Y - k.grunt, -lok.Z)
+end
+-- miejsce, w którym kot staje do ciosu: czubek broni ląduje nad punktem `cel`, kot patrzy w kierunku `kier`
+local function stanowiskoCiosu(cel: Vector3, kier: Vector3, zas: Vector3): Vector3
+	local prawo = V(-kier.Z, 0, kier.X)
+	return cel - kier * zas.Z - prawo * zas.X
 end
 
 -- napis nad głową (tabliczka) razem z obrysem: przezroczystość a
@@ -2045,20 +2109,25 @@ end
 -- 7 · 13,5–15,5 · FIGHT: dobieg, zamach, cios w 1,0 s (zatrzymanie kadru), slime odlatuje, LV 1 → 2
 zrob[7] = function()
 	local w = P.walka
-	local stoi = w + V(-2.6, 0, 0)
-	local patrz = w + V(5, 0, U.kot7z)
-	local k = kot(stoi, patrz)
-	bron(k, "kot_rycerz_podworkowy_miecz")
+	local k = kot(w + V(-2.6, 0, 0), w + V(5, 0, 0))
+	local zas = zasiegCiosu(k, bron(k, "kot_rycerz_podworkowy_miecz"))
+	-- kot staje tak, żeby ostrze spadło na slime'a (U.kot7: czubek {x, z} względem miejsca walki, skręt ku kamerze)
+	local fi = rad(U.kot7[3])
+	local kier = V(cos(fi), 0, sin(fi))
+	local trafienie = w + V(U.kot7[1], 0, U.kot7[2])
+	local stoi = stanowiskoCiosu(trafienie, kier, zas)
+	local patrz = stoi + kier * 5
+	k:ustaw(stoi, patrz)
 	local oczy = oczyKota(k)
 	local lv = lvSkok(k:czesc("Head"), 1, 2, 1.45, k.gora + 0.75)
 	local K7 = U.kam7
-	schowaj(w + U.schowaj7[1], U.schowaj7[2], true)
-	local slime = potwor("lesny_slime", w + V(1.4, 0, 0), w + V(-5, 0, 4.0))
+	schowaj(w + U.schowaj7a[1], U.schowaj7a[2], true)
+	local slime = potwor("lesny_slime", w + U.slime7[1], w + U.slime7[2])
 	tabliczkaPotwora(slime, 1)
 	local TC = 1.0
-	local dmg = liczba(punkt(w + V(0.2, 0, 1.0)), "12", TC, false, 2.2)
-	local bl = blysk(w + V(0.2, 1.6, 0), 1.8, "FFF0A0")
-	local isk = iskry(w + V(0.2, 1.6, 0), KOLOR_CIOSU[1], 18)
+	local dmg = liczba(punkt(trafienie + U.liczba7), "12", TC, false, 2.2)
+	local bl = blysk(trafienie - kier * 0.35 + V(0, zas.Y, 0), 1.8, "FFF0A0")
+	local isk = iskry(trafienie - kier * 0.35 + V(0, zas.Y, 0), KOLOR_CIOSU[1], 18)
 	return {
 		czas = 2.0,
 		kamera = {
@@ -2070,10 +2139,10 @@ zrob[7] = function()
 			local t = stopT(tr, TC, 0.07) -- zatrzymanie kadru przy trafieniu
 			local bieg = przedz(t, 0, 0.5)
 			local x = -4.8 * (1 - wyj(bieg))
-			k:ustaw(stoi + V(x, 0, 0), patrz + V(x, 0, 0))
-			k:poza(A.miesz(biegKota(t * 3.4, 1), pozaCiosu(t, TC, 1, true), g(przedz(t, 0.32, 0.5))))
+			k:ustaw(stoi + kier * x, patrz + kier * x)
+			k:poza(A.mieszCF(biegKota(t * 3.4, 1), pozaCiosu(t, TC), g(przedz(t, 0.32, 0.5))))
 			oczy(mruganie(tr, { 1.55 }), 1)
-			trafiony(slime, t - TC, V(1, 0, 0), false, 0.45)
+			trafiony(slime, t - TC, kier, false, 0.45)
 			dmg(t)
 			bl((t - TC) / 0.2)
 			lv(tr)
@@ -2404,29 +2473,37 @@ end
 zrob[11] = function()
 	local w = P.walka
 	local k = kot(w, w + V(5, 0, 0), "legenda")
-	bron(k, "las_legenda_straznik")
+	local zas = zasiegCiosu(k, bron(k, "las_legenda_straznik"))
 	local lv = lvSkok(k:czesc("Head"), 8, 9, 1.72, k.gora + 0.75)
 	-- trzy potwory z gry (poziomy z DanePotworowPasa Lasu); obrażenia jak w grze na 9. poziomie z legendą:
 	-- z poziomu 8 + 2 × 9 = 26 plus broń (Balans v5), krytyk żółty jak w walce gry — bez tysięcy, których gra nie da
 	local cele = {
 		{ "lesny_slime", V(3.6, 0, 0), 2, "46", false },
-		{ "muchomornik", V(0, 0, -3.4), 4, "52", false },
-		{ "cierniowy_wilk", V(-3.4, 0, 4.8), 6, "118", true },
+		{ "muchomornik", V(0, 0, -3.9), 4, "52", false },
+		{ "cierniowy_wilk", V(-3.66, 0, 5.17), 6, "118", true },
 	}
 	local tc = { 0.5, 1.0, 1.5 }
+	-- kamera każdego cięcia stoi po skosie za kotem (kot z przodu kadru, potwór w głębi z pyskiem do widza);
+	-- strona zmienia się co cięcie: kot z lewej, z prawej, z lewej
+	local BOK = { V(0, 0, 1), V(-1, 0, 0), V(-0.816, 0, -0.578) }
+	-- gdzie kot staje do każdego cięcia: {stanowisko, kierunek, punkt nad którym ląduje czubek broni}
+	local stan = {}
+	for i, c in cele do
+		local a, C = c[2].Unit, U.cios11[i]
+		local patrzK = (a * 5 + BOK[i] * C[3]).Unit
+		local lad = w + a * C[1] + BOK[i] * C[2]
+		stan[i] = { stanowiskoCiosu(lad, patrzK, zas), patrzK, lad }
+	end
 	local potwory = {}
 	for i, c in cele do
 		local p = potwor(c[1], w + c[2], w)
 		local pl = tabliczkaPotwora(p, c[3])
-		local dmg = liczba(punkt(w + c[2].Unit * 1.7), c[4], tc[i], c[5], 2.3)
+		local dmg = liczba(punkt(stan[i][3] + c[2].Unit * 0.4), c[4], tc[i], c[5], 2.3)
 		potwory[i] = { p, dmg, c[2].Unit, pl }
 	end
 	local pet = A.nowy("Pet")
 	pet.model:ScaleTo(0.55)
 	pet.wys *= 0.55
-	-- kamera każdego cięcia stoi po skosie za kotem (kot z przodu kadru, potwór w głębi z pyskiem do widza);
-	-- strona zmienia się co cięcie: kot z lewej, z prawej, z lewej
-	local BOK = { V(0, 0, 1), V(-1, 0, 0), V(-0.816, 0, -0.578) }
 	local kamery = {}
 	for i = 1, 3 do
 		local a, l, K = potwory[i][3], BOK[i], U.kam11[i]
@@ -2453,8 +2530,9 @@ zrob[11] = function()
 			local i = if t < 0.75 then 1 elseif t < 1.25 then 2 else 3
 			lv(t)
 			local kier = potwory[i][3]
-			k:ustaw(w, w + kier * 5 + BOK[i] * U.skret11)
-			ciosKota(k, t, tc[i], if i == 2 then -1 else 1, true)
+			local stoi = stan[i][1]
+			k:ustaw(stoi, stoi + stan[i][2] * 5)
+			ciosKota(k, t, tc[i])
 			for j, p in potwory do
 				trafiony(p[1], t - tc[j], p[3], true, 1.2)
 				if j ~= i then
@@ -2470,14 +2548,14 @@ zrob[11] = function()
 					bu = u
 					local bb = A.scena():FindFirstChild("Blysk") :: BasePart?
 					if bb then
-						bb.CFrame = CF(w + potwory[j][3] * 1.6 + V(0, 1.6, 0))
+						bb.CFrame = CF(stan[j][3] + V(0, zas.Y, 0))
 					end
 				end
 			end
 			bl(bu)
 			-- pet kibicuje przy nodze kota od strony kamery: podskoki w rytm ciosów
 			local h = abs(sin(t * math.pi * 2)) * 0.8
-			pet:ustaw(w - kier * 1.1 + BOK[i] * 1.7 + V(0, h, 0), w + kier * 4 + V(0, h, 0))
+			pet:ustaw(stoi - kier * 1.1 + BOK[i] * U.pet11 + V(0, h, 0), w + kier * 4 + V(0, h, 0))
 			pet:poza({
 				LapaPrzodL = { 60 + 30 * sin(t * 20), 0, 0 },
 				LapaPrzodP = { 60 - 30 * sin(t * 20), 0, 0 },
@@ -2488,15 +2566,15 @@ zrob[11] = function()
 		end,
 		zdarzenia = {
 			{ t = 0.5, fn = function()
-				isk.Parent.CFrame = CF(w + potwory[1][3] * 1.6 + V(0, 1.6, 0))
+				isk.Parent.CFrame = CF(stan[1][3] + V(0, zas.Y, 0))
 				isk:Emit(30)
 			end },
 			{ t = 1.0, fn = function()
-				isk.Parent.CFrame = CF(w + potwory[2][3] * 1.6 + V(0, 1.6, 0))
+				isk.Parent.CFrame = CF(stan[2][3] + V(0, zas.Y, 0))
 				isk:Emit(30)
 			end },
 			{ t = 1.5, fn = function()
-				isk.Parent.CFrame = CF(w + potwory[3][3] * 1.6 + V(0, 1.6, 0))
+				isk.Parent.CFrame = CF(stan[3][3] + V(0, zas.Y, 0))
 				isk:Emit(30)
 			end },
 		},
