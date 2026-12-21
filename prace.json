@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-21T07:39:39+01:00",
+ "aktualizacja": "2026-12-21T07:42:09+01:00",
  "prace": [
   {
    "id": "kaptury-pustyni-r3",
@@ -16,6 +16,23 @@
     "model:pustynia_rzadki_karawana",
     "swiat/postacie/zbroje_gladkie_kaptury.py",
     "swiat/postacie/zbroje_gladkie_pustynia.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "premie-bizuterii",
+   "tytul": "Premie specjalne bizuterii w walce (kod i testy)",
+   "stan": "w_toku",
+   "start": "2026-12-21T07:42:09+01:00",
+   "koniec_szacowany": "2026-12-21T09:32:09+01:00",
+   "aktualizacja": "2026-12-21T07:42:09+01:00",
+   "obszary": [
+    "src/server/Walka",
+    "tools/walka",
+    "swiat/bizuteria",
+    "swiat/stan_gracza",
+    "swiat/test_walki2/zrodla"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
