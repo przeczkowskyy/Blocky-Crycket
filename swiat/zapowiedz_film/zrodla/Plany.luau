@@ -14,16 +14,24 @@ local Plany = {}
 
 local P = {
 	ziemiaMiasta = 400,
-	-- mur bramy gry jest pełny (lico x ≈ 64,2; „otwór” to był ciemny panel) — wrota stoją przed licem
-	brama = { x = 63.75, lico = 64.2, z = 4800, szer = 10.4, gora = 412.6, lukY = 407.4, grub = 0.6 },
+	-- mur bramy gry był pełny (lico x ≈ 64,2; „otwór” to jasny panel). Wersja 2 filmu: w murze jest prawdziwy
+	-- otwór 10,4 × 7,4 (Plany.zbuduj chowa mur gry i stawia własny z filarami), wrota stoją we wnęce 0,4 studa
+	-- za licem i otwierają się do środka, ku Lasowi — jak w scence bramy gry. `x` = płaszczyzna wrót.
+	brama = { x = 64.6, lico = 64.2, tyl = 67.2, z = 4800, szer = 10.3, otwor = 10.4, polMuru = 6.8, gora = 412.6,
+		lukY = 407.4, szczyt = 416.0 },
 	kot1 = Vector3.new(57.5, 400, 4800),
-	tron = Vector3.new(55.0, 400, 4789.6),
-	kowadlo = Vector3.new(54.5, 400, 4810.6),
-	pulpit = Vector3.new(50.0, 400, 4787.2),
-	-- las (ziemia ok. 0)
-	walka = Vector3.new(1131, 0, -2000),
-	gniazdo = Vector3.new(1119.5, 0, -2000),
-	straznik = Vector3.new(1261, 0, -2000),
+	-- wierzch bruku placu leży 0,33 nad trawą (płyty przy bramie 0,22–0,27, droga za bramą 0,16): tron, kowadło
+	-- i pulpit stoją na bruku, a postacie stają na prawdziwej powierzchni (Ujecia.grunt), nie na poziomie 400
+	bruk = 400.33,
+	tron = Vector3.new(55.0, 400.33, 4789.6),
+	kowadlo = Vector3.new(54.5, 400.33, 4810.6),
+	pulpit = Vector3.new(50.0, 400.33, 4787.2),
+	-- pulpit: środek blatu nad brukiem — dobrany do stojącego maga (twarz leży na księdze, nie w blacie)
+	pulpitWys = 2.44,
+	-- las (trawa 0; wierzch ścieżki, na której stoją aktorzy: 0,30–0,31)
+	walka = Vector3.new(1131, 0.31, -2000),
+	gniazdo = Vector3.new(1119.5, 0.31, -2000),
+	straznik = Vector3.new(1261, 0.31, -2000),
 	brama2 = { x = 1271, z = -2000, szer = 10.4, wys = 12 },
 }
 Plany.P = P
@@ -64,6 +72,16 @@ local function siatka(nazwa: string): MeshPart
 	k.Anchored = true
 	k.CanCollide = false
 	k.CanTouch = false
+	-- SurfaceAppearance kłódki i ogniwa nie rysuje się w pliku filmowym (wychodziły całe szare) — kolor z mapy
+	-- koloru idzie do TextureID siatki, wtedy widać żołądź ze złotą czapką i dziurką oraz mech na ogniwach, jak w grze
+	local sa = k:FindFirstChildOfClass("SurfaceAppearance")
+	if sa then
+		if k.TextureID == "" then
+			k.TextureID = sa.ColorMap
+		end
+		k.Color = Color3.new(1, 1, 1)
+		sa:Destroy()
+	end
 	return k
 end
 Plany.siatka = siatka
@@ -122,23 +140,29 @@ Plany.lancuch = lancuch
 -- Zamknięta brama: skrzydła + łańcuchy na krzyż + kłódka. `cf` = środek bramy na ziemi, oś −Z = strona widza
 -- (plac), +Z = za bramą. Zwraca folder z nazwanymi częściami (ujęcia je animują).
 local function zamknietaBrama(rodzic: Instance, nazwa: string, cf: CFrame, szer: number, wys: number, skalaKlodki: number,
-	gora: number?, przodL: number?)
+	gora: number?, przodL: number?, polLancucha: number?, dolL: number?)
 	local f = folder(rodzic, nazwa)
 	local pol = szer / 2
+	local polL = polLancucha or (pol - 0.5)
 	-- w układzie cf: X = w poprzek bramy, Y w górę, Z w głąb; skrzydła stoją w płaszczyźnie X-Y
 	local obrot = CFrame.Angles(0, math.rad(90), 0) -- skrzydło ma oś Z wzdłuż szerokości bramy
 	skrzydlo(f, "SkrzydloL", cf * CFrame.new(-pol, wys / 2, 0) * obrot, pol, wys, 1)
 	skrzydlo(f, "SkrzydloP", cf * CFrame.new(pol, wys / 2, 0) * obrot, pol, wys, -1)
 	local przod = przodL or -0.55
 	local g = gora or math.min(wys - 2.2, 10.2)
-	local dol = 0.6
+	local dol = dolL or 0.6
 	local yKrzyz = (g + dol) / 2
-	lancuch(f, "LancuchA", (cf * CFrame.new(-pol + 0.5, g, przod)).Position, (cf * CFrame.new(pol - 0.5, dol, przod)).Position, 1.8)
-	lancuch(f, "LancuchB", (cf * CFrame.new(pol - 0.5, g, przod)).Position, (cf * CFrame.new(-pol + 0.5, dol, przod)).Position, 1.8)
+	lancuch(f, "LancuchA", (cf * CFrame.new(-polL, g, przod)).Position, (cf * CFrame.new(polL, dol, przod)).Position, 1.8)
+	lancuch(f, "LancuchB", (cf * CFrame.new(polL, g, przod)).Position, (cf * CFrame.new(-polL, dol, przod)).Position, 1.8)
 	local k = siatka("klodka")
 	k.Size = k.Size * skalaKlodki
 	k.Name = "Klodka"
-	k.CFrame = cf * CFrame.new(0, yKrzyz - k.Size.Y / 2 + 0.3, przod - 0.35) * CFrame.Angles(0, math.rad(180), 0)
+	-- przód kłódki (dziurka, lokalnie −Z) ku widzowi; punkt dziurki z danych modelu gry (klucze_bram_zasoby.json)
+	k.CFrame = cf * CFrame.new(0, yKrzyz - k.Size.Y / 2 + 0.3, przod - 0.35)
+	local dz = Instance.new("Attachment")
+	dz.Name = "Dziurka"
+	dz.Position = Vector3.new(0, -0.305, -0.5) * skalaKlodki
+	dz.Parent = k
 	k.Parent = f
 	return f
 end
@@ -224,9 +248,13 @@ function Plany.zbuduj(): string
 			if d:IsA("BasePart") then
 				local p = d.Position
 				local n = d.Name
+				local B0 = P.brama
+				local wOtworze = p.X > 63.2 and p.X < 69.8 and math.abs(p.Z - B0.z) < B0.otwor / 2 - 0.05
+					and p.Y > P.ziemiaMiasta + 0.35 and p.Y < B0.lukY - 0.1
 				if
 					p.X > 60 and p.X < 70 and p.Z > 4790 and p.Z < 4810
-					and (string.sub(n, 1, 5) == "Wrota" or string.find(n, "Prze", 1, true) == 1)
+					and (string.sub(n, 1, 5) == "Wrota" or string.find(n, "Prze", 1, true) == 1 or n == "Mur bramy"
+						or string.find(n, "Łuk bramy", 1, true) == 1 or wOtworze)
 				then
 					d.Parent = schowek
 					schowane += 1
@@ -240,25 +268,47 @@ function Plany.zbuduj(): string
 	local cfBramy = CFrame.lookAt(Vector3.new(B.x, P.ziemiaMiasta, B.z), Vector3.new(B.x + 10, P.ziemiaMiasta, B.z))
 		* CFrame.Angles(0, math.rad(180), 0)
 	local wysWrot = B.lukY - P.ziemiaMiasta -- do linii wezgłowia łuku (7,4)
-	local brama = zamknietaBrama(A, "Brama", cfBramy, B.szer, wysWrot, 1.0, 6.9, -0.75)
-	-- nadproże: półkole z desek (schodkowo, jak klocki gry) nad wrotami, przed licem muru
+	-- mur z prawdziwym otworem (w miejscu muru gry): dwa filary i nadmurze, kolory klocków gry
+	local mur = folder(A, "Mur")
+	local MUR, JASNY, KONTUR = "ADA79F", "D6D1C9", "6B4220"
+	local xs, grub = (B.lico + B.tyl) / 2, B.tyl - B.lico
+	local dolY = P.ziemiaMiasta + 0.2
+	local polO = B.otwor / 2
+	for _, s in { -1, 1 } do
+		blok(mur, "Filar", Vector3.new(grub, B.lukY - dolY, B.polMuru - polO),
+			CFrame.new(xs, (dolY + B.lukY) / 2, B.z + s * (polO + (B.polMuru - polO) / 2)), MUR)
+		-- jasna rama otworu z konturem (jak łuk bramy w grze)
+		blok(mur, "Rama", Vector3.new(0.3, B.lukY - dolY, 1.4), CFrame.new(B.lico - 0.15, (dolY + B.lukY) / 2, B.z + s * (polO + 0.7)), JASNY)
+		blok(mur, "RamaKontur", Vector3.new(0.2, B.lukY - dolY, 0.12), CFrame.new(B.lico - 0.1, (dolY + B.lukY) / 2, B.z + s * (polO + 1.46)), KONTUR)
+		-- ościeże: jasny pas na wewnętrznej ścianie przejścia
+		blok(mur, "Oscieze", Vector3.new(grub - 0.2, B.lukY - dolY, 0.08), CFrame.new(xs, (dolY + B.lukY) / 2, B.z + s * (polO - 0.04)), "9C968F")
+	end
+	blok(mur, "Nadmurze", Vector3.new(grub, B.szczyt - B.lukY, B.polMuru * 2), CFrame.new(xs, (B.szczyt + B.lukY) / 2, B.z), MUR)
+	blok(mur, "Sufit", Vector3.new(grub - 0.2, 0.08, B.otwor), CFrame.new(xs, B.lukY - 0.04, B.z), "9C968F")
+	-- próg i bruk w przejściu
+	blok(mur, "Prog", Vector3.new(grub + 0.6, 0.24, B.otwor), CFrame.new(xs, P.ziemiaMiasta + 0.1, B.z), "8E97B5")
+	-- wrota we wnęce, łańcuchy przed licem (końce na ramie), kłódka na krzyżu
+	-- krzyż łańcuchów wysoko (końce na kamiennym łuku i ramie): kłódka wisi nad głową kota, dziurka ok. 4,6 studa
+	-- nad ziemią — kot musi do niej skoczyć i zawisnąć na kluczu, jak w scence bramy gry
+	local brama = zamknietaBrama(A, "Brama", cfBramy, B.szer, wysWrot, 1.25, 9.8, -1.25, polO + 0.3, 3.4)
+	-- nadproże: półkole z desek (schodkowo, jak klocki gry) nad wrotami + kamienny łuk dookoła, na licu muru
 	local nad = Instance.new("Model")
 	nad.Name = "Nadproze"
-	local r = B.szer / 2
-	local krok = 0.45
-	local h = 0
-	while h < r do
-		local polSz = math.sqrt(math.max(0, r * r - (h + krok / 2) ^ 2))
-		blok(nad, "Deska", Vector3.new(0.5, krok, polSz * 2), CFrame.new(B.x + 0.05, B.lukY + h + krok / 2, B.z),
-			if math.floor(h / krok) % 2 == 0 then "976322" else "A8743A", Enum.Material.Wood)
-		h += krok
+	local function polkole(nazwa: string, r: number, x: number, gr: number, kolA: string, kolB: string, mat: Enum.Material?)
+		local krok = 0.45
+		local h = 0
+		while h < r do
+			local polSz = math.sqrt(math.max(0, r * r - (h + krok / 2) ^ 2))
+			blok(nad, nazwa, Vector3.new(gr, krok, polSz * 2), CFrame.new(x, B.lukY + h + krok / 2, B.z),
+				if math.floor(h / krok) % 2 == 0 then kolA else kolB, mat)
+			h += krok
+		end
 	end
-	blok(nad, "Okucie", Vector3.new(0.62, 0.35, B.szer), CFrame.new(B.x, B.lukY + 0.17, B.z), "6F789C", Enum.Material.Metal)
+	polkole("LukKontur", polO + 1.52, B.lico - 0.06, 0.12, KONTUR, KONTUR)
+	polkole("LukKamien", polO + 1.4, B.lico - 0.14, 0.28, JASNY, "CFC9C0")
+	polkole("Deska", polO, B.lico - 0.3, 0.5, "976322", "A8743A", Enum.Material.Wood)
+	blok(nad, "Okucie", Vector3.new(0.62, 0.35, B.otwor), CFrame.new(B.lico - 0.3, B.lukY + 0.17, B.z), "6F789C", Enum.Material.Metal)
 	nad.Parent = brama
-	-- prześwit: ciepłe światło za wrotami (widać je dopiero po otwarciu)
-	local sw = blok(brama, "Swiatlo", Vector3.new(0.1, wysWrot, B.szer), CFrame.new(B.lico - 0.06, P.ziemiaMiasta + wysWrot / 2, B.z),
-		"FFE9C4", Enum.Material.Neon)
-	sw.Transparency = 0
 	-- 2. tron króla
 	local krol = RS.FilmAktorzy:FindFirstChild("Krol") :: Model
 	local kolano = if krol then wysokoscStawu(krol, "LeftLowerLeg") else 1.6
@@ -306,9 +356,10 @@ function Plany.zbuduj(): string
 	-- 4. pulpit maga z otwartą księgą
 	local pul = folder(A, "Pulpit")
 	local cp = CFrame.lookAt(P.pulpit, P.pulpit + Vector3.new(1, 0, -0.35))
-	blok(pul, "Noga", Vector3.new(0.6, 3.0, 0.6), cp * CFrame.new(0, 1.5, 0), "6B4220", Enum.Material.Wood)
+	local hp = P.pulpitWys
+	blok(pul, "Noga", Vector3.new(0.6, hp - 0.25, 0.6), cp * CFrame.new(0, (hp - 0.25) / 2, 0), "6B4220", Enum.Material.Wood)
 	blok(pul, "Stopa", Vector3.new(2.2, 0.3, 1.6), cp * CFrame.new(0, 0.15, 0), "6B4220", Enum.Material.Wood)
-	local blat = blok(pul, "Blat", Vector3.new(2.8, 0.25, 2.0), cp * CFrame.new(0, 3.25, 0) * CFrame.Angles(math.rad(-18), 0, 0), "8A5A2B",
+	local blat = blok(pul, "Blat", Vector3.new(2.8, 0.25, 2.0), cp * CFrame.new(0, hp, 0) * CFrame.Angles(math.rad(-18), 0, 0), "8A5A2B",
 		Enum.Material.Wood)
 	local kb = blat.CFrame * CFrame.new(0, 0.2, 0)
 	blok(pul, "Okladka", Vector3.new(2.5, 0.12, 1.7), kb, "6A3FA0")

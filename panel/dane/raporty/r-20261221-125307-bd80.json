@@ -1,0 +1,22 @@
+{
+ "id": "r-20261221-125307-bd80",
+ "tytul": "Zapowiedź „In this town” — wersja 2: wolniej, nowy głos, bez przenikania brył",
+ "opis_md": "Zapowiedź „In this town” ma **wersję 2**: 33,5 s (było 20 s), pion 1080 × 1920, ta sama historia i te same 14 ujęć. Film w załączniku (wersja do podglądu; pełna jakość czeka w zakładce Marketing pod tym samym wpisem).\n\n**Co zmienione po uwagach Karola**\n- **Tempo:** wszystko wolniej — brama, zawis na kluczu, siad pod bramą i finał mają czas wybrzmieć.\n- **Głos:** lektor w wariancie „1b” wybranym przez Karola (wyższy, lekko szybszy).\n- **Animacje od nowa:** kot wbija klucz całym ciałem i wisi na nim oburącz, kłódka spada obok, łańcuchy opadają ogniwo po ogniwie, wrota rozchodzą się powoli, kot osłania oczy, wstaje, rzuca klucz przez ramię i wchodzi w światło.\n- **Przenikanie brył** („twarz maga przenika przez stół”): postacie stoją na prawdziwym bruku i ścieżce, śpiący król, kowal i mag mają nowe pozy bez wchodzenia w meble, kłódka i łańcuchy lądują obok kota. Ujęcie kucia jest przestawione — kot kuje przy rogu kowadła, obok głowy śpiącego kowala.\n\n**Jak sprawdzone:** nowy wykrywacz przenikania przeszedł po wszystkich 14 ujęciach (zostały tylko zamierzone styki: łapy na kluczu, klucz w dziurce, młot na ostrzu), do tego plansze stopklatek; wszystkie ujęcia nagrane od nowa.\n\n**Słabiej, do oceny:** kot ma bardzo krótkie łapy, więc „zawis” to trzymanie klucza pod brodą; czerwona chusta kowala zajmuje sporo kadru w ujęciach z kowadłem.\n\nKoszt: 4,9 kredytu Higgsfield (lektor i efekty), obraz w całości z Roblox Studio. Gra w Team Create nietknięta (osobny plik miejsca).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-21T12:53:07+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Zapowiedź gry — In this town (scenariusz, propozycja).md",
+   "etykieta": "Scenariusz i wersja 2"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "wspolne"
+}

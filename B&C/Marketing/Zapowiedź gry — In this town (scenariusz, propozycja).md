@@ -6,7 +6,7 @@ tags: [marketing, zapowiedz, scenariusz, tiktok, instagram, roblox, animacja]
 # Zapowiedź gry — In this town (scenariusz, propozycja)
 
 > [!info] W skrócie
-> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; Karol wybrał muzykę A („A jest lepsze.”, 20.12). **Film jest gotowy (21.12.2026, noc)** i czeka na akceptację w zakładce Marketing — zob. „Film gotowy” niżej.
+> Pierwsza zapowiedź CatCraftii: 20 sekund, pion, 14 ujęć. Miasteczko śpi i nikt się nie budzi do końca filmu — rudy kot wszystko robi sam: otwiera bramę, walczy, wykluwa peta, kuje, ulepsza i staje przed Strażnikiem Gaju. Każde cięcie stoi na siatce 0,5 s. Karol (20.12): robimy najpierw w naszym Roblox i wtedy **wszystko od nowa — animacje i otoczenie**; data to „coming soon”. Wersję 2 scenariusza i sześć kwestii lektora Karol przyjął 20.12.2026; Karol wybrał muzykę A („A jest lepsze.”, 20.12). **Film jest gotowy (21.12.2026, noc)** — zob. „Film gotowy” niżej. Karol odrzucił wersję 1 („Bardzo słabo - do poprawy.”, 21.12); **wersja 2 (33,5 s, wolniejsza, z nowym głosem lektora i bez przenikających się brył) jest gotowa od 21.12.2026, ok. 12:50** i czeka na jego ocenę w zakładce Marketing — zob. „Wersja 2” niżej.
 
 ## Uwagi Karola do wersji 1 (20.12.2026) i co zmieniono
 - „Król śpi, ale podrzuca klucz? Wszyscy śpią, a nagle coś się wykuwa?” — błąd agenta w scenariuszu. **Nowa zasada filmu: śpiący nie budzą się do końca.** Kot ma klucz od króla już w pierwszym kadrze (jak w odcinku 1) i sam otwiera kłódkę; miecz kuje sam, obok chrapiącego kowala.
@@ -108,6 +108,22 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
   - plansza końcowa: logo CATCRAFTIA wjeżdża z góry, „COMING SOON / ON ROBLOX”, potem „FOLLOW”.
 - **Etykieta AI:** w kolejce włączona, bo lektor pochodzi z generatora; obraz to w całości nasza gra — Karol może ją zdjąć przy akceptacji.
 - **Koszt nocy:** 0 kredytów Higgsfield (sam Roblox i ffmpeg).
+
+## Wersja 2 (21.12.2026) — po uwagach Karola
+- **Uwagi Karola do wersji 1 (czat, 21.12):** „Bardzo słabo - do poprawy.” — głos nie taki jak w popularnych rolkach („wysoki pitch, przyspieszony lekko”), „Animacje idą dużo za szybko, niepotrzebny pośpiech”, „Animacje są niedopracowane i zbugowane - na przykład brama”, „Wszystko idzie za szybko”, ostatnia scena „powinna lepiej wyglądać”, „Animacje są słabe”.
+- **Głos:** Karol z trzech próbek wybrał pierwszą („Glos 1 najlepszy, ale może być trochę wyższy pitch”), potem wariant „1b” — ten sam lektor co w odcinku 1, podniesiony o ok. 30% z wyrównaniem tempa (lekko szybciej niż oryginał). Tak nagrane jest wszystkie sześć kwestii.
+- **Tempo:** film ma **33,5 s** zamiast 20 s, ta sama historia i te same 14 ujęć. Długości ujęć: 3,5 · 1,2 · 1,2 · 1,1 · 3,0 · 3,5 · 2,0 · 2,0 · 2,0 · 2,0 · 2,0 · 3,5 · 2,5 · 4,0 s (plansza z logo od 29,5 s).
+- **Animacje od nowa:** kot podnosi klucz do kłódki; skok i wbicie klucza całym ciałem, zawis na kluczu oburącz z machaniem nogami; kłódka spada i kładzie się obok kota, łańcuchy opadają ogniwo po ogniwie na bruk, wrota rozchodzą się powoli; kot siada, osłania oczy przed światłem, wstaje, rzuca klucz przez ramię i wchodzi w światło; w finale kot i pet uciekają przez otwartą bramę pod logo.
+- **Trzeci zarzut Karola (21.12, do planszy klatek):** „Niekótre klatki kolidują. Na przykład twarz maga przenika przez stół. Itd. Zwróc na to uwage”. Co zrobiono:
+  - wszyscy stoją na prawdziwym podłożu (bruk placu, niższe płyty i próg bramy, ścieżka w Lesie), a nie na umownej wysokości; siad i ślizg opierają się na bryłach nóg, tułowia i ogona;
+  - trzy nowe pozy śpiących bez wchodzenia w meble: król na tronie, kowal z policzkiem na kowadle, mag z twarzą na księdze;
+  - kłódka i ogniwa lądują obok kota i obok pasa, którym kot wchodzi w bramę; klucz trzymany za główkę, w siadzie uniesiony nad bruk;
+  - **ujęcie kucia przestawione:** po zmianie pozy kowala jego głowa leżała tam, gdzie stał kot — kot stoi teraz na skrzynce przy rogu kowadła, obrócony ku kowalowi, i kuje obok jego głowy (widać obu);
+  - nowe kadry śpiącego kowala i maga (twarz widoczna, nie zasłonięta własnym ramieniem).
+- **Kontrola:** nowy wykrywacz przenikania brył (`swiat/zapowiedz_film/kolizje.py`) przeszedł po wszystkich 14 ujęciach — zostały tylko zamierzone styki (łapy na kluczu, klucz w dziurce, młot na ostrzu) i drobne nakładki pudełek siatek do 0,14 przy hełmie w chwili ciosu; do tego plansze stopklatek z kamer filmu i z kamery pomocniczej. Wszystkie ujęcia nagrane od nowa po poprawkach.
+- **Plik:** `gotowe/zapowiedz1_v2.mp4` w katalogu marketingu (33,5 s, 1080 × 1920, 30 kl./s, H.264 + AAC); w kolejce panelu podmieniony pod tym samym wpisem „Zapowiedź 1: In this town”. Wersja 1 została jako `gotowe/zapowiedz1_in_this_town.mp4`.
+- **Koszt wersji 2:** 4,9 kredytu Higgsfield (lektor i efekty dźwiękowe); obraz w całości z Roblox Studio.
+- **Słabiej, do oceny Karola:** kot ma bardzo krótkie łapy, więc „zawis” na kluczu to trzymanie klucza pod brodą, nie wyprostowane ramiona; czerwona chusta kowala zajmuje dużą część kadru w ujęciach 3 i 9.
 
 ## Fakty z gry do filmu (sprawdzone w sejfie i danych 20.12.2026)
 - **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. Napis „4 LOCKED GATES” zgadza się, jeśli Pustynia jest w grze w dniu publikacji filmu; gdyby nie była — napis bez liczby: „EVERY GATE. LOCKED.”

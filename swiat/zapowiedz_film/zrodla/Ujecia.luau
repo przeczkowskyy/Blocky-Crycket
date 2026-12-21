@@ -13,24 +13,82 @@ local Plany = require(F:WaitForChild("Plany")) :: any
 local P = Plany.P
 
 local U = {}
-U.czasy = { 3.0, 0.67, 0.66, 0.67, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.5, 2.0, 3.5 }
+U.czasy = { 3.5, 1.2, 1.2, 1.1, 3.0, 3.5, 2.0, 2.0, 2.0, 2.0, 2.0, 3.5, 2.5, 4.0 }
 -- klucz Lasu z gry (KluczeBram/klucz_las, 0,9 × 2,8 studa przy skali 1; trzon wzdłuż Y, pióro na dole)
-U.skalaKlucza = 0.45
-U.chwytKlucza1 = CFrame.new(0, -0.1, -0.45) * CFrame.Angles(math.rad(-90), 0, 0)
+U.skalaKlucza = 0.7
+U.wsunKlucza = 0.3      -- ile pióra chowa się w dziurce
+U.chwytOdGlowki = 0.1   -- łapa od końca główki (żołędzia): klucz trzymany za główkę, nie wystaje ku pyszczkowi
+-- wersja 2 — kamery i czasy ujęć 1–6 (do strojenia stopklatkami, nagraj.py --przed)
+U.kam1 = { Vector3.new(47.0, 400.9, 4801.4), Vector3.new(64.2, 405.9, 4798.8), Vector3.new(49.0, 401.1, 4801.2),
+	Vector3.new(64.2, 405.7, 4798.8), 40, 38 }
+U.kot1 = { Vector3.new(60.6, 400, 4797.6), Vector3.new(63.0, 400, 4800) } -- kot bokiem do kamery, pyskiem ku kłódce
+U.kam2 = { 1.8, -7.0, 1.5, -0.8, 36 }
+U.kam3 = { Vector3.new(-1.4, 4.4, 5.6), Vector3.new(1.0, 3.3, 0), 36 } -- od rogu kowadła: twarz kowala (policzek na blacie) nie chowa się za jego ramieniem
+U.kam4 = { 2.8, 1.1, 6.5, 1.5, 0.9, 38 } -- z boku: twarz maga na księdze, kapelusz, pulpit do ziemi
+-- ujęcie 5: poza wiszenia {ramię w górę-przód, łokieć}, tempo kopania nogami, czasy
+-- { przysiad, wybicie, wbicie klucza, zerknięcie do kamery, szarpnięcie, klik }, kamera względem dziurki
+U.wisiRx = 104
+U.wisiLokiec = 4
+U.tempoWisi = 0.7
+U.wysun5 = 0.5 -- o ile klucz (i kot) jest cofnięty przed wbiciem
+U.t5 = { 0.5, 0.8, 1.1, 1.7, 2.25, 2.55 }
+-- kamera 5: { A: kot na ziemi, B: po skoku (kamera idzie w górę za kotem), C: koniec }, pary poz/cel względem dziurki
+U.kam5 = { Vector3.new(-0.9, -3.5, 5.8), Vector3.new(-1.95, -2.45, 0), Vector3.new(-0.9, -3.45, 5.5),
+	Vector3.new(-1.0, -1.5, 0), Vector3.new(-1.0, -3.3, 4.9), Vector3.new(-0.9, -1.3, 0), 46 }
+-- ujęcie 6: { kłódka puszcza, wrota od, wrota do, wstaje od, wstaje do, rzut klucza, marsz, biel }
+U.t6 = { 0.18, 1.05, 2.65, 1.95, 2.5, 2.35, 2.5, 3.1 }
+-- siad kota po upadku: o ile opuścić korzeń (z zapasem — podparcie nóg zatrzymuje kota na bruku)
+U.siadDy = -1.3
+-- gdzie pada kłódka: { przesunięcie X, Z względem miejsca zawieszenia, obrót w poziomie } — obok kota, nie w nim
+U.klodka6 = { 0, -3.25, -8 }
+-- klucz leżący na bruku w ujęciu 14 { X, Z } — tam, dokąd leci w ujęciu 6
+U.klucz14 = { 57.3, 4799.3 }
+-- o ile przed kłódką (ku widzowi) siada kot po upadku — środek koła, w którym nie kładą się ogniwa
+U.kotPodKluczem = 2.55
+U.marsz6 = 4.4
+U.kam6 = { Vector3.new(51.0, 401.0, 4800.8), Vector3.new(66, 404.6, 4800), Vector3.new(52.5, 401.1, 4800.65),
+	Vector3.new(68, 404.6, 4800), Vector3.new(54.0, 401.2, 4800.5), Vector3.new(70, 404.4, 4800), 46, 48 }
+-- światło ujęcia 6 przy otwartych wrotach: { lampa za bramą, dodatek promieni, zmiana ekspozycji }
+U.swiatlo6 = { 0.8, 0.12, -0.2 }
+-- ujęcie 13: kamera {poz, cel na początku; poz, cel po najeździe; fov, fov} względem głowy kota; kropla i dymek
+U.kam13 = { Vector3.new(6.4, 6.4, -3.2), Vector3.new(-0.6, -1.2, 0), Vector3.new(5.0, 3.7, -1.3), Vector3.new(0, -0.2, 0), 46, 36 }
+U.kropla13 = { 1.0, 0.4, -0.78 }
+U.mew13 = { -0.45, 2.1 }
+-- miecz po upadku: {x, z względem kota, obrót w poziomie}
+U.miecz13 = { 1.9, 1.3, 35 }
+-- ujęcie 14: kamera {poz, cel; poz, cel; fov}, bieg uciekinierów {od, do}
+U.kam14 = { Vector3.new(49.5, 401.1, 4800.7), Vector3.new(66, 405.9, 4800), Vector3.new(51.0, 401.2, 4800.6),
+	Vector3.new(66, 405.9, 4800), 50 }
+U.t14 = { 0.7, 2.3 }
+-- światło ujęcia 14: { lampa za bramą, promienie słońca, zmiana ekspozycji, poświata, próg poświaty } — przy słońcu
+-- w prześwicie bramy mocniejsze promienie i poświata zalewają kadr żółcią (widać to dopiero po kilku sekundach)
+U.swiatlo14 = { 0.25, 0.04, -0.2, 0.35, 1.8 }
+-- ujęcie 7: kamera {poz, cel} × 3 (start, cios, koniec) względem miejsca walki, fov × 2; dokąd patrzy kot (z)
+U.kam7 = { Vector3.new(-5.9, 2.7, 8.2), Vector3.new(-0.7, 2.2, 0), Vector3.new(-5.7, 2.65, 7.9), Vector3.new(-0.6, 2.2, 0),
+	Vector3.new(-5.65, 2.65, 7.8), Vector3.new(-0.55, 2.2, 0), 46, 45 }
+-- ujęcie 11: kamera po skosie zza kota {wzdłuż osi walki, w bok, cel wzdłuż osi} dla trzech cięć; skręt kota ku kamerze
+U.kam11 = { { -3.3, 8.2, 1.9 }, { -3.3, 8.2, 1.8 }, { -2.6, 10.2, 2.4 } }
+U.skret11 = 2.6
+U.kot7z = 6
+U.schowaj7 = { Vector3.new(-6.5, 8, 6.5), Vector3.new(7, 16, 7) }
+-- ujęcie 8: kamera po wykluciu {poz, cel, fov} × 2 względem gniazda; wysokość łuku skoku peta
+U.kam8 = { Vector3.new(0.3, 2.2, -4.6), Vector3.new(0, 2.6, 1.6), 43, Vector3.new(0.33, 2.5, -4.0), Vector3.new(0, 2.95, 2.4), 43 }
+U.luk8 = 2.0
 -- jajko leśne z gry: przy skali 1 ma ok. 5,2 × 4,5 studa razem z gniazdem
 U.skalaJajka = 0.55
 U.obrotJajka = 0
 -- ujęcie 10: zgięcie dłoni z mieczem przy uniesieniu (stopnie; chwyt broni z gry)
 U.reka10 = -180
 U.reka10y = 0
-U.ramie10 = { 170, -10 }
+U.ramie10 = { 166, 24 } -- ramię w górę i na zewnątrz: ostrze obok głowy, pyszczek odsłonięty
 -- kamery {przesunięcie kamery, przesunięcie celu, fov}: ujęcie 9 względem blatu kowadła, 10 względem kota
-U.kam9 = { Vector3.new(-2.8, 1.8, 3.0), Vector3.new(-0.5, 1.0, -0.8), 48 }
--- ujęcie 9: kot na skrzynce {x, z, wysokość skrzynki} względem kowadła; pozy prawej ręki {ramię X, ramię Z, łokieć, dłoń}
+U.kam9 = { Vector3.new(-2.4, 2.0, 6.0), Vector3.new(-0.45, 1.0, -0.6), 48 }
+-- ujęcie 9: kot na skrzynce {x, z, wysokość skrzynki, obrót ku kowalowi w stopniach} względem kowadła — stoi przy rogu,
+-- obrócony wokół miejsca uderzenia tak, żeby jego głowa i hełm mijały głowę kowala śpiącego na blacie; pozy prawej ręki {ramię X, ramię Z, łokieć, dłoń}
 -- (dobrane przeszukaniem w Luau: przy ciosie kamień ląduje na ostrzu ok. (−1,4; blat+0,4; 0,2) względem kowadła)
-U.kot9 = { 0.1, -1.55, 1.4 }
+U.kot9 = { -1.75, -2.155, 1.625, 40.6 }
 U.poza9 = { spocz = { 110, 0, 80, 75 }, zamach = { 180, 0, 10, -150 }, cios = { 110, 0, 80, 75 } }
-U.kam10 = { Vector3.new(-4.0, 1.1, -3.1), Vector3.new(0, 3.8, 0), 52 }
+U.kam10 = { Vector3.new(-4.0, 1.1, -3.1), Vector3.new(0, 3.8, -0.45), 52 }
 
 local sin, cos, rad, abs, clamp = math.sin, math.cos, math.rad, math.abs, math.clamp
 local V = Vector3.new
@@ -48,6 +106,125 @@ end
 local function przedz(t: number, a: number, b: number): number
 	return clamp((t - a) / (b - a), 0, 1)
 end
+
+-- ===== wygładzenia i ruch (wersja 2) =====
+local function wyj(u: number): number -- szybki start, łagodny koniec
+	u = clamp(u, 0, 1)
+	return 1 - (1 - u) ^ 3
+end
+local function wej(u: number): number -- łagodny start, szybki koniec
+	u = clamp(u, 0, 1)
+	return u ^ 3
+end
+local function back(u: number, sila: number?): number -- dojście z lekkim przestrzeleniem
+	u = clamp(u, 0, 1)
+	local c1 = sila or 1.70158
+	local c3 = c1 + 1
+	return 1 + c3 * (u - 1) ^ 3 + c1 * (u - 1) ^ 2
+end
+local function imp(t: number, t0: number, dl: number): number -- impuls 0→1→0 w [t0, t0 + dl]
+	local u = (t - t0) / dl
+	return if u > 0 and u < 1 then sin(u * math.pi) else 0
+end
+local function drg(t: number, t0: number, czest: number, tlum: number): number -- gasnące drganie od chwili t0
+	local u = t - t0
+	return if u > 0 then math.exp(-tlum * u) * sin(u * czest) else 0
+end
+-- wysokość nad ziemią przy spadku z `h` (grawitacja `gr`) z odbiciami o współczynniku `e`
+local function odbij(tau: number, h: number, gr: number, e: number): number
+	if tau <= 0 then
+		return h
+	end
+	local t0 = math.sqrt(2 * math.max(h, 0) / gr)
+	if tau < t0 then
+		return h - 0.5 * gr * tau * tau
+	end
+	local v = gr * t0 * e
+	local tt = tau - t0
+	for _ = 1, 3 do
+		local dl = 2 * v / gr
+		if tt < dl then
+			return v * tt - 0.5 * gr * tt * tt
+		end
+		tt -= dl
+		v *= e
+	end
+	return 0
+end
+-- zatrzymanie w kadrze przy trafieniu: czas stoi przez `dl` od chwili `tc`, potem płynie dalej
+local function stopT(t: number, tc: number, dl: number): number
+	return if t < tc then t elseif t < tc + dl then tc else t - dl
+end
+
+-- ===== światło planów (zestawy; miejsce filmowe jest lokalne, więc wolno zmieniać Lighting) =====
+local function rgb(r: number, gg: number, b: number): Color3
+	return Color3.fromRGB(r, gg, b)
+end
+local SWIATLA: { [string]: any } = {
+	-- świt na placu: słońce nisko dokładnie za bramą (wschód = +X), mur w chłodnym cieniu, ciepłe niebo
+	swit = {
+		L = { ClockTime = 6.95, GeographicLatitude = 23, Brightness = 2.7, EnvironmentDiffuseScale = 0.62,
+			EnvironmentSpecularScale = 0.45, Ambient = rgb(96, 88, 118), OutdoorAmbient = rgb(170, 158, 188),
+			ColorShift_Top = rgb(255, 186, 120), ColorShift_Bottom = rgb(92, 80, 132), ShadowSoftness = 0.3,
+			ExposureCompensation = 0.12 },
+		atm = { Density = 0.26, Offset = 0.12, Color = rgb(255, 210, 168), Decay = rgb(255, 160, 110), Glare = 0.6, Haze = 1.1 },
+		bloom = { 0.55, 28, 1.45 },
+		kolor = { Saturation = 0.16, Contrast = 0.1, Brightness = 0.02, TintColor = rgb(255, 243, 230) },
+		promienie = { 0.16, 0.75 },
+	},
+	-- las w dzień (ustawienia wersji 1 — te kadry były w porządku)
+	las = {
+		L = { ClockTime = 17.3, GeographicLatitude = 23, Brightness = 2.6, EnvironmentDiffuseScale = 0.55,
+			EnvironmentSpecularScale = 0.4, Ambient = rgb(70, 62, 78), OutdoorAmbient = rgb(150, 128, 150),
+			ColorShift_Top = rgb(255, 196, 140), ColorShift_Bottom = rgb(70, 60, 110), ShadowSoftness = 0.25,
+			ExposureCompensation = 0 },
+		atm = { Density = 0.2, Offset = 0.05, Color = rgb(255, 214, 180), Decay = rgb(140, 110, 150), Glare = 0, Haze = 0.4 },
+		bloom = { 0.3, 20, 2.2 },
+		kolor = { Saturation = 0.08, Contrast = 0.06, Brightness = 0.02, TintColor = rgb(255, 244, 236) },
+		promienie = { 0, 0.6 },
+	},
+	-- plac w dzień (kuźnia, ulepszenie): słońce wyżej i z boku, bez przepalonych murów
+	plac = {
+		L = { ClockTime = 9.6, GeographicLatitude = 38, Brightness = 2.3, EnvironmentDiffuseScale = 0.6,
+			EnvironmentSpecularScale = 0.4, Ambient = rgb(84, 78, 98), OutdoorAmbient = rgb(160, 150, 172),
+			ColorShift_Top = rgb(255, 226, 190), ColorShift_Bottom = rgb(80, 72, 120), ShadowSoftness = 0.25,
+			ExposureCompensation = -0.18 },
+		atm = { Density = 0.2, Offset = 0.05, Color = rgb(255, 226, 200), Decay = rgb(150, 120, 160), Glare = 0, Haze = 0.5 },
+		bloom = { 0.35, 22, 2.0 },
+		kolor = { Saturation = 0.12, Contrast = 0.1, Brightness = 0, TintColor = rgb(255, 246, 238) },
+		promienie = { 0.04, 0.6 },
+	},
+}
+local function efektL(klasa: string, nazwa: string): any
+	local e = Lighting:FindFirstChild(nazwa)
+	if not e then
+		e = Instance.new(klasa)
+		e.Name = nazwa
+		e.Parent = Lighting
+	end
+	return e
+end
+local function swiatlo(nazwa: string)
+	local z = SWIATLA[nazwa]
+	for k, v in z.L do
+		(Lighting :: any)[k] = v
+	end
+	local a = efektL("Atmosphere", "FilmAtmosfera")
+	for k, v in z.atm do
+		a[k] = v
+	end
+	local b = efektL("BloomEffect", "FilmBloom")
+	b.Intensity, b.Size, b.Threshold = z.bloom[1], z.bloom[2], z.bloom[3]
+	local c = efektL("ColorCorrectionEffect", "FilmKolor")
+	for k, v in z.kolor do
+		c[k] = v
+	end
+	local s = efektL("SunRaysEffect", "FilmPromienie")
+	s.Intensity, s.Spread = z.promienie[1], z.promienie[2]
+	U._swiatlo = nazwa
+end
+U.swiatlo = swiatlo
+U.SWIATLA = SWIATLA
 
 -- ===== rekwizyty z klocków (scena klienta) =====
 local function blok(rodzic: Instance, nazwa: string, rozmiar: Vector3, cf: CFrame, kolor: string, mat: Enum.Material?,
@@ -385,8 +562,250 @@ local function ustawTabliczki()
 	end
 end
 
+-- ===== podłoże i przenikanie brył (wersja 2, po uwadze o kolizjach) =====
+-- prawdziwy wierzch podłoża pod punktem (bruk placu, niższe płyty przy bramie, droga, ścieżka): promień w dół
+-- tuż znad ziemi, z pominięciem planu filmu i aktorów; gdy nic nie trafi, zostaje podana wysokość
+local parGruntu = RaycastParams.new()
+parGruntu.FilterType = Enum.RaycastFilterType.Exclude
+local parProgu = RaycastParams.new()
+parProgu.FilterType = Enum.RaycastFilterType.Include
+local progBramy: BasePart? = nil
+local function grunt(poz: Vector3): Vector3
+	local film = workspace:FindFirstChild("FilmZapowiedz") :: Instance
+	parGruntu.FilterDescendantsInstances = { film }
+	local r = workspace:Raycast(V(poz.X, poz.Y + 1.5, poz.Z), V(0, -5, 0), parGruntu)
+	local y = if r then r.Position.Y else poz.Y
+	-- próg bramy należy do planu filmu (pomijanego wyżej razem z aktorami), a kot po nim chodzi i biegnie
+	if not (progBramy and progBramy.Parent) then
+		progBramy = film:FindFirstChild("Prog", true) :: BasePart?
+	end
+	if progBramy then
+		parProgu.FilterDescendantsInstances = { progBramy }
+		local rp = workspace:Raycast(V(poz.X, poz.Y + 1.5, poz.Z), V(0, -5, 0), parProgu)
+		if rp then
+			y = math.max(y, rp.Position.Y)
+		end
+	end
+	return V(poz.X, y, poz.Z)
+end
+-- podłoże pod stopami stojącego przodem wzdłuż X (stopy po bokach osi; sam środek trafia czasem w wyższą spoinę)
+local function gruntStop(poz: Vector3): Vector3
+	return V(poz.X, math.max(grunt(poz + V(0, 0, 0.42)).Y, grunt(poz - V(0, 0, 0.42)).Y), poz.Z)
+end
+-- podłoże pod idącym wzdłuż X: wierzch bruku pod stopami z łagodnym podejściem przed wyższą płytą
+local function gruntRuchu(x: number, z: number, y0: number): number
+	local naj = -math.huge
+	for _, d in { -0.9, -0.5, -0.25, 0, 0.25, 0.5, 0.9 } do
+		for _, b in { -0.55, 0, 0.55 } do
+			naj = math.max(naj, grunt(V(x + d, y0, z + b)).Y - 0.3 * math.max(0, abs(d) - 0.5))
+		end
+	end
+	return naj
+end
+-- najniższy punkt bryły o środku `cf` i połowach wymiarów `r`
+local function dolBryly(cf: CFrame, r: Vector3): number
+	return cf.Position.Y - (abs(cf.RightVector.Y) * r.X + abs(cf.UpVector.Y) * r.Y + abs(cf.LookVector.Y) * r.Z)
+end
+-- kładzie bryłę na podłożu `y`: to samo `cf`, przesunięte w pionie tak, żeby najniższy punkt był tuż nad `y`
+local function polozNa(cf: CFrame, r: Vector3, y: number): CFrame
+	return cf + V(0, y + 0.02 - dolBryly(cf, r), 0)
+end
+-- najwyższy punkt podłoża pod leżącą bryłą (środek i rogi) — płyty bruku przy bramie mają różną wysokość
+local function gruntPodBryla(cf: CFrame, rozmiar: Vector3, y0: number): number
+	local naj = grunt(V(cf.Position.X, y0, cf.Position.Z)).Y
+	for _, sx in { -0.5, 0.5 } do
+		for _, sy in { -0.5, 0.5 } do
+			for _, sz in { -0.5, 0.5 } do
+				local p = cf * V(sx * rozmiar.X, sy * rozmiar.Y, sz * rozmiar.Z)
+				naj = math.max(naj, grunt(V(p.X, y0, p.Z)).Y)
+			end
+		end
+	end
+	return naj
+end
+
+-- grupa brył przyspawanych do kości (nazwy od prefiksów): spawy z położeniem wyjściowym — korona, kapelusz, berło,
+-- kostur, młot. Przesuwana zawsze cała naraz w układzie kości (osobno obracane części rozjeżdżały się)
+local function grupa(m: Model, prefiksy: { string }): any
+	local function pasuje(p: Instance?): boolean
+		if p then
+			for _, pre in prefiksy do
+				if string.sub(p.Name, 1, #pre) == pre then
+					return true
+				end
+			end
+		end
+		return false
+	end
+	local lista = {}
+	for _, d in m:GetDescendants() do
+		if d:IsA("JointInstance") and not d:IsA("Motor6D") then
+			if pasuje(d.Part1) and not pasuje(d.Part0) then
+				table.insert(lista, { w = d, c0 = d.C0, c1 = d.C1, bryla = d.Part1, odwr = false })
+			elseif pasuje(d.Part0) and not pasuje(d.Part1) then
+				table.insert(lista, { w = d, c0 = d.C0, c1 = d.C1, bryla = d.Part0, odwr = true })
+			end
+		end
+	end
+	return lista
+end
+local function przesunGrupe(lista: any, cf: CFrame)
+	for _, s in lista do
+		if s.odwr then
+			s.w.C1 = cf * s.c1
+		else
+			s.w.C0 = cf * s.c0
+		end
+	end
+end
+-- najniższy punkt grupy, gdy jej kość stoi w `cfKosci`, a grupa jest przesunięta o `cf`
+local function dolGrupy(lista: any, cfKosci: CFrame, cf: CFrame): number
+	local dol = math.huge
+	for _, s in lista do
+		local b = s.bryla :: BasePart
+		if b.Transparency < 1 then
+			local rel = if s.odwr then s.c1 * s.c0:Inverse() else s.c0 * s.c1:Inverse()
+			dol = math.min(dol, dolBryly(cfKosci * cf * rel, b.Size / 2))
+		end
+	end
+	return dol
+end
+-- opiera grupę trzymaną w łapie o podłoże `y`: zsuwa ją wzdłuż tej osi kości, która stoi najbardziej pionowo
+-- (kostur staje okuciem na bruku, młot i szczypce dotykają ziemi zamiast w nią wchodzić)
+local function oprzyjGrupe(lista: any, cfKosci: CFrame, y: number)
+	local osie = { cfKosci.XVector, cfKosci.YVector, cfKosci.ZVector }
+	local naj = 1
+	for i = 2, 3 do
+		if abs(osie[i].Y) > abs(osie[naj].Y) then
+			naj = i
+		end
+	end
+	local s = (y - dolGrupy(lista, cfKosci, CF())) / osie[naj].Y
+	przesunGrupe(lista, CF(if naj == 1 then V(s, 0, 0) elseif naj == 2 then V(0, s, 0) else V(0, 0, s)))
+end
+
+-- bryły sztywno związane z podanymi kośćmi: sama kość i (gdy `dodatki`) wszystko, co do niej przyspawane — buty,
+-- nagolenniki, rękawice. Zwraca listę { kosc, rel, r }; wołać w pozie spoczynkowej
+local function brylyKosci(k: any, kosci: { string }, dodatki: boolean): any
+	local stawy: { [Instance]: boolean } = {}
+	local jestKoscia: { [Instance]: boolean } = { [k.korzen] = true }
+	for _, s in k.stawy do
+		stawy[s] = true
+		if s.Part0 then
+			jestKoscia[s.Part0] = true
+		end
+		if s.Part1 then
+			jestKoscia[s.Part1] = true
+		end
+	end
+	local sasiedzi: { [Instance]: { BasePart } } = {}
+	local function lacz(a: BasePart?, b: BasePart?)
+		if a and b then
+			sasiedzi[a] = sasiedzi[a] or {}
+			sasiedzi[b] = sasiedzi[b] or {}
+			table.insert(sasiedzi[a], b)
+			table.insert(sasiedzi[b], a)
+		end
+	end
+	for _, d in k.model:GetDescendants() do
+		if (d:IsA("JointInstance") and not stawy[d]) or d:IsA("WeldConstraint") then
+			lacz((d :: any).Part0, (d :: any).Part1)
+		end
+	end
+	local wynik = {}
+	for _, nazwa in kosci do
+		local staw = k.stawy[nazwa] :: Motor6D?
+		if staw and staw.Part1 then
+			local kosc = staw.Part1 :: BasePart
+			local widziane: { [Instance]: boolean } = { [kosc] = true }
+			local stos = { kosc }
+			while #stos > 0 do
+				local x = table.remove(stos) :: BasePart
+				if x.Transparency < 1 then
+					table.insert(wynik, { kosc = kosc, rel = kosc.CFrame:ToObjectSpace(x.CFrame), r = x.Size / 2 })
+				end
+				if dodatki then
+					for _, y in sasiedzi[x] or {} do
+						if not widziane[y] and not jestKoscia[y] then
+							widziane[y] = true
+							table.insert(stos, y)
+						end
+					end
+				end
+			end
+		end
+	end
+	return wynik
+end
+-- najniższy punkt brył z `brylyKosci` w bieżącej pozie; łańcuch stawów liczony od korzenia stojącego w `cfKorzenia`
+-- (Motor6D.Transform przesuwa bryły dopiero w kroku fizyki, więc nie da się tego odczytać z samych brył)
+local function dolKosci(k: any, bryly: any, cfKorzenia: CFrame): number
+	local pam: { [Instance]: CFrame } = {}
+	local function cfKosci(part: BasePart): CFrame
+		if part == k.korzen then
+			return cfKorzenia
+		end
+		local znane = pam[part]
+		if znane then
+			return znane
+		end
+		local j = k.stawy[part.Name] :: Motor6D
+		local c = cfKosci(j.Part0 :: BasePart) * j.C0 * j.Transform * j.C1:Inverse()
+		pam[part] = c
+		return c
+	end
+	local dol = math.huge
+	for _, b in bryly do
+		dol = math.min(dol, dolBryly(cfKosci(b.kosc) * b.rel, b.r))
+	end
+	return dol
+end
+-- podparcie: żadna poza nie wciska nóg ani tułowia kota w podłoże — gdy najniższa bryła schodzi poniżej `k.grunt`,
+-- korzeń idzie w górę o brakującą wysokość (w dół nigdy: skoki i podbicia biegu zostają)
+local function podeprzyj(k: any)
+	local cf = k.zadany :: CFrame?
+	if not cf or not k.podpora then
+		return
+	end
+	local brak = k.grunt - dolKosci(k, k.bryly, cf)
+	k.korzen.CFrame = if brak > 0 then cf + V(0, brak, 0) else cf
+	-- ogon: gdy przy przysiadzie albo siadzie schodzi pod podłoże, unosi się u nasady, aż przestanie
+	local o = k.ogon
+	if o and dolKosci(k, o.bryly, k.korzen.CFrame) < k.grunt + 0.01 then
+		-- unoszona nasada, a końcówka odgina się z powrotem ku pionowi (ogon nie kładzie się na plecy); gdy nasada
+		-- leży tuż przy bruku i nic nie wystarcza, zostaje kąt, przy którym ogon jest najwyżej
+		local s, sk = k.stawy.Tail :: Motor6D, k.stawy.TailTip :: Motor6D?
+		local t0, tk0 = s.Transform, if sk then sk.Transform else CF()
+		local najI, najD = 0, -math.huge
+		local function kat(i: number): number
+			s.Transform = ANG(rad(8 * i * o.znak), 0, 0) * t0
+			if sk then
+				sk.Transform = ANG(rad(-7 * i * o.znak), 0, 0) * tk0
+			end
+			return dolKosci(k, o.bryly, k.korzen.CFrame)
+		end
+		for i = 1, 12 do
+			local d = kat(i)
+			if d > najD then
+				najI, najD = i, d
+			end
+			if d >= k.grunt + 0.01 then
+				break
+			end
+		end
+		kat(najI)
+	end
+end
+-- ugięcie kolan o kąt `a` (stopy zostają płasko) — przysiad pod ciężarem, kulenie się
+local function ugiecie(a: number): any
+	return { LeftUpperLeg = { a, 0, 0 }, RightUpperLeg = { a, 0, 0 }, LeftLowerLeg = { -2 * a, 0, 0 },
+		RightLowerLeg = { -2 * a, 0, 0 }, LeftFoot = { a, 0, 0 }, RightFoot = { a, 0, 0 } }
+end
+
 -- ===== kot =====
--- kot w zestawie zbroi z gry (moduł zakładania gry StrojeKotaSiatki); k.gora = szczyt głowy z hełmem nad środkiem głowy
+-- kot w zestawie zbroi z gry (moduł zakładania gry StrojeKotaSiatki); k.gora = szczyt głowy z hełmem nad środkiem głowy.
+-- Stoi podeszwami butów na `poz` (przelicz po założeniu zbroi), a ustaw / przesun / poza pilnują podparcia nóg
+local NOGI_KOTA = { "LeftFoot", "RightFoot", "LeftLowerLeg", "RightLowerLeg", "LeftUpperLeg", "RightUpperLeg" }
 local function kot(poz: Vector3, patrz: Vector3, zestaw: string?): any
 	local k = A.nowy("Kot")
 	k:ustaw(poz, patrz)
@@ -402,16 +821,96 @@ local function kot(poz: Vector3, patrz: Vector3, zestaw: string?): any
 			end
 		end
 	end
+	k:przelicz()
+	k.bryly = brylyKosci(k, NOGI_KOTA, true)
+	for _, b in brylyKosci(k, { "LowerTorso" }, true) do -- z nasadą ogona i pasem
+		table.insert(k.bryly, b)
+	end
+	for _, b in brylyKosci(k, { "UpperTorso" }, false) do
+		table.insert(k.bryly, b)
+	end
+	local ogon = brylyKosci(k, { "Tail", "TailTip" }, true)
+	if k.stawy.Tail and #ogon > 0 then
+		-- w którą stronę obrót nasady unosi ogon
+		local s = k.stawy.Tail :: Motor6D
+		s.Transform = ANG(rad(25), 0, 0)
+		local wGore = dolKosci(k, ogon, k.korzen.CFrame)
+		s.Transform = ANG(rad(-25), 0, 0)
+		local wDol = dolKosci(k, ogon, k.korzen.CFrame)
+		s.Transform = CF()
+		k.ogon = { bryly = ogon, znak = if wGore >= wDol then 1 else -1 }
+	end
+	k.podpora = true
+	local ustaw0, przesun0, poza0 = k.ustaw, k.przesun, k.poza
+	k.ustaw = function(self: any, p: Vector3, cel: Vector3?, dy: number?)
+		ustaw0(self, p, cel, dy)
+		self.grunt = p.Y
+		self.zadany = self.korzen.CFrame
+		podeprzyj(self)
+	end
+	k.przesun = function(self: any, cf: CFrame)
+		przesun0(self, cf)
+		self.zadany = self.korzen.CFrame
+		podeprzyj(self)
+	end
+	k.poza = function(self: any, p: any, zostaw: boolean?)
+		poza0(self, p, zostaw)
+		podeprzyj(self)
+	end
+	k:ustaw(poz, patrz)
 	return k
 end
 
--- oddech i ogon (warstwa na wierzch każdej pozy kota)
+-- położenie części aktora policzone z bieżącej pozy (Motor6D.Transform zmienia bryły dopiero w kroku fizyki,
+-- więc do przypięć w tej samej klatce liczymy łańcuch stawów sami)
+local function fk(k: any, nazwa: string): CFrame
+	local function cf(part: BasePart): CFrame
+		if part == k.korzen then
+			return k.korzen.CFrame
+		end
+		local j = k.stawy[part.Name] :: Motor6D
+		return cf(j.Part0 :: BasePart) * j.C0 * j.Transform * j.C1:Inverse()
+	end
+	return cf(k:czesc(nazwa))
+end
+
+-- oczy kota: mruganie (zamk 0..1) i rozszerzenie (skala > 1 = strach albo zachwyt)
+local function oczyKota(k: any): (number, number?) -> ()
+	local lista = {}
+	for _, d in k.model:GetDescendants() do
+		if d:IsA("BasePart") and (string.sub(d.Name, 1, 9) == "Oko obrys" or string.sub(d.Name, 1, 5) == "Blysk") then
+			table.insert(lista, { d, d.Size })
+		end
+	end
+	return function(zamk: number, skala: number?)
+		local sk = skala or 1
+		for _, o in lista do
+			local s = o[2]
+			o[1].Size = V(s.X, s.Y * sk * (1 - 0.88 * clamp(zamk, 0, 1)), s.Z * sk)
+		end
+	end
+end
+-- przebieg mrugnięć w podanych chwilach (każde 0,14 s)
+local function mruganie(t: number, chwile: { number }): number
+	local z = 0
+	for _, c in chwile do
+		z = math.max(z, imp(t, c, 0.14))
+	end
+	return z
+end
+
+-- oddech, ogon i uszy (warstwa na wierzch każdej pozy kota); uszy drgają co jakiś czas, każde w innej chwili
 local function zycieKota(t: number, ogon: number?): any
 	local o = ogon or 1
+	local uL = imp((t + 0.35) % 1.9, 0.2, 0.16)
+	local uP = imp((t + 1.1) % 2.3, 0.3, 0.16)
 	return {
-		UpperTorso = { sin(t * 2.4) * 1.2, 0, 0 },
-		Tail = { 0, sin(t * 2.6) * 22 * o, sin(t * 1.3) * 6 * o },
-		TailTip = { 0, sin(t * 2.6 - 0.9) * 28 * o, 0 },
+		UpperTorso = { sin(t * 2.4) * 1.5, 0, 0 },
+		Head = { sin(t * 2.4 - 0.7) * 0.9, 0, 0 },
+		Tail = { 6 * o, sin(t * 2.6) * 22 * o, sin(t * 1.3) * 6 * o },
+		TailTip = { 0, sin(t * 2.6 - 0.9) * 30 * o, 0 },
+		LeftEar = { 0, 0, -14 * uL },
+		RightEar = { 0, 0, 14 * uP },
 	}
 end
 
@@ -421,17 +920,38 @@ local function biegKota(f: number, sila: number?): any
 	local w = f * math.pi * 2
 	return {
 		LowerTorso = { 0, sin(w) * 8 * s, 0, abs(sin(w)) * 0.28 * s },
-		UpperTorso = { -14 * s, -sin(w) * 10 * s, 0 },
-		Head = { 10 * s, sin(w) * 6 * s, 0 },
-		LeftUpperLeg = { sin(w) * 50 * s, 0, 0 },
-		RightUpperLeg = { -sin(w) * 50 * s, 0, 0 },
-		LeftLowerLeg = { (-35 - 30 * sin(w + 1.2)) * s, 0, 0 },
-		RightLowerLeg = { (-35 + 30 * sin(w + 1.2)) * s, 0, 0 },
-		LeftUpperArm = { -sin(w) * 45 * s, 0, -8 * s },
-		RightUpperArm = { sin(w) * 45 * s, 0, 8 * s },
-		LeftLowerArm = { 40 * s, 0, 0 },
-		RightLowerArm = { 40 * s, 0, 0 },
-		Tail = { 25 * s, sin(w) * 15 * s, 0 },
+		UpperTorso = { -16 * s, -sin(w) * 10 * s, 0 },
+		Head = { 12 * s, sin(w) * 6 * s, 0 },
+		LeftUpperLeg = { sin(w) * 52 * s, 0, 0 },
+		RightUpperLeg = { -sin(w) * 52 * s, 0, 0 },
+		LeftLowerLeg = { (-38 - 32 * sin(w + 1.2)) * s, 0, 0 },
+		RightLowerLeg = { (-38 + 32 * sin(w + 1.2)) * s, 0, 0 },
+		LeftUpperArm = { -sin(w) * 48 * s, 0, -8 * s },
+		RightUpperArm = { sin(w) * 48 * s, 0, 8 * s },
+		LeftLowerArm = { 42 * s, 0, 0 },
+		RightLowerArm = { 42 * s, 0, 0 },
+		Tail = { 28 * s, sin(w) * 15 * s, 0 },
+		LeftEar = { -14 * s, 0, 0 },
+		RightEar = { -14 * s, 0, 0 },
+	}
+end
+
+-- cykl marszu kota (pewny krok): f = faza (cykle), sila 0..1
+local function chodKota(f: number, sila: number?): any
+	local s = sila or 1
+	local w = f * math.pi * 2
+	return {
+		LowerTorso = { 0, sin(w) * 5 * s, 0, abs(sin(w)) * 0.1 * s },
+		UpperTorso = { -5 * s, -sin(w) * 7 * s, sin(w) * 2 * s },
+		Head = { 6 * s, sin(w) * 3 * s, 0 },
+		LeftUpperLeg = { sin(w) * 30 * s, 0, 0 },
+		RightUpperLeg = { -sin(w) * 30 * s, 0, 0 },
+		LeftLowerLeg = { (-14 - 16 * sin(w + 1.1)) * s, 0, 0 },
+		RightLowerLeg = { (-14 + 16 * sin(w + 1.1)) * s, 0, 0 },
+		LeftUpperArm = { -sin(w) * 26 * s, 0, -8 * s },
+		RightUpperArm = { sin(w) * 26 * s, 0, 8 * s },
+		LeftLowerArm = { 18 * s, 0, 0 },
+		RightLowerArm = { 18 * s, 0, 0 },
 	}
 end
 
@@ -492,45 +1012,13 @@ local function stawY(a: any, czesc: string): number
 	return cfStawu.Position.Y - (a.korzen.Position.Y - a.wys)
 end
 
--- sadza NPC: biodra na wysokości kolan (stopy na ziemi), uda poziomo; `poz` = punkt pod biodrami
-local function posadz(a: any, poz: Vector3, patrz: Vector3)
+-- sadza NPC: biodra na wysokości kolan (+ `wyzej`), `poz` = punkt pod biodrami; zwraca długość uda
+local function posadz(a: any, poz: Vector3, patrz: Vector3, wyzej: number?)
 	a:ustaw(poz, patrz)
 	local biodro = stawY(a, "LeftUpperLeg")
 	local kolano = stawY(a, "LeftLowerLeg")
-	a:ustaw(poz, patrz, kolano - biodro)
-	return biodro - kolano -- długość uda
-end
-
-local SIAD = {
-	LeftUpperLeg = { 90, 0, -4 },
-	RightUpperLeg = { 90, 0, 4 },
-	LeftLowerLeg = { -90, 0, 0 },
-	RightLowerLeg = { -90, 0, 0 },
-	LeftFoot = { 0, 0, 0 },
-	RightFoot = { 0, 0, 0 },
-}
-
--- przesuwa wszystkie spawy części o nazwie zaczynającej się od `prefiks` (korona na oczy, kapelusz z oddechem)
-local function spawyCzesci(m: Model, prefiks: string): { { w: JointInstance, c0: CFrame } }
-	local lista = {}
-	for _, d in m:GetDescendants() do
-		if d:IsA("JointInstance") and not d:IsA("Motor6D") and d.Part1 and string.sub(d.Part1.Name, 1, #prefiks) == prefiks then
-			table.insert(lista, { w = d, c0 = d.C0 })
-		elseif d:IsA("JointInstance") and not d:IsA("Motor6D") and d.Part0 and string.sub(d.Part0.Name, 1, #prefiks) == prefiks then
-			table.insert(lista, { w = d, c0 = d.C0, odwr = true })
-		end
-	end
-	return lista
-end
-
-local function przesunSpawy(lista: any, cf: CFrame)
-	for _, s in lista do
-		if s.odwr then
-			s.w.C0 = s.c0 * cf:Inverse()
-		else
-			s.w.C0 = s.c0 * cf
-		end
-	end
+	a:ustaw(poz, patrz, kolano - biodro + (wyzej or 0))
+	return biodro - kolano
 end
 
 local function chrapanie(t: number, okres: number): number -- 0..1, wdech powoli, wydech szybciej
@@ -538,86 +1026,91 @@ local function chrapanie(t: number, okres: number): number -- 0..1, wdech powoli
 	return if u < 0.65 then g(u / 0.65) else 1 - g((u - 0.65) / 0.35)
 end
 
--- król śpi na tronie, korona na oczach
+-- Pozy trzech śpiących są policzone bryła po bryle tak, żeby nic nie wchodziło w meble ani w ziemię.
+-- Król śpi na tronie: siedzisko jest dla niego za głębokie, więc siedzi na poduszce z nogami wyciągniętymi przed siebie
+-- (zgięte w kolanach wchodziły w blok siedziska), plecy i głowa przy oparciu, pięści na poręczach, berło stoi stopką
+-- na poręczy, korona zsunięta na oczy; peleryna schowana (nie mieści się między plecami a oparciem)
 local function krolNaTronie(): (any, (number) -> ())
-	local tron = plany().A.Tron
 	local cfT = CFrame.lookAt(P.tron, P.tron + V(-1, 0, 0.55))
 	local k = A.nowy("Krol")
-	posadz(k, (cfT * CF(0, 0, 0.55)).Position, (cfT * CF(0, 0, -5)).Position)
-	local korona = spawyCzesci(k.model, "Korona")
-	przesunSpawy(korona, CF(0.05, -0.62, -0.32) * ANG(rad(-14), 0, rad(9)))
+	posadz(k, cfT.Position, (cfT * CF(0, 0, -5)).Position, 0.34)
+	przesunGrupe(grupa(k.model, { "Korona" }), CF(0, 0.76, -0.74) * ANG(rad(-35), 0, 0) * CF(0, -0.70, 0.25))
+	przesunGrupe(grupa(k.model, { "Berlo" }), CF(0, 0, -0.28))
+	for _, d in k.model:GetDescendants() do
+		if d:IsA("BasePart") and (string.sub(d.Name, 1, 8) == "Peleryna" or string.sub(d.Name, 1, 15) == "Plamka peleryny") then
+			d.Transparency = 1
+		end
+	end
 	zamknijOczy(k)
 	local z = zetki(k:czesc("Head"), 0.4, (cfT * CF(-1, 0, 0)).Position - cfT.Position, 0.9)
-	local _ = tron
 	return k, function(t: number)
 		z(t)
 		local c = chrapanie(t, 1.6)
-		k:poza(A.dodaj(SIAD, {
-			UpperTorso = { -6 + c * 3, 0, 4 },
-			Head = { -28 + c * 5, 6, 10 },
-			LeftUpperArm = { 18, 0, -12 },
-			RightUpperArm = { 18, 0, 12 },
-			LeftLowerArm = { 38, 0, 0 },
-			RightLowerArm = { 38, 0, 0 },
-		}))
+		k:poza({
+			LeftUpperLeg = { 90, 0, -4 },
+			RightUpperLeg = { 90, 0, 4 },
+			UpperTorso = { 4 - c * 2, 0, 0 },
+			Head = { 1 + c * 2, 8, 14 },
+			LeftUpperArm = { 10, 0, -3 },
+			RightUpperArm = { 10, 0, 3 },
+			LeftLowerArm = { 62.5 + c * 2.2, 0, 0 },
+			RightLowerArm = { 62.5 + c * 2.2, 0, 0 },
+		})
 	end
 end
 
--- stołek pod NPC (klocki na scenie)
-local function stolek(poz: Vector3, wys: number)
-	local m = model("Stolek")
-	blok(m, "Siedzisko", V(1.8, 0.3, 1.8), CF(poz + V(0, wys - 0.15, 0)), "8A5A2B", Enum.Material.Wood)
-	for _, d in { V(0.6, 0, 0.6), V(-0.6, 0, 0.6), V(0.6, 0, -0.6), V(-0.6, 0, -0.6) } do
-		blok(m, "Noga", V(0.25, wys - 0.3, 0.25), CF(poz + d + V(0, (wys - 0.3) / 2, 0)), "6B4220", Enum.Material.Wood)
-	end
-end
-
--- kowal śpi z policzkiem na kowadle (siedzi na stołku po stronie −X świata kowadła)
+-- Kowal śpi na stojąco, zgięty w pasie, z policzkiem na blacie kowadła (twarzą w bok); ręce z młotem i szczypcami
+-- zwisają, narzędzia dotykają bruku
 local function kowalPrzyKowadle(): (any, (number, number?) -> ())
 	local kp = P.kowadlo
 	local k = A.nowy("Kowal")
-	local poz = kp + V(2.95, 0, 0)
-	posadz(k, poz, kp)
-	stolek(poz, stawY(k, "LeftLowerLeg") - 0.28)
+	k:ustaw(kp + V(2.95, 0, 0), kp)
+	local mlot = grupa(k.model, { "Trzonek", "Obuch" })
+	local szczypce = grupa(k.model, { "Szczypce", "Zar" })
 	zamknijOczy(k)
 	local z = zetki(k:czesc("Head"), 1.0, V(0.3, 0, 1), 0.9)
 	return k, function(t: number, podskok: number?)
 		z(t + 0.5)
 		local c = chrapanie(t, 1.25)
-		k:poza(A.dodaj(SIAD, {
-			UpperTorso = { -38 + c * 2.5, 0, 0 },
-			Head = { 10, 25, 38, (podskok or 0) * 0.35 },
-			LeftUpperArm = { 75, 0, 12 },
-			RightUpperArm = { 75, 0, -12 },
-			LeftLowerArm = { 60, 0, 0 },
-			RightLowerArm = { 60, 0, 0 },
-		}))
+		local a = 41.9 - c * 2
+		k:poza({
+			UpperTorso = { -a, 0, 0 },
+			Head = { -(90 - a), 90, 0, (podskok or 0) * 0.35 },
+			LeftUpperArm = { a, 0, 0 },
+			RightUpperArm = { a, 0, 0 },
+			LeftLowerArm = { 28, 0, 0 },
+			RightLowerArm = { 16, 0, 0 },
+		})
+		oprzyjGrupe(mlot, fk(k, "RightHand"), kp.Y)
+		oprzyjGrupe(szczypce, fk(k, "LeftHand"), kp.Y)
 	end
 end
 
--- mag śpi z twarzą w księdze na pulpicie, kapelusz unosi się z oddechem
+-- Mag śpi na stojąco, pochylony nad niskim pulpitem, z twarzą w księdze (nos na stronach); kapelusz zsunięty na tył
+-- głowy unosi się z oddechem jak wieko, kostur stoi okuciem na bruku obok pulpitu
 local function magNadKsiega(): (any, (number) -> ())
 	local pp = P.pulpit
 	local kier = (CFrame.lookAt(pp, pp + V(1, 0, -0.35))).LookVector
 	local m = A.nowy("Mag")
-	local poz = pp + kier * 2.55
-	posadz(m, poz, pp)
-	stolek(poz, stawY(m, "LeftLowerLeg") - 0.28)
-	local kapelusz = spawyCzesci(m.model, "Kapelusz")
+	m:ustaw(pp + kier * 2.55, pp)
+	local kapelusz = grupa(m.model, { "Kapelusz", "Gwiazdka" })
+	local kostur = grupa(m.model, { "Kostur", "Krysztal" })
 	zamknijOczy(m)
 	local z = zetki(m:czesc("Head"), 1.3, V(0.2, 0, -1), 1.0)
+	local zawias = CF(0, 0.76, -1.25) -- przednia dolna krawędź ronda w układzie głowy
 	return m, function(t: number)
 		z(t + 0.9)
 		local c = chrapanie(t, 1.5)
-		przesunSpawy(kapelusz, CF(0, c * 0.32, 0) * ANG(rad(-c * 6), 0, 0))
-		m:poza(A.dodaj(SIAD, {
-			UpperTorso = { -50 + c * 3, 0, 0 },
-			Head = { -12, 0, 0 },
-			LeftUpperArm = { 62, 0, -14 },
-			RightUpperArm = { 62, 0, 14 },
-			LeftLowerArm = { 50, 0, 0 },
-			RightLowerArm = { 50, 0, 0 },
-		}))
+		local a = 45 - c * 2
+		przesunGrupe(kapelusz, CF(0, 0, 0.3) * zawias * ANG(rad(-c * 10), 0, 0) * zawias:Inverse())
+		m:poza({
+			UpperTorso = { -a, 0, 0 },
+			Head = { -(72 - a), 0, 0 },
+			LeftUpperArm = { a, 0, -18 },
+			RightUpperArm = { 100 - c * 2, 0, 16 },
+			RightLowerArm = { 35, 0, 0 },
+		})
+		oprzyjGrupe(kostur, fk(m, "RightHand"), pp.Y)
 	end
 end
 
@@ -626,24 +1119,39 @@ local function bramaA()
 	return plany().A.Brama
 end
 
+-- stan zamknięty bramy czytany raz (pierwsze wywołanie w sesji Play — brama stoi wtedy tak, jak zbudowały ją plany):
+-- zawiasy skrzydeł ze znakiem obrotu „ku Lasowi”, kłódka, każde ogniwo łańcucha osobno
 local function zapamietaj(brama: Folder): any
-	local s = {}
+	local s: any = { ogniwa = {}, znak = {} }
 	for _, n in { "SkrzydloL", "SkrzydloP" } do
-		local m = brama:FindFirstChild(n) :: Model
-		if m then
-			s[n] = m:GetPivot()
-		end
-	end
-	for _, n in { "LancuchA", "LancuchB" } do
-		local m = brama:FindFirstChild(n) :: Model
-		if m then
-			s[n] = m:GetPivot()
-		end
+		s[n] = ((brama :: any)[n] :: Model):GetPivot()
 	end
 	local k = brama:FindFirstChild("Klodka") :: BasePart
-	if k then
-		s.Klodka = k.CFrame
+	s.Klodka = k.CFrame
+	local srodek = (s.SkrzydloL.Position + s.SkrzydloP.Position) / 2
+	local wglab = srodek - k.Position -- od widza ku wrotom (kłódka wisi po stronie widza)
+	s.wglab = V(wglab.X, 0, wglab.Z).Unit
+	s.srodek = srodek
+	for _, n in { "SkrzydloL", "SkrzydloP" } do
+		local m = (brama :: any)[n] :: Model
+		local zaw = s[n] :: CFrame
+		local lok = zaw:ToObjectSpace((m:FindFirstChild("Wrota") :: BasePart).CFrame)
+		local function test(kat: number): number
+			return ((zaw * ANG(0, kat, 0) * lok).Position - srodek):Dot(s.wglab)
+		end
+		s.znak[n] = if test(0.5) > test(-0.5) then 1 else -1
 	end
+	for _, n in { "LancuchA", "LancuchB" } do
+		for _, o in ((brama :: any)[n] :: Model):GetChildren() do
+			if o:IsA("BasePart") then
+				table.insert(s.ogniwa, { o, o.CFrame })
+			end
+		end
+	end
+	-- krzyż łańcuchów: szczyt kabłąka kłódki; dziurka i miejsce zawieszenia
+	local dzA = k:FindFirstChild("Dziurka") :: Attachment?
+	s.dziurka = (s.Klodka * CF(if dzA then dzA.Position else V(0, -0.38, -0.62))).Position
+	s.zawieszenie = (s.Klodka * CF(0, k.Size.Y / 2 - 0.2, 0)).Position
 	return s
 end
 
@@ -657,61 +1165,124 @@ local function stan(brama: Folder): any
 	return s
 end
 
-local function przywroc(brama: Folder)
+local function przywroc(brama: Folder): any
 	local s = stan(brama)
-	for n, cf in s do
-		local x = brama:FindFirstChild(n)
-		if x and x:IsA("Model") then
-			x:PivotTo(cf)
-			for _, d in x:GetDescendants() do
-				if d:IsA("BasePart") and d.Name ~= "Zawias" then
-					d.Transparency = 0
-				end
-			end
-		elseif x and x:IsA("BasePart") then
-			x.CFrame = cf
-			x.Transparency = 0
-		end
+	for _, n in { "SkrzydloL", "SkrzydloP" } do
+		((brama :: any)[n] :: Model):PivotTo(s[n])
 	end
+	for _, og in s.ogniwa do
+		og[1].CFrame = og[2]
+		og[1].Transparency = 0
+	end
+	local k = brama:FindFirstChild("Klodka") :: BasePart
+	k.CFrame = s.Klodka
+	k.Transparency = 0
 	return s
 end
 
--- otwarcie: u = 0..1 (skrzydła do środka bramy, ok. 100°)
-local function otworz(brama: Folder, u: number)
+-- otwarcie: uL, uP = 0..1 dla każdego skrzydła (do środka, ku Lasowi, 86°); `dodatek` = drgnięcie w stopniach
+local KAT_WROT = 86
+local function otworz(brama: Folder, uL: number, uP: number?, dodatek: number?)
 	local s = stan(brama)
-	local srodek = (s.SkrzydloL.Position + s.SkrzydloP.Position) / 2
-	local glab = (s.Klodka.Position - srodek) -- wektor w stronę widza (kłódka wisi z przodu); wrota idą w tę stronę
-	glab = V(glab.X, 0, glab.Z).Unit
-	for _, n in { "SkrzydloL", "SkrzydloP" } do
-		local m = brama[n] :: Model
-		local zaw = s[n] :: CFrame
-		local kat = rad(80) * g(u)
-		-- znak obrotu tak, żeby wolny koniec szedł od widza
-		local wrota = m:FindFirstChild("Wrota") :: BasePart
-		local lok = zaw:ToObjectSpace(wrota.CFrame)
-		local function test(k: number): number
-			local cf = zaw * ANG(0, k, 0) * lok
-			return (cf.Position - srodek):Dot(glab)
-		end
-		local znak = if test(0.5) > test(-0.5) then 1 else -1
-		m:PivotTo(zaw * ANG(0, znak * kat, 0))
+	local u = { SkrzydloL = uL, SkrzydloP = uP or uL }
+	for n, x in u do
+		local m = (brama :: any)[n] :: Model
+		m:PivotTo(s[n] * ANG(0, s.znak[n] * rad(KAT_WROT * x + (dodatek or 0)), 0))
 	end
 end
 
--- łańcuchy i kłódka spadają (u = czas od zrzutu w s)
-local function zrzucLancuchy(brama: Folder, dt: number)
-	local s = stan(brama)
-	for i, n in { "LancuchA", "LancuchB" } do
-		local m = brama[n] :: Model
-		local spad = 0.5 * 40 * dt * dt
-		local cf = s[n] :: CFrame
-		m:PivotTo(CF(0, -math.min(spad, 12), 0) * cf * ANG(0, 0, rad((i == 1 and 1 or -1) * dt * 40)))
-		if spad > 11 then
-			for _, d in m:GetDescendants() do
-				if d:IsA("BasePart") then
-					d.Transparency = 1
-				end
+-- czy nad brukiem w tym miejscu nic nie stoi (kamienie i wieże bramy gry, donice) — ogniwo nie może w tym leżeć
+local function wolneMiejsce(c: Vector3, bok: number): boolean
+	local op = OverlapParams.new()
+	op.FilterType = Enum.RaycastFilterType.Exclude
+	op.FilterDescendantsInstances = { workspace:FindFirstChild("FilmZapowiedz") :: Instance }
+	for _, b in workspace:GetPartBoundsInBox(CF(c.X, c.Y + 0.8, c.Z), V(bok, 0.9, bok), op) do
+		if b.Transparency < 0.95 then
+			return false
+		end
+	end
+	return true
+end
+
+-- miejsca spoczynku ogniw po opadnięciu łańcuchów, liczone raz na położenie leżącej kłódki `klL`: poza pasem, którym
+-- kot spada i wchodzi w bramę, poza kamieniami bramy, na prawdziwym bruku (płyty przy bramie są nierówne); ogniwa
+-- trafiające w kłódkę kładą się na niej (chwilę później, gdy już leży)
+local function celeOgniw(brama: Folder, s: any, klL: CFrame?): any
+	if s.cele and s.celeDla == klL then
+		return s.cele
+	end
+	local rng = Random.new(11)
+	local krzyz = s.zawieszenie
+	local rozm = (brama:FindFirstChild("Klodka") :: BasePart).Size
+	local osZ = s.Klodka.Position.Z
+	local kotX = s.Klodka.Position.X - U.kotPodKluczem
+	local cele = {}
+	for i, og in s.ogniwa do
+		local o, cf0 = og[1] :: BasePart, og[2] :: CFrame
+		local r1, r2, r3 = rng:NextNumber(), rng:NextNumber(), rng:NextNumber()
+		local p0 = cf0.Position
+		local wBok = if p0.Z > krzyz.Z then 1 else -1
+		local plasko = ANG(0, r3 * math.pi * 2, 0) * ANG(rad(90), 0, 0)
+		local c = V(p0.X, P.bruk, p0.Z) - s.wglab * (0.35 + 0.9 * r2) + V(0, 0, wBok * (0.2 + 0.7 * r3))
+		for _ = 1, 10 do
+			if abs(c.Z - osZ) < 1.6 then
+				c = V(c.X, c.Y, osZ + wBok * (1.6 + 0.5 * r3))
 			end
+			-- kot po upadku siedzi pod kluczem i podpiera się łapą: wokół niego wolne koło
+			local odKota = V(c.X - kotX, 0, c.Z - osZ)
+			if odKota.Magnitude < 2.5 then
+				local kier = if odKota.Magnitude > 0.05 then odKota.Unit else V(1, 0, 0)
+				c = V(kotX + kier.X * 2.5, c.Y, osZ + kier.Z * 2.5)
+			end
+			if wolneMiejsce(c, 1.8) then
+				break
+			end
+			c = c - s.wglab * 0.45 - V(0, 0, wBok * 0.3)
+		end
+		local spod = gruntPodBryla(CF(c) * plasko, o.Size, P.bruk)
+		local zwloka = 0
+		if klL then
+			local l = klL:PointToObjectSpace(V(c.X, klL.Position.Y, c.Z))
+			local hx, hy = rozm.X / 2, rozm.Y / 2
+			if abs(l.X) < hx + 0.75 and abs(l.Y) < hy + 0.75 then
+				local na = klL:PointToWorldSpace(V(clamp(l.X, -hx + 0.3, hx - 0.3), clamp(l.Y, -hy + 0.3, hy - 0.3), 0))
+				c = V(na.X, c.Y, if abs(na.Z - osZ) < 2.15 then osZ + wBok * 2.15 else na.Z)
+				spod = klL.Position.Y + rozm.Z / 2
+				zwloka = 0.25
+			end
+		end
+		cele[i] = { c = c, spod = spod, zwloka = zwloka, plasko = plasko, r1 = r1, r2 = r2, r3 = r3 }
+	end
+	s.cele, s.celeDla = cele, klL
+	return cele
+end
+
+-- łańcuchy puszczają od krzyża na boki i opadają ogniwo po ogniwie; `dt` = czas od puszczenia w s. Każde ogniwo
+-- spada z własnej wysokości, koziołkuje, odbija się raz i kładzie płasko w swoim miejscu spoczynku (celeOgniw)
+local function zrzucLancuchy(brama: Folder, dt: number, klL: CFrame?)
+	local s = stan(brama)
+	local krzyz = s.zawieszenie
+	local cele = celeOgniw(brama, s, klL)
+	for i, og in s.ogniwa do
+		local o, cf0 = og[1] :: BasePart, og[2] :: CFrame
+		local cel = cele[i]
+		local r1, r2, r3 = cel.r1, cel.r2, cel.r3
+		local p0 = cf0.Position
+		local lezy = o.Size.Z / 2 + 0.03
+		local odl = (V(0, p0.Y, p0.Z) - V(0, krzyz.Y, krzyz.Z)).Magnitude
+		local tau = dt - (0.03 + 0.055 * odl + 0.07 * r1) - cel.zwloka
+		if tau <= 0 then
+			o.CFrame = cf0
+		else
+			local h0 = math.max(0.05, p0.Y - cel.spod - lezy)
+			local tl = math.sqrt(2 * h0 / 55)
+			local ul = clamp(tau / tl, 0, 1)
+			local h = odbij(tau, h0, 55, 0.3)
+			local koziol = cf0.Rotation * ANG(tau * 7 * (r1 - 0.5), tau * 5 * (r2 - 0.5), tau * 8 * (r3 - 0.5))
+			local poz = V(p0.X, 0, p0.Z):Lerp(V(cel.c.X, 0, cel.c.Z), ul)
+			local cf = CF(poz.X, cel.spod + lezy + h, poz.Z) * koziol:Lerp(cel.plasko, wej(ul))
+			local d = dolBryly(cf, o.Size / 2) -- koziołkujące ogniwo nie wchodzi rogiem w podłoże
+			o.CFrame = if d < cel.spod then cf + V(0, cel.spod - d, 0) else cf
 		end
 	end
 end
@@ -800,228 +1371,618 @@ local KOLOR_CIOSU = { Color3.fromHex("FFD23F"), Color3.fromHex("FF8A1F"), Color3
 
 -- ===== ujęcia =====
 local zrob: { [number]: () -> any } = {}
+-- zestaw światła każdego ujęcia (SWIATLA)
+local SWIATLO_UJEC = { "swit", "swit", "swit", "swit", "swit", "swit", "las", "las", "plac", "plac", "las", "las", "las", "swit" }
 
--- 1 · 0,0–3,0 · plac o świcie, kot tyłem z kluczem przed zamkniętą bramą
+-- klip kota z gry (swiat/brama_klodka/zrodla/KotScenki.luau, KLIPY_KOTA.wisi): wisi na kluczu, nogi kopią na zmianę
+local KLIP_WISI: any = {
+	petla = 0.44,
+	{ 0, { Head = { 16, 0, 0 }, UpperTorso = { 4, 0, 0 }, RightUpperLeg = { 24, 0, 6 }, LeftUpperLeg = { -14, 0, -6 },
+		RightLowerLeg = { -30, 0, 0 }, LeftLowerLeg = { -10, 0, 0 } } },
+	{ 0.22, { Head = { 16, 8, 0 }, UpperTorso = { 4, 10, 0 }, RightUpperLeg = { -14, 0, 6 }, LeftUpperLeg = { 26, 0, -6 },
+		RightLowerLeg = { -10, 0, 0 }, LeftLowerLeg = { -34, 0, 0 } } },
+	{ 0.44, { Head = { 16, 0, 0 }, UpperTorso = { 4, 0, 0 }, RightUpperLeg = { 24, 0, 6 }, LeftUpperLeg = { -14, 0, -6 },
+		RightLowerLeg = { -30, 0, 0 }, LeftLowerLeg = { -10, 0, 0 } } },
+}
+
+-- gwiazdka błysku: dwa skrzyżowane neonowe pręty zwrócone do kamery; u = 0..1 przebieg, poza zakresem niewidoczna
+local function gwiazdka(rozmiar: number, kolor: string?): (number, Vector3) -> ()
+	local a = blok(A.scena(), "Gwiazdka", V(0.05, 1, 0.05), CF(0, -50, 0), kolor or "FFF6C8", Enum.Material.Neon)
+	local b = blok(A.scena(), "Gwiazdka", V(0.05, 1, 0.05), CF(0, -50, 0), kolor or "FFF6C8", Enum.Material.Neon)
+	local c = blok(A.scena(), "Gwiazdka", V(0.3, 0.3, 0.3), CF(0, -50, 0), "FFFFFF", Enum.Material.Neon, Enum.PartType.Ball)
+	local l = Instance.new("PointLight")
+	l.Color = Color3.fromHex(kolor or "FFF6C8")
+	l.Range = rozmiar * 5
+	l.Brightness = 0
+	l.Parent = c
+	a.Transparency, b.Transparency, c.Transparency = 1, 1, 1
+	return function(u: number, poz: Vector3)
+		if u <= 0 or u >= 1 then
+			a.Transparency, b.Transparency, c.Transparency = 1, 1, 1
+			l.Brightness = 0
+			return
+		end
+		local s = sin(u * math.pi)
+		local kam = workspace.CurrentCamera.CFrame
+		local baza = CFrame.lookAt(poz, poz - kam.LookVector, kam.UpVector) * ANG(0, 0, rad(40 * u))
+		a.Size = V(0.07 * rozmiar, 2.4 * rozmiar * s, 0.07 * rozmiar)
+		b.Size = V(0.07 * rozmiar, 1.5 * rozmiar * s, 0.07 * rozmiar)
+		c.Size = V(1, 1, 1) * 0.34 * rozmiar * s
+		a.CFrame = baza
+		b.CFrame = baza * ANG(0, 0, rad(90))
+		c.CFrame = CF(poz)
+		a.Transparency, b.Transparency, c.Transparency = 0.05, 0.05, 0.1
+		l.Brightness = 2.5 * s
+	end
+end
+
+-- klucz Lasu z gry jako zakotwiczony rekwizyt ustawiany co klatkę: zwraca model, funkcję „ustaw siatkę w cf” długość i rozmiar siatki.
+-- Siatka: +Y = główka (żołądź), −Y = pióro
+local function nowyKlucz(): (Model, (CFrame) -> (), number, Vector3)
+	local m = A.rekwizyt("klucz_las", U.skalaKlucza)
+	local siatka = (m.PrimaryPart or m:FindFirstChildWhichIsA("BasePart", true)) :: BasePart
+	local rel = siatka.CFrame:ToObjectSpace(m:GetPivot())
+	local h = Instance.new("Highlight") -- delikatna złota poświata, żeby ciemny klucz czytał się na tle kłódki
+	h.FillColor = Color3.fromHex("FFD060")
+	h.FillTransparency = 0.72
+	h.OutlineColor = Color3.fromHex("FFE9A8")
+	h.OutlineTransparency = 0.35
+	h.DepthMode = Enum.HighlightDepthMode.Occluded
+	h.Parent = m
+	return m, function(cf: CFrame)
+		m:PivotTo(cf * rel)
+	end, siatka.Size.Y, siatka.Size
+end
+
+-- kłódka wychylona wokół zawieszenia (bok = kołysanie wzdłuż muru, przod = ku widzowi; stopnie) i opuszczona o dy
+local function klodkaCF(s: any, bok: number?, przod: number?, dy: number?): CFrame
+	return CF(s.zawieszenie) * ANG(rad(bok or 0), 0, rad(przod or 0)) * CF(-s.zawieszenie) * CF(0, dy or 0, 0) * s.Klodka
+end
+-- kłódka po upadku: leży płasko obok pasa, którym kot spada i wchodzi w bramę (U.klodka6 = przesunięcie i obrót),
+-- na prawdziwym bruku — to samo miejsce w ujęciach 6 i 14
+local function klodkaLezy(s: any, rozm: Vector3): CFrame
+	local kl = klodkaCF(s, 0, 3, -0.22)
+	local D = U.klodka6
+	local cf = CF(kl.Position.X + D[1], P.bruk, kl.Position.Z + D[2]) * ANG(0, rad(D[3]), 0) * ANG(rad(-90), 0, 0)
+	return polozNa(cf, rozm / 2, gruntPodBryla(cf, rozm, P.bruk))
+end
+-- dziurka w układzie kłódki (przód kłódki = lokalne −Z)
+local function dziurkaL(brama: Folder): Vector3
+	local dz = (brama :: any).Klodka:FindFirstChild("Dziurka") :: Attachment?
+	return if dz then dz.Position else V(0, -0.38, -0.62)
+end
+-- klucz w dziurce: pióro w głąb kłódki, główka ku widzowi; wysun = ile wysunięty, obrot = obrót wokół trzonu (stopnie)
+local function kluczWDziurce(kl: CFrame, dzL: Vector3, dl: number, wysun: number, obrot: number): CFrame
+	return kl * CFrame.fromMatrix(dzL + V(0, 0, -(dl / 2 - U.wsunKlucza + wysun)), V(0, -1, 0), V(0, 0, -1))
+		* ANG(0, rad(obrot), 0)
+end
+
+-- łańcuchy drżą (każde ogniwo po swojemu); sila 0..1
+local function drzenieLancuchow(s: any, t: number, sila: number)
+	for i, og in s.ogniwa do
+		if sila <= 0 then
+			og[1].CFrame = og[2]
+		else
+			local f = sin(t * 47 + i * 1.7) * sila
+			local h = sin(t * 31 + i * 2.9) * sila
+			og[1].CFrame = og[2] * CF(0, h * 0.04, f * 0.05) * ANG(rad(f * 6), rad(h * 3), rad(h * 5))
+		end
+	end
+end
+
+-- chmurka kurzu (ParticleEmitter w punkcie); odpalamy :Emit(n)
+local function kurz(poz: Vector3, kolor: Color3?, rozm: number?): ParticleEmitter
+	local p = blok(A.scena(), "Kurz", V(0.2, 0.2, 0.2), CF(poz), "FFFFFF")
+	p.Transparency = 1
+	local e = Instance.new("ParticleEmitter")
+	e.Rate = 0
+	e.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	e.Color = ColorSequence.new(kolor or Color3.fromRGB(226, 214, 196))
+	e.LightEmission = 0.15
+	e.LightInfluence = 1
+	local r = rozm or 1
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5 * r), NumberSequenceKeypoint.new(1, 2.2 * r) })
+	e.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 1) })
+	e.Lifetime = NumberRange.new(0.7, 1.3)
+	e.Speed = NumberRange.new(1.5, 4)
+	e.SpreadAngle = Vector2.new(180, 60)
+	e.EmissionDirection = Enum.NormalId.Top
+	e.Acceleration = V(0, 1.2, 0)
+	e.Drag = 2.5
+	e.Rotation = NumberRange.new(0, 360)
+	e.RotSpeed = NumberRange.new(-40, 40)
+	e.Parent = p
+	return e
+end
+
+-- chwyt klucza w prawej łapie: główka-żołądź w pięści, trzon z piórem na przedłużeniu łapy (jak różdżka)
+local function kluczWLapie(k: any, dl: number): CFrame
+	return fk(k, "RightHand") * CF(0, -(dl / 2 - U.chwytOdGlowki) - 0.05, 0)
+end
+
+-- dekoracje miasteczka zasłaniające kadr: chowane na czas ujęcia (U.zrob przywraca przed następnym)
+local schowane: { { any } } = {}
+local function schowaj(srodek: Vector3, rozmiar: Vector3, las: boolean?)
+	-- las = true: chowa latarnie, drzewa i krzaki pasa leśnego sprzed obiektywu (ziemia, ścieżka i trawa zostają),
+	-- inaczej elementy miasteczka
+	local miasto = workspace:FindFirstChild(if las then "LasPasJasnyPodglad" else "MiasteczkoJasnePodglad")
+	for _, cz in workspace:GetPartBoundsInBox(CF(srodek), rozmiar) do
+		local wysoki = cz.Position.Y + cz.Size.Y / 2 > srodek.Y - rozmiar.Y / 2 + 1.2
+		local latarnia = cz.Parent ~= nil and cz.Parent.Name == "Latarnie"
+		if miasto and cz:IsDescendantOf(miasto) and (not las or (math.max(cz.Size.X, cz.Size.Z) <= 6 and (wysoki or latarnia))) then
+			table.insert(schowane, { cz, cz.Transparency })
+			cz.Transparency = 1
+		end
+	end
+end
+local function odkryj()
+	for _, x in schowane do
+		x[1].Transparency = x[2]
+	end
+	table.clear(schowane)
+end
+
+-- 1 · 0,0–3,5 · HAK: cała brama w łańcuchach z kłódką, mały kot 3/4 od tyłu; łańcuchy drgają, kot podnosi klucz,
+-- ogląda go (błysk) i znów patrzy na kłódkę
 zrob[1] = function()
 	local brama = bramaA()
-	przywroc(brama)
-	local k = kot(P.kot1, P.kot1 + V(10, 0, 0))
-	local klucz = A.rekwizyt("klucz_las", U.skalaKlucza)
-	k:przypnij(klucz, "RightHand", U.chwytKlucza1)
-	local glint = blysk(Vector3.zero, 0.9, "FFF2B0")
+	local s = przywroc(brama)
+	local k = kot(gruntStop(U.kot1[1]), U.kot1[2])
+	local oczy = oczyKota(k)
+	local _, ustawKlucz, dl = nowyKlucz()
+	local gw = gwiazdka(1.0)
+	lvKota(k:czesc("Head"), 1, k.gora + 0.75)
 	local _, kow = kowalPrzyKowadle()
 	local _, krol = krolNaTronie()
 	local _, mag = magNadKsiega()
-	local s = przywroc(brama)
+	local K = U.kam1
 	return {
-		czas = 3.0,
-		gladko = true,
+		czas = 3.5,
 		kamera = {
-			{ t = 0, poz = V(48.6, 401.0, 4801.6), cel = V(64, 404.4, 4800), fov = 40 },
-			{ t = 1.5, poz = V(50.8, 401.4, 4801.2), cel = V(64, 404.8, 4800), fov = 38 },
-			{ t = 3.0, poz = V(52.8, 402.0, 4800.9), cel = V(64, 405.2, 4800), fov = 36 },
+			{ t = 0, poz = K[1], cel = K[2], fov = K[5] },
+			{ t = 3.5, poz = K[3], cel = K[4], fov = K[6] },
 		},
 		klatka = function(t: number)
+			local unies = back(przedz(t, 1.55, 2.15), 1.4) - 0.1 * imp(t, 1.4, 0.2) -- zamach w dół, potem w górę
+			local naKlucz = g(przedz(t, 1.9, 2.25)) * (1 - g(przedz(t, 2.65, 2.85))) -- wzrok na klucz
+			local doKamery = g(przedz(t, 2.7, 2.95)) * (1 - g(przedz(t, 3.25, 3.5))) -- zerknięcie do widza
+			local zryw = imp(t, 0.95, 0.5) -- drgnięcie na szczęk łańcuchów
+			k:przesun(CF(0, -0.05 * zryw, 0))
 			k:poza(A.dodaj(zycieKota(t), {
-				RightUpperArm = { 38, 0, 24 },
-				RightLowerArm = { 58, 0, 0 },
-				RightHand = { 0, 0, 0 },
-				LeftUpperArm = { 4, 0, -6 },
-				Head = { 8 + sin(t * 1.1) * 2, -6, 0 },
+				RightUpperArm = { 20 + 122 * unies, 0, 6 + 20 * unies },
+				RightLowerArm = { 66 - 56 * unies, 0, 0 },
+				LeftUpperArm = { 4 + 10 * zryw, 0, -6 - 8 * zryw },
+				UpperTorso = { -2 + 4 * naKlucz, -8 * naKlucz - 18 * doKamery, 0 },
+				Head = { 22 + 12 * naKlucz - 24 * doKamery + sin(t * 1.1) * 1.5, -14 * naKlucz - 52 * doKamery, 0 },
+				LeftEar = { -18 * zryw, 0, 0 },
+				RightEar = { -18 * zryw, 0, 0 },
+				Tail = { 10 * naKlucz, 0, 0 },
 			}))
+			oczy(mruganie(t, { 0.55, 2.4, 3.05 }), 1 + 0.12 * zryw)
+			local cfK = kluczWLapie(k, dl)
+			ustawKlucz(cfK)
+			gw(przedz(t, 2.25, 2.8), (cfK * CF(0, -dl / 2 + 0.1, 0)).Position)
 			kow(t)
 			krol(t)
 			mag(t)
-			-- łańcuch drga w 1,5 s
-			local d = przedz(t, 1.5, 2.1)
-			if d > 0 and d < 1 then
-				local a = sin(d * 40) * (1 - d) * 0.6
-				brama.LancuchA:PivotTo(s.LancuchA * ANG(0, 0, rad(a)))
-				brama.LancuchB:PivotTo(s.LancuchB * ANG(0, 0, rad(-a)))
-				brama.Klodka.CFrame = s.Klodka * ANG(0, 0, rad(a * 4))
-			end
-			-- błysk na kluczu w 2,3 s
-			local kp = klucz:GetPivot().Position
-			glint(przedz(t, 2.3, 2.75))
-			local bl = A.scena():FindFirstChild("Blysk") :: BasePart?
-			if bl then
-				bl.CFrame = CF(kp + V(0, 0.7, 0))
-			end
+			-- łańcuchy szczękają 0,9–1,7 s, kłódka się kołysze
+			drzenieLancuchow(s, t, imp(t, 0.9, 0.8))
+			brama.Klodka.CFrame = klodkaCF(s, 5 * drg(t, 0.95, 9, 2.2), 2.5 * drg(t, 0.95, 7, 2.5))
 		end,
 	}
 end
 
--- 2 · 3,0–3,67 · król śpi na tronie
+-- 2 · 3,5–4,7 · król śpi na tronie (korona na oczach)
 zrob[2] = function()
 	local k, krol = krolNaTronie()
 	local cfT = CFrame.lookAt(P.tron, P.tron + V(-1, 0, 0.55))
 	local glowa = k:czesc("Head").Position
-	local przod = (cfT * CF(0.6, 0, -6.2)).Position
+	local przod = (cfT * CF(U.kam2[1], 0, U.kam2[2])).Position
+	local p0 = V(przod.X, glowa.Y + U.kam2[3], przod.Z)
+	local cel = glowa + V(0, U.kam2[4], 0)
 	return {
-		czas = 0.67,
+		czas = 1.2,
 		kamera = {
-			{ t = 0, poz = V(przod.X, glowa.Y - 0.4, przod.Z), cel = glowa - V(0, 0.35, 0), fov = 38 },
-			{ t = 0.67, poz = V(przod.X, glowa.Y - 0.3, przod.Z) + (glowa - przod).Unit * 0.5, cel = glowa - V(0, 0.3, 0), fov = 37 },
+			{ t = 0, poz = p0, cel = cel, fov = U.kam2[5] },
+			{ t = 1.2, poz = p0 + (cel - p0).Unit * 0.45, cel = cel, fov = U.kam2[5] - 1 },
 		},
 		klatka = function(t: number)
-			krol(t + 0.4)
+			krol(t + 0.25)
 		end,
 	}
 end
 
--- 3 · 3,67–4,33 · kowal chrapie z policzkiem na kowadle
+-- 3 · 4,7–5,9 · kowal chrapie z policzkiem na kowadle
 zrob[3] = function()
-	local k, kow = kowalPrzyKowadle()
-	local glowa = k:czesc("Head").Position
+	local _, kow = kowalPrzyKowadle()
 	local kp = P.kowadlo
+	local K = U.kam3
 	return {
-		czas = 0.66,
+		czas = 1.2,
 		kamera = {
-			{ t = 0, poz = kp + V(-0.6, 3.5, 6.6), cel = kp + V(1.7, 2.6, 0), fov = 44 },
-			{ t = 0.66, poz = kp + V(-0.45, 3.45, 6.1), cel = kp + V(1.7, 2.6, 0), fov = 43 },
+			{ t = 0, poz = kp + K[1], cel = kp + K[2], fov = K[3] },
+			{ t = 1.2, poz = kp + K[1] + (K[2] - K[1]).Unit * 0.4, cel = kp + K[2], fov = K[3] - 1 },
 		},
 		klatka = function(t: number)
-			kow(t + 0.2)
+			kow(t + 0.1)
 		end,
-		_ = glowa,
 	}
 end
 
--- 4 · 4,33–5,0 · mag śpi z twarzą w księdze; ostatnie klatki szarpnięcie w bok
+-- 4 · 5,9–7,0 · mag śpi z twarzą w księdze, kapelusz unosi się z oddechem
 zrob[4] = function()
-	local m, mag = magNadKsiega()
+	local _, mag = magNadKsiega()
 	local pp = P.pulpit
 	local kier = (CFrame.lookAt(pp, pp + V(1, 0, -0.35))).LookVector
 	local bok = kier:Cross(V(0, 1, 0))
-	local cel = pp + V(0, 3.7, 0) + kier * 1.1
-	local poz = cel + bok * 5.2 - kier * 1.8 + V(0, 0.9, 0)
-	local _ = m
+	local K = U.kam4
+	local cel = pp + V(0, K[1], 0) + kier * K[2]
+	local poz = cel + bok * K[3] - kier * K[4] + V(0, K[5], 0)
 	return {
-		czas = 0.67,
+		czas = 1.1,
 		kamera = {
-			{ t = 0, poz = poz, cel = cel, fov = 38 },
-			{ t = 0.53, poz = poz + bok * -0.3, cel = cel, fov = 37 },
-			{ t = 0.67, poz = poz + bok * -0.6, cel = cel + bok * 7 + kier * 3, fov = 37 },
+			{ t = 0, poz = poz, cel = cel, fov = K[6] },
+			{ t = 1.1, poz = poz + (cel - poz).Unit * 0.4, cel = cel, fov = K[6] - 1 },
 		},
 		klatka = function(t: number)
-			mag(t + 0.5)
+			mag(t + 0.35)
 		end,
 	}
 end
 
--- poza stawu jako obrót o `kat` stopni wokół osi `os` (układ stawu) → { rx, ry, rz } dla Aktor:poza
-local function obrotDloni(os: Vector3, kat: number): { number }
-	local rx, ry, rz = CFrame.fromAxisAngle(os.Unit, rad(kat)):ToEulerAnglesXYZ()
-	return { math.deg(rx), math.deg(ry), math.deg(rz) }
+-- wspólne dla 5 i 6: kot wiszący na kluczu wbitym w kłódkę. Zwraca stan z funkcją `wis(t, kl, extra)`, która
+-- ustawia pozę wiszenia, przykleja łapy do chwytu klucza i zwraca punkt chwytu
+local function kotNaKluczu(brama: Folder, s: any): any
+	local dzL = dziurkaL(brama)
+	local klucz, ustawKlucz, dl, rozmKlucza = nowyKlucz()
+	local chwytL = dzL + V(0, 0, -(dl - U.wsunKlucza - U.chwytOdGlowki)) -- punkt chwytu w układzie kłódki
+	local gp0 = s.Klodka * chwytL
+	local stoi = gruntStop(V(gp0.X - 1.2, P.bruk, gp0.Z))
+	local k = kot(stoi, stoi + V(10, 0, 0))
+	k.podpora = false -- pomiary wiszenia bez podpierania nóg
+	local w: any = { k = k, klucz = klucz, ustawKlucz = ustawKlucz, dl = dl, dzL = dzL, chwytL = chwytL, gp0 = gp0, rozmKlucza = rozmKlucza }
+	local function rece(rz: number): any
+		return {
+			RightUpperArm = { U.wisiRx, 0, -rz },
+			LeftUpperArm = { U.wisiRx, 0, rz },
+			RightLowerArm = { U.wisiLokiec, 0, 0 },
+			LeftLowerArm = { U.wisiLokiec, 0, 0 },
+		}
+	end
+	local function srodekLap(): Vector3
+		return (fk(k, "RightHand").Position + fk(k, "LeftHand").Position) / 2
+	end
+	-- kąt zbieżności ramion, przy którym łapy stykają się na trzonie klucza
+	local rz = 0
+	for a = 0, 70, 2 do
+		k:poza(rece(a))
+		rz = a
+		if abs((fk(k, "RightHand").Position - fk(k, "LeftHand").Position):Dot(k.baza.RightVector)) < 0.62 then
+			break
+		end
+	end
+	w.rz = rz
+	-- baza kota tak, żeby przy wiszeniu w spoczynku łapy trafiały w chwyt; H = o ile kot wisi nad ziemią
+	for _ = 1, 2 do -- dwa przejścia: płyty bruku pod bramą mają różną wysokość
+		k:przesun(CF())
+		k:poza(A.dodaj(KLIP_WISI[1][2], rece(rz)))
+		local d = gp0 - srodekLap()
+		local pod = gruntStop(V(k.baza.Position.X + d.X, P.bruk, k.baza.Position.Z + d.Z))
+		k:ustaw(pod, pod + V(10, 0, 0))
+	end
+	k:przesun(CF())
+	k:poza(A.dodaj(KLIP_WISI[1][2], rece(rz)))
+	w.H = (gp0 - srodekLap()).Y
+	k.podpora = true
+	function w.poza(t: number, extra: any?): any
+		return A.dodaj(A.klip(KLIP_WISI, t * U.tempoWisi), rece(rz), extra or {})
+	end
+	-- kot wisi: `gp` = chwyt (świat), `wahZ` = wahnięcie przód–tył, `wahX` = wahnięcie na boki (stopnie)
+	function w.przyklej(gp: Vector3, wahZ: number, wahX: number)
+		k:przesun(CF(0, w.H, 0))
+		local m = srodekLap()
+		local cf = k.korzen.CFrame + (gp - m)
+		k.korzen.CFrame = CF(gp) * ANG(rad(wahX), 0, rad(wahZ)) * CF(-gp) * cf
+	end
+	return w
 end
 
--- 5 · 5,0–6,0 · łapa wkłada klucz w kłódkę, obrót, kłódka odskakuje (5,9)
+-- 5 · 7,0–10,0 · KLUCZ: przysiad, skok, klucz wbija się w dziurkę, kot wisi i macha nogami, zerka do kamery,
+-- szarpie — klucz się obraca, klik
 zrob[5] = function()
 	local brama = bramaA()
 	local s = przywroc(brama)
-	local kl = s.Klodka :: CFrame
-	local dziurka = V(kl.Position.X - 0.55, kl.Position.Y - 0.45, kl.Position.Z)
-	local k = kot(V(dziurka.X - 1.95, P.ziemiaMiasta, 4800 - 0.86), V(dziurka.X + 5, P.ziemiaMiasta, 4800 - 0.86))
-	local klucz = A.rekwizyt("klucz_las", U.skalaKlucza)
+	local w = kotNaKluczu(brama, s)
+	local k, dl, dzL = w.k, w.dl, w.dzL
+	local oczy = oczyKota(k)
 	lvKota(k:czesc("Head"), 1, k.gora + 0.75)
-	local osObrotu = V(0, 1, 0) -- oś obrotu klucza w układzie stawu nadgarstka (kalibracja niżej)
-	local function poza(t: number)
-		local w = g(przedz(t, 0.0, 0.35)) -- wsunięcie
-		local obr = g(przedz(t, 0.45, 0.75)) -- obrót klucza
-		local cof = g(przedz(t, 0.9, 1.0))
-		k:poza(A.dodaj(zycieKota(t, 0.6), {
-			RightUpperArm = { 70 + 20 * w - 15 * cof, 0, 4 },
-			RightLowerArm = { 10 - 10 * w, 0, 0 },
-			RightHand = obrotDloni(osObrotu, 90 * obr),
-			UpperTorso = { -6 * w, -8, 0 },
-			Head = { 12, -4, 0 },
-		}))
-	end
-	-- chwyt liczony z pozy pełnego wsunięcia (0,4 s): trzon klucza poziomo wzdłuż +X, pióro (koniec −Y siatki)
-	-- w dziurce kłódki, uchwyt w łapie — klucz z gry ma inne proporcje niż dawny zastępczy
-	poza(0.4)
-	task.wait()
-	task.wait()
-	do
-		local reka = k:czesc("RightHand") :: BasePart
-		local siatka = (klucz.PrimaryPart or klucz:FindFirstChildWhichIsA("BasePart", true)) :: BasePart
-		local cel = CFrame.fromMatrix(dziurka - V(siatka.Size.Y / 2 - 0.05, 0, 0), V(0, 0, 1), V(-1, 0, 0))
-		local off = klucz:GetPivot():ToObjectSpace(siatka.CFrame)
-		k:przypnij(klucz, "RightHand", reka.CFrame:ToObjectSpace(cel * off:Inverse()))
-		local staw = reka:FindFirstChildOfClass("Motor6D") :: Motor6D
-		osObrotu = staw.C1:VectorToObjectSpace(reka.CFrame:VectorToObjectSpace(V(1, 0, 0)))
-	end
+	local _, krol = krolNaTronie()
+	local dz0 = s.dziurka :: Vector3
+	schowaj(V(dz0.X - 0.4, P.ziemiaMiasta + 2.6, dz0.Z + 6.4), V(5, 4.6, 4.4))
+	local isk = iskry(dz0 - s.wglab * 0.15, Color3.fromRGB(255, 226, 140), 9)
+	local gw = gwiazdka(1.3)
+	local STOI = { RightUpperArm = { 64, 0, 4 }, RightLowerArm = { 44, 0, 0 }, LeftUpperArm = { 10, 0, -8 },
+		Head = { 24, 0, 0 } }
+	local PRZYSIAD = { LowerTorso = { 0, 0, 0, -0.3 }, UpperTorso = { -20, 0, 0 }, RightUpperLeg = { 46, 0, 0 },
+		LeftUpperLeg = { 46, 0, 0 }, RightLowerLeg = { -70, 0, 0 }, LeftLowerLeg = { -70, 0, 0 }, RightFoot = { 24, 0, 0 },
+		LeftFoot = { 24, 0, 0 }, RightUpperArm = { 38, 0, 6 }, LeftUpperArm = { -34, 0, -10 }, RightLowerArm = { 64, 0, 0 },
+		LeftLowerArm = { 16, 0, 0 }, Head = { 30, 0, 0 }, LeftEar = { -22, 0, 0 }, RightEar = { -22, 0, 0 } }
+	local WYSKOK = { RightUpperArm = { U.wisiRx + 20, 0, -w.rz * 0.5 }, LeftUpperArm = { U.wisiRx + 10, 0, w.rz * 0.5 },
+		UpperTorso = { 8, 0, 0 }, RightUpperLeg = { -16, 0, 0 }, LeftUpperLeg = { -16, 0, 0 }, RightFoot = { -24, 0, 0 },
+		LeftFoot = { -24, 0, 0 }, Head = { 22, 0, 0 }, Tail = { -20, 0, 0 } }
+	local T = U.t5 -- { przysiad, wybicie, wbicie, zerknięcie, szarpnięcie, klik }
+	local K = U.kam5
 	return {
-		czas = 1.0,
+		czas = 3.0,
 		kamera = {
-			{ t = 0, poz = dziurka + V(-1.9, 0.35, 3.6), cel = dziurka + V(-0.5, 0.1, 0), fov = 36 },
-			{ t = 1.0, poz = dziurka + V(-1.6, 0.4, 3.1), cel = dziurka + V(-0.4, 0.2, 0), fov = 34 },
+			{ t = 0, poz = dz0 + K[1], cel = dz0 + K[2], fov = K[7] },
+			{ t = T[2], poz = dz0 + K[1], cel = dz0 + K[2], fov = K[7] },
+			{ t = T[3] + 0.2, poz = dz0 + K[3], cel = dz0 + K[4], fov = K[7] },
+			{ t = 3.0, poz = dz0 + K[5], cel = dz0 + K[6], fov = K[7] },
 		},
 		klatka = function(t: number)
-			local obr = g(przedz(t, 0.45, 0.75))
-			poza(t)
-			-- kłódka: drgnięcie przy obrocie, odskok w 0,9 s
-			local u = t - 0.9
-			if u > 0 then
-				local h = 2.2 * u - 0.5 * 30 * u * u
-				brama.Klodka.CFrame = CF(V(-1.6 * u, h, 0.6 * u)) * kl * ANG(rad(-160 * u), 0, rad(90 * u))
+			krol(t + 1.1)
+			-- kłódka: szarpnięcie przy wbiciu klucza, kołysanie pod ciężarem kota, po kliku opada na kabłąku
+			local klik = t - T[6]
+			local opad = if klik > 0 then 0.22 * wyj(klik / 0.12) + 0.05 * drg(t, T[6], 30, 9) else 0
+			local kl = klodkaCF(s, 3 * drg(t, T[5], 16, 5), 4 * drg(t, T[3], 8.5, 2.4) + (if klik > 0 then 3 else 0), -opad)
+			brama.Klodka.CFrame = kl
+			local obrot = 90 * back(przedz(t, T[5] + 0.05, T[6]), 2.2)
+			local wysun = U.wysun5 * (1 - wej(przedz(t, T[3] - 0.2, T[3])))
+			local cfSocket = kluczWDziurce(kl, dzL, dl, wysun, obrot)
+			local gp = kl * w.chwytL
+			if t < T[3] then
+				-- ziemia → skok
+				local uP = g(przedz(t, T[1], T[2]))
+				local uW = przedz(t, T[2], T[3])
+				local poza = A.miesz(STOI, PRZYSIAD, uP)
+				if uW > 0 then
+					poza = A.miesz(A.miesz(PRZYSIAD, WYSKOK, wyj(clamp(uW / 0.55, 0, 1))), w.poza(t - T[3]), g(przedz(uW, 0.55, 1)))
+				end
+				k:poza(A.dodaj(zycieKota(t, 0.7), poza))
+				-- kot stoi i skacze o `wysun` dalej od kłódki: klucz trzyma za główkę do końca, a wbija go pchnięciem ciała
+				k:przesun(CF(0, w.H * (1 - (1 - uW) ^ 2), wysun))
+				local wLapie = kluczWLapie(k, dl)
+				w.ustawKlucz(wLapie:Lerp(cfSocket, g(przedz(uW, 0.62, 1))))
+				oczy(mruganie(t, { T[1] - 0.05 }), 1)
 			else
-				local d = obr * (1 - obr) * 4
-				brama.Klodka.CFrame = kl * ANG(0, 0, rad(sin(t * 60) * 3 * d))
+				local tt = t - T[3]
+				local zerk = g(przedz(t, T[4], T[4] + 0.22)) * (1 - g(przedz(t, T[5] - 0.2, T[5])))
+				local szarp = przedz(t, T[5], T[6])
+				local poKliku = g(przedz(t, T[6], T[6] + 0.15))
+				-- nogi do góry na zamach szarpnięcia, potem wracają do kopania
+				local zamach = imp(t, T[5] - 0.08, 0.3)
+				k:poza(A.dodaj(zycieKota(t, 0.7), w.poza(tt, {
+					Head = { -32 * zerk + 12 * poKliku, -48 * zerk, 0 },
+					UpperTorso = { 0, -14 * zerk + 22 * sin(szarp * math.pi), 0 },
+					LeftEar = { -20 * zerk + 10 * poKliku, 0, -16 * zerk },
+					RightEar = { -20 * zerk + 10 * poKliku, 0, 16 * zerk },
+					RightUpperLeg = { 46 * zamach, 0, 0 },
+					LeftUpperLeg = { 46 * zamach, 0, 0 },
+				})))
+				-- wahadło po wbiciu (przód–tył) i skręt ciała przy szarpnięciu (na boki)
+				local wahZ = -15 * drg(t, T[3], 8.5, 2.0)
+				local wahX = -12 * imp(t, T[5] - 0.12, 0.2) + 30 * back(szarp, 2.0) * (1 - poKliku * 0.6)
+					+ 8 * drg(t, T[6], 10, 3)
+				w.przyklej(gp, wahZ, wahX)
+				w.ustawKlucz(cfSocket)
+				oczy(mruganie(t, { T[4] + 0.3, T[4] + 0.5 }), 1 + 0.25 * poKliku)
 			end
+			gw(przedz(t, T[6], T[6] + 0.4), (kl * (dzL + V(0, 0, -0.2))))
+			-- łańcuchy: szczęk przy wbiciu, po kliku narastające drżenie
+			drzenieLancuchow(s, t, 0.7 * imp(t, T[3], 0.5) + 0.9 * przedz(t, T[6] + 0.05, 3.0))
 		end,
-		wstrzasy = { { 0.9, 0.05, 0.15 } },
+		zdarzenia = {
+			{ t = T[3], fn = function()
+				isk:Emit(14)
+			end },
+			{ t = T[6], fn = function()
+				isk:Emit(26)
+			end },
+		},
+		wstrzasy = { { T[3], 0.06, 0.2 }, { T[6], 0.09, 0.25 } },
 	}
 end
 
--- 6 · 6,0–7,0 · łańcuchy spadają, brama się rozwiera, światło i Las; kot wbiega
+-- 6 · 10,0–13,5 · BRAMA: kłódka puszcza, kot spada na ziemię, łańcuchy opadają ogniwo po ogniwie, wrota rozchodzą
+-- się powoli do środka, światło wschodu zalewa plac; kot wstaje, rzuca klucz przez ramię i wchodzi w światło
 zrob[6] = function()
 	local brama = bramaA()
-	przywroc(brama)
-	brama.Klodka.Transparency = 1
-	local start = V(60.2, P.ziemiaMiasta, 4800)
-	local k = kot(start, start + V(10, 0, 0))
-	local swiatlo = blok(A.scena(), "SwiatloZaBrama", V(1, 1, 1), CF(76, 406, 4800), "FFFFFF")
-	swiatlo.Transparency = 1
+	local s = przywroc(brama)
+	local w = kotNaKluczu(brama, s)
+	local k, dl, dzL = w.k, w.dl, w.dzL
+	local oczy = oczyKota(k)
+	lvKota(k:czesc("Head"), 1, k.gora + 0.75)
+	local ziemia = k.grunt :: number
+	local kl0 = klodkaCF(s, 0, 3, -0.22) -- stan po kliku z ujęcia 5
+	local rozm = brama.Klodka.Size
+	local klL = klodkaLezy(s, rozm) -- gdzie kłódka legnie po upadku
+	-- kurz: pod kotem, pod kłódką, pod łańcuchami po obu stronach, w progu
+	local kurzKot = kurz(V(w.gp0.X, ziemia + 0.2, 4800), nil, 1.0)
+	local kurzKl = kurz(klL.Position, nil, 0.9)
+	local kurzL = kurz(V(63.4, ziemia + 0.2, 4803.2), nil, 1.2)
+	local kurzP = kurz(V(63.4, ziemia + 0.2, 4796.8), nil, 1.2)
+	-- pyłki w świetle bramy
+	local pylki = blok(A.scena(), "Pylki", V(1, 7, 9), CF(63.2, ziemia + 3.8, 4800), "FFFFFF")
+	pylki.Transparency = 1
+	local ep = Instance.new("ParticleEmitter")
+	ep.Rate = 0
+	ep.Color = ColorSequence.new(Color3.fromRGB(255, 236, 190))
+	ep.LightEmission = 1
+	ep.Size = NumberSequence.new(0.09)
+	ep.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.2),
+		NumberSequenceKeypoint.new(1, 1) })
+	ep.Lifetime = NumberRange.new(1.5, 2.6)
+	ep.Speed = NumberRange.new(0.6, 1.8)
+	ep.SpreadAngle = Vector2.new(35, 35)
+	ep.EmissionDirection = Enum.NormalId.Left
+	ep.Acceleration = V(0, 0.3, 0)
+	ep.Parent = pylki
+	-- ciepłe światło zza bramy (rośnie z otwarciem)
+	local lampa = blok(A.scena(), "SwiatloZaBrama", V(1, 1, 1), CF(70, ziemia + 5, 4800), "FFFFFF")
+	lampa.Transparency = 1
 	local l = Instance.new("PointLight")
-	l.Color = Color3.fromRGB(255, 214, 150)
-	l.Range = 45
+	l.Color = Color3.fromRGB(255, 208, 140)
+	l.Range = 46
 	l.Brightness = 0
-	l.Shadows = true
-	l.Parent = swiatlo
+	l.Parent = lampa
+	local promienie = Lighting:FindFirstChild("FilmPromienie") :: SunRaysEffect?
+	local kolor = Lighting:FindFirstChild("FilmKolor") :: ColorCorrectionEffect?
+	local baza = U.SWIATLA.swit
+	local SIAD6 = { LeftUpperLeg = { 84, 0, -14 }, RightUpperLeg = { 84, 0, 14 }, LeftLowerLeg = { -6, 0, 0 },
+		RightLowerLeg = { -6, 0, 0 }, LeftFoot = { 10, 0, 0 }, RightFoot = { 10, 0, 0 }, UpperTorso = { 6, 0, 0 },
+		LeftUpperArm = { -34, 0, -14 }, RightUpperArm = { -10, 0, 20 }, LeftLowerArm = { 8, 0, 0 }, RightLowerArm = { 115, 0, 0 },
+		Head = { 26, 0, 0 } }
+	local RZUT = { RightUpperArm = { 160, 0, 46 }, RightLowerArm = { 20, 0, 0 }, UpperTorso = { 6, 14, 0 }, Head = { 8, 0, 0 } }
+	local T = U.t6 -- { kłódka puszcza, wrota od, wrota do, wstaje od, wstaje do, rzut, marsz, biel }
+	local t0 = T[1]
+	local xKot = k.baza.Position.X
+	-- siad: korzeń tak nisko, żeby uda i buty leżały na bruku (podparcie liczy to z brył kota); lewa łapa odchylona
+	-- do tyłu tyle, żeby dłoń oparła się o bruk zamiast w niego wejść
+	k:przesun(CF(0, U.siadDy, 0))
+	k:poza(SIAD6)
+	local siadDy = k.korzen.Position.Y - k.baza.Position.Y
+	local lapaL = brylyKosci(k, { "LeftHand", "LeftLowerArm" }, true)
+	local tylL = 20
+	for a = 20, 88, 2 do
+		tylL = a
+		SIAD6.LeftUpperArm = { -a, 0, -14 }
+		k:poza(SIAD6)
+		if dolKosci(k, lapaL, k.korzen.CFrame) >= ziemia + 0.01 then
+			break
+		end
+	end
+	local H6 = w.H - 0.22 - siadDy -- wysokość spadku do siadu
+	local tLad = t0 + math.sqrt(2 * H6 / 55)
+	local K = U.kam6
+	local rzutStart: CFrame? = nil -- klucz po wyrzuceniu: lot łukiem ku kamerze
 	return {
-		czas = 1.0,
+		czas = 3.5,
 		gladko = true,
 		kamera = {
-			-- kamera daleko za kotem (w zbroi zasłaniał kadr z bliska): kot nisko w kadrze, brama i światło nad nim
-			{ t = 0, poz = V(52.0, 402.6, 4800.9), cel = V(68, 404.5, 4800), fov = 46 },
-			{ t = 0.5, poz = V(53.2, 402.7, 4800.8), cel = V(70, 404.4, 4800), fov = 47 },
-			{ t = 1.0, poz = V(55.6, 402.9, 4800.5), cel = V(74, 404.2, 4800), fov = 50 },
+			{ t = 0, poz = K[1], cel = K[2], fov = K[7] },
+			{ t = 1.8, poz = K[3], cel = K[4], fov = K[7] },
+			{ t = 3.5, poz = K[5], cel = K[6], fov = K[8] },
 		},
 		klatka = function(t: number)
-			zrzucLancuchy(brama, math.max(0, t))
-			otworz(brama, przedz(t, 0.05, 0.6))
-			l.Brightness = 3.5 * g(przedz(t, 0.1, 0.6))
-			local bieg = przedz(t, 0.3, 1.0)
-			local x = start.X + 3.7 * (bieg ^ 1.3)
-			k:ustaw(V(x, P.ziemiaMiasta, 4800), V(x + 10, P.ziemiaMiasta, 4800))
-			if t < 0.3 then
-				k:poza(A.dodaj(zycieKota(t), { Head = { 6, 0, 0 }, UpperTorso = { -4 * g(t / 0.3), 0, 0 } }))
+			-- kłódka: otwarta spada spod krzyża, odbija się i przewraca na bok
+			local tk = t - t0 - 0.01
+			if tk > 0 then
+				local h0 = kl0.Position.Y - klL.Position.Y
+				local tl = math.sqrt(2 * h0 / 55)
+				local ul = clamp(tk / tl, 0, 1)
+				local p = kl0.Position:Lerp(klL.Position, ul)
+				local cfK = CF(p.X, klL.Position.Y + odbij(tk, h0, 55, 0.28), p.Z) * kl0.Rotation:Lerp(klL.Rotation, wej(ul))
+				-- przewracająca się kłódka nie wchodzi rogiem w bruk
+				local dK = dolBryly(cfK, rozm / 2)
+				local spodK = klL.Position.Y - rozm.Z / 2
+				brama.Klodka.CFrame = if dK < spodK then cfK + V(0, spodK - dK, 0) else cfK
 			else
-				k:poza(biegKota((t - 0.3) * 2.6, g(przedz(t, 0.3, 0.45))))
+				brama.Klodka.CFrame = kl0
+			end
+			if t < t0 + 0.05 then
+				drzenieLancuchow(s, t, 0.9)
+			else
+				zrzucLancuchy(brama, t - t0 - 0.05, klL)
+			end
+			-- wrota: drgnięcie po puszczeniu łańcuchów, potem ciężko, powoli do środka; na końcu dobicie
+			local uL = g(przedz(t, T[2], T[3] - 0.1))
+			local uP = g(przedz(t, T[2] + 0.12, T[3]))
+			local drgn = 1.6 * imp(t, t0 + 0.4, 0.4) + 1.2 * drg(t, T[3], 13, 5)
+			otworz(brama, uL, uP, drgn)
+			local otw = (uL + uP) / 2
+			-- światło: lampa, promienie, pyłki; na końcu wejście w biel
+			local biel = wej(przedz(t, T[8], 3.5))
+			l.Brightness = U.swiatlo6[1] * otw
+			ep.Rate = 90 * otw
+			if promienie then
+				promienie.Intensity = baza.promienie[1] + U.swiatlo6[2] * otw
+			end
+			Lighting.ExposureCompensation = baza.L.ExposureCompensation + U.swiatlo6[3] * otw + 2.4 * biel
+			if kolor then
+				kolor.Brightness = baza.kolor.Brightness + 0.85 * biel
+			end
+			-- kot: spada, siada z odbiciem, patrzy w górę, wstaje, rzuca klucz, wchodzi
+			local wstaje = back(przedz(t, T[4], T[5]), 1.3)
+			local marsz = przedz(t, T[7], 3.5)
+			local hs = odbij(t - t0, H6, 55, 0.22)
+			if t < tLad then
+				k:przesun(CF(0, siadDy + hs, 0))
+				k:poza(A.dodaj(zycieKota(t, 1.2), A.miesz(w.poza(t), SIAD6, g(przedz(t, t0, tLad)))))
+			elseif marsz <= 0 then
+				local zgn = 0.2 * imp(t, tLad, 0.22) -- zgniecenie przy lądowaniu
+				k:przesun(CF(0, siadDy * (1 - wstaje) + hs - zgn, 0))
+				local wzrok = 10 * g(przedz(t, T[2], T[2] + 0.6)) -- śledzi wrota i światło
+				-- lewa łapa osłania oczy przed światłem, gdy wrota się rozchodzą
+				local oslona = g(przedz(t, T[2] + 0.25, T[2] + 0.6)) * (1 - g(przedz(t, T[4] - 0.1, T[4] + 0.2)))
+				-- rozgląda się za spadającymi łańcuchami
+				local rozgl = 26 * sin(przedz(t, tLad + 0.1, T[2]) * math.pi * 2)
+				local siad = A.dodaj(SIAD6, { Head = { wzrok, rozgl, 0 }, UpperTorso = { -14 * imp(t, tLad, 0.3), rozgl * 0.3, 0 },
+					LeftUpperArm = { (128 + tylL) * oslona, 0, -16 * oslona }, LeftLowerArm = { 62 * oslona, 0, 0 } })
+				local stoi = { Head = { 16, 0, 0 }, RightUpperArm = { 30, 0, 22 }, RightLowerArm = { 40, 0, 0 } }
+				local poza = A.miesz(siad, stoi, clamp(wstaje, 0, 1))
+				-- wstawanie: pochylenie do przodu w połowie ruchu
+				local pochyl = sin(przedz(t, T[4], T[5]) * math.pi)
+				poza = A.dodaj(poza, { UpperTorso = { -22 * pochyl, 0, 0 } })
+				-- rzut klucza przez ramię: łapa szybko w górę i do tyłu, potem opada
+				local wr = wyj(przedz(t, T[6] - 0.22, T[6] + 0.05)) * (1 - g(przedz(t, T[6] + 0.15, T[6] + 0.5)))
+				if wr > 0 then
+					poza = A.miesz(poza, A.dodaj(stoi, RZUT), wr)
+				end
+				k:poza(A.dodaj(zycieKota(t, 1.2), poza))
+			else
+				local x = xKot + U.marsz6 * (marsz ^ 1.25)
+				local gx = gruntRuchu(x, 4800, ziemia)
+				k:ustaw(V(x, gx, 4800), V(x + 10, gx, 4800))
+				k:poza(A.dodaj(zycieKota(t, 1.3), chodKota((t - T[7]) * 2.0, g(przedz(t, T[7], T[7] + 0.25))),
+					{ Head = { 10, 0, 0 } }))
+			end
+			oczy(mruganie(t, { tLad + 0.25, T[4] - 0.2 }), 1 + 0.22 * g(przedz(t, T[2], T[2] + 0.5)) * (1 - marsz))
+			-- klucz: z dziurki do łapy, potem lot przez ramię i leży na bruku
+			if t < T[6] then
+				local zLapy = kluczWLapie(k, dl)
+				w.ustawKlucz(kluczWDziurce(kl0, dzL, dl, 0, 90):Lerp(zLapy, g(przedz(t, t0, t0 + 0.2))))
+				rzutStart = zLapy
+			elseif rzutStart then
+				-- lot łukiem przez ramię; po upadku klucz zostaje płasko tam, gdzie spadł
+				local p0 = rzutStart.Position
+				local function lot(x: number): Vector3
+					return V(p0.X - 5.2 * x, p0.Y + 8.5 * x - 0.5 * 34 * x * x, p0.Z - 2.0 * x)
+				end
+				local tUp = (8.5 + math.sqrt(8.5 ^ 2 + 68 * math.max(p0.Y - ziemia - 0.1, 0))) / 34
+				local tau = t - T[6]
+				if tau < tUp then
+					w.ustawKlucz(CF(lot(tau)) * ANG(rad(tau * 620), rad(tau * 140), 0))
+				else
+					local pk = lot(tUp)
+					w.ustawKlucz(polozNa(CF(pk.X, 0, pk.Z) * ANG(0, rad(40), 0) * ANG(rad(90), 0, 0), w.rozmKlucza / 2,
+						grunt(V(pk.X, ziemia, pk.Z)).Y))
+				end
 			end
 		end,
-		wstrzasy = { { 0.0, 0.08, 0.35 } },
+		zdarzenia = {
+			{ t = tLad, fn = function()
+				kurzKot:Emit(10)
+			end },
+			{ t = t0 + 0.35, fn = function()
+				kurzKl:Emit(7)
+			end },
+			{ t = t0 + 0.57, fn = function()
+				kurzL:Emit(9)
+				kurzP:Emit(9)
+			end },
+		},
+		wstrzasy = { { tLad, 0.07, 0.2 }, { t0 + 0.37, 0.05, 0.18 }, { t0 + 0.57, 0.06, 0.3 }, { T[3], 0.04, 0.25 } },
 	}
 end
 
--- wspólne dla walk w lesie: kot z mieczem, cios w chwili `tc`
-local function ciosKota(k: any, t: number, tc: number, kierunek: number?): ()
-	local zam = g(przedz(t, tc - 0.32, tc - 0.06))
-	local cios = g(przedz(t, tc - 0.06, tc + 0.04))
-	local pow = g(przedz(t, tc + 0.15, tc + 0.6))
+-- wspólne dla walk w lesie: kot z mieczem, cios w chwili `tc`; `wolno` = dłuższy zamach i wyraźny powrót (wersja 2)
+local function pozaCiosu(t: number, tc: number, kierunek: number?, wolno: boolean?): any
+	local zam = if wolno then back(przedz(t, tc - 0.52, tc - 0.14), 1.2) else g(przedz(t, tc - 0.32, tc - 0.06))
+	local cios = g(przedz(t, tc - 0.07, tc + 0.03))
+	local pow = if wolno then g(przedz(t, tc + 0.3, tc + 0.85)) else g(przedz(t, tc + 0.15, tc + 0.6))
 	local d = kierunek or 1
-	k:poza(A.dodaj(zycieKota(t, 0.5), {
+	return A.dodaj(zycieKota(t, 0.5), {
 		RightUpperArm = { 20 + 140 * zam - 120 * cios - 0 * pow, 0, 20 + 15 * zam - 55 * cios + 20 * pow },
 		RightLowerArm = { 30 + 10 * zam - 20 * cios, 0, 0 },
 		RightHand = { -10 - 50 * cios + 40 * pow, 0, 0 },
@@ -1032,42 +1993,101 @@ local function ciosKota(k: any, t: number, tc: number, kierunek: number?): ()
 		RightUpperLeg = { -20 * cios, 0, 6 },
 		LeftLowerLeg = { -25 * cios, 0, 0 },
 		Head = { 4, (-10 * zam + 15 * cios) * d, 0 },
-	}))
+	})
+end
+local function ciosKota(k: any, t: number, tc: number, kierunek: number?, wolno: boolean?): ()
+	k:poza(pozaCiosu(t, tc, kierunek, wolno))
 end
 
--- 7 · 7,0–8,0 · polana: cięcie mieczem w leśnego potwora, błysk trafienia (7,8)
+-- napis nad głową (tabliczka) razem z obrysem: przezroczystość a
+local function napisPrzezr(lab: TextLabel, a: number)
+	lab.TextTransparency = a
+	local o = lab:FindFirstChildOfClass("UIStroke")
+	if o then
+		o.Transparency = a
+	end
+end
+
+-- poziom kota rośnie w chwili `tz`: tabliczka LV a → LV b podskakuje, nad nią zielone „LEVEL UP!”
+local function lvSkok(czesc: BasePart, a: number, b: number, tz: number, wys: number): (number) -> ()
+	local pa = lvKota(czesc, a, wys)
+	local pb = lvKota(czesc, b, wys)
+	local tbB = tabliczki[#tabliczki]
+	local nap = tabliczka(czesc, "LEVEL UP!", Color3.fromHex("7CFF8A"), wys + 0.8, 2.9)
+	local tbN = tabliczki[#tabliczki]
+	napisPrzezr(nap, 1)
+	return function(t: number)
+		local po = t >= tz
+		przezr(pa, if po then 1 else 0)
+		przezr(pb, if po then 0 else 1)
+		tbB.r = 1.25 * (1 + 0.7 * (1 - wyj(przedz(t, tz, tz + 0.28))))
+		local un = przedz(t, tz, tz + 1.0)
+		napisPrzezr(nap, if not po then 1 elseif un > 0.75 then (un - 0.75) / 0.25 else 0)
+		tbN.wys = wys + 0.75 + 0.7 * wyj(un)
+		tbN.r = 2.9 * (0.6 + 0.4 * back(przedz(t, tz, tz + 0.22)))
+	end
+end
+
+-- biały dymek z napisem przy postaci (jak tabliczka poziomu); zwraca ramkę i wpis tabliczki (wys, off, r)
+local function dymek(czesc: BasePart, tekst: string, wys: number, r: number): (Frame, any)
+	local cg = Instance.new("Frame")
+	cg.Name = "Dymek"
+	cg.AnchorPoint = Vector2.new(0.5, 0.5)
+	cg.BackgroundTransparency = 1
+	cg.Rotation = -90
+	cg.Visible = false
+	pigulka(cg, KOLOR_PIGULKI.biala, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.94, 0.86), tekst, GRANAT, false)
+	cg.Parent = warstwaNapisow()
+	dopiszTabliczke(cg, czesc, wys, r, 0.38)
+	return cg, tabliczki[#tabliczki]
+end
+
+-- 7 · 13,5–15,5 · FIGHT: dobieg, zamach, cios w 1,0 s (zatrzymanie kadru), slime odlatuje, LV 1 → 2
 zrob[7] = function()
 	local w = P.walka
-	local k = kot(w + V(-2.6, 0, 0), w + V(5, 0, 2.2))
+	local stoi = w + V(-2.6, 0, 0)
+	local patrz = w + V(5, 0, U.kot7z)
+	local k = kot(stoi, patrz)
 	bron(k, "kot_rycerz_podworkowy_miecz")
-	lvKota(k:czesc("Head"), 2, k.gora + 0.75)
+	local oczy = oczyKota(k)
+	local lv = lvSkok(k:czesc("Head"), 1, 2, 1.45, k.gora + 0.75)
+	local K7 = U.kam7
+	schowaj(w + U.schowaj7[1], U.schowaj7[2], true)
 	local slime = potwor("lesny_slime", w + V(1.4, 0, 0), w + V(-5, 0, 4.0))
 	tabliczkaPotwora(slime, 1)
-	local dmg = liczba(punkt(w + V(0.2, 0, 1.0)), "12", 0.8, false, 2.2)
+	local TC = 1.0
+	local dmg = liczba(punkt(w + V(0.2, 0, 1.0)), "12", TC, false, 2.2)
 	local bl = blysk(w + V(0.2, 1.6, 0), 1.8, "FFF0A0")
 	local isk = iskry(w + V(0.2, 1.6, 0), KOLOR_CIOSU[1], 18)
 	return {
-		czas = 1.0,
+		czas = 2.0,
 		kamera = {
-			{ t = 0, poz = w + V(-0.7, 2.6, 10.2), cel = w + V(-0.6, 2.0, 0), fov = 46 },
-			{ t = 0.8, poz = w + V(-0.6, 2.5, 9.2), cel = w + V(-0.5, 1.9, 0), fov = 45 },
-			{ t = 1.0, poz = w + V(-0.55, 2.5, 9.0), cel = w + V(-0.45, 1.9, 0), fov = 45 },
+			{ t = 0, poz = w + K7[1], cel = w + K7[2], fov = K7[7] },
+			{ t = 1.0, poz = w + K7[3], cel = w + K7[4], fov = K7[8] },
+			{ t = 2.0, poz = w + K7[5], cel = w + K7[6], fov = K7[8] },
 		},
-		klatka = function(t: number)
-			ciosKota(k, t, 0.8)
-			trafiony(slime, t - 0.8, V(1, 0, 0), false, 0.6)
+		klatka = function(tr: number)
+			local t = stopT(tr, TC, 0.07) -- zatrzymanie kadru przy trafieniu
+			local bieg = przedz(t, 0, 0.5)
+			local x = -4.8 * (1 - wyj(bieg))
+			k:ustaw(stoi + V(x, 0, 0), patrz + V(x, 0, 0))
+			k:poza(A.miesz(biegKota(t * 3.4, 1), pozaCiosu(t, TC, 1, true), g(przedz(t, 0.32, 0.5))))
+			oczy(mruganie(tr, { 1.55 }), 1)
+			trafiony(slime, t - TC, V(1, 0, 0), false, 0.45)
 			dmg(t)
-			bl((t - 0.8) / 0.2)
+			bl((t - TC) / 0.2)
+			lv(tr)
 		end,
-		zdarzenia = { { t = 0.8, fn = function() isk:Emit(40) end } },
-		wstrzasy = { { 0.8, 0.22, 0.25 } },
+		zdarzenia = { { t = TC, fn = function() isk:Emit(40) end } },
+		wstrzasy = { { TC, 0.22, 0.25 } },
 	}
 end
 
--- 8 · 8,0–9,0 · jajko pęka (8,05–8,65), pet wyskakuje i ląduje kotu na głowie (8,7–8,95)
+-- 8 · 15,5–17,5 · HATCH: jajko kołysze się coraz mocniej, pęka w 1,0 s, pet wyskakuje i ląduje kotu na głowie (1,5 s)
 zrob[8] = function()
 	local gz = P.gniazdo
 	local k = kot(gz + V(0, 0, 3.1), gz)
+	local oczy = oczyKota(k)
 	lvKota(k:czesc("Head"), 4, k.gora + 0.75)
 	-- jajko leśne z gry (Workspace/JajkoKorowePodglad): gniazdo, liście, całe jajko „Egg” i skorupki do pęknięcia
 	-- (ShellBottom, ShellTopLeft, ShellTopRight) — pękanie jak w scenie wyklucia gry (src/client/WyklucieCandy.luau)
@@ -1094,81 +2114,95 @@ zrob[8] = function()
 	local bl = blysk(srodekJaja, 1.5, "BFFBF2")
 	local isk = iskry(srodekJaja, Color3.fromHex("7FF5E6"), 10)
 	local glowa = k:czesc("Head")
+	local TP, TS, TL = 1.0, 1.04, 1.5 -- pęknięcie, wyskok peta, lądowanie na głowie
 	return {
-		czas = 1.0,
+		czas = 2.0,
 		kamera = {
 			{ t = 0, poz = gz + V(0.4, 1.7, -6.0), cel = gz + V(0, 1.3, 0), fov = 40 },
-			{ t = 0.6, poz = gz + V(0.3, 1.6, -4.6), cel = gz + V(0, 1.4, 0), fov = 38 },
-			{ t = 0.75, poz = gz + V(0.3, 2.0, -5.6), cel = gz + V(0, 2.4, 1.4), fov = 44 },
-			{ t = 1.0, poz = gz + V(0.4, 2.5, -6.8), cel = gz + V(0, 3.2, 2.2), fov = 46 },
+			{ t = 0.97, poz = gz + V(0.3, 1.6, -4.7), cel = gz + V(0, 1.4, 0), fov = 38 },
+			{ t = 1.3, poz = gz + U.kam8[1], cel = gz + U.kam8[2], fov = U.kam8[3] },
+			{ t = 2.0, poz = gz + U.kam8[4], cel = gz + U.kam8[5], fov = U.kam8[6] },
 		},
 		klatka = function(t: number)
-			-- kołysanie jajka 0,05–0,6, pęknięcie 0,62
-			local kol = przedz(t, 0.05, 0.6)
-			local amp = 4 + 14 * kol
-			local pek = t >= 0.62
-			-- kołysanie wokół dna jajka (jak w grze: przechył w dwóch osiach)
-			local wl = if kol > 0 then 1 else 0
-			local przechyl = CF(dnoJaja) * ANG(rad(sin(t * 38 + 1) * amp * 0.8 * wl), 0, rad(sin(t * 38) * amp * wl))
-				* CF(-dnoJaja)
+			-- kołysanie jajka narasta, tuż przed pęknięciem zamiera na ułamek sekundy
+			local kol = przedz(t, 0.1, 0.9)
+			local amp = (3 + 15 * kol * kol) * (1 - przedz(t, 0.9, 0.98))
+			local pek = t >= TP
+			local przechyl = CF(dnoJaja) * ANG(rad(sin(t * 27 + 1) * amp * 0.8), 0, rad(sin(t * 27) * amp)) * CF(-dnoJaja)
 			if not pek then
 				jajko.Transparency = 0
 				jajko.CFrame = przechyl * cfJaja
 			else
 				-- pęknięcie: całe jajko znika, dół skorupy zostaje (odrzut), górne połówki odlatują na boki i spadają
 				jajko.Transparency = 1
-				local u = t - 0.62
+				local u = t - TP
 				local sb = skorupy.ShellBottom
 				sb.c.Transparency = 0
 				sb.c.CFrame = sb.cf * CF(0, -0.12 * math.exp(-u * 9) * cos(u * 26), 0)
 				for _, n in { "ShellTopLeft", "ShellTopRight" } do
-					local s = skorupy[n]
+					local sk = skorupy[n]
 					local st = if n == "ShellTopLeft" then -1 else 1
-					local lot = cfJaja.RightVector * st * 4.2 * u + V(0, 5.5 * u - 0.5 * 26 * u * u, 0)
-					s.c.Transparency = 0
-					s.c.CFrame = CF(lot) * CF(s.cf.Position) * ANG(0, 0, -st * u * 7) * s.cf.Rotation
+					local lot = cfJaja.RightVector * st * math.min(4.2 * u, 2.3) + V(0, 5.5 * u - 0.5 * 26 * u * u, 0)
+					sk.c.Transparency = 0
+					-- połówka spada na prawdziwe podłoże (ścieżka albo trawa obok) i tam zostaje
+					local cfS = CF(lot) * CF(sk.cf.Position) * ANG(0, 0, -st * math.min(u, 0.55) * 7) * sk.cf.Rotation
+					local spodS = grunt(V(cfS.X, gz.Y, cfS.Z)).Y + 0.02
+					local dS = dolBryly(cfS, sk.c.Size / 2)
+					sk.c.CFrame = if dS < spodS then cfS + V(0, spodS - dS, 0) else cfS
 				end
 			end
-			bl((t - 0.62) / 0.25)
-			-- pet: wyskok z jajka 0,64 → głowa kota (na hełmie) 0,92
-			local ps = przedz(t, 0.64, 0.92)
+			bl((t - TP) / 0.25)
+			-- pet: wyskok z jajka → głowa kota (na hełmie), zgniecenie przy lądowaniu, potem merda i strzyże uszami
+			local ps = przedz(t, TS, TL)
 			local cel = glowa.Position + V(0, k.gora + pet.wys - 0.12, 0)
-			if t < 0.64 then
+			local poLad = przedz(t, TL, TL + 0.4)
+			if t < TS then
 				pet.korzen.CFrame = CF(0, -500, 0)
 			else
 				local start = gz + V(0, pet.wys, 0)
-				local p = start:Lerp(cel, ps) + V(0, sin(ps * math.pi) * 2.6, 0)
-				local obrot = CFrame.lookAt(p, p + V(0, 0, -1))
-				local sq = if ps >= 1 then 1 - 0.18 * math.max(0, 1 - (t - 0.92) / 0.08) else 1
+				local pp = start:Lerp(cel, ps) + V(0, sin(ps * math.pi) * U.luk8, 0)
+				local obrot = CFrame.lookAt(pp, pp + V(0, 0, -1)) * ANG(rad(-360 * (1 - wyj(ps))), 0, 0)
+				local sq = if ps >= 1 then 1 - 0.22 * math.max(0, 1 - (t - TL) / 0.14) else 1
 				pet.korzen.CFrame = obrot * CF(0, pet.wys * (sq - 1), 0)
 				pet:poza({
-					UchoL = { 0, 0, 30 * sin(t * 30) },
-					UchoP = { 0, 0, -30 * sin(t * 30) },
+					UchoL = { 0, 0, 30 * sin(t * 18) * (1 - 0.6 * poLad) },
+					UchoP = { 0, 0, -30 * sin(t * 18) * (1 - 0.6 * poLad) },
 					LapaPrzodL = { -40 * (1 - ps), 0, 0 },
 					LapaPrzodP = { -40 * (1 - ps), 0, 0 },
-					Ogon = { 0, sin(t * 25) * 30, 0 },
+					Ogon = { 0, sin(t * 16) * 34, 0 },
 				})
 			end
+			-- kot: patrzy na jajko, odskakuje przy pęknięciu, śledzi peta, ugina się pod nim i zerka w górę
+			local zask = przedz(t, TP, TP + 0.14) * (1 - g(przedz(t, TP + 0.35, TP + 0.7)))
+			local ciezar = imp(t, TL, 0.24)
+			k:przesun(CF(0, -0.16 * ciezar, 0.25 * zask))
 			k:poza(A.dodaj(zycieKota(t), {
-				Head = { -18 + 30 * ps, 0, 0 },
-				LeftUpperArm = { 20 * przedz(t, 0.62, 0.75), 0, -30 * przedz(t, 0.62, 0.75) },
-				RightUpperArm = { 20 * przedz(t, 0.62, 0.75), 0, 30 * przedz(t, 0.62, 0.75) },
-				UpperTorso = { -8 + 10 * przedz(t, 0.62, 0.8), 0, 0 },
-			}))
+				Head = { -18 + 30 * ps - 10 * ciezar + 16 * poLad, 0, 5 * sin(t * 9) * poLad },
+				LeftUpperArm = { 30 * zask, 0, -40 * zask },
+				RightUpperArm = { 30 * zask, 0, 40 * zask },
+				UpperTorso = { -8 + 10 * przedz(t, TP, TP + 0.2) - 6 * ciezar, 0, 0 },
+				LeftEar = { -20 * zask, 0, 0 },
+				RightEar = { -20 * zask, 0, 0 },
+			}, ugiecie(24 * ciezar)))
+			oczy(mruganie(t, { 0.45, TL + 0.3 }), 1 + 0.25 * zask + 0.15 * poLad)
 		end,
-		zdarzenia = { { t = 0.62, fn = function() isk:Emit(30) end } },
-		wstrzasy = { { 0.62, 0.06, 0.2 }, { 0.92, 0.04, 0.15 } },
+		zdarzenia = { { t = TP, fn = function() isk:Emit(30) end } },
+		wstrzasy = { { TP, 0.06, 0.2 }, { TL, 0.04, 0.15 } },
 	}
 end
 
--- 9 · 9,0–10,0 · kot sam kuje rozżarzone ostrze; głowa kowala podskakuje przy każdym uderzeniu (9,25 i 9,75)
+-- 9 · 17,5–19,5 · FORGE: kot sam kuje rozżarzone ostrze, trzy uderzenia w rytm (0,5 / 1,0 / 1,5 s); głowa kowala podskakuje
 zrob[9] = function()
 	local kp = P.kowadlo
 	local blat = kp.Y + 2.53
 	local kk, kow = kowalPrzyKowadle()
 	local _ = kk
-	-- kot jest niższy od kowadła: stoi na skrzynce, żeby kuć na wysokości piersi
+	-- kot jest niższy od kowadła: stoi na skrzynce, żeby kuć na wysokości piersi (skrzynka odsunięta od pnia kowadła)
 	local kx, kz, skrz = U.kot9[1], U.kot9[2], U.kot9[3]
+	local przodK = V(sin(rad(U.kot9[4])), 0, cos(rad(U.kot9[4])))
+	local stopK = kp + V(kx, 0, kz)
+	-- skrzynka pod stopami kota (stopy wystają przed korzeń), obrócona razem z nim
+	local cfS = CFrame.lookAt(stopK + V(0, skrz / 2, 0) + przodK * 0.2, stopK + V(0, skrz / 2, 0) + przodK * 5)
 	do
 		local s = Instance.new("Part")
 		s.Name = "Skrzynka"
@@ -1176,7 +2210,7 @@ zrob[9] = function()
 		s.Material = Enum.Material.WoodPlanks
 		s.Color = Color3.fromRGB(176, 118, 66)
 		s.Size = V(1.7, skrz, 1.5)
-		s.CFrame = CF(kp + V(kx, skrz / 2, kz))
+		s.CFrame = cfS
 		s.Parent = A.scena()
 		for _, o in { 1, -1 } do
 			local l = s:Clone()
@@ -1184,11 +2218,11 @@ zrob[9] = function()
 			l.Material = Enum.Material.Wood
 			l.Color = Color3.fromRGB(122, 76, 40)
 			l.Size = V(1.74, 0.16, 1.54)
-			l.CFrame = CF(kp + V(kx, skrz / 2 + o * (skrz / 2 - 0.1), kz))
+			l.CFrame = cfS * CF(0, o * (skrz / 2 - 0.1), 0)
 			l.Parent = A.scena()
 		end
 	end
-	local k = kot(kp + V(kx, skrz, kz), kp + V(kx, skrz, 1))
+	local k = kot(stopK + V(0, skrz, 0), stopK + V(0, skrz, 0) + przodK * 5)
 	lvKota(k:czesc("Head"), 6, k.gora + 0.75)
 	-- kuje swoją pierwszą bronią z gry (Rock on a Stick, rodzaj „młot”) — na kowadle rozżarzone Heartwood Blade
 	local kamien = bron(k, "kot_rycerz_kamien_na_kijku")
@@ -1211,7 +2245,7 @@ zrob[9] = function()
 		end
 		-- leży płasko na blacie, ostrzem w stronę rogu kowadła (−X)
 		local _, r = ostrze:GetBoundingBox()
-		ostrze:PivotTo(CFrame.fromMatrix(V(kp.X - 1.0, blat + 0.12, kp.Z - 0.05), V(0, 0, -1), V(-1, 0, 0), V(0, 1, 0)))
+		ostrze:PivotTo(CFrame.fromMatrix(V(kp.X - 1.4, blat + 0.12, kp.Z - 0.05), V(0, 0, -1), V(-1, 0, 0), V(0, 1, 0)))
 		local _ = r
 		local zar = Instance.new("Highlight")
 		zar.FillColor = Color3.fromRGB(255, 140, 40)
@@ -1227,29 +2261,29 @@ zrob[9] = function()
 	l.Brightness = 2.5
 	l.Parent = ostrze.PrimaryPart
 	-- miejsce uderzenia kamienia (zob. U.poza9)
-	local isk = iskry(V(kp.X - 1.4, blat + 0.3, kp.Z + 0.15), nil, 16)
-	local bl = blysk(V(kp.X - 1.4, blat + 0.3, kp.Z + 0.15), 0.7, "FFC070")
-	local ciosy = { 0.25, 0.75 }
+	local isk = iskry(V(kp.X - 1.75, blat + 0.3, kp.Z + 0.15), nil, 16)
+	local bl = blysk(V(kp.X - 1.75, blat + 0.3, kp.Z + 0.15), 0.7, "FFC070")
+	local ciosy = { 0.5, 1.0, 1.5 }
 	-- kamera 3/4 z przodu: kot na skrzynce, kamień spada na rozżarzone ostrze
 	local b0 = V(kp.X, blat, kp.Z)
 	local kpoz, kcel, kfov = U.kam9[1], U.kam9[2], U.kam9[3]
 	return {
-		czas = 1.0,
+		czas = 2.0,
 		kamera = {
 			{ t = 0, poz = b0 + kpoz, cel = b0 + kcel, fov = kfov },
-			{ t = 1.0, poz = b0 + kcel + (kpoz - kcel) * 0.9, cel = b0 + kcel, fov = kfov - 1 },
+			{ t = 2.0, poz = b0 + kcel + (kpoz - kcel) * 0.93 + V(0, 0.1, 0), cel = b0 + kcel + V(0, 0.22, 0), fov = kfov },
 		},
 		klatka = function(t: number)
 			local ostatni = 0
 			for _, c in ciosy do
-				if t >= c - 0.3 then
+				if t >= c - 0.36 then
 					ostatni = c
 				end
 			end
 			local c = if ostatni == 0 then ciosy[1] else ostatni
-			local zam = g(przedz(t, c - 0.3, c - 0.06))
-			local uderz = g(przedz(t, c - 0.06, c))
-			local odbicie = g(przedz(t, c, c + 0.12)) * (1 - g(przedz(t, c + 0.12, c + 0.3)))
+			local zam = back(przedz(t, c - 0.36, c - 0.09), 1.2) -- wyraźny zamach z lekkim przeciągnięciem
+			local uderz = g(przedz(t, c - 0.07, c))
+			local odbicie = g(przedz(t, c, c + 0.07)) * (1 - g(przedz(t, c + 0.07, c + 0.14)))
 			local S0, Z0, C0 = U.poza9.spocz, U.poza9.zamach, U.poza9.cios
 			local function mx(i: number): number
 				local a = S0[i] + (Z0[i] - S0[i]) * zam
@@ -1274,78 +2308,112 @@ zrob[9] = function()
 			end
 			kow(t + 0.3, pod)
 			l.Brightness = 2.5 + 2.5 * odbicie
-			local u1 = math.max((t - ciosy[1]) / 0.18, if t >= ciosy[2] then (t - ciosy[2]) / 0.18 else -1)
+			local u1 = -1
+			for _, cc in ciosy do
+				if t >= cc then
+					u1 = (t - cc) / 0.18
+				end
+			end
 			bl(u1)
 		end,
 		zdarzenia = {
-			{ t = 0.25, fn = function() isk:Emit(45) end },
-			{ t = 0.75, fn = function() isk:Emit(55) end },
+			{ t = 0.5, fn = function() isk:Emit(40) end },
+			{ t = 1.0, fn = function() isk:Emit(50) end },
+			{ t = 1.5, fn = function() isk:Emit(75) end },
 		},
-		wstrzasy = { { 0.25, 0.06, 0.18 }, { 0.75, 0.07, 0.18 } },
+		wstrzasy = { { 0.5, 0.06, 0.18 }, { 1.0, 0.07, 0.18 }, { 1.5, 0.09, 0.22 } },
 	}
 end
 
--- 10 · 10,0–11,0 · kot unosi nowy miecz, rozbłysk (10,3), nad nim „+1”
+-- 10 · 19,5–21,5 · UPGRADE: kot w pierwszej zbroi unosi miecz, rozbłysk w 1,0 s zamienia zestaw na legendarny, „+1”
 zrob[10] = function()
 	local kp = P.kowadlo
 	local poz = kp + V(-4.5, 0, -4.2)
-	local k = kot(poz, poz + V(-6, 0, -1.5), "legenda")
-	lvKota(k:czesc("Head"), 8, k.gora + 0.75)
+	local patrz = poz + V(-6, 0, -1.5)
+	local stary = kot(poz, patrz) -- zbroja podwórkowa i pierwszy miecz
+	local mS = bron(stary, "kot_rycerz_podworkowy_miecz")
+	local k = kot(poz, patrz, "legenda") -- po rozbłysku: zestaw legendarny z Heartwood Blade
 	local m = bron(k, "las_legenda_straznik")
-	local czubek = m
-	local bl = blysk(Vector3.zero, 1.6, "FFD58A")
+	local oczyS, oczyN = oczyKota(stary), oczyKota(k)
+	local kotwica = punkt(k:czesc("Head").Position)
+	lvKota(kotwica, 8, k.gora + 0.75)
+	local bl = blysk(Vector3.zero, 2.4, "FFD58A")
 	local isk = iskry(poz + V(0, 7, 0), Color3.fromHex("FFD58A"), 9)
-	local plus = tabliczka(k:czesc("Head"), "+1", Color3.fromRGB(120, 255, 140), 4.6, 2.6)
-	plus.TextTransparency = 1
+	local gw = gwiazdka(1.6, "FFE9A8")
+	local plus = tabliczka(kotwica, "+1", Color3.fromRGB(120, 255, 140), 4.6, 2.6)
+	napisPrzezr(plus, 1)
 	local plusT = tabliczki[#tabliczki]
+	local kolor = Lighting:FindFirstChild("FilmKolor") :: ColorCorrectionEffect?
+	local jasnosc0 = if kolor then kolor.Brightness else 0
 	local kpoz, kcel, kfov = U.kam10[1], U.kam10[2], U.kam10[3]
+	local TF = 1.0
+	local UKRYJ = CF(0, -500, 0)
 	return {
-		czas = 1.0,
+		czas = 2.0,
 		kamera = {
 			{ t = 0, poz = poz + kpoz, cel = poz + kcel + V(0, -0.6, 0), fov = kfov },
-			{ t = 1.0, poz = poz + kpoz * 0.93 + V(0, -0.1, 0), cel = poz + kcel + V(0, 0.3, 0), fov = kfov + 2 },
+			{ t = 2.0, poz = poz + kpoz * 0.9 + V(0, -0.1, 0), cel = poz + kcel + V(0, 0.3, 0), fov = kfov + 2 },
 		},
 		klatka = function(t: number)
-			local u = g(przedz(t, 0.0, 0.28))
-			k:poza(A.dodaj(zycieKota(t, 0.6), {
+			local po = t >= TF
+			local u = back(przedz(t, 0.42, 0.92), 1.3) - 0.14 * imp(t, 0.28, 0.22) -- zamach w dół, potem miecz w górę
+			local duma = g(przedz(t, TF + 0.1, TF + 0.5))
+			local poza = A.dodaj(zycieKota(t, 0.6), {
 				RightUpperArm = { 30 + (U.ramie10[1] - 30) * u, 0, 10 + (U.ramie10[2] - 10) * u },
 				RightLowerArm = { 40 - 40 * u, 0, 0 },
 				RightHand = { -10 + (U.reka10 + 10) * u, U.reka10y * u, 0 },
 				Head = { 8 + 22 * u, 0, 0 },
-				UpperTorso = { 4 * u, 0, 0 },
-				LeftUpperArm = { 0, 0, -10 - 20 * u },
-			}))
-			if czubek then
-				local bb = A.scena():FindFirstChild("Blysk") :: BasePart?
-				if bb then
-					bb.CFrame = czubek.CFrame * CF(0, czubek.Size.Y * 0.42, 0)
-				end
+				UpperTorso = { 4 * u + 5 * duma, 0, 0 },
+				LeftUpperArm = { 0, 0, -10 - 20 * u - 30 * duma },
+				LeftLowerArm = { 50 * duma, 0, 0 },
+			})
+			-- przed rozbłyskiem widać kota w pierwszej zbroi, po nim — w legendarnej (ta sama poza)
+			stary:poza(poza)
+			k:poza(poza)
+			if po then
+				stary.korzen.CFrame = UKRYJ
+				k:przesun(CF())
+			else
+				stary:przesun(CF())
+				k.korzen.CFrame = UKRYJ
 			end
-			bl((t - 0.3) / 0.3)
-			local pu = przedz(t, 0.32, 0.5)
-			plus.TextTransparency = 1 - pu
-			plusT.wys = 4.2 + 0.8 * Film.wygladzWyjscie(przedz(t, 0.32, 1.0))
-			plusT.r = 2.6 * (0.6 + 0.4 * Film.wygladzWyjscie(pu))
+			oczyS(mruganie(t, { 0.2 }), 1)
+			oczyN(mruganie(t, { 1.6 }), 1 + 0.15 * duma)
+			local czubek = if po then m else mS
+			local koniec = (czubek.CFrame * CF(0, czubek.Size.Y * 0.42, 0)).Position
+			local bb = A.scena():FindFirstChild("Blysk") :: BasePart?
+			if bb then
+				bb.CFrame = CF(koniec)
+			end
+			bl((t - TF + 0.04) / 0.36)
+			gw(przedz(t, TF + 0.25, TF + 0.85), koniec)
+			if kolor then
+				kolor.Brightness = jasnosc0 + 0.55 * imp(t, TF - 0.06, 0.2)
+			end
+			local pu = przedz(t, TF + 0.06, TF + 0.26)
+			napisPrzezr(plus, 1 - pu)
+			plusT.wys = 4.2 + 0.8 * Film.wygladzWyjscie(przedz(t, TF + 0.06, 2.0))
+			plusT.r = 2.6 * (0.6 + 0.4 * back(pu))
 		end,
-		zdarzenia = { { t = 0.3, fn = function() isk:Emit(40) end } },
-		wstrzasy = { { 0.3, 0.05, 0.2 } },
+		zdarzenia = { { t = TF, fn = function() isk:Emit(40) end } },
+		wstrzasy = { { TF, 0.05, 0.2 } },
 	}
 end
 
--- 11 · 11,0–12,0 · trzy ciosy po 0,33 s w trzy potwory, pet kibicuje; każde cięcie bliżej
+-- 11 · 21,5–23,5 · REPEAT: trzy ciosy w rytm (0,5 / 1,0 / 1,5 s) w trzy potwory, pet kibicuje; LV 8 → 9
 zrob[11] = function()
 	local w = P.walka
 	local k = kot(w, w + V(5, 0, 0), "legenda")
 	bron(k, "las_legenda_straznik")
-	lvKota(k:czesc("Head"), 9, k.gora + 0.75)
+	local lv = lvSkok(k:czesc("Head"), 8, 9, 1.72, k.gora + 0.75)
 	-- trzy potwory z gry (poziomy z DanePotworowPasa Lasu); obrażenia jak w grze na 9. poziomie z legendą:
 	-- z poziomu 8 + 2 × 9 = 26 plus broń (Balans v5), krytyk żółty jak w walce gry — bez tysięcy, których gra nie da
 	local cele = {
-		{ "lesny_slime", V(3.0, 0, 0), 2, "46", false },
+		{ "lesny_slime", V(3.6, 0, 0), 2, "46", false },
 		{ "muchomornik", V(0, 0, -3.4), 4, "52", false },
 		{ "cierniowy_wilk", V(-3.4, 0, 4.8), 6, "118", true },
 	}
-	local tc = { 0.2, 0.53, 0.86 }
+	local tc = { 0.5, 1.0, 1.5 }
 	local potwory = {}
 	for i, c in cele do
 		local p = potwor(c[1], w + c[2], w)
@@ -1356,27 +2424,42 @@ zrob[11] = function()
 	local pet = A.nowy("Pet")
 	pet.model:ScaleTo(0.55)
 	pet.wys *= 0.55
-	local petPoz = w + V(-3.4, 0, -1.6)
-	pet:ustaw(petPoz, w)
+	-- kamera każdego cięcia stoi po skosie za kotem (kot z przodu kadru, potwór w głębi z pyskiem do widza);
+	-- strona zmienia się co cięcie: kot z lewej, z prawej, z lewej
+	local BOK = { V(0, 0, 1), V(-1, 0, 0), V(-0.816, 0, -0.578) }
+	local kamery = {}
+	for i = 1, 3 do
+		local a, l, K = potwory[i][3], BOK[i], U.kam11[i]
+		kamery[i] = {
+			w + a * K[1] + l * K[2] + V(0, 2.7, 0),
+			w + a * (K[1] + 0.2) + l * (K[2] - 0.4) + V(0, 2.65, 0),
+			w + a * K[3] + V(0, 2.2, 0),
+		}
+	end
+	schowaj(w + U.schowaj7[1], U.schowaj7[2], true)
 	local isk = iskry(w + V(0, 1.8, 0), KOLOR_CIOSU[1], 16)
 	local bl = blysk(w, 1.3, "FFF0A0")
 	return {
-		czas = 1.0,
+		czas = 2.0,
 		kamera = {
-			{ t = 0, poz = w + V(-0.4, 2.1, 7.6), cel = w + V(1.9, 1.6, 0), fov = 48 },
-			{ t = 0.33, poz = w + V(-0.2, 2.0, 7.0), cel = w + V(1.9, 1.6, 0), fov = 47 },
-			{ t = 0.3301, poz = w + V(-8.6, 2.5, -2.4), cel = w + V(0, 1.7, -2.9), fov = 46 },
-			{ t = 0.66, poz = w + V(-8.0, 2.4, -2.5), cel = w + V(0, 1.7, -2.9), fov = 45 },
-			{ t = 0.6601, poz = w + V(4.6, 2.5, 8.4), cel = w + V(-1.5, 1.7, 2.2), fov = 46 },
-			{ t = 1.0, poz = w + V(4.2, 2.4, 7.8), cel = w + V(-1.5, 1.7, 2.2), fov = 45 },
+			{ t = 0, poz = kamery[1][1], cel = kamery[1][3], fov = 46 },
+			{ t = 0.75, poz = kamery[1][2], cel = kamery[1][3], fov = 45 },
+			{ t = 0.7501, poz = kamery[2][1], cel = kamery[2][3], fov = 46 },
+			{ t = 1.25, poz = kamery[2][2], cel = kamery[2][3], fov = 45 },
+			{ t = 1.2501, poz = kamery[3][1], cel = kamery[3][3], fov = 46 },
+			{ t = 2.0, poz = kamery[3][2], cel = kamery[3][3], fov = 45 },
 		},
 		klatka = function(t: number)
-			local i = if t < 0.33 then 1 elseif t < 0.66 then 2 else 3
+			local i = if t < 0.75 then 1 elseif t < 1.25 then 2 else 3
+			lv(t)
 			local kier = potwory[i][3]
-			k:ustaw(w, w + kier * 5)
-			ciosKota(k, t, tc[i])
+			k:ustaw(w, w + kier * 5 + BOK[i] * U.skret11)
+			ciosKota(k, t, tc[i], if i == 2 then -1 else 1, true)
 			for j, p in potwory do
 				trafiony(p[1], t - tc[j], p[3], true, 1.2)
+				if j ~= i then
+					p[1].hrp.CFrame = CF(0, -500, 0) -- w kadrze tylko potwór bieżącego cięcia
+				end
 				p[2](if j == i then t else -100)
 				przezr(p[4], if j == i then 0 else 1)
 			end
@@ -1392,9 +2475,9 @@ zrob[11] = function()
 				end
 			end
 			bl(bu)
-			-- pet kibicuje: podskoki (tylko w pierwszej części; w kolejnych kadrach stałby przed kamerą)
-			local h = abs(sin(t * math.pi * 3.2)) * 0.9
-			pet.korzen.CFrame = if i == 1 then pet.baza * CF(0, h, 0) else CF(0, -500, 0)
+			-- pet kibicuje przy nodze kota od strony kamery: podskoki w rytm ciosów
+			local h = abs(sin(t * math.pi * 2)) * 0.8
+			pet:ustaw(w - kier * 1.1 + BOK[i] * 1.7 + V(0, h, 0), w + kier * 4 + V(0, h, 0))
 			pet:poza({
 				LapaPrzodL = { 60 + 30 * sin(t * 20), 0, 0 },
 				LapaPrzodP = { 60 - 30 * sin(t * 20), 0, 0 },
@@ -1404,20 +2487,20 @@ zrob[11] = function()
 			})
 		end,
 		zdarzenia = {
-			{ t = 0.2, fn = function()
+			{ t = 0.5, fn = function()
 				isk.Parent.CFrame = CF(w + potwory[1][3] * 1.6 + V(0, 1.6, 0))
 				isk:Emit(30)
 			end },
-			{ t = 0.53, fn = function()
+			{ t = 1.0, fn = function()
 				isk.Parent.CFrame = CF(w + potwory[2][3] * 1.6 + V(0, 1.6, 0))
 				isk:Emit(30)
 			end },
-			{ t = 0.86, fn = function()
+			{ t = 1.5, fn = function()
 				isk.Parent.CFrame = CF(w + potwory[3][3] * 1.6 + V(0, 1.6, 0))
 				isk:Emit(30)
 			end },
 		},
-		wstrzasy = { { 0.2, 0.12, 0.15 }, { 0.53, 0.14, 0.15 }, { 0.86, 0.16, 0.15 } },
+		wstrzasy = { { 0.5, 0.12, 0.15 }, { 1.0, 0.14, 0.15 }, { 1.5, 0.16, 0.15 } },
 	}
 end
 
@@ -1428,7 +2511,7 @@ local function straznik(poz: Vector3, patrz: Vector3): any
 	return p
 end
 
--- 12 · 12,0–14,5 · poślizg, cień, Strażnik ląduje (12,25), ryczy, kamera wznosi się do jego twarzy
+-- 12 · 23,5–27,0 · cisza: poślizg, Strażnik ląduje (0,8 s), ryczy, kamera powoli wznosi się do jego twarzy
 zrob[12] = function()
 	local sp = P.straznik
 	local stop = sp + V(-8.0, 0, 0)
@@ -1448,133 +2531,241 @@ zrob[12] = function()
 	local _ = glowaSt
 	local pyl = iskry(sp + V(0, 0.4, 0), Color3.fromRGB(230, 220, 200), 12)
 	return {
-		czas = 2.5,
+		czas = 3.5,
 		gladko = true,
 		kamera = {
-			{ t = 0, poz = stop + V(-3.4, 1.5, 6.2), cel = stop + V(3.5, 2.6, 0), fov = 50 },
-			{ t = 0.6, poz = stop + V(-3.2, 1.6, 5.8), cel = stop + V(3.5, 3.0, 0), fov = 50 },
-			{ t = 1.3, poz = stop + V(-3.6, 3.6, 1.8), cel = glowaS + V(0, -3.0, 0), fov = 46 },
-			{ t = 2.1, poz = stop + V(-2.2, 5.0, 1.6), cel = glowaS, fov = 44 },
-			{ t = 2.5, poz = stop + V(-2.0, 5.2, 1.5), cel = glowaS + V(0, 0.2, 0), fov = 43 },
+			{ t = 0, poz = stop + V(-5.0, 1.5, 8.0), cel = stop + V(3.5, 2.8, 0), fov = 50 },
+			{ t = 1.0, poz = stop + V(-4.7, 1.6, 7.5), cel = stop + V(3.5, 3.2, 0), fov = 50 },
+			{ t = 1.9, poz = stop + V(-3.6, 3.6, 1.8), cel = glowaS + V(0, -3.0, 0), fov = 46 },
+			{ t = 2.8, poz = stop + V(-2.2, 5.0, 1.6), cel = glowaS, fov = 44 },
+			{ t = 3.5, poz = stop + V(-2.0, 5.25, 1.5), cel = glowaS + V(0, 0.2, 0), fov = 43 },
 		},
 		klatka = function(t: number)
-			-- poślizg 0–0,3 s
-			local u = Film.wygladzWyjscie(przedz(t, 0, 0.32))
+			-- poślizg 0–0,55 s
+			local u = Film.wygladzWyjscie(przedz(t, 0, 0.55))
 			local x = stop.X - 2.5 + 2.5 * u
-			k:ustaw(V(x, 0, stop.Z), sp)
-			local miecz = g(przedz(t, 0.05, 0.4))
-			local strach = g(przedz(t, 0.3, 0.6))
+			k:ustaw(V(x, stop.Y, stop.Z), sp)
+			local miecz = g(przedz(t, 0.1, 0.6))
+			local strach = g(przedz(t, 0.85, 1.25))
+			local roz = 36 * (1 - 0.6 * strach)
 			k:poza(A.dodaj(zycieKota(t, 0.5), {
-				LowerTorso = { 0, 0, 0, -0.35 * (1 - strach * 0.6) },
+				-- poślizg w rozkroku: nogi proste, stopy płasko; korzeń opuszczony z zapasem — podparcie stawia buty na ścieżce
+				LowerTorso = { 0, 0, 0, -0.6 * (1 - strach * 0.6) },
 				UpperTorso = { 16 * (1 - u) + 6 * strach, 0, 0 },
-				LeftUpperLeg = { 45 * (1 - strach), 0, -8 },
-				LeftLowerLeg = { -20, 0, 0 },
-				RightUpperLeg = { -15, 0, 8 },
-				RightLowerLeg = { -55 * (1 - strach * 0.5), 0, 0 },
+				LeftUpperLeg = { roz, 0, -8 },
+				LeftFoot = { -roz, 0, 0 },
+				RightUpperLeg = { -roz, 0, 8 },
+				RightFoot = { roz, 0, 0 },
 				RightUpperArm = { 40 + 120 * miecz, 0, 20 },
 				RightLowerArm = { 20, 0, 0 },
 				RightHand = { -60 * miecz, 0, 0 },
 				LeftUpperArm = { 20, 0, -35 },
 				Head = { 10 + 25 * strach, 0, 0 },
 			}))
-			-- Strażnik spada z nieba i ląduje w 0,25 s
-			local spad = clamp((0.25 - t) / 0.25, 0, 1)
-			local przys = math.max(0, 1 - (t - 0.25) / 0.35)
-			stp.hrp.CFrame = CF(0, 34 * spad * spad - (if t > 0.25 then 0.6 * przys else 0), 0) * cf0
+			-- Strażnik spada z nieba i uderza w ścieżkę w 0,8 s (z prędkością, bez zapadania się w ziemię — wstrząs robi resztę)
+			local spad = clamp((0.8 - t) / 0.3, 0, 1)
+			stp.hrp.CFrame = CF(0, 34 * (0.5 * spad + 0.5 * spad * spad), 0) * cf0
 			-- klipy gry: w locie i przy lądowaniu spoczynek, potem ryk (2 s)
-			if t < 0.5 then
+			if t < 1.15 then
 				petla(stp, "idle", t)
 			else
-				stp.klipy:poza("ryk", math.min(t - 0.5, stp.dl("ryk") - 0.01))
+				stp.klipy:poza("ryk", math.min(t - 1.15, stp.dl("ryk") - 0.01))
 			end
 			-- pet chowa się za kota
-			local pc = g(przedz(t, 0.35, 0.9))
+			local pc = g(przedz(t, 0.9, 1.5))
 			local pp = (stop + V(-0.8, 0, 2.4)):Lerp(stop + V(-1.4, 0, 0.6), pc)
 			pet:ustaw(pp, if pc < 0.5 then sp else stop + V(-6, 0, 0))
-			pet:poza({ UchoL = { 0, 0, 45 * pc }, UchoP = { 0, 0, -45 * pc }, Ogon = { 30 * pc, 0, 0 } })
+			pet:poza({ UchoL = { 0, 0, 45 * pc }, UchoP = { 0, 0, -45 * pc }, Ogon = { 14 * pc, 0, 0 } })
 			-- LV kota znika, zanim kamera uniesie się ku Strażnikowi (inaczej wisi ucięta przy krawędzi kadru)
-			przezr(tk, clamp(1 - przedz(t, 0.45, 0.6) + przedz(t, 0.95, 1.15), 0, 1))
-			przezr(ts, 1 - przedz(t, 1.75, 1.95))
+			przezr(tk, clamp(1 - przedz(t, 0.5, 0.65) + przedz(t, 1.3, 1.5), 0, 1))
+			przezr(ts, 1 - przedz(t, 2.4, 2.6))
 		end,
-		zdarzenia = { { t = 0.25, fn = function() pyl:Emit(60) end } },
-		wstrzasy = { { 0.25, 0.5, 0.6 } },
+		zdarzenia = { { t = 0.8, fn = function() pyl:Emit(60) end } },
+		wstrzasy = { { 0.8, 0.5, 0.6 } },
 	}
 end
 
--- 13 · 14,5–16,5 · pyszczek kota od góry: uszy opadają, mrugnięcie, ciche „mew” (15,88)
+-- 13 · 27,0–29,5 · MEW: widok z wysokości Strażnika — mały kot na dole z uniesionym mieczem; oczy rosną, uszy kładą
+-- się po sobie, miecz wypada z łapy i brzdęka o ścieżkę (1,08 s), łapy składają się na piersi, po policzku spływa kropla,
+-- pet wygląda zza nogi; kamera powoli najeżdża na pyszczek; ciche „mew” w dymku (1,7 s)
 zrob[13] = function()
 	local sp = P.straznik
 	local stop = sp + V(-8.0, 0, 0)
 	local k = kot(stop, sp, "legenda")
-	bron(k, "las_legenda_straznik")
+	local miecz = bron(k, "las_legenda_straznik")
+	local spaw = miecz:FindFirstChildOfClass("Weld") :: Weld
+	local kosc = spaw.Part0 :: BasePart
+	local oczy = oczyKota(k)
 	local glowa = k:czesc("Head")
-	local oczy = {}
-	for _, d in k.model:GetDescendants() do
-		if d:IsA("BasePart") and (string.find(string.lower(d.Name), "oko") or string.find(string.lower(d.Name), "blysk")) then
-			table.insert(oczy, { d, d.Size })
-		end
-	end
-	local st = straznik(sp, stop)
+	-- Strażnika nie ma w kadrze: kamera patrzy z wysokości jego pyska
+	local pet = A.nowy("Pet")
+	pet.model:ScaleTo(0.55)
+	pet.wys *= 0.55
 	local hp = glowa.Position
+	local kropla = blok(A.scena(), "Kropla", V(0.3, 0.46, 0.3), CF(0, -50, 0), "B4E2FF", Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+	local mew, mewT = dymek(glowa, "mew", 0.3, 1.7)
+	przezr(mew, 1)
+	local K = U.kam13
+	local TD, TL, TM = 0.7, 1.08, 1.7 -- miecz wypada, miecz ląduje, „mew”
+	-- miecz: chwyt uniesiony (ostrze w górę obok głowy), potem lot na ścieżkę przed kotem
+	local RAMIE0 = { RightUpperArm = { 166, 0, 24 }, RightLowerArm = { 0, 0, 0 }, RightHand = { -180, 0, 0 } }
+	k:poza(RAMIE0)
+	local startM = fk(k, kosc.Name) * spaw.C0
+	local sz = miecz.Size
+	local plasko = if sz.Z <= sz.X then ANG(rad(90), 0, 0) else ANG(0, 0, rad(90))
+	local lezyPoz = stop + V(U.miecz13[1], math.min(sz.X, sz.Z) / 2 + 0.04, U.miecz13[2])
+	local lezy = CF(lezyPoz) * ANG(0, rad(U.miecz13[3]), 0) * plasko
+	local pylM = kurz(lezyPoz + V(0, 0.15, 0), nil, 0.5)
 	return {
-		czas = 2.0,
+		czas = 2.5,
 		kamera = {
-			{ t = 0, poz = hp + V(4.6, 3.6, -0.3), cel = hp + V(0, 0.1, 0), fov = 34 },
-			{ t = 2.0, poz = hp + V(3.5, 2.8, -0.2), cel = hp + V(0, 0.1, 0), fov = 32 },
+			{ t = 0, poz = hp + K[1], cel = hp + K[2], fov = K[5] },
+			{ t = 0.5, poz = hp + K[1] * 0.97, cel = hp + K[2], fov = K[5] },
+			{ t = 1.7, poz = hp + K[3], cel = hp + K[4], fov = K[6] },
+			{ t = 2.5, poz = hp + K[3] * 0.96, cel = hp + K[4], fov = K[6] - 1 },
 		},
 		klatka = function(t: number)
-			local uszy = g(przedz(t, 0.35, 0.85))
-			local mrug = przedz(t, 1.05, 1.25)
-			local zamk = if mrug > 0 and mrug < 1 then sin(mrug * math.pi) else 0
-			local mew = g(przedz(t, 1.38, 1.5)) * (1 - g(przedz(t, 1.6, 1.9)))
-			k:poza(A.dodaj(zycieKota(t, 0.3), {
-				Head = { 32 - 4 * uszy, 0, 6 * mew },
-				LeftEar = { 10 * uszy, 0, 60 * uszy },
-				RightEar = { 10 * uszy, 0, -60 * uszy },
-				RightUpperArm = { 90, 0, 15 },
-				RightLowerArm = { 20, 0, 0 },
-				RightHand = { -70, 0, 0 },
-				UpperTorso = { 6, 0, 0 },
-				LeftUpperArm = { 15, 0, -20 },
-				Tail = { -20 * uszy, 0, 0 },
-			}))
-			for _, o in oczy do
-				local p, s = o[1], o[2]
-				p.Size = V(s.X, s.Y * (1 - 0.85 * zamk), s.Z)
+			local uszy = g(przedz(t, 0.3, 0.8))
+			local wielkie = g(przedz(t, 0.15, 0.5))
+			local prosi = g(przedz(t, TD, TD + 0.7)) -- po upuszczeniu miecza łapy składają się na piersi
+			local mw = g(przedz(t, TM, TM + 0.12)) * (1 - g(przedz(t, TM + 0.35, TM + 0.7)))
+			local drz = sin(t * 46) * 0.9 * g(przedz(t, 0.5, 1.1)) -- drżenie
+			k:przesun(CF(0, -0.12 * uszy, 0))
+			k:poza(A.dodaj(zycieKota(t, 0.25), {
+				Head = { 34 - 4 * uszy + 3 * mw, drz, 5 * mw },
+				LeftEar = { 10 * uszy, 0, 58 * uszy },
+				RightEar = { 10 * uszy, 0, -58 * uszy },
+				RightUpperArm = { 166 - 108 * prosi + drz, 0, 24 - 44 * prosi },
+				RightLowerArm = { 74 * prosi, 0, 0 },
+				RightHand = { -180 + 180 * prosi, 0, 0 },
+				UpperTorso = { 6 - 4 * uszy, drz * 0.5, 0 },
+				LeftUpperArm = { 15 + 20 * uszy + 23 * prosi, 0, -20 + 12 * uszy + 28 * prosi },
+				LeftLowerArm = { 50 * uszy + 24 * prosi, 0, 0 },
+				LeftUpperLeg = { 0, 0, 4 * uszy },
+				RightUpperLeg = { 0, 0, -4 * uszy },
+				Tail = { -26 * uszy, drz * 3, 0 },
+			}, ugiecie(18 * uszy)))
+			oczy(mruganie(t, { 1.36 }), 1 + 0.38 * wielkie)
+			-- miecz: do chwili TD w łapie, potem leci na ścieżkę, podskakuje i nieruchomieje
+			if t < TD then
+				spaw.Enabled = true
+				miecz.Anchored = false
+			else
+				spaw.Enabled = false
+				miecz.Anchored = true
+				local u = clamp((t - TD) / (TL - TD), 0, 1)
+				local pp = startM.Position:Lerp(lezyPoz, u)
+				pp = V(pp.X, startM.Position.Y + (lezyPoz.Y - startM.Position.Y) * u * u, pp.Z)
+				local po = math.max(t - TL, 0)
+				local hop = if t > TL then 0.4 * abs(sin(po * 13)) * math.exp(-po * 6) else 0
+				local kiw = if t > TL then rad(16) * sin(po * 26) * math.exp(-po * 6) else 0
+				miecz.CFrame = CF(pp + V(0, hop, 0)) * startM.Rotation:Lerp(lezy.Rotation, g(u)) * ANG(kiw, 0, 0)
 			end
-			petla(st, "idle", t)
+			-- kropla potu spływa po policzku od strony kamery
+			local uk = przedz(t, 0.8, 1.65)
+			if uk > 0 and uk < 1 then
+				kropla.CFrame = fk(k, "Head") * CF(U.kropla13[1], U.kropla13[2] - 0.9 * uk * uk, U.kropla13[3])
+				kropla.Transparency = if uk > 0.8 then (uk - 0.8) / 0.2 else 0.05
+			else
+				kropla.Transparency = 1
+			end
+			-- pet wygląda zza nogi kota, uszy po sobie
+			local wygl = g(przedz(t, 0.5, 1.0))
+			pet:ustaw(stop + V(-1.5 + 0.35 * wygl, 0, 0.9 + 0.5 * wygl), sp)
+			pet:poza({ UchoL = { 0, 0, 45 }, UchoP = { 0, 0, -45 }, Ogon = { 14, 0, 0 }, Glowa = { 10, 0, 8 * sin(t * 30) * 0.3 } })
+			-- dymek „mew”
+			local um = przedz(t, TM, TM + 0.16)
+			przezr(mew, if t < TM then 1 else clamp((t - 2.3) / 0.2, 0, 1))
+			mewT.off = fk(k, "Head").RightVector * U.mew13[1] + V(0, U.mew13[2] + 0.25 * wyj(przedz(t, TM, 2.5)), 0)
+			mewT.r = 1.7 * (0.5 + 0.5 * back(um))
 		end,
+		zdarzenia = { { t = TL, fn = function() pylM:Emit(10) end } },
+		wstrzasy = { { TL, 0.05, 0.15 } },
 	}
 end
 
--- 14 · 16,5–20,0 · szeroki plan placu: śpiący dalej, brama otwarta; logo nakłada montaż
+-- 14 · 29,5–33,5 · plansza końcowa: otwarta brama o wschodzie, łańcuchy i kłódka na bruku; z lasu wypada kot w panice
+-- (za nim pet) i przebiega obok kamery; logo i napisy nakłada montaż
 zrob[14] = function()
 	local brama = bramaA()
-	przywroc(brama)
-	otworz(brama, 1)
-	zrzucLancuchy(brama, 2)
-	brama.Klodka.Transparency = 1
-	local _, kow = kowalPrzyKowadle()
-	local _, krol = krolNaTronie()
-	local _, mag = magNadKsiega()
-	local swiatlo = blok(A.scena(), "SwiatloZaBrama", V(1, 1, 1), CF(76, 406, 4800), "FFFFFF")
-	swiatlo.Transparency = 1
+	local s = przywroc(brama)
+	local ziemia = P.bruk
+	otworz(brama, 1, 1)
+	local klL = klodkaLezy(s, brama.Klodka.Size)
+	brama.Klodka.CFrame = klL
+	zrzucLancuchy(brama, 5, klL)
+	-- klucz leży płasko tam, gdzie upadł w ujęciu 6 (obok toru ucieczki)
+	local _, ustawKlucz, _, rozmKl = nowyKlucz()
+	ustawKlucz(polozNa(CF(U.klucz14[1], 0, U.klucz14[2]) * ANG(0, rad(40), 0) * ANG(rad(90), 0, 0), rozmKl / 2,
+		grunt(V(U.klucz14[1], P.bruk, U.klucz14[2])).Y))
+	-- światło otwartej bramy: strojone na stanie po kilku sekundach (silnik dolicza światło stopniowo po przeskoku kamery)
+	local lampa = blok(A.scena(), "SwiatloZaBrama", V(1, 1, 1), CF(70, ziemia + 5, 4800), "FFFFFF")
+	lampa.Transparency = 1
 	local l = Instance.new("PointLight")
-	l.Color = Color3.fromRGB(255, 214, 150)
-	l.Range = 40
-	l.Brightness = 1.6
-	l.Parent = swiatlo
+	l.Color = Color3.fromRGB(255, 208, 140)
+	l.Range = 46
+	l.Brightness = U.swiatlo14[1]
+	l.Parent = lampa
+	local promienie = Lighting:FindFirstChild("FilmPromienie") :: SunRaysEffect?
+	if promienie then
+		promienie.Intensity = U.swiatlo14[2]
+	end
+	local poswiata = Lighting:FindFirstChild("FilmBloom") :: BloomEffect?
+	if poswiata then
+		poswiata.Intensity, poswiata.Threshold = U.swiatlo14[4], U.swiatlo14[5]
+	end
+	Lighting.ExposureCompensation = U.SWIATLA.swit.L.ExposureCompensation + U.swiatlo14[3]
+	-- (bez świecących pyłków w bramie: przy pełnej jakości grafiki ich poświata zalewała cały kadr żółcią)
+	-- uciekinierzy
+	local k = kot(V(90, ziemia, 4800), V(40, ziemia, 4800), "legenda")
+	local oczy = oczyKota(k)
+	local pet = A.nowy("Pet")
+	pet.model:ScaleTo(0.55)
+	pet.wys *= 0.55
+	local kurzB = kurz(V(60, ziemia + 0.2, 4800.8), nil, 0.9)
+	local K = U.kam14
+	local T = U.t14 -- { start biegu, koniec biegu }
+	-- tor ucieczki: środkiem bramy (między leżącymi łańcuchami), za progiem łukiem obok kamery; po prawdziwym bruku
+	local function tor(u: number): Vector3
+		local x = 88 - 41 * u
+		local z = 4800.15 + 19 * math.max(0, u - 0.6) ^ 2
+		return V(x, gruntRuchu(x, z, ziemia), z)
+	end
 	return {
-		czas = 3.5,
+		czas = 4.0,
 		kamera = {
-			{ t = 0, poz = V(35.5, 404.0, 4799.2), cel = V(60, 403.6, 4799.2), fov = 62 },
-			{ t = 3.5, poz = V(32.0, 404.6, 4799.2), cel = V(60, 403.8, 4799.2), fov = 62 },
+			{ t = 0, poz = K[1], cel = K[2], fov = K[5] },
+			{ t = 4.0, poz = K[3], cel = K[4], fov = K[5] },
 		},
 		klatka = function(t: number)
-			kow(t)
-			krol(t)
-			mag(t)
+			local u = przedz(t, T[1], T[2])
+			if u <= 0 or u >= 1 then
+				k.korzen.CFrame = CF(0, -500, 0)
+			else
+				local p = tor(u)
+				k:ustaw(p, tor(u + 0.05))
+				local f = (t - T[1]) * 4.6
+				local bieg = biegKota(f, 1)
+				-- panika: łapy w górze, głowa zadarta, uszy po sobie
+				bieg.RightUpperArm = { 168 + 14 * sin(f * 12.6), 0, 24 }
+				bieg.LeftUpperArm = { 168 - 14 * sin(f * 12.6), 0, -24 }
+				bieg.RightLowerArm = { 18, 0, 0 }
+				bieg.LeftLowerArm = { 18, 0, 0 }
+				bieg.Head = { 22, 0, 0 }
+				k:poza(bieg)
+				oczy(0, 1.4)
+			end
+			local up = przedz(t, T[1] + 0.28, T[2] + 0.34)
+			if up <= 0 or up >= 1 then
+				pet.korzen.CFrame = CF(0, -500, 0)
+			else
+				local p = tor(up) + V(0, 0, -0.5)
+				pet:ustaw(p + V(0, abs(sin((t - T[1]) * 15)) * 0.8, 0), tor(up + 0.05) + V(0, 0, -0.5))
+				pet:poza({ UchoL = { 0, 0, 50 }, UchoP = { 0, 0, -50 }, Ogon = { 40, 0, 0 },
+					LapaPrzodL = { 60 * sin(t * 30), 0, 0 }, LapaPrzodP = { -60 * sin(t * 30), 0, 0 } })
+			end
 		end,
+		zdarzenia = { { t = T[1] + (T[2] - T[1]) * 0.66, fn = function() kurzB:Emit(8) end } },
 	}
 end
 
@@ -1582,6 +2773,8 @@ function U.zrob(n: number): any
 	A.wyczysc()
 	table.clear(tabliczki)
 	warstwaNapisow():ClearAllChildren()
+	odkryj()
+	swiatlo(SWIATLO_UJEC[n] or "swit")
 	local u = zrob[n]()
 	u.numer = n
 	local k = u.klatka

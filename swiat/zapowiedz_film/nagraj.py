@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 from studio_mcp import StudioMCP, first_studio_id  # noqa: E402
 
 WYJ = os.path.join(os.environ.get("LOCALAPPDATA", ""), "BlockyCrycket", "marketing", "ujecia", "zap1")
-CZASY = [3.0, 0.67, 0.66, 0.67, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.5, 2.0, 3.5]
+CZASY = [3.5, 1.2, 1.2, 1.1, 3.0, 3.5, 2.0, 2.0, 2.0, 2.0, 2.0, 3.5, 2.5, 4.0]
 
 
 def lista(spec):
@@ -72,7 +72,7 @@ def sciezki(tekst):
     return (mp4[0] if mp4 else None), (pts[0] if pts else None)
 
 
-def plansza(s, sid, spec, wyj, przed=""):
+def plansza(s, sid, spec, wyj, przed="", kafel=300):
     """Stopklatki ujęć w chwilach z `spec` („7:0.5,8:0.62”) obrócone do pionu (jak w gotowym filmie), w jednej
     planszy `plansza.jpg` po 4 w rzędzie, z podpisem n:t i ewentualnym błędem ujęcia — jeden obraz do przeglądu."""
     import io
@@ -90,7 +90,10 @@ def plansza(s, sid, spec, wyj, przed=""):
             print("%s: brak zrzutu" % para)
             continue
         im = Image.open(io.BytesIO(r["images"][0])).convert("RGB").transpose(Image.Transpose.ROTATE_270)
-        im = im.resize((300, int(300 * im.height / im.width)))
+        cw = int(im.width * 1052 / 1120)      # ten sam środkowy kadr 9:16 co w nagraniu (skladaj.py)
+        ch = min(im.height, int(cw * 16 / 9))
+        im = im.crop(((im.width - cw) // 2, (im.height - ch) // 2, (im.width - cw) // 2 + cw, (im.height - ch) // 2 + ch))
+        im = im.resize((kafel, int(kafel * im.height / im.width)))
         ImageDraw.Draw(im).text((6, 6), para + ("" if "nil" in wynik else " BŁĄD"), fill=(255, 0, 255))
         if "nil" not in wynik:
             print("%s: %s" % (para, wynik.strip()[-300:]))
@@ -120,6 +123,11 @@ def main():
     ap.add_argument("--stopklatka", type=float, help="zamiast filmu zrzut ekranu w chwili t ujęcia")
     ap.add_argument("--zostaw-play", action="store_true")
     ap.add_argument("--przed", help="kod Luau przed każdą stopklatką (zmienna WARIANT = trzecie pole n:t:wariant)")
+    ap.add_argument("--rozbieg", type=float, default=1.0,
+                    help="sekundy od zbudowania ujęcia do startu zegara (światło po przeskoku kamery dochodzi kilka sekund)")
+    ap.add_argument("--jakosc", action="store_true",
+                    help="na czas tego Play wymuś najwyższą jakość grafiki (w Studio jest automat, który waha się z obciążeniem)")
+    ap.add_argument("--kafel", type=int, default=300, help="szerokość jednej stopklatki na planszy (piksele)")
     ap.add_argument("--stopklatki", help="seria stopklatek „n:t,n:t,…” złożona w jedną planszę (pion jak w filmie)")
     a = ap.parse_args()
     os.makedirs(a.wyj, exist_ok=True)
@@ -131,8 +139,11 @@ def main():
             s._call("start_stop_play", {"studio_id": sid, "is_start": True}, 120)
         try:
             czekaj_na_klienta(s, sid)
+            if a.jakosc:
+                luau(s, sid, 'pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level21 end) '
+                             'return tostring(settings().Rendering.QualityLevel)')
             if a.stopklatki:
-                plansza(s, sid, a.stopklatki, a.wyj, a.przed or "")
+                plansza(s, sid, a.stopklatki, a.wyj, a.przed or "", a.kafel)
                 return 0
             for n in nr:
                 if a.stopklatka is not None:
@@ -151,9 +162,9 @@ def main():
                 s._call("video_capture", {"studio_id": sid, "datamodel_type": "Client", "is_start": True}, 60)
                 time.sleep(0.3)
                 t_start = time.time()
-                wynik = luau(s, sid, 'return tostring(require(game.ReplicatedStorage.FilmZapowiedz.Ujecia).graj(%d, %f, 1.0))'
-                             % (n, a.skala))
-                trwa = 1.0 + czas / a.skala + 0.7
+                wynik = luau(s, sid, 'return tostring(require(game.ReplicatedStorage.FilmZapowiedz.Ujecia).graj(%d, %f, %f))'
+                             % (n, a.skala, a.rozbieg))
+                trwa = a.rozbieg + czas / a.skala + 0.7
                 time.sleep(max(0.0, trwa - (time.time() - t_start)))
                 r = s._call("video_capture", {"studio_id": sid, "datamodel_type": "Client", "is_start": False}, 120)
                 mp4, pts = sciezki(r["text"])

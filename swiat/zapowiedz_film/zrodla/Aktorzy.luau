@@ -128,8 +128,25 @@ function Aktorzy.nowy(nazwa: string, imie: string?): any
 		baza = CFrame.new(),
 		przypiete = {},
 	}, Aktor)
+	self:przelicz()
 	m.Parent = scena()
 	return self
+end
+
+-- Liczy `wys` (korzeń nad podłożem) od najniższego widocznego punktu postaci — podeszew, po założeniu zbroi butów —
+-- a nie od spodu niewidocznego korzenia (kot stał przez to 0,22 nad ziemią). Wołać w pozie spoczynkowej.
+function Aktor.przelicz(self: any)
+	local dol = math.huge
+	for _, d in self.model:GetDescendants() do
+		if d:IsA("BasePart") and d ~= self.korzen and d.Transparency < 1 then
+			local cf, r = d.CFrame, d.Size / 2
+			dol = math.min(dol, cf.Position.Y - (math.abs(cf.RightVector.Y) * r.X + math.abs(cf.UpVector.Y) * r.Y
+				+ math.abs(cf.LookVector.Y) * r.Z))
+		end
+	end
+	if dol < math.huge then
+		self.wys = self.korzen.Position.Y - dol
+	end
 end
 
 -- Stawia aktora: `poz` = punkt na ziemi pod nim, `patrz` = punkt, w którego stronę patrzy (przód = −Z)

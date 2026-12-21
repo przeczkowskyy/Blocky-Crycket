@@ -1,11 +1,11 @@
 # Zapowiedź „In this town” — film z Roblox Studio
 
-Pierwsza zapowiedź CatCraftii (20 s, pion 1080 × 1920, 14 ujęć) zrobiona w całości w Roblox Studio. Scenariusz i ustalenia: `B&C/Marketing/Zapowiedź gry — In this town (scenariusz, propozycja).md`.
+Pierwsza zapowiedź CatCraftii (pion 1080 × 1920, 14 ujęć) zrobiona w całości w Roblox Studio. Wersja 1 miała 20 s; **wersja 2 z 21.12.2026 ma 33,5 s** (wolniejsze animacje, nowy głos lektora, poprawione przenikanie brył). Scenariusz i ustalenia: `B&C/Marketing/Zapowiedź gry — In this town (scenariusz, propozycja).md`.
 
 ## Gdzie co jest
 - **Miejsce z planem zdjęciowym:** osobny plik lokalny `%LOCALAPPDATA%\BlockyCrycket\marketing\film\zapowiedz1.rbxlx` (nie gra w Team Create — tu wolno zmieniać `Lighting`). Modele z gry (bronie, zbroje kota, potwory z klipami, jajko, klucz) są w nim skopiowane narzędziem `tools/marketing/modele_z_gry.py` (`RS.FilmAktorzy`, `RS.FilmRekwizyty`, `RS.ZbrojeKota`).
 - **Kod ujęć:** `zrodla/` — `Film.luau` (zegar, kamera, znacznik synchronizacji), `Aktorzy.luau`, `Plany.luau` (plac, brama, kuźnia, polana), `Ujecia.luau` (14 ujęć, każde buduje swoich aktorów od zera).
-- **Media:** `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `ujecia\zap1\uNN.mp4` (ujęcia), `muzyka\zap1_sciezka_a.wav` (ścieżka A), `scenariusze\zap1_final.json` (montaż), `gotowe\zapowiedz1_in_this_town.mp4`.
+- **Media:** `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `ujecia\zap1\uNN.mp4` (ujęcia), `muzyka\zap1_sciezka_a.wav` (ścieżka A), `scenariusze\zap1_final.json` (montaż), `gotowe\zapowiedz1_in_this_town.mp4`. Wersja 2: `ujecia\zap2\`, `lektor\zap2\`, `efekty\zap2\`, `muzyka\zap2_sciezka.wav`, `scenariusze\zap2_final.json`, `gotowe\zapowiedz1_v2.mp4`.
 
 ## Polecenia
 ```
@@ -13,6 +13,13 @@ python -B swiat/zapowiedz_film/wdroz.py --studio <id> [--plany] [--potwory] [--z
 python -B swiat/zapowiedz_film/nagraj.py 9 --studio <id> --stopklatki "9:0.25,10:0.7"     # plansza stopklatek (pion)
 python -B swiat/zapowiedz_film/nagraj.py 1-14 --studio <id> --skala 0.5                   # nagranie wszystkich ujęć
 python -B swiat/zapowiedz_film/montuj.py                                                   # montaż + plansza z logo
+# wersja 2 (z katalogu marketingu): nagranie z rozbiegiem światła i wymuszoną jakością, potem montaż
+python -B swiat/zapowiedz_film/nagraj.py 1-14 --studio <id> --skala 0.5 --rozbieg 6 --jakosc --wyj <marketing>/ujecia/zap2
+python -B swiat/zapowiedz_film/montuj.py --scenariusz scenariusze/zap2_final.json --wyjscie gotowe/zapowiedz1_v2.mp4 --start-planszy 29.5 --logo-po 0.1 --logo-y 170 --cien-srodek 430 --cien-zasieg 560
+# kontrola przenikania brył (Play musi trwać)
+python -B swiat/zapowiedz_film/kolizje.py <id> 0.08 6 "5:1.0,5:1.5,6:1.5"                  # najgłębsze pary brył w stopklatkach
+python -B swiat/zapowiedz_film/kadr_pomocniczy.py <id> wyj.jpg "6:1.5:59,404,4803:61.5,400.5,4800.5:55"  # stopklatka z własnej kamery
+python swiat/zapowiedz_film/plansza_filmu.py gotowe/zapowiedz1_v2.mp4 plansza 6 "0.3,1.2,2.2"   # klatki z gotowego pliku
 ```
 - `--stopklatki "n:t[:wariant],…"` składa kilkanaście klatek w jeden obraz `plansza.jpg` — tak sprawdzamy kadry tanio. Z `--przed "<luau>"` (zmienna `WARIANT`) jedna plansza porównuje kilka ustawień kamery albo pozy (`U.kam9`, `U.kam10`, `U.poza9`, `U.kot9`…).
 - Kamera jest obrócona o −90°, nagranie idzie w zwolnieniu (`--skala 0.5`); `skladaj.py` obraca klatki do pionu i wyrównuje czas po znaczniku w rogu (magenta przed startem, zielony od t = 0).
@@ -22,3 +29,10 @@ python -B swiat/zapowiedz_film/montuj.py                                        
 - `SurfaceGui` i `CanvasGroup` nie renderują się w tym ustawieniu — tabliczki i liczby obrażeń to ramki w `ScreenGui` z `Rotation = -90`.
 - Zmiany w trybie Edit nie docierają do trwającego Play: zatrzymaj, wdróż, uruchom.
 - Po zamknięciu i otwarciu miejsca Studio dostaje nowy identyfikator (`python tools/studio_mcp.py studios`).
+
+## Przenikanie brył (wersja 2, po uwadze Karola z 21.12.2026)
+- Postać stoi na **prawdziwym podłożu**: `grunt` / `gruntStop` / `gruntRuchu` w `Ujecia.luau` puszczają promień w dół z pominięciem planu filmu i aktorów. Próg bramy należy do planu, więc jest liczony osobno — każdą nową „podłogę” w planie trzeba tam dopisać, inaczej buty w nią wejdą.
+- Kot po `kot()` ma podparcie (`podeprzyj`): po każdej pozie korzeń podnosi się tak, żeby nogi, tułów i ogon nie wchodziły w podłoże. Na czas pomiarów wiszenia wyłącza się je przez `k.podpora = false`.
+- Rzeczy trzymane przez śpiących (młot, szczypce, kostur) opiera `oprzyjGrupe`; kłódka i ogniwa mają miejsca spoczynku z `klodkaLezy` i `celeOgniw` (poza kotem, poza pasem wejścia, na prawdziwym bruku).
+- Po każdej zmianie pozy albo ustawienia: `kolizje.py` na kilku chwilach ujęcia, potem stopklatki. Pudełka siatek są większe niż ich kształt — wynik 0,1–0,3 przy hełmie, rękawicy albo napierśniku potwierdzaj obrazem.
+- Zmiana pozy jednego aktora potrafi zepsuć inne ujęcie (głowa śpiącego kowala trafiła w kota kującego przy kowadle) — po poprawce sprawdzaj wszystkie ujęcia z tym aktorem.
