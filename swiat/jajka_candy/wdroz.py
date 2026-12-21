@@ -25,8 +25,8 @@ from swiat.jajka_biomow import wdroz as W  # noqa: E402
 MODELE = os.path.join(TU, "modele")
 STAN = os.path.join(TU, "studio", "zasoby.json")
 KONTENER = "JajkaCandyPodglad"
-NAZWY = {"las": "Las", "bagno": "Bagno", "dzungla": "Dzungla", "pustynia": "Pustynia"}
-STARE = ["las", "bagno", "dzungla"]       # tryb „wstaw” bez --biom dotyczy tylko jajek, które zastępują stare modele; Pustynia: --biom pustynia
+NAZWY = {"las": "Las", "bagno": "Bagno", "dzungla": "Dzungla", "pustynia": "Pustynia", "gory": "Gory"}
+STARE = ["las", "bagno", "dzungla"]       # tryb „wstaw” bez --biom dotyczy tylko jajek, które zastępują stare modele; Pustynia i Góry: --biom pustynia / gory
 PLIKI = {}
 for _b, _n in NAZWY.items():
     PLIKI[_b + "_model"] = dict(typ="Model", plik="jajko_candy_%s.glb" % _b, manifest="JajkoCandy%sModel" % _n)
@@ -123,7 +123,7 @@ game:GetService("ChangeHistoryService"):SetWaypoint("Jajka Candy: przed")
 if not k then k = Instance.new("Folder") k.Name = "%s" k:SetAttribute("Wygenerowane", true) k.Parent = workspace end
 return "kontener OK"''' % (KONTENER, KONTENER)))
     for b in biomy:
-        with open(os.path.join(TU, "studio", "ustaw_pustynia.luau" if b == "pustynia" else "ustaw.luau"), encoding="utf-8") as f:
+        with open(os.path.join(TU, "studio", {"pustynia": "ustaw_pustynia.luau", "gory": "ustaw_gory.luau"}.get(b, "ustaw.luau")), encoding="utf-8") as f:
             szablon = f.read()
         imp = "Import_" + b
         luau('local i = workspace.%s:FindFirstChild("%s") if i then i:Destroy() end return "OK"' % (KONTENER, imp))

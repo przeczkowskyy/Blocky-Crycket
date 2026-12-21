@@ -2,7 +2,7 @@
 """Próba modeli, klipów i efektów petów jednego jajka w Play (moduł EfektyPetow). Sama włącza i wyłącza Play (przez
 tools/studio_mcp.py — znacznik próby chroni prawdziwy zapis gracza), niczego nie zapisuje ani nie publikuje.
 
-    python -B swiat/pety_proba/testy/proba_efektow.py <folder wyników POZA repo> [las|bagno|dzungla]
+    python -B swiat/pety_proba/testy/proba_efektow.py <folder wyników POZA repo> [las|bagno|dzungla|pustynia|gory]
 
 1. pięć petów obok siebie (haczyk "pokaz"): seria zrzutów, w niej popisy epickiego i legendarnego oraz psoty;
 2. epicki i legendarny kupione haczykiem, ustawione jako aktywne, marsz postacią: ślad kwiatów, smugi;
@@ -25,6 +25,8 @@ JAJKA = {
     "las": ("jajko_lesne", ["zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju"]),
     "bagno": ("jajko_bagienne", ["palkus", "nenufarek", "wazeczka", "ognik", "perlowa_wydra"]),
     "dzungla": ("jajko_dzungli", ["ananasik", "leniwczyk", "tukanik", "posazek", "jaguarek"]),
+    "pustynia": ("jajko_pustyni", ["kaktusik", "fenek", "wielbladek", "skarabeusz", "sfinksik"]),
+    "gory": ("jajko_gor", ["swistaczek", "owieczka_chmurka", "pandka", "irbis", "yeti_maluch"]),   # 21.12.2026
 }
 FPS = ('local n, t0 = 0, os.clock() while os.clock() - t0 < 2 do game:GetService("RunService").RenderStepped:Wait() n += 1 end '
        'return string.format("%.0f", n / 2)')

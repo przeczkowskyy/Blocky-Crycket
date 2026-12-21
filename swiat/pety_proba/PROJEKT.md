@@ -111,6 +111,24 @@ po 6,4 min), Dżungla 1362 → **1350** (gracz wchodzi na 18. poziomie, 10–90%
 Przy 1350: pierwsze jajko Dżungli po 6,0 min (10–90%: 4,5–8,2), kolejne co ok. 5 min; do wygranej z Wężem Stu Lian
 (mediana 48 min) gracz kupi ok. 9 jajek (las 10,5, Bagno 10). Jajka tylko za Złoto z gry (D-086).
 
+## Pięć petów Peak Egg — Góry (21.12.2026, propozycja)
+
+Paweł 21.12: „jeśli jajo gór oraz pety są skończone, możesz je dodać do gry ew. dla epickiego i legendarnego peta dodać
+jakąś specjalną animację”. Modele i klipy: `swiat/postacie/pety_gor_candy.py` (szkic 1, ocena — pytanie 266). Jajko
+`jajko_gor` „Peak Egg”: cena 4000 i mnożnik zagrody 10 (robocze, proporcja Pustyni), stoi na szkicu Gór
+(`swiat/jajka_candy/studio/ustaw_gory.luau`). Premie robocze, ten sam schemat co Pustynia:
+
+| Rzadkość | Pet | Skill | Efekt |
+|---|---|---|---|
+| Pospolity | Whistle Pup (`swistaczek`) | Alarm Whistle: +5% DEX | psota |
+| Zwykły | Cloud Lamb (`owieczka_chmurka`) | Woolly Coat: +5% CON | psota |
+| Rzadki | Scarf Panda (`pandka`) | Warm Scarf: +15% CON, +5% DEX | psota |
+| Epicki | Frostpaw Leopard (`irbis`) | Snowflake Pounce: Kryształ, +35% DEX, +5% XP | motyw `szron` — płatek śniegu z sześciu ramion rozkwita pod łapami po skoku |
+| Legendarny | Little Yeti (`yeti_maluch`) | Avalanche Roar: Woda, +50% CON, +6% Rybek i XP | motyw `lawina` — słup światła, krąg lodu, kule śniegu, płatki z góry, ślady stóp |
+
+Silnik nie ma zamrożenia, więc irbis nie „zamraża przy ciosie”, jak pisze robocza karta w filmie scenki.
+Próby: `testy/proba_efektow.py <folder> gory`, `swiat/jajka_candy/testy/proba_zakupu.py --jajko jajko_gor`.
+
 ## Przebudowa petów z podglądów Pawła i efekty rzadkości (29.11.2026, propozycja)
 
 Karol na sesji głównej 29.11 (18:59): „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”

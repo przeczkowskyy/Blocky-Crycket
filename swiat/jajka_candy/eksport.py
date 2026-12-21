@@ -32,6 +32,8 @@ from mathutils import Vector  # noqa: E402
 import scena as S  # noqa: E402
 if "pustynia" in BIOMY:                    # Desert Egg wariant B (D-293): gniazdo i biom rejestruje gniazdo_pustynia.py
     import gniazdo_pustynia  # noqa: E402,F401
+if "gory" in BIOMY:                        # Peak Egg (Góry, 21.12.2026, propozycja): gniazdo, biom i czapa śniegu z gniazdo_gory.py
+    import gniazdo_gory as G  # noqa: E402
 
 K = S.K
 MODELE = os.path.join(TU, "modele")
@@ -190,6 +192,8 @@ def jajo(nazwa, kawalki, baza, mat, wewnatrz):
 
 def grupa(ob):
     n = ob.name
+    if "Czapa" in n or (ob.parent and "Czapa" in ob.parent.name):
+        return "Cap"
     for klucz, g in (("Lisc", "Leaves"), ("Monstera", "Leaves"), ("Zdzblo", "Reeds"), ("Lodyga", "Reeds"), ("Kolba", "Reeds"),
                      ("Platek", "Flowers"), ("Slupek", "Flowers"), ("Babel", "Bubbles")):
         if klucz in n:
@@ -204,13 +208,14 @@ def grupa(ob):
     return g
 
 
-def lzej(obiekty, ile):
+def lzej(obiekty, ile, podloga=40.0):
     """Mniej trójkątów na telefony: gęste bryły podglądu (liście 24 kroki, kule 32) upraszczam przed sklejeniem."""
     for ob in obiekty:
         n = sum(len(p.vertices) - 2 for p in ob.data.polygons)
+        czapa = any(k in ob.name for k in ("Czapa", "Zwoj", "Czubek"))      # czapa Gór: łagodniej, inaczej brzeg robi się poszarpany
         if n > 60 and not any(k in ob.name for k in ("Lisc", "Zdzblo", "Platek")):
             d = ob.modifiers.new("Lzej", "DECIMATE")
-            d.ratio = max(ile, 40.0 / n)
+            d.ratio = 0.3 if czapa else max(ile, podloga / n)
             ob.modifiers.move(len(ob.modifiers) - 1, 0)
 
 
@@ -227,9 +232,12 @@ def zbuduj(biom):
     S.KROKI_LISCIA = 10
     S.KONTUR = S.mat_prosty("Kontur", "0E2422", rough=1.0)
     S.GNIAZDA[biom]("N_", 0.0)
+    if biom == "gory":                     # czapa śniegu: osobna siatka „Cap” — w grze jedzie z jajem i wylatuje w górę przy wybuchu
+        G.czapa_sniegu("N_", S.BM["baza"])
     bpy.context.view_layer.update()
     sur = [o for o in bpy.data.objects if o.type == "MESH"]
-    lzej(sur, {"las": 0.5, "bagno": 0.3, "dzungla": 0.3, "pustynia": 0.3}[biom])
+    lzej(sur, {"las": 0.5, "bagno": 0.3, "dzungla": 0.3, "pustynia": 0.3, "gory": 0.12}[biom],
+         12.0 if biom == "gory" else 40.0)     # Góry: 83 kępki wrzosu po ok. 100 trójkątów — inaczej gniazdo > 20 000
     bpy.context.view_layer.update()
     grupy = {}
     for o in sur:

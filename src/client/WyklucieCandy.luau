@@ -114,6 +114,11 @@ function WC.nowe(m: Model): any
 	if not (j.cz.ShellBottom and j.cz.ShellTopLeft and j.cz.ShellTopRight) then
 		return nil
 	end
+	-- Paweł 21.12 (jajko Gór): czapa śniegu „Cap” to osobna siatka — jedzie z jajem, przy wybuchu wylatuje w górę
+	local cap = m:FindFirstChild("Cap")
+	if cap and cap:IsA("BasePart") then
+		j.czapa = { c = cap, rel = korzen.CFrame:ToObjectSpace(cap.CFrame), roz = cap.Size }
+	end
 	for _, c in m:GetChildren() do
 		if c:IsA("BasePart") and string.match(c.Name, "^Leaves%d") then
 			table.insert(j.liscie, { c = c, rel = korzen.CFrame:ToObjectSpace(c.CFrame) })
@@ -230,6 +235,11 @@ local function spokoj(j: any)
 	end
 	for _, l in j.liscie do
 		l.c.CFrame = j.korzen.CFrame * l.rel
+	end
+	if j.czapa then
+		j.czapa.c.CFrame = j.korzen.CFrame * j.czapa.rel
+		j.czapa.c.Size = j.czapa.roz
+		j.czapa.c.Transparency = 0
 	end
 	j.faza, j.roz, j.przysiad, j.nr, j.klik = "spokoj", 0, 0, 0, -10
 	j.tint, j.tintCel = 0, 0
@@ -501,6 +511,11 @@ local function krokJaja(j: any, t: number, dt: number)
 				w.c.Size = Vector3.new(w.roz.X * bok, w.roz.Y * pion, w.roz.Z * bok)
 				w.c.CFrame = cialo * cf
 			end
+		end
+		if j.czapa then -- czapa śniegu (Góry) drga i ugina się razem z jajem
+			local w = j.czapa
+			w.c.Size = Vector3.new(w.roz.X * bok, w.roz.Y * pion, w.roz.Z * bok)
+			w.c.CFrame = cialo * CFrame.new(w.rel.X * bok, (w.rel.Y - j.dno) * pion, w.rel.Z * bok) * w.rel.Rotation
 		end
 	end
 	-- wszystko, co leci po wybuchu (czubek skorupy i odłamki): tor, odbicie od ziemi, znikanie
@@ -1199,6 +1214,12 @@ local function wykluj(sc: any, j: any, nr: number)
 		table.insert(j.loty, { c = c, poz = c.Position, obr = c.CFrame.Rotation, t0 = teraz, zyje = 0.9, dno = dno + 0.4 * s,
 			v = (j.korzen.CFrame.RightVector * st * los(3, 4.4) + j.korzen.CFrame.LookVector * los(-1, 1.2) + Vector3.new(0, los(5, 7), 0)) * s,
 			w = Vector3.new(los(-5, 5), los(-4, 4), -st * los(4, 7)) })
+	end
+	if j.czapa then -- czapa śniegu wylatuje wysoko w górę, kręci się i znika
+		local c = j.czapa.c
+		table.insert(j.loty, { c = c, poz = c.Position, obr = c.CFrame.Rotation, t0 = teraz, zyje = 1.1, dno = dno + 0.4 * s,
+			v = (j.korzen.CFrame.LookVector * los(-0.8, 0.8) + j.korzen.CFrame.RightVector * los(-0.8, 0.8) + Vector3.new(0, los(8, 10), 0)) * s,
+			w = Vector3.new(los(-3, 3), los(-7, 7), los(-3, 3)) })
 	end
 	for i = 1, ef.odl do
 		local p = x.odlamki[i].p

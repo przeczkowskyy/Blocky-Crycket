@@ -78,5 +78,25 @@
     "asset": "120948979602100",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_model": {
+    "etap": "zasob",
+    "plik": "jajko_candy_gory.glb",
+    "sha256": "7c40646d67d10099c86f2690ae2a7a6d9f1d323015f84e9bba37a50b6ce56caf",
+    "czas": "2026-12-21T19:21:55",
+    "operacja": "e8bacea8-e764-4989-b227-b1f1fdcc6110",
+    "asset": "99263201493592",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_blask": {
+    "etap": "zasob",
+    "plik": "jajko_candy_gory_blask.png",
+    "sha256": "34323175e65790699fa2f5c24ad1cc4f1b89193f76d97b965f9473efc3a44220",
+    "czas": "2026-12-21T19:22:04",
+    "operacja": "a9544620-51b4-4973-8f80-8556121bcfc5",
+    "asset": "120022910264158",
+    "moderacja": "Approved",
+    "use": true
   }
 }

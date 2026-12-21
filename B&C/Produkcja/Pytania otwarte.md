@@ -2843,7 +2843,7 @@ Szczegóły: `swiat/gory_pas/README.md`; tła nie ruszaliśmy. Dotyczy też wpis
 - **Wgranie:** po przyjęciu agent zapyta osobno o „tak” na wgranie modeli do Roblox.
 Gra: bc
 
-Szczegóły: opis w [[Góry — plan krainy (propozycja)]] §5, §6 i „Szkice (stan)”; źródła `swiat/jajka_candy/tekstura_gory.py`, `gniazdo_gory.py`, `swiat/postacie/pety_gor_candy.py`. Klipy petów i scenka wyklucia powstają w tym czasie na tych modelach; zmiana bryły po ocenie może wymagać poprawki klipów.
+Szczegóły: opis w [[Góry — plan krainy (propozycja)]] §5, §6 i „Szkice (stan)”; źródła `swiat/jajka_candy/tekstura_gory.py`, `gniazdo_gory.py`, `swiat/postacie/pety_gor_candy.py`. Klipy petów i scenka wyklucia powstają w tym czasie na tych modelach; zmiana bryły po ocenie może wymagać poprawki klipów. **21.12 wieczór:** na prośbę Pawła jajko i pety są już w Studio (szkic 1, „Szkice (stan)” w planie Gór); robocze liczby do oceny przy okazji: cena jajka 4000, mnożnik zagrody 10, premie petów jak w Pustyni. Zmiana wyglądu po ocenie = nowy eksport i wgranie.
 **Odpowiedź:**
 
 ## 267. Paweł: orzeł zamiast kopczyka w Górach — pasuje?

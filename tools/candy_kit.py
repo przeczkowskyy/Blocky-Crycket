@@ -188,7 +188,7 @@ def luau():
             ("Plakietka", "IdxPlakietka"), ("Panel", "IdxPanel"), ("PanelZloty", "IdxPanelZloty"), ("Slot", "IdxSlot"),
             ("SlotPusty", "IdxSlotPusty"), ("Kafel", "IdxKafel"))]
         linie += ["\t\t\tJajko = { " + ", ".join(f"{k} = {rid('JajkoIkona' + n)}" for k, n in
-                                                  (("las", "Lesne"), ("bagno", "Bagienne"), ("dzungla", "Dzungli"), ("pustynia", "Pustyni"))) + " },",
+                                                  (("las", "Lesne"), ("bagno", "Bagienne"), ("dzungla", "Dzungli"), ("pustynia", "Pustyni"), ("gory", "Gor"))) + " },",
                   "\t\t},", "\t\tSklep = {"]
         linie += [czesc(k, n) for k, n in (
             ("SekcjaPomaranczowa", "SklSekcjaPomaranczowa"), ("SekcjaFioletowa", "SklSekcjaFioletowa"),

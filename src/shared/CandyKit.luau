@@ -94,7 +94,7 @@ return {
 			Slot = { "rbxassetid://138923716486368", 256, 256 },
 			SlotPusty = { "rbxassetid://127828159450302", 256, 258 },
 			Kafel = { "rbxassetid://118365509667869", 256, 257 },
-			Jajko = { las = "rbxassetid://125872585313119", bagno = "rbxassetid://76189557445011", dzungla = "rbxassetid://126237921878104", pustynia = "rbxassetid://74415201660062" },
+			Jajko = { las = "rbxassetid://125872585313119", bagno = "rbxassetid://76189557445011", dzungla = "rbxassetid://126237921878104", pustynia = "rbxassetid://74415201660062", gory = "rbxassetid://114945233811348" },
 		},
 		Sklep = {
 			SekcjaPomaranczowa = { "rbxassetid://105308345552911", 405, 120 },

@@ -25,6 +25,11 @@
 		sfinks     (legendarny, Little Sphinx) — kręgi piasku na orbitach, świecące ślady łap; popis „Riddle of the
 		                                     Sands”: hieroglify-kropki krążą nad głową, oczy rozbłyskują, słup złotego
 		                                     światła, dwie fale i kurz
+		szron      (epicki, Frostpaw Leopard) — płatki z szronowych łapek; popis „Snowflake Pounce”: irbis ląduje
+		                                     na płatku śniegu z sześciu ramion, który rozkwita na ziemi, krąg szronu, fala
+		lawina     (legendarny, Little Yeti) — opad płatków, śnieżki na orbitach, świecące ślady stóp; popis „Avalanche
+		                                     Roar”: obłoczki przy tupnięciach → ryk: słup światła, dwie fale, kryształy
+		                                     lodu z ziemi, kule śniegu toczą się w krąg, płatki sypią się z góry
 
 		nowy(motyw, u, H)  → e albo nil   — u = uchwyt RigPetow, H = wysokość peta w studach
 		krok(e, stan)                     — co klatkę; stan = { teraz, ziemia = CFrame pod petem, od = s od uderzenia
@@ -1003,8 +1008,265 @@ local function sfinks(e)
 	end
 end
 
+------------------------------------------------------------------ MOTYW: szron (epicki, Frostpaw Leopard)
+-- „irbis skacze i ląduje na płatku śniegu, który rozkwita szronem pod łapami” (Góry, 21.12.2026, propozycja)
+local RAMION = 6
+
+-- miejsce lądowania: rzut kości Tulow na ziemię pod petem (popis kończy skok ok. 1,1 studa przed miejscem startu)
+local function podTulowiem(e, s): CFrame
+	local t = e.u.model:FindFirstChild("Tulow")
+	if not (t and t:IsA("BasePart")) then
+		return s.ziemia
+	end
+	local p = t.Position
+	return CFrame.new(p.X, s.ziemia.Position.Y, p.Z) * s.ziemia.Rotation
+end
+
+local function szron(e)
+	local u, H = e.u, e.H
+	local LOD, NIE, JAS = hex("8FD8FF"), hex("3FA0F0"), hex("E8F8FF")
+	podstawa(e, LOD, NIE)
+	e.lunaSred, e.lunaPrzezr = 1.6, 0.45
+	e.szronKrag = plytka(e, KULA, LOD) -- krąg szronu po lądowaniu
+	-- stale: drobne płatki opadają z szronowych przednich łapek (ok. 3 na s)
+	for _, n in { "LapaPrzodL", "LapaPrzodP" } do
+		local l = u.model:FindFirstChild(n)
+		if l then
+			emiter(e, l, { Rate = 1.5, Speed = NumberRange.new(0), Acceleration = Vector3.new(0, -0.25 * H, 0), Lifetime = NumberRange.new(0.8, 1.3),
+				Size = ciag({ 0, 0, 0.2, 0.07 * H, 1, 0 }), Transparency = ciag({ 0, 1, 0.2, 0.05, 1, 1 }), Color = barwy({ 0, JAS, 1, LOD }) })
+		end
+	end
+	-- popis: płatek śniegu z sześciu ramion (ramię + dwie gałązki + kulka na końcu), płasko na ziemi
+	e.ladowisko = czesc(e, "Ladowisko", Enum.PartType.Block, Vector3.one * 0.2, LOD, Enum.Material.SmoothPlastic)
+	e.ladowisko.Transparency = 1
+	e.ramiona = {}
+	for i = 1, RAMION do
+		local kol = if i % 2 == 0 then LOD else JAS
+		e.ramiona[i] = { kat = (i - 1) * 2 * math.pi / RAMION, widac = false,
+			pret = czesc(e, "Platek ramie", Enum.PartType.Block, Vector3.one * 0.1, kol, Enum.Material.SmoothPlastic),
+			g1 = czesc(e, "Platek galazka", Enum.PartType.Block, Vector3.one * 0.1, LOD, Enum.Material.SmoothPlastic),
+			g2 = czesc(e, "Platek galazka", Enum.PartType.Block, Vector3.one * 0.1, LOD, Enum.Material.SmoothPlastic),
+			kulka = czesc(e, "Platek kulka", Enum.PartType.Ball, Vector3.one * 0.1, JAS, Enum.Material.SmoothPlastic) }
+	end
+	e.srodekPlatka = czesc(e, "Platek srodek", Enum.PartType.Cylinder, Vector3.one * 0.1, JAS, Enum.Material.SmoothPlastic)
+	e.iskry = emiter(e, e.ladowisko, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(2.2 * H, 3.6 * H), Drag = 4.5,
+		Acceleration = Vector3.new(0, -0.5 * H, 0), Lifetime = NumberRange.new(0.7, 1.2), Size = ciag({ 0, 0.18 * H, 0.2, 0.13 * H, 1, 0 }),
+		Transparency = ciag({ 0, 0, 0.7, 0.1, 1, 1 }), Color = barwy({ 0, JAS, 0.4, LOD, 1, NIE }) })
+	e.kurz = emiter(e, e.ladowisko, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(80, 80), Speed = NumberRange.new(1.4 * H, 2.4 * H), Drag = 4.5,
+		LightEmission = 0, LightInfluence = 0.5, Lifetime = NumberRange.new(0.5, 0.9), Size = ciag({ 0, 0.15 * H, 0.4, 0.28 * H, 1, 0.34 * H }),
+		Transparency = ciag({ 0, 0.2, 0.5, 0.5, 1, 1 }), Color = barwy({ 0, hex("FFFFFF"), 1, hex("CFE8FA") }) })
+	e.zbiorTempo = 30
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = podTulowiem(e, s)
+		e.ladowisko.CFrame = krag * CFrame.new(0, 0.1, 0)
+		pusc(e, 1, s, 0, 3.2, 0.6)
+		e.fale[1].srodek = krag.Position
+		e.iskry:Emit(16)
+		e.kurz:Emit(8)
+	end
+	e.ruch = function(s)
+		local od = s.od
+		-- krąg szronu: rośnie i gaśnie po lądowaniu
+		if od >= 0 and od < 1.3 then
+			local x = od / 1.3
+			poloz(e.szronKrag, krag.Position, 0.04, H * (0.6 + 2 * wyjscie(x)), 0.25 + 0.75 * wejscie(x))
+		else
+			e.szronKrag.d.Transparency = 1
+		end
+		-- płatek: ramiona wyrastają po kolei z przestrzeleniem, płatek wolno się obraca, potem kurczy się i znika
+		local R = 0.95 * H
+		local obrot = 0.35 * math.max(od, 0)
+		for i, r in e.ramiona do
+			local w = od - 0.03 * (i - 1)
+			if w > 0 and w < 1.6 then
+				r.widac = true
+				local x = math.max(sprezyscie(w / 0.28) * (1 - wejscie((w - 1.15) / 0.45)), 0.02)
+				local dl = R * x
+				local gr = 0.09 * H * math.clamp(x, 0.2, 1)
+				local cf = krag * CFrame.new(0, 0.06, 0) * CFrame.Angles(0, r.kat + obrot, 0)
+				r.pret.Size = Vector3.new(gr, 0.05, dl)
+				r.pret.CFrame = cf * CFrame.new(0, 0, -dl / 2)
+				local g = 0.36 * R * x
+				for j, gal in { r.g1, r.g2 } do
+					local zn = if j == 1 then 1 else -1
+					gal.Size = Vector3.new(gr * 0.8, 0.05, g)
+					gal.CFrame = cf * CFrame.new(0, 0.005, -0.62 * dl) * CFrame.Angles(0, zn * math.rad(50), 0) * CFrame.new(0, 0, -g / 2)
+				end
+				local k = 0.17 * H * x
+				r.kulka.Size = Vector3.new(k, k, k)
+				r.kulka.CFrame = cf * CFrame.new(0, 0, -dl)
+			elseif r.widac then
+				r.widac = false
+				r.pret.CFrame, r.g1.CFrame, r.g2.CFrame, r.kulka.CFrame = UKRYTE, UKRYTE, UKRYTE, UKRYTE
+			end
+		end
+		if od > 0 and od < 1.6 then
+			local x = math.max(sprezyscie(od / 0.2) * (1 - wejscie((od - 1.15) / 0.45)), 0.02)
+			e.srodekPlatka.Size = Vector3.new(0.05, 0.42 * H * x, 0.42 * H * x)
+			e.srodekPlatka.CFrame = krag * CFrame.new(0, 0.07, 0) * CFrame.Angles(0, 0, math.pi / 2)
+		else
+			e.srodekPlatka.CFrame = UKRYTE
+		end
+	end
+end
+
+------------------------------------------------------------------ MOTYW: lawina (legendarny, Little Yeti)
+-- „mały yeti tupie i ryczy, a góra mu odpowiada: z ziemi wyrastają lodowe kryształy, kule śniegu toczą się w krąg,
+-- z nieba sypią płatki” — potem zawstydzone „mew” (Góry, 21.12.2026, propozycja)
+local ILE_LODU = 8
+local ILE_KUL = 5
+local TUPNIECIA = { 1.4, 0.8 } -- s przed rykiem: tupnięcie lewą (klatka 18) i prawą (36) klipu popis, 30 kl./s, ryk w klatce 60
+
+local function lawina(e)
+	local u, H = e.u, e.H
+	local LOD, NIE, JAS, SNIEG = hex("7FD4FF"), hex("2F7FD0"), hex("DDF4FF"), hex("F4FAFF")
+	podstawa(e, LOD, NIE)
+	e.lunaSred, e.lunaPrzezr = 2.3, 0.3
+	e.obrecz = plytka(e, FALA, LOD)
+	local kr = u.model:FindFirstChild("Krysztal")
+	if kr then
+		e.oczy = swiatlo(kr, LOD, H * 1.8)
+	end
+	-- stale: lekki opad płatków wokół yeti (ok. 4 na s)
+	emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, Rate = 4, Lifetime = NumberRange.new(1.6, 2.4), Speed = NumberRange.new(0),
+		Acceleration = Vector3.new(0, -0.22 * H, 0), Size = ciag({ 0, 0, 0.2, 0.08 * H, 0.8, 0.06 * H, 1, 0 }), Transparency = ciag({ 0, 1, 0.2, 0.1, 1, 1 }),
+		Color = barwy({ 0, SNIEG, 1, LOD }) })
+	orbity(e, { -- śnieżki na orbitach ze wstęgami
+		{ kropla(e, "Sniezka orbita", Vector3.one * 0.15 * H, SNIEG), JAS, LOD },
+		{ kropla(e, "Sniezka orbita", Vector3.one * 0.12 * H, LOD), LOD, SNIEG },
+		{ kropla(e, "Sniezka orbita", Vector3.one * 0.13 * H, JAS), SNIEG, NIE },
+	})
+	-- popis
+	e.lod = {}
+	for i = 1, ILE_LODU do
+		local kol = if i % 2 == 0 then LOD else hex("A8E2FF")
+		e.lod[i] = { kat = (i - 0.5) * 2 * math.pi / ILE_LODU, wys = (0.55 + 0.35 * ((i * 3) % 5) / 4) * H, widac = false,
+			a = czesc(e, "Lod ziemi", Enum.PartType.CornerWedge, Vector3.one * 0.1, kol:Lerp(BIALY, 0.35), Enum.Material.SmoothPlastic),
+			b = czesc(e, "Lod ziemi", Enum.PartType.CornerWedge, Vector3.one * 0.1, kol, Enum.Material.SmoothPlastic) }
+	end
+	e.kule = {}
+	for i = 1, ILE_KUL do
+		e.kule[i] = { kat = (i - 1) * 2 * math.pi / ILE_KUL + 0.3, widac = false, p = czesc(e, "Kula sniegu", Enum.PartType.Ball, Vector3.one * 0.1, SNIEG, Enum.Material.SmoothPlastic) }
+	end
+	slupSwiatla(e, LOD, hex("F2FBFF"), JAS)
+	e.iskry = emiter(e, e.klatka, { Shape = Enum.ParticleEmitterShape.Sphere, ShapePartial = 0.3, Speed = NumberRange.new(3 * H, 5 * H), Drag = 5,
+		Acceleration = Vector3.new(0, -0.5 * H, 0), Lifetime = NumberRange.new(0.7, 1.3), Size = ciag({ 0, 0.2 * H, 0.2, 0.15 * H, 1, 0 }),
+		Transparency = ciag({ 0, 0, 0.7, 0.1, 1, 1 }), Color = barwy({ 0, JAS, 0.4, LOD, 1, NIE }) })
+	-- konfetti z płatków: sypią się z góry na krąg
+	e.chmura = czesc(e, "Chmura platkow", Enum.PartType.Block, Vector3.new(3.4 * H, 0.2, 3.4 * H), SNIEG, Enum.Material.SmoothPlastic)
+	e.chmura.Transparency = 1
+	e.platki = emiter(e, e.chmura, { Speed = NumberRange.new(0.2 * H, 0.6 * H), EmissionDirection = Enum.NormalId.Bottom, Acceleration = Vector3.new(0, -0.7 * H, 0),
+		Drag = 1, Lifetime = NumberRange.new(1.6, 2.2), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-120, 120),
+		Size = ciag({ 0, 0.04 * H, 0.1, 0.1 * H, 0.85, 0.08 * H, 1, 0 }), Transparency = ciag({ 0, 0, 0.85, 0.1, 1, 1 }), Color = barwy({ 0, SNIEG, 0.5, JAS, 1, LOD }) })
+	e.kurz = emiter(e, e.baza, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(82, 82), Speed = NumberRange.new(1.6 * H, 2.6 * H), Drag = 4.5,
+		LightEmission = 0, LightInfluence = 0.5, Lifetime = NumberRange.new(0.5, 0.9), Size = ciag({ 0, 0.15 * H, 0.4, 0.28 * H, 1, 0.34 * H }),
+		Transparency = ciag({ 0, 0.2, 0.5, 0.5, 1, 1 }), Color = barwy({ 0, hex("FFFFFF"), 1, hex("CFE8FA") }) })
+	-- marsz: świecące ślady okrągłych stóp
+	e.slady, e.sladNr, e.sladCzas, e.sladBok = {}, 0, 0, 1
+	for i = 1, ILE_LAP do
+		local l = { start = -math.huge, cf = UKRYTE, widac = false, p = {} }
+		for j = 1, 4 do
+			l.p[j] = kropla(e, "Slad stopy", Vector3.one, if i % 2 == 0 then LOD else JAS)
+			l.p[j].Material = Enum.Material.Neon
+		end
+		e.slady[i] = l
+	end
+	e.zbiorTempo = 60
+	e.tupniete = 0
+	local krag = CFrame.identity
+	e.naUderzenie = function(s)
+		krag = s.ziemia
+		e.blysk:Emit(1)
+		pusc(e, 1, s, 0, 3.9, 0.65)
+		pusc(e, 2, s, 0.12, 3.1, 0.6)
+		e.iskry:Emit(20)
+		e.kurz:Emit(8)
+		e.chmura.CFrame = krag * CFrame.new(0, 2.6 * H, 0)
+		e.platki:Emit(26)
+		e.tupniete = 0
+	end
+	e.ruch = function(s)
+		local t, od = s.t, s.od
+		poloz(e.obrecz, s.ziemia.Position, 0.04, H * (1.5 + 0.08 * math.sin(t * 1.9)), 0.3 + 0.12 * math.sin(t * 1.9 + 1))
+		local moc = krokOrbit(e, s)
+		if e.oczy then
+			e.oczy.Brightness = 0.7 + 0.15 * math.sin(t * 2) + 2.2 * moc + 3 * math.exp(-math.max(od, 0) * 4) * (if od >= 0 then 1 else 0)
+		end
+		-- tupnięcia przed rykiem: obłoczek śniegu spod stopy
+		if s.przed then
+			local n = e.tupniete + 1
+			if TUPNIECIA[n] and s.przed <= TUPNIECIA[n] then
+				e.tupniete = n
+				e.kurz:Emit(4)
+			end
+		end
+		krokSlupa(e, od, krag)
+		-- lód z ziemi: wyrasta falą od środka, zawis, szybkie schowanie
+		for i, k in e.lod do
+			local w = od - 0.04 - 0.02 * ((i * 3) % ILE_LODU)
+			if w > 0 and w < 1.75 then
+				k.widac = true
+				local wzrost = sprezyscie(w / 0.24) * (1 - wejscie((w - 1.35) / 0.4))
+				local wys = math.max(k.wys * wzrost, 0.02)
+				local g = 0.27 * H * math.clamp(wzrost, 0.1, 1)
+				k.a.Size = Vector3.new(g, wys, g)
+				k.b.Size = Vector3.new(g * 0.8, wys * 0.55, g * 0.8)
+				local cf = krag * CFrame.Angles(0, k.kat, 0) * CFrame.new(0, -0.04 * H, -1.15 * H) * CFrame.Angles(math.rad(-16), 0, 0)
+				k.a.CFrame = cf * CFrame.new(0, wys / 2, 0) * CFrame.Angles(0, i * 1.6, 0)
+				k.b.CFrame = cf * CFrame.new(0.17 * H, wys * 0.27, 0.05 * H) * CFrame.Angles(0, i * 1.6 + 2.6, -0.25)
+			elseif k.widac then
+				k.widac = false
+				k.a.CFrame, k.b.CFrame = UKRYTE, UKRYTE
+			end
+		end
+		-- kule śniegu toczą się od yeti na zewnątrz, rosną, potem topnieją
+		for i, k in e.kule do
+			local w = od - 0.05 * (i - 1)
+			if w > 0 and w < 1.3 then
+				k.widac = true
+				local x = wyjscie(math.clamp(w / 1.0, 0, 1))
+				local d = math.max(0.32 * H * math.min(w / 0.5, 1) * (1 - wejscie((w - 0.95) / 0.35)), 0.02)
+				local r = H * (0.35 + 1.45 * x)
+				local cf = krag * CFrame.Angles(0, k.kat, 0) * CFrame.new(0, d / 2, -r)
+				k.p.Size = Vector3.new(d, d, d)
+				k.p.CFrame = cf * CFrame.Angles(-r / math.max(d / 2, 0.05), 0, 0)
+			elseif k.widac then
+				k.widac = false
+				k.p.CFrame = UKRYTE
+			end
+		end
+		-- ślady stóp w marszu
+		if s.chod and s.teraz >= e.sladCzas then
+			e.sladCzas = s.teraz + 0.28
+			e.sladBok = -e.sladBok
+			e.sladNr = e.sladNr % ILE_LAP + 1
+			local l = e.slady[e.sladNr]
+			l.start, l.cf = s.teraz, s.ziemia * CFrame.new(e.sladBok * 0.2 * H, 0.02, 0.15 * H)
+		end
+		for _, l in e.slady do
+			local w = s.teraz - l.start
+			if w < 1 then
+				l.widac = true
+				local sk = math.max(sprezyscie(w / 0.2) * (1 - wejscie((w - 0.55) / 0.45)), 0.02) * H
+				l.p[1].Size = Vector3.new(0.2, 0.025, 0.24) * sk
+				l.p[1].CFrame = l.cf
+				for j = 2, 4 do
+					l.p[j].Size = Vector3.new(0.08, 0.025, 0.08) * sk
+					l.p[j].CFrame = l.cf * CFrame.new((j - 3) * 0.09 * sk, 0, -0.15 * sk)
+				end
+			elseif l.widac then
+				l.widac = false
+				for _, p in l.p do
+					p.CFrame = UKRYTE
+				end
+			end
+		end
+	end
+end
+
 local MOTYWY = { swietliki = swietliki, krysztaly = krysztaly, ogniki = ogniki, runy = runy, przyplyw = przyplyw, dzungla = dzungla,
-	slonce = slonce, sfinks = sfinks }
+	slonce = slonce, sfinks = sfinks, szron = szron, lawina = lawina }
 
 ------------------------------------------------------------------ API
 function E.nowy(motyw: string?, u, H: number)

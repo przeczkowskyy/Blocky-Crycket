@@ -60,6 +60,9 @@ Przy ×2 i ×3 (premie z drzewka) jajka stoją obok siebie, etapy 1–4 idą raz
 - **Kadr:** przy wyskoku kamera się oddala, pet ląduje na ziemi przed podestem; ozdoby mapy (do 9 studów) między kamerą a jajkami znikają
   na czas scenki u kupującego.
 - **Popis:** `PetyProba/Moduly/PopisWyklucia` (D-284); przy ×2 i ×3 efekty gra tylko najrzadszy pet, od Epic. Kliknięcia przyspieszają popis.
+- **Jajko Gór (21.12.2026, szkic 1):** `eksport.py -- gory` (mocniejsze upraszczanie gniazda, by zmieścić się w 20 000 trójkątów
+  na siatkę; spoczynek ok. 25 600), czapa śniegu to osobna siatka `Cap` — `WyklucieCandy` wozi ją z jajem i przy wybuchu
+  wyrzuca w górę; wstawienie `wdroz.py wstaw --biom gory` (`studio/ustaw_gory.luau`, stanowisko szkicu Gór).
 - **Próby (Play, same go włączają i wyłączają):**
 
       python -B swiat/jajka_candy/testy/proba_scenki.py <folder poza repo> [nazwa=jajko:pet,pet]   # filmy

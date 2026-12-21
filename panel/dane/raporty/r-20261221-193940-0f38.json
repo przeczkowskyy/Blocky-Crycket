@@ -1,0 +1,25 @@
+{
+ "id": "r-20261221-193940-0f38",
+ "tytul": "Góry: jajko Peak Egg i pięć petów w Studio",
+ "opis_md": "Na prośbę Pawła (21.12) jajko Gór i pięć petów są w Studio, nieopublikowane.\n\n- **Peak Egg** stoi na stanowisku jajka szkicu Gór, kupno klawiszem E (×1, ×2, ×3 sprawdzone w Play). Czapa śniegu drży z jajem i przy wybuchu wylatuje w górę.\n- **Frostpaw Leopard (Epic):** po skoku pod łapami rozkwita płatek śniegu, krąg szronu i fala.\n- **Little Yeti (Legendary):** przy ryku słup światła, krąg kryształów lodu, kule śniegu, płatki z góry, dymki ROAR!/mew; w marszu świecące ślady stóp.\n- Ikony petów i jajka w oknie petów i w Index (wiersz PEAKS).\n- Robocze liczby: cena 4000, mnożnik zagrody 10, premie petów jak w Pustyni. Ocena wyglądu nadal w pytaniu #266.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-21T19:39:40+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/JajkaBiomowPodglad/Jajko Gór",
+   "etykieta": "Jajko Gór"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Góry — plan krainy (propozycja).md",
+   "etykieta": "Plan Gór"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

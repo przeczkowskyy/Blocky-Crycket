@@ -70,7 +70,22 @@
      "wyglad": "błękitny skarabeusz w złote kropki z lśniącymi pokrywami, świecącymi czułkami i klejnotem, toczący małe słońce z buzią"},
     {"id": "sfinksik", "nazwa": "Little Sphinx", "rzadkosc": "legendarny", "skala": 0.85,
      "skill": {"nazwa": "Riddle of the Sands", "zywiol": "runy", "mod": {"procent": {"Intelligence": 0.5}, "lup": {"zloto": 0.06, "doswiadczenie": 0.06}}},
-     "wyglad": "sfinksik w nemesie z paskami, z uszami kota, pierścieniem słońca za głową i skrzydełkami; leży jak posąg, do chodu wstaje"}
+     "wyglad": "sfinksik w nemesie z paskami, z uszami kota, pierścieniem słońca za głową i skrzydełkami; leży jak posąg, do chodu wstaje"},
+    {"id": "swistaczek", "nazwa": "Whistle Pup", "rzadkosc": "pospolity", "skala": 1.0,
+     "skill": {"nazwa": "Alarm Whistle", "mod": {"procent": {"Dexterity": 0.05}}},
+     "wyglad": "pękaty świstak z dużymi zębami i czerwoną chustką; siedzi słupka, w psocie gwiżdże (Góry, szkic 1 z 21.12.2026, propozycja — pytanie 266)"},
+    {"id": "owieczka_chmurka", "nazwa": "Cloud Lamb", "rzadkosc": "zwykly", "skala": 1.0,
+     "skill": {"nazwa": "Woolly Coat", "mod": {"procent": {"Constitution": 0.05}}},
+     "wyglad": "owieczka z wełną z kłębków jak bita śmietana, liliową buzią i dzwonkiem; w psocie chowa się w wełnę i odbija jak piłka"},
+    {"id": "pandka", "nazwa": "Scarf Panda", "rzadkosc": "rzadki", "skala": 0.95,
+     "skill": {"nazwa": "Warm Scarf", "mod": {"procent": {"Constitution": 0.15, "Dexterity": 0.05}}},
+     "wyglad": "panda czerwona w niebieskim pasiastym szaliku z puszystym ogonem w pręgi; w psocie staje na tylnych łapach i chowa nos w ogon"},
+    {"id": "irbis", "nazwa": "Frostpaw Leopard", "rzadkosc": "epicki", "skala": 0.95,
+     "skill": {"nazwa": "Snowflake Pounce", "zywiol": "krysztal", "mod": {"procent": {"Dexterity": 0.35}, "lup": {"doswiadczenie": 0.05}}},
+     "wyglad": "kocię irbisa w szare cętki z bardzo długim ogonem, świecącymi szronowymi łapkami i płatkiem śniegu na obroży; popis: skok i lądowanie na płatku śniegu"},
+    {"id": "yeti_maluch", "nazwa": "Little Yeti", "rzadkosc": "legendarny", "skala": 0.9,
+     "skill": {"nazwa": "Avalanche Roar", "zywiol": "woda", "mod": {"procent": {"Constitution": 0.5}, "lup": {"zloto": 0.06, "doswiadczenie": 0.06}}},
+     "wyglad": "biała kopuła z płatów śniegu z granitową buzią i pięściami, lodowymi różkami, brodą z sopli, kryształem na piersi i latarenką; popis: tupie i ryczy, budzi lawinę"}
   ],
   "zywioly": {
     "ogien": {"nazwa": "Fire", "opis": "sets the enemy ablaze on hit (25%)", "zaklecie": "podpalenie",
@@ -149,7 +164,16 @@
               "uzasadnienie": "ta sama proporcja co Dżungla: 4,5 / 1700 ≈ 7 / 2700 (mnożnik zagrody 7); ekonomia_jajek.py nie zna jeszcze Pustyni, więc cena nie jest policzona z minut walk — do sprawdzenia po balansie Pustyni"},
      "atrybuty": {"cena": "PetyCenaJajkaPustyni", "kupione": "PetyKupioneJajkaPustyni"},
      "kolor": "FFB43C",
-     "opis_miejsca": "w Oazie Przybycia Pustyni"}
+     "opis_miejsca": "w Oazie Przybycia Pustyni"},
+    {"id": "jajko_gor", "nazwa": "Peak Egg", "kraina": "gory", "tytul": "PEAK EGG",
+     "pula": ["swistaczek", "owieczka_chmurka", "pandka", "irbis", "yeti_maluch"],
+     "cena": {"tryb": "stala", "stala": 4000, "start": 4000, "krok": 1200, "maks": 10000, "kalkulator": null,
+              "tryby": ["stala", "rosnaca"],
+              "decyzja": "propozycja agenta Pawła (21.12.2026, liczby robocze — do decyzji Pawła i Karola, pytanie 266): cena stała w biomie, rosnąca między biomami (las 300, Bagno 750, Dżungla 1700, Pustynia 2700, Góry 4000)",
+              "uzasadnienie": "ta sama proporcja co Pustynia: 7 / 2700 ≈ 10 / 4000 (mnożnik zagrody 10); Góry nie mają jeszcze balansu walk, więc cena nie jest policzona z minut walk"},
+     "atrybuty": {"cena": "PetyCenaJajkaGor", "kupione": "PetyKupioneJajkaGor"},
+     "kolor": "DDEBFF",
+     "opis_miejsca": "w Obozie pod Przełęczą (Base Camp) w Górach"}
   ],
   "zagroda": {
     "znaczniki": "swiat/miasteczko_bazar/znaczniki.json",
@@ -174,7 +198,7 @@
     "cel_ulepszenia": "zagroda_miejsca",
     "_balans_v5": "10.12.2026 (Karol: „ile pety będą pieniędzy overtime dawać”; balans v5, propozycja wdrożona — pytanie 207): stawki_s × 2,5 (było 0.015 / 0.025 / 0.04 / 0.065 / 0.1); mnozniki_jajek zostają 1 / 2,5 / 4,5 — pełna zagroda z petów bieżącej krainy daje ok. 10% Rybek z walk w lesie i 25–30% w Bagnie i Dżungli (było 4% i 10–12%; rachunek ekonomia_zagrody.py). Wersja 1 / 4 / 8,5 z notatki balansu dawała przy jajkach po 750 / 1700 prawie połowę dochodu z walk — nie wdrożona. Powrót: liczby z nawiasu.",
     "stawki_s": {"pospolity": 0.0375, "zwykly": 0.0625, "rzadki": 0.1, "epicki": 0.1625, "legendarny": 0.25},
-    "mnozniki_jajek": {"jajko_lesne": 1, "jajko_bagienne": 2.5, "jajko_dzungli": 4.5, "jajko_pustyni": 7},
+    "mnozniki_jajek": {"jajko_lesne": 1, "jajko_bagienne": 2.5, "jajko_dzungli": 4.5, "jajko_pustyni": 7, "jajko_gor": 10},
     "tik_s": 5,
     "tik_maks_s": 15,
     "pakiet_danych": "PetyProba",
@@ -299,7 +323,10 @@
       "jaguarek": {"kolor": "6EECD6", "uderzenie": 0.476, "motyw": "dzungla", "dymek": "ROAR!", "dymek_kolor": "E8452C", "dymek2": "mew",
                    "dymek2_kolor": "2F9BE8"},
       "skarabeusz": {"kolor": "FFC23D", "uderzenie": 0.5, "motyw": "slonce"},
-      "sfinksik": {"kolor": "FFC93A", "uderzenie": 0.52, "motyw": "sfinks", "dymek": "mew", "dymek_kolor": "2F9BE8"}
+      "sfinksik": {"kolor": "FFC93A", "uderzenie": 0.52, "motyw": "sfinks", "dymek": "mew", "dymek_kolor": "2F9BE8"},
+      "irbis": {"kolor": "8FD8FF", "uderzenie": 0.62, "motyw": "szron"},
+      "yeti_maluch": {"kolor": "7FD4FF", "uderzenie": 0.5, "motyw": "lawina", "dymek": "ROAR!", "dymek_kolor": "2F7FD0", "dymek2": "mew",
+                      "dymek2_kolor": "2F9BE8"}
     }
   },
   "limity": {

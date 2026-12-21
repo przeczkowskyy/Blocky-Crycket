@@ -100,7 +100,8 @@ def main():
     w.rotation_euler = Euler((math.radians(62), 0, math.radians(-30)))
     sl.rotation_euler = Euler((math.radians(42), math.radians(18), math.radians(28)))
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=200.0, depth=0.1, location=(0, 0, -0.05))
-    bpy.context.active_object.data.materials.append(S.mat_prosty("Ziemia", "9ED486", 0.9))
+    ziemia = bpy.context.active_object
+    ziemia.data.materials.append(S.mat_prosty("Ziemia", "9ED486", 0.9))
     J = {b: jajko(b, 60.0 * (i + 1)) for i, b in enumerate(("las", "bagno", "dzungla", "pustynia", "gory"))}
     kam = S.podlacz(bpy.data.objects.new("Kam", bpy.data.cameras.new("Kam")))
     sc.camera = kam
@@ -116,6 +117,7 @@ def main():
         for b in J:
             J[b].location.x = 300
         J["gory"].location.x, J["gory"].rotation_euler.z = 0.0, math.radians(-20)
+        ziemia.hide_render = True            # ikona do Index: samo jajko z gniazdem, bez podłoża
         sc.render.film_transparent = True
         sc.render.image_settings.color_mode = "RGBA"
         zdjecie("ikona_jajko_gor.png", (0, 0, 1.5), (0, -10.5, 3.0), 80, 700, 700)

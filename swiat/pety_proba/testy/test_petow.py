@@ -109,7 +109,7 @@ class TestDanych(unittest.TestCase):
             w_pulach += [s["pet"] for s in j["szanse"]]
         self.assertEqual(sorted(w_pulach), sorted(p["id"] for p in U["pety"]), "każdy pet w puli dokładnie jednego jajka")
         self.assertEqual(D["jajka"][0]["cena"]["kalkulator"], progresja.ZALOZENIA["ceny_jajek"][0])
-        self.assertEqual([j["kraina"] for j in D["jajka"]], ["las", "bagno", "dzungla", "pustynia"])
+        self.assertEqual([j["kraina"] for j in D["jajka"]], ["las", "bagno", "dzungla", "pustynia", "gory"])
         self.assertIn(D["licznik_ceny"]["tryb"], ("osobny", "wspolny"))
         for p in D["pety"]:
             self.assertEqual(LP.jajko_peta(D, p["id"])["id"], p["jajko"])
@@ -237,7 +237,7 @@ class TestDanych(unittest.TestCase):
             self.assertIsNone(pl.search(x), "polski napis dla gracza: %r" % x)
         self.assertEqual([r["nazwa"] for r in U["rzadkosci"]], ["Common", "Uncommon", "Rare", "Epic", "Legendary"],
                          "te same nazwy rzadkości co Indeks Pawła")
-        self.assertEqual([j["tytul"] for j in U["jajka"]], ["FOREST EGG", "SWAMP EGG", "JUNGLE EGG", "DESERT EGG"],
+        self.assertEqual([j["tytul"] for j in U["jajka"]], ["FOREST EGG", "SWAMP EGG", "JUNGLE EGG", "DESERT EGG", "PEAK EGG"],
                          "te same tytuły co tablice jajek Pawła")
         # nazwy własne petów — nie z innych gier (lista znanych nazw, których unikamy)
         obce = {"pikachu", "eevee", "bulbasaur", "chikorita", "vulpix", "dragonite", "huge cat", "dominus"}
@@ -702,8 +702,8 @@ class TestZagrody(unittest.TestCase):
         kopie = {x: 1 for x in ids}
         # najrzadsze: legendarne trzech jajek, potem epickie; przy tej samej rzadkości wyższa stawka (dalszy biom)
         st = LP.w_zagrodzie(D, kopie, None, None, 8)
-        self.assertEqual(st[:4], ["sfinksik", "jaguarek", "perlowa_wydra", "jelonek_gaju"])
-        self.assertEqual(st[4:5], ["skarabeusz"])
+        self.assertEqual(st[:5], ["yeti_maluch", "sfinksik", "jaguarek", "perlowa_wydra", "jelonek_gaju"])   # 21.12: + Góry
+        self.assertEqual(st[5:6], ["irbis"])
         # aktywny i pety na wyprawie nie stoją; kopie 0 = nieposiadany
         st = LP.w_zagrodzie(D, dict(kopie, perlowa_wydra=0), "jaguarek", None, 8, {"jelonek_gaju": True})
         self.assertNotIn("jaguarek", st)

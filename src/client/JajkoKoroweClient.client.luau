@@ -57,7 +57,7 @@ local KOLOR_BLASKU = Color3.fromHex("E6FFF0") -- leśne (atrybut KolorBlasku)
 local LESNE = { id = "jajko_lesne", kontener = "JajkoKorowePodglad", model = "Jajko korowe", punkt = "PunktJajka" }
 local BIOMY = "JajkaBiomowPodglad" -- kontener jajek Bagna i Dżungli (swiat/jajka_biomow)
 -- Karol 17.12 (zadanie: Pustynia — jajko Pustyni „jajko_pustyni” w scenkach jajka, napis jak na karcie jajka)
-local TYTULY = { jajko_lesne = "FOREST EGG", jajko_bagienne = "SWAMP EGG", jajko_dzungli = "JUNGLE EGG", jajko_pustyni = "DESERT EGG" }
+local TYTULY = { jajko_lesne = "FOREST EGG", jajko_bagienne = "SWAMP EGG", jajko_dzungli = "JUNGLE EGG", jajko_pustyni = "DESERT EGG", jajko_gor = "PEAK EGG" } -- Paweł 21.12: + jajko Gór
 local RYBKA = "rbxassetid://140692028894580" -- CandyMenuRybka (Candy Sky)
 local DYMEK = "rbxassetid://105383434661458" -- DymekKomiks (grafika Pawła, 855 × 650)
 -- Dźwięki scenki — darmowe zasoby z biblioteki Robloxa (Pro Sound Effects, APM Music, Daily Sounds), nic własnego:

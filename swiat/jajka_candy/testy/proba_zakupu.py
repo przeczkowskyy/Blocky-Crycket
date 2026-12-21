@@ -4,6 +4,7 @@ Sprawdza liczbę stanowisk w scence, pobranie ryb, powrót kamery, HUD i prędko
 ustawia tylko w Play (zapis w próbie jest wyłączony). Na końcu scenka widziana przez innego gracza (bez kina).
 
     python -B swiat/jajka_candy/testy/proba_zakupu.py
+    python -B swiat/jajka_candy/testy/proba_zakupu.py --jajko jajko_gor     # inne jajko (21.12: Góry; sprawdza też czapę „Cap”)
 """
 import os
 import sys
@@ -20,8 +21,12 @@ return string.format("kamera=%s podmiot=%s HUD=%s predkosc=%s fov=%.0f kino=%s",
 	tostring(g:FindFirstChild("HUD") and g.HUD.Enabled), tostring(hum.WalkSpeed), kam.FieldOfView, tostring(g:FindFirstChild("KinoJajka") ~= nil))'''
 
 
+POKAZ = {"jajko_gor": "jajko_gor:swistaczek,yeti_maluch"}   # krok „inny gracz”: jajko i pety z jego puli
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    jajko = sys.argv[sys.argv.index("--jajko") + 1] if "--jajko" in sys.argv else "jajko_lesne"
     zle = []
     with StudioMCP() as s:
         s.studios(wait=15)
@@ -55,13 +60,15 @@ end) workspace:SetAttribute("ZeroKamery", t0) return "ok" ''')
             for ile in (1, 2, 3):
                 print("×%d" % ile, luau(MODEL + '''
 local p = game.Players:GetPlayers()[1] p:SetAttribute("Gold", 100000) p:SetAttribute("ST_EggMulti", %d)
-local cf = model("jajko_lesne"):GetPivot()
+local cf = model("%s"):GetPivot()
 p.Character.HumanoidRootPart.CFrame = CFrame.lookAt(cf.Position + cf.LookVector * 7 + Vector3.new(0, 2, 0), cf.Position + Vector3.new(0, 2, 0))
-return "gotowe" ''' % (ile - 1), "Server"), flush=True)
+return "gotowe" ''' % (ile - 1, jajko), "Server"), flush=True)
+                czapa = MODEL + 'local c = model("%s"):FindFirstChild("Cap") return if c then string.format("%%.2f %%.2f", c.Transparency, c.Position.Y) else "brak"' % jajko
                 luau('''local t0, od = os.clock(), os.clock()
 while os.clock() - t0 < 50 and os.clock() - od < 5 do
 	if workspace.CurrentCamera.CameraType ~= Enum.CameraType.Custom then od = os.clock() end task.wait(0.1) end return "ok" ''')
                 przed = luau(STAN)
+                czapa_przed = luau(czapa)          # po przeniesieniu gracza: jajko musi się najpierw doczytać u klienta
                 print("   E o", luau('return string.format("%.2f", os.clock() - workspace:GetAttribute("ZeroKamery"))'))
                 klawisze({"action": "keyPress", "key_code": "E"})
                 time.sleep(2.5)
@@ -74,7 +81,7 @@ while os.clock() - t0 < 50 and os.clock() - od < 5 do
                 # uwaga: execute_luau po zakończeniu przywraca kamerę z chwili startu polecenia — jedno długie polecenie
                 # zaczęte w trakcie scenki zostawiało graczowi kamerę Scriptable. Dlatego tu tylko krótkie odczyty
                 t1 = time.time()
-                while time.time() - t1 < 30 and luau(MODEL + 'return tostring(model("jajko_lesne"):GetAttribute("Wyklucie"))') == "true":
+                while time.time() - t1 < 30 and luau(MODEL + 'return tostring(model("%s"):GetAttribute("Wyklucie"))' % jajko) == "true":
                     time.sleep(0.5)
                 czas = time.time() - t1
                 time.sleep(2)
@@ -82,6 +89,12 @@ while os.clock() - t0 < 50 and os.clock() - od < 5 do
 for _, n in { "JajkoObok", "WyklucieFx", "PetZJajka", "Korzeń gniazda", "Mech" } do if workspace:FindFirstChild(n) then table.insert(zost, n) end end
 return if #zost > 0 then table.concat(zost, ",") else "nic" ''')
                 po = luau(STAN)
+                czapa_po = luau(czapa)
+                if czapa_po != czapa_przed:
+                    print("   ŹLE czapa: przed %s, po %s" % (czapa_przed, czapa_po))
+                    zle.append("czapa%d" % ile)
+                elif czapa_po != "brak":
+                    print("   czapa wróciła na miejsce:", czapa_po)
                 ryby = luau('return tostring(game.Players:GetPlayers()[1]:GetAttribute("Gold"))', "Server")
                 ok = w == "%d true" % ile and "nic" in k and po == przed and "kamera=Custom" in po and ryby not in ("100000", "nil")
                 print("   %s: stanowiska/kino %s | %s | Gold %s\n      przed %s\n      po    %s" % ("OK" if ok else "ŹLE", w, k, ryby, przed, po), flush=True)
@@ -89,7 +102,7 @@ return if #zost > 0 then table.concat(zost, ",") else "nic" ''')
                 if not ok:
                     zle.append(ile)
             luau('workspace:SetAttribute("JajkoTestObcy", true) workspace:SetAttribute("JajkoTestPokazu", "") '
-                 'workspace:SetAttribute("JajkoTestPokazu", "jajko_lesne:zoledziak,jelonek_gaju")')
+                 'workspace:SetAttribute("JajkoTestPokazu", "%s")' % POKAZ.get(jajko, "jajko_lesne:zoledziak,jelonek_gaju"))
             time.sleep(2)
             w = luau(STAN)
             print("INNY GRACZ w trakcie:", w, luau('return "kopia=" .. tostring(workspace:FindFirstChild("JajkoObok") ~= nil)'))
