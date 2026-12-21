@@ -9,6 +9,11 @@ k.Zacznij:Fire(ID, KLASA, { reczny = true, bezPowtorki = true })
 local t0 = os.clock()
 repeat task.wait(0.2) until P:Invoke("stan").faza == "odtwarzanie" or os.clock() - t0 > 15
 if P:Invoke("stan").faza ~= "odtwarzanie" then return "nie ruszyła" end
+-- scena pokazuje się dopiero kilka sekund po starcie walki (21.12: pierwsze okno nagrało samo niebo) — czekamy na stojącym czasie
+do
+	local h = os.clock()
+	while os.clock() - h < 6 do RS.RenderStepped:Wait() P:Invoke("przewin", 0) end
+end
 local function ms() return DateTime.now().UnixTimestampMillis end
 local out = {}
 for _, o in OKNA do

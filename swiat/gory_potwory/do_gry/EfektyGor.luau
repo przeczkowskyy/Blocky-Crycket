@@ -445,21 +445,64 @@ local function wSnieznyGlaz(fx, poz: Vector3, s: number)
 end
 
 -- Stone Sheep (Stone Shepherd): kamienna owca wyskakuje z Pasterza, bodzie cel rogami i rozsypuje się na odłupki i śnieg.
--- Owca z brył: runo z trzech jasnych głazów, ciemny łeb z rogami z brązu, cztery krótkie nogi, dzwonek pod szyją.
-local OWCA = { -- { przesunięcie (× r), rozmiar (× r), kolor, kula? }; przód owcy = −Z
-	{ Vector3.new(0, 0, 0.1), Vector3.new(2.0, 2.0, 2.0), "#C9CCE0", true },
-	{ Vector3.new(0, 0.12, 0.85), Vector3.new(1.7, 1.7, 1.7), "#B4B8D2", true },
-	{ Vector3.new(0, 0.1, -0.7), Vector3.new(1.75, 1.75, 1.75), "#D6D9EA", true },
-	{ Vector3.new(0, 0.95, 0.15), Vector3.new(1.3, 0.3, 1.7), "#F2F7FF", false }, -- czapa śniegu na grzbiecie
-	{ Vector3.new(0, 0.15, -1.55), Vector3.new(0.85, 0.85, 0.9), "#4A4766", false }, -- łeb
-	{ Vector3.new(0.55, 0.55, -1.4), Vector3.new(0.35, 0.5, 0.6), "#B5651D", false }, -- rogi
-	{ Vector3.new(-0.55, 0.55, -1.4), Vector3.new(0.35, 0.5, 0.6), "#B5651D", false },
-	{ Vector3.new(0, -0.5, -1.35), Vector3.new(0.4, 0.4, 0.4), "#E09A2B", true }, -- dzwonek
-	{ Vector3.new(0.5, -1.05, -0.6), Vector3.new(0.38, 0.8, 0.38), "#4A4766", false },
-	{ Vector3.new(-0.5, -1.05, -0.6), Vector3.new(0.38, 0.8, 0.38), "#4A4766", false },
-	{ Vector3.new(0.5, -1.05, 0.75), Vector3.new(0.38, 0.8, 0.38), "#4A4766", false },
-	{ Vector3.new(-0.5, -1.05, 0.75), Vector3.new(0.38, 0.8, 0.38), "#4A4766", false },
+-- Model z brył, wersja 3 (Paweł 21.12: „lepszy model”): runo z dziesięciu głazów w trzech tonach liliowego granitu,
+-- śnieg na grzbiecie, ciemny łeb z pyskiem, lodowe ślepia, zakręcone rogi z brązu (znak krainy: spirala), uszy,
+-- nogi z kopytami, ogon i dzwonek na czerwonym sznurze. Grupy (łeb, nogi, dzwonek, ogon) obracają się wokół własnych osi.
+local V = Vector3.new
+local WELNA = { "#7E7BA8", "#9693BE", "#AFACD2" } -- ciemniej niż na oko: łupek w świetle gry jaśnieje
+local OWCA_LEB = 1.2 -- łeb z rogami powiększony względem tabeli, żeby pysk było widać spod runa
+local OWCA_OSIE = { noga_p = V(0, -0.6, -0.6), noga_t = V(0, -0.6, 0.75), glowa = V(0, 0.1, -1.1), dzwonek = V(0, -0.3, -1.38), ogon = V(0, 0.2, 1.35) }
+local OWCA = { -- { przesunięcie (× r), rozmiar (× r), kolor, kształt, grupa, obrót }; przód owcy = −Z
+	-- runo
+	{ V(0, 0, 0.1), V(2.0, 2.0, 2.0), WELNA[2], "kula" },
+	{ V(0, 0.1, 0.85), V(1.65, 1.65, 1.65), WELNA[1], "kula" },
+	{ V(0, 0.02, -0.7), V(1.7, 1.7, 1.7), WELNA[3], "kula" },
+	{ V(0.35, 0.68, -0.3), V(0.95, 0.95, 0.95), WELNA[3], "kula" },
+	{ V(-0.4, 0.7, 0.35), V(1.0, 1.0, 1.0), WELNA[2], "kula" },
+	{ V(0.3, 0.66, 0.8), V(0.85, 0.85, 0.85), WELNA[1], "kula" },
+	{ V(0.8, 0.05, 0.25), V(1.0, 1.0, 1.0), WELNA[1], "kula" },
+	{ V(-0.8, 0.0, -0.15), V(1.05, 1.05, 1.05), WELNA[3], "kula" },
+	{ V(0.7, -0.1, -0.6), V(0.8, 0.8, 0.8), WELNA[2], "kula" },
+	{ V(-0.72, -0.05, 0.75), V(0.85, 0.85, 0.85), WELNA[2], "kula" },
+	-- śnieg na grzbiecie
+	{ V(0, 0.98, 0.1), V(0.8, 0.8, 0.8), "#F4F8FF", "kula" },
+	{ V(-0.28, 0.95, 0.62), V(0.6, 0.6, 0.6), "#F4F8FF", "kula" },
+	{ V(0.32, 0.96, -0.38), V(0.52, 0.52, 0.52), "#E4EEFB", "kula" },
+	-- łeb
+	{ V(0, 0.2, -1.6), V(0.8, 0.8, 0.85), "#4A4766", "blok", "glowa" },
+	{ V(0, 0.0, -2.05), V(0.56, 0.44, 0.42), "#6E6A8C", "blok", "glowa" },
+	{ V(0, 0.1, -2.27), V(0.3, 0.14, 0.06), "#2E2B45", "blok", "glowa" },
+	{ V(0.22, 0.38, -2.035), V(0.22, 0.12, 0.05), "#2FB4EE", "blok", "glowa", CFrame.Angles(0, 0, 0.4) },
+	{ V(-0.22, 0.38, -2.035), V(0.22, 0.12, 0.05), "#2FB4EE", "blok", "glowa", CFrame.Angles(0, 0, -0.4) },
+	{ V(0, 0.68, -1.5), V(0.62, 0.62, 0.62), WELNA[3], "kula", "glowa" },
+	{ V(0.56, 0.02, -1.36), V(0.36, 0.14, 0.24), "#4A4766", "blok", "glowa", CFrame.Angles(0, 0, -0.45) },
+	{ V(-0.56, 0.02, -1.36), V(0.36, 0.14, 0.24), "#4A4766", "blok", "glowa", CFrame.Angles(0, 0, 0.45) },
+	-- rogi: ślimak z trzech coraz mniejszych krążków (spirala) i czubek wysunięty do przodu
+	{ V(0.5, 0.48, -1.45), V(0.26, 0.74, 0.74), "#9A5418", "walec", "glowa" },
+	{ V(0.66, 0.47, -1.47), V(0.14, 0.52, 0.52), "#B5651D", "walec", "glowa" },
+	{ V(0.75, 0.46, -1.49), V(0.12, 0.28, 0.28), "#E09A2B", "walec", "glowa" },
+	{ V(0.5, 0.2, -1.82), V(0.2, 0.2, 0.36), "#E09A2B", "blok", "glowa", CFrame.Angles(0.5, 0, 0) },
+	{ V(-0.5, 0.48, -1.45), V(0.26, 0.74, 0.74), "#9A5418", "walec", "glowa" },
+	{ V(-0.66, 0.47, -1.47), V(0.14, 0.52, 0.52), "#B5651D", "walec", "glowa" },
+	{ V(-0.75, 0.46, -1.49), V(0.12, 0.28, 0.28), "#E09A2B", "walec", "glowa" },
+	{ V(-0.5, 0.2, -1.82), V(0.2, 0.2, 0.36), "#E09A2B", "blok", "glowa", CFrame.Angles(0.5, 0, 0) },
+	-- czerwony sznur i dzwonek
+	{ V(0, -0.3, -1.36), V(0.74, 0.12, 0.34), "#C8322E", "blok" },
+	{ V(0, -0.54, -1.42), V(0.34, 0.42, 0.42), "#E09A2B", "walec", "dzwonek", CFrame.Angles(0, 0, math.pi / 2) },
+	{ V(0, -0.76, -1.42), V(0.17, 0.17, 0.17), "#7A4A12", "kula", "dzwonek" },
+	-- nogi z kopytami
+	{ V(0.48, -0.98, -0.6), V(0.34, 0.76, 0.34), "#4A4766", "blok", "noga_p" },
+	{ V(0.48, -1.35, -0.62), V(0.42, 0.2, 0.46), "#2E2B45", "blok", "noga_p" },
+	{ V(-0.48, -0.98, -0.6), V(0.34, 0.76, 0.34), "#4A4766", "blok", "noga_p" },
+	{ V(-0.48, -1.35, -0.62), V(0.42, 0.2, 0.46), "#2E2B45", "blok", "noga_p" },
+	{ V(0.48, -0.98, 0.75), V(0.34, 0.76, 0.34), "#4A4766", "blok", "noga_t" },
+	{ V(0.48, -1.35, 0.73), V(0.42, 0.2, 0.46), "#2E2B45", "blok", "noga_t" },
+	{ V(-0.48, -0.98, 0.75), V(0.34, 0.76, 0.34), "#4A4766", "blok", "noga_t" },
+	{ V(-0.48, -1.35, 0.73), V(0.42, 0.2, 0.46), "#2E2B45", "blok", "noga_t" },
+	-- ogon
+	{ V(0, 0.28, 1.68), V(0.5, 0.5, 0.5), WELNA[3], "kula", "ogon" },
 }
+local OWCA_KSZTALT = { kula = Enum.PartType.Ball, blok = Enum.PartType.Block, walec = Enum.PartType.Cylinder }
 
 
 ------------------------------------------------------------------ Pasterz, wersja 2 (Paweł 21.12): efekty wychodzą z Pasterza
@@ -485,12 +528,17 @@ local function zaczep(model, nazwa: string): Attachment?
 	return if a and a:IsA("Attachment") then a else nil
 end
 
--- łuk fali na ziemi: wycinek kręgu o środku `srodek`, zwrócony w `kier`; czoło idzie równo od r0 do r1
-local function lukFali(fx, srodek: Vector3, kier: Vector3, kolor: string, r0: number, r1: number, czas: number, opoz: number, grubosc: number, rozwarcie: number, wys: number)
-	local N = 9
+-- grzebień fali dźwięku: łuk ze słupków na ziemi o środku `srodek`, zwrócony w `kier`. Słupek to niska pełna stopa
+-- i wysoka półprzezroczysta tafla; tafle drgają jak wykres dźwięku (fala biegnie wzdłuż łuku). Czoło idzie równo
+-- od r0 do r1, grzebień wyrasta sprężyście i gaśnie pod koniec drogi.
+local function grzebienFali(fx, srodek: Vector3, kier: Vector3, kolorStopy: string, kolorTafli: string, r0: number, r1: number, czas: number, opoz: number, rozwarcie: number, wys: number, grubosc: number)
+	local N = 13
 	local seg = {}
 	for i = 1, N do
-		seg[i] = fx:czesc({ Name = "FalaGor", Size = Vector3.new(0.2, wys, grubosc), Color = hex(kolor), Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+		seg[i] = {
+			fx:czesc({ Name = "FalaGor", Size = Vector3.new(0.2, 0.3, grubosc), Color = hex(kolorStopy), Material = Enum.Material.SmoothPlastic, Transparency = 1 }),
+			fx:czesc({ Name = "FalaGorTafla", Size = Vector3.new(0.2, 0.3, grubosc), Color = hex(kolorTafli), Material = Enum.Material.SmoothPlastic, Transparency = 1 }),
+		}
 	end
 	local baza = CFrame.lookAt(srodek, srodek + kier)
 	local wiek = -opoz
@@ -505,19 +553,28 @@ local function lukFali(fx, srodek: Vector3, kier: Vector3, kolor: string, r0: nu
 				return false
 			end
 			local r = r0 + (r1 - r0) * u
-			local dl = math.max(rozwarcie * r / N * 1.08, 0.05)
-			local tr = if u < 0.7 then 0.05 else 0.05 + 0.95 * ((u - 0.7) / 0.3) ^ 2
-			for i, p in seg do
-				local kat = ((i - 0.5) / N - 0.5) * rozwarcie
-				p.Size = Vector3.new(dl, wys, grubosc * (0.55 + 0.45 * math.sin(math.pi * (i - 0.5) / N)))
-				p.CFrame = baza * CFrame.Angles(0, kat, 0) * CFrame.new(0, 0, -r)
-				p.Transparency = tr
+			local dl = math.max(rozwarcie * r / N * 1.06, 0.05)
+			local wzrost = sprezyscie(math.min(u * 5, 1))
+			local gasn = if u < 0.72 then 0 else ((u - 0.72) / 0.28) ^ 2
+			for i, s in seg do
+				local w = (i - 0.5) / N
+				local srodkowo = math.sin(math.pi * w)
+				local h = math.max(wys * (0.3 + 0.7 * srodkowo) * wzrost * (0.76 + 0.24 * math.sin(wiek * 20 - i * 0.7)) * (1 - 0.5 * gasn), 0.05)
+				local g = grubosc * (0.6 + 0.4 * srodkowo)
+				local cf = baza * CFrame.Angles(0, (w - 0.5) * rozwarcie, 0) * CFrame.new(0, 0, -r)
+				s[1].Size = Vector3.new(dl, 0.5, g)
+				s[1].CFrame = cf * CFrame.new(0, 0.25, 0)
+				s[1].Transparency = gasn
+				s[2].Size = Vector3.new(dl, h, g * 0.5)
+				s[2].CFrame = cf * CFrame.new(0, 0.5 + h / 2, 0)
+				s[2].Transparency = 0.22 + 0.78 * gasn
 			end
 			return true
 		end,
 		zniszcz = function()
-			for _, p in seg do
-				p:Destroy()
+			for _, s in seg do
+				s[1]:Destroy()
+				s[2]:Destroy()
 			end
 		end,
 	})
@@ -528,8 +585,10 @@ local function pierscienLot(fx, od: Vector3, do_: Vector3, kolor: string, r0: nu
 	local N = 12
 	local seg = {}
 	for i = 1, N do
-		seg[i] = fx:czesc({ Name = "DzwiekGor", Size = Vector3.new(0.2, grubosc, 0.16), Color = hex(kolor), Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+		seg[i] = fx:czesc({ Name = "DzwiekGor", Size = Vector3.new(0.2, grubosc, grubosc * 0.8), Color = hex(kolor), Material = Enum.Material.SmoothPlastic, Transparency = 1 })
 	end
+	local lotKier = do_ - od
+	local gora = if math.abs(lotKier.Unit.Y) > 0.98 then Vector3.xAxis else Vector3.yAxis
 	local wiek = -opoz
 	return fx:dodaj({
 		krok = function(_, d)
@@ -544,10 +603,10 @@ local function pierscienLot(fx, od: Vector3, do_: Vector3, kolor: string, r0: nu
 			local p0 = od:Lerp(do_, u)
 			local r = r0 + (r1 - r0) * (1 - (1 - u) ^ 2)
 			local dl = 2 * math.pi * r / N * 1.05
-			local baza = CFrame.lookAt(p0, p0 + (do_ - od))
+			local baza = CFrame.lookAt(p0, p0 + lotKier, gora)
 			local tr = if u < 0.6 then 0.1 else 0.1 + 0.9 * ((u - 0.6) / 0.4) ^ 2
 			for i, p in seg do
-				p.Size = Vector3.new(dl, grubosc * (1 - 0.4 * u), 0.16)
+				p.Size = Vector3.new(dl, grubosc * (1 - 0.4 * u), grubosc * 0.8)
 				p.CFrame = baza * CFrame.Angles(0, 0, (i - 1) / N * 2 * math.pi) * CFrame.new(0, r, 0)
 				p.Transparency = tr
 			end
@@ -561,8 +620,9 @@ local function pierscienLot(fx, od: Vector3, do_: Vector3, kolor: string, r0: nu
 	})
 end
 
--- Bell Toll, wersja 2: kostur bije w ziemię, od jego końca idzie po ziemi fala (łuki z brązu i lodu), pod nią pęka
--- skała, a z dzwonu lecą pierścienie dźwięku. Czoło fali dochodzi do celu w chwili trafienia.
+-- Bell Toll, wersja 3 (Paweł 21.12: „lepszy efekt fali”): dzwon bije (łuna i pierścienie wokół niego), kostur uderza
+-- w ziemię, a od jego końca idą po ziemi trzy grzebienie dźwięku — coraz niższe, drgające jak wykres dźwięku. Pod nimi
+-- pęka skała, nad nimi lecą z dzwonu grube pierścienie. Czoło pierwszego grzebienia dochodzi do celu w chwili trafienia.
 local function falaDzwonu(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	opcje = opcje or {}
 	local nap = aktorPrzy(fx, do_, true)
@@ -575,25 +635,34 @@ local function falaDzwonu(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	local bok = kier:Cross(Vector3.yAxis)
 	-- fala nie kończy się na celu: czoło dochodzi do niego w chwili trafienia i idzie jeszcze 6 studów dalej
 	local zasieg, trwa = dyst + 6, czas * (dyst + 6) / dyst
+	local ROZW = math.rad(56)
+	-- dzwon bije
+	if dzw then
+		local pd = dzw.WorldPosition
+		fx:kula(pd, hex(BRAZ_JASNY), 0.7, 3.0, 0.3, Enum.Material.SmoothPlastic, 0.3)
+		pierscienLot(fx, pd, pd + kier * 0.8, BRAZ_JASNY, 0.5, 3.0, 0.45, 0, 0.32)
+		pierscienLot(fx, pd, pd + kier * 1.2, LOD_KRAG, 0.4, 2.1, 0.4, 0.08, 0.24)
+	end
 	-- uderzenie kostura
 	fx:kula(g0 + Vector3.new(0, 0.3, 0), hex(BRAZ_JASNY), 0.6, 3.4, 0.28, Enum.Material.SmoothPlastic, 0.35)
 	odpryski(fx, g0 + Vector3.new(0, 0.3, 0), GRANIT, 9, 13, 0.6, Enum.Material.Slate, 0.8, false)
-	krag(fx, g0, BRAZ, 0.4, 5.2, 0.5, 0, 0.55)
-	krag(fx, g0, LOD_KRAG, 0.3, 3.6, 0.42, 0.06, 0.35)
+	krag(fx, g0, BRAZ, 0.4, 5.2, 0.5, 0, 0.7)
+	krag(fx, g0, LOD_KRAG, 0.3, 3.6, 0.42, 0.06, 0.45)
 	fx:iskry(g0 + Vector3.new(0, 0.4, 0), SNIEG, 10, 11, 0.9, 26)
-	-- trzy łuki fali, jeden za drugim
-	lukFali(fx, g0, kier, BRAZ_JASNY, 0.8, zasieg, trwa, 0, 0.85, math.rad(140), 0.8)
-	lukFali(fx, g0, kier, LOD_KRAG, 0.5, zasieg, trwa, 0.08, 0.55, math.rad(124), 0.5)
-	lukFali(fx, g0, kier, BRAZ, 0.3, zasieg, trwa, 0.16, 0.4, math.rad(108), 0.34)
-	-- skała pęka pod falą: płyty wyskakują kolejno wzdłuż drogi i chowają się
+	-- trzy grzebienie dźwięku, jeden za drugim
+	grzebienFali(fx, g0, kier, BRAZ, LOD_KRAG, 0.8, zasieg, trwa, 0, ROZW, 3.8, 1.3)
+	grzebienFali(fx, g0, kier, "#1F8FC8", BRAZ_JASNY, 0.5, zasieg - 1.0, trwa, 0.1, ROZW * 0.88, 2.7, 1.0)
+	grzebienFali(fx, g0, kier, BRAZ, LOD_KRAG, 0.3, zasieg - 2.0, trwa, 0.2, ROZW * 0.76, 1.7, 0.75)
+	-- skała pęka pod falą: płyty wyskakują kolejno wzdłuż drogi (coraz szerzej, jak fala) i chowają się
 	local lista = {}
-	local ile = 11
+	local ile = 14
 	for i = 1, ile do
 		local t = (i - 0.3) / ile
-		local h = los:NextNumber(0.7, 1.5)
-		local w = los:NextNumber(0.6, 1.0)
-		local baza = CFrame.new(g0 + kier * (zasieg * t) + bok * los:NextNumber(-1.8, 1.8) * (0.4 + t) - Vector3.new(0, 0.14, 0)) * CFrame.Angles(0, los:NextNumber(0, 6.28), 0)
-			* CFrame.Angles(math.rad(los:NextNumber(-22, 22)), 0, math.rad(los:NextNumber(-22, 22)))
+		local h = los:NextNumber(0.8, 1.5) * (0.7 + 0.7 * t)
+		local w = los:NextNumber(0.7, 1.2)
+		local szer = math.tan(ROZW / 2) * zasieg * t * 0.85 + 0.4
+		local baza = CFrame.new(g0 + kier * (zasieg * t) + bok * los:NextNumber(-szer, szer) - Vector3.new(0, 0.14, 0)) * CFrame.Angles(0, los:NextNumber(0, 6.28), 0)
+			* CFrame.Angles(math.rad(los:NextNumber(-24, 24)), 0, math.rad(los:NextNumber(-24, 24)))
 		local p = fx:czesc({ Name = "PlytaFali", Size = Vector3.new(w, 0.1, w * 0.7), Color = hex(GRANIT[(i - 1) % 4 + 1]), Material = Enum.Material.Slate })
 		table.insert(lista, { czesci = { p }, opoz = trwa * t, ustaw = function(k: number, zanik: number)
 			local wys = math.max(h * k, 0.05)
@@ -602,15 +671,15 @@ local function falaDzwonu(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 			p.Transparency = if k <= 0 then 1 else zanik
 		end })
 	end
-	wyrastanie(fx, lista, 0.12, 0.3, 0.3)
-	-- pierścienie dźwięku z dzwonu
+	wyrastanie(fx, lista, 0.12, 0.34, 0.3)
+	-- grube pierścienie dźwięku z dzwonu, nad grzebieniami
 	if dzw then
 		local cel = do_ + kier * 3
-		for i = 1, 3 do
-			pierscienLot(fx, dzw.WorldPosition, cel, if i == 2 then LOD_KRAG else BRAZ_JASNY, 0.5, 1.5 + 0.35 * i, trwa * 1.05, (i - 1) * 0.09, 0.26)
+		for i = 1, 4 do
+			pierscienLot(fx, dzw.WorldPosition, cel, if i % 2 == 0 then LOD_KRAG else BRAZ_JASNY, 0.6, 1.7 + 0.4 * i, trwa * 1.05, 0.05 + (i - 1) * 0.09, 0.34)
 		end
 	end
-	-- kurz przy czole fali
+	-- śnieg i kurz spod czoła fali
 	local wiek, nast = 0, 0
 	return fx:dodaj({
 		krok = function(_, d)
@@ -621,20 +690,26 @@ local function falaDzwonu(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 			end
 			nast -= d
 			while nast <= 0 do
-				nast += 0.045
-				local p = g0 + kier * (0.8 + (zasieg - 0.2) * u) + bok * los:NextNumber(-1.6, 1.6) + Vector3.new(0, 0.3, 0)
-				fx:kula(p, SNIEG[los:NextInteger(1, 3)], 0.5, 1.5, 0.34, Enum.Material.SmoothPlastic, 0.5)
+				nast += 0.04
+				local rr = 0.8 + (zasieg - 0.8) * u
+				local szer = math.tan(ROZW / 2) * rr
+				local p = g0 + kier * rr + bok * los:NextNumber(-szer, szer) + Vector3.new(0, 0.3, 0)
+				fx:kula(p, SNIEG[los:NextInteger(1, 3)], 0.5, 1.7, 0.34, Enum.Material.SmoothPlastic, 0.45)
 			end
 			return true
 		end,
 	})
 end
 
--- Bell Toll: fala dochodzi do celu — kręgi wokół niego i krótkie echo (mniejsze niż w wersji 1, bo fala już przeszła arenę)
+-- Bell Toll: fala dochodzi do celu — kręgi na ziemi wokół niego, a dźwięk bije w górę trzema pierścieniami
 local function wDzwonFala(fx, poz: Vector3, s: number)
 	kregiDzwonu(fx, poz, s, 5.2, 3)
 	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.14, 0)
-	krag(fx, g, BRAZ_JASNY, 0.5 * s, 7.5 * s, 0.8, 0.4, 0.36)
+	krag(fx, g, BRAZ_JASNY, 0.5 * s, 7.5 * s, 0.8, 0.4, 0.5)
+	for i = 1, 3 do
+		pierscienLot(fx, g + Vector3.new(0, 0.2, 0), g + Vector3.new(0, (3.6 + 0.9 * i) * s, 0), if i == 2 then LOD_KRAG else BRAZ_JASNY, 1.5 * s, (2.1 + 0.3 * i) * s, 0.6,
+			(i - 1) * 0.1, 0.3)
+	end
 	odpryski(fx, g + Vector3.new(0, 0.3, 0), GRANIT, 6, 11 * s, 0.5 * s, Enum.Material.Slate, 0.7, false)
 end
 
@@ -698,25 +773,43 @@ local function owcaBieg(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	end
 	local plasko = Vector3.new(do_.X - start.X, 0, do_.Z - start.Z)
 	local kier = plasko.Unit
-	local meta = Vector3.new(do_.X, g.Y + wys, do_.Z) - kier * 1.9
+	local meta = Vector3.new(do_.X, g.Y + wys, do_.Z) - kier * 3.5 -- rogi sięgają 3,2 studa przed środek owcy
 	local koniec = if opcje.chybiony then meta + kier * 8 else meta
 	local czesci = {}
 	for _, w in OWCA do
-		table.insert(czesci, { fx:czesc({ Name = "KamiennaOwca", Shape = if w[4] then Enum.PartType.Ball else Enum.PartType.Block, Size = w[2] * r,
-			Color = hex(w[3]), Material = if w[4] then Enum.Material.Slate else Enum.Material.SmoothPlastic }), CFrame.new(w[1] * r), w[1].Y < -0.8 })
+		local kula = w[4] == "kula"
+		local poz, rozm = w[1] * r, w[2] * r
+		if w[5] == "glowa" then
+			local o = OWCA_OSIE.glowa * r
+			poz, rozm = o + (poz - o) * OWCA_LEB, rozm * OWCA_LEB
+		end
+		table.insert(czesci, { p = fx:czesc({ Name = "KamiennaOwca", Shape = OWCA_KSZTALT[w[4]], Size = rozm, Color = hex(w[3]),
+			Material = if kula and w[2].X > 0.45 then Enum.Material.Slate else Enum.Material.SmoothPlastic }), cf = CFrame.new(poz) * (w[6] or CFrame.identity),
+			rozm = rozm, grupa = w[5] })
 	end
-	fx:trail(czesci[1][1], Vector3.new(0, 0.7 * r, 0.6 * r), Vector3.new(0, -0.7 * r, 0.6 * r), hex("#F2F7FF"), 0.22, 1.0)
+	fx:trail(czesci[1].p, Vector3.new(0, 0.7 * r, 0.6 * r), Vector3.new(0, -0.7 * r, 0.6 * r), hex("#F2F7FF"), 0.22, 1.0)
 	-- owca odrywa się od Pasterza
 	fx:kula(start, hex("#C9CCE0"), 0.8, 3.0, 0.26, Enum.Material.SmoothPlastic, 0.4)
 	odpryski(fx, start, GRANIT, 8, 12, 0.55, Enum.Material.Slate, 0.7, false)
-	local function ustaw(p: Vector3, pochyl: number, noga: number, obrot: number?)
+	-- pochyl > 0: pysk w górę; noga > 0: przednie nogi do przodu, tylne do tyłu; glowa < 0: łeb w dół (rogi naprzód);
+	-- k: wielkość (owca wyrasta z Pasterza)
+	local katy = {}
+	local function ustaw(p: Vector3, pochyl: number, noga: number, obrot: number?, glowa: number?, k: number?)
 		local cf = CFrame.lookAt(p, p + kier) * CFrame.Angles(0, obrot or 0, 0) * CFrame.Angles(math.rad(pochyl), 0, 0)
-		for i, x in czesci do
-			local c = x[2]
-			if x[3] then -- nogi: przednie i tylne machają na zmianę
-				c = c * CFrame.Angles(math.rad(noga) * (if x[2].Position.Z < 0 then 1 else -1), 0, 0)
+		local n = math.rad(noga)
+		katy.noga_p, katy.noga_t, katy.glowa, katy.dzwonek, katy.ogon = n, -n, math.rad(glowa or 0), -n * 0.6, n * 0.9
+		local kk = k or 1
+		for _, x in czesci do
+			local c = x.cf
+			if x.grupa then
+				local o = OWCA_OSIE[x.grupa] * r
+				c = CFrame.new(o) * CFrame.Angles(katy[x.grupa], 0, 0) * CFrame.new(-o) * c
 			end
-			x[1].CFrame = cf * c
+			if k then
+				x.p.Size = x.rozm * kk
+				c = CFrame.new(c.Position * kk) * c.Rotation
+			end
+			x.p.CFrame = cf * c
 		end
 	end
 	local PODZIAL = 0.46 -- pierwszy sus: z Pasterza na ziemię; drugi: w cel
@@ -726,21 +819,26 @@ local function owcaBieg(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 		if u < PODZIAL then
 			local v = u / PODZIAL
 			local p = start:Lerp(polowa, v)
-			return Vector3.new(p.X, start.Y + (polowa.Y - start.Y) * v * v + 1.1 * math.sin(math.pi * v) * (1 - v), p.Z), -8 + 26 * v, 40 * math.sin(v * math.pi)
+			return Vector3.new(p.X, start.Y + (polowa.Y - start.Y) * v * v + 1.1 * math.sin(math.pi * v) * (1 - v), p.Z), -8 + 26 * v, 40 * math.sin(v * math.pi), 8 * v
 		end
+		-- drugi sus: wybicie z pyskiem w górze, w locie owca opuszcza łeb i nurkuje rogami w cel
 		local v = (u - PODZIAL) / (1 - PODZIAL)
 		local p = polowa:Lerp(koniec, v)
-		return Vector3.new(p.X, polowa.Y + 1.5 * math.sin(math.pi * v) * (1 - 0.35 * v), p.Z), 14 - 22 * math.sin(math.pi * math.min(v * 1.4, 1)) + 26 * v * v, -40 * math.sin(v * math.pi)
+		return Vector3.new(p.X, polowa.Y + 1.5 * math.sin(math.pi * v) * (1 - 0.35 * v), p.Z), 16 - 34 * v * v, -40 * math.sin(v * math.pi), 8 - 46 * gladko((v - 0.3) / 0.55)
 	end
+	local SYPIE = { WELNA[1], WELNA[2], WELNA[3], "#4A4766" }
+	local WYRASTA = 0.16
 	local wiek, faza, pylNa = 0, 1, false
-	ustaw(start, -8, 0)
+	local zycie = 0
+	ustaw(start, -8, 0, 0, 0, 0.05)
 	return fx:dodaj({
 		krok = function(_, d)
 			wiek += d
+			zycie += d
 			if faza == 1 then
 				local u = math.min(wiek / math.max(czas, 0.05), 1)
-				local p, pochyl, noga = lot(u)
-				ustaw(p, pochyl, noga)
+				local p, pochyl, noga, glowa = lot(u)
+				ustaw(p, pochyl, noga, 0, glowa, if zycie < WYRASTA + 0.05 then math.max(sprezyscie(zycie / WYRASTA), 0.05) else nil)
 				if u >= PODZIAL and not pylNa then
 					pylNa = true
 					fx:kula(polowa - Vector3.new(0, wys - 0.3, 0), hex("#F2F7FF"), 0.6, 2.4, 0.3, Enum.Material.SmoothPlastic, 0.45)
@@ -753,9 +851,9 @@ local function owcaBieg(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 			end
 			if opcje.chybiony then -- chybiła: hamuje w śniegu i rozsypuje się
 				local u = wiek / 0.3
-				ustaw(koniec + kier * (1.6 * math.min(u, 1)) - Vector3.new(0, 0, 0), 6 + 10 * math.min(u, 1), 0, 0.5 * math.min(u, 1))
+				ustaw(koniec + kier * (1.6 * math.min(u, 1)), -18 + 24 * math.min(u, 1), 0, 0.5 * math.min(u, 1), -38 + 38 * math.min(u, 1))
 				if u >= 1 then
-					odpryski(fx, koniec + kier * 1.6, { "#C9CCE0", "#B4B8D2", "#8E8AA8", "#4A4766" }, 10, 11, 0.8, Enum.Material.Slate, 0.8, false)
+					odpryski(fx, koniec + kier * 1.6, SYPIE, 12, 11, 0.8, Enum.Material.Slate, 0.8, false)
 					fx:kula(koniec + kier * 1.6, hex("#F2F7FF"), 0.8, 3.2, 0.3, Enum.Material.SmoothPlastic, 0.45)
 					return false
 				end
@@ -764,23 +862,25 @@ local function owcaBieg(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 			-- trafiła: odbicie w tył (0,28 s), otrząśnięcie (0,3 s), rozsypka
 			if wiek < 0.28 then
 				local v = wiek / 0.28
-				ustaw(koniec - kier * (2.2 * (1 - (1 - v) ^ 2)) + Vector3.new(0, 1.0 * math.sin(math.pi * v), 0), 26 - 34 * v, 30 * math.sin(v * math.pi))
+				ustaw(koniec - kier * (2.2 * (1 - (1 - v) ^ 2)) + Vector3.new(0, 1.0 * math.sin(math.pi * v), 0), -18 + 40 * math.sin(math.pi * v) + 10 * v, 30 * math.sin(v * math.pi), 0,
+					-38 + 50 * v)
 			elseif wiek < 0.58 then
 				local v = (wiek - 0.28) / 0.3
-				ustaw(koniec - kier * 2.2, -8 + 8 * v, 0, 0.35 * math.sin(v * math.pi * 4) * (1 - v))
+				local trz = math.sin(v * math.pi * 4) * (1 - v)
+				ustaw(koniec - kier * 2.2, -8 + 8 * v, 14 * trz, 0.35 * trz, 12 - 12 * v)
 			else
 				local p = koniec - kier * 2.2
 				fx:kula(p, hex("#F2F7FF"), 0.8, 3.6, 0.32, Enum.Material.SmoothPlastic, 0.45)
-				odpryski(fx, p, { "#C9CCE0", "#B4B8D2", "#8E8AA8", "#4A4766" }, 11, 12, 0.85, Enum.Material.Slate, 0.85, false)
+				odpryski(fx, p, SYPIE, 12, 12, 0.85, Enum.Material.Slate, 0.85, false)
 				odpryski(fx, p, SNIEG_HEX, 5, 9, 0.55, Enum.Material.SmoothPlastic, 0.7, false)
-				odpryski(fx, p, { "#E09A2B" }, 1, 12, 0.42, Enum.Material.SmoothPlastic, 0.9, false) -- dzwonek odlatuje
+				odpryski(fx, p, { "#B5651D", "#E09A2B" }, 3, 12, 0.42, Enum.Material.SmoothPlastic, 0.9, false) -- rogi i dzwonek odlatują
 				return false
 			end
 			return true
 		end,
 		zniszcz = function()
 			for _, x in czesci do
-				x[1]:Destroy()
+				x.p:Destroy()
 			end
 		end,
 	})
