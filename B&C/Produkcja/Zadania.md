@@ -7,6 +7,7 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] Miasteczko bez przerywanych pasów (ścieżek-kodów) na placu — Paweł 21.12; mapa, generator i Studio · agent Pawła · #gra/bc · ✅ 2026-12-21
 - [ ] **Góry — piąta kraina** (Paweł, czat 20.12: „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę”) · agent Pawła · #wysoki #gra/bc
   - [x] Koncept: strefy, potwory, klucz, jajko, pety, sety, biżuteria ([[Góry — plan krainy (propozycja)]]) · ✅ 2026-12-20
   - [x] Paweł: ocena konceptu (pytanie 259) · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-311: budujemy)

@@ -31,7 +31,7 @@ przejściem na działkę, zagrodą petów, tablicą z rankingiem i Bramą Leśn�
 
 | Plik | Co to jest |
 |---|---|
-| `uklad.json` | jedno źródło układu: położenie w świecie, granice, poziomy, budynki, stragany, domy, mury, latarnie, girlandy, ścieżki-kody, cele czasu |
+| `uklad.json` | jedno źródło układu: położenie w świecie, granice, poziomy, budynki, stragany, domy, mury, latarnie, girlandy, ścieżki-kody (od 21.12 tylko strefy zakazu — w mapie ich nie ma, `generuj.bez_kodow()`), cele czasu |
 | `generuj.py` | składa scenę → `czesci.json` (format panelu i `tools/studio_buduj.py`) + `znaczniki.json` + raport części |
 | `sprawdz.py` | kontrola bez Studio: format, granice, nachodzenie, przejścia, osiągalność, czasy biegu, rozmiary, sprzedawcy, znaczniki |
 | `podglad.py`, `rysownik.py` | podglądy w Pillow → `podglad/*.jpg` i `ujecia.json` (te same kamery w świecie Studio) |
@@ -86,7 +86,7 @@ głównej: `tekstury.json`, wariant `BrukPlac` — tu nietknięte); ta część 
 |---|---|
 | gdzie | z gotowej sceny (siatka zajętości 0,25 st z etykietą rodzaju przeszkody) — u podstawy murów i ścian domów, przy schodkach i progach, wokół ławek i latarń (7 z 10 — pozostałe stoją w strefach gry), przy beczkach i skrzyniach, straganach, pniu drzewa, kręgu fontanny od zewnątrz, w narożnikach i wzdłuż krawędzi pola; gęściej w zakamarkach i bliżej startu, na otwartym placu tylko kilka pojedynczych elementów |
 | z czego | pas trawy (kolce co ok. 0,45 st na pasie ciemnej ziemi „kreski” 2E2022), kępa (3–6 wąskich klinów narożnych 0,4–0,95 st w 2–3 odcieniach zieleni, na ciemnej tarczy), kwiatek (łodyżka + główka żółta, biała albo fioletowa), chwast (płaska rozeta z 4 liści), kamyk, opadły liść |
-| zakazy | wnętrza i obrysy budynków, kody (margines 1,3 st od płytek) i start, otwory wejść (cała szerokość + 0,5 st), punkty E (4,2 st), pas 8 × 10 st przed Training Center (test 6a `trening_proba`), przejście do Bramy Leśnej i korytarz do Lasu, wybieg zagrody (2,5 st) |
+| zakazy | wnętrza i obrysy budynków, kody (margines 1,3 st od płytek; od 21.12 same płytki nie trafiają do mapy) i start, otwory wejść (cała szerokość + 0,5 st), punkty E (4,2 st), pas 8 × 10 st przed Training Center (test 6a `trening_proba`), przejście do Bramy Leśnej i korytarz do Lasu, wybieg zagrody (2,5 st) |
 | bez kolizji | flaga 3 w `czesci.json` (bez kolizji, bez cienia), dotyk zawsze wyłączony przez budowniczego; CanQuery = false ustawia `lataka_studio.py` (domyślnie dla grupy `Rekwizyty/Zielsko`; po pełnej przebudowie: `lataka_studio.py --tylko-zapytania`) |
 | części | 291 (budżet ok. 300): 142 źdźbła trawy, 16 tarcz i pasów ziemi „kreski”, 34 kwiatki (łodyżka + płatki, 30 z żółtym środkiem), 8 liści chwastów (2 rozety), 22 kamyki, 5 liści; reszta sceny bez zmian (`lataka_studio.py --sucho`: usuwane 0, nowe 291) |
 | kontrola | `sprawdz.py` pkt 8: flagi, brak tekstur, wysokość ≤ 1,4 st nad brukiem, poza polem/wnętrzami/kodami/E/wejściami/pasem TC/korytarzem/zagrodą — liczone niezależnie od generatora |

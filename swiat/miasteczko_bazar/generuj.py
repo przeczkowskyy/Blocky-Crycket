@@ -602,6 +602,21 @@ def generuj(U=None):
     return s, raport
 
 
+def bez_kodow(d):
+    """21.12.2026 (Paweł: „usunąć te kreski przerywane z głównej planszy miasteczka”): ścieżki-kody nie trafiają do mapy.
+    kody() dalej je liczy, bo wyznaczają strefy bez rekwizytów i zielska — dzięki temu reszta placu stoi tak jak przedtem.
+    Usuwa części z grupy Uliczka/Kody razem z ich wpisami w bloku tekstur (ta sama kolejność co części)."""
+    gk = [i for i, g in enumerate(d["grupy"]) if g.endswith("/Uliczka/Kody")]
+    zostaja = [i for i, c in enumerate(d["czesci"]) if c[1] not in gk]
+    tc = d.get("tekstury", {}).get("czesci")
+    if tc is not None:
+        assert len(tc) == len(d["czesci"]), (len(tc), len(d["czesci"]))
+        d["tekstury"]["czesci"] = [tc[i] for i in zostaja]
+    usunietych = len(d["czesci"]) - len(zostaja)
+    d["czesci"] = [d["czesci"][i] for i in zostaja]
+    return usunietych
+
+
 def wypisz_raport(s, raport):
     mats = s.materialy
     n = len(s.czesci)
@@ -660,6 +675,7 @@ def main():
     tekstury.rozjasnij(s.czesci, [w if w not in brak else None for w in przyp], R)   # tekstury Lp (28.11.2026)
     d = s.json()
     d["tekstury"] = blok
+    bez_kodow(d)
     with open(a.wyj, "w", encoding="utf-8", newline="\n") as f:
         json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
