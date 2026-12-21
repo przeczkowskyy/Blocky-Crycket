@@ -11,6 +11,7 @@ Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026)
 | `granit.py` | własny język brył rodziny Gór: `glaz`, `turnia`, `lupek`, `dachowka`, `podmuch`, `sopel`, `runa`, `slepia`, `czapa`, `dzwon` i paleta |
 | `klipy/<id>.py` | klipy potwora: `dodaj(p)`, `CHWILE` (klatki trafień), `KROK_STUDY` (studów na cykl chodu); `klipy/narzedzia.py` — krzywe, poza z warstw, zapis klucza co klatkę |
 | `podglad/klipy_<id>.mp4` | film wszystkich klipów potwora, jeden po drugim |
+| `podglad/efekty_<id>.mp4` | umiejętności potwora w próbnej walce, nagrane w Play (`video_capture` Studio MCP + `do_gry/proba_film.luau`: walka w czasie ręcznym, okna wokół umiejętności odtwarzane w prawdziwym tempie; cięcie w ffmpeg według czasów zwróconych przez skrypt) |
 | `podglad_klipu.py` | filmy i arkusze klatek klipów; `--zloz` skleja film do `podglad/` |
 | `do_gry/wdroz.py` | droga do Studio: `siatki` → `wgraj` → `wstaw` → `szablon` → `klipy` → `pokaz` (potwory na szkicu pasa), `walka`, `usun`; stan zasobów w `do_gry/zasoby.json`, próbki klipów w `do_gry/dane/` |
 | `do_gry/PokazPotworow.client.luau` | pokaz na mapie, tylko w Studio: potwory krążą po zagrodach i pokazują ruchy, gdy gracz podejdzie |

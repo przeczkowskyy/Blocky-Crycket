@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 06:15 · Claude Code u Pawła (Góry: filmy efektów umiejętności)
+- **Polecenie Pawła (czat, 21.12):** „wyślij mi filmiki oraz screeny krainy na telefon … zarówno animacje, jak i efekty umiejętności”. Wysłane na telefon: pięć filmów klipów, pięć filmów efektów, trzy plansze szkicu pasa i trzy zrzuty ze Studio.
+- **Nowe pliki:** `swiat/gory_potwory/podglad/efekty_<id>.mp4` (pięć potworów, 11 umiejętności w próbnych walkach: ziarno 7, Snowdrift z ziarna 41) i `do_gry/proba_film.luau` (odtwarzanie okien walki w prawdziwym tempie pod nagranie). Play włączony i wyłączony przez agenta; w grze i w Studio nic się nie zmieniło.
+- **Ocena:** filmy są do oceny Pawła — nic nie zostało przyjęte.
+
 ## 2026-12-21 02:43 · Claude Code u Pawła (Góry: efekty umiejętności, próbne walki, porosty na mapie)
 - **Polecenie Pawła (czat, 21.12):** „niech jedna sesja kontynuuje przeciwników gór, animacje, efekty ataków itp.” i praca do rana bez pytań. To zlecenie pracy, nie akceptacja wyglądu.
 - **Efekty umiejętności:** nowy `swiat/gory_potwory/do_gry/EfektyGor.luau` (pociski `sopel`, `oddech`, `wiatr`; wybuchy `lod_gor`, `szron`, `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca`; aura `gwizd`). Tylko klocki i materiały wbudowane, bez uploadów. Mroźny oddech yeti jest stożkiem kłębów (Paweł 20.12 dopuścił stożki przy umiejętnościach; odczytanie agenta, do potwierdzenia).
