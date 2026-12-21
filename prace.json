@@ -2,22 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-21T14:52:55+01:00",
- "prace": [
-  {
-   "id": "zapowiedz-film-buty-i-know-how",
-   "tytul": "Zapowiedź In this town: buty króla i spisanie know-how filmów z Roblox",
-   "stan": "w_toku",
-   "etap": "nagranie poprawionych ujec",
-   "start": "2026-12-21T14:43:02+01:00",
-   "koniec_szacowany": "2026-12-21T16:07:55+01:00",
-   "aktualizacja": "2026-12-21T14:52:55+01:00",
-   "obszary": [
-    "swiat/zapowiedz_film/**",
-    "B&C/Marketing/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-21T15:03:47+01:00",
+ "prace": []
 }
