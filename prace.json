@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-21T18:44:34+01:00",
+ "aktualizacja": "2026-12-21T18:44:38+01:00",
  "prace": [
   {
    "id": "gory-jajko-pety",
@@ -48,19 +48,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "przebudowa-irbis",
-   "tytul": "Przebudowa modelu irbis",
-   "stan": "w_toku",
-   "start": "2026-12-21T18:35:29+01:00",
-   "koniec_szacowany": "2026-12-21T19:20:29+01:00",
-   "aktualizacja": "2026-12-21T18:35:29+01:00",
-   "obszary": [
-    "model:irbis"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
