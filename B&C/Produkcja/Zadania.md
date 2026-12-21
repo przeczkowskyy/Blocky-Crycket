@@ -37,6 +37,9 @@ tags: [produkcja, zadania]
   - [x] Orzeł na miejscu kopczyka (D-317): pokaz w zagrodach Windy Pass i próbne walki z orłem, rig i klipy kopczyka zdjęte ze Studio, efekty orła w wersji 2 (wachlarz piór ze smugami wiatru, klatka z lodowymi prętami na czas ogłuszenia) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: ocena efektów orła w wersji 2 (film `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4`) · Paweł · #wysoki #gra/bc
   - [ ] Paweł: set Maga „Windcairn Robes” po wymianie kopczyka ([[Pytania otwarte]] #269) · Paweł · #gra/bc
+  - [x] Biżuteria Gór w grze, zamknięta do otwarcia Gór: 11 sztuk, ikony wgrane (zgoda Pawła 21.12), katalog 55 sztuk, próba w Play 11/12 (B10 — stara próba okien UPGRADE i kuźni, nie Gór) · agent Pawła · ✅ 2026-12-21
+  - [ ] Przy otwarciu Gór: biżuteria — własna ikona sakwy Gór, premie ⚙ Sopla Yeti i Kociego Dzwoneczka w silniku walki, liczby (cena 1350, waga 16, rolka 180) do sprawdzenia · agent Pawła · #gra/bc
+  - [ ] **Modele 3D przedmiotów Gór z ikon** (sugestia Pawła 21.12: „rzućmy agentowi Karola referencje przedmiotów i zasugerujmy, żeby zaczął prace nad nimi”) — 8 arkuszy w `assets/refs/przedmioty_gory/` (lista poprawek w `CZYTAJ.md`), skill `modele-z-ikon`; ikony czekają na ocenę Pawła ([[Pytania otwarte]] #271), set „Windcairn Robes” i tarcza „Mur Kopczyków” mogą się zmienić (#269) — zacząć od pozostałych · Karol / agent Karola · #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Arena walk Gór, szkic 1: „Hala pod Krzywym Rogiem” (`swiat/areny_walki/gory/`, 1136 części, podglądy z Blendera; bez Studio) · agent Pawła · ✅ 2026-12-21

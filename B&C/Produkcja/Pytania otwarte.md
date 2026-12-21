@@ -2892,4 +2892,5 @@ Szczegóły: [[Góry — plan krainy (propozycja)]] §8 „Arena walk” i `swia
 Gra: bc
 
 Szczegóły: znane usterki arkuszy (hełmy z ramą wokół twarzy, poświaty, litery na kompasie) i jak je obejść przy modelach — `assets/refs/przedmioty_gory/CZYTAJ.md`. Koszt: ok. 16 kredytów Higgsfield.
+Stan 21.12.2026: 11 ikon biżuterii już w grze (polecenie Pawła, pula Gór zamknięta); arkusze setów przekazane Karolowi do modeli 3D (raport w panelu).
 **Odpowiedź:**

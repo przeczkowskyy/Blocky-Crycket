@@ -37,6 +37,17 @@ zyskują automatycznie wzór Dżungli przeskalowany.
   (`MODELE_SAKWY` = Las / Bagno / Dżungla, niezależnie od krainy), więc **modelu 3D sakwy Pustyni jeszcze nie ma** — wymaga
   osobnego GLB z `swiat/bizuteria_scenka/sakwa.py` (przebarwienie palety) i wgrania zasobu.
 - Ikony: `tools/bizuteria_ikony_pustynia.py` (cięcie po kształtach, łańcuszki przycięte nad zawieszką, Kapsel bez bazgrołów).
+- **Góry (21.12.2026, Paweł: „wdróżmy nowe amulety do gry”, wariant „gotowe, zamknięte”):** piąta kraina `gory` w
+  `ustawienia.json` z 11 własnymi sztukami (BizN16–N19, BizP15–P17, BizT16–T19), zamknięta atrybutem
+  `PokonalStraznikaGor` („Coming soon”), którego dziś nic w grze nie nadaje — teleport nie ma jeszcze Gór. Okno pokazuje
+  „Coming soon to add MOUNTAINS jewels”, a w katalogu 11 cieni z „?” (FOUND x / 55); ceny i pule czterech otwartych
+  krain bez zmian. Liczby Gór robocze: cena 1350, baza 15, dodatkowa 10, waga 16, rolka ulepszenia 180
+  (`swiat/kuznia/ustawienia.json`). Premie Sopla Yeti i Kociego Dzwoneczka (`spowolnienieKryt`, `odpornoscOgluszenie`)
+  silnik walki jeszcze nie zna — zostają „(soon)”. Sakwa Gór: na razie ikona Pustyni (`WOREK.gory` w `dane.py`), poświata
+  `tonKrainy.gory` (chłodny liliowy). Ikony: `tools/bizuteria_ikony_gory.py` (z arkusza `assets/refs/przedmioty_gory/
+  gory_bizuteria.jpg`: tylko piksele wewnątrz obrysu, bez poświat i iskier; litery kompasu zamalowane), wgrane za
+  „tak” Pawła 21.12. Przy otwarciu Gór: atrybut z teleportu (`odblokowanie.atrybut_gracza`), własna ikona sakwy, oba
+  klucze premii w `MAPA_PREMII` i silniku.
 - **Premie ⚙ w walce (21.12.2026):** `dane.py` tłumaczy `premia.silnik` z `ustawienia.json` na modyfikatory silnika
   (`MAPA_PREMII`: obrazenia → cios, kryt → krytyk, unik → unik, pelnaMana → mana_startowa 100, podpalenieKryt →
   podpalenie_kryt, leczeniePonizej → leczenie_prog, leczenie → leczenie) i zapisuje je w polu `premia.premie`;
@@ -48,7 +59,7 @@ zyskują automatycznie wzór Dżungli przeskalowany.
 ## Pliki
 | Plik | Co to |
 |---|---|
-| `ustawienia.json` | jedyne źródło liczb: sakwa, krainy (cena, wartości, waga, atrybut odblokowania), szanse, łączenie, 44 sztuki (33 wspólne + 11 Pustyni, nazwy EN dla gracza), premie, Strażnicy |
+| `ustawienia.json` | jedyne źródło liczb: sakwa, krainy (cena, wartości, waga, atrybut odblokowania), szanse, łączenie, 55 sztuk (33 wspólne + 11 Pustyni + 11 Gór, nazwy EN dla gracza), premie, Strażnicy |
 | `dane.py` | generator `zrodla/DaneBizuterii.luau` (+ przypadki wzorcowe) i `src/shared/IkonyBizuterii.luau` (z manifestu; `--bez-ikon` pomija); oceny F–SSS bierze z `swiat/kuznia/ustawienia.json` |
 | `logika_bizuterii.py` + `zrodla/LogikaBizuterii.luau` | czysta logika z lustrem (losowanie, gwarancja, łączenie, wartości, założenie, Modyfikatory) |
 | `zrodla/SerwerBizuterii.server.luau` | `ReplicatedStorage/Bizuteria`, profil (pakiet `bizuteria`), Rybki, Modyfikatory, sakwy od Strażników |

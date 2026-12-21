@@ -232,7 +232,7 @@
     "_balans": "Paweł 10.12.2026 (D-269): szanse łagodniejsze (B lub lepiej 35% zamiast 22%); mnoznik jak w propozycji Karola (F ×1 — ocena F nigdy nie osłabia przedmiotu, każda wyższa go wzmacnia); losoweStatystyki = statystyki dodatkowe losowane przy wykuciu (bez powtórzeń, także ze statystyką dodatkową); mnoznikCiosu = ocena obrażeń broni mnoży cały cios w walce (łagodniej niż statystyki, średnio ok. ×1,1); rozrzutBroni = każda wykuta broń losuje własny rozrzut ciosu ±min…±max (średnia ta sama, wąski albo szeroki przedział).",
     "szansaAwansu": {"F": 0.95, "D": 0.88, "C": 0.76, "B": 0.62, "A": 0.45, "S": 0.22, "SS": 0.12},
     "_D285": "D-285 (Karol 16.12.2026, pytanie 219 b; agent Karola 16.12, w porozumieniu): łagodniej do A — F 95%, D 88%, C 76%, B 62%, A 45%; S 22% i SS 12% bez zmian (SS i SSS zostają trofeum). Wcześniej D-270: 90/80/65/50/35/22/12.",
-    "kosztRolki": {"las": 15, "bagno": 40, "dzungla": 75, "pustynia": 120},
+    "kosztRolki": {"las": 15, "bagno": 40, "dzungla": 75, "pustynia": 120, "gory": 180},
     "start": "obecna",
     "_start": "D-270 (Karol 11.12.2026): koło zaczyna od oceny, którą statystyka już ma (A → S = jedna rolka z A), nie od F; szanse stopnia przeważone (propozycja agenta z D-270, wdrożona na prośbę Pawła 11.12): F 90%, D 80%, C 65%, B 50%, A 35%, S 22%, SS 12% — średnio rolek A→S ok. 3, S→SS ok. 4,5, SS→SSS ok. 8.",
     "celWydatku": "ulepszenie"

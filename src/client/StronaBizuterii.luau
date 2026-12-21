@@ -354,7 +354,8 @@ function M.zbuduj(ctx: any): any
 		warunekLbl.Text = warunek
 		warunekLbl.Visible = warunek ~= ""
 		local tonKrainy = { las = Color3.fromRGB(170, 255, 150), bagno = Color3.fromRGB(150, 230, 210), dzungla = Color3.fromRGB(255, 220, 120),
-			pustynia = Color3.fromRGB(255, 198, 90) } -- Karol 18.12 (zadanie: biżuteria Pustyni): piaskowe złoto
+			pustynia = Color3.fromRGB(255, 198, 90), -- Karol 18.12 (zadanie: biżuteria Pustyni): piaskowe złoto
+			gory = Color3.fromRGB(190, 200, 255) } -- 21.12.2026 (biżuteria Gór): chłodny liliowy śnieg
 		poswiata.ImageColor3 = tonKrainy[naj] or BIALY
 		local rybki = stan and stan.rybki or 0
 		for ile, b in pairs(guzikiIle) do

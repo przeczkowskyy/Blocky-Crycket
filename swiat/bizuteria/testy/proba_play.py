@@ -13,7 +13,8 @@ ocenę w zapisie, pudło nie zmienia · B09 haczyk z ziarnem (trafienie i pudło
 u maga i kuźnia bez podglądu „LIKELY”, pigułki szans w jednym wierszu (z --zrzuty <folder> także zrzuty ekranu) ·
 B11 Pustynia (Karol 18.12, zadanie „biżuteria Pustyni”): cztery krainy w stanie, cena 900, otwarcie sakwy daje sztuki
 Pustyni tylko z krainą Pustynia (i odwrotnie), każda z ikoną · B12 okno JEWELRY z katalogiem 44 sztuk, ikoną i poświatą
-sakwy Pustyni (z --zrzuty także zrzut) · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
+sakwy Pustyni (z --zrzuty także zrzut) · 21.12.2026 (biżuteria Gór): piąta kraina Góry w stanie, ale zamknięta
+(„Coming soon”), katalog 55 sztuk z 11 sztukami Gór · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
 
     python -B swiat/bizuteria/testy/proba_play.py [--studio <id>] [--zrzuty <folder>]
 """
@@ -194,7 +195,8 @@ return js({ ok = true, nagroda = n, rybki = g:GetAttribute("Gold") })''',
 local Ikony = require(RS.Shared.IkonyBizuterii)
 local s = w("stan")
 local kr, otwarte = {}, {}
-for _, k in (s.sakwa and s.sakwa.krainy) or {} do table.insert(kr, k.id) if k.odblokowana then table.insert(otwarte, k.id) end end
+local zamkniete = {}
+for _, k in (s.sakwa and s.sakwa.krainy) or {} do table.insert(kr, k.id) if k.odblokowana then table.insert(otwarte, k.id) else zamkniete[k.id] = k.warunek or "" end end
 local wyn, bezIkony = {}, {}
 local pustynskie = 0
 for proba = 1, 5 do
@@ -208,7 +210,7 @@ for proba = 1, 5 do
 	if pustynskie >= 3 then break end
 end
 local s2 = w("stan")
-return js({ ok = s.ok, krainy = kr, otwarte = otwarte, cena = s.sakwa and s.sakwa.cena, najwyzsza = s.sakwa and s.sakwa.najwyzsza,
+return js({ ok = s.ok, krainy = kr, otwarte = otwarte, zamkniete = zamkniete, cena = s.sakwa and s.sakwa.cena, najwyzsza = s.sakwa and s.sakwa.najwyzsza,
 	katalog = s.katalog and #s.katalog, wyniki = wyn, pustynskie = pustynskie, bezIkony = bezIkony,
 	sakwaIkona = Ikony.Sakwy.pustynia, odkryte = (function() local n = 0 for _, x in s2.katalog or {} do if x.odkryty then n += 1 end end return n end)() })''',
     "pustynia_start": '''local HS = game:GetService("HttpService")
@@ -290,10 +292,15 @@ if sakwa then
 	end
 end
 local ile = 0
-local pustynskie = {}
+local pustynskie, gorskie = {}, {}
+local PUST = { BizN12 = 1, BizN13 = 1, BizN14 = 1, BizN15 = 1, BizP12 = 1, BizP13 = 1, BizP14 = 1, BizT12 = 1, BizT13 = 1, BizT14 = 1, BizT15 = 1 }
+local GORY = { BizN16 = 1, BizN17 = 1, BizN18 = 1, BizN19 = 1, BizP15 = 1, BizP16 = 1, BizP17 = 1, BizT16 = 1, BizT17 = 1, BizT18 = 1, BizT19 = 1 }
 if kol then for _, d in kol:GetChildren() do
-	if d:IsA("TextButton") then ile += 1 if string.find(d.Name, "^Biz[NPT]1[2-5]$") then table.insert(pustynskie, d.Name) end end end end
-return HS:JSONEncode({ jest = kol ~= nil, okno = sg and sg.Enabled, widoczna = kol and kol.Visible, kafle = ile, pustynskie = pustynskie,
+	if d:IsA("TextButton") then ile += 1
+		if PUST[d.Name] then table.insert(pustynskie, d.Name) end
+		if GORY[d.Name] then table.insert(gorskie, d.Name) end
+	end end end
+return HS:JSONEncode({ jest = kol ~= nil, okno = sg and sg.Enabled, widoczna = kol and kol.Visible, kafle = ile, pustynskie = pustynskie, gorskie = gorskie,
 	sakwaObraz = sakwa and sakwa.Image, oczekiwany = Ikony.Sakwy.pustynia,
 	poswiataKolor = poswiata and { math.floor(poswiata.ImageColor3.R * 255 + 0.5), math.floor(poswiata.ImageColor3.G * 255 + 0.5),
 		math.floor(poswiata.ImageColor3.B * 255 + 0.5) } })''',
@@ -387,7 +394,7 @@ def main():
                         + (["pustynia"] if sn.get("dzungli") is True else []))
                 ceny = {"las": 120, "bagno": 300, "dzungla": 550, "pustynia": 900}
                 sak = sn.get("sakwa") or {}
-                ocen("B02 stan", sn.get("ok") and sn.get("katalog") == 44 and len(sak.get("krainy") or []) == 4
+                ocen("B02 stan", sn.get("ok") and sn.get("katalog") == 55 and len(sak.get("krainy") or []) == 5
                      and sn.get("otwarte") == pula and sak.get("cena") == ceny[pula[-1]] and sn.get("szanse") == 5,
                      json.dumps(sn, ensure_ascii=False))
                 zl = luau("zle", "Client")
@@ -448,8 +455,9 @@ def main():
             PUST = {"BizN12", "BizN13", "BizN14", "BizN15", "BizP12", "BizP13", "BizP14", "BizT12", "BizT13", "BizT14", "BizT15"}
             wp = [w.split(":") for w in po.get("wyniki") or []]
             ocen("B11 Pustynia: pula, sztuki, ikony",
-                 po.get("ok") and po.get("krainy") == ["las", "bagno", "dzungla", "pustynia"] and po.get("otwarte") == po.get("krainy")
-                 and po.get("cena") == 900 and po.get("najwyzsza") == "pustynia" and po.get("katalog") == 44
+                 po.get("ok") and po.get("krainy") == ["las", "bagno", "dzungla", "pustynia", "gory"]
+                 and po.get("otwarte") == ["las", "bagno", "dzungla", "pustynia"] and po.get("zamkniete") == {"gory": "Coming soon"}
+                 and po.get("cena") == 900 and po.get("najwyzsza") == "pustynia" and po.get("katalog") == 55
                  and (po.get("pustynskie") or 0) >= 1 and all((x[0] in PUST) == (x[1] == "pustynia") for x in wp)
                  and not po.get("bezIkony") and str(po.get("sakwaIkona", "")).startswith("rbxassetid://"),
                  json.dumps(po, ensure_ascii=False))
@@ -463,8 +471,9 @@ def main():
             luau("pustynia_po_wyborze", "Client")
             op = luau("pustynia_okno", "Client")
             zrzut(s, sid, a.zrzuty, "okno_jewelry_pustynia")
-            ocen("B12 okno JEWELRY: 44 sztuki, sakwa i poświata Pustyni",
-                 op.get("jest") and op.get("okno") and op.get("kafle") == 44 and len(op.get("pustynskie") or []) == 11
+            ocen("B12 okno JEWELRY: 55 sztuk (11 Gór), sakwa i poświata Pustyni",
+                 op.get("jest") and op.get("okno") and op.get("kafle") == 55 and len(op.get("pustynskie") or []) == 11
+                 and len(op.get("gorskie") or []) == 11
                  and op.get("sakwaObraz") == op.get("oczekiwany") and op.get("poswiataKolor") == [255, 198, 90],
                  json.dumps(op, ensure_ascii=False))
             kons = s.call("get_console_output", {"studio_id": sid}, timeout=60)["text"]

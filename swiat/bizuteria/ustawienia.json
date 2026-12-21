@@ -14,12 +14,13 @@
   "sakwa": {"_komentarz": "D-281 (Paweł 15.12.2026): jedna sakwa zamiast sakiew krain; cena = cena najwyższej odblokowanej krainy (robocze)", "nazwa": "Jewel Pouch"},
   "krainy": {
     "_komentarz": "kraina = poziom wartości sztuki (baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa Epic+ przy ocenie F). D-281: jedna sakwa — pula to sztuki odblokowanych krain (atrybut gracza, to samo źródło co teleport: swiat/teleport_chmury/krainy.json → odblokowanie.atrybut_gracza; brak atrybutu = od początku); kraina sztuki losowana z wagą `waga` spośród odblokowanych (D-285, Karol 16.12.2026, pytanie 231 a: wagi 1 / 2 / 4 — najnowsza kraina wypada najczęściej; dawniej po równo); cena sakwy = najwyższa `cena` spośród odblokowanych; `cena` krainy egzemplarza liczy też sprzedaż (D-277) i zwrot po +5. `warunek` = podpowiedź dla gracza przy zamkniętej krainie",
-    "kolejnosc": ["las", "bagno", "dzungla", "pustynia"],
+    "kolejnosc": ["las", "bagno", "dzungla", "pustynia", "gory"],
     "las": {"nazwa": "Forest", "cena": 120, "baza": 3, "dodatkowa": 2, "waga": 1},
     "bagno": {"nazwa": "Swamp", "cena": 300, "baza": 6, "dodatkowa": 4, "waga": 2, "atrybut": "PokonalStraznikaLasu", "warunek": "Defeat the Forest Guardian"},
     "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 4, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"},
     "_pustynia": "18.12.2026 (Karol, zadanie braki Pustyni; ROBOCZE do decyzji Pawła/Karola): wartości o krok wyżej niż Dżungla (baza +3, dodatkowa +2), waga 8 (1/2/4/8 — najnowsza kraina najczęściej), cena sakwy ok. +350 do Dżungli; odblokowanie jak teleport (PokonalStraznikaDzungli). Ikona sakwy Pustyni to na razie ikona Dżungli (brak arkusza pustynia_bizuteria.jpg).",
-    "pustynia": {"nazwa": "Desert", "cena": 900, "baza": 12, "dodatkowa": 8, "waga": 8, "atrybut": "PokonalStraznikaDzungli", "warunek": "Defeat the Jungle Guardian"}
+    "pustynia": {"nazwa": "Desert", "cena": 900, "baza": 12, "dodatkowa": 8, "waga": 8, "atrybut": "PokonalStraznikaDzungli", "warunek": "Defeat the Jungle Guardian"},
+    "gory": {"nazwa": "Mountains", "cena": 1350, "baza": 15, "dodatkowa": 10, "waga": 16, "atrybut": "PokonalStraznikaGor", "warunek": "Coming soon", "_komentarz": "21.12.2026 (Paweł: „wdróżmy nowe amulety do gry”, wariant „gotowe, zamknięte”): Gór nie ma jeszcze w grze, więc pula Gór czeka zamknięta — atrybutu PokonalStraznikaGor nikt dziś nie ma. Gdy Góry się otworzą, atrybut = ten z teleportu (swiat/teleport_chmury/krainy.json, np. PokonalStraznikaPustyni) i warunek „Defeat the Desert Guardian”. Liczby ROBOCZE o krok wyżej niż Pustynia."}
   },
   "otwarcia": {
     "_komentarz": "ile sakiew naraz i ile kosztują (w sztukach ceny): x10 w cenie 9 i gwarantuje co najmniej jeden Epic",
@@ -50,6 +51,7 @@
     "Trinket": {"nazwa": "Trinket", "litera": "T"}
   },
   "_premie_komentarz": "premia: lup = ułamki łupu z walk (Modyfikatory: lup.zloto / lup.doswiadczenie — działa od razu); silnik = premia ⚙ silnika walki — od 21.12.2026 (Karol, zadanie: premie ⚙ biżuterii w walce) dane.py przemapowuje klucze (MAPA_PREMII: obrazenia → cios, kryt → krytyk, unik → unik, pelnaMana → mana_startowa = mana_maks, podpalenieKryt → podpalenie_kryt, leczeniePonizej → leczenie_prog, leczenie → leczenie) na pole premie wpisu Modyfikatory; klucz spoza mapy zostaje 'soon'",
+  "_gory_przedmioty": "21.12.2026 (Paweł: „wdróżmy nowe amulety do gry”; nazwy, rzadkości, statystyki i premie z planu Gór §7 — ROBOCZE): 11 sztuk Gór BizN16–N19, BizP15–P17, BizT16–T19, rozkład 4 / 3 / 2 / 1 / 1 jak Pustynia; ikony z arkusza assets/refs/przedmioty_gory/gory_bizuteria.jpg (tools/bizuteria_ikony_gory.py). Premie ⚙ (spowolnienieKryt, odpornoscOgluszenie) silnik walki jeszcze nie zna — okno pokazuje je jako (soon). Pula Gór zamknięta do otwarcia krainy (krainy.gory).",
   "_pustynia_przedmioty": "18.12.2026 (Karol, zadanie braki Pustyni; ROBOCZE do decyzji Pawła/Karola, notatka sejfu „Pustynia — sety, biżuteria i nowe Unique”, pytanie 239): 11 własnych sztuk Pustyni (pole `kraina`, BizN12–N15, BizP12–P14, BizT12–T15; rozkład 4 / 3 / 2 / 1 / 1 jak jeden typ Dżungli; statystyki liczone z krainy: baza 12, dodatkowa 8). Pole `kraina` = sztuka wypada tylko wtedy, gdy rzut wylosuje tę krainę, a kraina z własnymi sztukami nie losuje wspólnych 33 (Las, Bagno i Dżungla losują tylko wspólne 33). Premie legendy i Unique jak u pozostałych (⚙ — silnik walki: `podpalenieKryt`, `leczeniePonizej` + `leczenie`; dziś okno pokazuje je jako 'soon').",
   "przedmioty": [
     {"id": "BizN01", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Bell Collar", "pl": "Obroża z Dzwoneczkiem", "stat": ["LUCK"]},
@@ -95,7 +97,18 @@
     {"id": "BizT12", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Pocket Cactus", "pl": "Kaktusik w Doniczce", "stat": ["ARM"]},
     {"id": "BizT13", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Camel Bell", "pl": "Dzwonek Wielbłąda", "stat": ["LUCK"]},
     {"id": "BizT14", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "rare", "nazwa": "Sun Disc Charm", "pl": "Talizman Tarczy Słońca", "stat": ["CON"]},
-    {"id": "BizT15", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Pocket Hourglass", "pl": "Kieszonkowa Klepsydra", "stat": ["INT", "ARM"]}
+    {"id": "BizT15", "kraina": "pustynia", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Pocket Hourglass", "pl": "Kieszonkowa Klepsydra", "stat": ["INT", "ARM"]},
+    {"id": "BizN16", "kraina": "gory", "typ": "Amulet", "rzadkosc": "common", "nazwa": "Pine Cone Pendant", "pl": "Szyszka na Sznurku", "stat": ["CON"]},
+    {"id": "BizN17", "kraina": "gory", "typ": "Amulet", "rzadkosc": "rare", "nazwa": "Edelweiss Brooch", "pl": "Broszka z Szarotką", "stat": ["INT"]},
+    {"id": "BizN18", "kraina": "gory", "typ": "Amulet", "rzadkosc": "legendary", "nazwa": "Yeti's Icicle", "pl": "Sopel Yeti", "stat": ["INT", "CON"], "premia": {"tekst": "Critical hits slow the enemy", "silnik": {"spowolnienieKryt": 1}}},
+    {"id": "BizN19", "kraina": "gory", "typ": "Amulet", "rzadkosc": "unique", "nazwa": "Golden Cat Bell", "pl": "Złoty Koci Dzwoneczek", "stat": ["STR", "DEX", "LUCK"], "premia": {"tekst": "The first stun in each battle has no effect", "silnik": {"odpornoscOgluszenie": 1}}},
+    {"id": "BizP15", "kraina": "gory", "typ": "Ring", "rzadkosc": "common", "nazwa": "Yarn Ring", "pl": "Pierścionek z Włóczki", "stat": ["ARM"]},
+    {"id": "BizP16", "kraina": "gory", "typ": "Ring", "rzadkosc": "rare", "nazwa": "Carabiner Ring", "pl": "Pierścień-Karabińczyk", "stat": ["DEX"]},
+    {"id": "BizP17", "kraina": "gory", "typ": "Ring", "rzadkosc": "epic", "nazwa": "Ram Horn Signet", "pl": "Sygnet z Rogu", "stat": ["STR", "CON"]},
+    {"id": "BizT16", "kraina": "gory", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Lucky Pebble", "pl": "Szczęśliwy Otoczak", "stat": ["LUCK"]},
+    {"id": "BizT17", "kraina": "gory", "typ": "Trinket", "rzadkosc": "common", "nazwa": "Thermos Charm", "pl": "Breloczek-Termos", "stat": ["INT"]},
+    {"id": "BizT18", "kraina": "gory", "typ": "Trinket", "rzadkosc": "rare", "nazwa": "Herd Bell", "pl": "Dzwonek Stada", "stat": ["STR"]},
+    {"id": "BizT19", "kraina": "gory", "typ": "Trinket", "rzadkosc": "epic", "nazwa": "Pocket Compass", "pl": "Kieszonkowy Kompas", "stat": ["DEX", "LUCK"]}
   ],
   "straznicy": {
     "_komentarz": "wygrana ze Strażnikiem krainy = jedna darmowa sakwa (pytanie 216, D-271; D-281: ta sama jedna sakwa, gatunki → kraina tylko do napisu OstatniaDarmowa); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",

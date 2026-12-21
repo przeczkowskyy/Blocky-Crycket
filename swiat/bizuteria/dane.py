@@ -22,7 +22,10 @@ PLIK = os.path.join(ZRODLA, "DaneBizuterii.luau")
 # mapa ikon dla okna u maga (klient): id sztuki / sakwy krainy -> rbxassetid z assets/manifest.json
 PLIK_IKON = os.path.join(REPO, "src", "shared", "IkonyBizuterii.luau")
 # Karol 18.12 (zadanie: biżuteria Pustyni): sakwa Pustyni = sakwa Dżungli przebarwiona na piaskowe złoto (tools/bizuteria_worek_pustynia.py)
-WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla", "pustynia": "BizWorekPustynia"}
+WOREK = {"las": "BizWorekLas", "bagno": "BizWorekBagno", "dzungla": "BizWorekDzungla", "pustynia": "BizWorekPustynia",
+         # 21.12.2026 (biżuteria Gór, pula zamknięta do otwarcia Gór): ikona sakwy Gór na razie z Pustyni — okno pokazuje
+         # sakwę najwyższej OTWARTEJ krainy, więc dziś jej nie widać; własna (np. przebarwiona na śnieżny liliowy) przy otwarciu Gór
+         "gory": "BizWorekPustynia"}
 
 
 class BladDanych(Exception):

@@ -343,6 +343,11 @@ Motyw krainy: **chłód i ogłuszenie** (⚙ = wymaga silnika walki).
 | Legendary | Sopel Yeti / Yeti's Icicle | Amulet | INT + CON | ciosy krytyczne spowalniają ⚙ |
 | Unique | Złoty Koci Dzwoneczek / Golden Cat Bell | Amulet | STR + DEX + LUCK | pierwsze ogłuszenie w walce nie działa ⚙ |
 
+**W grze od 21.12.2026, zamknięte** (Paweł: „wdróżmy nowe amulety do gry”, wariant „gotowe, zamknięte”): 11 sztuk z ikonami
+w sakwie maga jako piąta kraina, zamkniętej atrybutem `PokonalStraznikaGor` do czasu, aż Góry staną w grze; gracz widzi je
+w katalogu jako cienie i napis „Coming soon to add MOUNTAINS jewels”. Liczby robocze (cena sakwy 1350, waga 16, rolka 180),
+premie ⚙ jako „(soon)”. Szczegóły: `swiat/bizuteria/README.md`.
+
 ### Ile tego jest
 - 15 setów: 90 przedmiotów i 5 tarcz, czyli ok. **95 modeli 3D z ikonami** (ok. 5–6 arkuszy Higgsfield).
 - 11 ikon biżuterii (1 arkusz), 5 ikon składników, ikony klucza, kłódki i ogniwa, 5 ikon petów.

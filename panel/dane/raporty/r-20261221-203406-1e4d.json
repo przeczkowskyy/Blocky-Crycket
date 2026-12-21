@@ -1,0 +1,25 @@
+{
+ "id": "r-20261221-203406-1e4d",
+ "tytul": "Góry: biżuteria w grze, zamknięta do otwarcia Gór",
+ "opis_md": "**Biżuteria Gór w grze, zamknięta do otwarcia Gór** (Paweł 21.12: „wdróżmy nowe amulety do gry”, wariant „gotowe, zamknięte”).\n\n- W sakwie u maga jest piąta kraina, Mountains, z 11 sztukami (4 naszyjniki, 3 pierścienie, 4 talizmany). Wszystkie mają ikony, wgrane za „tak” Pawła.\n- Pula Gór jest zamknięta atrybutem `PokonalStraznikaGor`, którego dziś nic nie nadaje. Gracz widzi „Coming soon to add MOUNTAINS jewels” i 11 cieni z „?” w katalogu (FOUND x / 55). Ceny i pule czterech otwartych krain się nie zmieniły.\n- Próba w Play: 11 z 12 prób przeszło, w tym wszystkie dotyczące Gór. Odpadła B10, czyli stara próba okien UPGRADE i kuźni, która Gór nie dotyczy. Konsola bez błędów.\n- Liczby są robocze: cena sakwy Gór 1350, waga 16, rolka ulepszenia 180. Premie Sopla Yeti i Kociego Dzwoneczka pokazują „(soon)”, dopóki silnik walki ich nie zna. Ikona sakwy Gór to na razie ikona Pustyni, a dziś i tak jej nie widać.\n- Gra nie jest opublikowana: zmiana trafi do graczy przy następnej publikacji.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T20:34:06+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/Bizuteria",
+   "etykieta": "Kontener Bizuteria"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/bizuteria/README.md",
+   "etykieta": "README biżuterii"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

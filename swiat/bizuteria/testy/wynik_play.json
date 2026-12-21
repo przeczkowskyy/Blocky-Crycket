@@ -1,16 +1,16 @@
 {
- "kiedy": "2026-12-15 18:02",
- "zaliczone": "7/7",
+ "kiedy": "2026-12-21 20:32",
+ "zaliczone": "11/12",
  "oceny": [
   {
    "krok": "B01 start",
    "ok": true,
-   "opis": "{\"ok\": true, \"zgodnosc\": \"ok 112\", \"rf\": \"RemoteFunction\"}"
+   "opis": "{\"ok\": true, \"zgodnosc\": \"ok 202\", \"rf\": \"RemoteFunction\"}"
   },
   {
    "krok": "B02 stan",
    "ok": true,
-   "opis": "{\"ok\": true, \"bagna\": false, \"lasu\": false, \"sakwa\": {\"cena\": 120, \"najwyzsza\": \"las\", \"darmowe\": 0, \"nazwa\": \"Jewel Pouch\", \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest\", \"odblokowana\": true}, {\"id\": \"bagno\", \"nazwa\": \"Swamp\", \"warunek\": \"Defeat the Forest Guardian\", \"odblokowana\": false}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle\", \"warunek\": \"Defeat the Swamp Guardian\", \"odblokowana\": false}]}, \"katalog\": 33, \"szanse\": 5, \"egz\": 0, \"rybki\": 0, \"otwarte\": [\"las\"]}"
+   "opis": "{\"ok\": true, \"bagna\": false, \"lasu\": false, \"sakwa\": {\"cena\": 120, \"najwyzsza\": \"las\", \"darmowe\": 0, \"nazwa\": \"Jewel Pouch\", \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest\", \"odblokowana\": true}, {\"id\": \"bagno\", \"nazwa\": \"Swamp\", \"warunek\": \"Defeat the Forest Guardian\", \"odblokowana\": false}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle\", \"warunek\": \"Defeat the Swamp Guardian\", \"odblokowana\": false}, {\"id\": \"pustynia\", \"nazwa\": \"Desert\", \"warunek\": \"Defeat the Jungle Guardian\", \"odblokowana\": false}, {\"id\": \"gory\", \"nazwa\": \"Mountains\", \"warunek\": \"Coming soon\", \"odblokowana\": false}]}, \"dzungli\": false, \"katalog\": 55, \"szanse\": 5, \"egz\": 0, \"rybki\": 0, \"otwarte\": [\"las\"]}"
   },
   {
    "krok": "B03 złe wejścia",
@@ -20,17 +20,42 @@
   {
    "krok": "B04 x10",
    "ok": true,
-   "opis": "{\"koszt\": 1080, \"zwrot\": 0, \"przed\": 4000, \"po\": 2920, \"wyniki\": [\"rare:BizP05:+0:las\", \"rare:BizN05:+0:las\", \"rare:BizT07:+0:las\", \"rare:BizP06:+0:las\", \"common:BizT02:+0:las\", \"common:BizP02:+0:las\", \"common:BizT03:+0:las\", \"legendary:BizN10:+0:las\", \"rare:BizN06:+0:las\", \"rare:BizN07:+0:las\"], \"powod\": null, \"tekst\": null} | rybki po nagrodzie: 4000"
+   "opis": "{\"koszt\": 1080, \"zwrot\": 0, \"przed\": 4000, \"po\": 2920, \"wyniki\": [\"common:BizP04:+0:las\", \"rare:BizN07:+0:las\", \"rare:BizP07:+0:las\", \"rare:BizN06:+0:las\", \"common:BizN01:+0:las\", \"common:BizP01:+0:las\", \"common:BizP02:+0:las\", \"common:BizN03:+0:las\", \"common:BizT01:+0:las\", \"epic:BizP09:+0:las\"], \"powod\": null, \"tekst\": null} | rybki po nagrodzie: 4000"
   },
   {
    "krok": "B05 zaloz + Modyfikatory",
    "ok": true,
-   "opis": "{\"zaloz\": {\"ok\": true, \"uid\": \"b1\", \"statystyki\": [{\"wartosc\": 4, \"plus\": 0, \"s\": \"DEX\", \"ocena\": \"D\"}], \"typ\": \"Ring\", \"zalozone\": {\"Ring\": \"b1\"}}, \"mod\": {\"biz\": {\"ok\": true, \"mod\": {\"statystyki\": {\"Dexterity\": 4}}, \"napis\": \"{\\\"statystyki\\\":{\\\"Dexterity\\\":4}}\"}, \"statystyki\": {\"Dexterity\": 4}, \"zrodla\": [\"bizuteria\", \"kowal\", \"szczescie_poczatkujacego\"]}}"
+   "opis": "{\"zaloz\": {\"ok\": true, \"uid\": \"b1\", \"statystyki\": [{\"wartosc\": 33, \"plus\": 0, \"s\": \"LUCK\", \"ocena\": \"D\"}], \"typ\": \"Ring\", \"zalozone\": {\"Ring\": \"b1\"}}, \"mod\": {\"biz\": {\"ok\": true, \"mod\": {\"statystyki\": {\"Luck\": 33}}, \"napis\": \"{\\\"statystyki\\\":{\\\"Luck\\\":33}}\"}, \"statystyki\": {\"Luck\": 33}, \"zrodla\": [\"bizuteria\", \"kowal\", \"szczescie_poczatkujacego\"]}}"
   },
   {
    "krok": "B06 darmowa sakwa",
    "ok": true,
-   "opis": "{\"ok\": true, \"sakwa\": {\"cena\": 120, \"najwyzsza\": \"las\", \"darmowe\": 0, \"nazwa\": \"Jewel Pouch\", \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest\", \"odblokowana\": true}, {\"id\": \"bagno\", \"nazwa\": \"Swamp\", \"warunek\": \"Defeat the Forest Guardian\", \"odblokowana\": false}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle\", \"warunek\": \"Defeat the Swamp Guardian\", \"odblokowana\": false}]}, \"przed\": 2920, \"wynik\": \"BizP05\", \"darmowe\": 0, \"po\": 2920, \"koszt\": 0}"
+   "opis": "{\"ok\": true, \"sakwa\": {\"cena\": 120, \"najwyzsza\": \"las\", \"darmowe\": 0, \"nazwa\": \"Jewel Pouch\", \"krainy\": [{\"id\": \"las\", \"nazwa\": \"Forest\", \"odblokowana\": true}, {\"id\": \"bagno\", \"nazwa\": \"Swamp\", \"warunek\": \"Defeat the Forest Guardian\", \"odblokowana\": false}, {\"id\": \"dzungla\", \"nazwa\": \"Jungle\", \"warunek\": \"Defeat the Swamp Guardian\", \"odblokowana\": false}, {\"id\": \"pustynia\", \"nazwa\": \"Desert\", \"warunek\": \"Defeat the Jungle Guardian\", \"odblokowana\": false}, {\"id\": \"gory\", \"nazwa\": \"Mountains\", \"warunek\": \"Coming soon\", \"odblokowana\": false}]}, \"przed\": 2920, \"wynik\": \"BizN03\", \"darmowe\": 0, \"po\": 2920, \"koszt\": 0}"
+  },
+  {
+   "krok": "B08 ulepsz u maga",
+   "ok": true,
+   "opis": "{\"kosztRolki\": 15, \"stat\": \"LUCK\", \"ocena\": \"D\", \"cel\": {\"ocena\": \"C\", \"kosztMaks\": 15, \"rolek\": 1, \"szansa\": 0.88, \"potem\": 36}, \"sukces\": false, \"koszt\": 15, \"przebieg\": [{\"szansa\": 0.88, \"trafiona\": false, \"z\": \"D\", \"na\": \"C\", \"los\": 0.905339817147921}], \"przed\": 2920, \"po\": 2905, \"ocenaPo\": \"D\", \"powod\": null, \"tekst\": null, \"zle\": {\"zlaOcena\": \"zla_ocena\", \"brakStat\": \"zle_argumenty\", \"obcy\": \"nie_masz\"}}"
+  },
+  {
+   "krok": "B09 ulepsz z ziarnem",
+   "ok": true,
+   "opis": "{\"traf\": {\"ok\": true, \"sukces\": true, \"koszt\": 15, \"przebieg\": [{\"szansa\": 0.95, \"trafiona\": true, \"los\": 0.9484344206192203, \"na\": \"D\", \"z\": \"F\"}], \"powod\": null}, \"seria\": [{\"ok\": true, \"z\": 2, \"sukces\": false, \"koszt\": 30, \"rolek\": 2}], \"dodaj\": {\"ok\": true}}"
+  },
+  {
+   "krok": "B10 okna",
+   "ok": false,
+   "opis": "{\"mag\": {\"zakladki\": [\"ENCHANT\", \"JEWELRY\", \"UPGRADE\"], \"widoczna\": true, \"okno\": false, \"ekranWyboru\": false, \"przyciski\": 21, \"jest\": true}, \"kuznia\": {\"pigulki\": [\"SzansaCommon\", \"SzansaRare\", \"SzansaEpic\", \"SzansaLegendary\", \"SzansaUnique\"], \"licznik\": \"0 / 16  (min 4)\", \"likely\": [], \"wiersze\": 1, \"podpowiedz\": \"PUT INGREDIENTS IN\", \"teksty\": [\"0%\", \"89%\", \"8.5%\", \"2.0%\", \"0.5%\"], \"okno\": false}}"
+  },
+  {
+   "krok": "B11 Pustynia: pula, sztuki, ikony",
+   "ok": true,
+   "opis": "{\"ok\": true, \"najwyzsza\": \"pustynia\", \"bezIkony\": [], \"pustynskie\": 4, \"cena\": 900, \"zamkniete\": {\"gory\": \"Coming soon\"}, \"katalog\": 55, \"sakwaIkona\": \"rbxassetid://97871256306056\", \"wyniki\": [\"BizN13:pustynia:rare\", \"BizP02:dzungla:common\", \"BizT15:pustynia:epic\", \"BizN14:pustynia:legendary\", \"BizN13:pustynia:rare\"], \"odkryte\": 14, \"krainy\": [\"las\", \"bagno\", \"dzungla\", \"pustynia\", \"gory\"], \"otwarte\": [\"las\", \"bagno\", \"dzungla\", \"pustynia\"]}"
+  },
+  {
+   "krok": "B12 okno JEWELRY: 55 sztuk (11 Gór), sakwa i poświata Pustyni",
+   "ok": true,
+   "opis": "{\"gorskie\": [\"BizN16\", \"BizN17\", \"BizN18\", \"BizN19\", \"BizP15\", \"BizP16\", \"BizP17\", \"BizT16\", \"BizT17\", \"BizT18\", \"BizT19\"], \"sakwaObraz\": \"rbxassetid://97871256306056\", \"jest\": true, \"pustynskie\": [\"BizN12\", \"BizN13\", \"BizN14\", \"BizN15\", \"BizP12\", \"BizP13\", \"BizP14\", \"BizT12\", \"BizT13\", \"BizT14\", \"BizT15\"], \"widoczna\": true, \"okno\": true, \"kafle\": 55, \"oczekiwany\": \"rbxassetid://97871256306056\", \"poswiataKolor\": [255, 198, 90]}"
   },
   {
    "krok": "B07 konsola",
@@ -41,7 +66,7 @@
  "dane": {
   "czekaj": {
    "ok": true,
-   "zgodnosc": "ok 112",
+   "zgodnosc": "ok 202",
    "rf": "RemoteFunction"
   },
   "stan": {
@@ -70,10 +95,23 @@
       "nazwa": "Jungle",
       "warunek": "Defeat the Swamp Guardian",
       "odblokowana": false
+     },
+     {
+      "id": "pustynia",
+      "nazwa": "Desert",
+      "warunek": "Defeat the Jungle Guardian",
+      "odblokowana": false
+     },
+     {
+      "id": "gory",
+      "nazwa": "Mountains",
+      "warunek": "Coming soon",
+      "odblokowana": false
      }
     ]
    },
-   "katalog": 33,
+   "dzungli": false,
+   "katalog": 55,
    "szanse": 5,
    "egz": 0,
    "rybki": 0,
@@ -127,35 +165,35 @@
     "kraina": "las",
     "statystyki": [
      {
-      "wartosc": 4,
+      "wartosc": 33,
       "plus": 0,
-      "s": "DEX",
+      "s": "LUCK",
       "ocena": "D"
      }
     ],
-    "id": "BizP05",
+    "id": "BizP04",
     "typ": "Ring",
     "uid": "b1",
     "plus": 0,
     "polaczono": false,
-    "nazwa": "Nimble Paw Ring",
+    "nazwa": "Candy Ring",
     "nowy": true,
-    "rzadkosc": "rare",
+    "rzadkosc": "common",
     "zwrot": 0
    },
    "przed": 4000,
    "rybkiOdp": 2920,
    "wyniki": [
-    "rare:BizP05:+0:las",
-    "rare:BizN05:+0:las",
-    "rare:BizT07:+0:las",
-    "rare:BizP06:+0:las",
-    "common:BizT02:+0:las",
-    "common:BizP02:+0:las",
-    "common:BizT03:+0:las",
-    "legendary:BizN10:+0:las",
+    "common:BizP04:+0:las",
+    "rare:BizN07:+0:las",
+    "rare:BizP07:+0:las",
     "rare:BizN06:+0:las",
-    "rare:BizN07:+0:las"
+    "common:BizN01:+0:las",
+    "common:BizP01:+0:las",
+    "common:BizP02:+0:las",
+    "common:BizN03:+0:las",
+    "common:BizT01:+0:las",
+    "epic:BizP09:+0:las"
    ],
    "po": 2920,
    "koszt": 1080,
@@ -166,9 +204,9 @@
    "uid": "b1",
    "statystyki": [
     {
-     "wartosc": 4,
+     "wartosc": 33,
      "plus": 0,
-     "s": "DEX",
+     "s": "LUCK",
      "ocena": "D"
     }
    ],
@@ -182,13 +220,13 @@
     "ok": true,
     "mod": {
      "statystyki": {
-      "Dexterity": 4
+      "Luck": 33
      }
     },
-    "napis": "{\"statystyki\":{\"Dexterity\":4}}"
+    "napis": "{\"statystyki\":{\"Luck\":33}}"
    },
    "statystyki": {
-    "Dexterity": 4
+    "Luck": 33
    },
    "zrodla": [
     "bizuteria",
@@ -224,14 +262,238 @@
       "nazwa": "Jungle",
       "warunek": "Defeat the Swamp Guardian",
       "odblokowana": false
+     },
+     {
+      "id": "pustynia",
+      "nazwa": "Desert",
+      "warunek": "Defeat the Jungle Guardian",
+      "odblokowana": false
+     },
+     {
+      "id": "gory",
+      "nazwa": "Mountains",
+      "warunek": "Coming soon",
+      "odblokowana": false
      }
     ]
    },
    "przed": 2920,
-   "wynik": "BizP05",
+   "wynik": "BizN03",
    "darmowe": 0,
    "po": 2920,
    "koszt": 0
+  },
+  "ulepsz": {
+   "cel": {
+    "ocena": "C",
+    "kosztMaks": 15,
+    "rolek": 1,
+    "szansa": 0.88,
+    "potem": 36
+   },
+   "przed": 2920,
+   "stat": "LUCK",
+   "ok": true,
+   "uid": "b1",
+   "ocenaPo": "D",
+   "po": 2905,
+   "planOk": true,
+   "ocena": "D",
+   "kosztRolki": 15,
+   "przebieg": [
+    {
+     "szansa": 0.88,
+     "trafiona": false,
+     "z": "D",
+     "na": "C",
+     "los": 0.905339817147921
+    }
+   ],
+   "zle": {
+    "zlaOcena": "zla_ocena",
+    "brakStat": "zle_argumenty",
+    "obcy": "nie_masz"
+   },
+   "start": "obecna",
+   "sukces": false,
+   "koszt": 15,
+   "nStat": 1
+  },
+  "ulepsz_ziarno": {
+   "po1": 5890,
+   "przed": 5905,
+   "dodaj": {
+    "ok": true
+   },
+   "po": 5860,
+   "traf": {
+    "ok": true,
+    "obecna": "F",
+    "sukces": true,
+    "potem": 41,
+    "teraz": 38,
+    "kosztRolki": 15,
+    "przedmiot": {
+     "kraina": "las",
+     "statystyki": [
+      {
+       "wartosc": 41,
+       "plus": 0,
+       "s": "LUCK",
+       "ocena": "D"
+      }
+     ],
+     "id": "BizT07",
+     "typ": "Trinket",
+     "cena": 31,
+     "uid": "U811631",
+     "plus": 0,
+     "zalozony": false,
+     "kiedy": 1797881526,
+     "nazwa": "Ginger Tom Horseshoe",
+     "rzadkosc": "rare",
+     "potwierdz": false
+    },
+    "rybki": 5890,
+    "koszt": 15,
+    "przebieg": [
+     {
+      "szansa": 0.95,
+      "trafiona": true,
+      "los": 0.9484344206192203,
+      "na": "D",
+      "z": "F"
+     }
+    ]
+   },
+   "seria": [
+    {
+     "ok": true,
+     "z": 2,
+     "sukces": false,
+     "koszt": 30,
+     "rolek": 2
+    }
+   ]
+  },
+  "okno_maga": {
+   "zakladki": [
+    "ENCHANT",
+    "JEWELRY",
+    "UPGRADE"
+   ],
+   "widoczna": true,
+   "okno": false,
+   "ekranWyboru": false,
+   "przyciski": 21,
+   "jest": true
+  },
+  "okno_kuzni": {
+   "pigulki": [
+    "SzansaCommon",
+    "SzansaRare",
+    "SzansaEpic",
+    "SzansaLegendary",
+    "SzansaUnique"
+   ],
+   "licznik": "0 / 16  (min 4)",
+   "likely": [],
+   "wiersze": 1,
+   "podpowiedz": "PUT INGREDIENTS IN",
+   "teksty": [
+    "0%",
+    "89%",
+    "8.5%",
+    "2.0%",
+    "0.5%"
+   ],
+   "okno": false
+  },
+  "pustynia_przygotuj": {
+   "ok": true,
+   "nagroda": {
+    "ok": true
+   },
+   "rybki": 25860
+  },
+  "pustynia_otwarcia": {
+   "ok": true,
+   "najwyzsza": "pustynia",
+   "bezIkony": [],
+   "pustynskie": 4,
+   "cena": 900,
+   "zamkniete": {
+    "gory": "Coming soon"
+   },
+   "katalog": 55,
+   "sakwaIkona": "rbxassetid://97871256306056",
+   "wyniki": [
+    "BizN13:pustynia:rare",
+    "BizP02:dzungla:common",
+    "BizT15:pustynia:epic",
+    "BizN14:pustynia:legendary",
+    "BizN13:pustynia:rare"
+   ],
+   "odkryte": 14,
+   "krainy": [
+    "las",
+    "bagno",
+    "dzungla",
+    "pustynia",
+    "gory"
+   ],
+   "otwarte": [
+    "las",
+    "bagno",
+    "dzungla",
+    "pustynia"
+   ]
+  },
+  "pustynia_start": {
+   "wybor": true
+  },
+  "pustynia_po_wyborze": {
+   "klasa": "Warrior",
+   "wybor": false
+  },
+  "pustynia_okno": {
+   "gorskie": [
+    "BizN16",
+    "BizN17",
+    "BizN18",
+    "BizN19",
+    "BizP15",
+    "BizP16",
+    "BizP17",
+    "BizT16",
+    "BizT17",
+    "BizT18",
+    "BizT19"
+   ],
+   "sakwaObraz": "rbxassetid://97871256306056",
+   "jest": true,
+   "pustynskie": [
+    "BizN12",
+    "BizN13",
+    "BizN14",
+    "BizN15",
+    "BizP12",
+    "BizP13",
+    "BizP14",
+    "BizT12",
+    "BizT13",
+    "BizT14",
+    "BizT15"
+   ],
+   "widoczna": true,
+   "okno": true,
+   "kafle": 55,
+   "oczekiwany": "rbxassetid://97871256306056",
+   "poswiataKolor": [
+    255,
+    198,
+    90
+   ]
   }
  }
 }
