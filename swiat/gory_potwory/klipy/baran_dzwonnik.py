@@ -35,47 +35,55 @@ def ruch(q, f):                                              # 1,0 s: ciężki k
     q.obr("Ogon", rx=12 * fala(t, 2, -0.4))
 
 
-def atak(q, f):                                              # 0,9 s: zamach rogami z boku, trafienie w klatce 12
-    q.prz("Cialo", z=kr(f, (0, 0), (7, -0.5), (12, 1.7, "we3"), (15, 1.9, "wy"), (27, 0)), y=luk(f, 8, 14, 0.22) - kr(f, (0, 0), (7, 0.08), (9, 0)))
-    q.obr("Cialo", ry=kr(f, (0, 0), (7, -12), (12, 14, "we3"), (15, 17, "wy"), (27, 0)), rx=kr(f, (0, 0), (7, -3), (12, 6, "we3"), (27, 0)))
-    q.obr("Glowa", ry=kr(f, (0, 0), (7, -40), (12, 36, "we3"), (15, 44, "wy"), (20, 20), (27, 0)),
-          rz=kr(f, (0, 0), (7, -14), (12, 16, "we3"), (27, 0)), rx=kr(f, (0, 0), (7, 10), (12, 4), (27, 0)))
-    q.obr("Dzwon", rz=kr(f, (0, 0), (7, 18), (13, -30, "we3"), (17, 22), (21, -12), (27, 0)))
+def atak(q, f):                                              # 0,9 s: przysiada, zamach rogami z boku (klatka 12), łeb odbija, tupnięcie
+    q.prz("Cialo", z=kr(f, (0, 0), (7, -0.75, "wy"), (12, 1.8, "we3"), (14, 1.95), (18, 1.6, "wy"), (27, 0, "s")),
+          y=luk(f, 8, 13, 0.26) - kr(f, (0, 0), (7, 0.2, "wy"), (9, 0)) + drg(f, 13, -0.1, 6, 4))
+    q.obr("Cialo", ry=kr(f, (0, 0), (7, -15, "wy"), (12, 15, "we3"), (14, 19), (18, 12, "wy"), (27, 0, "s")),
+          rx=kr(f, (0, 0), (7, -6, "wy"), (12, 8, "we3"), (16, 3), (27, 0)), rz=kr(f, (0, 0), (7, 5), (12, -6, "we3"), (17, 2), (27, 0)))
+    q.obr("Glowa", ry=kr(f, (0, 0), (7, -46, "wy"), (12, 38, "we3"), (14, 48), (18, 30, "wy"), (22, 8), (27, 0)),
+          rz=kr(f, (0, 0), (7, -16), (12, 18, "we3"), (16, 6), (27, 0)), rx=kr(f, (0, 0), (7, 14, "wy"), (12, 2, "we3"), (15, -8), (19, 5), (27, 0)))
+    q.obr("Dzwon", rz=kr(f, (0, 0), (7, 22), (13, -36, "we3"), (17, 26), (21, -14), (24, 6), (27, 0)), rx=drg(f, 13, 12, 6, 6))
     for n in PRZOD:
-        q.obr(n, rx=kr(f, (0, 0), (7, 10), (12, -16, "we3"), (27, 0)))
+        q.obr(n, rx=kr(f, (0, 0), (7, 14, "wy"), (12, -20, "we3"), (15, -6), (27, 0)))
     for n in TYL:
-        q.obr(n, rx=kr(f, (0, 0), (7, -6), (12, 14, "we3"), (27, 0)))
+        q.obr(n, rx=kr(f, (0, 0), (7, -10, "wy"), (12, 18, "we3"), (16, 6), (27, 0)))
+    q.obr("Ogon", rx=kr(f, (0, 0), (7, 24), (12, -30, "we3"), (17, 14), (22, -6), (27, 0)))
 
 
-def szarza(q, f):                                            # 1,7 s: cofa się, dwa razy szura, szarżuje, hamuje za celem i wraca
-    q.prz("Cialo", z=kr(f, (0, 0), (10, -1.5), (21, -1.7), (28, 4.4, "we"), (33, 5.2, "wy3"), (36, 5.2), (43, 2.5), (51, 0)),
-          y=luk(f, 36, 43, 0.8) + luk(f, 43, 51, 0.6) + (0.22 * abs(math.sin(math.pi * (f - 21) / 3.5)) if 21 < f < 28 else 0.0))
-    q.obr("Glowa", rx=kr(f, (0, 0), (10, 22), (21, 28), (27, 30), (29, -14, "wy"), (34, 6), (51, 0)))
-    q.obr("NogaPrzodL", rx=kr(f, (10, 0), (13, -30, "wy"), (15.5, 14, "we"), (18, -30, "wy"), (20.5, 14, "we"), (22, 0)))
+def szarza(q, f):                                            # 1,7 s: cofa się i przysiada, parska i dwa razy szura, szarżuje, hamuje za celem, otrząsa łeb i wraca
+    q.prz("Cialo", z=kr(f, (0, 0), (10, -1.5, "wy"), (21, -1.8), (28, 4.4, "we"), (33, 5.2, "wy3"), (36, 5.2), (43, 2.5), (51, 0)),
+          y=luk(f, 36, 43, 0.8) + luk(f, 43, 51, 0.6) - kr(f, (0, 0), (10, 0.12), (21, 0.22, "wy"), (23, 0), (51, 0))
+          + (0.24 * abs(math.sin(math.pi * (f - 21) / 3.5)) if 21 < f < 28 else 0.0) + drg(f, 30, -0.12, 6, 4))
+    parska = math.sin(2 * math.pi * (f - 10) / 4.0) * kr(f, (10, 0), (12, 1), (18, 1), (21, 0))
+    otrzasa = math.sin(2 * math.pi * (f - 34) / 4.0) * kr(f, (34, 0), (35, 1), (40, 1), (43, 0))
+    q.obr("Glowa", rx=kr(f, (0, 0), (10, 22), (21, 30), (27, 32), (29, -16, "wy"), (33, 8), (36, 2), (51, 0)), ry=7 * parska + 12 * otrzasa, rz=5 * otrzasa)
+    q.obr("NogaPrzodL", rx=kr(f, (10, 0), (13, -32, "wy"), (15.5, 16, "we"), (18, -32, "wy"), (20.5, 16, "we"), (22, 0)))
     if 21 < f <= 28:                                         # galop: przód i tył na zmianę
         g = math.sin(2 * math.pi * (f - 21) / 4.7)
         for n in PRZOD:
-            q.obr(n, rx=-34 * g)
+            q.obr(n, rx=-38 * g)
         for n in TYL:
-            q.obr(n, rx=34 * g)
+            q.obr(n, rx=38 * g)
     hamuje = kr(f, (28, 0), (30, 1, "wy"), (35, 1), (38, 0))
     for n in PRZOD + TYL:                                    # hamowanie: sztywne nogi wysunięte w przód
-        q.obr(n, rx=-26 * hamuje + (12 * math.sin(math.pi * (f - 36) / 7.5) if 36 < f < 51 else 0.0))
-    q.obr("Cialo", rx=-8 * hamuje + kr(f, (0, 0), (10, 4), (21, 6), (28, 3), (51, 0)))
-    q.obr("Dzwon", rx=kr(f, (0, 0), (21, 0), (25, -28), (28, -28), (30, 34, "wy"), (34, -20), (38, 12), (43, -8), (51, 0)), rz=drg(f, 29, 14, 6, 7))
-    q.obr("Ogon", rx=kr(f, (0, 0), (21, 0), (25, -30), (30, 20), (51, 0)))
+        q.obr(n, rx=-28 * hamuje + (12 * math.sin(math.pi * (f - 36) / 7.5) if 36 < f < 51 else 0.0))
+    q.obr("Cialo", rx=-9 * hamuje + kr(f, (0, 0), (10, 4), (21, 8, "wy"), (24, 2), (28, 3), (51, 0)), rz=3 * otrzasa)
+    q.obr("Dzwon", rx=kr(f, (0, 0), (21, 0), (25, -30), (28, -30), (30, 38, "wy"), (34, -22), (38, 14), (43, -8), (47, 4), (51, 0)), rz=drg(f, 29, 16, 6, 7) + 10 * parska)
+    q.obr("Ogon", rx=kr(f, (0, 0), (10, 20), (21, 34), (25, -30), (30, 24), (38, -8), (51, 0)), ry=14 * otrzasa)
 
 
-def ogluszenie(q, f):                                        # 1,5 s: staje dęba i wali łbem w ziemię, dzwon bije (klatka 26)
-    kat = kr(f, (0, 0), (5, 5), (17, -40, "wy"), (21, -42), (26, 9, "we3"), (30, 2), (45, 0))
+def ogluszenie(q, f):                                        # 1,5 s: staje dęba, zawisa i wali łbem w ziemię, dzwon bije (klatka 26), łeb odbija
+    kat = kr(f, (0, 0), (5, 6), (17, -42, "wy"), (21, -45), (26, 10, "we3"), (29, 1), (32, 4), (45, 0))
     q.wokol("Cialo", kat, BIODRA_TYL, TYL)
-    q.prz("Cialo", y=drg(f, 26, -0.12, 7, 5))
-    for n in PRZOD:
-        q.obr(n, rx=kr(f, (0, 0), (5, 6), (17, -48, "wy"), (21, -54), (26, -9, "we3"), (30, 0), (45, 0)))
-    leb = kr(f, (0, 0), (5, 10), (17, -18), (21, -22), (26, 36, "we3"), (30, 24), (38, 6), (45, 0))
+    q.prz("Cialo", y=drg(f, 26, -0.16, 7, 5) - kr(f, (0, 0), (5, 0.12), (9, 0), (45, 0)))
+    for n, zn in (("NogaPrzodL", 1), ("NogaPrzodP", -1)):      # przednie nogi przebierają w powietrzu
+        q.obr(n, rx=kr(f, (0, 0), (5, 8), (17, -50, "wy"), (21, -56), (26, -10, "we3"), (30, 0), (45, 0))
+              + zn * 12 * math.sin(2 * math.pi * (f - 12) / 5.0) * kr(f, (12, 0), (15, 1), (21, 1), (24, 0)))
+    leb = kr(f, (0, 0), (5, 12), (17, -20, "wy"), (21, -24), (26, 38, "we3"), (29, 22), (32, 30), (38, 8), (45, 0))
     q.obr("Glowa", rx=leb)
-    q.obr("Dzwon", rx=-(kat + leb) * 0.9 + kr(f, (0, 0), (17, -8), (25, 8), (28, -40, "wy"), (32, 32), (36, -20), (40, 10), (45, 0)))   # wisi pionowo i bije
-    q.obr("Ogon", rx=kr(f, (0, 0), (17, 30), (26, -25), (45, 0)))
+    q.obr("Dzwon", rx=-(kat + leb) * 0.9 + kr(f, (0, 0), (17, -8), (25, 8), (28, -44, "wy"), (32, 34), (36, -22), (40, 12), (43, -5), (45, 0)),
+          rz=drg(f, 27, 12, 6, 7))                           # wisi pionowo i bije
+    q.obr("Ogon", rx=kr(f, (0, 0), (17, 34, "wy"), (26, -28, "we3"), (32, 10), (45, 0)))
 
 
 def trafienie(q, f):                                         # 0,6 s: potrząsa łbem, dzwon brzęczy

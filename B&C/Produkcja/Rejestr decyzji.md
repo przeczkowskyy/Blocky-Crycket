@@ -2181,3 +2181,12 @@ Gra: bc
 - Zgoda na klipy: chód, walka, umiejętności.
 - **„Zasada o niechęci do stożków” — tak to rozumie agent:** przy umiejętnościach wolno użyć stożka albo sprawdzonego wcześniej rozwiązania, jeśli tam pasuje (np. mroźny oddech yeti jako stożek szronu). Do potwierdzenia przez Pawła przy efektach; same klipy efektów nie zawierają.
 - **Co nie jest tym przyjęte:** klipy (czekają na ocenę), nazwy, liczby, efekty umiejętności.
+
+### D-316 Góry: Windcairn (kopczyk) wypada — za podobny do potwora z Pustyni; zastąpi go inny przeciwnik
+✅ zatwierdzona · gra / świat / potwory · 2026-12-21 · źródło: Paweł na czacie z agentem 21.12 („przebudowa jakoś kopczyka, bo na pustyni już jest podobny przeciwnik, zastąpić go innym […] będziemy go przebudowywać, żeby nie przypominał przeciwnika z poprzedniej krainy, więc tu nowe efekty będzie pewnie trzeba zrobić i animacje”) · zdecydował: Paweł 2026-12-21
+Gra: bc
+- Windcairn (Kopczyk Wichrów) nie wchodzi do Gór: za bardzo przypomina Sandwhirla z Pustyni. Zmienia D-315 w części o kopczyku.
+- Jego miejsce (Mag, Windy Pass, poziomy 77–83) zajmie inny przeciwnik z własnymi klipami i efektami.
+- **Co nie jest tym przyjęte:** który to przeciwnik. Propozycja agenta: Galewing Eagle (Orzeł Wichroskrzydły), szkic `swiat/gory_potwory/podglad/orzel.jpg` — [[Pytania otwarte]] #267.
+- Do uporządkowania po wyborze: set Maga „Windcairn Robes”, składnik „Humming Pebble”, kopczyk w Studio i w próbnych walkach (zostają do czasu wymiany).
+- Opis: [[Góry — plan krainy (propozycja)]] (§3.3 i „Szkice (stan)”).

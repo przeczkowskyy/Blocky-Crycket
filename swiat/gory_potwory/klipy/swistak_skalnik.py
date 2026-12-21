@@ -62,15 +62,21 @@ def rozszarpanie(q, f):                                      # 1,4 s: skok na ce
     q.obr("Ogon", rx=kr(f, (0, 0), (8, -10), (12, 30), (16, 0), (27, 0), (31, 30), (38, 0)))
 
 
-def skupienie(q, f):                                         # 1,2 s: staje słupka, nabiera powietrza, gwiżdże (klatka 18)
-    drz = math.sin(2 * math.pi * f / 2.4) * kr(f, (17, 0), (19, 1), (28, 1), (32, 0))
-    q.prz("Cialo", y=kr(f, (0, 0), (5, -0.1), (15, 0.14, "wy"), (17, 0.1), (30, 0.1), (36, 0)))
-    q.wokol("Cialo", kr(f, (0, 0), (15, -10, "wy"), (18, 6, "we3"), (30, 6), (36, 0)), OS_STOP, STOPY)
-    q.prz("Glowa", y=kr(f, (0, 0), (15, 0.18, "wy"), (18, 0.1), (30, 0.1), (36, 0)), z=0.03 * drz)
-    q.obr("Glowa", rx=kr(f, (0, 0), (15, -28, "wy"), (18, 8, "we3"), (30, 8), (36, 0)) + 1.5 * drz)
-    for n, zn in (("RekaL", 1), ("RekaP", -1)):
-        q.obr(n, rx=kr(f, (0, 0), (15, 26), (18, -16, "we3"), (30, -16), (36, 0)), rz=zn * kr(f, (0, 0), (15, 30, "wy"), (18, 12), (30, 12), (36, 0)))
-    q.obr("Ogon", rx=kr(f, (0, 0), (15, -14), (18, 10), (36, 0)))
+def skupienie(q, f):                                         # 1,8 s: nabiera powietrza, gwiżdże (klatka 18), nasłuchuje echa, echo go wzmacnia (ok. 46)
+    drz = math.sin(2 * math.pi * f / 2.4) * kr(f, (17, 0), (19, 1), (27, 1), (30, 0))
+    echo = luk(f, 44, 51, 1.0)
+    q.prz("Cialo", y=kr(f, (0, 0), (5, -0.14), (15, 0.16, "wy"), (17, 0.12), (30, 0.12), (42, 0.04), (44, -0.06), (54, 0)) + 0.3 * echo)
+    q.wokol("Cialo", kr(f, (0, 0), (5, 6), (15, -13, "wy"), (18, 7, "we3"), (29, 7), (34, -3, "s"), (42, -3), (54, 0)), OS_STOP, STOPY)
+    q.prz("Glowa", y=kr(f, (0, 0), (15, 0.2, "wy"), (18, 0.1), (30, 0.1), (54, 0)), z=0.03 * drz)
+    q.obr("Glowa", rx=kr(f, (0, 0), (5, 8), (15, -32, "wy"), (18, 9, "we3"), (29, 9), (34, -8, "s"), (42, -8), (46, -20, "wy"), (54, 0)) + 1.5 * drz,
+          ry=kr(f, (29, 0), (34, 26, "s"), (42, 26), (46, 0, "we"), (54, 0)), rz=kr(f, (29, 0), (34, 10, "s"), (42, 10), (46, 0), (54, 0)))
+    for n, zn in (("RekaL", 1), ("RekaP", -1)):                # łapy do pyszczka przy gwiździe; lewa do ucha, gdy nasłuchuje; w górę, gdy wraca echo
+        ucho = kr(f, (29, 0), (34, 1, "s"), (42, 1), (45, 0)) if zn > 0 else 0.0
+        q.obr(n, rx=kr(f, (0, 0), (5, 14), (15, 30), (18, -96, "we3"), (29, -96), (34, -24, "s"), (42, -24), (46, -128, "wy"), (49, -128), (54, 0)) - 70 * ucho,
+              rz=zn * (kr(f, (0, 0), (15, 30, "wy"), (18, 22, "we3"), (29, 22), (34, 6), (42, 6), (46, -30, "wy"), (49, -30), (54, 0)) + 14 * ucho))
+    q.obr("Ogon", rx=kr(f, (0, 0), (15, -16), (18, 12), (29, 12), (42, 0), (46, -34, "wy"), (54, 0)), ry=10 * drz)
+    for n in STOPY:
+        q.obr(n, rx=18 * echo)
 
 
 def trafienie(q, f):                                         # 0,5 s: przewraca się na plecy i od razu wstaje
@@ -84,14 +90,18 @@ def trafienie(q, f):                                         # 0,5 s: przewraca 
     q.obr("Ogon", rx=kr(f, (0, 0), (5, -40), (15, 0)))
 
 
-def unik(q, f):                                              # 0,9 s: nurkuje w norę, wygląda z dziury obok, wraca tą samą drogą
+def unik(q, f):                                              # 0,9 s: podskok, nurkuje łbem w norę, wygląda z dziury obok, wraca tą samą drogą
     dol = -3.9
-    q.prz("Cialo", y=kr(f, (0, 0), (2, 0.15), (6, dol, "we"), (8, dol), (12, -1.5, "wy3"), (16, -1.5), (19, dol, "we"), (21, dol), (26, 0.12, "wy3"), (27, 0)),
+    q.prz("Cialo", y=kr(f, (0, 0), (2, 0.5, "wy"), (6, dol, "we"), (8, dol), (12, -1.4, "wy3"), (16, -1.4), (19, dol, "we"), (21, dol), (25, 0.3, "wy3"), (27, 0)),
           x=kr(f, (0, 0), (6, 0), (8, 1.5), (19, 1.5), (21, 0), (27, 0)))
-    q.obr("Glowa", rx=kr(f, (0, 0), (2, -14), (6, 20), (12, -10), (16, -10), (19, 20), (26, -8), (27, 0)), ry=kr(f, (8, 0), (13, -30), (16, -30), (19, 0)))
+    q.obr("Cialo", rx=kr(f, (0, 0), (2, -14), (5, 78, "we"), (7, 78), (9, 0), (16, 0), (18, 60, "we"), (20, 60), (22, -10), (25, -8), (27, 0)))
+    q.obr("Glowa", rx=kr(f, (0, 0), (2, -14), (6, 20), (12, -12), (16, -12), (19, 20), (25, -8), (27, 0)),
+          ry=kr(f, (8, 0), (12, 34, "wy"), (14, -30, "s"), (16, -30), (19, 0)))
     for n, zn in (("RekaL", 1), ("RekaP", -1)):
-        q.obr(n, rx=kr(f, (0, 0), (2, -40), (6, -150, "we"), (12, -30), (16, -30), (19, -150), (26, -20), (27, 0)), rz=zn * kr(f, (0, 0), (6, -14), (27, 0)))
-    q.obr("Ogon", rx=kr(f, (0, 0), (5, 50), (8, 0), (27, 0)))
+        q.obr(n, rx=kr(f, (0, 0), (2, -60), (6, -160, "we"), (12, -40), (16, -40), (19, -150), (25, -30), (27, 0)), rz=zn * kr(f, (0, 0), (6, -14), (27, 0)))
+    for n in STOPY:
+        q.obr(n, rx=kr(f, (0, 0), (2, 20), (6, 40), (9, 0), (27, 0)))
+    q.obr("Ogon", rx=kr(f, (0, 0), (5, 60), (8, 0), (20, 40), (25, 0), (27, 0)))
 
 
 def upadek(q, f):                                            # 2,0 s: chwieje się, pada na grzbiet, łapy opadają
@@ -122,7 +132,7 @@ def dodaj(p):
     nagraj(p, "ruch", 24, ruch, True)
     nagraj(p, "atak", 24, atak)
     nagraj(p, "umiejetnosc", 42, rozszarpanie)
-    nagraj(p, "skupienie", 36, skupienie)
+    nagraj(p, "skupienie", 54, skupienie)
     nagraj(p, "trafienie", 15, trafienie)
     nagraj(p, "unik", 27, unik)
     nagraj(p, "upadek", 60, upadek)

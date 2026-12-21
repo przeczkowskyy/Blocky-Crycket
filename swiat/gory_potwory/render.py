@@ -19,7 +19,7 @@ os.environ.setdefault("PUSTYNIA_TMP", os.path.join(os.environ.get("TEMP", "."), 
 
 from swiat.pustynia_potwory import render as pr  # noqa: E402
 
-NOWE = ["kamienny_pasterz", "baran_dzwonnik", "swistak_skalnik", "kopczyk_wichrow", "yeti_szronobrody"]
+NOWE = ["kamienny_pasterz", "baran_dzwonnik", "swistak_skalnik", "kopczyk_wichrow", "yeti_szronobrody", "orzel_wichroskrzydly"]
 POTWORY = (("baran_dzwonnik", "Bellhorn Ram", "Wojownik · Bell Meadows"), ("swistak_skalnik", "Cragtooth Marmot", "Zwiadowca · Whistle Burrows"),
            ("kopczyk_wichrow", "Windcairn", "Mag · Windy Pass"), ("yeti_szronobrody", "Rimebeard Yeti", "rzadki · Avalanche Ledge"))
 POD = os.path.join(TU, "podglad")
@@ -104,11 +104,36 @@ def potwory():
     print(os.path.join(POD, "potwory.jpg"))
 
 
+def orzel():
+    """Plansza do oceny: Galewing Eagle (zamiast Windcairna) — przód, bok, tył; niżej skala z kotem, Sandwhirlem i Pasterzem."""
+    from PIL import Image, ImageDraw
+    sys.path.insert(0, os.path.join(REPO, "swiat", "pustynia_potwory"))
+    import plansze
+    O, K, P = "orzel_wichroskrzydly", "piaskowir", "kamienny_pasterz"
+    kier = ((0.5, 0.2, 1.0), (1.0, 0.12, 0.12), (-0.45, 0.2, -1.0))
+    uj = [{"t": "portret", "ids": [O], "plik": "g_orzel_%d.png" % i, "kier": k, "wym": [520, 620]} for i, k in enumerate(kier)]
+    uj.append({"t": "rzad", "ids": ["kot_mag", K, O, P], "plik": "g_skala_orzel.png", "wym": [1560, 800], "odstep": 2.2, "margines": 1.06})
+    pr.blender({"modele": {n: model(n) for n in ("kot_mag", K, O, P)}, "ujecia": uj})
+    S = Image.new("RGB", (1600, 1640), plansze.TLO)
+    d = ImageDraw.Draw(S)
+    d.text((24, 10), "Góry — Galewing Eagle (Orzeł Wichroskrzydły), szkic 1: zamiast Windcairna", font=plansze.f(38), fill=plansze.TUSZ)
+    d.text((24, 70), "Mag z Windy Pass. Skrzydła z płyt łupka jak peleryna, lotki z soplami, łeb ze śniegu, chorągiewki przełęczy", font=plansze.f(23, False), fill=plansze.SZARY)
+    for i in range(3):
+        S.paste(Image.open(os.path.join(TMP, "g_orzel_%d.png" % i)).convert("RGB"), (20 + 527 * i, 112))
+    d.text((24, 748), "Skala: gracz, Sandwhirl z Pustyni (dla porównania), Galewing Eagle, Strażnik Gór", font=plansze.f(26), fill=plansze.SZARY)
+    plansze.rzad(S, TMP, "g_skala_orzel.png", 790, {"kot_mag": "Gracz (kot)", K: "Sandwhirl (Pustynia)", O: "Galewing Eagle", P: "Stone Shepherd"}, 26)
+    os.makedirs(POD, exist_ok=True)
+    S.save(os.path.join(POD, "orzel.jpg"), quality=90)
+    print(os.path.join(POD, "orzel.jpg"))
+
+
 if __name__ == "__main__":
     tryb = sys.argv[1] if len(sys.argv) > 1 else "robocze"
     if tryb == "straznik":
         straznik()
     elif tryb == "potwory":
         potwory()
+    elif tryb == "orzel":
+        orzel()
     else:
         robocze(sys.argv[2].split(",") if len(sys.argv) > 2 else NOWE)

@@ -46,16 +46,16 @@ POTWORY = {
     "yeti_szronobrody": {
         "baza": "lesny_troll", "ranga": "rzadki", "klasa": "wojownik", "poziom": 84,
         "mod": {"zycie": 0.45, "cios": 0.15, "odpornosc": 0.2, "unik": -0.05},
-        "punkty": {"Bron": "PiescAttachment", "Pocisk": "PaszczaAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat",
-        "um": {"lodowy_pocisk": ("umiejetnosc", {"nazwa": "Frost Breath", "pocisk": "oddech", "wybuch": "szron", "grot": 0.4}),
+        "punkty": {"Bron": "PiescAttachment", "Pocisk": "PaszczaAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat", "odstep": 3.0,
+        "um": {"lodowy_pocisk": ("umiejetnosc", {"nazwa": "Frost Breath", "pocisk": "oddech", "wybuch": "szron", "grot": 0.4, "predkosc": 12}),
                "miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Snow Boulder", "smuga": "#EAF4FF", "fala": "#A8E4FF", "wybuch": "sniezny_glaz"})}},
     "kamienny_pasterz": {
         "baza": "straznik_lasu", "ranga": "straznik", "klasa": "straznik", "poziom": 85,
         "mod": {"zycie": 0.2, "pancerz": 0.2, "odpornosc": 0.2},
-        "punkty": {"Bron": "KosturAttachment", "Pocisk": "LatarniaAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
-        "um": {"ogluszajace_uderzenie": ("ogluszajace_uderzenie", {"nazwa": "Bell Toll", "fala": "#C8862E", "wybuch": "dzwon_wielki"}),
-               "miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Stone Sheep", "smuga": "#C9CCE0", "fala": "#8E8AA8", "wybuch": "owca"}),
-               "lodowy_pocisk": ("lodowy_pocisk", {"nazwa": "Summit Wind", "pocisk": "wiatr", "wybuch": "lod_gor", "grot": 0.3})}},
+        "punkty": {"Bron": "KosturAttachment", "Pocisk": "LatarniaAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat", "odstep": 4.0,
+        "um": {"ogluszajace_uderzenie": ("ogluszajace_uderzenie", {"nazwa": "Bell Toll", "styl": "pocisk", "pocisk": "fala_dzwonu", "wybuch": "dzwon_wielki", "predkosc": 16, "grot": 0.0, "kamera": False}),
+               "miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Stone Sheep", "styl": "pocisk", "pocisk": "owca_bieg", "wybuch": "owca", "predkosc": 15, "grot": 0.0, "kamera": False}),
+               "lodowy_pocisk": ("lodowy_pocisk", {"nazwa": "Summit Wind", "pocisk": "wiatr", "wybuch": "lod_gor", "grot": 0.3, "predkosc": 16})}},
 }
 
 
@@ -113,6 +113,7 @@ def wpis(i):
          "pasek": round(mx[1] + 0.9, 2), "hrp": d["hrp"], "punkty": [x[0] for x in d["punkty"]], "liczbaCzesci": len(d["czesci"]),
          "lezy": Z.obwiednia_lezenia(d) or False, "klipyBroni": {}, "punktyBroni": {}, "obrotCiosu": {}}
     t.update(Z.geometria_ciosu(d))
+    t["przod"] = round(t["przod"] + w.get("odstep", 0.0), 3)       # odstep: potwór, który czaruje z miejsca, staje dalej od gracza
     return t
 
 

@@ -7,13 +7,14 @@ i przesunięcia y, z): `_wbity` trzyma koniec kostura w ziemi i prowadzi kij prz
 trzymanego w powietrzu, `_wisi` wiesza dzwon i latarnię pionowo. Tułów i prawa ręka nie dostają więc obrotów ry / rz
 w klipach z wbitym kosturem (inaczej kij by pływał).
 
-CHWILE = klatka trafienia (dla `sygnal`: klatka, w której dzwon ma zacząć świecić). `unik` to odchylenie za kostur, bez odskoku.
+CHWILE = klatka trafienia (dla `sygnal`: klatka, w której dzwon ma zacząć świecić). Trzy umiejętności grają w stylu „pocisk”
+(fala od kostura, owca, wiatr z latarni): CHWILE to klatka WYPUSZCZENIA. Silnik daje na zamach ok. 0,4 s, więc klatka 13. `unik` to odchylenie za kostur, bez odskoku.
 """
 import math
 
 from swiat.gory_potwory.klipy.narzedzia import drg, fala, kr, luk, nagraj
 
-CHWILE = {"atak": 15, "sygnal": 18, "ogluszajace_uderzenie": 34, "miazdzacy_cios": 36, "lodowy_pocisk": 31, "trafienie": 4, "unik": 6}
+CHWILE = {"atak": 15, "sygnal": 18, "ogluszajace_uderzenie": 13, "miazdzacy_cios": 13, "lodowy_pocisk": 13, "trafienie": 4, "unik": 6}
 KROK_STUDY = 3.6
 RECE = (("L", 1), ("P", -1))
 # stawy kości w spoczynku (y, z) — z kamienny_pasterz.zbuduj
@@ -137,48 +138,50 @@ def sygnal(q, f):                                            # 1,2 s: unosi kost
     _wisi(q, dzw_rz=12 * g * math.sin(2 * math.pi * f / 12.0) + 2 * drz, lat_rx=-6 * g)
 
 
-def bicie_dzwonu(q, f):                                      # 1,9 s: wznosi kostur i wbija go w ziemię, dzwon bije (klatka 34)
-    q.prz("Cialo", y=kr(f, (0, 0), (8, -0.15), (24, 0.3, "wy"), (29, 0.35), (34, -0.5, "we3"), (40, -0.35), (57, 0)),
-          z=kr(f, (0, 0), (24, -0.4), (34, 0.5, "we3"), (57, 0)))
-    q.obr("Piers", rx=kr(f, (0, 0), (8, 3), (24, -12, "wy"), (29, -14), (34, 18, "we3"), (40, 14), (57, 0)))
-    q.obr("Glowa", rx=kr(f, (0, 0), (24, -14, "wy"), (29, -16), (34, 10, "we3"), (57, 0)))
-    q.obr("Broda", rx=drg(f, 34, 14, 7, 6))
-    q.obr("RamieP", rx=kr(f, (0, 0), (8, 4), (24, -44, "wy"), (29, -48), (34, 2, "we3"), (57, 0)))
-    q.obr("PrzedramieP", rx=kr(f, (0, 0), (24, -38, "wy"), (29, -42), (34, 2, "we3"), (57, 0)))
-    q.obr("RamieL", rx=kr(f, (0, 0), (24, -22, "wy"), (29, -24), (34, 12, "we3"), (57, 0)), rz=kr(f, (0, 0), (24, 14), (34, 4), (57, 0)))
+def bicie_dzwonu(q, f):                                      # 1,9 s: krótki zamach, kostur bije w ziemię (klatka 13) — od jego końca idzie fala; dzwon wychyla się i długo bije
+    q.prz("Cialo", y=kr(f, (0, 0), (8, 0.35, "wy"), (10, 0.38), (13, -0.55, "we3"), (20, -0.4), (57, 0)),
+          z=kr(f, (0, 0), (8, -0.45, "wy"), (13, 0.55, "we3"), (30, 0.4), (57, 0)))
+    q.obr("Piers", rx=kr(f, (0, 0), (8, -13, "wy"), (10, -15), (13, 19, "we3"), (20, 15), (40, 8), (57, 0)) + drg(f, 13, 3, 5, 4))
+    q.obr("Glowa", rx=kr(f, (0, 0), (8, -15, "wy"), (10, -17), (13, 12, "we3"), (24, -6), (44, -4), (57, 0)))
+    q.obr("Broda", rx=drg(f, 13, 16, 7, 7))
+    q.obr("RamieP", rx=kr(f, (0, 0), (8, -46, "wy"), (10, -50), (13, 2, "we3"), (57, 0)))
+    q.obr("PrzedramieP", rx=kr(f, (0, 0), (8, -40, "wy"), (10, -44), (13, 2, "we3"), (57, 0)))
+    q.obr("RamieL", rx=kr(f, (0, 0), (8, -24, "wy"), (13, 14, "we3"), (57, 0)), rz=kr(f, (0, 0), (8, 16), (13, 4), (57, 0)))
     for s, zn in RECE:                                       # kolana uginają się przy uderzeniu
-        ug = kr(f, (0, 0), (29, 0), (34, 1, "we3"), (40, 0.7), (57, 0))
+        ug = kr(f, (0, 0), (10, 0), (13, 1, "we3"), (20, 0.75), (57, 0))
         q.obr("Noga" + s, rx=-8 * ug)
         q.obr("Stopa" + s, rx=8 * ug)
         q.prz("Noga" + s, y=0.4 * ug)
-    _wbity(q, y=kr(f, (0, 0), (8, -0.05), (24, 3.3, "wy"), (29, 3.5), (34, -0.3, "we3"), (37, -0.2), (50, -0.2), (57, 0)),
-           z=kr(f, (0, 0), (24, -0.4), (34, 0.5, "we3"), (57, 0)))
-    _wisi(q, dzw_rx=kr(f, (0, 0), (24, -10), (29, -12), (33, 0)) + drg(f, 34, 14, 9, 9), dzw_rz=drg(f, 34, 40, 9, 10),
-          lat_rx=kr(f, (0, 0), (24, 10), (34, -12, "we3"), (57, 0)) + drg(f, 34, 10, 9, 6))
+    _wbity(q, y=kr(f, (0, 0), (8, 3.4, "wy"), (10, 3.6), (13, -0.3, "we3"), (16, -0.2), (48, -0.2), (57, 0)),
+           z=kr(f, (0, 0), (8, -0.4), (13, 0.5, "we3"), (57, 0)))
+    # dzwon: w zamachu zostaje w tyle, po uderzeniu wylatuje paszczą w stronę celu i buja się coraz słabiej
+    _wisi(q, dzw_rx=kr(f, (0, 0), (8, 16, "wy"), (13, 0, "we")) + drg(f, 13, -62, 14, 18), dzw_rz=drg(f, 13, 14, 11, 12),
+          lat_rx=kr(f, (0, 0), (8, 10), (13, -12, "we3"), (57, 0)) + drg(f, 13, 12, 9, 6))
 
 
-def owca(q, f):                                              # 1,9 s: zerka na owcę-głaz, wskazuje kosturem — owca toczy się na gracza (klatka 36)
-    q.prz("Cialo", z=kr(f, (0, 0), (20, -0.4), (30, -0.5), (36, 0.9, "we3"), (44, 0.9), (57, 0)))
-    q.obr("Piers", rx=kr(f, (0, 0), (20, -6), (30, -8), (36, 11, "we3"), (44, 10), (57, 0)))
-    q.obr("Glowa", ry=kr(f, (0, 0), (12, -34, "wy"), (24, -34), (34, 0, "we"), (57, 0)), rx=kr(f, (0, 0), (12, 6), (30, -8), (36, 6, "we3"), (57, 0)))
-    q.obr("Broda", rx=drg(f, 36, 12, 7, 6))
-    q.obr("RamieP", rx=kr(f, (0, 0), (20, -16, "wy"), (30, -20), (36, -10, "we3"), (44, -10), (57, 0)))
-    q.obr("PrzedramieP", rx=kr(f, (0, 0), (20, -22, "wy"), (30, -26), (36, 14, "we3"), (44, 12), (57, 0)))
-    q.obr("RamieL", rx=kr(f, (0, 0), (30, 8), (36, -10), (57, 0)))
-    _wreku(q, kr(f, (0, 0), (20, -12, "wy"), (30, -15), (36, 38, "we3"), (39, 34), (44, 36), (57, 0)))
-    _wisi(q, dzw_rx=drg(f, 36, 30, 9, 8), dzw_rz=kr(f, (0, 0), (20, 6), (36, 0), (57, 0)), lat_rx=kr(f, (0, 0), (30, 8), (36, -10, "we3"), (57, 0)) + drg(f, 36, 8, 9, 6))
+def owca(q, f):                                              # 1,9 s: zamach kosturem w tył, rzut w przód (klatka 13) — z Pasterza wyskakuje kamienna owca; potem pokazuje cel
+    q.prz("Cialo", z=kr(f, (0, 0), (7, -0.5, "wy"), (13, 0.9, "we3"), (36, 0.8), (57, 0)), y=kr(f, (0, 0), (7, 0.15), (13, -0.3, "we3"), (36, -0.2), (57, 0)))
+    q.obr("Piers", rx=kr(f, (0, 0), (7, -10, "wy"), (13, 13, "we3"), (17, 9), (36, 9), (57, 0)) + drg(f, 13, 4, 5, 4))
+    q.obr("Glowa", ry=kr(f, (0, 0), (5, -20, "wy"), (9, -20), (13, 0, "we"), (57, 0)), rx=kr(f, (0, 0), (7, -10), (13, 8, "we3"), (57, 0)))
+    q.obr("Broda", rx=drg(f, 13, 14, 7, 6))
+    q.obr("RamieP", rx=kr(f, (0, 0), (7, -22, "wy"), (13, -12, "we3"), (36, -12), (57, 0)))
+    q.obr("PrzedramieP", rx=kr(f, (0, 0), (7, -28, "wy"), (13, 14, "we3"), (36, 12), (57, 0)))
+    q.obr("RamieL", rx=kr(f, (0, 0), (7, 10), (13, -12, "we3"), (57, 0)))
+    _wreku(q, kr(f, (0, 0), (7, -16, "wy"), (13, 40, "we3"), (16, 35), (36, 37), (57, 0)))
+    _wisi(q, dzw_rx=drg(f, 13, 32, 9, 9), dzw_rz=kr(f, (0, 0), (7, 6), (13, 0), (57, 0)), lat_rx=kr(f, (0, 0), (7, 8), (13, -12, "we3"), (57, 0)) + drg(f, 13, 9, 9, 6))
 
 
-def wiatr_ze_szczytu(q, f):                                  # 1,7 s: unosi latarnię, płomień wydłuża się w podmuch (klatka 31)
-    drz = math.sin(2 * math.pi * f / 2.5) * kr(f, (30, 0), (32, 1), (39, 1), (43, 0))
-    q.prz("Cialo", z=kr(f, (0, 0), (10, 0.2), (26, -0.5, "s"), (31, 0.6, "we3"), (40, 0.6), (51, 0)))
-    q.obr("Piers", rx=kr(f, (0, 0), (10, 4), (22, -8), (27, -10), (31, 6, "we3"), (40, 6), (51, 0)))
-    q.obr("Glowa", rx=kr(f, (0, 0), (22, -8), (31, 6, "we3"), (51, 0)), ry=kr(f, (0, 0), (20, 14, "wy"), (40, 14), (51, 0)))
-    q.obr("Broda", rx=kr(f, (0, 0), (31, 0), (33, -14), (40, -10), (51, 0)) + 3 * drz)
-    q.obr("RamieL", rx=kr(f, (0, 0), (10, 12), (22, -58, "wy"), (27, -62), (31, -74, "we3"), (40, -72), (51, 0)) + 0.8 * drz)
-    q.obr("PrzedramieL", rx=kr(f, (0, 0), (10, 6), (22, -18), (31, -26, "we3"), (40, -24), (51, 0)))
+def wiatr_ze_szczytu(q, f):                                  # 1,7 s: zamach latarnią w tył, wyrzut w przód (klatka 13), potem MACHA latarnią, póki wieje, i opuszcza ją
+    obw = kr(f, (13, 0), (16, 1), (30, 1), (37, 0))
+    mach, mach2 = math.sin(2 * math.pi * (f - 13) / 9.0) * obw, math.cos(2 * math.pi * (f - 13) / 9.0) * obw
+    q.prz("Cialo", z=kr(f, (0, 0), (6, -0.45, "wy"), (13, 0.6, "we3"), (34, 0.55), (51, 0)))
+    q.obr("Piers", rx=kr(f, (0, 0), (6, -9, "wy"), (13, 7, "we3"), (34, 6), (51, 0)))
+    q.obr("Glowa", rx=kr(f, (0, 0), (6, -8), (13, 6, "we3"), (51, 0)), ry=kr(f, (0, 0), (8, 12, "wy"), (34, 12), (51, 0)))
+    q.obr("Broda", rx=kr(f, (0, 0), (13, 0), (15, -14), (34, -10), (51, 0)) + 3 * mach)
+    q.obr("RamieL", rx=kr(f, (0, 0), (6, 16, "wy"), (13, -76, "we3"), (34, -72), (51, 0)) + 8 * mach, rz=8 * mach2)
+    q.obr("PrzedramieL", rx=kr(f, (0, 0), (6, 8), (13, -28, "we3"), (34, -24), (51, 0)) + 6 * mach)
     _wbity(q)
-    _wisi(q, dzw_rz=drg(f, 31, 8, 10, 8), lat_rx=kr(f, (0, 0), (10, 10), (22, 6), (27, 10), (31, -30, "we3"), (36, -18), (40, -22), (51, 0)) + 2 * drz)
+    _wisi(q, dzw_rz=drg(f, 13, 8, 10, 8), lat_rx=kr(f, (0, 0), (6, 14), (13, -34, "we3"), (17, -18), (34, -20), (51, 0)) + 12 * mach2, lat_rz=16 * mach)
 
 
 def trafienie(q, f):                                         # 0,7 s: cofa się o pół kroku, wsparty na kosturze

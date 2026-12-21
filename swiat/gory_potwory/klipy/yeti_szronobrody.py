@@ -8,7 +8,7 @@ import math
 
 from swiat.gory_potwory.klipy.narzedzia import drg, fala, kr, luk, nagraj
 
-CHWILE = {"atak": 14, "umiejetnosc": 27, "miazdzacy_cios": 36, "trafienie": 4, "unik": 10}
+CHWILE = {"atak": 14, "umiejetnosc": 13, "miazdzacy_cios": 36, "trafienie": 4, "unik": 10}
 KROK_STUDY = 3.4
 RECE = (("L", 1), ("P", -1))
 
@@ -71,16 +71,17 @@ def atak(q, f):                                              # 1,0 s: cios pię�
     q.obr("Broda", rx=drg(f, 14, 12, 7, 6))
 
 
-def mrozny_oddech(q, f):                                     # 1,6 s: nabiera powietrza, pochyla się, dmucha stożkiem szronu (klatka 27)
-    drz = math.sin(2 * math.pi * f / 2.5) * kr(f, (26, 0), (28, 1), (38, 1), (42, 0))
-    q.prz("Cialo", z=kr(f, (0, 0), (18, -0.5), (27, 0.7, "we3"), (38, 0.7), (48, 0)))
-    q.obr("Piers", rx=kr(f, (0, 0), (18, -15, "wy"), (22, -16), (27, 15, "we3"), (38, 15), (48, 0)) + 0.6 * drz)
-    q.obr("Glowa", rx=kr(f, (0, 0), (18, -24, "wy"), (22, -26), (27, 4, "we3"), (38, 4), (48, 0)) + 1.2 * drz)
-    q.prz("Glowa", z=kr(f, (0, 0), (18, -0.3), (27, 0.7, "we3"), (38, 0.7), (48, 0)))
-    q.obr("Broda", rx=kr(f, (0, 0), (18, 14), (27, -30, "we3"), (38, -26), (48, 0)) + 5 * drz)
+def mrozny_oddech(q, f):                                     # 1,6 s: krótki, głęboki wdech, pochyla się nisko i dmucha po ziemi (wydech od klatki 13)
+    drz = math.sin(2 * math.pi * f / 2.5) * kr(f, (12, 0), (14, 1), (33, 1), (37, 0))
+    q.prz("Cialo", z=kr(f, (0, 0), (9, -0.55, "wy"), (13, 0.8, "we3"), (34, 0.8), (48, 0)), y=kr(f, (0, 0), (9, 0.12), (13, -0.3, "we3"), (34, -0.3), (48, 0)))
+    q.obr("Piers", rx=kr(f, (0, 0), (9, -17, "wy"), (10, -18), (13, 22, "we3"), (34, 20), (48, 0)) + 0.7 * drz)
+    q.obr("Glowa", rx=kr(f, (0, 0), (9, -26, "wy"), (10, -27), (13, 12, "we3"), (34, 10), (48, 0)) + 1.3 * drz,
+          ry=kr(f, (13, 0), (20, 7, "s"), (28, -7, "s"), (34, 0), (48, 0)))
+    q.prz("Glowa", z=kr(f, (0, 0), (9, -0.3), (13, 0.75, "we3"), (34, 0.75), (48, 0)))
+    q.obr("Broda", rx=kr(f, (0, 0), (9, 16), (13, -34, "we3"), (34, -28), (40, 8), (44, -3), (48, 0)) + 6 * drz)
     for s, zn in RECE:
-        q.obr("Ramie" + s, rx=kr(f, (0, 0), (18, -10), (27, 4), (48, 0)), rz=zn * kr(f, (0, 0), (18, -12, "wy"), (27, 6, "we3"), (38, 6), (48, 0)))
-        q.prz("Ramie" + s, y=kr(f, (0, 0), (18, 0.35), (27, 0.0), (48, 0)))
+        q.obr("Ramie" + s, rx=kr(f, (0, 0), (9, -12), (13, 6, "we3"), (48, 0)), rz=zn * kr(f, (0, 0), (9, -14, "wy"), (13, 9, "we3"), (34, 9), (48, 0)))
+        q.prz("Ramie" + s, y=kr(f, (0, 0), (9, 0.4), (13, 0.0, "we3"), (48, 0)))
 
 
 def miazdzacy_cios(q, f):                                    # 1,9 s: zgarnia śnieg oburącz, ugniata głaz nad głową, rzuca (klatka 36)

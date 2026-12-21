@@ -91,9 +91,28 @@ local function walcz(id: string, klasa: string?, opcje: any?)
 	kontener:SetAttribute("BiomAreny", "Gory_" .. id)
 	baza:SetAttribute("Walka", true) -- pokaz na mapie znika na czas walki
 	local k = klasa or KLASY[tostring(gracz:GetAttribute("Class"))] or "mag"
+	-- próbna posadzka: gdy pod sceną nic nie ma (mapa niewczytana albo jeszcze jej brak), walka wisiałaby w powietrzu —
+	-- bez ziemi nie widać cieni, nor ani sopli wyrastających „z ziemi”
+	local sc = D.sceny[id]
+	local podloga = nil
+	if not workspace:Raycast(Vector3.new(sc[1], sc[2] + 2, sc[3]), Vector3.new(0, -4, 0)) then
+		podloga = Instance.new("Part")
+		podloga.Name = "PodlogaProbna"
+		podloga.Size = Vector3.new(400, 10, 400)
+		podloga.CFrame = CFrame.new(sc[1], sc[2] - 5, sc[3])
+		podloga.Color = Color3.fromRGB(112, 150, 200)
+		podloga.Material = Enum.Material.SmoothPlastic
+		podloga.TopSurface = Enum.SurfaceType.Smooth
+		podloga.Anchored, podloga.CanCollide, podloga.CanTouch = true, false, false
+		-- w modelu areny: odtwarzacz chowa na czas walki obce części w pudle sceny, a arena jest „nasza”
+		podloga.Parent = areny:FindFirstChild("Gory_" .. id) or kontener
+	end
 	Odtwarzacz.uruchom(kontener, { klasa = k, przeciwnik = id, poziom = "auto" }, opcje)
 	while Odtwarzacz.czyTrwa() do
 		task.wait(0.2)
+	end
+	if podloga then
+		podloga:Destroy()
 	end
 	baza:SetAttribute("Walka", nil)
 end

@@ -7,12 +7,14 @@
 	Język Gór: lód w kanciastych soplach, śnieg w kopułach i kłębach, granit w odłupkach, dzwon jako kręgi z brązu
 	i lodowego błękitu rozchodzące się po ziemi.
 
-	Pociski: sopel (Ice Shard kopczyka), oddech (Frost Breath yeti: stożek kłębów szronu), wiatr (Summit Wind Pasterza:
-	         podmuch z latarni ze smugami wiatru).
-	Wybuchy: lod_gor (odpryski lodu i krąg szronu), szron (kryształy lodu wyrastają wokół celu), granit (szarża barana),
+	Pociski: sopel (Ice Shard), oddech (Frost Breath yeti: oddech nisko nad ziemią, za nim rząd sopli z ziemi), wiatr (Summit Wind Pasterza: wiatr idzie
+	         za latarnią, wstęgi i śnieg), fala_dzwonu (Bell Toll: fala po ziemi od kostura), owca_bieg (Stone Sheep:
+	         owca wyskakuje z Pasterza i bodzie cel).
+	Wybuchy: lod_gor (odpryski lodu i krąg szronu), szron (szczęki z sopli zamykają się wokół celu), granit (szarża barana),
 	         dzwon i dzwon_wielki (kręgi dzwonu), krysztal (pazury świstaka), zaspa (kopuły śniegu zamykają nogi celu),
-	         sniezny_glaz (głaz yeti rozbija się na bryły śniegu), owca (kamienna owca wtacza się w cel i pęka);
-	         aura gwizd (kręgi gwizdu świstaka idą w górę).
+	         sniezny_glaz (głaz yeti rozbija się na bryły śniegu), owca (uderzenie rogami, cel pada na plecy);
+	         aura gwizd (gwizd świstaka leci pierścieniami, wraca echem i wzmacnia go).
+	Unik świstaka: nora w ziemi (strażnik nory, M.nowaWalka).
 
 	Użycie: require(this).zarejestruj(require(TestWalki2.Moduly.Efekty3D))
 ]]
@@ -346,55 +348,12 @@ local function sopel(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	return lot(fx, czesci, od, do_, czas, opcje)
 end
 
--- Frost Breath (Rimebeard Yeti): stożek kłębów szronu z paszczy, bez pocisku
-local function oddech(fx, od: Vector3, do_: Vector3, czas: number, opcje)
-	return strumien(fx, od, do_, czas, opcje or {}, { hex("#CFEAFB"), hex("#9EDCF8"), hex("#F2F7FF"), hex("#6CCBF2") }, 1.5, 0)
-end
-
--- Summit Wind (Stone Shepherd): błękitny płomień latarni wydłuża się w podmuch ze smugami wiatru i śniegiem
-local function wiatr(fx, od: Vector3, do_: Vector3, czas: number, opcje)
-	fx:kula(od, hex(LOD[1]), 0.8, 3.0, 0.3, nil, 0.3)
-	fx:iskry(od, SNIEG, 10, 12, 1.0, 6)
-	return strumien(fx, od, do_, czas, opcje or {}, { hex("#5CC8F0"), hex("#B4E6FA"), hex("#F2F7FF") }, 1.9, 6, 1.45)
-end
-
 ------------------------------------------------------------------ wybuchy
 local function wLod(fx, poz: Vector3, s: number)
 	fx:kula(poz, hex(LOD[2]), 0.7 * s, 3.2 * s, 0.22, nil, 0.3)
 	odpryski(fx, poz, LOD, 9, 13 * s, 0.6 * s, Enum.Material.Glass, 0.75, true)
 	krag(fx, ziemia(fx, poz, s) + Vector3.new(0, 0.12, 0), LOD_KRAG, 0.4 * s, 3.6 * s, 0.5, 0, 0.3)
 	fx:iskry(poz, SNIEG, 10, 10, 0.9 * s, 22)
-end
-
--- kryształy lodu wyrastają wokół celu (po mroźnym oddechu): każdy z dwóch skrzyżowanych beleczek, pochylony na zewnątrz
-local function wSzron(fx, poz: Vector3, s: number)
-	local g = ziemia(fx, poz, s)
-	fx:kula(poz, hex("#DDEFFC"), 1.0 * s, 4.6 * s, 0.4, Enum.Material.SmoothPlastic, 0.4)
-	local lista = {}
-	for i = 1, 7 do
-		local kat = i / 7 * 2 * math.pi + los:NextNumber(-0.25, 0.25)
-		local r = los:NextNumber(1.3, 2.3) * s
-		local h = los:NextNumber(1.1, 2.3) * s
-		local w = los:NextNumber(0.45, 0.7) * s
-		local baza = CFrame.new(g + Vector3.new(math.cos(kat) * r, 0, math.sin(kat) * r)) * CFrame.Angles(0, -kat + math.pi / 2, 0)
-			* CFrame.Angles(math.rad(los:NextNumber(10, 24)), 0, 0)
-		local a = fx:czesc({ Name = "KrysztalSzronu", Size = Vector3.new(w, 0.1, w), Color = hex(LOD[(i - 1) % 4 + 1]), Material = Enum.Material.Glass,
-			Transparency = 0.15 })
-		local b = fx:czesc({ Name = "KrysztalSzronu", Size = Vector3.new(w * 0.6, 0.1, w * 0.6), Color = hex(LOD[4]), Material = Enum.Material.Glass,
-			Transparency = 0.1 })
-		table.insert(lista, { czesci = { a, b }, opoz = (r / s - 1.3) * 0.08 + i * 0.012, ustaw = function(k: number, zanik: number)
-			local wys = math.max(h * k, 0.05)
-			a.Size = Vector3.new(w, wys, w)
-			a.CFrame = baza * CFrame.new(0, wys / 2, 0)
-			b.Size = Vector3.new(w * 0.6, wys * 1.3, w * 0.6)
-			b.CFrame = baza * CFrame.new(0, wys * 0.65, 0) * CFrame.Angles(0, math.pi / 4, 0)
-			a.Transparency = 0.15 + 0.85 * zanik
-			b.Transparency = 0.1 + 0.9 * zanik
-		end })
-	end
-	wyrastanie(fx, lista, 0.22, 0.7, 0.35)
-	krag(fx, g + Vector3.new(0, 0.12, 0), "#DDEFFC", 0.5 * s, 4.2 * s, 0.55, 0, 0.35)
-	fx:iskry(poz, SNIEG, 12, 9, 0.9 * s, 16)
 end
 
 -- Bell Charge (Bellhorn Ram): odłupki granitu i kłąb śniegu spod kopyt
@@ -419,26 +378,10 @@ local function wDzwon(fx, poz: Vector3, s: number)
 	kregiDzwonu(fx, poz, s, 5.0, 3)
 end
 
--- Bell Toll (Stone Shepherd): cztery kręgi przez całą arenę i druga, cichsza seria (echo)
-local function wDzwonWielki(fx, poz: Vector3, s: number)
-	kregiDzwonu(fx, poz, s, 10.5, 4)
-	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.14, 0)
-	krag(fx, g, BRAZ_JASNY, 0.5 * s, 13 * s, 0.9, 0.55, 0.42)
-	krag(fx, g, LOD_KRAG, 0.5 * s, 14.5 * s, 0.95, 0.68, 0.36)
-end
-
 -- Pickaxe Flurry (Cragtooth Marmot): drobne odpryski kryształu spod pazurów
 local function wKrysztal(fx, poz: Vector3, s: number)
 	fx:kula(poz, hex(LOD[2]), 0.4 * s, 1.8 * s, 0.16, nil, 0.35)
 	odpryski(fx, poz, LOD, 7, 15 * s, 0.4 * s, Enum.Material.Glass, 0.55, true)
-end
-
--- Piercing Whistle (aura na siebie): trzy błękitne kręgi rozchodzą się wokół świstaka, jak dźwięk
-local function aGwizd(fx, poz: Vector3, s: number)
-	for i = 1, 3 do
-		krag(fx, poz + Vector3.new(0, (-0.2 + 0.5 * i) * s, 0), if i == 2 then "#B4E6FA" else LOD_KRAG, 0.3 * s, (1.5 + 0.6 * i) * s, 0.5, (i - 1) * 0.1, 0.28)
-	end
-	fx:iskry(poz + Vector3.new(0, 0.8 * s, 0), { hex("#B4E6FA"), hex(LOD_KRAG) }, 6, 6, 0.6 * s, 4)
 end
 
 -- Snowdrift (Windcairn): kopuły śniegu wyrastają falą wokół nóg celu, trzymają go i zapadają się
@@ -501,7 +444,7 @@ local function wSnieznyGlaz(fx, poz: Vector3, s: number)
 	fx:iskry(poz, SNIEG, 14, 12, 1.1 * s, 24)
 end
 
--- Stone Sheep (Stone Shepherd): kamienna owca wbiega zza pleców celu, bodzie go i rozsypuje się na odłupki i śnieg.
+-- Stone Sheep (Stone Shepherd): kamienna owca wyskakuje z Pasterza, bodzie cel rogami i rozsypuje się na odłupki i śnieg.
 -- Owca z brył: runo z trzech jasnych głazów, ciemny łeb z rogami z brązu, cztery krótkie nogi, dzwonek pod szyją.
 local OWCA = { -- { przesunięcie (× r), rozmiar (× r), kolor, kula? }; przód owcy = −Z
 	{ Vector3.new(0, 0, 0.1), Vector3.new(2.0, 2.0, 2.0), "#C9CCE0", true },
@@ -518,37 +461,319 @@ local OWCA = { -- { przesunięcie (× r), rozmiar (× r), kolor, kula? }; przód
 	{ Vector3.new(-0.5, -1.05, 0.75), Vector3.new(0.38, 0.8, 0.38), "#4A4766", false },
 }
 
-local function wOwca(fx, poz: Vector3, s: number)
-	local g = ziemia(fx, poz, s)
-	local bok = -odNapastnika(fx, poz) -- owca wbiega zza pleców celu, z otwartej strony kadru (Pasterz stoi z drugiej)
-	local r = 1.5 * s
-	local wys = 1.45 * r -- środek runa nad ziemią (nogi pod spodem)
-	local start, meta = g + bok * 11 * s + Vector3.new(0, wys, 0), g + bok * 1.6 * s + Vector3.new(0, wys, 0)
+
+------------------------------------------------------------------ Pasterz, wersja 2 (Paweł 21.12): efekty wychodzą z Pasterza
+-- model aktora sceny: najbliższy punktu (cel stoi w punkcie trafienia) albo najdalszy (napastnik naprzeciw)
+local function aktorPrzy(fx, poz: Vector3, najdalszy: boolean)
+	local naj, odl = nil, if najdalszy then 2.5 else 60
+	for _, m in fx.folder:GetChildren() do
+		if m:IsA("Model") then
+			local ok, cf = pcall(m.GetBoundingBox, m)
+			if ok then
+				local d = Vector2.new(cf.Position.X - poz.X, cf.Position.Z - poz.Z).Magnitude
+				if (najdalszy and d > odl and d < 60) or (not najdalszy and d < odl) then
+					naj, odl = m, d
+				end
+			end
+		end
+	end
+	return naj
+end
+
+local function zaczep(model, nazwa: string): Attachment?
+	local a = model and model:FindFirstChild(nazwa, true)
+	return if a and a:IsA("Attachment") then a else nil
+end
+
+-- łuk fali na ziemi: wycinek kręgu o środku `srodek`, zwrócony w `kier`; czoło idzie równo od r0 do r1
+local function lukFali(fx, srodek: Vector3, kier: Vector3, kolor: string, r0: number, r1: number, czas: number, opoz: number, grubosc: number, rozwarcie: number, wys: number)
+	local N = 9
+	local seg = {}
+	for i = 1, N do
+		seg[i] = fx:czesc({ Name = "FalaGor", Size = Vector3.new(0.2, wys, grubosc), Color = hex(kolor), Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+	end
+	local baza = CFrame.lookAt(srodek, srodek + kier)
+	local wiek = -opoz
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			if wiek < 0 then
+				return true
+			end
+			local u = wiek / czas
+			if u >= 1 then
+				return false
+			end
+			local r = r0 + (r1 - r0) * u
+			local dl = math.max(rozwarcie * r / N * 1.08, 0.05)
+			local tr = if u < 0.7 then 0.05 else 0.05 + 0.95 * ((u - 0.7) / 0.3) ^ 2
+			for i, p in seg do
+				local kat = ((i - 0.5) / N - 0.5) * rozwarcie
+				p.Size = Vector3.new(dl, wys, grubosc * (0.55 + 0.45 * math.sin(math.pi * (i - 0.5) / N)))
+				p.CFrame = baza * CFrame.Angles(0, kat, 0) * CFrame.new(0, 0, -r)
+				p.Transparency = tr
+			end
+			return true
+		end,
+		zniszcz = function()
+			for _, p in seg do
+				p:Destroy()
+			end
+		end,
+	})
+end
+
+-- pierścień dźwięku w powietrzu: stoi w poprzek lotu, leci od `od` do `do_` i rośnie
+local function pierscienLot(fx, od: Vector3, do_: Vector3, kolor: string, r0: number, r1: number, czas: number, opoz: number, grubosc: number)
+	local N = 12
+	local seg = {}
+	for i = 1, N do
+		seg[i] = fx:czesc({ Name = "DzwiekGor", Size = Vector3.new(0.2, grubosc, 0.16), Color = hex(kolor), Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+	end
+	local wiek = -opoz
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			if wiek < 0 then
+				return true
+			end
+			local u = wiek / czas
+			if u >= 1 then
+				return false
+			end
+			local p0 = od:Lerp(do_, u)
+			local r = r0 + (r1 - r0) * (1 - (1 - u) ^ 2)
+			local dl = 2 * math.pi * r / N * 1.05
+			local baza = CFrame.lookAt(p0, p0 + (do_ - od))
+			local tr = if u < 0.6 then 0.1 else 0.1 + 0.9 * ((u - 0.6) / 0.4) ^ 2
+			for i, p in seg do
+				p.Size = Vector3.new(dl, grubosc * (1 - 0.4 * u), 0.16)
+				p.CFrame = baza * CFrame.Angles(0, 0, (i - 1) / N * 2 * math.pi) * CFrame.new(0, r, 0)
+				p.Transparency = tr
+			end
+			return true
+		end,
+		zniszcz = function()
+			for _, p in seg do
+				p:Destroy()
+			end
+		end,
+	})
+end
+
+-- Bell Toll, wersja 2: kostur bije w ziemię, od jego końca idzie po ziemi fala (łuki z brązu i lodu), pod nią pęka
+-- skała, a z dzwonu lecą pierścienie dźwięku. Czoło fali dochodzi do celu w chwili trafienia.
+local function falaDzwonu(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	opcje = opcje or {}
+	local nap = aktorPrzy(fx, do_, true)
+	local kostur, dzw = zaczep(nap, "KosturAttachment"), zaczep(nap, "DzwonAttachment")
+	local start = if kostur then kostur.WorldPosition else od
+	local g0 = ziemia(fx, start, 1) + Vector3.new(0, 0.14, 0)
+	local gc = Vector3.new(do_.X, g0.Y, do_.Z)
+	local dyst = math.max((gc - g0).Magnitude, 1)
+	local kier = (gc - g0).Unit
+	local bok = kier:Cross(Vector3.yAxis)
+	-- fala nie kończy się na celu: czoło dochodzi do niego w chwili trafienia i idzie jeszcze 6 studów dalej
+	local zasieg, trwa = dyst + 6, czas * (dyst + 6) / dyst
+	-- uderzenie kostura
+	fx:kula(g0 + Vector3.new(0, 0.3, 0), hex(BRAZ_JASNY), 0.6, 3.4, 0.28, Enum.Material.SmoothPlastic, 0.35)
+	odpryski(fx, g0 + Vector3.new(0, 0.3, 0), GRANIT, 9, 13, 0.6, Enum.Material.Slate, 0.8, false)
+	krag(fx, g0, BRAZ, 0.4, 5.2, 0.5, 0, 0.55)
+	krag(fx, g0, LOD_KRAG, 0.3, 3.6, 0.42, 0.06, 0.35)
+	fx:iskry(g0 + Vector3.new(0, 0.4, 0), SNIEG, 10, 11, 0.9, 26)
+	-- trzy łuki fali, jeden za drugim
+	lukFali(fx, g0, kier, BRAZ_JASNY, 0.8, zasieg, trwa, 0, 0.85, math.rad(140), 0.8)
+	lukFali(fx, g0, kier, LOD_KRAG, 0.5, zasieg, trwa, 0.08, 0.55, math.rad(124), 0.5)
+	lukFali(fx, g0, kier, BRAZ, 0.3, zasieg, trwa, 0.16, 0.4, math.rad(108), 0.34)
+	-- skała pęka pod falą: płyty wyskakują kolejno wzdłuż drogi i chowają się
+	local lista = {}
+	local ile = 11
+	for i = 1, ile do
+		local t = (i - 0.3) / ile
+		local h = los:NextNumber(0.7, 1.5)
+		local w = los:NextNumber(0.6, 1.0)
+		local baza = CFrame.new(g0 + kier * (zasieg * t) + bok * los:NextNumber(-1.8, 1.8) * (0.4 + t) - Vector3.new(0, 0.14, 0)) * CFrame.Angles(0, los:NextNumber(0, 6.28), 0)
+			* CFrame.Angles(math.rad(los:NextNumber(-22, 22)), 0, math.rad(los:NextNumber(-22, 22)))
+		local p = fx:czesc({ Name = "PlytaFali", Size = Vector3.new(w, 0.1, w * 0.7), Color = hex(GRANIT[(i - 1) % 4 + 1]), Material = Enum.Material.Slate })
+		table.insert(lista, { czesci = { p }, opoz = trwa * t, ustaw = function(k: number, zanik: number)
+			local wys = math.max(h * k, 0.05)
+			p.Size = Vector3.new(w, wys, w * 0.7)
+			p.CFrame = baza * CFrame.new(0, wys / 2 - h * zanik, 0)
+			p.Transparency = if k <= 0 then 1 else zanik
+		end })
+	end
+	wyrastanie(fx, lista, 0.12, 0.3, 0.3)
+	-- pierścienie dźwięku z dzwonu
+	if dzw then
+		local cel = do_ + kier * 3
+		for i = 1, 3 do
+			pierscienLot(fx, dzw.WorldPosition, cel, if i == 2 then LOD_KRAG else BRAZ_JASNY, 0.5, 1.5 + 0.35 * i, trwa * 1.05, (i - 1) * 0.09, 0.26)
+		end
+	end
+	-- kurz przy czole fali
+	local wiek, nast = 0, 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local u = wiek / trwa
+			if u >= 1 then
+				return false
+			end
+			nast -= d
+			while nast <= 0 do
+				nast += 0.045
+				local p = g0 + kier * (0.8 + (zasieg - 0.2) * u) + bok * los:NextNumber(-1.6, 1.6) + Vector3.new(0, 0.3, 0)
+				fx:kula(p, SNIEG[los:NextInteger(1, 3)], 0.5, 1.5, 0.34, Enum.Material.SmoothPlastic, 0.5)
+			end
+			return true
+		end,
+	})
+end
+
+-- Bell Toll: fala dochodzi do celu — kręgi wokół niego i krótkie echo (mniejsze niż w wersji 1, bo fala już przeszła arenę)
+local function wDzwonFala(fx, poz: Vector3, s: number)
+	kregiDzwonu(fx, poz, s, 5.2, 3)
+	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.14, 0)
+	krag(fx, g, BRAZ_JASNY, 0.5 * s, 7.5 * s, 0.8, 0.4, 0.36)
+	odpryski(fx, g + Vector3.new(0, 0.3, 0), GRANIT, 6, 11 * s, 0.5 * s, Enum.Material.Slate, 0.7, false)
+end
+
+-- powalenie celu: model aktora kładzie się na plecy w kierunku `kier`, leży chwilę i wstaje. Silnik co klatkę ustawia
+-- aktora od nowa PRZED krokiem efektów, więc obrót dokładamy co klatkę i nic po nim nie zostaje.
+local function powalenie(fx, model: Model, kier: Vector3, lezy: number)
+	local PADA, WSTAJE = 0.2, 0.3
+	local os_ = Vector3.yAxis:Cross(kier)
+	if os_.Magnitude < 1e-3 then
+		return
+	end
+	os_ = os_.Unit
+	local wiek, G, gl = 0, nil, 1
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			if wiek >= PADA + lezy + WSTAJE or not model.Parent then
+				return false
+			end
+			if not G then
+				local ok, cf, rozm = pcall(model.GetBoundingBox, model)
+				if not ok then
+					return false
+				end
+				G = Vector3.new(cf.Position.X, cf.Position.Y - rozm.Y / 2, cf.Position.Z)
+				gl = math.min(rozm.X, rozm.Z)
+			end
+			local k
+			if wiek < PADA then
+				k = (wiek / PADA) ^ 2
+			elseif wiek < PADA + lezy then
+				local t = wiek - PADA
+				k = 1 - 0.07 * math.exp(-t * 12) * math.abs(math.sin(t * 22))
+			else
+				k = 1 - gladko((wiek - PADA - lezy) / WSTAJE)
+			end
+			local sus = 0.7 * math.sin(math.pi * math.min(wiek / PADA, 1))
+			local T = CFrame.new(G + kier * (1.5 * math.min(wiek / PADA, 1) ^ 0.7 * math.min(k * 3, 1)) + Vector3.new(0, sus + gl * 0.42 * k, 0))
+				* CFrame.fromAxisAngle(os_, math.rad(84) * k) * CFrame.new(-G)
+			model:PivotTo(T * model:GetPivot())
+			return true
+		end,
+	})
+end
+
+-- Stone Sheep, wersja 2: owca wyskakuje z Pasterza (z jego piersi lecą odłupki), jednym susem dopada ziemi, drugim
+-- bodzie cel rogami. Po trafieniu odbija się w tył, staje, otrząsa się i rozsypuje.
+local function owcaBieg(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	opcje = opcje or {}
+	local nap = aktorPrzy(fx, do_, true)
+	local g = ziemia(fx, do_, 1)
+	local r = 1.4
+	local wys = 1.45 * r
+	local start = od
+	if nap then
+		local ok, cf, rozm = pcall(nap.GetBoundingBox, nap)
+		if ok then
+			local doCelu = (Vector3.new(do_.X, 0, do_.Z) - Vector3.new(cf.Position.X, 0, cf.Position.Z)).Unit
+			start = Vector3.new(cf.Position.X, g.Y + rozm.Y * 0.42, cf.Position.Z) + doCelu * math.min(rozm.X, rozm.Z) * 0.3
+		end
+	end
+	local plasko = Vector3.new(do_.X - start.X, 0, do_.Z - start.Z)
+	local kier = plasko.Unit
+	local meta = Vector3.new(do_.X, g.Y + wys, do_.Z) - kier * 1.9
+	local koniec = if opcje.chybiony then meta + kier * 8 else meta
 	local czesci = {}
 	for _, w in OWCA do
 		table.insert(czesci, { fx:czesc({ Name = "KamiennaOwca", Shape = if w[4] then Enum.PartType.Ball else Enum.PartType.Block, Size = w[2] * r,
-			Color = hex(w[3]), Material = if w[4] then Enum.Material.Slate else Enum.Material.SmoothPlastic }), CFrame.new(w[1] * r) })
+			Color = hex(w[3]), Material = if w[4] then Enum.Material.Slate else Enum.Material.SmoothPlastic }), CFrame.new(w[1] * r), w[1].Y < -0.8 })
 	end
-	local wiek, czas = 0, 0.3
-	local function ustaw(u: number)
-		local p = start:Lerp(meta, u * u) + Vector3.new(0, math.sin(u * math.pi) * 0.9 * s, 0) -- sus
-		local cf = CFrame.lookAt(p, p - bok) * CFrame.Angles(math.rad(-10 - 14 * u), 0, 0) -- łeb w dół: bodzie
-		for _, x in czesci do
-			x[1].CFrame = cf * x[2]
+	fx:trail(czesci[1][1], Vector3.new(0, 0.7 * r, 0.6 * r), Vector3.new(0, -0.7 * r, 0.6 * r), hex("#F2F7FF"), 0.22, 1.0)
+	-- owca odrywa się od Pasterza
+	fx:kula(start, hex("#C9CCE0"), 0.8, 3.0, 0.26, Enum.Material.SmoothPlastic, 0.4)
+	odpryski(fx, start, GRANIT, 8, 12, 0.55, Enum.Material.Slate, 0.7, false)
+	local function ustaw(p: Vector3, pochyl: number, noga: number, obrot: number?)
+		local cf = CFrame.lookAt(p, p + kier) * CFrame.Angles(0, obrot or 0, 0) * CFrame.Angles(math.rad(pochyl), 0, 0)
+		for i, x in czesci do
+			local c = x[2]
+			if x[3] then -- nogi: przednie i tylne machają na zmianę
+				c = c * CFrame.Angles(math.rad(noga) * (if x[2].Position.Z < 0 then 1 else -1), 0, 0)
+			end
+			x[1].CFrame = cf * c
 		end
 	end
-	ustaw(0)
-	fx:dodaj({
+	local PODZIAL = 0.46 -- pierwszy sus: z Pasterza na ziemię; drugi: w cel
+	local polowa = start:Lerp(koniec, PODZIAL)
+	polowa = Vector3.new(polowa.X, g.Y + wys, polowa.Z)
+	local function lot(u: number)
+		if u < PODZIAL then
+			local v = u / PODZIAL
+			local p = start:Lerp(polowa, v)
+			return Vector3.new(p.X, start.Y + (polowa.Y - start.Y) * v * v + 1.1 * math.sin(math.pi * v) * (1 - v), p.Z), -8 + 26 * v, 40 * math.sin(v * math.pi)
+		end
+		local v = (u - PODZIAL) / (1 - PODZIAL)
+		local p = polowa:Lerp(koniec, v)
+		return Vector3.new(p.X, polowa.Y + 1.5 * math.sin(math.pi * v) * (1 - 0.35 * v), p.Z), 14 - 22 * math.sin(math.pi * math.min(v * 1.4, 1)) + 26 * v * v, -40 * math.sin(v * math.pi)
+	end
+	local wiek, faza, pylNa = 0, 1, false
+	ustaw(start, -8, 0)
+	return fx:dodaj({
 		krok = function(_, d)
 			wiek += d
-			local u = math.min(wiek / czas, 1)
-			ustaw(u)
-			if u >= 1 then
-				fx:kula(meta, hex("#F2F7FF"), 1.0 * s, 4.8 * s, 0.38, Enum.Material.SmoothPlastic, 0.4)
-				odpryski(fx, meta, { "#C9CCE0", "#B4B8D2", "#8E8AA8", "#4A4766" }, 11, 15 * s, 0.95 * s, Enum.Material.Slate, 0.9, false)
-				odpryski(fx, meta, SNIEG_HEX, 5, 10 * s, 0.6 * s, Enum.Material.SmoothPlastic, 0.7, false)
-				odpryski(fx, meta, { "#E09A2B" }, 1, 13 * s, 0.45 * s, Enum.Material.SmoothPlastic, 0.9, false) -- dzwonek odlatuje
-				krag(fx, g + Vector3.new(0, 0.12, 0), "#C9CCE0", 0.6 * s, 5.0 * s, 0.5, 0, 0.5)
+			if faza == 1 then
+				local u = math.min(wiek / math.max(czas, 0.05), 1)
+				local p, pochyl, noga = lot(u)
+				ustaw(p, pochyl, noga)
+				if u >= PODZIAL and not pylNa then
+					pylNa = true
+					fx:kula(polowa - Vector3.new(0, wys - 0.3, 0), hex("#F2F7FF"), 0.6, 2.4, 0.3, Enum.Material.SmoothPlastic, 0.45)
+					fx:iskry(polowa - Vector3.new(0, wys - 0.3, 0), SNIEG, 8, 9, 0.8, 24)
+				end
+				if u >= 1 then
+					faza, wiek = 2, 0
+				end
+				return true
+			end
+			if opcje.chybiony then -- chybiła: hamuje w śniegu i rozsypuje się
+				local u = wiek / 0.3
+				ustaw(koniec + kier * (1.6 * math.min(u, 1)) - Vector3.new(0, 0, 0), 6 + 10 * math.min(u, 1), 0, 0.5 * math.min(u, 1))
+				if u >= 1 then
+					odpryski(fx, koniec + kier * 1.6, { "#C9CCE0", "#B4B8D2", "#8E8AA8", "#4A4766" }, 10, 11, 0.8, Enum.Material.Slate, 0.8, false)
+					fx:kula(koniec + kier * 1.6, hex("#F2F7FF"), 0.8, 3.2, 0.3, Enum.Material.SmoothPlastic, 0.45)
+					return false
+				end
+				return true
+			end
+			-- trafiła: odbicie w tył (0,28 s), otrząśnięcie (0,3 s), rozsypka
+			if wiek < 0.28 then
+				local v = wiek / 0.28
+				ustaw(koniec - kier * (2.2 * (1 - (1 - v) ^ 2)) + Vector3.new(0, 1.0 * math.sin(math.pi * v), 0), 26 - 34 * v, 30 * math.sin(v * math.pi))
+			elseif wiek < 0.58 then
+				local v = (wiek - 0.28) / 0.3
+				ustaw(koniec - kier * 2.2, -8 + 8 * v, 0, 0.35 * math.sin(v * math.pi * 4) * (1 - v))
+			else
+				local p = koniec - kier * 2.2
+				fx:kula(p, hex("#F2F7FF"), 0.8, 3.6, 0.32, Enum.Material.SmoothPlastic, 0.45)
+				odpryski(fx, p, { "#C9CCE0", "#B4B8D2", "#8E8AA8", "#4A4766" }, 11, 12, 0.85, Enum.Material.Slate, 0.85, false)
+				odpryski(fx, p, SNIEG_HEX, 5, 9, 0.55, Enum.Material.SmoothPlastic, 0.7, false)
+				odpryski(fx, p, { "#E09A2B" }, 1, 12, 0.42, Enum.Material.SmoothPlastic, 0.9, false) -- dzwonek odlatuje
 				return false
 			end
 			return true
@@ -561,10 +786,413 @@ local function wOwca(fx, poz: Vector3, s: number)
 	})
 end
 
+-- Stone Sheep: uderzenie rogami — błysk, krąg, śnieg spod kota; kot pada na plecy (chyba że zablokował)
+local function wOwcaTrafienie(fx, poz: Vector3, s: number)
+	local g = ziemia(fx, poz, s)
+	local odNap = odNapastnika(fx, poz)
+	fx:kula(poz + odNap * 0.6, hex("#F2F7FF"), 0.8 * s, 3.4 * s, 0.24, Enum.Material.SmoothPlastic, 0.35)
+	krag(fx, g + Vector3.new(0, 0.12, 0), "#C9CCE0", 0.6 * s, 4.6 * s, 0.5, 0, 0.45)
+	odpryski(fx, poz + odNap * 0.6, GRANIT, 6, 12 * s, 0.5 * s, Enum.Material.Slate, 0.7, false)
+	fx:iskry(g + Vector3.new(0, 0.5, 0), SNIEG, 12, 11, 1.0 * s, 26)
+	local cel = aktorPrzy(fx, poz, false)
+	local czekaj = 0
+	fx:dodaj({
+		krok = function(_, d)
+			czekaj += 1
+			if czekaj < 2 then
+				return true -- klatka zwłoki: blok rysuje swój rozbłysk w tej samej chwili
+			end
+			if cel and not (fx.gorBlok and os.clock() - fx.gorBlok < 0.3) then
+				powalenie(fx, cel, -odNap, 0.32)
+			end
+			return false
+		end,
+	})
+end
+
+-- Summit Wind, wersja 2: Pasterz macha latarnią, a wiatr wychodzi z NIEJ i idzie za nią. Wstęgi wiatru (smugi po
+-- spirali), śnieg niesiony strumieniem, miękkie kłęby; po dojściu do celu wieje jeszcze chwilę.
+local function wiatrLatarni(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	opcje = opcje or {}
+	local nap = aktorPrzy(fx, do_, true)
+	local lat = zaczep(nap, "Punkt_Pocisk")
+	local function zrodlo(): Vector3
+		return if lat and lat.Parent then lat.WorldPosition else od
+	end
+	local cel = if opcje.chybiony then do_ + (do_ - od).Unit * 6 + Vector3.new(0, 1.2, 0) else do_
+	local DMIE = 0.35 -- ile wieje po dojściu czoła
+	local calosc = czas + DMIE
+	fx:kula(od, hex("#2FB4EE"), 0.7, 2.8, 0.3, Enum.Material.SmoothPlastic, 0.3)
+	fx:iskry(od, SNIEG, 8, 10, 0.9, 6)
+	-- płomień latarni: błękitna kula przy latarni, pulsuje, póki wieje
+	local plomien = fx:czesc({ Name = "PlomienLatarni", Shape = Enum.PartType.Ball, Size = Vector3.one, Color = hex("#2FB4EE"), Material = Enum.Material.SmoothPlastic,
+		Transparency = 0.2 })
+	-- śnieg niesiony wiatrem: emiter przy latarni, zwrócony w cel
+	local nosnik = fx:czesc({ Name = "WiatrNosnik", Size = Vector3.new(1.2, 0.2, 1.2), Transparency = 1 })
+	local dl = (cel - od).Magnitude
+	local snieg = fx:emiter(nosnik, { Color = ColorSequence.new(hex("#FFFFFF"), hex("#9EDCF8")), Rate = 110, Lifetime = NumberRange.new(0.38, 0.5),
+		Speed = NumberRange.new(dl / 0.5, dl / 0.4), SpreadAngle = Vector2.new(11, 11), Acceleration = Vector3.new(0, -2, 0),
+		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.18), NumberSequenceKeypoint.new(0.5, 0.42), NumberSequenceKeypoint.new(1, 0.1) }),
+		Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.8, 0.2), NumberSequenceKeypoint.new(1, 1) }),
+		Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-200, 200), LightEmission = 0.1, Texture = "rbxasset://textures/particles/smoke_main.dds" })
+	-- wstęgi: niewidzialne nośniki lecą po spirali wokół osi strumienia i ciągną smugi
+	local wstegi = {}
+	local KOL = { hex("#2FB4EE"), hex("#F2F7FF"), hex("#5CC8F0") }
+	for i = 1, 10 do
+		local p = fx:czesc({ Name = "WstegaWiatru", Size = Vector3.new(0.1, 0.1, 0.1), Transparency = 1 })
+		local t = fx:trail(p, Vector3.new(0, 0.5, 0), Vector3.new(0, -0.5, 0), KOL[(i - 1) % 3 + 1], 0.34, 1.0)
+		t.LightEmission = 0.15
+		t.Enabled = false
+		wstegi[i] = { p = p, t = t, start = (i - 1) * calosc * 0.085, faza = i * 2.4, r = 0.5 + 0.22 * (i % 3), lot = 0.42, obroty = if i % 2 == 0 then 1.6 else -1.3 }
+	end
+	local wiek, nast = 0, 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local zr = zrodlo()
+			local os_ = cel - zr
+			local jedn = if os_.Magnitude > 1e-3 then os_.Unit else Vector3.zAxis
+			local bok = jedn:Cross(Vector3.yAxis)
+			bok = if bok.Magnitude > 1e-3 then bok.Unit else Vector3.xAxis
+			local gora = bok:Cross(jedn)
+			local czolo = math.min(wiek / math.max(czas, 0.05), 1)
+			local wieje = wiek < calosc
+			plomien.CFrame = CFrame.new(zr)
+			plomien.Size = Vector3.one * (if wieje then 2.1 + 0.45 * math.sin(wiek * 38) else math.max(1.5 * (1 - (wiek - calosc) / 0.2), 0.05))
+			nosnik.CFrame = CFrame.lookAt(zr, cel) * CFrame.Angles(-math.pi / 2, 0, 0)
+			snieg.Enabled = wieje
+			for _, w in wstegi do
+				local t = (wiek - w.start) / w.lot
+				if t >= 0 and t <= 1 then
+					local kat = w.faza + t * w.obroty * 2 * math.pi
+					local r = w.r * (0.3 + 1.9 * t)
+					w.p.CFrame = CFrame.new(zr:Lerp(cel, t) + (bok * math.cos(kat) + gora * math.sin(kat) * 0.8) * r)
+					w.t.Enabled = true
+				elseif t > 1 then
+					w.t.Enabled = false
+				end
+			end
+			nast -= d
+			while wieje and nast <= 0 do
+				nast += 0.05
+				for _, w in { czolo * los:NextNumber(0.75, 1), czolo * los:NextNumber(0.15, 0.7) } do
+					local r = 0.2 + 1.5 * w
+					local p = zr:Lerp(cel, w) + bok * los:NextNumber(-r, r) + gora * los:NextNumber(-r, r) * 0.7
+					fx:kula(p, KOL[los:NextInteger(1, 3)], 0.7 + 0.9 * w, 1.6 + 2.2 * w, 0.4, Enum.Material.SmoothPlastic, 0.3)
+				end
+			end
+			return wiek < calosc + 0.45
+		end,
+		zniszcz = function()
+			plomien:Destroy()
+			nosnik:Destroy()
+			for _, w in wstegi do
+				w.p:Destroy()
+			end
+		end,
+	})
+end
+
+------------------------------------------------------------------ Yeti i świstak, wersja 2 (Paweł 21.12)
+-- ostrosłup z czterech klinów narożnych (wierzchołek klina: +X, −Z) — prawdziwy, ostry sopel; ściany na zmianę w dwóch
+-- odcieniach, żeby w dziennym świetle było widać krawędzie
+local SOPLE = { { "#2FB4EE", "#9EDCF8" }, { "#5CC8F0", "#DDF4FF" } }
+local function ostroslup(fx, jasny: boolean)
+	local kol = SOPLE[if jasny then 2 else 1]
+	local cz = {}
+	for k = 1, 4 do
+		cz[k] = fx:czesc({ Klasa = "CornerWedgePart", Name = "SopelZiemi", Size = Vector3.new(0.1, 0.1, 0.1), Color = hex(kol[k % 2 + 1]),
+			Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+	end
+	return cz, function(baza: CFrame, w: number, h: number, tr: number)
+		for k, p in cz do
+			p.Size = Vector3.new(w, h, w)
+			p.CFrame = baza * CFrame.Angles(0, (k - 1) * math.pi / 2, 0) * CFrame.new(-w / 2, h / 2, w / 2)
+			p.Transparency = tr
+		end
+	end
+end
+
+-- sopel wysuwający się z ziemi (wpis dla `wyrastanie`): pochylony w stronę `kier`, u podstawy kopczyk śniegu;
+-- gdy wyskakuje, sypie śniegiem
+local function sopelZiemi(fx, lista, g: Vector3, kier: Vector3, W: number, H: number, pochyl: number, opoz: number, jasny: boolean)
+	local cz, ustaw = ostroslup(fx, jasny)
+	local os_ = Vector3.yAxis:Cross(kier)
+	os_ = if os_.Magnitude > 1e-3 then os_.Unit else Vector3.xAxis
+	local baza = CFrame.new(g - Vector3.new(0, 0.25, 0)) * CFrame.fromAxisAngle(os_, math.rad(pochyl)) * CFrame.Angles(0, los:NextNumber(0, 1.5), 0)
+	local snieg = fx:czesc({ Name = "SniegSopla", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.05, Color = hex("#F2F7FF"), Material = Enum.Material.SmoothPlastic,
+		Transparency = 1 })
+	local czesci = table.clone(cz)
+	table.insert(czesci, snieg)
+	local wyskoczyl = false
+	table.insert(lista, { czesci = czesci, opoz = opoz, ustaw = function(k: number, zanik: number)
+		local kk = math.max(k, 0)
+		local tr = if k <= 0 then 1 else zanik
+		ustaw(baza, W * (0.5 + 0.5 * math.min(kk, 1)), math.max(H * kk, 0.05), tr)
+		snieg.Size = Vector3.one * math.max(W * 2.0 * math.min(kk, 1), 0.05)
+		snieg.CFrame = CFrame.new(g - Vector3.new(0, W * 0.5, 0))
+		snieg.Transparency = tr
+		if k > 0 and not wyskoczyl then
+			wyskoczyl = true
+			fx:iskry(g + Vector3.new(0, 0.3, 0), SNIEG, 3, 7, 0.7, 22)
+		end
+	end })
+end
+
+-- Frost Breath, wersja 2: mroźny oddech idzie z paszczy yeti nisko nad ziemią, a za jego czołem z ziemi wysuwają się
+-- sople — coraz większe, rzędem aż pod cel. Strumień: mgła szronu, płatki śniegu, miękkie kłęby; na ziemi zostaje szron.
+local function oddechSople(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+	opcje = opcje or {}
+	local nap = aktorPrzy(fx, do_, true)
+	local paszcza = zaczep(nap, "Punkt_Pocisk")
+	local function zrodlo(): Vector3
+		return if paszcza and paszcza.Parent then paszcza.WorldPosition else od
+	end
+	local plaski = (do_ - od) * Vector3.new(1, 0, 1)
+	local kier = if plaski.Magnitude > 1e-3 then plaski.Unit else Vector3.zAxis
+	local bok = kier:Cross(Vector3.yAxis)
+	local gc = ziemia(fx, do_, 1)
+	local dyst = math.max(plaski.Magnitude, 2.5)
+	local g0 = Vector3.new(od.X, gc.Y, od.Z) + kier * 1.2
+	-- przy trafieniu rząd kończy się tuż przed celem (grono pod celem robi wybuch „szron”); przy uniku idzie dalej
+	local dlugosc = math.max(dyst - 1.2 + (if opcje.chybiony then 4 else -1.1), 1.5)
+	local cel = (if opcje.chybiony then g0 + kier * dlugosc else gc) + Vector3.new(0, 0.9, 0)
+	local DMIE = 0.4 -- ile dmucha po dojściu czoła
+	local calosc = czas + DMIE
+	fx:kula(od, hex("#DDEFFC"), 0.8, 3.0, 0.28, Enum.Material.SmoothPlastic, 0.35)
+	local nosnik = fx:czesc({ Name = "OddechNosnik", Size = Vector3.new(1.3, 0.2, 1.3), Transparency = 1 })
+	local dl = (cel - od).Magnitude
+	local mgla = fx:emiter(nosnik, { Color = ColorSequence.new(hex("#FFFFFF"), hex("#8FD6F7")), Rate = 80, Lifetime = NumberRange.new(0.5, 0.62),
+		Speed = NumberRange.new(dl / 0.62, dl / 0.5), SpreadAngle = Vector2.new(12, 12), Acceleration = Vector3.new(0, -1, 0),
+		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(0.6, 1.5), NumberSequenceKeypoint.new(1, 0.9) }),
+		Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(0.7, 0.55), NumberSequenceKeypoint.new(1, 1) }),
+		Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-120, 120), LightEmission = 0.1, Texture = "rbxasset://textures/particles/smoke_main.dds" })
+	local platki = fx:emiter(nosnik, { Color = ColorSequence.new(hex("#FFFFFF")), Rate = 70, Lifetime = NumberRange.new(0.45, 0.6),
+		Speed = NumberRange.new(dl / 0.6, dl / 0.45), SpreadAngle = Vector2.new(17, 17), Acceleration = Vector3.new(0, -6, 0),
+		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.16), NumberSequenceKeypoint.new(1, 0.08) }),
+		Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.8, 0.1), NumberSequenceKeypoint.new(1, 1) }),
+		Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-300, 300), LightEmission = 0.1, Texture = "rbxasset://textures/particles/smoke_main.dds" })
+	-- rząd sopli i szron na ziemi: każdy wyskakuje, gdy dojdzie do niego czoło oddechu
+	local lista = {}
+	local N = math.clamp(math.floor(dlugosc / 1.2), 3, 8)
+	for i = 1, N do
+		local t = i / N
+		local p = g0 + kier * dlugosc * t + bok * los:NextNumber(-0.4, 0.4)
+		local op = czas * (1.2 + dlugosc * t) / dyst - 0.06
+		sopelZiemi(fx, lista, p, kier, 0.65 + 0.5 * t, 1.7 + 2.2 * t, los:NextNumber(10, 22), op, i % 2 == 0)
+		if i % 2 == 1 then
+			local zn = if i % 4 == 1 then 1 else -1
+			sopelZiemi(fx, lista, p + bok * zn * (0.8 + 0.3 * t) - kier * 0.3, (kier + bok * zn * 1.2).Unit, 0.42 + 0.3 * t, 0.9 + 1.1 * t,
+				los:NextNumber(18, 30), op + 0.05, i % 4 == 1)
+		end
+		local sz = fx:czesc({ Name = "SzronZiemi", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.08, 0.1, 0.1), Color = hex("#DDEFFC"),
+			Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+		local sr = 2.4 + 1.5 * t
+		table.insert(lista, { czesci = { sz }, opoz = op - 0.06, ustaw = function(k: number, zanik: number)
+			local d = math.max(sr * math.clamp(k, 0, 1), 0.05)
+			sz.Size = Vector3.new(0.08, d, d)
+			sz.CFrame = CFrame.new(p + Vector3.new(0, 0.06, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+			sz.Transparency = if k <= 0 then 1 else 0.3 + 0.7 * zanik
+		end })
+	end
+	wyrastanie(fx, lista, 0.2, 0.8, 0.35)
+	local KOL = { hex("#CFEAFB"), hex("#9EDCF8"), hex("#F2F7FF"), hex("#6CCBF2") }
+	local wiek, nast = 0, 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local zr = zrodlo()
+			local os_ = cel - zr
+			local jedn = if os_.Magnitude > 1e-3 then os_.Unit else Vector3.zAxis
+			local b2 = jedn:Cross(Vector3.yAxis)
+			b2 = if b2.Magnitude > 1e-3 then b2.Unit else Vector3.xAxis
+			local gora = b2:Cross(jedn)
+			local czolo = math.min(wiek / math.max(czas, 0.05), 1)
+			local dmie = wiek < calosc
+			nosnik.CFrame = CFrame.lookAt(zr, cel) * CFrame.Angles(-math.pi / 2, 0, 0)
+			mgla.Enabled = dmie
+			platki.Enabled = dmie
+			nast -= d
+			while dmie and nast <= 0 do
+				nast += 0.045
+				for _, w in { czolo * los:NextNumber(0.8, 1), czolo * los:NextNumber(0.1, 0.75) } do
+					local r = 0.15 + 1.2 * w
+					local p = zr:Lerp(cel, w) + b2 * los:NextNumber(-r, r) + gora * los:NextNumber(-r, r) * 0.6
+					fx:kula(p, KOL[los:NextInteger(1, 4)], 0.6 + 0.8 * w, 1.4 + 2.0 * w, 0.42, Enum.Material.SmoothPlastic, 0.3)
+				end
+			end
+			return wiek < calosc + 0.7
+		end,
+		zniszcz = function()
+			nosnik:Destroy()
+		end,
+	})
+end
+
+-- trafienie Frost Breath: szczęki z sopli zamykają się wokół celu (sześć sopli pochylonych do środka), szron na ziemi,
+-- odłamki lodu i śnieg
+local function wSzronSople(fx, poz: Vector3, s: number)
+	local g = ziemia(fx, poz, s)
+	fx:kula(poz, hex("#DDEFFC"), 1.0 * s, 4.4 * s, 0.34, Enum.Material.SmoothPlastic, 0.45)
+	local lista = {}
+	for i = 1, 6 do
+		local kat = (i + 0.5) / 6 * 2 * math.pi + los:NextNumber(-0.2, 0.2)
+		local na = Vector3.new(math.cos(kat), 0, math.sin(kat))
+		local r = los:NextNumber(1.5, 1.9) * s
+		sopelZiemi(fx, lista, g + na * r, -na, los:NextNumber(0.6, 0.85) * s, los:NextNumber(1.9, 3.0) * s, los:NextNumber(4, 9), i * 0.02, i % 2 == 0)
+	end
+	local sz = fx:czesc({ Name = "SzronZiemi", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.08, 0.1, 0.1), Color = hex("#DDEFFC"),
+		Material = Enum.Material.SmoothPlastic, Transparency = 1 })
+	table.insert(lista, { czesci = { sz }, opoz = 0, ustaw = function(k: number, zanik: number)
+		local d = math.max(5.4 * s * math.clamp(k, 0, 1), 0.05)
+		sz.Size = Vector3.new(0.08, d, d)
+		sz.CFrame = CFrame.new(g + Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+		sz.Transparency = if k <= 0 then 1 else 0.3 + 0.7 * zanik
+	end })
+	wyrastanie(fx, lista, 0.16, 0.85, 0.35)
+	odpryski(fx, poz, LOD, 8, 12 * s, 0.5 * s, Enum.Material.Glass, 0.7, true)
+	krag(fx, g + Vector3.new(0, 0.12, 0), "#DDEFFC", 0.5 * s, 4.4 * s, 0.55, 0, 0.35)
+	fx:iskry(poz, SNIEG, 12, 9, 0.9 * s, 16)
+end
+
+-- Piercing Whistle, wersja 2: gwizd leci z pyszczka pierścieniami dźwięku w stronę przeciwnika, odbija się echem od gór
+-- i wraca do świstaka — dopiero wtedy siada na nim wzmocnienie (krąg u stóp i pierścienie zaciskające się w górę).
+local function aGwizdEcho(fx, poz: Vector3, s: number)
+	local ja = aktorPrzy(fx, poz, false)
+	local pysk = zaczep(ja, "Punkt_Pocisk")
+	local od = if pysk then pysk.WorldPosition else poz + Vector3.new(0, 0.8 * s, 0)
+	local kier = odNapastnika(fx, poz) -- najdalszy aktor sceny = przeciwnik
+	local daleko = od + kier * 6.5 * s + Vector3.new(0, 2.4 * s, 0)
+	local KOL = { "#F2F7FF", LOD_KRAG, "#B4E6FA", LOD_KRAG }
+	fx:kula(od, hex("#F2F7FF"), 0.3 * s, 1.4 * s, 0.16, Enum.Material.SmoothPlastic, 0.3)
+	for i = 1, 4 do
+		pierscienLot(fx, od + kier * 0.3, daleko, KOL[i], 0.25 * s, (0.9 + 0.4 * i) * s, 0.44, (i - 1) * 0.07, 0.34 * s)
+	end
+	-- echo: mniejsze pierścienie wracają i zbiegają się na świstaku
+	for i = 1, 3 do
+		pierscienLot(fx, daleko, poz, if i == 2 then "#F2F7FF" else LOD_KRAG, (2.1 - 0.3 * i) * s, 0.45 * s, 0.4, 0.52 + (i - 1) * 0.09, 0.26 * s)
+	end
+	local g = ziemia(fx, poz, s) + Vector3.new(0, 0.12, 0)
+	local wiek = 0
+	fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			if wiek < 0.95 then
+				return true
+			end
+			krag(fx, g, LOD_KRAG, 0.3 * s, 3.2 * s, 0.5, 0, 0.4)
+			for i = 1, 3 do
+				krag(fx, g + Vector3.new(0, 0.7 * i * s, 0), if i == 2 then "#F2F7FF" else "#B4E6FA", 1.7 * s, (1.15 - 0.22 * i) * s, 0.42, (i - 1) * 0.08, 0.3)
+			end
+			fx:kula(poz, hex("#B4E6FA"), 0.6 * s, 2.6 * s, 0.24, Enum.Material.SmoothPlastic, 0.45)
+			fx:iskry(poz + Vector3.new(0, 0.6 * s, 0), { hex("#F2F7FF"), hex("#B4E6FA"), hex(LOD_KRAG) }, 9, 6, 0.7 * s, 5)
+			return false
+		end,
+		zniszcz = function() end,
+	})
+end
+
+------------------------------------------------------------------ świstak: nora przy uniku
+local GRUDY = { "#7C819C", "#5B6079", "#F2F7FF", "#454A63" }
+-- nora: ciemny otwór w ziemi i wał z grud granitu i śniegu, wyrasta sprężyście; zamknij() zasypuje ją z powrotem
+local function nora(fx, g: Vector3, s: number)
+	local dol = fx:czesc({ Name = "NoraGor", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.14, 0.1, 0.1), Color = hex("#23263A"),
+		Material = Enum.Material.SmoothPlastic })
+	local grudy = {}
+	for i = 1, 9 do
+		local kat = i / 9 * 2 * math.pi + los:NextNumber(-0.2, 0.2)
+		local snieg = i % 3 == 0
+		local p = fx:czesc({ Name = "GrudaNory", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.05, Color = hex(if snieg then "#F2F7FF" else GRUDY[i % 2 + 1]),
+			Material = if snieg then Enum.Material.SmoothPlastic else Enum.Material.Slate })
+		grudy[i] = { p = p, poz = g + Vector3.new(math.cos(kat), 0, math.sin(kat)) * 1.45 * s + Vector3.new(0, 0.1, 0), w = los:NextNumber(0.75, 1.15) * s, opoz = i * 0.01 }
+	end
+	local wiek, zamyka = 0, nil
+	fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			local z = if zamyka then math.clamp((wiek - zamyka) / 0.4, 0, 1) else 0
+			local sr = math.max(2.7 * s * sprezyscie(wiek / 0.16) * (1 - z * z), 0.05)
+			dol.Size = Vector3.new(0.14, sr, sr)
+			dol.CFrame = CFrame.new(g + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+			for _, gr in grudy do
+				local w = math.max(gr.w * sprezyscie((wiek - gr.opoz) / 0.2) * (1 - z * z), 0.05)
+				gr.p.Size = Vector3.one * w
+				gr.p.CFrame = CFrame.new(gr.poz)
+			end
+			return z < 1 and wiek < 6
+		end,
+		zniszcz = function()
+			dol:Destroy()
+			for _, gr in grudy do
+				gr.p:Destroy()
+			end
+		end,
+	})
+	return { zamknij = function()
+		zamyka = zamyka or wiek
+	end }
+end
+
+local function ziemiaWGore(fx, g: Vector3, s: number)
+	odpryski(fx, g + Vector3.new(0, 0.3, 0), GRUDY, math.floor(8 * s), 11 * s, 0.5 * s, Enum.Material.Slate, 0.65, false)
+	fx:kula(g + Vector3.new(0, 0.4, 0), hex("#F2F7FF"), 0.8 * s, 2.8 * s, 0.3, Enum.Material.SmoothPlastic, 0.4)
+	fx:iskry(g + Vector3.new(0, 0.3, 0), SNIEG, 6, 8, 0.8 * s, 24)
+end
+
+-- strażnik nory: patrzy na świstaka w scenie; gdy klip uniku wciąga go pod ziemię, w tym miejscu otwiera się nora
+-- i leci ziemia, druga nora tam, gdzie wygląda obok; po powrocie obie się zasypują. Bez zmian we wspólnym silniku.
+local function straznikNory(fx)
+	local stan = {}
+	fx:dodaj({
+		krok = function()
+			for _, m in fx.folder:GetChildren() do
+				if m:IsA("Model") and string.find(m.Name, "swistak_skalnik", 1, true) then
+					local cialo, korzen = m:FindFirstChild("Cialo"), m:FindFirstChild("HumanoidRootPart")
+					if cialo and korzen then
+						local st = stan[m]
+						if not st then
+							local ok, cf, rozm = pcall(m.GetBoundingBox, m)
+							st = { y0 = cialo.Position.Y - korzen.Position.Y, dno = if ok then cf.Position.Y - rozm.Y / 2 else korzen.Position.Y - 1, pod = false }
+							stan[m] = st
+						end
+						local dy = cialo.Position.Y - korzen.Position.Y - st.y0
+						local xz = Vector3.new(cialo.Position.X, st.dno, cialo.Position.Z)
+						if not st.pod and dy < -1.7 then
+							st.pod, st.dol, st.posA, st.B = true, dy, xz, nil
+							st.A = nora(fx, xz, 1)
+							ziemiaWGore(fx, xz, 1)
+						elseif st.pod then
+							if dy > -0.6 then
+								st.pod = false
+								ziemiaWGore(fx, xz, 0.7)
+								st.A.zamknij()
+								if st.B then
+									st.B.zamknij()
+								end
+							elseif not st.B and (xz - st.posA).Magnitude > 0.9 and dy > st.dol + 0.5 then
+								st.B = nora(fx, xz, 0.9)
+								ziemiaWGore(fx, xz, 0.7)
+							end
+							st.dol = math.min(st.dol, dy)
+						end
+					end
+				end
+			end
+			return true
+		end,
+		zniszcz = function() end,
+	})
+end
+
+-- wołane raz na walkę (owinięte Efekty.nowe tego klienta)
+function M.nowaWalka(fx)
+	straznikNory(fx)
+end
+
 ------------------------------------------------------------------ rejestracja
-M.POCISKI = { sopel = sopel, oddech = oddech, wiatr = wiatr }
-M.WYBUCHY = { lod_gor = wLod, szron = wSzron, granit = wGranit, dzwon = wDzwon, dzwon_wielki = wDzwonWielki, krysztal = wKrysztal,
-	gwizd = aGwizd, zaspa = wZaspa, sniezny_glaz = wSnieznyGlaz, owca = wOwca }
+M.POCISKI = { sopel = sopel, oddech = oddechSople, wiatr = wiatrLatarni, fala_dzwonu = falaDzwonu, owca_bieg = owcaBieg }
+M.WYBUCHY = { lod_gor = wLod, szron = wSzronSople, granit = wGranit, dzwon = wDzwon, dzwon_wielki = wDzwonFala, krysztal = wKrysztal,
+	gwizd = aGwizdEcho, zaspa = wZaspa, sniezny_glaz = wSnieznyGlaz, owca = wOwcaTrafienie }
 M.WYGLADY = {}
 
 -- dziennik do prób: atrybut OstatnieEfektyGor kontenera walki = „nazwa@czas gry;…” (workspace.DistributedGameTime)
@@ -590,6 +1218,28 @@ function M.zarejestruj(Efekty)
 	end
 	for k, f in M.WYGLADY do
 		Efekty.WYGLADY[k] = zDziennikiem(k, f)
+	end
+	-- blok celu zostawia znak czasu: zablokowana owca nie powala
+	local blok = Efekty.WYBUCHY.blok
+	if blok and not Efekty.gorBlokOwiniety then
+		Efekty.gorBlokOwiniety = true
+		Efekty.WYBUCHY.blok = function(fx, ...)
+			fx.gorBlok = os.clock()
+			return blok(fx, ...)
+		end
+	end
+	-- raz na walkę: strażnik nory świstaka (Efekty.nowe owinięte tylko u tego klienta)
+	if not Efekty.gorNoweOwiniete then
+		Efekty.gorNoweOwiniete = true
+		local nowe = Efekty.nowe
+		Efekty.nowe = function(folder, U)
+			local fx = nowe(folder, U)
+			local ok, blad = pcall(M.nowaWalka, fx)
+			if not ok then
+				warn("[GoryWalka] nowaWalka: " .. tostring(blad))
+			end
+			return fx
+		end
 	end
 	return true
 end

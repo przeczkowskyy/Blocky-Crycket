@@ -2845,3 +2845,22 @@ Gra: bc
 
 Szczegóły: opis w [[Góry — plan krainy (propozycja)]] §5, §6 i „Szkice (stan)”; źródła `swiat/jajka_candy/tekstura_gory.py`, `gniazdo_gory.py`, `swiat/postacie/pety_gor_candy.py`. Klipy petów i scenka wyklucia powstają w tym czasie na tych modelach; zmiana bryły po ocenie może wymagać poprawki klipów.
 **Odpowiedź:**
+
+## 267. Paweł: orzeł zamiast kopczyka w Górach — pasuje?
+- Windcairn wypada (D-316). Szkic zastępcy: **Galewing Eagle** (Orzeł Wichroskrzydły), Mag z Windy Pass — plansza `swiat/gory_potwory/podglad/orzel.jpg`.
+- (a) orzeł zostaje — agent robi klipy i efekty (wiatr ze skrzydeł, pióra z sopli), potem pyta o „tak” na wgranie siatki.
+- (b) orzeł ze zmianami — wskazać jakimi.
+- (c) inne zwierzę albo stwór — wskazać (np. kozica, sowa śnieżna, żywa lawina).
+Gra: bc
+
+Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżną głowę, dziób z brązu i szal z trójkątnych chorągiewek; 12 kości, 6,6 studa (`swiat/gory_potwory/orzel_wichroskrzydly.py`). Rola bez zmian: Mag, spowalnia i ogłusza (`lodowy_pocisk`, `uscisk_korzeni`), poziomy 77–83. Do czasu odpowiedzi kopczyk zostaje w Studio i w próbnych walkach. Po wyborze trzeba też przemianować set Maga „Windcairn Robes” i składnik „Humming Pebble”.
+**Odpowiedź:**
+
+## 268. Paweł: umiejętności Gór w wersji 2 — co zmienić?
+- Filmy z próbnych walk: `swiat/gory_potwory/podglad/efekty_<id>.mp4` (Pasterz, świstak, yeti, baran), wysłane na telefon 21.12. (a) zostają; (b) wskazać umiejętność i co poprawić.
+- **Bell Toll:** fala bije obrażenia i ogłusza, tak jak dotąd w silniku (Pasterz ma już osobny sygnał dzwonem). (a) zostaje; (b) ma dawać Pasterzowi wzmocnienie.
+- **Silnik walki (wspólny):** powalenie kota przez owcę, nora przy uniku świstaka i style „z miejsca” są dziś tylko w próbnej warstwie Studio. (a) przenieść do silnika przy warstwie gry; (b) zostawić jako pokaz.
+Gra: bc
+
+Szczegóły: co zmienione względem wersji 1 — [[Góry — plan krainy (propozycja)]] („Szkice (stan)”, wpis 21.12 „umiejętności, wersja 2”). W próbnej warstwie umiejętności Pasterza i Frost Breath yeti grają w stylu „pocisk” (potwór stoi w miejscu, klip wypuszcza efekt w klatce 13); w grze potrzebne będą własne wpisy umiejętności Gór w `Choreografie.luau` albo zgoda na zmianę stylu dla aktora. Pod próbną walką stoi tymczasowa posadzka — Góry nie mają jeszcze areny walk.
+**Odpowiedź:**

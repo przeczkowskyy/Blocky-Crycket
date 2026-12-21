@@ -1,0 +1,24 @@
+{
+ "id": "r-20261221-185230-ad6b",
+ "tytul": "Góry: umiejętności potworów w wersji 2 i szkic orła zamiast kopczyka",
+ "opis_md": "Polecenie Pawła z 21.12: dopracować umiejętności potworów Gór i wymienić kopczyk.\n\n**Co się zmieniło (filmy w załączniku i w `swiat/gory_potwory/podglad/efekty_<id>.mp4`):**\n- **Pasterz — Bell Toll:** bije kosturem w ziemię, dzwon się kołysze, po ziemi idzie fala, z dzwonu lecą pierścienie dźwięku.\n- **Pasterz — Stone Sheep:** owca wyskakuje z Pasterza i bodzie; kot pada na plecy i wstaje.\n- **Pasterz — Summit Wind:** wiatr wychodzi z machanej latarni.\n- **Świstak:** gwizd leci pierścieniami i wraca echem; przy uniku nurkuje w norę i wygląda obok.\n- **Yeti — Frost Breath:** oddech po ziemi, za nim rząd sopli z ziemi, pod kotem szczęki z sopli.\n- **Baran:** poprawione klipy ataków.\n\n**Kopczyk:** wypada (D-316). Szkic zastępcy — Galewing Eagle — w załączonym zrzucie; pytanie 267.\n\nDo oceny: pytania 267 i 268. Nic nowego nie wgrane do Roblox; wspólny silnik walki bez zmian.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-21T18:52:30+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Góry — plan krainy (propozycja)",
+   "etykieta": "Góry — plan krainy (propozycja)"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "pytanie": "Umiejętności w wersji 2 zostają (pytanie 268)? Orzeł zamiast kopczyka pasuje (pytanie 267)?",
+ "gra": "bc"
+}

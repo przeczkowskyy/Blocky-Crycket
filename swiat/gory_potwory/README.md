@@ -1,12 +1,13 @@
 # Potwory Gór — szkice (Blender, bez Higgsfielda)
 
-Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026); cztery potwory przyjęte po poprawkach (D-315); klipy czterech potworów — wersja 1 do oceny**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozycja).md` (§3). W grze i w Studio tego nie ma.
+Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026); cztery potwory przyjęte po poprawkach (D-315); klipy — wersja 1; umiejętności — wersja 2 do oceny (21.12); Windcairn do wymiany (D-316), szkic zastępcy: Galewing Eagle**. Opis krainy: `B&C/Gra/Góry — plan krainy (propozycja).md` (§3). W grze i w Studio tego nie ma.
 
 | Plik | Co |
 |---|---|
 | `podglad/straznik.jpg` | Kamienny Pasterz: przód, bok, tył i jedna skala z kotem oraz Strażnikiem Pustyni |
 | `podglad/potwory.jpg` | Cztery potwory: przód, tył i jedna skala z kotem oraz Pasterzem |
 | `baran_dzwonnik.py`, `swistak_skalnik.py`, `kopczyk_wichrow.py`, `yeti_szronobrody.py` | Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti: `zbuduj()` zwraca `Stwor`; bez klipów |
+| `orzel_wichroskrzydly.py`, `podglad/orzel.jpg` | Galewing Eagle — szkic zastępcy kopczyka (D-316, propozycja): model bez klipów; plansza z `render.py orzel` |
 | `kamienny_pasterz.py` | model: `zbuduj()` zwraca `Stwor` (18 kości, zaczepy, bryły); bez klipów |
 | `granit.py` | własny język brył rodziny Gór: `glaz`, `turnia`, `lupek`, `dachowka`, `podmuch`, `sopel`, `runa`, `slepia`, `czapa`, `dzwon` i paleta |
 | `klipy/<id>.py` | klipy potwora: `dodaj(p)`, `CHWILE` (klatki trafień), `KROK_STUDY` (studów na cykl chodu); `klipy/narzedzia.py` — krzywe, poza z warstw, zapis klucza co klatkę |
@@ -63,10 +64,14 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 
 - W Play (tylko Studio) przy potworze na szkicu pasa jest przycisk „Fight”. Walka idzie na prawdziwym silniku i odtwarzaczu, bez łupu i zapisu.
 - `walka.py` → `POTWORY`: baza z Lasu, klasa, poziom, modyfikatory i wygląd umiejętności (`um`: umiejętność silnika → klip i nazwy efektów). Liczby są robocze (`K_KRAINY = 1.3`).
-- `EfektyGor.luau`: pociski `sopel`, `oddech`, `wiatr`; wybuchy `lod_gor`, `szron`, `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca`; aura `gwizd`. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
+- `EfektyGor.luau`: pociski `sopel`, `oddech` (oddech yeti i rząd sopli z ziemi), `wiatr` (z latarni Pasterza), `fala_dzwonu`, `owca_bieg`; wybuchy `lod_gor`, `szron` (szczęki z sopli), `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca` (powala cel); aura `gwizd` (z echem); `M.nowaWalka(fx)` — strażnik nory świstaka przy uniku. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
 - Podgląd efektu bez Play: `do_gry/podglad_efektu.luau` (wiersz `USTAW`, tryb Edit; na końcu `usun = true`).
 - Próba w Play w czasie ręcznym: `do_gry/proba_skan.luau` (lista umiejętności potwora w walce) i `do_gry/proba_krok.luau` (przewiń do chwili τ i podaj kamerę do zrzutu), oba w datamodelu Client. Ziarno walki: atrybut `ZiarnoTestowe` na `Workspace/GoryWalka` po stronie serwera. Konsola Studio dostaje z `require` osobną kopię modułów, dlatego sceną steruje uchwyt `Proba`.
 - Zmiana efektu wymaga `wdroz.py walka` w Edit i nowego Play.
+- **Umiejętność „z miejsca”** (potwór nie podbiega): w `walka.py` wpis z `"styl": "pocisk"` i własnym pociskiem; klip musi wypuszczać efekt w klatce 13 (`CHWILE`), bo silnik wyrównuje tę klatkę do ok. 0,4 s i przyspiesza dłuższy zamach nawet 2,5 raza. `predkosc` 12–16 daje lot 0,6–0,7 s. `"odstep": n` w `POTWORY` odsuwa potwora od gracza o n studów.
+- Efekt, który ma wychodzić z potwora przez cały czas (wiatr z latarni, oddech), czyta co klatkę zaczep `Punkt_Pocisk` napastnika (`aktorPrzy`, `zaczep`).
+- Powalenie celu (`powalenie`) i nora (`straznikNory`) działają w kroku efektów, po pozach i klipach sceny — nie zmieniają wspólnego silnika. Do gry trzeba je przenieść do silnika (pytanie 268).
+- `WalkaKlient` stawia pod sceną tymczasową posadzkę w modelu areny (odtwarzacz chowa obce części w pudle sceny); zniknie, gdy Góry dostaną arenę walk.
 
 ## Do zrobienia
-Ocena klipów i efektów przez Pawła i poprawki; liczby potworów i własna arena walk (warstwa gry); kolory potworów pod światło gry; film Pasterza bez nowego klipu `unik`.
+Ocena klipów i umiejętności w wersji 2 przez Pawła (pytanie 268); zastępca kopczyka: klipy, efekty, wgranie po „tak” (pytanie 267); liczby potworów i własna arena walk (warstwa gry); kolory potworów pod światło gry; film Pasterza bez nowego klipu `unik`.

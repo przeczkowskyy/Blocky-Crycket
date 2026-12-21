@@ -24,7 +24,12 @@ tags: [produkcja, zadania]
   - [x] Klipy Kamiennego Pasterza, wersja 1 (10 klipów, film `klipy_kamienny_pasterz.mp4`) · agent Pawła · ✅ 2026-12-21
   - [x] Potwory Gór w Studio: siatki wgrane (zgoda Pawła 21.12), rigi, 47 klipów, pokaz na szkicu pasa (`swiat/gory_potwory/do_gry/wdroz.py`) · agent Pawła · ✅ 2026-12-21
   - [x] Efekty umiejętności i próbne walki potworów Gór w Studio (`EfektyGor.luau`, `wdroz.py walka`; przycisk „Fight” przy potworze w Play) · agent Pawła · ✅ 2026-12-21
-  - [ ] Paweł: ocena efektów umiejętności Gór w próbnych walkach (Play w Studio) · Paweł · #wysoki #gra/bc
+  - [x] Paweł: ocena efektów umiejętności Gór w próbnych walkach (Play w Studio) · Paweł · #wysoki #gra/bc · ✅ 2026-12-21 (lista zmian do wersji 2; kopczyk do wymiany — D-316)
+  - [x] Umiejętności Gór, wersja 2: Pasterz (fala od kostura, owca z powaleniem, wiatr z latarni), świstak (gwizd z echem, unik do nory), yeti (sople z ziemi), baran (klipy); filmy `swiat/gory_potwory/podglad/efekty_<id>.mp4` · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: ocena umiejętności Gór w wersji 2 ([[Pytania otwarte]] #268) · Paweł · #wysoki #gra/bc
+  - [x] Zastępca kopczyka, szkic 1: Galewing Eagle (`swiat/gory_potwory/podglad/orzel.jpg`) · agent Pawła · ✅ 2026-12-21
+  - [ ] Paweł: orzeł zamiast kopczyka — pasuje? ([[Pytania otwarte]] #267) · Paweł · #wysoki #gra/bc
+  - [ ] Zastępca kopczyka: klipy, efekty umiejętności, wgranie siatki (po „tak” Pawła), próbne walki, filmy · agent Pawła · #wysoki #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
   - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, porosty w kępkach, 5716 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
