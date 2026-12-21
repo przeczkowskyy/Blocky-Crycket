@@ -146,16 +146,16 @@ function M.zbuduj(ctx: any): any
 		Size = rozm(264, 138), ZIndex = 4 }, strona)
 	local slot = new("Frame", { Name = "Slot", BackgroundTransparency = 1, AnchorPoint = SRODEK, Position = Q(896, 340), Size = rozm(150, 150), ZIndex = 5 }, strona)
 	local slotHint = Rama.tresc(strona, "Pick an item", { AnchorPoint = SRODEK, Position = Q(896, 340), Size = rozm(260, 34), TextColor3 = NIEB, ZIndex = 6 }, 28)
-	local nazwaLbl = Rama.napis(strona, "", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(1090, 264), Size = rozm(440, 50),
+	local nazwaLbl = Rama.napis(strona, "", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(1090, 264), Size = rozm(410, 50),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 46, 4)
-	local krok1 = Rama.tresc(strona, "1. Pick a stat", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1706, 266), Size = rozm(180, 30),
+	local krok1 = Rama.tresc(strona, "1. Pick a stat", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1688, 266), Size = rozm(180, 30),
 		TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = NIEB, ZIndex = 4 }, 24)
-	local statyBox = new("Frame", { Name = "Staty", BackgroundTransparency = 1, Position = Q(1090, 298), Size = rozm(616, 196), ZIndex = 4 }, strona)
+	local statyBox = new("Frame", { Name = "Staty", BackgroundTransparency = 1, Position = Q(1090, 298), Size = rozm(598, 196), ZIndex = 4 }, strona)
 
 	------------------------------------------------------------ cel: oś ocen F–SSS
 	local krok2 = Rama.tresc(strona, "2. Pick your goal", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(760, 528), Size = rozm(300, 30),
 		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = NIEB, ZIndex = 4 }, 24)
-	local skad = Rama.tresc(strona, "", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1696, 528), Size = rozm(400, 28),
+	local skad = Rama.tresc(strona, "", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1688, 528), Size = rozm(400, 28),
 		TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = NIEB, ZIndex = 4 }, 22)
 	local OCENY = KoloOcen.KOLEJNOSC
 	local function xOceny(i: number): number
@@ -316,9 +316,9 @@ function M.zbuduj(ctx: any): any
 		local krok = math.min(64, 196 / math.max(1, n))
 		local h = krok - 8
 		-- Karol 18.12 (zadanie: Biżuteria na telefonie): na telefonie wiersze 104 px projektu (≥ 32 px ekranu), napisy 40 px
-		local szer, xPl, xIk, xSk = 616, 36, 92, 124
+		local szer, xPl, xIk, xSk = 598, 36, 92, 124 -- Paweł 21.12: 616 → 598, wiersz nie dotyka prawej ramki panelu
 		if telUklad then
-			krok, h, szer, xPl, xIk, xSk = 110, 104, 646, 48, 116, 154
+			krok, h, szer, xPl, xIk, xSk = 110, 104, 628, 48, 116, 154
 			-- Karol 18.12 (zadanie: Kuźnia na telefonie): więcej niż trzy statystyki — wiersze niższe, wszystkie w polu 330 px
 			if n > 3 then
 				krok = math.floor(330 / n)
@@ -811,9 +811,9 @@ function M.zbuduj(ctx: any): any
 			T:ustaw(siatkaListy, { CellSize = rozm(108, 108), CellPadding = rozm(9, 12) })
 			T:napis(pusto, PX, MIN, { Size = rozm(440, 90), TextWrapped = true })
 			T:napis(slotHint, 40, MIN, { Size = rozm(280, 50) })
-			T:napis(nazwaLbl, 44, MIN, { Position = Q(1060, 268), Size = rozm(646, 54) })
+			T:napis(nazwaLbl, 44, MIN, { Position = Q(1060, 268), Size = rozm(628, 54) })
 			T:ustaw(skad, { Visible = false })
-			T:ustaw(statyBox, { Position = Q(1060, 300), Size = rozm(646, 324) })
+			T:ustaw(statyBox, { Position = Q(1060, 300), Size = rozm(628, 324) })
 			T:ustaw(pasekOsi, { Position = Q(xOceny(1), Y_OS) })
 			T:ustaw(osZlota, { Position = Q(xOceny(1), Y_OS) })
 			T:ustaw(wyroznienie, { Size = rozm(124, 124) })

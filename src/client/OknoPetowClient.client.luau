@@ -939,6 +939,13 @@ local function ukladTelefonu()
 	local pusta = karta:FindFirstChild("Empty")
 	if pusta and pusta:IsA("TextLabel") then
 		pusta.TextWrapped = tel
+		-- Paweł 21.12 (przegląd okien): na komputerze napis pustej karty miał 6 px (TextScaled pod UIScale okna
+		-- ścina napisy, opis w OknoTelefon) — stały rozmiar 26 px projektu z zawijaniem
+		if not tel then
+			pusta.TextScaled = false
+			pusta.TextSize = 26
+			pusta.TextWrapped = true
+		end
 	end
 	if tel then
 		ukladTelefonuNowy(tel) -- Karol 18.12 (zadanie: Pety na telefonie)

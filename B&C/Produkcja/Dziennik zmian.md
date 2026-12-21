@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 00:05 · Claude Code u Pawła (UI: ciemne obrysy okien, teksty w ramkach)
+- **Polecenie Pawła (21.12, czat, ze zrzutem okna UPGRADE biżuterii):** „przerabiamy UI — poprawa błędów okien, gdzie tekst wystaje, wychodzi za ekran, dodanie ciemnych outlinów okien lekkich, żeby były odróżniane, oraz lekka zmiana w upgrade menu”; potem: „sam posprawdzaj okna i dodaj te outliny oraz popraw błędy, gdzie coś się nie mieści w ramkach itp., tak żeby okna się nie zlewały”. Efekty jajek krain robi osobna sesja.
+- **Przegląd:** `tools/studio/ui_okna_telefon.py` (zrzuty i pomiar napisów) — 21 okien na komputerze i 22 na telefonie, przed zmianą i po niej; UPGRADE biżuterii dodatkowo z prawdziwym przedmiotem (gracz próbny, znacznik próby zapisu).
+- **Obrysy:** nowy skrypt klienta `src/client/ObrysyOkienClient.client.luau` — granatowy obrys (1C2D57) brzegu płyty okna (pod banerem, na zewnątrz), jasnego pola w płycie i jasnych paneli z części Candy Sky (panele Indexu i kuźni, karty, fiolet, okienka, karty i ramki ikon sklepu, wiersze statystyk); jasnoniebieskie obramowania ramek (pety, drzewko SKILLS, studnia biżuterii) przyciemnione. Płyty: Candy (Index, kuźnia, enchanter, questy, sklep, opcje), drzewko, pety, ekwipunek; prostokąty zmierzone z grafik płyt. Wiersze questów bez obrysu (grafika z marginesem). Bez nowych grafik. Cofnięcie: usunąć skrypt.
+- **Teksty:** `OknoUlepszania.luau` — wiersze statystyk 616 → 598 px, „1. Pick a stat” i „total chance…” odsunięte od prawej ramki, nazwa przedmiotu węższa (nie wchodzi na „1. Pick a stat”); `OknoPetowClient` — napis pustej karty petów miał 6 px (TextScaled pod UIScale), teraz stałe 26 px projektu; `SkillTreeClient` — nazwa heksa i warunek („SWAMP BOSS”) stałym rozmiarem: na telefonie 4 → 6 px, długie nazwy w dwóch liniach.
+- **Zostało (bez zmian, małe, ale w ramkach):** drobne opisy przepustek w sklepie Robux (8 px na komputerze), nazwy heksów przy domyślnym przybliżeniu drzewka na telefonie (6–8 px; przybliżanie — pytanie 246), napis „RACE BONUS” 10 px.
+- **Wdrożenie:** Studio w Edit (`deploy_gui.py`), źródła w Studio równe gitowi przed wdrożeniem, kompilacja sprawdzona; gry nie publikowano. Zadanie w [[Zadania]].
+
 ## 2026-12-21 23:35 · Claude Code u Karola (Góry: ikony przedmiotów przyjęte i wgrane, start modeli 3D)
 - **Karol (czat, 21.12):** „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy” — D-319 w [[Rejestr decyzji]] (zdecydował: Karol 2026-12-21). Pytania #269 i #271 w [[Pytania otwarte]] rozstrzygnięte; Paweł nadal może się nie zgodzić.
 - **Ikony:** 114 ikon 512 px (`assets/processed/ZbrojeIkony`, `assets/processed/BronieEfektyIkony`) wgranych do Roblox, numery w `swiat/postacie/sety_gory_ikony.json`. Gracze ich jeszcze nie widzą — przedmioty wejdą do gry razem z modelami.

@@ -1163,11 +1163,15 @@ local function render(animate: string?, pulseId: string?)
 						nazwa = skrot .. string.sub(nazwa, #pelna + 1)
 					end
 				end
-				local name = label(g, nazwa, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * 0.155), Size = UDim2.fromOffset(HW * 0.74, HW * 0.2),
-					TextScaled = true, TextWrapped = true, ZIndex = 6 }, 2.5)
-				-- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie nazwa do 19 px mapy (ramka 30 px ta sama)
-				new("UITextSizeConstraint", { MaxTextSize = if CandyOkno.telefon() then 19 else 15, MinTextSize = 8 }, name)
+				-- Paweł 21.12 (przegląd okien: „BATTLE SPEED x2” miał 4 px na telefonie i 8 px na komputerze): stały rozmiar
+				-- zamiast TextScaled, który pod UIScale okna zbija napis do minimum; długa nazwa mniejsza, w dwóch liniach
+				local tel = CandyOkno.telefon()
+				local dluga = #nazwa > 11
+				label(g, nazwa, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * (if dluga then 0.17 else 0.155)),
+					Size = UDim2.fromOffset(HW * 0.8, HW * (if dluga then 0.26 else 0.2)),
+					TextSize = if dluga then (if tel then 15 else 12) else (if tel then 19 else 15), TextWrapped = true, LineHeight = 0.9,
+					ZIndex = 6 }, 2.5)
 				local y2 = HH * FACE_CY + HW * 0.32
 				if st == "soon" then
 					label(g, "SOON", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.5, 16),
@@ -1179,10 +1183,9 @@ local function render(animate: string?, pulseId: string?)
 					-- Karol 16.12 (D-292): węzeł na później — zamiast ceny warunek (Strażnik krainy albo poziom)
 					local req = Data.requirement(node)
 					local zamek = label(g, if req and req.short then req.short else "LOCKED", { Name = "Req", AnchorPoint = Vector2.new(0.5, 0.5),
-						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.66, 17), TextScaled = true,
-						TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 })
-					zamek.Size = UDim2.fromOffset(HW * 0.66, if CandyOkno.telefon() then 21 else 17) -- Karol 17.12 (pytanie 246 a)
-					new("UITextSizeConstraint", { MaxTextSize = if CandyOkno.telefon() then 19 else 15, MinTextSize = 8 }, zamek)
+						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.72, 17),
+						TextSize = if tel then 15 else 13, TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 }) -- Paweł 21.12: stały rozmiar (opis przy nazwie)
+					zamek.Size = UDim2.fromOffset(HW * 0.72, if tel then 21 else 17) -- Karol 17.12 (pytanie 246 a)
 					ikona.ImageTransparency = 0.35
 				else
 					local row = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
