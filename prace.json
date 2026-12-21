@@ -2,29 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-21T11:26:54+01:00",
+ "aktualizacja": "2026-12-21T11:40:27+01:00",
  "prace": [
-  {
-   "id": "kaptury-pustyni-v3",
-   "tytul": "Kaptury Pustyni v3 - szesc nakryc glowy do gry",
-   "stan": "w_toku",
-   "etap": "publikacja gry",
-   "start": "2026-12-21T09:41:57+01:00",
-   "koniec_szacowany": "2026-12-21T12:00:00+01:00",
-   "aktualizacja": "2026-12-21T11:26:54+01:00",
-   "obszary": [
-    "model:pustynia_epik_cierniogon",
-    "model:pustynia_rzadki_karawana",
-    "model:pustynia_epik_skarabeusz",
-    "model:pustynia_rzadki_wydmy",
-    "model:pustynia_zwykly_zaklinacz",
-    "model:pustynia_zwykly_latawiec",
-    "swiat/postacie/zbroje_gladkie_kaptury.py",
-    "swiat/postacie/zbroje_gladkie_pustynia.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "zapowiedz-film-v2",
    "tytul": "Zapowiedz In this town - wersja 2: wolniej, nowy glos, dopracowane animacje",
