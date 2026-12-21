@@ -254,6 +254,7 @@ Budowa jak pozostałe jajka Candy (`swiat/jajka_candy`): dół skorupy, sześć 
   6. **Kto to?:** sylwetka w zaspie śniegu w barwie rzadkości.
   7. **Odsłona, triumf, nowy pet:** jak w pozostałych jajkach. Od Epic słup światła i konfetti z płatków śniegu.
 - **×2 i ×3:** dodatkowe gniazda-kopczyki wyskakują z ziemi jak podesty innych jajek.
+- **Stan w grze (21.12.2026, po pytaniu Pawła „czy jajo nie miało mieć efektów śnieżnych przy otwieraniu?”):** zrobione 1 (osyp i obłok śniegu z czapy przy kliknięciu), 2 — tylko szron na skorupie, 3 (zimna para z czubka, śnieg z gniazda w górę), 4 (zamieć płatków ze smugami, z bieli w barwę rzadkości, zacieśnia się przed wybuchem), 5 (czapa wylatuje, wybuch śniegu, mały dzwonek) i od Epic opad płatków w bieli i barwie rzadkości. Bez zmian zostały: prujący się wełniany pas (2) i sylwetka w zaspie (6). Kod: `src/client/WyklucieCandy.luau` (działa tylko dla jajka z czapą `Cap`).
 
 ---
 

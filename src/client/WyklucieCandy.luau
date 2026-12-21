@@ -392,7 +392,105 @@ local function fx(j: any)
 		t.Parent = p
 		x.wstegi[i] = { p = p, t = t }
 	end
+	-- Paweł 21.12 (jajko Gór, plan Gór §5 „Scenka wyklucia”): śnieżne akcenty — tylko jajko z czapą śniegu (Cap).
+	-- Osyp z czapy przy kliknięciu, szron na skorupie, zimna para z czubka i śnieg unoszący się z gniazda, zamieć płatków
+	-- wokół skorupy (z bieli w barwę rzadkości), wybuch śniegu, od Epic opad płatków. Same miękkie kulki, bez gwiazdek.
+	if j.czapa then
+		local SNIEG, LOD = Color3.fromRGB(244, 250, 255), Color3.fromRGB(150, 214, 255)
+		local sn: any = { moc = 0, mocCel = 0, ciasno = 0, kol = SNIEG, kolCel = SNIEG, platki = {} }
+		x.snieg = sn
+		local gora = Instance.new("Attachment")
+		gora.Position = Vector3.new(0, j.czapa.rel.Position.Y - j.srodekY + 0.15 * s, 0)
+		gora.Parent = x.srodek
+		sn.osyp = emiter(gora, { Size = ciag(0, 0.24 * s, 1, 0.12 * s), Speed = NumberRange.new(1.6 * s, 3.2 * s), Drag = 1.2,
+			SpreadAngle = Vector2.new(70, 70), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -9 * s, 0),
+			Lifetime = NumberRange.new(0.6, 1.0), LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD),
+			Transparency = ciag(0, 0, 0.8, 0.15, 1, 1) })
+		sn.oblok = emiter(gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.5 * s), Speed = NumberRange.new(1 * s, 2.2 * s), Drag = 3,
+			SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.45, 0.75), Color = ColorSequence.new(BIEL),
+			Transparency = ciag(0, 0.25, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
+		sn.para = emiter(gora, { Texture = DYM, Size = ciag(0, 0.7 * s, 1, 2.4 * s), Speed = NumberRange.new(1.2 * s, 2.4 * s), Drag = 1.5,
+			SpreadAngle = Vector2.new(20, 20), EmissionDirection = Enum.NormalId.Top, Lifetime = NumberRange.new(0.9, 1.4),
+			Color = ColorSequence.new(Color3.fromRGB(236, 248, 255), Color3.fromRGB(196, 230, 255)), Transparency = ciag(0, 1, 0.2, 0.35, 1, 1),
+			RotSpeed = NumberRange.new(-30, 30), Rotation = NumberRange.new(0, 360) })
+		local skor = czesc("SzronSkorupy", f)
+		skor.Size = Vector3.new(1.9, 2.5, 1.9) * s
+		skor.CFrame = x.srodek.CFrame
+		sn.szron = emiter(skor, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+			Speed = NumberRange.new(0), Lifetime = NumberRange.new(1.2, 2.0), LightEmission = 0.25, Color = ColorSequence.new(BIEL, LOD),
+			Size = ciag(0, 0, 0.2, 0.22 * s, 0.8, 0.16 * s, 1, 0), Transparency = ciag(0, 0.1, 0.8, 0.2, 1, 1) })
+		local zaspa = czesc("Zaspa", f)
+		zaspa.Size = Vector3.new(3.4 * s, 0.1, 3.4 * s)
+		zaspa.CFrame = j.korzen.CFrame * CFrame.new(0, 0.15 * s, 0)
+		sn.zaspa = emiter(zaspa, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.2 * s, 2.6 * s), Drag = 0.8,
+			Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(1.0, 1.6), LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD),
+			Size = ciag(0, 0, 0.2, 0.2 * s, 1, 0), Transparency = ciag(0, 1, 0.15, 0.1, 0.8, 0.3, 1, 1) })
+		sn.wybuch = emiter(przyS, { Size = ciag(0, 0.2 * s, 1, 0.08 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+			SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -6 * s, 0), Lifetime = NumberRange.new(1.0, 1.8),
+			LightEmission = 0.05, Color = ColorSequence.new(SNIEG, LOD), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
+		local niebo = czesc("OpadPlatkow", f)
+		niebo.Size = Vector3.new(6 * s, 0.1, 5 * s)
+		niebo.CFrame = j.korzen.CFrame * CFrame.new(0, j.srodekY + 5 * s, 0)
+		sn.opad = emiter(niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1.2 * s, 2.2 * s),
+			Acceleration = Vector3.new(0, -0.8 * s, 0), Lifetime = NumberRange.new(2.4, 3.4), LightEmission = 0.1,
+			Size = ciag(0, 0.12 * s, 1, 0.1 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1),
+			RotSpeed = NumberRange.new(-60, 60) })
+		-- zamieć: pula płatków krążących wokół skorupy, każdy ze smugą wiatru
+		for i = 1, 14 do
+			local p = czesc("Zamiec", f)
+			p.Shape = Enum.PartType.Ball
+			p.Size = Vector3.one * los(0.12, 0.2) * s
+			p.Color = SNIEG
+			local g, d = Instance.new("Attachment"), Instance.new("Attachment")
+			g.Position, d.Position = Vector3.new(0, 0.05 * s, 0), Vector3.new(0, -0.05 * s, 0)
+			g.Parent, d.Parent = p, p
+			local tr = Instance.new("Trail")
+			tr.Attachment0, tr.Attachment1 = g, d
+			tr.Lifetime, tr.FaceCamera = 0.28, true
+			tr.LightEmission, tr.LightInfluence = 0.15, 0
+			tr.Transparency = ciag(0, 0.35, 1, 1)
+			tr.Color = ColorSequence.new(SNIEG)
+			tr.Enabled = false
+			tr.Parent = p
+			sn.platki[i] = { c = p, t = tr, kat = los(0, math.pi * 2), wir = los(2.6, 3.6), r = los(1.35, 1.95), h = los(-1.1, 1.0),
+				fal = los(1.5, 3), prog = (i - 1) / 14 * 0.7, mix = los(0.55, 1) }
+		end
+	end
 	f.Parent = workspace
+end
+
+-- zamieć Gór co klatkę: krąg płatków gęstnieje z mocą, przy ładowaniu się zacieśnia, po wybuchu rozlatuje się na boki
+local function krokSniegu(j: any, t: number, dt: number)
+	local sn = j.x.snieg
+	if not sn then
+		return
+	end
+	local s, root = j.skala, j.korzen.CFrame
+	sn.moc = lerp(sn.moc, sn.mocCel, 1 - math.exp(-4 * dt))
+	sn.kol = sn.kol:Lerp(sn.kolCel, 1 - math.exp(-3 * dt))
+	local boom = if sn.boomT then t - sn.boomT else -1
+	for i, p in sn.platki do
+		local widac = zacisk((sn.moc - p.prog) / 0.25)
+		if boom >= 0 then
+			widac *= 1 - zacisk(boom / 0.8)
+		end
+		if widac > 0.02 then
+			p.kat += dt * p.wir * (0.6 + 1.4 * sn.moc + 1.2 * sn.ciasno)
+			local r = p.r * s * lerp(1.1, 0.78, sn.ciasno)
+			local y = j.srodekY + (p.h + 0.2 * math.sin(t * p.fal + i)) * s
+			if boom >= 0 then
+				r += wyjscie(boom / 0.8) * 5 * s
+				y += boom * 1.2 * s
+			end
+			p.c.CFrame = root * CFrame.new(math.cos(p.kat) * r, y, math.sin(p.kat) * r)
+			p.c.Transparency = 1 - 0.95 * widac
+			p.c.Color = Color3.fromRGB(244, 250, 255):Lerp(sn.kol, p.mix)
+			p.t.Enabled = widac > 0.3
+		elseif p.t.Enabled or p.c.Transparency < 1 then
+			p.c.Transparency = 1
+			p.t.Enabled = false
+		end
+	end
 end
 
 local function barwaFx(j: any, kol: Color3)
@@ -611,10 +709,75 @@ local function krokFx(j: any, t: number, dt: number)
 			w.b.Width0, w.b.Width1 = 0, 0
 		end
 	end
+	krokSniegu(j, t, dt)
 end
 
 local function blysk(j: any, r: number)
 	j.x.blyskT, j.x.blyskR = os.clock(), r
+end
+
+-- jajko Gór: osyp śniegu z czapy przy kliknięciu, od drugiego etapu szron rośnie na skorupie
+local function sniegKlik(j: any, i: number, et: number)
+	local sn = j.x and j.x.snieg
+	if not sn then
+		return
+	end
+	sn.osyp:Emit(10 + 3 * i)
+	sn.oblok:Emit(3)
+	if et >= 2 then
+		sn.szron:Emit(14 + 4 * i)
+	end
+end
+
+-- etapy: 3 — zimna para z czubka, śnieg z gniazda w górę, zamieć; 4 — zamieć gęstnieje i bierze barwę rzadkości
+local function sniegEtap(j: any, nr: number)
+	local sn = j.x and j.x.snieg
+	if not sn then
+		return
+	end
+	if nr == 3 then
+		sn.mocCel = 0.5
+		sn.para.Rate, sn.para.Enabled = 6, true
+		sn.zaspa.Rate, sn.zaspa.Enabled = 12, true
+	elseif nr >= 4 then
+		sn.mocCel = 1
+		sn.para.Rate = 9
+		sn.zaspa.Rate = 20
+		if j.w.ranga > 0 then
+			sn.kolCel = jasniej(j.w.kol, 0.15)
+			local cs = ColorSequence.new(BIEL, sn.kolCel)
+			for _, p in sn.platki do
+				p.t.Color = cs
+			end
+		end
+	end
+end
+
+local function sniegBoom(j: any)
+	local sn = j.x and j.x.snieg
+	if not sn then
+		return
+	end
+	sn.boomT = os.clock()
+	sn.mocCel = 0
+	sn.para.Enabled, sn.zaspa.Enabled = false, false
+	sn.wybuch:Emit(30 + 8 * j.w.ranga)
+	sn.osyp:Emit(14)
+end
+
+-- od Epic: opad płatków śniegu w bieli i barwie rzadkości (zamiast zwykłego konfetti nad pupilem)
+local function sniegOpad(j: any, wlacz: boolean)
+	local sn = j.x and j.x.snieg
+	if not sn then
+		return
+	end
+	if wlacz then
+		sn.opad.Color = ColorSequence.new(BIEL, jasniej(j.w.kol, 0.2))
+		sn.opad:Emit(18 + 10 * (j.w.ranga - 3))
+		sn.opad.Rate, sn.opad.Enabled = 8 + 6 * (j.w.ranga - 3), true
+	else
+		sn.opad.Enabled = false
+	end
 end
 
 ------------------------------------------------------------------ pet
@@ -1154,6 +1317,7 @@ local function etap(sc: any, nr: number)
 			j.barwaCel, j.tintCel = j.w.kol, 0.6
 			barwaFx(j, j.w.kol)
 		end
+		sniegEtap(j, nr)
 	end
 	local naj = sc.naj
 	if nr == 3 then
@@ -1237,6 +1401,10 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	x.iskry:Emit(ef.iskry)
 	x.kurz:Emit(10)
+	if x.snieg then -- Góry: wybuch śniegu i dźwięk małego dzwonka (plan Gór §5)
+		sniegBoom(j)
+		dzw(sc, "dzingiel", 0.3, 1.7)
+	end
 	x.lampa.Brightness, x.lampaCel = 8, 2.5
 	blyskEkranu(sc, (0.35 + 0.1 * w.ranga) * (if ile > 1 then 0.45 else 1), 0.3)
 	j.model:SetAttribute("KolorRzadkosci", w.kol)
@@ -1306,6 +1474,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	if w.ranga >= 3 then
 		fala(j, 1, 3 + 0.5 * w.ranga)
+		sniegOpad(j, true)
 		if sc.kino then
 			sc.N.konfetti(sc.kino, w.kol, ef.konf, 2.8 + 0.5 * (w.ranga - 3))
 		end
@@ -1360,6 +1529,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	x.cel = { promienie = 0.75, luna = 0.6, tlo = if sc.kino then 0.55 else 1 }
 	x.lampaCel = 0.8
 	x.pyl.Rate = 3
+	sniegOpad(j, false)
 	sc.wyladowane = (sc.wyladowane or 0) + 1
 	if sc.wyladowane == ile then
 		swiat(sc, 0.15, 0.6)
@@ -1547,6 +1717,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			for n, e in sc.jajka do
 				e.klik, e.nr = os.clock() + (n - 1) * 0.05, i
 				e.x.iskry:Emit(2 + 2 * i)
+				sniegKlik(e, i, et)
 			end
 			if et ~= sc.etap then
 				sc.etap = et
@@ -1577,6 +1748,9 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			for _, e in sc.jajka do
 				e.amp, e.blaskCel, e.roz = lerp(7.5, 11.5, u), lerp(1.7, 2.4, u), lerp(0.045, 0.15, u)
 				e.x.zbior:Emit(if e.w.ranga >= 3 then 4 else 2)
+				if e.x.snieg then
+					e.x.snieg.ciasno = u -- zamieć Gór zacieśnia się wokół skorupy
+				end
 				if math.random() < 0.3 + 0.12 * e.w.ranga then
 					piorun(e, los(0.9, 1.5) * (1 + 0.08 * e.w.ranga))
 				end
