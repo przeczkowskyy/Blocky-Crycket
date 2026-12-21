@@ -43,6 +43,13 @@ POTWORY = {
         "punkty": {"Bron": "GlowaAttachment", "Pocisk": "PociskAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
         "um": {"lodowy_pocisk": ("umiejetnosc", {"nazwa": "Ice Shard", "pocisk": "sopel", "wybuch": "lod_gor", "grot": 1.0}),
                "uscisk_korzeni": ("uscisk_korzeni", {"nazwa": "Snowdrift", "wybuch": "zaspa"})}},
+    "orzel_wichroskrzydly": {                                # propozycja zastępcy kopczyka (D-316): te same liczby i umiejętności silnika
+        "baza": "muchomornik", "ranga": "zwykly", "klasa": "mag", "poziom": 80,
+        "mod": {"odpornosc": 0.3, "zycie": -0.3, "moc": 0.1},
+        "punkty": {"Bron": "SkrzydloAttachment", "Pocisk": "PociskAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat", "odstep": 2.0,
+        "um": {"lodowy_pocisk": ("umiejetnosc", {"nazwa": "Icicle Feathers", "pocisk": "piora", "wybuch": "lod_gor", "grot": 0.4, "predkosc": 13}),
+               "uscisk_korzeni": ("uscisk_korzeni", {"nazwa": "Feather Cage", "styl": "pocisk", "pocisk": "klatka_pior", "wybuch": "klatka_trafienie",
+                                                     "predkosc": 13, "grot": 0.0, "kamera": False})}},
     "yeti_szronobrody": {
         "baza": "lesny_troll", "ranga": "rzadki", "klasa": "wojownik", "poziom": 84,
         "mod": {"zycie": 0.45, "cios": 0.15, "odpornosc": 0.2, "unik": -0.05},

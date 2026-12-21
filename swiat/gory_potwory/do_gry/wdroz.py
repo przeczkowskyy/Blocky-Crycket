@@ -32,7 +32,8 @@ for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "posta
         sys.path.insert(0, _s)
 from swiat.las_potwory_candy import wdroz as W  # noqa: E402
 
-IDS = ["baran_dzwonnik", "swistak_skalnik", "kopczyk_wichrow", "yeti_szronobrody", "kamienny_pasterz"]
+IDS = ["baran_dzwonnik", "swistak_skalnik", "kopczyk_wichrow", "yeti_szronobrody", "kamienny_pasterz", "orzel_wichroskrzydly"]
+ORZEL = IDS[5]                                               # propozycja zastępcy kopczyka (D-316): tylko próbne walki, bez pokazu na mapie
 PRZESUN_X = 600.0                                              # szkic pasa stoi w Studio o tyle dalej (README pasa)
 WYJ = os.path.join(REPO, "swiat", "postacie", "wynik", "gory_potwory")      # folder zatwierdzony w Studio do wgrywania
 STAN, DANE = os.path.join(TU, "zasoby.json"), os.path.join(TU, "dane")
@@ -305,7 +306,7 @@ def klipy(ids, luau, s, sid):
         print(" ", i, len(d["klipy"]), "klipów")
 
 
-def strefy_mapy():
+def strefy_mapy(z_orlem=False):
     """Strefy potworów ze szkicu pasa (`swiat/gory_pas/znaczniki.json`), przesunięte tak, jak szkic stoi w Studio."""
     z = json.load(open(os.path.join(REPO, "swiat", "gory_pas", "znaczniki.json"), encoding="utf-8"))
 
@@ -320,6 +321,9 @@ def strefy_mapy():
     st = z["straznik"]
     strefy.append({"id": "straznik", "klucz": IDS[4], "nazwa": st["potwor"], "naraz": 1, "wezly": [sw(st["miejsce_swiat"])],
                    "patrz": [-1, 0], "scena": sw(st["arena_srodek_swiat"]) + [1]})
+    if z_orlem:                                              # scena próbnej walki orła = zagroda kopczyka (Windy Pass)
+        wz = [x for x in strefy if x["klucz"] == IDS[2]][0]
+        strefy.append(dict(wz, id="orzel_proba", klucz=ORZEL, nazwa="Galewing Eagle", wezly=[], naraz=0))
     return strefy
 
 
@@ -328,7 +332,7 @@ def walka(ids, luau, s, sid):
     import walka as WP
     from swiat.test_walki2.zbuduj import luau as lua
     luau(CHRON + KOD_START)
-    skrypt(luau, "DaneWalki", "-- Wygenerowane: swiat/gory_potwory/do_gry/wdroz.py walka\nreturn " + lua(WP.modul(ids, strefy_mapy())) + "\n")
+    skrypt(luau, "DaneWalki", "-- Wygenerowane: swiat/gory_potwory/do_gry/wdroz.py walka\nreturn " + lua(WP.modul(ids, strefy_mapy(True))) + "\n")
     skrypt(luau, "EfektyGor", open(os.path.join(TU, "EfektyGor.luau"), encoding="utf-8").read())
     for n, r in (("WalkaSerwer.server", "Server"), ("WalkaKlient.client", "Client")):
         skrypt(luau, n.split(".")[0], open(os.path.join(TU, n + ".luau"), encoding="utf-8").read(), "Script",

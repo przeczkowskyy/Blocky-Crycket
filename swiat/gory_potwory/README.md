@@ -7,7 +7,7 @@ Status: **Kamienny Pasterz przyjęty jako wzór stylu (D-314, Paweł 20.12.2026)
 | `podglad/straznik.jpg` | Kamienny Pasterz: przód, bok, tył i jedna skala z kotem oraz Strażnikiem Pustyni |
 | `podglad/potwory.jpg` | Cztery potwory: przód, tył i jedna skala z kotem oraz Pasterzem |
 | `baran_dzwonnik.py`, `swistak_skalnik.py`, `kopczyk_wichrow.py`, `yeti_szronobrody.py` | Bellhorn Ram, Cragtooth Marmot, Windcairn, Rimebeard Yeti: `zbuduj()` zwraca `Stwor`; bez klipów |
-| `orzel_wichroskrzydly.py`, `podglad/orzel.jpg` | Galewing Eagle — szkic zastępcy kopczyka (D-316, propozycja): model, 9 klipów w `klipy/orzel_wichroskrzydly.py`; plansza z `render.py orzel`; w Studio go nie ma (siatka niewgrana, nie jest w `IDS` w `wdroz.py` ani w `POTWORY` w `walka.py`) |
+| `orzel_wichroskrzydly.py`, `podglad/orzel.jpg` | Galewing Eagle — szkic zastępcy kopczyka (D-316, propozycja): model, 9 klipów w `klipy/orzel_wichroskrzydly.py`; plansza z `render.py orzel`; w Studio od 21.12 jako dodatkowy przeciwnik próbnych walk (`IDS[5]` w `wdroz.py`, scena z `strefy_mapy(True)`), bez pokazu na mapie — tam dalej stoi kopczyk |
 | `kamienny_pasterz.py` | model: `zbuduj()` zwraca `Stwor` (18 kości, zaczepy, bryły); bez klipów |
 | `granit.py` | własny język brył rodziny Gór: `glaz`, `turnia`, `lupek`, `dachowka`, `podmuch`, `sopel`, `runa`, `slepia`, `czapa`, `dzwon` i paleta |
 | `klipy/<id>.py` | klipy potwora: `dodaj(p)`, `CHWILE` (klatki trafień), `KROK_STUDY` (studów na cykl chodu); `klipy/narzedzia.py` — krzywe, poza z warstw, zapis klucza co klatkę |
@@ -64,7 +64,7 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 
 - W Play (tylko Studio) przy potworze na szkicu pasa jest przycisk „Fight”. Walka idzie na prawdziwym silniku i odtwarzaczu, bez łupu i zapisu.
 - `walka.py` → `POTWORY`: baza z Lasu, klasa, poziom, modyfikatory i wygląd umiejętności (`um`: umiejętność silnika → klip i nazwy efektów). Liczby są robocze (`K_KRAINY = 1.3`).
-- `EfektyGor.luau`: pociski `sopel`, `oddech` (oddech yeti i rząd sopli z ziemi), `wiatr` (z latarni Pasterza), `fala_dzwonu`, `owca_bieg`, `piora` i `klatka_pior` (orzeł, jeszcze niepodpięte); wybuchy `lod_gor`, `szron` (szczęki z sopli), `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca` (powala cel), `klatka_trafienie`; aura `gwizd` (z echem); `M.nowaWalka(fx)` — strażnik nory świstaka przy uniku. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
+- `EfektyGor.luau`: pociski `sopel`, `oddech` (oddech yeti i rząd sopli z ziemi), `wiatr` (z latarni Pasterza), `fala_dzwonu`, `owca_bieg`, `piora` i `klatka_pior` (orzeł); wybuchy `lod_gor`, `szron` (szczęki z sopli), `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca` (powala cel), `klatka_trafienie`; aura `gwizd` (z echem); `M.nowaWalka(fx)` — strażnik nory świstaka przy uniku. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
 - Podgląd efektu bez Play: `do_gry/podglad_efektu.luau` (wiersz `USTAW`, tryb Edit; na końcu `usun = true`).
 - Próba w Play w czasie ręcznym: `do_gry/proba_skan.luau` (lista umiejętności potwora w walce) i `do_gry/proba_krok.luau` (przewiń do chwili τ i podaj kamerę do zrzutu), oba w datamodelu Client. Ziarno walki: atrybut `ZiarnoTestowe` na `Workspace/GoryWalka` po stronie serwera. Konsola Studio dostaje z `require` osobną kopię modułów, dlatego sceną steruje uchwyt `Proba`.
 - Zmiana efektu wymaga `wdroz.py walka` w Edit i nowego Play.

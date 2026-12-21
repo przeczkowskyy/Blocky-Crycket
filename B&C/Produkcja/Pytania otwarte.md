@@ -2853,7 +2853,7 @@ Szczegóły: opis w [[Góry — plan krainy (propozycja)]] §5, §6 i „Szkice 
 - (c) inne zwierzę albo stwór — wskazać (np. kozica, sowa śnieżna, żywa lawina).
 Gra: bc
 
-Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżną głowę, dziób z brązu i szal z trójkątnych chorągiewek; 12 kości, 6,6 studa (`swiat/gory_potwory/orzel_wichroskrzydly.py`). Rola bez zmian: Mag, spowalnia i ogłusza (`lodowy_pocisk`, `uscisk_korzeni`), poziomy 77–83. Klipy w wersji 1: `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`; umiejętności „Icicle Feathers” (pióra z lodowymi grotami) i „Feather Cage” (klatka z piór spadających z góry). Do czasu odpowiedzi kopczyk zostaje w Studio i w próbnych walkach. Po wyborze trzeba też przemianować set Maga „Windcairn Robes” i składnik „Humming Pebble”.
+Szczegóły: orzeł ma skrzydła z płyt łupka z soplami na końcach, śnieżną głowę, dziób z brązu i szal z trójkątnych chorągiewek; 12 kości, 6,6 studa (`swiat/gory_potwory/orzel_wichroskrzydly.py`). Rola bez zmian: Mag, spowalnia i ogłusza (`lodowy_pocisk`, `uscisk_korzeni`), poziomy 77–83. Film z próbnej walki w Studio: `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` (wysłany na telefon 21.12). Klipy w wersji 1: `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`; umiejętności „Icicle Feathers” (pióra z lodowymi grotami) i „Feather Cage” (klatka z piór spadających z góry). Do czasu odpowiedzi kopczyk zostaje w Studio i w próbnych walkach. Po wyborze trzeba też przemianować set Maga „Windcairn Robes” i składnik „Humming Pebble”.
 **Odpowiedź:**
 
 ## 268. Paweł: umiejętności Gór w wersji 2 — co zmienić?

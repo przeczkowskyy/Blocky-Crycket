@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-21 20:10 · Claude Code u Pawła (Góry: orzeł w Studio — próbna walka i film)
+- **Polecenie Pawła (21.12, czat):** „pokaż mi walkę z orłem, jak wyglądają jego umiejętności; jak zaakceptuję, możesz dodawać”. Zgoda na wgranie: „Tak, wgraj” (pytanie agenta o siatkę orła, 21.12) — dotyczy tylko tej siatki. Orzeł nadal jest propozycją ([[Pytania otwarte]] #267); do gry i na mapę nic nie dodane.
+- **Studio:** siatka orła wgrana jako zasób Model (`swiat/gory_potwory/do_gry/zasoby.json`), rig i 9 klipów w `ReplicatedStorage/GoryPotwory`; w próbnych walkach jest dodatkowym przeciwnikiem `orzel_wichroskrzydly` (scena w zagrodzie Windy Pass), kopczyk zostaje na szkicu pasa i w walkach.
+- **Kod:** `do_gry/wdroz.py` (orzeł w `IDS`, `strefy_mapy(z_orlem)` — scena tylko dla walk, pokaz na mapie bez zmian), `do_gry/walka.py` (wpis orła: liczby kopczyka, „Icicle Feathers” = `piora`, „Feather Cage” = `klatka_pior` w stylu „pocisk”), próbka klipów `do_gry/dane/orzel_wichroskrzydly.json`.
+- **Sprawdzone w Play (ziarna 7 i 41, trzy klasy):** obie umiejętności, atak, unik i upadek grają, konsola bez błędów. Film `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` wysłany Pawłowi na telefon. Zostaje: domyślne korzenie silnika po Feather Cage.
+- **Notatki:** [[Góry — plan krainy (propozycja)]] („Szkice (stan)”), [[Pytania otwarte]] #267, [[Zadania]]; `swiat/gory_potwory/README.md`.
+
 ## 2026-12-21 19:40 · Claude Code u Pawła (Góry: orzeł — klipy w wersji 1 i efekty umiejętności)
 - **Dalej to samo zlecenie Pawła (21.12):** nowy przeciwnik zamiast kopczyka „z nowymi efektami i animacjami”. Orzeł to nadal propozycja ([[Pytania otwarte]] #267).
 - **Klipy:** `swiat/gory_potwory/klipy/orzel_wichroskrzydly.py` — 9 klipów (idle, ruch, atak, Icicle Feathers, Feather Cage, trafienie, unik, upadek, wiwat); film `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4` (Blender), wysłany Pawłowi na telefon. Obie umiejętności grają z miejsca (wypuszczenie w klatce 13).

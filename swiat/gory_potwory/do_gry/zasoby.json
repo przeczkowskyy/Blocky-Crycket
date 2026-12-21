@@ -40,5 +40,13 @@
     "asset": "100020119966393",
     "moderacja": "Approved",
     "use": true
+  },
+  "orzel_wichroskrzydly": {
+    "etap": "zasob",
+    "sha256": "5b69df9396e9c93f68e4da74b14db424d8a3f1d0a47ff2bf2cd5af8550f4ac6b",
+    "czas": "2026-12-21 19:04",
+    "asset": "115222427829653",
+    "moderacja": "Approved",
+    "use": true
   }
 }

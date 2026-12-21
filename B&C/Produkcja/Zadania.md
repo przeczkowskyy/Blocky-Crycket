@@ -30,8 +30,9 @@ tags: [produkcja, zadania]
   - [x] Zastępca kopczyka, szkic 1: Galewing Eagle (`swiat/gory_potwory/podglad/orzel.jpg`) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: orzeł zamiast kopczyka — pasuje? ([[Pytania otwarte]] #267) · Paweł · #wysoki #gra/bc
   - [x] Orzeł: klipy w wersji 1 (9 klipów, film `swiat/gory_potwory/podglad/klipy_orzel_wichroskrzydly.mp4`) i efekty dwóch umiejętności (`piora`, `klatka_pior`) · agent Pawła · ✅ 2026-12-21
-  - [ ] Paweł: „tak” na wgranie siatki orła do Roblox (po przyjęciu szkicu, pytanie 267) · Paweł · #wysoki #gra/bc
-  - [ ] Orzeł w Studio: wgranie siatki, rig i klipy, podpięcie w próbnych walkach zamiast kopczyka, film umiejętności · agent Pawła · #wysoki #gra/bc
+  - [x] Paweł: „tak” na wgranie siatki orła do Roblox · Paweł · #wysoki #gra/bc · ✅ 2026-12-21 („Tak, wgraj” — tylko siatka orła, żeby pokazać walkę; orzeł nadal do oceny)
+  - [x] Orzeł w Studio: siatka wgrana, rig i 9 klipów, próbne walki (obok kopczyka), film `swiat/gory_potwory/podglad/efekty_orzel_wichroskrzydly.mp4` · agent Pawła · ✅ 2026-12-21
+  - [ ] Po przyjęciu orła (pytanie 267): podmiana kopczyka na szkicu pasa i w pokazie, nazwy seta Maga i składnika, usunięcie kopczyka z próbnych walk · agent Pawła · #wysoki #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Pas mapy Gór, szkic 1: `swiat/gory_pas/` (7 stref, 5228 części, trzy plansze z Blendera; bez przycinarki i Studio) · agent Pawła · ✅ 2026-12-21
   - [x] Pas mapy Gór, szkic 2: poprawione słabe miejsca, kolory pod światło gry, porosty w kępkach, 5716 części; stoi w Studio jako `GoryPasSzkic` (+600 w X) · agent Pawła · ✅ 2026-12-21
