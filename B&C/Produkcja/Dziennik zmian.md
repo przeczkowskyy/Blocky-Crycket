@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 02:10 · Claude Code u Karola (Góry: modele 3D setów — praca nocna)
+- **Polecenie Karola (21.12, czat):** „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy”, potem „sesja nocna - leć prace przez noc” (D-319).
+- **Zbroje na kocie i w Studio** (`ReplicatedStorage/ZbrojeKota`): Kamienny Pasterz, Łowca Yeti. Kontrola na 7 rasach i we wszystkich klipach klasy.
+- **Bronie i tarcze w Studio** (`ReplicatedStorage/BronieKlas`): komplet Wojownika (5 broni, 5 tarcz) i komplet Zwiadowcy (5 łuków).
+- **Gracze tego nie widzą.** Przedmioty Gór są w danych gry (Index, premie setów, przymierzalnia), ale nie wypadają w kuźni, dopóki kraina jest zamknięta: `swiat/kuznia/ustawienia.json` → `gory` → `"otwarta": false`. Dane kuźni są identyczne jak przed zmianą.
+- **Otwarcie Gór w kuźni (dla Pawła):** usunąć `otwarta`, dopisać pięć składników w `src/shared/KuzniaDane.luau` (numery ikon: `swiat/kuznia/ikony_skladnikow_gor.json`), uruchomić `swiat/kuznia/dane.py`. Uwaga: `DaneKuzniPrzypadki.luau` ma 197 656 znaków przy limicie 200 000 na skrypt.
+- **Miękki cień w modelach:** `swiat/postacie/cien_wierzcholkow.py` dokłada przyciemnienie zagłębień w kolorach wierzchołków, bez dodatkowych trójkątów i tekstur. Działa dla nowych modeli Gór i nowych Unique.
+- **Narzędzia:** kontrola przenikania zbroi trwa ok. 4 minut zamiast godziny (te same wyniki, bez fałszywych trafień); nowa plansza kota w całym komplecie z bronią: `swiat/postacie/kot_w_komplecie.py`.
+- **Zlecenie dla agentów:** `swiat/postacie/ZLECENIE_GORY.md` (metoda, kontrola, lekcje z pilota).
+
 ## 2026-12-22 00:15 · Claude Code u Pawła (jajka czterech krain: własne efekty otwierania)
 - **Polecenie Pawła (21.12, czat):** „każde jajko krainy ma mieć własne efekty otwierania, tak jak Peak Egg Gór… Las liście i świetliki, Bagno bąble i mgła, Dżungla pyłek i motyle, Pustynia piasek i żar”. Sejf nie opisywał wcześniej takich efektów dla tych czterech krain, był tylko plan Gór §5.
 - **Kod:** `src/client/WyklucieCandy.luau`. Śnieg Gór stał się jednym z pięciu motywów (`MOTYWY.gory`), z tymi samymi liczbami co wcześniej. Doszły motywy `las`, `bagno`, `dzungla` i `pustynia` oraz wspólny przebieg `krokMotywu` / `motywKlik` / `motywEtap` / `motywBoom` / `motywOpad`, który zastąpił funkcje `snieg*`. Kraina wynika z atrybutu `Biom`, bez niego z `JajkoId`, a bez obu to Las.

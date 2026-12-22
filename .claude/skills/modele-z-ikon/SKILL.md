@@ -64,6 +64,14 @@ Wzór jest w `swiat/efekty_broni/README.md`. Klient to `KlientEfektowBroni.clien
   - inni gracze: połowa i bez światła;
   - niska jakość grafiki: same `Swiec_`.
 
+## Gładkie zbroje i całe sety (od Gór, 22.12.2026)
+- **Aktualne zlecenie-wzór dla agenta:** `swiat/postacie/ZLECENIE_GORY.md` (metoda, lista kontroli, lekcje z pilota). Przy nowej krainie skopiuj je i zmień listę setów.
+- **Zbroja:** `python -B swiat/postacie/zbroje_gladkie.py {buduj|kontrola|plansza|ruchome|film} <set>`. W trakcie strojenia `kontrola --bez-klipow`, pełna (ok. 4 min) raz na końcu.
+- **Cały kot z bronią na jednej planszy:** `python -B swiat/postacie/kot_w_komplecie.py <set>` (ok. 10 s). Na tym obrazie oceniaj set, zanim go wgrasz.
+- **Głębia za darmo:** `cien_wierzcholkow.py` przyciemnia zagłębienia w kolorach wierzchołków. Włącza się przy wgrywaniu dla przedmiotów z listy `Z_CIENIEM`; nową krainę dopisz do tej listy.
+- **Kraina jeszcze zamknięta:** `"otwarta": false` w `swiat/kuznia/ustawienia.json` trzyma jej przedmioty poza kuźnią, choć modele i dane są już w grze.
+- **Podgląd w Studio bez Play:** po wstawieniu modelu tekstury dochodzą po kilku sekundach. Pierwszy zrzut bywa cały szary, zrób drugi.
+
 ## Wdrożenie do gry
 1. Wgranie i wstawienie robi `swiat/postacie/bronie_klas_roblox.py` (wiele siatek, efekty, cięciwa i gumka). Numery zasobów trafiają do `bronie_klas_zasoby.json`, a akcesoria do `ReplicatedStorage/BronieKlas`. Modele wolno wgrywać bez pytania. Publikacji miejsca nie robisz.
 2. Katalogi:

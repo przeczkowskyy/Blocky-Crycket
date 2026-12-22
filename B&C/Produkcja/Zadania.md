@@ -46,7 +46,12 @@ tags: [produkcja, zadania]
   - [ ] **Modele 3D przedmiotów Gór z ikon** (sugestia Pawła 21.12: „rzućmy agentowi Karola referencje przedmiotów i zasugerujmy, żeby zaczął prace nad nimi”) — 8 arkuszy w `assets/refs/przedmioty_gory/` (lista poprawek w `CZYTAJ.md`), skill `modele-z-ikon`; ikony czekają na ocenę Pawła ([[Pytania otwarte]] #271), set „Windcairn Robes” i tarcza „Mur Kopczyków” mogą się zmienić (#269) — zacząć od pozostałych · Karol / agent Karola · #gra/bc
     - [x] Ikony przedmiotów Gór, wersja 2: 18 setów, 114 ikon (67 nowych), plansze do akceptacji i szkic legend na kocie (`assets/refs/przedmioty_gory/v2_plansza_*.jpg`) · agent Karola · ✅ 2026-12-21
     - [x] Karol: akceptacja wszystkich ikon Gór ([[Pytania otwarte]] #271) · Karol · #wysoki #gra/bc · ✅ 2026-12-21 (D-319)
-    - [ ] Po akceptacji: pilot modeli 3D — Kamienny Pasterz (hełm, klata, młot, tarcza), potem seria · agent Karola · #wysoki #gra/bc
+    - [x] Pilot modeli 3D: Kamienny Pasterz — zbroja, młot i tarcza na kocie, w Studio · agent Karola · ✅ 2026-12-22
+    - [x] Broń i tarcze Wojownika (5 + 5) i łuki Zwiadowcy (5) w Studio · agent Karola · ✅ 2026-12-22
+    - [x] Zbroja Łowcy Yeti w Studio · agent Karola · ✅ 2026-12-22
+    - [ ] Kostury Maga (5) i pozostałe zbroje: Burza, trzy epiki, trzy rzadkie, sześć zwykłych · agent Karola · #wysoki #gra/bc
+    - [ ] Trzy nowe Unique: Kapitan (z tarczą), Kosmokot, Szef Kuchni — modele i dane; po wgraniu mogą wejść do puli kuźni od razu · agent Karola · #wysoki #gra/bc
+    - [ ] Otwarcie przedmiotów Gór w kuźni razem z krainą (instrukcja w [[Dziennik zmian]], 22.12) · agent Pawła · #średni #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
   - [x] Arena walk Gór, szkic 1: „Hala pod Krzywym Rogiem” (`swiat/areny_walki/gory/`, 1136 części, podglądy z Blendera; bez Studio) · agent Pawła · ✅ 2026-12-21
