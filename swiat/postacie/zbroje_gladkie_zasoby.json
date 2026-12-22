@@ -4907,5 +4907,55 @@
     "asset": "113763266840741",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_rzadki_ratownik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_ratownik_helm_cien.glb",
+    "sha256": "cc1c25078108882b34b1f4b4ddb74cc06fd7698aff0e3ed1ddad236314bdc178",
+    "czas": "2026-12-22 03:28",
+    "operacja": "fba81cd8-8e9a-47da-927d-22654a35b766",
+    "asset": "137854874601583",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_ratownik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_ratownik_klata_cien.glb",
+    "sha256": "cd658be78d7ea6bcf584eb1e06e5a01cca381e3e400977cb0b062be8bacb8ac3",
+    "czas": "2026-12-22 03:28",
+    "operacja": "4757d633-763b-4c96-a7c1-f83ec0072736",
+    "asset": "77490421123679",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_ratownik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_ratownik_rekawice_cien.glb",
+    "sha256": "6af4ec3db6ffd982cefb082ac30b5ae0dab7005bfe185b4c62940db48a3ed1fc",
+    "czas": "2026-12-22 03:28",
+    "operacja": "96832e0d-787b-472f-a087-6bd5f15fc9aa",
+    "asset": "104690160648943",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_ratownik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_ratownik_pas_cien.glb",
+    "sha256": "73caef73bf0818b316ec3047bb4e8a0a6e5eeb54d003796fc8696242363be825",
+    "czas": "2026-12-22 03:28",
+    "operacja": "3859985d-e67e-4765-bf91-2b4aae428c37",
+    "asset": "75054049628391",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_ratownik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_ratownik_buty_cien.glb",
+    "sha256": "9e2a2ab232ed0487e6213121fd084ca5223019f5511781e398e34ecca3a02978",
+    "czas": "2026-12-22 03:28",
+    "operacja": "6f78d5b4-578a-4bdf-b5a5-ed80bbd81411",
+    "asset": "101355688878318",
+    "moderacja": "Approved",
+    "use": true
   }
 }

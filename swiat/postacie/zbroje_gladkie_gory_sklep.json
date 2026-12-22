@@ -8,6 +8,197 @@
  "kontener": "ReplicatedStorage/ZbrojeKota",
  "przedmioty": [
   {
+   "id": "gory_rzadki_ratownik_helm",
+   "nazwa": "Kask z Czołówką",
+   "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2400,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 11,
+    "Constitution": 11
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_ratownik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_ratownik_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_ratownik_helm",
+   "nazwa_en": "Summit Rescue Headlamp Helmet",
+   "rzadkosc": "rare",
+   "set": "Ratownik Szczytów",
+   "set_en": "Summit Rescuer",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://135044516876059"
+  },
+  {
+   "id": "gory_rzadki_ratownik_klata",
+   "nazwa": "Puchowa Kurtka z Odciskiem Łapy",
+   "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4000,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 20
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_ratownik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_ratownik_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_ratownik_klata",
+   "nazwa_en": "Summit Rescue Paw Jacket",
+   "rzadkosc": "rare",
+   "set": "Ratownik Szczytów",
+   "set_en": "Summit Rescuer",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://122235783201705"
+  },
+  {
+   "id": "gory_rzadki_ratownik_rekawice",
+   "nazwa": "Rękawice z Karabińczykiem",
+   "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_ratownik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_ratownik_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_ratownik_rekawice",
+   "nazwa_en": "Summit Rescue Clip Gloves",
+   "rzadkosc": "rare",
+   "set": "Ratownik Szczytów",
+   "set_en": "Summit Rescuer",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://95222760980312"
+  },
+  {
+   "id": "gory_rzadki_ratownik_pas",
+   "nazwa": "Pas ze Zwojem Liny",
+   "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 11
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_ratownik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_ratownik_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_ratownik_pas",
+   "nazwa_en": "Summit Rescue Rope Belt",
+   "rzadkosc": "rare",
+   "set": "Ratownik Szczytów",
+   "set_en": "Summit Rescuer",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://118390509044752"
+  },
+  {
+   "id": "gory_rzadki_ratownik_buty",
+   "nazwa": "Buty z Rakami",
+   "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_ratownik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_ratownik_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_ratownik_buty",
+   "nazwa_en": "Summit Rescue Crampon Boots",
+   "rzadkosc": "rare",
+   "set": "Ratownik Szczytów",
+   "set_en": "Summit Rescuer",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://137888624948439"
+  },
+  {
    "id": "gory_epik_dzwonnik_helm",
    "nazwa": "Hełm ze Ślimaczymi Rogami",
    "opis": "zbroja gładka Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

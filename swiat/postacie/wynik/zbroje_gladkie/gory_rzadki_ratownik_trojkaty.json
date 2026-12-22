@@ -1,0 +1,23 @@
+{
+ "gory_rzadki_ratownik_helm": {
+  "Helm": 5006
+ },
+ "gory_rzadki_ratownik_klata": {
+  "Klata": 2872,
+  "Poly": 532,
+  "Rekaw_Gora": 564,
+  "Rekaw": 416
+ },
+ "gory_rzadki_ratownik_rekawice": {
+  "Rekawica": 1300,
+  "Karabinek": 276
+ },
+ "gory_rzadki_ratownik_pas": {
+  "Pas": 1820,
+  "Lina": 630
+ },
+ "gory_rzadki_ratownik_buty": {
+  "But_Golen": 984,
+  "But_Stopa": 1554
+ }
+}

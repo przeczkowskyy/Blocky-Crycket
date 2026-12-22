@@ -361,6 +361,13 @@ return {
 			{ id = "pustynia_legenda_faraon_pas", nazwa = "Golden Buckle Belt", slot = "Belt" },
 			{ id = "pustynia_legenda_faraon_buty", nazwa = "Pharaoh Sandals", slot = "Boots" },
 		} },
+		{ id = "gory_rzadki_ratownik", nazwa = "Summit Rescuer", klasa = "Warrior", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
+			{ id = "gory_rzadki_ratownik_helm", nazwa = "Summit Rescue Headlamp Helmet", slot = "Helmet" },
+			{ id = "gory_rzadki_ratownik_klata", nazwa = "Summit Rescue Paw Jacket", slot = "Chest" },
+			{ id = "gory_rzadki_ratownik_rekawice", nazwa = "Summit Rescue Clip Gloves", slot = "Gloves" },
+			{ id = "gory_rzadki_ratownik_pas", nazwa = "Summit Rescue Rope Belt", slot = "Belt" },
+			{ id = "gory_rzadki_ratownik_buty", nazwa = "Summit Rescue Crampon Boots", slot = "Boots" },
+		} },
 		{ id = "gory_epik_dzwonnik", nazwa = "Bellhorn Plate", klasa = "Warrior", kraina = "gory", rzadkosc = "epic", poziom = 48, przedmioty = {
 			{ id = "gory_epik_dzwonnik_helm", nazwa = "Bellhorn Ram Helm", slot = "Helmet" },
 			{ id = "gory_epik_dzwonnik_klata", nazwa = "Bellhorn Granite Plate", slot = "Chest" },

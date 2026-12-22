@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót f5a0d7ba8afd.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 0cc9951a4102.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "f5a0d7ba8afd"
+D.skrot = "0cc9951a4102"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -287,6 +287,8 @@ D.klasy["wojownik"] = {
 				"tarcza_zwiniety_skarabeusz",
 				"pustynia_legenda_klepsydra",
 				"tarcza_zegar_sloneczny",
+				"gory_rzadki_ratownik",
+				"tarcza_lopata_lawinowa",
 				"gory_epik_dzwonnik",
 				"tarcza_zwiniety_rog",
 				"gory_legenda_pasterz",
@@ -2571,6 +2573,38 @@ D.przedmioty["tarcza_zegar_sloneczny"] = {
 	},
 }
 D.przedmioty["tarcza_zegar_sloneczny"].segmenty = {}
+D.przedmioty["gory_rzadki_ratownik"] = {
+	nazwa = "Ice Axe",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_rzadki_ratownik",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -90, 10, 0 } },
+	},
+}
+D.przedmioty["gory_rzadki_ratownik"].segmenty = {}
+D.przedmioty["tarcza_lopata_lawinowa"] = {
+	nazwa = "Avalanche Shovel",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_lopata_lawinowa",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.047, 0.1008, 0.4439 }, rot = { 58.39, 49.26, -126.26 } },
+	},
+}
+D.przedmioty["tarcza_lopata_lawinowa"].segmenty = {}
 D.przedmioty["gory_epik_dzwonnik"] = {
 	nazwa = "Battering Horn",
 	slot = "Weapon",
