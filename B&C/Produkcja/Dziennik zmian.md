@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-22 18:55 · Claude Code u Karola (próg poziomu przed Strażnikiem, D-321)
+## 2026-12-22 18:48 · Claude Code u Karola (próg poziomu przed Strażnikiem, D-321)
 - **Decyzja Karola (22.12, czat):** „Jeżeli tak uważasz, że tak być powinno, no to proszę, droga wolna”. Próg: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (pytanie 253, wariant a).
 - **W grze:** poniżej progu podpowiedź „Reach LV 20” zamiast „Fight” i napis z poziomem gracza; rozstrzyga serwer. Kto pokonał Strażnika wcześniej, walczy bez progu. Wyłącznik i liczby w jednym miejscu (`Stale.luau`).
 - **Naprawiony baner „FOREST GEM!”:** po dłuższej walce wchodził na baner „GROVE GUARDIAN DEFEATED!”, zanim ruszyła scena bramy (widać to było na nagraniu). Czeka teraz, aż scena się skończy. Poprawka wdrożona, w grze jeszcze nieobejrzana.
