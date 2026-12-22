@@ -882,7 +882,7 @@ function M.zbuduj(ctx: any): any
 			end
 			for i, l in ipairs(zasadyLbl) do
 				if i <= 3 then
-					T:napis(l, PX, MIN, { Position = P(1539, 658 + (i - 1) * 90), Size = rozm(330, 88) })
+					T:napis(l, PX, MIN, { Position = P(1539, 676 + (i - 1) * 87), Size = rozm(330, 86) }) -- Karol 22.12: niżej (pierwsza zasada wchodziła pod nagłówek RULES)
 				else
 					T:ustaw(l, { Visible = false })
 				end

@@ -359,7 +359,9 @@ local function rysujPlecak()
 			dochod.Position, dochod.Size = UDim2.fromOffset(-4, 106), UDim2.fromOffset(185, 42)
 			ikona.Visible = false
 			local tag = znaczekZagrody(kom)
-			TelP:ustaw(tag, { Position = UDim2.fromOffset(52, 80), Size = UDim2.fromOffset(88, 46) }) -- Karol 18.12: dół kafelka, nie na gwiazdkach
+			-- Karol 18.12: dół kafelka, nie na gwiazdkach. Karol 22.12 (zadanie: przegląd gry na telefonie): dalej w lewo i węższy —
+			-- wchodzi na kafel samym rogiem, pet jest widoczny (było (52, 80), 88 × 46: zakrywał ponad pół ikony)
+			TelP:ustaw(tag, { Position = UDim2.fromOffset(28, 86), Size = UDim2.fromOffset(74, 42) })
 			local tagL = tag:FindFirstChild("Text")
 			TelP:ustaw(tagL and tagL:FindFirstChildOfClass("UIPadding"), { PaddingTop = UDim.new(0, 0), PaddingBottom = UDim.new(0, 0) })
 			TelP:napis(tagL, OknoTelefon.PX, OknoTelefon.PX_MIN)
@@ -417,7 +419,7 @@ local function rysujKarte()
 	local sell = karta:WaitForChild("SellButton") :: GuiObject
 	sell.Position = if guzikZaloz.Visible then POZ_SELL else UDim2.new(0.5, 0, POZ_SELL.Y.Scale, POZ_SELL.Y.Offset)
 	if telUklad then -- Karol 18.12 (zadanie: Pety na telefonie): SELL obok MERGE albo sam pośrodku, w dolnym pasie karty
-		sell.Position = UDim2.fromOffset(if guzikZaloz.Visible then 84 else 226, 686)
+		sell.Position = UDim2.fromOffset(if guzikZaloz.Visible then 84 else 226, 690) -- 690: Karol 22.12 (zadanie: przegląd gry na telefonie)
 	end
 	local n, powod = doSprzedazy(p)
 	napis(karta, "SellHint").Text = if n > 0 then "Sell one copy: " .. Liczby.skrot(p.sprzedaz or 0)
@@ -854,7 +856,7 @@ local function ukladTelefonuNowy(tel: boolean)
 		return UDim2.fromOffset(x, y)
 	end
 	-- góra
-	TelP:ustaw(panel:FindFirstChild("CloseButton"), { Size = o(112, 112) })
+	TelP:ustaw(panel:FindFirstChild("CloseButton"), { Size = o(112, 112), Position = UDim2.new(0.97184, -10, 0.076, 0) }) -- -10: Karol 22.12 (X wchodził 2 px pod wycięcie telefonu)
 	TelP:ustaw(panel:FindFirstChild("PlusButton"), { Position = o(374, 105), Size = o(104, 104) }) -- obok licznika, nie na nim
 	-- pas EQUIPPED (1088 × 174)
 	TelP:napis(pas:FindFirstChild("Label"), PX, MIN, { Position = o(24, 4), Size = o(230, 44) })
@@ -889,12 +891,14 @@ local function ukladTelefonuNowy(tel: boolean)
 	TelP:ustaw(karta, { Position = o(1189, 176), Size = o(452, 752) })
 	TelP:ustaw(karta:FindFirstChild("Header"), { Position = o(10, 10), Size = o(432, 62) })
 	TelP:napis(karta:FindFirstChild("PetName"), 40, MIN, { Position = o(30, 18), Size = o(392, 46) })
-	TelP:ustaw(karta:FindFirstChild("Tile"), { Position = o(166, 78), Size = o(120, 120) })
+	-- Karol 22.12 (zadanie: przegląd gry na telefonie): kafel z lewej, rzadkość obok niego — wiersze zaczynają się wyżej (204, było
+	-- 246), więc dopisek o sprzedaży (cena) mieści się nad guzikami; dotąd SELL i MERGE go zasłaniały
+	TelP:ustaw(karta:FindFirstChild("Tile"), { Position = o(40, 78), Size = o(120, 120) })
 	local licznikK = karta:FindFirstChild("Count")
-	TelP:ustaw(licznikK, { Position = o(262, 76), Size = o(68, 48) })
+	TelP:ustaw(licznikK, { Position = o(136, 76), Size = o(68, 48) })
 	TelP:napis(licznikK and licznikK:FindFirstChild("Text"), PX, MIN)
-	TelP:napis(karta:FindFirstChild("Rarity"), PX, MIN, { Position = o(20, 200), Size = o(412, 42) })
-	local y = 246
+	TelP:napis(karta:FindFirstChild("Rarity"), PX, MIN, { Position = o(206, 124), Size = o(226, 46) })
+	local y = 204
 	for _, n in ipairs({ "Bonus", "Pen", "Owned" }) do
 		local f = karta:FindFirstChild(n)
 		local h = 122 -- Karol 18.12 (opisy petów): BONUS też w dwóch liniach (było 86 i jedna); dół karty 666 < 686 (MERGE)
@@ -906,7 +910,7 @@ local function ukladTelefonuNowy(tel: boolean)
 	TelP:napis(karta:FindFirstChild("SellHint"), PX, MIN, { Position = o(20, y), Size = o(412, 42) })
 	pigulkaTel(guzikSprzedaj, 148, 104)
 	TelP:napis(guzikSprzedaj:FindFirstChild("Label"), 40, MIN, { Position = UDim2.fromScale(0.07, 0.2), Size = UDim2.fromScale(0.86, 0.6) })
-	pigulkaTel(guzikZaloz, 284, 104, o(300, 686))
+	pigulkaTel(guzikZaloz, 284, 104, o(300, 690))
 	TelP:napis(guzikZaloz:FindFirstChild("Label"), 40, MIN, { Size = UDim2.fromScale(0.86, 0.6) })
 	TelP:napis(karta:FindFirstChild("Empty"), PX, MIN, { Position = o(30, 300), Size = o(392, 130), TextWrapped = true })
 end

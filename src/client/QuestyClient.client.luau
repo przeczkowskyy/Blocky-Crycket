@@ -173,6 +173,7 @@ local function ustaw(animuj: boolean)
 		celZakladki = UDim2.new(TAB_X, 0, ty.Scale, ty.Offset)
 	end
 	tab.Image = if otwarta then SCHOWAJ else WYSUN
+	drawer:SetAttribute("Otwarta", otwarta) -- Karol 22.12: przycisk AUTO na telefonie odsuwa się od otwartej szuflady
 	if animuj then
 		TS:Create(drawer, RUCH, { Position = cel }):Play()
 		TS:Create(tab, RUCH, { Position = celZakladki }):Play()

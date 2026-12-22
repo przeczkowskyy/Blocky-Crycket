@@ -281,6 +281,11 @@ def main(argv):
             luau(KOD["ukryj"], "Client")
             czekaj(lambda: (lambda v: v if v.get("aktywny") else None)(js(KOD["serwer"], "Server")), 60)
             czekaj(lambda: (lambda v: v if v.get("pasek") else None)(klient()), 25)
+            # Karol 22.12 (zadanie: przegląd gry na telefonie): HUD poznaje telefon po dotyku, a symulator zgłasza klawiaturę —
+            # bez tego atrybutu strzałki OPEN PETS / OPEN SKILLS były sprawdzane na układzie komputerowym
+            log("HUD telefon:", luau('local h = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("HUD") '
+                                     'if h then h:SetAttribute("TelefonProba", true) end return tostring(h ~= nil)', "Client"))
+            time.sleep(0.5)
             sprawdz("T01", "t01_start_krol", "start (do króla)")
             # strażnik kamery „bez właściciela”: Custom i po 50 ms znów Scriptable w stojącym kadrze → poradnik oddaje kamerę
             st = js(H + PK + 'local k = workspace.CurrentCamera local n0 = P:GetAttribute("StrazKamery") or 0 '

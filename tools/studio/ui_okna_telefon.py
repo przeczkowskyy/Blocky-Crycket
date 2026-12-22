@@ -82,9 +82,11 @@ PLAN = [
     ("TablicaQuestow", ("miejsce", "tablica"), None, None),
     # Karol 18.12 (zadanie: Tablica questów na telefonie): karta GOALS (OknoMiejsca „tablica_cele”)
     ("TablicaQuestow_GOALS", ("miejsce", "tablica_cele"), None, None),
-    ("SklepZbrojowni", ("miejsce", "zbrojownia"), None, None),
+    # Karol 22.12: SklepZbrojowni usunięty z planu — zbrojownia zniknęła z miasteczka, gracz nie ma jak otworzyć tego okna
     ("MistrzGier", ("miejsce", "mistrz_gier"), None, None),
     ("Teleport", ("hud", "Teleport"), None, None),
+    # Karol 22.12 (zadanie: przegląd gry na telefonie): okno opcji z 20.12 (dźwięk, auto-sprzedaż)
+    ("Opcje", ("hud", "Options"), ("hud", "Options"), None),
 ]
 POMIJANE = ("_UiProba", "Poradnik", "Freecam", "BubbleChat", "TouchGui")
 

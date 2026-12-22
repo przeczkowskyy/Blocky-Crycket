@@ -24,6 +24,7 @@ local Shared = RS:WaitForChild("Shared")
 local Icons = require(Shared:WaitForChild("SkillTreeIcons"))
 local Kit = require(Shared:WaitForChild("CandyKit"))
 local Liczby = require(Shared:WaitForChild("Liczby"))
+local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
 
 local ZDALNA = "AutoWalkaZdalna"
 local CO_S = 0.3
@@ -97,6 +98,28 @@ nowy("UIStroke", { Color = GRANAT, Thickness = 3, ApplyStrokeMode = Enum.ApplySt
 -- portretem gracza, pod zakładką statystyk) i ma jej rozmiar; dymek staje na środku ekranu nad oknem walki
 -- (DisplayOrder 104). Okno walki przed zniszczeniem wyjmuje przycisk z ramki (rodzic nil) — wtedy wraca tutaj.
 local wWalce = false
+-- Karol 22.12 (zadanie: przegląd gry na telefonie): zębatka opcji (HUD/OptionsButton, z 20.12) stoi w tym samym rogu —
+-- w krainie AUTO zakrywało ją całą i gracz nie mógł otworzyć opcji (u adminów nie, bo zębatka odsuwa się od ADM).
+-- Teraz AUTO staje na lewo od zębatki, a gdy na telefonie otwarta jest szuflada questów (sięga pod ten rząd) — na lewo
+-- od szuflady. Odległość liczona od prawej krawędzi HUD (ten sam obszar bezpieczny co tutaj).
+local function odPrawej(): number
+	local pg = gracz:FindFirstChild("PlayerGui")
+	local hud = pg and pg:FindFirstChild("HUD")
+	if not (hud and hud:IsA("ScreenGui") and hud.Enabled) then
+		return 14
+	end
+	local prawa = hud.AbsolutePosition.X + hud.AbsoluteSize.X
+	local x = 14
+	local zebatka = hud:FindFirstChild("OptionsButton")
+	if zebatka and zebatka:IsA("GuiObject") and zebatka.Visible and zebatka.AbsoluteSize.X > 2 then
+		x = math.max(x, prawa - zebatka.AbsolutePosition.X + 12)
+	end
+	local szuflada = hud:FindFirstChild("QuestDrawer")
+	if CandyOkno.telefon() and szuflada and szuflada:IsA("GuiObject") and szuflada:GetAttribute("Otwarta") == true then
+		x = math.max(x, szuflada.AbsoluteSize.X + 12)
+	end
+	return math.floor(x + 0.5)
+end
 local function ulozRozmiar()
 	local kamera = workspace.CurrentCamera
 	local h = if kamera then kamera.ViewportSize.Y else 720
@@ -118,9 +141,11 @@ local function ulozRozmiar()
 	else
 		gui.DisplayOrder = 20
 		przycisk.AnchorPoint = Vector2.new(1, 0)
-		przycisk.Position = UDim2.new(1, -14, 0.035, 0)
+		local x = odPrawej()
+		local y = if CandyOkno.telefon() then 0 else 0.035
+		przycisk.Position = UDim2.new(1, -x, y, 0)
 		dymek.AnchorPoint = Vector2.new(1, 0)
-		dymek.Position = UDim2.new(1, -14 - bok - 12, 0.035, math.floor(bok * 0.2))
+		dymek.Position = UDim2.new(1, -x - bok - 12, y, math.floor(bok * 0.2))
 	end
 end
 ulozRozmiar()
@@ -409,6 +434,7 @@ przycisk.AncestryChanged:Connect(function()
 	end
 end)
 
+local ostatnieX = 14
 while true do
 	local trwa = gracz:GetAttribute("AutoWalka") == true
 	local tu = wKrainie()
@@ -422,8 +448,11 @@ while true do
 		ramka = nil
 	end
 	umiescPrzycisk(ramka)
-	if walka ~= wWalce then
+	-- Karol 22.12: także po zmianie miejsca zębatki albo otwarciu szuflady questów (sprawdzane co CO_S)
+	local x = if walka then ostatnieX else odPrawej()
+	if walka ~= wWalce or x ~= ostatnieX then
 		wWalce = walka
+		ostatnieX = x
 		ulozRozmiar()
 	end
 	if trwa and not tu then

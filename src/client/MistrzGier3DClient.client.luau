@@ -1220,6 +1220,19 @@ local msg = napis(wstega, "", 0.06, 0.16, 0.88, 0.62, CIEMNY, 24, 0)
 msg.TextWrapped = true
 sprezyna(rollBtn)
 sprezyna(leaveBtn)
+-- Karol 22.12 (zadanie: przegląd gry na telefonie): na telefonie BOARD i LEAVE większe (na Galaxy A06 napis miał 10 px, a guzik
+-- 28 px wysokości); sprawdzane przy każdym otwarciu, na komputerze położenia jak dotąd
+local CandyOkno = require(RS:WaitForChild("Shared"):WaitForChild("CandyOkno")) :: any
+gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+	if not gui.Enabled then
+		return
+	end
+	local tel = CandyOkno.telefon()
+	planszaRama.Position, planszaRama.Size = UDim2.fromScale(0.037, if tel then 0.155 else 0.137), UDim2.fromScale(if tel then 0.15 else 0.113, 1)
+	planszaL.Position, planszaL.Size = UDim2.fromScale(0.1, if tel then 0.14 else 0.2), UDim2.fromScale(0.8, if tel then 0.64 else 0.52)
+	leaveBtn.Position = UDim2.fromScale(if tel then 0.803 else 0.838, if tel then 0.04 else 0.05)
+	leaveBtn.Size = UDim2.fromScale(if tel then 0.18 else 0.145, 1)
+end)
 gui.Parent = player:WaitForChild("PlayerGui")
 
 -- wstęga widać tylko wtedy, gdy jest co powiedzieć

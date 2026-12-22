@@ -471,7 +471,9 @@ task.spawn(function()
 		local adm = pg:FindFirstChild("PanelAdmina")
 		local o = adm and adm:FindFirstChild("Otworz")
 		local zajete = if adm and adm:IsA("ScreenGui") and adm.Enabled and o and o:IsA("GuiObject") and o.Visible then o.AbsoluteSize.X + 12 else 0
-		b.Position = UDim2.new(1, -14 - zajete, 0.026, 0)
+		-- Karol 22.12 (zadanie: przegląd gry na telefonie): na telefonie zębatka przy samej górze (HUD zaczyna się pod paskiem
+		-- Robloxa) — niżej wchodziła na otwartą szufladę questów
+		b.Position = if CandyOkno.telefon() then UDim2.new(1, -14 - zajete, 0, -6) else UDim2.new(1, -14 - zajete, 0.026, 0)
 	end
 	ominAdm()
 	pg.ChildAdded:Connect(function(c)

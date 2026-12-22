@@ -31,6 +31,7 @@ local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local UIS = game:GetService("UserInputService")
 local TS = game:GetService("TweenService")
+local TextService = game:GetService("TextService")
 local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 local SoundService = game:GetService("SoundService")
@@ -89,7 +90,29 @@ local HOLD_TIME = (GEM_COUNT - 1) * GEM_GAP + GEM_FLIGHT
 local ZOOM_MIN, ZOOM_MAX = 0.55, 1.9
 -- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie (CandyOkno.telefon()) mapa startuje bliżej
 -- (nazwy heksów ok. 9 px zamiast 4,6 px na Galaxy A06), a szczypaniem da się ją powiększyć mocniej (do ok. 14 px)
-local ZOOM_TEL, ZOOM_MAX_TEL = 1.8, 3
+-- Karol 22.12 (zadanie: przegląd gry na telefonie): start 2 zamiast 1,8 i większe napisy na heksach — nazwa, cena i
+-- warunek mają na Galaxy A06 11–12 px (było 6–8 px), a wokół HERO dalej widać cały pierścień sąsiadów
+local ZOOM_TEL, ZOOM_MAX_TEL = 2, 3
+local NAZWA_TEL, DOL_TEL = 24, 22 -- rozmiar nazwy i ceny oraz dolnego wiersza (OPEN, MAX, LV 20, SWAMP BOSS) na telefonie
+local function nazwaTel(nazwa: string): string
+	local function szer(t: string): number
+		return TextService:GetTextSize(t, NAZWA_TEL, Enum.Font.LuckiestGuy, Vector2.new(1000, 1000)).X
+	end
+	if szer(nazwa) <= HW * 0.68 then
+		return nazwa
+	end
+	local naj, wynik = math.huge, nazwa
+	for i = 2, #nazwa - 1 do
+		if string.sub(nazwa, i, i) == " " then
+			local a, b = string.sub(nazwa, 1, i - 1), string.sub(nazwa, i + 1)
+			local m = math.max(szer(a), szer(b))
+			if m < naj then
+				naj, wynik = m, a .. "\n" .. b
+			end
+		end
+	end
+	return wynik
+end
 local function zoomMax(): number
 	return if CandyOkno.telefon() then ZOOM_MAX_TEL else ZOOM_MAX
 end
@@ -473,7 +496,7 @@ local tipHint = label(tip, "", { FontFace = FONT_MALY, Size = UDim2.fromOffset(T
 tipHint:FindFirstChildOfClass("UIStroke"):Destroy()
 
 local function wysTekstu(t: string, rozmiar: number, szer: number): number
-	return game:GetService("TextService"):GetTextSize(t, rozmiar, Enum.Font.FredokaOne, Vector2.new(szer, 1000)).Y
+	return TextService:GetTextSize(t, rozmiar, Enum.Font.FredokaOne, Vector2.new(szer, 1000)).Y
 end
 
 local dragMoved = false
@@ -1167,38 +1190,48 @@ local function render(animate: string?, pulseId: string?)
 				-- zamiast TextScaled, który pod UIScale okna zbija napis do minimum; długa nazwa mniejsza, w dwóch liniach
 				local tel = CandyOkno.telefon()
 				local dluga = #nazwa > 11
+				if tel then
+					-- Karol 22.12 (zadanie: przegląd gry na telefonie): jeden rozmiar nazwy (24); ikona wyżej, a przy nazwie
+					-- w dwóch liniach mniejsza, żeby nazwa i cena zmieściły się w kaflu
+					-- (podział na linie wpisany wprost: samo zawijanie przy UIScale zostawiało „I” z „SKILL SLOT I” w trzeciej linii)
+					nazwa = nazwaTel(nazwa)
+					dluga = string.find(nazwa, "\n", 1, true) ~= nil
+					local bok = HW * (if dluga then 0.33 elseif komorka or node.icon == "HexHero" then 0.37 else 0.42)
+					ikona.Size = UDim2.fromOffset(bok, bok)
+					ikona.Position = UDim2.fromOffset(HW / 2, HH * FACE_CY - HW * (if dluga then 0.25 else 0.165))
+				end
 				label(g, nazwa, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * (if dluga then 0.17 else 0.155)),
-					Size = UDim2.fromOffset(HW * 0.8, HW * (if dluga then 0.26 else 0.2)),
-					TextSize = if dluga then (if tel then 15 else 12) else (if tel then 19 else 15), TextWrapped = true, LineHeight = 0.9,
+					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * (if tel then (if dluga then 0.065 else 0.14) elseif dluga then 0.17 else 0.155)),
+					Size = UDim2.fromOffset(HW * (if tel then 0.84 else 0.8), HW * (if tel then (if dluga then 0.32 else 0.18) elseif dluga then 0.26 else 0.2)),
+					TextSize = if tel then NAZWA_TEL elseif dluga then 12 else 15, TextWrapped = not tel, LineHeight = if tel then 0.85 else 0.9,
 					ZIndex = 6 }, 2.5)
-				local y2 = HH * FACE_CY + HW * 0.32
+				local y2 = HH * FACE_CY + HW * (if tel then (if dluga then 0.275 else 0.3) else 0.32)
 				if st == "soon" then
-					label(g, "SOON", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.5, 16),
-						TextSize = 15, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
+					label(g, "SOON", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.5, if tel then 24 else 16),
+						TextSize = if tel then DOL_TEL else 15, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
 				elseif full then
 					label(g, isRoot and "OPEN" or "MAX", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
-						Size = UDim2.fromOffset(HW * 0.5, 16), TextSize = if CandyOkno.telefon() then 19 else 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
+						Size = UDim2.fromOffset(HW * 0.5, if tel then 24 else 16), TextSize = if tel then DOL_TEL else 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
 				elseif not Data.reqMet(node, player) then
 					-- Karol 16.12 (D-292): węzeł na później — zamiast ceny warunek (Strażnik krainy albo poziom)
 					local req = Data.requirement(node)
 					local zamek = label(g, if req and req.short then req.short else "LOCKED", { Name = "Req", AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.72, 17),
-						TextSize = if tel then 15 else 13, TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 }) -- Paweł 21.12: stały rozmiar (opis przy nazwie)
-					zamek.Size = UDim2.fromOffset(HW * 0.72, if tel then 21 else 17) -- Karol 17.12 (pytanie 246 a)
+						TextSize = if tel then DOL_TEL else 13, TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 }) -- Paweł 21.12: stały rozmiar (opis przy nazwie)
+					zamek.Size = UDim2.fromOffset(HW * 0.72, if tel then 24 else 17) -- Karol 17.12 (pytanie 246 a)
 					ikona.ImageTransparency = 0.35
 				else
 					local row = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
-						Size = UDim2.fromOffset(HW * 0.6, 17), ZIndex = 6 }, g)
+						Size = UDim2.fromOffset(HW * 0.6, if tel then 24 else 17), ZIndex = 6 }, g)
 					new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, row)
 					new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
-						Size = UDim2.fromOffset(18, 16), LayoutOrder = 1, ZIndex = 6 }, row)
-					price = label(row, Liczby.skrot(cost), { Name = "Price", Size = UDim2.fromOffset(0, 17), AutomaticSize = Enum.AutomaticSize.X,
-						TextSize = if CandyOkno.telefon() then 20 else 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
+						Size = if tel then UDim2.fromOffset(25, 22) else UDim2.fromOffset(18, 16), LayoutOrder = 1, ZIndex = 6 }, row)
+					price = label(row, Liczby.skrot(cost), { Name = "Price", Size = UDim2.fromOffset(0, if tel then 24 else 17), AutomaticSize = Enum.AutomaticSize.X,
+						TextSize = if tel then NAZWA_TEL else 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
 					if st == "own" then
 						label(g, l .. "/" .. node.max, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW * 0.8, HH * 0.14),
-							Size = UDim2.fromOffset(44, 16), TextSize = 14, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 7 })
+							Size = UDim2.fromOffset(if tel then 60 else 44, if tel then 24 else 16), TextSize = if tel then DOL_TEL else 14, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 7 })
 					end
 				end
 			end

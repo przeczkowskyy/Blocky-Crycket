@@ -114,7 +114,10 @@ end
 local gui = Instance.new("ScreenGui")
 gui.Name = "PanelAdmina"
 gui.ResetOnSpawn = false
-gui.DisplayOrder = 60
+-- Karol 22.12 (zadanie: przegląd gry na telefonie): znaczek ADM pod oknami gry (okna mają 20 i więcej, HUD 10) — zasłaniał prawą
+-- krawędź każdego okna; sam panel po otwarciu wraca na wierzch (60)
+local POD_OKNAMI, NA_WIERZCHU = 12, 60
+gui.DisplayOrder = POD_OKNAMI
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 local otworz = przycisk(gui, "ADM", UDim2.fromOffset(44, 28), UDim2.new(1, -6, 0, 6))
@@ -131,6 +134,9 @@ okno.Position = UDim2.fromScale(0.5, 0.5)
 okno.Size = UDim2.fromScale(0.94, 0.86)
 okno.BackgroundColor3 = TLO
 okno.Visible = false
+okno:GetPropertyChangedSignal("Visible"):Connect(function()
+	gui.DisplayOrder = if okno.Visible then NA_WIERZCHU else POD_OKNAMI
+end)
 rog(okno, 10)
 obwodka(okno, AKCENT, 1.5)
 local ogr = Instance.new("UISizeConstraint")
