@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T18:51:53+01:00",
+ "aktualizacja": "2026-12-22T18:52:18+01:00",
  "prace": [
   {
    "id": "efekty-walki",
@@ -33,21 +33,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "lodowiec-klipy",
-   "tytul": "Lodowiec: klipy i efekty potworow, jajko i pety (pliki, bez Studia)",
-   "stan": "w_toku",
-   "start": "2026-12-22T18:04:43+01:00",
-   "koniec_szacowany": "2026-12-22T22:04:43+01:00",
-   "aktualizacja": "2026-12-22T18:04:43+01:00",
-   "obszary": [
-    "swiat/lodowiec_*",
-    "swiat/postacie/pety_lodowca_candy.py",
-    "swiat/jajka_candy/*lodowiec*"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
