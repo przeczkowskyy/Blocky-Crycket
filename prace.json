@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T23:36:59+01:00",
+ "aktualizacja": "2026-12-22T23:37:02+01:00",
  "prace": [
   {
    "id": "drzewko-mapa",
@@ -109,10 +109,10 @@
    "id": "drzewko-skills",
    "tytul": "Drzewko: zakladka SKILLS po nowemu",
    "stan": "w_toku",
-   "etap": "czeka na okno",
+   "etap": "wdrozenie do Studio i proby",
    "start": "2026-12-22T20:25:57+01:00",
-   "koniec_szacowany": "2026-12-22T23:30:00+01:00",
-   "aktualizacja": "2026-12-22T21:17:11+01:00",
+   "koniec_szacowany": "2026-12-23T01:07:02+01:00",
+   "aktualizacja": "2026-12-22T23:37:02+01:00",
    "obszary": [
     "src/client/ZakladkaUmiejetnosci.luau"
    ],
