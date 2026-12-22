@@ -4723,10 +4723,22 @@
   "gory_epik_dzwonnik_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_helm_cien.glb",
-    "sha256": "a771d8e3bac472a81f1d35e4ccee0538ff27ff122f50b78ba96737042725ad45",
-    "czas": "2026-12-22 02:54",
-    "operacja": "fc649171-01ea-4e6f-a7f3-ff4e4fe5e2fd",
-    "asset": "85105997809543",
+    "sha256": "3ca27e5d5980545c0f3e9928fae82e6677ff31028c45a786acc4ab94095e8d9a",
+    "czas": "2026-12-22 08:56",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_helm_cien.glb",
+        "sha256": "a771d8e3bac472a81f1d35e4ccee0538ff27ff122f50b78ba96737042725ad45",
+        "czas": "2026-12-22 02:54",
+        "operacja": "fc649171-01ea-4e6f-a7f3-ff4e4fe5e2fd",
+        "asset": "85105997809543",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "c0bc4450-569a-4cfc-b7d4-b0d86bae73c2",
+    "asset": "110232020729029",
     "moderacja": "Approved",
     "use": true
   },

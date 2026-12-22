@@ -280,8 +280,9 @@ def dzwonnik_helm():
         else:
             cz.append(klebek(S, (x, y, z), r, WELNA, segm=8, n=5))
     # rogi: skręt w płaszczyźnie zwróconej na zewnątrz i do przodu (widać go z przodu i z boku), złoty czubek hakiem w górę
-    rog = rog_slimaka(S, (1.46, 2.70, 0.02), (0.80, 0.0, 0.60), (-0.60, 0.0, 0.80), (0.38, 0.47), (108.0, 442.0), (0.245, 0.150),
-                      ("l", "lj", "ld"), BRAZ, dryf=(-0.08, 0.26), wejscie=((0.98, 2.93, -0.02),), karby=6, zloto_od=0.60, segm=8)
+    # 22.12: o 15% mniejsze, wyżej i cofnięte — zwisały nad łapami i wchodził w nie młot (0,19) i tarcza (0,18; bron_w_zbroi.py)
+    rog = rog_slimaka(S, (1.38, 2.92, -0.16), (0.80, 0.0, 0.60), (-0.60, 0.0, 0.80), (0.323, 0.400), (108.0, 442.0), (0.208, 0.128),
+                      ("l", "lj", "ld"), BRAZ, dryf=(-0.068, 0.221), wejscie=((0.97, 3.11, -0.19),), karby=6, zloto_od=0.60, segm=8)
     cz += rog + [lustro(c) for c in rog]
     return D_.rzecz("helm", "Hełm ze Ślimaczymi Rogami", "Bellhorn Ram Helm", _pole(0), {S: _s("Head", 6000)}, cz, {}, {}, "",
                     uszy={"kolor": PD["a"], "srodek": PD["u"]}, okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)

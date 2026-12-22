@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 09:05 · Claude Code u Karola (Góry: rogi hełmu Dzwonnika)
+- **Ciąg dalszy polecenia Karola** „Świetne set - leć dlaej” (22.12). Ślimacze rogi hełmu Dzwonnika są o 15% mniejsze, osadzone wyżej i cofnięte, bo zwisały nad łapami i wchodziły w nie młot i tarcza.
+- **Pomiar w klipach walki:** tarcza w hełm 0,09 studa (było 0,18), młot w hełm 0,16 (było 0,19), w spoczynku prawie bez styku. Kontrola na 7 rasach czysta w spoczynku.
+- **Zostaje:** trzonek młota wchodzi we własny rękaw w cięciu (0,26), między ręką a tułowiem; 144 sprawdzone przechyły nie dały wyraźnej poprawy.
+- **Studio:** nowy zasób hełmu 110232020729029 w `ReplicatedStorage/ZbrojeKota`. Próbna walka w Play bez błędów w konsoli. Jeszcze nieopublikowane — wejdzie z następną wersją; Góry i tak są zamknięte dla graczy.
+- **Pliki:** `swiat/postacie/zbroje_gladkie_gory_epickie.py`, `zbroje_gladkie_zasoby.json`, plansze w `swiat/postacie/wynik/`; [[Zadania]].
+
 ## 2026-12-22 08:50 · Claude Code u Karola (Góry i Unique: poprawki modeli, łuk w dwóch umiejętnościach)
 - **Polecenie Karola (22.12, czat):** „Świetne set - leć dlaej”. Zrobione cztery poprawki z listy z nocy (wpis niżej).
 - **Kamienny Pasterz:** szczyty na barkach mniejsze (92%) i odsunięte do tyłu na skalnym wsporniku. Młot wchodzi w zbroję najwyżej na 0,12 studa (było 0,24), tarcza na 0,12 (było 0,26). To pojedyncze klatki ciosu.
@@ -15,7 +22,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Łucznik, wszystkie łuki w grze:** w „Uderzeniu z góry” i „Skupieniu” łuk chował się w kocie, teraz stoi w łapie tak jak w spoczynku. Przyczyna: `aktorzy.py` wczytuje moduł kota jako osobną kopię, a podmiana chwytu łuku działała tylko w kopii głównej, więc do gry szły klipy bez łuku. Poprawka w `swiat/postacie/kot_zwiadowca.py`, nowy test `test_klipy_luku_w_danych_gry` pilnuje zgodności.
 - **Nowe narzędzie:** `swiat/postacie/bron_w_zbroi.py` mierzy, jak głęboko broń albo tarcza wchodzi w zbroję w klipach, które gra naprawdę puszcza. Opis w skillu `modele-z-ikon`.
 - **Próby w grze (Play):** zbroje bez błędów, walki Kapitanem, Kosmokotem, Pasterzem, Orłem i dwoma łukami Gór bez błędów w konsoli; dane aktorów 28/28 testów.
-- **Zostaje bez zmian:** młot i tarcza Dzwonnika zahaczają o hełm i rękaw (do 0,26; potrzebna zmiana hełmu), garda kordelasa Kapitana dotyka surduta w bloku (0,25), czekan Ratownika dotyka własnego rękawa (0,23).
+- **Zostaje bez zmian:** garda kordelasa Kapitana dotyka surduta w bloku (0,25), czekan Ratownika dotyka własnego rękawa (0,23).
 - **Zasoby:** `gory_legenda_pasterz_klata` 79473443416791, `unique_kosmokot_helm` 95363634834527.
 - **Publikacja:** wersja 1937 (22.12, 08:47).
 
