@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T23:12:31+01:00",
+ "aktualizacja": "2026-12-22T23:23:33+01:00",
  "prace": [
   {
    "id": "drzewko-mapa",
@@ -100,6 +100,20 @@
    "aktualizacja": "2026-12-22T21:17:11+01:00",
    "obszary": [
     "src/client/ZakladkaUmiejetnosci.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "drzewko-stan",
+   "tytul": "Drzewko: nowe umiejetnosci w walce (serwer stanu)",
+   "stan": "w_toku",
+   "start": "2026-12-22T23:23:33+01:00",
+   "koniec_szacowany": "2026-12-23T00:03:33+01:00",
+   "aktualizacja": "2026-12-22T23:23:33+01:00",
+   "obszary": [
+    "swiat/stan_gracza",
+    "studio:StanGracza"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
