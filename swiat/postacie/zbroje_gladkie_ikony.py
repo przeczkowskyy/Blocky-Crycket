@@ -29,6 +29,9 @@ REJESTR = os.path.join(TU, "zbroje_gladkie_ikony.json")
 PLANSZA = os.path.join(TU, "wynik", "zbroje_gladkie", "_ikony_zbroi.jpg")
 ZESTAWY = ("unique_smok", "unique_ninja", "unique_arcykot", "legenda_krol_topieli", "legenda_lowca_ognikow",
            "legenda_arcydruid", "legenda_pancernik", "legenda_jaguar", "legenda_kaplan_zacmienia")
+# D-319 (Karol 21.12.2026): trzy nowe Unique — ikony ma rejestr sety_gory_ikony.json (nie stąd), do gry wchodzą dopiero
+# z kompletem pięciu części w zbroje_gladkie_zasoby.json (zestawy_nowe_unique)
+NOWE_UNIQUE = ("unique_kapitan", "unique_kosmokot", "unique_szef")
 SERIE = ("bagno_", "dzungla_")          # zestawy zwykłe i epickie krain: wszystkie zarejestrowane o tym początku id
 
 
@@ -37,6 +40,17 @@ def zestawy(poczatek=""):
     ZG.opis_zestawu(ZESTAWY[0])          # dołącza moduły serii
     w = list(ZESTAWY) + [z for z in ZG.ZESTAWY if z.startswith(SERIE) and z not in ZESTAWY]
     return [z for z in w if z.startswith(poczatek)]
+
+
+def zestawy_nowe_unique():
+    """Nowe Unique (D-319), których wszystkie części mają numer modelu w Roblox."""
+    try:
+        with open(os.path.join(TU, "zbroje_gladkie_zasoby.json"), encoding="utf-8") as f:
+            zas = json.load(f)
+    except FileNotFoundError:
+        return []
+    return [z for z in NOWE_UNIQUE if all((zas.get("%s_%s" % (z, r)) or {}).get("asset")
+                                          for r in ("helm", "klata", "rekawice", "pas", "buty"))]
 
 
 def przedmioty(poczatek=""):

@@ -45,6 +45,8 @@ LICZBY = {
     "kolo_sterowe": (25, 1800, {"Constitution": 6, "tarcza": 0.07}, {"tarcza": 0.01}),
     "zwiniety_pancernik": (30, 3000, {"Constitution": 8, "tarcza": 0.09}, {"Constitution": 1, "tarcza": 0.01}),
     "skrzydlo_smoka": (30, 0, {"Constitution": 10, "tarcza": 0.1}, {"Constitution": 1, "tarcza": 0.01}),
+    # Karol 21.12.2026 (zadanie: Góry i trzy nowe Unique — D-319): tarcza Kapitana, liczby jak Skrzydło Smoka
+    "ster_okretu": (30, 0, {"Constitution": 10, "tarcza": 0.1}, {"Constitution": 1, "tarcza": 0.01}),
 }
 
 

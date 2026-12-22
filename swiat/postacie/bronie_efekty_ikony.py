@@ -76,6 +76,13 @@ def ikony_roblox():
     for k, e in rejestr().items():
         if e.get("obraz") and e.get("wgrany_sha256") == e.get("sha256"):
             wynik[k] = {"obraz": "rbxassetid://" + str(e["obraz"]), "moderacja": e.get("moderacja")}
+    # D-319 (Karol 21.12.2026): bronie trzech nowych Unique i tarcza Kapitana — rejestr ikon Gór
+    gory = os.path.join(TU, "sety_gory_ikony.json")
+    if os.path.isfile(gory):
+        with open(gory, encoding="utf-8") as f:
+            for k, e in json.load(f)["obrazy"].items():
+                if k in ("unique_kapitan", "unique_kosmokot", "unique_szef", "tarcza_ster_okretu") and e.get("obraz"):
+                    wynik.setdefault(k, {"obraz": "rbxassetid://" + str(e["obraz"]), "moderacja": e.get("moderacja")})
     return wynik
 
 

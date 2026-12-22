@@ -91,6 +91,11 @@ NAZWY_EN = {
     "unique_ninja": "New Moon Bow",
     "unique_smok": "Thunder Sword",
     "tarcza_skrzydlo_smoka": "Storm Dragon Wing",
+    # Karol 21.12.2026 (D-319): trzy nowe Unique
+    "unique_kapitan": "Goldfish Cutlass",
+    "unique_kosmokot": "Crescent Bow",
+    "unique_szef": "Master Ladle",
+    "tarcza_ster_okretu": "Ship Helm Shield",
     # zestawy Lasu — Mag
     "mag_szpiczasty_lejek": "Pointy Funnel",
     "mag_szlafrok_w_gwiazdki": "Starry Bathrobe",

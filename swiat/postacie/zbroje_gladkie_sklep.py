@@ -53,7 +53,8 @@ RZADKOSC = {"zwykly": ("common", 1.0, 1.0, 0), "epicki": ("epic", 1.15, 1.5, 5)}
 RZADKI = ("rare", 1.0, 1.0)
 KOLEJNOSC = {"common": 0, "rare": 1, "epic": 2, "legendary": 3, "unique": 4}
 # angielskie nazwy zestawów legend i Unique (zestawy krain mają pole nazwa_en w opisie)
-SETY_EN = {"unique_smok": "Storm Dragon", "unique_ninja": "Moonshadow", "unique_arcykot": "Cosmic Archcat"}
+SETY_EN = {"unique_smok": "Storm Dragon", "unique_ninja": "Moonshadow", "unique_arcykot": "Cosmic Archcat",
+           "unique_kapitan": "Captain Whiskerbeard", "unique_kosmokot": "Cosmo Ranger", "unique_szef": "Master Chef Mage"}
 # statystyki części stopnia krainy: [bagno, dżungla] (sklep_przedmioty.json; Mag nie ma tam rękawic i butów — jak klasy
 # zbrojne, z Inteligencją w rękawicach)
 STOPIEN = {
@@ -77,7 +78,12 @@ STOPIEN = {
 
 def _ikony_roblox():
     from swiat.postacie import zbroje_gladkie_ikony as IK
-    return {k: "rbxassetid://%s" % v["obraz"] for k, v in IK.rejestr().items() if v.get("obraz")}
+    w = {k: "rbxassetid://%s" % v["obraz"] for k, v in IK.rejestr().items() if v.get("obraz")}
+    # D-319 (Karol 21.12.2026): ikony trzech nowych Unique leżą w rejestrze ikon Gór
+    with open(os.path.join(TU, "sety_gory_ikony.json"), encoding="utf-8") as f:
+        w.update({k: "rbxassetid://%s" % v["obraz"] for k, v in json.load(f)["obrazy"].items()
+                  if k.startswith(IK.NOWE_UNIQUE) and v.get("obraz")})
+    return w
 
 
 def _wspolny_poczatek(nazwy):
@@ -112,7 +118,7 @@ def zestawy():
     from swiat.postacie import zbroje_gladkie_ikony as IK
     poziom_setu = poziomy_setow_broni()
     w = []
-    for zid in IK.zestawy():
+    for zid in IK.zestawy() + IK.zestawy_nowe_unique():
         z = ZG.opis_zestawu(zid)
         rz = z["rzadkosc"]
         if rz == "unique":
