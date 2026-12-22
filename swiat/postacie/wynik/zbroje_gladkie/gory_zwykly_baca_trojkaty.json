@@ -1,0 +1,21 @@
+{
+ "gory_zwykly_baca_helm": {
+  "Helm": 4514,
+  "Piorko": 540
+ },
+ "gory_zwykly_baca_klata": {
+  "Klata": 2556,
+  "Poly": 1672,
+  "Bark": 712
+ },
+ "gory_zwykly_baca_rekawice": {
+  "Rekawica": 1792
+ },
+ "gory_zwykly_baca_pas": {
+  "Pas": 2200
+ },
+ "gory_zwykly_baca_buty": {
+  "But_Golen": 1056,
+  "But_Stopa": 1480
+ }
+}

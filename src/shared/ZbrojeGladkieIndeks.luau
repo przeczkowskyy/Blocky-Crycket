@@ -368,6 +368,13 @@ return {
 			{ id = "gory_zwykly_narciarz_pas", nazwa = "Ski Rookie Thermos Fanny Pack", slot = "Belt" },
 			{ id = "gory_zwykly_narciarz_buty", nazwa = "Ski Rookie Buckle Boots", slot = "Boots" },
 		} },
+		{ id = "gory_zwykly_baca", nazwa = "Highland Herder", klasa = "Warrior", kraina = "gory", rzadkosc = "common", poziom = 43, przedmioty = {
+			{ id = "gory_zwykly_baca_helm", nazwa = "Highland Herder Feather Hat", slot = "Helmet" },
+			{ id = "gory_zwykly_baca_klata", nazwa = "Highland Herder Sheepskin Vest", slot = "Chest" },
+			{ id = "gory_zwykly_baca_rekawice", nazwa = "Highland Herder Woolly Mittens", slot = "Gloves" },
+			{ id = "gory_zwykly_baca_pas", nazwa = "Highland Herder Double Buckle Belt", slot = "Belt" },
+			{ id = "gory_zwykly_baca_buty", nazwa = "Highland Herder Moccasins", slot = "Boots" },
+		} },
 		{ id = "gory_rzadki_ratownik", nazwa = "Summit Rescuer", klasa = "Warrior", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
 			{ id = "gory_rzadki_ratownik_helm", nazwa = "Summit Rescue Headlamp Helmet", slot = "Helmet" },
 			{ id = "gory_rzadki_ratownik_klata", nazwa = "Summit Rescue Paw Jacket", slot = "Chest" },

@@ -5267,5 +5267,55 @@
     "asset": "78180222223442",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_zwykly_baca_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_baca_helm_cien.glb",
+    "sha256": "d684b0c94bb186a5ef8b9ff3c8fd8ab34769baa10ae456af04b1ddb1f50dfa7d",
+    "czas": "2026-12-22 04:20",
+    "operacja": "e2c86b90-8b91-4f1c-bbfc-5bf3354eed0d",
+    "asset": "101810195567573",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_baca_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_baca_klata_cien.glb",
+    "sha256": "515efff2c37b6e95be4756462adc0703cde260b76239a39af72d33ac99bfcd33",
+    "czas": "2026-12-22 04:20",
+    "operacja": "c1e0a9d0-3b47-42ca-91e3-9f936152eac0",
+    "asset": "98489928836703",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_baca_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_baca_rekawice_cien.glb",
+    "sha256": "857a979205adc3cf76f96e615bcadb894eff3dd70ec2ec9a424007057eaa6767",
+    "czas": "2026-12-22 04:20",
+    "operacja": "8aa559be-7099-4e3c-b8b1-274322347877",
+    "asset": "80721656021648",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_baca_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_baca_pas_cien.glb",
+    "sha256": "9afa24adc23d1b0d99148691053774a37f001b8c0ce0188991592aef0a63942f",
+    "czas": "2026-12-22 04:20",
+    "operacja": "a1eaadc8-9105-4a14-b1ef-85956ac681bc",
+    "asset": "135526921722946",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_baca_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_baca_buty_cien.glb",
+    "sha256": "4bf1ff9043769136d92b08ef4d5191bcec778824b351c583c2383dd2fd5bee89",
+    "czas": "2026-12-22 04:21",
+    "operacja": "94b794ad-5d5e-468a-8a15-2a15599361cc",
+    "asset": "135141052903888",
+    "moderacja": "Approved",
+    "use": true
   }
 }

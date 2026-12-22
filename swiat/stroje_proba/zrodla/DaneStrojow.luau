@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót d6ca2bbd6c27.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 003318b40f75.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "d6ca2bbd6c27"
+D.skrot = "003318b40f75"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -291,6 +291,8 @@ D.klasy["wojownik"] = {
 				"tarcza_zegar_sloneczny",
 				"gory_zwykly_narciarz",
 				"tarcza_sanki_talerz",
+				"gory_zwykly_baca",
+				"tarcza_krazek_sera",
 				"gory_rzadki_ratownik",
 				"tarcza_lopata_lawinowa",
 				"gory_epik_dzwonnik",
@@ -2645,6 +2647,38 @@ D.przedmioty["tarcza_sanki_talerz"] = {
 	},
 }
 D.przedmioty["tarcza_sanki_talerz"].segmenty = {}
+D.przedmioty["gory_zwykly_baca"] = {
+	nazwa = "Herder's Hatchet",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_zwykly_baca",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -84.18, 63.68, -54.13 } },
+	},
+}
+D.przedmioty["gory_zwykly_baca"].segmenty = {}
+D.przedmioty["tarcza_krazek_sera"] = {
+	nazwa = "Big Cheese",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_krazek_sera",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
+	},
+}
+D.przedmioty["tarcza_krazek_sera"].segmenty = {}
 D.przedmioty["gory_rzadki_ratownik"] = {
 	nazwa = "Ice Axe",
 	slot = "Weapon",

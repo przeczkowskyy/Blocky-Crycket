@@ -199,6 +199,197 @@
    "ikona_roblox": "rbxassetid://75151577593215"
   },
   {
+   "id": "gory_zwykly_baca_helm",
+   "nazwa": "Kapelusz z Piórkiem",
+   "opis": "zbroja gładka Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2100,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 10,
+    "Constitution": 10
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_baca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_baca_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_baca_helm",
+   "nazwa_en": "Highland Herder Feather Hat",
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://133010936465290"
+  },
+  {
+   "id": "gory_zwykly_baca_klata",
+   "nazwa": "Kożuszek bez Rękawów",
+   "opis": "zbroja gładka Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3500,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_baca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_baca_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_baca_klata",
+   "nazwa_en": "Highland Herder Sheepskin Vest",
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://89703103444985"
+  },
+  {
+   "id": "gory_zwykly_baca_rekawice",
+   "nazwa": "Rękawice z Owczej Wełny",
+   "opis": "zbroja gładka Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 12
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_baca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_baca_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_baca_rekawice",
+   "nazwa_en": "Highland Herder Woolly Mittens",
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://80862071284208"
+  },
+  {
+   "id": "gory_zwykly_baca_pas",
+   "nazwa": "Podwójny Pas z Klamrami",
+   "opis": "zbroja gładka Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 10
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_baca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_baca_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_baca_pas",
+   "nazwa_en": "Highland Herder Double Buckle Belt",
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://128846573696856"
+  },
+  {
+   "id": "gory_zwykly_baca_buty",
+   "nazwa": "Skórzane Kierpce",
+   "opis": "zbroja gładka Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 12
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_baca",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_baca_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_baca_buty",
+   "nazwa_en": "Highland Herder Moccasins",
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://111156257785287"
+  },
+  {
    "id": "gory_rzadki_ratownik_helm",
    "nazwa": "Kask z Czołówką",
    "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

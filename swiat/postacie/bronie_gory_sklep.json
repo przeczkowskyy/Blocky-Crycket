@@ -87,6 +87,86 @@
    }
   },
   {
+   "id": "gory_zwykly_baca",
+   "nazwa": "Ciupaga",
+   "nazwa_en": "Herder's Hatchet",
+   "opis": "broń setu Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 4600,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 56,
+    "Strength": 8
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_zwykly_baca.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_zwykly_baca",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://131142423417238",
+   "rodzaj": "topor",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -84.18,
+     63.68,
+     -54.13
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_zwykly_baca",
+    "nazwa": "Ciupaga",
+    "set": "Baca z Hal",
+    "klasa": "wojownik",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
    "id": "gory_rzadki_ratownik",
    "nazwa": "Czekan",
    "nazwa_en": "Ice Axe",
@@ -1454,6 +1534,64 @@
    "rzadkosc": "common",
    "set": "Narciarz Żółtodziób",
    "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "efekty": null
+  },
+  {
+   "id": "tarcza_krazek_sera",
+   "nazwa": "Krążek Sera / Big Cheese",
+   "nazwa_en": "Big Cheese",
+   "opis": "tarcza setu Baca z Hal (zwykła Gór, D-319): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 3900,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 10,
+    "tarcza": 0.08
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_krazek_sera_ikona.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "tarcza_krazek_sera",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://119111340269661",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     -0.0651,
+     0.1395,
+     0.5029
+    ],
+    "rot": [
+     61.57,
+     59.46,
+     -117.42
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Baca z Hal",
+   "set_en": "Highland Herder",
    "kraina": "gory",
    "efekty": null
   },
