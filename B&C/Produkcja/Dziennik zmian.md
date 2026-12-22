@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 08:50 · Claude Code u Karola (Góry i Unique: poprawki modeli, łuk w dwóch umiejętnościach)
+- **Polecenie Karola (22.12, czat):** „Świetne set - leć dlaej”. Zrobione cztery poprawki z listy z nocy (wpis niżej).
+- **Kamienny Pasterz:** szczyty na barkach mniejsze (92%) i odsunięte do tyłu na skalnym wsporniku. Młot wchodzi w zbroję najwyżej na 0,12 studa (było 0,24), tarcza na 0,12 (było 0,26). To pojedyncze klatki ciosu.
+- **Kapitan:** Ster Okrętu trzymany niżej i lekko pochylony, w surdut wchodzi na 0,07 (było 0,12).
+- **Kosmokot:** bańka szersza z przodu, wąsy wszystkich ras mieszczą się w środku.
+- **Orzeł:** kostur odchylony od piór na barku, 0,10 (było 0,14).
+- **Łucznik, wszystkie łuki w grze:** w „Uderzeniu z góry” i „Skupieniu” łuk chował się w kocie, teraz stoi w łapie tak jak w spoczynku. Przyczyna: `aktorzy.py` wczytuje moduł kota jako osobną kopię, a podmiana chwytu łuku działała tylko w kopii głównej, więc do gry szły klipy bez łuku. Poprawka w `swiat/postacie/kot_zwiadowca.py`, nowy test `test_klipy_luku_w_danych_gry` pilnuje zgodności.
+- **Nowe narzędzie:** `swiat/postacie/bron_w_zbroi.py` mierzy, jak głęboko broń albo tarcza wchodzi w zbroję w klipach, które gra naprawdę puszcza. Opis w skillu `modele-z-ikon`.
+- **Próby w grze (Play):** zbroje bez błędów, walki Kapitanem, Kosmokotem, Pasterzem, Orłem i dwoma łukami Gór bez błędów w konsoli; dane aktorów 28/28 testów.
+- **Zostaje bez zmian:** młot i tarcza Dzwonnika zahaczają o hełm i rękaw (do 0,26; potrzebna zmiana hełmu), garda kordelasa Kapitana dotyka surduta w bloku (0,25), czekan Ratownika dotyka własnego rękawa (0,23).
+- **Zasoby:** `gory_legenda_pasterz_klata` 79473443416791, `unique_kosmokot_helm` 95363634834527.
+- **Publikacja:** wersja 1937 (22.12, 08:47).
+
 ## 2026-12-22 02:10 · Claude Code u Karola (Góry: modele 3D setów — praca nocna)
 - **Polecenie Karola (21.12, czat):** „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy”, potem „sesja nocna - leć prace przez noc” (D-319).
 - **Zbroje na kocie i w Studio** (`ReplicatedStorage/ZbrojeKota`): komplet 15 setów Gór — trzy legendy (Kamienny Pasterz, Łowca Yeti, Wyrocznia Burzy), trzy epiki (Zbroja Dzwonnika, Strój Skalnika, Szaty Orła), trzy rzadkie (Ratownik Szczytów, Wspinacz, Zielarka Hal), sześć zwykłych (Narciarz Żółtodziób, Deskarz, Czarodziej Kakao, Baca z Hal, Jodłujący, Pogodynka) — oraz trzy nowe Unique: Kapitan Kocia Bródka, Kosmokot, Szef Kuchni Magii. Kontrola na 7 rasach i we wszystkich klipach klasy.

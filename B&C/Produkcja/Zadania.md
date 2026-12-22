@@ -53,7 +53,8 @@ tags: [produkcja, zadania]
     - [x] Zbroje trzech epików (Dzwonnik, Skalnik, Orzeł) w Studio · agent Karola · ✅ 2026-12-22
     - [x] Zbroje trzech rzadkich (Ratownik, Wspinacz, Zielarka) w Studio · agent Karola · ✅ 2026-12-22
     - [x] Zbroje sześciu zwykłych (Narciarz, Deskarz, Kakao, Baca, Jodłujący, Pogodynka) w Studio — komplet 15 setów Gór · agent Karola · ✅ 2026-12-22
-    - [ ] Drobne poprawki modeli Gór i Unique (lista w [[Dziennik zmian]], 22.12) · agent Karola · #niski #gra/bc
+    - [x] Drobne poprawki modeli Gór i Unique (lista w [[Dziennik zmian]], 22.12) · agent Karola · ✅ 2026-12-22
+    - [ ] Hełm Dzwonnika: zrobić miejsce na młot i tarczę (młot wchodzi do 0,26 studa w ciosie) · agent Karola · #niski #gra/bc
     - [x] Trzy nowe Unique: Kapitan (z tarczą), Kosmokot, Szef Kuchni — modele, pula kuźni, Indeks, premie setów · agent Karola · ✅ 2026-12-22
     - [ ] Otwarcie przedmiotów Gór w kuźni razem z krainą (instrukcja w [[Dziennik zmian]], 22.12) · agent Pawła · #średni #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
