@@ -1,0 +1,30 @@
+{
+ "id": "gory_legenda_pasterz_pas",
+ "nazwa": "Pleciony Pas z Latarnią",
+ "set": "Kamienny Pasterz",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "D9FBFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.22021996376163028,
+    0.42,
+    1.0069616122496419
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Szyby": {
+   "neon": "BDF6FF",
+   "puls": 0.5
+  },
+  "Swiec_Plomien": {
+   "neon": "12C6EE",
+   "puls": 0.9,
+   "migotanie": true
+  }
+ }
+}

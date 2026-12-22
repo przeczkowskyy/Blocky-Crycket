@@ -452,22 +452,33 @@ class Powloka:
         self.promien = float(np.linalg.norm(V, axis=1).max())
 
     def glebokosc(self, Q, potwierdz=False):
-        """Przybliżona głębokość punktów Q w sumie brył: > 0 w środku, < 0 = odległość do najbliższej bryły."""
+        """Przybliżona głębokość punktów Q w sumie brył: > 0 w środku, < 0 = odległość do najbliższej bryły.
+        Znak z normalnej najbliższej próbki myli się daleko od bryły (najbliższa próbka bywa na wewnętrznej ściance
+        zrośniętych części), dlatego `potwierdz` sprawdza trafienia liczbą nawinięć (suma kątów bryłowych) od
+        najgłębszego do pierwszego potwierdzonego; punkty poza bryłami mają wtedy −9 (nie odległość)."""
         import numpy as np
         wyn = np.full(len(Q), -9.0)
+        if potwierdz:
+            # Karol 22.12 (zadanie: Góry — kontrola setu z setkami brył trwała godzinę): wołającemu wystarcza największa
+            # DODATNIA głębokość, a w bryle może leżeć tylko punkt z jej skrzynki — resztę pomijamy bez szukania sąsiada.
+            # Każde trafienie ponad 0,05 potwierdza liczba nawinięć (dawniej dopiero ponad 0,2 — stąd fałszywe 0,20).
+            for drzewo, P, N, lo, hi, T in self.bryly:
+                w = np.nonzero(np.all((Q >= lo) & (Q <= hi), axis=1))[0]
+                if not len(w):
+                    continue
+                d, i = drzewo.query(Q[w])
+                g = -np.einsum("ij,ij->i", Q[w] - P[i], N[i])
+                x = np.where(g > 0, np.minimum(g, d), -d)
+                for j in np.argsort(-x):
+                    if x[j] <= 0.05 or abs(_nawiniecia(Q[w[j]:w[j] + 1], T)[0]) >= 0.5:
+                        break
+                    x[j] = -0.1
+                wyn[w] = np.maximum(wyn[w], x)
+            return wyn
         for drzewo, P, N, lo, hi, T in self.bryly:
             d, i = drzewo.query(Q)
             g = -np.einsum("ij,ij->i", Q - P[i], N[i])
             x = np.where(g > 0, np.minimum(g, d), -d)
-            # Znak z normalnej najbliższej próbki myli się daleko od bryły (najbliższa próbka bywa na wewnętrznej
-            # ściance zrośniętych części) — głębokie trafienia potwierdza liczba nawinięć (suma kątów bryłowych).
-            # Wołającemu z `potwierdz` wystarcza największa wartość, więc sprawdzamy od najgłębszego do pierwszego
-            # potwierdzonego.
-            if potwierdz:
-                for j in np.argsort(-x):
-                    if x[j] <= 0.2 or abs(_nawiniecia(Q[j:j + 1], T)[0]) >= 0.5:
-                        break
-                    x[j] = -0.1
             wyn = np.maximum(wyn, x)
         return wyn
 

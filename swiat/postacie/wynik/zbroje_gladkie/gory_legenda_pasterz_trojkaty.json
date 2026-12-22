@@ -1,0 +1,27 @@
+{
+ "gory_legenda_pasterz_helm": {
+  "Helm": 5740
+ },
+ "gory_legenda_pasterz_klata": {
+  "Klata": 4270,
+  "Swiec_Spirala": 260,
+  "Peleryna": 252,
+  "Peleryna_Dol": 476,
+  "Naramiennik": 184,
+  "Szczyty": 1554
+ },
+ "gory_legenda_pasterz_rekawice": {
+  "Rekawica": 1352,
+  "Swiec_Spirala": 290
+ },
+ "gory_legenda_pasterz_pas": {
+  "Pas": 1928,
+  "Latarnia": 326,
+  "Swiec_Szyby": 24,
+  "Swiec_Plomien": 180
+ },
+ "gory_legenda_pasterz_buty": {
+  "But_Golen": 828,
+  "But_Stopa": 1748
+ }
+}

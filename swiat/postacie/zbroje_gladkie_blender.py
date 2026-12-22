@@ -181,7 +181,47 @@ def _zloz_kota(k):
                 if i == 0 and opis.get("ruch"):
                     bpy.context.view_layer.update()
                     k["_ruchome"].append((o, o.matrix_world.copy(), opis["ruch"], nr, nazwa))
+    for z in k.get("przedmioty", ()):                 # broń i tarcza w łapach (kot_w_komplecie.py, Karol 22.12.2026)
+        zbroja += _w_lapie(m, z)
     return m, zbroja
+
+
+def _w_lapie(m, z):
+    """Broń albo tarcza z GLB w ramce chwytu (R0, t0 — układ modelu kota w spoczynku) na kości `kosc`; łuk dostaje
+    cięciwę (walec gora–dol) z pola „cieciwa”, bo w grze rysują ją Beamy, a w GLB jej nie ma."""
+    przed = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=z["glb"])
+    nowe = [o for o in bpy.data.objects if o not in przed and o.type == "MESH"]
+    for o in list(bpy.data.objects):
+        if o not in przed and o not in nowe:
+            for d in o.children:
+                mw = d.matrix_world.copy()
+                d.parent = None
+                d.matrix_world = mw
+            bpy.data.objects.remove(o)
+    c = z.get("cieciwa")
+    if c:
+        a, b = C3 @ Vector(c["gora"]), C3 @ Vector(c["dol"])
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=max(0.008, c.get("promien", 0.01)), depth=(b - a).length,
+                                            location=(a + b) / 2, rotation=(b - a).to_track_quat("Z", "Y").to_euler())
+        o = bpy.context.object
+        mat = bpy.data.materials.new("Cieciwa")
+        mat.use_nodes = True
+        bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        rgb = [int(c.get("kolor", "E8E0CC")[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+        bsdf.inputs["Base Color"].default_value = [v ** 2.2 for v in rgb] + [1.0]
+        o.data.materials.append(mat)
+        nowe.append(o)
+    bpy.context.view_layer.update()
+    M = Matrix.Translation(C3 @ Vector(z["t0"])) @ (C3 @ Matrix(z["R0"]) @ C3.transposed()).to_4x4()
+    for w in nowe:
+        mw = w.matrix_world.copy()
+        w.parent = None
+        w.matrix_world = M @ mw
+        bpy.context.view_layer.update()
+        BP.przypnij(w, m["arm"], z["kosc"])
+        w.matrix_parent_inverse = Matrix.Identity(4)
+    return nowe
 
 
 def kot(k):

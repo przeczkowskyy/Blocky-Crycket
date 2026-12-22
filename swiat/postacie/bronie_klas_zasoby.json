@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 7
+      "Y180": 4
     },
-    "sprawdzono": "2026-12-22 01:02"
+    "sprawdzono": "2026-12-22 01:44"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -4485,6 +4485,126 @@
         0.0,
         -0.3,
         0.1475
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_zwykly_deskarz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_deskarz_cien.glb",
+    "sha256": "3815bffc2a41597b4eb1c5776e0211a6376828c25b8d0c2efd6cc2c35aeffa30",
+    "czas": "2026-12-22 01:43",
+    "operacja": "3f8134fa-060f-487b-a50d-511124f97938",
+    "asset": "72012092220181",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_zwykly_deskarz",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0425,
+        -0.0195,
+        -0.017
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_zwykly_jodlujacy": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_jodlujacy_cien.glb",
+    "sha256": "224a0b41ca4e676369f0c20621b0bd3219f421e7262c98b650bdd0617ed2b242",
+    "czas": "2026-12-22 01:44",
+    "operacja": "9a1a70fa-37ee-4b32-b46d-5a980469e103",
+    "asset": "122916403089625",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_zwykly_jodlujacy",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        -0.0765,
+        -0.0435,
+        -0.2415
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_rzadki_wspinacz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_rzadki_wspinacz_cien.glb",
+    "sha256": "7d352547695ceb7f2ba3255b88a62dded1bfd4de2edd5f2f35eecf9b848eca40",
+    "czas": "2026-12-22 01:44",
+    "operacja": "e2c08c18-2e05-4c85-8b0a-a625c3790f51",
+    "asset": "132873784252423",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_rzadki_wspinacz",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.0625,
+        -0.011
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_epik_skalnik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_epik_skalnik_cien.glb",
+    "sha256": "5736b8487f355fc1ce624511c3c254877bd2aef1d0307a73f18872a840119ed5",
+    "czas": "2026-12-22 01:44",
+    "operacja": "93c99a84-5877-44e6-b5d9-41d0ae0c0d8a",
+    "asset": "135775652944962",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_epik_skalnik",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.033,
+        -0.1285
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_legenda_yeti": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_yeti_cien.glb",
+    "sha256": "192cd43aeda990ee0dd39123b95b2f20f33622c6761fbdc7533039974788ad4e",
+    "czas": "2026-12-22 01:44",
+    "operacja": "56d9e556-6c8d-441d-b7cf-ba4211e65fa2",
+    "asset": "111020555843277",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_legenda_yeti",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.005,
+        0.001,
+        -0.0705
       ],
       "rot": [
         0,

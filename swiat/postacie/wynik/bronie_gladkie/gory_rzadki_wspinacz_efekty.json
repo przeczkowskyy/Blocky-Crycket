@@ -1,0 +1,88 @@
+{
+ "id": "gory_rzadki_wspinacz",
+ "nazwa": "Łuk z Karabinków",
+ "set": "Wspinacz",
+ "klasa": "zwiadowca",
+ "rzadkosc": "rare",
+ "kolor_efektu": "FFFFFF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "",
+ "zaczepy": {
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.9308,
+    -0.2714
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.7981,
+    -0.2714
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.2714
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {},
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.013,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.9308,
+    -0.2714
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.7981,
+    -0.2714
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    0.0,
+    -0.2714
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+  "kolor": "332B3B",
+  "swieci": false
+ }
+}

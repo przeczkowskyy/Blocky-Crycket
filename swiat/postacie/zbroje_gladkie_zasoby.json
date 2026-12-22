@@ -4411,5 +4411,55 @@
     "asset": "91741263954804",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_legenda_pasterz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_helm_cien.glb",
+    "sha256": "3eb2578e34d4ccb40d7c6da217399fc9022af62d676af0904ff5e202142d0aeb",
+    "czas": "2026-12-22 01:41",
+    "operacja": "328a24ec-5cb6-4905-97e1-eb973b19d833",
+    "asset": "119207712034113",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_pasterz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_klata_cien.glb",
+    "sha256": "d4002e220c61ec2ca2154304f9ae63535636eb53ae95691e8d66c9d219b600f5",
+    "czas": "2026-12-22 01:41",
+    "operacja": "76653d89-8e28-4c6e-8e05-36f1a5ce738e",
+    "asset": "116743017543486",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_pasterz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_rekawice_cien.glb",
+    "sha256": "fe0a89fbf18a6b495336ea35729c61b97f88470ddc67b1208dc2c466c158f277",
+    "czas": "2026-12-22 01:41",
+    "operacja": "7cbf8ed0-439e-46a1-a9ea-8b548e1634af",
+    "asset": "85665754913669",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_pasterz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_pas_cien.glb",
+    "sha256": "4f95e6b102590aff9d37a71ac142cbb6b7060174799a3997300552c00ba27b4c",
+    "czas": "2026-12-22 01:42",
+    "operacja": "1b1181c6-6f84-453b-bb5d-b801509b62f2",
+    "asset": "101787673369257",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_pasterz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_buty_cien.glb",
+    "sha256": "8b99ad293b73a994665f81186fc42a8db21d08f6985696bea345686a67ff794d",
+    "czas": "2026-12-22 01:42",
+    "operacja": "50ac4871-0198-40b4-bd56-f695fbc105ee",
+    "asset": "75810190332579",
+    "moderacja": "Approved",
+    "use": true
   }
 }

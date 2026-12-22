@@ -1,0 +1,145 @@
+{
+ "id": "gory_legenda_yeti",
+ "nazwa": "Łuk Lawiny",
+ "set": "Skóra Yeti",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF5F0",
+ "kolor_efektu2": "E2FFFE",
+ "efekty": "aura,puls,smuga,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "majdan; rozbłysk śniegu przy strzale (krytyk)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.5141,
+    0.1552
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "narożnik lodu górnego ramienia: płatki śniegu i mroźna para (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.3559
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.8356,
+    -0.3859
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.8615,
+    -0.3859
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.3859
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Swiec_Zwoje": {
+   "neon": "5CF5F0",
+   "puls": 0.6
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.015,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.8356,
+    -0.3859
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.8615,
+    -0.3859
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    0.0,
+    -0.3859
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+  "kolor": "5CF5F0",
+  "swieci": true
+ }
+}

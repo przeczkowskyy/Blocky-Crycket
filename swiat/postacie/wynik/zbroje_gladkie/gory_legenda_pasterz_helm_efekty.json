@@ -1,0 +1,20 @@
+{
+ "id": "gory_legenda_pasterz_helm",
+ "nazwa": "Kaptur z Łupkowych Płyt",
+ "set": "Kamienny Pasterz",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "D9FBFF",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.95,
+    0.1
+   ]
+  }
+ },
+ "czesci": {}
+}

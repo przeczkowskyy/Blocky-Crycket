@@ -1,0 +1,27 @@
+{
+ "id": "gory_legenda_pasterz_buty",
+ "nazwa": "Buty z Łupkowych Bloków",
+ "set": "Kamienny Pasterz",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "D9FBFF",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

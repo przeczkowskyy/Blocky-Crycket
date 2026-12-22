@@ -1,0 +1,25 @@
+{
+ "id": "gory_legenda_pasterz_klata",
+ "nazwa": "Kirys z Kamiennego Muru",
+ "set": "Kamienny Pasterz",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "D9FBFF",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.485,
+    0.9746822661071409
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Spirala": {
+   "neon": "35E6F2",
+   "puls": 0.7
+  }
+ }
+}
