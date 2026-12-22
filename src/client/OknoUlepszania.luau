@@ -210,6 +210,9 @@ function M.zbuduj(ctx: any): any
 	local upBtn = L.zielonyGuzik(strona, "", { Name = "Upgrade", AnchorPoint = SRODEK, Position = Q(1396, 778), Size = rozm(304, 96), ZIndex = 4 }, 50)
 	local upLbl = Rama.napis(upBtn, "UPGRADE", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(26, 46), Size = rozm(142, 50),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 6 }, 42, 4)
+	-- bez wybranego przedmiotu nie ma ceny: sam napis na środku guzika, bez rybki
+	local upSam = Rama.napis(upBtn, "UPGRADE", { Name = "BezCeny", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.62, 0.52),
+		Visible = false, ZIndex = 6 }, 42, 4)
 	local cenaLbl = Rama.napis(upBtn, "", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(244, 48), Size = rozm(70, 40),
 		TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 6 }, 36, 3)
 	local upRybka = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Menu.Rybka, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
@@ -444,6 +447,8 @@ function M.zbuduj(ctx: any): any
 			sumOpis.TextColor3 = NIEB
 			cenaLbl.Text = ""
 		end
+		local maCene = cenaLbl.Text ~= ""
+		upSam.Visible, upLbl.Visible, upRybka.Visible = not maCene, maCene, maCene
 		if auto then
 			-- między próbami AUTO karta mówi, która to próba i ile Rybek już poszło
 			sumOpis.Text = if telUklad then string.format("AUTO to %s  -  try %d", tostring(auto.cel), auto.prob) -- Karol 18.12: krócej na telefonie

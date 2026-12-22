@@ -48,12 +48,16 @@ local PANELE: { [string]: { number } } = {
 	["rbxassetid://94495014986125"] = { 512, 795, 68 }, -- Kuznia.Okienko
 	["rbxassetid://126569177597235"] = { 512, 226, 27 }, -- Kuznia.InfoKarta
 	["rbxassetid://125736290300300"] = { 330, 552, 34 }, -- Questy.Panel
-	-- Questy.Wiersz bez obrysu: grafika ma przezroczysty margines, obrys wystawał poza wiersz (próba 21.12)
 	["rbxassetid://117667431527032"] = { 640, 218, 34 }, -- Okna.Sklep.Karta
 	["rbxassetid://128639849575076"] = { 256, 243, 38 }, -- Okna.Sklep.RamkaIkony
 	["rbxassetid://78283084550214"] = { 686, 120, 58 }, -- Kuznia.Wiersz (wiersz statystyki)
 	["rbxassetid://96353702680230"] = { 686, 120, 58 }, -- Kuznia.WierszZloty
 	["rbxassetid://140490342502125"] = { 512, 568, 52, 2.5 }, -- Karta.Rama (podpowiedzi: przedmiot, heks, umiejętność)
+}
+
+-- panele sklejone z kawałków (CandyMale.plytka), które mają dostać JEDEN obrys na całość: obraz → róg w px projektu
+local KAWALKI: { [string]: number } = {
+	["rbxassetid://114994036111675"] = 22, -- Questy.Wiersz (wiersz tablicy questów)
 }
 
 local function ustawPolozenie(s: UIStroke)
@@ -190,6 +194,27 @@ panel = function(o: GuiObject, dane: { number })
 	dopasuj()
 end
 
+-- kawałek → pojemnik „Tlo” → panel: pusta ramka nad kawałkami, pod treścią panelu
+local function panelZKawalkow(kawalek: Instance, rog: number)
+	local tlo = kawalek.Parent
+	local o = tlo and tlo.Parent
+	if not o or not o:IsA("GuiObject") or o:GetAttribute("ObrysPanelu") then
+		return
+	end
+	o:SetAttribute("ObrysPanelu", true)
+	local f = Instance.new("Frame")
+	f.Name = "ObrysPanelu"
+	f.BackgroundTransparency = 1
+	f.Active = false
+	f.Size = UDim2.fromScale(1, 1)
+	f.ZIndex = o.ZIndex
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, rog)
+	c.Parent = f
+	obrys(f, CIENKI)
+	f.Parent = o
+end
+
 -- jasnoniebieski obrys ramki-panelu (np. 83B1D5, 96BEE6, 96C4E8) → granat
 local function jasnyNiebieski(c: Color3): boolean
 	return c.B > 0.78 and c.G > 0.6 and c.R < 0.72 and (0.3 * c.R + 0.59 * c.G + 0.11 * c.B) > 0.6
@@ -236,6 +261,10 @@ local function zbadaj(d: Instance)
 		end
 		-- Karol 22.12 (zadanie: ramki w walce): panel sklejony z kawałków grafiki (ImageRect: ramki walki z CandyWalki,
 		-- CandyMale) — obrys każdego kawałka z osobna rysował kratkę na ramce, więc kawałki pomijamy
+		if KAWALKI[obraz] then
+			panelZKawalkow(d, KAWALKI[obraz])
+			return
+		end
 		local pa = if (d :: any).ImageRectSize == Vector2.zero then PANELE[obraz] else nil
 		if pa then
 			panel(d :: GuiObject, pa)

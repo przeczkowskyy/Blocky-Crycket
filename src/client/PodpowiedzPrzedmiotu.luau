@@ -974,7 +974,7 @@ function P.pokazUmiejetnosc(info: any)
 		t.Text = l
 		t.TextColor3 = GRANAT
 		t.TextXAlignment = Enum.TextXAlignment.Left
-		local h = if rich then wysokoscTekstu((string.gsub(l, "<[^>]+>", "")), 20, SZER - 60) else wysokoscTekstu(l, OPIS + 1, SZER - 60)
+		local h = if rich and string.find(l, "size=", 1, true) then wysokoscTekstu((string.gsub(l, "<[^>]+>", "")), 20, SZER - 60) else wysokoscTekstu(if rich then (string.gsub(l, "<[^>]+>", "")) else l, OPIS + 1, SZER - 60)
 		t.Position = UDim2.fromOffset(30, y)
 		t.Size = UDim2.fromOffset(SZER - 60, h + 2)
 		t.Visible = true

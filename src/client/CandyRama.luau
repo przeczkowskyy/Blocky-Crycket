@@ -120,7 +120,7 @@ function CandyRama.licznikRybek(parent: Instance, props: { [string]: any }, naPl
 	new("ImageLabel", { Name = "Rybka", BackgroundTransparency = 1, Image = Kit.Menu.Rybka, AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.005, 0.47), Size = UDim2.fromScale(0.3, 1.05), ScaleType = Enum.ScaleType.Fit, ZIndex = z + 1 }, licznik)
 	local liczba = CandyRama.napis(licznik, "0", { Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.47, 0.5),
-		Size = UDim2.fromScale(0.5, 0.6), ZIndex = z + 1 }, 32, 3)
+		Size = UDim2.fromScale(0.42, 0.6), ZIndex = z + 1 }, 32, 3) -- 22.12: węższa (było 0,5), bo „993.7K” dotykało „+”
 	local plus = new("ImageButton", { Name = "Plus", BackgroundTransparency = 1, AutoButtonColor = false, AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.865, 0.5), Size = UDim2.fromScale(0.25, 1.15), Image = "", ZIndex = z + 2 }, licznik)
 	if naPlus then
