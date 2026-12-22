@@ -2,22 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T08:50:24+01:00",
- "prace": [
-  {
-   "id": "klipy-luku",
-   "tytul": "Łucznik: łuk w łapie w dwóch umiejętnościach",
-   "stan": "w_toku",
-   "start": "2026-12-22T08:27:22+01:00",
-   "koniec_szacowany": "2026-12-22T09:17:22+01:00",
-   "aktualizacja": "2026-12-22T08:27:22+01:00",
-   "obszary": [
-    "swiat/postacie/kot_zwiadowca.py",
-    "swiat/test_walki2/dane/kot_zwiadowca.json",
-    "studio:TestWalki2"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-22T08:50:27+01:00",
+ "prace": []
 }
