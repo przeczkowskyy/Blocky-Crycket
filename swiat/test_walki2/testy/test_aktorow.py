@@ -456,6 +456,18 @@ class KlipyWedlugBroni(unittest.TestCase):
             self.assertGreater(os_[1], math.cos(math.radians(40)), "%s: łuk nie stoi %s" % (nazwa, os_))
             self.assertGreater(przod[2], math.cos(math.radians(40)), "%s: lico łuku nie do celu %s" % (nazwa, przod))
 
+    def test_klipy_luku_w_danych_gry(self):
+        """Dane gry (aktorzy.py wczytuje moduł kota osobno) mają te same klipy łuku co swiat.postacie.kot_zwiadowca.
+        Do 22.12.2026 uderzenie_z_gory_luk i skupienie_luk szły do gry z lewą łapą bez łuku."""
+        from swiat.postacie import kot_zwiadowca as KZ
+        from swiat.postacie.roblox_postac import postacie_z_modulu
+        modul = {k.nazwa: k for k in KZ.odniesienie().klipy}
+        osobno = {k.nazwa: k for k in postacie_z_modulu(os.path.join(REPO, "swiat", "postacie",
+                                                                 "kot_zwiadowca.py"))[0].klipy}
+        for nazwa in KZ.WARIANTY_LUKU:
+            a, b = modul[nazwa + "_luk"], osobno[nazwa + "_luk"]
+            self.assertEqual(a.kanaly, b.kanaly, nazwa)
+
     def test_postawa_lucznika(self):
         """Postawa łucznika v2 (3.12.2026, Karol: „postawa strzały jest do zmiany… ręka, która trzyma łuk, jest
         zbugowana”): pięść na majdanie (środek chwytu łuku w łapce); w spoczynku i chodzie łuk z boku ciała; w naciągu

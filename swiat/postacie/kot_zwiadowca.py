@@ -489,7 +489,9 @@ WARIANTY_LUKU = ("wiwat", "unik", "trafienie", "upadek", "uderzenie_z_gory", "sk
 # LUK_WARIANTOW i po drodze łuk wchodził w tułów (trafienie_luk do −0,22 studa, unik_luk −0,17), a ogon (pozy Kota-Maga
 # bez odchylenia z OGON_LUK) wchodził w łuk i w lewe przedramię (golas −0,13, goblin −0,08). W tych klipach ogon
 # dostaje odchylenie spoczynku z łukiem (OGON_LUK, obrót „ry” kości Tail) dodane do każdej pozy.
-WARIANTY_LUK_JAK_SPOCZYNEK = ("wiwat", "unik", "trafienie")
+# Karol 22.12.2026 (zadanie: drobne poprawki Gór): to samo w umiejętnościach uderzenie_z_gory i skupienie — łuk wchodził
+# w nich w zbroję do 0,36 i w tułów do 0,17 (bron_w_zbroi.py, każdy łuk), teraz tak czysto jak w spoczynku (ciało co najmniej 0,10 od łuku).
+WARIANTY_LUK_JAK_SPOCZYNEK = ("wiwat", "unik", "trafienie", "uderzenie_z_gory", "skupienie")
 OGON_WARIANTOW_RY = OGON_LUK["Tail"][1]
 
 
@@ -504,9 +506,11 @@ def _z_ogon_luku(baza, **zmiany):
 
 
 def _warianty_z_lukiem(p):
-    import swiat.postacie.kot_zwiadowca as ja
-    stary_baza, stary_koniec, stary_lapka_km, stary_lapka = KM._baza, KM._koniec, KM._lapka, ja._lapka
-    stary_z = KM._z
+    # podmieniamy nazwy w TEJ kopii modułu (globals), nie w swiat.postacie.kot_zwiadowca: aktorzy.py wczytuje moduł pod inną
+    # nazwą i do 22.12.2026 uderzenie_z_gory_luk i skupienie_luk szły do gry z łapką bez łuku (Karol 22.12, zadanie: poprawki Gór)
+    ja = globals()
+    stary_baza, stary_koniec, stary_lapka_km, stary_lapka = KM._baza, KM._koniec, KM._lapka, ja["_lapka"]
+    stary_z, stary_z_ja = KM._z, ja["_z"]
     # pierwsza i ostatnia klatka = spoczynek z łukiem (idle_luk); pozy pośrednie, które nie ustawiają lewej łapy,
     # biorą ją z dawnego spoczynku z łukiem (LUK_WARIANTOW: łuk przy boku, lico do przodu), łapki wariantów (KW.luk)
     # mają to samo ułożenie łuku — środek tych klipów jak przed poprawką postawy łucznika (3.12.2026)
@@ -536,15 +540,15 @@ def _warianty_z_lukiem(p):
         stary.nazwa = nazwa + "__zwykly"
         jak_spoczynek = nazwa in WARIANTY_LUK_JAK_SPOCZYNEK
         KM._baza, KM._koniec = (baza_spoczynku if jak_spoczynek else baza_luku), koniec_luku
-        KM._lapka = ja._lapka = lapka_jak_w_spoczynku if jak_spoczynek else lapka_z_lukiem
+        KM._lapka = ja["_lapka"] = lapka_jak_w_spoczynku if jak_spoczynek else lapka_z_lukiem
         if jak_spoczynek:
-            KM._z = _z_ogon_luku
+            KM._z = ja["_z"] = _z_ogon_luku
         KW._ODCHYL[0] = KW.ODCHYL_WSPOLNYCH if nazwa in ("wiwat", "unik", "trafienie", "upadek") else (0.0, 0.0, 0.0)
         try:
             funkcje[nazwa](p)
         finally:
-            KM._baza, KM._koniec, KM._lapka, ja._lapka = stary_baza, stary_koniec, stary_lapka_km, stary_lapka
-            KM._z = stary_z
+            KM._baza, KM._koniec, KM._lapka, ja["_lapka"] = stary_baza, stary_koniec, stary_lapka_km, stary_lapka
+            KM._z, ja["_z"] = stary_z, stary_z_ja
             KW._ODCHYL[0] = (0.0, 0.0, 0.0)
         nowy = next(k for k in p.klipy if k.nazwa == nazwa)
         nowy.nazwa = nazwa + "_luk"

@@ -42,6 +42,9 @@ Wzorzec: `swiat/postacie/bronie_gladkie.py`. Najpierw przeczytaj sekcję „JAK 
 - Kontrolę odstępu przedmiotu od ciała licz klatka po klatce w prawdziwych klipach klasy: spoczynek, chód i atak, a przy tarczach i łukach także klipy wspólne. Klipy kotów są w `swiat/postacie/kot_walka.py`, `kot_wojownik.py`, `kot_zwiadowca.py` i `kot_mag.py`.
   - Margines co najmniej +0,05 studa, na gołym ciele i w stroju, razem z częściami krążącymi.
   - Gdy chwyt rodzajowy przenika, dobierz własne pochylenie przeszukaniem siatki pochyleń.
+  - **Na końcu setu sprawdź broń i tarczę względem ZBROI:** `python -B swiat/postacie/bron_w_zbroi.py bron|tarcza <set>` (kilka sekund, bez Blendera). Z `--siatka` szuka lepszego ustawienia. Cel: najwyżej 0,12 w pojedynczych klatkach ciosu, 0 w spoczynku. Narzędzie bierze klipy, które gra naprawdę puszcza: młot i topór stoją w `idle`, miecz w `idle_miecz`, łuk w `idle_luk`.
+  - Gdy żadne pochylenie nie pomaga, winna jest ozdoba zbroi: zmniejsz ją albo odsuń za plecy (szczyty Pasterza, 22.12).
+  - Narzędzia mierzą klipy z Blendera, a gra bierze je z `swiat/test_walki2/dane/<aktor>.json`. Po zmianie klipu uruchom `swiat/test_walki2/aktorzy.py --tylko <aktor>`, `testy/test_aktorow.py` i `zbuduj.py --skrypty --z-danymi`; do 22.12 dwa klipy łuku różniły się od wersji z Blendera.
 - **Łuk:** cięciwa nie jest w siatce. Dwa Beamy idą za prawą łapą przy naciągu (`swiat/test_walki2/zrodla/CieciwaLuku.luau`, `swiat/test_walki2/cieciwa.py`).
   - Nowy łuk to szablon `luk()` albo osobna siatka `Cieciwa` z punktami `Cieciwa_Gora`, `Cieciwa_Dol` i `Cieciwa_Srodek`.
   - Proca ma to samo z przedrostkiem `Guma_`.
