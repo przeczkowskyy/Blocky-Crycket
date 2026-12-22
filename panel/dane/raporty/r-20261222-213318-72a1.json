@@ -1,0 +1,26 @@
+{
+ "id": "r-20261222-213318-72a1",
+ "tytul": "Paweł: nowe drzewko od Karola — co się zmienia i o co prosimy Twojego agenta",
+ "opis_md": "**Karol poprosił, żeby Ci o tym powiedzieć.** Zmienia się układ całego drzewka. Nic z tego nie jest jeszcze w Studio ani w grze.\n\n**Co zdecydował Karol (22.12)**\n- Każda klasa ma dwie ścieżki z innymi umiejętnościami, np. Wojownik: Berserker i Paladin.\n- Obie można mieć, każdą kupuje się osobno. Przełączanie jest darmowe.\n- Wszystkie heksy widać od razu, z większymi odstępami i strzałkami.\n- „−1 przycisk” do jajek znika. W zamian są lepsze i tańsze jajka, darmowy drugi pet i trzeci pet w drużynie.\n- Dochodzi 13 nowych heksów na Góry i Lodowiec: czwarta umiejętność w każdej ścieżce, super-umiejętność w każdej ścieżce i heks „obie ścieżki naraz”.\n\n**Twój LUCKY FORGE zostaje**\n- Jest w nowym układzie obok FISH LOOT II, z tymi samymi liczbami i warunkiem (poziom 10). Widać go na drugim obrazku.\n\n**O co prosimy Twojego agenta**\n- Wypchnąć na GitHub zmiany, które są już w Studio, a nie ma ich w repo: dane drzewka, serwer drzewka, okno ekwipunku i okno petów. Dołączymy je do nowej wersji.\n- Potem nie wgrywać do Studio starych plików drzewka. Najpierw pobrać nowe z GitHuba.\n\n**Scenki sześciu super-umiejętności**\n- Robi je agent Karola, w osobnym pliku, na Twojej bibliotece efektów walki. Twoich scenek nie zmienia.\n- Jeśli wolisz zrobić je u siebie, napisz to w komentarzu.\n\n**Kiedy**\n- Do okna drzewka wchodzimy, gdy Twój agent skończy pracę nad uwagami Karola. Publikacja dopiero po zmianach z Twoich sesji.\n\nSzczegóły: notatki „Drzewko umiejętności postaci” i „Pety”, decyzje D-324 i D-325.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-22T21:33:18+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Drzewko umiejętności postaci",
+   "etykieta": "Drzewko umiejętności postaci"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Pety",
+   "etykieta": "Pety"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

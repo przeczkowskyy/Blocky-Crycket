@@ -2243,3 +2243,24 @@ Gra: bc
 - **Nazwa krainy:** Brainfreeze Glacier.
 - **Budowa w Studio** po otwarciu Gór. Wcześniej, w plikach: klipy i efekty potworów, jajko i pety (polecenie Pawła z tego samego dnia: „żeby wszystko było gotowe pod przyszłą budowę w studio”).
 - **Dalej robocze:** poziomy, liczby walki, przedmioty, klucz i arena. Plan: [[Lodowiec — plan krainy (propozycja)]]. Rozstrzyga [[Pytania otwarte]] #276.
+
+### D-324 Drzewko: ścieżki klas do przełączania, wszystkie heksy widoczne, nowe heksy jajek, 6 krain na start
+✅ zatwierdzona · gra / drzewko / UI · 2026-12-22 · źródło: Karol na czacie z agentem 22.12, dwie wiadomości (cytaty niżej) · zdecydował: Karol 2026-12-22
+Gra: bc
+- **Ścieżki klasy:** „w danej ścieżce masz jedynie te parę skilli, a w innej ścieżce masz inne skille”.
+- **Ścieżkę można zmienić, ale obie trzeba kupić:** „Dajmy jednak możliwość zmiany ścieżki. Po co ograniczać. Ale za to w oba musi gracz inwestować.” Zastępuje pomysł z tego samego dnia, że z wybranej ścieżki nie da się zawrócić.
+- **Wszystkie heksy widać od razu**, z większymi odstępami, strzałkami i liniami.
+- **„−1 przycisk” do jajek jest bez sensu.** Drzewko petów ma pasować do tego, ile petów gracz naprawdę ma.
+- **Gra ma na start 6 krain.**
+- **Co nie jest tym przyjęte:** nazwy i liczby ścieżek, układ i liczby heksów petów, ceny i progi. To propozycja agenta w [[Drzewko umiejętności postaci]] i [[Pety]].
+- **Zmienia:** D-054 (otwarta specjalizacja nie zamyka drugiej) i D-292 (SKILL SLOT III za Strażnika Pustyni zamiast poziomu 60).
+- Numer D-323 zostaje dla heksa LUCKY FORGE z prac agenta Pawła z tego samego dnia.
+
+### D-325 Drzewko: 13 nowych heksów na Góry i Lodowiec
+✅ zatwierdzona · gra / drzewko / walka · 2026-12-22 · źródło: Karol na czacie z agentem 22.12: „Okej leć” na pytanie „Czy mam zbudować wszystkie 13 nowych heksów, razem z sześcioma super-umiejętnościami?” · zdecydował: Karol 2026-12-22
+Gra: bc
+- **Sześć czwartych umiejętności**, po jednej w każdej ścieżce, po Strażniku Pustyni.
+- **Sześć super-umiejętności**, po jednej w każdej ścieżce, w Górach: rzadki, bardzo mocny cios z własną scenką.
+- **Jeden heks „obie ścieżki naraz”** po Strażniku Gór: stałe premie obu ścieżek działają razem.
+- **Po co:** umiejętności starczało na ok. 10 z 15 godzin gry, a w Górach i Lodowcu drzewko nie miało nic nowego.
+- **Co nie jest tym przyjęte:** nazwy, liczby, ceny i wygląd scenek — robocze, do oceny w grze.

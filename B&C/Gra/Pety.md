@@ -97,6 +97,24 @@ tags: [gra, mechanika, postacie]
 - Jedno wspólne drzewko dla wszystkich petów, w oknie drzewek obok drzewka gracza i Twierdzy (D-056).
 - Daje szybsze wyklucie, większe szczęście do jajek, otwieranie kilku jajek naraz, więcej petów przy graczu i +% do statystyk wszystkich petów (D-056).
 - Węzły kupuje się za walutę premium (D-057).
+- **Nowy układ (D-324, 22.12.2026 w plikach, jeszcze nie w grze).** Karol: „−1 przycisk” kosztował tyle co DOUBLE HATCH i nie miał sensu, a drzewko ma pasować do tego, ile petów gracz naprawdę ma. Lista i liczby niżej to propozycja agenta:
+
+| Heks | Za poziom | Poziomy | Od kiedy |
+|---|---|---|---|
+| LUCKY EGGS | szansa na Rzadkiego lub lepszego peta +10% (względnie) | 5 | od startu |
+| EGG DEAL | jajka tańsze o 4% | 5 | od startu |
+| LUCKY NEST | co 8. / 6. / 5. jajko daje na pewno Rzadkiego albo lepszego peta | 3 | od startu |
+| TWIN YOLK | 4% szansy na drugiego peta za darmo | 5 | od startu |
+| DOUBLE HATCH | 2 jajka jednym zakupem, płaci się za oba | 1 | od startu |
+| PET BOND | premie petów +8% | 5 | od startu |
+| MERGE DEAL | łączenie tańsze o 8% | 5 | od startu |
+| THIRD PET | trzeci pet w drużynie | 1 | po Strażniku Dżungli |
+| FISH FEAST | Rybki z zagrody +8% | 5 | od startu |
+| SLEEPY PEN | +2 h dochodu poza grą | 3 | od startu |
+| PET BAG | +10 miejsc | 5 | poziom 40 |
+
+- **Skąd taki układ:** gracz otwiera ok. 4 jajek na krainę, więc liczy się lepsze i tańsze jajko, a nie szybsze klikanie. FAST HATCH zniknął: jajko pęka po 3 kliknięciach u każdego, a wydane na niego Diamenty wracają.
+- Szanse w okienku jajka pokazują liczby już z premią z drzewka.
 - Osobnego drzewka dla każdego peta nie będzie. Paweł: „to by było strasznie dużo” (D-056 zastąpiła ten punkt D-039).
 
 ## Modele i premiera

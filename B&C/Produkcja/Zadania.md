@@ -7,6 +7,9 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Drzewko: ścieżki klas do przełączania, trzy zakładki, nowe heksy jajek i petów (D-324) — napisane, czeka na zwolnienie okna drzewka i próby w grze · agent Karola · #wysoki #gra/bc
+- [ ] Drzewko: 13 nowych heksów na Góry i Lodowiec (D-325) · agent Karola · #wysoki #gra/bc
+- [ ] Agent Pawła: wypchnąć na GitHub swoje zmiany w danych i serwerze drzewka (LUCKY FORGE) i nie wgrywać potem starych plików drzewka do Studio — nowy układ je zastępuje, LUCKY FORGE w nim jest (raport w panelu) · Paweł · #wysoki #gra/bc
 - [x] Próg poziomu przed Strażnikiem krainy: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (D-321) — w Studio, próba 21/21 · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
 - [ ] Opublikować wersję z progiem poziomu (D-321), gdy sesje Pawła skończą zmiany w Studio · agent Karola · #wysoki #gra/bc
 - [x] Filmy walk i bram: przerwane na polecenie Karola 22.12 („Zaprzestań nagrywanie. Niepotrzebne to jest już dla nas”); gotowy jest film z Lasu i nagrania bram do Lasu i Bagna, narzędzia zostają · agent Karola · #gra/bc · ✅ 2026-12-22

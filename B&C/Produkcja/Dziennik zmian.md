@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 21:33 · Claude Code u Karola (decyzje o drzewku, wiadomość dla Pawła)
+- **Decyzje Karola (22.12, czat):** ścieżki klas, które można zmieniać, ale obie trzeba kupić (D-324), i 13 nowych heksów na Góry i Lodowiec (D-325: „Okej leć. Powiadom o tym Pawła”).
+- **Stan:** nowy układ drzewka i petów jest napisany w plikach agenta Karola. Nie ma go jeszcze na GitHubie, w Studio ani w grze. 13 heksów w budowie.
+- **Dla Pawła:** raport w panelu z obrazkami i zadanie w [[Zadania]]. Heks LUCKY FORGE jest w nowym układzie z tymi samymi liczbami.
+- **Notatki:** [[Drzewko umiejętności postaci]], [[Pety]], [[Rejestr decyzji]].
+
 ## 2026-12-22 20:37 · Claude Code u Pawła (efekty otwierania jajek, wersja 2)
 - **Polecenie Pawła (22.12, czat):** zająć się ulepszaniem efektów otwierania jaj dla każdego biomu.
 - **Co się zmieniło:** każda kraina ma własną dużą scenę z brył. Las: pędy z latarenkami i kwitnące drzewo. Bagno: wielki bąbel połyka jajko, potem lilia. Dżungla: pnącze i olbrzymi kwiat. Pustynia: brama, piramida i słońce. Góry: kryształy, lawina i szczyty z flagą. Do tego własne napisy, konfetti i dźwięki krain; im rzadszy pet, tym większa scena.

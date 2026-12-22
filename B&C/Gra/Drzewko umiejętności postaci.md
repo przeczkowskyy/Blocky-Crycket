@@ -25,7 +25,7 @@ tags: [gra, mechanika, progresja, drzewko, monetyzacja]
 
 ## Sekcja gracza
 - Każda klasa ma własne drzewko: Wojownik, Zwiadowca i Mag (D-055).
-- W pewnym miejscu drzewka gracz wybiera specjalizację, np. Wojownik → Berserker albo Paladyn, Mag → mroczny czarownik (D-054).
+- W pewnym miejscu drzewka gracz wybiera specjalizację, np. Wojownik → Berserker albo Paladyn, Mag → mroczny czarownik (D-054). Od 22.12 to **ścieżki klas** (D-324), sekcja „Ścieżki klas” niżej.
 - **Heksy walki od 22.12 (D-320, zdecydował Karol 2026-12-22):** każdy z dziewięciu heksów walki robi co innego, a trzy są inne u każdej klasy. Tabela niżej w sekcji „Heksy walki”.
 - Węzły dają stałe premie procentowe: do siły, kondycji i życia, do szczęścia (także do zdarzeń losowych, łupu z przedmiotami i zadań) oraz zniżki w sklepach, np. −2% (D-055, D-056).
 - Węzły dają też pasywny dochód Złota i doświadczenia (D-056).
@@ -56,6 +56,46 @@ Liczby robocze, za jeden poziom; każdy heks ma 5 poziomów.
 - Po zmianie klasy kupione poziomy idą za klasą (Mag z SPELL POWER 3/5 jako Wojownik ma BIG PAWS 3/5).
 - Całe drzewko walki na maksa daje w symulatorze 26–28 punktów procentowych wygranych, podobnie u każdej klasy. Liczy to `python -B tools/walka/drzewko_sila.py`.
 
+## Ścieżki klas (D-324)
+> [!warning] Stan 22.12.2026 wieczorem: napisane w plikach, **jeszcze nie w Studio i nie w grze**. Dotyczy też zmian z 22.12 w tabeli bramek i w drzewku petów.
+
+**Zdecydował Karol 22.12.2026:** każda klasa ma ścieżki do wyboru, każda z innymi umiejętnościami. Ścieżkę wolno zmienić, ale „w oba musi gracz inwestować”. Wszystkie heksy widać od razu, z większymi odstępami i strzałkami. Gra ma na start 6 krain. Nazwy, liczby i ceny niżej to **propozycja agenta**.
+
+| Klasa | Ścieżka | Umiejętności do slotów | Działa zawsze (na maksa) |
+|---|---|---|---|
+| Wojownik | **BERSERKER** — mocne ciosy | CRUSHING BLOW, WAR CRY, ARMOR RENDER | obrażenia +12%, mana z ciosów +12,5% |
+| Wojownik | **PALADIN** — tarcza i leczenie | STONE SKIN, SHIELD BLOCK, COLOSSUS | życie +4%, umiejętności tańsze o 7,5%, raz na walkę leczy 10% życia |
+| Zwiadowca | **ASSASSIN** — krytyki | FOCUS, HUNTER'S EYE, FLURRY | obrażenia +14%, Pancerz wroga −25%, krytyk +3% |
+| Zwiadowca | **RANGER** — trucizna i unik | POISON ARROW, AGILITY, ADRENALINE | życie +4%, mana z ciosów +10%, mocniejsza trucizna, umiejętności +20% |
+| Mag | **WARLOCK** — klątwa i ogień | TOXIC STACKS, MAGIC MISSILE, FOCUSED MAGIC | obrażenia +24,5%, każdy krytyk podpala, krytyk +5% |
+| Mag | **ARCHMAGE** — mana i zaklęcia | ICE BOLT, BARRIER, MANA FLOW | życie +4%, mana z ciosów +15%, umiejętności +20% i tańsze o 5% |
+
+**Jak to działa:**
+- Przed ścieżkami gracz ma wspólne heksy klasy: sloty i pierwszą umiejętność.
+- Pierwsza otwarta ścieżka jest od razu aktywna. Drugą można otworzyć w każdej chwili, za osobne Diamenty.
+- **Premie stałe działają tylko z aktywnej ścieżki.** Przełącza je guzik USE THIS PATH, za darmo i bez limitu.
+- **Umiejętności z obu ścieżek** wolno mieszać w slotach.
+- Otwieranie za Strażników: ścieżka i pierwsza umiejętność po Lesie, druga po Bagnie (razem ze SKILL SLOT II), trzecia po Dżungli, SKILL SLOT III po Pustyni.
+- Cała ścieżka kosztuje 865–1465 Diamentów, bo umiejętności z poziomami są droższe od pasywek.
+- Stary zapis: heksy, które zmieniły miejsce na ścieżkę, wracają do gracza w Diamentach, a on sam wybiera ścieżkę.
+- Obie ścieżki klasy są podobnie mocne (`python -B tools/walka/sciezki_sila.py`). Najsłabsza jest WARLOCK: ok. +5 punktów procentowych wygranych, pozostałe +9 do +14.
+
+## Czy umiejętności starczy na 6 krain
+Karol 22.12: „Musimy to obliczyć czy na długość naszej gry, tyle skilli to nie za mało”. Liczy to `python -B tools/walka/drzewko_dlugosc.py`.
+- **Długość:** typowy gracz ma 6 krain na ok. 15 godzin.
+- **Diamenty:** bez płacenia zbiera ok. 4000. Całe drzewko jednej klasy kosztuje ok. 11 000, więc cen starczy z zapasem.
+- **Problemem są nowości, nie ceny.** Przed zmianą gracz mógł mieć wszystkie umiejętności ścieżki po ok. 4 godzinach. Teraz ostatnia otwiera się po Dżungli (ok. 7 godzin), a trzeci slot po Pustyni (ok. 10 godzin).
+- **Nadal pusto na końcu:** Strażnik Gór nic nie otwiera, więc Lodowiec nie ma żadnej nowości w drzewku.
+- **Wniosek:** umiejętności jest za mało na Góry i Lodowiec.
+
+### 13 nowych heksów (D-325, w budowie)
+Budowę zatwierdził Karol 22.12.2026. Nazwy, liczby i ceny są robocze.
+- **6 × czwarta umiejętność ścieżki**, po Strażniku Pustyni — do grania w Górach.
+- **6 × super-umiejętność ścieżki**: rzadki, bardzo mocny cios z własną scenką, do zdobycia w Górach.
+- **1 × OBIE ŚCIEŻKI NARAZ**, po Strażniku Gór: premie stałe z obu ścieżek działają razem. To cel na Lodowiec i nagroda za inwestowanie w obie.
+- Ceny robocze: czwarta umiejętność ok. 150, super-umiejętność 3 poziomy po 100 / 200 / 300.
+- Sześć scenek ciosu robi agent Karola w osobnym pliku, na bibliotece efektów walki agenta Pawła.
+
 ## Sloty umiejętności
 - Na starcie gracz nie ma slotów. Drzewko odblokowuje kolejne, najwyżej trzy (D-055, D-088).
 - **Pierwszy slot i umiejętność w poradniku (D-297, zdecydował Karol 17.12.2026, odpowiedź „b” na pytanie 245):** w kroku drzewka gracz kupuje SKILL SLOT I (15 Diamentów), a potem pierwszą umiejętność swojej klasy (20): Wojownik POWER SLASH, Zwiadowca DIVE STRIKE, Mag FIREBALL. Dar króla to 35 Diamentów, dokładnie cena obu węzłów; strzałki prowadzą do węzłów klasy gracza, a w trakcie poradnika serwer drzewka sprzedaje tylko te dwa węzły. Kupiona umiejętność sama trafia do slotu 1, gdy wszystkie sloty są puste (także po opróżnieniu slotów). Darmowe przyznawanie z 17.12 rano cofnięte. Starzy gracze (poradnik skończony przed zmianą, weterani bez poradnika) bez SKILL SLOT I dostają raz za darmo slot i umiejętność klasy przy wejściu do gry (zastrzeżenie agenta w D-297). Powód: od D-292 (pkt 20) pusta lista umiejętności to walka bez umiejętności — kalkulator, 400 walk: troll LV9 0% bez umiejętności, 46–54% z pierwszą; Strażnik Gaju LV10 0% bez, 11–17% z pierwszą. Kod: `SkillTreeData.TUTORIAL_NODE`, `TUTORIAL_COST`, `FIRST_CLASS_SKILL`; `src/server/SkillTree.server.luau` (zakupy w poradniku, haczyk `SkillTreeSerwer` dla starych graczy), `src/server/SkillSloty.server.luau` (slot 1), `swiat/poradnik` (krok drzewka).
@@ -69,7 +109,7 @@ Liczby robocze, za jeden poziom; każdy heks ma 5 poziomów.
 ## Sekcja petów
 - Jedno wspólne drzewko dla wszystkich petów (D-056).
 - Daje szybsze wyklucie, większe szczęście do jajek, otwieranie kilku jajek naraz, więcej petów przy graczu i +% do statystyk wszystkich petów (D-056).
-- Szczegóły w [[Pety]].
+- Od 22.12 nowy układ: jajka, drużyna, zagroda (D-324). Lista heksów i liczby w [[Pety]], sekcja „Drzewko petów”.
 
 ## Sekcja Twierdzy
 - Daje procent wydajności konkretnego budynku (kopalnie, drwal, kamieniołom), większe przyrosty z Training Center i więcej generowanego doświadczenia. Budynek daje bazę, a drzewko ją mnoży (D-056).
@@ -115,20 +155,20 @@ Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i
 | BATTLE SPEED x3 | pokonany Strażnik Dżungli | 120 |
 | BATTLE SPEED x4 | poziom 40 | 200 |
 | SKILL SLOT II | pokonany Strażnik Bagna (D-320; do 22.12 Strażnik Dżungli) | 150 |
-| SKILL SLOT III | poziom 60 | 300 |
+| SKILL SLOT III | pokonany Strażnik Pustyni (do 22.12 poziom 60) | 300 |
 | ARMOR BREAK / QUICK DRAW / CHEAP SPELLS i NINE LIVES (dawniej STR II, CON II) | poziom 15 | bez zmian |
 | LUCKY FIND | poziom 20 | bez zmian |
 | ALL STATS | poziom 30 | bez zmian |
-| PET BAG I (+10 miejsc) | poziom 25 | 40 |
-| PET BAG II | poziom 50 | 60 |
+| THIRD PET (trzeci pet w drużynie, od 22.12) | pokonany Strażnik Dżungli | 150 |
+| PET BAG (+10 miejsc, 5 poziomów) | poziom 40 (do 22.12: 25 i 50) | 40 |
 
 - Węzeł z niespełnionym warunkiem pokazuje w oknie zamiast ceny czerwony napis warunku (SWAMP BOSS, JUNGLE BOSS, LV 40…), a podpowiedź pełną treść (BEAT THE SWAMP GUARDIAN…).
 - Stare zapisy: kupione wcześniej węzły zostają (bez zwrotu Diamentów); bramki działają tylko przy nowych zakupach. Przełącznik tempa i blokada sesji czytają tempo z kupionych węzłów, więc gracz, który już kupił x4, zachowuje je.
-- Pustynia nie ma jeszcze atrybutu „pokonał Strażnika”, dlatego x4 i Slot III mają bramkę poziomu.
+- Tempo x4 ma bramkę poziomu. SKILL SLOT III od 22.12 otwiera Strażnik Pustyni (atrybut już jest).
 
 **Plan na krainy 5–12 (propozycja, nie w grze):**
 - Kraina 5 (Pustynia, ok. poziom 40): x4, gdy powstanie atrybut Strażnika Pustyni — zamienić na niego bramkę poziomu.
-- Kraina 6 (ok. poziom 60): SKILL SLOT III.
+- Krainy 5–6 (Góry, Lodowiec): nowe umiejętności ścieżek — „13 nowych heksów” wyżej.
 - Krainy 5–8: nowy pierścień walki (po D-320 z nowymi, różnymi efektami zamiast STR III, CON III) i ALL STATS II (cena ok. 2× pierścienia II), PET BAG II (poziom 50).
 - Krainy 7–12: schowane węzły petów (PET SLOT, BIGGER PEN, LUCKY EGGS, AUTO HATCH) wracają, gdy dostaną mechanikę — każdy za Strażnika kolejnej krainy, po ok. 150–300.
 - Zasada: co krainę 1–2 nowe węzły za Strażnika, tak żeby dochód ok. 250–300 Diamentów na krainę zawsze miał na co pójść.
@@ -152,7 +192,7 @@ Szczegóły: jeden slot przez trzy krainy był za długo, więc od 22.12 Slot II
 - **Waluta premium dla gracza bez płacenia:** skąd ma ją brać i czy sloty umiejętności mają być za poziom, a nie za walutę (pytanie 51).
 - **Nazwa waluty premium** (pytanie 6).
 - **Pełna lista węzłów na klasę** i liczby — do kalkulatora balansu ([[Zadania]]).
-- **Gdzie w drzewku leżą sloty i wybór specjalizacji** (D-054, D-088).
+- ~~Gdzie w drzewku leżą sloty i wybór specjalizacji~~ — rozstrzygnięte 22.12 (D-324): zakładka CLASS.
 - **Wskrzeszenie** (pytanie 48, D-094).
 
 ## Powiązane
