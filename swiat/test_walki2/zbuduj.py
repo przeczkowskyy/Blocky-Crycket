@@ -76,6 +76,7 @@ SKRYPTY = [
     ("zrodla/ScenkiWalki.luau", "ModuleScript", "Moduly/ScenkiWalki", None),
     # Karol 22.12 (zadanie: 13 nowych heksów, D-325): czwarte i super-umiejętności ścieżek klas
     ("zrodla/ScenkiDrzewka.luau", "ModuleScript", "Moduly/ScenkiDrzewka", None),
+    ("zrodla/ScenkaSlime.luau", "ModuleScript", "Moduly/ScenkaSlime", None),  # Acid Splash Slime'a (22.12.2026)
     # 27.11.2026: portrety potworów (obrazy w Roblox) — wygenerowany przez ikony_potworow.py luau
     ("zrodla/IkonyPotworow.luau", "ModuleScript", "Moduly/IkonyPotworow", None),
     ("zrodla/PortretyPotworow.luau", "ModuleScript", "Moduly/PortretyPotworow", None),  # awatary z Higgsfield (28.11)

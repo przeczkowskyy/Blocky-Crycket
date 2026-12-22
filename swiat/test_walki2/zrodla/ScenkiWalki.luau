@@ -1568,25 +1568,6 @@ Scenki.uscisk_korzeni = {
 	end,
 }
 
--- Kwaśny plusk: bańka pęka, korona kwasu, bąble i kałuża
-Scenki.kwasny_plusk = {
-	start = function(fx, k)
-		local A = k.A
-		zbieranie(fx, function()
-			return A:cfZiemi().Position + Vector3.new(0, A.wpis.wysokosc * 0.9, 0)
-		end, { TRUCIZNA[1], TRUCIZNA[2] }, 12, 2.4, math.max(0.2, k.czas - 0.5), 0.36)
-	end,
-	trafienie = function(fx, k)
-		local s, p = k.s, k.punkt
-		blysk(fx, k.D, TRUCIZNA[2], 0.08)
-		bryzg(fx, p, k.kier, { TRUCIZNA[1], TRUCIZNA[2], TRUCIZNA[3] }, 16, 15, 1.2 * s, -32)
-		obloki(fx, p, k.kier, { TRUCIZNA[2], TRUCIZNA[3] }, 8, 10, 0.8 * s, 0.5)
-		pierscien(fx, doKamery(p, 1.2), GAZ[2], 0.6 * s, 3.5 * s, 0.32, 0, 0.4 * s)
-		pierscien(fx, naZiemi(k.ziemia), TRUCIZNA[2], 0.8 * s, 4.6 * s, 0.42, 0.05, 0.5 * s, GLADKI)
-		plama(fx, k.ziemia, 2.2 * s, TRUCIZNA[3], TRUCIZNA[2], 1)
-	end,
-}
-
 -- Usypiający pyłek (Gębokwiat): złoty obłok, kwiatki dookoła celu
 Scenki.pylek = {
 	start = function(fx, k)
@@ -3691,6 +3672,7 @@ M.narzedzia = {
 	slad = slad, zbieranie = zbieranie, smugiPedu = smugiPedu, kurz = kurz, pekniecia = pekniecia, blysk = blysk, plama = plama,
 	slupy = slupy, snop = snop, promienie = promienie, promienPostaci = promienPostaci, bryzg = bryzg, obloki = obloki, pazury = pazury,
 	iskry = iskry, rdzen = rdzen, przodKamery = przodKamery, nowyStatus = nowyStatus,
+	ruch = ruch, ust = ust, -- ScenkaSlime (22.12.2026)
 }
 
 function M.zarejestruj(Efekty)

@@ -37,6 +37,7 @@ import luau_mini as LM  # noqa: E402
 ZRODLO = os.path.join(KATALOG, "zrodla", "Efekty3D.luau")
 SCENKI = os.path.join(KATALOG, "zrodla", "ScenkiWalki.luau")
 SCENKI_DRZEWKA = os.path.join(KATALOG, "zrodla", "ScenkiDrzewka.luau")   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
+SCENKA_SLIME = os.path.join(KATALOG, "zrodla", "ScenkaSlime.luau")        # Acid Splash (22.12.2026)
 LICZBY = {"X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
 CZESCI = {"Part", "WedgePart"}
 
@@ -170,6 +171,9 @@ class Swiat:
         pociski = set(self.E.get("POCISKI").d)
         I.laduj("ScenkiDrzewka", bez_rzutowan(czytaj(SCENKI_DRZEWKA)))
         I.wywolaj(I.wymagaj("ScenkiDrzewka").get("zarejestruj"), [self.E, self.scenki])
+        m.set("atan2", lambda y, x: math.atan2(y, x))
+        I.laduj("ScenkaSlime", bez_rzutowan(czytaj(SCENKA_SLIME)))
+        I.wywolaj(I.wymagaj("ScenkaSlime").get("zarejestruj"), [self.E, self.scenki])
         self.pociski_drzewka = sorted(set(self.E.get("POCISKI").d) - pociski)
         self.folder = self.nowa("Folder")
         self.fx = I.wywolaj(self.E.get("nowe"), [self.folder, LM.Tabela()])[0]
@@ -526,7 +530,7 @@ class TestEfektow(unittest.TestCase):
                     self.assertLess(s.kroki(tempo / 60) * tempo / 60, 2.0)
                     self.assertEqual(s.ostrzezenia, [])
                     self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
-        for nazwa in list(s.scenki.get("WYGLADY").d) + ["sidla_candy"]:
+        for nazwa in list(s.scenki.get("WYGLADY").d) + ["sidla_candy", "tarcza_peka"]:
             with self.subTest(ozdoba=nazwa):
                 od = len(s.inst)
                 o = s.wolaj("wyglad", nazwa, s.aktor())[0]

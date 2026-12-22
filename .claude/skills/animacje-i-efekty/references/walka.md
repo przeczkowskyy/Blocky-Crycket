@@ -48,6 +48,17 @@ Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swoj
 5. **Nadaj nazwę** (najwyżej dwa słowa, śmieszna i konkretna: Belly Flop, House Drop), dopisz angielską w `InterfejsWalki2` i ikonę w `CandyWalki`.
 6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
 
+## Efekt z arkusza człowieka (Acid Splash, 22.12.2026)
+Paweł przysyła arkusz z częściami efektu (zamach, pocisk, ogon, trafienie, kałuża, status).
+1. **Rozpisz arkusz na części** i przypisz każdą do fazy: `start`, `trafienie`, status, unik. Potem ustal, co robi klip, a co bryły.
+2. **Daj zamachowi czas.** Zamach krótszy niż ok. 0,5 s ginie. W stylu `w_klipie` służy do tego `lot.zamach`: trafienie wypada później, tura trwa tyle samo.
+3. **Tor pocisku popraw w klipie, nie w scence.** Podnoszenie gluta w scence rozjechało go z kością. Koniec toru to pierś celu, nie ziemia.
+4. **Kość pocisku wraca pod ziemią.** Wracając górą, bańka modelu miga w pół drogi do celu.
+5. **Ogon wyginaj po torze**, a kierunek licz z dłuższego odcinka. Liczony z jednej klatki drga i wygląda jak gąsienica.
+6. **Tarcza i zygzak z ukośnych listew.** Z prostych klocków wychodzą schodki.
+7. **Unik to osobny obrazek:** mały chlust obok celu, bez korony i bez statusu.
+8. Duża scenka jednego potwora idzie do osobnego pliku (`ScenkaSlime.luau`), wtedy dwie sesje nie edytują tego samego.
+
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.
 - Klienci krain kopiują ogólny wpis umiejętności. Potwór z własnym pociskiem, wybuchem albo aurą **nie dziedziczy** scenki ogólnej, dopóki nie ma wpisu w `SCENKI_AKTORA`.

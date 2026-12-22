@@ -738,7 +738,7 @@ zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w test
 | Lodowy pocisk | pocisk | lodowy kryształ z rdzeniem, lodowy rozprysk; przy spowolnieniu „SPOWOLNIENIE!”, lodowe kryształy przy nogach, szron i lód pod stopami |
 | Bariera | na siebie | niebieska bańka (ForceField) wokół Maga, pulsuje przy pochłanianiu |
 | Zwykły atak Maga | pocisk | mała fioletowa iskra z kostura (atak Maga jest magiczny) |
-| Kwaśny plusk (Slime) | w klipie | klip modelu: nadyma policzki, pluje świecącą bańką, kałuża kwasu — bańka i kałuża sięgają do celu (wydłużenie w biegu); od etapu 6 lot bańki trwa ok. 0,55 s (klip gra ten odcinek wolniej), ze smugą i poświatą, przy celu duży rozprysk, fala i płaski dysk kwasu na ziemi tak długo, jak kałuża w klipie (ok. 1,1–1,4 s); zdarty pancerz |
+| Kwaśny plusk (Slime), na ekranie Acid Splash | w klipie | od 22.12.2026 scenka `kwasny_plusk` w `ScenkaSlime.luau`: klip z wdechem, spłaszczeniem i wyciągnięciem (0,5 s zamachu), glut z liściem i grzybkiem leci 0,5 s po kości `Kula`, trafienie w ok. 1,0 s tury; korona, kałuża z bąblami, zacieki; zdarty pancerz = ozdoba `tarcza_peka` |
 | Rozszarpanie (Wilk) | wręcz | skok z klipu, trzy czerwone ślady pazurów, potem krople krwawienia |
 | Chmura zarodników (Muchomornik) | chmura | fioletowa chmura płynie z kapelusza i otula cel, potem trucizna |
 | Ogłuszające uderzenie (Troll) | wręcz | fala uderzeniowa, często spowolnienie (gwiazdki nad głową, utrata tury) |
@@ -901,6 +901,13 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 
 Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` stoją w `SCENKI_AKTORA`. `wlasnyLot = true` znaczy,
 że scenka sama rysuje lot chmury.
+
+**Acid Splash (22.12.2026, `ScenkaSlime.luau`).** Osobny plik ładowany przez `OdtwarzaczWalki2` po `ScenkiDrzewka`:
+`zarejestruj(Efekty, ScenkiWalki)` dopisuje scenkę i ozdobę `tarcza_peka`.
+- `lot.zamach` we wpisie `Choreografie` (styl `w_klipie`) przesuwa trafienie na zamach + lot. Długość tury się nie zmienia.
+- Smuga lotu rysuje się tylko, gdy wpis ma `lot.kolor`. Slime jej nie ma, bo ogon rysuje scenka.
+- `Choreografie.WYGLAD_OD_UMIEJETNOSCI` daje statusowi ozdobę zależną od umiejętności, która go nałożyła.
+- Kość `Kula` wraca po trafieniu pod ziemią (`lesny_slime.py`), inaczej bańka modelu miga w pół drogi.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

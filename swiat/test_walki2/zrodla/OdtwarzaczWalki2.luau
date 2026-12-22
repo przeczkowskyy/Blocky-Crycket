@@ -76,6 +76,7 @@ local Efekty3D = require(moduly:WaitForChild("Efekty3D"))
 local ScenkiWalki = require(moduly:WaitForChild("ScenkiWalki")) -- duże efekty umiejętności (22.12.2026)
 ScenkiWalki.zarejestruj(Efekty3D)
 require(moduly:WaitForChild("ScenkiDrzewka")).zarejestruj(Efekty3D, ScenkiWalki) -- Karol 22.12 (zadanie: 13 nowych heksów, D-325)
+require(moduly:WaitForChild("ScenkaSlime")).zarejestruj(Efekty3D, ScenkiWalki) -- Acid Splash (22.12.2026)
 local Interfejs = require(moduly:WaitForChild("InterfejsWalki2"))
 local Dziennik = require(moduly:WaitForChild("Dziennik"))
 local Dane = require(moduly:WaitForChild("Walka"):WaitForChild("Dane"))
@@ -1358,6 +1359,13 @@ function Sesja:policzCzasy(ev)
 		wyrownanie = math.max(0.25, eHit - lot)
 	elseif styl == "na_siebie" then
 		wyrownanie = math.min(trwa * 0.4, 0.6)
+	elseif styl == "w_klipie" and ev.choreo.lot and ev.choreo.lot.zamach then
+		-- zamach przed wypluciem ma być widoczny (22.12.2026): trafienie wypada później, tura trwa tyle samo
+		local potrzeba = ev.choreo.lot.zamach + math.clamp(ev.choreo.lot.czas or 0.55, LOT_MIN, LOT_MAKS)
+		if eHit < potrzeba then
+			eHit = math.max(eHit, math.min(trwa - 0.4, potrzeba))
+		end
+		wyrownanie = eHit
 	end
 	local predkosc = 1
 	if chw > wyrownanie then
@@ -2018,8 +2026,8 @@ Choreo.w_klipie = function(self, ev)
 	if c.lot and ev.tWypuszczenia then
 		self:zaplanujAkcje(ev.t + ev.tWypuszczenia, function()
 			local kosc = A.model:FindFirstChild(c.lot.kosc or "Kula")
-			if kosc and kosc:IsA("BasePart") then
-				self.fx:smugaCzesci(kosc, Color3.fromHex(c.lot.kolor or "#B8F55A"), ev.lot + 0.05, c.lot.szer or 0.45)
+			if c.lot.kolor and kosc and kosc:IsA("BasePart") then -- bez koloru: ogon rysuje scenka
+				self.fx:smugaCzesci(kosc, Color3.fromHex(c.lot.kolor), ev.lot + 0.05, c.lot.szer or 0.45)
 			end
 			self:dzwiek("strzal", 0.8)
 		end)

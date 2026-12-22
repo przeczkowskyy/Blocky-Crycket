@@ -123,7 +123,7 @@ Ch.UMIEJETNOSCI = {
 	-- bańka i kałuża z klipu modelu; lot = bańka leci od kl. 21 (0,7 s klipu) do trafienia, odtwarzacz gra ten odcinek
 	-- wolniej (ok. 0,55 s sceny) ze smugą za kością Kula; kaluza = dysk kwasu na ziemi do końca kałuży w klipie (kl. 65)
 	-- (wpis w jednym wierszu: test bez Studio czyta tę tabelę wierszami)
-	kwasny_plusk = { styl = "w_klipie", punkt = "Plusk", wybuch = "kwas", celPrzod = true, wstrzas = 0.3, kamera = "boczny", skalaWybuchu = 1.25, lot = { od = 0.7, czas = 0.55, kosc = "Kula", kolor = "#C8FF5A", szer = 0.4 }, kaluza = { koniec = 2.167, promien = 2.1, kolor = "#8EE83C" }, scenka = "kwasny_plusk", stop = 0.06 },
+	kwasny_plusk = { styl = "w_klipie", punkt = "Plusk", wybuch = "kwas", celPrzod = true, wstrzas = 0.5, kamera = "boczny", lot = { od = 0.7, czas = 0.5, zamach = 0.5, kosc = "Kula" }, scenka = "kwasny_plusk", stop = 0.07 }, -- glut, korona i kałuża: ScenkaSlime
 	rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.5, kamera = "zaBroniacym", scenka = "rozszarpanie", stop = 0.08 },
 	chmura_zarodnikow = { styl = "chmura", kolor = "#B07CFF", wybuch = "zarodniki", wstrzas = 0.3, scenka = "chmura_zarodnikow" },
 	ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.85, kamera = "zaBroniacym", scenka = "ogluszajace_uderzenie", stop = 0.1 },
@@ -236,6 +236,7 @@ Ch.WYGLAD_OD_UMIEJETNOSCI = {
 	spowolnienie = { lodowy_pocisk = "szron", sidla = "sidla_candy", ulewa_strzal = "sidla_candy", spadajaca_gwiazda = "szron" },
 	ogluszenie = { uscisk_korzeni = "pnacza_candy", ogluszajace_uderzenie = "kurczaczki", miazdzacy_cios = "kurczaczki",
 		cios_tarcza = "kurczaczki", sidla = "sidla_candy", lancuch_blyskawic = "kurczaczki", mlot_swiatla = "kurczaczki" },
+	zdarcie_pancerza = { kwasny_plusk = "tarcza_peka" }, -- stalowa tarcza pęka od kwasu (22.12.2026, ScenkaSlime)
 }
 -- efekty, przy których odtwarzacz pulsuje ozdobą w chwili utrata_tury (tylko ogłuszenie zabiera turę)
 Ch.TRACI_TURE = { ogluszenie = true }

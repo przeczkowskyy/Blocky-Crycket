@@ -250,7 +250,16 @@ Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego b
 | Skarabeusz | Beetle Shell | pokrywy skrzydeł zatrzaskują się nad grzbietem | tarcza |
 | Strażnik Klepsydry | Sands of Time | zegar na ziemi, piasek i obracająca się klepsydra | tarcza |
 
-Bez zmian, bo już były jedyne: Leśny Slime, Muchomornik, Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
+Bez zmian, bo już były jedyne: Leśny Slime (przebudowany osobno, niżej), Muchomornik, Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
+
+### Acid Splash Leśnego Slime'a (polecenie Pawła z 22.12.2026)
+Paweł przysłał arkusz z ośmioma częściami efektu: „na tej podstawie spróbuj przebudować animacje oraz VFX ataku slima”. Status wyglądu: propozycja, czeka na ocenę Pawła.
+- **Ruch:** Slime nabiera powietrza, spłaszcza się, wyciąga w górę z wielkimi oczami, pluje i odskakuje. Na końcu podskakuje z radości.
+- **Lot:** duży zielony glut z liściem i grzybkiem w środku, za nim ogon i krople. Leci łukiem w pierś celu.
+- **Trafienie:** glut się rozpłaszcza, wyrasta korona kwasu, zostaje kałuża z bąblami, po celu spływają zacieki.
+- **Zdarty pancerz:** nad celem pęka stalowa tarcza. Tę tarczę ma tylko Acid Splash.
+- **Unik:** mały chlust na ziemi obok celu.
+- **Bez zmian:** obrażenia, skutek i długość tury. Trafienie wypada w turze później, ok. 1 s od jej startu, żeby było widać zamach.
 
 ## Powiązane
 [[System RPG]] · [[Drzewko umiejętności postaci]] · [[Pety]] · [[Arena (PvP)]] · [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Sesja główna 2026-11-14 — zapis ustaleń]] · [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] · [[Sesja główna 2026-11-14 (3) — zapis ustaleń]]

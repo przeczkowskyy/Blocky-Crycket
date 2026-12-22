@@ -48,9 +48,9 @@ z symulacji. Długości i nazwy klipów jak w wersji 1 (odtwarzacz walki).
   ruch (pętla 0,8 s): mały hopek z otwartym uśmiechem w locie.
   atak (1 s): rozpęd z zaciśniętymi oczami, niezdarne pacnięcie brzuszkiem w kl. 13 ok. 1,85 studa przed sobą,
     odbicie ze zdziwioną minką.
-  umiejetnosc (kwaśny plusk, 2,2 s): nadyma policzki, z buzi „o” wychodzi świecąca bańka kwasu, pluje nią
-    (kl. 21), bańka leci łukiem i w kl. 31 rozpryskuje się w kałużę ok. 4,3 studa przed nim; potem zadowolona
-    minka (szczęśliwe oczy, otwarty uśmiech), kałuża wsiąka.
+  umiejetnosc (Acid Splash, 2,2 s): spłaszcza się na placek z nadętymi policzkami, wyciąga się i odchyla, pluje
+    (kl. 21), odrzut unosi go w tył; bańka leci łukiem i w kl. 31 spada ok. 4,3 studa przed nim; potem hop radości.
+    Gluta, koronę i kałużę rysuje scenka walki (swiat/test_walki2/zrodla/ScenkaSlime.luau).
   trafienie (0,6 s): wielkie zaskoczone oczy, buzia „o”, odskok w tył z podskokiem.
   unik (0,9 s): hopek w lewo z piruetem (pełny obrót), szczęśliwe oczy w locie, powrót ślizgiem.
   upadek (2 s): zaskoczenie, chwianie z zaciśniętymi oczami, rozpływa się w płaską kałużę; oczka kładą się na
@@ -146,8 +146,8 @@ SLABOSCI = [
     "płat przejeżdża przed buzią. Rumieńce na ścianie spłaszczają się z galaretą do różowych kresek.",
     "Unik ma pełny piruet (obrót Y od 0 do 360°): ostatnia klatka ma Y = 360°, czyli tę samą pozę co 0° — "
     "odtwarzacz, który miesza kąty Eulera zamiast obrotów (CFrame/kwaternion), mógłby zakręcić slime'em z powrotem.",
-    "Kałuża kwasu z umiejętności wsiąka na końcu w ziemię i w ostatniej klatce wraca skokiem do schowka w podstawie "
-    "slime'a; prawdziwy rozprysk (cząsteczki) dorobić efektem na PluskAttachment.",
+    "Kałuża kwasu z umiejętności jest w klipie schowana pod ziemią: gluta, koronę i kałużę rysuje scenka walki "
+    "(swiat/test_walki2/zrodla/ScenkaSlime.luau), więc film samego modelu pokazuje tylko małą bańkę.",
     "Kości nie są R15 (własny szkielet: Root + 27 kości) — klipy importuje się na własny rig; Studio nie testowane.",
     "Świecenie galarety i kwasu jest tylko w teksturze-palecie (emisja) — w grze dać Neon albo PointLight.",
     "Ruch to podskok w miejscu (bez przesuwania korzenia); szybkość przesuwania ustawia gra.",
@@ -786,41 +786,51 @@ def atak(p, dl=30):
 
 
 def umiejetnosc(p, dl=66):
-    """Kwaśny plusk (2,2 s): nadyma się z policzkami i zaciśniętymi oczami, z buzi „o” wychodzi świecąca bańka
-    kwasu (kl. 13–18), pluje (kl. 21: gwałtowne zgniecenie w przód), bańka leci łukiem i w kl. 31 rozpryskuje się
-    w kałużę ok. 4,3 studa przed nim; slime odbija się w tył, potem zadowolona minka; kałuża wsiąka w ziemię."""
+    """Acid Splash (2,2 s, wersja 3 z 22.12.2026 według arkusza Pawła): slime spłaszcza się na placek z nadętymi
+    policzkami, wyciąga się wysoko i odchyla w tył z wielkimi oczami, pluje (kl. 21: rzut całym ciałem w przód),
+    odrzut unosi go w tył, ląduje ze zgnieceniem i podskakuje z radości, gdy glut trafia (kl. 31).
+    Wielki glut z liściem i grzybkiem, koronę i kałużę rysuje scenka walki (test_walki2/zrodla/ScenkaSlime.luau),
+    która idzie za kością Kula. Kałuża z modelu (Plusk) zostaje w tym klipie pod ziemią."""
     k = p.klip("umiejetnosc", dl, petla=False)
     w_srodku = {"Kula": {"przes": (0, 0.0, 0.1)}}
     wychodzi = {"Kula": {"przes": (0, 0.0, 0.32)}}
     w_buzi = {"Kula": {"przes": (0, 0.0, 0.62)}}         # bańka sterczy przed buzią „o”
     klucze = [
         (0, poza(), "s"),
-        (8, poza(0.32, 0.18, "zac", "o", pol=1.0, cr=(-5, 0, 0), dod=w_srodku), "s"),
-        (13, poza(0.45, 0.24, "otw", "o", pol=1.0, cr=(-8, 0, 0), dod=wychodzi), "s"),
-        (18, poza(0.42, 0.22, "otw", "o", pol=0.7, cr=(-9, 0, 0), dod=w_buzi), "l"),
-        (21, poza(-0.42, 0.18, "zac", "o", cp=(0, 0, 0.3), cr=(10, 0, 0)), "s"),
-        (26, poza(0.14, 0.0, "otw", "o", cp=(0, 0, -0.25), cr=(-4, 0, 0)), "s"),
-        (31, poza(-0.08, 0.04, "rad", "rad"), "s"),
-        (38, poza(0.04, 0.0, "rad", "rad", cr=(0, 0, 4)), "s"),
-        (46, poza(-0.04, 0.02, "rad", "rad", cr=(0, 0, -4)), "s"),
-        (54, poza(0.0, 0.0, "otw", "usm"), "s"),
+        (4, poza(0.24, -0.02, "otw", "o", pol=0.2, cr=(-4, 0, 0)), "s"),                                    # wdech
+        (9, poza(-0.98, 0.42, "zac", "fala", pol=1.0, cp=(0, 0, -0.1), cr=(4, 0, 0), dod=w_srodku), "s"),   # placek
+        (11, poza(-1.06, 0.46, "zac", "fala", pol=1.1, cp=(0, 0, -0.12), cr=(5, 0, 0), dod=w_srodku), "s"),
+        (16, poza(0.78, 0.0, "wiel", "o", pol=1.0, cp=(0, 0.12, -0.25), cr=(-15, 0, 0), dod=wychodzi), "s"),
+        (18, poza(0.88, 0.02, "wiel", "o", pol=0.9, cp=(0, 0.1, -0.32), cr=(-19, 0, 0), dod=w_buzi), "l"),  # zawis
+        (21, poza(-0.6, 0.26, "zac", "o", cp=(0, 0, 0.55), cr=(17, 0, 0)), "s"),                            # plucie
+        (25, poza(0.34, 0.0, "zac", "o", cp=(0, 0.55, -0.5), cr=(-11, 0, 0)), "s"),                         # odrzut
+        (29, poza(-0.55, 0.26, "otw", "o", cp=(0, 0, -0.68), cr=(-2, 0, 0)), "s"),
+        (33, poza(0.2, 0.0, "rad", "rad", cp=(0, 0, -0.55), cr=(-3, 0, 0)), "s"),
+        (37, poza(-0.4, 0.16, "rad", "rad", cp=(0, 0, -0.5)), "s"),
+        (42, poza(0.3, -0.02, "rad", "rad", cp=(0, 0.75, -0.35), cr=(0, 0, 8)), "s"),                       # hop radości
+        (47, poza(-0.42, 0.2, "rad", "rad", cp=(0, 0, -0.18)), "s"),
+        (53, poza(0.1, 0.0, "rad", "rad", cp=(0, 0, -0.05), cr=(0, 0, -4)), "s"),
+        (60, poza(-0.04, 0.02, "otw", "usm"), "s"),
         (dl, poza(), "s"),
     ]
     F_WYLOT, F_PLUSK = 21, 31
-    z0 = ZF + 0.55                     # bańka wylatuje tuż przed buzią (ciało jest wtedy wysunięte o 0,3)
-    stale = {"Plusk": [F_PLUSK - 1, dl - 1], "Kula": [F_PLUSK]}
+    Y_TRAF = 1.7                       # glut kończy na piersi celu, nie w ziemi
+    z0 = ZF + 0.8                      # bańka wylatuje tuż przed buzią (ciało jest wtedy wysunięte o 0,55)
+    stale = {"Plusk": [F_PLUSK - 1, dl - 1]}
 
     def po(f, out):
         if F_WYLOT <= f < F_PLUSK:
             t = (f - F_WYLOT) / float(F_PLUSK - F_WYLOT)
-            y = YU * (1 - t) + R_KULA * t + 4 * t * (1 - t) * 1.3       # łuk: ok. 1,3 studa nad prostą
+            y = YU * (1 - t) + Y_TRAF * t + 4 * t * (1 - t) * 0.8       # łuk nad prostą; drugi dokłada wydłużenie w walce
             z = z0 + (PLUSK_Z - z0) * t
             out["Kula"][1] = _lokalnie(out, KULA, (0.0, y, z))
         elif f == F_PLUSK:
-            out["Kula"][1] = _lokalnie(out, KULA, (0.0, -0.4, PLUSK_Z))     # wpada w kałużę (pod ziemię)
+            out["Kula"][1] = _lokalnie(out, KULA, (0.0, Y_TRAF, PLUSK_Z))
+        elif f <= F_PLUSK + 2 and f > F_PLUSK:
+            # wraca do slime'a głęboko pod ziemią: łuk wydłużenia (aktorzy.py) podnosi ją w drodze jeszcze o 1,2
+            out["Kula"][1] = _lokalnie(out, KULA, (0.0, -2.0, PLUSK_Z if f == F_PLUSK + 1 else 0.0))
         if F_PLUSK <= f < dl:
-            zejscie = 0.0 if f < 46 else -0.36 * min(1.0, (f - 46) / 10.0)
-            out["Plusk"][1] = _lokalnie(out, PLUSK_STAW, (0.0, zejscie, PLUSK_Z))
+            out["Plusk"][1] = _lokalnie(out, PLUSK_STAW, (0.0, -0.6, PLUSK_Z))
     _sekwencja(k, klucze, po=po, stale=stale)
     return k
 
