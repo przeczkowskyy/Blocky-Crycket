@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T20:18:11+01:00",
+ "aktualizacja": "2026-12-22T20:24:58+01:00",
  "prace": [
   {
    "id": "efekty-jajek-2",
@@ -48,19 +48,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-efekty",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-22T20:17:59+01:00",
-   "koniec_szacowany": "2026-12-22T20:22:59+01:00",
-   "aktualizacja": "2026-12-22T20:17:59+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
