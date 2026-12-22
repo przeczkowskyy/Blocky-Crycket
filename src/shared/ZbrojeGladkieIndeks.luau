@@ -361,6 +361,13 @@ return {
 			{ id = "pustynia_legenda_faraon_pas", nazwa = "Golden Buckle Belt", slot = "Belt" },
 			{ id = "pustynia_legenda_faraon_buty", nazwa = "Pharaoh Sandals", slot = "Boots" },
 		} },
+		{ id = "gory_epik_dzwonnik", nazwa = "Bellhorn Plate", klasa = "Warrior", kraina = "gory", rzadkosc = "epic", poziom = 48, przedmioty = {
+			{ id = "gory_epik_dzwonnik_helm", nazwa = "Bellhorn Ram Helm", slot = "Helmet" },
+			{ id = "gory_epik_dzwonnik_klata", nazwa = "Bellhorn Granite Plate", slot = "Chest" },
+			{ id = "gory_epik_dzwonnik_rekawice", nazwa = "Bellhorn Granite Paws", slot = "Gloves" },
+			{ id = "gory_epik_dzwonnik_pas", nazwa = "Bellhorn Bell Belt", slot = "Belt" },
+			{ id = "gory_epik_dzwonnik_buty", nazwa = "Bellhorn Hoof Boots", slot = "Boots" },
+		} },
 		{ id = "gory_legenda_pasterz", nazwa = "Stone Shepherd", klasa = "Warrior", kraina = "gory", rzadkosc = "legendary", poziom = 50, przedmioty = {
 			{ id = "gory_legenda_pasterz_helm", nazwa = "Stone Shepherd Hood", slot = "Helmet" },
 			{ id = "gory_legenda_pasterz_klata", nazwa = "Stone Shepherd Plate", slot = "Chest" },

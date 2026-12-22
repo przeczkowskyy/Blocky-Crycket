@@ -7,6 +7,144 @@
  "kontener": "ReplicatedStorage/BronieKlas",
  "przedmioty": [
   {
+   "id": "gory_epik_dzwonnik",
+   "nazwa": "Młot-Taran",
+   "nazwa_en": "Battering Horn",
+   "opis": "broń setu Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 5950,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 72,
+    "Strength": 10
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_epik_dzwonnik.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_epik_dzwonnik",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://98217637392254",
+   "rodzaj": "mlot",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -79.35,
+     118.63,
+     -104.08
+    ]
+   },
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_epik_dzwonnik",
+    "nazwa": "Młot-Taran",
+    "set": "Zbroja Dzwonnika",
+    "klasa": "wojownik",
+    "rzadkosc": "epic",
+    "kolor_efektu": "55E6F2",
+    "kolor_efektu2": "DDFBFF",
+    "efekty": "puls,smuga",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       -0.525,
+       1.2225,
+       -0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "opis": "czoło bijaka; błysk trafienia"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       -0.45,
+       1.4282,
+       -0.2832
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "pęknięcie obręczy (puls)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.465,
+       1.09,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "grzbiet zwoju rogu"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       -0.525,
+       1.2225,
+       -0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "czoło bijaka"
+     }
+    },
+    "czesci": {
+     "Swiec_Pekniecie": {
+      "neon": "2FE3EE",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
    "id": "gory_legenda_pasterz",
    "nazwa": "Bijak-Dzwon",
    "nazwa_en": "Tolling Maul",
@@ -539,6 +677,119 @@
      "inni": "połowa, bez PointLight",
      "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
     }
+   }
+  },
+  {
+   "id": "tarcza_zwiniety_rog",
+   "nazwa": "Zwinięty Róg / Curled Horn",
+   "nazwa_en": "Curled Horn",
+   "opis": "tarcza setu Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 5050,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 13,
+    "tarcza": 0.1
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_rog_ikona.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "tarcza_zwiniety_rog",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://78522012161004",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     -0.0651,
+     0.1395,
+     0.5029
+    ],
+    "rot": [
+     61.57,
+     59.46,
+     -117.42
+    ]
+   },
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "efekty": {
+    "id": "tarcza_zwiniety_rog",
+    "nazwa": "Zwinięty Róg",
+    "set": "Zbroja Dzwonnika",
+    "klasa": "wojownik",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "55E6F2",
+    "kolor_efektu2": "DDFBFF",
+    "efekty": "puls",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0363,
+       0.2835,
+       0.61
+      ],
+      "rot": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "opis": "złoty guz; błysk przy bloku"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0363,
+       0.2835,
+       0.61
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "pęknięcie na guzie (puls)"
+     }
+    },
+    "czesci": {
+     "Swiec_Pekniecia": {
+      "neon": "2FE3EE",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "rodzaj": "tarcza"
    }
   },
   {

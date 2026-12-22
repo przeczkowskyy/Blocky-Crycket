@@ -1,0 +1,27 @@
+{
+ "id": "gory_epik_dzwonnik_buty",
+ "nazwa": "Buty-Racice",
+ "set": "Zbroja Dzwonnika",
+ "klasa": "wojownik",
+ "rzadkosc": "epic",
+ "kolor_efektu": "2FE3EE",
+ "kolor_efektu2": "D9FFFF",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

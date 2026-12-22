@@ -1,0 +1,23 @@
+{
+ "gory_epik_dzwonnik_helm": {
+  "Helm": 5942
+ },
+ "gory_epik_dzwonnik_klata": {
+  "Klata": 4476,
+  "Naramiennik": 1416,
+  "Swiec_Pekniecie": 56
+ },
+ "gory_epik_dzwonnik_rekawice": {
+  "Rekawica": 2376
+ },
+ "gory_epik_dzwonnik_pas": {
+  "Pas": 1536,
+  "Dzwonek1": 224,
+  "Dzwonek2": 224,
+  "Dzwonek3": 224
+ },
+ "gory_epik_dzwonnik_buty": {
+  "But_Golen": 1356,
+  "But_Stopa": 1132
+ }
+}

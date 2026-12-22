@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót e651d687374f.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 840b4b062fbf.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "e651d687374f"
+D.skrot = "840b4b062fbf"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -287,6 +287,8 @@ D.klasy["wojownik"] = {
 				"tarcza_zwiniety_skarabeusz",
 				"pustynia_legenda_klepsydra",
 				"tarcza_zegar_sloneczny",
+				"gory_epik_dzwonnik",
+				"tarcza_zwiniety_rog",
 				"gory_legenda_pasterz",
 				"tarcza_mur_kopczykow",
 				"kot_rycerz_podworkowy_buty",
@@ -2567,6 +2569,38 @@ D.przedmioty["tarcza_zegar_sloneczny"] = {
 	},
 }
 D.przedmioty["tarcza_zegar_sloneczny"].segmenty = {}
+D.przedmioty["gory_epik_dzwonnik"] = {
+	nazwa = "Battering Horn",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_epik_dzwonnik",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -79.35, 118.63, -104.08 } },
+	},
+}
+D.przedmioty["gory_epik_dzwonnik"].segmenty = {}
+D.przedmioty["tarcza_zwiniety_rog"] = {
+	nazwa = "Curled Horn",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_zwiniety_rog",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
+	},
+}
+D.przedmioty["tarcza_zwiniety_rog"].segmenty = {}
 D.przedmioty["gory_legenda_pasterz"] = {
 	nazwa = "Tolling Maul",
 	slot = "Weapon",

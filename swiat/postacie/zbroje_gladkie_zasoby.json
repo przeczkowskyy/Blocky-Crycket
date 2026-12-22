@@ -4707,5 +4707,55 @@
     "asset": "76226207661848",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_epik_dzwonnik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_helm_cien.glb",
+    "sha256": "a771d8e3bac472a81f1d35e4ccee0538ff27ff122f50b78ba96737042725ad45",
+    "czas": "2026-12-22 02:54",
+    "operacja": "fc649171-01ea-4e6f-a7f3-ff4e4fe5e2fd",
+    "asset": "85105997809543",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_dzwonnik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_klata_cien.glb",
+    "sha256": "454f0564cfb3deb201bdfd21ff4cd8d65ad84a37adaab9a4b0ccd0934784e6a4",
+    "czas": "2026-12-22 02:54",
+    "operacja": "3c3120e8-a735-4645-88a6-9fa04e7ee3d2",
+    "asset": "137303154278926",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_dzwonnik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_rekawice_cien.glb",
+    "sha256": "eac270c6d563e6853303464e780083e3810851589f41c448e6f9fcad8dc53235",
+    "czas": "2026-12-22 02:54",
+    "operacja": "a618efa6-7145-46eb-b28a-a268144a28c6",
+    "asset": "118748869799445",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_dzwonnik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_pas_cien.glb",
+    "sha256": "4e5056e9f66cb1f7337b200ccdaa88a79f06ee4d09785bfa72927bb734595a4d",
+    "czas": "2026-12-22 02:55",
+    "operacja": "117fbd5d-fc6e-4b48-a368-5e0f84a2220b",
+    "asset": "82767302523490",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_dzwonnik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_dzwonnik_buty_cien.glb",
+    "sha256": "b2ec6f44602f749d20dd38e218857748293af47b5da2c95c84f494e8285d1dc9",
+    "czas": "2026-12-22 02:55",
+    "operacja": "027b3f5b-223b-4b8a-8c79-b814d0574973",
+    "asset": "132128642184688",
+    "moderacja": "Approved",
+    "use": true
   }
 }

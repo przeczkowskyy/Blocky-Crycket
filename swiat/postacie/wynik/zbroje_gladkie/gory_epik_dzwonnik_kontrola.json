@@ -1,0 +1,1289 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ],
+  "elf": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ],
+  "ork": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ],
+  "demon": [
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.02
+   ],
+   [
+    "gory_epik_dzwonnik_helm",
+    "Head",
+    0.05
+   ],
+   [
+    "gory_epik_dzwonnik_pas",
+    "LowerTorso",
+    0.055
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [
+   [
+    "zamierzone",
+    "Head/Aureola 3",
+    "gory_epik_dzwonnik_helm/Helm",
+    0.071
+   ]
+  ],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L1",
+    "gory_epik_dzwonnik_helm/Helm",
+    0.121
+   ],
+   [
+    "zamierzone",
+    "Head/Rog L2",
+    "gory_epik_dzwonnik_helm/Helm",
+    0.083
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P1",
+    "gory_epik_dzwonnik_helm/Helm",
+    0.121
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P2",
+    "gory_epik_dzwonnik_helm/Helm",
+    0.09
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P3",
+    "gory_epik_dzwonnik_helm/Helm",
+    0.069
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.14,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Prega reka 0",
+    0.14,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.14,
+    "atak:12"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Prega reka 0",
+    0.138,
+    "atak:15"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.133,
+    "idle:51"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.132,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.125,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.119,
+    "skok:6"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.118,
+    "idle:54"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Prega reka 1",
+    0.115,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.112,
+    "idle:33"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.112,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.112,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.11,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.108,
+    "chod:18"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.102,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightLowerArm/Prega reka 0",
+    0.087,
+    "atak:6"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftLowerArm/Prega reka 1",
+    0.087,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Prega reka 1",
+    0.085,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftLowerArm/Prega reka 0",
+    0.085,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Prega reka 0",
+    0.083,
+    "skok:3"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.079,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.078,
+    "skok:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Prega reka 1",
+    0.066,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.064,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon pasek 1",
+    0.063,
+    "skok:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.061,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightLowerArm/Prega reka 1",
+    0.06,
+    "atak:6"
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.133,
+    "idle:51"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.132,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.125,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.119,
+    "skok:6"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.118,
+    "idle:54"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.112,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.112,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.108,
+    "chod:18"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.102,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.079,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.064,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.061,
+    "bieg:3"
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Lata bok P1",
+    0.152,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Lata reka",
+    0.149,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.14,
+    "chod:15"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.14,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.128,
+    "idle:48"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Lata reka",
+    0.128,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "TailTip/Ogon kepka 2",
+    0.121,
+    "atak:18"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.119,
+    "skok:6"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.118,
+    "idle:48"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "Head/Lata bok L1",
+    0.117,
+    "atak:6"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.116,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.112,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.112,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.104,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.102,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon b",
+    0.1,
+    "skok:12"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.096,
+    "idle:27"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon c",
+    0.09,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.087,
+    "atak:6"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon b",
+    0.082,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon c",
+    0.074,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.07,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon kepka 0",
+    0.067,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "Head/Lata tyl 1",
+    0.064,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.063,
+    "skok:15"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.061,
+    "atak:15"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.061,
+    "bieg:3"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.138,
+    "chod:18"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.132,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.131,
+    "chod:15"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Runa 1",
+    0.131,
+    "atak:6"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.123,
+    "chod:15"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.122,
+    "idle:51"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.12,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.119,
+    "skok:6"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Plomyk",
+    0.113,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Runa 0",
+    0.113,
+    "atak:6"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.112,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.112,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.11,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.109,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.107,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.102,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.094,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Plomyk",
+    0.093,
+    "atak:24"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Runa 0",
+    0.08,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.072,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Runa 1",
+    0.066,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.064,
+    "atak:15"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.061,
+    "bieg:3"
+   ]
+  ],
+  "elf": [
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.142,
+    "chod:6"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Kita czubek",
+    0.136,
+    "idle:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.125,
+    "idle:33"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.119,
+    "skok:6"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.118,
+    "idle:36"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.116,
+    "chod:15"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "TailTip/Kita czubek",
+    0.114,
+    "atak:18"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.112,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.112,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.112,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.102,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Kita",
+    0.087,
+    "idle:12"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.079,
+    "skok:15"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Kita",
+    0.076,
+    "bieg:6"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.064,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.061,
+    "bieg:3"
+   ]
+  ],
+  "ork": [
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.14,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.133,
+    "idle:51"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.132,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.125,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.119,
+    "skok:6"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.118,
+    "idle:54"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.112,
+    "idle:33"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.112,
+    "bieg:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.112,
+    "bieg:9"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.11,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.108,
+    "chod:18"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.108,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "Head/Glowa",
+    0.102,
+    "skok:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.079,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.078,
+    "skok:12"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "LowerTorso/Klamra srodek",
+    0.066,
+    "bieg:12"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.065,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.064,
+    "chod:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Ogon pasek 1",
+    0.063,
+    "skok:3"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:0"
+   ],
+   [
+    "gory_epik_dzwonnik_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.061,
+    "bieg:3"
+   ]
+  ],
+  "demon": [
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.129,
+    "chod:12"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Naramiennik (P)",
+    "Head/Glowa",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.082,
+    "chod:15"
+   ],
+   [
+    "gory_epik_dzwonnik_rekawice/Rekawica (P)",
+    "RightLowerArm/Futro przedramie",
+    0.069,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_helm/Helm",
+    "RightLowerArm/Futro przedramie",
+    0.064,
+    "atak:9"
+   ],
+   [
+    "gory_epik_dzwonnik_klata/Klata",
+    "TailTip/Grot ogona",
+    0.063,
+    "atak:3"
+   ],
+   [
+    "gory_epik_dzwonnik_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.061,
+    "atak:21"
+   ]
+  ]
+ },
+ "ruchome": {
+  "gory_epik_dzwonnik_pas/Dzwonek1": {
+   "cialo": [
+    -0.307,
+    "demon",
+    "LowerTorso/Spodenki",
+    8.59
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -0.389,
+    "czlowiek",
+    "RightUpperLeg/Nogawka",
+    "bieg:3"
+   ]
+  },
+  "gory_epik_dzwonnik_pas/Dzwonek2": {
+   "cialo": [
+    -0.309,
+    "czlowiek",
+    "LowerTorso/Spodenki",
+    0.0
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -0.392,
+    "czlowiek",
+    "LeftUpperLeg/Nogawka",
+    "bieg:9"
+   ]
+  },
+  "gory_epik_dzwonnik_pas/Dzwonek3": {
+   "cialo": [
+    -0.229,
+    "demon",
+    "LowerTorso/Spodenki",
+    39.15
+   ],
+   "zbroja": [
+    0.002,
+    "gory_epik_dzwonnik_pas/Pas",
+    39.15
+   ],
+   "klipy": [
+    -0.129,
+    "elf",
+    "TailTip/Kita czubek",
+    "skok:12"
+   ]
+  }
+ }
+}

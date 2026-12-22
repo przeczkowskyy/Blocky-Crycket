@@ -8,6 +8,197 @@
  "kontener": "ReplicatedStorage/ZbrojeKota",
  "przedmioty": [
   {
+   "id": "gory_epik_dzwonnik_helm",
+   "nazwa": "Hełm ze Ślimaczymi Rogami",
+   "opis": "zbroja gładka Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2700,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 13,
+    "Constitution": 13
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_dzwonnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_dzwonnik_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_dzwonnik_helm",
+   "nazwa_en": "Bellhorn Ram Helm",
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://112350476907374"
+  },
+  {
+   "id": "gory_epik_dzwonnik_klata",
+   "nazwa": "Granitowy Kirys z Dzwonem",
+   "opis": "zbroja gładka Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4500,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 23
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_dzwonnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_dzwonnik_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_dzwonnik_klata",
+   "nazwa_en": "Bellhorn Granite Plate",
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://137782363102719"
+  },
+  {
+   "id": "gory_epik_dzwonnik_rekawice",
+   "nazwa": "Granitowe Łapy z Brązowym Kółkiem",
+   "opis": "zbroja gładka Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 15
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_dzwonnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_dzwonnik_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_dzwonnik_rekawice",
+   "nazwa_en": "Bellhorn Granite Paws",
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://106449084633935"
+  },
+  {
+   "id": "gory_epik_dzwonnik_pas",
+   "nazwa": "Pas z Rogiem i Dzwonkami",
+   "opis": "zbroja gładka Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 13
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_dzwonnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_dzwonnik_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_dzwonnik_pas",
+   "nazwa_en": "Bellhorn Bell Belt",
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://84517587599492"
+  },
+  {
+   "id": "gory_epik_dzwonnik_buty",
+   "nazwa": "Buty-Racice",
+   "opis": "zbroja gładka Zbroja Dzwonnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 15
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_dzwonnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_dzwonnik_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_dzwonnik_buty",
+   "nazwa_en": "Bellhorn Hoof Boots",
+   "rzadkosc": "epic",
+   "set": "Zbroja Dzwonnika",
+   "set_en": "Bellhorn Plate",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://103645458856949"
+  },
+  {
    "id": "gory_legenda_pasterz_helm",
    "nazwa": "Kaptur z Łupkowych Płyt",
    "opis": "zbroja gładka Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
