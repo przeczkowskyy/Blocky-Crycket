@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T20:17:59+01:00",
+ "aktualizacja": "2026-12-22T20:18:06+01:00",
  "prace": [
   {
    "id": "efekty-jajek-2",
@@ -59,6 +59,19 @@
    "start": "2026-12-22T20:17:59+01:00",
    "koniec_szacowany": "2026-12-22T20:22:59+01:00",
    "aktualizacja": "2026-12-22T20:17:59+01:00",
+   "obszary": [
+    "studio:Play"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-uwagi",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-22T20:18:00+01:00",
+   "koniec_szacowany": "2026-12-22T20:26:00+01:00",
+   "aktualizacja": "2026-12-22T20:18:00+01:00",
    "obszary": [
     "studio:Play"
    ],
