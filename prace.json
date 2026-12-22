@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T20:16:05+01:00",
+ "aktualizacja": "2026-12-22T20:25:57+01:00",
  "prace": [
   {
    "id": "drzewko-mapa",
@@ -50,6 +50,19 @@
     "swiat/bagno_pas_gra/silnik/DaneWalkiBagna.luau",
     "swiat/dzungla_pas_gra/silnik/DaneWalkiDzungli.luau",
     "swiat/pustynia_pas_gra/silnik/DaneWalkiPustyni.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "drzewko-skills",
+   "tytul": "Drzewko: zakladka SKILLS po nowemu",
+   "stan": "w_toku",
+   "start": "2026-12-22T20:25:57+01:00",
+   "koniec_szacowany": "2026-12-22T21:45:57+01:00",
+   "aktualizacja": "2026-12-22T20:25:57+01:00",
+   "obszary": [
+    "src/client/ZakladkaUmiejetnosci.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
