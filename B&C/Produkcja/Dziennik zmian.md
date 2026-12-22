@@ -16,7 +16,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Płynność (Studio, symulowany telefon):** najcięższe widoki wzdłuż ścieżki mają 640–670 tys. trójkątów (Las, Bagno, Dżungla, Pustynia), miasteczko do 240 tys.; najwyżej ok. 270 wywołań rysowania. Orientacyjna granica dla większości urządzeń to 800 tys. i 600. To nie zastępuje pomiaru na prawdziwym telefonie.
 - **Narzędzia:** `tools/studio/ui_okna_telefon.py` mierzy też okno opcji; `swiat/poradnik/testy/proba_telefon.py` włącza układ HUD telefonu (wcześniej strzałki były sprawdzane na układzie komputerowym); test panelu admina dopasowany do obecnego kodu zapisu.
 - **Wynik pomiaru:** 21 z 22 okien bez uwag (było 16 z 22); zostaje „!” 10 px na zakładce questów.
-- **Publikacja:** jeszcze nie, wersja czeka na 10 minut bez ruchu przy komputerze (publikacja wysuwa okno Studio na wierzch).
+- **Publikacja:** wersja 1954 (22.12, 10:38). Wchodzi z nią też poprawiony hełm Dzwonnika (wpis z 09:05).
 
 ## 2026-12-22 09:05 · Claude Code u Karola (Góry: rogi hełmu Dzwonnika)
 - **Ciąg dalszy polecenia Karola** „Świetne set - leć dlaej” (22.12). Ślimacze rogi hełmu Dzwonnika są o 15% mniejsze, osadzone wyżej i cofnięte, bo zwisały nad łapami i wchodziły w nie młot i tarcza.
