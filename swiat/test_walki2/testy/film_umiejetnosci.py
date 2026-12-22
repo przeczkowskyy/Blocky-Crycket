@@ -62,6 +62,14 @@ def przeciwnicy_krain():
 
 
 ZESTAWY = {
+    "pasywki_osobno": ["%s:lesny_troll:10:%d:@pasywki-%s" % (k, z, i) for k, z, lista in (
+        ("wojownik", 1, "kolos mur_tarczy rozdzieracz furia bitewny_rytm"), ("zwiadowca", 3, "zwinnosc oko_lowcy przyplyw_adrenaliny seria wskrzeszenie"),
+        ("mag", 1, "przeplyw_many kumulowanie_trucizny skupiona_magia magiczny_pocisk")) for i in lista.split()],
+    "stany": ["mag:lesny_troll:10:2:@stan-podpalenie:wrog", "mag:piaskowir:56:1:@stan-podpalenie:gracz", "zwiadowca:lesny_troll:10:9:@stan-trucizna:wrog",
+              "mag:muchomornik:10:3:@stan-trucizna:gracz", "wojownik:cierniowy_wilk:10:1:@stan-krwawienie:gracz", "mag:lesny_troll:10:1:@stan-spowolnienie:wrog",
+              "wojownik:lesny_troll:10:9:@stan-ogluszenie:wrog", "wojownik:lesny_troll:10:1:@stan-ogluszenie:gracz",
+              "wojownik:lesny_troll:10:5:@stan-zdarcie_pancerza:wrog", "wojownik:lesny_troll:10:4:@stan-kamienna_skora:gracz",
+              "zwiadowca:lesny_troll:10:9:@stan-skupienie:gracz", "mag:lesny_troll:10:1845:@stan-bariera:gracz"],
     "rzadkie": ["wojownik:lesny_troll:10:3:@wskrzeszenie", "zwiadowca:lesny_troll:10:5:@leczenie", "mag:lesny_troll:10:1:@tarcza"],
     "pasywki": ["wojownik:lesny_troll:10:1:@pasywki-kolos+mur_tarczy+rozdzieracz", "wojownik:lesny_troll:10:1:@pasywki-furia+bitewny_rytm",
                 "zwiadowca:lesny_troll:10:3:@pasywki-zwinnosc+oko_lowcy+przyplyw_adrenaliny", "zwiadowca:lesny_troll:10:3:@pasywki-seria+wskrzeszenie",
@@ -111,7 +119,7 @@ ZESTAWY = {
             "wojownik:kamienny_pasterz:78:4:lodowy_pocisk:wrog",
     ],
     "zwykle": ["mag:lesny_troll:10:1:@atak", "wojownik:lesny_troll:10:1:@cios", "wojownik:lesny_troll:10:5:@blok", "wojownik:cierniowy_wilk:10:1:@unik",
-               "wojownik:lesny_troll:10:1:@krytyk"],
+               "wojownik:lesny_troll:10:1:@krytyk", "wojownik:lesny_troll:10:1:@blok:wrog", "zwiadowca:lesny_troll:10:1:@unik:wrog"],
     "las": ["wojownik:lesny_slime:3:5:kwasny_plusk:wrog", "wojownik:cierniowy_wilk:5:1:rozszarpanie:wrog", "wojownik:muchomornik:6:1:chmura_zarodnikow:wrog",
             "wojownik:lesny_troll:8:1:ogluszajace_uderzenie:wrog", "wojownik:straznik_lasu:10:1:uscisk_korzeni:wrog"],
     # druga seria (22.12.2026): reszta umiejętności gracza i statusy; rozszarpanie = krwawienie na bohaterze
@@ -279,6 +287,12 @@ def main():
         walka = S.symuluj(bohater(p), {"potwor": p[1], "poziom": int(p[2])}, int(p[3]))
         if p[4].startswith("@pasywki-"):            # krótkie efekty pasywek na starcie walki, najwyżej trzy: @pasywki-kolos+furia
             zd = [{"t": 0.3, "trwa": 1.6, "krytyk": False}]
+        elif p[4].startswith("@stan-"):             # stan na postaci (kto = na kim): od nałożenia do pierwszego działania, najwyżej 5 s
+            zd = []
+            for i, z in enumerate(walka["dziennik"]):
+                if z["typ"] == "efekt_nalozony" and z["efekt"] == p[4][6:] and z["cel"] == kto:
+                    tik = [x["t"] - z["t"] + 1.0 for x in walka["dziennik"][i + 1:] if x["typ"] == "efekt_tick" and x["efekt"] == z["efekt"]]
+                    zd.append({"t": z["t"], "trwa": min(5.0, max(2.6, tik[0] if tik else 0)), "krytyk": False})
         elif p[4] == "@tarcza":                     # pierwszy cios, który tarcza bohatera częściowo zatrzymuje
             zd = [z for z in walka["dziennik"] if z.get("pochloniete", 0) > 0 and z["cel"] == "gracz"]
         elif p[4].startswith("@"):
