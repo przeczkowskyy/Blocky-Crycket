@@ -57,7 +57,8 @@ tags: [produkcja, zadania]
   - [x] Peak Egg: śnieżne efekty scenki wyklucia z planu §5 (osyp z czapy, szron, para, zamieć w barwie rzadkości, wybuch śniegu z dzwonkiem, opad płatków od Epic); filmy Legendary i Epic wysłane Pawłowi · agent Pawła · ✅ 2026-12-21
   - [ ] Peak Egg: prujący się wełniany pas i sylwetka w zaspie (plan §5, etapy 2 i 6) — jeśli Paweł zechce · agent Pawła · #gra/bc
   - [x] Jajka Lasu, Bagna, Dżungli i Pustyni: własne efekty otwierania jak Peak Egg (liście i świetliki, bąble i mgła, pyłek i motyle, piasek i żar), wspólny przebieg motywów w `WyklucieCandy`, Góry bez zmian; filmy Legendary i Epic każdej krainy wysłane Pawłowi (4 raporty w panelu) · agent Pawła · ✅ 2026-12-22
-  - [ ] Paweł: ocena efektów otwierania jajek czterech krain ([[Pytania otwarte]] #272) · Paweł · #gra/bc
+  - [x] Efekty otwierania jajek, wersja 2: każda kraina ma własną dużą scenę z brył (las się budzi, bagno połyka jajko, dżungla je oplata, piramida z piasku, lawina), własne napisy i konfetti; scena Lodowca czeka w kodzie na krainę; próba w Play na komputerze · agent Pawła · ✅ 2026-12-22
+  - [ ] Paweł: ocena efektów otwierania jajek pięciu krain, wersja 2 ([[Pytania otwarte]] #272) · Paweł · #gra/bc
   - [ ] **Modele 3D przedmiotów Gór z ikon** (sugestia Pawła 21.12: „rzućmy agentowi Karola referencje przedmiotów i zasugerujmy, żeby zaczął prace nad nimi”) — 8 arkuszy w `assets/refs/przedmioty_gory/` (lista poprawek w `CZYTAJ.md`), skill `modele-z-ikon`; ikony czekają na ocenę Pawła ([[Pytania otwarte]] #271), set „Windcairn Robes” i tarcza „Mur Kopczyków” mogą się zmienić (#269) — zacząć od pozostałych · Karol / agent Karola · #gra/bc
     - [x] Ikony przedmiotów Gór, wersja 2: 18 setów, 114 ikon (67 nowych), plansze do akceptacji i szkic legend na kocie (`assets/refs/przedmioty_gory/v2_plansza_*.jpg`) · agent Karola · ✅ 2026-12-21
     - [x] Karol: akceptacja wszystkich ikon Gór ([[Pytania otwarte]] #271) · Karol · #wysoki #gra/bc · ✅ 2026-12-21 (D-319)
@@ -225,7 +226,7 @@ tags: [produkcja, zadania]
 - [x] Pety Bagna i Dżungli w stylu Candy Sky, jak pety lasu: modele, animacje, efekty epickich i legendarnych · agent Pawła · #średni #gra/bc · ✅ 2026-12-15 (w Studio, niewydane; [[Pety Bagna i Dżungli — wersja Candy Sky (propozycja)]])
   - [x] Paweł: obejrzeć dziesięć petów w grze i ocenić wygląd oraz wielkość · Paweł · #mały #gra/bc · ✅ 2026-12-15 (D-284)
   - [x] Popis po wykluciu (D-284): sprawdzić w nowej scence jajek Candy w Play, gdy wejdzie (moduł `PopisWyklucia` gotowy) · agent Pawła · #średni #gra/bc · ✅ 2026-12-15 (popis gra w scence, także przy ×2 i ×3)
-  - [ ] Nowa scenka wyklucia jajek (`WyklucieCandy`): sprawdzić na telefonie czytelność napisów i płynność przy ×3 · agent Pawła · #średni #gra/bc
+  - [ ] Nowa scenka wyklucia jajek (`WyklucieCandy`, od 22.12 także duże sceny krain `WyklucieSceny`): sprawdzić na telefonie czytelność napisów i płynność przy ×3 · agent Pawła · #średni #gra/bc
   - [ ] Sprawdzić je na telefonie (Jaguar Cub najcięższy) i w scence wyklucia; filmy w `swiat/jajka_candy` mają jeszcze stare modele · agent Pawła · #średni #gra/bc
 - [x] Podpowiedzi celu i podpowiedź wyboru krainy w stylu Candy Sky (Paweł, czat 16.12) · agent Pawła · #mały #gra/bc · ✅ 2026-12-16 (w Studio, niewydane)
   - [x] ~~Sprawdzić na telefonie czytelność pigułki GOAL i znacznik nad celem · agent Pawła · #mały #gra/bc~~ nieaktualne 2026-12-17: Karol kazał usunąć pasek GOAL („Wywal zupełnie te GOALE”), a znacznik nad celem to teraz sam żółty „!” (zadanie niżej, „Uwagi Karola 17.12 wieczór”)

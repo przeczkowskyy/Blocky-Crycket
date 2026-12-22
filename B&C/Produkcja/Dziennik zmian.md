@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 20:37 · Claude Code u Pawła (efekty otwierania jajek, wersja 2)
+- **Polecenie Pawła (22.12, czat):** zająć się ulepszaniem efektów otwierania jaj dla każdego biomu.
+- **Co się zmieniło:** każda kraina ma własną dużą scenę z brył. Las: pędy z latarenkami i kwitnące drzewo. Bagno: wielki bąbel połyka jajko, potem lilia. Dżungla: pnącze i olbrzymi kwiat. Pustynia: brama, piramida i słońce. Góry: kryształy, lawina i szczyty z flagą. Do tego własne napisy, konfetti i dźwięki krain; im rzadszy pet, tym większa scena.
+- **Poprawione po próbie:** filtr kina robił od czwartego kliknięcia szarą mgłę — teraz barwy są mocniejsze; łuna świeci zza tła; motyle Dżungli mają zaokrąglone skrzydła.
+- **Lodowiec:** scena jest w kodzie (igloo i zorza), nieczynna do czasu budowy krainy.
+- **Próby w Play (komputer):** Legendary w pięciu krainach, Epic, Rare, Common, trzy jajka naraz i widok innego gracza; 52–60 klatek na sekundę, konsola bez błędów, po scence nic nie zostaje. Prawdziwy telefon i dźwięki niesprawdzone.
+- **W grze:** jest w Studio, **nieopublikowane**. Bez nowych grafik do wgrania. Ocena Pawła: [[Pytania otwarte]] #272, raport `r-20261222-203554-0bff`.
+- **Pliki:** `src/client/WyklucieSceny.luau` (nowy), `src/client/WyklucieCandy.luau`, `src/client/JajkoKoroweClient.client.luau`, `swiat/jajka_candy/` (`swiat_scen.py`, `podglad_scen.py`, `testy/test_scen.py`), [[Efekty otwierania jajek krain (propozycja)]].
+
 ## 2026-12-22 20:26 · Claude Code u Pawła (efekty walki, sesja 1)
 - **Polecenie Pawła (22.12, czat):** po filmach trzech pierwszych umiejętności „Mega dobre animacje”; do tego efekty dla umiejętności, które ich nie miały, i animacje stanów na postaci (Burn itp.).
 - **Gracz:** nowe efekty 9 umiejętności, zwykłego ciosu, krytyka, bloku, uniku, tarczy, leczenia i wskrzeszenia. Mag ma własną iskrę zwykłego ataku.

@@ -1,0 +1,24 @@
+{
+ "id": "r-20261222-203554-0bff",
+ "tytul": "Efekty otwierania jajek, wersja 2: własna scena każdej krainy",
+ "opis_md": "Każda kraina ma teraz **własną dużą scenę** przy otwieraniu jajka, własne napisy i konfetti w swoich barwach.\n\n- **Las:** wokół jajka rosną pędy z latarenkami, na końcu za petem zakwita różowe drzewo.\n- **Bagno:** wielki bąbel połyka jajko i pęka z pluskiem, a pet stoi na lilii.\n- **Dżungla:** pnącze oplata jajko i zakwita, za petem otwiera się olbrzymi kwiat.\n- **Pustynia:** z piasku wyrastają obeliski i brama, potem piramida ze wschodzącym słońcem.\n- **Góry:** kryształy i zaspy, wybuch uruchamia lawinę, za petem ośnieżone szczyty z flagą.\n\n**Im rzadszy pet, tym większa scena.** Zniknęła też szara mgła, która przygaszała barwy od czwartego kliknięcia.\n\n**Sprawdzone w Play na komputerze:** Legendary w pięciu krainach, Epic, Rare, Common i trzy jajka naraz; ok. 57–60 klatek na sekundę, bez błędów, po scence nic nie zostaje.\n\n**Niesprawdzone:** prawdziwy telefon i dźwięki (filmy są bez dźwięku). Bagno i Góry na filmie Legendary są odrobinę jaśniejsze niż teraz w grze.\n\nJest w Studio, nieopublikowane. Bez nowych grafik do wgrania. Scena Lodowca czeka w kodzie na budowę krainy.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T20:35:54+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Gra/Efekty otwierania jajek krain (propozycja).md",
+   "etykieta": "Opis scen"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "pytanie": "Która kraina wymaga jeszcze poprawek, a które zostają?",
+ "gra": "bc"
+}

@@ -1380,9 +1380,16 @@ local function tytulRzadkosci(k: Kino, tekst: string, kolor: Color3, poziom: num
 	end)
 end
 
-local function konfetti(k: Kino, kolor: Color3, ile: number, czas: number)
+-- barwy (Paweł 22.12): konfetti w barwach krainy jajka, lista zapisów hex z WyklucieSceny; bez niej dawne sześć kolorów
+local function konfetti(k: Kino, kolor: Color3, ile: number, czas: number, barwy: { string }?)
 	local kolory = { kolor, Color3.new(1, 1, 1), Color3.fromRGB(64, 224, 208), Color3.fromRGB(255, 111, 176), Color3.fromRGB(255, 214, 74),
 		Color3.fromRGB(120, 220, 110) }
+	if barwy then
+		kolory = { kolor, Color3.new(1, 1, 1) }
+		for _, b in barwy do
+			table.insert(kolory, Color3.fromHex(b))
+		end
+	end
 	local kawalki: { { f: Frame, x: number, y: number, vy: number, faza: number, obr: number } } = {}
 	for i = 1, ile do
 		local f = Instance.new("Frame")

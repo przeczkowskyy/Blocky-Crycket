@@ -2,9 +2,9 @@
 """Próba scenki wyklucia Candy Sky w Play (Studio): film każdego przypadku i kontrola konsoli. Sama włącza i wyłącza
 Play, nic nie kupuje (atrybut JajkoTestPokazu), niczego nie zapisuje ani nie publikuje.
 
-    python -B swiat/jajka_candy/testy/proba_scenki.py <folder wyników POZA repo> [przypadek …] [--stare] [--obcy] [--kliki]
+    python -B swiat/jajka_candy/testy/proba_scenki.py <folder wyników POZA repo> [przypadek …] [--stare] [--obcy] [--kliki] [--w-tle]
 Przypadki: nazwa=id_jajka:pet[,pet[,pet]]; bez podania — PRZYPADKI niżej. --stare: znacznik Candy na obecnych modelach
-tylko u klienta w Play (próba kodu przed wgraniem modeli). --obcy: wersja, którą widzi inny gracz (bez kina).
+tylko u klienta w Play (próba kodu przed wgraniem modeli). --obcy: wersja, którą widzi inny gracz (bez kina). --w-tle: okna Studio nie wyciąga na wierzch.
 """
 import ctypes
 import json
@@ -75,7 +75,7 @@ def main():
                 klawisze({"action": "keyPress", "key_code": "Return"})
                 time.sleep(1.5)
             luau('for _, t in { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Chat } do pcall(function() game.StarterGui:SetCoreGuiEnabled(t, false) end) end')
-            if bez_ruchu() > 120:
+            if bez_ruchu() > 120 and "--w-tle" not in sys.argv:
                 subprocess.run([sys.executable, "-B", os.path.join(REPO, "tools", "studio_okno.py"), "--na-wierzch"], capture_output=True)
                 time.sleep(1.5)
             else:
@@ -151,7 +151,7 @@ end) return "ok" ''' % jid)
             kons = s.call("get_console_output", {"studio_id": sid}, timeout=60)["text"]
             print("KONSOLA:")
             for w in kons.splitlines():
-                if any(k in w for k in ("WyklucieCandy", "JajkoKorowe", "PopisWyklucia", "EfektyPetow")):
+                if any(k in w for k in ("WyklucieCandy", "WyklucieSceny", "JajkoKorowe", "PopisWyklucia", "EfektyPetow")):
                     print("  ", w[:300])
         finally:
             s.call("start_stop_play", {"is_start": False, "studio_id": sid}, timeout=90)

@@ -60,6 +60,9 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 - **Podgląd w Edit kłamie w dwóch sprawach:** nie pokazał emiterów ciągłych (`Rate`), a cząstki były mniejsze niż w Play. Rozmiar cząstek zatwierdzaj dopiero w Play.
 - **Wydanie w toku.** Gdy `Workspace/PetyProba` ma atrybut `Publikacja`, ktoś właśnie publikuje grę. Nie wgrywaj skryptów prób i od razu usuń swój podgląd z `Workspace`, bo poszedłby do graczy. Poczekaj na powrót wersji do prób (`tools/publikacja_bc.py --stan`).
 - **Krata i łuski z płaskich bloków** odstają rogami na małej kuli. Bok poletka do ok. 1/5 średnicy, więcej rzędów, `wysun` −0,1.
+- **Tło efektu w barwach mapy znika.** Zielone drzewo w Lesie i piaskowa piramida na Pustyni były w Play niewidoczne, choć na podglądzie wyglądały dobrze. Weź barwę, której w tej krainie nie ma (różowe drzewo, niebieska piramida).
+- **Przygaszanie świata filtrem** (`ColorCorrectionEffect`) do 70% robi szarą mgłę także na efekcie. Zostaw ok. 80% i podnieś `Saturation` i `Contrast` do 0,1–0,2. Złota łuna przed tłem też działa jak mgła — daj ją za tło.
+- **Kolor rzadkości mieszany z barwą dopełniającą** (złoto na błękicie, złoto na fiolecie) daje szarość albo brąz. Zmieniaj wybrane bryły w całości, nie wszystkie po trochu.
 - **Efekt zasłania postać.** Na szczycie sylwetka ma być czytelna. Liście i błysk trzeba było zmniejszyć o połowę.
 
 ## Budżet (telefony)

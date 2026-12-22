@@ -13,6 +13,9 @@
 	Efekty według skilla animacje-i-efekty: miękkie światło, fale, iskry, słup, konfetti od Epic — bez kolczastych gwiazd.
 	Wszystko lokalnie, części zakotwiczone, jedna pula na jajko, tworzona na czas scenki.
 
+	Paweł 22.12 („ulepszanie efektów otwierania jaj dla każdego biomu”): duże sceny krain z brył są w module WyklucieSceny
+	(las rośnie wokół jajka, bąbel je połyka, pnącze oplata…); tu zostaje wspólny przebieg i drobne cząstki (MOTYWY).
+
 	WC.nowe(model) → j                 jajko gotowe do scenki (wołaj, gdy części stoją na swoich miejscach)
 	WC.graj(j, wyniki, N, mojeJajko)   gra całą scenkę i wraca po niej; N = narzędzia z JajkoKoroweClient
 	WC.przerwij(j)                     kończy scenkę innego gracza (bo ja właśnie otwieram to jajko)
@@ -22,6 +25,17 @@ local TS = game:GetService("TweenService")
 local Players = game:GetService("Players")
 
 local WC = {}
+
+-- sceny krain; bez modułu (albo po błędzie w nim) scenka idzie dalej jak dawniej, z samymi cząstkami
+local modulScen = script.Parent:WaitForChild("WyklucieSceny", 5)
+local WS: any = nil
+if modulScen then
+	local ok, w = pcall(require, modulScen)
+	WS = if ok then w else nil
+	if not ok then
+		warn("[WyklucieCandy] sceny krain: " .. tostring(w))
+	end
+end
 
 -- grafiki już wgrane (assets/manifest.json): KuzniaPoswiata, EncPromienie, KuzniaPierscien
 local POSWIATA = "rbxassetid://124841234571968"
@@ -46,7 +60,8 @@ local EF = {
 	[4] = { tempo = 1.0, lad = 1.35, odl = 18, iskry = 40, konf = 60, prom = 9.6, slup = 9.5, blysk = 8, wstrzas = 0.4 },
 }
 -- kraina jajka (motyw efektów otwierania): atrybut Biom modelu, bez niego JajkoId, bez obu — Las (jajko korowe)
-local KRAINA_JAJKA = { jajko_lesne = "las", jajko_bagienne = "bagno", jajko_dzungli = "dzungla", jajko_pustyni = "pustynia", jajko_gor = "gory" }
+local KRAINA_JAJKA = { jajko_lesne = "las", jajko_bagienne = "bagno", jajko_dzungli = "dzungla", jajko_pustyni = "pustynia", jajko_gor = "gory",
+	jajko_lodowca = "lodowiec" }
 local ZAPOWIEDZ = { [0] = "ALMOST!", [1] = "ALMOST!", [2] = "OOH! BLUE GLOW?!", [3] = "WHOA! PURPLE GLOW?!", [4] = "NO WAY! GOLD GLOW?!" }
 local CZEKAJ_NA_KLIK = 5 -- bez kliknięcia scenka idzie dalej sama
 local SZYBKO = 2.6 -- ile razy szybciej idzie końcówka po kliknięciu gracza
@@ -367,14 +382,17 @@ local function motyle(sn: any, f: Instance, s: number, barwy: { Color3 })
 		cialo.Size = Vector3.one * 0.1 * s
 		cialo.Color = Color3.fromRGB(70, 44, 80)
 		local sk = {}
-		for k = 1, 2 do
+		for k = 1, 4 do -- 1–2 większe z przodu, 3–4 mniejsze z tyłu
 			local p = czesc("Skrzydlo", f)
-			p.Size = Vector3.new(0.34, 0.03, 0.27) * s -- 0,21 × 0,17 ginęło w Play (22.12)
-			p.Color = kol
-			sk[k] = { c = p }
+			local m = Instance.new("SpecialMesh") -- zaokrąglone: płaskie prostokąty wyglądały w Play jak deseczki (22.12)
+			m.MeshType = Enum.MeshType.Sphere
+			m.Parent = p
+			p.Size = (if k <= 2 then Vector3.new(0.46, 0.07, 0.36) else Vector3.new(0.32, 0.07, 0.28)) * s
+			p.Color = if k <= 2 then kol else kol:Lerp(BIEL, 0.35)
+			sk[k] = { c = p, st = if k % 2 == 1 then 1 else -1, tyl = if k <= 2 then -0.12 * s else 0.17 * s, jasne = if k <= 2 then 0 else 0.35 }
 		end
 		sn.platki[i] = { c = cialo, skrzydla = sk, baza = kol, kat = los(0, math.pi * 2), wir = los(1.6, 2.4), r = los(1.5, 2.1),
-			h = los(0.1, 1.7), fal = los(1.2, 2.2), trzep = los(15, 19), prog = (i - 1) / #barwy * 0.7, mix = los(0.3, 0.6) }
+			h = los(0.1, 1.7), fal = los(1.2, 2.2), trzep = los(11, 14), prog = (i - 1) / #barwy * 0.7, mix = los(0.05, 0.2) }
 	end
 end
 
@@ -479,8 +497,8 @@ MOTYWY.bagno = function(j: any, f: Instance, x: any, przyS: Attachment): any
 	local sn = nowyMotyw(BANKA, { krycie = 0.75, wznos = 0.3, dol = -1.1, gora = 1.7, lejek = 0.85, rosnie = true, tempo = 0.45 })
 	local M = miejscaMotywu(j, f, x)
 	M.niebo.CFrame = j.korzen.CFrame * CFrame.new(0, 0.2 * s, 0) -- bąble wznoszą się z ziemi zamiast opadać
-	sn.osyp = emiter(M.gora, { Texture = PIERSCIEN, Size = ciag(0, 0.06 * s, 0.7, 0.2 * s, 1, 0.28 * s), Speed = NumberRange.new(1 * s, 2.2 * s),
-		Drag = 1.5, SpreadAngle = Vector2.new(60, 60), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, 1 * s, 0),
+	sn.osyp = emiter(M.gora, { Texture = PIERSCIEN, Size = ciag(0, 0.08 * s, 0.7, 0.3 * s, 1, 0.4 * s), Speed = NumberRange.new(1.6 * s, 3.4 * s),
+		Drag = 1.5, SpreadAngle = Vector2.new(80, 80), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, 1 * s, 0),
 		Lifetime = NumberRange.new(0.5, 0.9), LightEmission = 0.3, Color = ColorSequence.new(BANKA, LIMONKA),
 		Transparency = ciag(0, 0.1, 0.85, 0.25, 1, 1) })
 	sn.oblok = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.6 * s), Speed = NumberRange.new(0.8 * s, 1.8 * s), Drag = 3,
@@ -508,6 +526,7 @@ MOTYWY.bagno = function(j: any, f: Instance, x: any, przyS: Attachment): any
 		Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(2.2, 3.2), LightEmission = 0.3,
 		Size = ciag(0, 0.08 * s, 0.8, 0.24 * s, 1, 0.32 * s), Transparency = ciag(0, 1, 0.1, 0.1, 0.85, 0.25, 1, 1) })
 	roj(sn, f, s, 10, { nazwa = "Babel", roz = { 0.2, 0.34 } })
+	sn.osypIle = 0.45 -- mniej, za to większe (22.12: drobne kółka zlewały się w jedną plamę nad jajkiem)
 	sn.dzw = { "plusk", 0.45, 0.8 }
 	return sn
 end
@@ -592,9 +611,32 @@ MOTYWY.pustynia = function(j: any, f: Instance, x: any, przyS: Attachment): any
 	sn.opad = emiter(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1.4 * s, 2.4 * s),
 		Acceleration = Vector3.new(0, -1 * s, 0), Lifetime = NumberRange.new(2.2, 3.2), LightEmission = 0.2,
 		Size = ciag(0, 0.09 * s, 1, 0.07 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1) })
-	roj(sn, f, s, 16, { nazwa = "Ziarno", roz = { 0.08, 0.14 }, smuga = 0.3, r = { 1.3, 1.9 } })
+	roj(sn, f, s, 14, { nazwa = "Ziarno", roz = { 0.1, 0.18 }, smuga = 0.22, blask = 0, smugaKol = PIASEK2, r = { 1.3, 1.9 } })
+	sn.smuga = PIASEK2 -- przed rzadkością smugi były białe (22.12)
 	sn.dzw = { "swist", 0.4, 0.75 }
 	return sn
+end
+
+-- Lodowiec (kraina jeszcze nie zbudowana; motyw czeka na jajko „jajko_lodowca”, D-322): śnieg jak w Górach, bez czapy
+MOTYWY.lodowiec = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local sn = MOTYWY.gory(j, f, x, przyS)
+	sn.dzw = { "dzingiel", 0.35, 1.3 }
+	return sn
+end
+
+-- wołanie sceny krainy (WyklucieSceny); po błędzie scena znika, a wyklucie idzie dalej
+local function scena(j: any, co: string, a: any, b: any)
+	local x = j.x
+	local S = x and x.scena
+	if not S then
+		return
+	end
+	local ok, blad = pcall(WS[co], S, a, b)
+	if not ok then
+		x.scena = nil
+		x.scenaF:Destroy()
+		warn("[WyklucieCandy] scena krainy, " .. co .. ": " .. tostring(blad))
+	end
 end
 
 local function fx(j: any)
@@ -715,6 +757,18 @@ local function fx(j: any)
 	if motyw then
 		x.mot = motyw(j, f, x, przyS)
 	end
+	if WS and j.w then
+		x.scenaF = Instance.new("Folder")
+		x.scenaF.Name = "Scena"
+		x.scenaF.Parent = f
+		local ok, S = pcall(WS.nowa, j, x.scenaF, { kraina = if j.czapa then "gory" else (j.kraina or ""), ranga = j.w.ranga, kol = j.w.kol, wiele = j.wiele })
+		if ok then
+			x.scena = S
+		else
+			x.scenaF:ClearAllChildren()
+			warn("[WyklucieCandy] scena krainy: " .. tostring(S))
+		end
+	end
 	f.Parent = workspace
 end
 
@@ -760,13 +814,14 @@ local function krokMotywu(j: any, t: number, dt: number)
 			local kol = (p.baza or sn.baza):Lerp(sn.kol, p.mix)
 			if p.skrzydla then -- motyl: przodem w kierunku lotu, skrzydła trzepoczą na zawiasie wzdłuż ciała
 				local cf = root * CFrame.lookAt(poz, poz + Vector3.new(-math.sin(p.kat), 0.15 * math.cos(t * p.fal), math.cos(p.kat)))
+				-- przechył wierzchem skrzydeł do widza: z boku było widać tylko ciemne kreski
+				cf *= CFrame.Angles(0, 0, (if math.sin(p.kat) < 0 then 1 else -1) * math.cos(p.kat * 2) * 0.2) * CFrame.Angles(0.55, 0, 0)
 				p.c.CFrame = cf
-				local mach = 0.25 + 0.75 * math.sin(t * p.trzep + i)
-				for k, sk in p.skrzydla do
-					local st = if k == 1 then 1 else -1
-					sk.c.CFrame = cf * CFrame.Angles(0, 0, st * mach) * CFrame.new(st * sk.c.Size.X / 2, 0, 0)
+				local mach = 0.3 + 0.6 * math.sin(t * p.trzep + i)
+				for _, sk in p.skrzydla do
+					sk.c.CFrame = cf * CFrame.Angles(0, 0, sk.st * mach) * CFrame.new(sk.st * sk.c.Size.X * 0.5, 0, sk.tyl)
 					sk.c.Transparency = 1 - krycie
-					sk.c.Color = kol
+					sk.c.Color = kol:Lerp(BIEL, sk.jasne)
 				end
 			else
 				p.c.CFrame = root * CFrame.new(poz)
@@ -892,6 +947,7 @@ local function krokJaja(j: any, t: number, dt: number)
 		pion -= 0.17 * j.przysiad
 		local bok = 1 + (1 - pion) * 0.6
 		local cialo = root * CFrame.new(0, j.dno + hop, 0) * CFrame.Angles(rx, 0, rz)
+		j.cialo, j.bok, j.pion = cialo, bok, pion -- pnącze Dżungli jedzie z jajem (WyklucieSceny)
 		local otwarte = j.roz > 0.001
 		for n, w in j.cz do
 			local widac = (n == "Egg") ~= otwarte
@@ -1008,6 +1064,7 @@ local function krokFx(j: any, t: number, dt: number)
 		end
 	end
 	krokMotywu(j, t, dt)
+	scena(j, "krok", t, dt)
 end
 
 local function blysk(j: any, r: number)
@@ -1015,12 +1072,13 @@ local function blysk(j: any, r: number)
 end
 
 -- kliknięcie: osyp i obłok z czubka, od drugiego etapu nalot na skorupie (Góry: śnieg z czapy i szron)
-local function motywKlik(j: any, i: number, et: number)
+local function motywKlik(j: any, i: number, et: number, ile: number)
+	scena(j, "klik", i / ile, os.clock())
 	local sn = j.x and j.x.mot
 	if not sn then
 		return
 	end
-	sn.osyp:Emit(10 + 3 * i)
+	sn.osyp:Emit(math.ceil((10 + 3 * i) * (sn.osypIle or 1)))
 	sn.oblok:Emit(3)
 	if et >= 2 then
 		sn.nalot:Emit(14 + 4 * i)
@@ -1029,6 +1087,7 @@ end
 
 -- etapy: 3 — para z czubka, coś z gniazda w górę, rój; 4 — rój gęstnieje i bierze barwę rzadkości
 local function motywEtap(j: any, nr: number)
+	scena(j, "etap", nr)
 	local sn = j.x and j.x.mot
 	if not sn then
 		return
@@ -1571,8 +1630,9 @@ local function swiat(sc: any, moc: number, czas: number)
 		f.Parent = workspace.CurrentCamera
 		sc.filtr = f
 	end
-	TS:Create(sc.filtr, TweenInfo.new(czas), { TintColor = BIEL:Lerp(Color3.fromRGB(178, 176, 186), moc), Saturation = 0.12 * moc,
-		Contrast = 0.06 * moc }):Play()
+	-- 22.12: przygaszenie do 70% robiło szarą mgłę w najważniejszej chwili; teraz lekko ciemniej, za to mocniejsze barwy i kontrast
+	TS:Create(sc.filtr, TweenInfo.new(czas), { TintColor = BIEL:Lerp(Color3.fromRGB(206, 202, 218), moc), Saturation = 0.2 * moc,
+		Contrast = 0.12 * moc }):Play()
 end
 
 ------------------------------------------------------------------ przebieg
@@ -1613,6 +1673,14 @@ local function dzw(sc: any, nazwa: string, gl: number, tempo: number?)
 	sc.N.dzwiek(nazwa, if sc.kino then gl else gl * 0.6, tempo, if sc.kino then nil else sc.glowne.x.srodek)
 end
 
+-- dźwięk krainy: „klik” przy kliknięciu, „tlo” przy wyrastaniu tła za petem
+local function dzwKrainy(sc: any, co: string, tempo: number)
+	local d = WS and WS.DZWIEKI[sc.kraina]
+	if d then
+		dzw(sc, d[co][1], d[co][2], d[co][3] * tempo)
+	end
+end
+
 local function etap(sc: any, nr: number)
 	-- 1 drży, 2 pęka, 3 świeci, 4 zdradza rzadkość
 	local AMP, CZ, BL = { 1.3, 3.2, 5.5, 7.5 }, { 20, 34, 42, 48 }, { 0.7, 1.1, 1.5, 1.7 }
@@ -1625,7 +1693,7 @@ local function etap(sc: any, nr: number)
 			j.x.lampaCel = if nr == 3 then 1.2 else 2
 		end
 		if nr >= 4 and j.w.ranga > 0 then
-			j.barwaCel, j.tintCel = j.w.kol, 0.6
+			j.barwaCel, j.tintCel = j.w.kol, 0.3 -- 0,6 robiło ze skorupy brąz (złoto na fiolecie), blask i tak jest w barwie rzadkości
 			barwaFx(j, j.w.kol)
 		end
 		motywEtap(j, nr)
@@ -1636,7 +1704,7 @@ local function etap(sc: any, nr: number)
 		ustawWiniete(sc, sc.energia, 0.15)
 	elseif nr == 4 then
 		swiat(sc, 1, 0.4)
-		ustawWiniete(sc, if naj.ranga > 0 then naj.kol else sc.energia, if #sc.jajka > 1 then 0.16 else 0.22)
+		ustawWiniete(sc, if naj.ranga > 0 then naj.kol else sc.energia, if #sc.jajka > 1 then 0.12 else 0.15)
 	end
 end
 
@@ -1645,8 +1713,9 @@ local function hasloEtapu(sc: any, nr: number)
 		sc.zgasHaslo()
 	end
 	local e, naj = sc.energia, sc.naj
+	local napis = WS and WS.NAPISY[sc.kraina] or { "RUMBLE…", "CRACK!", "IT'S GLOWING!", "BOOM!" } -- własne hasła krainy
 	if #sc.jajka > 1 then
-		local T = { "CRACK!", "CRACK!", "THEY'RE GLOWING!", "WHAT'S INSIDE?!" }
+		local T = { "CRACK!", napis[2], napis[3], "WHAT'S INSIDE?!" }
 		if nr == 1 then
 			sc.zgasHaslo = haslo(sc, (if #sc.jajka == 2 then "DOUBLE" else "TRIPLE") .. " HATCH!", 0.5, 0.15, 0.12, Color3.fromRGB(255, 214, 74), { szer = 0.7 })
 		else
@@ -1654,11 +1723,11 @@ local function hasloEtapu(sc: any, nr: number)
 				puls = if nr == 4 then 0.05 else 0 })
 		end
 	elseif nr == 1 then
-		sc.zgasHaslo = haslo(sc, "RUMBLE…", 0.2, 0.36, 0.085, Color3.fromRGB(236, 250, 255), { obrot = -6 })
+		sc.zgasHaslo = haslo(sc, napis[1], 0.2, 0.36, 0.085, Color3.fromRGB(236, 250, 255), { obrot = -6 })
 	elseif nr == 2 then
-		sc.zgasHaslo = haslo(sc, "CRACK!", 0.8, 0.32, 0.12, jasniej(e, 0.3), { obrot = 8 })
+		sc.zgasHaslo = haslo(sc, napis[2], 0.8, 0.32, 0.12, jasniej(e, 0.3), { obrot = 8 })
 	elseif nr == 3 then
-		sc.zgasHaslo = haslo(sc, "IT'S GLOWING!", 0.2, 0.4, 0.1, jasniej(e, 0.45), { obrot = -6 })
+		sc.zgasHaslo = haslo(sc, napis[3], 0.2, 0.4, 0.1, jasniej(e, 0.45), { obrot = -6 })
 	else
 		sc.zgasHaslo = haslo(sc, ZAPOWIEDZ[naj.ranga], 0.5, 0.15, 0.11 + 0.008 * naj.ranga, if naj.ranga >= 2 then naj.kol else BIEL,
 			{ szer = 0.8, obrot = 2, puls = if naj.ranga >= 2 then 0.06 else 0 })
@@ -1712,6 +1781,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	x.iskry:Emit(ef.iskry)
 	x.kurz:Emit(10)
+	scena(j, "boom", teraz)
 	if x.mot then -- motyw krainy: wybuch (Góry: śnieg i mały dzwonek, plan Gór §5) i dźwięk motywu
 		motywBoom(j)
 		local d = x.mot.dzw
@@ -1729,7 +1799,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	dzw(sc, "huk", 0.5 + 0.12 * w.ranga, 1.15 - 0.06 * w.ranga)
 	dzw(sc, "trzask4", 0.7, 0.9)
-	haslo(sc, "BOOM!", ekranX, 0.48, if ile > 1 then 0.14 else 0.24, Color3.fromRGB(255, 196, 50), { szer = if ile > 1 then 0.3 else 0.6, obrot = -5,
+	haslo(sc, WS and WS.NAPISY[sc.kraina] and WS.NAPISY[sc.kraina][4] or "BOOM!", ekranX, 0.48, if ile > 1 then 0.14 else 0.24, Color3.fromRGB(255, 196, 50), { szer = if ile > 1 then 0.3 else 0.6, obrot = -5,
 		czas = 0.42, z = 10 })
 
 	-- sylwetka w skorupie
@@ -1782,6 +1852,15 @@ local function wykluj(sc: any, j: any, nr: number)
 		kamera(sc, sc.kadrSkoku(), 0.4)
 	end
 	x.pyl.Rate, x.pyl.Enabled = 6 + 4 * w.ranga, true
+	scena(j, "odslona", os.clock()) -- za petem wyrasta tło krainy, tym większe, im rzadszy pet
+	if x.scena and x.scena.zTlem then -- łuna i promienie idą za tło: przed nim zasnuwały drzewo i piramidę mgłą
+		for _, w2 in { x.promienie, x.luna } do
+			w2.gui.StudsOffset = Vector3.new(0, 0, -5.3 * j.skala)
+		end
+	end
+	if w.ranga >= 2 then
+		dzwKrainy(sc, "tlo", 1)
+	end
 	x.promR = ef.prom
 	if ef.slup > 0 then
 		x.slupT, x.slupH, x.slupCzas = os.clock(), ef.slup, 2.6 * T
@@ -1790,7 +1869,7 @@ local function wykluj(sc: any, j: any, nr: number)
 		fala(j, 1, 3 + 0.5 * w.ranga)
 		motywOpad(j, true)
 		if sc.kino then
-			sc.N.konfetti(sc.kino, w.kol, ef.konf, 2.8 + 0.5 * (w.ranga - 3))
+			sc.N.konfetti(sc.kino, w.kol, ef.konf, 2.8 + 0.5 * (w.ranga - 3), WS and WS.KONFETTI[sc.kraina])
 		end
 	end
 	blyskEkranu(sc, (0.15 + 0.06 * w.ranga) * (if ile > 1 then 0.45 else 1), 0.25)
@@ -1840,6 +1919,7 @@ local function wykluj(sc: any, j: any, nr: number)
 	end
 	j.faza, j.tPusto = "pusto", os.clock()
 	x.kurz:Emit(6)
+	scena(j, "siada", os.clock()) -- pet staje na ziemi, a karta zasłania górę kadru: tło zniża się za niego
 	x.cel = { promienie = 0.75, luna = 0.6, tlo = if sc.kino then 0.55 else 1 }
 	x.lampaCel = 0.8
 	x.pyl.Rate = 3
@@ -1918,7 +1998,8 @@ end
 
 function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 	local ile = math.clamp(#wyniki, 1, 3)
-	local sc: any = { N = N, moje = moje, glowne = j, jajka = {}, zostalo = ile, energia = j.energia }
+	local sc: any = { N = N, moje = moje, glowne = j, jajka = {}, zostalo = ile, energia = j.energia,
+		kraina = if j.czapa then "gory" else (j.kraina or "") }
 	j.scena = sc
 	-- dane wyników: ranga, kolor, szansa i premia z tablicy jajka
 	local lista = {}
@@ -1959,7 +2040,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 		for i, w in lista do
 			local e = if i == baza then j else kopia(j, przes[i] - przes[baza])
 			e = e or j
-			e.w = w
+			e.w, e.wiele = w, ile > 1
 			table.insert(sc.jajka, e)
 			spokoj(e)
 			fx(e)
@@ -2031,7 +2112,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			for n, e in sc.jajka do
 				e.klik, e.nr = os.clock() + (n - 1) * 0.05, i
 				e.x.iskry:Emit(2 + 2 * i)
-				motywKlik(e, i, et)
+				motywKlik(e, i, et, K)
 			end
 			if et ~= sc.etap then
 				sc.etap = et
@@ -2040,6 +2121,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			end
 			dzw(sc, "trzask" .. tostring((i - 1) % 3 + 1), 0.7, 0.95 + 0.06 * i)
 			dzw(sc, "pyk", 0.45, 1 + 0.08 * i)
+			dzwKrainy(sc, "klik", 1 + 0.07 * i)
 			if et >= 3 then
 				for _, e in sc.jajka do
 					piorun(e, los(0.8, 1.3))
@@ -2062,6 +2144,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 			for _, e in sc.jajka do
 				e.amp, e.blaskCel, e.roz = lerp(7.5, 11.5, u), lerp(1.7, 2.4, u), lerp(0.045, 0.15, u)
 				e.x.zbior:Emit(if e.w.ranga >= 3 then 4 else 2)
+				scena(e, "laduj", u, os.clock())
 				if e.x.mot then
 					e.x.mot.ciasno = u -- rój motywu (zamieć Gór, świetliki, bąble…) zacieśnia się wokół skorupy
 				end
@@ -2130,6 +2213,7 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 				dzw(sc, "swist", 0.5, 1.3)
 			end
 			e.tZjazd = os.clock() + 0.1
+			scena(e, "zjazd", e.tZjazd)
 			e.x.cel = { promienie = 1, luna = 1, tlo = 1 }
 			e.x.lampaCel, e.x.pyl.Enabled = 0, false
 		end

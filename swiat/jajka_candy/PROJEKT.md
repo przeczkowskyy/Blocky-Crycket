@@ -55,6 +55,9 @@ Przy ×2 i ×3 (premie z drzewka) jajka stoją obok siebie, etapy 1–4 idą raz
 - **Modele:** `eksport.py` (Blender → `modele/*.glb`) → `wdroz.py wgraj` (zasoby w `studio/zasoby.json`) → `wdroz.py wstaw`
   (`studio/ustaw.luau`): nowe jajko przejmuje miejsce, nazwę i atrybuty starego, stare trafia do `ServerStorage/JajkaPrzedCandy`.
 - **Scenka:** `src/client/WyklucieCandy.luau`, wołana z `JajkoKoroweClient`, gdy model ma atrybut `Candy`.
+- **Duże sceny krain (22.12.2026):** `src/client/WyklucieSceny.luau`, wołane ze scenki. Podgląd w Blenderze z tego samego kodu
+  Luau: `python -B swiat/jajka_candy/podglad_scen.py arkusz las 4` (0 Common … 4 Legendary) albo `film`; testy po krainie:
+  `python -B swiat/jajka_candy/testy/test_scen.py las`. Podgląd nie pokazuje cząstek, łuny ani światła mapy — barwy zatwierdzaj w Play.
 - **×2 i ×3:** klony jajka i podestu z mapy tylko u klienta, wyskakują z ziemi i chowają się po scence.
 - **Kolory:** napisy i karta zawsze w kolorze rzadkości (Common szary); kolor jajka tylko w światłach i iskrach.
 - **Kadr:** przy wyskoku kamera się oddala, pet ląduje na ziemi przed podestem; ozdoby mapy (do 9 studów) między kamerą a jajkami znikają

@@ -2905,9 +2905,10 @@ Rozstrzyga: D-319
 - Las, Bagno, Dżungla i Pustynia mają w scenkach wyklucia własne efekty, tak jak Peak Egg Gór (polecenie Pawła 21.12). Filmy Legendary i Epic każdej krainy są w panelu.
 - (a) motywy zostają: Las — liście i świetliki, Bagno — bąble i mgła, Dżungla — pyłek i motyle, Pustynia — piasek i żar.
 - (b) wskazać krainę i co zmienić (więcej lub mniej, inny kolor, inny rój).
+- **Wersja 2 (22.12, polecenie Pawła „zajmij się ulepszaniem efektów”):** każda kraina ma teraz własną dużą scenę z brył, własne napisy i konfetti; doszły Góry (lawina). Oceniać tę wersję, cząstki z (a) zostały jako dodatek.
 Gra: bc
 
-Szczegóły: opis motywów w [[Efekty otwierania jajek krain (propozycja)]]; kod `src/client/WyklucieCandy.luau` (sekcja „motywy krain”), wygląd Gór bez zmian. Bez nowych grafik do wgrania. Raporty z filmami w panelu: `r-20261222-001243-af29` (Las), `-4abe` (Bagno), `-22f8` (Dżungla), `-27b0` (Pustynia).
+Szczegóły: wersja 2 — filmy w raporcie `r-20261222-203554-0bff`, tabela scen i sposób cofnięcia w [[Efekty otwierania jajek krain (propozycja)]], kod `src/client/WyklucieSceny.luau`. Wersja 1 — opis motywów w [[Efekty otwierania jajek krain (propozycja)]]; kod `src/client/WyklucieCandy.luau` (sekcja „motywy krain”), wygląd Gór bez zmian. Bez nowych grafik do wgrania. Raporty z filmami w panelu: `r-20261222-001243-af29` (Las), `-4abe` (Bagno), `-22f8` (Dżungla), `-27b0` (Pustynia).
 **Odpowiedź:**
 
 ## 273. Karol: drzewko — każdy heks walki ma dawać co innego?
