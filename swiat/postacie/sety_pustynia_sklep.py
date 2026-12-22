@@ -337,7 +337,7 @@ def luau():
             print('\t%s = "rbxassetid://%s",' % (k, rej[k]["obraz"]))
 
 
-def roblox(co):
+def roblox(co, *dodatki):
     """Bronie i tarcze Pustyni → ReplicatedStorage/BronieKlas narzędziem bronie_klas_roblox.py (wzór
     bronie_gladkie_las_legendy.roblox): sekcja „gra” broni i wpis LICZBY tarczy tylko w pamięci procesu."""
     from swiat.postacie import bronie_gladkie_unique as BGU
@@ -365,7 +365,7 @@ def roblox(co):
         TG.LICZBY[klucz] = (poziom, cena, baza, krok)
     TG.PULE[KRAINA] = PULA
     tylko = list(BRONIE) + [_tarcza_id(k) for k in TARCZE]
-    sys.argv = ["bronie_klas_roblox.py", co, "--tylko", ",".join(tylko)]
+    sys.argv = ["bronie_klas_roblox.py", co, "--tylko", ",".join(tylko)] + list(dodatki)
     BKR.main()
 
 

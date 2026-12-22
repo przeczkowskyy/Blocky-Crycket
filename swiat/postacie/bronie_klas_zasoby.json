@@ -4712,10 +4712,36 @@
   "gory_legenda_burza": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_burza_cien.glb",
-    "sha256": "feff0da5dba634db08b755ac5872e4117e94a20017907c55c96ed23d25bd84f9",
-    "czas": "2026-12-22 02:22",
-    "operacja": "7cc5b8f9-9f55-4511-887a-5e5f4489a236",
-    "asset": "99082255224273",
+    "sha256": "faf4ed01e53c05232983274b273bace2cbae9aca46d26de49bd960f8ca3fd2ff",
+    "czas": "2026-12-22 02:31",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_burza_cien.glb",
+        "sha256": "feff0da5dba634db08b755ac5872e4117e94a20017907c55c96ed23d25bd84f9",
+        "czas": "2026-12-22 02:22",
+        "operacja": "7cc5b8f9-9f55-4511-887a-5e5f4489a236",
+        "asset": "99082255224273",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/gory_legenda_burza",
+        "zaczep": {
+          "nazwa": "RightGripAttachment",
+          "pos": [
+            -0.018,
+            -0.8075,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "7ff0d9a6-c3d4-40cf-b7f3-5f915b4a8c27",
+    "asset": "82097693862919",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/gory_legenda_burza",

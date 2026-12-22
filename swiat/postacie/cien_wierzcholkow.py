@@ -24,6 +24,10 @@ import numpy as np
 Z_CIENIEM = ("gory_", "unique_kapitan", "unique_kosmokot", "unique_szef", "tarcza_sanki_talerz", "tarcza_krazek_sera",
              "tarcza_lopata_lawinowa", "tarcza_zwiniety_rog", "tarcza_mur_kopczykow", "tarcza_ster_okretu")
 
+# Roblox czyta kolory wierzchołków jak sRGB, więc 0,5 przyciemnia tam prawie pięciokrotnie (pomiar 22.12.2026: granatowa
+# chmura Burzy wyszła czarna, złota korona oliwkowa). Potęga 0,6 oddaje zamierzony, łagodny cień.
+WYKLADNIK = 0.6
+
 TYPY = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 ILE = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
@@ -165,6 +169,7 @@ def dodaj(wejscie, wyjscie, moc=0.55, zasieg=0.45, dol=0.10, najciemniej=0.50):
             z = np.clip((z - 0.08) / 0.72, 0, 1)
             h = (v[:, 1] - y0) / max(1e-6, y1 - y0)
             kol = np.clip((1 - moc * z[wstecz]) * (1 - dol * (1 - np.clip(h, 0, 1)) ** 1.5), najciemniej, 1)
+            kol = kol ** WYKLADNIK
         c = np.repeat((kol[:, None] * 255 + 0.5).astype(np.uint8), 4, 1)
         c[:, 3] = 255
         dane += b"\0" * (-len(dane) % 4)

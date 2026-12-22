@@ -47,6 +47,8 @@ Nazwy przedmiotów PL i EN: tabela w `B&C/Gra/Góry — plan krainy (propozycja)
 - **Przyjęty pilot (22.12.2026):** `gory_legenda_pasterz` — plansza `wynik/komplety/gory_legenda_pasterz.jpg`, kod w `zbroje_gladkie_gory_legendy.py` (gotowe bryły opisane w docstringu) i `bronie_gladkie_gory_wojownik.py`. Następne sety mają trzymać ten poziom.
 - **Kot w komplecie:** `python -B swiat/postacie/kot_w_komplecie.py <id>` (ok. 10 s) — zbroja, broń i tarcza razem na kocie, chwyt taki jak w grze. Na tej planszy oceniaj całość.
 - **Kontrola:** podczas strojenia `kontrola <id> --bez-klipow`, na koniec raz pełna `kontrola <id>` (ok. 4 min): pokrycie ≥ 0, spoczynek czysty, ruch ≤ 0,15, części ruchome ≤ 0,07.
+- **Kolory pod światło gry (pomiar w Studio 22.12.2026):** żółty wychodzi zielonkawy (FFC93A → E2D855), a fiolet niebieski (6462BC → 6D7EDA). Złoto i żółty dawaj o ton cieplejsze (baza FFB036, cień D67C26), fiolet bardziej czerwony i jaśniejszy (6E5ABA zamiast 6462BC, najciemniejszy ton nie ciemniejszy niż 4E3A90), pomarańcz bardziej czerwony. Brązy, szarości, czerwień, błękit i biel bez zmian. Części świecących to nie dotyczy.
+- **Dół klaty:** na wysokości 0,86–1,2 przekrój z wykładnikiem ok. 5; przy 3,4–3,6 z rogów wystaje pas skóry kota, a kontrola tego nie łapie.
 - **Lekcje z pilota:** wysokie ozdoby barków na UpperTorso (z ok. −0,5), nie na ramieniu; hełm nie może zasłaniać barków z przodu; na klacie i pasie nie powtarzaj tej samej ozdoby.
 - Patrz na plansze (`swiat/postacie/wynik/zbroje_gladkie/<id>_plansza.jpg`) oczami Karola: ikona obok modelu. Najwyżej 3 rundy poprawek na przedmiot. Każdy render czytaj raz.
 - Komputer ma mało pamięci: jeden Blender naraz w twojej pracy; nie uruchamiaj Studio ani próby Play, nic nie wgrywaj.

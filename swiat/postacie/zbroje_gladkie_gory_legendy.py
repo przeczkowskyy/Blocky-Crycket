@@ -1406,9 +1406,10 @@ def _przejscie(klucz, kolory, ile):
 
 
 ILE_NIEBA = 12
-PB = dict({"a": "6462BC", "aj": "7F7DD2", "am": "5150A3", "ad": "3F3B86", "al": "BDBCF5",       # chmura, łapy, buty
+# w grze światło przesuwa żółty w zieleń i fiolet w błękit (pomiar 22.12.2026), więc paleta jest o ton cieplejsza niż ikona
+PB = dict({"a": "6E5ABA", "aj": "8A78D0", "am": "5E49A6", "ad": "4E3A90", "al": "C8BEF2",       # chmura, łapy, buty
            "w": "FFFFFF", "ws": "E4E8F9", "wd": "B9B8E0",                                        # puch
-           "y": "FFC93A", "yj": "FFE88C", "ym": "F0AE34", "yd": "D98B2B", "yc": "B4622A",                        # złoto
+           "y": "FFB036", "yj": "FFDC88", "ym": "F0962A", "yd": "D67C26", "yc": "AE5826",                        # złoto
            "v": "9A5BBF", "vj": "C084DC", "vd": "6C3A92",                                        # fiolet chwostów i membrany
            "c": "33285F", "cj": "4A3A80", "u": "A565BE", "n": "FFDC3C"},
           **_przejscie("g", ("463F92", "54429A", "7A4FA4", "A55FA6", "CC7299"), ILE_NIEBA))

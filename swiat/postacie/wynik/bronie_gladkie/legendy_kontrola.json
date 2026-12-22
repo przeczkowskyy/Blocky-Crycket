@@ -1162,5 +1162,960 @@
    "orbita_bryla": "Kepka mala (Head)",
    "orbita_klatka": 7
   }
+ },
+ "gory_legenda_yeti": {
+  "idle_luk": {
+   "odstep": 0.132,
+   "bryla": "Was L0 (Head)",
+   "klatka": 44,
+   "ziemia": 0.277,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": 0.132,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 44
+  },
+  "chod_luk": {
+   "odstep": 0.07,
+   "bryla": "Was L0 (Head)",
+   "klatka": 15,
+   "ziemia": 0.279,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.07,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 15
+  },
+  "strzal_luk": {
+   "odstep": 0.078,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 4,
+   "ziemia": 0.294,
+   "klatka_ziemi": 2,
+   "czysto": true,
+   "orbita_odstep": 0.078,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 4
+  },
+  "atak_luk": {
+   "odstep": 0.06,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 27,
+   "ziemia": 0.289,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": 0.06,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 27
+  },
+  "wiwat_luk": {
+   "odstep": 0.122,
+   "bryla": "Was L0 (Head)",
+   "klatka": 16,
+   "ziemia": 0.321,
+   "klatka_ziemi": 22,
+   "czysto": true,
+   "orbita_odstep": 0.122,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 16
+  },
+  "unik_luk": {
+   "odstep": 0.142,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 22,
+   "ziemia": 0.301,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.142,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 22
+  },
+  "trafienie_luk": {
+   "odstep": 0.143,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 18,
+   "ziemia": 0.301,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.143,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 18
+  }
+ },
+ "gory_epik_skalnik": {
+  "idle_luk": {
+   "odstep": 0.124,
+   "bryla": "Was L0 (Head)",
+   "klatka": 44,
+   "ziemia": 0.325,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": 0.124,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 44
+  },
+  "chod_luk": {
+   "odstep": 0.078,
+   "bryla": "Was L0 (Head)",
+   "klatka": 16,
+   "ziemia": 0.328,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.078,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 16
+  },
+  "strzal_luk": {
+   "odstep": 0.11,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 4,
+   "ziemia": 0.342,
+   "klatka_ziemi": 2,
+   "czysto": true,
+   "orbita_odstep": 0.11,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 4
+  },
+  "atak_luk": {
+   "odstep": 0.085,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 27,
+   "ziemia": 0.337,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": 0.085,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 27
+  },
+  "wiwat_luk": {
+   "odstep": 0.116,
+   "bryla": "Was L0 (Head)",
+   "klatka": 16,
+   "ziemia": 0.368,
+   "klatka_ziemi": 22,
+   "czysto": true,
+   "orbita_odstep": 0.116,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 16
+  },
+  "unik_luk": {
+   "odstep": 0.16,
+   "bryla": "Was L0 (Head)",
+   "klatka": 2,
+   "ziemia": 0.349,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.16,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 2
+  },
+  "trafienie_luk": {
+   "odstep": 0.159,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 17,
+   "ziemia": 0.349,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.159,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 17
+  }
+ },
+ "gory_rzadki_wspinacz": {
+  "idle_luk": {
+   "odstep": 0.186,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 0,
+   "ziemia": 0.436,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": 0.186,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 0
+  },
+  "chod_luk": {
+   "odstep": 0.185,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 18,
+   "ziemia": 0.444,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.185,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 18
+  },
+  "strzal_luk": {
+   "odstep": 0.139,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 4,
+   "ziemia": 0.453,
+   "klatka_ziemi": 2,
+   "czysto": true,
+   "orbita_odstep": 0.139,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 4
+  },
+  "atak_luk": {
+   "odstep": 0.116,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 29,
+   "ziemia": 0.448,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": 0.116,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 29
+  },
+  "wiwat_luk": {
+   "odstep": 0.185,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 20,
+   "ziemia": 0.48,
+   "klatka_ziemi": 22,
+   "czysto": true,
+   "orbita_odstep": 0.185,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 20
+  },
+  "unik_luk": {
+   "odstep": 0.185,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 22,
+   "ziemia": 0.46,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.185,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 22
+  },
+  "trafienie_luk": {
+   "odstep": 0.185,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 17,
+   "ziemia": 0.46,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.185,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 17
+  }
+ },
+ "gory_zwykly_jodlujacy": {
+  "idle_luk": {
+   "odstep": 0.178,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 10,
+   "ziemia": 0.447,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": 0.178,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 10
+  },
+  "chod_luk": {
+   "odstep": 0.164,
+   "bryla": "Was L1 (Head)",
+   "klatka": 15,
+   "ziemia": 0.448,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.164,
+   "orbita_bryla": "Was L1 (Head)",
+   "orbita_klatka": 15
+  },
+  "strzal_luk": {
+   "odstep": 0.104,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 4,
+   "ziemia": 0.463,
+   "klatka_ziemi": 2,
+   "czysto": true,
+   "orbita_odstep": 0.104,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 4
+  },
+  "atak_luk": {
+   "odstep": 0.105,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 27,
+   "ziemia": 0.46,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": 0.105,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 27
+  },
+  "wiwat_luk": {
+   "odstep": 0.175,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 0,
+   "ziemia": 0.491,
+   "klatka_ziemi": 22,
+   "czysto": true,
+   "orbita_odstep": 0.175,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 0
+  },
+  "unik_luk": {
+   "odstep": 0.177,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 24,
+   "ziemia": 0.472,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.177,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 24
+  },
+  "trafienie_luk": {
+   "odstep": 0.178,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 0,
+   "ziemia": 0.472,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.178,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 0
+  }
+ },
+ "gory_zwykly_deskarz": {
+  "idle_luk": {
+   "odstep": 0.169,
+   "bryla": "Was L0 (Head)",
+   "klatka": 40,
+   "ziemia": 0.415,
+   "klatka_ziemi": 30,
+   "czysto": true,
+   "orbita_odstep": 0.169,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 40
+  },
+  "chod_luk": {
+   "odstep": 0.152,
+   "bryla": "Was L1 (Head)",
+   "klatka": 15,
+   "ziemia": 0.424,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.152,
+   "orbita_bryla": "Was L1 (Head)",
+   "orbita_klatka": 15
+  },
+  "strzal_luk": {
+   "odstep": 0.166,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 4,
+   "ziemia": 0.431,
+   "klatka_ziemi": 2,
+   "czysto": true,
+   "orbita_odstep": 0.166,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 4
+  },
+  "atak_luk": {
+   "odstep": 0.147,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 29,
+   "ziemia": 0.427,
+   "klatka_ziemi": 28,
+   "czysto": true,
+   "orbita_odstep": 0.147,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 29
+  },
+  "wiwat_luk": {
+   "odstep": 0.162,
+   "bryla": "Was L0 (Head)",
+   "klatka": 15,
+   "ziemia": 0.459,
+   "klatka_ziemi": 22,
+   "czysto": true,
+   "orbita_odstep": 0.162,
+   "orbita_bryla": "Was L0 (Head)",
+   "orbita_klatka": 15
+  },
+  "unik_luk": {
+   "odstep": 0.203,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 3,
+   "ziemia": 0.439,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.203,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 3
+  },
+  "trafienie_luk": {
+   "odstep": 0.208,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 18,
+   "ziemia": 0.439,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.208,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 18
+  }
+ },
+ "gory_legenda_burza": {
+  "idle": {
+   "odstep": 0.416,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 30,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.416,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 30
+  },
+  "chod": {
+   "odstep": 0.352,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 15,
+   "ziemia": 0.258,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.352,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 15
+  },
+  "czar": {
+   "odstep": 0.356,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.356,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  },
+  "wiwat": {
+   "odstep": 0.403,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 0,
+   "ziemia": 0.577,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.403,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 0
+  },
+  "atak": {
+   "odstep": 0.138,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 13,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.138,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 13
+  },
+  "kula_ognia": {
+   "odstep": 0.067,
+   "bryla": "Prega bok P0 (UpperTorso)",
+   "klatka": 32,
+   "ziemia": 0.271,
+   "klatka_ziemi": 32,
+   "czysto": true,
+   "orbita_odstep": 0.067,
+   "orbita_bryla": "Prega bok P0 (UpperTorso)",
+   "orbita_klatka": 32
+  },
+  "lodowy_pocisk": {
+   "odstep": 0.176,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 24,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.176,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 24
+  },
+  "bariera": {
+   "odstep": 0.391,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 4,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.391,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 4
+  },
+  "unik": {
+   "odstep": 0.216,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 7,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.216,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 7
+  },
+  "trafienie": {
+   "odstep": 0.387,
+   "bryla": "Futro biodra (LowerTorso)",
+   "klatka": 12,
+   "ziemia": 0.3,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.387,
+   "orbita_bryla": "Futro biodra (LowerTorso)",
+   "orbita_klatka": 12
+  }
+ },
+ "gory_epik_orzel": {
+  "idle": {
+   "odstep": 0.155,
+   "bryla": "Kepka (Head)",
+   "klatka": 4,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.155,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 4
+  },
+  "chod": {
+   "odstep": 0.149,
+   "bryla": "Kepka (Head)",
+   "klatka": 15,
+   "ziemia": 0.164,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.149,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 15
+  },
+  "czar": {
+   "odstep": 0.158,
+   "bryla": "Kepka (Head)",
+   "klatka": 0,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.158,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 0
+  },
+  "wiwat": {
+   "odstep": 0.148,
+   "bryla": "Ucho P (RightEar)",
+   "klatka": 0,
+   "ziemia": 0.488,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.148,
+   "orbita_bryla": "Ucho P (RightEar)",
+   "orbita_klatka": 0
+  },
+  "atak": {
+   "odstep": 0.134,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 7,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.134,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 7
+  },
+  "kula_ognia": {
+   "odstep": 0.087,
+   "bryla": "Glowa (Head)",
+   "klatka": 32,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.087,
+   "orbita_bryla": "Glowa (Head)",
+   "orbita_klatka": 32
+  },
+  "lodowy_pocisk": {
+   "odstep": 0.105,
+   "bryla": "Was P0 (Head)",
+   "klatka": 4,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.105,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 4
+  },
+  "bariera": {
+   "odstep": 0.158,
+   "bryla": "Kepka (Head)",
+   "klatka": 0,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.158,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 0
+  },
+  "unik": {
+   "odstep": 0.152,
+   "bryla": "Kepka (Head)",
+   "klatka": 25,
+   "ziemia": 0.194,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.152,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 25
+  },
+  "trafienie": {
+   "odstep": 0.152,
+   "bryla": "Kepka (Head)",
+   "klatka": 19,
+   "ziemia": 0.191,
+   "klatka_ziemi": 11,
+   "czysto": true,
+   "orbita_odstep": 0.152,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 19
+  }
+ },
+ "gory_rzadki_zielarka": {
+  "idle": {
+   "odstep": 0.196,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.196,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  },
+  "chod": {
+   "odstep": 0.204,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 17,
+   "ziemia": 0.239,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.204,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 17
+  },
+  "czar": {
+   "odstep": 0.125,
+   "bryla": "Kepka (Head)",
+   "klatka": 8,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.125,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 8
+  },
+  "wiwat": {
+   "odstep": 0.184,
+   "bryla": "Was P0 (Head)",
+   "klatka": 0,
+   "ziemia": 0.557,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.184,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 0
+  },
+  "atak": {
+   "odstep": 0.138,
+   "bryla": "Was P1 (Head)",
+   "klatka": 22,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.138,
+   "orbita_bryla": "Was P1 (Head)",
+   "orbita_klatka": 22
+  },
+  "kula_ognia": {
+   "odstep": 0.064,
+   "bryla": "Was P1 (Head)",
+   "klatka": 10,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.064,
+   "orbita_bryla": "Was P1 (Head)",
+   "orbita_klatka": 10
+  },
+  "lodowy_pocisk": {
+   "odstep": 0.181,
+   "bryla": "Was P1 (Head)",
+   "klatka": 2,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.181,
+   "orbita_bryla": "Was P1 (Head)",
+   "orbita_klatka": 2
+  },
+  "bariera": {
+   "odstep": 0.143,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 4,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.143,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 4
+  },
+  "unik": {
+   "odstep": 0.179,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 3,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.179,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 3
+  },
+  "trafienie": {
+   "odstep": 0.192,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 19,
+   "ziemia": 0.292,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.192,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 19
+  }
+ },
+ "gory_zwykly_pogodynka": {
+  "idle": {
+   "odstep": 0.286,
+   "bryla": "Was P0 (Head)",
+   "klatka": 12,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.286,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 12
+  },
+  "chod": {
+   "odstep": 0.303,
+   "bryla": "Was P0 (Head)",
+   "klatka": 19,
+   "ziemia": 0.19,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.303,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 19
+  },
+  "czar": {
+   "odstep": 0.137,
+   "bryla": "Was P0 (Head)",
+   "klatka": 8,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.137,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 8
+  },
+  "wiwat": {
+   "odstep": 0.266,
+   "bryla": "Was P0 (Head)",
+   "klatka": 0,
+   "ziemia": 0.512,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.266,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 0
+  },
+  "atak": {
+   "odstep": 0.141,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 13,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.141,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 13
+  },
+  "kula_ognia": {
+   "odstep": 0.071,
+   "bryla": "Prega bok P0 (UpperTorso)",
+   "klatka": 34,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.071,
+   "orbita_bryla": "Prega bok P0 (UpperTorso)",
+   "orbita_klatka": 34
+  },
+  "lodowy_pocisk": {
+   "odstep": 0.197,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 24,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.197,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 24
+  },
+  "bariera": {
+   "odstep": 0.243,
+   "bryla": "Was P0 (Head)",
+   "klatka": 4,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.243,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 4
+  },
+  "unik": {
+   "odstep": 0.217,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 7,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.217,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 7
+  },
+  "trafienie": {
+   "odstep": 0.279,
+   "bryla": "Was P0 (Head)",
+   "klatka": 18,
+   "ziemia": 0.225,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.279,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 18
+  }
+ },
+ "gory_zwykly_kakao": {
+  "idle": {
+   "odstep": 0.304,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 8,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.304,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 8
+  },
+  "chod": {
+   "odstep": 0.27,
+   "bryla": "Was P0 (Head)",
+   "klatka": 5,
+   "ziemia": 0.127,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.27,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 5
+  },
+  "czar": {
+   "odstep": 0.205,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 10,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.205,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 10
+  },
+  "wiwat": {
+   "odstep": 0.198,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 1,
+   "ziemia": 0.452,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.198,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 1
+  },
+  "atak": {
+   "odstep": 0.165,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 13,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.165,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 13
+  },
+  "kula_ognia": {
+   "odstep": 0.103,
+   "bryla": "Glowa (Head)",
+   "klatka": 32,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.103,
+   "orbita_bryla": "Glowa (Head)",
+   "orbita_klatka": 32
+  },
+  "lodowy_pocisk": {
+   "odstep": 0.228,
+   "bryla": "Was P0 (Head)",
+   "klatka": 2,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.228,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 2
+  },
+  "bariera": {
+   "odstep": 0.221,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 6,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.221,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 6
+  },
+  "unik": {
+   "odstep": 0.245,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 7,
+   "ziemia": 0.159,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.245,
+   "orbita_bryla": "Futro tulow (UpperTorso)",
+   "orbita_klatka": 7
+  },
+  "trafienie": {
+   "odstep": 0.303,
+   "bryla": "Was P0 (Head)",
+   "klatka": 12,
+   "ziemia": 0.157,
+   "klatka_ziemi": 11,
+   "czysto": true,
+   "orbita_odstep": 0.303,
+   "orbita_bryla": "Was P0 (Head)",
+   "orbita_klatka": 12
+  }
  }
 }

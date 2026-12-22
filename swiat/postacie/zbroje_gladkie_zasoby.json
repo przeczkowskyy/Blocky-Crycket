@@ -4551,50 +4551,160 @@
   "gory_legenda_burza_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_helm_cien.glb",
-    "sha256": "ed088298061f0f59b99d9e25053320d436f00683828eb84060075d1dd7c0ed48",
-    "czas": "2026-12-22 02:18",
-    "operacja": "16069234-ea19-463f-a686-390f9d7e1d3b",
-    "asset": "77681823195209",
+    "sha256": "09b2e356fe613d4184872516f9e1f20e124ee524b4f65d42921b323957294144",
+    "czas": "2026-12-22 02:28",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_helm_cien.glb",
+        "sha256": "ed088298061f0f59b99d9e25053320d436f00683828eb84060075d1dd7c0ed48",
+        "czas": "2026-12-22 02:18",
+        "operacja": "16069234-ea19-463f-a686-390f9d7e1d3b",
+        "asset": "77681823195209",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_helm_cien.glb",
+        "sha256": "d79f2c6c3b71aae2ead4ed6c0f34bf41eb13757bb81db4f375b839f5dde30d70",
+        "czas": "2026-12-22 02:26",
+        "operacja": "767ce97b-dbb7-4972-a28e-99b5fef32590",
+        "asset": "139022545911522",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "bbad2138-b093-470a-8674-a3ebaea200e3",
+    "asset": "87756177968911",
     "moderacja": "Approved",
     "use": true
   },
   "gory_legenda_burza_klata": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_klata_cien.glb",
-    "sha256": "952dd51280f32e619d1fbe55df7f621920dfdeb384036c270f9574804ef7596e",
-    "czas": "2026-12-22 02:18",
-    "operacja": "71690506-780b-4d48-b7dc-5c9660294c92",
-    "asset": "96462584445842",
+    "sha256": "258d70137687fe82faa9aa1293749d1cc4e9ee424029869f042d48b3c4f44715",
+    "czas": "2026-12-22 02:29",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_klata_cien.glb",
+        "sha256": "952dd51280f32e619d1fbe55df7f621920dfdeb384036c270f9574804ef7596e",
+        "czas": "2026-12-22 02:18",
+        "operacja": "71690506-780b-4d48-b7dc-5c9660294c92",
+        "asset": "96462584445842",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_klata_cien.glb",
+        "sha256": "2a422c12b1cff2b5b2b2177b897c0196271faaa531e1a3f03a6f2c38ad5393a4",
+        "czas": "2026-12-22 02:26",
+        "operacja": "aa24d6c3-2acc-442d-9d54-faaf8683d711",
+        "asset": "129569491580026",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "8caf1f88-da9e-466d-9895-3faa65e3e9ee",
+    "asset": "128861090410588",
     "moderacja": "Approved",
     "use": true
   },
   "gory_legenda_burza_rekawice": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_rekawice_cien.glb",
-    "sha256": "675bcf0a2606f0e70005f70d67132fa45698a7af4e0da11e6cd35cb73fdeb16f",
-    "czas": "2026-12-22 02:19",
-    "operacja": "4fd194f0-b39a-4fab-aa88-e45d28f03605",
-    "asset": "121528835031059",
+    "sha256": "4fb2304c80ff9e443ab437535367bc250e7c5d7db0afab6e64dc4aff91172d24",
+    "czas": "2026-12-22 02:29",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_rekawice_cien.glb",
+        "sha256": "675bcf0a2606f0e70005f70d67132fa45698a7af4e0da11e6cd35cb73fdeb16f",
+        "czas": "2026-12-22 02:19",
+        "operacja": "4fd194f0-b39a-4fab-aa88-e45d28f03605",
+        "asset": "121528835031059",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_rekawice_cien.glb",
+        "sha256": "da324e6fa48e26d20f6c256c2b21e037975145bc935697523f424a218cd6f909",
+        "czas": "2026-12-22 02:26",
+        "operacja": "3e6840a1-f4ff-4e2c-b003-efce1ada6b21",
+        "asset": "70914190591918",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "249f6856-d587-475f-8152-11cc205a58e1",
+    "asset": "101236161323080",
     "moderacja": "Approved",
     "use": true
   },
   "gory_legenda_burza_pas": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_pas_cien.glb",
-    "sha256": "fb2d92460daf440ee9ecec9a9293c1124fe609a6e34b70690a3b6d937d654bd5",
-    "czas": "2026-12-22 02:19",
-    "operacja": "3ee8c3d5-f07e-4834-a9f2-d8897026a4d6",
-    "asset": "91691828438659",
+    "sha256": "117faed824588c64f810ef3ce6a94dbee1dc9c324b256bcc28e85fa8fe318858",
+    "czas": "2026-12-22 02:29",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_pas_cien.glb",
+        "sha256": "fb2d92460daf440ee9ecec9a9293c1124fe609a6e34b70690a3b6d937d654bd5",
+        "czas": "2026-12-22 02:19",
+        "operacja": "3ee8c3d5-f07e-4834-a9f2-d8897026a4d6",
+        "asset": "91691828438659",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_pas_cien.glb",
+        "sha256": "057a361cb0c27b7212c91456131a9676a041e2a90e3f6ce7de78960a01edd097",
+        "czas": "2026-12-22 02:26",
+        "operacja": "8f84e6d1-1671-4f6f-8ecb-764ab571ca92",
+        "asset": "92964794480795",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "39a38045-dffa-415d-8b5a-f0bb14525aa1",
+    "asset": "78983369705372",
     "moderacja": "Approved",
     "use": true
   },
   "gory_legenda_burza_buty": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_buty_cien.glb",
-    "sha256": "4d6e356879078187ed1eb04417b18ad67d65d4a70d6b7dd016f10e1fef8ad17f",
-    "czas": "2026-12-22 02:19",
-    "operacja": "aad8cf3f-42e9-497d-9100-c9fe9f6caea0",
-    "asset": "99560483341668",
+    "sha256": "ca2ab64f11539ff9e61a2921757a001eb2960b19a95e83a00eccb53ff535331b",
+    "czas": "2026-12-22 02:29",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_buty_cien.glb",
+        "sha256": "4d6e356879078187ed1eb04417b18ad67d65d4a70d6b7dd016f10e1fef8ad17f",
+        "czas": "2026-12-22 02:19",
+        "operacja": "aad8cf3f-42e9-497d-9100-c9fe9f6caea0",
+        "asset": "99560483341668",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_buty_cien.glb",
+        "sha256": "9beafd81174d022a97dcb34d4ce7dd7a98e2d1992fdfdb9e0a291827377e3ec4",
+        "czas": "2026-12-22 02:27",
+        "operacja": "ade352b8-6212-4249-b456-cbd61cdbd1c3",
+        "asset": "123343320339653",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "6e551022-8235-4c78-a2f8-133c154b756b",
+    "asset": "76226207661848",
     "moderacja": "Approved",
     "use": true
   }

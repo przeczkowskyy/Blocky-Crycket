@@ -135,5 +135,43 @@
  },
  "gory_zwykly_narciarz": {
   "gory_zwykly_narciarz": 1966
+ },
+ "gory_legenda_yeti": {
+  "gory_legenda_yeti": 3736,
+  "Swiec_Zwoje": 560,
+  "Cieciwa": 84
+ },
+ "gory_epik_skalnik": {
+  "gory_epik_skalnik": 3780,
+  "Cieciwa": 84
+ },
+ "gory_rzadki_wspinacz": {
+  "gory_rzadki_wspinacz": 3328,
+  "Cieciwa": 84
+ },
+ "gory_zwykly_jodlujacy": {
+  "gory_zwykly_jodlujacy": 2736,
+  "Cieciwa": 84
+ },
+ "gory_zwykly_deskarz": {
+  "gory_zwykly_deskarz": 2832,
+  "Cieciwa": 84
+ },
+ "gory_legenda_burza": {
+  "gory_legenda_burza": 3914,
+  "Swiec_Pioruny": 42
+ },
+ "gory_epik_orzel": {
+  "gory_epik_orzel": 3212,
+  "Swiec_Wir": 636
+ },
+ "gory_rzadki_zielarka": {
+  "gory_rzadki_zielarka": 3105
+ },
+ "gory_zwykly_pogodynka": {
+  "gory_zwykly_pogodynka": 3706
+ },
+ "gory_zwykly_kakao": {
+  "gory_zwykly_kakao": 3972
  }
 }

@@ -478,8 +478,8 @@ def piorunochron():
         sw_.append(czysc(neo).czesc("lico %d" % k, ostre=25))
     cz += L.swiec(sw_, "Swiec_Pioruny")
 
-    paleta = {"fio": "4D3070", "fio_j": "8A63B4", "fio_c": "3A2355", "fio_cc": "2A1840", "zl": "F6BE42", "zl_j": "FBD162", "zl_jj": "FFF3B4", "zl_c": "D98B45",
-              "zl_cc": "8A4F2C", "zl_b": "FFF4B0", "zl_o": "E0893F", "ch": "5857A6", "baza": "5857A6", "ch_j": "7173C6", "ch_jj": "CBD5FF", "ch_c": "3E3479",
+    paleta = {"fio": "4D3070", "fio_j": "8A63B4", "fio_c": "3A2355", "fio_cc": "2A1840", "zl": "F6B038", "zl_j": "FBC458", "zl_jj": "FFF3B4", "zl_c": "D98B45",
+              "zl_cc": "8A4F2C", "zl_b": "FFF4B0", "zl_o": "E0893F", "ch": "6E5ABA", "baza": "6E5ABA", "ch_j": "8A78D0", "ch_jj": "D4CCFF", "ch_c": "4E3A90",
               "neon": PIORUN}
     c = ik.ds(765, 0)
     g1, g2 = ik(675, 62), ik(752, 121)

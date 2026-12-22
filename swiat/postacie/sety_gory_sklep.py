@@ -17,7 +17,7 @@ także tarcza w tarcze_wdrozenie.json) i wszystkie modele wgrane do Roblox (zbro
     python -B swiat/postacie/sety_gory_sklep.py stan                  # które sety są gotowe, czego brakuje
     python -B swiat/postacie/sety_gory_sklep.py zapisz                # oba katalogi JSON
     python -B swiat/postacie/sety_gory_sklep.py luau                  # linie do src/shared/IkonyPrzedmiotow.luau
-    python -B swiat/postacie/sety_gory_sklep.py roblox plan|wgraj|wstaw [id,id]   # bronie i tarcze → BronieKlas
+    python -B swiat/postacie/sety_gory_sklep.py roblox plan|wgraj|wstaw [id,id] [--nowa-wersja]   # bronie i tarcze → BronieKlas
 Zbroje: python -B swiat/postacie/zbroje_gladkie_roblox.py wgraj|wstaw <zestaw>.
 Trzy Unique (Kapitan, Kosmokot, Szef Kuchni) nie są z krainy — idą do katalogów Unique, nie tutaj.
 """
@@ -181,7 +181,7 @@ def main(argv):
         if not S.BRONIE:                        # pusty wybór = „wszystko” w bronie_klas_roblox.py — nigdy tak nie wołać
             print("żaden ze wskazanych setów nie ma gotowej broni")
             return 1
-        S.roblox(argv[1] if len(argv) > 1 else "plan")
+        S.roblox(argv[1] if len(argv) > 1 else "plan", *argv[3:])
     elif co in ("zapisz", "luau"):
         getattr(S, co)()
     else:
