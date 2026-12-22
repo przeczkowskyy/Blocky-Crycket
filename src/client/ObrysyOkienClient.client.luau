@@ -200,7 +200,9 @@ local function zbadaj(d: Instance)
 			plyta(d, pl)
 			return
 		end
-		local pa = PANELE[obraz]
+		-- Karol 22.12 (zadanie: ramki w walce): panel sklejony z kawałków grafiki (ImageRect: ramki walki z CandyWalki,
+		-- CandyMale) — obrys każdego kawałka z osobna rysował kratkę na ramce, więc kawałki pomijamy
+		local pa = if (d :: any).ImageRectSize == Vector2.zero then PANELE[obraz] else nil
 		if pa then
 			panel(d :: GuiObject, pa)
 		end

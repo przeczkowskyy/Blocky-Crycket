@@ -377,7 +377,7 @@ end
 
 -- opis efektu: „opis  ·  now …” (klient dzieli po „  ·  ”: pierwsza część to opis, druga linia NOW)
 --   umiejętność z poziomami (D-276 A): poziom 1 = siła z silnika, każdy wyższy +per% siły (NOW = per × (poziom − 1));
---   statystyka (D-267): „+2% STR per level (at least +1)”; ALL STATS: „+1 to all stats per level”;
+--   statystyka (D-267): „+2% STR per level (at least +1)”; ALL STATS: „+1% to all stats per level (at least +10)”;
 --   reszta: „opis: +N% per level” / „+N% etykieta per level”; sztuki i pasywki — sam opis węzła.
 function SkillTreeData.describe(node: Node, level: number): string
 	if node.depth == 0 or (node.stat and (COUNTS[node.stat] or string.sub(node.stat, 1, 2) == "P_")) then
@@ -406,8 +406,10 @@ function SkillTreeData.describe(node: Node, level: number): string
 		s = string.format("+%d%% %s per level (at least +%d)", node.per, node.label or stat, sk)
 		now = string.format("now +%d%% (at least +%d %s)", node.per * level, level * sk, node.label or stat)
 	elseif stat == "AllStats" then
-		s = "+1 to all stats per level"
-		now = string.format("now +%d to all stats", level)
+		-- Karol 22.12 (zadanie: przegląd drzewka): po statystykach ×10 opis mówił „+1”, a silnik daje co najmniej +10 za rangę
+		local sk = SkillTreeData.STAT_SCALE
+		s = string.format("+%d%% to all stats per level (at least +%d)", node.per, sk)
+		now = string.format("now at least +%d to all stats", level * sk)
 	elseif MINUS[stat] then
 		s = string.format("%s -%d%% per level", node.desc or node.label or stat, node.per)
 		now = string.format("now -%d%%", node.per * level)

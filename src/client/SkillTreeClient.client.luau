@@ -494,12 +494,18 @@ local tipSkala = new("UIScale", { Scale = 1 }, tip)
 local tipHint = label(tip, "", { FontFace = FONT_MALY, Size = UDim2.fromOffset(TIP_W - 140, 22), TextSize = 15,
 	TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 22 }, 0)
 tipHint:FindFirstChildOfClass("UIStroke"):Destroy()
+-- Karol 22.12: na telefonie karta zasłania heksy pod spodem — niewidoczny przycisk przyjmuje dotyk, żeby stuknięcie
+-- w kartę nie zaznaczało (ani nie kupowało) heksa pod nią
+local tipZaslona = new("TextButton", { Name = "Zaslona", Text = "", BackgroundTransparency = 1, AutoButtonColor = false,
+	Size = UDim2.fromScale(1, 1), ZIndex = 23, Visible = false }, tip)
+tipZaslona:SetAttribute("BezDzwieku", true)
 
 local function wysTekstu(t: string, rozmiar: number, szer: number): number
 	return TextService:GetTextSize(t, rozmiar, Enum.Font.FredokaOne, Vector2.new(szer, 1000)).Y
 end
 
 local dragMoved = false
+local ustawKarteObok: (any) -> ()
 local function kafelGalezi(node): string
 	if node.depth == 0 then
 		return "Zloty"
@@ -507,13 +513,41 @@ local function kafelGalezi(node): string
 	return GALAZ_KAFEL[node.branch or ""] or "Niebieski"
 end
 
+local function kartaZakrytego(rec, rodzic: string)
+	tipName.Text, tipLevel.Text = "?", "HIDDEN"
+	tipHead.ImageColor3 = GALAZ_KOLOR.Szary
+	local szer = TIP_W - 64
+	local y = TIP_GORA + 10
+	tipDesc.Text = "Upgrade " .. rodzic .. " once to reveal this hex"
+	local h1 = wysTekstu(tipDesc.Text, 17, szer)
+	tipDesc.Position, tipDesc.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h1 + 2)
+	y += h1 + 8
+	tipNow.Visible, tipGem.Visible = false, false
+	tipCost.Text = ""
+	tipLine.Position, tipLine.Size = UDim2.fromOffset(30, y), UDim2.fromOffset(TIP_W - 60, 2)
+	y += 10
+	tipHint.Position = UDim2.fromOffset(TIP_W - 32 - (TIP_W - 140), y + 2)
+	tipHint.Text, tipHint.TextColor3 = "LOCKED", Color3.fromRGB(214, 60, 50)
+	tip.Size = UDim2.fromOffset(TIP_W, math.max(TIP_MIN, y + 38 + TIP_DOL))
+	tip.Visible = true
+	ustawKarteObok(rec)
+end
+
 local function placeTooltip()
 	local rec = hoverId and recs[hoverId]
-	if not rec or rec.st == "hid" or dragMoved or not gui.Enabled then
+	if not rec or dragMoved or not gui.Enabled then
 		tip.Visible = false
 		return
 	end
 	local node = rec.node
+	if rec.st == "hid" then
+		-- Karol 22.12 (zadanie: „na telefonie po kliknięciu nie widać, co daje ulepszenie”): stuknięcie w „?” mówi, co
+		-- najpierw kupić, żeby odkryć ten heks (sam węzeł zostaje zakryty, jak w projekcie Pawła)
+		local rodzic = node.parent and Data.Nodes[node.parent]
+		local r = rodzic and Data.forPlayer(rodzic, player:GetAttribute("Class"))
+		kartaZakrytego(rec, if r then r.name else "THE HEX BEFORE IT")
+		return
+	end
 	local l = lvl(node.id)
 	local ok, cost = canBuy(node)
 	tipName.Text = node.name
@@ -564,10 +598,15 @@ local function placeTooltip()
 	y += 30
 	tip.Size = UDim2.fromOffset(TIP_W, math.max(TIP_MIN, y + 8 + TIP_DOL))
 	tip.Visible = true
-	-- pozycja: obok heksa, w pikselach panelu (panel ma UIScale)
+	ustawKarteObok(rec)
+end
+
+-- pozycja: obok heksa, w pikselach panelu (panel ma UIScale)
+ustawKarteObok = function(rec)
 	local s = skalaPanelu()
 	local k = if CandyOkno.telefon() then math.clamp(14 / (17 * s), 1, 3) else 1 -- Karol 19.12: karta czytelna na telefonie
 	tipSkala.Scale = k
+	tipZaslona.Visible = k > 1
 	local a = wPanelu(rec.g.AbsolutePosition)
 	local gs = rec.g.AbsoluteSize / s
 	local tw, th = TIP_W * k, tip.Size.Y.Offset * k
@@ -575,7 +614,30 @@ local function placeTooltip()
 	if x + tw > PW - 30 then
 		x = a.X + gs.X * 0.08 - tw -- brak miejsca po prawej: karta po lewej stronie heksa
 	end
-	x = math.clamp(x, 20, math.max(20, PW - tw - 20))
+	-- telefon: karta może wyjść z lewej strony poza płytę okna (do krawędzi ekranu), żeby nie przykryć wybranego heksa
+	local lewy = if k > 1 then math.min(20, (gui.AbsolutePosition.X - outer.AbsolutePosition.X) / s + 12) else 20
+	x = math.clamp(x, lewy, math.max(lewy, PW - tw - 20))
+	if k > 1 then
+		-- telefon: z dwóch stron heksa ta, po której karta zasłania mniej innych heksów (przy remisie prawa)
+		local function zaslania(kx: number): number
+			local n = 0
+			for id, r in pairs(recs) do
+				local c = wPanelu(r.g.AbsolutePosition + r.g.AbsoluteSize / 2)
+				if id ~= hoverId and c.X > kx and c.X < kx + tw and c.Y > a.Y + gs.Y * 0.5 - th * 0.6 and c.Y < a.Y + gs.Y * 0.5 + th * 0.6 then
+					n += 1
+				end
+			end
+			return n
+		end
+		local prawo = math.min(a.X + gs.X * 0.92, PW - tw - 20)
+		local lewo = math.max(a.X + gs.X * 0.08 - tw, lewy)
+		local prawoOk, lewoOk = prawo >= a.X + gs.X * 0.6, lewo + tw <= a.X + gs.X * 0.4
+		if prawoOk and lewoOk then
+			x = if zaslania(lewo) < zaslania(prawo) then lewo else prawo
+		elseif prawoOk or lewoOk then
+			x = if prawoOk then prawo else lewo
+		end
+	end
 	local yk = math.clamp(a.Y + gs.Y * 0.5 - th * 0.45, 20, math.max(20, PH - th - 20))
 	tip.Position = UDim2.fromOffset(x, yk)
 end
@@ -590,7 +652,10 @@ local lastDragEnd = 0
 local dragInput: InputObject? = nil
 local dotyki: { [InputObject]: boolean } = {}
 local liczbaDotykow, szczypanie = 0, false
-local trafionyHeks = false
+-- Karol 22.12 (zadanie: „na telefonie po kliknięciu nie widać, co daje ulepszenie”): przycisk heksa dostaje dotyk PRZED
+-- UIS.InputBegan, więc dawny znacznik „trafiony heks” był zawsze kasowany i karta znikała po 0,08 s. Teraz o wyborze
+-- decyduje miejsce dotyku (heks pod palcem), a przesunięcie palca o parę px (PROG_DOTYKU) nie jest jeszcze przeciąganiem.
+local PROG_MYSZY, PROG_DOTYKU = 8, 16
 local function naDotyku(): boolean
 	local ok, pref = pcall(function()
 		return (UIS :: any).PreferredInput
@@ -599,6 +664,9 @@ local function naDotyku(): boolean
 		return pref == (Enum :: any).PreferredInput.Touch
 	end
 	return UIS.TouchEnabled and not UIS.MouseEnabled
+end
+local function naTelefonie(): boolean
+	return liczbaDotykow > 0 or naDotyku() or CandyOkno.telefon()
 end
 local bounds = { minX = 0, maxX = 0, minY = 0, maxY = 0 }
 local cancelHold: (string?) -> ()
@@ -656,6 +724,16 @@ local function screenPos(input: InputObject): Vector2
 	return Vector2.new(input.Position.X, input.Position.Y)
 end
 
+-- heks pod palcem (to samo pole co przycisk Hit) albo nil
+local function heksPod(p: Vector2): string?
+	for id, rec in pairs(recs) do
+		if rec.hit and rec.hit.Parent and inside(rec.hit, p) then
+			return id
+		end
+	end
+	return nil
+end
+
 UIS.InputBegan:Connect(function(input)
 	if not gui.Enabled then
 		return
@@ -675,14 +753,15 @@ UIS.InputBegan:Connect(function(input)
 				placeTooltip()
 				return
 			end
-			-- stuknięcie w puste miejsce mapy chowa kartę heksa (na telefonie karta zostaje po puszczeniu palca)
-			trafionyHeks = false
-			task.delay(0.08, function()
-				if not trafionyHeks and hoverId and not szczypanie then
-					hoverId = nil
-					placeTooltip()
-				end
-			end)
+			if tip.Visible and inside(tip, p) then
+				hoverId = nil -- stuknięcie w kartę ją zamyka (heksy pod nią znów są widoczne), mapa się nie rusza
+				placeTooltip()
+				return
+			end
+			-- karta heksa pod palcem zostaje po puszczeniu; stuknięcie w puste miejsce mapy ją chowa
+			hoverId = heksPod(p)
+			dragMoved = false
+			placeTooltip()
 		end
 		if szczypanie then
 			return
@@ -701,8 +780,11 @@ UIS.InputChanged:Connect(function(input)
 	local t = input.UserInputType
 	if dragging and (t == Enum.UserInputType.MouseMovement or (t == Enum.UserInputType.Touch and input == dragInput)) then
 		local d = screenPos(input) - dragStart
-		if d.Magnitude > 8 and not dragMoved then
+		if not dragMoved and d.Magnitude > (if t == Enum.UserInputType.Touch then PROG_DOTYKU else PROG_MYSZY) then
 			dragMoved = true
+			if t == Enum.UserInputType.Touch then
+				hoverId = nil -- przesuwanie mapy palcem zamyka kartę
+			end
 			cancelHold(nil)
 			placeTooltip()
 		end
@@ -1239,9 +1321,12 @@ local function render(animate: string?, pulseId: string?)
 			local hit = new("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false,
 				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, HH * FACE_CY), Size = UDim2.fromOffset(HW * 0.72, HH * 0.78),
 				ZIndex = 8 }, g)
-			local rec = { g = g, sc = sc, glow = glow, node = node, st = st, fill = fill, price = price }
+			local rec = { g = g, sc = sc, glow = glow, node = node, st = st, fill = fill, price = price, hit = hit }
 			recs[id] = rec
 			hit.MouseEnter:Connect(function()
+				if naTelefonie() then
+					return -- dotyk: o karcie decyduje UIS.InputBegan (heks pod palcem), nie „najechanie” (Karol 22.12)
+				end
 				hoverId = id
 				g.ZIndex = 3
 				if not (hold and hold.id == id) then
@@ -1251,7 +1336,7 @@ local function render(animate: string?, pulseId: string?)
 			end)
 			hit.MouseLeave:Connect(function()
 				-- na dotyku MouseLeave przychodzi po puszczeniu palca: karta zostaje do stuknięcia gdzie indziej (Karol 19.12)
-				if hoverId == id and not naDotyku() then
+				if hoverId == id and not naTelefonie() then
 					hoverId = nil
 				end
 				g.ZIndex = st == "hid" and 1 or 2
@@ -1262,7 +1347,6 @@ local function render(animate: string?, pulseId: string?)
 				placeTooltip()
 			end)
 			hit.MouseButton1Down:Connect(function()
-				trafionyHeks = true
 				hoverId = id -- telefon: dotknięcie pokazuje dymek
 				placeTooltip()
 				if st == "hid" or st == "soon" then
