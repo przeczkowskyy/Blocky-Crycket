@@ -241,7 +241,7 @@ for id, wpis in D.aktorzy do
 end
 return "ok"
 '''
-MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "ScenkiDrzewka", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
+MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "ScenkiDrzewka", "ScenkaSlime", "ScenkaWilk", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
 
 
 def lua_tekst(t):

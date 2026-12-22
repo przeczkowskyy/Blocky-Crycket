@@ -738,8 +738,8 @@ zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w test
 | Lodowy pocisk | pocisk | lodowy kryształ z rdzeniem, lodowy rozprysk; przy spowolnieniu „SPOWOLNIENIE!”, lodowe kryształy przy nogach, szron i lód pod stopami |
 | Bariera | na siebie | niebieska bańka (ForceField) wokół Maga, pulsuje przy pochłanianiu |
 | Zwykły atak Maga | pocisk | mała fioletowa iskra z kostura (atak Maga jest magiczny) |
-| Kwaśny plusk (Slime) | w klipie | klip modelu: nadyma policzki, pluje świecącą bańką, kałuża kwasu — bańka i kałuża sięgają do celu (wydłużenie w biegu); od etapu 6 lot bańki trwa ok. 0,55 s (klip gra ten odcinek wolniej), ze smugą i poświatą, przy celu duży rozprysk, fala i płaski dysk kwasu na ziemi tak długo, jak kałuża w klipie (ok. 1,1–1,4 s); zdarty pancerz |
-| Rozszarpanie (Wilk) | wręcz | skok z klipu, trzy czerwone ślady pazurów, potem krople krwawienia |
+| Kwaśny plusk (Slime), na ekranie Acid Splash | w klipie | od 22.12.2026 scenka `kwasny_plusk` w `ScenkaSlime.luau`: klip z wdechem, spłaszczeniem i wyciągnięciem (0,5 s zamachu), glut z liściem i grzybkiem leci 0,5 s po kości `Kula`, trafienie w ok. 1,0 s tury; korona, kałuża z bąblami, zacieki; zdarty pancerz = ozdoba `tarcza_peka` |
+| Rozszarpanie (Wilk), na ekranie Thorn Maul | wręcz | od 22.12.2026 scenka `cierniowe_pazury` w `ScenkaWilk.luau`: skok z warkoczem pnączy, dwa zamachy łap (0,87 s i ok. 0,2 s później), cierniowe pazury, rozorana ziemia, korona kolców; krwawienie = ozdoba `wieniec_cierni` |
 | Chmura zarodników (Muchomornik) | chmura | fioletowa chmura płynie z kapelusza i otula cel, potem trucizna |
 | Ogłuszające uderzenie (Troll) | wręcz | fala uderzeniowa, często spowolnienie (gwiazdki nad głową, utrata tury) |
 | Uścisk korzeni (Strażnik Gaju) | w klipie | klip modelu: ryk, pięści w ziemię, pięć korzeni z klipu wyrasta pod celem (przesunięte w biegu pod cel) i zaciska się; cel bez odrzutu, uniesiony, póki korzenie trzymają; spowolnienie = pnącza wokół nóg |
@@ -884,7 +884,7 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 
 | Potwór | Umiejętność silnika | Na ekranie | Scenka |
 |---|---|---|---|
-| Cierniowy Wilk | `rozszarpanie` | Thorn Maul | `ciernie`: pazury i krąg kolców jeżyny |
+| Cierniowy Wilk | `rozszarpanie` | Thorn Maul | `cierniowe_pazury` (`ScenkaWilk.luau`): warkocz pnączy, dwa zestawy pazurów, bruzdy, korona kolców |
 | Leśny Troll | `ogluszajace_uderzenie` | Trunk Slam | `pien`: stempel ze słojami, drzazgi, czerwone grzyby |
 | Rechotek | `uderzenie_z_gory` | Belly Flop | `plask`: nadęte wole, plask, korona wody, liście lilii |
 | Bulgotnik | `bariera` | Bubble Shield | `banka`: mydlana bańka z kija (ozdoba `banka_candy`) |
@@ -901,6 +901,20 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 
 Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` stoją w `SCENKI_AKTORA`. `wlasnyLot = true` znaczy,
 że scenka sama rysuje lot chmury.
+
+**Acid Splash (22.12.2026, `ScenkaSlime.luau`).** Osobny plik ładowany przez `OdtwarzaczWalki2` po `ScenkiDrzewka`:
+`zarejestruj(Efekty, ScenkiWalki)` dopisuje scenkę i ozdobę `tarcza_peka`.
+- `lot.zamach` we wpisie `Choreografie` (styl `w_klipie`) przesuwa trafienie na zamach + lot. Długość tury się nie zmienia.
+- Smuga lotu rysuje się tylko, gdy wpis ma `lot.kolor`. Slime jej nie ma, bo ogon rysuje scenka.
+- `Choreografie.WYGLAD_OD_UMIEJETNOSCI` daje statusowi ozdobę zależną od umiejętności, która go nałożyła.
+- Kość `Kula` wraca po trafieniu pod ziemią (`lesny_slime.py`), inaczej bańka modelu miga w pół drogi.
+
+**Thorn Maul (22.12.2026, `ScenkaWilk.luau`).** Ładowany po `ScenkaSlime`, dopisuje scenkę `cierniowe_pazury` i ozdobę `wieniec_cierni`.
+- Chwila trafienia stoi w `aktorzy.py` (`chwile.umiejetnosc` = 26/30 s, pierwszy zamach). Drugi zamach (kl. 31) to stała `DRUGI` w scence.
+- Chwile, zasięgi i długości klipów trafiają do modułu `Moduly/TabelaAktorow`. Po zmianie klipu trzeba wdrożyć go razem z
+  `Moduly/DaneAktorow/<potwór>`, bo inaczej klip gra w złym tempie.
+- Kształty kanciaste: „rog” = `CornerWedge` (kolec), „klin” = `Wedge` (dwa kliny = romb).
+- Szczyt scenki to 129 brył z 130 dozwolonych (`BRYL_NA_SZCZYCIE`), więc nowy element wymaga zabrania innego.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

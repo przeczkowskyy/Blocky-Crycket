@@ -235,7 +235,7 @@ Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego b
 
 | Potwór | Na ekranie | Co widać | Skutek (bez zmian) |
 |---|---|---|---|
-| Cierniowy Wilk | Thorn Maul | pazury, wokół celu wyrastają kolce jeżyny | krwawienie |
+| Cierniowy Wilk | Thorn Maul | skok z warkoczem pnączy, cierniowe pazury, korona kolców (opis niżej) | krwawienie |
 | Leśny Troll | Trunk Slam | odcisk pnia ze słojami, drzazgi, czerwone grzyby | ogłuszenie |
 | Rechotek | Belly Flop | nadyma wole, skacze i plaska brzuchem, woda i liście lilii | większa szansa na krytyk |
 | Bulgotnik | Bubble Shield | nadmuchuje mydlaną bańkę i siedzi w środku | tarcza |
@@ -250,7 +250,26 @@ Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego b
 | Skarabeusz | Beetle Shell | pokrywy skrzydeł zatrzaskują się nad grzbietem | tarcza |
 | Strażnik Klepsydry | Sands of Time | zegar na ziemi, piasek i obracająca się klepsydra | tarcza |
 
-Bez zmian, bo już były jedyne: Leśny Slime, Muchomornik, Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
+Bez zmian, bo już były jedyne: Leśny Slime (przebudowany osobno, niżej), Muchomornik, Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
+
+### Acid Splash Leśnego Slime'a (polecenie Pawła z 22.12.2026)
+Paweł przysłał arkusz z ośmioma częściami efektu: „na tej podstawie spróbuj przebudować animacje oraz VFX ataku slima”. Status wyglądu: propozycja, czeka na ocenę Pawła.
+- **Ruch:** Slime nabiera powietrza, spłaszcza się, wyciąga w górę z wielkimi oczami, pluje i odskakuje. Na końcu podskakuje z radości.
+- **Lot:** duży zielony glut z liściem i grzybkiem w środku, za nim ogon i krople. Leci łukiem w pierś celu.
+- **Trafienie:** glut się rozpłaszcza, wyrasta korona kwasu, zostaje kałuża z bąblami, po celu spływają zacieki.
+- **Zdarty pancerz:** nad celem pęka stalowa tarcza. Tę tarczę ma tylko Acid Splash.
+- **Unik:** mały chlust na ziemi obok celu.
+- **Bez zmian:** obrażenia, skutek i długość tury. Trafienie wypada w turze później, ok. 1 s od jej startu, żeby było widać zamach.
+
+### Thorn Maul Cierniowego Wilka (polecenie Pawła z 22.12.2026)
+Paweł przysłał arkusz z ośmioma częściami efektu: „przebuduj jego umiejętność o tę referencję jak slima”. Status wyglądu: propozycja, czeka na ocenę Pawła.
+- **Ruch:** wilk przysiada, skacze i tnie dwa razy: lewą łapą, potem prawą. Na końcu odskakuje na swoje miejsce.
+- **Skok:** za wilkiem ciągnie się warkocz pnączy z listkami i kolcami, przy zamachu wygina się w bicz.
+- **Trafienie:** najpierw trzy mniejsze cierniowe pazury, potem trzy większe z malinowym brzegiem. Lecą kolce, gałązki, jagody i liście.
+- **Ziemia:** zostają rozorane bruzdy z pętlami pnączy, a wokół celu wyrasta korona kolców.
+- **Krwawienie:** trzy zadrapania nad głową i wieniec cierni wokół celu. Ten wieniec daje tylko Thorn Maul.
+- **Unik:** pazury mijają cel, bruzdy zostają w ziemi obok. Bez korony i bez wieńca.
+- **Bez zmian:** obrażenia, skutek i długość tury. Kamera stoi teraz z boku, żeby było widać skok.
 
 ## Powiązane
 [[System RPG]] · [[Drzewko umiejętności postaci]] · [[Pety]] · [[Arena (PvP)]] · [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Sesja główna 2026-11-14 — zapis ustaleń]] · [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] · [[Sesja główna 2026-11-14 (3) — zapis ustaleń]]

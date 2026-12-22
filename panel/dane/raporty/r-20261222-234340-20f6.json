@@ -1,0 +1,23 @@
+{
+ "id": "r-20261222-234340-20f6",
+ "tytul": "Walka: Acid Splash Slime'a według arkusza Pawła",
+ "opis_md": "**Leśny Slime ma nowy atak Acid Splash, zrobiony według arkusza Pawła. Jest w Studio, gracze zobaczą go dopiero po publikacji.**\n\n**Co widać**\n- **Zamach:** Slime nabiera powietrza, spłaszcza się, wyciąga w górę i pluje. Potem odskakuje i podskakuje z radości.\n- **Lot:** zielony glut z liściem i grzybkiem w środku, za nim ogon i krople.\n- **Trafienie:** korona kwasu, kałuża z bąblami, zacieki na celu.\n- **Zdarty pancerz:** nad celem pęka stalowa tarcza.\n- **Unik:** mały chlust na ziemi obok celu.\n\n**Bez zmian:** obrażenia, skutek i długość tury.\n\n**Sprawdzone:** w Play na komputerze trafienie, unik i krytyk, 58–60 klatek na sekundę; blok przed ostatnią poprawką toru lotu. Na prawdziwym telefonie jeszcze nie.\n\n**Do oceny:** czy ruch jest dość wyraźny i czy efekt nie jest za duży albo za mały.\n\n**Filmy:** pierwszy to trafienie, drugi unik.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T23:43:40+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Walka v2 — silnik, klasy i umiejętności.md",
+   "etykieta": "Notatka o walce"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

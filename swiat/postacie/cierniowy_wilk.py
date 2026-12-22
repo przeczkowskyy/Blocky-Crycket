@@ -5,7 +5,7 @@
 
 Opis z danych walki (tools/walka/dane_walki.json, id „cierniowy_wilk”): chudy, kanciasty wilk o futrze z ciemnej
 sierści przetykanej kolcami jeżyny, z bursztynowymi świecącymi oczami i ogonem jak zarośla. Umiejętność:
-rozszarpanie — skok z dwoma szybkimi kłapnięciami paszczy.
+rozszarpanie (Thorn Maul) — skok z dwoma ciosami cierniowych pazurów na krzyż.
 
 Sylwetka (rozpoznawalna po samym kształcie): długie, cienkie łapy; głęboka klatka piersiowa i wcięta talia; głowa
 nisko, na wysokości kłębu, wysunięta do przodu; długi pysk z kłami na zewnątrz; wysokie, spiczaste uszy; zjeżona
@@ -27,8 +27,8 @@ Szkielet (własny, typ „stwor” — wzór: pies.py). L = lewa = +X, P = prawa
 
 Klipy (30 kl./s; wilk patrzy w +Z i w tę stronę atakuje):
   idle (pętla 2,4 s), ruch (galop, pętla 0,53 s), atak (ugryzienie z wypadu, 0,9 s, trafienie w kl. 13),
-  umiejetnosc (rozszarpanie: przysiad, skok, dwa kłapnięcia w locie w kl. 17 i 23, lądowanie z szarpaniem
-  głową, odskok na miejsce, 1,8 s), trafienie (szarpnięcie w tył, 0,6 s), unik (odskok w lewo i powrót, 0,93 s),
+  umiejetnosc (Thorn Maul: przysiad, skok z łapami nad łbem, dwa zamachy pazurami na krzyż w kl. 26 i 31, lądowanie,
+  odskok na miejsce, 1,53 s), trafienie (szarpnięcie w tył, 0,6 s), unik (odskok w lewo i powrót, 0,93 s),
   upadek (chwieje się, przednie łapy się uginają, przewraca się na prawy bok i leży z zamkniętymi oczami, 1,9 s),
   ryk (wycie po wygranej: łeb do góry, otwarta paszcza; pętla 2 s).
 Klipy są zapisane jako pozy kluczowe (_sekwencja) zamienione na klucz w każdej klatce: łapy, które w pozie „stoją”
@@ -702,42 +702,44 @@ def atak(p, dl=27):
     return k
 
 
-def umiejetnosc(p, dl=54):
-    """Rozszarpanie (1,8 s): głęboki przysiad (kl. 8), wybicie z otwartą paszczą (kl. 12), w locie DWA szybkie
-    kłapnięcia (kl. 17 i 23) z szarpnięciem łba, lądowanie przed sobą i szarpanie łbem na boki (kl. 27–38),
-    odskok tyłem na miejsce (kl. 42–48)."""
+def umiejetnosc(p, dl=46):
+    """Thorn Maul (rozszarpanie, 1,53 s) według arkusza Pawła z 22.12.2026: głęboki przysiad z warczeniem (kl. 9–12),
+    wybicie (kl. 15), szczyt skoku z obiema przednimi łapami nad łbem (kl. 21), zamach LEWĄ łapą po skosie — trafienie
+    w kl. 26 (aktorzy.py: chwile) — i zamach prawą na krzyż (kl. 31), lądowanie nisko, odskok na miejsce (kl. 39)."""
     k = p.klip("umiejetnosc", dl, petla=False)
-    uszy = {"UchoL": (-40, 0, 12), "UchoP": (-40, 0, -12)}
-    przysiad = _z(BAZA, Zad={"przes": (0, -0.55, -0.3), "obrot": (4, 0, 0)}, Klatka=(4, 0, 0), Glowa=(16, 0, 0),
-                  Szczeka=(16, 0, 0), Ogon=(-20, 0, 0), **uszy)
-    wybicie = _z(BAZA, Zad={"przes": (0, 0.25, 0.6), "obrot": (-18, 0, 0)}, Klatka=(-6, 0, 0), Glowa=(8, 0, 0),
-                 Szczeka=(42, 0, 0), Ogon=(10, 0, 0), **uszy)
-    wybicie["nogi"] = {"PL": ("k", -62, 55, 30), "PP": ("k", -55, 60, 30), "TL": ("z", 0.35, 0.0),
-                       "TP": ("z", 0.3, 0.0)}
-    lot = {"PL": ("k", -78, 22, 20), "PP": ("k", -70, 28, 20), "TL": ("k", 48, 5, 30), "TP": ("k", 42, 8, 30)}
-    klap1 = _z(BAZA, Zad={"przes": (0, 1.3, 1.6), "obrot": (-6, 0, 0)}, Klatka=(-4, 0, 0), Glowa=(12, 10, 0),
-               Szczeka=(-2, 0, 0), Ogon=(16, 0, 6), OgonKoniec=(10, 0, 0), nogi=lot, **uszy)
-    otw2 = _z(BAZA, Zad={"przes": (0, 1.25, 2.0), "obrot": (0, 0, 0)}, Klatka=(-2, 0, 0), Glowa=(2, -8, 0),
-              Szczeka=(46, 0, 0), Ogon=(12, 0, -6), OgonKoniec=(6, 0, 0), nogi=lot, **uszy)
-    klap2 = _z(BAZA, Zad={"przes": (0, 0.8, 2.3), "obrot": (7, 0, 0)}, Klatka=(2, 0, 0), Glowa=(14, 12, 4),
-               Szczeka=(-2, 0, 0), Ogon=(8, 0, 6),
-               nogi={"PL": ("k", -40, 12, 10), "PP": ("k", -36, 16, 10), "TL": ("k", 20, 20, 0),
-                     "TP": ("k", 16, 22, 0)}, **uszy)
-    stoi = {"PL": ("z", 2.55, 0.0), "PP": ("z", 2.5, 0.0), "TL": ("z", 2.25, 0.0), "TP": ("z", 2.2, 0.0)}
-    ladowanie = _z(BAZA, Zad={"przes": (0, -0.35, 2.4), "obrot": (5, 0, 0)}, Klatka=(6, 0, 0), Glowa=(20, -16, -6),
-                   Szczeka=(-2, 0, 0), Ogon=(-6, 0, 0), nogi=stoi, **uszy)
-    szarp1 = _z(ladowanie, Zad={"przes": (0, -0.25, 2.4), "obrot": (3, 2, 0)}, Glowa=(16, 18, 8), Ogon=(-4, 0, 8))
-    szarp2 = _z(ladowanie, Zad={"przes": (0, -0.25, 2.4), "obrot": (3, -2, 0)}, Glowa=(14, -14, -6),
-                Ogon=(-4, 0, -8))
-    puszcza = _z(BAZA, Zad={"przes": (0, -0.2, 2.4), "obrot": (2, 0, 0)}, Glowa=(10, 4, 0), Szczeka=(14, 0, 0),
-                 nogi=stoi)
-    odskok = _z(BAZA, Zad={"przes": (0, 0.4, 1.2), "obrot": (-4, 0, 0)}, Glowa=(8, 0, 0), Szczeka=(8, 0, 0),
+    uszy = {"UchoL": (-42, 0, 12), "UchoP": (-42, 0, -12)}
+    przysiad = _z(BAZA, Zad={"przes": (0, -0.62, -0.55), "obrot": (7, 0, 0)}, Klatka=(5, 0, 0), Glowa=(4, 0, 0),
+                  Szczeka=(24, 0, 0), Ogon=(26, 0, 0), OgonKoniec=(18, 0, 0),
+                  nogi={"PL": ("z", 0.35, 0.0), "PP": ("z", 0.2, 0.0)}, **uszy)
+    warczy = _z(przysiad, Zad={"przes": (0, -0.7, -0.7), "obrot": (9, 0, 0)}, Glowa=(0, 0, 5), Szczeka=(34, 0, 0),
+                Ogon=(32, 0, 5), OgonKoniec=(22, 0, 5))
+    wybicie = _z(BAZA, Zad={"przes": (0, 0.3, 0.45), "obrot": (-26, 0, 0)}, Klatka=(-10, 0, 0), Glowa=(20, 0, 0),
+                 Szczeka=(40, 0, 0), Ogon=(-6, 0, 0),
+                 nogi={"PL": ("k", (-96, 0, 6), 48, 30), "PP": ("k", (-84, 0, -6), 54, 30), "TL": ("z", 0.15, 0.0),
+                       "TP": ("z", 0.1, 0.0)}, **uszy)
+    szczyt = _z(BAZA, Zad={"przes": (0, 1.1, 1.35), "obrot": (-30, 0, 0)}, Klatka=(-16, 8, 0), Glowa=(36, -6, 0),
+                Szczeka=(50, 0, 0), Ogon=(14, 0, 8), OgonKoniec=(12, 0, 8),
+                nogi={"PL": ("k", (-150, 0, 16), 26, 34), "PP": ("k", (-128, 0, -14), 34, 34), "TL": ("k", 44, 14, 34),
+                      "TP": ("k", 34, 20, 34)}, **uszy)
+    ciecie1 = _z(BAZA, Zad={"przes": (0, 0.85, 2.2), "obrot": (-16, -10, 6)}, Klatka=(-6, -14, 0), Glowa=(18, 14, 0),
+                 Szczeka=(30, 0, 0), Ogon=(12, 0, -10), OgonKoniec=(8, 0, -8),
+                 nogi={"PL": ("k", (-62, 0, -26), 4, 10), "PP": ("k", (-138, 0, -20), 26, 34), "TL": ("k", 36, 12, 30),
+                       "TP": ("k", 24, 18, 30)}, **uszy)
+    ciecie2 = _z(BAZA, Zad={"przes": (0, 0.5, 2.35), "obrot": (-4, 10, -6)}, Klatka=(0, 14, 0), Glowa=(14, -14, 0),
+                 Szczeka=(38, 0, 0), Ogon=(6, 0, 12), OgonKoniec=(4, 0, 10),
+                 nogi={"PL": ("k", (-18, 0, -14), 14, 0), "PP": ("k", (-56, 0, 26), 4, 10), "TL": ("k", 22, 10, 16),
+                       "TP": ("k", 12, 16, 16)}, **uszy)
+    ladowanie = _z(BAZA, Zad={"przes": (0, -0.45, 2.1), "obrot": (5, 0, 0)}, Klatka=(6, 0, 0), Glowa=(8, 8, 4),
+                   Szczeka=(12, 0, 0), Ogon=(20, 0, -4),
+                   nogi={"PL": ("z", 2.2, 0.0), "PP": ("z", 2.45, 0.0), "TL": ("z", 1.95, 0.0), "TP": ("z", 1.85, 0.0)},
+                   **uszy)
+    odskok = _z(BAZA, Zad={"przes": (0, 0.45, 0.95), "obrot": (-5, 0, 0)}, Glowa=(9, 0, 0), Szczeka=(10, 0, 0),
                 nogi={"PL": ("k", 10, 40, 0), "PP": ("k", 6, 44, 0), "TL": ("k", -24, 30, 0),
                       "TP": ("k", -20, 32, 0)})
-    ladow2 = _z(BAZA, Zad={"przes": (0, -0.15, 0.0), "obrot": (2, 0, 0)}, Glowa=(8, 0, 0))
-    _sekwencja(k, (0, 8, 12, 17, 20, 23, 27, 31, 35, 38, 43, 48, dl),
-               (BAZA, przysiad, wybicie, klap1, otw2, klap2, ladowanie, szarp1, szarp2, puszcza, odskok, ladow2,
-                BAZA), wyg={2: "liniowo", 4: "liniowo"})
+    ladow2 = _z(BAZA, Zad={"przes": (0, -0.2, 0.0), "obrot": (2, 0, 0)}, Glowa=(8, 0, 0))
+    _sekwencja(k, (0, 9, 12, 15, 21, 26, 31, 34, 39, 43, dl),
+               (BAZA, przysiad, warczy, wybicie, szczyt, ciecie1, ciecie2, ladowanie, odskok, ladow2, BAZA),
+               wyg={4: "liniowo", 5: "liniowo"})
     return k
 
 

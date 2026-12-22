@@ -154,8 +154,8 @@ AKTORZY = [
      "chwile": {"atak": round(13 / 30.0, 3), "umiejetnosc": round(31 / 30.0, 3)},
      "zasiegi": {"umiejetnosc": 4.3},           # kałuża ok. 4,3 studa przed slime'em (PLUSK_Z w module modelu)
      "wydluzenia": {"umiejetnosc": [
-         # bańka leci kl. 21–31 (ułamek wydłużenia rośnie z lotem, łuk wyżej), w kl. 32 wraca do schowka
-         {"kosci": ["Kula"], "klatki": [[21, 0.0], [31, 1.0], [32, 0.0]], "luk": 1.2},
+         # bańka leci kl. 21–31 (ułamek wydłużenia rośnie z lotem, łuk wyżej), kl. 32–33 wraca pod ziemią do schowka
+         {"kosci": ["Kula"], "klatki": [[21, 0.0], [31, 1.0], [32, 1.0], [33, 0.0]], "luk": 1.2},
          # kałuża stoi kl. 31–65 (w kl. 30 i 66 jest w schowku w podstawie)
          {"kosci": ["Plusk"], "klatki": [[30, 0.0], [31, 1.0], [65, 1.0], [66, 0.0]]}]},
      # brzuszki schowane tuż pod ścianą (0,03 studa): na rigu z klocków prześwitywały jak soczewki — widoczne dopiero,
@@ -174,6 +174,7 @@ AKTORZY = [
      "umiejetnosci": {"rozszarpanie": "umiejetnosc"},
      "punkty": {"Bron": ("PyskAttachment", (0, 0, 0)), "Pocisk": ("PyskAttachment", (0, 0, 0)),
                 "Piers": ("GlowaAttachment", (0, -0.9, 0.6))},
+     "chwile": {"umiejetnosc": round(26 / 30.0, 3)},      # Thorn Maul: pierwszy zamach łapą (liczone z pyska wypadało później)
      "zastepcze_klipy": []},
     {"klucz": "muchomornik", "rola": "przeciwnik", "nazwa": "Muchomornik", "model": "muchomornik", "przerobka": None,
      "zastepczy": None, "kolory": {},

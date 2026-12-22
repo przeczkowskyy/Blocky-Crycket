@@ -6,6 +6,32 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 23:55 · Claude Code u Pawła (Thorn Maul Wilka)
+- **Polecenie Pawła (22.12, czat, z arkuszem ośmiu części efektu):** „przebuduj jego umiejętność o tę referencję jak slima”.
+- **Co się zmieniło:** Cierniowy Wilk ma nowy skok z dwoma cięciami łap i nowe efekty: warkocz pnączy, cierniowe pazury z malinowym brzegiem, rozorana ziemia, korona kolców i wieniec cierni przy krwawieniu. Kamera stoi z boku. Opis: [[Walka v2 — silnik, klasy i umiejętności]].
+- **Bez zmian:** obrażenia, skutek i długość tury.
+- **Sprawdzone:** pełne testy walki i aktorów bez błędów. Po wdrożeniu w Play trafienie, unik i krytyk: 58–60 klatek na sekundę, konsola bez błędów walki.
+- **Niesprawdzone:** prawdziwy telefon i wygląd przy tempie ×2 i ×4.
+- **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył. Filmy: raport `r-20261222-235516-a38c`.
+- **Pliki:** `swiat/postacie/cierniowy_wilk.py`, `swiat/test_walki2/` (nowy `ScenkaWilk.luau`, `ScenkiWalki`, `Choreografie`, `OdtwarzaczWalki2`, `aktorzy.py`, `zbuduj.py`, dane, testy, README), skill `animacje-i-efekty` (`references/walka.md`).
+
+## 2026-12-22 23:45 · Claude Code u Pawła (Acid Splash Slime'a)
+- **Polecenie Pawła (22.12, czat, z arkuszem ośmiu części efektu):** „na tej podstawie spróbuj przebudować animacje oraz VFX ataku slima”.
+- **Co się zmieniło:** Slime ma nowy ruch ataku (wdech, spłaszczenie, wyciągnięcie, plucie, odrzut, radość) i nowe efekty: glut z liściem i grzybkiem, korona kwasu, kałuża z bąblami, zacieki i pękająca stalowa tarcza. Opis: [[Walka v2 — silnik, klasy i umiejętności]].
+- **Bez zmian:** obrażenia, skutek i długość tury. Trafienie wypada w turze później, ok. 1 s od jej startu.
+- **Sprawdzone:** testy walki (odtwarzacz, aktorzy, efekty) bez błędów. W Play trafienie, unik i krytyk w ostatecznej wersji, 58–60 klatek na sekundę; blok przed ostatnią poprawką toru lotu. Po wdrożeniu próba Slime'a w Play 3/3, konsola bez komunikatów z walki.
+- **Niesprawdzone:** prawdziwy telefon i wygląd przy tempie ×2 i ×4 w Play.
+- **Uwaga do testu:** `test_dopieszczenia_play.py --tylko lot` przerywa się na strzale przy Strażniku, zanim dojdzie do Slime'a. Test ma wpisany na sztywno numer zdarzenia z listopada, a dziś jest pod nim nałożenie efektu, nie strzał. Część o Slimie puszczona osobno; numery w teście do poprawy.
+- **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył. Filmy: raport `r-20261222-234340-20f6`.
+- **Pliki:** `swiat/postacie/lesny_slime.py`, `swiat/test_walki2/` (nowy `ScenkaSlime.luau`, `ScenkiWalki`, `Choreografie`, `OdtwarzaczWalki2`, `aktorzy.py`, `zbuduj.py`, dane, testy, README), skill `animacje-i-efekty` (`references/walka.md`).
+
+## 2026-12-22 23:40 · Claude Code u Pawła (tablica questów, sesja 4)
+- **Polecenie Pawła (22.12, czat):** wyłapać i poprawić błędy okien (sesja 4 z [[Podział pracy na cztery sesje 2026-12-22]]).
+- **Co się zmieniło:** w wierszach tablicy questów nazwa stoi niżej i nie dotyka górnej krawędzi (komputer i telefon). Na komputerze pasek z licznikiem też jest niżej, bo opis SPELLBOUND wchodził na „0/1”.
+- **Sprawdzone:** DAILY i GOALS w Play na komputerze 2/2 i w symulatorze telefonu 2/2; obrys wierszy na telefonie jest cały. Prawdziwy telefon niesprawdzony.
+- **W grze:** jest w Studio, **nieopublikowane**.
+- **Pliki:** `src/client/OknoQuestowClient.client.luau`.
+
 ## 2026-12-22 22:19 · Claude Code u Pawła (własne umiejętności potworów, sesja 1)
 - **Polecenie Pawła (22.12, czat):** „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego budowy, bo aktualnie np. żaba, grzybek i dalej mają takie same skille”.
 - **Co się zmieniło:** 14 umiejętności 12 potworów ma nowe efekty wzięte z budowy potwora, a 13 z nich także nowe nazwy (Venom Spit Węża nazwę już miał). Przykłady: żaba nadyma wole i plaska brzuchem (Belly Flop), Bulgotnik chowa się w mydlanej bańce (Bubble Shield), Ropucha puszcza dym z komina (Chimney Smoke), Kłodokłap zatrzaskuje kłodową paszczę (Log Chomp). Pełna lista: [[Walka v2 — silnik, klasy i umiejętności]].

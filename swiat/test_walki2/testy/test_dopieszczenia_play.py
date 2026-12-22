@@ -247,7 +247,11 @@ while t < hit + 1.6 do
 	task.wait() -- kość bańki (Motor6D) przestawia się dopiero w kroku silnika
 	local d = (kula.Position - korzen.Position) * Vector3.new(1, 0, 1)
 	table.insert(probki, { s2.tau, d.Magnitude })
-	if scena:FindFirstChild("KaluzaKwasu") then
+	local stoi = false -- kałużę rysuje ScenkaSlime (22.12.2026): płaskie walce w kolorze żelu
+	for _, p in workspace:GetDescendants() do
+		if p:IsA("Part") and p.Shape == Enum.PartType.Cylinder and p.Transparency < 1 and p.Size.Y > 1 and p.Color:ToHex() == "86d62a" then stoi = true break end
+	end
+	if stoi then
 		kaluzaOd = kaluzaOd or s2.tau
 		kaluzaDo = s2.tau
 	end

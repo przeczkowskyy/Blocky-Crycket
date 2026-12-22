@@ -206,7 +206,7 @@ local function ulozKolumne()
 	end
 end
 
--- położenie elementów wiersza o wysokości h (te same proporcje co w podglądzie)
+-- położenie elementów wiersza o wysokości h; litery siedzą nieco nad środkiem pola, więc nazwa stoi niżej (22.12: dotykała górnej krawędzi)
 local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 	w.ramka.Position = UDim2.fromOffset(0, (i - 1) * krok)
 	w.ramka.Size = UDim2.fromOffset(WW, h)
@@ -218,12 +218,12 @@ local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 			return pkt / s
 		end
 		w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(math.min(h * 0.62, 112), math.min(h * 0.62, 112))
-		w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.14), UDim2.fromOffset(560, math.min(h * 0.24, px(17)))
+		w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.2), UDim2.fromOffset(560, math.min(h * 0.24, px(17)))
 		maksNapisu(w.nazwa, 17)
 		w.opis.TextWrapped = true
 		w.opis.TextYAlignment = Enum.TextYAlignment.Center
 		-- D-292: opis większy (do 18 pkt, było 15)
-		w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.49), UDim2.fromOffset(600, math.min(h * 0.44, px(40)))
+		w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.53), UDim2.fromOffset(600, math.min(h * 0.44, px(40)))
 		maksNapisu(w.opis, 18)
 		local bh = math.max(14, h * 0.1)
 		-- Karol 18.12 (zadanie: Tablica questów na telefonie): pasek krótszy (230 zamiast 300), a licznik szerszy (250 zamiast
@@ -249,12 +249,12 @@ local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 	maksNapisu(w.nagroda, 44)
 	maksNapisu(w.napisPrz, 36)
 	w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(h * 0.8, h * 0.8)
-	w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.2), UDim2.fromOffset(560, 40)
-	w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.48), UDim2.fromOffset(620, 36)
+	w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.25), UDim2.fromOffset(560, 40)
+	w.opis.Position, w.opis.Size = UDim2.fromOffset(126, h * 0.51), UDim2.fromOffset(620, 36)
 	local bh = math.max(14, h * 0.16)
-	w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.68), UDim2.fromOffset(330, bh)
+	w.tor.Position, w.tor.Size = UDim2.fromOffset(124, h * 0.735), UDim2.fromOffset(330, bh)
 	w.minWyp.MinSize = Vector2.new(bh, 0)
-	w.liczba.Position, w.liczba.Size = UDim2.fromOffset(472, h * 0.68 + bh / 2), UDim2.fromOffset(150, 30)
+	w.liczba.Position, w.liczba.Size = UDim2.fromOffset(472, h * 0.735 + bh / 2), UDim2.fromOffset(150, 30)
 	w.nagroda.Position, w.nagroda.Size = UDim2.fromOffset(800, cy), UDim2.fromOffset(180, 52)
 	w.waluta.Position, w.waluta.Size = UDim2.fromOffset(842, cy), UDim2.fromOffset(60, 60)
 	local ph = math.min(72, h * 0.6)

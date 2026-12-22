@@ -1568,25 +1568,6 @@ Scenki.uscisk_korzeni = {
 	end,
 }
 
--- Kwaśny plusk: bańka pęka, korona kwasu, bąble i kałuża
-Scenki.kwasny_plusk = {
-	start = function(fx, k)
-		local A = k.A
-		zbieranie(fx, function()
-			return A:cfZiemi().Position + Vector3.new(0, A.wpis.wysokosc * 0.9, 0)
-		end, { TRUCIZNA[1], TRUCIZNA[2] }, 12, 2.4, math.max(0.2, k.czas - 0.5), 0.36)
-	end,
-	trafienie = function(fx, k)
-		local s, p = k.s, k.punkt
-		blysk(fx, k.D, TRUCIZNA[2], 0.08)
-		bryzg(fx, p, k.kier, { TRUCIZNA[1], TRUCIZNA[2], TRUCIZNA[3] }, 16, 15, 1.2 * s, -32)
-		obloki(fx, p, k.kier, { TRUCIZNA[2], TRUCIZNA[3] }, 8, 10, 0.8 * s, 0.5)
-		pierscien(fx, doKamery(p, 1.2), GAZ[2], 0.6 * s, 3.5 * s, 0.32, 0, 0.4 * s)
-		pierscien(fx, naZiemi(k.ziemia), TRUCIZNA[2], 0.8 * s, 4.6 * s, 0.42, 0.05, 0.5 * s, GLADKI)
-		plama(fx, k.ziemia, 2.2 * s, TRUCIZNA[3], TRUCIZNA[2], 1)
-	end,
-}
-
 -- Usypiający pyłek (Gębokwiat): złoty obłok, kwiatki dookoła celu
 Scenki.pylek = {
 	start = function(fx, k)
@@ -2345,37 +2326,6 @@ Scenki.jezyk = {
 		pierscien(fx, doKamery(p, 1), JEZYK[2], 0.6 * s, 3.8 * s, 0.34, 0, 0.42 * s, GLADKI)
 		bryzg(fx, p, k.kier, { JEZYK[1], JEZYK[2], JEZYK[3] }, 13, 14, 1.05 * s, -34)
 		liscie(fx, p, 12, 12, s, 1)
-	end,
-}
-
--- Cierniowy Wilk „Thorn Maul”: cztery pazury i krąg jeżynowych kolców, które wyrastają i zaciskają się na celu
-Scenki.ciernie = {
-	start = function(fx, k)
-		po(fx, math.max(0, k.czas - k.doskok), function()
-			kurz(fx, k.A:cfZiemi().Position, k.kier * -1, 8, 1, 9)
-			smugiPedu(fx, k.A, k.kier, k.doskok * 0.8, { hex("#4C5684"), PAZUR[2] })
-		end)
-	end,
-	trafienie = function(fx, k)
-		local s, p, z = k.s, k.punkt, k.ziemia
-		blysk(fx, k.D, PAZUR[2], 0.07)
-		pazury(fx, p, rad(-32), s, 0)
-		pierscien(fx, naZiemi(z), LISC[2], 0.8 * s, 4.8 * s, 0.42, 0, 0.6 * s, GLADKI)
-		bryzg(fx, p, k.kier, JAGODA, 10, 13, s, -34)
-		odlamki(fx, p, Vector3.yAxis * 0.5 + k.kier * 0.4, 1, { KOSC, hex("#E8CF94") }, 10, 22, 0.62 * s, 0.7, z.Y, true)
-		wyrasta(fx, z, 9, 2.7 * s, 0.7, -0.5, function(i, b)
-			local a, c = b("blok", if i % 2 == 0 then LISC[2] else hex("#2F6E3A")), b("elipsa", KOSC)
-			local k1, k2 = b("elipsa", KOSC), b("elipsa", KOSC)
-			local w = 3 * s * r(0.75, 1.15)
-			return function(cf, g)
-				local h = w * g
-				local j = if g > 0.05 then s else 0
-				ust(a, Vector3.new(0.5 * j, h, 0.5 * j), cf * CFrame.new(0, h * 0.5, 0))
-				ust(c, Vector3.new(0.5, 1.5, 0.5) * j * math.min(g, 1), cf * CFrame.new(0, h * 1.08, 0))
-				ust(k1, Vector3.new(1.1, 0.34, 0.34) * j * math.min(g, 1), cf * CFrame.new(0.45 * s, h * 0.45, 0) * CFrame.Angles(0, 0, 0.5))
-				ust(k2, Vector3.new(1.1, 0.34, 0.34) * j * math.min(g, 1), cf * CFrame.new(-0.45 * s, h * 0.7, 0) * CFrame.Angles(0, 0, -0.5))
-			end
-		end)
 	end,
 }
 
@@ -3691,6 +3641,7 @@ M.narzedzia = {
 	slad = slad, zbieranie = zbieranie, smugiPedu = smugiPedu, kurz = kurz, pekniecia = pekniecia, blysk = blysk, plama = plama,
 	slupy = slupy, snop = snop, promienie = promienie, promienPostaci = promienPostaci, bryzg = bryzg, obloki = obloki, pazury = pazury,
 	iskry = iskry, rdzen = rdzen, przodKamery = przodKamery, nowyStatus = nowyStatus,
+	ruch = ruch, ust = ust, -- ScenkaSlime (22.12.2026)
 }
 
 function M.zarejestruj(Efekty)
