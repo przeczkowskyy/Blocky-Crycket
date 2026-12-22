@@ -3548,126 +3548,126 @@
     0.0
    ],
    "obrot": [
-    -34.13,
-    95.67,
-    -86.7
+    -13.64,
+    96.65,
+    -96.3
    ],
    "pochylenie": [
+    -8.0,
     0.0,
-    8.0,
-    20.0,
+    40.0,
     36.0
    ]
   },
   "cieciwa": null,
   "kontrola": {
    "idle": {
-    "odstep": 0.254,
+    "odstep": 0.317,
     "bryla": "Kepka mala (Head)",
     "klatka": 8,
-    "ziemia": 0.174,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.254,
+    "orbita_odstep": 0.317,
     "orbita_bryla": "Kepka mala (Head)",
     "orbita_klatka": 8
    },
    "chod": {
-    "odstep": 0.25,
-    "bryla": "Kepka (Head)",
+    "odstep": 0.333,
+    "bryla": "Kepka mala (Head)",
     "klatka": 15,
-    "ziemia": 0.127,
+    "ziemia": 0.11,
     "klatka_ziemi": 7,
     "czysto": true,
-    "orbita_odstep": 0.25,
-    "orbita_bryla": "Kepka (Head)",
+    "orbita_odstep": 0.333,
+    "orbita_bryla": "Kepka mala (Head)",
     "orbita_klatka": 15
    },
    "czar": {
-    "odstep": 0.251,
+    "odstep": 0.279,
     "bryla": "Kepka mala (Head)",
-    "klatka": 10,
-    "ziemia": 0.174,
+    "klatka": 8,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.251,
+    "orbita_odstep": 0.279,
     "orbita_bryla": "Kepka mala (Head)",
-    "orbita_klatka": 10
+    "orbita_klatka": 8
    },
    "wiwat": {
-    "odstep": 0.262,
+    "odstep": 0.28,
     "bryla": "Kepka mala (Head)",
-    "klatka": 0,
-    "ziemia": 0.447,
+    "klatka": 1,
+    "ziemia": 0.429,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.262,
+    "orbita_odstep": 0.28,
     "orbita_bryla": "Kepka mala (Head)",
-    "orbita_klatka": 0
+    "orbita_klatka": 1
    },
    "atak": {
-    "odstep": 0.174,
-    "bryla": "Prega bok P1 (UpperTorso)",
-    "klatka": 13,
-    "ziemia": 0.174,
+    "odstep": 0.209,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.174,
-    "orbita_bryla": "Prega bok P1 (UpperTorso)",
-    "orbita_klatka": 13
+    "orbita_odstep": 0.209,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 8
    },
    "kula_ognia": {
-    "odstep": 0.098,
-    "bryla": "Prega bok P0 (UpperTorso)",
+    "odstep": 0.096,
+    "bryla": "Prega bok P1 (UpperTorso)",
     "klatka": 32,
-    "ziemia": 0.174,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.098,
-    "orbita_bryla": "Prega bok P0 (UpperTorso)",
+    "orbita_odstep": 0.096,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
     "orbita_klatka": 32
    },
    "lodowy_pocisk": {
-    "odstep": 0.127,
+    "odstep": 0.156,
     "bryla": "Was P1 (Head)",
-    "klatka": 6,
-    "ziemia": 0.174,
+    "klatka": 10,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.127,
+    "orbita_odstep": 0.156,
     "orbita_bryla": "Was P1 (Head)",
-    "orbita_klatka": 6
+    "orbita_klatka": 10
    },
    "bariera": {
-    "odstep": 0.266,
+    "odstep": 0.303,
     "bryla": "Kepka mala (Head)",
-    "klatka": 0,
-    "ziemia": 0.174,
+    "klatka": 38,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.266,
+    "orbita_odstep": 0.303,
     "orbita_bryla": "Kepka mala (Head)",
-    "orbita_klatka": 0
+    "orbita_klatka": 38
    },
    "unik": {
-    "odstep": 0.254,
+    "odstep": 0.322,
     "bryla": "Kepka mala (Head)",
-    "klatka": 25,
-    "ziemia": 0.174,
+    "klatka": 27,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.254,
+    "orbita_odstep": 0.322,
     "orbita_bryla": "Kepka mala (Head)",
-    "orbita_klatka": 25
+    "orbita_klatka": 27
    },
    "trafienie": {
-    "odstep": 0.255,
+    "odstep": 0.322,
     "bryla": "Kepka mala (Head)",
     "klatka": 19,
-    "ziemia": 0.174,
+    "ziemia": 0.173,
     "klatka_ziemi": 0,
     "czysto": true,
-    "orbita_odstep": 0.255,
+    "orbita_odstep": 0.322,
     "orbita_bryla": "Kepka mala (Head)",
     "orbita_klatka": 19
    }

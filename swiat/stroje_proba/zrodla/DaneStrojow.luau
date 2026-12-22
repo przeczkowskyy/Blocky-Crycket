@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót a9e540dc5a7f.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót ca98be4cacec.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "a9e540dc5a7f"
+D.skrot = "ca98be4cacec"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -2407,7 +2407,7 @@ D.przedmioty["tarcza_ster_okretu"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "tarcza",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0723, 0.155, 0.5498 }, rot = { 62.83, 65.3, -112.26 } },
 	},
 }
 D.przedmioty["tarcza_ster_okretu"].segmenty = {}
@@ -3881,7 +3881,7 @@ D.przedmioty["gory_epik_orzel"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "drzewce",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -34.13, 95.67, -86.7 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -13.64, 96.65, -96.3 } },
 	},
 }
 D.przedmioty["gory_epik_orzel"].segmenty = {}

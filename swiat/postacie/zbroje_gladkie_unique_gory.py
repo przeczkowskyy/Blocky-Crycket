@@ -749,10 +749,12 @@ def _gladko(t):
 def _przekroj_banki(z):
     """(a, b, środek y, wykładnik) przekroju bańki na głębokości z. Tył i boki to wysoko osadzona kula (w skoku łapy idą tuż
     przy policzkach, na wysokości 1,9–2,5), przód jest niżej i wyższy, żeby rama objęła pyszczek i wąsy. Od z = 0,35 środek
-    przekroju stoi w miejscu: przekroje są pionowe, więc przód skorupy jest równy."""
+    przekroju stoi w miejscu: przekroje są pionowe, więc przód skorupy jest równy.
+    Karol 22.12 (zadanie: drobne poprawki Gór): przód jest prawie tak szeroki jak środek (+0,24) i bardziej prostokątny, bo końce
+    wąsów (x do 1,17 przy y 2,12–2,48, z 0,78 — wszystkie rasy) wychodziły na zewnątrz skorupy."""
     k = _kb(z)
-    return AB * k, (BB_ + 0.18 * _gladko((z - 0.45) / 0.43)) * k, YB - 0.11 * _gladko(z / 0.35), \
-        2.2 + 0.9 * _gladko((z - 0.20) / 0.60)
+    return AB * k + 0.24 * _gladko((z - 0.42) / 0.36), (BB_ + 0.18 * _gladko((z - 0.45) / 0.43)) * k, YB - 0.11 * _gladko(z / 0.35), \
+        2.2 + 1.7 * _gladko((z - 0.20) / 0.60)
 
 
 def _banka(kat, z, wys=0.0):

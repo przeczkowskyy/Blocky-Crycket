@@ -4425,10 +4425,22 @@
   "gory_legenda_pasterz_klata": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_klata_cien.glb",
-    "sha256": "d4002e220c61ec2ca2154304f9ae63535636eb53ae95691e8d66c9d219b600f5",
-    "czas": "2026-12-22 01:41",
-    "operacja": "76653d89-8e28-4c6e-8e05-36f1a5ce738e",
-    "asset": "116743017543486",
+    "sha256": "40a5505e9db6c723f9da18308257de19ee38eb91f2e805f6848f48f753b054ba",
+    "czas": "2026-12-22 08:08",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_pasterz_klata_cien.glb",
+        "sha256": "d4002e220c61ec2ca2154304f9ae63535636eb53ae95691e8d66c9d219b600f5",
+        "czas": "2026-12-22 01:41",
+        "operacja": "76653d89-8e28-4c6e-8e05-36f1a5ce738e",
+        "asset": "116743017543486",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "c71f6a8e-b4ec-4d9c-b7b2-412b9609cac9",
+    "asset": "79473443416791",
     "moderacja": "Approved",
     "use": true
   },
@@ -5011,10 +5023,22 @@
   "unique_kosmokot_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_helm_cien.glb",
-    "sha256": "55253441047883b3773b59e8fb9e5f03327c562b6e4f171fb5362c6f1332715e",
-    "czas": "2026-12-22 03:47",
-    "operacja": "fb290397-06ab-43cc-8406-e2c2c47cf9da",
-    "asset": "98315480365433",
+    "sha256": "74715136ab714c35007a737cd8590bf98fc6807558dd6a342c7a9e0b5aa1ce10",
+    "czas": "2026-12-22 08:08",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_helm_cien.glb",
+        "sha256": "55253441047883b3773b59e8fb9e5f03327c562b6e4f171fb5362c6f1332715e",
+        "czas": "2026-12-22 03:47",
+        "operacja": "fb290397-06ab-43cc-8406-e2c2c47cf9da",
+        "asset": "98315480365433",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "88ee2815-3661-485a-a6ba-b75c620c182b",
+    "asset": "95363634834527",
     "moderacja": "Approved",
     "use": true
   },

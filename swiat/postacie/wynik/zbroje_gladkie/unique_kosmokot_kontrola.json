@@ -187,6 +187,12 @@
     "idle:36"
    ],
    [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.12,
+    "skok:3"
+   ],
+   [
     "unique_kosmokot_pas/Pas",
     "TailTip/Ogon koncowka",
     0.116,
@@ -233,12 +239,6 @@
     "RightLowerArm/Prega reka 0",
     0.112,
     "atak:15"
-   ],
-   [
-    "unique_kosmokot_helm/Helm",
-    "LeftLowerArm/Futro przedramie",
-    0.112,
-    "skok:15"
    ],
    [
     "unique_kosmokot_klata/Klata",
@@ -411,6 +411,12 @@
     "idle:36"
    ],
    [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.12,
+    "skok:3"
+   ],
+   [
     "unique_kosmokot_pas/Pas",
     "TailTip/Ogon koncowka",
     0.116,
@@ -433,12 +439,6 @@
     "TailTip/Ogon koncowka",
     0.113,
     "idle:57"
-   ],
-   [
-    "unique_kosmokot_helm/Helm",
-    "LeftLowerArm/Futro przedramie",
-    0.112,
-    "skok:15"
    ],
    [
     "unique_kosmokot_klata/Klata",
@@ -551,6 +551,12 @@
     "skok:9"
    ],
    [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.12,
+    "skok:3"
+   ],
+   [
     "unique_kosmokot_klata/Rekaw_Gora (P)",
     "RightLowerArm/Lata reka",
     0.119,
@@ -567,12 +573,6 @@
     "Head/Glowa",
     0.114,
     "skok:9"
-   ],
-   [
-    "unique_kosmokot_helm/Helm",
-    "LeftLowerArm/Futro przedramie",
-    0.112,
-    "skok:15"
    ],
    [
     "unique_kosmokot_klata/Klata",
@@ -787,6 +787,12 @@
     "idle:54"
    ],
    [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.12,
+    "skok:3"
+   ],
+   [
     "unique_kosmokot_pas/Pas",
     "TailTip/Plomyk srodek",
     0.118,
@@ -827,12 +833,6 @@
     "TailTip/Ogon srodek",
     0.112,
     "chod:12"
-   ],
-   [
-    "unique_kosmokot_helm/Helm",
-    "LeftLowerArm/Futro przedramie",
-    0.112,
-    "skok:15"
    ],
    [
     "unique_kosmokot_rekawice/Rekawica",
@@ -1017,6 +1017,12 @@
     "idle:51"
    ],
    [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.12,
+    "skok:3"
+   ],
+   [
     "unique_kosmokot_rekawice/Rekawica",
     "TailTip/Kita zabek 2",
     0.119,
@@ -1045,12 +1051,6 @@
     "TailTip/Kita czubek",
     0.112,
     "idle:36"
-   ],
-   [
-    "unique_kosmokot_helm/Helm",
-    "LeftLowerArm/Futro przedramie",
-    0.112,
-    "skok:15"
    ],
    [
     "unique_kosmokot_klata/Klata",
@@ -1205,6 +1205,12 @@
     "idle:36"
    ],
    [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.12,
+    "skok:3"
+   ],
+   [
     "unique_kosmokot_pas/Pas",
     "TailTip/Ogon koncowka",
     0.116,
@@ -1239,12 +1245,6 @@
     "TailTip/Ogon pasek 2",
     0.113,
     "atak:18"
-   ],
-   [
-    "unique_kosmokot_helm/Helm",
-    "LeftLowerArm/Futro przedramie",
-    0.112,
-    "skok:15"
    ],
    [
     "unique_kosmokot_klata/Klata",

@@ -69,6 +69,7 @@ PRZESUNIECIE = {
     "pancerz_klodoklapa": (0.0, -0.45, 0.05), "kolo_sterowe": (0.0, -0.45, 0.03),
     "parasol_plazowy": (0.0, -0.19, 0.08), "muszla_przyplywu": (0.0, -0.10, 0.10),
     "lopata_lawinowa": (0.0, -0.38, 0.02),
+    "ster_okretu": (0.0, -0.50, 0.0),   # Karol 22.12 (zadanie: drobne poprawki Gór): mewa na barku Kapitana 0,12 → 0,065
 }
 # pochylenie tarczy w łapie w układzie MODELU tarczy, stopnie: (t wokół osi X — ujemne = góra tarczy bliżej
 # przedramienia, psi wokół osi Y — osi przedramienia); K = Ry(psi)·Rx(t), obrót wokół punktu chwytu (0, 0, 0) GLB
@@ -79,6 +80,7 @@ POCHYLENIE_W_LAPIE = {
     "parasol_plazowy": (6.0, 16.0), "muszla_przyplywu": (6.0, 20.0),
     "mur_kopczykow": (-3.0, 16.0),   # Karol 21.12 (zadanie: Góry): każdy klip walki ≥ +0,056 na gołym kocie i 7 rasach
     "lopata_lawinowa": (0.0, 0.0),
+    "ster_okretu": (-9.0, 0.0),
 }
 
 

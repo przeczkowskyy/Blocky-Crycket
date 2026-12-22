@@ -890,32 +890,44 @@ def pasterz_klata():
         cz.append(kula(SN, (1.08, 1.86, 0.37 * zn), 0.10, "m", skala=(0.7, 1.15, 0.5), segm=6, n=3, bez_decymacji=True))
     # --- szczyty stoją na tułowiu, za barkami (z < 0): na ramieniu przy uniesionej ręce wchodziłyby w kaptur, a tu widać
     #     oba z przodu, z tyłu i w ciosie, dłonie i młot mijają je w klipach (próba: odstęp stożka od rąk i młota)
-    SZ_ = "Szczyty"
+    # Karol 22.12 (zadanie: drobne poprawki Gór): całość 92% i 0,4 dalej za plecami — młot wchodził w szczyty do 0,24, tarcza do 0,26
+    #     w klipach walki (bron_w_zbroi.py), teraz najwyżej 0,06 i 0,12
+    SZ_, KS = "Szczyty", 0.92
+
+    def u(x, y, z):
+        return (zn * (1.24 + (x - 1.30) * KS), 1.85 + (y - 1.85) * KS, -0.95 + (z + 0.55) * KS)
+
+    def r(*w):
+        return [v * KS for v in w]
     for zn in (1, -1):
-        cz.append(loft(SZ_, [(1.43 * zn, y, -0.50) for y in (1.72, 1.80, 1.94, 1.995)],
-                  [0.46, 0.60, 0.61, 0.54], [0.26, 0.345, 0.355, 0.30], "k", n=3.4, segm=10, konce=("szpic", "szpic"),
+        cz.append(loft(SZ_, [u(1.43, y, -0.50) for y in (1.72, 1.80, 1.94, 1.995)],
+                  r(0.46, 0.60, 0.61, 0.54), r(0.26, 0.345, 0.355, 0.30), "k", n=3.4, segm=10, konce=("szpic", "szpic"),
                   bez_decymacji=True, tony=[{"kat": [36, 108], "ton": "kj"}, {"ny": [0.5, 1.0], "ton": "t"},
                                             {"ny": [-1.0, -0.5], "ton": "kd"}]))
-        cz += szczyt(SZ_, [(1.44 * zn, 1.95, -0.47), (1.48 * zn, 2.22, -0.50), (1.55 * zn, 2.54, -0.54),
-                          (1.63 * zn, 2.86, -0.58), (1.70 * zn, 3.14, -0.60)],
-                    [0.45, 0.38, 0.27, 0.17, 0.035], ["t", "tj", "a", "s", "td", "aj", "a"], snieg_od=0.54, splaszcz=0.86,
+        # skalny wspornik od pleców pod półkę (obok peleryny) — bez niego szczyty wyglądały, jakby wisiały w powietrzu
+        cz.append(loft(SZ_, [(x * zn, y, z) for x, y, z in ((0.70, 1.42, -0.52), (0.92, 1.53, -0.66), (1.10, 1.66, -0.80), (1.20, 1.80, -0.90))],
+                       [0.10, 0.19, 0.27, 0.27], [0.10, 0.14, 0.19, 0.19], "k", n=2.6, segm=8, szer=(1, 0, 0), konce=("szpic", "kopula"),
+                       bez_decymacji=True, tony=[{"ny": [-1.0, -0.6], "ton": "kd"}, {"n": [0.8 * zn, 0.1, 0.5, 0.7], "ton": "kj"}]))
+        cz += szczyt(SZ_, [u(1.44, 1.95, -0.47), u(1.48, 2.22, -0.50), u(1.55, 2.54, -0.54),
+                          u(1.63, 2.86, -0.58), u(1.70, 3.14, -0.60)],
+                    r(0.45, 0.38, 0.27, 0.17, 0.035), ["t", "tj", "a", "s", "td", "aj", "a"], snieg_od=0.54, splaszcz=0.86,
                     czubek="szpic", segm_sniegu=8, segm_zacieku=5,
-                    zacieki=[(k if zn > 0 else 180 - k, d, r)
-                             for k, d, r in ((60, 0.20, 0.075), (118, 0.13, 0.065), (200, 0.20, 0.075), (290, 0.22, 0.08))])
-        cz += szczyt(SZ_, [(1.83 * zn, 1.95, -0.42), (1.89 * zn, 2.21, -0.43), (1.96 * zn, 2.50, -0.44)], [0.235, 0.16, 0.025],
+                    zacieki=[(k if zn > 0 else 180 - k, d * KS, r_ * KS)
+                             for k, d, r_ in ((60, 0.20, 0.075), (118, 0.13, 0.065), (200, 0.20, 0.075), (290, 0.22, 0.08))])
+        cz += szczyt(SZ_, [u(1.83, 1.95, -0.42), u(1.89, 2.21, -0.43), u(1.96, 2.50, -0.44)], r(0.235, 0.16, 0.025),
                     ["s", "aj", "t", "a", "td", "tj"], snieg_od=0.56, segm=6, gr=0.026, segm_sniegu=6, czubek="szpic",
                     segm_zacieku=5, zacieki=((80, 0.18, 0.05),))
-        cz += swierk(SZ_, (1.60 * zn, 1.97, -0.20), 0.36, 0.125, pien=None)
-        cz += swierk(SZ_, (1.95 * zn, 1.97, -0.62), 0.42, 0.145, pien=None)
-        cz.append(mech(SZ_, [(1.24 * zn, 1.985, -0.21, 0.17, 0.055, 0.085), (1.52 * zn, 1.985, -0.18, 0.17, 0.055, 0.08),
-                            (1.84 * zn, 1.985, -0.22, 0.14, 0.055, 0.10), (1.34 * zn, 1.88, -0.145, 0.055, 0.10, 0.045),
-                            (1.72 * zn, 1.86, -0.15, 0.06, 0.12, 0.045)], rozdz=0.085))
-        cz.append(mech(SZ_, [(1.30 * zn, 1.985, -0.80, 0.16, 0.055, 0.08), (1.64 * zn, 1.985, -0.82, 0.18, 0.055, 0.08),
-                            (1.50 * zn, 1.88, -0.855, 0.06, 0.11, 0.045)], rozdz=0.085))
+        cz += swierk(SZ_, u(1.60, 1.97, -0.20), 0.36 * KS, 0.125 * KS, pien=None)
+        cz += swierk(SZ_, u(1.95, 1.97, -0.62), 0.42 * KS, 0.145 * KS, pien=None)
+        cz.append(mech(SZ_, [u(1.24, 1.985, -0.21) + (0.17 * KS, 0.055 * KS, 0.085 * KS), u(1.52, 1.985, -0.18) + (0.17 * KS, 0.055 * KS, 0.08 * KS),
+                            u(1.84, 1.985, -0.22) + (0.14 * KS, 0.055 * KS, 0.10 * KS), u(1.34, 1.88, -0.145) + (0.055 * KS, 0.10 * KS, 0.045 * KS),
+                            u(1.72, 1.86, -0.15) + (0.06 * KS, 0.12 * KS, 0.045 * KS)], rozdz=0.085))
+        cz.append(mech(SZ_, [u(1.30, 1.985, -0.80) + (0.16 * KS, 0.055 * KS, 0.08 * KS), u(1.64, 1.985, -0.82) + (0.18 * KS, 0.055 * KS, 0.08 * KS),
+                            u(1.50, 1.88, -0.855) + (0.06 * KS, 0.11 * KS, 0.045 * KS)], rozdz=0.085))
     return P_.rzecz("klata", "Kirys z Kamiennego Muru", "Stone Shepherd Plate", _pole(1),
                     {S: _s("UpperTorso", 4500), SN_: _s("UpperTorso", 420, BLEKIT),
                      **PM.siatki(budzet=(700, 800), stoi=(1.0, 1.8), bieg=(3.0, 5.0), odchyl=(5.0, 8.0)),
-                     SN: _s("LeftUpperArm", 210, para="y180"), SZ_: _s("UpperTorso", 1420)}, cz,
+                     SN: _s("LeftUpperArm", 210, para="y180"), SZ_: _s("UpperTorso", 1500)}, cz,
                     {"Efekt_Iskry": (0.0, YM, zm + 0.25)}, {SN_: {"neon": BLEKIT, "puls": 0.7}}, "puls,aura",
                     zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA, przechodzi=SZ.RAMIE_PRZECHODZI)
 
