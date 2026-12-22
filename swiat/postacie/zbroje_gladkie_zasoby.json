@@ -5317,5 +5317,55 @@
     "asset": "135141052903888",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_zwykly_deskarz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_deskarz_helm_cien.glb",
+    "sha256": "6858ffeb5630ad32da8edca05b3d04ac622519075c6ba270ff635b6e28a01bfb",
+    "czas": "2026-12-22 04:22",
+    "operacja": "0b4a3947-29e2-41fe-804a-d13e26e3adaf",
+    "asset": "134763025764000",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_deskarz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_deskarz_klata_cien.glb",
+    "sha256": "382bf85e5dc155357c2c896061860686b3a82138e804e86298d6e9a12d0e2633",
+    "czas": "2026-12-22 04:23",
+    "operacja": "ddaa785b-9686-416f-b3b4-13bb50b0a649",
+    "asset": "108243472141743",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_deskarz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_deskarz_rekawice_cien.glb",
+    "sha256": "3d406eff1b276873413b43c86df5dd9d188a665ad1d5fc39e6bb6c3da245f81f",
+    "czas": "2026-12-22 04:23",
+    "operacja": "cf4c9b27-eef0-45b9-8b3b-b8ca68c17700",
+    "asset": "117147705220659",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_deskarz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_deskarz_pas_cien.glb",
+    "sha256": "ea235fc5a2f343a055679715d3bda447aa540b879b25ef531716cb0d691c0221",
+    "czas": "2026-12-22 04:23",
+    "operacja": "1dddb2f5-35a6-4064-8de5-45fb5432a0ee",
+    "asset": "111165962933149",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_deskarz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_deskarz_buty_cien.glb",
+    "sha256": "bfd7a590a870854c9fe7e6a506f7ae150944126c09bb74e91dc23c79a8e6dd31",
+    "czas": "2026-12-22 04:23",
+    "operacja": "d3b80d7a-dcfe-4dea-a5bd-e53b46e7e973",
+    "asset": "104187889739914",
+    "moderacja": "Approved",
+    "use": true
   }
 }

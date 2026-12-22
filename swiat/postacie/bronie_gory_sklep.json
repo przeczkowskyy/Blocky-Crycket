@@ -527,6 +527,151 @@
    }
   },
   {
+   "id": "gory_zwykly_deskarz",
+   "nazwa": "Łuk z Deski",
+   "nazwa_en": "Board Bow",
+   "opis": "broń setu Deskarz (zwykła Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 48,
+    "Luck": 7
+   },
+   "krok": {
+    "bron": 5,
+    "Luck": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_zwykly_deskarz.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_zwykly_deskarz",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://104467570088386",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.08,
+     0.0
+    ],
+    "rot": [
+     63.0,
+     180.0,
+     90.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Deskarz",
+   "set_en": "Snowboarder",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_zwykly_deskarz",
+    "nazwa": "Łuk z Deski",
+    "set": "Deskarz",
+    "klasa": "zwiadowca",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {
+     "Cieciwa_Gora": {
+      "pos": [
+       0.0,
+       0.8725,
+       -0.2953
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Dol": {
+      "pos": [
+       0.0,
+       -0.8824,
+       -0.2955
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+     },
+     "Cieciwa_Srodek": {
+      "pos": [
+       0.0,
+       0.0,
+       -0.2954
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+     }
+    },
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "cieciwa": {
+     "siatka": "Cieciwa",
+     "stan": "spoczynek: prosta",
+     "promien": 0.013,
+     "punkty": {
+      "Cieciwa_Gora": [
+       0.0,
+       0.8725,
+       -0.2953
+      ],
+      "Cieciwa_Dol": [
+       0.0,
+       -0.8824,
+       -0.2955
+      ],
+      "Cieciwa_Srodek": [
+       0.0,
+       0.0,
+       -0.2954
+      ]
+     },
+     "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+     "kolor": "2A2230",
+     "swieci": false
+    }
+   }
+  },
+  {
    "id": "gory_rzadki_wspinacz",
    "nazwa": "Łuk z Karabinków",
    "nazwa_en": "Carabiner Bow",

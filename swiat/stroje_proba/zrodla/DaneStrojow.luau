@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 003318b40f75.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 823650d70925.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "003318b40f75"
+D.skrot = "823650d70925"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -662,6 +662,7 @@ D.klasy["zwiadowca"] = {
 				"pustynia_rzadki_wydmy",
 				"pustynia_epik_cierniogon",
 				"pustynia_legenda_sfinks",
+				"gory_zwykly_deskarz",
 				"gory_rzadki_wspinacz",
 				"gory_epik_skalnik",
 				"gory_legenda_yeti",
@@ -3288,6 +3289,22 @@ D.przedmioty["pustynia_legenda_sfinks"] = {
 	},
 }
 D.przedmioty["pustynia_legenda_sfinks"].segmenty = {}
+D.przedmioty["gory_zwykly_deskarz"] = {
+	nazwa = "Board Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_zwykly_deskarz",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 63, 180, 90 } },
+	},
+}
+D.przedmioty["gory_zwykly_deskarz"].segmenty = {}
 D.przedmioty["gory_rzadki_wspinacz"] = {
 	nazwa = "Carabiner Bow",
 	slot = "Weapon",

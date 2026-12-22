@@ -375,6 +375,13 @@ return {
 			{ id = "gory_zwykly_baca_pas", nazwa = "Highland Herder Double Buckle Belt", slot = "Belt" },
 			{ id = "gory_zwykly_baca_buty", nazwa = "Highland Herder Moccasins", slot = "Boots" },
 		} },
+		{ id = "gory_zwykly_deskarz", nazwa = "Snowboarder", klasa = "Scout", kraina = "gory", rzadkosc = "common", poziom = 41, przedmioty = {
+			{ id = "gory_zwykly_deskarz_helm", nazwa = "Snowboarder Pompom Beanie & Goggles", slot = "Helmet" },
+			{ id = "gory_zwykly_deskarz_klata", nazwa = "Snowboarder Baggy Hoodie", slot = "Chest" },
+			{ id = "gory_zwykly_deskarz_rekawice", nazwa = "Snowboarder Fluffy Cuff Gloves", slot = "Gloves" },
+			{ id = "gory_zwykly_deskarz_pas", nazwa = "Snowboarder Sticker Belt", slot = "Belt" },
+			{ id = "gory_zwykly_deskarz_buty", nazwa = "Snowboarder Strap Boots", slot = "Boots" },
+		} },
 		{ id = "gory_rzadki_ratownik", nazwa = "Summit Rescuer", klasa = "Warrior", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
 			{ id = "gory_rzadki_ratownik_helm", nazwa = "Summit Rescue Headlamp Helmet", slot = "Helmet" },
 			{ id = "gory_rzadki_ratownik_klata", nazwa = "Summit Rescue Paw Jacket", slot = "Chest" },

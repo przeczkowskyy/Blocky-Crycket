@@ -1,0 +1,22 @@
+{
+ "gory_zwykly_deskarz_helm": {
+  "Helm": 4696,
+  "Pompon": 1144
+ },
+ "gory_zwykly_deskarz_klata": {
+  "Klata": 4132,
+  "Poly": 960,
+  "Rekaw_Gora": 1000,
+  "Rekaw": 568
+ },
+ "gory_zwykly_deskarz_rekawice": {
+  "Rekawica": 2366
+ },
+ "gory_zwykly_deskarz_pas": {
+  "Pas": 2270
+ },
+ "gory_zwykly_deskarz_buty": {
+  "But_Golen": 636,
+  "But_Stopa": 952
+ }
+}

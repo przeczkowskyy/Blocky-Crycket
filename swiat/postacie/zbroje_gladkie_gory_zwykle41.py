@@ -19,7 +19,13 @@ Nowe bryły (do użycia w następnych setach — nie zależą od konkretnej zbro
 - `karnet(...)` — plakietka na smyczy (góra z uszami kota i trzy kreski), `torebka(...)` — nerka z klapą i zatrzaskiem,
 - `zeby(...)` — ząbkowany szlak (trójkąty wzoru norweskiego) po obwodzie bryły, `kropka(...)` — płaska kropka wzoru,
   `prazki(...)` — pionowe prążki ściągacza, `pompon(...)` — puchaty pompon, `_rowne_katy(K, u, ile)` — równy podział obwodu `Skos`,
-- `stopa(...)` — stopa buta z pierścieni [(z, pół szerokości, spód, wierzch)] i `wierzch(x, z)` do pasków w poprzek stopy.
+- `stopa(...)` — stopa buta z pierścieni [(z, pół szerokości, spód, wierzch)] i `wierzch(x, z)` do pasków w poprzek stopy
+  (`pasek_stopy`), `naklejka(...)` — okrągła naklejka ze znakiem (góra, słońce, łapka),
+- `Szpic` — skorupa `Skos` z czubkiem przechylonym także w bok, `ObwodSkosu(K, y)` — obwód takiej skorupy z wywołaniem jak `Obwod`
+  (te same szlaki na czapce, swetrze i rękawie),
+- `zygzak(...)`, `gwiazda(...)` (ośmioramienna, norweska) i `_gwiazdy(...)` (szlak gwiazd z rombami), `przerywana(...)` — ścieg,
+- `warkocz(...)` — ścieg warkoczowy V nad V, `kubek(...)` — emaliowany kubek z kakao, piankami i uchem.
+Szlaki zamknięte wokół bryły muszą mieć zaślepione końce (SZP): otwarte pierścienie dają fałszywe trafienia w kontroli spoczynku.
 
 Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_zwykly_narciarz (tak samo _deskarz i _kakao)
 """
@@ -221,12 +227,12 @@ def kropka(S, p, nrm, r, ton, gr=0.014, segm=6, wpust=0.030):
     return loft(S, [_dod(p, N, -wpust), _dod(p, N, gr)], r, r, ton, n=2.0, segm=segm, szer=_uklad(N)[1], konce=SZP, bez_decymacji=True)
 
 
-def prazki(S, ob, y0, y1, ile, ton, w=0.014, gr=0.014, wys=0.004, od=0.0, do=1.0, segm=4):
+def prazki(S, ob, y0, y1, ile, ton, w=0.014, gr=0.014, wys=0.004, od=0.0, do=1.0, segm=4, konce=SZP):
     """Pionowe prążki ściągacza, równo po obwodzie `ob`."""
     cz = []
     for i in range(ile):
         q = ob.L * (od + (do - od) * (i + 0.5) / ile)
-        cz.append(loft(S, [ob.punkt(q, wys, y0), ob.punkt(q, wys, y1)], w, gr, ton, n=2.0, segm=segm, szer=ob.styczna(q), konce=SZP, bez_decymacji=True))
+        cz.append(loft(S, [ob.punkt(q, wys, y0), ob.punkt(q, wys, y1)], w, gr, ton, n=2.0, segm=segm, szer=ob.styczna(q), konce=konce, bez_decymacji=True))
     return cz
 
 
@@ -751,10 +757,11 @@ PK = {"k": "FFD7A3", "kj": "FFF6E4", "kd": "F6C48C", "kc": "E0A56E",            
       "r": "C23F38", "rj": "DB5D4C", "rd": "932D36", "rc": "5E2230", "u": "F0A09C",                        # czerwień, bordowe wnętrze, uszy
       "w": "FFFFFF", "f": "FFF3E2", "fm": "FAD9B4", "fd": "E8B68A",                                        # futro kołnierza, pompon
       "l": "935F42", "lj": "BA855C", "ld": "673F34", "lc": "472C2D", "s": "B3BBC8", "sj": "E8EDF3", "sd": "7A8398",      # skóra, stal
-      "o": "CB9C62", "oj": "EBC88E", "od": "966A44",                                                       # sznurek
+      "o": "C08F58", "oj": "E2BC80", "od": "8A5E3E",                                                       # sznurek
       "b": "6CBCEC", "bj": "B6E4FC", "bd": "4688C2", "c": "7C4531", "cj": "9C6246"}                          # kubek i kakao
 K_ = ZestawZwykly("gory_zwykly_kakao", "Czarodziej Kakao", "mag", _arkusz("gory_zwykly_kakao"), PK, "FFFFFF", "FFFFFF", uszy="k")
 KREMW, CZERW, FUTRO, SZNUR = tr("k"), tr("r"), ("w", "f", "fm", "fd"), tr("o")
+WELNA = ("k", None, "kd")                                            # krem bez jasnych plam (na stożku czapki światło robi swoje)
 BEZ_KONCOW = ("brak", "brak")
 
 
@@ -804,7 +811,7 @@ class ObwodSkosu:
 def zygzak(S, pkt, ile, h, ton, r=0.020, gr=0.014, segm=4):
     """Zygzak wzoru norweskiego jako jedna nitka: pkt(u, v) → punkt na powierzchni (u 0–1 wzdłuż szlaku, v = odchyłka w górę),
     `ile` = ząbków, h = pół wysokości, r / gr = pół grubości nitki w górę i na zewnątrz."""
-    return loft(S, [pkt(i / (2.0 * ile), h if i % 2 else -h) for i in range(2 * ile + 1)], r, gr, ton, n=2.0, segm=segm, szer=(0, 1, 0), konce=BEZ_KONCOW, bez_decymacji=True)
+    return loft(S, [pkt(i / (2.0 * ile), h if i % 2 else -h) for i in range(2 * ile + 1)], r, gr, ton, n=2.0, segm=segm, szer=(0, 1, 0), konce=SZP, bez_decymacji=True)
 
 
 def _po_obwodzie(ob, y, wys=0.004):
@@ -838,7 +845,7 @@ def _gwiazdy(S, ob, y, ile, r, ton, romb=0.0, faza=0.0, pomin=None, wys=0.008):
 
 def przerywana(S, ob, y, ile, tony, r=0.016, gr=0.012, wys=0.002):
     """Przerywana linia ściegu: jedna nitka z odcinkami na zmianę w dwóch tonach (kreska i tło)."""
-    return pasma(loft(S, [ob.punkt(ob.L * i / ile, wys, y) for i in range(ile + 1)], r, gr, tony[1], n=2.0, segm=4, szer=(0, 1, 0), konce=BEZ_KONCOW, bez_decymacji=True),
+    return pasma(loft(S, [ob.punkt(ob.L * i / ile, wys, y) for i in range(ile + 1)], r, gr, tony[1], n=2.0, segm=4, szer=(0, 1, 0), konce=SZP, bez_decymacji=True),
                  [tony[i % 2] for i in range(ile)])
 
 
@@ -882,8 +889,8 @@ def kubek(S, gora, r, h, tony, kakao, pianki, przechyl=16.0, ucho=1.0, segm=18):
     return cz, lok
 
 
-CZUB = [(-0.004, 16, 0.0, 0.80, 0.72, 3.3), (0.0, 16, 0.0, 1.05, 0.97, 3.3), (0.03, 16, 0.0, 1.095, 1.015, 3.3), (0.11, 15.5, 0.0, 1.100, 1.020, 3.3), (0.40, 13, 0.0, 1.085, 1.005, 3.2),
-        (0.47, 12.5, 0.0, 1.065, 0.985, 3.1), (0.62, 12, 0.01, 0.995, 0.925, 2.9), (0.80, 12, 0.03, 0.885, 0.825, 2.7), (0.99, 13, 0.065, 0.750, 0.700, 2.5), (1.18, 15, 0.120, 0.605, 0.570, 2.4),
+CZUB = [(-0.004, 16, 0.0, 0.80, 0.72, 3.3), (0.0, 16, 0.0, 1.05, 0.97, 3.3), (0.03, 16, 0.0, 1.095, 1.015, 3.3), (0.11, 15.5, 0.0, 1.100, 1.022, 3.4), (0.40, 13, 0.0, 1.100, 1.022, 3.4),
+        (0.48, 12.5, 0.0, 1.090, 1.012, 3.4), (0.62, 12, 0.01, 1.045, 0.975, 3.2), (0.80, 12, 0.03, 0.920, 0.865, 2.8), (0.99, 13, 0.065, 0.760, 0.710, 2.5), (1.18, 15, 0.120, 0.605, 0.570, 2.4),
         (1.33, 18, 0.185, 0.480, 0.455, 2.3), (1.46, 23, 0.260, 0.370, 0.355, 2.2), (1.58, 30, 0.340, 0.275, 0.268, 2.1), (1.68, 38, 0.425, 0.205, 0.200, 2.0), (1.76, 44, 0.505, 0.150, 0.150, 2.0)]
 
 
@@ -892,7 +899,7 @@ def kakao_helm():
     czubek przechylony w bok od broni i pompon; nauszniki i kark w pasy, bordowe wnętrze."""
     S = "Helm"
     K, T = Szpic((0, 2.77, 0.06), CZUB), Skos((0, 2.325, -0.17), KARK41)
-    cz = [pasma(K.bryla(S, "k", [{"ny": [-1.01, -0.72], "ton": "rc"}], segm=24), [None, "kd"] + [CZERW] * 2 + [KREMW] * 4 + [CZERW] + [KREMW] * 5, jasny=[0.66, 1.01], cien=[-1.01, -0.15]),
+    cz = [pasma(K.bryla(S, "k", [{"ny": [-1.01, -0.72], "ton": "rc"}], segm=24), [None, "kd"] + [CZERW] * 2 + [WELNA] * 4 + [CZERW] + [WELNA] * 5, jasny=[0.72, 1.01], cien=[-1.01, -0.15]),
           pasma(T.bryla(S, "k", [{"ny": [-1.01, -0.70], "ton": "rc"}], segm=24), [CZERW] * 3 + [KREMW, CZERW, KREMW, KREMW], jasny=[0.72, 1.01], cien=[-1.01, -0.5])]
     # szlaki
     O1, O2, O3 = ObwodSkosu(K, 0.255), ObwodSkosu(K, 1.085), ObwodSkosu(K, 0.70)
@@ -901,10 +908,10 @@ def kakao_helm():
     cz.append(przerywana(S, ObwodSkosu(K, 0.505), 0.505, 44, ("r", "k"), r=0.018))
     cz.append(przerywana(S, ObwodSkosu(K, 0.935), 0.935, 32, ("r", "k"), r=0.018))
     for s0 in (O3.L / 2.0, 0.0):
-        cz += gwiazda(S, lambda u, v, w, s0=s0: O3.punkt(s0 + u, w, 0.720 + v), 0.205, "r", wys=0.010, gr=0.018)
+        cz += gwiazda(S, lambda u, v, w, s0=s0: O3.punkt(s0 + u, w, 0.715 + v), 0.235, "r", wys=0.010, gr=0.020, w=0.205)
         for zn in (1, -1):
-            p = O3.punkt(s0 + zn * 0.315, 0.0, 0.70)
-            cz.append(kropka(S, p, _rozn(O3.punkt(s0 + zn * 0.315, 0.1, 0.70), p), 0.052, "r", gr=0.016, segm=4))
+            p = O3.punkt(s0 + zn * 0.355, 0.0, 0.70)
+            cz.append(kropka(S, p, _rozn(O3.punkt(s0 + zn * 0.355, 0.1, 0.70), p), 0.052, "r", gr=0.016, segm=4))
     for zn in (0.25, 0.75):                                          # mniejsze gwiazdy na bokach
         cz += gwiazda(S, lambda u, v, w, s0=O3.L * zn: O3.punkt(s0 + u, w, 0.715 + v), 0.165, "r", wys=0.010, gr=0.018)
     # prążki czubka i pompon
@@ -922,7 +929,7 @@ def kakao_helm():
     for lus in (False, True):
         L = [nausznik(S, 0.985, 2.055, 3.02, 0.075, 0.440, 0.060, [("rc", "rc", "rc")] * 6, segm=12),
              nausznik(S, 1.055, 2.000, 3.02, 0.010, 0.460, 0.064, [CZERW, CZERW, CZERW, KREMW, CZERW, KREMW, KREMW, KREMW, CZERW], segm=16)]
-        L.append(zygzak(S, lambda u, v: (1.121, 2.680 + v, -0.385 + 0.790 * u), 5, 0.046, "r", r=0.026, gr=0.014))
+        L.append(zygzak(S, lambda u, v: (1.119, 2.680 + v, -0.300 + 0.620 * u), 4, 0.046, "r", r=0.026, gr=0.014))
         cz += [lustro(v) for v in L] if lus else L
     return K_.rzecz("helm", "Wełniana Czapka-Szpic z Pomponem", "Hot Cocoa Wizard Pompom Stocking Hat", _pole(0), {S: _s("Head", 6000)}, cz, {}, {}, None, uszy=K_.uszy,
                     okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
@@ -934,16 +941,14 @@ def kakao_klata():
     S, SD, SG, SR = "Klata", "Poly", "Rekaw_Gora", "Rekaw"
     W = (1.085, 1.425)
     Y = [0.860, 0.875, 0.980, W[0], 1.250, W[1], 1.550, 1.690, 1.87]
-    O = Oslona(Y=Y, A=[0.822, 0.842, 0.846, 0.844, 0.842, 0.838, 0.828, 0.800, 0.70], B=[0.700, 0.720, 0.726, 0.726, 0.724, 0.716, 0.700, 0.665, 0.57], C=[0.008] * 9,
+    O = Oslona(Y=Y, A=[0.816, 0.834, 0.837, 0.835, 0.833, 0.830, 0.822, 0.796, 0.70], B=[0.692, 0.711, 0.716, 0.715, 0.713, 0.706, 0.692, 0.660, 0.57], C=[0.008] * 9,
                N=[6.0, 6.0, 5.6, 5.2, 4.8, 4.4, 4.0, 3.6, 3.2], ile=2)
     O.ys = list(Y)
     cz = [O.bryla(S, "k", [{"y": [W[0], W[1]], "ton": "r"}, {"ny": [-1.01, -0.6], "ton": "kd"}, {"y": [1.70, 2.0], "ton": "rc"}], segm=28, konce=SZP)]
     ob = Obwod(O, 1.255)
-    cz += _gwiazdy(S, ob, 1.255, 12, 0.150, "kj", romb=0.036)
+    cz += _gwiazdy(S, ob, 1.255, 11, 0.152, "kj", romb=0.038, faza=0.5)
     for y in (1.018, 1.492):
-        cz.append(zygzak(S, _po_obwodzie(ob, y), 22, 0.034, "r", r=0.021, gr=0.015))
-    for y, e in ((W[0], 1), (W[1], -1)):                             # kremowe nitki przy brzegach pasa
-        cz.append(loft(S, [ob.punkt(ob.L * i / 28.0, 0.002, y + 0.026 * e) for i in range(29)], 0.009, 0.010, "kj", n=2.0, segm=4, szer=(0, 1, 0), konce=BEZ_KONCOW, bez_decymacji=True))
+        cz.append(zygzak(S, _po_obwodzie(ob, y), 18, 0.036, "r", r=0.022, gr=0.015))
     # futrzany kołnierz
     PT = po_lamanej([(0.0, 1.500, 0.840), (0.150, 1.575, 0.885), (0.36, 1.660, 0.905), (0.63, 1.735, 0.835), (0.90, 1.800, 0.545), (1.000, 1.838, 0.09), (0.955, 1.852, -0.38), (0.735, 1.852, -0.715),
                      (0.38, 1.852, -0.850), (0.0, 1.852, -0.865)])
@@ -951,15 +956,15 @@ def kakao_klata():
     def kr(u):
         x, y, z = PT(2 * u if u <= 0.5 else 2 - 2 * u)
         return (x if u <= 0.5 else -x, y, z)
-    cz += kozuch(S, kr, 20, lambda u: 0.108 + 0.022 * min(1.0, 6 * min(u, 1 - u)), FUTRO, random.Random(3), zew=lambda u: (kr(u)[0], 0.0, kr(u)[2] * 1.2), rzedy=(-26.0, 34.0), przod=(0, 1, 0), segm=6, n=4,
-                 wal=0.92, ile_walu=31, zamkniety=True, odsun=0.46, guz=0.72)
+    cz += kozuch(S, kr, 18, lambda u: 0.108 + 0.022 * min(1.0, 6 * min(u, 1 - u)), FUTRO, random.Random(3), zew=lambda u: (kr(u)[0], 0.0, kr(u)[2] * 1.2), rzedy=(-26.0, 34.0), przod=(0, 1, 0), segm=6, n=4,
+                 wal=0.92, ile_walu=25, zamkniety=True, odsun=0.46, guz=0.72)
     # --- dół swetra: czerwony pas z zygzakiem i prążkowany ściągacz
-    P = Oslona(Y=[0.455, 0.470, 0.545, 0.560, 0.575, 0.690, 0.790, 0.865], A=[0.830, 0.858, 0.858, 0.832, 0.856, 0.838, 0.805, 0.80], B=[0.768, 0.796, 0.795, 0.768, 0.788, 0.748, 0.705, 0.69],
+    P = Oslona(Y=[0.455, 0.470, 0.545, 0.560, 0.575, 0.690, 0.790, 0.865], A=[0.824, 0.850, 0.850, 0.824, 0.848, 0.830, 0.803, 0.80], B=[0.760, 0.786, 0.785, 0.756, 0.777, 0.737, 0.703, 0.69],
                C=[-0.018] * 8, N=[4.8] * 4 + [5.2] * 4, ile=2)
     P.ys = list(P.Y)
     cz.append(P.bryla(SD, "k", [{"y": [0.572, 0.70], "ton": "r"}, {"y": [0.545, 0.575], "ton": "rd"}, {"ny": [0.5, 1.01], "y": [0.4, 0.56], "ton": "kj"}, {"ny": [-1.01, -0.9], "ton": "rc"}], segm=28, konce=SZP))
-    cz += prazki(SD, Obwod(P, 0.510), 0.478, 0.542, 30, "kc", w=0.012, gr=0.012)
-    cz.append(zygzak(SD, _po_obwodzie(Obwod(P, 0.625), 0.625), 21, 0.030, "kj", r=0.020, gr=0.015))
+    cz += prazki(SD, Obwod(P, 0.510), 0.478, 0.542, 26, "kc", w=0.013, gr=0.013, konce=BEZ_KONCOW)
+    cz.append(zygzak(SD, _po_obwodzie(Obwod(P, 0.625), 0.625), 18, 0.030, "kj", r=0.020, gr=0.015))
     # --- rękawy
     G = OslonaX(0.86, Y=[1.335, 1.350, 1.425, 1.550, 1.670, 1.76, 1.90], A=[0.340, 0.372, 0.374, 0.370, 0.358, 0.328, 0.24], B=[0.340, 0.372, 0.374, 0.370, 0.358, 0.328, 0.24], C=[0.0] * 7, N=[2.6] * 7, ile=2)
     G.ys = list(G.Y)
@@ -973,7 +978,7 @@ def kakao_klata():
     M = OslonaX(0.86, Y=[1.050, 1.065, 1.150, 1.165], A=[0.300, 0.330, 0.330, 0.30], B=[0.300, 0.330, 0.330, 0.30], C=[0.0] * 4, N=[2.6] * 4, ile=2)
     M.ys = list(M.Y)
     cz.append(M.bryla(SR, "k", [{"ny": [0.4, 1.01], "ton": "kj"}, {"ny": [-1.01, -0.4], "ton": "kd"}], segm=16, konce=SZP))
-    cz += prazki(SR, Obwod(M, 1.105), 1.070, 1.140, 14, "kc", w=0.012, gr=0.012)
+    cz += prazki(SR, Obwod(M, 1.105), 1.070, 1.140, 14, "kc", w=0.013, gr=0.013, konce=BEZ_KONCOW)
     return K_.rzecz("klata", "Gruby Sweter we Wzory", "Hot Cocoa Wizard Snowflake Sweater", _pole(1),
                     {S: _s("UpperTorso", 5000), SD: _s("LowerTorso", 1400), SG: _s("LeftUpperArm", 1200, para="x"), SR: _s("LeftLowerArm", 800, para="x")}, cz, {}, {}, None, **KLATA_KW)
 
@@ -996,8 +1001,8 @@ def kakao_rekawice():
         cz.append(klebek(S, (RX + 0.335 * zn, 0.835, 0.075), 0.140, ("rj", "r", "r", "rd"), (0.86, 1.34, 1.0), segm=10, n=6))
     M = OslonaX(RX, Y=[0.985, 1.000, 1.060, 1.120, 1.140], A=[0.290, 0.328, 0.338, 0.330, 0.285], B=[0.275, 0.312, 0.322, 0.314, 0.272], C=[0.0] * 5, N=[2.6] * 5, ile=2)
     M.ys = list(M.Y)
-    cz.append(M.bryla(S, "k", [{"ny": [0.4, 1.01], "ton": "kj"}, {"ny": [-1.01, -0.4], "ton": "kd"}], segm=18, konce=SZP))
-    cz += prazki(S, Obwod(M, 1.060), 1.004, 1.118, 16, "kc", w=0.013, gr=0.013)
+    cz.append(M.bryla(S, "k", [{"ny": [0.4, 1.01], "ton": "kj"}, {"ny": [-1.01, -0.4], "ton": "kd"}, {"ny": [0.96, 1.01], "ton": "rc"}], segm=18, konce=SZP))
+    cz += prazki(S, Obwod(M, 1.060), 1.004, 1.118, 16, "kc", w=0.014, gr=0.014, konce=BEZ_KONCOW)
     return K_.rzecz("rekawice", "Jednopalczaste Rękawice w Warkocze", "Hot Cocoa Wizard Cable-Knit Mittens", _pole(2), {S: _s("LeftHand", 2400, para="x")}, cz, {}, {}, None,
                     zakrywa=SZ.DLONIE_ZAKRYWA)
 
@@ -1023,7 +1028,8 @@ def kakao_pas():
     # sznurek przez pas i węzeł
     s = s0 + 0.545
     for d, e in ((-0.034, 0.010), (0.034, -0.014)):
-        cz.append(lina(S, [ob.punkt(s + d + e * f, w, y) for f, w, y in ((0, 0.0, Y1 + 0.050), (0, 0.046, Y1 + 0.036), (0.5, 0.072, Y1 - 0.030), (1, 0.074, YS), (1, 0.074, Y0), (0, 0.082, Y0 - 0.050))], 0.034, SZNUR, segm=6))
+        kk = po_lamanej([ob.punkt(s + d + e * f, w, y) for f, w, y in ((0, 0.0, Y1 + 0.050), (0, 0.046, Y1 + 0.036), (0.5, 0.072, Y1 - 0.030), (1, 0.074, YS), (1, 0.074, Y0), (0, 0.082, Y0 - 0.050))])
+        cz.append(lina(S, [kk(i / 15.0) for i in range(16)], 0.036, SZNUR, przeplatka="od", segm=6, co=3))
     q = ob.punkt(s, 0.090, Y0 - 0.055)
     cz.append(klebek(S, q, 0.070, ("oj", "o", "o", "od"), (1.15, 0.86, 0.95), segm=10, n=5))
     cz.append(loft(S, [_dod(q, v) for v in ((-0.072, 0.030, 0.030), (-0.020, 0.008, 0.074), (0.040, -0.022, 0.066), (0.078, -0.040, 0.014))], 0.022, 0.020, "oj", n=2.0, segm=6, szer=(0, 1, 0), konce=SZP, bez_decymacji=True,
@@ -1048,14 +1054,14 @@ def kakao_buty():
     M = OslonaX(BX, Y=[0.415, 0.430, 0.500, 0.565, 0.585], A=[0.262, 0.294, 0.302, 0.296, 0.262], B=[0.262, 0.294, 0.302, 0.296, 0.262], C=[0.0] * 5, N=[2.8] * 5, ile=2)
     M.ys = list(M.Y)
     cz.append(M.bryla(SG, "k", [{"ny": [0.4, 1.01], "ton": "kj"}, {"ny": [-1.01, -0.4], "ton": "kd"}, {"ny": [0.93, 1.01], "ton": "rc"}], segm=18, konce=SZP))
-    cz += prazki(SG, Obwod(M, 0.500), 0.434, 0.562, 14, "kc", w=0.013, gr=0.013)
-    st, wi = stopa(SS, [(-0.325, 0.170, 0.075, 0.235), (-0.285, 0.262, 0.030, 0.310), (-0.130, 0.296, 0.012, 0.365), (0.150, 0.306, 0.010, 0.388), (0.395, 0.316, 0.010, 0.384), (0.440, 0.317, 0.010, 0.380),
-                        (0.580, 0.315, 0.010, 0.358), (0.620, 0.312, 0.010, 0.350), (0.655, 0.306, 0.010, 0.340), (0.745, 0.272, 0.014, 0.300), (0.810, 0.212, 0.030, 0.246), (0.845, 0.130, 0.065, 0.190)],
+    cz += prazki(SG, Obwod(M, 0.500), 0.434, 0.562, 14, "kc", w=0.013, gr=0.013, konce=BEZ_KONCOW)
+    st, wi = stopa(SS, [(-0.325, 0.170, 0.075, 0.235), (-0.285, 0.262, 0.030, 0.310), (-0.130, 0.296, 0.012, 0.365), (0.150, 0.306, 0.010, 0.388), (0.450, 0.317, 0.010, 0.380), (0.490, 0.317, 0.010, 0.375),
+                        (0.645, 0.307, 0.010, 0.343), (0.685, 0.297, 0.010, 0.330), (0.722, 0.284, 0.012, 0.314), (0.770, 0.256, 0.018, 0.284), (0.810, 0.212, 0.030, 0.246), (0.845, 0.130, 0.065, 0.190)],
                    "r", [], n=2.7, segm=18)
     cz.append(pasma(st, [CZERW, CZERW, KREMW, KREMW, CZERW, KREMW, CZERW, KREMW, CZERW, CZERW, CZERW], jasny=[0.80, 1.01], cien=[-1.01, -0.25]))
-    cz.append(loft(SS, [wi(0.313 * math.sin(math.pi / 2 * (i - 7) / 7.0), 0.510 + (0.034 if i % 2 else -0.034), 0.004) for i in range(15)], 0.020, 0.014, "r", n=2.0, segm=4, szer=(0, 0, 1), konce=BEZ_KONCOW,
+    cz.append(loft(SS, [wi(0.313 * math.sin(math.pi / 2 * (i - 6) / 6.0), 0.567 + (0.040 if i % 2 else -0.040), 0.004) for i in range(13)], 0.022, 0.014, "r", n=2.0, segm=4, szer=(0, 0, 1), konce=BEZ_KONCOW,
                    bez_decymacji=True))
-    for x, z, a in ((-0.095, 0.735, 0.062),):
+    for x, z, a in ((-0.085, 0.765, 0.055),):
         cz.append(blask(SS, wi(x, z, 0.0), (-0.25, 0.80, 0.55), a, 0.024, "rj", obrot=10, gr=0.008))
     cz.append(loft(SS, [(BX, 0.020, z) for z in (-0.290, -0.240, 0.20, 0.60, 0.720, 0.775)], [0.170, 0.235, 0.268, 0.276, 0.232, 0.150], 0.024, "rc", n=3.0, segm=10, szer=(1, 0, 0), konce=SZP, bez_decymacji=True))
     return K_.rzecz("buty", "Wełniane Skarpety z Mankietem", "Hot Cocoa Wizard Wool Socks", _pole(4), {SG: _s("LeftLowerLeg", 1300, para="x"), SS: _s("LeftFoot", 1600, para="x")}, cz, {}, {}, None,

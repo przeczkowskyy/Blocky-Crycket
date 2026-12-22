@@ -963,6 +963,197 @@
    "ikona_roblox": "rbxassetid://140574953394055"
   },
   {
+   "id": "gory_zwykly_deskarz_helm",
+   "nazwa": "Czapka z Pomponem i Gogle",
+   "opis": "zbroja gładka Deskarz (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1800,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Dexterity": 10
+   },
+   "krok": {
+    "Luck": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_deskarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_deskarz_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_deskarz_helm",
+   "nazwa_en": "Snowboarder Pompom Beanie & Goggles",
+   "rzadkosc": "common",
+   "set": "Deskarz",
+   "set_en": "Snowboarder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://131839102828505"
+  },
+  {
+   "id": "gory_zwykly_deskarz_klata",
+   "nazwa": "Luźna Bluza z Kapturem",
+   "opis": "zbroja gładka Deskarz (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 15
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_deskarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_deskarz_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_deskarz_klata",
+   "nazwa_en": "Snowboarder Baggy Hoodie",
+   "rzadkosc": "common",
+   "set": "Deskarz",
+   "set_en": "Snowboarder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://95910657769631"
+  },
+  {
+   "id": "gory_zwykly_deskarz_rekawice",
+   "nazwa": "Grube Rękawice z Futerkiem",
+   "opis": "zbroja gładka Deskarz (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_deskarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_deskarz_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_deskarz_rekawice",
+   "nazwa_en": "Snowboarder Fluffy Cuff Gloves",
+   "rzadkosc": "common",
+   "set": "Deskarz",
+   "set_en": "Snowboarder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://134630238884990"
+  },
+  {
+   "id": "gory_zwykly_deskarz_pas",
+   "nazwa": "Pas z Naklejkami",
+   "opis": "zbroja gładka Deskarz (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_deskarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_deskarz_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_deskarz_pas",
+   "nazwa_en": "Snowboarder Sticker Belt",
+   "rzadkosc": "common",
+   "set": "Deskarz",
+   "set_en": "Snowboarder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://100619994886704"
+  },
+  {
+   "id": "gory_zwykly_deskarz_buty",
+   "nazwa": "Buty Snowboardowe",
+   "opis": "zbroja gładka Deskarz (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_deskarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_deskarz_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_deskarz_buty",
+   "nazwa_en": "Snowboarder Strap Boots",
+   "rzadkosc": "common",
+   "set": "Deskarz",
+   "set_en": "Snowboarder",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://76001802167095"
+  },
+  {
    "id": "gory_rzadki_wspinacz_helm",
    "nazwa": "Kask z Goglami",
    "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
