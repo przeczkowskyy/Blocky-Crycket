@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T09:48:23+01:00",
+ "aktualizacja": "2026-12-22T10:25:34+01:00",
  "prace": [
   {
    "id": "przeglad-telefon",
    "tytul": "Przegląd gry na telefonie: okna, płynność, drobne błędy",
    "stan": "w_toku",
+   "etap": "poprawki zrobione, publikacja po bezczynnosci",
    "start": "2026-12-22T09:48:23+01:00",
-   "koniec_szacowany": "2026-12-22T11:48:23+01:00",
-   "aktualizacja": "2026-12-22T09:48:23+01:00",
+   "koniec_szacowany": "2026-12-22T11:30:00+01:00",
+   "aktualizacja": "2026-12-22T10:25:34+01:00",
    "obszary": [
     "studio:StarterGui"
    ],
