@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T23:28:54+01:00",
+ "aktualizacja": "2026-12-22T23:29:04+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -56,10 +56,10 @@
    "id": "ui-karty-podpowiedzi",
    "tytul": "UI: obrysy kart podpowiedzi i bledy okien",
    "stan": "w_toku",
-   "etap": "Czeka na commit sesji 3 (nazwy questow)",
+   "etap": "Nazwy questow: poprawka i proba",
    "start": "2026-12-22T17:44:23+01:00",
-   "koniec_szacowany": "2026-12-22T20:05:45+01:00",
-   "aktualizacja": "2026-12-22T18:35:45+01:00",
+   "koniec_szacowany": "2026-12-23T00:09:04+01:00",
+   "aktualizacja": "2026-12-22T23:29:04+01:00",
    "obszary": [
     "src/client/ObrysyOkienClient.client.luau",
     "src/client/PodpowiedzPrzedmiotu.luau",
