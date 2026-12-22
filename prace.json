@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T00:41:03+01:00",
+ "aktualizacja": "2026-12-23T00:41:05+01:00",
  "prace": [
   {
    "id": "drzewko-okno",
@@ -16,21 +16,6 @@
     "src/client/SkillTreeClient.client.luau",
     "src/client/EquipmentPanelClient.client.luau",
     "swiat/poradnik"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "drzewko-stan",
-   "tytul": "Drzewko: nowe umiejetnosci w walce (serwer stanu)",
-   "stan": "w_toku",
-   "etap": "próby w Play, potem GitHub i sejf",
-   "start": "2026-12-22T23:23:33+01:00",
-   "koniec_szacowany": "2026-12-23T02:00:00+01:00",
-   "aktualizacja": "2026-12-23T00:16:22+01:00",
-   "obszary": [
-    "swiat/stan_gracza",
-    "studio:StanGracza"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
