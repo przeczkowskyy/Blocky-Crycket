@@ -6,8 +6,7 @@ lista budowana w kliencie (src/client/OknoIndeksuClient): sekcje według krain, 
 przedmiotów klasy gracza. Zakładki PETS / ITEMS na dolnej desce okna, licznik zebranych nad listą.
 Ułamki pozycji zmierzone na Okno.png 26.11 (pergamin, X, tabliczka, dolna deska).
 
-Do tego ekran awansu na poziom -> src/gui/Awans.model.json (złota wstęga z napisem LEVEL UP!, wybuch światła, warstwa
-na konfetti; animację robi src/client/AwansClient.client.luau).
+Do tego warstwa awansu na poziom -> src/gui/Awans.model.json (pusta; napis i efekt robi src/client/AwansEfekt.luau).
 
 Użycie: python tools/okno_indeksu_build_gui.py
 """
@@ -93,22 +92,11 @@ def main():
 
 
 def awans():
-    banner = node("Banner", "Frame", {"AnchorPoint": [0.5, 0.5], **ud(0.5, 0.3, 0.5, 0.3), "BackgroundTransparency": 1,
-                                      "Visible": False, "ZIndex": 2}, [
-        node("UIAspectRatioConstraint", "UIAspectRatioConstraint", {"AspectRatio": 2.2, "AspectType": "FitWithinMaxSize",
-                                                                     "DominantAxis": "Width"}),
-        node("UIScale", "UIScale", {"Scale": 1}),
-        node("Glow", "ImageLabel", {"AnchorPoint": [0.5, 0.5], **ud(0.5, 0.42, 0.62, 1.36), "BackgroundTransparency": 1,
-                                    "Image": img("AwansBlask"), "ScaleType": "Fit", "ZIndex": 2}),
-        node("Ribbon", "ImageLabel", {"AnchorPoint": [0.5, 0.5], **ud(0.5, 0.42, 1, 0.66), "BackgroundTransparency": 1,
-                                      "Image": img("AwansWstega"), "ScaleType": "Fit", "ZIndex": 3}),
-        text("Title", (0.22, 0.25, 0.56, 0.3), "LEVEL UP!", WHITE, 64, 4, 4),
-        text("Level", (0.25, 0.74, 0.5, 0.22), "LEVEL 2", GOLD, 48, 4, 4),
-    ])
+    # 23.12.2026 (Paweł: „zrezygnujmy z tego starego banera”): pusta warstwa, napis nad kotem rysuje src/client/AwansEfekt.luau.
+    # Sam ekran musi zostać: gdy go nie ma, stan gracza (KlientStanu, baner.ustap_gui) pokazuje własny baner.
     gui = {"ClassName": "ScreenGui",
            "Properties": {"Enabled": True, "ResetOnSpawn": False, "IgnoreGuiInset": True, "ZIndexBehavior": "Sibling",
-                          "DisplayOrder": 40},
-           "Children": [node("Confetti", "Frame", {**ud(0, 0, 1, 1), "BackgroundTransparency": 1, "ZIndex": 1}), banner]}
+                          "DisplayOrder": 40}}
     out = ROOT / "src/gui/Awans.model.json"
     out.write_text(json.dumps(gui, indent=1, ensure_ascii=False), encoding="utf-8")
     print("ok", out.relative_to(ROOT))

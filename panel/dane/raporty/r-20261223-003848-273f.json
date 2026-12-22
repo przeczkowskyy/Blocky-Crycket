@@ -1,0 +1,23 @@
+{
+ "id": "r-20261223-003848-273f",
+ "tytul": "Awans: krąg światła, skok z obrotem, LEVEL UP! i Diamenty nad kotem",
+ "opis_md": "Awans na poziom wygląda teraz według arkusza Pawła. Stara złota wstęga zniknęła.\n\n- **Kot:** przysiad, skok z pełnym obrotem, lądowanie w obłoczkach i pięść w górze, przodem do kamery.\n- **Wokół kota:** niebieski krąg, kurtyna światła, iskry i konfetti.\n- **Nad kotem:** LEVEL UP! ze strzałką, a pod nim liczba zdobytych Diamentów z ikoną. Kilka poziomów naraz pokazuje sumę.\n- **Dźwięk:** nowy, w stylu starych konsol, równo z ruchem kota. Słychać go na filmie. W grze jeszcze go nie ma, bo wgranie do Roblox czeka na „tak”; na razie gra stary dźwięk.\n\n**Sprawdzone:** próba w Play na komputerze 10/10, 60 klatek na sekundę. Na symulatorze telefonu nagrany jeden awans, napis nie zasłania menu.\n**Niesprawdzone:** pełna próba na telefonie, prawdziwy telefon i awans po prawdziwej walce.\n\nJest w Studio, nieopublikowane. Innym graczom czyjś awans się nie pokazuje.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-23T00:38:48+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/AwansEfekt.luau",
+   "etykieta": "Efekt awansu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

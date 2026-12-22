@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 00:45 · Claude Code u Pawła (awans na poziom)
+- **Polecenia Pawła (23.12, czat, z arkuszem ośmiu klatek):** krąg światła, LEVEL UP! ze strzałką, skok z obrotem, dźwięk retro; potem „zrezygnujmy z tego starego banera” i Diamenty pod napisem.
+- **Co się zmieniło:** po awansie kot skacze i obraca się w kręgu światła, ląduje z pięścią w górze. Nad nim LEVEL UP! ze strzałką, pod spodem „+N” i Diament. Złota wstęga z numerem poziomu usunięta. Opis: [[Okno Index i podpowiedź przedmiotu (propozycja)]].
+- **Bez zmian:** ile Diamentów daje poziom.
+- **Dźwięk:** próba z Higgsfield (0,63 kredytu) dała jedną powtarzaną nutę, więc melodia jest złożona kodem (`tools/awans_dzwiek.py`). **Niewgrany do Roblox**, w grze gra dotychczasowy dźwięk.
+- **Sprawdzone:** próba w Play na komputerze 10/10 (jeden i trzy poziomy naraz, awans w biegu, schowany HUD), 60 klatek na sekundę, konsola bez błędów. Na symulatorze telefonu nagrany jeden awans, napis nie zasłania menu.
+- **Niesprawdzone:** pełna próba na telefonie (przerwana), prawdziwy telefon, awans po prawdziwej walce.
+- **W grze:** jest w Studio, **nieopublikowane**. Filmy z dźwiękiem: raport `r-20261223-003848-273f`.
+- **Pliki:** `src/client/` (nowy `AwansEfekt.luau`, `AwansClient`, `KotRasySwiatClient`), `src/shared/KlipyKota/awans.luau`, `src/gui/Awans.model.json`, `tools/okno_indeksu_build_gui.py`, `tools/awans_dzwiek.py`, `tools/studio/klip_awansu.py`, `tools/studio/proba_awansu.py`, `assets/audio/`, skill `animacje-i-efekty`.
+
 ## 2026-12-22 23:55 · Claude Code u Pawła (Thorn Maul Wilka)
 - **Polecenie Pawła (22.12, czat, z arkuszem ośmiu części efektu):** „przebuduj jego umiejętność o tę referencję jak slima”.
 - **Co się zmieniło:** Cierniowy Wilk ma nowy skok z dwoma cięciami łap i nowe efekty: warkocz pnączy, cierniowe pazury z malinowym brzegiem, rozorana ziemia, korona kolców i wieniec cierni przy krwawieniu. Kamera stoi z boku. Opis: [[Walka v2 — silnik, klasy i umiejętności]].

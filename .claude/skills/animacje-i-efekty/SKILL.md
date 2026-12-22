@@ -58,6 +58,7 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 - **Smuga wzdłuż lotu:** `Orientation = VelocityParallel` i **ujemny** `Squash` (−1). Dodatni spłaszcza w poprzek.
 - **Błysk ze środka:** emiter na `Attachment`. Emiter na części losuje miejsce w jej objętości.
 - **Podgląd w Edit kłamie w dwóch sprawach:** nie pokazał emiterów ciągłych (`Rate`), a cząstki były mniejsze niż w Play. Rozmiar cząstek zatwierdzaj dopiero w Play.
+- **Napis nad postacią rób w `ScreenGui`**, z pozycją liczoną co klatkę ze świata (wzór: `przyklej` w `src/client/AwansEfekt.luau`). `BillboardGui` nie wychodzi na zrzutach ani filmach z Play, więc test przechodzi, a napisu nikt nie widział. W próbie sprawdzaj rozmiar i miejsce napisu na ekranie, nie samo istnienie (awans, 23.12).
 - **Wydanie w toku.** Gdy `Workspace/PetyProba` ma atrybut `Publikacja`, ktoś właśnie publikuje grę. Nie wgrywaj skryptów prób i od razu usuń swój podgląd z `Workspace`, bo poszedłby do graczy. Poczekaj na powrót wersji do prób (`tools/publikacja_bc.py --stan`).
 - **Krata i łuski z płaskich bloków** odstają rogami na małej kuli. Bok poletka do ok. 1/5 średnicy, więcej rzędów, `wysun` −0,1.
 - **Tło efektu w barwach mapy znika.** Zielone drzewo w Lesie i piaskowa piramida na Pustyni były w Play niewidoczne, choć na podglądzie wyglądały dobrze. Weź barwę, której w tej krainie nie ma (różowe drzewo, niebieska piramida).
