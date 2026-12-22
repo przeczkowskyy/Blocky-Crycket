@@ -1054,12 +1054,14 @@ local LICZBA_Z_WALKI: { [string]: (any) -> { string }? } = {
 -- D-320 (Karol 22.12.2026): heksy walki z drzewka mają w oknie postaci własne wiersze „Skill tree: …” — liczby z
 -- atrybutów ST_<stat> serwera drzewka (SkillTreeData.FIGHT); wartości z walki wyżej już je zawierają
 local Z_DRZEWKA: { [string]: { { string } } } = {
-	Strength = { { "BasicHits", "+%s%% basic hit damage" }, { "EnemyArmor", "enemy Armor -%s%%" } },
+	-- Damage, ManaGain, PoisonPower, PoisonStacks, BurnCrit: heksy ścieżek klas (Karol 22.12, tylko z aktywnej ścieżki)
+	Strength = { { "Damage", "+%s%% damage from every hit and skill" }, { "BasicHits", "+%s%% basic hit damage" }, { "EnemyArmor", "enemy Armor -%s%%" } },
 	Constitution = { { "MaxHp", "+%s%% max HP" }, { "NineLives", "heals %s%% HP once, below 35%% HP" } },
 	Intelligence = { { "SpellPower", "+%s%% skill damage" }, { "StartMana", "+%s mana at the start of a fight" },
-		{ "ManaCost", "skills cost %s%% less mana" } },
+		{ "ManaCost", "skills cost %s%% less mana" }, { "ManaGain", "+%s%% mana from every hit" },
+		{ "PoisonPower", "+%s%% poison damage" }, { "PoisonStacks", "poison stacks %s more times" } },
 	Dexterity = { { "Dodge", "+%s%% dodge chance" }, { "CritDamage", "+%s%% crit damage" } },
-	Luck = { { "CritChance", "+%s%% crit chance" } },
+	Luck = { { "CritChance", "+%s%% crit chance" }, { "BurnCrit", "%s%% of your crits set the enemy on fire" } },
 	Armor = { { "ArmorBonus", "+%s%% Armor" }, { "BlockChance", "+%s%% block chance" } },
 }
 local function zDrzewka(stat: string): { string }

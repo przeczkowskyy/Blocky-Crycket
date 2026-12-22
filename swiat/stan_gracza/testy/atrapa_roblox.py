@@ -8,6 +8,7 @@ odroczony: ostrzejszy test ponownego wejścia), dzieci (FindFirstChild / WaitFor
 (delay do kolejki, spawn od razu), os.clock, warn, typeof, require. To NIE jest Roblox — sprawdza logikę skryptu
 i styk z sygnałami, a nie zachowanie silnika Roblox (to robi część B w Studio).
 """
+import json
 import os
 import sys
 
@@ -146,6 +147,7 @@ class Swiat:
             self._guid[0] += 1
             return "serwer-%d-%d" % (id(self) % 10000, self._guid[0])
         http.t.set("GenerateGUID", guid)
+        http.t.set("JSONDecode", lambda _s, tekst: LM.do_luau(json.loads(tekst)))  # sloty z drzewka (22.12.2026)
         self.uslugi = {"Players": self.players, "ReplicatedStorage": self.replicated, "RunService": run, "HttpService": http}
         self.zamkniecie = []
         game = LM.Tabela()

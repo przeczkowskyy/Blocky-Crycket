@@ -18,6 +18,12 @@ SCRIPTS = [  # (rodzic w Studio, nazwa, klasa, plik)
     ('game:GetService("ReplicatedStorage"):WaitForChild("Shared")', "SkillTreeData", "ModuleScript", "src/shared/SkillTreeData.luau"),
     ('game:GetService("ReplicatedStorage"):WaitForChild("Shared")', "SkillTreeIcons", "ModuleScript", "src/shared/SkillTreeIcons.luau"),
     ('game:GetService("ServerScriptService"):WaitForChild("Server")', "SkillTree", "Script", "src/server/SkillTree.server.luau"),
+    # Karol 22.12 (ścieżki klas): moduły okna przed samym oknem — okno bez MapaDrzewka się nie narysuje
+    ('game:GetService("ReplicatedStorage"):WaitForChild("Shared")', "CandyKit", "ModuleScript", "src/shared/CandyKit.luau"),
+    ('game:GetService("StarterPlayer").StarterPlayerScripts:WaitForChild("Client")', "MapaDrzewka", "ModuleScript",
+     "src/client/MapaDrzewka.luau"),
+    ('game:GetService("StarterPlayer").StarterPlayerScripts:WaitForChild("Client")', "ZakladkaUmiejetnosci", "ModuleScript",
+     "src/client/ZakladkaUmiejetnosci.luau"),
     ('game:GetService("StarterPlayer").StarterPlayerScripts:WaitForChild("Client")', "SkillTreeClient", "LocalScript",
      "src/client/SkillTreeClient.client.luau"),
     # testowe 1000 Diamentów na start (TEST, Paweł 15.11)

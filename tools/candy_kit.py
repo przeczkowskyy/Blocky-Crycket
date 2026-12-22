@@ -156,11 +156,11 @@ def luau():
                   "\t\tOkno = { " + ", ".join(rid(f"DrzOkno{i}") for i in range(1, 5)) + " },",
                   f"\t\tPanel = {prost(dd['panel'])},", f"\t\tBaner = {prost(dd['baner'])},", f"\t\tMapa = {prost(dd['mapa'])},",
                   "\t\tHeks = {"]
-        linie += [f"\t\t\t{k} = {rid('DrzHeks' + k)}," for k in ("Bialy", "Niebieski", "Zielony", "Fioletowy", "Zloty", "Szary")]
+        linie += [f"\t\t\t{k} = {rid('DrzHeks' + k)}," for k in ("Bialy", "Niebieski", "Zielony", "Fioletowy", "Zloty", "Szary", "Czerwony")]
         linie += [f"\t\t\tObraz = {{ {hx['obraz'][0]}, {hx['obraz'][1]} }},", f"\t\t\tLicoGora = {hx['lico_gora']},",
                   f"\t\t\tLicoDol = {hx['lico_dol']},", "\t\t},",
                   f"\t\tZakladkaZolta = {rid('DrzZakladkaZolta')},", f"\t\tZakladkaNiebieska = {rid('DrzZakladkaNiebieska')},",
-                  f"\t\tLicznik = {rid('DrzLicznik')},", "\t},",
+                  f"\t\tLicznik = {rid('DrzLicznik')},", f"\t\tGroty = {rid('DrzGroty')},", "\t},",
                   f"\tX = {rid('CandyX')},"]
     # okna Index (makiety 08–09) i sklepu za Robuxy (11): wspólna płyta okna i części (tools/indeks_sklep_candy_czesci.py)
     oj = ROOT / "assets/processed/CandyOkna/okna.json"

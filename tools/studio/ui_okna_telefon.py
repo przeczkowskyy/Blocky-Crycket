@@ -98,7 +98,7 @@ KARTA_HEKSA = r'''
 local D = require(game:GetService("ReplicatedStorage").Shared.SkillTreeData)
 local wybor
 for id, n in pairs(D.Nodes) do
-	if n.tab == "Player" and n.depth == 1 and not n.hidden and not n.soon and n.stat then
+	if n.tab == "Class" and n.depth == 1 and not n.hidden and not n.soon and n.stat then -- CLASS otwiera się pierwsza
 		if not wybor or id < wybor then wybor = id end
 	end
 end

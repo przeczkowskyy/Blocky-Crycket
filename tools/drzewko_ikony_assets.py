@@ -8,6 +8,8 @@ Wynik: assets/processed/DrzewkoHeksy/Hex*.png (512×512) i assets/processed/Skle
 Użycie: python tools/drzewko_ikony_assets.py            # wszystko
        python tools/drzewko_ikony_assets.py --klasy    # tylko arkusz HexIkonyKlasy (5.12.2026)
        python tools/drzewko_ikony_assets.py --walka    # tylko arkusz HexIkonyWalki (22.12.2026, D-320)
+       python tools/drzewko_ikony_assets.py --sciezki  # ścieżki klas i nowe węzły petów (22.12.2026)
+       python tools/drzewko_ikony_assets.py --nowe13   # 13 nowych heksów ścieżek, korona i szczyt (22.12.2026, D-325)
 """
 import math
 import sys
@@ -38,6 +40,21 @@ KLASY = ["HexColossus", "HexRender", "HexBattleRhythm", "HexDiveStrike", "HexPoi
 # Karol 22.12.2026 (D-320): każdy heks gałęzi walki daje co innego — arkusz 5×2 HexIkonyWalki (nano_banana_2_1, v1)
 WALKA = ["HexBigPaws", "HexThickFur", "HexIronGuard", "HexDeadlyAim", "HexManaSpark",
          "HexArmorBreak", "HexQuickDraw", "HexSpellPower", "HexCheapSpells", "HexNineLives"]
+# Karol 22.12.2026 (ścieżki klas): arkusze 6×3 HexIkonySciezki v1 i v2 (nano_banana_2_1, 4k) — do każdego heksa lepszy
+# z dwóch wariantów; 2×2 HexIkonyPety2 = nowe węzły petów
+SCIEZKI = ["HexPathBerserker", "HexPathPaladin", "HexPathAssassin", "HexPathRanger", "HexPathWarlock", "HexPathArchmage",
+           "HexFury", "HexCalm", "HexWeakSpots", "HexSwiftHands", "HexDarkPower", "HexManaWell",
+           "HexBerserk", "HexSecondWind", "HexFinalStrike", "HexVenomMaster", "HexCursedFlame", "HexArcaneStorm"]
+SCIEZKI_V2 = {"HexPathAssassin", "HexPathRanger", "HexWeakSpots", "HexSwiftHands", "HexBerserk", "HexSecondWind",
+              "HexVenomMaster"}
+PETY2 = ["HexLuckyNest", "HexTwinYolk", "HexPetBond", "HexMergeDeal"]
+# Karol 22.12.2026 (D-325): czwarte umiejętności, sześć super-umiejętności i heks obu ścieżek — arkusze 5×3 HexIkony13 v1 i v2;
+# HexUltimate = znak super-umiejętności, HexPeak = znak Gór przy warunku odblokowania
+NOWE13 = ["HexWildClaws", "HexShieldBash", "HexShadowStep", "HexSnareTrap", "HexDarkCurse",
+          "HexChainLightning", "HexSkyBlade", "HexSunHammer", "HexShadowDance", "HexArrowStorm",
+          "HexBlackHole", "HexFallingStar", "HexTwoPaths", "HexUltimate", "HexPeak"]
+NOWE13_V2 = {"HexShieldBash", "HexSunHammer", "HexArrowStorm", "HexBlackHole", "HexFallingStar", "HexTwoPaths"}
+PRZESWIT = {"HexCalm"}  # białe pole zamknięte konturem jest prześwitem (środek aureoli)
 CZESCI = ["SklepSzyld", "SklepTabOn", "SklepTabOff", "SklepKup", "SklepX", "SklepKarta", "SklepNaglowek"]
 
 
@@ -91,6 +108,41 @@ def siatka_ksztaltow(plik, kol, wier, nazwy, male_do_najblizszej=False):
         kwadrat(trim(Image.fromarray(kom, "RGBA"))).save(OUT_H / f"{nazwa}.png")
 
 
+def przeswity(nazwa):
+    """Czysto białe pola zamknięte konturem (środek aureoli) robi przezroczyste."""
+    p = OUT_H / f"{nazwa}.png"
+    px = np.array(Image.open(p).convert("RGBA"))
+    e, n = ndimage.label((px[..., :3].min(axis=2) > 246) & (px[..., 3] > 200))
+    for i, ile in enumerate(ndimage.sum(np.ones(e.shape), e, range(1, n + 1)), 1):
+        if ile > 900:
+            px[ndimage.binary_dilation(e == i, iterations=2) & (px[..., :3].min(axis=2) > 200)] = 0
+    Image.fromarray(px, "RGBA").save(p)
+
+
+def sciezki():
+    """Ikony ścieżek: oba warianty arkusza wycięte, z v2 zostają nazwy z SCIEZKI_V2; do tego arkusz petów."""
+    siatka_ksztaltow(RAW / "HexIkonySciezki/v2.png", 6, 3, SCIEZKI, male_do_najblizszej=True)
+    z_v2 = {n: Image.open(OUT_H / f"{n}.png").copy() for n in SCIEZKI_V2}
+    siatka_ksztaltow(RAW / "HexIkonySciezki/v1.png", 6, 3, SCIEZKI, male_do_najblizszej=True)
+    for n, im in z_v2.items():
+        im.save(OUT_H / f"{n}.png")
+    siatka_ksztaltow(RAW / "HexIkonyPety2/v1.png", 2, 2, PETY2, male_do_najblizszej=True)
+    for n in PRZESWIT:
+        przeswity(n)
+
+
+def nowe13():
+    """Ikony 13 nowych heksów: z v2 zostają nazwy z NOWE13_V2, reszta z v1; w potrzasku prześwity między szczękami.
+    Odstępy arkusza są równe, a deszcz strzał to osobne plamy — każda plama zostaje w swoim polu siatki."""
+    siatka_ksztaltow(RAW / "HexIkony13/v2.png", 5, 3, NOWE13)
+    z_v2 = {n: Image.open(OUT_H / f"{n}.png").copy() for n in NOWE13_V2}
+    siatka_ksztaltow(RAW / "HexIkony13/v1.png", 5, 3, NOWE13)
+    for n, im in z_v2.items():
+        im.save(OUT_H / f"{n}.png")
+    for n in ("HexSnareTrap", "HexChainLightning", "HexShadowDance"):
+        przeswity(n)
+
+
 def czesci(plik):
     ark = remove_bg_flood(Image.open(plik).convert("RGBA"), 28)
     alfa = np.array(ark.split()[3]) > 40
@@ -128,6 +180,12 @@ def main():
         return
     if "--walka" in sys.argv:  # tylko ikony heksów walki (22.12)
         siatka_ksztaltow(RAW / "HexIkonyWalki/v1.png", 5, 2, WALKA, male_do_najblizszej=True)
+        return
+    if "--sciezki" in sys.argv:  # ścieżki klas i nowe węzły petów (22.12)
+        sciezki()
+        return
+    if "--nowe13" in sys.argv:  # 13 nowych heksów (22.12, D-325)
+        nowe13()
         return
     siatka(RAW / "HexIkonyPlayer/v1.png", 6, 3, PLAYER)
     siatka(RAW / "HexIkonyPets/v1.png", 4, 3, PETS)

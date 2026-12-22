@@ -164,6 +164,13 @@ def atrybuty_gracza_silnika():
     return {s: w[s] for s in wzorcowe.STATYSTYKI}
 
 
+def umiejetnosci_drzewka():
+    """Klasa silnika -> id umiejętności aktywnych, które ma ta klasa (tools/walka/dane_walki.json, klasy.*.umiejetnosci)."""
+    with open(os.path.join(REPO, "tools", "walka", "dane_walki.json"), encoding="utf-8") as f:
+        klasy = json.load(f)["klasy"]
+    return {k: list(klasy[k]["umiejetnosci"]) for k in wzorcowe.KLASY}
+
+
 def rasy_gracza():
     """Identyfikatory ras z src/shared/RaceData.luau (Paweł, D-079) → lista w kolejności pliku."""
     with open(RACE_DATA_LUAU, encoding="utf-8") as f:
@@ -232,6 +239,9 @@ def podstawa():
         "nazwy_klas": {k: wzorcowe.postac(k, 1)["nazwa"] for k in wzorcowe.KLASY},
         "rozklady": {k: dict(wzorcowe.ROZKLADY[k]) for k in wzorcowe.KLASY},
         "umiejetnosci": {k: list(wzorcowe.UMIEJETNOSCI[k]) for k in wzorcowe.KLASY},
+        # 22.12.2026 (Karol, D-325): umiejętności, które gracz może założyć z drzewka — wszystkie aktywne klasy z danych
+        # silnika (także czwarte umiejętności ścieżek i super-umiejętności); lista wyżej = domyślne bez drzewka
+        "umiejetnosci_drzewka": umiejetnosci_drzewka(),
         "tarcza": tarcza,
         "atrybuty_statystyk": atrybuty_gracza_silnika(),
         # atrybuty gracza: pięć pierwszych ustawia dziś src/server/PlayerStatsDefaults (Paweł), Class — ClassSelect;

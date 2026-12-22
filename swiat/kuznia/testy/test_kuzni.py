@@ -323,7 +323,7 @@ class TestRegul(unittest.TestCase):
         self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + 4 + 2 + LK.litosc(D, d), places=6)
         # heks LUCKY FORGE: 5 × 0,4 = +2 punkty, serwer drzewka pisze atrybut czytany przez kuźnię
         drz = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
-        self.assertIn('"LUCKY FORGE", "ForgeLuck", 0.4, 5', drz)
+        self.assertIn('name = "LUCKY FORGE", stat = "ForgeLuck", per = 0.4, max = 5', drz)  # Karol 22.12: nowy zapis węzłów (D-324)
         srv = czytaj(REPO, "src", "server", "SkillTree.server.luau")
         self.assertIn('"%slegendary"' % D["szanse"]["drzewko"]["atrybut"], srv)
 

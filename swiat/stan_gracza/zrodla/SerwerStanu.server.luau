@@ -86,6 +86,7 @@
 		                  → { ok, aktywny } | ("stan", gracz) → { ok, kopie, aktywny, premia, wydatki, zloto }
 		                  | ("przychod", gracz, { ile, zrodlo, cel }) → { ok, zloto, ile } — 25.11.2026: Rybki
 		                  spoza walki (zagroda petów; źródło z listy D.przychody.zrodla, dopisane jak łup, bez premii)
+		                  | ("dodaj", gracz, { pet, zrodlo }) → { ok, pet, nowy, kopie, aktywny } — 22.12.2026: darmowa kopia (TWIN YOLK)
 		                  | ("sprzedaj", gracz, { pety = { [id] = n }, ile, zrodlo, cel }) → { ok, zloto, ile, kopie }
 		                  | { ok = false, powod ("nie_masz", pet | "aktywny", pet | walidacja) } — 26.11.2026: sprzedaż
 		                  petów (swiat/pety_proba): kopie zabrane i Rybki dopisane jednym wywołaniem, bez przerwy;
@@ -979,6 +980,24 @@ local function pety(polecenie: any, gracz: any, info: any)
 		w.kopie = p.pety.kopie[info.pet]
 		w.aktywny = p.pety.aktywny
 		return w
+	elseif polecenie == "dodaj" then
+		-- 22.12.2026 (Karol; swiat/pety_proba — TWIN YOLK z drzewka): darmowa kopia peta, bez wydatku i bez licznika ceny
+		-- jajka; te same limity co zakup; pet za graczem bez zmian (decyzję i losowanie ma serwer petów)
+		if not L.nazwaOk(D, info.pet) or not L.nazwaOk(D, info.zrodlo) then
+			return { ok = false, powod = "zle_dane" }
+		end
+		local rodzajow = 0
+		for _ in p.pety.kopie do
+			rodzajow += 1
+		end
+		local ma = p.pety.kopie[info.pet]
+		if (ma == nil and rodzajow >= D.pety.rodzajow_maks) or (ma ~= nil and ma >= D.pety.kopii_maks) then
+			return { ok = false, powod = "limit_petow" }
+		end
+		p.pety.kopie[info.pet] = (ma or 0) + 1
+		publikujPety(gracz)
+		dolicz("LicznikPetow")
+		return { ok = true, pet = info.pet, nowy = ma == nil, kopie = p.pety.kopie[info.pet], aktywny = p.pety.aktywny }
 	elseif polecenie == "aktywny" then
 		if info.odstaw == true then
 			p.pety.aktywny = nil
@@ -1198,7 +1217,7 @@ end
 ------------------------------------------------------------------ bohater walki
 -- Paweł 5.12: umiejętności wybrane w oknie ekwipunku (zakładka SKILLS, sloty z drzewka) — atrybut gracza
 -- "SkillLoadoutSilnik" (JSON id silnika, pisze src/server/SkillSloty.server.luau). Brane tylko umiejętności aktywne
--- klasy (D.umiejetnosci) i pasywki klasy rodzaju „umiejetnosc” (D.pasywki_silnika), najwyżej 3, bez powtórzeń;
+-- klasy (D.umiejetnosci_drzewka — 22.12, D-325: razem z umiejętnościami ścieżek i super) i pasywki klasy rodzaju „umiejetnosc” (D.pasywki_silnika), najwyżej 3, bez powtórzeń;
 -- zły atrybut (nie lista) = domyślne umiejętności klasy według poziomu; lista bez znanych id = bez umiejętności.
 -- Karol 16.12 (D-292, punkt 20): bohater używał „Mighty Slash” na poziomie 1 bez niczego w drzewku i w SKILLS — pusta
 -- lista "[]" (SkillSloty pisze ją każdemu graczowi przy wejściu) dawała domyślne umiejętności klasy według poziomu.
@@ -1219,7 +1238,7 @@ local function umiejetnosciZDrzewka(gracz: any, klasa: string): { string }?
 		return nil
 	end
 	local dozwolone = {}
-	for _, u in D.umiejetnosci[klasa] or {} do
+	for _, u in D.umiejetnosci_drzewka[klasa] or {} do
 		dozwolone[u] = true
 	end
 	for id, p in D.pasywki_silnika do

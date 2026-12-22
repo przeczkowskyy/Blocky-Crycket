@@ -1181,6 +1181,49 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual((st["kopie"], st["zloto"]), ({"zoledziak": 1}, 711))
         self.assertEqual(self.ostrzezenia(), [])
 
+    def test_8j4_darmowa_kopia_peta(self):
+        """22.12.2026 (TWIN YOLK): Pety("dodaj") — kopia bez wydatku i bez licznika ceny jajka, pet za graczem bez zmian,
+        limity jak przy zakupie, złe dane = odmowa."""
+        self.uruchom()
+        self.g.ustaw("Gold", 1000)
+        kup = {"ile": 100, "zrodlo": "PetyProba", "cel": "jajko_lesne", "pet": "zoledziak", "premia": {"zloto": 0.02}}
+        self.assertTrue(self.pety("kup", kup)["ok"])
+        dodaj = {"pet": "lisciolis", "zrodlo": "PetyProba", "cel": "jajko_lesne"}
+        w = self.pety("dodaj", dodaj)
+        self.assertEqual((w["ok"], w["pet"], w["nowy"], w["kopie"], w["aktywny"]), (True, "lisciolis", True, 1, "zoledziak"))
+        w = self.pety("dodaj", dodaj)
+        self.assertEqual((w["ok"], w["nowy"], w["kopie"]), (True, False, 2))
+        st = self.pety("stan")
+        self.assertEqual((st["kopie"], st["zloto"], st["wydatki"]),
+                         ({"zoledziak": 1, "lisciolis": 2}, 900, {"jajko_lesne": 1}))
+        self.assertEqual((self.atr("PetyLiczba"), self.atr("PetAktywny")), (3, "zoledziak"))
+        for zle in (dict(dodaj, pet="zly pet"), dict(dodaj, pet=5), {"pet": "lisciolis"}):
+            self.assertEqual(self.pety("dodaj", zle)["ok"], False, zle)
+        for _ in range(D["pety"]["kopii_maks"] - 2):
+            self.assertTrue(self.pety("dodaj", dodaj)["ok"])
+        self.assertEqual(self.pety("dodaj", dodaj)["powod"], "limit_petow")
+        self.assertEqual(self.pety("stan")["kopie"]["lisciolis"], D["pety"]["kopii_maks"])
+        self.assertEqual(self.ostrzezenia(), [])
+
+    def test_8l_umiejetnosci_z_drzewka(self):
+        """D-325 (22.12.2026): serwer stanu przepuszcza do walki KAŻDĄ umiejętność, którą da się założyć z drzewka — także
+        czwarte umiejętności ścieżek i super; cudza klasa odpada. (Wpadka: lista miała tylko trzy pierwsze na klasę.)"""
+        self.uruchom()
+        with open(os.path.join(REPO, "src", "shared", "SkilleDane.luau"), encoding="utf-8") as f:
+            drzewko = set(re.findall(r'walka = "([a-z_]+)", rodzaj = "(?:ACTIVE|ULTIMATE)"', f.read()))
+        self.assertEqual({u for l in D["umiejetnosci_drzewka"].values() for u in l}, drzewko)
+        self.assertEqual(len(drzewko), 21)
+        for klasa_gracza, klasa in (("Warrior", "wojownik"), ("Scout", "zwiadowca"), ("Mage", "mag")):
+            self.g.ustaw("Class", klasa_gracza)
+            for u in sorted(drzewko):
+                self.g.ustaw("SkillLoadoutSilnik", json.dumps([u]))
+                opis = self.wywolaj("Bohater", self.g.t)
+                oczek = [u] if u in D["umiejetnosci_drzewka"][klasa] else []
+                self.assertEqual(norm(opis.get("umiejetnosci") or []), norm(oczek), (klasa, u))
+                if oczek:
+                    silnik.sprawdz_postac(opis, "gracz")
+        self.assertEqual(self.ostrzezenia(), [])
+
     def test_8m_modyfikatory(self):
         # Sygnaly/Modyfikatory (18.11.2026): jeden wpis na źródło, złożenie w bohaterze walki i w premii do łupu
         self.uruchom()

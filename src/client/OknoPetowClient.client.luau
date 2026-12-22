@@ -106,15 +106,27 @@ local function wiersz(petId: string?): any
 	return nil
 end
 
+-- Karol 22.12 (zadanie: THIRD PET z drzewka): pet z miejsca i drużyny (trzecie otwiera węzeł THIRD PET)
+local function petMiejsca(i: number?): string?
+	if not (stan and stan.ok) then
+		return nil
+	end
+	return if i == 1 then stan.pierwszy elseif i == 2 then stan.drugi elseif i == 3 then stan.trzeci else nil
+end
+
 local function zalozonyW(petId: string): number?
-	if stan and stan.ok then
-		if stan.pierwszy == petId then
-			return 1
-		elseif stan.drugi == petId then
-			return 2
+	for i = 1, 3 do
+		if petMiejsca(i) == petId then
+			return i
 		end
 	end
 	return nil
+end
+
+-- co powiedzieć przy zamkniętym miejscu: trzecie otwiera drzewko, czwartego jeszcze nie ma
+local function czemuZamkniete(i: number?): string
+	local maks = if stan and stan.ok and type(stan.slotyMaks) == "number" then stan.slotyMaks else 2
+	return if i == nil or i <= maks then "Unlock THIRD PET in Skills to use this slot" else "This slot unlocks later in the game"
 end
 
 ------------------------------------------------------------------ komunikat nad dołem plecaka
@@ -210,11 +222,10 @@ local function rysujGore()
 	local s = stan
 	local ok = s ~= nil and s.ok
 	local otwartych: number = if ok and type(s.sloty) == "number" then s.sloty else 2
-	local zal = { if ok then s.pierwszy else nil, if ok then s.drugi else nil }
 	local ile = 0
 	for i = 1, 4 do
 		local slot = slotyGory[i]
-		local p = if i <= otwartych then wiersz(zal[i]) else nil
+		local p = if i <= otwartych then wiersz(petMiejsca(i)) else nil
 		ustawKafel(slot, p)
 		obraz(slot, "Lock").Visible = i > otwartych
 		napis(slot, "LockText").Text = if i > otwartych then "LOCKED" else ""
@@ -226,8 +237,8 @@ local function rysujGore()
 	-- z liczbową premią (serwer: krotko = liczby, bez żywiołów), od góry, z imieniem peta (komputer); żaden — jeden wiersz
 	-- z informacją, że premii brak
 	local zPremia = {}
-	for i = 1, 2 do
-		local p = wiersz(zal[i])
+	for i = 1, 3 do
+		local p = wiersz(petMiejsca(i))
 		if p and p.krotko and p.krotko ~= "" then
 			table.insert(zPremia, p)
 		end
@@ -240,7 +251,10 @@ local function rysujGore()
 		if p then
 			-- D-292 (16.12 wieczór): pet ze slotu 2 daje już swoją premię (serwer: modyfikator "pety2") — było „bonus coming soon”
 			-- na telefonie bez imienia (jedna linijka ≥ 11 px), kolor obwódki wiersza = kolor peta
-			napis(ramka, "Text").Text = if CandyOkno.telefon() then waluta(p.krotko) else p.nazwa .. ": " .. waluta(p.krotko)
+			-- Karol 22.12: trzeci pet dzieli drugi wiersz z drugim (same premie, bez imion)
+			local trzeci = if i == 2 then zPremia[3] else nil
+			napis(ramka, "Text").Text = if trzeci then waluta(p.krotko) .. ", " .. waluta(trzeci.krotko)
+				elseif CandyOkno.telefon() then waluta(p.krotko) else p.nazwa .. ": " .. waluta(p.krotko)
 			if obrys then
 				obrys.Color = kolor(p)
 			end
@@ -491,7 +505,7 @@ end
 local DRAG_START = 6
 local DWUKLIK = 0.4
 local ODLOT = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-local drag: any = nil -- { pet, zSlotu (1|2|nil), kafel, start, ghost?, skala? }
+local drag: any = nil -- { pet, zSlotu (1|2|3|nil), kafel, start, ghost?, skala? }
 local poPrzeciagnieciu = 0 -- do kiedy (os.clock) ignorować Activated po puszczeniu ducha
 local ostatnieKlikniecie: any = nil -- { pet, czas }
 
@@ -588,7 +602,7 @@ UIS.InputBegan:Connect(function(wejscie)
 		end
 	end
 	local i = slotPod(pos)
-	local id = if i == 1 then stan.pierwszy elseif i == 2 then stan.drugi else nil
+	local id = petMiejsca(i)
 	if i and id then
 		trzyma({ pet = id, zSlotu = i, kafel = slotyGory[i], start = pos })
 	end
@@ -663,7 +677,13 @@ UIS.InputEnded:Connect(function(wejscie)
 	else
 		odlot(d, d.kafel) -- puszczony obok: wraca na miejsce
 		if not cel and not d.zSlotu and nad(pas, pos) then
-			powiedz("This slot unlocks later in the game")
+			local nadKtorym: number? = nil
+			for i = 1, 4 do
+				if slotyGory[i] and nad(slotyGory[i], pos) then
+					nadKtorym = i
+				end
+			end
+			powiedz(czemuZamkniete(nadKtorym))
 		end
 	end
 end)
@@ -676,10 +696,10 @@ for i, slot in ipairs(slotyGory) do
 		end
 		local otwartych: number = if stan and stan.ok and type(stan.sloty) == "number" then stan.sloty else 2
 		if i > otwartych then
-			powiedz("This slot unlocks later in the game")
+			powiedz(czemuZamkniete(i))
 			return
 		end
-		local id = if stan and stan.ok then (if i == 1 then stan.pierwszy else stan.drugi) else nil
+		local id = petMiejsca(i)
 		if id and not trybSprzedazy and dwuklik(id) then
 			wyslij("zdejmij", i) -- D-292: dwuklik na miejscu zdejmuje peta
 		elseif id and not trybSprzedazy then

@@ -451,6 +451,22 @@ def podstawa():
                          "kwota_naraz ≥ 1, okno_od_s ≥ min_s, cel (litery, cyfry, _)")
     if not (isinstance(DR.get("atrybut_offline"), str) and DR["atrybut_offline"]):
         raise BladDanych("drzewko.atrybut_offline: brak nazwy atrybutu gracza (węzeł SLEEPY PEN, D-286)")
+    # 22.12.2026 (Karol): węzły jajek (LUCKY EGGS, LUCKY NEST, TWIN YOLK) i drużyny (PET BOND, MERGE DEAL)
+    for k in ("atrybut_szczescia", "atrybut_gniazda", "atrybut_blizniaka", "atrybut_wiezi", "atrybut_laczenia"):
+        if not (isinstance(DR.get(k), str) and DR[k]):
+            raise BladDanych("drzewko.%s: brak nazwy atrybutu gracza" % k)
+    for k, maks in (("szczescie_maks", 200), ("blizniak_maks", 100), ("wiez_maks", 200), ("rabat_laczenia_maks", 90)):
+        if not (isinstance(DR.get(k), (int, float)) and 0 <= DR[k] <= maks):
+            raise BladDanych("drzewko.%s musi być liczbą w 0…%d" % (k, maks))
+    GN = DR.get("gniazdo_co")
+    if not (isinstance(GN, list) and GN and all(isinstance(n, int) and n >= 2 for n in GN)
+            and all(b < a for a, b in zip(GN, GN[1:]))):
+        raise BladDanych("drzewko.gniazdo_co: malejące liczby całkowite ≥ 2, po jednej na poziom węzła LUCKY NEST")
+    nry = {r["id"]: i for i, r in enumerate(U["rzadkosci"])}
+    if DR.get("gniazdo_od") not in nry or nry[DR["gniazdo_od"]] < 1:
+        raise BladDanych("drzewko.gniazdo_od: id rzadkości, od której w górę liczą się LUCKY EGGS i LUCKY NEST")
+    if not (isinstance(U["limity"].get("pety_dodatkowe"), int) and 1 <= U["limity"]["pety_dodatkowe"] <= 4):
+        raise BladDanych("limity.pety_dodatkowe: ile petów poza pierwszym mieści drużyna (1…4)")
     LC = U["licznik_ceny"]
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))

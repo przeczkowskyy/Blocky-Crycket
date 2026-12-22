@@ -13,6 +13,12 @@
 --   EGG DEAL i FISH FEAST (D-276 C) działają przez atrybuty ST_EggDiscount i ST_FishIncome w pakiecie petów
 --   (swiat/pety_proba, SerwerPetow).
 -- Bez kontenera StanGracza (gołe miejsce) drzewko działa w pamięci sesji, jak dawniej.
+--
+-- Karol 22.12.2026 (ścieżki klas): gracz może otworzyć obie ścieżki klasy (każdą za swoje Diamenty), a heksy stałe
+-- działają z jednej — aktywną zmienia zdarzenie SkillTreePath (id ścieżki, za darmo), trzyma atrybut gracza SkillPath,
+-- a wybór każdej klasy leży w pakiecie zapisu (pole sciezki). Zapis sprzed przebudowy (pakiet bez `wersja`) raz
+-- oddaje Diamenty za węzły, które zniknęły albo leżą teraz za wyborem ścieżki (Data.refund); kwota w atrybucie
+-- DrzewkoZwrot (okno drzewka pokazuje ją raz).
 
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -27,7 +33,15 @@ if not buy then
 	buy.Parent = RS
 end
 
+local zmianaSciezki = RS:FindFirstChild("SkillTreePath")
+if not zmianaSciezki then
+	zmianaSciezki = Instance.new("RemoteEvent")
+	zmianaSciezki.Name = "SkillTreePath"
+	zmianaSciezki.Parent = RS
+end
+
 local PAKIET, ZRODLO = "drzewko", "drzewko"
+local ATR_SCIEZKI = "SkillPath" -- aktywna ścieżka klasy gracza (id z Data.PATHS); nil = żadna nie jest otwarta
 local COOLDOWN = 0.12
 local BEZ_STANU_S = 15 -- tyle czekamy na kontener StanGracza (potem tylko pamięć sesji)
 local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez zapisu (próba w Studio)
@@ -43,11 +57,13 @@ if (Data :: any).STAT_SCALE ~= SKALA then
 end
 local ATR_ZNALEZISKO = "DrzewkoZnalezisko" -- LUCKY FIND (D-276 D): % szansy na dodatkowy łup po wygranej walce
 local ATR_KUZNI = "DrzewkoKuzni_legendary" -- LUCKY FORGE (D-323): punkty procentowe Legendary przy wykuciu (czyta kuźnia)
+local ATR_ZWROT = "DrzewkoZwrot" -- Diamenty oddane przy przebudowie drzewka (22.12); klient pokazuje napis i kasuje u siebie
 local ATR_PORADNIKA = "PoradnikTrwa" -- Karol 17.12 (D-297): poradnik trwa (swiat/poradnik, atrybuty.trwa)
 
 local last: { [Player]: number } = {}
 local loaded: { [Player]: boolean } = {}
 local opublikowane: { [Player]: { [string]: boolean } } = {}
+local sciezki: { [Player]: { [string]: string } } = {} -- wybór gracza dla każdej klasy: { Warrior = "Paladin", … }
 
 local function levelsOf(player: Player): { [string]: number }
 	local ok, t = pcall(HttpService.JSONDecode, HttpService, player:GetAttribute("SkillTree") or "{}")
@@ -96,7 +112,13 @@ local function rangiWszystkich(levels: { [string]: number }): number
 end
 
 local function applyBonuses(player: Player, levels: { [string]: number })
-	local sums = Data.sums(levels, player:GetAttribute("Class"))
+	local klasa = player:GetAttribute("Class")
+	local wybor = if type(klasa) == "string" then (sciezki[player] or {})[klasa] else nil
+	local aktywna = Data.activePath(levels, klasa, wybor)
+	if player:GetAttribute(ATR_SCIEZKI) ~= aktywna then
+		player:SetAttribute(ATR_SCIEZKI, aktywna)
+	end
+	local sums = Data.sums(levels, klasa, aktywna)
 	local bylo = opublikowane[player] or {}
 	local jest: { [string]: boolean } = {}
 	for stat, v in pairs(sums) do
@@ -173,11 +195,27 @@ local function czyste(t: any): { [string]: number }
 	return w
 end
 
+-- wybór ścieżek z zapisu: tylko znane klasy i ich ścieżki
+local function czysteSciezki(t: any): { [string]: string }
+	local w: { [string]: string } = {}
+	if type(t) == "table" then
+		for klasa, lista in pairs(Data.PATHS) do
+			for _, sc in ipairs(lista) do
+				if t[klasa] == sc.id then
+					w[klasa] = sc.id
+				end
+			end
+		end
+	end
+	return w
+end
+
 local function zapisz(player: Player, levels: { [string]: number })
 	if not loaded[player] then
 		return
 	end
-	local w = wolaj("DanePakietu", "zapisz", player, PAKIET, { poziomy = czyste(levels) })
+	local w = wolaj("DanePakietu", "zapisz", player, PAKIET,
+		{ poziomy = czyste(levels), wersja = Data.SAVE_VERSION, sciezki = czysteSciezki(sciezki[player]) })
 	if type(w) == "table" and w.ok == false then
 		warn("[SkillTree] zapis drzewka: " .. tostring(w.powod))
 	end
@@ -220,7 +258,20 @@ local function init(player: Player)
 	end
 	local zapisane = wolaj("DanePakietu", "czytaj", player, PAKIET)
 	local levels = czyste(levelsOf(player))
+	local zwrot = 0
 	if type(zapisane) == "table" then
+		sciezki[player] = czysteSciezki(zapisane.sciezki)
+		-- stary układ drzewka (22.12): zwrot liczony z surowego zapisu, bo część węzłów zniknęła z danych; potem te węzły
+		-- wypadają z zapisu, a gracz sam wybiera ścieżkę
+		if zapisane.wersja ~= Data.SAVE_VERSION and type(zapisane.poziomy) == "table" then
+			local ids
+			zwrot, ids = Data.refund(zapisane.poziomy)
+			local nowe = table.clone(zapisane.poziomy)
+			for _, id in ids do
+				nowe[id] = nil
+			end
+			zapisane = { poziomy = nowe }
+		end
 		for id, lvl in pairs(czyste(zapisane.poziomy)) do
 			levels[id] = math.max(levels[id] or 0, lvl)
 		end
@@ -232,8 +283,22 @@ local function init(player: Player)
 		end
 	end
 	player:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
+	for _ = 1, 20 do -- zwrot dolicza się do Diamentów z profilu, więc muszą już być wczytane
+		if zwrot == 0 or typeof(player:GetAttribute("Gems")) == "number" then
+			break
+		end
+		task.wait(0.25)
+	end
 	loaded[player] = true
 	applyBonuses(player, levels)
+	if type(zapisane) == "table" and zapisane.wersja ~= Data.SAVE_VERSION then
+		local gems = player:GetAttribute("Gems")
+		if zwrot > 0 and typeof(gems) == "number" then
+			player:SetAttribute("Gems", gems + zwrot)
+			player:SetAttribute(ATR_ZWROT, zwrot)
+		end
+		zapisz(player, levels) -- zapis z wersją: zwrot tylko raz
+	end
 end
 
 ------------------------------------------------------------ zakup
@@ -277,8 +342,40 @@ buy.OnServerEvent:Connect(function(player: Player, id: unknown)
 		return
 	end
 	player:SetAttribute("Gems", gems - cost)
+	if (node :: any).fork and lvl == 0 then
+		-- pierwsza otwarta ścieżka jest od razu aktywna; druga czeka, aż gracz się na nią przełączy
+		local klasa = node.klasa :: string
+		local moje = sciezki[player] or {}
+		sciezki[player] = moje
+		moje[klasa] = Data.activePath(levels, klasa, moje[klasa]) or node.path
+	end
 	levels[id] = lvl + 1
 	player:SetAttribute("SkillTree", HttpService:JSONEncode(levels))
+	applyBonuses(player, levels)
+	zapisz(player, levels)
+end)
+
+local zdSciezki = zmianaSciezki :: RemoteEvent
+-- zmiana aktywnej ścieżki (Karol 22.12): tylko otwarta ścieżka klasy gracza, za darmo; walka bierze premie na starcie, więc
+-- zmiana w trakcie walki działa od następnej
+zdSciezki.OnServerEvent:Connect(function(player: Player, id: unknown)
+	local now = os.clock()
+	if typeof(id) ~= "string" or #id > 32 or not loaded[player] or (last[player] and now - last[player] < COOLDOWN) then
+		return
+	end
+	last[player] = now
+	local klasa = player:GetAttribute("Class")
+	local levels = levelsOf(player)
+	if type(klasa) ~= "string" or not table.find(Data.ownedPaths(levels, klasa), id) then
+		return
+	end
+	local teraz = Data.activePath(levels, klasa, (sciezki[player] or {})[klasa])
+	if teraz == id or teraz == Data.BOTH then -- TWO PATHS (D-325): obie działają zawsze, nie ma czego przełączać
+		return
+	end
+	local moje = sciezki[player] or {}
+	sciezki[player] = moje
+	moje[klasa] = id
 	applyBonuses(player, levels)
 	zapisz(player, levels)
 end)
@@ -366,4 +463,5 @@ Players.PlayerRemoving:Connect(function(p)
 	last[p] = nil
 	loaded[p] = nil
 	opublikowane[p] = nil
+	sciezki[p] = nil
 end)

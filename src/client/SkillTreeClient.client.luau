@@ -5,15 +5,19 @@
 
 	- Okno buduje ten skrypt (ScreenGui „SkillTree” z src/gui/SkillTree.model.json jest pustą powłoką) z części
 	  Shared.CandyKit.Drzewko (tools/drzewko_candy_czesci.py): tło okna w czterech kaflach (rama, żółty baner, panel mapy
-	  z siatką heksów), zakładki PLAYER | PETS (żółta = wybrana), licznik Diamentów, X. Panel w pikselach ekranu projektu
+	  z siatką heksów), zakładki (żółta = wybrana), licznik Diamentów, X. Panel w pikselach ekranu projektu
 	  1920 × 1080, do ekranu gracza skaluje go Shared.CandyOkno.
 	- Otwieranie: przycisk „Skills” w HUD (ReplicatedStorage.HUDButtonPressed) i ikonka drzewa w oknie ekwipunku
 	  (na niej wykrzyknik „Alert” = gracza stać na jakieś ulepszenie).
-	- Mapa: plaster heksów, przeciąganie myszką / palcem, kółko myszy albo szczypanie = zoom.
-	  Stany heksa: dostępny (biały kafel z ceną), kupiony częściowo (biały kafel, od dołu ciecz w kolorze gałęzi),
-	  kupiony w całości (kafel w kolorze gałęzi, MAX), węzeł startowy (złoty, OPEN), zakryty „?” (szary),
-	  „SOON” (blady, widać, nie da się kupić). Kolory gałęzi: statystyki i pojemność niebieskie, dochód zielony,
-	  umiejętności i jajka fioletowe.
+	- Karol 22.12.2026 (zadanie: ścieżki klas): zakładki <KLASA> | HERO | PETS i osobno SKILLS. Mapa nie jest już plastrem
+	  stykających się heksów: strefy na tabliczkach, między heksami linie z grotami, przy rozwidleniu znak PICK A PATH
+	  (moduł MapaDrzewka). Wszystkie heksy widać od razu razem z podpisem, co dają. Ścieżkę klasy (heks `fork`) otwiera
+	  okienko „BECOME A …?”; obie można mieć, każdą za swoje Diamenty, a guzik USE THIS PATH na tabliczce przełącza,
+	  której heksy stałe działają (zdarzenie SkillTreePath, atrybut SkillPath).
+	- Mapa: przeciąganie myszką / palcem, kółko myszy albo szczypanie = zoom.
+	  Stany heksa: dostępny (biały kafel z ceną), kupiony częściowo (biały kafel, od dołu ciecz w kolorze strefy),
+	  kupiony w całości (kafel w kolorze strefy, MAX), węzeł startowy (złoty, OPEN), jeszcze zamknięty (blady, kłódka;
+	  karta mówi, czego brakuje), heks stały ścieżki, która teraz czeka (PAUSED), „SOON” (blady, nie da się kupić).
 	- Zamykanie: tylko X (albo ponowne „Skills” w HUD) — kliknięcie tła ani mapy okna nie zamyka.
 	- Podpowiedź: karta Candy (ta sama rama co karta przedmiotu) przy heksie po najechaniu (na telefonie po dotknięciu).
 	- Ulepszenie: PRZYTRZYMANIE heksa (D-256). Stała liczba Diamentów wylatuje z licznika w oknie i leci łukiem do heksa
@@ -50,6 +54,7 @@ local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
 local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
+local Mapa = require(script.Parent:WaitForChild("MapaDrzewka")) :: any -- Karol 22.12 (zadanie: ścieżki klas): tabliczki, linie, okienko wyboru
 -- zakładka SKILLS (D-279): gdy modułu brak albo się nie wczyta, okno działa dalej z PLAYER | PETS
 local okZakladki, ZakladkaUmiejetnosci = pcall(function()
 	return require(script.Parent:WaitForChild("ZakladkaUmiejetnosci", 10) :: any)
@@ -99,7 +104,7 @@ local ZOOM_MIN, ZOOM_MAX = 0.55, 1.9
 -- (nazwy heksów ok. 9 px zamiast 4,6 px na Galaxy A06), a szczypaniem da się ją powiększyć mocniej (do ok. 14 px)
 -- Karol 22.12 (zadanie: przegląd gry na telefonie): start 2 zamiast 1,8 i większe napisy na heksach — nazwa, cena i
 -- warunek mają na Galaxy A06 11–12 px (było 6–8 px), a wokół HERO dalej widać cały pierścień sąsiadów
-local ZOOM_TEL, ZOOM_MAX_TEL = 2, 3
+local ZOOM_TEL, ZOOM_MAX_TEL = 1.85, 3 -- Karol 22.12 (ścieżki klas): heksy stoją dalej od siebie, więc start odrobinę dalej niż 2
 local NAZWA_TEL, DOL_TEL = 24, 22 -- rozmiar nazwy i ceny oraz dolnego wiersza (OPEN, MAX, LV 20, SWAMP BOSS) na telefonie
 local function nazwaTel(nazwa: string): string
 	local function szer(t: string): number
@@ -128,11 +133,12 @@ local INK = Color3.fromRGB(20, 14, 18)
 local GOLD = Color3.fromRGB(255, 210, 63)
 local GEM_BLUE = Color3.fromRGB(150, 240, 255)
 local NO_MONEY = Color3.fromRGB(255, 120, 110)
--- kafel po zakupie w kolorze gałęzi (wersja 4 kolorów, D-256); kolor nagłówka karty podpowiedzi
-local GALAZ_KAFEL = { Stats = "Niebieski", Capacity = "Niebieski", Income = "Zielony", Skills = "Fioletowy", Eggs = "Fioletowy" }
-local GALAZ_KOLOR = { Niebieski = Color3.fromRGB(44, 132, 226), Zielony = Color3.fromRGB(58, 168, 72),
+-- kafel po zakupie w kolorze strefy albo ścieżki (pole `tile` węzła w SkillTreeData); kolor nagłówka karty podpowiedzi
+local GALAZ_KOLOR = { Czerwony = Color3.fromRGB(214, 70, 54), Niebieski = Color3.fromRGB(44, 132, 226), Zielony = Color3.fromRGB(58, 168, 72),
 	Fioletowy = Color3.fromRGB(158, 92, 226), Zloty = Color3.fromRGB(232, 150, 22), Szary = Color3.fromRGB(128, 138, 152) }
 local SOON_TINT = Color3.fromRGB(226, 232, 242)
+local ZAMK_TINT = Color3.fromRGB(204, 217, 240) -- kafel jeszcze zamknięty (brakuje poprzedniego heksa albo Strażnika)
+local PAUZA_TINT = Color3.fromRGB(176, 184, 200) -- kupiony heks stały ścieżki, która teraz nie jest używana
 -- statystyki: te same ikony co w ekwipunku i na kartach przedmiotów (D-256, arkusz StatIkonyArkusz); Karol 16.12
 -- (D-292): ostrzejsza kopia arkusza z komórkami 256 px (assets/processed/CandyDrzewko/ostre/StatIkonyArkusz256.png)
 local STAT_ARKUSZ = "rbxassetid://116374507776319"
@@ -147,7 +153,7 @@ local POP = TweenInfo.new(0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local SND = { tick = 106984966606682, charge = 94077390731779, boom = 94978851787238, shine = 130378474223829,
 	fanfare = 9045751375 }
 
-local currentTab = "Player"
+local currentTab = "Class"
 local zoom = 1
 local levels: { [string]: number } = {}
 local shown: { [string]: boolean } = {}
@@ -196,7 +202,8 @@ local function lvl(id: string): number
 	return levels[id] or 0
 end
 
--- "own" kupiony · "open" dostępny · "soon" widoczny, niekupowalny · "hid" zakryty „?” · nil niewidoczny
+-- "own" kupiony · "open" dostępny · "soon" widoczny, niekupowalny · "lock" jeszcze zamknięty (karta mówi, czego brakuje) ·
+-- nil niewidoczny. Karol 22.12: nic nie jest już zakryte „?”
 local function stateOf(node): string?
 	-- Paweł 5.12: gałąź umiejętności według klasy — węzły innej klasy niewidoczne; D-276 C: węzły schowane (hidden)
 	if node.hidden or not Data.forClass(node, player:GetAttribute("Class")) then
@@ -208,11 +215,7 @@ local function stateOf(node): string?
 	if Data.isAvailable(node, levels) then
 		return node.soon and "soon" or "open"
 	end
-	local parent = node.parent and Data.Nodes[node.parent]
-	if parent and lvl(parent.id) == 0 and Data.isAvailable(parent, levels) then
-		return "hid"
-	end
-	return nil
+	return "lock"
 end
 
 local function canBuy(node): (boolean, number)
@@ -268,18 +271,19 @@ new("UICorner", { CornerRadius = UDim.new(0, 20) }, content)
 local map = new("Frame", { Name = "Map", Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1, ZIndex = 2 }, content)
 map:SetAttribute("BezDzwieku", true) -- heksy mają własne dźwięki (DzwiekiUIClient ich nie dubluje)
 local mapScale = new("UIScale", {}, map)
+local tloLayer = new("Frame", { Name = "Tlo", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 0), ZIndex = 0 }, map) -- tabliczki i linie (MapaDrzewka)
 local nodesLayer = new("Frame", { Name = "Nodes", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 0), ZIndex = 1 }, map)
 local fxLayer = new("Frame", { Name = "Fx", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 0), ZIndex = 2 }, map)
 -- Diamenty lecące z licznika do heksa: warstwa nad całym panelem (lot zaczyna się poza mapą)
 local flyLayer = new("Frame", { Name = "Fly", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 30 }, outer)
 
 local hint = label(outer, UIS.TouchEnabled and not UIS.MouseEnabled and "DRAG TO MOVE  ·  PINCH TO ZOOM" or "DRAG TO MOVE  ·  SCROLL TO ZOOM",
-	{ Name = "Hint", AnchorPoint = Vector2.new(1, 0.5), Position = P(D.Mapa[3] - 40, D.Mapa[4] - 40), Size = UDim2.fromOffset(700, 26),
-		TextSize = 24, TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = Color3.fromRGB(120, 160, 212), ZIndex = 5 }, 0)
+	{ Name = "Hint", AnchorPoint = Vector2.new(1, 0.5), Position = P(D.Mapa[3] - 30, (D.Mapa[4] + D.Panel[4]) / 2 - 3), Size = UDim2.fromOffset(700, 26),
+		TextSize = 24, TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = GRANAT, TextTransparency = 0.2, ZIndex = 5 }, 0)
 hint:FindFirstChildOfClass("UIStroke"):Destroy()
 -- Paweł 14.12: „napis, który informuje, żeby ulepszyć — przytrzymaj” — stała wskazówka na mapie (nie tylko w karcie heksa)
 local hintHold = label(outer, "HOLD A HEX TO UPGRADE",
-	{ Name = "HintHold", AnchorPoint = Vector2.new(0, 0.5), Position = P(D.Mapa[1] + 40, D.Mapa[4] - 40), Size = UDim2.fromOffset(520, 30),
+	{ Name = "HintHold", AnchorPoint = Vector2.new(0, 0.5), Position = P(D.Mapa[1] + 30, (D.Mapa[4] + D.Panel[4]) / 2 - 3), Size = UDim2.fromOffset(520, 30),
 		TextSize = 28, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Color3.new(1, 1, 1), ZIndex = 5 }, 2)
 local holdStroke = hintHold:FindFirstChildOfClass("UIStroke")
 if holdStroke then
@@ -313,14 +317,20 @@ local zakladki = table.clone(Data.Tabs)
 if okZakladki and type(ZakladkaUmiejetnosci) == "table" then
 	table.insert(zakladki, { id = "Skills", title = "SKILLS" })
 end
-local TAB_W, TAB_H = if #zakladki > 2 then 152 else 194, if #zakladki > 2 then 54 else 58
-local TAB_X = if #zakladki > 2 then { 210, 372, 534 } else { 227, 431 }
--- przyciski zakładek: "TabPlayer", "TabPets", "TabSkills" — poradnik (krok drzewka) szuka "TabPlayer" (Karol 16.12, D-292)
+-- Karol 22.12 (ścieżki klas): CLASS | HERO | PETS po lewej, SKILLS (co jest założone do walki) po prawej stronie banera
+local TAB_W, TAB_H = 152, 54
+local TAB_X = { Class = 210, Player = 372, Pets = 534, Skills = 1375 }
+local TAB_SZER = { Skills = 138 }
+local function tytulZakladki(tab: any): string
+	local klasa = player:GetAttribute("Class")
+	return if tab.id == "Class" and type(klasa) == "string" and klasa ~= "" then string.upper(klasa) else tab.title
+end
+-- przyciski zakładek: "TabClass", "TabPlayer", "TabPets", "TabSkills" — poradnik (krok drzewka) szuka "TabClass"
 for i, tab in ipairs(zakladki) do
 	local b = Male.pigulkaCzesc(outer, ZAK_NIEB, { Name = "Tab" .. tab.id, AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = P(TAB_X[i] or (TAB_X[1] + (i - 1) * (TAB_W + 10)), 141), Size = UDim2.fromOffset(TAB_W, TAB_H), ZIndex = 6 }, "ImageButton")
+		Position = P(TAB_X[tab.id] or (210 + (i - 1) * (TAB_W + 10)), 141), Size = UDim2.fromOffset(TAB_SZER[tab.id] or TAB_W, TAB_H), ZIndex = 6 }, "ImageButton")
 	local sc = new("UIScale", {}, b)
-	local t = label(b, tab.title, { Name = "Label", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+	local t = label(b, tytulZakladki(tab), { Name = "Label", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
 		Size = UDim2.fromScale(0.8, 0.62), TextScaled = true, ZIndex = 7 }, 3)
 	tabButtons[tab.id] = { b = b, t = t, sc = sc }
 	b.MouseEnter:Connect(function()
@@ -511,30 +521,12 @@ end
 local dragMoved = false
 local ustawKarteObok: (any) -> ()
 local function kafelGalezi(node): string
-	if node.depth == 0 then
-		return "Zloty"
-	end
-	return GALAZ_KAFEL[node.branch or ""] or "Niebieski"
+	return if node.depth == 0 then "Zloty" else node.tile or "Niebieski"
 end
 
-local function kartaZakrytego(rec, rodzic: string)
-	tipName.Text, tipLevel.Text = "?", "HIDDEN"
-	tipHead.ImageColor3 = GALAZ_KOLOR.Szary
-	local szer = TIP_W - 64
-	local y = TIP_GORA + 10
-	tipDesc.Text = "Upgrade " .. rodzic .. " once to reveal this hex"
-	local h1 = wysTekstu(tipDesc.Text, 17, szer)
-	tipDesc.Position, tipDesc.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h1 + 2)
-	y += h1 + 8
-	tipNow.Visible, tipNext.Visible, tipGem.Visible = false, false, false
-	tipCost.Text = ""
-	tipLine.Position, tipLine.Size = UDim2.fromOffset(30, y), UDim2.fromOffset(TIP_W - 60, 2)
-	y += 10
-	tipHint.Position = UDim2.fromOffset(TIP_W - 32 - (TIP_W - 140), y + 2)
-	tipHint.Text, tipHint.TextColor3 = "LOCKED", Color3.fromRGB(214, 60, 50)
-	tip.Size = UDim2.fromOffset(TIP_W, math.max(TIP_MIN, y + 38 + TIP_DOL))
-	tip.Visible = true
-	ustawKarteObok(rec)
+-- heks stały ścieżki, której gracz teraz nie używa (Karol 22.12: ścieżki przełączane)
+local function czeka(node): boolean
+	return lvl(node.id) > 0 and Data.isIdle(node, Data.activePath(levels, player:GetAttribute("Class"), player:GetAttribute("SkillPath")))
 end
 
 local function placeTooltip()
@@ -544,19 +536,12 @@ local function placeTooltip()
 		return
 	end
 	local node = rec.node
-	if rec.st == "hid" then
-		-- Karol 22.12 (zadanie: „na telefonie po kliknięciu nie widać, co daje ulepszenie”): stuknięcie w „?” mówi, co
-		-- najpierw kupić, żeby odkryć ten heks (sam węzeł zostaje zakryty, jak w projekcie Pawła)
-		local rodzic = node.parent and Data.Nodes[node.parent]
-		local r = rodzic and Data.forPlayer(rodzic, player:GetAttribute("Class"))
-		kartaZakrytego(rec, if r then r.name else "THE HEX BEFORE IT")
-		return
-	end
 	local l = lvl(node.id)
-	local ok, cost = canBuy(node)
+	local ok = canBuy(node)
+	local cost = if l < node.max then Data.cost(node, l + 1) else 0
 	tipName.Text = node.name
-	tipHead.ImageColor3 = if rec.st == "soon" then GALAZ_KOLOR.Szary else GALAZ_KOLOR[kafelGalezi(node)]
-	tipLevel.Text = if node.max > 1 then ("LEVEL " .. l .. "/" .. node.max) elseif l >= 1 then "UNLOCKED" else "LOCKED"
+	tipHead.ImageColor3 = if rec.st == "soon" or czeka(node) then GALAZ_KOLOR.Szary else GALAZ_KOLOR[kafelGalezi(node)]
+	tipLevel.Text = if l > 0 and czeka(node) then "PAUSED" elseif node.max > 1 then ("LEVEL " .. l .. "/" .. node.max) elseif l >= 1 then "UNLOCKED" else "LOCKED"
 	local parts = string.split(Data.describe(node, l), "  ·  ")
 	local szer = TIP_W - 64
 	local y = TIP_GORA + 10
@@ -566,7 +551,7 @@ local function placeTooltip()
 	local linie = { parts[1] or "" }
 	if dane and type(dane.opis) == "table" then
 		for i, linia in ipairs(dane.opis) do
-			table.insert(linie, if dane.rodzaj == "ACTIVE" then i else #linie + 1, linia) -- aktywna: najpierw co robi, na końcu „per level”
+			table.insert(linie, if dane.rodzaj ~= "PASSIVE" then i else #linie + 1, linia) -- aktywna: najpierw co robi, na końcu „per level”
 		end
 	end
 	tipDesc.Text = table.concat(linie, "\n")
@@ -606,17 +591,36 @@ local function placeTooltip()
 	tipCost.TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY
 	tipCost.Position = UDim2.fromOffset(62, y)
 	tipHint.Position = UDim2.fromOffset(TIP_W - 32 - (TIP_W - 140), y + 2)
+	tipHint.Size, tipHint.TextSize, tipHint.TextXAlignment = UDim2.fromOffset(TIP_W - 140, 22), 15, Enum.TextXAlignment.Right
+	local brak = if l == 0 then Data.missing(node, levels, player:GetAttribute("Class")) else nil
 	if node.soon then
 		tipHint.Text, tipHint.TextColor3 = "COMING SOON", GALAZ_KOLOR.Fioletowy
+	elseif brak then
+		-- Karol 22.12 (ścieżki klas): zamiast „?” karta mówi, czego brakuje („FIRST UNLOCK …”, „MAX OUT …”)
+		tipHint.Text, tipHint.TextColor3 = brak, Color3.fromRGB(214, 60, 50)
+	elseif l >= node.max and czeka(node) then
+		tipHint.Text, tipHint.TextColor3 = "TURN IT ON: 'USE THIS PATH'", GRANAT
 	elseif maxed then
 		tipHint.Text, tipHint.TextColor3 = node.depth == 0 and "UNLOCKED" or "MAX LEVEL", Color3.fromRGB(208, 140, 20)
 	elseif not Data.reqMet(node, player) then -- D-287, agent Karola 16.12: np. AUTO FIGHT przed pierwszym Strażnikiem
 		local req = Data.requirement(node)
 		tipHint.Text, tipHint.TextColor3 = if req then req.hint else "LOCKED", Color3.fromRGB(214, 60, 50)
 	elseif ok then
-		tipHint.Text, tipHint.TextColor3 = "HOLD TO UPGRADE", GRANAT
+		tipHint.Text, tipHint.TextColor3 = if node.fork then "TAP TO UNLOCK" else "HOLD TO UPGRADE", GRANAT
 	else
 		tipHint.Text, tipHint.TextColor3 = "NOT ENOUGH GEMS", Color3.fromRGB(214, 60, 50)
+	end
+	-- długi warunek („MAX OUT 2 FIGHT HEXES (1/2)”): własny wiersz pod ceną, na całą szerokość karty
+	local szerHint = TextService:GetTextSize(tipHint.Text, 15, Enum.Font.FredokaOne, Vector2.new(2000, 100)).X
+	if szerHint > TIP_W - 140 then
+		if tipGem.Visible then
+			y += 28
+		end
+		tipHint.Position, tipHint.Size = UDim2.fromOffset(32, y + 2), UDim2.fromOffset(szer, 22)
+		tipHint.TextXAlignment = Enum.TextXAlignment.Left
+		if szerHint > szer then
+			tipHint.TextSize = math.floor(15 * szer / szerHint)
+		end
 	end
 	y += 30
 	tip.Size = UDim2.fromOffset(TIP_W, math.max(TIP_MIN, y + 8 + TIP_DOL))
@@ -692,7 +696,7 @@ local function naTelefonie(): boolean
 	return liczbaDotykow > 0 or naDotyku() or CandyOkno.telefon()
 end
 local bounds = { minX = 0, maxX = 0, minY = 0, maxY = 0 }
-local cancelHold: (string?) -> ()
+local cancelHold: (string?, boolean?) -> ()
 
 -- mapa i jej przesunięcie są w jednostkach panelu (panel ma własny UIScale dopasowania do ekranu), więc wielkość
 -- pola mapy bierzemy z Size, a przesunięcia myszy/palca dzielimy przez skalę panelu
@@ -704,14 +708,19 @@ local function scaleNow(): number
 	return widok().X / DESIGN_W * zoom
 end
 
+-- Karol 22.12 (ścieżki klas): granice liczą się z tabliczkami; część, która mieści się w oknie, stoi na środku
 local function clampMap()
 	local sc = scaleNow()
 	local view = widok()
-	local m = 90 * sc
+	local m = 26
+	local function wzdluz(p: number, od: number, do_: number, pole: number): number
+		if (do_ - od) * sc + 2 * m <= pole then
+			return pole / 2 - (od + do_) / 2 * sc
+		end
+		return math.clamp(p, pole - m - do_ * sc, m - od * sc)
+	end
 	local p = map.Position
-	local x = math.clamp(p.X.Offset, m - bounds.maxX * sc, view.X - m - bounds.minX * sc)
-	local y = math.clamp(p.Y.Offset, m - bounds.maxY * sc, view.Y - m - bounds.minY * sc)
-	map.Position = UDim2.fromOffset(x, y)
+	map.Position = UDim2.fromOffset(wzdluz(p.X.Offset, bounds.minX, bounds.maxX, view.X), wzdluz(p.Y.Offset, bounds.minY, bounds.maxY, view.Y))
 end
 
 local function centerMap()
@@ -986,9 +995,9 @@ local function zgasLot(h)
 	h.lot = {}
 end
 
-cancelHold = function(id: string?)
+cancelHold = function(id: string?, sila: boolean?)
 	local h = hold
-	if not h or h.done or (id and h.id ~= id) then
+	if not h or h.done or (id and h.id ~= id) or (h.auto and not sila) then -- auto: wybór ścieżki po potwierdzeniu
 		return
 	end
 	hold = nil
@@ -1136,14 +1145,14 @@ local function slupkiCieczy(g: Frame, obraz: string, wys: number, ile: number): 
 	return cols, liquid
 end
 
-local function startHold(id: string)
+local function startHold(id: string, auto: boolean?)
 	cancelHold(nil)
 	if hold then
 		return -- poprzedni zakup jeszcze czeka na serwer
 	end
 	local rec = recs[id]
 	local node = rec and rec.node
-	if not rec or rec.st == "hid" or lvl(id) >= node.max then
+	if not rec or lvl(id) >= node.max or (node.fork and not auto) then
 		return
 	end
 	local ok, cost = canBuy(node)
@@ -1159,7 +1168,7 @@ local function startHold(id: string)
 	local kolor = kafelGalezi(node)
 	local cols, liquid = slupkiCieczy(rec.g, HEKS[kolor], base, COLS)
 	local h
-	h = { id = id, rec = rec, cols = cols, liquid = liquid, base = base, level = base, splash = 0, hits = 0, t0 = os.clock(),
+	h = { id = id, auto = auto, rec = rec, cols = cols, liquid = liquid, base = base, level = base, splash = 0, hits = 0, t0 = os.clock(),
 		wylot = 0, lot = {}, cost = cost, gems0 = gems(), kroplaKolor = GALAZ_KOLOR[kolor]:Lerp(Color3.new(1, 1, 1), 0.45),
 		glow0 = rec.glow and rec.glow.ImageTransparency or 1, charge = sound("charge", 0.22, 1.1) }
 	h.conn = RunService.RenderStepped:Connect(function(dt)
@@ -1189,9 +1198,49 @@ local function startHold(id: string)
 	hold = h
 end
 
------------------------------------------------------------- rysowanie plastra
+------------------------------------------------------------ wybór ścieżki klasy (Karol 22.12.2026)
+local zamknijWybor: (() -> ())? = nil
+local function otworzWybor(id: string)
+	local rec = recs[id]
+	local node = rec and rec.node
+	if not rec or not node.fork or rec.st ~= "open" or not Data.reqMet(node, player) then
+		if rec then
+			shake(rec.g)
+		end
+		return
+	end
+	local ok, cost = canBuy(node)
+	local ta, druga
+	for _, s in ipairs(Data.PATHS[node.klasa] or {}) do
+		if s.id == node.path then
+			ta = s
+		else
+			druga = s
+		end
+	end
+	if not ta or not druga then
+		return
+	end
+	local skille = {}
+	for _, nid in ipairs(Data.Order[node.tab]) do
+		local n = Data.Nodes[nid]
+		if n.path == node.path and n.klasa == node.klasa and n.branch == "Skills" then
+			table.insert(skille, if n.super then n.name .. "  (ULTIMATE)" else n.name)
+		end
+	end
+	hoverId = nil
+	placeTooltip()
+	zamknijWybor = Mapa.wybor(outer, { sciezka = ta, druga = druga, drugaMoja = #Data.ownedPaths(levels, node.klasa) > 0, ikona = ikonaWezla(node.icon), skille = skille, cena = cost, stac = ok,
+		tel = CandyOkno.telefon(), diament = Icons.Gem, tak = function()
+			zamknijWybor = nil
+			startHold(id, true)
+		end })
+end
+
+------------------------------------------------------------ rysowanie mapy
 -- animate: "all" = wszystkie heksy wyskakują od środka (otwarcie, zmiana zakładki),
 --          "new" = tylko heksy, których wcześniej nie było (po zakupie); nil = bez animacji
+local tloKlucz = ""
 local function render(animate: string?, pulseId: string?)
 	if not Data.Order[currentTab] then
 		return -- zakładka SKILLS nie ma plastra heksów (rysuje ją moduł ZakladkaUmiejetnosci)
@@ -1200,26 +1249,43 @@ local function render(animate: string?, pulseId: string?)
 		if hold.done then
 			hold = nil -- zakup potwierdzony: ciecz znika razem ze starymi heksami
 		else
-			cancelHold(nil)
+			cancelHold(nil, true)
 		end
 	end
 	nodesLayer:ClearAllChildren()
 	recs = {}
 	local order = Data.Order[currentTab]
 	local states = {}
-	bounds = { minX = 0, maxX = 0, minY = 0, maxY = 0 }
+	local klasa = player:GetAttribute("Class")
+	local tel = CandyOkno.telefon()
+	-- spód mapy (tabliczki, linie, znak) rysuje się od nowa tylko, gdy coś się w nim zmienia: zakładka, klasa, poziomy,
+	-- telefon albo to, na które heksy gracza stać (ruszają się ich groty)
+	local stac = {}
 	for _, id in ipairs(order) do
-		local node = Data.Nodes[id]
-		local st = stateOf(node)
-		states[id] = st
-		if st then
-			local x, y = node.x * R, node.y * R
-			bounds.minX, bounds.maxX = math.min(bounds.minX, x), math.max(bounds.maxX, x)
-			bounds.minY, bounds.maxY = math.min(bounds.minY, y), math.max(bounds.maxY, y)
+		states[id] = stateOf(Data.Nodes[id])
+		if states[id] == "open" and canBuy(Data.Nodes[id]) then
+			table.insert(stac, id)
 		end
 	end
+	local aktywna = Data.activePath(levels, klasa, player:GetAttribute("SkillPath"))
+	local ctx = { data = Data, kit = D, tab = currentTab, klasa = klasa, levels = levels, ikony = Icons, HW = HW, HH = HH, R = R, FACE_CY = FACE_CY, FACE_H = FACE_H,
+		aktywna = aktywna, tel = tel, stac = function(node)
+			return table.find(stac, node.id) ~= nil
+		end, uzyj = function(sciezka)
+			if not dragMoved and os.clock() - lastDragEnd > 0.15 and not szczypanie then
+				local zd = RS:FindFirstChild("SkillTreePath")
+				if zd then
+					(zd :: RemoteEvent):FireServer(sciezka)
+				end
+			end
+		end }
+	local klucz = table.concat({ currentTab, tostring(klasa), tostring(player:GetAttribute("SkillTree")), tostring(aktywna), tostring(tel), table.concat(stac, ",") }, "|")
+	if klucz ~= tloKlucz then
+		tloKlucz = klucz
+		tloLayer:ClearAllChildren()
+		bounds = Mapa.tlo(tloLayer, ctx)
+	end
 	local nowShown = {}
-	local klasa = player:GetAttribute("Class")
 	for _, id in ipairs(order) do
 		-- Karol 20.12 (zadanie: drzewko per klasa), D-320: węzeł tak, jak widzi go klasa gracza — np. BIG PAWS Wojownika to
 		-- u Maga SPELL POWER (nazwa, ikona, opis i liczby; id, heks i cena bez zmian)
@@ -1231,24 +1297,28 @@ local function render(animate: string?, pulseId: string?)
 			local isRoot = node.depth == 0
 			local full = st == "own" and l >= node.max
 			local g = new("Frame", { Name = id, AnchorPoint = Vector2.new(0.5, FACE_CY), Position = UDim2.fromOffset(node.x * R, node.y * R),
-				Size = UDim2.fromOffset(HW, HH), BackgroundTransparency = 1, ZIndex = st == "hid" and 1 or 2 }, nil)
+				Size = UDim2.fromOffset(HW, HH), BackgroundTransparency = 1, ZIndex = 2 }, nil)
 			local sc = new("UIScale", {}, g)
-			local ok, cost = canBuy(node)
+			local ok = canBuy(node)
+			local cost = if l < node.max then Data.cost(node, l + 1) else 0 -- cenę widać także na zamkniętych heksach
+			local spelnia = Data.reqMet(node, player)
+			local pauza = l > 0 and Data.isIdle(node, aktywna) -- premia czeka, aż gracz wróci na tę ścieżkę
+			local blady = l == 0 and (st == "lock" or not spelnia) -- widać wszystko, ale jeszcze nie można kupić
 			local glow: ImageLabel? = nil
-			if st ~= "hid" then
+			do
 				glow = new("ImageLabel", { Name = "Glow", BackgroundTransparency = 1, Image = Icons.HexGlow, AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromOffset(HW / 2, HH / 2), Size = UDim2.fromOffset(HW * 1.4, HH * 1.4),
-					ImageColor3 = Color3.fromRGB(255, 255, 255), ImageTransparency = ok and 0.5 or 1, ZIndex = 1 }, g)
-				if ok then -- dostępny i stać gracza: poświata oddycha
-					TS:Create(glow, TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { ImageTransparency = 0.8 }):Play()
+					ImageColor3 = Color3.fromRGB(255, 208, 40), ImageTransparency = ok and 0.1 or 1, ZIndex = 1 }, g)
+				if ok then -- dostępny i stać gracza: złota poświata oddycha
+					TS:Create(glow, TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { ImageTransparency = 0.55 }):Play()
 				end
 			end
 			-- wersja 4 kolorów (D-256): biały kafel, kolor gałęzi dopiero po zakupie (ciecz, potem cały kafel)
 			local kolor = kafelGalezi(node)
-			local obraz = if st == "hid" then HEKS.Szary elseif isRoot and st == "own" then HEKS.Zloty
+			local obraz = if isRoot and st == "own" then HEKS.Zloty
 				elseif full then HEKS[kolor] else HEKS.Bialy
 			new("ImageLabel", { Name = "Tile", BackgroundTransparency = 1, Image = obraz, Size = UDim2.fromScale(1, 1),
-				ImageColor3 = if st == "soon" then SOON_TINT else Color3.new(1, 1, 1), ZIndex = 2 }, g)
+				ImageColor3 = if st == "soon" then SOON_TINT elseif blady then ZAMK_TINT elseif pauza then PAUZA_TINT else Color3.new(1, 1, 1), ZIndex = 2 }, g)
 			local fill: Frame? = nil
 			local price: TextLabel? = nil
 			local sh = st == "own" and staticHeight(node) or 0
@@ -1257,13 +1327,10 @@ local function render(animate: string?, pulseId: string?)
 				ciecz.Name = "Fill"
 				fill = ciecz
 			end
-			if st == "hid" then
-				label(g, "?", { Position = UDim2.fromOffset(0, HH * (FACE_CY - 0.27)), Size = UDim2.fromOffset(HW, HH * 0.54), TextScaled = true,
-					TextColor3 = Color3.new(1, 1, 1), ZIndex = 5 }, 4)
-			else
+			do
 				local ikona = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = ikonaWezla(node.icon), ScaleType = Enum.ScaleType.Fit,
 					AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, HH * FACE_CY - HW * 0.13),
-					Size = UDim2.fromOffset(HW * 0.46, HW * 0.46), ImageTransparency = st == "soon" and 0.45 or 0, ZIndex = 5 }, g)
+					Size = UDim2.fromOffset(HW * 0.46, HW * 0.46), ImageTransparency = if st == "soon" then 0.45 elseif blady then 0.38 elseif pauza then 0.3 else 0, ZIndex = 5 }, g)
 				local komorka = STAT_KOMORKA[node.icon]
 				if komorka then -- statystyka: ikona ze wspólnego zestawu (D-256)
 					ikona.Image = STAT_ARKUSZ
@@ -1287,8 +1354,9 @@ local function render(animate: string?, pulseId: string?)
 				local nazwa = node.name
 				-- Paweł 21.12 (przegląd okien: „BATTLE SPEED x2” miał 4 px na telefonie i 8 px na komputerze): stały rozmiar
 				-- zamiast TextScaled, który pod UIScale okna zbija napis do minimum; długa nazwa mniejsza, w dwóch liniach
-				local tel = CandyOkno.telefon()
-				local dluga = #nazwa > 11
+				-- Karol 22.12 (ścieżki klas): na komputerze jedna linia, dłuższa nazwa odrobinę mniejsza (HW × 0,76)
+				local dluga = false
+				local rozmiar = math.min(17, math.floor(17 * HW * 0.76 / math.max(1, TextService:GetTextSize(nazwa, 17, Enum.Font.LuckiestGuy, Vector2.new(2000, 200)).X)))
 				if tel then
 					-- Karol 22.12 (zadanie: przegląd gry na telefonie): jeden rozmiar nazwy (24); ikona wyżej, a przy nazwie
 					-- w dwóch liniach mniejsza, żeby nazwa i cena zmieściły się w kaflu
@@ -1302,38 +1370,43 @@ local function render(animate: string?, pulseId: string?)
 				label(g, nazwa, { Name = "NodeName", AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromOffset(HW / 2, HH * FACE_CY + HW * (if tel then (if dluga then 0.065 else 0.14) elseif dluga then 0.17 else 0.155)),
 					Size = UDim2.fromOffset(HW * (if tel then 0.84 else 0.8), HW * (if tel then (if dluga then 0.32 else 0.18) elseif dluga then 0.26 else 0.2)),
-					TextSize = if tel then NAZWA_TEL elseif dluga then 12 else 15, TextWrapped = not tel, LineHeight = if tel then 0.85 else 0.9,
+					TextSize = if tel then NAZWA_TEL else rozmiar, TextWrapped = false, LineHeight = if tel then 0.85 else 0.9,
 					ZIndex = 6 }, 2.5)
 				local y2 = HH * FACE_CY + HW * (if tel then (if dluga then 0.275 else 0.3) else 0.32)
 				if st == "soon" then
 					label(g, "SOON", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.5, if tel then 24 else 16),
 						TextSize = if tel then DOL_TEL else 15, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
 				elseif full then
-					label(g, isRoot and "OPEN" or "MAX", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
+					label(g, if pauza then "PAUSED" elseif isRoot or node.max == 1 then "OPEN" else "MAX", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
 						Size = UDim2.fromOffset(HW * 0.5, if tel then 24 else 16), TextSize = if tel then DOL_TEL else 15, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
-				elseif not Data.reqMet(node, player) then
+				elseif not spelnia then
 					-- Karol 16.12 (D-292): węzeł na później — zamiast ceny warunek (Strażnik krainy albo poziom)
 					local req = Data.requirement(node)
 					local zamek = label(g, if req and req.short then req.short else "LOCKED", { Name = "Req", AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.72, 17),
 						TextSize = if tel then DOL_TEL else 13, TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 }) -- Paweł 21.12: stały rozmiar (opis przy nazwie)
 					zamek.Size = UDim2.fromOffset(HW * 0.72, if tel then 24 else 17) -- Karol 17.12 (pytanie 246 a)
-					ikona.ImageTransparency = 0.35
 				else
 					local row = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
 						Size = UDim2.fromOffset(HW * 0.6, if tel then 24 else 17), ZIndex = 6 }, g)
 					new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, row)
 					new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
-						Size = if tel then UDim2.fromOffset(25, 22) else UDim2.fromOffset(18, 16), LayoutOrder = 1, ZIndex = 6 }, row)
+						Size = if tel then UDim2.fromOffset(25, 22) else UDim2.fromOffset(18, 16), LayoutOrder = 1, ImageTransparency = if blady then 0.3 else 0, ZIndex = 6 }, row)
 					price = label(row, Liczby.skrot(cost), { Name = "Price", Size = UDim2.fromOffset(0, if tel then 24 else 17), AutomaticSize = Enum.AutomaticSize.X,
-						TextSize = if tel then NAZWA_TEL else 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
-					if st == "own" then
-						-- Karol 22.12: na telefonie bliżej środka — „1/5” BIG PAWS chowało się pod sąsiednim heksem
-						label(g, l .. "/" .. node.max, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW * (if tel then 0.72 else 0.8), HH * 0.14),
-							Size = UDim2.fromOffset(if tel then 60 else 44, if tel then 24 else 16), TextSize = if tel then DOL_TEL else 14, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 7 })
-					end
+						TextSize = if tel then NAZWA_TEL else 16, TextColor3 = if ok or blady then Color3.new(1, 1, 1) else NO_MONEY, LayoutOrder = 2, ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
 				end
+				-- Karol 22.12 (ścieżki klas): poziom w rogu, kłódka na zamkniętych i podpis „co daje” pod heksem
+				if not isRoot and node.max > 1 then
+					Mapa.plakietka(g, l, node.max, ctx)
+				end
+				if blady then
+					Mapa.klodka(g, ctx)
+				end
+				if node.super then
+					Mapa.korona(g, ctx)
+				end
+				Mapa.podpis(g, node, ctx)
 			end
 			-- pole kliknięcia mniejsze od kafla: prostokąty sąsiednich heksów nie nachodzą na siebie
 			local hit = new("TextButton", { Name = "Hit", Text = "", BackgroundTransparency = 1, AutoButtonColor = false,
@@ -1348,7 +1421,7 @@ local function render(animate: string?, pulseId: string?)
 				hoverId = id
 				g.ZIndex = 3
 				if not (hold and hold.id == id) then
-					TS:Create(sc, QUICK, { Scale = st == "hid" and 1.03 or 1.06 }):Play()
+					TS:Create(sc, QUICK, { Scale = 1.06 }):Play()
 				end
 				placeTooltip()
 			end)
@@ -1357,7 +1430,7 @@ local function render(animate: string?, pulseId: string?)
 				if hoverId == id and not naTelefonie() then
 					hoverId = nil
 				end
-				g.ZIndex = st == "hid" and 1 or 2
+				g.ZIndex = 2
 				cancelHold(id)
 				if not (hold and hold.id == id) then
 					TS:Create(sc, QUICK, { Scale = 1 }):Play()
@@ -1367,12 +1440,22 @@ local function render(animate: string?, pulseId: string?)
 			hit.MouseButton1Down:Connect(function()
 				hoverId = id -- telefon: dotknięcie pokazuje dymek
 				placeTooltip()
-				if st == "hid" or st == "soon" then
+				if node.fork and st == "open" then
+					return -- wybór ścieżki: okienko po stuknięciu (Activated), nie przytrzymanie
+				end
+				if st ~= "open" and st ~= "own" then
 					shake(g)
 					return
 				end
 				startHold(id)
 			end)
+			if node.fork and st == "open" then
+				Mapa.stukniecie(hit, function()
+					if not dragMoved and os.clock() - lastDragEnd > 0.15 and not szczypanie then
+						otworzWybor(id)
+					end
+				end)
+			end
 			hit.MouseButton1Up:Connect(function()
 				cancelHold(id)
 			end)
@@ -1435,12 +1518,21 @@ local function ukladOknaTel()
 	end
 	oknoTel = tel
 	local w, h = if tel then 160 else TAB_W, if tel then 106 else TAB_H
-	local xs = if tel then { 200, 368, 536 } else TAB_X
+	-- Karol 22.12 (zadanie: ścieżki klas): na telefonie lewy górny róg okna leży pod przyciskami Robloxa (logo, menu, czat),
+	-- więc palec nie trafiał w pierwszą zakładkę (z PETS nie dało się wrócić). Trzy zakładki map stoją tam w kolumnie
+	-- przy lewym boku okna, pod paskiem Robloxa; gdy z boku brakuje miejsca, wsuwają się na ramę okna.
+	local bok = 0
+	if tel then
+		local s = CandyOkno.skala()
+		local lewo = gui.AbsoluteSize.X / 2 + outer.Position.X.Offset - PW * s / 2
+		bok = math.max(PX0 + 18 - w / 2, PX0 + (4 - lewo) / s + w / 2)
+	end
 	for i, tab in ipairs(zakladki) do
 		local tb = tabButtons[tab.id]
 		if tb then
-			tb.b.Size = UDim2.fromOffset(w, h)
-			tb.b.Position = P(xs[i] or (xs[1] + (i - 1) * (w + if tel then 8 else 10)), 141)
+			tb.b.Size = UDim2.fromOffset(if tab.id == "Skills" then (if tel then 144 else TAB_SZER.Skills) else w, h)
+			tb.b.Position = if tel and tab.id ~= "Skills" then P(bok, 300 + (i - 1) * (h + 14))
+				else P(TAB_X[tab.id] or (200 + (i - 1) * (w + 10)), 141)
 			tb.t.Size = if tel then UDim2.fromScale(0.9, 0.5) else UDim2.fromScale(0.8, 0.62)
 		end
 	end
@@ -1466,7 +1558,7 @@ local function selectTab(tab: string)
 	ukladWskazowek() -- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a)
 	ukladOknaTel() -- Karol 18.12 (zadanie: SKILLS na telefonie)
 	if naSkills then
-		cancelHold(nil)
+		cancelHold(nil, true)
 		dragging = false
 		tip.Visible = false
 	end
@@ -1478,13 +1570,13 @@ local function selectTab(tab: string)
 		return
 	end
 	shown = {}
+	tloKlucz = ""
 	render("all")
 	-- na start całe widoczne drzewo mieści się w oknie (makieta 05); na dotyku nie mniej niż 1.0, żeby heks dało się trafić palcem
 	local dotyk = UIS.TouchEnabled and not UIS.MouseEnabled
 	local view = widok()
-	local bw = (bounds.maxX - bounds.minX) + HW * 1.2
-	local bh = (bounds.maxY - bounds.minY) + HH * 1.15
-	local pasuje = math.min(view.X / bw, view.Y / bh) / (view.X / DESIGN_W)
+	local bw, bh = bounds.maxX - bounds.minX, bounds.maxY - bounds.minY -- razem z tabliczkami
+	local pasuje = math.min((view.X - 24) / bw, (view.Y - 24) / bh) / (view.X / DESIGN_W)
 	zoom = math.clamp(math.min(if dotyk then 1.5 else 1.2, if dotyk then math.max(pasuje, 1) else pasuje), ZOOM_MIN, ZOOM_MAX)
 	-- Karol 17.12 (zadanie: napisy na telefonie, pytanie 246 a): na telefonie bliżej — nazwy heksów czytelne bez szczypania
 	if CandyOkno.telefon() then
@@ -1492,6 +1584,28 @@ local function selectTab(tab: string)
 	end
 	applyScale()
 	centerMap()
+	if CandyOkno.telefon() then
+		-- telefon: całość się nie mieści, więc na środku staje heks, na który gracza stać (potem dostępny, potem początek)
+		local cel, waga = nil, 0
+		for i, id in ipairs(Data.Order[tab]) do
+			local rec = recs[id]
+			local w = if not rec then 0 elseif rec.st == "open" and canBuy(rec.node) then 3 elseif rec.st == "open" then 2 elseif i == 1 then 1 else 0
+			if w > waga then
+				cel, waga = rec.node, w
+			end
+		end
+		if cel then
+			local cx, cy = cel.x * R, cel.y * R
+			for _, rec in pairs(recs) do
+				-- otwarty wybór ścieżki: na środku rozwidlenie, żeby było widać obie drogi naraz
+				if rec.node.fork and rec.st == "open" and Data.reqMet(rec.node, player) then
+					cx, cy = rec.node.x * R - HW * 0.9, 0
+				end
+			end
+			local sc = scaleNow()
+			map.Position = UDim2.fromOffset(view.X / 2 - cx * sc, view.Y / 2 - cy * sc)
+		end
+	end
 	clampMap()
 end
 
@@ -1508,8 +1622,9 @@ end
 -- Węzeł jeszcze niewidoczny na mapie (np. SKILL SLOT III przed slotem II) → najbliższy widoczny przodek.
 local skokId = 0
 pokazWezel = function(id: string)
-	if currentTab ~= "Player" then
-		selectTab("Player")
+	local zakladka = if Data.Nodes[id] then Data.Nodes[id].tab else "Class" -- Karol 22.12: umiejętności leżą w zakładce klasy
+	if currentTab ~= zakladka then
+		selectTab(zakladka)
 	end
 	local cel: string? = id
 	while cel and not recs[cel] do
@@ -1528,7 +1643,7 @@ pokazWezel = function(id: string)
 	local moj = skokId
 	task.delay(0.45, function() -- po animacji wyskakiwania heksów z selectTab
 		local rec = recs[cel :: string]
-		if moj ~= skokId or currentTab ~= "Player" or not rec or not gui.Enabled then
+		if moj ~= skokId or currentTab ~= zakladka or not rec or not gui.Enabled then
 			return
 		end
 		rec.sc.Scale = 1.3
@@ -1609,8 +1724,9 @@ local function pokazGdyGotowe()
 end
 -- Karol 17.12 (zadanie 74): open(tab) — "Skills" otwiera od razu zakładkę SKILLS (podgląd slotów w oknie ekwipunku);
 -- bez argumentu (albo z argumentami Activated) jak dotąd PLAYER
+local zwrotPokazany = false
 local function open(tab: any?)
-	local naStart = if tab == "Skills" and tabButtons["Skills"] then "Skills" else "Player"
+	local naStart = if tab == "Skills" and tabButtons["Skills"] then "Skills" elseif player:GetAttribute("Class") then "Class" else "Player"
 	readLevels()
 	closing = false
 	gui.Enabled = true
@@ -1620,6 +1736,13 @@ local function open(tab: any?)
 	task.defer(function()
 		selectTab(naStart) -- Karol 17.12 (zadanie 74): było selectTab("Player")
 		pokazGdyGotowe()
+		-- Karol 22.12 (ścieżki klas): stare drzewko oddało Diamenty za heksy, których już nie ma (serwer, raz na zapis)
+		local zwrot = player:GetAttribute("DrzewkoZwrot")
+		if not zwrotPokazany and typeof(zwrot) == "number" and zwrot > 0 then
+			zwrotPokazany = true
+			task.wait(0.8)
+			showToast("NEW SKILL TREE! YOU GOT " .. Liczby.skrot(zwrot) .. " DIAMONDS BACK")
+		end
 	end)
 end
 
@@ -1629,7 +1752,11 @@ local function close()
 	end
 	closing = true
 	dragging = false
-	cancelHold(nil)
+	cancelHold(nil, true)
+	if zamknijWybor then
+		zamknijWybor()
+		zamknijWybor = nil
+	end
 	tip.Visible = false
 	TS:Create(backdrop, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()
 	local t = TS:Create(animScale, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 0.85 })
@@ -1659,7 +1786,12 @@ local function refresh()
 	-- odblokowana umiejętność albo slot: powiedz graczowi, gdzie ją założy (zakładka SKILLS, D-279) — pigułka podskakuje
 	for id, l in pairs(levels) do
 		local node = Data.Nodes[id]
-		if node and node.branch == "Skills" and l >= 1 and (before[id] or 0) == 0 and gui.Enabled then
+		if node and node.both and l >= 1 and (before[id] or 0) == 0 and gui.Enabled then
+			showToast("BOTH PATHS ARE ALWAYS ON NOW!") -- D-325
+		elseif node and node.fork and l >= 1 and (before[id] or 0) == 0 and gui.Enabled then
+			showToast(if #Data.ownedPaths(levels, node.klasa) > 1 then node.name .. " UNLOCKED! MIX SKILLS OR SWITCH PATHS"
+				else "YOU ARE " .. (if string.find(node.name, "^[AEIOU]") then "AN " else "A ") .. node.name .. " NOW!")
+		elseif node and node.branch == "Skills" and l >= 1 and (before[id] or 0) == 0 and gui.Enabled then
 			local gdzie = if skills then " EQUIP IT IN THE SKILLS TAB" else ""
 			showToast(node.stat == "SkillSlots" and ("SKILL SLOT UNLOCKED!" .. (if skills then " FILL IT IN THE SKILLS TAB" else ""))
 				or ("NEW SKILL: " .. node.name .. "!" .. gdzie))
@@ -1673,7 +1805,23 @@ local function refresh()
 	end
 end
 player:GetAttributeChangedSignal("SkillTree"):Connect(refresh)
-player:GetAttributeChangedSignal("Class"):Connect(refresh) -- inna klasa = inne węzły gałęzi umiejętności
+player:GetAttributeChangedSignal("Class"):Connect(function() -- inna klasa = inne ścieżki i nazwa pierwszej zakładki
+	if tabButtons.Class then
+		tabButtons.Class.t.Text = tytulZakladki({ id = "Class", title = "CLASS" })
+	end
+	refresh()
+end)
+player:GetAttributeChangedSignal("SkillPath"):Connect(function() -- inna ścieżka: które heksy stałe działają (Karol 22.12)
+	refresh()
+	local id = player:GetAttribute("SkillPath")
+	if gui.Enabled and #Data.ownedPaths(levels, player:GetAttribute("Class")) > 1 then
+		for _, s in ipairs(Data.PATHS[player:GetAttribute("Class")] or {}) do
+			if s.id == id then
+				showToast(s.name .. " PATH IS ON!")
+			end
+		end
+	end
+end)
 -- D-287, agent Karola 16.12: spełniony warunek węzła (np. pokonany Strażnik) odblokowuje zakup bez ponownego otwierania
 do
 	local atrybuty: { [string]: boolean } = {}
@@ -1754,6 +1902,9 @@ task.spawn(function()
 		if type(id) == "string" then
 			table.insert(list, new("ImageLabel", { Image = id }, holder))
 		end
+	end
+	for _, id in { D.Groty or "", Kit.Ikona.Klodka } do
+		table.insert(list, new("ImageLabel", { Image = id }, holder))
 	end
 	for _, id in pairs(IKONY_KIT) do
 		table.insert(list, new("ImageLabel", { Image = id }, holder))

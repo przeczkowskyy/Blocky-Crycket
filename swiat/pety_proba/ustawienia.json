@@ -332,7 +332,8 @@
   },
   "limity": {
     "odstep_zdarzen_s": 0.25,
-    "dlugosc_id": 24
+    "dlugosc_id": 24,
+    "pety_dodatkowe": 2
   },
   "teksty": {
     "brak_stanu": "Eggs are not available right now",
@@ -347,6 +348,7 @@
     "xp": "XP",
     "wyklul": "Hatched",
     "kopia": "Pet copy",
+    "blizniak": "TWIN YOLK! Free pet:",
     "wybrany": "Following you: %s",
     "odstawiony": "Pet sent back to the pen",
     "cena_od": "from %s",
@@ -420,6 +422,19 @@
     "atrybut_premii_zagrody": "ST_FishIncome",
     "premia_maks": 100,
     "_offline": "16.12.2026 (D-286): węzeł SLEEPY PEN (src/shared/SkillTreeData.luau, Pets → Income) — atrybut_offline = godziny dochodu poza grą ponad zagroda.offline.maks_h.",
-    "atrybut_offline": "ST_PenNap"
+    "atrybut_offline": "ST_PenNap",
+    "_jajka": "22.12.2026 (Karol: użyteczniejsze otwieranie jajek). LUCKY EGGS: atrybut_szczescia = o ile procent większa szansa każdego peta od rzadkości gniazdo_od w górę (dodane punkty schodzą z najczęstszych petów poniżej). LUCKY NEST: atrybut_gniazda = poziom węzła, co które jajko (gniazdo_co[poziom]; te same liczby w SkillTreeData.EGG_NEST) daje tylko pety od gniazdo_od w górę — jeden licznik na wszystkie jajka. TWIN YOLK: atrybut_blizniaka = szansa w procentach na darmowego drugiego peta.",
+    "atrybut_szczescia": "ST_EggLuck",
+    "szczescie_maks": 100,
+    "atrybut_gniazda": "ST_EggNest",
+    "gniazdo_co": [8, 6, 5],
+    "gniazdo_od": "rzadki",
+    "atrybut_blizniaka": "ST_EggTwin",
+    "blizniak_maks": 50,
+    "_druzyna": "22.12.2026 (Karol). PET BOND: atrybut_wiezi = o ile procent mocniejsze premie założonych petów. MERGE DEAL: atrybut_laczenia = o ile procent tańsze łączenie w gwiazdki.",
+    "atrybut_wiezi": "ST_PetBond",
+    "wiez_maks": 100,
+    "atrybut_laczenia": "ST_MergeDeal",
+    "rabat_laczenia_maks": 50
   }
 }

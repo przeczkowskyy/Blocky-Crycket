@@ -21,10 +21,15 @@
 	jajka z atrybutu. Bez modelu jajka biomu nic się nie dzieje (stanowisko po prostu nie powstaje).
 
 	Zdalne: ReplicatedStorage.JajkoKorowe (RemoteFunction) — "info", idJajka? (bez id — leśne) → { ok, cena,
-	        szanse = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, szansa } } }
+	        szanse = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, szansa } }, ile (ile jajek otwiera jeden zakup),
+	        premie = { szczescie = %, gniazdo = { za, co }?, blizniak = % } }
 	        ReplicatedStorage.JajkoKoroweZdarzenia (RemoteEvent, serwer → klienci) — "wyklucie", userId kupującego, wynik
 	        { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, nowy, kopie, jajko, nr, ile } (do wszystkich: jajko w świecie pęka
 	        u każdego; jajko = id jajka, które pęka); "odmowa", tekst, idJajka (tylko do kupującego).
+
+	22.12.2026 (agent Karola — Karol: użyteczniejsze otwieranie jajek): szanse na karcie to PRAWDZIWE szanse następnego
+	jajka gracza (haczyk "szanse" serwera petów: LUCKY EGGS i LUCKY NEST z drzewka), a TWIN YOLK dokłada do zakupu
+	darmowego drugiego peta — najwyżej jednego na zakup i tylko, gdy jest miejsce w magazynie (wynik z blizniak = true).
 
 	10.12.2026 (agent Karola, na polecenie Karola): zdjęty strażnik „tylko Studio” — pakiet petów jest w wydaniu od 3.12,
 	a bez tego skryptu w opublikowanej grze nie da się kupić jajka.
@@ -57,6 +62,13 @@ local zdarzenia = Z :: RemoteEvent
 type Stanowisko = { id: string, model: Model, punkt: string, wysokosc: number }
 local stanowiska: { [string]: Stanowisko } = {} -- id jajka → stanowisko (leśne i jajka biomów, które stoją w świecie)
 local kup: (Player, number, Stanowisko) -> any
+local MAKS_WYNIKOW = 3 -- scenka pokazuje najwyżej trzy pety naraz (razem z darmowym z TWIN YOLK)
+
+-- drzewko petów (D-203, D-204): ST_EggMulti = ile dodatkowych jajek otwiera jeden zakup (DOUBLE HATCH)
+local function ileNaraz(gracz: Player): number
+	local v = gracz:GetAttribute("ST_EggMulti")
+	return math.clamp(1 + (if typeof(v) == "number" then math.floor(v) else 0), 1, MAKS_WYNIKOW)
+end
 
 local function stanowisko(): Model?
 	local k = workspace:FindFirstChild("JajkoKorowePodglad")
@@ -101,9 +113,7 @@ local function podepnij(st: Stanowisko)
 	end
 	local pp = (punkt :: BasePart):FindFirstChild("PodpowiedzJajka") :: ProximityPrompt
 	pp.Triggered:Connect(function(gracz)
-		-- drzewko petów (D-203, D-204): ST_EggMulti = ile dodatkowych jajek otwiera jeden zakup (Double / Triple Hatch)
-		local dodatkowe = gracz:GetAttribute("ST_EggMulti")
-		local w = kup(gracz, 1 + (if typeof(dodatkowe) == "number" then dodatkowe else 0), st)
+		local w = kup(gracz, ileNaraz(gracz), st)
 		if not w.ok then
 			zdarzenia:FireClient(gracz, "odmowa", w.tekst or "…", st.id)
 			return
@@ -244,7 +254,8 @@ kup = function(gracz: Player, n: number, st: Stanowisko): any
 	if not przyJajku(gracz, st) then
 		return { ok = false, tekst = "Walk up to the egg" }
 	end
-	local ile = math.clamp(math.floor(n), 1, 3)
+	local ile = math.clamp(math.floor(n), 1, MAKS_WYNIKOW)
+	local miejsca = math.huge -- wolne miejsca w magazynie
 	-- magazyn petów (D-203): baza + ulepszenia Pet Bag z drzewka (ST_PetStorage); liczymy wszystkie kopie gracza
 	local razem = liczbaPetow(haczyk, gracz)
 	if razem then
@@ -253,15 +264,19 @@ kup = function(gracz: Player, n: number, st: Stanowisko): any
 		if razem >= limit then
 			return { ok = false, tekst = string.format("Pet storage full (%d/%d). Upgrade PET BAG in Skills or sell pets", razem, limit) }
 		end
-		ile = math.min(ile, limit - razem)
+		miejsca = limit - razem
+		ile = math.min(ile, miejsca)
 	end
 	zajety[gracz] = true
 	local wyniki = {}
+	local kupione, blizniak = 0, nil :: any
 	local tekst: string? = nil
 	for _ = 1, ile do
 		local ok, w = pcall(function()
 			-- „bez pokazu”: inkubator Karola nie gra swojej animacji, napis „Wykluł się…” czeka na odsłonięcie w scence
-			return haczyk:Invoke("kup", gracz, st.id, { bezPokazu = true })
+			-- blizniak: serwer petów może dołożyć darmowego peta (TWIN YOLK), jeden na zakup i gdy jest na niego miejsce
+			return haczyk:Invoke("kup", gracz, st.id, { bezPokazu = true, blizniak = blizniak == nil and ile < MAKS_WYNIKOW
+				and ile + 1 <= miejsca })
 		end)
 		if not ok or type(w) ~= "table" or not w.ok then
 			tekst = if ok and type(w) == "table" and type(w.tekst) == "string" then w.tekst else "Could not buy the egg"
@@ -271,9 +286,18 @@ kup = function(gracz: Player, n: number, st: Stanowisko): any
 		o.nowy, o.kopie = w.nowy == true, w.kopie
 		o.jajko = st.id -- które jajko w świecie pęka (JajkoKoroweClient)
 		table.insert(wyniki, o)
+		kupione += 1
+		if type(w.blizniak) == "table" and type(w.blizniak.pet) == "string" then
+			blizniak = opisPeta(D, w.blizniak.pet)
+			blizniak.nowy, blizniak.kopie = w.blizniak.nowy == true, w.blizniak.kopie
+			blizniak.jajko, blizniak.blizniak = st.id, true
+		end
 		pcall(function()
 			haczyk:Invoke("zwolnij", gracz) -- jego blokada wyklucia: animację gramy tutaj
 		end)
+	end
+	if blizniak then
+		table.insert(wyniki, blizniak) -- za kupionymi: w scenie stoi ostatni
 	end
 	if #wyniki == 0 then
 		-- nic nie kupione (np. brak Złota): bez blokady — inaczej następne E przez 45 s dostawało „Jajko już pęka…”
@@ -283,8 +307,8 @@ kup = function(gracz: Player, n: number, st: Stanowisko): any
 	end
 	-- questy (src/server/Questy.server.luau): każde kupione jajko liczy się do „Hatch eggs”
 	local q = game:GetService("ServerStorage"):FindFirstChild("QuestPostep")
-	if #wyniki > 0 and q and q:IsA("BindableEvent") then
-		q:Fire(gracz, "jajka", #wyniki)
+	if kupione > 0 and q and q:IsA("BindableEvent") then
+		q:Fire(gracz, "jajka", kupione)
 	end
 	-- kupujący otwiera jajo klikaniem we własnym tempie: blokadę zdejmuje jego „koniec” (niżej), najpóźniej po 45 s
 	local znacznik = os.clock()
@@ -307,7 +331,7 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, idJajka: any)
 		return { ok = false, tekst = "Too fast" }
 	end
 	o[id] = t
-	local D = pety()
+	local D, haczyk = pety()
 	if not D then
 		return { ok = false, tekst = "Eggs are unavailable right now" }
 	end
@@ -327,7 +351,15 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, idJajka: any)
 			local okL, wynik = pcall(require, lm)
 			L = if okL then wynik else nil
 		end
-		for _, s in ipairs(j.szanse) do
+		-- Karol 22.12: szanse następnego jajka tego gracza (z LUCKY EGGS i LUCKY NEST); bez haczyka — szanse z danych
+		local moje: any = nil
+		if haczyk then
+			local okM, wM = pcall(function()
+				return haczyk:Invoke("szanse", gracz, id)
+			end)
+			moje = if okM and type(wM) == "table" and type(wM.szanse) == "table" then wM else nil
+		end
+		for _, s in ipairs(if moje then moje.szanse else j.szanse) do
 			local o = opisPeta(D, s.pet)
 			o.szansa = s.szansa
 			if L and L.opisSkilla and L.pet then
@@ -338,7 +370,8 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, idJajka: any)
 			end
 			table.insert(szanse, o)
 		end
-		return { ok = true, cena = cena, szanse = szanse }
+		return { ok = true, cena = cena, szanse = szanse, ile = ileNaraz(gracz),
+			premie = if moje then { szczescie = moje.szczescie, gniazdo = moje.gniazdo, blizniak = moje.blizniak } else nil }
 	end
 	return { ok = false, tekst = "?" }
 end
