@@ -500,6 +500,11 @@ local PO_ANGIELSKU = {
 	["Zaklęcie trucizny"] = "Poison Spell",
 	["Kamuflaż"] = "Camouflage", ["Usypiający pyłek"] = "Sleep Dust", ["Kokosy z góry"] = "Coconut Drop",
 	["Plunięcie jadem"] = "Venom Spit", ["Ukąszenie"] = "Bite",
+	-- 22.12.2026 (Paweł: każdy przeciwnik ma własne umiejętności do swojej budowy)
+	["Cierniowe szarpanie"] = "Thorn Maul", ["Cios pniem"] = "Trunk Slam", ["Plask brzuchem"] = "Belly Flop",
+	["Wielka bańka"] = "Bubble Shield", ["Błędne ogniki"] = "Will-o'-Wisps", ["Kłap kłodą"] = "Log Chomp",
+	["Dym z komina"] = "Chimney Smoke", ["Skok z chatką"] = "House Drop", ["Fala błota"] = "Mud Wave",
+	["Smagnięcie językiem"] = "Tongue Lash", ["Pradawna skorupa"] = "Ancient Shell",
 }
 function Interfejs.poAngielsku(tekst: string): string
 	return PO_ANGIELSKU[tekst] or tekst

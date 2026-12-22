@@ -142,8 +142,9 @@ Ch.EFEKTY = {
 --[[ WŁASNY WYGLĄD UMIEJĘTNOŚCI U AKTORA (18.11.2026, propozycja — Dżungla): klucz aktora → id umiejętności → wpis jak
 	w UMIEJETNOSCI. Silnik zna tylko id umiejętności („lodowy_pocisk”), a potwory Dżungli pożyczają umiejętności klas
 	i lasu — tutaj ta sama umiejętność dostaje inny wygląd, gdy rzuca ją dany aktor (usypiający pyłek Gębokwiata nie
-	wygląda jak lodowy sopel Maga). Odtwarzacz bierze wpis stąd, a gdy go nie ma — z UMIEJETNOSCI, więc bohaterowie,
-	las i Bagno grają jak dotąd.
+	wygląda jak lodowy sopel Maga). Odtwarzacz bierze wpis stąd, a gdy go nie ma — z UMIEJETNOSCI, więc bohaterowie
+	grają jak dotąd. Od 22.12.2026 (polecenie Pawła: „każdy przeciwnik ma mieć unikatowe skille do jego budowy”) wpisy ma
+	też Las i Bagno; żadna scenka nie jest wspólna dla dwóch potworów ani dla potwora i gracza (test tego pilnuje).
 	Wpis ZASTĘPUJE wpis ogólny w całości. Pola, od których zależą czasy sceny i kamera (POLA_CZASU), MUSZĄ być takie
 	same jak we wpisie ogólnym — test bez Studio tego pilnuje; zmienia się tylko wygląd, napis i dźwięk.
 	Pola dodatkowe (działają też w UMIEJETNOSCI, tam ich dziś nie ma):
@@ -160,10 +161,37 @@ Ch.EFEKTY = {
 	  dzwiekWbudowany     dźwięk z Ustawienia.DZWIEKI przy trafieniu, gdy katalog się nie wczytał (zamiast „wybuch”) ]]
 Ch.POLA_CZASU = { "styl", "predkosc", "luk", "kamera", "stronaKamery", "zamach", "wysokosc", "celPrzod", "puszcza", "punkt", "lot", "kaluza" }
 Ch.UMIEJETNOSCI_AKTORA = {
-	-- Zwijogon: „Kamuflaż” (Skupienie) — liście zamiast złotego błysku; rozszarpanie dwiema łapami na krzyż i sypiące się liście
+	-- Las: wilk zostawia krąg jeżynowych kolców, Troll wbija pień (Slime, Grzybek i Strażnik Gaju są jedynymi właścicielami
+	-- wpisów ogólnych kwasny_plusk, chmura_zarodnikow i uscisk_korzeni)
+	cierniowy_wilk = {
+		rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.5, kamera = "zaBroniacym", nazwa = "Cierniowe szarpanie" },
+	},
+	lesny_troll = {
+		ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.85, kamera = "zaBroniacym", nazwa = "Cios pniem" },
+	},
+	-- Bagno: żaba plaska brzuchem, Bulgotnik dmucha bańkę i wypuszcza duszki z kija, kłoda zatrzaskuje paszczę, Ropucha
+	-- dymi z komina i skacze z chatką, Strażnik podnosi falę błota
+	rechotek = {
+		uderzenie_z_gory = { styl = "skok", smuga = "#3FB8AA", fala = "#3FB8AA", wysokosc = 4.5, wstrzas = 0.65, nazwa = "Plask brzuchem", dzwiekUderzenia = "galareta", dzwiekWbudowany = "plusk" },
+	},
+	bulgotnik = {
+		bariera = { styl = "na_siebie", aura = "bariera", nazwa = "Wielka bańka", wyglady = { bariera = "banka_candy" } },
+		chmura_zarodnikow = { styl = "chmura", kolor = "#8FA83A", wybuch = "zarodniki", wstrzas = 0.3, nazwa = "Błędne ogniki" },
+	},
+	klodoklap = {
+		miazdzacy_cios = { styl = "wrecz", smuga = false, fala = "#A0703E", wstrzas = 0.8, kamera = "boczny", zamach = 3.5, nazwa = "Kłap kłodą" },
+	},
+	ropucha_z_chatka = {
+		chmura_zarodnikow = { styl = "chmura", kolor = "#4A445E", wybuch = "zarodniki", wstrzas = 0.3, nazwa = "Dym z komina" },
+		uderzenie_z_gory = { styl = "skok", smuga = false, fala = "#A0703E", wysokosc = 4.5, wstrzas = 0.65, nazwa = "Skok z chatką" },
+	},
+	straznik_topieli = {
+		ogluszajace_uderzenie = { styl = "wrecz", fala = "#66502F", wstrzas = 0.85, kamera = "zaBroniacym", nazwa = "Fala błota", dzwiekUderzenia = "galareta", dzwiekWbudowany = "plusk" },
+	},
+	-- Zwijogon: „Kamuflaż” (Skupienie) — liście zamiast złotego błysku; rozszarpanie: język przyciąga go do celu, potem łapy na krzyż
 	zwijogon = {
 		skupienie = { styl = "na_siebie", aura = "kamuflaz", nazwa = "Kamuflaż", wyglady = { skupienie = "kamuflaz_candy" } },
-		rozszarpanie = { styl = "wrecz", pazury = "#FF5A3C", pazuryKrzyz = true, wybuch = "liscie", wstrzas = 0.5, kamera = "zaBroniacym" },
+		rozszarpanie = { styl = "wrecz", pazury = "#FF5A3C", pazuryKrzyz = true, wybuch = "liscie", wstrzas = 0.5, kamera = "zaBroniacym", nazwa = "Smagnięcie językiem" },
 	},
 	-- Gębokwiat: usypiający pyłek (silnik: lodowy pocisk ze spowolnieniem) — żółta chmura, „zzz” nad uśpionym
 	gebokwiat = {
@@ -175,7 +203,7 @@ Ch.UMIEJETNOSCI_AKTORA = {
 	},
 	-- Pancernik Ruin: Kamienna skóra — płyty ruin z turkusowym rytem zamiast szarych głazów
 	pancernik_ruin = {
-		kamienna_skora = { styl = "na_siebie", aura = "ruiny", wstrzas = 0.3, wyglady = { kamienna_skora = "ruiny" } },
+		kamienna_skora = { styl = "na_siebie", aura = "ruiny", wstrzas = 0.3, nazwa = "Pradawna skorupa", wyglady = { kamienna_skora = "ruiny" } },
 	},
 	-- Wąż Stu Lian: jad (silnik: Zatruta strzała) — zielona struga i bąble; ukąszenie (silnik: Rozszarpanie) — kły
 	waz_stu_lian = {
@@ -268,19 +296,28 @@ Ch.KOLOR_OBRAZEN = { fizyczne = "#FFFFFF", magiczne = "#C08CFF" }
 -- Scenki (ScenkiWalki) aktorów z WŁASNYM wyglądem umiejętności: Dżungla (UMIEJETNOSCI_AKTORA), Pustynia i Góry (ich klienci
 -- kopiują wpis ogólny w Play). Aktor z własnym pociskiem, wybuchem albo aurą, którego tu nie ma, NIE dziedziczy scenki
 -- ogólnej (promień słońca nie dostaje ognia Maga) i gra swój dotychczasowy efekt. zWybuchem = własny wybuch / aura gra
--- razem ze scenką. Pola: scenka, wariant, stop, wstrzas, zWybuchem — sam wygląd, bez pól czasu.
+-- razem ze scenką. Pola: scenka, wariant, stop, wstrzas, zWybuchem — sam wygląd, bez pól czasu; wlasnyLot = scenka sama rysuje
+-- lot chmury (duszki, wąż dymu) zamiast kul z Efekty3D; nazwa i wyglady = jak w UMIEJETNOSCI_AKTORA (dla krain, których wpis
+-- powstaje dopiero w Play).
 Ch.SCENKI_AKTORA = {
-	zwijogon = { skupienie = { scenka = "kamuflaz" }, rozszarpanie = { scenka = "rozszarpanie", wariant = "krzyz", stop = 0.08 } },
+	cierniowy_wilk = { rozszarpanie = { scenka = "ciernie", stop = 0.08 } },
+	lesny_troll = { ogluszajace_uderzenie = { scenka = "pien", stop = 0.1 } },
+	rechotek = { uderzenie_z_gory = { scenka = "plask", stop = 0.08 } },
+	bulgotnik = { bariera = { scenka = "banka" }, chmura_zarodnikow = { scenka = "ogniki", wlasnyLot = true } },
+	klodoklap = { miazdzacy_cios = { scenka = "klapa", stop = 0.1 } },
+	ropucha_z_chatka = { chmura_zarodnikow = { scenka = "dym", wlasnyLot = true }, uderzenie_z_gory = { scenka = "chatka", stop = 0.1, wstrzas = 0.9 } },
+	straznik_topieli = { ogluszajace_uderzenie = { scenka = "topiel", stop = 0.1, wstrzas = 1 } },
+	zwijogon = { skupienie = { scenka = "kamuflaz" }, rozszarpanie = { scenka = "jezyk", stop = 0.08 } },
 	gebokwiat = { lodowy_pocisk = { scenka = "pylek", stop = 0.05 } },
 	kokosowy_silacz = { ciecie = { scenka = "kokosy", stop = 0.08 } },
 	pancernik_ruin = { kamienna_skora = { scenka = "ruiny" } },
-	waz_stu_lian = { zatruta_strzala = { scenka = "zatruta_strzala", stop = 0.06 }, rozszarpanie = { scenka = "ukaszenie", stop = 0.08 } },
-	skarabeusz_kulacz = { miazdzacy_cios = { scenka = "p_glaz", stop = 0.09, wstrzas = 0.8, zWybuchem = true }, kamienna_skora = { scenka = "p_skora", wstrzas = 0.3, zWybuchem = true } },
+	waz_stu_lian = { zatruta_strzala = { scenka = "jad", stop = 0.06 }, rozszarpanie = { scenka = "ukaszenie", stop = 0.08 } },
+	skarabeusz_kulacz = { miazdzacy_cios = { scenka = "p_glaz", stop = 0.09, wstrzas = 0.8, zWybuchem = true }, kamienna_skora = { scenka = "pokrywy", wstrzas = 0.3, nazwa = "Beetle Shell" } },
 	piaskowir = { kula_ognia = { scenka = "p_szklo", stop = 0.07, wstrzas = 0.55, zWybuchem = true }, bariera = { scenka = "p_wir", zWybuchem = true } },
 	skorpion_cierniogon = { zatruta_strzala = { scenka = "p_kolec", stop = 0.06, wstrzas = 0.4, zWybuchem = true }, ogluszajace_uderzenie = { scenka = "p_szczypce", stop = 0.09, wstrzas = 0.75, zWybuchem = true } },
 	kamienny_sfinks = { uderzenie_z_gory = { scenka = "p_skok", stop = 0.1, wstrzas = 0.95, zWybuchem = true }, skupienie = { scenka = "p_oko", zWybuchem = true } },
 	straznik_klepsydry = { miazdzacy_cios = { scenka = "p_trzesienie", stop = 0.1, wstrzas = 1, zWybuchem = true }, kula_ognia = { scenka = "p_slonce", stop = 0.08, wstrzas = 0.6, zWybuchem = true },
-		kamienna_skora = { scenka = "p_skora", wstrzas = 0.35, zWybuchem = true } },
+		kamienna_skora = { scenka = "klepsydra", wstrzas = 0.35, nazwa = "Sands of Time", wyglady = { kamienna_skora = "zegar_candy" } } },
 	baran_dzwonnik = { miazdzacy_cios = { scenka = "g_szarza", stop = 0.09, wstrzas = 0.8, zWybuchem = true }, ogluszajace_uderzenie = { scenka = "g_dzwon", stop = 0.09, wstrzas = 0.8, zWybuchem = true } },
 	swistak_skalnik = { rozszarpanie = { scenka = "g_kilof", stop = 0.08, wstrzas = 0.5, zWybuchem = true }, skupienie = { scenka = "g_gwizd", zWybuchem = true } },
 	orzel_wichroskrzydly = { lodowy_pocisk = { scenka = "g_piora", stop = 0.06, wstrzas = 0.45, zWybuchem = true }, uscisk_korzeni = { scenka = "g_klatka", stop = 0.06, wstrzas = 0.4, zWybuchem = true } },

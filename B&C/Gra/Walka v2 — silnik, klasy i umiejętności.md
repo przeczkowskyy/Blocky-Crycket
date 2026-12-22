@@ -230,5 +230,27 @@ Zrobione tak, jak w pierwszej opcji — każdą da się zmienić w danych albo w
 - Pasywki pokazują się raz, na starcie walki. Stany (Burn, Poison, Slow…) mają ozdobę na postaci, dopóki trwają.
 - Efekty nie zmieniają obrażeń ani czasu tur. Zasady i przepisy: skill `animacje-i-efekty`, `references/walka.md`.
 
+### Własne umiejętności potworów (polecenie Pawła z 22.12.2026)
+Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego budowy”. Każdy z 25 potworów ma teraz własną nazwę i własny efekt; żaden się nie powtarza, także z umiejętnościami gracza. Obrażenia, stany i czasy tur zostały takie jak w tabelach wyżej. Nowe lub zmienione:
+
+| Potwór | Na ekranie | Co widać | Skutek (bez zmian) |
+|---|---|---|---|
+| Cierniowy Wilk | Thorn Maul | pazury, wokół celu wyrastają kolce jeżyny | krwawienie |
+| Leśny Troll | Trunk Slam | odcisk pnia ze słojami, drzazgi, czerwone grzyby | ogłuszenie |
+| Rechotek | Belly Flop | nadyma wole, skacze i plaska brzuchem, woda i liście lilii | większa szansa na krytyk |
+| Bulgotnik | Bubble Shield | nadmuchuje mydlaną bańkę i siedzi w środku | tarcza |
+| Bulgotnik | Will-o'-Wisps | trzy świecące duszki z kija | trucizna |
+| Kłodokłap | Log Chomp | wielka kłodowa paszcza zatrzaskuje się na celu | zdarty pancerz |
+| Ropucha z Chatką | Chimney Smoke | wąż sadzy z komina | trucizna |
+| Ropucha z Chatką | House Drop | skacze z chatką, lecą deski, dachówki i okienka | większa szansa na krytyk |
+| Strażnik Topieli | Mud Wave | fala błota, gejzer i pałki wodne | ogłuszenie |
+| Zwijogon | Tongue Lash | język łapie cel i przyciąga kameleona | krwawienie |
+| Pancernik Ruin | Ancient Shell | pasy pancerza zasuwają się nad grzbietem | tarcza |
+| Wąż Stu Lian | Venom Spit | płatki kwiatu i pieniący się jad | trucizna |
+| Skarabeusz | Beetle Shell | pokrywy skrzydeł zatrzaskują się nad grzbietem | tarcza |
+| Strażnik Klepsydry | Sands of Time | zegar na ziemi, piasek i obracająca się klepsydra | tarcza |
+
+Bez zmian, bo już były jedyne: Leśny Slime, Muchomornik, Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
+
 ## Powiązane
 [[System RPG]] · [[Drzewko umiejętności postaci]] · [[Pety]] · [[Arena (PvP)]] · [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Sesja główna 2026-11-14 — zapis ustaleń]] · [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] · [[Sesja główna 2026-11-14 (3) — zapis ustaleń]]

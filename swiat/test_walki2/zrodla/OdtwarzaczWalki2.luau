@@ -1529,10 +1529,13 @@ end
 -- (Choreografie.UMIEJETNOSCI_AKTORA, pole `wyglady`) ma pierwszeństwo — „zzz” po pyłku Gębokwiata zamiast lodu.
 function Sesja.wygladEfektu(id: string, umiejetnosc: string?, aktor: string?): string
 	local ch = Ch.EFEKTY[id] or Ch.EFEKT_ZASTEPCZY
-	local wa = aktor and umiejetnosc and Ch.UMIEJETNOSCI_AKTORA and Ch.UMIEJETNOSCI_AKTORA[aktor]
-	local wu = wa and wa[umiejetnosc]
-	if wu and wu.wyglady and wu.wyglady[id] then
-		return wu.wyglady[id]
+	-- najpierw SCENKI_AKTORA (Strażnik Klepsydry: jego wpis powstaje dopiero w Play), potem własny wpis umiejętności
+	for _, tabela in { Ch.SCENKI_AKTORA or {}, Ch.UMIEJETNOSCI_AKTORA or {} } do
+		local wa = aktor and umiejetnosc and tabela[aktor]
+		local wu = wa and wa[umiejetnosc]
+		if wu and wu.wyglady and wu.wyglady[id] then
+			return wu.wyglady[id]
+		end
 	end
 	local wg = Ch.WYGLAD_OD_UMIEJETNOSCI[id]
 	if wg and umiejetnosc and wg[umiejetnosc] then
@@ -1977,8 +1980,10 @@ Choreo.chmura = function(self, ev)
 		local od = A:punkt("Pocisk")
 		local start = if od then od.Position else self:piers(z.kto)
 		local cel = self:piers(z.cel)
-		self:scenka(ev, "wypuszczenie", ev.lot, start)
-		self.fx:chmura(start, cel, math.max(0.05, ev.lot - sp), Color3.fromHex(ev.choreo.kolor or "#B07CFF"))
+		local zScenka = self:scenka(ev, "wypuszczenie", math.max(0.05, ev.lot - sp), start)
+		if not (zScenka and ev.choreo.wlasnyLot) then
+			self.fx:chmura(start, cel, math.max(0.05, ev.lot - sp), Color3.fromHex(ev.choreo.kolor or "#B07CFF"))
+		end
 		self:odcinekZdarzenia("zarodniki")
 	end)
 	if ev.choreo.wybuch and not ev.choreo.scenka and z.typ ~= "unik" then

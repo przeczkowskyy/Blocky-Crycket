@@ -43,6 +43,7 @@ Wszystko jest w Studio. **Gracze zobaczą to dopiero po publikacji.**
 | Pasywki | 13 i legendarne wskrzeszenie: krótki efekt na starcie walki |
 | Stany | 9 stanów na postaci oraz sen, kamuflaż i pnącza potworów |
 | Potwory | Las, Bagno, Dżungla, Pustynia, Góry |
+| Własne umiejętności potworów | Dodatkowe polecenie Pawła: 14 nowych efektów i 13 nowych nazw z budowy potwora, nic się nie powtarza |
 
 Filmy do porównań robi `swiat/test_walki2/testy/film_umiejetnosci.py`.
 

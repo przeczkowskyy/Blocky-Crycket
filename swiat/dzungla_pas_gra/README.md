@@ -51,10 +51,10 @@ nie może zmienić stylu, prędkości pocisku ani kamery (`Ch.POLA_CZASU`) — p
 | Gatunek | Umiejętność (id silnika) | Co robi | Dotąd (pożyczone od) | Teraz | Napis na ekranie |
 |---|---|---|---|---|---|
 | Zwijogon | `skupienie` | wzmocnienie na siebie, 3 tury | złoty błysk i złota obręcz (Zwiadowca) | zielony kłąb liści; sześć liści krąży wokół ciała, złota obręcz statusu zostaje | Kamuflaż |
-| Zwijogon | `rozszarpanie` | cios 1,4 × + krwawienie | trzy czerwone ślady pazurów (Cierniowy Wilk) | sześć śladów na krzyż (dwie łapy), sypią się liście | Rozszarpanie (bez zmian) |
+| Zwijogon | `rozszarpanie` | cios 1,4 × + krwawienie | trzy czerwone ślady pazurów (Cierniowy Wilk) | od 22.12.2026: różowy język strzela do celu i przyciąga kameleona, potem zielone pazury na krzyż i liście | Smagnięcie językiem (Tongue Lash) |
 | Gębokwiat | `lodowy_pocisk` | pocisk magiczny + spowolnienie | lodowy sopel, lodowy rozbłysk, kryształy lodu przy nogach (Mag) | żółta chmura pyłku płynie łukiem i osiada na celu; nad uśpionym trzy „Z” i opadający pyłek | Usypiający pyłek |
 | Kokosowy Siłacz | `ciecie` | cios 2,06 × | biała smuga miecza (Wojownik) | brązowa smuga kokosów, biały błysk i odłamki łupiny, fala na ziemi | Kokosy z góry |
-| Pancernik Ruin | `kamienna_skora` | tarcza procentowa na siebie | szary błysk, sześć szarych głazów i szara powłoka (Wojownik) | turkusowy błysk rytów; cztery płyty ruin z turkusowym rytem i turkusowa powłoka | Kamienna skóra (bez zmian) |
+| Pancernik Ruin | `kamienna_skora` | tarcza procentowa na siebie | szary błysk, sześć szarych głazów i szara powłoka (Wojownik) | od 22.12.2026: trzy pasy pancerza z ruin zasuwają się nad grzbietem, turkusowy błysk rytów; potem płyty ruin z turkusowym rytem | Pradawna skorupa (Ancient Shell) |
 | Wąż Stu Lian | `zatruta_strzala` | pocisk + trucizna (stosy) | strzała z zielonym grotem (Zwiadowca) | zielona struga jadu ze smugą i kroplami, rozprysk i unoszące się bąble | Plunięcie jadem |
 | Wąż Stu Lian | `rozszarpanie` | cios 1,4 × + krwawienie | trzy czerwone ślady pazurów (Cierniowy Wilk) | cztery kły (górne szerzej, dolne między nimi) zatrzaskują się na celu przodem do kamery, rozprysk krwi z kroplą jadu | Ukąszenie |
 

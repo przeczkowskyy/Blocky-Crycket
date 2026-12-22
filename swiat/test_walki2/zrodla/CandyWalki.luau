@@ -388,6 +388,10 @@ C.IKONY_UMIEJETNOSCI = {
 	["Rozszarpanie"] = "kly", ["Ukąszenie"] = "kly", ["Ogłuszające uderzenie"] = "piorun", ["Usypiający pyłek"] = "gwiazdki",
 	["Kamienna skóra"] = "pancerz", ["Mur tarczy"] = "puklerz", ["Bariera"] = "puklerz", ["Skupienie"] = "krytyk",
 	["Kamuflaż"] = "cien", ["Wskrzeszenie"] = "swiatlo",
+	-- własne umiejętności potworów (22.12.2026)
+	["Cierniowe szarpanie"] = "kly", ["Smagnięcie językiem"] = "kly", ["Kłap kłodą"] = "kly", ["Cios pniem"] = "piorun",
+	["Fala błota"] = "piorun", ["Wielka bańka"] = "puklerz", ["Błędne ogniki"] = "trucizna", ["Dym z komina"] = "trucizna",
+	["Pradawna skorupa"] = "pancerz", ["Beetle Shell"] = "pancerz", ["Sands of Time"] = "pancerz",
 }
 
 -- obraz z C.OBRAZY w ImageLabel (Fit); nil, gdy klucza nie ma

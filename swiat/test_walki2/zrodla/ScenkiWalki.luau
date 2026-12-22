@@ -1646,16 +1646,6 @@ Scenki.kamuflaz = {
 	end,
 }
 
--- Skóra ruin (Pancernik): ta sama scena co Kamienna skóra, z turkusową falą
-Scenki.ruiny = {
-	start = Scenki.kamienna_skora.start,
-	aura = function(fx, k)
-		Scenki.kamienna_skora.aura(fx, k)
-		pierscien(fx, naZiemi(k.ziemia), TURKUS[2], 0.8 * k.s, 6 * k.s, 0.5, 0.06, 0.6 * k.s)
-		promienie(fx, k.A, 8, promienPostaci(k.A) + 0.4, k.A.wpis.wysokosc, 0.6, { TURKUS[1], TURKUS[2] })
-	end,
-}
-
 ------------------------------------------------------------------ scenki składane z opisu (Pustynia i Góry, 22.12.2026)
 -- Te krainy mają własne duże wybuchy (EfektyPustyni, EfektyGor); scenka dokłada zbieranie, błysk, kręgi, kłęby i pył.
 -- Opis: zbiera {kolory} (+ punkt „Bron” / „Pocisk”, bez punktu = środek), ped {2 kolory}, sierp {3 kolory}, wylot {kolory},
@@ -1752,6 +1742,892 @@ local LODGOR = paleta({ "#5CC8F0", "#2F8FD0", "#8AD8F8" })
 local GRANIT = paleta({ "#6E7388", "#8C92A8", "#565B70" })
 local DZWON = paleta({ "#D9962E", "#B8741C", "#F0C060" })
 local WELNA = paleta({ "#F0EAE0", "#D8D0C4", "#C4BCB4" })
+
+------------------------------------------------------------------ czwarta seria (22.12.2026, polecenie Pawła)
+-- „Każdy przeciwnik ma mieć unikatowe skille do jego budowy”: każda scenka niżej należy do JEDNEGO potwora i gra tym, co ma
+-- jego ciało (wole żaby, komin ropuchy, paszcza kłody, język kameleona). Podpięcie: Choreografie.SCENKI_AKTORA.
+local WODA = paleta({ "#BFF0E4", "#3FB8AA", "#1B8480" })
+local BLOTO = paleta({ "#B08A4E", "#86653A", "#5C4426" })
+local DREWNO = paleta({ "#D9A566", "#A0703E", "#6B4526" })
+local DYM = paleta({ "#8E8A8C", "#5F5B60", "#3A373C" })
+local OGNIK = paleta({ "#B8DC28", "#5FAE12", "#2F8A2C" })
+local MYDLO = paleta({ "#F2A8DC", "#8FD8F0", "#F5E08A" })
+local JEZYK = paleta({ "#FF8FB0", "#E84A78", "#B02450" })
+local JAGODA = paleta({ "#E8254B", "#A3165A" })
+local KOSC = hex("#F4E9CF")
+local ZLOTO_PIASKU = paleta({ "#F2A50C", "#C9720A" })
+
+-- własna animacja brył: buduj(b) bierze bryły z puli przez b(kształt, kolor, materiał?) i oddaje krok(wiek, u, d); po `czas`
+-- wszystko wraca do puli
+local function ruch(fx, czas: number, buduj: (any) -> (number, number, number) -> ())
+	local uzyte = {}
+	local krok = buduj(function(ksztalt: string, kolor: Color3, mat: Enum.Material?): BasePart
+		local p = wez(fx, ksztalt, kolor, mat)
+		table.insert(uzyte, { ksztalt, p })
+		return p
+	end)
+	local wiek = 0
+	return fx:dodaj({
+		krok = function(_, d)
+			wiek += d
+			if wiek >= czas then
+				return false
+			end
+			krok(wiek, wiek / czas, d)
+			return true
+		end,
+		zniszcz = function()
+			for _, q in uzyte do
+				oddaj(fx, q[1], q[2])
+			end
+		end,
+	})
+end
+-- ustawienie bryły; skurczona prawie do zera jest niewidoczna
+local function ust(p: BasePart, w: Vector3, cf: CFrame, prz: number?)
+	p.Size = Vector3.new(math.max(w.X, 0.05), math.max(w.Y, 0.05), math.max(w.Z, 0.05))
+	p.CFrame = cf
+	p.Transparency = if math.max(w.X, w.Y, w.Z) < 0.09 then 1 else prz or 0
+end
+local function punktA(A, nazwa: string, wys: number): Vector3
+	local b = A:punkt(nazwa)
+	return if b then b.Position else A:cfZiemi().Position + Vector3.new(0, A.wpis.wysokosc * wys, 0)
+end
+
+-- korona chlustu: strugi wyskakują w kręgu, wyginają się na zewnątrz i opadają; na czubku kropla
+local function korona(fx, ziemia: Vector3, ile: number, promien: number, wys: number, czas: number, kol: { Color3 }, grubosc: number)
+	return ruch(fx, czas, function(b)
+		local l = {}
+		for i = 1, ile do
+			local kat = i / ile * 6.283 + r(-0.12, 0.12)
+			l[i] = { p = b("elipsa", kol[i % 2 + 2]), q = b("kula", kol[i % 2 + 1]), k = Vector3.new(math.cos(kat), 0, math.sin(kat)), h = wys * r(0.65, 1.2), o = r(0, 0.07) }
+		end
+		return function(wiek)
+			for _, o in l do
+				local u = math.clamp((wiek - o.o) / (czas - 0.08), 0, 1)
+				local h = o.h * math.sin(math.pi * u ^ 0.6)
+				local R = promien * (0.6 + 0.8 * wybicie(u))
+				local dol = ziemia + o.k * R * 0.8
+				local szczyt = ziemia + o.k * R * (1.05 + 0.35 * u) + Vector3.new(0, h, 0)
+				local dl = (szczyt - dol).Magnitude
+				local g = grubosc * (1 - u ^ 2.4) * math.min(1, u * 9)
+				ust(o.p, Vector3.new(g, g, dl * 1.15) * (if g > 0.06 then 1 else 0), CFrame.lookAt(dol, szczyt) * CFrame.new(0, 0, dl * -0.5))
+				ust(o.q, Vector3.one * g * 1.2, CFrame.new(szczyt + Vector3.new(0, g * 0.3, 0)))
+			end
+		end
+	end)
+end
+
+-- przedmioty lecące na boki z koziołkowaniem i odbiciem od ziemi; zrob(i, b) buduje jeden i oddaje rysuj(cf, wielkość 0…1)
+local function rzuty(fx, p: Vector3, ile: number, sila: number, gora: number, czas: number, podloga: number, zrob: (number, any) -> (CFrame, number) -> ())
+	return ruch(fx, czas, function(b)
+		local l = {}
+		for i = 1, ile do
+			local kat = i / ile * 6.283 + r(-0.3, 0.3)
+			local w = r(0.75, 1.15)
+			l[i] = { rys = zrob(i, b), poz = p, v = Vector3.new(math.cos(kat) * sila * w, gora * r(0.7, 1.15), math.sin(kat) * sila * w), o = r(0, 6), kr = r(4, 8) * (if i % 2 == 0 then 1 else -1) }
+		end
+		return function(wiek, u, d)
+			for _, o in l do
+				o.v += Vector3.new(0, -40 * d, 0)
+				o.poz += o.v * d
+				if o.poz.Y < podloga + 0.25 and o.v.Y < 0 then
+					o.poz = Vector3.new(o.poz.X, podloga + 0.25, o.poz.Z)
+					o.v = Vector3.new(o.v.X * 0.5, o.v.Y * -0.35, o.v.Z * 0.5)
+					o.kr *= 0.5
+				end
+				o.o += o.kr * d
+				o.rys(CFrame.new(o.poz) * CFrame.Angles(o.o, o.o * 0.6, o.o * 0.4), math.min(1, wiek * 14) * (1 - u ^ 4))
+			end
+		end
+	end)
+end
+
+-- to samo, ale wyrasta z ziemi w kręgu i chowa się; pochyl dodatni = na zewnątrz, ujemny = do środka
+local function wyrasta(fx, ziemia: Vector3, ile: number, promien: number, trwa: number, pochyl: number, zrob: (number, any) -> (CFrame, number) -> ())
+	return ruch(fx, trwa + 0.32, function(b)
+		local l = {}
+		for i = 1, ile do
+			local kat = i / ile * 6.283 + r(-0.2, 0.2)
+			local k = Vector3.new(math.cos(kat), 0, math.sin(kat))
+			l[i] = { rys = zrob(i, b), o = r(0, 0.1), cf = CFrame.new(ziemia + k * promien * r(0.85, 1.15)) * CFrame.fromAxisAngle(Vector3.yAxis:Cross(k), pochyl * r(0.7, 1.3)) }
+		end
+		return function(wiek)
+			for _, o in l do
+				local u = (wiek - o.o) / 0.17
+				o.rys(o.cf, (if u <= 0 then 0 else sprezyscie(u)) * (1 - gladko((wiek - trwa) / 0.3)))
+			end
+		end
+	end)
+end
+
+-- bąble wypływają z ziemi, rosną i pękają
+local function babelki(fx, srodek: () -> Vector3, ile: number, promien: number, wys: number, czas: number, kolory: { Color3 }, rozmiar: number, prz: number)
+	return ruch(fx, czas, function(b)
+		local l = {}
+		for i = 1, ile do
+			l[i] = { p = b("kula", kolory[(i - 1) % #kolory + 1]), kat = i * 2.4, R = promien * r(0.45, 1.1), o = r(0, 0.45) * czas, w = rozmiar * r(0.6, 1.25), h = wys * r(0.55, 1.1) }
+		end
+		return function(wiek)
+			local c = srodek()
+			for _, o in l do
+				local u = math.clamp((wiek - o.o) / (czas * 0.55), 0, 1)
+				local g = if u <= 0 or u >= 1 then 0 else o.w * math.min(1, u * 5) * (1 + 0.35 * u) * (if u > 0.9 then (1 - u) * 10 else 1)
+				local kat = o.kat + u * 1.5
+				ust(o.p, Vector3.one * g, CFrame.new(c + Vector3.new(math.cos(kat) * o.R, o.h * u + 0.2, math.sin(kat) * o.R)), prz)
+			end
+		end
+	end)
+end
+
+-- cień spadającego olbrzyma: ciemny krąg pod celem rośnie do chwili trafienia
+local function cien(fx, k, promien: number)
+	po(fx, math.max(0, k.czas - 0.42), function()
+		ruch(fx, 0.42, function(b)
+			local p = b("walec", hex("#2B2436"))
+			return function(_, u)
+				local g = promien * 2 * (0.25 + 0.75 * gladko(u))
+				ust(p, Vector3.new(0.05, g, g), CFrame.new(k.ziemia + Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, 0, rad(90)), 0.45)
+			end
+		end)
+	end)
+end
+
+-- Rechotek „Belly Flop”: nadyma wole i rechocze, skacze i plaska brzuchem — korona bagiennej wody, liście lilii w górę
+Scenki.plask = {
+	start = function(fx, k)
+		local A, s = k.A, k.s
+		local czeka = math.max(0.24, k.czas - k.doskok)
+		local h = A.wpis.wysokosc
+		ruch(fx, czeka, function(b)
+			local w, j = b("elipsa", hex("#F0D68A")), b("elipsa", hex("#FFF4CF"))
+			return function(_, u)
+				local g = h * (0.16 + 0.3 * math.abs(math.sin(u * math.pi * 2))) * math.min(1, u * 8, (1 - u) * 8)
+				local c = punktA(A, "Bron", 0.5) + k.kier * (0.15 * h) + Vector3.new(0, h * -0.12, 0)
+				ust(w, Vector3.new(g * 1.25, g, g * 1.1), CFrame.lookAt(c, c + k.kier))
+				ust(j, Vector3.new(g * 0.4, g * 0.24, g * 0.2), doKamery(c + Vector3.new(0, g * 0.22, 0), g * 0.5))
+			end
+		end)
+		for i = 0, 1 do
+			po(fx, czeka * (0.2 + 0.48 * i), function()
+				local c = punktA(A, "Bron", 0.5)
+				pierscien(fx, CFrame.lookAt(c, c + k.kier) * CFrame.new(0, 0, -0.5), OGNIK[2], 0.5, 3, 0.36, 0, 0.42)
+				pierscien(fx, CFrame.lookAt(c, c + k.kier) * CFrame.new(0, 0, -1.1), OGNIK[3], 0.4, 2, 0.32, 0.06, 0.3)
+			end)
+		end
+		po(fx, czeka, function()
+			korona(fx, A:cfZiemi().Position, 8, 1.1, 1.7, 0.42, WODA, 0.42)
+		end)
+		cien(fx, k, 2.4 * s)
+	end,
+	trafienie = function(fx, k)
+		local s, z = k.s, k.ziemia
+		blysk(fx, k.D, WODA[2], 0.08)
+		korona(fx, z, 14, 2.9 * s, 3.3 * s, 0.75, WODA, 0.74 * s)
+		plama(fx, z, 3.4 * s, WODA[3], WODA[2], 0.95)
+		pierscien(fx, naZiemi(z), WODA[2], 1 * s, 6 * s, 0.5, 0, 0.7 * s, GLADKI)
+		pierscien(fx, naZiemi(z), WODA[1], 1 * s, 7.4 * s, 0.6, 0.1, 0.4 * s, GLADKI)
+		bryzg(fx, k.punkt, k.kier, { WODA[1], WODA[2], WODA[3] }, 12, 15, 1.1 * s, -34)
+		rzuty(fx, z + Vector3.new(0, 1, 0), 6, 9 * s, 20, 1.15, z.Y, function(i, b)
+			local l, kw, sr = b("elipsa", LISC[i % 2 + 1]), b("elipsa", hex("#F07CB8")), b("kula", hex("#FFD84A"))
+			local w = s * r(0.85, 1.25)
+			return function(cf, g)
+				local x = w * g
+				ust(l, Vector3.new(1.7, 0.18, 1.7) * x, cf)
+				ust(kw, Vector3.new(0.85, 0.5, 0.85) * x, cf * CFrame.new(0, 0.28 * x, 0))
+				ust(sr, Vector3.one * 0.36 * x, cf * CFrame.new(0, 0.55 * x, 0))
+			end
+		end)
+	end,
+}
+
+-- Bulgotnik „Bubble Shield”: kij nadmuchuje wielką mydlaną bańkę; ozdoba statusu = ta sama bańka (banka_candy)
+Scenki.banka = {
+	start = function(fx, k)
+		local A = k.A
+		local h = A.wpis.wysokosc
+		local R = math.max(promienPostaci(A), h * 0.5) + 0.7
+		babelki(fx, function()
+			return A:cfZiemi().Position
+		end, 16, R * 1.3, h * 1.2, k.czas + 0.3, MYDLO, 0.62, 0.15)
+		ruch(fx, k.czas + 0.82, function(b) -- bańka czeka na ozdobę statusu
+			local p, q = b("elipsa", hex("#A9E8F5")), b("elipsa", hex("#FFFFFF"))
+			return function(wiek)
+				local u = math.clamp(wiek / k.czas, 0, 1)
+				local g = 2 * R * gladko(u) * (1 + 0.06 * math.sin(wiek * 26))
+				local c = punktA(A, "Pocisk", 0.9):Lerp(A:cfZiemi().Position + Vector3.new(0, h * 0.5, 0), gladko(u * 1.15))
+				ust(p, Vector3.new(g, g * (1 + 0.08 * math.sin(wiek * 19)), g), CFrame.new(c), 0.72)
+				ust(q, Vector3.new(0.05, 0.2, 0.03) * g, doKamery(c, g * 0.47) * CFrame.new(g * 0.27, g * 0.24, 0) * CFrame.Angles(0, 0, 0.75), 0.25)
+			end
+		end)
+	end,
+	aura = function(fx, k)
+		local s = k.s
+		local A = k.A
+		local c = k.ziemia + Vector3.new(0, A.wpis.wysokosc * 0.5, 0)
+		blysk(fx, A, MYDLO[2], 0.12)
+		pierscien(fx, doKamery(c, promienPostaci(A) + 1), MYDLO[1], 1.6 * s, 4.6 * s, 0.4, 0, 0.36 * s, GLADKI)
+		pierscien(fx, doKamery(c, promienPostaci(A) + 1), MYDLO[2], 1.4 * s, 3.9 * s, 0.4, 0.07, 0.3 * s, GLADKI)
+		obloki(fx, c, k.kier, { MYDLO[1], MYDLO[2] }, 12, 13, 0.36 * s, 0.6)
+		babelki(fx, function()
+			return A:cfZiemi().Position
+		end, 12, promienPostaci(A) + 1.6, A.wpis.wysokosc * 1.3, 0.95, MYDLO, 0.7, 0.15)
+	end,
+}
+
+-- błędny ognik: świecący duszek z ciemnymi oczami, patrzy w kamerę
+local function ognik(b): (Vector3, number, number) -> ()
+	local c, o, j = b("elipsa", OGNIK[2], NEON), b("elipsa", OGNIK[2], NEON), b("elipsa", OGNIK[1], NEON)
+	local e1, e2 = b("elipsa", hex("#173A14")), b("elipsa", hex("#173A14"))
+	return function(p: Vector3, g: number, faza: number)
+		local x = doKamery(p, 0)
+		local f = 0.16 * math.sin(faza)
+		ust(c, Vector3.new(1, 1.15, 1) * g, CFrame.new(p))
+		ust(o, Vector3.new(0.5, 1.15, 0.5) * g, x * CFrame.new(f * g, 0.68 * g, 0) * CFrame.Angles(0, 0, f * -1.6))
+		ust(j, Vector3.new(0.6, 0.6, 0.4) * g, x * CFrame.new(0, -0.14 * g, -0.34 * g))
+		ust(e1, Vector3.new(0.24, 0.42, 0.16) * g, x * CFrame.new(0.23 * g, 0.02 * g, -0.6 * g))
+		ust(e2, Vector3.new(0.24, 0.42, 0.16) * g, x * CFrame.new(-0.23 * g, 0.02 * g, -0.6 * g))
+	end
+end
+
+-- Bulgotnik „Will-o'-Wisps”: z ognika na kiju wylatują trzy duszki, wężykiem do celu, i tańczą wokół niego w bagiennym gazie
+Scenki.ogniki = {
+	start = function(fx, k)
+		local A = k.A
+		local function kij()
+			return punktA(A, "Pocisk", 0.9)
+		end
+		zbieranie(fx, kij, { OGNIK[1], OGNIK[2] }, 12, 3, k.czas, 0.4)
+		ruch(fx, k.czas, function(b)
+			local w = { ognik(b), ognik(b), ognik(b) }
+			return function(wiek, u)
+				for i, f in w do
+					local kat = i / 3 * 6.283 + wiek * 7
+					f(kij() + Vector3.new(math.cos(kat) * 1.3, 0.3 * math.sin(kat * 2), math.sin(kat) * 1.3) * (0.4 + 0.6 * u), 0.95 * gladko((u - 0.12 * i) / 0.4), wiek * 14 + i)
+				end
+			end
+		end)
+	end,
+	wypuszczenie = function(fx, k)
+		local v = k.punkt - k.od
+		local bok = k.kier:Cross(Vector3.yAxis)
+		pierscien(fx, CFrame.lookAt(k.od, k.punkt), OGNIK[2], 0.4, 2.6, 0.32, 0, 0.42)
+		ruch(fx, k.czas, function(b)
+			local l = {}
+			for i = 1, 3 do
+				l[i] = { f = ognik(b), s = {}, o = (i - 1) * 0.09 }
+				for j = 1, 5 do
+					l[i].s[j] = b("kula", OGNIK[if j < 3 then 2 else 3], NEON)
+				end
+			end
+			return function(wiek, u)
+				for i, o in l do
+					local function gdzie(x: number): Vector3
+						x = math.clamp(x, 0, 1)
+						local kat = i / 3 * 6.283 + x * 7
+						local R = 1.7 * math.sin(math.pi * x)
+						return k.od + v * x + bok * (math.cos(kat) * R) + Vector3.new(0, math.sin(kat) * R * 0.8 + 0.8 * math.sin(math.pi * x), 0)
+					end
+					local x = gladko(math.clamp(u * 1.19 - o.o, 0, 1))
+					o.f(gdzie(x), 1.15, wiek * 16 + i)
+					for j, p in o.s do
+						ust(p, Vector3.one * (if x > j * 0.05 then 0.55 - 0.09 * j else 0), CFrame.new(gdzie(x - j * 0.05)))
+					end
+				end
+			end
+		end)
+	end,
+	trafienie = function(fx, k)
+		local s, D = k.s, k.D
+		local h = D.wpis.wysokosc
+		blysk(fx, D, OGNIK[2], 0.08)
+		obloki(fx, k.punkt, k.kier, { hex("#8FA83A"), hex("#5E7A2C"), hex("#3F5A2A") }, 12, 13, 0.62 * s, 0.7)
+		babelki(fx, function()
+			return D:cfZiemi().Position
+		end, 12, 2.6 * s, h * 0.9, 1.1, { OGNIK[2], hex("#6E8A34"), OGNIK[1] }, 0.62 * s, 0)
+		plama(fx, k.ziemia, 2.5 * s, hex("#4E6A2A"), OGNIK[2], 0.8)
+		pierscien(fx, doKamery(k.punkt, 1.2), OGNIK[2], 0.6 * s, 3.8 * s, 0.36, 0, 0.36 * s)
+		ruch(fx, 1.05, function(b)
+			local w = { ognik(b), ognik(b), ognik(b) }
+			return function(wiek, u)
+				for i, f in w do
+					local kat = i / 3 * 6.283 + wiek * 8.5
+					local R = promienPostaci(D) + 0.7 + 0.6 * u
+					f(D:cfZiemi().Position + Vector3.new(math.cos(kat) * R, h * (0.25 + 0.85 * u) + 0.3 * math.sin(kat * 2), math.sin(kat) * R), 1.15 * s * (1 - u ^ 3) * math.min(1, u * 12), wiek * 15 + i)
+				end
+			end
+		end)
+	end,
+}
+
+-- Kłodokłap „Log Chomp”: nad celem otwiera się ogromna kłodowa paszcza i zatrzaskuje się dokładnie w chwili trafienia
+Scenki.klapa = {
+	start = function(fx, k)
+		local z, s = k.ziemia, k.s
+		po(fx, math.max(0, k.czas - k.doskok), function()
+			kurz(fx, k.A:cfZiemi().Position, k.kier * -1, 8, 1.1, 9)
+		end)
+		local wyprz = math.min(0.44, k.czas)
+		po(fx, k.czas - wyprz, function()
+			ruch(fx, wyprz + 0.5, function(b)
+				local W, H, L = 3.6 * s, 1.15 * s, 5.6 * s
+				local szcz = {}
+				for i = 1, 2 do
+					local q = { c = b("blok", DREWNO[3]), k1 = b("blok", hex("#7E5531")), k2 = b("blok", hex("#7E5531")), cz = b("blok", DREWNO[1]), dz = b("blok", hex("#8E2A3C")), z = {} }
+					for j = 1, 10 do
+						q.z[j] = b("elipsa", KOSC)
+					end
+					szcz[i] = q
+				end
+				local m1, m2 = b("elipsa", LISC[2]), b("elipsa", LISC[1])
+				local tr, ka = b("elipsa", KOSC), b("elipsa", hex("#E8352C"))
+				local o1, o2 = b("kula", BURSZTYN, NEON), b("kula", BURSZTYN, NEON)
+				local baza = CFrame.lookAt(z, z + k.kier)
+				local hd = k.D.wpis.wysokosc
+				return function(wiek)
+					local t = wiek - wyprz
+					local ros = sprezyscie(wiek / 0.16) * (1 - gladko((t - 0.3) / 0.18))
+					local otw = if t < 0 then gladko((wiek + 0.06) / (wyprz * 0.6)) * (1 - math.clamp((t + 0.11) / 0.11, 0, 1) ^ 2) else 0.06 * math.max(0, math.sin(t * 34)) * math.max(0, 1 - t * 5)
+					for i, q in szcz do
+						local g = if i == 1 then 1 else -1
+						local y = if i == 1 then hd * 0.86 + 0.6 * s else -0.1 * s
+						local x = baza * CFrame.new(0, y, 2.7 * s) * CFrame.Angles((if i == 1 then rad(64) else rad(-10)) * otw, 0, 0) * CFrame.new(0, 0, L * -0.5 * ros)
+						ust(q.c, Vector3.new(W, H, L) * ros, x)
+						ust(q.k1, Vector3.new(W * 0.2, H * 1.18, L * 0.97) * ros, x * CFrame.new(W * 0.27 * ros, 0, 0))
+						ust(q.k2, Vector3.new(W * 0.2, H * 1.18, L * 0.97) * ros, x * CFrame.new(W * -0.27 * ros, 0, 0))
+						ust(q.cz, Vector3.new(W * 0.86, H * 0.8, 0.2 * s) * ros, x * CFrame.new(0, 0, L * -0.5 * ros))
+						ust(q.dz, Vector3.new(W * 0.8, 0.2 * s, L * 0.92) * ros, x * CFrame.new(0, H * -0.5 * g * ros, 0))
+						for j, p in q.z do
+							local str = if j <= 4 then -1 elseif j <= 8 then 1 else 0
+							local n = (j - 1) % 4
+							local px = if str == 0 then (j - 9.5) * W * 0.36 else str * W * 0.44
+							local pz = if str == 0 then L * -0.47 else L * (-0.42 + 0.24 * n)
+							ust(p, Vector3.new(0.72, if j > 8 or n == 0 then 2.5 else 1.75, 0.72) * s * ros, x * CFrame.new(px * ros, H * -0.85 * g * ros, pz * ros))
+						end
+						if i == 1 then
+							ust(m1, Vector3.new(W * 0.8, 0.7 * s, L * 0.5) * ros, x * CFrame.new(0, H * 0.5 * ros, L * 0.14 * ros))
+							ust(m2, Vector3.new(W * 0.55, 0.6 * s, L * 0.26) * ros, x * CFrame.new(W * 0.1 * ros, H * 0.52 * ros, L * -0.22 * ros))
+							ust(tr, Vector3.new(0.45, 1.1, 0.45) * s * ros, x * CFrame.new(W * -0.12 * ros, H * 1.1 * ros, L * 0.2 * ros))
+							ust(ka, Vector3.new(1.5, 0.8, 1.5) * s * ros, x * CFrame.new(W * -0.12 * ros, H * 1.6 * ros, L * 0.2 * ros))
+							ust(o1, Vector3.one * 0.7 * s * ros, x * CFrame.new(W * 0.5 * ros, H * 0.28 * ros, L * -0.2 * ros))
+							ust(o2, Vector3.one * 0.7 * s * ros, x * CFrame.new(W * -0.5 * ros, H * 0.28 * ros, L * -0.2 * ros))
+						end
+					end
+				end
+			end)
+		end)
+	end,
+	trafienie = function(fx, k)
+		local s, p, z = k.s, k.punkt, k.ziemia
+		blysk(fx, k.D, BURSZTYN, 0.08)
+		odlamki(fx, p, Vector3.yAxis * 0.5, 1, DREWNO, 14, 21, 0.75 * s, 0.85, z.Y, true)
+		odlamki(fx, p, Vector3.yAxis * 0.7, 0.9, METAL, 6, 18, 0.75 * s, 0.85, z.Y)
+		pierscien(fx, doKamery(p, 1.6), BURSZTYN, 1.6 * s, 4.6 * s, 0.3, 0, 0.42 * s)
+		pierscien(fx, naZiemi(z), DREWNO[1], 1.4 * s, 6 * s, 0.45, 0.02, 0.6 * s, GLADKI)
+		kurz(fx, z, k.kier, 9, 1.3 * s, 11)
+		liscie(fx, p + Vector3.new(0, 2 * s, 0), 8, 10, 0.9 * s, 1)
+	end,
+}
+
+-- Ropucha z Chatką „Chimney Smoke”: komin pyka, potem wypluwa węża gęstej sadzy z żarzącymi się oczami
+Scenki.dym = {
+	start = function(fx, k)
+		local A = k.A
+		local n = math.max(3, math.floor(k.czas / 0.11))
+		for i = 0, n - 1 do
+			po(fx, i * k.czas / n, function()
+				local c = punktA(A, "Pocisk", 0.95)
+				local w = 0.5 + 0.5 * i / n
+				kleby(fx, { { poz = c, v = Vector3.new(r(-1, 1), 7, r(-1, 1)), r = 1.25 * w, zycie = 0.7, paleta = DYM }, { poz = c, v = Vector3.new(r(-2, 2), 4.5, r(-2, 2)), r = 0.9 * w, zycie = 0.6, paleta = DYM } }, 2, 3)
+				odlamki(fx, c, Vector3.yAxis, 0.5, { PLOMIEN[1], PLOMIEN[2] }, 2, 11, 0.24, 0.5, c.Y - 6, nil, NEON)
+			end)
+		end
+	end,
+	wypuszczenie = function(fx, k)
+		local v = k.punkt - k.od
+		obloki(fx, k.od, k.kier, DYM, 7, 8, 0.65, 0.5)
+		ruch(fx, k.czas + 0.2, function(b)
+			local l = {}
+			for i = 1, 12 do
+				l[i] = b("kula", DYM[(i - 1) % 3 + 1])
+			end
+			local o1, o2 = b("elipsa", PLOMIEN[1], NEON), b("elipsa", PLOMIEN[1], NEON)
+			return function(wiek)
+				for i, p in l do
+					local u = (wiek - (i - 1) * 0.03) / k.czas
+					local x = gladko(math.clamp(u, 0, 1))
+					local c = k.od + v * x + Vector3.new(0, 2.6 * math.sin(math.pi * x) + 0.4 * math.sin(wiek * 13 - i * 0.9), 0)
+					local g = if u <= 0 or u >= 1.12 then 0 else (2.3 - 0.1 * i) * (0.55 + 0.45 * x) * math.min(1, u * 6)
+					ust(p, Vector3.one * g, CFrame.new(c))
+					if i == 1 then
+						local kam = doKamery(c, 0)
+						ust(o1, Vector3.new(0.34, 0.24, 0.2) * g, kam * CFrame.new(0.22 * g, 0.1 * g, -0.44 * g) * CFrame.Angles(0, 0, -0.5))
+						ust(o2, Vector3.new(0.34, 0.24, 0.2) * g, kam * CFrame.new(-0.22 * g, 0.1 * g, -0.44 * g) * CFrame.Angles(0, 0, 0.5))
+					end
+				end
+			end
+		end)
+	end,
+	trafienie = function(fx, k)
+		local s, p = k.s, k.punkt
+		blysk(fx, k.D, DYM[2], 0.1)
+		obloki(fx, p, k.kier, DYM, 16, 19, 0.72 * s, 0.9)
+		obloki(fx, k.ziemia + Vector3.new(0, 0.6, 0), k.kier, { DYM[1], DYM[2] }, 9, 12, 0.8 * s, 0.8)
+		odlamki(fx, p, Vector3.yAxis, 0.9, { PLOMIEN[1], PLOMIEN[2], PLOMIEN[3] }, 14, 17, 0.34 * s, 0.9, k.ziemia.Y, nil, NEON)
+		pierscien(fx, doKamery(p, 1.2), PLOMIEN[2], 0.6 * s, 3.6 * s, 0.34, 0, 0.34 * s)
+		plama(fx, k.ziemia, 2.7 * s, DYM[3], PLOMIEN[3], 0.9)
+	end,
+}
+
+-- Ropucha z Chatką „House Drop”: skacze razem z chatką — przy lądowaniu lecą deski, dachówki z mchem i świecące okienka
+Scenki.chatka = {
+	start = function(fx, k)
+		local A = k.A
+		local czeka = math.max(0.2, k.czas - k.doskok)
+		po(fx, czeka * 0.4, function()
+			obloki(fx, punktA(A, "Pocisk", 0.95), k.kier, DYM, 7, 7, 0.6, 0.55)
+		end)
+		po(fx, czeka, function()
+			local z0 = A:cfZiemi().Position
+			kurz(fx, z0, k.kier * -1, 10, 1.5, 11)
+			pierscien(fx, naZiemi(z0), KURZ[1], 1, 5, 0.4, 0, 0.6, GLADKI)
+		end)
+		cien(fx, k, 3.3 * k.s)
+	end,
+	trafienie = function(fx, k)
+		local s, z = k.s, k.ziemia
+		blysk(fx, k.D, DREWNO[1], 0.08)
+		pierscien(fx, naZiemi(z), DREWNO[1], 1.2 * s, 7 * s, 0.5, 0, 0.8 * s, GLADKI)
+		pekniecia(fx, z, k.kier, 4, 5.5 * s, BURSZTYN, rad(300))
+		kurz(fx, z, k.kier, 9, 1.6 * s, 13)
+		wyrasta(fx, z, 8, 3.2 * s, 0.75, 0.42, function(i, b)
+			local d, g2 = b("blok", DREWNO[i % 3 + 1]), b("blok", DREWNO[i % 3 + 1])
+			local w = 2.5 * s * r(0.7, 1.2)
+			return function(cf, g)
+				local h = w * g
+				ust(d, Vector3.new(0.95 * s, h, 0.24 * s) * (if g > 0.05 then 1 else 0), cf * CFrame.new(0, h * 0.5, 0))
+				ust(g2, Vector3.new(0.67 * s, 0.67 * s, 0.23 * s) * (if g > 0.05 then 1 else 0), cf * CFrame.new(0, h, 0) * CFrame.Angles(0, 0, 0.785))
+			end
+		end)
+		rzuty(fx, z + Vector3.new(0, 1.4 * s, 0), 9, 11 * s, 19, 1.2, z.Y, function(i, b)
+			local d, n1, n2 = b("blok", DREWNO[i % 3 + 1]), b("kula", hex("#4B4F5C")), b("kula", hex("#4B4F5C"))
+			local dl = s * r(2.2, 3.4)
+			return function(cf, g)
+				ust(d, Vector3.new(0.75 * s, 0.22 * s, dl) * g, cf)
+				ust(n1, Vector3.one * 0.26 * s * g, cf * CFrame.new(0, 0.14 * s, dl * 0.4 * g))
+				ust(n2, Vector3.one * 0.26 * s * g, cf * CFrame.new(0, 0.14 * s, dl * -0.4 * g))
+			end
+		end)
+		rzuty(fx, z + Vector3.new(0, 2.2 * s, 0), 5, 8 * s, 23, 1.2, z.Y, function(i, b)
+			if i <= 2 then -- okienko: świecąca szyba z krzyżakiem
+				local sz, a, c = b("blok", hex("#FFB828"), NEON), b("blok", DREWNO[3]), b("blok", DREWNO[3])
+				return function(cf, g)
+					ust(sz, Vector3.new(1.2, 1.2, 0.14) * s * g, cf)
+					ust(a, Vector3.new(1.5, 0.2, 0.24) * s * g, cf)
+					ust(c, Vector3.new(0.2, 1.5, 0.24) * s * g, cf)
+				end
+			end
+			local d, m = b("blok", hex("#8A4B34")), b("elipsa", LISC[2])
+			return function(cf, g)
+				ust(d, Vector3.new(1.5, 0.26, 1.2) * s * g, cf)
+				ust(m, Vector3.new(1.1, 0.4, 0.9) * s * g, cf * CFrame.new(0.1 * s, 0.16 * s * g, 0))
+			end
+		end)
+	end,
+}
+
+-- Strażnik Topieli „Mud Wave”: pięści w taflę — grzbiety błota biegną do celu, pod nim gejzer mułu i wyrastające pałki wodne
+Scenki.topiel = {
+	start = function(fx, k)
+		local A = k.A
+		zbieranie(fx, function()
+			return punktA(A, "Pocisk", 0.6)
+		end, { OGNIK[1], OGNIK[2] }, 14, 4, math.max(0.2, k.czas - 0.12), 0.5)
+		babelki(fx, function()
+			return A:cfZiemi().Position
+		end, 14, promienPostaci(A) + 1.2, 1.5, k.czas, BLOTO, 0.95, 0)
+	end,
+	trafienie = function(fx, k)
+		local s, z = k.s, k.ziemia
+		local a = k.A:cfZiemi().Position
+		blysk(fx, k.D, OGNIK[2], 0.08)
+		ruch(fx, 0.75, function(b)
+			local l = {}
+			for i = 1, 7 do
+				l[i] = { p = b("elipsa", BLOTO[2]), q = b("elipsa", BLOTO[1]), c = a:Lerp(z, 0.25 + 0.24 * i), o = (i - 1) * 0.04, w = if i < 5 then 0.6 + 0.12 * i else 1.5 - 0.16 * i }
+			end
+			return function(wiek)
+				for _, o in l do
+					local u = math.clamp((wiek - o.o) / 0.5, 0, 1)
+					local g = o.w * s * math.sin(math.pi * u ^ 0.55)
+					local cf = CFrame.lookAt(o.c, o.c + k.kier)
+					ust(o.p, Vector3.new(5.4, 3.4, 1.9) * g, cf)
+					ust(o.q, Vector3.new(4, 0.8, 1.2) * g, cf * CFrame.new(0, 1.45 * g, -0.35 * g))
+				end
+			end
+		end)
+		korona(fx, z, 12, 3.3 * s, 3.9 * s, 0.85, BLOTO, 1.05 * s)
+		plama(fx, z, 4 * s, BLOTO[3], BLOTO[2], 1.1)
+		pierscien(fx, naZiemi(z), OGNIK[2], 1.2 * s, 6.6 * s, 0.48, 0, 0.55 * s)
+		bryzg(fx, k.punkt, k.kier, BLOTO, 9, 16, 1.4 * s, -34)
+		wyrasta(fx, z, 8, 3.4 * s, 0.95, 0.22, function(i, b)
+			local t, p, c = b("blok", LISC[i % 2 + 1]), b("elipsa", hex("#6B3F22")), b("blok", LISC[2])
+			local w = 3.2 * s * r(0.7, 1.15)
+			return function(cf, g)
+				local h = w * g
+				local j = if g > 0.05 then s else 0
+				ust(t, Vector3.new(0.2 * j, h, 0.2 * j), cf * CFrame.new(0, h * 0.5, 0))
+				ust(p, Vector3.new(0.6, 1.45, 0.6) * j * math.min(g, 1), cf * CFrame.new(0, h, 0))
+				ust(c, Vector3.new(0.34 * j, h * 0.75, 0.08 * j), cf * CFrame.new(0.3 * s, h * 0.36, 0) * CFrame.Angles(0, 0, -0.3))
+			end
+		end)
+	end,
+}
+
+-- ślady pazurów w innych barwach niż wilcze
+local function pazuryKol(fx, p: Vector3, kat: number, s: number, opoz: number, kolory: { Color3 })
+	for i = 1, 4 do
+		local x = (i - 2.5) * 0.95 * s
+		local cf = doKamery(p, 0.3)
+		slad(fx, (cf * CFrame.new(math.cos(kat) * x, math.sin(kat) * x, 0)).Position, kat, (if i == 1 or i == 4 then 3.4 else 4.4) * s, 0.66 * s, opoz + i * 0.022, kolory)
+	end
+end
+
+-- Zwijogon „Tongue Lash”: różowy język strzela przez arenę, przykleja się i przyciąga kameleona do celu; potem pazury na krzyż
+Scenki.jezyk = {
+	start = function(fx, k)
+		local A = k.A
+		local t0 = math.max(0, k.czas - k.doskok - 0.2)
+		po(fx, t0, function()
+			local koniec = k.czas - t0
+			po(fx, 0.09, function()
+				pierscien(fx, doKamery(k.punkt, 1.2), JEZYK[2], 0.3, 2, 0.28, 0, 0.4, GLADKI)
+				bryzg(fx, k.punkt, k.kier, { JEZYK[1], hex("#FFD3E0") }, 6, 8, 0.7, -30)
+			end)
+			po(fx, math.max(0, koniec - k.doskok), function()
+				kurz(fx, A:cfZiemi().Position, k.kier * -1, 7, 1, 9)
+			end)
+			ruch(fx, koniec + 0.14, function(b)
+				local N = 8
+				local l = {}
+				for i = 1, N do
+					l[i] = b("walec", JEZYK[if i % 2 == 0 then 1 else 2])
+				end
+				local cz, od = b("kula", JEZYK[2]), b("kula", JEZYK[1])
+				return function(wiek)
+					local a = punktA(A, "Pocisk", 0.5)
+					local x = wybicie(wiek / 0.1) * (1 - gladko((wiek - koniec) / 0.12))
+					local e = a:Lerp(k.punkt, x)
+					local dlug = (e - a).Magnitude
+					local luz = 0.5 * math.max(0, 1 - wiek / 0.25)
+					local function pkt(j: number): Vector3
+						return a:Lerp(e, j / N) + Vector3.new(0, math.sin(j / N * math.pi) * luz * math.sin(wiek * 40 + j), 0)
+					end
+					local g = if dlug > 0.4 then 0.62 else 0
+					for j, p in l do
+						local q1, q2 = pkt(j - 1), pkt(j)
+						local d = (q2 - q1).Magnitude
+						-- walec leży wzdłuż osi X
+						ust(p, Vector3.new(d * 1.12, g, g) * (if g > 0 then 1 else 0), CFrame.lookAt(q1, q2 + k.kier * 0.01) * CFrame.new(0, 0, d * -0.5) * CFrame.Angles(0, rad(90), 0))
+					end
+					ust(cz, Vector3.one * g * 2.2, CFrame.new(e))
+					ust(od, Vector3.one * g * 0.8, doKamery(e + Vector3.new(0, g * 0.4, 0), g * 0.9))
+				end
+			end)
+		end)
+	end,
+	trafienie = function(fx, k)
+		local s, p = k.s, k.punkt
+		local kol = { hex("#E8FF9A"), LISC[1], LISC[2] }
+		blysk(fx, k.D, JEZYK[1], 0.07)
+		pazuryKol(fx, p, rad(-32), s, 0, kol)
+		pazuryKol(fx, p, rad(34), s, 0.08, kol)
+		pierscien(fx, doKamery(p, 1), JEZYK[2], 0.6 * s, 3.8 * s, 0.34, 0, 0.42 * s, GLADKI)
+		bryzg(fx, p, k.kier, { JEZYK[1], JEZYK[2], JEZYK[3] }, 13, 14, 1.05 * s, -34)
+		liscie(fx, p, 12, 12, s, 1)
+	end,
+}
+
+-- Cierniowy Wilk „Thorn Maul”: cztery pazury i krąg jeżynowych kolców, które wyrastają i zaciskają się na celu
+Scenki.ciernie = {
+	start = function(fx, k)
+		po(fx, math.max(0, k.czas - k.doskok), function()
+			kurz(fx, k.A:cfZiemi().Position, k.kier * -1, 8, 1, 9)
+			smugiPedu(fx, k.A, k.kier, k.doskok * 0.8, { hex("#4C5684"), PAZUR[2] })
+		end)
+	end,
+	trafienie = function(fx, k)
+		local s, p, z = k.s, k.punkt, k.ziemia
+		blysk(fx, k.D, PAZUR[2], 0.07)
+		pazury(fx, p, rad(-32), s, 0)
+		pierscien(fx, naZiemi(z), LISC[2], 0.8 * s, 4.8 * s, 0.42, 0, 0.6 * s, GLADKI)
+		bryzg(fx, p, k.kier, JAGODA, 10, 13, s, -34)
+		odlamki(fx, p, Vector3.yAxis * 0.5 + k.kier * 0.4, 1, { KOSC, hex("#E8CF94") }, 10, 22, 0.62 * s, 0.7, z.Y, true)
+		wyrasta(fx, z, 9, 2.7 * s, 0.7, -0.5, function(i, b)
+			local a, c = b("blok", if i % 2 == 0 then LISC[2] else hex("#2F6E3A")), b("elipsa", KOSC)
+			local k1, k2 = b("elipsa", KOSC), b("elipsa", KOSC)
+			local w = 3 * s * r(0.75, 1.15)
+			return function(cf, g)
+				local h = w * g
+				local j = if g > 0.05 then s else 0
+				ust(a, Vector3.new(0.5 * j, h, 0.5 * j), cf * CFrame.new(0, h * 0.5, 0))
+				ust(c, Vector3.new(0.5, 1.5, 0.5) * j * math.min(g, 1), cf * CFrame.new(0, h * 1.08, 0))
+				ust(k1, Vector3.new(1.1, 0.34, 0.34) * j * math.min(g, 1), cf * CFrame.new(0.45 * s, h * 0.45, 0) * CFrame.Angles(0, 0, 0.5))
+				ust(k2, Vector3.new(1.1, 0.34, 0.34) * j * math.min(g, 1), cf * CFrame.new(-0.45 * s, h * 0.7, 0) * CFrame.Angles(0, 0, -0.5))
+			end
+		end)
+	end,
+}
+
+-- Leśny Troll „Trunk Slam”: pień wbija w ziemię stempel ze słojami, lecą drzazgi, wokół wyskakują jego czerwone grzyby
+Scenki.pien = {
+	start = function(fx, k)
+		local A = k.A
+		zbieranie(fx, function()
+			return punktA(A, "Bron", 0.8)
+		end, { LISC[1], DREWNO[1], LISC[2] }, 13, 3.6, math.max(0.2, k.czas - 0.15), 0.46)
+		po(fx, math.max(0, k.czas - 0.14), function()
+			local dal = (k.D:cfZiemi().Position - A:cfZiemi().Position).Magnitude
+			sierp(fx, srodekZamachu(A, k.kier), math.clamp(dal * 0.55 + 2.6, 5, 7.6), 3, rad(-150), rad(38), 0.16, 0.3, if k.unik then 0.5 else 2, { hex("#F0B85A"), DREWNO[2], hex("#5E3722") })
+		end)
+	end,
+	trafienie = function(fx, k)
+		local s, p, z = k.s, k.punkt, k.ziemia
+		blysk(fx, k.D, hex("#F0B85A"), 0.08)
+		ruch(fx, 1.15, function(b)
+			local l = {}
+			for i, q in { { 3.7, DREWNO[3] }, { 3.25, DREWNO[1] }, { 2.45, DREWNO[2] }, { 2.15, DREWNO[1] }, { 1.35, DREWNO[2] }, { 1.05, DREWNO[1] }, { 0.4, DREWNO[3] } } do
+				l[i] = { p = b("walec", q[2]), R = q[1] * s, o = i * 0.012 }
+			end
+			return function(wiek)
+				for i, o in l do
+					local g = 2 * o.R * math.max(sprezyscie((wiek - o.o) / 0.16), 0) * (1 - gladko((wiek - 0.85) / 0.28))
+					ust(o.p, Vector3.new(0.06 + i * 0.05, g, g) * (if g > 0.1 then 1 else 0), CFrame.new(z + Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, 0, rad(90)))
+				end
+			end
+		end)
+		odlamki(fx, z + Vector3.new(0, 0.8, 0), Vector3.yAxis, 0.8, DREWNO, 14, 22, 0.9 * s, 0.95, z.Y, true)
+		grzybki(fx, z, 7, 4.3 * s, 1.5 * s, 0.95, hex("#E8302A"), hex("#FFF6E6"))
+		liscie(fx, p, 12, 14, 1.05 * s, 1.1)
+		pierscien(fx, naZiemi(z), DREWNO[1], 3 * s, 7.4 * s, 0.46, 0, 0.7 * s, GLADKI)
+		kurz(fx, z, k.kier, 9, 1.4 * s, 12)
+	end,
+}
+
+-- Wąż Stu Lian „Venom Spit”: płatki jego kwiatu wirują przy pysku, jad chlusta, pieni się w kałuży i dymi
+local PLATEK = paleta({ "#E5402F", "#F2B442" })
+local function platki(fx, p: Vector3, ile: number, sila: number, s: number, podloga: number)
+	rzuty(fx, p, ile, sila, sila * 1.1, 1, podloga, function(i, b)
+		local l = b("elipsa", PLATEK[if i % 3 == 0 then 2 else 1])
+		return function(cf, g)
+			ust(l, Vector3.new(0.7, 0.12, 1.3) * s * g, cf)
+		end
+	end)
+end
+Scenki.jad = {
+	start = function(fx, k)
+		local A = k.A
+		local function pysk()
+			return punktA(A, "Pocisk", 0.7)
+		end
+		zbieranie(fx, pysk, { TRUCIZNA[1], TRUCIZNA[2] }, 12, 3.2, k.czas, 0.5)
+		ruch(fx, k.czas, function(b)
+			local l = {}
+			for i = 1, 9 do
+				l[i] = b("elipsa", PLATEK[if i % 3 == 0 then 2 else 1])
+			end
+			return function(wiek, u)
+				local x = CFrame.lookAt(pysk(), pysk() + k.kier)
+				for i, p in l do
+					ust(p, Vector3.new(1.1, 2.3, 0.2) * k.s * math.min(1, u * 5), x * CFrame.Angles(0, 0, i / 9 * 6.283 + wiek * 7) * CFrame.new(0, 3.6 - 1.6 * gladko(u), 0))
+				end
+			end
+		end)
+	end,
+	wypuszczenie = function(fx, k)
+		pierscien(fx, CFrame.lookAt(k.od, k.punkt) * CFrame.new(0, 0, -0.6), TRUCIZNA[2], 0.5, 3, 0.32, 0, 0.48)
+		platki(fx, k.od, 10, 11, 1.7, k.ziemia.Y)
+	end,
+	trafienie = function(fx, k)
+		local s, p, z = k.s, k.punkt, k.ziemia
+		blysk(fx, k.D, TRUCIZNA[2], 0.08)
+		bryzg(fx, p, k.kier, { TRUCIZNA[1], TRUCIZNA[2], TRUCIZNA[3] }, 14, 19, 1.2 * s, -34)
+		korona(fx, z, 12, 3 * s, 3 * s, 0.7, { TRUCIZNA[1], TRUCIZNA[2], TRUCIZNA[3] }, 0.75 * s)
+		plama(fx, z, 3.6 * s, TRUCIZNA[3], TRUCIZNA[2], 0.95)
+		babelki(fx, function()
+			return z
+		end, 12, 3.2 * s, 1.6 * s, 0.95, { TRUCIZNA[2], TRUCIZNA[1], hex("#6A2496") }, 0.5 * s, 0)
+		pierscien(fx, doKamery(p, 1.2), GAZ[2], 0.6 * s, 3.8 * s, 0.34, 0, 0.42 * s)
+		platki(fx, p, 10, 11, 1.35 * s, z.Y)
+	end,
+}
+
+-- tarcza zegara na ziemi: 12 kresek i dwie wskazówki (kat = obrót dużej)
+local function tarczaZegara(b, kol: Color3): (CFrame, number, number) -> ()
+	local kr = {}
+	for i = 1, 12 do
+		kr[i] = b("blok", if i % 3 == 0 then kol else hex("#5A3230"), GLADKI)
+	end
+	local w1, w2 = b("blok", hex("#0F7A76"), GLADKI), b("blok", hex("#0F7A76"), GLADKI)
+	return function(c: CFrame, R: number, kat: number)
+		for i, p in kr do
+			local duza = i % 3 == 0
+			ust(p, Vector3.new(if duza then 0.75 else 0.42, 0.3, if duza then 1.8 else 1) * (if R > 0.3 then 1 else 0), c * CFrame.Angles(0, i / 12 * 6.283, 0) * CFrame.new(0, 0, R))
+		end
+		ust(w1, Vector3.new(0.42, 0.24, R * 0.84), c * CFrame.Angles(0, kat, 0) * CFrame.new(0, 0, R * 0.42))
+		ust(w2, Vector3.new(0.6, 0.28, R * 0.55), c * CFrame.Angles(0, kat / 12 + 1, 0) * CFrame.new(0, 0, R * 0.27))
+	end
+end
+
+-- Strażnik Klepsydry „Sands of Time”: zegar na ziemi pędzi, piasek wspina się dwiema spiralami, nad głową obraca się klepsydra
+Scenki.klepsydra = {
+	start = function(fx, k)
+		local A = k.A
+		local R = promienPostaci(A) + 1
+		local h = A.wpis.wysokosc
+		ruch(fx, k.czas + 0.1, function(b)
+			local zegar = tarczaZegara(b, ZLOTO_PIASKU[1])
+			local l = {}
+			for i = 1, 26 do
+				l[i] = b("kula", PIASEK[(i - 1) % 3 + 1])
+			end
+			return function(wiek)
+				local u = math.clamp(wiek / k.czas, 0, 1)
+				local z = A:cfZiemi().Position
+				zegar(CFrame.new(z + Vector3.new(0, 0.12, 0)), (R + 0.6) * sprezyscie(u * 3), 14 * u * u)
+				for i, p in l do
+					local x = (i - 1) / 26
+					local faza = if i % 2 == 0 then 0 else math.pi
+					local kat = faza + x * 9 + wiek * 6
+					local jest = x <= u * 1.1
+					ust(p, Vector3.one * (if jest then (1.25 - 0.6 * x) * k.s else 0), CFrame.new(z + Vector3.new(math.cos(kat) * R * (1 - 0.35 * x), h * 1.05 * x, math.sin(kat) * R * (1 - 0.35 * x))))
+				end
+			end
+		end)
+	end,
+	aura = function(fx, k)
+		local s, A, z = k.s, k.A, k.ziemia
+		local h = A.wpis.wysokosc
+		blysk(fx, A, SLONCE[1], 0.14)
+		pierscien(fx, naZiemi(z), ZLOTO_PIASKU[1], 1.4 * s, 6.8 * s, 0.5, 0, 0.6 * s)
+		pierscien(fx, naZiemi(z), PIASEK[1], 1.2 * s, 8 * s, 0.6, 0.09, 0.5 * s, GLADKI)
+		obloki(fx, z + Vector3.new(0, 0.8, 0), k.kier, PIASEK, 12, 15, 0.7 * s, 0.7)
+		odlamki(fx, z + Vector3.new(0, h * 0.5, 0), Vector3.yAxis * 0.5, 1, ZLOTO_PIASKU, 8, 18, 0.5 * s, 0.8, z.Y, true, NEON)
+		ruch(fx, 1.25, function(b)
+			local gl = { b("elipsa", hex("#7CCBC0")), b("elipsa", hex("#7CCBC0")) }
+			local pi_ = { b("elipsa", SLONCE[1], NEON), b("elipsa", SLONCE[1], NEON), b("blok", SLONCE[1], NEON) }
+			local ob = { b("blok", ZLOTO_PIASKU[2]), b("blok", ZLOTO_PIASKU[2]), b("blok", ZLOTO_PIASKU[1]), b("blok", ZLOTO_PIASKU[1]) }
+			return function(wiek)
+				local g = 1.3 * s * sprezyscie(wiek / 0.16) * (1 - gladko((wiek - 0.95) / 0.28))
+				local przes = gladko((wiek - 0.5) / 0.45) -- piasek przesypuje się na dół
+				local x = doKamery(A:cfZiemi().Position + Vector3.new(0, h * 0.5, 0), promienPostaci(A) + 2.4) * CFrame.Angles(0, 0, math.pi * gladko((wiek - 0.12) / 0.34))
+				ust(gl[1], Vector3.new(1.5, 1.6, 1) * g, x * CFrame.new(0, 0.72 * g, 0), 0.35)
+				ust(gl[2], Vector3.new(1.5, 1.6, 1) * g, x * CFrame.new(0, -0.72 * g, 0), 0.35)
+				ust(pi_[1], Vector3.new(1.1, 1, 0.8) * g * (0.35 + 0.65 * przes), x * CFrame.new(0, (0.72 + 0.25 * (1 - przes)) * g, -0.1 * g))
+				ust(pi_[2], Vector3.new(1.1, 1, 0.8) * g * (1 - 0.65 * przes), x * CFrame.new(0, (-0.72 - 0.25 * przes) * g, -0.1 * g))
+				ust(pi_[3], Vector3.new(0.14, 1.1, 0.14) * g, x * CFrame.new(0, 0, -0.1 * g))
+				ust(ob[1], Vector3.new(2.1, 0.32, 1.1) * g, x * CFrame.new(0, 1.6 * g, 0))
+				ust(ob[2], Vector3.new(2.1, 0.32, 1.1) * g, x * CFrame.new(0, -1.6 * g, 0))
+				ust(ob[3], Vector3.new(0.2, 3, 0.2) * g, x * CFrame.new(0.9 * g, 0, 0))
+				ust(ob[4], Vector3.new(0.2, 3, 0.2) * g, x * CFrame.new(-0.9 * g, 0, 0))
+			end
+		end)
+	end,
+}
+
+-- Skarabeusz „Beetle Shell”: za plecami rozkładają się dwie wielkie pokrywy skrzydeł i zatrzaskują się z brzękiem
+Scenki.pokrywy = {
+	start = function(fx, k)
+		local A = k.A
+		local h = A.wpis.wysokosc
+		local w = math.max(A.wpis.szerokosc, 2.5)
+		zbieranie(fx, function()
+			return A:cfZiemi().Position + Vector3.new(0, h * 0.6, 0)
+		end, { PIASKOWIEC[2], SLONCE[1] }, 10, w * 0.5 + 2, k.czas, 0.44)
+		ruch(fx, k.czas + 0.55, function(b)
+			local sk = {}
+			for i = 1, 2 do
+				sk[i] = { b("elipsa", hex("#5E3318")), b("elipsa", PIASKOWIEC[1]), b("elipsa", PIASKOWIEC[2]), b("elipsa", SLONCE[1], NEON), b("elipsa", SLONCE[1], NEON), b("blok", hex("#5E3318")) }
+			end
+			return function(wiek)
+				local t = wiek - k.czas
+				local ros = sprezyscie(wiek / 0.22) * (1 - gladko((t - 0.28) / 0.24))
+				local otw = gladko(wiek / (k.czas * 0.55)) * (1 - math.clamp((t + 0.12) / 0.12, 0, 1) ^ 2) + 0.09 * math.max(0, math.sin(t * 30)) * math.max(0, 1 - math.abs(t) * 5)
+				local cf = A:cfZiemi()
+				for i, q in sk do
+					local str = if i == 1 then 1 else -1
+					local H, W = h * 0.95 * ros, w * 0.62 * ros
+					local x = cf * CFrame.new(str * 0.15, h * 0.5, A.wpis.glebokosc * 0.42) * CFrame.Angles(rad(-46 + 64 * otw), 0, str * rad(-6 - 40 * otw)) * CFrame.new(str * W * 0.46, H * 0.5, 0)
+					ust(q[1], Vector3.new(W * 1.12, H * 1.06, 0.7), x * CFrame.new(0, 0, 0.12))
+					ust(q[2], Vector3.new(W, H * 0.96, 0.9), x)
+					ust(q[3], Vector3.new(W * 0.66, H * 0.7, 0.95), x * CFrame.new(0, H * 0.04, -0.12))
+					ust(q[4], Vector3.new(W * 0.3, H * 0.2, 0.95), x * CFrame.new(0, H * 0.2, -0.2))
+					ust(q[5], Vector3.new(W * 0.24, H * 0.15, 0.95), x * CFrame.new(0, H * -0.12, -0.2))
+					ust(q[6], Vector3.new(0.16, H * 0.8, 0.96), x * CFrame.new(str * W * -0.34, 0, -0.06))
+				end
+			end
+		end)
+	end,
+	aura = function(fx, k)
+		local s, A, z = k.s, k.A, k.ziemia
+		local c = z + Vector3.new(0, A.wpis.wysokosc * 0.6, 0)
+		blysk(fx, A, SLONCE[1], 0.12)
+		pierscien(fx, doKamery(c, promienPostaci(A) + 1), SLONCE[2], 1.2 * s, 4.8 * s, 0.34, 0, 0.42 * s)
+		pierscien(fx, naZiemi(z), PIASKOWIEC[2], 1.2 * s, 6 * s, 0.46, 0.02, 0.65 * s, GLADKI)
+		odlamki(fx, c, Vector3.yAxis * 0.8, 1, { SLONCE[1], SLONCE[2] }, 14, 20, 0.42 * s, 0.6, z.Y, true, NEON)
+		obloki(fx, z + Vector3.new(0, 0.7, 0), k.kier, PIASEK, 10, 13, 0.65 * s, 0.6)
+	end,
+}
+
+-- Pancernik Ruin „Ancient Shell”: pasy pancerza z ruin zasuwają się nad grzbietem jeden po drugim i zamykają turkusowym rytem
+Scenki.ruiny = {
+	start = function(fx, k)
+		local A = k.A
+		local h = A.wpis.wysokosc
+		local R = A.wpis.szerokosc * 0.5 + 0.8
+		pekniecia(fx, A:cfZiemi().Position, k.kier, 5, R * 1.8, TURKUS[2], rad(300))
+		kurz(fx, A:cfZiemi().Position, k.kier * 0, 8, 1.1, 8)
+		ruch(fx, k.czas + 0.4, function(b)
+			local pasy = {}
+			for j = 1, 3 do
+				local q = {}
+				for i = 1, 11 do
+					q[i] = { b("blok", GLAZ[j]), if i % 2 == 0 then b("blok", TURKUS[2], NEON) else nil }
+				end
+				pasy[j] = q
+			end
+			return function(wiek)
+				local t = wiek - k.czas
+				local cf = A:cfZiemi()
+				local gl = A.wpis.glebokosc
+				local puk = math.max(0, 1 - math.abs(t) / 0.09)
+				for j, q in pasy do
+					local u = wybicie((wiek / k.czas - (j - 1) * 0.24) / 0.42)
+					local g = u * (1 - gladko((t - 0.14) / 0.24))
+					for i, p in q do
+						local kat = math.pi * (0.02 + 0.96 * (i - 1) / 10) * u
+						local rr = 1.35 - 0.35 * u + 0.08 * puk
+						local x = cf * CFrame.new(math.cos(kat) * R * rr, math.sin(kat) * h * 1.02 * rr, gl * (0.36 - 0.36 * (j - 1)) + 2.4 * (1 - u)) * CFrame.Angles(0, 0, kat - math.pi / 2)
+						ust(p[1], Vector3.new(R * 0.36, 0.5 * k.s, gl * 0.15) * g, x)
+						if p[2] then
+							ust(p[2], Vector3.new(R * 0.16, 0.6 * k.s, gl * 0.07) * g, x)
+						end
+					end
+				end
+			end
+		end)
+	end,
+	aura = function(fx, k)
+		local s, z = k.s, k.ziemia
+		local c = z + Vector3.new(0, k.A.wpis.wysokosc * 0.5, 0)
+		blysk(fx, k.A, TURKUS[2], 0.16)
+		pierscien(fx, naZiemi(z), TURKUS[2], 1 * s, 6.4 * s, 0.5, 0, 0.6 * s)
+		pierscien(fx, doKamery(c, promienPostaci(k.A) + 0.6), TURKUS[2], 1 * s, 4.2 * s, 0.34, 0.02, 0.4 * s)
+		odlamki(fx, c, Vector3.yAxis * 0.6, 1, GLAZ, 10, 17, 0.6 * s, 0.75, z.Y)
+		promienie(fx, k.A, 9, promienPostaci(k.A) + 0.5, k.A.wpis.wysokosc * 1.1, 0.65, { TURKUS[1], TURKUS[2] })
+		kurz(fx, z, k.kier * 0, 10, 1.3 * s, 11)
+	end,
+}
 
 -- Pustynia
 Scenki.p_glaz = zloz({ ped = { PIASEK[1], PIASEK[2] }, blysk = SLONCE[1], krag = SLONCE[2], fala = PIASEK[2], fala2 = PIASEK[1], obloki = PIASEK, odlamki = PIASKOWIEC, pekniecia = SLONCE[2], sila = 1.1 })
@@ -2635,6 +3511,67 @@ local function wygladPnacza(fx, aktor)
 	return o
 end
 
+-- bańka Bulgotnika (bariera): mydlana kula z tęczowymi plamami i połyskiem, wokół małe bąbelki; przy trafieniu się ugina
+local function wygladBanka(fx, aktor)
+	local o = nowyStatus(fx, aktor, 0.5)
+	local h = aktor.wpis.wysokosc
+	local R = math.max(promienPostaci(aktor), h * 0.5) + 0.7
+	local b = o:bryla("elipsa", hex("#A9E8F5"), GLADKI)
+	local pl, ma = {}, {}
+	for i = 1, 9 do
+		pl[i] = { p = o:bryla("elipsa", MYDLO[(i - 1) % 3 + 1], GLADKI), n = naKuli(i, 9), w = r(0.4, 0.75) * R }
+	end
+	local po1, po2 = o:bryla("elipsa", hex("#FFFFFF"), GLADKI), o:bryla("elipsa", hex("#FFFFFF"), GLADKI)
+	for i = 1, 8 do
+		ma[i] = { p = o:bryla("kula", MYDLO[i % 3 + 1], GLADKI), f = i / 8, kat = i * 2.4, w = r(0.25, 0.55) }
+	end
+	function o:rysuj(cf)
+		local c = cf.Position + Vector3.new(0, h * 0.5, 0)
+		local rr = R * math.max(sprezyscie(self.wiek / 0.25), 0.1)
+		local g = 0.05 * math.sin(self.wiek * 3.4) + 0.2 * self.pulsy * math.sin(self.pulsy * 26)
+		local x, y = rr * (1 + g), rr * (1 - g)
+		ust(b, Vector3.new(x, y, x) * 2, CFrame.new(c), 0.78)
+		for i, k in pl do
+			local n = (CFrame.Angles(0, self.wiek * 0.5 + i, 0) * CFrame.new(k.n)).Position
+			local m = c + Vector3.new(n.X * x, n.Y * y, n.Z * x)
+			ust(k.p, Vector3.new(k.w, k.w * 0.55, 0.1), CFrame.lookAt(m, m + n + Vector3.new(0.01, 0, 0)) * CFrame.Angles(0, 0, i), 0.68)
+		end
+		local kam = doKamery(c, rr * 0.96)
+		ust(po1, Vector3.new(0.1, 0.42, 0.05) * rr, kam * CFrame.new(rr * 0.54, rr * 0.5, 0) * CFrame.Angles(0, 0, 0.75), 0.25)
+		ust(po2, Vector3.new(0.08, 0.13, 0.05) * rr, kam * CFrame.new(rr * 0.72, rr * 0.18, 0) * CFrame.Angles(0, 0, 0.25), 0.25)
+		for _, k in ma do
+			local u = (self.wiek * 0.4 + k.f) % 1
+			local kat = k.kat + u * 2
+			ust(k.p, Vector3.one * k.w * math.min(1, u * 6, (1 - u) * 12), CFrame.new(cf.Position + Vector3.new(math.cos(kat) * (R + 0.5), h * 1.25 * u, math.sin(kat) * (R + 0.5))), 0.15)
+		end
+	end
+	return o
+end
+
+-- zegar Strażnika Klepsydry (kamienna skóra): złota tarcza z chodzącymi wskazówkami na ziemi i piasek krążący wokół ciała
+local function wygladZegar(fx, aktor)
+	local o = nowyStatus(fx, aktor, 0.5)
+	local R = promienPostaci(aktor) + 1.2
+	local zegar = tarczaZegara(function(ksztalt, kolor, mat)
+		return o:bryla(ksztalt, kolor, mat)
+	end, ZLOTO_PIASKU[1])
+	local pi_ = {}
+	for i = 1, 12 do
+		pi_[i] = { p = o:bryla("kula", PIASEK[(i - 1) % 3 + 1], GLADKI), f = i / 12, w = r(0.4, 0.75) * o.s }
+	end
+	local kat = 0
+	function o:rysuj(cf, d)
+		kat += d * (1.6 + 16 * self.pulsy)
+		zegar(CFrame.new(cf.Position + Vector3.new(0, 0.12, 0)), R * math.max(sprezyscie(self.wiek / 0.25), 0) * (1 + 0.25 * self.pulsy), kat)
+		for i, k in pi_ do
+			local a = k.f * 6.283 + self.wiek * 1.8
+			local rr = R * (0.86 - 0.3 * self.pulsy)
+			ust(k.p, Vector3.one * k.w * math.min(1, self.wiek * 4), CFrame.new(cf.Position + Vector3.new(math.cos(a) * rr, self.w.wysokosc * (0.45 + 0.25 * math.sin(a * 2 + i)), math.sin(a) * rr)))
+		end
+	end
+	return o
+end
+
 local function kamykTrujacy(fx, od: Vector3, do_: Vector3, czas: number, opcje)
 	return strzalaTrujaca(fx, od, do_, czas, opcje, true)
 end
@@ -2745,7 +3682,7 @@ end
 
 M.POCISKI = { iskra_candy = iskraMaga, krysztal_lodu = krysztalLodu, strzala_trujaca = strzalaTrujaca, kamyk_trujacy_candy = kamykTrujacy, kula_ognia_candy = kulaOgnia }
 M.WYBUCHY = { cios_candy = wybuchCios, krytyk_candy = wybuchKrytyk, blok_candy = wybuchBlok, unik_candy = wybuchUnik, tarcza_candy = wybuchTarcza, iskra_candy = wybuchIskra, leczenie_candy = wybuchLeczenie }
-M.WYGLADY = { sen_candy = wygladSen, kamuflaz_candy = wygladKamuflaz, pnacza_candy = wygladPnacza, kurczaczki = wygladKurczaczki, szron = wygladSzron, kropelki = wygladKropelki, pekniety = wygladPekniety, glazy = wygladGlazy, kopula = wygladKopula, celownik = wygladCelownik, plomyki = wygladPlomyki, bable = wygladBable }
+M.WYGLADY = { banka_candy = wygladBanka, zegar_candy = wygladZegar, sen_candy = wygladSen, kamuflaz_candy = wygladKamuflaz, pnacza_candy = wygladPnacza, kurczaczki = wygladKurczaczki, szron = wygladSzron, kropelki = wygladKropelki, pekniety = wygladPekniety, glazy = wygladGlazy, kopula = wygladKopula, celownik = wygladCelownik, plomyki = wygladPlomyki, bable = wygladBable }
 
 function M.zarejestruj(Efekty)
 	for n, f in M.POCISKI do

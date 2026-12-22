@@ -490,21 +490,50 @@ class Pokrycie(unittest.TestCase):
 
     # ----------------------------------------------------------------- własny wygląd umiejętności u aktora (Dżungla)
     def test_scenki_aktorow(self):
-        """SCENKI_AKTORA: scenka istnieje, tylko pola wyglądu, umiejętność ma wpis ogólny; każda umiejętność aktora Dżungli
-        z własnym wyglądem ma swoją scenkę (bez wpisu gra stary efekt)."""
+        """SCENKI_AKTORA: scenka istnieje, tylko pola wyglądu, umiejętność ma wpis ogólny; każda umiejętność aktora Lasu,
+        Bagna i Dżungli z własnym wyglądem ma swoją scenkę (bez wpisu gra stary efekt)."""
         sa = CH["SCENKI_AKTORA"]
         for klucz, um in sa.items():
             for uid, w in um.items():
                 gdzie = "%s/%s" % (klucz, uid)
                 self.assertIn(uid, CH["UMIEJETNOSCI"], gdzie)
                 self.assertIn(w["scenka"], Zrodla.SCENKI, gdzie)
-                self.assertTrue(set(w) <= {"scenka", "wariant", "stop", "wstrzas", "zWybuchem"}, "%s: %s" % (gdzie, sorted(w)))
+                self.assertTrue(set(w) <= {"scenka", "wariant", "stop", "wstrzas", "zWybuchem", "wlasnyLot", "nazwa", "wyglady"},
+                                "%s: %s" % (gdzie, sorted(w)))
+                for efekt, wygl in (w.get("wyglady") or {}).items():
+                    self.assertIn(efekt, {e["efekt"] for e in S.UMIEJETNOSCI[uid]["efekty"]}, gdzie)
+                    self.assertIn(wygl, Zrodla.WYGLADY, gdzie)
                 self.assertLessEqual(w.get("stop", 0), 0.12, gdzie)
         for klucz, um in CH["UMIEJETNOSCI_AKTORA"].items():
-            self.assertEqual(set(um), set(sa.get(klucz, {})), "Dżungla: umiejętność bez scenki u " + klucz)
+            self.assertEqual(set(um), set(sa.get(klucz, {})), "umiejętność bez scenki u " + klucz)
+
+    def test_kazdy_potwor_ma_wlasne_umiejetnosci(self):
+        """Paweł, 22.12.2026: każdy przeciwnik ma unikatowe umiejętności do swojej budowy — żadnej scenki i żadnej nazwy na
+        ekranie nie dzieli dwóch potworów ani potwór z graczem (wyjątek: nic). Nazwy mają angielski napis."""
+        sa, wa, og = CH["SCENKI_AKTORA"], CH["UMIEJETNOSCI_AKTORA"], CH["UMIEJETNOSCI"]
+        bohaterowie = {"mag", "wojownik", "zwiadowca"}
+        potwory = {w["klucz"]: [u for u in w["umiejetnosci"] if u in S.UMIEJETNOSCI] for w in A.AKTORZY if w["klucz"] not in bohaterowie}
+        for klucz, um in sa.items():
+            potwory.setdefault(klucz, list(um))                 # Pustynia i Góry (tabele powstają w Play)
+        gracza = {u for w in A.AKTORZY if w["klucz"] in bohaterowie for u in w["umiejetnosci"] if u in og}
+        scenki, nazwy = {og[u]["scenka"]: "gracz/" + u for u in gracza}, {S.UMIEJETNOSCI[u]["nazwa"]: "gracz/" + u for u in gracza}
+        ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
+        for klucz, um in sorted(potwory.items()):
+            for u in um:
+                gdzie = "%s/%s" % (klucz, u)
+                w = sa.get(klucz, {}).get(u, og[u])
+                self.assertNotIn(w["scenka"], scenki, "%s: scenka jak u %s" % (gdzie, scenki.get(w["scenka"])))
+                scenki[w["scenka"]] = gdzie
+                if klucz not in A.PO_KLUCZU:
+                    continue                                    # nazwy Pustyni i Gór są w danych tych krain
+                nazwa = w.get("nazwa") or wa.get(klucz, {}).get(u, {}).get("nazwa") or S.UMIEJETNOSCI[u]["nazwa"]
+                self.assertNotIn(nazwa, nazwy, "%s: nazwa jak u %s" % (gdzie, nazwy.get(nazwa)))
+                nazwy[nazwa] = gdzie
+                self.assertIn('["%s"] = "' % nazwa, ui, "%s: brak angielskiego napisu „%s”" % (gdzie, nazwa))
+        self.assertGreaterEqual(len(scenki), 40)
 
     def test_wlasny_wyglad_umiejetnosci_aktora_dane(self):
-        """Choreografie.UMIEJETNOSCI_AKTORA: tylko aktorzy Dżungli, tylko ich umiejętności z klipem; styl, czas i kamera
+        """Choreografie.UMIEJETNOSCI_AKTORA: tylko potwory Lasu, Bagna i Dżungli, ich umiejętności z klipem; styl, czas i kamera
         jak we wpisie ogólnym (POLA_CZASU); pocisk, wybuch, aura i ozdoby statusów istnieją w Efekty3D; dźwięki
         wskazują istniejące zdarzenia katalogu (uderzenie = takie, które ma szczyt na trafieniu)."""
         wa = CH["UMIEJETNOSCI_AKTORA"]
@@ -514,7 +543,8 @@ class Pokrycie(unittest.TestCase):
         self.assertIn("predkosc", pola_czasu)
         self.assertIn("kamera", pola_czasu)
         dzungla = {w["klucz"] for w in A.AKTORZY_DZUNGLI}
-        self.assertEqual(set(wa), dzungla, "własny wygląd mają dokładnie aktorzy Dżungli (las, Bagno, bohaterowie — nie)")
+        self.assertTrue(dzungla <= set(wa), "każdy aktor Dżungli ma własny wygląd")
+        self.assertFalse(set(wa) & {"mag", "wojownik", "zwiadowca"}, "bohaterowie grają wpisy ogólne")
         with open(os.path.join(REPO, "swiat", "dzwiek_gra", "ustawienia.json"), encoding="utf-8") as f:
             zdarzenia_dzwieku = json.load(f)["zdarzenia"]
         wbudowane = set(re.findall(r"^\t([a-z_]+) = \{ id = S \.\.", Zrodla.ustawienia, re.M))
@@ -543,8 +573,7 @@ class Pokrycie(unittest.TestCase):
                     if w.get(pole):
                         self.assertIn(w[pole], Zrodla.WYBUCHY, "%s: brak Wybuch.%s" % (gdzie, w[pole]))
                 # wygląd naprawdę własny: inny pocisk / wybuch / aura / ślad niż we wpisie ogólnym
-                wyglad = {p: w.get(p) for p in ("pocisk", "wybuch", "aura", "smuga", "pazury", "kly", "pazuryKrzyz", "fala")}
-                self.assertNotEqual(wyglad, {p: baza.get(p) for p in wyglad}, "%s: wygląd taki sam jak pożyczony" % gdzie)
+                self.assertNotEqual(CH["SCENKI_AKTORA"][klucz][uid]["scenka"], baza["scenka"], "%s: scenka jak pożyczona" % gdzie)
                 naklada = {e["efekt"] for e in S.UMIEJETNOSCI[uid]["efekty"]}
                 for efekt, wygl in (w.get("wyglady") or {}).items():
                     self.assertIn(efekt, naklada, "%s: ozdoba efektu %s, którego ta umiejętność nie nakłada" % (gdzie, efekt))
@@ -563,7 +592,7 @@ class Pokrycie(unittest.TestCase):
         # nowe funkcje efektów i miejsca podpięcia w odtwarzaczu
         for f in ("ukaszenie", "pyl", "licznik", "opisKosztu", "zmierz"):
             self.assertRegex(Zrodla.efekty, r"function Efekty:%s\(" % f, "brak fx:%s w Efekty3D" % f)
-        for kawalek in ("Ch.UMIEJETNOSCI_AKTORA[klucz]", "Ch.UMIEJETNOSCI_AKTORA[aktor]", "c.pazuryKrzyz == true",
+        for kawalek in ("Ch.UMIEJETNOSCI_AKTORA[klucz]", "local wa = aktor and umiejetnosc and tabela[aktor]", "c.pazuryKrzyz == true",
                         "self.fx:ukaszenie(", "c.grot or (", "ev.choreo.dzwiekUderzenia ~= nil", "c.dzwiekWypuszczenia",
                         "c.dzwiekWbudowany", "ev.choreo.nazwa", '"OstatniKosztEfektow"', "efekty3D = s.fx and s.fx:licznik()"):
             self.assertIn(kawalek, Zrodla.odtw, "odtwarzacz nie używa: %s" % kawalek)
@@ -585,7 +614,7 @@ class Pokrycie(unittest.TestCase):
 
     def test_wlasny_wyglad_umiejetnosci_aktora_kod(self):
         """PRAWDZIWY kod Sesja:wpisChoreo i Sesja.wygladEfektu z odtwarzacza wykonany interpreterem: aktor Dżungli dostaje
-        własny wpis, a KAŻDY inny aktor (bohaterowie, las, Bagno) dokładnie wpis ogólny i dawną ozdobę statusu."""
+        własny wpis, a KAŻDY inny aktor (bohaterowie, Slime, Grzybek, Strażnik Gaju) dokładnie wpis ogólny i dawną ozdobę statusu."""
         kod = ('local Ch = wymagaj("Choreografie")\nlocal Dane = { umiejetnosci = {} }\nlocal Sesja = {}\n'
                + "Sesja.wpisyZeScenka = {}\n" + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja.zeScenka(")) + "\n"
                + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja:wpisChoreo(")) + "\n"
@@ -603,6 +632,7 @@ class Pokrycie(unittest.TestCase):
             return _I.wywolaj(sesja.get("wygladEfektu"), [efekt, uid, klucz])[0]
 
         wa, ogolne = CH["UMIEJETNOSCI_AKTORA"], CH["UMIEJETNOSCI"]
+        self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "straznik_klepsydry"), "zegar_candy")
         sprawdzone = 0
         for aktor in A.AKTORZY:
             klucz = aktor["klucz"]
@@ -638,6 +668,8 @@ class Pokrycie(unittest.TestCase):
         self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "gebokwiat"), "sen_candy")
         self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "mag"), "szron")
         self.assertEqual(wyglad("skupienie", "skupienie", "zwijogon"), "kamuflaz_candy")
+        self.assertEqual(wyglad("bariera", "bariera", "bulgotnik"), "banka_candy")
+        self.assertEqual(wyglad("bariera", "bariera", "mag"), "kopula")
         self.assertEqual(wyglad("skupienie", "skupienie", "zwiadowca"), "celownik")
         self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "pancernik_ruin"), "ruiny")
         self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "wojownik"), "glazy")

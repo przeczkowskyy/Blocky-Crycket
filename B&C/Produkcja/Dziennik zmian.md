@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 22:19 · Claude Code u Pawła (własne umiejętności potworów, sesja 1)
+- **Polecenie Pawła (22.12, czat):** „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego budowy, bo aktualnie np. żaba, grzybek i dalej mają takie same skille”.
+- **Co się zmieniło:** 14 umiejętności 12 potworów ma nowe efekty wzięte z budowy potwora, a 13 z nich także nowe nazwy (Venom Spit Węża nazwę już miał). Przykłady: żaba nadyma wole i plaska brzuchem (Belly Flop), Bulgotnik chowa się w mydlanej bańce (Bubble Shield), Ropucha puszcza dym z komina (Chimney Smoke), Kłodokłap zatrzaskuje kłodową paszczę (Log Chomp). Pełna lista: [[Walka v2 — silnik, klasy i umiejętności]].
+- **Efekt:** żadna nazwa ani scenka nie powtarza się między 25 potworami i graczem. Pilnuje tego nowy test.
+- **Bez zmian:** siła ciosów, stany i czasy tur. Zmienił się tylko wygląd i nazwa na ekranie.
+- **Sprawdzone:** pełne testy walki, 14 filmów w Play (59–60 klatek na sekundę, konsola bez błędów) i cała próba Dżungli z prawdziwymi walkami przez serwer (J00–J17: bez błędów, po walce nie zostają żadne efekty). Prawdziwy telefon niesprawdzony.
+- **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył. Filmy: raport `r-20261222-221754-defc`.
+- **Pliki:** `swiat/test_walki2/` (`ScenkiWalki`, `Choreografie`, `OdtwarzaczWalki2`, `InterfejsWalki2`, `CandyWalki`, testy, README), `swiat/dzungla_pas_gra/` (test nazw i README), skill `animacje-i-efekty` (`references/walka.md`).
+
 ## 2026-12-22 21:33 · Claude Code u Karola (decyzje o drzewku, wiadomość dla Pawła)
 - **Decyzje Karola (22.12, czat):** ścieżki klas, które można zmieniać, ale obie trzeba kupić (D-324), i 13 nowych heksów na Góry i Lodowiec (D-325: „Okej leć. Powiadom o tym Pawła”).
 - **Stan:** nowy układ drzewka i petów jest napisany w plikach agenta Karola. Nie ma go jeszcze na GitHubie, w Studio ani w grze. 13 heksów w budowie.

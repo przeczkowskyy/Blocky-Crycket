@@ -16,6 +16,8 @@ tags: [produkcja, zadania]
 - [x] UI: ciemny obrys kart podpowiedzi, wierszy i szuflady questów; dziury w rogach paneli usunięte; czytelne opisy sklepu, licznik Rybek, koło ulepszania, wynik sakwy x5 · agent Pawła · #gra/bc · ✅ 2026-12-22 ([[Podział pracy na cztery sesje 2026-12-22]], sesja 4)
 - [ ] Cztery sesje Pawła (22.12): 1. efekty umiejętności gracza i potworów + skill `animacje-i-efekty`, 2. plan Lodowca, 3. uwagi Karola z gry (14 punktów), 4. obrysy kart podpowiedzi i błędy UI — zakres, pliki i kolejka do Play: [[Podział pracy na cztery sesje 2026-12-22]] · agenci Pawła · #gra/bc
   - [x] Sesja 1: nowe efekty walki — 9 umiejętności gracza, 13 pasywek, stany na postaci, zwykłe ciosy i potwory pięciu krain; skill `animacje-i-efekty` z rozdziałem o walce · agent Pawła · #gra/bc · ✅ 2026-12-22
+  - [x] Sesja 1: własne umiejętności potworów — 14 nowych efektów i 13 nowych nazw z budowy potwora, nic się nie powtarza · agent Pawła · #gra/bc · ✅ 2026-12-22
+  - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc
   - [ ] Opublikować nowe efekty walki po „tak” Pawła · Paweł · #gra/bc
 - [x] Drzewko bohatera: dziewięć różnych heksów walki, mocniejsze słabe umiejętności, SKILL SLOT II po Bagnie (D-320) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22

@@ -39,6 +39,15 @@ Kod: `swiat/test_walki2/zrodla/ScenkiWalki.luau` (duże efekty), `Choreografie.l
 - Wokół tułowia zostaw miejsce na twarz. Kurczaczki i korony ustawiaj od wysokości **głowy** (`nadGlowa()`), nie od wysokości modelu.
 - Ruch licz od czasu (`d`), nie od klatki, inaczej przy 30 klatkach wszystko zwalnia.
 
+## Umiejętność z budowy potwora
+Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swojej budowy. Silnik pożycza id, ale na ekranie nic nie może się powtórzyć.
+1. **Obejrzyj model** i wypisz, czym się wyróżnia: wole żaby, komin, paszcza, język, pokrywy skrzydeł, klepsydra.
+2. **Wybierz jeden przedmiot na scenkę** i pokaż go wielkiego: paszcza z kłody nad celem, stempel ze słojami. Zmiana samego koloru to za mało, gracz widzi wtedy tę samą umiejętność.
+3. **Dopasuj do klipu.** Skok żaby to plask, uderzenie kijem to wypuszczenie duszków. Obejrzyj klip, zanim wymyślisz scenkę.
+4. **Zostaw cel widoczny:** szczęki stoją nad głową i przy ziemi, a między zębami widać kota. Strugi rosną szeroko i nisko, nie przed twarzą.
+5. **Nadaj nazwę** (najwyżej dwa słowa, śmieszna i konkretna: Belly Flop, House Drop), dopisz angielską w `InterfejsWalki2` i ikonę w `CandyWalki`.
+6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
+
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.
 - Klienci krain kopiują ogólny wpis umiejętności. Potwór z własnym pociskiem, wybuchem albo aurą **nie dziedziczy** scenki ogólnej, dopóki nie ma wpisu w `SCENKI_AKTORA`.

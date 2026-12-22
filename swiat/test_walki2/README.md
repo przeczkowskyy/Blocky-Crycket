@@ -858,9 +858,9 @@ budowie (i `Moduly/Dziennik` z `src/shared/Walka`) — źródło prawdy zostaje 
 Silnik zna tylko id umiejętności, a potwory biomów pożyczają umiejętności klas i lasu. `Choreografie.UMIEJETNOSCI_AKTORA`
 (klucz aktora → id umiejętności → wpis jak w `UMIEJETNOSCI`) daje tej samej umiejętności inny wygląd, napis i dźwięk,
 gdy rzuca ją dany aktor. Odtwarzacz bierze wpis stąd (`Sesja:wpisChoreo`), a gdy go nie ma — wpis ogólny, więc
-bohaterowie, las i Bagno grają jak dotąd. **Pola czasu i kamery (`Ch.POLA_CZASU`: styl, prędkość pocisku, kamera…)
-muszą być takie same jak we wpisie ogólnym** — czasy sceny się nie zmieniają; test tego pilnuje. Dziś wpisy ma pięć
-potworów Dżungli (siedem umiejętności); spis, wygląd i koszt: `swiat/dzungla_pas_gra/README.md`.
+bohaterowie grają jak dotąd. **Pola czasu i kamery (`Ch.POLA_CZASU`: styl, prędkość pocisku, kamera…)
+muszą być takie same jak we wpisie ogólnym** — czasy sceny się nie zmieniają; test tego pilnuje. Od 22.12.2026
+wpisy mają potwory Lasu, Bagna i Dżungli (tabela niżej); koszt efektów Dżungli: `swiat/dzungla_pas_gra/README.md`.
 
 | Pole wpisu | Co robi |
 |---|---|
@@ -877,6 +877,30 @@ albo `aura`. Potwór z własnym wyglądem bierze scenkę tylko z `Choreografie.S
 Pasywki: scenki `pasywka_<id>` na starcie walki (`Sesja:efektyPasywek`); walki krain podają w odpowiedzi
 `umiejetnosciGracza` (`swiat/las_potwory/zrodla/SerwerPotworow.server.luau`). Filmy: `testy/film_umiejetnosci.py`, próba
 w prawdziwej walce: `testy/proba_pasywek_play.py`. Zasady wyglądu: skill `animacje-i-efekty`, `references/walka.md`.
+
+**Każdy potwór ma własne umiejętności (22.12.2026, polecenie Pawła).** Silnik dalej pożycza te same id, więc obrażenia, stany
+i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test `test_kazdy_potwor_ma_wlasne_umiejetnosci` pilnuje,
+że żadnej scenki ani nazwy nie dzielą dwa potwory ani potwór z graczem.
+
+| Potwór | Umiejętność silnika | Na ekranie | Scenka |
+|---|---|---|---|
+| Cierniowy Wilk | `rozszarpanie` | Thorn Maul | `ciernie`: pazury i krąg kolców jeżyny |
+| Leśny Troll | `ogluszajace_uderzenie` | Trunk Slam | `pien`: stempel ze słojami, drzazgi, czerwone grzyby |
+| Rechotek | `uderzenie_z_gory` | Belly Flop | `plask`: nadęte wole, plask, korona wody, liście lilii |
+| Bulgotnik | `bariera` | Bubble Shield | `banka`: mydlana bańka z kija (ozdoba `banka_candy`) |
+| Bulgotnik | `chmura_zarodnikow` | Will-o'-Wisps | `ogniki`: trzy duszki z kija |
+| Kłodokłap | `miazdzacy_cios` | Log Chomp | `klapa`: wielka kłodowa paszcza zatrzaskuje się na celu |
+| Ropucha z Chatką | `chmura_zarodnikow` | Chimney Smoke | `dym`: wąż sadzy z komina, żar |
+| Ropucha z Chatką | `uderzenie_z_gory` | House Drop | `chatka`: deski, dachówki, okienka |
+| Strażnik Topieli | `ogluszajace_uderzenie` | Mud Wave | `topiel`: fala błota, gejzer, pałki wodne |
+| Zwijogon | `rozszarpanie` | Tongue Lash | `jezyk`: język łapie cel i przyciąga kameleona |
+| Pancernik Ruin | `kamienna_skora` | Ancient Shell | `ruiny`: pasy pancerza zasuwają się nad grzbietem |
+| Wąż Stu Lian | `zatruta_strzala` | Venom Spit | `jad`: płatki kwiatu i pieniący się jad |
+| Skarabeusz | `kamienna_skora` | Beetle Shell | `pokrywy`: pokrywy skrzydeł zatrzaskują się za plecami |
+| Strażnik Klepsydry | `kamienna_skora` | Sands of Time | `klepsydra`: zegar na ziemi i klepsydra (ozdoba `zegar_candy`) |
+
+Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` stoją w `SCENKI_AKTORA`. `wlasnyLot = true` znaczy,
+że scenka sama rysuje lot chmury.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

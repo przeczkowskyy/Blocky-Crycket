@@ -421,7 +421,7 @@ class TestWalki(unittest.TestCase):
         silnik = {"zwijogon": ["skupienie", "rozszarpanie"], "gebokwiat": ["lodowy_pocisk"], "kokosowy_silacz": ["ciecie"],
                   "pancernik_ruin": ["kamienna_skora"], "waz_stu_lian": ["zatruta_strzala", "rozszarpanie"]}
         self.assertEqual({d["id"]: d["umiejetnosci"] for d in PRZ.przeciwnicy()}, silnik)
-        self.assertEqual(set(wa), set(silnik))
+        self.assertTrue(set(silnik) <= set(wa))   # od 22.12.2026 własne wpisy mają też Las i Bagno
         readme = czytaj(PAKIET, "README.md")
         proba = _modul("proba_play_dzungli_test", os.path.join(TU, "proba_play.py"))
         for gatunek, umiejetnosci in silnik.items():

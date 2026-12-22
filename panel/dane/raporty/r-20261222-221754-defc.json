@@ -1,0 +1,23 @@
+{
+ "id": "r-20261222-221754-defc",
+ "tytul": "Walka: każdy potwór ma własne umiejętności",
+ "opis_md": "**Każdy potwór ma teraz własne umiejętności, które pasują do jego budowy. Jest to w Studio, gracze zobaczą je dopiero po publikacji.**\n\n**14 nowych efektów, 13 nowych nazw**\n- **Las:** Thorn Maul (Wilk), Trunk Slam (Troll).\n- **Bagno:** Belly Flop (Rechotek), Bubble Shield i Will-o'-Wisps (Bulgotnik), Log Chomp (Kłodokłap), Chimney Smoke i House Drop (Ropucha z Chatką), Mud Wave (Strażnik Topieli).\n- **Dżungla:** Tongue Lash (Zwijogon), Ancient Shell (Pancernik), Venom Spit (Wąż, nazwa była już wcześniej).\n- **Pustynia:** Beetle Shell (Skarabeusz), Sands of Time (Strażnik Klepsydry).\n\nPozostałe potwory miały już własne umiejętności, więc zostały bez zmian. Nic się nie powtarza między 25 potworami i graczem.\n\n**Bez zmian:** siła ciosów, stany i czas tur.\n\n**Do oceny:** czy umiejętności pasują do potworów i czy któraś jest za słaba albo za mocna na ekranie.\n\n**Filmy:** pierwszy to Las i Bagno, drugi Dżungla i Pustynia.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T22:17:54+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Walka v2 — silnik, klasy i umiejętności.md",
+   "etykieta": "Notatka o walce"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}
