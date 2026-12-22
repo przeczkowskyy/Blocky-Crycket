@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót a2cf068b1b16.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót a9e540dc5a7f.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "a2cf068b1b16"
+D.skrot = "a9e540dc5a7f"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -948,6 +948,7 @@ D.klasy["mag"] = {
 				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
 				"gory_zwykly_kakao",
+				"gory_zwykly_pogodynka",
 				"gory_rzadki_zielarka",
 				"gory_epik_orzel",
 				"gory_legenda_burza",
@@ -3836,6 +3837,22 @@ D.przedmioty["gory_zwykly_kakao"] = {
 	},
 }
 D.przedmioty["gory_zwykly_kakao"].segmenty = {}
+D.przedmioty["gory_zwykly_pogodynka"] = {
+	nazwa = "Weathervane Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_zwykly_pogodynka",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -39.27, -70.71, 77.04 } },
+	},
+}
+D.przedmioty["gory_zwykly_pogodynka"].segmenty = {}
 D.przedmioty["gory_rzadki_zielarka"] = {
 	nazwa = "Edelweiss Staff",
 	slot = "Weapon",

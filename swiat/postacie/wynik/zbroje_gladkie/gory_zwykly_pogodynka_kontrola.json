@@ -1,0 +1,1389 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "elf": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "ork": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "demon": [
+   [
+    "gory_zwykly_pogodynka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_zwykly_pogodynka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [
+   [
+    "zamierzone",
+    "Head/Aureola 1",
+    "gory_zwykly_pogodynka_helm/Helm",
+    0.125
+   ],
+   [
+    "zamierzone",
+    "Head/Aureola 13",
+    "gory_zwykly_pogodynka_helm/Helm",
+    0.124
+   ]
+  ],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 0",
+    0.14,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 0",
+    0.138,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon pasek 1",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon srodek",
+    0.131,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "idle:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.125,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon pasek 2",
+    0.12,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.12,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon pasek",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.113,
+    "atak:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.111,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.107,
+    "idle:27"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.107,
+    "skok:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.105,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.104,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.103,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.102,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.102,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.096,
+    "idle:36"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.096,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.092,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 1",
+    0.092,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.085,
+    "chod:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.082,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon pasek 0",
+    0.08,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.075,
+    "atak:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.071,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "Tail/Ogon pasek",
+    0.071,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 1",
+    0.07,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.069,
+    "skok:0"
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon srodek",
+    0.131,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "idle:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.125,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.107,
+    "skok:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.105,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.102,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.102,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.096,
+    "idle:36"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.096,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.092,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.085,
+    "chod:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.071,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.069,
+    "skok:0"
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Ogon kepka 2",
+    0.145,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Lata reka",
+    0.134,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.125,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Ogon kepka 0",
+    0.122,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Lata bok L1",
+    0.121,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Ogon c",
+    0.119,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.115,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Lata reka",
+    0.108,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon b",
+    0.105,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon nasada",
+    0.103,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.102,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.102,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "TailTip/Ogon kepka 2",
+    0.101,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.098,
+    "idle:30"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.096,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "Head/Lata bok L1",
+    0.095,
+    "skok:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.091,
+    "idle:30"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.088,
+    "idle:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.088,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon c",
+    0.088,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.087,
+    "atak:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.087,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon c",
+    0.086,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.079,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon b",
+    0.075,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.074,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon b",
+    0.072,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.069,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon kepka 0",
+    0.066,
+    "chod:12"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Plomyk",
+    0.138,
+    "idle:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.125,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 1",
+    0.119,
+    "atak:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.117,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.115,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 0",
+    0.113,
+    "atak:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Plomyk",
+    0.108,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon nasada",
+    0.108,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.107,
+    "idle:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.107,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Plomyk",
+    0.105,
+    "idle:54"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.102,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.102,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Plomyk srodek",
+    0.101,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.099,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.096,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.096,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.094,
+    "idle:54"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.092,
+    "idle:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Plomyk jezyk 1",
+    0.09,
+    "idle:39"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.09,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.087,
+    "idle:30"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Plomyk jezyk 1",
+    0.087,
+    "skok:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Plomyk",
+    0.084,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.083,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Plomyk jezyk 0",
+    0.08,
+    "chod:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Runa 0",
+    0.08,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Plomyk srodek",
+    0.077,
+    "atak:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.071,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.069,
+    "skok:0"
+   ]
+  ],
+  "elf": [
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Kita czubek",
+    0.149,
+    "idle:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.146,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Kita",
+    0.137,
+    "idle:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon nasada",
+    0.134,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Kita zabek 2",
+    0.132,
+    "idle:27"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Kita",
+    0.131,
+    "idle:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Kita czubek",
+    0.128,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.125,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Kita czubek",
+    0.123,
+    "skok:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.122,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.102,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.102,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "TailTip/Kita czubek",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.096,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.093,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.093,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.086,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Kita zabek",
+    0.083,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Kita zabek",
+    0.078,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.077,
+    "idle:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "Tail/Ogon nasada",
+    0.074,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.069,
+    "skok:0"
+   ]
+  ],
+  "ork": [
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon pasek 1",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon srodek",
+    0.131,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "idle:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.125,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon pasek 2",
+    0.12,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "Tail/Ogon pasek",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.113,
+    "atak:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.111,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.107,
+    "idle:27"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.107,
+    "skok:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.105,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.104,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.103,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.102,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.102,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.096,
+    "idle:36"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.096,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Pas",
+    0.095,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.092,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.085,
+    "chod:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon pasek 0",
+    0.08,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.071,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "Tail/Ogon pasek",
+    0.071,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.069,
+    "skok:0"
+   ]
+  ],
+  "demon": [
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.122,
+    "chod:15"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_pogodynka_pas/Pas",
+    "TailTip/Grot ogona",
+    0.085,
+    "atak:24"
+   ],
+   [
+    "gory_zwykly_pogodynka_klata/Plaszcz_Dol",
+    "TailTip/Ogon srodek",
+    0.069,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_pogodynka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.067,
+    "chod:15"
+   ]
+  ]
+ },
+ "ruchome": {
+  "gory_zwykly_pogodynka_helm/Wiatrowskaz": {
+   "cialo": [
+    -0.141,
+    "polbog",
+    "Head/Aureola 13",
+    13.05
+   ],
+   "zbroja": [
+    0.012,
+    "gory_zwykly_pogodynka_helm/Helm",
+    31.93
+   ],
+   "klipy": [
+    -2.225,
+    "ork",
+    "LeftLowerArm/Futro przedramie",
+    "skok:9"
+   ]
+  }
+ }
+}

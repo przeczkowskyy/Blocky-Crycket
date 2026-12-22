@@ -2114,6 +2114,202 @@
    "ikona_roblox": "rbxassetid://131180201640128"
   },
   {
+   "id": "gory_zwykly_pogodynka_helm",
+   "nazwa": "Kapelusz z Wiatrowskazem",
+   "opis": "zbroja gładka Pogodynka (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2950,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 10,
+    "Intelligence": 12
+   },
+   "krok": {
+    "Constitution": 5,
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_pogodynka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_pogodynka_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_pogodynka_helm",
+   "nazwa_en": "Weather Wizard Weathervane Hat",
+   "rzadkosc": "common",
+   "set": "Pogodynka",
+   "set_en": "Weather Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://118664710360569"
+  },
+  {
+   "id": "gory_zwykly_pogodynka_klata",
+   "nazwa": "Peleryna w Słońca i Chmurki",
+   "opis": "zbroja gładka Pogodynka (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4250,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 23,
+    "Constitution": 10
+   },
+   "krok": {
+    "pancerz": 7,
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_pogodynka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_pogodynka_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_pogodynka_klata",
+   "nazwa_en": "Weather Wizard Sun and Cloud Raincoat",
+   "rzadkosc": "common",
+   "set": "Pogodynka",
+   "set_en": "Weather Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://117808761798536"
+  },
+  {
+   "id": "gory_zwykly_pogodynka_rekawice",
+   "nazwa": "Rękawice w Krople",
+   "opis": "zbroja gładka Pogodynka (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 12
+   },
+   "krok": {
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_pogodynka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_pogodynka_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_pogodynka_rekawice",
+   "nazwa_en": "Weather Wizard Raindrop Gloves",
+   "rzadkosc": "common",
+   "set": "Pogodynka",
+   "set_en": "Weather Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://121510130650665"
+  },
+  {
+   "id": "gory_zwykly_pogodynka_pas",
+   "nazwa": "Pas z Barometrem",
+   "opis": "zbroja gładka Pogodynka (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 2350,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 10,
+    "Strength": 10
+   },
+   "krok": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_pogodynka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_pogodynka_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_pogodynka_pas",
+   "nazwa_en": "Weather Wizard Barometer Belt",
+   "rzadkosc": "common",
+   "set": "Pogodynka",
+   "set_en": "Weather Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://135343057509656"
+  },
+  {
+   "id": "gory_zwykly_pogodynka_buty",
+   "nazwa": "Kalosze",
+   "opis": "zbroja gładka Pogodynka (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 12
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_pogodynka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_pogodynka_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_pogodynka_buty",
+   "nazwa_en": "Weather Wizard Rain Boots",
+   "rzadkosc": "common",
+   "set": "Pogodynka",
+   "set_en": "Weather Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://98548633276240"
+  },
+  {
    "id": "gory_rzadki_zielarka_helm",
    "nazwa": "Kapelusz z Szarotką",
    "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

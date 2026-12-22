@@ -396,6 +396,13 @@ return {
 			{ id = "gory_zwykly_kakao_pas", nazwa = "Hot Cocoa Wizard Mug Belt", slot = "Belt" },
 			{ id = "gory_zwykly_kakao_buty", nazwa = "Hot Cocoa Wizard Wool Socks", slot = "Boots" },
 		} },
+		{ id = "gory_zwykly_pogodynka", nazwa = "Weather Wizard", klasa = "Mage", kraina = "gory", rzadkosc = "common", poziom = 43, przedmioty = {
+			{ id = "gory_zwykly_pogodynka_helm", nazwa = "Weather Wizard Weathervane Hat", slot = "Helmet" },
+			{ id = "gory_zwykly_pogodynka_klata", nazwa = "Weather Wizard Sun and Cloud Raincoat", slot = "Chest" },
+			{ id = "gory_zwykly_pogodynka_rekawice", nazwa = "Weather Wizard Raindrop Gloves", slot = "Gloves" },
+			{ id = "gory_zwykly_pogodynka_pas", nazwa = "Weather Wizard Barometer Belt", slot = "Belt" },
+			{ id = "gory_zwykly_pogodynka_buty", nazwa = "Weather Wizard Rain Boots", slot = "Boots" },
+		} },
 		{ id = "gory_rzadki_ratownik", nazwa = "Summit Rescuer", klasa = "Warrior", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
 			{ id = "gory_rzadki_ratownik_helm", nazwa = "Summit Rescue Headlamp Helmet", slot = "Helmet" },
 			{ id = "gory_rzadki_ratownik_klata", nazwa = "Summit Rescue Paw Jacket", slot = "Chest" },

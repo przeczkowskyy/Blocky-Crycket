@@ -1,0 +1,22 @@
+{
+ "gory_zwykly_pogodynka_helm": {
+  "Helm": 2652,
+  "Wiatrowskaz": 848
+ },
+ "gory_zwykly_pogodynka_klata": {
+  "Klata": 2804,
+  "Plaszcz_Dol": 952,
+  "Rekaw_Gora": 180,
+  "Rekaw": 566
+ },
+ "gory_zwykly_pogodynka_rekawice": {
+  "Rekawica": 1612
+ },
+ "gory_zwykly_pogodynka_pas": {
+  "Pas": 1704
+ },
+ "gory_zwykly_pogodynka_buty": {
+  "But_Golen": 372,
+  "But_Stopa": 1218
+ }
+}

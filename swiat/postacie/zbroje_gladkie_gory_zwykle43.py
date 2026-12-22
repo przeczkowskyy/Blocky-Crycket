@@ -11,6 +11,11 @@ Trzy ubrania z hal, prostsze od rzadkich (1–2 motywy na część, bez świecen
 - Pogodynka (Mag): kapelusz z zagiętym czubkiem i wiatrowskazem (obraca się), żółta peleryna w słońca i chmurki,
   rękawice w krople, pas z barometrem i parasolką, kalosze.
 
+Nowe bryły (do użycia dalej): oslona (pierścienie na podanych wysokościach), rondo (wygięty arkusz ronda z lamówką), piorko
+(ponacinane pióro), runo / pierscien_runa (falista lamówka z runa), muszelka, klamra, glowka (główka kapelusza z zagięciem),
+gwiazda, zygzak, prazki (haft i ściągacz dzianiny), pierscien_skory, krazek, chmurka, slonko, kropla (naszywki na
+powierzchni), na_scianie (miejsce naszywki na wygiętym lofcie), kogut (mały kogut z wiatrowskazu).
+
 Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_zwykly_baca (tak samo _jodlujacy i _pogodynka)
 """
 import math
@@ -21,8 +26,8 @@ from swiat.postacie import zbroje_gladkie_szablony as SZ
 from swiat.postacie.zbroje_gladkie_gory_epickie import SZP, _pas_po, _uklad, po_lamanej
 from swiat.postacie.zbroje_gladkie_gory_legendy import (Obwod, Oslona, OslonaX, _arkusz, _dod, _il, _jedn, _na, _pole, _przod, _rozn,
                                                         dzwonek, klebek, kosmyk, plyta, splot_jodelka, sznur, uszko)
-from swiat.postacie.zbroje_gladkie_gory_rzadkie import (Skos, _kolnierz, _na_przod, _pas_skorzany, _petla, blask, kwiatek, oczko, pasek, platek, ramka,
-                                                        szarotka)
+from swiat.postacie.zbroje_gladkie_gory_rzadkie import (KLATA_KW, Skos, _kolnierz, _na_przod, _pas_skorzany, _petla, _zagesc, blask, kwiatek, oczko,
+                                                        pasek, platek, ramka, szarotka)
 from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, _s
 from swiat.postacie.zbroje_gladkie_pustynia import ZestawZwykly
 
@@ -630,7 +635,370 @@ def jodlujacy_buty():
 def jodlujacy():
     return J_.zestaw("Zwiadowca, Góry", [jodlujacy_helm(), jodlujacy_klata(), jodlujacy_rekawice(), jodlujacy_pas(), jodlujacy_buty()])
 
-ZWYKLE43 = {"gory_zwykly_baca": baca, "gory_zwykly_jodlujacy": jodlujacy}
+
+# =========================================================================== bryły Pogodynki (wspólne)
+def krazek(S, p, nrm, a, b, ton, bok=None, gr=0.040, segm=8, obrot=0.0, wierzch=0.80, spod=0.030, plaski=False):
+    """Pulchny owal naszywki na powierzchni: `bok` = ton dolnej krawędzi, `plaski` = tańszy, bez fazy."""
+    N, A, B = _uklad(nrm)
+    k = math.radians(obrot)
+    A = _dod(tuple(v * math.cos(k) for v in A), B, math.sin(k))
+    h, r = ([-spod, gr], [1.0, 0.90]) if plaski else ([-spod, gr * 0.55, gr], [0.96, 1.0, wierzch])
+    return loft(S, [_dod(p, N, v) for v in h], [a * v for v in r], [b * v for v in r], ton, n=2.0, segm=segm, szer=A, konce=SZP, bez_decymacji=True,
+                tony=[{"ny": [-1.01, -0.45], "ton": bok}] if bok else [])
+
+
+CHMURA = ((0.02, -0.26, 0.84, 0.27), (-0.62, -0.08, 0.36, 0.33), (0.40, 0.00, 0.44, 0.38), (-0.12, 0.18, 0.46, 0.45))
+SZWY_CHMURY = ((-0.98, -0.06, 176), (-0.52, 0.42, 122), (0.02, 0.63, 84), (0.72, 0.34, 40), (0.50, -0.50, -80), (-0.46, -0.50, -100))
+
+
+def chmurka(S, na, w, gr=0.040, tony=("w", "wd"), szwy=None, segm=9, plaski=False):
+    """Naszyta biała chmurka z pulchnych krążków: na(u, v) → (punkt, normalna) na powierzchni (u w prawo, v w górę, w studach
+    od środka), w = pół szerokości, `szwy` = ton krótkich ściegów dookoła brzegu."""
+    cz = []
+    for i, (u, v, a, b) in enumerate(CHMURA):
+        p, n = na(u * w, v * w)
+        cz.append(krazek(S, p, n, a * w, b * w, tony[0] if i else tony[1], tony[1], gr=gr * (1.0 + 0.16 * i), segm=segm, plaski=plaski and not i, wierzch=0.66))
+    if szwy:
+        for u, v, k in SZWY_CHMURY:
+            c, s = math.cos(math.radians(k)), math.sin(math.radians(k))
+            pts = []
+            for d, h in ((-0.06, gr * 0.9), (0.15, 0.004)):
+                p, n = na((u + c * d) * w, (v + s * d) * w)
+                pts.append(_dod(p, n, h))
+            cz.append(loft(S, pts, 0.011, 0.011, szwy, n=2.0, segm=4, konce=SZP, bez_decymacji=True))
+    return cz
+
+
+def na_scianie(P, aa, bb, nn, segm):
+    """Miejsca na przedniej ścianie wygiętego lofta (kapelusz z opadającym czubkiem): na_w(x0, y0) → na(u, v) → (punkt,
+    normalna). Pierścienie stoją prostopadle do osi jak w `loft`, więc naszywka leży na bryle także tam, gdzie oś się kładzie."""
+    G, A = [], (1.0, 0.0, 0.0)
+    for i, c in enumerate(P):
+        T = _jedn(_rozn(P[min(i + 1, len(P) - 1)], P[max(i - 1, 0)]))
+        A = _jedn(_dod(A, T, -sum(A[q] * T[q] for q in range(3))))        # transport równoległy jak w `loft`
+        B = _il(T, A)
+        B = B if B[2] > 0 else tuple(-v for v in B)
+        G.append([])
+        for j in range(segm // 2 + 1):
+            k = 2 * math.pi * j / segm
+            co, si = (math.copysign(abs(v) ** (2.0 / nn[i]), v) for v in (math.cos(k), max(0.0, math.sin(k))))
+            G[-1].append(_dod(_dod(c, A, aa[i] * co), B, bb[i] * si))
+    TR = [t for i in range(len(G) - 1) for j in range(segm // 2) for t in ((G[i][j], G[i][j + 1], G[i + 1][j]), (G[i + 1][j], G[i][j + 1], G[i + 1][j + 1]))]
+
+    def z_na(x, y):
+        naj = None
+        for a, b, c in TR:
+            m = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+            if abs(m) < 1e-9:
+                continue
+            u = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y - a[1])) / m
+            v = ((b[0] - a[0]) * (y - a[1]) - (x - a[0]) * (b[1] - a[1])) / m
+            if u >= -1e-6 and v >= -1e-6 and u + v <= 1 + 1e-6:
+                z = a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2])
+                naj = z if naj is None else max(naj, z)
+        assert naj is not None, (x, y)
+        return x, y, naj
+
+    def na_w(x0, y0):
+        def na(u, v, e=0.05):
+            x, y = x0 + u, y0 + v
+            return z_na(x, y), _jedn(_il(_rozn(z_na(x + e, y), z_na(x - e, y)), _rozn(z_na(x, y + e), z_na(x, y - e))))
+        return na
+    return na_w
+
+
+def slonko(S, na, r, tony, gr=0.034, ile=8, obrot=0.0, segm=12):
+    """Naszyte słońce: okrągła tarcza i trójkątne promienie; tony = (tarcza, blik, promień, cień promienia)."""
+    ton, blik, pr, prd = tony
+    cz = []
+    for i in range(ile):
+        k = math.radians(obrot + 360.0 * i / ile)
+        (p, n), (q, m) = na(r * 0.58 * math.cos(k), r * 0.58 * math.sin(k)), na(r * math.cos(k), r * math.sin(k))
+        cz.append(loft(S, [_dod(p, n, 0.002), _dod(q, m, 0.002)], [r * 0.27, r * 0.03], [gr * 0.85, gr * 0.5], pr, n=2.0, segm=4, szer=_il(n, _rozn(q, p)), konce=SZP, bez_decymacji=True,
+                       tony=[{"ny": [-1.01, -0.5], "ton": prd}]))
+    p, n = na(0.0, 0.0)
+    cz.append(krazek(S, p, n, r * 0.66, r * 0.66, ton, pr, gr=gr * 1.35, segm=segm))
+    p, n = na(-r * 0.20, r * 0.24)
+    cz.append(blask(S, _dod(p, n, gr * 1.35), n, r * 0.20, r * 0.10, blik, obrot=28, gr=0.006, segm=6, wpust=0.02))
+    return cz
+
+
+def kropla(S, p, nrm, dl, ton, w=0.30, gr=0.014, segm=5):
+    """Kropla deszczu: okrągły dół i szpic u góry, płasko na powierzchni."""
+    N, _A, B = _uklad(nrm)
+    return loft(S, [_dod(p, B, dl * u) for u in (-0.46, -0.30, 0.02, 0.54)], [w * dl * v for v in (0.45, 1.0, 0.80, 0.06)], [gr * v for v in (0.7, 1.0, 1.0, 0.6)], ton, n=2.0, segm=segm, szer=_il(B, N),
+                konce=SZP, bez_decymacji=True)
+
+
+def kogut(S, p, K, tony, ciemny):
+    """Mały złoty kogut bokiem do kamery (dziób w +X), p = miejsce nogi, K = wysokość: tułów, szyja z głową, trzy sierpy ogona,
+    grzebień, korale, dziób, skrzydła i oczy z obu stron."""
+    t, j, d = tony
+    q = lambda x, y, z=0.0: (p[0] + x * K, p[1] + y * K, p[2] + z * K)                                # noqa: E731
+    TT = [{"ny": [0.45, 1.01], "ton": j}, {"ny": [-1.01, -0.45], "ton": d}]
+    cz = [loft(S, [q(0, -0.02), q(0, 0.14)], 0.055 * K, 0.055 * K, d, n=2.0, segm=6, konce=SZP, bez_decymacji=True),
+          loft(S, [q(-0.30, 0.42), q(-0.22, 0.36), q(0.0, 0.29), q(0.18, 0.33), q(0.27, 0.42)], [0.06 * K, 0.135 * K, 0.200 * K, 0.170 * K, 0.07 * K], [0.05 * K, 0.115 * K, 0.165 * K, 0.140 * K, 0.06 * K], t,
+               n=2.0, segm=10, szer=(0, 1, 0), konce=SZP, bez_decymacji=True, tony=TT),
+          loft(S, [q(0.13, 0.36), q(0.20, 0.52), q(0.245, 0.68), q(0.255, 0.80), q(0.25, 0.87)], [0.185 * K, 0.145 * K, 0.112 * K, 0.105 * K, 0.05 * K], [0.150 * K, 0.120 * K, 0.095 * K, 0.090 * K, 0.04 * K], t,
+               n=2.0, segm=9, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"n": [-0.8, 0.3, 0.5, 0.75], "ton": j}, {"ny": [-1.01, -0.5], "ton": d}]),
+          loft(S, [q(0.32, 0.775), q(0.49, 0.735)], [0.060 * K, 0.010 * K], [0.050 * K, 0.010 * K], d, n=2.0, segm=5, szer=(0, 1, 0), konce=SZP, bez_decymacji=True),
+          loft(S, [q(0.345, 0.72), q(0.355, 0.62), q(0.345, 0.55)], [0.035 * K, 0.052 * K, 0.02 * K], 0.035 * K, d, n=2.0, segm=5, szer=(1, 0, 0), konce=SZP, bez_decymacji=True)]
+    for pts, w in ((((-0.18, 0.40), (-0.30, 0.66), (-0.45, 0.84), (-0.62, 0.80), (-0.70, 0.62)), 0.105), (((-0.22, 0.38), (-0.38, 0.55), (-0.52, 0.60), (-0.63, 0.50), (-0.66, 0.38)), 0.098),
+                   (((-0.24, 0.32), (-0.38, 0.38), (-0.50, 0.36), (-0.56, 0.24)), 0.082)):
+        m = len(pts)
+        cz.append(loft(S, [q(x, y) for x, y in pts], [w * K * v for v in ([0.85, 1.0, 1.05, 0.9, 0.12] if m == 5 else [0.9, 1.0, 0.95, 0.12])], [0.085 * K] * (m - 1) + [0.02 * K], t, n=2.0, segm=7,
+                       szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=TT))
+    for x, y, r in ((0.175, 0.905, 0.055), (0.255, 0.945, 0.066), (0.335, 0.900, 0.052)):
+        cz.append(klebek(S, q(x, y), r * K, (j, t, t, d), (0.85, 1.25, 0.72), segm=6, n=4))
+    for zn in (1, -1):
+        cz.append(loft(S, [q(0.13, 0.36, 0.165 * zn), q(-0.02, 0.33, 0.190 * zn), q(-0.20, 0.36, 0.150 * zn)], [0.05 * K, 0.105 * K, 0.02 * K], [0.02 * K, 0.040 * K, 0.02 * K], j, n=2.0, segm=6, szer=(0, 1, 0),
+                       konce=SZP, bez_decymacji=True, tony=[{"ny": [-1.01, -0.3], "ton": d}]))
+        cz.append(kula(S, q(0.285, 0.775, 0.080 * zn), 0.024 * K, ciemny, segm=5, n=3, bez_decymacji=True))
+    return cz
+
+
+# =========================================================================== POGODYNKA (Mag, Góry, zwykły Lv 43)
+# Błękitny kapelusz czarodzieja z opadającym czubkiem, na którym siedzi złoty kogut na strzałce (obraca się); żółta lamówka
+# i spód ronda, naszyta chmurka i słońce; żółty płaszcz przeciwdeszczowy z błękitnym kołnierzem, złotymi guzikami i łatami;
+# błękitne rękawice w krople; granatowy pas z barometrem i parasolką; żółte kalosze na błękitnej podeszwie z chmurką.
+# Broń: Kostur-Wiatrowskaz.
+PP = {"a": "58ADE3", "aj": "8CCBF2", "ad": "3F86C0", "ac": "2F6699", "as": "D8F0FC",                   # błękit
+      "z": "FFBE34", "zj": "FFDC74", "zd": "E8932A", "zc": "B9622A",                                  # żółty płaszcz (cieplejszy niż na ikonie)
+      "y": "E9A23C", "yj": "FFD98C", "yd": "B56C2C", "yc": "6E3A2C", "v": "F9B53E", "vj": "FFE49C", "vd": "C87B30",        # złoto, jaśniejsze na koguta
+      "o": "FF8A35", "oj": "FFC27A", "od": "E2582C", "q": "FFC83A", "qj": "FFF0B0", "qd": "F28A2E",     # słońca
+      "w": "FFFFFF", "wd": "CFDCEC", "c": "3A4468",                                                  # chmurki i ściegi
+      "n": "454C86", "nj": "646DAE", "nd": "343A6A", "nc": "292C52",                                  # granat pasa
+      "k": "FFF4D0", "kd": "E4B270", "r": "D9403A", "s": "7C8798", "u": "F0AFA6"}                                    # tarcza, wskazówka, okucie
+P_ = ZestawZwykly("gory_zwykly_pogodynka", "Pogodynka", "mag", _arkusz("gory_zwykly_pogodynka"), PP, "FFFFFF", "FFFFFF", uszy="a")
+
+
+def pogodynka_helm():
+    """Kapelusz: szeroki stożek przegięty w lewo kota, na końcu czubka maszt z wiatrowskazem; faliste rondo z żółtym spodem
+    i grubą żółtą lamówką; na przodzie naszyta chmurka i słońce."""
+    S, SW = "Helm", "Wiatrowskaz"
+    kr = po_lamanej([(0.0, 3.06, 0.0), (0.0, 3.25, 0.0), (0.0, 3.60, -0.02), (0.02, 3.95, -0.06), (0.07, 4.26, -0.09), (0.22, 4.47, -0.08), (0.45, 4.48, -0.04), (0.66, 4.33, 0.0),
+                     (0.86, 4.27, 0.03), (1.02, 4.36, 0.04), (1.08, 4.52, 0.04)])
+    us = (0.0, 0.055, 0.12, 0.23, 0.34, 0.45, 0.545, 0.62, 0.69, 0.77, 0.85, 0.93, 1.0)
+    aa = (1.05, 1.045, 0.985, 0.840, 0.700, 0.575, 0.470, 0.385, 0.315, 0.255, 0.205, 0.160, 0.095)
+    bb = (0.97, 0.965, 0.905, 0.780, 0.660, 0.550, 0.455, 0.375, 0.310, 0.255, 0.205, 0.160, 0.095)
+    nn = (4.0, 4.0, 3.6, 2.9, 2.5, 2.3, 2.2, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0)
+    P, aa, bb, nn = _zagesc([kr(u) for u in us], (aa, bb, nn), 2, od=2)
+    cz = [loft(S, P, aa, bb, "a", n=nn, segm=22, szer=(1, 0, 0), konce=SZP, bez_decymacji=True,
+               tony=[{"ny": [-1.01, -0.10], "ton": "ad"}, {"y": [3.0, 3.085], "ton": "zd"}])]
+
+    na_w = na_scianie(P, aa, bb, nn, 22)
+    # rondo: żółty spód, gruba lamówka, przód uniesiony, prawa strona węższa (głowica kostura)
+    MR = 32
+    mid, polw, brzeg = [], [], []
+    for i in range(MR + 1):
+        k = 2 * math.pi * i / MR
+        co, si = math.cos(k), math.sin(k)
+        rx, rz = (1.58 if co > 0 else 1.24), (1.36 if si > 0 else 1.46)
+        y = 3.170 + 0.062 * si - 0.055 * math.cos(2 * k) - 0.030 * co + 0.040 * math.sin(3 * k - 0.6)
+        ro, ri = (rx * co, rz * si), (0.90 * co, 0.82 * si)
+        mid.append(((ro[0] + ri[0]) / 2, y, (ro[1] + ri[1]) / 2))
+        polw.append(math.hypot(ro[0] - ri[0], ro[1] - ri[1]) / 2)
+        brzeg.append((ro[0], y - 0.045 * math.hypot(ro[0] - ri[0], ro[1] - ri[1]), ro[1]))
+    cz.append(loft(S, mid, polw, 0.048, "a", n=2.6, segm=8, szer=(1, -0.09, 0), konce=SZP, bez_decymacji=True, tony=[{"kat": [180, 360], "ton": "zd"}]))
+    cz.append(loft(S, brzeg, 0.066, 0.064, "z", n=2.2, segm=6, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.35, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.5], "ton": "zd"}]))
+    # chmurka, słońce, połysk
+    cz += chmurka(S, na_w(-0.20, 3.660), 0.320, gr=0.050, szwy="c", segm=9)
+    cz += slonko(S, na_w(0.300, 3.950), 0.225, ("q", "qj", "qd", "od"), gr=0.038, obrot=10)
+    for x, y, a, b, o in ((-0.330, 4.060, 0.040, 0.135, -20), (-0.235, 4.285, 0.030, 0.044, -24)):
+        p, n = na_w(x, y)(0, 0)
+        cz.append(blask(S, p, n, a, b, "as", obrot=o, gr=0.012))
+    # maszt i wiatrowskaz: strzała z lotkami, na niej kogut
+    M = kr(1.0)
+    cz.append(kula(S, _dod(M, (0, 0.050, 0)), 0.088, "y", skala=(1.0, 0.75, 1.0), segm=9, n=5, bez_decymacji=True, tony=[{"ny": [0.35, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.3], "ton": "yd"}]))
+    YA = M[1] + 0.235
+    TT = [{"ny": [0.4, 1.01], "ton": "vj"}, {"ny": [-1.01, -0.4], "ton": "vd"}]
+    w = lambda x, y=0.0, z=0.0: (M[0] + x, YA + y, M[2] + z)                                          # noqa: E731
+    cz.append(loft(SW, [w(0, -0.170), w(0, 0.050)], 0.030, 0.030, "v", n=2.0, segm=6, konce=SZP, bez_decymacji=True, tony=[{"n": [-0.6, 0, 0.8, 0.6], "ton": "vj"}]))
+    cz.append(loft(SW, [w(-0.36), w(0.33)], 0.029, 0.029, "v", n=2.0, segm=6, szer=(0, 1, 0), konce=SZP, bez_decymacji=True, tony=TT))
+    cz.append(loft(SW, [w(0.27), w(0.30), w(0.46)], [0.070, 0.100, 0.008], [0.030, 0.038, 0.012], "v", n=2.0, segm=4, szer=(0, 1, 0), konce=SZP, bez_decymacji=True, tony=TT))
+    for zn in (1, -1):
+        for x in (-0.36, -0.285, -0.210):
+            cz.append(loft(SW, [w(x, 0.018 * zn), w(x - 0.065, 0.100 * zn)], [0.030, 0.030], 0.018, "v" if zn > 0 else "vd", n=3.0, segm=4, szer=(1, 0, 0), konce=SZP, bez_decymacji=True,
+                           tony=[{"ny": [0.4, 1.01], "ton": "vj"}]))
+    cz += kogut(SW, w(0.0, 0.020), 0.620, tr("v"), "yc")
+    siatki = {S: _s("Head", 5000), SW: dict(_s("Head", 1000), ruch=ZG.ruch(w(0.0), (0, 1, 0), kat=32.0, okres=4.6, bieg_kat=52.0, bieg_okres=1.5))}
+    return P_.rzecz("helm", "Kapelusz z Wiatrowskazem", "Weather Wizard Weathervane Hat", _pole(0), siatki, cz, {}, {}, None, glowna=S, uszy=P_.uszy, okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
+
+
+def pogodynka_klata():
+    """Żółty płaszcz przeciwdeszczowy: wielki błękitny kołnierz z patką na złoty guzik, rozcięcie z pomarańczowym wnętrzem, złote
+    guziki i dziurki, naszyte chmurki i słońce, przeszycie nad rąbkiem; na rękawach po chmurce."""
+    S, SD, SG, SR = "Klata", "Plaszcz_Dol", "Rekaw_Gora", "Rekaw"
+    O = oslona([0.860, 0.875, 1.05, 1.25, 1.48, 1.70, 1.87], [0.828, 0.842, 0.842, 0.838, 0.832, 0.810, 0.700], [0.710, 0.724, 0.724, 0.722, 0.715, 0.680, 0.575], [6.0, 6.0, 5.4, 4.8, 4.0, 3.6, 3.2], C=0.012)
+    D = oslona([0.455, 0.474, 0.582, 0.640, 0.690, 0.780, 0.880], [0.915, 0.932, 0.886, 0.840, 0.800, 0.790, 0.760], [0.865, 0.880, 0.836, 0.785, 0.705, 0.690, 0.650], [4.2, 4.2, 4.7, 5.2, 6.0, 6.0, 6.0],
+               C=-0.012)
+    JC = [{"ny": [0.45, 1.01], "ton": "zj"}, {"kat": [314, 345], "ton": "zd"}, {"ny": [-1.01, -0.5], "ton": "zd"}]
+    cz = [O.bryla(S, "z", JC, segm=26, konce=SZP), D.bryla(SD, "z", JC + [{"ny": [-1.01, -0.6], "ton": "zc"}], segm=26, konce=SZP)]
+
+    def brzeg(y):
+        return 0.014 + 0.175 * (max(0.0, 1.42 - y) / 0.96) ** 1.15
+    for siatka, Q, ys in ((S, O, (1.46, 1.28, 1.05, 0.87)), (SD, D, (0.70, 0.62, 0.55, 0.462))):
+        cz.append(loft(siatka, [_przod(Q, 0.0, y, 0.004) for y in ys], [brzeg(y) for y in ys], 0.016, "zc", n=4.0, segm=6, szer=(1, 0, 0), konce=SZP, bez_decymacji=True))
+        for zn in (1, -1):                                           # brzegi pół płaszcza
+            cz.append(loft(siatka, [_przod(Q, (brzeg(y) + 0.022) * zn, y, 0.012) for y in ys], 0.030, 0.028, "z", n=3.0, segm=6, szer=(1, 0, 0), konce=SZP, bez_decymacji=True,
+                           tony=[{"kat": [0, 60] if zn > 0 else [120, 180], "ton": "zd"}, {"kat": [60, 180] if zn > 0 else [0, 120], "ton": "zj"}]))
+    # guziki po lewej, dziurki po prawej
+    na = _na_przod(O)
+    for y in (1.330, 1.165, 1.000):
+        p, n = na(brzeg(y) + 0.135, y)
+        cz.append(krazek(S, p, n, 0.088, 0.088, "zd", gr=0.012, segm=10, plaski=True))
+        cz.append(krazek(S, p, n, 0.072, 0.072, "y", "yd", gr=0.050, segm=10, wierzch=0.72))
+        cz.append(blask(S, _dod(p, n, 0.050), _jedn(_dod(n, (-0.2, 0.3, 0))), 0.026, 0.020, "yj", gr=0.008, segm=6, wpust=0.02))
+        cz.append(loft(S, [_przod(O, -brzeg(y) - x, y, 0.004) for x in (0.085, 0.175)], 0.013, 0.012, "zc", n=2.4, segm=4, szer=(0, 1, 0), konce=SZP, bez_decymacji=True))
+    p, n = _na_przod(D)(0.300, 0.590)
+    cz.append(krazek(SD, p, n, 0.088, 0.088, "zd", gr=0.012, segm=10, plaski=True))
+    cz.append(krazek(SD, p, n, 0.072, 0.072, "y", "yd", gr=0.050, segm=10, wierzch=0.72))
+    # łaty: chmurka i słońce z przodu, chmurka na plecach
+    od = lambda f, x0, y0, zn=1: (lambda u, v: f(x0 + u * zn, y0 + v))                               # noqa: E731
+    cz += chmurka(S, od(na, -0.500, 1.120), 0.235, gr=0.036, szwy="c")
+    cz += slonko(S, od(na, 0.560, 1.190), 0.185, ("o", "oj", "od", "od"), gr=0.032, obrot=12, segm=10)
+    cz += chmurka(S, od(_na_przod(O, True), 0.10, 1.250, -1), 0.300, gr=0.036, szwy="c")
+    # przeszycie nad rąbkiem i fałdy dołu
+    ob = Obwod(D, 0.545)
+    cz.append(loft(SD, [ob.punkt(ob.L * (0.545 + 0.910 * i / 24.0), 0.002, 0.545) for i in range(25)], 0.011, 0.012, "zd", n=2.0, segm=4, szer=(0, 1, 0), konce=SZP, bez_decymacji=True))
+    for kat, t in ((318, "zd"), (222, "zj"), (62, "zd"), (118, "zj")):
+        cz.append(loft(SD, [_na(D, kat, y, w)[0] for y, w in ((0.700, 0.0), (0.640, 0.012), (0.572, 0.016))], [0.020, 0.040, 0.054], [0.010, 0.020, 0.024], t, n=2.0, segm=6, szer=(1, 0, 0), konce=SZP,
+                       bez_decymacji=True))
+    # wykładany kołnierz: szeroki pas materiału dookoła barków, z przodu dwa kanciaste rogi
+    kr = po_lamanej([(0.150, 1.560, 0.885), (0.36, 1.605, 0.905), (0.66, 1.692, 0.822), (0.925, 1.765, 0.515), (1.020, 1.788, 0.08), (0.965, 1.792, -0.415), (0.735, 1.792, -0.752), (0.38, 1.792, -0.875),
+                     (0.0, 1.792, -0.890)])
+    PT = [i / 13.0 for i in range(14)]
+    hh = [0.200 - 0.060 * min(1.0, u / 0.28) for u in PT]
+    for zn in (1, -1):
+        L = [(p[0] * zn, p[1], p[2]) for p in (kr(u) for u in PT)]
+        cz.append(loft(S, L, hh, 0.056, "a", n=3.4, segm=8, szer=(0, 0.90, -0.42), konce=SZP, bez_decymacji=True,
+                       tony=[{"kat": [0.1, 44.9], "ton": "aj"}, {"kat": [315.1, 359.9], "ton": "aj"}, {"kat": [135.1, 224.9], "ton": "ad"}]))
+    ks = po_lamanej([(0.070, 1.655, 0.815), (0.30, 1.712, 0.850), (0.62, 1.785, 0.800), (0.87, 1.845, 0.52), (0.95, 1.872, 0.08), (0.90, 1.882, -0.38), (0.68, 1.882, -0.69), (0.36, 1.882, -0.80),
+                     (0.0, 1.882, -0.815)])
+    for zn in (1, -1):                                               # stójka: miękki wałek nad wyłogiem
+        L = [(p[0] * zn, p[1], p[2]) for p in (ks(i / 11.0) for i in range(12))]
+        cz.append(loft(S, L, [0.075 + 0.065 * min(1.0, i / 4.0) for i in range(12)], [0.045] + [0.070] * 11, "a", n=2.4, segm=8, szer=(0, 1, 0), konce=SZP, bez_decymacji=True,
+                       tony=[{"kat": [0.1, 44.9], "ton": "aj"}, {"kat": [315.1, 359.9], "ton": "aj"}, {"kat": [135.1, 224.9], "ton": "ad"}]))
+    # patka z guzikiem
+    cz.append(pasek(S, [(-0.235, 1.585, 0.900), (-0.10, 1.572, 0.935), (0.06, 1.568, 0.942), (0.205, 1.578, 0.930)], (0, 1, 0), [0.058, 0.060, 0.062, 0.050], 0.040, ("a", "aj", "ad"), segm=8))
+    K = (0.085, 1.570, 0.975)
+    cz.append(krazek(S, K, (0, 0.05, 1), 0.060, 0.060, "y", "yd", gr=0.046, segm=10, wierzch=0.72))
+    cz.append(blask(S, _dod(K, (-0.010, 0.012, 0.046)), (-0.2, 0.3, 1), 0.022, 0.017, "yj", gr=0.008, segm=6, wpust=0.02))
+    # rękawy
+    G = oslona([1.38, 1.40, 1.62, 1.80, 1.90], [0.340, 0.365, 0.360, 0.335, 0.24], [0.340, 0.365, 0.360, 0.335, 0.24], 2.6, X=0.86)
+    cz.append(G.bryla(SG, "z", [{"ny": [0.45, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.5], "ton": "zd"}], segm=18, konce=SZP))
+    R = oslona([1.095, 1.118, 1.242, 1.330, 1.480, 1.500], [0.382, 0.412, 0.390, 0.368, 0.345, 0.28], [0.382, 0.412, 0.390, 0.368, 0.345, 0.28], 2.6, X=0.86)
+    cz.append(R.bryla(SR, "z", [{"kat": [195, 228], "ton": "zj"}, {"kat": [20, 60], "ton": "zd"}, {"ny": [-1.01, -0.8], "ton": "zc"}], segm=18, konce=SZP))
+    cz.append(_pas_po(SR, R, 1.175, 19, 0.012, 0.012, 0.002, "zd", [], n=2.0, segm=4))
+    cz += chmurka(SR, lambda u, v: _na(R, 292 + math.degrees(u / 0.375), 1.325 + v), 0.165, gr=0.032, szwy=None, plaski=True)
+    return P_.rzecz("klata", "Peleryna w Słońca i Chmurki", "Weather Wizard Sun and Cloud Raincoat", _pole(1),
+                    {S: _s("UpperTorso", 5000), SD: _s("LowerTorso", 1400), SG: _s("LeftUpperArm", 400, para="x"), SR: _s("LeftLowerArm", 700, para="x")}, cz, {}, {}, None, **KLATA_KW)
+
+
+def pogodynka_rekawice():
+    """Błękitne rękawice w krople deszczu: trzy pękate palce, kciuki po obu stronach i gładki żółty mankiet."""
+    S = "Rekawica"
+    O = oslona([0.585, 0.660, 0.800, 0.900, 0.965, 1.010], [0.23, 0.316, 0.346, 0.330, 0.306, 0.29], [0.22, 0.300, 0.330, 0.318, 0.298, 0.28], 2.6, X=RX, C=0.010)
+    cz = [O.bryla(S, "a", [{"kat": [195, 225], "ton": "aj"}, {"kat": [315, 345], "ton": "ad"}], segm=18, konce=SZP)]
+    for dx, r, y, z in ((-0.205, 0.142, 0.690, 0.190), (0.0, 0.156, 0.665, 0.225), (0.205, 0.142, 0.690, 0.190)):
+        c = (RX + dx, y, z)
+        cz.append(klebek(S, c, r, ("aj", "a", "a", "ad"), (0.98, 1.30, 1.05), segm=12, n=7))
+        cz.append(blask(S, _dod(c, (-r * 0.36, r * 0.62, r * 0.80)), (-0.40, 0.52, 0.9), 0.022, 0.042, "as", obrot=-14, gr=0.008, segm=6))
+    for zn in (1, -1):
+        cz.append(klebek(S, (RX + 0.330 * zn, 0.800, 0.075), 0.130, ("aj", "a", "a", "ad"), (0.84, 1.26, 1.0), segm=10, n=7))
+    for kat, y in ((258, 0.915), (284, 0.880), (238, 0.850), (268, 0.815), (305, 0.915), (62, 0.900), (90, 0.850), (118, 0.900), (74, 0.760), (106, 0.755)):
+        p, n = _na(O, kat, y, 0.003)
+        cz.append(kropla(S, p, n, 0.092, "as"))
+    M = oslona([0.990, 1.005, 1.030, 1.135, 1.160, 1.175], [0.29, 0.325, 0.336, 0.344, 0.330, 0.26], [0.29, 0.325, 0.336, 0.344, 0.330, 0.26], 2.6, X=RX)
+    cz.append(M.bryla(S, "z", [{"kat": [195, 228], "ton": "zj"}, {"kat": [312, 345], "ton": "zd"}, {"ny": [0.5, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.4], "ton": "zd"}], segm=18, konce=SZP))
+    return P_.rzecz("rekawice", "Rękawice w Krople", "Weather Wizard Raindrop Gloves", _pole(2), {S: _s("LeftHand", 2200, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def pogodynka_pas():
+    """Granatowy pas: pośrodku okrągły barometr w złotej oprawie (kremowa tarcza z kreskami, czerwona wskazówka, słońce i kropla),
+    z lewej na rączce wisi złożona żółta parasolka z błękitną opaską."""
+    S = "Pas"
+    Y0, YS, Y1 = 0.665, 0.77, 0.875
+    b, ob = _pas_skorzany(S, tr("n"), "nc", Y0=Y0, Y1=Y1, rant=0.010, A=0.898)
+    cz, s0 = [b], ob.L / 2.0
+    # barometr
+    c = ob.punkt(s0, 0.0, YS)
+    N, R = (0, 0, 1), 0.198
+    q = lambda x, y, z=0.0: (c[0] + x, c[1] + y, c[2] + z)                                            # noqa: E731
+    for zn in (1, -1):                                               # ucha oprawy
+        for y in (0.062, -0.062):
+            cz.append(pasek(S, [ob.punkt(s0 + x * zn, 0.012, YS + y) for x in (0.130, 0.200, 0.262)], (0, 1, 0), [0.030, 0.026, 0.020], 0.030, ZLOTO, segm=6, n=3.0))
+    cz.append(krazek(S, q(0, 0, 0.015), N, R, R, "y", "yd", gr=0.045, segm=18))
+    cz.append(loft(S, [q(math.sin(k) * (R - 0.028), math.cos(k) * (R - 0.028), 0.062) for k in [2 * math.pi * i / 20.0 for i in range(21)]], 0.032, 0.032, "y", n=2.2, segm=6, szer=(0, 0, 1), konce=SZP,
+                   bez_decymacji=True, tony=[{"n": [-0.45, 0.65, 0.62, 0.55], "ton": "yj"}, {"ny": [-1.01, -0.45], "ton": "yd"}]))
+    cz.append(krazek(S, q(0, 0, 0.055), N, R - 0.045, R - 0.045, "k", gr=0.014, segm=18, plaski=True))
+    F = 0.070
+    for k in range(-105, 106, 35):                                   # kreski podziałki
+        x, y = math.sin(math.radians(k)), math.cos(math.radians(k))
+        cz.append(loft(S, [q(x * r, y * r, F) for r in (0.108, 0.140)], 0.0085, 0.008, "c", n=2.0, segm=4, konce=SZP, bez_decymacji=True))
+    d = _jedn((0.62, 0.78, 0))
+    cz.append(loft(S, [q(d[0] * r, d[1] * r, F + 0.012) for r in (-0.045, -0.02, 0.030, 0.118)], [0.012, 0.018, 0.022, 0.004], 0.010, "r", n=2.0, segm=4, szer=(0.78, -0.62, 0), konce=SZP, bez_decymacji=True))
+    cz.append(krazek(S, q(0, 0, F), N, 0.024, 0.024, "y", gr=0.030, segm=8, plaski=True))
+    cz.append(krazek(S, q(-0.082, -0.070, F - 0.004), N, 0.028, 0.028, "o", gr=0.012, segm=8, plaski=True))
+    cz.append(kropla(S, q(0.082, -0.072, F - 0.002), N, 0.070, "ad", w=0.32, gr=0.013))
+    # parasolka: rączka przełożona przez pas, złożona czasza, okucie
+    s = s0 + 0.530
+    t = ob.styczna(s)
+    u = lambda x, y, w=0.066: _dod(ob.punkt(s, w, y), t, x)                                          # noqa: E731
+    cz.append(loft(S, [u(-0.130, Y1 - 0.060), u(-0.130, Y1 + 0.010), u(-0.105, Y1 + 0.066), u(-0.062, Y1 + 0.090), u(-0.020, Y1 + 0.066), u(0.0, Y1 + 0.005), u(0.0, Y1 - 0.09), u(0.0, Y0 + 0.035)], 0.029, 0.029,
+                   "y", n=2.0, segm=6, szer=(0, 0, 1), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.3, 1.01], "ton": "yj"}, {"n": [-0.5, 0, 0.8, 0.6], "ton": "yj"}, {"n": [0.8, -0.2, -0.2, 0.5], "ton": "yd"}]))
+    cz.append(loft(S, [u(0, Y0 + 0.050), u(0, Y0 - 0.040)], 0.019, 0.019, "s", n=2.0, segm=6, konce=SZP, bez_decymacji=True))
+    ys = [Y0 + v for v in (-0.018, -0.022, -0.070, -0.118, -0.170, -0.255, -0.335, -0.400)]
+    rr = [0.050, 0.108, 0.074, 0.058, 0.084, 0.102, 0.072, 0.024]
+    fa = [{"kat": [45 * k + 0.1, 45 * k + 44.9], "ton": "zd"} for k in (1, 3, 5, 7)] + [{"kat": [45 * k + 0.1, 45 * k + 44.9], "ton": "zj"} for k in (4, 0)]
+    cz.append(loft(S, [u(0, y) for y in ys], rr, rr, "z", n=2.0, segm=8, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=fa + [{"ny": [0.7, 1.01], "ton": "zc"}]))
+    for k in range(6):                                               # rozchylone rogi czaszy nad opaską
+        a = math.radians(60 * k + 30)
+        p = u(0, ys[1])
+        cz.append(loft(S, [_dod(p, (0.050 * math.cos(a), -0.030, 0.050 * math.sin(a))), _dod(p, (0.136 * math.cos(a), 0.032, 0.136 * math.sin(a)))], [0.036, 0.006], [0.020, 0.006], "zj" if k % 2 else "z", n=2.0, segm=4,
+                       szer=(-math.sin(a), 0, math.cos(a)), konce=SZP, bez_decymacji=True))
+    cz.append(loft(S, [u(0, Y0 + v) for v in (-0.092, -0.098, -0.136, -0.142)], [0.058, 0.076, 0.076, 0.058], [0.058, 0.076, 0.076, 0.058], "a", n=2.0, segm=8, szer=(1, 0, 0), konce=SZP, bez_decymacji=True,
+                   tony=[{"ny": [0.4, 1.01], "ton": "aj"}, {"ny": [-1.01, -0.4], "ton": "ad"}]))
+    cz.append(loft(S, [u(0, Y0 - 0.385), u(0, Y0 - 0.455)], [0.024, 0.014], [0.024, 0.014], "s", n=2.0, segm=6, konce=SZP, bez_decymacji=True))
+    return P_.rzecz("pas", "Pas z Barometrem", "Weather Wizard Barometer Belt", _pole(3), {S: _s("LowerTorso", 2500)}, cz, {}, {}, None, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def pogodynka_buty():
+    """Żółte kalosze: prosta cholewa z grubym rantem, pękaty lśniący nosek z białą chmurką, przeszycie noska i gruba błękitna
+    podeszwa z obcasem."""
+    SG, SS = "But_Golen", "But_Stopa"
+    G = oslona([0.15, 0.24, 0.36, 0.480], [0.290, 0.282, 0.286, 0.292], [0.290, 0.282, 0.286, 0.292], 2.8, X=BX)
+    cz = [G.bryla(SG, "z", [{"kat": [195, 225], "ton": "zj"}, {"kat": [312, 345], "ton": "zd"}, {"ny": [0.5, 1.01], "ton": "zc"}], segm=18, konce=SZP)]
+    cz.append(_pas_po(SG, G, 0.448, 19, 0.050, 0.044, 0.010, "z", [{"ny": [0.35, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.4], "ton": "zd"}], n=3.0))
+    cz.append(loft(SS, [(BX, 0.195, -0.29), (BX, 0.205, -0.22), (BX, 0.222, 0.02), (BX, 0.222, 0.24), (BX, 0.210, 0.44), (BX, 0.200, 0.55)], [0.18, 0.268, 0.286, 0.294, 0.288, 0.22],
+                   [0.070, 0.112, 0.135, 0.140, 0.130, 0.09], "z", n=2.7, segm=14, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.72, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.05], "ton": "zd"}]))
+    CN, SK = (BX, 0.190, 0.500), (0.316, 0.205, 0.350)
+    cz.append(kula(SS, CN, 1.0, "z", skala=SK, segm=16, n=9, bez_decymacji=True, tony=[{"ny": [0.86, 1.01], "ton": "zj"}, {"ny": [-1.01, 0.0], "ton": "zd"}]))
+
+    def nosek(kx, ky, w=0.0):
+        """Punkt i normalna na nosku: kx = w lewo kota, ky = wysokość (°)."""
+        a, e = math.radians(kx), math.radians(ky)
+        d = (math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))
+        n = _jedn(tuple(d[i] / SK[i] for i in range(3)))
+        return _dod(tuple(CN[i] + SK[i] * d[i] for i in range(3)), n, w), n
+    cz += chmurka(SS, lambda u, v: nosek(math.degrees(u / 0.300), 45 + math.degrees(v / 0.265)), 0.170, gr=0.026, segm=10, plaski=False)
+    cz.append(loft(SS, [(BX + x, 0.372 - 0.110 * (abs(x) / 0.29) ** 2.4, z) for x, z in ((0.285, 0.10), (0.240, 0.215), (0.130, 0.290), (0.0, 0.315), (-0.130, 0.290), (-0.240, 0.215), (-0.285, 0.10))],
+                   0.018, 0.014, "zd", n=2.2, segm=5, szer=(0, 0, 1), konce=SZP, ile=13, bez_decymacji=True))
+    p, n = nosek(-52, 40)
+    cz.append(blask(SS, p, n, 0.022, 0.050, "k", obrot=-20, gr=0.009))
+    # błękitna podeszwa z obcasem
+    ZS, WS = (-0.345, -0.30, -0.05, 0.20, 0.40, 0.56, 0.68, 0.77, 0.835, 0.870), (0.20, 0.285, 0.302, 0.316, 0.326, 0.322, 0.296, 0.244, 0.170, 0.080)
+    cz.append(loft(SS, [(BX, 0.098, z) for z in ZS], WS, [0.030] + [0.038] * 8 + [0.030], "a", n=3.0, segm=10, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.70, 1.01], "ton": "aj"}]))
+    cz.append(loft(SS, [(BX, 0.032, z) for z in ZS[3:]], [0.27] + [v - 0.012 for v in WS[4:]], 0.032, "ad", n=4.0, segm=8, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [-1.01, -0.6], "ton": "ac"}]))
+    cz.append(loft(SS, [(BX, 0.032, z) for z in (-0.340, -0.30, -0.08, -0.05)], [0.19, 0.275, 0.290, 0.26], 0.032, "ad", n=4.0, segm=8, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [-1.01, -0.6], "ton": "ac"}]))
+    return P_.rzecz("buty", "Kalosze", "Weather Wizard Rain Boots", _pole(4), {SG: _s("LeftLowerLeg", 900, para="x"), SS: _s("LeftFoot", 2100, para="x")}, cz, {}, {}, None, zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def pogodynka():
+    return P_.zestaw("Mag, Góry", [pogodynka_helm(), pogodynka_klata(), pogodynka_rekawice(), pogodynka_pas(), pogodynka_buty()])
+
+
+ZWYKLE43 = {"gory_zwykly_baca": baca, "gory_zwykly_jodlujacy": jodlujacy, "gory_zwykly_pogodynka": pogodynka}
 
 
 def zarejestruj(zg=None):

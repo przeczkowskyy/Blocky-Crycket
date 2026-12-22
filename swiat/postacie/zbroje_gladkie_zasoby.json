@@ -5467,5 +5467,55 @@
     "asset": "83334148605868",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_zwykly_pogodynka_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_pogodynka_helm_cien.glb",
+    "sha256": "e255b4296f62f4ad4f6392becb3e7c155cb5e4257ea7ba90cf1df38d95fbb57d",
+    "czas": "2026-12-22 04:40",
+    "operacja": "4fec784c-96fa-48b9-a5f4-0665cc8ce8aa",
+    "asset": "89688825351902",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_pogodynka_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_pogodynka_klata_cien.glb",
+    "sha256": "965cbe0e1c50fe9e8a4f6a94fd7aa44abdee1c732f3ea11540a66456b2994e8c",
+    "czas": "2026-12-22 04:40",
+    "operacja": "c76e9412-379a-4a9e-ae58-c34a8c0bba20",
+    "asset": "76337408111995",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_pogodynka_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_pogodynka_rekawice_cien.glb",
+    "sha256": "a9fe51909252bf3ec745d4b7b41df5655f1f2fdf4020bd253951b886072b4a41",
+    "czas": "2026-12-22 04:40",
+    "operacja": "1e86f4b2-898b-4486-8c9e-473c224166b2",
+    "asset": "80206092646416",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_pogodynka_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_pogodynka_pas_cien.glb",
+    "sha256": "38e73e35d785e15efd1e9d284cfb02a4f7300e2bf0f93c3df0eef8eb88c0a350",
+    "czas": "2026-12-22 04:40",
+    "operacja": "e6b78b8b-bb28-4e2d-9d91-aa27243a8eeb",
+    "asset": "88814143771013",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_pogodynka_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_pogodynka_buty_cien.glb",
+    "sha256": "75b24155983a649573ca348b4957349b11614013c7a6d4f0cb4eec91d9f6f536",
+    "czas": "2026-12-22 04:40",
+    "operacja": "de07afd4-3325-40d9-99de-3984529d07dd",
+    "asset": "89848304843913",
+    "moderacja": "Approved",
+    "use": true
   }
 }
