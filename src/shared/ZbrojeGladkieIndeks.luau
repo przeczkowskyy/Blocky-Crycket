@@ -375,6 +375,13 @@ return {
 			{ id = "gory_legenda_yeti_pas", nazwa = "Rimebeard Ice Crystal Belt", slot = "Belt" },
 			{ id = "gory_legenda_yeti_buty", nazwa = "Rimebeard Paw Boots", slot = "Boots" },
 		} },
+		{ id = "gory_legenda_burza", nazwa = "Stormcrown Oracle", klasa = "Mage", kraina = "gory", rzadkosc = "legendary", poziom = 50, przedmioty = {
+			{ id = "gory_legenda_burza_helm", nazwa = "Stormcrown Cloud Crown", slot = "Helmet" },
+			{ id = "gory_legenda_burza_klata", nazwa = "Stormcrown Sky Robe", slot = "Chest" },
+			{ id = "gory_legenda_burza_rekawice", nazwa = "Stormcrown Bolt Mittens", slot = "Gloves" },
+			{ id = "gory_legenda_burza_pas", nazwa = "Stormcrown Thunder Drum Belt", slot = "Belt" },
+			{ id = "gory_legenda_burza_buty", nazwa = "Stormcrown Cloud Boots", slot = "Boots" },
+		} },
 		{ id = "unique_smok", nazwa = "Storm Dragon", klasa = "Warrior", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
 			{ id = "unique_smok_helm", nazwa = "Storm Dragon Helm", slot = "Helmet" },
 			{ id = "unique_smok_klata", nazwa = "Storm Dragon Plate", slot = "Chest" },

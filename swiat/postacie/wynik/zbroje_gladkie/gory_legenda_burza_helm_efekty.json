@@ -1,0 +1,54 @@
+{
+ "id": "gory_legenda_burza_helm",
+ "nazwa": "Korona Burzowej Chmury",
+ "set": "Wyrocznia Burzy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFDC3C",
+ "kolor_efektu2": "BFD0FF",
+ "efekty": "puls,luki,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.35,
+    1.0
+   ]
+  },
+  "Efekt_Luk0": {
+   "pos": [
+    0.7847962673544608,
+    4.42,
+    0.2849957647935304
+   ]
+  },
+  "Efekt_Luk1": {
+   "pos": [
+    -1.682988353055464e-16,
+    4.67,
+    0.9461761874129619
+   ]
+  },
+  "Efekt_Luk2": {
+   "pos": [
+    -1.682988353055464e-16,
+    4.67,
+    0.9461761874129619
+   ]
+  },
+  "Efekt_Luk3": {
+   "pos": [
+    -0.784796267354461,
+    4.42,
+    0.2849957647935299
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Piorun": {
+   "neon": "FFDC3C",
+   "puls": 0.8,
+   "migotanie": true
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "gory_legenda_burza_pas",
+ "nazwa": "Pas z Bębenkiem Grzmotu",
+ "set": "Wyrocznia Burzy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFDC3C",
+ "kolor_efektu2": "BFD0FF",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    0.972
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Piorun": {
+   "neon": "FFDC3C",
+   "puls": 0.8,
+   "migotanie": true
+  }
+ }
+}

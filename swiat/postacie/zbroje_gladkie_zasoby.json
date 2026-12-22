@@ -4465,30 +4465,66 @@
   "gory_legenda_yeti_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_helm_cien.glb",
-    "sha256": "d45f43c959f7d2fe2715ae9c9cdf384487c8051e83f9eba8738e2a40754ba2fb",
-    "czas": "2026-12-22 01:54",
-    "operacja": "4b6e9bbb-61b8-4e27-adb4-afc86076bc05",
-    "asset": "70790975428436",
+    "sha256": "5c4dbceea5206a5e4287d00839cef051205c5f4a83d55c66f57eabef6fe4b960",
+    "czas": "2026-12-22 02:17",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_helm_cien.glb",
+        "sha256": "d45f43c959f7d2fe2715ae9c9cdf384487c8051e83f9eba8738e2a40754ba2fb",
+        "czas": "2026-12-22 01:54",
+        "operacja": "4b6e9bbb-61b8-4e27-adb4-afc86076bc05",
+        "asset": "70790975428436",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "f3612c37-9eb4-4000-b581-345d42ece1e8",
+    "asset": "101510764952525",
     "moderacja": "Approved",
     "use": true
   },
   "gory_legenda_yeti_klata": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_klata_cien.glb",
-    "sha256": "396a94800c565747299d0446ca1db3ad50d043c6260594f3513205121ff2edb9",
-    "czas": "2026-12-22 01:54",
-    "operacja": "21cd68d3-c155-4a2d-8242-7aade0f57c4d",
-    "asset": "84033772644682",
+    "sha256": "92311df3adb714da74924b0502d816eb58f0db1534fbcd758b908f185e24d4e3",
+    "czas": "2026-12-22 02:17",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_klata_cien.glb",
+        "sha256": "396a94800c565747299d0446ca1db3ad50d043c6260594f3513205121ff2edb9",
+        "czas": "2026-12-22 01:54",
+        "operacja": "21cd68d3-c155-4a2d-8242-7aade0f57c4d",
+        "asset": "84033772644682",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "d5560218-ba40-4523-9080-1550734d806e",
+    "asset": "122290671656604",
     "moderacja": "Approved",
     "use": true
   },
   "gory_legenda_yeti_rekawice": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_rekawice_cien.glb",
-    "sha256": "6fe221185aaea566997d424cce367f37687ff35932845b6c79718aa68db99420",
-    "czas": "2026-12-22 01:54",
-    "operacja": "c00287e6-20b5-45b2-b657-59b3f2c3fa12",
-    "asset": "139061463610959",
+    "sha256": "a74f348e73ef26eb4187775544803be233c42bc474946c14360311b77715c20c",
+    "czas": "2026-12-22 02:18",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_rekawice_cien.glb",
+        "sha256": "6fe221185aaea566997d424cce367f37687ff35932845b6c79718aa68db99420",
+        "czas": "2026-12-22 01:54",
+        "operacja": "c00287e6-20b5-45b2-b657-59b3f2c3fa12",
+        "asset": "139061463610959",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "68cff797-987f-4114-9b18-a3fe69831743",
+    "asset": "101067163285307",
     "moderacja": "Approved",
     "use": true
   },
@@ -4509,6 +4545,56 @@
     "czas": "2026-12-22 01:54",
     "operacja": "ab055e4a-38e2-47df-a97a-465dfc6eebc9",
     "asset": "131753839338926",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_burza_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_helm_cien.glb",
+    "sha256": "ed088298061f0f59b99d9e25053320d436f00683828eb84060075d1dd7c0ed48",
+    "czas": "2026-12-22 02:18",
+    "operacja": "16069234-ea19-463f-a686-390f9d7e1d3b",
+    "asset": "77681823195209",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_burza_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_klata_cien.glb",
+    "sha256": "952dd51280f32e619d1fbe55df7f621920dfdeb384036c270f9574804ef7596e",
+    "czas": "2026-12-22 02:18",
+    "operacja": "71690506-780b-4d48-b7dc-5c9660294c92",
+    "asset": "96462584445842",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_burza_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_rekawice_cien.glb",
+    "sha256": "675bcf0a2606f0e70005f70d67132fa45698a7af4e0da11e6cd35cb73fdeb16f",
+    "czas": "2026-12-22 02:19",
+    "operacja": "4fd194f0-b39a-4fab-aa88-e45d28f03605",
+    "asset": "121528835031059",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_burza_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_pas_cien.glb",
+    "sha256": "fb2d92460daf440ee9ecec9a9293c1124fe609a6e34b70690a3b6d937d654bd5",
+    "czas": "2026-12-22 02:19",
+    "operacja": "3ee8c3d5-f07e-4834-a9f2-d8897026a4d6",
+    "asset": "91691828438659",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_burza_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_burza_buty_cien.glb",
+    "sha256": "4d6e356879078187ed1eb04417b18ad67d65d4a70d6b7dd016f10e1fef8ad17f",
+    "czas": "2026-12-22 02:19",
+    "operacja": "aad8cf3f-42e9-497d-9100-c9fe9f6caea0",
+    "asset": "99560483341668",
     "moderacja": "Approved",
     "use": true
   }

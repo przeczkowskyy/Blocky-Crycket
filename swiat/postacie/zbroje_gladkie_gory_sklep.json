@@ -388,6 +388,202 @@
    "set_en": "Rimebeard Stalker",
    "kraina": "gory",
    "ikona_roblox": "rbxassetid://129600149150392"
+  },
+  {
+   "id": "gory_legenda_burza_helm",
+   "nazwa": "Korona Burzowej Chmury",
+   "opis": "zbroja gładka Wyrocznia Burzy (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 4200,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 14,
+    "Intelligence": 17
+   },
+   "krok": {
+    "Constitution": 5,
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_burza",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_burza_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_burza_helm",
+   "nazwa_en": "Stormcrown Cloud Crown",
+   "rzadkosc": "legendary",
+   "set": "Wyrocznia Burzy",
+   "set_en": "Stormcrown Oracle",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://97118258504634"
+  },
+  {
+   "id": "gory_legenda_burza_klata",
+   "nazwa": "Szata Nieba przed Burzą",
+   "opis": "zbroja gładka Wyrocznia Burzy (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 6050,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 33,
+    "Constitution": 14
+   },
+   "krok": {
+    "pancerz": 7,
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_burza",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_burza_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_burza_klata",
+   "nazwa_en": "Stormcrown Sky Robe",
+   "rzadkosc": "legendary",
+   "set": "Wyrocznia Burzy",
+   "set_en": "Stormcrown Oracle",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://95578248226728"
+  },
+  {
+   "id": "gory_legenda_burza_rekawice",
+   "nazwa": "Łapy z Błyskawicą",
+   "opis": "zbroja gładka Wyrocznia Burzy (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 17
+   },
+   "krok": {
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_burza",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_burza_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_burza_rekawice",
+   "nazwa_en": "Stormcrown Bolt Mittens",
+   "rzadkosc": "legendary",
+   "set": "Wyrocznia Burzy",
+   "set_en": "Stormcrown Oracle",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://128501500190310"
+  },
+  {
+   "id": "gory_legenda_burza_pas",
+   "nazwa": "Pas z Bębenkiem Grzmotu",
+   "opis": "zbroja gładka Wyrocznia Burzy (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 3350,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 14,
+    "Strength": 14
+   },
+   "krok": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_burza",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_burza_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_burza_pas",
+   "nazwa_en": "Stormcrown Thunder Drum Belt",
+   "rzadkosc": "legendary",
+   "set": "Wyrocznia Burzy",
+   "set_en": "Stormcrown Oracle",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://98249691909469"
+  },
+  {
+   "id": "gory_legenda_burza_buty",
+   "nazwa": "Buty-Obłoczki z Piorunem",
+   "opis": "zbroja gładka Wyrocznia Burzy (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 17
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_burza",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_burza_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_burza_buty",
+   "nazwa_en": "Stormcrown Cloud Boots",
+   "rzadkosc": "legendary",
+   "set": "Wyrocznia Burzy",
+   "set_en": "Stormcrown Oracle",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://128081484879611"
   }
  ]
 }

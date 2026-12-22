@@ -589,7 +589,7 @@
     "glosy": {
       "Y180": 4
     },
-    "sprawdzono": "2026-12-22 01:44"
+    "sprawdzono": "2026-12-22 02:22"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -4605,6 +4605,126 @@
         0.005,
         0.001,
         -0.0705
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_zwykly_kakao": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_kakao_cien.glb",
+    "sha256": "2ee8b64cb4b7693aa95143d89209d7650bb9dbd9d4876b66939d03782748afd8",
+    "czas": "2026-12-22 02:21",
+    "operacja": "da00e488-bfd3-47d6-8d63-3e13d13d028b",
+    "asset": "110590373584691",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_zwykly_kakao",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0465,
+        -0.606,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_zwykly_pogodynka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_pogodynka_cien.glb",
+    "sha256": "300c11123f5c9f3e630228f8822e58bbcd7dd8463de8482a89d279be0443a666",
+    "czas": "2026-12-22 02:21",
+    "operacja": "41b6a157-cf3d-42ac-9a55-7ca0326cddfa",
+    "asset": "94514533186897",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_zwykly_pogodynka",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0265,
+        -0.6715,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_rzadki_zielarka": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_rzadki_zielarka_cien.glb",
+    "sha256": "58719e7dfa6244f932781046ab0516ebe83703e1bae616078926dd50e2631f02",
+    "czas": "2026-12-22 02:22",
+    "operacja": "6d8e81cd-1d9c-46ba-9708-73a3ca21e77d",
+    "asset": "138615461023022",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_rzadki_zielarka",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.0035,
+        -0.784,
+        0.106
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_epik_orzel": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_epik_orzel_cien.glb",
+    "sha256": "dfd57315f3cf4432358f86f7480d9eae6b39109a6e05e67cd47d8d810e9cb0b4",
+    "czas": "2026-12-22 02:22",
+    "operacja": "cb66d1f6-2a0d-4d4c-b24e-476a9ef71197",
+    "asset": "105553337328763",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_epik_orzel",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.491,
+        0.0215
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_legenda_burza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_burza_cien.glb",
+    "sha256": "feff0da5dba634db08b755ac5872e4117e94a20017907c55c96ed23d25bd84f9",
+    "czas": "2026-12-22 02:22",
+    "operacja": "7cc5b8f9-9f55-4511-887a-5e5f4489a236",
+    "asset": "99082255224273",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_legenda_burza",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.018,
+        -0.8075,
+        0.0
       ],
       "rot": [
         0,

@@ -19,7 +19,11 @@ Bryły pomocnicze Gór (do użycia w następnych setach — nic tu nie zależy o
 - `kosmyk(...)`, `rzad_futra(...)`, `wieniec_futra(...)` — futro z grubych kosmyków: pojedynczy, rząd po obwodzie bryły
   (jak dachówki, w dół albo w górę) i wieniec wzdłuż dowolnej krzywej (kryza wokół twarzy, mankiety, rąbki),
 - `plyta(...)` — gruba wielokątna płyta śniegu / lodu / kamienia z fazą, zwraca też układ (u, v) na wierzchu do pęknięć,
-- `sznur(...)` — skręcana lina z tonami splotu, `szpon(...)` — zakrzywiony pazur / róg z połyskiem.
+- `sznur(...)` — skręcana lina z tonami splotu, `szpon(...)` — zakrzywiony pazur / róg z połyskiem,
+- `klebek(...)`, `wieniec_klebkow(...)`, `polysk(...)` — chmura i puch: pękaty kłąb w 4 tonach, puchaty rąbek wzdłuż krzywej
+  (kołnierz, mankiet), łuk połysku na kłębie,
+- `piorun(...)` — błyskawica z ikony (ramka + świecące wnętrze), `korona(...)` — rozchylona korona ze szpicami i śniegiem,
+- `_przejscie(...)`, `_niebo(...)`, `_falda(...)` — paleta przejścia kolorów, pasy tonów po wysokości i fałdy szaty.
 
 Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_legenda_pasterz (tak samo _yeti i _burza)
 """
@@ -575,6 +579,106 @@ def szpon(S, pts, rr, ton="h", jasny="hj", cien="hd", segm=6, szer=(1, 0, 0), il
                 tony=[{"kat": [kr + 0.1, 2 * kr - 0.1], "ton": jasny}, {"kat": [180, 360], "ton": cien}])
 
 
+# =========================================================================== chmury, błyskawice, korona (wspólne bryły Gór)
+def klebek(S, p, r, tony, skala=(1.0, 1.0, 1.0), segm=10, n=7, progi=(0.62, 0.05, -0.45)):
+    """Pękaty kłąb chmury albo puchu: tony = (połysk, baza, półcień, cień) w pasach od góry (progi = składowa y normalnej)."""
+    j, b, m, d = tony
+    return kula(S, p, r, b, skala=skala, segm=segm, n=n, bez_decymacji=True,
+                tony=[{"ny": [progi[0], 1.01], "ton": j}, {"ny": [progi[2], progi[1]], "ton": m}, {"ny": [-1.01, progi[2]], "ton": d}])
+
+
+def wieniec_klebkow(S, krzywa, ile, r, tony, rnd, skala=(1.0, 0.92, 1.0), segm=8, n=5, luz=0.10, faza=0.0, pomin=None, **kw):
+    """Puchaty rąbek z kłębków wzdłuż krzywej: `krzywa(u)` → środek (u 0–1, zamknięta), r = liczba albo funkcja u, `luz` =
+    losowa wielkość; większy i mniejszy na przemian, żeby brzeg falował jak na ikonie."""
+    cz = []
+    prom = r if callable(r) else (lambda u: r)
+    for i in range(ile):
+        u = ((i + 0.5 + faza) / ile) % 1.0
+        if pomin and pomin(u):
+            continue
+        f = 1.0 + (luz if i % 2 else -luz) * 0.6 + rnd.uniform(-luz, luz) * 0.5
+        cz.append(klebek(S, krzywa(u), prom(u) * f, tony, skala, segm, n, **kw))
+    return cz
+
+
+def polysk(S, c, r, skala, kier, dl, gr, ton, ile=5, segm=4):
+    """Łuk połysku na kłębie (jasna kreska z ikony): c, r, skala jak w kuli, `kier` = środek łuku, dl = długość łuku (°)."""
+    N = _jedn(kier)
+    B = _jedn(_dod((0, 1, 0), N, -N[1]))                              # „w górę” po powierzchni
+    A = _il(B, N)
+    pts = []
+    for i in range(ile):
+        k = math.radians(dl * (i / (ile - 1.0) - 0.5))
+        d = _jedn(_dod(_dod(tuple(v * math.cos(k) for v in N), A, math.sin(k)), B, -0.9 * (1.0 - math.cos(k))))
+        pts.append(tuple(c[j] + d[j] * r * skala[j] * 1.004 for j in range(3)))
+    gg = [gr * 0.35] + [gr] * (ile - 2) + [gr * 0.35]
+    return loft(S, pts, gg, [g * 0.55 for g in gg], ton, n=2.0, segm=segm, szer=B, konce=("szpic", "szpic"), bez_decymacji=True)
+
+
+def piorun(S, SN, c, nrm, gora, h, ramka="yd", ton="n", gr=0.040, obr=0.045, odb=1.0):
+    """Błyskawica z ikony (dwa ścięte klocki): c = środek na powierzchni, `nrm` = na zewnątrz, `gora` = w górę, h = pół
+    wysokości; w siatce S grubsza ramka `ramka`, w SN świecące wnętrze wystające ponad ramkę. SN = None — bez świecenia."""
+    N = _jedn(nrm)
+    B = _jedn(_dod(gora, N, -_sk(gora, N)))
+    A = tuple(v * odb for v in _il(B, N))
+
+    def warstwa(siatka, m, w, g, t, brzeg):
+        def q(u, v):
+            return _dod(_dod(_dod(c, A, u * h), B, v * h), N, w)
+        e = m / h
+        kw = dict(n=8.0, segm=8, szer=A, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"n": list(B) + [0.5], "ton": brzeg}])
+        return [loft(siatka, [q(0.16, 1.0 + e), q(-0.14, -0.06 - e)], [0.27 * h + m, 0.29 * h + m], g, t, **kw),
+                loft(siatka, [q(0.14, 0.22 + e), q(-0.10, -0.52), q(-0.27, -1.0 - 2.0 * e)],
+                     [0.31 * h + m, 0.165 * h + m, 0.012 + m * 0.35], g, t, **kw)]
+    cz = warstwa(S, obr, gr * 0.5, gr, ramka, ramka)
+    return cz + (warstwa(SN, 0.0, gr * 1.15, gr * 0.75, ton, ton) if SN else [])
+
+
+def korona(S, c, r, wys, dolina, tony, fi=20.0, gr=0.045, start=270.0, snieg_=None, segm_luku=8, polysk_=(0,)):
+    """Złota korona rozchylona ku górze: c = środek na wysokości, na której promień = r, `wys` = wysokości szpiców nad c
+    (pierwszy na kącie `start`, 270 = przód), `dolina` = wysokość wcięć; to samo sięga pod c (dół chowa się w chmurze).
+    tony = (baza, połysk, cień, wnętrze); `snieg_` = (biały, cień) — śnieżne czapy z ząbkami. Zwraca (części, szczyty)."""
+    ton, j, d, wn = tony
+    m = len(wys)
+    pol = 180.0 / m
+    sf, cf = math.sin(math.radians(fi)), math.cos(math.radians(fi))
+    cz, szczyty = [], []
+    for i, h in enumerate(wys):
+        k0 = start + 360.0 * i / m
+        o = (math.cos(math.radians(k0)), 0.0, -math.sin(math.radians(k0)))
+        os_ = _dod((0, cf, 0), o, sf)
+        pts, aa = [], []
+        for e in range(segm_luku + 1):
+            t = 2.0 * e / segm_luku - 1.0
+            k = math.radians(k0 + pol * t)
+            pts.append((c[0] + math.cos(k) * r, c[1], c[2] - math.sin(k) * r))
+            aa.append((h + (dolina - h) * abs(t)) / cf)
+        kr = 1.0 / segm_luku
+        tt = [{"t": [-0.01, kr], "ton": d}, {"t": [1.0 - kr, 1.01], "ton": d}]
+        if i in polysk_:
+            tt.append({"t": [2 * kr, 3 * kr], "ton": j})
+        cz.append(loft(S, pts, aa, gr, ton, n=5.0, segm=8, szer=os_, konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=tt + [{"kat": [0, 44], "ton": j}, {"n": [-o[0], 0.0, -o[2], 0.55], "ton": wn}]))
+        T = _dod((c[0] + o[0] * r, c[1], c[2] + o[2] * r), os_, h / cf)
+        szczyty.append(T)
+        if snieg_:
+            w, wd = snieg_
+            A = (-math.sin(math.radians(k0)), 0.0, -math.cos(math.radians(k0)))
+            sk = r * math.sin(math.radians(pol)) / ((h - dolina) / cf)            # pochylenie krawędzi szpicu
+            H = 0.46 * (h - dolina) / cf
+            bn = gr + 0.052                                           # czapa cofnięta do środka: wnętrze korony jest wklęsłe
+            tw = [{"n": list(A) + [0.6], "ton": wd}]
+            cz.append(loft(S, [_dod(_dod(T, os_, -H), o, -0.022), _dod(_dod(T, os_, -H * 0.45), o, -0.016), _dod(T, os_, 0.035)],
+                           [sk * H + 0.014, sk * H * 0.45 + 0.016, 0.010], [bn, bn, 0.012], w, n=6.0, segm=8, szer=A,
+                           konce=("szpic", "szpic"), bez_decymacji=True, tony=tw))
+            W = sk * H + 0.014
+            for u, dl in ((-0.60, 0.60), (-0.02, 0.95), (0.60, 0.75)):          # ząbki śniegu różnej długości (po łuku korony)
+                q = _dod(_dod(_dod(T, os_, -H + 0.015), A, W * u), o, -(W * u) ** 2 / (2.0 * r) - 0.022)
+                cz.append(loft(S, [q, _dod(q, os_, -0.03), _dod(q, os_, -0.03 - H * 0.55 * dl)], [W * 0.33, W * 0.32, 0.008],
+                               [bn * 0.97, bn, gr + 0.028], w, n=6.0, segm=8, szer=A, konce=("szpic", "szpic"), bez_decymacji=True, tony=tw))
+    return cz, szczyty
+
+
 # =========================================================================== KAMIENNY PASTERZ (Wojownik, Góry, Lv 50)
 # Kaptur z zachodzących płyt łupka (liliowe i szare) z czapą śniegu, soplami i mchem; kirys jak kamienny mur ze
 # świecącą spiralą w brązowym medalionie, czerwoną linką z trzema dzwonkami, szczytami gór na barkach i peleryną
@@ -1066,8 +1170,8 @@ def yeti_helm():
 
 # --------------------------------------------------------------------------- klata
 KURTKA = dict(Y=[0.86, 0.99, 1.20, 1.45, 1.70, 1.88], A=[0.85, 0.82, 0.825, 0.845, 0.845, 0.72],
-              B=[0.735, 0.70, 0.71, 0.735, 0.72, 0.60], C=[0.0] * 6, N=[3.6] * 6, ile=6)
-POLA = dict(Y=[0.48, 0.56, 0.66, 0.78, 0.90], A=[0.90, 0.875, 0.835, 0.815, 0.810], B=[0.83, 0.81, 0.765, 0.728, 0.690],
+              B=[0.735, 0.70, 0.71, 0.735, 0.72, 0.60], C=[0.0] * 6, N=[5.2, 5.2, 4.6, 3.8, 3.6, 3.6], ile=6)
+POLA = dict(Y=[0.48, 0.56, 0.66, 0.78, 0.90], A=[0.89, 0.860, 0.820, 0.805, 0.805], B=[0.83, 0.81, 0.765, 0.728, 0.690],
             C=[-0.028] * 5, N=[4.6, 4.8, 5.4, 6.0, 6.0], ile=5)
 
 
@@ -1169,7 +1273,7 @@ def yeti_rekawice():
     zwisające na dłoń, nastroszony futrzany mankiet."""
     S = "Rekawica"
     rnd = random.Random(8)
-    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.03, 1.15, 1.22], A=[0.23, 0.31, 0.345, 0.335, 0.295, 0.305, 0.28],
+    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.03, 1.15, 1.22], A=[0.23, 0.31, 0.335, 0.315, 0.280, 0.295, 0.28],
                 B=[0.22, 0.30, 0.340, 0.335, 0.295, 0.305, 0.28], C=[0.0] * 7, N=[2.4] * 7, ile=7)
     cz = [O.bryla(S, "f", [{"ny": [-1.0, -0.45], "ton": "fd"}, {"ny": [0.6, 1.0], "ton": "fc"}], segm=14, konce=("szpic", "szpic"))]
     cz += rzad_futra(S, O, 0.94, 0.56, 9, FUTRO, rnd, gr=0.060, odg=0.05, szer=1.40, segm=4, pomin=lambda k: 235 < k < 305)
@@ -1283,7 +1387,298 @@ def lowca_yeti():
     return Y_.zestaw("Zwiadowca, Góry", [yeti_helm(), yeti_klata(), yeti_rekawice(), yeti_pas(), yeti_buty()])
 
 
-LEGENDY = {"gory_legenda_pasterz": kamienny_pasterz, "gory_legenda_yeti": lowca_yeti}
+# =========================================================================== WYROCZNIA BURZY (Mag, Góry, Lv 50)
+# Korona ze śnieżnymi szczytami na granatowej chmurze, przez którą przechodzą uszy kota, i wielka błyskawica z przodu;
+# szata w kolorach nieba przed burzą (indygo → fiolet → róż) z puchatym białym kołnierzem, rąbkiem i mankietami, złotą
+# klamrą-chmurką i zygzakami; łapy i buty z błyskawicami, pas z bębenkiem grzmotu i chwostami. Broń: Berło-Piorunochron
+# (bronie_gladkie_gory_kostury.py). Świeci żółty FFDC3C.
+def _przejscie(klucz, kolory, ile):
+    """Paleta przejścia: `ile` tonów klucz0…, interpolowanych między kolorami, plus jaśniejsze (…j) i ciemniejsze (…d)."""
+    P = {}
+    for i in range(ile):
+        u = i / (ile - 1.0) * (len(kolory) - 1)
+        a = min(len(kolory) - 2, int(u))
+        p, q = ([int(k[e:e + 2], 16) for e in (0, 2, 4)] for k in (kolory[a], kolory[a + 1]))
+        c = [x + (y - x) * (u - a) for x, y in zip(p, q)]
+        for ods, f in (("", lambda v: v), ("j", lambda v: v + (255 - v) * 0.16), ("d", lambda v: v * 0.80)):
+            P["%s%d%s" % (klucz, i, ods)] = "".join("%02X" % int(round(f(v))) for v in c)
+    return P
+
+
+ILE_NIEBA = 12
+PB = dict({"a": "6462BC", "aj": "7F7DD2", "am": "5150A3", "ad": "3F3B86", "al": "BDBCF5",       # chmura, łapy, buty
+           "w": "FFFFFF", "ws": "E4E8F9", "wd": "B9B8E0",                                        # puch
+           "y": "FFC93A", "yj": "FFE88C", "ym": "F0AE34", "yd": "D98B2B", "yc": "B4622A",                        # złoto
+           "v": "9A5BBF", "vj": "C084DC", "vd": "6C3A92",                                        # fiolet chwostów i membrany
+           "c": "33285F", "cj": "4A3A80", "u": "A565BE", "n": "FFDC3C"},
+          **_przejscie("g", ("463F92", "54429A", "7A4FA4", "A55FA6", "CC7299"), ILE_NIEBA))
+B_ = Zestaw("gory_legenda_burza", "Wyrocznia Burzy", "mag", _arkusz("gory_legenda_burza"), PB, "FFDC3C", "BFD0FF", uszy="a")
+CHMURA, PUCH = ("aj", "a", "am", "ad"), ("w", "w", "ws", "wd")
+SPI, ZOLTY = "Swiec_Piorun", "FFDC3C"
+
+
+def _niebo(y_gora, y_dol, ods=""):
+    """Reguły tonów: pasy przejścia nieba od y_gora (indygo) do y_dol (róż); ods „j” / „d” = jaśniejszy / ciemniejszy."""
+    k = (y_gora - y_dol) / ILE_NIEBA
+    return [{"y": [y_gora - k * (i + 1) - (9.0 if i == ILE_NIEBA - 1 else 0.0), y_gora - k * i + (9.0 if i == 0 else 0.0)],
+             "ton": "g%d%s" % (i, ods)} for i in range(ILE_NIEBA)]
+
+
+def _falda(S, O, kat0, kat1, y0, y1, szer, wys, tony, ile=6):
+    """Fałda szaty: grzbiet o płaskich końcach (schowanych pod pasem, kołnierzem albo rąbkiem)."""
+    cz = O.grzbiet(S, kat0, kat1, y0, y1, szer, wys, tony[0]["ton"], tony, segm=6, ile_loftu=0, ile=ile, bez_decymacji=True)
+    cz["konce"] = ["szpic", "szpic"]
+    return cz
+
+
+def burza_helm():
+    """Kapelusz-chmura (kłęby dookoła głowy nad oczami, z tyłu niżej), złota korona ze śnieżnymi szczytami między uszami,
+    świecąca błyskawica w złotej ramce od korony po chmurę."""
+    S = "Helm"
+    cz = [loft(S, [(0, y, 0.0) for y in (3.03, 3.10, 3.40, 3.52, 3.58)], [0.90, 1.02, 1.02, 0.86, 0.60],
+               [0.82, 0.93, 0.93, 0.78, 0.54], "a", n=3.6, segm=16, konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"ny": [-1.01, -0.4], "ton": "ad"}])]
+    # kłęby: przód powyżej oczu (spód od y 3,0), boki i tył niżej; przy uszach niskie, żeby uszy wystawały
+    # (duże i małe na przemian, niesymetrycznie — równe kule wyglądały jak korale)
+    kl = [(0.02, 3.310, 0.77, 0.47, 0.74), (0.68, 3.270, 0.74, 0.36, 0.82), (-0.66, 3.290, 0.74, 0.41, 0.77),
+          (1.08, 3.24, 0.40, 0.46, 0.80), (-1.12, 3.20, 0.38, 0.42, 0.88), (1.28, 3.08, -0.10, 0.38, 0.95),
+          (-1.24, 3.13, -0.14, 0.45, 0.88), (1.06, 3.12, -0.58, 0.49, 0.94), (-1.06, 3.08, -0.62, 0.44, 1.00),
+          (0.54, 3.06, -1.00, 0.42, 1.00), (-0.54, 3.13, -0.98, 0.49, 0.94), (0.02, 3.20, -1.06, 0.42, 0.95)]
+    for x, y, z, r, sy in kl:
+        cz.append(klebek(S, (x, y, z), r, CHMURA, (1.0, sy, 1.0), segm=12, n=8))
+    for x, y, z, r in ((0.41, 3.43, 0.98, 0.215), (-0.40, 3.44, 0.96, 0.200), (1.40, 3.29, 0.22, 0.245), (-1.42, 3.30, 0.10, 0.225),
+                       (0.90, 2.93, -0.92, 0.255), (-0.94, 2.90, -0.86, 0.240), (0.04, 2.90, -1.16, 0.290), (1.40, 2.98, -0.42, 0.230)):
+        cz.append(klebek(S, (x, y, z), r, CHMURA, segm=8, n=6))
+    for x, y, z, r, sy in ((0.30, 3.50, 0.56, 0.29, 0.75), (-0.32, 3.50, 0.56, 0.29, 0.75), (0.36, 3.50, -0.66, 0.33, 0.80),
+                           (-0.36, 3.50, -0.66, 0.33, 0.80)):                 # drugie piętro wokół korony
+        cz.append(klebek(S, (x, y, z), r, CHMURA, (1.0, sy, 1.0), segm=10, n=7))
+    for nr, k, dl in ((2, (-0.45, 0.80, 0.70), 54), (1, (0.15, 0.80, 0.80), 40), (3, (0.10, 0.85, 0.80), 52),
+                      (4, (-0.60, 0.85, 0.55), 46), (6, (-0.90, 0.75, -0.10), 44), (7, (0.75, 0.80, -0.50), 46),
+                      (10, (-0.35, 0.80, -0.80), 50), (9, (0.25, 0.75, -0.90), 40)):
+        x, y, z, r, sy = kl[nr]
+        cz.append(polysk(S, (x, y, z), r, (1.0, sy, 1.0), k, dl, 0.040, "al"))
+    # korona: pięć szpiców (przedni najwyższy), obręcz u dołu
+    C, R = (0.0, 3.84, 0.03), 0.625
+    KO, szczyty = korona(S, C, R, (0.80, 0.55, 0.52, 0.52, 0.55), 0.10, ("y", "yj", "ym", "yc"), fi=20.0, snieg_=("w", "wd"),
+                         polysk_=(0, 1, 4))
+    cz += KO
+    pts = [(C[0] + math.cos(math.radians(270 + 18.0 * i)) * 0.560, 3.635, C[2] - math.sin(math.radians(270 + 18.0 * i)) * 0.560)
+           for i in range(21)]
+    cz.append(loft(S, pts, 0.055, 0.045, "yd", n=3.0, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"kat": [0, 120], "ton": "yj"}]))
+    cz += piorun(S, SPI, (0.02, 3.610, 1.050), (0, 0.55, 0.84), (0, 0.84, -0.55), 0.47, gr=0.050, obr=0.045)
+    cz.append(loft(S, [(0.03, 3.90, 0.68), (0.03, 3.90, 0.86)], [0.10, 0.10], [0.05, 0.05], "yd", n=3.0, segm=6, konce=("szpic", "szpic"),
+                   bez_decymacji=True))                               # trzpień: błyskawica trzyma się korony (widać go tylko z profilu)
+    luk = {"Efekt_Luk%d" % i: _dod(szczyty[k], (0, 0.03, 0)) for i, k in enumerate((1, 0, 0, 4))}
+    return B_.rzecz("helm", "Korona Burzowej Chmury", "Stormcrown Cloud Crown", _pole(0),
+                    {S: _s("Head", 5800), SPI: _s("Head", 120, ZOLTY)}, cz, dict({"Efekt_Iskry": (0.0, 3.35, 1.0)}, **luk),
+                    {SPI: {"neon": ZOLTY, "puls": 0.8, "migotanie": True}}, "puls,luki,aura",
+                    uszy={"kolor": PB["a"], "srodek": PB["u"]}, okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
+
+
+# --------------------------------------------------------------------------- klata
+SZATA_B = dict(Y=[0.86, 0.98, 1.20, 1.45, 1.70, 1.88], A=[0.835, 0.840, 0.835, 0.84, 0.84, 0.70],
+               B=[0.725, 0.725, 0.725, 0.735, 0.72, 0.58], C=[0.0] * 6, N=[5.4, 5.4, 4.6, 3.8, 3.4, 3.4], ile=12)   # kanciastszy dół kryje pas skóry kota
+DOL_B = dict(Y=[0.44, 0.54, 0.64, 0.70, 0.80, 0.92], A=[0.920, 0.875, 0.825, 0.795, 0.790, 0.750],       # talia chowa się w pasie
+             B=[0.880, 0.835, 0.770, 0.695, 0.685, 0.640], C=[-0.015] * 6, N=[4.0, 4.4, 5.2, 6.0, 6.0, 6.0], ile=9)
+Y_NIEBA = (1.86, 0.46)                                                # całe przejście: od ramion po rąbek
+SZY_, SZD = "Swiec_Zygzak", "Swiec_Zygzak_Dol"
+
+
+def burza_klata():
+    """Szata w kolorach nieba przed burzą: puchaty kołnierz-chmura, złota klamra-chmurka, ciemne rozcięcie między złotymi
+    pasami, świecące zygzaki z przodu i na plecach, fałdy, puchaty rąbek, bufiaste rękawy z puchatym mankietem."""
+    S, SD, SG, SR = "Klata", "Szata_Dol", "Rekaw_Gora", "Rekaw"
+    rnd = random.Random(19)
+    O, D = Oslona(**SZATA_B), Oslona(**DOL_B)
+    N0, NJ, ND = _niebo(*Y_NIEBA), _niebo(*Y_NIEBA, ods="j"), _niebo(*Y_NIEBA, ods="d")
+    cz = [O.bryla(S, "g0", N0, segm=22, konce=("szpic", "szpic")),
+          D.bryla(SD, "g11", N0 + [{"ny": [-1.01, -0.5], "ton": "c"}], segm=26, konce=("szpic", "szpic"))]
+
+    def brzeg(y):                                                     # brzeg rozcięcia: od klamry rozchodzi się w dół
+        return 0.055 + 0.215 * (max(0.0, 1.50 - y) / 1.06) ** 1.15
+    # rozcięcie: ciemny klin, złote pasy po brzegach
+    for siatka, Q, ys in ((S, O, (1.50, 1.25, 1.00, 0.87)), (SD, D, (0.92, 0.78, 0.62, 0.45))):
+        cz.append(loft(siatka, [_przod(Q, 0.0, y, 0.004) for y in ys], [brzeg(y) for y in ys], 0.018, "c", n=4.0, segm=8,
+                       szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"kat": [45, 90], "ton": "cj"}]))
+        for zn in (1, -1):
+            cz.append(loft(siatka, [_przod(Q, (brzeg(y) + 0.030) * zn, y, 0.016) for y in ys], 0.044, 0.034, "y", n=3.4, segm=8,
+                           szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                           tony=[{"kat": [0, 46] if zn > 0 else [134, 180], "ton": "yd"},
+                                 {"kat": [90, 134] if zn > 0 else [46, 90], "ton": "yj"}]))
+    # świecące zygzaki po obu stronach pasów, na plecach para po bokach szwu
+    gora_z = ((1.40, 0.0), (1.28, 0.11), (1.17, 0.02), (1.05, 0.13), (0.94, 0.04))
+    dol_z = ((0.670, 0.02), (0.605, 0.135), (0.535, 0.030))
+    for zn in (1, -1):
+        for siatka, Q, zz, tyl in ((SZY_, O, gora_z, False), (SZD, D, dol_z, False), (SZY_, O, gora_z, True), (SZD, D, dol_z, True)):
+            pts = [_przod(Q, ((0.155 + 0.10 * (1.5 - y) if tyl else 0.120 + brzeg(y)) + dx) * zn, y, 0.016, tyl=tyl) for y, dx in zz]
+            cz.append(loft(siatka, pts, 0.028, [0.016] + [0.027] * (len(pts) - 2) + [0.016], "n", n=2.6, segm=6, szer=(0, 0, 1),
+                           konce=("szpic", "szpic"), bez_decymacji=True))
+    # fałdy: szerokie miękkie grzbiety od pasa w dół, zaszewki na piersi, na plecach szew
+    for kat in (302, 238, 334, 206, 14, 166, 58, 122):
+        cz.append(_falda(SD, D, kat, kat + (3 if 90 < kat < 270 else -3), 0.70, 0.45, [0.045, 0.070, 0.10], [0.014, 0.030, 0.040], NJ, ile=4))
+    for kat, y0, y1 in ((318, 1.52, 0.95), (222, 1.52, 0.95), (40, 1.60, 0.90), (140, 1.60, 0.90), (90, 1.66, 0.90)):
+        cz.append(_falda(S, O, kat, kat, y0, y1, [0.018, 0.045, 0.055], [0.010, 0.024, 0.026], NJ if kat != 90 else ND, ile=5))
+    # kołnierz: wielka chmura puchu wokół szyi, z przodu schodzi do klamry
+    # (większe i mniejsze kłęby na przemian, jeden w drugim)
+    for x, y, z, r in ((0.27, 1.60, 0.79, 0.225), (0.66, 1.70, 0.68, 0.300), (0.99, 1.80, 0.29, 0.225), (1.02, 1.83, -0.03, 0.265),
+                       (0.92, 1.78, -0.45, 0.265), (0.52, 1.80, -0.76, 0.290)):
+        for zn in (1, -1):
+            cz.append(klebek(S, (x * zn, y, z), r * (1.0 if zn > 0 else 0.96), PUCH, (1.08, 0.88, 1.0), segm=10, n=6))
+    cz.append(klebek(S, (0.0, 1.77, -0.85), 0.300, PUCH, (1.10, 0.88, 0.95), segm=10, n=6))
+    for x, y, z, r in ((0.47, 1.53, 0.80, 0.165), (0.27, 1.60, -0.88, 0.175), (0.78, 1.61, -0.74, 0.170)):
+        for zn in (1, -1):
+            cz.append(klebek(S, (x * zn, y + 0.02 * zn, z), r, PUCH, segm=7, n=5))
+    # klamra: złota chmurka z dwoma zawijasami
+    KY, KZ = 1.47, 0.93
+    for x, y, r, sk in ((0.0, 0.045, 0.150, 1.0), (-0.155, -0.005, 0.110, 0.95), (0.155, -0.005, 0.110, 0.95), (-0.270, -0.030, 0.062, 0.9),
+                        (0.275, -0.030, 0.070, 0.9), (0.0, -0.070, 0.105, 0.8)):
+        cz.append(kula(S, (x, KY + y, KZ), r, "y", skala=(1.0, sk, 0.72), segm=8, n=5, bez_decymacji=True,
+                       tony=[{"n": [-0.35, 0.75, 0.55, 0.86], "ton": "yj"}, {"ny": [-1.01, -0.55], "ton": "yd"}]))
+    for zn in (1, -1):
+        cz.append(spirala(S, lambda dx, dy: (0.150 * zn + dx, KY - 0.002 + dy, KZ + 0.082 - 1.6 * (dx * dx + dy * dy)),   # noqa: B023
+                          0.010, 0.074, 1.25, 0.015, ton="yd", ile=12, start=150.0 if zn > 0 else 30.0, segm=4))
+    # puchaty rąbek dookoła dołu szaty
+    ob = Obwod(D, 0.47)
+    cz += wieniec_klebkow(SD, lambda u: ob.punkt(u * ob.L), 21, 0.170, PUCH, rnd, skala=(1.10, 0.82, 1.0), luz=0.24, segm=7,
+                          pomin=lambda u: abs(u - 0.5) < 0.02)
+    # rękawy: bufiaste, w dół szersze i różowe; puchaty mankiet
+    XR = 0.86
+    NR = _niebo(1.86, 1.24)
+    G = OslonaX(XR, Y=[1.38, 1.46, 1.64, 1.80, 1.88], A=[0.36, 0.375, 0.37, 0.34, 0.26], B=[0.36, 0.375, 0.37, 0.34, 0.26],
+                C=[0.0] * 5, N=[2.6] * 5, ile=8)
+    L = OslonaX(XR, Y=[1.08, 1.19, 1.28, 1.40, 1.50], A=[0.300, 0.330, 0.360, 0.345, 0.27], B=[0.300, 0.330, 0.360, 0.345, 0.27],
+                C=[0.0] * 5, N=[3.6, 3.2, 2.6, 2.4, 2.4], ile=7)               # dół sięga pod mankiet rękawicy (zgięty nadgarstek)
+    cz.append(G.bryla(SG, "g2", NR + [{"ny": [-1.01, -0.5], "ton": "g7d"}], segm=14, konce=("szpic", "szpic")))
+    cz.append(L.bryla(SR, "g8", NR + [{"ny": [-1.01, -0.5], "ton": "c"}], segm=14, konce=("szpic", "szpic")))
+    for kat in (0, 180, 300):
+        cz.append(_falda(SG, G, kat, kat + 8, 1.78, 1.40, [0.02, 0.05, 0.06], [0.010, 0.022, 0.026], _niebo(1.86, 1.24, "j"), ile=5))
+    cz += wieniec_klebkow(SR, lambda u: (XR + math.cos(2 * math.pi * u) * 0.315, 1.255, math.sin(2 * math.pi * u) * 0.315), 9, 0.138,
+                          PUCH, rnd, skala=(1.05, 0.92, 1.05), luz=0.12, segm=7)
+    return B_.rzecz("klata", "Szata Nieba przed Burzą", "Stormcrown Sky Robe", _pole(1),
+                    {S: _s("UpperTorso", 4300), SD: _s("LowerTorso", 2700), SG: _s("LeftUpperArm", 480, para="x"),
+                     SR: _s("LeftLowerArm", 800, para="x"), SZY_: _s("UpperTorso", 300, ZOLTY), SZD: _s("LowerTorso", 200, ZOLTY)}, cz,
+                    {"Efekt_Iskry": (0.0, 1.45, 1.15)}, {SZY_: {"neon": ZOLTY, "puls": 0.6}, SZD: {"neon": ZOLTY, "puls": 0.6}},
+                    "puls,aura", zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA,
+                    przechodzi=["^Ogon", "^Futro", "^Rekaw", "^Lata", "^Brzuch"])
+
+
+# --------------------------------------------------------------------------- rękawice
+def burza_rekawice():
+    """Gładkie łapy w kolorze chmury: trzy pękate palce, kciuk, świecąca błyskawica w złotej ramce, puchaty mankiet."""
+    S = "Rekawica"
+    rnd = random.Random(4)
+    cz = [loft(S, [(RX, y, 0.0) for y in (0.57, 0.66, 0.80, 0.94, 1.05, 1.12)], [0.22, 0.315, 0.345, 0.330, 0.290, 0.24],
+               [0.22, 0.305, 0.335, 0.325, 0.290, 0.24], "a", n=2.4, segm=18, ile=8, konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"y": [0.5, 0.70], "ton": "am"}, {"ny": [-1.01, -0.6], "ton": "ad"}, {"ny": [0.6, 1.01], "ton": "ad"}])]
+    for dx, r, y, z in ((-0.205, 0.138, 0.690, 0.200), (0.0, 0.150, 0.665, 0.235), (0.205, 0.138, 0.690, 0.200)):
+        p, sk = (RX + dx, y, z), (0.98, 1.38, 1.05)
+        cz.append(klebek(S, p, r, ("a", "a", "am", "ad"), sk, segm=12, n=7))
+        cz.append(polysk(S, p, r, sk, (-0.40, -0.10, 1.0), 48, 0.020, "al", ile=4))
+    for zn in (1, -1):                                               # kciuk z ikony (ta sama siatka na obu łapach)
+        cz.append(klebek(S, (RX + 0.325 * zn, 0.82, 0.07), 0.125, CHMURA, (0.78, 1.15, 1.0), segm=10, n=6))
+    cz += piorun(S, SPI, (RX - 0.005, 0.895, 0.322), (0, 0.06, 1.0), (0, 1, 0), 0.165, gr=0.022, obr=0.022)
+    cz += wieniec_klebkow(S, lambda u: (RX + math.cos(2 * math.pi * u + 0.3) * 0.285, 1.115, math.sin(2 * math.pi * u + 0.3) * 0.285), 9,
+                          0.118, PUCH, rnd, skala=(1.08, 0.95, 1.08), luz=0.10)
+    return B_.rzecz("rekawice", "Łapy z Błyskawicą", "Stormcrown Bolt Mittens", _pole(2),
+                    {S: _s("LeftHand", 2300, para="x"), SPI: _s("LeftHand", 100, ZOLTY, "x")}, cz, {"Efekt_Iskry": (RX, 0.88, 0.5)},
+                    {SPI: {"neon": ZOLTY, "puls": 0.8, "migotanie": True}}, "puls", zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+# --------------------------------------------------------------------------- pas
+def burza_pas():
+    """Szeroka złota obręcz z rantami, z przodu bębenek grzmotu (złota obręcz z guzkami, fioletowa membrana, błyskawica), po
+    bokach dwa fioletowe chwosty na pętlach — kołyszą się przy biegu."""
+    S, SC = "Pas", "Chwosty"
+    Y0, YS, Y1 = 0.665, 0.77, 0.875
+    CZ = SZ.Pas.CZ
+    ys = (Y0, Y0 + 0.012, Y0 + 0.048, Y0 + 0.056, Y1 - 0.056, Y1 - 0.048, Y1 - 0.012, Y1)
+    da = (0.0, 0.026, 0.026, 0.0, 0.0, 0.026, 0.026, 0.0)
+    sr = [Y0 + 0.056, Y1 - 0.056]
+    cz = [loft(S, [(0, y, CZ) for y in ys], [0.838 + v for v in da], [0.728 + v for v in da], "y", n=6.0, segm=32,
+               konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"ny": [0.97, 1.01], "ton": "yc"}, {"y": [Y0 - 0.01, Y0 + 0.056], "ton": "yd"}, {"y": [Y1 - 0.048, Y1 - 0.012], "ton": "yj"},
+                     {"y": [Y1 - 0.056, Y1 - 0.048], "ton": "yd"}, {"y": sr, "kat": [226, 238], "ton": "yj"},
+                     {"y": sr, "kat": [44, 60], "ton": "yj"}, {"y": sr, "kat": [118, 132], "ton": "yj"}])]
+    # bębenek
+    z0, RB = CZ + 0.72, 0.235
+    rr = [RB, RB, RB * 0.97, RB * 0.70]
+    cz.append(loft(S, [(0, YS, z0 + z) for z in (0.0, 0.10, 0.125, 0.14)], rr, rr, "v", n=2.0, segm=20, szer=(1, 0, 0),
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"t": [0.6, 0.95], "ton": "vj"}, {"t": [0.96, 1.01], "ton": "v"}]))
+    pts = [(math.cos(2 * math.pi * i / 20.0) * RB, YS + math.sin(2 * math.pi * i / 20.0) * RB, z0 + 0.075) for i in range(21)]
+    cz.append(loft(S, pts, 0.072, 0.036, "y", n=3.0, segm=8, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"n": [-0.35, 0.65, 0.60, 0.74], "ton": "yj"}, {"n": [0.35, -0.80, 0.1, 0.72], "ton": "yd"}]))
+    for i in range(8):
+        k = math.radians(22.5 + 45.0 * i)
+        cz.append(kula(S, (math.cos(k) * (RB + 0.038), YS + math.sin(k) * (RB + 0.038), z0 + 0.075), 0.038, "y", skala=(1, 1, 0.9), segm=8,
+                       n=5, bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.4], "ton": "yd"}]))
+    cz += piorun(S, SPI, (0.0, YS, z0 + 0.137), (0, 0, 1), (0, 1, 0), 0.150, gr=0.014, obr=0.018)
+    # chwosty: pętla na pasie, złoty koralik i pęk nitek przed szatą
+    ob = Obwod(Oslona([0.6, 0.77, 0.95], [0.85] * 3, [0.74] * 3, [CZ] * 3, [6.0] * 3, ile=3), YS)
+    ZC = CZ + 0.90
+    for x in (-0.47, 0.47):
+        s = ob.L / 2 + x
+        cz.append(loft(S, [ob.punkt(s, w, y) for w, y in ((-0.02, Y1 + 0.030), (0.045, Y1 + 0.022), (0.066, Y1 - 0.03), (0.068, YS),
+                                                          (0.080, Y0 + 0.02), (0.12, Y0 - 0.045))],
+                       0.046, 0.026, "v", n=2.6, segm=6, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"kat": [120, 180], "ton": "vj"}, {"kat": [0, 60], "ton": "vd"}]))
+        x3 = ob.punkt(s, 0.0)[0]
+        cz.append(kula(SC, (x3, Y0 - 0.055, ZC), 0.064, "y", skala=(1.0, 0.72, 1.0), segm=10, n=5, bez_decymacji=True,
+                       tony=[{"ny": [0.3, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.4], "ton": "yd"}]))
+        cz.append(loft(SC, [(x3, Y0 - 0.075, ZC), (x3, Y0 - 0.12, ZC), (x3, Y0 - 0.23, ZC + 0.008), (x3, Y0 - 0.32, ZC + 0.012)],
+                       [0.040, 0.066, 0.092, 0.100], [0.034, 0.054, 0.066, 0.068], "v", n=2.0, segm=12, konce=("szpic", "szpic"),
+                       bez_decymacji=True, tony=[{"kat": [30.0 * e + 90 * i, 30.0 * e + 30.0 + 90 * i], "ton": t} for i in range(4)
+                                                 for e, t in ((1, "vj"), (2, "vd"))] + [{"ny": [-1.01, -0.6], "ton": "vd"}]))
+    kol = ZG.ruch((0.0, Y0 - 0.03, ZC), (1, 0, 0), kat=4.0, okres=2.6, bieg_kat=9.0, bieg_okres=0.6)
+    return B_.rzecz("pas", "Pas z Bębenkiem Grzmotu", "Stormcrown Thunder Drum Belt", _pole(3),
+                    {S: _s("LowerTorso", 1900), SC: dict(_s("LowerTorso", 500), ruch=kol), SPI: _s("LowerTorso", 100, ZOLTY)}, cz,
+                    {"Efekt_Iskry": (0.0, YS, z0 + 0.28)}, {SPI: {"neon": ZOLTY, "puls": 0.8, "migotanie": True}}, "puls,aura",
+                    glowna=S, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+# --------------------------------------------------------------------------- buty
+def burza_buty():
+    """Buty w kolorze chmury: okrągły nosek ze szwem i połyskiem, złota podeszwa z obcasem, świecące błyskawice po bokach
+    cholewy, puchaty mankiet."""
+    SG, SS = "But_Golen", "But_Stopa"
+    rnd = random.Random(6)
+    G = OslonaX(BX, Y=[0.13, 0.22, 0.34, 0.45], A=[0.285, 0.275, 0.278, 0.285], B=[0.285, 0.275, 0.278, 0.285], C=[0.0] * 4,
+                N=[2.8] * 4, ile=5)
+    cz = [G.bryla(SG, "a", [{"ny": [-1.01, -0.5], "ton": "ad"}, {"kat": [300, 345], "ton": "am"}, {"kat": [195, 220], "ton": "aj"}],
+                  segm=18, konce=("szpic", "szpic"))]
+    for zn in (1, -1):
+        c, n = _na(G, 270 + 58 * zn, 0.245, 0.0)
+        cz += piorun(SG, SPI, c, n, (0, 1, 0), 0.115, gr=0.018, obr=0.017, odb=float(-zn))
+    cz += wieniec_klebkow(SG, lambda u: (BX + math.cos(2 * math.pi * u + 0.35) * 0.255, 0.425, math.sin(2 * math.pi * u + 0.35) * 0.255),
+                          9, 0.108, PUCH, rnd, skala=(1.10, 0.95, 1.10), luz=0.10)
+    # stopa: złota podeszwa z obcasem, przyszwa, okrągły nosek ze szwem
+    cz.append(loft(SS, [(BX, y, 0.250) for y in (0.0, 0.018, 0.082, 0.102)], [0.298, 0.318, 0.318, 0.300], [0.528, 0.548, 0.548, 0.530], "y",
+                   n=2.7, segm=24, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [0.4, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.4], "ton": "yc"}]))
+    cz.append(loft(SS, [(BX, y, -0.165) for y in (0.0, 0.015, 0.070, 0.082)], [0.245, 0.262, 0.266, 0.24], [0.125, 0.142, 0.145, 0.12], "yd",
+                   n=2.8, segm=12, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [-1.01, -0.5], "ton": "yc"}]))
+    cz.append(loft(SS, [(BX, 0.15, -0.200), (BX, 0.160, -0.12), (BX, 0.170, 0.08), (BX, 0.175, 0.28), (BX, 0.170, 0.46)],
+                   [0.20, 0.272, 0.292, 0.292, 0.28], [0.05, 0.090, 0.125, 0.125, 0.115], "a", n=2.6, segm=14, szer=(1, 0, 0),
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [-1.01, -0.5], "ton": "ad"}]))
+    sr, sk = (BX, 0.185, 0.470), (1.0, 0.62, 0.98)
+    cz.append(kula(SS, sr, 0.315, "a", skala=sk, segm=16, n=9, bez_decymacji=True,
+                   tony=[{"ny": [-0.35, 0.35], "ton": "am"}, {"ny": [-1.01, -0.35], "ton": "ad"}]))
+    cz.append(polysk(SS, sr, 0.315, sk, (-0.40, 0.75, 0.50), 42, 0.030, "al"))
+    pts = [(BX + math.cos(math.pi * i / 10.0) * 0.312, 0.160 + math.sin(math.pi * i / 10.0) * 0.190, 0.40 - 0.03 * math.sin(math.pi * i / 10.0))
+           for i in range(11)]
+    cz.append(loft(SS, pts, 0.016, 0.014, "ad", n=2.0, segm=5, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True))
+    return B_.rzecz("buty", "Buty-Obłoczki z Piorunem", "Stormcrown Cloud Boots", _pole(4),
+                    {SG: _s("LeftLowerLeg", 1300, para="x"), SS: _s("LeftFoot", 1500, para="x"), SPI: _s("LeftLowerLeg", 200, ZOLTY, "x")}, cz,
+                    {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)},
+                    {SPI: {"neon": ZOLTY, "puls": 0.8, "migotanie": True}}, "puls,pyl", zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def wyrocznia_burzy():
+    return B_.zestaw("Mag, Góry", [burza_helm(), burza_klata(), burza_rekawice(), burza_pas(), burza_buty()])
+
+
+LEGENDY = {"gory_legenda_pasterz": kamienny_pasterz, "gory_legenda_yeti": lowca_yeti,
+           "gory_legenda_burza": wyrocznia_burzy}
 
 
 def zarejestruj(zg=None):

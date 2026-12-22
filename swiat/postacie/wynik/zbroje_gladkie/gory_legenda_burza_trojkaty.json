@@ -1,0 +1,28 @@
+{
+ "gory_legenda_burza_helm": {
+  "Helm": 5652,
+  "Swiec_Piorun": 80
+ },
+ "gory_legenda_burza_klata": {
+  "Klata": 3328,
+  "Szata_Dol": 2164,
+  "Rekaw_Gora": 404,
+  "Rekaw": 700,
+  "Swiec_Zygzak": 240,
+  "Swiec_Zygzak_Dol": 144
+ },
+ "gory_legenda_burza_rekawice": {
+  "Rekawica": 1672,
+  "Swiec_Piorun": 80
+ },
+ "gory_legenda_burza_pas": {
+  "Pas": 1744,
+  "Chwosty": 352,
+  "Swiec_Piorun": 80
+ },
+ "gory_legenda_burza_buty": {
+  "But_Golen": 916,
+  "But_Stopa": 834,
+  "Swiec_Piorun": 160
+ }
+}

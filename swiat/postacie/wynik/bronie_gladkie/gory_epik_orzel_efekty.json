@@ -1,0 +1,81 @@
+{
+ "id": "gory_epik_orzel",
+ "nazwa": "Kostur Orła",
+ "set": "Szaty Orła",
+ "klasa": "mag",
+ "rzadkosc": "epic",
+ "kolor_efektu": "3FE4F7",
+ "kolor_efektu2": "DDFBFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    1.4104,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek dysku wiatru"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.4104,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dysk wiatru (puls)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.9753,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: obejma (zapas)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    1.9,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: czubki piór (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Wir": {
+   "neon": "3FE4F7",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

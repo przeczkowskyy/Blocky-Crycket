@@ -1,0 +1,29 @@
+{
+ "id": "gory_legenda_burza_klata",
+ "nazwa": "Szata Nieba przed Burzą",
+ "set": "Wyrocznia Burzy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFDC3C",
+ "kolor_efektu2": "BFD0FF",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.45,
+    1.15
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Zygzak": {
+   "neon": "FFDC3C",
+   "puls": 0.6
+  },
+  "Swiec_Zygzak_Dol": {
+   "neon": "FFDC3C",
+   "puls": 0.6
+  }
+ }
+}

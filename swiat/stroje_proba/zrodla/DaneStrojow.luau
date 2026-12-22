@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót eecc9f02695f.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót e651d687374f.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "eecc9f02695f"
+D.skrot = "e651d687374f"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -931,6 +931,7 @@ D.klasy["mag"] = {
 				"pustynia_rzadki_astronom",
 				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
+				"gory_legenda_burza",
 				"mag_kapcie_z_pomponem",
 				"mag_rekawice_do_zmywania",
 				"mag_szlafrok_w_gwiazdki",
@@ -3544,6 +3545,22 @@ D.przedmioty["pustynia_legenda_faraon"] = {
 	},
 }
 D.przedmioty["pustynia_legenda_faraon"].segmenty = {}
+D.przedmioty["gory_legenda_burza"] = {
+	nazwa = "Lightning Rod",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_legenda_burza",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -39.91, -68.58, 80.56 } },
+	},
+}
+D.przedmioty["gory_legenda_burza"].segmenty = {}
 D.przedmioty["kot_rycerz_podworkowy_buty"] = {
 	nazwa = "Grandpa's Wellies",
 	slot = "Boots",

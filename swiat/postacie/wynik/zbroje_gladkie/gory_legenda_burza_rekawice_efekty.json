@@ -1,0 +1,26 @@
+{
+ "id": "gory_legenda_burza_rekawice",
+ "nazwa": "Łapy z Błyskawicą",
+ "set": "Wyrocznia Burzy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFDC3C",
+ "kolor_efektu2": "BFD0FF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.88,
+    0.5
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Piorun": {
+   "neon": "FFDC3C",
+   "puls": 0.8,
+   "migotanie": true
+  }
+ }
+}
