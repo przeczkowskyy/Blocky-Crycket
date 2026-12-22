@@ -1,0 +1,19 @@
+{
+ "id": "r-20261222-162315-ec0f",
+ "tytul": "Drzewko bohatera: dziewięć różnych heksów walki (wersja 1980)",
+ "opis_md": "**Nowe drzewko bohatera jest w grze od wersji 1980** (D-320, wariant A). Kto ma grę otwartą, musi wejść ponownie.\n\n**Co się zmieniło**\n- Dziewięć heksów walki i każdy robi co innego: ciosy, życie, unik, Pancerz, krytyki, ratunek przy małym życiu.\n- Trzy heksy zależą od klasy. Wojownik ma blok i łamanie Pancerza, Zwiadowca mocniejsze krytyki i manę na start, Mag moc czarów, manę i tańsze czary.\n- Karta heksa pokazuje, co masz teraz (NOW) i co da ulepszenie (NEXT). W oknie postaci premie z drzewka są w osobnych wierszach.\n- SKILL SLOT II odblokowuje Strażnik Bagna, a nie Dżungli.\n- Sześć słabych umiejętności jest mocniejszych. Przy okazji naprawiony błąd: poziomy 2–5 STONE SKIN i BARRIER nic nie dawały.\n\n**Co zostaje:** układ, ceny i kupione poziomy.\n\n**Trudność (symulator, wygrane walki):** Las 73 → 72%, Bagno 61 → 64%, Dżungla 60 → 71%, Pustynia 62 → 71%. Potwory bez zmian. Długości całej gry z nowym drzewkiem nie policzono.\n\n**Gdzie zobaczyć:** SKILL TREE → zakładka PLAYER, potem okno EQUIP → stuknij statystykę.\n\n**Sprawdzone:** próby w grze na symulowanym telefonie 38/38 i 19/19, prawdziwe walki w Lesie bez błędów. Na prawdziwym telefonie jeszcze nie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-22T16:23:15+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Drzewko umiejętności postaci",
+   "etykieta": "Drzewko umiejętności postaci"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

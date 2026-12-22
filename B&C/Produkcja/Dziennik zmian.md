@@ -14,6 +14,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Umiejętności:** STONE SKIN, FOCUS, HUNTER'S EYE, BARRIER, FOCUSED MAGIC i TOXIC STACKS wzmocnione. Znaleziony błąd: poziomy 2–5 STONE SKIN i BARRIER nic nie dawały, bo silnik nie skalował tych premii; poprawione. TOXIC STACKS truje też bez zatrutej broni.
 - **Trudność (symulator, zestaw za realną liczbę Diamentów, stare → nowe drzewko):** Las 73 → 72% wygranych, Bagno 61 → 64%, Dżungla 60 → 71%, Pustynia 62 → 71%. Potworów nie zmieniałem: Dżungla i Pustynia są teraz tak trudne jak Las. Gdyby testerzy mówili, że jest za łatwo, podnosimy tam życie potworów.
 - **Próby:** testy silnika 89, stanu gracza 63, zapisu 32, zgodność Pythona ze Studio 768/768; w grze na symulowanym telefonie `tools/studio/proba_drzewka_walka.py` 38/38 i `proba_dotyku_drzewka.py` 19/19. Starsze testy `test_bagna` (6d), `test_petow` (2c, 4a–4c) i `test_strojow` (4 liczby katalogu) nie przechodzą tak samo jak przed zmianą.
+- **Czego nie policzyłem:** długości całej gry z nowym drzewkiem — symulator czasu nie uwzględnia drzewka. Szybszą Dżunglę i Pustynię może zrównoważyć próg poziomu przed Strażnikami (pytanie 253, otwarte).
+- **W grze:** wersja 1980 opublikowana 22.12 o 16:20 (kto jest w grze, musi wejść ponownie). Na prawdziwym telefonie jeszcze niesprawdzone.
 - **Nowe narzędzia:** `tools/walka/drzewko_sila.py` (siła drzewka i zgodność opisów z liczbami), `tools/studio/proba_drzewka_walka.py`.
 - **Pliki:** `src/shared/SkillTreeData.luau`, `SkillTreeIcons.luau`, `SkilleDane.luau`; `src/client/SkillTreeClient`, `EquipmentPanelClient`, `ZakladkaUmiejetnosci`; `src/server/SkillTree`, `SkillSloty`, `Walka/*`; `swiat/stan_gracza`, dane walki krain, `tools/walka`, 10 ikon `Hex*`.
 
