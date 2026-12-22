@@ -650,12 +650,13 @@ function M.zbuduj(ctx: any): any
 		local wierszy = math.ceil(n / kol)
 		local K, ODST = 190, 30
 		local W = kol * K + (kol - 1) * ODST + 120
-		local H = wierszy * (K + 80) + 260
+		local POD = 104 -- miejsce pod ramką: nazwa i do dwóch rzędów statystyk (22.12: statystyki 21 px zamiast 16)
+		local H = wierszy * (K + POD) + 236
 		local dim, plyta = L.okienko(scena, W, H, { tytul = "YOU GOT", przezroczysta = true })
 		for i, x in ipairs(wyniki) do
 			local c, w = (i - 1) % kol, (i - 1) // kol
 			local cx = 60 + K / 2 + c * (K + ODST)
-			local cy = 110 + K / 2 + w * (K + 80)
+			local cy = 110 + K / 2 + w * (K + POD)
 			local kolor = kolorRz(x.rzadkosc)
 			task.delay(0.12 * i, function()
 				if not plyta.Parent then
@@ -682,8 +683,8 @@ function M.zbuduj(ctx: any): any
 				end
 				Rama.napis(plyta, x.nazwa, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(cx, cy + K / 2 + 22), Size = rozm(K + 24, 30),
 					TextColor3 = if x.rzadkosc == "common" then BIALY else kolor:Lerp(BIALY, 0.15), ZIndex = 53 }, 24, 2.5)
-				pasekStatow(plyta, x.statystyki or {}, 16, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, cy + K / 2 + 40),
-					Size = rozm(K + 30, 46) }, true)
+				pasekStatow(plyta, x.statystyki or {}, 21, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, cy + K / 2 + 40),
+					Size = rozm(K + 30, 58) }, true)
 			end)
 		end
 		local ok = L.zielonyGuzik(plyta, "OK", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - 70), Size = rozm(250, 82), ZIndex = 55 }, 48)

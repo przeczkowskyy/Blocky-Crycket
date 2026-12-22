@@ -221,7 +221,9 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 	local okSkala = new("UIScale", { Scale = skalaOkna * 0.7 }, okno)
 	TS:Create(okSkala, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = skalaOkna }):Play()
 	-- pigułka tytułu: ikona statystyki i „UPGRADING INT”
-	local tytul = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaZolta, ScaleType = Enum.ScaleType.Fit,
+	local tytul = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Drzewko.ZakladkaZolta, ScaleType = Enum.ScaleType.Slice,
+		-- 22.12: rozciągana na szerokość (obraz 405 × 120); przy Fit miała ok. 280 px i napis z niej wystawał
+		SliceCenter = Rect.new(58, 58, 347, 62), SliceScale = 84 / 120,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(PX_, if tel then 64 else 58), Size = UDim2.fromOffset(if tel then 520 else 500, 84),
 		ZIndex = Z + 8 }, okno)
 	if d.ikonaStat then

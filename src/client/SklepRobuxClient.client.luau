@@ -364,9 +364,12 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 	if sekcjaId == "Gems" then
 		table.insert(kartyDiamentow, k)
 	end
-	local bok = if tel then TEL.ikona else KARTA_H - 16
+	-- Paweł 22.12 (błędy UI): na wąskiej karcie (GAME PASSES) opis miał ok. 60 px wysokości i TextScaled ścinał go do
+	-- 8 px ekranu; guzik ceny stoi teraz pod mniejszą ikoną, a opis ma całą prawą stronę karty
+	local bok = if tel then TEL.ikona elseif waska then kh - 16 - 52 else KARTA_H - 16
+	local KOL_WASKA = 138
 	local ramka = new("ImageLabel", { Name = "IconBox", BackgroundTransparency = 1, Image = S.RamkaIkony[1], ScaleType = Enum.ScaleType.Stretch,
-		Position = UDim2.fromOffset(if tel then 14 else 8, if tel then (kh - bok) / 2 else 8), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
+		Position = UDim2.fromOffset(if tel then 14 elseif waska then 8 + (KOL_WASKA - bok) / 2 else 8, if tel then (kh - bok) / 2 else 8), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
 	new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[p.ikona] or "", ScaleType = Enum.ScaleType.Fit,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.84), ZIndex = 5 }, ramka)
 	if p.naklejka then
@@ -380,7 +383,7 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 			nl.TextScaled, nl.TextSize = false, TEL.naklejkaPx -- Karol 18.12 (zadanie: sklep Robux na telefonie)
 		end
 	end
-	local tx = bok + (if tel then 38 else 26)
+	local tx = if waska and not tel then KOL_WASKA + 20 else bok + (if tel then 38 else 26)
 	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, if tel then 14 else 12),
 		Size = UDim2.new(1, -tx - 12, 0, if tel then TEL.nazwaH elseif waska then 36 else 44),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if tel then TEL.nazwa elseif waska then 34 else 42, 3)
@@ -388,7 +391,7 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 	local tekstOpisu = if player:GetAttribute("DiamentyZakazane") == true and type(p.opisBezDiamentow) == "string"
 		then p.opisBezDiamentow else p.opis
 	local opis = tresc(k, tekstOpisu, { Name = "Desc", Position = UDim2.fromOffset(tx, if tel then TEL.opisY elseif waska then 50 else 60),
-		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then 54 else math.max(40, kh - 60 - 60 - 24)),
+		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then kh - 50 - 10 else math.max(46, kh - 60 - 60 - 24)),
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if tel then TEL.opis elseif waska then 21 else 25)
 	opis.TextScaled = true
@@ -410,9 +413,23 @@ local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska:
 			end
 			t.TextSize = r
 		end
+	else
+		-- stały rozmiar zamiast TextScaled (pod skalą okna każdy opis malał inaczej)
+		opis.TextScaled = false
+		local px = if waska or sekcjaId == "Gems" then 20 else 22
+		while px > 15 do
+			local v = game:GetService("TextService"):GetTextSize(opis.Text, px, Enum.Font.FredokaOne, Vector2.new((w - tx - 14) * 0.96, 1e5))
+			if v.Y <= opis.Size.Y.Offset then
+				break
+			end
+			px -= 1
+		end
+		opis.TextSize = px
 	end
-	local gw, gh = if tel then TEL.guzikW elseif waska then 148 else 210, if tel then TEL.guzikH elseif waska then 52 else 60
-	local guzik = plytka(k, S.Kup, { Name = "Buy", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12),
+	local podIkona = waska and not tel
+	local gw, gh = if tel then TEL.guzikW elseif waska then KOL_WASKA else 210, if tel then TEL.guzikH elseif waska then 46 else 60
+	local guzik = plytka(k, S.Kup, { Name = "Buy", AnchorPoint = if podIkona then Vector2.new(0, 1) else Vector2.new(1, 1),
+		Position = if podIkona then UDim2.new(0, 8, 1, -8) else UDim2.new(1, -12, 1, -12),
 		Size = UDim2.fromOffset(gw, gh), ZIndex = 6 }, nil, gh / S.Kup[3], "ImageButton")
 	local cena = Instance.new("Frame")
 	cena.BackgroundTransparency = 1
