@@ -668,6 +668,47 @@ def _glebokosc_pewna(O, Q):
     return wyn
 
 
+def _dodatnia_pewna(O, Q):
+    """max(_glebokosc_pewna, 0) — ten sam wynik, ale każda bryła liczy tylko punkty ze swojej skrzynki (22.12.2026)."""
+    import numpy as np
+    wyn = np.zeros(len(Q))
+    for drzewo, P, N, lo, hi, T in O.bryly:
+        w = np.nonzero(np.all((Q >= lo) & (Q <= hi), axis=1))[0]
+        if not len(w):
+            continue
+        d, i = drzewo.query(Q[w])
+        x = np.minimum(-np.einsum("ij,ij->i", Q[w] - P[i], N[i]), d)
+        idx = np.nonzero(x > wyn[w])[0]
+        if len(idx):
+            idx = idx[np.abs(_nawiniecia(Q[w[idx]], T)) >= 0.5]
+            wyn[w[idx]] = np.maximum(wyn[w[idx]], x[idx])
+    return wyn
+
+
+def _najglebsza_pewna(O, Q, prog):
+    """max(_glebokosc_pewna(O, Q)), jeśli jest większe od `prog`, inaczej `prog` — bryły i punkty, które po odległości od
+    skrzynki nie mogą przebić dotychczasowego wyniku, są pomijane (22.12.2026: kontrola setów z setkami brył)."""
+    import numpy as np
+    for drzewo, P, N, lo, hi, T in O.bryly:
+        d = np.linalg.norm(np.maximum(np.maximum(lo - Q, Q - hi), 0.0), axis=1)
+        w = np.nonzero((-d > prog) if prog < 0 else (d <= 0))[0]
+        if not len(w):
+            continue
+        q = Q[w]
+        od, i = drzewo.query(q)
+        g = -np.einsum("ij,ij->i", q - P[i], N[i])
+        x = np.where((g > 0) & (d[w] <= 0), np.minimum(g, od), -od)
+        for j in np.argsort(-x):
+            if x[j] <= prog:
+                break
+            if x[j] > 0 and abs(_nawiniecia(q[j:j + 1], T)[0]) < 0.5:
+                prog = max(prog, float(-od[j]))
+                continue
+            prog = float(x[j])
+            break
+    return prog
+
+
 def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True, tylko=None, rasy=None):
     """Części ruchome (pole „ruch” siatki) w całym zakresie ruchu — trzy miary (studa):
 
@@ -707,13 +748,13 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True, tylko=
             n = (p["siatki"][n].get("ruch") or {}).get("rodzic")
         return w
 
-    def w_czesci(O, M, Q):
-        """Głębokość punktów Q (układ środka kości) w części O przesuniętej ruchem M."""
+    def w_czesci(O, M, Q, dotad):
+        """Największa głębokość punktów Q (układ środka kości) w części O przesuniętej ruchem M, nie mniej niż `dotad`."""
         Qm = (Q - M[:3, 3]) @ M[:3, :3]
         m = np.linalg.norm(Qm, axis=1) <= O.promien + 0.3
         if not m.any():
             return None
-        return float(_glebokosc_pewna(O, Qm[m]).max())
+        return _najglebsza_pewna(O, Qm[m], dotad)
 
     for p, nazwa, O in ruchome:
         wynik[O.nazwa] = {"cialo": [-9.0, "", "", 0.0], "zbroja": [0.0, "", 0.0], "klipy": [-9.0, "", "", ""]}
@@ -737,8 +778,8 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True, tylko=
                 if np.linalg.norm(Pw, axis=1).min() > O2.promien + 0.05:
                     continue
                 if d0 is None:
-                    d0 = np.maximum(_glebokosc_pewna(O2, P + sr[O.kosc] - sr[O2.kosc]), 0.0)
-                nad = float((np.maximum(_glebokosc_pewna(O2, Pw), 0.0) - d0).max())
+                    d0 = _dodatnia_pewna(O2, P + sr[O.kosc] - sr[O2.kosc])
+                nad = float((_dodatnia_pewna(O2, Pw) - d0).max())
                 if nad > wynik[O.nazwa]["zbroja"][0]:
                     wynik[O.nazwa]["zbroja"] = [round(nad, 3), O2.nazwa, round(t, 2)]
     # --- ciało: spoczynek i klipy
@@ -754,7 +795,7 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True, tylko=
             for t in _chwile(p["siatki"][nazwa]["ruch"]):
                 M = ruch_siatki(p, nazwa, t)
                 for b, Qw in zip(cialo, swiat0):
-                    x = w_czesci(O, M, Qw - sr[O.kosc])
+                    x = w_czesci(O, M, Qw - sr[O.kosc], w["cialo"][0])
                     if x is not None and x > w["cialo"][0]:
                         w["cialo"] = [round(x, 3), rasa, b["kosc"] + "/" + b["n"], round(t, 2)]
         if not klipy:
@@ -782,7 +823,7 @@ def kontrola_ruchomych(zestaw_id, klipy=True, krok_klatek=3, wypisz=True, tylko=
                         zal = any(ma_bieg(p["siatki"][x].get("ruch")) for x in lancuch(p, nazwa))
                         biegi = (0.0,) if (kl.nazwa == "idle" or not zal) else ((0.0, 1.0) if kl.nazwa == "atak" else (1.0,))
                         for t, bieg in [(t, b) for b in biegi for t in _chwile(rr, 8)]:
-                            x = w_czesci(O, ruch_siatki(p, nazwa, t, bieg=bieg), Ql)
+                            x = w_czesci(O, ruch_siatki(p, nazwa, t, bieg=bieg), Ql, w["klipy"][0])
                             if x is not None and x > w["klipy"][0]:
                                 w["klipy"] = [round(x, 3), rasa, b["kosc"] + "/" + b["n"], "%s:%d" % (kl.nazwa, f)]
     if wypisz:

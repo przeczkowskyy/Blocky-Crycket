@@ -44,6 +44,10 @@ Nazwy przedmiotów PL i EN: tabela w `B&C/Gra/Góry — plan krainy (propozycja)
 
 ## Praca
 - Budowa: `python -B swiat/postacie/zbroje_gladkie.py wszystko <id>`; bronie: własny `main` jak w `bronie_gladkie_pustynia.py`.
+- **Przyjęty pilot (22.12.2026):** `gory_legenda_pasterz` — plansza `wynik/komplety/gory_legenda_pasterz.jpg`, kod w `zbroje_gladkie_gory_legendy.py` (gotowe bryły opisane w docstringu) i `bronie_gladkie_gory_wojownik.py`. Następne sety mają trzymać ten poziom.
+- **Kot w komplecie:** `python -B swiat/postacie/kot_w_komplecie.py <id>` (ok. 10 s) — zbroja, broń i tarcza razem na kocie, chwyt taki jak w grze. Na tej planszy oceniaj całość.
+- **Kontrola:** podczas strojenia `kontrola <id> --bez-klipow`, na koniec raz pełna `kontrola <id>` (ok. 4 min): pokrycie ≥ 0, spoczynek czysty, ruch ≤ 0,15, części ruchome ≤ 0,07.
+- **Lekcje z pilota:** wysokie ozdoby barków na UpperTorso (z ok. −0,5), nie na ramieniu; hełm nie może zasłaniać barków z przodu; na klacie i pasie nie powtarzaj tej samej ozdoby.
 - Patrz na plansze (`swiat/postacie/wynik/zbroje_gladkie/<id>_plansza.jpg`) oczami Karola: ikona obok modelu. Najwyżej 3 rundy poprawek na przedmiot. Każdy render czytaj raz.
 - Komputer ma mało pamięci: jeden Blender naraz w twojej pracy; nie uruchamiaj Studio ani próby Play, nic nie wgrywaj.
 - Nie rób commitów ani wpisów w sejfie — robi to główny agent. Nie zamykaj cudzych programów.
