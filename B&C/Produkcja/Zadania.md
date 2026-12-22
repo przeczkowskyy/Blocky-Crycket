@@ -48,8 +48,11 @@ tags: [produkcja, zadania]
     - [x] Karol: akceptacja wszystkich ikon Gór ([[Pytania otwarte]] #271) · Karol · #wysoki #gra/bc · ✅ 2026-12-21 (D-319)
     - [x] Pilot modeli 3D: Kamienny Pasterz — zbroja, młot i tarcza na kocie, w Studio · agent Karola · ✅ 2026-12-22
     - [x] Broń i tarcze Wojownika (5 + 5) i łuki Zwiadowcy (5) w Studio · agent Karola · ✅ 2026-12-22
-    - [x] Zbroja Łowcy Yeti w Studio · agent Karola · ✅ 2026-12-22
-    - [ ] Kostury Maga (5) i pozostałe zbroje: Burza, trzy epiki, trzy rzadkie, sześć zwykłych · agent Karola · #wysoki #gra/bc
+    - [x] Zbroje legend (Łowca Yeti, Wyrocznia Burzy) w Studio · agent Karola · ✅ 2026-12-22
+    - [x] Kostury Maga (5) w Studio · agent Karola · ✅ 2026-12-22
+    - [x] Zbroje trzech epików (Dzwonnik, Skalnik, Orzeł) w Studio · agent Karola · ✅ 2026-12-22
+    - [x] Zbroja Ratownika Szczytów (rzadka) w Studio · agent Karola · ✅ 2026-12-22
+    - [ ] Pozostałe zbroje: rzadkie Wspinacz i Zielarka, sześć zwykłych · agent Karola · #wysoki #gra/bc
     - [ ] Trzy nowe Unique: Kapitan (z tarczą), Kosmokot, Szef Kuchni — modele i dane; po wgraniu mogą wejść do puli kuźni od razu · agent Karola · #wysoki #gra/bc
     - [ ] Otwarcie przedmiotów Gór w kuźni razem z krainą (instrukcja w [[Dziennik zmian]], 22.12) · agent Pawła · #średni #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
