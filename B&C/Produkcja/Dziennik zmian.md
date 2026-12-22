@@ -13,7 +13,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Trzy nowe Unique są w grze** (kuźnia, Indeks, premie setów): 19 przedmiotów, pula kuźni 454 → 473. Szansa na Unique się nie zmienia, rośnie tylko liczba możliwych sztuk.
 - **Kuźnia, limit skryptu:** przypadki wzorcowe są w dwóch modułach (`DaneKuzniPrzypadki`, `DaneKuzniPrzypadki2`, po ok. 100 tys. znaków), bo jeden doszedł do 199 027 z 200 000. Zmienione: `swiat/kuznia/dane.py`, `zbuduj.py`, `SerwerKuzni.server.luau`; 25 testów kuźni przechodzi.
 - **Kolory modeli:** światło gry przesuwa żółty w zieleń, fiolet w błękit, a krem w szarość. Poprawione odcienie są w `ZLECENIE_GORY.md` i w skillu `modele-z-ikon`.
-- **Gracze tego nie widzą.** Przedmioty Gór są w danych gry (Index, premie setów, przymierzalnia), ale nie wypadają w kuźni, dopóki kraina jest zamknięta: `swiat/kuznia/ustawienia.json` → `gory` → `"otwarta": false`. Dane kuźni są identyczne jak przed zmianą.
+- **Gracze tego nie widzą.** Przedmioty Gór są w danych gry (Index, premie setów, przymierzalnia), ale nie wypadają w kuźni, dopóki kraina jest zamknięta: `swiat/kuznia/ustawienia.json` → `gory` → `"otwarta": false`. Pula kuźni urosła tylko o trzy nowe Unique.
 - **Otwarcie Gór w kuźni (dla Pawła):** usunąć `otwarta`, dopisać pięć składników w `src/shared/KuzniaDane.luau` (numery ikon: `swiat/kuznia/ikony_skladnikow_gor.json`), uruchomić `swiat/kuznia/dane.py`. Miejsce w skryptach danych jest (podział na dwa moduły, niżej).
 - **Miękki cień w modelach:** `swiat/postacie/cien_wierzcholkow.py` dokłada przyciemnienie zagłębień w kolorach wierzchołków, bez dodatkowych trójkątów i tekstur. Działa dla nowych modeli Gór i nowych Unique.
 - **Narzędzia:** kontrola przenikania zbroi trwa ok. 4 minut zamiast godziny (te same wyniki, bez fałszywych trafień); nowa plansza kota w całym komplecie z bronią: `swiat/postacie/kot_w_komplecie.py`.
@@ -21,6 +21,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Drobne niedociągnięcia do ewentualnej poprawki:** trzonek młota Pasterza ociera bok zbroi (0,08 studa), Ster Okrętu zachodzi na surdut Kapitana w spoczynku (do 0,16), wąsy kota przebijają obręcz bańki Kosmokota, kostur Orła przechodzi przez pióra na barku (0,14).
 - **Narzędzie zbroi** (`swiat/postacie/zbroje_gladkie.py`) uruchomione bez zestawu pokazuje teraz tylko pomoc; wcześniej przebudowywało pierwszy zestaw z listy.
 - **Zlecenie dla agentów:** `swiat/postacie/ZLECENIE_GORY.md` (metoda, kontrola, lekcje z pilota).
+- **Próby w grze (22.12, 04:43–04:53):** wszystkie 15 setów Gór i trzy Unique założone na kota (po 5 przedmiotów, ruchome części działają); walka 9 broniami (trzy Unique, trzy legendy, trzy zwykłe) bez błędów; kuźnia 15 z 15 prób.
+- **Publikacja:** wersja 1925 (22.12, 05:18). Wchodzą do niej też wdrożone wcześniej w Studio zmiany Pawła: obrysy okien, teksty w ramkach i efekty otwierania jajek krain.
+- **Narzędzie publikacji:** `tools/studio_okno.py --zamknij-pakiety` zamyka okienko „Modyfikacja pakietów…” (klik w „OK”, zmiany zostają). Pierwsza próba publikacji tej nocy stanęła na tym okienku.
+- **Plansza wszystkich 18 setów na kocie:** `swiat/postacie/wynik/komplety/_gory_i_unique_18.jpg`.
 
 ## 2026-12-22 00:15 · Claude Code u Pawła (jajka czterech krain: własne efekty otwierania)
 - **Polecenie Pawła (21.12, czat):** „każde jajko krainy ma mieć własne efekty otwierania, tak jak Peak Egg Gór… Las liście i świetliki, Bagno bąble i mgła, Dżungla pyłek i motyle, Pustynia piasek i żar”. Sejf nie opisywał wcześniej takich efektów dla tych czterech krain, był tylko plan Gór §5.
