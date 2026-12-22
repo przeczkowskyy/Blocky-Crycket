@@ -21,6 +21,16 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Dla Pawła:** raport w panelu z obrazkami i zadanie w [[Zadania]]. Heks LUCKY FORGE jest w nowym układzie z tymi samymi liczbami.
 - **Notatki:** [[Drzewko umiejętności postaci]], [[Pety]], [[Rejestr decyzji]].
 
+## 2026-12-22 20:45 · Claude Code u Pawła (podświetlanie miejsca, scena króla raz, raport petów)
+- **Polecenie Pawła (22.12, czat):** „Podczas holdowania itemu powinno się podświetlać miejsce gdzie mogę umieścić ten item. Utrwalić zapisy, żeby cutscena z królem się nie powtarzała. Raport zbiorów petów po zalogowaniu”.
+- **Podświetlanie:** trzymany przedmiot, umiejętność albo pet podświetla na złoto miejsca, w które pasuje; nad miejscem ramka jest zielona. Szczegóły: [[Okno ekwipunku]].
+- **Król:** w Studio scenę powtarzało ustawienie testowe „poradnik od nowa”, włączone na wspólnym miejscu dla konta Pawła. Wyłączone. Klucz, otwarta brama, krok poradnika i gem w portalu zapisują się teraz w kilka sekund, a nie dopiero po maks. 2 minutach, więc awaria serwera ich nie cofnie.
+- **Raport petów:** okno WELCOME BACK! po przerwie od 5 minut. Szczegóły: [[Pety]].
+- **Próby w Play:** król, dwa wejścia do gry na magazynie próby, 7/7; podświetlanie i raport na komputerze i telefonie (Galaxy A06, symulator); karta przedmiotu po stuknięciu 19/19. Testy: stan gracza 63 i 32 OK; pety 61/65, cztery porażki te same co wcześniej (2c, 4a, 4b, 4c).
+- **Pozostałość:** rekordu próby króla nie dało się skasować (brak dostępu), został w magazynie `BC_StanGracza_v1_Studio_Proba`. Prawdziwych zapisów nie dotyczy, ale następna próba króla nie zacznie od nowego gracza.
+- **W grze:** jest w Studio, **nieopublikowane**.
+- **Pliki:** nowe `src/client/CelPrzeciagania.luau`, `src/client/RaportZagrodyClient.client.luau`, `tools/studio/proba_zapisu_krola.py`, `tools/studio/proba_podswietlenia_i_raportu.py`; zmienione `EquipmentPanelClient`, `OknoPetowClient`, `swiat/pety_proba`, `swiat/stan_gracza`.
+
 ## 2026-12-22 20:37 · Claude Code u Pawła (efekty otwierania jajek, wersja 2)
 - **Polecenie Pawła (22.12, czat):** zająć się ulepszaniem efektów otwierania jaj dla każdego biomu.
 - **Co się zmieniło:** każda kraina ma własną dużą scenę z brył. Las: pędy z latarenkami i kwitnące drzewo. Bagno: wielki bąbel połyka jajko, potem lilia. Dżungla: pnącze i olbrzymi kwiat. Pustynia: brama, piramida i słońce. Góry: kryształy, lawina i szczyty z flagą. Do tego własne napisy, konfetti i dźwięki krain; im rzadszy pet, tym większa scena.
@@ -41,6 +51,26 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył.
 - **Skill:** `animacje-i-efekty` ma nowy rozdział o walce (`references/walka.md`) i źródła.
 - **Pliki:** `swiat/test_walki2/` (nowy `ScenkiWalki.luau`, `Efekty3D`, `Choreografie`, `OdtwarzaczWalki2`, testy, `film_umiejetnosci.py`, `proba_pasywek_play.py`), `swiat/las_potwory/zrodla/SerwerPotworow.server.luau`, `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`; w próbie Dżungli (`swiat/dzungla_pas_gra/testy/proba_play.py`) nowe nazwy czterech stanów.
+
+## 2026-12-22 19:06 · Claude Code u Pawła (szczęście w kuźni, D-323)
+- **Decyzja Pawła (22.12, czat):** lepsze składniki trochę podnoszą szansę na Legendary, a w drzewku jest nowy heks na szczęście. Szczegóły i liczby: [[Rejestr decyzji]], D-323.
+- **Co się zmieniło:** składnik Strażnika +0,25 punktu Legendary za sztukę, rzadki +0,1 (tylko z krainy, w której się kuje, razem najwyżej +4). Heks LUCKY FORGE: 5 poziomów po +0,4, od poziomu 10, razem 375 Diamentów. Okno kuźni pokazuje „LEGENDARY +1.0%!” i prawdziwy procent.
+- **Dla Karola:** to zmiana Twojej D-283 w jednym punkcie. Wybór przedmiotu przez najlepszy składnik zostaje.
+- **Próby w Play:** komputer 9/9, telefon Galaxy A06 (symulator) 10/10; testy kuźni 26/26. Symulacja: Legendary na gracza 2,4 → 2,9 ze składnikami, 4,9 z heksem 5/5 (3 krainy, wsad 16 sztuk).
+- **W grze:** jest w Studio, **nieopublikowane**. Ikona heksu to istniejące kowadło, nic nie wgrywano.
+- **Pliki:** `swiat/kuznia` (`ustawienia.json`, `dane.py`, `logika_kuzni.py`, `LogikaKuzni`, `SerwerKuzni`, `symulacja_d323.py`), `src/shared/SkillTreeData.luau`, `src/server/SkillTree.server.luau`, `src/client/OknoKuzniClient.client.luau`, `src/client/KuzniaSerwer.luau`, `tools/studio/proba_szczescia_kuzni.py`.
+
+## 2026-12-22 18:56 · Claude Code u Pawła (uwagi Karola z gry, sesja 3)
+- **Polecenie Pawła (22.12, czat):** naprawić uwagi Karola z 21.12, które są nadal aktualne. Wynik każdego z 14 punktów: [[Podział pracy na cztery sesje 2026-12-22]], „Wyniki”.
+- **Naprawione (8 punktów):** elementy ENCHANT na stronie JEWELRY; pet zakładający się sam w samouczku; ikony drzewka ładowane za późno (397 → 14 ms); życie spadające po pierwszej broni; sprzedaż przedmiotów z łupu (przycisk pokazuje też cenę za wszystkie sztuki); wyróżnione liczby na kartach statystyk; „!” zakładki questów pod ramką; „!” nad karczmarzem zasłonięty lampą i zapalany tylko przy pustej szufladzie.
+- **Znalezione przy okazji:** samouczek nie liczył powtórzonych, takich samych pudeł przy ulepszaniu, więc pechowemu graczowi mogło zabraknąć Rybek na jajko. Naprawione w `SerwerKuzni` (numer próby w `OstatnieUlepszenie`).
+- **Zmiana balansu:** premia początkującego (do pierwszej broni) nie podnosi już życia, za to mocniej obronę, unik, krytyk i moc umiejętności. Pierwszy slime dalej 100% wygranych, slime 3. poziomu 80–85% zamiast 94–97%.
+- **Bez zmian:** 210 Diamentów to nie kwota startowa (nowy gracz ma 0, po samouczku ok. 4); AUTO na komputerze i DEX I/II już działały; drzewko otwiera się płynnie.
+- **Pytania:** 274 (Rybki w samouczku, konflikt z D-292) i 275 (heksy po wymaksowaniu sąsiadów) w [[Pytania otwarte]].
+- **Próby:** komputer 15/15, telefon Galaxy A06 (symulator) 17/17, samouczek od zera 21/21; testy stanu gracza 63, zapisu 32, poradnika 22. Nowe próby: `tools/studio/proba_uwag_karola.py`, `tools/studio/proba_pudel_poradnika.py`.
+- **W grze:** jest w Studio, **nieopublikowane**.
+- **Raport w panelu:** `r-20261222-232400-797d`.
+- **Pliki:** `src/client/` — `OknoEnchanteraClient`, `EkwipunekStan`, `Wykrzykniki`, `OknoQuestowClient`, `EquipmentPanelClient`, `PreloadUI`, `ShopClient`; `swiat/kowal_proba/zrodla/SerwerKowala`, `swiat/kuznia/zrodla/SerwerKuzni`, `swiat/stan_gracza`, `swiat/poradnik`, `swiat/pety_proba/testy/proba_play.py`.
 
 ## 2026-12-22 18:48 · Claude Code u Karola (próg poziomu przed Strażnikiem, D-321)
 - **Decyzja Karola (22.12, czat):** „Jeżeli tak uważasz, że tak być powinno, no to proszę, droga wolna”. Próg: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (pytanie 253, wariant a).

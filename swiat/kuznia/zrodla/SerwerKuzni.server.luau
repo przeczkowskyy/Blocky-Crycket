@@ -241,7 +241,7 @@ local function liczbaAtrybutu(gracz, nazwa, domyslna)
 end
 
 -- D-283 (Karol 15.12.2026): punkt zaczepienia drzewka gracza — atrybuty <D.szanse.drzewko.atrybut><rzadkość>
--- (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego). Dziś drzewko ich nie pisze, więc premia = 0 (nil).
+-- (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego). Od D-323 (Paweł 22.12.2026) Legendary pisze heks LUCKY FORGE.
 local function premiaDrzewka(gracz)
 	local A = D.szanse.drzewko.atrybut
 	local w, jest = {}, false
@@ -830,6 +830,7 @@ local function planyUlepszenia(st, e)
 	return wynik
 end
 
+local nrUlepszenia = 0
 local function ulepsz(gracz, st, uid, stat, cel, ziarno)
 	local ok, pl = L.planUlepszenia(D, st.dane, uid, stat, cel)
 	if not ok then
@@ -869,8 +870,11 @@ local function ulepsz(gracz, st, uid, stat, cel, ziarno)
 	if sukces then
 		questPostep(gracz, "ocena_" .. tostring(cel), 1) -- D-280: questy (ocena docelowa udanego ulepszenia)
 	end
-	kontener:SetAttribute("OstatnieUlepszenie", string.format("%s:%s:%s:%s>%s:%s:%d rolek:%d rybek", gracz.Name, uid, stat,
-		pl.obecna, cel, if sukces then "ok" else "pudlo", #przebieg, koszt))
+	-- numer próby (22.12.2026): dwa takie same pudła dawały ten sam napis, a Roblox nie zgłasza wtedy zmiany atrybutu —
+	-- poradnik liczył tylko pierwsze i limit rybki.proby_ulepszenia nie działał
+	nrUlepszenia += 1
+	kontener:SetAttribute("OstatnieUlepszenie", string.format("%s:%s:%s:%s>%s:%s:%d rolek:%d rybek:nr %d", gracz.Name, uid,
+		stat, pl.obecna, cel, if sukces then "ok" else "pudlo", #przebieg, koszt, nrUlepszenia))
 	if sukces and zalozony then
 		publikujMod(gracz)
 	end
@@ -1054,7 +1058,8 @@ local function prosba(gracz, akcja, a, b, c)
 		end
 		local sz = okragle(o.szanse)
 		local w = { ok = true, kraina = o.kraina, koszt = o.koszt, szanse = sz, unique = sz.unique, gwarancja = o.gwarancja,
-			skladnik = o.skladnik, pozycja = o.pozycja, razem = o.razem, szansaWyzej = o.szansaWyzej }
+			skladnik = o.skladnik, pozycja = o.pozycja, razem = o.razem, szansaWyzej = o.szansaWyzej,
+			premiaSkladnikow = o.premiaSkladnikow } -- D-323: punkty Legendary za rzadkie składniki i Strażnika
 		-- D-283: podgląd przedmiotu dla okna (slot opcjonalny; zły slot = bez podglądu, nie odmowa)
 		if napisOk(c, 16) and table.find(D.sloty, c) then
 			local klasa, poziom = klasaGracza(gracz), liczbaAtrybutu(gracz, S.atrybutPoziomu, 1)

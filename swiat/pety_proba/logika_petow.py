@@ -628,6 +628,21 @@ def offline(D, widziany, teraz, stawka_s, maks_h):
     return int(math.floor(sek * s * O["ulamek"] + 1e-9)), sek
 
 
+def podzial_offline(D, stoja, gwiazdki, ile):
+    """Raport po zalogowaniu (22.12.2026): ile z `ile` Rybek zebrał każdy pet z listy (udział stawki z gwiazdkami, całe
+    liczby, suma dokładnie `ile` — reszty dostają pety z największą częścią ułamkową, przy równych wcześniejszy)."""
+    gw = gwiazdki if isinstance(gwiazdki, dict) else {}
+    wagi = [stawka(D, x) * mnoznik_gwiazdek(D, gw.get(x)) for x in stoja]
+    razem = sum(wagi)
+    if razem <= 0 or ile < 1:
+        return [0 for _ in stoja]
+    dokl = [ile * w / razem for w in wagi]
+    calk = [int(math.floor(v + 1e-9)) for v in dokl]
+    for i in sorted(range(len(stoja)), key=lambda i: (-round(dokl[i] - calk[i], 6), i))[:ile - sum(calk)]:
+        calk[i] += 1
+    return calk
+
+
 def tekst_braku_ulepszenia(D, brakuje, zloto, c):
     return D["teksty"]["za_malo_ulepszenie"] % (ile_rybek(D, brakuje, "d"), zloto, c)
 
@@ -884,6 +899,11 @@ def przypadki_zagrody(D, P):
                             for k, w, g in ((wszystkie, None, gw), (wszystkie, [ids[0], ids[4]], {ids[0]: 2}),
                                             (las, None, {}), (las, None, "x"))]
     P["limit_offline"] = [_bez_none({"d": d, "wynik": limit_offline_h(D, d)}) for d in (None, 0, 2, 4, 6, 20, -3, "2")]
+    # 22.12.2026: podział Rybek w raporcie po zalogowaniu
+    P["podzial_offline"] = [{"stoja": l, "gw": g, "ile": n, "wynik": podzial_offline(D, l, g, n)}
+                            for l, g, n in (([ids[0], ids[4], ids[9]], {ids[0]: 2}, 1000), ([ids[0], ids[1], ids[2]], {}, 1),
+                                            (ids[:5], {ids[4]: 3}, 777), ([ids[3], ids[3], ids[3]], {}, 100),
+                                            (ids[5:10], {ids[7]: 1}, 123457), ([ids[0]], {}, 0))]
     P["offline"] = []
     for w, t, s, h in ((1000, 1000 + 3600, 0.5, 4), (1000, 1000 + 86400, 0.5, 4), (1000, 1000 + 86400, 0.5, 10),
                        (1000, 1030, 1.0, 4), (1000, 1059, 1.0, 4), (1000, 1060, 1.0, 4), (2000, 1000, 1.0, 4),

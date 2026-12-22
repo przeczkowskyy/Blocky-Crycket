@@ -1,0 +1,20 @@
+{
+ "id": "r-20261222-232400-797d",
+ "tytul": "Uwagi Karola z gry: 8 z 14 naprawionych, 2 czekają na decyzję",
+ "opis_md": "Z 14 uwag Karola z 21.12 naprawiłem 8. Cztery kolejne sprawdziłem i nie wymagały zmian, a dwie czekają na Waszą decyzję. Poprawki są w Studio, **gracze zobaczą je dopiero po publikacji**.\n\n**Naprawione**\n- Okno maga: na stronie JEWELRY nie ma już napisów z zaklęć.\n- Samouczek: pet nie zakłada się sam, robi to gracz. Kto nie zdąży w 45 s, dostaje go po kroku.\n- Życie nie spada już po pierwszej broni (było 3804, potem 2023). Podnosiła je ukryta premia dla początkujących.\n- Drzewko: ikony są gotowe od razu po otwarciu (czekanie 397 → 14 ms w Studio).\n- Przedmioty z łupu, na przykład Bark Jacket, da się sprzedać. Przycisk pokazuje cenę za wszystkie sztuki (wcześniej za jedną). Nie daje to Rybek bez końca.\n- Karty statystyk: ważne liczby i nazwy są grube i kolorowe.\n- „!” na zakładce questów nie chowa się pod ramką.\n- „!” nad karczmarzem nie chowa się za lampą. Pali się zawsze, gdy można wziąć quest, a nie tylko przy pustej liście.\n- Znalezione przy okazji: pechowy gracz mógł w samouczku wydać na ulepszanie Rybki potrzebne na jajko i zostać bez peta. Po 3 nieudanych próbach gra puszcza go teraz dalej.\n\n**Bez zmian**\n- 210 Diamentów: nowy gracz zaczyna z 0 i po samouczku ma ok. 4. Reszta musiała zebrać się później, z gry albo z pakietu.\n- AUTO na komputerze nie nachodzi na ustawienia, DEX I i II już nie ma (D-320), a drzewko otwiera się płynnie.\n\n**Do decyzji** (Pytania otwarte)\n- 274: czy Król ma dawać Rybki w samouczku. Uwaga Karola kłóci się z jego decyzją D-292.\n- 275: czy najmocniejsze heksy mają wymagać wymaksowania sąsiadów.\n\n**Do obejrzenia w grze:** „!” nad karczmarzem. Narzędzie do zrzutów nie pokazuje takich znaków, więc sprawdziłem tylko jego ustawienia.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T23:24:00+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Podział pracy na cztery sesje 2026-12-22.md",
+   "etykieta": "Wyniki 14 punktów"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

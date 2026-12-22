@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót a62a86e170e9).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 7f2758bf6724).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -144,6 +144,7 @@ return {
 				rodzaj = "klient",
 				zdarzenie = "plansza",
 			},
+			potem = "zaloz_peta",
 		},
 		drzewko = {
 			cel = "zagroda",
@@ -309,6 +310,7 @@ return {
 		kontener = "PetyProba",
 		sygnal = "SterowanieSerwera",
 		kup = "kup",
+		wybierz = "wybierz",
 	},
 	cele = {
 		kowal = {
@@ -385,7 +387,7 @@ return {
 		petla_s = 2.6,
 		razy = 2,
 		po_zalozeniu_s = 1.2,
-		maks_s = 20.0,
+		maks_s = 45.0,
 	},
 	krol_portalu = {
 		kontener = "TeleportChmury",
@@ -2583,5 +2585,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "a62a86e170e9",
+	skrot = "7f2758bf6724",
 }

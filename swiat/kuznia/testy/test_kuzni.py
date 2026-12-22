@@ -276,7 +276,7 @@ class TestRegul(unittest.TestCase):
     ids = [s["id"] for s in D["skladniki"]]
 
     def test_4a_tabela_szans(self):
-        """D-283 (Karol 15.12): szanse stałe — ta sama tabela dla każdego wsadu; premia z drzewka tylko w górę, najwyżej
+        """D-283 (Karol 15.12): szanse stałe — ta sama tabela dla wsadu ze zwykłych składników; premia z drzewka tylko w górę, najwyżej
         maks na rzadkość, zabrana z Common; Unique stałe, małe (≤ 1%) i niezerowe (widoczne w oknie)."""
         T = D["szanse"]["stale"]
         K = D["rzadkosci"]["kolejnosc"]
@@ -286,10 +286,10 @@ class TestRegul(unittest.TestCase):
         self.assertAlmostEqual(sum(s.values()), 100, places=6)
         self.assertGreater(s["unique"], 0)
         self.assertLessEqual(s["unique"], 1)
-        for w in ({"kula_slime": 4}, {"serce_gaju": 16}, {"luska_weza": 4, "kula_slime": 12}):
+        for w in ({"kula_slime": 4}, {"kiel_wilka": 16}, {"lisc_zwijogona": 4, "serce_gaju": 12}):
             ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=3), None, w)
             self.assertTrue(ok)
-            self.assertEqual(o["szanse"], s)                    # składnik nie zmienia rzadkości
+            self.assertEqual(o["szanse"], s)                    # zwykły składnik nie zmienia rzadkości
             # Karol 20.12 (zadanie: D-309 litość Legendary): okno (ocena) pokazuje bazę także w środku litości
             ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=90, bezLegendy=75), None, w)
             self.assertEqual(o["szanse"], s)
@@ -300,6 +300,32 @@ class TestRegul(unittest.TestCase):
         self.assertAlmostEqual(p["rare"], T["rare"], places=6)
         self.assertAlmostEqual(p["common"], T["common"] - 1.5 - maks, places=6)
         self.assertAlmostEqual(sum(p.values()), 100, places=6)
+
+    def test_4l_szczescie_skladnikow_i_heks(self):
+        """D-323 (Paweł 22.12): rzadkie składniki +0,1 i składniki Strażnika +0,25 punktu Legendary za sztukę, tylko z
+        krainy wykucia, najwyżej +4; dodaje się premia heksu LUCKY FORGE i ukryta litość; Unique bez zmian."""
+        T = D["szanse"]["stale"]
+        dane = dict(LK.nowe(D), wykuc=3)
+        for w, pkt in (({"kula_slime": 16}, 0), ({"mech_trolla": 4}, 0.4), ({"serce_gaju": 4}, 1), ({"serce_gaju": 16}, 4),
+                       ({"mech_trolla": 6, "serce_gaju": 10}, 3.1), ({"kula_slime": 12, "serce_gaju": 4}, 1),
+                       ({"pecherz_rechotka": 1, "serce_gaju": 15}, 0), ({"luska_weza": 4, "kula_slime": 12}, 1)):
+            for drzewko in (0, 2):
+                ok, o = LK.ocena(D, dane, None, w, {"legendary": drzewko} if drzewko else None)
+                self.assertTrue(ok, w)
+                self.assertAlmostEqual(o["premiaSkladnikow"], pkt, places=6, msg=w)
+                self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + pkt + drzewko, places=6, msg=w)
+                self.assertAlmostEqual(o["szanse"]["common"], T["common"] - pkt - drzewko, places=6, msg=w)
+                self.assertAlmostEqual(o["szanse"]["unique"], T["unique"], places=6)
+        w = {"serce_gaju": 16}                                  # litość dokłada się do premii (rzut), okno jej nie pokazuje
+        d = LK.dodaj_skladniki(D, dict(LK.nowe(D), wykuc=90, bezLegendy=64), w)
+        ok, o = LK.plan(D, d, "wojownik", None, "Weapon", w, {k: 9 for k in D["kolejnoscKrain"]}, 10, {"legendary": 2})
+        self.assertTrue(ok, o)
+        self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + 4 + 2 + LK.litosc(D, d), places=6)
+        # heks LUCKY FORGE: 5 × 0,4 = +2 punkty, serwer drzewka pisze atrybut czytany przez kuźnię
+        drz = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
+        self.assertIn('"LUCKY FORGE", "ForgeLuck", 0.4, 5', drz)
+        srv = czytaj(REPO, "src", "server", "SkillTree.server.luau")
+        self.assertIn('"%slegendary"' % D["szanse"]["drzewko"]["atrybut"], srv)
 
     def test_4b_skladnik_wybiera_przedmiot(self):
         """D-283: najlepszy składnik wskazuje krainę i szczebel puli (Strażnik — najwyższy), więcej sztuk = szansa na

@@ -169,6 +169,7 @@ return {
 	},
 	poczatek = {
 		procent = 1.75,
+		procenty = { Strength = 1.75, Constitution = 0, Intelligence = 3, Dexterity = 3, Luck = 3, Armor = 3 },
 		zrodlo = "szczescie_poczatkujacego",
 		do_pierwszej_broni = true,
 		atrybut_wylacznika = "SzczesciePoczatkujacego",
@@ -228,7 +229,7 @@ return {
 		pilny_s = 8,
 		odstep_klucza_s = 6.5,
 		pilne_atrybuty = { "Gems", "Level" },
-		pilne_pakiety = { "drzewko", "kuznia", "kowal" },
+		pilne_pakiety = { "drzewko", "kuznia", "kowal", "brama_lesna", "poradnik", "TeleportChmury" },
 		atrybuty_po = { { prefiks = "SkillLoadout", czekaj_na = "SkillTree", maks_s = 15 } },
 		wyrzuc = {
 			zajety = true,
@@ -3109,5 +3110,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 10000, 4, "ok" } },
 		},
 	},
-	skrot = "523ec4e4f8e7",
+	skrot = "d15eef7e4324",
 }

@@ -7,8 +7,9 @@ propozycję Pawła (`B&C/Produkcja/Prompt dla agenta Karola — kuźnia i enchan
 uzasadnienie: `B&C/Gra/Kuźnia i enchanter — dane i balans (propozycja).md`. Jedyne źródło liczb dla kodu:
 `ustawienia.json` (liczby robocze, pytanie 146).
 
-**D-283 (Karol 15.12.2026) — składnik wybiera przedmiot, rzadkość ze stałych szans.** Składniki nie dają już
-szczęścia: rzadkość losuje się ze stałych szans (te same przy każdym wykuciu, podnieść je może tylko drzewko gracza),
+**D-283 (Karol 15.12.2026) — składnik wybiera przedmiot, rzadkość ze stałych szans.** Rzadkość
+losuje się ze stałych szans; Legendary podnoszą tylko heks LUCKY FORGE i — od D-323 (Paweł 22.12.2026) — rzadkie składniki
+i składniki Strażnika z krainy wykucia (`szanse.skladniki`),
 a najlepszy składnik wsadu wskazuje przedmiot w puli swojej krainy. Reguła, tabela i symulacja:
 `B&C/Gra/Kuźnia — składnik wybiera przedmiot (D-283).md` (symulacja `symulacja_d283.py`, plansza `plansza_d283.py`).
 
@@ -31,6 +32,7 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
 | `testy/test_kuzni.py` | testy bez Studio (dane, kontrola Luau, lustro Python ↔ Luau, reguły i balans) |
 | `testy/proba_play.py` | celowana próba w Play (K01–K09, z K07d — składnik wybiera przedmiot), wynik w `testy/wynik_play.json` |
 | `symulacja_d283.py`, `plansza_d283.py` | symulacja tempa D-283 (3 krainy × 250 walk, trzy sposoby wsadu, `--tabele` porównuje stałe szanse) i plansza PNG z jej wynikami |
+| `symulacja_d323.py` | ile Legendary wypada dawniej, ze składnikami i z heksem LUCKY FORGE (D-323), wsad 4 albo 16 sztuk |
 | `symulacja_d309.py` | symulacja ukrytej litości Legendary (D-309) na logice gry: wykucia nowego gracza do pierwszego Legendary albo Unique i do samego Legendary, dziś i dawniej (2,5% bez litości); domyślnie 40 000 graczy |
 | `testy/proba_play_enchanter.py` | próba etapu 2 w Play (E01–E11: enchanter, odmowy, Modyfikatory, scenki), wynik w `testy/wynik_play_enchanter.json` |
 
@@ -52,9 +54,10 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
   Założyć można egzemplarz własnej klasy przy poziomie ≥ wymaganego poziomu przedmiotu.
 - **Wykucie (D-283, Karol 15.12.2026):**
   - *Rzadkość* — szanse bazowe `szanse.stale` (Common 64 / Rare 25 / Epic 8,5 / Legendary 2 / Unique 0,5 %, od D-309),
-    takie same przy każdym wsadzie. Drzewko gracza może je podnieść: atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty
-    procentowe, najwyżej `szanse.drzewko.maks` = 10 na rzadkość, zabierane z Common). Węzłów drzewka, które to piszą,
-    jeszcze nie ma — haczyk czeka (premia 0). Ochrona bez zmian: pierwsze wykucie Rare, Epic najpóźniej po 10 bez Epica.
+    plus D-323: składnik Strażnika +0,25, rzadki +0,1 punktu Legendary za sztukę (tylko z krainy wykucia, najwyżej +4;
+    `L.premiaSkladnikow`). Drzewko gracza też je podnosi: atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty
+    procentowe, najwyżej `szanse.drzewko.maks` = 10 na rzadkość, zabierane z Common). Pisze go heks
+    LUCKY FORGE (`ForgeLuck`, +0,4 za poziom, 5 poziomów). Ochrona bez zmian: pierwsze wykucie Rare, Epic najpóźniej po 10 bez Epica.
   - *Ukryta litość na Legendary (D-309, Karol 20.12.2026)* — `ochrona.litosc`: licznik `bezLegendy` w profilu liczy
     wykucia od ostatniego Legendary albo Unique (zeruje go każde z nich). Wykucie nr i (1 = pierwsze po ostatnim)
     ma Legendary = baza (z premią drzewka) + max(0, i − 60) × 2 pkt % (61. → 4%, 62. → 6% … od 109. Legendary albo

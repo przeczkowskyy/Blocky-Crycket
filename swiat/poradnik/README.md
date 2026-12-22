@@ -21,8 +21,11 @@ migającą obwódkę zamiast takiej strzałki” — Highlight na lokalnym widok
 zwierzakach dalej zbugowany. Po prostu pokaż, jak się zakłada, i tyle. Zrób w oknie UI petów ruch muszką” — plansza
 3 kart usunięta; bez przeniesienia (`swiat: False`); strzałka na PETS, a w oknie petów kursor (rysunek
 `assets/processed/Poradnik/KursorPoradnika.png`, numer z `assets/manifest.json`) chwyta peta z plecaka i przeciąga go na
-wolne miejsce EQUIPPED, z podpisem DRAG A PET HERE (`pokaz` w `dane.py`). Krok kończy się po dwóch pętlach pokazu przy
-otwartym oknie albo zaraz po zmianie peta za graczem (zdarzenie klienta nadal nazywa się „plansza”). Pasek GOAL
+wolne miejsce EQUIPPED, z podpisem DRAG A PET HERE (`pokaz` w `dane.py`). Od 22.12.2026 (uwaga Karola: „ten potworek nie powinien być auto założony”) pet z jajka
+kupionego w poradniku czeka w plecaku (stan gracza przy blokadzie poradnika sam go nie zakłada), a pokaz trwa, aż gracz go
+założy, najwyżej `maks_s` (45 s) przy otwartym oknie. Kto go nie założy, dostaje go po kroku od serwera (haczyk
+`potem: zaloz_peta`). Gdy pet już idzie za graczem (dawny zapis), wystarczą dwie pętle pokazu (zdarzenie klienta nadal
+nazywa się „plansza”). Pasek GOAL
 (`swiat/wskazowki_gry`) zniknął z gry tego samego dnia.
 
 **Obowiązkowy (D-282, Karol 15.12.2026):** „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze
@@ -107,7 +110,8 @@ Walka gołymi łapami (start bez przedmiotów, zestaw kowala pusty): symulacja s
 slime'a, 1. poziom gracza, D-272 (broń 9 z poziomu): ze szczęściem początkującego slime 1. poziomu 99,9–100%,
 2. poziomu 99,1–99,4%, 3. poziomu 88,9% (Wojownik) – 94,5% (Zwiadowca); bez szczęścia (od drugiej walki) slime
 1. poziomu 52–77%, 2. poziomu 7–28%, 3. poziomu 0–6%. Poradnik prowadzi do slime'a o najniższym poziomie i zaraz potem
-do kuźni.
+do kuźni. Od 22.12.2026 premia nie obejmuje życia (`swiat/stan_gracza`, `SZCZESCIE_STATYSTYK`): ze szczęściem slime
+1. / 2. / 3. poziomu 100 / 95–98 / 80–85%.
 
 ## Od zera u Karola (tylko Studio)
 
@@ -115,7 +119,8 @@ Atrybut kontenera `PoradnikOdNowa = true` (domyślny po pierwszej budowie) i kon
 (ustawia `zbuduj.py` w Studio przez `StudioService:GetUserId()` — numeru nie ma w repozytorium): każde Play tego konta
 zaczyna poradnik od pierwszego kroku, a brama jest wtedy zamknięta tylko w pamięci serwera bramy. Poza Studio nic to
 nie znaczy, a budowa do wydania (`--publikacja`) zdejmuje atrybut konta. `python -B swiat/poradnik/zbuduj.py
---skrypty --od-nowa | --bez-od-nowa`.
+--skrypty --od-nowa | --bez-od-nowa`. Od 22.12.2026 wyłączone (Paweł: scena z królem nie ma się powtarzać); próba, że
+scena gra raz: `tools/studio/proba_zapisu_krola.py`.
 
 Haczyki prób (w wydaniu wycięte i usunięte): `Sygnaly/SterowanieProby` (serwer: `stan`, `zdarzenie`, `krok`, `start`,
 `ponownie` — jak ponowne wejście, `pomin` — profil „pominiety” jak po SKIP z wersji 1365, `czas` — czas w bieżącym

@@ -33,6 +33,9 @@
 	src/client/Wykrzykniki.client.luau na zakładce szuflady questów) i „!” nad karczmarzem (punkt „E karczma”).
 	Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): ten sam „!” także wtedy, gdy szuflada jest pusta (nic nie
 	jest śledzone), a na karcie GOALS jest cel do wzięcia — poza poradnikiem (doWziecia).
+	Paweł 22.12 (uwaga Karola: „Gdy mogę zabrać questy – powinien być wykrzyknik”): znak także przy częściowo pełnej
+	szufladzie — dopóki jest wolne miejsce (stan.maks) i cel do wzięcia. Znak nad karczmarzem rysuje się na wierzchu
+	(AlwaysOnTop): od strony placu zasłaniała go wisząca lampa.
 ]]
 
 local Players = game:GetService("Players")
@@ -390,10 +393,11 @@ end
 
 -- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika) — testerzy: „kropka, gdy ma questy do zabrania i ma
 -- puste”: szuflada pusta (żaden quest nie jest śledzony), a na karcie GOALS jest nieodebrany cel do wzięcia (TRACK).
+-- Paweł 22.12 (uwaga Karola): nie tylko pusta szuflada — każde wolne miejsce w niej (stan.maks, dziś 3).
 -- Zadania dzienne się nie liczą (bez TRACK, D-292). W trakcie poradnika bez tego powodu — krok „karczmarz” sam prowadzi
 -- do tablicy (inaczej nad karczmarzem stałyby dwa znaki naraz).
 local function doWziecia(): boolean
-	if not stan or #(stan.sledzone or {}) > 0 or player:GetAttribute("PoradnikTrwa") == true then
+	if not stan or #(stan.sledzone or {}) >= (stan.maks or 3) or player:GetAttribute("PoradnikTrwa") == true then
 		return false
 	end
 	for _, q in ipairs(stan.osiagniecia or {}) do
@@ -405,7 +409,7 @@ local function doWziecia(): boolean
 end
 
 -- D-292: „!” dla HUD (Wykrzykniki.client) i nad tablicą w karczmie — gdy jakieś zadanie czeka na odbiór
--- (Karol 20.12, zadanie: kropki alertów / strzałki poradnika: albo gdy szuflada jest pusta, a jest cel do wzięcia)
+-- (Karol 20.12, zadanie: kropki alertów / strzałki poradnika: albo gdy w szufladzie jest wolne miejsce, a jest cel do wzięcia)
 local function ustawWykrzyknik()
 	local jest = stan ~= nil and (czekaNaOdbior(stan.dzienne) or czekaNaOdbior(stan.osiagniecia) or doWziecia())
 	if player:GetAttribute("Wykrzyknik_Questy") ~= jest then
@@ -624,6 +628,7 @@ task.spawn(function()
 	bb.Size = UDim2.fromScale(2.4, 2.4)
 	bb.LightInfluence = 0
 	bb.MaxDistance = 160
+	bb.AlwaysOnTop = true -- Paweł 22.12 (uwaga Karola): lampa wisząca przed karczmarzem zasłaniała znak
 	local kolo = Instance.new("Frame")
 	kolo.Size = UDim2.fromScale(1, 1)
 	kolo.BackgroundColor3 = Color3.fromRGB(232, 56, 64)

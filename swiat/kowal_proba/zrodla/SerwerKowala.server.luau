@@ -774,7 +774,10 @@ local function sklep(polecenie, gracz, id)
 		-- przypadki wzorcowe logiki zostały bez zmian)
 		for _, o in oferta do
 			o.statyLiczby = L.statystyki(D, o.id, o.ulepszenie or 0)
-			o.cenaSprzedazy = cenaSprzedazy(o.id)
+			-- Paweł 22.12 (uwaga Karola nr 11): sprzedaż zabiera przedmiot razem z zapasowymi sztukami, więc przycisk SELL
+			-- i karta mają pokazywać cenę za wszystkie (było +59, a przychodziło 140)
+			local c, mam = cenaSprzedazy(o.id), st.dane.przedmioty[o.id]
+			o.cenaSprzedazy = if c and mam then c * (1 + math.max(0, math.floor(tonumber(mam.zapas) or 0))) else c
 		end
 		return { ok = true, oferta = oferta, zloto = zloto, poziom = poziom, klasa = st.klasa }
 	end

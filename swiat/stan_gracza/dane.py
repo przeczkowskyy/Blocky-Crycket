@@ -87,6 +87,12 @@ ZAPIS_WLACZONY = True
 # każda klasa (rozkłady wzorcowe, 1. poziom) wygrywa ze slime'em 3. poziomu w ≥ 95% walk (96/96/95%; slime 1. i 2.
 # poziomu 99–100%) — po D-096 w pierwszej zagrodzie chodzą slime'y 1.–3. poziomu (README, punkt 2b)
 SZCZESCIE_POCZATKUJACEGO = 1.75
+# Paweł 22.12.2026 (uwaga Karola: „na tutorialu miałem więcej HP”): premia obejmowała też Kondycję, więc po pierwszej broni
+# życie spadało (Wojownik 3716 → ok. 2000). Teraz bez Kondycji: życie jest od początku takie, jakie zostaje. Szansę
+# wygranej trzymają obrona, unik, krytyk i moc umiejętności (×4, limit premii); Siła bez zmian, żeby po pierwszej broni nie spadały
+# też obrażenia. Slime 1. poziomu 100%, 2. poziomu 95–98%, 3. poziomu 80–85% (przedtem 94–97%;
+# poradnik prowadzi do slime'a o najniższym poziomie).
+SZCZESCIE_STATYSTYK = {"Strength": 1.75, "Constitution": 0, "Intelligence": 3, "Dexterity": 3, "Luck": 3, "Armor": 3}
 
 GEMY_ZA_POZIOM = 10
 GEMY_ZA_STRAZNIKA = 100
@@ -314,7 +320,7 @@ def podstawa():
         "punkty": {"na_poziom": PUNKTY_DO_ROZDANIA, "auto_na_poziom": PUNKTY_SAMO_NA_POZIOM,
                    "atrybut": "PunktyDoRozdania", "atrybut_wylacznika": "PunktyStatystyk",
                    "komunikat_brak": "No points left — level up to get more", "licznik": "Points to spend: %d"},
-        "poczatek": {"procent": SZCZESCIE_POCZATKUJACEGO, "zrodlo": "szczescie_poczatkujacego", "do_pierwszej_broni": True,
+        "poczatek": {"procent": SZCZESCIE_POCZATKUJACEGO, "procenty": dict(SZCZESCIE_STATYSTYK), "zrodlo": "szczescie_poczatkujacego", "do_pierwszej_broni": True,
                      "atrybut_wylacznika": "SzczesciePoczatkujacego"},
         "gemy": {"za_poziom": GEMY_ZA_POZIOM, "za_straznika": GEMY_ZA_STRAZNIKA, "prefiks_straznika": PREFIKS_STRAZNIKA,
                  "komunikat_straznika": "+%d Gems for beating the Guardian for the first time!"},
@@ -344,7 +350,9 @@ def podstawa():
                   # najwyżej jeden na gracza co pilny_s (DataStore: jeden zapis klucza na 6 s)
                   # (odstep_klucza_s: dwa zapisy gracza nie bliżej niż tyle — zwykły zapis tuż po pilnym przepada)
                   "pilny_s": 8, "odstep_klucza_s": 6.5, "pilne_atrybuty": ["Gems", "Level"],
-                  "pilne_pakiety": ["drzewko", "kuznia", "kowal"],
+                  # 22.12.2026 (Paweł: scena z królem nie ma się powtarzać): + brama_lesna (klucz od króla, otwarta brama),
+                  # poradnik (krok) i TeleportChmury (gem w portalu) — wcześniej szły dopiero ze zwykłym zapisem co co_s
+                  "pilne_pakiety": ["drzewko", "kuznia", "kowal", "brama_lesna", "poradnik", "TeleportChmury"],
                   # 5.12 (B3): atrybuty przywracane dopiero, gdy właściciel zmieni atrybut `czekaj_na` (albo po maks_s):
                   # SkillSloty Pawła czyści wybór slotów, póki drzewko (atrybut SkillTree) się nie wczytało
                   "atrybuty_po": [{"prefiks": "SkillLoadout", "czekaj_na": "SkillTree", "maks_s": 15}],

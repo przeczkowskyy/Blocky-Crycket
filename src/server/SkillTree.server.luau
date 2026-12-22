@@ -42,6 +42,7 @@ if (Data :: any).STAT_SCALE ~= SKALA then
 		.. tostring(SKALA) .. ") — opis minimum premii w oknie drzewka kłamie")
 end
 local ATR_ZNALEZISKO = "DrzewkoZnalezisko" -- LUCKY FIND (D-276 D): % szansy na dodatkowy łup po wygranej walce
+local ATR_KUZNI = "DrzewkoKuzni_legendary" -- LUCKY FORGE (D-323): punkty procentowe Legendary przy wykuciu (czyta kuźnia)
 local ATR_PORADNIKA = "PoradnikTrwa" -- Karol 17.12 (D-297): poradnik trwa (swiat/poradnik, atrybuty.trwa)
 
 local last: { [Player]: number } = {}
@@ -111,6 +112,9 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 	-- LUCKY FIND (D-276 D): suma w procentach dla łupu walki (kuźnia); 0 = brak atrybutu
 	local znalezisko = sums.Find or 0
 	player:SetAttribute(ATR_ZNALEZISKO, if znalezisko > 0 then znalezisko else nil)
+	-- LUCKY FORGE (D-323, Paweł 22.12.2026): punkty Legendary dla kuźni; 0 = brak atrybutu
+	local kuznia = sums.ForgeLuck or 0
+	player:SetAttribute(ATR_KUZNI, if kuznia > 0 then kuznia else nil)
 
 	-- walka: premia do statystyk i do łupu jako źródło "drzewko" w stanie gracza.
 	-- Paweł 10.12 (pytanie 211, wariant b): procent ginął w zaokrągleniu silnika (12 CON × 1,02 = 12,24 → 12), więc

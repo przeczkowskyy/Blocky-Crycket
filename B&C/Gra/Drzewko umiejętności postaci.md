@@ -157,6 +157,7 @@ Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i
 | SKILL SLOT II | pokonany Strażnik Bagna (D-320; do 22.12 Strażnik Dżungli) | 150 |
 | SKILL SLOT III | pokonany Strażnik Pustyni (do 22.12 poziom 60) | 300 |
 | ARMOR BREAK / QUICK DRAW / CHEAP SPELLS i NINE LIVES (dawniej STR II, CON II) | poziom 15 | bez zmian |
+| LUCKY FORGE (D-323: +0,4 punktu Legendary w kuźni za poziom, 5 poziomów) | poziom 10 | 25, 50, 75, 100, 125 |
 | LUCKY FIND | poziom 20 | bez zmian |
 | ALL STATS | poziom 30 | bez zmian |
 | THIRD PET (trzeci pet w drużynie, od 22.12) | pokonany Strażnik Dżungli | 150 |

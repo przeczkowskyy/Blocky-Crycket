@@ -3,7 +3,7 @@
 """Próba poradnika v2 w Play — cały przebieg krok po kroku, zrzut każdego kroku (wyniki POZA repo).
 
     python -B swiat/poradnik/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--do <krok>]
-                                                  [--ponownie] [--samo]
+                                                  [--ponownie] [--samo] [--bez-zakladania]
 
 Play przez tools/studio_mcp.py (znacznik próby: stan gracza bez prawdziwego zapisu, świeży gracz). Przed Play próba
 ustawia na kontenerze Workspace/Poradnik atrybut PoradnikWProbie = true (poradnik ruszy mimo znacznika próby), po Stop
@@ -17,7 +17,8 @@ P04b blokada poradnika (wydatek spoza kroku odrzucony, dymek odmowy) · P05 ulep
 (przeniesienie, pełna cena) · P07 biżuteria (cena sakwy) · P08 jajko (przeniesienie, cena jajka) · P09 zagroda
 (strzałka na PETS, kursor w oknie petów — Karol 17.12) · P10 drzewko (dar Diamentów, SKILL SLOT I i pierwsza umiejętność klasy — D-297, slot 1) · P11 karczmarz (przeniesienie,
 quest) · P12 mistrz gier (przeniesienie, rzut) · P13 pożegnanie, profil (koniec), wskazówki wracają · P14 konsola bez
-błędów poradnika · P19 król przy gnieździe portalu po zdobyciu Forest Gem (D-292).
+błędów poradnika · P09b pet nie zakłada się sam,
+zakłada go gracz (Karol, 22.12) · P21 życie bohatera nie spada w poradniku ani po nim · P19 król przy gnieździe portalu po zdobyciu Forest Gem (D-292).
 Po --do <krok> (D-280, 15.12.2026): --ponownie — P15 ponowne wejście w połowie (haczyk "ponownie": pamięć serwera od zera,
 krok i dary z profilu; ten sam krok, bez drugiego daru składników) · --samo (D-282: poradnik obowiązkowy, bez SKIP
 TUTORIAL) — P16–P16c ciche zabezpieczenie kroków kowala, biżuterii i jajka (czas kroku haczykiem „czas”, dar kroku),
@@ -47,6 +48,22 @@ PK = 'local P = workspace:FindFirstChild("Poradnik") '
 KOD = {
     # dziennik zmian typu kamery u klienta z widocznymi w tej chwili ekranami (DisplayOrder ≥ 1) — szukanie, kto zostawia
     # kamerę Scriptable (15.12.2026: w próbie po kuźni kamera została Scriptable i poradnik czekał na koniec „scenki”)
+    # Paweł 22.12.2026 (uwagi Karola: „na tutorialu miałem więcej HP”, „czemu mam 210 diamentów”): dziennik życia bohatera
+    # (PodgladBohatera = życie z silnika walki), poziomu i Diamentów — wpis przy każdej zmianie, z krokiem poradnika
+    "dziennik_zycia": (
+        'if _G.PoradnikZycie then return "juz" end local d = {} _G.PoradnikZycie = d local gracz = game:GetService("Players").LocalPlayer '
+        'local P = workspace:WaitForChild("Poradnik") local rf = game:GetService("ReplicatedStorage"):WaitForChild("PodgladBohatera", 20) '
+        'task.spawn(function() local ost = "" while true do local ok, w = pcall(rf.InvokeServer, rf) '
+        'if ok and type(w) == "table" and w.zycie then local z = P.Sygnaly.SterowanieProbyKlienta:Invoke("stan") or {} '
+        'local t = string.format("zycie %s, cios %s-%s, poz. %s, Diamenty %s, pet %s", tostring(w.zycie), tostring(w.ciosOd), tostring(w.ciosDo), tostring(gracz:GetAttribute("Level")), '
+        'tostring(gracz:GetAttribute("Gems")), tostring(gracz:GetAttribute("PetAktywny"))) '
+        'if t ~= ost then ost = t table.insert(d, { krok = z.krok, zycie = w.zycie, gemy = gracz:GetAttribute("Gems"), t = t }) end end '
+        'task.wait(1.5) end end) return "ok"'
+    ),
+    "peta_i_slot": H + ('local o = game:GetService("Players").LocalPlayer.PlayerGui.OknoPetow local pan = o:FindFirstChild("Panel", true) '
+                        'local function s(x) local a, b = x.AbsolutePosition, x.AbsoluteSize return { a.X + b.X / 2, a.Y + b.Y / 2 } end '
+                        'return H:JSONEncode({ pet = s(pan.Backpack.Pet01), slot = s(pan.EquippedStrip.Slot1) })'),
+    "pet_gracza": GR + 'return tostring(gracz:GetAttribute("PetAktywny"))',
     "diag_kamery": (
         'if _G.PoradnikDiagKamery then return "juz" end local d = {} _G.PoradnikDiagKamery = d '
         'local t0 = os.clock() local kam = workspace.CurrentCamera '
@@ -200,6 +217,7 @@ def main():
     if os.path.normcase(wyj).startswith(os.path.normcase(REPO)):
         sys.exit("Folder wyników leży w repozytorium — podaj folder poza repo")
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
+    bez_zakladania = "--bez-zakladania" in argv  # 22.12.2026: gracz nie zakłada peta — po maks_s robi to serwer
     do_kroku = argv[argv.index("--do") + 1] if "--do" in argv else "gotowe"
     ponownie, samo = "--ponownie" in argv, "--samo" in argv
     os.makedirs(wyj, exist_ok=True)
@@ -577,6 +595,7 @@ def main():
                     time.sleep(1.0)
                     luau(KOD["zamknij_wybor"], "Client")
                 luau(KOD["ukryj"], "Client")
+                luau(KOD["dziennik_zycia"], "Client")
                 luau(KOD["diag_kamery"], "Client")  # dziennik zmian kamery (kto trzyma Scriptable: ekrany w tej chwili)
                 # P01 start
                 sv = czekaj(lambda: (lambda w: w if w.get("aktywny") else None)(serwer()), 60)
@@ -797,6 +816,7 @@ def main():
                 zrzut("26_zagroda_start")
                 t_pl = time.time()
                 slad, pokaz0, pokaz_max = [], None, 0.0
+                pet_przed, pet_po = luau(KOD["pet_gracza"], "Server").strip('"'), None
                 while time.time() - t_pl < 60:
                     kl = klient()
                     pk = kl.get("pokaz") or {}
@@ -808,6 +828,18 @@ def main():
                         zrzut_raz("28_okno_petow_kursor_chwyt", 0.0)
                         if (pk.get("czas") or 0) > 1.1:
                             zrzut_raz("29_okno_petow_kursor_przeciaga", 0.0)
+                        # Paweł 22.12.2026: pet nie jest założony i krok czeka, aż gracz go założy (dłużej niż dwie pętle)
+                        if (pk.get("czas") or 0) > 6 and pet_po is None and not bez_zakladania:
+                            m = js(KOD["peta_i_slot"], "Client")
+                            (x0, y0), (x1, y1) = m["pet"], m["slot"]
+                            ruch = [{"action": "moveTo", "x": x0, "y": y0}, {"action": "mouseButtonDown", "mouse_button": "left"}]
+                            for i in range(1, 6):
+                                ruch.append({"action": "moveTo", "x": x0 + (x1 - x0) * i / 5, "y": y0 + (y1 - y0) * i / 5})
+                            call("user_mouse_input", {"datamodel_type": "Client", "actions": ruch + [
+                                {"action": "wait", "wait_time_ms": 100}, {"action": "mouseButtonUp", "mouse_button": "left"}]})
+                            time.sleep(0.5)
+                            pet_po = luau(KOD["pet_gracza"], "Server").strip('"')
+                            zrzut_raz("29b_pet_zalozony", 0.0)
                     elif kl.get("oknoTekst") == "OPEN PETS" and kl.get("oknoSrodek"):
                         if not slad or slad[-1] != "OPEN PETS":
                             slad.append("OPEN PETS")
@@ -818,10 +850,17 @@ def main():
                 t_pl = time.time() - t_pl
                 sv = serwer()
                 zapisz("zagroda", {"slad": slad, "serwer": sv, "pokaz": pokaz0, "czas_s": round(t_pl, 1)})
+                if bez_zakladania:
+                    pet_po = czekaj(lambda: (lambda w: w if w != "nil" else None)(luau(KOD["pet_gracza"], "Server").strip('"')), 8)
+                punkt("P09b", pet_przed == "nil" and pet_po not in (None, "nil"),
+                      "pet za graczem przed założeniem: %s, po %s: %s" % (
+                          pet_przed, "kroku bez założenia (serwer)" if bez_zakladania else "przeciągnięciu", pet_po))
                 punkt("P09", sv.get("krok") == "drzewko" and slad == ["OPEN PETS"] and bool(pokaz0)
                       and bool((pokaz0 or {}).get("podpis")) and "Pet01" in str((pokaz0 or {}).get("zDo")),
                       "strzałki: %s; kursor %s (z → do: %s), pokaz do %.1f s; krok %s po %.0f s"
                       % (slad, bool(pokaz0), (pokaz0 or {}).get("zDo"), pokaz_max, sv.get("krok"), t_pl))
+                if do_kroku == "zagroda":
+                    raise Dosc()
                 # P10 drzewko
                 gemy0 = sv.get("gemy")
                 time.sleep(1.0)
@@ -939,6 +978,15 @@ def main():
             if samo:
                 test_samo()
         finally:
+            try:
+                zy = js('return game:GetService("HttpService"):JSONEncode(_G.PoradnikZycie or {})', "Client")
+                zapisz("zycie", zy)
+                for w in zy:
+                    log("  %-10s %s" % (w.get("krok"), w.get("t")))
+                spadki = [(a, b) for a, b in zip(zy, zy[1:]) if b["zycie"] < a["zycie"]]
+                punkt("P21", bool(zy) and not spadki, "życie bohatera nie spada w poradniku ani po nim: %s" % (spadki or "%d wpisów" % len(zy)))
+            except Exception as e:  # noqa: BLE001
+                log("dziennik życia:", e)
             try:
                 zapisz("kamera", js('return game:GetService("HttpService"):JSONEncode(_G.PoradnikDiagKamery or {})', "Client"))
             except Exception:  # noqa: BLE001

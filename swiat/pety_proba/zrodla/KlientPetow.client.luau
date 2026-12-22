@@ -1538,7 +1538,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, a: any, b: any, c: any)
 			komunikat(string.format(T.ulepszona, a), kolor("FFD54A"), 3)
 		end
 	elseif polecenie == "offline" then -- D-286: Rybki z zagrody za czas poza grą (liczy serwer przy wejściu)
-		if type(a) == "number" and a > 0 then
+		if type(a) == "number" and a > 0 and c ~= true then -- c = true: szczegóły pokazuje okno raportu (22.12)
 			komunikat(string.format(T.offline, skrotLiczby(a)), kolor("FFD54A"), 6)
 		end
 	elseif polecenie == "polaczony" then -- D-286: łączenie w gwiazdki (okno Pets); c = gotowy napis serwera

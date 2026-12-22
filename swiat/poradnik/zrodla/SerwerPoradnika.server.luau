@@ -534,6 +534,20 @@ function PO.pierwsza_bron(gracz, w)
 	end
 end
 
+-- zagroda: pet z jajka czeka w plecaku, a zakłada go gracz (stan gracza w poradniku sam tego nie robi). Kto przez cały
+-- pokaz go nie założył, dostaje go za sobą po kroku — nikt nie wychodzi z poradnika bez peta (Paweł 22.12)
+function PO.zaloz_peta(gracz, _w)
+	if gracz:GetAttribute(D.pokaz.pet) ~= nil then
+		return
+	end
+	local s = wolaj(sygnal(SG.kontener, "Pety"), "stan", gracz)
+	local pet = if type(s) == "table" and s.ok == true and s.aktywny == nil and type(s.kopie) == "table"
+		then next(s.kopie) else nil
+	if pet then
+		wolaj(sygnal(D.pety.kontener, D.pety.sygnal), D.pety.wybierz, gracz, pet, true)
+	end
+end
+
 -- dar Diamentów dokładnie na węzły kroku drzewka (raz na przebieg poradnika; D-297: SKILL SLOT I + pierwsza umiejętność
 -- klasy = TUTORIAL_COST): nagroda stanu gracza ze źródła Poradnik
 local function darGemow(gracz, w)

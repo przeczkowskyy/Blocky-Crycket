@@ -1050,6 +1050,13 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertTrue(str(self.atr("PoradnikOdmowa")).startswith("sprzedaz:"))
         self.assertTrue(self.pety("przychod", {"ile": 5, "zrodlo": "PetyProba", "cel": "zagroda"})["ok"])
         self.assertEqual(self.atr("Gold"), 785)
+        # Paweł 22.12.2026 (uwaga Karola): pet z jajka kupionego w poradniku czeka w plecaku — zakłada go gracz
+        self.assertTrue(blok({"wolno": [{"zrodlo": "PetyProba", "cel": "jajko_lesne"}]})["ok"])
+        w = self.pety("kup", {"ile": 300, "zrodlo": "PetyProba", "cel": "jajko_lesne", "pet": "zoledziak",
+                              "premia": {"zloto": 0.05, "doswiadczenie": 0}})
+        self.assertTrue(w["ok"], w)
+        self.assertEqual((self.atr("PetyLiczba"), self.atr("PetAktywny")), (1, None))
+        self.g.ustaw("Gold", 785)
         # po poradniku: nil zdejmuje blokadę
         self.assertEqual(blok(None), {"ok": True, "blokada": False})
         self.assertEqual(self.wydaj(150, zrodlo="Kuznia", cel="zaklecie")["zloto"], 635)
@@ -1322,10 +1329,14 @@ class TestSerweraOffline(unittest.TestCase):
         # do pierwszej wygranej sześć statystyk ×(1 + procent) przez źródło w Modyfikatory; po wygranej znika
         self.uruchom(poczatek=True)
         self.g.ustaw("Class", "Mage")
-        p = D["poczatek"]["procent"]
-        self.assertGreater(p, 0)
+        self.assertGreater(D["poczatek"]["procent"], 0)
+        # 22.12.2026 (uwaga Karola): premia osobno na statystykę, bez Kondycji — życie nie spada po pierwszej broni
+        pr = {s: D["poczatek"]["procenty"][D["atrybuty_statystyk"][s]] for s in D["statystyki"]}
+        self.assertEqual(pr["kondycja"], 0)
+        premie = {s: v for s, v in pr.items() if v}
         opis = self.wywolaj("Bohater", self.g.t)
-        self.assertEqual(opis["pet"], {s: p for s in D["statystyki"]})
+        self.assertEqual(opis["pet"], premie)
+        zycie = silnik.wartosci_postaci(opis)["zycie"]
         self.assertIn(D["poczatek"]["zrodlo"], self.mody("czytaj")["zrodla"])
         silnik.sprawdz_postac(opis, "gracz")
         # przegrana nie zdejmuje wzmocnienia
@@ -1338,11 +1349,12 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.mody("ustaw", "kowal", {"bron": 2}), {"ok": True})
         opis2 = self.wywolaj("Bohater", self.g.t)
         self.assertNotIn("pet", opis2)
+        self.assertGreaterEqual(silnik.wartosci_postaci(opis2)["zycie"], zycie)
         self.assertNotIn(D["poczatek"]["zrodlo"], self.mody("czytaj")["zrodla"])
         # razem z petem: procenty się sumują (pet z Modyfikatory + początek)
         self.uruchom(poczatek=True)
         self.mody("ustaw", "pety", {"procent": {"Luck": 0.1}})
-        self.assertEqual(self.wywolaj("Bohater", self.g.t)["pet"]["szczescie"], p + 0.1)
+        self.assertEqual(self.wywolaj("Bohater", self.g.t)["pet"]["szczescie"], min(pr["szczescie"] + 0.1, 3))  # limit premii silnika
         # wyłącznik w czasie gry
         self.k.ustaw(D["poczatek"]["atrybut_wylacznika"], False)
         self.assertEqual(self.wywolaj("Bohater", self.g.t)["pet"], {"szczescie": 0.1})
@@ -1364,7 +1376,7 @@ class TestSerweraOffline(unittest.TestCase):
             # 15.12.2026: pusty zestaw startowy (Karol 14.12) — nowy gracz walczy gołymi łapami
             startowa = [bronie[i] for i in podstawowe[k] if i in bronie]
             self.assertEqual(startowa, [], "klasa %s: pusty zestaw startowy" % k)
-            o["pet"] = {s: p for s in D["statystyki"]}
+            o["pet"] = premie
             wyg = sum(silnik.symuluj(o, {"potwor": "lesny_slime", "poziom": poziom_slime}, los.randrange(1, 2 ** 31 - 1))
                       ["wynik"] == "wygrana" for _ in range(600))
             self.assertGreaterEqual(wyg / 600, 0.93, k)

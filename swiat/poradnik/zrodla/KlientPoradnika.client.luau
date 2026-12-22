@@ -15,7 +15,7 @@
 		   w dymku; nie chodzi za graczem; po kroku zagrody żegna się i znika w iskrach;
 		5. po wygranej ze slime'em wyskok „+6 SLIME GOO”; krok zagrody (Karol 17.12.2026: „po prostu pokaż, jak się
 		   zakłada, i tyle. Zrób w oknie UI petów ruch muszką”): strzałka na PETS, a w oknie petów kursor przeciąga peta
-		   z plecaka na EQUIPPED (bez planszy kart); po dwóch pętlach pokazu albo po zmianie peta krok się kończy;
+		   z plecaka na EQUIPPED (bez planszy kart); pokaz trwa, aż gracz założy peta (Paweł 22.12), najwyżej D.pokaz.maks_s;
 		6. przejście do następnego celu (druga runda 14.12, Karol: „żebym się teleportował… zamiast chodzić”): po kroku,
 		   gdy nie ma scenek, okien ani wyskoków, zasłona się ściemnia, serwer stawia postać przy celu (przodem do niego),
 		   kamera staje za plecami, zasłona się rozjaśnia. Krok „krol” (D-292, Karol 16.12: poradnik rusza dopiero, gdy
@@ -27,7 +27,7 @@
 	Wszystko chowa się na czas scenek i walk (kamera nie Custom, ekran walki, wybór klasy, pasy kinowe bramy) i gdy HUD
 	jest schowany. Klient → serwer: "gotowy", "plansza", "pozegnanie", "skok" (położenie króla przy kroku „krol”).
 	Haczyk testowy Sygnaly/SterowanieProbyKlienta: ("stan") → opis tego, co widać (próba w Play) · ("plansza") — koniec
-	pokazu zakładania peta od razu (jak po dwóch pętlach).
+	pokazu zakładania peta od razu.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return
@@ -844,9 +844,16 @@ local function rysujPokaz(cz, dt)
 	if not pokaz.zmiana and podpisPeta() ~= pokaz.petPrzed then
 		pokaz.zmiana = pokaz.czas
 	end
-	if pokaz.czas >= PK.petla_s * PK.razy or pokaz.czas >= PK.maks_s
+	-- Paweł 22.12 (uwaga Karola): pet z jajka nie jest założony, więc pokaz trwa, aż gracz go założy (najwyżej maks_s, potem
+	-- zakłada go serwer); gdy pet już za graczem idzie (zapis sprzed zmiany) — same dwie pętle pokazu
+	local czekaNaPeta = gracz:GetAttribute(PK.pet) == nil
+	if (not czekaNaPeta and not pokaz.zmiana and pokaz.czas >= PK.petla_s * PK.razy) or pokaz.czas >= PK.maks_s
 		or (pokaz.zmiana and pokaz.czas >= pokaz.zmiana + PK.po_zalozeniu_s) then
 		koniecPokazu()
+		return
+	end
+	if pokaz.zmiana then
+		schowajPokaz() -- pet założony: kursor nie pokazuje już następnego miejsca
 		return
 	end
 	local s = skalaEkranu()

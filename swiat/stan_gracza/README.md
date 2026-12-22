@@ -131,7 +131,7 @@ Atrybuty kontenera do podglądu: `SerwerStanuGotowy`, `ZgodnoscLogikiStanu` („
   `python -B swiat/stan_gracza/dane.py` i `zbuduj.py --skrypty`. Atrybut kontenera `PunktyStatystyk = false` w czasie
   gry — jak przed D-097 (10 samo na poziom, darmowy „+”, bez licznika); przechodzi na odbudowany kontener.
 - **Gemy (D-099):** `GEMY_ZA_POZIOM` (10) i `GEMY_ZA_STRAZNIKA` (100) w `dane.py`; 0 wyłącza.
-- **„Szczęście początkującego” (18.11.2026):** `SZCZESCIE_POCZATKUJACEGO` w `dane.py` (1,75, czyli ×2,75; 0 = wyłączone) albo atrybut
+- **„Szczęście początkującego” (18.11.2026):** `SZCZESCIE_POCZATKUJACEGO` w `dane.py` (0 = wyłączone; liczby na statystykę: `SZCZESCIE_STATYSTYK`) albo atrybut
   kontenera `SzczesciePoczatkujacego = false`.
 - **Zapis postępu:** włączony od 19.11.2026 (D-110); atrybut kontenera `ZapisPostepu = false` wyłącza, kasowanie własnego
   zapisu `zbuduj.py --kasuj-zapis --tak` — rozdział „Zapis postępu”.
@@ -199,6 +199,10 @@ liście (bez wpisu łup dostaje odmowę `zle_zrodlo`). Krainy tokenów (`TokenyK
    jego sześć statystyk w walce ×2,75 (`SZCZESCIE_POCZATKUJACEGO = 1.75`). Działa przez wewnętrzne źródło
    `szczescie_poczatkujacego` w `Modyfikatory` (pole silnika `pet`), bez napisu dla gracza. Znika po pierwszej wygranej;
    przegrana go nie zdejmuje.
+   - **Od 22.12.2026 bez Kondycji (uwaga Karola: „na tutorialu miałem więcej HP”):** premia podnosiła też życie, więc po
+     pierwszej broni spadało (Wojownik 3716 → ok. 2000). Teraz Siła ×2,75, Kondycja bez premii, reszta ×4 (limit premii)
+     (`SZCZESCIE_STATYSTYK`). Slime 1. poziomu 100%, 2. poziomu 95–98%, 3. poziomu 80–85% (600 walk na komórkę; poradnik prowadzi
+     do slime'a o najniższym poziomie).
    - Po D-096 w pierwszej zagrodzie chodzą slime'y 1.–3. poziomu rozdane po miejscach, a gracz podchodzi do najbliższego
      (w próbach dymnych pierwsza walka przegrana 2 razy na 7 przy ×1,75).
    - ×2,75 to najmniejszy mnożnik, przy którym każda klasa wygrywa ze slime'em 3. poziomu w co najmniej 95% walk.
@@ -304,7 +308,7 @@ liście (bez wpisu łup dostaje odmowę `zle_zrodlo`). Krainy tokenów (`TokenyK
 11. **Bez zapisu:** profil w pamięci serwera; po wyjściu z gry wszystko znika (jak dziś). Miejsce na zapis: profil
     (`L.nowyProfil`, pole `wersja`), `swiat/las_pas_gra/zrodla/PamiecGracza.luau`.
 12. **Pety (17.11.2026):** premia peta do łupu poza silnikiem walki (D-059 mówi o mnożniku statystyk — następny krok),
-    pierwszy kupiony pet od razu aktywny, jedna kwota wydatku najwyżej 1 000 000 Złota.
+    pierwszy kupiony pet od razu aktywny (w poradniku, przy blokadzie, nie: zakłada go gracz — 22.12.2026), jedna kwota wydatku najwyżej 1 000 000 Złota.
 
 ## Zapis postępu (WŁĄCZONY 19.11.2026 decyzją D-110 — podpis Karola, czeka na potwierdzenie Pawła)
 Kod zapisu powstał 18.11.2026 i był sprawdzony na atrapie; 19.11.2026 jest włączony domyślnie (`ZAPIS_WLACZONY = True`
@@ -328,7 +332,8 @@ w `dane.py`). W Studio pisze do magazynu `BC_StanGracza_v1_Studio`; w wersji do 
 - **Martwa sesja** (serwer padł bez zapisu wyjścia) wygasa po `blokada_s` = 300 s (było 600 s; żywy serwer odświeża ją
   co ≤ 2,5 min).
 - **Zapis po ważnej zmianie** (`pilny_s` 8 s): zmiana Gemów albo poziomu, Gemy strażnika, dane pakietów `drzewko`,
-  `kuznia`, `kowal` (zakupy) — jeden zapis na gracza w oknie, dwa zapisy klucza nie bliżej niż 6,5 s.
+  `kuznia`, `kowal` (zakupy), od 22.12.2026 także `brama_lesna` (klucz od króla, otwarta brama), `poradnik` (krok) i
+  `TeleportChmury` (gem w portalu), żeby scena króla nie wracała po awarii serwera — jeden zapis na gracza w oknie, dwa zapisy klucza nie bliżej niż 6,5 s.
 - **Gemy strażnika:** znacznik pokonania strażnika jest w profilu od razu, a Gemy dopiero po pokazie walki — zapis
   w tym czasie liczy już Gemy z czekającego łupu (padnięcie serwera nie zabierze ich na zawsze).
 - **Wybór umiejętności (`SkillLoadout…`)** wraca dopiero po wczytaniu drzewka (atrybut `SkillTree`, najwyżej 15 s,

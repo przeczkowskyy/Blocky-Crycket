@@ -6493,6 +6493,7 @@ pustynia = {
 	szanse = {
 		stale = { common = 64, rare = 25, epic = 8.5, legendary = 2, unique = 0.5 },
 		drzewko = { atrybut = "DrzewkoKuzni_", maks = 10 },
+		skladniki = { rzadkosc = "legendary", naSztuke = { zwykly = 0, rzadki = 0.1, straznik = 0.25 }, maks = 4 },
 	},
 	ochrona = {
 		pierwszeWykucie = "rare",
@@ -6645,5 +6646,5 @@ koniec = "sfx_umiejetnosc_rzut",
 koniecMocny = "sfx_awans_poziom",
 },
 	},
-	skrot = "533d0ec7f2b0",
+	skrot = "7b1e53b6c020",
 }

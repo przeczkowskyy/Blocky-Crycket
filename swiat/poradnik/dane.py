@@ -91,7 +91,9 @@ USTAWIENIA = {
         # w oknie UI petów ruch muszką”): bez planszy 3 kart — strzałka na PETS, a w oknie petów kursor przeciąga peta
         # na EQUIPPED (D.pokaz). Bez znaku w świecie i bez przeniesienia (swiat = False): zagroda stoi przy jajku.
         # Zdarzenie końca zostaje „plansza” (nazwa zdarzenia klienta w logice i serwerze, nie wygląd)
-        "zagroda": {"cel": "zagroda", "swiat": False, "pokaz": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"}},
+        "zagroda": {"cel": "zagroda", "swiat": False, "pokaz": True, "koniec": {"rodzaj": "klient", "zdarzenie": "plansza"},
+                    # Paweł 22.12.2026 (uwaga Karola): peta zakłada gracz; kto go nie założy, dostaje go po kroku
+                    "potem": "zaloz_peta"},
         # drzewko Pawła płaci Diamentami wprost z atrybutu Gems — jednorazowy dar króla na węzły poradnika (dar, nie
         # „za darmo”: król mówi „Here are Diamonds”). D-297 (Karol 17.12, odpowiedź „b” na pytanie 245): gracz kupuje
         # SKILL SLOT I, a potem pierwszą umiejętność swojej klasy („klasa” = SkillTreeData.FIRST_CLASS_SKILL[Class]);
@@ -176,7 +178,7 @@ USTAWIENIA = {
     "samo": {"limit_s": 330, "limity": {"slime": 450}, "zapis_s": 30, "czekaj_s": 60, "atrybut": "PoradnikSamo",
              "akcje": {"kowal": "bron", "bizuteria": "sztuka", "jajko": "jajko"},
              "kuznia": "bron", "sztuka": {"rzadkosc": "common", "kraina": "las"}},
-    "pety": {"kontener": "PetyProba", "sygnal": "SterowanieSerwera", "kup": "kup"},
+    "pety": {"kontener": "PetyProba", "sygnal": "SterowanieSerwera", "kup": "kup", "wybierz": "wybierz"},
     # cele: instancja w Workspace (serwer czyta jej położenie) + znacznik miasteczka (gdzie staje gracz, front)
     # i miejsce króla obok celu: bok (w prawo od frontu, ujemne = w lewo) i przod (w stronę ulicy), w studach
     "cele": {
@@ -206,13 +208,13 @@ USTAWIENIA = {
     "odmowa": {"atrybut": "PoradnikOdmowa", "kolor": "E2453C", "s": 2.6, "dol": 22},
     # krok zagrody (Karol 17.12.2026: „pokaż, jak się zakłada, i tyle… ruch muszką”): w otwartym oknie petów kursor
     # chwyta pierwszego peta z plecaka (z) i przeciąga go na wolne miejsce EQUIPPED (do % numer miejsca; miejsce 1, gdy
-    # za graczem nie idzie żaden pet, inaczej 2), z podpisem nad pasem. Krok kończy się po `razy` pętlach pokazu przy
-    # otwartym oknie albo po_zalozeniu_s po zmianie peta za graczem (atrybuty pet / pet2 z pakietu petów), najwyżej maks_s.
+    # za graczem nie idzie żaden pet, inaczej 2), z podpisem nad pasem. Krok kończy się po_zalozeniu_s po założeniu peta
+    # (atrybuty pet / pet2 z pakietu petów), najwyżej maks_s; gdy pet już idzie za graczem — po `razy` pętlach (22.12.2026).
     # Kursor: rysunek Candy Sky (assets/processed/Poradnik/KursorPoradnika.png), grot w punkcie `grot` obrazu
     "pokaz": {"okno": "OknoPetow", "z": "Panel/Backpack/Pet01", "do": "Panel/EquippedStrip/Slot%d",
               "pet": "PetAktywny", "pet2": "PetAktywny2", "napis": "DRAG A PET HERE",
               "kursor": "KursorPoradnika", "grot": [0.19, 0.105], "kursor_px": 76,
-              "petla_s": 2.6, "razy": 2, "po_zalozeniu_s": 1.2, "maks_s": 20.0},
+              "petla_s": 2.6, "razy": 2, "po_zalozeniu_s": 1.2, "maks_s": 45.0},
     "krol_portalu": {"kontener": "TeleportChmury", "dane": "Dane", "bok": 6.5, "przod": 2.0, "widac_z": 260.0,
                      "mowi_z": 45.0, "wita_z": 14.0, "pozegnanie_s": 3.6,
                      "teksty": {"czeka": "Put the Forest Gem here!", "gotowe": "The portal is open. Well done, hero!"}},

@@ -80,6 +80,30 @@ Zrzuty Karola leżą tylko na komputerze Pawła (repo jest publiczne, nie commit
 
 Kolejność: najpierw 1, 2, 11, 13, 14 (widoczne błędy), potem 3 i 7 (pomiar), 4 i 5, 12. Na końcu pytania 8 i 10.
 
+### Wyniki (22.12, sesja 3)
+Poprawki są w Studio. **Gracze zobaczą je dopiero po publikacji** (bez „tak” Pawła nie publikuję).
+
+| # | Wynik | Co było i co jest |
+|---|---|---|
+| 1 | **Naprawione** | Po ponownym otwarciu okna maga na zakładce JEWELRY wracały elementy zaklęcia broni. Teraz są tylko na stronie ENCHANT; po powrocie nie ma też „PUT A WEAPON HERE” na broni |
+| 2 | **Naprawione** | Pierwszy pet zakładał się sam przy zakupie. W samouczku czeka teraz w plecaku, a kursor pokazuje przeciąganie, aż gracz go założy. Kto nie zrobi tego przez 45 s, dostaje go po kroku. Poza samouczkiem bez zmian |
+| 3 | **Zmierzone, bez zmian** | Nowy gracz zaczyna z 0 Diamentów i kończy samouczek z ok. 4 (35 od Króla od razu wydaje w drzewku). Testowe 1000 widać tylko w próbach w Studio, zapis gracza je zastępuje. 210 to nie jest kwota startowa. Najpewniej zebrały się z gry (100 za pierwszego Strażnika, 10 za poziom, questy) albo z pakietu (STARTER PACK 150, VIP 30 dziennie); z samego zrzutu nie da się tego rozstrzygnąć |
+| 4 | **Naprawione** | Ikony heksów wypadały z pamięci, zanim gracz otworzył drzewko, i ładowały się od nowa. Teraz wczytują się razem z oknami i wracają na końcu. Pierwsze otwarcie czekało na grafiki 397 ms, teraz 14 ms (komputer i symulowany telefon, Studio) |
+| 5 | **Zmierzone, bez zmian** | Otwieranie jest płynne: najdłuższa klatka 18–22 ms na komputerze i na symulowanym telefonie. Treść drzewka zrobiła D-320 |
+| 6 | **Już działało** | Na komputerze AUTO stoi obok zębatki, nic nie nachodzi |
+| 7 | **Naprawione** | Karol miał rację: premia początkującego podnosiła też życie, a po pierwszej broni znikała (3804 → 2023). Teraz nie obejmuje życia. Pierwszy slime samouczka dalej 100% wygranych; slime 3. poziomu 80–85% zamiast 94–97%, ale samouczek do niego nie prowadzi |
+| 8 | **Pytanie 274** | Nic nie zmieniono (sprzeczne z D-292) |
+| 9 | **Już działało** | D-320: DEX I i II już nie ma. Został jeden heks uniku (QUICK FEET), a każdy inny heks walki robi co innego |
+| 10 | **Pytanie 275** | Nic nie zmieniono |
+| 11 | **Naprawione** | Nie dało się sprzedać zbroi i broni z łupu, które mają ikonę 2D (np. Bark Jacket Zwiadowcy): gra gubiła ich cenę. Przy okazji: kilka sztuk tego samego przedmiotu sprzedaje się razem (D-292), a przycisk pokazywał cenę jednej (+59, przychodziło 140). Teraz pokazuje cenę za wszystkie. Założony przedmiot trzeba najpierw zdjąć, a ostatniej broni sprzedać nie można. **Rybek bez końca z tego nie ma:** przedmioty z łupu wypadają tylko z wygranych walk (10%, 30%, Strażnik 50%), sprzedają się za ¼ ceny (7–22 Rybki w Lesie), darmowych przedmiotów startowych nie ma, a w samouczku sprzedaż jest zablokowana |
+| 12 | **Naprawione** | Na kartach statystyk liczby gracza są większe, grube i pomarańczowe, a nazwy (dodge chance, magic damage…) grube i niebieskie |
+| 13 | **Naprawione** | „!” na zakładce questów stoi teraz w lewym górnym rogu, cały widoczny przy otwartej i zamkniętej szufladzie |
+| 14 | **Naprawione** | „!” nad karczmarzem był, ale zasłaniała go wisząca lampa; teraz rysuje się na wierzchu. Oba znaki palą się też wtedy, gdy gracz śledzi 1 albo 2 questy i może wziąć następny (wcześniej tylko przy pustej szufladzie) |
+
+**Znalezione przy okazji i naprawione:** w kroku ulepszania samouczek ma przepuścić gracza dalej po 3 nieudanych próbach, a liczył tylko pierwszą, gdy kolejne były takie same. Przy pechu (4 pudła z rzędu, ok. 9% graczy przy szansie 45%) mogło potem zabraknąć Rybek na jajko, a gracz mógł skończyć samouczek bez peta (wynika z kodu i cen, nie z próby). Teraz liczy się każda próba. Zostaje jedna luka: limit liczy próby, nie rzuty, więc gracz, który sam wybierze dużo wyższą ocenę, wyda więcej na jedną próbę (w próbie z celem SSS: 15, 60 i 75 Rybek).
+
+Próby: `tools/studio/proba_uwag_karola.py` na komputerze 15/15 (przed poprawkami 9/14), telefon Galaxy A06 (symulator) 17/17; wymuszone trzy pudła `tools/studio/proba_pudel_poradnika.py` 4/4; samouczek od zera 21/21. Zrzuty narzędzia nie pokazują znaków rysowanych na wierzchu, więc „!” nad karczmarzem warto obejrzeć w grze.
+
 ## Sesja 4: obrysy i błędy UI
 **Paweł:** „do ogarniania UI, żeby te outliny dać nawet na takie karty podpowiedzi i tak dalej, żeby wszystko się tak rozróżniało oraz żeby te wszystkie tam błędy powyłapywać i poprawiać.”
 

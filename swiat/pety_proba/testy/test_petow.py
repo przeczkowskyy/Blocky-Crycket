@@ -1622,6 +1622,18 @@ class TestSerweraOffline(unittest.TestCase):
             self.assertEqual(self.atr("Gold") - zl, ile)
             return w
         proba(3600, 3600)
+        # 22.12.2026 (raport po zalogowaniu): po przerwie od okno_od_s dane okna w atrybucie gracza, suma petów = wypłata
+        rap = self.atr("RaportZagrody")
+        _, ile, przerwa, limit, wiecej, pety = rap.split("|")
+        pety = [p.split(",") for p in pety.split(";")]
+        self.assertEqual((int(ile), int(przerwa), float(limit), wiecej),
+                         (int(3600 * stawka * O["ulamek"] + 1e-9), 3600, O["maks_h"], "1"))
+        self.assertEqual(sum(int(p[3]) for p in pety), int(ile))
+        self.assertEqual({p[0] for p in pety}, set(self.zagroda()["stan"]["stoja"]))
+        self.assertIs(self.od_serwera("offline")[-1][3], True)
+        krotka = proba(O["okno_od_s"] - 1, O["okno_od_s"] - 1)    # krótsza przerwa: sam napis, raport się nie zmienia
+        self.assertEqual(self.atr("RaportZagrody"), rap, krotka)
+        self.assertIs(self.od_serwera("offline")[-1][3], False)
         proba(10 * 3600, O["maks_h"] * 3600)                      # limit 4 h
         proba(O["min_s"] - 1, 0)                                  # krótka przerwa: nic
         w = self.hak("offline", self.gracz.t, {"widziany": int(self.sw.czas) + 600})   # znacznik z przyszłości

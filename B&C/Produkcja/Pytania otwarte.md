@@ -2922,6 +2922,26 @@ Szczegóły: pomiary i tabela w [[Przegląd logiki drzewka 2026-12-22]], plansze
 **Odpowiedź:** Karol, 2026-12-22 (czat): „tak” na wariant (a) — przebudowa i publikacja po testach.
 Rozstrzyga: D-320
 
+## 274. Karol: samouczek z Rybkami od Króla czy bez?
+- Karol 21.12: „Nie dawajmy na tutorialu rybek graczu”. Karol 16.12 (D-292): gracz dostaje na start tyle Rybek, ile kosztują kroki samouczka.
+- (a) zostaje jak dziś: 715 Rybek od Króla na początku, gracz wydaje je w krokach;
+- (b) Król płaci krok po kroku: tuż przed krokiem gracz dostaje dokładnie jego cenę, więc nigdy nie widzi dużej sumy — poleca agent;
+- (c) zero Rybek, kroki samouczka za darmo (zmienia D-292, „nic za darmo”).
+Gra: bc
+
+Szczegóły: ceny kroków: wykucie 100, trzy próby ulepszenia 45, zaklęcie 150, sakwa 120, jajko 300 (`swiat/poradnik/dane.py`, `rybki.na_start`). W samouczku nie da się tych Rybek wydać na nic innego ani niczego sprzedać. Zdanie agenta (D-114): (b) dalej uczy płacenia, a znika to, co przeszkadza, czyli duża suma od razu na starcie. (c) jest najprostsze, ale gracz pierwszy raz płaci dopiero po samouczku, bez podpowiedzi. Nic nie zmieniono w grze.
+**Odpowiedź:**
+
+## 275. Karol, Paweł: mocne heksy dopiero po wymaksowaniu sąsiadów?
+- Pomysł Karola z 21.12: „można odblokować niektóre rzeczy dopiero po wymaksowaniu paru pól”.
+- (a) bez zmian: heks odsłania sąsiad na poziomie 1, a najmocniejsze czekają na poziom gracza (15) albo Strażnika;
+- (b) tylko najmocniejsze heksy (NINE LIVES, drugi heks klasy, pasywne umiejętności) wymagają dwóch sąsiadów na 5/5 — poleca agent, po opiniach testerów;
+- (c) każdy kolejny pierścień wymaga wymaksowania poprzedniego.
+Gra: bc
+
+Szczegóły: drzewko przebudowano 22.12 (D-320), więc najpierw warto zobaczyć, jak testerzy grają nowymi heksami. Zdanie agenta (D-114): (b) daje cel i powód, żeby kończyć heksy, a nie skubać po jednym poziomie. (c) zabiera wybór: każdy gracz miałby to samo drzewko. Kto już kupił taki heks, powinien go zachować. Zob. [[Przegląd logiki drzewka 2026-12-22]].
+**Odpowiedź:**
+
 ## 276. Paweł: Lodowiec — czy ten plan krainy zostaje?
 - Potwory: trzy kule mchu, trójnóg z okiem, głaz na jednej nodze, narwal pod lodem i cały mamut jako Strażnik. Zostają czy któregoś wymienić?
 - Nazwa: (a) Brainfreeze Glacier — poleca agent, (b) Popsicle Glacier, (c) Lost & Frozen Glacier.

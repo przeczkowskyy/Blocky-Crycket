@@ -337,7 +337,8 @@ end
 -- D-283 (Karol 15.12.2026): składniki nie dają szczęścia. Najlepszy składnik wsadu (dalsza kraina, potem dalsza
 -- pozycja w krainie: zwykłe potwory po kolei stref, rzadki, Strażnik) wskazuje KRAINĘ wykucia i SZCZEBEL w puli
 -- tej krainy; więcej sztuk we wsadzie (także słabszych) daje szansę na następny szczebel. Szanse rzadkości stałe
--- (D.szanse.stale), podnosi je tylko premia z drzewka gracza. Lustro najlepszy_skladnik … podglad z logika_kuzni.py.
+-- (D.szanse.stale), podnosi je premia z drzewka gracza i — od D-323 (Paweł 22.12.2026) — rzadkie składniki i składniki
+-- Strażnika z krainy wykucia (L.premiaSkladnikow; tylko Legendary). Lustro najlepszy_skladnik … podglad z logika_kuzni.py.
 function L.najlepszySkladnik(D, wsad)
 	local best = nil
 	for i = 1, #D.skladniki do
@@ -399,6 +400,37 @@ function L.szanseStale(D, premia)
 		out[K[i]] = w[K[i]] * 100 / suma
 	end
 	return out
+end
+
+-- D-323 (Paweł 22.12.2026): punkty procentowe Legendary za lepsze składniki — D.szanse.skladniki.naSztuke[ranga] za
+-- sztukę, tylko składniki z krainy wykucia, razem najwyżej maks. Lustro: premia_skladnikow
+function L.premiaSkladnikow(D, kraina, wsad)
+	local P = D.szanse.skladniki
+	if P == nil or type(wsad) ~= "table" then
+		return 0
+	end
+	local suma = 0
+	for i = 1, #D.skladniki do
+		local S = D.skladniki[i]
+		local n = wsad[S.id]
+		if S.kraina == kraina and liczba(n) and n >= 1 then
+			suma = suma + n * (P.naSztuke[S.ranga] or 0)
+		end
+	end
+	return math.min(suma, P.maks)
+end
+
+-- premia z drzewka + premia za składniki { [rzadkość] = punkty } albo nil, gdy obu brak. Lustro: premia_razem
+function L.premiaRazem(D, premia, kraina, wsad)
+	local pkt = L.premiaSkladnikow(D, kraina, wsad)
+	if pkt <= 0 then
+		return premia
+	end
+	local w = if type(premia) == "table" then kopia(premia) else {}
+	local r = D.szanse.skladniki.rzadkosc
+	local p = w[r]
+	w[r] = (if liczba(p) and p > 0 then p else 0) + pkt
+	return w
 end
 
 -- szansa (procent) na następny szczebel puli: za każdą sztukę ponad odSztuk + naSztuke, najwyżej maks
@@ -803,7 +835,8 @@ function L.ocena(D, dane, kraina, wsad, premia)
 	local S = L.najlepszySkladnik(D, wsad)
 	local gw = L.gwarancja(D, dane)
 	local w = { kraina = k, skladnik = S.id, pozycja = S.pozycja, razem = razem, szansaWyzej = L.szansaWyzej(D, razem),
-		koszt = D.koszty.wykucie[k], szanse = L.szanseZGwarancja(D, L.szanseStale(D, premia), gw) }
+		koszt = D.koszty.wykucie[k], premiaSkladnikow = L.premiaSkladnikow(D, k, wsad),
+		szanse = L.szanseZGwarancja(D, L.szanseStale(D, L.premiaRazem(D, premia, k, wsad)), gw) }
 	if gw ~= nil then
 		w.gwarancja = gw
 	end
@@ -846,7 +879,7 @@ function L.plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom, premia)
 	-- gwarancja ochrony nakłada się po litości
 	local lit = L.litosc(D, dane)
 	if lit > 0 then
-		o.szanse = L.szanseZGwarancja(D, L.szanseZLitoscia(D, L.szanseStale(D, premia), lit), o.gwarancja)
+		o.szanse = L.szanseZGwarancja(D, L.szanseZLitoscia(D, L.szanseStale(D, L.premiaRazem(D, premia, k, wsad)), lit), o.gwarancja)
 	end
 	return true, o
 end

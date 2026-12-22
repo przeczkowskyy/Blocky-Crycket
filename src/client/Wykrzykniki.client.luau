@@ -42,11 +42,13 @@ end
 
 local pulsy: { [Frame]: UIScale } = {}
 
-local function zrobZnak(b: GuiObject): Frame
+-- Paweł 22.12 (uwaga Karola: „Kropka za boxem”): zakładka questów wchodzi prawą stroną pod ramkę szuflady, więc jej znak
+-- stoi w lewym górnym rogu; przyciski lewej kolumny — w prawym
+local function zrobZnak(b: GuiObject, poLewej: boolean): Frame
 	local f = Instance.new("Frame")
 	f.Name = NAZWA_ZNAKU
 	f.AnchorPoint = Vector2.new(0.5, 0.5)
-	f.Position = UDim2.fromScale(0.86, 0.14)
+	f.Position = UDim2.fromScale(if poLewej then 0.2 else 0.86, 0.14)
 	f.Size = UDim2.fromScale(0.36, 0.36)
 	f.SizeConstraint = Enum.SizeConstraint.RelativeYY
 	f.BackgroundColor3 = Color3.fromRGB(232, 56, 64)
@@ -88,7 +90,7 @@ local function odswiez(nazwa: string)
 	local jest = player:GetAttribute(PREFIKS .. nazwa) == true
 	local znak = b:FindFirstChild(NAZWA_ZNAKU) :: Frame?
 	if jest and not znak then
-		zrobZnak(b)
+		zrobZnak(b, nazwa == "Questy")
 	elseif znak then
 		znak.Visible = jest
 	end

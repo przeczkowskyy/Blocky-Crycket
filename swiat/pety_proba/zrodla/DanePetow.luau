@@ -568,6 +568,7 @@ return {
 			zapis_co_s = 30,
 			kwota_naraz = 100000,
 			cel = "zagroda_offline",
+			okno_od_s = 300,
 		},
 		wybieg = {
 			_opis = "26.11.2026 (uwaga Pawła do raportu z nocy, propozycja): pety w zagrodzie chodzą luzem po wybiegu zamiast stać na miejscach; od decyzji Pawła z 26.11 („legowiska znikają, tempo okej”) legowisk na mapie nie ma, a „drzemka” to dłuższy odpoczynek tam, gdzie pet stoi. Tylko obraz u gracza — kto stoi w zagrodzie i ile daje Rybek, liczy serwer jak dotąd. Prostokąt wybiegu liczy dane_petow.py z miejsc petów na mapie (znaczniki zagroda_miejsce_N) i marginesów niżej (study: bok — ku bocznym płotom, tyl — ku korytu, przod — ku miskom przy bramce). predkosc i postoje: przedziały losowania; tempo_chodu: tempo klipu chodu przy spacerze; drzemka: co któryś raz pet wraca na swoje legowisko i stoi dłużej; odstep: najmniejsza odległość nowego celu od innych petów; mijanie: bliżej niż tyle od peta na drodze — postój i nowy cel. wlaczony = false przywraca stanie na legowiskach.",
@@ -5260,6 +5261,29 @@ return {
 			{ d = -3, wynik = 4 },
 			{ d = "2", wynik = 4 },
 		},
+		podzial_offline = {
+			{
+				stoja = { "zoledziak", "jelonek_gaju", "perlowa_wydra" },
+				gw = { zoledziak = 2 },
+				ile = 1000,
+				wynik = { 114, 253, 633 },
+			},
+			{ stoja = { "zoledziak", "mchowy_slimak", "lisciolis" }, gw = {}, ile = 1, wynik = { 0, 0, 1 } },
+			{
+				stoja = { "zoledziak", "mchowy_slimak", "lisciolis", "swietlikowka", "jelonek_gaju" },
+				gw = { jelonek_gaju = 3 },
+				ile = 777,
+				wynik = { 19, 33, 52, 85, 588 },
+			},
+			{ stoja = { "swietlikowka", "swietlikowka", "swietlikowka" }, gw = {}, ile = 100, wynik = { 34, 33, 33 } },
+			{
+				stoja = { "palkus", "nenufarek", "wazeczka", "ognik", "perlowa_wydra" },
+				gw = { wazeczka = 1 },
+				ile = 123457,
+				wynik = { 6501, 10826, 34656, 28154, 43320 },
+			},
+			{ stoja = { "zoledziak" }, gw = {}, ile = 0, wynik = { 0 } },
+		},
 		offline = {
 			{ w = 1000, t = 4600, s = 0.5, h = 4, ile = 900, sek = 3600 },
 			{ w = 1000, t = 87400, s = 0.5, h = 4, ile = 3600, sek = 14400 },
@@ -5276,5 +5300,5 @@ return {
 			{ w = 1000.5, t = 4600.25, s = 0.1625, h = 4, ile = 292, sek = 3599 },
 		},
 	},
-	skrot = "ade1c7412f11",
+	skrot = "3980130b7e62",
 }

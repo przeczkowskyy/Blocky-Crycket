@@ -43,6 +43,13 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 - **Do wydania (D-280, Karol 15.12):** kto dostaje poradnik — gracz bez wpisu poradnika w profilu i bez postępu (poziom 1, zero wygranych); wpis „ukończony” albo „pominięty” w profilu (pakiet `poradnik` stanu gracza) i poradnik nie wraca. Ponowne wejście w połowie wraca do bieżącego kroku z profilu (dary nie drugi raz). ~~Przycisk **SKIP TUTORIAL**~~ (był tylko w wersji 1365 — od D-282 poradnik jest obowiązkowy; gracze, którzy wtedy pominęli, zostają z ukończonym poradnikiem). Znacznik próby gry dalej wyłącza poradnik (wyjątek `PoradnikWProbie` tylko w próbach, zakazany w wydaniu). Kuźnia przez wydawalny sygnał `Workspace/Kuznia/Sygnaly/Poradnik` („stan”, „dar” — tylko gracz z aktywnym poradnikiem, raz na sesję, tylko pierwsza kraina) zamiast haczyków testowych; pierwszą broń zakłada sama kuźnia, dla wszystkich graczy.
 
 ## Stan implementacji
+### Pet zakładany przez gracza, życie bez skoku (22.12.2026, uwagi Karola)
+- [x] Pet z jajka w samouczku nie zakłada się sam: kursor pokazuje przeciąganie, aż gracz go założy (najwyżej 45 s, potem zakłada go serwer).
+- [x] Premia początkującego nie obejmuje życia, więc nie spada ono po pierwszej broni (było 3804 → 2023).
+- [x] Cały samouczek od zera w Play: 21/21.
+- [x] Trzy nieudane próby ulepszenia zawsze przepuszczają gracza dalej (wcześniej powtórzone, takie same pudło się nie liczyło).
+- [ ] Rybki na start: pytanie 274.
+
 ### Strzałki przyklejone do celu (20.12.2026, uwaga testerów)
 Karol przekazał uwagę testerów: „W tutorialu strzałki nad przyciskami nie nadążają za graczem.”
 - Przyczyny:
@@ -128,7 +135,7 @@ Karol: „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierw
 ### Prototyp (14.12.2026)
 - [x] Pakiet `swiat/poradnik` (kontener `Workspace/Poradnik` w Studio): jedna mechanika kroku w danych (`etapy`: cel, bon, dar, warunek końca, rada) i reguły strzałek w oknach (`okna.wskazowki`); lustro logiki w Pythonie, testy offline (`testy/test_poradnika.py`), próba w Play (`testy/proba_play.py`).
 - [x] Tylko u Karola: strażnik Studio, atrybut kontenera `TylkoDlaGracza` (konto z Studio, numer nie trafia do repozytorium), wyłączony w próbach gry ze znacznikiem próby, poza listą wydania (`tools/publikacja_bc.json` → `poza_wydaniem`).
-- [x] **Od zera:** atrybut kontenera `Workspace/Poradnik` → `PoradnikOdNowa = true` (domyślnie po budowie) — każde Play zaczyna poradnik od pierwszego kroku, a brama jest zamknięta tylko w pamięci serwera bramy; `false` = postęp z profilu i poradnik tylko raz.
+- [x] **Od zera:** atrybut kontenera `Workspace/Poradnik` → `PoradnikOdNowa = true` (domyślnie po budowie) — każde Play zaczyna poradnik od pierwszego kroku, a brama jest zamknięta tylko w pamięci serwera bramy; `false` = postęp z profilu i poradnik tylko raz. **Od 22.12.2026 wyłączone (Paweł: scena z królem ma się nie powtarzać).** Włącza się na nowo: `python -B swiat/poradnik/zbuduj.py --skrypty --od-nowa`.
 - [x] Za darmo: „bon” w stanie gracza (`swiat/stan_gracza`: jedna akcja ze źródła i na cel z kwotą 0; dla sakwy najwyżej cena jednej sakwy); drzewko płaci Diamentami wprost z atrybutu (plik Pawła), więc zamiast bonu król daje dokładnie koszt pierwszego węzła (nowe źródło nagrody „Poradnik”).
 - [x] Zdanie króla o porwanej kotce w scence „król daje klucz” (dla wszystkich graczy, napis w dolnym pasie kinowym przed „TAKE THIS KEY!”); wskazówki celu milkną na czas poradnika (atrybut gracza `PoradnikTrwa`).
 - [x] **Próba w Play (14.12, 22:45):** `swiat/poradnik/testy/proba_play.py` — świeży gracz przechodzi cały poradnik za strzałkami (klika dokładnie to, co wskazuje strzałka) — 12/12: scenka króla ze zdaniem o kotce, slime i +6 składników, wykucie, ulepszenie oceny, zaklęcie, sakwa i biżuteria, jajko — wszystko za 0 Rybek; plansza petów, węzeł drzewka z darem Diamentów, pożegnanie i baner, profil `koniec = true`, wskazówki celu wracają, konsola bez błędów. Próba bramy `proba_krola.py --bramy-krain` 16/16. Zrzuty kroków poza repo: folder „Poradnik v2 — próba 2026-12-14” w Obrazach na komputerze Karola.

@@ -305,7 +305,8 @@ function K.podglad(rodzaj: string, wsad: { [string]: number }): any
 		lista = { pg }
 	end
 	return { ok = true, szanse = szanseOkna(w.szanse), podglad = pg, podglady = lista, kraina = w.kraina,
-		koszt = w.koszt, szansaWyzej = w.szansaWyzej, gwarancja = w.gwarancja }
+		koszt = w.koszt, szansaWyzej = w.szansaWyzej, gwarancja = w.gwarancja,
+		premiaSkladnikow = w.premiaSkladnikow } -- D-323: punkty Legendary za rzadkie składniki i Strażnika
 end
 
 function K.wykuj(rodzaj: string, wsad: { [string]: number }): any

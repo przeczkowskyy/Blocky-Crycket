@@ -523,6 +523,29 @@ local function dwuklik(pet: string): boolean
 	return false
 end
 
+-- Paweł 22.12.2026: trzymany pet podświetla miejsca, w które można go odłożyć (moduł CelPrzeciagania): z plecaka —
+-- otwarte miejsca EQUIPPED, z miejsca — drugie miejsce (zamiana) i plecak (zdjęcie)
+local Cel = require(script.Parent:WaitForChild("CelPrzeciagania")) :: any
+local function celePeta(zSlotu: number?): { GuiObject }
+	local w: { GuiObject } = {}
+	for i = 1, otwartychSlotow() do
+		if slotyGory[i] and i ~= zSlotu then
+			table.insert(w, slotyGory[i])
+		end
+	end
+	if zSlotu then
+		table.insert(w, plecak)
+	end
+	return w
+end
+local function trzyma(d: any)
+	drag = d
+	Cel.nad(d.start)
+	Cel.przytrzymanie(gui, function()
+		return celePeta(d.zSlotu)
+	end)
+end
+
 local function odlot(d: any, cel: GuiObject?)
 	local g, skala = d.ghost, d.skala
 	if cel then
@@ -560,14 +583,14 @@ UIS.InputBegan:Connect(function(wejscie)
 	for i, kom in ipairs(komorki) do
 		local p = stan.pety[i]
 		if p and nad(kom, pos) then
-			drag = { pet = p.pet, kafel = kom:WaitForChild("Tile"), start = pos }
+			trzyma({ pet = p.pet, kafel = kom:WaitForChild("Tile"), start = pos })
 			return
 		end
 	end
 	local i = slotPod(pos)
 	local id = if i == 1 then stan.pierwszy elseif i == 2 then stan.drugi else nil
 	if i and id then
-		drag = { pet = id, zSlotu = i, kafel = slotyGory[i], start = pos }
+		trzyma({ pet = id, zSlotu = i, kafel = slotyGory[i], start = pos })
 	end
 end)
 
@@ -604,9 +627,11 @@ UIS.InputChanged:Connect(function(wejscie)
 		g.Parent = gui
 		TS:Create(skala, TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.12 }):Play()
 		drag.ghost, drag.skala = g, skala
+		Cel.pokaz(gui, celePeta(drag.zSlotu))
 		przygas(k, 0.6)
 		ostatnieKlikniecie = nil
 	end
+	Cel.nad(pos)
 	if drag.ghost then
 		local inset = GuiService:GetGuiInset()
 		drag.ghost.Position = UDim2.fromOffset(pos.X + inset.X, pos.Y + inset.Y)
@@ -620,6 +645,7 @@ UIS.InputEnded:Connect(function(wejscie)
 	end
 	local d = drag
 	drag = nil
+	Cel.schowaj()
 	if not d.ghost then
 		return -- zwykłe kliknięcie: Activated kafelka (wybór, dwuklik)
 	end

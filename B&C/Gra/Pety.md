@@ -52,6 +52,7 @@ tags: [gra, mechanika, postacie]
   - Węzeł drzewka **SLEEPY PEN** (Pets → Income, za FISH FEAST, 3 poziomy po +2 h) podnosi limit do 10 godzin.
   - Czas liczy wyłącznie zegar serwera: znacznik zapisuje się co 30 s i przy wyjściu, a brak znacznika albo znacznik z przyszłości daje zero.
   - Przy wejściu gracz widzi napis „While you were away: +X Fish” (liczby skrótem K, M).
+  - **Od 22.12.2026 (Paweł, czat: „Raport zbiorów petów po zalogowaniu”):** po przerwie od 5 minut zamiast napisu otwiera się okno WELCOME BACK!: jak długo gracza nie było, pety z zagrody z Rybkami każdego z nich, suma i guzik NICE!. Po przerwie dłuższej niż limit okno mówi, ile godzin pety łowią, i poleca SLEEPY PEN. Rybki dolicza serwer jak dotąd, okno tylko pokazuje. Czeka na wolny ekran (nie w poradniku, walce, scence ani przy innym oknie). Próg: `zagroda.offline.okno_od_s`; okno: `src/client/RaportZagrodyClient.client.luau`.
 - **Karty ×2 i ×3 na telefonie** (pytanie 235 a): tylko nazwa i rzadkość, większymi literami; premia jest w oknie petów.
 - Liczby robocze: `swiat/pety_proba/ustawienia.json` (`zagroda.gwiazdki`, `zagroda.offline`), logika: `LogikaPetow.luau` (`polaczenie`, `offline`), serwer: `SerwerPetow.server.luau`.
 

@@ -345,6 +345,10 @@ class TestZrodel(unittest.TestCase):
         self.assertNotIn("stronaPlanszy", k)
         self.assertTrue(D["etapy"]["zagroda"].get("pokaz"))
         self.assertIs(D["etapy"]["zagroda"].get("swiat"), False)
+        # Paweł 22.12.2026 (uwaga Karola): peta zakłada gracz; kto nie zdążył, dostaje go po kroku od serwera
+        self.assertEqual(D["etapy"]["zagroda"]["potem"], "zaloz_peta")
+        self.assertIn("function PO.zaloz_peta(", s)
+        self.assertGreaterEqual(D["pokaz"]["maks_s"], 30)
         self.assertEqual(D["etapy"]["zagroda"]["koniec"]["zdarzenie"], "plansza")
         self.assertIn('zdarzenia:FireServer("plansza")', k)
         self.assertIn('Highlight', k)

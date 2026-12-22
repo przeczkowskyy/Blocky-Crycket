@@ -226,7 +226,8 @@
       "min_s": 60,
       "zapis_co_s": 30,
       "kwota_naraz": 100000,
-      "cel": "zagroda_offline"
+      "cel": "zagroda_offline",
+      "okno_od_s": 300
     },
     "wybieg": {
       "_opis": "26.11.2026 (uwaga Pawła do raportu z nocy, propozycja): pety w zagrodzie chodzą luzem po wybiegu zamiast stać na miejscach; od decyzji Pawła z 26.11 („legowiska znikają, tempo okej”) legowisk na mapie nie ma, a „drzemka” to dłuższy odpoczynek tam, gdzie pet stoi. Tylko obraz u gracza — kto stoi w zagrodzie i ile daje Rybek, liczy serwer jak dotąd. Prostokąt wybiegu liczy dane_petow.py z miejsc petów na mapie (znaczniki zagroda_miejsce_N) i marginesów niżej (study: bok — ku bocznym płotom, tyl — ku korytu, przod — ku miskom przy bramce). predkosc i postoje: przedziały losowania; tempo_chodu: tempo klipu chodu przy spacerze; drzemka: co któryś raz pet wraca na swoje legowisko i stoi dłużej; odstep: najmniejsza odległość nowego celu od innych petów; mijanie: bliżej niż tyle od peta na drodze — postój i nowy cel. wlaczony = false przywraca stanie na legowiskach.",

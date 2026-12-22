@@ -778,6 +778,40 @@ function L.offline(D, widziany, teraz, s, maksH): (number, number)
 	return math.floor(sek * st * O.ulamek + 1e-9), sek
 end
 
+-- raport po zalogowaniu (22.12.2026): ile z `ile` Rybek zebrał każdy pet z listy (całe liczby, suma dokładnie `ile`)
+function L.podzialOffline(D, stoja, gwiazdki, ile: number): { number }
+	local gw = if type(gwiazdki) == "table" then gwiazdki else {}
+	local wagi, razem = {}, 0
+	for i, x in stoja do
+		wagi[i] = L.stawka(D, x) * L.mnoznikGwiazdek(D, gw[x])
+		razem += wagi[i]
+	end
+	local calk, reszty, kolej, zostalo = {}, {}, {}, ile
+	for i in stoja do
+		local v = if razem > 0 and ile >= 1 then ile * wagi[i] / razem else 0
+		calk[i] = math.floor(v + 1e-9)
+		reszty[i] = math.floor((v - calk[i]) * 1e6 + 0.5)
+		kolej[i] = i
+		zostalo -= calk[i]
+	end
+	if razem <= 0 or ile < 1 then
+		return calk
+	end
+	-- wstawianie (luau_mini bez table.sort): największa reszta pierwsza, przy równych wcześniejszy pet
+	for i = 2, #kolej do
+		local x, j = kolej[i], i - 1
+		while j >= 1 and reszty[kolej[j]] < reszty[x] do
+			kolej[j + 1] = kolej[j]
+			j -= 1
+		end
+		kolej[j + 1] = x
+	end
+	for n = 1, math.min(zostalo, #kolej) do
+		calk[kolej[n]] += 1
+	end
+	return calk
+end
+
 function L.tekstBrakuUlepszenia(D, brakuje: number, zloto: number, c: number): string
 	return string.format(D.teksty.za_malo_ulepszenie, L.ileRybek(D, brakuje, "d"), zloto, c)
 end
@@ -1037,6 +1071,14 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, c in P.limit_offline or {} do
 		sprawdz("limit_offline", i, L.rowne(L.limitOffline(D, c.d), c.wynik))
+	end
+	for i, c in P.podzial_offline or {} do
+		local w = L.podzialOffline(D, c.stoja, c.gw, c.ile)
+		local zgodne = #w == #c.wynik
+		for j, v in c.wynik do
+			zgodne = zgodne and w[j] == v
+		end
+		sprawdz("podzial_offline", i, zgodne)
 	end
 	for i, c in P.offline or {} do
 		local ile, sek = L.offline(D, c.w, c.t, c.s, c.h)

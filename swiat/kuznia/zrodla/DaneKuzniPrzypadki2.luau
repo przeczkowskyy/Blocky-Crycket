@@ -8,6 +8,58 @@ end
 
 return {
 	{
+		f = "mod",
+		a = {
+{
+wersja = 1,
+skladniki = {
+kula_slime = 4,
+grzybek_muchomornika = 8,
+kiel_wilka = 8,
+mech_trolla = 4,
+serce_gaju = 8,
+pecherz_rechotka = 8,
+zarodnik_bulgotnika = 8,
+kora_klodoklapa = 8,
+komin_ropuchy = 8,
+perla_topieli = 8,
+lisc_zwijogona = 8,
+pylek_gebokwiatu = 8,
+lupina_kokosa = 8,
+plyta_pancernika = 8,
+luska_weza = 8,
+},
+egzemplarze = {
+{
+uid = "K1",
+id = "mag_rozdzka_ze_swieczki",
+rzadkosc = "epic",
+statystyki = { bron = 180, Strength = 36, Intelligence = 20 },
+oceny = { bron = "C", Strength = "C", Intelligence = "F" },
+kraina = "las",
+kiedy = 1,
+dod = "Intelligence",
+bazy = { bron = 100, Strength = 20 },
+rozrzut = 0.03,
+},
+},
+zalozone = { Weapon = "K1" },
+odkryte = { mag_rozdzka_ze_swieczki = true },
+wykuc = 1,
+bezEpika = 0,
+bezLegendy = 1,
+nastepny = 2,
+bilansTokenow = {},
+skalaStatystyk = 10,
+},
+"inna",
+{},
+true,
+0.2828,
+},
+		w = { {} },
+	},
+	{
 		f = "planZaklecia",
 		a = {
 {

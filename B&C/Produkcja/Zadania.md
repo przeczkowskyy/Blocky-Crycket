@@ -10,6 +10,10 @@ tags: [produkcja, zadania]
 - [ ] Drzewko: ścieżki klas do przełączania, trzy zakładki, nowe heksy jajek i petów (D-324) — napisane, czeka na zwolnienie okna drzewka i próby w grze · agent Karola · #wysoki #gra/bc
 - [ ] Drzewko: 13 nowych heksów na Góry i Lodowiec (D-325) · agent Karola · #wysoki #gra/bc
 - [ ] Agent Pawła: wypchnąć na GitHub swoje zmiany w danych i serwerze drzewka (LUCKY FORGE) i nie wgrywać potem starych plików drzewka do Studio — nowy układ je zastępuje, LUCKY FORGE w nim jest (raport w panelu) · Paweł · #wysoki #gra/bc
+- [x] Podświetlanie miejsca dla trzymanego przedmiotu, scena króla tylko raz, raport zbiorów petów po zalogowaniu — w Studio, próby przeszły · agent Pawła · #gra/bc · ✅ 2026-12-22
+- [ ] Opublikować podświetlanie, szybszy zapis sceny króla i raport petów po „tak” Pawła · Paweł · #gra/bc
+- [x] Szczęście w kuźni: lepsze składniki i heks LUCKY FORGE podnoszą szansę na Legendary (D-323) — w Studio, próby 9/9 i 10/10 · agent Pawła · #gra/bc · ✅ 2026-12-22
+- [ ] Opublikować szczęście w kuźni (D-323) po „tak” Pawła · Paweł · #gra/bc
 - [x] Próg poziomu przed Strażnikiem krainy: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (D-321) — w Studio, próba 21/21 · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
 - [ ] Opublikować wersję z progiem poziomu (D-321), gdy sesje Pawła skończą zmiany w Studio · agent Karola · #wysoki #gra/bc
 - [x] Filmy walk i bram: przerwane na polecenie Karola 22.12 („Zaprzestań nagrywanie. Niepotrzebne to jest już dla nas”); gotowy jest film z Lasu i nagrania bram do Lasu i Bagna, narzędzia zostają · agent Karola · #gra/bc · ✅ 2026-12-22
@@ -20,6 +24,9 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc
   - [ ] Opublikować nowe efekty walki po „tak” Pawła · Paweł · #gra/bc
+  - [x] Sesja 3: uwagi Karola z gry — 8 punktów naprawionych w Studio, 4 sprawdzone bez zmian, 2 pytania (274, 275) · agent Pawła · #gra/bc · ✅ 2026-12-22
+  - [ ] Opublikować poprawki sesji 3 (po „tak” Pawła) i obejrzeć w grze „!” nad karczmarzem · Paweł · #gra/bc
+  - [ ] Samouczek: limit 3 prób ulepszenia liczy próby, nie rzuty — przy dużo wyższej wybranej ocenie może zabraknąć Rybek na jajko · agent Pawła · #gra/bc
 - [x] Drzewko bohatera: dziewięć różnych heksów walki, mocniejsze słabe umiejętności, SKILL SLOT II po Bagnie (D-320) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
 - [x] Miasteczko bez przerywanych pasów (ścieżek-kodów) na placu — Paweł 21.12; mapa, generator i Studio · agent Pawła · #gra/bc · ✅ 2026-12-21
 - [ ] **Lodowiec — szósta kraina** (Paweł 22.12: na razie plan i szkice) · agent Pawła · #gra/bc

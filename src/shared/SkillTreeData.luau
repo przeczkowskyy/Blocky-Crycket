@@ -76,6 +76,10 @@ local TABS = {
 					-- publikuje sumę jako atrybut gracza DrzewkoZnalezisko (%), łup losuje kuźnia
 					{ "Find", 3, -1, "Loot", "HexTreasure", "LUCKY FIND", "Find", 2, 5,
 						"Chance for a bonus ingredient after a won fight" },
+					-- D-323 (Paweł 22.12.2026: „zeby bylo cos nowego w drzewku do szczescia”): szansa na Legendary przy wykuciu,
+					-- w punktach procentowych (2% → 4% na 5/5); serwer drzewka pisze atrybut gracza DrzewkoKuzni_legendary,
+					-- kuźnia dolicza go do szans, a okno kuźni pokazuje wynik
+					{ "Forge", 3, -2, "Gold2", "NodeFortTrainAnvil", "LUCKY FORGE", "ForgeLuck", 0.4, 5, "Legendary chance when you forge" },
 					-- D-291, agent Karola 16.12: węzeł AUTO FIGHT (D-287) usunięty — auto-walka tylko z przepustką AUTO PASS
 					-- za Robuxy (SklepRobuxDane, src/server/AutoWalka). Na jego miejscu tempo walki ×2 → ×3 → ×4: serwer
 					-- drzewka publikuje ST_BattleSpeed (0–3), przełącznik tempa w walce pokazuje tempa do 1 + ST_BattleSpeed,
@@ -267,6 +271,7 @@ local REQUIRES: { [string]: Req } = {
 	-- dalsze pierścienie statystyk i łupu z poziomem
 	Player_Str2 = poziom(15),
 	Player_Con2 = poziom(15),
+	Player_Forge = poziom(10), -- D-323: po Lesie, gdy zaczyna się kucie z Bagna
 	Player_Find = poziom(20),
 	Player_All = poziom(30),
 	-- miejsca na pety: na niskich poziomach nikt nie ma 50 petów

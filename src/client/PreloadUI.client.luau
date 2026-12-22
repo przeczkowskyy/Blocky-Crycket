@@ -279,6 +279,20 @@ local function pasuje(nazwa: string, wzorce: { string }): boolean
 end
 local shared = RS:FindFirstChild("Shared")
 if shared then
+	-- Paweł 22.12 (uwaga Karola: „jakość pikseli na drzewkach za późno się ładuje”): ikony heksów były tylko wśród ikon
+	-- („reszta”), więc następne partie wypychały je z pamięci i druga runda ich nie wracała — przy pierwszym otwarciu
+	-- drzewka ładowały się od nowa (ok. 0,4 s w Studio). Teraz idą z oknami: na początku i jeszcze raz po ikonach.
+	local drzewko = shared:FindFirstChild("SkillTreeIcons")
+	local okD, ikonyD = pcall(function()
+		return require(drzewko :: ModuleScript) :: any
+	end)
+	if okD and type(ikonyD) == "table" then
+		for nazwa, id in pairs(ikonyD) do
+			if type(nazwa) == "string" and (nazwa:sub(1, 3) == "Hex" or nazwa == "Gem") then
+				dodaj(pilne, id)
+			end
+		end
+	end
 	for _, m in ipairs(shared:GetDescendants()) do
 		if m:IsA("ModuleScript") then
 			local ok, nazwa = pcall(function()

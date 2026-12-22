@@ -228,6 +228,7 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - Ile węzłów na gałąź i czy węzły mają rangi (na razie 6 ikon na gałąź).
 
 ## Stan implementacji
+- [x] 2026-12-22 (agent Pawła, uwaga Karola „jakość pikseli na drzewkach za późno się ładuje”): ikony heksów wczytują się razem z oknami i jeszcze raz na końcu (`PreloadUI`). Czekanie przy pierwszym otwarciu 397 → 14 ms, najdłuższa klatka ok. 20 ms (komputer, Studio).
 - [x] 2026-12-22 (agent Karola, D-320): **dziewięć różnych heksów walki, karta NOW / NEXT, SKILL SLOT II po Bagnie.**
   - Nowe nazwy, ikony i działanie heksów według tabeli w [[Drzewko umiejętności postaci]]; trzy heksy inne u każdej klasy. Id, miejsca, ceny i zapisy graczy bez zmian. Dziesięć nowych ikon (`assets/processed/DrzewkoHeksy/`, Higgsfield, 4 kredyty).
   - **Karta heksa** mówi, ile daje teraz (NOW, niebieskie) i ile da po ulepszeniu (NEXT, zielone). Karty umiejętności i pasywek mają liczby z walki, np. „Blocks up to 60% of damage for 3 turns”. Linia TREE TOTAL usunięta.

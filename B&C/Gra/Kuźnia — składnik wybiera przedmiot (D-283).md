@@ -21,7 +21,9 @@ tags: [gra, przedmioty, kuznia, balans]
 8. **Słabe składniki nie są bezużyteczne:** liczą się do sztuk wsadu (szansa na lepszy przedmiot); drugie wyjście to sprzedaż za Rybki (D-277).
 9. **Przepisy specjalne — nie teraz** (Karol: „o przepisach powiemy później”). W ustawieniach czeka pusta lista `przepisy.lista`; nic jej jeszcze nie czyta.
 
-### Stałe szanse (liczby robocze)
+### Szanse (liczby robocze)
+> **Od 22.12.2026 (D-323, Paweł):** baza to Common 64 / Rare 25 / Epic 8,5 / Legendary 2 / Unique 0,5% (D-309). Legendary podnoszą składniki z krainy wykucia (Strażnik +0,25 punktu za sztukę, rzadki +0,1, razem najwyżej +4) i heks LUCKY FORGE (+0,4 za poziom, najwyżej +2). Tabela niżej jest z 15.12.
+
 | Rzadkość | Szansa |
 |---|---|
 | Common | 63,5 % |
@@ -30,7 +32,7 @@ tags: [gra, przedmioty, kuznia, balans]
 | Legendary | 2,5 % |
 | Unique | 0,5 % |
 
-**Drzewko gracza — haczyk gotowy, węzłów brak.** Atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty procentowe, najwyżej 10 na rzadkość) dodaje do szansy tej rzadkości i zabiera z Common. Dziś w drzewku nie ma węzła, który by go pisał (jest tylko LUCKY FIND i statystyka LUCK), więc premia wynosi 0.
+**Drzewko gracza — od D-323 pisze go heks LUCKY FORGE (Legendary).** Atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty procentowe, najwyżej 10 na rzadkość) dodaje do szansy tej rzadkości i zabiera z Common.
 
 ### Przykład: broń Wojownika z Lasu
 Drabina zwykłego stopnia ma od D-285 4 szczeble: Miecz ze Sztachety (poz. 1), Tasak Rzeźnika Bolka (3), Fireplace Poker (5), Rusty Cutlass (7). Kula slime'a (pozycja 1) wskazuje Miecz ze Sztachety; Serce gaju (Strażnik, pozycja 5) — Rusty Cutlass, ale gracz na 1. poziomie i tak dostaje Miecz ze Sztachety (limit poziomu). 12 sztuk wsadu daje 32 % na następny szczebel (Tasak Rzeźnika Bolka), o ile gracz go już założy. Miecz Giermka (poz. 10) jest od D-285 setem Rare — wypada przy rzucie Rare (niżej).

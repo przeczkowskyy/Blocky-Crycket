@@ -501,7 +501,22 @@ local function dochodPozaGra(gracz: Player, widzianyProby: number?)
 	end
 	if wyplacone > 0 then
 		dolicz("LicznikOffline")
-		zdarzenia:FireClient(gracz, "offline", wyplacone, sek)
+		-- 22.12.2026 (Paweł): po dłuższej przerwie zamiast napisu okno raportu (src/client/RaportZagrodyClient) — dane
+		-- w atrybucie gracza, bo skrypt okna może wystartować po tym zdarzeniu
+		local przerwa = czas - (if widz then widz else czas)
+		local okno = przerwa >= OF.okno_od_s
+		if okno then
+			local pety = {}
+			for i, n in L.podzialOffline(D, z.stoja, gwiazdkiG[gracz], wyplacone) do
+				local id = z.stoja[i]
+				local p = L.pet(D, id)
+				pety[i] = string.format("%s,%s,%d,%d", id, if p then p.rzadkosc else "", (gwiazdkiG[gracz] or {})[id] or 0, n)
+			end
+			-- znacznik czasu | wypłata | przerwa s | limit h | 1 = limit można jeszcze podnieść | pet,rzadkość,gwiazdki,Rybki;…
+			gracz:SetAttribute("RaportZagrody", string.format("%d|%d|%d|%s|%d|%s", czas, wyplacone, przerwa, tostring(maksH),
+				if maksH < OF.maks_h_drzewko then 1 else 0, table.concat(pety, ";")))
+		end
+		zdarzenia:FireClient(gracz, "offline", wyplacone, sek, okno)
 	end
 	return { ok = true, ile = wyplacone, sek = sek, maks_h = maksH, stawka_s = z.stawka_s }
 end

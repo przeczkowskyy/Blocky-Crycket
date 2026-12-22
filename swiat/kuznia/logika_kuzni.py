@@ -221,7 +221,8 @@ def sprawdz_wsad(D, wsad):
 # D-283 (Karol 15.12.2026): składniki nie dają szczęścia. Najlepszy składnik wsadu (dalsza kraina, potem dalsza
 # pozycja w krainie: zwykłe potwory po kolei stref, rzadki, Strażnik) wskazuje KRAINĘ wykucia i SZCZEBEL w puli tej
 # krainy; więcej sztuk we wsadzie (także słabszych) daje szansę na następny szczebel. Szanse rzadkości są stałe
-# (D["szanse"]["stale"]), podnosi je tylko premia z drzewka gracza.
+# (D["szanse"]["stale"]), podnosi je premia z drzewka gracza i — od D-323 (Paweł 22.12.2026) — rzadkie składniki
+# i składniki Strażnika z krainy wykucia (premia_skladnikow; tylko Legendary).
 def najlepszy_skladnik(D, wsad):
     best = None
     for S in D["skladniki"]:
@@ -265,6 +266,32 @@ def szanse_stale(D, premia):
     for r in K:
         suma = suma + w[r]
     return {r: w[r] * 100 / suma for r in K}
+
+
+def premia_skladnikow(D, kraina, wsad):
+    """D-323: punkty procentowe Legendary za lepsze składniki — D.szanse.skladniki.naSztuke[ranga] za sztukę, tylko
+    składniki z krainy wykucia, razem najwyżej maks."""
+    P = D["szanse"].get("skladniki")
+    if P is None or not isinstance(wsad, dict):
+        return 0
+    suma = 0
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"])
+        if S["kraina"] == kraina and _liczba(n) and n >= 1:
+            suma = suma + n * P["naSztuke"].get(S["ranga"], 0)
+    return min(suma, P["maks"])
+
+
+def premia_razem(D, premia, kraina, wsad):
+    """Premia z drzewka + premia za składniki: {rzadkość: punkty} albo None, gdy obu brak."""
+    pkt = premia_skladnikow(D, kraina, wsad)
+    if pkt <= 0:
+        return premia
+    w = dict(premia) if isinstance(premia, dict) else {}
+    r = D["szanse"]["skladniki"]["rzadkosc"]
+    p = w.get(r)
+    w[r] = (p if _liczba(p) and p > 0 else 0) + pkt
+    return w
 
 
 def szansa_wyzej(D, razem):
@@ -577,7 +604,8 @@ def ocena(D, dane, kraina, wsad, premia=None):
     gw = gwarancja(D, dane)
     w = {"kraina": k, "skladnik": S["id"], "pozycja": S["pozycja"], "razem": razem,
          "szansaWyzej": szansa_wyzej(D, razem), "koszt": D["koszty"]["wykucie"][k],
-         "szanse": szanse_z_gwarancja(D, szanse_stale(D, premia), gw)}
+         "premiaSkladnikow": premia_skladnikow(D, k, wsad),
+         "szanse": szanse_z_gwarancja(D, szanse_stale(D, premia_razem(D, premia, k, wsad)), gw)}
     if gw is not None:
         w["gwarancja"] = gw
     return True, w
@@ -610,7 +638,7 @@ def plan(D, dane, klasa, kraina, slot, wsad, tokeny, poziom=1, premia=None):
     # gwarancja ochrony nakłada się po litości
     lit = litosc(D, dane)
     if lit > 0:
-        o["szanse"] = szanse_z_gwarancja(D, szanse_z_litoscia(D, szanse_stale(D, premia), lit), o.get("gwarancja"))
+        o["szanse"] = szanse_z_gwarancja(D, szanse_z_litoscia(D, szanse_stale(D, premia_razem(D, premia, k, wsad)), lit), o.get("gwarancja"))
     return True, o
 
 

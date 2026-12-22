@@ -265,6 +265,11 @@ def podstawa():
         raise BladDanych("drabina.wyzej: odSztuk ≥ 0, naSztuke i maks 0..100")
     if not (0 <= U["szanse"]["drzewko"]["maks"] <= 100):
         raise BladDanych("szanse.drzewko.maks 0..100")
+    # Paweł 22.12.2026 (D-323): premia Legendary za lepsze składniki — punkty ≥ 0 dla każdej rangi, maks 0..100
+    SK = U["szanse"]["skladniki"]
+    if SK["rzadkosc"] not in U["rzadkosci"]["kolejnosc"][1:] or sorted(SK["naSztuke"]) != ["rzadki", "straznik", "zwykly"] or \
+            any(v < 0 for v in SK["naSztuke"].values()) or not (0 <= SK["maks"] <= 100):
+        raise BladDanych("szanse.skladniki: rzadkosc wyższa od pierwszej, naSztuke ≥ 0 dla każdej rangi, maks 0..100")
     # Karol 20.12 (zadanie: D-309 litość Legendary): ukryta litość — rzadkość z listy, od ≥ 1 wykucia, przyrost 0..100 pkt
     # na wykucie, zabiera = rzadkości niższe od litości (bez niej samej)
     LI = U["ochrona"].get("litosc")
@@ -321,7 +326,8 @@ def podstawa():
         "teksty": dict(U["teksty"]),
     }
     D["szanse"] = {"stale": {r: U["szanse"]["stale"][r] for r in R["kolejnosc"]},
-                   "drzewko": {k: v for k, v in U["szanse"]["drzewko"].items() if not k.startswith("_")}}
+                   "drzewko": {k: v for k, v in U["szanse"]["drzewko"].items() if not k.startswith("_")},
+                   "skladniki": {k: v for k, v in U["szanse"]["skladniki"].items() if not k.startswith("_")}}
     D["stopnieRzadkosci"] = {r: [list(g) for g in grupy] for r, grupy in U["szanse"]["stopnie_wg_rzadkosci"].items()
                              if not r.startswith("_")}
     for r in R["kolejnosc"]:
@@ -489,6 +495,7 @@ FUNKCJE = {
     "czyste": LK.czyste, "lupSkladnikow": LK.lup_skladnikow, "dodajSkladniki": LK.dodaj_skladniki,
     "tokenyDostepne": LK.tokeny_dostepne, "sprawdzWsad": LK.sprawdz_wsad, "krainaWykucia": LK.kraina_wykucia,
     "najlepszySkladnik": LK.najlepszy_skladnik, "szanseStale": LK.szanse_stale, "szansaWyzej": LK.szansa_wyzej,
+    "premiaSkladnikow": LK.premia_skladnikow, "premiaRazem": LK.premia_razem,   # D-323
     "gwarancja": LK.gwarancja,
     "litosc": LK.litosc, "szanseZLitoscia": LK.szanse_z_litoscia,   # Karol 20.12 (zadanie: D-309 litość Legendary)
     "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
@@ -557,6 +564,13 @@ def przypadki(D):
         dodaj("szanseStale", pr)
     for x in (0, 3, 4, 5, 8, 12, 16, 30):
         dodaj("szansaWyzej", x)
+    # D-323 (Paweł 22.12.2026): premia Legendary za rzadkie składniki i składniki Strażnika z krainy wykucia
+    for k, w in (("las", {las[0]: 16}), ("las", {las[4]: 4}), ("las", {las[4]: 16}), ("las", {las[3]: 5, las[4]: 3}),
+                 ("bagno", {bag[0]: 4, las[4]: 12}), ("bagno", {bag[3]: 16}), (None, {las[4]: 4}), ("las", "x")):
+        dodaj("premiaSkladnikow", k, w)
+    for pr, k, w in ((None, "las", {las[0]: 4}), (None, "las", {las[4]: 8}), ({"legendary": 2, "epic": 1}, "las", {las[4]: 16}),
+                     ({"legendary": 2}, "las", {las[0]: 4})):
+        dodaj("premiaRazem", pr, k, w)
     for st in ({"wykuc": 0, "bezEpika": 0}, {"wykuc": 3, "bezEpika": 9}, {"wykuc": 12, "bezEpika": 10}):
         dodaj("gwarancja", dict(nowe, **st))
     s16 = LK.szanse_stale(D, None)

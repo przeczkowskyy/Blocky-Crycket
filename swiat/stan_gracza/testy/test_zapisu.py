@@ -688,6 +688,13 @@ class TestZapisuB3(unittest.TestCase):
         self.assertEqual(s.wywolaj("DanePakietu", "zapisz", g.t, "drzewko", {"poziomy": {"x": 1}}), {"ok": True})
         s.sw.krok(G["pilny_s"] + G["odstep_klucza_s"] + 1)
         self.assertEqual(m.rekordy[klucz(101)]["profil"]["pakiety"]["drzewko"], {"poziomy": {"x": 1}})
+        # 22.12.2026 (Paweł: scena króla nie ma się powtarzać): brama, poradnik i gem portalu też od razu — serwer, który
+        # padnie kilkanaście sekund po scenie, nie zabiera otwartej bramy
+        for pakiet, dane in (("brama_lesna", {"klucz": True, "otwarta": True}), ("poradnik", {"krok": 3}),
+                             ("TeleportChmury", {"odblokowany": True})):
+            self.assertEqual(s.wywolaj("DanePakietu", "zapisz", g.t, pakiet, dane), {"ok": True})
+            s.sw.krok(G["pilny_s"] + G["odstep_klucza_s"] + 1)
+            self.assertEqual(m.rekordy[klucz(101)]["profil"]["pakiety"].get(pakiet), dane)
         # zmiana tuż przed zwykłym zapisem: dwa zapisy klucza nigdy bliżej niż odstep_klucza_s
         for i in range(30):
             g.ustaw("Gems", 10 + i)

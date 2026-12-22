@@ -50,7 +50,8 @@
 		   D.gemy.za_straznika za pierwsze pokonanie strażnika każdego biomu (profil.straznicy; komunikat
 		   "gemy_straznika" do klienta);
 		13. „szczęście początkującego” (18.11.2026): dopóki gracz nie ma żadnej wygranej, wewnętrzne źródło
-		   modyfikatorów D.poczatek.zrodlo mnoży jego sześć statystyk w walce ×(1 + D.poczatek.procent); bez napisu dla
+		   modyfikatorów D.poczatek.zrodlo mnoży jego statystyki w walce ×(1 + D.poczatek.procenty[…]), bez Kondycji
+		   (22.12.2026: życie nie spada po pierwszej broni); bez napisu dla
 		   gracza; wyłącznik: procent 0 albo atrybut kontenera D.poczatek.atrybut_wylacznika = false.
 	Stan: JEDNA tabela profilu na gracza (pole wersja) — pod przyszły zapis (DataStore / ProfileStore; dziś tylko
 	pamięć serwera, profil znika przy wyjściu gracza, jak atrybuty).
@@ -568,7 +569,12 @@ local function listaModow(gracz: Player)
 	if (p.walki.wygrane == 0 or bezBroni) and D.poczatek.procent > 0 and kontener:GetAttribute(D.poczatek.atrybut_wylacznika) ~= false then
 		local procent = {}
 		for _, s in D.statystyki do
-			procent[D.atrybuty_statystyk[s]] = D.poczatek.procent
+			-- Paweł 22.12 (uwaga Karola: życie spadało po pierwszej broni): osobna premia każdej statystyki, Kondycja bez premii
+			local a = D.atrybuty_statystyk[s]
+			local ile = (D.poczatek.procenty or {})[a] or D.poczatek.procent
+			if ile > 0 then
+				procent[a] = ile
+			end
 		end
 		table.insert(pary, { zrodlo = D.poczatek.zrodlo, mod = { procent = procent } })
 	end
@@ -960,7 +966,9 @@ local function pety(polecenie: any, gracz: any, info: any)
 			return w
 		end
 		p.pety.kopie[info.pet] = (p.pety.kopie[info.pet] or 0) + 1
-		if p.pety.aktywny == nil then
+		-- pierwszy pet zakłada się sam, ale nie w poradniku (blokada): tam krok „Equip your pet” uczy zakładania, więc
+		-- robi to gracz (Paweł 22.12, uwaga Karola: „ten potworek nie powinien być auto założony”)
+		if p.pety.aktywny == nil and blokady[gracz] == nil then
 			p.pety.aktywny = info.pet
 			p.pety.premia = premia
 		end

@@ -284,11 +284,14 @@ local function pokazSzanse()
 	end
 end
 -- jedna linijka pod gniazdami: ile składników brakuje albo „gotowe” — nigdy nazwa ani ikona przedmiotu (D-292)
-local function pokazPodglad(_lista: any, sztuk: number)
+-- D-323 (Paweł 22.12.2026): rzadkie składniki i składniki Strażnika podnoszą Legendary — linijka mówi, o ile
+local function pokazPodglad(_lista: any, sztuk: number, premia: number?)
 	if sztuk <= 0 then
 		podgladLbl.Text, podgladLbl.TextColor3 = "PUT INGREDIENTS IN", NIEB
 	elseif sztuk < Dane.MIN then
 		podgladLbl.Text, podgladLbl.TextColor3 = string.format("ADD %d MORE", Dane.MIN - sztuk), NIEB
+	elseif type(premia) == "number" and premia > 0 then
+		podgladLbl.Text, podgladLbl.TextColor3 = "LEGENDARY +" .. procent(premia) .. "!", Color3.fromRGB(255, 190, 70)
 	else
 		podgladLbl.Text, podgladLbl.TextColor3 = "READY TO FORGE!", ZIELONY_TXT
 	end
@@ -298,6 +301,11 @@ local function zamowPodglad(w: { [string]: number }, sztuk: number)
 	podgladNr += 1
 	local nr = podgladNr
 	if sztuk < Dane.MIN or not Dostawca.podglad then
+		-- D-323: bez pełnego wsadu szanse bez premii składników (inaczej zostałyby liczby poprzedniego wsadu)
+		if stan and type(stan.szanse) == "table" and next(stan.szanse) ~= nil then
+			szanseTeraz = stan.szanse
+			pokazSzanse()
+		end
 		pokazPodglad(nil, sztuk)
 		return
 	end
@@ -314,7 +322,7 @@ local function zamowPodglad(w: { [string]: number }, sztuk: number)
 				szanseTeraz = odp.szanse
 				pokazSzanse()
 			end
-			pokazPodglad(odp.podglady or { odp.podglad }, sztuk)
+			pokazPodglad(odp.podglady or { odp.podglad }, sztuk, odp.premiaSkladnikow)
 		else
 			pokazPodglad(nil, sztuk)
 			if odp and odp.tekst and odp.powod ~= "za_szybko" and odp.powod ~= "zajety" then
@@ -522,7 +530,8 @@ local function pokazSzanse()
 	if not stan then
 		return
 	end
-	local wiersze: { any } = { { tekst = "Same odds for every forge", opis = true }, { tekst = "RARITY OF THE ITEM" } }
+	local wiersze: { any } = { { tekst = "Rare and Guardian ingredients from the same land raise the LEGENDARY chance", opis = true },
+		{ tekst = "RARITY OF THE ITEM" } } -- D-323 (dawniej „Same odds for every forge”)
 	for _, rz in ipairs(Dane.RzadkosciKuzni) do
 		table.insert(wiersze, { tekst = if rz.id == "Unique" then "UNIQUE — ???" else rz.nazwa, procent = szanseTeraz[rz.id] or 0, kolor = rz.kolor })
 	end

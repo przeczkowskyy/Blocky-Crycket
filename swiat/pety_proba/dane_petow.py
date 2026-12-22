@@ -445,9 +445,10 @@ def podstawa():
             and isinstance(O.get("min_s"), int) and O["min_s"] >= 0
             and isinstance(O.get("zapis_co_s"), int) and 5 <= O["zapis_co_s"] <= 300
             and isinstance(O.get("kwota_naraz"), int) and O["kwota_naraz"] >= 1
+            and isinstance(O.get("okno_od_s"), int) and O["okno_od_s"] >= O["min_s"]
             and isinstance(O.get("cel"), str) and re.match(r"^[A-Za-z0-9_]{1,40}$", O["cel"])):
         raise BladDanych("zagroda.offline: ulamek (0, 1], 0 < maks_h ≤ maks_h_drzewko ≤ 24, min_s ≥ 0, zapis_co_s 5…300, "
-                         "kwota_naraz ≥ 1, cel (litery, cyfry, _)")
+                         "kwota_naraz ≥ 1, okno_od_s ≥ min_s, cel (litery, cyfry, _)")
     if not (isinstance(DR.get("atrybut_offline"), str) and DR["atrybut_offline"]):
         raise BladDanych("drzewko.atrybut_offline: brak nazwy atrybutu gracza (węzeł SLEEPY PEN, D-286)")
     LC = U["licznik_ceny"]

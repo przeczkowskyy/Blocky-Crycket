@@ -757,7 +757,8 @@ do
 		end)
 	end
 	player.AttributeChanged:Connect(function(nazwa)
-		if nazwa == "KowalDostepne" or string.sub(nazwa, 1, 11) == "StrojProba_" then
+		-- 22.12: kolejna sztuka tego samego przedmiotu (KowalZapasy) zmienia cenę sprzedaży całego stosu w EQ
+		if nazwa == "KowalDostepne" or nazwa == "KowalZapasy" or string.sub(nazwa, 1, 11) == "StrojProba_" then
 			odswiezOferte()
 		end
 	end)

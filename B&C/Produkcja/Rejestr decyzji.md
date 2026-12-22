@@ -2244,6 +2244,17 @@ Gra: bc
 - **Budowa w Studio** po otwarciu Gór. Wcześniej, w plikach: klipy i efekty potworów, jajko i pety (polecenie Pawła z tego samego dnia: „żeby wszystko było gotowe pod przyszłą budowę w studio”).
 - **Dalej robocze:** poziomy, liczby walki, przedmioty, klucz i arena. Plan: [[Lodowiec — plan krainy (propozycja)]]. Rozstrzyga [[Pytania otwarte]] #276.
 
+### D-323 Szczęście w kuźni: lepsze składniki i heks LUCKY FORGE podnoszą szansę na Legendary
+✅ zatwierdzona · gra / kuźnia / drzewko / balans · 2026-12-22 · źródło: Paweł na czacie z agentem 22.12: „gracz dajacy same legendarne skladniki dalej ma 2% na legendrany przedmiot a dobrze by bylo to jakos zwiekszac”, a po propozycji agenta: „to zrobmy 1 zeby lepsze skladniki podnosili troche lucka oraz 2 zeby bylo cos nowego w drzewku do szczescia” · zdecydował: Paweł 2026-12-22
+Gra: bc
+- **Składniki:** każdy składnik Strażnika we wsadzie dodaje 0,25 punktu procentowego do Legendary, każdy rzadki 0,1, zwykły nic. Razem najwyżej +4, czyli pełny wsad 16 sztuk ze Strażnika daje 6% zamiast 2%.
+- **Tylko z krainy, w której się kuje.** Inaczej tanie składniki Strażnika Lasu podnosiłyby szansę w Górach (zasada agenta).
+- **Nowy heks LUCKY FORGE** w drzewku, za FISH LOOT II, od poziomu 10: 5 poziomów po +0,4 punktu (razem +2), 375 Diamentów za całość.
+- Dodane punkty zabiera Common. Unique, Epic, Rare, ochrona i ukryta litość (D-309) bez zmian. Okno kuźni pokazuje prawdziwy procent i napis „LEGENDARY +1.0%!”.
+- **Liczby są robocze.** Symulacja (3 krainy, 750 walk, wsad 16 sztuk): Legendary na gracza 2,4 dawniej, 2,9 ze składnikami, 4,9 ze składnikami i heksem 5/5 od początku gry.
+- **Zmienia D-283 w jednym punkcie:** szansa na Legendary zależy już trochę od składników. Wybór przedmiotu przez najlepszy składnik zostaje. To decyzja Karola, więc warto, żeby o tym wiedział.
+- **Uwaga agenta (D-114):** kucie po 4 sztuki dalej daje najwięcej Legendary na grę (ok. 10), hamuje je tylko cena wykucia (pytanie 233).
+
 ### D-324 Drzewko: ścieżki klas do przełączania, wszystkie heksy widoczne, nowe heksy jajek, 6 krain na start
 ✅ zatwierdzona · gra / drzewko / UI · 2026-12-22 · źródło: Karol na czacie z agentem 22.12, dwie wiadomości (cytaty niżej) · zdecydował: Karol 2026-12-22
 Gra: bc

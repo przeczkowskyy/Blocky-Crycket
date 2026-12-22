@@ -124,9 +124,13 @@ function Stan.definicja(id: string?): Definicja?
 		-- 5.12.2026 (Karol: ramka rzadkości na każdym przedmiocie): wpis Shared.Items (ikona 2D) nie zna rzadkości, a
 		-- zasłania przedmiot kowala o tym samym id — rzadkość bierzemy od kowala
 		local k = zKowala[id]
-		if k and k.rzadkosc and i.rzadkosc == nil then
+		-- Paweł 22.12 (uwaga Karola: „Wszystkie itemy powinny być sprzedawalne”): od kowala także właściciel, cena
+		-- sprzedaży i statystyki — bez nich zbroi z łupu z ikoną 2D (np. Bark Jacket) nie dało się sprzedać
+		if k then
 			local c = table.clone(i)
-			c.rzadkosc = k.rzadkosc
+			c.rzadkosc = i.rzadkosc or k.rzadkosc
+			c.kowal, c.cena, c.staty = k.kowal, k.cena, k.staty
+			c.poziom, c.stopien = k.poziom, k.stopien
 			return c
 		end
 		return i

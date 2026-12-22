@@ -195,8 +195,14 @@
     "_komentarz": "D-283 (Karol 15.12.2026): szanse rzadkości STAŁE — ta sama tabela przy każdym wykuciu, niezależnie od składników (liczby robocze, status propozycja; symulacja w notatce D-283). Unique: stała mała szansa, widoczna w oknie jako procent, przedmiot jako „???”. Ochrona (pierwsze wykucie Rare, Epic po 10 bez Epica) działa jak dotąd.",
     "_D309": "D-309 (Karol 20.12.2026): Legendary 2,5% → 2% (różnica do Common); po pechowej serii rośnie ukryta litość (ochrona.litosc). Okno pokazuje te szanse bazowe — licznika i litości nie widać.",
     "stale": {"common": 64, "rare": 25, "epic": 8.5, "legendary": 2, "unique": 0.5},
+    "skladniki": {
+      "_komentarz": "Paweł 22.12.2026 (D-323): lepsze składniki podnoszą szansę na Legendary. Punkty procentowe za sztukę według rangi składnika, tylko składniki z krainy wykucia (tanie składniki Strażnika z wcześniejszej krainy nie liczą się), razem najwyżej maks; dodane punkty zabiera Common. Okno pokazuje szanse z tą premią. Liczby robocze.",
+      "rzadkosc": "legendary",
+      "naSztuke": {"zwykly": 0, "rzadki": 0.1, "straznik": 0.25},
+      "maks": 4
+    },
     "drzewko": {
-      "_komentarz": "Punkt zaczepienia na drzewko gracza (D-283: „chyba że zostaną te szanse ulepszone w drzewku gracza”). Dziś drzewko (src/shared/SkillTreeData.luau) nie ma węzłów szans kuźni — premia = 0. Serwer czyta atrybuty gracza <atrybut><rzadkość> (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego Legendary), każdy najwyżej maks, dodane punkty zabiera Common. Węzeł drzewka ma tylko publikować taki atrybut (jak DrzewkoZnalezisko).",
+      "_komentarz": "Punkt zaczepienia na drzewko gracza (D-283: „chyba że zostaną te szanse ulepszone w drzewku gracza”). Od 22.12.2026 (D-323) pisze go heks LUCKY FORGE (src/shared/SkillTreeData.luau): +0,4 punktu Legendary za poziom, 5 poziomów. Serwer czyta atrybuty gracza <atrybut><rzadkość> (np. DrzewkoKuzni_legendary = 1.5 → +1,5 punktu procentowego Legendary), każdy najwyżej maks, dodane punkty zabiera Common. Węzeł drzewka ma tylko publikować taki atrybut (jak DrzewkoZnalezisko).",
       "atrybut": "DrzewkoKuzni_",
       "maks": 10
     },

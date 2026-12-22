@@ -237,6 +237,14 @@ local tabJewelry = zakladkaGuzik("JEWELRY", P(372, 133))
 local tabUpgrade = zakladkaGuzik("UPGRADE", P(544, 133))
 local naBizuterii = false -- strona JEWELRY albo UPGRADE (elementy enchantu schowane)
 local ukladTel = false -- Karol 18.12 (zadanie: Biżuteria na telefonie): okno w układzie telefonu (ukladTelefonu niżej)
+-- Paweł 22.12 (uwaga Karola: na szansach biżuterii leżało „COMMON - TIER I” i „A new spell replaces it”): elementy strony
+-- ENCHANT zależne od broni widać tylko na tej stronie — jedno miejsce dla zmiany zakładki i dla rysuj()
+local maBron, maZaklecie = false, false
+local function widocznoscZaklecia()
+	slotHint.Visible = not naBizuterii and not maBron
+	zakRzadkosc.Visible = not naBizuterii and maZaklecie
+	zakPodpis.Visible = not naBizuterii and maZaklecie and not ukladTel -- Karol 18.12: na telefonie bez dopisku
+end
 local tytulLbl = panel:FindFirstChild("Title") :: TextLabel?
 local TYTUL = { enchant = "ENCHANTER", bizuteria = "JEWELRY", ulepszanie = "UPGRADE" }
 local zmiana = 0
@@ -278,9 +286,7 @@ local function ustawStrone(strona: any)
 	for _, c in ipairs(stronaEnchant) do
 		c.Visible = strona == "enchant"
 	end
-	if ukladTel then
-		zakPodpis.Visible = false -- Karol 18.12 (zadanie: Enchanter na telefonie): dopisek tylko na komputerze
-	end
+	widocznoscZaklecia()
 end
 local function naZakladke(strona: string)
 	if not zajete and naStronie ~= strona then
@@ -475,7 +481,6 @@ local function rysuj()
 			end
 		end
 	end
-	slotHint.Visible = p == nil and not naBizuterii -- strona JEWELRY chowa elementy enchantu
 	nazwaLbl.Text = p and string.upper(p.nazwa) or ""
 	local rzp = p and Dane.RzadkoscPoId[p.rzadkosc]
 	nazwaLbl.TextColor3 = if rzp then rzp.kolor:Lerp(Color3.new(1, 1, 1), 0.2) else Color3.new(1, 1, 1)
@@ -488,8 +493,8 @@ local function rysuj()
 		c:Destroy()
 	end
 	local z = p and p.zaklecie
-	zakRzadkosc.Visible = z ~= nil
-	zakPodpis.Visible = z ~= nil and not ukladTel -- Karol 18.12 (zadanie: Enchanter na telefonie): bez dopisku na telefonie
+	maBron, maZaklecie = p ~= nil, z ~= nil
+	widocznoscZaklecia()
 	if z then
 		local rz = Dane.RzadkoscPoId[z.rzadkosc] or Dane.RzadkoscPoId.Common
 		local tier = Dane.Tiery[p.tierZaklecia or 1] or Dane.Tiery[1]

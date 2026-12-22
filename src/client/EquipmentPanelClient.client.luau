@@ -576,6 +576,36 @@ end
 
 local drag -- { from = slot, start = Vector2, ghost = Frame?, skala = UIScale? }
 
+-- Paweł 22.12.2026: „podczas holdowania itemu powinno się podświetlać miejsce, gdzie mogę umieścić ten item”.
+-- Przedmiot z plecaka: sloty, do których pasuje; założony: cały plecak (zdjęcie) — rysuje moduł CelPrzeciagania
+local Cel = require(script.Parent:WaitForChild("CelPrzeciagania")) :: any
+-- w czasie przeciągania karta przedmiotu znika: na telefonie zasłaniała podświetlony slot
+local function bezKarty()
+	(require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu")) :: any).schowaj()
+end
+local function celePrzedmiotu(from)
+	local id, w = get(from), {}
+	if not id then
+		return w
+	end
+	if not isBag(from) then
+		-- jedna ramka wokół slotów plecaka (sam BackpackGrid ma rozmiar całego panelu)
+		local sloty = {}
+		for _, s in ipairs(bagFolder:GetChildren()) do
+			if s:IsA("GuiButton") then
+				table.insert(sloty, s)
+			end
+		end
+		return { sloty }
+	end
+	for _, s in ipairs(equipFolder:GetChildren()) do
+		if s:IsA("GuiButton") and s.Visible and fitsEquip(s, id) then
+			table.insert(w, s)
+		end
+	end
+	return w
+end
+
 -- puszczony duch dolatuje do slotu (cel) albo — bez celu — maleje w miejscu; potem znika (5.12.2026)
 local ODLOT = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local function odlotDucha(d, cel, potem: (() -> ())?)
@@ -694,6 +724,10 @@ UIS.InputBegan:Connect(function(input)
 	end
 	if s and get(s) then
 		drag = { from = s, start = pos }
+		Cel.nad(pos)
+		Cel.przytrzymanie(gui, function()
+			return celePrzedmiotu(s)
+		end)
 	end
 end)
 
@@ -736,12 +770,14 @@ UIS.InputChanged:Connect(function(input)
 		TS:Create(skala, TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.12 }):Play()
 		drag.ghost = g
 		drag.skala = skala
+		Cel.pokaz(gui, celePrzedmiotu(from), bezKarty)
 		from.Icon.ImageTransparency = 0.6
 		local ramka = from:FindFirstChild("RamkaRzadkosci")
 		if ramka and ramka:IsA("ImageLabel") then
 			ramka.ImageTransparency = 0.6
 		end
 	end
+	Cel.nad(pos)
 	if drag.ghost then
 		-- ScreenGui ignoruje pasek, więc do pozycji rysowania dodajemy jego wysokość
 		local inset = GuiService:GetGuiInset()
@@ -756,6 +792,7 @@ UIS.InputEnded:Connect(function(input)
 	end
 	local d = drag
 	drag = nil
+	Cel.schowaj()
 	if not d.ghost then
 		-- zwykłe kliknięcie (obsługuje hotspot); drugie szybkie kliknięcie w ten sam przedmiot = dwuklik
 		local teraz, id = os.clock(), get(d.from)
@@ -963,12 +1000,12 @@ local Podpowiedz = require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu"))
 -- Paweł 2.12: najechanie na kartę statystyki mówi, co ta statystyka daje. Teksty według silnika walki
 -- (src/server/Walka/Statystyki.luau i Umiejetnosci.luau, stałe w Dane.stale) — nie według podpisów pod kartami.
 local OPIS_STATYSTYK = {
-	Strength = { "Hit damage: every point adds +0.75 to each weapon hit.", "Skills that strike use your hit, so they grow too." },
-	Constitution = { "Max health: every point adds +11.5 HP.", "Your class multiplies it (warriors get the most)." },
-	Intelligence = { "Magic resistance: every point blocks 1 magic damage per hit.", "Skill power: your skills hit harder, up to +180%." },
-	Dexterity = { "Dodge chance: grows toward your class limit (60% at most).", "Critical hits deal more damage." },
-	Luck = { "Critical hit chance: from 5% up to 65% (75% at most)." },
-	Armor = { "Physical defense: every point blocks 1.4 physical damage per hit.", "Defense never stops more than 75% of a hit." },
+	Strength = { "*Hit damage*: every point adds +0.75 to each weapon hit.", "Skills that strike use your hit, so they grow too." },
+	Constitution = { "*Max health*: every point adds +11.5 HP.", "Your class multiplies it (warriors get the most)." },
+	Intelligence = { "*Magic resistance*: every point blocks 1 magic damage per hit.", "*Skill power*: your skills hit harder, up to +180%." },
+	Dexterity = { "*Dodge chance*: grows toward your class limit (60% at most).", "*Critical hits* deal more damage." },
+	Luck = { "*Critical hit chance*: from 5% up to 65% (75% at most)." },
+	Armor = { "*Physical defense*: every point blocks 1.4 physical damage per hit.", "Defense never stops more than 75% of a hit." },
 }
 local function proc(x: number?): string
 	return string.format("%d%%", math.floor((x or 0) * 100 + 0.5))
@@ -976,40 +1013,40 @@ end
 local LICZBA_Z_WALKI: { [string]: (any) -> { string }? } = {
 	Strength = function(p)
 		if not p.ciosOd then return nil end
-		return { "Your hit: " .. Liczby.skrot(p.ciosOd) .. "-" .. Liczby.skrot(p.ciosDo) .. " damage (before enemy defense)." }
+		return { "Your *hit*: " .. Liczby.skrot(p.ciosOd) .. "-" .. Liczby.skrot(p.ciosDo) .. " damage (before enemy defense)." }
 	end,
 	Constitution = function(p)
 		if not p.zycie then return nil end
-		return { "Your health in battle: " .. Liczby.skrot(math.floor(p.zycie + 0.5)) .. " HP." }
+		return { "Your *health* in battle: " .. Liczby.skrot(math.floor(p.zycie + 0.5)) .. " HP." }
 	end,
 	Intelligence = function(p)
 		if not p.odpornosc then return nil end
-		local l = { "You block " .. Liczby.skrot(math.floor(p.odpornosc + 0.5)) .. " magic damage per hit." }
+		local l = { "You block " .. Liczby.skrot(math.floor(p.odpornosc + 0.5)) .. " *magic damage* per hit." }
 		if type(p.moc) == "number" and p.moc > 1 then
-			table.insert(l, "Your skills hit " .. proc(p.moc - 1) .. " harder.")
+			table.insert(l, "Your *skills* hit " .. proc(p.moc - 1) .. " harder.")
 		end
 		return l
 	end,
 	Dexterity = function(p)
 		if not p.unik then return nil end
-		return { "Your dodge chance: " .. proc(p.unik) .. "." }
+		return { "Your *dodge chance*: " .. proc(p.unik) .. "." }
 	end,
 	Luck = function(p)
 		if not p.krytyk then return nil end
-		local l = { "Your critical hit chance: " .. proc(p.krytyk) .. "." }
+		local l = { "Your *critical hit chance*: " .. proc(p.krytyk) .. "." }
 		if type(p.mnoznikKrytyka) == "number" then
 			local x = string.format("%.2f", p.mnoznikKrytyka)
 			x = (string.gsub(x, "0+$", ""))
 			x = (string.gsub(x, "%.$", ""))
-			table.insert(l, "A critical hit deals x" .. x .. " damage.")
+			table.insert(l, "A *critical hit* deals x" .. x .. " damage.")
 		end
 		return l
 	end,
 	Armor = function(p)
 		if not p.pancerz then return nil end
-		local l = { "You block " .. Liczby.skrot(math.floor(p.pancerz + 0.5)) .. " physical damage per hit." }
+		local l = { "You block " .. Liczby.skrot(math.floor(p.pancerz + 0.5)) .. " *physical damage* per hit." }
 		if type(p.blok) == "number" and p.blok > 0 then
-			table.insert(l, "Your chance to block a hit: " .. proc(p.blok) .. ".")
+			table.insert(l, "Your *chance to block* a hit: " .. proc(p.blok) .. ".")
 		end
 		return l
 	end,
@@ -1040,6 +1077,18 @@ local function zDrzewka(stat: string): { string }
 	end
 	return w
 end
+-- Paweł 22.12 (uwaga Karola: „ważne info w opisach, typu szansa na dodge, DMG, magic resist, powinny być wyjątkowo
+-- pogrubione i wyróżnione”): *nazwa* w tekstach wyżej = grubiej i na niebiesko; liczby gracza (wiersze z walki
+-- i z drzewka) = grubiej, większe i na pomarańczowo. Karta składa to jako RichText (info.rich)
+local function wyroznij(linia: string, liczby: boolean): string
+	if liczby then
+		linia = string.gsub(linia, "[%+%-x]?%d[%d%.%-KMBT]*%%?", function(l)
+			local kropka = string.match(l, "%.$") or "" -- kropka kończąca zdanie zostaje poza wyróżnieniem
+			return '<font weight="heavy" size="20" color="#C2410C">' .. string.sub(l, 1, #l - #kropka) .. "</font>" .. kropka
+		end)
+	end
+	return (string.gsub(linia, "%*(.-)%*", '<font weight="heavy" color="#1D4ED8">%1</font>'))
+end
 for _, card in ipairs(panel.Stats:GetChildren()) do
 	local stat = card.Name:match("^Card_(.+)$")
 	if stat and OPIS_STATYSTYK[stat] and card:IsA("GuiObject") then
@@ -1052,15 +1101,15 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 				local tekst = LICZBA_Z_WALKI[stat] and LICZBA_Z_WALKI[stat](w)
 				if tekst then
 					for _, l in ipairs(tekst) do
-						table.insert(linie, l)
+						table.insert(linie, wyroznij(l, true))
 					end
 				end
 			end
 			for _, l in ipairs(zDrzewka(stat)) do
-				table.insert(linie, l)
+				table.insert(linie, wyroznij(l, true))
 			end
 			for _, l in ipairs(OPIS_STATYSTYK[stat]) do
-				table.insert(linie, l)
+				table.insert(linie, wyroznij(l, false))
 			end
 			-- unik, krytyk i moc umiejętności rosną z malejącym przyrostem (punkty / (punkty + połowa drogi))
 			if stat == "Dexterity" or stat == "Luck" or stat == "Intelligence" then
@@ -1070,6 +1119,7 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 				nazwa = string.upper(stat),
 				rodzaj = "STAT",
 				opis = linie,
+				rich = true,
 				stopka = "Items, pets and the skill tree add to it",
 			}
 		end)
@@ -1295,6 +1345,24 @@ end
 
 -- przeciąganie umiejętności: z plecaka (SKILLS) na slot pasa; ze slotu na inny slot (zamiana) albo poza pas (zdjęcie)
 local skillDrag: any = nil
+-- otwarte sloty pasa, na które można położyć trzymaną umiejętność (22.12, jak celePrzedmiotu)
+local function celeUmiejetnosci(zPasa: number?): { GuiObject }
+	local w: { GuiObject } = {}
+	for i = 1, math.min(3, if stanSkilli then stanSkilli.slotow or 0 else 0) do
+		local s = strip and strip:FindFirstChild("SkillSlot" .. i) :: GuiObject?
+		if s and i ~= zPasa then
+			table.insert(w, s)
+		end
+	end
+	return w
+end
+local function trzymaUmiejetnosc(id: string, zPasa: number?, pos: Vector2)
+	skillDrag = { id = id, zPasa = zPasa, start = pos }
+	Cel.nad(pos)
+	Cel.przytrzymanie(gui, function()
+		return celeUmiejetnosci(zPasa)
+	end)
+end
 local function slotPasaPod(pos: Vector2): number?
 	if not strip then
 		return nil
@@ -1324,7 +1392,7 @@ UIS.InputBegan:Connect(function(input)
 	if naPasie then
 		local id = stanSkilli.wybrane[naPasie]
 		if id and id ~= "" then
-			skillDrag = { id = id, zPasa = naPasie, start = pos }
+			trzymaUmiejetnosc(id, naPasie, pos)
 		end
 		return
 	end
@@ -1332,7 +1400,7 @@ UIS.InputBegan:Connect(function(input)
 	if s and isBag(s) then
 		local u = umiejetnoscWBagu(s)
 		if u then
-			skillDrag = { id = u.id, start = pos }
+			trzymaUmiejetnosc(u.id, nil, pos)
 		end
 	end
 end)
@@ -1358,8 +1426,10 @@ UIS.InputChanged:Connect(function(input)
 		g.ZIndex = 50
 		g.Parent = gui
 		skillDrag.ghost = g
+		Cel.pokaz(gui, celeUmiejetnosci(skillDrag.zPasa), bezKarty)
 		Podpowiedz.schowaj()
 	end
+	Cel.nad(pos)
 	if skillDrag.ghost then
 		local inset = GuiService:GetGuiInset()
 		skillDrag.ghost.Position = UDim2.fromOffset(pos.X + inset.X, pos.Y + inset.Y)
@@ -1373,6 +1443,7 @@ UIS.InputEnded:Connect(function(input)
 	end
 	local d = skillDrag
 	skillDrag = nil
+	Cel.schowaj()
 	if not d.ghost then
 		return
 	end

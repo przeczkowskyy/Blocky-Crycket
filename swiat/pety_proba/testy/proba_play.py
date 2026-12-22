@@ -1451,14 +1451,14 @@ def main():
                 mod11 = (serwer('"stan"') or {}).get("modyfikatory") or {}
                 oczek = LP.mod_peta(D, PET10)
                 # 16.12.2026: od pustego startu (15.12) szczęście początkującego trwa do pierwszej broni, a gracz próby
-                # broni nie ma — „procent” stanu to suma źródeł, więc odejmujemy szczęście (ta sama wartość na każdej
-                # statystyce, SZCZESCIE_POCZATKUJACEGO w swiat/stan_gracza/dane.py) i porównujemy resztę z petem
+                # broni nie ma — „procent” stanu to suma źródeł, więc odejmujemy szczęście (od 22.12.2026 osobno na
+                # statystykę: SZCZESCIE_STATYSTYK w swiat/stan_gracza/dane.py) i porównujemy resztę z petem
                 proc11 = dict(mod11.get("procent") or {})
                 if "szczescie_poczatkujacego" in (mod11.get("zrodla") or []):
                     with open(os.path.join(REPO, "swiat", "stan_gracza", "dane.py"), encoding="utf-8") as f11:
-                        m11 = re.search(r"^SZCZESCIE_POCZATKUJACEGO\s*=\s*([0-9.]+)", f11.read(), re.M)
-                    sp11 = float(m11.group(1)) if m11 else 0.0
-                    proc11 = {k: round(v - sp11, 6) for k, v in proc11.items() if abs(v - sp11) > 1e-6}
+                        m11 = re.search(r"^SZCZESCIE_STATYSTYK\s*=\s*(\{.*?\})", f11.read(), re.M)
+                    sp11 = json.loads(m11.group(1)) if m11 else {}
+                    proc11 = {k: round(v - sp11.get(k, 0), 6) for k, v in proc11.items() if abs(v - sp11.get(k, 0)) > 1e-6}
                 proc_ok = proc11 == {k: round(v, 6) for k, v in (oczek.get("procent") or {}).items()}
                 mod_ok = (not mod11) or ("pety" in (mod11.get("zrodla") or []) and proc_ok
                                          and list(mod11.get("pasywki") or []) == oczek.get("pasywki"))
