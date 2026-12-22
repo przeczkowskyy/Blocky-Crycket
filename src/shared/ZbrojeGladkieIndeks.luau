@@ -361,6 +361,13 @@ return {
 			{ id = "pustynia_legenda_faraon_pas", nazwa = "Golden Buckle Belt", slot = "Belt" },
 			{ id = "pustynia_legenda_faraon_buty", nazwa = "Pharaoh Sandals", slot = "Boots" },
 		} },
+		{ id = "gory_zwykly_narciarz", nazwa = "Ski Rookie", klasa = "Warrior", kraina = "gory", rzadkosc = "common", poziom = 41, przedmioty = {
+			{ id = "gory_zwykly_narciarz_helm", nazwa = "Ski Rookie Rainbow Goggle Helmet", slot = "Helmet" },
+			{ id = "gory_zwykly_narciarz_klata", nazwa = "Ski Rookie Ski Pass Jacket", slot = "Chest" },
+			{ id = "gory_zwykly_narciarz_rekawice", nazwa = "Ski Rookie Mittens on a String", slot = "Gloves" },
+			{ id = "gory_zwykly_narciarz_pas", nazwa = "Ski Rookie Thermos Fanny Pack", slot = "Belt" },
+			{ id = "gory_zwykly_narciarz_buty", nazwa = "Ski Rookie Buckle Boots", slot = "Boots" },
+		} },
 		{ id = "gory_rzadki_ratownik", nazwa = "Summit Rescuer", klasa = "Warrior", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
 			{ id = "gory_rzadki_ratownik_helm", nazwa = "Summit Rescue Headlamp Helmet", slot = "Helmet" },
 			{ id = "gory_rzadki_ratownik_klata", nazwa = "Summit Rescue Paw Jacket", slot = "Chest" },

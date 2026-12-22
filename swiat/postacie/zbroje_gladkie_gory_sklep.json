@@ -8,6 +8,197 @@
  "kontener": "ReplicatedStorage/ZbrojeKota",
  "przedmioty": [
   {
+   "id": "gory_zwykly_narciarz_helm",
+   "nazwa": "Kask z Tęczowymi Goglami",
+   "opis": "zbroja gładka Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 1800,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 8,
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_narciarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_narciarz_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_narciarz_helm",
+   "nazwa_en": "Ski Rookie Rainbow Goggle Helmet",
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://95685852109473"
+  },
+  {
+   "id": "gory_zwykly_narciarz_klata",
+   "nazwa": "Puchowa Kurtka z Karnetem",
+   "opis": "zbroja gładka Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 15
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_narciarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_narciarz_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_narciarz_klata",
+   "nazwa_en": "Ski Rookie Ski Pass Jacket",
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://85928149905275"
+  },
+  {
+   "id": "gory_zwykly_narciarz_rekawice",
+   "nazwa": "Rękawice na Sznurku",
+   "opis": "zbroja gładka Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 10
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_narciarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_narciarz_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_narciarz_rekawice",
+   "nazwa_en": "Ski Rookie Mittens on a String",
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://118251675614980"
+  },
+  {
+   "id": "gory_zwykly_narciarz_pas",
+   "nazwa": "Nerka z Termosem",
+   "opis": "zbroja gładka Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_narciarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_narciarz_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_narciarz_pas",
+   "nazwa_en": "Ski Rookie Thermos Fanny Pack",
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://115004189611164"
+  },
+  {
+   "id": "gory_zwykly_narciarz_buty",
+   "nazwa": "Buty Narciarskie",
+   "opis": "zbroja gładka Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_narciarz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_narciarz_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_narciarz_buty",
+   "nazwa_en": "Ski Rookie Buckle Boots",
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://75151577593215"
+  },
+  {
    "id": "gory_rzadki_ratownik_helm",
    "nazwa": "Kask z Czołówką",
    "opis": "zbroja gładka Ratownik Szczytów (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

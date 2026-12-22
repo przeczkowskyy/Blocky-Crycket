@@ -7,6 +7,86 @@
  "kontener": "ReplicatedStorage/BronieKlas",
  "przedmioty": [
   {
+   "id": "gory_zwykly_narciarz",
+   "nazwa": "Miecz z Narty",
+   "nazwa_en": "Ski Blade",
+   "opis": "broń setu Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 3950,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 48,
+    "Strength": 7
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_zwykly_narciarz.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_zwykly_narciarz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://84737848761989",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -75.0,
+     -75.0,
+     90.0
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_zwykly_narciarz",
+    "nazwa": "Miecz z Narty",
+    "set": "Narciarz Żółtodziób",
+    "klasa": "wojownik",
+    "rzadkosc": "common",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
    "id": "gory_rzadki_ratownik",
    "nazwa": "Czekan",
    "nazwa_en": "Ice Axe",
@@ -1318,6 +1398,64 @@
      "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
     }
    }
+  },
+  {
+   "id": "tarcza_sanki_talerz",
+   "nazwa": "Sanki-Talerz / Saucer Sled",
+   "nazwa_en": "Saucer Sled",
+   "opis": "tarcza setu Narciarz Żółtodziób (zwykła Gór, D-319): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 3350,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 8,
+    "tarcza": 0.07
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_sanki_talerz_ikona.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "tarcza_sanki_talerz",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://109420215895799",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     -0.0651,
+     0.1395,
+     0.5029
+    ],
+    "rot": [
+     61.57,
+     59.46,
+     -117.42
+    ]
+   },
+   "rzadkosc": "common",
+   "set": "Narciarz Żółtodziób",
+   "set_en": "Ski Rookie",
+   "kraina": "gory",
+   "efekty": null
   },
   {
    "id": "tarcza_lopata_lawinowa",

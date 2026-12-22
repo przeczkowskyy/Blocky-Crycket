@@ -1,0 +1,22 @@
+{
+ "gory_zwykly_narciarz_helm": {
+  "Helm": 5344
+ },
+ "gory_zwykly_narciarz_klata": {
+  "Klata": 3104,
+  "Poly": 416,
+  "Rekaw_Gora": 468,
+  "Rekaw": 288
+ },
+ "gory_zwykly_narciarz_rekawice": {
+  "Rekawica": 2384
+ },
+ "gory_zwykly_narciarz_pas": {
+  "Pas": 982,
+  "Termos": 384
+ },
+ "gory_zwykly_narciarz_buty": {
+  "But_Golen": 732,
+  "But_Stopa": 804
+ }
+}

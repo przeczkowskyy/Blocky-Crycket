@@ -5217,5 +5217,55 @@
     "asset": "119469285176412",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_zwykly_narciarz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_narciarz_helm_cien.glb",
+    "sha256": "a252e1ab795d5cd91f12f8b538a58f54ba009aaa400387f4afe02e9b8d7a54a9",
+    "czas": "2026-12-22 04:18",
+    "operacja": "45cc3d0b-ed5f-4996-99b9-bb160ced666b",
+    "asset": "95057607666935",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_narciarz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_narciarz_klata_cien.glb",
+    "sha256": "1273bb563cef9d74a686e3ec3b214e65032fe03dda9291775d81628bf8500014",
+    "czas": "2026-12-22 04:18",
+    "operacja": "37852e29-cb4b-4240-bf6a-b53b65899d41",
+    "asset": "120976349497165",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_narciarz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_narciarz_rekawice_cien.glb",
+    "sha256": "c93b30a2cef539bf61ad630b4b4cf31bd7672e3ae5747643094c50c3b671a2fb",
+    "czas": "2026-12-22 04:18",
+    "operacja": "9e782c12-0b81-444a-91c0-13ddb5a00157",
+    "asset": "130474907486482",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_narciarz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_narciarz_pas_cien.glb",
+    "sha256": "9813da6e891445dec379ac2ad665b38c5b372fe0a1d81711a9e8c4f8c49a243a",
+    "czas": "2026-12-22 04:18",
+    "operacja": "c9f336d8-0fa3-4d68-b996-b49c69601f62",
+    "asset": "113187579205883",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_narciarz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_narciarz_buty_cien.glb",
+    "sha256": "f5f6a739e242d2ab905413acac160d8171663e906d97f10e48167d135e0eb926",
+    "czas": "2026-12-22 04:18",
+    "operacja": "fd024020-9061-46f5-aad5-70e099e1162b",
+    "asset": "78180222223442",
+    "moderacja": "Approved",
+    "use": true
   }
 }

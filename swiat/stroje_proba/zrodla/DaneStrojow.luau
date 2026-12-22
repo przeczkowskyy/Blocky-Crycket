@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 5ea5da0e779f.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót d6ca2bbd6c27.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "5ea5da0e779f"
+D.skrot = "d6ca2bbd6c27"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -289,6 +289,8 @@ D.klasy["wojownik"] = {
 				"tarcza_zwiniety_skarabeusz",
 				"pustynia_legenda_klepsydra",
 				"tarcza_zegar_sloneczny",
+				"gory_zwykly_narciarz",
+				"tarcza_sanki_talerz",
 				"gory_rzadki_ratownik",
 				"tarcza_lopata_lawinowa",
 				"gory_epik_dzwonnik",
@@ -2611,6 +2613,38 @@ D.przedmioty["tarcza_zegar_sloneczny"] = {
 	},
 }
 D.przedmioty["tarcza_zegar_sloneczny"].segmenty = {}
+D.przedmioty["gory_zwykly_narciarz"] = {
+	nazwa = "Ski Blade",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_zwykly_narciarz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -75, -75, 90 } },
+	},
+}
+D.przedmioty["gory_zwykly_narciarz"].segmenty = {}
+D.przedmioty["tarcza_sanki_talerz"] = {
+	nazwa = "Saucer Sled",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_sanki_talerz",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
+	},
+}
+D.przedmioty["tarcza_sanki_talerz"].segmenty = {}
 D.przedmioty["gory_rzadki_ratownik"] = {
 	nazwa = "Ice Axe",
 	slot = "Weapon",
