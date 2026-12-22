@@ -6,6 +6,26 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 00:41 · Claude Code u Karola (drzewko: ścieżki klas, 13 nowych heksów, jajka i pety — D-324, D-325)
+- **Okno:** trzy zakładki — klasa, HERO, PETS. Tabliczki grup, linie ze strzałkami, podpis pod każdym heksem, okienko wyboru ścieżki, guzik USE THIS PATH. Zakrytych heksów już nie ma.
+- **Ścieżki:** po dwie na klasę. Przełączanie za darmo, ale obie trzeba kupić. Umiejętności z obu można mieszać w slotach.
+- **13 nowych heksów:** czwarta umiejętność każdej ścieżki (po Strażniku Pustyni), super-umiejętność każdej ścieżki (od poziomu 70) i TWO PATHS (po Strażniku Gór).
+- **Super-umiejętność:** raz na walkę, sama się odpala, gdy przeciwnik spadnie poniżej połowy życia; nie kosztuje many. Dwanaście nowych scenek leży w osobnym pliku `ScenkiDrzewka.luau`; scenki agenta Pawła są bez zmian.
+- **Jajka i pety:** FAST HATCH („−1 przycisk”) usunięty, Diamenty wracają. Nowe: LUCKY EGGS, EGG DEAL, LUCKY NEST, TWIN YOLK, PET BOND, MERGE DEAL, THIRD PET. Każde jajko pęka po 3 kliknięciach.
+- **Naprawione przy okazji:** pet z drugiego miejsca drużyny znikał po wyjściu z gry — drużyna zapisuje się teraz w profilu.
+- **Błąd znaleziony w próbie walki:** serwer stanu gracza przepuszczał do walki tylko trzy pierwsze umiejętności klasy, więc żadna z dwunastu nowych by nie działała. Teraz listę bierze z danych walki; test `test_8l` pilnuje wszystkich 21.
+- **Telefon:** zakładki CLASS / HERO / PETS stoją teraz przy lewym boku okna. Dawniej leżały pod przyciskami Robloxa i z PETS nie dało się wrócić. Heks ścieżki i guziki okienka reagują też wtedy, gdy Roblox zgubi zdarzenie stuknięcia.
+- **Wpadka agenta:** przy wgrywaniu serwera stanu do Studio nadpisałem na ok. 2 minuty świeże, jeszcze niewypchnięte zmiany agenta Pawła. Miałem kopię, połączyłem obie wersje i wgrałem z powrotem; w kodzie na GitHubie są obie.
+- **LUCKY FORGE** (D-323, agent Pawła) jest w nowym układzie obok FISH LOOT II, z tymi samymi liczbami.
+- **Obliczenie długości:** gracz, który zbiera na super-umiejętność, dostaje coś nowego w każdej z 6 krain. Kto kupuje zawsze najtańszy poziom, supera nie zobaczy do końca Lodowca.
+- **Sprawdzone w Play (23.12, świeży gracz, zapis wyłączony):** drzewko w walce 86/86 (trzy klasy, obie ścieżki, bramy krain, czwarta umiejętność, supery, TWO PATHS), dotyk na telefonie (symulator Galaxy A06) 45/45, zakładka PETS 15/15, zakup jajek ×1 / ×2 / ×3, poradnik 20/21 — jedyny błąd to za sztywny warunek próby (pet w zagrodzie zarobił 1 Rybkę w trakcie), warunek poprawiony.
+- **Nowe umiejętności w prawdziwej walce:** 24/25. Jeden punkt nie miał okazji (przeciwnik spadł z 51,7% od razu do zera), próba powtarza teraz taką walkę.
+- **Testy bez Studio:** stan gracza, poradnik i kuźnia bez błędów; pety: cztery stare błędy testu bez zmian (2c, 4a, 4b, 4c).
+- **Drobne poprawki po próbach:** napis „FOREST GEM!” gasł, ale jego czarna obwódka zostawała na ekranie na ułamek sekundy; większe napisy „SWAMP BOSS” na monitorze oraz „PICK A PATH” i nazwa klasy na telefonie.
+- **Niesprawdzone:** prawdziwy telefon.
+- **Publikacja:** jeszcze nie; testerzy grają w v1980.
+- **Pliki:** `src/shared/SkillTreeData.luau`, `src/client/MapaDrzewka.luau` (nowy), `src/client/SkillTreeClient.client.luau`, `src/client/ZakladkaUmiejetnosci.luau`, `src/server/SkillTree.server.luau`, `src/server/Walka/`, `src/server/JajkoKorowe.server.luau`, `src/client/JajkoKoroweClient.client.luau`, `src/server/OknoPetow.server.luau`, `src/client/OknoPetowClient.client.luau`, `swiat/test_walki2/`, `swiat/pety_proba/`, `swiat/stan_gracza/`, `swiat/poradnik/`, `tools/walka/` (`sciezki_sila.py`, `drzewko_dlugosc.py`), `tools/studio/proba_drzewka_*.py`; [[Drzewko umiejętności postaci]], [[Pety]], [[Okno drzewka umiejętności]].
+
 ## 2026-12-23 00:45 · Claude Code u Pawła (awans na poziom)
 - **Polecenia Pawła (23.12, czat, z arkuszem ośmiu klatek):** krąg światła, LEVEL UP! ze strzałką, skok z obrotem, dźwięk retro; potem „zrezygnujmy z tego starego banera” i Diamenty pod napisem.
 - **Co się zmieniło:** po awansie kot skacze i obraca się w kręgu światła, ląduje z pięścią w górze. Nad nim LEVEL UP! ze strzałką, pod spodem „+N” i Diament. Złota wstęga z numerem poziomu usunięta. Opis: [[Okno Index i podpowiedź przedmiotu (propozycja)]].

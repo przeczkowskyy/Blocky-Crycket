@@ -98,7 +98,7 @@ tags: [gra, mechanika, postacie]
 - Jedno wspólne drzewko dla wszystkich petów, w oknie drzewek obok drzewka gracza i Twierdzy (D-056).
 - Daje szybsze wyklucie, większe szczęście do jajek, otwieranie kilku jajek naraz, więcej petów przy graczu i +% do statystyk wszystkich petów (D-056).
 - Węzły kupuje się za walutę premium (D-057).
-- **Nowy układ (D-324, 22.12.2026 w plikach, jeszcze nie w grze).** Karol: „−1 przycisk” kosztował tyle co DOUBLE HATCH i nie miał sensu, a drzewko ma pasować do tego, ile petów gracz naprawdę ma. Lista i liczby niżej to propozycja agenta:
+- **Nowy układ (D-324, w Studio od 23.12.2026).** Karol: „−1 przycisk” kosztował tyle co DOUBLE HATCH i nie miał sensu, a drzewko ma pasować do tego, ile petów gracz naprawdę ma. Lista i liczby niżej to propozycja agenta:
 
 | Heks | Za poziom | Poziomy | Od kiedy |
 |---|---|---|---|

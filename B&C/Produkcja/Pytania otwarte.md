@@ -2951,3 +2951,11 @@ Gra: bc
 Szczegóły: plan i szkice w [[Lodowiec — plan krainy (propozycja)]]; plansze `swiat/lodowiec_potwory/podglad/przeciwnicy.jpg` i `swiat/lodowiec_pas/podglad/pas_z_gory.jpg`. Zdanie agenta (D-114): bez telemetrii nie wiemy, ilu graczy kończy Pustynię, więc budowa może poczekać na otwarcie Gór. Zmienię zdanie, jeśli dane pokażą, że gracze dochodzą do Strażnika Gór i wtedy przestają grać. Głazomłot w samej sylwetce trochę przypomina Muchomornika z Lasu.
 **Odpowiedź:** Paweł, 2026-12-22 (czat): „piątka zostaje, nazwa Brainfreeze Glacier, budowa po otwarciu Gór”.
 Rozstrzyga: D-322
+
+## 277. Karol: nowe heksy jajek i petów — zostają?
+- Zamiast „−1 przycisk”: lepsze jajka, tańsze jajka, pewny Rzadki co kilka jajek, darmowy drugi pet i trzeci pet w drużynie.
+- (a) zostają, jak są w grze; (b) wskazać heks i co zmienić.
+Gra: bc
+
+Szczegóły: tabela z liczbami w [[Pety]], sekcja „Drzewko petów”. Każde jajko pęka teraz po 3 kliknięciach (było 5, z drzewkiem do 2).
+**Odpowiedź:**

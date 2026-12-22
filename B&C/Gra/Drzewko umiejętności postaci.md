@@ -57,7 +57,7 @@ Liczby robocze, za jeden poziom; każdy heks ma 5 poziomów.
 - Całe drzewko walki na maksa daje w symulatorze 26–28 punktów procentowych wygranych, podobnie u każdej klasy. Liczy to `python -B tools/walka/drzewko_sila.py`.
 
 ## Ścieżki klas (D-324)
-> [!warning] Stan 22.12.2026 wieczorem: napisane w plikach, **jeszcze nie w Studio i nie w grze**. Dotyczy też zmian z 22.12 w tabeli bramek i w drzewku petów.
+> [!info] W Studio od 23.12.2026, razem ze zmianami w tabeli bramek i w drzewku petów. Testerzy dostaną to z następną publikacją.
 
 **Zdecydował Karol 22.12.2026:** każda klasa ma ścieżki do wyboru, każda z innymi umiejętnościami. Ścieżkę wolno zmienić, ale „w oba musi gracz inwestować”. Wszystkie heksy widać od razu, z większymi odstępami i strzałkami. Gra ma na start 6 krain. Nazwy, liczby i ceny niżej to **propozycja agenta**.
 
@@ -83,17 +83,27 @@ Liczby robocze, za jeden poziom; każdy heks ma 5 poziomów.
 ## Czy umiejętności starczy na 6 krain
 Karol 22.12: „Musimy to obliczyć czy na długość naszej gry, tyle skilli to nie za mało”. Liczy to `python -B tools/walka/drzewko_dlugosc.py`.
 - **Długość:** typowy gracz ma 6 krain na ok. 15 godzin.
-- **Diamenty:** bez płacenia zbiera ok. 4000. Całe drzewko jednej klasy kosztuje ok. 11 000, więc cen starczy z zapasem.
-- **Problemem są nowości, nie ceny.** Przed zmianą gracz mógł mieć wszystkie umiejętności ścieżki po ok. 4 godzinach. Teraz ostatnia otwiera się po Dżungli (ok. 7 godzin), a trzeci slot po Pustyni (ok. 10 godzin).
-- **Nadal pusto na końcu:** Strażnik Gór nic nie otwiera, więc Lodowiec nie ma żadnej nowości w drzewku.
-- **Wniosek:** umiejętności jest za mało na Góry i Lodowiec.
+- **Diamenty:** bez płacenia zbiera ok. 4000. Całe drzewko jednej klasy kosztuje ok. 14 500, więc starcza na nieco ponad jedną czwartą — trzeba wybierać.
+- **Przed zmianą** gracz mógł mieć wszystkie umiejętności ścieżki po ok. 4 godzinach, a Góry i Lodowiec nie miały w drzewku nic nowego. Stąd 13 nowych heksów (niżej).
+- **Teraz, gdy gracz zbiera na super-umiejętność**, coś nowego jest w każdej krainie:
 
-### 13 nowych heksów (D-325, w budowie)
+| Kraina | Co nowego (Wojownik, najpierw Berserker) |
+|---|---|
+| Las | slot I, POWER SLASH, BATTLE RHYTHM |
+| Bagno | ścieżka, CRUSHING BLOW |
+| Dżungla | WAR CRY, tempo x2, slot II, BERSERK MODE, druga ścieżka |
+| Pustynia | ARMOR RENDER, tempo x3 i x4, trzeci pet |
+| Góry | WILD CLAWS, super SKY BLADE, slot III |
+| Lodowiec | moc końcowa drugiej ścieżki, super SUN HAMMER |
+
+- **Kto zawsze kupuje najtańszy poziom**, nie uzbiera na super-umiejętność do końca Lodowca. Jeśli testerzy będą tak grać, trzeba dać podpowiedź celu albo obniżyć cenę.
+
+### 13 nowych heksów (D-325, w Studio od 23.12)
 Budowę zatwierdził Karol 22.12.2026. Nazwy, liczby i ceny są robocze.
 - **6 × czwarta umiejętność ścieżki**, po Strażniku Pustyni — do grania w Górach.
-- **6 × super-umiejętność ścieżki**: rzadki, bardzo mocny cios z własną scenką, do zdobycia w Górach.
+- **6 × super-umiejętność ścieżki**, od poziomu 70: raz na walkę, sama się odpala, gdy przeciwnik spadnie poniżej połowy życia. Nie kosztuje many.
 - **1 × OBIE ŚCIEŻKI NARAZ**, po Strażniku Gór: premie stałe z obu ścieżek działają razem. To cel na Lodowiec i nagroda za inwestowanie w obie.
-- Ceny robocze: czwarta umiejętność ok. 150, super-umiejętność 3 poziomy po 100 / 200 / 300.
+- Ceny robocze: czwarta umiejętność 50 za poziom × numer poziomu (5 poziomów, razem 750), super-umiejętność 100 / 200 / 300, TWO PATHS 300.
 - Sześć scenek ciosu robi agent Karola w osobnym pliku, na bibliotece efektów walki agenta Pawła.
 
 ## Sloty umiejętności

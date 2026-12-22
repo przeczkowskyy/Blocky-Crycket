@@ -228,6 +228,13 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - Ile węzłów na gałąź i czy węzły mają rangi (na razie 6 ikon na gałąź).
 
 ## Stan implementacji
+- [x] 2026-12-23 (agent Karola, D-324, D-325): **trzy zakładki, ścieżki klas i strzałki.**
+  - Zakładki: klasa gracza (otwiera się pierwsza), HERO, PETS i osobno SKILLS. Heksy leżą na kolorowych tabliczkach grup, łączą je linie ze strzałkami; złota linia = kupione.
+  - Pod każdym heksem jest podpis, co daje. Kłódka i czerwony napis mówią, czego brakuje. Zakrytych heksów „?” już nie ma.
+  - Ścieżka: stuknięcie otwiera okienko z nazwami umiejętności i ceną (NOT YET / UNLOCK). Na nieaktywnej ścieżce jest guzik USE THIS PATH.
+  - Super-umiejętności mają koronę i podpis ONCE PER FIGHT. TWO PATHS leży za obiema ścieżkami i spina je klamra.
+  - Na telefonie zakładki stoją przy lewym boku okna, poza przyciskami Robloxa. Stuknięcia liczy `Mapa.stukniecie` (działa też bez zdarzenia Activated).
+  - Kod mapy: `src/client/MapaDrzewka.luau`; dane i położenia: `src/shared/SkillTreeData.luau` (`TABS`, `PATHS`).
 - [x] 2026-12-22 (agent Pawła, uwaga Karola „jakość pikseli na drzewkach za późno się ładuje”): ikony heksów wczytują się razem z oknami i jeszcze raz na końcu (`PreloadUI`). Czekanie przy pierwszym otwarciu 397 → 14 ms, najdłuższa klatka ok. 20 ms (komputer, Studio).
 - [x] 2026-12-22 (agent Karola, D-320): **dziewięć różnych heksów walki, karta NOW / NEXT, SKILL SLOT II po Bagnie.**
   - Nowe nazwy, ikony i działanie heksów według tabeli w [[Drzewko umiejętności postaci]]; trzy heksy inne u każdej klasy. Id, miejsca, ceny i zapisy graczy bez zmian. Dziesięć nowych ikon (`assets/processed/DrzewkoHeksy/`, Higgsfield, 4 kredyty).
