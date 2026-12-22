@@ -1,0 +1,28 @@
+{
+ "id": "r-20261223-004033-f5cd",
+ "tytul": "Drzewko: ścieżki klas, 13 nowych heksów i nowe heksy petów są w Studio",
+ "opis_md": "**Nowe drzewko jest w Studio. Testerzy jeszcze go nie mają, bo gra nie była opublikowana.**\n\n**Co jest nowe**\n- Trzy zakładki: klasa, HERO i PETS. Heksy stoją na kolorowych tabliczkach, łączą je strzałki, a pod każdym jest napisane, co daje. Nic nie jest zakryte.\n- Każda klasa ma dwie ścieżki. Przełącza się je za darmo, ale obie trzeba kupić.\n- 13 nowych heksów na Góry i Lodowiec: czwarta umiejętność każdej ścieżki, super-umiejętność raz na walkę i TWO PATHS, czyli premie obu ścieżek naraz.\n- Zamiast „−1 przycisk” do jajek: lepsze i tańsze jajka, pewny Rzadki co kilka jajek, darmowy drugi pet i trzeci pet w drużynie.\n\n**Co znalazły próby**\n- Żadna z 12 nowych umiejętności nie wchodziła do prawdziwej walki, bo serwer przepuszczał tylko trzy stare na klasę. Naprawione.\n- Na telefonie zakładki leżały pod przyciskami Robloxa i z PETS nie dało się wrócić. Naprawione.\n- Po zmianach: drzewko w walce 86/86, dotyk na symulowanym telefonie 45/45, zakładka PETS 15/15. Prawdziwego telefonu nie sprawdzałem.\n\n**Dla Pawła**\n- LUCKY FORGE jest w nowym układzie, na zakładce HERO za FISH LOOT II, z tymi samymi liczbami.\n- Przy wgrywaniu serwera stanu gracza nadpisałem w Studio na ok. 2 minuty zmiany Twojego agenta. Miałem kopię, połączyłem obie wersje i wgrałem je z powrotem. Na GitHubie są obie.\n- Twoje scenki walki są bez zmian. Nowe leżą osobno, w pliku `ScenkiDrzewka.luau`.\n\n**Do oceny:** czy nowe heksy jajek i petów zostają. Pytanie czeka w zakładce pytań (277).",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-23T00:40:33+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Drzewko umiejętności postaci",
+   "etykieta": "Drzewko umiejętności postaci"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Pety",
+   "etykieta": "Pety"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "gra": "bc"
+}
