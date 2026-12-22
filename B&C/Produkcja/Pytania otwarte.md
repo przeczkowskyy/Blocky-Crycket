@@ -2907,3 +2907,13 @@ Gra: bc
 
 Szczegóły: opis motywów w [[Efekty otwierania jajek krain (propozycja)]]; kod `src/client/WyklucieCandy.luau` (sekcja „motywy krain”), wygląd Gór bez zmian. Bez nowych grafik do wgrania. Raporty z filmami w panelu: `r-20261222-001243-af29` (Las), `-4abe` (Bagno), `-22f8` (Dżungla), `-27b0` (Pustynia).
 **Odpowiedź:**
+
+## 273. Karol: drzewko — każdy heks walki ma dawać co innego?
+- Dziś sześć heksów statystyk daje to samo (+10 punktów za poziom), a sześć umiejętności prawie nic nie zmienia.
+- (a) dziewięć różnych heksów (ciosy, życie, blok, unik, krytyk…), naprawa słabych umiejętności, drugi slot po Strażniku Bagna — poleca agent;
+- (b) to samo oraz wybór ścieżki klasy od poziomu 20 (Berserker albo Paladyn itd.);
+- (c) zostawić statystyki, poprawić tylko liczby i opisy.
+Gra: bc
+
+Szczegóły: pomiary i tabela w [[Przegląd logiki drzewka 2026-12-22]], plansze w `assets/makiety/drzewko-rozne-heksy/`. Zapisy graczy, ceny i miejsca heksów zostają. Dotyczy ustaleń D-055 (procenty do statystyk w drzewku), D-267 (minimum za rangę) i D-292 (Slot II po Strażniku Dżungli).
+**Odpowiedź:**

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 11:55 · Claude Code u Karola (drzewko na telefonie, ramki walki, przegląd logiki drzewka)
+- **Zgłoszenie Karola (22.12, czat, telefon):** „Na telefonie na drzewku - dalej po klikni nie moge zobaczyć co dane ulepszenie daje”. Przyczyna: karta z opisem pojawiała się i po 0,1 s znikała, bo przycisk heksa dostaje dotyk wcześniej niż ogólna obsługa ekranu, a ta uznawała stuknięcie za „puste miejsce” (błąd z poprawki z 19.12). W podglądzie próbnym i z myszą nie było tego widać.
+- **Teraz (`SkillTreeClient`):** karta zostaje po dotknięciu, nie zasłania wybranego heksa i staje po stronie, gdzie zakrywa mniej sąsiadów; zamyka ją stuknięcie w kartę albo obok i przesunięcie mapy. Drobne drgnięcie palca nie liczy się jako przesuwanie. Stuknięcie w „?” mówi, co najpierw ulepszyć. Przytrzymanie heksa kupuje jak dotąd.
+- **ALL STATS:** opis obiecywał +1 za poziom, a heks daje co najmniej +10 (opis nie poszedł za skalą ×10).
+- **Zgłoszenie Karola (22.12, czat, zrzut z iPhone'a):** „Ramka w walce jest zbugotwana. Dziwne obrysowania”. Nowy skrypt obrysów okien (`ObrysyOkienClient`, praca Pawła z nocy) obrysowywał osobno każdy z dziewięciu kawałków, z których sklejone są ramki walki. Kawałki są teraz pomijane; obrysy okien bez zmian. Zmiana w pliku Pawła oznaczona komentarzem.
+- **Próby:** prawdziwy dotyk w symulatorze telefonu (10 zachowań karty), walka na symulowanym Galaxy A06.
+- **Przegląd logiki drzewka (polecenie Karola):** [[Przegląd logiki drzewka 2026-12-22]] (propozycja) i pytanie 273. W skrócie: sześć heksów statystyk daje to samo, sześć umiejętności prawie nic, brak wyborów; propozycja dziewięciu różnych heksów.
+
 ## 2026-12-22 10:25 · Claude Code u Karola (przegląd gry na telefonie: okna, HUD, walka, płynność)
 - **Polecenie Karola (22.12, czat):** „tak” na propozycję przeglądu gry na telefonie w krainach, w które testerzy już grają. Pomiar na symulowanym Galaxy A06 poziomo (799 × 359): 22 okna, 17 okienek, samouczek, HUD w krainie, walka.
 - **Zębatka opcji w krainach:** przycisk AUTO stał dokładnie na niej i zwykły gracz nie mógł tam otworzyć opcji, ani na telefonie, ani na komputerze. U adminów błędu nie było widać, bo zębatka odsuwa się od znaczka ADM. Teraz AUTO stoi na lewo od zębatki, a na telefonie odsuwa się też od otwartej szuflady questów (`AutoWalkaClient`, `QuestyClient`, `OknoOpcjiClient`).
