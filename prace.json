@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T00:36:41+01:00",
+ "aktualizacja": "2026-12-23T00:39:40+01:00",
  "prace": [
-  {
-   "id": "awans-poziomu",
-   "tytul": "Awans: krag swiatla, skok z obrotem, LEVEL UP ze strzalka, dzwiek retro",
-   "stan": "w_toku",
-   "start": "2026-12-23T00:18:33+01:00",
-   "koniec_szacowany": "2026-12-23T02:18:33+01:00",
-   "aktualizacja": "2026-12-23T00:18:33+01:00",
-   "obszary": [
-    "src/client/AwansClient.client.luau",
-    "src/client/AwansEfekt.luau",
-    "src/gui/Awans.model.json",
-    "src/client/KotRasySwiatClient.client.luau",
-    "src/shared/KlipyKota/*",
-    "assets/audio"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
