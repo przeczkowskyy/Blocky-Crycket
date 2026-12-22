@@ -5417,5 +5417,55 @@
     "asset": "90116615553055",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_zwykly_jodlujacy_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_jodlujacy_helm_cien.glb",
+    "sha256": "c340777d90a1d449f96c01d9ac99ba8966a6f4fb9451a7f56e2f5403cc9cb697",
+    "czas": "2026-12-22 04:28",
+    "operacja": "7487a88f-9428-4e56-ba93-5446831d1e8b",
+    "asset": "119279121411149",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_jodlujacy_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_jodlujacy_klata_cien.glb",
+    "sha256": "9fc7c49700560a8e7d98d8a9ba92ed9981662ea4ad78edb8d0d64a4b47769327",
+    "czas": "2026-12-22 04:28",
+    "operacja": "bb3140fa-63d9-44bf-a309-bb5ad93e5910",
+    "asset": "102620913987932",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_jodlujacy_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_jodlujacy_rekawice_cien.glb",
+    "sha256": "9e8f7d71b0028f892544b55de089eec955028b23149e4f92e559cd5e4475a367",
+    "czas": "2026-12-22 04:28",
+    "operacja": "4f5bb713-63f3-4bb9-9481-8c021bfedefe",
+    "asset": "86349335400057",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_jodlujacy_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_jodlujacy_pas_cien.glb",
+    "sha256": "4c776de31bb6bb30fa0c2c54df6a8649eb460f840a49a8bcb68fb70d996b3b9f",
+    "czas": "2026-12-22 04:28",
+    "operacja": "88c507a8-447b-4093-a73d-07d31f0997e9",
+    "asset": "119486836059949",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_jodlujacy_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_jodlujacy_buty_cien.glb",
+    "sha256": "a23198b2022dca47d5c1115710c584cf4627e88842c613d4bdd5b38e23d12fb7",
+    "czas": "2026-12-22 04:29",
+    "operacja": "e67b75f8-bcb6-44f3-9333-c076f797c7e6",
+    "asset": "83334148605868",
+    "moderacja": "Approved",
+    "use": true
   }
 }

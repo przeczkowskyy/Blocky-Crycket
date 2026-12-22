@@ -1,0 +1,1161 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "gory_zwykly_jodlujacy_helm",
+    "Head",
+    0.031
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [
+   [
+    "zamierzone",
+    "Head/Aureola 2",
+    "gory_zwykly_jodlujacy_helm/Helm",
+    0.061
+   ],
+   [
+    "zamierzone",
+    "Head/Aureola 5",
+    "gory_zwykly_jodlujacy_helm/Helm",
+    0.067
+   ]
+  ],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon srodek",
+    0.142,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon pasek 1",
+    0.135,
+    "skok:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon pasek 2",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.132,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.131,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.131,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.122,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon pasek",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.116,
+    "atak:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.116,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.115,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.114,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.111,
+    "idle:36"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.104,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Glowa",
+    0.104,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon koncowka",
+    0.103,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.093,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.093,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.087,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.083,
+    "atak:24"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.081,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.077,
+    "chod:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.075,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "Tail/Ogon pasek",
+    0.069,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:15"
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon srodek",
+    0.142,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.132,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.131,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.122,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.114,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.111,
+    "idle:36"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Glowa",
+    0.104,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon koncowka",
+    0.103,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.093,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.093,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.081,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.077,
+    "chod:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.075,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:15"
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.126,
+    "skok:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.112,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon b",
+    0.104,
+    "chod:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Glowa",
+    0.104,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.103,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.099,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.097,
+    "idle:27"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.093,
+    "idle:27"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.093,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.093,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon c",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon nasada",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon c",
+    0.086,
+    "chod:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.084,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.083,
+    "idle:24"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.082,
+    "idle:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.081,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon b",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.072,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon b",
+    0.067,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon kepka 0",
+    0.065,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon kepka 0",
+    0.064,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon kepka 1",
+    0.061,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.061,
+    "skok:0"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.121,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.12,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Plomyk srodek",
+    0.117,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Plomyk",
+    0.115,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Plomyk",
+    0.114,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.114,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.112,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.104,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Glowa",
+    0.104,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.097,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.094,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.093,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.093,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.092,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon nasada",
+    0.092,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.087,
+    "atak:24"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.087,
+    "idle:33"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.081,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.08,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Plomyk",
+    0.08,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Plomyk jezyk 0",
+    0.078,
+    "chod:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Plomyk jezyk 1",
+    0.078,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.073,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon srodek",
+    0.062,
+    "skok:12"
+   ]
+  ],
+  "elf": [
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Kita czubek",
+    0.145,
+    "idle:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.144,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Kita czubek",
+    0.141,
+    "skok:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Kita",
+    0.135,
+    "idle:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.12,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon nasada",
+    0.118,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Glowa",
+    0.104,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.103,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.093,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.093,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.087,
+    "idle:33"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.087,
+    "idle:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.085,
+    "chod:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Kita",
+    0.084,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Kita zabek",
+    0.081,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.081,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "Tail/Ogon nasada",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Kita czubek",
+    0.064,
+    "idle:30"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:15"
+   ]
+  ],
+  "ork": [
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon srodek",
+    0.142,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon pasek 1",
+    0.135,
+    "skok:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon pasek 2",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.132,
+    "idle:51"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.131,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.122,
+    "atak:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "Tail/Ogon pasek",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.116,
+    "atak:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.116,
+    "idle:42"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.115,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.114,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.111,
+    "idle:36"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.109,
+    "chod:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.104,
+    "bieg:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "Head/Glowa",
+    0.104,
+    "skok:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_klata/Spodenki",
+    "TailTip/Ogon koncowka",
+    0.103,
+    "skok:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.093,
+    "bieg:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.093,
+    "bieg:6"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "atak:18"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.081,
+    "skok:0"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.077,
+    "chod:3"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.075,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "Tail/Ogon pasek",
+    0.069,
+    "skok:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.062,
+    "skok:15"
+   ]
+  ],
+  "demon": [
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Futro ramie",
+    0.12,
+    "atak:9"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.11,
+    "chod:15"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.096,
+    "atak:21"
+   ],
+   [
+    "gory_zwykly_jodlujacy_rekawice/Rekawica (P)",
+    "RightUpperArm/Rekaw",
+    0.092,
+    "atak:12"
+   ],
+   [
+    "gory_zwykly_jodlujacy_pas/Pas",
+    "TailTip/Grot ogona",
+    0.09,
+    "atak:21"
+   ]
+  ]
+ },
+ "ruchome": {
+  "gory_zwykly_jodlujacy_pas/Dzwonek": {
+   "cialo": [
+    -0.335,
+    "czlowiek",
+    "LowerTorso/Spodenki",
+    0.0
+   ],
+   "zbroja": [
+    0.015,
+    "gory_zwykly_jodlujacy_buty/But_Stopa",
+    3.61
+   ],
+   "klipy": [
+    -0.425,
+    "czlowiek",
+    "LeftUpperLeg/Nogawka",
+    "bieg:9"
+   ]
+  }
+ }
+}

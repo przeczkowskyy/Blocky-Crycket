@@ -382,6 +382,13 @@ return {
 			{ id = "gory_zwykly_deskarz_pas", nazwa = "Snowboarder Sticker Belt", slot = "Belt" },
 			{ id = "gory_zwykly_deskarz_buty", nazwa = "Snowboarder Strap Boots", slot = "Boots" },
 		} },
+		{ id = "gory_zwykly_jodlujacy", nazwa = "Alpine Yodeler", klasa = "Scout", kraina = "gory", rzadkosc = "common", poziom = 43, przedmioty = {
+			{ id = "gory_zwykly_jodlujacy_helm", nazwa = "Alpine Yodeler Tyrolean Hat", slot = "Helmet" },
+			{ id = "gory_zwykly_jodlujacy_klata", nazwa = "Alpine Yodeler Suspender Vest", slot = "Chest" },
+			{ id = "gory_zwykly_jodlujacy_rekawice", nazwa = "Alpine Yodeler Fingerless Gloves", slot = "Gloves" },
+			{ id = "gory_zwykly_jodlujacy_pas", nazwa = "Alpine Yodeler Embroidered Bell Belt", slot = "Belt" },
+			{ id = "gory_zwykly_jodlujacy_buty", nazwa = "Alpine Yodeler Socks and Shoes", slot = "Boots" },
+		} },
 		{ id = "gory_zwykly_kakao", nazwa = "Hot Cocoa Wizard", klasa = "Mage", kraina = "gory", rzadkosc = "common", poziom = 41, przedmioty = {
 			{ id = "gory_zwykly_kakao_helm", nazwa = "Hot Cocoa Wizard Pompom Stocking Hat", slot = "Helmet" },
 			{ id = "gory_zwykly_kakao_klata", nazwa = "Hot Cocoa Wizard Snowflake Sweater", slot = "Chest" },

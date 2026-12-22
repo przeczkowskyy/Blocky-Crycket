@@ -417,7 +417,7 @@ PJ = {"a": "2F7346", "aj": "55A066", "ad": "215237", "as": "8CCB8C", "c": "18392
 J_ = ZestawZwykly("gory_zwykly_jodlujacy", "Jodłujący", "zwiadowca", _arkusz("gory_zwykly_jodlujacy"), PJ, "FFFFFF", "FFFFFF", uszy="a")
 ZIELEN, CZERWIEN = tr("a"), tr("r")
 
-GLOWKA_J = dict(Y=[3.02, 3.05, 3.14, 3.24, 3.36, 3.56, 3.80, 4.02, 4.20, 4.33, 4.41, 4.435], A=[0.95, 1.06, 1.04, 0.970, 0.885, 0.810, 0.740, 0.675, 0.605, 0.510, 0.340, 0.075],
+GLOWKA_J = dict(Y=[3.02, 3.05, 3.14, 3.24, 3.36, 3.56, 3.80, 4.02, 4.20, 4.33, 4.41, 4.435], A=[0.95, 1.06, 1.04, 0.970, 0.885, 0.810, 0.740, 0.675, 0.605, 0.510, 0.345, 0.110],
                 B=[0.88, 0.98, 0.965, 0.905, 0.848, 0.805, 0.765, 0.730, 0.690, 0.635, 0.560, 0.440], N=[4.0, 4.0, 4.0, 3.7, 3.3, 2.9, 2.6, 2.4, 2.3, 2.2, 2.1, 2.1])
 
 def jodlujacy_helm():
@@ -565,7 +565,7 @@ def jodlujacy_pas():
         return w
     for x in (-0.095, -0.560, 0.700, -1.40, 1.55):
         cz += zolty(s0 + x)
-    for x, zn in ((-0.330, 1), (0.085, 1), (-0.800, -1), (0.930, 1), (ob.L / 2.0 - 0.45, 1), (0.45 - ob.L / 2.0, -1)):
+    for x, zn in ((-0.330, 1), (0.085, 1), (-0.800, -1), (0.930, 1)):
         cz += czerwony(s0 + x, zn, abs(x) < 0.5)
     # szlufka: haft, złote brzegi, kwiat
     s = s0 + sp
@@ -577,12 +577,12 @@ def jodlujacy_pas():
     cz += kwiatek(S, ob.punkt(s, 0.092, YS), nrm(s), 0.078, ("r", "rj", "rd"), platki=6, obrot=30, srodek="q")
     for y, k in ((YS + 0.076, 1), (YS - 0.074, -1)):
         for zn in (1, -1):
-            cz.append(platek(S, ob.punkt(s, 0.094, y), _dod(tuple(v * zn for v in t), (0, 1, 0), 0.45 * k), nrm(s), 0.066, 0.017, 0.012, ("lj", "lj", "l"), segm=4))
+            cz.append(platek(S, ob.punkt(s, 0.094, y), _dod(tuple(v * zn for v in t), (0, 1, 0), 0.45 * k), nrm(s), 0.066, 0.017, 0.012, ("lj", "lj", "l"), segm=3))
     # kółko i dzwonek
     p = ob.punkt(s, 0.120, Y0 - 0.070)
     cz.append(uszko(S, (p[0], p[1] + 0.022, p[2] - 0.030), 0.050, 0.017, "y", os_="z", ile=10, segm=5))
     cz.append(uszko(SD, (p[0], p[1] - 0.026, p[2]), 0.038, 0.016, "y", os_="x", ile=9, segm=5, spl=1.2))
-    cz += dzwonek(SD, (p[0], p[1] - 0.052, p[2]), 0.262, 0.138, "y", "yj", "yd", "yc", segm=12)
+    cz += dzwonek(SD, (p[0], p[1] - 0.052, p[2]), 0.262, 0.138, "y", "yj", "yd", "yc", segm=11)
     siatki = {S: _s("LowerTorso", 2300), SD: dict(_s("LowerTorso", 360), ruch=ZG.ruch((p[0], p[1] + 0.02, p[2]), (0, 0, 1), kat=5.0, okres=2.4, bieg_kat=11.0, bieg_okres=0.62))}
     return J_.rzecz("pas", "Haftowany Pas z Dzwonkiem", "Alpine Yodeler Embroidered Bell Belt", _pole(3), siatki, cz, {}, {}, None, glowna=S, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
 

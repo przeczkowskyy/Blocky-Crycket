@@ -1154,6 +1154,197 @@
    "ikona_roblox": "rbxassetid://76001802167095"
   },
   {
+   "id": "gory_zwykly_jodlujacy_helm",
+   "nazwa": "Kapelusz Tyrolski z Piórkiem",
+   "opis": "zbroja gładka Jodłujący (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2100,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 10,
+    "Dexterity": 12
+   },
+   "krok": {
+    "Luck": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_jodlujacy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_jodlujacy_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_jodlujacy_helm",
+   "nazwa_en": "Alpine Yodeler Tyrolean Hat",
+   "rzadkosc": "common",
+   "set": "Jodłujący",
+   "set_en": "Alpine Yodeler",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://111782889732233"
+  },
+  {
+   "id": "gory_zwykly_jodlujacy_klata",
+   "nazwa": "Kamizelka z Szelkami",
+   "opis": "zbroja gładka Jodłujący (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3500,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_jodlujacy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_jodlujacy_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_jodlujacy_klata",
+   "nazwa_en": "Alpine Yodeler Suspender Vest",
+   "rzadkosc": "common",
+   "set": "Jodłujący",
+   "set_en": "Alpine Yodeler",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://74673121343307"
+  },
+  {
+   "id": "gory_zwykly_jodlujacy_rekawice",
+   "nazwa": "Rękawiczki bez Palców",
+   "opis": "zbroja gładka Jodłujący (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 12
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_jodlujacy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_jodlujacy_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_jodlujacy_rekawice",
+   "nazwa_en": "Alpine Yodeler Fingerless Gloves",
+   "rzadkosc": "common",
+   "set": "Jodłujący",
+   "set_en": "Alpine Yodeler",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://82263243325601"
+  },
+  {
+   "id": "gory_zwykly_jodlujacy_pas",
+   "nazwa": "Haftowany Pas z Dzwonkiem",
+   "opis": "zbroja gładka Jodłujący (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 10
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_jodlujacy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_jodlujacy_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_jodlujacy_pas",
+   "nazwa_en": "Alpine Yodeler Embroidered Bell Belt",
+   "rzadkosc": "common",
+   "set": "Jodłujący",
+   "set_en": "Alpine Yodeler",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://92058136908440"
+  },
+  {
+   "id": "gory_zwykly_jodlujacy_buty",
+   "nazwa": "Podkolanówki i Trzewiki",
+   "opis": "zbroja gładka Jodłujący (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1050,
+   "poziom": 43,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 12
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_jodlujacy",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_jodlujacy_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_jodlujacy_buty",
+   "nazwa_en": "Alpine Yodeler Socks and Shoes",
+   "rzadkosc": "common",
+   "set": "Jodłujący",
+   "set_en": "Alpine Yodeler",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://131855193940641"
+  },
+  {
    "id": "gory_rzadki_wspinacz_helm",
    "nazwa": "Kask z Goglami",
    "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

@@ -1,0 +1,21 @@
+{
+ "gory_zwykly_jodlujacy_helm": {
+  "Helm": 3464
+ },
+ "gory_zwykly_jodlujacy_klata": {
+  "Klata": 3120,
+  "Spodenki": 876,
+  "Bark": 468
+ },
+ "gory_zwykly_jodlujacy_rekawice": {
+  "Rekawica": 2380
+ },
+ "gory_zwykly_jodlujacy_pas": {
+  "Pas": 2288,
+  "Dzwonek": 246
+ },
+ "gory_zwykly_jodlujacy_buty": {
+  "But_Golen": 744,
+  "But_Stopa": 1424
+ }
+}
