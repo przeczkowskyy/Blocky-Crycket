@@ -143,11 +143,11 @@ do
 end
 local tytul = napis("Tytul", baner, ZLOTO, 64)
 tytul.Size = UDim2.fromScale(1, 0.64)
-obrys(tytul, 4)
+local obrysTytulu = obrys(tytul, 4)
 local podpis = napis("Podpis", baner, KREMOWY, 28)
 podpis.Size = UDim2.fromScale(1, 0.34)
 podpis.Position = UDim2.fromScale(0, 0.66)
-obrys(podpis, 2.5)
+local obrysPodpisu = obrys(podpis, 2.5) -- 23.12.2026: obwódki gasną razem z literami (zostawał czarny napis)
 local skalaBanera = Instance.new("UIScale")
 skalaBanera.Parent = baner
 
@@ -161,6 +161,7 @@ local function pokazBaner(t1: string, t2: string?, kolor: Color3?)
 	podpis.Visible = t2 ~= nil and t2 ~= ""
 	tytul.TextTransparency = 0
 	podpis.TextTransparency = 0
+	obrysTytulu.Transparency, obrysPodpisu.Transparency = 0, 0
 	baner.Visible = true
 	skalaBanera.Scale = 0.55
 	TweenService:Create(skalaBanera, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -171,6 +172,8 @@ local function pokazBaner(t1: string, t2: string?, kolor: Color3?)
 		local info = TweenInfo.new(0.4)
 		TweenService:Create(tytul, info, { TextTransparency = 1 }):Play()
 		TweenService:Create(podpis, info, { TextTransparency = 1 }):Play()
+		TweenService:Create(obrysTytulu, info, { Transparency = 1 }):Play()
+		TweenService:Create(obrysPodpisu, info, { Transparency = 1 }):Play()
 		task.delay(0.45, function()
 			if moj == nrBanera then
 				baner.Visible = false

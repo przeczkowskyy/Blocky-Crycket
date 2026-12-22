@@ -280,11 +280,13 @@ local function znak(warstwa: Instance, ctx: any, wezly: { any }, poId: { [string
 		if a then
 			local k0 = a.x * ctx.R + ctx.HW / 2
 			local x, y = (k0 + b.x * ctx.R - ctx.HW / 2) / 2, a.y * ctx.R
-			local z = plyta(warstwa, x - 69, y - 46, 138, 92, 22, ZOLTY, INK, 5, 16)
+			-- telefon: większa tabliczka i napisy (były 7 i 10 px), rośnie w prawo, żeby nie wejść na heks umiejętności
+			local sz, wys = if ctx.tel then 184 else 138, if ctx.tel then 108 else 92
+			local z = plyta(warstwa, x - 69, y - wys / 2, sz, wys, 22, ZOLTY, INK, 5, 16)
 			z.Name = "Znak"
-			napis(z, "PICK A PATH", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 32), Size = UDim2.new(1, -6, 0, 28), TextSize = 22,
+			napis(z, "PICK A PATH", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.35), Size = UDim2.new(1, -6, 0, 34), TextSize = if ctx.tel then 28 else 22,
 				ZIndex = 17 }, 2.6)
-			napis(z, "GET BOTH LATER", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 63), Size = UDim2.new(1, -6, 0, 22), TextSize = 16,
+			napis(z, "GET BOTH LATER", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.685), Size = UDim2.new(1, -6, 0, 28), TextSize = if ctx.tel then 23 else 16,
 				TextColor3 = GRANAT, ZIndex = 17 }, nil, true)
 			return
 		end

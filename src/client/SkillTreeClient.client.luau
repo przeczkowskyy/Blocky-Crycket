@@ -1384,7 +1384,7 @@ local function render(animate: string?, pulseId: string?)
 					local req = Data.requirement(node)
 					local zamek = label(g, if req and req.short then req.short else "LOCKED", { Name = "Req", AnchorPoint = Vector2.new(0.5, 0.5),
 						Position = UDim2.fromOffset(HW / 2, y2), Size = UDim2.fromOffset(HW * 0.72, 17),
-						TextSize = if tel then DOL_TEL else 13, TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 }) -- Paweł 21.12: stały rozmiar (opis przy nazwie)
+						TextSize = if tel then DOL_TEL else 16, TextColor3 = Color3.fromRGB(255, 150, 140), ZIndex = 6 }) -- Paweł 21.12: stały rozmiar (opis przy nazwie); Karol 23.12: 13 → 16, na monitorze napis miał 10 px
 					zamek.Size = UDim2.fromOffset(HW * 0.72, if tel then 24 else 17) -- Karol 17.12 (pytanie 246 a)
 				else
 					local row = new("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW / 2, y2),
@@ -1517,7 +1517,7 @@ local function ukladOknaTel()
 		return
 	end
 	oknoTel = tel
-	local w, h = if tel then 160 else TAB_W, if tel then 106 else TAB_H
+	local w, h = if tel then 200 else TAB_W, if tel then 106 else TAB_H
 	-- Karol 22.12 (zadanie: ścieżki klas): na telefonie lewy górny róg okna leży pod przyciskami Robloxa (logo, menu, czat),
 	-- więc palec nie trafiał w pierwszą zakładkę (z PETS nie dało się wrócić). Trzy zakładki map stoją tam w kolumnie
 	-- przy lewym boku okna, pod paskiem Robloxa; gdy z boku brakuje miejsca, wsuwają się na ramę okna.
