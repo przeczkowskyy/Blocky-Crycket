@@ -77,6 +77,7 @@ local ScenkiWalki = require(moduly:WaitForChild("ScenkiWalki")) -- duże efekty 
 ScenkiWalki.zarejestruj(Efekty3D)
 require(moduly:WaitForChild("ScenkiDrzewka")).zarejestruj(Efekty3D, ScenkiWalki) -- Karol 22.12 (zadanie: 13 nowych heksów, D-325)
 require(moduly:WaitForChild("ScenkaSlime")).zarejestruj(Efekty3D, ScenkiWalki) -- Acid Splash (22.12.2026)
+require(moduly:WaitForChild("ScenkaWilk")).zarejestruj(Efekty3D, ScenkiWalki) -- Thorn Maul (22.12.2026)
 local Interfejs = require(moduly:WaitForChild("InterfejsWalki2"))
 local Dziennik = require(moduly:WaitForChild("Dziennik"))
 local Dane = require(moduly:WaitForChild("Walka"):WaitForChild("Dane"))

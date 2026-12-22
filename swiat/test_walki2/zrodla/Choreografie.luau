@@ -177,7 +177,8 @@ Ch.UMIEJETNOSCI_AKTORA = {
 	-- Las: wilk zostawia krąg jeżynowych kolców, Troll wbija pień (Slime, Grzybek i Strażnik Gaju są jedynymi właścicielami
 	-- wpisów ogólnych kwasny_plusk, chmura_zarodnikow i uscisk_korzeni)
 	cierniowy_wilk = {
-		rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.5, kamera = "zaBroniacym", nazwa = "Cierniowe szarpanie" },
+		-- z boku widać skok, warkocz pnączy i koronę cierni (ScenkaWilk); czas jak we wpisie ogólnym
+		rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.6, kamera = "boczny", nazwa = "Cierniowe szarpanie", wyglady = { krwawienie = "wieniec_cierni" } },
 	},
 	lesny_troll = {
 		ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.85, kamera = "zaBroniacym", nazwa = "Cios pniem" },
@@ -315,7 +316,7 @@ Ch.KOLOR_OBRAZEN = { fizyczne = "#FFFFFF", magiczne = "#C08CFF" }
 -- lot chmury (duszki, wąż dymu) zamiast kul z Efekty3D; nazwa i wyglady = jak w UMIEJETNOSCI_AKTORA (dla krain, których wpis
 -- powstaje dopiero w Play).
 Ch.SCENKI_AKTORA = {
-	cierniowy_wilk = { rozszarpanie = { scenka = "ciernie", stop = 0.08 } },
+	cierniowy_wilk = { rozszarpanie = { scenka = "cierniowe_pazury", stop = 0.08 } }, -- arkusz Pawła 22.12.2026: ScenkaWilk
 	lesny_troll = { ogluszajace_uderzenie = { scenka = "pien", stop = 0.1 } },
 	rechotek = { uderzenie_z_gory = { scenka = "plask", stop = 0.08 } },
 	bulgotnik = { bariera = { scenka = "banka" }, chmura_zarodnikow = { scenka = "ogniki", wlasnyLot = true } },

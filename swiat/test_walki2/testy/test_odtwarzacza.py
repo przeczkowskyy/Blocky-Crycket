@@ -179,6 +179,7 @@ class Zrodla:
     ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
     scenki_drzewka = czytaj(os.path.join(ZRODLA, "ScenkiDrzewka.luau"))   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
     slime = czytaj(os.path.join(ZRODLA, "ScenkaSlime.luau"))   # Acid Splash (22.12.2026)
+    wilk = czytaj(os.path.join(ZRODLA, "ScenkaWilk.luau"))   # Thorn Maul (22.12.2026)
     ustawienia = czytaj(os.path.join(ZRODLA, "Ustawienia.luau"))
     dziennik = czytaj(os.path.join(REPO, "src", "shared", "Walka", "Dziennik.luau"))
     wzorcowe_luau = czytaj(os.path.join(ZRODLA, "Wzorcowe.luau"))
@@ -190,10 +191,10 @@ class Zrodla:
     NIEZNANE = re.search(r'Ch\.NIEZNANE\s*=\s*"([a-z_]+)"', ch).group(1)
     OBSLUGA = funkcje(odtw, "Obsluga")
     CHOREO = funkcje(odtw, "Choreo")
-    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M)) | set(re.findall(r"^\tScenki\.([a-z_]+) = \{", scenki_drzewka + slime, re.M))
+    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M)) | set(re.findall(r"^\tScenki\.([a-z_]+) = \{", scenki_drzewka + slime + wilk, re.M))
     POCISKI = funkcje(efekty, "Pocisk") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.POCISKI = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.POCISKI\.([a-z_]+)", scenki_drzewka))
     WYBUCHY = funkcje(efekty, "Wybuch") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYBUCHY = \{(.*)\}", scenki, re.M).group(1)))
-    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.WYGLADY\.([a-z_]+)", scenki_drzewka + slime))
+    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.WYGLADY\.([a-z_]+)", scenki_drzewka + slime + wilk))
     IKONY = set(re.findall(r"^\t([a-z_]+) = \{\n\t\tpaleta", ui, re.M))
     TYPY = re.findall(r'"([a-z_]+)"', re.search(r"Dziennik\.TYPY\s*=\s*\{(.*?)\}", dziennik, re.S).group(1))
 
@@ -594,6 +595,9 @@ class Pokrycie(unittest.TestCase):
                 self.assertTrue(set(w) <= znane_pola, "%s: nieznane pola %s" % (gdzie, sorted(set(w) - znane_pola)))
                 baza = ogolne[uid]
                 for pole in pola_czasu:
+                    if (klucz, uid, pole) == ("cierniowy_wilk", "rozszarpanie", "kamera"):
+                        self.assertEqual(w.get(pole), "boczny", gdzie)   # Thorn Maul (22.12.2026): z boku widać skok i pazury
+                        continue
                     self.assertEqual(w.get(pole), baza.get(pole), "%s: pole czasu / kamery „%s” inne niż we wpisie ogólnym"
                                      % (gdzie, pole))
                 styl = w["styl"]

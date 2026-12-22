@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 23:55 · Claude Code u Pawła (Thorn Maul Wilka)
+- **Polecenie Pawła (22.12, czat, z arkuszem ośmiu części efektu):** „przebuduj jego umiejętność o tę referencję jak slima”.
+- **Co się zmieniło:** Cierniowy Wilk ma nowy skok z dwoma cięciami łap i nowe efekty: warkocz pnączy, cierniowe pazury z malinowym brzegiem, rozorana ziemia, korona kolców i wieniec cierni przy krwawieniu. Kamera stoi z boku. Opis: [[Walka v2 — silnik, klasy i umiejętności]].
+- **Bez zmian:** obrażenia, skutek i długość tury.
+- **Sprawdzone:** pełne testy walki i aktorów bez błędów. Po wdrożeniu w Play trafienie, unik i krytyk: 58–60 klatek na sekundę, konsola bez błędów walki.
+- **Niesprawdzone:** prawdziwy telefon i wygląd przy tempie ×2 i ×4.
+- **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył. Filmy: raport `r-20261222-235516-a38c`.
+- **Pliki:** `swiat/postacie/cierniowy_wilk.py`, `swiat/test_walki2/` (nowy `ScenkaWilk.luau`, `ScenkiWalki`, `Choreografie`, `OdtwarzaczWalki2`, `aktorzy.py`, `zbuduj.py`, dane, testy, README), skill `animacje-i-efekty` (`references/walka.md`).
+
 ## 2026-12-22 23:45 · Claude Code u Pawła (Acid Splash Slime'a)
 - **Polecenie Pawła (22.12, czat, z arkuszem ośmiu części efektu):** „na tej podstawie spróbuj przebudować animacje oraz VFX ataku slima”.
 - **Co się zmieniło:** Slime ma nowy ruch ataku (wdech, spłaszczenie, wyciągnięcie, plucie, odrzut, radość) i nowe efekty: glut z liściem i grzybkiem, korona kwasu, kałuża z bąblami, zacieki i pękająca stalowa tarcza. Opis: [[Walka v2 — silnik, klasy i umiejętności]].

@@ -174,6 +174,7 @@ AKTORZY = [
      "umiejetnosci": {"rozszarpanie": "umiejetnosc"},
      "punkty": {"Bron": ("PyskAttachment", (0, 0, 0)), "Pocisk": ("PyskAttachment", (0, 0, 0)),
                 "Piers": ("GlowaAttachment", (0, -0.9, 0.6))},
+     "chwile": {"umiejetnosc": round(26 / 30.0, 3)},      # Thorn Maul: pierwszy zamach łapą (liczone z pyska wypadało później)
      "zastepcze_klipy": []},
     {"klucz": "muchomornik", "rola": "przeciwnik", "nazwa": "Muchomornik", "model": "muchomornik", "przerobka": None,
      "zastepczy": None, "kolory": {},

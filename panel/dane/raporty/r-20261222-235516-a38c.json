@@ -1,0 +1,22 @@
+{
+ "id": "r-20261222-235516-a38c",
+ "tytul": "Walka: Thorn Maul Wilka według arkusza Pawła",
+ "opis_md": "**Cierniowy Wilk ma nowy atak Thorn Maul, zrobiony według arkusza Pawła. Jest w Studio, gracze zobaczą go dopiero po publikacji.**\n\n**Co widać**\n- **Ruch:** wilk przysiada, skacze i tnie dwa razy: lewą łapą, potem prawą.\n- **Skok:** za wilkiem ciągnie się warkocz pnączy z listkami i kolcami.\n- **Trafienie:** trzy cierniowe pazury, zaraz po nich trzy większe z malinowym brzegiem. Lecą kolce, gałązki, jagody i liście.\n- **Ziemia:** rozorane bruzdy z pętlami pnączy i korona kolców wokół celu.\n- **Krwawienie:** trzy zadrapania nad głową i wieniec cierni.\n- **Unik:** pazury mijają cel, bruzdy zostają w ziemi obok.\n\n**Bez zmian:** obrażenia, skutek i długość tury.\n\n**Sprawdzone:** pełne testy walki, a w Play na komputerze trafienie, unik i krytyk, 58–60 klatek na sekundę. Na prawdziwym telefonie jeszcze nie.\n\n**Do oceny:** czy pazury nie są za duże. Przy krytyku scena zwalnia i na chwilę zasłaniają kota.\n\n**Film:** kolejno trafienie, unik i krytyk.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T23:55:16+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Walka v2 — silnik, klasy i umiejętności.md",
+   "etykieta": "Notatka o walce"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

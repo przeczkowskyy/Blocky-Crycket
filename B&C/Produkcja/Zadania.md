@@ -23,6 +23,8 @@ tags: [produkcja, zadania]
   - [x] Sesja 1: własne umiejętności potworów — 14 nowych efektów i 13 nowych nazw z budowy potwora, nic się nie powtarza · agent Pawła · #gra/bc · ✅ 2026-12-22
   - [x] Acid Splash Leśnego Slime'a według arkusza Pawła: nowy ruch, lot gluta, chlust, kałuża, pękająca tarcza — w Studio, próby w Play przeszły · agent Pawła · #gra/bc · ✅ 2026-12-22
   - [ ] Paweł: ocena nowego Acid Splash (film w czacie i w raporcie `r-20261222-234340-20f6`) · Paweł · #gra/bc
+  - [x] Thorn Maul Cierniowego Wilka według arkusza Pawła: nowy skok z dwoma cięciami, warkocz pnączy, cierniowe pazury, bruzdy, korona kolców, wieniec krwawienia — w Studio, próby w Play przeszły · agent Pawła · #gra/bc · ✅ 2026-12-22
+  - [ ] Paweł: ocena nowego Thorn Maul (film w czacie i w raporcie `r-20261222-235516-a38c`) · Paweł · #gra/bc
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc

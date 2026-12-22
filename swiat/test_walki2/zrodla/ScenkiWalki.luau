@@ -2329,37 +2329,6 @@ Scenki.jezyk = {
 	end,
 }
 
--- Cierniowy Wilk „Thorn Maul”: cztery pazury i krąg jeżynowych kolców, które wyrastają i zaciskają się na celu
-Scenki.ciernie = {
-	start = function(fx, k)
-		po(fx, math.max(0, k.czas - k.doskok), function()
-			kurz(fx, k.A:cfZiemi().Position, k.kier * -1, 8, 1, 9)
-			smugiPedu(fx, k.A, k.kier, k.doskok * 0.8, { hex("#4C5684"), PAZUR[2] })
-		end)
-	end,
-	trafienie = function(fx, k)
-		local s, p, z = k.s, k.punkt, k.ziemia
-		blysk(fx, k.D, PAZUR[2], 0.07)
-		pazury(fx, p, rad(-32), s, 0)
-		pierscien(fx, naZiemi(z), LISC[2], 0.8 * s, 4.8 * s, 0.42, 0, 0.6 * s, GLADKI)
-		bryzg(fx, p, k.kier, JAGODA, 10, 13, s, -34)
-		odlamki(fx, p, Vector3.yAxis * 0.5 + k.kier * 0.4, 1, { KOSC, hex("#E8CF94") }, 10, 22, 0.62 * s, 0.7, z.Y, true)
-		wyrasta(fx, z, 9, 2.7 * s, 0.7, -0.5, function(i, b)
-			local a, c = b("blok", if i % 2 == 0 then LISC[2] else hex("#2F6E3A")), b("elipsa", KOSC)
-			local k1, k2 = b("elipsa", KOSC), b("elipsa", KOSC)
-			local w = 3 * s * r(0.75, 1.15)
-			return function(cf, g)
-				local h = w * g
-				local j = if g > 0.05 then s else 0
-				ust(a, Vector3.new(0.5 * j, h, 0.5 * j), cf * CFrame.new(0, h * 0.5, 0))
-				ust(c, Vector3.new(0.5, 1.5, 0.5) * j * math.min(g, 1), cf * CFrame.new(0, h * 1.08, 0))
-				ust(k1, Vector3.new(1.1, 0.34, 0.34) * j * math.min(g, 1), cf * CFrame.new(0.45 * s, h * 0.45, 0) * CFrame.Angles(0, 0, 0.5))
-				ust(k2, Vector3.new(1.1, 0.34, 0.34) * j * math.min(g, 1), cf * CFrame.new(-0.45 * s, h * 0.7, 0) * CFrame.Angles(0, 0, -0.5))
-			end
-		end)
-	end,
-}
-
 -- Leśny Troll „Trunk Slam”: pień wbija w ziemię stempel ze słojami, lecą drzazgi, wokół wyskakują jego czerwone grzyby
 Scenki.pien = {
 	start = function(fx, k)
