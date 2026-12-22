@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T21:17:17+01:00",
+ "aktualizacja": "2026-12-22T22:28:50+01:00",
  "prace": [
   {
    "id": "drzewko-mapa",
@@ -49,6 +49,22 @@
     "swiat/stan_gracza",
     "src/client/OknoPetowClient.client.luau",
     "src/server/OknoPetow.server.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "drzewko-sceny",
+   "tytul": "Sceny 12 nowych umiejetnosci",
+   "stan": "w_toku",
+   "start": "2026-12-22T22:28:50+01:00",
+   "koniec_szacowany": "2026-12-22T23:58:50+01:00",
+   "aktualizacja": "2026-12-22T22:28:50+01:00",
+   "obszary": [
+    "swiat/test_walki2/zrodla/ScenkiDrzewka.luau",
+    "swiat/test_walki2/zrodla/ScenkiWalki.luau",
+    "swiat/test_walki2/zrodla/Choreografie.luau",
+    "swiat/test_walki2/aktorzy.py"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
