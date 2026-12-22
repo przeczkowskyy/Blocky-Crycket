@@ -75,6 +75,9 @@ DANE = os.path.join(TU, "dane")
 # akcje, które odtwarzacz może zamówić u aktora (wspólne dla wszystkich)
 AKCJE = ["spoczynek", "ruch", "atak", "krytyk", "blok", "unik", "trafienie", "upadek", "radosc"]
 
+# Karol 22.12 (zadanie: 13 nowych heksów, D-325): czwarte i super-umiejętności grają istniejące klipy (te same chwile trafienia)
+NOWE_WOJOWNIK = {"dzikie_pazury": "ciecie", "cios_tarcza": "ciecie", "ostrze_niebios": "ciecie", "mlot_swiatla": "miazdzacy_cios"}
+
 AKTORZY = [
     # ------------------------------------------------------------------ klasy gracza
     # Wojownik: Rycerz w stroju „bojowy” (pełny strój + tarcza rycerz_tarcza na LeftGripAttachment) — postać wzorcowa
@@ -86,7 +89,7 @@ AKTORZY = [
      "zastepczy": None, "kolory": {},
      "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak_miecz", "krytyk": "atak_miecz", "blok": "blok",
                "unik": "unik", "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
-     "umiejetnosci": {"ciecie": "ciecie", "miazdzacy_cios": "miazdzacy_cios", "kamienna_skora": "kamienna_skora"},
+     "umiejetnosci": {"ciecie": "ciecie", "miazdzacy_cios": "miazdzacy_cios", "kamienna_skora": "kamienna_skora", **NOWE_WOJOWNIK},
      # Bron = sztych miecza; Tarcza = godło na licu tarczy. Przesunięcie w układzie zaczepu RIGU ROBLOX (przód −Z):
      # w układzie modułu (przód +Z) to (0,89, 0,02, −0,42) — x i z mają odwrotny znak (sprawdzone na danych: punkt
      # leży na bryle „Godlo” w spoczynku i w bloku)
@@ -106,7 +109,8 @@ AKTORZY = [
      "zastepczy": None, "kolory": {},
      "klipy": {"spoczynek": "idle", "ruch": "ruch", "atak": "atak", "krytyk": "atak", "blok": None, "unik": "unik",
                "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
-     "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "umiejetnosc", "skupienie": "skupienie"},
+     "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "umiejetnosc", "skupienie": "skupienie",
+                      "krok_cienia": "uderzenie_z_gory", "taniec_cieni": "uderzenie_z_gory", "sidla": "umiejetnosc", "ulewa_strzal": "umiejetnosc"},
      "punkty": {"Bron": ("RightGripAttachment", (0, 1.3, 0)), "Pocisk": ("LeftGripAttachment", (0, 0, 0)),
                 "Piers": ("BodyFrontAttachment", (0, 0, 0))},
      "chwile": {"umiejetnosc": 1.03, "skupienie": 0.4},
@@ -120,7 +124,8 @@ AKTORZY = [
      "zastepczy": None, "kolory": {},
      "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": None, "unik": "unik",
                "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
-     "umiejetnosci": {"kula_ognia": "kula_ognia", "lodowy_pocisk": "lodowy_pocisk", "bariera": "bariera"},
+     "umiejetnosci": {"kula_ognia": "kula_ognia", "lodowy_pocisk": "lodowy_pocisk", "bariera": "bariera",
+                      "klatwa": "lodowy_pocisk", "lancuch_blyskawic": "lodowy_pocisk", "czarna_dziura": "kula_ognia", "spadajaca_gwiazda": "kula_ognia"},
      # Bron i Pocisk = kryształ kostura na KosturAttachment (kość StaffPivot): idzie za kosturem także w upadku
      # (na RightGripAttachment zostawałby w łapie, gdy kostur wypada — 4,3 studa od kryształu)
      "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 2.15)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 2.15)),
@@ -250,7 +255,7 @@ AKTORZY_KOTY = [
      "model": "kot_wojownik", "przerobka": None, "zastepczy": None, "kolory": {},
      "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": "blok", "unik": "unik",
                "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
-     "umiejetnosci": {"ciecie": "ciecie", "miazdzacy_cios": "miazdzacy_cios", "kamienna_skora": "kamienna_skora"},
+     "umiejetnosci": {"ciecie": "ciecie", "miazdzacy_cios": "miazdzacy_cios", "kamienna_skora": "kamienna_skora", **NOWE_WOJOWNIK},
      "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 1.2)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 1.2)),
                 "Piers": ("BodyFrontAttachment", (0, 0, 0))},
      "chwile_modulu": True,
@@ -272,7 +277,8 @@ AKTORZY_KOTY = [
      "model": "kot_zwiadowca", "przerobka": None, "zastepczy": None, "kolory": {},
      "klipy": {"spoczynek": "idle", "ruch": "chod", "atak": "atak", "krytyk": "atak", "blok": None, "unik": "unik",
                "trafienie": "trafienie", "upadek": "upadek", "radosc": "wiwat"},
-     "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "strzal", "skupienie": "skupienie"},
+     "umiejetnosci": {"uderzenie_z_gory": "uderzenie_z_gory", "zatruta_strzala": "strzal", "skupienie": "skupienie",
+                      "krok_cienia": "uderzenie_z_gory", "taniec_cieni": "uderzenie_z_gory", "sidla": "strzal", "ulewa_strzal": "strzal"},
      # PociskLuk = łuk w lewej łapie (D-222): stąd leci strzała, gdy kot ma łuk (bronie.luk.punkty); od 3.12.2026
      # z łuku (środek chwytu + 0,5 do celu, punkt_luku), na wysokości barku w ataku łukiem
      "punkty": {"Bron": ("KosturAttachment", (0.08, 0.0, 1.2)), "Pocisk": ("KosturAttachment", (0.08, 0.0, 1.0)),
@@ -290,7 +296,8 @@ AKTORZY_KOTY = [
                 "luk": {"spoczynek": "idle_luk", "ruch": "chod_luk", "atak": "atak_luk", "krytyk": "atak_luk",
                         "unik": "unik_luk", "trafienie": "trafienie_luk", "upadek": "upadek_luk", "radosc": "wiwat_luk",
                         "zatruta_strzala": "strzal_luk", "uderzenie_z_gory": "uderzenie_z_gory_luk",
-                        "skupienie": "skupienie_luk", "punkty": {"Pocisk": "PociskLuk"}}},
+                        "skupienie": "skupienie_luk", "krok_cienia": "uderzenie_z_gory_luk", "taniec_cieni": "uderzenie_z_gory_luk",
+                        "sidla": "strzal_luk", "ulewa_strzal": "strzal_luk", "punkty": {"Pocisk": "PociskLuk"}}},
      "zastepcze_klipy": []},
 ]
 _KOTY = {a["klucz"]: a for a in AKTORZY_KOTY}

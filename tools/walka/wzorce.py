@@ -122,9 +122,26 @@ def postacie_i_przeciwnicy():
     przeciwnicy.append({"postac": dict(wzorcowe.postac("wojownik", 5,
                                                        premie={"leczenie_prog": 0.2, "leczenie": 0.25}),
                                        nazwa="Kot z Ankhiem")})
-    for ip in range(n_dawnych, len(postacie)):
+    for ip in range(n_dawnych, len(postacie)):  # tu: tylko postacie z bizuteria
         for jp in list(range(baza5, baza5 + na_poziom)) + [od]:
             for z in ZIARNA[:3]:
+                przypadki.append([ip, jp, z])
+    # D-325 (Karol 22.12.2026): czwarte umiejetnosci sciezek i super-umiejetnosci (raz na walke) — takze z poziomem,
+    # dwie naraz i u postaci-przeciwnika; na koncu list
+    n = len(postacie)
+    for k, zestawy in (("wojownik", (["dzikie_pazury", "ostrze_niebios"], ["mlot_swiatla", "cios_tarcza", "ostrze_niebios"])),
+                       ("zwiadowca", (["krok_cienia", "taniec_cieni"], ["ulewa_strzal", "sidla", "taniec_cieni"])),
+                       ("mag", (["klatwa", "czarna_dziura"], ["spadajaca_gwiazda", "lancuch_blyskawic", "czarna_dziura"]))):
+        for i, um in enumerate(zestawy):
+            p = wzorcowe.postac(k, 5, umiejetnosci=um)
+            if i:
+                p["poziomy_umiejetnosci"] = {um[0]: 3, um[1]: 4}
+            postacie.append(p)
+    od = len(przeciwnicy)
+    przeciwnicy.append({"postac": wzorcowe.postac("mag", 5, umiejetnosci=["kula_ognia", "spadajaca_gwiazda"])})
+    for ip in range(n, len(postacie)):
+        for jp in list(range(baza5, baza5 + na_poziom)) + [od]:
+            for z in ZIARNA[:2]:
                 przypadki.append([ip, jp, z])
     return postacie, przeciwnicy, przypadki
 

@@ -76,7 +76,11 @@
       "umiejetnosci": [
         "ciecie",
         "miazdzacy_cios",
-        "kamienna_skora"
+        "kamienna_skora",
+        "dzikie_pazury",
+        "cios_tarcza",
+        "ostrze_niebios",
+        "mlot_swiatla"
       ],
       "pasywne": [
         "kolos",
@@ -103,7 +107,11 @@
       "umiejetnosci": [
         "uderzenie_z_gory",
         "zatruta_strzala",
-        "skupienie"
+        "skupienie",
+        "krok_cienia",
+        "sidla",
+        "taniec_cieni",
+        "ulewa_strzal"
       ],
       "pasywne": [
         "zwinnosc",
@@ -129,7 +137,11 @@
       "umiejetnosci": [
         "kula_ognia",
         "lodowy_pocisk",
-        "bariera"
+        "bariera",
+        "klatwa",
+        "lancuch_blyskawic",
+        "czarna_dziura",
+        "spadajaca_gwiazda"
       ],
       "pasywne": [
         "kumulowanie_trucizny",
@@ -534,7 +546,7 @@
       "premia_krytyka": 0,
       "czas": 130,
       "w_slocie": {
-        "cios": 0.04
+        "cios": 0.09
       },
       "efekty": [
         {
@@ -591,6 +603,216 @@
       "efekty": [
         {
           "efekt": "bariera",
+          "szansa": 1
+        }
+      ]
+    },
+    "dzikie_pazury": {
+      "nazwa": "Dzikie pazury",
+      "klasa": "wojownik",
+      "cel": "wrog",
+      "koszt_many": 80,
+      "mnoznik": 1.25,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0,
+      "czas": 170,
+      "efekty": [
+        {
+          "efekt": "krwawienie",
+          "szansa": 1
+        }
+      ]
+    },
+    "cios_tarcza": {
+      "nazwa": "Cios tarczą",
+      "klasa": "wojownik",
+      "cel": "wrog",
+      "koszt_many": 80,
+      "mnoznik": 1.45,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0,
+      "czas": 170,
+      "efekty": [
+        {
+          "efekt": "ogluszenie",
+          "szansa": 0.3
+        }
+      ]
+    },
+    "krok_cienia": {
+      "nazwa": "Krok cienia",
+      "klasa": "zwiadowca",
+      "cel": "wrog",
+      "koszt_many": 80,
+      "mnoznik": 1.35,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0.2,
+      "czas": 170,
+      "efekty": [
+        {
+          "efekt": "zdarcie_pancerza",
+          "szansa": 1
+        }
+      ]
+    },
+    "sidla": {
+      "nazwa": "Sidła",
+      "klasa": "zwiadowca",
+      "cel": "wrog",
+      "koszt_many": 80,
+      "mnoznik": 1.45,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0,
+      "czas": 170,
+      "efekty": [
+        {
+          "efekt": "spowolnienie",
+          "szansa": 1
+        },
+        {
+          "efekt": "ogluszenie",
+          "szansa": 0.25
+        }
+      ]
+    },
+    "klatwa": {
+      "nazwa": "Klątwa",
+      "klasa": "mag",
+      "cel": "wrog",
+      "koszt_many": 80,
+      "mnoznik": 1.25,
+      "rodzaj": "magiczne",
+      "premia_krytyka": 0,
+      "czas": 180,
+      "efekty": [
+        {
+          "efekt": "trucizna",
+          "szansa": 1
+        },
+        {
+          "efekt": "podpalenie",
+          "szansa": 0.35
+        }
+      ]
+    },
+    "lancuch_blyskawic": {
+      "nazwa": "Łańcuch błyskawic",
+      "klasa": "mag",
+      "cel": "wrog",
+      "koszt_many": 80,
+      "mnoznik": 1.5,
+      "rodzaj": "magiczne",
+      "premia_krytyka": 0,
+      "czas": 170,
+      "efekty": [
+        {
+          "efekt": "ogluszenie",
+          "szansa": 0.25
+        }
+      ]
+    },
+    "ostrze_niebios": {
+      "nazwa": "Ostrze niebios",
+      "klasa": "wojownik",
+      "cel": "wrog",
+      "koszt_many": 0,
+      "mnoznik": 2.6,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0,
+      "czas": 260,
+      "super": 0.5,
+      "efekty": [
+        {
+          "efekt": "zdarcie_pancerza",
+          "szansa": 1
+        }
+      ]
+    },
+    "mlot_swiatla": {
+      "nazwa": "Młot światła",
+      "klasa": "wojownik",
+      "cel": "wrog",
+      "koszt_many": 0,
+      "mnoznik": 2.5,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0,
+      "czas": 260,
+      "super": 0.5,
+      "efekty": [
+        {
+          "efekt": "ogluszenie",
+          "szansa": 1
+        }
+      ]
+    },
+    "taniec_cieni": {
+      "nazwa": "Taniec cieni",
+      "klasa": "zwiadowca",
+      "cel": "wrog",
+      "koszt_many": 0,
+      "mnoznik": 2.0,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0.35,
+      "czas": 260,
+      "super": 0.5,
+      "efekty": [
+        {
+          "efekt": "krwawienie",
+          "szansa": 1
+        }
+      ]
+    },
+    "ulewa_strzal": {
+      "nazwa": "Ulewa strzał",
+      "klasa": "zwiadowca",
+      "cel": "wrog",
+      "koszt_many": 0,
+      "mnoznik": 2.35,
+      "rodzaj": "fizyczne",
+      "premia_krytyka": 0,
+      "czas": 260,
+      "super": 0.5,
+      "efekty": [
+        {
+          "efekt": "trucizna",
+          "szansa": 1
+        },
+        {
+          "efekt": "spowolnienie",
+          "szansa": 1
+        }
+      ]
+    },
+    "czarna_dziura": {
+      "nazwa": "Czarna dziura",
+      "klasa": "mag",
+      "cel": "wrog",
+      "koszt_many": 0,
+      "mnoznik": 2.4,
+      "rodzaj": "magiczne",
+      "premia_krytyka": 0,
+      "czas": 260,
+      "super": 0.5,
+      "efekty": [
+        {
+          "efekt": "podpalenie",
+          "szansa": 1
+        }
+      ]
+    },
+    "spadajaca_gwiazda": {
+      "nazwa": "Spadająca gwiazda",
+      "klasa": "mag",
+      "cel": "wrog",
+      "koszt_many": 0,
+      "mnoznik": 2.5,
+      "rodzaj": "magiczne",
+      "premia_krytyka": 0,
+      "czas": 260,
+      "super": 0.5,
+      "efekty": [
+        {
+          "efekt": "spowolnienie",
           "szansa": 1
         }
       ]

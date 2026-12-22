@@ -36,6 +36,7 @@ import luau_mini as LM  # noqa: E402
 
 ZRODLO = os.path.join(KATALOG, "zrodla", "Efekty3D.luau")
 SCENKI = os.path.join(KATALOG, "zrodla", "ScenkiWalki.luau")
+SCENKI_DRZEWKA = os.path.join(KATALOG, "zrodla", "ScenkiDrzewka.luau")   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
 LICZBY = {"X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
 CZESCI = {"Part", "WedgePart"}
 
@@ -166,6 +167,10 @@ class Swiat:
         self.scenki = I.wymagaj("ScenkiWalki")
         self.rejestry = {r: set(self.E.get(r).d) for r in ("POCISKI", "WYBUCHY", "WYGLADY")}   # sam Efekty3D
         I.wywolaj(self.scenki.get("zarejestruj"), [self.E])
+        pociski = set(self.E.get("POCISKI").d)
+        I.laduj("ScenkiDrzewka", bez_rzutowan(czytaj(SCENKI_DRZEWKA)))
+        I.wywolaj(I.wymagaj("ScenkiDrzewka").get("zarejestruj"), [self.E, self.scenki])
+        self.pociski_drzewka = sorted(set(self.E.get("POCISKI").d) - pociski)
         self.folder = self.nowa("Folder")
         self.fx = I.wywolaj(self.E.get("nowe"), [self.folder, LM.Tabela()])[0]
 
@@ -504,7 +509,7 @@ class TestEfektow(unittest.TestCase):
 
     def test_8_pociski_i_ozdoby_scenek(self):
         s = self.s
-        for nazwa in s.scenki.get("POCISKI").d:
+        for nazwa in list(s.scenki.get("POCISKI").d) + s.pociski_drzewka:
             for tempo in TEMPA:
                 for opcje in ({}, {"chybiony": True}, {"zostaw": 0.75}):
                     with self.subTest(pocisk=nazwa, tempo=tempo, **opcje):
@@ -521,7 +526,7 @@ class TestEfektow(unittest.TestCase):
                     self.assertLess(s.kroki(tempo / 60) * tempo / 60, 2.0)
                     self.assertEqual(s.ostrzezenia, [])
                     self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
-        for nazwa in s.scenki.get("WYGLADY").d:
+        for nazwa in list(s.scenki.get("WYGLADY").d) + ["sidla_candy"]:
             with self.subTest(ozdoba=nazwa):
                 od = len(s.inst)
                 o = s.wolaj("wyglad", nazwa, s.aktor())[0]

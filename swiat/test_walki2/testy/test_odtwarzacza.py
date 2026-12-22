@@ -177,6 +177,7 @@ class Zrodla:
     efekty = czytaj(os.path.join(ZRODLA, "Efekty3D.luau"))
     scenki = czytaj(os.path.join(ZRODLA, "ScenkiWalki.luau"))   # duże efekty umiejętności (22.12.2026)
     ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
+    scenki_drzewka = czytaj(os.path.join(ZRODLA, "ScenkiDrzewka.luau"))   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
     ustawienia = czytaj(os.path.join(ZRODLA, "Ustawienia.luau"))
     dziennik = czytaj(os.path.join(REPO, "src", "shared", "Walka", "Dziennik.luau"))
     wzorcowe_luau = czytaj(os.path.join(ZRODLA, "Wzorcowe.luau"))
@@ -188,10 +189,10 @@ class Zrodla:
     NIEZNANE = re.search(r'Ch\.NIEZNANE\s*=\s*"([a-z_]+)"', ch).group(1)
     OBSLUGA = funkcje(odtw, "Obsluga")
     CHOREO = funkcje(odtw, "Choreo")
-    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M))
-    POCISKI = funkcje(efekty, "Pocisk") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.POCISKI = \{(.*)\}", scenki, re.M).group(1)))
+    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M)) | set(re.findall(r"^\tScenki\.([a-z_]+) = \{", scenki_drzewka, re.M))
+    POCISKI = funkcje(efekty, "Pocisk") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.POCISKI = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.POCISKI\.([a-z_]+)", scenki_drzewka))
     WYBUCHY = funkcje(efekty, "Wybuch") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYBUCHY = \{(.*)\}", scenki, re.M).group(1)))
-    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1)))
+    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.WYGLADY\.([a-z_]+)", scenki_drzewka))
     IKONY = set(re.findall(r"^\t([a-z_]+) = \{\n\t\tpaleta", ui, re.M))
     TYPY = re.findall(r'"([a-z_]+)"', re.search(r"Dziennik\.TYPY\s*=\s*\{(.*?)\}", dziennik, re.S).group(1))
 
@@ -349,6 +350,15 @@ def wszystkie_walki(ziaren=ZIARNA_NA_PARE, start=1, ze_stanem=False):
                     ziarno = z * 7919 + poziom * 31 + len(wrog)
                     yield jedna({"klasa": klasa, "przeciwnik": wrog, "poziom": poziom, "ziarno": ziarno, "zestaw": "wzorcowa"},
                                 WZ.postac(klasa, poziom), {"potwor": wrog, "poziom": poziom}, ziarno)
+    # Karol 22.12 (zadanie: 13 nowych heksów, D-325): czwarte i super-umiejętności (super raz na walkę, koszt 0)
+    for zestaw, klasa, umiejetnosci in (("pazury", "wojownik", ["dzikie_pazury", "ostrze_niebios"]), ("tarcza", "wojownik", ["cios_tarcza", "mlot_swiatla"]),
+                                        ("cienie", "zwiadowca", ["krok_cienia", "taniec_cieni"]), ("sidla", "zwiadowca", ["sidla", "ulewa_strzal"]),
+                                        ("klatwy", "mag", ["klatwa", "czarna_dziura"]), ("burza", "mag", ["lancuch_blyskawic", "spadajaca_gwiazda"])):
+        for wrog in [p["id"] for p in S.PRZECIWNICY_LISTA]:
+            for z in range(start, start + max(1, ziaren // 5)):
+                ziarno = z * 15485 + len(wrog) + len(zestaw)
+                yield jedna({"klasa": klasa, "przeciwnik": wrog, "poziom": 10, "ziarno": ziarno, "zestaw": zestaw},
+                            WZ.postac(klasa, 10, umiejetnosci=umiejetnosci), {"potwor": wrog, "poziom": 10}, ziarno)
     for zestaw in ZE.ZESTAWY[1:]:
         for klasa in WZ.KLASY:
             for wrog in [p["id"] for p in S.PRZECIWNICY_LISTA] + [ZE.LUSTRO]:
@@ -834,7 +844,7 @@ class Dzienniki(unittest.TestCase):
                 for s in ("gracz", "wrog"):
                     self.assertEqual(e["prog"][s], nastepne.get(s, w["strony"][s]["mana_maks"]), "%s zd. %d: próg many %s" % (gdzie, i + 1, s))
                     self.assertEqual(e["gotowa"][s], z["mana_" + s] >= e["prog"][s])
-                if z["umiejetnosc"] and z["typ"] in ("umiejetnosc", "unik", "blok"):
+                if z["umiejetnosc"] and z["typ"] in ("umiejetnosc", "unik", "blok") and z["wartosc"] > 0:
                     nastepne[z["kto"]] = z["wartosc"]
             for i, z in enumerate(d):
                 e = pl["zdarzenia"][i]

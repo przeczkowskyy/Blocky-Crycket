@@ -5,6 +5,7 @@
 	Stan walki `w` (tworzy go Silnik.symuluj):
 		w.strony = { gracz = wartości bojowe, wrog = wartości bojowe }
 		w.stan   = { gracz = { hp, efekty = { ... }, mana, nastepna }, wrog = ... }   -- nastepna: indeks w rotacji aktywnych
+		                                                                              -- nastepnySuper: indeks w A.supery
 		w.dziennik, w.czas (setne sekundy), w.tura (numer tury w całej walce), w.los (generator)
 
 	Zasady:
@@ -440,9 +441,17 @@ function Umiejetnosci.kosztUmiejetnosci(walczacy, idUm: string): number
 end
 
 -- akcja strony na jej turze: następna aktywna umiejętność w rotacji, jeśli starczy many, inaczej zwykły cios
+-- Super-umiejętność (D-325): raz na walkę, bez many — pierwsza własna akcja, gdy życie celu jest ≤ `super` jego maksimum;
+-- dwie w slotach idą w kolejnych turach.
 function Umiejetnosci.akcja(w, kto: string, cel: string)
 	local A = w.strony[kto]
 	local s = w.stan[kto]
+	local idSuper = A.supery[s.nastepnySuper]
+	if idSuper ~= nil and w.stan[cel].hp <= Dane.umiejetnosci[idSuper].super * w.strony[cel].zycie then
+		s.nastepnySuper = s.nastepnySuper + 1
+		uzyjUmiejetnosci(w, kto, cel, idSuper, 0)
+		return
+	end
 	local n = #A.aktywne
 	if n > 0 then
 		local idUm = A.aktywne[s.nastepna]

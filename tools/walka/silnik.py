@@ -243,14 +243,17 @@ def zbierz_modyfikatory(zrodla):
 
 def podziel_umiejetnosci(um):
     # sloty w kolejnosci: aktywne ida do rotacji many, pasywne daja stale modyfikatory
-    lista, aktywne, pasywne = [], [], []
+    # super-umiejetnosci (pole `super`, D-325) nie ida do rotacji many: raz na walke, gdy cel jest oslabiony (akcja)
+    lista, aktywne, pasywne, supery = [], [], [], []
     for i in range(len(um)):
         lista.append(um[i])
         if um[i] in PASYWNE:
             pasywne.append(um[i])
+        elif UMIEJETNOSCI[um[i]].get("super") is not None:
+            supery.append(um[i])
         else:
             aktywne.append(um[i])
-    return lista, aktywne, pasywne
+    return lista, aktywne, pasywne, supery
 
 
 def czynnik_poziomu(poziomy, id_um):
@@ -268,7 +271,7 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
     -> wartosci bojowe. `zrodla` to lista tabel modyfikatorow (bez pasywek ze slotow — te dokladamy tu).
     `poziomy` (D-276): { id umiejetnosci: poziom } — pasywka w slocie ma modyfikatory x czynnik poziomu,
     aktywna moc x czynnik poziomu (moc_umiejetnosci)."""
-    lista, aktywne, pasywne = podziel_umiejetnosci(um)
+    lista, aktywne, pasywne, supery = podziel_umiejetnosci(um)
     wszystkie = []
     for z in zrodla:
         wszystkie.append(z)
@@ -300,6 +303,10 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
         zr = UMIEJETNOSCI[u].get("w_slocie")
         if zr and poziomy and poziomy.get(u) is not None:
             wszystkie.append({spec["id"]: zr[spec["id"]] * f for spec in MODYFIKATORY if spec["id"] in zr})
+    for u in supery:
+        f = czynnik_poziomu(poziomy, u)
+        if f != 1:
+            moc_um[u] = f
     m = zbierz_modyfikatory(wszystkie)
     # wskrzeszenie (legendarna pasywka, propozycja D-094) — TYLKO ze slotu: nie ma go wsrod modyfikatorow,
     # wiec nie da go ani pasywka broni, ani premia z przedmiotow czy drzewka
@@ -330,6 +337,7 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
         "umiejetnosci": lista,
         "aktywne": aktywne,
         "pasywne": pasywne,
+        "supery": supery,
         "zaklecie": zaklecie,
         "zaklecie_slotu": zaklecie_slotu,
         "zysk_many": max(0, zysk),
@@ -777,9 +785,17 @@ def akcja(w, kto, cel):
     """MANA: strona ma pasek 0..mana_maks, ktory rosnie za kazdy wlasny zwykly cios (takze chybiony) i za utracone
     zycie. Na swojej turze: jesli mana >= koszt NASTEPNEJ aktywnej umiejetnosci w rotacji slotow — uzywa jej zamiast
     zwyklego ciosu i placi koszt; inaczej zwykly cios. Rotacja idzie po aktywnych w kolejnosci slotow i wraca na
-    poczatek. Pasywne umiejetnosci nie biora udzialu w rotacji (daja stale modyfikatory)."""
+    poczatek. Pasywne umiejetnosci nie biora udzialu w rotacji (daja stale modyfikatory).
+    SUPER-UMIEJETNOSC (D-325): raz na walke, bez many — pierwsza wlasna akcja, gdy zycie celu jest <= `super` jego
+    maksimum; dwie w slotach ida w kolejnych turach."""
     A = w["strony"][kto]
     s = w["stan"][kto]
+    if s["nastepny_super"] < len(A["supery"]):
+        id_um = A["supery"][s["nastepny_super"]]
+        if w["stan"][cel]["hp"] <= UMIEJETNOSCI[id_um]["super"] * w["strony"][cel]["zycie"]:
+            s["nastepny_super"] = s["nastepny_super"] + 1
+            uzyj_umiejetnosci(w, kto, cel, id_um, 0)
+            return
     n = len(A["aktywne"])
     if n > 0:
         id_um = A["aktywne"][s["nastepna"]]
@@ -827,6 +843,7 @@ def nowy_stan(walczacy):
     prog = walczacy["mod"].get("leczenie_prog") or 0
     ile = walczacy["mod"].get("leczenie") or 0
     return {"hp": walczacy["zycie"], "efekty": [], "mana": walczacy["mana_start"], "nastepna": 0,
+            "nastepny_super": 0,
             "wskrzeszenie": walczacy["wskrzeszenie"], "leczenie": prog if prog > 0 and ile > 0 else 0}
 
 

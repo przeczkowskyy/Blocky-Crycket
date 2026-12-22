@@ -315,7 +315,8 @@ class TestDaneIPliki(unittest.TestCase):
                            "tarcza daje Wojownikowi WYRAZNIE wiekszy blok")
         for uid, u in D["umiejetnosci"].items():
             # D-320: `w_slocie` (stale modyfikatory umiejetnosci z drzewka) maja tylko umiejetnosci na siebie
-            self.assertEqual(set(u) - {"w_slocie"}, {"nazwa", "klasa", "cel", "koszt_many", "mnoznik", "rodzaj",
+            # D-325: `super` = prog zycia celu super-umiejetnosci (raz na walke, bez many)
+            self.assertEqual(set(u) - {"w_slocie", "super"}, {"nazwa", "klasa", "cel", "koszt_many", "mnoznik", "rodzaj",
                                                      "premia_krytyka", "czas", "efekty"}, uid)
             self.assertEqual("w_slocie" in u, u["cel"] == "sam", uid)
             for klucz, v in (u.get("w_slocie") or {}).items():
@@ -324,7 +325,11 @@ class TestDaneIPliki(unittest.TestCase):
             self.assertIn(u["cel"], ("wrog", "sam"), uid)
             if u["cel"] == "wrog":
                 self.assertGreater(u["mnoznik"], 0, uid)
-            self.assertTrue(1 <= u["koszt_many"] <= D["stale"]["mana_maks"], uid)
+            if "super" in u:
+                self.assertEqual((u["cel"], u["koszt_many"]), ("wrog", 0), uid)
+                self.assertTrue(0.3 <= u["super"] <= 0.7, uid)
+            else:
+                self.assertTrue(1 <= u["koszt_many"] <= D["stale"]["mana_maks"], uid)
             for e in u["efekty"]:
                 self.assertIn(e["efekt"], D["efekty"], uid)
             self.assertNotIn(uid, D["pasywne"], "id aktywnej i pasywnej nie moga sie powtarzac")
@@ -1554,7 +1559,8 @@ class TestBuildy(unittest.TestCase):
 def zestawy_slotow(k, n, wskrzeszenie=False):
     """Wszystkie zestawy 1..n slotow klasy: aktywne w kazdej kolejnosci (rotacja), pasywne bez kolejnosci."""
     import itertools
-    akt = silnik.KLASY[k]["umiejetnosci"]
+    # super-umiejetnosci (D-325) sa mocniejsze z zalozenia (Gory, 600 Diamentow) — osobny test nizej
+    akt = [u for u in silnik.KLASY[k]["umiejetnosci"] if "super" not in silnik.UMIEJETNOSCI[u]]
     pas = silnik.KLASY[k]["pasywne"] + (["wskrzeszenie"] if wskrzeszenie else [])
     wynik = []
     for r in range(1, n + 1):
@@ -1587,6 +1593,42 @@ class TestZestawySlotow(unittest.TestCase):
             for _, um in sito[:3]:
                 d = pojedynek(wzorcowe.postac(k, L, umiejetnosci=um), wz, 1001, 1500)
                 self.assertLess(d, 63.0, (k, um, d))
+
+
+class TestSuper(unittest.TestCase):
+    """D-325: super-umiejetnosc — raz na walke, bez many, dopiero gdy cel ma najwyzej `super` zycia."""
+
+    def test_raz_na_walke_bez_many_i_od_progu(self):
+        supery = [u for u, x in silnik.UMIEJETNOSCI.items() if "super" in x]
+        self.assertEqual(len(supery), 6)
+        for u in supery:
+            k = silnik.UMIEJETNOSCI[u]["klasa"]
+            g = wzorcowe.postac(k, 20, umiejetnosci=wzorcowe.UMIEJETNOSCI[k][:2] + [u])
+            uzyte = 0
+            for z in range(1, 121):
+                w = silnik.symuluj(g, {"potwor": "lesny_troll", "poziom": 20}, z)
+                hp = maks = w["strony"]["wrog"]["zycie"]
+                ile = 0
+                for e in w["dziennik"]:
+                    if e["kto"] == "gracz" and e["umiejetnosc"] == u:
+                        ile += 1
+                        self.assertLessEqual(hp, silnik.UMIEJETNOSCI[u]["super"] * maks, (u, z))
+                        self.assertEqual(e["wartosc"], 0)
+                    hp = e["hp_wrog"]
+                self.assertLessEqual(ile, 1, (u, z))
+                uzyte += ile
+            self.assertGreater(uzyte, 60, u)
+
+    def test_super_wzmacnia_ale_nie_lamie_walki(self):
+        # z super-umiejetnoscia zamiast ostatniego slotu klasa bije sama siebie wyraznie, ale nie zawsze (56-76%)
+        for k in wzorcowe.KLASY:
+            wz = wzorcowe.postac(k, 60)
+            for u in silnik.KLASY[k]["umiejetnosci"]:
+                if "super" not in silnik.UMIEJETNOSCI[u]:
+                    continue
+                g = wzorcowe.postac(k, 60, umiejetnosci=wzorcowe.UMIEJETNOSCI[k][:2] + [u])
+                n = sum(silnik.symuluj(g, {"postac": wz}, z)["wynik"] == "wygrana" for z in range(1, 401)) / 4.0
+                self.assertTrue(54 <= n <= 78, (k, u, n))
 
 
 class TestStatystyki(unittest.TestCase):
@@ -1776,7 +1818,7 @@ class TestZrodlaLuau(unittest.TestCase):
         bojowe = tekst[tekst.index("function Statystyki.zbierzModyfikatory"):tekst.index("function Statystyki.wartosciPostaci")]
         for m in re.finditer(r"for\s+[^\n]*\bin\s+([^\n]+?)\s+do", bojowe):
             # aktywne: lista z podzielUmiejetnosci (D-276, czynnik poziomu aktywnych umiejetnosci)
-            self.assertIn(m.group(1), ("Dane.modyfikatory", "zrodla", "pasywne", "aktywne"), m.group(1))
+            self.assertIn(m.group(1), ("Dane.modyfikatory", "zrodla", "pasywne", "aktywne", "supery"), m.group(1))
 
     def test_statystyki_luau_umiejetnosci_tylko_jako_lista(self):
         with open(os.path.join(REPO, "src", "server", "Walka", "Statystyki.luau"), encoding="utf-8") as f:

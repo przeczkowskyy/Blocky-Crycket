@@ -328,7 +328,7 @@ function P.plan(w: any): any
 			e.prog[s] = prog
 			e.gotowa[s] = e.manaPo[s] >= prog
 		end
-		if e.uzycie then
+		if e.uzycie and z.wartosc > 0 then -- Karol 22.12 (zadanie: 13 nowych heksów, D-325): super za darmo nie rusza progu many
 			nastKoszt[z.kto] = z.wartosc
 		end
 	end

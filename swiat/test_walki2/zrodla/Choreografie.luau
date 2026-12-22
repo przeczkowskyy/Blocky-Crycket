@@ -106,6 +106,19 @@ Ch.UMIEJETNOSCI = {
 	kula_ognia = { styl = "pocisk", pocisk = "kula_ognia_candy", wybuch = "ogien", predkosc = 15, wstrzas = 0.6, scenka = "kula_ognia", stop = 0.09 },
 	lodowy_pocisk = { styl = "pocisk", pocisk = "krysztal_lodu", wybuch = "lod", predkosc = 17, grot = 1.2, wstrzas = 0.5, scenka = "lodowy_pocisk", stop = 0.08 },
 	bariera = { styl = "na_siebie", aura = "bariera", scenka = "bariera" },
+	-- Karol 22.12 (zadanie: 13 nowych heksów, D-325): czwarte umiejętności ścieżek klas i sześć super-umiejętności (sceny: ScenkiDrzewka)
+	dzikie_pazury = { styl = "wrecz", wstrzas = 0.55, kamera = "zaBroniacym", scenka = "dzikie_pazury", stop = 0.08 },
+	cios_tarcza = { styl = "wrecz", wstrzas = 0.7, kamera = "boczny", scenka = "cios_tarcza", stop = 0.1 },
+	krok_cienia = { styl = "skok", wysokosc = 2.5, wstrzas = 0.5, scenka = "krok_cienia", stop = 0.08 },
+	sidla = { styl = "pocisk", pocisk = "potrzask", wybuch = "cios_candy", predkosc = 16, luk = 1.8, grot = 0.6, stronaKamery = -1, wstrzas = 0.5, scenka = "sidla", dzwiekUderzenia = "cios", stop = 0.08 },
+	klatwa = { styl = "pocisk", pocisk = "ognik_klatwy", wybuch = "iskra_candy", predkosc = 15, grot = 0.7, wstrzas = 0.45, scenka = "klatwa", dzwiekUderzenia = "lodowy_pocisk", stop = 0.07 },
+	lancuch_blyskawic = { styl = "pocisk", pocisk = "kula_pradu", wybuch = "iskra_candy", predkosc = 20, grot = 0.6, wstrzas = 0.65, scenka = "lancuch_blyskawic", dzwiekUderzenia = "lodowy_pocisk", stop = 0.08 },
+	ostrze_niebios = { styl = "wrecz", wstrzas = 1, kamera = "boczny", zamach = 5, scenka = "ostrze_niebios", dzwiekUderzenia = "krytyk", stop = 0.12 },
+	mlot_swiatla = { styl = "wrecz", wstrzas = 1, kamera = "boczny", zamach = 5, scenka = "mlot_swiatla", dzwiekUderzenia = "krytyk", stop = 0.12 },
+	taniec_cieni = { styl = "skok", wysokosc = 4.5, wstrzas = 0.9, scenka = "taniec_cieni", dzwiekUderzenia = "krytyk", stop = 0.12 },
+	ulewa_strzal = { styl = "pocisk", pocisk = "strzala_trujaca", wybuch = "cios_candy", predkosc = 14, luk = 7, grot = 1.09, stronaKamery = -1, wstrzas = 0.85, scenka = "ulewa_strzal", dzwiekUderzenia = "krytyk", stop = 0.1 },
+	czarna_dziura = { styl = "pocisk", pocisk = "mroczna_kula", wybuch = "iskra_candy", predkosc = 13, luk = 3.5, grot = 0.7, wstrzas = 1, scenka = "czarna_dziura", dzwiekUderzenia = "kula_ognia", stop = 0.12 },
+	spadajaca_gwiazda = { styl = "pocisk", pocisk = "iskra_gwiazdy", wybuch = "iskra_candy", predkosc = 13, luk = 5, grot = 0.5, wstrzas = 1, scenka = "spadajaca_gwiazda", dzwiekUderzenia = "kula_ognia", stop = 0.12 },
 	-- potwory lasu
 	-- bańka i kałuża z klipu modelu; lot = bańka leci od kl. 21 (0,7 s klipu) do trafienia, odtwarzacz gra ten odcinek
 	-- wolniej (ok. 0,55 s sceny) ze smugą za kością Kula; kaluza = dysk kwasu na ziemi do końca kałuży w klipie (kl. 65)
@@ -220,8 +233,9 @@ Ch.EFEKT_ZASTEPCZY = { wyglad = "blask", kolor = "#FFFFFF", ikona = "oko", napis
 -- spowolnienie, ma tu wpis (lód przy lodowym pocisku, pnącza przy uścisku korzeni, gwiazdki przy ogłuszającym
 -- uderzeniu trolla i Miażdżącym ciosie).
 Ch.WYGLAD_OD_UMIEJETNOSCI = {
-	spowolnienie = { lodowy_pocisk = "szron" },
-	ogluszenie = { uscisk_korzeni = "pnacza_candy", ogluszajace_uderzenie = "kurczaczki", miazdzacy_cios = "kurczaczki" },
+	spowolnienie = { lodowy_pocisk = "szron", sidla = "sidla_candy", ulewa_strzal = "sidla_candy", spadajaca_gwiazda = "szron" },
+	ogluszenie = { uscisk_korzeni = "pnacza_candy", ogluszajace_uderzenie = "kurczaczki", miazdzacy_cios = "kurczaczki",
+		cios_tarcza = "kurczaczki", sidla = "sidla_candy", lancuch_blyskawic = "kurczaczki", mlot_swiatla = "kurczaczki" },
 }
 -- efekty, przy których odtwarzacz pulsuje ozdobą w chwili utrata_tury (tylko ogłuszenie zabiera turę)
 Ch.TRACI_TURE = { ogluszenie = true }

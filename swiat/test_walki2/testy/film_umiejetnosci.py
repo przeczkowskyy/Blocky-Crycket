@@ -31,6 +31,7 @@ for _s in (TU, os.path.join(REPO, "tools", "walka")):
 import silnik as S  # noqa: E402
 sys.path.insert(0, os.path.dirname(TU))
 import zestawy as ZES  # noqa: E402
+import wzorcowe as WZ  # noqa: E402
 from sesja_play import SesjaPlay, log  # noqa: E402
 
 # krainy spoza Lasu: skąd wziąć przeciwników (Python), kontener z danymi aktorów w ReplicatedStorage i arena walki
@@ -118,6 +119,11 @@ ZESTAWY = {
             "wojownik:kamienny_pasterz:78:4:miazdzacy_cios:wrog",
             "wojownik:kamienny_pasterz:78:4:lodowy_pocisk:wrog",
     ],
+    # Karol 22.12 (D-325): czwarte i super-umiejętności ścieżek klas
+    "drzewko": ["wojownik:lesny_troll:10:1:dzikie_pazury", "wojownik:lesny_troll:10:1:cios_tarcza", "wojownik:lesny_troll:10:6:ostrze_niebios",
+                "wojownik:lesny_troll:10:6:mlot_swiatla", "zwiadowca:lesny_troll:10:4:krok_cienia", "zwiadowca:lesny_troll:10:1:sidla",
+                "zwiadowca:lesny_troll:10:2:taniec_cieni", "zwiadowca:lesny_troll:10:1:ulewa_strzal", "mag:lesny_troll:10:1:klatwa",
+                "mag:lesny_troll:10:1:lancuch_blyskawic", "mag:lesny_troll:10:6:czarna_dziura", "mag:lesny_troll:10:6:spadajaca_gwiazda"],
     "zwykle": ["mag:lesny_troll:10:1:@atak", "wojownik:lesny_troll:10:1:@cios", "wojownik:lesny_troll:10:5:@blok", "wojownik:cierniowy_wilk:10:1:@unik",
                "wojownik:lesny_troll:10:1:@krytyk", "wojownik:lesny_troll:10:1:@blok:wrog", "zwiadowca:lesny_troll:10:1:@unik:wrog"],
     "las": ["wojownik:lesny_slime:3:5:kwasny_plusk:wrog", "wojownik:cierniowy_wilk:5:1:rozszarpanie:wrog", "wojownik:muchomornik:6:1:chmura_zarodnikow:wrog",
@@ -201,7 +207,8 @@ local z = Instance.new("Folder") z.Name = "Zdalne" z.Parent = k
 local f = Instance.new("RemoteFunction") f.Name = "RozpocznijWalke2" f.Parent = z
 f.OnServerInvoke = function(gracz, w)
 	local poziom = k:GetAttribute("Poziom")
-	local ok, walka = pcall(Silnik.symuluj, Wz.zestaw(k:GetAttribute("Zestaw") or "wzorcowa", w.klasa, poziom), { potwor = w.przeciwnik, poziom = poziom }, k:GetAttribute("Ziarno"))
+	local postac = k:GetAttribute("Postac") -- bohater spoza zestawów wzorcowych (JSON), np. z umiejętnością ze ścieżki
+	local ok, walka = pcall(Silnik.symuluj, if postac and postac ~= "" then HS:JSONDecode(postac) else Wz.zestaw(k:GetAttribute("Zestaw") or "wzorcowa", w.klasa, poziom), { potwor = w.przeciwnik, poziom = poziom }, k:GetAttribute("Ziarno"))
 	if not ok then warn("[ProbaWalka] " .. tostring(walka)) return { ok = false, powod = "blad_silnika" } end
 	pcall(function() gracz:RequestStreamAroundAsync(test.Aktorzy[w.klasa]:GetPivot().Position, 5) end)
 	for n, v in walka.lup do if type(v) == "number" then walka.lup[n] = 0 end end
@@ -234,7 +241,7 @@ for id, wpis in D.aktorzy do
 end
 return "ok"
 '''
-MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
+MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "ScenkiDrzewka", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
 
 
 def lua_tekst(t):
@@ -244,11 +251,15 @@ def lua_tekst(t):
     return "[%s[\n%s]%s]" % (r, t, r)
 
 
+PIERWSZA = {"wojownik": "ciecie", "zwiadowca": "uderzenie_z_gory", "mag": "kula_ognia"}
 # wpisy, które potrzebują innego bohatera niż wzorcowy (zestawy Wzorcowe.zestaw): legendarna pasywka i premia Ankh
 ZESTAW_BOHATERA = {"@wskrzeszenie": "wskrzeszenie", "@leczenie": "bizuteria"}
 
 
 def bohater(p):
+    # Karol 22.12 (D-325): umiejętność z drzewka spoza wzorca — bohater z pierwszą umiejętnością klasy i tą jedną
+    if p[4] in S.UMIEJETNOSCI and (len(p) < 6 or p[5] == "gracz") and p[4] not in WZ.postac(p[0], int(p[2]))["umiejetnosci"]:
+        return WZ.postac(p[0], int(p[2]), umiejetnosci=[PIERWSZA[p[0]], p[4]])
     return ZES.postac(ZESTAW_BOHATERA.get(p[4], "wzorcowa"), p[0], int(p[2]))
 
 
@@ -327,8 +338,9 @@ def main():
             time.sleep(1.5)
             if p[1] in uzyte:
                 biom = a.biom or KRAINY[uzyte[p[1]][1]][2] or "Gory_" + p[1]
-                s.luau('local k = workspace.ProbaWalka k:SetAttribute("Poziom", %s) k:SetAttribute("Ziarno", %s) k:SetAttribute("BiomAreny", "%s") k:SetAttribute("Pasywki", "%s") k:SetAttribute("Zestaw", "%s") return "ok"'
-                       % (p[2], p[3], biom, p[4].partition("@pasywki-")[2], ZESTAW_BOHATERA.get(p[4], "wzorcowa")), "Server")
+                s.luau('local k = workspace.ProbaWalka k:SetAttribute("Poziom", %s) k:SetAttribute("Ziarno", %s) k:SetAttribute("BiomAreny", "%s") k:SetAttribute("Pasywki", "%s") k:SetAttribute("Zestaw", "%s") k:SetAttribute("Postac", %s) return "ok"'
+                       % (p[2], p[3], biom, p[4].partition("@pasywki-")[2], ZESTAW_BOHATERA.get(p[4], "wzorcowa"),
+                          lua_tekst(json.dumps(bohater(p), ensure_ascii=False))), "Server")
                 time.sleep(0.5)
                 s.luau('workspace.TestWalki2:SetAttribute("ProbaKontener", "ProbaWalka") return "ok"')
             else:

@@ -3684,6 +3684,15 @@ M.POCISKI = { iskra_candy = iskraMaga, krysztal_lodu = krysztalLodu, strzala_tru
 M.WYBUCHY = { cios_candy = wybuchCios, krytyk_candy = wybuchKrytyk, blok_candy = wybuchBlok, unik_candy = wybuchUnik, tarcza_candy = wybuchTarcza, iskra_candy = wybuchIskra, leczenie_candy = wybuchLeczenie }
 M.WYGLADY = { banka_candy = wygladBanka, zegar_candy = wygladZegar, sen_candy = wygladSen, kamuflaz_candy = wygladKamuflaz, pnacza_candy = wygladPnacza, kurczaczki = wygladKurczaczki, szron = wygladSzron, kropelki = wygladKropelki, pekniety = wygladPekniety, glazy = wygladGlazy, kopula = wygladKopula, celownik = wygladCelownik, plomyki = wygladPlomyki, bable = wygladBable }
 
+-- Karol 22.12 (zadanie: 13 nowych heksów, D-325): cegiełki scenek dla ScenkiDrzewka.luau (nowe umiejętności ze ścieżek klas)
+M.narzedzia = {
+	paleta = paleta, r = r, gladko = gladko, wybicie = wybicie, sprezyscie = sprezyscie,
+	wez = wez, oddaj = oddaj, po = po, kleby = kleby, odlamki = odlamki, pierscien = pierscien, naZiemi = naZiemi, doKamery = doKamery,
+	slad = slad, zbieranie = zbieranie, smugiPedu = smugiPedu, kurz = kurz, pekniecia = pekniecia, blysk = blysk, plama = plama,
+	slupy = slupy, snop = snop, promienie = promienie, promienPostaci = promienPostaci, bryzg = bryzg, obloki = obloki, pazury = pazury,
+	iskry = iskry, rdzen = rdzen, przodKamery = przodKamery, nowyStatus = nowyStatus,
+}
+
 function M.zarejestruj(Efekty)
 	for n, f in M.POCISKI do
 		Efekty.POCISKI[n] = f

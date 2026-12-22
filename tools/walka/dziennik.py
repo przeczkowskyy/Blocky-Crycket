@@ -141,14 +141,14 @@ def sprawdz(walka):
             hp[z["cel"]] = max(0, hp[z["cel"]] - z["obrazenia"])
         if z.get("hp_gracz") != hp["gracz"] or z.get("hp_wrog") != hp["wrog"]:
             return False, gdzie + "zycie po zdarzeniu niezgodne (oczekiwano %s / %s)" % (hp["gracz"], hp["wrog"])
-        # mana: maleje TYLKO przy uzyciu umiejetnosci (o jej koszt w polu wartosc), poza tym tylko rosnie, do limitu
+        # mana: maleje TYLKO przy uzyciu umiejetnosci (o jej koszt w polu wartosc), poza tym tylko rosnie, do limitu (super: koszt 0)
         uzycie = z["umiejetnosc"] != "" and typ in ("umiejetnosc", "unik", "blok")
         for strona in ("gracz", "wrog"):
             m = z.get("mana_" + strona)
             if not _calkowita(m) or m < 0 or m > mana_maks[strona]:
                 return False, gdzie + "zla mana strony " + strona
             if uzycie and strona == z["kto"]:
-                if not _calkowita(z["wartosc"]) or z["wartosc"] < 1 or m != mana[strona] - z["wartosc"]:
+                if not _calkowita(z["wartosc"]) or z["wartosc"] < 0 or m != mana[strona] - z["wartosc"]:
                     return False, gdzie + "uzycie umiejetnosci: mana musi spasc dokladnie o koszt"
             elif m < mana[strona]:
                 return False, gdzie + "mana spadla bez uzycia umiejetnosci"

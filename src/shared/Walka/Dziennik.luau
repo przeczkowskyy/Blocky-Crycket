@@ -245,7 +245,7 @@ function Dziennik.sprawdz(walka: any): (boolean, string?)
 		if z.hp_gracz ~= hp.gracz or z.hp_wrog ~= hp.wrog then
 			return false, gdzie .. "życie po zdarzeniu niezgodne (oczekiwano " .. hp.gracz .. " / " .. hp.wrog .. ")"
 		end
-		-- mana: maleje TYLKO przy użyciu umiejętności (o jej koszt w polu wartosc), poza tym tylko rośnie, do limitu
+		-- mana: maleje TYLKO przy użyciu umiejętności (o jej koszt w polu wartosc), poza tym tylko rośnie, do limitu (super-umiejętność D-325: koszt 0)
 		local uzycie = z.umiejetnosc ~= "" and (z.typ == "umiejetnosc" or z.typ == "unik" or z.typ == "blok")
 		for _, strona in { "gracz", "wrog" } do
 			local m = z["mana_" .. strona]
@@ -253,7 +253,7 @@ function Dziennik.sprawdz(walka: any): (boolean, string?)
 				return false, gdzie .. "zła mana strony " .. strona
 			end
 			if uzycie and strona == z.kto then
-				if not calkowita(z.wartosc) or z.wartosc < 1 or m ~= mana[strona] - z.wartosc then
+				if not calkowita(z.wartosc) or z.wartosc < 0 or m ~= mana[strona] - z.wartosc then
 					return false, gdzie .. "użycie umiejętności: mana musi spaść dokładnie o koszt"
 				end
 			elseif m < mana[strona] then

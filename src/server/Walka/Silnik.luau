@@ -54,6 +54,7 @@ local function nowyStan(walczacy)
 		efekty = {},
 		mana = walczacy.mana_start,
 		nastepna = 1,
+		nastepnySuper = 1, -- D-325: indeks w A.supery (super-umiejętność działa raz na walkę)
 		wskrzeszenie = walczacy.wskrzeszenie,
 		leczenie = if prog > 0 and ile > 0 then prog else 0,
 	}

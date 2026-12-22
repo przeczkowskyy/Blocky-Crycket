@@ -353,6 +353,19 @@ C.OBRAZY = {
 	gwiazda = { "rbxassetid://117512348114029" }, -- CandyKit.Ikona.Gwiazda (żółta gwiazdka)
 	miecze = { "rbxassetid://79673949567640" }, -- EnemyFightSwords (6.12)
 	-- korona z dawnej pastylki BOSS (EnemyRankPillBoss 526 × 188, 6.12): okrągła odznaka przycinana UICorner
+	-- Karol 22.12 (zadanie: 13 nowych heksów, D-325): heksy z drzewka
+	HexWildClaws = { "rbxassetid://115898804263853" },
+	HexShieldBash = { "rbxassetid://98213308233155" },
+	HexShadowStep = { "rbxassetid://78505195042207" },
+	HexSnareTrap = { "rbxassetid://85360275914181" },
+	HexDarkCurse = { "rbxassetid://92526118739133" },
+	HexChainLightning = { "rbxassetid://128225598740810" },
+	HexSkyBlade = { "rbxassetid://110732407759206" },
+	HexSunHammer = { "rbxassetid://119468724486057" },
+	HexShadowDance = { "rbxassetid://90787901392799" },
+	HexArrowStorm = { "rbxassetid://127287026423803" },
+	HexBlackHole = { "rbxassetid://85409288374737" },
+	HexFallingStar = { "rbxassetid://140248704873900" },
 	korona = { "rbxassetid://123143265738240", { 10, 20, 150, 150 }, true },
 	promienie = { "rbxassetid://133887688365140" }, -- CandyKit.Kuznia.Promienie
 	dzwiek = { "rbxassetid://89470242269013", { 7, 7, 294, 294 } }, -- WalkaBtnDzwiek (niebieski guzik z głośnikiem)
@@ -388,6 +401,18 @@ C.IKONY_UMIEJETNOSCI = {
 	["Rozszarpanie"] = "kly", ["Ukąszenie"] = "kly", ["Ogłuszające uderzenie"] = "piorun", ["Usypiający pyłek"] = "gwiazdki",
 	["Kamienna skóra"] = "pancerz", ["Mur tarczy"] = "puklerz", ["Bariera"] = "puklerz", ["Skupienie"] = "krytyk",
 	["Kamuflaż"] = "cien", ["Wskrzeszenie"] = "swiatlo",
+	["Dzikie pazury"] = "HexWildClaws",
+	["Cios tarczą"] = "HexShieldBash",
+	["Krok cienia"] = "HexShadowStep",
+	["Sidła"] = "HexSnareTrap",
+	["Klątwa"] = "HexDarkCurse",
+	["Łańcuch błyskawic"] = "HexChainLightning",
+	["Ostrze niebios"] = "HexSkyBlade",
+	["Młot światła"] = "HexSunHammer",
+	["Taniec cieni"] = "HexShadowDance",
+	["Ulewa strzał"] = "HexArrowStorm",
+	["Czarna dziura"] = "HexBlackHole",
+	["Spadająca gwiazda"] = "HexFallingStar",
 	-- własne umiejętności potworów (22.12.2026)
 	["Cierniowe szarpanie"] = "kly", ["Smagnięcie językiem"] = "kly", ["Kłap kłodą"] = "kly", ["Cios pniem"] = "piorun",
 	["Fala błota"] = "piorun", ["Wielka bańka"] = "puklerz", ["Błędne ogniki"] = "trucizna", ["Dym z komina"] = "trucizna",

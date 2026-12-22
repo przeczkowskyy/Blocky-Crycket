@@ -294,16 +294,19 @@ end
 
 -- sloty w kolejności: aktywne idą do rotacji many, pasywne dają stałe modyfikatory
 function Statystyki.podzielUmiejetnosci(um)
-	local lista, aktywne, pasywne = {}, {}, {}
+	-- super-umiejętności (pole `super`, D-325) nie idą do rotacji many: raz na walkę, gdy cel jest osłabiony (akcja)
+	local lista, aktywne, pasywne, supery = {}, {}, {}, {}
 	for i = 1, #um do
 		table.insert(lista, um[i])
 		if Dane.pasywne[um[i]] ~= nil then
 			table.insert(pasywne, um[i])
+		elseif Dane.umiejetnosci[um[i]].super ~= nil then
+			table.insert(supery, um[i])
 		else
 			table.insert(aktywne, um[i])
 		end
 	end
-	return lista, aktywne, pasywne
+	return lista, aktywne, pasywne, supery
 end
 
 -- D-276: każdy poziom umiejętności powyżej 1 to +premia_poziomu_umiejetnosci jej siły (poziom 1 = siła bazowa)
@@ -334,7 +337,7 @@ function Statystyki.bojowe(
 	um,
 	poziomy
 )
-	local lista, aktywne, pasywne = Statystyki.podzielUmiejetnosci(um)
+	local lista, aktywne, pasywne, supery = Statystyki.podzielUmiejetnosci(um)
 	local wszystkie = {}
 	for _, z in zrodla do
 		table.insert(wszystkie, z)
@@ -390,6 +393,12 @@ function Statystyki.bojowe(
 			table.insert(wszystkie, kopia)
 		end
 	end
+	for _, u in supery do
+		local f = czynnikPoziomu(poziomy, u)
+		if f ~= 1 then
+			mocUm[u] = f
+		end
+	end
 	local m = Statystyki.zbierzModyfikatory(wszystkie)
 	-- wskrzeszenie (legendarna pasywka, propozycja D-094) — TYLKO ze slotu: nie ma go wśród modyfikatorów,
 	-- więc nie da go ani pasywka broni, ani premia z przedmiotów czy drzewka
@@ -427,6 +436,7 @@ function Statystyki.bojowe(
 		umiejetnosci = lista,
 		aktywne = aktywne,
 		pasywne = pasywne,
+		supery = supery,
 		zaklecie = zaklecie,
 		zaklecie_slotu = zaklecieSlotu,
 		zysk_many = math.max(0, zysk),

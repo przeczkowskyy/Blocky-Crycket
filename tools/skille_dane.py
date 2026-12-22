@@ -27,7 +27,12 @@ PRZYPISANIE = {"PowerSlash": "ciecie", "CrushingBlow": "miazdzacy_cios", "StoneS
                "P_kolos": "kolos", "P_rozdzieracz": "rozdzieracz", "P_bitewny_rytm": "bitewny_rytm",
                "P_zwinnosc": "zwinnosc", "P_oko_lowcy": "oko_lowcy", "P_przyplyw_adrenaliny": "przyplyw_adrenaliny",
                "P_seria": "seria", "P_przeplyw_many": "przeplyw_many", "P_kumulowanie_trucizny": "kumulowanie_trucizny",
-               "P_skupiona_magia": "skupiona_magia", "P_magiczny_pocisk": "magiczny_pocisk"}
+               "P_skupiona_magia": "skupiona_magia", "P_magiczny_pocisk": "magiczny_pocisk",
+               # D-325 (Karol 22.12): czwarta umiejętność i super-umiejętność każdej ścieżki
+               "WildClaws": "dzikie_pazury", "ShieldBash": "cios_tarcza", "ShadowStep": "krok_cienia", "SnareTrap": "sidla",
+               "DarkCurse": "klatwa", "ChainLightning": "lancuch_blyskawic", "SkyBlade": "ostrze_niebios",
+               "SunHammer": "mlot_swiatla", "ShadowDance": "taniec_cieni", "ArrowStorm": "ulewa_strzal",
+               "BlackHole": "czarna_dziura", "FallingStar": "spadajaca_gwiazda"}
 EFEKTY_EN = {"zdarcie_pancerza": "Armor break", "ogluszenie": "Stun", "podpalenie": "Burn", "trucizna": "Poison",
              "spowolnienie": "Slow", "krwawienie": "Bleed", "kamienna_skora": "Stone Skin shield", "bariera": "Barrier",
              "skupienie": "Focus"}
@@ -65,6 +70,8 @@ def main():
         if wid in d["umiejetnosci"]:
             u = d["umiejetnosci"][wid]
             wiersze = []
+            if u.get("super"):  # D-325: raz na walkę, bez many
+                wiersze.append(f"Once per fight, when the enemy is below {procent(u['super'])} HP")
             if u["mnoznik"] > 0:
                 rodzaj = {"fizyczne": "physical", "magiczne": "magic"}.get(u["rodzaj"], u["rodzaj"])
                 wiersze.append(f"Damage: {procent(u['mnoznik'])} of a hit ({rodzaj})")
@@ -92,7 +99,7 @@ def main():
             # D-320 (Karol 22.12): stała premia, gdy umiejętność leży w slocie (pole w_slocie; rośnie z poziomem)
             if u.get("w_slocie"):
                 wiersze.append("In a slot: " + ", ".join(modyfikator(k, v) for k, v in u["w_slocie"].items()))
-            linie.append(f"\t{stat} = {{ walka = {lua_str(wid)}, rodzaj = \"ACTIVE\", mana = {u['koszt_many']}, "
+            linie.append(f"\t{stat} = {{ walka = {lua_str(wid)}, rodzaj = \"{'ULTIMATE' if u.get('super') else 'ACTIVE'}\", mana = {u['koszt_many']}, "
                          f"cel = {lua_str('enemy' if u['cel'] == 'wrog' else 'self')}, "
                          f"opis = {{ {', '.join(lua_str(w) for w in wiersze)} }} }},")
         elif wid in d["pasywne"]:

@@ -499,6 +499,10 @@ local PO_ANGIELSKU = {
 	["Uścisk korzeni"] = "Root Grip", ["Zatruta strzała"] = "Poison Arrow", ["Zaklęcie ognia"] = "Fire Spell",
 	["Zaklęcie trucizny"] = "Poison Spell",
 	["Kamuflaż"] = "Camouflage", ["Usypiający pyłek"] = "Sleep Dust", ["Kokosy z góry"] = "Coconut Drop",
+	-- Karol 22.12 (zadanie: 13 nowych heksów, D-325)
+	["Dzikie pazury"] = "Wild Claws", ["Cios tarczą"] = "Shield Bash", ["Krok cienia"] = "Shadow Step", ["Sidła"] = "Snare Trap",
+	["Klątwa"] = "Dark Curse", ["Łańcuch błyskawic"] = "Chain Lightning", ["Ostrze niebios"] = "Sky Blade", ["Młot światła"] = "Sun Hammer",
+	["Taniec cieni"] = "Shadow Dance", ["Ulewa strzał"] = "Arrow Storm", ["Czarna dziura"] = "Black Hole", ["Spadająca gwiazda"] = "Falling Star",
 	["Plunięcie jadem"] = "Venom Spit", ["Ukąszenie"] = "Bite",
 	-- 22.12.2026 (Paweł: każdy przeciwnik ma własne umiejętności do swojej budowy)
 	["Cierniowe szarpanie"] = "Thorn Maul", ["Cios pniem"] = "Trunk Slam", ["Plask brzuchem"] = "Belly Flop",

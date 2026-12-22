@@ -74,6 +74,8 @@ SKRYPTY = [
     ("zrodla/Efekty3D.luau", "ModuleScript", "Moduly/Efekty3D", None),
     # 22.12.2026: duże efekty umiejętności z brył (zbieranie, wypuszczenie, trafienie) — dopisuje się do Efekty3D
     ("zrodla/ScenkiWalki.luau", "ModuleScript", "Moduly/ScenkiWalki", None),
+    # Karol 22.12 (zadanie: 13 nowych heksów, D-325): czwarte i super-umiejętności ścieżek klas
+    ("zrodla/ScenkiDrzewka.luau", "ModuleScript", "Moduly/ScenkiDrzewka", None),
     # 27.11.2026: portrety potworów (obrazy w Roblox) — wygenerowany przez ikony_potworow.py luau
     ("zrodla/IkonyPotworow.luau", "ModuleScript", "Moduly/IkonyPotworow", None),
     ("zrodla/PortretyPotworow.luau", "ModuleScript", "Moduly/PortretyPotworow", None),  # awatary z Higgsfield (28.11)
