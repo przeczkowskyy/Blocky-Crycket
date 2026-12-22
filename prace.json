@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T17:56:57+01:00",
+ "aktualizacja": "2026-12-22T17:59:09+01:00",
  "prace": [
   {
    "id": "efekty-walki",
@@ -55,9 +55,10 @@
    "id": "play-uwagi",
    "tytul": "Proba w Play",
    "stan": "w_toku",
+   "etap": "samouczek",
    "start": "2026-12-22T17:56:57+01:00",
-   "koniec_szacowany": "2026-12-22T18:06:57+01:00",
-   "aktualizacja": "2026-12-22T17:56:57+01:00",
+   "koniec_szacowany": "2026-12-22T18:09:09+01:00",
+   "aktualizacja": "2026-12-22T17:59:09+01:00",
    "obszary": [
     "studio:Play"
    ],
