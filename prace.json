@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T18:31:21+01:00",
+ "aktualizacja": "2026-12-22T18:31:32+01:00",
  "prace": [
   {
    "id": "efekty-walki",
@@ -57,19 +57,6 @@
    "stan": "w_toku",
    "start": "2026-12-22T18:31:20+01:00",
    "koniec_szacowany": "2026-12-22T18:36:20+01:00",
-   "aktualizacja": "2026-12-22T18:31:20+01:00",
-   "obszary": [
-    "studio:Play"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-uwagi",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-22T18:31:20+01:00",
-   "koniec_szacowany": "2026-12-22T18:39:20+01:00",
    "aktualizacja": "2026-12-22T18:31:20+01:00",
    "obszary": [
     "studio:Play"
