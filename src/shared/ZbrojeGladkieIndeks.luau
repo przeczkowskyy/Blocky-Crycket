@@ -382,6 +382,13 @@ return {
 			{ id = "gory_zwykly_deskarz_pas", nazwa = "Snowboarder Sticker Belt", slot = "Belt" },
 			{ id = "gory_zwykly_deskarz_buty", nazwa = "Snowboarder Strap Boots", slot = "Boots" },
 		} },
+		{ id = "gory_zwykly_kakao", nazwa = "Hot Cocoa Wizard", klasa = "Mage", kraina = "gory", rzadkosc = "common", poziom = 41, przedmioty = {
+			{ id = "gory_zwykly_kakao_helm", nazwa = "Hot Cocoa Wizard Pompom Stocking Hat", slot = "Helmet" },
+			{ id = "gory_zwykly_kakao_klata", nazwa = "Hot Cocoa Wizard Snowflake Sweater", slot = "Chest" },
+			{ id = "gory_zwykly_kakao_rekawice", nazwa = "Hot Cocoa Wizard Cable-Knit Mittens", slot = "Gloves" },
+			{ id = "gory_zwykly_kakao_pas", nazwa = "Hot Cocoa Wizard Mug Belt", slot = "Belt" },
+			{ id = "gory_zwykly_kakao_buty", nazwa = "Hot Cocoa Wizard Wool Socks", slot = "Boots" },
+		} },
 		{ id = "gory_rzadki_ratownik", nazwa = "Summit Rescuer", klasa = "Warrior", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
 			{ id = "gory_rzadki_ratownik_helm", nazwa = "Summit Rescue Headlamp Helmet", slot = "Helmet" },
 			{ id = "gory_rzadki_ratownik_klata", nazwa = "Summit Rescue Paw Jacket", slot = "Chest" },

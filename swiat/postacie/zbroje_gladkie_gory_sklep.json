@@ -1727,6 +1727,202 @@
    "ikona_roblox": "rbxassetid://129600149150392"
   },
   {
+   "id": "gory_zwykly_kakao_helm",
+   "nazwa": "Wełniana Czapka-Szpic z Pomponem",
+   "opis": "zbroja gładka Czarodziej Kakao (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2500,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Intelligence": 10
+   },
+   "krok": {
+    "Constitution": 5,
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_kakao",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_kakao_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_kakao_helm",
+   "nazwa_en": "Hot Cocoa Wizard Pompom Stocking Hat",
+   "rzadkosc": "common",
+   "set": "Czarodziej Kakao",
+   "set_en": "Hot Cocoa Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://127820226520621"
+  },
+  {
+   "id": "gory_zwykly_kakao_klata",
+   "nazwa": "Gruby Sweter we Wzory",
+   "opis": "zbroja gładka Czarodziej Kakao (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 3650,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 20,
+    "Constitution": 8
+   },
+   "krok": {
+    "pancerz": 7,
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_kakao",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_kakao_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_kakao_klata",
+   "nazwa_en": "Hot Cocoa Wizard Snowflake Sweater",
+   "rzadkosc": "common",
+   "set": "Czarodziej Kakao",
+   "set_en": "Hot Cocoa Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://94513008477068"
+  },
+  {
+   "id": "gory_zwykly_kakao_rekawice",
+   "nazwa": "Jednopalczaste Rękawice w Warkocze",
+   "opis": "zbroja gładka Czarodziej Kakao (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 10
+   },
+   "krok": {
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_kakao",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_kakao_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_kakao_rekawice",
+   "nazwa_en": "Hot Cocoa Wizard Cable-Knit Mittens",
+   "rzadkosc": "common",
+   "set": "Czarodziej Kakao",
+   "set_en": "Hot Cocoa Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://88629917636653"
+  },
+  {
+   "id": "gory_zwykly_kakao_pas",
+   "nazwa": "Pas z Kubkiem Kakao",
+   "opis": "zbroja gładka Czarodziej Kakao (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 2000,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 8,
+    "Strength": 8
+   },
+   "krok": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_kakao",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_kakao_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_kakao_pas",
+   "nazwa_en": "Hot Cocoa Wizard Mug Belt",
+   "rzadkosc": "common",
+   "set": "Czarodziej Kakao",
+   "set_en": "Hot Cocoa Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://81754222495005"
+  },
+  {
+   "id": "gory_zwykly_kakao_buty",
+   "nazwa": "Wełniane Skarpety z Mankietem",
+   "opis": "zbroja gładka Czarodziej Kakao (zwykła Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 900,
+   "poziom": 41,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 10
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_zwykly_kakao",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_zwykly_kakao_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_zwykly_kakao_buty",
+   "nazwa_en": "Hot Cocoa Wizard Wool Socks",
+   "rzadkosc": "common",
+   "set": "Czarodziej Kakao",
+   "set_en": "Hot Cocoa Wizard",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://131180201640128"
+  },
+  {
    "id": "gory_rzadki_zielarka_helm",
    "nazwa": "Kapelusz z Szarotką",
    "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 823650d70925.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót bfadea07bae9.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "823650d70925"
+D.skrot = "bfadea07bae9"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -946,6 +946,7 @@ D.klasy["mag"] = {
 				"pustynia_rzadki_astronom",
 				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
+				"gory_zwykly_kakao",
 				"gory_rzadki_zielarka",
 				"gory_epik_orzel",
 				"gory_legenda_burza",
@@ -3802,6 +3803,22 @@ D.przedmioty["pustynia_legenda_faraon"] = {
 	},
 }
 D.przedmioty["pustynia_legenda_faraon"].segmenty = {}
+D.przedmioty["gory_zwykly_kakao"] = {
+	nazwa = "Marshmallow Stick",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_zwykly_kakao",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -70.91, 58.28, -51.59 } },
+	},
+}
+D.przedmioty["gory_zwykly_kakao"].segmenty = {}
 D.przedmioty["gory_rzadki_zielarka"] = {
 	nazwa = "Edelweiss Staff",
 	slot = "Weapon",

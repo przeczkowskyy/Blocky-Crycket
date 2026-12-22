@@ -5367,5 +5367,55 @@
     "asset": "104187889739914",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_zwykly_kakao_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_kakao_helm_cien.glb",
+    "sha256": "2a516cea3f6e16b96c5db0313c6aa3b314c1745e71ccde1914f5a939e0339035",
+    "czas": "2026-12-22 04:26",
+    "operacja": "b6bda535-b3dd-42d8-908e-b85578ee71f4",
+    "asset": "116541738697848",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_kakao_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_kakao_klata_cien.glb",
+    "sha256": "42c4692c1f01f0e6b93e18a55005dbb54ac0a2a63baf6239c33c1f0236ed4eec",
+    "czas": "2026-12-22 04:26",
+    "operacja": "3aa673dc-f195-49c0-ab78-e5ddb8799ef9",
+    "asset": "129910574817462",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_kakao_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_kakao_rekawice_cien.glb",
+    "sha256": "8da238196fc96ccc89bf0217f523d335346c38e45df253af3fa94083997e3b85",
+    "czas": "2026-12-22 04:26",
+    "operacja": "fd8f763d-0740-43ac-999b-81df3a94ef40",
+    "asset": "123677440536391",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_kakao_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_kakao_pas_cien.glb",
+    "sha256": "560a87a6451e5cec93f78b189e24c65d3d5918958965acd8bb60f77da17f143d",
+    "czas": "2026-12-22 04:26",
+    "operacja": "9f70b942-8d10-4bd5-8a14-bc6ec1f68246",
+    "asset": "90107817857270",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_zwykly_kakao_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_zwykly_kakao_buty_cien.glb",
+    "sha256": "e87ed5b50e0284af097ee05fc5560f8158a2310d14375b97d84057d5ae0b510a",
+    "czas": "2026-12-22 04:26",
+    "operacja": "858881f0-9964-470d-82d3-fbc6f3705b6f",
+    "asset": "90116615553055",
+    "moderacja": "Approved",
+    "use": true
   }
 }
