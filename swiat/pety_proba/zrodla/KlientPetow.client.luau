@@ -479,10 +479,13 @@ end
 -- modelu. Serwer okna (src/server/OknoPetow.server.luau) pisze go w atrybucie gracza PetAktywny2; tutaj idzie za
 -- graczem po drugiej stronie (lustrzane w_bok). To tylko obraz: premii, zapisu ani zagrody nie zmienia (pytanie 103).
 -- W bloku do … end, żeby nie dokładać zmiennych lokalnych skryptu (limit lokalnych).
+-- Karol 22.12 (THIRD PET z drzewka): pet z miejsca 3 (atrybut PetAktywny3) idzie środkiem, za tamtymi dwoma.
 local usunTowarzysza, aktualizujTowarzyszy
 do
-	local ATRYBUT_DRUGIEGO = "PetAktywny2"
+	local ATRYBUT_DRUGIEGO, ATRYBUT_TRZECIEGO = "PetAktywny2", "PetAktywny3"
+	local TYL_TRZECIEGO = 1.7 -- ile razy dalej za graczem niż dwa pierwsze
 	local drudzy = {} -- pet ze slotu 2 okna Pets (towarzysze = slot 1, jak dotąd)
+	local trzeci = {} -- pet z miejsca 3
 
 	local function usun(tablica, p: Player)
 		local t = tablica[p]
@@ -497,10 +500,13 @@ do
 	function usunTowarzysza(p: Player)
 		usun(towarzysze, p)
 		usun(drudzy, p)
+		usun(trzeci, p)
 	end
 
-	-- jeden pet jednego gracza: bok = po której stronie idzie; mozna = false chowa go (walka, scenka, za daleko)
-	local function krokTowarzysza(tablica, p: Player, petId: any, bok: number, hrp: any, hum: any, mozna: boolean, dt: number)
+	-- jeden pet jednego gracza: bok = po której stronie idzie, tyl = ile razy PP.w_tyl za graczem; mozna = false chowa go
+	-- (walka, scenka, za daleko)
+	local function krokTowarzysza(tablica, p: Player, petId: any, bok: number, tyl: number, hrp: any, hum: any, mozna: boolean,
+		dt: number)
 		local dane = if mozna then danePeta(petId) else nil
 		local t = tablica[p]
 		if t and (dane == nil or t.pet ~= petId) then
@@ -511,7 +517,7 @@ do
 			return
 		end
 		local cf = hrp.CFrame
-		local cel = (cf * CFrame.new(bok * ROZMIAR, 0, PP.w_tyl * ROZMIAR)).Position
+		local cel = (cf * CFrame.new(bok * ROZMIAR, 0, tyl * PP.w_tyl * ROZMIAR)).Position
 		local y = ziemia(cel) or (hrp.Position.Y - hum.HipHeight - hrp.Size.Y / 2)
 		cel = Vector3.new(cel.X, y + (PP.unoszenie[petId] or 0) * ROZMIAR, cel.Z)
 		if not t then
@@ -566,18 +572,22 @@ do
 			obecni[p] = true
 			local petId = p:GetAttribute(S.atrybut_aktywnego)
 			local drugiId = p:GetAttribute(ATRYBUT_DRUGIEGO)
+			local trzeciId = p:GetAttribute(ATRYBUT_TRZECIEGO)
 			local postac = p.Character
 			local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
 			local hum = postac and postac:FindFirstChildOfClass("Humanoid")
 			local mozna = hrp ~= nil and hum ~= nil and hum.Health > 0 and p:GetAttribute(AG.czeka) ~= true
 				and not ukryte and not (p == gracz and wylegaSie)
 				and (kamera == nil or (kamera.CFrame.Position - hrp.Position).Magnitude < PP.promien_widocznosci)
-			krokTowarzysza(towarzysze, p, petId, PP.w_bok, hrp, hum, mozna, dt)
-			-- drugi tylko obok pierwszego i tylko inny pet (atrybut pisze serwer okna — bywa chwilę nieaktualny)
-			krokTowarzysza(drudzy, p, if danePeta(petId) ~= nil and drugiId ~= petId then drugiId else nil,
-				-PP.w_bok, hrp, hum, mozna, dt)
+			krokTowarzysza(towarzysze, p, petId, PP.w_bok, 1, hrp, hum, mozna, dt)
+			-- dalsze tylko obok pierwszego i tylko inne pety (atrybuty pisze serwer okna — bywają chwilę nieaktualne)
+			local jestPierwszy = danePeta(petId) ~= nil
+			krokTowarzysza(drudzy, p, if jestPierwszy and drugiId ~= petId then drugiId else nil,
+				-PP.w_bok, 1, hrp, hum, mozna, dt)
+			krokTowarzysza(trzeci, p, if jestPierwszy and trzeciId ~= petId and trzeciId ~= drugiId then trzeciId else nil,
+				0, TYL_TRZECIEGO, hrp, hum, mozna, dt)
 		end
-		for _, tablica in { towarzysze, drudzy } do
+		for _, tablica in { towarzysze, drudzy, trzeci } do
 			for p in tablica do
 				if not obecni[p] then
 					usun(tablica, p)
@@ -595,6 +605,14 @@ local function napisWyklucia(info)
 	local p = L.pet(D, info.pet)
 	komunikat(string.format("%s: %s (%s) — %s", if info.nowy then T.wyklul else T.kopia,
 		p and p.nazwa or info.pet, r and r.nazwa or "", p and L.opisSkilla(D, p) or ""), kol, 4)
+	local b = info.blizniak -- Karol 22.12 (TWIN YOLK): darmowy drugi pet — osobny napis chwilę później
+	if type(b) == "table" and type(b.pet) == "string" then
+		task.delay(2.4, function()
+			local rb, pb = rzadkoscPeta(b.pet), L.pet(D, b.pet)
+			komunikat(string.format("%s %s (%s)", T.blizniak, pb and pb.nazwa or b.pet, rb and rb.nazwa or ""),
+				if rb then kolor(rb.kolor) else Color3.new(1, 1, 1), 4)
+		end)
+	end
 end
 
 -- Zakup ze scenki jajka w świecie (info.bezPokazu, 26.11.2026; scenka: src/client/JajkoKoroweClient.client.luau):

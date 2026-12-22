@@ -65,6 +65,7 @@ return {
 			Fioletowy = "rbxassetid://97047271133392",
 			Zloty = "rbxassetid://112669558000433",
 			Szary = "rbxassetid://121693116776382",
+			Czerwony = "rbxassetid://98225197811823", -- Karol 22.12 (ścieżki klas)
 			Obraz = { 512, 484 },
 			LicoGora = 0.0256,
 			LicoDol = 0.8436,
@@ -72,6 +73,8 @@ return {
 		ZakladkaZolta = "rbxassetid://107188908986624",
 		ZakladkaNiebieska = "rbxassetid://116012281434180",
 		Licznik = "rbxassetid://132979057329114",
+		-- groty strzałek mapy: 4 pola po 128 px (prawo, dół, lewo, góra), kolor przez ImageColor3 (tools/drzewko_sciezki_czesci.py)
+		Groty = "rbxassetid://76239741385295",
 	},
 	X = "rbxassetid://82090292590443",
 	-- okna Index i sklepu Robux: płyta okna w 4 kaflach i prostokąty w pikselach ekranu projektu 1920 × 1080;

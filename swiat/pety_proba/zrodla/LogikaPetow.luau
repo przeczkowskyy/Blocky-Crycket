@@ -14,12 +14,12 @@
 		opisCeny(D, jajko, tryb?)                 → „cena: 300 Rybek” albo „od 300 Rybek · rośnie z każdym jajkiem”
 		forma(formy, n), ileRybek(D, n, przypadek?) → „3 Rybki” (waluta Rybki = atrybut Gold, D-146; przypadek "m"
 		                                            mianownik — domyślnie, "b" biernik „Kup za 1 Rybkę”, "d" dopełniacz)
-		losuj(D, jajko, r, n?)                    → id peta (r ∈ [0, 1), jawne szanse po kolei; n = ukryty licznik
-		                                            litości, D-309 — nil = szanse bazowe)
+		losuj(D, jajko, r, n?, szczescie?, pewne?) → id peta (r ∈ [0, 1), szanse po kolei; n = ukryty licznik
+		                                            litości, D-309 — nil = bez niej; reszta jak szanseJajka)
 		litosc(D, jajko), szanseZLitoscia(D, jajko, n), licznikPo(D, jajko, n, pet), czystaLitosc(D, v)
 		                                          → ukryta litość na legendarnego peta (D-309, Karol 20.12.2026)
 		procent(szansa), opisSkilla(D, pet), premiaPeta(D, id), tekstBraku(D, brakuje, zloto, cena)
-		modPeta(D, id)                            → modyfikator bohatera od peta (Sygnaly/Modyfikatory stanu gracza)
+		modPeta(D, id, wiez?)                     → modyfikator bohatera od peta (Sygnaly/Modyfikatory stanu gracza)
 		wierszeSzans(D, jajko), wierszeZagrody(D, kopie, aktywny, stoja?), decyzja(D, stan)
 		zagroda — Rybki (25.11.2026, propozycja, liczby robocze): stawka(D, id), poziomZagrody(D, wydatki),
 		miejscaZagrody(D, poziom), cenaUlepszenia(D, poziom) (nil = najwyższy), czystyWybor(D, wybor) (nil = najrzadsze),
@@ -31,6 +31,10 @@
 		D-286 (16.12.2026): mnoznikGwiazdek(D, n), czysteGwiazdki(D, v, kopie?), polaczenie(D, kopie, gwiazdki, id) (D-292: + cena), cenaLaczenia(D, id, n),
 		limitOffline(D, dodatek), offline(D, widziany, teraz, s, maksH) → ile, sekund; przychodS i stanZagrody biorą
 		gwiazdki jako ostatni argument (mnożą Rybki z zagrody)
+		22.12.2026 (Karol: użyteczniejsze jajka; węzły PETS drzewka): szanseJajka(D, jajko, n, szczescie, pewne) — LUCKY
+		EGGS i LUCKY NEST, coGniazdo(D, poziom), jajkoPewne(D, g, poziom), gniazdoPo(D, g, poziom), czysteGniazdo(D, v),
+		blizniak(D, r, procent) — TWIN YOLK, czystaDruzyna(D, v) — pety z dalszych miejsc drużyny; modPeta(…, wiez) — PET
+		BOND, polaczenie(…, rabat) — MERGE DEAL
 		rowne(a, b), sprawdzPrzypadki(D) → ok, n, bledy
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -174,12 +178,13 @@ function L.opisCeny(D, j, tryb): string
 	return string.format(T.cena_tablica, L.ileRybek(D, L.cena(D, j, 0, t)))
 end
 
--- n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — nil albo 0 = szanse bazowe
-function L.losuj(D, j, r, n): string
+-- n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — nil albo 0 = szanse bazowe;
+-- szczescie (%) i pewne — węzły jajek z drzewka (szanseJajka)
+function L.losuj(D, j, r, n, szczescie, pewne): string
 	if not liczba(r) or r < 0 then
 		r = 0
 	end
-	local szanse = if n == nil then j.szanse else L.szanseZLitoscia(D, j, n)
+	local szanse = L.szanseJajka(D, j, n, szczescie, pewne)
 	local suma = 0
 	for _, s in szanse do
 		suma += s.szansa
@@ -200,15 +205,17 @@ end
 -- szanse jajka po n otwarciach bez peta litości (legendarnego). Do n < od — szanse bazowe (te pokazuje gra); od n ≥ od
 -- szansa peta litości rośnie o krok × (n − od + 1), najwyżej do 1, a dodane punkty schodzą z najczęstszej rzadkości
 -- (przy równych — wcześniejszej w puli), gdy jej zabraknie — z następnej. n śmieci / ujemne = 0. Gracz tego nie widzi.
-function L.szanseZLitoscia(D, j, n)
+-- szanse (22.12.2026) = szanse po węzłach drzewka, bez nich bazowe
+function L.szanseZLitoscia(D, j, n, szanse)
+	local baza = szanse or j.szanse
 	local Li = L.litosc(D, j)
 	local m = if calkowitaNieujemna(n) then n else 0
 	if Li == nil or m < Li.od then
-		return j.szanse
+		return baza
 	end
 	local w = {}
 	local cel = nil
-	for _, s in j.szanse do
+	for _, s in baza do
 		local k = { pet = s.pet, szansa = s.szansa }
 		table.insert(w, k)
 		if s.pet == Li.pet then
@@ -216,7 +223,7 @@ function L.szanseZLitoscia(D, j, n)
 		end
 	end
 	if cel == nil then
-		return j.szanse
+		return baza
 	end
 	local dodaj = math.min(Li.krok * (m - Li.od + 1), 1 - cel.szansa)
 	cel.szansa = cel.szansa + dodaj
@@ -260,6 +267,136 @@ function L.czystaLitosc(D, v)
 		local Li = if j then L.litosc(D, j) else nil
 		if Li ~= nil and calkowitaNieujemna(n) and n >= 1 then
 			w[k] = math.min(n, Li.maks)
+		end
+	end
+	return w
+end
+
+------------------------------------------------------------------ węzły jajek z drzewka (22.12.2026, Karol)
+-- numer rzadkości peta (1 = najczęstsza), 0 = nieznany
+local function nrPeta(D, id): number
+	local p = L.pet(D, id)
+	for i, r in D.rzadkosci do
+		if p and r.id == p.rzadkosc then
+			return i
+		end
+	end
+	return 0
+end
+
+-- pet od rzadkości D.drzewko.gniazdo_od w górę („Rare or better”)
+local function lepszy(D, id): boolean
+	local prog = 0
+	for i, r in D.rzadkosci do
+		if r.id == D.drzewko.gniazdo_od then
+			prog = i
+		end
+	end
+	return nrPeta(D, id) >= prog
+end
+
+-- szanse jajka dla gracza: LUCKY EGGS (szczescie %: każda szansa peta „Rare or better” × (1 + szczescie / 100), dodane
+-- punkty schodzą z najczęstszego peta poniżej, potem z następnego), potem LUCKY NEST (pewne = true: tylko pety „Rare or
+-- better”, w tych samych proporcjach), na końcu ukryta litość (n; nil = bez niej — tak liczy je karta jajka)
+function L.szanseJajka(D, j, n, szczescie, pewne)
+	local sz = if liczba(szczescie) and szczescie > 0 then math.min(szczescie, D.drzewko.szczescie_maks) else 0
+	if sz <= 0 and pewne ~= true then
+		return L.szanseZLitoscia(D, j, n)
+	end
+	local w = {}
+	local dobre, slabe = 0, 0
+	for _, s in j.szanse do
+		table.insert(w, { pet = s.pet, szansa = s.szansa })
+		if lepszy(D, s.pet) then
+			dobre += s.szansa
+		else
+			slabe += s.szansa
+		end
+	end
+	if dobre <= 0 then
+		return L.szanseZLitoscia(D, j, n)
+	end
+	if pewne == true then
+		for _, s in w do
+			s.szansa = if lepszy(D, s.pet) then s.szansa / dobre else 0
+		end
+		return L.szanseZLitoscia(D, j, n, w)
+	end
+	local dodaj = math.min(dobre * sz / 100, slabe)
+	local razy = 1 + dodaj / dobre
+	for _, s in w do
+		if lepszy(D, s.pet) then
+			s.szansa = s.szansa * razy
+		end
+	end
+	while dodaj > 0 do
+		local naj = nil
+		for _, s in w do
+			if not lepszy(D, s.pet) and s.szansa > 0 and (naj == nil or s.szansa > naj.szansa) then
+				naj = s
+			end
+		end
+		if naj == nil then
+			break
+		end
+		local z = math.min(dodaj, naj.szansa)
+		naj.szansa = naj.szansa - z
+		dodaj = dodaj - z
+	end
+	return L.szanseZLitoscia(D, j, n, w)
+end
+
+-- LUCKY NEST: co które jajko jest pewne przy poziomie węzła (nil = bez węzła)
+function L.coGniazdo(D, poziom): number?
+	local G = D.drzewko.gniazdo_co
+	if not (liczba(poziom) and math.floor(poziom) == poziom) or poziom < 1 then
+		return nil
+	end
+	return G[math.min(poziom, #G)]
+end
+
+-- g = ile jajek od ostatniego pewnego; czy następne jest pewne
+function L.jajkoPewne(D, g, poziom): boolean
+	local co = L.coGniazdo(D, poziom)
+	return co ~= nil and (if calkowitaNieujemna(g) then g else 0) + 1 >= co
+end
+
+-- licznik gniazda po otwarciu jajka: bez węzła nie rośnie, po pewnym jajku wraca do 0
+function L.gniazdoPo(D, g, poziom): number
+	if L.coGniazdo(D, poziom) == nil or L.jajkoPewne(D, g, poziom) then
+		return 0
+	end
+	return (if calkowitaNieujemna(g) then g else 0) + 1
+end
+
+-- licznik gniazda z pakietu zapisu: liczba całkowita 0..(najrzadsze gniazdo − 1); stare zapisy bez pola i śmieci = 0
+function L.czysteGniazdo(D, v): number
+	return if calkowitaNieujemna(v) then math.min(v, D.drzewko.gniazdo_co[1] - 1) else 0
+end
+
+-- TWIN YOLK: czy jajko daje darmowego drugiego peta (r ∈ [0, 1), procent z drzewka)
+function L.blizniak(D, r, procent): boolean
+	local p = if liczba(procent) and procent > 0 then math.min(procent, D.drzewko.blizniak_maks) else 0
+	return liczba(r) and r >= 0 and r < p / 100
+end
+
+-- pety z dalszych miejsc drużyny (2, 3…) z zapisu albo okna: znane, bez powtórzeń, najwyżej limity.pety_dodatkowe
+function L.czystaDruzyna(D, v)
+	local w = {}
+	if type(v) ~= "table" then
+		return w
+	end
+	for _, id in v do
+		if type(id) == "string" and #w < D.limity.pety_dodatkowe and L.pet(D, id) ~= nil then
+			local jest = false
+			for _, x in w do
+				if x == id then
+					jest = true
+				end
+			end
+			if not jest then
+				table.insert(w, id)
+			end
 		end
 	end
 	return w
@@ -360,25 +497,27 @@ local function niepusta(t): boolean
 	return false
 end
 
--- modyfikator bohatera dla StanGracza/Sygnaly/Modyfikatory (źródło "pety"): procent, lup, pasywki żywiołu
-function L.modPeta(D, id)
+-- modyfikator bohatera dla StanGracza/Sygnaly/Modyfikatory (źródło "pety"): procent, lup, pasywki żywiołu; wiez (%) =
+-- PET BOND z drzewka (22.12.2026): mocniejsze procent i lup, żywioł bez zmian
+function L.modPeta(D, id, wiez)
 	local p = L.pet(D, id)
 	if not p then
 		return nil
 	end
 	local m = p.skill.mod
+	local razy = 1 + (if liczba(wiez) and wiez > 0 then math.min(wiez, D.drzewko.wiez_maks) else 0) / 100
 	local w = {}
 	if niepusta(m.procent) then
 		local t = {}
 		for k, v in m.procent do
-			t[k] = v
+			t[k] = v * razy
 		end
 		w.procent = t
 	end
 	if niepusta(m.lup) then
 		local t = {}
 		for k, v in m.lup do
-			t[k] = v
+			t[k] = v * razy
 		end
 		w.lup = t
 	end
@@ -732,8 +871,9 @@ function L.cenaLaczenia(D, id, n): number
 end
 
 -- łączenie: trzy kopie gatunku → +1 gwiazdka; { ok, powod (ok | nie_masz | maks | za_malo), zabrac, gwiazdki, potrzeba,
--- cena } — cena (D-292): Rybki za następną gwiazdkę (też przy za_malo), przy nie_masz i maks 0; Rybki pobiera StanGracza
-function L.polaczenie(D, kopie, gwiazdki, id)
+-- cena } — cena (D-292): Rybki za następną gwiazdkę (też przy za_malo), przy nie_masz i maks 0; Rybki pobiera StanGracza;
+-- rabat (%) = MERGE DEAL z drzewka (22.12.2026)
+function L.polaczenie(D, kopie, gwiazdki, id, rabat)
 	local G = D.zagroda.gwiazdki
 	local potrzeba = G.kopii_na_krok
 	if type(id) ~= "string" or L.pet(D, id) == nil then
@@ -749,6 +889,10 @@ function L.polaczenie(D, kopie, gwiazdki, id)
 		return { ok = false, powod = "maks", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba, cena = 0 }
 	end
 	local cena = L.cenaLaczenia(D, id, gw + 1)
+	local ra = if liczba(rabat) and rabat > 0 then math.min(rabat, D.drzewko.rabat_laczenia_maks) else 0
+	if ra > 0 and cena > 0 then
+		cena = math.max(1, math.floor(cena * (100 - ra) / 100 + 0.5))
+	end
 	if ma < potrzeba then
 		return { ok = false, powod = "za_malo", zabrac = 0, gwiazdki = gw, potrzeba = potrzeba, cena = cena }
 	end
@@ -1063,6 +1207,28 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, c in P.polaczenie or {} do
 		sprawdz("polaczenie", i, L.rowne(L.polaczenie(D, c.kopie, c.gw, c.pet), c.wynik))
+	end
+	-- 22.12.2026 (Karol): węzły jajek i drużyny z drzewka
+	for i, c in P.szanse_jajka or {} do
+		local j = L.jajko(D, c.jajko)
+		sprawdz("szanse_jajka", i, L.rowne(L.szanseJajka(D, j, c.n, c.szcz, c.pewne), c.wynik)
+			and L.losuj(D, j, c.r, c.n, c.szcz, c.pewne) == c.pet)
+	end
+	for i, c in P.gniazdo or {} do
+		sprawdz("gniazdo", i, L.coGniazdo(D, c.poziom) == c.co and L.jajkoPewne(D, c.g, c.poziom) == c.pewne
+			and L.gniazdoPo(D, c.g, c.poziom) == c.po and L.czysteGniazdo(D, c.g) == c.czyste)
+	end
+	for i, c in P.blizniak or {} do
+		sprawdz("blizniak", i, L.blizniak(D, c.r, c.p) == c.wynik)
+	end
+	for i, c in P.czysta_druzyna or {} do
+		sprawdz("czysta_druzyna", i, L.rowne(L.czystaDruzyna(D, c.v), c.wynik))
+	end
+	for i, c in P.mod_wiezi or {} do
+		sprawdz("mod_wiezi", i, L.rowne(L.modPeta(D, c.pet, c.wiez), c.wynik))
+	end
+	for i, c in P.polaczenie_rabat or {} do
+		sprawdz("polaczenie_rabat", i, L.rowne(L.polaczenie(D, c.kopie, c.gw, c.pet, c.rabat), c.wynik))
 	end
 	local wyd3 = {}
 	wyd3[D.zagroda.cel_ulepszenia] = 3

@@ -34,6 +34,27 @@ return {
 		zwiadowca = { "uderzenie_z_gory", "zatruta_strzala", "skupienie" },
 		mag = { "kula_ognia", "lodowy_pocisk", "bariera" },
 	},
+	umiejetnosci_drzewka = {
+		wojownik = {
+			"ciecie",
+			"miazdzacy_cios",
+			"kamienna_skora",
+			"dzikie_pazury",
+			"cios_tarcza",
+			"ostrze_niebios",
+			"mlot_swiatla",
+		},
+		zwiadowca = { "uderzenie_z_gory", "zatruta_strzala", "skupienie", "krok_cienia", "sidla", "taniec_cieni", "ulewa_strzal" },
+		mag = {
+			"kula_ognia",
+			"lodowy_pocisk",
+			"bariera",
+			"klatwa",
+			"lancuch_blyskawic",
+			"czarna_dziura",
+			"spadajaca_gwiazda",
+		},
+	},
 	tarcza = { wojownik = true },
 	atrybuty_statystyk = {
 		sila = "Strength",
@@ -3110,5 +3131,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 10000, 4, "ok" } },
 		},
 	},
-	skrot = "d15eef7e4324",
+	skrot = "edbbf6b574a3",
 }

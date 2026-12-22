@@ -807,7 +807,7 @@ def main():
                 time.sleep(2.0)
                 sv = serwer()
                 punkt("P08", skok_jajko and sv.get("krok") == "zagroda" and (sv.get("pety") or 0) > (sv0.get("pety") or 0)
-                      and (sv0.get("zloto") or 0) - (sv.get("zloto") or 0) == CENY["jajko"],
+                      and 0 <= CENY["jajko"] - (sv0.get("zloto") or 0) + (sv.get("zloto") or 0) <= 3,  # pet w zagrodzie już zarabia
                       "przejście %s (%.1f st od jajka); pety %s → %s; krok %s; Rybki przed %s, po %s"
                       % (sk, odl(pz, c), sv0.get("pety"), sv.get("pety"), sv.get("krok"), sv0.get("zloto"), sv.get("zloto")))
                 # P09 zagroda (Karol 17.12.2026: „pokaż, jak się zakłada, i tyle… ruch muszką”): bez przeniesienia i bez

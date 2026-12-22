@@ -406,7 +406,8 @@ class TestModeli(unittest.TestCase):
         self.assertEqual(set(D["wyklucie"]), {"_opis", "blokada_s"})
         # haczyk zakupu, z którego korzysta scenka Pawła, jest na miejscu (z opcją bezPokazu)
         scenka = czytaj(REPO, "src", "server", "JajkoKorowe.server.luau")
-        self.assertIn('haczyk:Invoke("kup", gracz, st.id, { bezPokazu = true })', scenka)
+        self.assertTrue(re.search(r'haczyk:Invoke\("kup", gracz, st\.id, \{ bezPokazu = true', scenka),
+                        "scenka jajka kupuje haczykiem serwera petów, bez pokazu")
         self.assertIn('polecenie == "kup"', s)
         self.assertIn("opcje.bezPokazu == true", s)
 
@@ -805,6 +806,84 @@ class TestLuau(unittest.TestCase):
             v = {k: los.choice([0, 1, 7, 80, 2.5, -1, "3", 10 ** 8]) for k in ids if los.random() < 0.6}
             self.assertEqual(self.wolaj("czystaLitosc", self.Dl, v)[0] or {}, LP.czysta_litosc(D, v), v)
 
+    def test_3p_wezly_jajek_i_druzyny_luau_jak_python(self):
+        """22.12.2026 (Karol): LUCKY EGGS, LUCKY NEST, TWIN YOLK, PET BOND, MERGE DEAL i zapis drużyny — Luau = Python;
+        szanse zawsze sumują się do 1 i nigdy nie są gorsze dla rzadszych petów niż bez drzewka."""
+        los = random.Random(2212)
+        sz = (None, 0, 10, 25, 50, 75, 100, 400, -5, "50")
+        for i, jp in enumerate(D["jajka"]):
+            j = self.Dl.get("jajka").get(float(i + 1))
+            od = LP.litosc(D, jp)["od"]
+            for _ in range(250):
+                n = los.choice([None, 0, los.randint(0, od - 1), od, od + 20, 10 ** 6])
+                s, pewne, r = los.choice(sz), los.choice([None, True, False]), los.random()
+                wl = self.wolaj("szanseJajka", self.Dl, j, n, s, pewne)[0]
+                wp = LP.szanse_jajka(D, jp, n, s, pewne)
+                self.assertEqual([a["pet"] for a in wl], [b["pet"] for b in wp])
+                for a, b in zip(wl, wp):
+                    self.assertAlmostEqual(a["szansa"], b["szansa"], places=12, msg=(jp["id"], n, s, pewne))
+                self.assertAlmostEqual(sum(b["szansa"] for b in wp), 1.0, places=9)
+                for b, baza in zip(wp, jp["szanse"]):
+                    self.assertGreaterEqual(b["szansa"], -1e-12)
+                    if LP.lepszy(D, b["pet"]) and n in (None, 0):
+                        self.assertGreaterEqual(b["szansa"], baza["szansa"] - 1e-12)
+                    elif pewne is True and not LP.lepszy(D, b["pet"]):
+                        self.assertEqual(b["szansa"], 0)
+                pid = self.wolaj("losuj", self.Dl, j, r, n, s, pewne)[0]
+                self.assertEqual(pid, LP.losuj(D, jp, r, n, s, pewne), (r, n, s, pewne))
+                if pewne is True:
+                    self.assertTrue(LP.lepszy(D, pid))
+        for g in (None, 0, 1, 3, 4, 5, 6, 7, 40, -1, 2.5, "3"):
+            self.assertEqual(self.wolaj("czysteGniazdo", self.Dl, g)[0], LP.czyste_gniazdo(D, g))
+            for poz in (None, 0, 1, 2, 3, 9, 1.5, "1"):
+                self.assertEqual(self.wolaj("jajkoPewne", self.Dl, g, poz)[0], LP.jajko_pewne(D, g, poz), (g, poz))
+                self.assertEqual(self.wolaj("gniazdoPo", self.Dl, g, poz)[0], LP.gniazdo_po(D, g, poz), (g, poz))
+        # pewne jest dokładnie co N-te jajko
+        for poz, co in enumerate(D["drzewko"]["gniazdo_co"], 1):
+            g, pewne = 0, []
+            for nr in range(1, 4 * co + 1):
+                if LP.jajko_pewne(D, g, poz):
+                    pewne.append(nr)
+                g = LP.gniazdo_po(D, g, poz)
+            self.assertEqual(pewne, [co, 2 * co, 3 * co, 4 * co])
+        for _ in range(200):
+            r, q = los.choice([los.random(), 0, None]), los.choice([None, 0, 4, 20, 100, -3, "20"])
+            self.assertEqual(self.wolaj("blizniak", self.Dl, r, q)[0], LP.blizniak(D, r, q), (r, q))
+        ids = [p["id"] for p in U["pety"]] + ["obcy", 7]
+        for _ in range(100):
+            v = [los.choice(ids) for _ in range(los.randint(0, 5))]
+            wl = self.wolaj("czystaDruzyna", self.Dl, v)[0]
+            self.assertEqual(wl if wl != {} else [], LP.czysta_druzyna(D, v), v)
+            pid, q = los.choice(ids[:-2]), los.choice([None, 0, 5, 40, 1000, -10])
+            wl, wp = self.wolaj("modPeta", self.Dl, pid, q)[0], LP.mod_peta(D, pid, q)
+            for k in ("procent", "lup"):
+                self.assertEqual(sorted((wl.get(k) or {})), sorted((wp.get(k) or {})))
+                for a in wp.get(k) or {}:
+                    self.assertAlmostEqual(wl[k][a], wp[k][a], places=12)
+            self.assertEqual((wl.get("pasywki"), wl.get("zaklecie")), (wp.get("pasywki"), wp.get("zaklecie")))
+            q = los.choice([None, 0, 8, 16, 40, 99, "8"])
+            self.assertEqual(self.wolaj("polaczenie", self.Dl, {pid: 3}, {}, pid, q)[0],
+                             LP.polaczenie(D, {pid: 3}, {}, pid, q), (pid, q))
+
+    def test_3q_liczby_drzewka_te_same(self):
+        """Liczby węzłów PETS w grze (src/shared/SkillTreeData.luau) i w danych petów są te same, a limity danych
+        mieszczą pełne poziomy węzłów."""
+        t = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
+        m = re.search(r"SkillTreeData\.EGG_NEST = \{([^}]*)\}", t)
+        self.assertEqual([int(x) for x in m.group(1).split(",")], D["drzewko"]["gniazdo_co"])
+        DR = D["drzewko"]
+        for stat, maks in (("EggLuck", DR["szczescie_maks"]), ("EggTwin", DR["blizniak_maks"]), ("PetBond", DR["wiez_maks"]),
+                           ("MergeDeal", DR["rabat_laczenia_maks"]), ("EggDiscount", DR["rabat_maks"]),
+                           ("FishIncome", DR["premia_maks"])):
+            self.assertIn('"ST_%s"' % stat, json.dumps(DR), stat)
+            wezly = [w for w in re.findall(r"\{[^{}]*\}", t) if 'stat = "%s"' % stat in w]
+            self.assertTrue(wezly, stat)
+            suma = 0
+            for w in wezly:
+                na, poz = re.search(r"\bper = ([0-9.]+)", w), re.search(r"\bmax = ([0-9]+)", w)
+                suma += float(na.group(1)) * int(poz.group(1))
+            self.assertLessEqual(suma, maks, stat)
+
     def test_3f_zagroda_jak_python(self):
         los = random.Random(9)
         ids = [p["id"] for p in U["pety"]] + ["obcy"]
@@ -1115,6 +1194,105 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual(self.hak("litosc", self.gracz.t), {las["id"]: 80})
         # stan dla okien (haczyk "stan") nie zdradza licznika
         self.assertNotIn("litosc", self.hak("stan", self.gracz.t))
+        self.assertEqual([x for x in self.sw.ostrzezenia if "zgodno" not in x], [])
+
+    def test_5t_wezly_jajek_i_druzyny_na_prawdziwym_serwerze(self):
+        """22.12.2026 (Karol): LUCKY EGGS, LUCKY NEST, TWIN YOLK, PET BOND, MERGE DEAL i zapis drużyny w prawdziwym
+        SerwerPetow + SerwerStanu: szanse na karcie = szanse losowania, co 8. jajko pewne, licznik i drużyna w pakiecie
+        zapisu, bliźniak za darmo i bez licznika ceny, mocniejsza premia od razu, tańsze łączenie."""
+        DR, las = D["drzewko"], D["jajka"][0]
+        c = las["cena"]["stala"]
+        self.uruchom(zloto=c * 60)
+
+        def pakiet():
+            w = self.sw.wolaj(self.inne["DanePakietu"].t.get("OnInvoke"), "czytaj", self.gracz.t,
+                              D["zagroda"]["pakiet_danych"])
+            return (LM.z_luau(w[0]) if w and w[0] is not None else None) or {}
+
+        def kup(r, **opcje):
+            w = self.hak("kup", self.gracz.t, las["id"], dict(opcje, r=r, bezPokazu=True))
+            self.hak("zwolnij", self.gracz.t)
+            return w
+
+        def karta():
+            return self.hak("szanse", self.gracz.t, las["id"])
+
+        # bez drzewka: szanse bazowe, bez gniazda, licznik gniazda stoi, bliźniaka nie ma
+        k = karta()
+        self.assertEqual([s["szansa"] for s in k["szanse"]], [s["szansa"] for s in las["szanse"]])
+        self.assertEqual((k["szczescie"], k.get("gniazdo"), k["blizniak"]), (0, None, 0))
+        self.assertIsNone(kup(0.1, blizniak=True).get("blizniak"))
+        self.assertNotIn("gniazdo", pakiet())
+        self.assertIsNone(self.hak("szanse", self.gracz.t, "jajko_smoka"))
+        # LUCKY EGGS: los, który bez szczęścia daje pospolitego, ze szczęściem 100% daje lepszego; karta mówi to samo
+        self.gracz.ustaw(DR["atrybut_szczescia"], 100)
+        k = karta()
+        for a, b in zip(k["szanse"], LP.szanse_jajka(D, las, None, 100)):
+            self.assertAlmostEqual(a["szansa"], b["szansa"])
+        self.assertEqual((LP.losuj(D, las, 0.45), kup(0.45)["pet"]), ("zoledziak", LP.losuj(D, las, 0.45, 0, 100)))
+        self.assertNotEqual(LP.losuj(D, las, 0.45, 0, 100), "zoledziak")
+        self.gracz.ustaw(DR["atrybut_szczescia"], None)
+        # LUCKY NEST 1: siedem zwykłych jajek i ósme pewne (r = 0 daje Rare zamiast Common); licznik w zapisie
+        self.gracz.ustaw(DR["atrybut_gniazda"], 1)
+        co = DR["gniazdo_co"][0]
+        for nr in range(1, co):
+            self.assertEqual(karta()["gniazdo"], {"za": co - nr + 1, "co": co})
+            self.assertEqual(kup(0.0)["pet"], "zoledziak", nr)
+            self.assertEqual(pakiet()["gniazdo"], nr)
+        k = karta()
+        self.assertEqual(k["gniazdo"], {"za": 1, "co": co})
+        self.assertEqual([s["szansa"] for s in k["szanse"]][:2], [0, 0])
+        # po ponownym wczytaniu profilu licznik wraca z pakietu
+        self.gracz.ustaw("StanGraczaWczytany", False)
+        self.gracz.ustaw("StanGraczaWczytany", True)
+        self.assertEqual(karta()["gniazdo"]["za"], 1)
+        self.assertEqual(kup(0.0)["pet"], "lisciolis")
+        self.assertNotIn("gniazdo", pakiet())
+        self.assertEqual(karta()["gniazdo"]["za"], co)
+        self.gracz.ustaw(DR["atrybut_gniazda"], None)
+        # TWIN YOLK 50% (limit danych): z czterdziestu jajek trochę bliźniaków; za darmo, licznik ceny tylko za kupione
+        self.gracz.ustaw(DR["atrybut_blizniaka"], DR["blizniak_maks"])
+        zl, kupione0, pety0 = self.atr("Gold"), self.atr(las["atrybuty"]["kupione"]), self.atr("PetyLiczba")
+        self.assertIsNone(kup(0.1).get("blizniak"), "bez zgody scenki (brak miejsca) nie ma bliźniaka")
+        blizniakow = 0
+        for _ in range(39):
+            w = kup(0.1, blizniak=True)
+            self.assertTrue(w["ok"], w)
+            if w.get("blizniak"):
+                blizniakow += 1
+                self.assertGreaterEqual(w["blizniak"]["kopie"], 1)
+        self.assertTrue(10 <= blizniakow <= 30, blizniakow)
+        self.assertEqual(zl - self.atr("Gold"), 40 * c)
+        self.assertEqual(self.atr(las["atrybuty"]["kupione"]) - kupione0, 40)
+        kopie = self.hak("stan", self.gracz.t)["pety"]["kopie"]
+        self.assertEqual(sum(kopie.values()), 1 + 1 + co + 40 + blizniakow)
+        self.assertEqual(self.kp.atrybuty["LicznikBlizniakow"], blizniakow)
+        self.assertGreaterEqual(self.atr("PetyLiczba"), pety0)
+        # PET BOND: premia założonego peta mocniejsza od razu po zakupie węzła
+        # (bez premii początkującego: +300% Zręczności samo sięga limitu sumy, więc premii peta nie byłoby widać)
+        self.kstan.ustaw("SzczesciePoczatkujacego", False)
+        self.assertTrue(self.hak("wybierz", self.gracz.t, "lisciolis", True)["ok"])
+
+        def premia():
+            return self.hak("stan", self.gracz.t)["modyfikatory"]["procent"]["Dexterity"]
+        baza = premia()
+        self.gracz.ustaw(DR["atrybut_wiezi"], 40)
+        self.assertAlmostEqual(premia() - baza, LP.pet(D, "lisciolis")["skill"]["mod"]["procent"]["Dexterity"] * 0.4)
+        # MERGE DEAL: cena łączenia po rabacie
+        self.gracz.ustaw("Gold", 100000)
+        self.gracz.ustaw(DR["atrybut_laczenia"], 40)
+        cena = LP.cena_laczenia(D, "zoledziak", 1)
+        self.assertTrue(self.hak("polacz", self.gracz.t, "zoledziak")["ok"])
+        self.assertEqual(100000 - self.atr("Gold"), int(math.floor(cena * 0.6 + 0.5)))
+        # drużyna z okna Pets: zapis, czyszczenie, powrót po wczytaniu profilu, inne pola pakietu zostają
+        self.assertEqual(self.hak("druzyna", self.gracz.t), {"wczytany": True, "pety": {}})
+        w = self.hak("druzyna", self.gracz.t, ["zoledziak", "obcy", "zoledziak", "mchowy_slimak", "swietlikowka"])
+        self.assertEqual(w, {"wczytany": True, "pety": ["zoledziak", "mchowy_slimak"]})
+        self.assertEqual((pakiet()["druzyna"], pakiet()["gwiazdki"]), (["zoledziak", "mchowy_slimak"], {"zoledziak": 1}))
+        self.gracz.ustaw("StanGraczaWczytany", False)
+        self.assertFalse(self.hak("druzyna", self.gracz.t)["wczytany"])
+        self.gracz.ustaw("StanGraczaWczytany", True)
+        self.assertEqual(self.hak("druzyna", self.gracz.t)["pety"], ["zoledziak", "mchowy_slimak"])
         self.assertEqual([x for x in self.sw.ostrzezenia if "zgodno" not in x], [])
 
     def test_5c0_cena_stala(self):

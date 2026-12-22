@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 7f2758bf6724).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 6a17f3182d97).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -620,9 +620,9 @@ return {
 				{
 					okno = "SkillTree",
 					szukaj = {
-						nazwa = "TabPlayer",
+						nazwa = "TabClass",
 					},
-					napis = "OPEN PLAYER",
+					napis = "OPEN YOUR CLASS",
 				},
 				{
 					okno = "",
@@ -2585,5 +2585,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "7f2758bf6724",
+	skrot = "6a17f3182d97",
 }

@@ -308,7 +308,8 @@ USTAWIENIA = {
                  "szukaj": {"wezel": "Player_Slot1", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK A SLOT"},
                 {"okno": "SkillTree", "warunek": "wezel_nie_kupiony", "wezel": "klasa",
                  "szukaj": {"wezel": "klasa", "dziecko": "Hit"}, "napis": "HOLD TO UNLOCK A SKILL"},
-                {"okno": "SkillTree", "szukaj": {"nazwa": "TabPlayer"}, "napis": "OPEN PLAYER"},  # D-292: okno na innej zakładce
+                # D-292: okno na innej zakładce; Karol 22.12 (ścieżki klas): sloty i umiejętności leżą w zakładce CLASS
+                {"okno": "SkillTree", "szukaj": {"nazwa": "TabClass"}, "napis": "OPEN YOUR CLASS"},
                 {"okno": "", "szukaj": {"hud": "Skills"}, "napis": "OPEN SKILLS"},
             ],
             # tablica questów (OknoQuestowClient Pawła): po drzewku daily „STUDENT” bywa gotowy — wtedy najpierw CLAIM

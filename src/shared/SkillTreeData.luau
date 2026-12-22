@@ -1,16 +1,27 @@
 --!strict
 -- Dane drzewka umiejętności (ReplicatedStorage.Shared.SkillTreeData) — wspólne dla serwera i klienta.
 -- Projekt: B&C/UI/Okno drzewka umiejętności.md, zasady: B&C/Gra/Drzewko umiejętności postaci.md
--- (D-055, D-056, D-057: węzły za Diamenty; D-204: układ heksagonalny, Paweł 30.11.2026). LICZBY SĄ ROBOCZE.
+-- (D-055, D-056, D-057: węzły za Diamenty). LICZBY SĄ ROBOCZE.
 --
--- Mapa: plaster miodu z heksów „płaskim bokiem do góry”. Węzeł ma współrzędne osiowe (q, r); sąsiedzi:
--- (0,-1) góra, (1,-1) prawo-góra, (1,0) prawo-dół, (0,1) dół, (-1,1) lewo-dół, (-1,0) lewo-góra.
--- Środek zakładki = węzeł startowy (0, 0). Węzeł odblokowuje się, gdy jego `parent` ma poziom >= 1.
--- x, y = środek heksa w jednostkach promienia heksa (klient mnoży przez piksele).
+-- Karol 22.12.2026 („trzeba wybrać daną ścieżkę na danej klasie”): trzy zakładki — CLASS
+-- (umiejętności klasy i rozwidlenie na dwie ścieżki), HERO (walka, łup, tempo walk), PETS (jajka, pety, zagroda).
+-- Węzły leżą na siatce kolumn i rzędów zakładki (kol, rzad — ułamki dozwolone), a drogę pokazują linie ze strzałkami od
+-- rodzica do węzła; do 22.12 był to ciasny plaster (q, r). Wszystkie heksy widać od razu, zakrytych „?” już nie ma.
+-- x, y = środek heksa w jednostkach promienia siatki (klient mnoży przez R = 0,535 szerokości kafla).
+--
+-- Ścieżki (PATHS): każda klasa ma dwie. Karol 22.12 wieczorem („dajmy jednak możliwość zmiany ścieżki, po co ograniczać,
+-- ale za to w oba musi gracz inwestować”): gracz może otworzyć obie, każdą za osobne Diamenty. Umiejętności (gałąź
+-- Skills) z obu ścieżek miesza w slotach dowolnie; heksy stałe (gałąź Path: start `fork`, mistrzostwo, moc końcowa `full`)
+-- działają tylko z jednej, aktywnej ścieżki (activePath) — zmiana za darmo w każdej chwili, liczy się od następnej walki.
+-- Kolejne umiejętności ścieżki otwierają kolejni Strażnicy (REQUIRES), żeby każda kraina dawała coś nowego.
+-- Góry i dalej (D-325, Karol 22.12): czwarta umiejętność ścieżki po Strażniku Pustyni, super-umiejętność ścieżki (raz na
+-- walkę, bez many, gdy przeciwnik ma mniej niż połowę życia) za mocą końcową i heks TWO PATHS (`both`) po Strażniku Gór:
+-- heksy stałe obu ścieżek działają naraz.
+-- Siła ścieżek: tools/walka/sciezki_sila.py; na ile starcza drzewko: tools/walka/drzewko_dlugosc.py.
+--
 -- Stan gracza: atrybut "SkillTree" (JSON {id = poziom}); premie: atrybuty "ST_<stat>" (suma), liczy je serwer.
--- `soon = true`: węzeł widać, ale nie da się go kupić — jego działanie czeka na inny system (lista w notatce UI).
--- `hidden = true` (lista HIDDEN): węzeł zostaje w danych (id, zapis), ale okno go nie rysuje i nie da się go kupić
--- (D-276 C, Paweł 14.12: LUCKY EGGS, AUTO HATCH, PET SLOT, BIGGER PEN schowane z zakładki PETS).
+-- Id węzła (klucz zapisu) = przedrostek „Player_” / „Pets_” + nazwa — nie zależy od zakładki, w której węzeł leży.
+-- `soon = true`: węzeł widać, ale nie da się go kupić. `hidden = true`: w danych, ale poza oknem i sprzedażą.
 
 local SkillTreeData = {}
 
@@ -19,168 +30,350 @@ export type Node = {
 	tab: string,
 	branch: string?,
 	parent: string?,
-	q: number,
-	r: number,
 	x: number,
 	y: number,
-	depth: number,
+	depth: number, -- długość drogi od węzła startowego (cena węzła bez wpisu w PRICE)
 	icon: string,
 	name: string,
+	cap: string?, -- podpis pod heksem: co daje, w 2–4 słowach
 	stat: string?,
 	per: number,
 	max: number,
+	extra: { any }?, -- dalsze premie węzła: lista par stat, ile za poziom
 	label: string?,
 	desc: string?,
 	soon: boolean?,
-	hidden: boolean?, -- schowany z okna (HIDDEN), dane zostają
+	hidden: boolean?,
 	engine: string?, -- id umiejętności albo pasywki w silniku walki (gałąź Skills)
 	klasa: string?, -- "Warrior" | "Scout" | "Mage" (atrybut Class); nil = węzeł każdej klasy
+	path: string?, -- id ścieżki klasy (PATHS)
+	fork: boolean?, -- heks startowy ścieżki: otwiera ją (druga zostaje do kupienia osobno)
+	full: boolean?, -- rodzic musi mieć poziom maksymalny
+	super: boolean?, -- super-umiejętność ścieżki (raz na walkę)
+	both: boolean?, -- heks, który łączy obie ścieżki klasy: do zakupu trzeba mieć obie otwarte
+	need: any, -- pola ile, branch: tyle innych węzłów gałęzi na maksie
+	tile: string, -- kolor kafla po zakupie
 }
 
--- węzeł: { id, q, r, rodzic ("" = węzeł startowy), ikona, NAZWA, statystyka (atrybut ST_<stat>), ile za poziom,
---          maks. poziom, [opis], [soon] }
+-- ścieżki klas: kolejność = góra, dół okna; tile = kolor kafli, sub = jedno zdanie na tabliczce
+SkillTreeData.PATHS = {
+	Warrior = {
+		{ id = "Berserker", name = "BERSERKER", sub = "HIT HARDER, RAGE FASTER", tile = "Czerwony" },
+		{ id = "Paladin", name = "PALADIN", sub = "TAKE HITS, OUTLAST THEM", tile = "Niebieski" },
+	},
+	Scout = {
+		{ id = "Assassin", name = "ASSASSIN", sub = "BIG CRITS, NO ARMOR", tile = "Fioletowy" },
+		{ id = "Ranger", name = "RANGER", sub = "POISON, DODGE, REPEAT", tile = "Zielony" },
+	},
+	Mage = {
+		{ id = "Warlock", name = "WARLOCK", sub = "CURSED HITS, BURNING CRITS", tile = "Fioletowy" },
+		{ id = "Archmage", name = "ARCHMAGE", sub = "ENDLESS MANA, BIG SPELLS", tile = "Niebieski" },
+	},
+} :: { [string]: { any } }
+
+-- Węzeł: kol, rzad (siatka zakładki), od = rodzic (bez przedrostka; "" = korzeń HERO albo PETS), stat = atrybut ST_<stat>,
+-- per = ile za poziom, max = poziomy, cap = podpis pod heksem, desc = opis na karcie.
+-- Gałąź „Skills” czyta SkillSloty.server (umiejętności do slotów: tylko węzły z `engine`), dlatego heksy ścieżek, które
+-- działają zawsze (start, mistrzostwo, moc końcowa), leżą w gałęzi „Path”.
+-- Umiejętność z max 5 (D-276 A): poziom 1 = siła z silnika, każdy wyżej +`per`% (10); max 1 = pasywka do slotu.
 local TABS = {
 	{
-		id = "Player",
+		id = "Class", title = "CLASS", prefix = "Player_", dx = 3.2, dy = 2.55,
+		branches = {
+			{
+				id = "Skills",
+				nodes = {
+					-- wspólne: sloty umiejętności (drugi po Strażniku Bagna, trzeci po Strażniku Pustyni)
+					{ id = "Slot1", kol = 0, rzad = 0, od = "", icon = "HexSkillSlot", name = "SKILL SLOT I", stat = "SkillSlots", per = 1, max = 1,
+						cap = "CARRY 1 SKILL", desc = "Unlocks a combat skill slot" },
+					{ id = "Slot2", kol = 0, rzad = 1.12, od = "Slot1", icon = "HexSkillSlot", name = "SKILL SLOT II", stat = "SkillSlots", per = 1, max = 1,
+						cap = "CARRY 2 SKILLS", desc = "Unlocks a second combat skill slot" },
+					{ id = "Slot3", kol = 1, rzad = 1.12, od = "Slot2", icon = "HexSkillSlot", name = "SKILL SLOT III", stat = "SkillSlots", per = 1, max = 1,
+						cap = "CARRY 3 SKILLS", desc = "Unlocks a third combat skill slot" },
+				},
+			},
+			{
+				id = "Path",
+				nodes = {
+					-- D-325: nagroda za inwestowanie w obie ścieżki — wspólny dla każdej klasy
+					{ id = "Both", kol = 7.3, rzad = 0, od = "Slot1", icon = "HexTwoPaths", name = "TWO PATHS", stat = "BothPaths", per = 1, max = 1,
+						cap = "BOTH ALWAYS ON", desc = "Always on: the bonuses of both your paths work at the same time", both = true },
+				},
+			},
+			-- Wojownik
+			{
+				id = "Skills",
+				nodes = {
+					{ id = "Slash", kol = 1, rzad = 0, od = "Slot1", icon = "HexPowerSlash", name = "POWER SLASH", stat = "PowerSlash", per = 10, max = 5,
+						cap = "ONE BIG HIT", desc = "Power Slash damage", engine = "ciecie", klasa = "Warrior" },
+					{ id = "Rhythm", kol = 1, rzad = -1.12, od = "Slash", icon = "HexBattleRhythm", name = "BATTLE RHYTHM", stat = "P_bitewny_rytm", per = 1, max = 1,
+						cap = "FASTER MANA", desc = "Passive: faster mana", engine = "bitewny_rytm", klasa = "Warrior" },
+					{ id = "Crush", kol = 3.2, rzad = -1.62, od = "PathBerserker", icon = "HexCrushingBlow", name = "CRUSHING BLOW", stat = "CrushingBlow", per = 10, max = 5,
+						cap = "STUN, ARMOR BREAK", desc = "Crushing Blow damage", engine = "miazdzacy_cios", klasa = "Warrior", path = "Berserker" },
+					{ id = "Cry", kol = 4.2, rzad = -1.62, od = "Crush", icon = "HexWarCry", name = "WAR CRY", stat = "WarCry", per = 10, max = 5,
+						cap = "STRONGER BASIC HITS", desc = "War Cry", engine = "furia", klasa = "Warrior", path = "Berserker" },
+					{ id = "Render", kol = 5.2, rzad = -1.62, od = "Cry", icon = "HexRender", name = "ARMOR RENDER", stat = "P_rozdzieracz", per = 1, max = 1,
+						cap = "-12% ENEMY ARMOR", desc = "Passive: strips 12% enemy Armor at start", engine = "rozdzieracz", klasa = "Warrior", path = "Berserker" },
+					{ id = "Claws", kol = 6.2, rzad = -1.62, od = "Render", icon = "HexWildClaws", name = "WILD CLAWS", stat = "WildClaws", per = 10, max = 5,
+						cap = "HIT AND BLEED", desc = "Wild Claws damage", engine = "dzikie_pazury", klasa = "Warrior", path = "Berserker" },
+					{ id = "SkyBlade", kol = 6.2, rzad = -0.62, od = "Berserk", icon = "HexSkyBlade", name = "SKY BLADE", stat = "SkyBlade", per = 10, max = 3,
+						cap = "ONCE PER FIGHT", desc = "Sky Blade damage", engine = "ostrze_niebios", klasa = "Warrior", path = "Berserker", super = true },
+					{ id = "Stone", kol = 3.2, rzad = 0.62, od = "PathPaladin", icon = "HexStoneSkin", name = "STONE SKIN", stat = "StoneSkin", per = 10, max = 5,
+						cap = "SHIELD FOR 3 TURNS", desc = "Stone Skin shield strength", engine = "kamienna_skora", klasa = "Warrior", path = "Paladin" },
+					{ id = "Block", kol = 4.2, rzad = 0.62, od = "Stone", icon = "HexShieldBlock", name = "SHIELD BLOCK", stat = "ShieldBlock", per = 10, max = 5,
+						cap = "BLOCK AND ARMOR", desc = "Shield Block", engine = "mur_tarczy", klasa = "Warrior", path = "Paladin" },
+					{ id = "Colossus", kol = 5.2, rzad = 0.62, od = "Block", icon = "HexColossus", name = "COLOSSUS", stat = "P_kolos", per = 1, max = 1,
+						cap = "MORE HP AND DAMAGE", desc = "Passive: more life and damage all fight", engine = "kolos", klasa = "Warrior", path = "Paladin" },
+					{ id = "Bash", kol = 6.2, rzad = 0.62, od = "Colossus", icon = "HexShieldBash", name = "SHIELD BASH", stat = "ShieldBash", per = 10, max = 5,
+						cap = "HIT, MAY STUN", desc = "Shield Bash damage", engine = "cios_tarcza", klasa = "Warrior", path = "Paladin" },
+					{ id = "SunHammer", kol = 6.2, rzad = 1.62, od = "Wind", icon = "HexSunHammer", name = "SUN HAMMER", stat = "SunHammer", per = 10, max = 3,
+						cap = "ONCE PER FIGHT", desc = "Sun Hammer damage", engine = "mlot_swiatla", klasa = "Warrior", path = "Paladin", super = true },
+				},
+			},
+			{
+				id = "Path",
+				nodes = {
+					{ id = "PathBerserker", kol = 2.2, rzad = -1.12, od = "Slash", icon = "HexPathBerserker", name = "BERSERKER", stat = "Damage", per = 4, max = 1,
+						cap = "+4% DAMAGE", desc = "Always on: +4% damage from every hit and skill", klasa = "Warrior", path = "Berserker", fork = true },
+					{ id = "Fury", kol = 3.2, rzad = -0.62, od = "PathBerserker", icon = "HexFury", name = "RISING FURY", stat = "ManaGain", per = 2.5, max = 5,
+						cap = "+2.5% MANA GAIN", desc = "Mana from every hit", klasa = "Warrior", path = "Berserker" },
+					{ id = "Berserk", kol = 5.2, rzad = -0.62, od = "Fury", icon = "HexBerserk", name = "BERSERK MODE", stat = "Damage", per = 8, max = 1,
+						cap = "+8% DAMAGE", desc = "Always on: +8% damage from every hit and skill", klasa = "Warrior", path = "Berserker", full = true },
+					{ id = "PathPaladin", kol = 2.2, rzad = 1.12, od = "Slash", icon = "HexPathPaladin", name = "PALADIN", stat = "MaxHp", per = 4, max = 1,
+						cap = "+4% MAX HP", desc = "Always on: +4% max HP", klasa = "Warrior", path = "Paladin", fork = true },
+					{ id = "Calm", kol = 3.2, rzad = 1.62, od = "PathPaladin", icon = "HexCalm", name = "CALM MIND", stat = "ManaCost", per = 1.5, max = 5,
+						cap = "-1.5% MANA COST", desc = "Skill mana cost", klasa = "Warrior", path = "Paladin" },
+					{ id = "Wind", kol = 5.2, rzad = 1.62, od = "Calm", icon = "HexSecondWind", name = "SECOND WIND", stat = "NineLives", per = 10, max = 1,
+						cap = "HEALS AT LOW HP", desc = "Once per fight, below 35% HP: heals 10% of max HP (adds to NINE LIVES)", klasa = "Warrior", path = "Paladin", full = true },
+				},
+			},
+			-- Zwiadowca
+			{
+				id = "Skills",
+				nodes = {
+					{ id = "Dive", kol = 1, rzad = 0, od = "Slot1", icon = "HexDiveStrike", name = "DIVE STRIKE", stat = "DiveStrike", per = 10, max = 5,
+						cap = "BIG CRIT HIT", desc = "Dive Strike damage", engine = "uderzenie_z_gory", klasa = "Scout" },
+					{ id = "Focus", kol = 3.2, rzad = -1.62, od = "PathAssassin", icon = "HexFocus", name = "FOCUS", stat = "Focus", per = 10, max = 5,
+						cap = "HIT HARDER, 3 TURNS", desc = "Focus strength", engine = "skupienie", klasa = "Scout", path = "Assassin" },
+					{ id = "Eye", kol = 4.2, rzad = -1.62, od = "Focus", icon = "HexHuntersEye", name = "HUNTER'S EYE", stat = "P_oko_lowcy", per = 1, max = 1,
+						cap = "BETTER CRITS", desc = "Passive: more and stronger crits", engine = "oko_lowcy", klasa = "Scout", path = "Assassin" },
+					{ id = "Flurry", kol = 5.2, rzad = -1.62, od = "Eye", icon = "HexFlurry", name = "FLURRY", stat = "P_seria", per = 1, max = 1,
+						cap = "STRONGER BASIC HITS", desc = "Passive: stronger basic hits", engine = "seria", klasa = "Scout", path = "Assassin" },
+					{ id = "Shadow", kol = 6.2, rzad = -1.62, od = "Flurry", icon = "HexShadowStep", name = "SHADOW STEP", stat = "ShadowStep", per = 10, max = 5,
+						cap = "CRIT, ARMOR BREAK", desc = "Shadow Step damage", engine = "krok_cienia", klasa = "Scout", path = "Assassin" },
+					{ id = "Dance", kol = 6.2, rzad = -0.62, od = "Final", icon = "HexShadowDance", name = "SHADOW DANCE", stat = "ShadowDance", per = 10, max = 3,
+						cap = "ONCE PER FIGHT", desc = "Shadow Dance damage", engine = "taniec_cieni", klasa = "Scout", path = "Assassin", super = true },
+					{ id = "Poison", kol = 3.2, rzad = 0.62, od = "PathRanger", icon = "HexPoisonArrow", name = "POISON ARROW", stat = "PoisonArrow", per = 10, max = 5,
+						cap = "POISON FOR 5 TURNS", desc = "Poison Arrow damage", engine = "zatruta_strzala", klasa = "Scout", path = "Ranger" },
+					{ id = "Agility", kol = 4.2, rzad = 0.62, od = "Poison", icon = "HexAgility", name = "AGILITY", stat = "P_zwinnosc", per = 1, max = 1,
+						cap = "+7% DODGE", desc = "Passive: more dodge", engine = "zwinnosc", klasa = "Scout", path = "Ranger" },
+					{ id = "Rush", kol = 5.2, rzad = 0.62, od = "Agility", icon = "HexAdrenaline", name = "ADRENALINE", stat = "P_przyplyw_adrenaliny", per = 1, max = 1,
+						cap = "FASTER MANA", desc = "Passive: faster mana", engine = "przyplyw_adrenaliny", klasa = "Scout", path = "Ranger" },
+					{ id = "Snare", kol = 6.2, rzad = 0.62, od = "Rush", icon = "HexSnareTrap", name = "SNARE TRAP", stat = "SnareTrap", per = 10, max = 5,
+						cap = "SLOW, MAY STUN", desc = "Snare Trap damage", engine = "sidla", klasa = "Scout", path = "Ranger" },
+					{ id = "ArrowStorm", kol = 6.2, rzad = 1.62, od = "Venomous", icon = "HexArrowStorm", name = "ARROW STORM", stat = "ArrowStorm", per = 10, max = 3,
+						cap = "ONCE PER FIGHT", desc = "Arrow Storm damage", engine = "ulewa_strzal", klasa = "Scout", path = "Ranger", super = true },
+				},
+			},
+			{
+				id = "Path",
+				nodes = {
+					{ id = "PathAssassin", kol = 2.2, rzad = -1.12, od = "Dive", icon = "HexPathAssassin", name = "ASSASSIN", stat = "Damage", per = 4, max = 1,
+						cap = "+4% DAMAGE", desc = "Always on: +4% damage from every hit and skill", klasa = "Scout", path = "Assassin", fork = true },
+					{ id = "Weak", kol = 3.2, rzad = -0.62, od = "PathAssassin", icon = "HexWeakSpots", name = "WEAK SPOTS", stat = "EnemyArmor", per = 5, max = 5,
+						cap = "-5% ENEMY ARMOR", desc = "Enemy Armor", klasa = "Scout", path = "Assassin" },
+					{ id = "Final", kol = 5.2, rzad = -0.62, od = "Weak", icon = "HexFinalStrike", name = "FINAL STRIKE", stat = "Damage", per = 10, max = 1,
+						cap = "+10% DAMAGE", desc = "Always on: +10% damage and +3% crit chance", klasa = "Scout", path = "Assassin", full = true, extra = { { "CritChance", 3 } } },
+					{ id = "PathRanger", kol = 2.2, rzad = 1.12, od = "Dive", icon = "HexPathRanger", name = "RANGER", stat = "MaxHp", per = 4, max = 1,
+						cap = "+4% MAX HP", desc = "Always on: +4% max HP", klasa = "Scout", path = "Ranger", fork = true },
+					{ id = "Swift", kol = 3.2, rzad = 1.62, od = "PathRanger", icon = "HexSwiftHands", name = "SWIFT HANDS", stat = "ManaGain", per = 2, max = 5,
+						cap = "+2% MANA GAIN", desc = "Mana from every hit", klasa = "Scout", path = "Ranger" },
+					{ id = "Venomous", kol = 5.2, rzad = 1.62, od = "Swift", icon = "HexVenomMaster", name = "VENOM MASTER", stat = "PoisonPower", per = 50, max = 1,
+						cap = "DEADLY POISON", desc = "Always on: poison is 50% stronger and stacks 2 more times, +20% skill damage", klasa = "Scout", path = "Ranger", full = true, extra = { { "PoisonStacks", 2 }, { "SpellPower", 20 } } },
+				},
+			},
+			-- Mag
+			{
+				id = "Skills",
+				nodes = {
+					{ id = "Fireball", kol = 1, rzad = 0, od = "Slot1", icon = "HexFireball", name = "FIREBALL", stat = "Fireball", per = 10, max = 5,
+						cap = "BIG HIT AND BURN", desc = "Fireball damage", engine = "kula_ognia", klasa = "Mage" },
+					{ id = "Venom", kol = 3.2, rzad = -1.62, od = "PathWarlock", icon = "HexPoisonStacks", name = "TOXIC STACKS", stat = "P_kumulowanie_trucizny", per = 1, max = 1,
+						cap = "BASIC HITS POISON", desc = "Passive: basic hits can poison, poison is stronger", engine = "kumulowanie_trucizny", klasa = "Mage", path = "Warlock" },
+					{ id = "Missile", kol = 4.2, rzad = -1.62, od = "Venom", icon = "HexMagicMissile", name = "MAGIC MISSILE", stat = "P_magiczny_pocisk", per = 1, max = 1,
+						cap = "STRONGER BASIC HITS", desc = "Passive: stronger basic attacks", engine = "magiczny_pocisk", klasa = "Mage", path = "Warlock" },
+					{ id = "Focused", kol = 5.2, rzad = -1.62, od = "Missile", icon = "HexFocusedMagic", name = "FOCUSED MAGIC", stat = "P_skupiona_magia", per = 1, max = 1,
+						cap = "+15% SKILL POWER", desc = "Passive: stronger and cheaper skills", engine = "skupiona_magia", klasa = "Mage", path = "Warlock" },
+					{ id = "Curse", kol = 6.2, rzad = -1.62, od = "Focused", icon = "HexDarkCurse", name = "DARK CURSE", stat = "DarkCurse", per = 10, max = 5,
+						cap = "POISON, MAY BURN", desc = "Dark Curse damage", engine = "klatwa", klasa = "Mage", path = "Warlock" },
+					{ id = "BlackHole", kol = 6.2, rzad = -0.62, od = "Cursed", icon = "HexBlackHole", name = "BLACK HOLE", stat = "BlackHole", per = 10, max = 3,
+						cap = "ONCE PER FIGHT", desc = "Black Hole damage", engine = "czarna_dziura", klasa = "Mage", path = "Warlock", super = true },
+					{ id = "Ice", kol = 3.2, rzad = 0.62, od = "PathArchmage", icon = "HexIceBolt", name = "ICE BOLT", stat = "IceBolt", per = 10, max = 5,
+						cap = "HIT AND SLOW", desc = "Ice Bolt damage", engine = "lodowy_pocisk", klasa = "Mage", path = "Archmage" },
+					{ id = "Barrier", kol = 4.2, rzad = 0.62, od = "Ice", icon = "HexBarrier", name = "BARRIER", stat = "Barrier", per = 10, max = 5,
+						cap = "SHIELD FOR 3 TURNS", desc = "Barrier strength", engine = "bariera", klasa = "Mage", path = "Archmage" },
+					{ id = "Flow", kol = 5.2, rzad = 0.62, od = "Barrier", icon = "HexManaFlow", name = "MANA FLOW", stat = "P_przeplyw_many", per = 1, max = 1,
+						cap = "FASTER MANA", desc = "Passive: faster mana", engine = "przeplyw_many", klasa = "Mage", path = "Archmage" },
+					{ id = "Chain", kol = 6.2, rzad = 0.62, od = "Flow", icon = "HexChainLightning", name = "CHAIN LIGHTNING", stat = "ChainLightning", per = 10, max = 5,
+						cap = "HIT, MAY STUN", desc = "Chain Lightning damage", engine = "lancuch_blyskawic", klasa = "Mage", path = "Archmage" },
+					{ id = "FallingStar", kol = 6.2, rzad = 1.62, od = "Storm", icon = "HexFallingStar", name = "FALLING STAR", stat = "FallingStar", per = 10, max = 3,
+						cap = "ONCE PER FIGHT", desc = "Falling Star damage", engine = "spadajaca_gwiazda", klasa = "Mage", path = "Archmage", super = true },
+				},
+			},
+			{
+				id = "Path",
+				nodes = {
+					{ id = "PathWarlock", kol = 2.2, rzad = -1.12, od = "Fireball", icon = "HexPathWarlock", name = "WARLOCK", stat = "Damage", per = 4, max = 1,
+						cap = "+4% DAMAGE", desc = "Always on: +4% damage from every hit and skill", klasa = "Mage", path = "Warlock", fork = true },
+					{ id = "Dark", kol = 3.2, rzad = -0.62, od = "PathWarlock", icon = "HexDarkPower", name = "DARK POWER", stat = "Damage", per = 2.5, max = 5,
+						cap = "+2.5% DAMAGE", desc = "Damage from every hit and skill", klasa = "Mage", path = "Warlock" },
+					{ id = "Cursed", kol = 5.2, rzad = -0.62, od = "Dark", icon = "HexCursedFlame", name = "CURSED FLAME", stat = "BurnCrit", per = 100, max = 1,
+						cap = "EVERY CRIT BURNS", desc = "Always on: every crit sets the enemy on fire, +8% damage, +5% crit chance", klasa = "Mage", path = "Warlock", full = true, extra = { { "Damage", 8 }, { "CritChance", 5 } } },
+					{ id = "PathArchmage", kol = 2.2, rzad = 1.12, od = "Fireball", icon = "HexPathArchmage", name = "ARCHMAGE", stat = "MaxHp", per = 4, max = 1,
+						cap = "+4% MAX HP", desc = "Always on: +4% max HP", klasa = "Mage", path = "Archmage", fork = true },
+					{ id = "Well", kol = 3.2, rzad = 1.62, od = "PathArchmage", icon = "HexManaWell", name = "MANA WELL", stat = "ManaGain", per = 3, max = 5,
+						cap = "+3% MANA GAIN", desc = "Mana from every hit", klasa = "Mage", path = "Archmage" },
+					{ id = "Storm", kol = 5.2, rzad = 1.62, od = "Well", icon = "HexArcaneStorm", name = "ARCANE STORM", stat = "SpellPower", per = 20, max = 1,
+						cap = "+20% SKILL DAMAGE", desc = "Always on: +20% skill damage, skills cost 5% less mana", klasa = "Mage", path = "Archmage", full = true, extra = { { "ManaCost", 5 } } },
+				},
+			},
+		},
+	},
+	{
+		id = "Player", title = "HERO", prefix = "Player_", dx = 2.6, dy = 2.5,
 		root = { icon = "HexHero", name = "HERO" },
 		branches = {
 			{
 				id = "Stats",
 				nodes = {
-					-- D-320 (Karol 22.12.2026: „bloki statystyk w drzewku dają to samo”): każdy heks robi w walce co innego.
-					-- Id (klucze zapisu graczy), miejsca i ceny po staremu — kto miał STRENGTH I 3/5, ma BIG PAWS 3/5.
-					-- Trzy heksy są inne u każdej klasy (CLASS_NODES niżej; tu wersja Wojownika i gracza bez klasy).
-					-- Przeliczenie na modyfikatory silnika walki: FIGHT niżej.
-					{ "Str1", -1, 0, "", "HexBigPaws", "BIG PAWS", "BasicHits", 3, 5, "Basic hit damage" },
-					{ "Con1", -1, 1, "", "HexCon", "BIG HEART", "MaxHp", 2, 5, "Max HP" },
-					{ "Int1", -1, -1, "Str1", "HexIronGuard", "IRON GUARD", "BlockChance", 1.2, 5, "Block chance" },
-					{ "Dex1", -2, 0, "Str1", "HexDex", "QUICK FEET", "Dodge", 1, 5, "Dodge chance" },
-					{ "Arm1", -2, 1, "Con1", "HexThickFur", "THICK FUR", "ArmorBonus", 5, 5, "Armor" },
-					{ "Luck1", -2, 2, "Con1", "HexLuck", "LUCKY CLAW", "CritChance", 1.5, 5, "Crit chance" },
-					{ "Str2", -3, 1, "Dex1", "HexArmorBreak", "ARMOR BREAK", "EnemyArmor", 3, 5, "Enemy Armor" },
-					{ "Con2", -3, 2, "Arm1", "HexNineLives", "NINE LIVES", "NineLives", 2, 5,
-						"Once per fight, below 35% HP: heals" },
-					{ "All", -4, 2, "Str2", "HexAllStats", "ALL STATS", "AllStats", 1, 5 },
+					-- D-320 (Karol 22.12.2026): każdy heks robi w walce co innego; trzy są inne u każdej klasy (CLASS_NODES niżej).
+					-- Id (klucze zapisu) i ceny po staremu. ALL STATS wymaga dwóch heksów walki na maksie.
+					{ id = "Str1", kol = -1.2, rzad = -1, od = "", icon = "HexBigPaws", name = "BIG PAWS", stat = "BasicHits", per = 3, max = 5,
+						cap = "+3% BASIC HITS", desc = "Basic hit damage" },
+					{ id = "Con1", kol = -1.2, rzad = 1, od = "", icon = "HexCon", name = "BIG HEART", stat = "MaxHp", per = 2, max = 5,
+						cap = "+2% MAX HP", desc = "Max HP" },
+					{ id = "Int1", kol = -2.2, rzad = -1.5, od = "Str1", icon = "HexIronGuard", name = "IRON GUARD", stat = "BlockChance", per = 1.2, max = 5,
+						cap = "+1.2% BLOCK", desc = "Block chance" },
+					{ id = "Dex1", kol = -2.2, rzad = -0.5, od = "Str1", icon = "HexDex", name = "QUICK FEET", stat = "Dodge", per = 1, max = 5,
+						cap = "+1% DODGE", desc = "Dodge chance" },
+					{ id = "Arm1", kol = -2.2, rzad = 0.5, od = "Con1", icon = "HexThickFur", name = "THICK FUR", stat = "ArmorBonus", per = 5, max = 5,
+						cap = "+5% ARMOR", desc = "Armor" },
+					{ id = "Luck1", kol = -2.2, rzad = 1.66, od = "Con1", icon = "HexLuck", name = "LUCKY CLAW", stat = "CritChance", per = 1.5, max = 5,
+						cap = "+1.5% CRIT", desc = "Crit chance" },
+					{ id = "Str2", kol = -3.2, rzad = -0.5, od = "Dex1", icon = "HexArmorBreak", name = "ARMOR BREAK", stat = "EnemyArmor", per = 3, max = 5,
+						cap = "-3% ENEMY ARMOR", desc = "Enemy Armor" },
+					{ id = "Con2", kol = -3.2, rzad = 0.5, od = "Arm1", icon = "HexNineLives", name = "NINE LIVES", stat = "NineLives", per = 2, max = 5,
+						cap = "+2% HEAL AT LOW HP", desc = "Once per fight, below 35% HP: heals" },
+					{ id = "All", kol = -4.2, rzad = 0, od = "Str2", icon = "HexAllStats", name = "ALL STATS", stat = "AllStats", per = 1, max = 5,
+						cap = "+1% ALL STATS", need = { ile = 2, branch = "Stats" } },
 				},
 			},
 			{
 				id = "Income",
 				nodes = {
-					-- D-276 B (Paweł 14.12): Rybki zamiast Złota (D-146), XP zamiast EXP; id (klucze zapisu graczy) bez zmian
-					{ "Gold1", 1, -1, "", "HexFish", "FISH LOOT I", "Gold", 3, 5 },
-					{ "Exp1", 1, 0, "", "HexExp", "XP I", "Exp", 3, 5 },
-					{ "Loot", 2, -1, "Gold1", "KitRybka", "BIG CATCH", "Loot", 2, 5, "Fish and XP from fights" },
-					{ "Gold2", 2, -2, "Gold1", "HexFish", "FISH LOOT II", "Gold", 4, 5 },
-					{ "Exp2", 2, 0, "Exp1", "HexExp", "XP II", "Exp", 4, 5 },
-					-- D-276 D (Paweł 14.12): szansa na dodatkowy składnik albo przedmiot po wygranej walce; serwer drzewka
-					-- publikuje sumę jako atrybut gracza DrzewkoZnalezisko (%), łup losuje kuźnia
-					{ "Find", 3, -1, "Loot", "HexTreasure", "LUCKY FIND", "Find", 2, 5,
-						"Chance for a bonus ingredient after a won fight" },
+					-- D-276 B, D (Paweł 14.12): Rybki, XP, szansa na dodatkowy łup (atrybut DrzewkoZnalezisko, losuje kuźnia)
+					{ id = "Gold1", kol = 1.2, rzad = -1, od = "", icon = "HexFish", name = "FISH LOOT I", stat = "Gold", per = 3, max = 5,
+						cap = "+3% FISH" },
+					{ id = "Gold2", kol = 2.2, rzad = -1.5, od = "Gold1", icon = "HexFish", name = "FISH LOOT II", stat = "Gold", per = 4, max = 5,
+						cap = "+4% FISH" },
 					-- D-323 (Paweł 22.12.2026: „zeby bylo cos nowego w drzewku do szczescia”): szansa na Legendary przy wykuciu,
 					-- w punktach procentowych (2% → 4% na 5/5); serwer drzewka pisze atrybut gracza DrzewkoKuzni_legendary,
 					-- kuźnia dolicza go do szans, a okno kuźni pokazuje wynik
-					{ "Forge", 3, -2, "Gold2", "NodeFortTrainAnvil", "LUCKY FORGE", "ForgeLuck", 0.4, 5, "Legendary chance when you forge" },
-					-- D-291, agent Karola 16.12: węzeł AUTO FIGHT (D-287) usunięty — auto-walka tylko z przepustką AUTO PASS
-					-- za Robuxy (SklepRobuxDane, src/server/AutoWalka). Na jego miejscu tempo walki ×2 → ×3 → ×4: serwer
-					-- drzewka publikuje ST_BattleSpeed (0–3), przełącznik tempa w walce pokazuje tempa do 1 + ST_BattleSpeed,
-					-- a serwer potworów liczy pokaz walki dla najszybszego odblokowanego tempa.
-					-- Karol 16.12 (D-292): „Przyspieszanie walk jest bardzo OP” — ×2 po Strażniku Bagna, ×3 po Strażniku
-					-- Dżungli, ×4 od poziomu 40; ceny 60 / 120 / 200 (REQUIRES i PRICE niżej).
-					{ "Speed2", 0, -1, "", "HexSpeed2", "BATTLE SPEED x2", "BattleSpeed", 1, 1,
-						"Watch fights at 2x speed" },
-					{ "Speed3", 0, -2, "Speed2", "HexSpeed3", "BATTLE SPEED x3", "BattleSpeed", 1, 1,
-						"Watch fights at 3x speed" },
-					{ "Speed4", 0, -3, "Speed3", "HexSpeed4", "BATTLE SPEED x4", "BattleSpeed", 1, 1,
-						"Watch fights at 4x speed" },
+					{ id = "Forge", kol = 3.2, rzad = -1.5, od = "Gold2", icon = "NodeFortTrainAnvil", name = "LUCKY FORGE", stat = "ForgeLuck", per = 0.4, max = 5,
+						cap = "+0.4% LEGENDARY", desc = "Legendary chance when you forge" },
+					{ id = "Loot", kol = 2.2, rzad = -0.5, od = "Gold1", icon = "KitRybka", name = "BIG CATCH", stat = "Loot", per = 2, max = 5,
+						cap = "+2% FISH AND XP", desc = "Fish and XP from fights" },
+					{ id = "Find", kol = 3.2, rzad = -0.5, od = "Loot", icon = "HexTreasure", name = "LUCKY FIND", stat = "Find", per = 2, max = 5,
+						cap = "+2% BONUS LOOT", desc = "Chance for a bonus ingredient after a won fight" },
+					{ id = "Exp1", kol = 1.2, rzad = 0.42, od = "", icon = "HexExp", name = "XP I", stat = "Exp", per = 3, max = 5,
+						cap = "+3% XP" },
+					{ id = "Exp2", kol = 2.2, rzad = 0.42, od = "Exp1", icon = "HexExp", name = "XP II", stat = "Exp", per = 4, max = 5,
+						cap = "+4% XP" },
 				},
 			},
 			{
-				-- Paweł 5.12: gałąź umiejętności zależy od klasy gracza (atrybut Class). Węzły bez klasy (sloty) są
-				-- wspólne; węzeł z klasą widzi i kupuje tylko ta klasa — klasy dzielą heksy (każda ma swoją warstwę).
-				-- Pole 11: id w silniku walki (src/server/Walka/Dane.luau: umiejetnosci / pasywne), pole 12: klasa.
-				-- Pasywki (max 1) wkłada się do slotu jak umiejętność; silnik przyjmuje w slotach dowolną mieszankę.
-				-- D-276 A (Paweł 14.12): umiejętność z max 5 — poziom 1 = siła z silnika, każdy poziom wyżej +`per`% (10)
-				-- siły (poziom 5 = +40%); SHIELD BLOCK i WAR CRY tak samo mnożą wszystkie swoje modyfikatory (BAZA_SKILLI).
-				id = "Skills", -- nazwa gałęzi czytana przez SkillSloty.server (umiejętności gracza)
+				id = "Speed",
 				nodes = {
-					{ "Slot1", 0, 1, "", "HexSkillSlot", "SKILL SLOT I", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
-					{ "Slot2", 0, 3, "Slash", "HexSkillSlot", "SKILL SLOT II", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
-					{ "Slot3", 0, 4, "Slot2", "HexSkillSlot", "SKILL SLOT III", "SkillSlots", 1, 1, "Unlocks a combat skill slot" },
-					-- Wojownik
-					{ "Slash", 0, 2, "Slot1", "HexPowerSlash", "POWER SLASH", "PowerSlash", 10, 5, "Power Slash damage", false, "ciecie", "Warrior" },
-					{ "Block", 1, 1, "Slot1", "HexShieldBlock", "SHIELD BLOCK", "ShieldBlock", 10, 5, "Shield Block", false, "mur_tarczy", "Warrior" },
-					{ "Crush", -1, 2, "Slot1", "HexCrushingBlow", "CRUSHING BLOW", "CrushingBlow", 10, 5, "Crushing Blow damage", false, "miazdzacy_cios", "Warrior" },
-					{ "Stone", 1, 2, "Block", "HexStoneSkin", "STONE SKIN", "StoneSkin", 10, 5, "Stone Skin shield strength", false, "kamienna_skora", "Warrior" },
-					{ "Cry", -1, 3, "Crush", "HexWarCry", "WAR CRY", "WarCry", 10, 5, "War Cry", false, "furia", "Warrior" },
-					{ "Colossus", 2, 1, "Block", "HexColossus", "COLOSSUS", "P_kolos", 1, 1, "Passive: more life and damage all fight", false, "kolos", "Warrior" },
-					{ "Render", -2, 3, "Cry", "HexRender", "ARMOR RENDER", "P_rozdzieracz", 1, 1, "Passive: strips 12% enemy Armor at start", false, "rozdzieracz", "Warrior" },
-					{ "Rhythm", 1, 3, "Stone", "HexBattleRhythm", "BATTLE RHYTHM", "P_bitewny_rytm", 1, 1, "Passive: faster mana", false, "bitewny_rytm", "Warrior" },
-					-- Zwiadowca
-					{ "Dive", 0, 2, "Slot1", "HexDiveStrike", "DIVE STRIKE", "DiveStrike", 10, 5, "Dive Strike damage", false, "uderzenie_z_gory", "Scout" },
-					{ "Agility", 1, 1, "Slot1", "HexAgility", "AGILITY", "P_zwinnosc", 1, 1, "Passive: more dodge", false, "zwinnosc", "Scout" },
-					{ "Poison", -1, 2, "Slot1", "HexPoisonArrow", "POISON ARROW", "PoisonArrow", 10, 5, "Poison Arrow damage", false, "zatruta_strzala", "Scout" },
-					{ "Focus", 1, 2, "Agility", "HexFocus", "FOCUS", "Focus", 10, 5, "Focus strength", false, "skupienie", "Scout" },
-					{ "Eye", -1, 3, "Poison", "HexHuntersEye", "HUNTER'S EYE", "P_oko_lowcy", 1, 1, "Passive: more and stronger crits", false, "oko_lowcy", "Scout" },
-					{ "Rush", 2, 1, "Agility", "HexAdrenaline", "ADRENALINE", "P_przyplyw_adrenaliny", 1, 1, "Passive: faster mana", false, "przyplyw_adrenaliny", "Scout" },
-					{ "Flurry", -2, 3, "Eye", "HexFlurry", "FLURRY", "P_seria", 1, 1, "Passive: stronger basic hits", false, "seria", "Scout" },
-					-- Mag
-					{ "Fireball", 0, 2, "Slot1", "HexFireball", "FIREBALL", "Fireball", 10, 5, "Fireball damage", false, "kula_ognia", "Mage" },
-					{ "Flow", 1, 1, "Slot1", "HexManaFlow", "MANA FLOW", "P_przeplyw_many", 1, 1, "Passive: faster mana", false, "przeplyw_many", "Mage" },
-					{ "Ice", -1, 2, "Slot1", "HexIceBolt", "ICE BOLT", "IceBolt", 10, 5, "Ice Bolt damage", false, "lodowy_pocisk", "Mage" },
-					{ "Barrier", 1, 2, "Flow", "HexBarrier", "BARRIER", "Barrier", 10, 5, "Barrier strength", false, "bariera", "Mage" },
-					{ "Venom", -1, 3, "Ice", "HexPoisonStacks", "TOXIC STACKS", "P_kumulowanie_trucizny", 1, 1, "Passive: basic hits can poison, poison is stronger", false, "kumulowanie_trucizny", "Mage" },
-					{ "Focused", 2, 1, "Flow", "HexFocusedMagic", "FOCUSED MAGIC", "P_skupiona_magia", 1, 1, "Passive: stronger and cheaper skills", false, "skupiona_magia", "Mage" },
-					{ "Missile", -2, 3, "Venom", "HexMagicMissile", "MAGIC MISSILE", "P_magiczny_pocisk", 1, 1, "Passive: stronger basic attacks", false, "magiczny_pocisk", "Mage" },
+					-- D-291, D-292: tempo pokazu walki (ST_BattleSpeed 0–3); przełącznik w walce i serwer potworów czytają ten atrybut
+					{ id = "Speed2", kol = 1.2, rzad = 1.66, od = "", icon = "HexSpeed2", name = "BATTLE SPEED x2", stat = "BattleSpeed", per = 1, max = 1,
+						cap = "WATCH FIGHTS x2", desc = "Watch fights at 2x speed" },
+					{ id = "Speed3", kol = 2.2, rzad = 1.66, od = "Speed2", icon = "HexSpeed3", name = "BATTLE SPEED x3", stat = "BattleSpeed", per = 1, max = 1,
+						cap = "WATCH FIGHTS x3", desc = "Watch fights at 3x speed" },
+					{ id = "Speed4", kol = 3.2, rzad = 1.66, od = "Speed3", icon = "HexSpeed4", name = "BATTLE SPEED x4", stat = "BattleSpeed", per = 1, max = 1,
+						cap = "WATCH FIGHTS x4", desc = "Watch fights at 4x speed" },
 				},
 			},
 		},
 	},
 	{
-		-- Pety bez walk (D-203, D-204): jajka, magazyn, zagroda. Stare węzły ataku / życia / obrony petów usunięte.
-		id = "Pets",
+		id = "Pets", title = "PETS", prefix = "Pets_", dx = 3.36, dy = 3.2,
 		root = { icon = "HexPets", name = "PETS" },
 		branches = {
 			{
 				id = "Eggs",
 				nodes = {
-					{ "Fast", 1, -1, "", "HexEggFast", "FAST HATCH", "EggSpeed", 1, 3, "-1 click to crack an egg" },
-					{ "Double", 1, 0, "", "HexEggDouble", "DOUBLE HATCH", "EggMulti", 1, 1, "Open 2 eggs with one buy" },
-					-- Karol 18.12 (zgłoszenie z testu: „Triple Hatch broken, dodałbym to w optymalizacji do późniejszych etapów”):
-					-- węzeł „soon” — widać, nie da się kupić, a kupiony wcześniej nie dodaje trzeciego jajka (ST_EggMulti bez soon)
-					{ "Triple", 2, 0, "Double", "HexEggTriple", "TRIPLE HATCH", "EggMulti", 1, 1, "Open 3 eggs with one buy", true },
-					-- LUCKY EGGS i AUTO HATCH, PET SLOT i BIGGER PEN: schowane z okna (D-276 C) — dane zostają (HIDDEN niżej)
-					{ "Lucky", 2, -1, "Fast", "HexEggLucky", "LUCKY EGGS", "EggLuck", 2, 5, "Better egg odds", true },
-					{ "Auto", 2, -2, "Fast", "HexEggAuto", "AUTO HATCH", "EggAuto", 1, 1, "Keeps opening eggs for you", true },
+					-- Karol 22.12 („-1 przycisk” i DOUBLE HATCH kosztowały tyle samo): gracz otwiera ok. 4 jajek na krainę, więc liczy się
+					-- lepsze i tańsze jajko, nie szybsze otwieranie. FAST HATCH usunięty (jajko pęka po 3 kliknięciach u każdego).
+					-- DOUBLE HATCH oszczędza tylko czas — za oba jajka gracz płaci.
+					{ id = "Lucky", kol = 1.25, rzad = -1, od = "", icon = "HexEggLucky", name = "LUCKY EGGS", stat = "EggLuck", per = 10, max = 5,
+						cap = "+10% RARE CHANCE", desc = "Chance of a Rare or better pet from every egg" },
+					{ id = "Cheap", kol = 2.25, rzad = -1, od = "Lucky", icon = "HexEggDeal", name = "EGG DEAL", stat = "EggDiscount", per = 4, max = 5,
+						cap = "-4% EGG PRICE", desc = "Egg price" },
+					{ id = "Nest", kol = 3.25, rzad = -1, od = "Cheap", icon = "HexLuckyNest", name = "LUCKY NEST", stat = "EggNest", per = 1, max = 3,
+						cap = "SURE RARE EGG", desc = "Rare or better pet for sure" },
+					{ id = "Twin", kol = 4.25, rzad = -1, od = "Nest", icon = "HexTwinYolk", name = "TWIN YOLK", stat = "EggTwin", per = 4, max = 5,
+						cap = "+4% SECOND PET FREE", desc = "Chance that an egg hides a second pet for free" },
+					{ id = "Double", kol = 5.25, rzad = -1, od = "Twin", icon = "HexEggDouble", name = "DOUBLE HATCH", stat = "EggMulti", per = 1, max = 1,
+						cap = "OPEN 2 AT ONCE", desc = "Open 2 eggs with one buy (you pay for both)" },
 				},
 			},
 			{
-				id = "Capacity",
+				id = "Power",
 				nodes = {
-					{ "Bag1", -1, 0, "", "HexPetBag", "PET BAG I", "PetStorage", 10, 5, "+10 pet storage" },
-					{ "Slot", -1, 1, "", "HexPetSlot", "PET SLOT", "PetSlots", 1, 2, "+1 pet equipped at once", true },
-					{ "Bag2", -2, 0, "Bag1", "HexPetCrates", "PET BAG II", "PetStorage", 20, 5, "+20 pet storage" },
-					{ "House", -2, 1, "Slot", "HexPetPen", "BIGGER PEN", "PenSlots", 1, 2, "+1 pet working in the Pet Pen", true },
+					{ id = "Bond", kol = 1.25, rzad = 0, od = "", icon = "HexPetBond", name = "PET BOND", stat = "PetBond", per = 8, max = 5,
+						cap = "+8% PET BONUSES", desc = "Bonuses from your pets" },
+					{ id = "Merge", kol = 2.25, rzad = 0, od = "Bond", icon = "HexMergeDeal", name = "MERGE DEAL", stat = "MergeDeal", per = 8, max = 5,
+						cap = "-8% MERGE PRICE", desc = "Pet merge price" },
+					{ id = "Slot", kol = 3.25, rzad = 0, od = "Merge", icon = "HexPetSlot", name = "THIRD PET", stat = "PetSlots", per = 1, max = 1,
+						cap = "3 PETS IN YOUR TEAM", desc = "One more pet in your team" },
 				},
 			},
 			{
-				id = "Income",
+				id = "Pen",
 				nodes = {
-					-- D-276 C (Paweł 14.12): działają w pakiecie petów (swiat/pety_proba, SerwerPetow): FISH FEAST = % więcej
-					-- Rybek na sekundę z zagrody (atrybut ST_FishIncome), EGG DEAL = % taniej każde jajko (ST_EggDiscount)
-					{ "Fish1", 0, 1, "", "HexFish", "FISH FEAST", "FishIncome", 5, 5, "Fish per second from the Pet Pen" },
-					{ "Cheap", 0, 2, "Fish1", "HexEggDeal", "EGG DEAL", "EggDiscount", 2, 5, "Egg price" },
-					-- D-286, agent Karola 16.12 (Karol, pytanie 207 a; plik Pawła w porozumieniu): SLEEPY PEN — dochód
-					-- zagrody poza grą (połowa stawki) liczy się dłużej: baza 4 h, +2 h na poziom (ST_PenNap), najwyżej 10 h
-					{ "Nap", 1, 1, "Fish1", "HexPetPen", "SLEEPY PEN", "PenNap", 2, 3,
-						"+2 h of Pet Pen fish while you are away (base 4 h, max 10 h)" },
+					-- D-276 C, D-286: FISH FEAST = % więcej Rybek z zagrody, SLEEPY PEN = dłuższy dochód poza grą
+					{ id = "Fish1", kol = 1.25, rzad = 1, od = "", icon = "HexFish", name = "FISH FEAST", stat = "FishIncome", per = 8, max = 5,
+						cap = "+8% PEN FISH", desc = "Fish per second from the Pet Pen" },
+					{ id = "Nap", kol = 2.25, rzad = 1, od = "Fish1", icon = "HexPetPen", name = "SLEEPY PEN", stat = "PenNap", per = 2, max = 3,
+						cap = "+2 h WHILE AWAY", desc = "+2 h of Pet Pen fish while you are away (base 4 h, max 10 h)" },
+					{ id = "Bag1", kol = 3.25, rzad = 1, od = "Nap", icon = "HexPetBag", name = "PET BAG", stat = "PetStorage", per = 10, max = 5,
+						cap = "+10 PET STORAGE", desc = "+10 pet storage" },
 				},
 			},
 		},
 	},
 }
 
--- węzły schowane z okna (D-276 C): dane i id zostają (zapis graczy), klient ich nie rysuje, serwer nie sprzedaje
-local HIDDEN = { Pets_Lucky = true, Pets_Auto = true, Pets_Slot = true, Pets_House = true }
+-- pola (tabliczki) pod heksami: zakres kolumn i rzędów, napis (w lewym górnym rogu), kolor kafli, gora = dodatkowy
+-- margines na napis, gdy pod nim od razu leży heks; pola ścieżek dokłada zones() z PATHS
+local ZONES: { [string]: { any } } = {
+	Class = {
+		{ id = "Basics", title = "", tile = "Zloty", k0 = 0, r0 = -1.62, k1 = 1, r1 = 1.62 },
+	},
+	Player = {
+		{ id = "Stats", title = "FIGHT", tile = "Niebieski", k0 = -4.2, r0 = -1.5, k1 = -1.2, r1 = 1.66 },
+		{ id = "Income", title = "LOOT", tile = "Zielony", k0 = 1.2, r0 = -1.5, k1 = 3.2, r1 = 0.42 },
+		{ id = "Speed", title = "BATTLE SPEED", gora = 30, tile = "Fioletowy", k0 = 1.2, r0 = 1.66, k1 = 3.2, r1 = 1.66 },
+	},
+	Pets = {
+		{ id = "Eggs", title = "EGGS", gora = 40, tile = "Fioletowy", k0 = 1.25, r0 = -1, k1 = 5.25, r1 = -1 },
+		{ id = "Power", title = "PET TEAM", gora = 40, tile = "Niebieski", k0 = 1.25, r0 = 0, k1 = 3.25, r1 = 0 },
+		{ id = "Pen", title = "PET PEN", gora = 40, tile = "Zielony", k0 = 1.25, r0 = 1, k1 = 3.25, r1 = 1 },
+	},
+}
+local PATH_ROWS = { { -1.62, -0.62 }, { 0.62, 1.62 } } -- rzędy pasa pierwszej i drugiej ścieżki
+local TILES = { Stats = "Niebieski", Income = "Zielony", Speed = "Fioletowy", Eggs = "Fioletowy", Power = "Niebieski",
+	Pen = "Zielony", Skills = "Zloty", Path = "Zloty" }
 
 -- czytelne nazwy statystyk do opisu „+3% Fish from fights” (D-146: Rybki zamiast Złota; XP zamiast EXP — D-276 B)
 local LABELS = {
@@ -195,18 +388,20 @@ SkillTreeData.STAT_SCALE = 10
 -- D-320 (Karol 22.12.2026): heksy gałęzi Stats inne u klasy niż u Wojownika — nazwa, ikona, statystyka, ile za poziom
 -- i opis; id, miejsce, cena i liczba poziomów wspólne. Po zmianie klasy kupione poziomy idą za klasą (serwer drzewka
 -- przelicza premie przy zmianie atrybutu Class). Zastępuje zamianę STR → DEX / INT z 20.12.
-type ClassNode = { icon: string, name: string, stat: string, per: number, desc: string }
+type ClassNode = { icon: string, name: string, stat: string, per: number, cap: string, desc: string }
 SkillTreeData.CLASS_NODES = {
 	Scout = {
-		Player_Int1 = { icon = "HexDeadlyAim", name = "DEADLY AIM", stat = "CritDamage", per = 5, desc = "Crit damage" },
-		Player_Str2 = { icon = "HexQuickDraw", name = "QUICK DRAW", stat = "StartMana", per = 8,
+		Player_Int1 = { icon = "HexDeadlyAim", name = "DEADLY AIM", stat = "CritDamage", per = 5, cap = "+5% CRIT DAMAGE", desc = "Crit damage" },
+		Player_Str2 = { icon = "HexQuickDraw", name = "QUICK DRAW", stat = "StartMana", per = 8, cap = "+8 START MANA",
 			desc = "Mana at the start of a fight" },
 	},
 	Mage = {
-		Player_Str1 = { icon = "HexSpellPower", name = "SPELL POWER", stat = "SpellPower", per = 3, desc = "Skill damage" },
-		Player_Int1 = { icon = "HexManaSpark", name = "MANA SPARK", stat = "StartMana", per = 5,
+		Player_Str1 = { icon = "HexSpellPower", name = "SPELL POWER", stat = "SpellPower", per = 3, cap = "+3% SKILL DAMAGE",
+			desc = "Skill damage" },
+		Player_Int1 = { icon = "HexManaSpark", name = "MANA SPARK", stat = "StartMana", per = 5, cap = "+5 START MANA",
 			desc = "Mana at the start of a fight" },
-		Player_Str2 = { icon = "HexCheapSpells", name = "CHEAP SPELLS", stat = "ManaCost", per = 2, desc = "Skill mana cost" },
+		Player_Str2 = { icon = "HexCheapSpells", name = "CHEAP SPELLS", stat = "ManaCost", per = 2, cap = "-2% MANA COST",
+			desc = "Skill mana cost" },
 	},
 } :: { [string]: { [string]: ClassNode } }
 
@@ -225,6 +420,12 @@ SkillTreeData.FIGHT = {
 	EnemyArmor = { mod = "pancerz_wroga", mnoznik = -0.01 },
 	ManaCost = { mod = "koszt_many", mnoznik = 0.01 },
 	NineLives = { mod = "leczenie", mnoznik = 0.01 },
+	-- ścieżki klas (Karol 22.12)
+	Damage = { mod = "cios", mnoznik = 0.01 }, -- wszystkie obrażenia: zwykły cios i umiejętności
+	ManaGain = { mod = "zysk_many", mnoznik = 0.01 },
+	PoisonPower = { mod = "sila_trucizny", mnoznik = 0.01 },
+	PoisonStacks = { mod = "stosy_trucizny", mnoznik = 1 },
+	BurnCrit = { mod = "podpalenie_kryt", mnoznik = 0.01 },
 } :: { [string]: { mod: string, mnoznik: number } }
 SkillTreeData.LIFE_THRESHOLD = 0.35 -- NINE LIVES: poniżej tego ułamka życia (opis węzła mówi „below 35% HP”)
 
@@ -233,18 +434,18 @@ SkillTreeData.LIFE_THRESHOLD = 0.35 -- NINE LIVES: poniżej tego ułamka życia 
 -- Zmiana liczb w silniku = zmiana tutaj (opis ma mówić prawdę).
 local BAZA_SKILLI = {
 	ShieldBlock = { { v = 4.2, co = "block chance" }, { v = 15.7, co = "Armor" } },
-	WarCry = { { v = 10.8, co = "basic attack damage" } },
+	WarCry = { { v = 13, co = "basic attack damage" } },
 }
 
 -- umiejętności, których liczby są już w opisie drzewka (karta nie powtarza linii z Shared.SkilleDane)
 SkillTreeData.NUMBERS_IN_TEXT = { ShieldBlock = true, WarCry = true }
 
 -- statystyki, których węzeł obniża wartość (opis z minusem): EGG DEAL = taniej jajko
-local MINUS = { EggDiscount = true, EnemyArmor = true, ManaCost = true }
+local MINUS = { EggDiscount = true, EnemyArmor = true, ManaCost = true, MergeDeal = true }
 
 -- statystyki liczone w sztukach, nie w procentach: opis węzła mówi wszystko
-local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true, EggSpeed = true,
-	PetStorage = true, EggAuto = true, PenNap = true, -- PenNap: D-286 (godziny, nie %)
+local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true,
+	PetStorage = true, PenNap = true, BothPaths = true, -- PenNap: D-286 (godziny, nie %)
 	BattleSpeed = true } -- D-291: tempo walki (×2 / ×3 / ×4), sam opis węzła
 
 -- D-287, agent Karola 16.12: węzły z dodatkowym warunkiem — atrybut gracza musi być true (ustawia go serwer gry).
@@ -254,8 +455,11 @@ local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti =
 -- ceny, dopóki warunek nie jest spełniony. Kupione wcześniej węzły zostają (warunek dotyczy tylko nowych zakupów).
 -- Plan na krainy 5–12: B&C/Gra/Drzewko umiejętności postaci.md, sekcja „Drzewko na 12 krain (D-292)”.
 export type Req = { attr: string, hint: string, short: string, min: number? }
+local BOSS_LASU = { attr = "PokonalStraznikaLasu", hint = "BEAT THE FOREST GUARDIAN", short = "FOREST BOSS" }
 local BOSS_BAGNA = { attr = "PokonalStraznikaBagna", hint = "BEAT THE SWAMP GUARDIAN", short = "SWAMP BOSS" }
+local BOSS_PUSTYNI = { attr = "PokonalStraznikaPustyni", hint = "BEAT THE DESERT GUARDIAN", short = "DESERT BOSS" }
 local BOSS_DZUNGLI = { attr = "PokonalStraznikaDzungli", hint = "BEAT THE JUNGLE GUARDIAN", short = "JUNGLE BOSS" }
+local BOSS_GOR = { attr = "PokonalStraznikaGor", hint = "BEAT THE MOUNTAINS GUARDIAN", short = "PEAK BOSS" }
 local function poziom(n: number): Req
 	return { attr = "Level", min = n, hint = "REACH LEVEL " .. n, short = "LV " .. n }
 end
@@ -265,18 +469,54 @@ local REQUIRES: { [string]: Req } = {
 	Player_Speed3 = BOSS_DZUNGLI,
 	Player_Speed4 = poziom(40),
 	-- drugi slot umiejętności po Bagnie (D-320, Karol 22.12; dawniej po Dżungli — przez trzy krainy kupiona pasywka leżała
-	-- nieużywana), trzeci w połowie gry (koniec 6. krainy, ok. poziom 60)
+	-- nieużywana), trzeci po Strażniku Pustyni (Karol 22.12: gra ma na start 6 krain; dawniej poziom 60, czyli to samo
+	-- miejsce gry, ale szybki gracz czekał na poziom)
 	Player_Slot2 = BOSS_BAGNA,
-	Player_Slot3 = poziom(60),
+	Player_Slot3 = BOSS_PUSTYNI,
 	-- dalsze pierścienie statystyk i łupu z poziomem
 	Player_Str2 = poziom(15),
 	Player_Con2 = poziom(15),
-	Player_Forge = poziom(10), -- D-323: po Lesie, gdy zaczyna się kucie z Bagna
 	Player_Find = poziom(20),
+	Player_Forge = poziom(10), -- D-323: po Lesie, gdy zaczyna się kucie z Bagna
 	Player_All = poziom(30),
-	-- miejsca na pety: na niskich poziomach nikt nie ma 50 petów
-	Pets_Bag1 = poziom(25),
-	Pets_Bag2 = poziom(50),
+	-- ścieżki klasy po Strażniku Lasu (Karol 22.12): najpierw gracz poznaje klasę, potem wybiera
+	Player_PathBerserker = BOSS_LASU,
+	Player_PathPaladin = BOSS_LASU,
+	Player_PathAssassin = BOSS_LASU,
+	Player_PathRanger = BOSS_LASU,
+	Player_PathWarlock = BOSS_LASU,
+	Player_PathArchmage = BOSS_LASU,
+	-- druga umiejętność ścieżki po Bagnie (razem ze SLOTEM II), trzecia po Dżungli — do 22.12 gracz miał wszystkie po
+	-- ok. 4 godzinach z 15 (tools/walka/drzewko_dlugosc.py)
+	Player_Cry = BOSS_BAGNA,
+	Player_Block = BOSS_BAGNA,
+	Player_Eye = BOSS_BAGNA,
+	Player_Agility = BOSS_BAGNA,
+	Player_Missile = BOSS_BAGNA,
+	Player_Barrier = BOSS_BAGNA,
+	Player_Render = BOSS_DZUNGLI,
+	Player_Colossus = BOSS_DZUNGLI,
+	Player_Flurry = BOSS_DZUNGLI,
+	Player_Rush = BOSS_DZUNGLI,
+	Player_Focused = BOSS_DZUNGLI,
+	Player_Flow = BOSS_DZUNGLI,
+	-- D-325: czwarta umiejętność ścieżki na Góry, super-umiejętność w połowie Gór (poziomy 65–85), obie ścieżki po Górach
+	Player_Claws = BOSS_PUSTYNI,
+	Player_Bash = BOSS_PUSTYNI,
+	Player_Shadow = BOSS_PUSTYNI,
+	Player_Snare = BOSS_PUSTYNI,
+	Player_Curse = BOSS_PUSTYNI,
+	Player_Chain = BOSS_PUSTYNI,
+	Player_SkyBlade = poziom(70),
+	Player_SunHammer = poziom(70),
+	Player_Dance = poziom(70),
+	Player_ArrowStorm = poziom(70),
+	Player_BlackHole = poziom(70),
+	Player_FallingStar = poziom(70),
+	Player_Both = BOSS_GOR,
+	-- trzeci pet w drużynie po Dżungli; magazyn: nikt nie zbiera 50 petów w pierwszych krainach (ok. 4 jajek na krainę)
+	Pets_Slot = BOSS_DZUNGLI,
+	Pets_Bag1 = poziom(40),
 }
 
 -- Karol 16.12 (D-292): ceny węzłów specjalnych w Diamentach za poziom (cena poziomu n = PRICE × n); reszta węzłów
@@ -287,14 +527,27 @@ local PRICE: { [string]: number } = {
 	Player_Speed4 = 200,
 	Player_Slot2 = 150,
 	Player_Slot3 = 300,
+	Player_Both = 300,
+	-- pety (Karol 22.12, „lepiej zbalansuj wszystko”): moc jajka tania na start, DOUBLE HATCH droższy, bo tylko wygodny
+	Pets_Lucky = 15,
+	Pets_Cheap = 20,
+	Pets_Nest = 40,
+	Pets_Twin = 20,
+	Pets_Double = 60,
+	Pets_Bond = 20,
+	Pets_Merge = 15,
+	Pets_Slot = 150,
+	Pets_Fish1 = 15,
+	Pets_Nap = 20,
 	Pets_Bag1 = 40,
-	Pets_Bag2 = 60,
 }
+-- ścieżki: heks startowy, umiejętność z poziomami, pasywka (jeden poziom — działa od razu w pełni), mistrzostwo, moc
+-- końcowa; D-325: późna = czwarta umiejętność (po Pustyni), super = super-umiejętność
+local PRICE_PATH = { fork = 40, skill = 25, passive = 75, mastery = 30, final = 150, late = 50, super = 100 }
 
--- Pety: magazyn (D-203) i kliknięcia otwierające jajo — wartości bazowe, do których dolicza się drzewko.
+-- Pety: magazyn (D-203) — wartość bazowa, do której dolicza się drzewko; LUCKY NEST: co które jajko jest pewne
 SkillTreeData.PET_STORAGE_BASE = 50
-SkillTreeData.EGG_CLICKS_BASE = 5
-SkillTreeData.EGG_CLICKS_MIN = 2
+SkillTreeData.EGG_NEST = { 8, 6, 5 } -- poziom węzła → co które jajko daje na pewno Rzadkiego albo lepszego peta
 
 SkillTreeData.HiddenTabs = {} :: { [string]: boolean } -- zakładka w danych, ale wyłączona (dziś żadna)
 -- Karol 16.12 (D-292): korzenie HERO i PETS otwarte od startu za darmo (serwer drzewka daje je każdemu graczowi)
@@ -311,65 +564,59 @@ SkillTreeData.TUTORIAL_COST = 35 -- = cost(Player_Slot1, 1) + cost(pierwsza umie
 SkillTreeData.Tabs = {} :: { { id: string, title: string } }
 SkillTreeData.Nodes = {} :: { [string]: Node }
 SkillTreeData.Order = {} :: { [string]: { string } } -- id węzłów w kolejności rysowania, per zakładka
-SkillTreeData.Cells = {} :: { [string]: { [string]: string } } -- zakładka → "q,r" → id węzła
 
-local SQRT3 = math.sqrt(3)
-
-local function hexDistance(q: number, r: number): number
-	return math.max(math.abs(q), math.abs(r), math.abs(q + r))
-end
-
-function SkillTreeData.cellKey(q: number, r: number): string
-	return q .. "," .. r
-end
-
+local SIATKA: { [string]: { dx: number, dy: number } } = {}
 for _, tab in ipairs(TABS) do
-	table.insert(SkillTreeData.Tabs, { id = tab.id, title = string.upper(tab.id) })
-	local order, cells, zajeteKlas = {}, {}, {}
-	local rootId = tab.id .. "_Root"
-	SkillTreeData.Nodes[rootId] = {
-		id = rootId, tab = tab.id, branch = nil, parent = nil, q = 0, r = 0, x = 0, y = 0, depth = 0,
-		icon = tab.root.icon, name = tab.root.name, stat = nil, per = 0, max = 1,
-		desc = "Unlocks the " .. string.upper(tab.id) .. " tree",
-	}
-	table.insert(order, rootId)
-	cells["0,0"] = rootId
+	table.insert(SkillTreeData.Tabs, { id = tab.id, title = tab.title })
+	SIATKA[tab.id] = { dx = tab.dx, dy = tab.dy }
+	local order = {}
+	if tab.root then
+		local rootId = tab.prefix .. "Root"
+		SkillTreeData.Nodes[rootId] = {
+			id = rootId, tab = tab.id, branch = nil, parent = nil, x = 0, y = 0, depth = 0,
+			icon = tab.root.icon, name = tab.root.name, stat = nil, per = 0, max = 1, tile = "Zloty",
+			desc = "Unlocks the " .. tab.title .. " tree",
+		}
+		table.insert(order, rootId)
+	end
 	for _, br in ipairs(tab.branches) do
 		for _, n in ipairs(br.nodes) do
-			local id = tab.id .. "_" .. n[1]
-			local q, r = n[2], n[3]
-			local key = SkillTreeData.cellKey(q, r)
-			-- węzeł klasy: własna warstwa heksów (klucz z klasą); wspólny heks nie może kolidować z żadną warstwą
-			local klucz = if n[13] then n[13] .. ":" .. key else key
-			assert(cells[klucz] == nil and (n[13] ~= nil or not zajeteKlas[key]), "dwa węzły w jednym heksie: " .. id)
-			if n[13] then
-				assert(cells[key] == nil, "węzeł klasy na heksie wspólnym: " .. id)
-				zajeteKlas[key] = true
-			end
+			local d: any = n
+			local id = tab.prefix .. d.id
 			assert(SkillTreeData.Nodes[id] == nil, "powtórzone id węzła: " .. id)
-			local stat = n[7]
+			local kolor = TILES[br.id]
+			if d.path then
+				for _, sc in ipairs(SkillTreeData.PATHS[d.klasa]) do
+					if sc.id == d.path then
+						kolor = sc.tile
+					end
+				end
+			end
 			SkillTreeData.Nodes[id] = {
 				id = id, tab = tab.id, branch = br.id,
-				parent = if n[4] == "" then rootId else tab.id .. "_" .. n[4],
-				q = q, r = r, x = 1.5 * q, y = SQRT3 * (r + q / 2), depth = hexDistance(q, r),
-				icon = n[5], name = n[6], stat = stat, per = n[8], max = n[9],
-				label = LABELS[stat], desc = n[10], soon = n[11] == true, engine = n[12], klasa = n[13],
-				hidden = HIDDEN[id] == true,
+				parent = tab.prefix .. (if d.od == "" then "Root" else d.od),
+				x = d.kol * tab.dx, y = d.rzad * tab.dy, depth = 0,
+				icon = d.icon, name = d.name, cap = d.cap, stat = d.stat, per = d.per, max = d.max, extra = d.extra,
+				label = LABELS[d.stat], desc = d.desc, soon = d.soon == true, hidden = d.hidden == true, engine = d.engine,
+				klasa = d.klasa, path = d.path, fork = d.fork == true, full = d.full == true, super = d.super == true, both = d.both == true,
+				need = d.need, tile = kolor,
 			}
-			cells[klucz] = id
 			table.insert(order, id)
 		end
 	end
-	for _, id in ipairs(order) do -- rodzic musi istnieć i sąsiadować (inaczej plaster kłamie o drodze)
-		local node = SkillTreeData.Nodes[id]
-		if node.parent then
-			local p = SkillTreeData.Nodes[node.parent]
-			assert(p, "brak rodzica węzła " .. id)
-			assert(hexDistance(node.q - p.q, node.r - p.r) == 1, "rodzic nie sąsiaduje z węzłem " .. id)
-		end
-	end
 	SkillTreeData.Order[tab.id] = order
-	SkillTreeData.Cells[tab.id] = cells
+end
+-- głębokość = długość drogi do korzenia; rodzic musi istnieć, a węzeł ścieżki nie może wisieć na drugiej ścieżce
+for id, node in pairs(SkillTreeData.Nodes) do
+	local d, p = 0, node.parent
+	while p do
+		local r = SkillTreeData.Nodes[p]
+		assert(r, "brak rodzica węzła " .. id)
+		assert(not (node.path and r.path and node.path ~= r.path), "węzeł na cudzej ścieżce: " .. id)
+		d = d + 1
+		p = r.parent
+	end
+	node.depth = d
 end
 
 -- cena kolejnego poziomu (poziom = obecny + 1) w Diamentach
@@ -378,6 +625,15 @@ function SkillTreeData.cost(node: Node, nextLevel: number): number
 		return SkillTreeData.ROOT_COST
 	end
 	local cena = PRICE[node.id]
+	if node.path and not cena then
+		cena = if node.fork then PRICE_PATH.fork
+			elseif node.full then PRICE_PATH.final
+			elseif node.branch == "Path" then PRICE_PATH.mastery
+			elseif node.super then PRICE_PATH.super
+			elseif REQUIRES[node.id] == BOSS_PUSTYNI then PRICE_PATH.late
+			elseif node.max > 1 then PRICE_PATH.skill
+			else PRICE_PATH.passive
+	end
 	if cena then
 		return cena * nextLevel
 	end
@@ -409,7 +665,8 @@ end
 -- (sztuki i pasywki: cały opis w `desc`)
 function SkillTreeData.valueText(node: Node, level: number): string?
 	local stat = node.stat
-	if node.depth == 0 or not stat or COUNTS[stat] or string.sub(stat, 1, 2) == "P_" then
+	if node.depth == 0 or not stat or COUNTS[stat] or string.sub(stat, 1, 2) == "P_"
+		or (node.branch == "Path" and node.max == 1) then -- start i moc końcowa ścieżki: cały opis w `desc`
 		return nil
 	end
 	if node.branch == "Skills" and node.engine then
@@ -425,6 +682,8 @@ function SkillTreeData.valueText(node: Node, level: number): string?
 		return if level <= 1 then "base power" else string.format("+%d%%", premia)
 	elseif stat == "AllStats" then
 		return string.format("at least +%d to all stats", level * SkillTreeData.STAT_SCALE)
+	elseif stat == "EggNest" then
+		return level > 0 and string.format("every %dth egg", SkillTreeData.EGG_NEST[level]) or nil
 	elseif stat == "NineLives" then
 		return proc(node.per * level) .. "% HP"
 	elseif stat == "StartMana" then
@@ -445,7 +704,7 @@ end
 --   heks walki (D-320): „Block chance: +1.2% per level”; ALL STATS: „+1% to all stats per level (at least +10)”;
 --   reszta: „opis: +N% per level” / „+N% etykieta per level”; sztuki i pasywki — sam opis węzła.
 function SkillTreeData.describe(node: Node, level: number): string
-	local wartosc = SkillTreeData.valueText(node, level)
+	local wartosc = SkillTreeData.valueText(node, math.max(level, 1))
 	if not wartosc then
 		return node.desc or ""
 	end
@@ -465,6 +724,9 @@ function SkillTreeData.describe(node: Node, level: number): string
 	elseif stat == "AllStats" then
 		-- Karol 22.12 (zadanie: przegląd drzewka): po statystykach ×10 opis mówił „+1”, a silnik daje co najmniej +10 za rangę
 		s = string.format("+%d%% to all stats per level (at least +%d)", node.per, SkillTreeData.STAT_SCALE)
+	elseif stat == "EggNest" then
+		s = string.format("%s in every %dth, %dth or %dth egg", node.desc or "", SkillTreeData.EGG_NEST[1],
+			SkillTreeData.EGG_NEST[2], SkillTreeData.EGG_NEST[3])
 	elseif stat == "NineLives" then
 		s = string.format("%s %s%% of max HP per level", node.desc or "", proc(node.per))
 	elseif stat == "StartMana" then
@@ -512,25 +774,117 @@ function SkillTreeData.forPlayer(node: Node, klasa: any): Node
 	return (w and w[node.id]) or node
 end
 
--- dostępny = rodzic kupiony (węzeł startowy zawsze dostępny)
--- Rodzic z warstwy klasy (np. POWER SLASH pod SKILL SLOT II) liczy się w każdej warstwie: wystarczy węzeł dowolnej
--- klasy na tym samym heksie (Zwiadowca kupuje DIVE STRIKE, Mag FIREBALL).
-local KLASY = { "Warrior", "Scout", "Mage" }
-function SkillTreeData.isAvailable(node: Node, levels: { [string]: number }): boolean
-	if node.parent == nil or (levels[node.parent] or 0) >= 1 then
-		return true
+-- ścieżki klasy otwarte przez gracza (id z PATHS, kolejność PATHS); `klasa` = atrybut Class
+function SkillTreeData.ownedPaths(levels: { [string]: number }, klasa: any): { string }
+	local w = {}
+	for _, sc in ipairs(SkillTreeData.PATHS[klasa] or {}) do
+		if (levels["Player_Path" .. sc.id] or 0) >= 1 then
+			table.insert(w, sc.id)
+		end
 	end
-	local p = SkillTreeData.Nodes[node.parent]
-	if p and p.klasa then
-		local key = SkillTreeData.cellKey(p.q, p.r)
-		for _, k in KLASY do
-			local id = SkillTreeData.Cells[p.tab] and SkillTreeData.Cells[p.tab][k .. ":" .. key]
-			if id and (levels[id] or 0) >= 1 then
-				return true
-			end
+	return w
+end
+
+-- ścieżka, której heksy stałe teraz działają: wybór gracza (`wybor` = atrybut SkillPath), a gdy go nie ma albo ścieżka
+-- nie jest otwarta — pierwsza otwarta; nil = żadna nie jest otwarta; BOTH = heks TWO PATHS kupiony i obie otwarte
+SkillTreeData.BOTH = "Both"
+function SkillTreeData.activePath(levels: { [string]: number }, klasa: any, wybor: any): string?
+	local moje = SkillTreeData.ownedPaths(levels, klasa)
+	if #moje > 1 and (levels.Player_Both or 0) >= 1 then
+		return SkillTreeData.BOTH
+	end
+	for _, id in ipairs(moje) do
+		if id == wybor then
+			return id
+		end
+	end
+	return moje[1]
+end
+
+-- heks stały nieaktywnej ścieżki: kupiony, ale czeka na przełączenie (umiejętności ścieżek działają zawsze)
+function SkillTreeData.isIdle(node: Node, aktywna: string?): boolean
+	return node.path ~= nil and node.branch == "Path" and aktywna ~= SkillTreeData.BOTH and node.path ~= aktywna
+end
+
+-- ile innych węzłów gałęzi jest na maksie (warunek `need`)
+local function pelnych(node: Node, levels: { [string]: number }): number
+	local ile = 0
+	for id, n in pairs(SkillTreeData.Nodes) do
+		if n.branch == node.need.branch and id ~= node.id and (levels[id] or 0) >= n.max then
+			ile = ile + 1
+		end
+	end
+	return ile
+end
+
+-- czy gracz otworzył obie ścieżki którejś klasy (warunek heksa TWO PATHS)
+local function obieSciezki(levels: { [string]: number }): boolean
+	for klasa in pairs(SkillTreeData.PATHS) do
+		if #SkillTreeData.ownedPaths(levels, klasa) > 1 then
+			return true
 		end
 	end
 	return false
+end
+
+-- dostępny = już kupiony (dalsze poziomy) albo: rodzic kupiony (`full`: na maksie) i `need` spełnione.
+-- Warunki postępu (Strażnik, poziom gracza) sprawdza osobno reqMet.
+function SkillTreeData.isAvailable(node: Node, levels: { [string]: number }): boolean
+	if (levels[node.id] or 0) >= 1 then
+		return true
+	end
+	if node.parent then
+		local p = SkillTreeData.Nodes[node.parent]
+		if (levels[node.parent] or 0) < (if node.full then p.max else 1) then
+			return false
+		end
+	end
+	if node.both and not obieSciezki(levels) then
+		return false
+	end
+	return node.need == nil or pelnych(node, levels) >= node.need.ile
+end
+
+-- czego brakuje, żeby węzeł był dostępny: podpowiedź na kartę i krótki napis na heks; nil = niczego
+function SkillTreeData.missing(node: Node, levels: { [string]: number }, klasa: any): (string?, string?)
+	if SkillTreeData.isAvailable(node, levels) then
+		return nil, nil
+	end
+	if node.parent then
+		local p = SkillTreeData.forPlayer(SkillTreeData.Nodes[node.parent], klasa)
+		local jest = levels[node.parent] or 0
+		if node.full and jest < p.max then
+			return string.format("MAX OUT %s (%d/%d)", p.name, jest, p.max), "LOCKED"
+		elseif jest < 1 then
+			return "FIRST UNLOCK " .. p.name, "LOCKED"
+		end
+	end
+	if node.both then
+		return "UNLOCK BOTH PATHS FIRST", "LOCKED"
+	end
+	return string.format("MAX OUT %d FIGHT HEXES (%d/%d)", node.need.ile, pelnych(node, levels), node.need.ile), "LOCKED"
+end
+
+-- tabliczki zakładki dla klasy: { id, title, sub, tile, path, x0, y0, x1, y1 } — środki skrajnych heksów (jednostki jak
+-- node.x, node.y); klient dodaje margines na kafel i napis
+function SkillTreeData.zones(tabId: string, klasa: any): { any }
+	local s = SIATKA[tabId]
+	local w = {}
+	local function dodaj(z: any)
+		table.insert(w, { id = z.id, title = z.title, sub = z.sub, tile = z.tile, path = z.path, gora = z.gora or 0,
+			x0 = z.k0 * s.dx, y0 = z.r0 * s.dy, x1 = z.k1 * s.dx, y1 = z.r1 * s.dy })
+	end
+	for _, z in ipairs(ZONES[tabId] or {}) do
+		dodaj(z)
+	end
+	if tabId == "Class" then
+		for i, sc in ipairs(SkillTreeData.PATHS[klasa] or {}) do
+			dodaj({ id = sc.id, title = sc.name, sub = sc.sub, tile = sc.tile, path = sc.id, k0 = 2.2, r0 = PATH_ROWS[i][1],
+				k1 = 6.2, r1 = PATH_ROWS[i][2] })
+		end
+		dodaj({ id = "Both", title = "", tile = "Zloty", k0 = 7.3, r0 = 0, k1 = 7.3, r1 = 0 }) -- D-325: TWO PATHS
+	end
+	return w
 end
 
 -- D-287, agent Karola 16.12: dodatkowy warunek węzła (REQUIRES) — nil, gdy węzeł go nie ma
@@ -557,14 +911,22 @@ end
 
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)
 -- D-320: `klasa` (atrybut Class) — węzeł liczy się tak, jak widzi go klasa gracza (forPlayer)
-function SkillTreeData.sums(levels: { [string]: number }, klasa: any?): { [string]: number }
+-- Karol 22.12: `wybor` (atrybut SkillPath) — heksy stałe ścieżek liczą się tylko z aktywnej (activePath)
+function SkillTreeData.sums(levels: { [string]: number }, klasa: any?, wybor: any?): { [string]: number }
 	local sums: { [string]: number } = {}
+	local aktywna = SkillTreeData.activePath(levels, klasa, wybor)
 	for id, lvl in pairs(levels) do
 		local surowy = SkillTreeData.Nodes[id]
 		local node = surowy and SkillTreeData.forPlayer(surowy, klasa)
-		if node and node.stat and not node.soon and not node.hidden and type(lvl) == "number" and lvl > 0 then
+		if node and node.stat and not node.soon and not node.hidden and type(lvl) == "number" and lvl > 0
+			and (klasa == nil or node.klasa == nil or node.klasa == klasa) -- ścieżka innej klasy nie działa
+			and (klasa == nil or not SkillTreeData.isIdle(node, aktywna)) then
+			local ranga = math.min(math.floor(lvl), node.max)
 			local stat = node.stat :: string
-			sums[stat] = (sums[stat] or 0) + node.per * math.min(math.floor(lvl), node.max)
+			sums[stat] = (sums[stat] or 0) + node.per * ranga
+			for _, e in ipairs(node.extra or {}) do
+				sums[e[1]] = (sums[e[1]] or 0) + e[2] * ranga
+			end
 		end
 	end
 	return sums
@@ -583,6 +945,31 @@ function SkillTreeData.fightMods(sums: { [string]: number }): { [string]: number
 		premie.leczenie_prog = SkillTreeData.LIFE_THRESHOLD
 	end
 	return premie
+end
+
+-- Przebudowa 22.12.2026: węzły, które zniknęły albo leżą teraz za wyborem ścieżki — stary zapis oddaje za nie Diamenty
+-- (cena poziomu n = wartość × n, jak przy zakupie). Serwer robi to raz (wersja zapisu drzewka).
+SkillTreeData.SAVE_VERSION = 2
+SkillTreeData.REFUND = {
+	Player_Block = 20, Player_Crush = 20, Player_Stone = 25, Player_Cry = 25, Player_Colossus = 25, Player_Render = 25,
+	Player_Agility = 20, Player_Poison = 20, Player_Focus = 25, Player_Eye = 25, Player_Rush = 25, Player_Flurry = 25,
+	Player_Flow = 20, Player_Ice = 20, Player_Barrier = 25, Player_Venom = 25, Player_Focused = 25, Player_Missile = 25,
+	Pets_Fast = 15, Pets_Triple = 20, Pets_Auto = 20, Pets_House = 20, Pets_Bag2 = 60,
+} :: { [string]: number }
+
+-- stare poziomy → ile Diamentów wraca i które węzły znikają z zapisu
+function SkillTreeData.refund(stare: { [string]: any }): (number, { string })
+	local suma, ids = 0, {}
+	for id, cena in pairs(SkillTreeData.REFUND) do
+		local lvl = stare[id]
+		if type(lvl) == "number" and lvl >= 1 and lvl <= 10 then
+			for n = 1, math.floor(lvl) do
+				suma = suma + cena * n
+			end
+			table.insert(ids, id)
+		end
+	end
+	return suma, ids
 end
 
 return SkillTreeData

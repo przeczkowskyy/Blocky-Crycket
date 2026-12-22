@@ -1,18 +1,18 @@
 --[[
 	ZakladkaUmiejetnosci — zakładka SKILLS w oknie drzewka umiejętności (D-279, Paweł 15.12.2026: makieta 46
 	z poprawkami). Projekt: B&C/UI/Zakładka umiejętności w drzewku (propozycja).md. Buduje ją SkillTreeClient
-	(trzecia zakładka obok PLAYER | PETS) i kładzie na polu mapy okna (Kit.Drzewko.Mapa, piksele projektu 1920 × 1080).
+	(osobna zakładka obok <KLASA> | HERO | PETS) i kładzie na polu mapy okna (Kit.Drzewko.Mapa, piksele projektu 1920 × 1080).
 
 	- BATTLE SLOTS (u góry): trzy heksy slotów walki I–III. Zajęty: fioletowy, ikona, nazwa pod heksem, LV.
 	  Pusty: biały z „+” (zielona poświata, gdy wybrana umiejętność może do niego wejść). Zamknięty: szary z kłódką
 	  i napisem SKILL TREE (sloty otwiera drzewko, nie cena w Diamentach) — kliknięcie przenosi do heksa
-	  SKILL SLOT w zakładce PLAYER. Obok IN BATTLE: dwie zasady i wiersz z następnym slotem do otwarcia.
+	  SKILL SLOT w zakładce klasy. Obok IN BATTLE: dwie zasady i wiersz z następnym slotem do otwarcia.
 	- Siatka: wszystkie umiejętności klasy gracza (atrybut Class) — najpierw założone (ptaszek, numer slotu), potem
 	  kupione, na końcu niekupione: szare, przygaszone, z kłódką i podpisem IN TREE. Ikony dokładnie na środku lica
 	  heksa (HEKS.LicoGora/LicoDol), nazwy pod heksem.
 	- Karta wybranej umiejętności (po prawej, zawsze widoczna): nazwa, ACTIVE/PASSIVE · klasa, ikona z poziomem,
 	  wiersze LEVEL / MANA / EFFECT / NEXT LEVEL (albo UNLOCK), linia stanu i dwa przyciski równej szerokości:
-	  UPGRADE / UNLOCK (skok do heksa w zakładce PLAYER — tam działa przytrzymanie, D-256) i EQUIP / UNEQUIP.
+	  UPGRADE / UNLOCK (skok do heksa w zakładce klasy — tam działa przytrzymanie, D-256) i EQUIP / UNEQUIP.
 	- Liczby (te same wzory co karta węzła drzewka i silnik walki): siła = 1 + per% × (poziom − 1), per = 10 z
 	  SkillTreeData (D-276; silnik: premia_poziomu_umiejetnosci = 0,1). EFFECT = opis z Shared.SkilleDane (dane
 	  walki) przeliczony przez siłę: u aktywnych obrażenia („Damage: …%”), u pasywek z poziomami (SHIELD BLOCK,
@@ -76,6 +76,8 @@ local SZARY_TXT = Color3.fromRGB(96, 124, 160)
 local FIOLET = Color3.fromRGB(158, 92, 226)
 local SZARY_NAGLOWEK = Color3.fromRGB(128, 138, 152)
 local NIEB = Color3.fromRGB(44, 132, 226)
+local SUPER = Color3.fromRGB(206, 118, 8) -- Karol 22.12 (D-325): super-umiejętność, raz na walkę
+local KOLOR_RODZAJU = { PASSIVE = FIOLET, ULTIMATE = SUPER }
 local ZIELONY = Color3.fromRGB(58, 168, 72)
 local ZIELONA_POSWIATA = Color3.fromRGB(120, 230, 120)
 local ZLOTY = Color3.fromRGB(255, 214, 64)
@@ -110,8 +112,8 @@ local SLOT_X = { 115, 295, 475 }
 local SLOT_TOP = 64 -- numery slotów nie wchodzą na wiersz tytułu
 local BITWA_X = 590 -- kolumna IN BATTLE
 local BITWA_W = LEWA_W - M - BITWA_X
--- siatka umiejętności: 5 kolumn na całą szerokość ramki
-local KOLUMN = 5
+-- siatka umiejętności: 6 kolumn na całą szerokość ramki
+local KOLUMN = 6 -- Karol 22.12 (D-325): klasa ma do 12 umiejętności, dwa wiersze po sześć
 local KAF_W = 126
 local KAF_TOP = 56
 local KAF_WIERSZ = 174
@@ -337,8 +339,11 @@ local function efekt(node: any, l: number): { string }
 	local f = sila(node, l)
 	local pasywka = d.rodzaj == "PASSIVE"
 	local out = {}
+	local od = if d.rodzaj == "ULTIMATE" then 2 else 1 -- D-325: „Once per fight…” ma na karcie własny wiersz WHEN
 	for i, linia in ipairs(d.opis) do
-		if i > 3 then
+		if i < od then
+			continue
+		elseif i >= od + 3 then
 			break
 		end
 		local s = linia
@@ -407,6 +412,19 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		end
 	end
 
+	-- Karol 22.12 (ścieżki klas): nazwa zakładki, w której odblokowuje się umiejętności, i ścieżka zamkniętej umiejętności
+	local function drzewo(): string
+		return (KLASA_NAZWA[klasa] or "CLASS") .. " tree"
+	end
+	local function sciezka(node: any): string?
+		for _, s in ipairs(if node.path then Data.PATHS[node.klasa] or {} else {}) do
+			if s.id == node.path then
+				return s.name .. " path"
+			end
+		end
+		return nil
+	end
+
 	local function przelicz()
 		local ok, t = pcall(HttpService.JSONDecode, HttpService, player:GetAttribute("SkillTree") or "{}")
 		poziomy = if ok and type(t) == "table" then t else {}
@@ -414,7 +432,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		local suma = 0
 		wszystkie = {}
 		local miejsce = {}
-		for _, id in ipairs(Data.Order.Player or {}) do
+		for _, id in ipairs(Data.Order.Class or {}) do -- Karol 22.12 (zadanie: ścieżki klas): umiejętności leżą w zakładce klasy
 			local n = Data.Nodes[id]
 			if n and n.branch == "Skills" then
 				if n.stat == "SkillSlots" then
@@ -877,13 +895,13 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		-- trzeci wiersz IN BATTLE: następny slot do otwarcia w drzewku (kliknięcie = skok do heksa)
 		local w3 = wierszeBitwy[3]
 		if slotow >= SLOTOW then
-			w3.t.Text = "All 3 slots are open"
+			w3.t.Text = "Ultimate: once, when enemy HP is below 50%" -- D-325; że sloty są otwarte, mówi licznik 3 / 3
 			w3.t.TextColor3 = CIEMNY
 		elseif slotow == 0 then
-			w3.t.Text = "Unlock SKILL SLOT I in the PLAYER tree  ›"
+			w3.t.Text = "Unlock SKILL SLOT I in the " .. drzewo() .. "  ›"
 			w3.t.TextColor3 = FIOLET
 		else
-			w3.t.Text = "Next: SKILL SLOT " .. RZYM[slotow + 1] .. " in the PLAYER tree  ›"
+			w3.t.Text = "Next: SKILL SLOT " .. RZYM[slotow + 1] .. " in the " .. drzewo() .. "  ›"
 			w3.t.TextColor3 = FIOLET
 		end
 	end
@@ -949,7 +967,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 				podpis, kolorPodpisu = "IN TREE", SZARY_TXT
 			else
 				podpis = if node.max > 1 then "LV " .. l .. "/" .. node.max else rz
-				kolorPodpisu = if rz == "PASSIVE" then FIOLET else NIEB
+				kolorPodpisu = KOLOR_RODZAJU[rz] or NIEB
 			end
 			local pd = tresc(pasek, podpis, { Name = "Sub", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, top + h + 84),
 				Size = UDim2.fromOffset(TEL_KROK - 12, 38), TextScaled = false, TextColor3 = kolorPodpisu, ZIndex = 3 }, PX_TEL_MIN)
@@ -1026,10 +1044,10 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 				podpis, kolorPodpisu = "IN TREE", SZARY_TXT
 			elseif node.max > 1 then
 				podpis = rz .. " · LV " .. l .. "/" .. node.max
-				kolorPodpisu = if rz == "PASSIVE" then FIOLET else NIEB
+				kolorPodpisu = KOLOR_RODZAJU[rz] or NIEB
 			else
 				podpis = rz
-				kolorPodpisu = if rz == "PASSIVE" then FIOLET else NIEB
+				kolorPodpisu = KOLOR_RODZAJU[rz] or NIEB
 			end
 			tresc(warstwaSiatki, podpis, { Name = "Sub", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, top + h + 27),
 				Size = UDim2.fromOffset(KOL_W - 14, 18), TextColor3 = kolorPodpisu, ZIndex = 3 }, 17)
@@ -1179,7 +1197,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		elseif zalozony(id) then
 			kStan.Text, kStan.TextColor3 = "EQUIPPED IN SLOT " .. RZYM[zalozony(id) :: number], Color3.fromRGB(120, 230, 120)
 		elseif poziom(id) < 1 then
-			kStan.Text, kStan.TextColor3 = "UNLOCK IT IN THE PLAYER TREE", Color3.fromRGB(200, 208, 220)
+			kStan.Text, kStan.TextColor3 = "UNLOCK IT IN THE " .. string.upper(drzewo()), Color3.fromRGB(200, 208, 220)
 		elseif slotow == 0 then
 			kStan.Text, kStan.TextColor3 = "UNLOCK A SKILL SLOT FIRST", Color3.fromRGB(200, 208, 220)
 		else
@@ -1209,7 +1227,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 			return
 		end
 		if poziom(id) < 1 then
-			komunikat("Unlock it in the PLAYER tree first")
+			komunikat("Unlock it in the " .. drzewo() .. " first")
 			return
 		end
 		if slotow == 0 then
@@ -1266,7 +1284,8 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		local premia = node.per * math.max(0, l - 1)
 		local poziomTekst
 		if not kupiony then
-			poziomTekst = "LOCKED"
+			local sc = sciezka(node)
+			poziomTekst = if sc then "LOCKED  ·  " .. sc else "LOCKED"
 		elseif node.max > 1 then
 			poziomTekst = l .. " / " .. node.max .. "  ·  " .. (if l <= 1 then "base power" else "power +" .. premia .. "%")
 		else
@@ -1276,6 +1295,8 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		local mana = if d and type(d.mana) == "number" then d.mana else 0
 		if mana > 0 then
 			y = wierszTel(y, "MANA", { Liczby.skrot(mana) .. " to cast" }, Icons.HexMana)
+		elseif rz == "ULTIMATE" then
+			y = wierszTel(y, "WHEN", { "Enemy below 50% HP", "Free, once per fight" })
 		else
 			y = wierszTel(y, "MANA", { "No mana  ·  always on" })
 		end
@@ -1356,7 +1377,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		local premia = node.per * math.max(0, l - 1)
 		local poziomTekst
 		if not kupiony then
-			poziomTekst = "LOCKED  ·  find it in the PLAYER tree"
+			poziomTekst = "LOCKED  ·  " .. (sciezka(node) or "find it in the " .. drzewo())
 		elseif node.max > 1 then
 			poziomTekst = l .. " / " .. node.max .. "  ·  " .. (if l <= 1 then "base power" else "skill power +" .. premia .. "%")
 		else
@@ -1366,18 +1387,20 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		local mana = if d and type(d.mana) == "number" then d.mana else 0
 		if mana > 0 then
 			y = wiersz(y, "MANA", { Liczby.skrot(mana) .. " to cast" }, Icons.HexMana)
+		elseif rz == "ULTIMATE" then
+			y = wiersz(y, "WHEN", { "Enemy below 50% HP  ·  once per fight" }, Icons.HexUltimate)
 		else
 			y = wiersz(y, "MANA", { "No mana  ·  works the whole fight" })
 		end
 		y = wiersz(y, "EFFECT", efekt(node, math.max(l, 1)))
 		if not kupiony then
-			y = wiersz(y, "UNLOCK", { "in the PLAYER tree" }, nil, Data.cost(node, 1))
+			y = wiersz(y, "UNLOCK", { "in the " .. drzewo() }, nil, Data.cost(node, 1))
 		elseif l < node.max then
 			y = wiersz(y, "NEXT LEVEL", { "skill power +" .. (node.per * l) .. "%" }, nil, Data.cost(node, l + 1))
 		else
 			y = wiersz(y, "NEXT LEVEL", { "MAX LEVEL" })
 		end
-		-- przyciski: UPGRADE / UNLOCK (skok do heksa w PLAYER) i EQUIP / UNEQUIP
+		-- przyciski: UPGRADE / UNLOCK (skok do heksa w drzewku) i EQUIP / UNEQUIP
 		if not kupiony then
 			przycisk(1, "UNLOCK", "Niebieska", function()
 				opcje.doDrzewa(id :: string)
@@ -1426,7 +1449,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		end
 		if i > slotow then
 			trybZamiany = false
-			opcje.doDrzewa(SLOT_WEZEL[i]) -- zamknięty slot: do heksa SKILL SLOT w zakładce PLAYER
+			opcje.doDrzewa(SLOT_WEZEL[i]) -- zamknięty slot: do heksa SKILL SLOT w zakładce klasy
 			return
 		end
 		local id = wybrane[i]
@@ -1592,7 +1615,7 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 				return
 			end
 			if cel > slotow then
-				komunikat("Unlock this slot in the PLAYER tree")
+				komunikat("Unlock this slot in the " .. drzewo())
 				if slotRamki[cel] then
 					potrzasnij(slotRamki[cel])
 				end

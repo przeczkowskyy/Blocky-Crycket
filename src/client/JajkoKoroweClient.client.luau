@@ -14,7 +14,7 @@
 	w kawałki skorupy — odlatuje prawa górna część, po chwili lewa, zostaje dół z rdzeniem w kolorze rzadkości,
 	wyrasta słup światła, lecą iskry, nad jajem napis z petem.
 	Scenka otwierania (tylko u kupującego): kamera przed jajem (całe jajo w kadrze), gracz, jego bohater i pet
-	niewidoczni, HUD i karta schowane, czarne pasy. Jajo nie pęka samo — 5 kliknięć (mysz, dotyk, spacja), każde to
+	niewidoczni, HUD i karta schowane, czarne pasy. Jajo nie pęka samo — 3 kliknięcia (mysz, dotyk, spacja), każde to
 	szarpnięcie i komiksowy dymek (grafika Pawła DymekKomiks + napis); ostatnie = BOOM!. Bez kliknięcia przez
 	CZEKAJ_S s scenka idzie dalej sama. Inni gracze widzą wyklucie od razu w całości.
 
@@ -502,7 +502,7 @@ end
 ------------------------------------------------------------------ karta petów (układ tablicy Karola)
 -- jedna karta na jajko w świecie (id jajka → karta nad jego punktem E)
 type Karta = { id: string, gui: BillboardGui, etykiety: { [string]: TextLabel }, ikony: { ImageLabel },
-	ramki: { ImageLabel }, szanse: any }
+	ramki: { ImageLabel }, szanse: any, cena: number?, ile: number }
 local karty: { [string]: Karta } = {}
 
 --[[ Karta szans nad jajkiem w stylu Candy Sky (makieta 29_jajko_karta, playtest Pawła #2, 14.12): złożona z części
@@ -567,7 +567,7 @@ end
 
 local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	local b = Instance.new("BillboardGui")
-	local k: Karta = { id = id, gui = b, etykiety = {}, ikony = {}, ramki = {} }
+	local k: Karta = { id = id, gui = b, etykiety = {}, ikony = {}, ramki = {}, ile = 1 }
 	b.Name = "SzanseJajka"
 	b.Size = UDim2.fromScale(4.4, 4.4 * KH / KW)
 	b.StudsOffset = Vector3.new(4.6, 1.5, 0)
@@ -624,6 +624,8 @@ local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	end
 	local kom = napisKarty(k, f, "Komunikat", 70, 704, 505, 34, Color3.fromHex("C8322A"), 28, false, 0)
 	kom.ZIndex = 5
+	-- Karol 22.12: co teraz dają graczowi węzły jajek z drzewka (w tym samym miejscu co komunikat, gdy go nie ma)
+	napisKarty(k, f, "Premie", 50, 704, 545, 34, Color3.fromHex("7A3FC8"), 27, false, 0)
 	-- dół: klawisz E i zielony HATCH z ceną w Rybkach
 	local kl = Instance.new("ImageLabel")
 	kl.Name = "KlawiszE"
@@ -649,6 +651,37 @@ local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	return k
 end
 
+-- cena i napis guzika: z DOUBLE HATCH jeden zakup otwiera dwa jajka (gdy gracza stać tylko na jedno — jedno)
+local function odswiezCene(k: Karta)
+	local cena = k.cena
+	if not cena then
+		k.etykiety["Cena"].Text = ""
+		return
+	end
+	local zl = player:GetAttribute("Gold")
+	local ile = if typeof(zl) == "number" and cena > 0 then math.clamp(math.floor(zl / cena), 1, k.ile) else k.ile
+	k.etykiety["Cena"].Text = Liczby.skrot(cena * ile)
+	k.etykiety["Hatch"].Text = if ile > 1 then "HATCH " .. ile else "HATCH"
+end
+
+-- „RARE OR BETTER IN 3 EGGS” / „LUCK +50%  ·  TWIN 20%” (Karol 22.12); pusty bez węzłów jajek
+local function tekstPremii(p: any): string
+	if type(p) ~= "table" then
+		return ""
+	end
+	local t = {}
+	if type(p.szczescie) == "number" and p.szczescie > 0 then
+		table.insert(t, string.format("LUCK +%g%%", p.szczescie))
+	end
+	if type(p.blizniak) == "number" and p.blizniak > 0 then
+		table.insert(t, string.format("TWIN %g%%", p.blizniak))
+	end
+	if type(p.gniazdo) == "table" and type(p.gniazdo.za) == "number" then
+		table.insert(t, if p.gniazdo.za <= 1 then "THIS EGG: RARE+" else string.format("RARE+ IN %d", p.gniazdo.za))
+	end
+	return table.concat(t, "  ·  ")
+end
+
 local function odswiezTablice(k: Karta)
 	local etykiety = k.etykiety
 	local ok, w = pcall(function()
@@ -671,28 +704,58 @@ local function odswiezTablice(k: Karta)
 			k.ikony[i].Image = IkonyPetow[sz.pet] or ""
 		end
 	end
-	etykiety["Cena"].Text = if type(w.cena) == "number" then Liczby.skrot(w.cena) else ""
+	k.cena = if type(w.cena) == "number" then w.cena else nil
+	k.ile = if type(w.ile) == "number" then w.ile else 1
+	odswiezCene(k)
+	etykiety["Premie"].Text = tekstPremii(w.premie)
 end
+
+-- Karol 22.12: węzły jajek z drzewka zmieniają szanse, cenę i liczbę jajek — karty odświeżają się same (serwer przyjmuje
+-- pytanie o jedno jajko najwyżej co 0,8 s)
+local odswiezanie = false
+local function odswiezWszystkie()
+	if odswiezanie then
+		return
+	end
+	odswiezanie = true
+	task.delay(1, function()
+		odswiezanie = false
+		for _, k in pairs(karty) do
+			task.spawn(odswiezTablice, k)
+		end
+	end)
+end
+for _, atrybut in { "ST_EggLuck", "ST_EggNest", "ST_EggTwin", "ST_EggMulti", "ST_EggDiscount" } do
+	player:GetAttributeChangedSignal(atrybut):Connect(odswiezWszystkie)
+end
+player:GetAttributeChangedSignal("Gold"):Connect(function()
+	for _, k in pairs(karty) do
+		odswiezCene(k)
+	end
+end)
 
 local function komunikat(t: string, id: string?)
 	local karta = karty[id or LESNE.id]
 	local k = karta and karta.etykiety["Komunikat"]
 	if k then
+		local premie = karta.etykiety["Premie"]
 		k.Text = t
+		premie.Visible = false
 		task.delay(2.5, function()
 			if k.Text == t then
 				k.Text = ""
+				premie.Visible = true
 			end
 		end)
 	end
 end
 
 ------------------------------------------------------------------ scenka otwierania
-local KLIKI = 5 -- ile kliknięć otwiera jajo
--- drzewko petów (D-204): każdy poziom Fast Hatch (atrybut ST_EggSpeed) zdejmuje jedno kliknięcie, najmniej 2
+-- ile kliknięć otwiera jajo. Karol 22.12 („-1 przycisk jest bez sensu”): do 22.12 było 5, a drzewko sprzedawało -1 (FAST
+-- HATCH); teraz każdy ma od razu 3, a etapy scenki rozkładają się na nie same
+local KLIKI = 3
 local function kliki(): number
-	local s = player:GetAttribute("ST_EggSpeed")
-	return math.max(2, KLIKI - (if typeof(s) == "number" then s else 0))
+	return KLIKI
 end
 local CZEKAJ_S = 7
 local NAPISY = { "CLICK!", "CRACK!", "TAP!", "CRRRK!", "POP!" }

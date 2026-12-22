@@ -49,15 +49,23 @@
 		7. Drzewko umiejętności, zakładka PETS (D-276 C, 14.12.2026): EGG DEAL — cena każdego jajka po rabacie
 		   (atrybut gracza D.drzewko.atrybut_rabatu = ST_EggDiscount, %; LogikaPetow.cenaZDrzewkiem), FISH FEAST —
 		   Rybki/s zagrody z premią (D.drzewko.atrybut_premii_zagrody = ST_FishIncome, %; LogikaPetow.premiaZagrody).
+		9. Drzewko PETS od 22.12.2026 (Karol: użyteczniejsze otwieranie jajek): LUCKY EGGS (ST_EggLuck) i LUCKY NEST
+		   (ST_EggNest — co 8. / 6. / 5. jajko tylko Rare lub lepszy; licznik jaj wspólny dla wszystkich jajek, pakiet zapisu
+		   PetyProba → gniazdo) zmieniają szanse w kup() (LogikaPetow.szanseJajka), TWIN YOLK (ST_EggTwin) dokłada darmowego
+		   drugiego peta (StanGracza/Sygnaly/Pety("dodaj")), PET BOND (ST_PetBond) wzmacnia premie petów, MERGE DEAL
+		   (ST_MergeDeal) obniża cenę łączenia. Drużyna z okna Pets (miejsca 2 i 3) żyje w tym samym pakiecie (druzyna).
 	Stan petów żyje w profilu StanGracza (jeden właściciel, pod przyszły zapis). Bez StanGracza: zakup odmawia
 	z komunikatem, zagroda pokazuje „brak”, żadnych błędów. Atrybuty gracza tego pakietu: dla każdego jajka
 	jajko.atrybuty.cena (cena następnego jajka — napis przy E i wskazówki celu) i jajko.atrybuty.kupione (ile takich
 	jajek gracz kupił — wskazówka „stać cię na pierwsze jajko biomu”), oraz D.atrybuty_gracza.czeka.
-	Haczyk (scenka jajka, okno Pets i testy): Sygnaly/SterowanieSerwera ("kup", gracz?, jajko, r? | { r?, bezPokazu? })
+	Haczyk (scenka jajka, okno Pets i testy): Sygnaly/SterowanieSerwera ("kup", gracz?, jajko, r? | { r?, bezPokazu?, blizniak? })
 	| ("zwolnij", gracz?) | ("stan", gracz?) | ("sprzedaj", gracz?, lista, bezLimitu?)
 	| ("wybierz", gracz?, pet, bezZasiegu?) | ("odstaw", gracz?, bezZasiegu?) | ("zgodnosc") | ("zagroda", gracz?) | ("nalicz", gracz?)
 	| ("ulepsz", gracz?) | ("zagroda_zmien", gracz?, pet, tak) | ("zagroda_auto", gracz?) — bez sprawdzania zasięgu.
 	| ("polacz", gracz?, pet) | ("offline", gracz?, { widziany = os.time() próby }) — D-286 (łączenie, dochód poza grą).
+	| ("szanse", gracz?, jajko) — szanse następnego jajka gracza z drzewkiem, do pokazania na karcie jajka: { szanse,
+	  szczescie = %, gniazdo = { za, co }?, blizniak = % }
+	| ("druzyna", gracz?, lista?) — pety z miejsc 2 i 3 w zapisie: { wczytany, pety }; z listą — zapisuje.
 	| ("litosc", gracz?, { [id jajka] = n }?) — D-309, tylko próby (w wydaniu wycięte): odczyt / ustawienie licznika litości.
 	Działa tylko w Roblox Studio: poza Studio usuwa cały kontener, jak pozostałe prototypy.
 ]]
@@ -86,7 +94,8 @@ end
 
 kontener:SetAttribute("SerwerPetowGotowy", false)
 for _, n in { "LicznikZakupow", "LicznikOdmow", "LicznikWyborow", "LicznikModyfikatorow", "LicznikPrzychodow",
-	"LicznikUlepszen", "LicznikZmianZagrody", "LicznikSprzedazy", "LicznikOdmowSprzedazy", "LicznikPolaczen", "LicznikOffline" } do
+	"LicznikUlepszen", "LicznikZmianZagrody", "LicznikSprzedazy", "LicznikOdmowSprzedazy", "LicznikPolaczen", "LicznikOffline",
+	"LicznikBlizniakow" } do
 	kontener:SetAttribute(n, 0)
 end
 
@@ -158,7 +167,8 @@ local function ustawModyfikator(gracz: Player, pet: string?)
 	if not f or not graczOk(gracz) then
 		return nil
 	end
-	local mod = if pet then L.modPeta(D, pet) else nil
+	local wiez = gracz:GetAttribute(D.drzewko.atrybut_wiezi) -- PET BOND z drzewka (Karol 22.12)
+	local mod = if pet then L.modPeta(D, pet, wiez) else nil
 	local ok, w = pcall(function()
 		if mod then
 			return f:Invoke("ustaw", gracz, S.zrodlo_modyfikatora, mod)
@@ -224,6 +234,8 @@ local zajety: { [Player]: number } = {}
 -- pola = 0). Pakiet czytają i zapisują wczytajWybor / zapiszPakiet niżej (przy zagrodzie) — kup() woła je wcześniej.
 local wczytanyWybor: { [Player]: boolean } = {}
 local litoscG: { [Player]: any } = {}
+local gniazdoG: { [Player]: number } = {} -- LUCKY NEST (Karol 22.12): jajka od ostatniego pewnego; pakiet, pole gniazdo
+local druzynaG: { [Player]: any } = {} -- pety z miejsc 2 i 3 okna Pets (Karol 22.12); pakiet, pole druzyna
 local wczytajWybor, zapiszPakiet
 
 local function odmowa(gracz: Player, powod: string, tekst: string)
@@ -241,7 +253,8 @@ end
 
 -- bezPokazu: zakup ze scenki jajka w świecie (src/server/JajkoKorowe.server.luau, 26.11.2026) — klient nie gra
 -- żadnej animacji, a napis „Wykluł się…” pokazuje dopiero, gdy scenka odsłoni peta (Sygnaly/PokazWyklucia u klienta)
-local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean?)
+-- zBlizniakiem (Karol 22.12): wolno dołożyć darmowego peta z TWIN YOLK (scenka i magazyn mają na niego miejsce)
+local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean?, zBlizniakiem: any)
 	if not graczOk(gracz) then
 		return { ok = false, powod = "zly_gracz" }
 	end
@@ -267,7 +280,12 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 	end
 	local li = litoscG[gracz] or {}
 	local n = li[j.id] or 0
-	local pet = L.losuj(D, j, r, n)
+	-- Karol 22.12: LUCKY EGGS i LUCKY NEST z drzewka
+	local DR = D.drzewko
+	local szczescie = zDrzewka(gracz, DR.atrybut_szczescia)
+	local poziomGniazda = zDrzewka(gracz, DR.atrybut_gniazda)
+	local wGniezdzie = gniazdoG[gracz] or 0
+	local pet = L.losuj(D, j, r, n, szczescie, L.jajkoPewne(D, wGniezdzie, poziomGniazda))
 	local w = wolajPety("kup", gracz, { ile = cena, zrodlo = D.kontener, cel = j.id, pet = pet,
 		premia = L.premiaPeta(D, pet) })
 	if not w or not w.ok then
@@ -280,7 +298,23 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 	local poLitosci = L.licznikPo(D, j, n, pet)
 	li[j.id] = if poLitosci > 0 then poLitosci else nil
 	litoscG[gracz] = li
+	gniazdoG[gracz] = L.gniazdoPo(D, wGniezdzie, poziomGniazda)
 	zapiszPakiet(gracz, true)
+	-- TWIN YOLK: darmowy drugi pet z tego samego jajka (ze szczęściem, ale bez pewnego jajka i bez liczników)
+	local blizniak: any = nil
+	if zBlizniakiem == true and L.blizniak(D, los:NextNumber(), zDrzewka(gracz, DR.atrybut_blizniaka)) then
+		local drugiPet = L.losuj(D, j, los:NextNumber(), nil, szczescie)
+		local wb = wolajPety("dodaj", gracz, { pet = drugiPet, zrodlo = D.kontener, cel = j.id })
+		if wb and wb.ok then
+			blizniak = { pet = drugiPet, nowy = wb.nowy == true, kopie = wb.kopie }
+			dolicz("LicznikBlizniakow")
+			if drugiPet == pet then
+				w.kopie = wb.kopie
+			end
+		elseif wb and wb.powod ~= "limit_petow" then
+			warn(P .. "StanGracza/Pety dodaj odmówił: " .. tostring(wb.powod))
+		end
+	end
 	local poZakupie = {}
 	for k, v in wyd do
 		poZakupie[k] = v
@@ -289,7 +323,7 @@ local function kup(gracz: any, idJajka: any, wymuszoneR: any, bezPokazu: boolean
 	ustawCeny(gracz, poZakupie)
 	local nastepna = cenaJajka(gracz, j, poZakupie)
 	local info = { jajko = j.id, pet = pet, nowy = w.nowy == true, kopie = w.kopie, aktywny = w.aktywny, cena = cena,
-		nastepna = nastepna, zloto = w.zloto, bezPokazu = bezPokazu == true }
+		nastepna = nastepna, zloto = w.zloto, bezPokazu = bezPokazu == true, blizniak = blizniak }
 	zdarzenia:FireClient(gracz, "wyklucie", info)
 	ustawModyfikator(gracz, if type(w.aktywny) == "string" then w.aktywny else nil)
 	dolicz("LicznikZakupow")
@@ -302,7 +336,7 @@ end
 local wyborZagrody: { [Player]: any } = {} -- lista id (wybór gracza) albo nil (najrzadsze)
 -- (wczytanyWybor i litoscG — wyżej, przy kupnie jajka; D-309)
 -- D-286 (16.12.2026): pakiet zapisu PetyProba = { zagroda = wybór?, gwiazdki = { [id] = 1..maks }?, widziany = os.time()?,
--- litosc = { [id jajka] = n }? (D-309) }
+-- litosc = { [id jajka] = n }? (D-309), gniazdo = n? (LUCKY NEST), druzyna = { id petów z miejsc 2 i 3 }? (Karol 22.12) }
 local OF = D.zagroda.offline
 local gwiazdkiG: { [Player]: any } = {} -- gwiazdki gatunków (łączenie)
 local widzianyG: { [Player]: number } = {} -- znacznik obecności z zegara serwera (dochód poza grą)
@@ -357,6 +391,8 @@ function wczytajWybor(gracz: Player)
 	gwiazdkiG[gracz] = L.czysteGwiazdki(D, if type(v) == "table" then v.gwiazdki else nil)
 	widzianyG[gracz] = if type(v) == "table" and type(v.widziany) == "number" then v.widziany else nil
 	litoscG[gracz] = L.czystaLitosc(D, if type(v) == "table" then v.litosc else nil) -- D-309: stare zapisy bez pola = 0
+	gniazdoG[gracz] = L.czysteGniazdo(D, if type(v) == "table" then v.gniazdo else nil)
+	druzynaG[gracz] = L.czystaDruzyna(D, if type(v) == "table" then v.druzyna else nil)
 	wczytanyWybor[gracz] = true
 end
 
@@ -380,6 +416,12 @@ function zapiszPakiet(gracz: Player, cicho: boolean?)
 	local li = litoscG[gracz]
 	if type(li) == "table" and next(li) ~= nil then
 		t.litosc = li
+	end
+	if (gniazdoG[gracz] or 0) > 0 then
+		t.gniazdo = gniazdoG[gracz]
+	end
+	if type(druzynaG[gracz]) == "table" and #druzynaG[gracz] > 0 then
+		t.druzyna = druzynaG[gracz]
 	end
 	local r = wolajSygnal(S.sygnal_danych, "zapisz", gracz, D.zagroda.pakiet_danych, t)
 	if not cicho and r ~= nil and (type(r) ~= "table" or not r.ok) then
@@ -820,7 +862,7 @@ local function polacz(gracz: any, pet: any)
 			return { ok = false, powod = "brak_stanu", tekst = T.brak_stanu }
 		end
 		local gw = gwiazdkiG[gracz] or {}
-		local d = L.polaczenie(D, st.kopie, gw, pet)
+		local d = L.polaczenie(D, st.kopie, gw, pet, zDrzewka(gracz, D.drzewko.atrybut_laczenia)) -- MERGE DEAL
 		if not d.ok then
 			local tekst = if d.powod == "maks" then T.polacz_maks
 				elseif d.powod == "za_malo" then string.format(T.polacz_za_malo, d.potrzeba) else T.nie_masz
@@ -1002,6 +1044,15 @@ local function nowyGracz(gracz: Player)
 			ustawCeny(gracz, wydatki(if st and st.ok then st else nil))
 		end
 	end)
+	-- PET BOND kupiony (albo wczytany z profilu drzewka) — mocniejsza premia peta z miejsca 1 od razu (Karol 22.12)
+	gracz:GetAttributeChangedSignal(D.drzewko.atrybut_wiezi):Connect(function()
+		if graczOk(gracz) and gracz:GetAttribute(ATR_WCZYTANIA) ~= false and sygnalPetow() then
+			local st = wolajPety("stan", gracz)
+			if st and st.ok and type(st.aktywny) == "string" then
+				ustawModyfikator(gracz, st.aktywny)
+			end
+		end
+	end)
 	gracz:GetAttributeChangedSignal(ATR_WCZYTANIA):Connect(function()
 		if gracz:GetAttribute(ATR_WCZYTANIA) == true and graczOk(gracz) and sygnalPetow() then
 			zProfilu(gracz)
@@ -1052,6 +1103,8 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	wyborZagrody[gracz] = nil
 	wczytanyWybor[gracz] = nil
 	litoscG[gracz] = nil -- D-309: licznik jest już w pakiecie zapisu (zapisywany przy każdym otwarciu jajka)
+	gniazdoG[gracz] = nil
+	druzynaG[gracz] = nil
 	tikZagrody[gracz] = nil
 	resztaZagrody[gracz] = nil
 	zmianaZagrody[gracz] = nil
@@ -1074,9 +1127,41 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		return nil
 	end
 	if polecenie == "kup" then
-		-- c: wymuszone r (liczba) albo opcje { r = liczba?, bezPokazu = true? } (scenka jajka w świecie)
+		-- c: wymuszone r (liczba) albo opcje { r = liczba?, bezPokazu = true?, blizniak = true? } (scenka jajka w świecie)
 		local opcje = if type(c) == "table" then c else nil
-		return kup(g, b or D.jajka[1].id, if opcje then opcje.r else c, opcje ~= nil and opcje.bezPokazu == true)
+		return kup(g, b or D.jajka[1].id, if opcje then opcje.r else c, opcje ~= nil and opcje.bezPokazu == true,
+			opcje ~= nil and opcje.blizniak == true)
+	elseif polecenie == "szanse" then
+		-- Karol 22.12: szanse następnego jajka TEGO gracza (karta przy jajku, src/server/JajkoKorowe) — to, co dają
+		-- węzły drzewka: szczęście, pewne jajko z gniazda (za = 1: następne) i szansa na bliźniaka
+		local j = L.jajko(D, b)
+		if not j then
+			return nil
+		end
+		if not wczytanyWybor[g] then
+			wczytajWybor(g)
+		end
+		local DR = D.drzewko
+		local sz, poziom = zDrzewka(g, DR.atrybut_szczescia), zDrzewka(g, DR.atrybut_gniazda)
+		local co, wGniezdzie = L.coGniazdo(D, poziom), gniazdoG[g] or 0
+		return { szanse = L.szanseJajka(D, j, nil, sz, L.jajkoPewne(D, wGniezdzie, poziom)),
+			szczescie = math.max(0, math.min(sz, DR.szczescie_maks)),
+			gniazdo = if co then { za = math.max(co - wGniezdzie, 1), co = co } else nil,
+			blizniak = math.max(0, math.min(zDrzewka(g, DR.atrybut_blizniaka), DR.blizniak_maks)) }
+	elseif polecenie == "druzyna" then
+		-- Karol 22.12: pety z miejsc 2 i 3 okna Pets (src/server/OknoPetow) w zapisie gracza; b = lista → zapisz
+		if g:GetAttribute(S.atrybut_wczytania) == false or not wczytanyWybor[g] then
+			return { wczytany = false, pety = {} }
+		end
+		if type(b) == "table" then
+			druzynaG[g] = L.czystaDruzyna(D, b)
+			zapiszPakiet(g)
+		end
+		local pety = {}
+		for _, id in druzynaG[g] or {} do
+			table.insert(pety, id)
+		end
+		return { wczytany = true, pety = pety }
 	elseif polecenie == "sprzedaj" then
 		return sprzedaj(g, b, c == true)
 	elseif polecenie == "zwolnij" then

@@ -131,12 +131,13 @@ def opis_ceny(D, j, tryb=None):
     return T["cena_tablica"] % ile_rybek(D, cena(D, j, 0, tryb))
 
 
-def losuj(D, j, r, n=None):
+def losuj(D, j, r, n=None, szczescie=None, pewne=None):
     """r ∈ [0, 1) (Random:NextNumber na serwerze) → id peta z puli jajka; szanse po kolei (pospolity … legendarny).
-    n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — None albo 0 = szanse bazowe."""
+    n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — None albo 0 = szanse bazowe;
+    szczescie (%) i pewne — węzły jajek z drzewka (szanse_jajka)."""
     if isinstance(r, bool) or not isinstance(r, (int, float)) or r != r or r < 0:
         r = 0.0
-    szanse = j["szanse"] if n is None else szanse_z_litoscia(D, j, n)
+    szanse = szanse_jajka(D, j, n, szczescie, pewne)
     suma = 0.0
     for s in szanse:
         suma += s["szansa"]
@@ -152,21 +153,23 @@ def litosc(D, j):
     return w if isinstance(w, dict) else None
 
 
-def szanse_z_litoscia(D, j, n):
+def szanse_z_litoscia(D, j, n, szanse=None):
     """Szanse jajka po n otwarciach bez peta litości (legendarnego). Do n < od — szanse bazowe (te pokazuje gra); od
     n ≥ od szansa peta litości rośnie o krok × (n − od + 1), najwyżej do 1, a dodane punkty schodzą z najczęstszej
-    rzadkości (przy równych — wcześniejszej w puli), gdy jej zabraknie — z następnej. n śmieci / ujemne = 0."""
+    rzadkości (przy równych — wcześniejszej w puli), gdy jej zabraknie — z następnej. n śmieci / ujemne = 0.
+    szanse (22.12.2026) = szanse po węzłach drzewka, bez nich bazowe."""
+    baza = j["szanse"] if szanse is None else szanse
     L = litosc(D, j)
     m = int(n) if _calkowita_nieujemna(n) else 0
     if L is None or m < L["od"]:
-        return j["szanse"]
-    w = [{"pet": s["pet"], "szansa": s["szansa"]} for s in j["szanse"]]
+        return baza
+    w = [{"pet": s["pet"], "szansa": s["szansa"]} for s in baza]
     cel = None
     for s in w:
         if s["pet"] == L["pet"]:
             cel = s
     if cel is None:
-        return j["szanse"]
+        return baza
     dodaj = min(L["krok"] * (m - L["od"] + 1), 1 - cel["szansa"])
     cel["szansa"] = cel["szansa"] + dodaj
     while dodaj > 0:
@@ -204,6 +207,93 @@ def czysta_litosc(D, v):
         if L is None or not _calkowita_nieujemna(n) or n < 1:
             continue
         w[k] = int(min(n, L["maks"]))
+    return w
+
+
+# ------------------------------------------------------------------ węzły jajek z drzewka (22.12.2026, Karol)
+def lepszy(D, pid):
+    """Pet od rzadkości drzewko.gniazdo_od w górę („Rare or better”)."""
+    nry = {r["id"]: i for i, r in enumerate(D["rzadkosci"], 1)}
+    p = pet(D, pid)
+    return (nry.get(p["rzadkosc"], 0) if p else 0) >= nry.get(D["drzewko"]["gniazdo_od"], 0)
+
+
+def szanse_jajka(D, j, n=None, szczescie=None, pewne=None):
+    """Szanse jajka dla gracza: LUCKY EGGS (szczescie %: szansa każdego peta „Rare or better” × (1 + szczescie / 100),
+    dodane punkty schodzą z najczęstszego peta poniżej, potem z następnego), potem LUCKY NEST (pewne = True: tylko pety
+    „Rare or better”, w tych samych proporcjach), na końcu ukryta litość (n; None = bez niej)."""
+    sz = min(szczescie, D["drzewko"]["szczescie_maks"]) if _skonczona(szczescie) and szczescie > 0 else 0
+    if sz <= 0 and pewne is not True:
+        return szanse_z_litoscia(D, j, n)
+    w = [{"pet": s["pet"], "szansa": s["szansa"]} for s in j["szanse"]]
+    dobre = slabe = 0
+    for s in w:
+        if lepszy(D, s["pet"]):
+            dobre += s["szansa"]
+        else:
+            slabe += s["szansa"]
+    if dobre <= 0:
+        return szanse_z_litoscia(D, j, n)
+    if pewne is True:
+        for s in w:
+            s["szansa"] = s["szansa"] / dobre if lepszy(D, s["pet"]) else 0
+        return szanse_z_litoscia(D, j, n, w)
+    dodaj = min(dobre * sz / 100.0, slabe)
+    razy = 1 + dodaj / dobre
+    for s in w:
+        if lepszy(D, s["pet"]):
+            s["szansa"] = s["szansa"] * razy
+    while dodaj > 0:
+        naj = None
+        for s in w:
+            if not lepszy(D, s["pet"]) and s["szansa"] > 0 and (naj is None or s["szansa"] > naj["szansa"]):
+                naj = s
+        if naj is None:
+            break
+        z = min(dodaj, naj["szansa"])
+        naj["szansa"] = naj["szansa"] - z
+        dodaj = dodaj - z
+    return szanse_z_litoscia(D, j, n, w)
+
+
+def co_gniazdo(D, poziom):
+    """LUCKY NEST: co które jajko jest pewne przy poziomie węzła (None = bez węzła)."""
+    G = D["drzewko"]["gniazdo_co"]
+    if not _calkowita(poziom) or poziom < 1:
+        return None
+    return G[min(int(poziom), len(G)) - 1]
+
+
+def jajko_pewne(D, g, poziom):
+    """g = ile jajek od ostatniego pewnego; czy następne jest pewne."""
+    co = co_gniazdo(D, poziom)
+    return co is not None and (int(g) if _calkowita_nieujemna(g) else 0) + 1 >= co
+
+
+def gniazdo_po(D, g, poziom):
+    """Licznik gniazda po otwarciu jajka: bez węzła nie rośnie, po pewnym jajku wraca do 0."""
+    if co_gniazdo(D, poziom) is None or jajko_pewne(D, g, poziom):
+        return 0
+    return (int(g) if _calkowita_nieujemna(g) else 0) + 1
+
+
+def czyste_gniazdo(D, v):
+    """Licznik gniazda z pakietu zapisu: 0..(najrzadsze gniazdo − 1); stare zapisy bez pola i śmieci = 0."""
+    return int(min(v, D["drzewko"]["gniazdo_co"][0] - 1)) if _calkowita_nieujemna(v) else 0
+
+
+def blizniak(D, r, proc):
+    """TWIN YOLK: czy jajko daje darmowego drugiego peta (r ∈ [0, 1), procent z drzewka)."""
+    p = min(proc, D["drzewko"]["blizniak_maks"]) if _skonczona(proc) and proc > 0 else 0
+    return bool(_skonczona(r) and 0 <= r < p / 100.0)
+
+
+def czysta_druzyna(D, v):
+    """Pety z dalszych miejsc drużyny (2, 3…): znane, bez powtórzeń, najwyżej limity.pety_dodatkowe."""
+    w = []
+    for pid in v if isinstance(v, list) else []:
+        if isinstance(pid, str) and len(w) < D["limity"]["pety_dodatkowe"] and pet(D, pid) and pid not in w:
+            w.append(pid)
     return w
 
 
@@ -278,20 +368,21 @@ def opis_skilla_krotki(D, p):
     return czesci_skilla(D, p)[0]
 
 
-def mod_peta(D, pid):
+def mod_peta(D, pid, wiez=None):
     """Modyfikator bohatera od aktywnego peta dla StanGracza/Sygnaly/Modyfikatory (źródło "pety"): procent (mnożnik
     statystyk, D-059), lup (premia do łupu), pasywki żywiołu (pasywki silnika — liczą się tylko te klasy gracza),
     zaklecie żywiołu (podpalenie / trucizna przy ciosie gracza — każda klasa).
-    Tylko niepuste pola; nieznany pet → None."""
+    Tylko niepuste pola; nieznany pet → None. wiez (%) = PET BOND z drzewka (22.12.2026): mocniejsze procent i lup."""
     p = pet(D, pid)
     if not p:
         return None
     m = p["skill"]["mod"]
+    razy = 1 + (min(wiez, D["drzewko"]["wiez_maks"]) if _skonczona(wiez) and wiez > 0 else 0) / 100.0
     w = {}
     if m.get("procent"):
-        w["procent"] = dict(m["procent"])
+        w["procent"] = {k: v * razy for k, v in m["procent"].items()}
     if m.get("lup"):
-        w["lup"] = dict(m["lup"])
+        w["lup"] = {k: v * razy for k, v in m["lup"].items()}
     if p["skill"].get("zywiol"):
         Z = D["zywioly"][p["skill"]["zywiol"]]
         if Z["pasywki"]:
@@ -585,10 +676,11 @@ def cena_laczenia(D, pid, n):
     return int(c[int(n) - 1])
 
 
-def polaczenie(D, kopie, gwiazdki, pid):
+def polaczenie(D, kopie, gwiazdki, pid, rabat=None):
     """Łączenie (D-286): trzy kopie gatunku → +1 gwiazdka. → {ok, powod, zabrac, gwiazdki, potrzeba, cena}.
     Powody: ok, nie_masz (nieznany albo bez kopii), maks, za_malo. cena (D-292): Rybki za następną gwiazdkę
-    (też przy za_malo — okno pokazuje cenę z góry); przy nie_masz i maks 0. Rybki sprawdza i pobiera StanGracza."""
+    (też przy za_malo — okno pokazuje cenę z góry); przy nie_masz i maks 0. Rybki sprawdza i pobiera StanGracza.
+    rabat (%) = MERGE DEAL z drzewka (22.12.2026)."""
     G = D["zagroda"]["gwiazdki"]
     potrzeba = G["kopii_na_krok"]
     if not isinstance(pid, str) or pet(D, pid) is None:
@@ -601,6 +693,9 @@ def polaczenie(D, kopie, gwiazdki, pid):
     if gw >= G["maks"]:
         return {"ok": False, "powod": "maks", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba, "cena": 0}
     cena = cena_laczenia(D, pid, gw + 1)
+    ra = min(rabat, D["drzewko"]["rabat_laczenia_maks"]) if _skonczona(rabat) and rabat > 0 else 0
+    if ra > 0 and cena > 0:
+        cena = max(1, int(math.floor(cena * (100 - ra) / 100.0 + 0.5)))
     if ma < potrzeba:
         return {"ok": False, "powod": "za_malo", "zabrac": 0, "gwiazdki": gw, "potrzeba": potrzeba, "cena": cena}
     return {"ok": True, "powod": "ok", "zabrac": potrzeba - 1, "gwiazdki": gw + 1, "potrzeba": potrzeba, "cena": cena}
@@ -883,6 +978,24 @@ def przypadki_zagrody(D, P):
     P["premia_zagrody"] = [_bez_none({"s": s, "premia": p, "wynik": premia_zagrody(D, s, p)})
                            for s in (0, 0.0375, 0.25, 1.3, -1)
                            for p in (None, 0, 5, 15, 25, 7.5, -10, 1000, "5")]
+    # 22.12.2026 (Karol): węzły jajek (LUCKY EGGS, LUCKY NEST, TWIN YOLK) i drużyny (PET BOND, MERGE DEAL) — tu tylko
+    # po kilka przypadków (limit 200 000 znaków modułu danych); pełne porównanie Luau = Python robi test_3p
+    j = D["jajka"][0]
+    od = (litosc(D, j) or {"od": 5})["od"]
+    P["szanse_jajka"] = [_bez_none({"jajko": j["id"], "n": n, "szcz": szcz, "pewne": pewne, "r": r,
+                                    "wynik": szanse_jajka(D, j, n, szcz, pewne), "pet": losuj(D, j, r, n, szcz, pewne)})
+                         for n, szcz, pewne, r in ((None, 50, None, 0.45), (None, 500, None, 0.93), (0, 0, True, 0.0),
+                                                   (od + 3, 50, None, 0.999999), (od + 3, 50, True, 0.5))]
+    P["gniazdo"] = [_bez_none({"g": g, "poziom": poz, "co": co_gniazdo(D, poz), "pewne": jajko_pewne(D, g, poz),
+                               "po": gniazdo_po(D, g, poz), "czyste": czyste_gniazdo(D, g)})
+                    for g, poz in ((None, 1), (0, 0), (3, 3), (4, 3), (6, 1), (7, 1), (40, 2), (-1, 9))]
+    P["blizniak"] = [_bez_none({"r": r, "p": q, "wynik": blizniak(D, r, q)})
+                     for r, q in ((0, 0), (0.19, 20), (0.2, 20), (0.49, 100), (0.5, 100), (None, 20))]
+    P["czysta_druzyna"] = [_bez_none({"v": v, "wynik": czysta_druzyna(D, v)}) for v in (
+        None, [ids[0], ids[0], ids[4]], ["obcy", ids[1], 7, ids[2], ids[3]])]
+    P["mod_wiezi"] = [{"pet": x, "wiez": q, "wynik": mod_peta(D, x, q)} for x, q in ((ids[3], 40), (ids[4], 1000))]
+    P["polaczenie_rabat"] = [{"kopie": {x: 3}, "gw": {}, "pet": x, "rabat": q,
+                              "wynik": polaczenie(D, {x: 3}, {}, x, q)} for x, q in ((ids[0], 8), (ids[4], 40), (ids[4], 99))]
     # D-286 (16.12.2026): gwiazdki (łączenie) i dochód poza grą
     P["mnoznik_gwiazdek"] = [{"n": n, "wynik": mnoznik_gwiazdek(D, n)} for n in (0, 1, 2, 3, 4, -1, 1.5, "2")]
     gw = {ids[0]: 1, ids[4]: 3, ids[9]: 2, "obcy": 1, ids[1]: 7, ids[2]: 1.5, ids[3]: "2"}
