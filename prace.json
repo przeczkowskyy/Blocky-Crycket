@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T00:51:48+01:00",
+ "aktualizacja": "2026-12-23T00:52:03+01:00",
  "prace": [
-  {
-   "id": "awans-poziomu",
-   "tytul": "Awans: dzwiek retro w grze i proba na telefonie",
-   "stan": "w_toku",
-   "start": "2026-12-23T00:43:26+01:00",
-   "koniec_szacowany": "2026-12-23T01:23:26+01:00",
-   "aktualizacja": "2026-12-23T00:43:26+01:00",
-   "obszary": [
-    "src/client/AwansClient.client.luau",
-    "assets/audio"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
