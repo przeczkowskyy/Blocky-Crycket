@@ -117,5 +117,23 @@
  },
  "pustynia_zwykly_zaklinacz": {
   "pustynia_zwykly_zaklinacz": 1652
+ },
+ "gory_legenda_pasterz": {
+  "gory_legenda_pasterz": 4116,
+  "Swiec_Pekniecie": 232,
+  "Swiec_Zar": 42
+ },
+ "gory_epik_dzwonnik": {
+  "gory_epik_dzwonnik": 3740,
+  "Swiec_Pekniecie": 40
+ },
+ "gory_rzadki_ratownik": {
+  "gory_rzadki_ratownik": 1782
+ },
+ "gory_zwykly_baca": {
+  "gory_zwykly_baca": 1552
+ },
+ "gory_zwykly_narciarz": {
+  "gory_zwykly_narciarz": 1966
  }
 }

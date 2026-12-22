@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 2
+      "Y180": 7
     },
-    "sprawdzono": "2026-12-22 00:12"
+    "sprawdzono": "2026-12-22 01:02"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -4293,6 +4293,198 @@
         0.0,
         -0.341,
         0.17
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_zwykly_narciarz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_narciarz_cien.glb",
+    "sha256": "ec289809a15a0934a9e2544dee8626c319cd14feefbcf81c6b5274ad50f40ce6",
+    "czas": "2026-12-22 01:01",
+    "operacja": "22a240af-f33d-4657-881a-6a646ef89011",
+    "asset": "113727683002672",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_zwykly_narciarz",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.015,
+        -0.6535,
+        -0.031
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_zwykly_baca": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_baca_cien.glb",
+    "sha256": "b10883e180534a84590c6d8254311fd414493e6ef7d583b23541df0b44f27821",
+    "czas": "2026-12-22 01:01",
+    "operacja": "8430f504-c669-4910-8707-2b233c54a759",
+    "asset": "81499399980043",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_zwykly_baca",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.1125,
+        -0.5075,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_rzadki_ratownik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_rzadki_ratownik_cien.glb",
+    "sha256": "d51eb749a45fc1b46fa7c89aed2e0316872fe9b5a9d625bdbf5978f3b21d9d2a",
+    "czas": "2026-12-22 01:01",
+    "operacja": "9e703a62-b7f3-4b61-a6b3-313360801ac3",
+    "asset": "120528999641855",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_rzadki_ratownik",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.102,
+        -0.4035,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gory_epik_dzwonnik": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/gory_epik_dzwonnik_cien.glb",
+    "sha256": "33fd2d9bf779b0ab57a4db0daa7e269f1577057d576877c98637e90b13706760",
+    "czas": "2026-12-22 01:01",
+    "operacja": "8daf95fe-228a-4d80-83cf-801fa70a44df",
+    "asset": "78690418006343",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/gory_epik_dzwonnik",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0125,
+        -0.5675,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_zwiniety_rog": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_rog_cien.glb",
+    "sha256": "22def1ac6b409880a4fb95171738f8ac611dc328435e366c7a7f7e554e94a6db",
+    "czas": "2026-12-22 01:01",
+    "operacja": "886fe9cd-56f1-46ad-9c26-3be8d1e58f74",
+    "asset": "99129000185013",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_rog",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1855
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_lopata_lawinowa": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_lopata_lawinowa_cien.glb",
+    "sha256": "cee7018a515c327d6b6bf94cf408b4329e32a481b95ec0e952aa586a6f6370d1",
+    "czas": "2026-12-22 01:01",
+    "operacja": "ea6487ed-e1e0-4557-a70f-01c9d380968a",
+    "asset": "87306524778522",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_lopata_lawinowa",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.2855,
+        0.1945
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_krazek_sera": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_krazek_sera_cien.glb",
+    "sha256": "94ada8b08b357c540d50ac662eea90e67c327024fd2dbf3a17c7e7ed5919d492",
+    "czas": "2026-12-22 01:01",
+    "operacja": "ec5012b9-7caa-4c8f-8a7e-470b3089f9ef",
+    "asset": "123371336764092",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_krazek_sera",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.2165
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_sanki_talerz": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_sanki_talerz_cien.glb",
+    "sha256": "4aaa904d9ac007667c0958fa471ddb3d6cd37e8a6c2a14b90e29d20710e9eb3c",
+    "czas": "2026-12-22 01:01",
+    "operacja": "3a6bd40e-bca6-412e-88ef-823028f1e7e5",
+    "asset": "130315499384581",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_sanki_talerz",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.3,
+        0.1475
       ],
       "rot": [
         0,

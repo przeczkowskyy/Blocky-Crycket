@@ -1,0 +1,56 @@
+{
+ "id": "tarcza_zwiniety_rog",
+ "nazwa": "Zwinięty Róg",
+ "set": "Zbroja Dzwonnika",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "55E6F2",
+ "kolor_efektu2": "DDFBFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0363,
+    0.2835,
+    0.61
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "opis": "złoty guz; błysk przy bloku"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0363,
+    0.2835,
+    0.61
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "pęknięcie na guzie (puls)"
+  }
+ },
+ "czesci": {
+  "Swiec_Pekniecia": {
+   "neon": "2FE3EE",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "rodzaj": "tarcza"
+}

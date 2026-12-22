@@ -65,5 +65,22 @@
  },
  "lisc_opuncji": {
   "tarcza_lisc_opuncji": 3556
+ },
+ "mur_kopczykow": {
+  "tarcza_mur_kopczykow": 4226,
+  "Swiec_Spirala": 262
+ },
+ "zwiniety_rog": {
+  "tarcza_zwiniety_rog": 4056,
+  "Swiec_Pekniecia": 118
+ },
+ "lopata_lawinowa": {
+  "tarcza_lopata_lawinowa": 1410
+ },
+ "krazek_sera": {
+  "tarcza_krazek_sera": 4332
+ },
+ "sanki_talerz": {
+  "tarcza_sanki_talerz": 3716
  }
 }

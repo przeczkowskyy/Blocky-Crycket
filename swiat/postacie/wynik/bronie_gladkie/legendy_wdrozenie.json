@@ -2214,5 +2214,432 @@
   "efekty": "",
   "kolor_efektu": "FFFFFF",
   "plansza": "swiat/postacie/wynik/bronie_gladkie/pustynia_zwykly_zaklinacz_plansza.jpg"
+ },
+ "gory_legenda_pasterz": {
+  "nazwa": "Bijak-Dzwon / Tolling Maul (Kamienny Pasterz, legenda Gór, Lv 50)",
+  "klasa": "wojownik",
+  "rzadkosc": "legendary",
+  "rodzaj": "mlot",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_pasterz.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_pasterz_efekty.json",
+  "siatki": {
+   "gory_legenda_pasterz": 4116,
+   "Swiec_Pekniecie": 232,
+   "Swiec_Zar": 42
+  },
+  "trojkaty": {
+   "czesc_stala": 4390,
+   "krazace": 0,
+   "razem": 4390
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -80.94,
+    -158.63,
+    161.71
+   ],
+   "pochylenie": [
+    -9.0,
+    1.0,
+    12.0,
+    -15.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.126,
+    "bryla": "Was P0 (Head)",
+    "klatka": 6,
+    "ziemia": 0.714,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.126,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 6
+   },
+   "idle_miecz": {
+    "odstep": 0.051,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.397,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.051,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.056,
+    "bryla": "Was P1 (Head)",
+    "klatka": 17,
+    "ziemia": 0.743,
+    "klatka_ziemi": 14,
+    "czysto": true,
+    "orbita_odstep": 0.056,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 17
+   },
+   "atak_mlot": {
+    "odstep": 0.082,
+    "bryla": "Was P0 (Head)",
+    "klatka": 9,
+    "ziemia": 0.526,
+    "klatka_ziemi": 15,
+    "czysto": true,
+    "orbita_odstep": 0.082,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 9
+   }
+  },
+  "efekty": "aura,puls,smuga,krytyk",
+  "kolor_efektu": "55E6F2",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/gory_legenda_pasterz_plansza.jpg"
+ },
+ "gory_epik_dzwonnik": {
+  "nazwa": "Młot-Taran / Battering Horn (Zbroja Dzwonnika, epik Gór, Lv 48)",
+  "klasa": "wojownik",
+  "rzadkosc": "epic",
+  "rodzaj": "mlot",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/gory_epik_dzwonnik.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/gory_epik_dzwonnik_efekty.json",
+  "siatki": {
+   "gory_epik_dzwonnik": 3740,
+   "Swiec_Pekniecie": 40
+  },
+  "trojkaty": {
+   "czesc_stala": 3780,
+   "krazace": 0,
+   "razem": 3780
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -79.35,
+    118.63,
+    -104.08
+   ],
+   "pochylenie": [
+    0.0,
+    15.0,
+    -10.0,
+    20.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.072,
+    "bryla": "Was P1 (Head)",
+    "klatka": 9,
+    "ziemia": 0.739,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.072,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 9
+   },
+   "idle_miecz": {
+    "odstep": 0.071,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.087,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.071,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.062,
+    "bryla": "Was P0 (Head)",
+    "klatka": 0,
+    "ziemia": 0.701,
+    "klatka_ziemi": 14,
+    "czysto": true,
+    "orbita_odstep": 0.062,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 0
+   },
+   "atak_mlot": {
+    "odstep": 0.062,
+    "bryla": "Was P0 (Head)",
+    "klatka": 0,
+    "ziemia": 0.483,
+    "klatka_ziemi": 16,
+    "czysto": true,
+    "orbita_odstep": 0.062,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 0
+   }
+  },
+  "efekty": "puls,smuga",
+  "kolor_efektu": "55E6F2",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/gory_epik_dzwonnik_plansza.jpg"
+ },
+ "gory_rzadki_ratownik": {
+  "nazwa": "Czekan / Ice Axe (Ratownik Szczytów, rzadki Gór, Lv 45)",
+  "klasa": "wojownik",
+  "rzadkosc": "rare",
+  "rodzaj": "topor",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/gory_rzadki_ratownik.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/gory_rzadki_ratownik_efekty.json",
+  "siatki": {
+   "gory_rzadki_ratownik": 1782
+  },
+  "trojkaty": {
+   "czesc_stala": 1782,
+   "krazace": 0,
+   "razem": 1782
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -90.0,
+    10.0,
+    0.0
+   ],
+   "pochylenie": [
+    0.0,
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.225,
+    "bryla": "Was P0 (Head)",
+    "klatka": 5,
+    "ziemia": 0.702,
+    "klatka_ziemi": 18,
+    "czysto": true,
+    "orbita_odstep": 0.225,
+    "orbita_bryla": "Was P0 (Head)",
+    "orbita_klatka": 5
+   },
+   "idle_miecz": {
+    "odstep": 0.138,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.171,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.138,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.214,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 7,
+    "ziemia": 0.717,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.214,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 7
+   },
+   "atak_topor": {
+    "odstep": 0.159,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 12,
+    "ziemia": 0.496,
+    "klatka_ziemi": 18,
+    "czysto": true,
+    "orbita_odstep": 0.159,
+    "orbita_bryla": "Futro tulow (UpperTorso)",
+    "orbita_klatka": 12
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/gory_rzadki_ratownik_plansza.jpg"
+ },
+ "gory_zwykly_baca": {
+  "nazwa": "Ciupaga / Herder's Hatchet (Baca z Hal, zwykły Gór, Lv 43)",
+  "klasa": "wojownik",
+  "rzadkosc": "common",
+  "rodzaj": "topor",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_baca.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_baca_efekty.json",
+  "siatki": {
+   "gory_zwykly_baca": 1552
+  },
+  "trojkaty": {
+   "czesc_stala": 1552,
+   "krazace": 0,
+   "razem": 1552
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -84.18,
+    63.68,
+    -54.13
+   ],
+   "pochylenie": [
+    0.0,
+    10.0,
+    20.0,
+    -15.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.182,
+    "bryla": "Was P1 (Head)",
+    "klatka": 18,
+    "ziemia": 0.664,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.182,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 18
+   },
+   "idle_miecz": {
+    "odstep": 0.109,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.205,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.109,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.168,
+    "bryla": "Was P1 (Head)",
+    "klatka": 1,
+    "ziemia": 0.692,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.168,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 1
+   },
+   "atak_topor": {
+    "odstep": 0.114,
+    "bryla": "Futro tulow (UpperTorso)",
+    "klatka": 12,
+    "ziemia": 0.43,
+    "klatka_ziemi": 18,
+    "czysto": true,
+    "orbita_odstep": 0.114,
+    "orbita_bryla": "Futro tulow (UpperTorso)",
+    "orbita_klatka": 12
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_baca_plansza.jpg"
+ },
+ "gory_zwykly_narciarz": {
+  "nazwa": "Miecz z Narty / Ski Blade (Narciarz Żółtodziób, zwykły Gór, Lv 41)",
+  "klasa": "wojownik",
+  "rzadkosc": "common",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_narciarz.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_narciarz_efekty.json",
+  "siatki": {
+   "gory_zwykly_narciarz": 1966
+  },
+  "trojkaty": {
+   "czesc_stala": 1966,
+   "krazace": 0,
+   "razem": 1966
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -75.0,
+    -75.0,
+    90.0
+   ],
+   "pochylenie": [
+    0.0,
+    15.0,
+    0.0,
+    -15.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.296,
+    "bryla": "Was P1 (Head)",
+    "klatka": 18,
+    "ziemia": 0.81,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.296,
+    "orbita_bryla": "Was P1 (Head)",
+    "orbita_klatka": 18
+   },
+   "idle_miecz": {
+    "odstep": 0.177,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.423,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.177,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.181,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 7,
+    "ziemia": 0.846,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.181,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 7
+   }
+  },
+  "efekty": "",
+  "kolor_efektu": "FFFFFF",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/gory_zwykly_narciarz_plansza.jpg"
  }
 }

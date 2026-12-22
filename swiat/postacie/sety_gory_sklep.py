@@ -85,13 +85,15 @@ def komplet():
     return {z["id_gry"]: z for z in (s.values() if isinstance(s, dict) else s) if z["id_gry"].startswith("gory_")}
 
 
-def braki(zid, zestaw):
+def braki(zid, zestaw, zbroja=True):
+    """Czego brakuje setowi; zbroja=False: tylko broń i tarcza (wgranie broni nie czeka na zbroję)."""
     from swiat.postacie import zbroje_gladkie as ZG
     w = []
     try:
-        opis = ZG.opis_zestawu(zid)
+        opis = ZG.opis_zestawu(zid) if zbroja else {"przedmioty": []}
     except (KeyError, SystemExit):
-        return ["zbroja: brak modułu"]
+        opis = {"przedmioty": []}
+        w.append("zbroja: brak modułu")
     for p in opis["przedmioty"]:
         if not os.path.isfile(os.path.join(WYNIK_ZBROI, p["id"] + ".glb")):
             w.append("zbroja: brak " + p["id"] + ".glb")
@@ -104,10 +106,19 @@ def braki(zid, zestaw):
     return w
 
 
-def ustaw():
+def ustaw(zbroja=True):
     """Dane Gór w prywatnej kopii kodu Pustyni."""
     sety = komplet()
-    gotowe = [zid for zid, z in sety.items() if not braki(zid, z)]
+    gotowe = [zid for zid, z in sety.items() if not braki(zid, z, zbroja)]
+    if not zbroja:                              # broń przed zbroją: nazwa setu i klasa z wpisu broni i kompletu
+        from swiat.postacie import zbroje_gladkie as ZG
+        wd = _json(os.path.join(S.WYNIK_BRONI, "legendy_wdrozenie.json"))
+        for zid in gotowe:
+            try:
+                ZG.opis_zestawu(zid)
+            except (KeyError, SystemExit):
+                ZG.ZESTAWY[zid] = lambda n=wd[zid].get("zestaw") or sety[zid]["nazwa"], k=sety[zid]["klasa"].lower(): {
+                    "nazwa": n, "klasa": k, "przedmioty": []}
     S.KRAINA, S.NR_STOPNIA, S.PULA = "gory", 5, "Góry, Lv 41-50"
     S.KRAINY_DOP, S.DECYZJA, S.PLIK = "Gór", "D-319", "sety_gory_sklep.py"
     S.ZRODLO = "D-319 (Karol 21.12.2026): przedmioty Gór w kuźni Lv 41-50"
@@ -152,7 +163,7 @@ def main(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     co = argv[0] if argv else "stan"
-    sety = ustaw()
+    sety = ustaw(zbroja=co != "roblox")
     if co == "stan":
         stan(sety)
     elif co == "roblox":
@@ -160,6 +171,9 @@ def main(argv):
             tylko = argv[2].split(",")
             S.BRONIE = {k: v for k, v in S.BRONIE.items() if k in tylko}
             S.TARCZE = {k: v for k, v in S.TARCZE.items() if v[1] in tylko}
+        if not S.BRONIE:                        # pusty wybór = „wszystko” w bronie_klas_roblox.py — nigdy tak nie wołać
+            print("żaden ze wskazanych setów nie ma gotowej broni")
+            return 1
         S.roblox(argv[1] if len(argv) > 1 else "plan")
     elif co in ("zapisz", "luau"):
         getattr(S, co)()

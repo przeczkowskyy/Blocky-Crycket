@@ -47,13 +47,13 @@ def w_grze():
     zest, las = [], 0
     for k in ids:
         # Karol 21.12 (zadanie: kaptury Pustyni v3): zestawy Pustyni liczone jak Bagno i Dżungla (wcześniej szły do Lasu)
-        if not k.startswith(("unique_", "legenda_", "bagno_", "dzungla_", "pustynia_")):
+        if not k.startswith(("unique_", "legenda_", "bagno_", "dzungla_", "pustynia_", "gory_")):
             las += 1                     # zestawy Lasu mają id przedmiotów z katalogu gry (po 5 części na zestaw)
             continue
         z = k.rsplit("_", 1)[0]
         if z not in zest:
             zest.append(z)
-    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_", "pustynia_"))]
+    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_", "pustynia_", "gory_"))]
 
 
 # okno Index: otwarcie, zakładka ITEMS, kafelki zbroi gładkich, przymiarka kliknięciem

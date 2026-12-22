@@ -1,0 +1,81 @@
+{
+ "id": "gory_epik_dzwonnik",
+ "nazwa": "Młot-Taran",
+ "set": "Zbroja Dzwonnika",
+ "klasa": "wojownik",
+ "rzadkosc": "epic",
+ "kolor_efektu": "55E6F2",
+ "kolor_efektu2": "DDFBFF",
+ "efekty": "puls,smuga",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -0.525,
+    1.2225,
+    -0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "opis": "czoło bijaka; błysk trafienia"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    -0.45,
+    1.4282,
+    -0.2832
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "pęknięcie obręczy (puls)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.465,
+    1.09,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "grzbiet zwoju rogu"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    -0.525,
+    1.2225,
+    -0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "czoło bijaka"
+  }
+ },
+ "czesci": {
+  "Swiec_Pekniecie": {
+   "neon": "2FE3EE",
+   "puls": 0.5
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

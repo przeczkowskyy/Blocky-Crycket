@@ -1,0 +1,23 @@
+{
+ "id": "gory_zwykly_narciarz",
+ "nazwa": "Miecz z Narty",
+ "set": "Narciarz Żółtodziób",
+ "klasa": "wojownik",
+ "rzadkosc": "common",
+ "kolor_efektu": "FFFFFF",
+ "kolor_efektu2": "FFFFFF",
+ "efekty": "",
+ "zaczepy": {},
+ "czesci": {},
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}
