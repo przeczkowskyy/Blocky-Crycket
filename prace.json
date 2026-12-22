@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T21:23:14+01:00",
+ "aktualizacja": "2026-12-22T21:36:30+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -32,6 +32,20 @@
     "src/client/ObrysyOkienClient.client.luau",
     "src/client/PodpowiedzPrzedmiotu.luau",
     "src/client/PodpowiedziEClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "unikatowe-skille",
+   "tytul": "Potwory: wlasne umiejetnosci i efekty",
+   "stan": "w_toku",
+   "start": "2026-12-22T21:36:30+01:00",
+   "koniec_szacowany": "2026-12-22T23:36:30+01:00",
+   "aktualizacja": "2026-12-22T21:36:30+01:00",
+   "obszary": [
+    "studio:TestWalki2",
+    "swiat/test_walki2/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
