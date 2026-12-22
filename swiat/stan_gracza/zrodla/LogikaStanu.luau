@@ -747,6 +747,12 @@ function L.sprzetZeSkala(D, zrodlo, mod)
 	return w
 end
 
+-- D-320 (Karol 22.12.2026, drzewko): premie silnika z kilku źródeł się sumują, ale PRÓG leczenia (Ankh 20%, NINE LIVES
+-- z drzewka 35%) to próg, nie premia — liczy się najwyższy (lustro logika_stanu.dolacz_premie).
+local function dolaczPremie(k: string, bylo: number, v: number): number
+	return if k == "leczenie_prog" then math.max(bylo, v) else bylo + v
+end
+
 function L.zlozModyfikatory(D, mody)
 	local G = D.modyfikatory
 	local w = { statystyki = {}, procent = {}, lup = { zloto = 0, doswiadczenie = 0 }, bron = 0, pancerz = 0, tarcza = 0,
@@ -779,7 +785,7 @@ function L.zlozModyfikatory(D, mody)
 		end
 		-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): modyfikatory silnika się sumują (granice: opisZModyfikatorami)
 		for k, v in m.premie or {} do
-			w.premie[k] = (w.premie[k] or 0) + v
+			w.premie[k] = dolaczPremie(k, w.premie[k] or 0, v)
 		end
 	end
 	w.mnoznik_broni = math.min(w.mnoznik_broni, G.mnoznik_broni_maks)
@@ -859,7 +865,7 @@ function L.opisZModyfikatorami(D, opis, z)
 	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika ze źródeł (biżuteria) — ta sama
 	-- suma co pasywki, przycięta do granic silnika
 	for k, v in z.premie or {} do
-		premie[k] = (premie[k] or 0) + v
+		premie[k] = dolaczPremie(k, premie[k] or 0, v)
 		sa = true
 	end
 	if sa then

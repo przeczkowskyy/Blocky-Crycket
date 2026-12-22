@@ -2215,3 +2215,14 @@ Gra: bc
 - Epicki set Maga Gór jest z orła (robocza nazwa „Szaty Orła / Galewing Robes”), nie z kopczyka. Rozstrzyga #269, wariant (c).
 - Ikony idą do Roblox, a agent Karola buduje z nich modele 3D i wdraża je do gry.
 - **Co nie jest tym przyjęte:** liczby przedmiotów (robocze), wygląd modeli 3D (do oceny po budowie), otwarcie Gór dla graczy.
+
+### D-320 Drzewko: dziewięć różnych heksów walki, mocniejsze słabe umiejętności, SKILL SLOT II po Bagnie
+✅ zatwierdzona · gra / drzewko / balans · 2026-12-22 · źródło: Karol na czacie z agentem 22.12: „tak” na pytanie „Czy mam przebudować drzewko według wariantu A i opublikować je po testach” (po opisie działania i dwóch planszach) · zdecydował: Karol 2026-12-22
+Gra: bc
+- **Każdy heks walki robi co innego** (za poziom, 5 poziomów): BIG PAWS zwykłe ciosy +3%, BIG HEART życie +2%, QUICK FEET unik +1%, THICK FUR Pancerz +5%, LUCKY CLAW szansa na krytyk +1,5%, NINE LIVES (od poziomu 15) raz na walkę poniżej 35% życia leczy 2% życia. ALL STATS bez zmian.
+- **Heksy klas:** Wojownik IRON GUARD (blok +1,2%) i ARMOR BREAK (Pancerz wroga −3%, od poziomu 15); Zwiadowca DEADLY AIM (obrażenia krytyka +5%) i QUICK DRAW (mana na start +8, od 15); Mag SPELL POWER (umiejętności +3%, zamiast BIG PAWS), MANA SPARK (mana na start +5) i CHEAP SPELLS (koszt many −2%, od 15).
+- **Sześć słabych umiejętności** ma prawdziwą moc: STONE SKIN, FOCUS, HUNTER'S EYE, BARRIER, FOCUSED MAGIC, TOXIC STACKS (truje też bez zatrutej broni).
+- **SKILL SLOT II** po Strażniku Bagna, nie Dżungli.
+- Ceny, miejsca heksów i kupione poziomy zostają (kto miał STR I 3/5, ma BIG PAWS 3/5).
+- **Zastępuje:** w D-055 i D-267 premie do pojedynczych statystyk w drzewku (punkty daje już tylko ALL STATS), w D-292 warunek SKILL SLOT II. Rozstrzyga [[Pytania otwarte]] #273, wariant (a).
+- **Co nie jest tym przyjęte:** wybór ścieżki klasy (wariant b) — do rozmowy po opiniach testerów. Dokładne liczby są robocze, do strojenia.

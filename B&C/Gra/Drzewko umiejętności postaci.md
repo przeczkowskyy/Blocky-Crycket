@@ -26,11 +26,35 @@ tags: [gra, mechanika, progresja, drzewko, monetyzacja]
 ## Sekcja gracza
 - Każda klasa ma własne drzewko: Wojownik, Zwiadowca i Mag (D-055).
 - W pewnym miejscu drzewka gracz wybiera specjalizację, np. Wojownik → Berserker albo Paladyn, Mag → mroczny czarownik (D-054).
+- **Heksy walki od 22.12 (D-320, zdecydował Karol 2026-12-22):** każdy z dziewięciu heksów walki robi co innego, a trzy są inne u każdej klasy. Tabela niżej w sekcji „Heksy walki”.
 - Węzły dają stałe premie procentowe: do siły, kondycji i życia, do szczęścia (także do zdarzeń losowych, łupu z przedmiotami i zadań) oraz zniżki w sklepach, np. −2% (D-055, D-056).
 - Węzły dają też pasywny dochód Złota i doświadczenia (D-056).
 - Premia procentowa do Diamentów w tej sekcji działa tylko na Diamenty z zabitych potworów, czyli na łup (D-087, podpis Karola, czeka na potwierdzenie Pawła). W zapisie sesji pada potem „nie” Pawła bez jasnego kontekstu (D-087).
 - Węzły dają umiejętności do walki, np. cięcie Wojownika za 200% obrażeń, uderzenie z góry z szansą na krytyk albo cios, który spowalnia i zdziera pancerz. Gracz dobiera je pod swój zestaw statystyk, czyli build (D-055).
 - Dochodzą nowe węzły pod manę, czyli pod częstsze odpalanie umiejętności w walce (D-089, podpis Karola, czeka na potwierdzenie Pawła).
+
+## Heksy walki (D-320, w grze od 22.12)
+Liczby robocze, za jeden poziom; każdy heks ma 5 poziomów.
+
+| Heks | Co daje | Od kiedy |
+|---|---|---|
+| BIG PAWS (Wojownik, Zwiadowca) | zwykłe ciosy +3% | od startu |
+| SPELL POWER (Mag, w miejscu BIG PAWS) | obrażenia umiejętności +3% | od startu |
+| BIG HEART | życie +2% | od startu |
+| IRON GUARD (Wojownik) | szansa na blok +1,2% | od startu |
+| DEADLY AIM (Zwiadowca) | obrażenia krytyka +5% | od startu |
+| MANA SPARK (Mag) | mana na start walki +5 | od startu |
+| QUICK FEET | unik +1% | od startu |
+| THICK FUR | Pancerz +5% | od startu |
+| LUCKY CLAW | szansa na krytyk +1,5% | od startu |
+| ARMOR BREAK (Wojownik) | Pancerz wroga −3% | poziom 15 |
+| QUICK DRAW (Zwiadowca) | mana na start walki +8 | poziom 15 |
+| CHEAP SPELLS (Mag) | koszt many umiejętności −2% | poziom 15 |
+| NINE LIVES | raz na walkę, poniżej 35% życia: leczy 2% życia | poziom 15 |
+| ALL STATS | wszystkie statystyki +1%, co najmniej +10 | poziom 30 |
+
+- Po zmianie klasy kupione poziomy idą za klasą (Mag z SPELL POWER 3/5 jako Wojownik ma BIG PAWS 3/5).
+- Całe drzewko walki na maksa daje w symulatorze 26–28 punktów procentowych wygranych, podobnie u każdej klasy. Liczy to `python -B tools/walka/drzewko_sila.py`.
 
 ## Sloty umiejętności
 - Na starcie gracz nie ma slotów. Drzewko odblokowuje kolejne, najwyżej trzy (D-055, D-088).
@@ -90,9 +114,9 @@ Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i
 | BATTLE SPEED x2 | pokonany Strażnik Bagna | 60 |
 | BATTLE SPEED x3 | pokonany Strażnik Dżungli | 120 |
 | BATTLE SPEED x4 | poziom 40 | 200 |
-| SKILL SLOT II | pokonany Strażnik Dżungli | 150 |
+| SKILL SLOT II | pokonany Strażnik Bagna (D-320; do 22.12 Strażnik Dżungli) | 150 |
 | SKILL SLOT III | poziom 60 | 300 |
-| STR II, CON II | poziom 15 | bez zmian |
+| ARMOR BREAK / QUICK DRAW / CHEAP SPELLS i NINE LIVES (dawniej STR II, CON II) | poziom 15 | bez zmian |
 | LUCKY FIND | poziom 20 | bez zmian |
 | ALL STATS | poziom 30 | bez zmian |
 | PET BAG I (+10 miejsc) | poziom 25 | 40 |
@@ -105,11 +129,11 @@ Karol 16.12 (uwagi z gry, D-292): przyspieszenie walk za mocne na start, drugi i
 **Plan na krainy 5–12 (propozycja, nie w grze):**
 - Kraina 5 (Pustynia, ok. poziom 40): x4, gdy powstanie atrybut Strażnika Pustyni — zamienić na niego bramkę poziomu.
 - Kraina 6 (ok. poziom 60): SKILL SLOT III.
-- Krainy 5–8: nowy pierścień statystyk — STR III, CON III, ALL STATS II (cena ok. 2× pierścienia II), PET BAG II (poziom 50).
+- Krainy 5–8: nowy pierścień walki (po D-320 z nowymi, różnymi efektami zamiast STR III, CON III) i ALL STATS II (cena ok. 2× pierścienia II), PET BAG II (poziom 50).
 - Krainy 7–12: schowane węzły petów (PET SLOT, BIGGER PEN, LUCKY EGGS, AUTO HATCH) wracają, gdy dostaną mechanikę — każdy za Strażnika kolejnej krainy, po ok. 150–300.
 - Zasada: co krainę 1–2 nowe węzły za Strażnika, tak żeby dochód ok. 250–300 Diamentów na krainę zawsze miał na co pójść.
 
-Szczegóły: jeden slot przez trzy krainy to długo (pasywki i aktywne dzielą sloty) — jeśli testy pokażą nudę w Bagnie, Slot II można dać za Strażnika Bagna, a x2 przesunąć wyżej. Kalkulator balansu `balans_v5.py` nie liczy jeszcze bramek.
+Szczegóły: jeden slot przez trzy krainy był za długo, więc od 22.12 Slot II jest za Strażnika Bagna (D-320); x2 zostaje w tym samym miejscu. Kalkulator balansu `balans_v5.py` nie liczy jeszcze bramek.
 
 ## Zmieniło się
 - **Odrzucony projekt (D-047, oba podpisy):** trzy gałęzie Walka, Wyprawa i Fortuna ze wspólnym pniem, pięć pięter otwieranych poziomem, trzy rangi każdego węzła, punkt talentu za każdy poziom, przestawianie drzewka za Złoto, zakładka TALENTS w oknie ekwipunku i jedno drzewko dla wszystkich klas. Gałęzie i piętra przepadają razem z D-047, chyba że wrócą osobną propozycją (D-057).

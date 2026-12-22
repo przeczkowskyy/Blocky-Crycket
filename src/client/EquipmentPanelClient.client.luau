@@ -1014,6 +1014,32 @@ local LICZBA_Z_WALKI: { [string]: (any) -> { string }? } = {
 		return l
 	end,
 }
+-- D-320 (Karol 22.12.2026): heksy walki z drzewka mają w oknie postaci własne wiersze „Skill tree: …” — liczby z
+-- atrybutów ST_<stat> serwera drzewka (SkillTreeData.FIGHT); wartości z walki wyżej już je zawierają
+local Z_DRZEWKA: { [string]: { { string } } } = {
+	Strength = { { "BasicHits", "+%s%% basic hit damage" }, { "EnemyArmor", "enemy Armor -%s%%" } },
+	Constitution = { { "MaxHp", "+%s%% max HP" }, { "NineLives", "heals %s%% HP once, below 35%% HP" } },
+	Intelligence = { { "SpellPower", "+%s%% skill damage" }, { "StartMana", "+%s mana at the start of a fight" },
+		{ "ManaCost", "skills cost %s%% less mana" } },
+	Dexterity = { { "Dodge", "+%s%% dodge chance" }, { "CritDamage", "+%s%% crit damage" } },
+	Luck = { { "CritChance", "+%s%% crit chance" } },
+	Armor = { { "ArmorBonus", "+%s%% Armor" }, { "BlockChance", "+%s%% block chance" } },
+}
+local function zDrzewka(stat: string): { string }
+	local w = {}
+	for _, para in ipairs(Z_DRZEWKA[stat] or {}) do
+		local v = player:GetAttribute("ST_" .. para[1])
+		if type(v) == "number" and v > 0 then
+			local s = string.format("%.1f", v)
+			table.insert(w, "Skill tree: " .. string.format(para[2], (string.gsub(s, "%.0$", ""))) .. ".")
+		end
+	end
+	local punkty = player:GetAttribute("STP_" .. stat) -- ALL STATS: punkty statystyki
+	if type(punkty) == "number" and punkty > 0 then
+		table.insert(w, "Skill tree: +" .. Liczby.skrot(punkty) .. " " .. string.upper(stat) .. ".")
+	end
+	return w
+end
 for _, card in ipairs(panel.Stats:GetChildren()) do
 	local stat = card.Name:match("^Card_(.+)$")
 	if stat and OPIS_STATYSTYK[stat] and card:IsA("GuiObject") then
@@ -1029,6 +1055,9 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 						table.insert(linie, l)
 					end
 				end
+			end
+			for _, l in ipairs(zDrzewka(stat)) do
+				table.insert(linie, l)
 			end
 			for _, l in ipairs(OPIS_STATYSTYK[stat]) do
 				table.insert(linie, l)

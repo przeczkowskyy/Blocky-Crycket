@@ -355,11 +355,39 @@ function Statystyki.bojowe(
 			table.insert(wszystkie, kopia)
 		end
 	end
+	-- D-320 (Karol 22.12.2026, drzewko): pasywka z polem `zaklecie` (Kumulowanie trucizny) sama zatruwa zwykłym ciosem;
+	-- broń bez zaklęcia bierze je wprost, broń z innym zaklęciem ma wtedy oba (zwyklyCios, ten sam rzut)
+	local zaklecieSlotu = ""
+	for _, u in pasywne do
+		local z = Dane.pasywne[u].zaklecie or ""
+		if z ~= "" and zaklecieSlotu == "" then
+			zaklecieSlotu = z
+		end
+	end
+	if zaklecie == "" then
+		zaklecie = zaklecieSlotu
+	end
+	if zaklecieSlotu == zaklecie then
+		zaklecieSlotu = ""
+	end
 	local mocUm = {}
 	for _, u in aktywne do
 		local f = czynnikPoziomu(poziomy, u)
 		if f ~= 1 then
 			mocUm[u] = f
+		end
+		-- D-320: umiejętność na siebie kupiona w drzewku (jest w `poziomy`) daje w slocie także stałe modyfikatory
+		-- `w_slocie` × czynnik poziomu; potwory i postać wzorcowa (bez poziomów z drzewka) ich nie mają
+		local zr = Dane.umiejetnosci[u].w_slocie
+		if zr ~= nil and poziomy ~= nil and poziomy[u] ~= nil then
+			local kopia = {}
+			for _, spec in Dane.modyfikatory do
+				local v = zr[spec.id]
+				if v ~= nil then
+					kopia[spec.id] = v * f
+				end
+			end
+			table.insert(wszystkie, kopia)
 		end
 	end
 	local m = Statystyki.zbierzModyfikatory(wszystkie)
@@ -400,6 +428,7 @@ function Statystyki.bojowe(
 		aktywne = aktywne,
 		pasywne = pasywne,
 		zaklecie = zaklecie,
+		zaklecie_slotu = zaklecieSlotu,
 		zysk_many = math.max(0, zysk),
 		koszt_many = m.koszt_many,
 		mana_start = Los.miedzy(Los.zaokraglij(m.mana_startowa), 0, STALE.mana_maks),

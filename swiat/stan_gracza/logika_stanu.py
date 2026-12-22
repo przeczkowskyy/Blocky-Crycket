@@ -514,6 +514,12 @@ def sprzet_ze_skala(D, zrodlo, mod):
     return w
 
 
+def dolacz_premie(k, bylo, v):
+    """D-320 (Karol 22.12.2026, drzewko): premie silnika z kilku zrodel sie sumuja, ale PROG leczenia (Ankh 20%,
+    NINE LIVES z drzewka 35%) to prog, nie premia — liczy sie najwyzszy (lustro LogikaStanu.dolaczPremie)."""
+    return max(bylo, v) if k == "leczenie_prog" else bylo + v
+
+
 def zloz_modyfikatory(D, mody):
     """Lista wpisów (czystych, w kolejności źródeł) → jedno złożenie: sumy pól, przycięte do granic złożenia;
     pasywki bez powtórzeń w kolejności pierwszego wystąpienia."""
@@ -540,7 +546,7 @@ def zloz_modyfikatory(D, mody):
             w["rozrzut_broni"] = m["rozrzut_broni"]
         # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): modyfikatory silnika się sumują
         for k, v in (m.get("premie") or {}).items():
-            w["premie"][k] = w["premie"].get(k, 0) + v
+            w["premie"][k] = dolacz_premie(k, w["premie"].get(k, 0), v)
     w["mnoznik_broni"] = min(w["mnoznik_broni"], G["mnoznik_broni_maks"])
     for a in list(w["procent"]):
         w["procent"][a] = min(w["procent"][a], G["procent_suma_maks"])
@@ -592,7 +598,7 @@ def opis_z_modyfikatorami(D, opis, z):
                 premie[k] = premie.get(k, 0) + v
     # Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): surowe modyfikatory silnika ze źródeł (biżuteria)
     for k, v in (z.get("premie") or {}).items():
-        premie[k] = premie.get(k, 0) + v
+        premie[k] = dolacz_premie(k, premie.get(k, 0), v)
     if premie:
         w["premie"] = {k: min(max(v, D["granice_modyfikatorow"][k][0]), D["granice_modyfikatorow"][k][1])
                        for k, v in premie.items()}

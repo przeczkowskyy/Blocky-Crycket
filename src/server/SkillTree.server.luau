@@ -4,8 +4,9 @@
 -- Stan gracza: atrybut "SkillTree" (JSON {idWęzła = poziom}) — czyta go klient i SkillSloty.server.
 -- Premie (30.11.2026, Paweł: „żeby ulepszenia drzewka miały odwzorowanie w statach”):
 --   1. atrybuty "ST_<stat>" (suma z węzłów) — czytają je okno ekwipunku (statystyki), jajka i okno petów;
---   2. statystyki i łup w walce: Workspace/StanGracza/Sygnaly/Modyfikatory, źródło "drzewko"
---      (procent do sześciu statystyk, lup.zloto / lup.doswiadczenie) — bez zmian w plikach stanu gracza;
+--   2. walka i łup: Workspace/StanGracza/Sygnaly/Modyfikatory, źródło "drzewko" — D-320 (Karol 22.12.2026): `premie` =
+--      modyfikatory silnika z dziewięciu różnych heksów (Data.fightMods), `statystyki` = punkty z ALL STATS,
+--      `lup` = zloto / doswiadczenie;
 --   3. zapis: StanGracza/Sygnaly/DanePakietu, pakiet "drzewko" ({ poziomy = { id = poziom } }), po wczytaniu profilu;
 --   4. LUCKY FIND (D-276 D): atrybut gracza "DrzewkoZnalezisko" = suma statu "Find" w procentach (np. 6) albo nil —
 --      czyta go łup walki w kuźni (szansa na dodatkowy składnik albo przedmiot po wygranej).
@@ -80,47 +81,21 @@ local function wolaj(nazwa: string, ...: any): any
 end
 
 ------------------------------------------------------------ premie
--- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)
--- Karol 20.12 (zadanie: drzewko per klasa): węzły Stats liczą się do statystyki klasy gracza (Data.statFor, CLASS_STATS)
-local function sumy(levels: { [string]: number }, klasa: any): { [string]: number }
-	local sums: { [string]: number } = {}
+-- suma premii z poziomów: Data.sums — węzeł liczy się tak, jak widzi go klasa gracza (D-320: heksy walki inne u klas)
+-- ALL STATS: liczba kupionych rang — dolna granica premii (wariant b)
+local function rangiWszystkich(levels: { [string]: number }): number
+	local n = 0
 	for id, lvl in pairs(levels) do
 		local node = Data.Nodes[id]
-		if node and node.stat and not (node :: any).soon and type(lvl) == "number" and lvl > 0 then
-			local stat = Data.statFor(node, klasa) :: string
-			sums[stat] = (sums[stat] or 0) + node.per * math.min(lvl, node.max)
+		if node and node.stat == "AllStats" and not node.soon and type(lvl) == "number" and lvl > 0 then
+			n += math.min(math.floor(lvl), node.max)
 		end
 	end
-	return sums
-end
-
--- liczba kupionych rang na statystykę (węzły statystyki + „wszystkie statystyki”) — dolna granica premii (wariant b)
-local function rangiStatystyk(levels: { [string]: number }, klasa: any): { [string]: number }
-	local r: { [string]: number } = {}
-	local wszystkie = 0
-	for id, lvl in pairs(levels) do
-		local node = Data.Nodes[id]
-		if node and node.stat and not (node :: any).soon and type(lvl) == "number" and lvl > 0 then
-			local n = math.min(math.floor(lvl), node.max)
-			local stat = Data.statFor(node, klasa) :: string -- Karol 20.12 (zadanie: drzewko per klasa)
-			if stat == "AllStats" then
-				wszystkie += n
-			else
-				r[stat] = (r[stat] or 0) + n
-			end
-		end
-	end
-	for _, stat in ipairs(STATS) do
-		if wszystkie > 0 then
-			r[stat] = (r[stat] or 0) + wszystkie
-		end
-	end
-	return r
+	return n
 end
 
 local function applyBonuses(player: Player, levels: { [string]: number })
-	local klasa = player:GetAttribute("Class") -- Karol 20.12 (zadanie: drzewko per klasa): Mag INT, Zwiadowca DEX
-	local sums = sumy(levels, klasa)
+	local sums = Data.sums(levels, player:GetAttribute("Class"))
 	local bylo = opublikowane[player] or {}
 	local jest: { [string]: boolean } = {}
 	for stat, v in pairs(sums) do
@@ -141,18 +116,19 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 	-- Paweł 10.12 (pytanie 211, wariant b): procent ginął w zaokrągleniu silnika (12 CON × 1,02 = 12,24 → 12), więc
 	-- drzewko liczy premię samo i wysyła ją jako płaskie punkty: max(liczba rang, zaokrąglone baza × procent).
 	-- Baza = atrybut statystyki gracza (stan gracza, bez modyfikatorów); zmiana bazy przelicza premię.
-	local procent, lup = {}, {}
-	local wszystkie = (sums.AllStats or 0) / 100
-	local rangi = rangiStatystyk(levels, klasa)
+	-- D-320 (Karol 22.12): punkty statystyk daje już tylko ALL STATS; pozostałe heksy walki to modyfikatory silnika
+	-- (Data.fightMods → pole premie: cios, moc, życie, blok, unik, krytyk, mana, Pancerz wroga, leczenie).
+	local punkty, lup = {}, {}
+	local p = math.min((sums.AllStats or 0) / 100, PROCENT_MAKS)
+	local rangi = rangiWszystkich(levels)
 	for _, stat in ipairs(STATS) do
-		local p = math.min((sums[stat] or 0) / 100 + wszystkie, PROCENT_MAKS)
 		if p > 0 then
 			local baza = player:GetAttribute(stat)
 			local zProcentu = if typeof(baza) == "number" then math.floor(baza * p + 0.5) else 0
-			procent[stat] = math.max((rangi[stat] or 0) * SKALA, zProcentu) -- Karol 18.12 (statystyki ×10)
+			punkty[stat] = math.max(rangi * SKALA, zProcentu) -- Karol 18.12 (statystyki ×10)
 		end
 		-- okno ekwipunku pokazuje tę samą premię co walka (atrybut STP_<stat> = płaskie punkty z drzewka)
-		player:SetAttribute("STP_" .. stat, procent[stat])
+		player:SetAttribute("STP_" .. stat, punkty[stat])
 	end
 	local zloto = ((sums.Gold or 0) + (sums.Loot or 0)) / 100
 	local exp = ((sums.Exp or 0) + (sums.Loot or 0)) / 100
@@ -163,8 +139,12 @@ local function applyBonuses(player: Player, levels: { [string]: number })
 		lup.doswiadczenie = math.min(exp, LUP_MAKS)
 	end
 	local mod: { [string]: any } = {}
-	if next(procent) then
-		mod.statystyki = procent -- płaskie punkty (wariant b), nie procent
+	if next(punkty) then
+		mod.statystyki = punkty -- płaskie punkty (wariant b), nie procent
+	end
+	local premie = Data.fightMods(sums)
+	if next(premie) then
+		mod.premie = premie
 	end
 	if next(lup) then
 		mod.lup = lup
@@ -319,8 +299,8 @@ local function sledzBaze(p: Player)
 	for _, stat in ipairs(STATS) do
 		p:GetAttributeChangedSignal(stat):Connect(przelicz)
 	end
-	-- Karol 20.12 (zadanie: drzewko per klasa): węzły Stats dają statystykę klasy (Mag INT, Zwiadowca DEX), więc klasa
-	-- ustawiona po wczytaniu drzewka (wybór klasy, profil, nowa gra) przelicza premie — kupione węzły idą za klasą
+	-- Karol 20.12 (zadanie: drzewko per klasa), D-320: trzy heksy walki są inne u każdej klasy (Data.CLASS_NODES), więc
+	-- klasa ustawiona po wczytaniu drzewka (wybór klasy, profil, nowa gra) przelicza premie — kupione poziomy idą za klasą
 	p:GetAttributeChangedSignal("Class"):Connect(przelicz)
 end
 

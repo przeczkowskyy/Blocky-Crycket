@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 16:00 · Claude Code u Karola (drzewko: dziewięć różnych heksów walki, D-320)
+- **Polecenie Karola (22.12, czat):** „tak” na przebudowę drzewka według wariantu A i publikację po testach. Decyzja D-320, rozstrzyga pytanie 273.
+- **Heksy walki:** zamiast sześciu heksów z tą samą premią do statystyk jest dziewięć różnych, z własną nazwą, ikoną i opisem; trzy zależą od klasy. Miejsca, ceny i kupione poziomy bez zmian (STR I 3/5 to teraz BIG PAWS 3/5). Tabela: [[Drzewko umiejętności postaci]], sekcja „Heksy walki”.
+- **Karta heksa:** pokazuje NOW (co daje teraz) i NEXT (co da po ulepszeniu). W oknie postaci karty statystyk mają osobny wiersz „Skill tree: …”.
+- **SKILL SLOT II** odblokowuje Strażnik Bagna (był Strażnik Dżungli). Kto już kupił slot, ma go dalej.
+- **Umiejętności:** STONE SKIN, FOCUS, HUNTER'S EYE, BARRIER, FOCUSED MAGIC i TOXIC STACKS wzmocnione. Znaleziony błąd: poziomy 2–5 STONE SKIN i BARRIER nic nie dawały, bo silnik nie skalował tych premii; poprawione. TOXIC STACKS truje też bez zatrutej broni.
+- **Trudność (symulator, zestaw za realną liczbę Diamentów, stare → nowe drzewko):** Las 73 → 72% wygranych, Bagno 61 → 64%, Dżungla 60 → 71%, Pustynia 62 → 71%. Potworów nie zmieniałem: Dżungla i Pustynia są teraz tak trudne jak Las. Gdyby testerzy mówili, że jest za łatwo, podnosimy tam życie potworów.
+- **Próby:** testy silnika 89, stanu gracza 63, zapisu 32, zgodność Pythona ze Studio 768/768; w grze na symulowanym telefonie `tools/studio/proba_drzewka_walka.py` 38/38 i `proba_dotyku_drzewka.py` 19/19. Starsze testy `test_bagna` (6d), `test_petow` (2c, 4a–4c) i `test_strojow` (4 liczby katalogu) nie przechodzą tak samo jak przed zmianą.
+- **Nowe narzędzia:** `tools/walka/drzewko_sila.py` (siła drzewka i zgodność opisów z liczbami), `tools/studio/proba_drzewka_walka.py`.
+- **Pliki:** `src/shared/SkillTreeData.luau`, `SkillTreeIcons.luau`, `SkilleDane.luau`; `src/client/SkillTreeClient`, `EquipmentPanelClient`, `ZakladkaUmiejetnosci`; `src/server/SkillTree`, `SkillSloty`, `Walka/*`; `swiat/stan_gracza`, dane walki krain, `tools/walka`, 10 ikon `Hex*`.
+
 ## 2026-12-22 12:30 · Claude Code u Karola (karta przedmiotu na telefonie, broń ze STARTER PACK)
 - **Ten sam błąd co w drzewku, w innych oknach:** na telefonie karta przedmiotu gasła w chwili puszczenia palca (Roblox zgłasza wtedy `MouseLeave`). Dotyczyło ekwipunku, umiejętności, kart statystyk, Indeksu i sklepu ze zbroją. Teraz stuknięcie zostawia kartę obok przedmiotu, po stronie, gdzie jest więcej miejsca (przy plecaku leży na postaci, a plecak zostaje odsłonięty). Zamyka ją następne stuknięcie, zamknięcie okna albo zmiana przedmiotu. Dwa szybkie stuknięcia, przeciąganie i MULTI SELL działają jak dotąd; w MULTI SELL karta nie zostaje, żeby nie przeszkadzać (`PodpowiedzPrzedmiotu`, `EquipmentPanelClient`). Mysz bez zmian.
 - **STARTER PACK (znalezione w próbie):** kupiona broń trafiała na serwer, ale w plecaku było ją widać dopiero po ponownym wejściu do gry, a komunikaty o pakiecie i dziennych Diamentach VIP nie pokazywały się wcale (warunek na początku obsługi kończył ją za wcześnie). Oba błędy poprawione w `SklepRobuxClient`; sprawdzone w Play.

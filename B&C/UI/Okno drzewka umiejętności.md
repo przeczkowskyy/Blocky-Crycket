@@ -45,7 +45,7 @@ Polecenie Pawła z 30.11 (czat z Claude Code) rozwija D-204. To nadal **propozyc
 
 | Zakładka | Heksy |
 |---|---|
-| **Player** | Statystyki: Strength I–II, Constitution I–II, Intelligence, Dexterity, Armor, Luck, All Stats (od 20.12 według klasy: Mag ma zamiast Strength I–II heksy INT I i INT III, a Intelligence to INT II; Zwiadowca analogicznie DEX I–III) · Dochód: Gold I–II, EXP I–II, Treasure (Złoto i EXP z walk) · Umiejętności: Skill Slot I–III, Power Slash, Shield Block, Crushing Blow, Stone Skin, War Cry |
+| **Player** | **Od 22.12 (D-320) zamiast statystyk dziewięć różnych heksów walki** — tabela w [[Drzewko umiejętności postaci]], sekcja „Heksy walki”. Dawniej: Strength I–II, Constitution I–II, Intelligence, Dexterity, Armor, Luck, All Stats (od 20.12 według klasy: Mag ma zamiast Strength I–II heksy INT I i INT III, a Intelligence to INT II; Zwiadowca analogicznie DEX I–III) · Dochód: Gold I–II, EXP I–II, Treasure (Złoto i EXP z walk) · Umiejętności: Skill Slot I–III, Power Slash, Shield Block, Crushing Blow, Stone Skin, War Cry |
 | **Pets** (bez walk petów, D-203) | Działają od razu: **Fast Hatch** (−1 kliknięcie przy jajku, 3 poziomy) · **Double / Triple Hatch** (2 i 3 jajka jednym zakupem) · **Pet Bag I–II** (magazyn 50 → do 200) · Oznaczone „SOON”, bo wymagają serwera petów Karola: Lucky Eggs, Auto Hatch, Pet Slot, Bigger Pen, Fish Feast (Rybki/s), Egg Deal (tańsze jajka) — pytanie 144 |
 
 Usunięte ze starego drzewka petów: Pet Attack, Pet Health, Pet Defense, Pet Dexterity, Pet Luck, Pet Intelligence, Instant Hatch, Golden / Rainbow / Legendary Chance, Loyalty. Zakładka Fortress wypada z danych (forteca nie powstaje — D-192).
@@ -228,6 +228,14 @@ Negative Prompt: realistic 3D, photorealism, plastic texture, blurry, external d
 - Ile węzłów na gałąź i czy węzły mają rangi (na razie 6 ikon na gałąź).
 
 ## Stan implementacji
+- [x] 2026-12-22 (agent Karola, D-320): **dziewięć różnych heksów walki, karta NOW / NEXT, SKILL SLOT II po Bagnie.**
+  - Nowe nazwy, ikony i działanie heksów według tabeli w [[Drzewko umiejętności postaci]]; trzy heksy inne u każdej klasy. Id, miejsca, ceny i zapisy graczy bez zmian. Dziesięć nowych ikon (`assets/processed/DrzewkoHeksy/`, Higgsfield, 4 kredyty).
+  - **Karta heksa** mówi, ile daje teraz (NOW, niebieskie) i ile da po ulepszeniu (NEXT, zielone). Karty umiejętności i pasywek mają liczby z walki, np. „Blocks up to 60% of damage for 3 turns”. Linia TREE TOTAL usunięta.
+  - **Okno postaci:** karta każdej statystyki ma osobne wiersze „Skill tree: …”.
+  - **Umiejętności:** STONE SKIN, FOCUS i BARRIER dają stałą premię, gdy leżą w slocie; HUNTER'S EYE i FOCUSED MAGIC mają większe liczby; TOXIC STACKS sam daje 30% szansy na truciznę. Znaleziony błąd: poziomy 2–5 STONE SKIN i BARRIER nie dawały nic, bo tarcza dobijała do limitu już na poziomie 1; limit rośnie teraz z poziomem.
+  - **Kod:** `SkillTreeData` (`CLASS_NODES`, `FIGHT`, `sums`, `fightMods`, `nowNext`), `SkillTree.server` (pole `premie` w `Sygnaly/Modyfikatory`), `SkillSloty.server` i stan gracza (poziom 1 umiejętności też idzie do walki), silnik walki w obu portach (`w_slocie`, `zaklecie` pasywki, limit tarczy).
+  - **Próby:** `tools/studio/proba_drzewka_walka.py` 38/38 (kupno wszystkich heksów każdą klasą, liczby w opisie walki), `proba_dotyku_drzewka.py` 19/19, silnik 89 testów i 768/768 walk zgodnych w Studio.
+  - **Trudność:** przy tym, na co gracza stać, drzewko daje w Dżungli i na Pustyni ok. 10 punktów procentowych wygranych więcej niż stare (z ok. 61% na 71%, czyli jak w Lesie); w Bagnie 3, w Lesie bez zmian. Potwory bez zmian.
 - [x] 2026-12-20 17:30 (agent Karola, uwaga testerów przekazana przez Karola: „Po co w drzewku magowi na przykład siła — powinien mieć inteligencję, a zwiadowca DEX”): **statystyki w gałęzi Stats według klasy.**
   - Heksy STRENGTH I i II dają u Maga INT, a u Zwiadowcy DEX. Nazwy, ikony, opisy i linia TREE TOTAL idą za klasą: Mag ma INT I–III, Zwiadowca DEX I–III. Wojownik i gracz bez klasy bez zmian; CON, ARM, LUCK i ALL STATS bez zmian.
   - Id heksów te same (`Player_Str1`, `Player_Str2`), więc kupione poziomy liczą się od razu po nowemu. Po zmianie klasy serwer przelicza premię na statystykę nowej klasy.

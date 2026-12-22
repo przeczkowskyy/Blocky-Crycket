@@ -34,7 +34,8 @@ EFEKTY_EN = {"zdarcie_pancerza": "Armor break", "ogluszenie": "Stun", "podpaleni
 MOD_EN = {"blok": "Block chance", "pancerz": "Armor", "cios_zwykly": "Basic attack damage", "zycie": "Max HP",
           "cios": "Damage", "unik": "Dodge", "krytyk": "Crit chance", "mnoznik_krytyka": "Crit damage",
           "pancerz_wroga": "Enemy armor", "zysk_many": "Mana gain", "moc": "Skill power",
-          "sila_trucizny": "Poison strength"}
+          "sila_trucizny": "Poison strength", "koszt_many": "Skill mana cost"}
+MOD_MINUS = {"koszt_many"}  # D-320: w silniku dodatnia wartość = taniej, więc w opisie minus
 MOD_LICZBY = {"mana_startowa": "Starting mana +%g", "stosy_trucizny": "Poison stacks +%g"}  # sztuki, nie procenty
 
 
@@ -45,6 +46,14 @@ def lua_str(s):
 def procent(v):
     p = round(v * 100, 1)
     return f"{p:g}%"
+
+
+def modyfikator(k, v):
+    if k in MOD_LICZBY:
+        return MOD_LICZBY[k] % v
+    if k in MOD_MINUS:
+        v = -v
+    return f"{MOD_EN.get(k, k)} {'+' if v > 0 else ''}{procent(v)}"
 
 
 def main():
@@ -69,18 +78,29 @@ def main():
                     wiersze.append(f"{szansa}Burn: one big fire hit next turn")
                     continue
                 kon = "turn" if tury == 1 else "turns"
+                # D-320 (Karol 22.12: „nie widać, co daje ulepszenie”): tarcza i wzmocnienie mówią liczbą, nie samą nazwą
+                if ef.get("typ") == "oslona":
+                    wiersze.append(f"{szansa}Blocks up to {procent(ef['limit'])} of damage for {tury} {kon}")
+                    continue
+                if ef.get("typ") == "wzmocnienie":
+                    wiersze.append(f"{szansa}Hits at least {procent(ef['wartosc'])} harder for {tury} {kon}")
+                    continue
                 dop = ", stacks" if ef.get("stosy_maks", 1) > 1 else ""
                 wiersze.append(f"{szansa}{EFEKTY_EN.get(e['efekt'], e['efekt'])}" + (f" for {tury} {kon}{dop}" if tury else ""))
             if u["premia_krytyka"]:
                 wiersze.append(f"Crit chance +{procent(u['premia_krytyka'])}")
+            # D-320 (Karol 22.12): stała premia, gdy umiejętność leży w slocie (pole w_slocie; rośnie z poziomem)
+            if u.get("w_slocie"):
+                wiersze.append("In a slot: " + ", ".join(modyfikator(k, v) for k, v in u["w_slocie"].items()))
             linie.append(f"\t{stat} = {{ walka = {lua_str(wid)}, rodzaj = \"ACTIVE\", mana = {u['koszt_many']}, "
                          f"cel = {lua_str('enemy' if u['cel'] == 'wrog' else 'self')}, "
                          f"opis = {{ {', '.join(lua_str(w) for w in wiersze)} }} }},")
         elif wid in d["pasywne"]:
             p = d["pasywne"][wid]
-            wiersze = [(MOD_LICZBY[k] % v) if k in MOD_LICZBY else
-                       (f"{MOD_EN.get(k, k)} +{procent(v)}" if v > 0 else f"{MOD_EN.get(k, k)} {procent(v)}")
-                       for k, v in p["modyfikatory"].items()]
+            wiersze = [modyfikator(k, v) for k, v in p["modyfikatory"].items()]
+            if p.get("zaklecie"):  # D-320: pasywka daje zaklęcie broni (TOXIC STACKS działa bez zatrutej broni)
+                z = d["zaklecia"][p["zaklecie"]]
+                wiersze.insert(0, f"Basic hits: {procent(z['szansa'])} chance to {EFEKTY_EN[z['efekt']].lower()}")
             linie.append(f"\t{stat} = {{ walka = {lua_str(wid)}, rodzaj = \"PASSIVE\", mana = 0, cel = \"self\", "
                          f"opis = {{ {', '.join(lua_str(w) for w in wiersze)} }} }},")
     linie += ["}", ""]

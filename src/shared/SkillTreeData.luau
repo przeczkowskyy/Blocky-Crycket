@@ -47,14 +47,19 @@ local TABS = {
 			{
 				id = "Stats",
 				nodes = {
-					{ "Str1", -1, 0, "", "HexStr", "STRENGTH I", "Strength", 2, 5 },
-					{ "Con1", -1, 1, "", "HexCon", "CONSTITUTION I", "Constitution", 2, 5 },
-					{ "Int1", -1, -1, "Str1", "HexInt", "INTELLIGENCE I", "Intelligence", 2, 5 },
-					{ "Dex1", -2, 0, "Str1", "HexDex", "DEXTERITY I", "Dexterity", 2, 5 },
-					{ "Arm1", -2, 1, "Con1", "HexArmor", "ARMOR I", "Armor", 2, 5 },
-					{ "Luck1", -2, 2, "Con1", "HexLuck", "LUCK I", "Luck", 2, 5 },
-					{ "Str2", -3, 1, "Dex1", "HexStr", "STRENGTH II", "Strength", 3, 5 },
-					{ "Con2", -3, 2, "Arm1", "HexCon", "CONSTITUTION II", "Constitution", 3, 5 },
+					-- D-320 (Karol 22.12.2026: „bloki statystyk w drzewku dają to samo”): każdy heks robi w walce co innego.
+					-- Id (klucze zapisu graczy), miejsca i ceny po staremu — kto miał STRENGTH I 3/5, ma BIG PAWS 3/5.
+					-- Trzy heksy są inne u każdej klasy (CLASS_NODES niżej; tu wersja Wojownika i gracza bez klasy).
+					-- Przeliczenie na modyfikatory silnika walki: FIGHT niżej.
+					{ "Str1", -1, 0, "", "HexBigPaws", "BIG PAWS", "BasicHits", 3, 5, "Basic hit damage" },
+					{ "Con1", -1, 1, "", "HexCon", "BIG HEART", "MaxHp", 2, 5, "Max HP" },
+					{ "Int1", -1, -1, "Str1", "HexIronGuard", "IRON GUARD", "BlockChance", 1.2, 5, "Block chance" },
+					{ "Dex1", -2, 0, "Str1", "HexDex", "QUICK FEET", "Dodge", 1, 5, "Dodge chance" },
+					{ "Arm1", -2, 1, "Con1", "HexThickFur", "THICK FUR", "ArmorBonus", 5, 5, "Armor" },
+					{ "Luck1", -2, 2, "Con1", "HexLuck", "LUCKY CLAW", "CritChance", 1.5, 5, "Crit chance" },
+					{ "Str2", -3, 1, "Dex1", "HexArmorBreak", "ARMOR BREAK", "EnemyArmor", 3, 5, "Enemy Armor" },
+					{ "Con2", -3, 2, "Arm1", "HexNineLives", "NINE LIVES", "NineLives", 2, 5,
+						"Once per fight, below 35% HP: heals" },
 					{ "All", -4, 2, "Str2", "HexAllStats", "ALL STATS", "AllStats", 1, 5 },
 				},
 			},
@@ -119,8 +124,8 @@ local TABS = {
 					{ "Flow", 1, 1, "Slot1", "HexManaFlow", "MANA FLOW", "P_przeplyw_many", 1, 1, "Passive: faster mana", false, "przeplyw_many", "Mage" },
 					{ "Ice", -1, 2, "Slot1", "HexIceBolt", "ICE BOLT", "IceBolt", 10, 5, "Ice Bolt damage", false, "lodowy_pocisk", "Mage" },
 					{ "Barrier", 1, 2, "Flow", "HexBarrier", "BARRIER", "Barrier", 10, 5, "Barrier strength", false, "bariera", "Mage" },
-					{ "Venom", -1, 3, "Ice", "HexPoisonStacks", "TOXIC STACKS", "P_kumulowanie_trucizny", 1, 1, "Passive: more and stronger poison", false, "kumulowanie_trucizny", "Mage" },
-					{ "Focused", 2, 1, "Flow", "HexFocusedMagic", "FOCUSED MAGIC", "P_skupiona_magia", 1, 1, "Passive: stronger skills", false, "skupiona_magia", "Mage" },
+					{ "Venom", -1, 3, "Ice", "HexPoisonStacks", "TOXIC STACKS", "P_kumulowanie_trucizny", 1, 1, "Passive: basic hits can poison, poison is stronger", false, "kumulowanie_trucizny", "Mage" },
+					{ "Focused", 2, 1, "Flow", "HexFocusedMagic", "FOCUSED MAGIC", "P_skupiona_magia", 1, 1, "Passive: stronger and cheaper skills", false, "skupiona_magia", "Mage" },
 					{ "Missile", -2, 3, "Venom", "HexMagicMissile", "MAGIC MISSILE", "P_magiczny_pocisk", 1, 1, "Passive: stronger basic attacks", false, "magiczny_pocisk", "Mage" },
 				},
 			},
@@ -175,33 +180,49 @@ local HIDDEN = { Pets_Lucky = true, Pets_Auto = true, Pets_Slot = true, Pets_Hou
 
 -- czytelne nazwy statystyk do opisu „+3% Fish from fights” (D-146: Rybki zamiast Złota; XP zamiast EXP — D-276 B)
 local LABELS = {
-	Strength = "STR", Constitution = "CON", Armor = "ARM", Dexterity = "DEX", Luck = "LUCK", Intelligence = "INT",
 	AllStats = "all stats", Gold = "Fish from fights", Exp = "XP from fights",
 }
 
--- statystyki postaci (skróty D-252): premia drzewka to punkty max(liczba rang, baza × %) — D-267, SkillTree.server
-local STATY = { Strength = true, Constitution = true, Armor = true, Dexterity = true, Luck = true, Intelligence = true }
+-- ALL STATS: punkty max(liczba rang × STAT_SCALE, baza × %) — D-267, SkillTree.server
 -- Karol 20.12 (zadanie: drzewko per klasa): skala statystyk silnika (src/server/Walka/Dane.luau, stale.skala_statystyk;
 -- serwer drzewka ostrzega, gdy się różnią) — minimum „liczba rang” z D-267 to rangi × skala, więc opis mówi „at least +10”
 SkillTreeData.STAT_SCALE = 10
 
--- Karol 20.12 (zadanie: drzewko per klasa): uwaga testerów „po co w drzewku magowi siła — powinien mieć inteligencję,
--- a zwiadowca DEX”. Węzły STRENGTH z gałęzi Stats dają statystykę klasy gracza (atrybut Class): Zwiadowca DEX, Mag INT;
--- Wojownik i gracz bez klasy po staremu. Id węzłów (klucze zapisu graczy) zostają: kupione poziomy liczą się od razu po
--- nowemu, a po zmianie klasy idą za klasą (serwer drzewka przelicza premie przy zmianie atrybutu Class). Nazwa, ikona
--- i skrót węzła biorą się ze statystyki klasy, numeracja I, II, III od środka (Mag: INT I, INT II, INT III).
--- Silnik walki: STR to cios każdej klasy (także magiczny cios Maga), więc zamiana nieco osłabia Zwiadowcę i Maga:
--- model walki 20.12 (postać wzorcowa + punkty drzewka, 40 par Las–Pustynia × 150 ziaren, pełna gałąź Stats) — wygrane
--- Zwiadowca 73,9 → 71,6%, Mag 75,0 → 73,8%, Wojownik bez zmian (całe drzewko Stats daje +13–16 pkt %).
-SkillTreeData.CLASS_STATS = {
-	Scout = { Strength = "Dexterity" },
-	Mage = { Strength = "Intelligence" },
-} :: { [string]: { [string]: string } }
-local STAT_NAZWA: { [string]: string } = { Strength = "STRENGTH", Constitution = "CONSTITUTION", Intelligence = "INTELLIGENCE",
-	Dexterity = "DEXTERITY", Luck = "LUCK", Armor = "ARMOR" }
-local STAT_IKONA: { [string]: string } = { Strength = "HexStr", Constitution = "HexCon", Intelligence = "HexInt", Dexterity = "HexDex",
-	Luck = "HexLuck", Armor = "HexArmor" }
-local RZYMSKIE = { "I", "II", "III", "IV", "V", "VI" }
+-- D-320 (Karol 22.12.2026): heksy gałęzi Stats inne u klasy niż u Wojownika — nazwa, ikona, statystyka, ile za poziom
+-- i opis; id, miejsce, cena i liczba poziomów wspólne. Po zmianie klasy kupione poziomy idą za klasą (serwer drzewka
+-- przelicza premie przy zmianie atrybutu Class). Zastępuje zamianę STR → DEX / INT z 20.12.
+type ClassNode = { icon: string, name: string, stat: string, per: number, desc: string }
+SkillTreeData.CLASS_NODES = {
+	Scout = {
+		Player_Int1 = { icon = "HexDeadlyAim", name = "DEADLY AIM", stat = "CritDamage", per = 5, desc = "Crit damage" },
+		Player_Str2 = { icon = "HexQuickDraw", name = "QUICK DRAW", stat = "StartMana", per = 8,
+			desc = "Mana at the start of a fight" },
+	},
+	Mage = {
+		Player_Str1 = { icon = "HexSpellPower", name = "SPELL POWER", stat = "SpellPower", per = 3, desc = "Skill damage" },
+		Player_Int1 = { icon = "HexManaSpark", name = "MANA SPARK", stat = "StartMana", per = 5,
+			desc = "Mana at the start of a fight" },
+		Player_Str2 = { icon = "HexCheapSpells", name = "CHEAP SPELLS", stat = "ManaCost", per = 2, desc = "Skill mana cost" },
+	},
+} :: { [string]: { [string]: ClassNode } }
+
+-- D-320: premia walki z drzewka → modyfikator silnika walki (src/server/Walka/Dane.luau, modyfikatory; kanał StanGracza
+-- „premie”): wartość = suma węzłów × mnoznik. NINE LIVES dokłada stały próg życia (LIFE_THRESHOLD).
+SkillTreeData.FIGHT = {
+	BasicHits = { mod = "cios_zwykly", mnoznik = 0.01 },
+	SpellPower = { mod = "moc", mnoznik = 0.01 },
+	MaxHp = { mod = "zycie", mnoznik = 0.01 },
+	BlockChance = { mod = "blok", mnoznik = 0.01 },
+	CritDamage = { mod = "mnoznik_krytyka", mnoznik = 0.01 },
+	StartMana = { mod = "mana_startowa", mnoznik = 1 },
+	Dodge = { mod = "unik", mnoznik = 0.01 },
+	ArmorBonus = { mod = "pancerz", mnoznik = 0.01 },
+	CritChance = { mod = "krytyk", mnoznik = 0.01 },
+	EnemyArmor = { mod = "pancerz_wroga", mnoznik = -0.01 },
+	ManaCost = { mod = "koszt_many", mnoznik = 0.01 },
+	NineLives = { mod = "leczenie", mnoznik = 0.01 },
+} :: { [string]: { mod: string, mnoznik: number } }
+SkillTreeData.LIFE_THRESHOLD = 0.35 -- NINE LIVES: poniżej tego ułamka życia (opis węzła mówi „below 35% HP”)
 
 -- SHIELD BLOCK i WAR CRY: modyfikatory pasywki silnika na poziomie 1 (swiat/stan_gracza/zrodla/DaneStanu.luau →
 -- pasywki_silnika mur_tarczy / furia, src/server/Walka/Dane.luau); w opisie × (1 + per% × (poziom − 1)) — D-276 A.
@@ -211,8 +232,11 @@ local BAZA_SKILLI = {
 	WarCry = { { v = 10.8, co = "basic attack damage" } },
 }
 
+-- umiejętności, których liczby są już w opisie drzewka (karta nie powtarza linii z Shared.SkilleDane)
+SkillTreeData.NUMBERS_IN_TEXT = { ShieldBlock = true, WarCry = true }
+
 -- statystyki, których węzeł obniża wartość (opis z minusem): EGG DEAL = taniej jajko
-local MINUS = { EggDiscount = true }
+local MINUS = { EggDiscount = true, EnemyArmor = true, ManaCost = true }
 
 -- statystyki liczone w sztukach, nie w procentach: opis węzła mówi wszystko
 local COUNTS = { SkillSlots = true, PetSlots = true, PenSlots = true, EggMulti = true, EggSpeed = true,
@@ -236,8 +260,9 @@ local REQUIRES: { [string]: Req } = {
 	Player_Speed2 = BOSS_BAGNA,
 	Player_Speed3 = BOSS_DZUNGLI,
 	Player_Speed4 = poziom(40),
-	-- drugi slot umiejętności po Dżungli (1/4 docelowej gry), trzeci w połowie gry (koniec 6. krainy, ok. poziom 60)
-	Player_Slot2 = BOSS_DZUNGLI,
+	-- drugi slot umiejętności po Bagnie (D-320, Karol 22.12; dawniej po Dżungli — przez trzy krainy kupiona pasywka leżała
+	-- nieużywana), trzeci w połowie gry (koniec 6. krainy, ok. poziom 60)
+	Player_Slot2 = BOSS_BAGNA,
 	Player_Slot3 = poziom(60),
 	-- dalsze pierścienie statystyk i łupu z poziomem
 	Player_Str2 = poziom(15),
@@ -375,52 +400,79 @@ local function proc(v: number): string
 	return if string.sub(s, -2) == ".0" then string.sub(s, 1, -3) else s
 end
 
--- opis efektu: „opis  ·  now …” (klient dzieli po „  ·  ”: pierwsza część to opis, druga linia NOW)
---   umiejętność z poziomami (D-276 A): poziom 1 = siła z silnika, każdy wyższy +per% siły (NOW = per × (poziom − 1));
---   statystyka (D-267): „+2% STR per level (at least +1)”; ALL STATS: „+1% to all stats per level (at least +10)”;
---   reszta: „opis: +N% per level” / „+N% etykieta per level”; sztuki i pasywki — sam opis węzła.
-function SkillTreeData.describe(node: Node, level: number): string
-	if node.depth == 0 or (node.stat and (COUNTS[node.stat] or string.sub(node.stat, 1, 2) == "P_")) then
-		return node.desc or ""
+-- wartość węzła na danym poziomie, np. „+9%”, „-6%”, „+15”, „6% HP” (karta: linia NOW > NEXT); nil = węzeł bez liczby
+-- (sztuki i pasywki: cały opis w `desc`)
+function SkillTreeData.valueText(node: Node, level: number): string?
+	local stat = node.stat
+	if node.depth == 0 or not stat or COUNTS[stat] or string.sub(stat, 1, 2) == "P_" then
+		return nil
 	end
-	local stat = node.stat or ""
-	local s: string, now: string = "", ""
 	if node.branch == "Skills" and node.engine then
 		local premia = node.per * math.max(0, level - 1)
 		local baza = BAZA_SKILLI[stat]
 		if baza then
-			local opis, teraz = {}, {}
+			local teraz = {}
 			for _, m in baza do
-				table.insert(opis, "+" .. proc(m.v) .. "% " .. m.co)
 				table.insert(teraz, "+" .. proc(m.v * (1 + premia / 100)) .. "% " .. m.co)
 			end
+			return table.concat(teraz, ", ")
+		end
+		return if level <= 1 then "base power" else string.format("+%d%%", premia)
+	elseif stat == "AllStats" then
+		return string.format("at least +%d to all stats", level * SkillTreeData.STAT_SCALE)
+	elseif stat == "NineLives" then
+		return proc(node.per * level) .. "% HP"
+	elseif stat == "StartMana" then
+		return "+" .. proc(node.per * level)
+	end
+	return (if MINUS[stat] then "-" else "+") .. proc(node.per * level) .. "%"
+end
+
+-- karta w oknie: co jest teraz i co da następny poziom („+6%”, „+9%”); nil = brak tej strony (poziom 0, poziom maksymalny
+-- albo węzeł bez liczby)
+function SkillTreeData.nowNext(node: Node, level: number): (string?, string?)
+	return if level > 0 then SkillTreeData.valueText(node, level) else nil,
+		if level < node.max then SkillTreeData.valueText(node, level + 1) else nil
+end
+
+-- opis efektu: „opis  ·  now …” (klient dzieli po „  ·  ”: pierwsza część to opis, druga linia NOW)
+--   umiejętność z poziomami (D-276 A): poziom 1 = siła z silnika, każdy wyższy +per% siły (NOW = per × (poziom − 1));
+--   heks walki (D-320): „Block chance: +1.2% per level”; ALL STATS: „+1% to all stats per level (at least +10)”;
+--   reszta: „opis: +N% per level” / „+N% etykieta per level”; sztuki i pasywki — sam opis węzła.
+function SkillTreeData.describe(node: Node, level: number): string
+	local wartosc = SkillTreeData.valueText(node, level)
+	if not wartosc then
+		return node.desc or ""
+	end
+	local stat = node.stat or ""
+	local s: string
+	if node.branch == "Skills" and node.engine then
+		local baza = BAZA_SKILLI[stat]
+		if baza then
+			local opis = {}
+			for _, m in baza do
+				table.insert(opis, "+" .. proc(m.v) .. "% " .. m.co)
+			end
 			s = string.format("%s, %d%% stronger per level above 1", table.concat(opis, " and "), node.per)
-			now = "now " .. table.concat(teraz, ", ")
 		else
 			s = string.format("%s +%d%% per level above 1", node.desc or node.name, node.per)
-			now = if level <= 1 then "now base power" else string.format("now +%d%%", premia)
 		end
-	elseif STATY[stat] then
-		-- Karol 20.12 (zadanie: drzewko per klasa): minimum rangi × STAT_SCALE (po ×10 było „at least +1”)
-		local sk = SkillTreeData.STAT_SCALE
-		s = string.format("+%d%% %s per level (at least +%d)", node.per, node.label or stat, sk)
-		now = string.format("now +%d%% (at least +%d %s)", node.per * level, level * sk, node.label or stat)
 	elseif stat == "AllStats" then
 		-- Karol 22.12 (zadanie: przegląd drzewka): po statystykach ×10 opis mówił „+1”, a silnik daje co najmniej +10 za rangę
-		local sk = SkillTreeData.STAT_SCALE
-		s = string.format("+%d%% to all stats per level (at least +%d)", node.per, sk)
-		now = string.format("now at least +%d to all stats", level * sk)
+		s = string.format("+%d%% to all stats per level (at least +%d)", node.per, SkillTreeData.STAT_SCALE)
+	elseif stat == "NineLives" then
+		s = string.format("%s %s%% of max HP per level", node.desc or "", proc(node.per))
+	elseif stat == "StartMana" then
+		s = string.format("%s: +%s per level", node.desc or "", proc(node.per))
 	elseif MINUS[stat] then
-		s = string.format("%s -%d%% per level", node.desc or node.label or stat, node.per)
-		now = string.format("now -%d%%", node.per * level)
+		s = string.format("%s: -%s%% per level", node.desc or node.label or stat, proc(node.per))
 	else
 		s = if node.desc
-			then string.format("%s: +%d%% per level", node.desc, node.per)
-			else string.format("+%d%% %s per level", node.per, node.label or stat)
-		now = string.format("now +%d%%", node.per * level)
+			then string.format("%s: +%s%% per level", node.desc, proc(node.per))
+			else string.format("+%s%% %s per level", proc(node.per), node.label or stat)
 	end
 	if level > 0 then
-		s ..= "  ·  " .. now
+		s ..= "  ·  now " .. wartosc
 	end
 	return s
 end
@@ -430,55 +482,26 @@ function SkillTreeData.forClass(node: Node, klasa: any): boolean
 	return node.klasa == nil or node.klasa == klasa
 end
 
--- Karol 20.12 (zadanie: drzewko per klasa): statystyka, którą węzeł daje graczowi tej klasy (CLASS_STATS wyżej);
--- poza gałęzią Stats i bez klasy — stat z danych
-function SkillTreeData.statFor(node: Node, klasa: any): string?
-	local stat = node.stat
-	local zamiana = if node.branch == "Stats" and stat and type(klasa) == "string"
-		then SkillTreeData.CLASS_STATS[klasa] else nil
-	if zamiana and zamiana[stat :: string] then
-		return zamiana[stat :: string]
-	end
-	return stat
-end
-
--- Karol 20.12 (zadanie: drzewko per klasa): widoki węzłów Stats dla klas z CLASS_STATS — kopia węzła z inną statystyką,
--- nazwą (numeracja I, II, III od środka w obrębie statystyki), ikoną i skrótem; reszta pól (id, heks, cena) ta sama
+-- D-320: widoki węzłów dla klas z CLASS_NODES — kopia węzła z inną nazwą, ikoną, statystyką, liczbą i opisem; reszta pól
+-- (id, heks, cena, liczba poziomów) ta sama
 local WIDOKI: { [string]: { [string]: Node } } = {}
-for klasa in pairs(SkillTreeData.CLASS_STATS) do
-	local wg: { [string]: { Node } } = {}
-	for _, id in ipairs(SkillTreeData.Order.Player or {}) do
-		local n = SkillTreeData.Nodes[id]
-		local eff = SkillTreeData.statFor(n, klasa)
-		if n.branch == "Stats" and eff and STAT_NAZWA[eff] then
-			wg[eff] = wg[eff] or {}
-			table.insert(wg[eff], n)
-		end
-	end
+for klasa, wezly in pairs(SkillTreeData.CLASS_NODES) do
 	local widoki: { [string]: Node } = {}
-	for eff, lista in pairs(wg) do
-		table.sort(lista, function(a: Node, b: Node): boolean
-			if a.depth ~= b.depth then
-				return a.depth < b.depth
-			end
-			return a.id < b.id
-		end)
-		for k, n in ipairs(lista) do
-			local nazwa = STAT_NAZWA[eff] .. " " .. (RZYMSKIE[k] or tostring(k))
-			if eff ~= n.stat or nazwa ~= n.name then
-				local kopia: any = {}
-				for pole, v in pairs(n :: any) do
-					kopia[pole] = v
-				end
-				kopia.stat, kopia.name, kopia.icon, kopia.label = eff, nazwa, STAT_IKONA[eff] or n.icon, (LABELS :: any)[eff]
-				widoki[n.id] = kopia :: Node
-			end
+	for id, inny in pairs(wezly) do
+		local n = SkillTreeData.Nodes[id]
+		assert(n and n.klasa == nil, "CLASS_NODES: nieznany węzeł albo węzeł klasy: " .. id)
+		local kopia: any = table.clone(n :: any)
+		for pole, v in pairs(inny :: any) do
+			kopia[pole] = v
 		end
+		kopia.label = (LABELS :: any)[inny.stat]
+		widoki[id] = kopia :: Node
 	end
 	WIDOKI[klasa] = widoki
 end
 
--- węzeł tak, jak widzi go gracz klasy `klasa` (okno drzewka: nazwa, ikona, opis; ten sam id) — bez zmiany: ten sam węzeł
+-- węzeł tak, jak widzi go gracz klasy `klasa` (nazwa, ikona, statystyka, liczba, opis; ten sam id) — bez zmiany: ten sam
+-- węzeł. Używają go okno drzewka i suma premii na serwerze (sums), więc opis i działanie idą z jednego miejsca.
 function SkillTreeData.forPlayer(node: Node, klasa: any): Node
 	local w = if type(klasa) == "string" then WIDOKI[klasa] else nil
 	return (w and w[node.id]) or node
@@ -528,17 +551,33 @@ function SkillTreeData.reqMet(node: Node, player: Player?): boolean
 end
 
 -- suma premii z poziomów: { [stat] = wartość } (procenty albo sztuki — jak w danych węzła)
--- Karol 20.12 (zadanie: drzewko per klasa): `klasa` (atrybut Class) — węzły Stats liczą się do statystyki klasy (statFor)
+-- D-320: `klasa` (atrybut Class) — węzeł liczy się tak, jak widzi go klasa gracza (forPlayer)
 function SkillTreeData.sums(levels: { [string]: number }, klasa: any?): { [string]: number }
 	local sums: { [string]: number } = {}
 	for id, lvl in pairs(levels) do
-		local node = SkillTreeData.Nodes[id]
+		local surowy = SkillTreeData.Nodes[id]
+		local node = surowy and SkillTreeData.forPlayer(surowy, klasa)
 		if node and node.stat and not node.soon and not node.hidden and type(lvl) == "number" and lvl > 0 then
-			local stat = SkillTreeData.statFor(node, klasa) :: string
-			sums[stat] = (sums[stat] or 0) + node.per * math.min(lvl, node.max)
+			local stat = node.stat :: string
+			sums[stat] = (sums[stat] or 0) + node.per * math.min(math.floor(lvl), node.max)
 		end
 	end
 	return sums
+end
+
+-- D-320: suma premii → modyfikatory silnika walki { [id modyfikatora] = wartość } (pole premie źródła „drzewko”)
+function SkillTreeData.fightMods(sums: { [string]: number }): { [string]: number }
+	local premie: { [string]: number } = {}
+	for stat, f in pairs(SkillTreeData.FIGHT) do
+		local v = sums[stat]
+		if v and v > 0 then
+			premie[f.mod] = (premie[f.mod] or 0) + v * f.mnoznik
+		end
+	end
+	if premie.leczenie then
+		premie.leczenie_prog = SkillTreeData.LIFE_THRESHOLD
+	end
+	return premie
 end
 
 return SkillTreeData

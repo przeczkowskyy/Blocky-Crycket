@@ -279,11 +279,27 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
         else:
             zr = PASYWNE[u]["modyfikatory"]
             wszystkie.append({spec["id"]: zr[spec["id"]] * f for spec in MODYFIKATORY if spec["id"] in zr})
+    # D-320 (Karol 22.12.2026, drzewko): pasywka z polem `zaklecie` (Kumulowanie trucizny) sama zatruwa zwyklym ciosem;
+    # bron bez zaklecia bierze je wprost, bron z innym zakleciem ma wtedy oba (zwykly_cios, ten sam rzut)
+    zaklecie_slotu = ""
+    for u in pasywne:
+        z = PASYWNE[u].get("zaklecie") or ""
+        if z != "" and zaklecie_slotu == "":
+            zaklecie_slotu = z
+    if zaklecie == "":
+        zaklecie = zaklecie_slotu
+    if zaklecie_slotu == zaklecie:
+        zaklecie_slotu = ""
     moc_um = {}
     for u in aktywne:
         f = czynnik_poziomu(poziomy, u)
         if f != 1:
             moc_um[u] = f
+        # D-320: umiejetnosc na siebie kupiona w drzewku (jest w `poziomy`) daje w slocie takze stale modyfikatory
+        # `w_slocie` x czynnik poziomu; potwory i postac wzorcowa (bez poziomow z drzewka) ich nie maja
+        zr = UMIEJETNOSCI[u].get("w_slocie")
+        if zr and poziomy and poziomy.get(u) is not None:
+            wszystkie.append({spec["id"]: zr[spec["id"]] * f for spec in MODYFIKATORY if spec["id"] in zr})
     m = zbierz_modyfikatory(wszystkie)
     # wskrzeszenie (legendarna pasywka, propozycja D-094) — TYLKO ze slotu: nie ma go wsrod modyfikatorow,
     # wiec nie da go ani pasywka broni, ani premia z przedmiotow czy drzewka
@@ -315,6 +331,7 @@ def bojowe(klasa, poziom, e, obrazenia_broni, zaklecie, pancerz_przedmiotow, blo
         "aktywne": aktywne,
         "pasywne": pasywne,
         "zaklecie": zaklecie,
+        "zaklecie_slotu": zaklecie_slotu,
         "zysk_many": max(0, zysk),
         "koszt_many": m["koszt_many"],
         "mana_start": miedzy(zaokraglij(m["mana_startowa"]), 0, STALE["mana_maks"]),
@@ -597,7 +614,10 @@ def zdarzenie(w, typ, kto, cel, trwa, pola):
     return z
 
 
-def naloz_efekt(w, zrodlo, cel, id_efektu, moc, trafienie):
+def naloz_efekt(w, zrodlo, cel, id_efektu, moc, trafienie, limit_x=1):
+    # limit_x (D-320): limit tarczy i wzmocnienia rosnie z poziomem umiejetnosci z drzewka (+5% na poziom, polowa
+    # przyrostu mocy; tarcza 60% -> najwyzej 72% na poziomie 5) — bez tego STONE SKIN i
+    # BARRIER dobijaly do limitu juz na poziomie 1 i kolejne poziomy nic nie dawaly (potwory: 1)
     E = EFEKTY[id_efektu]
     A = w["strony"][zrodlo]
     D = w["strony"][cel]
@@ -630,7 +650,7 @@ def naloz_efekt(w, zrodlo, cel, id_efektu, moc, trafienie):
             nowy["stosy"] = min(maks, s["efekty"][stary]["stosy"] + 1)
         pokaz = nowy["tick"] * nowy["stosy"]
     elif E["typ"] == "oslona" or E["typ"] == "wzmocnienie":
-        nowy["wartosc"] = min(E["limit"], E["wartosc"] * moc)
+        nowy["wartosc"] = min(E["limit"] * limit_x, E["wartosc"] * moc)
         pokaz = zaokraglij(nowy["wartosc"] * 100)
     else:
         pokaz = zaokraglij(E["wartosc"] * 100)
@@ -686,6 +706,13 @@ def zwykly_cios(w, kto, cel):
         if r_zakl < z["szansa"] + A["mod"]["szansa_zaklecia"]:
             naloz_efekt(w, kto, cel, z["efekt"], 1, obrazenia)
             nalozone = z["efekt"]
+    # D-320: drugie zaklecie z pasywki w slocie — ten sam rzut czytany od drugiej strony (bez nowego losowania)
+    if w["stan"][cel]["hp"] > 0 and A["zaklecie_slotu"] != "" and typ != "blok":
+        z = ZAKLECIA[A["zaklecie_slotu"]]
+        if r_zakl >= 1 - (z["szansa"] + A["mod"]["szansa_zaklecia"]):
+            naloz_efekt(w, kto, cel, z["efekt"], 1, obrazenia)
+            if z["efekt"] == "podpalenie":
+                nalozone = z["efekt"]
     # Karol 21.12 (zadanie: premie ⚙ bizuterii w walce): krytyk podpala (podpalenie juz z zaklecia broni — bez drugiego)
     if typ == "krytyk" and nalozone != "podpalenie":
         podpal_krytykiem(w, kto, cel, r_kryt, A["krytyk"], obrazenia)
@@ -695,7 +722,8 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
     U = UMIEJETNOSCI[id_um]
     A = w["strony"][kto]
     # D-276: moc tej umiejetnosci = moc postaci x czynnik jej poziomu z drzewka (poziom 1 i potwory: x1)
-    moc = A["moc"] * (A.get("moc_umiejetnosci") or {}).get(id_um, 1)
+    czynnik = (A.get("moc_umiejetnosci") or {}).get(id_um, 1)
+    moc = A["moc"] * czynnik
     # zawsze cztery rzuty + jeden na kazdy efekt, w tej samej kolejnosci
     r_rozrzut, r_unik, r_blok, r_kryt = w["los"](), w["los"](), w["los"](), w["los"]()
     r_efekty = []
@@ -706,7 +734,7 @@ def uzyj_umiejetnosci(w, kto, cel, id_um, koszt):
         for i in range(len(U["efekty"])):
             wpis = U["efekty"][i]
             if r_efekty[i] < wpis["szansa"]:
-                naloz_efekt(w, kto, kto, wpis["efekt"], moc, 0)
+                naloz_efekt(w, kto, kto, wpis["efekt"], moc, 0, (1 + czynnik) / 2)
         return
     D = w["strony"][cel]
     # umiejetnosc na przeciwnika to atak jak kazdy inny: mozna jej uniknac i przyjac ja na blok

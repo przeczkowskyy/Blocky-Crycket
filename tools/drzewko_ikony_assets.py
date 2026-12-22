@@ -7,6 +7,7 @@ Wynik: assets/processed/DrzewkoHeksy/Hex*.png (512×512) i assets/processed/Skle
 
 Użycie: python tools/drzewko_ikony_assets.py            # wszystko
        python tools/drzewko_ikony_assets.py --klasy    # tylko arkusz HexIkonyKlasy (5.12.2026)
+       python tools/drzewko_ikony_assets.py --walka    # tylko arkusz HexIkonyWalki (22.12.2026, D-320)
 """
 import math
 import sys
@@ -34,6 +35,9 @@ PETS = ["HexPets", "HexEggFast", "HexEggDouble", "HexEggTriple", "HexEggLucky", 
 KLASY = ["HexColossus", "HexRender", "HexBattleRhythm", "HexDiveStrike", "HexPoisonArrow", "HexFocus",
          "HexAgility", "HexHuntersEye", "HexAdrenaline", "HexFlurry", "HexFireball", "HexIceBolt",
          "HexBarrier", "HexPoisonStacks", "HexManaFlow", "HexFocusedMagic", "HexMagicMissile", "HexResurrect"]
+# Karol 22.12.2026 (D-320): każdy heks gałęzi walki daje co innego — arkusz 5×2 HexIkonyWalki (nano_banana_2_1, v1)
+WALKA = ["HexBigPaws", "HexThickFur", "HexIronGuard", "HexDeadlyAim", "HexManaSpark",
+         "HexArmorBreak", "HexQuickDraw", "HexSpellPower", "HexCheapSpells", "HexNineLives"]
 CZESCI = ["SklepSzyld", "SklepTabOn", "SklepTabOff", "SklepKup", "SklepX", "SklepKarta", "SklepNaglowek"]
 
 
@@ -57,7 +61,7 @@ def siatka(plik, kol, wier, nazwy):
         kwadrat(kom).save(OUT_H / f"{nazwa}.png")
 
 
-def siatka_ksztaltow(plik, kol, wier, nazwy):
+def siatka_ksztaltow(plik, kol, wier, nazwy, male_do_najblizszej=False):
     """Arkusz o nierównych odstępach: plamy (po zalaniu tła) przypisane do pola siatki według środka; wycinek bierze
     tylko piksele plam swojego pola, więc kawałki sąsiednich ikon do niego nie wpadają."""
     ark = remove_bg_flood(Image.open(plik).convert("RGBA"), 28)
@@ -72,6 +76,14 @@ def siatka_ksztaltow(plik, kol, wier, nazwy):
             continue
         k = min(kol - 1, int(cx // cw)) + kol * min(wier - 1, int(cy // ch))
         pola.setdefault(k, []).append(i)
+    if male_do_najblizszej:  # odłamki przy granicy pola należą do najbliższej dużej plamy, nie do pola siatki
+        ile = ndimage.sum(alfa, etykiety, range(1, n + 1))
+        duze = {k: max(p, key=lambda i: ile[i - 1]) for k, p in pola.items()}
+        odl = {k: ndimage.distance_transform_edt(etykiety != i) for k, i in duze.items()}
+        male = [i for p in pola.values() for i in p if i not in duze.values()]
+        pola = {k: [i] for k, i in duze.items()}
+        for i in male:
+            pola[min(odl, key=lambda k: odl[k][etykiety == i].min())].append(i)
     for k, nazwa in enumerate(nazwy):
         maska = np.isin(etykiety, pola.get(k, [])) & (px[..., 3] > 0)
         kom = px.copy()
@@ -113,6 +125,9 @@ def plansza():
 def main():
     if "--klasy" in sys.argv:  # tylko nowy arkusz (5.12) — starych ikon nie przepisujemy
         siatka_ksztaltow(RAW / "HexIkonyKlasy/v1.png", 6, 3, KLASY)
+        return
+    if "--walka" in sys.argv:  # tylko ikony heksów walki (22.12)
+        siatka_ksztaltow(RAW / "HexIkonyWalki/v1.png", 5, 2, WALKA, male_do_najblizszej=True)
         return
     siatka(RAW / "HexIkonyPlayer/v1.png", 6, 3, PLAYER)
     siatka(RAW / "HexIkonyPets/v1.png", 4, 3, PETS)

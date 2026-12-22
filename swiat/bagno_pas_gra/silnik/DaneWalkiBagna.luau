@@ -478,6 +478,7 @@ return {
 			nazwa = "Kumulowanie trucizny",
 			opis = "więcej stosów i mocniejsza trucizna",
 			wskrzeszenie = 0,
+			zaklecie = "trucizna",
 		},
 		magiczny_pocisk = {
 			klasa = "mag",
@@ -504,8 +505,8 @@ return {
 			klasa = "zwiadowca",
 			legendarna = false,
 			modyfikatory = {
-				krytyk = 0.007,
-				mnoznik_krytyka = 0.025,
+				krytyk = 0.03,
+				mnoznik_krytyka = 0.12,
 			},
 			nazwa = "Oko łowcy",
 			opis = "częstsze i mocniejsze krytyki",
@@ -557,7 +558,8 @@ return {
 			klasa = "mag",
 			legendarna = false,
 			modyfikatory = {
-				moc = 0.025,
+				koszt_many = 0.03,
+				moc = 0.15,
 			},
 			nazwa = "Skupiona magia",
 			opis = "mocniejsze umiejętności",
@@ -1013,6 +1015,10 @@ return {
 			nazwa = "Bariera",
 			premia_krytyka = 0,
 			rodzaj = "",
+			w_slocie = {
+				koszt_many = 0.08,
+				zycie = 0.08,
+			},
 		},
 		chmura_zarodnikow = {
 			cel = "wrog",
@@ -1056,6 +1062,10 @@ return {
 			nazwa = "Kamienna skóra",
 			premia_krytyka = 0,
 			rodzaj = "",
+			w_slocie = {
+				pancerz = 0.12,
+				zycie = 0.03,
+			},
 		},
 		kula_ognia = {
 			cel = "wrog",
@@ -1172,6 +1182,9 @@ return {
 			nazwa = "Skupienie",
 			premia_krytyka = 0,
 			rodzaj = "",
+			w_slocie = {
+				cios = 0.04,
+			},
 		},
 		uderzenie_z_gory = {
 			cel = "wrog",

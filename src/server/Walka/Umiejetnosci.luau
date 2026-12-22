@@ -213,7 +213,10 @@ function Umiejetnosci.zdarzenie(w, typ: string, kto: string, cel: string, trwa: 
 end
 zdarzenie = Umiejetnosci.zdarzenie
 
-local function nalozEfekt(w, zrodlo: string, cel: string, idEfektu: string, moc: number, trafienie: number)
+-- limitX (D-320): limit tarczy i wzmocnienia rośnie z poziomem umiejętności z drzewka (+5% na poziom, połowa przyrostu
+-- mocy; tarcza 60% → najwyżej 72% na poziomie 5) — bez tego STONE SKIN i BARRIER
+-- dobijały do limitu już na poziomie 1 i kolejne poziomy nic nie dawały (potwory i brak wartości: 1)
+local function nalozEfekt(w, zrodlo: string, cel: string, idEfektu: string, moc: number, trafienie: number, limitX: number?)
 	local E = Dane.efekty[idEfektu]
 	local A = w.strony[zrodlo]
 	local D = w.strony[cel]
@@ -263,7 +266,7 @@ local function nalozEfekt(w, zrodlo: string, cel: string, idEfektu: string, moc:
 		end
 		pokaz = nowy.tick * nowy.stosy
 	elseif E.typ == "oslona" or E.typ == "wzmocnienie" then
-		nowy.wartosc = math.min(E.limit, E.wartosc * moc)
+		nowy.wartosc = math.min(E.limit * (limitX or 1), E.wartosc * moc)
 		pokaz = Los.zaokraglij(nowy.wartosc * 100)
 	else
 		pokaz = Los.zaokraglij(E.wartosc * 100)
@@ -341,6 +344,16 @@ local function zwyklyCios(w, kto: string, cel: string)
 			nalozone = z.efekt
 		end
 	end
+	-- D-320: drugie zaklęcie z pasywki w slocie — ten sam rzut czytany od drugiej strony (bez nowego losowania)
+	if w.stan[cel].hp > 0 and A.zaklecie_slotu ~= "" and typ ~= "blok" then
+		local z = Dane.zaklecia[A.zaklecie_slotu]
+		if rZakl >= 1 - (z.szansa + A.mod.szansa_zaklecia) then
+			nalozEfekt(w, kto, cel, z.efekt, 1, obrazenia)
+			if z.efekt == "podpalenie" then
+				nalozone = z.efekt
+			end
+		end
+	end
 	-- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): krytyk podpala (podpalenie już z zaklęcia broni — bez drugiego)
 	if typ == "krytyk" and nalozone ~= "podpalenie" then
 		podpalKrytykiem(w, kto, cel, rKryt, A.krytyk, obrazenia)
@@ -351,7 +364,8 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 	local U = Dane.umiejetnosci[idUm]
 	local A = w.strony[kto]
 	-- D-276: moc tej umiejętności = moc postaci × czynnik jej poziomu z drzewka (poziom 1 i potwory: ×1)
-	local moc = A.moc * ((A.moc_umiejetnosci and A.moc_umiejetnosci[idUm]) or 1)
+	local czynnik = (A.moc_umiejetnosci and A.moc_umiejetnosci[idUm]) or 1
+	local moc = A.moc * czynnik
 	-- zawsze cztery rzuty + jeden na każdy efekt, w tej samej kolejności
 	local rRozrzut = w.los()
 	local rUnik = w.los()
@@ -366,7 +380,7 @@ local function uzyjUmiejetnosci(w, kto: string, cel: string, idUm: string, koszt
 		for i = 1, #U.efekty do
 			local wpis = U.efekty[i]
 			if rEfekty[i] < wpis.szansa then
-				nalozEfekt(w, kto, kto, wpis.efekt, moc, 0)
+				nalozEfekt(w, kto, kto, wpis.efekt, moc, 0, (1 + czynnik) / 2)
 			end
 		end
 		return

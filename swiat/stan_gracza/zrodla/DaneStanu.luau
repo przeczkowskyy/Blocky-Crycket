@@ -113,12 +113,12 @@ return {
 		kumulowanie_trucizny = { klasa = "mag", modyfikatory = { stosy_trucizny = 4, sila_trucizny = 0.427 }, rodzaj = "umiejetnosc" },
 		magiczny_pocisk = { klasa = "mag", modyfikatory = { cios_zwykly = 0.117 }, rodzaj = "umiejetnosc" },
 		mur_tarczy = { klasa = "wojownik", modyfikatory = { blok = 0.042, pancerz = 0.157 }, rodzaj = "umiejetnosc" },
-		oko_lowcy = { klasa = "zwiadowca", modyfikatory = { krytyk = 0.007, mnoznik_krytyka = 0.025 }, rodzaj = "umiejetnosc" },
+		oko_lowcy = { klasa = "zwiadowca", modyfikatory = { krytyk = 0.03, mnoznik_krytyka = 0.12 }, rodzaj = "umiejetnosc" },
 		przeplyw_many = { klasa = "mag", modyfikatory = { zysk_many = 0.1, mana_startowa = 15 }, rodzaj = "umiejetnosc" },
 		przyplyw_adrenaliny = { klasa = "zwiadowca", modyfikatory = { zysk_many = 0.1, mana_startowa = 15 }, rodzaj = "umiejetnosc" },
 		rozdzieracz = { klasa = "wojownik", modyfikatory = { pancerz_wroga = -0.12 }, rodzaj = "umiejetnosc" },
 		seria = { klasa = "zwiadowca", modyfikatory = { cios_zwykly = 0.134 }, rodzaj = "umiejetnosc" },
-		skupiona_magia = { klasa = "mag", modyfikatory = { moc = 0.025 }, rodzaj = "umiejetnosc" },
+		skupiona_magia = { klasa = "mag", modyfikatory = { moc = 0.15, koszt_many = 0.03 }, rodzaj = "umiejetnosc" },
 		zwinnosc = { klasa = "zwiadowca", modyfikatory = { unik = 0.071 }, rodzaj = "umiejetnosc" },
 		ciezka_rozdzka = { klasa = "mag", modyfikatory = { cios_zwykly = 0.162, zysk_many = -0.3 }, rodzaj = "bron" },
 		jadowity_kostur = {
@@ -3109,5 +3109,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 10000, 4, "ok" } },
 		},
 	},
-	skrot = "d1c0259e5de7",
+	skrot = "523ec4e4f8e7",
 }

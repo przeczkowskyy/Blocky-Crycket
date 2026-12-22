@@ -314,8 +314,13 @@ class TestDaneIPliki(unittest.TestCase):
         self.assertGreater(wzorcowe.BLOK_TARCZY, 3 * max(kl["blok"] for kl in D["klasy"].values()),
                            "tarcza daje Wojownikowi WYRAZNIE wiekszy blok")
         for uid, u in D["umiejetnosci"].items():
-            self.assertEqual(set(u), {"nazwa", "klasa", "cel", "koszt_many", "mnoznik", "rodzaj", "premia_krytyka",
-                                      "czas", "efekty"}, uid)
+            # D-320: `w_slocie` (stale modyfikatory umiejetnosci z drzewka) maja tylko umiejetnosci na siebie
+            self.assertEqual(set(u) - {"w_slocie"}, {"nazwa", "klasa", "cel", "koszt_many", "mnoznik", "rodzaj",
+                                                     "premia_krytyka", "czas", "efekty"}, uid)
+            self.assertEqual("w_slocie" in u, u["cel"] == "sam", uid)
+            for klucz, v in (u.get("w_slocie") or {}).items():
+                self.assertIn(klucz, mod_id, uid)
+                self.assertGreater(v, 0, uid)
             self.assertIn(u["cel"], ("wrog", "sam"), uid)
             if u["cel"] == "wrog":
                 self.assertGreater(u["mnoznik"], 0, uid)
@@ -344,7 +349,10 @@ class TestDaneIPliki(unittest.TestCase):
             for klucz in ps["modyfikatory"]:
                 self.assertIn(klucz, mod_id, pid)
         for pid, ps in D["pasywne"].items():
-            self.assertEqual(set(ps), {"nazwa", "klasa", "opis", "modyfikatory", "wskrzeszenie", "legendarna"}, pid)
+            self.assertEqual(set(ps) - {"zaklecie"}, {"nazwa", "klasa", "opis", "modyfikatory", "wskrzeszenie",
+                                                      "legendarna"}, pid)
+            if "zaklecie" in ps:  # D-320: pasywka, ktora sama daje zaklecie zwyklym ciosom (Kumulowanie trucizny)
+                self.assertIn(ps["zaklecie"], D["zaklecia"], pid)
             self.assertTrue(0 <= ps["wskrzeszenie"] <= 1, pid)
             self.assertEqual(ps["wskrzeszenie"] > 0, ps["legendarna"], "wskrzeszenie to legendarna pasywka (D-094)")
         self.assertNotIn("wskrzeszenie", mod_id, "wskrzeszenia nie da premia z przedmiotow ani drzewka (tylko slot)")

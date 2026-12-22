@@ -45,8 +45,9 @@ end
 -- Paweł 5.12: wybór trafia do walki — atrybut "SkillLoadoutSilnik" (JSON: [id silnika, …], tylko zajęte sloty) czyta
 -- serwer stanu gracza (swiat/stan_gracza, funkcja bohater): niepusta lista zastępuje domyślne umiejętności klasy.
 -- D-276 (Paweł 14.12): poziomy wybranych umiejętności z drzewka — atrybut "SkillLoadoutPoziomy" (JSON { id silnika:
--- poziom }, tylko poziomy powyżej 1); serwer stanu gracza przekazuje je walce (pole poziomy_umiejetnosci), gdzie
--- każdy poziom powyżej 1 to +10% siły umiejętności.
+-- poziom }); serwer stanu gracza przekazuje je walce (pole poziomy_umiejetnosci), gdzie każdy poziom powyżej 1 to +10%
+-- siły umiejętności. D-320 (Karol 22.12): także poziom 1 — umiejętność kupiona w drzewku daje w slocie stałą premię
+-- (pole w_slocie silnika: STONE SKIN, FOCUS, BARRIER), a silnik liczy ją tylko, gdy zna poziom.
 local function silnik(gracz: Player, w: { string })
 	local ids = {}
 	local lv = poziomy(gracz)
@@ -56,7 +57,7 @@ local function silnik(gracz: Player, w: { string })
 		if node and node.engine then
 			table.insert(ids, node.engine)
 			local n = lv[id]
-			if type(n) == "number" and n > 1 then
+			if type(n) == "number" and n >= 1 then
 				poz[node.engine] = math.min(math.floor(n), node.max or n)
 			end
 		end

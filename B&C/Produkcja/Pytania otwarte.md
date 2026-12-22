@@ -2916,4 +2916,5 @@ Szczegóły: opis motywów w [[Efekty otwierania jajek krain (propozycja)]]; kod
 Gra: bc
 
 Szczegóły: pomiary i tabela w [[Przegląd logiki drzewka 2026-12-22]], plansze w `assets/makiety/drzewko-rozne-heksy/`. Zapisy graczy, ceny i miejsca heksów zostają. Dotyczy ustaleń D-055 (procenty do statystyk w drzewku), D-267 (minimum za rangę) i D-292 (Slot II po Strażniku Dżungli).
-**Odpowiedź:**
+**Odpowiedź:** Karol, 2026-12-22 (czat): „tak” na wariant (a) — przebudowa i publikacja po testach.
+Rozstrzyga: D-320

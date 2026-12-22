@@ -486,6 +486,10 @@
       "rodzaj": "",
       "premia_krytyka": 0,
       "czas": 140,
+      "w_slocie": {
+        "pancerz": 0.12,
+        "zycie": 0.03
+      },
       "efekty": [
         {
           "efekt": "kamienna_skora",
@@ -529,6 +533,9 @@
       "rodzaj": "",
       "premia_krytyka": 0,
       "czas": 130,
+      "w_slocie": {
+        "cios": 0.04
+      },
       "efekty": [
         {
           "efekt": "skupienie",
@@ -577,6 +584,10 @@
       "rodzaj": "",
       "premia_krytyka": 0,
       "czas": 140,
+      "w_slocie": {
+        "zycie": 0.08,
+        "koszt_many": 0.08
+      },
       "efekty": [
         {
           "efekt": "bariera",
@@ -723,8 +734,8 @@
       "klasa": "zwiadowca",
       "opis": "częstsze i mocniejsze krytyki",
       "modyfikatory": {
-        "krytyk": 0.007,
-        "mnoznik_krytyka": 0.025
+        "krytyk": 0.03,
+        "mnoznik_krytyka": 0.12
       },
       "wskrzeszenie": 0,
       "legendarna": false
@@ -754,6 +765,7 @@
       "nazwa": "Kumulowanie trucizny",
       "klasa": "mag",
       "opis": "więcej stosów i mocniejsza trucizna",
+      "zaklecie": "trucizna",
       "modyfikatory": {
         "stosy_trucizny": 4,
         "sila_trucizny": 0.427
@@ -777,7 +789,8 @@
       "klasa": "mag",
       "opis": "mocniejsze umiejętności",
       "modyfikatory": {
-        "moc": 0.025
+        "moc": 0.15,
+        "koszt_many": 0.03
       },
       "wskrzeszenie": 0,
       "legendarna": false

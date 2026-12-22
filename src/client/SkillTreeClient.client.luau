@@ -54,6 +54,13 @@ local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local okZakladki, ZakladkaUmiejetnosci = pcall(function()
 	return require(script.Parent:WaitForChild("ZakladkaUmiejetnosci", 10) :: any)
 end)
+-- liczby umiejętności i pasywek z danych walki na karcie heksa (D-320); bez modułu karta pokazuje sam opis z drzewka
+local okSkille, SkilleDane = pcall(function()
+	return require(Shared:WaitForChild("SkilleDane", 10)) :: any
+end)
+if not okSkille or type(SkilleDane) ~= "table" then
+	SkilleDane = {}
+end
 local okPortrety, Portrety = pcall(function()
 	return require(Shared:WaitForChild("RacePortraits", 10)) :: any
 end)
@@ -132,11 +139,6 @@ local STAT_ARKUSZ = "rbxassetid://116374507776319"
 local STAT_KOM = 256
 local STAT_KOMORKA = { HexStr = { 0, 0 }, HexCon = { 256, 0 }, HexInt = { 512, 0 }, HexDex = { 768, 0 }, HexLuck = { 0, 256 },
 	HexArmor = { 256, 256 } }
--- skróty nazw statystyk na heksach (D-252, D-256; ARMOR → ARM — D-276)
-local SKROTY = { STRENGTH = "STR", CONSTITUTION = "CON", INTELLIGENCE = "INT", DEXTERITY = "DEX", ARMOR = "ARM" }
--- statystyka węzła -> skrót w linii „TREE TOTAL +N STR” (atrybut STP_<stat> = płaskie punkty z całego drzewka, D-267)
-local STAT_SKROT = { Strength = "STR", Constitution = "CON", Intelligence = "INT", Dexterity = "DEX", Luck = "LUCK",
-	Armor = "ARM" }
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local FONT_MALY = Font.new("rbxasset://fonts/families/FredokaOne.json")
 local GRANAT = Color3.fromRGB(38, 58, 100)
@@ -484,6 +486,8 @@ local function tekstKarty(nazwa: string, rozmiar: number, kolor: Color3): TextLa
 end
 local tipDesc = tekstKarty("Desc", 17, GRANAT)
 local tipNow = tekstKarty("Now", 16, Color3.fromRGB(44, 132, 226))
+-- D-320 (Karol 22.12): „ile daje teraz i ile da po ulepszeniu” — NOW niebieskie, NEXT zielone (obok siebie albo pod spodem)
+local tipNext = tekstKarty("Next", 16, Color3.fromRGB(38, 142, 62))
 local tipLine = new("Frame", { Name = "Divider", BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(190, 218, 242), ZIndex = 22 }, tip)
 local tipGem = new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.Gem, ScaleType = Enum.ScaleType.Fit,
 	Size = UDim2.fromOffset(26, 24), ZIndex = 22 }, tip)
@@ -522,7 +526,7 @@ local function kartaZakrytego(rec, rodzic: string)
 	local h1 = wysTekstu(tipDesc.Text, 17, szer)
 	tipDesc.Position, tipDesc.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h1 + 2)
 	y += h1 + 8
-	tipNow.Visible, tipGem.Visible = false, false
+	tipNow.Visible, tipNext.Visible, tipGem.Visible = false, false, false
 	tipCost.Text = ""
 	tipLine.Position, tipLine.Size = UDim2.fromOffset(30, y), UDim2.fromOffset(TIP_W - 60, 2)
 	y += 10
@@ -556,22 +560,41 @@ local function placeTooltip()
 	local parts = string.split(Data.describe(node, l), "  ·  ")
 	local szer = TIP_W - 64
 	local y = TIP_GORA + 10
-	tipDesc.Text = parts[1] or ""
+	-- umiejętność i pasywka: prawdziwe liczby z danych walki (Shared.SkilleDane) — D-320; SHIELD BLOCK i WAR CRY mają je
+	-- już w opisie drzewka
+	local dane = node.engine and not Data.NUMBERS_IN_TEXT[node.stat] and SkilleDane[node.stat] or nil
+	local linie = { parts[1] or "" }
+	if dane and type(dane.opis) == "table" then
+		for i, linia in ipairs(dane.opis) do
+			table.insert(linie, if dane.rodzaj == "ACTIVE" then i else #linie + 1, linia) -- aktywna: najpierw co robi, na końcu „per level”
+		end
+	end
+	tipDesc.Text = table.concat(linie, "\n")
 	local h1 = wysTekstu(tipDesc.Text, 17, szer)
 	tipDesc.Position, tipDesc.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h1 + 2)
 	y += h1 + 6
-	tipNow.Text = parts[2] and string.upper(parts[2]) or ""
-	-- statystyka (D-267): ile punktów daje teraz całe drzewko (to samo widać w oknie ekwipunku)
-	local skrot = node.stat and STAT_SKROT[node.stat]
-	local razem = skrot and player:GetAttribute("STP_" .. node.stat)
-	if tipNow.Text ~= "" and typeof(razem) == "number" and razem > 0 then
-		tipNow.Text ..= "\nTREE TOTAL +" .. Liczby.skrot(razem) .. " " .. skrot
+	-- D-320: NOW +6%   NEXT +9% (poziom 0: samo NEXT, poziom maksymalny: samo NOW)
+	local teraz, potem = Data.nowNext(node, l)
+	if node.soon then
+		potem = nil
 	end
-	tipNow.Visible = tipNow.Text ~= ""
-	if tipNow.Visible then
-		local h2 = wysTekstu(tipNow.Text, 16, szer)
-		tipNow.Position, tipNow.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h2 + 2)
-		y += h2 + 6
+	tipNow.Text = if teraz then "NOW " .. string.upper(teraz) else ""
+	tipNext.Text = if potem then "NEXT " .. string.upper(potem) else ""
+	tipNow.Visible, tipNext.Visible = tipNow.Text ~= "", tipNext.Text ~= ""
+	local szerNow = if tipNow.Visible then TextService:GetTextSize(tipNow.Text, 16, Enum.Font.FredokaOne, Vector2.new(1000, 100)).X + 24 else 0
+	local szerNext = if tipNext.Visible then TextService:GetTextSize(tipNext.Text, 16, Enum.Font.FredokaOne, Vector2.new(1000, 100)).X else 0
+	if tipNow.Visible and tipNext.Visible and szerNow + szerNext <= szer then
+		tipNow.Position, tipNow.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szerNow, 20)
+		tipNext.Position, tipNext.Size = UDim2.fromOffset(32 + szerNow, y), UDim2.fromOffset(szer - szerNow, 20)
+		y += 24
+	else
+		for _, t in { tipNow, tipNext } do
+			if t.Visible then
+				local h2 = wysTekstu(t.Text, 16, szer)
+				t.Position, t.Size = UDim2.fromOffset(32, y), UDim2.fromOffset(szer, h2 + 2)
+				y += h2 + 6
+			end
+		end
 	end
 	y += 2
 	tipLine.Position, tipLine.Size = UDim2.fromOffset(30, y), UDim2.fromOffset(TIP_W - 60, 2)
@@ -1198,8 +1221,8 @@ local function render(animate: string?, pulseId: string?)
 	local nowShown = {}
 	local klasa = player:GetAttribute("Class")
 	for _, id in ipairs(order) do
-		-- Karol 20.12 (zadanie: drzewko per klasa): węzeł tak, jak widzi go klasa gracza — u Maga STRENGTH I to INT I,
-		-- u Zwiadowcy DEX I (nazwa, ikona, opis i TREE TOTAL na karcie; id, heks i cena bez zmian)
+		-- Karol 20.12 (zadanie: drzewko per klasa), D-320: węzeł tak, jak widzi go klasa gracza — np. BIG PAWS Wojownika to
+		-- u Maga SPELL POWER (nazwa, ikona, opis i liczby; id, heks i cena bez zmian)
 		local node = Data.forPlayer(Data.Nodes[id], klasa)
 		local st = states[id]
 		if st then
@@ -1262,12 +1285,6 @@ local function render(animate: string?, pulseId: string?)
 					end
 				end
 				local nazwa = node.name
-				for pelna, skrot in pairs(SKROTY) do
-					-- tylko węzły statystyk (ARMOR RENDER z gałęzi umiejętności zostaje pełną nazwą)
-					if node.stat and STAT_SKROT[node.stat] and string.sub(nazwa, 1, #pelna) == pelna then
-						nazwa = skrot .. string.sub(nazwa, #pelna + 1)
-					end
-				end
 				-- Paweł 21.12 (przegląd okien: „BATTLE SPEED x2” miał 4 px na telefonie i 8 px na komputerze): stały rozmiar
 				-- zamiast TextScaled, który pod UIScale okna zbija napis do minimum; długa nazwa mniejsza, w dwóch liniach
 				local tel = CandyOkno.telefon()
@@ -1312,7 +1329,8 @@ local function render(animate: string?, pulseId: string?)
 					price = label(row, Liczby.skrot(cost), { Name = "Price", Size = UDim2.fromOffset(0, if tel then 24 else 17), AutomaticSize = Enum.AutomaticSize.X,
 						TextSize = if tel then NAZWA_TEL else 16, TextColor3 = ok and Color3.new(1, 1, 1) or NO_MONEY, LayoutOrder = 2, ZIndex = 6 }) -- Karol 17.12 (pytanie 246 a)
 					if st == "own" then
-						label(g, l .. "/" .. node.max, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW * 0.8, HH * 0.14),
+						-- Karol 22.12: na telefonie bliżej środka — „1/5” BIG PAWS chowało się pod sąsiednim heksem
+						label(g, l .. "/" .. node.max, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(HW * (if tel then 0.72 else 0.8), HH * 0.14),
 							Size = UDim2.fromOffset(if tel then 60 else 44, if tel then 24 else 16), TextSize = if tel then DOL_TEL else 14, TextColor3 = Color3.fromRGB(255, 226, 96), ZIndex = 7 })
 					end
 				end

@@ -1230,8 +1230,9 @@ local function umiejetnosciZDrzewka(gracz: any, klasa: string): { string }?
 end
 
 -- D-276 (Paweł 14.12.2026): poziomy wybranych umiejętności z drzewka — atrybut "SkillLoadoutPoziomy" (JSON { id silnika:
--- poziom }, pisze src/server/SkillSloty.server.luau); do walki idą tylko umiejętności z listy, poziom 2..5 (silnik
--- walki: każdy poziom powyżej 1 to +10% siły). Zły atrybut = brak poziomów (siła bazowa), nigdy błąd walki.
+-- poziom }, pisze src/server/SkillSloty.server.luau); do walki idą tylko umiejętności z listy, poziom 1..5 (silnik
+-- walki: każdy poziom powyżej 1 to +10% siły; D-320, Karol 22.12: poziom 1 też, bo znany poziom = stała premia slotu).
+-- Zły atrybut = brak poziomów (siła bazowa), nigdy błąd walki.
 local POZIOM_UMIEJETNOSCI_MAKS = 5
 local function poziomyUmiejetnosci(gracz: any, lista: { string }): { [string]: number }?
 	local a = gracz:GetAttribute("SkillLoadoutPoziomy")
@@ -1248,11 +1249,8 @@ local function poziomyUmiejetnosci(gracz: any, lista: { string }): { [string]: n
 	for _, id in lista do
 		local n = t[id]
 		if type(n) == "number" and n == n then
-			n = math.clamp(math.floor(n), 1, POZIOM_UMIEJETNOSCI_MAKS)
-			if n > 1 then
-				w[id] = n
-				jest = true
-			end
+			w[id] = math.clamp(math.floor(n), 1, POZIOM_UMIEJETNOSCI_MAKS)
+			jest = true
 		end
 	end
 	return if jest then w else nil

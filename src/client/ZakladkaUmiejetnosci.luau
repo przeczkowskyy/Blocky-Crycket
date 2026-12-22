@@ -342,7 +342,17 @@ local function efekt(node: any, l: number): { string }
 			break
 		end
 		local s = linia
-		if f ~= 1 and (pasywka or string.sub(s, 1, 7) == "Damage:") then
+		-- „In a slot: …” = stała premia umiejętności w slocie (D-320), rośnie z poziomem jak siła
+		if f ~= 1 and (pasywka or string.sub(s, 1, 7) == "Damage:" or string.sub(s, 1, 10) == "In a slot:") then
+			s = (string.gsub(s, "(%d+%.?%d*)%%", function(v)
+				return proc((tonumber(v) or 0) * f) .. "%"
+			end))
+		elseif f ~= 1 and string.sub(s, 1, 12) == "Blocks up to" then
+			-- limit tarczy rośnie o połowę przyrostu siły (silnik: naloz_efekt, limit_x — 60% → 72% na poziomie 5)
+			s = (string.gsub(s, "(%d+%.?%d*)%%", function(v)
+				return proc((tonumber(v) or 0) * (1 + f) / 2) .. "%"
+			end))
+		elseif f ~= 1 and string.sub(s, 1, 13) == "Hits at least" then
 			s = (string.gsub(s, "(%d+%.?%d*)%%", function(v)
 				return proc((tonumber(v) or 0) * f) .. "%"
 			end))

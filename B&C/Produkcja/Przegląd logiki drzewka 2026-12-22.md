@@ -6,6 +6,9 @@ tags: [produkcja, drzewko, balans, propozycja]
 
 Polecenie Karola (22.12, czat): „przeglądnij jeszcze logikę drzewka i jego komponentów. Wydaje mi się teraz mało urozmaicone, a bloki statystyk w drzewku dają to samo”. Dane: `src/shared/SkillTreeData.luau`, `src/server/SkillTree.server.luau`, symulator walki (`tools/walka/silnik.py`, potwory czterech krain, 60–150 walk na pole). Pytanie do decyzji: 273 w [[Pytania otwarte]].
 
+> [!done] Zdecydowane i wykonane 22.12.2026
+> Karol wybrał wariant (a), czyli krok 1 i 2 (D-320). Są w grze; stan i końcowe liczby: [[Okno drzewka umiejętności]], sekcja „Stan implementacji”. Krok 3 (wybór ścieżki) czeka na opinie testerów. Reszta notatki opisuje stan sprzed zmiany.
+
 ## Co wyszło
 1. **Bloki statystyk naprawdę dają to samo.** Każdy z sześciu heksów pierwszego pierścienia daje +10 punktów za poziom. Opisane „+2%” zaczyna się liczyć dopiero wtedy, gdy 10% bazy przekroczy 50 punktów: STR i CON około 35–50 poziomu, reszta między 45 a 145. W czterech otwartych krainach gracz tego prawie nie zobaczy.
 2. **STR II i CON II są gorszym zakupem niż pierwsze.** Do ok. 22–32 poziomu dają te same +10 za poziom, a kosztują 375 Diamentów zamiast 225.
