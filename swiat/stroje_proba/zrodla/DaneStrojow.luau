@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 0fb5f58c7938.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 5ea5da0e779f.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "0fb5f58c7938"
+D.skrot = "5ea5da0e779f"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -275,7 +275,9 @@ D.klasy["wojownik"] = {
 				"dzungla_ostrze_slonca",
 				"legenda_pancernik",
 				"tarcza_skrzydlo_smoka",
+				"tarcza_ster_okretu",
 				"tarcza_zwiniety_pancernik",
+				"unique_kapitan",
 				"unique_smok",
 				"pustynia_zwykly_piaskownica",
 				"tarcza_sito",
@@ -649,6 +651,7 @@ D.klasy["zwiadowca"] = {
 				"dzungla_teczowy_luk",
 				"dzungla_luk_jaguara",
 				"legenda_jaguar",
+				"unique_kosmokot",
 				"unique_ninja",
 				"pustynia_zwykly_latawiec",
 				"pustynia_zwykly_daktyle",
@@ -932,6 +935,7 @@ D.klasy["mag"] = {
 				"dzungla_kostur_slonca",
 				"legenda_kaplan_zacmienia",
 				"unique_arcykot",
+				"unique_szef",
 				"pustynia_zwykly_plazowicz",
 				"pustynia_zwykly_zaklinacz",
 				"pustynia_rzadki_astronom",
@@ -2383,6 +2387,22 @@ D.przedmioty["tarcza_skrzydlo_smoka"] = {
 	},
 }
 D.przedmioty["tarcza_skrzydlo_smoka"].segmenty = {}
+D.przedmioty["tarcza_ster_okretu"] = {
+	nazwa = "Ship Helm Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_ster_okretu",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 61.57, 59.46, -117.42 } },
+	},
+}
+D.przedmioty["tarcza_ster_okretu"].segmenty = {}
 D.przedmioty["tarcza_zwiniety_pancernik"] = {
 	nazwa = "Curled Armadillo",
 	slot = "OffHand",
@@ -2399,6 +2419,22 @@ D.przedmioty["tarcza_zwiniety_pancernik"] = {
 	},
 }
 D.przedmioty["tarcza_zwiniety_pancernik"].segmenty = {}
+D.przedmioty["unique_kapitan"] = {
+	nazwa = "Goldfish Cutlass",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "unique_kapitan",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -63.194, -87.425, 112.647 } },
+	},
+}
+D.przedmioty["unique_kapitan"].segmenty = {}
 D.przedmioty["unique_smok"] = {
 	nazwa = "Thunder Sword",
 	slot = "Weapon",
@@ -3072,6 +3108,22 @@ D.przedmioty["legenda_jaguar"] = {
 	},
 }
 D.przedmioty["legenda_jaguar"].segmenty = {}
+D.przedmioty["unique_kosmokot"] = {
+	nazwa = "Crescent Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "unique_kosmokot",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 39.883, -176.65, 95.216 } },
+	},
+}
+D.przedmioty["unique_kosmokot"].segmenty = {}
 D.przedmioty["unique_ninja"] = {
 	nazwa = "New Moon Bow",
 	slot = "Weapon",
@@ -3569,6 +3621,22 @@ D.przedmioty["unique_arcykot"] = {
 	},
 }
 D.przedmioty["unique_arcykot"].segmenty = {}
+D.przedmioty["unique_szef"] = {
+	nazwa = "Master Ladle",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "unique_szef",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { 9.694, -82.113, 90.642 } },
+	},
+}
+D.przedmioty["unique_szef"].segmenty = {}
 D.przedmioty["pustynia_zwykly_plazowicz"] = {
 	nazwa = "Sunbather Parasol",
 	slot = "Weapon",

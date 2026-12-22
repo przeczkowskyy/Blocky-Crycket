@@ -445,5 +445,26 @@ return {
 			{ id = "unique_arcykot_pas", nazwa = "Cosmic Archcat Belt", slot = "Belt" },
 			{ id = "unique_arcykot_buty", nazwa = "Cosmic Archcat Boots", slot = "Boots" },
 		} },
+		{ id = "unique_kapitan", nazwa = "Captain Whiskerbeard", klasa = "Warrior", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
+			{ id = "unique_kapitan_helm", nazwa = "Whiskerbeard's Tricorn", slot = "Helmet" },
+			{ id = "unique_kapitan_klata", nazwa = "Whiskerbeard's Captain Coat", slot = "Chest" },
+			{ id = "unique_kapitan_rekawice", nazwa = "Whiskerbeard's Buccaneer Gloves", slot = "Gloves" },
+			{ id = "unique_kapitan_pas", nazwa = "Whiskerbeard's Treasure Belt", slot = "Belt" },
+			{ id = "unique_kapitan_buty", nazwa = "Whiskerbeard's Buckle Boots", slot = "Boots" },
+		} },
+		{ id = "unique_kosmokot", nazwa = "Cosmo Ranger", klasa = "Scout", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
+			{ id = "unique_kosmokot_helm", nazwa = "Cosmo Bubble Helmet", slot = "Helmet" },
+			{ id = "unique_kosmokot_klata", nazwa = "Cosmo Rocket Suit", slot = "Chest" },
+			{ id = "unique_kosmokot_rekawice", nazwa = "Cosmo Gloves", slot = "Gloves" },
+			{ id = "unique_kosmokot_pas", nazwa = "Cosmo Planet Belt", slot = "Belt" },
+			{ id = "unique_kosmokot_buty", nazwa = "Cosmo Moon Boots", slot = "Boots" },
+		} },
+		{ id = "unique_szef", nazwa = "Master Chef Mage", klasa = "Mage", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
+			{ id = "unique_szef_helm", nazwa = "Master Chef Toque", slot = "Helmet" },
+			{ id = "unique_szef_klata", nazwa = "Master Chef Coat", slot = "Chest" },
+			{ id = "unique_szef_rekawice", nazwa = "Master Chef Oven Mitts", slot = "Gloves" },
+			{ id = "unique_szef_pas", nazwa = "Master Chef Spice Belt", slot = "Belt" },
+			{ id = "unique_szef_buty", nazwa = "Master Chef Clogs", slot = "Boots" },
+		} },
 	},
 }

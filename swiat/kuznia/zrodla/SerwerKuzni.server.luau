@@ -97,7 +97,11 @@ local kontener = script.Parent
 local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DaneKuzni"))
 local L = require(moduly:WaitForChild("LogikaKuzni"))
-local PRZYPADKI = require(moduly:WaitForChild("DaneKuzniPrzypadki"))
+-- Karol 22.12 (zadanie: przedmioty Gór i nowe Unique): lista w dwóch modułach (limit 200 000 znaków na skrypt)
+local PRZYPADKI = table.clone(require(moduly:WaitForChild("DaneKuzniPrzypadki")))
+for _, przypadek in require(moduly:WaitForChild("DaneKuzniPrzypadki2")) do
+	table.insert(PRZYPADKI, przypadek)
+end
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieSerwera")
 local S = D.stan
 local K = D.kowal

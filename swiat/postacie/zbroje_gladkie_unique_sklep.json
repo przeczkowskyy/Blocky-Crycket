@@ -567,6 +567,569 @@
    "set": "Kosmiczny Arcykot",
    "kraina": null,
    "ikona_roblox": "rbxassetid://108717384600544"
+  },
+  {
+   "id": "unique_kapitan_helm",
+   "nazwa": "Trójgraniasty Kapelusz Kapitana",
+   "opis": "zbroja gładka Kapitan Kocia Bródka (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Helmet",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9,
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kapitan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kapitan_helm.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kapitan_helm",
+   "nazwa_en": "Whiskerbeard's Tricorn",
+   "rzadkosc": "unique",
+   "set": "Kapitan Kocia Bródka",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://127265643043415"
+  },
+  {
+   "id": "unique_kapitan_klata",
+   "nazwa": "Surdut Kapitana z Mewą",
+   "opis": "zbroja gładka Kapitan Kocia Bródka (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Chest",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kapitan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kapitan_klata.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kapitan_klata",
+   "nazwa_en": "Whiskerbeard's Captain Coat",
+   "rzadkosc": "unique",
+   "set": "Kapitan Kocia Bródka",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://80237455634056"
+  },
+  {
+   "id": "unique_kapitan_rekawice",
+   "nazwa": "Rękawice Kapitana",
+   "opis": "zbroja gładka Kapitan Kocia Bródka (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Gloves",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kapitan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kapitan_rekawice.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kapitan_rekawice",
+   "nazwa_en": "Whiskerbeard's Buccaneer Gloves",
+   "rzadkosc": "unique",
+   "set": "Kapitan Kocia Bródka",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://93429870176854"
+  },
+  {
+   "id": "unique_kapitan_pas",
+   "nazwa": "Pas z Mapą Skarbu i Lunetą",
+   "opis": "zbroja gładka Kapitan Kocia Bródka (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Belt",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kapitan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kapitan_pas.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kapitan_pas",
+   "nazwa_en": "Whiskerbeard's Treasure Belt",
+   "rzadkosc": "unique",
+   "set": "Kapitan Kocia Bródka",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://131981464868258"
+  },
+  {
+   "id": "unique_kapitan_buty",
+   "nazwa": "Buty Kapitana z Klamrą",
+   "opis": "zbroja gładka Kapitan Kocia Bródka (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Boots",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kapitan",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kapitan_buty.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kapitan_buty",
+   "nazwa_en": "Whiskerbeard's Buckle Boots",
+   "rzadkosc": "unique",
+   "set": "Kapitan Kocia Bródka",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://131524533422584"
+  },
+  {
+   "id": "unique_kosmokot_helm",
+   "nazwa": "Bańka Kosmokota",
+   "opis": "zbroja gładka Kosmokot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Helmet",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 9,
+    "Dexterity": 14
+   },
+   "krok": {
+    "Luck": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kosmokot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kosmokot_helm.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kosmokot_helm",
+   "nazwa_en": "Cosmo Bubble Helmet",
+   "rzadkosc": "unique",
+   "set": "Kosmokot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://76335600293879"
+  },
+  {
+   "id": "unique_kosmokot_klata",
+   "nazwa": "Kombinezon Kosmokota z Rakietą",
+   "opis": "zbroja gładka Kosmokot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Chest",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 18
+   },
+   "krok": {
+    "pancerz": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kosmokot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kosmokot_klata.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kosmokot_klata",
+   "nazwa_en": "Cosmo Rocket Suit",
+   "rzadkosc": "unique",
+   "set": "Kosmokot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://139238128413676"
+  },
+  {
+   "id": "unique_kosmokot_rekawice",
+   "nazwa": "Rękawice Kosmokota",
+   "opis": "zbroja gładka Kosmokot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Gloves",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kosmokot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kosmokot_rekawice.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kosmokot_rekawice",
+   "nazwa_en": "Cosmo Gloves",
+   "rzadkosc": "unique",
+   "set": "Kosmokot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://102786383689801"
+  },
+  {
+   "id": "unique_kosmokot_pas",
+   "nazwa": "Pas z Klamrą-Planetą",
+   "opis": "zbroja gładka Kosmokot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Belt",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 9
+   },
+   "krok": {
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kosmokot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kosmokot_pas.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kosmokot_pas",
+   "nazwa_en": "Cosmo Planet Belt",
+   "rzadkosc": "unique",
+   "set": "Kosmokot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://112783627029066"
+  },
+  {
+   "id": "unique_kosmokot_buty",
+   "nazwa": "Księżycowe Buty Kosmokota",
+   "opis": "zbroja gładka Kosmokot (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Boots",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_kosmokot",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_kosmokot_buty.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_kosmokot_buty",
+   "nazwa_en": "Cosmo Moon Boots",
+   "rzadkosc": "unique",
+   "set": "Kosmokot",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://129637816276396"
+  },
+  {
+   "id": "unique_szef_helm",
+   "nazwa": "Czapka Szefa Kuchni z Płomykiem",
+   "opis": "zbroja gładka Szef Kuchni Magii (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Helmet",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 9,
+    "Intelligence": 14
+   },
+   "krok": {
+    "Constitution": 3,
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_szef",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_szef_helm.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_szef_helm",
+   "nazwa_en": "Master Chef Toque",
+   "rzadkosc": "unique",
+   "set": "Szef Kuchni Magii",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://88854718474089"
+  },
+  {
+   "id": "unique_szef_klata",
+   "nazwa": "Kitel Szefa z Miętowym Fartuchem",
+   "opis": "zbroja gładka Szef Kuchni Magii (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Chest",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 22,
+    "Constitution": 9
+   },
+   "krok": {
+    "pancerz": 5,
+    "Constitution": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_szef",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_szef_klata.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_szef_klata",
+   "nazwa_en": "Master Chef Coat",
+   "rzadkosc": "unique",
+   "set": "Szef Kuchni Magii",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://101618731132582"
+  },
+  {
+   "id": "unique_szef_rekawice",
+   "nazwa": "Rękawice Kuchenne Szefa",
+   "opis": "zbroja gładka Szef Kuchni Magii (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Gloves",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 14
+   },
+   "krok": {
+    "Intelligence": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_szef",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_szef_rekawice.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_szef_rekawice",
+   "nazwa_en": "Master Chef Oven Mitts",
+   "rzadkosc": "unique",
+   "set": "Szef Kuchni Magii",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://79467498389162"
+  },
+  {
+   "id": "unique_szef_pas",
+   "nazwa": "Pas Przypraw z Trzepaczką",
+   "opis": "zbroja gładka Szef Kuchni Magii (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Belt",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 9,
+    "Strength": 9
+   },
+   "krok": {
+    "Constitution": 3,
+    "Strength": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_szef",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_szef_pas.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_szef_pas",
+   "nazwa_en": "Master Chef Spice Belt",
+   "rzadkosc": "unique",
+   "set": "Szef Kuchni Magii",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://89035508860155"
+  },
+  {
+   "id": "unique_szef_buty",
+   "nazwa": "Chodaki i Podkolanówki Szefa",
+   "opis": "zbroja gładka Szef Kuchni Magii (unique): model z ikony arkusza Pawła, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": null,
+   "nr_stopnia": null,
+   "slot": "Boots",
+   "sprzedawany": false,
+   "cena": 0,
+   "poziom": 30,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 3
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "unique_szef",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/unique_szef_buty.png",
+   "pula": "Unique (wspólna dla wszystkich krain)",
+   "stroj_kota": "unique_szef_buty",
+   "nazwa_en": "Master Chef Clogs",
+   "rzadkosc": "unique",
+   "set": "Szef Kuchni Magii",
+   "kraina": null,
+   "ikona_roblox": "rbxassetid://93195721894155"
   }
  ]
 }

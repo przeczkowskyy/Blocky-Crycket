@@ -32,6 +32,8 @@ PLIK_DANYCH = os.path.join(ZRODLA, "DaneKuzni.luau")
 # przypadki wzorcowe w osobnym module (5.12.2026): Source jednego skryptu Roblox ma limit 200 000 znaków,
 # a przypadki zajmowały prawie połowę DaneKuzni — po rozdzieleniu pula przedmiotów może dalej rosnąć
 PLIK_PRZYPADKOW = os.path.join(ZRODLA, "DaneKuzniPrzypadki.luau")
+# Karol 22.12 (zadanie: przedmioty Gór i nowe Unique): druga połowa listy — jeden moduł miał 199 027 z 200 000 znaków
+PLIK_PRZYPADKOW2 = os.path.join(ZRODLA, "DaneKuzniPrzypadki2.luau")
 KOWAL = os.path.join(REPO, "swiat", "kowal_proba")
 POTWORY = [os.path.join(REPO, "swiat", "las_pas_gra", "zrodla", "DanePotworowPasa.luau"),
            os.path.join(REPO, "swiat", "bagno_pas_gra", "zrodla", "DanePotworowBagna.luau"),
@@ -796,17 +798,31 @@ def luau_danych(D):
     return naglowek + DK.STRAZNIK + DK._luau({k: v for k, v in D.items() if k != "przypadki"}) + "\n"
 
 
-def luau_przypadkow(D):
-    """Moduł DaneKuzniPrzypadki: sama lista przypadków wzorcowych (czyta ją L.sprawdzPrzypadki)."""
+def luau_przypadkow(D, czesc=0):
+    """Lista przypadków wzorcowych (czyta ją L.sprawdzPrzypadki): 0 = cała (testy), 1 i 2 = połowy zapisywane do modułów
+    DaneKuzniPrzypadki i DaneKuzniPrzypadki2 — SerwerKuzni skleja je w tej kolejności."""
+    lista = D["przypadki"]
+    if czesc:
+        dl = [len(kowal()._luau(p, 2)) for p in lista]
+        i, suma = 0, 0
+        while suma < sum(dl) / 2:
+            suma += dl[i]
+            i += 1
+        lista = lista[:i] if czesc == 1 else lista[i:]
     naglowek = ("--[[\n\tDaneKuzniPrzypadki — WYGENEROWANE przez swiat/kuznia/dane.py: przypadki wzorcowe logiki kuźni\n"
                 "\t(osobny moduł, bo Source jednego skryptu ma limit 200 000 znaków). NIE EDYTUJ RĘCZNIE.\n]]\n")
-    return naglowek + kowal().STRAZNIK + kowal()._luau(D["przypadki"]) + "\n"
+    return naglowek + kowal().STRAZNIK + kowal()._luau(lista) + "\n"
+
+
+def pliki(D):
+    """(plik, treść) modułów danych kuźni."""
+    return ((PLIK_DANYCH, luau_danych(D)), (PLIK_PRZYPADKOW, luau_przypadkow(D, 1)), (PLIK_PRZYPADKOW2, luau_przypadkow(D, 2)))
 
 
 def zapisz():
     D = dane_z_przypadkami()
     os.makedirs(ZRODLA, exist_ok=True)
-    for plik, tekst in ((PLIK_DANYCH, luau_danych(D)), (PLIK_PRZYPADKOW, luau_przypadkow(D))):
+    for plik, tekst in pliki(D):
         with open(plik, "w", encoding="utf-8", newline="\n") as f:
             f.write(tekst)
     return D
@@ -814,7 +830,7 @@ def zapisz():
 
 def aktualny():
     D = dane_z_przypadkami()
-    for plik, tekst in ((PLIK_DANYCH, luau_danych(D)), (PLIK_PRZYPADKOW, luau_przypadkow(D))):
+    for plik, tekst in pliki(D):
         if not os.path.isfile(plik):
             return False, D
         with open(plik, encoding="utf-8") as f:
@@ -837,8 +853,8 @@ def main(argv):
         print("BŁĄD DANYCH:", e)
         return 2
     pule = {k: sum(len(x) for s in v.values() for x in s.values()) for k, v in D["pule"].items()}
-    print("zapisano: swiat/kuznia/zrodla/DaneKuzni.luau (%d znaków) i DaneKuzniPrzypadki.luau (%d znaków), skrót %s"
-          % (len(luau_danych(D)), len(luau_przypadkow(D)), D["skrot"]))
+    print("zapisano: swiat/kuznia/zrodla/DaneKuzni.luau (%d znaków) i DaneKuzniPrzypadki.luau, …2.luau (%s znaków), skrót %s"
+          % (len(luau_danych(D)), " + ".join(str(len(luau_przypadkow(D, i))) for i in (1, 2)), D["skrot"]))
     print("  składników %d, przedmiotów w puli %d (%s), przypadków wzorcowych %d"
           % (len(D["skladniki"]), len(D["przedmioty"]), ", ".join("%s %d" % kv for kv in sorted(pule.items())),
              len(D["przypadki"])))
