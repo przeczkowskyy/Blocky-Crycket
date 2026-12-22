@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T22:28:50+01:00",
+ "aktualizacja": "2026-12-22T22:35:22+01:00",
  "prace": [
   {
    "id": "drzewko-mapa",
@@ -57,14 +57,16 @@
    "id": "drzewko-sceny",
    "tytul": "Sceny 12 nowych umiejetnosci",
    "stan": "w_toku",
-   "start": "2026-12-22T22:28:50+01:00",
-   "koniec_szacowany": "2026-12-22T23:58:50+01:00",
-   "aktualizacja": "2026-12-22T22:28:50+01:00",
+   "etap": "wstawienie do Studio i podglad",
+   "start": "2026-12-22T22:35:22+01:00",
+   "koniec_szacowany": "2026-12-23T00:05:22+01:00",
+   "aktualizacja": "2026-12-22T22:35:22+01:00",
    "obszary": [
     "swiat/test_walki2/zrodla/ScenkiDrzewka.luau",
     "swiat/test_walki2/zrodla/ScenkiWalki.luau",
     "swiat/test_walki2/zrodla/Choreografie.luau",
-    "swiat/test_walki2/aktorzy.py"
+    "swiat/test_walki2/aktorzy.py",
+    "studio:TestWalki2"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
