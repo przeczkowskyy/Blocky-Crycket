@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 23:40 · Claude Code u Pawła (tablica questów, sesja 4)
+- **Polecenie Pawła (22.12, czat):** wyłapać i poprawić błędy okien (sesja 4 z [[Podział pracy na cztery sesje 2026-12-22]]).
+- **Co się zmieniło:** w wierszach tablicy questów nazwa stoi niżej i nie dotyka górnej krawędzi (komputer i telefon). Na komputerze pasek z licznikiem też jest niżej, bo opis SPELLBOUND wchodził na „0/1”.
+- **Sprawdzone:** DAILY i GOALS w Play na komputerze 2/2 i w symulatorze telefonu 2/2; obrys wierszy na telefonie jest cały. Prawdziwy telefon niesprawdzony.
+- **W grze:** jest w Studio, **nieopublikowane**.
+- **Pliki:** `src/client/OknoQuestowClient.client.luau`.
+
 ## 2026-12-22 22:19 · Claude Code u Pawła (własne umiejętności potworów, sesja 1)
 - **Polecenie Pawła (22.12, czat):** „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego budowy, bo aktualnie np. żaba, grzybek i dalej mają takie same skille”.
 - **Co się zmieniło:** 14 umiejętności 12 potworów ma nowe efekty wzięte z budowy potwora, a 13 z nich także nowe nazwy (Venom Spit Węża nazwę już miał). Przykłady: żaba nadyma wole i plaska brzuchem (Belly Flop), Bulgotnik chowa się w mydlanej bańce (Bubble Shield), Ropucha puszcza dym z komina (Chimney Smoke), Kłodokłap zatrzaskuje kłodową paszczę (Log Chomp). Pełna lista: [[Walka v2 — silnik, klasy i umiejętności]].
