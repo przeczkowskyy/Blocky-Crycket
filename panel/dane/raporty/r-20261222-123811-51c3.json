@@ -1,0 +1,13 @@
+{
+ "id": "r-20261222-123811-51c3",
+ "tytul": "Telefon: opis zostaje po stuknięciu, czyste ramki walki, broń ze STARTER PACK",
+ "opis_md": "Wersja **1969** (22.12). Kto jest w grze, musi wyjść i wejść ponownie.\n\n**Na telefonie opis zostaje po stuknięciu**\n- Drzewko, ekwipunek, umiejętności, karty statystyk i Index: karta stoi, dopóki nie stukniesz jeszcze raz.\n- W ekwipunku karta leży na postaci, więc plecak zostaje odsłonięty.\n- Dwa szybkie stuknięcia nadal zakładają przedmiot, a w MULTI SELL karta nie przeszkadza.\n\n**Ramki w walce** są czyste, bez kratki z obrysów.\n\n**STARTER PACK:** kupiona broń była niewidoczna do ponownego wejścia do gry, a komunikat o zakupie się nie pokazywał. Teraz broń jest w plecaku od razu.\n\n**Sprawdzone** prawdziwym dotykiem na symulowanym Samsungu A06: 39 z 39 punktów. Na prawdziwym telefonie jeszcze nie.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-22T12:38:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "r-20261222-123811-8d5b",
+ "tytul": "Drzewko: heksy statystyk dają to samo — jak przebudować?",
+ "opis_md": "Zmierzone na prawdziwym silniku walki, trzy klasy.\n\n- **Sześć pierwszych heksów statystyk daje to samo:** dokładnie +10 za poziom, zmienia się tylko nazwa.\n- **STR II** długo daje tyle samo co STR I, a kosztuje o 67% więcej.\n- **ALL STATS wygrywa ze wszystkim:** +10–13 punktów procentowych do wygranej, pojedyncza statystyka +1–4.\n- **Sześć umiejętności** jako druga umiejętność prawie nic nie zmienia, TOXIC STACKS dokładnie 0.\n\n**Warianty**\n- **A (zalecany):** dziewięć różnych heksów walki, wzmocnione słabe umiejętności, drugi slot po strażniku Bagna. Ok. 2–3 h pracy agenta z testami.\n- **B:** to samo plus wybór ścieżki klasy od 20 poziomu. Ścieżki wyszły w symulacji nierówno, więc lepiej jako drugi krok.\n- **C:** zostają statystyki, poprawiamy tylko liczby i opisy.\n\nPełne drzewko w wariancie A daje 26–30 punktów procentowych do wygranej (dziś 13–17), więc trudność potworów też trzeba sprawdzić.\n\nSzczegóły: notatka „Przegląd logiki drzewka 2026-12-22”, pytanie 273.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-22T12:38:11+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Który wariant drzewka: A (różne heksy walki, zalecany), B (też wybór ścieżki klasy) czy C (tylko liczby i opisy)?",
+ "gra": "bc"
+}
