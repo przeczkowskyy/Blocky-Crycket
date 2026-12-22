@@ -198,7 +198,7 @@ class TestPakietu(unittest.TestCase):
         for p in ('"kopie"', "zapisAdmina(akcja, gracz)"):
             self.assertIn(p, serwer)
         stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau")
-        for p in ('"nowa_gra"', '"przywroc"', '"kopie"', 'FindFirstChild("ZapisAdmina")'):
+        for p in ('"nowa_gra"', '"przywroc"', '"kopie"', 'WaitForChild("ZapisAdmina")'):  # od wersji z WaitForChild
             self.assertIn(p, stan)
 
     def test_serwer_decyduje(self):

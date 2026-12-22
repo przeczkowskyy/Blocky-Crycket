@@ -1,0 +1,14 @@
+{
+ "id": "r-20261222-102534-68f6",
+ "tytul": "Telefon: czytelne drzewko, opcje dostępne w krainach",
+ "opis_md": "Przegląd gry na telefonie (Galaxy A06, ekran poziomo): 22 okna, 17 okienek, samouczek, HUD w krainie i walka.\n\n**Naprawione**\n- **Opcje w krainach:** przycisk AUTO zasłaniał zębatkę i zwykły gracz nie mógł otworzyć opcji. Teraz stoją obok siebie, a przy otwartych questach AUTO odsuwa się w lewo.\n- **Drzewko bohatera:** nazwy i ceny na heksach są czytelne bez powiększania (11–12 px, było 6–8).\n- **Pety:** znaczek PEN nie zasłania peta, a cena sprzedaży nie chowa się pod przyciskami.\n- **Mistrz Gier:** większe BOARD i LEAVE. **Biżuteria:** zasady nie wchodzą pod nagłówek.\n\n**Bez uwag:** walka, okienka losowania i samouczek.\n\n**Płynność:** krainy mieszczą się w orientacyjnej granicy dla telefonów (najcięższe widoki 640–670 tys. trójkątów przy ok. 800 tys.). Pomiar jest ze Studio, na prawdziwym telefonie trzeba to jeszcze sprawdzić.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-22T10:25:34+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

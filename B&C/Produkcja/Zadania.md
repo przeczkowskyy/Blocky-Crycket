@@ -110,7 +110,8 @@ tags: [produkcja, zadania]
     - [x] Wydanie: stare bronie w kuźni i trzy okna na telefon (biżuteria, enchanter, sklep Robux) — wersja 1681, 15:30 · ✅ 2026-12-18 15:33
     - [x] Wydanie: kuźnia, EQ i Index na telefonie — wersja 1690, 16:20 · ✅ 2026-12-18 16:23
     - [x] Wydanie: pety i tablica questów na telefonie — wersja 1700, 17:00 · ✅ 2026-12-18 17:03
-    - [ ] Kolejne okna na telefon po ocenie pilota przez Karola: biżuteria, kuźnia, enchanter, sklep Robux, EQ, Index, pety, tablica questów, kowal; mapa zakładki PLAYER drzewka (6 małych napisów); przeciąganie umiejętności dotykiem sprawdzić na prawdziwym telefonie · agent: Karol · #wysoki #gra/bc
+    - [x] Kolejne okna na telefon po ocenie pilota przez Karola: biżuteria, kuźnia, enchanter, sklep Robux, EQ, Index, pety, tablica questów, kowal; mapa zakładki PLAYER drzewka · agent: Karol · #wysoki #gra/bc · ✅ 2026-12-22 (okna 18–19.12, mapa PLAYER i przegląd całości 22.12; pomiar 21 z 22 okien bez uwag)
+    - [ ] Przeciąganie umiejętności dotykiem i płynność krain sprawdzić na prawdziwym telefonie (menu Robloxa → Settings → Performance Stats pokazuje kl./s) · Karol · #średni #gra/bc
       - [x] Biżuteria: zakładki JEWELRY i UPGRADE okna maga (Karol 18.12: „Tak jest”) · ✅ 2026-12-18 15:20 (JEWELRY: napisy < 11 px 28 → 0, przyciski < 32 px 24 → 0, ucięte 1 → 0; UPGRADE: 6 → 0, 13 → 0; komputer bez zmian; w Studio, do graczy z publikacją)
       - [x] Enchanter: zakładka ENCHANT · ✅ 2026-12-18 15:20 (napisy < 11 px 13 → 0, przyciski < 32 px 5 → 0, ucięte 1 → 0; komputer bez zmian)
       - [x] Sklep Robux · ✅ 2026-12-18 15:25 (przyciski < 32 px 3 → 0, napisy i ucięte 0 → 0; komputer bez zmian)

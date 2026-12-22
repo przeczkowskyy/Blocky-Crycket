@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 10:25 · Claude Code u Karola (przegląd gry na telefonie: okna, HUD, walka, płynność)
+- **Polecenie Karola (22.12, czat):** „tak” na propozycję przeglądu gry na telefonie w krainach, w które testerzy już grają. Pomiar na symulowanym Galaxy A06 poziomo (799 × 359): 22 okna, 17 okienek, samouczek, HUD w krainie, walka.
+- **Zębatka opcji w krainach:** przycisk AUTO stał dokładnie na niej i zwykły gracz nie mógł tam otworzyć opcji, ani na telefonie, ani na komputerze. U adminów błędu nie było widać, bo zębatka odsuwa się od znaczka ADM. Teraz AUTO stoi na lewo od zębatki, a na telefonie odsuwa się też od otwartej szuflady questów (`AutoWalkaClient`, `QuestyClient`, `OknoOpcjiClient`).
+- **Drzewko bohatera, zakładka PLAYER:** na telefonie nazwy, ceny i warunki na heksach mają 11–12 px (było 6–8), nazwa sama dzieli się na dwie linie, mapa startuje bliżej (`SkillTreeClient`).
+- **Pety:** znaczek PEN nie zasłania peta na kafelku, a cena sprzedaży na karcie nie chowa się pod SELL i MERGE; X nie wchodzi pod wycięcie telefonu (`OknoPetowClient`).
+- **Mistrz Gier:** na telefonie większe BOARD i LEAVE. **Biżuteria:** pierwsza zasada nie wchodzi pod nagłówek RULES. **Znaczek ADM** (tylko administratorzy) leży pod oknami, nie na nich.
+- **Bez zmian, sprawdzone:** walka (napisy 14 px i więcej), okienka losowania i kart 17/17, samouczek 9/9 na krokach z ikonami HUD. Stare okno sklepu z bronią wypadło z listy pomiarów, bo zbrojowni nie ma już w miasteczku i gracz nie ma jak go otworzyć.
+- **Płynność (Studio, symulowany telefon):** najcięższe widoki wzdłuż ścieżki mają 640–670 tys. trójkątów (Las, Bagno, Dżungla, Pustynia), miasteczko do 240 tys.; najwyżej ok. 270 wywołań rysowania. Orientacyjna granica dla większości urządzeń to 800 tys. i 600. To nie zastępuje pomiaru na prawdziwym telefonie.
+- **Narzędzia:** `tools/studio/ui_okna_telefon.py` mierzy też okno opcji; `swiat/poradnik/testy/proba_telefon.py` włącza układ HUD telefonu (wcześniej strzałki były sprawdzane na układzie komputerowym); test panelu admina dopasowany do obecnego kodu zapisu.
+- **Wynik pomiaru:** 21 z 22 okien bez uwag (było 16 z 22); zostaje „!” 10 px na zakładce questów.
+- **Publikacja:** jeszcze nie, wersja czeka na 10 minut bez ruchu przy komputerze (publikacja wysuwa okno Studio na wierzch).
+
 ## 2026-12-22 09:05 · Claude Code u Karola (Góry: rogi hełmu Dzwonnika)
 - **Ciąg dalszy polecenia Karola** „Świetne set - leć dlaej” (22.12). Ślimacze rogi hełmu Dzwonnika są o 15% mniejsze, osadzone wyżej i cofnięte, bo zwisały nad łapami i wchodziły w nie młot i tarcza.
 - **Pomiar w klipach walki:** tarcza w hełm 0,09 studa (było 0,18), młot w hełm 0,16 (było 0,19), w spoczynku prawie bez styku. Kontrola na 7 rasach czysta w spoczynku.
