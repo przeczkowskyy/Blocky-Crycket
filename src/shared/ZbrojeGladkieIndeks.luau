@@ -361,6 +361,13 @@ return {
 			{ id = "pustynia_legenda_faraon_pas", nazwa = "Golden Buckle Belt", slot = "Belt" },
 			{ id = "pustynia_legenda_faraon_buty", nazwa = "Pharaoh Sandals", slot = "Boots" },
 		} },
+		{ id = "gory_legenda_pasterz", nazwa = "Stone Shepherd", klasa = "Warrior", kraina = "gory", rzadkosc = "legendary", poziom = 50, przedmioty = {
+			{ id = "gory_legenda_pasterz_helm", nazwa = "Stone Shepherd Hood", slot = "Helmet" },
+			{ id = "gory_legenda_pasterz_klata", nazwa = "Stone Shepherd Plate", slot = "Chest" },
+			{ id = "gory_legenda_pasterz_rekawice", nazwa = "Stone Shepherd Paws", slot = "Gloves" },
+			{ id = "gory_legenda_pasterz_pas", nazwa = "Stone Shepherd Lantern Belt", slot = "Belt" },
+			{ id = "gory_legenda_pasterz_buty", nazwa = "Stone Shepherd Boots", slot = "Boots" },
+		} },
 		{ id = "unique_smok", nazwa = "Storm Dragon", klasa = "Warrior", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
 			{ id = "unique_smok_helm", nazwa = "Storm Dragon Helm", slot = "Helmet" },
 			{ id = "unique_smok_klata", nazwa = "Storm Dragon Plate", slot = "Chest" },

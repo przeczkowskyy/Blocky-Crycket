@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót eb046bb6dfe7.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 16061f85edbd.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "eb046bb6dfe7"
+D.skrot = "16061f85edbd"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -287,6 +287,8 @@ D.klasy["wojownik"] = {
 				"tarcza_zwiniety_skarabeusz",
 				"pustynia_legenda_klepsydra",
 				"tarcza_zegar_sloneczny",
+				"gory_legenda_pasterz",
+				"tarcza_mur_kopczykow",
 				"kot_rycerz_podworkowy_buty",
 				"kot_rycerz_podworkowy_helm",
 				"kot_rycerz_podworkowy_pas",
@@ -2563,6 +2565,38 @@ D.przedmioty["tarcza_zegar_sloneczny"] = {
 	},
 }
 D.przedmioty["tarcza_zegar_sloneczny"].segmenty = {}
+D.przedmioty["gory_legenda_pasterz"] = {
+	nazwa = "Tolling Maul",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_legenda_pasterz",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -80.94, -158.63, 161.71 } },
+	},
+}
+D.przedmioty["gory_legenda_pasterz"].segmenty = {}
+D.przedmioty["tarcza_mur_kopczykow"] = {
+	nazwa = "Cairn Wall",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "tarcza_mur_kopczykow",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { -0.0651, 0.1395, 0.5029 }, rot = { 71.82, 26.52, -146.65 } },
+	},
+}
+D.przedmioty["tarcza_mur_kopczykow"].segmenty = {}
 D.przedmioty["klasyk_zwiadowca_sztylet"] = {
 	nazwa = "Scout's Dagger",
 	slot = "Weapon",

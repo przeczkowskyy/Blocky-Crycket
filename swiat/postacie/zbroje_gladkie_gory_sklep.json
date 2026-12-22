@@ -1,0 +1,202 @@
+{
+ "status": "propozycja",
+ "wersja": 1,
+ "zrodlo": "D-319 (Karol 21.12.2026): przedmioty Gór w kuźni Lv 41-50",
+ "uwaga": "WYGENEROWANE przez swiat/postacie/sety_gory_sklep.py — nie edytować ręcznie. Pula kuźni Gór (swiat/kuznia/dane.py). LICZBY ROBOCZE.",
+ "opis": "Zbroje gładkie setów Gór jako przedmioty gry (format zbroje_gladkie_sklep.json).",
+ "modul_strojow": "src/shared/StrojeKotaSiatki.luau",
+ "kontener": "ReplicatedStorage/ZbrojeKota",
+ "przedmioty": [
+  {
+   "id": "gory_legenda_pasterz_helm",
+   "nazwa": "Kaptur z Łupkowych Płyt",
+   "opis": "zbroja gładka Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14,
+    "Constitution": 14
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_pasterz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_pasterz_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_pasterz_helm",
+   "nazwa_en": "Stone Shepherd Hood",
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://132483522130411"
+  },
+  {
+   "id": "gory_legenda_pasterz_klata",
+   "nazwa": "Kirys z Kamiennego Muru",
+   "opis": "zbroja gładka Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 5000,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 25
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_pasterz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_pasterz_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_pasterz_klata",
+   "nazwa_en": "Stone Shepherd Plate",
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://88035391427184"
+  },
+  {
+   "id": "gory_legenda_pasterz_rekawice",
+   "nazwa": "Łapy z Górskich Głazów",
+   "opis": "zbroja gładka Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 17
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_pasterz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_pasterz_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_pasterz_rekawice",
+   "nazwa_en": "Stone Shepherd Paws",
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://132337652758298"
+  },
+  {
+   "id": "gory_legenda_pasterz_pas",
+   "nazwa": "Pleciony Pas z Latarnią",
+   "opis": "zbroja gładka Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 14
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_pasterz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_pasterz_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_pasterz_pas",
+   "nazwa_en": "Stone Shepherd Lantern Belt",
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://107471549642422"
+  },
+  {
+   "id": "gory_legenda_pasterz_buty",
+   "nazwa": "Buty z Łupkowych Bloków",
+   "opis": "zbroja gładka Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 17
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_pasterz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_pasterz_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_pasterz_buty",
+   "nazwa_en": "Stone Shepherd Boots",
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://140574953394055"
+  }
+ ]
+}

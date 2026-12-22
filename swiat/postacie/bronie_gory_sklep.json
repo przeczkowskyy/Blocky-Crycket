@@ -1,0 +1,291 @@
+{
+ "status": "propozycja",
+ "wersja": 1,
+ "zrodlo": "D-319 (Karol 21.12.2026): przedmioty Gór w kuźni Lv 41-50",
+ "uwaga": "WYGENEROWANE przez swiat/postacie/sety_gory_sklep.py — nie edytować ręcznie. Pula kuźni Gór (swiat/kuznia/dane.py). LICZBY ROBOCZE.",
+ "opis": "Bronie i tarcze setów Gór (format bronie_klas_sklep.json).",
+ "kontener": "ReplicatedStorage/BronieKlas",
+ "przedmioty": [
+  {
+   "id": "gory_legenda_pasterz",
+   "nazwa": "Bijak-Dzwon",
+   "nazwa_en": "Tolling Maul",
+   "opis": "broń setu Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 6600,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "bron": 80,
+    "Strength": 11
+   },
+   "krok": {
+    "bron": 5,
+    "Strength": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_legenda_pasterz.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_legenda_pasterz",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://105347358156366",
+   "rodzaj": "mlot",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -80.94,
+     -158.63,
+     161.71
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_legenda_pasterz",
+    "nazwa": "Bijak-Dzwon",
+    "set": "Kamienny Pasterz",
+    "klasa": "wojownik",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "55E6F2",
+    "kolor_efektu2": "DDFBFF",
+    "efekty": "aura,puls,smuga,krytyk",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       -0.4425,
+       1.11,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "opis": "środek kielicha dzwonu; wybuch krytyka (śnieg i błękitne iskry, dźwięk dzwonu)"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0911,
+       1.0445,
+       0.3715
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "pęknięcie: błękitne iskry (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.708,
+       1.11,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "gałka korony"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       -0.4602,
+       1.11,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "krawędź kielicha"
+     }
+    },
+    "czesci": {
+     "Swiec_Pekniecie": {
+      "neon": "2FE3EE",
+      "puls": 0.7
+     },
+     "Swiec_Zar": {
+      "neon": "D9FFFF",
+      "puls": 0.4
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.6,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
+   "id": "tarcza_mur_kopczykow",
+   "nazwa": "Mur Kopczyków / Cairn Wall",
+   "nazwa_en": "Cairn Wall",
+   "opis": "tarcza setu Kamienny Pasterz (legenda Gór, D-319): model z ikony arkusza, w lewej łapie kota",
+   "klasa": "wojownik",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "OffHand",
+   "sprzedawany": true,
+   "cena": 5600,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 14,
+    "tarcza": 0.11
+   },
+   "krok": {
+    "Constitution": 1,
+    "tarcza": 0.01
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "wojownik"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_mur_kopczykow_ikona.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "tarcza_mur_kopczykow",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "ikona_roblox": "rbxassetid://78080632044509",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     -0.0651,
+     0.1395,
+     0.5029
+    ],
+    "rot": [
+     71.82,
+     26.52,
+     -146.65
+    ]
+   },
+   "rzadkosc": "legendary",
+   "set": "Kamienny Pasterz",
+   "set_en": "Stone Shepherd",
+   "kraina": "gory",
+   "efekty": {
+    "id": "tarcza_mur_kopczykow",
+    "nazwa": "Mur Kopczyków",
+    "set": "Kamienny Pasterz",
+    "klasa": "wojownik",
+    "rzadkosc": "legendary",
+    "kolor_efektu": "55E6F2",
+    "kolor_efektu2": "DDFBFF",
+    "efekty": "aura,puls,krytyk",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0095,
+       0.3038,
+       0.56
+      ],
+      "rot": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek spirali; rozbłysk przy bloku"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0095,
+       0.3038,
+       0.56
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "błękitne drobinki ze spirali (aura)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.0,
+       -0.3954,
+       0.42
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dół tarczy (zapas)"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.0,
+       0.9954,
+       0.42
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "góra tarczy (zapas)"
+     }
+    },
+    "czesci": {
+     "Swiec_Spirala": {
+      "neon": "2FE3EE",
+      "puls": 0.7
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.6,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    },
+    "rodzaj": "tarcza"
+   }
+  }
+ ]
+}

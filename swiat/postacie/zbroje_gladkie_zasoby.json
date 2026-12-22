@@ -4461,5 +4461,55 @@
     "asset": "75810190332579",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_legenda_yeti_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_helm_cien.glb",
+    "sha256": "d45f43c959f7d2fe2715ae9c9cdf384487c8051e83f9eba8738e2a40754ba2fb",
+    "czas": "2026-12-22 01:54",
+    "operacja": "4b6e9bbb-61b8-4e27-adb4-afc86076bc05",
+    "asset": "70790975428436",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_yeti_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_klata_cien.glb",
+    "sha256": "396a94800c565747299d0446ca1db3ad50d043c6260594f3513205121ff2edb9",
+    "czas": "2026-12-22 01:54",
+    "operacja": "21cd68d3-c155-4a2d-8242-7aade0f57c4d",
+    "asset": "84033772644682",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_yeti_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_rekawice_cien.glb",
+    "sha256": "6fe221185aaea566997d424cce367f37687ff35932845b6c79718aa68db99420",
+    "czas": "2026-12-22 01:54",
+    "operacja": "c00287e6-20b5-45b2-b657-59b3f2c3fa12",
+    "asset": "139061463610959",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_yeti_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_pas_cien.glb",
+    "sha256": "3c8a592ae0034895e88cd0f6a1e5bbce3e8ea736fe07517ab80059afecc3f4a9",
+    "czas": "2026-12-22 01:54",
+    "operacja": "b08e4e91-1e4a-48bb-9d74-de18536831dc",
+    "asset": "99619772679215",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_legenda_yeti_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_legenda_yeti_buty_cien.glb",
+    "sha256": "14c066066f64270008aba3135317e92d233c34fa9e093a05b85322356be2b8ea",
+    "czas": "2026-12-22 01:54",
+    "operacja": "ab055e4a-38e2-47df-a97a-465dfc6eebc9",
+    "asset": "131753839338926",
+    "moderacja": "Approved",
+    "use": true
   }
 }

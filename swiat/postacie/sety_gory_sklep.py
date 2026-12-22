@@ -11,8 +11,8 @@ assets/refs/przedmioty_gory/komplet_v2.json (jedno źródło z ikonami).
     swiat/postacie/bronie_gory_sklep.json          — bronie i tarcze setów
     swiat/postacie/sety_gory_ikony.json            — rejestr ikon wgranych do Roblox (tools/wgraj_obrazy.py)
 
-Do katalogu wchodzi tylko set GOTOWY: zbroja zbudowana (5 plików GLB) i broń z wpisem w legendy_wdrozenie.json (Wojownik
-także tarcza w tarcze_wdrozenie.json). Dzięki temu można wdrażać sety po kolei.
+Do katalogu wchodzi tylko set GOTOWY: zbroja zbudowana (5 plików GLB), broń z wpisem w legendy_wdrozenie.json (Wojownik
+także tarcza w tarcze_wdrozenie.json) i wszystkie modele wgrane do Roblox (zbroje_gladkie_zasoby.json, bronie_klas_zasoby.json). Dzięki temu można wdrażać sety po kolei.
 
     python -B swiat/postacie/sety_gory_sklep.py stan                  # które sety są gotowe, czego brakuje
     python -B swiat/postacie/sety_gory_sklep.py zapisz                # oba katalogi JSON
@@ -103,6 +103,13 @@ def braki(zid, zestaw, zbroja=True):
         w.append("broń: brak GLB")
     if zestaw.get("tarcza_gry") and zestaw["tarcza_gry"] not in _json(os.path.join(S.WYNIK_BRONI, "tarcze_wdrozenie.json")):
         w.append("tarcza: brak wpisu w tarcze_wdrozenie.json")
+    if zbroja and not w:                        # do katalogów gry tylko modele, które są już w Roblox
+        zb, br = _json(os.path.join(TU, "zbroje_gladkie_zasoby.json")), _json(os.path.join(TU, "bronie_klas_zasoby.json"))
+        if not all((zb.get(p["id"]) or {}).get("asset") for p in opis["przedmioty"]):
+            w.append("zbroja: niewgrana do Roblox")
+        if not all((br.get(i) or {}).get("asset") for i in [zid] + (["tarcza_" + zestaw["tarcza_gry"]]
+                                                                    if zestaw.get("tarcza_gry") else [])):
+            w.append("broń: niewgrana do Roblox")
     return w
 
 
