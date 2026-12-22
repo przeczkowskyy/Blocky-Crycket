@@ -5057,5 +5057,55 @@
     "asset": "115080037555533",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_rzadki_zielarka_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_zielarka_helm_cien.glb",
+    "sha256": "91eea43043fe9599e17cf5afb2ef2e32abae2ebf837ca4d24103951d65cfd71a",
+    "czas": "2026-12-22 03:53",
+    "operacja": "4066eea3-4935-4be5-838b-1fcb5613c0bc",
+    "asset": "105995380079739",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_zielarka_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_zielarka_klata_cien.glb",
+    "sha256": "7f799617decf193fe02486bee247e9cda8bb30ced85d4a1f1c7a532e3447b7bf",
+    "czas": "2026-12-22 03:53",
+    "operacja": "b4507fd5-068f-41cc-877b-440065e5f87b",
+    "asset": "103432083279994",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_zielarka_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_zielarka_rekawice_cien.glb",
+    "sha256": "f2fb8a4aacd6cc720bf9bbeb539899e32ca0ebb1132f416ea9a1d6865f689b7b",
+    "czas": "2026-12-22 03:54",
+    "operacja": "8c62b50c-03f9-463f-bd96-cf6ad11e33ce",
+    "asset": "136223115207066",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_zielarka_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_zielarka_pas_cien.glb",
+    "sha256": "a91c15078222122853e58dfd2fe03caf0456f66cce14a643c0ef110dea9a5517",
+    "czas": "2026-12-22 03:54",
+    "operacja": "b8019597-126c-426c-84ed-54fe0e2f30c0",
+    "asset": "73393216749754",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_zielarka_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_zielarka_buty_cien.glb",
+    "sha256": "78dcdd07b4a61ead5bf8cb52e1f526870870f03c00c24b1940b52d5bbf8c9623",
+    "czas": "2026-12-22 03:54",
+    "operacja": "da1f0a35-b53e-4cda-af5c-e857435e94ce",
+    "asset": "121941768947398",
+    "moderacja": "Approved",
+    "use": true
   }
 }

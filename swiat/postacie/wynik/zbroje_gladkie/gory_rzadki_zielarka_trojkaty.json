@@ -1,0 +1,22 @@
+{
+ "gory_rzadki_zielarka_helm": {
+  "Helm": 3354
+ },
+ "gory_rzadki_zielarka_klata": {
+  "Klata": 4240,
+  "Szata_Dol": 1688,
+  "Rekaw_Gora": 180,
+  "Rekaw": 804
+ },
+ "gory_rzadki_zielarka_rekawice": {
+  "Rekawica": 1750
+ },
+ "gory_rzadki_zielarka_pas": {
+  "Pas": 1440,
+  "Koszyk": 1146
+ },
+ "gory_rzadki_zielarka_buty": {
+  "But_Golen": 840,
+  "But_Stopa": 1004
+ }
+}

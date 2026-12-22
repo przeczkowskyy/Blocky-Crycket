@@ -911,6 +911,86 @@
    }
   },
   {
+   "id": "gory_rzadki_zielarka",
+   "nazwa": "Kostur z Szarotką",
+   "nazwa_en": "Edelweiss Staff",
+   "opis": "broń setu Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 6100,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 64,
+    "Intelligence": 10
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_rzadki_zielarka.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_rzadki_zielarka",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://137800633025546",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -60.45,
+     -75.91,
+     88.72
+    ]
+   },
+   "rzadkosc": "rare",
+   "set": "Zielarka Hal",
+   "set_en": "Alpine Herbalist",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_rzadki_zielarka",
+    "nazwa": "Kostur z Szarotką",
+    "set": "Zielarka Hal",
+    "klasa": "mag",
+    "rzadkosc": "rare",
+    "kolor_efektu": "FFFFFF",
+    "kolor_efektu2": "FFFFFF",
+    "efekty": "",
+    "zaczepy": {},
+    "czesci": {},
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
    "id": "gory_epik_orzel",
    "nazwa": "Kostur Orła",
    "nazwa_en": "Galewing Staff",

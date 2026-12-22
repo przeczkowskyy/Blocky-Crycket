@@ -1154,6 +1154,202 @@
    "ikona_roblox": "rbxassetid://129600149150392"
   },
   {
+   "id": "gory_rzadki_zielarka_helm",
+   "nazwa": "Kapelusz z Szarotką",
+   "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 3350,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 11,
+    "Intelligence": 14
+   },
+   "krok": {
+    "Constitution": 5,
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_zielarka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_zielarka_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_zielarka_helm",
+   "nazwa_en": "Alpine Herbalist Edelweiss Hat",
+   "rzadkosc": "rare",
+   "set": "Zielarka Hal",
+   "set_en": "Alpine Herbalist",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://124112390627644"
+  },
+  {
+   "id": "gory_rzadki_zielarka_klata",
+   "nazwa": "Szata z Kieszeniami na Zioła",
+   "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4850,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 26,
+    "Constitution": 11
+   },
+   "krok": {
+    "pancerz": 7,
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_zielarka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_zielarka_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_zielarka_klata",
+   "nazwa_en": "Alpine Herbalist Pocket Robe",
+   "rzadkosc": "rare",
+   "set": "Zielarka Hal",
+   "set_en": "Alpine Herbalist",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://124416538995219"
+  },
+  {
+   "id": "gory_rzadki_zielarka_rekawice",
+   "nazwa": "Rękawice Ogrodniczki",
+   "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 14
+   },
+   "krok": {
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_zielarka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_zielarka_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_zielarka_rekawice",
+   "nazwa_en": "Alpine Herbalist Garden Gloves",
+   "rzadkosc": "rare",
+   "set": "Zielarka Hal",
+   "set_en": "Alpine Herbalist",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://138238175993381"
+  },
+  {
+   "id": "gory_rzadki_zielarka_pas",
+   "nazwa": "Pas z Koszykiem",
+   "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 2700,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 11,
+    "Strength": 11
+   },
+   "krok": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_zielarka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_zielarka_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_zielarka_pas",
+   "nazwa_en": "Alpine Herbalist Flower Basket Belt",
+   "rzadkosc": "rare",
+   "set": "Zielarka Hal",
+   "set_en": "Alpine Herbalist",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://94514420980472"
+  },
+  {
+   "id": "gory_rzadki_zielarka_buty",
+   "nazwa": "Buty z Filcu",
+   "opis": "zbroja gładka Zielarka Hal (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_zielarka",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_zielarka_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_zielarka_buty",
+   "nazwa_en": "Alpine Herbalist Felt Boots",
+   "rzadkosc": "rare",
+   "set": "Zielarka Hal",
+   "set_en": "Alpine Herbalist",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://99876545815609"
+  },
+  {
    "id": "gory_epik_orzel_helm",
    "nazwa": "Kaptur Orła z Dziobem",
    "opis": "zbroja gładka Szaty Orła (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

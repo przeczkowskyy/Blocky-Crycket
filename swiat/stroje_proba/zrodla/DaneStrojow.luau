@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót ac8dec3c7787.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 0fb5f58c7938.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "ac8dec3c7787"
+D.skrot = "0fb5f58c7938"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -937,6 +937,7 @@ D.klasy["mag"] = {
 				"pustynia_rzadki_astronom",
 				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
+				"gory_rzadki_zielarka",
 				"gory_epik_orzel",
 				"gory_legenda_burza",
 				"mag_kapcie_z_pomponem",
@@ -3648,6 +3649,22 @@ D.przedmioty["pustynia_legenda_faraon"] = {
 	},
 }
 D.przedmioty["pustynia_legenda_faraon"].segmenty = {}
+D.przedmioty["gory_rzadki_zielarka"] = {
+	nazwa = "Edelweiss Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_rzadki_zielarka",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -60.45, -75.91, 88.72 } },
+	},
+}
+D.przedmioty["gory_rzadki_zielarka"].segmenty = {}
 D.przedmioty["gory_epik_orzel"] = {
 	nazwa = "Galewing Staff",
 	slot = "Weapon",

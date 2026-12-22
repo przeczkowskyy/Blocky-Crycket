@@ -1,0 +1,1334 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "elf": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "ork": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ],
+  "demon": [
+   [
+    "gory_rzadki_zielarka_helm",
+    "Head",
+    0.057
+   ],
+   [
+    "gory_rzadki_zielarka_pas",
+    "LowerTorso",
+    0.066
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.14,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 0",
+    0.14,
+    "atak:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 0",
+    0.138,
+    "atak:18"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon pasek 1",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.132,
+    "atak:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.131,
+    "skok:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.127,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.125,
+    "idle:30"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.123,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.121,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.121,
+    "idle:24"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.121,
+    "chod:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon pasek 2",
+    0.12,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon pasek",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 1",
+    0.118,
+    "atak:6"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.118,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.107,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.104,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.102,
+    "idle:45"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.099,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.099,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 1",
+    0.096,
+    "atak:9"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.095,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 1",
+    0.092,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.091,
+    "bieg:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.091,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 1",
+    0.07,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon pasek 0",
+    0.066,
+    "skok:12"
+   ]
+  ],
+  "polbog": [
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.131,
+    "skok:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.127,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.125,
+    "idle:30"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.123,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.121,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.121,
+    "idle:24"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.121,
+    "chod:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.118,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.107,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.099,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.099,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.091,
+    "bieg:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.091,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ]
+  ],
+  "goblin": [
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Ogon kepka 2",
+    0.145,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.14,
+    "idle:48"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.14,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.139,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Lata reka",
+    0.134,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.133,
+    "idle:39"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.13,
+    "idle:39"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Ogon kepka 0",
+    0.122,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Lata bok L1",
+    0.121,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.116,
+    "skok:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Ogon c",
+    0.113,
+    "atak:18"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Lata reka",
+    0.108,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.105,
+    "skok:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.102,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "TailTip/Ogon kepka 2",
+    0.101,
+    "atak:18"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.099,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "Head/Lata bok L1",
+    0.095,
+    "skok:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.093,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.091,
+    "bieg:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.091,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.087,
+    "atak:12"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon b",
+    0.086,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.085,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon c",
+    0.084,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon c",
+    0.078,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon b",
+    0.073,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.068,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon b",
+    0.061,
+    "chod:15"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.138,
+    "chod:18"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Plomyk",
+    0.136,
+    "idle:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.132,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.132,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.122,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.119,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.119,
+    "idle:36"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 1",
+    0.119,
+    "atak:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 0",
+    0.113,
+    "atak:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.111,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Plomyk",
+    0.11,
+    "idle:54"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.108,
+    "atak:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.108,
+    "skok:15"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.107,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Plomyk",
+    0.106,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Plomyk srodek",
+    0.101,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.099,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.091,
+    "bieg:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.091,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.088,
+    "atak:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Plomyk jezyk 1",
+    0.087,
+    "skok:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Plomyk jezyk 1",
+    0.086,
+    "idle:45"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.084,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Runa 0",
+    0.08,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.08,
+    "atak:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Plomyk srodek",
+    0.077,
+    "atak:24"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Plomyk",
+    0.074,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.071,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.065,
+    "chod:3"
+   ]
+  ],
+  "elf": [
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Kita czubek",
+    0.147,
+    "idle:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.145,
+    "chod:6"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.14,
+    "chod:18"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.139,
+    "idle:39"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.138,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Kita",
+    0.134,
+    "idle:12"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.133,
+    "chod:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Kita",
+    0.131,
+    "idle:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Kita zabek 2",
+    0.131,
+    "idle:30"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.129,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Kita czubek",
+    0.128,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Kita czubek",
+    0.123,
+    "skok:3"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.112,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "TailTip/Kita czubek",
+    0.101,
+    "chod:6"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.099,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.091,
+    "bieg:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.091,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Kita zabek",
+    0.074,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Kita zabek",
+    0.072,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ]
+  ],
+  "ork": [
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.14,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon pasek 1",
+    0.135,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon srodek",
+    0.131,
+    "skok:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.127,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.125,
+    "idle:30"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.123,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.121,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.121,
+    "idle:24"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.121,
+    "chod:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon pasek 2",
+    0.12,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon nasada",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "Tail/Ogon pasek",
+    0.119,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.118,
+    "idle:51"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.111,
+    "atak:6"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "Head/Glowa",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.107,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.104,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.102,
+    "idle:45"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.099,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "Head/Glowa",
+    0.099,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.095,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LeftUpperLeg/Nogawka",
+    0.091,
+    "bieg:0"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa (P)",
+    "RightUpperLeg/Nogawka",
+    0.091,
+    "bieg:6"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.089,
+    "skok:0"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Pas",
+    0.088,
+    "bieg:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon koncowka",
+    0.086,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw",
+    "LowerTorso/Spodenki",
+    0.07,
+    "bieg:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    "TailTip/Ogon pasek 0",
+    0.066,
+    "skok:12"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Pas",
+    0.061,
+    "skok:15"
+   ]
+  ],
+  "demon": [
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.127,
+    "chod:12"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.097,
+    "atak:3"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.082,
+    "chod:15"
+   ],
+   [
+    "gory_rzadki_zielarka_pas/Pas",
+    "TailTip/Grot ogona",
+    0.08,
+    "atak:21"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.078,
+    "chod:3"
+   ],
+   [
+    "gory_rzadki_zielarka_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.062,
+    "chod:3"
+   ]
+  ]
+ },
+ "ruchome": {
+  "gory_rzadki_zielarka_pas/Koszyk": {
+   "cialo": [
+    -0.315,
+    "czlowiek",
+    "LowerTorso/Spodenki",
+    9.44
+   ],
+   "zbroja": [
+    0.015,
+    "gory_rzadki_zielarka_klata/Szata_Dol",
+    3.61
+   ],
+   "klipy": [
+    -0.37,
+    "czlowiek",
+    "LeftLowerArm/Futro przedramie",
+    "bieg:3"
+   ]
+  }
+ }
+}

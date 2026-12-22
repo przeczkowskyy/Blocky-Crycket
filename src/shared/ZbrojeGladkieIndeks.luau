@@ -375,6 +375,13 @@ return {
 			{ id = "gory_rzadki_wspinacz_pas", nazwa = "Cliff Climber Chalk Bag Belt", slot = "Belt" },
 			{ id = "gory_rzadki_wspinacz_buty", nazwa = "Cliff Climber Grip Boots", slot = "Boots" },
 		} },
+		{ id = "gory_rzadki_zielarka", nazwa = "Alpine Herbalist", klasa = "Mage", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
+			{ id = "gory_rzadki_zielarka_helm", nazwa = "Alpine Herbalist Edelweiss Hat", slot = "Helmet" },
+			{ id = "gory_rzadki_zielarka_klata", nazwa = "Alpine Herbalist Pocket Robe", slot = "Chest" },
+			{ id = "gory_rzadki_zielarka_rekawice", nazwa = "Alpine Herbalist Garden Gloves", slot = "Gloves" },
+			{ id = "gory_rzadki_zielarka_pas", nazwa = "Alpine Herbalist Flower Basket Belt", slot = "Belt" },
+			{ id = "gory_rzadki_zielarka_buty", nazwa = "Alpine Herbalist Felt Boots", slot = "Boots" },
+		} },
 		{ id = "gory_epik_dzwonnik", nazwa = "Bellhorn Plate", klasa = "Warrior", kraina = "gory", rzadkosc = "epic", poziom = 48, przedmioty = {
 			{ id = "gory_epik_dzwonnik_helm", nazwa = "Bellhorn Ram Helm", slot = "Helmet" },
 			{ id = "gory_epik_dzwonnik_klata", nazwa = "Bellhorn Granite Plate", slot = "Chest" },

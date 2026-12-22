@@ -13,7 +13,11 @@ Nowe bryły (do użycia w następnych setach — nie zależą od konkretnej zbro
 - `pikowana(szwy, ...)` — bryła puchowa: poziome wałki pikowania między szwami (`Oslona` z pierścieniami na szwach),
 - `lapka(...)` — odcisk kociej łapy (poduszka i cztery palce) na dowolnej powierzchni,
 - `karabinek(...)` — karabinek z zamkiem w drugim kolorze, `ramka(...)` — prostokątna klamra o obłych rogach,
-- `pasek(...)` — taśma / rzemień po łamanej, `sznurowanie(...)` — krzyże sznurówek z oczkami.
+- `pasek(...)` — taśma / rzemień po łamanej, `sznurowanie(...)` — krzyże sznurówek z oczkami,
+- `blask(...)` — plamka połysku / kropka z wpuszczonym spodem (bez fałszywych trafień w kontroli), `lina(...)` — gładka lina
+  z przeplatkami, `_kolnierz(...)` — stójka z jasnym brzegiem, `_paski_pod_brode(...)` — paski kasku,
+- `platek`, `szarotka`, `kwiatek`, `ziolo`, `fala_zlota`, `_szlak`, `_kieszen` — rośliny i zdobienia szaty,
+- `_zagesc(...)` — gładka krzywa z towarzyszącymi promieniami (zawinięty czubek kapelusza, rogi, ogony).
 
 Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_rzadki_ratownik (tak samo _wspinacz i _zielarka)
 """
@@ -863,7 +867,377 @@ def wspinacz():
     return W_.zestaw("Zwiadowca, Góry", [wspinacz_helm(), wspinacz_klata(), wspinacz_rekawice(), wspinacz_pas(), wspinacz_buty()])
 
 
-RZADKIE = {"gory_rzadki_ratownik": ratownik, "gory_rzadki_wspinacz": wspinacz}
+# =========================================================================== ZIELARKA HAL (Mag, Góry, rzadki Lv 45)
+# Zielony kapelusz z zagiętym czubkiem, falistym rondem, niebieską wstęgą i wielką szarotką; szata z niebieskimi szlakami
+# w złote fale, złotą klamrą z klejnotem i czterema kieszeniami pełnymi ziół; ogrodnicze rękawice ze wstążką i listkami;
+# pas z trzech splotów liny z węzłem i koszykiem kwiatów (kołysze się); filcowe buty z kołnierzem z liści.
+# Broń: Kostur z Szarotką.
+PZ = {"a": "5F9149", "ak": "6CA053", "aj": "7FB45E", "ad": "456E40", "ac": "2F4F3E",                                 # zieleń szaty
+      "b": "4A7EBE", "bj": "79A9DE", "bd": "345C94", "bc": "26406C",                                # niebieskie szlaki i podszewka
+      "y": "EDAE48", "yj": "FFD98C", "yd": "B87430",                                                # złote lamówki
+      "w": "FFFFFF", "wd": "D5DEE8", "q": "FFC03A", "qj": "FFE27E", "qd": "E08C2A",                 # szarotka
+      "l": "78B848", "lj": "AEE274", "ld": "3F7238",                                                # zioła i liście
+      "h": "B88A5C", "hj": "E0BE8A", "hd": "7C583E",                                                # lina pasa
+      "k": "C68E4A", "kj": "EABC78", "kd": "90602E",                                                # wiklina
+      "g": "94704C", "gj": "BA9266", "gd": "694B39",                                                # skóra rękawic
+      "f": "BCAF9F", "fj": "D0C3AF", "fd": "8E7F72",                                                # filc
+      "p": "F06BA8", "pj": "FFA3CC", "e": "62AEEE", "ej": "A8D8FF",                                 # kwiaty w koszyku
+      "u": "F0B2A6", "c": "23263C"}
+Z_ = ZestawRzadki("gory_rzadki_zielarka", "Zielarka Hal", "mag", _arkusz("gory_rzadki_zielarka"), PZ, "FFFFFF", "FFFFFF", uszy="a")
+ZIEL, NIEB, ZLOTO, LISCIE = ("a", "aj", "ad"), ("b", "bj", "bd"), ("y", "yj", "yd"), ("l", "lj", "ld")
+
+
+def platek(S, c, d, nrm, dl, w, gr, tony, od=0.0, unies=0.0, segm=6, szpic=0.12, prosty=False):
+    """Płatek albo listek od punktu c w kierunku d (w płaszczyźnie prostopadłej do nrm): dl = długość, w = pół szerokości,
+    od = odsunięcie nasady, unies = o ile czubek unosi się wzdłuż normalnej (ułamek długości)."""
+    N, D = _jedn(nrm), _jedn(d)
+    ton, j, dd = tony
+    pts = [_dod(_dod(c, D, od + dl * u), N, dl * unies * u * u) for u in (0.0, 0.45, 1.0)]
+    aa, bb = [w * 0.55, w, w * szpic], [gr * 0.8, gr, gr * 0.4]
+    if prosty:                                                       # bez środkowego pierścienia (drobne kwiatki)
+        pts, aa, bb = [pts[0], pts[2]], [w * 0.45, w * 1.05], [gr * 0.8, gr * 0.8]
+    return loft(S, pts, aa, bb, ton, n=2.0, segm=segm, szer=_il(D, N), konce=SZP, bez_decymacji=True,
+                tony=[{"n": list(N) + [0.55], "ton": j}, {"n": [-v for v in N] + [0.3], "ton": dd}])
+
+
+def szarotka(S, c, nrm, r, platki=8, obrot=0.0):
+    """Szarotka: dwa piętra spiczastych białych płatków i środek z żółtych kuleczek."""
+    N, A, B = _uklad(nrm)
+    cz = []
+    for pietro, (f, w, wys) in enumerate(((1.0, 0.200, 0.0), (0.68, 0.150, 0.075))):
+        for i in range(platki):
+            k = math.radians(obrot) + 2 * math.pi * (i + 0.5 * pietro) / platki
+            rr = r * f * (1.0 if (i + pietro) % 2 else 0.86)
+            d = _dod(tuple(v * math.cos(k) for v in A), B, math.sin(k))
+            cz.append(platek(S, _dod(c, N, wys * r / 0.4), d, N, rr, w * r, 0.075 * r, ("w", "w", "wd"), od=0.04 * r, unies=0.10 + 0.10 * pietro))
+    zol = [{"n": list(N) + [0.72], "ton": "qj"}, {"n": [-v for v in B] + [0.40], "ton": "qd"}]
+    for i in range(7):
+        k = 2 * math.pi * i / 6.0
+        m = 0.0 if i == 6 else 0.185 * r
+        q = _dod(_dod(_dod(c, A, math.cos(k) * m), B, math.sin(k) * m), N, (0.30 if i == 6 else 0.25) * r)
+        cz.append(kula(S, q, (0.150 if i == 6 else 0.112) * r, "q", segm=7, n=4, bez_decymacji=True, tony=zol))
+    return cz
+
+
+def kwiatek(S, c, nrm, r, tony, platki=5, obrot=0.0, srodek="q"):
+    """Prosty kwiatek łąkowy z okrągłymi płatkami."""
+    N, A, B = _uklad(nrm)
+    cz = []
+    for i in range(platki):
+        k = math.radians(obrot + 360.0 * i / platki)
+        d = _dod(tuple(v * math.cos(k) for v in A), B, math.sin(k))
+        cz.append(platek(S, c, d, N, r, r * 0.36, r * 0.12, tony, od=r * 0.06, unies=0.16, segm=5, prosty=True))
+    cz.append(kula(S, _dod(c, N, r * 0.16), r * 0.30, srodek, segm=6, n=3, bez_decymacji=True, tony=[{"n": list(N) + [0.5], "ton": "qj" if srodek == "q" else srodek}]))
+    return cz
+
+
+def fala_zlota(S, na, u0, u1, okresy, amp, r=0.013, ton="yj", segm=4):
+    """Złota fala na niebieskim szlaku: na(u, v) → punkt (u wzdłuż szlaku, v w poprzek)."""
+    m = okresy * 5
+    pts = [na(u0 + (u1 - u0) * i / m, amp * math.sin(2 * math.pi * okresy * i / m + 0.4)) for i in range(m + 1)]
+    return loft(S, pts, r * 1.3, r, ton, n=2.0, segm=segm, szer=(0, 1, 0), konce=SZP, bez_decymacji=True)
+
+
+def ziolo(S, p, dl, pochyl=0.0, tony=LISCIE, pietra=3):
+    """Gałązka ziela (rozmaryn): łodyżka i pary drobnych listków."""
+    cz = []
+    d = _jedn((pochyl, 1.0, 0.10))
+    b = _jedn((1.0, -pochyl, 0.0))
+    cz.append(loft(S, [p, _dod(p, d, dl)], [0.012, 0.006], [0.012, 0.006], tony[2], n=2.0, segm=4, konce=SZP, bez_decymacji=True))
+    for i in range(pietra):
+        q = _dod(p, d, dl * (0.30 + 0.62 * i / (pietra - 1.0)))
+        for zn in (1, -1):
+            cz.append(platek(S, q, _dod(tuple(v * zn for v in b), d, 0.75), (0, 0.1, 1), dl * 0.40 * (1.1 - 0.18 * i), 0.030, 0.016, tony, segm=4))
+    return cz
+
+
+def _zagesc(pkt, listy, ile, od=0):
+    """Gładka krzywa (Catmull–Rom) przez punkty i towarzyszące im liczby: `ile` pierścieni na każdy odcinek od numeru `od`."""
+    def cr(p0, p1, p2, p3, t):
+        return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+    W = [tuple(p) + tuple(x[i] for x in listy) for i, p in enumerate(pkt)]
+    m, R = len(W), []
+    for i in range(m - 1):
+        q = [W[max(0, i - 1)], W[i], W[i + 1], W[min(m - 1, i + 2)]]
+        for j in range(ile if i >= od else 1):
+            R.append(tuple(cr(*(v[k] for v in q), j / float(ile)) for k in range(len(W[0]))))
+    R.append(W[-1])
+    return [v[:3] for v in R], *([v[3 + k] for v in R] for k in range(len(listy)))
+
+
+def zielarka_helm():
+    """Kapelusz zielarki: szeroka główka z zawiniętym w bok czubkiem, faliste rondo z niebieską podszewką i lamówką, wstęga
+    w fałdach i wielka szarotka nad lewym okiem. Uszy przechodzą przez rondo."""
+    S = "Helm"
+    kr = po_lamanej([(0.0, 3.06, 0.0), (0.0, 3.25, 0.0), (-0.01, 3.60, -0.02), (-0.05, 4.00, -0.07), (-0.10, 4.36, -0.11), (-0.02, 4.66, -0.10), (0.22, 4.76, -0.06), (0.43, 4.62, -0.02),
+                     (0.62, 4.52, 0.02), (0.80, 4.62, 0.05), (0.95, 4.74, 0.06)])
+    us = (0.0, 0.055, 0.12, 0.23, 0.34, 0.45, 0.545, 0.62, 0.69, 0.77, 0.85, 0.93, 1.0)
+    aa = (1.05, 1.045, 0.985, 0.815, 0.645, 0.495, 0.375, 0.285, 0.215, 0.160, 0.118, 0.080, 0.030)
+    bb = (0.97, 0.965, 0.905, 0.750, 0.600, 0.470, 0.360, 0.278, 0.212, 0.160, 0.118, 0.080, 0.030)
+    nn = (4.0, 4.0, 3.6, 2.9, 2.5, 2.3, 2.2, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0)
+    P, aa, bb, nn = _zagesc([kr(u) for u in us], (aa, bb, nn), 2, od=2)
+    cz = [loft(S, P, aa, bb, "a", n=nn, segm=22, szer=(1, 0, 0), konce=SZP, bez_decymacji=True,
+               tony=[{"ny": [0.60, 1.01], "y": [4.55, 5.2], "ton": "ak"}, {"ny": [-1.01, -0.10], "ton": "ad"}, {"y": [3.0, 3.18], "ton": "bd"}])]
+
+    def przek(y):
+        i = max(j for j in range(len(P)) if P[j][1] <= y and j < 6)
+        t = (y - P[i][1]) / (P[i + 1][1] - P[i][1])
+        return tuple(X[i] + (X[i + 1] - X[i]) * t for X in (aa, bb, nn)) + (_mies(P[i], P[i + 1], t),)
+    # rondo: pas dookoła główki, fala pionowa, przód uniesiony (nie zasłania oczu), prawa strona węższa (kwiat kostura)
+    MR = 32
+    mid, polw, brzeg = [], [], []
+    for i in range(MR + 1):
+        k = 2 * math.pi * i / MR
+        co, si = math.cos(k), math.sin(k)
+        rx, rz = (1.62 if co > 0 else 1.24), (1.38 if si > 0 else 1.50)
+        y = 3.195 + 0.045 * si - 0.050 * math.cos(2 * k) + 0.020 * co + 0.034 * math.sin(3 * k + 0.7)
+        z_ = 0.93 if i in (10, 11) else 1.0                          # wystrzępione wcięcie z ikony
+        ro, ri = (rx * co * z_, rz * si * z_), (0.90 * co, 0.82 * si)
+        mid.append(((ro[0] + ri[0]) / 2, y, (ro[1] + ri[1]) / 2))
+        polw.append(math.hypot(ro[0] - ri[0], ro[1] - ri[1]) / 2)
+        brzeg.append((ro[0], y - 0.045 * math.hypot(ro[0] - ri[0], ro[1] - ri[1]), ro[1]))
+    cz.append(loft(S, mid, polw, 0.048, "a", n=2.6, segm=8, szer=(1, -0.09, 0), konce=SZP, bez_decymacji=True,
+                   tony=[{"kat": [180, 360], "ton": "bd"}, {"ny": [-1.01, -0.92], "ton": "b"}]))
+    cz.append(loft(S, brzeg, 0.050, 0.056, "b", n=2.2, segm=6, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.35, 1.01], "ton": "bj"}, {"ny": [-1.01, -0.5], "ton": "bd"}]))
+    # wstęga w fałdach
+    ys = (3.215, 3.235, 3.290, 3.312, 3.335, 3.390, 3.412, 3.430, 3.475, 3.495)
+    wy = (0.0, 0.052, 0.062, 0.030, 0.060, 0.062, 0.026, 0.050, 0.050, 0.0)
+    pr = [przek(y) for y in ys]
+    cz.append(loft(S, [(0, y, 0) for y in ys], [p[0] + w for p, w in zip(pr, wy)], [p[1] + w for p, w in zip(pr, wy)], "b", n=[p[2] for p in pr], segm=22, szer=(1, 0, 0), konce=SZP,
+                   bez_decymacji=True, tony=[{"ny": [0.42, 1.01], "ton": "bj"}, {"ny": [-1.01, -0.35], "ton": "bd"}]))
+    # szarotka
+    NS = (0.30, 0.42, 1.0)
+    cz += szarotka(S, (0.470, 3.665, 0.870), NS, 0.400, obrot=12)
+    N, A, B = _uklad(NS)
+    for k, dl in ((192, 0.36), (228, 0.32), (-18, 0.36)):
+        d = _dod(tuple(v * math.cos(math.radians(k)) for v in A), B, math.sin(math.radians(k)))
+        cz.append(platek(S, (0.462, 3.657, 0.840), d, N, dl * 1.28, 0.085, 0.022, LISCIE, od=0.05))
+    return Z_.rzecz("helm", "Kapelusz z Szarotką", "Alpine Herbalist Edelweiss Hat", _pole(0), {S: _s("Head", 6000)}, cz, {}, {}, None, uszy=Z_.uszy, okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
+
+
+Z_GORA = dict(Y=[0.860, 0.875, 1.05, 1.25, 1.48, 1.70, 1.87], A=[0.828, 0.842, 0.838, 0.835, 0.832, 0.810, 0.700], B=[0.710, 0.724, 0.722, 0.722, 0.715, 0.680, 0.575],
+              C=[0.012] * 7, N=[6.0, 6.0, 5.4, 4.8, 4.0, 3.6, 3.2], ile=2)
+Z_DOL = dict(Y=[0.455, 0.474, 0.582, 0.640, 0.690, 0.780, 0.880], A=[0.900, 0.915, 0.876, 0.835, 0.800, 0.790, 0.760], B=[0.850, 0.865, 0.826, 0.780, 0.705, 0.690, 0.650],
+             C=[-0.012] * 7, N=[4.2, 4.2, 4.7, 5.2, 6.0, 6.0, 6.0], ile=2)
+
+
+def _szlak(S, ob, y, h, od, do, ile, okresy, wys=0.004, amp=0.52):
+    """Dwie złote lamówki i złota fala na niebieskim szlaku (sam szlak = ton bryły między y − h i y + h): ob = `Obwod`,
+    od–do w ułamkach obwodu."""
+    L = [ob.L * (od + (do - od) * i / (ile - 1.0)) for i in range(ile)]
+    cz = [loft(S, [ob.punkt(s, wys, y + e * h) for s in L], 0.025, 0.032, "y", n=2.4, segm=5, szer=(0, 1, 0), konce=SZP, bez_decymacji=True,
+               tony=[{"ny": [0.35, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.35], "ton": "yd"}]) for e in (1, -1)]
+    cz.append(fala_zlota(S, lambda u, v: ob.punkt(ob.L * u, wys + 0.012, y + v), od + 0.01, do - 0.01, okresy, h * amp))
+    return cz
+
+
+def _kieszen(S, O, x, y, a, b, ziola, pochyl):
+    """Naszyta kieszeń ze złotym brzegiem i wystającymi ziołami: ziola = [(dx −1…1, długość, True = rozmaryn / False = liście)]."""
+    p = _przod(O, x, y)
+    n = _jedn(_rozn(_przod(O, x, y, 0.1), p))
+    cz = []
+    for i, (dx, dl, rodzaj) in enumerate(ziola):
+        q = _przod(O, x + dx * a, y + b * 0.55, 0.045 + 0.012 * (i % 2))
+        if rodzaj:
+            cz += ziolo(S, q, dl, pochyl + dx * 0.45)
+        else:
+            for k, f in ((0.0, 1.0), (0.62, 0.86), (-0.62, 0.86)):
+                cz.append(platek(S, _dod(q, (0, dl * 0.25, 0)), (k + pochyl, 1.0, 0.05), (0, 0.1, 1), dl * 0.80 * f, dl * 0.21, 0.020, LISCIE))
+            cz.append(loft(S, [q, _dod(q, (0, dl * 0.35, 0))], 0.014, 0.014, "ld", n=2.0, segm=4, konce=SZP, bez_decymacji=True))
+    pl, na = plyta(S, _dod(p, n, 0.006), n, (0, 1, 0), a, b, 0.076, ("ak", "aj", "ad", "ad"), segm=12, n=4.6, wierzch=0.90)
+    cz.append(pl)
+    cz.append(pasek(S, [na(u, 0.86, -0.012) for u in (-1.02, 0.0, 1.02)], na.gora, 0.030, 0.034, ZLOTO, segm=6, n=2.6))
+    return cz
+
+
+def zielarka_klata():
+    """Szata zielarki: stójka i pelerynka w niebieskim szlaku ze złotą falą, złoty romb z klejnotem, rozcięcie z niebieską
+    podszewką, cztery kieszenie z ziołami, szeroki rękaw ze szlakiem, rąbek ze szlakiem."""
+    S, SD, SG, SR = "Klata", "Szata_Dol", "Rekaw_Gora", "Rekaw"
+    O, D = Oslona(**Z_GORA), Oslona(**Z_DOL)
+    O.ys, D.ys = list(O.Y), list(D.Y)
+    JC = [{"ny": [0.45, 1.01], "ton": "aj"}, {"ny": [-1.01, -0.5], "ton": "ad"}]
+    cz = [O.bryla(S, "a", JC, segm=26, konce=SZP), D.bryla(SD, "a", JC + [{"y": [0.475, 0.581], "ton": "b"}, {"ny": [-1.01, -0.6], "ton": "c"}], segm=26, konce=SZP)]
+
+    def brzeg(y):
+        return 0.050 + 0.165 * (max(0.0, 1.48 - y) / 1.03) ** 1.1
+    for siatka, Q, ys in ((S, O, (1.50, 1.28, 1.05, 0.87)), (SD, D, (0.70, 0.62, 0.55, 0.462))):
+        cz.append(loft(siatka, [_przod(Q, 0.0, y, 0.004) for y in ys], [brzeg(y) for y in ys], 0.018, "bd", n=4.0, segm=8, szer=(1, 0, 0), konce=SZP, bez_decymacji=True))
+        for x in (-0.45, 0.35):                                      # fałdy niebieskiej podszewki
+            cz.append(loft(siatka, [_przod(Q, brzeg(y) * x, y, 0.016) for y in ys], [0.012] * 3 + [0.030], 0.016, "b", n=2.4, segm=5, szer=(1, 0, 0), konce=SZP, bez_decymacji=True))
+        for zn in (1, -1):
+            cz.append(loft(siatka, [_przod(Q, (brzeg(y) + 0.028) * zn, y, 0.018) for y in ys], 0.038, 0.036, "y", n=3.0, segm=8, szer=(1, 0, 0), konce=SZP, bez_decymacji=True,
+                           tony=[{"kat": [0, 46] if zn > 0 else [134, 180], "ton": "yd"}, {"kat": [90, 134] if zn > 0 else [46, 90], "ton": "yj"}]))
+    # rąbek ze szlakiem, fałdy dołu i pleców
+    ob = Obwod(D, 0.528)
+    cz += _szlak(SD, ob, 0.528, 0.054, 0.545, 1.455, 27, 9)
+    for kat in (318, 222, 62, 118):
+        cz.append(loft(SD, [_na(D, kat, y, w)[0] for y, w in ((0.700, 0.0), (0.640, 0.012), (0.590, 0.016))], [0.020, 0.045, 0.060], [0.010, 0.022, 0.026], "aj" if kat in (222, 160, 118) else "ad", n=2.0,
+                       segm=6, szer=(1, 0, 0) if kat not in (20, 160) else (0, 0, 1), konce=SZP, bez_decymacji=True))
+    for kat, y0, y1, t in ((64, 1.50, 0.90, "aj"), (116, 1.50, 0.90, "ad"), (90, 1.55, 0.90, "ad")):
+        cz.append(loft(S, [_na(O, kat, y0 + (y1 - y0) * u, 0.004)[0] for u in (0.0, 0.5, 1.0)], [0.012, 0.030, 0.040], [0.008, 0.018, 0.022], t, n=2.0, segm=6, szer=(1, 0, 0), konce=SZP,
+                       bez_decymacji=True))
+    # kieszenie z ziołami
+    for zn in (1, -1):
+        cz += _kieszen(S, O, 0.385 * zn, 1.255, 0.120, 0.090, ((-0.35, 0.190, True), (0.40, 0.165, True)) if zn > 0 else ((0.05, 0.200, False),), 0.05 * zn)
+        cz += _kieszen(S, O, 0.585 * zn, 0.990, 0.148, 0.095, ((-0.50, 0.185, True), (0.45, 0.170, True)) if zn < 0 else ((-0.25, 0.200, False), (0.55, 0.170, True)), 0.0)
+    # pelerynka: niebieski szlak wokół barków
+    kr = po_lamanej([(0.045, 1.500, 0.895), (0.32, 1.585, 0.915), (0.66, 1.690, 0.830), (0.93, 1.765, 0.520), (1.03, 1.790, 0.08), (0.975, 1.795, -0.42), (0.74, 1.795, -0.76),
+                     (0.38, 1.795, -0.885), (0.0, 1.795, -0.90)])
+    ILE = 13
+    PT = [i / (ILE - 1.0) for i in range(ILE)]
+    hh = [0.075 + 0.050 * min(1.0, u / 0.25) for u in PT]
+
+    def cape(u, v, wys=0.0, zn=1.0):
+        """v = −1 dół, 1 góra pelerynki; wierzch pochylony do środka."""
+        p, t = kr(u), _jedn(_rozn(kr(min(1.0, u + 0.01)), kr(max(0.0, u - 0.01))))
+        n = _jedn((-t[2], 0.0, t[0]))
+        n = n if _sk(n, (p[0], 0, p[2])) > 0 else tuple(-w for w in n)
+        h = (0.075 + 0.050 * min(1.0, u / 0.25)) * v
+        q = _dod(_dod(p, (0, 1, 0), h * 0.93), n, -0.37 * h + wys)
+        return (q[0] * zn, q[1], q[2])
+    for zn in (1, -1):
+        cz.append(loft(S, [cape(u, 0.0, 0.0, zn) for u in PT], hh, 0.050, "b", n=4.0, segm=8, szer=(0, 0.93, -0.37), konce=SZP, bez_decymacji=True,
+                       tony=[{"ny": [0.55, 1.01], "ton": "bj"}, {"ny": [-1.01, -0.6], "ton": "bd"}]))
+        for v in (1.0, -1.0):
+            cz.append(loft(S, [cape(u, v, 0.012, zn) for u in PT], 0.030, 0.044, "y", n=2.4, segm=5, szer=(0, 1, 0), konce=SZP, bez_decymacji=True,
+                           tony=[{"ny": [0.35, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.35], "ton": "yd"}]))
+        cz.append(fala_zlota(S, lambda u, v: cape(u, v, 0.056, zn), 0.10, 0.985, 5, 0.50, r=0.015))    # noqa: B023
+    cz += _kolnierz(S, [(0.085, 1.620, 0.830), (0.30, 1.700, 0.865), (0.62, 1.780, 0.815), (0.87, 1.845, 0.52), (0.95, 1.875, 0.08), (0.90, 1.885, -0.38), (0.68, 1.885, -0.69),
+                        (0.36, 1.885, -0.80), (0.0, 1.885, -0.815)], 0.055, 0.115, 0.055, ("a", "aj", "ad", "y", "yj"), ile=11)
+    # klamra: złoty romb z niebieskim klejnotem
+    K = (0.0, 1.490, 0.955)
+    cz.append(plyta(S, K, (0, 0.10, 1), (0, 1, 0), 0.125, 0.185, 0.060, ("y", "yj", "yd", "yd"), segm=4, n=2.0, wierzch=0.80)[0])
+    cz.append(plyta(S, _dod(K, (0, 0.10, 1), 0.050), (0, 0.10, 1), (0, 1, 0), 0.078, 0.120, 0.055, ("bj", "bj", "bd", "bd"), segm=4, n=2.0, wierzch=0.52)[0])
+    # rękawy: bark, szeroki dół ze szlakiem i ciemnym wnętrzem
+    G = OslonaX(0.86, Y=[1.38, 1.40, 1.62, 1.80, 1.90], A=[0.340, 0.365, 0.360, 0.335, 0.24], B=[0.340, 0.365, 0.360, 0.335, 0.24], C=[0.0] * 5, N=[2.6] * 5, ile=2)
+    G.ys = list(G.Y)
+    cz.append(G.bryla(SG, "a", JC + [{"kat": [30, 80], "ny": [-0.3, 0.45], "ton": "ad"}], segm=18, konce=SZP))
+    L = OslonaX(0.86, Y=[1.095, 1.118, 1.242, 1.330, 1.480, 1.500], A=[0.375, 0.405, 0.384, 0.365, 0.345, 0.28], B=[0.375, 0.405, 0.384, 0.365, 0.345, 0.28], C=[0.0] * 6, N=[2.6] * 6, ile=2)
+    L.ys = list(L.Y)
+    cz.append(L.bryla(SR, "a", JC + [{"y": [1.119, 1.241], "ton": "b"}, {"ny": [-1.01, -0.8], "ton": "c"}], segm=18, konce=SZP))
+    cz += _szlak(SR, Obwod(L, 1.180), 1.180, 0.062, 0.0, 1.0, 19, 5)
+    return Z_.rzecz("klata", "Szata z Kieszeniami na Zioła", "Alpine Herbalist Pocket Robe", _pole(1),
+                    {S: _s("UpperTorso", 5000), SD: _s("LowerTorso", 1600), SG: _s("LeftUpperArm", 500, para="x"), SR: _s("LeftLowerArm", 1000, para="x")}, cz, {}, {}, None, **KLATA_KW)
+
+
+def zielarka_rekawice():
+    """Skórzane rękawice ogrodniczki: zielona łatka na wierzchu dłoni i na mankiecie, zielone czubki kciuków, niebieska
+    wstążka w nadgarstku z węzłem i czterema listkami."""
+    S = "Rekawica"
+    O = OslonaX(RX, Y=[0.57, 0.66, 0.80, 0.90, 0.965, 1.02, 1.09, 1.105, 1.150, 1.165, 1.18], A=[0.22, 0.318, 0.348, 0.328, 0.300, 0.305, 0.325, 0.340, 0.340, 0.31, 0.20],
+                B=[0.22, 0.303, 0.333, 0.318, 0.295, 0.300, 0.320, 0.335, 0.335, 0.31, 0.20], C=[0.0] * 11, N=[2.6] * 11, ile=2)
+    O.ys = list(O.Y)
+    cz = [O.bryla(S, "g", [{"kat": [195, 225], "ton": "gj"}, {"kat": [315, 345], "ton": "gd"}, {"y": [1.092, 1.16], "ton": "gd"}, {"ny": [0.4, 1.01], "ton": "gd"}], segm=18, konce=SZP)]
+    for dx, r, y, z in ((-0.205, 0.145, 0.680, 0.190), (0.0, 0.158, 0.655, 0.225), (0.205, 0.145, 0.680, 0.190)):
+        p, sk = (RX + dx, y, z), (0.98, 1.34, 1.05)
+        cz.append(klebek(S, p, r, ("gj", "g", "g", "gd"), sk, segm=12, n=7))
+        cz.append(blask(S, _dod(p, (-r * 0.34, r * 0.10, r * 0.97)), (-0.32, 0.08, 1), 0.028, 0.055, "l", obrot=-10, gr=0.008, segm=7))
+    for zn in (1, -1):
+        cz.append(klebek(S, (RX + 0.330 * zn, 0.80, 0.07), 0.134, ("gj", "g", "l", "ld"), (0.82, 1.24, 1.0), segm=10, n=7, progi=(0.62, -0.10, -0.60)))
+    # łatki
+    for x, y, a, b, w in ((-0.02, 0.885, 0.155, 0.080, 2.8), (-0.03, 1.125, 0.190, 0.034, 4.0)):
+        p = _przod(O, RX + x, y)
+        cz.append(plyta(S, p, _rozn(_przod(O, RX + x, y, 0.1), p), (0, 1, 0), a, b, 0.045, ("l", "lj", "ld", "ld"), segm=10, n=w, wierzch=0.88)[0])
+    # wstążka, węzeł i listki
+    cz.append(_pas_po(S, O, 1.035, 19, 0.046, 0.030, 0.014, "b", [{"ny": [0.4, 1.01], "ton": "bj"}, {"ny": [-1.01, -0.4], "ton": "bd"}], n=2.6))
+    p = _przod(O, RX + 0.120, 1.030, 0.050)
+    for k, dl in ((150, 0.150), (82, 0.185), (15, 0.170), (-58, 0.180)):
+        d = (math.cos(math.radians(k)), math.sin(math.radians(k)), 0.10)
+        cz.append(platek(S, _dod(p, (0, 0, 0.005)), d, (0.15, 0.1, 1), dl, 0.062, 0.020, LISCIE, od=0.025, unies=0.12))
+    cz.append(klebek(S, _dod(p, (0, 0, 0.020)), 0.058, ("bj", "b", "b", "bd"), (1.15, 0.95, 0.85), segm=8, n=5))
+    return Z_.rzecz("rekawice", "Rękawice Ogrodniczki", "Alpine Herbalist Garden Gloves", _pole(2), {S: _s("LeftHand", 2300, para="x")}, cz, {}, {}, None, zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def zielarka_pas():
+    """Pas z trzech splotów liny z węzłem i dwoma postrzępionymi końcami; na nim wiklinowy koszyk z kwiatami (kołysze się)."""
+    S, SK = "Pas", "Koszyk"
+    Y0, YS, Y1 = 0.665, 0.77, 0.875
+    CZ = SZ.Pas.CZ
+    A = 0.900
+    cz = [loft(S, [(0, y, CZ) for y in (Y0, Y0 + 0.020, Y1 - 0.020, Y1)], [A - 0.045, A - 0.028, A - 0.028, A - 0.045], [A - 0.157, A - 0.140, A - 0.140, A - 0.157], "hd", n=6.0, segm=16,
+               szer=(1, 0, 0), konce=SZP, bez_decymacji=True)]
+    ob = Obwod(Oslona([0.6, 0.77, 0.95], [A - 0.010] * 3, [A - 0.122] * 3, [CZ] * 3, [6.0] * 3, ile=3), YS)
+    s0 = ob.L / 2.0
+    LINA = ("h", "hj", "hd")
+    for j in range(3):                                               # równe odcinki po obwodzie = równy skręt także na płaskim przodzie
+        cz.append(sznur(S, [ob.punkt(ob.L * (i / 33.0 + 0.008 * j), -0.012, YS + 0.069 * (j - 1)) for i in range(34)], 0.044, tony=LINA, segm=4, szer=(0, 0.7, 0.7)))
+    # węzeł na prawym biodrze i dwa końce
+    p = ob.punkt(s0 - 0.330, 0.070, YS + 0.010)
+    for dx in (-0.030, 0.034):
+        pts = [_dod(p, (dx + 0.02 * math.sin(k), 0.121 * math.cos(k), 0.055 * math.sin(k) - 0.005)) for k in [math.pi * i / 6.0 for i in range(7)]]
+        cz.append(sznur(S, pts, 0.034, tony=LINA, segm=5, szer=(1, 0, 0)))
+    cz.append(klebek(S, _dod(p, (0, -0.035, 0.030)), 0.074, ("hj", "h", "h", "hd"), (1.25, 0.80, 0.85), segm=8, n=5))
+    for dx, dl, w in ((-0.105, 0.335, -0.02), (0.075, 0.385, 0.02)):
+        pts = [_dod(p, (dx * (0.15 + 0.85 * min(1.0, u * 1.6)) + w * u, -0.05 - dl * u, 0.022 + 0.050 * math.sin(math.pi * min(1.0, u * 1.2)))) for u in [i / 8.0 for i in range(9)]]
+        cz.append(sznur(S, pts, 0.034, tony=LINA, segm=5, szer=(0, 0, 1)))
+        q = pts[-1]
+        cz.append(loft(S, [_dod(q, (0, 0.030, 0)), _dod(q, (0, 0.005, 0.002)), _dod(q, (0, -0.030, 0.002)), _dod(q, (0, -0.085, 0.006))], [0.030, 0.046, 0.030, 0.052], [0.030, 0.044, 0.028, 0.042], "h", n=2.0, segm=7, szer=(1, 0, 0),
+                       konce=SZP, bez_decymacji=True, tony=[{"kat": [51 * k, 51 * k + 52], "ton": "hj"} for k in (0, 2, 4)] + [{"ny": [-1.01, -0.8], "ton": "hd"}]))
+    # koszyk
+    KS = 1.15                                                        # skala koszyka i kwiatów
+    c = ob.punkt(s0 + 0.460, 0.275, Y0 - 0.115)
+    WY = [v * KS for v in (-0.215, -0.200, -0.135, -0.070, -0.005, 0.0)]
+    RR = [v * KS for v in (0.105, 0.128, 0.158, 0.184, 0.203, 0.180)]
+    MK = 14
+    kk = 360.0 / MK
+    plec = [{"ny": [-1.01, -0.8], "ton": "kd"}, {"ny": [0.8, 1.01], "ton": "ld"}]
+    for r in range(1, 4):
+        for k in range(MK):
+            if (k + r) % 2:
+                plec.append({"y": [c[1] + WY[r] + 0.003, c[1] + WY[r + 1] - 0.003], "kat": [kk * k + 0.1, kk * (k + 1) - 0.1], "ton": "kj" if k % 4 < 2 else "kd"})
+    cz.append(loft(SK, [_dod(c, (0, y, 0)) for y in WY], RR, [r * 0.90 for r in RR], "k", n=2.2, segm=MK, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=plec))
+    rim = [(c[0] + 0.205 * KS * math.cos(k), c[1] + 0.004, c[2] + 0.186 * KS * math.sin(k)) for k in [2 * math.pi * i / 13.0 for i in range(14)]]
+    cz.append(sznur(SK, rim, 0.032, tony=("k", "kj", "kd"), segm=5, szer=(0, 1, 0)))
+    pal = [(c[0] + 0.196 * KS * math.cos(k), c[1] + 0.005 + 0.300 * max(0.0, math.sin(k)) ** 0.9, c[2] - 0.055 * math.sin(k)) for k in [math.pi * i / 10.0 for i in range(11)]]
+    cz.append(sznur(SK, pal, 0.030, tony=("k", "kj", "kd"), segm=5, szer=(0, 0, 1)))
+    for x, y, z, r, t, n, o in ((-0.105, 0.075, 0.100, 0.092, ("e", "ej", "b"), (-0.45, 0.35, 1), 10), (0.030, 0.050, 0.150, 0.080, ("w", "w", "wd"), (0.05, 0.35, 1), 0),
+                                (0.125, 0.090, 0.090, 0.096, ("q", "qj", "qd"), (0.45, 0.40, 1), 30), (0.005, 0.150, 0.045, 0.092, ("p", "pj", "p"), (-0.05, 0.60, 1), 45),
+                                (0.125, 0.170, 0.000, 0.084, ("e", "ej", "b"), (0.5, 0.9, 0.8), 60)):
+        cz += kwiatek(SK, _dod(c, (x, y, z), KS), n, r * KS, t, obrot=o, srodek="qd" if t[0] == "q" else "q")
+    for x, y, z, d, dl in ((-0.165, 0.030, 0.090, (-1, 0.15, 0.35), 0.135), (0.170, 0.040, 0.085, (1, 0.20, 0.35), 0.135), (-0.040, 0.020, 0.165, (-0.4, -0.75, 0.55), 0.120)):
+        cz.append(platek(SK, _dod(c, (x, y, z), KS), d, (0, 0.6, 0.8), dl * KS, 0.052, 0.016, LISCIE))
+    siatki = {S: _s("LowerTorso", 1700), SK: dict(_s("LowerTorso", 1800), ruch=ZG.ruch((c[0], Y1 - 0.03, c[2] - 0.06), (0, 0, 1), kat=3.0, okres=2.8, bieg_kat=8.0, bieg_okres=0.62))}
+    return Z_.rzecz("pas", "Pas z Koszykiem", "Alpine Herbalist Flower Basket Belt", _pole(3), siatki, cz, {}, {}, None, glowna=S, okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+def zielarka_buty():
+    """Filcowe buty: gruby wywinięty brzeg, kołnierz z liści, haftowana gałązka, zielona lamówka, niebieska łata na pięcie
+    i zielona podeszwa."""
+    SG, SS = "But_Golen", "But_Stopa"
+    G = OslonaX(BX, Y=[0.15, 0.24, 0.34, 0.44, 0.50], A=[0.290, 0.275, 0.272, 0.280, 0.27], B=[0.290, 0.275, 0.272, 0.280, 0.27], C=[0.0] * 5, N=[2.8] * 5, ile=5)
+    cz = [G.bryla(SG, "f", [{"ny": [-1.01, -0.4], "ton": "fd"}, {"kat": [310, 350], "ton": "fd"}, {"kat": [195, 222], "ton": "fj"}, {"ny": [0.5, 1.01], "ton": "c"}], segm=18, konce=SZP)]
+    cz.append(_pas_po(SG, G, 0.468, 19, 0.044, 0.042, 0.016, "f", [{"ny": [0.35, 1.01], "ton": "fj"}, {"ny": [-1.01, -0.4], "ton": "fd"}], n=2.4))
+    for i in range(12):
+        p, n = _na(G, 360.0 * i / 12.0, 0.440, 0.022)
+        d = (n[0] * 0.42, -1.0, n[2] * 0.42)
+        cz.append(platek(SG, p, d, _dod(n, (0, 0.40, 0)), 0.165 if i % 2 else 0.145, 0.078, 0.020, LISCIE if i % 2 else ("a", "l", "ad"), unies=0.10))
+    # stopa z filcu, zielona podeszwa, łata, lamówka i gałązka
+    cz.append(loft(SS, [(BX, 0.170, -0.27), (BX, 0.190, -0.20), (BX, 0.215, 0.04), (BX, 0.205, 0.28), (BX, 0.180, 0.52), (BX, 0.160, 0.70), (BX, 0.145, 0.80)],
+                   [0.19, 0.268, 0.285, 0.298, 0.298, 0.245, 0.130], [0.060, 0.105, 0.135, 0.140, 0.135, 0.105, 0.055], "f", n=2.5, segm=16, szer=(1, 0, 0), konce=("szpic", "kopula"), kopula=0.5,
+                   bez_decymacji=True, tony=[{"ny": [0.70, 1.01], "ton": "fj"}, {"ny": [-1.01, 0.0], "ton": "fd"}]))
+    cz.append(loft(SS, [(BX, 0.062, z) for z in (-0.345, -0.30, 0.20, 0.52, 0.70, 0.80, 0.855)], [0.21, 0.278, 0.300, 0.314, 0.272, 0.195, 0.09], [0.044, 0.056, 0.056, 0.056, 0.056, 0.056, 0.044],
+                   "a", n=3.4, segm=10, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "aj"}, {"ny": [-1.01, -0.3], "ton": "ad"}]))
+    cz.append(kula(SS, (BX, 0.170, -0.190), 1.0, "b", skala=(0.284, 0.165, 0.165), segm=12, n=6, bez_decymacji=True, tony=[{"ny": [0.55, 1.01], "ton": "bj"}, {"ny": [-1.01, -0.1], "ton": "bd"}]))
+    wierzch = lambda x, z: (BX + x, 0.350 - 0.095 * (abs(x) / 0.28) ** 2.4 - 0.075 * max(0.0, z - 0.30), z)     # noqa: E731
+    pts = [(BX + 0.288, 0.120, 0.02), (BX + 0.292, 0.205, 0.115), wierzch(0.205, 0.235), wierzch(0.10, 0.345), wierzch(0.0, 0.385), wierzch(-0.10, 0.345), wierzch(-0.205, 0.235),
+           (BX - 0.292, 0.205, 0.115), (BX - 0.288, 0.120, 0.02)]
+    cz.append(loft(SS, pts, 0.026, 0.026, "l", n=2.2, segm=6, szer=(0, 0, 1), konce=SZP, ile=17, bez_decymacji=True, tony=[{"ny": [0.35, 1.01], "ton": "lj"}, {"ny": [-1.01, -0.4], "ton": "ld"}]))
+    # haft na nosku: zielona gałązka z kolorowymi listkami
+    luk = [_dod(wierzch(0.17 - 0.34 * u, 0.50 + 0.10 * math.sin(math.pi * u)), (0, 0.004, 0)) for u in [i / 6.0 for i in range(7)]]
+    cz.append(loft(SS, luk, 0.012, 0.014, "ld", n=2.0, segm=5, szer=(0, 0, 1), konce=SZP, bez_decymacji=True))
+    for u, zn, t in ((0.12, 1, LISCIE), (0.30, -1, NIEB), (0.50, 1, ("p", "pj", "p")), (0.70, -1, LISCIE), (0.88, 1, NIEB)):
+        q = _dod(wierzch(0.17 - 0.34 * u, 0.50 + 0.10 * math.sin(math.pi * u)), (0, 0.004, 0))
+        cz.append(platek(SS, q, (0.35 * (0.5 - u), 0.0, 1.0 * zn), (0, 1, 0.12), 0.092, 0.034, 0.016, t, od=0.008, segm=5))
+    return Z_.rzecz("buty", "Buty z Filcu", "Alpine Herbalist Felt Boots", _pole(4), {SG: _s("LeftLowerLeg", 1500, para="x"), SS: _s("LeftFoot", 1500, para="x")}, cz, {}, {}, None,
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def zielarka():
+    return Z_.zestaw("Mag, Góry", [zielarka_helm(), zielarka_klata(), zielarka_rekawice(), zielarka_pas(), zielarka_buty()])
+
+
+RZADKIE = {"gory_rzadki_ratownik": ratownik, "gory_rzadki_wspinacz": wspinacz, "gory_rzadki_zielarka": zielarka}
 
 
 def zarejestruj(zg=None):
