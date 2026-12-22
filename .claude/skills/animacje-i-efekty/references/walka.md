@@ -1,0 +1,91 @@
+# Efekty walki: zamach, pocisk, trafienie, zatrzymanie klatki, kamera
+
+Zebrane 22.12.2026 przy pilocie trzech umiejętności (Mighty Slash, Poison Arrow, Fireball). Źródła: [zrodla.md](zrodla.md).
+Kod: `swiat/test_walki2/zrodla/ScenkiWalki.luau` (duże efekty), `Choreografie.luau` (dane), `OdtwarzaczWalki2.luau` (czas, kamera).
+
+## Jedna umiejętność = jedna scenka z trzema fazami
+| Faza | Co się dzieje | Wielkość |
+|---|---|---|
+| `start` | kształty lecą **do środka**, na ostrze, grot albo kostur; coraz gęściej | mała |
+| `wypuszczenie` | kształty lecą **na zewnątrz**: 2 pierścienie, krótki obłok (pociski) | średnia, zawsze mniejsza niż trafienie |
+| `trafienie` | jasny rdzeń → duży kształt → drobiazgi → ślad na ziemi | największa |
+
+- Każda umiejętność ma **jeden kształt, który pamięta gracz** (wielki sierp, bańka-czaszka, wieniec ognia). Reszta go wspiera.
+- Drugorzędne rzeczy (odłamki, dym, druga fala) ruszają 0,03–0,08 s po uderzeniu. Wszystko naraz zlewa się w plamę.
+- Skala idzie od celu (`k.s`), miejsce od **powierzchni** celu (`punktCiosu`). Punkt `Piers` dużego potwora leży na karku.
+
+## Przepisy
+- **Zamach.** Smuga za ostrzem (`Trail`) tylko powtarza ruch broni i z boku bywa kreską. Duży zamach to siatka z segmentów w trzech warstwach (ciemny brzeg, kolor, jasny rdzeń), rosnąca przed ostrzem. Płaszczyznę łuku przechyl ku kamerze. Ogon dogania głowę, a całość leci kawałek za cel i cienieje.
+- **Pocisk.** Jasna głowa, półprzezroczysty płaszcz, wirujące ogony i ślad, który sam gaśnie. Dwa kontrastowe kolory, żeby nie zginął na tle krainy (zielona strzała na zielonym lesie była niewidoczna: pomógł fiolet).
+- **Trafienie.** Komiksowe kłęby to kule, które pęcznieją przez pierwsze 22% życia, a potem **kurczą się do zera**, zamiast robić się przezroczyste. Kolor schodzi po palecie. Kłęby lecą na boki, żeby sylwetka celu szybko się odsłoniła.
+- **Ziemia.** Pęknięcia, kałuża albo osmalenie trwają ok. 1 s po ciosie i mówią, że cios miał ciężar.
+- **Światło.** Najwyżej jedna lampka, zasięg do ok. 12, jasność do ok. 2, gaśnie w 0,35 s. Zasięg 14 i jasność 3 barwiły całego potwora.
+
+## Palety (od światła do cienia)
+- ogień: krem `#FFF6C8` → żółty `#FFD028` → pomarańcz `#FF8A1A` → czerwień `#F0402A` → śliwka `#6B2A52`
+- trucizna: `#E6FF7A` → limonka `#8CEB22` → zieleń `#3DB53A` + fiolet `#7A35D8`
+- stal: krem `#FFF4D6` → złoto `#FFC02E` → czerwień `#F0442E` → bordo `#9C1F3C`
+- Cień nigdy nie jest szary ani czarny, tylko śliwkowy albo fioletowy.
+
+## Materiał robi połowę koloru (sprawdzone na filmach)
+- **Neon wybiela.** Jasny kolor na Neon w dziennym świetle gry jest po prostu biały. Na Neon dawaj o ton ciemniejszą barwę: wychodzi płaski, komiksowy kolor. Blade odcienie rób na `SmoothPlastic`.
+- **Kule na SmoothPlastic wyglądają jak balony**, bo mają połysk. Dobre dla baniek i śniegu, złe dla ognia.
+- **Ciemna czerwień wygląda jak krew.** Dym po ogniu ma być śliwkowy, krwawienie malinowe.
+- **Pierścień z ukośną kreską to znak zakazu.** Przy cięciu nie dawaj pierścienia przodem do kamery.
+
+## Statusy na postaci (Burn, Poison, Stun…)
+- Status to jeden przedmiot, który tłumaczy efekt: płomyki, bańki, krążące kurczaczki, płatki szronu, krople, pęknięta tarcza, głazy, kopuła, celownik.
+- Trzy chwile: **nałożenie** (duży puls od razu, żeby gracz zauważył), **trwanie** (spokojnie, do ok. 20 brył), **tyknięcie** (puls razem z liczbą obrażeń).
+- Wokół tułowia zostaw miejsce na twarz. Kurczaczki i korony ustawiaj od wysokości **głowy** (`nadGlowa()`), nie od wysokości modelu.
+- Ruch licz od czasu (`d`), nie od klatki, inaczej przy 30 klatkach wszystko zwalnia.
+
+## Nowy potwór w kilka minut
+- Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.
+- Klienci krain kopiują ogólny wpis umiejętności. Potwór z własnym pociskiem, wybuchem albo aurą **nie dziedziczy** scenki ogólnej, dopóki nie ma wpisu w `SCENKI_AKTORA`.
+- Film każdej umiejętności: zestawy `las`, `bagno`, `dzungla`, `pustynia`, `gory`, `zwykle` w `film_umiejetnosci.py`.
+
+## Zatrzymanie klatki
+| Cios | Wartości startowe ze źródeł | U nas |
+|---|---|---|
+| słaby | 0–0,03 s | bez zatrzymania |
+| mocny | 0,05–0,08 s | 0,06–0,09 s (`stop` w Choreografie) |
+| krytyk | 0,1–0,15 s | już ma zwolnienie, więc bez `stop` |
+
+- Stoją **obie** strony i cały efekt. Dlatego efekty z brył krokuje `fx:krok(d)` w czasie sceny. `ParticleEmitter` i `Trail` biegną w czasie rzeczywistym i nie zatrzymają się.
+- Scena oddaje stracony czas zaraz potem (×1,25), więc tura trwa tyle samo.
+- Przy tempie ×2–×4 zatrzymanie jest krótsze (czas / tempo).
+
+## Wnioski z serii krain (22.12.2026)
+- Pierścień przodem do kamery leży w cieniu: na `SmoothPlastic` wychodzi oliwkowy i brudny. Daj `Neon` w ciemnym bursztynie (`#F08A12`). Pierścień na ziemi może być gładki.
+- Promieniste smugi zaczynaj z dala od środka. Tuż przy środku przez jedną klatkę wyglądają jak kolczasta gwiazdka.
+- Efekt ma być ciemniejszy albo wyraźnie bardziej nasycony niż tło krainy. Na jasnej Pustyni jasny piasek i płyty w kolorze ciała znikały.
+- Skalę licz od większej z postaci. Efekt liczony tylko od małego kota ginął przy Strażnikach, bo kamera stoi wtedy daleko.
+- Aktor z własnym pociskiem albo aurą potrzebuje wpisu w `Choreografie.SCENKI_AKTORA`. Bez wpisu nie dostaje scenki ogólnej (celowo).
+- Pasywka: krótka scenka `pasywka_<id>` (ok. 0,7 s) na starcie walki, najwyżej trzy po kolei co 0,3 s, żeby skończyły się przed pierwszym ciosem.
+
+## Kamera i błysk
+- Drżenie: gładki szum (`math.noise`, ok. 24 na sekundę), nie losowanie co klatkę. Siła maleje w ok. 0,15–0,3 s.
+- `GuiService.ReducedMotionEnabled` wyłącza zatrzymanie klatki, drżenie i ruch kamery.
+- Błysk celu: `Highlight` na samym trafionym, 0,08–0,12 s, w kolorze efektu. Nie błyskaj całym ekranem i nie powtarzaj błysków szybko po sobie (ryzyko dla osób wrażliwych na światło).
+
+## Budżet na telefon
+- Bryły z puli (`wez` / `oddaj`), bez cieni i kolizji. Na szczycie trafienia do ok. 90–100 brył, w pozostałych fazach do ok. 60. Test pilnuje granicy 130.
+- `Transparency` między 0 i 1 kosztuje najwięcej, bo warstwy się nakładają. Wolimy pełny kolor i kurczenie.
+- Liczby obrażeń i paski życia muszą zostać czytelne: efekt nie wchodzi nad głowę celu dłużej niż na chwilę.
+
+## Jak pracować
+```
+python -B swiat/test_walki2/testy/test_efektow.py                       # koniec efektu, pula, szczyt brył (bez Studio)
+python -B swiat/test_walki2/testy/film_umiejetnosci.py <folder poza repo> pilot --znak proba --goraco
+```
+- `--goraco` gra wersję z plików na dysku tylko w tej sesji Play, bez wdrażania do wspólnego miejsca.
+- Oglądaj arkusz klatek, nie tylko film: tam widać zasłoniętego potwora i zły kąt sierpa.
+- Film „przed” nagraj, zanim cokolwiek wdrożysz.
+- Interpreter testów nie zna minusa przed wektorem: pisz `v * -1`.
+
+## Zanim powiesz „gotowe”
+- [ ] Na arkuszu klatek da się nazwać umiejętność bez podpisu.
+- [ ] W chwili trafienia widać sylwetkę celu, a po 0,3 s także jego twarz.
+- [ ] Działa unik (efekt mija cel), blok, krytyk i tempo ×4.
+- [ ] Czasy tur i obrażenia są te same co przedtem (`test_odtwarzacza.py`).
+- [ ] Efekt widać na tle każdej krainy, w której gra.

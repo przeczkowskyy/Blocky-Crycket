@@ -73,6 +73,7 @@ local U = require(moduly:WaitForChild("Ustawienia"))
 local Aktorzy = require(moduly:WaitForChild("Aktorzy"))
 local Ch = require(moduly:WaitForChild("Choreografie"))
 local Efekty3D = require(moduly:WaitForChild("Efekty3D"))
+require(moduly:WaitForChild("ScenkiWalki")).zarejestruj(Efekty3D) -- duże efekty umiejętności (22.12.2026)
 local Interfejs = require(moduly:WaitForChild("InterfejsWalki2"))
 local Dziennik = require(moduly:WaitForChild("Dziennik"))
 local Dane = require(moduly:WaitForChild("Walka"):WaitForChild("Dane"))
@@ -643,6 +644,8 @@ function Sesja:poprosSerwer()
 			self.pomijanie = if odpowiedz.pomijanie == true then true elseif odpowiedz.pomijanie == false then false else nil
 			-- pasywki stron z serwera (tylko do zapowiedzi; liczby i tak są w dzienniku)
 			self.pasywkiStron = if type(odpowiedz.pasywki) == "table" then odpowiedz.pasywki else nil
+			-- 22.12.2026: walki krain podają same id umiejętności ze slotów gracza — tylko do efektu pasywek na starcie
+			self.umiejetnosciGracza = if type(odpowiedz.umiejetnosciGracza) == "table" then odpowiedz.umiejetnosciGracza else nil
 			return walka
 		elseif (powod == "za_szybko" or powod == "walka_trwa") and ponowZa and ponowZa <= 3 then
 			task.wait(math.clamp(ponowZa, 0.1, 3) + 0.05)
@@ -1099,6 +1102,28 @@ end
 ------------------------------------------------------------------ plan: zdarzenia, tury, efekty, ujęcia, zwolnienia
 local ATAKI = { cios = true, krytyk = true, blok = true, unik = true }
 
+-- scenka aktora z własnym wyglądem (Choreografie.SCENKI_AKTORA); bez wpisu taki aktor nie dziedziczy scenki ogólnej
+Sesja.wpisyZeScenka = {}
+function Sesja.zeScenka(klucz: string, um: string, w)
+	local gotowy = Sesja.wpisyZeScenka[w]
+	if gotowy then
+		return gotowy
+	end
+	local sa = Ch.SCENKI_AKTORA and Ch.SCENKI_AKTORA[klucz]
+	local sc = sa and sa[um]
+	local og = Ch.UMIEJETNOSCI[um]
+	local wynik = w
+	if sc or (og and w.scenka and (w.pocisk ~= og.pocisk or w.wybuch ~= og.wybuch or w.aura ~= og.aura)) then
+		wynik = table.clone(w)
+		wynik.scenka, wynik.stop = nil, nil
+		for n, v in sc or {} do
+			wynik[n] = v
+		end
+	end
+	Sesja.wpisyZeScenka[w] = wynik
+	return wynik
+end
+
 function Sesja:wpisChoreo(z, klucz: string)
 	-- D-222: rodzaj broni w łapie atakującego (proca i łuk strzelają z miejsca — Choreografie.ATAK_BRONI)
 	local aktor = self.aktorzy and self.aktorzy[z.kto]
@@ -1109,6 +1134,9 @@ function Sesja:wpisChoreo(z, klucz: string)
 		local wa = Ch.UMIEJETNOSCI_AKTORA and Ch.UMIEJETNOSCI_AKTORA[klucz]
 		local wb = rodzaj and Ch.UMIEJETNOSCI_BRONI and Ch.UMIEJETNOSCI_BRONI[rodzaj]
 		local w = (wa and wa[z.umiejetnosc]) or (wb and wb[z.umiejetnosc]) or Ch.UMIEJETNOSCI[z.umiejetnosc]
+		if w and wa and w == wa[z.umiejetnosc] then
+			w = Sesja.zeScenka(klucz, z.umiejetnosc, w)
+		end
 		if w then
 			return w, true
 		end
@@ -1530,6 +1558,9 @@ function Sesja:ozdobaEfektu(strona: string, id: string, umiejetnosc: string?, ak
 	o = self.fx:wyglad(wyglad, self.aktorzy[strona])
 	o.wyglad = wyglad
 	self.ozdoby[klucz] = o
+	if o.scenkowa and not self.pominieto then
+		o:puls() -- wejście statusu: ten sam ruch co przy tyknięciu (ScenkiWalki)
+	end
 	return o
 end
 
@@ -1629,6 +1660,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 	if z.typ == "unik" then
 		-- 28.11 (D-169): dymek po angielsku — unik przeciwnika to „MISS!” gracza, unik gracza „DODGE!”
 		self.ui:napis(glowa, if cel == "wrog" then "MISS!" else "DODGE!", "unik", nil, los:NextNumber(-7, 7), nil, cel)
+		self.fx:wybuch("unik_candy", D:cfZiemi().Position, s)
 		if wbud then
 			self:dzwiek("unik", los:NextNumber(0.95, 1.05))
 		end
@@ -1644,7 +1676,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		-- łuk odbicia przed punktem Bron (albo przed piersią) zwrócony do atakującego, iskry w tym samym miejscu
 		local tarcza = D:maKlip("blok") and D:punkt("Tarcza")
 		if tarcza then
-			self.fx:wybuch("blok", tarcza.Position, s)
+			self.fx:wybuch("blok_candy", tarcza.Position, s)
 		else
 			local bron = D:punkt("Bron")
 			local miejsce = if bron then bron.Position:Lerp(piers, 0.35) else piers
@@ -1652,7 +1684,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 			local kier = if doAtak.Magnitude > 0.01 then doAtak.Unit else D:cfZiemi().LookVector
 			local punkt = miejsce + kier * math.max(0.6, D.wpis.przod * 0.5)
 			self.fx:parada(punkt, kier, Color3.fromHex(Ch.BLOK.kolor), s)
-			self.fx:wybuch("blok", punkt, s)
+			self.fx:wybuch("blok_candy", punkt, s)
 			ev.parada = true
 		end
 		if wbud then
@@ -1664,7 +1696,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		if liczbaWidoczna then
 			self.ui:napis(glowa, "−" .. C.skrot(z.obrazenia), "krytykLiczba", nil, 4, kolorLiczby, cel)
 		end
-		self.fx:wybuch("krytyk", piers, s)
+		self.fx:wybuch("krytyk_candy", self:punktCiosu(ev), s)
 		-- agent Karola, 3.12 (swiat/efekty_broni): krytyk bronią z efektami — licznik EfektKrytyk na uchwycie
 		-- (klient efektów puszcza wybuch z Efekt_Orbita); smugę zamachu klient wykrywa sam
 		local napastnik = self.aktorzy[z.kto]
@@ -1690,8 +1722,12 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 			self.ui:napis(glowa, t, st, nil, los:NextNumber(-8, 8), nil, cel)
 		end
 		-- pocisk i efekt w klipie mają własny rozbłysk w miejscu trafienia (Choreo) — tu bez drugiego na piersi
-		if not (ev.styl == "w_klipie" and ev.choreo.wybuch) then
-			self.fx:wybuch(if ev.choreo and ev.choreo.wybuch and ev.styl ~= "pocisk" then ev.choreo.wybuch else "cios", piers, s)
+		if (not ev.scenkaTrafila or ev.choreo.zWybuchem) and not (ev.styl == "w_klipie" and ev.choreo.wybuch) then
+			if ev.choreo and ev.choreo.wybuch and ev.styl ~= "pocisk" then
+				self.fx:wybuch(ev.choreo.wybuch, piers, s)
+			elseif ev.styl ~= "pocisk" then -- pocisk ma swój rozbłysk w Choreo.pocisk (bez drugiego)
+				self.fx:wybuch("cios_candy", self:punktCiosu(ev), s)
+			end
 		end
 		local c = ev.choreo
 		if not wbud then
@@ -1709,11 +1745,11 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 	end
 	if z.pochloniete > 0 then
 		self.ui:napis(glowa, "SHIELD −" .. C.skrot(z.pochloniete), "efekt", nil, 3, Color3.fromHex("#9FE8FF"), cel)
-		self.fx:wybuch("tarcza", piers, s)
+		self.fx:wybuch("tarcza_candy", piers, s)
 	end
 	-- dodatki umiejętności
 	local c = ev.choreo
-	if c and z.typ ~= "unik" and z.typ ~= "blok" then
+	if c and z.typ ~= "unik" and z.typ ~= "blok" and not ev.scenkaTrafila then
 		if c.fala then
 			self.fx:fala(D:cfZiemi().Position + Vector3.new(0, 0.15, 0), Color3.fromHex(c.fala), math.max(3, D.wpis.wysokosc * 0.7))
 		end
@@ -1761,6 +1797,54 @@ function Sesja:wstrzas(sila: number)
 	self.wstrzasKam.wiek = 0
 end
 
+--[[ Scenki umiejętności (22.12.2026, Paweł: mocniejsze efekty): miejsce ciosu na powierzchni celu i kontekst dla
+	ScenkiWalki. Punkt Piers dużego potwora (Troll) leży na karku — cios kota ma błysnąć tam, gdzie sięga broń. ]]
+function Sesja:punktCiosu(ev): Vector3
+	if ev.punktTrafienia then
+		return ev.punktTrafienia
+	end
+	local z = ev.z
+	local A, D = self.aktorzy[z.kto], self.aktorzy[z.cel]
+	local a, b = A:cfZiemi().Position, D:cfZiemi().Position
+	local wys = math.clamp(A.wpis.wysokosc * 0.75, D.wpis.wysokosc * 0.3, D.wpis.wysokosc * 0.65)
+	local od, do_ = Vector3.new(a.X, b.Y + wys, a.Z), Vector3.new(b.X, b.Y + wys, b.Z)
+	if (do_ - od).Magnitude < 0.1 then
+		return do_
+	end
+	return self:powierzchnia(z.cel, od, do_) or do_
+end
+
+function Sesja:kontekst(ev, czas: number, od: Vector3?)
+	local z = ev.z
+	local A, D = self.aktorzy[z.kto], self.aktorzy[z.cel]
+	local v = (D:cfZiemi().Position - A:cfZiemi().Position) * Vector3.new(1, 0, 1)
+	return {
+		A = A, D = D, kier = if v.Magnitude > 0.05 then v.Unit else A:cfZiemi().LookVector, od = od, punkt = self:punktCiosu(ev),
+		ziemia = D:cfZiemi().Position,
+		-- wielkość od celu, ale cios wielkiego napastnika (Strażnik, Wąż) nie może być na kocie malutki: kamera stoi wtedy daleko
+		s = math.clamp(math.max(D.wpis.wysokosc, A.wpis.wysokosc * 0.72) / 5.5, 0.8, 1.5), krytyk = z.krytyk == true, unik = z.typ == "unik",
+		czas = czas, doskok = ev.tDoskoku or 0.3, wariant = ev.choreo and ev.choreo.wariant,
+	}
+end
+
+function Sesja:scenka(ev, faza: string, czas: number, od: Vector3?): boolean
+	local c = ev.choreo
+	if not c or not c.scenka or self.pominieto then
+		return false
+	end
+	return self.fx:scenka(c.scenka, faza, self:kontekst(ev, czas, od))
+end
+
+-- zatrzymanie klatki: scena staje na `czas` s (przy ×2–×4 krócej), potem biegnie ×1,25, aż odda ten czas — walka
+-- trwa tyle samo co w dzienniku. Nie przy krytyku i ciosie kończącym (tam scena i tak zwalnia).
+function Sesja:stopklatka(czas: number)
+	if self:zwolnienie(self.tau) < 0.9 or GuiService.ReducedMotionEnabled then
+		return
+	end
+	local c = czas / math.max(self.tempo or 1, 1)
+	self.stop = { stoi = c, oddaje = c * 0.94 / 0.25 }
+end
+
 ------------------------------------------------------------------ choreografie stylów (atak i umiejętność)
 local Choreo = {}
 
@@ -1785,6 +1869,11 @@ local function zaplanujAtak(self, ev, f_wypuszczenie)
 	self:zaplanujAkcje(t0 + ev.eStart, function(sp)
 		self:klip(A, ev.akcja, { predkosc = ev.predkosc, wydluz = ev.wydluz, odcinki = ev.odcinki }, sp)
 	end)
+	if ev.choreo and ev.choreo.scenka then
+		self:zaplanujAkcje(t0 + ev.eStart, function(sp)
+			self:scenka(ev, "start", math.max(0.05, (if f_wypuszczenie then ev.eRel else ev.eHit) - ev.eStart - sp))
+		end)
+	end
 	if ev.choreo and ev.choreo.smuga or z.krytyk then
 		local kolor = Color3.fromHex(if type(ev.choreo.smuga) == "string" then ev.choreo.smuga else "#FFF3B0")
 		self:zaplanujAkcje(t0 + math.max(ev.eStart, ev.eHit - 0.35), function()
@@ -1813,6 +1902,12 @@ local function zaplanujAtak(self, ev, f_wypuszczenie)
 		end
 	end
 	self:zaplanujAkcje(t0 + ev.eHit, function()
+		if z.typ ~= "unik" then
+			ev.scenkaTrafila = self:scenka(ev, "trafienie", 0)
+			if ev.choreo and ev.choreo.stop and not self.pominieto then
+				self:stopklatka(ev.choreo.stop)
+			end
+		end
 		self:skutekAtaku(ev, false)
 	end)
 end
@@ -1824,7 +1919,7 @@ end
 Choreo.skok = function(self, ev)
 	zaplanujAtak(self, ev, nil)
 	local D = self.aktorzy[ev.z.cel]
-	if ev.choreo.fala then
+	if ev.choreo.fala and not ev.choreo.scenka then
 		self:zaplanujAkcje(ev.t + ev.eHit, function()
 			self.fx:fala(D:cfZiemi().Position + Vector3.new(0, 0.15, 0), Color3.fromHex(ev.choreo.fala), 4)
 		end)
@@ -1846,9 +1941,10 @@ Choreo.pocisk = function(self, ev)
 		local piers = self:piers(z.cel)
 		local pow = self:powierzchnia(z.cel, start, piers) or piers
 		-- ile przed środkiem pocisku jest jego przód (grot strzały 2,1 studa; Efekty3D liczy z tego koniec lotu)
-		local strzala = nazwa == "strzala" or nazwa == "strzala_zwykla"
+		local strzala = nazwa == "strzala" or nazwa == "strzala_zwykla" or nazwa == "strzala_trujaca"
 		local przod = c.grot or (if strzala then 2.1 elseif nazwa == "lod" then 0.85 else 0.35)
 		ev.punktTrafienia = pow
+		self:scenka(ev, "wypuszczenie", ev.lot, start)
 		self.fx:pocisk(nazwa, start, pow, math.max(0.05, ev.lot - sp), {
 			luk = c.luk, chybiony = z.typ == "unik", grot = przod,
 			zostaw = if strzala and z.typ ~= "unik" then 0.75 else nil,
@@ -1856,15 +1952,15 @@ Choreo.pocisk = function(self, ev)
 				return D:cfZiemi()
 			end,
 		})
-		if c.wybuch and z.typ ~= "unik" then
+		if c.wybuch and (not c.scenka or c.zWybuchem) and z.typ ~= "unik" then
 			self:zaplanujAkcje(ev.t + ev.eHit, function()
 				local s = math.clamp(D.wpis.wysokosc / 5.5, 0.8, 1.8)
-				self.fx:wybuch(c.wybuch, pow:Lerp(self:piers(z.cel), 0.3), s)
+				self.fx:wybuch(c.wybuch, if string.find(c.wybuch, "_candy", 1, true) then pow else pow:Lerp(self:piers(z.cel), 0.3), s)
 			end)
 		end
 		if strzala then
 			self:dzwiek("strzal", 1.0)
-		elseif nazwa == "kamyk" or nazwa == "kamyk_trujacy" then
+		elseif nazwa == "kamyk" or nazwa == "kamyk_trujacy" or nazwa == "kamyk_trujacy_candy" then
 			self:dzwiek("strzal", 1.3) -- proca (D-222): ten sam świst, wyżej
 		elseif c.dzwiekWypuszczenia then
 			self:dzwiekZdarzenia(c.dzwiekWypuszczenia, "czar", 1.0) -- własny wygląd aktora: kłąb pyłku, plunięcie jadem
@@ -1881,10 +1977,11 @@ Choreo.chmura = function(self, ev)
 		local od = A:punkt("Pocisk")
 		local start = if od then od.Position else self:piers(z.kto)
 		local cel = self:piers(z.cel)
+		self:scenka(ev, "wypuszczenie", ev.lot, start)
 		self.fx:chmura(start, cel, math.max(0.05, ev.lot - sp), Color3.fromHex(ev.choreo.kolor or "#B07CFF"))
 		self:odcinekZdarzenia("zarodniki")
 	end)
-	if ev.choreo.wybuch and z.typ ~= "unik" then
+	if ev.choreo.wybuch and not ev.choreo.scenka and z.typ ~= "unik" then
 		self:zaplanujAkcje(ev.t + ev.eHit, function()
 			self.fx:wybuch(ev.choreo.wybuch, self:piers(z.cel), 1)
 		end)
@@ -1928,7 +2025,9 @@ Choreo.w_klipie = function(self, ev)
 			local cf = A:cfZiemi()
 			local p = if ev.zasiegEfektu then cf.Position + cf.LookVector * ev.zasiegEfektu + Vector3.new(0, 0.3, 0)
 				else self:piers(z.cel)
-			self.fx:wybuch(c.wybuch, p, s * (c.skalaWybuchu or 1))
+			if not c.scenka then
+				self.fx:wybuch(c.wybuch, p, s * (c.skalaWybuchu or 1))
+			end
 			-- kałuża kwasu przy celu: płaski dysk na ziemi tak długo, jak stoi kałuża w klipie (po trafieniu klip gra ×1)
 			if c.kaluza and ev.zasiegEfektu then
 				local ziemia = cf.Position + cf.LookVector * ev.zasiegEfektu
@@ -1945,10 +2044,17 @@ Choreo.na_siebie = function(self, ev)
 	local A = self.aktorzy[z.kto]
 	self:zaplanujAkcje(ev.t + ev.eStart, function(sp)
 		self:klip(A, ev.akcja, { predkosc = ev.predkosc }, sp)
+		self:scenka(ev, "start", math.max(0.05, ev.eRel - ev.eStart - sp))
 	end)
 	self:zaplanujAkcje(ev.t + ev.eRel, function()
 		local s = math.clamp(A.wpis.wysokosc / 5, 0.8, 2)
-		self.fx:wybuch(ev.choreo.aura or "blask", self:piers(z.kto), s)
+		local zScenka = self:scenka(ev, "aura", 0)
+		if zScenka then
+			self:wstrzas(ev.choreo.wstrzas or 0.15)
+		end
+		if not zScenka or ev.choreo.zWybuchem then
+			self.fx:wybuch(ev.choreo.aura or "blask", self:piers(z.kto), s)
+		end
 		self:dzwiekZdarzenia(if z.umiejetnosc == "bariera" then "tarcza" else "rzut", "czar", 1.0)
 	end)
 end
@@ -2084,7 +2190,7 @@ Obsluga.wskrzeszenie = function(self, ev)
 		end
 		local s = math.clamp(A.wpis.wysokosc / 5, 0.8, 2.2)
 		self.fx:wskrzeszenie(A:cfZiemi(), math.max(A.wpis.szerokosc, A.wpis.glebokosc), A.wpis.wysokosc, Color3.fromHex(w.kolor), ev.trwa)
-		self.fx:wybuch("zloto", self:piers(z.kto), s)
+		self.fx:wybuch("powrot_candy", self:piers(z.kto), s)
 		self:dzwiek("czar", 0.85)
 	end)
 	-- wstaje: klip upadku odegrany WSTECZ od bieżącej chwili do klatki 0 (w.wstaje → w.stoi; te same pozy co przy
@@ -2989,7 +3095,9 @@ function Sesja:aktualizujKamere(tau: number, dt: number)
 		if amp < 0.004 then
 			ws.sila = 0
 		else
-			drzenie = Vector3.new(los:NextNumber(-1, 1), los:NextNumber(-1, 1), los:NextNumber(-1, 1)) * amp
+			-- 22.12.2026: gładki szum zamiast losowania co klatkę (nie migocze przy 60 kl./s i nie zależy od FPS)
+			local f = ws.wiek * 24
+			drzenie = Vector3.new(math.noise(f, 1.7), math.noise(f, 9.3), math.noise(f, 17.1)) * amp * 2
 		end
 	end
 	local s = self.cfSceny
@@ -3034,6 +3142,29 @@ function Sesja:zapowiedzPasywki()
 					self.ui:zapowiedzPasywki(s, opisy, 1.25)
 				end
 			end)
+		end
+	end
+end
+
+-- efekt pasywek ze slotów (22.12.2026, scenki "pasywka_<id>"): po kolei na starcie, zanim padnie pierwszy cios.
+-- Prototyp podaje pasywki obu stron, walki krain tylko umiejętności gracza (bez karteczek).
+function Sesja:efektyPasywek()
+	for _, s in { "gracz", "wrog" } do
+		local ps = self.pasywkiStron and self.pasywkiStron[s]
+		local lista = if type(ps) == "table" then ps.sloty elseif s == "gracz" then self.umiejetnosciGracza else nil
+		local ile = 0
+		for _, id in (if type(lista) == "table" then lista else {}) do
+			if type(id) == "string" and Dane.pasywne[id] and ile < 3 then
+				self:zaplanujAkcje(0.15 + ile * 0.3, function()
+					if self.pominieto then
+						return
+					end
+					local ev = { z = { kto = s, cel = if s == "gracz" then "wrog" else "gracz", typ = "pasywka" } }
+					self.fx:scenka("pasywka_" .. id, "start", self:kontekst(ev, 0))
+					self:atrybut("OstatniEfektPasywki", id)
+				end)
+				ile += 1
+			end
 		end
 	end
 end
@@ -3138,6 +3269,7 @@ function Sesja:rozpocznij(walka)
 	self.koszt = table.create(2000)
 	self.zegarStartu = os.clock()
 	self.wstrzasKam = { sila = 0, wiek = 0 }
+	self.stop = nil -- zatrzymanie klatki (stopklatka)
 	self.katyTwarzy = {}
 	self.pomiarTwarzy = nil
 	self.torUpadku = nil
@@ -3170,6 +3302,7 @@ function Sesja:rozpocznij(walka)
 	end
 	self.ui:ukryjPasywki() -- karteczki poprzedniej walki („Jeszcze raz”); nowe planuje zapowiedzPasywki
 	self:zapowiedzPasywki()
+	self:efektyPasywek()
 	self.ui:ukryjPomin()
 	self.ui:ukryjInfoPominiecia()
 	self.ui:pokazTempo(self.tempo, function(t)
@@ -3223,6 +3356,17 @@ end
 function Sesja:krokSceny(d: number, dt: number)
 	local tau = math.min(self.tau + d, self.czasKonca)
 	self.tau = tau
+	local st = self.stop
+	if st then
+		if st.stoi > 0 then
+			st.stoi -= dt
+		else
+			st.oddaje -= dt
+			if st.oddaje <= 0 then
+				self.stop = nil
+			end
+		end
+	end
 	-- początki zdarzeń
 	while self.nastepne <= #self.plan and self.plan[self.nastepne].t <= tau do
 		local ev = self.plan[self.nastepne]
@@ -3462,6 +3606,10 @@ function Sesja:tempoSceny(tau: number): number
 	local z = self:zwolnienie(tau)
 	if t > 1 and z < 1 then
 		z = z ^ (1 / t)
+	end
+	local st = self.stop
+	if st then -- zatrzymanie klatki i oddanie czasu (stopklatka)
+		z *= if st.stoi > 0 then 0.06 else 1.25
 	end
 	return t * z
 end

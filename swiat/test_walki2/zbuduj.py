@@ -72,6 +72,8 @@ SKRYPTY = [
     ("zrodla/PlanWalki.luau", "ModuleScript", "Moduly/PlanWalki", None),
     ("zrodla/PamiecWalk.luau", "ModuleScript", "Moduly/PamiecWalk", None),
     ("zrodla/Efekty3D.luau", "ModuleScript", "Moduly/Efekty3D", None),
+    # 22.12.2026: duże efekty umiejętności z brył (zbieranie, wypuszczenie, trafienie) — dopisuje się do Efekty3D
+    ("zrodla/ScenkiWalki.luau", "ModuleScript", "Moduly/ScenkiWalki", None),
     # 27.11.2026: portrety potworów (obrazy w Roblox) — wygenerowany przez ikony_potworow.py luau
     ("zrodla/IkonyPotworow.luau", "ModuleScript", "Moduly/IkonyPotworow", None),
     ("zrodla/PortretyPotworow.luau", "ModuleScript", "Moduly/PortretyPotworow", None),  # awatary z Higgsfield (28.11)

@@ -16,4 +16,15 @@
 - Styl komiksowy: https://gamedeveloper.com/art/how-to-create-comic-book-style-vfx-for-games-like-in-hawked
 - 12 zasad animacji w grach: https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games
 
+**Walka (przeczytane 22.12.2026, do `walka.md`)**
+- Zamach i trafienie w stylu Zeldy: https://80.lv/articles/creating-stylized-combat-vfx-in-the-zelda-style/
+- Zatrzymanie klatki, wstrząs, błysk: https://uhiyama-lab.com/en/notes/unity/unity-game-feel-hit-feedback/ · https://uhiyama-lab.com/en/notes/ue/game-feel-hit-feedback/
+- Kula ognia (zbieranie → lot → wybuch): https://80.lv/articles/how-to-design-and-animate-a-fireball-vfx-in-unreal-engine-5
+- Wybuch w stylu League of Legends: https://80.lv/articles/creating-league-of-legends-inspired-explosion-vfx-with-ue5
+- Kształt i cieniowanie stylizowane: https://realtimevfx.com/t/stylized-vfx/15639
+- Podstawy VFX (tylko pierwsza strona): https://www.kodeco.com/23120977-vfx-in-unity-getting-started
+
+Poradniki dotyczą Unity i Unreal; wątki DevForum o walce (1113871, 1342154, 1509225) nie dały się odczytać. Liczby to
+wartości startowe autorów, nie zmierzone normy.
+
 Zasady streszczone własnymi słowami, bez kopiowania kodu. Przepisy i pułapki z `SKILL.md` pochodzą z naszych prób w Studio.

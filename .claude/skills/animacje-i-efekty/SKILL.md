@@ -1,6 +1,6 @@
 ---
 name: animacje-i-efekty
-description: Animacje i efekty w Roblox w stylu Candy Sky (BLOCKY & CRYCKET) — klipy petów i postaci (zamach, zgniecenie, zawis, mruganie), efekty rzadkości (cząstki, smugi, fale, słup światła, wyrastające kryształy), rytm „zbieranie → szczyt → gaśnięcie”, drabina rzadkości, budżet na telefony i podgląd klatka po klatce w Studio bez Play. Użyj ZAWSZE, gdy robisz albo poprawiasz animację, klip, popis, efekt, VFX, ParticleEmitter, Beam, Trail, poświatę, falę, wybuch, aurę, efekt epicki lub legendarny, wyklucie, ulepszenie albo nagrodę — także gdy ktoś mówi „ożyw to”, „dodaj efekty”, „ma wyglądać mega”, „nudne”, „sztywne”, „pety”, „juice”.
+description: Animacje i efekty w Roblox w stylu Candy Sky (BLOCKY & CRYCKET) — klipy petów i postaci (zamach, zgniecenie, zawis, mruganie), efekty rzadkości (cząstki, smugi, fale, słup światła, wyrastające kryształy), rytm „zbieranie → szczyt → gaśnięcie”, drabina rzadkości, efekty walki (zamach, pocisk, trafienie, zatrzymanie klatki, drgnięcie kamery), budżet na telefony i podgląd klatka po klatce w Studio bez Play. Użyj ZAWSZE, gdy robisz albo poprawiasz animację, klip, popis, efekt, VFX, ParticleEmitter, Beam, Trail, poświatę, falę, wybuch, aurę, efekt epicki lub legendarny, wyklucie, ulepszenie, nagrodę, umiejętność, cios, pocisk, trafienie albo walkę — także gdy ktoś mówi „ożyw to”, „dodaj efekty”, „ma wyglądać mega”, „nudne”, „sztywne”, „pety”, „juice”.
 ---
 
 # Animacje i efekty (BLOCKY & CRYCKET)
@@ -10,6 +10,7 @@ Wypracowane 15.12.2026 na piętnastu petach (polecenia Pawła). Wzorcowe pliki:
 - `swiat/pety_proba/zrodla/EfektyPetow.luau` — motywy efektów (`swietliki`, `krysztaly`, `ogniki`, `runy`, `przyplyw`, `dzungla`);
 - `swiat/pety_proba/podglad_candy.py`, `plansza_klipow.py` — podgląd w Edit; `testy/proba_efektow.py` — próba w Play; `testy/film_petow.py` — filmy petów z Play.
 
+**Walka i umiejętności** (zamach, pocisk, trafienie, zatrzymanie klatki, kamera): [references/walka.md](references/walka.md) — przeczytaj przed każdym efektem walki.
 Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.md). Źródła: [references/zrodla.md](references/zrodla.md).
 
 ## Czego chcą ludzie

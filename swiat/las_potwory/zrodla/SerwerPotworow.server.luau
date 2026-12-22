@@ -1100,7 +1100,8 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	podtrzymajArene(gracz, czas + walka.czas + Stale.PODTRZYMANIE_ARENY)
 
 	-- 11. odpowiedź (jedyne liczby to te, które prototyp już przyjmuje)
-	return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz] }
+	-- umiejetnosciGracza (22.12.2026): same id ze slotów — klient pokazuje nimi krótki efekt pasywek na starcie walki
+	return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz], umiejetnosciGracza = bohater.umiejetnosci }
 end
 
 ------------------------------------------------------------------ wyjście gracza (rozdz. 3.6)

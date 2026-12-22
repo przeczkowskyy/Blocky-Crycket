@@ -174,6 +174,7 @@ class Zrodla:
     ch = czytaj(os.path.join(ZRODLA, "Choreografie.luau"))
     odtw = czytaj(os.path.join(ZRODLA, "OdtwarzaczWalki2.luau"))
     efekty = czytaj(os.path.join(ZRODLA, "Efekty3D.luau"))
+    scenki = czytaj(os.path.join(ZRODLA, "ScenkiWalki.luau"))   # duże efekty umiejętności (22.12.2026)
     ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
     ustawienia = czytaj(os.path.join(ZRODLA, "Ustawienia.luau"))
     dziennik = czytaj(os.path.join(REPO, "src", "shared", "Walka", "Dziennik.luau"))
@@ -186,9 +187,10 @@ class Zrodla:
     NIEZNANE = re.search(r'Ch\.NIEZNANE\s*=\s*"([a-z_]+)"', ch).group(1)
     OBSLUGA = funkcje(odtw, "Obsluga")
     CHOREO = funkcje(odtw, "Choreo")
-    POCISKI = funkcje(efekty, "Pocisk")
-    WYBUCHY = funkcje(efekty, "Wybuch")
-    WYGLADY = funkcje(efekty, "Wyglad")
+    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M))
+    POCISKI = funkcje(efekty, "Pocisk") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.POCISKI = \{(.*)\}", scenki, re.M).group(1)))
+    WYBUCHY = funkcje(efekty, "Wybuch") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYBUCHY = \{(.*)\}", scenki, re.M).group(1)))
+    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1)))
     IKONY = set(re.findall(r"^\t([a-z_]+) = \{\n\t\tpaleta", ui, re.M))
     TYPY = re.findall(r'"([a-z_]+)"', re.search(r"Dziennik\.TYPY\s*=\s*\{(.*?)\}", dziennik, re.S).group(1))
 
@@ -480,13 +482,27 @@ class Pokrycie(unittest.TestCase):
             for uid, wyglad in wg[efekt].items():
                 self.assertIn(wyglad, Zrodla.WYGLADY, "%s/%s: brak Wyglad.%s" % (efekt, uid, wyglad))
         self.assertEqual(set(wg), {"ogluszenie", "spowolnienie"})
-        self.assertEqual(wg["spowolnienie"]["lodowy_pocisk"], "lod")
-        self.assertEqual(wg["ogluszenie"]["uscisk_korzeni"], "pnacza")
-        self.assertEqual(wg["ogluszenie"]["ogluszajace_uderzenie"], "gwiazdki")
+        self.assertEqual(wg["spowolnienie"]["lodowy_pocisk"], "szron")
+        self.assertEqual(wg["ogluszenie"]["uscisk_korzeni"], "pnacza_candy")
+        self.assertEqual(wg["ogluszenie"]["ogluszajace_uderzenie"], "kurczaczki")
         # utrata tury: puls ozdoby tylko przy efektach, które zabierają turę (typ „ogluszenie” w danych)
         self.assertEqual(set(CH["TRACI_TURE"]), {k for k, v in S.EFEKTY.items() if v["typ"] == "ogluszenie"})
 
     # ----------------------------------------------------------------- własny wygląd umiejętności u aktora (Dżungla)
+    def test_scenki_aktorow(self):
+        """SCENKI_AKTORA: scenka istnieje, tylko pola wyglądu, umiejętność ma wpis ogólny; każda umiejętność aktora Dżungli
+        z własnym wyglądem ma swoją scenkę (bez wpisu gra stary efekt)."""
+        sa = CH["SCENKI_AKTORA"]
+        for klucz, um in sa.items():
+            for uid, w in um.items():
+                gdzie = "%s/%s" % (klucz, uid)
+                self.assertIn(uid, CH["UMIEJETNOSCI"], gdzie)
+                self.assertIn(w["scenka"], Zrodla.SCENKI, gdzie)
+                self.assertTrue(set(w) <= {"scenka", "wariant", "stop", "wstrzas", "zWybuchem"}, "%s: %s" % (gdzie, sorted(w)))
+                self.assertLessEqual(w.get("stop", 0), 0.12, gdzie)
+        for klucz, um in CH["UMIEJETNOSCI_AKTORA"].items():
+            self.assertEqual(set(um), set(sa.get(klucz, {})), "Dżungla: umiejętność bez scenki u " + klucz)
+
     def test_wlasny_wyglad_umiejetnosci_aktora_dane(self):
         """Choreografie.UMIEJETNOSCI_AKTORA: tylko aktorzy Dżungli, tylko ich umiejętności z klipem; styl, czas i kamera
         jak we wpisie ogólnym (POLA_CZASU); pocisk, wybuch, aura i ozdoby statusów istnieją w Efekty3D; dźwięki
@@ -571,6 +587,7 @@ class Pokrycie(unittest.TestCase):
         """PRAWDZIWY kod Sesja:wpisChoreo i Sesja.wygladEfektu z odtwarzacza wykonany interpreterem: aktor Dżungli dostaje
         własny wpis, a KAŻDY inny aktor (bohaterowie, las, Bagno) dokładnie wpis ogólny i dawną ozdobę statusu."""
         kod = ('local Ch = wymagaj("Choreografie")\nlocal Dane = { umiejetnosci = {} }\nlocal Sesja = {}\n'
+               + "Sesja.wpisyZeScenka = {}\n" + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja.zeScenka(")) + "\n"
                + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja:wpisChoreo(")) + "\n"
                + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja.wygladEfektu(")) + "\nreturn Sesja\n")
         _I.laduj("WycinekOdtwarzacza", kod)
@@ -594,7 +611,7 @@ class Pokrycie(unittest.TestCase):
                     continue
                 w = wpis(uid, klucz)
                 if klucz in wa and uid in wa[klucz]:
-                    self.assertEqual(w, wa[klucz][uid], "%s/%s" % (klucz, uid))
+                    self.assertEqual(w, dict(wa[klucz][uid], **CH["SCENKI_AKTORA"][klucz][uid]), "%s/%s" % (klucz, uid))
                 else:
                     self.assertEqual(w, ogolne[uid], "%s/%s: wpis inny niż ogólny" % (klucz, uid))
                 for e in S.UMIEJETNOSCI[uid]["efekty"]:
@@ -605,19 +622,27 @@ class Pokrycie(unittest.TestCase):
                     self.assertEqual(wyglad(efekt, uid, None), dawny, "bez aktora: dawna ozdoba (%s/%s)" % (uid, efekt))
                 sprawdzone += 1
         self.assertGreaterEqual(sprawdzone, 20)
+        # Pustynia, Góry: klient kopiuje wpis ogólny i zmienia wybuch — bez SCENKI_AKTORA scenka ogólna nie przechodzi
+        def zlozony(klucz, zmiany):
+            w = dict(ogolne["kula_ognia"], **zmiany)
+            return LM.z_luau(_I.wywolaj(sesja.get("zeScenka"), [klucz, "kula_ognia", LM.do_luau(w)])[0])
+        self.assertNotIn("scenka", zlozony("nowy_potwor", {"pocisk": "wiatr"}))
+        self.assertNotIn("stop", zlozony("nowy_potwor", {"wybuch": "dzwon"}))
+        self.assertEqual(zlozony("nowy_potwor", {"nazwa": "X"})["scenka"], "kula_ognia")
+        self.assertEqual(zlozony("straznik_klepsydry", {"pocisk": "promien_slonca"})["scenka"], "p_slonce")
         # przykłady wprost
         self.assertEqual(wpis("lodowy_pocisk", "gebokwiat")["pocisk"], "pylek")
-        self.assertEqual(wpis("lodowy_pocisk", "mag")["pocisk"], "lod")
+        self.assertEqual(wpis("lodowy_pocisk", "mag")["pocisk"], "krysztal_lodu")
         self.assertEqual(wpis("zatruta_strzala", "waz_stu_lian")["pocisk"], "jad")
-        self.assertEqual(wpis("zatruta_strzala", "zwiadowca")["pocisk"], "strzala")
-        self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "gebokwiat"), "sen")
-        self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "mag"), "lod")
-        self.assertEqual(wyglad("skupienie", "skupienie", "zwijogon"), "kamuflaz")
-        self.assertEqual(wyglad("skupienie", "skupienie", "zwiadowca"), "blask")
+        self.assertEqual(wpis("zatruta_strzala", "zwiadowca")["pocisk"], "strzala_trujaca")
+        self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "gebokwiat"), "sen_candy")
+        self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "mag"), "szron")
+        self.assertEqual(wyglad("skupienie", "skupienie", "zwijogon"), "kamuflaz_candy")
+        self.assertEqual(wyglad("skupienie", "skupienie", "zwiadowca"), "celownik")
         self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "pancernik_ruin"), "ruiny")
-        self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "wojownik"), "kamienie")
-        self.assertEqual(wyglad("trucizna", "zatruta_strzala", "waz_stu_lian"), "babelki")
-        self.assertEqual(wyglad("krwawienie", "", "waz_stu_lian"), "krople")
+        self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "wojownik"), "glazy")
+        self.assertEqual(wyglad("trucizna", "zatruta_strzala", "waz_stu_lian"), "bable")
+        self.assertEqual(wyglad("krwawienie", "", "waz_stu_lian"), "kropelki")
 
     def test_etykiety_premii_i_zapowiedzi_pasywek(self):
         et = CH["MODYFIKATORY"]

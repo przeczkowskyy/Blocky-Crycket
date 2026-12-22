@@ -871,6 +871,13 @@ potworów Dżungli (siedem umiejętności); spis, wygląd i koszt: `swiat/dzungl
 | `kly`, `pazuryKrzyz` | (wręcz) cztery kły zatrzaskujące się na celu (`fx:ukaszenie`); ślady pazurów na krzyż |
 | `dzwiekUderzenia`, `dzwiekWypuszczenia`, `dzwiekWbudowany` | zdarzenia katalogu `swiat/dzwiek_gra` na trafieniu (ze szczytem; `false` = bez odcinka) i przy wypuszczeniu pocisku; dźwięk wbudowany na trafieniu, gdy katalog się nie wczytał |
 
+**Scenki (22.12.2026, `ScenkiWalki.luau`):** mocniejsze efekty każdej umiejętności. Wpis w `Choreografie` ma pole `scenka`
+(i `stop` = zatrzymanie klatki), a odtwarzacz woła `fx:scenka(nazwa, faza, k)` z fazą `start`, `wypuszczenie`, `trafienie`
+albo `aura`. Potwór z własnym wyglądem bierze scenkę tylko z `Choreografie.SCENKI_AKTORA`. Prostą scenkę składa `M.zloz{…}`.
+Pasywki: scenki `pasywka_<id>` na starcie walki (`Sesja:efektyPasywek`); walki krain podają w odpowiedzi
+`umiejetnosciGracza` (`swiat/las_potwory/zrodla/SerwerPotworow.server.luau`). Filmy: `testy/film_umiejetnosci.py`, próba
+w prawdziwej walce: `testy/proba_pasywek_play.py`. Zasady wyglądu: skill `animacje-i-efekty`, `references/walka.md`.
+
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`
 bieżącego zdarzenia i `ozdoby` (strona:efekt → wygląd). Haczyk testowy `Sterowanie "wstrzymaj", tak` zatrzymuje czas

@@ -35,6 +35,7 @@ for _s in (os.path.join(REPO, "tools", "walka"), TU):
 import luau_mini as LM  # noqa: E402
 
 ZRODLO = os.path.join(KATALOG, "zrodla", "Efekty3D.luau")
+SCENKI = os.path.join(KATALOG, "zrodla", "ScenkiWalki.luau")
 LICZBY = {"X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
 CZESCI = {"Part", "WedgePart"}
 
@@ -161,6 +162,10 @@ class Swiat:
         t.set("sort", self.sortuj)
         I.laduj("Efekty3D", bez_rzutowan(czytaj(ZRODLO)))
         self.E = I.wymagaj("Efekty3D")
+        I.laduj("ScenkiWalki", bez_rzutowan(czytaj(SCENKI)))
+        self.scenki = I.wymagaj("ScenkiWalki")
+        self.rejestry = {r: set(self.E.get(r).d) for r in ("POCISKI", "WYBUCHY", "WYGLADY")}   # sam Efekty3D
+        I.wywolaj(self.scenki.get("zarejestruj"), [self.E])
         self.folder = self.nowa("Folder")
         self.fx = I.wywolaj(self.E.get("nowe"), [self.folder, LM.Tabela()])[0]
 
@@ -254,6 +259,10 @@ class Swiat:
         """Instancje utworzone od miejsca `od` w rejestrze, które jeszcze istnieją i nie leżą w puli iskier."""
         pula = self.indeksuj(self.fx, "wolne")
         w_puli = {id(v) for v in pula.d.values()}
+        bryly = self.indeksuj(self.fx, "pulaBryl")              # bryły scenek czekające na następny efekt
+        for p in (bryly.d.values() if bryly else ()):
+            w_puli |= {id(v) for v in p.d.values()}
+        w_puli |= {id(t) for t in self.inst if t.get("Parent") is not None and id(t.get("Parent")) in w_puli}
         return [t for t in self.inst[od:] if not t.get("Zniszczona") and id(t) not in w_puli and t is not self.folder]
 
     def kroki(self, d, limit=4000):
@@ -345,10 +354,10 @@ class TestEfektow(unittest.TestCase):
         self.s.zamknij()
 
     def test_1_modul_i_rejestry(self):
-        for rejestr, nazwy in (("POCISKI", ("iskra", "strzala", "kula_ognia", "lod", "kwas", "pylek", "jad")),
+        for rejestr, nazwy in (("POCISKI", ("iskra", "strzala", "strzala_zwykla", "kula_ognia", "lod", "kwas", "pylek", "jad", "kamyk", "kamyk_trujacy")),
                                ("WYBUCHY", WYBUCHY_DAWNE + ("pylek", "jad", "ukaszenie", "liscie", "kokos", "kamuflaz", "ruiny")),
                                ("WYGLADY", WYGLADY_DAWNE + WYGLADY_DZUNGLI)):
-            self.assertEqual(set(self.s.E.get(rejestr).d), set(nazwy), rejestr)
+            self.assertEqual(self.s.rejestry[rejestr], set(nazwy), rejestr)
 
     def test_2_efekty_chwilowe_przy_kazdym_tempie(self):
         """Każdy efekt chwilowy: tworzy się, kończy się sam przy kroku ×1 / ×2 / ×4 i nic po nim nie zostaje."""
@@ -453,6 +462,95 @@ class TestEfektow(unittest.TestCase):
         self.assertEqual(s.licznik()["pula"], 12)
 
 
+    # cztery części, żeby można je było puścić równolegle: test_efektow.py TestEfektow.test_7a_scenki … test_7d_scenki
+    def test_7a_scenki(self):
+        self._scenki(0)
+
+    def test_7b_scenki(self):
+        self._scenki(1)
+
+    def test_7c_scenki(self):
+        self._scenki(2)
+
+    def test_7d_scenki(self):
+        self._scenki(3)
+
+    def _scenki(self, czesc):
+        """Każda faza każdej scenki, pocisk i ozdoba ScenkiWalki: kończy się przy ×1/×2/×4, nic nie zostawia poza pulą,
+        nie przekracza budżetu brył na telefon; druga walka tą samą umiejętnością bierze bryły z puli."""
+        for nazwa, sc in sorted(self.s.scenki.get("SCENKI").d.items())[czesc::4]:
+            for krytyk in (False, True):
+                s = Swiat()
+                try:
+                    for tempo in TEMPA:
+                        for faza in sc.d:
+                            with self.subTest(scenka=nazwa, faza=faza, tempo=tempo, krytyk=krytyk):
+                                od = len(s.inst)
+                                self.assertTrue(s.wolaj("scenka", nazwa, faza, kontekst(s, krytyk))[0])
+                                kroki, szczyt = 0, 0
+                                while s.indeksuj(s.fx, "aktywne").dlugosc() > 0:
+                                    s.wolaj("krok", tempo / 60)
+                                    kroki += 1
+                                    szczyt = max(szczyt, sum(1 for t in s.zywe() if t.get("ClassName") in CZESCI))
+                                    self.assertLess(kroki * tempo / 60, 3.0, "faza trwa ponad 3 s sceny")
+                                self.assertEqual(s.ostrzezenia, [])
+                                self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+                                self.assertLessEqual(szczyt, BRYL_NA_SZCZYCIE, "za dużo brył naraz")
+                                SZCZYTY[nazwa, faza] = max(szczyt, SZCZYTY.get((nazwa, faza), 0))
+                    s.wolaj("wyczysc")
+                    self.assertEqual([t.get("Name") for t in s.inst if not t.get("Zniszczona") and t is not s.folder], [])
+                finally:
+                    s.zamknij()
+
+    def test_8_pociski_i_ozdoby_scenek(self):
+        s = self.s
+        for nazwa in s.scenki.get("POCISKI").d:
+            for tempo in TEMPA:
+                for opcje in ({}, {"chybiony": True}, {"zostaw": 0.75}):
+                    with self.subTest(pocisk=nazwa, tempo=tempo, **opcje):
+                        od = len(s.inst)
+                        _pocisk(nazwa, grot=0.6, **opcje)(s)
+                        s.kroki(tempo / 60)
+                        self.assertEqual(s.ostrzezenia, [])
+                        self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+        for nazwa in s.scenki.get("WYBUCHY").d:
+            for tempo in TEMPA:
+                with self.subTest(wybuch=nazwa, tempo=tempo):
+                    od = len(s.inst)
+                    _wybuch(nazwa)(s)
+                    self.assertLess(s.kroki(tempo / 60) * tempo / 60, 2.0)
+                    self.assertEqual(s.ostrzezenia, [])
+                    self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+        for nazwa in s.scenki.get("WYGLADY").d:
+            with self.subTest(ozdoba=nazwa):
+                od = len(s.inst)
+                o = s.wolaj("wyglad", nazwa, s.aktor())[0]
+                for i in range(90):
+                    if i == 30:
+                        s.I.wywolaj(o.get("puls"), [o])
+                    s.I.wywolaj(o.get("krok"), [o, TEMPA[i % 3] / 60])
+                s.I.wywolaj(o.get("zniszcz"), [o])
+                s.kroki(1 / 60)
+                self.assertEqual(s.ostrzezenia, [])
+                self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+        # przerwanie w połowie lotu
+        for nazwa in s.scenki.get("POCISKI").d:
+            _pocisk(nazwa, grot=0.6)(s)
+        for _ in range(8):
+            s.wolaj("krok", 1 / 60)
+        s.wolaj("wyczysc")
+        self.assertEqual([t.get("Name") for t in s.inst if not t.get("Zniszczona") and t is not s.folder], [])
+
+
+BRYL_NA_SZCZYCIE = 130   # najcięższa chwila scenki (trafienie); rozmiar, nie liczba, decyduje o koszcie na telefonie
+SZCZYTY = {}
+
+
+def kontekst(s, krytyk):
+    return s.tab(A=s.aktor(), D=s.aktor(6.0), kier=ATR, od=ATR, punkt=ATR, ziemia=ATR, s=1.1, krytyk=krytyk, unik=False,
+                 czas=0.6, doskok=0.25)
+
+
 def tabela():
     print("| Efekt | Instancji | w tym części | emiterów | smug i zaczepów | trwa (s sceny) |")
     print("|---|---:|---:|---:|---:|---:|")
@@ -470,4 +568,6 @@ if __name__ == "__main__":
     if "--tabela" in sys.argv:
         tabela()
     else:
-        unittest.main(verbosity=1)
+        wynik = unittest.main(verbosity=1, exit=False).result
+        print("Szczyt brył scenek:", {"/".join(k): v for k, v in sorted(SZCZYTY.items())})
+        sys.exit(0 if wynik.wasSuccessful() else 1)

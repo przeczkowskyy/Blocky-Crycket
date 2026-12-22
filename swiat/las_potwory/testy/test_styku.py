@@ -170,7 +170,7 @@ class TestZdalnej(unittest.TestCase):
                       KLIENT)
         self.assertIn('rawget(wybor, "auto") == true', SERWER)
         # odpowiedź: pola, które odtwarzacz czyta
-        self.assertIn("return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz] }", SERWER)
+        self.assertIn("return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz], umiejetnosciGracza = bohater.umiejetnosci }", SERWER)
         for pole in ("odpowiedz.walka", "odpowiedz.nastepnaOd", "odpowiedz.powod", "odpowiedz.ponowZa"):
             self.assertIn(pole, ODTW)
 

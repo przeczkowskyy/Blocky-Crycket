@@ -30,7 +30,7 @@ end
 
 local PIASEK = { hex("#F2D49B"), hex("#E8B878"), hex("#D49A5A"), hex("#FFF1CF") }
 local PIASKOWIEC = { "#E8B878", "#D9A35E", "#F2CF94", "#C98A4E" }
-local PLYTY_SKORY = { "#FFE2A8", "#F2CF94", "#FFD27A", "#FFF1CF" } -- jaśniejsze niż ciało Strażnika i Scaraba
+local PLYTY_SKORY = { "#F0A030", "#E08A24", "#F5B042", "#D97F1E" } -- bursztyn: jaśniejszy niż ciało Strażnika i Scaraba, ciemniejszy niż ziemia areny
 
 -- punkt ziemi pod pozycją (pęknięcia, płyty): spód modelu aktora stojącego najbliżej (stopy celu stoją na płycie sceny),
 -- a bez aktora — pierwsza stała, widoczna część pod spodem poza sceną walki
@@ -656,7 +656,7 @@ end
 
 ------------------------------------------------------------------ ozdoby statusów
 local function ozdoba(fx, aktor)
-	local o = { aktor = aktor, czesci = {}, zniszczona = false, wiek = 0, pulsy = 0 }
+	local o = { aktor = aktor, czesci = {}, zniszczona = false, wiek = 0, pulsy = 0, scenkowa = true } -- scenkowa: puls już przy nałożeniu
 	o.nosnik = fx:czesc({ Name = "OzdobaNosnik", Size = Vector3.one * 0.3, Transparency = 1 })
 	function o:pozycja(): CFrame
 		local a = self.aktor
@@ -691,15 +691,15 @@ local function oPiaskowePlyty(fx, aktor)
 	local r = math.max(aktor.wpis.szerokosc, aktor.wpis.glebokosc, h * 0.6) * 0.55 + 0.6
 	local plyty = {}
 	for i = 1, 6 do
-		local s = los:NextNumber(0.55, 0.85) * math.clamp(h / 6, 0.8, 1.8)
+		local s = los:NextNumber(0.75, 1.1) * math.clamp(h / 6, 0.8, 1.8)
 		local p = fx:czesc({ Name = "PlytaPiaskowca", Size = Vector3.new(s * 1.3, s, s * 0.45), Color = hex(PLYTY_SKORY[(i - 1) % 4 + 1]),
 			Material = Enum.Material.SmoothPlastic })
 		table.insert(o.czesci, p)
-		local zl = fx:czesc({ Name = "PlytaZloto", Size = Vector3.new(s * 1.34, s * 0.14, s * 0.5), Color = hex("#FFD23F") })
+		local zl = fx:czesc({ Name = "PlytaZloto", Size = Vector3.new(s * 1.34, s * 0.16, s * 0.5), Color = hex("#F08A12") })
 		table.insert(o.czesci, zl)
 		plyty[i] = { p = p, zl = zl, kat = (i - 1) / 6 * 6.283, y = (i % 3 - 1) * h * 0.22 }
 	end
-	local powloka = fx:czesc({ Name = "PowlokaPiaskowca", Shape = Enum.PartType.Ball, Size = Vector3.one * r * 2, Color = hex("#FFD48A"),
+	local powloka = fx:czesc({ Name = "PowlokaPiaskowca", Shape = Enum.PartType.Ball, Size = Vector3.one * r * 2, Color = hex("#E07A1C"),
 		Material = Enum.Material.ForceField, Transparency = 0.25 })
 	table.insert(o.czesci, powloka)
 	function o:krok(d)
@@ -728,15 +728,15 @@ local function oWirPiasku(fx, aktor)
 	local o = ozdoba(fx, aktor)
 	local h = aktor.wpis.wysokosc
 	local r = math.max(aktor.wpis.szerokosc, aktor.wpis.glebokosc, h) * 0.58 + 0.5
-	local b = fx:czesc({ Name = "PiaskowaPowloka", Shape = Enum.PartType.Ball, Size = Vector3.one * r * 2, Color = hex("#F2C98A"),
+	local b = fx:czesc({ Name = "PiaskowaPowloka", Shape = Enum.PartType.Ball, Size = Vector3.one * r * 2, Color = hex("#D9822B"),
 		Material = Enum.Material.ForceField, Transparency = 0 })
 	table.insert(o.czesci, b)
 	local ziarna = {}
-	for i = 1, 6 do
-		local p = fx:czesc({ Name = "ZiarnoWiru", Size = Vector3.one * 0.4 * math.clamp(h / 6, 0.8, 1.6), Color = PIASEK[(i - 1) % 4 + 1],
+	for i = 1, 10 do
+		local p = fx:czesc({ Name = "ZiarnoWiru", Size = Vector3.one * 0.55 * math.clamp(h / 6, 0.8, 1.6), Color = hex(PLYTY_SKORY[(i - 1) % 4 + 1]),
 			Material = Enum.Material.SmoothPlastic })
 		table.insert(o.czesci, p)
-		ziarna[i] = { p = p, kat = i / 6 * 6.283, y = (i / 6) * h * 0.8 - h * 0.35 }
+		ziarna[i] = { p = p, kat = i / 10 * 6.283, y = (i / 10) * h * 0.8 - h * 0.35 }
 	end
 	function o:krok(d)
 		self.wiek += d
@@ -762,7 +762,7 @@ end
 local function oOczyKrysztalu(fx, aktor)
 	local o = ozdoba(fx, aktor)
 	local r = math.max(aktor.wpis.szerokosc, aktor.wpis.glebokosc) * 0.5 + 0.6
-	local krag = fx:czesc({ Name = "KragKrysztalu", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.12, r * 2, r * 2), Color = hex("#7FE8E0"),
+	local krag = fx:czesc({ Name = "KragKrysztalu", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.12, r * 2, r * 2), Color = hex("#1FB0A8"),
 		Transparency = 0.25 })
 	local wew = fx:czesc({ Name = "KragKrysztaluW", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.14, r * 1.6, r * 1.6), Color = hex("#C98A4E"),
 		Material = Enum.Material.SmoothPlastic, Transparency = 0.3 })

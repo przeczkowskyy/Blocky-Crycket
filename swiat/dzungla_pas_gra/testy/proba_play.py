@@ -101,15 +101,15 @@ def _boh(strefa, plus):
 POZ_EFEKTOW = _boh("o1", -3)
 EFEKTY = {
     "zwijogon": ("z1", ("wojownik", POZ_EFEKTOW), {
-        "skupienie": ({"aura": "kamuflaz", "nazwa": "Kamuflaż"}, ("wrog:skupienie", "kamuflaz")),
-        "rozszarpanie": ({"wybuch": "liscie", "pazuryKrzyz": True}, ("gracz:krwawienie", "krople"))}),
+        "skupienie": ({"aura": "kamuflaz", "nazwa": "Kamuflaż"}, ("wrog:skupienie", "kamuflaz_candy")),
+        "rozszarpanie": ({"wybuch": "liscie", "pazuryKrzyz": True}, ("gracz:krwawienie", "kropelki"))}),
     "gebokwiat": ("g1", ("wojownik", POZ_EFEKTOW), {
-        "lodowy_pocisk": ({"pocisk": "pylek", "wybuch": "pylek", "nazwa": "Usypiający pyłek"}, ("gracz:spowolnienie", "sen"))}),
+        "lodowy_pocisk": ({"pocisk": "pylek", "wybuch": "pylek", "nazwa": "Usypiający pyłek"}, ("gracz:spowolnienie", "sen_candy"))}),
     "kokosowy_silacz": ("o1", ("wojownik", POZ_EFEKTOW), {
         "ciecie": ({"wybuch": "kokos", "nazwa": "Kokosy z góry"}, None)}),
     "waz_stu_lian": ("straznik", ("wojownik", POZ_EFEKTOW), {
-        "zatruta_strzala": ({"pocisk": "jad", "wybuch": "jad", "nazwa": "Plunięcie jadem"}, ("gracz:trucizna", "babelki")),
-        "rozszarpanie": ({"wybuch": "ukaszenie", "kly": True, "nazwa": "Ukąszenie"}, ("gracz:krwawienie", "krople"))}),
+        "zatruta_strzala": ({"pocisk": "jad", "wybuch": "jad", "nazwa": "Plunięcie jadem"}, ("gracz:trucizna", "bable")),
+        "rozszarpanie": ({"wybuch": "ukaszenie", "kly": True, "nazwa": "Ukąszenie"}, ("gracz:krwawienie", "kropelki"))}),
     # Pancernik na końcu: rzadki potwór wraca dopiero 150 s po walce z J06
     "pancernik_ruin": ("t1", ("wojownik", POZ_EFEKTOW), {
         "kamienna_skora": ({"aura": "ruiny"}, ("wrog:kamienna_skora", "ruiny"))}),

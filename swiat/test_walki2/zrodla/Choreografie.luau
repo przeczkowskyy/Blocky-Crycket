@@ -29,6 +29,9 @@
 	           z tą wysokością (Miażdżący cios)
 	           (np. Zwiadowca przy strzale stoi bokiem, piersią od kamery planu ogólnego)
 	  wstrzas  siła drżenia kamery przy trafieniu
+	  scenka   (22.12.2026) duży efekt umiejętności z ScenkiWalki.SCENKI (fazy start / wypuszczenie / trafienie);
+	           zastępuje rozbłysk `wybuch`, falę i pazury tego wpisu
+	  stop     zatrzymanie klatki w chwili trafienia (sekundy rzeczywiste); scena oddaje ten czas zaraz po nim
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -59,7 +62,7 @@ Ch.STYLE = { "wrecz", "skok", "pocisk", "chmura", "korzenie", "w_klipie", "na_si
 -- zwykły cios aktora: klucz aktora → wpis jak u umiejętności; brak wpisu = ZWYKLY_CIOS
 Ch.ZWYKLY_CIOS = { styl = "wrecz", smuga = false }
 Ch.ATAK = {
-	mag = { styl = "pocisk", pocisk = "iskra", wybuch = "iskra", predkosc = 20 }, -- zwykły atak Maga jest magiczny: mały pocisk z kostura
+	mag = { styl = "pocisk", pocisk = "iskra_candy", wybuch = "iskra_candy", predkosc = 20 }, -- zwykły atak Maga jest magiczny: mały pocisk z kostura
 }
 
 --[[ D-222 (2.12.2026, propozycja Karola): zwykły cios WEDŁUG RODZAJU BRONI w łapie aktora (aktor.rodzajBroni z tabeli
@@ -68,15 +71,15 @@ Ch.ATAK = {
 	nie podchodzi do celu: kot strzela z miejsca, pocisk leci z punktu Pocisk (proca — widełki, łuk — PociskLuk w lewej
 	łapie) i dolatuje w chwili trafienia z dziennika. Liczby walki bez zmian. ]]
 Ch.ATAK_BRONI = {
-	proca = { styl = "pocisk", pocisk = "kamyk", wybuch = "cios", predkosc = 19, luk = 0.45 },
+	proca = { styl = "pocisk", pocisk = "kamyk", wybuch = "cios_candy", predkosc = 19, luk = 0.45 },
 	-- grot = 1,09: od środka mniejszej strzały do czubka (3.12.2026; dawniej odtwarzacz zakładał 2,1)
-	luk = { styl = "pocisk", pocisk = "strzala_zwykla", wybuch = "cios", predkosc = 22, grot = 1.09 },
+	luk = { styl = "pocisk", pocisk = "strzala_zwykla", wybuch = "cios_candy", predkosc = 22, grot = 1.09 },
 }
 -- umiejętność według rodzaju broni (jak UMIEJETNOSCI_AKTORA: wpis zastępuje ogólny, pola POLA_CZASU takie same jak we
 -- wpisie ogólnym — test pilnuje; zmienia się tylko wygląd): z procy leci zatruty kamyk zamiast strzały
 Ch.UMIEJETNOSCI_BRONI = {
 	proca = {
-		zatruta_strzala = { styl = "pocisk", pocisk = "kamyk_trujacy", wybuch = "trucizna", predkosc = 16, stronaKamery = -1 },
+		zatruta_strzala = { styl = "pocisk", pocisk = "kamyk_trujacy_candy", wybuch = "trucizna", predkosc = 16, stronaKamery = -1, wstrzas = 0.35, scenka = "zatruta_strzala", stop = 0.06 },
 	},
 }
 
@@ -89,29 +92,29 @@ Ch.ZASTEPCZY = {
 
 Ch.UMIEJETNOSCI = {
 	-- Wojownik
-	ciecie = { styl = "wrecz", smuga = "#FFFFFF", wstrzas = 0.35, kamera = "zaBroniacym" },
+	ciecie = { styl = "wrecz", smuga = "#FFC02E", wstrzas = 0.5, kamera = "zaBroniacym", scenka = "ciecie", stop = 0.09 },
 	-- 17.11.2026: kamera z boku (jak przy uderzeniu z góry) zamiast zza Wojownika — tam stał za blisko i zamach ucinał mu
 	-- głowę; zamach = ile studów nad głową sięga miecz z wyskokiem z klipu (9,2 studa nad ziemią przy wzroście 5,7)
-	miazdzacy_cios = { styl = "wrecz", smuga = "#FFC94A", fala = "#B08A58", wstrzas = 0.55, kamera = "boczny", zamach = 3.5 },
-	kamienna_skora = { styl = "na_siebie", aura = "kamien" },
+	miazdzacy_cios = { styl = "wrecz", smuga = "#FFC94A", fala = "#B08A58", wstrzas = 0.8, kamera = "boczny", zamach = 3.5, scenka = "miazdzacy_cios", stop = 0.1 },
+	kamienna_skora = { styl = "na_siebie", aura = "kamien", scenka = "kamienna_skora", wstrzas = 0.3 },
 	-- Zwiadowca
-	uderzenie_z_gory = { styl = "skok", smuga = "#FFFFFF", fala = "#B08A58", wysokosc = 4.5, wstrzas = 0.45 },
+	uderzenie_z_gory = { styl = "skok", smuga = "#FFFFFF", fala = "#B08A58", wysokosc = 4.5, wstrzas = 0.65, scenka = "uderzenie_z_gory", stop = 0.09 },
 	-- prędkości pocisków (studs/s) od 15.11 niższe: lot 0,45–0,7 s (odtwarzacz i tak pilnuje tych granic)
-	zatruta_strzala = { styl = "pocisk", pocisk = "strzala", wybuch = "trucizna", predkosc = 16, stronaKamery = -1, grot = 1.09 },
-	skupienie = { styl = "na_siebie", aura = "zloto" },
+	zatruta_strzala = { styl = "pocisk", pocisk = "strzala_trujaca", wybuch = "trucizna", predkosc = 16, stronaKamery = -1, grot = 1.09, wstrzas = 0.35, scenka = "zatruta_strzala", stop = 0.06 },
+	skupienie = { styl = "na_siebie", aura = "zloto", scenka = "skupienie" },
 	-- Mag
-	kula_ognia = { styl = "pocisk", pocisk = "kula_ognia", wybuch = "ogien", predkosc = 15, wstrzas = 0.45 },
-	lodowy_pocisk = { styl = "pocisk", pocisk = "lod", wybuch = "lod", predkosc = 17, wstrzas = 0.3 },
-	bariera = { styl = "na_siebie", aura = "bariera" },
+	kula_ognia = { styl = "pocisk", pocisk = "kula_ognia_candy", wybuch = "ogien", predkosc = 15, wstrzas = 0.6, scenka = "kula_ognia", stop = 0.09 },
+	lodowy_pocisk = { styl = "pocisk", pocisk = "krysztal_lodu", wybuch = "lod", predkosc = 17, grot = 1.2, wstrzas = 0.5, scenka = "lodowy_pocisk", stop = 0.08 },
+	bariera = { styl = "na_siebie", aura = "bariera", scenka = "bariera" },
 	-- potwory lasu
 	-- bańka i kałuża z klipu modelu; lot = bańka leci od kl. 21 (0,7 s klipu) do trafienia, odtwarzacz gra ten odcinek
 	-- wolniej (ok. 0,55 s sceny) ze smugą za kością Kula; kaluza = dysk kwasu na ziemi do końca kałuży w klipie (kl. 65)
 	-- (wpis w jednym wierszu: test bez Studio czyta tę tabelę wierszami)
-	kwasny_plusk = { styl = "w_klipie", punkt = "Plusk", wybuch = "kwas", celPrzod = true, wstrzas = 0.3, kamera = "boczny", skalaWybuchu = 1.25, lot = { od = 0.7, czas = 0.55, kosc = "Kula", kolor = "#C8FF5A", szer = 0.4 }, kaluza = { koniec = 2.167, promien = 2.1, kolor = "#8EE83C" } },
-	rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.4, kamera = "zaBroniacym" },
-	chmura_zarodnikow = { styl = "chmura", kolor = "#B07CFF", wybuch = "zarodniki" },
-	ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.7, kamera = "zaBroniacym" },
-	uscisk_korzeni = { styl = "w_klipie", punkt = "Korzenie", puszcza = 0.53, wstrzas = 0.4, kamera = "boczny" }, -- korzenie z klipu: zaciśnięte kl. 50–66
+	kwasny_plusk = { styl = "w_klipie", punkt = "Plusk", wybuch = "kwas", celPrzod = true, wstrzas = 0.3, kamera = "boczny", skalaWybuchu = 1.25, lot = { od = 0.7, czas = 0.55, kosc = "Kula", kolor = "#C8FF5A", szer = 0.4 }, kaluza = { koniec = 2.167, promien = 2.1, kolor = "#8EE83C" }, scenka = "kwasny_plusk", stop = 0.06 },
+	rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.5, kamera = "zaBroniacym", scenka = "rozszarpanie", stop = 0.08 },
+	chmura_zarodnikow = { styl = "chmura", kolor = "#B07CFF", wybuch = "zarodniki", wstrzas = 0.3, scenka = "chmura_zarodnikow" },
+	ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.85, kamera = "zaBroniacym", scenka = "ogluszajace_uderzenie", stop = 0.1 },
+	uscisk_korzeni = { styl = "w_klipie", punkt = "Korzenie", puszcza = 0.53, wstrzas = 0.45, kamera = "boczny", scenka = "uscisk_korzeni", stop = 0.07 }, -- korzenie z klipu: zaciśnięte kl. 50–66
 }
 
 --[[ Efekty na postaci: widoczne od efekt_nalozony do efekt_koniec (albo końca walki).
@@ -126,15 +129,15 @@ Ch.UMIEJETNOSCI = {
 	ogłuszenie zabiera najbliższą turę (gwiazdki nad głową, napis „TRACI TURĘ!” przy utrata_tury), tarcza z
 	umiejętności zmniejsza trafienia o procent przez 3 tury (bez „zapasu” pochłaniania). ]]
 Ch.EFEKTY = {
-	trucizna = { wyglad = "babelki", kolor = "#8BEA4E", ikona = "trucizna", napis = "TRUCIZNA!", znaczek = "stosy" },
-	podpalenie = { wyglad = "ogien", kolor = "#FF9A2E", ikona = "ogien", napis = "PODPALENIE!" },
-	krwawienie = { wyglad = "krople", kolor = "#FF4A5E", ikona = "kropla", napis = "KRWAWIENIE!" },
-	spowolnienie = { wyglad = "lod", kolor = "#7FD8FF", ikona = "sniezynka", napis = "SPOWOLNIENIE!" },
-	ogluszenie = { wyglad = "gwiazdki", kolor = "#FFE14A", ikona = "gwiazdki", napis = "OGŁUSZENIE!" },
-	zdarcie_pancerza = { wyglad = "odlamki", kolor = "#D9A066", ikona = "pancerz", napis = "ZDARTY PANCERZ!" },
-	kamienna_skora = { wyglad = "kamienie", kolor = "#C9CED6", ikona = "kamien", napis = "KAMIENNA SKÓRA!", znaczek = "procent" },
-	bariera = { wyglad = "banka", kolor = "#6FE3FF", ikona = "banka", napis = "BARIERA!", znaczek = "procent" },
-	skupienie = { wyglad = "blask", kolor = "#FFD23F", ikona = "oko", napis = "SKUPIENIE!" },
+	trucizna = { wyglad = "bable", kolor = "#8BEA4E", ikona = "trucizna", napis = "TRUCIZNA!", znaczek = "stosy" },
+	podpalenie = { wyglad = "plomyki", kolor = "#FF9A2E", ikona = "ogien", napis = "PODPALENIE!" },
+	krwawienie = { wyglad = "kropelki", kolor = "#FF4A5E", ikona = "kropla", napis = "KRWAWIENIE!" },
+	spowolnienie = { wyglad = "szron", kolor = "#7FD8FF", ikona = "sniezynka", napis = "SPOWOLNIENIE!" },
+	ogluszenie = { wyglad = "kurczaczki", kolor = "#FFE14A", ikona = "gwiazdki", napis = "OGŁUSZENIE!" },
+	zdarcie_pancerza = { wyglad = "pekniety", kolor = "#D9A066", ikona = "pancerz", napis = "ZDARTY PANCERZ!" },
+	kamienna_skora = { wyglad = "glazy", kolor = "#C9CED6", ikona = "kamien", napis = "KAMIENNA SKÓRA!", znaczek = "procent" },
+	bariera = { wyglad = "kopula", kolor = "#6FE3FF", ikona = "banka", napis = "BARIERA!", znaczek = "procent" },
+	skupienie = { wyglad = "celownik", kolor = "#FFD23F", ikona = "oko", napis = "SKUPIENIE!" },
 }
 --[[ WŁASNY WYGLĄD UMIEJĘTNOŚCI U AKTORA (18.11.2026, propozycja — Dżungla): klucz aktora → id umiejętności → wpis jak
 	w UMIEJETNOSCI. Silnik zna tylko id umiejętności („lodowy_pocisk”), a potwory Dżungli pożyczają umiejętności klas
@@ -159,25 +162,25 @@ Ch.POLA_CZASU = { "styl", "predkosc", "luk", "kamera", "stronaKamery", "zamach",
 Ch.UMIEJETNOSCI_AKTORA = {
 	-- Zwijogon: „Kamuflaż” (Skupienie) — liście zamiast złotego błysku; rozszarpanie dwiema łapami na krzyż i sypiące się liście
 	zwijogon = {
-		skupienie = { styl = "na_siebie", aura = "kamuflaz", nazwa = "Kamuflaż", wyglady = { skupienie = "kamuflaz" } },
-		rozszarpanie = { styl = "wrecz", pazury = "#FF5A3C", pazuryKrzyz = true, wybuch = "liscie", wstrzas = 0.4, kamera = "zaBroniacym" },
+		skupienie = { styl = "na_siebie", aura = "kamuflaz", nazwa = "Kamuflaż", wyglady = { skupienie = "kamuflaz_candy" } },
+		rozszarpanie = { styl = "wrecz", pazury = "#FF5A3C", pazuryKrzyz = true, wybuch = "liscie", wstrzas = 0.5, kamera = "zaBroniacym" },
 	},
 	-- Gębokwiat: usypiający pyłek (silnik: lodowy pocisk ze spowolnieniem) — żółta chmura, „zzz” nad uśpionym
 	gebokwiat = {
-		lodowy_pocisk = { styl = "pocisk", pocisk = "pylek", wybuch = "pylek", predkosc = 17, wstrzas = 0.3, grot = 0.9, nazwa = "Usypiający pyłek", wyglady = { spowolnienie = "sen" }, dzwiekUderzenia = false, dzwiekWypuszczenia = "zarodniki" },
+		lodowy_pocisk = { styl = "pocisk", pocisk = "pylek", wybuch = "pylek", predkosc = 17, wstrzas = 0.3, grot = 0.9, nazwa = "Usypiający pyłek", wyglady = { spowolnienie = "sen_candy" }, dzwiekUderzenia = false, dzwiekWypuszczenia = "zarodniki" },
 	},
 	-- Kokosowy Siłacz: oba kokosy z góry (silnik: Potężne cięcie) — brązowa smuga, odłamki łupiny, fala na ziemi
 	kokosowy_silacz = {
-		ciecie = { styl = "wrecz", smuga = "#C8935A", fala = "#B08A58", wybuch = "kokos", wstrzas = 0.35, kamera = "zaBroniacym", nazwa = "Kokosy z góry" },
+		ciecie = { styl = "wrecz", smuga = "#C8935A", fala = "#B08A58", wybuch = "kokos", wstrzas = 0.55, kamera = "zaBroniacym", nazwa = "Kokosy z góry" },
 	},
 	-- Pancernik Ruin: Kamienna skóra — płyty ruin z turkusowym rytem zamiast szarych głazów
 	pancernik_ruin = {
-		kamienna_skora = { styl = "na_siebie", aura = "ruiny", wyglady = { kamienna_skora = "ruiny" } },
+		kamienna_skora = { styl = "na_siebie", aura = "ruiny", wstrzas = 0.3, wyglady = { kamienna_skora = "ruiny" } },
 	},
 	-- Wąż Stu Lian: jad (silnik: Zatruta strzała) — zielona struga i bąble; ukąszenie (silnik: Rozszarpanie) — kły
 	waz_stu_lian = {
-		zatruta_strzala = { styl = "pocisk", pocisk = "jad", wybuch = "jad", predkosc = 16, stronaKamery = -1, grot = 0.7, nazwa = "Plunięcie jadem", dzwiekUderzenia = "galareta", dzwiekWypuszczenia = "rzut", dzwiekWbudowany = "plusk" },
-		rozszarpanie = { styl = "wrecz", kly = "#FFF6DC", wybuch = "ukaszenie", wstrzas = 0.4, kamera = "zaBroniacym", nazwa = "Ukąszenie" },
+		zatruta_strzala = { styl = "pocisk", pocisk = "jad", wybuch = "jad", predkosc = 16, stronaKamery = -1, grot = 0.7, wstrzas = 0.35, nazwa = "Plunięcie jadem", dzwiekUderzenia = "galareta", dzwiekWypuszczenia = "rzut", dzwiekWbudowany = "plusk" },
+		rozszarpanie = { styl = "wrecz", kly = "#FFF6DC", wybuch = "ukaszenie", wstrzas = 0.5, kamera = "zaBroniacym", nazwa = "Ukąszenie" },
 	},
 }
 
@@ -189,8 +192,8 @@ Ch.EFEKT_ZASTEPCZY = { wyglad = "blask", kolor = "#FFFFFF", ikona = "oko", napis
 -- spowolnienie, ma tu wpis (lód przy lodowym pocisku, pnącza przy uścisku korzeni, gwiazdki przy ogłuszającym
 -- uderzeniu trolla i Miażdżącym ciosie).
 Ch.WYGLAD_OD_UMIEJETNOSCI = {
-	spowolnienie = { lodowy_pocisk = "lod" },
-	ogluszenie = { uscisk_korzeni = "pnacza", ogluszajace_uderzenie = "gwiazdki", miazdzacy_cios = "gwiazdki" },
+	spowolnienie = { lodowy_pocisk = "szron" },
+	ogluszenie = { uscisk_korzeni = "pnacza_candy", ogluszajace_uderzenie = "kurczaczki", miazdzacy_cios = "kurczaczki" },
 }
 -- efekty, przy których odtwarzacz pulsuje ozdobą w chwili utrata_tury (tylko ogłuszenie zabiera turę)
 Ch.TRACI_TURE = { ogluszenie = true }
@@ -241,7 +244,7 @@ Ch.MODYFIKATORY = {
 
 -- Karol 21.12 (zadanie: premie ⚙ biżuterii w walce): leczenie raz na walkę (Ankh) — kiedy w zdarzeniu (ułamek trwania)
 -- rośnie pasek życia i pojawia się zielone „+N”, kolor napisu i blask
-Ch.LECZENIE = { zycie = 0.25, kolor = "#5BE37A", wybuch = "blask" }
+Ch.LECZENIE = { zycie = 0.25, kolor = "#5BE37A", wybuch = "leczenie_candy" }
 
 -- wskrzeszenie (v3): ile trwa każda faza sceny (ułamek trwania zdarzenia z dziennika — czas jest z silnika).
 -- Wstawanie = klip upadku odegrany WSTECZ od `wstaje` do `stoi` (przy 1,5 s zdarzenia: 0,33 → 1,17 s, czyli 0,84 s —
@@ -261,5 +264,29 @@ Ch.ZWOLNIENIE = {
 
 -- kolory obrażeń (fizyczne i magiczne muszą się różnić) — liczby nad postaciami
 Ch.KOLOR_OBRAZEN = { fizyczne = "#FFFFFF", magiczne = "#C08CFF" }
+
+-- Scenki (ScenkiWalki) aktorów z WŁASNYM wyglądem umiejętności: Dżungla (UMIEJETNOSCI_AKTORA), Pustynia i Góry (ich klienci
+-- kopiują wpis ogólny w Play). Aktor z własnym pociskiem, wybuchem albo aurą, którego tu nie ma, NIE dziedziczy scenki
+-- ogólnej (promień słońca nie dostaje ognia Maga) i gra swój dotychczasowy efekt. zWybuchem = własny wybuch / aura gra
+-- razem ze scenką. Pola: scenka, wariant, stop, wstrzas, zWybuchem — sam wygląd, bez pól czasu.
+Ch.SCENKI_AKTORA = {
+	zwijogon = { skupienie = { scenka = "kamuflaz" }, rozszarpanie = { scenka = "rozszarpanie", wariant = "krzyz", stop = 0.08 } },
+	gebokwiat = { lodowy_pocisk = { scenka = "pylek", stop = 0.05 } },
+	kokosowy_silacz = { ciecie = { scenka = "kokosy", stop = 0.08 } },
+	pancernik_ruin = { kamienna_skora = { scenka = "ruiny" } },
+	waz_stu_lian = { zatruta_strzala = { scenka = "zatruta_strzala", stop = 0.06 }, rozszarpanie = { scenka = "ukaszenie", stop = 0.08 } },
+	skarabeusz_kulacz = { miazdzacy_cios = { scenka = "p_glaz", stop = 0.09, wstrzas = 0.8, zWybuchem = true }, kamienna_skora = { scenka = "p_skora", wstrzas = 0.3, zWybuchem = true } },
+	piaskowir = { kula_ognia = { scenka = "p_szklo", stop = 0.07, wstrzas = 0.55, zWybuchem = true }, bariera = { scenka = "p_wir", zWybuchem = true } },
+	skorpion_cierniogon = { zatruta_strzala = { scenka = "p_kolec", stop = 0.06, wstrzas = 0.4, zWybuchem = true }, ogluszajace_uderzenie = { scenka = "p_szczypce", stop = 0.09, wstrzas = 0.75, zWybuchem = true } },
+	kamienny_sfinks = { uderzenie_z_gory = { scenka = "p_skok", stop = 0.1, wstrzas = 0.95, zWybuchem = true }, skupienie = { scenka = "p_oko", zWybuchem = true } },
+	straznik_klepsydry = { miazdzacy_cios = { scenka = "p_trzesienie", stop = 0.1, wstrzas = 1, zWybuchem = true }, kula_ognia = { scenka = "p_slonce", stop = 0.08, wstrzas = 0.6, zWybuchem = true },
+		kamienna_skora = { scenka = "p_skora", wstrzas = 0.35, zWybuchem = true } },
+	baran_dzwonnik = { miazdzacy_cios = { scenka = "g_szarza", stop = 0.09, wstrzas = 0.8, zWybuchem = true }, ogluszajace_uderzenie = { scenka = "g_dzwon", stop = 0.09, wstrzas = 0.8, zWybuchem = true } },
+	swistak_skalnik = { rozszarpanie = { scenka = "g_kilof", stop = 0.08, wstrzas = 0.5, zWybuchem = true }, skupienie = { scenka = "g_gwizd", zWybuchem = true } },
+	orzel_wichroskrzydly = { lodowy_pocisk = { scenka = "g_piora", stop = 0.06, wstrzas = 0.45, zWybuchem = true }, uscisk_korzeni = { scenka = "g_klatka", stop = 0.06, wstrzas = 0.4, zWybuchem = true } },
+	yeti_szronobrody = { lodowy_pocisk = { scenka = "g_oddech", stop = 0.07, wstrzas = 0.6, zWybuchem = true }, miazdzacy_cios = { scenka = "g_sniezka", stop = 0.1, wstrzas = 0.95, zWybuchem = true } },
+	kamienny_pasterz = { ogluszajace_uderzenie = { scenka = "g_dzwon_wielki", stop = 0.1, wstrzas = 0.9, zWybuchem = true }, miazdzacy_cios = { scenka = "g_owca", stop = 0.09, wstrzas = 0.75, zWybuchem = true },
+		lodowy_pocisk = { scenka = "g_wiatr", stop = 0.06, wstrzas = 0.5, zWybuchem = true } },
+}
 
 return Ch

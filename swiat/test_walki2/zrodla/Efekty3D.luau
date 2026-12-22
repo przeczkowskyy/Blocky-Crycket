@@ -174,6 +174,12 @@ function Efekty:wyczysc()
 		p:Destroy()
 	end
 	table.clear(self.wolne)
+	for _, pula in self.pulaBryl or {} do -- bryły scenek (ScenkiWalki)
+		for _, p in pula do
+			p:Destroy()
+		end
+	end
+	self.pulaBryl = nil
 end
 
 -- Trail między dwoma zaczepami na części (smugi pocisków i broni)
@@ -637,6 +643,14 @@ local function lot(fx, czesci: { { BasePart | CFrame } }, od: Vector3, do_: Vect
 		end
 	end
 	local obr = opcje.obrot or 0
+	local krokLotu = 0
+	local poLocie = opcje.poLocie
+	local function koniecLotu()
+		if poLocie then
+			poLocie()
+			poLocie = nil
+		end
+	end
 	local function ustaw(u: number)
 		local p = od:Lerp(cel, u) + Vector3.new(0, luk * 4 * u * (1 - u), 0)
 		local kier = p - poprz
@@ -650,6 +664,9 @@ local function lot(fx, czesci: { { BasePart | CFrame } }, od: Vector3, do_: Vect
 		cf *= CFrame.Angles(0, 0, obr)
 		for _, c in czesci do
 			(c[1] :: BasePart).CFrame = cf * (c[2] :: CFrame)
+		end
+		if opcje.wLocie then -- ozdoby lotu (ScenkiWalki): spirale, języki ognia, kłęby
+			opcje.wLocie(cf, u, krokLotu)
 		end
 		poprz = p
 	end
@@ -677,11 +694,13 @@ local function lot(fx, czesci: { { BasePart | CFrame } }, od: Vector3, do_: Vect
 				return u2 < 1
 			end
 			local u = math.min(wiek / math.max(czas, 0.01), 1)
+			krokLotu = d
 			ustaw(if chybiony then u * 1.25 else u)
 			if swiatlo then
 				swiatlo.Brightness = jasnosc * (1 - gladko((u - 0.55) / 0.35))
 			end
 			if u >= 1 then
+				koniecLotu()
 				if opcje.naKoniec then
 					task.spawn(opcje.naKoniec)
 				end
@@ -704,12 +723,14 @@ local function lot(fx, czesci: { { BasePart | CFrame } }, od: Vector3, do_: Vect
 			return true
 		end,
 		zniszcz = function()
+			koniecLotu()
 			for _, c in czesci do
 				(c[1] :: BasePart):Destroy()
 			end
 		end,
 	})
 end
+Efekty.lotPocisku = lot -- dla ScenkiWalki (ten sam lot, celowanie i wbijanie strzały)
 
 Pocisk.iskra = function(fx, od, do_, czas, opcje)
 	local g = fx:czesc({ Name = "PociskIskra", Shape = Enum.PartType.Ball, Size = Vector3.one * 0.75, Color = hex("#E2CCFF") })
