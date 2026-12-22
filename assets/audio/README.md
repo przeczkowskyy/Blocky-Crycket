@@ -98,6 +98,7 @@ Pliki: `dzwieki/<nazwa>.wav` (A) i `dzwieki/<nazwa>_b.wav` (B). Cisza na począt
 | `sfx_fanfara_zwyciestwa` | 3,1 s | 3,1 s | radosna fanfara: blacha i dzwonki | B cichszy po wyrównaniu (szczyty) |
 | `sfx_porazka` | 3,4 s | 2,9 s | łagodny, zabawny dżingiel w dół | A powtórzony z innym opisem, bo pierwszą próbę usługa odrzuciła |
 | `sfx_awans_poziom` | 2,4 s | 2,3 s | wznoszące się arpeggio z dzwonkiem | B ucięty na końcu |
+| `sfx_awans_retro` | 2,9 s | — | retro: wznosząca się melodia i akord, równo z animacją awansu (23.12.2026) | złożony kodem (`tools/awans_dzwiek.py`), jeden wariant, plik ogg, niewgrany |
 | `sfx_monety` | 1,7 s | 0,9 s | brzęk kilku monet | B wyraźnie cichszy (szczyty) |
 | `sfx_klik_przycisk` | 0,24 s | 1,0 s | krótkie drewniane „pyk” | A ma właściwą długość, B jest za długi |
 | `sfx_przejscie_chmury` | 3,2 s | 3,3 s | długi, miękki świst | — |

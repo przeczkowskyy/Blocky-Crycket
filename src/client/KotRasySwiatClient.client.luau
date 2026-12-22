@@ -38,7 +38,7 @@ end
 local bronEv = RS:WaitForChild("KotRasySwiatBron", 10)
 
 local KLIPY = { "idle", "chod", "bieg", "skok", "spadanie", "upadek", "czar", "wiwat", "atak", "kula_ognia",
-	"lodowy_pocisk", "bariera", "unik", "trafienie" }
+	"lodowy_pocisk", "bariera", "unik", "trafienie", "awans" }
 local RUCH = { idle = true, chod = true, bieg = true, skok = true, spadanie = true } -- klipy w pętli
 local AKCJE = { "czar", "wiwat", "atak", "kula_ognia", "lodowy_pocisk", "bariera", "unik", "trafienie", "upadek" }
 local STAWY_PRAWEJ = { "RightShoulder", "RightElbow", "RightWrist" }
@@ -66,6 +66,61 @@ do
 	end
 end
 local koty: { [Player]: any } = {}
+
+-- Emotka kota na prośbę innego skryptu klienta (Paweł 23.12.2026: awans = skok z obrotem). AwansClient woła
+-- workspace.KotyRasSwiatLokalne.EmotkaKota:Fire(gracz, "awans"). Skok gra zawsze; pozę po lądowaniu przerywa ruch.
+-- Kot stoi do kamery zwykle tyłem, więc w locie dokręca się przodem do niej i wraca pod koniec klipu.
+local EMOTKI = { awans = { wybicie = 11 / 30, ladowanie = 32 / 30, powrot = 83 / 30, koniec = 94 / 30 } }
+local emotkaKota = Instance.new("BindableEvent")
+emotkaKota.Name = "EmotkaKota"
+emotkaKota.Parent = lokalne
+emotkaKota.Event:Connect(function(gracz: Player, nazwa: string)
+	local s = koty[gracz]
+	local e, t = EMOTKI[nazwa], s and s.tory[nazwa]
+	local chrp = s and s.char:FindFirstChild("HumanoidRootPart")
+	if not (e and t and chrp) or s.przejety or not s.zywy then
+		return
+	end
+	if s.akcja and s.akcja.IsPlaying then
+		s.akcja:Stop(0.1)
+	end
+	local kam = chrp.CFrame:VectorToObjectSpace(workspace.CurrentCamera.CFrame.Position - chrp.Position)
+	local kat = math.deg(math.atan2(-kam.X, -kam.Z)) -- o tyle w lewo jest kamera (kot patrzy w −Z)
+	s.emotka = { e = e, tor = t, cel = if kat < -90 then kat + 360 else kat, kat = 0 }
+	t:Play(0.08)
+	t:AdjustSpeed(1)
+	s.akcja = t
+end)
+local function plynnie(t: number, od: number, do_: number): number
+	local u = math.clamp((t - od) / (do_ - od), 0, 1)
+	return u * u * (3 - 2 * u)
+end
+-- dodatkowy obrót kota w tej klatce (stopnie) albo nil, gdy emotka się skończyła
+local function obrotEmotki(s: any, hum: Humanoid, dt: number): number?
+	local m = s.emotka
+	local e, czas = m.e, m.tor.TimePosition
+	local dom = if m.cel > 180 then 360 else 0 -- najbliższy kąt „patrzy tam, gdzie postać”
+	if hum.MoveDirection.Magnitude > 0.1 or not m.tor.IsPlaying then
+		m.ruszyl = true
+		if czas > e.ladowanie and m.tor.IsPlaying then
+			m.tor:Stop(0.18)
+		end
+	end
+	if m.ruszyl then
+		local krok = 900 * dt
+		dom = if m.kat > 180 then 360 else 0
+		m.kat += math.clamp(dom - m.kat, -krok, krok)
+		if not m.tor.IsPlaying and m.kat == dom then
+			s.emotka = nil
+			return nil
+		end
+	elseif czas < e.powrot then
+		m.kat = m.cel * plynnie(czas, e.wybicie, e.ladowanie)
+	else
+		m.kat = m.cel + (dom - m.cel) * plynnie(czas, e.powrot, e.koniec)
+	end
+	return m.kat
+end
 
 ------------------------------------------------------------ kurz spod łap
 -- Kreskówkowy obłoczek (Paweł 26.11): dwie–trzy jasnoszare kulki z czarnym konturem jak reszta gry; szybko rosną,
@@ -664,6 +719,10 @@ local function klatka(gracz: Player, s: any, dt: number)
 	end
 	-- kot stoi stopami w punkcie pod postacią i przyjmuje jej obrót (także gdy scenka obraca postać)
 	s.hrp.CFrame = chrp.CFrame * CFrame.new(0, s.wys - hum.HipHeight - chrp.Size.Y / 2, 0)
+	local dokrec = s.emotka and obrotEmotki(s, hum, dt)
+	if dokrec then
+		s.hrp.CFrame *= CFrame.Angles(0, math.rad(dokrec), 0)
+	end
 	-- znika razem z awatarem
 	local glowa = char:FindFirstChild("Head")
 	local x = if glowa and glowa:IsA("BasePart") then glowa.LocalTransparencyModifier else 0

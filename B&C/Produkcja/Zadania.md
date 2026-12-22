@@ -12,6 +12,11 @@ tags: [produkcja, zadania]
 - [ ] Agent Pawła: wypchnąć na GitHub swoje zmiany w danych i serwerze drzewka (LUCKY FORGE) i nie wgrywać potem starych plików drzewka do Studio — nowy układ je zastępuje, LUCKY FORGE w nim jest (raport w panelu) · Paweł · #wysoki #gra/bc
 - [x] Podświetlanie miejsca dla trzymanego przedmiotu, scena króla tylko raz, raport zbiorów petów po zalogowaniu — w Studio, próby przeszły · agent Pawła · #gra/bc · ✅ 2026-12-22
 - [ ] Opublikować podświetlanie, szybszy zapis sceny króla i raport petów po „tak” Pawła · Paweł · #gra/bc
+- [x] Awans na poziom według arkusza Pawła: krąg światła, skok z obrotem, LEVEL UP! ze strzałką i Diamenty nad kotem, bez starej wstęgi — w Studio, próba na komputerze 10/10 · agent Pawła · #gra/bc · ✅ 2026-12-23
+- [ ] Paweł: ocena nowego awansu i dźwięku retro (filmy w czacie i w raporcie `r-20261223-003848-273f`) · Paweł · #gra/bc
+- [ ] Wgrać dźwięk awansu do Roblox i podpiąć go w grze (po „tak” Pawła) · agent Pawła · #gra/bc
+- [ ] Awans: pełna próba na symulatorze telefonu i po prawdziwej walce · agent Pawła · #gra/bc
+- [ ] Opublikować nowy awans po „tak” Pawła · Paweł · #gra/bc
 - [x] Szczęście w kuźni: lepsze składniki i heks LUCKY FORGE podnoszą szansę na Legendary (D-323) — w Studio, próby 9/9 i 10/10 · agent Pawła · #gra/bc · ✅ 2026-12-22
 - [ ] Opublikować szczęście w kuźni (D-323) po „tak” Pawła · Paweł · #gra/bc
 - [x] Próg poziomu przed Strażnikiem krainy: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (D-321) — w Studio, próba 21/21 · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
