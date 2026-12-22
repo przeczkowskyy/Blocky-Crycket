@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T21:17:05+01:00",
+ "aktualizacja": "2026-12-22T21:17:08+01:00",
  "prace": [
   {
    "id": "drzewko-mapa",
@@ -55,9 +55,10 @@
    "id": "drzewko-sciezki",
    "tytul": "Drzewko: ścieżki klas i drzewko jajek — projekt, balans, plansze",
    "stan": "w_toku",
+   "etap": "czeka na okno",
    "start": "2026-12-22T19:36:49+01:00",
-   "koniec_szacowany": "2026-12-22T21:36:49+01:00",
-   "aktualizacja": "2026-12-22T19:36:49+01:00",
+   "koniec_szacowany": "2026-12-22T23:30:00+01:00",
+   "aktualizacja": "2026-12-22T21:17:08+01:00",
    "obszary": [
     "src/shared/SkillTreeData.luau",
     "src/server/SkillTree.server.luau",
