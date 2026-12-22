@@ -946,8 +946,13 @@ def main(argv):
         zbiorcza([a for a in argv[2:] if not a.startswith("--")] or list(ZESTAWY), nazwa=argv[1] if len(argv) > 1
                  else "_zbiorcza")
         return
-    co = argv[0] if argv else "wszystko"
-    zestaw = argv[1] if len(argv) > 1 else next(iter(ZESTAWY))
+    # Karol 22.12 (zadanie: przedmioty Gór): bez zestawu tylko pomoc — domyślny „pierwszy z listy” dwa razy w jedną noc
+    # przebudował cudzego unique_smok
+    co, zestaw = (argv + ["", ""])[:2]
+    if co not in ("buduj", "kontrola", "plansza", "wszystko", "ruchome", "film") or zestaw not in ZESTAWY:
+        print("użycie: python -B swiat/postacie/zbroje_gladkie.py {buduj|kontrola|plansza|wszystko|ruchome|film} <zestaw> "
+              "[--bez-klipow] [--bez-kota]\nzestawy: " + ", ".join(ZESTAWY))
+        return
     with tempfile.TemporaryDirectory(prefix="zbroje_gladkie_") as tmp:
         if co in ("buduj", "wszystko"):
             buduj(zestaw, tmp, koty="--bez-kota" not in argv)
