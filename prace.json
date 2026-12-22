@@ -2,25 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T16:07:10+01:00",
- "prace": [
-  {
-   "id": "drzewko-rozne-heksy",
-   "tytul": "Drzewko: rozne heksy walki, slabe umiejetnosci, slot II po Bagnie",
-   "stan": "w_toku",
-   "etap": "publikacja",
-   "start": "2026-12-22T15:10:18+01:00",
-   "koniec_szacowany": "2026-12-22T16:40:00+01:00",
-   "aktualizacja": "2026-12-22T16:07:10+01:00",
-   "obszary": [
-    "src/shared/SkillTreeData.luau",
-    "src/server/SkillTree.server.luau",
-    "src/server/Walka/Dane.luau",
-    "src/client/SkillTreeClient.client.luau",
-    "tools/walka/dane_walki.json"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-22T16:23:15+01:00",
+ "prace": []
 }
