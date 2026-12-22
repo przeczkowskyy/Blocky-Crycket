@@ -1,0 +1,301 @@
+{
+ "modul": "mszysta_myszka",
+ "modele": [
+  {
+   "id": "mszysta_myszka",
+   "nazwa": "MszystaMyszka",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 6960,
+     "wierzcholki": 3596,
+     "wymiary": [
+      1.682,
+      1.549,
+      1.67
+     ],
+     "min": [
+      -0.841,
+      0.136,
+      -0.813
+     ],
+     "max": [
+      0.841,
+      1.685,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      0.966,
+      0.426,
+      0.269
+     ],
+     "min": [
+      -0.483,
+      0.895,
+      0.274
+     ],
+     "max": [
+      0.483,
+      1.321,
+      0.543
+     ]
+    },
+    {
+     "nazwa": "UchoL_Geo",
+     "kosc": "UchoL",
+     "trojkaty": 492,
+     "wierzcholki": 258,
+     "wymiary": [
+      0.755,
+      0.76,
+      0.268
+     ],
+     "min": [
+      0.214,
+      1.327,
+      -0.083
+     ],
+     "max": [
+      0.969,
+      2.087,
+      0.185
+     ]
+    },
+    {
+     "nazwa": "RekaL_Geo",
+     "kosc": "RekaL",
+     "trojkaty": 120,
+     "wierzcholki": 62,
+     "wymiary": [
+      0.187,
+      0.188,
+      0.212
+     ],
+     "min": [
+      0.194,
+      0.375,
+      0.536
+     ],
+     "max": [
+      0.381,
+      0.563,
+      0.748
+     ]
+    },
+    {
+     "nazwa": "NogaL_Geo",
+     "kosc": "NogaL",
+     "trojkaty": 120,
+     "wierzcholki": 62,
+     "wymiary": [
+      0.348,
+      0.188,
+      0.485
+     ],
+     "min": [
+      0.144,
+      -0.0,
+      0.045
+     ],
+     "max": [
+      0.492,
+      0.188,
+      0.53
+     ]
+    },
+    {
+     "nazwa": "UchoP_Geo",
+     "kosc": "UchoP",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.692,
+      0.695,
+      0.268
+     ],
+     "min": [
+      -0.906,
+      1.392,
+      -0.083
+     ],
+     "max": [
+      -0.214,
+      2.087,
+      0.185
+     ]
+    },
+    {
+     "nazwa": "RekaP_Geo",
+     "kosc": "RekaP",
+     "trojkaty": 120,
+     "wierzcholki": 62,
+     "wymiary": [
+      0.187,
+      0.188,
+      0.212
+     ],
+     "min": [
+      -0.381,
+      0.375,
+      0.536
+     ],
+     "max": [
+      -0.194,
+      0.563,
+      0.748
+     ]
+    },
+    {
+     "nazwa": "NogaP_Geo",
+     "kosc": "NogaP",
+     "trojkaty": 120,
+     "wierzcholki": 62,
+     "wymiary": [
+      0.348,
+      0.188,
+      0.485
+     ],
+     "min": [
+      -0.492,
+      -0.0,
+      0.045
+     ],
+     "max": [
+      -0.144,
+      0.188,
+      0.53
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 720,
+     "wierzcholki": 372,
+     "wymiary": [
+      0.226,
+      0.834,
+      0.608
+     ],
+     "min": [
+      -0.113,
+      0.451,
+      -1.286
+     ],
+     "max": [
+      0.113,
+      1.285,
+      -0.678
+     ]
+    }
+   ],
+   "trojkaty_razem": 9492,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 15
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    1.875,
+    2.087,
+    2.143
+   ],
+   "wymiary_z_akcesoriami": [
+    1.875,
+    2.087,
+    2.143
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -0.906,
+     -0.0,
+     -1.286
+    ],
+    [
+     0.969,
+     2.087,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Powieki",
+    "UchoL",
+    "RekaL",
+    "NogaL",
+    "UchoP",
+    "RekaP",
+    "NogaP",
+    "Ogon"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 90,
+     "fps": 30,
+     "sekundy": 3.0,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 20,
+     "fps": 30,
+     "sekundy": 0.67,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 36,
+     "fps": 30,
+     "sekundy": 1.2,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "psota",
+     "dlugosc": 110,
+     "fps": 30,
+     "sekundy": 3.67,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [
+  "klip chod: Tulow.obrot — klatka 0 ≠ klatka 20, pętla skoczy"
+ ],
+ "kontrola": [
+  "mszysta_myszka.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje brak -> ZGODNE",
+  "mszysta_myszka__spoczynek.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-91 -> ZGODNE",
+  "mszysta_myszka__chod.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-21 -> ZGODNE",
+  "mszysta_myszka__radosc.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-37 -> ZGODNE",
+  "mszysta_myszka__wyklucie.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-31 -> ZGODNE",
+  "mszysta_myszka__psota.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-111 -> ZGODNE",
+  "mszysta_myszka.glb: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje chod 0-20, psota 0-110, radosc 0-36, spoczynek 0-90, wyklucie 0-30 -> ZGODNE"
+ ]
+}

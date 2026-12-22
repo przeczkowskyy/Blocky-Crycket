@@ -43,7 +43,16 @@ def klab(p, kosc, sr, d, rot, ziarno):
 
 def zbuduj(poza="stado"):
     p = Stwor(ID if poza == "stado" else ID + "_totem", NAZWA, dict(LOD))
+    p.kosc("Cialo", "Root", (0, 0.1, 0), dl=0.6)
     for i, (sr, d, rot) in enumerate(STADO if poza == "stado" else TOTEM):
-        p.kosc("Klab%d" % (i + 1), "Root", sr, dl=0.6)
+        p.kosc("Klab%d" % (i + 1), "Cialo", sr, dl=0.6)
         klab(p, "Klab%d" % (i + 1), sr, d, rot, 11 + i)
+    p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
+    p.zaczep_w("GlowaAttachment", "Klab1", (-0.4, 2.4, 1.7))
+    p.zaczep_w("PiersAttachment", "Klab1", (-0.4, 1.6, 1.6))
+    p.zaczep_w("PociskAttachment", "Klab3", (-2.7, 1.2, 2.6))
+    if poza != "stado":
+        return p
+    from swiat.lodowiec_potwory.klipy import omszala_zgraja as kl
+    kl.dodaj(p)
     return p

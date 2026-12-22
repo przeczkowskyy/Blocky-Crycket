@@ -1,0 +1,255 @@
+{
+ "modul": "maly_mors",
+ "modele": [
+  {
+   "id": "maly_mors",
+   "nazwa": "MalyMors",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 1200,
+     "wierzcholki": 620,
+     "wymiary": [
+      1.678,
+      1.554,
+      2.702
+     ],
+     "min": [
+      -0.839,
+      0.089,
+      -1.714
+     ],
+     "max": [
+      0.839,
+      1.643,
+      0.988
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 3960,
+     "wierzcholki": 2046,
+     "wymiary": [
+      1.64,
+      1.821,
+      1.461
+     ],
+     "min": [
+      -0.82,
+      0.679,
+      -0.143
+     ],
+     "max": [
+      0.82,
+      2.5,
+      1.318
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      1.178,
+      0.455,
+      0.327
+     ],
+     "min": [
+      -0.589,
+      1.71,
+      0.615
+     ],
+     "max": [
+      0.589,
+      2.165,
+      0.942
+     ]
+    },
+    {
+     "nazwa": "Kolo_Geo",
+     "kosc": "Kolo",
+     "trojkaty": 2880,
+     "wierzcholki": 1488,
+     "wymiary": [
+      2.078,
+      1.236,
+      1.766
+     ],
+     "min": [
+      -1.039,
+      0.471,
+      -0.615
+     ],
+     "max": [
+      1.039,
+      1.707,
+      1.151
+     ]
+    },
+    {
+     "nazwa": "RekaL_Geo",
+     "kosc": "RekaL",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.946,
+      0.608,
+      0.768
+     ],
+     "min": [
+      0.429,
+      0.053,
+      0.018
+     ],
+     "max": [
+      1.375,
+      0.661,
+      0.786
+     ]
+    },
+    {
+     "nazwa": "RekaP_Geo",
+     "kosc": "RekaP",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.946,
+      0.608,
+      0.768
+     ],
+     "min": [
+      -1.375,
+      0.053,
+      0.018
+     ],
+     "max": [
+      -0.429,
+      0.661,
+      0.786
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      1.2,
+      0.439,
+      0.94
+     ],
+     "min": [
+      -0.6,
+      0.061,
+      -2.19
+     ],
+     "max": [
+      0.6,
+      0.5,
+      -1.25
+     ]
+    }
+   ],
+   "trojkaty_razem": 10080,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 14
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.75,
+    2.447,
+    3.508
+   ],
+   "wymiary_z_akcesoriami": [
+    2.75,
+    2.447,
+    3.508
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.375,
+     0.053,
+     -2.19
+    ],
+    [
+     1.375,
+     2.5,
+     1.318
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Glowa",
+    "Powieki",
+    "Kolo",
+    "RekaL",
+    "RekaP",
+    "Ogon"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 100,
+     "fps": 30,
+     "sekundy": 3.33,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 24,
+     "fps": 30,
+     "sekundy": 0.8,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 38,
+     "fps": 30,
+     "sekundy": 1.27,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "psota",
+     "dlugosc": 110,
+     "fps": 30,
+     "sekundy": 3.67,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [],
+ "kontrola": [
+  "maly_mors.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje brak -> ZGODNE",
+  "maly_mors__spoczynek.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-101 -> ZGODNE",
+  "maly_mors__chod.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-25 -> ZGODNE",
+  "maly_mors__radosc.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-39 -> ZGODNE",
+  "maly_mors__wyklucie.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-31 -> ZGODNE",
+  "maly_mors__psota.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-111 -> ZGODNE",
+  "maly_mors.glb: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje chod 0-24, psota 0-110, radosc 0-38, spoczynek 0-100, wyklucie 0-30 -> ZGODNE"
+ ]
+}

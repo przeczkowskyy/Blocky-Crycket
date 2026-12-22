@@ -48,10 +48,16 @@ PETY = {       # nazwa, umiejętność, opis, krótkie premie (DanePetow.luau); 
     "pandka": ("Scarf Panda", "Warm Scarf", "+15% Constitution, +5% Dexterity", ["+15% CON", "+5% DEX"]),
     "irbis": ("Frostpaw Leopard", "Snowflake Pounce", "Freezes the enemy on hit (25%)", ["FREEZE HITS!"]),
     "yeti_maluch": ("Little Yeti", "Avalanche Roar", "+20% Constitution, +5% Fish and XP from fights", ["+20% CON", "+5% FISH & XP"]),
+    # Lodowiec (22.12.2026, PROPOZYCJA): to samo zastrzeżenie — premie robocze, tylko do filmu scenki
+    "mszysta_myszka": ("Moss Mouse", "Rolling Moss", "+5% Dexterity", ["+5% DEX"]),
+    "pingwin_slizgacz": ("Slip Penguin", "Belly Slide", "+5% Luck", ["+5% LUCK"]),
+    "maly_mors": ("Walrus Pup", "Big Applause", "+15% Strength, +5% Constitution", ["+15% STR", "+5% CON"]),
+    "maly_narwal": ("Narwhal Calf", "Bubble Breach", "+35% Intelligence, +5% XP from fights", ["+35% INT", "+5% XP"]),
+    "mamucik": ("Little Mammoth", "Aurora Call", "+50% Strength, +6% Fish and XP from fights", ["+50% STR", "+6% FISH & XP"]),
 }
 SZANSE = {"pospolity": ("50%", "1 IN 2"), "zwykly": ("25%", "1 IN 4"), "rzadki": ("15%", "1 IN 7"),
           "epicki": ("8%", "1 IN 12"), "legendarny": ("2%", "1 IN 50")}      # te same w trzech jajkach
-ENERGIA = {"las": (110, 240, 228), "bagno": (170, 255, 80), "dzungla": (255, 140, 205), "gory": (214, 240, 255)}
+ENERGIA = {"las": (110, 240, 228), "bagno": (170, 255, 80), "dzungla": (255, 140, 205), "gory": (214, 240, 255), "lodowiec": (111, 242, 192)}
 # zapowiedź przed wybuchem: kolor energii zdradza rzadkość (tak będzie w grze)
 ZAPOWIEDZ = {0: "ALMOST!", 1: "ALMOST!", 2: "OOH! BLUE GLOW?!", 3: "WHOA! PURPLE GLOW?!", 4: "NO WAY! GOLD GLOW?!"}
 KONTUR = (26, 30, 58)

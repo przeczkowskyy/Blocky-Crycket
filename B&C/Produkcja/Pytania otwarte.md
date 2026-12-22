@@ -2928,4 +2928,5 @@ Rozstrzyga: D-320
 Gra: bc
 
 Szczegóły: plan i szkice w [[Lodowiec — plan krainy (propozycja)]]; plansze `swiat/lodowiec_potwory/podglad/przeciwnicy.jpg` i `swiat/lodowiec_pas/podglad/pas_z_gory.jpg`. Zdanie agenta (D-114): bez telemetrii nie wiemy, ilu graczy kończy Pustynię, więc budowa może poczekać na otwarcie Gór. Zmienię zdanie, jeśli dane pokażą, że gracze dochodzą do Strażnika Gór i wtedy przestają grać. Głazomłot w samej sylwetce trochę przypomina Muchomornika z Lasu.
-**Odpowiedź:**
+**Odpowiedź:** Paweł, 2026-12-22 (czat): „piątka zostaje, nazwa Brainfreeze Glacier, budowa po otwarciu Gór”.
+Rozstrzyga: D-322
