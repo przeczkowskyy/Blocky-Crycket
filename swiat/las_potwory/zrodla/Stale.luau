@@ -149,7 +149,23 @@ S.KOMUNIKATY_ODMOWY = {
 	auto_niedostepna = "AUTO is not available right now",
 	-- 13.12.2026 (OdtwarzaczWalki2): serwer nie odpowiedział na prośbę o walkę w czasie LIMIT_ODPOWIEDZI
 	brak_odpowiedzi = "The server didn't answer, try again in a moment",
+	-- D-321: próg poziomu przed Strażnikiem (klient zwykle pokaże PROG_KOMUNIKAT z liczbami, to jest odmowa serwera)
+	poziom_straznika = "The Guardian is too strong for you — level up first",
 }
+
+-- Próg poziomu przed Strażnikiem (D-321, 22.12.2026, pytanie 253 wariant a): na Strażnika krainy wchodzi się od podanego
+-- poziomu, żeby krainy nie dało się przebiec w kilkanaście minut. Kto pokonał go wcześniej, walczy dalej bez progu.
+-- JEDNO miejsce na liczby. Wyłączenie wszędzie: PROG_WLACZONY = false; w jednej krainie: poziom = 0 albo atrybut
+-- kontenera Stale_PROG_STRAZNIKA = 0.
+S.PROG_WLACZONY = true
+S.PROG_KRAIN = {
+	LasPasGra = { poziom = 7, pokonany = "PokonalStraznikaLasu" },
+	BagnoPasGra = { poziom = 20, pokonany = "PokonalStraznikaBagna" },
+	DzunglaPasGra = { poziom = 40, pokonany = "PokonalStraznikaDzungli" },
+	PustyniaPasGra = { poziom = 55, pokonany = "PokonalStraznikaPustyni" },
+}
+S.PROG_PODPOWIEDZ = "Reach LV %d"
+S.PROG_KOMUNIKAT = "Reach level %d to fight the Guardian — you are level %d"
 
 -- Auto-walka (D-287, Karol 16.12.2026; agent Karola): serię trzyma src/server/AutoWalka.server.luau w atrybutach gracza,
 -- ten pakiet tylko z niej korzysta — serwer potworów pyta ServerStorage/<AUTO_FOLDER>/Sprawdz przed walką z serii,
@@ -172,6 +188,8 @@ S.AUTO_CO = 0.25                       -- s między krokami serii u klienta
 -- typu: napis, liczbę albo wartość logiczną; listę napisów (np. SZABLONY) podaje się jako napis z przecinkami.
 -- Inne typy i nieznane nazwy są pomijane z ostrzeżeniem. Bez atrybutów (stary las) nic się nie zmienia.
 local kontenerStalych = script.Parent and script.Parent.Parent
+local progKrainy = kontenerStalych and S.PROG_KRAIN[kontenerStalych.Name]
+S.PROG_STRAZNIKA = if progKrainy then progKrainy.poziom else 0
 if kontenerStalych then
 	for nazwa, stara in S do
 		local nowa = kontenerStalych:GetAttribute("Stale_" .. nazwa)
@@ -192,6 +210,23 @@ if kontenerStalych then
 			end
 		end
 	end
+end
+
+-- D-321: brakujący poziom gracza przed Strażnikiem tej krainy → wymagany poziom; nil = wolno walczyć. Ta sama reguła
+-- u serwera (rozstrzyga) i u klienta (napis przy podpowiedzi E). Bohater wzorcowy (próby) i walka bez stanu gracza: bez progu.
+function S.brakPoziomu(gracz: Player): number?
+	local prog = S.PROG_STRAZNIKA
+	if S.PROG_WLACZONY ~= true or prog <= 0 or not progKrainy then
+		return nil
+	end
+	if kontenerStalych:GetAttribute(S.ATRYBUT_TESTU_BOHATERA) == true or gracz:GetAttribute(progKrainy.pokonany) == true then
+		return nil
+	end
+	local poziom = gracz:GetAttribute("Level")
+	if type(poziom) ~= "number" or poziom >= prog then
+		return nil
+	end
+	return prog
 end
 
 return S

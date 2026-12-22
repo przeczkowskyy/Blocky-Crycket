@@ -1162,6 +1162,10 @@ local function odswiezPodpowiedz()
 		local zostalo = Odtwarzacz.wolnaZa()
 		akcja = if zostalo > 0 then string.format("Fight (in %d s)", math.ceil(zostalo)) else "Fight"
 	end
+	local prog = if cfg:GetAttribute("Straznik") == true then Stale.brakPoziomu(gracz) else nil -- D-321
+	if prog then
+		akcja = string.format(Stale.PROG_PODPOWIEDZ, prog)
+	end
 	if podpowiedz.ObjectText ~= obiekt then
 		podpowiedz.ObjectText = obiekt
 	end
@@ -1195,6 +1199,13 @@ local function zacznijWalke(id: string, auto: boolean?): boolean
 		return false
 	end
 	if Odtwarzacz.czyTrwa() then
+		return false
+	end
+	-- D-321: za niski poziom na Strażnika — napis z liczbami zamiast prośby do serwera (serwer i tak odmówi)
+	local celu = folderStanu:FindFirstChild(id)
+	local prog = if celu and celu:GetAttribute("Straznik") == true then Stale.brakPoziomu(gracz) else nil
+	if prog then
+		pokazKomunikat(string.format(Stale.PROG_KOMUNIKAT, prog, gracz:GetAttribute("Level") or 1))
 		return false
 	end
 	local zostalo = Odtwarzacz.wolnaZa()

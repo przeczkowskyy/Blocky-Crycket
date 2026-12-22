@@ -135,6 +135,8 @@ class TestAtrybutow(unittest.TestCase):
         self.assertIn('kontener:SetAttribute("PodpisBaneraStraznika", PODPIS_BRAMY)', pas)
         # 3.12.2026: tryb nagrania — atrybut Workspace.NagranieMarketingu ustawia okno marketingu w Studio (blok @proby)
         brak = napisy(KLIENT, "GetAttribute") - serwer - odtwarzacz - szablon - {"PodpisBaneraStraznika", "NagranieMarketingu"}
+        # 22.12.2026 (D-321): poziom gracza (atrybut Level od serwera stanu gracza) w napisie „jesteś na poziomie…”
+        brak -= {"Level"}
         self.assertEqual(sorted(brak), [])
         self.assertIn("OstatniWynik", odtwarzacz)
         self.assertIn("Skora", szablon)
@@ -177,7 +179,17 @@ class TestZdalnej(unittest.TestCase):
         ciche = set(re.findall(r"(\w+) = true", ciche))
         powody = set(re.findall(r'odmowa\("(\w+)"', SERWER))
         self.assertTrue(powody, "nie znalazłem odmów w serwerze")
-        self.assertEqual(sorted(powody - ciche), ["blad_silnika"])
+        # poziom_straznika (D-321): klient potworów zatrzymuje taką prośbę sam, więc odmowa serwera to błąd albo oszustwo
+        self.assertEqual(sorted(powody - ciche), ["blad_silnika", "poziom_straznika"])
+
+    def test_prog_poziomu_straznika(self):
+        # D-321 (pytanie 253, wariant a): jedno miejsce na liczby, próg sprawdza serwer przed walką, klient tylko pokazuje
+        progi = dict(re.findall(r'(\w+PasGra) = \{ poziom = (\d+), pokonany = "PokonalStraznika\w+" \}', STALE))
+        self.assertEqual(progi, {"LasPasGra": "7", "BagnoPasGra": "20", "DzunglaPasGra": "40", "PustyniaPasGra": "55"})
+        cialo = bez_komentarzy(SERWER).split("zdalna.OnServerInvoke = function", 1)[1].split("\nend\n", 1)[0]
+        self.assertLess(cialo.find("Stale.brakPoziomu(gracz)"), cialo.find("Silnik.symuluj"))
+        self.assertGreater(cialo.find("Stale.brakPoziomu(gracz)"), 0)
+        self.assertEqual(KLIENT.count("Stale.brakPoziomu(gracz)"), 2)
 
     def test_klient_nic_nie_wysyla(self):
         kod = bez_komentarzy(KLIENT)

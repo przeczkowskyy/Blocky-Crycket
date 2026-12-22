@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 18:55 · Claude Code u Karola (próg poziomu przed Strażnikiem, D-321)
+- **Decyzja Karola (22.12, czat):** „Jeżeli tak uważasz, że tak być powinno, no to proszę, droga wolna”. Próg: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (pytanie 253, wariant a).
+- **W grze:** poniżej progu podpowiedź „Reach LV 20” zamiast „Fight” i napis z poziomem gracza; rozstrzyga serwer. Kto pokonał Strażnika wcześniej, walczy bez progu. Wyłącznik i liczby w jednym miejscu (`Stale.luau`).
+- **Naprawiony baner „FOREST GEM!”:** po dłuższej walce wchodził na baner „GROVE GUARDIAN DEFEATED!”, zanim ruszyła scena bramy (widać to było na nagraniu). Czeka teraz, aż scena się skończy. Poprawka wdrożona, w grze jeszcze nieobejrzana.
+- **Próba Play progu:** 21/21 we wszystkich czterech krainach (`swiat/las_potwory/testy/proba_progu.py`).
+- **Nowe narzędzia:** `tools/studio/film_walk_krain.py` (nagrywa wszystkie walki krainy i scenkę bramy) i `film_walk_sklej.py` (skleja je w ciągły film).
+- **Bez publikacji:** w Studio trwają zmiany sesji Pawła. Jedna próba Play (18:46) nałożyła się na próbę Pawła na drugim komputerze; w miejscu gry nic wtedy nie było zmieniane.
+- **Pliki:** `swiat/las_potwory/zrodla/`, `swiat/teleport_chmury/zrodla/KlientPortalu.client.luau`.
+
 ## 2026-12-22 18:40 · Claude Code u Pawła (UI: obrysy kart podpowiedzi i błędy okien)
 - **Polecenie Pawła (22.12, czat):** obrysy także na kartach podpowiedzi i wyłapanie błędów UI. Sesja 4 z [[Podział pracy na cztery sesje 2026-12-22]].
 - **Karty podpowiedzi** (przedmiot, heks, umiejętność, statystyka), wiersze tablicy questów i pola szuflady questów mają ciemny obrys.

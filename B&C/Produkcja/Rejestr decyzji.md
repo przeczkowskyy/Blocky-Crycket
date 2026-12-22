@@ -2226,3 +2226,12 @@ Gra: bc
 - Ceny, miejsca heksów i kupione poziomy zostają (kto miał STR I 3/5, ma BIG PAWS 3/5).
 - **Zastępuje:** w D-055 i D-267 premie do pojedynczych statystyk w drzewku (punkty daje już tylko ALL STATS), w D-292 warunek SKILL SLOT II. Rozstrzyga [[Pytania otwarte]] #273, wariant (a).
 - **Co nie jest tym przyjęte:** wybór ścieżki klasy (wariant b) — do rozmowy po opiniach testerów. Dokładne liczby są robocze, do strojenia.
+
+### D-321 Próg poziomu przed Strażnikiem krainy: Las 7, Bagno 20, Dżungla 40, Pustynia 55
+✅ zatwierdzona · gra / tempo / balans · 2026-12-22 · źródło: Karol na czacie z agentem 22.12: „Nie wiem, czy w grze powinien być taki próg, że musisz mieć ten level, aby dojść do kolejnej krainy. Jeżeli tak uważasz, że tak być powinno, no to proszę, droga wolna.” · agent: tak, próg powinien być · zdecydował: Karol 2026-12-22
+Gra: bc
+- Na Strażnika krainy wchodzi się od poziomu 7, 20, 40 i 55. Poniżej progu przy Strażniku jest „Reach LV 20” zamiast „Fight”.
+- Kto pokonał Strażnika przed wprowadzeniem progu, walczy z nim dalej bez ograniczeń. Próg nie zabiera doświadczenia ani nie zamyka zwykłych potworów.
+- **Po co:** testerzy przeszli grę w 1–1,5 h. W symulacji pospieszny gracz ma dziś trzy krainy w 4,6 h, z progiem w 6,2 h (cel z D-280: ok. 6 h).
+- **Liczby są robocze**, w jednej tabeli (`swiat/las_potwory/zrodla/Stale.luau`, `PROG_KRAIN`); `PROG_WLACZONY = false` wyłącza całość.
+- Rozstrzyga [[Pytania otwarte]] #253, wariant (a).

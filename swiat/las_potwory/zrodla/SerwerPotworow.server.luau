@@ -1009,6 +1009,11 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 		return odmowa("za_daleko")
 	end
 
+	-- 6a. próg poziomu przed Strażnikiem (D-321; liczby w Stale.PROG_KRAIN)
+	if p.strefa.d.straznik == true and Stale.brakPoziomu(gracz) then
+		return odmowa("poziom_straznika")
+	end
+
 	-- 6b. walka z serii AUTO (D-287): Strażnik nigdy, reszta według serii gracza (src/server/AutoWalka.server.luau)
 	local auto = czyWalkaAuto(wybor)
 	if auto then

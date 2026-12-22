@@ -447,16 +447,26 @@ local function spokoj(): boolean
 end
 
 local function banerGemu()
-	local t0 = os.clock()
 	task.wait(1)
 	local B = PO.brama_po_strazniku
-	while os.clock() - t0 < PO.baner_gemu_czekaj_max_s do
+	-- 22.12.2026 (film walk): czas liczony od chwili spokoju, nie od wygranej u serwera — przy dłuższej walce
+	-- czekaj_s mijało jeszcze na arenie i baner gemu wchodził na baner Strażnika, zanim ruszyła scena bramy
+	local spokojOd = nil
+	local spokojnie, ostatnio = 0, os.clock()
+	while spokojnie < PO.baner_gemu_czekaj_max_s and gracz.Parent do
 		local bk = workspace:FindFirstChild(B.kontener)
 		local st = bk and bk:GetAttribute(B.atrybut)
-		local brama = st == "sekwencja" or (st == "czeka" and os.clock() - t0 < B.czekaj_s)
-		if not brama and spokoj() then
-			break
+		local teraz = os.clock()
+		if spokoj() then
+			spokojOd = spokojOd or teraz
+			spokojnie += teraz - ostatnio
+			if st ~= "sekwencja" and not (st == "czeka" and teraz - spokojOd < B.czekaj_s) then
+				break
+			end
+		else
+			spokojOd = nil
 		end
+		ostatnio = teraz
 		task.wait(0.25)
 	end
 	pokazBaner(T.gem, T.gem_podpis, KOLOR_GEMU)

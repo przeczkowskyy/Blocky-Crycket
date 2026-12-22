@@ -2713,6 +2713,8 @@ Rozstrzyga: D-303
 Gra: bc
 
 Szczegóły: liczby i założenia w [[Tempo gry po ×10 — tabela (propozycja)]]. Próg nie zabiera doświadczenia (to inny mechanizm niż odrzucony w D-272 miękki próg „wykuj sprzęt”), tylko nie wpuszcza na Strażnika za wcześnie. W tej samej notatce są jeszcze dwie osobne propozycje: tempo ×2 po Strażniku Lasu zamiast Bagna (zmienia D-292; typowy gracz 6,3 h) i droższe wykucie w Dżungli i Pustyni (bez wpływu na czas) — zapytam o nie osobno, jeśli próg nie wystarczy. Niezależnie od wyboru warto zapisywać w grze moment i poziom pokonania każdego Strażnika: bez tego model zgaduje styl gracza.
+**Odpowiedź:** Karol, 2026-12-22 (czat): „Jeżeli tak uważasz, że tak być powinno, no to proszę, droga wolna” — agent uważa, że tak, więc wariant (a).
+Rozstrzyga: D-321
 
 ## 254. Karol: kołczan nad barkiem — co ustąpić?
 - Kołczan łuków starych zestawów (`klasyk_zwiadowca_*luk`) jest od 19.12 wyżej i bardziej ukośnie. Lotek nad prawym barkiem nie da się dać bez wejścia w ciało: duża głowa kota w obrocie do strzału i przy trafieniu sięga ok. 1 studa za bark (wejście −0,17…−0,28 studa).
