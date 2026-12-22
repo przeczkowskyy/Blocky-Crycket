@@ -225,5 +225,10 @@ Zrobione tak, jak w pierwszej opcji — każdą da się zmienić w danych albo w
 - **Bez umiejętności postać jest dziś dużo słabsza**, bo potwory skalibrowano pod sloty z założenia. Jeśli na starcie gracz ma 0 slotów (D-055), potwory pierwszych poziomów trzeba osłabić.
 - Odbioru przez człowieka (czy walka 15–30 s przy każdym potworze nie męczy) nikt nie sprawdzał — to sprawa odtwarzacza i przycisków „×2” / „pomiń”.
 
+## Efekty na ekranie (22.12.2026)
+- Każda umiejętność ma scenkę: przygotowanie, wypuszczenie i trafienie (`swiat/test_walki2/zrodla/ScenkiWalki.luau`). Którą scenkę gra umiejętność, mówi `Choreografie.luau`.
+- Pasywki pokazują się raz, na starcie walki. Stany (Burn, Poison, Slow…) mają ozdobę na postaci, dopóki trwają.
+- Efekty nie zmieniają obrażeń ani czasu tur. Zasady i przepisy: skill `animacje-i-efekty`, `references/walka.md`.
+
 ## Powiązane
 [[System RPG]] · [[Drzewko umiejętności postaci]] · [[Pety]] · [[Arena (PvP)]] · [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Sesja główna 2026-11-14 — zapis ustaleń]] · [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] · [[Sesja główna 2026-11-14 (3) — zapis ustaleń]]

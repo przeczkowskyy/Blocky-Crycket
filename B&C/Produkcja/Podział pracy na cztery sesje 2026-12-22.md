@@ -32,6 +32,20 @@ Polecenie Pawła (22.12.2026, czat): cztery sesje Claude Code naraz na jego komp
 4. **Przeciwnicy:** Las, Bagno, Dżungla, Pustynia, Góry. Umiejętności Gór mają już wersję 2 (pytanie #268) i mogą być punktem odniesienia. Efekty Pustyni: `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`.
 5. **Granice:** bez kolczastych gwiazdek. Popis do ok. 60 cząstek naraz, najwyżej dwie lampki. Obrażenia, czasy tur i kolejność zdarzeń zostają takie jak dziś. Na szczycie efektu widać obie postacie i liczby obrażeń, także na telefonie.
 
+### Wyniki (22.12, sesja 1)
+Wszystko jest w Studio. **Gracze zobaczą to dopiero po publikacji.**
+
+| Co | Wynik |
+|---|---|
+| Skill | Rozdział o walce w `animacje-i-efekty` (`references/walka.md`): zamach, trafienie, pocisk, zatrzymanie klatki, kamera, stany, kolory, budżet na telefon |
+| Pilot | Mighty Slash, Poison Arrow, Fireball. Paweł: „Mega dobre animacje” |
+| Gracz | 9 umiejętności, zwykłe ataki, krytyk, blok, unik, tarcza, leczenie, wskrzeszenie |
+| Pasywki | 13 i legendarne wskrzeszenie: krótki efekt na starcie walki |
+| Stany | 9 stanów na postaci oraz sen, kamuflaż i pnącza potworów |
+| Potwory | Las, Bagno, Dżungla, Pustynia, Góry |
+
+Filmy do porównań robi `swiat/test_walki2/testy/film_umiejetnosci.py`.
+
 ## Sesja 2: plan Lodowca (szósta kraina)
 **Paweł:** „druga sesja niech się zajmie […] budową nowej mapy. W sensie na razie tak plane, […] tego glaciera kolejnego […]. Użyj naszego skilla, którego mam do budowy mapu, korzystaj też z referencji z internetu, jak mogą taki biom wyglądać, co może zawierać. Zasugeruj przeciwników […], korzystając z zupełnie nowych brył i ogólnie schematów, żeby różniły się one od przeciwników z poprzednich krain, ale żeby były w tym samym stylu.”
 
@@ -72,6 +86,9 @@ Prowadzi ją sesja, która 21–22.12 zrobiła `ObrysyOkienClient`. Zakres: kart
 
 ## Znalezione po drodze
 Tu sesje dopisują błędy z cudzych plików.
+
+- **Lodowiec (sesja 2):** potwór z własnym pociskiem albo aurą potrzebuje wpisu w `Choreografie.SCENKI_AKTORA`. Bez wpisu gra tylko swój efekt, bez nowego trafienia.
+- **Potwory krain:** `test_logiki.py` w `swiat/las_potwory` ma 2 błędy na 17, bo `DanePotworow.luau` nie zgadza się z generatorem. W drzewie leżą niezapisane znaczniki Bagna i Dżungli innej sesji; po ich skończeniu trzeba uruchomić `python -B swiat/las_potwory/generuj_dane.py`.
 
 ## Powiązane
 - [[Zadania]], [[Pytania otwarte]], [[Rejestr decyzji]]

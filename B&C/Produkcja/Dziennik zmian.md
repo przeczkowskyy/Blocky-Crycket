@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 20:26 · Claude Code u Pawła (efekty walki, sesja 1)
+- **Polecenie Pawła (22.12, czat):** po filmach trzech pierwszych umiejętności „Mega dobre animacje”; do tego efekty dla umiejętności, które ich nie miały, i animacje stanów na postaci (Burn itp.).
+- **Gracz:** nowe efekty 9 umiejętności, zwykłego ciosu, krytyka, bloku, uniku, tarczy, leczenia i wskrzeszenia. Mag ma własną iskrę zwykłego ataku.
+- **Pasywki (nowe):** każda z 13 pasywek i legendarne wskrzeszenie pokazuje się raz, krótko, na starcie walki. Wcześniej w walkach krain nie było ich widać wcale.
+- **Stany na postaci:** podpalenie, trucizna, krwawienie, spowolnienie, ogłuszenie, złamany pancerz, Stone Skin, Barrier i Focus; osobno sen, kamuflaż i pnącza potworów.
+- **Potwory:** Las, Bagno, Dżungla, Pustynia i Góry. Własne efekty Pustyni i Gór zostały, doszło do nich mocniejsze trafienie.
+- **Bez zmian:** obrażenia i czasy tur. Jedyna zmiana serwera: odpowiedź z walką podaje id umiejętności gracza (do efektu pasywek).
+- **Sprawdzone:** 36 testów walki, filmy w Play każdej umiejętności i próba prawdziwej walki w Lesie; konsola bez błędów. Wskrzeszenie, leczenie i tarcza w samej walce sprawdzone tylko testami.
+- **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył.
+- **Skill:** `animacje-i-efekty` ma nowy rozdział o walce (`references/walka.md`) i źródła.
+- **Pliki:** `swiat/test_walki2/` (nowy `ScenkiWalki.luau`, `Efekty3D`, `Choreografie`, `OdtwarzaczWalki2`, testy, `film_umiejetnosci.py`, `proba_pasywek_play.py`), `swiat/las_potwory/zrodla/SerwerPotworow.server.luau`, `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`; w próbie Dżungli (`swiat/dzungla_pas_gra/testy/proba_play.py`) nowe nazwy czterech stanów.
+
 ## 2026-12-22 18:48 · Claude Code u Karola (próg poziomu przed Strażnikiem, D-321)
 - **Decyzja Karola (22.12, czat):** „Jeżeli tak uważasz, że tak być powinno, no to proszę, droga wolna”. Próg: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (pytanie 253, wariant a).
 - **W grze:** poniżej progu podpowiedź „Reach LV 20” zamiast „Fight” i napis z poziomem gracza; rozstrzyga serwer. Kto pokonał Strażnika wcześniej, walczy bez progu. Wyłącznik i liczby w jednym miejscu (`Stale.luau`).
