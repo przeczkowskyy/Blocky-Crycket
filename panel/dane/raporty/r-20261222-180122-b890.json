@@ -1,0 +1,23 @@
+{
+ "id": "r-20261222-180122-b890",
+ "tytul": "Lodowiec: plan szóstej krainy i szkice pięciu przeciwników",
+ "opis_md": "**Plan szóstej krainy, Lodowca. Na razie tylko pomysł i szkice, w grze nic się nie zmieniło.**\n\n**Kraina:** lodowiec oddaje wszystko, co połknął przez wieki, a kocia wyprawa przyszła po zguby. Zamiast śniegu jest błękitny lód, ciemna ścieżka i zorza. Po drodze: wielka ryba w lodzie, zapadnięty radar, głazy na lodowych nogach, tunel w niebieskim lodzie, czerwony wodospad.\n\n**Przeciwnicy:**\n- **Omszała Zgraja:** trzy kule mchu, w walce układają się w wieżę\n- **Zorzoskop:** trójnóg z jednym okiem, oślepia fleszem\n- **Głazomłot:** głaz na jednej nodze, przewraca się na gracza\n- **Narwal Wiertłoróg (rzadki):** pływa pod lodem i wyskakuje\n- **Mamut Mrozokieł (Strażnik):** cały mamut, zgodnie z uwagą Pawła; po walce oddaje klucz i idzie spać\n\n**W notatce są też** klucz na patyku, jajko, pięć petów, 15 zestawów przedmiotów, biżuteria, arena i kolejność prac.\n\n**Słabsze miejsca:** Głazomłot z daleka trochę przypomina Muchomornika. Kule mchu i Zorzoskop trzeba przy budowie mocniej odciąć od niebieskiego placu.\n\n**Zdanie agenta:** budowę zacząć po otwarciu Gór.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T18:01:22+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Lodowiec — plan krainy (propozycja).md",
+   "etykieta": "Plan Lodowca"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "Czy ta piątka przeciwników zostaje, która nazwa krainy (Brainfreeze, Popsicle czy Lost & Frozen Glacier) i czy budować dopiero po otwarciu Gór? (pytanie 276)",
+ "gra": "bc"
+}

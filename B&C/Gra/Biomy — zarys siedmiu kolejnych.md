@@ -31,6 +31,7 @@ Bagno: Rechotek (Zwiadowca), Bulgotnik (Mag), Kłodokłap (Wojownik), rzadka Rop
 ## Powiązane
 - [[Pustynia — plan krainy (propozycja)]] — pełny plan Pustyni (15.12.2026)
 - [[Góry — plan krainy (propozycja)]] — koncept Gór (20.12.2026)
+- [[Lodowiec — plan krainy (propozycja)]] — plan Lodowca (22.12.2026)
 - [[Biom Las]]
 - [[Rejestr decyzji]] (D-059, D-060, D-061, D-069, D-075, D-076, D-077)
 - [[Klocki — Blender i Roblox]]

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 18:01 · Claude Code u Pawła (Lodowiec: plan szóstej krainy i szkice)
+- **Polecenie Pawła (22.12, czat):** plan Lodowca i szkice, bez budowy w Studio. Notatka: [[Lodowiec — plan krainy (propozycja)]], pytanie 276.
+- **Kraina:** lodowiec jako biuro rzeczy znalezionych. Błękitny lód, ciemna ścieżka, zorza, pomarańczowa wyprawa; siedem stref i tunel w niebieskim lodzie.
+- **Przeciwnicy:** trzy kule mchu, trójnóg z okiem, głaz na jednej nodze, narwal pod lodem, mamut. W notatce jest tabela brył i ruchu 25 dotychczasowych potworów.
+- **Uwaga Pawła w trakcie:** mamut ma być cały, nie w połowie w skale lodowej. Szkic zrobiony od nowa.
+- **Czego nie ma:** klipów, liczb walki, modeli do gry. Mech i pomarańcz są za mało odcięte jasnością od placu walki (ΔL* ok. 5); zapisane do poprawy przy budowie.
+- **Pliki:** `swiat/lodowiec_potwory/`, `swiat/lodowiec_pas/`.
+
 ## 2026-12-22 17:50 · Claude Code u Pawła (podział pracy na cztery sesje)
 - **Polecenie Pawła (22.12, czat):** cztery sesje naraz: efekty walki i ruchu, plan Lodowca, uwagi Karola z gry, obrysy i błędy UI. Zadania, podział plików i kolejka do Play: [[Podział pracy na cztery sesje 2026-12-22]].
 - **Uwagi Karola (14 punktów)** sprawdzone z kodem: dwie są już zrobione (AUTO na zębatce, DEX I i II), jedna jest sprzeczna z D-292 (Rybki w samouczku) i idzie jako pytanie.

@@ -2918,3 +2918,12 @@ Gra: bc
 Szczegóły: pomiary i tabela w [[Przegląd logiki drzewka 2026-12-22]], plansze w `assets/makiety/drzewko-rozne-heksy/`. Zapisy graczy, ceny i miejsca heksów zostają. Dotyczy ustaleń D-055 (procenty do statystyk w drzewku), D-267 (minimum za rangę) i D-292 (Slot II po Strażniku Dżungli).
 **Odpowiedź:** Karol, 2026-12-22 (czat): „tak” na wariant (a) — przebudowa i publikacja po testach.
 Rozstrzyga: D-320
+
+## 276. Paweł: Lodowiec — czy ten plan krainy zostaje?
+- Potwory: trzy kule mchu, trójnóg z okiem, głaz na jednej nodze, narwal pod lodem i cały mamut jako Strażnik. Zostają czy któregoś wymienić?
+- Nazwa: (a) Brainfreeze Glacier — poleca agent, (b) Popsicle Glacier, (c) Lost & Frozen Glacier.
+- Budowa: (a) po otwarciu Gór — poleca agent, (b) od razu.
+Gra: bc
+
+Szczegóły: plan i szkice w [[Lodowiec — plan krainy (propozycja)]]; plansze `swiat/lodowiec_potwory/podglad/przeciwnicy.jpg` i `swiat/lodowiec_pas/podglad/pas_z_gory.jpg`. Zdanie agenta (D-114): bez telemetrii nie wiemy, ilu graczy kończy Pustynię, więc budowa może poczekać na otwarcie Gór. Zmienię zdanie, jeśli dane pokażą, że gracze dochodzą do Strażnika Gór i wtedy przestają grać. Głazomłot w samej sylwetce trochę przypomina Muchomornika z Lasu.
+**Odpowiedź:**
