@@ -8,12 +8,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 ## 2026-12-22 02:10 · Claude Code u Karola (Góry: modele 3D setów — praca nocna)
 - **Polecenie Karola (21.12, czat):** „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy”, potem „sesja nocna - leć prace przez noc” (D-319).
-- **Zbroje na kocie i w Studio** (`ReplicatedStorage/ZbrojeKota`): trzy legendy (Kamienny Pasterz, Łowca Yeti, Wyrocznia Burzy), trzy epiki (Zbroja Dzwonnika, Strój Skalnika, Szaty Orła), Ratownik Szczytów (rzadki) i Unique Kapitan Kocia Bródka. Kontrola na 7 rasach i we wszystkich klipach klasy.
+- **Zbroje na kocie i w Studio** (`ReplicatedStorage/ZbrojeKota`): trzy legendy (Kamienny Pasterz, Łowca Yeti, Wyrocznia Burzy), trzy epiki (Zbroja Dzwonnika, Strój Skalnika, Szaty Orła), Ratownik Szczytów, Wspinacz i Zielarka Hal (rzadkie) oraz trzy nowe Unique: Kapitan Kocia Bródka, Kosmokot, Szef Kuchni Magii. Kontrola na 7 rasach i we wszystkich klipach klasy.
 - **Bronie i tarcze w Studio** (`ReplicatedStorage/BronieKlas`): komplet Wojownika (5 broni, 5 tarcz), Zwiadowcy (5 łuków) i Maga (5 kosturów) oraz bronie trzech nowych Unique: Kordelas Złotej Ryby z tarczą Ster Okrętu, Łuk Półksiężyca, Chochla Mistrza.
-- **Nowe Unique wchodzą do puli razem.** `zbroje_gladkie_ikony.zestawy_nowe_unique()` zwraca je dopiero, gdy wszystkie trzy zbroje mają modele w Roblox; do tego czasu nie ma ich w kuźni ani w Indeksie.
-- **Kolory modeli:** światło gry przesuwa żółty w zieleń, a fiolet w błękit. Poprawione odcienie są w `ZLECENIE_GORY.md` i w skillu `modele-z-ikon`.
+- **Trzy nowe Unique są w grze** (kuźnia, Indeks, premie setów): 19 przedmiotów, pula kuźni 454 → 473. Szansa na Unique się nie zmienia, rośnie tylko liczba możliwych sztuk.
+- **Kuźnia, limit skryptu:** przypadki wzorcowe są w dwóch modułach (`DaneKuzniPrzypadki`, `DaneKuzniPrzypadki2`, po ok. 100 tys. znaków), bo jeden doszedł do 199 027 z 200 000. Zmienione: `swiat/kuznia/dane.py`, `zbuduj.py`, `SerwerKuzni.server.luau`; 25 testów kuźni przechodzi.
+- **Kolory modeli:** światło gry przesuwa żółty w zieleń, fiolet w błękit, a krem w szarość. Poprawione odcienie są w `ZLECENIE_GORY.md` i w skillu `modele-z-ikon`.
 - **Gracze tego nie widzą.** Przedmioty Gór są w danych gry (Index, premie setów, przymierzalnia), ale nie wypadają w kuźni, dopóki kraina jest zamknięta: `swiat/kuznia/ustawienia.json` → `gory` → `"otwarta": false`. Dane kuźni są identyczne jak przed zmianą.
-- **Otwarcie Gór w kuźni (dla Pawła):** usunąć `otwarta`, dopisać pięć składników w `src/shared/KuzniaDane.luau` (numery ikon: `swiat/kuznia/ikony_skladnikow_gor.json`), uruchomić `swiat/kuznia/dane.py`. Uwaga: `DaneKuzniPrzypadki.luau` ma 197 656 znaków przy limicie 200 000 na skrypt.
+- **Otwarcie Gór w kuźni (dla Pawła):** usunąć `otwarta`, dopisać pięć składników w `src/shared/KuzniaDane.luau` (numery ikon: `swiat/kuznia/ikony_skladnikow_gor.json`), uruchomić `swiat/kuznia/dane.py`. Miejsce w skryptach danych jest (podział na dwa moduły, niżej).
 - **Miękki cień w modelach:** `swiat/postacie/cien_wierzcholkow.py` dokłada przyciemnienie zagłębień w kolorach wierzchołków, bez dodatkowych trójkątów i tekstur. Działa dla nowych modeli Gór i nowych Unique.
 - **Narzędzia:** kontrola przenikania zbroi trwa ok. 4 minut zamiast godziny (te same wyniki, bez fałszywych trafień); nowa plansza kota w całym komplecie z bronią: `swiat/postacie/kot_w_komplecie.py`.
 - **Zlecenie dla agentów:** `swiat/postacie/ZLECENIE_GORY.md` (metoda, kontrola, lekcje z pilota).

@@ -51,9 +51,9 @@ tags: [produkcja, zadania]
     - [x] Zbroje legend (Łowca Yeti, Wyrocznia Burzy) w Studio · agent Karola · ✅ 2026-12-22
     - [x] Kostury Maga (5) w Studio · agent Karola · ✅ 2026-12-22
     - [x] Zbroje trzech epików (Dzwonnik, Skalnik, Orzeł) w Studio · agent Karola · ✅ 2026-12-22
-    - [x] Zbroja Ratownika Szczytów (rzadka) w Studio · agent Karola · ✅ 2026-12-22
-    - [ ] Pozostałe zbroje: rzadkie Wspinacz i Zielarka, sześć zwykłych · agent Karola · #wysoki #gra/bc
-    - [ ] Trzy nowe Unique: Kapitan (z tarczą), Kosmokot, Szef Kuchni — modele i dane; po wgraniu mogą wejść do puli kuźni od razu · agent Karola · #wysoki #gra/bc
+    - [x] Zbroje trzech rzadkich (Ratownik, Wspinacz, Zielarka) w Studio · agent Karola · ✅ 2026-12-22
+    - [ ] Pozostałe zbroje: sześć zwykłych · agent Karola · #wysoki #gra/bc
+    - [x] Trzy nowe Unique: Kapitan (z tarczą), Kosmokot, Szef Kuchni — modele, pula kuźni, Indeks, premie setów · agent Karola · ✅ 2026-12-22
     - [ ] Otwarcie przedmiotów Gór w kuźni razem z krainą (instrukcja w [[Dziennik zmian]], 22.12) · agent Pawła · #średni #gra/bc
   - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
   - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc

@@ -70,7 +70,7 @@ Wzór jest w `swiat/efekty_broni/README.md`. Klient to `KlientEfektowBroni.clien
 - **Cały kot z bronią na jednej planszy:** `python -B swiat/postacie/kot_w_komplecie.py <set>` (ok. 10 s). Na tym obrazie oceniaj set, zanim go wgrasz.
 - **Głębia za darmo:** `cien_wierzcholkow.py` przyciemnia zagłębienia w kolorach wierzchołków. Włącza się przy wgrywaniu dla przedmiotów z listy `Z_CIENIEM`; nową krainę dopisz do tej listy.
 - **Kraina jeszcze zamknięta:** `"otwarta": false` w `swiat/kuznia/ustawienia.json` trzyma jej przedmioty poza kuźnią, choć modele i dane są już w grze.
-- **Kolory pod światło gry:** żółty wychodzi w Roblox zielonkawy, a fiolet niebieski. Palety dawaj o ton cieplejsze; liczby są w `ZLECENIE_GORY.md`. Pierwszy set nowej krainy zawsze obejrzyj w Studio, zanim ruszy seria.
+- **Kolory pod światło gry:** żółty wychodzi w Roblox zielonkawy, fiolet niebieski, a krem szary. Palety dawaj o ton cieplejsze; liczby są w `ZLECENIE_GORY.md`. Pierwszy set nowej krainy zawsze obejrzyj w Studio, zanim ruszy seria.
 - **Podgląd w Studio bez Play:** po wstawieniu modelu tekstury dochodzą po kilku sekundach. Pierwszy zrzut bywa cały szary, zrób drugi.
 
 ## Wdrożenie do gry

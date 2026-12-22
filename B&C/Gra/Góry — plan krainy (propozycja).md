@@ -353,7 +353,7 @@ premie ⚙ jako „(soon)”. Szczegóły: `swiat/bizuteria/README.md`.
 - 15 setów: 90 przedmiotów i 5 tarcz, czyli ok. **95 modeli 3D z ikonami** (ok. 5–6 arkuszy Higgsfield).
 - 11 ikon biżuterii (1 arkusz), 5 ikon składników, ikony klucza, kłódki i ogniwa, 5 ikon petów.
 - Trzy nowe Unique, po jednym na klasę (Paweł 21.12: „dodając jeden unique”, potem „zróbmy jeszcze unique dla wojownika i maga”) — niżej; 19 przedmiotów z tarczą.
-- **Stan modeli (22.12.2026):** ikony przyjęte przez Karola (D-319). Modele w Studio: wszystkie 15 broni i 5 tarcz oraz zbroje trzech legend, trzech epików i Ratownika Szczytów. Pozostałe zbroje w pracy, lista w [[Zadania]]. Epicki set Maga to **Szaty Orła / Galewing** zamiast Szat Kopczyka (D-316, D-319). Przedmioty nie wypadają, dopóki Góry są zamknięte w `swiat/kuznia/ustawienia.json`.
+- **Stan modeli (22.12.2026):** ikony przyjęte przez Karola (D-319). Modele w Studio: wszystkie 15 broni i 5 tarcz oraz zbroje trzech legend, trzech epików i trzech rzadkich. Sześć zwykłych zbroi w pracy, lista w [[Zadania]]. Epicki set Maga to **Szaty Orła / Galewing** zamiast Szat Kopczyka (D-316, D-319). Przedmioty nie wypadają, dopóki Góry są zamknięte w `swiat/kuznia/ustawienia.json`.
 - **Arkusze ikon (21.12.2026, propozycja):** 8 arkuszy Higgsfield (ok. 16 kredytów), 125 ikon: 95 Gór, 19 Unique, 11 biżuterii. Pliki, seedy i lista poprawek: `assets/refs/przedmioty_gory/CZYTAJ.md`. Nic nie jest wgrane do Roblox.
 
 ### Nowe Unique (propozycja)
