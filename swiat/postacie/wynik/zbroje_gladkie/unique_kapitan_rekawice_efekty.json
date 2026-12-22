@@ -1,0 +1,20 @@
+{
+ "id": "unique_kapitan_rekawice",
+ "nazwa": "Rękawice Kapitana",
+ "set": "Kapitan Kocia Bródka",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "8FF0E0",
+ "efekty": "pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.88,
+    0.5
+   ]
+  }
+ },
+ "czesci": {}
+}

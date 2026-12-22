@@ -1,0 +1,25 @@
+{
+ "unique_kapitan_helm": {
+  "Helm": 5716,
+  "Chusta": 192
+ },
+ "unique_kapitan_klata": {
+  "Klata": 3848,
+  "Poly": 1280,
+  "Naramiennik": 580,
+  "Rekaw_Gora": 144,
+  "Rekaw": 454,
+  "Mewa": 680
+ },
+ "unique_kapitan_rekawice": {
+  "Rekawica": 1938
+ },
+ "unique_kapitan_pas": {
+  "Pas": 2160,
+  "Swiec_Soczewka": 72
+ },
+ "unique_kapitan_buty": {
+  "But_Golen": 850,
+  "But_Stopa": 1180
+ }
+}

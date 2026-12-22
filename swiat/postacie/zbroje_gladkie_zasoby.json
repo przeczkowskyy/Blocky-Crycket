@@ -4857,5 +4857,55 @@
     "asset": "124601676269148",
     "moderacja": "Approved",
     "use": true
+  },
+  "unique_kapitan_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kapitan_helm_cien.glb",
+    "sha256": "8cc1c55c778d1f3ffe238305a6e9a5b09c6fd8838a6faaa27627830f0a9f2cd5",
+    "czas": "2026-12-22 03:18",
+    "operacja": "38bf3182-9ede-4d7c-9f31-03cdd35ccb3e",
+    "asset": "121727280408453",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kapitan_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kapitan_klata_cien.glb",
+    "sha256": "cfd8a4fca8c90b31bf5d3a80576732321ee73568a71a00d00418d0af105c4aab",
+    "czas": "2026-12-22 03:18",
+    "operacja": "9f568cc7-1a99-4fa8-95f1-cd4f30913b76",
+    "asset": "123943406159096",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kapitan_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kapitan_rekawice_cien.glb",
+    "sha256": "35264fafb5fc9ed2b3bf2db17f6284f5c3f90d89312ef29776da7e3233ab75c7",
+    "czas": "2026-12-22 03:18",
+    "operacja": "981e5ad7-fe05-428f-8f05-99595e46488e",
+    "asset": "130389000716956",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kapitan_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kapitan_pas_cien.glb",
+    "sha256": "7bd8ab9ed109d2556422d0879bf81dffb5e4c53346c472488f550ed4bb03bd19",
+    "czas": "2026-12-22 03:19",
+    "operacja": "4a565a7a-d0ff-4059-8044-62b3d4962f02",
+    "asset": "135810049277178",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kapitan_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kapitan_buty_cien.glb",
+    "sha256": "939df7a1911f5cc2dbbe229c0c74abb7ae536d67227cd68d8cc05ff547f563d8",
+    "czas": "2026-12-22 03:19",
+    "operacja": "3a63a408-0e9f-484f-b7fc-60eb3e397ae6",
+    "asset": "113763266840741",
+    "moderacja": "Approved",
+    "use": true
   }
 }

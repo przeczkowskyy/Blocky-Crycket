@@ -32,9 +32,30 @@ UJECIA = (("bohater", "spoczynek", (0.42, 0.14, 1.0)), ("cios", "cios", (-0.45, 
           ("bok", "spoczynek", (-1.0, 0.14, 0.35)), ("tyl", "spoczynek", (0.55, 0.24, -1.0)))
 
 
+TARCZE_UNIQUE = {"unique_kapitan": "ster_okretu"}
+
+
+def _lapy_unique(zid):
+    """Broń setu Unique z sekcji „gra” pliku <id>_efekty.json, tarcza z tarcze_wdrozenie.json (pochylenie jak w grze)."""
+    from swiat.postacie import tarcze_gra as TG
+    with open(os.path.join(BRONIE, zid + "_efekty.json"), encoding="utf-8") as f:
+        g = json.load(f)["gra"]
+    k = g["kot"]
+    w = [(zid, os.path.join(BRONIE, zid + ".glb"), k["zaczep"], k["pos"], k["rot"], g["klasa"])]
+    if zid in TARCZE_UNIQUE:
+        with open(TG.WDROZENIE, encoding="utf-8") as f:
+            t = json.load(f)[TARCZE_UNIQUE[zid]]
+        c = t["chwyt"]
+        pos, rot = TG.kot_tarczy(c["pos"], c["rot"], TARCZE_UNIQUE[zid])
+        w.append((t["id"], os.path.join(BRONIE, t["id"] + ".glb"), c["zaczep"], pos, rot, "tarcza"))
+    return w
+
+
 def przedmioty_w_lapach(zid):
     """[(id, plik GLB, zaczep, pos, rot, rodzaj)] broni i tarczy setu — z tych samych wpisów, z których korzysta gra."""
     from swiat.postacie import sety_gory_sklep as SG
+    if zid.startswith("unique_"):                       # Unique nie ma w katalogu krainy: chwyt z danych broni i tarczy
+        return _lapy_unique(zid)
     SG.ustaw(zbroja=False)
     w = []
     for b in SG.S.wpisy_broni():

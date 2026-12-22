@@ -1,0 +1,25 @@
+{
+ "id": "unique_kapitan_pas",
+ "nazwa": "Pas z Mapą Skarbu i Lunetą",
+ "set": "Kapitan Kocia Bródka",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "8FF0E0",
+ "efekty": "puls,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.3606691907069847,
+    0.41041824419186557,
+    0.9635295583476717
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Soczewka": {
+   "neon": "8FF0E0",
+   "puls": 0.6
+  }
+ }
+}
