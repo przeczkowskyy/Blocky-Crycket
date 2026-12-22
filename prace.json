@@ -2,6 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T10:41:20+01:00",
- "prace": []
+ "aktualizacja": "2026-12-22T11:28:47+01:00",
+ "prace": [
+  {
+   "id": "drzewko-telefon",
+   "tytul": "Drzewko: opis wezla po dotknieciu na telefonie, potem przeglad logiki",
+   "stan": "w_toku",
+   "start": "2026-12-22T11:28:47+01:00",
+   "koniec_szacowany": "2026-12-22T12:58:47+01:00",
+   "aktualizacja": "2026-12-22T11:28:47+01:00",
+   "obszary": [
+    "src/client/SkillTreeClient.client.luau",
+    "src/shared/SkillTreeData.luau",
+    "studio:SkillTree"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
