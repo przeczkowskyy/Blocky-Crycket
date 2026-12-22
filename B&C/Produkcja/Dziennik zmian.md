@@ -22,6 +22,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Narzędzie zbroi** (`swiat/postacie/zbroje_gladkie.py`) uruchomione bez zestawu pokazuje teraz tylko pomoc; wcześniej przebudowywało pierwszy zestaw z listy.
 - **Zlecenie dla agentów:** `swiat/postacie/ZLECENIE_GORY.md` (metoda, kontrola, lekcje z pilota).
 - **Próby w grze (22.12, 04:43–04:53):** wszystkie 15 setów Gór i trzy Unique założone na kota (po 5 przedmiotów, ruchome części działają); walka 9 broniami (trzy Unique, trzy legendy, trzy zwykłe) bez błędów; kuźnia 15 z 15 prób.
+- **Efekty broni:** poświaty, iskry i smugi trzech Unique i trzech legend Gór działają w świecie i w walce; Unique mają tęczową obwódkę, planety Kosmokota krążą. Test `swiat/efekty_broni/testy/proba_play.py` poprawiony: broń w świecie jest schowana od D-244, więc na czas pomiaru pokazuje ją lokalnie; czyta też katalog broni Gór.
+- **Raport w panelu:** `r-20261222-052831-d68b` (8 zdjęć).
 - **Publikacja:** wersja 1925 (22.12, 05:18). Wchodzą do niej też wdrożone wcześniej w Studio zmiany Pawła: obrysy okien, teksty w ramkach i efekty otwierania jajek krain.
 - **Narzędzie publikacji:** `tools/studio_okno.py --zamknij-pakiety` zamyka okienko „Modyfikacja pakietów…” (klik w „OK”, zmiany zostają). Pierwsza próba publikacji tej nocy stanęła na tym okienku.
 - **Plansza wszystkich 18 setów na kocie:** `swiat/postacie/wynik/komplety/_gory_i_unique_18.jpg`.

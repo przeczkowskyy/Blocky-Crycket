@@ -75,13 +75,19 @@ while os.clock() - t0 < 15 and not uchwyt do
 	if not uchwyt then task.wait(0.5) end
 end
 if not uchwyt then return H:JSONEncode({ brak = "nie ma broni z tagiem w Workspace" }) end
-task.wait(1)
+-- od D-244 (7.12.2026) broń w świecie jest schowana (Transparency 1), a wtedy klient gasi obwódkę i ruch planet —
+-- na czas pomiaru pokazujemy uchwyt lokalnie, na końcu wraca poprzednia wartość
+local bylo = uchwyt.Transparency
+uchwyt.Transparency = 0
+task.wait(1.2)
 local planeta = uchwyt:FindFirstChild("Orbita_1")
 local p1 = planeta and uchwyt.CFrame:PointToObjectSpace(planeta.Position)
 local s1 = E.Sygnaly.SterowanieKlienta:Invoke("stan")
 task.wait(1.5)
 local p2 = planeta and uchwyt.CFrame:PointToObjectSpace(planeta.Position)
 local s2 = E.Sygnaly.SterowanieKlienta:Invoke("stan")
+local widoczna = uchwyt.Transparency
+uchwyt.Transparency = bylo
 local em, sm, bm = 0, 0, 0
 for _, d in uchwyt:GetDescendants() do
 	if d:IsA("ParticleEmitter") then em += 1 end
@@ -96,7 +102,7 @@ while kot and kot ~= workspace do
 end
 return H:JSONEncode({ sciezka = uchwyt:GetFullName(), kot = kot and kot.Name, wlasciciel = wl,
 	ja = gracz.UserId, ruchPlanety = (p1 and p2) and (p2 - p1).Magnitude or -1, emitery = em, smugi = sm, cieciwa = bm,
-	stan1 = s1, stan2 = s2, przezroczystosc = uchwyt.Transparency })
+	stan1 = s1, stan2 = s2, przezroczystosc = widoczna })
 '''
 
 
@@ -108,6 +114,16 @@ def dane_broni(ids):
     w = {}
     for e in BGU.bronie_do_gry(set(ids)):
         w[e["id"]] = (e["dane"]["gra"]["klasa"], e["dane"])
+    # legendy Gór (D-319): są w Studio, ale nie w grze (kraina zamknięta), więc nie mają sekcji „gra” — klasa z katalogu Gór
+    brak = [i for i in ids if i not in w]
+    if brak:
+        with open(os.path.join(REPO, "swiat", "postacie", "bronie_gory_sklep.json"), encoding="utf-8") as f:
+            kat = {p["id"]: p for p in json.load(f)["przedmioty"]}
+        for i in brak:
+            sc = os.path.join(BGU.WYNIK, i + "_efekty.json")
+            if i in kat and os.path.isfile(sc):
+                with open(sc, encoding="utf-8") as f:
+                    w[i] = (kat[i]["klasa"], json.load(f))
     return w
 
 

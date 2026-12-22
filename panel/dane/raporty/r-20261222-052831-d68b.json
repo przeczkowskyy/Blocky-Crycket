@@ -1,0 +1,20 @@
+{
+ "id": "r-20261222-052831-d68b",
+ "tytul": "Góry: 15 setów i 3 nowe Unique mają modele 3D",
+ "opis_md": "**Wszystkie 18 setów ma modele 3D. Gracze mają już 3 nowe Unique, a 15 setów Gór czeka na otwarcie krainy.**\n\n**Co już działa u graczy (wersja 1925, 22.12 o 5:18)**\n- Trzy nowe Unique: Kapitan Kocia Bródka (Wojownik), Kosmokot (Zwiadowca), Szef Kuchni Magii (Mag). Wypadają w kuźni, są w Indeksie i mają premie setu.\n- Szansa na Unique się nie zmieniła. Przybyło tylko możliwych sztuk.\n- W tej samej wersji weszły zmiany Pawła, które czekały w Studio: obrysy okien, teksty w ramkach i efekty otwierania jajek.\n\n**Co czeka na otwarcie krainy**\n- 15 setów Gór: 3 legendy, 3 epickie, 3 rzadkie i 6 zwykłych, razem z 15 broniami i 5 tarczami.\n- Gracze ich nie zobaczą, dopóki Góry są zamknięte. Instrukcja otwarcia dla Pawła jest w dzienniku zmian.\n\n**Sprawdzone w grze**\n- Każdy z 18 setów założony na kota, ruchome części działają.\n- Walka 9 broniami: trzy Unique, trzy legendy i trzy zwykłe. Bez błędów.\n- Poświaty, iskry i smugi trzech Unique i trzech legend, a przy Unique także tęczowa obwódka.\n- Kuźnia: 15 z 15 prób.\n- Przenikanie zbroi na 7 rasach i we wszystkich ruchach klasy.\n\n**Co wybrałem sam w nocy (można cofnąć)**\n- Nowe Unique od razu w kuźni, bez czekania na Góry.\n- Cieplejszy krem na stroju kucharza i owczej wełnie, bo w świetle gry szarzał.\n- Trzy nazwy opisują to, co widać na ikonie: Kask z Goglami, Puchowa Kurtka z Odciskiem Łapy, Podwójny Pas z Klamrami.\n\n**Słabsze miejsca**\n- Trzonek młota Kamiennego Pasterza ociera bok zbroi.\n- Ster Okrętu lekko zachodzi na surdut Kapitana, gdy kot stoi.\n- Wąsy kota przebijają obręcz bańki Kosmokota.\n- Kostur Orła przechodzi przez pióra na barku.\n- Butów prawie nie widać z kamery gry, bo koty mają krótkie nogi.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-22T05:28:31+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg",
+  "zrzut_7.jpg",
+  "zrzut_8.jpg"
+ ],
+ "gra": "bc"
+}
