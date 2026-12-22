@@ -1,0 +1,25 @@
+{
+ "id": "gory_epik_skalnik_pas",
+ "nazwa": "Pas z Gwizdkiem",
+ "set": "Strój Skalnika",
+ "klasa": "zwiadowca",
+ "rzadkosc": "epic",
+ "kolor_efektu": "2FE3EE",
+ "kolor_efektu2": "D9FFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    0.942
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Spirala": {
+   "neon": "2FE3EE",
+   "puls": 0.6
+  }
+ }
+}

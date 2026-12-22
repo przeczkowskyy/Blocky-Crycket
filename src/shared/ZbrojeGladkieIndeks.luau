@@ -368,6 +368,13 @@ return {
 			{ id = "gory_epik_dzwonnik_pas", nazwa = "Bellhorn Bell Belt", slot = "Belt" },
 			{ id = "gory_epik_dzwonnik_buty", nazwa = "Bellhorn Hoof Boots", slot = "Boots" },
 		} },
+		{ id = "gory_epik_skalnik", nazwa = "Cragtooth Garb", klasa = "Scout", kraina = "gory", rzadkosc = "epic", poziom = 48, przedmioty = {
+			{ id = "gory_epik_skalnik_helm", nazwa = "Cragtooth Marmot Hood", slot = "Helmet" },
+			{ id = "gory_epik_skalnik_klata", nazwa = "Cragtooth Shingle Vest", slot = "Chest" },
+			{ id = "gory_epik_skalnik_rekawice", nazwa = "Cragtooth Pick Claws", slot = "Gloves" },
+			{ id = "gory_epik_skalnik_pas", nazwa = "Cragtooth Whistle Belt", slot = "Belt" },
+			{ id = "gory_epik_skalnik_buty", nazwa = "Cragtooth Digging Boots", slot = "Boots" },
+		} },
 		{ id = "gory_legenda_pasterz", nazwa = "Stone Shepherd", klasa = "Warrior", kraina = "gory", rzadkosc = "legendary", poziom = 50, przedmioty = {
 			{ id = "gory_legenda_pasterz_helm", nazwa = "Stone Shepherd Hood", slot = "Helmet" },
 			{ id = "gory_legenda_pasterz_klata", nazwa = "Stone Shepherd Plate", slot = "Chest" },

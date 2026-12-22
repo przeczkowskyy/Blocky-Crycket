@@ -1,0 +1,24 @@
+{
+ "gory_epik_skalnik_helm": {
+  "Helm": 5412
+ },
+ "gory_epik_skalnik_klata": {
+  "Klata": 4026,
+  "Poly": 1160,
+  "Naramiennik": 1552,
+  "Swiec_Spirala": 230
+ },
+ "gory_epik_skalnik_rekawice": {
+  "Rekawica": 2218
+ },
+ "gory_epik_skalnik_pas": {
+  "Pas": 1142,
+  "Swiec_Spirala": 250,
+  "Gwizdek": 276,
+  "Lina": 540
+ },
+ "gory_epik_skalnik_buty": {
+  "But_Golen": 1052,
+  "But_Stopa": 944
+ }
+}

@@ -390,6 +390,197 @@
    "ikona_roblox": "rbxassetid://140574953394055"
   },
   {
+   "id": "gory_epik_skalnik_helm",
+   "nazwa": "Kaptur ze Świstaka z Kryształowymi Zębami",
+   "opis": "zbroja gładka Strój Skalnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2700,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 13,
+    "Dexterity": 15
+   },
+   "krok": {
+    "Luck": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_skalnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_skalnik_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_skalnik_helm",
+   "nazwa_en": "Cragtooth Marmot Hood",
+   "rzadkosc": "epic",
+   "set": "Strój Skalnika",
+   "set_en": "Cragtooth Garb",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://81645662053075"
+  },
+  {
+   "id": "gory_epik_skalnik_klata",
+   "nazwa": "Kamizelka z Łupkowych Dachówek",
+   "opis": "zbroja gładka Strój Skalnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4500,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 23
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_skalnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_skalnik_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_skalnik_klata",
+   "nazwa_en": "Cragtooth Shingle Vest",
+   "rzadkosc": "epic",
+   "set": "Strój Skalnika",
+   "set_en": "Cragtooth Garb",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://75068466430946"
+  },
+  {
+   "id": "gory_epik_skalnik_rekawice",
+   "nazwa": "Rękawice-Kilofy",
+   "opis": "zbroja gładka Strój Skalnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 15
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_skalnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_skalnik_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_skalnik_rekawice",
+   "nazwa_en": "Cragtooth Pick Claws",
+   "rzadkosc": "epic",
+   "set": "Strój Skalnika",
+   "set_en": "Cragtooth Garb",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://78516309037952"
+  },
+  {
+   "id": "gory_epik_skalnik_pas",
+   "nazwa": "Pas z Gwizdkiem",
+   "opis": "zbroja gładka Strój Skalnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 13
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_skalnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_skalnik_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_skalnik_pas",
+   "nazwa_en": "Cragtooth Whistle Belt",
+   "rzadkosc": "epic",
+   "set": "Strój Skalnika",
+   "set_en": "Cragtooth Garb",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://131202326293915"
+  },
+  {
+   "id": "gory_epik_skalnik_buty",
+   "nazwa": "Buty do Kopania",
+   "opis": "zbroja gładka Strój Skalnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 15
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_skalnik",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_skalnik_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_skalnik_buty",
+   "nazwa_en": "Cragtooth Digging Boots",
+   "rzadkosc": "epic",
+   "set": "Strój Skalnika",
+   "set_en": "Cragtooth Garb",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://127869023888425"
+  },
+  {
    "id": "gory_legenda_yeti_helm",
    "nazwa": "Kaptur z Futra Yeti z Rogami",
    "opis": "zbroja gładka Łowca Yeti (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

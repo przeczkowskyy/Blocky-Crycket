@@ -4757,5 +4757,55 @@
     "asset": "132128642184688",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_epik_skalnik_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_skalnik_helm_cien.glb",
+    "sha256": "975378d994e61c10665841d15f909180a16a549d2caf27355e66ed4566ee08d4",
+    "czas": "2026-12-22 03:10",
+    "operacja": "fb8b36ab-81da-48f3-b0ca-2b0c0dc0678d",
+    "asset": "105696597504498",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_skalnik_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_skalnik_klata_cien.glb",
+    "sha256": "43b155c36934155b133b7ba30c8952d0ff0a4ee1b76fc62d8657b4587dd50cab",
+    "czas": "2026-12-22 03:10",
+    "operacja": "ff2cf374-b457-4c6d-bff0-6d5cfd93da5e",
+    "asset": "117421247440926",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_skalnik_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_skalnik_rekawice_cien.glb",
+    "sha256": "6baa61f5e1dfdceb764e9fb20c78ffcd7b21e0a3fb71204e830f44907df41316",
+    "czas": "2026-12-22 03:10",
+    "operacja": "e720de76-c796-4a7b-8047-9bb62e70661b",
+    "asset": "75098775731028",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_skalnik_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_skalnik_pas_cien.glb",
+    "sha256": "89e312668f93ee8a30d2cee3b56a5087bce2b1c123f7e0ec4bd0622f071f0ae4",
+    "czas": "2026-12-22 03:10",
+    "operacja": "9554f85d-61d1-4b94-b11c-56f67c91ca5a",
+    "asset": "118205544720496",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_skalnik_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_skalnik_buty_cien.glb",
+    "sha256": "51f420e39389dfb1896976443e114961e58829eae3ac83aee462ff30f5b1c50b",
+    "czas": "2026-12-22 03:10",
+    "operacja": "bfa151c6-8992-45ef-994f-d70d712bf254",
+    "asset": "109459965360318",
+    "moderacja": "Approved",
+    "use": true
   }
 }

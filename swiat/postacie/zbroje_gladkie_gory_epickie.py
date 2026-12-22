@@ -14,7 +14,10 @@ Nowe bryły (do użycia w następnych setach — nie zależą od konkretnej zbro
 - `kozuch(...)` — kożuch z owczej wełny wzdłuż krzywej: wałek i rzędy małych guzków w mijankę (nie „korale” z dużych kul),
 - `loczek(...)` — kłąb wełny z wygrawerowanym zawijasem, `zajaczek(...)` — plamka połysku na dowolnej powierzchni,
 - `rog_slimaka(...)` — skręcony barani róg w dowolnej płaszczyźnie: karby z ciemnymi rowkami i złoty czubek,
-- `glaz(...)` — obły głaz z pęknięciem, `dzwon(...)` — duży dzwon z profilem i punktem na płaszczu (pęknięcia).
+- `glaz(...)` — obły głaz z pęknięciem, `dzwon(...)` — duży dzwon z profilem i punktem na płaszczu (pęknięcia),
+- `luska`, `rzad_lusek(...)` — spiczaste dachówki / łuski rzędami po bryle, `pioro`, `rzad_pior(...)` — pióra z kolorowym końcem,
+- `koniec_chusty`, `wezel_chusty` — zawiązana chusta, `pierscien_z` — obręcz klamry, `dziob(...)` — hakowaty dziób,
+- `plama(...)` — wypukła łata z obłym brzegiem (brew, oczodół), `_na_elips(...)` — punkt i normalna na elipsoidzie dla x, y.
 
 Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_epik_dzwonnik (tak samo _skalnik i _orzel)
 """
@@ -598,7 +601,8 @@ K_ = ZestawEpik("gory_epik_skalnik", "Strój Skalnika", "zwiadowca", _arkusz("go
 FUTRO_S = (("f", "fj", "fd"), ("f", "f", "fd"), ("fj", "fj", "fd"), ("f", "fj", "fc"))
 LUPKI = (("l", "lj", "ld"), ("g", "gj", "gd"), ("l", "lj", "ld"), ("l", "lj", "ld"), ("g", "gj", "gd"))
 SPS = "Swiec_Spirala"
-
+# dół pod pasem jak u yeti, z tyłu o 0,02 studa bliżej ciała (ogon w skoku)
+POLA_E = dict(POLA, Y=[0.48, 0.56, 0.66, 0.78, 0.865], B=[0.820, 0.800, 0.758, 0.726, 0.690], C=[-0.014, -0.016, -0.022, -0.028, -0.028])
 
 def skalnik_helm():
     """Kaptur ze świstaka: okrągła głowa z futra, na czole zaspany pyszczek z nosem i policzkami, spod niego zwisają
@@ -715,7 +719,7 @@ def skalnik_klata():
     cz.append(pl)
     cz.append(spirala(SPS, lambda dx, dy: na(dx / 0.170, dy / 0.170, 0.008), 0.008, 0.092, 1.55, 0.020, ile=17, segm=5, zn=-1.0))
     # --- dachówki pod pasem
-    P = Oslona(**POLA)
+    P = Oslona(**POLA_E)
     cz.append(P.bryla(SD, "gd", [{"ny": [-1.01, -0.4], "ton": "c"}], segm=20, konce=SZP))
     cz += rzad_lusek(SD, P, 0.385, 0.655, 16, LUPKI, rnd, faza=1, wys=(-0.022, 0.050), luz=0.012)
     # --- bark: futrzany rękawek, kamienna obwódka otworu, na niej daszek z łupka (idzie za ręką; prawy = obrót o 180°)
@@ -753,8 +757,8 @@ def skalnik_rekawice():
     paskami, futrzany mankiet."""
     S = "Rekawica"
     rnd = random.Random(15)
-    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.00, 1.10, 1.22], A=[0.23, 0.31, 0.335, 0.315, 0.280, 0.275, 0.30],
-                B=[0.22, 0.30, 0.340, 0.335, 0.290, 0.280, 0.30], C=[0.0] * 7, N=[2.4] * 7, ile=7)
+    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.00, 1.08, 1.13], A=[0.23, 0.30, 0.318, 0.302, 0.275, 0.272, 0.280],
+                B=[0.22, 0.29, 0.322, 0.316, 0.283, 0.277, 0.282], C=[0.0] * 7, N=[2.4] * 7, ile=7)
     cz = [O.bryla(S, "f", [{"ny": [-1.01, -0.45], "ton": "fd"}, {"ny": [0.6, 1.01], "ton": "fc"}, {"kat": [195, 235], "ton": "fj"}], segm=16, konce=SZP)]
     cz += rzad_futra(S, O, 0.95, 0.62, 9, FUTRO_S, rnd, gr=0.050, odg=0.03, szer=1.35, segm=4, pomin=lambda k: 232 < k < 308)
     for dx, y, z, r in ((-0.205, 0.665, 0.215, 0.140), (0.0, 0.640, 0.260, 0.155), (0.205, 0.665, 0.215, 0.140)):
@@ -872,8 +876,7 @@ def skalnik_buty():
                    bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "k"}, {"ny": [-1.01, -0.5], "ton": "kc"}]))
     NC, NS = (BX, 0.130, 0.510), (0.305, 0.220, 0.330)                 # stalowy nosek
     cz.append(kula(SS, NC, 1.0, "k", skala=NS, segm=16, n=9, bez_decymacji=True, tony=[{"ny": [0.80, 1.01], "ton": "kj"}, {"ny": [-1.01, 0.10], "ton": "kd"}]))
-    e, n = _na_elips(NC, NS, BX - 0.10, 0.285)
-    cz.append(zajaczek(SS, e, n, 0.052, 0.026, "ks", obrot=14.0, gr=0.003, segm=8))
+
     cz.append(kula(SS, (BX, 0.120, -0.185), 1.0, "k", skala=(0.272, 0.175, 0.165), segm=12, n=6, bez_decymacji=True,
                    tony=[{"ny": [0.55, 1.01], "ton": "kj"}, {"ny": [-1.01, -0.1], "ton": "kd"}]))
     for dx, z0 in ((-0.185, 0.700), (0.0, 0.775), (0.185, 0.700)):
@@ -911,16 +914,16 @@ SOK, SPO = "Swiec_Oczy", "Swiec_Spirala"
 
 
 def pioro(S, pts, w, gr, szer, tony=("p", "pj", "pd"), koniec=("i", "ij", "id"), segm=6):
-    """Pióro po łuku: pts = 5 punktów od nasady (w stosinie) do szpica, `szer` = kierunek chorągiewki; ostatnie dwa człony
-    (od 4. punktu… do szpica) w kolorze `koniec` = (baza, jasny, cień) albo bez końca (None)."""
+    """Pióro po łuku: pts = 5 punktów od nasady do szpica, `szer` = kierunek chorągiewki; dwa ostatnie człony (od trzeciego
+    punktu do szpica) w kolorze `koniec` = (baza, jasny, cień); None = pióro jednobarwne."""
     dl = [0.0]
     for a, b in zip(pts, pts[1:]):
         dl.append(dl[-1] + math.dist(a, b))
     tt = [{"kat": [120, 180], "ton": tony[1]}, {"kat": [0, 60], "ton": tony[2]}, {"kat": [180, 360], "ton": tony[2]}]
     if koniec:
-        k = [dl[2] / dl[-1] + 1e-3, 1.01]
+        k = [dl[2] / dl[-1] - 1e-3, 1.01]                            # t = początek członu, więc od trzeciego punktu
         tt += [{"t": k, "ton": koniec[0]}, {"t": k, "kat": [120, 180], "ton": koniec[1]}, {"t": k, "kat": [0, 60], "ton": koniec[2]}]
-    return loft(S, pts, [w * 0.34, w * 0.92, w, w * 0.72, w * 0.05], [gr * 0.8, gr, gr, gr * 0.8, gr * 0.3], tony[0], n=2.2, segm=segm, szer=szer,
+    return loft(S, pts, [w * 0.34, w * 0.92, w, w * 0.62, w * 0.04], [gr * 0.8, gr, gr, gr * 0.8, gr * 0.3], tony[0], n=2.2, segm=segm, szer=szer,
                 konce=SZP, bez_decymacji=True, tony=tt)
 
 
@@ -935,7 +938,7 @@ def rzad_pior(S, O, y0, y1, ile, kolory, gr=0.034, wys=(0.004, 0.075), zakladka=
             continue
         yd = y0 + (skok if i % 2 else 0.0)
         g, d = og.punkt(s * og.L / ob.L, wys[0], y1), od.punkt(s * od.L / ob.L, wys[1] * (1.0 if i % 2 == 0 else 0.82), yd)
-        pts = [_mies(g, d, u) for u in (0.0, 0.30, 0.64, 0.80, 1.0)]
+        pts = [_mies(g, d, u) for u in (0.0, 0.32, 0.68, 0.84, 1.0)]
         cz.append(pioro(S, pts, krok * 0.5 * zakladka, gr, ob.styczna(s), kolory[i % len(kolory)], konce))
     return cz
 
@@ -967,39 +970,40 @@ def orzel_helm():
     for zn in (1, -1):
         def na(x, y, w=0.0):
             return _na_elips(GC, GR, x * zn, y, w)                      # noqa: B023
-        e, n = na(0.430, 3.505)
-        cz.append(plama(S, e, n, 0.185, 0.105, "h", obrot=20.0 * zn, wys=0.034, segm=12))
-        pts = [na(x, y, 0.030)[0] for x, y in ((0.285, 3.445), (0.36, 3.478), (0.45, 3.512), (0.545, 3.545))]
+        e, n = na(0.465, 3.505)
+        cz.append(plama(S, e, n, 0.190, 0.115, "h", obrot=20.0 * zn, wys=0.034, segm=12))
+        pts = [na(x, y, 0.032)[0] for x, y in ((0.330, 3.455), (0.395, 3.485), (0.480, 3.517), (0.560, 3.540))]
         cz.append(loft(SOK, pts, [0.012, 0.042, 0.050, 0.016], 0.020, "n", n=2.0, segm=8, szer=(0, 1, 0), konce=SZP, bez_decymacji=True))
-        pts = [na(x, y, w)[0] for x, y, w in ((0.175, 3.500, 0.020), (0.30, 3.565, 0.045), (0.45, 3.635, 0.050), (0.60, 3.690, 0.035), (0.70, 3.665, 0.005))]
-        cz.append(loft(S, pts, [0.030, 0.072, 0.082, 0.064, 0.012], [0.03, 0.060, 0.066, 0.050, 0.012], "h", n=2.4, segm=8, szer=(0, 1, 0), konce=SZP,
+        pts = [na(x, y, w)[0] for x, y, w in ((0.200, 3.525, 0.020), (0.33, 3.590, 0.045), (0.48, 3.655, 0.050), (0.62, 3.700, 0.035), (0.71, 3.670, 0.005))]
+        cz.append(loft(S, pts, [0.030, 0.064, 0.074, 0.058, 0.012], [0.03, 0.060, 0.066, 0.050, 0.012], "h", n=2.4, segm=8, szer=(0, 1, 0), konce=SZP,
                        bez_decymacji=True, tony=[{"ny": [0.45, 1.01], "ton": "hj"}, {"ny": [-1.01, -0.4], "ton": "hd"}]))
         for x, y, dl in ((0.66, 3.33, 0.13), (0.60, 3.24, 0.12)):       # drobne pióra na policzku
             p, n = na(x, y, -0.01)
             cz.append(kosmyk(S, p, (0.35 * zn, -1.0, 0.0), n, dl + 0.06, 0.055, 0.030, BIALE[0], odg=0.05, segm=4))
     # dziób
-    cz.append(dziob(S, [(0, 3.475, 0.72), (0, 3.480, 0.92), (0, 3.440, 1.12), (0, 3.320, 1.285), (0, 3.130, 1.340), (0, 2.930, 1.285)],
-                    [0.36, 0.345, 0.280, 0.190, 0.098, 0.008], [0.150, 0.185, 0.180, 0.145, 0.090, 0.010]))
+    cz.append(dziob(S, [(0, 3.475, 0.72), (0, 3.480, 0.92), (0, 3.450, 1.11), (0, 3.350, 1.260), (0, 3.185, 1.315), (0, 3.010, 1.265)],
+                    [0.32, 0.310, 0.255, 0.170, 0.086, 0.008], [0.150, 0.185, 0.180, 0.145, 0.090, 0.010]))
     for zn in (1, -1):                                               # kącik dzioba i nozdrze
         cz.append(loft(S, [(0.20 * zn, 3.345, 1.02), (0.325 * zn, 3.350, 0.93), (0.395 * zn, 3.385, 0.80)], [0.050, 0.050, 0.020], [0.050, 0.055, 0.02], "yd", n=2.0, segm=6,
                        szer=(0, 1, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [0.2, 1.01], "ton": "y"}]))
         cz.append(zajaczek(S, (0.140 * zn, 3.590, 1.075), (0.55 * zn, 0.80, 0.35), 0.040, 0.020, "yc", obrot=25.0 * zn, gr=0.012, segm=7))
     # rant otworu: gruby biały wałek i liliowy pasek od środka; pod brodą schodzi w szpic
-    luk = po_lamanej([(0.0, 1.600, 0.985), (0.45, 1.685, 0.880), (0.88, 1.880, 0.690), (1.035, 2.20, 0.600), (1.000, 2.60, 0.630), (0.930, 2.95, 0.720),
-                      (0.74, 3.180, 0.810), (0.40, 3.230, 0.860), (0.0, 3.240, 0.880)], symetrycznie=True)
+    pol = [(0.0, 3.240, 0.880), (0.40, 3.230, 0.860), (0.74, 3.180, 0.810), (0.930, 2.95, 0.720), (1.000, 2.60, 0.630), (1.035, 2.20, 0.600), (0.90, 1.900, 0.680),
+           (0.46, 1.745, 0.855), (0.0, 1.665, 0.950)]                                                # styk pod dziobem
+    luk = po_lamanej(pol + [(-x, y, z) for x, y, z in pol[::-1][1:]])
     pts = [luk(i / 26.0) for i in range(27)]
     cz.append(loft(S, pts, 0.105, 0.125, "w", n=2.2, segm=8, szer=(0, 0, 1), konce=SZP, bez_decymacji=True,
                    tony=[{"n": [0, 0, -1, 0.3], "ton": "wd"}, {"n": [0, 0, 1, 0.80], "ton": "wm"}]))
     pts = [_dod(_dod(p, _jedn((p[0], p[1] - 2.45, 0.0)), -0.105), (0, 0, 1), 0.030) for p in pts]
     cz.append(loft(S, pts, 0.050, 0.042, "wd", n=2.0, segm=5, szer=(0, 0, 1), konce=SZP, bez_decymacji=True, tony=[{"n": [0, 0, 1, 0.7], "ton": "wd"}]))
     # dolny kołnierz kaptura: szeroka fałda pod brodą, z przodu w szpic
-    ch = po_lamanej([(0.98, 1.80, -0.30), (1.04, 1.74, 0.10), (0.98, 1.680, 0.52), (0.62, 1.560, 0.850), (0.0, 1.455, 1.000)], symetrycznie=True)
-    cz.append(loft(S, [ch(i / 18.0) for i in range(19)], 0.135, 0.050, "w", n=2.4, segm=8, szer=(0.0, 1.0, -0.25), konce=SZP, bez_decymacji=True,
+    ch = po_lamanej([(0.98, 1.82, -0.30), (1.04, 1.77, 0.10), (0.98, 1.725, 0.50), (0.62, 1.645, 0.810), (0.0, 1.565, 0.930)], symetrycznie=True)
+    cz.append(loft(S, [ch(i / 18.0) for i in range(19)], 0.100, 0.055, "w", n=2.4, segm=8, szer=(0.0, 1.0, -0.25), konce=SZP, bez_decymacji=True,
                    tony=[{"ny": [0.4, 1.01], "ton": "wj"}, {"ny": [-1.01, -0.2], "ton": "wd"}]))
     # czub: pięć piór wachlarzem, wygiętych do tyłu
-    for x, kx, dl, w in ((0.0, 0.0, 1.00, 0.165), (0.115, 0.34, 0.86, 0.150), (-0.115, -0.34, 0.90, 0.150), (0.20, 0.72, 0.62, 0.130), (-0.20, -0.72, 0.66, 0.130)):
-        p = (x, 3.72, -0.10 - 0.25 * abs(x))
-        pts = [p] + [(x + kx * dl * u ** 0.9, 3.72 + dl * uy, p[2] - dl * uz) for u, uy, uz in ((0.33, 0.36, 0.10), (0.64, 0.66, 0.28), (0.80, 0.79, 0.41), (1.0, 0.90, 0.62))]
+    for x, kx, dl, w in ((0.02, 0.06, 1.08, 0.165), (0.105, 0.26, 0.80, 0.140), (-0.105, -0.20, 0.94, 0.150), (0.17, 0.50, 0.55, 0.115), (-0.17, -0.46, 0.68, 0.125)):
+        p = (x, 3.72, -0.06 - 0.25 * abs(x))
+        pts = [p] + [(x + kx * dl * u ** 0.9, 3.72 + dl * uy, p[2] - dl * uz) for u, uy, uz in ((0.33, 0.37, 0.10), (0.66, 0.64, 0.34), (0.83, 0.73, 0.52), (1.0, 0.80, 0.78))]
         cz.append(pioro(S, pts, w, 0.045, (1.0, -0.6 * kx, 0.0), CIEMNE[0], segm=8))
     for zn in (1, -1):                                               # białe pióra przykrywają nasadę czuba
         cz.append(kosmyk(S, (0.13 * zn, 3.80, 0.16), (0.35 * zn, 0.55, -1.0), (0, 1, 0.3), 0.36, 0.15, 0.07, BIALE[1], odg=0.10))
@@ -1021,32 +1025,32 @@ def orzel_klata():
     rnd = random.Random(61)
     O = Oslona(**PIERS_O)
     cz = [O.bryla(S, "pc", [{"ny": [0.45, 1.01], "ton": "wd"}], segm=18, konce=SZP)]
-    cz += rzad_pior(S, O, 0.850, 1.30, 14, CIEMNE, skok=0.030)
-    cz += rzad_pior(S, O, 1.130, 1.60, 14, CIEMNE, przes=0.5, skok=0.035, wys=(0.004, 0.090), pomin=lambda k: abs(k - 270.0) < 5.0)
+    cz += rzad_pior(S, O, 0.910, 1.32, 16, CIEMNE, skok=0.030, wys=(0.004, 0.055))
+    cz += rzad_pior(S, O, 1.130, 1.60, 16, CIEMNE, przes=0.5, skok=0.035, wys=(0.004, 0.080), pomin=lambda k: abs(k - 270.0) < 5.0)
     # puchaty kołnierz: dwa rzędy białych kosmyków i klapy schodzące do klamry
     KO = Oslona(Y=[1.32, 1.56, 1.78, 1.92, 1.99], A=[0.92, 0.91, 0.86, 0.72, 0.56], B=[0.80, 0.80, 0.74, 0.60, 0.46], C=[0.0] * 5,
                 N=[3.2, 3.2, 3.0, 2.8, 2.6], ile=5)
     cz += rzad_futra(S, KO, 1.80, 1.42, 15, PUCH_O, rnd, gr=0.075, odg=0.09, szer=1.45, faza=0.5, pomin=lambda k: abs(k - 270.0) < 12.0)
-    cz += rzad_futra(S, KO, 1.97, 1.58, 14, PUCH_O, rnd, gr=0.080, odg=0.10, szer=1.45, pomin=lambda k: abs(k - 270.0) < 8.0)
+    cz += rzad_futra(S, KO, 1.97, 1.58, 14, PUCH_O, rnd, gr=0.080, odg=0.10, szer=1.45, pomin=lambda k: abs(k - 270.0) < 44.0)   # przód wolny: broda
     for zn in (1, -1):
-        for x, y, dl in ((0.42, 1.72, 0.34), (0.24, 1.64, 0.24)):
+        for x, y, dl in ((0.44, 1.66, 0.34), (0.25, 1.57, 0.24)):
             cz.append(kosmyk(S, _przod(KO, x * zn, y, 0.01), (-0.65 * zn, -1.0, 0.10), (0, 0, 1), dl, 0.135, 0.070, PUCH_O[1], odg=0.06))
     # czerwony sznurek pod kołnierzem i sześć chorągiewek
-    ys = lambda x: 1.375 + 0.115 * (abs(x) / 0.78) ** 1.3                                          # noqa: E731
+    ys = lambda x: 1.290 + 0.120 * (abs(x) / 0.78) ** 1.3                                          # noqa: E731
     pts = [_przod(O, -0.79 + 1.58 * i / 26.0, ys(-0.79 + 1.58 * i / 26.0), 0.120) for i in range(27)]
     cz.append(sznur(S, pts, 0.034, tony=("r", "rj", "rd"), segm=5))
     for x, t, d in ((0.255, "g", "gd"), (0.445, "r", "rd"), (0.635, "f", "fd"), (-0.255, "g", "gd"), (-0.445, "r", "rd"), (-0.635, "f", "fd")):
         pts = [_przod(O, x * (1.0 + q), ys(x) - v, 0.122) for v, q in ((0.010, 0.0), (0.030, 0.0), (0.190, 0.02))]
         cz.append(loft(S, pts, [0.070, 0.074, 0.006], 0.013, t, n=2.6, segm=4, szer=(1, 0, 0), konce=SZP, bez_decymacji=True, tony=[{"kat": [0, 90], "ton": d}]))
     # klamra: jasny krąg i gruba świecąca spirala
-    z0, KY, RK = _przod(O, 0.0, 1.375, 0.0)[2] + 0.120, 1.375, 0.165
+    z0, KY, RK = _przod(O, 0.0, 1.27, 0.0)[2] + 0.165, 1.27, 0.165
     cz.append(loft(S, [(0, KY, z0 + z) for z in (-0.05, 0.035, 0.060)], [RK, RK, RK * 0.86], [RK, RK, RK * 0.86], "q", n=2.0, segm=16, szer=(1, 0, 0), konce=SZP,
                    bez_decymacji=True, tony=[{"t": [0.5, 0.95], "ton": "qj"}, {"t": [-0.1, 0.5], "ton": "qd"}]))
     cz.append(spirala(SPO, lambda dx, dy: (dx, KY + dy, z0 + 0.066), 0.006, 0.112, 1.65, 0.025, ile=19, segm=6, zn=-1.0))
     # --- dół peleryny pod pasem: długie pióra z błękitnymi końcami
-    P = Oslona(**POLA)
+    P = Oslona(**POLA_E)
     cz.append(P.bryla(SD, "pc", [], segm=20, konce=SZP))
-    cz += rzad_pior(SD, P, 0.345, 0.80, 16, CIEMNE, gr=0.034, wys=(0.004, 0.060), konce=("i", "ij", "id"), skok=0.060)
+    cz += rzad_pior(SD, P, 0.335, 0.660, 20, CIEMNE, gr=0.034, wys=(-0.022, 0.065), konce=("i", "ij", "id"), skok=0.055)
     # --- ramiona: rękawek i dwa rzędy piór (idą za ręką; prawy = obrót o 180°)
     R = OslonaX(0.86, Y=[1.36, 1.46, 1.66, 1.82, 1.92], A=[0.345, 0.350, 0.360, 0.350, 0.28], B=[0.345, 0.350, 0.360, 0.350, 0.28], C=[0.0] * 5,
                 N=[2.6] * 5, ile=5)
@@ -1061,7 +1065,7 @@ def orzel_klata():
     for tg, td, ile, w1, pol, kon in ((40, -34, 9, 0.050, 0.205, ("i", "ij", "id")), (86, 14, 7, 0.070, 0.220, None)):
         for i in range(ile):
             fi = 360.0 * (i + 0.5 * (kon is not None)) / ile
-            q = [na_barku(tg + (td - (6 if i % 2 else 0) - tg) * u, fi, -0.02 + (w1 + 0.02) * u) for u in (0.0, 0.30, 0.64, 0.80, 1.0)]
+            q = [na_barku(tg + (td - (6 if i % 2 else 0) - tg) * u, fi, -0.02 + (w1 + 0.02) * u) for u in (0.0, 0.32, 0.68, 0.84, 1.0)]
             T = _rozn(q[3][0], q[1][0])
             cz.append(pioro(SN, [p for p, _ in q], pol, 0.036, _il(q[2][1], T), CIEMNE[i % 2 * 2], kon))
     return O_.rzecz("klata", "Peleryna z Orlich Piór", "Galewing Feather Mantle", _pole(1),
@@ -1075,9 +1079,9 @@ def orzel_rekawice():
     """Białe puchate łapy ze złotymi szponami, na nadgarstku mankiet z ciemnych piór zwróconych ku palcom."""
     S = "Rekawica"
     rnd = random.Random(5)
-    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.00, 1.10, 1.20], A=[0.23, 0.31, 0.335, 0.315, 0.285, 0.280, 0.29],
-                B=[0.22, 0.30, 0.340, 0.335, 0.295, 0.285, 0.29], C=[0.0] * 7, N=[2.4] * 7, ile=7)
-    cz = [O.bryla(S, "w", [{"ny": [-1.01, -0.45], "ton": "wd"}, {"ny": [0.6, 1.01], "ton": "pc"}, {"kat": [195, 235], "ton": "wj"}, {"kat": [310, 350], "ton": "wm"}],
+    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.00, 1.08, 1.13], A=[0.23, 0.30, 0.318, 0.302, 0.278, 0.275, 0.280],
+                B=[0.22, 0.29, 0.322, 0.316, 0.287, 0.280, 0.284], C=[0.0] * 7, N=[2.4] * 7, ile=7)
+    cz = [O.bryla(S, "w", [{"kat": [195, 235], "ton": "wj"}, {"kat": [310, 350], "ton": "wm"}, {"ny": [-1.01, -0.45], "ton": "wd"}, {"ny": [0.6, 1.01], "ton": "pc"}, {"y": [1.085, 1.30], "ton": "pc"}],
                   segm=16, konce=SZP)]
     cz += rzad_futra(S, O, 0.93, 0.62, 9, PUCH_O, rnd, gr=0.050, odg=0.04, szer=1.35, segm=4, pomin=lambda k: 232 < k < 308)
     for dx, y, z, r in ((-0.205, 0.665, 0.215, 0.142), (0.0, 0.640, 0.260, 0.157), (0.205, 0.665, 0.215, 0.142)):
@@ -1112,13 +1116,13 @@ def orzel_pas():
                    konce=SZP, bez_decymacji=True, tony=[{"ny": [0.5, 1.01], "ton": "vj"}, {"ny": [-1.01, -0.5], "ton": "vd"}]))
     for x, w in ((0.42, 0.044), (0.68, 0.006)):
         cz.append(zajaczek(S, ob.punkt(s0 + x, w), (0, 0, 1), 0.022, 0.026, "vc", gr=0.012, segm=7))
-    # złota głowa orła: czaszka, gniewne brwi, hakowaty dziób, kryza z piór na brzegu
+    # złota głowa orła: czaszka, gniewne brwi, hakowaty dziób
     z0 = CZ + 0.74
     cz.append(kula(S, (0, 0.800, z0 + 0.03), 1.0, "y", skala=(0.215, 0.185, 0.165), segm=14, n=8, bez_decymacji=True,
                    tony=[{"ny": [0.55, 1.01], "ton": "yj"}, {"ny": [-1.01, -0.45], "ton": "yd"}]))
     for zn in (1, -1):
-        for x, y, kx, ky, dl in ((0.16, 0.86, 0.8, 0.55, 0.13), (0.19, 0.78, 1.0, -0.10, 0.12), (0.15, 0.69, 0.75, -0.75, 0.13)):
-            cz.append(kosmyk(S, (x * zn, y, z0 + 0.03), (kx * zn, ky, -0.15), (0, 0, 1), dl, 0.055, 0.035, ("y", "yj", "yd"), odg=0.02, segm=4))
+        for x, y, kx, ky, dl in ((0.165, 0.770, 0.45, -1.0, 0.17), (0.085, 0.715, 0.20, -1.0, 0.15)):      # krótka kryza pod policzkami
+            cz.append(kosmyk(S, (x * zn, y, z0 + 0.045), (kx * zn, ky, -0.10), (0, 0, 1), dl, 0.055, 0.035, ("y", "yj", "yd"), odg=0.02, segm=4))
         cz.append(loft(S, [(0.035 * zn, 0.822, z0 + 0.195), (0.105 * zn, 0.862, z0 + 0.170), (0.180 * zn, 0.890, z0 + 0.095)], [0.018, 0.030, 0.010], [0.024, 0.032, 0.012],
                        "yj", n=2.0, segm=6, szer=(0, 1, 0), konce=SZP, bez_decymacji=True, tony=[{"ny": [-1.01, -0.2], "ton": "yd"}]))
         cz.append(loft(S, [(0.050 * zn, 0.792, z0 + 0.192), (0.150 * zn, 0.832, z0 + 0.140)], [0.018, 0.012], 0.014, "yc", n=2.0, segm=5, szer=(0, 1, 0), konce=SZP,
@@ -1132,7 +1136,7 @@ def orzel_pas():
                    tony=[{"kat": [0, 45], "ton": "bd"}, {"kat": [135, 180], "ton": "bj"}, {"t": [0.86, 1.01], "ton": "bd"}, {"ny": [0.5, 1.01], "ton": "bj"}]))
     x, y, z = ob.punkt(s, 0.130, Y0 - 0.030)
     for kx, dl, dz in ((-0.34, 0.44, 0.0), (0.16, 0.50, 0.030)):
-        pts = [(x + kx * dl * u, y - dl * u, z + dz + 0.020 * math.sin(math.pi * u)) for u in (0.0, 0.28, 0.62, 0.78, 1.0)]
+        pts = [(x + kx * dl * u, y - dl * u, z + dz + 0.020 * math.sin(math.pi * u)) for u in (0.0, 0.30, 0.68, 0.83, 1.0)]
         cz.append(pioro(SP, pts, 0.098, 0.022, _jedn((1.0, kx, 0.0)), CIEMNE[0], segm=8))
         cz.append(loft(SP, [_dod(pts[0], (0, 0, 1), 0.016), _dod(pts[2], (0, 0, 1), 0.024), _dod(pts[3], (0, 0, 1), 0.018)], [0.012, 0.011, 0.004], 0.010, "pj", n=2.0, segm=4,
                        konce=SZP, bez_decymacji=True))

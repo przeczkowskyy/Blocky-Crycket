@@ -1,0 +1,25 @@
+{
+ "id": "gory_epik_skalnik_klata",
+ "nazwa": "Kamizelka z Łupkowych Dachówek",
+ "set": "Strój Skalnika",
+ "klasa": "zwiadowca",
+ "rzadkosc": "epic",
+ "kolor_efektu": "2FE3EE",
+ "kolor_efektu2": "D9FFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.535915606651718,
+    1.315,
+    0.9892678859110289
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Spirala": {
+   "neon": "2FE3EE",
+   "puls": 0.5
+  }
+ }
+}
