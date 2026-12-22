@@ -1,0 +1,21 @@
+{
+ "gory_rzadki_wspinacz_helm": {
+  "Helm": 5268
+ },
+ "gory_rzadki_wspinacz_klata": {
+  "Klata": 6076,
+  "Poly": 456,
+  "Bark": 280
+ },
+ "gory_rzadki_wspinacz_rekawice": {
+  "Rekawica": 2172
+ },
+ "gory_rzadki_wspinacz_pas": {
+  "Pas": 1948,
+  "Karabinki": 648
+ },
+ "gory_rzadki_wspinacz_buty": {
+  "But_Golen": 1076,
+  "But_Stopa": 1604
+ }
+}

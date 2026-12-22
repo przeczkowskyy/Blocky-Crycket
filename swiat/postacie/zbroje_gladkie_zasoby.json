@@ -4957,5 +4957,55 @@
     "asset": "101355688878318",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_rzadki_wspinacz_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_wspinacz_helm_cien.glb",
+    "sha256": "2f09c3509b9367a744055ecf61a5a3e93388e0e0bba1e988c333f1a98c9bdb81",
+    "czas": "2026-12-22 03:39",
+    "operacja": "2b80823d-5afb-42e1-8ca6-f9d2e2887d95",
+    "asset": "126961118341229",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_wspinacz_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_wspinacz_klata_cien.glb",
+    "sha256": "99185bd4e3efccb1c07457b9024f36808a4cbe1484898daf10c7651775c89df9",
+    "czas": "2026-12-22 03:39",
+    "operacja": "9df5bc54-0f56-4f1d-ba61-3937077079c7",
+    "asset": "77217371469647",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_wspinacz_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_wspinacz_rekawice_cien.glb",
+    "sha256": "d3cb270d8280b9a6bc76ed754a5a839462dfc972c981552439f4227c12538c18",
+    "czas": "2026-12-22 03:39",
+    "operacja": "bcc90fe6-5de5-42c2-aad5-3d1cf4d2f63b",
+    "asset": "99925334579946",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_wspinacz_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_wspinacz_pas_cien.glb",
+    "sha256": "0e4271e32e1e8ca8d02e7fc92a3b6d68fd70d50b63c619a9d7896fa324a804d2",
+    "czas": "2026-12-22 03:40",
+    "operacja": "dd103331-9fd7-4821-a587-d519f26148ec",
+    "asset": "125836641082166",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_rzadki_wspinacz_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_rzadki_wspinacz_buty_cien.glb",
+    "sha256": "13f09d949ab102235806f49bfea5e0096760d4aefe5592fe8c84a99f226e0917",
+    "czas": "2026-12-22 03:40",
+    "operacja": "e19f729f-438e-48e4-b81b-c7f4dd067b1b",
+    "asset": "108456422127793",
+    "moderacja": "Approved",
+    "use": true
   }
 }

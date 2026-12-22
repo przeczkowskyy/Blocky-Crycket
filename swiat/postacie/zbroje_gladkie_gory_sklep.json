@@ -581,6 +581,197 @@
    "ikona_roblox": "rbxassetid://140574953394055"
   },
   {
+   "id": "gory_rzadki_wspinacz_helm",
+   "nazwa": "Kask z Goglami",
+   "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 2400,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 11,
+    "Dexterity": 14
+   },
+   "krok": {
+    "Luck": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_wspinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_wspinacz_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_wspinacz_helm",
+   "nazwa_en": "Cliff Climber Goggle Helmet",
+   "rzadkosc": "rare",
+   "set": "Wspinacz",
+   "set_en": "Cliff Climber",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://120393543975576"
+  },
+  {
+   "id": "gory_rzadki_wspinacz_klata",
+   "nazwa": "Uprząż z Ekspresami",
+   "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 4000,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 20
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_wspinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_wspinacz_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_wspinacz_klata",
+   "nazwa_en": "Cliff Climber Quickdraw Harness",
+   "rzadkosc": "rare",
+   "set": "Wspinacz",
+   "set_en": "Cliff Climber",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://110517091910605"
+  },
+  {
+   "id": "gory_rzadki_wspinacz_rekawice",
+   "nazwa": "Rękawice Wspinaczkowe",
+   "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 14
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_wspinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_wspinacz_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_wspinacz_rekawice",
+   "nazwa_en": "Cliff Climber Chalk Gloves",
+   "rzadkosc": "rare",
+   "set": "Wspinacz",
+   "set_en": "Cliff Climber",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://113698566810191"
+  },
+  {
+   "id": "gory_rzadki_wspinacz_pas",
+   "nazwa": "Pas z Woreczkiem Magnezji",
+   "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 11
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_wspinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_wspinacz_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_wspinacz_pas",
+   "nazwa_en": "Cliff Climber Chalk Bag Belt",
+   "rzadkosc": "rare",
+   "set": "Wspinacz",
+   "set_en": "Cliff Climber",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://71982063735928"
+  },
+  {
+   "id": "gory_rzadki_wspinacz_buty",
+   "nazwa": "Buty Wspinaczkowe",
+   "opis": "zbroja gładka Wspinacz (rzadka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1200,
+   "poziom": 45,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 14
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_rzadki_wspinacz",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_rzadki_wspinacz_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_rzadki_wspinacz_buty",
+   "nazwa_en": "Cliff Climber Grip Boots",
+   "rzadkosc": "rare",
+   "set": "Wspinacz",
+   "set_en": "Cliff Climber",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://139682357460052"
+  },
+  {
    "id": "gory_epik_skalnik_helm",
    "nazwa": "Kaptur ze Świstaka z Kryształowymi Zębami",
    "opis": "zbroja gładka Strój Skalnika (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

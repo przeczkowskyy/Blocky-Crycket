@@ -368,6 +368,13 @@ return {
 			{ id = "gory_rzadki_ratownik_pas", nazwa = "Summit Rescue Rope Belt", slot = "Belt" },
 			{ id = "gory_rzadki_ratownik_buty", nazwa = "Summit Rescue Crampon Boots", slot = "Boots" },
 		} },
+		{ id = "gory_rzadki_wspinacz", nazwa = "Cliff Climber", klasa = "Scout", kraina = "gory", rzadkosc = "rare", poziom = 45, przedmioty = {
+			{ id = "gory_rzadki_wspinacz_helm", nazwa = "Cliff Climber Goggle Helmet", slot = "Helmet" },
+			{ id = "gory_rzadki_wspinacz_klata", nazwa = "Cliff Climber Quickdraw Harness", slot = "Chest" },
+			{ id = "gory_rzadki_wspinacz_rekawice", nazwa = "Cliff Climber Chalk Gloves", slot = "Gloves" },
+			{ id = "gory_rzadki_wspinacz_pas", nazwa = "Cliff Climber Chalk Bag Belt", slot = "Belt" },
+			{ id = "gory_rzadki_wspinacz_buty", nazwa = "Cliff Climber Grip Boots", slot = "Boots" },
+		} },
 		{ id = "gory_epik_dzwonnik", nazwa = "Bellhorn Plate", klasa = "Warrior", kraina = "gory", rzadkosc = "epic", poziom = 48, przedmioty = {
 			{ id = "gory_epik_dzwonnik_helm", nazwa = "Bellhorn Ram Helm", slot = "Helmet" },
 			{ id = "gory_epik_dzwonnik_klata", nazwa = "Bellhorn Granite Plate", slot = "Chest" },
