@@ -2,6 +2,20 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-22T08:50:27+01:00",
- "prace": []
+ "aktualizacja": "2026-12-22T08:50:31+01:00",
+ "prace": [
+  {
+   "id": "helm-dzwonnika",
+   "tytul": "Hełm Dzwonnika: miejsce na młot i tarczę",
+   "stan": "w_toku",
+   "start": "2026-12-22T08:50:31+01:00",
+   "koniec_szacowany": "2026-12-22T09:35:31+01:00",
+   "aktualizacja": "2026-12-22T08:50:31+01:00",
+   "obszary": [
+    "model:gory_epik_dzwonnik"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
