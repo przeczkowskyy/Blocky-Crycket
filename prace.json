@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T00:34:03+01:00",
+ "aktualizacja": "2026-12-23T00:34:24+01:00",
  "prace": [
   {
    "id": "awans-poziomu",
@@ -50,6 +50,19 @@
     "swiat/test_walki2/zrodla/ScenkaMuchomor.luau",
     "model:muchomornik",
     "assets/refs/vfx_umiejetnosci"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-awans",
+   "tytul": "Proba w Play (awans)",
+   "stan": "w_toku",
+   "start": "2026-12-23T00:34:24+01:00",
+   "koniec_szacowany": "2026-12-23T00:40:24+01:00",
+   "aktualizacja": "2026-12-23T00:34:24+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
