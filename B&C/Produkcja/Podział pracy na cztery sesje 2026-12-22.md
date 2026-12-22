@@ -1,0 +1,79 @@
+---
+status: propozycja
+tags: [produkcja, zadania, sesje]
+---
+# Podział pracy na cztery sesje 2026-12-22
+
+## Opis
+Polecenie Pawła (22.12.2026, czat): cztery sesje Claude Code naraz na jego komputerze. Sesja 1 robi efekty walki i ruchu, sesja 2 plan Lodowca, sesja 3 uwagi Karola z gry, sesja 4 obrysy i błędy UI. Słowa Pawła są w cudzysłowach, reszta to ustalenia agenta z kodu i sejfu.
+
+## Zasady wspólne (wszystkie sesje dzielą jeden folder i jedno Studio)
+1. **Start:** `git pull`, potem `praca.py start` z własnym `--id` i obszarami. `praca.py kolizje` pokazuje tylko prace drugiej osoby, więc sesje Pawła sprawdzaj przez `praca.py lista`.
+2. **Play ma kolejkę.** Przed Play: Studio w Edit i brak pracy `play-*` w toku na liście. Zgłoś `praca.py start --id play-<sesja> --tytul "Proba w Play" --koniec +10m --obszar studio:Play`, po Stop daj `koniec`. Cudzego Play nie zatrzymuj. Gdy zajęte, rób w tym czasie rzeczy bez Studio.
+3. **Zapis gracza:** Play tylko przez narzędzia z `tools/studio_mcp.py` albo po `tools/zapis_prob.py start` (po Stop `koniec`).
+4. **Wdrożenie:** tylko w Edit. Najpierw porównaj źródło w Studio z HEAD. Gdy `Workspace/PetyProba` ma atrybut `Publikacja`, czekaj.
+5. **Commit tylko swoich plików:** `git commit -F <plik> -- <ścieżki>`. Sam `git commit` zabrałby też pliki dodane przez inną sesję. W Dzienniku i Zadaniach dopisuj własne wpisy i przed commitem obejrzyj `git diff`.
+6. **Bez publikacji gry i bez wgrywania grafik**, dopóki Paweł nie powie „tak”. Higgsfield tylko, gdy jest niezbędny.
+
+## Kto czego dotyka
+| Sesja | Pliki | Nie rusza |
+|---|---|---|
+| 1. Efekty | `swiat/test_walki2` (`Efekty3D`, `OdtwarzaczWalki2`), efekty walki krain, `WyklucieCandy`, `swiat/efekty_broni`, skill `animacje-i-efekty` | okien i liczb balansu |
+| 2. Lodowiec | nowe pliki `swiat/lodowiec_*`, notatka planu krainy | Studio (na razie sam plan), innych krain |
+| 3. Uwagi Karola | `SprzedazEQ`, `OknoEnchanteraClient`, `EquipmentPanelClient`, `SkillTreeClient`, `QuestyClient`, `OknoQuestowClient`, `Wykrzykniki`, `swiat/poradnik`, start gracza | `ObrysyOkienClient`, efektów |
+| 4. UI | `ObrysyOkienClient`, `PodpowiedzPrzedmiotu`, `PodpowiedziEClient`, pozostałe okna | plików sesji 3 (błędy w nich zgłasza w tej notatce) |
+
+## Sesja 1: efekty umiejętności, ataków i ruchu
+**Paweł:** „ogarnij sobie jakieś skille, referencje, poradniki, cokolwiek, żeby zrobić VFX skilla do robienia animacji oraz efektów dla naszych postaci, jajek i ogólnie ataków, ruchów gracza. Potem […] w naszym stylu przerób każdy skill gracza, który jest aktualnie dostępny w grze, ulepszając jego VFX-y, żeby były totalnie dowalone […]. Tak samo skille przeciwników wszystkich.”
+
+1. **Skill:** rozbuduj istniejący `animacje-i-efekty`, nie zakładaj drugiego. Brakuje w nim walki: zamachu, trafienia, pocisku, zatrzymania klatki, drgnięcia kamery, ruchów gracza. Szukaj w dokumentacji Roblox i poradnikach VFX, źródła dopisz do `references/zrodla.md`. Obcych skilli nie instaluj bez przeczytania.
+2. **Pilot:** trzy umiejętności, po jednej na klasę (np. Potężne cięcie, Zatruta strzała, Kula ognia). Film przed i po dla Pawła. Resztę rób po jego ocenie, żeby nie przerabiać wszystkiego dwa razy.
+3. **Gracz:** 9 umiejętności aktywnych, zwykłe ataki, unik, blok, krytyk, wskrzeszenie; pasywki tam, gdzie da się je pokazać. Lista: [[Walka — umiejętności, efekty i przeciwnicy (zestawienie)]]. Notatka jest z 2.12, a D-320 zmieniła część umiejętności, więc sprawdź `src/shared/SkilleDane.luau`.
+4. **Przeciwnicy:** Las, Bagno, Dżungla, Pustynia, Góry. Umiejętności Gór mają już wersję 2 (pytanie #268) i mogą być punktem odniesienia. Efekty Pustyni: `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`.
+5. **Granice:** bez kolczastych gwiazdek. Popis do ok. 60 cząstek naraz, najwyżej dwie lampki. Obrażenia, czasy tur i kolejność zdarzeń zostają takie jak dziś. Na szczycie efektu widać obie postacie i liczby obrażeń, także na telefonie.
+
+## Sesja 2: plan Lodowca (szósta kraina)
+**Paweł:** „druga sesja niech się zajmie […] budową nowej mapy. W sensie na razie tak plane, […] tego glaciera kolejnego […]. Użyj naszego skilla, którego mam do budowy mapu, korzystaj też z referencji z internetu, jak mogą taki biom wyglądać, co może zawierać. Zasugeruj przeciwników […], korzystając z zupełnie nowych brył i ogólnie schematów, żeby różniły się one od przeciwników z poprzednich krain, ale żeby były w tym samym stylu.”
+
+1. **Teraz tylko plan i szkice.** Bez budowy w Studio i bez modeli do czasu oceny Pawła.
+2. **Wzór dokumentu:** [[Góry — plan krainy (propozycja)]]. Punkt wyjścia: `swiat/biomy/PLAN_BIOMOW.md` §5 „Lodowy Jęzor”. To robocza propozycja, można ją zmienić.
+3. **Skille:** `budowanie-map` i `krytyczne-myslenie`. Referencje z internetu: zdjęcia lodowców i ogólne zasady poziomów, nie kopiowanie konkretnej gry.
+4. **Inny niż Góry:** śnieg, jeti, orzeł, baran i świstak są już zajęte. Lodowiec potrzebuje własnego znaku rozpoznawczego, np. szczeliny, jaskinie z niebieskiego lodu, zorza, wrak w lodzie, wyprawa badawcza.
+5. **Przeciwnicy:** trzech zwykłych (Wojownik, Zwiadowca, Mag), jeden rzadki i Strażnik (D-069). Najpierw tabela brył i schematów ruchu wszystkich dotychczasowych potworów, potem nowe, które żadnej nie powtarzają. Przy każdym: sylwetka, sposób poruszania, umiejętności, słabość.
+6. **Ryzyko z planu biomów:** biel na bieli. Paleta musi rozdzielać ścieżkę, potwory i tło.
+7. **Na koniec:** szkic pasa z góry, szkice potworów (z brył, bez płatnych generacji), notatka `propozycja`, krótkie pytanie do Pawła i raport w panelu.
+
+## Sesja 3: uwagi Karola z gry
+Zrzuty Karola leżą tylko na komputerze Pawła (repo jest publiczne, nie commituj ich): `C:\Users\przec\AppData\Local\Temp\claude\0358acf90cae31cf\ec257cb8-aa4f-4a1b-ae0e-97c15ec56caa\images\2.png` do `6.png`. Uwagi są z 21.12 wieczorem, część naprawił już agent Karola 22.12.
+
+| # | Uwaga Karola | Co wiadomo |
+|---|---|---|
+| 1 | Zrzut okna JEWELRY: na szansach leży „COMMON = TIER I” i „A new spell replaces it” | Elementy strony ENCHANT na stronie JEWELRY. Trop: `OknoEnchanteraClient` ok. wiersza 491 włącza `zakRzadkosc` i `zakPodpis` bez sprawdzenia strony |
+| 2 | „ten potworek nie powinien być auto założony, skoro tutorial pokazuje, żeby go założyć” | Krok `zagroda` w `swiat/poradnik/dane.py`; sprawdź, co zakłada peta po wykluciu |
+| 3 | „Czemu mam 210 diamentów na start?” | `src/server/PlayerStatsDefaults.server.luau`: `Gems = 1000` z dopiskiem TEST „przed premierą wrócić do 0”. Osobno działa dar króla (D-297). Policz, ile dostaje świeży gracz w opublikowanej grze i skąd |
+| 4 | „Jakość pikseli na drzewkach za późno się ładuje” | Obrazki heksów doczytują się po otwarciu. Trop: `PreloadUI`, `GrafikiDoWczytania` |
+| 5 | „Lepsze rzeczy i optymalizacja drzewka” | Treść zrobiona w D-320. Zostaje zmierzenie płynności otwierania |
+| 6 | „Na kompie autowalka nachodzi na Ustawienia” | **Zrobione** 22.12 (wersja 1954). Tylko sprawdź na komputerze |
+| 7 | „Na tutorialu miałem więcej HP – trzeba zobaczyć” | Do sprawdzenia: życie w samouczku a życie po nim |
+| 8 | „Nie dawajmy na tutorialu rybek graczu” | **Sprzeczne z D-292** (Karol 16.12: „dawaj na start graczowi odpowiednią liczbę rybek”): z tych Rybek gracz płaci za kroki samouczka. Nie zmieniaj, dodaj pytanie z wariantami |
+| 9 | „Dexterity I i II nie różnią się niczym” | **Zrobione** w D-320 (wersja 1980) |
+| 10 | „można odblokować niektóre rzeczy dopiero po wymaksowaniu paru pól” | Pomysł, nie decyzja: krótkie pytanie do Karola i Pawła |
+| 11 | „Wszystkie itemy powinny być sprzedawalne” | `SprzedazEQ`: „THIS ITEM CAN'T BE SOLD”, gdy przedmiot nie ma właściciela sprzedaży. Na zrzucie drewniana zbroja startowa. Uważaj na darmowe przedmioty jako źródło Rybek bez końca |
+| 12 | „Ważne info w opisach, typu szansa na dodge, DMG, magic resist, powinny być wyjątkowo pogrubione i wyróżnione” | Karty statystyk w `EquipmentPanelClient`. Liczby i nazwy grubiej i kolorem (RichText). Karty przedmiotów (`PodpowiedzPrzedmiotu`) uzgodnij z sesją 4 |
+| 13 | „Kropka za boxem” | Czerwony znaczek zakładki questów chowa się pod ramką szuflady |
+| 14 | „Gdy mogę zabrać questy – powinien być wykrzyknik” | „!” na zakładce już działa (20.12). Na zrzucie brakuje go w świecie, przy tablicy w karczmie. Sprawdź oba miejsca |
+
+Kolejność: najpierw 1, 2, 11, 13, 14 (widoczne błędy), potem 3 i 7 (pomiar), 4 i 5, 12. Na końcu pytania 8 i 10.
+
+## Sesja 4: obrysy i błędy UI
+**Paweł:** „do ogarniania UI, żeby te outliny dać nawet na takie karty podpowiedzi i tak dalej, żeby wszystko się tak rozróżniało oraz żeby te wszystkie tam błędy powyłapywać i poprawiać.”
+
+Prowadzi ją sesja, która 21–22.12 zrobiła `ObrysyOkienClient`. Zakres: karty podpowiedzi (przedmiot, statystyka, umiejętność, heks), okienka losowań i wyników, dymki „E”, etykiety, potem ponowny przegląd wszystkich okien.
+
+## Znalezione po drodze
+Tu sesje dopisują błędy z cudzych plików.
+
+## Powiązane
+- [[Zadania]], [[Pytania otwarte]], [[Rejestr decyzji]]
+- [[Efekty otwierania jajek krain (propozycja)]]
+- [[Biomy — zarys siedmiu kolejnych]]

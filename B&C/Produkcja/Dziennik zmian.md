@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 17:50 · Claude Code u Pawła (podział pracy na cztery sesje)
+- **Polecenie Pawła (22.12, czat):** cztery sesje naraz: efekty walki i ruchu, plan Lodowca, uwagi Karola z gry, obrysy i błędy UI. Zadania, podział plików i kolejka do Play: [[Podział pracy na cztery sesje 2026-12-22]].
+- **Uwagi Karola (14 punktów)** sprawdzone z kodem: dwie są już zrobione (AUTO na zębatce, DEX I i II), jedna jest sprzeczna z D-292 (Rybki w samouczku) i idzie jako pytanie.
+
 ## 2026-12-22 16:00 · Claude Code u Karola (drzewko: dziewięć różnych heksów walki, D-320)
 - **Polecenie Karola (22.12, czat):** „tak” na przebudowę drzewka według wariantu A i publikację po testach. Decyzja D-320, rozstrzyga pytanie 273.
 - **Heksy walki:** zamiast sześciu heksów z tą samą premią do statystyk jest dziewięć różnych, z własną nazwą, ikoną i opisem; trzy zależą od klasy. Miejsca, ceny i kupione poziomy bez zmian (STR I 3/5 to teraz BIG PAWS 3/5). Tabela: [[Drzewko umiejętności postaci]], sekcja „Heksy walki”.

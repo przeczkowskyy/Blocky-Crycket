@@ -7,6 +7,7 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] Cztery sesje Pawła (22.12): 1. efekty umiejętności gracza i potworów + skill `animacje-i-efekty`, 2. plan Lodowca, 3. uwagi Karola z gry (14 punktów), 4. obrysy kart podpowiedzi i błędy UI — zakres, pliki i kolejka do Play: [[Podział pracy na cztery sesje 2026-12-22]] · agenci Pawła · #gra/bc
 - [x] Drzewko bohatera: dziewięć różnych heksów walki, mocniejsze słabe umiejętności, SKILL SLOT II po Bagnie (D-320) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
 - [x] Miasteczko bez przerywanych pasów (ścieżek-kodów) na placu — Paweł 21.12; mapa, generator i Studio · agent Pawła · #gra/bc · ✅ 2026-12-21
 - [ ] **Góry — piąta kraina** (Paweł, czat 20.12: „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę”) · agent Pawła · #wysoki #gra/bc
