@@ -43,7 +43,7 @@ SETY = {
     "gory_legenda_burza": {"zestaw": "Wyrocznia Burzy", "zestaw_en": "Stormcrown Oracle", "rzadkosc": "legenda", "poziom": 50,
                            "bron": "Berło-Piorunochron", "bron_en": "Lightning Rod", "pochylenie": (12.0, 12.0, -20.0, -30.0)},
     "gory_epik_orzel": {"zestaw": "Szaty Orła", "zestaw_en": "Galewing Robes", "rzadkosc": "epicki", "poziom": 48,
-                        "bron": "Kostur Orła", "bron_en": "Galewing Staff", "pochylenie": (10.0, 12.0, 15.0, 15.0)},
+                        "bron": "Kostur Orła", "bron_en": "Galewing Staff", "pochylenie": (0.0, 8.0, 20.0, 36.0)},
     "gory_rzadki_zielarka": {"zestaw": "Zielarka Hal", "zestaw_en": "Alpine Herbalist", "rzadkosc": "rzadki", "poziom": 45,
                              "bron": "Kostur z Szarotką", "bron_en": "Edelweiss Staff", "pochylenie": (5.0, 12.0, -20.0, -10.0)},
     "gory_zwykly_pogodynka": {"zestaw": "Pogodynka", "zestaw_en": "Weather Wizard", "rzadkosc": "zwykly", "poziom": 43,

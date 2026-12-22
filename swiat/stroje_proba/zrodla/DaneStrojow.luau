@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 1e6001a33d25.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót f5a0d7ba8afd.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "1e6001a33d25"
+D.skrot = "f5a0d7ba8afd"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -3609,7 +3609,7 @@ D.przedmioty["gory_epik_orzel"] = {
 		zaczep = "RightGripAttachment",
 		chwyt = "drzewce",
 		lapa = "prawa",
-		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -57.6, 78.13, -65.68 } },
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -34.13, 95.67, -86.7 } },
 	},
 }
 D.przedmioty["gory_epik_orzel"].segmenty = {}

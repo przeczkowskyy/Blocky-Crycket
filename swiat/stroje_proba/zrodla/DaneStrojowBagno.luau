@@ -1,5 +1,5 @@
 --[[
-	DaneStrojowBagno — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 1e6001a33d25.
+	DaneStrojowBagno — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót f5a0d7ba8afd.
 	Przedmioty stopnia „bagno” (D-106, swiat/postacie/stopnie.py): 20 sztuk, zapis jak w DaneStrojow.
 	Nie czytaj tego modułu wprost — scala go DaneStrojow (materiały brył to indeksy w jego D.materialy).
 ]]

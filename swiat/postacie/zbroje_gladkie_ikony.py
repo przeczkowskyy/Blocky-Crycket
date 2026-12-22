@@ -43,14 +43,16 @@ def zestawy(poczatek=""):
 
 
 def zestawy_nowe_unique():
-    """Nowe Unique (D-319), których wszystkie części mają numer modelu w Roblox."""
+    """Nowe Unique (D-319): komplet trzech zestawów, gdy wszystkie ich części mają numer modelu w Roblox. Do tego czasu pusto,
+    żeby do puli kuźni nie wszedł pojedynczy zestaw bez swojej broni (bronie_klas_sklep.py dokłada trzy bronie naraz)."""
     try:
         with open(os.path.join(TU, "zbroje_gladkie_zasoby.json"), encoding="utf-8") as f:
             zas = json.load(f)
     except FileNotFoundError:
         return []
-    return [z for z in NOWE_UNIQUE if all((zas.get("%s_%s" % (z, r)) or {}).get("asset")
-                                          for r in ("helm", "klata", "rekawice", "pas", "buty"))]
+    gotowe = [z for z in NOWE_UNIQUE if all((zas.get("%s_%s" % (z, r)) or {}).get("asset")
+                                            for r in ("helm", "klata", "rekawice", "pas", "buty"))]
+    return gotowe if len(gotowe) == len(NOWE_UNIQUE) else []
 
 
 def przedmioty(poczatek=""):
