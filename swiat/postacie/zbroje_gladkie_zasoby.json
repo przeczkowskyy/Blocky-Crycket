@@ -5111,50 +5111,110 @@
   "unique_szef_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_helm_cien.glb",
-    "sha256": "866f85d6113afa563d8c347eb65093456ccd3c306e68046b4bcc42b9ed7213b7",
-    "czas": "2026-12-22 04:00",
-    "operacja": "70659c56-e7a9-44e9-9e15-25163e06491a",
-    "asset": "137710257010526",
+    "sha256": "af1a2dca0d1b0b500b586f3e2ada8b3d92806c5ace200cdfb67638340b4a5c19",
+    "czas": "2026-12-22 04:07",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_helm_cien.glb",
+        "sha256": "866f85d6113afa563d8c347eb65093456ccd3c306e68046b4bcc42b9ed7213b7",
+        "czas": "2026-12-22 04:00",
+        "operacja": "70659c56-e7a9-44e9-9e15-25163e06491a",
+        "asset": "137710257010526",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "412f2b9a-0f45-43db-b8d0-9108b5cf6e08",
+    "asset": "131421549058402",
     "moderacja": "Approved",
     "use": true
   },
   "unique_szef_klata": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_klata_cien.glb",
-    "sha256": "00be1842beaf1bcb7fe60648dfc0d1fc1df644e6d798a8d1b273c6471bcf3124",
-    "czas": "2026-12-22 04:00",
-    "operacja": "075f72ed-e39c-45b5-84ea-908349d43554",
-    "asset": "72947031152173",
+    "sha256": "0d628d5d4702c84c4abdb6dead0c5ea82ac9d6abe3eb2c4eabaa528bd05bed76",
+    "czas": "2026-12-22 04:07",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_klata_cien.glb",
+        "sha256": "00be1842beaf1bcb7fe60648dfc0d1fc1df644e6d798a8d1b273c6471bcf3124",
+        "czas": "2026-12-22 04:00",
+        "operacja": "075f72ed-e39c-45b5-84ea-908349d43554",
+        "asset": "72947031152173",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "d56e6223-4ced-4e24-bf36-c206bb368bbc",
+    "asset": "132027904084931",
     "moderacja": "Approved",
     "use": true
   },
   "unique_szef_rekawice": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_rekawice_cien.glb",
-    "sha256": "4bc6b0a2887233ff255d6e4c6a5dc27390feabbc07f32a40d428fe7b4634f705",
-    "czas": "2026-12-22 04:00",
-    "operacja": "f8a1a29e-d5af-4451-8cf0-0e1f7d248f51",
-    "asset": "84960625563256",
+    "sha256": "5d66959d564d730f558a6578322a670f2d65542c5027ec7bc2002af059e742b2",
+    "czas": "2026-12-22 04:08",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_rekawice_cien.glb",
+        "sha256": "4bc6b0a2887233ff255d6e4c6a5dc27390feabbc07f32a40d428fe7b4634f705",
+        "czas": "2026-12-22 04:00",
+        "operacja": "f8a1a29e-d5af-4451-8cf0-0e1f7d248f51",
+        "asset": "84960625563256",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "99cb4870-bb1e-4dd0-a25e-95e1d8d9c4d6",
+    "asset": "115720087688099",
     "moderacja": "Approved",
     "use": true
   },
   "unique_szef_pas": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_pas_cien.glb",
-    "sha256": "4ebe1e6a969da1cc7fbafb2b0fc83f6f8795682e053df8ea03d2b41b0f81b788",
-    "czas": "2026-12-22 04:00",
-    "operacja": "2d4d7d59-c7f7-4817-aefd-ba437f26e37f",
-    "asset": "138892001431458",
+    "sha256": "780e914218ddf296f041f82529ee963707df69e0abfd40a0dfd36f13a0b9b657",
+    "czas": "2026-12-22 04:07",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_pas_cien.glb",
+        "sha256": "4ebe1e6a969da1cc7fbafb2b0fc83f6f8795682e053df8ea03d2b41b0f81b788",
+        "czas": "2026-12-22 04:00",
+        "operacja": "2d4d7d59-c7f7-4817-aefd-ba437f26e37f",
+        "asset": "138892001431458",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "f5497ed6-0c6b-4127-b870-862e5e543d81",
+    "asset": "76807242817853",
     "moderacja": "Approved",
     "use": true
   },
   "unique_szef_buty": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_buty_cien.glb",
-    "sha256": "7e95e3bea1a92ef1b97fdfd6fec4c06846ed272718d812bda03fd12fff1dc740",
-    "czas": "2026-12-22 04:00",
-    "operacja": "5ec87dad-cd1f-4e9d-b8aa-15b261dbabdb",
-    "asset": "87629979554237",
+    "sha256": "020a800922316c8c151037e24cb662181b02a819d88d5542ce0b64638a8c29ba",
+    "czas": "2026-12-22 04:07",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_szef_buty_cien.glb",
+        "sha256": "7e95e3bea1a92ef1b97fdfd6fec4c06846ed272718d812bda03fd12fff1dc740",
+        "czas": "2026-12-22 04:00",
+        "operacja": "5ec87dad-cd1f-4e9d-b8aa-15b261dbabdb",
+        "asset": "87629979554237",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "faab0173-26a4-43b0-a85f-81b37818a4c4",
+    "asset": "119469285176412",
     "moderacja": "Approved",
     "use": true
   }

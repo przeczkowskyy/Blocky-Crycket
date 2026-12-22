@@ -1069,18 +1069,19 @@ def kosmokot():
 # nad czapką świecący płomyk; kitel z żółtą listwą, guzikami i mankietami, czerwona chustka, miętowy fartuch wiązany na kokardę;
 # pikowane rękawice kuchenne; pas ze słoiczkami i kołyszącą się trzepaczką; chodaki i pasiaste podkolanówki.
 # Broń: Chochla Mistrza w prawej łapie — w klipach mija bok głowy, stąd wąski dół czapki (do y 3,4) i bufy dopiero od y 3,7.
-PS = {"w": "F9E6C6", "wj": "FFFFFF", "wm": "F1D7B5", "wd": "D8B897",                                        # krem czapki
-      "k": "FBEEBE", "kj": "FFFCE6", "kd": "DBBE93",                                                        # kitel
+# krem cieplejszy niż na ikonie: światło gry studzi go do szarości (pomiar w Studio 22.12: F9E6C6 → A3B7B5 w cieniu)
+PS = {"w": "FFD7A3", "wj": "FFF6E4", "wm": "F6C48C", "wd": "E0A56E",                                        # krem czapki
+      "k": "FFDE9E", "kj": "FFF4D0", "kd": "E4B270",                                                        # kitel
       "z": "FFBC45", "zj": "FFE093", "zd": "D9862F",                                                        # masło
       "r": "D9533E", "rj": "F07F61", "rd": "A2382F",                                                        # pomidor
       "m": "9FDCB0", "mj": "D4F6DB", "md": "6FAE88", "ms": "86C79B", "ml": "BCEBC8",                                      # mięta
       "u": "EFA0A2", "ud": "CE7C84",                                                                         # róż w uszach
-      "q": "D6CBA6", "qj": "F1EACD", "qd": "9C9072", "qc": "6E6450",                                      # pas
+      "q": "E4C48C", "qj": "F6E3B8", "qd": "A8905F", "qc": "6E6450",                                      # pas
       "x": "B8C3CF", "xj": "EEF3F8", "xd": "818B9D",                                                        # metal
       "g": "BFE3EE", "gj": "FFFFFF", "a": "D8402E", "ad": "A32B24", "f": "6DB53C", "fd": "47872B",      # szkło i przyprawy
       "v": "9A7CC2", "vj": "C0A8DE", "t": "58A48B", "tj": "8CCBB4", "i": "8C8D79", "ij": "B4B5A0",      # zakrętki
       "b": "B3703A", "bj": "D99A5E", "bd": "83492A",                                                        # drewno
-      "e": "F4E8C4", "ej": "FDF7DF", "ed": "C8AE8E", "s": "8D735B", "sj": "B2957A", "sd": "65503F",     # chodaki
+      "e": "FFDCA2", "ej": "FFF3D2", "ed": "D6A26C", "s": "8D735B", "sj": "B2957A", "sd": "65503F",     # chodaki
       "h": "F6CBA4", "c": "4A2A2C", "n": "FFC23C", "nj": "FFF1C4"}
 S_K = ZestawU("unique_szef", "Szef Kuchni Magii", "mag", GL._arkusz("unique_szef"), PS, "FFC23C", "FFF1C4", uszy="w")
 POMIDOR, MASLO, KREM, KITEL, MIETA_S = ("r", "rj", "rd"), ("z", "zj", "zd"), ("w", "wj", "wd"), ("k", "kj", "kd"), ("m", "mj", "md")
