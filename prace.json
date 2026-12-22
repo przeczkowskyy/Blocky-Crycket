@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T23:53:37+01:00",
+ "aktualizacja": "2026-12-22T23:55:52+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -46,23 +46,6 @@
    "obszary": [
     "src/client/OknoUlepszania.luau",
     "src/client/OknoKuzniClient.client.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "wilk-thorn-maul",
-   "tytul": "Wilk: Thorn Maul wedlug arkusza Pawla (klip, efekty, krwawienie)",
-   "stan": "w_toku",
-   "etap": "klip i scenka, podglad w Blenderze",
-   "start": "2026-12-22T23:20:25+01:00",
-   "koniec_szacowany": "2026-12-23T01:15:00+01:00",
-   "aktualizacja": "2026-12-22T23:24:55+01:00",
-   "obszary": [
-    "model:cierniowy_wilk",
-    "studio:TestWalki2",
-    "swiat/postacie/cierniowy_wilk.py",
-    "swiat/test_walki2/zrodla/ScenkaWilk.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
