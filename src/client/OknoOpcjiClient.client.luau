@@ -327,8 +327,11 @@ local listaZmian = new("ScrollingFrame", { Name = "List", Position = UDim2.fromO
 new("UIListLayout", { Padding = UDim.new(0, 16), SortOrder = Enum.SortOrder.LayoutOrder }, listaZmian)
 local naklejkaNowe: ImageLabel? = nil
 for i, wpis in ipairs(Changelog) do
-	local k = plytka(listaZmian, O.Panel, { Name = "Entry_" .. wpis.id, Size = UDim2.fromOffset(SW - 36, 0), AutomaticSize = Enum.AutomaticSize.Y,
+	local plyta = plytka(listaZmian, O.Panel, { Name = "Entry_" .. wpis.id, Size = UDim2.fromOffset(SW - 36, 0), AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = i, ZIndex = 3 }, 40)
+	-- treść w osobnej ramce: układ listy nie może leżeć wprost na płycie, bo przesunąłby jej obrys (ObrysyOkienClient)
+	local k = new("Frame", { Name = "Body", Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1,
+		ZIndex = 3 }, plyta)
 	new("UIPadding", { PaddingLeft = UDim.new(0, 34), PaddingRight = UDim.new(0, 34), PaddingTop = UDim.new(0, 22), PaddingBottom = UDim.new(0, 26) }, k)
 	new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, k)
 	local glowa = new("Frame", { Name = "Head", Size = UDim2.new(1, 0, 0, 64), BackgroundTransparency = 1, LayoutOrder = 0, ZIndex = 4 }, k)

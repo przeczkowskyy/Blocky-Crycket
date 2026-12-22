@@ -22,6 +22,7 @@
 		P.staty(id, ulepszenie?) -> { [stat]: number }   -- liczby, jakie przedmiot daje w walce (sprzęt × mnożnik D-272)
 		P.mnoznikSprzetu(id?) -> number, P.wWalce(stat, v, m?) -> number   -- ten sam mnożnik dla innych okien
 		P.podepnijUmiejetnosc(gui, () -> info?), P.pokazUmiejetnosc(info) -- umiejętności (lista umiejętności, pas slotów)
+			info = { nazwa, rodzaj, mana?, opis: { string }, rich: boolean?, drzewko?, stopka? }; rich = opis ze znacznikami RichText
 		P.naKarcie(pos) -> boolean             -- telefon: to dotknięcie trafiło w kartę (okna liczące sloty z pozycji je pomijają)
 
 	Telefon (Karol 22.12.2026, zadanie: „po kliknięciu nie widać, co daje ulepszenie”): dotyk nie ma najechania — Roblox
@@ -348,6 +349,7 @@ local function linia(i: number): TextLabel
 		t.TextYAlignment = Enum.TextYAlignment.Top
 		linie[i] = t
 	end
+	t.RichText = false -- karta statystyk włącza znaczniki sama (P.pokazUmiejetnosc, info.rich)
 	return t
 end
 
@@ -965,10 +967,14 @@ function P.pokazUmiejetnosc(info: any)
 	local y = GORA + 10
 	for i, l in ipairs(teksty) do
 		local t = linia(i)
+		-- 22.12.2026 (uwaga 12 Karola): info.rich = linie ze znacznikami <font …>, ważne liczby grubsze i kolorowe
+		-- (do 20 px); wysokość liczona z samego tekstu w większym rozmiarze, żeby dłuższy wiersz się zmieścił
+		local rich = info.rich == true
+		t.RichText = rich
 		t.Text = l
 		t.TextColor3 = GRANAT
 		t.TextXAlignment = Enum.TextXAlignment.Left
-		local h = wysokoscTekstu(l, OPIS + 1, SZER - 60)
+		local h = if rich then wysokoscTekstu((string.gsub(l, "<[^>]+>", "")), 20, SZER - 60) else wysokoscTekstu(l, OPIS + 1, SZER - 60)
 		t.Position = UDim2.fromOffset(30, y)
 		t.Size = UDim2.fromOffset(SZER - 60, h + 2)
 		t.Visible = true

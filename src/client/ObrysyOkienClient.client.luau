@@ -9,8 +9,11 @@
 	    brzegu i jasnych pól wpieczonych w płytę (prostokąty zmierzone z grafik płyt, w ułamkach płyty);
 	  • jasne panele z części Candy Sky (panel Indexu i kuźni, karta, okienko, fiolet, wiersze questów i statystyk,
 	    karty sklepu …) — UICorner o promieniu rogu grafiki + UIStroke;
+	  • karty podpowiedzi (przedmiot, heks drzewka, umiejętność; Paweł 22.12.2026: „outliny … nawet na takie karty
+	    podpowiedzi”) — ta sama rama Kit.Karta, obrys na zewnątrz i nie cieńszy niż 2,5 px ekranu, bo karta leży na jasnym
+	    oknie, a kreska wpieczona w ramę ma po zmniejszeniu ok. 1 px;
 	  • panele z ramek (Frame) z jasnoniebieskim obrysem — obrys przyciemniony do granatu.
-	Obrysy chudną razem z oknem (UIScale panelu, D-257). HUD i ekran wyboru klasy bez zmian.
+	Obrysy chudną razem z oknem (UIScale panelu, D-257). Z HUD tylko pola szuflady questów; ekran wyboru klasy bez zmian.
 	Cofnięcie: usunąć ten skrypt (StarterPlayerScripts.Client.ObrysyOkienClient).
 ]]
 local Players = game:GetService("Players")
@@ -19,7 +22,7 @@ local pg = Players.LocalPlayer:WaitForChild("PlayerGui")
 local KOLOR = Color3.fromHex("1C2D57") -- granat jak obrys paneli wyboru klasy
 local PRZEZR = 0.08
 local GRUBY, SREDNI, CIENKI = 5, 3.5, 2.5 -- px projektu (okno ok. 0,6 na komputerze, 0,32–0,37 na telefonie)
-local POMIJANE = { HUD = true, ClassSelect = true, Awans = true }
+local POMIJANE = { ClassSelect = true, Awans = true }
 
 -- płyty okien: obraz pierwszego kafla → szerokość i wysokość płyty w px oraz ramki { x, y, w, h, róg, grubość }; pierwsza
 -- ramka to brzeg płyty (bez banera): leży POD kaflami i obrys idzie na zewnątrz, więc baner wpieczony w płytę go zasłania
@@ -34,7 +37,8 @@ local PLYTY: { [string]: { any } } = {
 		{ 711, 136, 761, 678, 31, SREDNI }, { 60, 632, 620, 182, 31, SREDNI } } }, -- ekwipunek
 }
 
--- jasne części paneli: obraz → { szerokość, wysokość, promień rogu } w px obrazu zapisanego w Roblox
+-- jasne części paneli: obraz → { szerokość, wysokość, promień rogu } w px obrazu zapisanego w Roblox;
+-- czwarta liczba = karta nad oknem: obrys na zewnątrz, co najmniej tyle px ekranu
 local PANELE: { [string]: { number } } = {
 	["rbxassetid://75055299153127"] = { 640, 208, 44 }, -- Okna.Indeks.Panel (Index, opcje, sklep)
 	["rbxassetid://71001416299166"] = { 640, 209, 41 }, -- Okna.Indeks.PanelZloty
@@ -49,6 +53,7 @@ local PANELE: { [string]: { number } } = {
 	["rbxassetid://128639849575076"] = { 256, 243, 38 }, -- Okna.Sklep.RamkaIkony
 	["rbxassetid://78283084550214"] = { 686, 120, 58 }, -- Kuznia.Wiersz (wiersz statystyki)
 	["rbxassetid://96353702680230"] = { 686, 120, 58 }, -- Kuznia.WierszZloty
+	["rbxassetid://140490342502125"] = { 512, 568, 52, 2.5 }, -- Karta.Rama (podpowiedzi: przedmiot, heks, umiejętność)
 }
 
 local function ustawPolozenie(s: UIStroke)
@@ -126,26 +131,55 @@ local function plyta(kafel: ImageLabel, dane: { any })
 	ustaw()
 end
 
-local function panel(o: GuiObject, dane: { number })
+local panel: (GuiObject, { number }) -> ()
+panel = function(o: GuiObject, dane: { number })
 	if o:GetAttribute("ObrysPanelu") then
 		return
 	end
 	o:SetAttribute("ObrysPanelu", true)
-	local rog = o:FindFirstChildOfClass("UICorner")
+	-- 22.12.2026: UICorner na obrazie 9-slice zaokrągla każdy z dziewięciu kawałków osobno, więc w panelu robiły się
+	-- dziury w kształcie gwiazdek (karty, wiersze Indexu). Taki obraz dostaje obrys na osobnej, pustej ramce w środku.
+	local cel: GuiObject = o
+	if (o :: any).ScaleType == Enum.ScaleType.Slice and not o:FindFirstChildOfClass("UICorner") then
+		if o:FindFirstChildWhichIsA("UILayout") or o:FindFirstChildOfClass("UIPadding") then
+			o:SetAttribute("ObrysPanelu", "pominiety") -- ramka w środku przesunęłaby układ dzieci
+			return
+		end
+		local f = Instance.new("Frame")
+		f.Name = "ObrysPanelu"
+		f.BackgroundTransparency = 1
+		f.Active = false
+		f.Size = UDim2.fromScale(1, 1)
+		local g = o:FindFirstAncestorWhichIsA("LayerCollector")
+		f.ZIndex = if g and g.ZIndexBehavior == Enum.ZIndexBehavior.Global then o.ZIndex else 0
+		f.Parent = o
+		-- okno, które czyści dzieci panelu przy odświeżeniu, nie może zabrać obrysu na stałe
+		f.Destroying:Connect(function()
+			task.defer(function()
+				if o.Parent then
+					o:SetAttribute("ObrysPanelu", nil)
+					panel(o, dane)
+				end
+			end)
+		end)
+		cel = f
+	end
+	local rog = cel:FindFirstChildOfClass("UICorner")
 	local wlasny = rog == nil
 	if wlasny then
 		rog = Instance.new("UICorner")
 		rog.Name = "ObrysRog"
-		rog.Parent = o
+		rog.Parent = cel
 	end
-	local s = obrys(o, SREDNI)
+	local naEkranie = dane[4]
+	local s = obrys(cel, SREDNI, naEkranie ~= nil)
 	local function dopasuj()
 		local k = skala(o)
 		local w, h = o.AbsoluteSize.X / k, o.AbsoluteSize.Y / k
 		if w < 2 or h < 2 then
 			return
 		end
-		s.Thickness = if math.min(w, h) < 140 then CIENKI else SREDNI
+		s.Thickness = if naEkranie then math.clamp(naEkranie / k, SREDNI, 7) elseif math.min(w, h) < 140 then CIENKI else SREDNI
 		if wlasny and rog then
 			local im = o :: any
 			local r = if im.ScaleType == Enum.ScaleType.Slice then dane[3] * im.SliceScale else dane[3] * math.min(w / dane[1], h / dane[2])
@@ -212,7 +246,24 @@ local function zbadaj(d: Instance)
 end
 
 local function okno(g: Instance)
-	if not g:IsA("ScreenGui") or POMIJANE[g.Name] then
+	if not g:IsA("ScreenGui") then
+		return
+	end
+	if g.Name == "HUD" then -- z HUD tylko szuflada questów (jasne pola na jasnym panelu)
+		local function pole(d: Instance)
+			if d:IsA("UIStroke") and d:FindFirstAncestor("QuestDrawer") then
+				ramka(d)
+			end
+		end
+		g.DescendantAdded:Connect(function(d)
+			task.defer(pole, d)
+		end)
+		for _, d in ipairs(g:GetDescendants()) do
+			pole(d)
+		end
+		return
+	end
+	if POMIJANE[g.Name] then
 		return
 	end
 	g.DescendantAdded:Connect(function(d)

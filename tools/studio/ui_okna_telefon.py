@@ -4,7 +4,7 @@
 
     python -B tools/studio/ui_okna_telefon.py <folder wyników poza repo> [--urzadzenie samsung_galaxy_a06]
                                               [--studio <id>] [--tylko Equipment,Pets] [--bez-telefonu]
-                                              [--czekaj 1.6] [--pety] [--okienka] [--wybor] [--min-napis 11]
+                                              [--czekaj 1.6] [--pety] [--okienka] [--karty] [--wybor] [--min-napis 11]
 
 --min-napis N (Karol 19.12, zadanie: czytelne napisy na telefonie): próg małego napisu w px ekranu (domyślnie 11);
 przy każdym małym napisie w wyniki.json jest też krój pisma („f”: LuckiestGuy, FredokaOne …).
@@ -20,6 +20,10 @@ Okienka otwierają zdarzenia OknoMiejsca (kuznia_szanse, kuznia_armor, enchanter
 bizuteria_otworz_N, bizuteria_karta) albo wprost moduły klienta (OknaLosowania.beben / karta, KoloOcen.pokaz) z danymi
 próbnymi. Mierzy się tylko to, co powstało po otwarciu (znacznik _UiPrzed na wszystkim, co było wcześniej) w podanych
 warstwach (np. OknoKuzni/Scena). Biżuteria: gracz próby stoi przy magu i dostaje Rybki (jak swiat/bizuteria/testy).
+
+--karty (Paweł 22.12: „outliny … nawet na takie karty podpowiedzi”): karta przedmiotu nad ekwipunkiem i Indexem, karta
+umiejętności i karta heksa nad drzewkiem; na koniec bez_obrysu.json — jasne ramki (Frame) od 120 × 40 px projektu bez
+ciemnego obrysu, we wszystkich oknach (także zamkniętych).
 
 --pety (Karol 18.12, zadanie: Pety na telefonie): przed oknami gracz próby dostaje pety z obu jajek (haczyk „kup”
 pakietu swiat/pety_proba z wymuszonym losem, Złoto w atrybucie jak w próbie petów) i zakłada najlepsze — okno Pets
@@ -749,6 +753,87 @@ OKIENKA = [
 ]
 
 
+# --karty: karta podpowiedzi nad otwartym oknem (moduł PodpowiedzPrzedmiotu z danymi próbnymi; heks — zdarzenie okna)
+KARTA_PRZEDMIOTU = r'''
+local I = require(RS.Shared.IndeksPrzedmioty)
+local naj = nil
+for _, p in ipairs(I.przedmioty) do
+	if p.slot == "Chest" and (naj == nil or #p.nazwa > #naj.nazwa) then naj = p end
+end
+mod("PodpowiedzPrzedmiotu").pokaz(naj.id, { ulepszenie = 3 })
+return naj.nazwa
+'''
+KARTA_SKILLA = r'''
+mod("PodpowiedzPrzedmiotu").pokazUmiejetnosc({ nazwa = "FROST BOLT", rodzaj = "ACTIVE", mana = 100,
+	opis = { "Hits one enemy for 136% of your attack as magic damage.", "Slows the enemy for 2 turns." } })
+return "ok"
+'''
+KARTA_STATU = r'''
+mod("PodpowiedzPrzedmiotu").pokazUmiejetnosc({ nazwa = "DEXTERITY", rodzaj = "STAT", rich = true, opis = {
+	"Chance to dodge an attack: <font weight=\"heavy\" color=\"#2C84E2\" size=\"20\">38%</font>",
+	"Archer damage from every point of dexterity: <font weight=\"heavy\" color=\"#D63C32\" size=\"20\">+1.25K DMG</font>" } })
+return "ok"
+'''
+ZMIANY = r'''
+local p = pg:WaitForChild("Opcje").Holder.Panel
+for _, c in p:GetChildren() do
+	if c:IsA("Frame") and c:FindFirstChild("List") == nil and c.Name == "Settings" then c.Visible = false end
+end
+p.Changelog.Visible = true
+return "ok"
+'''
+SCHOWAJ_KARTE = 'mod("PodpowiedzPrzedmiotu").schowaj() return "ok"'
+KARTY = [
+    dict(n="Karta_ekwipunek", okno=("hud", "Equipment"), zam=("hud", "Equipment"), kod=KARTA_PRZEDMIOTU,
+         pomiary=[(None, 0.8, "")], pod=["PodpowiedzPrzedmiotu"], spec=[{"g": "PodpowiedzPrzedmiotu"}], po=SCHOWAJ_KARTE),
+    dict(n="Karta_statystyki", okno=("hud", "Equipment"), zam=("hud", "Equipment"), kod=KARTA_STATU,
+         pomiary=[(None, 0.8, "")], pod=["PodpowiedzPrzedmiotu"], spec=[{"g": "PodpowiedzPrzedmiotu"}], po=SCHOWAJ_KARTE),
+    dict(n="Zmiany", okno=("hud", "Options"), zam=("hud", "Options"), kod=ZMIANY,
+         pomiary=[(None, 0.8, "")], pod=["Opcje"], spec=[{"g": "Opcje"}]),
+    dict(n="Karta_index", okno=("hud", "Index"), zam=("hud", "Index"), kod=KARTA_PRZEDMIOTU,
+         pomiary=[(None, 0.8, "")], pod=["PodpowiedzPrzedmiotu"], spec=[{"g": "PodpowiedzPrzedmiotu"}], po=SCHOWAJ_KARTE),
+    dict(n="Karta_skilla", okno=("hud", "SkillsTab"), zam=("hud", "Skills"), kod=KARTA_SKILLA,
+         pomiary=[(None, 0.8, "")], pod=["PodpowiedzPrzedmiotu"], spec=[{"g": "PodpowiedzPrzedmiotu"}], po=SCHOWAJ_KARTE),
+    dict(n="Karta_heksa", okno=("hud", "Skills"), zam=("hud", "Skills"), kod=KARTA_HEKSA,
+         pomiary=[(None, 0.8, "")], pod=["SkillTree"], spec=[{"g": "SkillTree"}], po='pg.SkillTree:SetAttribute("ProbaPodglad", nil) return "ok"'),
+]
+BEZ_OBRYSU = H + r'''
+local pg = game:GetService("Players").LocalPlayer.PlayerGui
+local function jas(c) return 0.3 * c.R + 0.59 * c.G + 0.11 * c.B end
+local w = {}
+for _, g in pg:GetChildren() do
+	if g:IsA("ScreenGui") then
+		for _, o in g:GetDescendants() do
+			if o:GetAttribute("ObrysPanelu") == "pominiety" then
+				table.insert(w, { p = o:GetFullName():gsub("^.-PlayerGui%.", ""), r = {}, tlo = "", obrys = "pominiety: układ w środku" })
+			end
+			if o:IsA("Frame") and o.BackgroundTransparency < 0.4 and jas(o.BackgroundColor3) > 0.62 then
+				local k, p = 1, o
+				while p and p ~= g do
+					local u = p:FindFirstChildOfClass("UIScale")
+					if u then k *= math.max(u.Scale, 0.001) end
+					p = p.Parent
+				end
+				local s = o.AbsoluteSize / k
+				local ciemny, jasny = false, ""
+				for _, c in o:GetChildren() do
+					if c:IsA("UIStroke") and c.Enabled and c.Transparency < 0.6 then
+						if jas(c.Color) < 0.45 then ciemny = true else jasny = c.Color:ToHex() end
+					end
+				end
+				if s.X >= 120 and s.Y >= 40 and not ciemny then
+					local sc, q = o.Name, o.Parent
+					while q and q ~= pg do sc = q.Name .. "/" .. sc q = q.Parent end
+					table.insert(w, { p = sc, r = { math.floor(s.X), math.floor(s.Y) }, tlo = o.BackgroundColor3:ToHex(), obrys = jasny })
+				end
+			end
+		end
+	end
+end
+return H:JSONEncode(w)
+'''
+
+
 def roznica(przed, po, pomijane=POMIJANE):
     """Co się otworzyło: ScreenGui nowo włączone (całe) albo nowo widoczne dzieci włączonych."""
     spec = []
@@ -852,6 +937,8 @@ def main(argv):
     plan = [x for x in PLAN if not tylko or x[0] in tylko]
     okienka = "--okienka" in argv  # Karol 18.12 (zadanie: okienka nad oknami na telefonie)
     plan_ok = [x for x in OKIENKA if not tylko or x["n"] in tylko] if okienka else []
+    if "--karty" in argv:  # Paweł 22.12: karty podpowiedzi nad oknami
+        okienka, plan_ok = True, [x for x in KARTY if not tylko or x["n"] in tylko]
     if okienka:
         plan = []
     os.makedirs(wyj, exist_ok=True)
@@ -974,7 +1061,7 @@ def main(argv):
             def klawisz(k):
                 call("user_keyboard_input", {"datamodel_type": "Client", "actions": [{"action": "keyPress", "key_code": k}]})
 
-            if w and w.get("ekran") and (not tylko or "ClassSelect" in tylko):
+            if w and w.get("ekran") and (not tylko or "ClassSelect" in tylko) and "--karty" not in argv:
                 time.sleep(1.5)
                 sprawdz("O%02d" % nr, "o%02d_ClassSelect_klasa" % nr, "wybór klasy", [{"g": "ClassSelect"}])
                 nr += 1
@@ -1038,7 +1125,7 @@ def main(argv):
                 time.sleep(o.get("zwloka", 1.8))
                 log("%s znacznik:" % o["n"], luau(OZNACZ, "Client"))
                 log("%s otwórz:" % o["n"], luau(KL + o["kod"], "Client")[:120])
-                spec = [{"nowe": True, "pod": o["pod"]}]
+                spec = o.get("spec") or [{"nowe": True, "pod": o["pod"]}]
                 for war, limit, suf in o["pomiary"]:
                     if war:
                         if not czekaj(lambda: "true" == luau(KL + war, "Client"), limit, 0.3):
@@ -1055,6 +1142,12 @@ def main(argv):
                     time.sleep(0.6)
                 luau(OTWORZ[o["zam"][0]] % o["zam"][1], "Client")
                 time.sleep(1.2)
+            if "--karty" in argv:
+                bez = js(BEZ_OBRYSU, "Client")
+                zapisz("bez_obrysu", bez)
+                with open(os.path.join(wyj, "bez_obrysu.json"), "w", encoding="utf-8") as f:
+                    f.write(maskuj(bez))
+                log("jasne ramki bez ciemnego obrysu: %s" % (len(bez) if isinstance(bez, list) else bez))
             for nazwa, otw, zam, zakres in plan:
                 luau(CHOWAJ_PORADNIK, "Client")
                 przed = stan()
