@@ -5007,5 +5007,55 @@
     "asset": "108456422127793",
     "moderacja": "Approved",
     "use": true
+  },
+  "unique_kosmokot_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_helm_cien.glb",
+    "sha256": "55253441047883b3773b59e8fb9e5f03327c562b6e4f171fb5362c6f1332715e",
+    "czas": "2026-12-22 03:47",
+    "operacja": "fb290397-06ab-43cc-8406-e2c2c47cf9da",
+    "asset": "98315480365433",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kosmokot_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_klata_cien.glb",
+    "sha256": "ec23fa7101395550b78bdfddacdfd9eed2b088fc4a4a8761871c00bad0008056",
+    "czas": "2026-12-22 03:47",
+    "operacja": "368d2c2e-9036-44da-aa4f-c64ac2009d49",
+    "asset": "122741585836479",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kosmokot_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_rekawice_cien.glb",
+    "sha256": "a046762d523348f20e9c5b101fcc225c3fdb4f63ba7e13cb1a179a2e6f76e656",
+    "czas": "2026-12-22 03:48",
+    "operacja": "a304df73-563f-4dbd-a427-058824a22791",
+    "asset": "90836485144545",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kosmokot_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_pas_cien.glb",
+    "sha256": "156026efe5efe4c51d7a487c6f77c5d7d97464e4542d3af2a320b98ed18df134",
+    "czas": "2026-12-22 03:48",
+    "operacja": "5fc47450-a612-49ee-b71b-2e06d113d38e",
+    "asset": "126708813816350",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "unique_kosmokot_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/unique_kosmokot_buty_cien.glb",
+    "sha256": "db734e06921fd6b53b37941a0b7c156117615e40e1caa76ce91d2012645e34a8",
+    "czas": "2026-12-22 03:49",
+    "operacja": "67d586c7-de9d-448a-86e7-ac31e73b929a",
+    "asset": "115080037555533",
+    "moderacja": "Approved",
+    "use": true
   }
 }

@@ -1,0 +1,25 @@
+{
+ "id": "unique_kosmokot_klata",
+ "nazwa": "Kombinezon Kosmokota z Rakietą",
+ "set": "Kosmokot",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "8CFFD2",
+ "kolor_efektu2": "FFB3A1",
+ "efekty": "puls,aura,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.4,
+    1.0
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Ekran": {
+   "neon": "8CFFD2",
+   "puls": 1.2
+  }
+ }
+}

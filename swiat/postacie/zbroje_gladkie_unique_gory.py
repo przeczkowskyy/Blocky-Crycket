@@ -27,6 +27,7 @@ from swiat.postacie import zbroje_gladkie as ZG
 from swiat.postacie import zbroje_gladkie_gory_legendy as GL
 from swiat.postacie import zbroje_gladkie_kaptury as KP
 from swiat.postacie import zbroje_gladkie_szablony as SZ
+from swiat.postacie import zbroje_gladkie_unique as ZU
 from swiat.postacie.zbroje_gladkie_legendy import HELM_KW, KAMERA, Zestaw, _s
 
 loft, kula, lustro = ZG.loft, ZG.kula, ZG.lustro
@@ -717,7 +718,353 @@ def kapitan():
     return K_.zestaw("Wojownik", [kapitan_helm(), kapitan_klata(), kapitan_rekawice(), kapitan_pas(), kapitan_buty()])
 
 
-UNIQUE = {"unique_kapitan": kapitan}
+# =========================================================================== KOSMOKOT (Zwiadowca)
+# Bańka z otwartym przodem w koralowej ramie, granatowy pas przez wierzch, miętowe kopułki na uszy, nauszniki i dwie
+# antenki ze świecącymi gwiazdkami; biały kombinezon z miętowym panelem (świeci linia ekranu) i rakietą na plecach; pas z planetą;
+# granatowe buty z koralową podeszwą. Nad hełmem krążą planeta z pierścieniem i mały księżyc. Broń: Łuk Półksiężyca —
+# w klipach z łukiem omija środek głowy o 1,54 studa.
+PC = {"w": "E4E8F2", "wj": "FFFFFF", "wd": "B7B4D0",                                                         # biel kombinezonu
+      "a": "45568C", "aj": "7487BE", "ad": "2E3862",                                                         # granat
+      "m": "8FE0BE", "mj": "CDF7E6", "md": "5CAF93",                                                         # mięta
+      "o": "FB7E68", "oj": "FFB7A2", "od": "C8574F",                                                         # koral
+      "g": "A9B0C2", "gj": "D6DBE6", "gd": "747C95",                                                         # metal
+      "c": "A6ABC0", "cd": "7E839E", "e": "26305A",                                                          # wnętrze hełmu, ekran
+      "p": "9C97CC", "pj": "CBC8EC", "pd": "6E69A4", "y": "FFC95E", "u": "5CAF93", "n": "8CFFD2"}
+C_K = ZestawU("unique_kosmokot", "Kosmokot", "zwiadowca", GL._arkusz("unique_kosmokot"), PC, "8CFFD2", "FFB3A1", uszy="m")
+KORAL, MIETA, GRANAT, BIEL = ("o", "oj", "od"), ("m", "mj", "md"), ("a", "aj", "ad"), ("w", "wj", "wd")
+MIETOWY = "8CFFD2"
+YB, AB, BB_, ZB = 2.94, 1.50, 0.88, 1.18                                     # bańka: środek y i półosie x, y, z
+
+
+def _kb(z):
+    """Zwężenie przekroju bańki na głębokości z."""
+    return (1.0 - min(0.999, abs(z) / ZB) ** 2.4) ** (1.0 / 2.4)
+
+
+def _gladko(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _przekroj_banki(z):
+    """(a, b, środek y, wykładnik) przekroju bańki na głębokości z. Tył i boki to wysoko osadzona kula (w skoku łapy idą tuż
+    przy policzkach, na wysokości 1,9–2,5), przód jest niżej i wyższy, żeby rama objęła pyszczek i wąsy. Od z = 0,35 środek
+    przekroju stoi w miejscu: przekroje są pionowe, więc przód skorupy jest równy."""
+    k = _kb(z)
+    return AB * k, (BB_ + 0.18 * _gladko((z - 0.45) / 0.43)) * k, YB - 0.11 * _gladko(z / 0.35), \
+        2.2 + 0.9 * _gladko((z - 0.20) / 0.60)
+
+
+def _banka(kat, z, wys=0.0):
+    """Punkt na bańce: kat 0 = lewa strona kota, 90 = góra."""
+    c, s_ = math.cos(math.radians(kat)), math.sin(math.radians(kat))
+    a, b, y, n = _przekroj_banki(z)
+    return (math.copysign(abs(c) ** (2.0 / n), c) * (a + wys), y + math.copysign(abs(s_) ** (2.0 / n), s_) * (b + wys), z)
+
+
+def _pierscien(S, c, os_, R, szer, gr, tony, ile=25):
+    """Płaski pierścień planety: oś `os_`, promień R, półszerokość `szer` w płaszczyźnie pierścienia."""
+    N = _jedn(os_)
+    U = _jedn(_il(N, (0.0, 0.0, 1.0)))
+    V = _il(N, U)
+    pts = [_dod(_dod(c, U, R * math.cos(2 * math.pi * i / (ile - 1.0))), V, R * math.sin(2 * math.pi * i / (ile - 1.0))) for i in range(ile)]
+    ton, j, d = tony
+    return loft(S, pts, gr, szer, ton, n=2.6, segm=6, szer=N, konce=("szpic", "szpic"), bez_decymacji=True,
+                tony=[{"n": list(N) + [0.75], "ton": j}, {"n": [-v for v in N] + [0.5], "ton": d}])
+
+
+def kosmokot_helm():
+    S, SG, SP, SK = "Helm", "Swiec_Gwiazdki", "Planeta", "Ksiezyc"
+    JB = {"n": [-0.35, 0.80, 0.45, 0.90], "ton": "wj"}
+    # jedna ciągła skorupa: zewnątrz od tyłu do przodu, przez brzeg i z powrotem w głąb do ścianki za twarzą. W drodze powrotnej
+    # kierunek ścieżki się odwraca, a z nim oś grubości, stąd ujemne b.
+    zz = (-1.165, -1.12, -1.00, -0.78, -0.48, -0.15, 0.10, 0.36, 0.60, 0.88)
+    zw, gs = (0.80, 0.62, 0.42), 0.075
+    Q, QW = [_przekroj_banki(z) for z in zz], [_przekroj_banki(z) for z in zw]
+    P = [(0, q[2], z) for q, z in zip(Q, zz)]
+    L1 = sum(math.dist(p, q) for p, q in zip(P, P[1:]))
+    tw = L1 / (L1 + zz[-1] - zw[-1]) - 0.004
+    cz = [loft(S, P + [(0, Q[-1][2], z) for z in zw], [q[0] for q in Q] + [q[0] - gs for q in QW], [q[1] for q in Q] + [gs - q[1] for q in QW], "w",
+               n=[q[3] for q in Q + QW], segm=32, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"kat": [214, 326], "bez_konca": True, "ton": "wd"}, JB, {"t": [tw, 1.01], "ton": "c"}, {"t": [tw, 1.01], "kat": [214, 326], "bez_konca": True, "ton": "wd"}])]
+    zf = lambda f: 0.84 + 0.08 * abs(math.sin(math.radians(f))) ** 1.5                                                    # noqa: E731
+    r = [_banka(360.0 * i / 30.0 - 90.0, zf(360.0 * i / 30.0 - 90.0), -0.040) for i in range(31)]
+    cz.append(loft(S, r, 0.088, 0.100, "o", n=2.2, segm=8, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [-1.01, -0.55], "ton": "od"}]))
+    for i0, i1 in ((17, 22), (9, 11)):                                       # smugi połysku na ramie (lewa góra i prawa góra, jak na ikonie)
+        q = [_dod(r[i], _jedn((r[i][0] * 0.35, (r[i][1] - YB) * 0.75, 0.75)), 0.088) for i in range(i0, i1 + 1)]
+        w = [0.008] + [0.024] * (len(q) - 2) + [0.008]
+        cz.append(loft(S, q, w, 0.012, "oj", n=2.0, segm=5, szer=(0, 0, 1), konce=("szpic", "szpic"), ile=2 * len(q), bez_decymacji=True))
+    # osłona czoła pod wierzchem bańki (wnętrze)
+    cz.append(loft(S, [(0, 3.275, 0.30), (0, 3.275, 0.80)], 0.96, 0.200, "c", n=4.0, segm=14, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [-1.01, -0.5], "ton": "cd"}]))
+    # granatowy pas przez wierzch
+    def brzeg(zn, wys):                                                    # wierzch (1) i spód (−1) skorupy w płaszczyźnie środka, od przodu do tyłu
+        o = []
+        for i in range(len(P) - 1, -1, -1):
+            T = _jedn(_rozn(P[min(i + 1, len(P) - 1)], P[max(i - 1, 0)]))
+            o.append((0, P[i][1] + T[2] * (Q[i][1] * zn + wys * zn), P[i][2] - T[1] * (Q[i][1] * zn + wys * zn)))
+        return o
+    ps = brzeg(1, 0.004) + brzeg(-1, 0.004)[::-1][1:5]
+    cz.append(loft(S, ps, [0.25] + [0.285] * 3 + [0.30] * (len(ps) - 7) + [0.27, 0.26, 0.24], 0.034, "a", n=5.0, segm=8, szer=(1, 0, 0),
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"t": [0.62, 1.01], "ton": "ad"}]))
+    g3 = brzeg(1, 0.036)
+    for x0, x1, u, sz in ((-0.14, 0.10, 0.35, 0.030), (0.155, 0.195, 0.42, 0.026)):                       # połysk na pasie
+        g_ = _mies(g3[1], g3[2], u)
+        cz.append(loft(S, [(x, g_[1], g_[2]) for x in (x0, (x0 + x1) / 2.0, x1)], [sz * 0.5, sz, sz * 0.5], 0.010, "aj", n=2.0, segm=5,
+                       szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True))
+    # miętowe kopułki na uszy
+    KU = [(0.800, 3.34, -0.12), (0.850, 3.62, -0.13), (0.935, 3.93, -0.15), (1.010, 4.15, -0.17), (1.045, 4.24, -0.18)]
+    KA, KB_ = [0.510, 0.515, 0.360, 0.165, 0.055], [0.505, 0.505, 0.355, 0.155, 0.055]
+    cz += para(loft(S, KU, KA, KB_, "m", n=2.6, segm=18, ile=9, konce=("szpic", "kopula"), kopula=0.6, bez_decymacji=True, tony=[{"kat": [20, 140], "ton": "md"}]))
+    for zn in (1, -1):
+        for k, t0, t1, sz in ((112, 1.0, 2.35, 0.034), (112, 0.62, 0.80, 0.028)):
+            q = []
+            for i in range(6):
+                t = t0 + (t1 - t0) * i / 5.0
+                j = min(3, int(t))
+                c, aa_, bb_ = _mies(KU[j], KU[j + 1], t - j), KA[j] + (KA[j + 1] - KA[j]) * (t - j), KB_[j] + (KB_[j + 1] - KB_[j]) * (t - j)
+                ck, sk_ = math.cos(math.radians(k)), math.sin(math.radians(k))
+                q.append((c[0] * zn + math.copysign(abs(ck) ** (2 / 2.6), ck) * (aa_ + 0.012), c[1], c[2] + abs(sk_) ** (2 / 2.6) * (bb_ + 0.018)))
+            cz.append(loft(S, q, [sz * 0.25, sz * 0.9, sz, sz, sz * 0.8, sz * 0.25], 0.014, "mj", n=2.0, segm=5, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True))
+
+    # nauszniki: koralowy krążek i miętowa kopułka
+    def obr(prof, ton, tony):
+        return loft(S, [(x, 2.88, 0.0) for x, _r in prof], [q for _x, q in prof], [q for _x, q in prof], ton, n=2.0, segm=16, szer=(0, 1, 0), konce=("szpic", "szpic"),
+                    bez_decymacji=True, tony=tony)
+    cz += para([obr([(1.37, 0.355), (1.40, 0.395), (1.51, 0.395), (1.545, 0.350)], "o", [{"ny": [0.55, 1.01], "ton": "oj"}, {"ny": [-1.01, -0.4], "ton": "od"}]),
+                obr([(1.52, 0.275), (1.585, 0.262), (1.632, 0.205), (1.658, 0.110)], "m", [{"n": [0.55, 0.62, 0.55, 0.88], "ton": "mj"}, {"ny": [-1.01, -0.45], "ton": "md"}])])
+    # antenki; gwiazdki świecą
+    for zn in (1, -1):
+        cz.append(loft(S, [(x * zn, y, z) for x, y, z in ((0.420, 3.70, 0.16), (0.445, 3.96, 0.19), (0.535, 4.20, 0.21), (0.660, 4.38, 0.22))], [0.046, 0.034, 0.030, 0.028],
+                       [0.046, 0.034, 0.030, 0.028], "gj", n=2.0, segm=6, ile=6, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"n": [0.7 * zn, -0.5, 0, 0.45], "ton": "g"}]))
+        cz += gwiazdka(SG, (0.700 * zn, 4.505, 0.225), (0.10 * zn, 0.05, 1.0), (0.22 * zn, 1.0, 0.0), 0.205, 0.066, "n", "n")
+    # koralowy kołnierz bańki, z tyłu wyższy
+    KN = [{"ny": [0.55, 1.01], "ton": "oj"}, {"ny": [-1.01, -0.3], "ton": "od"}]
+    cz.append(loft(S, [(0, y, 0) for y in (1.845, 1.865, 2.000, 2.040)], [1.050, 1.095, 1.080, 1.02], [1.02, 1.07, 1.045, 0.98], "o", n=3.8, segm=24, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=KN))
+    cz.append(loft(S, [(0, y, -0.18) for y in (1.90, 2.10, 2.30, 2.46)], [0.985, 0.980, 0.975, 0.965], [0.71, 0.705, 0.70, 0.69], "o", n=6.0, segm=20, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"kat": [20, 160], "bez_konca": True, "ton": "od"}]))
+    # planeta z pierścieniem i mały księżyc krążą nad hełmem w przeciwne strony
+    P0, KS0 = (0.0, 5.02, -0.05), (0.0, 5.06, -0.05)
+    c1, _st, _rad, os1 = ZU._okrag(P0, 9.0, 1.02, 200)
+    cz.append(kula(SP, c1, 0.175, "p", segm=12, n=7, bez_decymacji=True, tony=[{"ny": [0.45, 1.01], "ton": "pj"}, {"ny": [-1.01, -0.35], "ton": "pd"}]))
+    cz.append(_pierscien(SP, c1, (0.32, 1.0, 0.22), 0.285, 0.062, 0.016, KORAL))
+    os2 = _jedn((-0.16, 0.98, 0.10))
+    e = _jedn(_il(os2, (0.0, 0.0, 1.0)))
+    c2 = _dod(KS0, e, 0.50)
+    cz.append(kula(SK, c2, 0.105, "m", segm=9, n=5, bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "mj"}, {"ny": [-1.01, -0.4], "ton": "md"}]))
+    return C_K.rzecz("helm", "Bańka Kosmokota", "Cosmo Bubble Helmet", _pole(0),
+                     {S: _s("Head", 5200), SG: _s("Head", 420, MIETOWY), SP: dict(_s("Head", 460), ruch=ZG.ruch(P0, os1, predkosc=38.0)),
+                      SK: dict(_s("Head", 120), ruch=ZG.ruch(KS0, os2, predkosc=-85.0))}, cz, {"Efekt_Iskry": (0.0, 4.45, 0.2)},
+                     {SG: {"neon": MIETOWY, "puls": 0.8, "migotanie": True}, SP: {"ruch": "planeta z pierścieniem krąży nad hełmem, 38°/s"},
+                      SK: {"ruch": "mały księżyc krąży w przeciwną stronę, 85°/s"}}, "puls,aura,pryzmat", glowna=S, uszy={"kolor": PC["m"], "srodek": PC["u"]},
+                     okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+def _pasek(S, O, kk, wys, a, b, tony, segm=8, n=3.2, ile=0):
+    """Pasek opleciony na bryle O: kk = [(kąt, y)…] (0 = lewy bok kota, 90 = tył, 270 = przód; kąt może przekraczać 360)."""
+    ton, j, d = tony
+    wys = wys if isinstance(wys, list) else [wys] * len(kk)
+    return loft(S, [O.punkt(k % 360.0, y, w) for (k, y), w in zip(kk, wys)], a, b, ton, n=n, segm=segm, szer=(0, 1, 0), konce=("szpic", "szpic"), ile=ile, bez_decymacji=True,
+                tony=[{"ny": [0.5, 1.01], "ton": j}, {"ny": [-1.01, -0.5], "ton": d}])
+
+
+def kosmokot_klata():
+    S, SD, SN, SG, SR, SE = "Klata", "Kombinezon_Dol", "Naramiennik", "Rekaw_Gora", "Rekaw", "Swiec_Ekran"
+    O = Oslona(Y=[0.86, 0.94, 1.15, 1.42, 1.66, 1.80, 1.88], A=[0.815, 0.825, 0.828, 0.843, 0.835, 0.790, 0.70], B=[0.715, 0.730, 0.728, 0.738, 0.725, 0.680, 0.58], C=[0.0] * 7,
+               N=[5.0, 4.8, 4.2, 4.2, 4.0, 3.6, 3.2], ile=9)
+    cz = [O.bryla(S, "w", [{"y": [0.85, 1.05], "ton": "wd"}, {"n": [-0.45, 0.25, 0.86, 0.93], "ton": "wj"}, {"ny": [0.6, 1.01], "ton": "ad"}], segm=26, konce=("szpic", "szpic"))]
+    # granatowy kołnierz pod bańką
+    cz.append(loft(S, [(0, y, 0) for y in (1.700, 1.715, 1.810, 1.850)], [0.835, 0.875, 0.865, 0.80], [0.725, 0.765, 0.755, 0.69], "a", n=3.6, segm=24, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"n": [0, 0.75, 0.6, 0.75], "ton": "aj"}, {"ny": [-1.01, -0.4], "ton": "ad"}]))
+    # podwójny granatowy pas środkiem
+    for x in (-0.048, 0.048):
+        for y0, y1 in ((1.71, 1.56), (1.21, 0.87)):
+            cz.append(loft(S, [_przod(O, x, y0 + (y1 - y0) * i / 2.0, 0.004) for i in range(3)], 0.032, 0.020, "a", n=3.0, segm=6, konce=("szpic", "szpic"), bez_decymacji=True,
+                           tony=[{"kat": [120, 180], "ton": "aj"}]))
+    # szelki: od kołnierza do górnych rogów panelu i od dolnych rogów dookoła do rakiety
+    for zn in (1, -1):
+        kk = [(270.0 + 23.0 * zn, 1.735), (270.0 + 16.0 * zn, 1.660), (270.0 + 9.5 * zn, 1.575), (270.0 + 5.5 * zn, 1.500)]
+        cz.append(loft(S, [O.punkt(k, y, 0.022) for k, y in kk], 0.066, 0.038, "a", n=3.0, segm=7, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"n": [-0.5, 0.2, 0.8, 0.86], "ton": "aj"}]))
+        kk = [(270.0 + 5.5 * zn, 1.290), (270.0 + 10.0 * zn, 1.225), (270.0 + 17.0 * zn, 1.170), (270.0 + 28.0 * zn, 1.130), (270.0 + 42.0 * zn, 1.110), (270.0 + 60.0 * zn, 1.110),
+              (270.0 + 90.0 * zn, 1.130), (270.0 + 120.0 * zn, 1.165), (270.0 + 142.0 * zn, 1.200), (270.0 + 160.0 * zn, 1.235), (270.0 + 175.0 * zn, 1.265)]
+        cz.append(_pasek(S, O, kk, [0.024] * 5 + [0.020, 0.014] + [0.006] * 4, 0.066, [0.038] * 6 + [0.034] + [0.028] * 4, GRANAT, segm=7))
+        kk = [(270.0 + 158.0 * zn, 1.76), (270.0 + 166.0 * zn, 1.62), (270.0 + 174.0 * zn, 1.42)]                                     # szelki na plecach
+        cz.append(loft(S, [O.punkt(k % 360.0, y, 0.020) for k, y in kk], 0.066, 0.036, "a", n=3.0, segm=6, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True))
+    # pierścienie otworów na ramiona
+    for zn in (1, -1):
+        pts = [((0.850 + 0.02 * math.sin(2 * math.pi * i / 18.0)) * zn, 1.590 + 0.325 * math.sin(2 * math.pi * i / 18.0), 0.325 * math.cos(2 * math.pi * i / 18.0)) for i in range(19)]
+        cz.append(loft(S, pts, 0.085, 0.080, "a", n=2.2, segm=7, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"n": [0, 0.8, 0.6, 0.80], "ton": "aj"}, {"ny": [-1.01, -0.55], "ton": "ad"}]))
+    # miętowy panel: skrzynka, ekran ze świecącą linią, guziki
+    yp = 1.395
+    cz.append(loft(S, [(0, yp, z) for z in (0.70, 0.835, 0.862, 0.872)], [0.335, 0.342, 0.330, 0.310], [0.218, 0.226, 0.214, 0.194], "m", n=7.0, segm=16, szer=(1, 0, 0),
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"n": [0, 0.9, 0.2, 0.55], "ton": "mj"}, {"ny": [-1.01, -0.4], "ton": "md"}, {"n": [0, 0.1, 1, 0.97], "ton": "m"}]))
+    ze = 0.872
+    cz.append(loft(S, [(-0.090, yp + 0.065, ze - 0.02), (-0.090, yp + 0.065, ze + 0.012), (-0.090, yp + 0.065, ze + 0.016)], [0.178, 0.178, 0.165], [0.096, 0.096, 0.083], "e", n=6.0, segm=12,
+                   szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"n": [0, 1, 0, 0.5], "ton": "ad"}]))
+    linia = [(-0.232, 0.0), (-0.172, 0.0), (-0.150, 0.022), (-0.126, -0.046), (-0.096, 0.062), (-0.070, -0.028), (-0.046, 0.016), (-0.022, 0.0), (0.052, 0.0)]
+    cz.append(loft(SE, [(x, yp + 0.065 + y, ze + 0.021) for x, y in linia], 0.0125, 0.009, "n", n=2.0, segm=5, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True))
+    for x, y, r, t in ((0.205, 0.128, 0.042, KORAL), (0.205, 0.020, 0.042, ("y", "wj", "y")), (0.205, -0.088, 0.042, GRANAT), (-0.215, -0.115, 0.054, KORAL)):
+        cz.append(guzik(S, (x, yp + y, ze + 0.006), (0, 0, 1), r, t, plaski=0.75))
+    for x, t in ((-0.090, "aj"), (0.035, "o")):
+        cz.append(loft(S, [(x - 0.038, yp - 0.120, ze + 0.004), (x + 0.038, yp - 0.120, ze + 0.004)], 0.024, 0.018, t, n=4.0, segm=5, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True))
+    # --- rakieta na plecach: wspornik, korpus, koralowa obręcz, miętowy nos, dysza, stateczniki
+    zr = -1.105
+    cz.append(loft(S, [(0, 1.27, -0.66), (0, 1.27, -0.90)], 0.225, 0.270, "g", n=5.0, segm=10, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.5, 1.01], "ton": "gj"}]))
+
+    def ob(prof, ton, tony, segm=16):
+        return {"typ": "obrot", "siatka": S, "profil": prof, "srodek": [0.0, 0.0, zr], "segm": segm, "ton": ton, "tony": tony, "bez_decymacji": True}
+    cz.append(ob([[0.001, 0.80], [0.215, 0.80], [0.265, 0.88], [0.305, 1.05], [0.315, 1.24], [0.300, 1.42], [0.278, 1.53]], "w",
+                 [{"n": [0.75, -0.1, -0.3, 0.72], "ton": "wd"}, {"n": [-0.70, 0.1, -0.70, 0.93], "ton": "wj"}]))
+    cz.append(ob([[0.275, 1.50], [0.305, 1.515], [0.300, 1.585], [0.262, 1.60]], "o", [{"ny": [0.4, 1.01], "ton": "oj"}, {"ny": [-1.01, -0.4], "ton": "od"}]))
+    cz.append(ob([[0.268, 1.59], [0.248, 1.70], [0.200, 1.82], [0.128, 1.93], [0.055, 2.005], [0.001, 2.03]], "m",
+                 [{"n": [0.75, 0.1, -0.3, 0.72], "ton": "md"}, {"n": [-0.60, 0.45, -0.66, 0.93], "ton": "mj"}]))
+    cz.append(ob([[0.001, 0.70], [0.150, 0.66], [0.215, 0.625], [0.238, 0.640], [0.185, 0.76], [0.150, 0.815], [0.001, 0.82]], "a",
+                 [{"ny": [-1.01, -0.35], "ton": "cd"}, {"n": [-0.70, 0.2, -0.70, 0.90], "ton": "aj"}]))
+    for zn in (1, -1):
+        d = (0.80 * zn, 0.0, -0.60)
+        q = [_dod((0, y, zr), d, r) for r, y in ((0.255, 1.090), (0.385, 1.020), (0.480, 0.920), (0.520, 0.860))]
+        cz.append(loft(S, q, [0.215, 0.185, 0.135, 0.085], [0.050, 0.046, 0.038, 0.028], "o", n=3.4, segm=8, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"ny": [0.45, 1.01], "ton": "oj"}, {"ny": [-1.01, -0.3], "ton": "od"}, {"t": [0.72, 1.01], "ton": "od"}]))
+    # --- dół kombinezonu z granatowym rąbkiem
+    CZ = -0.008
+    cz.append(loft(SD, [(0, y, CZ) for y in (0.46, 0.60, 0.78, 0.92)], [0.820, 0.818, 0.808, 0.785], [0.718, 0.722, 0.712, 0.68], "w", n=5.0, segm=22, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"y": [0.45, 0.60], "ton": "wd"}]))
+    cz.append(loft(SD, [(0, y, CZ) for y in (0.430, 0.445, 0.530, 0.545)], [0.815, 0.856, 0.856, 0.825], [0.712, 0.752, 0.752, 0.722], "a", n=4.6, segm=22, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"ny": [0.5, 1.01], "ton": "aj"}, {"ny": [-1.01, -0.5], "ton": "ad"}]))
+    for x in (-0.048, 0.048):
+        cz.append(loft(SD, [(x, 0.90, 0.700), (x, 0.70, 0.716), (x, 0.52, 0.722)], 0.032, 0.020, "a", n=3.0, segm=6, konce=("szpic", "szpic"), bez_decymacji=True))
+    # --- naramiennik: pękata biała poducha z miętowym pasem
+    cz.append(loft(SN, [(0.640, 1.660, 0), (0.760, 1.690, 0), (0.940, 1.700, 0), (1.130, 1.680, 0), (1.290, 1.630, 0), (1.360, 1.590, 0)], [0.30, 0.345, 0.375, 0.365, 0.275, 0.13],
+                   [0.24, 0.260, 0.275, 0.265, 0.205, 0.10], "w", n=2.3, segm=16, ile=8, szer=(0, 0, 1), konce=("szpic", "kopula"), kopula=0.5, bez_decymacji=True,
+                   tony=[{"ny": [-1.01, -0.25], "ton": "wd"}, {"n": [0.35, 0.88, 0.30, 0.95], "ton": "wj"}]))
+    cz.append(loft(SN, [(1.055, 1.690, 0), (1.070, 1.690, 0), (1.150, 1.677, 0), (1.165, 1.674, 0)], [0.372, 0.392, 0.378, 0.350], [0.272, 0.292, 0.280, 0.255], "m", n=2.3, segm=16,
+                   szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.75, 1.01], "ton": "mj"}, {"ny": [-1.01, -0.2], "ton": "md"}]))
+    # --- rękawy: białe, z miękkimi fałdami i granatową opaską
+    G = OslonaX(0.86, Y=[1.38, 1.44, 1.50, 1.58, 1.72, 1.84], A=[0.325, 0.345, 0.325, 0.345, 0.335, 0.26], B=[0.325, 0.345, 0.325, 0.345, 0.335, 0.26], C=[0.0] * 6, N=[2.6] * 6, ile=6)
+    cz.append(G.bryla(SG, "w", [{"ny": [-1.01, -0.3], "ton": "wd"}], segm=14, konce=("szpic", "szpic")))
+    L = OslonaX(0.86, Y=[1.05, 1.13, 1.20, 1.28, 1.36, 1.43, 1.50], A=[0.290, 0.335, 0.315, 0.345, 0.320, 0.335, 0.27], B=[0.290, 0.335, 0.315, 0.345, 0.320, 0.335, 0.27], C=[0.0] * 7,
+                N=[2.6] * 7, ile=7)
+    cz.append(L.bryla(SR, "w", [{"ny": [-1.01, -0.3], "ton": "wd"}, {"y": [1.20, 1.36], "ton": "a"}, {"y": [1.28, 1.36], "ton": "aj"}], segm=14, konce=("szpic", "szpic")))
+    return C_K.rzecz("klata", "Kombinezon Kosmokota z Rakietą", "Cosmo Rocket Suit", _pole(1),
+                     {S: _s("UpperTorso", 5000), SD: _s("LowerTorso", 700), SN: _s("LeftUpperArm", 480, para="y180"), SG: _s("LeftUpperArm", 220, para="x"),
+                      SR: _s("LeftLowerArm", 260, para="x"), SE: _s("UpperTorso", 110, MIETOWY)}, cz, {"Efekt_Iskry": (0.0, 1.40, 1.0)},
+                     {SE: {"neon": MIETOWY, "puls": 1.2}}, "puls,aura,pryzmat", zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA, glowna=S,
+                     przechodzi=["^Ogon", "^Futro", "^Rekaw", "^Lata", "^Brzuch"])
+
+
+def kosmokot_rekawice():
+    """Grube białe rękawice: miętowe czubki palców i panel na grzbiecie, miętowa obręcz, biały mankiet z miętowym brzegiem."""
+    S = "Rekawica"
+    cz = [loft(S, [(RX, y, 0.0) for y in (0.58, 0.67, 0.80, 0.94, 1.04, 1.10)], [0.23, 0.325, 0.355, 0.340, 0.310, 0.27], [0.23, 0.315, 0.345, 0.335, 0.310, 0.27], "w", n=2.4, segm=18,
+               ile=8, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"y": [0.5, 0.68], "ton": "wd"}, {"ny": [-1.01, -0.6], "ton": "wd"}])]
+    for dx, r, y, z in ((-0.205, 0.142, 0.690, 0.200), (0.0, 0.154, 0.665, 0.235), (0.205, 0.142, 0.690, 0.200)):
+        p, sk = (RX + dx, y, z), (0.98, 1.36, 1.05)
+        cz.append(kula(S, p, r, "w", skala=sk, segm=12, n=8, bez_decymacji=True, tony=[{"y": [0.0, y - 0.035], "ton": "m"}, {"ny": [-1.01, -0.72], "ton": "md"}]))
+        cz.append(polysk(S, p, r, sk, (-0.40, -0.62, 1.0), 44, 0.018, "mj", ile=4))
+    for zn in (1, -1):
+        p = (RX + 0.335 * zn, 0.82, 0.07)
+        cz.append(kula(S, p, 0.130, "w", skala=(0.78, 1.15, 1.0), segm=10, n=6, bez_decymacji=True, tony=[{"y": [0.0, 0.80], "ton": "m"}, {"ny": [-1.01, -0.72], "ton": "md"}]))
+    for zn in (1, -1):                                                       # panel na grzbiecie (przód i tył — siatka wspólna dla obu łap)
+        cz.append(loft(S, [(RX - 0.160, 0.895, 0.338 * zn), (RX + 0.160, 0.895, 0.338 * zn)], 0.074, 0.036, "m", n=5.0, segm=8, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"ny": [0.4, 1.01], "ton": "mj"}, {"ny": [-1.01, -0.4], "ton": "md"}]))
+    cz.append(loft(S, [(RX, y, 0) for y in (1.02, 1.04, 1.195, 1.215)], [0.330, 0.352, 0.400, 0.380], [0.330, 0.352, 0.400, 0.380], "w", n=2.3, segm=18, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"kat": [250, 290], "ton": "wj"}, {"kat": [0, 60], "ton": "wd"}, {"ny": [0.6, 1.01], "ton": "ad"}]))
+    cz.append(obrecz_xz(S, (RX, 1.010, 0), 0.352, 0.352, 0.062, MIETA, ile=19, segm=7, r2=0.054))
+    cz.append(obrecz_xz(S, (RX, 1.190, 0), 0.396, 0.396, 0.042, MIETA, ile=19, segm=6))
+    return C_K.rzecz("rekawice", "Rękawice Kosmokota", "Cosmo Gloves", _pole(2), {S: _s("LeftHand", 2300, para="x")}, cz, {"Efekt_Iskry": (RX, 0.88, 0.5)}, {}, "pryzmat",
+                     zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def kosmokot_pas():
+    """Granatowy pas z metalowymi szlufkami, klamra-planeta z koralowym pierścieniem, przy prawym boku sakiewka z gwiazdką."""
+    S = "Pas"
+    Y0, YS, Y1 = 0.660, 0.77, 0.880
+    CZ = SZ.Pas.CZ
+    A, B = 0.888, 0.788
+    ys = (Y0, Y0 + 0.012, Y0 + 0.034, Y0 + 0.040, Y1 - 0.040, Y1 - 0.034, Y1 - 0.012, Y1)
+    da = (-0.012, 0.010, 0.010, 0.0, 0.0, 0.010, 0.010, -0.012)
+    cz = [loft(S, [(0, y, CZ) for y in ys], [A + v for v in da], [B + v for v in da], "a", n=5.2, segm=30, konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"y": [Y0 - 0.01, Y0 + 0.036], "ton": "ad"}, {"y": [Y1 - 0.036, Y1 - 0.011], "ton": "aj"}, {"ny": [0.8, 1.01], "ton": "ad"}])]
+    P = Oslona([0.4, 1.0], [A, A], [B, B], [CZ, CZ], [5.2, 5.2], ile=2)
+    ME = [{"n": [-0.4, 0.4, 0.82, 0.90], "ton": "gj"}, {"kat": [0, 60], "ton": "gd"}]
+    for x, tyl in ((-0.300, False), (0.560, False), (-0.700, False), (-0.45, True), (0.0, True), (0.45, True)):
+        cz.append(loft(S, [_przod(P, x, Y0 - 0.016, 0.016, tyl), _przod(P, x, Y1 + 0.016, 0.016, tyl)], 0.046, 0.034, "g", n=4.0, segm=8, konce=("szpic", "szpic"), bez_decymacji=True, tony=ME))
+    # klamra: metalowa płytka, planeta i pierścień
+    c0 = _przod(P, 0.0, YS, 0.0)
+    cz.append(loft(S, [_dod(c0, (0, 0, 1), v) for v in (-0.02, 0.040, 0.052)], [0.205, 0.205, 0.185], [0.150, 0.150, 0.130], "g", n=6.0, segm=12, szer=(1, 0, 0), konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "gj"}, {"ny": [-1.01, -0.4], "ton": "gd"}]))
+    pl = _dod(c0, (0, 0, 1), 0.105)
+    cz.append(kula(S, pl, 0.148, "p", segm=14, n=8, bez_decymacji=True, tony=[{"n": [-0.35, 0.65, 0.67, 0.86], "ton": "pj"}, {"n": [0.45, -0.75, 0.2, 0.45], "ton": "pd"}]))
+    cz.append(kula(S, _dod(pl, (0.052, 0.088, 0.106)), 0.024, "wj", segm=6, n=4, bez_decymacji=True))
+    cz.append(_pierscien(S, pl, (-0.34, 0.92, 0.36), 0.225, 0.040, 0.016, KORAL, ile=25))
+    # sakiewka: korpus, klapka, guzik, gwiazdka
+    xs = -0.500
+    zs = _przod(P, xs, YS)[2]
+    cz.append(loft(S, [(xs, y, zs + 0.085 + 0.02 * (0.7 - y)) for y in (0.345, 0.360, 0.45, 0.60, 0.70, 0.715)], [0.150, 0.180, 0.192, 0.180, 0.165, 0.14], [0.070, 0.098, 0.108, 0.098, 0.085, 0.06], "a",
+                   n=4.2, segm=14, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"y": [0.3, 0.40], "ton": "ad"}, {"kat": [0, 50], "ton": "ad"}]))
+    kl = [(xs, 0.725, zs + 0.03), (xs, 0.735, zs + 0.13), (xs, 0.690, zs + 0.195), (xs, 0.600, zs + 0.208), (xs, 0.545, zs + 0.206)]
+    cz.append(loft(S, kl, [0.168, 0.180, 0.190, 0.186, 0.150], [0.018, 0.022, 0.022, 0.022, 0.016], "aj", n=4.0, segm=8, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"t": [0.30, 1.01], "ton": "a"}, {"n": [0, 0.7, 0.7, 0.88], "ton": "aj"}, {"t": [0.94, 1.01], "ton": "ad"}]))
+    cz.append(guzik(S, (xs, 0.598, zs + 0.228), (0, 0, 1), 0.032, KORAL, plaski=0.8))
+    cz += gwiazdka(S, (xs, 0.452, zs + 0.194), (0, 0.06, 1), (0.1, 1, 0), 0.085, 0.026, "gj", "g")
+    return C_K.rzecz("pas", "Pas z Klamrą-Planetą", "Cosmo Planet Belt", _pole(3), {S: _s("LowerTorso", 2600)}, cz, {"Efekt_Iskry": _dod(pl, (0, 0, 1), 0.3)}, {}, "pryzmat",
+                     okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI, glowna=S)
+
+
+def kosmokot_buty():
+    """Księżycowe buty: granatowa cholewa z białym mankietem i tarczką z miętową lampką, biały pasek na podbiciu, koralowy nosek
+    i gruba koralowa podeszwa z bieżnikiem, miętowa łata na pięcie, małe kolorowe języczki po bokach."""
+    SG, SS = "But_Golen", "But_Stopa"
+    G = OslonaX(BX, Y=[0.13, 0.20, 0.32, 0.46], A=[0.290, 0.282, 0.285, 0.298], B=[0.290, 0.282, 0.285, 0.298], C=[0.0] * 4, N=[2.7] * 4, ile=5)
+    cz = [G.bryla(SG, "a", [{"kat": [200, 236], "ton": "aj"}, {"kat": [20, 80], "ton": "ad"}], segm=16, konce=("szpic", "szpic"))]
+    cz.append(loft(SG, [(BX, y, 0) for y in (0.445, 0.462, 0.555, 0.578, 0.582)], [0.320, 0.352, 0.352, 0.325, 0.275], [0.320, 0.352, 0.352, 0.325, 0.275], "w", n=2.5, segm=20,
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"kat": [0, 60], "ton": "wd"}, {"ny": [-1.01, -0.4], "ton": "wd"}, {"kat": [234, 270], "ton": "wj"}, {"ny": [0.75, 1.01], "ton": "ad"}]))
+    cz.append(loft(SG, [(BX, y, 0.312) for y in (0.48, 0.40, 0.33, 0.285)], [0.185, 0.175, 0.120, 0.075], 0.032, "w", n=4.0, segm=8, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"kat": [0, 60], "ton": "wd"}]))
+    cz.append(loft(SG, [(BX, y, 0.340) for y in (0.455, 0.400, 0.345, 0.325)], [0.098, 0.090, 0.066, 0.050], 0.020, "m", n=4.0, segm=8, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"kat": [180, 270], "ton": "mj"}]))
+    for zn in (1, -1):
+        for y, t in ((0.400, KORAL), (0.330, MIETA)):
+            cz.append(loft(SG, [(BX + 0.288 * zn, y, -0.06), (BX + 0.288 * zn, y, 0.06)], 0.024, 0.018, t[0], n=4.0, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                           tony=[{"ny": [0.4, 1.01], "ton": t[1]}]))
+    # stopa: podeszwa z klockami bieżnika
+    cz.append(loft(SS, [(BX, y, 0.250) for y in (0.0, 0.014, 0.070, 0.074, 0.118, 0.130)], [0.292, 0.312, 0.312, 0.330, 0.330, 0.308], [0.522, 0.542, 0.542, 0.560, 0.560, 0.538], "o", n=2.7, segm=24,
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"y": [0.0, 0.072], "ton": "od"}, {"ny": [0.5, 1.01], "ton": "oj"}]))
+    for k in range(0, 360, 36):
+        c, s_ = math.cos(math.radians(k + 18)), math.sin(math.radians(k + 18))
+        x, z = 0.318 * math.copysign(abs(c) ** 0.76, c), 0.548 * math.copysign(abs(s_) ** 0.76, s_)
+        n = _jedn((c / 0.31, 0, s_ / 0.54))
+        cz.append(loft(SS, [_dod((BX + x, 0.034, 0.250 + z), (-n[2], 0, n[0]), e) for e in (-0.052, 0.052)], 0.034, 0.020, "o", n=4.0, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"),
+                       bez_decymacji=True))
+    cz.append(loft(SS, [(BX, 0.17, -0.215), (BX, 0.190, -0.12), (BX, 0.205, 0.08), (BX, 0.205, 0.28), (BX, 0.185, 0.46)], [0.20, 0.272, 0.290, 0.290, 0.27], [0.07, 0.110, 0.140, 0.135, 0.110], "a",
+                   n=2.6, segm=14, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.75, 1.01], "ton": "aj"}, {"ny": [-1.01, -0.5], "ton": "ad"}]))
+    sr, sk = (BX, 0.170, 0.480), (1.0, 0.60, 0.98)
+    cz.append(kula(SS, sr, 0.306, "o", skala=sk, segm=18, n=10, bez_decymacji=True, tony=[{"ny": [-1.01, 0.0], "ton": "od"}]))
+    cz.append(polysk(SS, sr, 0.306, sk, (-0.40, 0.72, 0.56), 74, 0.024, "oj", ile=7))
+    # biały pasek z miętowym brzegiem
+    for zp, a, w, t in ((0.0, 0.092, 0.0, "w"), (0.085, 0.030, 0.006, "m")):
+        pts = []
+        for i in range(11):
+            k = math.radians(8 + 164 * i / 10.0)
+            c, s_ = math.cos(k), math.sin(k)
+            pts.append((BX + (0.312 + w) * math.copysign(abs(c) ** 0.72, c), 0.155 + (0.195 + w) * abs(s_) ** 0.8, 0.215 + zp + 0.085 * s_))
+        cz.append(loft(SS, pts, a, 0.030, t, n=3.2, segm=8, szer=(0, 0.2, 1), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.85, 1.01], "ton": t + "j"}]))
+    # miętowa łata na pięcie
+    cz.append(loft(SS, [(BX, y, z) for y, z in ((0.13, -0.232), (0.20, -0.250), (0.29, -0.235), (0.335, -0.205))], [0.170, 0.165, 0.110, 0.040], 0.040, "m", n=3.0, segm=8,
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"n": [0, 0.6, -0.8, 0.90], "ton": "mj"}]))
+    return C_K.rzecz("buty", "Księżycowe Buty Kosmokota", "Cosmo Moon Boots", _pole(4), {SG: _s("LeftLowerLeg", 1300, para="x"), SS: _s("LeftFoot", 1700, para="x")}, cz,
+                     {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl,pryzmat", zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def kosmokot():
+    return C_K.zestaw("Zwiadowca", [kosmokot_helm(), kosmokot_klata(), kosmokot_rekawice(), kosmokot_pas(), kosmokot_buty()])
+
+
+UNIQUE = {"unique_kapitan": kapitan, "unique_kosmokot": kosmokot}
 
 
 def zarejestruj(zg=None):

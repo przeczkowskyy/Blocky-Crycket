@@ -1,0 +1,1455 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "polbog": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "goblin": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "elf": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "ork": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ],
+  "demon": [
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.024
+   ],
+   [
+    "unique_kosmokot_helm",
+    "Head",
+    0.04
+   ],
+   [
+    "unique_kosmokot_pas",
+    "LowerTorso",
+    0.071
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": [
+   [
+    "zamierzone",
+    "Head/Rog L2",
+    "unique_kosmokot_helm/Helm",
+    0.069
+   ],
+   [
+    "zamierzone",
+    "Head/Rog P2",
+    "unique_kosmokot_helm/Helm",
+    0.069
+   ]
+  ]
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon pasek 1",
+    0.144,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon srodek",
+    0.139,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica (P)",
+    "RightLowerArm/Prega reka 0",
+    0.137,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon pasek 2",
+    0.133,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.13,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.125,
+    "idle:39"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.123,
+    "idle:36"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.116,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.115,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Prega reka 0",
+    0.114,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Glowa",
+    0.114,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.113,
+    "atak:24"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.113,
+    "idle:57"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.113,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 0",
+    0.112,
+    "atak:15"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.109,
+    "chod:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.108,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "Tail/Ogon nasada",
+    0.105,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Glowa",
+    0.104,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon koncowka",
+    0.101,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Prega reka 0",
+    0.097,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Glowa",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.095,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Prega reka 0",
+    0.094,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.088,
+    "idle:21"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "Tail/Ogon pasek",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "Tail/Ogon pasek",
+    0.079,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Prega reka 1",
+    0.07,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.068,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Prega reka 0",
+    0.065,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.065,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Prega reka 1",
+    0.064,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "LeftLowerArm/Prega reka 0",
+    0.062,
+    "atak:12"
+   ]
+  ],
+  "polbog": [
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon srodek",
+    0.139,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.125,
+    "idle:39"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.123,
+    "idle:36"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.116,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Glowa",
+    0.114,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.113,
+    "atak:24"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.113,
+    "idle:57"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "Tail/Ogon nasada",
+    0.105,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Glowa",
+    0.104,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon koncowka",
+    0.101,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Glowa",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.095,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.088,
+    "idle:21"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.068,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.065,
+    "skok:15"
+   ]
+  ],
+  "goblin": [
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.131,
+    "chod:15"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.13,
+    "chod:15"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.122,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Lata reka",
+    0.119,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.114,
+    "idle:30"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Glowa",
+    0.114,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Ogon kepka 2",
+    0.108,
+    "idle:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.108,
+    "idle:48"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Lata reka",
+    0.108,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon b",
+    0.104,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Glowa",
+    0.104,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Ogon kepka 0",
+    0.102,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.102,
+    "idle:27"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Lata bok L1",
+    0.102,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "TailTip/Ogon kepka 2",
+    0.101,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Glowa",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Lata reka",
+    0.095,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.095,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon c",
+    0.093,
+    "chod:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon kepka 2",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica (P)",
+    "RightLowerArm/Lata reka",
+    0.082,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Lata bok L1",
+    0.081,
+    "skok:6"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon c",
+    0.074,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Ogon c",
+    0.071,
+    "atak:0"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "LeftLowerArm/Lata reka",
+    0.07,
+    "atak:12"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon b",
+    0.068,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.068,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.067,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon kepka 0",
+    0.066,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon kepka 1",
+    0.063,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "Head/Lata bok P1",
+    0.063,
+    "atak:15"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.133,
+    "idle:42"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.129,
+    "chod:15"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.129,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Plomyk",
+    0.126,
+    "idle:54"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.118,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 0",
+    0.117,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.115,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Glowa",
+    0.114,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 0",
+    0.113,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Plomyk srodek",
+    0.112,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.112,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.111,
+    "chod:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Plomyk",
+    0.108,
+    "skok:6"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Plomyk jezyk 1",
+    0.107,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Glowa",
+    0.104,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.101,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.1,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Plomyk",
+    0.097,
+    "idle:6"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Glowa",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Runa 1",
+    0.09,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Plomyk",
+    0.089,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica (P)",
+    "RightLowerArm/Runa 1",
+    0.087,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Plomyk srodek",
+    0.084,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Runa 0",
+    0.08,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Plomyk jezyk 0",
+    0.079,
+    "chod:15"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "LeftLowerArm/Runa 1",
+    0.076,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Runa 1",
+    0.072,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Runa 0",
+    0.071,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Plomyk srodek",
+    0.068,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.068,
+    "skok:15"
+   ]
+  ],
+  "elf": [
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Kita czubek",
+    0.151,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Kita zabek 2",
+    0.143,
+    "chod:3"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Kita czubek",
+    0.131,
+    "idle:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.129,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.12,
+    "idle:51"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.119,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Kita",
+    0.116,
+    "idle:12"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Kita",
+    0.114,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Glowa",
+    0.114,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.112,
+    "idle:36"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "Tail/Ogon nasada",
+    0.11,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Kita czubek",
+    0.104,
+    "idle:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Glowa",
+    0.104,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Kita",
+    0.097,
+    "atak:24"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Glowa",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "TailTip/Kita czubek",
+    0.094,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.094,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Kita zabek 2",
+    0.09,
+    "idle:42"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Kita zabek",
+    0.082,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.078,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "Tail/Ogon nasada",
+    0.076,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.068,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Kita czubek",
+    0.064,
+    "idle:30"
+   ]
+  ],
+  "ork": [
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon pasek 1",
+    0.144,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon srodek",
+    0.139,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon pasek 2",
+    0.133,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.13,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.125,
+    "idle:39"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.123,
+    "idle:36"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.116,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.115,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "Head/Glowa",
+    0.114,
+    "skok:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon srodek",
+    0.113,
+    "atak:24"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon koncowka",
+    0.113,
+    "idle:57"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.113,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_helm/Helm",
+    "LeftLowerArm/Futro przedramie",
+    0.112,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.11,
+    "bieg:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "RightUpperLeg/Nogawka",
+    0.11,
+    "bieg:3"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.109,
+    "chod:9"
+   ],
+   [
+    "unique_kosmokot_klata/Klata",
+    "TailTip/Ogon pasek 2",
+    0.108,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "Tail/Ogon nasada",
+    0.105,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "Head/Glowa",
+    0.104,
+    "skok:3"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "TailTip/Ogon koncowka",
+    0.101,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "Head/Glowa",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.095,
+    "atak:18"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw",
+    "TailTip/Ogon koncowka",
+    0.088,
+    "idle:21"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "Tail/Ogon pasek",
+    0.08,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_klata/Kombinezon_Dol",
+    "Tail/Ogon pasek",
+    0.079,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "unique_kosmokot_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.068,
+    "skok:15"
+   ],
+   [
+    "unique_kosmokot_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.065,
+    "skok:15"
+   ]
+  ],
+  "demon": [
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.128,
+    "chod:12"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.096,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_pas/Pas",
+    "TailTip/Grot ogona",
+    0.095,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora",
+    "LeftLowerArm/Futro przedramie",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "unique_kosmokot_klata/Rekaw_Gora (P)",
+    "RightLowerArm/Futro przedramie",
+    0.091,
+    "atak:9"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik (P)",
+    "RightLowerArm/Futro przedramie",
+    0.088,
+    "atak:6"
+   ],
+   [
+    "unique_kosmokot_klata/Naramiennik",
+    "LeftLowerArm/Futro przedramie",
+    0.077,
+    "atak:3"
+   ],
+   [
+    "unique_kosmokot_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.072,
+    "chod:15"
+   ]
+  ]
+ },
+ "ruchome": {
+  "unique_kosmokot_helm/Planeta": {
+   "cialo": [
+    -0.4,
+    "polbog",
+    "Head/Aureola 11",
+    5.53
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -2.421,
+    "czlowiek",
+    "LeftLowerArm/Futro przedramie",
+    "skok:6"
+   ]
+  },
+  "unique_kosmokot_helm/Ksiezyc": {
+   "cialo": [
+    -0.352,
+    "polbog",
+    "Head/Aureola 9",
+    2.47
+   ],
+   "zbroja": [
+    0.0,
+    "",
+    0.0
+   ],
+   "klipy": [
+    -2.64,
+    "czlowiek",
+    "LeftLowerArm/Futro przedramie",
+    "skok:9"
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "unique_kosmokot_pas",
+ "nazwa": "Pas z Klamrą-Planetą",
+ "set": "Kosmokot",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "8CFFD2",
+ "kolor_efektu2": "FFB3A1",
+ "efekty": "pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    1.165
+   ]
+  }
+ },
+ "czesci": {}
+}

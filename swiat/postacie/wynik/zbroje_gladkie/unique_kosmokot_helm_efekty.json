@@ -1,0 +1,32 @@
+{
+ "id": "unique_kosmokot_helm",
+ "nazwa": "Bańka Kosmokota",
+ "set": "Kosmokot",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "8CFFD2",
+ "kolor_efektu2": "FFB3A1",
+ "efekty": "puls,aura,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    4.45,
+    0.2
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Gwiazdki": {
+   "neon": "8CFFD2",
+   "puls": 0.8,
+   "migotanie": true
+  },
+  "Planeta": {
+   "ruch": "planeta z pierścieniem krąży nad hełmem, 38°/s"
+  },
+  "Ksiezyc": {
+   "ruch": "mały księżyc krąży w przeciwną stronę, 85°/s"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "unique_kosmokot_helm": {
+  "Helm": 3960,
+  "Swiec_Gwiazdki": 360,
+  "Planeta": 444,
+  "Ksiezyc": 72
+ },
+ "unique_kosmokot_klata": {
+  "Klata": 3044,
+  "Kombinezon_Dol": 424,
+  "Naramiennik": 480,
+  "Rekaw_Gora": 168,
+  "Rekaw": 196,
+  "Swiec_Ekran": 90
+ },
+ "unique_kosmokot_rekawice": {
+  "Rekawica": 1790
+ },
+ "unique_kosmokot_pas": {
+  "Pas": 1746
+ },
+ "unique_kosmokot_buty": {
+  "But_Golen": 584,
+  "But_Stopa": 1464
+ }
+}
