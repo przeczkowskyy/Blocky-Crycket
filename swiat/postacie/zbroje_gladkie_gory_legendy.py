@@ -14,9 +14,14 @@ Bryły pomocnicze Gór (do użycia w następnych setach — nic tu nie zależy o
 - `mech(...)`, `kepa(...)`, `galazka(...)` — zacieki mchu, kępa z guzów i listki, `sopel(...)`, `swierk(...)`, `dzwonek(...)` (z sercem),
 - `szczyt(...)` — góra: fasetowany stożek w 3–4 tonach z czapą śniegu i zaciekami,
 - `splot_jodelka(...)` — pleciony pas (jodełka z wypukłych splotów), `spirala(...)` — świecąca spirala,
-- `latarnia(...)` — sześciokątna latarnia (rama, szyby, płomień; w pasie jako część ruchoma).
+- `latarnia(...)` — sześciokątna latarnia (rama, szyby, płomień; w pasie jako część ruchoma),
+- `OslonaX(X, ...)` — `Oslona` przesunięta w bok (dłoń X = RX, goleń X = BX, ramię X = 0,86): te same rzędy i obwody,
+- `kosmyk(...)`, `rzad_futra(...)`, `wieniec_futra(...)` — futro z grubych kosmyków: pojedynczy, rząd po obwodzie bryły
+  (jak dachówki, w dół albo w górę) i wieniec wzdłuż dowolnej krzywej (kryza wokół twarzy, mankiety, rąbki),
+- `plyta(...)` — gruba wielokątna płyta śniegu / lodu / kamienia z fazą, zwraca też układ (u, v) na wierzchu do pęknięć,
+- `sznur(...)` — skręcana lina z tonami splotu, `szpon(...)` — zakrzywiony pazur / róg z połyskiem.
 
-Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_legenda_pasterz
+Budowa: python -B swiat/postacie/zbroje_gladkie.py wszystko gory_legenda_pasterz (tak samo _yeti i _burza)
 """
 import math
 import random
@@ -400,6 +405,174 @@ def latarnia(S, SZY, SPL, p, r, h, ton="b", jasny="bj", cien="bd"):
                              f(0.012, hs * 0.95)], [w * 0.55, w, w * 0.78, w * 0.4, 0.004], 0.014, "n", segm=6,
                        szer=tx, konce=("szpic", "szpic"), bez_decymacji=True))
     return cz, top
+
+
+# =========================================================================== futro, płyty śniegu, liny (wspólne bryły Gór)
+def _il(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _sk(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+class OslonaX(Oslona):
+    """`Oslona` o osi przesuniętej na x = X (dłoń, goleń, ramię, but) — do `Obwod`, `rzad_futra`, `splot_jodelka`."""
+
+    def __init__(self, X, *a, **kw):
+        Oslona.__init__(self, *a, **kw)
+        self.X = X
+
+    def punkt(self, kat, y, wys=0.0):
+        p = Oslona.punkt(self, kat, y, wys)
+        return (p[0] + self.X, p[1], p[2])
+
+    def bryla(self, S, ton, tony=None, **kw):
+        cz = Oslona.bryla(self, S, ton, tony, **kw)
+        cz["punkty"] = [[p[0] + self.X, p[1], p[2]] for p in cz["punkty"]]
+        return cz
+
+
+def _na(O, kat, y, wys=0.0):
+    """(punkt, normalna) powierzchni `Oslona` odsunięty wzdłuż PRAWDZIWEJ normalnej — działa też na kopule."""
+    y0 = min(O.Y[-1] - 0.012, max(O.Y[0] + 0.012, y))
+    ta, tb = _rozn(O.punkt(kat + 0.6, y0), O.punkt(kat - 0.6, y0)), _rozn(O.punkt(kat, y0 + 0.01), O.punkt(kat, y0 - 0.01))
+    n = _jedn(_il(ta, tb))
+    p = O.punkt(kat, y)
+    os_ = (getattr(O, "X", 0.0), y, O.przekroj(y)[2])
+    if _sk(n, _rozn(p, os_)) + 0.02 * n[1] < 0:
+        n = tuple(-v for v in n)
+    return _dod(p, n, wys), n
+
+
+def _przod(O, x, y, wys=0.0, tyl=False):
+    """Punkt na przedniej (tylnej) ścianie bryły `O` dla zadanego x."""
+    a, b, c, n = O.przekroj(y)
+    z, nx, nz = ZG.superelipsa_z(x - getattr(O, "X", 0.0), a, b, n)
+    zn = -1.0 if tyl else 1.0
+    return (x + nx * wys, y, c + zn * (z + nz * wys))
+
+
+def _loft_kosmyka(S, pts, bok, sz, gr, tony, segm=6):
+    """Kosmyk z czterech pierścieni: szeroki i pulchny u nasady, długi miękki szpic; cień tylko pod spodem i przy czubku
+    (połowy w dwóch mocnych tonach czytały się jak kryształ — próba 1)."""
+    ton, j, d = tony
+    kr = 360.0 / segm
+    tt = [{"kat": [0, 90 - kr / 4.0], "ton": j}, {"kat": [180 - kr, 180], "t": [0.55, 1.01], "ton": d}]
+    return loft(S, pts, [sz * 0.80, sz, sz * 0.62, sz * 0.05], [gr * 0.60, gr, gr * 0.72, gr * 0.10], ton, n=2.0, segm=segm,
+                szer=bok, konce=("szpic", "szpic"), bez_decymacji=True, tony=tt + [{"kat": [180, 360], "ton": d}])
+
+
+def kosmyk(S, p, kier, nrm, dl, sz, gr, tony, odg=0.10, skret=0.0, segm=6):
+    """Gruby kosmyk futra: nasada p (chowa się w bryle), kierunek `kier`, `nrm` = na zewnątrz powierzchni; `odg` i
+    `skret` = odgięcie czubka na zewnątrz i w bok (w długościach), sz / gr = pół szerokości i grubości,
+    tony = (baza, jasny bok, cień)."""
+    K = _jedn(kier)
+    N = _jedn(_dod(nrm, K, -_sk(nrm, K)))
+    A = _il(N, K)
+    pts = [_dod(p, N, -gr * 0.4)]
+    for u, w in ((0.42, 0.30), (0.78, 0.45), (1.0, 0.25)):
+        q = _dod(_dod(p, K, dl * u), N, gr * w + odg * dl * u * u)
+        pts.append(_dod(q, A, skret * dl * u * u))
+    return _loft_kosmyka(S, pts, A, sz, gr, tony, segm)
+
+
+def rzad_futra(S, O, yg, yd, ile, kolory, rnd, kat0=None, kat1=None, szer=1.35, gr=0.075, odg=0.07, luz=1.0, segm=6,
+               faza=0.0, pomin=None, wys=0.0):
+    """Rząd kosmyków po bryle O: nasady na wysokości yg, czubki na yd (yd < yg — w dół, yd > yg — nastroszone w górę).
+    Bez kątów — cały obwód, z kątami — od kat0 przez plecy (90°) do kat1. `luz` = losowa długość, szerokość i
+    skręt; `kolory` = trójki tonów na zmianę; `pomin(kat)` = True dla kosmyków, których nie widać."""
+    ob = Obwod(O, min(O.Y[-1], max(O.Y[0], (yg + yd) / 2.0)))
+    if kat0 is None:
+        s0, dl = 0.0, ob.L
+    else:
+        s0 = ob.s_kata(kat0)
+        dl = (ob.L - s0) + ob.s_kata(kat1)
+    krok = dl / ile
+    cz = []
+    for i in range(ile):
+        s = s0 + krok * (i + 0.5 + faza) + rnd.uniform(-0.12, 0.12) * krok * luz
+        k = ob.kat(s)
+        t = kolory[(i + rnd.randrange(2)) % len(kolory)]
+        ds, f, w = (rnd.choice((-1, 1)) * rnd.uniform(0.15, 0.5) * krok * luz, 1.0 + rnd.uniform(-0.16, 0.12) * luz,
+                    krok * 0.5 * szer * (1.0 + rnd.uniform(-0.14, 0.14) * luz))
+        if pomin and pomin(k % 360.0):
+            continue
+        pts, nn = [], []
+        for u, h in ((0.0, -gr * 0.4), (0.42, gr * 0.35), (0.78, gr * 0.45 + odg * 0.6), (1.0, gr * 0.2 + odg)):
+            p, n = _na(O, ob.kat(s + ds * u * u), yg + (yd - yg) * f * u, h + wys)
+            pts.append(p)
+            nn.append(n)
+        cz.append(_loft_kosmyka(S, pts, _il(nn[1], _jedn(_rozn(pts[2], pts[0]))), w, gr, t, segm))
+    return cz
+
+
+def wieniec_futra(S, krzywa, ile, kolory, rnd, dl, sz, gr, odg=0.10, luz=1.0, segm=6, faza=0.0, pomin=None):
+    """Kosmyki wzdłuż krzywej: `krzywa(u)` dla u 0–1 zwraca (nasada, kierunek włosa, normalna na zewnątrz);
+    `dl` = długość albo funkcja u."""
+    cz = []
+    dlug = dl if callable(dl) else (lambda u: dl)
+    for i in range(ile):
+        u = (i + 0.5 + faza + rnd.uniform(-0.15, 0.15) * luz) / ile
+        t = kolory[(i + rnd.randrange(2)) % len(kolory)]
+        f, g, sk = 1.0 + rnd.uniform(-0.18, 0.14) * luz, 1.0 + rnd.uniform(-0.14, 0.14) * luz, rnd.choice((-1, 1)) * rnd.uniform(0.05, 0.25) * luz
+        if pomin and pomin(u % 1.0):
+            continue
+        p, k, n = krzywa(u % 1.0)
+        cz.append(kosmyk(S, p, k, n, dlug(u % 1.0) * f, sz * g, gr, t, odg=odg, skret=sk, segm=segm))
+    return cz
+
+
+def plyta(S, c, nrm, gora, a, b, gr, tony, segm=6, obrot=0.0, n=2.0, wierzch=0.78):
+    """Gruba wielokątna płyta (ubity śnieg, lód, kamień): c = środek spodu, `nrm` = normalna, `gora` = kierunek osi b,
+    a / b = pół szerokości i wysokości, gr = grubość, tony = (wierzch, faza u góry, faza u dołu, bok).
+    Zwraca (część, na) — na(u, v, wys) = punkt na wierzchu płyty (u w prawo −1…1, v w górę)."""
+    ton, j, d, bok = tony
+    N = _jedn(nrm)
+    B = _jedn(_dod(gora, N, -_sk(gora, N)))
+    A = _il(B, N)
+    if obrot:
+        k = math.radians(obrot)
+        A, B = (tuple(A[i] * math.cos(k) + B[i] * math.sin(k) for i in range(3)),
+                tuple(B[i] * math.cos(k) - A[i] * math.sin(k) for i in range(3)))
+    cz = loft(S, [_dod(c, N, -gr * 0.35), _dod(c, N, gr * 0.55), _dod(c, N, gr)], [a * 0.94, a, a * wierzch],
+              [b * 0.94, b, b * wierzch], bok, n=n, segm=segm, szer=A, konce=("szpic", "szpic"), bez_decymacji=True,
+              tony=[{"t": [0.5, 0.9], "ton": j}, {"t": [0.5, 0.9], "kat": [180, 360], "ton": d}, {"t": [0.95, 1.01], "ton": ton}])
+
+    def na(u, v, wys=0.0):
+        return _dod(_dod(_dod(c, N, gr + wys), A, u * a), B, v * b)
+    na.szer, na.gora, na.nrm = A, B, N
+    return cz, na
+
+
+def pekniecie(SN, na, punkty, sz=0.020, gr=0.014, ton="n", wys=0.003):
+    """Świecące pęknięcie na wierzchu płyty: łamana punktów (u, v), zwężona ku końcowi."""
+    pts = [na(u, v, wys) for u, v in punkty]
+    m = len(pts)
+    k = _rozn(pts[-1], pts[0])
+    return loft(SN, pts, [sz * (1.0 - 0.75 * i / (m - 1.0)) for i in range(m)], gr, ton, n=2.0, segm=4,
+                szer=_il(na.nrm, k), konce=("szpic", "szpic"), bez_decymacji=True)
+
+
+def sznur(S, pts, r, tony=("r", "rj", "rd"), segm=5, szer=(0, 1, 0)):
+    """Skręcana lina: grubość na przemian i ukośne tony splotu; pts gęsto (co ok. 1,3 promienia)."""
+    m = len(pts)
+    ton, j, d = tony
+    kr = 360.0 / segm
+    dl = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        dl.append(dl[-1] + math.dist(a, b))
+    tt = [{"t": [dl[i] / dl[-1] - 1e-4, dl[i] / dl[-1] + 1e-4], "kat": [kr * ((i + e) % segm) + 0.1, kr * ((i + e) % segm + 1) - 0.1],
+           "ton": w} for i in range(m - 1) for e, w in ((0, j), (1, j), (3, d))]
+    rr = [r if i % 2 else r * 0.80 for i in range(m)]
+    return loft(S, pts, rr, rr, ton, n=2.0, segm=segm, szer=szer, konce=("szpic", "szpic"), bez_decymacji=True, tony=tt)
+
+
+def szpon(S, pts, rr, ton="h", jasny="hj", cien="hd", segm=6, szer=(1, 0, 0), ile=0):
+    """Zakrzywiony pazur albo róg: łamana i promienie, z jasnym pasem połysku na grzbiecie."""
+    kr = 360.0 / segm
+    return loft(S, pts, rr, rr, ton, n=2.0, segm=segm, szer=szer, konce=("szpic", "szpic"), ile=ile, bez_decymacji=True,
+                tony=[{"kat": [kr + 0.1, 2 * kr - 0.1], "ton": jasny}, {"kat": [180, 360], "ton": cien}])
 
 
 # =========================================================================== KAMIENNY PASTERZ (Wojownik, Góry, Lv 50)
@@ -790,7 +963,327 @@ def kamienny_pasterz():
     return P_.zestaw("Wojownik, Góry", [pasterz_helm(), pasterz_klata(), pasterz_rekawice(), pasterz_pas(), pasterz_buty()])
 
 
-LEGENDY = {"gory_legenda_pasterz": kamienny_pasterz}
+# =========================================================================== ŁOWCA YETI (Zwiadowca, Góry, Lv 50)
+# Wielki kaptur z futra yeti (kryza kosmyków dookoła twarzy, ciemne rogi ze śnieżnymi czubkami, pięć płyt śniegu na
+# czole, sople pod brodą); kurtka z grafitowej skóry wiązana czerwonym sznurem, na barkach dachówki ze śniegu ze
+# świecącymi pęknięciami, futrzany rąbek z soplami; futrzane łapy i buty z pazurami; pas z wielkim lodowym
+# kryształem i spiralą. Broń: Łuk Lawiny (bronie_gladkie_gory_luki.py). Świeci błękit 35E6F2.
+PY = {"f": "ECE9FA", "fj": "FFFFFF", "fd": "CBC5EC", "fc": "A8A0DA",                    # futro
+      "s": "565C75", "sj": "787F9A", "sd": "3E425A",                                # grafitowa skóra
+      "h": "3B3A54", "hj": "77779A", "hd": "262439",                                # rogi, pazury, podeszwy
+      "w": "FBFDFF", "wd": "C3D8F0", "ws": "E3EDFA",                                # śnieg na rogach
+      "p": "DCEDFB", "pj": "FBFEFF", "pd": "A6C1E8", "pc": "8397CE",                # płyty śniegu
+      "i": "8FD6F5", "ij": "DDF7FF", "id": "54A6DC", "ic": "3A7FBF", "it": "A6EDF6",   # lód
+      "r": "CC3B3B", "rj": "EE6D5C", "rd": "8A2232",                                # czerwony sznur
+      "o": "63C4CF", "oj": "A9ECF0", "c": "3A3454", "u": "A79FD6", "n": "35E6F2"}
+Y_ = Zestaw("gory_legenda_yeti", "Łowca Yeti", "zwiadowca", _arkusz("gory_legenda_yeti"), PY, "35E6F2", "E9FBFF", uszy="f")
+FUTRO = (("f", "fj", "fd"), ("fj", "fj", "fd"), ("f", "f", "fc"), ("fj", "fj", "fd"))
+SNIEG_ = ("p", "pj", "pd", "pc")
+SPE = "Swiec_Pekniecia"
+
+KAPTUR_YETI = dict(   # kula futra: grzywę po bokach robi kryza, za nią kaptur jest węższy (łapa w skoku mija głowę)
+    Y=[1.74, 1.88, 2.12, 2.45, 2.80, 3.05, 3.22, 3.38, 3.50, 3.60, 3.68, 3.74, 3.79, 3.82],
+    A=[0.90, 0.94, 0.98, 1.06, 1.15, 1.17, 1.14, 1.07, 0.97, 0.84, 0.68, 0.49, 0.29, 0.14],
+    B=[0.78, 0.84, 0.89, 0.905, 0.905, 0.94, 0.96, 0.95, 0.88, 0.77, 0.62, 0.45, 0.27, 0.12],
+    C=[-0.20] * 14, N=[3.4, 3.4, 3.3, 3.2, 3.2, 3.3, 3.4, 3.4, 3.0, 2.7, 2.5, 2.3, 2.2, 2.1], ile=11, gora=0.35)
+
+
+def _kryza(u):
+    """Krzywa wokół twarzy (u = 0 na środku pod brodą, dalej lewym bokiem kota do góry): punkt, na zewnątrz, normalna."""
+    k = 2.0 * math.pi * u - math.pi / 2.0
+    c, s_ = math.cos(k), math.sin(k)
+    x, y = 1.05 * math.copysign(abs(c) ** 0.77, c), math.copysign(abs(s_) ** 0.77, s_)
+    p = (x, 2.53 + (0.84 if y > 0 else 0.83) * y, 0.565 + 0.25 * abs(s_) ** 1.6)
+    return p, _jedn((c, s_, 0.0))
+
+
+def yeti_helm():
+    """Kaptur z futra: rzędy grubych kosmyków jak dachówki, kryza wokół twarzy, rogi, płyty śniegu, sople."""
+    S = "Helm"
+    rnd = random.Random(21)
+    O = Oslona(**KAPTUR_YETI)
+    cz = [O.bryla(S, "f", [{"kat": [238, 302], "y": [1.7, 3.1], "ton": "u"}, {"ny": [-1.0, -0.6], "ton": "fc"}], segm=18,
+                  konce=("szpic", "szpic"))]
+    cz.append(loft(S, [(0, 3.02, 0.0), (0, 3.41, 0.0), (0, 3.44, 0.0)], [0.93, 0.93, 0.88], [0.83, 0.83, 0.78], "f", n=9.0,
+                   segm=14, konce=("szpic", "szpic"), bez_decymacji=True))
+    # futro z tyłu i z boków: od dołu do góry, kosmyki w mijankę, każdy rząd zachodzi na niższy
+    for i, (yg, yd, ile, odg) in enumerate(((2.16, 1.46, 9, 0.13), (2.56, 1.82, 10, 0.14), (2.96, 2.22, 10, 0.13),
+                                            (3.32, 2.62, 10, 0.12), (3.60, 3.00, 9, 0.12))):
+        cz += rzad_futra(S, O, yg, yd, ile, FUTRO, rnd, kat0=-22.0, kat1=202.0, gr=0.095, odg=odg, szer=1.40,
+                         faza=0.5 * (i % 2) - 0.25, segm=6 if i in (0, 4) else 4)
+    # wierzch: kosmyki zaczesane do tyłu, nad płytami nastroszona czupryna
+    for x, y, z, kx, ky, kz, dl, sz in ((0.30, 3.74, -0.10, 0.45, -0.10, -1.0, 0.62, 0.20), (-0.30, 3.74, -0.10, -0.45, -0.10, -1.0, 0.62, 0.20),
+                                        (0.0, 3.80, 0.02, 0.06, -0.05, -1.0, 0.66, 0.22), (0.34, 3.70, 0.24, 0.75, 0.55, -0.45, 0.36, 0.17),
+                                        (-0.34, 3.70, 0.24, -0.75, 0.55, -0.45, 0.36, 0.17), (0.13, 3.72, 0.30, 0.55, 0.85, -0.35, 0.42, 0.19),
+                                        (-0.12, 3.72, 0.30, -0.10, 0.90, -0.45, 0.42, 0.20)):
+        cz.append(kosmyk(S, (x, y, z), (kx, ky, kz), (0, 0.6, 1) if ky > 0.5 else (0, 1, 0), dl, sz, 0.09, FUTRO[1], odg=0.10,
+                         skret=rnd.uniform(-0.2, 0.2)))
+    # kryza: wałek dookoła twarzy (pod brodą przed szyją), na nim wieniec długich kosmyków na zewnątrz i krótszych na wierzchu
+    pts = [_kryza(i / 20.0)[0] for i in range(21)]
+    cz.append(loft(S, pts, 0.13, 0.15, "f", n=2.0, segm=6, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"n": [0, 0, -1, 0.3], "ton": "fd"}]))
+
+    def na_zewnatrz(u):
+        p, r = _kryza(u)
+        return _dod(_dod(p, r, 0.0), (0, 0, 1), 0.045), _dod(r, (0, -0.55 * (1.0 - max(0.0, r[1])), -0.42)), _dod((0, 0, 1), r, 0.5)
+
+    def na_wierzchu(u):
+        p, r = _kryza(u)
+        return _dod(_dod(p, r, -0.145), (0, 0, 1), 0.065), _dod(r, (0, -0.55 * (1.0 - max(0.0, r[1])), -0.04)), _dod((0, 0, 1), r, 0.1)
+    dol = lambda u: u < 0.10 or u > 0.90                                                           # noqa: E731
+    cz += wieniec_futra(S, na_zewnatrz, 21, FUTRO, rnd, lambda u: 0.34 if dol(u) else 0.42 + 0.14 * min(1.0, abs(abs(u - 0.5) - 0.4) / 0.15), 0.200,
+                        0.095, odg=0.06)
+    gora = lambda u: 0.36 < u < 0.64                                                                # noqa: E731
+    cz += wieniec_futra(S, na_wierzchu, 24, (FUTRO[1], FUTRO[0]), rnd, 0.36, 0.135, 0.065, odg=0.06, faza=0.5, pomin=gora, segm=4)
+    # pięć płyt ubitego śniegu na czole, środkowa największa na wierzchu
+    for x, y, z, a, b, ob, nx, ny in ((0.50, 3.56, 0.82, 0.33, 0.185, 10, 0.25, 0.65), (0.67, 3.20, 0.94, 0.32, 0.185, -16, 0.40, 0.22)):
+        for zn in (1, -1):
+            cz.append(plyta(S, (x * zn, y, z), (nx * zn, ny, 0.9), (0, 1, 0), a, b, 0.15, SNIEG_, segm=7, obrot=ob * zn, n=2.4)[0])
+    cz.append(plyta(S, (0.0, 3.31, 0.97), (0.0, 0.32, 0.95), (0, 1, 0), 0.43, 0.245, 0.17, SNIEG_, segm=8, n=2.5, obrot=2)[0])
+    # rogi: grube, ciemne, wygięte w górę; śnieżna czapa na czubku z ząbkowanym brzegiem
+    for zn in (1, -1):
+        os_ = [(0.98, 2.98, 0.20), (1.34, 2.95, 0.24), (1.62, 3.08, 0.26), (1.755, 3.36, 0.26), (1.75, 3.66, 0.24), (1.66, 3.98, 0.20)]
+        rr = [0.215, 0.215, 0.185, 0.145, 0.09, 0.012]
+        os_ = [(x * zn, y, z) for x, y, z in os_]
+        cz.append(szpon(S, os_, rr, segm=9, szer=(0, 0, 1), ile=8))
+        cz.append(loft(S, [(1.735 * zn, 3.29, 0.26), (1.76 * zn, 3.40, 0.26), (1.765 * zn, 3.62, 0.245), (1.72 * zn, 3.82, 0.225),
+                           (1.655 * zn, 4.02, 0.20)], [0.125, 0.165, 0.118, 0.070, 0.012], [0.125, 0.165, 0.118, 0.070, 0.012], "w",
+                       n=2.0, segm=8, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"kat": [200, 340], "ton": "ws"}, {"t": [-0.01, 0.05], "ton": "wd"}]))
+        for kz, dl in ((80, 0.17), (10, 0.12), (150, 0.13), (-70, 0.13)):
+            k = math.radians(kz)
+            q = ((1.752 + 0.125 * math.cos(k)) * zn, 3.40, 0.26 + 0.125 * math.sin(k))
+            cz.append(loft(S, [_dod(q, (0, 0.08, 0)), q, _dod(q, (-0.035 * zn, -dl, 0))], [0.05, 0.062, 0.015], [0.03, 0.038, 0.012],
+                           "w", n=2.0, segm=5, szer=(-math.sin(k) * zn, 0, math.cos(k)), konce=("szpic", "szpic"), bez_decymacji=True,
+                           tony=[{"t": [0.3, 1.01], "ton": "ws"}]))
+    # sople pod brodą, środkowy największy
+    for x, dl, r in ((0.0, 0.40, 0.115), (0.23, 0.29, 0.080), (-0.24, 0.33, 0.085), (0.47, 0.32, 0.080), (-0.47, 0.25, 0.070)):
+        cz.append(sopel(S, (x, 1.57 + abs(x) * 0.16, 0.95 - abs(x) * 0.08), dl, r, pochyl=(0.0, 0.0)))
+    return Y_.rzecz("helm", "Kaptur z Futra Yeti z Rogami", "Rimebeard Horned Hood", _pole(0), {S: _s("Head", 6000)}, cz,
+                    {"Efekt_Iskry": (0.0, 3.9, 0.2)}, {}, "aura", uszy={"kolor": PY["fj"], "srodek": PY["u"]},
+                    okrywa=SZ.GLOWA_OKRYWA, **HELM_KW)
+
+
+# --------------------------------------------------------------------------- klata
+KURTKA = dict(Y=[0.86, 0.99, 1.20, 1.45, 1.70, 1.88], A=[0.85, 0.82, 0.825, 0.845, 0.845, 0.72],
+              B=[0.735, 0.70, 0.71, 0.735, 0.72, 0.60], C=[0.0] * 6, N=[3.6] * 6, ile=6)
+POLA = dict(Y=[0.48, 0.56, 0.66, 0.78, 0.90], A=[0.90, 0.875, 0.835, 0.815, 0.810], B=[0.83, 0.81, 0.765, 0.728, 0.690],
+            C=[-0.028] * 5, N=[4.6, 4.8, 5.4, 6.0, 6.0], ile=5)
+
+
+def yeti_klata():
+    """Kurtka z grafitowej skóry z futrzaną listwą i sznurowaniem na krzyż, płaszcz barkowy z płyt śniegu ze świecącymi
+    pęknięciami, krótkie rękawy z futrem, poły z futrzanym rąbkiem i soplami."""
+    S, SD, SN = "Klata", "Poly", "Naramiennik"
+    rnd = random.Random(33)
+    O = Oslona(**KURTKA)
+    cz = [O.bryla(S, "s", [{"ny": [0.45, 1.0], "ton": "sj"}, {"ny": [-1.0, -0.4], "ton": "sd"}], segm=18, konce=("szpic", "szpic"))]
+    # brzegi kurtki: grube klapy po obu stronach futrzanej listwy, lekko rozchylone u dołu
+    for zn in (1, -1):
+        ys = (0.89, 1.10, 1.32, 1.52, 1.68)
+        xs = (0.235, 0.215, 0.205, 0.225, 0.285)
+        cz.append(loft(S, [_przod(O, x * zn, y, 0.012) for x, y in zip(xs, ys)], [0.080, 0.085, 0.085, 0.085, 0.07], 0.042, "s",
+                       n=3.0, segm=8, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"kat": [0, 45] if zn < 0 else [135, 180], "ton": "sj"}, {"kat": [135, 180] if zn < 0 else [0, 45], "ton": "sd"}]))
+    for i, y in enumerate((1.64, 1.49, 1.34, 1.19, 1.05)):          # futro w rozcięciu: kosmyki parami, jeden przy drugim
+        for zn in (1, -1):
+            cz.append(kosmyk(S, _przod(O, 0.045 * zn, y, 0.0), (0.22 * zn, -1.0, 0.02), (0, 0, 1), 0.25, 0.085, 0.050,
+                             FUTRO[(i + (zn > 0)) % 4], odg=0.10))
+    # sznurowanie: dwa krzyże z oczkami
+    for yk in (1.40, 1.135):
+        for zn in (1, -1):
+            for dy in (0.085, -0.085):
+                q = _przod(O, 0.215 * zn, yk + dy, 0.045)
+                nr = _jedn(_rozn(_przod(O, 0.215 * zn, yk + dy, 0.1), q))
+                cz.append(loft(S, [q, _dod(q, nr, 0.022), _dod(q, nr, 0.016)], [0.052, 0.050, 0.026], [0.052, 0.050, 0.026], "o",
+                               n=2.0, segm=8, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                               tony=[{"t": [0.5, 0.95], "ton": "oj"}, {"t": [0.97, 1.01], "ton": "c"}]))
+            pts = []
+            for i in range(8):
+                u = i / 7.0
+                w = 0.075 + (0.050 if zn > 0 else 0.018) * math.sin(math.pi * u)
+                pts.append(_przod(O, 0.215 * zn * (1 - 2 * u), yk + 0.085 - 0.17 * u, w))
+            cz.append(sznur(S, pts, 0.036, segm=5, szer=(0, 0, 1)))
+    # wszyte kieszenie i zadrapania skóry, szew na plecach
+    for zn in (1, -1):
+        cz.append(loft(S, [_przod(O, x * zn, y, 0.012) for x, y in ((0.42, 1.055), (0.52, 1.12), (0.62, 1.175))], [0.030, 0.034, 0.030],
+                       0.026, "sj", n=3.0, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"kat": [180, 360], "ton": "sd"}]))
+        cz.append(loft(S, [_przod(O, x * zn, y, 0.006) for x, y in ((0.60, 1.02), (0.56, 0.96), (0.61, 0.925))], [0.014, 0.012, 0.003],
+                       0.010, "sd", n=2.0, segm=4, konce=("szpic", "szpic"), bez_decymacji=True))
+    cz.append(loft(S, [_przod(O, 0.0, y, 0.004, tyl=True) for y in (0.90, 1.2, 1.5, 1.8)], 0.024, 0.022, "sd", n=2.0, segm=5,
+                   konce=("szpic", "szpic"), bez_decymacji=True))
+    # futrzany kołnierz (widać go też z innym hełmem) z klapami schodzącymi do sznurowania
+    cz += rzad_futra(S, Oslona(Y=[1.40, 1.60, 1.78, 1.92, 1.99], A=[0.90, 0.88, 0.84, 0.72, 0.56], B=[0.78, 0.76, 0.72, 0.60, 0.46],
+                               C=[0.0] * 5, N=[3.2, 3.2, 3.0, 2.8, 2.6], ile=5), 1.95, 1.56, 15, FUTRO, rnd, gr=0.075, odg=0.09, szer=1.4)
+    for zn in (1, -1):
+        for x, y, dl in ((0.36, 1.72, 0.27), (0.27, 1.60, 0.24)):
+            cz.append(kosmyk(S, _przod(O, x * zn, y, 0.02), (-0.30 * zn, -1.0, 0.05), (0, 0, 1), dl, 0.12, 0.065, FUTRO[1], odg=0.08))
+    # --- poły kurtki pod pasem: skóra, futrzany rąbek dookoła, sople
+    P = Oslona(**POLA)
+    cz.append(P.bryla(SD, "s", [{"ny": [-1.0, -0.4], "ton": "sd"}, {"kat": [264, 276], "ton": "f"}], segm=24, konce=("szpic", "szpic")))
+    cz += rzad_futra(SD, P, 0.68, 0.40, 26, FUTRO, rnd, gr=0.060, odg=0.05, szer=1.45)
+    for kat, dl, r in ((236, 0.17, 0.060), (250, 0.25, 0.075), (262, 0.16, 0.055), (283, 0.26, 0.080), (298, 0.17, 0.060),
+                       (322, 0.21, 0.065), (218, 0.21, 0.065), (170, 0.20, 0.060), (128, 0.20, 0.065), (104, 0.25, 0.075), (12, 0.20, 0.060)):
+        cz.append(sopel(SD, P.punkt(kat, 0.50, 0.0), dl + 0.03, r))
+    # --- bark: rękaw ze skóry i futrzany mankiet, na nich trzy rzędy płyt śniegu (idą za ręką; prawy = obrót o 180°)
+    XR = 0.86
+    R = OslonaX(XR, Y=[1.36, 1.46, 1.66, 1.82, 1.92], A=[0.345, 0.35, 0.36, 0.35, 0.28], B=[0.345, 0.35, 0.36, 0.35, 0.28], C=[0.0] * 5,
+                N=[2.6] * 5, ile=5)
+    cz.append(R.bryla(SN, "s", [{"ny": [-1.0, -0.4], "ton": "sd"}], segm=12, konce=("szpic", "szpic")))
+    cz += rzad_futra(SN, R, 1.50, 1.20, 11, FUTRO, rnd, gr=0.065, odg=0.06, szer=1.45)
+    SR, (rx, ry, rz) = (0.93, 1.57, 0.0), (0.62, 0.44, 0.54)
+
+    def na_barku(te, fi):
+        t, f = math.radians(te), math.radians(fi)
+        d = (math.cos(t) * math.cos(f), math.sin(t), math.cos(t) * math.sin(f))
+        return (SR[0] + rx * d[0], SR[1] + ry * d[1], SR[2] + rz * d[2]), _jedn((d[0] / rx, d[1] / ry, d[2] / rz))
+    # (pas; kąty; pół szerokości, pół wysokości; odsunięcie) — dolny rząd pod wyższym
+    pek = {(1, 0): (((-0.55, 0.62), (-0.18, 0.20), (0.12, 0.05), (0.42, -0.45)), ((-0.18, 0.20), (-0.30, -0.25), (-0.62, -0.48)),
+                    ((0.12, 0.05), (0.55, 0.42))),
+           (0, 1): (((-0.60, 0.25), (-0.10, 0.02), (0.18, -0.55)), ((-0.10, 0.02), (0.40, 0.42))),
+           (2, 0): (((-0.45, -0.60), (0.0, -0.05), (0.50, 0.35)),)}
+    for r, (te, katy, a, b, wys) in enumerate(((0, (-92, -46, 0, 46, 92), 0.26, 0.215, 0.00), (30, (-72, -24, 24, 72), 0.26, 0.22, 0.045),
+                                               (60, (-62, 0, 62), 0.25, 0.20, 0.075))):
+        for i, fi in enumerate(katy):
+            c, n = na_barku(te + rnd.uniform(-3, 3), fi)
+            nn = _jedn(_dod(n, (0, 1, 0), 0.22 if r < 2 else 0.10))
+            gora = (0, 1, 0) if r < 2 else (-n[0] * 0.6 - 0.4, 0.6, -n[2] * 0.6)
+            q, na = plyta(SN, _dod(c, n, wys), nn, gora, a * rnd.uniform(0.94, 1.06), b, 0.095, SNIEG_, segm=6,
+                          obrot=rnd.uniform(-12, 12))
+            cz.append(q)
+            for kl, sc in pek.items():                                # pęknięcia symetrycznie z przodu i z tyłu (para y180)
+                if kl[0] == r and i in (kl[1], len(katy) - 1 - kl[1]):
+                    cz += [pekniecie(SPE, na, [(u * 0.85, v * 0.85) for u, v in x], sz=0.030) for x in sc]
+    return Y_.rzecz("klata", "Kurtka z Płyt Śniegu", "Rimebeard Snowplate Jacket", _pole(1),
+                    {S: _s("UpperTorso", 3400), SD: _s("LowerTorso", 2000), SN: _s("LeftUpperArm", 1600, para="y180"),
+                     SPE: _s("LeftUpperArm", 500, BLEKIT, "y180")}, cz,
+                    {"Efekt_Iskry": (0.0, 1.5, 0.95)}, {SPE: {"neon": BLEKIT, "puls": 0.7}}, "puls,aura",
+                    zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA,
+                    przechodzi=["^Ogon", "^Futro", "^Rekaw", "^Lata", "^Brzuch"])
+
+
+# --------------------------------------------------------------------------- rękawice
+def yeti_rekawice():
+    """Futrzane łapy yeti: grube kosmyki, trzy palce z ciemnymi pazurami, czerwony sznur owinięty dwa razy, sople
+    zwisające na dłoń, nastroszony futrzany mankiet."""
+    S = "Rekawica"
+    rnd = random.Random(8)
+    O = OslonaX(RX, Y=[0.56, 0.63, 0.76, 0.90, 1.03, 1.15, 1.22], A=[0.23, 0.31, 0.345, 0.335, 0.295, 0.305, 0.28],
+                B=[0.22, 0.30, 0.340, 0.335, 0.295, 0.305, 0.28], C=[0.0] * 7, N=[2.4] * 7, ile=7)
+    cz = [O.bryla(S, "f", [{"ny": [-1.0, -0.45], "ton": "fd"}, {"ny": [0.6, 1.0], "ton": "fc"}], segm=14, konce=("szpic", "szpic"))]
+    cz += rzad_futra(S, O, 0.94, 0.56, 9, FUTRO, rnd, gr=0.060, odg=0.05, szer=1.40, segm=4, pomin=lambda k: 235 < k < 305)
+    cz += rzad_futra(S, O, 1.07, 0.74, 9, FUTRO, rnd, gr=0.060, odg=0.05, szer=1.42, faza=0.5, segm=4)
+    for dx, y, z, r in ((-0.205, 0.655, 0.225, 0.135), (0.0, 0.630, 0.275, 0.150), (0.205, 0.655, 0.225, 0.135)):
+        cz.append(kula(S, (RX + dx, y, z), r, "fj", skala=(0.98, 1.12, 1.0), segm=8, n=5, bez_decymacji=True,
+                       tony=[{"ny": [-1.0, -0.35], "ton": "fd"}]))
+        cz.append(szpon(S, [(RX + dx, y - 0.02, z + r * 0.55), (RX + dx * 1.05, y - 0.065, z + r * 1.15), (RX + dx * 1.1, y - 0.20, z + r * 1.55)],
+                        [0.082, 0.072, 0.008], segm=6, szer=(1, 0, 0), ile=4))
+    for zn in (1, -1):                                               # kciuk: mały pazur z boku (ta sama siatka na obu łapach)
+        cz.append(szpon(S, [(RX + 0.30 * zn, 0.80, 0.12), (RX + 0.385 * zn, 0.755, 0.16), (RX + 0.42 * zn, 0.64, 0.21)], [0.075, 0.062, 0.008],
+                        segm=6, szer=(0, 0, 1), ile=4))
+    for y, f in ((1.045, 0.0), (1.112, 0.5)):                        # sznur dwa razy wokół nadgarstka
+        pts = [O.punkt(90 + 360.0 * (i + f) / 18.0, y + 0.010 * math.sin(i * 0.7), 0.030) for i in range(19)]
+        cz.append(sznur(S, pts, 0.043, segm=5))
+    for dx, dl, r in ((-0.145, 0.34, 0.078), (0.015, 0.25, 0.062), (0.145, 0.18, 0.050)):
+        p = O.punkt(270 + dx * 160, 1.03, 0.085)
+        cz.append(sopel(S, p, dl, r, pochyl=(0.0, 0.035)))
+    cz += rzad_futra(S, O, 1.13, 1.36, 10, FUTRO, rnd, gr=0.070, odg=0.09, szer=1.75, luz=0.8)
+    return Y_.rzecz("rekawice", "Łapy Yeti z Pazurami", "Rimebeard Paws", _pole(2), {S: _s("LeftHand", 2400, para="x")}, cz,
+                    {"Efekt_Iskry": (RX, 0.86, 0.5)}, {}, "aura", zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+# --------------------------------------------------------------------------- pas
+def yeti_pas():
+    """Pas z grafitowej skóry podszyty futrem (kosmyki nad i pod pasem), dwie pętle czerwonego sznura, wielki szlifowany
+    kryształ lodu ze świecącą spiralą."""
+    S, SK = "Pas", SN_
+    rnd = random.Random(13)
+    Y0, YS, Y1 = 0.665, 0.77, 0.875
+    CZ = SZ.Pas.CZ
+    cz = [loft(S, [(0, y, CZ) for y in (Y0, Y0 + 0.025, Y0 + 0.055, Y1 - 0.055, Y1 - 0.025, Y1)], [0.82, 0.862, 0.850, 0.850, 0.862, 0.82],
+               [0.71, 0.752, 0.740, 0.740, 0.752, 0.71], "s", n=6.0, segm=28, konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"y": [Y0 + 0.02, Y0 + 0.052], "ton": "sj"}, {"y": [Y1 - 0.052, Y1 - 0.02], "ton": "sj"},
+                     {"ny": [-1.0, -0.3], "ton": "sd"}])]
+    O = Oslona([0.52, 0.66, 0.77, 0.88, 1.02], [0.87, 0.845, 0.84, 0.845, 0.87], [0.76, 0.735, 0.73, 0.735, 0.76], [CZ] * 5, [6.0] * 5, ile=5)
+    kr = {"gr": 0.045, "szer": 1.6, "luz": 1.2, "segm": 4}
+    przod = lambda k: 262 < k < 278                                  # noqa: E731 — za kryształem futra nie widać
+    cz += rzad_futra(S, O, 0.835, 1.000, 26, FUTRO, rnd, odg=0.05, pomin=przod, **kr)
+    cz += rzad_futra(S, O, 0.70, 0.545, 26, FUTRO, rnd, odg=0.04, pomin=przod, faza=0.5, **kr)
+    B = Oslona([0.6, 0.77, 0.95], [0.85] * 3, [0.74] * 3, [CZ] * 3, [6.0] * 3, ile=3)
+    ob = Obwod(B, YS)
+    for x in (-0.47, 0.47):                                          # pętle sznura przez pas
+        s = ob.L / 2 + x
+        pts = [ob.punkt(s, w, y) for w, y in ((-0.02, Y1 + 0.045), (0.035, Y1 + 0.042), (0.070, Y1 + 0.005), (0.075, Y1 - 0.05), (0.072, YS + 0.025),
+                                              (0.072, YS - 0.025), (0.075, Y0 + 0.05), (0.070, Y0 - 0.005), (0.035, Y0 - 0.042), (-0.02, Y0 - 0.045))]
+        cz.append(sznur(S, pts, 0.050, segm=6, szer=(1, 0, 0)))
+    # kryształ: sześciokąt czubkiem do góry — gruby pas boczny, sześć jasnych i ciemnych faset, stolik
+    z0 = CZ + 0.74
+    cz.append(loft(S, [(0, YS, z0 + z) for z in (0.0, 0.07, 0.13, 0.215)], [0.325, 0.355, 0.350, 0.215], [0.255, 0.282, 0.278, 0.165], "i",
+                   n=2.0, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"kat": [0, 60], "ton": "i"}, {"kat": [60, 120], "ton": "id"}, {"kat": [120, 180], "ton": "ic"},
+                         {"kat": [180, 240], "ton": "id"}, {"kat": [240, 300], "ton": "i"}, {"kat": [300, 360], "ton": "ij"},
+                         {"t": [-0.01, 0.55], "kat": [0, 180], "ton": "ic"}, {"t": [-0.01, 0.55], "kat": [180, 360], "ton": "id"},
+                         {"t": [0.95, 1.01], "ton": "it"}]))
+    for zn, y0, y1 in ((-1, 0.10, 0.27), (1, -0.24, -0.12)):          # smugi połysku na fasetach
+        cz.append(loft(S, [(0.115 * zn, YS + y0, z0 + 0.195), (0.185 * zn, YS + y1 * 0.72, z0 + 0.168)], [0.018, 0.010], 0.014, "w", n=2.0, segm=4,
+                       konce=("szpic", "szpic"), bez_decymacji=True))
+    cz.append(spirala(SK, lambda dx, dy: (dx, YS + dy, z0 + 0.222), 0.012, 0.128, 1.65, 0.026, ile=18, segm=5, zn=-1.0))
+    return Y_.rzecz("pas", "Pas z Kryształem Lodu", "Rimebeard Ice Crystal Belt", _pole(3),
+                    {S: _s("LowerTorso", 2500), SK: _s("LowerTorso", 260, BLEKIT)}, cz,
+                    {"Efekt_Iskry": (0.0, YS, z0 + 0.35)}, {SK: {"neon": BLEKIT, "puls": 0.8}}, "puls,aura", glowna=S,
+                    okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI)
+
+
+# --------------------------------------------------------------------------- buty
+def yeti_buty():
+    """Buty-łapy: futrzana cholewa z dwiema płytami śniegu, czerwony sznur z węzłem przy kostce, stopa z trzema palcami
+    i pazurami na ciemnej podeszwie."""
+    SG, SS = "But_Golen", "But_Stopa"
+    rnd = random.Random(17)
+    G = OslonaX(BX, Y=[0.15, 0.24, 0.36, 0.50, 0.57], A=[0.275, 0.270, 0.285, 0.300, 0.285], B=[0.275, 0.270, 0.285, 0.300, 0.285],
+                C=[0.0] * 5, N=[3.0] * 5, ile=5)
+    cz = [G.bryla(SG, "f", [{"ny": [0.5, 1.0], "ton": "u"}, {"ny": [-1.0, -0.4], "ton": "fd"}], segm=14, konce=("szpic", "szpic"))]
+    cz += rzad_futra(SG, G, 0.45, 0.25, 9, FUTRO, rnd, gr=0.050, odg=0.035, szer=1.42, pomin=lambda k: 238 < k < 302)
+    cz += rzad_futra(SG, G, 0.585, 0.38, 10, FUTRO, rnd, gr=0.055, odg=0.050, szer=1.42, faza=0.5, pomin=lambda k: 240 < k < 300)
+    for y, a, b, w in ((0.375, 0.165, 0.070, 0.0), (0.485, 0.205, 0.095, 0.030)):
+        cz.append(plyta(SG, G.punkt(270, y, 0.012 + w), (0, 0.12, 1), (0, 1, 0), a, b, 0.075, SNIEG_, segm=6, obrot=rnd.uniform(-5, 5))[0])
+    pts = [G.punkt(180 + 360.0 * i / 18.0, 0.262 - 0.03 * math.cos(math.radians(360.0 * i / 18.0 - 90)), 0.045) for i in range(19)]
+    cz.append(sznur(SG, pts, 0.040, segm=5))
+    for zn in (1, -1):                                               # węzeł z dwoma końcami po zewnętrznej stronie obu butów
+        q = G.punkt(270 + 62 * zn, 0.255, 0.070)
+        cz.append(kula(SG, q, 0.058, "r", skala=(1.0, 0.95, 1.0), segm=7, n=4, bez_decymacji=True, tony=[{"ny": [0.3, 1.0], "ton": "rj"}]))
+        cz.append(loft(SG, [q, _dod(q, (0.030 * zn, -0.05, 0.030)), _dod(q, (0.035 * zn, -0.135, 0.030))], [0.026, 0.032, 0.036], [0.026, 0.032, 0.036],
+                       "r", n=2.0, segm=5, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"t": [0.5, 1.01], "ton": "rd"}]))
+    # stopa
+    cz.append(loft(SS, [(BX, 0.045, -0.31), (BX, 0.045, -0.26), (BX, 0.045, 0.28), (BX, 0.045, 0.66), (BX, 0.045, 0.76), (BX, 0.045, 0.81)],
+                   [0.22, 0.28, 0.315, 0.315, 0.26, 0.18], [0.035, 0.048, 0.048, 0.048, 0.048, 0.035], "h", n=3.4, segm=10, szer=(1, 0, 0),
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.4, 1.0], "ton": "hj"}, {"ny": [-1.0, -0.5], "ton": "hd"}]))
+    cz.append(loft(SS, [(BX, 0.13, -0.24), (BX, 0.155, 0.02), (BX, 0.165, 0.28), (BX, 0.155, 0.50), (BX, 0.14, 0.62)],
+                   [0.21, 0.285, 0.300, 0.290, 0.24], [0.06, 0.115, 0.135, 0.115, 0.075], "f", n=2.6, segm=12, szer=(1, 0, 0),
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.55, 1.0], "ton": "fj"}, {"ny": [-1.0, 0.0], "ton": "fd"}]))
+    for dx, z, r in ((-0.195, 0.600, 0.130), (0.0, 0.645, 0.142), (0.195, 0.600, 0.130)):          # palce i pazury
+        cz.append(kula(SS, (BX + dx, 0.175, z), r, "fj", skala=(0.98, 1.0, 1.05), segm=8, n=5, bez_decymacji=True,
+                       tony=[{"ny": [-1.0, -0.1], "ton": "fd"}]))
+        cz.append(szpon(SS, [(BX + dx, 0.165, z + r * 0.62), (BX + dx * 1.05, 0.150, z + r * 1.20), (BX + dx * 1.08, 0.055, z + r * 1.60)],
+                        [0.068, 0.060, 0.010], segm=6, szer=(1, 0, 0), ile=4))
+    for dx, z, kx, dl in ((-0.13, 0.36, -0.25, 0.24), (0.13, 0.36, 0.25, 0.24), (0.0, 0.30, 0.0, 0.26), (-0.24, 0.22, -0.55, 0.24),
+                          (0.24, 0.22, 0.55, 0.24), (-0.25, 0.02, -0.7, 0.22), (0.25, 0.02, 0.7, 0.22)):      # futro na podbiciu i bokach
+        bok = abs(dx) > 0.2
+        cz.append(kosmyk(SS, (BX + dx, 0.235 if bok else 0.275, z), (kx, -0.75 if bok else -0.28, 0.45 if bok else 1.0),
+                         (dx * 4 if bok else kx * 0.3, 0.7, 0.1), dl, 0.105, 0.045, FUTRO[1 if bok else 0], odg=0.05))
+    cz.append(kosmyk(SS, (BX, 0.25, -0.20), (0, -0.8, -0.5), (0, 0.4, -1), 0.22, 0.13, 0.045, FUTRO[0], odg=0.05))
+    return Y_.rzecz("buty", "Buty-Łapy Yeti", "Rimebeard Paw Boots", _pole(4),
+                    {SG: _s("LeftLowerLeg", 1700, para="x"), SS: _s("LeftFoot", 1500, para="x")}, cz,
+                    {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl",
+                    zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def lowca_yeti():
+    return Y_.zestaw("Zwiadowca, Góry", [yeti_helm(), yeti_klata(), yeti_rekawice(), yeti_pas(), yeti_buty()])
+
+
+LEGENDY = {"gory_legenda_pasterz": kamienny_pasterz, "gory_legenda_yeti": lowca_yeti}
 
 
 def zarejestruj(zg=None):

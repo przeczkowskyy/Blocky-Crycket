@@ -1,0 +1,25 @@
+{
+ "id": "gory_legenda_yeti_klata",
+ "nazwa": "Kurtka z Płyt Śniegu",
+ "set": "Łowca Yeti",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "E9FBFF",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.5,
+    0.95
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Pekniecia": {
+   "neon": "35E6F2",
+   "puls": 0.7
+  }
+ }
+}

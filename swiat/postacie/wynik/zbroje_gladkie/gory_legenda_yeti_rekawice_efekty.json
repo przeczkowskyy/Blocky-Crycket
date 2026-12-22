@@ -1,0 +1,20 @@
+{
+ "id": "gory_legenda_yeti_rekawice",
+ "nazwa": "Łapy Yeti z Pazurami",
+ "set": "Łowca Yeti",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "E9FBFF",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.86,
+    0.86,
+    0.5
+   ]
+  }
+ },
+ "czesci": {}
+}

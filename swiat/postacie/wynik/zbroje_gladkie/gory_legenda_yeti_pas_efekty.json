@@ -1,0 +1,25 @@
+{
+ "id": "gory_legenda_yeti_pas",
+ "nazwa": "Pas z Kryształem Lodu",
+ "set": "Łowca Yeti",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "E9FBFF",
+ "efekty": "puls,aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.77,
+    1.0619999999999998
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Spirala": {
+   "neon": "35E6F2",
+   "puls": 0.8
+  }
+ }
+}

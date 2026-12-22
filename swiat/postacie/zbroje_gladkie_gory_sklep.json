@@ -197,6 +197,197 @@
    "set_en": "Stone Shepherd",
    "kraina": "gory",
    "ikona_roblox": "rbxassetid://140574953394055"
+  },
+  {
+   "id": "gory_legenda_yeti_helm",
+   "nazwa": "Kaptur z Futra Yeti z Rogami",
+   "opis": "zbroja gładka Łowca Yeti (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 14,
+    "Dexterity": 17
+   },
+   "krok": {
+    "Luck": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_yeti",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_yeti_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_yeti_helm",
+   "nazwa_en": "Rimebeard Horned Hood",
+   "rzadkosc": "legendary",
+   "set": "Łowca Yeti",
+   "set_en": "Rimebeard Stalker",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://103012747629672"
+  },
+  {
+   "id": "gory_legenda_yeti_klata",
+   "nazwa": "Kurtka z Płyt Śniegu",
+   "opis": "zbroja gładka Łowca Yeti (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 5000,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "pancerz": 25
+   },
+   "krok": {
+    "pancerz": 7
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_yeti",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_yeti_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_yeti_klata",
+   "nazwa_en": "Rimebeard Snowplate Jacket",
+   "rzadkosc": "legendary",
+   "set": "Łowca Yeti",
+   "set_en": "Rimebeard Stalker",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://95716854411242"
+  },
+  {
+   "id": "gory_legenda_yeti_rekawice",
+   "nazwa": "Łapy Yeti z Pazurami",
+   "opis": "zbroja gładka Łowca Yeti (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Strength": 17
+   },
+   "krok": {
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_yeti",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_yeti_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_yeti_rekawice",
+   "nazwa_en": "Rimebeard Paws",
+   "rzadkosc": "legendary",
+   "set": "Łowca Yeti",
+   "set_en": "Rimebeard Stalker",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://129358585157215"
+  },
+  {
+   "id": "gory_legenda_yeti_pas",
+   "nazwa": "Pas z Kryształem Lodu",
+   "opis": "zbroja gładka Łowca Yeti (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Constitution": 14
+   },
+   "krok": {
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_yeti",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_yeti_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_yeti_pas",
+   "nazwa_en": "Rimebeard Ice Crystal Belt",
+   "rzadkosc": "legendary",
+   "set": "Łowca Yeti",
+   "set_en": "Rimebeard Stalker",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://87262744016809"
+  },
+  {
+   "id": "gory_legenda_yeti_buty",
+   "nazwa": "Buty-Łapy Yeti",
+   "opis": "zbroja gładka Łowca Yeti (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "zwiadowca",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1500,
+   "poziom": 50,
+   "podstawowy": false,
+   "waga": 1,
+   "baza": {
+    "Dexterity": 17
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "zwiadowca"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_legenda_yeti",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_legenda_yeti_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_legenda_yeti_buty",
+   "nazwa_en": "Rimebeard Paw Boots",
+   "rzadkosc": "legendary",
+   "set": "Łowca Yeti",
+   "set_en": "Rimebeard Stalker",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://129600149150392"
   }
  ]
 }

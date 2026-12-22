@@ -1,0 +1,22 @@
+{
+ "gory_legenda_yeti_helm": {
+  "Helm": 5588
+ },
+ "gory_legenda_yeti_klata": {
+  "Klata": 2632,
+  "Poly": 2016,
+  "Naramiennik": 1080,
+  "Swiec_Pekniecia": 272
+ },
+ "gory_legenda_yeti_rekawice": {
+  "Rekawica": 2176
+ },
+ "gory_legenda_yeti_pas": {
+  "Pas": 2064,
+  "Swiec_Spirala": 240
+ },
+ "gory_legenda_yeti_buty": {
+  "But_Golen": 1314,
+  "But_Stopa": 960
+ }
+}

@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 16061f85edbd.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót eecc9f02695f.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "16061f85edbd"
+D.skrot = "eecc9f02695f"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -651,6 +651,7 @@ D.klasy["zwiadowca"] = {
 				"pustynia_rzadki_wydmy",
 				"pustynia_epik_cierniogon",
 				"pustynia_legenda_sfinks",
+				"gory_legenda_yeti",
 				"zwiad_kaptur_z_worka",
 				"zwiad_kurtka_z_kory",
 				"zwiad_pasek_z_pnacza",
@@ -3094,6 +3095,22 @@ D.przedmioty["pustynia_legenda_sfinks"] = {
 	},
 }
 D.przedmioty["pustynia_legenda_sfinks"].segmenty = {}
+D.przedmioty["gory_legenda_yeti"] = {
+	nazwa = "Avalanche Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_legenda_yeti",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 60.98, -178.09, 92.05 } },
+	},
+}
+D.przedmioty["gory_legenda_yeti"].segmenty = {}
 D.przedmioty["mag_rozdzka_z_patyka"] = {
 	nazwa = "Stick Wand",
 	slot = "Weapon",

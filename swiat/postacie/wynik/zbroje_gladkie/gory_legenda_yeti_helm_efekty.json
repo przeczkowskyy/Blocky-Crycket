@@ -1,0 +1,20 @@
+{
+ "id": "gory_legenda_yeti_helm",
+ "nazwa": "Kaptur z Futra Yeti z Rogami",
+ "set": "Łowca Yeti",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "35E6F2",
+ "kolor_efektu2": "E9FBFF",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.9,
+    0.2
+   ]
+  }
+ },
+ "czesci": {}
+}

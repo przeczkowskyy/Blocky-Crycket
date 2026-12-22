@@ -368,6 +368,13 @@ return {
 			{ id = "gory_legenda_pasterz_pas", nazwa = "Stone Shepherd Lantern Belt", slot = "Belt" },
 			{ id = "gory_legenda_pasterz_buty", nazwa = "Stone Shepherd Boots", slot = "Boots" },
 		} },
+		{ id = "gory_legenda_yeti", nazwa = "Rimebeard Stalker", klasa = "Scout", kraina = "gory", rzadkosc = "legendary", poziom = 50, przedmioty = {
+			{ id = "gory_legenda_yeti_helm", nazwa = "Rimebeard Horned Hood", slot = "Helmet" },
+			{ id = "gory_legenda_yeti_klata", nazwa = "Rimebeard Snowplate Jacket", slot = "Chest" },
+			{ id = "gory_legenda_yeti_rekawice", nazwa = "Rimebeard Paws", slot = "Gloves" },
+			{ id = "gory_legenda_yeti_pas", nazwa = "Rimebeard Ice Crystal Belt", slot = "Belt" },
+			{ id = "gory_legenda_yeti_buty", nazwa = "Rimebeard Paw Boots", slot = "Boots" },
+		} },
 		{ id = "unique_smok", nazwa = "Storm Dragon", klasa = "Warrior", kraina = "", rzadkosc = "unique", poziom = 30, przedmioty = {
 			{ id = "unique_smok_helm", nazwa = "Storm Dragon Helm", slot = "Helmet" },
 			{ id = "unique_smok_klata", nazwa = "Storm Dragon Plate", slot = "Chest" },
