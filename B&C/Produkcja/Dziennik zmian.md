@@ -8,7 +8,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 ## 2026-12-22 02:10 · Claude Code u Karola (Góry: modele 3D setów — praca nocna)
 - **Polecenie Karola (21.12, czat):** „Akcpetuje i wgrywamy. Robimy modele 3D i budujemy”, potem „sesja nocna - leć prace przez noc” (D-319).
-- **Zbroje na kocie i w Studio** (`ReplicatedStorage/ZbrojeKota`): trzy legendy (Kamienny Pasterz, Łowca Yeti, Wyrocznia Burzy), trzy epiki (Zbroja Dzwonnika, Strój Skalnika, Szaty Orła), Ratownik Szczytów, Wspinacz i Zielarka Hal (rzadkie) oraz trzy nowe Unique: Kapitan Kocia Bródka, Kosmokot, Szef Kuchni Magii. Kontrola na 7 rasach i we wszystkich klipach klasy.
+- **Zbroje na kocie i w Studio** (`ReplicatedStorage/ZbrojeKota`): komplet 15 setów Gór — trzy legendy (Kamienny Pasterz, Łowca Yeti, Wyrocznia Burzy), trzy epiki (Zbroja Dzwonnika, Strój Skalnika, Szaty Orła), trzy rzadkie (Ratownik Szczytów, Wspinacz, Zielarka Hal), sześć zwykłych (Narciarz Żółtodziób, Deskarz, Czarodziej Kakao, Baca z Hal, Jodłujący, Pogodynka) — oraz trzy nowe Unique: Kapitan Kocia Bródka, Kosmokot, Szef Kuchni Magii. Kontrola na 7 rasach i we wszystkich klipach klasy.
 - **Bronie i tarcze w Studio** (`ReplicatedStorage/BronieKlas`): komplet Wojownika (5 broni, 5 tarcz), Zwiadowcy (5 łuków) i Maga (5 kosturów) oraz bronie trzech nowych Unique: Kordelas Złotej Ryby z tarczą Ster Okrętu, Łuk Półksiężyca, Chochla Mistrza.
 - **Trzy nowe Unique są w grze** (kuźnia, Indeks, premie setów): 19 przedmiotów, pula kuźni 454 → 473. Szansa na Unique się nie zmienia, rośnie tylko liczba możliwych sztuk.
 - **Kuźnia, limit skryptu:** przypadki wzorcowe są w dwóch modułach (`DaneKuzniPrzypadki`, `DaneKuzniPrzypadki2`, po ok. 100 tys. znaków), bo jeden doszedł do 199 027 z 200 000. Zmienione: `swiat/kuznia/dane.py`, `zbuduj.py`, `SerwerKuzni.server.luau`; 25 testów kuźni przechodzi.
@@ -17,6 +17,9 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Otwarcie Gór w kuźni (dla Pawła):** usunąć `otwarta`, dopisać pięć składników w `src/shared/KuzniaDane.luau` (numery ikon: `swiat/kuznia/ikony_skladnikow_gor.json`), uruchomić `swiat/kuznia/dane.py`. Miejsce w skryptach danych jest (podział na dwa moduły, niżej).
 - **Miękki cień w modelach:** `swiat/postacie/cien_wierzcholkow.py` dokłada przyciemnienie zagłębień w kolorach wierzchołków, bez dodatkowych trójkątów i tekstur. Działa dla nowych modeli Gór i nowych Unique.
 - **Narzędzia:** kontrola przenikania zbroi trwa ok. 4 minut zamiast godziny (te same wyniki, bez fałszywych trafień); nowa plansza kota w całym komplecie z bronią: `swiat/postacie/kot_w_komplecie.py`.
+- **Nazwy różne od tabeli w planie krainy** (opisują to, co widać na ikonie): Kask z Goglami (Wspinacz, było „Kask z Magnezją”), Puchowa Kurtka z Odciskiem Łapy (Ratownik, było „Czerwona Kurtka…”), Podwójny Pas z Klamrami (Baca, było „Szeroki Pas…”). Wybór agenta, do zmiany jednym wpisem w module setu.
+- **Drobne niedociągnięcia do ewentualnej poprawki:** trzonek młota Pasterza ociera bok zbroi (0,08 studa), Ster Okrętu zachodzi na surdut Kapitana w spoczynku (do 0,16), wąsy kota przebijają obręcz bańki Kosmokota, kostur Orła przechodzi przez pióra na barku (0,14).
+- **Narzędzie zbroi** (`swiat/postacie/zbroje_gladkie.py`) uruchomione bez zestawu pokazuje teraz tylko pomoc; wcześniej przebudowywało pierwszy zestaw z listy.
 - **Zlecenie dla agentów:** `swiat/postacie/ZLECENIE_GORY.md` (metoda, kontrola, lekcje z pilota).
 
 ## 2026-12-22 00:15 · Claude Code u Pawła (jajka czterech krain: własne efekty otwierania)

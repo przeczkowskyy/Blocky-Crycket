@@ -70,6 +70,18 @@ WALKI = (
     ("B7", "zwiadowca", "zwiad_proca_z_galezi", "proca", "atak_proca", True),
 )
 PARTIE = {
+    # Karol 22.12 (zadanie: przedmioty Gór i trzy nowe Unique, D-319): Unique z tarczą, legendy i po jednej zwykłej na klasę
+    "gory": (
+        ("Y1", "wojownik", "unique_kapitan+tarcza_ster_okretu", "miecz", "atak", False),
+        ("Y2", "zwiadowca", "unique_kosmokot", "luk", "atak_luk", True),
+        ("Y3", "mag", "unique_szef", "kostur", "atak", True),
+        ("Y4", "wojownik", "gory_legenda_pasterz+tarcza_mur_kopczykow", "mlot", "atak_mlot", False),
+        ("Y5", "zwiadowca", "gory_legenda_yeti", "luk", "atak_luk", True),
+        ("Y6", "mag", "gory_legenda_burza", "kostur", "atak", True),
+        ("Y7", "wojownik", "gory_zwykly_baca+tarcza_krazek_sera", "topor", "atak_topor", False),
+        ("Y8", "zwiadowca", "gory_zwykly_jodlujacy", "luk", "atak_luk", True),
+        ("Y9", "mag", "gory_zwykly_kakao", "kostur", "atak", True),
+    ),
     # 3.12.2026: tarcze Wojownika (swiat/postacie/tarcze_gra.py) w lewej łapie kota obok miecza zestawu: zwykła, epicka,
     # dwie legendy ze świeceniem (Bagno, Dżungla) i Unique z łukami elektrycznymi — jedna sesja Play
     "tarcze": (

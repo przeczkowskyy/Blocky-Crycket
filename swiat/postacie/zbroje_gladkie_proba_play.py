@@ -53,7 +53,9 @@ def w_grze():
         z = k.rsplit("_", 1)[0]
         if z not in zest:
             zest.append(z)
-    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_", "pustynia_", "gory_"))]
+    # Karol 22.12 (zadanie: trzy nowe Unique): Unique spoza stałej listy ZESTAWY też idą do Z2b
+    return len(ids), len(zest) + las // 5, [z for z in zest if z.startswith(("bagno_", "dzungla_", "pustynia_", "gory_"))
+                                            or z.startswith("unique_") and z not in ZESTAWY]
 
 
 # okno Index: otwarcie, zakładka ITEMS, kafelki zbroi gładkich, przymiarka kliknięciem
