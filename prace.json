@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-22T18:17:45+01:00",
+ "aktualizacja": "2026-12-22T18:17:48+01:00",
  "prace": [
   {
    "id": "efekty-walki",
@@ -47,6 +47,19 @@
     "swiat/lodowiec_*",
     "swiat/postacie/pety_lodowca_candy.py",
     "swiat/jajka_candy/*lodowiec*"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-ui",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-22T18:17:48+01:00",
+   "koniec_szacowany": "2026-12-22T18:22:48+01:00",
+   "aktualizacja": "2026-12-22T18:17:48+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
