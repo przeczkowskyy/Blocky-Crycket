@@ -33,6 +33,7 @@ Co sprawdza:
      (wykonane interpreterem) i każdy przechodzi ścisłą walidację wejścia silnika (S.symuluj).
   6. Składnia wszystkich zrodla/*.luau: bilans bloków i nawiasów, strażnik Studio, parser luau_mini (bez rzutowań `::`).
 """
+import ast
 import json
 import os
 import re
@@ -518,19 +519,38 @@ class Pokrycie(unittest.TestCase):
         gracza = {u for w in A.AKTORZY if w["klucz"] in bohaterowie for u in w["umiejetnosci"] if u in og}
         scenki, nazwy = {og[u]["scenka"]: "gracz/" + u for u in gracza}, {S.UMIEJETNOSCI[u]["nazwa"]: "gracz/" + u for u in gracza}
         ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
+        krain = {}                                              # nazwy Pustyni i Gór: walka.py tych krain (w Play → UMIEJETNOSCI_AKTORA)
+        for kraina in ("pustynia_potwory", "gory_potwory"):
+            with open(os.path.join(REPO, "swiat", kraina, "do_gry", "walka.py"), encoding="utf-8") as f:
+                drzewo = ast.parse(f.read())
+            tabela = next(x.value for x in drzewo.body if isinstance(x, ast.Assign) and getattr(x.targets[0], "id", "") == "POTWORY")
+            krain.update({k: {u: v[1].get("nazwa") for u, v in d["um"].items()} for k, d in ast.literal_eval(tabela).items()})
+        self.assertEqual(len(krain), 10)
+        self.assertTrue(set(krain) <= set(potwory))
         for klucz, um in sorted(potwory.items()):
             for u in um:
                 gdzie = "%s/%s" % (klucz, u)
                 w = sa.get(klucz, {}).get(u, og[u])
                 self.assertNotIn(w["scenka"], scenki, "%s: scenka jak u %s" % (gdzie, scenki.get(w["scenka"])))
                 scenki[w["scenka"]] = gdzie
-                if klucz not in A.PO_KLUCZU:
-                    continue                                    # nazwy Pustyni i Gór są w danych tych krain
+                if klucz in krain:                              # te nazwy są od razu po angielsku
+                    nazwa = w.get("nazwa") or krain[klucz].get(u)
+                    self.assertTrue(nazwa, "%s: brak własnej nazwy" % gdzie)
+                    self.assertNotIn(nazwa, nazwy, "%s: nazwa jak u %s" % (gdzie, nazwy.get(nazwa)))
+                    nazwy[nazwa] = gdzie
+                    continue
                 nazwa = w.get("nazwa") or wa.get(klucz, {}).get(u, {}).get("nazwa") or S.UMIEJETNOSCI[u]["nazwa"]
                 self.assertNotIn(nazwa, nazwy, "%s: nazwa jak u %s" % (gdzie, nazwy.get(nazwa)))
                 nazwy[nazwa] = gdzie
                 self.assertIn('["%s"] = "' % nazwa, ui, "%s: brak angielskiego napisu „%s”" % (gdzie, nazwa))
         self.assertGreaterEqual(len(scenki), 40)
+        napisy = {}
+        for nazwa, gdzie in nazwy.items():                      # to samo po angielsku, tak jak widzi gracz
+            m = re.search(r'\["%s"\] = "([^"]+)"' % re.escape(nazwa), ui)
+            en = m.group(1) if m else nazwa
+            self.assertNotIn(en, napisy, "%s: napis „%s” jak u %s" % (gdzie, en, napisy.get(en)))
+            napisy[en] = gdzie
+        self.assertEqual(sum("gracz/" not in g for g in napisy.values()), sum(len(um) for um in potwory.values()))
 
     def test_wlasny_wyglad_umiejetnosci_aktora_dane(self):
         """Choreografie.UMIEJETNOSCI_AKTORA: tylko potwory Lasu, Bagna i Dżungli, ich umiejętności z klipem; styl, czas i kamera
