@@ -1,0 +1,27 @@
+{
+ "id": "gory_epik_orzel_buty",
+ "nazwa": "Orle Stopy",
+ "set": "Szaty Orła",
+ "klasa": "mag",
+ "rzadkosc": "epic",
+ "kolor_efektu": "2FE3EE",
+ "kolor_efektu2": "D9FFFF",
+ "efekty": "pyl",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

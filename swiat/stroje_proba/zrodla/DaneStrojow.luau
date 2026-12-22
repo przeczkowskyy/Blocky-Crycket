@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót a82c7d615dca.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 1e6001a33d25.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "a82c7d615dca"
+D.skrot = "1e6001a33d25"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -934,6 +934,7 @@ D.klasy["mag"] = {
 				"pustynia_rzadki_astronom",
 				"pustynia_epik_piaskowir",
 				"pustynia_legenda_faraon",
+				"gory_epik_orzel",
 				"gory_legenda_burza",
 				"mag_kapcie_z_pomponem",
 				"mag_rekawice_do_zmywania",
@@ -3596,6 +3597,22 @@ D.przedmioty["pustynia_legenda_faraon"] = {
 	},
 }
 D.przedmioty["pustynia_legenda_faraon"].segmenty = {}
+D.przedmioty["gory_epik_orzel"] = {
+	nazwa = "Galewing Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "gory_epik_orzel",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -57.6, 78.13, -65.68 } },
+	},
+}
+D.przedmioty["gory_epik_orzel"].segmenty = {}
 D.przedmioty["gory_legenda_burza"] = {
 	nazwa = "Lightning Rod",
 	slot = "Weapon",

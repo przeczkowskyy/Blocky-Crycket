@@ -4807,5 +4807,55 @@
     "asset": "109459965360318",
     "moderacja": "Approved",
     "use": true
+  },
+  "gory_epik_orzel_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_orzel_helm_cien.glb",
+    "sha256": "d47bce8875cef3d1c1e59d477515850a59d6394fdf8f904430b43aeb7d26516a",
+    "czas": "2026-12-22 03:12",
+    "operacja": "9d50e1e0-e1da-4fa6-8b35-48eb13ef2cf4",
+    "asset": "103181630446630",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_orzel_klata": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_orzel_klata_cien.glb",
+    "sha256": "dd49a65cd8d821e31bae892c326513a27aa1bddf0b0b5259134e581ecdf038dc",
+    "czas": "2026-12-22 03:13",
+    "operacja": "1487ec65-cf7f-461e-ae56-6d6d9e8f861c",
+    "asset": "130003407443544",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_orzel_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_orzel_rekawice_cien.glb",
+    "sha256": "4136dbcd22e83caddb97e601b57291c0cd6bcb968a0b26b23160f66778d5ab0c",
+    "czas": "2026-12-22 03:13",
+    "operacja": "4aabff14-a8d3-4e90-b8a3-07cbd2b515c3",
+    "asset": "112053316198171",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_orzel_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_orzel_pas_cien.glb",
+    "sha256": "9fcb0777ec2d2e9887bf9adce585f49fc3c94c511d5690bfa3ddafb31f119eb4",
+    "czas": "2026-12-22 03:13",
+    "operacja": "8674edb9-c18b-4680-9919-ed2336d5696c",
+    "asset": "109449936935670",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gory_epik_orzel_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/zbroje_gladkie/gory_epik_orzel_buty_cien.glb",
+    "sha256": "cecd515dfd7728948a433c18daa34bdb81e218ada2e7f3f74f078431e9a09e82",
+    "czas": "2026-12-22 03:13",
+    "operacja": "5efc5a82-2a0f-41b5-99e3-473d861f74f2",
+    "asset": "124601676269148",
+    "moderacja": "Approved",
+    "use": true
   }
 }

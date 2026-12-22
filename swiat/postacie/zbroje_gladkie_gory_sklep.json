@@ -772,6 +772,202 @@
    "ikona_roblox": "rbxassetid://129600149150392"
   },
   {
+   "id": "gory_epik_orzel_helm",
+   "nazwa": "Kaptur Orła z Dziobem",
+   "opis": "zbroja gładka Szaty Orła (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Helmet",
+   "sprzedawany": true,
+   "cena": 3800,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 13,
+    "Intelligence": 15
+   },
+   "krok": {
+    "Constitution": 5,
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_orzel",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_orzel_helm.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_orzel_helm",
+   "nazwa_en": "Galewing Eagle Hood",
+   "rzadkosc": "epic",
+   "set": "Szaty Orła",
+   "set_en": "Galewing Robes",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://85948851947943"
+  },
+  {
+   "id": "gory_epik_orzel_klata",
+   "nazwa": "Peleryna z Orlich Piór",
+   "opis": "zbroja gładka Szaty Orła (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Chest",
+   "sprzedawany": true,
+   "cena": 5450,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "pancerz": 30,
+    "Constitution": 13
+   },
+   "krok": {
+    "pancerz": 7,
+    "Constitution": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_orzel",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_orzel_klata.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_orzel_klata",
+   "nazwa_en": "Galewing Feather Mantle",
+   "rzadkosc": "epic",
+   "set": "Szaty Orła",
+   "set_en": "Galewing Robes",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://97963832730312"
+  },
+  {
+   "id": "gory_epik_orzel_rekawice",
+   "nazwa": "Białe Łapy ze Złotymi Szponami",
+   "opis": "zbroja gładka Szaty Orła (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Gloves",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Intelligence": 15
+   },
+   "krok": {
+    "Intelligence": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_orzel",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_orzel_rekawice.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_orzel_rekawice",
+   "nazwa_en": "Galewing Talon Gloves",
+   "rzadkosc": "epic",
+   "set": "Szaty Orła",
+   "set_en": "Galewing Robes",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://97092545006372"
+  },
+  {
+   "id": "gory_epik_orzel_pas",
+   "nazwa": "Pas ze Złotą Głową Orła",
+   "opis": "zbroja gładka Szaty Orła (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Belt",
+   "sprzedawany": true,
+   "cena": 3000,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Constitution": 13,
+    "Strength": 13
+   },
+   "krok": {
+    "Constitution": 5,
+    "Strength": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_orzel",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_orzel_pas.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_orzel_pas",
+   "nazwa_en": "Galewing Eagle Belt",
+   "rzadkosc": "epic",
+   "set": "Szaty Orła",
+   "set_en": "Galewing Robes",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://81706624522831"
+  },
+  {
+   "id": "gory_epik_orzel_buty",
+   "nazwa": "Orle Stopy",
+   "opis": "zbroja gładka Szaty Orła (epicka Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Boots",
+   "sprzedawany": true,
+   "cena": 1350,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "Dexterity": 15
+   },
+   "krok": {
+    "Dexterity": 5
+   },
+   "kategoria": "Armor",
+   "cialo": "kot",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": "gory_epik_orzel",
+   "czesci": [],
+   "ikona": "assets/processed/ZbrojeIkony/gory_epik_orzel_buty.png",
+   "pula": "Góry, Lv 41-50",
+   "stroj_kota": "gory_epik_orzel_buty",
+   "nazwa_en": "Galewing Talon Boots",
+   "rzadkosc": "epic",
+   "set": "Szaty Orła",
+   "set_en": "Galewing Robes",
+   "kraina": "gory",
+   "ikona_roblox": "rbxassetid://96698632057701"
+  },
+  {
    "id": "gory_legenda_burza_helm",
    "nazwa": "Korona Burzowej Chmury",
    "opis": "zbroja gładka Wyrocznia Burzy (legenda Gór, D-319): model z ikony arkusza, na kocie rysuje ją src/shared/StrojeKotaSiatki.luau",

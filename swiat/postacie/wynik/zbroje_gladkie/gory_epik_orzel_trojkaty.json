@@ -1,0 +1,23 @@
+{
+ "gory_epik_orzel_helm": {
+  "Helm": 5262,
+  "Swiec_Oczy": 128
+ },
+ "gory_epik_orzel_klata": {
+  "Klata": 3882,
+  "Poly": 1400,
+  "Naramiennik": 1080,
+  "Swiec_Spirala": 300
+ },
+ "gory_epik_orzel_rekawice": {
+  "Rekawica": 1998
+ },
+ "gory_epik_orzel_pas": {
+  "Pas": 1240,
+  "Piora": 272
+ },
+ "gory_epik_orzel_buty": {
+  "But_Golen": 1106,
+  "But_Stopa": 992
+ }
+}

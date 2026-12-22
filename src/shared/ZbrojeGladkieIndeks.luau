@@ -375,6 +375,13 @@ return {
 			{ id = "gory_epik_skalnik_pas", nazwa = "Cragtooth Whistle Belt", slot = "Belt" },
 			{ id = "gory_epik_skalnik_buty", nazwa = "Cragtooth Digging Boots", slot = "Boots" },
 		} },
+		{ id = "gory_epik_orzel", nazwa = "Galewing Robes", klasa = "Mage", kraina = "gory", rzadkosc = "epic", poziom = 48, przedmioty = {
+			{ id = "gory_epik_orzel_helm", nazwa = "Galewing Eagle Hood", slot = "Helmet" },
+			{ id = "gory_epik_orzel_klata", nazwa = "Galewing Feather Mantle", slot = "Chest" },
+			{ id = "gory_epik_orzel_rekawice", nazwa = "Galewing Talon Gloves", slot = "Gloves" },
+			{ id = "gory_epik_orzel_pas", nazwa = "Galewing Eagle Belt", slot = "Belt" },
+			{ id = "gory_epik_orzel_buty", nazwa = "Galewing Talon Boots", slot = "Boots" },
+		} },
 		{ id = "gory_legenda_pasterz", nazwa = "Stone Shepherd", klasa = "Warrior", kraina = "gory", rzadkosc = "legendary", poziom = 50, przedmioty = {
 			{ id = "gory_legenda_pasterz_helm", nazwa = "Stone Shepherd Hood", slot = "Helmet" },
 			{ id = "gory_legenda_pasterz_klata", nazwa = "Stone Shepherd Plate", slot = "Chest" },

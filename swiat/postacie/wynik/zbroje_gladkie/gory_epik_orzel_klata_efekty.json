@@ -1,0 +1,25 @@
+{
+ "id": "gory_epik_orzel_klata",
+ "nazwa": "Peleryna z Orlich Piór",
+ "set": "Szaty Orła",
+ "klasa": "mag",
+ "rzadkosc": "epic",
+ "kolor_efektu": "2FE3EE",
+ "kolor_efektu2": "D9FFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.27,
+    1.07286944
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Spirala": {
+   "neon": "2FE3EE",
+   "puls": 0.6
+  }
+ }
+}

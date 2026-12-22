@@ -1,0 +1,25 @@
+{
+ "id": "gory_epik_orzel_helm",
+ "nazwa": "Kaptur Orła z Dziobem",
+ "set": "Szaty Orła",
+ "klasa": "mag",
+ "rzadkosc": "epic",
+ "kolor_efektu": "2FE3EE",
+ "kolor_efektu2": "D9FFFF",
+ "efekty": "puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.5,
+    1.0
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Oczy": {
+   "neon": "2FE3EE",
+   "puls": 0.4
+  }
+ }
+}

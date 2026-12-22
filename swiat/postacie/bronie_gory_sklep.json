@@ -686,6 +686,144 @@
    }
   },
   {
+   "id": "gory_epik_orzel",
+   "nazwa": "Kostur Orła",
+   "nazwa_en": "Galewing Staff",
+   "opis": "broń setu Szaty Orła (epicka Gór, D-319): model z ikony arkusza, efekty według swiat/efekty_broni",
+   "klasa": "mag",
+   "stopien": "gory",
+   "nr_stopnia": 5,
+   "slot": "Weapon",
+   "sprzedawany": true,
+   "cena": 6850,
+   "poziom": 48,
+   "podstawowy": false,
+   "waga": 1.75,
+   "baza": {
+    "bron": 72,
+    "Intelligence": 11
+   },
+   "krok": {
+    "bron": 5,
+    "Intelligence": 1
+   },
+   "kategoria": "Weapons",
+   "cialo": "dowolne",
+   "klasy": [
+    "mag"
+   ],
+   "czesc_od": null,
+   "ukrywa": [],
+   "zestaw": null,
+   "czesci": [],
+   "ikona": "assets/processed/BronieEfektyIkony/gory_epik_orzel.png",
+   "pula": "Góry, Lv 41-50",
+   "akcesorium": "gory_epik_orzel",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "ikona_roblox": "rbxassetid://91970776997376",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -57.6,
+     78.13,
+     -65.68
+    ]
+   },
+   "rzadkosc": "epic",
+   "set": "Szaty Orła",
+   "set_en": "Galewing Robes",
+   "kraina": "gory",
+   "efekty": {
+    "id": "gory_epik_orzel",
+    "nazwa": "Kostur Orła",
+    "set": "Szaty Orła",
+    "klasa": "mag",
+    "rzadkosc": "epic",
+    "kolor_efektu": "3FE4F7",
+    "kolor_efektu2": "DDFBFF",
+    "efekty": "puls",
+    "zaczepy": {
+     "Efekt_Orbita": {
+      "pos": [
+       0.0,
+       1.4104,
+       0.0
+      ],
+      "rot": [
+       90.0,
+       0.0,
+       0.0
+      ],
+      "opis": "środek dysku wiatru"
+     },
+     "Efekt_Iskry": {
+      "pos": [
+       0.0,
+       1.4104,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dysk wiatru (puls)"
+     },
+     "Efekt_Smuga0": {
+      "pos": [
+       0.0,
+       0.9753,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "dół smugi: obejma (zapas)"
+     },
+     "Efekt_Smuga1": {
+      "pos": [
+       0.0,
+       1.9,
+       0.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "opis": "góra smugi: czubki piór (zapas)"
+     }
+    },
+    "czesci": {
+     "Swiec_Wir": {
+      "neon": "3FE4F7",
+      "puls": 0.5
+     }
+    },
+    "orbita": {
+     "predkosc": 0,
+     "os": "Efekt_Orbita"
+    },
+    "promien_efektu": 0.5,
+    "budzet_czasteczek": {
+     "wlasna_spoczynek": 20,
+     "wlasna_ruch_max": 36,
+     "inni": "połowa, bez PointLight",
+     "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+    }
+   }
+  },
+  {
    "id": "gory_legenda_burza",
    "nazwa": "Berło-Piorunochron",
    "nazwa_en": "Lightning Rod",
