@@ -29,7 +29,8 @@ for _s in (TU, os.path.join(REPO, "tools", "walka")):
     if _s not in sys.path:
         sys.path.insert(0, _s)
 import silnik as S  # noqa: E402
-import wzorcowe as WZ  # noqa: E402
+sys.path.insert(0, os.path.dirname(TU))
+import zestawy as ZES  # noqa: E402
 from sesja_play import SesjaPlay, log  # noqa: E402
 
 # krainy spoza Lasu: skąd wziąć przeciwników (Python), kontener z danymi aktorów w ReplicatedStorage i arena walki
@@ -61,6 +62,7 @@ def przeciwnicy_krain():
 
 
 ZESTAWY = {
+    "rzadkie": ["wojownik:lesny_troll:10:3:@wskrzeszenie", "zwiadowca:lesny_troll:10:5:@leczenie", "mag:lesny_troll:10:1:@tarcza"],
     "pasywki": ["wojownik:lesny_troll:10:1:@pasywki-kolos+mur_tarczy+rozdzieracz", "wojownik:lesny_troll:10:1:@pasywki-furia+bitewny_rytm",
                 "zwiadowca:lesny_troll:10:3:@pasywki-zwinnosc+oko_lowcy+przyplyw_adrenaliny", "zwiadowca:lesny_troll:10:3:@pasywki-seria+wskrzeszenie",
                 "mag:lesny_troll:10:1:@pasywki-przeplyw_many+kumulowanie_trucizny+skupiona_magia", "mag:lesny_troll:10:1:@pasywki-magiczny_pocisk"],
@@ -191,7 +193,7 @@ local z = Instance.new("Folder") z.Name = "Zdalne" z.Parent = k
 local f = Instance.new("RemoteFunction") f.Name = "RozpocznijWalke2" f.Parent = z
 f.OnServerInvoke = function(gracz, w)
 	local poziom = k:GetAttribute("Poziom")
-	local ok, walka = pcall(Silnik.symuluj, Wz.postac(w.klasa, poziom), { potwor = w.przeciwnik, poziom = poziom }, k:GetAttribute("Ziarno"))
+	local ok, walka = pcall(Silnik.symuluj, Wz.zestaw(k:GetAttribute("Zestaw") or "wzorcowa", w.klasa, poziom), { potwor = w.przeciwnik, poziom = poziom }, k:GetAttribute("Ziarno"))
 	if not ok then warn("[ProbaWalka] " .. tostring(walka)) return { ok = false, powod = "blad_silnika" } end
 	pcall(function() gracz:RequestStreamAroundAsync(test.Aktorzy[w.klasa]:GetPivot().Position, 5) end)
 	for n, v in walka.lup do if type(v) == "number" then walka.lup[n] = 0 end end
@@ -234,6 +236,14 @@ def lua_tekst(t):
     return "[%s[\n%s]%s]" % (r, t, r)
 
 
+# wpisy, które potrzebują innego bohatera niż wzorcowy (zestawy Wzorcowe.zestaw): legendarna pasywka i premia Ankh
+ZESTAW_BOHATERA = {"@wskrzeszenie": "wskrzeszenie", "@leczenie": "bizuteria"}
+
+
+def bohater(p):
+    return ZES.postac(ZESTAW_BOHATERA.get(p[4], "wzorcowa"), p[0], int(p[2]))
+
+
 def zrodla_proby():
     w = []
     for n in MODULY_PROBY:
@@ -266,9 +276,11 @@ def main():
     for w in [x for y in a.wpisy for x in ZESTAWY.get(y, [y])]:
         p = w.split(":")
         kto = p[5] if len(p) > 5 else "gracz"
-        walka = S.symuluj(WZ.postac(p[0], int(p[2])), {"potwor": p[1], "poziom": int(p[2])}, int(p[3]))
+        walka = S.symuluj(bohater(p), {"potwor": p[1], "poziom": int(p[2])}, int(p[3]))
         if p[4].startswith("@pasywki-"):            # krótkie efekty pasywek na starcie walki, najwyżej trzy: @pasywki-kolos+furia
             zd = [{"t": 0.3, "trwa": 1.6, "krytyk": False}]
+        elif p[4] == "@tarcza":                     # pierwszy cios, który tarcza bohatera częściowo zatrzymuje
+            zd = [z for z in walka["dziennik"] if z.get("pochloniete", 0) > 0 and z["cel"] == "gracz"]
         elif p[4].startswith("@"):
             t = p[4][1:]
             typy = {"atak": "cios", "wskrzeszenie": "wskrzeszenie"}.get(t, t)
@@ -301,14 +313,15 @@ def main():
             time.sleep(1.5)
             if p[1] in uzyte:
                 biom = a.biom or KRAINY[uzyte[p[1]][1]][2] or "Gory_" + p[1]
-                s.luau('local k = workspace.ProbaWalka k:SetAttribute("Poziom", %s) k:SetAttribute("Ziarno", %s) k:SetAttribute("BiomAreny", "%s") k:SetAttribute("Pasywki", "%s") return "ok"'
-                       % (p[2], p[3], biom, p[4].partition("@pasywki-")[2]), "Server")
+                s.luau('local k = workspace.ProbaWalka k:SetAttribute("Poziom", %s) k:SetAttribute("Ziarno", %s) k:SetAttribute("BiomAreny", "%s") k:SetAttribute("Pasywki", "%s") k:SetAttribute("Zestaw", "%s") return "ok"'
+                       % (p[2], p[3], biom, p[4].partition("@pasywki-")[2], ZESTAW_BOHATERA.get(p[4], "wzorcowa")), "Server")
                 time.sleep(0.5)
                 s.luau('workspace.TestWalki2:SetAttribute("ProbaKontener", "ProbaWalka") return "ok"')
             else:
                 s.luau('workspace.TestWalki2:SetAttribute("ProbaKontener", nil) return "ok"')
                 s.ziarno(int(p[3]))
-            s.start(p[0], p[1], p[2], "{ reczny = true, tempo = %d }" % a.tempo)
+            s.steruj('"start", { klasa = "%s", przeciwnik = "%s", poziom = "%s", zestaw = "%s" }, { reczny = true, tempo = %d }'
+                     % (p[0], p[1], p[2], ZESTAW_BOHATERA.get(p[4], "wzorcowa"), a.tempo))
             kont = "ProbaWalka" if p[1] in uzyte else "TestWalki2"
             for _ in range(60):
                 st = json.loads(s.luau('return game:GetService("HttpService"):JSONEncode(workspace.%s:GetAttributes())' % kont))

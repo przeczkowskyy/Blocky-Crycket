@@ -2188,9 +2188,8 @@ Obsluga.wskrzeszenie = function(self, ev)
 		if self.pominieto then
 			return
 		end
-		local s = math.clamp(A.wpis.wysokosc / 5, 0.8, 2.2)
 		self.fx:wskrzeszenie(A:cfZiemi(), math.max(A.wpis.szerokosc, A.wpis.glebokosc), A.wpis.wysokosc, Color3.fromHex(w.kolor), ev.trwa)
-		self.fx:wybuch("powrot_candy", self:piers(z.kto), s)
+		self.fx:scenka("powrot", "start", { A = A, czas = ev.trwa })
 		self:dzwiek("czar", 0.85)
 	end)
 	-- wstaje: klip upadku odegrany WSTECZ od bieżącej chwili do klatki 0 (w.wstaje → w.stoi; te same pozy co przy
@@ -2248,7 +2247,8 @@ Obsluga.leczenie = function(self, ev)
 			return
 		end
 		self.ui:blaskZycia(z.kto)
-		self.fx:wybuch(k.wybuch, self:piers(z.kto), 1)
+		local A = self.aktorzy[z.kto]
+		self.fx:wybuch(k.wybuch, A:cfZiemi().Position, math.clamp(A.wpis.wysokosc / 5.5, 0.8, 2))
 		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "zadane", nil, 4, Color3.fromHex(k.kolor), z.kto)
 		self:dzwiek("czar", 1.2) -- wyższy ton niż wskrzeszenie (0,85)
 	end)

@@ -62,7 +62,7 @@ BUDZET = {"instancji": 16, "emiterow": 1}
 # (18.11.2026) — pilnuje, że wspólne funkcje (pazury, wybuch, pocisk, wyglad) tworzą dla nich to samo co dotąd
 KOSZT_DAWNY = {
     "pocisk:iskra": 6, "pocisk:strzala": 9, "pocisk:kula_ognia": 7, "pocisk:lod": 6, "pocisk:kwas": 5, "pazury:zwykle": 3,
-    "fala": 2, "chmura": 8, "korzenie": 15, "kaluza": 8, "parada": 6, "wskrzeszenie": 6, "wybuch:iskra": 8,
+    "fala": 2, "chmura": 8, "korzenie": 15, "kaluza": 8, "parada": 6, "wskrzeszenie": 4, "wybuch:iskra": 8,
     "wybuch:ogien": 16, "wybuch:lod": 13, "wybuch:kwas": 24, "wybuch:trucizna": 7, "wybuch:zarodniki": 11,
     "wybuch:kamien": 13, "wybuch:zloto": 13, "wybuch:bariera": 11, "wybuch:blask": 1, "wybuch:cios": 8,
     "wybuch:krytyk": 17, "wybuch:blok": 9, "wybuch:tarcza": 1, "wyglad:babelki": 2, "wyglad:ogien": 2,

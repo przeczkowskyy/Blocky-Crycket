@@ -1899,22 +1899,67 @@ local function wybuchIskra(fx, p: Vector3, s: number)
 	obloki(fx, p, przodKamery(p), { MAGIA[2], MAGIA[3], hex("#4A1F8C") }, 6, 11, 0.36 * s, 0.36, true)
 end
 
--- wskrzeszenie: słup złota, promienie i dwa kręgi (p = pierś)
-local function wybuchPowrot(fx, p: Vector3, s: number)
-	local z = p - Vector3.new(0, 2.2 * s, 0)
-	snop(fx, z, 13 * s, 3 * s, ZLOTO[2], ZLOTO[1], 0.7)
-	pierscien(fx, naZiemi(z), ZLOTO[2], 0.8 * s, 5.6 * s, 0.6, 0, 0.7 * s)
-	pierscien(fx, naZiemi(z), ZLOTO[1], 0.6 * s, 4 * s, 0.6, 0.15, 0.4 * s, GLADKI)
-	obloki(fx, p, przodKamery(p), { ZLOTO[1], ZLOTO[2], ZLOTO[3] }, 12, 13, 0.65 * s, 0.7)
-end
+-- wskrzeszenie (k.czas = trwanie zdarzenia): wieniec złotych promieni wokół leżącego kota, a gdy wstaje, za plecami
+-- rozkładają się skrzydła ze światła. Kot jest widoczny cały czas (dawny biały walec zasłaniał go na sekundę).
+Scenki.powrot = {
+	start = function(fx, k)
+		local A = k.A
+		local z = A:cfZiemi().Position
+		local h, R = A.wpis.wysokosc, promienPostaci(A) + 0.9
+		pierscien(fx, naZiemi(z), ZLOTO[2], 0.8, R * 2.1, 0.6, 0, 0.6, GLADKI)
+		pierscien(fx, naZiemi(z), ZLOTO[1], 0.6, R * 1.6, 0.6, 0.2, 0.4, GLADKI)
+		zbieranie(fx, function()
+			return A:cfZiemi().Position + Vector3.new(0, h * 0.4, 0)
+		end, { ZLOTO[1], ZLOTO[2], BURSZTYN }, 16, R + 1.6, k.czas * 0.5, 0.44)
+		po(fx, k.czas * 0.12, function()
+			promienie(fx, A, 12, R, h * 1.3, k.czas * 0.6, { BURSZTYN, ZLOTO[2], ZLOTO[1] })
+		end)
+		po(fx, k.czas * 0.5, function()
+			pierscien(fx, naZiemi(z), BURSZTYN, 1, R * 2.6, 0.5, 0, 0.7, GLADKI)
+		end)
+		-- skrzydła: po pięć smukłych piór na stronę, wachlarz od barku w górę i w bok
+		local piora = {}
+		for i = 1, 10 do
+			local n = (i - 1) % 5
+			piora[i] = { p = wez(fx, "elipsa", if n % 2 == 0 then BURSZTYN else ZLOTO[2], NEON), str = if i <= 5 then -1 else 1,
+				kat = rad(24 + n * 21), l = h * (0.86 - n * 0.09) }
+		end
+		local wiek, od, trwa = 0, k.czas * 0.55, k.czas * 0.45 + 0.35
+		fx:dodaj({
+			krok = function(_, d)
+				wiek += d
+				local t = wiek - od
+				if t >= trwa then
+					return false
+				end
+				local g = if t <= 0 then 0 else sprezyscie(t / 0.24) * (1 - gladko((t - trwa + 0.25) / 0.25))
+				local machniecie = 0.16 * math.sin(t * 9)
+				local plecy = A:cfZiemi() * CFrame.new(0, h * 0.42, promienPostaci(A) * 0.55)
+				for _, o in piora do
+					local kat = o.kat * (0.35 + 0.65 * math.clamp(g, 0, 1)) + machniecie
+					local l = math.max(o.l * g, 0.05)
+					o.p.Size = Vector3.new(math.max(h * 0.13 * g, 0.05), l, 0.14)
+					o.p.CFrame = plecy * CFrame.new(o.str * 0.35, 0, 0) * CFrame.Angles(0, 0, -o.str * kat) * CFrame.new(0, l * 0.5 + 0.3, 0)
+					o.p.Transparency = if g < 0.03 then 1 else 0
+				end
+				return true
+			end,
+			zniszcz = function()
+				for _, o in piora do
+					oddaj(fx, "elipsa", o.p)
+				end
+			end,
+		})
+	end,
+}
 
--- leczenie: zielone krzyżyki płyną w górę (p = pierś)
+-- leczenie: duże zielone plusy płyną w górę wokół postaci i dwa zielone kręgi (p = ziemia pod postacią)
 local function wybuchLeczenie(fx, p: Vector3, s: number)
-	local ZIELEN = { hex("#3FC95A"), hex("#7BE38A") }
+	local ZIELEN = { hex("#12A83E"), hex("#35CC55") }
 	local lista = {}
-	for i = 1, 8 do
+	for i = 1, 9 do
 		local kol = ZIELEN[i % 2 + 1]
-		lista[i] = { a = wez(fx, "blok", kol, GLADKI), b = wez(fx, "blok", kol, GLADKI), kat = i / 8 * 6.283, opoz = i * 0.05, g = r(0.5, 0.8) * s }
+		lista[i] = { a = wez(fx, "blok", kol, NEON), b = wez(fx, "blok", kol, NEON), kat = i / 9 * 6.283, opoz = (i * 4 % 9) * 0.045, g = r(1, 1.5) * s }
 	end
 	local wiek = 0
 	fx:dodaj({
@@ -1925,10 +1970,10 @@ local function wybuchLeczenie(fx, p: Vector3, s: number)
 			end
 			for _, o in lista do
 				local u = math.clamp((wiek - o.opoz) / 0.8, 0, 1)
-				local g = math.max(o.g * math.sin(math.pi * u) ^ 0.6, 0.05)
-				local cf = doKamery(p + Vector3.new(math.cos(o.kat) * 1.7 * s, (u * 4.4 - 2) * s, math.sin(o.kat) * 1.7 * s), 0.2)
-				o.a.Size, o.a.CFrame = Vector3.new(g, g * 0.34, 0.16), cf
-				o.b.Size, o.b.CFrame = Vector3.new(g * 0.34, g, 0.16), cf
+				local g = math.max(o.g * math.max(math.sin(math.pi * u), 0) ^ 0.6, 0.05)
+				local cf = doKamery(p + Vector3.new(math.cos(o.kat) * 2.2 * s, (0.4 + u * 5.2) * s, math.sin(o.kat) * 2.2 * s), 0.2)
+				o.a.Size, o.a.CFrame = Vector3.new(g, g * 0.36, 0.16), cf
+				o.b.Size, o.b.CFrame = Vector3.new(g * 0.36, g, 0.16), cf
 				local t = if u <= 0 or u >= 1 then 1 else 0
 				o.a.Transparency, o.b.Transparency = t, t
 			end
@@ -1941,7 +1986,8 @@ local function wybuchLeczenie(fx, p: Vector3, s: number)
 			end
 		end,
 	})
-	pierscien(fx, naZiemi(p - Vector3.new(0, 2.2 * s, 0)), ZIELEN[1], 0.6 * s, 3.8 * s, 0.5, 0, 0.5 * s, GLADKI)
+	pierscien(fx, naZiemi(p), ZIELEN[1], 0.8 * s, 4.4 * s, 0.5, 0, 0.6 * s)
+	pierscien(fx, naZiemi(p), ZIELEN[2], 0.6 * s, 3.4 * s, 0.5, 0.2, 0.4 * s)
 end
 
 local function iskraMaga(fx, od: Vector3, do_: Vector3, czas: number, opcje)
@@ -2698,7 +2744,7 @@ for id, f in PASYWKI do
 end
 
 M.POCISKI = { iskra_candy = iskraMaga, krysztal_lodu = krysztalLodu, strzala_trujaca = strzalaTrujaca, kamyk_trujacy_candy = kamykTrujacy, kula_ognia_candy = kulaOgnia }
-M.WYBUCHY = { cios_candy = wybuchCios, krytyk_candy = wybuchKrytyk, blok_candy = wybuchBlok, unik_candy = wybuchUnik, tarcza_candy = wybuchTarcza, iskra_candy = wybuchIskra, powrot_candy = wybuchPowrot, leczenie_candy = wybuchLeczenie }
+M.WYBUCHY = { cios_candy = wybuchCios, krytyk_candy = wybuchKrytyk, blok_candy = wybuchBlok, unik_candy = wybuchUnik, tarcza_candy = wybuchTarcza, iskra_candy = wybuchIskra, leczenie_candy = wybuchLeczenie }
 M.WYGLADY = { sen_candy = wygladSen, kamuflaz_candy = wygladKamuflaz, pnacza_candy = wygladPnacza, kurczaczki = wygladKurczaczki, szron = wygladSzron, kropelki = wygladKropelki, pekniety = wygladPekniety, glazy = wygladGlazy, kopula = wygladKopula, celownik = wygladCelownik, plomyki = wygladPlomyki, bable = wygladBable }
 
 function M.zarejestruj(Efekty)

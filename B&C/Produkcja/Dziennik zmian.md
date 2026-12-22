@@ -22,7 +22,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Stany na postaci:** podpalenie, trucizna, krwawienie, spowolnienie, ogłuszenie, złamany pancerz, Stone Skin, Barrier i Focus; osobno sen, kamuflaż i pnącza potworów.
 - **Potwory:** Las, Bagno, Dżungla, Pustynia i Góry. Własne efekty Pustyni i Gór zostały, doszło do nich mocniejsze trafienie.
 - **Bez zmian:** obrażenia i czasy tur. Jedyna zmiana serwera: odpowiedź z walką podaje id umiejętności gracza (do efektu pasywek).
-- **Sprawdzone:** 36 testów walki, filmy w Play każdej umiejętności i próba prawdziwej walki w Lesie; konsola bez błędów. Wskrzeszenie, leczenie i tarcza w samej walce sprawdzone tylko testami.
+- **Sprawdzone:** 36 testów walki, filmy w Play każdej umiejętności i próba prawdziwej walki w Lesie; konsola bez błędów. Wskrzeszenie, leczenie i tarcza dogrywane o 20:57: film pokazał, że biały słup zasłaniał wstającego kota, a krzyżyków leczenia nie było widać. Teraz kot ma skrzydła ze światła i jest widoczny cały czas, a leczenie to duże zielone plusy. Pełna próba Dżungli w Play: wszystko OK poza jednym punktem (J15), który szukał kosztu efektów pod starymi nazwami; próba poprawiona i przeliczona na zapisanych wynikach.
 - **W grze:** jest w Studio, **nieopublikowane**. Nic nie wgrywano, efekty są z brył.
 - **Skill:** `animacje-i-efekty` ma nowy rozdział o walce (`references/walka.md`) i źródła.
 - **Pliki:** `swiat/test_walki2/` (nowy `ScenkiWalki.luau`, `Efekty3D`, `Choreografie`, `OdtwarzaczWalki2`, testy, `film_umiejetnosci.py`, `proba_pasywek_play.py`), `swiat/las_potwory/zrodla/SerwerPotworow.server.luau`, `swiat/pustynia_potwory/do_gry/EfektyPustyni.luau`; w próbie Dżungli (`swiat/dzungla_pas_gra/testy/proba_play.py`) nowe nazwy czterech stanów.

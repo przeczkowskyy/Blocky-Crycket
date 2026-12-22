@@ -81,6 +81,9 @@ python -B swiat/test_walki2/testy/film_umiejetnosci.py <folder poza repo> pilot 
 - `--goraco` gra wersję z plików na dysku tylko w tej sesji Play, bez wdrażania do wspólnego miejsca.
 - Oglądaj arkusz klatek, nie tylko film: tam widać zasłoniętego potwora i zły kąt sierpa.
 - Film „przed” nagraj, zanim cokolwiek wdrożysz.
+- Nagraj też rzadkie zdarzenia (`rzadkie`: wskrzeszenie, leczenie, tarcza). Testy liczą bryły, ale nie widzą, że słup światła zasłania kota albo że jasna zieleń ginie na tle lasu.
+- Zanim ocenisz film, sprawdź, czy na arkuszu w ogóle jest to zdarzenie (napis REVIVE!, +HP): walka z innym zestawem bohatera toczy się inaczej.
+- `PointLight` przy postaci: jasność najwyżej ok. 1. Przy wyższej jakości grafiki 3 wybiela całego kota, a przy niskiej lampki nie widać wcale.
 - Interpreter testów nie zna minusa przed wektorem: pisz `v * -1`.
 
 ## Zanim powiesz „gotowe”

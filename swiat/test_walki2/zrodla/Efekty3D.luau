@@ -569,17 +569,12 @@ function Efekty:parada(punkt: Vector3, kier: Vector3, kolor: Color3, s: number)
 	})
 end
 
---[[ Wskrzeszenie (v3): słup złotego światła z góry na powalonego, krąg na ziemi i iskry unoszące się w górę;
+--[[ Wskrzeszenie (v3): krąg na ziemi, światło i iskry unoszące się w górę (promienie i skrzydła dokłada scenka „powrot”);
 	rośnie w 0,25 s, trzyma się i gaśnie pod koniec zdarzenia (czas = trwanie zdarzenia z dziennika, czas sceny). ]]
-function Efekty:wskrzeszenie(cfZiemi: CFrame, szer: number, wys: number, kolor: Color3, czas: number)
+function Efekty:wskrzeszenie(cfZiemi: CFrame, szer: number, _wys: number, kolor: Color3, czas: number)
 	local r = math.max(1.4, szer * 0.6)
-	local h = math.max(8, wys * 2.6)
-	local slup = self:czesc({ Name = "Swiatlo", Shape = Enum.PartType.Cylinder, Size = Vector3.new(h, r * 2, r * 2), Color = kolor,
-		Transparency = 1 })
-	local rdzen = self:czesc({ Name = "SwiatloRdzen", Shape = Enum.PartType.Cylinder, Size = Vector3.new(h, r, r),
-		Color = Color3.new(1, 1, 1), Transparency = 1 })
 	local krag = self:czesc({ Name = "SwiatloKrag", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.12, r * 2.6, r * 2.6),
-		Color = kolor, Transparency = 1 })
+		Color = Color3.fromHex("#F2A50C"), Material = Enum.Material.SmoothPlastic, Transparency = 1 }) -- jasny Neon wybielał się pod kotem
 	local nosnik = self:czesc({ Name = "SwiatloIskry", Size = Vector3.one * 0.3, Transparency = 1, CFrame = cfZiemi })
 	local e = self:emiter(nosnik, { Color = ColorSequence.new(kolor, Color3.new(1, 1, 1)), Rate = 40,
 		Lifetime = NumberRange.new(0.6, 1.1), Speed = NumberRange.new(3, 6), SpreadAngle = Vector2.new(25, 25),
@@ -587,7 +582,6 @@ function Efekty:wskrzeszenie(cfZiemi: CFrame, szer: number, wys: number, kolor: 
 	e.EmissionDirection = Enum.NormalId.Top
 	local swiatlo = self:nowa("PointLight", { Color = kolor, Range = 14, Brightness = 0, Shadows = false }, nosnik)
 	local wiek = 0
-	local srodek = cfZiemi * CFrame.new(0, h / 2, 0) * CFrame.Angles(0, 0, rad(90))
 	local ziemia = cfZiemi * CFrame.new(0, 0.1, 0) * CFrame.Angles(0, 0, rad(90))
 	return self:dodaj({
 		krok = function(_, d)
@@ -599,20 +593,14 @@ function Efekty:wskrzeszenie(cfZiemi: CFrame, szer: number, wys: number, kolor: 
 			local wej = gladko(u / 0.17)
 			local wyj = 1 - gladko((u - 0.75) / 0.25)
 			local k = wej * wyj
-			slup.CFrame = srodek
-			rdzen.CFrame = srodek
-			slup.Transparency = 1 - 0.55 * k
-			rdzen.Transparency = 1 - 0.75 * k
 			krag.CFrame = ziemia * CFrame.Angles(wiek * 2, 0, 0)
 			krag.Transparency = 1 - 0.7 * k
 			nosnik.CFrame = cfZiemi
-			swiatlo.Brightness = 3 * k
+			swiatlo.Brightness = 0.8 * k
 			e.Rate = if u < 0.8 then 40 else 0
 			return true
 		end,
 		zniszcz = function()
-			slup:Destroy()
-			rdzen:Destroy()
 			krag:Destroy()
 			nosnik:Destroy()
 		end,

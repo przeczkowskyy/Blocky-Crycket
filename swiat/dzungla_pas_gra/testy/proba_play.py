@@ -803,7 +803,7 @@ def main():
                       p09[0], G["brama"], cof0, cof1, kom09.get("tekst"), wr09))
 
             # ================================================================ J15 własne efekty umiejętności
-            from test_efektow import KOSZT_DZUNGLI  # noqa: E402 — liczby z testu bez Studio
+            from test_efektow import BRYL_NA_SZCZYCIE, KOSZT_DZUNGLI  # noqa: E402 — liczby z testu bez Studio
             ziarno_przed = kont("DzunglaPasGra", ["ZiarnoTestowe"]).get("ZiarnoTestowe")
 
             def pozostalosci():
@@ -881,11 +881,14 @@ def main():
                     for klucz, ile in ((o.get("efekty3D") or {}).get("koszt") or {}).items():
                         koszt[klucz] = max(koszt.get(klucz, 0), int(ile))
                 raport15[gatunek] = {"cel": cel, "ziarno": ziarno, "umiejetnosci": widziane, "koszt": koszt}
-                if widziane and not any(klucz in KOSZT_DZUNGLI for klucz in koszt):
+                # 22.12.2026: potwory grają scenkami ScenkiWalki — koszt pod nazwą „scenka:<nazwa>_<faza>”
+                if widziane and not any(klucz in KOSZT_DZUNGLI or klucz.startswith("scenka:") for klucz in koszt):
                     bledy15.append("%s: brak pomiaru kosztu własnych efektów (%s)" % (gatunek, sorted(koszt)))
                 for klucz, ile in koszt.items():
                     if klucz in KOSZT_DZUNGLI and ile > KOSZT_DZUNGLI[klucz][0]:
                         bledy15.append("%s: koszt %s = %d > %d" % (gatunek, klucz, ile, KOSZT_DZUNGLI[klucz][0]))
+                    elif klucz.startswith("scenka:") and ile > BRYL_NA_SZCZYCIE:
+                        bledy15.append("%s: koszt %s = %d > %d" % (gatunek, klucz, ile, BRYL_NA_SZCZYCIE))
             po15 = pozostalosci()
             if po15.get("ile") != baza_pozostalosci.get("ile"):
                 bledy15.append("po walkach zostały instancje efektów: %s → %s (%s)" % (baza_pozostalosci.get("ile"), po15.get("ile"),

@@ -1,0 +1,24 @@
+{
+ "id": "r-20261222-202738-eb0e",
+ "tytul": "Walka: nowe efekty umiejętności, pasywek, stanów i potworów",
+ "opis_md": "**Nowe efekty walki są w Studio. Gracze zobaczą je dopiero po publikacji.**\n\n**Co się zmieniło**\n- **Gracz:** 9 umiejętności, zwykły cios, krytyk, blok i unik.\n- **Pasywki:** każda pokazuje się raz, krótko, na starcie walki. Wcześniej nie było ich widać.\n- **Stany na postaci:** Burn, Poison, Bleed, Slow, Stun, Armor Break, Stone Skin, Barrier i Focus.\n- **Potwory:** wszystkie umiejętności w Lesie, Bagnie, Dżungli, na Pustyni i w Górach.\n\n**Bez zmian:** obrażenia i czas tur.\n\n**Sprawdzone:** każda umiejętność na filmie z Play, konsola bez błędów. Pełna próba Dżungli też przeszła, poza jednym punktem próby, który szukał starych nazw efektów (poprawiony).\n\n**Filmy:** pierwszy to sześć umiejętności gracza, u góry przed zmianą, na dole po zmianie. Drugi to potwory po kolei, kraina po krainie. Trzeci to wskrzeszenie, leczenie i tarcza.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T20:27:38+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Walka v2 — silnik, klasy i umiejętności.md",
+   "etykieta": "Notatka o walce"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4",
+  "film_3.mp4"
+ ],
+ "gra": "bc"
+}
