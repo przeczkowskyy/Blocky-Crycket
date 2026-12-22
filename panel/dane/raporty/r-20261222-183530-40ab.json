@@ -1,0 +1,19 @@
+{
+ "id": "r-20261222-183530-40ab",
+ "tytul": "UI: obrysy kart podpowiedzi i poprawki okien",
+ "opis_md": "Polecenie Pawła z 22.12: obrysy także na kartach podpowiedzi oraz wyłapanie błędów w oknach.\n\n- **Karty podpowiedzi** (przedmiot, heks, umiejętność, statystyka) mają ciemny obrys i nie zlewają się z oknem.\n- **Naprawiony błąd z 21.12:** w rogach kart i paneli były małe dziury w kształcie gwiazdek. Są w opublikowanej wersji, znikną po następnej publikacji.\n- **Tablica questów i szuflada questów:** wiersze i jasne pola mają obrys.\n- **Sklep:** opisy są większe i mają stały rozmiar. Przy GAME PASSES cena stoi pod ikoną.\n- **Mniejsze poprawki:** licznik Rybek nie dotyka plusa, „UPGRADE” bez przedmiotu stoi na środku guzika, tytuł koła ulepszania mieści się na plakietce, statystyki w wyniku sakwy x5 są większe.\n\nSprawdzone w Play: karty i zmienione okna na komputerze i telefonie, wynik sakwy x5 na komputerze. Zostało: nazwy questów dotykają górnej krawędzi wiersza. Gra nie była publikowana.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-22T18:35:30+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/ObrysyOkienClient.client.luau",
+   "etykieta": "Obrysy okien"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 18:40 · Claude Code u Pawła (UI: obrysy kart podpowiedzi i błędy okien)
+- **Polecenie Pawła (22.12, czat):** obrysy także na kartach podpowiedzi i wyłapanie błędów UI. Sesja 4 z [[Podział pracy na cztery sesje 2026-12-22]].
+- **Karty podpowiedzi** (przedmiot, heks, umiejętność, statystyka), wiersze tablicy questów i pola szuflady questów mają ciemny obrys.
+- **Naprawiony własny błąd z 21.12** (jest w opublikowanych wersjach od 1925): `UICorner` na obrazie 9-slice zaokrągla każdy z dziewięciu kawałków, więc w rogach paneli były dziury. Obrys leży teraz na osobnej, pustej ramce.
+- **Sklep:** opisy stałym rozmiarem; przy GAME PASSES cena pod ikoną. **Licznik Rybek** nie dotyka „+”. **UPGRADE** bez przedmiotu na środku guzika. **Koło ulepszania:** plakietka na szerokość tytułu. **Sakwa x5:** większe statystyki.
+- **Karta umiejętności i statystyki:** pole `rich` (znaczniki RichText) na prośbę sesji 3.
+- **Sprawdzone w Play:** karty i zmienione okna na komputerze i telefonie; wynik sakwy x5 tylko na komputerze. Nowe w narzędziu: `ui_okna_telefon.py --karty`. Zostało: nazwy questów dotykają górnej krawędzi wiersza. Bez publikacji.
+- **Pliki:** `src/client/` `ObrysyOkienClient`, `PodpowiedzPrzedmiotu`, `OknoOpcjiClient`, `CandyRama`, `OknoUlepszania`, `KoloOcen`, `StronaBizuterii`, `SklepRobuxClient`; `tools/studio/ui_okna_telefon.py`.
+
 ## 2026-12-22 18:01 · Claude Code u Pawła (Lodowiec: plan szóstej krainy i szkice)
 - **Polecenie Pawła (22.12, czat):** plan Lodowca i szkice, bez budowy w Studio. Notatka: [[Lodowiec — plan krainy (propozycja)]], pytanie 276.
 - **Kraina:** lodowiec jako biuro rzeczy znalezionych. Błękitny lód, ciemna ścieżka, zorza, pomarańczowa wyprawa; siedem stref i tunel w niebieskim lodzie.
