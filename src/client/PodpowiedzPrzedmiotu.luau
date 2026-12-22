@@ -16,12 +16,18 @@
 
 	API:
 		P.podepnij(gui, () -> (id?, opcje?))   -- najechanie na gui pokazuje kartę przedmiotu zwróconego przez funkcję
-			opcje = { cena: number?, ulepszenie: number?, zalozony: boolean? }
+			opcje = { cena: number?, ulepszenie: number?, zalozony: boolean?, bezPrzypiecia: boolean? }
 		P.pokaz(id, opcje?), P.schowaj()
 		P.porownanie: boolean, P.ustawPorownanie(bool), P.Zmiana (BindableEvent: przełączono porównanie)
 		P.staty(id, ulepszenie?) -> { [stat]: number }   -- liczby, jakie przedmiot daje w walce (sprzęt × mnożnik D-272)
 		P.mnoznikSprzetu(id?) -> number, P.wWalce(stat, v, m?) -> number   -- ten sam mnożnik dla innych okien
 		P.podepnijUmiejetnosc(gui, () -> info?), P.pokazUmiejetnosc(info) -- umiejętności (lista umiejętności, pas slotów)
+		P.naKarcie(pos) -> boolean             -- telefon: to dotknięcie trafiło w kartę (okna liczące sloty z pozycji je pomijają)
+
+	Telefon (Karol 22.12.2026, zadanie: „po kliknięciu nie widać, co daje ulepszenie”): dotyk nie ma najechania — Roblox
+	zgłasza MouseLeave w chwili puszczenia palca, więc karta gasła od razu. Teraz stuknięcie (palec prawie bez ruchu)
+	przypina kartę obok przedmiotu; zamyka ją następne stuknięcie (także w samą kartę), zamknięcie okna albo zmiana
+	przedmiotu w slocie. Przeciąganie i mysz bez zmian. bezPrzypiecia = tryb, w którym karta by przeszkadzała (MULTI SELL).
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -662,13 +668,60 @@ end
 ------------------------------------------------------------------ pokazywanie
 local aktywny: GuiObject? = nil
 
+-- dotyk (telefon) — opis w nagłówku pliku
+local DRGNIECIE = 14 -- px: tyle może drgnąć palec, żeby stuknięcie nie było przeciąganiem
+local obiektKarty: GuiObject? = nil -- przedmiot, przy którym stoi karta (nil, gdy okno narysowało go od nowa)
+local oknoKarty: ScreenGui? = nil
+local kluczKarty: string? = nil -- co karta pokazuje (id przedmiotu albo nazwa umiejętności)
+local daneKarty: (() -> (string?, boolean?))? = nil
+local czasWejscia, czasKontroli = 0, 0
+local dotykKarty, przypieta = false, false
+local palec: InputObject?, puszczony: InputObject?, puszczonyCzas = nil, nil, 0
+local palecStart = Vector2.zero
+local przyProstokacie: Rect? = nil -- prostokąt przedmiotu w układzie karty
+local zamknietaKarta: Rect?, zamknietaCzas = nil, 0
+-- niewidzialny przycisk na przypiętej karcie: stuknięcie w nią nie trafia w okno pod spodem
+local oslona = Instance.new("TextButton")
+oslona.Name = "TapToClose"
+oslona.BackgroundTransparency = 1
+oslona.Text = ""
+oslona.AutoButtonColor = false
+oslona.Selectable = false
+oslona.Size = UDim2.fromScale(1, 1)
+oslona.ZIndex = 50
+oslona.Visible = false
+oslona.Parent = ramka
+
+local function prostokatObiektu(o: GuiObject): Rect
+	local p = o.AbsolutePosition - gui.AbsolutePosition
+	return Rect.new(p, p + o.AbsoluteSize)
+end
+local function wProstokacie(r: Rect, p: Vector2): boolean
+	return p.X >= r.Min.X and p.X <= r.Max.X and p.Y >= r.Min.Y and p.Y <= r.Max.Y
+end
+
 local function ustawPozycje()
 	if not ramka.Visible then
 		return
 	end
-	local m = UIS:GetMouseLocation()
 	local ekran = gui.AbsoluteSize
 	local w, h = ramka.AbsoluteSize.X, ramka.AbsoluteSize.Y
+	if dotykKarty then
+		if obiektKarty then
+			przyProstokacie = prostokatObiektu(obiektKarty)
+		end
+		local r = przyProstokacie
+		if r then
+			-- po stronie, gdzie jest więcej miejsca: przy przedmiocie z plecaka karta leży na postaci, a reszta plecaka
+			-- zostaje odsłonięta do dalszego stukania; przy założonym — na odwrót
+			local prawo, lewo = ekran.X - 6 - r.Max.X, r.Min.X - 6
+			local x = if prawo >= lewo then math.min(r.Max.X + 8, ekran.X - 6 - w) else math.max(6, r.Min.X - 8 - w)
+			local y = math.clamp((r.Min.Y + r.Max.Y) / 2 - h * 0.4, 8, math.max(8, ekran.Y - h - 8))
+			ramka.Position = UDim2.fromOffset(x, y)
+			return
+		end
+	end
+	local m = UIS:GetMouseLocation()
 	local x = m.X + 24
 	local y = m.Y - h * 0.3
 	if x + w > ekran.X - 8 then
@@ -940,45 +993,123 @@ function P.pokazUmiejetnosc(info: any)
 	ustawPozycje()
 end
 
-function P.podepnijUmiejetnosc(obiekt: GuiObject, dane: () -> any)
-	obiekt.MouseEnter:Connect(function()
-		local info = dane()
-		if info then
-			aktywny = obiekt
-			P.pokazUmiejetnosc(info)
-		end
-	end)
-	obiekt.MouseLeave:Connect(function()
-		if aktywny == obiekt then
-			P.schowaj()
-		end
-	end)
-end
-
 function P.schowaj()
+	if przypieta then
+		zamknietaKarta = Rect.new(ramka.AbsolutePosition, ramka.AbsolutePosition + ramka.AbsoluteSize)
+		zamknietaCzas = os.clock()
+	end
 	ramka.Visible = false
+	oslona.Visible = false
 	aktywny = nil
+	obiektKarty, oknoKarty, daneKarty, przyProstokacie = nil, nil, nil, nil
+	dotykKarty, przypieta = false, false
 end
 
-function P.podepnij(obiekt: GuiObject, dane: () -> (string?, any?))
+-- pos jak InputObject.Position (bez paska Robloxa). Liczy się też karta zamknięta przed chwilą tym samym dotknięciem
+function P.naKarcie(pos: Vector2): boolean
+	if przypieta and ramka.Visible then
+		return wProstokacie(Rect.new(ramka.AbsolutePosition, ramka.AbsolutePosition + ramka.AbsoluteSize), pos)
+	end
+	return zamknietaKarta ~= nil and os.clock() - zamknietaCzas < 0.1 and wProstokacie(zamknietaKarta, pos)
+end
+
+local function stuka(): boolean -- palec leży na ekranie i prawie się nie ruszył
+	local p = palec or (if os.clock() - puszczonyCzas < 0.1 then puszczony else nil)
+	return p ~= nil and (Vector2.new(p.Position.X, p.Position.Y) - palecStart).Magnitude <= DRGNIECIE
+end
+
+-- palec puszczony na przedmiocie: karta zostaje; false = nie przypinamy (przeciąganie, MULTI SELL, przedmiotu już nie ma)
+local function przypnij(): boolean
+	local dane = daneKarty
+	if not (dane and stuka()) then
+		return false
+	end
+	local klucz, bez = dane()
+	if bez or (obiektKarty and klucz ~= kluczKarty) then
+		return false
+	end
+	dotykKarty, przypieta = true, true
+	oslona.Visible = true
+	return true
+end
+
+-- wspólne podpięcie karty; dane() -> klucz, bezPrzypiecia; pokaz() rysuje kartę
+local function podlacz(obiekt: GuiObject, dane: () -> (string?, boolean?), pokaz: () -> ())
 	obiekt.MouseEnter:Connect(function()
-		local id, opcje = dane()
-		if id then
+		if przypieta and P.naKarcie(UIS:GetMouseLocation() + gui.AbsolutePosition) then
+			return -- stuknięcie w kartę leżącą nad innym przedmiotem
+		end
+		local klucz = dane()
+		if klucz then
+			P.schowaj()
 			aktywny = obiekt
-			P.pokaz(id, opcje)
+			obiektKarty, daneKarty, kluczKarty = obiekt, dane, klucz
+			oknoKarty = obiekt:FindFirstAncestorWhichIsA("ScreenGui")
+			przyProstokacie = prostokatObiektu(obiekt)
+			czasWejscia = os.clock()
+			pokaz()
 		end
 	end)
 	obiekt.MouseLeave:Connect(function()
-		if aktywny == obiekt then
+		if aktywny == obiekt and not przypieta and not przypnij() then
 			P.schowaj()
 		end
 	end)
 	obiekt.AncestryChanged:Connect(function()
 		if aktywny == obiekt and not obiekt:IsDescendantOf(game) then
-			P.schowaj()
+			-- Index po stuknięciu rysuje listę od nowa: karta zostaje tam, gdzie był kafelek
+			aktywny, obiektKarty = nil, nil
+			if not przypieta and not przypnij() then
+				P.schowaj()
+			end
 		end
 	end)
 end
+
+function P.podepnijUmiejetnosc(obiekt: GuiObject, dane: () -> any)
+	podlacz(obiekt, function()
+		local info = dane()
+		return info and tostring(info.nazwa) or nil, false
+	end, function()
+		P.pokazUmiejetnosc(dane())
+	end)
+end
+
+function P.podepnij(obiekt: GuiObject, dane: () -> (string?, any?))
+	podlacz(obiekt, function()
+		local id, opcje = dane()
+		return id, type(opcje) == "table" and opcje.bezPrzypiecia == true
+	end, function()
+		P.pokaz(dane())
+	end)
+end
+
+UIS.InputBegan:Connect(function(input)
+	if input.UserInputType ~= Enum.UserInputType.Touch then
+		return
+	end
+	if palec == nil then
+		palec, palecStart = input, Vector2.new(input.Position.X, input.Position.Y)
+	end
+	if ramka.Visible then
+		if os.clock() - czasWejscia > 0.05 then
+			P.schowaj() -- karta z poprzedniego stuknięcia (nową pokazuje MouseEnter, które przychodzi przed tym zdarzeniem)
+		else
+			dotykKarty = true
+			ustawPozycje()
+		end
+	end
+end)
+UIS.InputChanged:Connect(function(input)
+	if input == palec and przypieta and not stuka() then
+		P.schowaj() -- palec ruszył dalej: to przeciąganie
+	end
+end)
+UIS.InputEnded:Connect(function(input)
+	if input == palec then
+		palec, puszczony, puszczonyCzas = nil, input, os.clock()
+	end
+end)
 
 function P.ustawPorownanie(wl: boolean)
 	P.porownanie = wl
@@ -988,8 +1119,18 @@ end
 RunService.RenderStepped:Connect(function()
 	if ramka.Visible then
 		ustawPozycje()
+		if przypieta then
+			local o = oknoKarty
+			if not o or not o.Enabled or not o:IsDescendantOf(game) or (obiektKarty and not obiektKarty.Visible) then
+				P.schowaj()
+			elseif obiektKarty and daneKarty and os.clock() - czasKontroli > 0.2 then
+				czasKontroli = os.clock()
+				if (daneKarty :: any)() ~= kluczKarty then
+					P.schowaj() -- przedmiot założony, sprzedany albo inna strona plecaka
+				end
+			end
 		-- okno, w którym był obiekt, zamknięte -> chowamy
-		if aktywny then
+		elseif aktywny then
 			local sg = aktywny:FindFirstAncestorWhichIsA("ScreenGui")
 			if not aktywny.Visible or (sg and not sg.Enabled) then
 				P.schowaj()

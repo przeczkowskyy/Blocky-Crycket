@@ -680,6 +680,10 @@ UIS.InputBegan:Connect(function(input)
 		return
 	end
 	local pos = screenPos(input)
+	-- Karol 22.12 (zadanie: karta przedmiotu na telefonie): stuknięcie w przypiętą kartę tylko ją zamyka
+	if (require(script.Parent:WaitForChild("PodpowiedzPrzedmiotu")) :: any).naKarcie(pos) then
+		return
+	end
 	local s = slotAt(pos)
 	-- tryb MULTI SELL: klik zaznacza / odznacza przedmiot, bez przeciągania i dwukliku
 	if sprzedaz and sprzedaz.aktywny() then
@@ -1044,7 +1048,8 @@ for _, card in ipairs(panel.Stats:GetChildren()) do
 end
 for _, s in ipairs(allSlots) do
 	Podpowiedz.podepnij(s, function()
-		return get(s), { zalozony = not isBag(s) }
+		-- bezPrzypiecia: na telefonie karta nie zostaje po stuknięciu, gdy zaznacza się do sprzedaży (22.12)
+		return get(s), { zalozony = not isBag(s), bezPrzypiecia = sprzedaz ~= nil and sprzedaz.aktywny() }
 	end)
 end
 local porownajEq = panel:FindFirstChild("CompareButton")
@@ -1283,6 +1288,9 @@ UIS.InputBegan:Connect(function(input)
 		return
 	end
 	local pos = screenPos(input)
+	if Podpowiedz.naKarcie(pos) then -- jak wyżej (22.12)
+		return
+	end
 	local naPasie = slotPasaPod(pos)
 	if naPasie then
 		local id = stanSkilli.wybrane[naPasie]

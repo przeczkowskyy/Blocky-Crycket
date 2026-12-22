@@ -270,13 +270,29 @@ for _, s in ipairs(Dane.Sekcje) do
 		end
 	end
 end
+-- Karol 22.12 (zadanie: karta przedmiotu na telefonie — znalezione w próbie): broń ze STARTER PACK dopisuje serwer kuźni,
+-- a ekwipunek czyta przedmioty kuźni tylko przy wejściu do gry, więc kupiona broń była niewidoczna do ponownego wejścia
+local function pokazBronStartera()
+	task.spawn(function()
+		local klient = script.Parent
+		local ok, blad = pcall(function()
+			local Kuznia = require(klient:WaitForChild("KuzniaSerwer", 30)) :: any
+			local Ekwipunek = require(klient:WaitForChild("EkwipunekStan", 30)) :: any
+			local t0 = os.clock()
+			while not Kuznia.ekwipunekGotowy and os.clock() - t0 < 60 do
+				task.wait(0.5) -- pierwsze wczytanie ekwipunku ma się skończyć przed naszym
+			end
+			Kuznia.wczytajDoEkwipunku(Ekwipunek)
+		end)
+		if not ok then
+			warn("[SklepRobux] broń ze STARTER PACK w ekwipunku:", blad)
+		end
+	end)
+end
 task.spawn(function()
 	local e = RS:WaitForChild("SklepRobuxZdarzenie", 60)
 	if e and e:IsA("RemoteEvent") then
 		e.OnClientEvent:Connect(function(rodzaj: any, id: any, ile: any)
-			if rodzaj ~= "przyznano" then
-				return
-			end
 			-- Karol 19.12 (zadanie: D-306): podziękowania za boost 2X EXP, STARTER PACK i dzienne Diamenty VIP
 			if rodzaj == "starter" then
 				local czesci = {}
@@ -289,6 +305,7 @@ task.spawn(function()
 				if #czesci > 0 then
 					komunikat("STARTER PACK: " .. table.concat(czesci, " & "))
 				end
+				pokazBronStartera()
 				return
 			elseif rodzaj == "starter_pelno" then
 				komunikat("STARTER PACK: FREE A SLOT IN YOUR BAG FOR YOUR RARE WEAPON")
@@ -297,6 +314,8 @@ task.spawn(function()
 				if type(id) == "number" then
 					komunikat("VIP: +" .. Liczby.skrot(id) .. " DIAMONDS TODAY")
 				end
+				return
+			elseif rodzaj ~= "przyznano" then
 				return
 			end
 			local p = Dane.pozycja(id)

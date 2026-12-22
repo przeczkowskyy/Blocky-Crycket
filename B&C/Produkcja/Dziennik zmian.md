@@ -6,12 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-22 12:30 · Claude Code u Karola (karta przedmiotu na telefonie, broń ze STARTER PACK)
+- **Ten sam błąd co w drzewku, w innych oknach:** na telefonie karta przedmiotu gasła w chwili puszczenia palca (Roblox zgłasza wtedy `MouseLeave`). Dotyczyło ekwipunku, umiejętności, kart statystyk, Indeksu i sklepu ze zbroją. Teraz stuknięcie zostawia kartę obok przedmiotu, po stronie, gdzie jest więcej miejsca (przy plecaku leży na postaci, a plecak zostaje odsłonięty). Zamyka ją następne stuknięcie, zamknięcie okna albo zmiana przedmiotu. Dwa szybkie stuknięcia, przeciąganie i MULTI SELL działają jak dotąd; w MULTI SELL karta nie zostaje, żeby nie przeszkadzać (`PodpowiedzPrzedmiotu`, `EquipmentPanelClient`). Mysz bez zmian.
+- **STARTER PACK (znalezione w próbie):** kupiona broń trafiała na serwer, ale w plecaku było ją widać dopiero po ponownym wejściu do gry, a komunikaty o pakiecie i dziennych Diamentach VIP nie pokazywały się wcale (warunek na początku obsługi kończył ją za wcześnie). Oba błędy poprawione w `SklepRobuxClient`; sprawdzone w Play.
+- **Próby:** `tools/studio/proba_dotyku_przedmiotu.py` 20/20, `proba_dotyku_drzewka.py` 19/19 (prawdziwy dotyk na symulowanym Galaxy A06, wspólna część `dotyk_telefon.py`), mysz 4/4. Sklepu ze zbroją próba nie otwierała — korzysta z tej samej karty.
+
 ## 2026-12-22 11:55 · Claude Code u Karola (drzewko na telefonie, ramki walki, przegląd logiki drzewka)
 - **Zgłoszenie Karola (22.12, czat, telefon):** „Na telefonie na drzewku - dalej po klikni nie moge zobaczyć co dane ulepszenie daje”. Przyczyna: karta z opisem pojawiała się i po 0,1 s znikała, bo przycisk heksa dostaje dotyk wcześniej niż ogólna obsługa ekranu, a ta uznawała stuknięcie za „puste miejsce” (błąd z poprawki z 19.12). W podglądzie próbnym i z myszą nie było tego widać.
 - **Teraz (`SkillTreeClient`):** karta zostaje po dotknięciu, nie zasłania wybranego heksa i staje po stronie, gdzie zakrywa mniej sąsiadów; zamyka ją stuknięcie w kartę albo obok i przesunięcie mapy. Drobne drgnięcie palca nie liczy się jako przesuwanie. Stuknięcie w „?” mówi, co najpierw ulepszyć. Przytrzymanie heksa kupuje jak dotąd.
 - **ALL STATS:** opis obiecywał +1 za poziom, a heks daje co najmniej +10 (opis nie poszedł za skalą ×10).
 - **Zgłoszenie Karola (22.12, czat, zrzut z iPhone'a):** „Ramka w walce jest zbugotwana. Dziwne obrysowania”. Nowy skrypt obrysów okien (`ObrysyOkienClient`, praca Pawła z nocy) obrysowywał osobno każdy z dziewięciu kawałków, z których sklejone są ramki walki. Kawałki są teraz pomijane; obrysy okien bez zmian. Zmiana w pliku Pawła oznaczona komentarzem.
 - **Próby:** prawdziwy dotyk w symulatorze telefonu (10 zachowań karty), walka na symulowanym Galaxy A06.
+- **W grze:** wersja 1961 opublikowana 22.12 o 11:59 (kto jest w grze, musi wejść ponownie). Próba dotyku do ponownego użycia: `tools/studio/proba_dotyku_drzewka.py`.
 - **Przegląd logiki drzewka (polecenie Karola):** [[Przegląd logiki drzewka 2026-12-22]] (propozycja) i pytanie 273. W skrócie: sześć heksów statystyk daje to samo, sześć umiejętności prawie nic, brak wyborów; propozycja dziewięciu różnych heksów.
 
 ## 2026-12-22 10:25 · Claude Code u Karola (przegląd gry na telefonie: okna, HUD, walka, płynność)
