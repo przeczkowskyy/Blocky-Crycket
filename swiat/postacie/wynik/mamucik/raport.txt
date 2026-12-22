@@ -1,0 +1,54 @@
+RAPORT — mamucik
+Mamucik (Little Mammoth) — pet jajka Lodowca (Frozen Egg), styl Candy Sky; PROPOZYCJA (Paweł, 22.12.2026).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/mamucik.py · wygenerowano 22.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py mamucik
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: mamucik
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 4
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL mamucik „Mamucik” (stwor)
+  wymiary ciała: 2,27 × 3,10 × 3,85; z akcesoriami: 2,27 × 3,10 × 3,85
+  trójkąty: 13200 (siatek: 16)
+  kości (17): Root, Tulow, Glowa, Powieki, Kly, UchoL, UchoP, Traba, Traba2, Derka, LapaPrzodL, LapaTylL, LapaPrzodP, LapaTylP, Ogon, Zorza1, Zorza2
+  klipy: spoczynek 100 kl. 3,33 s pętla, chod 24 kl. 0,80 s pętla, radosc 38 kl. 1,27 s jednorazowy, wyklucie 32 kl. 1,07 s jednorazowy, popis 124 kl. 4,13 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+UWAGI PODGLĄDU
+- klip chod: Zorza1.obrot — klatka 0 ≠ klatka 24, pętla skoczy
+- klip chod: Zorza2.obrot — klatka 0 ≠ klatka 24, pętla skoczy
+- klip spoczynek: Zorza1.obrot — klatka 0 ≠ klatka 100, pętla skoczy
+- klip spoczynek: Zorza2.obrot — klatka 0 ≠ klatka 100, pętla skoczy
+
+KONTROLA EKSPORTÓW
+- mamucik.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje brak -> ZGODNE
+- mamucik__spoczynek.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-101 -> ZGODNE
+- mamucik__chod.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-25 -> ZGODNE
+- mamucik__radosc.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-39 -> ZGODNE
+- mamucik__wyklucie.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-33 -> ZGODNE
+- mamucik__popis.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-125 -> ZGODNE
+- mamucik.glb: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje chod 0-24, popis 0-124, radosc 0-38, spoczynek 0-100, wyklucie 0-32 -> ZGODNE
+
+PLIKI
+- mamucik.blend
+- mamucik.fbx
+- mamucik.glb
+- mamucik__chod.fbx
+- mamucik__popis.fbx
+- mamucik__radosc.fbx
+- mamucik__spoczynek.fbx
+- mamucik__wyklucie.fbx
+- mamucik_bohater.jpg
+- mamucik_ikona.png
+- mamucik_plansza.jpg
+- mamucik_tekstury/
+- raport.json
+- raport.txt

@@ -1,0 +1,323 @@
+{
+ "modul": "maly_narwal",
+ "modele": [
+  {
+   "id": "maly_narwal",
+   "nazwa": "MalyNarwal",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 1440,
+     "wierzcholki": 744,
+     "wymiary": [
+      1.502,
+      1.397,
+      1.99
+     ],
+     "min": [
+      -0.751,
+      0.628,
+      -1.117
+     ],
+     "max": [
+      0.751,
+      2.025,
+      0.873
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 2040,
+     "wierzcholki": 1054,
+     "wymiary": [
+      1.502,
+      1.362,
+      1.416
+     ],
+     "min": [
+      -0.751,
+      0.768,
+      -0.21
+     ],
+     "max": [
+      0.751,
+      2.13,
+      1.206
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      1.32,
+      0.495,
+      0.321
+     ],
+     "min": [
+      -0.66,
+      1.283,
+      0.58
+     ],
+     "max": [
+      0.66,
+      1.778,
+      0.901
+     ]
+    },
+    {
+     "nazwa": "Rog_Geo",
+     "kosc": "Rog",
+     "trojkaty": 1004,
+     "wierzcholki": 520,
+     "wymiary": [
+      0.392,
+      1.045,
+      0.971
+     ],
+     "min": [
+      -0.196,
+      1.721,
+      0.801
+     ],
+     "max": [
+      0.196,
+      2.766,
+      1.772
+     ]
+    },
+    {
+     "nazwa": "RekaL_Geo",
+     "kosc": "RekaL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.727,
+      0.362,
+      0.543
+     ],
+     "min": [
+      0.579,
+      0.849,
+      0.001
+     ],
+     "max": [
+      1.306,
+      1.211,
+      0.544
+     ]
+    },
+    {
+     "nazwa": "RekaP_Geo",
+     "kosc": "RekaP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.727,
+      0.362,
+      0.543
+     ],
+     "min": [
+      -1.306,
+      0.849,
+      0.001
+     ],
+     "max": [
+      -0.579,
+      1.211,
+      0.544
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 720,
+     "wierzcholki": 372,
+     "wymiary": [
+      0.942,
+      0.914,
+      1.257
+     ],
+     "min": [
+      -0.471,
+      0.881,
+      -1.833
+     ],
+     "max": [
+      0.471,
+      1.795,
+      -0.576
+     ]
+    },
+    {
+     "nazwa": "Ogon2_Geo",
+     "kosc": "Ogon2",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      1.484,
+      0.314,
+      0.76
+     ],
+     "min": [
+      -0.742,
+      1.379,
+      -2.314
+     ],
+     "max": [
+      0.742,
+      1.693,
+      -1.554
+     ]
+    },
+    {
+     "nazwa": "Banka1_Geo",
+     "kosc": "Banka1",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.286,
+      0.286,
+      0.292
+     ],
+     "min": [
+      0.817,
+      1.847,
+      -0.283
+     ],
+     "max": [
+      1.103,
+      2.133,
+      0.009
+     ]
+    },
+    {
+     "nazwa": "Banka2_Geo",
+     "kosc": "Banka2",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.216,
+      0.217,
+      0.221
+     ],
+     "min": [
+      -1.068,
+      1.637,
+      -0.562
+     ],
+     "max": [
+      -0.852,
+      1.854,
+      -0.341
+     ]
+    }
+   ],
+   "trojkaty_razem": 7244,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 16
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.612,
+    2.138,
+    4.086
+   ],
+   "wymiary_z_akcesoriami": [
+    2.612,
+    2.138,
+    4.086
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.306,
+     0.628,
+     -2.314
+    ],
+    [
+     1.306,
+     2.766,
+     1.772
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Glowa",
+    "Powieki",
+    "Rog",
+    "RekaL",
+    "RekaP",
+    "Ogon",
+    "Ogon2",
+    "Banka1",
+    "Banka2"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 96,
+     "fps": 30,
+     "sekundy": 3.2,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 24,
+     "fps": 30,
+     "sekundy": 0.8,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 36,
+     "fps": 30,
+     "sekundy": 1.2,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "popis",
+     "dlugosc": 116,
+     "fps": 30,
+     "sekundy": 3.87,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [
+  "maly_narwal: najniższy punkt na y = 0.63 — postać nie stoi na ziemi (y = 0)"
+ ],
+ "kontrola": [
+  "maly_narwal.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje brak -> ZGODNE",
+  "maly_narwal__spoczynek.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-97 -> ZGODNE",
+  "maly_narwal__chod.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-25 -> ZGODNE",
+  "maly_narwal__radosc.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-37 -> ZGODNE",
+  "maly_narwal__wyklucie.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-31 -> ZGODNE",
+  "maly_narwal__popis.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-117 -> ZGODNE",
+  "maly_narwal.glb: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje chod 0-24, popis 0-116, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE"
+ ]
+}

@@ -7,7 +7,7 @@ zrodlo: Paweł, 2026-12-22
 
 Plan szóstej krainy, po Górach. Polecenie Pawła z 22.12.2026: na razie plan i szkice, „przeciwnicy z zupełnie nowych brył i schematów”, z referencjami z internetu. Autor: agent Pawła (sesja 2 z [[Podział pracy na cztery sesje 2026-12-22]]).
 
-**Nic tu nie jest ustalone ani zbudowane.** Nazwy, liczby i wygląd to robocze pomysły. Nazwy w grze są po angielsku, obok podaję polskie robocze. Wzór dokumentu: [[Góry — plan krainy (propozycja)]].
+**Zatwierdzone (D-322, Paweł 22.12.2026):** piątka przeciwników, nazwa Brainfreeze Glacier, budowa po otwarciu Gór. **Gotowe w plikach:** klipy i efekty przeciwników, jajko i pety (§12). W Studio nie ma jeszcze nic. Reszta notatki, w tym liczby i przedmioty, to propozycja. Nazwy w grze są po angielsku, obok podaję polskie robocze. Wzór dokumentu: [[Góry — plan krainy (propozycja)]].
 
 **Szkice (z brył, bez płatnych generacji):**
 
@@ -36,7 +36,7 @@ To pomysł z życia: z topniejących lodowców Norwegii wydobyto ok. 2000 zabytk
 
 | | |
 |---|---|
-| **Nazwa w grze** | **Brainfreeze Glacier** (poleca agent: żart o bólu głowy od lodów, pasuje do Whipcream Peaks). Zapas: Popsicle Glacier, Lost & Frozen Glacier. Płytka teleportu: **GLACIER** |
+| **Nazwa w grze** | **Brainfreeze Glacier** (D-322; żart o bólu głowy od lodów, pasuje do Whipcream Peaks). Płytka teleportu: **GLACIER** |
 | **Hasło** | „Lost & Frozen” |
 | **Kolejność** | szósta kraina, po Górach (D-061). Pas zaczyna się przy bramie na końcu Gór (u 4694) |
 | **Poziomy potworów (robocze)** | strefy 85 → 103, rzadki 104, Strażnik 105 |
@@ -260,10 +260,8 @@ Okrągła kra na turkusowej wodzie, wokół pomarańczowe chorągiewki. W tle g�
 - Mamut: „WHO TURNED OFF THE ICE?!”; po walce: „*yawn* …five more centuries.”
 
 ## 10. Do decyzji
-Pytanie dla Pawła: [[Pytania otwarte]] #276.
-- **Potwory:** czy piątka zostaje.
-- **Nazwa:** Brainfreeze, Popsicle czy Lost & Frozen Glacier.
-- **Termin:** po otwarciu Gór czy od razu.
+Potwory, nazwa i termin są rozstrzygnięte (D-322, pytanie 276). Zostało:
+- **Wygląd jajka i petów:** ocena Pawła, raport w panelu z 22.12.2026.
 - **Później, przed liczeniem walk:** pękający pancerz mamuta jako prawdziwa reguła czy sam wygląd; poziomy 85–105 i Lv 51–60 razem z D-280.
 
 ## 11. Kolejność prac i koszt (szacunek)
@@ -271,17 +269,44 @@ Pytanie dla Pawła: [[Pytania otwarte]] #276.
 
 | Etap | Co powstaje |
 |---|---|
-| 1. Ocena planu | poprawki szkiców |
-| 2. Potwory | modele do gry, klipy, efekty; najpierw mamut |
+| 1. Ocena planu | ✅ 22.12.2026 (D-322) |
+| 2. Potwory | ✅ w plikach: modele, 48 klipów, 12 efektów. Zostało: siatki i wgranie |
 | 3. Pas | generator, kontrola, przycinarka (w porozumieniu z Karolem) |
-| 4. Jajko, pety, klucz | modele, klipy, scenki |
-| 5. Liczby | dane walki i kalkulator D-069 |
+| 4. Jajko, pety, klucz | ✅ w plikach: jajko, scenka, 5 petów. Zostało: klucz |
+| 5. Liczby | robocze dane walki są (§12); balans po Górach |
 | 6. Ikony i ok. 95 modeli przedmiotów | największa część pracy |
 | 7. Arena, warstwa gry, próby w Play | otwarcie krainy |
 
 **Nowe rzeczy, których nie było w Górach:** przeciwnik z trzech ciał, pływanie pod lodem i ewentualne progi życia. Na nie trzeba doliczyć próby. Każde wgranie siatek i ikon wymaga osobnego „tak” Pawła.
 
-## 12. Źródła
+## 12. Gotowe w plikach (22.12.2026)
+Polecenie Pawła z 22.12: „animacje ruchu walki jak i umiejętności (…) jajo lodowca oraz pety tego biomu, żeby wszystko było gotowe pod przyszłą budowę w studio”. Nic nie zostało wgrane do Roblox ani wpięte w grę.
+
+**Przeciwnicy** (`swiat/lodowiec_potwory/`): każdy ma klipy stania, ruchu, ataku, trafienia, wiwatu i upadku oraz osobny klip na umiejętność.
+
+| Przeciwnik | Umiejętności i co widać |
+|---|---|
+| Zgraja | **Bowling:** trzy kule wpadają w kota jak w kręgle · **Totem:** wieża z kul |
+| Zorzoskop | **Cold Flash:** błysk aparatu i lecąca klisza · **Aurora Veil:** kurtyna zorzy dookoła |
+| Głazomłot | **Topple:** pada jak młot, lód pęka · **Tuck In:** kamienne płyty wokół nogi |
+| Narwal | **Breach:** wyskok spod lodu · **Brine Spout:** łuk solanki |
+| Mamut | **Tusk Quake:** pęknięcie lodu biegnie do kota · **Deep Breath:** zamieć z trąby, kot na chwilę zmienia się w bałwana · **Refreeze:** lód odrasta · **Ice breaks:** lód na grzbiecie pęka |
+
+Koszt: na szczycie najwyżej ok. 100 brył naraz (granica 130).
+
+**Robocza siła** (wygrane trzech klas wzorcowych, 200 walk): Zgraja 63–70%, Zorzoskop 54–56%, Głazomłot 13–34%, Narwal 16–26%, Mamut 11–22%. To podobny układ jak w Górach. Walka z mamutem trwa 37–53 s, z Kamiennym Pasterzem 22–30 s; do skrócenia przy balansie.
+
+**Jajko i pety** (`swiat/jajka_candy/`, `swiat/postacie/pety_lodowca_candy.py`, `swiat/lodowiec_pety/`): jajko w kostce lodu, film wyklucia i pięć petów z §6. Wspólny znak petów to pomarańczowa zguba: metka, gogle, koło ratunkowe, obręcz, derka. Narwal i mamucik mają efekty popisu: **Bubble Breach** (przerębel, bańka, krople) i **Aurora Call** (zorza za plecami, kry z ziemi). Robocza cena jajka: 5600 Rybek.
+
+**Kolejność przy budowie:**
+1. Siatki FBX przeciwników i petów, wgranie po „tak” Pawła.
+2. Przeciwnicy: `do_gry/EfektyLodowca.luau` i `do_gry/walka.py` wpiąć tak jak w Górach (`swiat/gory_potwory/do_gry/`).
+3. Pety: `python -B swiat/lodowiec_pety/zloz.py --wpisz` dopisuje pety, jajko i efekty do pakietu petów. Od tej chwili gra je widzi, więc nie wcześniej.
+4. Próba w Play: kolory w świetle gry, cząsteczki, telefon.
+
+**Nie sprawdzone:** Play, telefon, cząsteczki i słup światła (podgląd z Blendera ich nie pokazuje).
+
+## 13. Źródła
 1. [Smithsonian: 2000 zabytków z topniejących lodowców Norwegii](https://www.smithsonianmag.com/smart-news/2000-artifacts-pulled-edge-norways-melting-glaciers-180967949/)
 2. [Smithsonian: lodowce oddają to, co połknęły](https://www.smithsonianmag.com/smart-news/glaciers-retreat-they-give-mummies-and-artifacts-they-swallowed-180955399/)
 3. [Smithsonian: skąd różowy śnieg](https://www.smithsonianmag.com/smart-news/why-some-western-snow-is-turning-pink-180981395/)
@@ -293,4 +318,4 @@ Pytanie dla Pawła: [[Pytania otwarte]] #276.
 ## Powiązane
 - [[Biomy — zarys siedmiu kolejnych]] · [[Góry — plan krainy (propozycja)]] · [[Pustynia — plan krainy (propozycja)]]
 - [[Walka — umiejętności, efekty i przeciwnicy (zestawienie)]] · [[Pety]] · [[Pytania otwarte]] · [[Zadania]]
-- [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-114, D-214, D-280)
+- [[Rejestr decyzji]] (D-061, D-069, D-075, D-076, D-077, D-114, D-214, D-280, D-322)

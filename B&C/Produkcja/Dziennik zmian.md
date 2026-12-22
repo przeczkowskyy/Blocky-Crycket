@@ -15,6 +15,15 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Bez publikacji:** w Studio trwają zmiany sesji Pawła. Jedna próba Play (18:46) nałożyła się na próbę Pawła na drugim komputerze; w miejscu gry nic wtedy nie było zmieniane.
 - **Pliki:** `swiat/las_potwory/zrodla/`, `swiat/teleport_chmury/zrodla/KlientPortalu.client.luau`.
 
+## 2026-12-22 18:55 · Claude Code u Pawła (Lodowiec: klipy, efekty, jajko i pety w plikach)
+- **Decyzja Pawła (22.12, czat), D-322:** „piątka zostaje, nazwa Brainfreeze Glacier, budowa po otwarciu Gór”. Rozstrzyga pytanie 276.
+- **Polecenie Pawła:** klipy ruchu i walki, efekty umiejętności, jajko i pety, „żeby wszystko było gotowe pod przyszłą budowę w studio”. Wszystko jest w plikach: nic nie wgrano do Roblox i nic nie wpięto w grę.
+- **Przeciwnicy:** 48 klipów i 12 efektów umiejętności, robocze liczby walki w układzie podobnym do Gór. Walka z mamutem jest za długa (37–53 s), do skrócenia przy balansie.
+- **Jajko Frozen Egg:** jajko w kostce lodu ze zgubami i film wyklucia. **Pety:** Moss Mouse, Slip Penguin, Walrus Pup, Narwhal Calf, Little Mammoth, każdy z pięcioma klipami; narwal i mamucik mają efekty popisu.
+- **Sprawdzone bez Studia:** testy efektów na prawdziwym kodzie Luau (koszt, sprzątanie, unik, trzy tempa). **Nie sprawdzone:** Play, telefon, cząsteczki.
+- **Lista kroków budowy:** [[Lodowiec — plan krainy (propozycja)]] §12.
+- **Pliki:** `swiat/lodowiec_potwory/`, `swiat/lodowiec_pety/`, `swiat/jajka_candy/*lodowiec*`, `swiat/postacie/pety_lodowca_candy.py`; małe dopiski we wspólnych `swiat/jajka_candy/film.py` i `swiat/postacie/przebudowa_pawla.py`.
+
 ## 2026-12-22 18:40 · Claude Code u Pawła (UI: obrysy kart podpowiedzi i błędy okien)
 - **Polecenie Pawła (22.12, czat):** obrysy także na kartach podpowiedzi i wyłapanie błędów UI. Sesja 4 z [[Podział pracy na cztery sesje 2026-12-22]].
 - **Karty podpowiedzi** (przedmiot, heks, umiejętność, statystyka), wiersze tablicy questów i pola szuflady questów mają ciemny obrys.

@@ -1,0 +1,458 @@
+{
+ "modul": "mamucik",
+ "modele": [
+  {
+   "id": "mamucik",
+   "nazwa": "Mamucik",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 1200,
+     "wierzcholki": 620,
+     "wymiary": [
+      2.01,
+      1.839,
+      1.997
+     ],
+     "min": [
+      -1.005,
+      0.441,
+      -1.46
+     ],
+     "max": [
+      1.005,
+      2.28,
+      0.537
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 2280,
+     "wierzcholki": 1178,
+     "wymiary": [
+      1.764,
+      1.989,
+      1.57
+     ],
+     "min": [
+      -0.882,
+      1.111,
+      -0.287
+     ],
+     "max": [
+      0.882,
+      3.1,
+      1.283
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      1.43,
+      0.546,
+      0.352
+     ],
+     "min": [
+      -0.715,
+      1.835,
+      0.599
+     ],
+     "max": [
+      0.715,
+      2.381,
+      0.951
+     ]
+    },
+    {
+     "nazwa": "Kly_Geo",
+     "kosc": "Kly",
+     "trojkaty": 2640,
+     "wierzcholki": 1364,
+     "wymiary": [
+      1.394,
+      0.613,
+      1.297
+     ],
+     "min": [
+      -0.697,
+      1.047,
+      0.832
+     ],
+     "max": [
+      0.697,
+      1.66,
+      2.129
+     ]
+    },
+    {
+     "nazwa": "UchoL_Geo",
+     "kosc": "UchoL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.391,
+      0.774,
+      0.647
+     ],
+     "min": [
+      0.745,
+      1.529,
+      -0.036
+     ],
+     "max": [
+      1.136,
+      2.303,
+      0.611
+     ]
+    },
+    {
+     "nazwa": "UchoP_Geo",
+     "kosc": "UchoP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.391,
+      0.774,
+      0.647
+     ],
+     "min": [
+      -1.136,
+      1.529,
+      -0.036
+     ],
+     "max": [
+      -0.745,
+      2.303,
+      0.611
+     ]
+    },
+    {
+     "nazwa": "Traba_Geo",
+     "kosc": "Traba",
+     "trojkaty": 360,
+     "wierzcholki": 186,
+     "wymiary": [
+      0.556,
+      0.953,
+      0.742
+     ],
+     "min": [
+      -0.278,
+      1.069,
+      0.872
+     ],
+     "max": [
+      0.278,
+      2.022,
+      1.614
+     ]
+    },
+    {
+     "nazwa": "Traba2_Geo",
+     "kosc": "Traba2",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.39,
+      0.743,
+      0.828
+     ],
+     "min": [
+      -0.195,
+      0.506,
+      1.261
+     ],
+     "max": [
+      0.195,
+      1.249,
+      2.089
+     ]
+    },
+    {
+     "nazwa": "Derka_Geo",
+     "kosc": "Derka",
+     "trojkaty": 1320,
+     "wierzcholki": 682,
+     "wymiary": [
+      1.924,
+      1.525,
+      1.035
+     ],
+     "min": [
+      -0.962,
+      0.548,
+      -1.112
+     ],
+     "max": [
+      0.962,
+      2.073,
+      -0.077
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodL_Geo",
+     "kosc": "LapaPrzodL",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.67,
+      0.92,
+      0.728
+     ],
+     "min": [
+      0.144,
+      0.0,
+      -0.153
+     ],
+     "max": [
+      0.814,
+      0.92,
+      0.575
+     ]
+    },
+    {
+     "nazwa": "LapaTylL_Geo",
+     "kosc": "LapaTylL",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.67,
+      0.92,
+      0.728
+     ],
+     "min": [
+      0.144,
+      0.0,
+      -1.303
+     ],
+     "max": [
+      0.814,
+      0.92,
+      -0.575
+     ]
+    },
+    {
+     "nazwa": "LapaPrzodP_Geo",
+     "kosc": "LapaPrzodP",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.67,
+      0.92,
+      0.728
+     ],
+     "min": [
+      -0.814,
+      0.0,
+      -0.153
+     ],
+     "max": [
+      -0.144,
+      0.92,
+      0.575
+     ]
+    },
+    {
+     "nazwa": "LapaTylP_Geo",
+     "kosc": "LapaTylP",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.67,
+      0.92,
+      0.728
+     ],
+     "min": [
+      -0.814,
+      0.0,
+      -1.303
+     ],
+     "max": [
+      -0.144,
+      0.92,
+      -0.575
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.306,
+      0.752,
+      0.433
+     ],
+     "min": [
+      -0.153,
+      0.699,
+      -1.725
+     ],
+     "max": [
+      0.153,
+      1.451,
+      -1.292
+     ]
+    },
+    {
+     "nazwa": "Zorza1_Geo",
+     "kosc": "Zorza1",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.305,
+      0.437,
+      1.14
+     ],
+     "min": [
+      0.768,
+      2.579,
+      -0.8
+     ],
+     "max": [
+      1.073,
+      3.016,
+      0.34
+     ]
+    },
+    {
+     "nazwa": "Zorza2_Geo",
+     "kosc": "Zorza2",
+     "trojkaty": 600,
+     "wierzcholki": 310,
+     "wymiary": [
+      0.305,
+      0.437,
+      1.14
+     ],
+     "min": [
+      -1.073,
+      2.311,
+      -0.8
+     ],
+     "max": [
+      -0.768,
+      2.748,
+      0.34
+     ]
+    }
+   ],
+   "trojkaty_razem": 13200,
+   "tekstury": {
+    "rozmiar_px": 64,
+    "kolory_materialy": 19
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    2.272,
+    3.1,
+    3.854
+   ],
+   "wymiary_z_akcesoriami": [
+    2.272,
+    3.1,
+    3.854
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -1.136,
+     0.0,
+     -1.725
+    ],
+    [
+     1.136,
+     3.1,
+     2.129
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Glowa",
+    "Powieki",
+    "Kly",
+    "UchoL",
+    "UchoP",
+    "Traba",
+    "Traba2",
+    "Derka",
+    "LapaPrzodL",
+    "LapaTylL",
+    "LapaPrzodP",
+    "LapaTylP",
+    "Ogon",
+    "Zorza1",
+    "Zorza2"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 100,
+     "fps": 30,
+     "sekundy": 3.33,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 24,
+     "fps": 30,
+     "sekundy": 0.8,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 38,
+     "fps": 30,
+     "sekundy": 1.27,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 32,
+     "fps": 30,
+     "sekundy": 1.07,
+     "petla": false
+    },
+    {
+     "n": "popis",
+     "dlugosc": 124,
+     "fps": 30,
+     "sekundy": 4.13,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [
+  "klip chod: Zorza1.obrot — klatka 0 ≠ klatka 24, pętla skoczy",
+  "klip chod: Zorza2.obrot — klatka 0 ≠ klatka 24, pętla skoczy",
+  "klip spoczynek: Zorza1.obrot — klatka 0 ≠ klatka 100, pętla skoczy",
+  "klip spoczynek: Zorza2.obrot — klatka 0 ≠ klatka 100, pętla skoczy"
+ ],
+ "kontrola": [
+  "mamucik.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje brak -> ZGODNE",
+  "mamucik__spoczynek.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-101 -> ZGODNE",
+  "mamucik__chod.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-25 -> ZGODNE",
+  "mamucik__radosc.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-39 -> ZGODNE",
+  "mamucik__wyklucie.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-33 -> ZGODNE",
+  "mamucik__popis.fbx: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje mamucik|Scene 1-125 -> ZGODNE",
+  "mamucik.glb: siatki 18, kości 17, trójkąty 13224, wzrost 3.10 st., akcje chod 0-24, popis 0-124, radosc 0-38, spoczynek 0-100, wyklucie 0-32 -> ZGODNE"
+ ]
+}

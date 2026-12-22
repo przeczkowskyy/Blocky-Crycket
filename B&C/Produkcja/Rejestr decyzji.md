@@ -2235,3 +2235,11 @@ Gra: bc
 - **Po co:** testerzy przeszli grę w 1–1,5 h. W symulacji pospieszny gracz ma dziś trzy krainy w 4,6 h, z progiem w 6,2 h (cel z D-280: ok. 6 h).
 - **Liczby są robocze**, w jednej tabeli (`swiat/las_potwory/zrodla/Stale.luau`, `PROG_KRAIN`); `PROG_WLACZONY = false` wyłącza całość.
 - Rozstrzyga [[Pytania otwarte]] #253, wariant (a).
+
+### D-322 Lodowiec: piątka przeciwników, nazwa Brainfreeze Glacier, budowa po otwarciu Gór
+✅ zatwierdzona · gra / świat · 2026-12-22 · źródło: Paweł na czacie z agentem 22.12: „piątka zostaje, nazwa Brainfreeze Glacier, budowa po otwarciu Gór” · zdecydował: Paweł 2026-12-22
+Gra: bc
+- **Przeciwnicy:** Mossball Pack, Auroscope, Slabhammer, Drillhorn Narwhal (rzadki), Frosttusk Mammoth (Strażnik).
+- **Nazwa krainy:** Brainfreeze Glacier.
+- **Budowa w Studio** po otwarciu Gór. Wcześniej, w plikach: klipy i efekty potworów, jajko i pety (polecenie Pawła z tego samego dnia: „żeby wszystko było gotowe pod przyszłą budowę w studio”).
+- **Dalej robocze:** poziomy, liczby walki, przedmioty, klucz i arena. Plan: [[Lodowiec — plan krainy (propozycja)]]. Rozstrzyga [[Pytania otwarte]] #276.

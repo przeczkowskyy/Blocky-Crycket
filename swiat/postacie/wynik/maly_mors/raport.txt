@@ -1,0 +1,48 @@
+RAPORT — maly_mors
+Mały Mors (Walrus Pup) — pet jajka Lodowca (Frozen Egg), styl Candy Sky; PROPOZYCJA (Paweł, 22.12.2026).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/maly_mors.py · wygenerowano 22.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py maly_mors
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: maly_mors
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 0
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL maly_mors „MalyMors” (stwor)
+  wymiary ciała: 2,75 × 2,45 × 3,51; z akcesoriami: 2,75 × 2,45 × 3,51
+  trójkąty: 10080 (siatek: 7)
+  kości (8): Root, Tulow, Glowa, Powieki, Kolo, RekaL, RekaP, Ogon
+  klipy: spoczynek 100 kl. 3,33 s pętla, chod 24 kl. 0,80 s pętla, radosc 38 kl. 1,27 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, psota 110 kl. 3,67 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+KONTROLA EKSPORTÓW
+- maly_mors.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje brak -> ZGODNE
+- maly_mors__spoczynek.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-101 -> ZGODNE
+- maly_mors__chod.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-25 -> ZGODNE
+- maly_mors__radosc.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-39 -> ZGODNE
+- maly_mors__wyklucie.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-31 -> ZGODNE
+- maly_mors__psota.fbx: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje maly_mors|Scene 1-111 -> ZGODNE
+- maly_mors.glb: siatki 9, kości 8, trójkąty 10104, wzrost 2.45 st., akcje chod 0-24, psota 0-110, radosc 0-38, spoczynek 0-100, wyklucie 0-30 -> ZGODNE
+
+PLIKI
+- maly_mors.blend
+- maly_mors.fbx
+- maly_mors.glb
+- maly_mors__chod.fbx
+- maly_mors__psota.fbx
+- maly_mors__radosc.fbx
+- maly_mors__spoczynek.fbx
+- maly_mors__wyklucie.fbx
+- maly_mors_bohater.jpg
+- maly_mors_ikona.png
+- maly_mors_plansza.jpg
+- maly_mors_tekstury/
+- raport.json
+- raport.txt

@@ -63,4 +63,11 @@ def zbuduj():
         p.rura("Trzon", [(0, -0.2, -6.3), (0, 1.5, -6.6), (0, 2.7, -7.0)], [0.85, 0.55, 0.4], "skora", "zwykly", segm=10, gest=2)
         for zn in (1, -1):
             p.rura("Pletwa ogonowa", [(0, 2.6, -7.0), (zn * 1.1, 3.25, -7.1), (zn * 2.0, 3.0, -7.3)], [0.42, 0.5, 0.12], "skora_ciemna", "zwykly", segm=8, gest=3)
+    p.zaczep_w("RootAttachment", "Kra", (0, 0, 0))
+    p.zaczep_w("GlowaAttachment", "Glowa", (0, 5.4, 3.0))
+    p.zaczep_w("PiersAttachment", "Cialo", (0, 3.2, 1.2))
+    p.zaczep_w("PociskAttachment", "Glowa", (0, 4.95, 3.2))
+    p.zaczep_w("RogAttachment", "Rog", (0, 8.45, 7.0))
+    from swiat.lodowiec_potwory.klipy import narwal_wiertlorog as kl
+    kl.dodaj(p)
     return p

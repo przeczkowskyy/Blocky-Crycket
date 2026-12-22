@@ -1,0 +1,51 @@
+RAPORT — mszysta_myszka
+Mszysta Myszka (Moss Mouse) — pet jajka Lodowca (Frozen Egg), styl Candy Sky; PROPOZYCJA (Paweł, 22.12.2026).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/mszysta_myszka.py · wygenerowano 22.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py mszysta_myszka
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: mszysta_myszka
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 1
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL mszysta_myszka „MszystaMyszka” (stwor)
+  wymiary ciała: 1,88 × 2,09 × 2,14; z akcesoriami: 1,88 × 2,09 × 2,14
+  trójkąty: 9492 (siatek: 9)
+  kości (10): Root, Tulow, Powieki, UchoL, RekaL, NogaL, UchoP, RekaP, NogaP, Ogon
+  klipy: spoczynek 90 kl. 3,00 s pętla, chod 20 kl. 0,67 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, psota 110 kl. 3,67 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+UWAGI PODGLĄDU
+- klip chod: Tulow.obrot — klatka 0 ≠ klatka 20, pętla skoczy
+
+KONTROLA EKSPORTÓW
+- mszysta_myszka.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje brak -> ZGODNE
+- mszysta_myszka__spoczynek.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-91 -> ZGODNE
+- mszysta_myszka__chod.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-21 -> ZGODNE
+- mszysta_myszka__radosc.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-37 -> ZGODNE
+- mszysta_myszka__wyklucie.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-31 -> ZGODNE
+- mszysta_myszka__psota.fbx: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje mszysta_myszka|Scene 1-111 -> ZGODNE
+- mszysta_myszka.glb: siatki 11, kości 10, trójkąty 9516, wzrost 2.09 st., akcje chod 0-20, psota 0-110, radosc 0-36, spoczynek 0-90, wyklucie 0-30 -> ZGODNE
+
+PLIKI
+- mszysta_myszka.blend
+- mszysta_myszka.fbx
+- mszysta_myszka.glb
+- mszysta_myszka__chod.fbx
+- mszysta_myszka__psota.fbx
+- mszysta_myszka__radosc.fbx
+- mszysta_myszka__spoczynek.fbx
+- mszysta_myszka__wyklucie.fbx
+- mszysta_myszka_bohater.jpg
+- mszysta_myszka_ikona.png
+- mszysta_myszka_plansza.jpg
+- mszysta_myszka_tekstury/
+- raport.json
+- raport.txt

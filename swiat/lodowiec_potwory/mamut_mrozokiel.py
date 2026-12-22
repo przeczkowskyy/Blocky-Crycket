@@ -9,6 +9,7 @@ from swiat.lodowiec_potwory.lod import LOD, bryla, sopel, znacznik, zorza
 from swiat.pustynia_potwory.ksztalty import STRONY, Stwor, lu, na_el
 
 ID, NAZWA = "mamut_mrozokiel", "Frosttusk Mammoth"
+MRUG = 1.5                                                    # droga powieki (kość Powieki, oś Z)
 PRZOD = ((0, 7.9, 0.4), (7.4, 8.4, 6.8))                      # łopatki
 ZAD = ((0, 6.7, -5.0), (6.6, 6.8, 7.0))                       # zad, niżej niż łopatki
 
@@ -24,7 +25,7 @@ def fredzle(p, el, wzn, azy, wys, szer, i0=0):
 
 
 def noga(p, x, z, gora, r, zn):
-    p.rura("Noga", [(zn * x, gora, z), (zn * (x + 0.1), 3.0, z + 0.2), (zn * (x + 0.1), 0.75, z + 0.3)], [r * 1.25, r, r * 0.97], "futro_ciemne", "matowy", segm=10, gest=2)
+    p.rura("Noga", [(zn * x, gora, z), (zn * (x + 0.1), 3.0, z + 0.2), (zn * (x + 0.1), 0.65 + r * 0.97, z + 0.3)], [r * 1.25, r, r * 0.97], "futro_ciemne", "matowy", segm=10, gest=2)
     p.toczony("Stopa", (zn * (x + 0.1), 0, z + 0.35), [(0, 0), (r * 1.17, 0), (r * 1.17, 0.5), (r, 0.95), (0, 0.95)], "kamien_ciemny", "matowy", segm=12)
     for k in range(3):
         p.kula("Paznokiec", (zn * (x + 0.1) + 0.8 * (k - 1), 0.4, z + 0.35 + r * 1.08 - 0.2 * abs(k - 1)), (0.7, 0.7, 0.4), "kiel_ciemny", "matowy", segm=8)
@@ -40,6 +41,7 @@ def zbuduj():
     p.kosc("Glowa", "Cialo", (0, 9.4, 2.8), dl=1.2)
     p.kosc("Traba1", "Glowa", (0, 8.4, 5.6), dl=1.0)
     p.kosc("Traba2", "Traba1", (0, 4.6, 6.6), dl=1.0)
+    p.kosc("Powieki", "Glowa", (0, 10.15, 5.0), dl=0.5)
     for s, zn in STRONY:
         p.kosc("NogaP" + s, "Cialo", lu((2.4, 5.4, 1.5), zn), dl=1.5)
         p.kosc("NogaT" + s, "Zad", lu((2.2, 5.0, -6.0), zn), dl=1.5)
@@ -99,6 +101,9 @@ def zbuduj():
             p.kula("Policzek", (zn * 1.55, 8.4, 4.9), (2.0, 2.1, 1.8), "futro", "matowy", segm=10)
             for k in range(2):
                 sopel(p, "Sopel", (zn * (2.0 + 0.5 * k), 7.7 + 0.35 * k, 4.6 - 0.5 * k), 0.4, 1.3 - 0.35 * k)
+    with p.model("Powieki"):                                              # schowane w głowie, klip wysuwa je o MRUG w przód
+        for zn in (1, -1):
+            p.kula("Powieka", (zn * 1.72, 10.12, 5.98 - MRUG), (1.75, 1.7, 0.7), "futro_ciemne", "matowy", rot=(-4, zn * 28, 0), segm=12, dokladnie=True)
     with p.model("Traba1"):
         p.rura("Traba", [(0, 9.5, 5.4), (0, 7.5, 6.5), (0, 5.4, 6.8), (0, 3.6, 6.7)], [1.2, 1.0, 0.84, 0.7], "futro_jasne", "matowy", segm=10, gest=3)
         for y, z, r in ((8.3, 6.15, 1.12), (7.2, 6.6, 1.0), (6.1, 6.8, 0.92), (5.0, 6.8, 0.84)):
@@ -106,4 +111,12 @@ def zbuduj():
     with p.model("Traba2"):
         p.rura("Traba koniec", [(0, 3.8, 6.7), (0, 2.3, 6.9), (0, 1.5, 7.8), (0, 1.9, 8.8)], [0.7, 0.6, 0.52, 0.5], "futro_jasne", "matowy", segm=10, gest=3)
         p.kula("Nozdrza", (0, 2.02, 9.18), (0.8, 0.75, 0.3), "mrok", "matowy", rot=(-20, 0, 0), segm=8)
+    p.zaczep_w("RootAttachment", "Cialo", (0, 0, 0))
+    p.zaczep_w("GlowaAttachment", "Glowa", (0, 10.2, 6.2))
+    p.zaczep_w("PiersAttachment", "Cialo", (0, 7.0, 3.6))
+    p.zaczep_w("KielAttachment", "KielP", (-1.8, 6.4, 12.1))
+    p.zaczep_w("TrabaAttachment", "Traba2", (0, 2.05, 9.3))           # stąd idzie zamieć; tu na końcu wisi klucz
+    p.zaczep_w("GrzbietAttachment", "Grzebien1", (0, 13.5, 0))
+    from swiat.lodowiec_potwory.klipy import mamut_mrozokiel as kl
+    kl.dodaj(p)
     return p

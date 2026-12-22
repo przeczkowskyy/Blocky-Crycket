@@ -18,6 +18,7 @@ def zbuduj():
     p.kosc("Noga", "Root", (0, 0.5, 0), dl=1.0)
     p.kosc("Szyja", "Noga", (0, 2.2, 0), dl=1.0)
     p.kosc("Plyta", "Szyja", (0, 4.4, 0), dl=1.0)
+    p.kosc("Choragiewka", "Plyta", (1.5, 6.4, -0.4), dl=0.8)
     with p.model("Noga"):
         bryla(p, "Stopa", (0, 0, 0), (3.5, 0.95, 3.3), "lod_ciemny", 3, 7, skos=0.1, zwez=0.8)
         p.toczony("Noga", (0, 0.6, 0), [(0, 0), (1.35, 0), (0.98, 0.7), (0.8, 1.5), (0.86, 1.9), (0, 1.9)], "lod", "polysk", segm=9)
@@ -38,9 +39,16 @@ def zbuduj():
         for i, (a, dl) in enumerate(((-52, 1.0), (-34, 0.6), (38, 0.75), (55, 1.2), (118, 0.8), (-125, 0.9))):
             x, z = 3.15 * math.sin(math.radians(a)), 2.35 * math.cos(math.radians(a))
             sopel(p, "Sopel", (x, 4.65 + 0.07 * x, z), 0.36, dl)
+    with p.model("Choragiewka"):
         lina(p, "Tyczka", (1.5, 6.0, -0.4), (1.9, 8.6, -0.6), 0.08, "drewno")
         with p.uklad(pos=(1.88, 8.1, -0.6), obrot=(0, 25, -6)):            # chorągiewka wyprawy
             p.loft("Choragiewka", [[(0, -0.5, -0.05), (0, 0.5, -0.05), (0, 0.5, 0.05), (0, -0.5, 0.05)],
                                    [(0.8, -0.2, 0.12), (0.8, 0.42, 0.12), (0.8, 0.42, 0.22), (0.8, -0.2, 0.22)],
                                    [(1.6, 0.05, -0.05), (1.6, 0.15, -0.05), (1.6, 0.15, 0.05), (1.6, 0.05, 0.05)]], "pom")
+    p.zaczep_w("RootAttachment", "Noga", (0, 0, 0))
+    p.zaczep_w("GlowaAttachment", "Szyja", (0, 3.9, 1.8))
+    p.zaczep_w("PiersAttachment", "Szyja", (0, 3.0, 1.4))
+    p.zaczep_w("PlytaAttachment", "Plyta", (0, 5.2, 2.9))
+    from swiat.lodowiec_potwory.klipy import glazomlot as kl
+    kl.dodaj(p)
     return p

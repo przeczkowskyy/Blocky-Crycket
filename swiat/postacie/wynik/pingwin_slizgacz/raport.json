@@ -1,0 +1,299 @@
+{
+ "modul": "pingwin_slizgacz",
+ "modele": [
+  {
+   "id": "pingwin_slizgacz",
+   "nazwa": "PingwinSlizgacz",
+   "rodzaj": "postac",
+   "siatki": [
+    {
+     "nazwa": "Tulow_Geo",
+     "kosc": "Tulow",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      1.298,
+      1.668,
+      1.243
+     ],
+     "min": [
+      -0.649,
+      0.093,
+      -0.587
+     ],
+     "max": [
+      0.649,
+      1.761,
+      0.656
+     ]
+    },
+    {
+     "nazwa": "Glowa_Geo",
+     "kosc": "Glowa",
+     "trojkaty": 2280,
+     "wierzcholki": 1178,
+     "wymiary": [
+      1.204,
+      1.291,
+      1.305
+     ],
+     "min": [
+      -0.602,
+      1.143,
+      -0.448
+     ],
+     "max": [
+      0.602,
+      2.434,
+      0.857
+     ]
+    },
+    {
+     "nazwa": "Powieki_Geo",
+     "kosc": "Powieki",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      0.888,
+      0.401,
+      0.228
+     ],
+     "min": [
+      -0.444,
+      1.434,
+      0.216
+     ],
+     "max": [
+      0.444,
+      1.835,
+      0.444
+     ]
+    },
+    {
+     "nazwa": "Gogle_Geo",
+     "kosc": "Gogle",
+     "trojkaty": 764,
+     "wierzcholki": 396,
+     "wymiary": [
+      1.15,
+      0.51,
+      1.098
+     ],
+     "min": [
+      -0.575,
+      1.659,
+      -0.467
+     ],
+     "max": [
+      0.575,
+      2.169,
+      0.631
+     ]
+    },
+    {
+     "nazwa": "RekaL_Geo",
+     "kosc": "RekaL",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.315,
+      0.899,
+      0.478
+     ],
+     "min": [
+      0.516,
+      0.508,
+      -0.239
+     ],
+     "max": [
+      0.831,
+      1.407,
+      0.239
+     ]
+    },
+    {
+     "nazwa": "NogaL_Geo",
+     "kosc": "NogaL",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      0.448,
+      0.154,
+      0.649
+     ],
+     "min": [
+      0.085,
+      0.0,
+      -0.062
+     ],
+     "max": [
+      0.533,
+      0.154,
+      0.587
+     ]
+    },
+    {
+     "nazwa": "RekaP_Geo",
+     "kosc": "RekaP",
+     "trojkaty": 240,
+     "wierzcholki": 124,
+     "wymiary": [
+      0.315,
+      0.899,
+      0.478
+     ],
+     "min": [
+      -0.831,
+      0.508,
+      -0.239
+     ],
+     "max": [
+      -0.516,
+      1.407,
+      0.239
+     ]
+    },
+    {
+     "nazwa": "NogaP_Geo",
+     "kosc": "NogaP",
+     "trojkaty": 480,
+     "wierzcholki": 248,
+     "wymiary": [
+      0.448,
+      0.154,
+      0.649
+     ],
+     "min": [
+      -0.533,
+      0.0,
+      -0.062
+     ],
+     "max": [
+      -0.085,
+      0.154,
+      0.587
+     ]
+    },
+    {
+     "nazwa": "Ogon_Geo",
+     "kosc": "Ogon",
+     "trojkaty": 120,
+     "wierzcholki": 62,
+     "wymiary": [
+      0.464,
+      0.241,
+      0.423
+     ],
+     "min": [
+      -0.232,
+      0.173,
+      -0.829
+     ],
+     "max": [
+      0.232,
+      0.414,
+      -0.406
+     ]
+    }
+   ],
+   "trojkaty_razem": 5324,
+   "tekstury": {
+    "rozmiar_px": 32,
+    "kolory_materialy": 13
+   },
+   "typ": "stwor",
+   "skala": 1.0,
+   "wymiary_ciala": [
+    1.662,
+    2.434,
+    1.686
+   ],
+   "wymiary_z_akcesoriami": [
+    1.662,
+    2.434,
+    1.686
+   ],
+   "zakres_z_akcesoriami": [
+    [
+     -0.831,
+     0.0,
+     -0.829
+    ],
+    [
+     0.831,
+     2.434,
+     0.857
+    ]
+   ],
+   "kosci": [
+    "Root",
+    "Tulow",
+    "Glowa",
+    "Powieki",
+    "Gogle",
+    "RekaL",
+    "NogaL",
+    "RekaP",
+    "NogaP",
+    "Ogon"
+   ],
+   "zaczepy": [
+    "RootAttachment",
+    "GlowaAttachment"
+   ],
+   "znaczniki_att": [
+    "Root_Att",
+    "Glowa_Att"
+   ],
+   "klipy": [
+    {
+     "n": "spoczynek",
+     "dlugosc": 96,
+     "fps": 30,
+     "sekundy": 3.2,
+     "petla": true
+    },
+    {
+     "n": "chod",
+     "dlugosc": 24,
+     "fps": 30,
+     "sekundy": 0.8,
+     "petla": true
+    },
+    {
+     "n": "radosc",
+     "dlugosc": 36,
+     "fps": 30,
+     "sekundy": 1.2,
+     "petla": false
+    },
+    {
+     "n": "wyklucie",
+     "dlugosc": 30,
+     "fps": 30,
+     "sekundy": 1.0,
+     "petla": false
+    },
+    {
+     "n": "psota",
+     "dlugosc": 116,
+     "fps": 30,
+     "sekundy": 3.87,
+     "petla": false
+    }
+   ],
+   "akcesoria": [],
+   "ostrzezenia": []
+  }
+ ],
+ "uwagi_podgladu": [],
+ "kontrola": [
+  "pingwin_slizgacz.fbx: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje brak -> ZGODNE",
+  "pingwin_slizgacz__spoczynek.fbx: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje pingwin_slizgacz|Scene 1-97 -> ZGODNE",
+  "pingwin_slizgacz__chod.fbx: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje pingwin_slizgacz|Scene 1-25 -> ZGODNE",
+  "pingwin_slizgacz__radosc.fbx: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje pingwin_slizgacz|Scene 1-37 -> ZGODNE",
+  "pingwin_slizgacz__wyklucie.fbx: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje pingwin_slizgacz|Scene 1-31 -> ZGODNE",
+  "pingwin_slizgacz__psota.fbx: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje pingwin_slizgacz|Scene 1-117 -> ZGODNE",
+  "pingwin_slizgacz.glb: siatki 11, kości 10, trójkąty 5348, wzrost 2.43 st., akcje chod 0-24, psota 0-116, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE"
+ ]
+}

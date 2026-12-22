@@ -1,0 +1,34 @@
+{
+  "_opis": "Lodowiec (Brainfreeze Glacier), 22.12.2026, propozycja. Wpisy do swiat/pety_proba/ustawienia.json; dopisuje je zloz.py --wpisz dopiero przy budowie krainy. Liczby robocze, w tej samej proporcji co Góry.",
+  "pety": [
+    {"id": "mszysta_myszka", "nazwa": "Moss Mouse", "rzadkosc": "pospolity", "skala": 1.0,
+     "skill": {"nazwa": "Rolling Moss", "mod": {"procent": {"Dexterity": 0.05}}},
+     "wyglad": "kulka mchu z pyszczkiem myszki, listkami zamiast uszu i pomarańczową metką zguby; w psocie toczy się i gubi kierunek"},
+    {"id": "pingwin_slizgacz", "nazwa": "Slip Penguin", "rzadkosc": "zwykly", "skala": 1.0,
+     "skill": {"nazwa": "Belly Slide", "mod": {"procent": {"Luck": 0.05}}},
+     "wyglad": "pękaty pingwin w pomarańczowych goglach zguby; w psocie ślizga się na brzuchu"},
+    {"id": "maly_mors", "nazwa": "Walrus Pup", "rzadkosc": "rzadki", "skala": 0.95,
+     "skill": {"nazwa": "Big Applause", "mod": {"procent": {"Strength": 0.15, "Constitution": 0.05}}},
+     "wyglad": "mały mors z krótkimi kłami i wąsami w kole ratunkowym; w psocie klaszcze płetwami"},
+    {"id": "maly_narwal", "nazwa": "Narwhal Calf", "rzadkosc": "epicki", "skala": 0.95,
+     "skill": {"nazwa": "Bubble Breach", "zywiol": "woda", "mod": {"procent": {"Intelligence": 0.35}, "lup": {"doswiadczenie": 0.05}}},
+     "wyglad": "unoszący się narwal z obręczą na rogu i dwiema bańkami; popis: nurkuje w przerębel, woda zamyka go w bańce, wyskakuje i przebija ją rogiem"},
+    {"id": "mamucik", "nazwa": "Little Mammoth", "rzadkosc": "legendarny", "skala": 0.9,
+     "skill": {"nazwa": "Aurora Call", "zywiol": "krysztal", "mod": {"procent": {"Strength": 0.5}, "lup": {"zloto": 0.06, "doswiadczenie": 0.06}}},
+     "wyglad": "puchaty mamucik z czupryną, kłami, derką zguby i wstęgami zorzy na grzbiecie; popis: tupie, staje na tylnych nogach i trąbi, a za nim wstaje zorza"}
+  ],
+  "jajko": {"id": "jajko_lodowca", "nazwa": "Frozen Egg", "kraina": "lodowiec", "tytul": "FROZEN EGG",
+     "pula": ["mszysta_myszka", "pingwin_slizgacz", "maly_mors", "maly_narwal", "mamucik"],
+     "cena": {"tryb": "stala", "stala": 5600, "start": 5600, "krok": 1700, "maks": 14000, "kalkulator": null,
+              "tryby": ["stala", "rosnaca"],
+              "decyzja": "propozycja agenta Pawła (22.12.2026, liczby robocze — do decyzji Pawła i Karola): cena stała w biomie, rosnąca między biomami (las 300, Bagno 750, Dżungla 1700, Pustynia 2700, Góry 4000, Lodowiec 5600)",
+              "uzasadnienie": "ta sama proporcja co Góry: 10 / 4000 = 14 / 5600 (mnożnik zagrody 14); Lodowiec nie ma balansu walk, więc cena nie jest policzona z minut walk"},
+     "atrybuty": {"cena": "PetyCenaJajkaLodowca", "kupione": "PetyKupioneJajkaLodowca"},
+     "kolor": "6FF2C0",
+     "opis_miejsca": "na początku Lodowca (Brainfreeze Glacier)"},
+  "mnoznik_zagrody": 14,
+  "efekty": {
+    "maly_narwal": {"kolor": "6FD3F2", "uderzenie": 0.48, "motyw": "banka"},
+    "mamucik": {"kolor": "45E0AE", "uderzenie": 0.5, "motyw": "zorza", "dymek": "TOOOT!", "dymek_kolor": "7A6BF0", "dymek2": "toot?", "dymek2_kolor": "2F9BE8"}
+  }
+}

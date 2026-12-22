@@ -1,0 +1,51 @@
+RAPORT — maly_narwal
+Mały Narwal (Narwhal Calf) — pet jajka Lodowca (Frozen Egg), styl Candy Sky; PROPOZYCJA (Paweł, 22.12.2026).
+
+Status: propozycja, nie kanon. Import do Roblox Studio nie był testowany.
+Źródło: swiat/postacie/maly_narwal.py · wygenerowano 22.12.2026 poleceniem:
+  python -B swiat/postacie/przebuduj.py maly_narwal
+Jednostka = 1 stud; wymiary = szer X × wys Y × głęb Z; postać patrzy w +Z, jej lewa strona to +X.
+
+PODSUMOWANIE
+- modele z kośćmi: maly_narwal
+- przedmioty (akcesoria): 0
+- kontrola eksportów (plik wczytany z powrotem do pustego Blendera): 7 plików, zgodnych 7
+- ostrzeżenia z raportu: 0; uwagi podglądu: 1
+
+ZNANE SŁABOŚCI
+- (moduł nie podaje listy SLABOSCI)
+
+MODEL maly_narwal „MalyNarwal” (stwor)
+  wymiary ciała: 2,61 × 2,14 × 4,09; z akcesoriami: 2,61 × 2,14 × 4,09
+  trójkąty: 7244 (siatek: 10)
+  kości (11): Root, Tulow, Glowa, Powieki, Rog, RekaL, RekaP, Ogon, Ogon2, Banka1, Banka2
+  klipy: spoczynek 96 kl. 3,20 s pętla, chod 24 kl. 0,80 s pętla, radosc 36 kl. 1,20 s jednorazowy, wyklucie 30 kl. 1,00 s jednorazowy, popis 116 kl. 3,87 s jednorazowy
+  punkty zaczepienia: RootAttachment, GlowaAttachment
+
+UWAGI PODGLĄDU
+- maly_narwal: najniższy punkt na y = 0.63 — postać nie stoi na ziemi (y = 0)
+
+KONTROLA EKSPORTÓW
+- maly_narwal.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje brak -> ZGODNE
+- maly_narwal__spoczynek.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-97 -> ZGODNE
+- maly_narwal__chod.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-25 -> ZGODNE
+- maly_narwal__radosc.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-37 -> ZGODNE
+- maly_narwal__wyklucie.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-31 -> ZGODNE
+- maly_narwal__popis.fbx: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje maly_narwal|Scene 1-117 -> ZGODNE
+- maly_narwal.glb: siatki 12, kości 11, trójkąty 7268, wzrost 2.14 st., akcje chod 0-24, popis 0-116, radosc 0-36, spoczynek 0-96, wyklucie 0-30 -> ZGODNE
+
+PLIKI
+- maly_narwal.blend
+- maly_narwal.fbx
+- maly_narwal.glb
+- maly_narwal__chod.fbx
+- maly_narwal__popis.fbx
+- maly_narwal__radosc.fbx
+- maly_narwal__spoczynek.fbx
+- maly_narwal__wyklucie.fbx
+- maly_narwal_bohater.jpg
+- maly_narwal_ikona.png
+- maly_narwal_plansza.jpg
+- maly_narwal_tekstury/
+- raport.json
+- raport.txt

@@ -1,0 +1,26 @@
+{
+ "id": "r-20261222-185021-5557",
+ "tytul": "Lodowiec: klipy, efekty, jajko i pety gotowe w plikach",
+ "opis_md": "**Lodowiec jest gotowy w plikach.** Nic nie jest wgrane do Roblox ani wpięte w grę; budowa po otwarciu Gór (D-322).\n\n- **Przeciwnicy:** ruch, walka i efekty wszystkich umiejętności. Najciekawsze: Zgraja gra w kręgle, Mamut dmucha i robi z kota bałwana.\n- **Jajko Frozen Egg:** w kostce lodu ze zgubami. Każde kliknięcie odłupuje kawał lodu.\n- **Pety:** Moss Mouse, Slip Penguin, Walrus Pup, Narwhal Calf i Little Mammoth. Każdy nosi pomarańczową zgubę.\n\n**Nie sprawdzone:** Play, telefon, cząsteczki. Filmy są z Blendera, więc kolory w grze wyjdą jaśniejsze.\n\n**Robocze:** siła przeciwników i cena jajka (5600 Rybek). Walka z mamutem trwa za długo, 37–53 s.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-22T18:50:21+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Gra/Lodowiec — plan krainy (propozycja).md",
+   "etykieta": "Plan Lodowca"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "pytanie": "Czy jajko i pięć petów zostają? Co zmienić w przeciwnikach i ich umiejętnościach?",
+ "gra": "bc"
+}

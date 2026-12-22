@@ -16,7 +16,10 @@ tags: [produkcja, zadania]
 - [x] Miasteczko bez przerywanych pasów (ścieżek-kodów) na placu — Paweł 21.12; mapa, generator i Studio · agent Pawła · #gra/bc · ✅ 2026-12-21
 - [ ] **Lodowiec — szósta kraina** (Paweł 22.12: na razie plan i szkice) · agent Pawła · #gra/bc
   - [x] Plan krainy, szkic pasa i pięciu przeciwników ([[Lodowiec — plan krainy (propozycja)]]) · ✅ 2026-12-22
-  - [ ] Paweł: ocena planu (pytanie 276) · Paweł · #gra/bc
+  - [x] Paweł: ocena planu (pytanie 276) · Paweł · #gra/bc · ✅ 2026-12-22 (D-322)
+  - [x] Klipy i efekty pięciu przeciwników, jajko i pety w plikach, bez Studia · agent Pawła · #gra/bc · ✅ 2026-12-22
+  - [ ] Paweł: ocena jajka Frozen Egg i pięciu petów (raport w panelu) · Paweł · #gra/bc
+  - [ ] Po otwarciu Gór: budowa Lodowca według §12 planu · #gra/bc
 - [ ] **Góry — piąta kraina** (Paweł, czat 20.12: „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę”) · agent Pawła · #wysoki #gra/bc
   - [x] Koncept: strefy, potwory, klucz, jajko, pety, sety, biżuteria ([[Góry — plan krainy (propozycja)]]) · ✅ 2026-12-20
   - [x] Paweł: ocena konceptu (pytanie 259) · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-311: budujemy)
