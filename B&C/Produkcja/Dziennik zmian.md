@@ -26,6 +26,16 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Publikacja:** jeszcze nie; testerzy grają w v1980.
 - **Pliki:** `src/shared/SkillTreeData.luau`, `src/client/MapaDrzewka.luau` (nowy), `src/client/SkillTreeClient.client.luau`, `src/client/ZakladkaUmiejetnosci.luau`, `src/server/SkillTree.server.luau`, `src/server/Walka/`, `src/server/JajkoKorowe.server.luau`, `src/client/JajkoKoroweClient.client.luau`, `src/server/OknoPetow.server.luau`, `src/client/OknoPetowClient.client.luau`, `swiat/test_walki2/`, `swiat/pety_proba/`, `swiat/stan_gracza/`, `swiat/poradnik/`, `tools/walka/` (`sciezki_sila.py`, `drzewko_dlugosc.py`), `tools/studio/proba_drzewka_*.py`; [[Drzewko umiejętności postaci]], [[Pety]], [[Okno drzewka umiejętności]].
 
+## 2026-12-23 00:55 · Claude Code u Pawła (dźwięk awansu)
+- **Zgoda Pawła (23.12, czat):** „tak i tak” na wgranie dźwięku awansu do Roblox i na próbę na symulatorze telefonu.
+- **Co się zmieniło:** dźwięk retro jest wgrany i gra przy awansie zamiast dotychczasowego. Opis: [[Okno Index i podpowiedź przedmiotu (propozycja)]].
+- **Sprawdzone:** symulator telefonu 10/10. Komputer 12/12: dźwięk startuje w pierwszej klatce pokazu, krąg i napis idą z biegnącym kotem.
+- **Sprostowanie:** wpis z 00:45 mówi o sprawdzonym awansie w biegu, a kot stał wtedy w miejscu. Punkt próby poprawiony i puszczony od nowa.
+- **Niesprawdzone:** awans po prawdziwej walce (tam ma zamilknąć dotychczasowy dźwięk), prawdziwy telefon.
+- **Wgrywanie:** Studio przyjmuje pliki tylko z udostępnionych folderów i zabrania kopiowania ich gdzie indziej. Paweł udostępnił folder z dźwiękami.
+- **W grze:** jest w Studio, **nieopublikowane**.
+- **Pliki:** `src/client/AwansClient.client.luau`, `tools/studio/proba_awansu.py`, `tools/roblox_upload_audio.py`, `swiat/postacie/roblox_import.py` z testem (nowa treść odmowy Studio), `assets/audio/`.
+
 ## 2026-12-23 00:45 · Claude Code u Pawła (awans na poziom)
 - **Polecenia Pawła (23.12, czat, z arkuszem ośmiu klatek):** krąg światła, LEVEL UP! ze strzałką, skok z obrotem, dźwięk retro; potem „zrezygnujmy z tego starego banera” i Diamenty pod napisem.
 - **Co się zmieniło:** po awansie kot skacze i obraca się w kręgu światła, ląduje z pięścią w górze. Nad nim LEVEL UP! ze strzałką, pod spodem „+N” i Diament. Złota wstęga z numerem poziomu usunięta. Opis: [[Okno Index i podpowiedź przedmiotu (propozycja)]].

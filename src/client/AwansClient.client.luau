@@ -13,15 +13,16 @@
 ]]
 local Players = game:GetService("Players")
 local SoundService = game:GetService("SoundService")
+local ContentProvider = game:GetService("ContentProvider")
 local AwansEfekt = require(script.Parent:WaitForChild("AwansEfekt")) :: any
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local gui = playerGui:WaitForChild("Awans") :: ScreenGui
 
--- Dźwięk awansu (retro, Higgsfield): identyfikator wgranego pliku. 0 = jeszcze niewgrany, wtedy gra dotychczasowy
+-- Dźwięk awansu (retro, tools/awans_dzwiek.py; wgrany 23.12 za zgodą Pawła). 0 = bez własnego, wtedy gra dotychczasowy
 -- dźwięk ze stanu gracza (Workspace/StanGracza, SoundService.StanGraczaAwans); po wpisaniu tamten jest wyciszany.
-local DZWIEK_ID, DZWIEK_GLOSNOSC = 0, 0.6
+local DZWIEK_ID, DZWIEK_GLOSNOSC = 105436001813896, 0.6
 local SPOKOJ_PO_WCZYTANIU = 4 -- s po ekranie ładowania, zanim liczymy awanse
 local CZEKAJ_NA_KOTA = 60
 
@@ -58,26 +59,28 @@ local function punktKota(): Vector3?
 	return hrp.Position - Vector3.new(0, hum.HipHeight + hrp.Size.Y / 2, 0)
 end
 
-local function zagrajDzwiek()
-	if DZWIEK_ID == 0 then
-		return
-	end
-	local s = Instance.new("Sound")
+local dzwiek: Sound? = nil
+if DZWIEK_ID ~= 0 then
+	local s = Instance.new("Sound") -- jeden na całą grę i wczytany z góry, żeby zagrał równo ze skokiem
 	s.Name = "AwansRetro"
 	s.SoundId = "rbxassetid://" .. tostring(DZWIEK_ID)
 	s.Volume = DZWIEK_GLOSNOSC
 	s.Parent = SoundService -- grupę głośności „Sounds” dokłada OknoOpcjiClient
-	s:Play()
-	task.delay(8, function()
-		s:Destroy()
+	dzwiek = s
+	task.spawn(function()
+		ContentProvider:PreloadAsync({ s })
 	end)
-end
-if DZWIEK_ID ~= 0 then
-	SoundService.ChildAdded:Connect(function(s)
-		if s:IsA("Sound") and s.Name == "StanGraczaAwans" then
-			s.Volume = 0 -- dawny dźwięk awansu: zastępuje go AwansRetro
+	SoundService.ChildAdded:Connect(function(stary)
+		if stary:IsA("Sound") and stary.Name == "StanGraczaAwans" then
+			stary.Volume = 0 -- dawny dźwięk awansu: zastępuje go AwansRetro
 		end
 	end)
+end
+local function zagrajDzwiek()
+	if dzwiek then
+		dzwiek.TimePosition = 0
+		dzwiek:Play()
+	end
 end
 
 local efekt: any = nil

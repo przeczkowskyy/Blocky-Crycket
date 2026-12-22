@@ -114,6 +114,9 @@ def test_czystych():
     FOLDER = "Path is not in the approved upload directories"
     sprawdz(ri.ocen_wyslanie(0, None, FOLDER, blad=True)[0] == "nie_wyslano", "folder (is_error, bez kodu)")
     sprawdz(ri.ocen_wyslanie(403, None, FOLDER)[0] == "nie_wyslano", "folder przy 4xx")
+    FOLDER_12 = "x.ogg is not a file or inside a directory shared with the Assistant. Ask the creator to add the file"
+    sprawdz(ri.ocen_wyslanie(0, None, FOLDER_12, blad=True)[0] == "nie_wyslano", "folder: treść odmowy z grudnia 2026")
+    sprawdz(ri.ocen_wyslanie(200, None, FOLDER_12, blad=True)[0] == "nieznane", "2xx + nowa treść -> nie wiadomo")
     sprawdz(ri.ocen_wyslanie(0, None, FOLDER)[0] == "nieznane", "folder bez is_error i bez kodu -> nie wiadomo")
     t = 'POST https://apis.roblox.com/assets/v1/assets (file from approved upload directory) -> 200 OK\n{"operationId": "x"}'
     sprawdz(ri.ocen_wyslanie(*ri.rozbierz_odpowiedz(t), tekst=t, blad=False)[0] == "nieznane",

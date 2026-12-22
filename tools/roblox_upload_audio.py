@@ -212,7 +212,9 @@ def cmd_wgraj_studio(a: argparse.Namespace) -> int:
     w Studio; tak samo wgrywane są modele (swiat/postacie/roblox_import.py). Studio przyjmuje pliki tylko z folderów
     zatwierdzonych przez człowieka (Assistant → Settings → MCP Permissions → approved upload directories). Opcja
     --poczekalnia kopiuje plik na czas wgrania do zatwierdzonego folderu wyników postaci i usuwa kopię po wgraniu —
-    używać jej tylko dla plików, na których wgranie człowiek wyraźnie się zgodził (wpis `zgoda`)."""
+    używać jej tylko dla plików, na których wgranie człowiek wyraźnie się zgodził (wpis `zgoda`).
+    Od grudnia 2026 Studio przy odmowie wprost zabrania kopiowania pliku do innego folderu: nie używać --poczekalnia,
+    tylko poprosić człowieka o udostępnienie folderu assets/audio (Local file access)."""
     import shutil
     p = Path(a.plik)
     blad = problem_pliku(p) or problem_zgody(p)

@@ -11,6 +11,7 @@ po pokazie nic nie zostaje, ruch przerywa pozę, schowany HUD (walka) gasi efekt
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -28,10 +29,15 @@ local kot=workspace.KotyRasSwiatLokalne[pl.Name] local hrp=kot.HumanoidRootPart 
 local R=game:GetService("RunService") local t0=os.clock() local start=nil
 while os.clock()-t0<9 do R.RenderStepped:Wait() local e=workspace:FindFirstChild("AwansEfekt")
  if e and not start then start=os.clock() end
- if start then w.klatek+=1 local t=os.clock()-start
+ if start then w.klatek+=1 local t=os.clock()-start local P=Vector3.new(1,0,1)
+  local tu=pl.Character.HumanoidRootPart.Position*P w.od=w.od or tu w.droga=math.floor((tu-w.od).Magnitude*10)/10
+  if e and e:FindFirstChild("Kotwica") then w.odstaje=math.max(w.odstaje or 0,math.floor((e.Kotwica.Position*P-tu).Magnitude*100)/100) end
   local o=hrp.CFrame:ToObjectSpace(lt.CFrame) w.skok=math.max(w.skok,o.Position.Y-.125)
   local d=lt.CFrame.LookVector*Vector3.new(1,0,1) local k=(workspace.CurrentCamera.CFrame.Position-lt.Position)*Vector3.new(1,0,1)
   if t>1.6 and t<2.6 then w.przodem=math.max(w.przodem,d.Unit:Dot(k.Unit)) end
+  local S=game:GetService("SoundService") local r,st=S:FindFirstChild("AwansRetro"),S:FindFirstChild("StanGraczaAwans")
+  if r and r.IsPlaying and r.TimeLength>0 then w.retro={math.floor(r.TimeLength*100)/100,r.SoundGroup and r.SoundGroup.Name or "brak grupy",math.floor((w.retro and w.retro[3] or t)*100)/100} end
+  if st and st.IsPlaying then w.stary=math.max(w.stary or 0,st.Volume) end
   if e then w.czesci=math.max(w.czesci,#e:GetDescendants()) local b=pg.Awans:FindFirstChild("NapisAwansu")
    if b and t>2.1 and #w.napisy==0 then local ek=workspace.CurrentCamera.ViewportSize w.widac=b.Visible
     for _,x in b:GetDescendants() do if x:IsA("TextLabel") or x:IsA("ImageLabel") then local a,s=x.AbsolutePosition,x.AbsoluteSize
@@ -39,10 +45,14 @@ while os.clock()-t0<9 do R.RenderStepped:Wait() local e=workspace:FindFirstChild
      w.widac=w.widac and s.Y>14 and a.X>=0 and a.X+s.X<=ek.X and a.Y>=-60 and a.Y+s.Y<=ek.Y w[x.Name=="TextLabel" and "up" or x.Name]={math.floor(a.X),math.floor(a.Y),math.floor(s.X),math.floor(s.Y)} end end end
   elseif t>.2 then w.czas=t break end end end
  task.wait(1) w.zostalo=workspace:FindFirstChild("AwansEfekt")~=nil or #pg.Awans:GetChildren()>0 local g=pl.Character.HumanoidRootPart.CFrame.LookVector w.wrocil=hrp.CFrame.LookVector:Dot(g)
- w.fps=w.klatek/math.max(.1,w.czas or 9) _G.AW=w end) return "ok"'''
+ w.od=nil w.fps=w.klatek/math.max(.1,w.czas or 9) _G.AW=w end) return "ok"'''
 POZIOM = '''local g=game:GetService("Players"):GetPlayers()[1] local a=g:GetAttribute("Gems") or 0 g:SetAttribute("Level",g:GetAttribute("Level")+%d)
 task.wait(1.5) return tostring((g:GetAttribute("Gems") or 0)-a)'''
 WYNIK = PG + 'local t0=os.clock() while not _G.AW and os.clock()-t0<12 do task.wait(.1) end return H:JSONEncode(_G.AW or {})'
+
+
+# id dźwięku wpisane w AwansClient; 0 = jeszcze niewgrany, wtedy punktu o dźwięku nie ma
+DZWIEK = int(re.search(r"DZWIEK_ID, DZWIEK_GLOSNOSC = (\d+)", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "client", "AwansClient.client.luau"), encoding="utf-8").read()).group(1))
 
 
 def main():
@@ -87,9 +97,15 @@ def main():
             up, ile_r = w.get("up", [0] * 4), w.get("Ile", [0] * 4)
             t.punkt("LEVEL UP! i pod nim Diamenty w całości na ekranie, po pokazie nic nie zostaje", w.get("widac") and ile_r[1] > up[1] and not w.get("zostalo"),
                     {k: w.get(k) for k in ("up", "Ile", "Diament", "czesci")})
-        d, w = awans(1, "awans_ruch", przed='local p=game:GetService("Players").LocalPlayer local h=p.Character.Humanoid local t0=os.clock() '
-                     'while os.clock()-t0<2 do h:Move(Vector3.new(1,0,0)) task.wait() end h:Move(Vector3.zero) return "ok"')
-        t.punkt("awans w ruchu: krąg idzie z kotem, kot wraca do biegu", w.get("wrocil", 0) > 0.99 and not w.get("zostalo"), {k: w.get(k) for k in ("wrocil", "czas")})
+            if DZWIEK:
+                r = w.get("retro") or [0, "", 9]
+                t.punkt("gra dźwięk retro (cały plik, od początku pokazu), stary milczy", r[0] > 2.5 and r[2] < 0.5 and not w.get("stary"), {"retro": w.get("retro"), "stary": w.get("stary")})
+        d, w = awans(1, "awans_ruch", przed='local p=game:GetService("Players").LocalPlayer local h=p.Character.Humanoid local R=game:GetService("RunService") '
+                     # po skryptach sterowania, inaczej zerują ruch w tej samej klatce i kot stoi (tak było do 23.12)
+                     'R:BindToRenderStep("ProbaAwansuRuch",Enum.RenderPriority.Last.Value,function() h:Move(workspace.CurrentCamera.CFrame.RightVector*Vector3.new(1,0,1)) end) '
+                     'task.wait(2.2) R:UnbindFromRenderStep("ProbaAwansuRuch") h:Move(Vector3.zero) return "ok"')
+        t.punkt("awans w ruchu: krąg idzie z kotem, kot wraca do biegu", w.get("droga", 0) > 10 and w.get("odstaje", 9) < 1.5 and w.get("wrocil", 0) > 0.99 and not w.get("zostalo"),
+                {k: w.get(k) for k in ("droga", "odstaje", "wrocil", "czas")})
         d, w = awans(1, "awans_walka", przed=PG + 'pg.HUD.Enabled=false task.wait(.5) local j=workspace:FindFirstChild("AwansEfekt")~=nil pg.HUD.Enabled=true return tostring(j)')
         t.punkt("schowany HUD (walka) gasi efekt", w.get("czas", 9) < 3 and not w.get("zostalo"), w.get("czas"))
         k = t.call("get_console_output", {})["text"] or ""

@@ -70,6 +70,13 @@
       "kto": "Paweł",
       "kiedy": "2026-12-16 19:55",
       "dlugosc_s": 86.39
+    },
+    {
+      "plik": "assets/audio/dzwieki/sfx_awans_retro.ogg",
+      "sha256": "9f1c3babf2a1293d7baaf8070a2db7e964b3ac5a99f521aa3a3b9f986a56e8ee",
+      "kto": "Paweł",
+      "kiedy": "2026-12-23 00:43",
+      "dlugosc_s": 2.85
     }
   ]
 }

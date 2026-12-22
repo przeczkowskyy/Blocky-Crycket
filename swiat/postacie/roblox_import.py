@@ -556,7 +556,8 @@ def klasa_moderacji(stan):
 
 def _folder_niezatwierdzony(tekst):
     t = str(tekst or "").lower()
-    return "approved" in t and "director" in t
+    # druga treść: Studio od grudnia 2026 („… is not a file or inside a directory shared with the Assistant …”)
+    return ("approved" in t and "director" in t) or "directory shared with the assistant" in t
 
 
 def ocen_wyslanie(kod, dane, tekst, wyjatek=None, blad=False):

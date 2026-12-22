@@ -61,7 +61,7 @@ Polecenia Pawła (czat, 23.12): krąg światła i napis ze strzałką jak na ark
 - **Diamenty:** liczba z tych samych danych, z których płaci serwer (D-099), tylko za poziomy powyżej najwyższego dotąd. Kilka poziomów naraz pokazuje sumę.
 - **Kiedy:** jeśli awans wypadnie w walce, pokaz czeka na powrót kota i HUD (do 60 s). Schowanie HUD przerywa pokaz.
 - **Pusty ekran `StarterGui.Awans` musi zostać:** leży na nim napis, a bez niego stan gracza pokazuje własny, stary baner.
-- **Dźwięk:** `assets/audio/dzwieki/sfx_awans_retro.ogg`, złożony kodem (`tools/awans_dzwiek.py`) równo z ruchem. Próba z Higgsfield dała jedną powtarzaną nutę. Jeszcze niewgrany do Roblox; w grze gra dotychczasowy dźwięk. Po wgraniu identyfikator wpisuje się w `AwansClient` (`DZWIEK_ID`).
+- **Dźwięk:** `assets/audio/dzwieki/sfx_awans_retro.ogg`, złożony kodem (`tools/awans_dzwiek.py`) równo z ruchem. Próba z Higgsfield dała jedną powtarzaną nutę. Wgrany do Roblox 23.12 po „tak” Pawła i podpięty w `AwansClient` (`DZWIEK_ID`); słucha suwaka dźwięków z opcji. Dotychczasowy dźwięk awansu jest wyciszany.
 - **Pliki:** `src/client/AwansEfekt.luau` (efekt i napis), `src/client/AwansClient.client.luau`, `src/client/KotRasySwiatClient.client.luau` (ruch kota), `src/shared/KlipyKota/awans.luau` (klip z `tools/studio/klip_awansu.py`), próba `tools/studio/proba_awansu.py`.
 - **Do rozważenia:** innym graczom czyjś awans się dziś nie pokazuje.
 
@@ -73,8 +73,9 @@ Polecenia Pawła (czat, 23.12): krąg światła i napis ze strzałką jak na ark
 - Wybór umiejętności w slotach nie zapisuje się między sesjami (stan gracza Karola nie zna pola `SkillLoadout`) i silnik walki go jeszcze nie czyta.
 
 ## Stan implementacji
-- [x] 2026-12-23: awans na poziom według arkusza Pawła, bez starej wstęgi — w Studio, próba w Play na komputerze 10/10, na symulatorze telefonu nagrany jeden awans; raport `r-20261223-003848-273f`.
-- [ ] Dźwięk awansu: wgranie do Roblox po „tak” Pawła.
+- [x] 2026-12-23: awans na poziom według arkusza Pawła, bez starej wstęgi — w Studio, próba w Play na komputerze 12/12 i na symulatorze telefonu 10/10; raport `r-20261223-003848-273f`.
+- [x] 2026-12-23: dźwięk retro wgrany po „tak” Pawła i podpięty; gra od pierwszej klatki pokazu.
+- [ ] Awans po prawdziwej walce: pokaz i wyciszenie dotychczasowego dźwięku.
 - [x] 2026-11-26: Index (pety według krain, przedmioty klasy z ikonami) i awans z konfetti — wdrożone w Studio, sprawdzone w Play.
 - [x] 2026-11-26: 80 ikon przedmiotów wgranych i podpiętych (Index, ekwipunek, sklep).
 - [x] 2026-11-26: 5 grafik (ramka slotu, kula ognia, kłódka, strzałka, lupa) wgranych po „tak” Pawła; zakładka SKILLS (tło pod slotami gładkie — zasłona kart statystyk, Paweł), wybór umiejętności z listy, podpowiedź przedmiotu, lupa (między slotem amuletu a plecakiem — Paweł), rybka przy cenie, losowy towar — wdrożone i sprawdzone w Play na komputerze.
