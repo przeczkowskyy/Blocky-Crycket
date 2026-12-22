@@ -1,0 +1,27 @@
+{
+ "id": "unique_szef_buty",
+ "nazwa": "Chodaki i Podkolanówki Szefa",
+ "set": "Szef Kuchni Magii",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC23C",
+ "kolor_efektu2": "FFF1C4",
+ "efekty": "pyl,pryzmat",
+ "zaczepy": {
+  "Efekt_Smuga0": {
+   "pos": [
+    0.3,
+    0.02,
+    -0.2
+   ]
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3,
+    0.02,
+    0.6
+   ]
+  }
+ },
+ "czesci": {}
+}

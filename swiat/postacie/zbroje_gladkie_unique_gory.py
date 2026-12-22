@@ -1064,7 +1064,354 @@ def kosmokot():
     return C_K.zestaw("Zwiadowca", [kosmokot_helm(), kosmokot_klata(), kosmokot_rekawice(), kosmokot_pas(), kosmokot_buty()])
 
 
-UNIQUE = {"unique_kapitan": kapitan, "unique_kosmokot": kosmokot}
+# =========================================================================== SZEF KUCHNI MAGII (Mag)
+# Wysoka czapka z wielkich buf nad plisowanym otokiem, kremowe uszy z różem na przodzie, czerwona opaska w żółte trójkąty,
+# nad czapką świecący płomyk; kitel z żółtą listwą, guzikami i mankietami, czerwona chustka, miętowy fartuch wiązany na kokardę;
+# pikowane rękawice kuchenne; pas ze słoiczkami i kołyszącą się trzepaczką; chodaki i pasiaste podkolanówki.
+# Broń: Chochla Mistrza w prawej łapie — w klipach mija bok głowy, stąd wąski dół czapki (do y 3,4) i bufy dopiero od y 3,7.
+PS = {"w": "F9E6C6", "wj": "FFFFFF", "wm": "F1D7B5", "wd": "D8B897",                                        # krem czapki
+      "k": "FBEEBE", "kj": "FFFCE6", "kd": "DBBE93",                                                        # kitel
+      "z": "FFBC45", "zj": "FFE093", "zd": "D9862F",                                                        # masło
+      "r": "D9533E", "rj": "F07F61", "rd": "A2382F",                                                        # pomidor
+      "m": "9FDCB0", "mj": "D4F6DB", "md": "6FAE88", "ms": "86C79B", "ml": "BCEBC8",                                      # mięta
+      "u": "EFA0A2", "ud": "CE7C84",                                                                         # róż w uszach
+      "q": "D6CBA6", "qj": "F1EACD", "qd": "9C9072", "qc": "6E6450",                                      # pas
+      "x": "B8C3CF", "xj": "EEF3F8", "xd": "818B9D",                                                        # metal
+      "g": "BFE3EE", "gj": "FFFFFF", "a": "D8402E", "ad": "A32B24", "f": "6DB53C", "fd": "47872B",      # szkło i przyprawy
+      "v": "9A7CC2", "vj": "C0A8DE", "t": "58A48B", "tj": "8CCBB4", "i": "8C8D79", "ij": "B4B5A0",      # zakrętki
+      "b": "B3703A", "bj": "D99A5E", "bd": "83492A",                                                        # drewno
+      "e": "F4E8C4", "ej": "FDF7DF", "ed": "C8AE8E", "s": "8D735B", "sj": "B2957A", "sd": "65503F",     # chodaki
+      "h": "F6CBA4", "c": "4A2A2C", "n": "FFC23C", "nj": "FFF1C4"}
+S_K = ZestawU("unique_szef", "Szef Kuchni Magii", "mag", GL._arkusz("unique_szef"), PS, "FFC23C", "FFF1C4", uszy="w")
+POMIDOR, MASLO, KREM, KITEL, MIETA_S = ("r", "rj", "rd"), ("z", "zj", "zd"), ("w", "wj", "wd"), ("k", "kj", "kd"), ("m", "mj", "md")
+PLOMYK = "FFC23C"
+
+
+def blik(S, c, r, skala, kier, dl, gr, ton, wys=0.034, ile=7, segm=8, skret=0.0):
+    """Gładki, wypukły odblask na dużej kuli (owal z ikony): c, r, skala jak w kuli, `kier` = środek, dl = długość (°), gr = pół
+    szerokości, `skret` = obrót owalu na powierzchni (°)."""
+    N = _jedn(kier)
+    B = _jedn(_dod((0, 1, 0), N, -N[1]))
+    A = _il(B, N)
+    cs, sn = math.cos(math.radians(skret)), math.sin(math.radians(skret))
+    A, B = _dod(tuple(v * cs for v in A), B, sn), _dod(tuple(v * cs for v in B), A, -sn)
+    pts, w = [], []
+    for i in range(ile):
+        u = 2.0 * i / (ile - 1.0) - 1.0
+        k = math.radians(dl / 2.0 * u)
+        d = _dod(tuple(v * math.cos(k) for v in N), A, math.sin(k))
+        pts.append(tuple(c[j] + d[j] * r * skala[j] for j in range(3)))
+        w.append(max(0.10, math.sqrt(max(0.0, 1.0 - u * u))))
+    return loft(S, pts, [gr * v for v in w], [wys * (0.45 + 0.55 * v) for v in w], ton, n=2.4, segm=segm, szer=B, konce=("szpic", "szpic"), bez_decymacji=True)
+
+
+def szef_helm():
+    """Wysoka czapka kucharska: czerwona opaska z żółtymi trójkątami, plisowany otok, dwa kremowe uszka z różem, siedem wielkich
+    buf z połyskiem; nad czapką kołysze się płomyk."""
+    S, SP = "Helm", "Swiec_Plomyk"
+    # opaska: czerwona, na niej żółte trójkąty, u dołu żółty brzeg
+    BO = Oslona(Y=[2.97, 3.00, 3.16, 3.33, 3.37], A=[1.05, 1.09, 1.095, 1.10, 1.06], B=[0.93, 0.97, 0.975, 0.98, 0.94], C=[0.0] * 5, N=[3.6] * 5, ile=5)
+    cz = [BO.bryla(S, "r", [{"ny": [-1.01, -0.4], "ton": "zd"}, {"ny": [0.5, 1.01], "ton": "rj"}], segm=28, konce=("szpic", "szpic"))]
+    ob = Obwod(BO, 3.15)
+    ile = 14
+    w = ob.L / ile / 2.0
+    for i in range(ile):
+        s = ob.L * i / ile                                                    # środek przodu wypada na trójkącie
+        t = ob.styczna(s)
+        cz.append(loft(S, [ob.punkt(s, 0.006, 3.035), ob.punkt(s, 0.008, 3.16), ob.punkt(s, 0.010, 3.292)], [w * 1.02, w * 0.53, 0.010], [0.038, 0.030, 0.020], "z", n=6.0, segm=6, szer=t,
+                       konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"n": [0, 0.75, 0.6, 0.86], "ton": "zj"}]))
+    ob2 = Obwod(BO, 3.03)
+    brz = [ob2.punkt(ob2.L * i / 32.0, 0.010) for i in range(33)]
+    cz.append(loft(S, brz, 0.052, 0.046, "z", n=3.0, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [-1.01, -0.45], "ton": "zd"}, {"ny": [0.75, 1.01], "ton": "zj"}]))
+    # plisowany otok rozchylony ku górze
+    K = Oslona(Y=[3.34, 3.44, 3.62, 3.80, 3.94, 4.06, 4.14], A=[1.05, 1.10, 1.165, 1.190, 1.160, 1.02, 0.78], B=[0.93, 0.965, 1.02, 1.045, 1.015, 0.88, 0.66], C=[0.0, 0.0, -0.01, -0.02, -0.02, -0.02, -0.02],
+               N=[3.4, 3.3, 3.1, 3.0, 3.0, 3.0, 3.0], ile=8)
+    cz.append(K.bryla(S, "wd", [{"y": [3.98, 4.2], "ton": "wm"}], segm=26, konce=("szpic", "szpic")))
+    ok = Obwod(K, 3.70)
+    ip = 16
+    for i in range(ip):
+        s = ok.L * (i + 0.5) / ip
+        k = ok.kat(s)
+        t = ok.styczna(s)
+        cz.append(loft(S, [K.punkt(k, y, wy) for y, wy in ((3.36, -0.018), (3.50, 0.004), (3.70, 0.012), (3.88, 0.004), (4.01, -0.030))], [ok.L / ip * f for f in (0.40, 0.44, 0.465, 0.45, 0.39)],
+                       [0.050, 0.060, 0.064, 0.060, 0.050], "w", n=2.2, segm=6, szer=t, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"y": [3.88, 4.2], "ton": "wm"}, {"y": [3.3, 3.44], "ton": "wm"}]))
+    # uszka na przodzie otoka
+    for zn in (1, -1):
+        sz = _jedn((1.0, 0.0, -0.34 * zn))
+        U = [(0.610, 3.340, 0.930), (0.650, 3.500, 0.965), (0.705, 3.730, 0.985), (0.755, 3.900, 0.980), (0.785, 3.985, 0.965)]
+        cz.append(loft(S, [(x * zn, y, z) for x, y, z in U], [0.265, 0.250, 0.165, 0.080, 0.018], [0.080, 0.092, 0.082, 0.052, 0.018], "wj", n=2.6, segm=12, szer=sz, konce=("szpic", "szpic"),
+                       bez_decymacji=True, tony=[{"kat": [0, 60] if zn > 0 else [120, 180], "ton": "w"}]))
+        N = _jedn((0.34 * zn, 0.10, 1.0))
+        cz.append(loft(S, [_dod((x * zn, y, z), N, 0.094) for x, y, z in ((0.622, 3.385, 0.940), (0.655, 3.510, 0.962), (0.697, 3.680, 0.972), (0.738, 3.820, 0.955))], [0.170, 0.158, 0.088, 0.012],
+                       [0.024, 0.030, 0.026, 0.012], "u", n=2.4, segm=8, szer=sz, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"kat": [0, 60] if zn > 0 else [120, 180], "ton": "ud"}]))
+    # bufy
+    BU = ("w", "w", "wm", "wd")
+    bufy = [((0.0, 4.430, 0.330), 0.850, (1.0, 0.94, 0.98), 22, 13), ((0.985, 4.170, 0.140), 0.620, (1.0, 0.95, 1.0), 18, 11), ((-0.985, 4.170, 0.140), 0.620, (1.0, 0.95, 1.0), 18, 11),
+            ((0.640, 4.200, -0.620), 0.630, (1.0, 0.95, 1.0), 15, 9), ((-0.640, 4.200, -0.620), 0.630, (1.0, 0.95, 1.0), 15, 9), ((0.0, 4.540, -0.480), 0.720, (1.0, 0.95, 1.0), 16, 10)]
+    for p, r, sk, sg, n in bufy:
+        cz.append(klebek(S, p, r, BU, sk, segm=sg, n=n, progi=(2.0, -0.22, -0.62)))
+    for nr, kier, dl, gr, skr in ((0, (-0.42, 0.62, 0.82), 48, 0.165, 14.0), (1, (0.06, 0.66, 0.90), 44, 0.110, 8.0), (2, (-0.42, 0.66, 0.82), 44, 0.110, 14.0),
+                                  (3, (0.40, 0.68, -0.82), 40, 0.100, -10.0), (4, (-0.40, 0.68, -0.82), 40, 0.100, 10.0)):
+        p, r, sk = bufy[nr][:3]
+        cz.append(blik(S, p, r, sk, kier, dl, gr, "wj", skret=skr))
+    p, r, sk = bufy[0][:3]
+    d = _jedn((0.14, 0.60, 0.80))
+    cz.append(kula(S, tuple(p[j] + d[j] * r * sk[j] for j in range(3)), 0.048, "wj", segm=8, n=5, bez_decymacji=True))
+    # płomyk nad czapką
+    xp, zp = 0.0, 0.10
+    cz.append(loft(SP, [(xp + dx, y, zp) for dx, y in ((0.0, 5.420), (0.010, 5.450), (0.020, 5.545), (0.010, 5.665), (-0.035, 5.800), (-0.055, 5.920), (-0.015, 6.040))],
+                   [0.030, 0.110, 0.180, 0.172, 0.112, 0.056, 0.008], [0.030, 0.100, 0.150, 0.144, 0.094, 0.048, 0.008], "n", n=2.0, segm=10, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"y": [5.40, 5.60], "ton": "nj"}]))
+    for zn, dl in ((1, 0.27), (-1, 0.21)):
+        cz.append(loft(SP, [(xp + 0.100 * zn, 5.500, zp), (xp + 0.190 * zn, 5.580, zp), (xp + 0.200 * zn, 5.500 + dl * 0.72, zp), (xp + 0.160 * zn, 5.500 + dl * 1.10, zp)], [0.060, 0.075, 0.048, 0.008],
+                       [0.060, 0.070, 0.044, 0.008], "n", n=2.0, segm=6, szer=(1, 0, 0.0), konce=("szpic", "szpic"), bez_decymacji=True))
+    rp = ZG.ruch((xp, 5.40, zp), (0.25, 0, 1), kat=8.0, okres=1.3, unos=(0, 0.045, 0), unos_okres=1.9, bieg_kat=13.0, bieg_okres=0.55)
+    return S_K.rzecz("helm", "Czapka Szefa Kuchni z Płomykiem", "Master Chef Toque", _pole(0), {S: _s("Head", 5700), SP: dict(_s("Head", 260, PLOMYK), ruch=rp)}, cz,
+                     {"Efekt_Iskry": (0.0, 5.75, 0.10)}, {SP: {"neon": PLOMYK, "puls": 1.4, "migotanie": True, "ruch": "płomyk kołysze się nad czapką ±8°, w biegu ±13°"}},
+                     "puls,aura,pryzmat", glowna=S, uszy={"kolor": PS["w"], "srodek": PS["wm"]}, okrywa=SZ.GLOWA_WIERZCH, **HELM_KW)
+
+
+def szef_klata():
+    """Kremowy kitel: żółta listwa z trzema guzikami, bufiaste ramiona, żółte mankiety i rąbek, czerwona chustka z węzłem i dwoma
+    końcami (na plecach trójkąt), miętowy fartuch przewiązany w talii na kokardę."""
+    S, SD, SN, SG, SR = "Klata", "Poly", "Naramiennik", "Rekaw_Gora", "Rekaw"
+    O = Oslona(Y=[0.86, 0.94, 1.15, 1.42, 1.66, 1.80, 1.88], A=[0.805, 0.815, 0.828, 0.843, 0.835, 0.790, 0.70], B=[0.705, 0.720, 0.728, 0.738, 0.725, 0.680, 0.58], C=[0.0] * 7,
+               N=[5.0, 4.8, 4.2, 4.2, 4.0, 3.6, 3.2], ile=9)
+    cz = [O.bryla(S, "k", [{"ny": [0.6, 1.01], "ton": "c"}, {"y": [0.85, 0.95], "ton": "kd"}], segm=26, konce=("szpic", "szpic"))]
+    # poła zapięcia: lekko wypukła, z żółtą listwą po prawej stronie kota
+    cz.append(loft(S, [_przod(O, x, y, 0.004) for x, y in ((0.040, 1.74), (0.010, 1.58), (0.000, 1.30), (0.000, 1.02))], [0.240, 0.355, 0.370, 0.370], 0.022, "k", n=7.0, segm=8, konce=("szpic", "szpic"),
+                   bez_decymacji=True, tony=[{"kat": [0, 60], "ton": "kd"}]))
+    cz.append(loft(S, [_przod(O, x, y, 0.022) for x, y in ((-0.200, 1.760), (-0.300, 1.665), (-0.365, 1.560), (-0.370, 1.40), (-0.370, 1.20), (-0.370, 1.02))], 0.046, 0.026, "z", n=3.6, segm=7,
+                   szer=(1, 0.0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"kat": [100, 181], "ton": "zj"}, {"kat": [0, 55], "ton": "zd"}]))
+    for y in (1.500, 1.330, 1.160):
+        cz.append(guzik(S, _przod(O, -0.262, y, 0.034), (0, 0, 1), 0.056, segm=9))
+    # wiązanie fartucha w talii: dwa zwoje materiału
+    ys = (0.915, 0.930, 0.975, 0.988, 0.996, 1.009, 1.054, 1.068)
+    da = (-0.012, 0.022, 0.022, 0.006, 0.006, 0.022, 0.022, -0.012)
+    cz.append(loft(S, [(0, y, 0) for y in ys], [0.822 + v for v in da], [0.726 + v for v in da], "m", n=4.6, segm=26, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"y": [0.976, 1.008], "ton": "md"}, {"y": [0.91, 0.929], "ton": "md"}, {"y": [1.055, 1.07], "ton": "mj"}]))
+    # kokarda: węzeł, dwie pętle, dwa końce
+    xk, yk = 0.260, 0.995
+    zk = _przod(O, xk, yk)[2]
+    cz.append(kula(S, (xk, yk, zk + 0.070), 0.072, "m", skala=(0.95, 1.10, 0.85), segm=9, n=6, bez_decymacji=True, tony=[{"ny": [0.45, 1.01], "ton": "mj"}, {"ny": [-1.01, -0.4], "ton": "md"}]))
+    for zn in (1, -1):
+        pt = [(xk + 0.02 * zn, yk + 0.005, zk + 0.065), (xk + 0.110 * zn, yk + 0.060, zk + 0.095), (xk + 0.200 * zn, yk + 0.055, zk + 0.085), (xk + 0.225 * zn, yk - 0.005, zk + 0.062),
+              (xk + 0.150 * zn, yk - 0.035, zk + 0.055), (xk + 0.03 * zn, yk - 0.010, zk + 0.050)]
+        cz.append(loft(S, pt, [0.030, 0.052, 0.058, 0.056, 0.050, 0.028], [0.018, 0.024, 0.024, 0.024, 0.020, 0.016], "m", n=2.6, segm=6, ile=9, szer=(0.0, 0.45, 1.0), konce=("szpic", "szpic"),
+                       bez_decymacji=True, tony=[{"ny": [0.35, 1.01], "ton": "mj"}, {"ny": [-1.01, -0.35], "ton": "md"}]))
+    for zn, dl, x1 in ((1, 0.235, 0.105), (-1, 0.185, 0.085)):
+        q = [(xk + 0.020 * zn, yk - 0.020, zk + 0.080), (xk + x1 * 0.55 * zn, yk - dl * 0.45, zk + 0.100), (xk + x1 * zn, yk - dl, zk + 0.105)]
+        cz.append(loft(S, q, [0.030, 0.050, 0.062], [0.018, 0.018, 0.014], "m", n=3.0, segm=6, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"kat": [120, 240], "ton": "mj"}, {"kat": [0, 60], "ton": "md"}]))
+    # chustka: dwa zwoje opadające ku przodowi, trójkąt na plecach, węzeł i dwa końce
+
+    def zwoj(y0, spad, wys, a, b, t):
+        pts, f, ob_, m = [], [], Obwod(O, 1.72), 34
+        for i in range(m + 1):
+            s_ = ob_.L * (0.5 + i / float(m))
+            k = ob_.kat(s_)
+            p = max(0.0, -math.sin(math.radians(k)))
+            pts.append(O.punkt(k % 360.0, y0 - spad * p ** 1.6, wys + 0.010 * math.sin(2 * math.pi * i * 5.0 / m)))
+            f.append(0.62 if i in (0, m) else 0.85 if i in (1, m - 1) else 1.0)
+        return loft(S, pts, [a * v for v in f], [b * v for v in f], t[0], n=2.3, segm=8, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                    tony=[{"ny": [0.55, 1.01], "ton": t[1]}, {"ny": [-1.01, -0.35], "ton": t[2]}])
+    cz.append(zwoj(1.760, 0.130, 0.030, 0.090, 0.072, POMIDOR))
+    cz.append(zwoj(1.845, 0.105, 0.012, 0.075, 0.080, ("r", "rj", "rd")))
+    cz.append(loft(S, [_przod(O, 0.0, y, w, tyl=True) for y, w in ((1.77, 0.040), (1.62, 0.050), (1.44, 0.044), (1.27, 0.030))], [0.560, 0.430, 0.225, 0.020], [0.030, 0.032, 0.028, 0.016], "r", n=5.0,
+                   segm=10, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"kat": [0, 30], "ton": "rd"}, {"kat": [150, 180], "ton": "rj"}]))
+    zw = _przod(O, 0.0, 1.600)[2]
+    cz.append(kula(S, (0.0, 1.600, zw + 0.085), 0.112, "r", skala=(1.0, 0.98, 0.85), segm=11, n=7, bez_decymacji=True, tony=[{"n": [-0.35, 0.65, 0.65, 0.80], "ton": "rj"}, {"ny": [-1.01, -0.4], "ton": "rd"}]))
+    for zn, x1, dl in ((-1, 0.150, 0.340), (1, 0.185, 0.315)):
+        q = [(0.030 * zn, 1.560, zw + 0.085), (0.105 * zn, 1.560 - dl * 0.38, zw + 0.110), (x1 * 0.88 * zn, 1.560 - dl * 0.72, zw + 0.092), (x1 * 1.12 * zn, 1.560 - dl, zw + 0.062)]
+        cz.append(loft(S, q, [0.045, 0.100, 0.092, 0.010], [0.034, 0.044, 0.036, 0.010], "r", n=2.4, segm=8, ile=7, szer=(1, 0.35 * zn, 0), konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"kat": [180, 226], "ton": "rj"}, {"kat": [134, 180], "ton": "rj"}, {"kat": [0, 46], "ton": "rd"}]))
+        cz.append(loft(S, [_dod(v, (0, 0, 1), g) for v, g in ((_mies(q[0], q[1], 0.2), 0.036), (_mies(q[0], q[1], 0.95), 0.046), (_mies(q[1], q[2], 0.65), 0.042))], [0.006, 0.020, 0.004], 0.010, "rd", n=2.0,
+                       segm=4, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True))
+    # --- poły kitla: rozchylone, z miękkimi fałdami i żółtym rąbkiem; fartuch
+    CZ = -0.008
+    D_ = Oslona(Y=[0.40, 0.50, 0.62, 0.78, 0.93], A=[0.848, 0.826, 0.784, 0.776, 0.772], B=[0.762, 0.745, 0.722, 0.712, 0.68], C=[CZ] * 5, N=[4.6] * 5, ile=5)
+    cz.append(D_.bryla(SD, "k", [{"y": [0.38, 0.52], "ton": "kd"}], segm=22, konce=("szpic", "szpic")))
+    for k in (12, 38, 62, 118, 142, 168, 205, 335):
+        t = _jedn(_rozn(D_.punkt(k + 2.0, 0.6), D_.punkt(k - 2.0, 0.6)))
+        cz.append(loft(SD, [D_.punkt(k, y, w) for y, w in ((0.88, -0.018), (0.64, 0.000), (0.47, 0.006))], [0.045, 0.070, 0.085], [0.020, 0.026, 0.030], "k", n=2.0, segm=6, szer=t, konce=("szpic", "szpic"),
+                       bez_decymacji=True, tony=[{"kat": [0, 60], "ton": "kd"}]))
+    cz.append(loft(SD, [(0, y, CZ) for y in (0.375, 0.390, 0.480, 0.495)], [0.845, 0.874, 0.866, 0.835], [0.757, 0.786, 0.778, 0.747], "z", n=4.6, segm=24, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [0.5, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.4], "ton": "zd"}]))
+    fart = [(0.0, 0.955, 0.742), (0.0, 0.88, 0.738), (0.0, 0.77, 0.732), (0.0, 0.66, 0.742), (0.0, 0.56, 0.786), (0.0, 0.445, 0.812)]
+    aa = [0.390, 0.405, 0.425, 0.445, 0.465, 0.480]
+    cz.append(loft(SD, fart, aa, 0.020, "m", n=9.0, segm=12, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"kat": [0, 40], "ton": "md"}, {"kat": [320, 360], "ton": "md"}, {"y": [0.93, 0.96], "ton": "md"}]))
+    for zn in (1, -1):                                                       # jasny szew wzdłuż brzegów
+        cz.append(loft(SD, [((a - 0.055) * zn, y, z + 0.019) for a, (_x, y, z) in zip(aa[3:] + [aa[-1]], fart[3:5] + [(0, 0.495, 0.803)])], 0.011, 0.009, "mj", n=2.0, segm=4, konce=("szpic", "szpic"),
+                       bez_decymacji=True))
+    cz.append(loft(SD, [(x, 0.495, 0.823) for x in (-0.415, 0.0, 0.415)], 0.011, 0.009, "mj", n=2.0, segm=4, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True))
+    # --- bufiaste ramiona ze zmarszczeniami i żółtą wypustką przy szwie
+    cz.append(loft(SN, [(0.640, 1.655, 0), (0.740, 1.690, 0), (0.900, 1.712, 0), (1.080, 1.700, 0), (1.240, 1.650, 0), (1.330, 1.590, 0)], [0.31, 0.360, 0.400, 0.395, 0.320, 0.17],
+                   [0.24, 0.262, 0.285, 0.280, 0.225, 0.12], "k", n=2.3, segm=16, ile=8, szer=(0, 0, 1), konce=("szpic", "kopula"), kopula=0.5, bez_decymacji=True,
+                   tony=[{"kat": [22, 158], "ton": "kd"}]))
+    pts = [(0.745, 1.690 + 0.275 * math.sin(2 * math.pi * i / 18.0), 0.372 * math.cos(2 * math.pi * i / 18.0)) for i in range(19)]
+    cz.append(loft(SN, pts, 0.030, 0.030, "z", n=2.0, segm=5, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "zj"}, {"ny": [-1.01, -0.5], "ton": "zd"}]))
+    # --- rękawy i szerokie żółte mankiety
+    G = OslonaX(RX, Y=[1.38, 1.44, 1.50, 1.58, 1.72, 1.84], A=[0.325, 0.345, 0.325, 0.345, 0.335, 0.26], B=[0.325, 0.345, 0.325, 0.345, 0.335, 0.26], C=[0.0] * 6, N=[2.6] * 6, ile=6)
+    cz.append(G.bryla(SG, "k", [{"ny": [-1.01, -0.3], "ton": "kd"}], segm=14, konce=("szpic", "szpic")))
+    L = OslonaX(RX, Y=[1.07, 1.18, 1.32, 1.42, 1.50], A=[0.30, 0.315, 0.32, 0.325, 0.27], B=[0.30, 0.315, 0.32, 0.325, 0.27], C=[0.0] * 5, N=[2.8] * 5, ile=5)
+    cz.append(L.bryla(SR, "k", [{"ny": [-1.01, -0.5], "ton": "kd"}], segm=12, konce=("szpic", "szpic")))
+    cz.append(loft(SR, [(RX, y, 0) for y in (1.150, 1.166, 1.322, 1.330, 1.340, 1.348, 1.392, 1.406)], [0.370, 0.396, 0.402, 0.388, 0.388, 0.404, 0.404, 0.378], [0.370, 0.396, 0.402, 0.388, 0.388, 0.404, 0.404, 0.378],
+                   "z", n=2.6, segm=18, konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"y": [1.348, 1.392], "ton": "zj"}, {"y": [1.322, 1.348], "ton": "zd"}, {"ny": [-1.01, -0.6], "ton": "zd"},
+                                                                                       {"ny": [0.6, 1.01], "ton": "zj"}]))
+    return S_K.rzecz("klata", "Kitel Szefa z Miętowym Fartuchem", "Master Chef Coat", _pole(1),
+                     {S: _s("UpperTorso", 4200), SD: _s("LowerTorso", 1500), SN: _s("LeftUpperArm", 620, para="y180"), SG: _s("LeftUpperArm", 220, para="x"), SR: _s("LeftLowerArm", 560, para="x")}, cz,
+                     {"Efekt_Iskry": (0.0, 1.45, 1.0)}, {}, "aura,pryzmat", zakrywa=["UpperTorso"] + SZ.RAMIONA_ZAKRYWA, glowna=S, przechodzi=["^Ogon", "^Futro", "^Rekaw", "^Lata", "^Brzuch"])
+
+
+def szef_rekawice():
+    """Pikowane miętowe rękawice kuchenne z jednym kciukiem, czerwoną lamówką i zawieszką."""
+    S = "Rekawica"
+    M = OslonaX(RX, Y=[0.560, 0.588, 0.65, 0.76, 0.90, 1.02, 1.08], A=[0.145, 0.228, 0.305, 0.340, 0.336, 0.322, 0.30], B=[0.140, 0.218, 0.288, 0.316, 0.314, 0.308, 0.30], C=[0.02, 0.02, 0.02, 0.015, 0.01, 0.0, 0.0],
+                N=[2.2] * 7, ile=9)
+    cz = [M.bryla(S, "md", [], segm=18, konce=("szpic", "szpic"))]
+    # poduszeczki pikowania: romby na przemian w rzędach
+    ile = 11
+    for w, y in enumerate((0.635, 0.722, 0.809, 0.896, 0.983)):
+        ob = Obwod(M, y)
+        for i in range(ile):
+            s = ob.L * (i + 0.5 * (w % 2)) / ile
+            p0 = ob.punkt(s, -0.004)
+            t = ob.styczna(s)
+            k = ob.kat(s)
+            v = _jedn(_rozn(M.punkt(k, y + 0.03), M.punkt(k, y - 0.03)))
+            nr = _jedn(_il(v, t))
+            if _sk(nr, _rozn(p0, (RX, y, 0.0))) < 0:
+                nr = tuple(-q for q in nr)
+            a, h = ob.L / ile * 0.475, 0.080
+            cz.append(loft(S, [p0, _dod(p0, nr, 0.024), _dod(p0, nr, 0.036)], [a, a * 0.80, a * 0.36], [h, h * 0.80, h * 0.36], "m", n=1.12, segm=4, szer=t, konce=("szpic", "szpic"), bez_decymacji=True,
+                           tony=[{"ny": [0.36, 1.01], "ton": "ml"}, {"ny": [-1.01, -0.42], "ton": "ms"}]))
+    # kciuk od strony ciała, z przodu
+    q = [(RX - 0.180, 0.965, 0.190), (RX - 0.275, 0.900, 0.245), (RX - 0.320, 0.805, 0.275), (RX - 0.325, 0.725, 0.280)]
+    cz.append(loft(S, q, [0.095, 0.120, 0.118, 0.085], [0.090, 0.110, 0.108, 0.080], "m", n=2.2, segm=11, ile=6, szer=(1, 0, 0), konce=("szpic", "kopula"), kopula=0.8, bez_decymacji=True,
+                   tony=[{"n": [-0.35, 0.45, 0.82, 0.86], "ton": "mj"}, {"ny": [-1.01, -0.45], "ton": "md"}]))
+    # czerwona lamówka i zawieszka
+    cz.append(loft(S, [(RX, y, 0) for y in (1.020, 1.036, 1.122, 1.140)], [0.345, 0.385, 0.392, 0.365], [0.345, 0.380, 0.387, 0.365], "r", n=2.4, segm=20, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"y": [1.122, 1.141], "ton": "rj"}, {"ny": [0.85, 1.01], "ton": "rd"}, {"ny": [-1.01, -0.5], "ton": "rd"}]))
+    pz = (RX + 0.375, 1.080, -0.04)
+    q = [pz, (pz[0] + 0.075, pz[1] + 0.060, pz[2] - 0.010), (pz[0] + 0.150, pz[1] + 0.050, pz[2] - 0.020), (pz[0] + 0.160, pz[1] - 0.020, pz[2] - 0.020), (pz[0] + 0.090, pz[1] - 0.055, pz[2] - 0.010), pz]
+    cz.append(loft(S, q, 0.042, 0.018, "r", n=2.6, segm=6, ile=9, szer=(0, 0, 1), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.35, 1.01], "ton": "rj"}, {"ny": [-1.01, -0.4], "ton": "rd"}]))
+    return S_K.rzecz("rekawice", "Rękawice Kuchenne Szefa", "Master Chef Oven Mitts", _pole(2), {S: _s("LeftHand", 2400, para="x")}, cz, {"Efekt_Iskry": (RX, 0.88, 0.5)}, {}, "pryzmat",
+                     zakrywa=SZ.DLONIE_ZAKRYWA)
+
+
+def szef_pas():
+    """Beżowy pas ze srebrną klamrą i wystającym językiem, trzy słoiczki przypraw przy prawym boku, z lewej trzepaczka na kółku."""
+    S, ST = "Pas", "Trzepaczka"
+    Y0, YS, Y1 = 0.660, 0.77, 0.880
+    CZ = -0.022
+    A, B = 0.888, 0.796
+    ys = (Y0, Y0 + 0.012, Y0 + 0.030, Y0 + 0.036, Y1 - 0.036, Y1 - 0.030, Y1 - 0.012, Y1)
+    da = (-0.012, 0.010, 0.010, 0.0, 0.0, 0.010, 0.010, -0.012)
+    cz = [loft(S, [(0, y, CZ) for y in ys], [A + v for v in da], [B + v for v in da], "q", n=5.2, segm=28, konce=("szpic", "szpic"), bez_decymacji=True,
+               tony=[{"y": [Y0 - 0.01, Y0 + 0.033], "ton": "qd"}, {"y": [Y1 - 0.033, Y1 - 0.011], "ton": "qj"}, {"ny": [0.8, 1.01], "ton": "qd"}])]
+    P = Oslona([0.4, 1.0], [A, A], [B, B], [CZ, CZ], [5.2, 5.2], ile=2)
+    QT = [{"n": [-0.4, 0.4, 0.82, 0.90], "ton": "qj"}, {"kat": [0, 60], "ton": "qc"}]
+    for x, tyl in ((-0.45, True), (0.0, True), (0.45, True)):
+        cz.append(loft(S, [_przod(P, x, Y0 - 0.014, 0.014, tyl), _przod(P, x, Y1 + 0.014, 0.014, tyl)], 0.046, 0.030, "qd", n=4.0, segm=6, konce=("szpic", "szpic"), bez_decymacji=True))
+    # język pasa, szlufka, dziurki, klamra
+    cz.append(loft(S, [_przod(P, x, y, w) for x, y, w in ((0.02, YS, 0.030), (0.20, YS, 0.036), (0.36, YS, 0.036), (0.46, YS - 0.020, 0.052), (0.525, YS - 0.050, 0.075))], [0.082, 0.084, 0.084, 0.080, 0.045],
+                   [0.022, 0.022, 0.022, 0.022, 0.016], "q", n=5.0, segm=8, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.4, 1.01], "ton": "qj"}, {"ny": [-1.01, -0.4], "ton": "qd"}]))
+    for x in (0.215, 0.290):
+        cz.append(kula(S, _przod(P, x, YS, 0.058), 0.018, "qc", skala=(1, 1, 0.5), segm=6, n=3, bez_decymacji=True))
+    cz.append(loft(S, [_przod(P, 0.385, Y0 - 0.010, 0.040), _przod(P, 0.385, Y1 + 0.010, 0.040)], 0.036, 0.042, "qd", n=4.0, segm=8, konce=("szpic", "szpic"), bez_decymacji=True, tony=QT[:1]))
+    kx = -0.010
+    cz += klamra(S, _przod(P, kx, YS, 0.066), (0, 0, 1), (0, 1, 0), 0.150, 0.128, 0.034, ("x", "xj", "xd"), gr=0.036)
+    # trzy słoiczki w opaskach
+    for x, cap, tr, dy in ((-0.330, ("i", "ij"), ("a", "ad"), 0.0), (-0.520, ("t", "tj"), ("f", "fd"), 0.012), (-0.705, ("v", "vj"), ("a", "ad"), 0.030)):
+        p = _przod(P, x, YS, 0.088)
+        n = _jedn(_rozn(p, _przod(P, x, YS, 0.0)))
+        bok = _jedn(_il((0, 1, 0), n))
+        yd = 0.470 + dy
+
+        def q(y):
+            return (p[0], yd + y, p[2])
+        cz.append(loft(S, [q(y) for y in (0.0, 0.012, 0.040, 0.205, 0.240, 0.262)], [0.066, 0.084, 0.088, 0.088, 0.066, 0.052], [0.066, 0.084, 0.088, 0.088, 0.066, 0.052], tr[0], n=2.3, segm=12, szer=bok,
+                       konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"t": [0.80, 1.01], "ton": "g"}, {"y": [yd - 0.01, yd + 0.030], "ton": "g"}]))
+        cz.append(loft(S, [q(y) for y in (0.255, 0.263, 0.318, 0.328)], [0.055, 0.066, 0.066, 0.052], [0.055, 0.066, 0.066, 0.052], cap[0], n=2.0, segm=10, szer=bok, konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"ny": [0.5, 1.01], "ton": cap[1]}]))
+        cz.append(loft(S, [q(y) for y in (0.118, 0.128, 0.172, 0.182)], [0.088, 0.103, 0.103, 0.088], [0.088, 0.103, 0.103, 0.088], "qd", n=2.4, segm=12, szer=bok, konce=("szpic", "szpic"), bez_decymacji=True,
+                       tony=[{"ny": [0.5, 1.01], "ton": "q"}, {"ny": [-1.01, -0.5], "ton": "qc"}]))
+        g = _jedn(_dod(n, bok, -0.75))
+        cz.append(loft(S, [_dod(q(y), g, 0.087) for y in (0.035, 0.070, 0.112)], [0.006, 0.014, 0.010], 0.008, "gj", n=2.0, segm=4, szer=_jedn(_il((0, 1, 0), g)), konce=("szpic", "szpic"), bez_decymacji=True))
+        cz.append(kula(S, _dod(q(0.208), g, 0.080), 0.016, "gj", segm=5, n=3, bez_decymacji=True))
+        for u, y in ((0.45, 0.060), (0.95, 0.090), (0.15, 0.100)):
+            g = _jedn(_dod(n, bok, u))
+            cz.append(kula(S, _dod(q(y), g, 0.084), 0.013, tr[1], segm=4, n=2, bez_decymacji=True))
+    # szlufka z kółkiem i trzepaczka
+    xw = 0.640
+    pw = _przod(P, xw, Y0, 0.0)
+    cz.append(loft(S, [_przod(P, xw, Y0 - 0.020, 0.018), _przod(P, xw, Y1 + 0.014, 0.018)], 0.044, 0.034, "qd", n=4.0, segm=8, konce=("szpic", "szpic"), bez_decymacji=True, tony=QT))
+    c = (xw + 0.02, Y0 - 0.040, pw[2] + 0.075)
+    cz.append(GL.uszko(S, c, 0.040, 0.013, "x", os_="x", ile=9, segm=4))
+    y1 = c[1] - 0.045
+    cz.append(GL.uszko(ST, (c[0], y1, c[2]), 0.030, 0.011, "x", os_="z", ile=8, segm=4))
+    yh = y1 - 0.025
+    cz.append(loft(ST, [(c[0], y, c[2]) for y in (yh, yh - 0.012, yh - 0.120, yh - 0.132)], [0.026, 0.036, 0.040, 0.034], [0.026, 0.036, 0.040, 0.034], "b", n=2.2, segm=8, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"kat": [225, 270], "ton": "bj"}, {"kat": [0, 45], "ton": "bd"}, {"kat": [315, 360], "ton": "bd"}]))
+    yd = yh - 0.128
+    for i in range(3):
+        k = math.radians(60.0 * i + 15.0)
+        cc, s_ = math.cos(k), math.sin(k)
+        zar = [(0.012, 0.0), (0.050, -0.045), (0.084, -0.110), (0.080, -0.165), (0.040, -0.200)]
+        pts = [(c[0] + r * cc, yd + y, c[2] + r * s_) for r, y in zar] + [(c[0], yd - 0.208, c[2])] + [(c[0] - r * cc, yd + y, c[2] - r * s_) for r, y in zar[::-1]]
+        cz.append(loft(ST, pts, 0.0095, 0.0095, "x", n=2.0, segm=4, szer=(-s_, 0, cc), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.2, 1.01], "ton": "xj"}]))
+    rt = ZG.ruch((c[0], y1 + 0.02, c[2]), (0, 0, 1), kat=5.0, okres=2.2, bieg_kat=11.0, bieg_okres=0.6)
+    return S_K.rzecz("pas", "Pas Przypraw z Trzepaczką", "Master Chef Spice Belt", _pole(3), {S: _s("LowerTorso", 2150), ST: dict(_s("LowerTorso", 420), ruch=rt)}, cz, {"Efekt_Iskry": (-0.52, 0.85, 1.05)},
+                     {ST: {"ruch": "trzepaczka kołysze się na kółku ±5°, w biegu ±11°"}}, "pryzmat", okrywa=SZ.PAS_OKRYWA, przechodzi=SZ.PAS_PRZECHODZI, glowna=S)
+
+
+def szef_buty():
+    """Czerwono-brzoskwiniowe podkolanówki w pionowe pasy z wywiniętą górą i kremowe chodaki: dziurki, pasek z nitami, brązowa
+    podeszwa z obcasem."""
+    SG, SS = "But_Golen", "But_Stopa"
+    PASY = [{"kat": [k, k + 30], "ton": "r"} for k in range(15, 360, 60)]
+    G = OslonaX(BX, Y=[0.13, 0.22, 0.32, 0.46], A=[0.262, 0.262, 0.275, 0.288], B=[0.262, 0.262, 0.275, 0.288], C=[0.0] * 4, N=[2.4] * 4, ile=4)
+    cz = [G.bryla(SG, "h", PASY, segm=24, konce=("szpic", "szpic"))]
+    cz.append(loft(SG, [(BX, y, 0) for y in (0.440, 0.458, 0.510, 0.562, 0.582, 0.586)], [0.300, 0.336, 0.350, 0.336, 0.305, 0.262], [0.300, 0.336, 0.350, 0.336, 0.305, 0.262], "h", n=2.4, segm=24,
+                   konce=("szpic", "szpic"), bez_decymacji=True, tony=PASY + [{"y": [0.5825, 0.60], "ton": "c"}]))
+    # podeszwa i obcas
+    cz.append(loft(SS, [(BX, y, 0.265) for y in (0.012, 0.024, 0.082, 0.094)], [0.288, 0.308, 0.312, 0.296], [0.505, 0.528, 0.534, 0.516], "s", n=2.7, segm=22, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [0.4, 1.01], "ton": "sj"}, {"ny": [-1.01, -0.4], "ton": "sd"}, {"kat": [0, 50], "ton": "sd"}]))
+    cz.append(loft(SS, [(BX, y, -0.130) for y in (0.0, 0.010, 0.090, 0.100)], [0.250, 0.266, 0.274, 0.26], [0.140, 0.156, 0.164, 0.15], "s", n=3.4, segm=12, konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [-1.01, -0.4], "ton": "sd"}, {"kat": [0, 50], "ton": "sd"}]))
+    # chodak: pięta z podniesionym brzegiem, śródstopie, pękaty nosek
+    cz.append(loft(SS, [(BX, 0.175, -0.255), (BX, 0.185, -0.19), (BX, 0.190, -0.05), (BX, 0.185, 0.12), (BX, 0.185, 0.30), (BX, 0.175, 0.46)], [0.18, 0.258, 0.292, 0.300, 0.306, 0.29], [0.080, 0.112, 0.118, 0.115, 0.118, 0.10],
+                   "e", n=2.8, segm=14, szer=(1, 0, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [-1.01, -0.4], "ton": "ed"}, {"ny": [0.85, 1.01], "ton": "ej"}]))
+    pts = [(BX + 0.292 * math.cos(math.radians(k)), 0.288 + 0.012 * math.sin(math.radians(-k)), -0.030 + (0.225 if k < 0 or k > 180 else 0.05) * math.sin(math.radians(k))) for k in range(-200, 21, 20)]
+    cz.append(loft(SS, pts, 0.036, 0.030, "e", n=2.2, segm=6, szer=(0, 1, 0), konce=("szpic", "szpic"), bez_decymacji=True, tony=[{"ny": [0.3, 1.01], "ton": "ej"}, {"ny": [-1.01, -0.3], "ton": "ed"}]))
+    sr, r, sk = (BX, 0.175, 0.480), 0.316, (1.0, 0.66, 0.98)
+    cz.append(kula(SS, sr, r, "e", skala=sk, segm=18, n=10, bez_decymacji=True, tony=[{"ny": [-1.01, -0.12], "ton": "ed"}]))
+    cz.append(blik(SS, sr, r, sk, (-0.50, 0.55, 0.62), 46, 0.034, "ej", wys=0.012, skret=30.0, segm=8))
+    for dx, dz in ((-0.115, 0.045), (0.0, 0.075), (0.115, 0.045), (-0.060, 0.165), (0.060, 0.165), (0.150, 0.150)):
+        d = (dx / (r * sk[0]), 0.0, dz / (r * sk[2]))
+        h = math.sqrt(max(0.0, 1.0 - d[0] ** 2 - d[2] ** 2))
+        n = _jedn((d[0] / sk[0], h / sk[1], d[2] / sk[2]))
+        cz.append(guzik(SS, (sr[0] + dx, sr[1] + h * r * sk[1] + 0.001, sr[2] + dz), n, 0.030, ("sd", "sd", "sd"), plaski=0.28, segm=8))
+    # pasek przez podbicie z nitami
+    pts = []
+    for i in range(11):
+        k = math.radians(2 + 176 * i / 10.0)
+        c, s_ = math.cos(k), math.sin(k)
+        pts.append((BX + 0.322 * math.copysign(abs(c) ** 0.72, c), 0.190 + 0.180 * abs(s_) ** 0.8, 0.150 + 0.120 * s_))
+    cz.append(loft(SS, pts, [0.058, 0.066] + [0.080] * 7 + [0.066, 0.058], 0.034, "e", n=3.2, segm=8, szer=(0, 0.25, 1), konce=("szpic", "szpic"), bez_decymacji=True,
+                   tony=[{"ny": [0.70, 1.01], "ton": "ej"}, {"kat": [150, 181], "ton": "ed"}, {"kat": [0, 30], "ton": "ed"}]))
+    for zn in (1, -1):
+        cz.append(guzik(SS, (BX + 0.345 * zn, 0.205, 0.150), (zn, 0.1, 0), 0.052, ("sd", "s", "sd"), plaski=0.40, segm=9))
+        cz.append(guzik(SS, (BX + 0.360 * zn, 0.205, 0.150), (zn, 0.1, 0), 0.032, ("e", "ej", "ed"), plaski=0.55, segm=7))
+    return S_K.rzecz("buty", "Chodaki i Podkolanówki Szefa", "Master Chef Clogs", _pole(4), {SG: _s("LeftLowerLeg", 1000, para="x"), SS: _s("LeftFoot", 2000, para="x")}, cz,
+                     {"Efekt_Smuga0": (BX, 0.02, -0.2), "Efekt_Smuga1": (BX, 0.02, 0.6)}, {}, "pyl,pryzmat", zakrywa=SZ.BUTY_ZAKRYWA, glowna=SS)
+
+
+def szef():
+    return S_K.zestaw("Mag", [szef_helm(), szef_klata(), szef_rekawice(), szef_pas(), szef_buty()])
+
+
+UNIQUE = {"unique_kapitan": kapitan, "unique_kosmokot": kosmokot, "unique_szef": szef}
 
 
 def zarejestruj(zg=None):

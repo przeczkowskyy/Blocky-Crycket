@@ -1,0 +1,24 @@
+{
+ "unique_szef_helm": {
+  "Helm": 5564,
+  "Swiec_Plomyk": 236
+ },
+ "unique_szef_klata": {
+  "Klata": 3176,
+  "Poly": 916,
+  "Naramiennik": 542,
+  "Rekaw_Gora": 168,
+  "Rekaw": 408
+ },
+ "unique_szef_rekawice": {
+  "Rekawica": 2110
+ },
+ "unique_szef_pas": {
+  "Pas": 2212,
+  "Trzepaczka": 392
+ },
+ "unique_szef_buty": {
+  "But_Golen": 480,
+  "But_Stopa": 1676
+ }
+}

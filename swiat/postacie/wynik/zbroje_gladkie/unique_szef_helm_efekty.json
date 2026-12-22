@@ -1,0 +1,27 @@
+{
+ "id": "unique_szef_helm",
+ "nazwa": "Czapka Szefa Kuchni z Płomykiem",
+ "set": "Szef Kuchni Magii",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC23C",
+ "kolor_efektu2": "FFF1C4",
+ "efekty": "puls,aura,pryzmat",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    5.75,
+    0.1
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Plomyk": {
+   "neon": "FFC23C",
+   "puls": 1.4,
+   "migotanie": true,
+   "ruch": "płomyk kołysze się nad czapką ±8°, w biegu ±13°"
+  }
+ }
+}
