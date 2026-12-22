@@ -6718,5 +6718,285 @@
    ]
   },
   "swiat_czysto": true
+ },
+ "ster_okretu": {
+  "przesuniecie": [
+   0.0,
+   -0.45,
+   0.0
+  ],
+  "pochylenie_w_lapie": [
+   -6.0,
+   0.0
+  ],
+  "rasy": {
+   "czlowiek": {
+    "klip": "chod",
+    "odstep": 0.152,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "ogon": 0.223,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   },
+   "polbog": {
+    "klip": "chod",
+    "odstep": 0.158,
+    "bryla": "Ogon koncowka (TailTip)",
+    "ogon": 0.223,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   },
+   "goblin": {
+    "klip": "wiwat",
+    "odstep": 0.26,
+    "bryla": "Lata bok L2 (Head)",
+    "ogon": 0.003,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   },
+   "mroczny_elf": {
+    "klip": "atak_pchniecie",
+    "odstep": 0.245,
+    "bryla": "Plomyk jezyk 0 (TailTip)",
+    "ogon": 0.166,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   },
+   "elf": {
+    "klip": "wiwat",
+    "odstep": 0.264,
+    "bryla": "Glowa (Head)",
+    "ogon": 0.014,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   },
+   "ork": {
+    "klip": "chod",
+    "odstep": 0.152,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "ogon": 0.223,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   },
+   "demon": {
+    "klip": "chod",
+    "odstep": 0.222,
+    "bryla": "Grot ogona (TailTip)",
+    "ogon": 0.314,
+    "ziemia": 0.045,
+    "lewa_min": -0.004
+   }
+  },
+  "klipy": {
+   "idle": {
+    "odstep": 0.454,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 30,
+    "ziemia": 0.54,
+    "miecz": 2.078,
+    "miekkie": 0.852,
+    "ogon": null
+   },
+   "chod": {
+    "odstep": 0.432,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 2,
+    "ziemia": 0.296,
+    "miecz": 2.127,
+    "miekkie": 0.682,
+    "ogon": 0.168
+   },
+   "wiwat": {
+    "odstep": 0.136,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 14,
+    "ziemia": 0.535,
+    "miecz": 1.856,
+    "miekkie": 0.449,
+    "ogon": null
+   },
+   "unik": {
+    "odstep": 0.17,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 7,
+    "ziemia": 0.397,
+    "miecz": 1.9,
+    "miekkie": 0.471,
+    "ogon": null
+   },
+   "trafienie": {
+    "odstep": 0.559,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 0,
+    "ziemia": 0.54,
+    "miecz": 2.175,
+    "miekkie": 0.726,
+    "ogon": 0.381
+   },
+   "idle_miecz": {
+    "odstep": 0.4,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 30,
+    "ziemia": 0.045,
+    "miecz": 2.034,
+    "miekkie": 0.895,
+    "ogon": 0.316
+   },
+   "atak": {
+    "odstep": 0.407,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 6,
+    "ziemia": 0.322,
+    "miecz": 2.156,
+    "miekkie": 0.69,
+    "ogon": null
+   },
+   "atak_mlot": {
+    "odstep": 0.128,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.185,
+    "miecz": 2.157,
+    "miekkie": 0.395,
+    "ogon": null
+   },
+   "atak_topor": {
+    "odstep": 0.297,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 13,
+    "ziemia": 0.244,
+    "miecz": 2.148,
+    "miekkie": 0.503,
+    "ogon": 0.334
+   },
+   "atak_pchniecie": {
+    "odstep": 0.429,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 7,
+    "ziemia": 0.302,
+    "miecz": 1.737,
+    "miekkie": 0.613,
+    "ogon": null
+   },
+   "ciecie": {
+    "odstep": 0.44,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 8,
+    "ziemia": 0.364,
+    "miecz": 1.275,
+    "miekkie": 0.641,
+    "ogon": null
+   },
+   "miazdzacy_cios": {
+    "odstep": 0.142,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 18,
+    "ziemia": 0.12,
+    "miecz": 2.157,
+    "miekkie": 0.469,
+    "ogon": 0.544
+   },
+   "kamienna_skora": {
+    "odstep": 0.146,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 8,
+    "ziemia": 0.54,
+    "miecz": 2.175,
+    "miekkie": 0.446,
+    "ogon": null
+   },
+   "blok": {
+    "odstep": 0.522,
+    "bryla": "Futro biodra (LowerTorso)",
+    "klatka": 15,
+    "ziemia": 0.54,
+    "miecz": 1.681,
+    "miekkie": 0.897,
+    "ogon": 0.441
+   }
+  },
+  "najgorszy": {
+   "klip": "atak_mlot",
+   "odstep": 0.128,
+   "bryla": "Kepka mala (Head)"
+  },
+  "ziemia_min": 0.045,
+  "luka": {
+   "lapa": 0.019,
+   "przedramie": 0.045,
+   "wzdluz_przedramienia": [
+    0.118,
+    0.167,
+    0.224
+   ],
+   "lewa_min": 0.019
+  },
+  "miecz_min": 1.275,
+  "czysto": true,
+  "swiat": {
+   "czlowiek": {
+    "idle": 0.209,
+    "chod": 0.24,
+    "bieg": 0.195,
+    "skok": 0.408,
+    "spadanie": 0.183
+   },
+   "polbog": {
+    "idle": 0.209,
+    "chod": 0.24,
+    "bieg": 0.195,
+    "skok": 0.449,
+    "spadanie": 0.183
+   },
+   "goblin": {
+    "idle": 0.085,
+    "chod": 0.037,
+    "bieg": 0.159,
+    "skok": 0.315,
+    "spadanie": 0.183
+   },
+   "mroczny_elf": {
+    "idle": 0.244,
+    "chod": 0.274,
+    "bieg": 0.251,
+    "skok": 0.449,
+    "spadanie": 0.183
+   },
+   "elf": {
+    "idle": 0.156,
+    "chod": 0.163,
+    "bieg": 0.12,
+    "skok": 0.449,
+    "spadanie": 0.183
+   },
+   "ork": {
+    "idle": 0.209,
+    "chod": 0.24,
+    "bieg": 0.195,
+    "skok": 0.449,
+    "spadanie": 0.183
+   },
+   "demon": {
+    "idle": 0.365,
+    "chod": 0.386
+   }
+  },
+  "swiat_min": {
+   "odstep": 0.037,
+   "rasa": "goblin",
+   "klip": "chod",
+   "bryla": "Ogon kepka 1 (TailTip)"
+  },
+  "swiat_luka": {
+   "przedramie": [
+    0.154,
+    0.187
+   ],
+   "lapa": [
+    0.212,
+    0.212
+   ]
+  },
+  "swiat_czysto": true
  }
 }

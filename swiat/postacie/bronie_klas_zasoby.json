@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 4
+      "Y180": 2
     },
-    "sprawdzono": "2026-12-22 02:22"
+    "sprawdzono": "2026-12-22 02:52"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -4751,6 +4751,102 @@
         -0.018,
         -0.8075,
         0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_kapitan": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_kapitan_cien.glb",
+    "sha256": "0178f0b910da89fb95edfeb377874d64e40b30fde668444de7bf23d04bfba0d7",
+    "czas": "2026-12-22 02:51",
+    "operacja": "6d436b18-ac7c-4a39-a972-937d4b812fd7",
+    "asset": "103915841333652",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_kapitan",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        -0.1425,
+        -0.821,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_kosmokot": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_kosmokot_cien.glb",
+    "sha256": "e4652b3515c4e9144452f11a13a6decf08c61d9fa84f0577d76e72197896758a",
+    "czas": "2026-12-22 02:51",
+    "operacja": "63c616da-eb49-4a59-95c3-dd0652afefc3",
+    "asset": "91395828474638",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_kosmokot",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        0.0,
+        -0.1595
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unique_szef": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/unique_szef_cien.glb",
+    "sha256": "9a4e05665d35bc3a5490591ef94cff601ee86bdd6ac70bd915f6b3f2a56ce664",
+    "czas": "2026-12-22 02:51",
+    "operacja": "a0fdf4b6-156c-4b96-afc3-447b3cdedfde",
+    "asset": "128060829828404",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/unique_szef",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.531,
+        0.025
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "tarcza_ster_okretu": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_ster_okretu_cien.glb",
+    "sha256": "0c2f7120bc4ae2e42f126166fd34366595f293a04c370bfe1abb8155b90a95d7",
+    "czas": "2026-12-22 02:51",
+    "operacja": "c045216f-1771-4784-adfe-bab66c08eb40",
+    "asset": "78001535365643",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/tarcza_ster_okretu",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0005,
+        -0.3,
+        0.132
       ],
       "rot": [
         0,

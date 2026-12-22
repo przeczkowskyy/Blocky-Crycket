@@ -18,5 +18,23 @@
   "Cieciwa": 144,
   "Swiec_Sierpy": 832,
   "Swiec_Grzbiet": 516
+ },
+ "unique_kapitan": {
+  "unique_kapitan": 3708,
+  "Swiec_Oko": 140,
+  "Swiec_Blask": 54
+ },
+ "unique_kosmokot": {
+  "unique_kosmokot": 2756,
+  "Swiec_Gwiazdy": 32,
+  "Swiec_Blask": 112,
+  "Orbita_1": 396,
+  "Orbita_2": 144,
+  "Cieciwa": 84
+ },
+ "unique_szef": {
+  "unique_szef": 3086,
+  "Swiec_Zupa": 380,
+  "Swiec_Blik": 140
  }
 }

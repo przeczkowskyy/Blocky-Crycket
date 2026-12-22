@@ -1,0 +1,195 @@
+{
+ "id": "unique_kosmokot",
+ "nazwa": "Łuk Półksiężyca",
+ "set": "Kosmokot",
+ "klasa": "zwiadowca",
+ "rzadkosc": "unique",
+ "kolor_efektu": "8CFFD2",
+ "kolor_efektu2": "FFB3A1",
+ "efekty": "aura,opad,orbita,puls,smuga,pyl,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.0,
+    0.31
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "opis": "tor strzały przed majdanem: oś orbity planet, rozbłysk pyłu gwiazd (krytyk)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.12
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "majdan: gwiezdny pył opada (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.3699
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.9797,
+    -0.3999
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.9797,
+    -0.3999
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.3999
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Swiec_Gwiazdy": {
+   "neon": "8CFFD2",
+   "puls": 0.7,
+   "migotanie": true
+  },
+  "Swiec_Blask": {
+   "neon": "E9FFF7",
+   "puls": 0.4
+  },
+  "Orbita_1": {
+   "orbita": 1.0,
+   "promien": 0.21,
+   "kat": 35.0
+  },
+  "Orbita_2": {
+   "orbita": 1.0,
+   "promien": 0.21,
+   "kat": 215.0
+  }
+ },
+ "orbita": {
+  "predkosc": 60,
+  "os": "Efekt_Orbita",
+  "kepler": false
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 10,
+  "wlasna_ruch_max": 26,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ },
+ "nazwa_en": "Crescent Bow",
+ "set_en": "Cosmo Ranger",
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.015,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.9797,
+    -0.3999
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.9797,
+    -0.3999
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    0.0,
+    -0.3999
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+  "kolor": "B9FFE6",
+  "swieci": true
+ },
+ "gra": {
+  "w_grze": true,
+  "klasa": "zwiadowca",
+  "chwyt": "luk",
+  "rodzaj": "luk",
+  "poziom": 30,
+  "cena": 0,
+  "baza": {
+   "bron": 12,
+   "Luck": 8
+  },
+  "krok": {
+   "bron": 2,
+   "Luck": 1
+  },
+  "pula": "Unique (wspólna dla wszystkich krain)",
+  "kraina": null,
+  "glowna": "unique_kosmokot",
+  "kot": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "rot": [
+    39.883,
+    -176.65,
+    95.216
+   ]
+  }
+ }
+}
