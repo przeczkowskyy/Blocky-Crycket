@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T06:26:16+01:00",
+ "aktualizacja": "2026-12-23T06:26:47+01:00",
  "prace": [
   {
    "id": "efekty-dzungla",
@@ -39,6 +39,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-dzungla",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-23T06:26:47+01:00",
+   "koniec_szacowany": "2026-12-23T06:36:47+01:00",
+   "aktualizacja": "2026-12-23T06:26:47+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
