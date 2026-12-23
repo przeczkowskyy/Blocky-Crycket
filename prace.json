@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T01:55:51+01:00",
+ "aktualizacja": "2026-12-23T01:56:19+01:00",
  "prace": [
   {
    "id": "gory-w-grze",
@@ -38,19 +38,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "okno-kola-ocen",
-   "tytul": "Okno kola ulepszania: rama i uklad",
-   "stan": "w_toku",
-   "start": "2026-12-23T01:35:39+01:00",
-   "koniec_szacowany": "2026-12-23T02:35:39+01:00",
-   "aktualizacja": "2026-12-23T01:35:39+01:00",
-   "obszary": [
-    "src/client/KoloOcen.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
