@@ -1,0 +1,95 @@
+# -*- coding: utf-8 -*-
+"""Opisy arkuszy VFX: Dżungla (czyta je arkusze.py). Tło krainy jest zielone, więc przewagę mają róż, złoto, pomarańcz i błękit."""
+A = {}
+
+A["dzungla_camouflage"] = dict(
+    aktor="zwijogon", um="skupienie", zdj="views_08", kto="a green chameleon with a spiral tail and leaf-shaped scales",
+    bierz="its leaf-shaped scales and its spiral tail", nazwa="CAMOUFLAGE",
+    opis="the chameleon hides behind a turning screen of colour-changing leaf scales and gets ready for a stronger hit.",
+    e=["The giant spiral: one huge flat spiral like a rolled chameleon tail or a lollipop, two and a half turns, made of big overlapping leaf scales whose colour changes along the spiral from lime green through yellow, orange and pink to violet.",
+       "The hiding screen: seven tall leaf-shaped shields standing upright in a circle like a folding screen, each one in a different colour of the rainbow, gaps between them, EMPTY MIDDLE.",
+       "The gathering: nine loose leaf scales in different colours flying inwards along a spiral path.",
+       "The colour change: one big leaf-shaped shield split into four wide bands, green, yellow, orange and pink, with bright white edges between the bands.",
+       "The part that stays around the monster: a low collar of ten overlapping leaf scales in rainbow order, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: five leaf scales in different colours, two curled vine tips, two round shiny beads.",
+       "FOCUS status object: a round target made of three thick colour rings, pink, white and orange, with one lime green leaf scale stuck in its centre.",
+       "The mark left on the ground: a flat round mosaic of leaf shapes laid in a swirl, in rainbow colours, EMPTY MIDDLE."],
+    barwy="lime green, sunny yellow, orange, hot pink and violet, white edges, deep plum shadows")
+A["dzungla_tongue_lash"] = dict(
+    aktor="zwijogon", um="rozszarpanie", zdj="views_08", kto="a green chameleon with a spiral tail",
+    bierz="the spiral shape of its rolled tail, used here for a rolled tongue", nazwa="TONGUE LASH",
+    opis="a giant sticky pink tongue shoots out, wraps around the enemy and whips it.",
+    e=["The giant tongue, side view: a very thick pink tongue shooting out to the left in one long wave, wide at the right end, with a big round sticky tip at the left end, large shiny facets.",
+       "The tongue wrapped around: the same thick tongue wound twice like a loose spring, its round sticky tip pointing up, EMPTY MIDDLE.",
+       "The whip trail: one thick curved pink arc with a shiny white inner edge and five drops flying off it, wide at the left end and thin at the right end.",
+       "The gathering: the tongue rolled up tight like a party blower, the round tip in the centre, two short thick curved motion bands beside it.",
+       "The moment of impact: eight thick pink sticky strings stretched outwards from a low ring, each with a round end, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: four aqua drops, three pink sticky lumps, two green leaves, one short piece of pink string.",
+       "BLEEDING status object: two big beige sticking plasters crossed diagonally, slightly crooked, with three thick red drops falling below them.",
+       "The mark left on the ground: a flat sticky pink stripe rolled into a spiral, with small round drops around it."],
+    barwy="hot pink and raspberry tongue with light pink highlights, aqua drops, beige plasters, small red drops, deep plum shadows")
+A["dzungla_sleep_dust"] = dict(
+    aktor="gebokwiat", um="lodowy_pocisk", zdj="views_09", kto="a flower monster with thick red petals",
+    bierz="its thick red petals with orange tips", nazwa="SLEEP DUST",
+    opis="a flower bud flies over, opens above the enemy like a lamp and golden dust falls down that makes it sleepy.",
+    e=["The giant flower above: a huge open flower hanging upside down like a lamp shade, seen a little from below, seven thick red petals with orange tips, a round golden centre, golden dust grains falling down from it.",
+       "The flower bed: seven thick red petals lying open on the ground, their orange tips curving up like a cradle, EMPTY MIDDLE.",
+       "The flying bud: a closed pointed flower bud with twisted petals spinning towards the lower left, followed by a tail of golden dust grains of different sizes and two loose petals.",
+       "The release: a trumpet-shaped flower blowing a thick cone of round golden dust grains to the left.",
+       "The moment of impact: red petals and big golden dust grains falling down slowly in a wide ring like rain, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: four red petals with orange tips, five golden dust grains of different sizes, two small lilac crescent moons, one white feather.",
+       "SLEEP status object: a crooked nightcap made of one long folded red petal with a big round golden dust ball hanging at its tip, two round lilac bubbles floating above it.",
+       "The mark left on the ground: a flat flower print of seven rounded lilac petals with a golden centre, golden dust grains around it."],
+    barwy="coral red petals, orange tips, bright golden dust, soft lilac accents, deep plum shadows")
+A["dzungla_coconut_drop"] = dict(
+    aktor="kokosowy_silacz", um="ciecie", zdj="views_10", kto="a strong gorilla with coconut fists",
+    bierz="its big brown coconut fists and the green leaf bracelets", nazwa="COCONUT DROP",
+    opis="a giant coconut falls on the enemy's head, cracks open and white milk splashes around.",
+    e=["The giant falling coconut: a huge round brown coconut with big flat fibre facets, tilted, a tuft of green palm leaves on top, one wide white crack running across it.",
+       "The coconut broken open: two big half shells lying on the left side and on the right side, brown outside, thick white flesh inside, a wide EMPTY MIDDLE between them.",
+       "The swing trail: one thick curved arc made of long green palm leaf blades with a creamy white inner edge, wide at the left end and thin at the right end.",
+       "The gathering: three coconuts of different sizes thrown up in the air one above another, two green palm leaves turning around them.",
+       "The moment of impact: big pieces of brown shell with white inside and thick white milk drops flying outwards in a ring, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: three shell pieces, three white milk drops, one palm leaf, one striped drinking straw, one small pink cocktail umbrella.",
+       "The funny leftover after the hit: half a coconut shell worn like a helmet, a red and white striped drinking straw and a small pink cocktail umbrella sticking out of it, one milk drop at its edge.",
+       "The mark left on the ground: a flat round puddle of white milk with a wavy edge, two crossed palm leaves and a few small shell pieces on it."],
+    barwy="warm brown shells, creamy white flesh and milk, fresh green palm leaves, pink and red accents, deep plum shadows")
+A["dzungla_ancient_shell"] = dict(
+    aktor="pancernik_ruin", um="kamienna_skora", zdj="views_11", kto="an armadillo covered with old temple stones",
+    bierz="its grey stone plates with straight glowing cyan grooves", nazwa="ANCIENT SHELL",
+    opis="old temple stones fly up, lock together around the monster like an armadillo shell and glow.",
+    e=["The giant closed shell: a big half-round armadillo shell made of five overlapping curved stone bands, one straight glowing cyan groove along every band.",
+       "The stones in the air: six big curved stone plates floating in a circle with wide gaps between them, glowing cyan inner edges, EMPTY MIDDLE.",
+       "The gathering: six square stone blocks rising in a spiral, small at the bottom and bigger at the top, each with one glowing cyan groove.",
+       "The locking moment: two thick stone plates sliding together like puzzle pieces, a bright cyan line glowing in the gap between them.",
+       "The part that stays around the monster: a belt of eight small stone shields floating in a low ring, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: four stone chips, two square blocks with a cyan groove, two green leaves, one short piece of vine, one cyan crystal chip.",
+       "The shell takes a hit: one big curved stone plate with a small dent, three thick cyan arcs bouncing off it to the left.",
+       "The mark left on the ground: a flat round temple floor disc made of stone tiles with one thick glowing cyan spiral groove."],
+    barwy="blue-grey stone with light facets, bright cyan grooves, small moss green accents, deep violet shadows")
+A["dzungla_venom_spit"] = dict(
+    aktor="waz_stu_lian", um="zatruta_strzala", zdj="views_12", kto="a long green snake with a collar of red petals",
+    bierz="its long curved white fangs and its red petal collar", nazwa="VENOM SPIT",
+    opis="the snake spits two streams of magenta venom that twist around each other and splash over the enemy.",
+    e=["The giant twisted shot: two thick streams of magenta venom twisted around each other like a rope, flying to the left and joining in one fat round drop at the front end.",
+       "The venom curtain: a ring of thick magenta drips hanging down from above like melted icing, different lengths, round drops at the ends, EMPTY MIDDLE.",
+       "The shot in flight: one fat venom drop flying towards the lower left, followed by a corkscrew tail and four small drops.",
+       "The release: two long curved ivory fangs pointing down with a swelling magenta drop between their tips, four red petals behind them.",
+       "The moment of impact: five thick loops of venom jumping up like small bridges in a circle, lime green bubbles between them, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: four magenta drops, four lime green bubbles of different sizes, two red petals, one small ivory fang.",
+       "POISON status object: one wilted jungle flower hanging its head on a bent stem, thick magenta drops falling from its petals, two lime green bubbles beside it.",
+       "The mark left on the ground: a flat magenta puddle shaped like a coiled snake body without a head, lime green bubbles on it."],
+    barwy="magenta and violet venom, lime green bubbles, ivory fangs, coral red petals, indigo shadows")
+A["dzungla_bite"] = dict(
+    aktor="waz_stu_lian", um="rozszarpanie", zdj="views_12", kto="a long green snake with a collar of red petals",
+    bierz="its thick green body made of segments with leaf scales and its two long white fangs", nazwa="BITE",
+    opis="the long snake body winds around the enemy like a spring and two giant fangs stab from above.",
+    e=["The giant fangs from above: two huge curved ivory fangs side by side pointing down, set in a thick coral red gum with a collar of red petals at the top, a wide gap between the fangs.",
+       "The coil: a thick green snake body made of big segments with yellow stripes, wound two and a half times like a loose spring, no head, EMPTY MIDDLE.",
+       "The lunge trail: a thick S-shaped wave of green segments, big at the left end and smaller and smaller towards the right end.",
+       "The gathering: a green snake body pressed flat like a squeezed spring, a closed red petal bud on top of it.",
+       "The moment of the bite: thick red petals and green leaf scales bursting outwards in a ring, EMPTY MIDDLE.",
+       "Debris set, small separate pieces spread apart: three green leaf scales, three red petals, two round body segments, one ivory fang, two red drops.",
+       "BLEEDING status object: a loose loop of green vine with two ivory fangs stuck in it, one thick red drop falling from the tip of each fang.",
+       "The mark left on the ground: a flat wavy snake track curling into a spiral, two deep round bite holes in its centre."],
+    barwy="emerald and lime green segments, bright yellow stripes, coral red petals, ivory fangs, small red drops, deep teal and plum shadows")

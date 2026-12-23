@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 02:42 · Claude Code u Pawła (obrazki referencyjne wszystkich umiejętności — D-326)
+- **Polecenie Pawła (23.12, czat):** dla każdej umiejętności najpierw obrazek referencyjny, potem nowy efekt na jego podstawie.
+- **59 nowych arkuszy:** 38 umiejętności potworów i 21 gracza, w stylu Acid Splash. Razem z trzema wcześniejszymi jest komplet 62. Każdy ma osiem elementów: główny kształt, zamach albo lot, zbieranie, trafienie, odłamki, stan na trafionym i ślad na ziemi. Żaden główny kształt się nie powtarza.
+- **Do oceny Pawła:** plansze zbiorcze w raporcie `r-20261223-023356-4d5f`.
+- **Praca kilku sesji naraz:** nowy efekt to jeden plik z własnym wpisem, więc sesje nie ruszają wspólnych plików. Do tego podgląd umiejętności bez Studia, przeliczanie klipów jednego potwora, wgrywanie jednej umiejętności i kolejka do Play.
+- **Bez zmian:** wygląd gry, obrażenia i długość tur. Spore Cloud i Thorn Maul przeszły na nowy sposób zapisu i wyglądają tak samo.
+- **Sprawdzone:** testy walki 78/78, próby w Play na komputerze (Spore Cloud, Thorn Maul, Poison Arrow i po jednej umiejętności z Bagna, Dżungli, Pustyni i Gór).
+- **Koszt:** 126 kredytów Higgsfield. Do Roblox nic nie wgrywano.
+- **Dalej:** nowe efekty, kraina po krainie, potem umiejętności gracza.
+- **Pliki:** `assets/refs/vfx_umiejetnosci/` (arkusze, `CZYTAJ.md`, `arkusze.py`, `opisy_*.py`), `swiat/test_walki2/` (`scenki.py`, `wdroz_umiejetnosc.py`, `klipy_aktora.py`, `Choreografie`, `OdtwarzaczWalki2`, `Efekty3D`, `ScenkaMuchomor`, `ScenkaWilk`, testy, README), `tools/walka/luau_mini.py`, skill `animacje-i-efekty` (`references/walka.md`), [[Zadania]].
+
 ## 2026-12-23 02:37 · Claude Code u Karola (regresja całej gry po nowym drzewku)
 - **Co sprawdzone:** 27 prób w Play (00:47–01:58) na wersji z nowym drzewkiem i zmianami agenta Pawła z 22.12. Jego zmian wgranych po północy ta regresja nie obejmuje.
 - **Jeden prawdziwy błąd, naprawiony:** nad karczmarzem zniknęły na stałe imię i rola. Od 22.12 czerwone „!” questów jest zawsze na wierzchu, a skrypt NPC brał je za dymek i chował tabliczkę. Teraz znak wisi nad tabliczką i jej nie chowa (`swiat/npc_gra/zrodla/KlientNpc.client.luau`, wgrane do Studio).

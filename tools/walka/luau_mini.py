@@ -29,6 +29,7 @@ class BladLuau(Exception):
     def __init__(self, wartosc):
         super().__init__(wartosc)
         self.wartosc = wartosc
+        self.slad = []                                 # funkcje, przez ktore blad przeszedl (od najglebszej)
 
 
 # ------------------------------------------------------------------------------------------------ wartosci
@@ -801,8 +802,10 @@ class Parser:
             elif w == "-":
                 def e(z):
                     v = arg(z)
-                    if not isinstance(v, float):
+                    if v is None or isinstance(v, (bool, str, Tabela, Funkcja)):
                         raise BladLuau("attempt to perform arithmetic (unm) on %s" % typ(v))
+                    if not isinstance(v, float):       # Vector3 malego swiata Roblox (podmienia _arytm)
+                        return _arytm("*", v, -1.0)
                     return -v
             else:
                 def e(z):
@@ -860,7 +863,7 @@ class Parser:
                 return lambda z: False
             if w == "function":
                 self.bierz()
-                f = self.funkcja("(anonimowa)")
+                f = self.funkcja("(%s:%d)" % (self.nazwa, self.pk()[2]))
                 return f
             if w == "if":
                 self.bierz()
@@ -885,7 +888,17 @@ class Parser:
         if r == "op" and w == "{":
             return self.konstruktor()
         if r == "op" and w == "...":
-            self.blad("... poza funkcja nie jest obslugiwane")
+            self.bierz()
+
+            def wiele(z):
+                s_ = z.znajdz("...")
+                return list(s_.z["..."]) if s_ else []
+
+            def e(z):
+                w_ = wiele(z)
+                return w_[0] if w_ else None
+            e.wiele = wiele
+            return e
         p = self.wyrazenie_przyrostkowe()
         return p[3]
 
@@ -964,17 +977,22 @@ class Parser:
                 argi = self.argumenty()
                 obj_f = f
 
-                def wiele(z, o=obj_f, m=m, argi=argi):
+                def wiele(z, o=obj_f, m=m, argi=argi, linia=linia):
                     obj = o(z)
                     fn = _indeksuj(obj, m)
+                    if fn is None:
+                        raise BladLuau("%s:%d: attempt to call a nil value (method '%s')" % (self.nazwa, linia, m))
                     return self.interp.wywolaj(fn, [obj] + Parser.wartosci(argi, z))
                 wynik = ("wywolanie", None, wiele, (lambda wl: (lambda z: (lambda r_: r_[0] if r_ else None)(wl(z))))(wiele))
             elif (r == "op" and w in ("(", "{")) or r == "napis":
                 argi = self.argumenty()
-                fn_f = f
+                fn_f, opis = f, "'%s'" % wynik[1] if wynik[0] == "nazwa" else "pole"
 
-                def wiele(z, fn_f=fn_f, argi=argi):
-                    return self.interp.wywolaj(fn_f(z), Parser.wartosci(argi, z))
+                def wiele(z, fn_f=fn_f, argi=argi, linia=linia, opis=opis):
+                    fn = fn_f(z)
+                    if fn is None:
+                        raise BladLuau("%s:%d: attempt to call a nil value (%s)" % (self.nazwa, linia, opis))
+                    return self.interp.wywolaj(fn, Parser.wartosci(argi, z))
                 wynik = ("wywolanie", None, wiele, (lambda wl: (lambda z: (lambda r_: r_[0] if r_ else None)(wl(z))))(wiele))
             else:
                 break
@@ -1022,10 +1040,16 @@ class Interpreter:
             z = Zasieg(fn.zasieg)
             for i, p in enumerate(fn.parametry):
                 z.z[p] = argi[i] if i < len(argi) else None
+            if fn.wariadyczna:
+                z.z["..."] = argi[len(fn.parametry):]
             try:
                 fn.cialo(z)
             except _Zwroc as r:
                 return r.wartosci
+            except BladLuau as e:
+                if len(e.slad) < 8:
+                    e.slad.append(fn.nazwa or "?")
+                raise
             return []
         if callable(fn):
             r = fn(*argi)

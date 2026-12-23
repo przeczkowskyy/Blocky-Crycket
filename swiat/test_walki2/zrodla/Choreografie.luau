@@ -176,15 +176,7 @@ Ch.POLA_CZASU = { "styl", "predkosc", "luk", "kamera", "stronaKamery", "zamach",
 Ch.UMIEJETNOSCI_AKTORA = {
 	-- Las: wilk zostawia krąg jeżynowych kolców, Grzybek stawia nad celem wielki kapelusz, Troll wbija pień (Slime i Strażnik
 	-- Gaju są jedynymi właścicielami wpisów ogólnych kwasny_plusk i uscisk_korzeni)
-	cierniowy_wilk = {
-		-- z boku widać skok, warkocz pnączy i koronę cierni (ScenkaWilk); czas jak we wpisie ogólnym
-		rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.6, kamera = "boczny", nazwa = "Cierniowe szarpanie", wyglady = { krwawienie = "wieniec_cierni" } },
-	},
-	muchomornik = {
-		-- z boku widać kapelusz, który odskakuje jak pokrywka, falę i wielki kapelusz nad celem (ScenkaMuchomor); zamach = tyle
-		-- studów nad głowami zostaje w kadrze (kapelusz mieści się pod paskami życia). Czas jak we wpisie ogólnym
-		chmura_zarodnikow = { styl = "chmura", kolor = "#B07CFF", wybuch = "zarodniki", wstrzas = 0.45, kamera = "boczny", zamach = 4, wyglady = { trucizna = "muchomor_na_glowie" } },
-	},
+	-- (wilk i Muchomornik mają wpisy w swoich plikach: ScenkaWilk, ScenkaMuchomor — patrz WPISY_SCENEK na końcu)
 	lesny_troll = {
 		ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.85, kamera = "zaBroniacym", nazwa = "Cios pniem" },
 	},
@@ -321,8 +313,6 @@ Ch.KOLOR_OBRAZEN = { fizyczne = "#FFFFFF", magiczne = "#C08CFF" }
 -- lot chmury (duszki, wąż dymu) zamiast kul z Efekty3D; nazwa i wyglady = jak w UMIEJETNOSCI_AKTORA (dla krain, których wpis
 -- powstaje dopiero w Play).
 Ch.SCENKI_AKTORA = {
-	cierniowy_wilk = { rozszarpanie = { scenka = "cierniowe_pazury", stop = 0.08 } }, -- arkusz Pawła 22.12.2026: ScenkaWilk
-	muchomornik = { chmura_zarodnikow = { scenka = "chmura_muchomora", stop = 0.07, wlasnyLot = true } }, -- arkusz przyjęty przez Pawła 22.12.2026: ScenkaMuchomor
 	lesny_troll = { ogluszajace_uderzenie = { scenka = "pien", stop = 0.1 } },
 	rechotek = { uderzenie_z_gory = { scenka = "plask", stop = 0.08 } },
 	bulgotnik = { bariera = { scenka = "banka" }, chmura_zarodnikow = { scenka = "ogniki", wlasnyLot = true } },
@@ -347,5 +337,34 @@ Ch.SCENKI_AKTORA = {
 	kamienny_pasterz = { ogluszajace_uderzenie = { scenka = "g_dzwon_wielki", stop = 0.1, wstrzas = 0.9, zWybuchem = true }, miazdzacy_cios = { scenka = "g_owca", stop = 0.09, wstrzas = 0.75, zWybuchem = true },
 		lodowy_pocisk = { scenka = "g_wiatr", stop = 0.06, wstrzas = 0.5, zWybuchem = true } },
 }
+
+--[[ WPISY Z PLIKÓW SCENEK (23.12.2026, arkusze D-326): plik Scenka<Nazwa>.luau może mieć tabelę WPISY — klucz aktora (potwór
+	albo klasa gracza) → id umiejętności → PEŁNY wpis: pola UMIEJETNOSCI, UMIEJETNOSCI_AKTORA i SCENKI_AKTORA razem. Odtwarzacz
+	dopisuje je przy starcie i mają pierwszeństwo przed tabelami wyżej, także przed wpisami, które klienci Pustyni i Gór
+	tworzą w Play. Przebudowa umiejętności to więc jeden własny plik i kilka sesji może pracować naraz.
+	  pola czasu (POLA_CZASU) jak we wpisie ogólnym; wolno zmienić tylko kamera, stronaKamery i zamach — to sam kadr
+	  nazwa i wyglady trzeba przepisać z dotychczasowego wpisu (nic się nie dziedziczy)
+	  bron = { <rodzaj broni> = wpis } zastępuje wpis, gdy aktor trzyma tę broń (proca Zwiadowcy: UMIEJETNOSCI_BRONI)
+	Test bez Studia pilnuje tych zasad (test_odtwarzacza: test_wpisy_scenek). ]]
+Ch.WPISY_SCENEK = {}
+function Ch.dopisz(wpisy)
+	for aktor, umiejetnosci in wpisy do
+		local cel = Ch.WPISY_SCENEK[aktor] or {}
+		Ch.WPISY_SCENEK[aktor] = cel
+		for um, wpis in umiejetnosci do
+			cel[um] = wpis
+		end
+	end
+end
+
+-- wpis z pliku scenki dla aktora, umiejętności i broni w łapie; nil = obowiązują tabele wyżej
+function Ch.zeScenki(aktor: string, um: string, rodzajBroni: string?)
+	local wpisy = Ch.WPISY_SCENEK[aktor]
+	local w = wpisy and wpisy[um]
+	if w and w.bron and rodzajBroni and w.bron[rodzajBroni] then
+		return w.bron[rodzajBroni]
+	end
+	return w
+end
 
 return Ch

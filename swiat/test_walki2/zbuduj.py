@@ -54,6 +54,7 @@ for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_
         sys.path.insert(0, _s)
 from cel_studio import MIEJSCE, wybierz_studio  # noqa: E402  (wybór okna jak w v1 — plik v1 tylko czytamy)
 import aktorzy as A  # noqa: E402
+import scenki as SC  # noqa: E402
 
 KONTENER = "TestWalki2"
 STRAZNIK = 'if not game:GetService("RunService"):IsStudio() then'
@@ -76,9 +77,8 @@ SKRYPTY = [
     ("zrodla/ScenkiWalki.luau", "ModuleScript", "Moduly/ScenkiWalki", None),
     # Karol 22.12 (zadanie: 13 nowych heksów, D-325): czwarte i super-umiejętności ścieżek klas
     ("zrodla/ScenkiDrzewka.luau", "ModuleScript", "Moduly/ScenkiDrzewka", None),
-    ("zrodla/ScenkaSlime.luau", "ModuleScript", "Moduly/ScenkaSlime", None),  # Acid Splash Slime'a (22.12.2026)
-    ("zrodla/ScenkaWilk.luau", "ModuleScript", "Moduly/ScenkaWilk", None),  # Thorn Maul Cierniowego Wilka (22.12.2026)
-    ("zrodla/ScenkaMuchomor.luau", "ModuleScript", "Moduly/ScenkaMuchomor", None),  # Spore Cloud Muchomornika (23.12.2026)
+    # pliki scenek Scenka<Nazwa>.luau: jedna umiejętność albo jeden potwór na plik (scenki.py znajduje je same)
+    *[("zrodla/%s.luau" % n, "ModuleScript", "Moduly/" + n, None) for n in SC.nazwy()],
     # 27.11.2026: portrety potworów (obrazy w Roblox) — wygenerowany przez ikony_potworow.py luau
     ("zrodla/IkonyPotworow.luau", "ModuleScript", "Moduly/IkonyPotworow", None),
     ("zrodla/PortretyPotworow.luau", "ModuleScript", "Moduly/PortretyPotworow", None),  # awatary z Higgsfield (28.11)

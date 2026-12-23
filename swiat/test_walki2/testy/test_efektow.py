@@ -5,6 +5,7 @@ na atrapach Roblox (unittest).
 
     python -B swiat/test_walki2/testy/test_efektow.py            # testy
     python -B swiat/test_walki2/testy/test_efektow.py --tabela   # tabela kosztu efektów (do README)
+    python -B swiat/test_walki2/testy/test_efektow.py --scenka chmura_muchomora   # tylko jedna scenka (kilka sekund)
 
 Co to sprawdza (i czego NIE):
   • każdy pocisk, wybuch, ozdoba statusu i efekt dodatkowy (fala, pazury, kły, obłok drobin, chmura, korzenie, kałuża,
@@ -29,17 +30,15 @@ sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 KATALOG = os.path.dirname(TU)
 REPO = os.path.dirname(os.path.dirname(KATALOG))
-for _s in (os.path.join(REPO, "tools", "walka"), TU):
+for _s in (os.path.join(REPO, "tools", "walka"), KATALOG, TU):
     if _s not in sys.path:
         sys.path.insert(0, _s)
 import luau_mini as LM  # noqa: E402
+import scenki as SC  # noqa: E402  (pliki Scenka<Nazwa>.luau: lista sama się uzupełnia)
 
 ZRODLO = os.path.join(KATALOG, "zrodla", "Efekty3D.luau")
 SCENKI = os.path.join(KATALOG, "zrodla", "ScenkiWalki.luau")
 SCENKI_DRZEWKA = os.path.join(KATALOG, "zrodla", "ScenkiDrzewka.luau")   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
-SCENKA_SLIME = os.path.join(KATALOG, "zrodla", "ScenkaSlime.luau")        # Acid Splash (22.12.2026)
-SCENKA_WILK = os.path.join(KATALOG, "zrodla", "ScenkaWilk.luau")          # Thorn Maul (22.12.2026)
-SCENKA_MUCHOMOR = os.path.join(KATALOG, "zrodla", "ScenkaMuchomor.luau")  # Spore Cloud (23.12.2026)
 LICZBY = {"X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
 CZESCI = {"Part", "WedgePart"}
 
@@ -171,17 +170,14 @@ class Swiat:
         self.scenki = I.wymagaj("ScenkiWalki")
         self.rejestry = {r: set(self.E.get(r).d) for r in ("POCISKI", "WYBUCHY", "WYGLADY")}   # sam Efekty3D
         I.wywolaj(self.scenki.get("zarejestruj"), [self.E])
-        pociski = set(self.E.get("POCISKI").d)
+        przed = {r: set(self.E.get(r).d) for r in ("POCISKI", "WYBUCHY", "WYGLADY")}
         I.laduj("ScenkiDrzewka", bez_rzutowan(czytaj(SCENKI_DRZEWKA)))
         I.wywolaj(I.wymagaj("ScenkiDrzewka").get("zarejestruj"), [self.E, self.scenki])
         m.set("atan2", lambda y, x: math.atan2(y, x))
-        I.laduj("ScenkaSlime", bez_rzutowan(czytaj(SCENKA_SLIME)))
-        I.wywolaj(I.wymagaj("ScenkaSlime").get("zarejestruj"), [self.E, self.scenki])
-        I.laduj("ScenkaWilk", bez_rzutowan(czytaj(SCENKA_WILK)))
-        I.wywolaj(I.wymagaj("ScenkaWilk").get("zarejestruj"), [self.E, self.scenki])
-        I.laduj("ScenkaMuchomor", bez_rzutowan(czytaj(SCENKA_MUCHOMOR)))
-        I.wywolaj(I.wymagaj("ScenkaMuchomor").get("zarejestruj"), [self.E, self.scenki])
-        self.pociski_drzewka = sorted(set(self.E.get("POCISKI").d) - pociski)
+        for n in SC.nazwy():
+            I.laduj(n, bez_rzutowan(SC.zrodlo(n)))
+            I.wywolaj(I.wymagaj(n).get("zarejestruj"), [self.E, self.scenki])
+        self.z_plikow = {r: sorted(set(self.E.get(r).d) - s) for r, s in przed.items()}     # ScenkiDrzewka i Scenka<Nazwa>
         self.folder = self.nowa("Folder")
         self.fx = I.wywolaj(self.E.get("nowe"), [self.folder, LM.Tabela()])[0]
 
@@ -494,7 +490,7 @@ class TestEfektow(unittest.TestCase):
     def _scenki(self, czesc):
         """Każda faza każdej scenki, pocisk i ozdoba ScenkiWalki: kończy się przy ×1/×2/×4, nic nie zostawia poza pulą,
         nie przekracza budżetu brył na telefon; druga walka tą samą umiejętnością bierze bryły z puli."""
-        for nazwa, sc in sorted(self.s.scenki.get("SCENKI").d.items())[czesc::4]:
+        for nazwa, sc in [x for x in sorted(self.s.scenki.get("SCENKI").d.items()) if not JEDNA or x[0] == JEDNA][czesc::4]:
             for krytyk in (False, True):
                 s = Swiat()
                 try:
@@ -520,7 +516,7 @@ class TestEfektow(unittest.TestCase):
 
     def test_8_pociski_i_ozdoby_scenek(self):
         s = self.s
-        for nazwa in list(s.scenki.get("POCISKI").d) + s.pociski_drzewka:
+        for nazwa in list(s.scenki.get("POCISKI").d) + s.z_plikow["POCISKI"]:
             for tempo in TEMPA:
                 for opcje in ({}, {"chybiony": True}, {"zostaw": 0.75}):
                     with self.subTest(pocisk=nazwa, tempo=tempo, **opcje):
@@ -529,7 +525,7 @@ class TestEfektow(unittest.TestCase):
                         s.kroki(tempo / 60)
                         self.assertEqual(s.ostrzezenia, [])
                         self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
-        for nazwa in s.scenki.get("WYBUCHY").d:
+        for nazwa in list(s.scenki.get("WYBUCHY").d) + s.z_plikow["WYBUCHY"]:
             for tempo in TEMPA:
                 with self.subTest(wybuch=nazwa, tempo=tempo):
                     od = len(s.inst)
@@ -537,7 +533,7 @@ class TestEfektow(unittest.TestCase):
                     self.assertLess(s.kroki(tempo / 60) * tempo / 60, 2.0)
                     self.assertEqual(s.ostrzezenia, [])
                     self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
-        for nazwa in list(s.scenki.get("WYGLADY").d) + ["sidla_candy", "tarcza_peka", "wieniec_cierni", "muchomor_na_glowie"]:
+        for nazwa in list(s.scenki.get("WYGLADY").d) + s.z_plikow["WYGLADY"]:
             with self.subTest(ozdoba=nazwa):
                 od = len(s.inst)
                 o = s.wolaj("wyglad", nazwa, s.aktor())[0]
@@ -560,6 +556,7 @@ class TestEfektow(unittest.TestCase):
 
 BRYL_NA_SZCZYCIE = 130   # najcięższa chwila scenki (trafienie); rozmiar, nie liczba, decyduje o koszcie na telefonie
 SZCZYTY = {}
+JEDNA = ""   # --scenka <nazwa>: tylko ta scenka (szybki test przy pracy nad jednym plikiem)
 
 
 def kontekst(s, krytyk):
@@ -583,6 +580,12 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
     if "--tabela" in sys.argv:
         tabela()
+    elif "--scenka" in sys.argv:
+        i = sys.argv.index("--scenka")
+        JEDNA = sys.argv[i + 1]
+        wynik = unittest.TextTestRunner(verbosity=1).run(unittest.TestSuite([TestEfektow("test_7a_scenki")]))
+        print("Szczyt brył:", {f: v for (n, f), v in sorted(SZCZYTY.items())} or "NIE MA TAKIEJ SCENKI: " + JEDNA)
+        sys.exit(0 if wynik.wasSuccessful() and SZCZYTY else 1)
     else:
         wynik = unittest.main(verbosity=1, exit=False).result
         print("Szczyt brył scenek:", {"/".join(k): v for k, v in sorted(SZCZYTY.items())})

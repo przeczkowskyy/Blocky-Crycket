@@ -54,6 +54,7 @@ import wzorcowe as WZ  # noqa: E402
 import aktorzy as A  # noqa: E402
 import zestawy as ZE  # noqa: E402
 import luau_mini as LM  # noqa: E402
+import scenki as SC  # noqa: E402  (pliki Scenka<Nazwa>.luau i ich wpisy: lista sama się uzupełnia)
 import sprawdz_luau as SL  # noqa: E402
 
 ZRODLA = os.path.join(KATALOG, "zrodla")
@@ -178,9 +179,7 @@ class Zrodla:
     scenki = czytaj(os.path.join(ZRODLA, "ScenkiWalki.luau"))   # duże efekty umiejętności (22.12.2026)
     ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
     scenki_drzewka = czytaj(os.path.join(ZRODLA, "ScenkiDrzewka.luau"))   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
-    slime = czytaj(os.path.join(ZRODLA, "ScenkaSlime.luau"))   # Acid Splash (22.12.2026)
-    wilk = czytaj(os.path.join(ZRODLA, "ScenkaWilk.luau"))   # Thorn Maul (22.12.2026)
-    muchomor = czytaj(os.path.join(ZRODLA, "ScenkaMuchomor.luau"))   # Spore Cloud (23.12.2026)
+    z_plikow = "\n".join(SC.zrodlo(n) for n in SC.nazwy())   # Scenka<Nazwa>.luau (arkusze D-326)
     ustawienia = czytaj(os.path.join(ZRODLA, "Ustawienia.luau"))
     dziennik = czytaj(os.path.join(REPO, "src", "shared", "Walka", "Dziennik.luau"))
     wzorcowe_luau = czytaj(os.path.join(ZRODLA, "Wzorcowe.luau"))
@@ -192,17 +191,32 @@ class Zrodla:
     NIEZNANE = re.search(r'Ch\.NIEZNANE\s*=\s*"([a-z_]+)"', ch).group(1)
     OBSLUGA = funkcje(odtw, "Obsluga")
     CHOREO = funkcje(odtw, "Choreo")
-    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M)) | set(re.findall(r"^\tScenki\.([a-z_]+) = \{", scenki_drzewka + slime + wilk + muchomor, re.M))
-    POCISKI = funkcje(efekty, "Pocisk") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.POCISKI = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.POCISKI\.([a-z_]+)", scenki_drzewka))
-    WYBUCHY = funkcje(efekty, "Wybuch") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYBUCHY = \{(.*)\}", scenki, re.M).group(1)))
-    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.WYGLADY\.([a-z_]+)", scenki_drzewka + slime + wilk + muchomor))
+    SCENKI = set(re.findall(r"^Scenki\.([a-z_]+) = (?:\{|zloz\()", scenki, re.M)) | set(re.findall(r"^\tScenki\.([a-z_]+) = \{", scenki_drzewka + z_plikow, re.M))
+    POCISKI = funkcje(efekty, "Pocisk") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.POCISKI = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.POCISKI\.([a-z_]+)", scenki_drzewka + z_plikow))
+    WYBUCHY = funkcje(efekty, "Wybuch") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYBUCHY = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.WYBUCHY\.([a-z_]+)", z_plikow))
+    WYGLADY = funkcje(efekty, "Wyglad") | set(re.findall(r"([a-z_]+) = ", re.search(r"^M\.WYGLADY = \{(.*)\}", scenki, re.M).group(1))) | set(re.findall(r"Efekty\.WYGLADY\.([a-z_]+)", scenki_drzewka + z_plikow))
     IKONY = set(re.findall(r"^\t([a-z_]+) = \{\n\t\tpaleta", ui, re.M))
     TYPY = re.findall(r'"([a-z_]+)"', re.search(r"Dziennik\.TYPY\s*=\s*\{(.*?)\}", dziennik, re.S).group(1))
 
 
 # dane odtwarzacza wykonane interpreterem (Choreografie: tabele wyglądu, etykiety premii)
 _I = interpreter()
-CH = LM.z_luau(modul(_I, "Choreografie"))
+_CH = modul(_I, "Choreografie")
+WPISY = SC.wpisy()                                             # {aktor: {umiejętność: pełny wpis}} z plików Scenka<Nazwa>.luau
+_I.wywolaj(_CH.get("dopisz"), [LM.do_luau(WPISY)])              # tak samo robi odtwarzacz przy starcie
+CH = LM.z_luau(_CH)
+KADR = {"kamera", "stronaKamery", "zamach"}                     # te z POLA_CZASU wolno zmienić w pliku scenki: sam kadr
+
+
+def krainy_z_play():
+    """Pustynia i Góry: {potwór: {umiejętność: zmiany wpisu ogólnego}} z walka.py tych krain (w Play → UMIEJETNOSCI_AKTORA)."""
+    wynik = {}
+    for kraina in ("pustynia_potwory", "gory_potwory"):
+        with open(os.path.join(REPO, "swiat", kraina, "do_gry", "walka.py"), encoding="utf-8") as f:
+            drzewo = ast.parse(f.read())
+        tabela = next(x.value for x in drzewo.body if isinstance(x, ast.Assign) and getattr(x.targets[0], "id", "") == "POTWORY")
+        wynik.update({k: {u: v[1] for u, v in d["um"].items()} for k, d in ast.literal_eval(tabela).items()})
+    return wynik
 PLAN = modul(_I, "PlanWalki")
 PLAN_PY = LM.z_luau(PLAN)
 
@@ -531,21 +545,17 @@ class Pokrycie(unittest.TestCase):
         potwory = {w["klucz"]: [u for u in w["umiejetnosci"] if u in S.UMIEJETNOSCI] for w in A.AKTORZY if w["klucz"] not in bohaterowie}
         for klucz, um in sa.items():
             potwory.setdefault(klucz, list(um))                 # Pustynia i Góry (tabele powstają w Play)
-        gracza = {u for w in A.AKTORZY if w["klucz"] in bohaterowie for u in w["umiejetnosci"] if u in og}
-        scenki, nazwy = {og[u]["scenka"]: "gracz/" + u for u in gracza}, {S.UMIEJETNOSCI[u]["nazwa"]: "gracz/" + u for u in gracza}
+        gracza = {u: w["klucz"] for w in A.AKTORZY if w["klucz"] in bohaterowie for u in w["umiejetnosci"] if u in og}
+        scenki = {WPISY.get(k, {}).get(u, og[u])["scenka"]: "gracz/" + u for u, k in gracza.items()}
+        nazwy = {S.UMIEJETNOSCI[u]["nazwa"]: "gracz/" + u for u in gracza}
         ui = czytaj(os.path.join(ZRODLA, "InterfejsWalki2.luau"))
-        krain = {}                                              # nazwy Pustyni i Gór: walka.py tych krain (w Play → UMIEJETNOSCI_AKTORA)
-        for kraina in ("pustynia_potwory", "gory_potwory"):
-            with open(os.path.join(REPO, "swiat", kraina, "do_gry", "walka.py"), encoding="utf-8") as f:
-                drzewo = ast.parse(f.read())
-            tabela = next(x.value for x in drzewo.body if isinstance(x, ast.Assign) and getattr(x.targets[0], "id", "") == "POTWORY")
-            krain.update({k: {u: v[1].get("nazwa") for u, v in d["um"].items()} for k, d in ast.literal_eval(tabela).items()})
+        krain = {k: {u: z.get("nazwa") for u, z in um.items()} for k, um in krainy_z_play().items()}
         self.assertEqual(len(krain), 10)
         self.assertTrue(set(krain) <= set(potwory))
         for klucz, um in sorted(potwory.items()):
             for u in um:
                 gdzie = "%s/%s" % (klucz, u)
-                w = sa.get(klucz, {}).get(u, og[u])
+                w = WPISY.get(klucz, {}).get(u) or sa.get(klucz, {}).get(u, og[u])
                 self.assertNotIn(w["scenka"], scenki, "%s: scenka jak u %s" % (gdzie, scenki.get(w["scenka"])))
                 scenki[w["scenka"]] = gdzie
                 if klucz in krain:                              # te nazwy są od razu po angielsku
@@ -596,12 +606,6 @@ class Pokrycie(unittest.TestCase):
                 self.assertTrue(set(w) <= znane_pola, "%s: nieznane pola %s" % (gdzie, sorted(set(w) - znane_pola)))
                 baza = ogolne[uid]
                 for pole in pola_czasu:
-                    if (klucz, uid, pole) == ("cierniowy_wilk", "rozszarpanie", "kamera"):
-                        self.assertEqual(w.get(pole), "boczny", gdzie)   # Thorn Maul (22.12.2026): z boku widać skok i pazury
-                        continue
-                    if (klucz, uid) == ("muchomornik", "chmura_zarodnikow") and pole in ("kamera", "zamach"):
-                        self.assertEqual(w.get(pole), {"kamera": "boczny", "zamach": 4}[pole], gdzie)   # Spore Cloud (23.12.2026)
-                        continue
                     self.assertEqual(w.get(pole), baza.get(pole), "%s: pole czasu / kamery „%s” inne niż we wpisie ogólnym"
                                      % (gdzie, pole))
                 styl = w["styl"]
@@ -673,7 +677,12 @@ class Pokrycie(unittest.TestCase):
             return _I.wywolaj(sesja.get("wygladEfektu"), [efekt, uid, klucz])[0]
 
         wa, ogolne = CH["UMIEJETNOSCI_AKTORA"], CH["UMIEJETNOSCI"]
-        self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "straznik_klepsydry"), "zegar_candy")
+
+        def zwykly(klucz, uid):
+            """Aktor bez wpisu w pliku scenki: przykłady niżej dotyczą tylko tabel w Choreografie."""
+            return uid not in WPISY.get(klucz, {})
+        if zwykly("straznik_klepsydry", "kamienna_skora"):
+            self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "straznik_klepsydry"), "zegar_candy")
         sprawdzone = 0
         for aktor in A.AKTORZY:
             klucz = aktor["klucz"]
@@ -681,14 +690,16 @@ class Pokrycie(unittest.TestCase):
                 if uid not in S.UMIEJETNOSCI:
                     continue
                 w = wpis(uid, klucz)
-                if klucz in wa and uid in wa[klucz]:
+                if not zwykly(klucz, uid):
+                    self.assertEqual(w, WPISY[klucz][uid], "%s/%s: wpis z pliku scenki nie ma pierwszeństwa" % (klucz, uid))
+                elif klucz in wa and uid in wa[klucz]:
                     self.assertEqual(w, dict(wa[klucz][uid], **CH["SCENKI_AKTORA"][klucz][uid]), "%s/%s" % (klucz, uid))
                 else:
                     self.assertEqual(w, ogolne[uid], "%s/%s: wpis inny niż ogólny" % (klucz, uid))
                 for e in S.UMIEJETNOSCI[uid]["efekty"]:
                     efekt = e["efekt"]
                     dawny = CH["WYGLAD_OD_UMIEJETNOSCI"].get(efekt, {}).get(uid) or CH["EFEKTY"][efekt]["wyglad"]
-                    wlasny = (wa.get(klucz, {}).get(uid, {}).get("wyglady") or {}).get(efekt)
+                    wlasny = (WPISY.get(klucz, {}).get(uid, {}).get("wyglady") or {}).get(efekt) or (wa.get(klucz, {}).get(uid, {}).get("wyglady") or {}).get(efekt)
                     self.assertEqual(wyglad(efekt, uid, klucz), wlasny or dawny, "%s/%s/%s" % (klucz, uid, efekt))
                     self.assertEqual(wyglad(efekt, uid, None), dawny, "bez aktora: dawna ozdoba (%s/%s)" % (uid, efekt))
                 sprawdzone += 1
@@ -701,21 +712,64 @@ class Pokrycie(unittest.TestCase):
         self.assertNotIn("stop", zlozony("nowy_potwor", {"wybuch": "dzwon"}))
         self.assertEqual(zlozony("nowy_potwor", {"nazwa": "X"})["scenka"], "kula_ognia")
         self.assertEqual(zlozony("straznik_klepsydry", {"pocisk": "promien_slonca"})["scenka"], "p_slonce")
-        # przykłady wprost
-        self.assertEqual(wpis("lodowy_pocisk", "gebokwiat")["pocisk"], "pylek")
-        self.assertEqual(wpis("lodowy_pocisk", "mag")["pocisk"], "krysztal_lodu")
-        self.assertEqual(wpis("zatruta_strzala", "waz_stu_lian")["pocisk"], "jad")
-        self.assertEqual(wpis("zatruta_strzala", "zwiadowca")["pocisk"], "strzala_trujaca")
-        self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "gebokwiat"), "sen_candy")
-        self.assertEqual(wyglad("spowolnienie", "lodowy_pocisk", "mag"), "szron")
-        self.assertEqual(wyglad("skupienie", "skupienie", "zwijogon"), "kamuflaz_candy")
-        self.assertEqual(wyglad("bariera", "bariera", "bulgotnik"), "banka_candy")
-        self.assertEqual(wyglad("bariera", "bariera", "mag"), "kopula")
-        self.assertEqual(wyglad("skupienie", "skupienie", "zwiadowca"), "celownik")
-        self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "pancernik_ruin"), "ruiny")
-        self.assertEqual(wyglad("kamienna_skora", "kamienna_skora", "wojownik"), "glazy")
-        self.assertEqual(wyglad("trucizna", "zatruta_strzala", "waz_stu_lian"), "bable")
+        # przykłady wprost (potwór albo klasa z własnym plikiem scenki ma już inny wygląd: test_wpisy_scenek)
+        for uid, klucz, pocisk in (("lodowy_pocisk", "gebokwiat", "pylek"), ("lodowy_pocisk", "mag", "krysztal_lodu"),
+                                   ("zatruta_strzala", "waz_stu_lian", "jad"), ("zatruta_strzala", "zwiadowca", "strzala_trujaca")):
+            if zwykly(klucz, uid):
+                self.assertEqual(wpis(uid, klucz)["pocisk"], pocisk, klucz)
+        for efekt, uid, klucz, ozdoba in (
+                ("spowolnienie", "lodowy_pocisk", "gebokwiat", "sen_candy"), ("spowolnienie", "lodowy_pocisk", "mag", "szron"),
+                ("skupienie", "skupienie", "zwijogon", "kamuflaz_candy"), ("bariera", "bariera", "bulgotnik", "banka_candy"),
+                ("bariera", "bariera", "mag", "kopula"), ("skupienie", "skupienie", "zwiadowca", "celownik"),
+                ("kamienna_skora", "kamienna_skora", "pancernik_ruin", "ruiny"), ("kamienna_skora", "kamienna_skora", "wojownik", "glazy"),
+                ("trucizna", "zatruta_strzala", "waz_stu_lian", "bable")):
+            if zwykly(klucz, uid):
+                self.assertEqual(wyglad(efekt, uid, klucz), ozdoba, klucz)
         self.assertEqual(wyglad("krwawienie", "", "waz_stu_lian"), "kropelki")
+        # wpis z pliku scenki: pierwszeństwo także przed wpisem, który klient krainy dopisuje w Play, i podmiana według broni
+        nasz = {"styl": "pocisk", "pocisk": "iskra", "scenka": "x", "bron": {"proca": {"styl": "pocisk", "pocisk": "kamyk"}}}
+        _I.wywolaj(_CH.get("dopisz"), [LM.do_luau({"nowy_potwor": {"kula_ognia": dict(nasz, wyglady={"trucizna": "y"})}})])
+        _CH.get("UMIEJETNOSCI_AKTORA").set("nowy_potwor", LM.do_luau({"kula_ognia": {"styl": "pocisk", "pocisk": "z_play"}}))
+        self.assertEqual(wpis("kula_ognia", "nowy_potwor")["pocisk"], "iskra")
+        self.assertEqual(LM.z_luau(_I.wywolaj(_CH.get("zeScenki"), ["nowy_potwor", "kula_ognia", "proca"])[0])["pocisk"], "kamyk")
+        self.assertEqual(LM.z_luau(_I.wywolaj(_CH.get("zeScenki"), ["nowy_potwor", "kula_ognia", "luk"])[0])["pocisk"], "iskra")
+        self.assertEqual(wyglad("trucizna", "kula_ognia", "nowy_potwor"), "y")
+        for tabela in ("UMIEJETNOSCI_AKTORA", "WPISY_SCENEK"):
+            _CH.get(tabela).set("nowy_potwor", None)
+
+    def test_wpisy_scenek(self):
+        """Wpisy z plików Scenka<Nazwa>.luau (M.WPISY): znany aktor z tą umiejętnością, czas jak we wpisie ogólnym (wolno zmienić
+        tylko kadr), nazwa na ekranie jak dotąd, a scenka, pocisk, wybuch i ozdoba statusu istnieją."""
+        kto = {w["klucz"]: {u for u in w["umiejetnosci"] if u in S.UMIEJETNOSCI} for w in A.AKTORZY_GRY}
+        krain = krainy_z_play()
+        kto.update({k: set(um) for k, um in krain.items()})
+        dodatkowe = {"pocisk", "wybuch", "aura", "smuga", "fala", "pazury", "pazuryKrzyz", "kly", "wstrzas", "grot", "nazwa", "wyglady", "dzwiekUderzenia",
+                     "dzwiekWypuszczenia", "dzwiekWbudowany", "kolor", "skalaWybuchu", "scenka", "wariant", "stop", "zWybuchem", "wlasnyLot", "bron"}
+        for klucz, um in WPISY.items():
+            for uid, pelny in um.items():
+                self.assertIn(uid, kto.get(klucz, ()), "%s nie ma umiejętności %s" % (klucz, uid))
+                og = CH["UMIEJETNOSCI"][uid]
+                bronie = {b: w[uid] for b, w in CH["UMIEJETNOSCI_BRONI"].items() if uid in w} if klucz in ("mag", "wojownik", "zwiadowca") else {}
+                self.assertEqual(set(pelny.get("bron", {})), set(bronie), "%s/%s: pole bron ma mieć wpis dla broni z UMIEJETNOSCI_BRONI" % (klucz, uid))
+                stara = CH["SCENKI_AKTORA"].get(klucz, {}).get(uid, {}).get("nazwa") or CH["UMIEJETNOSCI_AKTORA"].get(klucz, {}).get(uid, {}).get("nazwa") \
+                    or krain.get(klucz, {}).get(uid, {}).get("nazwa")
+                for bron, w, baza in [("", pelny, og)] + [(b, w, bronie[b]) for b, w in pelny.get("bron", {}).items()]:
+                    gdzie = "/".join(x for x in (klucz, uid, bron) if x)
+                    self.assertTrue(set(w) <= set(CH["POLA_CZASU"]) | dodatkowe, "%s: nieznane pola %s" % (gdzie, sorted(set(w) - set(CH["POLA_CZASU"]) - dodatkowe)))
+                    for pole in set(CH["POLA_CZASU"]) - KADR:
+                        self.assertEqual(w.get(pole), baza.get(pole), "%s: pole czasu „%s” inne niż we wpisie ogólnym" % (gdzie, pole))
+                    if stara:                                   # dawny wpis nadal stoi w Choreografie albo walka.py krainy
+                        self.assertEqual(w.get("nazwa"), stara, "%s: przepisz nazwę umiejętności na ekranie" % gdzie)
+                    self.assertIn(w.get("scenka"), Zrodla.SCENKI, gdzie)
+                    self.assertLessEqual(w.get("stop", 0), 0.12, gdzie)
+                    if w["styl"] == "pocisk":
+                        self.assertIn(w.get("pocisk"), Zrodla.POCISKI, gdzie)
+                    for pole in ("wybuch", "aura"):
+                        # wybuchy Pustyni i Gór dopisują ich własne moduły (EfektyPustyni, EfektyGor)
+                        self.assertTrue(not w.get(pole) or klucz in krain or w[pole] in Zrodla.WYBUCHY, "%s: brak Wybuch.%s" % (gdzie, w.get(pole)))
+                    for efekt, wygl in (w.get("wyglady") or {}).items():
+                        self.assertIn(efekt, {e["efekt"] for e in S.UMIEJETNOSCI[uid]["efekty"]}, gdzie)
+                        self.assertTrue(wygl in Zrodla.WYGLADY or klucz in krain, "%s: brak Wyglad.%s" % (gdzie, wygl))
 
     def test_etykiety_premii_i_zapowiedzi_pasywek(self):
         et = CH["MODYFIKATORY"]

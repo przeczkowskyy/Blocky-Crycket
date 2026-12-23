@@ -853,6 +853,40 @@ budowie (i `Moduly/Dziennik` z `src/shared/Walka`) — źródło prawdy zostaje 
 - **Własny wygląd tej samej umiejętności u innego aktora** (potwór biomu pożycza umiejętność klasy, a ma wyglądać
   inaczej): wpis w `Choreografie.UMIEJETNOSCI_AKTORA` — opis niżej.
 
+## Nowy efekt umiejętności = jeden plik (23.12.2026)
+
+Efekty powstają według arkuszy z `assets/refs/vfx_umiejetnosci/` (D-326). Każdy potwór i każda klasa ma własny plik
+`zrodla/Scenka<Nazwa>.luau`, więc kilka sesji pracuje naraz i nikt nie rusza cudzych plików.
+
+**Co jest w pliku** (wzory: `ScenkaMuchomor.luau`, `ScenkaWilk.luau`):
+- `function M.zarejestruj(Efekty, ScenkiWalki)`: dopisuje scenkę do `ScenkiWalki.SCENKI` i ozdobę stanu do `Efekty.WYGLADY`.
+- `M.WPISY = { <aktor> = { <umiejętność> = { styl = …, scenka = …, stop = …, nazwa = …, wyglady = … } } }`. Aktor to id potwora
+  albo klasa (`wojownik`, `zwiadowca`, `mag`).
+
+**Wpis jest pełny i ma pierwszeństwo** przed tabelami w `Choreografie.luau`, także przed tym, co klienci Pustyni i Gór dopisują
+w Play. Nic się nie dziedziczy, więc przepisz też `nazwa` i `wyglady`. Pola czasu (`Ch.POLA_CZASU`) zostają takie jak we wpisie
+ogólnym; różnić się mogą tylko `kamera`, `stronaKamery` i `zamach`. Umiejętność klasy zależna od broni (dziś tylko
+`zatruta_strzala`) potrzebuje pola `bron = { proca = { … } }`.
+
+`OdtwarzaczWalki2` wczytuje te pliki sam. Plik z błędem jest pomijany z ostrzeżeniem w konsoli, a umiejętność gra dawny efekt.
+
+| Krok | Polecenie |
+|---|---|
+| Podgląd bez Studia (ok. 30 s) | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py wojownik:lesny_troll:10:1:ogluszajace_uderzenie:wrog --wyj <plik.jpg>` |
+| Same liczby (czasy, bryły) | to samo z `--licz` |
+| Ziarna z trafieniem, krytykiem, unikiem | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py lesny_troll:10:ogluszajace_uderzenie --ziarna` |
+| Nowy ruch potwora | `python -B swiat/test_walki2/klipy_aktora.py <id>`, potem `testy/test_przenikania.py` |
+| Test jednej scenki | `python -B swiat/test_walki2/testy/test_efektow.py --scenka <nazwa>` |
+| Wszystkie testy walki (ok. 2 min) | `python -B swiat/test_walki2/testy/wszystkie.py` |
+| Film w Play, w kolejce | `python -B swiat/test_walki2/testy/kolejka_play.py --sesja <nazwa> -- swiat/test_walki2/testy/film_umiejetnosci.py <folder> <wpisy…> --goraco` |
+| Do Studio (tylko Edit) | `python -B swiat/test_walki2/wdroz_umiejetnosc.py Scenka<Nazwa> [--aktor <id>] --wdroz --czekaj 600` |
+
+- **Podgląd** uruchamia prawdziwy kod walki z dysku i rysuje kadr w Blenderze. Nie ma w nim cząstek, smug, świateł ani dźwięku,
+  a na Pustyni światło jest inne niż w grze. Odbiór końcowy zawsze w Play.
+- **`--goraco`** gra wersję z dysku tylko w tej próbie. Dla potworów Pustyni i Gór jest konieczne, bo ich klipy leżą w innych pakietach.
+- **Klipy Pustyni i Gór** wgrywa `swiat/<kraina>_potwory/do_gry/wdroz.py klipy <id>` i `walka`.
+- **Cudzy niedokończony plik** psuje testy? `BC_SCENKI_POMIN=ScenkaX python -B …`
+
 ## Własny wygląd umiejętności u aktora (18.11.2026, propozycja — wdrożone w Studio)
 
 Silnik zna tylko id umiejętności, a potwory biomów pożyczają umiejętności klas i lasu. `Choreografie.UMIEJETNOSCI_AKTORA`
@@ -903,21 +937,20 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` stoją w `SCENKI_AKTORA`. `wlasnyLot = true` znaczy,
 że scenka sama rysuje lot chmury.
 
-**Acid Splash (22.12.2026, `ScenkaSlime.luau`).** Osobny plik ładowany przez `OdtwarzaczWalki2` po `ScenkiDrzewka`:
-`zarejestruj(Efekty, ScenkiWalki)` dopisuje scenkę i ozdobę `tarcza_peka`.
+**Acid Splash (22.12.2026, `ScenkaSlime.luau`).** Dopisuje scenkę i ozdobę `tarcza_peka`.
 - `lot.zamach` we wpisie `Choreografie` (styl `w_klipie`) przesuwa trafienie na zamach + lot. Długość tury się nie zmienia.
 - Smuga lotu rysuje się tylko, gdy wpis ma `lot.kolor`. Slime jej nie ma, bo ogon rysuje scenka.
 - `Choreografie.WYGLAD_OD_UMIEJETNOSCI` daje statusowi ozdobę zależną od umiejętności, która go nałożyła.
 - Kość `Kula` wraca po trafieniu pod ziemią (`lesny_slime.py`), inaczej bańka modelu miga w pół drogi.
 
-**Thorn Maul (22.12.2026, `ScenkaWilk.luau`).** Ładowany po `ScenkaSlime`, dopisuje scenkę `cierniowe_pazury` i ozdobę `wieniec_cierni`.
+**Thorn Maul (22.12.2026, `ScenkaWilk.luau`).** Dopisuje scenkę `cierniowe_pazury` i ozdobę `wieniec_cierni`.
 - Chwila trafienia stoi w `aktorzy.py` (`chwile.umiejetnosc` = 26/30 s, pierwszy zamach). Drugi zamach (kl. 31) to stała `DRUGI` w scence.
 - Chwile, zasięgi i długości klipów trafiają do modułu `Moduly/TabelaAktorow`. Po zmianie klipu trzeba wdrożyć go razem z
   `Moduly/DaneAktorow/<potwór>`, bo inaczej klip gra w złym tempie.
 - Kształty kanciaste: „rog” = `CornerWedge` (kolec), „klin” = `Wedge` (dwa kliny = romb).
 - Szczyt scenki to 129 brył z 130 dozwolonych (`BRYL_NA_SZCZYCIE`), więc nowy element wymaga zabrania innego.
 
-**Spore Cloud (23.12.2026, `ScenkaMuchomor.luau`).** Ładowany po `ScenkaWilk`, dopisuje scenkę `chmura_muchomora` i ozdobę `muchomor_na_glowie`.
+**Spore Cloud (23.12.2026, `ScenkaMuchomor.luau`).** Dopisuje scenkę `chmura_muchomora` i ozdobę `muchomor_na_glowie`.
 - Wypuszczenie chmury to klatka 14 klipu: `KL_WYLOTU` w `muchomornik.py` i `chwile.umiejetnosc` w `aktorzy.py` muszą być równe.
 - Styl `chmura` ma stały lot 0,5 s. `wlasnyLot = true` wyłącza ogólną chmurę, bo falę rysuje scenka.
 - `zamach = 4` we wpisie `Choreografie`: tyle studów nad głowami zostaje w kadrze. Wielki kapelusz mieści się wtedy pod paskami życia. Powyżej ok. 4,4 kamera się cofa i postacie maleją.
@@ -972,6 +1005,12 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `zrodla/PamiecWalk.luau` | v3: pamięć poznanych gatunków i decyzja o pomijaniu (D-078) — czysta logika, używa jej tylko serwer |
 | `zestawy.py` | v3: wzorzec zestawów postaci tablicy (wzorcowa / pod manę / pasywki / wskrzeszenie) i lustra dla `Wzorcowe.luau` |
 | `zrodla/Choreografie.luau` | **dane** choreografii: typ zdarzenia → obsługa, umiejętność → styl i dodatki, efekt → wygląd, ikona, kolor |
+| `zrodla/ScenkiWalki.luau`, `zrodla/ScenkiDrzewka.luau` | duże efekty umiejętności i wspólne narzędzia do ich budowania (`narzedzia`); umiejętności ze ścieżek klas |
+| `zrodla/Scenka<Nazwa>.luau`, `scenki.py` | efekty według arkuszy, jeden plik na potwora albo klasę, z własnymi wpisami choreografii; lista plików dla gry i testów |
+| `wdroz_umiejetnosc.py`, `klipy_aktora.py` | wgranie jednej umiejętności do Studio bez ruszania cudzych plików; przeliczenie klipów jednego potwora z dowolnej krainy |
+| `testy/podglad_umiejetnosci.py`, `walka_bez_studia.py`, `podglad_blender.py` | umiejętność w kadrze z gry bez Studia (23.12.2026) |
+| `testy/kolejka_play.py`, `testy/wszystkie.py` | próba w Play w kolejce między sesjami; wszystkie testy walki bez Studio, równolegle |
+| `testy/test_efektow.py`, `testy/film_umiejetnosci.py` | prawdziwy kod efektów w interpreterze (koniec efektu, pula, szczyt brył); filmy umiejętności z Play |
 | `zrodla/Efekty3D.luau` | efekty z części i wbudowanych efektów: pociski, rozbłyski, fale, pazury, chmura, korzenie, smugi, ozdoby efektów, łup |
 | `zrodla/InterfejsWalki2.luau` | interfejs walki (paski, rangi, ikony efektów, tura, nazwa umiejętności, tempo, POMIŃ, napisy, panel wyniku); od 28.11 w kresce makiety Pawła — grafiki WalkaUI, ramka rasy, dymki, angielskie napisy (sekcja „Ekran walki i zwycięstwa w naszej kresce”) |
 | `ikony_potworow.py`, `ikony_potworow.json`, `ikony/`, `zrodla/IkonyPotworow.luau` | portrety potworów z Blendera: obróbka, wgranie przez Studio, rejestr numerów, moduł dla interfejsu (27.11.2026) |

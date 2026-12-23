@@ -16,6 +16,25 @@ if not game:GetService("RunService"):IsStudio() then
 end
 
 local M = {}
+-- wpis choreografii (Choreografie.WPISY_SCENEK): styl i czas jak we wpisie ogólnym, reszta własna. Kamera z boku: widać
+-- kapelusz, który odskakuje jak pokrywka, falę i wielki kapelusz nad celem; zamach = tyle studów nad głowami zostaje
+-- w kadrze (kapelusz mieści się pod paskami życia); wlasnyLot = kulę zarodników rysuje scenka, nie Efekty3D
+M.WPISY = {
+	muchomornik = {
+		chmura_zarodnikow = {
+			styl = "chmura",
+			kolor = "#B07CFF",
+			wybuch = "zarodniki",
+			wstrzas = 0.45,
+			kamera = "boczny",
+			zamach = 4,
+			scenka = "chmura_muchomora",
+			stop = 0.07,
+			wlasnyLot = true,
+			wyglady = { trucizna = "muchomor_na_glowie" },
+		},
+	},
+}
 local rad = math.rad
 
 local function zbuduj(K, Scenki, Efekty)

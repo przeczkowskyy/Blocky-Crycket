@@ -31,6 +31,7 @@ for _s in (TU, os.path.join(REPO, "tools", "walka")):
 import silnik as S  # noqa: E402
 sys.path.insert(0, os.path.dirname(TU))
 import zestawy as ZES  # noqa: E402
+import scenki as SC  # noqa: E402
 import wzorcowe as WZ  # noqa: E402
 from sesja_play import SesjaPlay, log  # noqa: E402
 
@@ -241,7 +242,7 @@ for id, wpis in D.aktorzy do
 end
 return "ok"
 '''
-MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "ScenkiDrzewka", "ScenkaSlime", "ScenkaWilk", "ScenkaMuchomor", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
+MODULY_PROBY = ["Efekty3D", "ScenkiWalki", "ScenkiDrzewka", *SC.nazwy(), "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2"]
 
 
 def lua_tekst(t):

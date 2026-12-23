@@ -29,6 +29,7 @@ Kod: `swiat/test_walki2/zrodla/ScenkiWalki.luau` (duże efekty), `Choreografie.l
 
 ## Materiał robi połowę koloru (sprawdzone na filmach)
 - **Neon wybiela.** Jasny kolor na Neon w dziennym świetle gry jest po prostu biały. Na Neon dawaj o ton ciemniejszą barwę: wychodzi płaski, komiksowy kolor. Blade odcienie rób na `SmoothPlastic`.
+- **Ile wybiela** (zmierzone na filmach z Play, każda składowa RGB osobno): 20 → 17, 42 → 38, 62 → 68, 98 → 165, 112 → 205, 140 → 226, 154 → 242, od 180 wychodzi 255. Dlatego limonka robi się żółta, pomarańcz `#F0700F` żółty, fiolet `#9A3BD6` różowy, a błękit `#2C9BE0` cyjanowy. Zostają sobą: czerwień `#DE3F17`, zieleń `#3DB422`.
 - **Kule na SmoothPlastic wyglądają jak balony**, bo mają połysk. Dobre dla baniek i śniegu, złe dla ognia.
 - **Ciemna czerwień wygląda jak krew.** Dym po ogniu ma być śliwkowy, krwawienie malinowe.
 - **Pierścień z ukośną kreską to znak zakazu.** Przy cięciu nie dawaj pierścienia przodem do kamery.
@@ -45,11 +46,11 @@ Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swoj
 2. **Wybierz jeden przedmiot na scenkę** i pokaż go wielkiego: paszcza z kłody nad celem, stempel ze słojami. Zmiana samego koloru to za mało, gracz widzi wtedy tę samą umiejętność.
 3. **Dopasuj do klipu.** Skok żaby to plask, uderzenie kijem to wypuszczenie duszków. Obejrzyj klip, zanim wymyślisz scenkę.
 4. **Zostaw cel widoczny:** szczęki stoją nad głową i przy ziemi, a między zębami widać kota. Strugi rosną szeroko i nisko, nie przed twarzą.
-5. **Nadaj nazwę** (najwyżej dwa słowa, śmieszna i konkretna: Belly Flop, House Drop), dopisz angielską w `InterfejsWalki2` i ikonę w `CandyWalki`.
+5. **Nadaj nazwę** (najwyżej dwa słowa, śmieszna i konkretna: Belly Flop, House Drop), dopisz angielską w `InterfejsWalki2` i ikonę w `CandyWalki`. Przy przebudowie według arkusza zostaw nazwę i ikonę, które już są.
 6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
 
-## Efekt z arkusza człowieka (Acid Splash, 22.12.2026)
-Paweł przysyła arkusz z częściami efektu (zamach, pocisk, ogon, trafienie, kałuża, status).
+## Efekt z arkusza (Acid Splash, 22.12.2026)
+Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; polecenia krok po kroku: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”.
 1. **Rozpisz arkusz na części** i przypisz każdą do fazy: `start`, `trafienie`, status, unik. Potem ustal, co robi klip, a co bryły.
 2. **Daj zamachowi czas.** Zamach krótszy niż ok. 0,5 s ginie. W stylu `w_klipie` służy do tego `lot.zamach`: trafienie wypada później, tura trwa tyle samo.
 3. **Tor pocisku popraw w klipie, nie w scence.** Podnoszenie gluta w scence rozjechało go z kością. Koniec toru to pierś celu, nie ziemia.
@@ -114,16 +115,17 @@ Dopisane przy Spore Cloud (Muchomornik, `ScenkaMuchomor.luau`):
 
 ## Jak pracować
 ```
-python -B swiat/test_walki2/testy/test_efektow.py                       # koniec efektu, pula, szczyt brył (bez Studio)
-python -B swiat/test_walki2/testy/film_umiejetnosci.py <folder poza repo> pilot --znak proba --goraco
+python -B swiat/test_walki2/testy/podglad_umiejetnosci.py wojownik:muchomornik:5:1:chmura_zarodnikow:wrog --wyj <plik.jpg>   # kadr z gry w ok. 30 s, bez Studia
+python -B swiat/test_walki2/testy/test_efektow.py --scenka <nazwa>      # koniec efektu, pula, szczyt brył (bez Studio)
+python -B swiat/test_walki2/testy/kolejka_play.py --sesja <nazwa> -- swiat/test_walki2/testy/film_umiejetnosci.py <folder poza repo> <wpisy> --goraco
 ```
+- Kształty i kadr dopracuj w podglądzie. Do Play idź z gotowym efektem, najlepiej z kilkoma naraz, bo kolejka jest wspólna dla wszystkich sesji.
 - `--goraco` gra wersję z plików na dysku tylko w tej sesji Play, bez wdrażania do wspólnego miejsca.
 - Oglądaj arkusz klatek, nie tylko film: tam widać zasłoniętego potwora i zły kąt sierpa.
 - Film „przed” nagraj, zanim cokolwiek wdrożysz.
 - Nagraj też rzadkie zdarzenia (`rzadkie`: wskrzeszenie, leczenie, tarcza). Testy liczą bryły, ale nie widzą, że słup światła zasłania kota albo że jasna zieleń ginie na tle lasu.
 - Zanim ocenisz film, sprawdź, czy na arkuszu w ogóle jest to zdarzenie (napis REVIVE!, +HP): walka z innym zestawem bohatera toczy się inaczej.
 - `PointLight` przy postaci: jasność najwyżej ok. 1. Przy wyższej jakości grafiki 3 wybiela całego kota, a przy niskiej lampki nie widać wcale.
-- Interpreter testów nie zna minusa przed wektorem: pisz `v * -1`.
 
 ## Zanim powiesz „gotowe”
 - [ ] Na arkuszu klatek da się nazwać umiejętność bez podpisu.

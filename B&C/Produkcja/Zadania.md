@@ -45,6 +45,8 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena nowego Thorn Maul (film w czacie i w raporcie `r-20261222-235516-a38c`) · Paweł · #gra/bc
   - [x] Spore Cloud Muchomornika według przyjętego arkusza (D-326): nowy ruch, fala obłoków, wielki kapelusz nad kotem, czarcie koło, grzybek trucizny — w Studio, próby w Play przeszły · agent Pawła · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena nowego Spore Cloud (film w raporcie `r-20261223-010845-0236`) · Paweł · #gra/bc
+  - [x] Obrazki referencyjne wszystkich umiejętności (D-326): 59 nowych arkuszy, komplet 62 w `assets/refs/vfx_umiejetnosci/` · agent Pawła · #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: obejrzeć arkusze i napisać, które zmienić (raport `r-20261223-023356-4d5f`) · Paweł · #gra/bc
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc
