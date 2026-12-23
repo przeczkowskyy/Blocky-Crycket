@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T02:53:53+01:00",
+ "aktualizacja": "2026-12-23T02:57:57+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -24,9 +24,10 @@
    "id": "podglad-umiejetnosci",
    "tytul": "Podglad umiejetnosci walki poza Studio i plan sesji na krainy",
    "stan": "w_toku",
+   "etap": "Klocki do arkuszy i nowy efekt trolla, testy",
    "start": "2026-12-23T01:09:41+01:00",
-   "koniec_szacowany": "2026-12-23T03:09:41+01:00",
-   "aktualizacja": "2026-12-23T01:09:41+01:00",
+   "koniec_szacowany": "2026-12-23T04:27:56+01:00",
+   "aktualizacja": "2026-12-23T02:57:56+01:00",
    "obszary": [
     "swiat/test_walki2/testy/podglad_*.py",
     "swiat/test_walki2/testy/walka_bez_studia.py"
