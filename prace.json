@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T03:16:35+01:00",
+ "aktualizacja": "2026-12-23T03:18:20+01:00",
  "prace": [
   {
    "id": "dzungla-plyta",
@@ -22,9 +22,10 @@
    "id": "proby-koncowe",
    "tytul": "Krotkie proby po regresji",
    "stan": "w_toku",
+   "etap": "cztery krainy po kolei",
    "start": "2026-12-23T03:16:35+01:00",
-   "koniec_szacowany": "2026-12-23T03:51:35+01:00",
-   "aktualizacja": "2026-12-23T03:16:35+01:00",
+   "koniec_szacowany": "2026-12-23T04:38:20+01:00",
+   "aktualizacja": "2026-12-23T03:18:20+01:00",
    "obszary": [
     "studio:Play"
    ],
