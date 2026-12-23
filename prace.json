@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T10:02:29+01:00",
+ "aktualizacja": "2026-12-23T10:12:26+01:00",
  "prace": [
   {
    "id": "samouczek-od-zera",
@@ -18,6 +18,19 @@
     "src/server/SklepRobux.server.luau",
     "studio:Poradnik",
     "studio:StanGracza"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "samouczek-proba",
+   "tytul": "Proba samouczka od poczatku do konca",
+   "stan": "w_toku",
+   "start": "2026-12-23T10:12:26+01:00",
+   "koniec_szacowany": "2026-12-23T10:47:26+01:00",
+   "aktualizacja": "2026-12-23T10:12:26+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
