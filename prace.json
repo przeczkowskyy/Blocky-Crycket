@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T04:55:10+01:00",
+ "aktualizacja": "2026-12-23T04:55:16+01:00",
  "prace": [
   {
    "id": "efekty-bagno",
@@ -39,6 +39,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-bagno",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-23T04:55:16+01:00",
+   "koniec_szacowany": "2026-12-23T05:05:16+01:00",
+   "aktualizacja": "2026-12-23T04:55:16+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
