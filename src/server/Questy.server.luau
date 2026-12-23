@@ -19,7 +19,7 @@
 	Inne skrypty serwera mogą zgłaszać postęp tak samo: ServerStorage.QuestPostep:Fire(gracz, licznik, ile).
 
 	15.12.2026 (D-280, Karol: więcej questów do wydania; zmiana w pliku Pawła w porozumieniu, D-275) — nowe liczniki:
-	  walki_las / walki_bagno / walki_dzungla / walki_pustynia — wygrana w krainie (kontener serwera potworów → KRAINA_KONTENERA)
+	  walki_las / walki_bagno / walki_dzungla / walki_pustynia / walki_gory — wygrana w krainie (kontener serwera potworów → KRAINA_KONTENERA)
 	  straznicy — wygrana ze Strażnikiem (info.straznik z Sygnaly/WynikWalki)
 	  wykucia, zaklecia, ocena_<X> (udane ulepszenie do oceny X), sprzedaz — swiat/kuznia/zrodla/SerwerKuzni
 	  sakwy, sprzedaz — swiat/bizuteria/zrodla/SerwerBizuterii; pet_zalozony — src/server/OknoPetow.server.luau
@@ -59,9 +59,9 @@ local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez za
 local ZAPIS_CO = 1
 local PAKIET = "questy"
 -- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): walki Pustyni liczą się do questów (kontener PustyniaPasGra)
-local KONTENERY_WALK = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "LasPotwory" }
+local KONTENERY_WALK = { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "GoryPasGra", "LasPotwory" }
 -- D-280: kraina kontenera walk (licznik walki_<kraina>)
-local KRAINA_KONTENERA: { [string]: string } = { LasPasGra = "las", LasPotwory = "las", BagnoPasGra = "bagno", DzunglaPasGra = "dzungla", PustyniaPasGra = "pustynia" }
+local KRAINA_KONTENERA: { [string]: string } = { LasPasGra = "las", LasPotwory = "las", BagnoPasGra = "bagno", DzunglaPasGra = "dzungla", PustyniaPasGra = "pustynia", GoryPasGra = "gory" }
 -- kolejność ocen jak swiat/kuznia (D.oceny.kolejnosc) — licznik „ocena>=X”
 local OCENY = { "F", "D", "C", "B", "A", "S", "SS", "SSS" }
 
@@ -114,6 +114,10 @@ local NAGRODY: { [string]: { any } } = {
 	o_pustynia = { 700, "fish" },
 	o_straznik_pustynia = { 25, "gems" },
 	o_walki_pustynia = { 2000, "fish" },
+	-- 23.12.2026 (Góry w grze): o krok wyżej niż Pustynia, robocze
+	o_gory = { 900, "fish" },
+	o_straznik_gory = { 30, "gems" },
+	o_walki_gory = { 2500, "fish" },
 }
 
 -- definicje (nagroda i waluta z NAGRODY); kolejność = kolejność w oknie (osiągnięcia mniej więcej po drodze gry)
@@ -156,6 +160,9 @@ local OSIAGNIECIA: { any } = {
 	{ id = "o_pustynia", nazwa = "DESERT EXPLORER", opis = "Enter the Desert", licznik = "atr:WidzialPrzelotPustyni", cel = 1 },
 	{ id = "o_straznik_pustynia", nazwa = "DESERT GUARDIAN", opis = "Defeat the Hourglass Guardian", licznik = "atr:PokonalStraznikaPustyni", cel = 1 },
 	{ id = "o_walki_pustynia", nazwa = "DESERT HUNTER", opis = "Win fights in the Desert", licznik = "walki_pustynia", cel = 50 },
+	{ id = "o_gory", nazwa = "PEAK EXPLORER", opis = "Enter the Peaks", licznik = "atr:WidzialPrzelotGor", cel = 1 },
+	{ id = "o_straznik_gory", nazwa = "PEAK GUARDIAN", opis = "Defeat the Stone Shepherd", licznik = "atr:PokonalStraznikaGor", cel = 1 },
+	{ id = "o_walki_gory", nazwa = "PEAK HUNTER", opis = "Win fights in the Peaks", licznik = "walki_gory", cel = 50 },
 }
 local DEF: { [string]: Def } = {}
 local CZY_DZIENNY: { [string]: boolean } = {}

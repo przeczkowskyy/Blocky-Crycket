@@ -280,13 +280,18 @@ def main():
         except OSError:
             blad("brak %s" % os.path.relpath(sciezka, REPO))
     wyn = {}
-    for b in W["biomy"]:
+    # Pustynia i Góry mają własne kontrole (swiat/<pas>/generuj.py, migotanie.py, próby w Play) i nie są tu opisane
+    pominiete = [b["id"] for b in W["biomy"] if b["id"] not in BIOMY]
+    if pominiete:
+        uwaga("ta kontrola nie obejmuje krain: %s" % ", ".join(pominiete))
+    biomy = [b for b in W["biomy"] if b["id"] in BIOMY]
+    for b in biomy:
         sciezka_planu = os.path.join(b["wyj"], b["plik_planu"])
         przelot = plan_lasu(sciezka_planu) if b["id"] == "las" else plan_biomu(b["id"], _json(sciezka_planu))
         wyn[b["id"]] = mapa(b, P, sucho=not a.bez_sucho)
         wyn[b["id"]]["przelot"] = przelot
     # 5 i 7. grunt bez dziur i ściany boczne — razem dla wszystkich biomów (też styk lasu i Bagna)
-    ids = [b["id"] for b in W["biomy"]]
+    ids = [b["id"] for b in biomy]
     u_od = min(-3.0, wyn[ids[0]]["przybycie"] - 10)
     u_do = wyn[ids[-1]]["brama"] + 2
     pol = min(r["pol"] for r in wyn.values())

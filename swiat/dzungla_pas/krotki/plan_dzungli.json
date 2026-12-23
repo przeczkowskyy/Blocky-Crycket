@@ -26,7 +26,7 @@
      0.0
     ],
     [
-     1280.0,
+     1278.89,
      0.0
     ]
    ],
@@ -1119,7 +1119,7 @@
    "v": 0.0,
    "y": 0,
    "patrz": [
-    1320.0,
+    1300.88,
     0.0
    ],
    "kamera_opada_z_wys": 60,
@@ -1283,7 +1283,7 @@
    ]
   ],
   "uwagi": [
-   "dalsze biomy bez map: po 420 st każdy, pierwszy (pustynia) od u 1260.0",
+   "dalsze biomy bez map: po 420 st każdy, pierwszy (lodowiec) od u 2100.0",
    "z1: max 5 → 4 (pętla 120.9 st)",
    "g1: max 5 → 4 (pętla 120.9 st)",
    "przelot: tor 851 → 367 st, lot 10.5 → 7.3 s, całość 10.2 s",

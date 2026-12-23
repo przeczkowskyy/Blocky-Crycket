@@ -295,6 +295,10 @@ def uklad_biomu(M):
     przeg = z["przegrody"]
     if len(przeg) < 3:
         raise BladDanych("%s: za mało przegród" % M.folder)
+    # 23.12.2026 (Góry): za areną strażnika mapa może mieć jeszcze przegrodę bramy bez potworów — arena to pierwsza
+    # przegroda za ostatnią strefą, dalsze pomijamy (Las, Bagno, Dżungla i Pustynia kończą się areną: bez zmian)
+    ost = max((i for i, p in enumerate(przeg) if _strefa(z, p["id"])), default=len(przeg) - 2)
+    przeg = przeg[:ost + 2]
     srodkowe = []
     for p in przeg[1:-1]:
         s = _strefa(z, p["id"])

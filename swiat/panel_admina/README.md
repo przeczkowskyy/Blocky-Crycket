@@ -32,6 +32,17 @@ decyduje serwer; klient bez zgody serwera nie rysuje niczego. Okno: dwie zakład
   (`StrojProba_*`, `StrojKuzni_*`) i zapis się nie zmieniają; atrybut nie wchodzi do zapisu (poza przedrostkami
   zapisywanych atrybutów). Wygląd kota w walce też idzie za przymiarką, dopóki jest włączona.
 
+## Skrót testera: Góry
+
+Przycisk „Skrót testera: Góry (poziom 65)” w zakładce zapisu; drugie dotknięcie potwierdza (23.12.2026, pomysł agenta Pawła, do oceny).
+- Serwer najpierw robi kopię zapisu, potem na żywo ustawia poziom 65, 250 000 Rybek i pokonanych Strażników czterech krain, a kuźnia zakłada
+  komplet epickich przedmiotów Pustyni dla klasy gracza. Góry są od razu w teleporcie, gracz nie wychodzi z gry.
+- **Powrót:** przycisk „Przywróć” oddaje zapis sprzed skrótu. Kopii jest najwyżej 3, więc nie używaj skrótu wiele razy z rzędu na ważnym zapisie.
+- Drugie użycie nie dokłada drugi raz tych samych przedmiotów.
+- Liczby: `ustawienia.json` → `tester_gor`. Kod: `ZapisAdmina` „tester” (`swiat/stan_gracza`), „zestaw_testera” (`swiat/kuznia`).
+- W opublikowanej grze przycisk widzą tylko admini. **Tester potrzebuje wpisu UserId w `ustawienia.json` → `admini`** i ponownej budowy pakietu.
+  Uwaga: to pełny panel admina, razem z przymierzalnią i „Nową grą”, ale zmienia tylko zapis tego, kto go używa.
+
 ## Zapis
 
 - **Nowa gra** — wpisz `TAK` i dotknij. Serwer stanu (`swiat/stan_gracza`, `Sygnaly/ZapisAdmina`) najpierw kopiuje

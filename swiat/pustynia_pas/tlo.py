@@ -90,11 +90,17 @@ def gora(s, rnd, x, z, a, wys, t):
         s.ostroslup("Daleki śnieg", (0, wys * 0.62, 0), a * 0.2, a * 0.2, wys * 0.4, mgla(s, "pu_snieg", t * 0.3))
 
 
+X1_TLA = 2806.0
+X_GOR = 2780.0                   # od tego X stoją Góry (Workspace/GoryPas, GoryPasTlo) i morze chmur zamiast piasku
+
+
 def buduj(ziarno=161201):
     with open(os.path.join(TU, "krotki", "czesci.json"), encoding="utf-8") as f:
         d = json.load(f)
-    x1 = max(aabb(c)[1] for c in d["czesci"] if c[14] == "Płyta")
-    xk = x1 + 190.0
+    # do 23.12.2026: koniec Płyty z krotki/. Od otwarcia Gór płyta Pustyni kończy się na murze bramy (x 2776), a tło ma
+    # zostać takie jak było — stąd stała. „Gory” i pas ziemi za bramą zniknęły, bo stoi tam prawdziwa mapa (Workspace/GoryPas)
+    x1 = max(X1_TLA, max(aabb(c)[1] for c in d["czesci"] if c[14] == "Płyta"))
+    xk = X_GOR
     rnd = random.Random(ziarno)
     s = Scena(KORZEN, PALETA)
     with s.cechy(kolizja=False, cien=False):
@@ -102,7 +108,6 @@ def buduj(ziarno=161201):
             for zn in (-1, 1):
                 for va, vb, k, t in ((V_PLYTY, 220.0, "pu_piasek_cien", 0.1), (220.0, V_MAX, "pu_piasek_cien", 0.35)):
                     s.blok("Daleka ziemia", ((X0 + xk) / 2.0, -0.1, OS_Z + zn * (va + vb) / 2.0), (xk - X0, 0.2, vb - va), mgla(s, k, t))
-            s.blok("Daleka ziemia", ((x1 + xk) / 2.0, -0.1, OS_Z), (xk - x1, 0.2, 2 * V_PLYTY), mgla(s, "pu_lod", 0.25))
         for zn, strona in ((-1, "Pn"), (1, "Pd")):
             z = lambda v: OS_Z + zn * v                                                        # noqa: E731
             x, i = X0 + 20.0, 0
@@ -137,10 +142,7 @@ def buduj(ziarno=161201):
                 while x < x1 + 40.0:
                     wydma(s, rnd, x, z(rnd.uniform(470, 560)), rnd.uniform(70, 96), rnd.uniform(38, 60), 0.5)
                     x += rnd.uniform(105.0, 125.0)
-        with s.grupa("Gory"):                                                                  # za bramą do Gór
-            for v, dx, a, wys in ((-70, 70, 92, 78), (0, 118, 130, 118), (74, 66, 88, 70), (-165, 110, 120, 104), (170, 120, 126, 96),
-                                  (-120, 40, 56, 40), (124, 36, 60, 44)):
-                gora(s, rnd, x1 + dx, OS_Z + v, a, wys, 0.2)
+    s.czesci[:] = [c for c in s.czesci if c[2] <= X_GOR + 8.0]                                 # mesy i wydmy za bramą stałyby w chmurach
     generuj.pod_swiatlo_gry(s)
     return s, x1
 
@@ -180,7 +182,7 @@ def main():
         for p, t in pliki.items():
             with open(p, "w", encoding="utf-8", newline="\n") as f:
                 f.write(t)
-    print("TŁO PUSTYNI: %d części, %d grup, X %.0f…%.0f" % (len(s.czesci), len(grupy), X0, x1 + 190))
+    print("TŁO PUSTYNI: %d części, %d grup, X %.0f…%.0f" % (len(s.czesci), len(grupy), X0, X_GOR))
     for b in bledy:
         print("BŁĄD:", b)
     return 1 if bledy else 0

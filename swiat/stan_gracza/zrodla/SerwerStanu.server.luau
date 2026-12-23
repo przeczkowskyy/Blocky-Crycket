@@ -1847,6 +1847,10 @@ end)
 --                               profilu (następne wejście = nowy gracz: wybór klasy, poradnik…)
 --   Invoke("przywroc", gracz) → { ok = true } | { ok = false, powod } — najnowsza kopia wraca do rekordu, obecny profil
 --                               (gdy gra trwa na zapisie) idzie do kopii
+--   Invoke("tester", gracz, { poziom, zloto, straznicy }) → { ok = true } | { ok = false, powod } — 23.12.2026, skrót
+--                               testera: najpierw kopia obecnego profilu, dopiero gdy się zapisze — postać na podanym
+--                               poziomie, Rybki co najmniej `zloto` i znaczniki pokonanych Strażników. Gracz zostaje w grze;
+--                               wraca przez "przywroc". Poziom i Rybki nigdy nie spadają.
 -- W trakcie żadnego innego zapisu gracza (z.reset); po ok serwer już go nie zapisuje (StanGraczaZapis = "po_resecie"),
 -- rekord czeka na ponowne wejście, a panel przenosi gracza (teleport albo wyjście z komunikatem). Wynik najwyżej
 -- po D.zapis.kopie.czekaj_s (potem „czas”; operacja kończy się sama i ustawia stan gracza).
@@ -1867,7 +1871,75 @@ local function czekajNaWynik(start)
 	return a, b
 end
 
-local function zapisAdmina(polecenie: any, gracz: any)
+-- wsad skrótu testera: liczby w granicach profilu, znaczniki tylko „PokonalStraznika…”
+local ZNACZNIK_STRAZNIKA = "PokonalStraznika"
+local function wsadTestera(w: any): string?
+	if type(w) ~= "table" or type(w.straznicy) ~= "table" then
+		return "zly_wsad"
+	end
+	for pole, maks in { poziom = D.limity.poziom_maks, zloto = D.limity.waluta_maks } do
+		local v = w[pole]
+		if type(v) ~= "number" or v ~= v or v ~= math.floor(v) or v < 1 or v > maks then
+			return "zly_wsad"
+		end
+	end
+	for _, n in w.straznicy do
+		if type(n) ~= "string" or #n <= #ZNACZNIK_STRAZNIKA or #n > 40
+			or string.sub(n, 1, #ZNACZNIK_STRAZNIKA) ~= ZNACZNIK_STRAZNIKA then
+			return "zly_wsad"
+		end
+	end
+	return nil
+end
+
+local function tester(gracz: Player, z, stan: string, wsad: any)
+	local zle = wsadTestera(wsad)
+	if zle then
+		return { ok = false, powod = zle, stan = stan }
+	end
+	if stan ~= "aktywny" then
+		return { ok = false, powod = if stan == "po_resecie" then "po_resecie" else "bez_zapisu", stan = stan }
+	end
+	local obecny = daneDoZapisu(gracz, z)
+	z.reset = true -- żadnego zapisu gracza, dopóki kopia nie leży bezpiecznie
+	wTrakcie += 1
+	local ok, powod = czekajNaWynik(function(g)
+		zapis.odloz(gracz.UserId, obecny, function(a, b)
+			wTrakcie -= 1
+			z.reset = nil
+			if z.wyszedl or zamykanie then
+				-- gracz wyszedł w trakcie: zapis wyjścia był wstrzymany — oddajemy sesję z profilem sprzed skrótu
+				wTrakcie += 1
+				zapis.zapisz(gracz.UserId, obecny, true, function()
+					wTrakcie -= 1
+				end)
+				g(false, "wyjscie")
+				return
+			end
+			g(a, b)
+		end)
+	end)
+	if not ok then
+		return { ok = false, powod = tostring(powod), stan = z.stan }
+	end
+	for _, n in wsad.straznicy do
+		gracz:SetAttribute(n, true)
+	end
+	local poziom = gracz:GetAttribute(A.poziom)
+	if type(poziom) ~= "number" or poziom < wsad.poziom then
+		gracz:SetAttribute(A.poziom, wsad.poziom)
+	end
+	local zloto = gracz:GetAttribute(A.zloto)
+	if type(zloto) ~= "number" or zloto < wsad.zloto then
+		gracz:SetAttribute(A.zloto, wsad.zloto)
+	end
+	dolicz("LicznikTesterow")
+	print(P .. string.format("skrót testera: gracz %d — poziom %d (panel admina), poprzedni zapis w kopii",
+		gracz.UserId, wsad.poziom))
+	return { ok = true, polecenie = "tester", stan = z.stan }
+end
+
+local function zapisAdmina(polecenie: any, gracz: any, wsad: any)
 	if not graczOk(gracz) then
 		return { ok = false, powod = "zly_gracz" }
 	end
@@ -1890,7 +1962,7 @@ local function zapisAdmina(polecenie: any, gracz: any)
 		end
 		return { ok = true, stan = stan, kopie = w }
 	end
-	if polecenie ~= "nowa_gra" and polecenie ~= "przywroc" then
+	if polecenie ~= "nowa_gra" and polecenie ~= "przywroc" and polecenie ~= "tester" then
 		return { ok = false, powod = "nieznane_polecenie" }
 	end
 	if zamykanie or z.wyszedl then
@@ -1898,6 +1970,9 @@ local function zapisAdmina(polecenie: any, gracz: any)
 	end
 	if z.reset then
 		return { ok = false, powod = "w_toku", stan = stan }
+	end
+	if polecenie == "tester" then
+		return tester(gracz, z, stan, wsad)
 	end
 	if stan ~= "aktywny" and not (stan == "po_resecie" and polecenie == "przywroc") then
 		return { ok = false, powod = if stan == "po_resecie" then "po_resecie" else "bez_zapisu", stan = stan }
@@ -1942,8 +2017,8 @@ local function zapisAdmina(polecenie: any, gracz: any)
 end
 
 if zapisAdminaF and zapisAdminaF:IsA("BindableFunction") then
-	zapisAdminaF.OnInvoke = function(polecenie: any, gracz: any)
-		local ok, w = pcall(zapisAdmina, polecenie, gracz)
+	zapisAdminaF.OnInvoke = function(polecenie: any, gracz: any, wsad: any)
+		local ok, w = pcall(zapisAdmina, polecenie, gracz, wsad)
 		if ok then
 			return w
 		end

@@ -133,6 +133,13 @@
     "utwory": ["muzyka_08_pustynia_petla"],
     "zastepcze": {"glosnosc": 0.7, "utwory": ["muzyka_05_las_a_petla", "muzyka_05_las_b_petla"]}
    },
+   "gory": {
+    "glosnosc": 0.7,
+    "uwaga": "Góry (swiat/gory_pas, kontener GoryPas; 23.12.2026): własnego utworu jeszcze nie ma — gra spokojny utwór Pustyni (muzyka_08) na zmianę z lasem, ciszej. Własny utwór: dopisać nazwę na początku listy.",
+    "mapy": ["swiat/gory_pas/krotki/czesci.json"],
+    "kontener": "GoryPas",
+    "utwory": ["muzyka_05_las_b_petla", "muzyka_08_pustynia_petla"]
+   },
    "menu": {
     "glosnosc": 0.35,
     "podpiete": false,

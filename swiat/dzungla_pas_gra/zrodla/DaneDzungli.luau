@@ -11,7 +11,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "f475fcf3b84b",
+	skrot = "aae66d22ea43",
 	mapa = {
 		nazwa = "DzunglaPas",
 		zrodlo = "znaczniki",
@@ -21,7 +21,7 @@ return {
 		grupaPalisady = "BramaPustyni/Palisada",
 		zapowiedz = "ZapowiedzPustyni",
 	},
-	wejscie = { x1 = 1936, x2 = 2396, z1 = -760, z2 = -640 },
+	wejscie = { x1 = 1936, x2 = 2393.78, z1 = -760, z2 = -640 },
 	przybycie = { punkt = { 1954, 0, -700 }, patrz = { 1978.79, 0, -700 }, wysokosc = 3.2 },
 	przedBrama = { punkt = { 2344, 0, -700 }, patrz = { 2354, 0, -700 } },
 	zaBrama = { punkt = { 2366, 0, -700 }, patrz = { 2394, 0, -700 } },
@@ -39,7 +39,7 @@ return {
 		sciana = { srodek = { 2424, 20, -700 }, rozmiar = { 2, 40, 72 } },
 	},
 	tabliczka = { punkt = { 2372, 0, -700 }, tekst = "DESERT — COMING SOON", podpis = "the next biome starts here" },
-	ratunek = { x1 = 1934, x2 = 2536, z1 = -900, z2 = -500, yMin = -30 },
+	ratunek = { x1 = 1934, x2 = 2533.78, z1 = -900, z2 = -500, yMin = -30 },
 	mgla = {
 		x1 = 1934,
 		x2 = 2360,

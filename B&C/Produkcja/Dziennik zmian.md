@@ -6,6 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 02:52 · Claude Code u Pawła (Góry w grze — D-328)
+- **Polecenie Pawła (23.12, czat):** „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”.
+- **Góry są piątą krainą w Studio, nieopublikowane.** Wejście przez bramę na końcu Pustyni po pokonaniu Strażnika Klepsydry; kto pokonał go wcześniej, ma Góry od razu, także w teleporcie. Poziomy 65–85.
+- **Co działa:** mapa z dalekim tłem, pięć potworów i Kamienny Pasterz na górskiej arenie, nagrody i zapis, jajko z petami, składniki i przedmioty w kuźni, biżuteria, przelot pierwszego wejścia, quest, auto-walka, Index, muzyka (zastępcza), scenka z kluczem.
+- **Siła potworów:** pierwszy potwór Gór jest tak trudny jak ostatni zwykły potwór Pustyni, potem rośnie. Yeti i Strażnik są wyraźnie silniejsi niż ich odpowiedniki z Pustyni. Tabela: `swiat/gory_pas_gra/README.md`. Liczby robocze.
+- **Skrót testera (pomysł agenta, do oceny):** przycisk w panelu admina robi kopię zapisu i daje poziom 65, Rybki i sprzęt Pustyni. „Przywróć” oddaje poprzedni zapis.
+- **Limit sprzedaży za jednym razem** podniesiony ze 100 do 150 tysięcy Rybek, bo 40 legend Gór kosztuje więcej.
+- **Teren Karola:** dalekie tło (`swiat/miasteczko_bazar/otoczenie.py`) od Gór jest morzem chmur zamiast piasku. Krótkie mapy Dżungli i Pustyni w plikach są teraz takie jak w Studio (ucięte za bramą).
+- **Portrety potworów:** narzędzie `ikony_potworow.py` nie kopiuje już plików do cudzego udostępnionego folderu, bo Studio tego zabrania. Trzeba udostępnić właściwy folder.
+- **Sprawdzone:** w Play cały przebieg Gór na komputerze i na symulowanym telefonie (przelot, walki, nagrody, jajko, Strażnik, Index), marsz przez krainę bez zacięć (22 s), kuźnia Gór 15/15, skrót testera 13/13 razem z wejściem w Góry, 0 błędów w konsoli. Kontrola wydania 27/27 pakietów.
+- **Koło ulepszania na komputerze:** napisy „GRADE” i „CHANCE” są teraz tak duże jak na telefonie (były 9–10 px).
+- **Niesprawdzone:** prawdziwy telefon; więcej niż jeden gracz naraz.
+- **Brakuje:** portretów potworów w walce (gotowe, niewgrane), modeli klucza i kłódki (na razie z klocków).
+- **Stare testy, które padały już przed tą zmianą:** `test_petow.py` 4a, 4b, 4c (i 2c bez modelu Żołędziaka na tym komputerze), `test_bagna.py` 6d, `test_bez_przestojow.py` 5b, `kontrola_krotkich.py` (jeden krzak w Lesie poprawiony ręcznie w D-292).
+- **Pliki:** `swiat/gory_pas/`, `swiat/gory_pas_gra/`, `swiat/gory_potwory/`, `swiat/biomy/`, `swiat/kuznia/`, `swiat/bizuteria/`, `swiat/stan_gracza/`, `swiat/panel_admina/`, `swiat/bramy_krain/`, `swiat/cutscenka_biomu/`, `swiat/teleport_chmury/`, `swiat/poradnik/`, `swiat/dzwiek_gra/`, `src/` (m.in. `KoloOcen.luau`), `tools/publikacja_bc.json`; [[Zadania]], [[Rejestr decyzji]], [[Pytania otwarte]] #264 i #265.
+
 ## 2026-12-23 02:42 · Claude Code u Pawła (obrazki referencyjne wszystkich umiejętności — D-326)
 - **Polecenie Pawła (23.12, czat):** dla każdej umiejętności najpierw obrazek referencyjny, potem nowy efekt na jego podstawie.
 - **59 nowych arkuszy:** 38 umiejętności potworów i 21 gracza, w stylu Acid Splash. Razem z trzema wcześniejszymi jest komplet 62. Każdy ma osiem elementów: główny kształt, zamach albo lot, zbieranie, trafienie, odłamki, stan na trafionym i ślad na ziemi. Żaden główny kształt się nie powtarza.

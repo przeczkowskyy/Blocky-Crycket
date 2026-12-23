@@ -86,6 +86,7 @@ local KOLORY_STOPNI = {
 	bagno = Color3.fromHex("4FA39A"),
 	dzungla = Color3.fromHex("E0A030"),
 	pustynia = Color3.fromHex("F0C45C"), -- Karol 17.12 (zadanie: kuźnia Pustyni)
+	gory = Color3.fromHex("6EBEFF"), -- 23.12: Góry otwarte
 }
 Stan.KOLORY_STOPNI = KOLORY_STOPNI
 

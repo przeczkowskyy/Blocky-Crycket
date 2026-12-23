@@ -244,7 +244,8 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         # walka w krainie: przeciwnik = identyfikator potwora, a jego opis leży w <kontener>/Stan z atrybutami
         klient = czytaj("swiat", "las_potwory", "zrodla", "KlientPotworow.client.luau")
         serwer = czytaj("swiat", "las_potwory", "zrodla", "SerwerPotworow.server.luau")
-        self.assertIn('task.spawn(Odtwarzacz.uruchom, kontener, { klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom }', klient)
+        self.assertIn('local wybor = { klasa = bohater.klasa, przeciwnik = id, poziom = bohater.poziom', klient)
+        self.assertIn('task.spawn(Odtwarzacz.uruchom, kontener, wybor', klient)
         self.assertIn('local folderStanu = kontener:WaitForChild("Stan")', klient)
         self.assertIn('c.Name = p.id', serwer)
         self.assertIn('c:SetAttribute("Straznik", p.strefa.d.straznik == true)', serwer)

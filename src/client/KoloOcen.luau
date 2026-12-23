@@ -393,19 +393,19 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end)
 	end
 
-	local hGrade = if tel then 86 else 62 -- Karol 18.12 (zadanie: koło na telefonie): większe GRADE i CHANCE
+	local hGrade = 86 -- Karol 18.12: większe GRADE i CHANCE na telefonie; od 23.12 tak samo na komputerze (było 9–10 px)
 	local pigGrade = Male.pigulkaCzesc(kolo, Kit.Kuznia.Pigulka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(322)),
-		Size = UDim2.fromOffset(px(if tel then 300 else 250), px(hGrade)), ZIndex = Z + 3 })
+		Size = UDim2.fromOffset(px(300), px(hGrade)), ZIndex = Z + 3 })
 	local napisGrade = napis(kolo, "GRADE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(320)),
-		Size = UDim2.fromOffset(px(if tel then 260 else 200), px(if tel then 58 else 38)), TextColor3 = BIALY, ZIndex = Z + 4 }, px(5))
+		Size = UDim2.fromOffset(px(260), px(58)), TextColor3 = BIALY, ZIndex = Z + 4 }, px(5))
 	napisGrade:GetPropertyChangedSignal("Visible"):Connect(function()
 		pigGrade.Visible = napisGrade.Visible
 	end)
 	local szansaNapis = napis(kolo, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(648)), Size = UDim2.fromOffset(px(330), px(74)),
 		ZIndex = Z + 4 }, px(6))
 	local szansaSkala = new("UIScale", {}, szansaNapis)
-	local szansaPodpis = napis(kolo, "CHANCE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(if tel then 716 else 708)),
-		Size = UDim2.fromOffset(px(if tel then 290 else 200), px(if tel then 56 else 36)),
+	local szansaPodpis = napis(kolo, "CHANCE", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, px(716)),
+		Size = UDim2.fromOffset(px(290), px(56)),
 		TextColor3 = NIEB_TXT, FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json"), ZIndex = Z + 4 }, px(4))
 	szansaPodpis:FindFirstChildOfClass("UIStroke").Enabled = false
 

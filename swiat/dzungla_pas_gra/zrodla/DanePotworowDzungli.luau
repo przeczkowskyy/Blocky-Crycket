@@ -14,12 +14,12 @@ end
 
 return {
 	wersja = 1,
-	skrot = "f475fcf3b84b",
+	skrot = "aae66d22ea43",
 	biom = {
 		nazwa = "DzunglaPas",
 		srodek = { 1100, 0, -700 },
 		obrotY = 0,
-		plyta = { sciezka = "Teren/Grunt/Płyta", pozycja = { 2174.96, -1, -700 }, rozmiar = { 422.08, 2, 168 } },
+		plyta = { sciezka = "Teren/Grunt/Płyta", pozycja = { 2173.85, -1, -700 }, rozmiar = { 419.86, 2, 168 } },
 	},
 	zasady = { odstep = 12, smycz = 10, blokadaDomu = 0, zasiegE = 8, minOdrodzenia = 10, skracanie = 0.15 },
 	gatunki = {

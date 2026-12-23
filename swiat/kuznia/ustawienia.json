@@ -43,7 +43,7 @@
   },
   "kontenery_walk": {
     "_komentarz": "Składniki z łupu: serwer kuźni słucha Sygnaly/WynikWalki serwerów potworów krain (wygrana = składnik gatunku), bez zmian w ich kodzie.",
-    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory", "PustyniaPasGra"],
+    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "LasPotwory", "PustyniaPasGra", "GoryPasGra"],
     "sygnal": "WynikWalki"
   },
   "granice": {"min": 4, "max": 16, "sloty": 4, "stos": 16, "tokenNaWykucie": 0},
@@ -70,7 +70,7 @@
     "bagno": {"nr": 2, "nazwa": "Bagno", "stopien": "bagno"},
     "dzungla": {"nr": 3, "nazwa": "Dżungla", "stopien": "dzungla"},
     "pustynia": {"nr": 4, "nazwa": "Pustynia", "stopien": "pustynia", "_komentarz": "Karol 17.12.2026 (zadanie: kuźnia Pustyni, D-299): przedmioty Lv 31-40; pula to sety z swiat/postacie/sety_pustynia_sklep.py: zwykłe Lv 31 i 33 (Karol 18.12.2026, zwykłe Pustyni), rzadkie Lv 35, epiki Lv 38, legendy Lv 40 i Unique. Karol 18.12.2026 (zadanie: zwykłe Pustyni): pole zapasZPoprzedniej usunięte — wszystkie szczeble Pustyni mają własne przedmioty, nic nie jest już pożyczane z Dżungli (dane.py zapas_szczebli zostaje na przyszłe krainy; kraina bez tego pola nic nie pożycza)."},
-    "gory": {"nr": 5, "nazwa": "Góry", "stopien": "gory", "otwarta": false, "_komentarz": "Karol 21.12.2026 (zadanie: Góry, D-319): przedmioty Lv 41-50 z swiat/postacie/sety_gory_sklep.py. otwarta = false: kraina, jej składniki i przedmioty NIE wchodzą do danych gry (dane.py ustawienia()). Przy otwieraniu Gór usuń to pole, gdy istnieje swiat/gory_pas_gra/zrodla/DanePotworowGor.luau z gatunkami składników, i wygeneruj dane. Liczby (koszty, wartosc) robocze: ten sam krok co Dżungla → Pustynia."}
+    "gory": {"nr": 5, "nazwa": "Góry", "stopien": "gory", "_komentarz": "Otwarta 23.12.2026 (Paweł: „wprowadźmy góry”). Karol 21.12.2026 (zadanie: Góry, D-319): przedmioty Lv 41-50 z swiat/postacie/sety_gory_sklep.py. otwarta = false: kraina, jej składniki i przedmioty NIE wchodzą do danych gry (dane.py ustawienia()). Przy otwieraniu Gór usuń to pole, gdy istnieje swiat/gory_pas_gra/zrodla/DanePotworowGor.luau z gatunkami składników, i wygeneruj dane. Liczby (koszty, wartosc) robocze: ten sam krok co Dżungla → Pustynia."}
   },
   "skladniki": [
     {"id": "kula_slime", "nazwa": "Kula slime'a", "nazwa_en": "Slime Goo", "gatunek": "lesny_slime", "kraina": "las", "ranga": "zwykly"},
@@ -177,7 +177,7 @@
     "potwierdzOcenaOd": "S",
     "slotBroni": "Weapon",
     "maksNaRaz": 40,
-    "kwotaMaks": 100000,
+    "kwotaMaks": 150000,
     "teksty": {
       "nie_masz": "You don't have that item.",
       "zalozony": "Take the item off before selling it.",

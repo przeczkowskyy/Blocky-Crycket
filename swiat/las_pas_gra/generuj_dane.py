@@ -410,8 +410,9 @@ def _sprawdz_teksty(plan, konf=None):
         raise Blad("przelot_kamery.streaming nie zawiera „%s” — punkty wczytywania mapy się zmieniły?" % tekst)
     if "zaciemnienie 0,5 s" not in k.get("potem", ""):
         raise Blad("przelot_kamery.potem nie zawiera „zaciemnienie 0,5 s”")
-    if abs(plan["straznik"]["ryk"]["dl_s"] - 2.0) > 1e-9 or plan["straznik"]["ryk"]["klip"] != "ryk":
-        raise Blad("straznik.ryk: oczekiwano klipu „ryk” 2,0 s")
+    klip, dl = konf.get("ryk") or ("ryk", 2.0)   # Góry (23.12.2026): Pasterz nie ma klipu „ryk”, bije dzwonem („wiwat” 2,5 s)
+    if abs(plan["straznik"]["ryk"]["dl_s"] - dl) > 1e-9 or plan["straznik"]["ryk"]["klip"] != klip:
+        raise Blad("straznik.ryk: oczekiwano klipu „%s” %s s" % (klip, str(dl).replace(".", ",")))
 
 
 def dane_pasa(m, skrot_danych, konf=None):

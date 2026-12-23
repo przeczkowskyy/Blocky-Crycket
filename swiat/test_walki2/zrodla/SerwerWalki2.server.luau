@@ -90,8 +90,8 @@ end
 -- 18.11.2026: też Dżungla (DzunglaPasGra, swiat/dzungla_pas_gra — ten sam kod)
 -- 17.12.2026: też Pustynia (PustyniaPasGra, swiat/pustynia_pas_gra — ten sam kod; kraina za zamkniętą bramą)
 local ZRODLA = { [kontener.Name] = true, LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true,
-	PustyniaPasGra = true }
-local ZRODLA_LASU = { LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true, PustyniaPasGra = true }
+	PustyniaPasGra = true, GoryPasGra = true } -- 23.12.2026: Góry (swiat/gory_pas_gra)
+local ZRODLA_LASU = { LasPasGra = true, LasPotwory = true, BagnoPasGra = true, DzunglaPasGra = true, PustyniaPasGra = true, GoryPasGra = true }
 
 local ostatniaProsba: { [Player]: number } = {}
 local ostatniePominiecie: { [Player]: number } = {}

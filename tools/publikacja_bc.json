@@ -29,6 +29,10 @@
      "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowaniePasa", "Sygnaly/SterowaniePasaKlienta"],
      "haczyki_gry": {"Sygnaly/SterowanieKlienta": "KlientPasa i swiat/cutscenka_biomu"},
      "uwagi": "Pustynia otwarta 18.12.2026 (D-302, auto-akcept nocny; agent Karola): wpis = WPIS_WYDANIA z swiat/pustynia_pas_gra/zbuduj.py. Mapa Workspace/PustyniaPas i tło PustyniaPasTlo to same części (bez skryptów). Rigi, klipy i EfektyPustyni Pawła leżą w ReplicatedStorage/PustyniaPotwory (moduły bez strażnika — idą do gry); jego trzy skrypty próbne (PokazPotworow, WalkaSerwer, WalkaKlient) mają strażnik Studio i poza Studio celowo nic nie robią — walki daje ten pakiet. Arena ArenyWalki/Pustynia — pakiet areny_walki; jajko Pustyni — JajkaBiomowPodglad; klucz bramy Dżungli — ReplicatedStorage/KluczeBram."},
+    {"pakiet": "gory_pas_gra", "kontenery": ["GoryPasGra"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
+     "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowaniePasa", "Sygnaly/SterowaniePasaKlienta"],
+     "haczyki_gry": {"Sygnaly/SterowanieKlienta": "KlientPasa i swiat/cutscenka_biomu"},
+     "uwagi": "Góry w grze 23.12.2026 (Paweł: „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”): wpis = WPIS_WYDANIA z swiat/gory_pas_gra/zbuduj.py. Mapa Workspace/GoryPas i tło GoryPasTlo to same części (bez skryptów). Rigi, klipy i EfektyGor leżą w ReplicatedStorage/GoryPotwory (moduły bez strażnika — idą do gry). Arena ArenyWalki/Gory — pakiet areny_walki; jajko Gór — JajkaBiomowPodglad."},
     {"pakiet": "bohater_swiat", "kontenery": ["BohaterSwiat"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
      "haczyki_testowe": ["Sygnaly/SterowanieSerwera", "Sygnaly/SterowanieKlienta"], "haczyki_gry": {}},
     {"pakiet": "pety_proba", "kontenery": ["PetyProba"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
@@ -88,6 +92,6 @@
     "trening_proba": "odłożone do szuflady 30.11 (trening wypadł z gry)",
     "zabawki": "osobna gra",
     "podglady": "kontenery *Podglad — nie są częścią gry. 10.12.2026 (zgoda Karola): sześć podglądów Pawła (LasLowPolyPodglad, MiasteczkoLowPolyPodglad, PetyBagnaPodglad, PetyDzungliPodglad, PetLasuPodglad, KotyZestawyPodglad) leży w ServerStorage/Podglady — tam nie idą do graczy, a ich skrypty nie działają. W Workspace zostają: JajkaBiomowPodglad i JajkoKorowePodglad (mimo nazwy to jajka gry — czytają je skrypty jajek) oraz podglądy stojące ponad 5 000 studów od miasta (MiasteczkoJasnePodglad, EnchantCandyPodglad, KucieCandyPodglad). Nowy podgląd przed publikacją przenieść do ServerStorage/Podglady (decyzja autorów)",
-    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, PustyniaPas (od 18.12.2026), *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
+    "mapy_bez_skryptow": "LasPas, BagnoPas, DzunglaPas, PustyniaPas (od 18.12.2026), GoryPas (od 23.12.2026), *Tlo, MiasteczkoBazar, OtoczenieMapy, WyborKlasy, WyborKlasyBaza — same części, bez strażnika"
   }
 }

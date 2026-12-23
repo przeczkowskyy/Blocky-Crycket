@@ -631,7 +631,7 @@ class TestSerweraOffline(unittest.TestCase):
     # doświadczenie = dokładnie tyle, ile trzeba na 2. poziom (liczby z krzywej, nie wpisane na sztywno)
     LUP = {"zloto": 21, "doswiadczenie": XP1, "tokeny_krainy": 1, "gemy": 0, "shard_ewolucji": 0, "kraina": "las"}
 
-    def uruchom(self, statystyki_klasy=True, procent_kary=None, poczatek=False, rozklady=None):
+    def uruchom(self, statystyki_klasy=True, procent_kary=None, poczatek=False, rozklady=None, kopii_maks=None):
         if TU not in sys.path:
             sys.path.insert(0, TU)
         import atrapa_roblox as AR  # noqa: E402
@@ -641,6 +641,10 @@ class TestSerweraOffline(unittest.TestCase):
             wzor = "procent = %s," % repr(D["kara"]["procent"])
             self.assertIn(wzor, dane)
             dane = dane.replace(wzor, "procent = %s," % procent_kary, 1)
+        if kopii_maks is not None:  # mniejszy limit kopii peta, żeby test doszedł do granicy (w grze 1 000 000)
+            wzor = "kopii_maks = %d," % D["pety"]["kopii_maks"]
+            self.assertIn(wzor, dane)
+            dane = dane.replace(wzor, "kopii_maks = %d," % kopii_maks, 1)
         k, inne = AR.kontener_stanu(sw, {"DaneStanu": dane, "LogikaStanu": LOGIKA}, ZB.INNE)
         k.ustaw("StatystykiKlasy", statystyki_klasy)
         if rozklady is None and TRYB != D["rozklady_klas"]["tryb"]:
@@ -1184,7 +1188,8 @@ class TestSerweraOffline(unittest.TestCase):
     def test_8j4_darmowa_kopia_peta(self):
         """22.12.2026 (TWIN YOLK): Pety("dodaj") — kopia bez wydatku i bez licznika ceny jajka, pet za graczem bez zmian,
         limity jak przy zakupie, złe dane = odmowa."""
-        self.uruchom()
+        maks = 12
+        self.uruchom(kopii_maks=maks)
         self.g.ustaw("Gold", 1000)
         kup = {"ile": 100, "zrodlo": "PetyProba", "cel": "jajko_lesne", "pet": "zoledziak", "premia": {"zloto": 0.02}}
         self.assertTrue(self.pety("kup", kup)["ok"])
@@ -1199,10 +1204,10 @@ class TestSerweraOffline(unittest.TestCase):
         self.assertEqual((self.atr("PetyLiczba"), self.atr("PetAktywny")), (3, "zoledziak"))
         for zle in (dict(dodaj, pet="zly pet"), dict(dodaj, pet=5), {"pet": "lisciolis"}):
             self.assertEqual(self.pety("dodaj", zle)["ok"], False, zle)
-        for _ in range(D["pety"]["kopii_maks"] - 2):
+        for _ in range(maks - 2):
             self.assertTrue(self.pety("dodaj", dodaj)["ok"])
         self.assertEqual(self.pety("dodaj", dodaj)["powod"], "limit_petow")
-        self.assertEqual(self.pety("stan")["kopie"]["lisciolis"], D["pety"]["kopii_maks"])
+        self.assertEqual(self.pety("stan")["kopie"]["lisciolis"], maks)
         self.assertEqual(self.ostrzezenia(), [])
 
     def test_8l_umiejetnosci_z_drzewka(self):

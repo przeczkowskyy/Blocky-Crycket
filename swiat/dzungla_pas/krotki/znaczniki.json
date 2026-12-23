@@ -17,7 +17,7 @@
   "niewidzialna_sciana_v": 34.0,
   "zakres_czesci_u": [
    836.0,
-   1286.0
+   1283.78
   ],
   "zakres_czesci_v": [
    -84.0,
@@ -414,7 +414,7 @@
    "v": 0.0,
    "y": 0,
    "patrz": [
-    1320.0,
+    1300.88,
     0.0
    ],
    "kamera_opada_z_wys": 60,
@@ -1540,7 +1540,6 @@
    "Kulisy/Lewa/O_12",
    "Kulisy/Lewa/O_13",
    "Kulisy/Lewa/O_14",
-   "Kulisy/Lewa/O_15",
    "Kulisy/Prawa/O_00",
    "Kulisy/Prawa/O_01",
    "Kulisy/Prawa/O_02",
@@ -1553,7 +1552,6 @@
    "Kulisy/Prawa/O_12",
    "Kulisy/Prawa/O_13",
    "Kulisy/Prawa/O_14",
-   "Kulisy/Prawa/O_15",
    "Tlo/Lewa/O_00",
    "Tlo/Lewa/O_01",
    "Tlo/Lewa/O_02",
@@ -1577,13 +1575,12 @@
    "Tlo/Prawa/O_11",
    "Tlo/Prawa/O_12",
    "Tlo/Prawa/O_13",
-   "Tlo/Prawa/O_14",
-   "Tlo/Prawa/O_15"
+   "Tlo/Prawa/O_14"
   ],
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 5162,
+  "czesci": 4870,
   "uwaga": "mapa przycięta przez swiat/biomy/przycinarka.py (D-096) — liczby na odcinek: projekt"
  },
  "wymiary": {
@@ -1627,7 +1624,7 @@
    ]
   ],
   "uwagi": [
-   "dalsze biomy bez map: po 420 st każdy, pierwszy (pustynia) od u 1260.0",
+   "dalsze biomy bez map: po 420 st każdy, pierwszy (lodowiec) od u 2100.0",
    "z1: max 5 → 4 (pętla 120.9 st)",
    "g1: max 5 → 4 (pętla 120.9 st)",
    "przelot: tor 851 → 367 st, lot 10.5 → 7.3 s, całość 10.2 s",

@@ -5,9 +5,12 @@ status „propozycja”; budujemy według niego na mocy D-311). Język brył i p
 `swiat/gory_potwory/granit.py` (D-314, D-315). Z pasa Pustyni wzięta jest tylko technika i wymiary (pole gry 72 st, kulisy po 24 st,
 ściana na |v| = 38, szkielet przycinarki), kompozycja i bryły są własne.
 
-Szkic 1 stoi w Studio do oglądania jako `Workspace/GoryPasSzkic`. **W Studio miejsce pasa (x 4850–5250) zajmuje dziś dalekie tło
-`Workspace/OtoczenieMapy/Gory` — „Daleka góra”, „Daleki cokół gór”, „Daleka ziemia” — dlatego szkic do oglądania stoi przesunięty
-o +600 w X. Przed prawdziwą budową trzeba to uzgodnić z Karolem.** Szkic 2 nie był jeszcze budowany w Studio.
+**Od 23.12.2026 mapa jest w grze (D-328, polecenie Pawła), jeszcze nieopublikowana.** W Studio stoi krótka wersja `Workspace/GoryPas`
+(`krotki/`, 420 st, 3415 części) zaraz za bramą Pustyni i dalekie tło `Workspace/GoryPasTlo` (`tlo.py`, 416 części). Dalekie tło całej mapy
+(`swiat/miasteczko_bazar/otoczenie.py`) zaczyna się od Gór morzem chmur. Szkicu `GoryPasSzkic` już nie ma. Ocena wyglądu: pytanie 264.
+Walki, nagrody i testy: `swiat/gory_pas_gra/README.md`.
+
+Po zmianie mapy: `generuj.py` → `python -B swiat/biomy/przycinarka.py --tylko gory` → `python -B swiat/gory_pas_gra/generuj_dane.py`.
 
 ## Jak uruchomić
 
@@ -35,7 +38,7 @@ bez półprzezroczystych; 46% z kolizją) przy celu ok. 9000 i limicie 12 000. P
 | `generuj.py` | składa wszystko, dosyca kolory, sprawdza reguły pasa, zapisuje `czesci.json` i `znaczniki.json` |
 | `podglad.py` | ujęcia i plansze; sylwetki skali (gracz, potwory, rama Strażnika) dokładane tylko do renderu |
 
-Kontener w części: `Workspace/GoryPasSzkic` (celowo nie `GoryPas`, żeby serwer Pustyni nie otworzył bramy do szkicu).
+Kontener w części: `Workspace/GoryPas` (do 23.12.2026 szkic nazywał się `GoryPasSzkic`, żeby serwer Pustyni nie otworzył bramy za wcześnie).
 
 ## Kolory: projekt a gra
 

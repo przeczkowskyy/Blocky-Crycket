@@ -958,6 +958,69 @@ class TestZapisuAdmina(unittest.TestCase):
         self.assertEqual(r["profil"]["zloto"], 30, "profil w rekordzie bez zmian")
         self.assertIsNone(r.get("sesja"), "sesja oddana mimo wstrzymanego zapisu wyjścia")
 
+    # ------------------------------------------------------------------ skrót testera (23.12.2026, Góry)
+    TESTER = {"poziom": 65, "zloto": 250000, "straznicy": ["PokonalStraznikaLasu", "PokonalStraznikaPustyni"]}
+
+    def test_n6_skrot_testera(self):
+        m = AR.Magazyn()
+        a = Serwer(m)
+        g = a.dolacz()
+        self.zagraj(a, g)
+        w = a.wywolaj("ZapisAdmina", "tester", g.t, self.TESTER)
+        self.assertTrue(w["ok"], w)
+        self.assertEqual((a.atr(g, "Level"), a.atr(g, "Gold"), a.atr(g, "PokonalStraznikaPustyni"),
+                          a.atr(g, "StanGraczaZapis")), (65, 250000, True, "aktywny"))
+        kopie = m.rekordy[klucz_kopii(101)]["kopie"]
+        self.assertEqual([(k["profil"]["zloto"], k["profil"]["poziom"]) for k in kopie], [(500, 3)], "kopia sprzed skrótu")
+        a.wyjdz(g)
+        p = m.rekordy[klucz(101)]["profil"]
+        self.assertEqual((p["poziom"], p["zloto"], p["idKlasy"], p["atrybuty"]["PokonalStraznikaLasu"]),
+                         (65, 250000, "Mage", True))
+        # powrót: „przywróć” oddaje stary zapis bez znaczników strażników
+        b = Serwer(m)
+        b.sw.czas = a.sw.czas
+        g2 = b.dolacz()
+        self.assertEqual(b.atr(g2, "Level"), 65)
+        self.assertTrue(b.wywolaj("ZapisAdmina", "przywroc", g2.t)["ok"])
+        self.assertEqual((m.rekordy[klucz(101)]["profil"]["zloto"], m.rekordy[klucz(101)]["profil"]["poziom"]), (500, 3))
+        self.assertNotIn("PokonalStraznikaPustyni", m.rekordy[klucz(101)]["profil"]["atrybuty"])
+        self.assertEqual((a.ostrzezenia(), b.ostrzezenia()), ([], []))
+
+    def test_n7_skrot_testera_odmowy(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.lup(g, zloto=300000)
+        for zly in (None, {}, dict(self.TESTER, poziom=0), dict(self.TESTER, poziom=2.5), dict(self.TESTER, zloto=-1),
+                    dict(self.TESTER, straznicy=["Gems"]), dict(self.TESTER, straznicy=["PokonalStraznika"])):
+            self.assertEqual(s.wywolaj("ZapisAdmina", "tester", g.t, zly)["powod"], "zly_wsad", zly)
+        self.assertNotIn(klucz_kopii(101), m.rekordy)
+        poziom = s.atr(g, "Level")
+        # kopia się nie zapisała: postać bez zmian, gra na zapisie dalej
+        m.bledy = 100
+        w = s.wywolaj("ZapisAdmina", "tester", g.t, self.TESTER)
+        m.bledy = 0
+        self.assertEqual((w["ok"], w["powod"]), (False, "blad"))
+        self.assertEqual((s.atr(g, "Level"), s.atr(g, "PokonalStraznikaLasu"), s.atr(g, "StanGraczaZapis")), (poziom, None, "aktywny"))
+        # skrót nigdy nie zabiera: więcej Rybek zostaje
+        self.assertTrue(s.wywolaj("ZapisAdmina", "tester", g.t, self.TESTER)["ok"])
+        self.assertEqual((s.atr(g, "Level"), s.atr(g, "Gold")), (65, 300000))
+
+    def test_n8_skrot_testera_wyjscie_w_trakcie(self):
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        s.lup(g, zloto=30)
+        poziom = s.atr(g, "Level")
+        self.assertLess(poziom, 65)
+        m.podczas = lambda: s.wyjdz(g)
+        w = s.wywolaj("ZapisAdmina", "tester", g.t, self.TESTER)
+        s.sw.krok(G["odstep_s"] * 64)
+        self.assertEqual((w["ok"], w["powod"]), (False, "wyjscie"))
+        r = m.rekordy[klucz(101)]
+        self.assertEqual((r["profil"]["zloto"], r["profil"]["poziom"]), (30, poziom), "zapis sprzed skrótu")
+        self.assertIsNone(r.get("sesja"), "sesja oddana")
+
 
 if __name__ == "__main__":
     for strumien in (sys.stdout, sys.stderr):

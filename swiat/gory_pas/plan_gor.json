@@ -28,7 +28,7 @@
   "Z0": -700.0,
   "obrot_y": 0,
   "wzor": "świat = (X0 + u; y; Z0 + v)",
-  "kontener": "Workspace/GoryPasSzkic",
+  "kontener": "Workspace/GoryPas",
   "sasiad_pustynia": "przed budową usunąć Workspace/PustyniaPas/ZapowiedzGor (u 3756–3786) i koniec dalekiego tła Pustyni"
  },
  "przegrody": [
@@ -115,12 +115,17 @@
    "id": "furtka_hali",
    "nazwa": "Meadow Gate",
    "nazwa_robocza": "Furtka Hali",
+   "miedzy": [
+    "oboz",
+    "hala"
+   ],
    "u_od": 3824.0,
    "u_do": 3836.0,
    "otwarcie": [
-    -10,
-    10
+    -6.5,
+    6.5
    ],
+   "wys_w_otwarciu": 0,
    "blokuje": false,
    "opis": "murek z kamieni przez pas i dwa słupy z dzwonkami; nad Szlakiem sznur chorągiewek (wyżej niż 12)"
   },
@@ -128,12 +133,17 @@
    "id": "potok",
    "nazwa": "Log Bridge",
    "nazwa_robocza": "Potok z kładką z bali",
+   "miedzy": [
+    "hala",
+    "nory"
+   ],
    "u_od": 4028.0,
    "u_do": 4048.0,
    "otwarcie": [
     -36,
     36
    ],
+   "wys_w_otwarciu": 4.8,
    "blokuje": false,
    "opis": "potok w prawdziwym korycie (dno −0,85 z kolizją, lustro −0,30): wypływa spod lewej ściany, spada z urwiska w morze chmur; wypukła kładka z bali 11 szer. w osi"
   },
@@ -141,12 +151,17 @@
    "id": "skalne_wrota",
    "nazwa": "Stone Jaws",
    "nazwa_robocza": "Skalne Wrota",
+   "miedzy": [
+    "nory",
+    "przelecz"
+   ],
    "u_od": 4240.0,
    "u_do": 4256.0,
    "otwarcie": [
-    -9,
-    8
+    -6,
+    6
    ],
+   "wys_w_otwarciu": 0,
    "blokuje": false,
    "opis": "wachlarze pochylonych płyt łupka zwężają pas do ok. 17–20 st, nad Szlakiem zaklinowany głaz (spód 13 st) — wejście na przełęcz"
   },
@@ -154,12 +169,17 @@
    "id": "szczelina",
    "nazwa": "Rope Bridge",
    "nazwa_robocza": "Szczelina z mostem linowym",
+   "miedzy": [
+    "przelecz",
+    "polka"
+   ],
    "u_od": 4448.0,
    "u_do": 4464.0,
    "otwarcie": [
     -5,
     5
    ],
+   "wys_w_otwarciu": 4.8,
    "blokuje": true,
    "opis": "szczelina 10 st w poprzek pasa (dno w chmurach), most linowy 10 szer. w osi; brzegi szczeliny zamknięte głazami i niewidzialną ścianą — przejście tylko mostem"
   },
@@ -167,12 +187,17 @@
    "id": "brama_kopczykow",
    "nazwa": "Cairn Gate",
    "nazwa_robocza": "Brama Kopczyków",
+   "miedzy": [
+    "polka",
+    "krag"
+   ],
    "u_od": 4564.0,
    "u_do": 4580.0,
    "otwarcie": [
     -13,
     13
    ],
+   "wys_w_otwarciu": 0,
    "blokuje": false,
    "opis": "dwa olbrzymie kopczyki po bokach Szlaku, między nimi sznur chorągiewek — próg areny Strażnika"
   }
@@ -241,6 +266,18 @@
     36
    ],
    "opis": "cały Obóz pod Przełęczą"
+  },
+  {
+   "id": "przedbramie",
+   "u": [
+    4668.0,
+    4700.0
+   ],
+   "v": [
+    -36,
+    36
+   ],
+   "opis": "za Kręgiem Pasterza, przed Bramą Lodowca"
   }
  ],
  "punkty_orientacyjne": [
@@ -338,6 +375,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    3840.0,
+    3896.0,
+    -34,
+    34
+   ],
+   "zachowanie": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
    "trasa": [
     [
      3888.0,
@@ -388,7 +434,8 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "br2",
@@ -410,6 +457,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    3904.0,
+    3960.0,
+    -34,
+    34
+   ],
+   "zachowanie": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
    "trasa": [
     [
      3952.0,
@@ -460,7 +516,8 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "br3",
@@ -482,6 +539,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    3968.0,
+    4024.0,
+    -34,
+    34
+   ],
+   "zachowanie": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
    "trasa": [
     [
      4016.0,
@@ -532,7 +598,8 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "cm1",
@@ -554,6 +621,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4052.0,
+    4108.0,
+    -34,
+    34
+   ],
+   "zachowanie": "biega od nory do nory, staje słupka i gwiżdże",
    "trasa": [
     [
      4100.0,
@@ -604,7 +680,8 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "cm2",
@@ -626,6 +703,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4116.0,
+    4172.0,
+    -34,
+    34
+   ],
+   "zachowanie": "biega od nory do nory, staje słupka i gwiżdże",
    "trasa": [
     [
      4164.0,
@@ -676,7 +762,8 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "cm3",
@@ -698,6 +785,15 @@
    ],
    "r": 24,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4178.0,
+    4234.0,
+    -34,
+    34
+   ],
+   "zachowanie": "biega od nory do nory, staje słupka i gwiżdże",
    "trasa": [
     [
      4224.0,
@@ -748,12 +844,13 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "wc1",
    "podbiom": "przelecz",
-   "potwor": "Windcairn",
+   "potwor": "Galewing Eagle",
    "klasa": "Mag",
    "poziomy": [
     77,
@@ -770,6 +867,15 @@
    ],
    "r": 24,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4263.0,
+    4319.0,
+    -34,
+    34
+   ],
+   "zachowanie": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
    "trasa": [
     [
      4309.0,
@@ -820,12 +926,13 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "wc2",
    "podbiom": "przelecz",
-   "potwor": "Windcairn",
+   "potwor": "Galewing Eagle",
    "klasa": "Mag",
    "poziomy": [
     79,
@@ -842,6 +949,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4324.0,
+    4380.0,
+    -34,
+    34
+   ],
+   "zachowanie": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
    "trasa": [
     [
      4372.0,
@@ -892,12 +1008,13 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "wc3",
    "podbiom": "przelecz",
-   "potwor": "Windcairn",
+   "potwor": "Galewing Eagle",
    "klasa": "Mag",
    "poziomy": [
     81,
@@ -914,6 +1031,15 @@
    ],
    "r": 24,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4386.0,
+    4442.0,
+    -34,
+    34
+   ],
+   "zachowanie": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
    "trasa": [
     [
      4432.0,
@@ -964,7 +1090,8 @@
    },
    "naraz": 4,
    "max": 5,
-   "odrodzenie_s": 12
+   "odrodzenie_s": 12,
+   "odrodzenie_stale": false
   },
   {
    "id": "ry1",
@@ -986,6 +1113,15 @@
    ],
    "r": 28,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4486.0,
+    4542.0,
+    -34,
+    34
+   ],
+   "zachowanie": "powoli obchodzi półkę, zostawia ślady w śniegu",
    "trasa": [
     [
      4536.0,
@@ -1036,7 +1172,8 @@
    },
    "naraz": 1,
    "max": 1,
-   "odrodzenie_s": 300
+   "odrodzenie_s": 300,
+   "odrodzenie_stale": true
   }
  ],
  "straznik": {
@@ -1047,7 +1184,15 @@
    0
   ],
   "y": 0.3,
-  "patrzy": "w stronę wejścia (−u)",
+  "yaw_swiat": 1.5708,
+  "patrzy": "w stronę wejścia (−u, czyli −X świata)",
+  "odrodzenie_s": 120,
+  "odrodzenie_stale": true,
+  "ryk": {
+   "klip": "wiwat",
+   "dl_s": 2.5,
+   "zrodlo": "swiat/gory_potwory/klipy/kamienny_pasterz.py: klip „wiwat” (Pasterz nie ma klipu „ryk”)"
+  },
   "arena": {
    "srodek": [
     4640.0,
@@ -1067,9 +1212,10 @@
    "wys": 3.5,
    "dl": 3.0
   },
-  "Windcairn": {
-   "wys": 5.8,
-   "szer": 3.6
+  "Galewing Eagle": {
+   "wys": 6.6,
+   "szer": 8.0,
+   "dl": 5.2
   },
   "Rimebeard Yeti": {
    "wys": 7.7,
@@ -1081,8 +1227,253 @@
   }
  },
  "rozmiary_zrodlo": "szkice modeli swiat/gory_potwory (20.12.2026)",
+ "przelot_kamery": {
+  "kiedy": "pierwsze wejście gracza do Gór (D-077); flaga na gracza; przy kolejnych wejściach brak",
+  "czas_s": 13.4,
+  "ryk_od_s": 10.7,
+  "zatrzymanie_od_s": 10.5,
+  "punkty": [
+   {
+    "t": 0.0,
+    "poz": [
+     3766.0,
+     0,
+     27
+    ],
+    "patrz": [
+     3830.0,
+     0,
+     5
+    ],
+    "pokazuje": "start nad plecami gracza, za bramą Pustyni"
+   },
+   {
+    "t": 1.2,
+    "poz": [
+     3812.0,
+     10,
+     29
+    ],
+    "patrz": [
+     3910.0,
+     0,
+     3
+    ],
+    "pokazuje": "Base Camp: gniazdo jajka, stacja kolejki, Furtka Hali"
+   },
+   {
+    "t": 2.7,
+    "poz": [
+     3886.0,
+     -12,
+     27
+    ],
+    "patrz": [
+     4050.0,
+     2,
+     3
+    ],
+    "pokazuje": "Bell Meadows i Drzewo Dzwonków na tle nieba"
+   },
+   {
+    "t": 4.3,
+    "poz": [
+     4060.0,
+     10,
+     27
+    ],
+    "patrz": [
+     4140.0,
+     0,
+     4
+    ],
+    "pokazuje": "potok z kładką i Whistle Burrows z Zębatą Skałą"
+   },
+   {
+    "t": 6.1,
+    "poz": [
+     4230.0,
+     -8,
+     27
+    ],
+    "patrz": [
+     4320.0,
+     0,
+     4
+    ],
+    "pokazuje": "Skalne Wrota i Windy Pass"
+   },
+   {
+    "t": 8.1,
+    "poz": [
+     4420.0,
+     8,
+     24
+    ],
+    "patrz": [
+     4514.0,
+     -6,
+     7
+    ],
+    "pokazuje": "most linowy i Avalanche Ledge z Jaskinią Sopli"
+   },
+   {
+    "t": 9.6,
+    "poz": [
+     4558.0,
+     0,
+     9
+    ],
+    "patrz": [
+     4634.0,
+     0,
+     10
+    ],
+    "pokazuje": "kamera nurkuje pod chorągiewki Bramy Kopczyków"
+   },
+   {
+    "t": 10.5,
+    "poz": [
+     4592.0,
+     0,
+     9
+    ],
+    "patrz": [
+     4634.0,
+     0,
+     9
+    ],
+    "pokazuje": "Stone Shepherd w kadrze, nad nim Krzywy Róg — zatrzymanie"
+   },
+   {
+    "t": 13.4,
+    "poz": [
+     4592.0,
+     0,
+     9
+    ],
+    "patrz": [
+     4634.0,
+     0,
+     9
+    ],
+    "pokazuje": "Strażnik uderza laską i ryczy, potem cięcie do gracza"
+   }
+  ],
+  "potem": "zaciemnienie 0,5 s i powrót kamery za plecy gracza w punkcie przybycia",
+  "ruch": "krzywa Catmull-Rom jak w lesie (swiat/biom_las/pas/sprawdz_plan.krzywa_kamery)",
+  "streaming": "przed startem serwer prosi o wczytanie okolic u = 3930, 4210, 4460, 4634"
+ },
+ "punkty_przybycia": [
+  {
+   "id": "miasteczko",
+   "nazwa": "Krzywe Miasteczko",
+   "swiat_xz": [
+    -63.6,
+    -771.5
+   ],
+   "opis": "jak w poprzednich krainach",
+   "od_poczatku": true
+  },
+  {
+   "id": "gory",
+   "nazwa": "Góry — Base Camp",
+   "u": 3774.0,
+   "v": 0,
+   "y": 0,
+   "patrz": [
+    3820.0,
+    0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pokonaniu Hourglass Guardiana"
+  },
+  {
+   "id": "gory_arena",
+   "nazwa": "Góry — przed Kręgiem Pasterza (opcja)",
+   "u": 4572.0,
+   "v": 0,
+   "y": 0,
+   "patrz": [
+    4634.0,
+    0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pierwszym dojściu do Kręgu"
+  },
+  {
+   "id": "lodowiec",
+   "nazwa": "Lodowiec — przybycie",
+   "u": 4714.0,
+   "v": 0,
+   "y": 0,
+   "patrz": [
+    4760.0,
+    0
+   ],
+   "kamera_opada_z_wys": 60,
+   "od_poczatku": false,
+   "odblokowanie": "po pokonaniu Stone Shepherda"
+  }
+ ],
+ "kolejne_biomy": [
+  {
+   "id": "lodowiec",
+   "nazwa": "Lodowiec",
+   "u_od": 4700.0,
+   "u_do": 5640.0,
+   "swiat_x": [
+    5800.0,
+    6740.0
+   ],
+   "przybycie_u": 4714.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  },
+  {
+   "id": "wulkan",
+   "nazwa": "Wulkaniczny",
+   "u_od": 5640.0,
+   "u_do": 6580.0,
+   "swiat_x": [
+    6740.0,
+    7680.0
+   ],
+   "przybycie_u": 5654.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  },
+  {
+   "id": "krysztal",
+   "nazwa": "Kryształowy",
+   "u_od": 6580.0,
+   "u_do": 7520.0,
+   "swiat_x": [
+    7680.0,
+    8620.0
+   ],
+   "przybycie_u": 6594.0,
+   "status": "rezerwacja miejsca; długość robocza jak las"
+  }
+ ],
  "zasady": {
-  "plac_walki_r": 12,
+  "walke_zaczyna": "gracz: podpowiedź E w promieniu 8 (na telefonie przycisk); potwór nigdy nie atakuje sam",
+  "smycz": 10,
+  "odstep_min": 20,
+  "blokada_domu": 12,
+  "dom_od_wezlow": [
+   9,
+   20
+  ],
+  "skracanie": "czas = baza / (1 + 0,15 × (gracze w strefie − 1)), najmniej 10 s",
+  "skalowanie": "naraz to liczba przy ok. 8 graczach; mniej graczy → mniej (najmniej połowa), więcej → do max",
+  "predkosc": {
+   "Bellhorn Ram": 6,
+   "Cragtooth Marmot": 8,
+   "Galewing Eagle": 7,
+   "Rimebeard Yeti": 4
+  },
+  "plac_walki_r": 6.5,
   "plac_walki_wys_max": 1.6,
   "sciezka_wolna_y": [
    0.6,
@@ -1285,7 +1676,7 @@
   ]
  ],
  "przycinarka_propozycja_wpisu": {
-  "uwaga": "NIE wpisane do swiat/biomy/wymiary_pasa.json (plik wspólny) — propozycja dla właściciela przycinarki; nie próbowano",
+  "uwaga": "wpisane 23.12.2026 do swiat/biomy/wymiary_pasa.json",
   "id": "gory",
   "plan": "swiat/gory_pas/plan_gor.json",
   "czesci": "swiat/gory_pas/czesci.json",

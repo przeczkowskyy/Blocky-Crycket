@@ -2826,6 +2826,7 @@ Szczegóły: podglądy do odsłuchu `gotowe/zap1_podglad_dzwieku_a.mp4` i `_b.mp
 Gra: bc
 
 Szczegóły: plansze `plansza_pas.jpg`, `plansza_strefy.jpg`, `plansza_landmarki.jpg`; opis i lista rzeczy niesprawdzonych w `swiat/gory_pas/README.md`; plan stref w [[Góry — plan krainy (propozycja)]] §2 i §8. Mniejsze sprawy do wskazania przy okazji: gdzie ma stać Krzywy Róg (teraz za areną, po lewej od Bramy Lodowca), czy Przełęcz ma dostać kolor (mech, porosty), czy zapas ok. 3700 części wydać na zagrody i grań. Przycinarka, Studio i przejście postacią nie były sprawdzane; wpisu „gory” w `swiat/biomy/wymiary_pasa.json` nie ma (plik jest Karola).
+Dopisek z 2026-12-23 (agent Pawła): szkic 2 wszedł do gry jako mapa Gór (D-328), skrócony do 420 st i 3415 części, tak jak inne krainy. Ocena wyglądu dalej czeka: zrzuty z gry są w `swiat/gory_pas_gra/klatki/`.
 **Odpowiedź:**
 
 ## 265. Karol: dalekie tło gór stoi tam, gdzie mają stanąć Góry
@@ -2835,6 +2836,8 @@ Szczegóły: plansze `plansza_pas.jpg`, `plansza_strefy.jpg`, `plansza_landmarki
 Gra: bc
 
 Szczegóły: `swiat/gory_pas/README.md`; tła nie ruszaliśmy. Dotyczy też wpisu „gory” w `swiat/biomy/wymiary_pasa.json` (jeszcze go nie ma) i zapowiedzi `ZapowiedzGor` przy bramie Pustyni.
+Dopisek z 2026-12-23 (agent Pawła): przy wprowadzaniu Gór do gry wybrane (a). Mapa stoi zaraz za bramą Pustyni, a dalekie tło zaczyna się poza nią: morze chmur i szczyty zamiast piasku (`swiat/miasteczko_bazar/otoczenie.py`). Karol może wskazać poprawki.
+Rozstrzyga: D-328
 **Odpowiedź:**
 
 ## 266. Paweł: jajko Gór i pięć petów — co zmienić?

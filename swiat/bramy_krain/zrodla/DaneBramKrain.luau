@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/bramy_krain/dane.py — nie edytować ręcznie (skrót b9dbe0a32883).
+-- WYGENEROWANY przez swiat/bramy_krain/dane.py — nie edytować ręcznie (skrót d9cfff3d61ff).
 -- Bramy krain: kłódki i łańcuchy z Blendera, scenka klucza od strażnika z przelotem krainy (propozycja, 3.12.2026).
 return {
 	wersja = 1,
@@ -59,6 +59,26 @@ return {
 				klucz = "klucz_pustynia",
 				klodka = "klodka_pustynia",
 				ogniwo = "ogniwo_pustynia",
+				skala_klucza = 0.8,
+				skala_klodki = 1.2,
+				skala_ogniwa = 1.15,
+			},
+		},
+		{
+			id = "gory",
+			gra = "PustyniaPasGra",
+			atrybut = "PokonalStraznikaPustyni",
+			nazwa = "Peaks Gate",
+			przelot = "gory",
+			klucz_tekst = "PEAK KEY!",
+			akcent = "DING-DONG!",
+			kolor_akcentu = "9FD4FF",
+			czastki = "F2F8FF",
+			modele = {
+				kontener = "KluczeBram",
+				klucz = "klucz_gory",
+				klodka = "klodka_gory",
+				ogniwo = "ogniwo_gory",
 				skala_klucza = 0.8,
 				skala_klodki = 1.2,
 				skala_ogniwa = 1.15,
@@ -173,6 +193,13 @@ return {
 			glosnosc = 0.7,
 			tempo = 1.3,
 		},
+		akcent_gory = {
+			id = 93573204965127,
+			poczatek = 21.3673,
+			koniec = 23.047,
+			glosnosc = 0.7,
+			tempo = 0.8,
+		},
 		akcent_pustynia = {
 			id = 93573204965127,
 			poczatek = 29.676,
@@ -181,5 +208,5 @@ return {
 			tempo = 1.2,
 		},
 	},
-	skrot = "b9dbe0a32883",
+	skrot = "d9cfff3d61ff",
 }

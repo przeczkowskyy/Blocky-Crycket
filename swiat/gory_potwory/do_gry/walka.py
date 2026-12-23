@@ -7,7 +7,7 @@
 
 Nic nie zmienia w TestWalki2, src/ ani tools/walka: skrypty WalkaSerwer i WalkaKlient dopisują aktorów i przeciwników
 w trakcie Play, tylko w Studio. Walki są bez łupu i bez zapisu, bohater jest wzorcowy na poziomie potwora.
-Liczby są ROBOCZE (przepis z planu krainy: potwór Lasu × K_KRAINY + modyfikatory); warstwa gry Gór ustali je później.
+Liczby przeciwników (od 23.12.2026) daje warstwa gry: swiat/gory_pas_gra/przeciwnicy.py; tu zostają zaczepy, klipy i efekty.
 """
 import copy
 import json
@@ -21,39 +21,33 @@ for _s in (REPO, os.path.join(REPO, "tools", "walka"), os.path.join(REPO, "swiat
     if _s not in sys.path:
         sys.path.insert(0, _s)
 SIATKI = os.path.join(REPO, "swiat", "postacie", "wynik", "gory_potwory", "siatki.json")
-K_KRAINY = 1.3                                                  # robocze: Pustynia ma 1,22; do ustalenia w warstwie gry
 
 # baza = potwór Lasu × k; um = umiejętność silnika -> (klip, własny wygląd w odtwarzaczu; nazwy efektów z EfektyGor.luau)
 POTWORY = {
     "baran_dzwonnik": {
-        "baza": "lesny_troll", "ranga": "zwykly", "klasa": "wojownik", "poziom": 68,
-        "mod": {"zycie": 0.2, "cios": 0.1, "unik": -0.03},
+        "ranga": "zwykly", "klasa": "wojownik", "poziom": 68,
         "punkty": {"Bron": "GlowaAttachment", "Pocisk": "DzwonAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
         "um": {"miazdzacy_cios": ("umiejetnosc", {"nazwa": "Bell Charge", "smuga": "#A8E4FF", "fala": "#C9CCE0", "wybuch": "granit"}),
                "ogluszajace_uderzenie": ("ogluszajace_uderzenie", {"nazwa": "Bell Slam", "fala": "#C8862E", "wybuch": "dzwon"})}},
     "swistak_skalnik": {
-        "baza": "cierniowy_wilk", "ranga": "zwykly", "klasa": "zwiadowca", "poziom": 74,
-        "mod": {"unik": 0.08, "zycie": -0.35, "krytyk": 0.05},
+        "ranga": "zwykly", "klasa": "zwiadowca", "poziom": 74,
         "punkty": {"Bron": "PazuryAttachment", "Pocisk": "ZebyAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat",
         "um": {"rozszarpanie": ("umiejetnosc", {"nazwa": "Pickaxe Flurry", "pazury": "#7FD8FF", "pazuryKrzyz": True, "wybuch": "krysztal"}),
                "skupienie": ("skupienie", {"nazwa": "Piercing Whistle", "aura": "gwizd"})}},
     "orzel_wichroskrzydly": {                                # Mag Gór zamiast kopczyka (D-316, D-317); liczby robocze po kopczyku
-        "baza": "muchomornik", "ranga": "zwykly", "klasa": "mag", "poziom": 80,
-        "mod": {"odpornosc": 0.3, "zycie": -0.3, "moc": 0.1},
+        "ranga": "zwykly", "klasa": "mag", "poziom": 80,
         "punkty": {"Bron": "SkrzydloAttachment", "Pocisk": "PociskAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat", "odstep": 2.0,
         "um": {"lodowy_pocisk": ("umiejetnosc", {"nazwa": "Icicle Feathers", "pocisk": "piora", "wybuch": "piora_trafienie", "grot": 0.4, "predkosc": 13}),
                "uscisk_korzeni": ("uscisk_korzeni", {"nazwa": "Feather Cage", "styl": "pocisk", "pocisk": "klatka_pior", "wybuch": "klatka_trafienie",
                                                      "predkosc": 13, "grot": 0.0, "kamera": False,
                                                      "wyglady": {"ogluszenie": "klatka_pior"}})}},
     "yeti_szronobrody": {
-        "baza": "lesny_troll", "ranga": "rzadki", "klasa": "wojownik", "poziom": 84,
-        "mod": {"zycie": 0.45, "cios": 0.15, "odpornosc": 0.2, "unik": -0.05},
+        "ranga": "rzadki", "klasa": "wojownik", "poziom": 84,
         "punkty": {"Bron": "PiescAttachment", "Pocisk": "PaszczaAttachment", "Piers": "PiersAttachment"}, "radosc": "wiwat", "odstep": 3.0,
         "um": {"lodowy_pocisk": ("umiejetnosc", {"nazwa": "Frost Breath", "pocisk": "oddech", "wybuch": "szron", "grot": 0.4, "predkosc": 12}),
                "miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Snow Boulder", "smuga": "#EAF4FF", "fala": "#A8E4FF", "wybuch": "sniezny_glaz"})}},
     "kamienny_pasterz": {
-        "baza": "straznik_lasu", "ranga": "straznik", "klasa": "straznik", "poziom": 85,
-        "mod": {"zycie": 0.2, "pancerz": 0.2, "odpornosc": 0.2},
+        "ranga": "straznik", "klasa": "straznik", "poziom": 85,
         "punkty": {"Bron": "KosturAttachment", "Pocisk": "LatarniaAttachment", "Piers": "GlowaAttachment"}, "radosc": "wiwat", "odstep": 4.0,
         "um": {"ogluszajace_uderzenie": ("ogluszajace_uderzenie", {"nazwa": "Bell Toll", "styl": "pocisk", "pocisk": "fala_dzwonu", "wybuch": "dzwon_wielki", "predkosc": 16, "grot": 0.0, "kamera": False}),
                "miazdzacy_cios": ("miazdzacy_cios", {"nazwa": "Stone Sheep", "styl": "pocisk", "pocisk": "owca_bieg", "wybuch": "owca", "predkosc": 15, "grot": 0.0, "kamera": False}),
@@ -61,21 +55,21 @@ POTWORY = {
 }
 
 
-def przeciwnik(i, dane):
-    w = POTWORY[i]
-    b = copy.deepcopy({p["id"]: p for p in dane["przeciwnicy"]}[w["baza"]])
-    k, m = K_KRAINY, b["modyfikatory"]
-    b.update(id=i, nazwa=w["nazwa"], ranga=w["ranga"], kraina="gory", klasa=w["klasa"], umiejetnosci=list(w["um"]))
-    b["bron"] = [round(x * k, 4) for x in b["bron"]]
-    b["statystyki"]["sila"] = [round(x * k, 4) for x in b["statystyki"]["sila"]]
-    m["zycie"] = round((1 + m.get("zycie", 0)) * k - 1, 4)
-    m.update(w["mod"])
-    gr = {x["id"]: x for x in dane["modyfikatory"]}
-    for n, v in m.items():
-        assert gr[n]["min"] <= v <= gr[n]["max"], (i, n, v)
-    for u in w["um"]:
-        assert u in dane["umiejetnosci"], (i, u)
-    return b
+_PRZECIWNICY = None
+
+
+def przeciwnik(i, dane=None):
+    """Liczby przeciwnika z warstwy gry Gór (swiat/gory_pas_gra/przeciwnicy.py) — próba i gra walczą tak samo."""
+    global _PRZECIWNICY
+    if _PRZECIWNICY is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("przeciwnicy_gor_dla_proby", os.path.join(REPO, "swiat", "gory_pas_gra", "przeciwnicy.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        _PRZECIWNICY = {d["id"]: d for d in m.przeciwnicy()}
+    d = _PRZECIWNICY[i]
+    assert d["umiejetnosci"] == list(POTWORY[i]["um"]), i + ": inne umiejętności w warstwie gry i w pokazie"
+    return copy.deepcopy(d)
 
 
 def wpis(i):

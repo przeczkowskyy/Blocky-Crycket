@@ -1,9 +1,9 @@
 -- Jajko Gór (Peak Egg, szkic 1 z 21.12.2026, propozycja — pytanie 266) — model z GLB → gotowe jajko w grze (swiat/jajka_candy).
 -- Paweł 21.12.2026: „jeśli jajo gór oraz pety są skończone, możesz je dodać do gry”. Wzór: ustaw_pustynia.luau.
 -- Uruchamia swiat/jajka_candy/wdroz.py wstaw --biom gory (tryb Edit), po wstawieniu GLB jako Workspace/JajkaCandyPodglad/Import_gory.
--- Model staje w Workspace/JajkaBiomowPodglad (stąd serwer jajek bierze modele z atrybutem JajkoId) na stanowisku jajka szkicu Gór
--- (GoryPasSzkic/Punkty/StanowiskoJajka, 5492 / -721 — szkic stoi przesunięty o +600 w X, README swiat/gory_pas), przodem do punktu
--- przybycia, i dostaje „Punkt <nazwa>” 3 study nad jajem. Mapy (GoryPasSzkic) nie ruszam. Czapa śniegu to osobna siatka „Cap”:
+-- Model staje w Workspace/JajkaBiomowPodglad (stąd serwer jajek bierze modele z atrybutem JajkoId) na stanowisku jajka mapy Gór
+-- (GoryPas/Punkty/StanowiskoJajka, swiat/gory_pas/krotki/znaczniki.json), przodem do punktu
+-- przybycia, i dostaje „Punkt <nazwa>” 3 study nad jajem. Mapy (GoryPas) nie ruszam. Czapa śniegu to osobna siatka „Cap”:
 -- WyklucieCandy wozi ją z jajem i wyrzuca w górę przy wybuchu.
 -- Cofnięcie: usunąć model „Jajko Gór” i „Punkt Jajko Gór” z JajkaBiomowPodglad.
 local CHS = game:GetService("ChangeHistoryService")
@@ -11,8 +11,8 @@ local BLASK = "__BLASK__"
 local NAZWA = "Jajko Gór"
 local hex = Color3.fromHex
 local o = { zyly = "8FD8FF", blask = "F2F8FF", skorupa = "7468C8", odlamek = "CFEFFF" }
-local STANOWISKO = Vector3.new(5492, 0, -721) -- stanowisko jajka na szkicu Gór (GoryPasSzkic/Punkty/StanowiskoJajka)
-local PRZOD = Vector3.new(-18, 0, 21).Unit -- do punktu przybycia (Punkty/Przybycie 5474 / -700)
+local STANOWISKO = Vector3.new(2808.66, 0, -719.14) -- stanowisko jajka na mapie Gór (GoryPas/Punkty/StanowiskoJajka; do 23.12.2026 szkic, X 5492)
+local PRZOD = Vector3.new(-14.66, 0, 19.14).Unit -- do punktu przybycia (2794 / -700)
 local imp = workspace.JajkaCandyPodglad:FindFirstChild("Import_gory")
 local k = workspace:FindFirstChild("JajkaBiomowPodglad")
 if not imp or not k then

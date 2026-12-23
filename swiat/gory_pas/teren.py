@@ -22,7 +22,7 @@ def plyty(s, K):
     """Płyta każdej strefy w jej kolorze (wierzch 0); przerwy na koryto potoku i szczelinę."""
     with s.grupa("Teren/Grunt"):
         for sid, a, b in PLYTY:
-            s.blok("Grunt", (U((a + b) / 2.0), -2.0, (LEWY_BRZEG + KRAWEDZ) / 2.0), (b - a, 4.0, KRAWEDZ - LEWY_BRZEG), GRUNT[sid])
+            s.blok("Płyta", (U((a + b) / 2.0), -2.0, (LEWY_BRZEG + KRAWEDZ) / 2.0), (b - a, 4.0, KRAWEDZ - LEWY_BRZEG), GRUNT[sid])
 
 
 def laty(s, K):

@@ -14,7 +14,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "6eca8d3f73f5",
+	skrot = "fcc07dc5158b",
 	biom = { nazwa = "PustyniaPas", srodek = { 1100, 0, -700 }, obrotY = 0, plyta = false },
 	zasady = { odstep = 12, smycz = 10, blokadaDomu = 0, zasiegE = 8, minOdrodzenia = 10, skracanie = 0.15 },
 	gatunki = {

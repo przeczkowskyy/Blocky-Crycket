@@ -89,6 +89,7 @@ return {
 			KrainaBagno = { "rbxassetid://85556989509872", 360, 120 },
 			KrainaDzungla = { "rbxassetid://115380485389122", 360, 120 },
 			KrainaPustynia = { "rbxassetid://98011348477937", 360, 120 },
+			KrainaGory = { "rbxassetid://92063289635592", 602, 120 }, -- 23.12.2026: niebieska pigułka z zestawu, bez nowej grafiki
 			KrainaUnique = { "rbxassetid://128784849529121", 360, 120 },
 			Pasek = { "rbxassetid://107424755269440", 683, 120 },
 			Plakietka = { "rbxassetid://123283427229221", 321, 120 },

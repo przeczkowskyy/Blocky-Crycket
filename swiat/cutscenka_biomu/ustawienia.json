@@ -7,7 +7,8 @@
     {"mapa": "swiat/las_pas/krotki", "dane_gry": "swiat/las_pas_gra/zrodla/DanePasa.luau", "kontener_gry": "LasPasGra"},
     {"mapa": "swiat/bagno_pas/krotki", "dane_gry": "swiat/bagno_pas_gra/zrodla/DaneBagna.luau", "kontener_gry": "BagnoPasGra"},
     {"mapa": "swiat/dzungla_pas/krotki", "dane_gry": "swiat/dzungla_pas_gra/zrodla/DaneDzungli.luau", "kontener_gry": "DzunglaPasGra"},
-    {"mapa": "swiat/pustynia_pas/krotki", "dane_gry": "swiat/pustynia_pas_gra/zrodla/DanePustyni.luau", "kontener_gry": "PustyniaPasGra", "straznik_odstep_st": 5.0}
+    {"mapa": "swiat/pustynia_pas/krotki", "dane_gry": "swiat/pustynia_pas_gra/zrodla/DanePustyni.luau", "kontener_gry": "PustyniaPasGra", "straznik_odstep_st": 5.0},
+    {"mapa": "swiat/gory_pas/krotki", "dane_gry": "swiat/gory_pas_gra/zrodla/DaneGor.luau", "kontener_gry": "GoryPasGra", "straznik_odstep_st": 5.0}
   ],
   "trasa": {
     "krok_s": 0.1,
@@ -21,7 +22,7 @@
                   "patrz_za_srodek_st": 4, "patrz_bok_st": 2, "patrz_y": 2.5,
                   "zwolnienie": 0, "zwolnienie_leza": 0, "szerokosc_st": 28, "srodek_dalej_st": 8},
     "arena": {"przed_st": 14, "wysokosci": [11, 13, 15, 17, 19, 21, 23, 25]},
-    "straznik": {"odleglosci_x_wys": [1.2, 1.3, 1.4, 1.5, 1.6, 1.7], "boki_st": [0, 3, -3], "oko_x_wys": 0.5, "patrz_x_wys": 0.6,
+    "straznik": {"odleglosci_x_wys": [1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2.1, 2.3], "boki_st": [0, 3, -3], "oko_x_wys": 0.5, "patrz_x_wys": 0.6,
                  "kadr_ndc_y": 0.74, "kadr_ndc_x": 0.9},
     "rozbieg_s": 1.0,
     "hamowanie_s": 1.7,
@@ -60,7 +61,13 @@
     "Whirl Flats": "Whirl Flats",
     "Cactus Canyon": "Cactus Canyon",
     "Sphinx Ruins": "Sphinx Ruins",
-    "Hourglass Guardian": "Hourglass Guardian"
+    "Hourglass Guardian": "Hourglass Guardian",
+    "_gory": "23.12.2026 (Góry w grze): mapa Gór ma od początku angielskie nazwy.",
+    "Bell Meadows": "Bell Meadows",
+    "Whistle Burrows": "Whistle Burrows",
+    "Windy Pass": "Windy Pass",
+    "Avalanche Ledge": "Avalanche Ledge",
+    "Stone Shepherd": "Stone Shepherd"
   },
   "oprawa": {
     "kat_widzenia": 70,

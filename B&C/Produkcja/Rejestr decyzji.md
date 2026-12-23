@@ -2296,3 +2296,13 @@ Gra: bc
 - **Liczby są robocze**, dobrał je agent (`swiat/kuznia/ustawienia.json`, pole `szanse.ilosc`).
 - **Symulacja** (150 graczy, 3 krainy, 750 walk, bez heksu): kto kuje po 16 sztuk, ma 4,5 Legendary na grę (przed zmianą 2,8), pierwszą po ok. 115 walkach (było 208). Narzędzie: `swiat/kuznia/symulacja_d323.py`.
 - **Uwaga agenta (D-114):** kucie po 4 sztuki dalej daje więcej Legendary (10,4 na grę), ale przy 411 wykuciach zamiast 102, czyli za cztery razy więcej Rybek. Jeśli pełny wsad ma być zawsze lepszy, trzeba podnieść premię albo cenę wykucia (pytanie 233).
+
+### D-328 Góry wchodzą do gry dla testerów
+✅ zatwierdzona · gra / świat / wydanie · 2026-12-23 · źródło: Paweł na czacie z agentem 23.12: „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep” · zdecydował: Paweł 2026-12-23
+Gra: bc
+- **Góry są piątą krainą w tej samej grze.** Wchodzi się przez bramę na końcu Pustyni po pokonaniu Strażnika Klepsydry. Kto pokonał go wcześniej, ma Góry od razu, także w teleporcie.
+- **Zakres:** mapa, pięć potworów, Strażnik Kamienny Pasterz, nagrody i zapis, jajko i pety, przedmioty i składniki w kuźni, biżuteria, przelot, questy, auto-walka, Index.
+- **Ta sama aktualizacja** (Paweł, 23.12: „dodaj jeszcze wszystkie fixy ktore dzis robilismy oraz fixy ktore robil karol”) zabiera też poprawki obu osób po wersji 1980, nową animację awansu, szyldy i wiadomości oraz okienko koła ulepszania. Co jest już w Studio, zostaje (Paweł, 23.12: „co jest wgrane juz zostaw”).
+- **Co nie jest tym przyjęte:** wygląd mapy, umiejętności, areny i jajka Gór. Pytania 264, 266, 268 i 270 zostają otwarte. Liczby potworów i nagród są robocze.
+- **Publikacja** wymaga osobnej zgody Pawła.
+- **Pomysł agenta, do oceny:** skrót w panelu admina, który daje testerowi poziom 65 i sprzęt Pustyni po zrobieniu kopii zapisu.

@@ -466,7 +466,7 @@ local function kameraTrzymana(k)
 		return true
 	end
 	-- Karol 18.12 (zadanie: braki Pustyni): Pustynia ma przelot pierwszego wejścia (KlientPrzelot) jak pozostałe krainy
-	for _, n in { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra" } do
+	for _, n in { "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "GoryPasGra" } do
 		local c = workspace:FindFirstChild(n)
 		if c and c:GetAttribute("KlientPrzelot") == true then
 			return true

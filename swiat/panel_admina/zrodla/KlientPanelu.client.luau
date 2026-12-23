@@ -359,7 +359,8 @@ pole.Parent = nowaRamka
 local nowaGra = przycisk(nowaRamka, "Nowa gra", UDim2.new(0.6, -16, 0, 32), UDim2.new(0.4, 8, 0, 54))
 nowaGra.BackgroundColor3 = Color3.fromRGB(130, 44, 44)
 local przywroc = przycisk(Z, "Przywróć poprzedni zapis", UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, 232))
-local komunikat = napis(Z, "", UDim2.new(1, 0, 0, 60), UDim2.fromOffset(0, 270))
+local tester = przycisk(Z, "Skrót testera: Góry (poziom 65)", UDim2.new(1, 0, 0, 32), UDim2.fromOffset(0, 270))
+local komunikat = napis(Z, "", UDim2.new(1, 0, 0, 60), UDim2.fromOffset(0, 308))
 komunikat.TextColor3 = AKCENT
 
 local KLASY = { Warrior = "Wojownik", Scout = "Zwiadowca", Mage = "Mag" }
@@ -423,6 +424,26 @@ przywroc.Activated:Connect(function()
 	potwierdzPrzywrocenie = 0
 	komunikat.Text = "Przywracam…"
 	poZmianie(pytaj("przywroc"), "Przywrócenie")
+end)
+
+-- 23.12.2026: skrót dla testerów — postać gotowa na Góry; drugie dotknięcie potwierdza
+local potwierdzTestera = 0
+tester.Activated:Connect(function()
+	if os.clock() - potwierdzTestera > 5 then
+		potwierdzTestera = os.clock()
+		komunikat.Text = "Na pewno? Dotknij jeszcze raz w ciągu 5 s. Obecny zapis pójdzie do kopii i wróci przez „Przywróć”."
+		return
+	end
+	potwierdzTestera = 0
+	komunikat.Text = "Robię kopię i przygotowuję postać…"
+	local w = pytaj("tester_gor")
+	if w.ok then
+		odswiezZapis()
+		komunikat.Text = "Gotowe. Otwórz teleport i wybierz PEAKS."
+			.. (if w.powodSprzetu then " Sprzętu nie dodano (" .. tostring(w.powodSprzetu) .. ") — wykuj go w kuźni." else "")
+	else
+		komunikat.Text = "Skrót testera — nie udało się: " .. tostring(w.powod)
+	end
 end)
 
 ------------------------------------------------------------------ okno

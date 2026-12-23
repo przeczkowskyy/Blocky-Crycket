@@ -212,7 +212,7 @@ class TestLustra(unittest.TestCase):
 
         def norm(v):
             return json.loads(json.dumps(v))
-        for _ in range(400):
+        for _ in range(560):  # 23.12.2026: 400 → 560, bo przy pięciu krainach (25 składników) rzadziej wychodzi dobry wsad
             dane = LK.nowe(D)
             dane = LK.dodaj_skladniki(D, dane, {i: los.randint(2, 8) for i in ids if los.random() < 0.8})
             dane["wykuc"] = los.choice([0, 1, 5, 20])

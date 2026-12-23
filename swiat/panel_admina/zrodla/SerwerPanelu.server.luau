@@ -21,6 +21,9 @@ end
 		"nowa_gra", slowo → { ok, przeniesienie } — slowo = SlowoPotwierdzenia („TAK”); kopia obecnego profilu, zapis
 		                    od zera, potem gracz wchodzi na nowo (teleport do tej gry; w Studio — wyjście z komunikatem)
 		"przywroc"        → { ok, przeniesienie } — najnowsza kopia wraca (obecny zapis idzie do kopii)
+		"tester_gor"      → { ok, sprzet } — 23.12.2026, skrót dla testerów: kopia obecnego zapisu, potem poziom, Rybki
+		                    i pokonani Strażnicy z atrybutów Tester… oraz sprzęt Pustyni (Kuznia/Sygnaly/Sklep
+		                    "zestaw_testera"); gracz zostaje w grze, Szczyty ma od razu w teleporcie
 	Przymiarka to TYLKO wygląd: atrybut gracza PrzymiarkaAdmina („id,id,…”), który czyta klient kotów
 	(src/client/KotRasySwiatClient) zamiast ekwipunku. Zapis, ekwipunek, kuźnia i statystyki walki bez zmian; atrybut
 	nie trafia do zapisu (przedrostki zapisu: swiat/stan_gracza, D.zapis.atrybuty_prefiksy).
@@ -150,17 +153,45 @@ local function sygnalZapisu(): BindableFunction?
 	return if f and f:IsA("BindableFunction") then f else nil
 end
 
-local function zapisAdmina(polecenie: string, gracz: Player)
+local function zapisAdmina(polecenie: string, gracz: Player, wsad: any?)
 	local f = sygnalZapisu()
 	if not f then
 		return { ok = false, powod = "brak_stanu_gracza" }
 	end
 	local ok, w = pcall(function()
-		return f:Invoke(polecenie, gracz)
+		return f:Invoke(polecenie, gracz, wsad)
 	end)
 	if not ok or type(w) ~= "table" then
 		warn(P .. "ZapisAdmina " .. polecenie .. ": " .. tostring(w))
 		return { ok = false, powod = "blad" }
+	end
+	return w
+end
+
+-- skrót testera: sprzęt daje kuźnia (egzemplarze jak wykute); bez kuźni gracz ma Rybki i wykuwa sam
+local function sprzetTestera(gracz: Player): (number, string?)
+	local k = workspace:FindFirstChild("Kuznia")
+	local sy = k and k:FindFirstChild("Sygnaly")
+	local f = sy and sy:FindFirstChild("Sklep")
+	if not (f and f:IsA("BindableFunction")) then
+		return 0, "brak_kuzni"
+	end
+	local ok, w = pcall(function()
+		return f:Invoke("zestaw_testera", gracz, kontener:GetAttribute("TesterKraina"))
+	end)
+	if not ok or type(w) ~= "table" or w.ok ~= true then
+		return 0, if ok and type(w) == "table" then tostring(w.powod) else "blad"
+	end
+	return w.ile or 0, nil
+end
+
+local function testerGor(gracz: Player)
+	local w = zapisAdmina("tester", gracz, {
+		poziom = kontener:GetAttribute("TesterPoziom"), zloto = kontener:GetAttribute("TesterRybki"),
+		straznicy = L.lista(kontener:GetAttribute("TesterStraznicy")),
+	})
+	if w.ok then
+		w.sprzet, w.powodSprzetu = sprzetTestera(gracz)
 	end
 	return w
 end
@@ -198,8 +229,8 @@ end
 
 ------------------------------------------------------------------ zdalne
 local AKCJE = { stan = true, katalog = true, przymierz = true, zdejmij = true, wroc = true, zapis = true,
-	nowa_gra = true, przywroc = true }
-local ZAPISOWE = { nowa_gra = true, przywroc = true } -- zmiana zapisu: najwyżej co LimitZapisuS
+	nowa_gra = true, przywroc = true, tester_gor = true }
+local ZAPISOWE = { nowa_gra = true, przywroc = true, tester_gor = true } -- zmiana zapisu: najwyżej co LimitZapisuS
 local ostatniOdczyt: { [Player]: number } = {}
 
 local function obsluz(gracz: Player, akcja: string, arg: any)
@@ -228,6 +259,8 @@ local function obsluz(gracz: Player, akcja: string, arg: any)
 		return { ok = true, przymiarka = {} }
 	elseif akcja == "zapis" then
 		return zapisAdmina("kopie", gracz)
+	elseif akcja == "tester_gor" then
+		return testerGor(gracz)
 	elseif akcja == "nowa_gra" or akcja == "przywroc" then
 		if akcja == "nowa_gra" and (type(arg) ~= "string" or #arg > 16 or string.upper(arg) ~= SLOWO) then
 			return { ok = false, powod = "potwierdzenie" }

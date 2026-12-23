@@ -18,7 +18,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 sys.path.insert(0, os.path.join(REPO, "tools", "studio"))
 import film_walk_krain as F  # noqa: E402
 
-PROGI = [("LasPasGra", 7, 5, "Lasu"), ("BagnoPasGra", 20, 17, "Bagna"), ("DzunglaPasGra", 40, 37, "Dzungli"), ("PustyniaPasGra", 55, 51, "Pustyni")]
+PROGI = [("LasPasGra", 7, 5, "Lasu"), ("BagnoPasGra", 20, 17, "Bagna"), ("DzunglaPasGra", 40, 37, "Dzungli"), ("PustyniaPasGra", 55, 51, "Pustyni"), ("GoryPasGra", 75, 71, "Gor")]
 PODP = ('local t = {} for _, d in workspace:GetDescendants() do if d:IsA("ProximityPrompt") and d.Name == "PodpowiedzLasu" and d.Enabled then '
         'table.insert(t, d.ActionText .. "|" .. d.ObjectText) end end return table.concat(t, ";")')
 KLIENT = ('local k = workspace.%s local r = k.Sygnaly.SterowanieKlienta:Invoke("walcz", "%s") task.wait(0.4) local n = {} '

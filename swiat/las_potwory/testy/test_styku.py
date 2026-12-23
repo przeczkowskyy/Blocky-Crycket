@@ -187,7 +187,7 @@ class TestZdalnej(unittest.TestCase):
     def test_prog_poziomu_straznika(self):
         # D-321 (pytanie 253, wariant a): jedno miejsce na liczby, próg sprawdza serwer przed walką, klient tylko pokazuje
         progi = dict(re.findall(r'(\w+PasGra) = \{ poziom = (\d+), pokonany = "PokonalStraznika\w+" \}', STALE))
-        self.assertEqual(progi, {"LasPasGra": "7", "BagnoPasGra": "20", "DzunglaPasGra": "40", "PustyniaPasGra": "55"})
+        self.assertEqual(progi, {"LasPasGra": "7", "BagnoPasGra": "20", "DzunglaPasGra": "40", "PustyniaPasGra": "55", "GoryPasGra": "75"})
         cialo = bez_komentarzy(SERWER).split("zdalna.OnServerInvoke = function", 1)[1].split("\nend\n", 1)[0]
         self.assertLess(cialo.find("Stale.brakPoziomu(gracz)"), cialo.find("Silnik.symuluj"))
         self.assertGreater(cialo.find("Stale.brakPoziomu(gracz)"), 0)

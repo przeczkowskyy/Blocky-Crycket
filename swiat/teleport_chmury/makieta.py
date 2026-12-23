@@ -80,29 +80,6 @@ def akcent_miasteczko(z, g, b):
     z.blok("Płat", (2.6, 1.6, 0.3), (5.3, 5.2, 8.5), P["dach_twierdza"], g, (0, 0, -12), baza=b)
 
 
-def akcent_gory(z, g, b):
-    def gora(x, zz, w0, wys, ry):
-        m = b.razy((x, 0, zz), orient(0, ry, 0))
-        n = 4
-        for i in range(n):
-            f = 1 - i / n
-            w = w0 * f
-            c = "8A8F9C" if i < n - 1 else "F4F8FF"
-            if i == n - 2:
-                c = "A3A8B3"
-            z.blok("Skała" if i < n - 1 else "Śnieg", (w, wys / n, w), (0, wys / n * (i + 0.5), 0), c, g,
-                   (0, 45 + i * 9, 0), baza=m)
-        z.blok("Czapa śniegu", (w0 * 0.22, wys / n * 0.8, w0 * 0.22), (0, wys + 0.2, 0), "FFFFFF", g, (0, 45, 0), baza=m)
-    gora(-5.0, -6.0, 9.0, 14.0, 0)
-    gora(6.5, -7.0, 7.0, 10.0, 12)
-    gora(12.0, -9.0, 4.6, 6.5, -8)
-    for x, zz, sk in ((-11.5, 7.0, 1.2), (-7.5, 9.0, 1.0), (9.5, 7.5, 1.1), (12.5, 9.5, 0.9), (3.0, 9.0, 0.9)):
-        iglak(z, g, b, x, zz, sk)
-    for x, zz, w in ((-2.0, 6.5, 4.0), (5.5, 4.5, 3.0)):
-        z.blok("Mszysta tundra", (w, 0.25, w * 0.7), (x, 0.12, zz), "C9D1A8", g, (0, 20, 0), baza=b)
-    z.kula("Głaz", 2.4, (-1.0, 0.8, 9.5), "8A8F9C", g, baza=b)
-
-
 def akcent_lodowiec(z, g, b):
     for x, zz, r, obr in ((-7.0, -7.0, (8.0, 6.0, 5.0), (4, 12, 6)), (3.0, -8.0, (6.0, 9.0, 5.0), (-3, -10, -4)),
                           (10.5, -5.0, (5.0, 4.0, 4.0), (0, 20, 5))):
@@ -153,7 +130,7 @@ def akcent_krysztal(z, g, b):
 
 
 AKCENTY = {"miasteczko": akcent_miasteczko, "las": miniatury.akcent_las, "bagno": miniatury.akcent_bagno,
-           "dzungla": miniatury.akcent_dzungla, "pustynia": miniatury.akcent_pustynia, "gory": akcent_gory, "lodowiec": akcent_lodowiec, "wulkan": akcent_wulkan,
+           "dzungla": miniatury.akcent_dzungla, "pustynia": miniatury.akcent_pustynia, "gory": miniatury.akcent_gory, "lodowiec": akcent_lodowiec, "wulkan": akcent_wulkan,
            "krysztal": akcent_krysztal}
 
 

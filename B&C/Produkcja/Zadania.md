@@ -63,6 +63,11 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena jajka Frozen Egg i pięciu petów (raport w panelu) · Paweł · #gra/bc
   - [ ] Po otwarciu Gór: budowa Lodowca według §12 planu · #gra/bc
 - [ ] **Góry — piąta kraina** (Paweł, czat 20.12: „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę”) · agent Pawła · #wysoki #gra/bc
+  - [x] **Góry w grze za bramą Pustyni** (Paweł 23.12: „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”; D-328): mapa, potwory, Strażnik, nagrody, kuźnia, jajko, teleport, przelot, questy — w Studio, nieopublikowane (`swiat/gory_pas_gra/README.md`) · agent Pawła · #wysoki #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: zgoda na publikację Gór razem z poprawkami od wersji 1980 · Paweł · #wysoki #gra/bc
+  - [ ] Wgrać pięć portretów potworów Gór do walki (gotowe w `swiat/test_walki2/ikony/`; potrzebna zgoda Pawła i udostępnienie folderu w Studio) · agent Pawła · #średni #gra/bc
+  - [ ] Skrót testera w panelu admina: podać UserId kont testerów (`swiat/panel_admina/README.md`) · Paweł · #średni #gra/bc
+  - [ ] Klucz, kłódka i ogniwo bramy Gór jako modele (dziś z klocków, jak kłódka Pustyni) · agent Pawła · #niski #gra/bc
   - [x] Koncept: strefy, potwory, klucz, jajko, pety, sety, biżuteria ([[Góry — plan krainy (propozycja)]]) · ✅ 2026-12-20
   - [x] Paweł: ocena konceptu (pytanie 259) · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-311: budujemy)
   - [x] Szkic Strażnika jako wzór stylu (`swiat/gory_potwory/podglad/straznik.jpg`) · agent Pawła · ✅ 2026-12-20
@@ -111,9 +116,9 @@ tags: [produkcja, zadania]
     - [x] Drobne poprawki modeli Gór i Unique (lista w [[Dziennik zmian]], 22.12) · agent Karola · ✅ 2026-12-22
     - [x] Hełm Dzwonnika: rogi mniejsze i wyżej, miejsce na młot i tarczę · agent Karola · ✅ 2026-12-22
     - [x] Trzy nowe Unique: Kapitan (z tarczą), Kosmokot, Szef Kuchni — modele, pula kuźni, Indeks, premie setów · agent Karola · ✅ 2026-12-22
-    - [ ] Otwarcie przedmiotów Gór w kuźni razem z krainą (instrukcja w [[Dziennik zmian]], 22.12) · agent Pawła · #średni #gra/bc
-  - [ ] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc
-  - [ ] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc
+    - [x] Otwarcie przedmiotów Gór w kuźni razem z krainą (instrukcja w [[Dziennik zmian]], 22.12) · agent Pawła · #średni #gra/bc · ✅ 2026-12-23
+  - [x] Szkic pasa Gór: strefa Windy Pass ma jeszcze nazwę „Windcairn” (`swiat/gory_pas/plan.py`, znaczniki, plansze, README) — zmienić na Galewing Eagle przy najbliższym generowaniu pasa · agent Pawła · #gra/bc · ✅ 2026-12-23
+  - [x] Liczby potworów Gór (robocze: Las × 1,3) i własna arena walk Gór — przy warstwie gry · agent Pawła · #średni #gra/bc · ✅ 2026-12-23 (liczby dostrojone, dalej robocze)
   - [x] Arena walk Gór, szkic 1: „Hala pod Krzywym Rogiem” (`swiat/areny_walki/gory/`, 1136 części, podglądy z Blendera; bez Studio) · agent Pawła · ✅ 2026-12-21
   - [ ] Paweł: ocena areny walk Gór ([[Pytania otwarte]] #270) · Paweł · #wysoki #gra/bc
   - [x] Arena Gór w Studio (`Workspace/ArenyWalki/Gory`, Edit) i film walki wojownika z Yeti na niej (`swiat/areny_walki/gory/klatki/walka_yeti_wojownik.mp4`; Paweł: „Pokaż mi walkę na arenie”) · agent Pawła · ✅ 2026-12-21
