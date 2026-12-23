@@ -744,7 +744,7 @@ class Pokrycie(unittest.TestCase):
         krain = krainy_z_play()
         kto.update({k: set(um) for k, um in krain.items()})
         dodatkowe = {"pocisk", "wybuch", "aura", "smuga", "fala", "pazury", "pazuryKrzyz", "kly", "wstrzas", "grot", "nazwa", "wyglady", "dzwiekUderzenia",
-                     "dzwiekWypuszczenia", "dzwiekWbudowany", "kolor", "skalaWybuchu", "scenka", "wariant", "stop", "zWybuchem", "wlasnyLot", "bron"}
+                     "dzwiekWypuszczenia", "dzwiekWbudowany", "kolor", "skalaWybuchu", "scenka", "wariant", "stop", "zWybuchem", "wlasnyLot", "bron", "dojazd"}
         for klucz, um in WPISY.items():
             for uid, pelny in um.items():
                 self.assertIn(uid, kto.get(klucz, ()), "%s nie ma umiejętności %s" % (klucz, uid))
@@ -876,6 +876,8 @@ class Dzienniki(unittest.TestCase):
         widziane_typy, widziane_um, widziane_ef = set(), set(), set()
         n, maks_tur, min_tur, wskrz = 0, 0, 10 ** 9, {"gracz": 0, "wrog": 0, "obie": 0}
         porownane_tury, stosy_maks, uzycia = 0, 1, 0
+        # BC_CZESC=i/n: każda część sprawdza wszystkie dzienniki, a drogi plan w Luau liczy dla co n-tego (razem wszystkie)
+        czesc, czesci = (int(x) for x in os.environ.get("BC_CZESC", "1/1").split("/"))
         for opis, w, mig in wszystkie_walki(ze_stanem=True):
             n += 1
             gdzie = opis_walki(opis)
@@ -894,6 +896,13 @@ class Dzienniki(unittest.TestCase):
             # niezależny port w Pythonie
             tury, bledy = odtworz(w)
             self.assertFalse(bledy, "%s: %s" % (gdzie, bledy[:3]))
+            maks_tur, min_tur = max(maks_tur, w["tury"]), min(min_tur, w["tury"])
+            ws = {s: any(z["typ"] == "wskrzeszenie" and z["kto"] == s for z in w["dziennik"]) for s in ("gracz", "wrog")}
+            for s in ("gracz", "wrog"):
+                wskrz[s] += ws[s]
+            wskrz["obie"] += ws["gracz"] and ws["wrog"]
+            if n % czesci != czesc % czesci:
+                continue
             # prawdziwy PlanWalki.luau (interpreter)
             r = plan_luau(w)
             self.assertNotIn("blad", r, gdzie)
@@ -931,10 +940,6 @@ class Dzienniki(unittest.TestCase):
             # cios kończący = ostatnie zdarzenie przy nokaucie (żadne powalenie przed wskrzeszeniem)
             if not w["bezpiecznik"]:
                 self.assertEqual(pl["nrKonczacego"], len(d), gdzie)
-            ws = {s: any(z["typ"] == "wskrzeszenie" and z["kto"] == s for z in d) for s in ("gracz", "wrog")}
-            for s in ("gracz", "wrog"):
-                wskrz[s] += ws[s]
-            wskrz["obie"] += ws["gracz"] and ws["wrog"]
             # liczniki tur i stosy na ikonach na początku każdej tury = stan efektów silnika
             for m in r["migawki"]:
                 silnik_stan = mig[m["nr"] - 1]
@@ -945,7 +950,6 @@ class Dzienniki(unittest.TestCase):
                         if S.EFEKTY[e["id"]]["typ"] == "oslona":
                             self.assertGreater(e["procent"], 0)
                 porownane_tury += 1
-            maks_tur, min_tur = max(maks_tur, w["tury"]), min(min_tur, w["tury"])
         print("\n  dzienników: %d, tury %d–%d, typy zdarzeń: %d/%d, umiejętności: %d/%d, efekty: %d/%d, użyć many: %d,"
               " tur porównanych ze stanem silnika: %d, stosy do %d, wskrzeszenia: gracz %d, przeciwnik %d, obie %d"
               % (n, min_tur, maks_tur, len(widziane_typy), len(Zrodla.TYPY), len(widziane_um), len(S.UMIEJETNOSCI),

@@ -39,7 +39,7 @@ import scenki as SC  # noqa: E402  (pliki Scenka<Nazwa>.luau: lista sama się uz
 ZRODLO = os.path.join(KATALOG, "zrodla", "Efekty3D.luau")
 SCENKI = os.path.join(KATALOG, "zrodla", "ScenkiWalki.luau")
 SCENKI_DRZEWKA = os.path.join(KATALOG, "zrodla", "ScenkiDrzewka.luau")   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
-LICZBY = {"X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
+LICZBY = {"R", "G", "B", "X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
 CZESCI = {"Part", "WedgePart"}
 
 # koszt własnych efektów Dżungli: rodzaj:nazwa → (wszystkich instancji, części, emiterów); iskry liczone jak przy
@@ -157,12 +157,20 @@ class Swiat:
         m.set("clamp", lambda x, lo, hi: min(max((lo + hi) / 2 if x is ATR else x, lo), hi))
         m.set("sin", lambda x: math.sin(x))
         m.set("cos", lambda x: math.cos(x))
+        for n, f in (("max", max), ("min", min)):     # atrapa (iloczyn skalarny wektorów) liczy się jak zero
+            m.set(n, lambda *a, f=f: f(0.0 if x is ATR else x for x in a))
+        m.set("tan", lambda x: math.tan(x))
+        m.set("atan2", lambda y, x: 0.0 if ATR in (y, x) else math.atan2(y, x))
+        m.set("sign", lambda x: 1.0 if x is ATR else float((x > 0) - (x < 0)))
         m.set("exp", lambda x: math.exp(x))
         m.set("rad", lambda x: math.radians(x))
         m.set("pi", math.pi)
         t = g["table"]
         t.set("remove", self.usun_z_tabeli)
         t.set("clear", lambda tab: tab.d.clear())
+        t.set("unpack", lambda tab: tuple(tab.d[float(i)] for i in range(1, int(tab.dlugosc()) + 1)))
+        t.set("clone", lambda tab: self.kopia(tab))
+        t.set("create", lambda *_a: LM.Tabela())
         t.set("sort", self.sortuj)
         I.laduj("Efekty3D", bez_rzutowan(czytaj(ZRODLO)))
         self.E = I.wymagaj("Efekty3D")
@@ -184,7 +192,28 @@ class Swiat:
     def zamknij(self):
         LM._arytm, LM._indeksuj = self._arytm, self._indeksuj
 
+    def wlacz(self):
+        """Zamknięty świat znów obsługuje interpreter (bez ponownego czytania modułów: to najdłuższa część testu)."""
+        self._arytm, self._indeksuj = LM._arytm, LM._indeksuj
+        LM._arytm, LM._indeksuj = self.arytm, self.indeksuj
+        return self
+
+    def od_nowa(self):
+        """Pusty świat jak po utworzeniu: wyczysc(), puste pule i rejestr. Zwraca nazwy tego, co zostało (ma być [])."""
+        self.wolaj("wyczysc")
+        zostalo = [t.get("Name") for t in self.inst if not t.get("Zniszczona") and t is not self.folder]
+        self.inst[:] = [self.folder]
+        self.ostrzezenia.clear()
+        return zostalo
+
     # -- podmiany w interpreterze
+    @staticmethod
+    def kopia(tab):
+        n = LM.Tabela()
+        for k, v in tab.d.items():
+            n.set(k, v)
+        return n
+
     def arytm(self, op, a, b):
         if isinstance(a, Atrapa) or isinstance(b, Atrapa):
             return ATR
@@ -342,20 +371,28 @@ def _lista(*el):
     return t
 
 
+_WOLNE = []      # wyczyszczone światy do ponownego użycia
+
+
 def koszt_efektu(nazwa):
-    """(Counter klas instancji, licznik kroków ×1) dla jednego efektu w świeżym świecie (pusta pula iskier)."""
-    s = Swiat()
+    """(Counter klas instancji, licznik kroków ×1) dla jednego efektu w pustym świecie (pusta pula iskier)."""
+    s, czysty = _WOLNE.pop().wlacz() if _WOLNE else Swiat(), False
     try:
-        od = len(s.inst)
+        od, kroki = len(s.inst), 0
         if nazwa.startswith("wyglad:"):
             s.wolaj("wyglad", nazwa.split(":")[1], s.aktor())
-            return Counter(t.get("ClassName") for t in s.inst[od:]), 0
-        f = CHWILOWE_DZUNGLI.get(nazwa) or CHWILOWE_DAWNE.get(nazwa) or _wybuch(nazwa.split(":")[1])
-        f(s)
-        klasy = Counter(t.get("ClassName") for t in s.inst[od:])
-        return klasy, s.kroki(1 / 60)
+            klasy = Counter(t.get("ClassName") for t in s.inst[od:])
+        else:
+            f = CHWILOWE_DZUNGLI.get(nazwa) or CHWILOWE_DAWNE.get(nazwa) or _wybuch(nazwa.split(":")[1])
+            f(s)
+            klasy = Counter(t.get("ClassName") for t in s.inst[od:])
+            kroki = s.kroki(1 / 60)
+        czysty = not s.od_nowa()
+        return klasy, kroki
     finally:
         s.zamknij()
+        if czysty:
+            _WOLNE.append(s)
 
 
 class TestEfektow(unittest.TestCase):
@@ -489,30 +526,32 @@ class TestEfektow(unittest.TestCase):
 
     def _scenki(self, czesc):
         """Każda faza każdej scenki, pocisk i ozdoba ScenkiWalki: kończy się przy ×1/×2/×4, nic nie zostawia poza pulą,
-        nie przekracza budżetu brył na telefon; druga walka tą samą umiejętnością bierze bryły z puli."""
-        for nazwa, sc in [x for x in sorted(self.s.scenki.get("SCENKI").d.items()) if not JEDNA or x[0] == JEDNA][czesc::4]:
-            for krytyk in (False, True):
-                s = Swiat()
-                try:
-                    for tempo in TEMPA:
-                        for faza in sc.d:
-                            with self.subTest(scenka=nazwa, faza=faza, tempo=tempo, krytyk=krytyk):
-                                od = len(s.inst)
-                                self.assertTrue(s.wolaj("scenka", nazwa, faza, kontekst(s, krytyk))[0])
-                                kroki, szczyt = 0, 0
-                                while s.indeksuj(s.fx, "aktywne").dlugosc() > 0:
-                                    s.wolaj("krok", tempo / 60)
-                                    kroki += 1
-                                    szczyt = max(szczyt, sum(1 for t in s.zywe() if t.get("ClassName") in CZESCI))
-                                    self.assertLess(kroki * tempo / 60, 3.0, "faza trwa ponad 3 s sceny")
-                                self.assertEqual(s.ostrzezenia, [])
-                                self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
-                                self.assertLessEqual(szczyt, BRYL_NA_SZCZYCIE, "za dużo brył naraz")
-                                SZCZYTY[nazwa, faza] = max(szczyt, SZCZYTY.get((nazwa, faza), 0))
-                    s.wolaj("wyczysc")
-                    self.assertEqual([t.get("Name") for t in s.inst if not t.get("Zniszczona") and t is not s.folder], [])
-                finally:
-                    s.zamknij()
+        nie przekracza budżetu brył na telefon; druga walka tą samą umiejętnością bierze bryły z puli. Trafienie i krytyk
+        w każdym tempie, unik (scenka rysuje wtedy pudło w fazie „start”) w jednym."""
+        s = self.s
+        for nazwa in [x for x in sorted(s.scenki.get("SCENKI").d) if not JEDNA or x == JEDNA][czesc::4]:
+            for krytyk, unik, tempa in ((False, False, TEMPA), (True, False, TEMPA), (False, True, TEMPA[1:2])):
+                bledy = len(self._outcome.result.failures) + len(self._outcome.result.errors)
+                for tempo in tempa:
+                    for faza in s.scenki.get("SCENKI").d[nazwa].d:
+                        with self.subTest(scenka=nazwa, faza=faza, tempo=tempo, krytyk=krytyk, unik=unik):
+                            od = len(s.inst)
+                            self.assertTrue(s.wolaj("scenka", nazwa, faza, kontekst(s, krytyk, unik))[0])
+                            kroki, szczyt = 0, 0
+                            while s.indeksuj(s.fx, "aktywne").dlugosc() > 0:
+                                s.wolaj("krok", tempo / 60)
+                                kroki += 1
+                                szczyt = max(szczyt, sum(1 for t in s.zywe() if t.get("ClassName") in CZESCI))
+                                self.assertLess(kroki * tempo / 60, 3.0, "faza trwa ponad 3 s sceny")
+                            self.assertEqual(s.ostrzezenia, [])
+                            self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+                            self.assertLessEqual(szczyt, BRYL_NA_SZCZYCIE, "za dużo brył naraz")
+                            SZCZYTY[nazwa, faza] = max(szczyt, SZCZYTY.get((nazwa, faza), 0))
+                with self.subTest(scenka=nazwa, krytyk=krytyk, unik=unik):
+                    self.assertEqual(s.od_nowa(), [], "po wyczysc() zostały instancje")
+                if len(self._outcome.result.failures) + len(self._outcome.result.errors) > bledy:
+                    s.zamknij()          # po błędzie następna scenka dostaje świeży świat
+                    s = self.s = Swiat()
 
     def test_8_pociski_i_ozdoby_scenek(self):
         s = self.s
@@ -559,8 +598,8 @@ SZCZYTY = {}
 JEDNA = ""   # --scenka <nazwa>: tylko ta scenka (szybki test przy pracy nad jednym plikiem)
 
 
-def kontekst(s, krytyk):
-    return s.tab(A=s.aktor(), D=s.aktor(6.0), kier=ATR, od=ATR, punkt=ATR, ziemia=ATR, s=1.1, krytyk=krytyk, unik=False,
+def kontekst(s, krytyk, unik=False):
+    return s.tab(A=s.aktor(), D=s.aktor(6.0), kier=ATR, od=ATR, punkt=ATR, ziemia=ATR, s=1.1, krytyk=krytyk, unik=unik,
                  czas=0.6, doskok=0.25)
 
 

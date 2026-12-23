@@ -50,7 +50,10 @@ Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swoj
 6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
 
 ## Efekt z arkusza (Acid Splash, 22.12.2026)
-Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; polecenia krok po kroku: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”.
+Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: `ScenkaTroll.luau`, `ScenkaStraznik.luau`.
+
+**Składaj z klocków, nie z kodu.** Opisz każdy element arkusza jako `K.przedmiot` (lista brył), porównaj go z arkuszem w `podglad_przedmiotow.py`, a ruch daj gotowymi funkcjami: `K.spada`, `K.krag`, `K.pokaz`, `K.rozrzut`, `K.stan`. Tak powstały Trunk Slam i Root Grip.
+
 1. **Rozpisz arkusz na części** i przypisz każdą do fazy: `start`, `trafienie`, status, unik. Potem ustal, co robi klip, a co bryły.
 2. **Daj zamachowi czas.** Zamach krótszy niż ok. 0,5 s ginie. W stylu `w_klipie` służy do tego `lot.zamach`: trafienie wypada później, tura trwa tyle samo.
 3. **Tor pocisku popraw w klipie, nie w scence.** Podnoszenie gluta w scence rozjechało go z kością. Koniec toru to pierś celu, nie ziemia.

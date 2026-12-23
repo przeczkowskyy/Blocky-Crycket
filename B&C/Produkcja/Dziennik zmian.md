@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 03:30 · Claude Code u Pawła (Trunk Slam i Root Grip według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, po jednej krainie na sesję.
+- **Las jest gotowy (5 z 5).** Doszły dwa efekty:
+  - **Trunk Slam (Leśny Troll):** zamach ciągnie łuk z kory, a z góry spada wielki pień i stempluje kota. Na ziemi zostają słoje w wieńcu z kory, na głowie ptasie gniazdo z jajkami.
+  - **Root Grip (Strażnik Gaju):** pod ziemią biegnie korzeń, ziemia pęka, pięć korzeni zaciska się na kocie, a nad nimi staje szmaragd. Zostają korzenie z kwiatkami i wianek na głowie.
+- **Kamera:** przy ciosie Strażnika podjeżdża do kota tuż przed trafieniem, bo wcześniej kot był malutki. Tak samo można zrobić u innych bossów. Gdy na głowie siedzi ozdoba stanu, zbliżenie przesuwa się tak, żeby nie chowała się pod paskami życia.
+- **Dla pozostałych sesji:** wspólne klocki do składania efektów z arkusza, podgląd klocków obok arkusza, instrukcja w `swiat/test_walki2/README.md` i podział pracy w [[Podział pracy — efekty umiejętności 2026-12-23]].
+- **Testy walki** trwają ok. 1 minuty zamiast 5 i sprawdzają też unik.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów, filmy z Play (trafienie, unik, krytyk) bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaTroll.luau`, `ScenkaStraznik.luau`, `ScenkiWalki.luau`, `OdtwarzaczWalki2.luau`, `Choreografie.luau`, `swiat/test_walki2/testy/`, `README.md`, skill `animacje-i-efekty`; [[Zadania]].
+
 ## 2026-12-23 02:52 · Claude Code u Pawła (Góry w grze — D-328)
 - **Polecenie Pawła (23.12, czat):** „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”.
 - **Góry są piątą krainą w Studio, nieopublikowane.** Wejście przez bramę na końcu Pustyni po pokonaniu Strażnika Klepsydry; kto pokonał go wcześniej, ma Góry od razu, także w teleporcie. Poziomy 65–85.
