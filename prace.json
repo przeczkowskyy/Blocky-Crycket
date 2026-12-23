@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T10:12:26+01:00",
+ "aktualizacja": "2026-12-23T10:18:35+01:00",
  "prace": [
   {
    "id": "samouczek-od-zera",
@@ -26,9 +26,10 @@
    "id": "samouczek-proba",
    "tytul": "Proba samouczka od poczatku do konca",
    "stan": "w_toku",
+   "etap": "Proba ponownego wejscia w polowie",
    "start": "2026-12-23T10:12:26+01:00",
-   "koniec_szacowany": "2026-12-23T10:47:26+01:00",
-   "aktualizacja": "2026-12-23T10:12:26+01:00",
+   "koniec_szacowany": "2026-12-23T10:30:35+01:00",
+   "aktualizacja": "2026-12-23T10:18:35+01:00",
    "obszary": [
     "studio:Play"
    ],
