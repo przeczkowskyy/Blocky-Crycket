@@ -4048,7 +4048,8 @@ local function dodajKlocki(N)
 
 	--[[ Ozdoba stanu z przedmiotu (siódmy element arkusza): Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, o). Siedzi na głowie, zawsze
 		przodem do widza, przechyla się z głową, kołysze się i podskakuje przy tyknięciu. o: w = 1; gora = 0.62, tyl = 0.2 od środka
-		głowy; x, y, z = przesunięcie na ekranie; pochyl = stopnie w bok; kiwa = 0.06; puls = 0.5 s; prosto = nie przechyla się z głową;
+		głowy; x, y, z = przesunięcie na ekranie; plecy = o tyle w bok, zawsze po stronie pleców (nad głową chowa się pod paskiem
+		życia, z przodu zasłania pyszczek); pochyl = stopnie w bok; kiwa = 0.06; puls = 0.5 s; prosto = nie przechyla się z głową;
 		ruch = funkcja(wiek, puls, d) → CFrame dodatkowy, mnożnik wielkości, rozciągnięcie, maska;
 		dodatki = funkcja(b, q) → funkcja(baza, wiek, puls, d, wielkość) na własne bryły, b jak w K.bryly;
 		trafiony = funkcja(fx, stan, punkt, kier): postać z tą ozdobą dostała cios (kier = dokąd leciał), np. łuki odbicia od skorupy;
@@ -4087,6 +4088,13 @@ local function dodajKlocki(N)
 				local dod, m, sy, maska = nil, 1, nil, nil
 				if o.ruch then
 					dod, m, sy, maska = o.ruch(self.wiek, puls, d)
+				end
+				if o.plecy then
+					local bok = if kosc and kosc:IsA("BasePart") then kosc.CFrame.LookVector:Dot(pion.RightVector) else 0
+					if math.abs(bok) > 0.2 then
+						s.strona = -math.sign(bok)
+					end
+					baza *= CFrame.new(o.plecy * (s.strona or -1) * q, 0, 0)
 				end
 				if dod then
 					baza *= dod

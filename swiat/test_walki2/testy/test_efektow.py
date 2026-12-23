@@ -157,6 +157,7 @@ class Swiat:
         m.set("clamp", lambda x, lo, hi: min(max((lo + hi) / 2 if x is ATR else x, lo), hi))
         m.set("sin", lambda x: math.sin(x))
         m.set("cos", lambda x: math.cos(x))
+        m.set("deg", lambda x: math.degrees(x))
         for n, f in (("max", max), ("min", min)):     # atrapa (iloczyn skalarny wektorów) liczy się jak zero
             m.set(n, lambda *a, f=f: f(0.0 if x is ATR else x for x in a))
         m.set("tan", lambda x: math.tan(x))

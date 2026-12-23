@@ -1617,6 +1617,9 @@ function Sesja:usunOzdobe(strona: string, id: string)
 	local klucz = strona .. ":" .. id
 	local o = self.ozdoby[klucz]
 	if o then
+		if o.koniec and not o.zniszczona and not self.pominieto then
+			o:koniec() -- pożegnanie stanu z arkusza (bańka pęka)
+		end
 		o:zniszcz()
 		self.ozdoby[klucz] = nil
 	end

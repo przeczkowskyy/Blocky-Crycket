@@ -50,7 +50,7 @@ Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swoj
 6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
 
 ## Efekt z arkusza (Acid Splash, 22.12.2026)
-Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: potwór `ScenkaTroll.luau`, `ScenkaStraznik.luau`, gracz `ScenkaWojownik.luau`.
+Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: potwór `ScenkaTroll.luau`, `ScenkaRopucha.luau`, `ScenkaTopiel.luau`, gracz `ScenkaWojownik.luau`.
 
 **Składaj z klocków, nie z kodu.** Opisz każdy element arkusza jako `K.przedmiot` (lista brył), porównaj go z arkuszem w `podglad_przedmiotow.py`, a ruch daj gotowymi funkcjami: `K.spada`, `K.krag`, `K.pokaz`, `K.rozrzut`, `K.stan`. Tak powstały Trunk Slam i Root Grip.
 
@@ -92,6 +92,16 @@ Dopisane przy umiejętnościach Wojownika (`ScenkaWojownik.luau`):
 30. **Osłona, która przyjmuje cios, ma na niego odpowiedzieć** (`trafiony`): głaz i łuki światła odbite w stronę, z której cios przyszedł.
 31. **Kolory sprawdź w Play, nie tylko w podglądzie.** W słońcu areny jasny kamień robi się biały, niebieski jaśnieje, a żółte złoto bez poświaty robi się oliwkowe. Kamień i błękit bierz ciemniejsze niż na arkuszu, złoto cieplejsze (`#FF9F26`).
 32. **Duża skała to kilka przekręconych klocków w trzech odcieniach.** Równa płyta wygląda z boku jak deska.
+
+Dopisane przy Bagnie (`ScenkaRechotek`, `ScenkaBulgotnik`, `ScenkaKlodoklap`, `ScenkaRopucha`, `ScenkaTopiel`):
+33. **Opowiedz mały żart już w zbieraniu.** Kot patrzy na bossa, a za jego plecami rośnie fala błota. Widz widzi więcej niż kot i czeka na uderzenie.
+34. **Zostaw na kocie coś śmiesznego na ok. sekundę** (liść lilii, dach chatki, kleks). Pamięta się to lepiej niż kolejny wybuch.
+35. **Woda, błoto i dym tylko z zachodzących na siebie elips.** Z klocków wychodzi brama albo skrzynka. Kurz: duża ciemniejsza kula i mała jaśniejsza z boku.
+36. **Dwa wieńce w tym samym kolorze naraz robią stertę.** Najpierw jeden, potem drugi.
+37. **Wieniec, który znika, zmniejszaj po kawałku w miejscu** (`maska`). Zmniejszany w całości zbiega się z powrotem do kota.
+38. **Źródło czaru postaw tam, gdzie je widać.** Komin i latarnia nad wysokim potworem chowały się pod paskiem życia, więc stoją przed nim albo nad jego głową.
+39. **Rzecz, która się otwiera, daj na zawiasach** (ściany chatki, szczęki z kłody). Kot zostaje widoczny w środku.
+40. **Stan przy plecach** (`plecy` w `K.stan`), gdy na głowie schowałby się pod paskiem życia.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

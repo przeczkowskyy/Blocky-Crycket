@@ -6,6 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 05:10 · Claude Code u Pawła (siedem umiejętności Bagna według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
+- **Bagno jest gotowe (7 z 7):**
+  - **Belly Flop (Rechotek):** nadyma się jak balon, skacze i chlusta wielka fontanna. Kot zostaje z liściem lilii na głowie, na ziemi kałuża w kształcie żaby.
+  - **Bubble Shield (Bulgotnik):** mydlana bańka z tęczową obręczą i krążącymi perłami. Ugina się od ciosów, na koniec pęka na sześć kawałków.
+  - **Will-o'-Wisps (Bulgotnik):** trzy duszki wylatują z latarni, tańczą wokół kota, potem wieniec ognia. Przy plecach otrutego kota lata smutny ognik.
+  - **Log Chomp (Kłodokłap):** z ziemi wyrastają zęby, zatrzaskuje się wielka paszcza z kłody, zostaje odcisk zębów i nadgryziona tarcza.
+  - **Chimney Smoke (Ropucha):** z komina leci kula sadzy z żarem, kota owija wąż dymu, przy plecach kipi kociołek z trucizną.
+  - **House Drop (Ropucha):** z nieba spada chatka, ściany rozkładają się jak pudełko, a dach zostaje kotu na głowie.
+  - **Mud Wave (Strażnik Topieli):** kot patrzy na bossa, a za jego plecami rośnie wielka fala błota i wali się na niego. Ogłuszony kot nosi na głowie kleks z pałkami wodnymi.
+- **Przy uniku** każda umiejętność ma własne pudło: chatka rozbija się obok, ogniki przelatują nad kotem, za kotem toczy się kula błota.
+- **Dla pozostałych sesji:** stan może wisieć przy plecach kota (`plecy`), a osłona ładnie pęknąć na koniec (`koniec`). Wskazówki z Bagna są w `swiat/test_walki2/README.md` i skillu `animacje-i-efekty`.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i filmy z Play (trafienie, krytyk, unik) bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaRechotek.luau`, `ScenkaBulgotnik.luau`, `ScenkaKlodoklap.luau`, `ScenkaRopucha.luau`, `ScenkaTopiel.luau`, `ScenkiWalki.luau`, `OdtwarzaczWalki2.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 04:12 · Claude Code u Pawła (siedem umiejętności Wojownika według arkuszy — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, po krainie także umiejętności gracza.
 - **Wojownik jest gotowy (7 z 7):**

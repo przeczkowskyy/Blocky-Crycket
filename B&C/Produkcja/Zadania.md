@@ -50,7 +50,9 @@ tags: [produkcja, zadania]
   - [x] Trunk Slam Leśnego Trolla i Root Grip Strażnika Gaju według arkuszy (D-326): cały Las gotowy — w Studio, próby w Play przeszły · agent Pawła · #gra/bc · ✅ 2026-12-23
   - [x] Umiejętności Wojownika (7) według arkuszy: sierp, kowadło, kamienna zbroja, łapy, tarcza, miecz z nieba, słoneczny młot — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena nowych umiejętności Lasu i Wojownika (filmy w raportach `r-20261223-031957-66c3` i `r-20261223-041225-131b`) · Paweł · #gra/bc
-  - [ ] Bagno (7), potem Zwiadowca (7) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 2 · #gra/bc
+  - [x] Umiejętności Bagna (7) według arkuszy: plask, mydlana bańka, ogniki, paszcza z kłody, wąż dymu, chatka z nieba, fala błota — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: ocena nowych umiejętności Bagna (film w raporcie `r-20261223-050852-adbd`) · Paweł · #gra/bc
+  - [ ] Zwiadowca (7) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 1 · #gra/bc
   - [ ] Dżungla (7), potem Mag (7) według arkuszy · agent Pawła, sesja 3 · #gra/bc
   - [ ] Pustynia (11) według arkuszy · agent Pawła, sesja 4 · #gra/bc
   - [ ] Góry (11) według arkuszy · agent Pawła, sesja 5 · #gra/bc

@@ -14,7 +14,7 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 | Sesja | Kraina | Potem gracz | Stan |
 |---|---|---|---|
 | 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
-| 2 | Bagno (7) | Zwiadowca (7) | Bagno w toku (robi je sesja 1, od 04:15), Zwiadowca wolny |
+| 2 | Bagno (7) | Zwiadowca (7) | Bagno gotowe 23.12, Zwiadowca w toku (robi go sesja 1, od 05:10) |
 | 3 | Dżungla (7) | Mag (7) | wolna |
 | 4 | Pustynia (11) | — | wolna |
 | 5 | Góry (11) | — | wolna |
@@ -51,13 +51,13 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 ### Bagno (poziom 15)
 | Na ekranie | Wpis | Arkusz | Stan |
 |---|---|---|---|
-| Belly Flop | `wojownik:rechotek:15:1:uderzenie_z_gory:wrog` | `bagno_belly_flop` | |
-| Bubble Shield | `wojownik:bulgotnik:15:1:bariera:wrog` | `bagno_bubble_shield` | |
-| Will-o'-Wisps | `wojownik:bulgotnik:15:3:chmura_zarodnikow:wrog` | `bagno_will_o_wisps` | |
-| Log Chomp | `wojownik:klodoklap:15:1:miazdzacy_cios:wrog` | `bagno_log_chomp` | |
-| Chimney Smoke | `wojownik:ropucha_z_chatka:15:1:chmura_zarodnikow:wrog` | `bagno_chimney_smoke` | |
-| House Drop | `wojownik:ropucha_z_chatka:15:4:uderzenie_z_gory:wrog` | `bagno_house_drop` | |
-| Mud Wave | `wojownik:straznik_topieli:15:1:ogluszajace_uderzenie:wrog` | `bagno_mud_wave` | |
+| Belly Flop | `wojownik:rechotek:15:1:uderzenie_z_gory:wrog` | `bagno_belly_flop` | ✅ 23.12 |
+| Bubble Shield | `wojownik:bulgotnik:15:1:bariera:wrog` | `bagno_bubble_shield` | ✅ 23.12 |
+| Will-o'-Wisps | `wojownik:bulgotnik:15:3:chmura_zarodnikow:wrog` | `bagno_will_o_wisps` | ✅ 23.12 |
+| Log Chomp | `wojownik:klodoklap:15:1:miazdzacy_cios:wrog` | `bagno_log_chomp` | ✅ 23.12 |
+| Chimney Smoke | `wojownik:ropucha_z_chatka:15:1:chmura_zarodnikow:wrog` | `bagno_chimney_smoke` | ✅ 23.12 |
+| House Drop | `wojownik:ropucha_z_chatka:15:4:uderzenie_z_gory:wrog` | `bagno_house_drop` | ✅ 23.12 |
+| Mud Wave | `wojownik:straznik_topieli:15:1:ogluszajace_uderzenie:wrog` | `bagno_mud_wave` | ✅ 23.12 |
 
 ### Dżungla (poziom 35)
 | Na ekranie | Wpis | Arkusz | Stan |
@@ -150,10 +150,13 @@ Te same co w [[Podział pracy na cztery sesje 2026-12-22]]: kolejka do Play (`te
 - **Osłona, która odpowiada na cios:** pole `trafiony` w `K.stan`. Potrzebują jej arkusze z elementem „przyjmuje cios”: Bubble Shield, Ancient Shell, Beetle Shell, Sand Wall, Sands of Time, Barrier.
 - **Kamera od przodu** przy umiejętności na siebie: pole `odPrzodu = 50` we wpisie. Z boku pierś zasłania broń.
 - **Barwy:** w grze żółte złoto robi się oliwkowe (bierz `#FF9F26`), niebieski jaśnieje, jasny kamień robi się biały.
+- **Stan przy plecach kota:** pole `plecy` w `K.stan`. Dobre dla ozdób, które nad głową weszłyby pod pasek życia.
+- **Osłona, która ładnie pęka na koniec:** funkcja `koniec` w stanie.
 - Opis wszystkich: `swiat/test_walki2/README.md`.
 
 ## Do przeniesienia do wspólnych
 Tu sesje dopisują brakujące klocki i znalezione błędy.
+- `sznur` w `ScenkaTopiel.luau`: łańcuch elips wzdłuż dowolnej krzywej. Tak powstają woda, błoto i dym; z klocków wychodzi drewno.
 
 ## Powiązane
 - [[Rejestr decyzji]] (D-326), [[Zadania]], [[Podział pracy na cztery sesje 2026-12-22]]

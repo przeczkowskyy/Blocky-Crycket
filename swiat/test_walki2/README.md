@@ -897,6 +897,8 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
 | Wstęga (język, wiatr, pnącze, dym) | `K.wstega` |
 | Stan na głowie | `Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, {…})`; dla umiejętności gracza `K.naGlowieAlboPiersi` (wysoki wróg nosi stan na piersi) |
 | Stan, który przyjmuje ciosy (bariera, skorupa, pas głazów) | pole `trafiony` w `K.stan` albo metoda `o:trafiony(punkt, kier)`: odtwarzacz woła ją, gdy właściciel dostał cios |
+| Stan przy plecach zamiast na głowie | `plecy = 1.4`–`1.9` w `K.stan`: zawsze po stronie pleców; nad głową bywa pod paskiem życia, z przodu zasłania pyszczek |
+| Stan, który ładnie się kończy (bańka pęka) | metoda `o:koniec()`: odtwarzacz woła ją, gdy stan mija sam, tuż przed usunięciem ozdoby |
 | Własny ruch | `K.ruch(fx, czas, function(b) local rys = K.bryly(b, PRZEDMIOT) … end)` |
 
 **Na co uważać:**
@@ -912,7 +914,9 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
 - **Cios specjalny** (nazwa WIELKIMI literami) licz z `s = math.max(k.s, 1)`. Bez tego przy małym wrogu wygląda jak zwykły.
 - **Przedmiot na ciele kota** mierz do jego tułowia: 1,3 × 0,85 × 0,95 studa, głowa 1,65 × 1,3 × 1,4. Większy zasłania całą postać.
 - **Kamera dojeżdża w fazie `start`.** Rzecz stojącą „za kotem” ustawiaj co klatkę (`K.kuKamerze`, `K.przodKamery`), nie raz na początku.
-- Iloczyn skalarny porównuj przez `math.sign(a:Dot(b))`, bo test podstawia za niego atrapę.
+- Iloczyn skalarny porównuj przez `math.sign(a:Dot(b))`, a do `math.atan2` podawaj `math.clamp(a:Dot(b), -9, 9)`, bo test
+  podstawia za niego atrapę. Listę do pętli `for` policz wcześniej: `for _, p in if … then … else … do` odrzuca test bilansu bloków.
+- **Test liczy też bryły odłożone do puli** po fazie `start`. Gdy przekracza 130, a podgląd nie, rozłóż przedmioty w czasie.
 
 | Krok | Polecenie |
 |---|---|
@@ -971,13 +975,13 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 | Muchomornik | `chmura_zarodnikow` | Spore Cloud | `chmura_muchomora` (`ScenkaMuchomor.luau`): fala obłoków z grzybkami, kula-kwiat, wielki kapelusz nad celem, czarcie koło |
 | Leśny Troll | `ogluszajace_uderzenie` | Trunk Slam | `wielki_pien` (`ScenkaTroll.luau`): spadający pień, wieniec z kory, słoje z mchem, gniazdo na głowie |
 | Strażnik Gaju | `uscisk_korzeni` | Root Grip | `korzenie_gaju` (`ScenkaStraznik.luau`): kopce z korzeniem, płyty ziemi, dłoń z korzeni i szmaragd, wianek na głowie |
-| Rechotek | `uderzenie_z_gory` | Belly Flop | `plask`: nadęte wole, plask, korona wody, liście lilii |
-| Bulgotnik | `bariera` | Bubble Shield | `banka`: mydlana bańka z kija (ozdoba `banka_candy`) |
-| Bulgotnik | `chmura_zarodnikow` | Will-o'-Wisps | `ogniki`: trzy duszki z kija |
-| Kłodokłap | `miazdzacy_cios` | Log Chomp | `klapa`: wielka kłodowa paszcza zatrzaskuje się na celu |
-| Ropucha z Chatką | `chmura_zarodnikow` | Chimney Smoke | `dym`: wąż sadzy z komina, żar |
-| Ropucha z Chatką | `uderzenie_z_gory` | House Drop | `chatka`: deski, dachówki, okienka |
-| Strażnik Topieli | `ogluszajace_uderzenie` | Mud Wave | `topiel`: fala błota, gejzer, pałki wodne |
+| Rechotek | `uderzenie_z_gory` | Belly Flop | `wielki_plask` (`ScenkaRechotek.luau`): balon gardła, fontanna z ośmiu języków wody, fala z liliami, kapelusz z lilii na kocie, kałuża w kształcie żaby |
+| Bulgotnik | `bariera` | Bubble Shield | `mydlana_banka` (`ScenkaBulgotnik.luau`): bańka z tęczową obręczą i krążącymi perłami; ugina się od ciosów, na koniec pęka na sześć kawałków |
+| Bulgotnik | `chmura_zarodnikow` | Will-o'-Wisps | `taniec_ognikow` (`ScenkaBulgotnik.luau`): trzy duszki z latarni tańczą wokół kota, wieniec ognia, świeczki na kałuży, smutny ognik przy plecach |
+| Kłodokłap | `miazdzacy_cios` | Log Chomp | `paszcza_z_klody` (`ScenkaKlodoklap.luau`): pułapka z zębów, wielka paszcza z kłody, odcisk zębów, nadgryziona tarcza |
+| Ropucha z Chatką | `chmura_zarodnikow` | Chimney Smoke | `waz_sadzy` (`ScenkaRopucha.luau`): komin z pokrywą, kula sadzy z żarem, wąż dymu wokół kota, kociołek przy plecach |
+| Ropucha z Chatką | `uderzenie_z_gory` | House Drop | `chatka_z_nieba` (`ScenkaRopucha.luau`): chatka spada, ściany rozkładają się jak pudełko, dach zostaje kotu na głowie |
+| Strażnik Topieli | `ogluszajace_uderzenie` | Mud Wave | `fala_blota` (`ScenkaTopiel.luau`): fala rośnie kotu za plecami i wali się na niego, łuk i słupy błota, kleks na głowie |
 | Zwijogon | `rozszarpanie` | Tongue Lash | `jezyk`: język łapie cel i przyciąga kameleona |
 | Pancernik Ruin | `kamienna_skora` | Ancient Shell | `ruiny`: pasy pancerza zasuwają się nad grzbietem |
 | Wąż Stu Lian | `zatruta_strzala` | Venom Spit | `jad`: płatki kwiatu i pieniący się jad |
@@ -1012,6 +1016,13 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - Zbroja z kamienia idzie za kośćmi `UpperTorso` i `LeftUpperArm` / `RightUpperArm`. Kamera stoi od przodu (`odPrzodu = 50`).
 - Szczyty (troll): zwykłe trafienie 95–128 brył, krytyk 112–130.
 - Kamień rób ciemniejszy niż na arkuszu. W słońcu areny jasny kamień robi się biały i zlewa się z koszulką kota.
+
+**Umiejętności Bagna (23.12.2026).** Siedem scenek w pięciu plikach: `ScenkaRechotek`, `ScenkaBulgotnik`, `ScenkaKlodoklap`, `ScenkaRopucha`, `ScenkaTopiel`.
+- Woda, błoto i dym to zachodzące na siebie `elipsa`. Fala błota z klocków `blok` wyglądała jak drewniana brama.
+- Fala błota: funkcja `sznur(punkty, …)` w `ScenkaTopiel.luau` układa elipsy wzdłuż dowolnej krzywej. Przyda się do języka, węża i pnącza.
+- Chatka: cztery ściany mają zawias przy podłodze, więc po uderzeniu kładą się na zewnątrz, a kot zostaje w pustym środku.
+- Ozdoby na chwilę (kapelusz z lilii, dach chatki) nie są stanem: rysuje je scenka, a znikają po ok. 1,3 s.
+- Szczyty z podglądu: zwykłe trafienie 89–130 brył, krytyk 101–130; trochę więcej tylko, gdy wróg jeszcze płonie po ciosie Maga.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`
