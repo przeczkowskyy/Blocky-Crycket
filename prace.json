@@ -2,23 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T07:27:48+01:00",
+ "aktualizacja": "2026-12-23T07:31:01+01:00",
  "prace": [
-  {
-   "id": "efekty-mag",
-   "tytul": "Efekty umiejetnosci Maga wedlug arkuszy",
-   "stan": "w_toku",
-   "start": "2026-12-23T06:40:50+01:00",
-   "koniec_szacowany": "2026-12-23T09:10:50+01:00",
-   "aktualizacja": "2026-12-23T06:40:50+01:00",
-   "obszary": [
-    "model:mag",
-    "swiat/test_walki2/zrodla/ScenkaMag.luau",
-    "swiat/test_walki2/zrodla/ScenkiWalki.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
