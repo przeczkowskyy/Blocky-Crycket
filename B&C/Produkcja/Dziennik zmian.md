@@ -26,7 +26,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Wiadomości:** jeden wygląd w całej grze (pigułka, baner, karta), nowy moduł `CandyKomunikaty`. Podłączone w jedenastu pakietach, sklepie, drzewku, AUTO i questach.
 - **Gdzie dotąd była cisza:** ukończony quest, nieudany zakup w drzewku, zajęty potwór, odmowa podróży i bramy, zakup przy zamkniętym sklepie. Teraz gracz dostaje wiadomość.
 - **Teksty:** polskie zdania w oknie kości i wiadomości dla programisty są po angielsku.
-- **Kuźnia (D-327):** pełne 16 sztuk dodaje Rare +9,6, Epic +6 i Legendary +1,8 punktu. Litość na Legendary to pasek „GUARANTEED LEGENDARY n / 108”. Liczby robocze. **Zmienia D-309 Karola:** licznik nie jest już ukryty.
+- **Kuźnia (D-327):** pełne 16 sztuk dodaje Rare +9,6, Epic +6 i Legendary +1,8 punktu. Litość na Legendary to pasek „GUARANTEED LEGENDARY n / 109” (z pełnym heksem LUCKY FORGE 108). Liczby robocze. **Zmienia D-309 Karola:** licznik nie jest już ukryty.
 - **Biżuteria:** od Common do Unique w plecaku, kolekcji i UPGRADE.
 - **Sklep:** zakładka CODES w nagłówku pod handlarzem.
 - **Walka:** pasek życia ma 60 jednostek wysokości zamiast 72, a kolor zajmuje 80% zamiast 62%. Nazwa i liczba życia są mniejsze i mieszczą się w pasku. Utracone życie to przygaszona zieleń albo burgund zamiast czerni.

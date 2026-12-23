@@ -2290,8 +2290,8 @@ Gra: bc
 Gra: bc
 - **Więcej składników = większa szansa.** Od czwartej sztuki każda następna dodaje do Rare, Epic i Legendary. Pełne 16 sztuk: Rare +9,6, Epic +6, Legendary +1,8 punktu procentowego. Punkty zabiera Common, Unique bez zmian.
 - **Okno pokazuje prawdziwe szanse serwera.** Przy dokładaniu składników procenty rosną, a pigułka podskakuje i jaśnieje.
-- **Litość na Legendary (D-309)** jest teraz widoczna jako pasek „GUARANTEED LEGENDARY n / 108”, bez procentów. Zasada i liczby Karola bez zmian.
-- **Zmienia D-309 w jednym punkcie:** licznik nie jest już ukryty. To była decyzja Karola („bez widocznego licznika”), więc warto, żeby o tym wiedział. Sprzeciw: nowa pozycja w [[Pytania otwarte]].
+- **Litość na Legendary (D-309)** jest teraz widoczna jako pasek „GUARANTEED LEGENDARY n / 109” (z pełnym heksem LUCKY FORGE 108), bez procentów. Zasada i liczby Karola bez zmian.
+- **Zmienia D-309 w jednym punkcie:** licznik nie jest już ukryty. To była decyzja Karola („bez widocznego licznika”), więc warto, żeby o tym wiedział. Czy pasek zostaje, pyta 278 w [[Pytania otwarte]].
 - **Uzupełnia D-323:** premia za składniki Strażnika i heks LUCKY FORGE dodają się do premii za liczbę sztuk.
 - **Liczby są robocze**, dobrał je agent (`swiat/kuznia/ustawienia.json`, pole `szanse.ilosc`).
 - **Symulacja** (150 graczy, 3 krainy, 750 walk, bez heksu): kto kuje po 16 sztuk, ma 4,5 Legendary na grę (przed zmianą 2,8), pierwszą po ok. 115 walkach (było 208). Narzędzie: `swiat/kuznia/symulacja_d323.py`.
