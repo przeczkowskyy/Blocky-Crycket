@@ -2,26 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T09:17:24+01:00",
+ "aktualizacja": "2026-12-23T09:19:08+01:00",
  "prace": [
-  {
-   "id": "efekty-gory-1",
-   "tytul": "Efekty umiejetnosci Gor: baran, swistak, yeti",
-   "stan": "w_toku",
-   "start": "2026-12-23T08:37:51+01:00",
-   "koniec_szacowany": "2026-12-23T11:07:51+01:00",
-   "aktualizacja": "2026-12-23T08:37:51+01:00",
-   "obszary": [
-    "model:baran_dzwonnik",
-    "model:swistak_skalnik",
-    "model:yeti_szronobrody",
-    "swiat/test_walki2/zrodla/ScenkaBaran.luau",
-    "swiat/test_walki2/zrodla/ScenkaSwistak.luau",
-    "swiat/test_walki2/zrodla/ScenkaYeti.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
