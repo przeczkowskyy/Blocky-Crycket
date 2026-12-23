@@ -339,6 +339,41 @@
       "uzycie_gry": true,
       "moderacja": "Approved",
       "moderacja_sprawdzona": "2026-12-18 00:21"
+    },
+    "baran_dzwonnik": {
+      "biom": "gory",
+      "zrodlo": "swiat/gory_potwory/render.py",
+      "zrodlo_sha256": "9af0f2f368947b95428789d634ceccd3e20e7e4b60b1fe57657090e292143693",
+      "plik": "swiat/test_walki2/ikony/baran_dzwonnik.png",
+      "sha256": "db7a60207912a71490ebb79ac349223bfdaa86aac61399a9a70ed63b5eb29254"
+    },
+    "swistak_skalnik": {
+      "biom": "gory",
+      "zrodlo": "swiat/gory_potwory/render.py",
+      "zrodlo_sha256": "9af0f2f368947b95428789d634ceccd3e20e7e4b60b1fe57657090e292143693",
+      "plik": "swiat/test_walki2/ikony/swistak_skalnik.png",
+      "sha256": "ad6b7c695ca370fcae6883698ace8e9ee63f0d3f9009147169c31986ee3e995a"
+    },
+    "orzel_wichroskrzydly": {
+      "biom": "gory",
+      "zrodlo": "swiat/gory_potwory/render.py",
+      "zrodlo_sha256": "9af0f2f368947b95428789d634ceccd3e20e7e4b60b1fe57657090e292143693",
+      "plik": "swiat/test_walki2/ikony/orzel_wichroskrzydly.png",
+      "sha256": "f4a92a47324ec338d511672dc56e3e7579a98cfc9f2553f4cbb20df79f6b7f1f"
+    },
+    "yeti_szronobrody": {
+      "biom": "gory",
+      "zrodlo": "swiat/gory_potwory/render.py",
+      "zrodlo_sha256": "9af0f2f368947b95428789d634ceccd3e20e7e4b60b1fe57657090e292143693",
+      "plik": "swiat/test_walki2/ikony/yeti_szronobrody.png",
+      "sha256": "536e11707ca1e6e6727c027ab9aa56573d77c2fc1bbc7cc051f467ebf69af971"
+    },
+    "kamienny_pasterz": {
+      "biom": "gory",
+      "zrodlo": "swiat/gory_potwory/render.py",
+      "zrodlo_sha256": "9af0f2f368947b95428789d634ceccd3e20e7e4b60b1fe57657090e292143693",
+      "plik": "swiat/test_walki2/ikony/kamienny_pasterz.png",
+      "sha256": "7a044c794d8b4fbf50881d5a7b11f8ac47157e3b5a0d024355f6e163bcdedc05"
     }
   },
   "opis": "Portrety potworów w walce (InterfejsWalki2): obrazy wgrane do Roblox. Rejestr pisze swiat/test_walki2/ikony_potworow.py — nie edytować ręcznie.",

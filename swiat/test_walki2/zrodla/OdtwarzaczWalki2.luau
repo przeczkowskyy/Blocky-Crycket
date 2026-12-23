@@ -76,9 +76,38 @@ local Efekty3D = require(moduly:WaitForChild("Efekty3D"))
 local ScenkiWalki = require(moduly:WaitForChild("ScenkiWalki")) -- duże efekty umiejętności (22.12.2026)
 ScenkiWalki.zarejestruj(Efekty3D)
 require(moduly:WaitForChild("ScenkiDrzewka")).zarejestruj(Efekty3D, ScenkiWalki) -- Karol 22.12 (zadanie: 13 nowych heksów, D-325)
-require(moduly:WaitForChild("ScenkaSlime")).zarejestruj(Efekty3D, ScenkiWalki) -- Acid Splash (22.12.2026)
-require(moduly:WaitForChild("ScenkaWilk")).zarejestruj(Efekty3D, ScenkiWalki) -- Thorn Maul (22.12.2026)
-require(moduly:WaitForChild("ScenkaMuchomor")).zarejestruj(Efekty3D, ScenkiWalki) -- Spore Cloud (23.12.2026)
+-- pliki scenek Scenka<Nazwa> (jedna umiejętność albo jeden potwór na plik) wczytują się same, razem ze swoimi wpisami
+-- (Choreografie.dopisz). Lista stoi też w atrybucie Scenki, bo moduł może dojść do klienta później niż ten skrypt.
+do
+	local jest, nazwy = {}, {}
+	local function dodaj(n: string)
+		if string.match(n, "^Scenka%u") and not jest[n] then
+			jest[n] = true
+			table.insert(nazwy, n)
+		end
+	end
+	for _, m in moduly:GetChildren() do
+		dodaj(m.Name)
+	end
+	for _, n in string.split(moduly:GetAttribute("Scenki") or "", ",") do
+		dodaj(n)
+	end
+	table.sort(nazwy)
+	for _, n in nazwy do
+		local m = moduly:WaitForChild(n, 15)
+		-- błąd w jednym pliku nie może zepsuć walki: umiejętność gra wtedy swój dawny efekt
+		local ok, blad = pcall(function()
+			local s = require(m)
+			s.zarejestruj(Efekty3D, ScenkiWalki)
+			if s.WPISY then
+				Ch.dopisz(s.WPISY)
+			end
+		end)
+		if not ok then
+			warn("[Walka2] scenka " .. n .. " pominięta: " .. tostring(blad))
+		end
+	end
+end
 local Interfejs = require(moduly:WaitForChild("InterfejsWalki2"))
 local Dziennik = require(moduly:WaitForChild("Dziennik"))
 local Dane = require(moduly:WaitForChild("Walka"):WaitForChild("Dane"))
@@ -1134,6 +1163,11 @@ function Sesja:wpisChoreo(z, klucz: string)
 	local aktor = self.aktorzy and self.aktorzy[z.kto]
 	local rodzaj = aktor and aktor.rodzajBroni
 	if z.umiejetnosc ~= "" then
+		-- wpis z pliku scenki (Scenka<Nazwa>.WPISY) jest pełny i ma pierwszeństwo
+		local zPliku = Ch.zeScenki(klucz, z.umiejetnosc, rodzaj)
+		if zPliku then
+			return zPliku, true
+		end
 		-- własny wygląd umiejętności u tego aktora (Choreografie.UMIEJETNOSCI_AKTORA — Dżungla), potem według broni
 		-- (UMIEJETNOSCI_BRONI), inaczej wpis ogólny
 		local wa = Ch.UMIEJETNOSCI_AKTORA and Ch.UMIEJETNOSCI_AKTORA[klucz]
@@ -1541,8 +1575,8 @@ end
 -- (Choreografie.UMIEJETNOSCI_AKTORA, pole `wyglady`) ma pierwszeństwo — „zzz” po pyłku Gębokwiata zamiast lodu.
 function Sesja.wygladEfektu(id: string, umiejetnosc: string?, aktor: string?): string
 	local ch = Ch.EFEKTY[id] or Ch.EFEKT_ZASTEPCZY
-	-- najpierw SCENKI_AKTORA (Strażnik Klepsydry: jego wpis powstaje dopiero w Play), potem własny wpis umiejętności
-	for _, tabela in { Ch.SCENKI_AKTORA or {}, Ch.UMIEJETNOSCI_AKTORA or {} } do
+	-- najpierw pliki scenek, potem SCENKI_AKTORA (Strażnik Klepsydry: jego wpis powstaje dopiero w Play) i własny wpis umiejętności
+	for _, tabela in { Ch.WPISY_SCENEK, Ch.SCENKI_AKTORA or {}, Ch.UMIEJETNOSCI_AKTORA or {} } do
 		local wa = aktor and umiejetnosc and tabela[aktor]
 		local wu = wa and wa[umiejetnosc]
 		if wu and wu.wyglady and wu.wyglady[id] then

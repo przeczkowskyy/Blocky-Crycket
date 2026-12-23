@@ -86,14 +86,20 @@
     },
     {
       "id": "gory",
-      "nazwa": "Mountains and Tundra",
-      "napis": "MOUNTAINS",
+      "nazwa": "Peaks",
+      "napis": "PEAKS",
       "od_poczatku": false,
       "kolor_gruntu": "A9BC86",
       "kolor_podloza": "6B6F7A",
       "kolor_drogi": "8E8A80",
       "obszary_xz": [[2780, 3200, -790, -610]],
-      "przybycie": [{"xz": [2794, -700], "patrz_xz": [2840, -700]}]
+      "punkty": {"plan": "swiat/gory_pas/krotki/plan_gor.json", "potwory": "swiat/gory_pas_gra/zrodla/DanePotworowGor.luau", "start": "gory", "arena": "gory_arena", "szablony": "GoryPasGraSzablony"},
+      "odblokowanie": {"atrybut_gracza": "PokonalStraznikaPustyni", "opis": "otwarta, gdy gracz pokonał Strażnika Pustyni (ten sam stan co brama Pustyni: atrybut gracza ustawia SerwerPasa Pustyni) — Góry otwarte 23.12.2026 (Paweł)"},
+      "przybycie": [
+        {"gdy_jest": "GoryPasGra", "uchwyt": "PrzeniesDoGor", "punkt": "przybycie", "przelot_po_s": 2.4},
+        {"gdy_jest": "GoryPas", "xz": [2794, -700], "patrz_xz": [2840, -700]},
+        {"xz": [2794, -700], "patrz_xz": [2840, -700]}
+      ]
     },
     {
       "id": "lodowiec",

@@ -6,6 +6,33 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 02:52 · Claude Code u Pawła (Góry w grze — D-328)
+- **Polecenie Pawła (23.12, czat):** „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”.
+- **Góry są piątą krainą w Studio, nieopublikowane.** Wejście przez bramę na końcu Pustyni po pokonaniu Strażnika Klepsydry; kto pokonał go wcześniej, ma Góry od razu, także w teleporcie. Poziomy 65–85.
+- **Co działa:** mapa z dalekim tłem, pięć potworów i Kamienny Pasterz na górskiej arenie, nagrody i zapis, jajko z petami, składniki i przedmioty w kuźni, biżuteria, przelot pierwszego wejścia, quest, auto-walka, Index, muzyka (zastępcza), scenka z kluczem.
+- **Siła potworów:** pierwszy potwór Gór jest tak trudny jak ostatni zwykły potwór Pustyni, potem rośnie. Yeti i Strażnik są wyraźnie silniejsi niż ich odpowiedniki z Pustyni. Tabela: `swiat/gory_pas_gra/README.md`. Liczby robocze.
+- **Skrót testera (pomysł agenta, do oceny):** przycisk w panelu admina robi kopię zapisu i daje poziom 65, Rybki i sprzęt Pustyni. „Przywróć” oddaje poprzedni zapis.
+- **Limit sprzedaży za jednym razem** podniesiony ze 100 do 150 tysięcy Rybek, bo 40 legend Gór kosztuje więcej.
+- **Teren Karola:** dalekie tło (`swiat/miasteczko_bazar/otoczenie.py`) od Gór jest morzem chmur zamiast piasku. Krótkie mapy Dżungli i Pustyni w plikach są teraz takie jak w Studio (ucięte za bramą).
+- **Portrety potworów:** narzędzie `ikony_potworow.py` nie kopiuje już plików do cudzego udostępnionego folderu, bo Studio tego zabrania. Trzeba udostępnić właściwy folder.
+- **Sprawdzone:** w Play cały przebieg Gór na komputerze i na symulowanym telefonie (przelot, walki, nagrody, jajko, Strażnik, Index), marsz przez krainę bez zacięć (22 s), kuźnia Gór 15/15, skrót testera 13/13 razem z wejściem w Góry, 0 błędów w konsoli. Kontrola wydania 27/27 pakietów.
+- **Koło ulepszania na komputerze:** napisy „GRADE” i „CHANCE” są teraz tak duże jak na telefonie (były 9–10 px).
+- **Niesprawdzone:** prawdziwy telefon; więcej niż jeden gracz naraz.
+- **Brakuje:** portretów potworów w walce (gotowe, niewgrane), modeli klucza i kłódki (na razie z klocków).
+- **Stare testy, które padały już przed tą zmianą:** `test_petow.py` 4a, 4b, 4c (i 2c bez modelu Żołędziaka na tym komputerze), `test_bagna.py` 6d, `test_bez_przestojow.py` 5b, `kontrola_krotkich.py` (jeden krzak w Lesie poprawiony ręcznie w D-292).
+- **Pliki:** `swiat/gory_pas/`, `swiat/gory_pas_gra/`, `swiat/gory_potwory/`, `swiat/biomy/`, `swiat/kuznia/`, `swiat/bizuteria/`, `swiat/stan_gracza/`, `swiat/panel_admina/`, `swiat/bramy_krain/`, `swiat/cutscenka_biomu/`, `swiat/teleport_chmury/`, `swiat/poradnik/`, `swiat/dzwiek_gra/`, `src/` (m.in. `KoloOcen.luau`), `tools/publikacja_bc.json`; [[Zadania]], [[Rejestr decyzji]], [[Pytania otwarte]] #264 i #265.
+
+## 2026-12-23 02:42 · Claude Code u Pawła (obrazki referencyjne wszystkich umiejętności — D-326)
+- **Polecenie Pawła (23.12, czat):** dla każdej umiejętności najpierw obrazek referencyjny, potem nowy efekt na jego podstawie.
+- **59 nowych arkuszy:** 38 umiejętności potworów i 21 gracza, w stylu Acid Splash. Razem z trzema wcześniejszymi jest komplet 62. Każdy ma osiem elementów: główny kształt, zamach albo lot, zbieranie, trafienie, odłamki, stan na trafionym i ślad na ziemi. Żaden główny kształt się nie powtarza.
+- **Do oceny Pawła:** plansze zbiorcze w raporcie `r-20261223-023356-4d5f`.
+- **Praca kilku sesji naraz:** nowy efekt to jeden plik z własnym wpisem, więc sesje nie ruszają wspólnych plików. Do tego podgląd umiejętności bez Studia, przeliczanie klipów jednego potwora, wgrywanie jednej umiejętności i kolejka do Play.
+- **Bez zmian:** wygląd gry, obrażenia i długość tur. Spore Cloud i Thorn Maul przeszły na nowy sposób zapisu i wyglądają tak samo.
+- **Sprawdzone:** testy walki 78/78, próby w Play na komputerze (Spore Cloud, Thorn Maul, Poison Arrow i po jednej umiejętności z Bagna, Dżungli, Pustyni i Gór).
+- **Koszt:** 126 kredytów Higgsfield. Do Roblox nic nie wgrywano.
+- **Dalej:** nowe efekty, kraina po krainie, potem umiejętności gracza.
+- **Pliki:** `assets/refs/vfx_umiejetnosci/` (arkusze, `CZYTAJ.md`, `arkusze.py`, `opisy_*.py`), `swiat/test_walki2/` (`scenki.py`, `wdroz_umiejetnosc.py`, `klipy_aktora.py`, `Choreografie`, `OdtwarzaczWalki2`, `Efekty3D`, `ScenkaMuchomor`, `ScenkaWilk`, testy, README), `tools/walka/luau_mini.py`, skill `animacje-i-efekty` (`references/walka.md`), [[Zadania]].
+
 ## 2026-12-23 02:37 · Claude Code u Karola (regresja całej gry po nowym drzewku)
 - **Co sprawdzone:** 27 prób w Play (00:47–01:58) na wersji z nowym drzewkiem i zmianami agenta Pawła z 22.12. Jego zmian wgranych po północy ta regresja nie obejmuje.
 - **Jeden prawdziwy błąd, naprawiony:** nad karczmarzem zniknęły na stałe imię i rola. Od 22.12 czerwone „!” questów jest zawsze na wierzchu, a skrypt NPC brał je za dymek i chował tabliczkę. Teraz znak wisi nad tabliczką i jej nie chowa (`swiat/npc_gra/zrodla/KlientNpc.client.luau`, wgrane do Studio).
@@ -26,14 +53,14 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Wiadomości:** jeden wygląd w całej grze (pigułka, baner, karta), nowy moduł `CandyKomunikaty`. Podłączone w jedenastu pakietach, sklepie, drzewku, AUTO i questach.
 - **Gdzie dotąd była cisza:** ukończony quest, nieudany zakup w drzewku, zajęty potwór, odmowa podróży i bramy, zakup przy zamkniętym sklepie. Teraz gracz dostaje wiadomość.
 - **Teksty:** polskie zdania w oknie kości i wiadomości dla programisty są po angielsku.
-- **Kuźnia (D-327):** pełne 16 sztuk dodaje Rare +9,6, Epic +6 i Legendary +1,8 punktu. Litość na Legendary to pasek „GUARANTEED LEGENDARY n / 108”. Liczby robocze. **Zmienia D-309 Karola:** licznik nie jest już ukryty.
+- **Kuźnia (D-327):** pełne 16 sztuk dodaje Rare +9,6, Epic +6 i Legendary +1,8 punktu. Litość na Legendary to pasek „GUARANTEED LEGENDARY n / 109” (z pełnym heksem LUCKY FORGE 108). Liczby robocze. **Zmienia D-309 Karola:** licznik nie jest już ukryty.
 - **Biżuteria:** od Common do Unique w plecaku, kolekcji i UPGRADE.
 - **Sklep:** zakładka CODES w nagłówku pod handlarzem.
 - **Walka:** pasek życia ma 60 jednostek wysokości zamiast 72, a kolor zajmuje 80% zamiast 62%. Nazwa i liczba życia są mniejsze i mieszczą się w pasku. Utracone życie to przygaszona zieleń albo burgund zamiast czerni.
 - **Bez zmian:** obrażenia, czas tur, ceny, próg litości.
-- **Sprawdzone:** testy kuźni 27/27, testy walki, testy stanu, potworów, pasów, petów, bramy, sekretu, kowala i bazaru. W Play wiadomości 12/12 na komputerze i telefonie, kuźnia 16/16 na telefonie, dymek AUTO na telefonie.
+- **Sprawdzone:** testy kuźni 27/27, testy walki, testy stanu, potworów, pasów, petów, bramy, sekretu, kowala i bazaru. W Play wiadomości 12/12 na komputerze i telefonie, kuźnia 16/16 na telefonie, dymek AUTO na komputerze i telefonie.
 - **Znane błędy testów, nie z tej zmiany:** nieaktualne dane pasów Lasu, Bagna i Dżungli po zmianach map innych sesji, trzy testy bazaru i cztery testy petów.
-- **Niesprawdzone:** prawdziwy telefon i dymek AUTO na komputerze (próba czeka na wolne Studio).
+- **Niesprawdzone:** prawdziwy telefon.
 - **W grze:** jest w Studio, **nieopublikowane**. Do Roblox nic nie wgrywano. Raport `r-20261223-023415-32e2`.
 - **Pliki:** `src/client/CandyKomunikaty.luau`, `SzyldyMiastaClient.client.luau`, `OknoKuzniClient`, `SklepRobuxClient`, `AutoWalkaClient`, `QuestyClient`, `SkillTreeClient`, `EkwipunekStan`; `src/server/MistrzGier`; `swiat/kuznia/`, `swiat/test_walki2/zrodla/InterfejsWalki2.luau`, klienci pakietów w `swiat/`; próby `tools/studio/proba_komunikatow.py`, `proba_szyldow_i_bizuterii.py`, `proba_szczescia_kuzni.py`; notatki [[Wiadomości i szyldy Candy (propozycja)]], [[Rejestr decyzji]], [[Zadania]].
 

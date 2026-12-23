@@ -1,0 +1,107 @@
+--[[
+	DanePasa (GÓRY) — WYGENEROWANE przez swiat/gory_pas_gra/generuj_dane.py z planu i mapy Gór. NIE EDYTUJ
+	RĘCZNIE. Liczby świata dla SerwerPasa, KlientPasa i MglaPasa (te same skrypty co las-pas, Bagno, Dżungla i Pustynia): przybycie,
+	Kamień Powrotu, brama do Lodowca i to, co za nią, mgła Gór, przelot kamery, Kamienny Pasterz; pole biom — nazwy
+	i teksty Gór (uchwyt PrzeniesDoGor, klucze pamięci, prawo wejścia z bramy Gór w Pustyni).
+	Prostokąty to { x1, x2, z1, z2 } w poziomie świata; punkty to { x, y, z }.
+]]
+if not game:GetService("RunService"):IsStudio() then
+	return {}
+end
+
+return {
+	wersja = 1,
+	skrot = "233c4525593c",
+	mapa = {
+		nazwa = "GoryPas",
+		zrodlo = "znaczniki",
+		X0 = 1100,
+		Z0 = -700,
+		grupaWrot = "BramaLodowca/Wrota",
+		grupaPalisady = "BramaLodowca/Palisada",
+		zapowiedz = "ZapowiedzLodowca",
+	},
+	wejscie = { x1 = 2776, x2 = 3236, z1 = -760, z2 = -640 },
+	przybycie = { punkt = { 2794, 0, -700 }, patrz = { 2820.88, 0, -700 }, wysokosc = 3.2 },
+	przedBrama = { punkt = { 3184, 0, -700 }, patrz = { 3194, 0, -700 } },
+	zaBrama = { punkt = { 3206, 0, -700 }, patrz = { 3234, 0, -700 } },
+	powrot = { punkt = { 2788, 0.1, -680 }, zasieg = 10 },
+	miasteczko = {
+		punkt = { 990, 0, -697 },
+		patrz = { 1000, 0, -697 },
+		bazar = { kontener = "MiasteczkoBazarGra", uchwyt = "PrzeniesDoBazaru", punkt = "start" },
+	},
+	brama = { x = 3194, z1 = -760, z2 = -640, tolerancja = 1.5, glebokosc = 200, otwarcie = { -707, -693 } },
+	zapora = { srodek = { 3194, 20, -700 }, rozmiar = { 1, 40, 72 } },
+	napisBramy = { punkt = { 3192.4, 6.5, -700 }, tekst = "LOCKED", podpis = "Defeat the Stone Shepherd" },
+	zabezpieczenie = {
+		podloga = { srodek = { 3229, -0.55, -700 }, rozmiar = { 70, 1, 72 } },
+		sciana = { srodek = { 3264, 20, -700 }, rozmiar = { 2, 40, 72 } },
+	},
+	tabliczka = { punkt = { 3212, 0, -700 }, tekst = "GLACIER — COMING SOON", podpis = "the next biome starts here" },
+	ratunek = { x1 = 2774, x2 = 3376, z1 = -900, z2 = -500, yMin = -30 },
+	mgla = {
+		x1 = 2774,
+		x2 = 3200,
+		z1 = -760,
+		z2 = -640,
+		pas = 120,
+		tempo = 0.8,
+		wPrzelocie = 0.5,
+		cel = { Density = 0.24, Offset = 0.2, Haze = 1.1, Glare = 0.1, Color = "DDEBFA", Decay = "A9BFE8" },
+	},
+	przelot = {
+		uspokojenie = 0.5,
+		ladowanie = 4,
+		zapas = 6,
+		strumienCo = 1,
+		wyprzedzenie = 2.5,
+		ponowPoOdmowie = 5,
+		rozjasnienie = 0.35,
+		czas = 9.93,
+		zatrzymanieOd = 7.03,
+		rykOd = 7.23,
+		rykDl = 2.5,
+		klip = "wiwat",
+		zaciemnienie = 0.5,
+		punkty = {
+			{ t = 0, poz = { 2786, 27, -700 }, patrz = { 2829.03, 5, -700 } },
+			{ t = 0.8, poz = { 2819.25, 29, -690.29 }, patrz = { 2886.06, 3, -700 } },
+			{ t = 1.81, poz = { 2874.65, 27, -711.43 }, patrz = { 2907.24, 3, -698 } },
+			{ t = 2.88, poz = { 2915.38, 27, -690.29 }, patrz = { 2954.49, 4, -700 } },
+			{ t = 4.08, poz = { 2954.49, 27, -708 }, patrz = { 3019.66, 4, -700 } },
+			{ t = 5.42, poz = { 3019.66, 24, -692 }, patrz = { 3073.43, 7, -706 } },
+			{ t = 6.43, poz = { 3109.27, 9, -700 }, patrz = { 3150.01, 10, -700 } },
+			{ t = 7.03, poz = { 3128.83, 9, -700 }, patrz = { 3150.01, 9, -700 } },
+			{ t = 9.93, poz = { 3128.83, 9, -700 }, patrz = { 3150.01, 9, -700 } },
+		},
+		strumien = { { 2886, 0, -700 }, { 2954, 0, -700 }, { 3029, 0, -700 }, { 3150, 0, -700 } },
+	},
+	straznik = { poz = { 3150.01, 0.3, -700 }, gatunek = "kamienny_pasterz" },
+	biom = {
+		id = "gory",
+		nazwa = "Peaks",
+		uchwyt = "PrzeniesDoGor",
+		pamiecPrzelot = "widzialPrzelotGor",
+		pamiecStraznik = "pokonalStraznikaGor",
+		atrybutPrzelot = "WidzialPrzelotGor",
+		atrybutStraznik = "PokonalStraznikaGor",
+		atrybutPunktu = "PunktPrzybyciaGor",
+		atrybutPatrz = "PatrzPrzybyciaGor",
+		straznik = "Stone Shepherd",
+		komunikatBramy = "The Glacier gate is locked — defeat the Stone Shepherd.",
+		przekieruj = false,
+		podpisBramy = "Glacier gate open — Glacier coming soon",
+		banerBramy = "GLACIER GATE OPEN!",
+		podpisBanera = "Go past the Shepherd's Ring — next: Glacier",
+		podpisBaneraWkrotce = "Beyond the Shepherd's Ring — Glacier (coming soon)",
+		nastepny = { mapa = "LodowiecPas", nazwa = "Glacier" },
+		wymaganie = {
+			atrybut = "PokonalStraznikaPustyni",
+			odX = 2974,
+			punkt = { 2764, 3.2, -700 },
+			patrz = { 2774, 3.2, -700 },
+			komunikat = "The Peaks lie behind the Desert gate — defeat the Hourglass Guardian first.",
+		},
+	},
+}

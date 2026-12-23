@@ -20,7 +20,7 @@
     "dzungla": {"nazwa": "Jungle", "cena": 550, "baza": 9, "dodatkowa": 6, "waga": 4, "atrybut": "PokonalStraznikaBagna", "warunek": "Defeat the Swamp Guardian"},
     "_pustynia": "18.12.2026 (Karol, zadanie braki Pustyni; ROBOCZE do decyzji Pawła/Karola): wartości o krok wyżej niż Dżungla (baza +3, dodatkowa +2), waga 8 (1/2/4/8 — najnowsza kraina najczęściej), cena sakwy ok. +350 do Dżungli; odblokowanie jak teleport (PokonalStraznikaDzungli). Ikona sakwy Pustyni to na razie ikona Dżungli (brak arkusza pustynia_bizuteria.jpg).",
     "pustynia": {"nazwa": "Desert", "cena": 900, "baza": 12, "dodatkowa": 8, "waga": 8, "atrybut": "PokonalStraznikaDzungli", "warunek": "Defeat the Jungle Guardian"},
-    "gory": {"nazwa": "Mountains", "cena": 1350, "baza": 15, "dodatkowa": 10, "waga": 16, "atrybut": "PokonalStraznikaGor", "warunek": "Coming soon", "_komentarz": "21.12.2026 (Paweł: „wdróżmy nowe amulety do gry”, wariant „gotowe, zamknięte”): Gór nie ma jeszcze w grze, więc pula Gór czeka zamknięta — atrybutu PokonalStraznikaGor nikt dziś nie ma. Gdy Góry się otworzą, atrybut = ten z teleportu (swiat/teleport_chmury/krainy.json, np. PokonalStraznikaPustyni) i warunek „Defeat the Desert Guardian”. Liczby ROBOCZE o krok wyżej niż Pustynia."}
+    "gory": {"nazwa": "Peaks", "cena": 1350, "baza": 15, "dodatkowa": 10, "waga": 16, "atrybut": "PokonalStraznikaPustyni", "warunek": "Defeat the Desert Guardian", "_komentarz": "21.12.2026 (Paweł: „wdróżmy nowe amulety do gry”): pula przygotowana; 23.12.2026 otwarta razem z Górami (Paweł: „no to wprowadzmy gory i ich elementy”) — atrybut ten sam co w teleporcie. Liczby ROBOCZE o krok wyżej niż Pustynia."}
   },
   "otwarcia": {
     "_komentarz": "ile sakiew naraz i ile kosztują (w sztukach ceny): x10 w cenie 9 i gwarantuje co najmniej jeden Epic",
@@ -112,9 +112,9 @@
   ],
   "straznicy": {
     "_komentarz": "wygrana ze Strażnikiem krainy = jedna darmowa sakwa (pytanie 216, D-271; D-281: ta sama jedna sakwa, gatunki → kraina tylko do napisu OstatniaDarmowa); serwer słucha Sygnaly/WynikWalki serwerów potworów jak kuźnia",
-    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "LasPotwory"],
+    "kontenery": ["LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "GoryPasGra", "LasPotwory"],
     "sygnal": "WynikWalki",
-    "gatunki": {"straznik_lasu": "las", "straznik_topieli": "bagno", "waz_stu_lian": "dzungla", "straznik_klepsydry": "pustynia"}
+    "gatunki": {"straznik_lasu": "las", "straznik_topieli": "bagno", "waz_stu_lian": "dzungla", "straznik_klepsydry": "pustynia", "kamienny_pasterz": "gory"}
   },
   "teksty": {
     "za_malo_rybek": "Not enough Fish (missing %d).",

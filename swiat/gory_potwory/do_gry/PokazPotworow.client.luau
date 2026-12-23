@@ -12,7 +12,7 @@ if not RunService:IsStudio() then
 end
 local kontener = script.Parent
 -- gdy powstanie warstwa gry Gór (Workspace/GoryPasGra), potwory na mapie wystawi ona — pokaz by je podwajał
-local gra = workspace:FindFirstChild("GoryPasGra")
+local gra = workspace:WaitForChild("GoryPasGra", 5)
 if gra and gra:GetAttribute("Wygenerowane") == true then
 	return
 end

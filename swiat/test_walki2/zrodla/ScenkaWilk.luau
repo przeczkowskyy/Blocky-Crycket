@@ -15,6 +15,22 @@ if not game:GetService("RunService"):IsStudio() then
 end
 
 local M = {}
+-- wpis choreografii (Choreografie.WPISY_SCENEK): styl i czas jak we wpisie ogólnym, reszta własna; z boku widać skok,
+-- warkocz pnączy i koronę cierni
+M.WPISY = {
+	cierniowy_wilk = {
+		rozszarpanie = {
+			styl = "wrecz",
+			pazury = "#FF3B4F",
+			wstrzas = 0.6,
+			kamera = "boczny",
+			scenka = "cierniowe_pazury",
+			stop = 0.08,
+			nazwa = "Cierniowe szarpanie",
+			wyglady = { krwawienie = "wieniec_cierni" },
+		},
+	},
+}
 local rad = math.rad
 
 local function zbuduj(K, Scenki, Efekty)

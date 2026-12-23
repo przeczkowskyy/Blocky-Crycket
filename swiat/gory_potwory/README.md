@@ -58,12 +58,16 @@ Pustynia to **budowla**: równe ciosane płyty z fazą, symetria, zygzakowate ry
 - Kamienny Pasterz: kostur, dzwon i latarnia są w klipach ustawiane na końcu klatki (`_wbity`, `_wreku`, `_wisi` w `klipy/kamienny_pasterz.py`); tułów i prawa ręka nie dostają obrotów ry / rz w klipach z wbitym kosturem.
 - W świetle gry granit potworów jest bledszy niż w Blenderze.
 
+## Góry w grze (23.12.2026)
+Prawdziwe walki, nagrody i Strażnika daje `swiat/gory_pas_gra` (D-328). Ten pakiet dostarcza rigi, klipy i `EfektyGor`.
+Portrety do karty przeciwnika: `python -B swiat/gory_potwory/render.py portrety` → `swiat/test_walki2/ikony/<id>.png` (gotowe, jeszcze niewgrane).
+
 ## Próbne walki i efekty (21.12.2026)
     python -B swiat/gory_potwory/do_gry/walka.py [--ziaren 300]     # tabela wygranych klas wzorcowych (bez Studio)
     python -B swiat/gory_potwory/do_gry/wdroz.py walka              # do Studio (tylko Edit)
 
 - W Play (tylko Studio) przy potworze na szkicu pasa jest przycisk „Fight”. Walka idzie na prawdziwym silniku i odtwarzaczu, bez łupu i zapisu.
-- `walka.py` → `POTWORY`: baza z Lasu, klasa, poziom, modyfikatory i wygląd umiejętności (`um`: umiejętność silnika → klip i nazwy efektów). Liczby są robocze (`K_KRAINY = 1.3`).
+- `walka.py` → `POTWORY`: baza z Lasu, klasa, poziom, modyfikatory i wygląd umiejętności (`um`: umiejętność silnika → klip i nazwy efektów). Od 23.12.2026 liczby bierze z `swiat/gory_pas_gra/przeciwnicy.py`, więc próba i gra walczą tak samo.
 - `EfektyGor.luau`: pociski `sopel`, `oddech` (oddech yeti i rząd sopli z ziemi), `wiatr` (z latarni Pasterza), `fala_dzwonu`, `owca_bieg`, `piora` i `klatka_pior` (orzeł, wersja 2: wachlarz piór ze smugami wiatru i trafienie `piora_trafienie`; klatka z lodowymi prętami stoi przez całe ogłuszenie — ozdoba `klatka_pior` w `M.WYGLADY` zamiast pnączy silnika, podpięta polem `wyglady` w `walka.py`); wybuchy `lod_gor`, `szron` (szczęki z sopli), `granit`, `dzwon`, `dzwon_wielki`, `krysztal`, `zaspa`, `sniezny_glaz`, `owca` (powala cel), `klatka_trafienie`; aura `gwizd` (z echem); `M.nowaWalka(fx)` — strażnik nory świstaka przy uniku. Każde wywołanie dopisuje się do atrybutu `OstatnieEfektyGor` na `Workspace/GoryWalka`.
 - **Pasterz, 21.12 wieczór (do oceny, pytanie 268):** Bell Toll w wersji 3 — `grzebienFali` (słupki ze stopą i półprzezroczystą taflą, drgają jak wykres dźwięku) zamiast płaskich łuków, grubsze pierścienie (`pierscienLot` działa też w pionie), przy celu dźwięk bije w górę. Kamienna owca: tabela `OWCA` (39 brył, kształty `kula` / `blok` / `walec`, grupy z osiami w `OWCA_OSIE`: łeb, nogi, dzwonek, ogon; `OWCA_LEB` powiększa łeb). Owca zatrzymuje się 3,5 studa przed środkiem celu, bo rogi sięgają 3,2 studa przed jej środek.
 - Nagrywanie (`proba_film.luau`): scena pokazuje się kilka sekund po starcie walki, skrypt czeka 6 s na stojącym czasie; przed nagraniem warto raz puścić `proba_skan.luau`. Ekran wyboru rasy (`PlayerGui.ClassSelect`) trzeba ukryć u klienta.

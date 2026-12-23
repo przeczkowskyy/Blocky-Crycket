@@ -61,7 +61,7 @@ local SZARY_OPIS = Color3.fromRGB(78, 90, 116) -- dopiski na białej karcie (SZA
 local INK = Color3.fromRGB(16, 14, 20)
 local GRANAT = Color3.fromRGB(38, 58, 100)
 local SZARY = Color3.fromRGB(120, 132, 156)
-local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE", pustynia = "DESERT" } -- Karol 17.12 (zadanie: kuźnia Pustyni): + DESERT
+local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE", pustynia = "DESERT", gory = "PEAKS" } -- Karol 17.12 (zadanie: kuźnia Pustyni): + DESERT
 local SLOT_EQ = { Weapon = "Slot_Weapon", OffHand = "Slot_OffHand", Helmet = "Slot_Helmet", Chest = "Slot_Chest",
 	Gloves = "Slot_Gloves", Belt = "Slot_Belt", Boots = "Slot_Boots" }
 -- skróty nazw statystyk na kartach (D-252)

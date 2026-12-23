@@ -1,0 +1,35 @@
+{
+ "kontener": "Workspace/GoryPasTlo",
+ "grupy_stale_wczytane": {
+  "grupy": []
+ },
+ "grupy_niski_detal": {
+  "grupy": [
+   "Lodowiec",
+   "Pd/Blisko_00",
+   "Pd/Blisko_01",
+   "Pd/Blisko_02",
+   "Pd/Blisko_03",
+   "Pd/Chmury_00",
+   "Pd/Chmury_01",
+   "Pd/Chmury_02",
+   "Pd/Chmury_03",
+   "Pd/Dalej_00",
+   "Pd/Dalej_01",
+   "Pd/Dalej_02",
+   "Pd/Dalej_03",
+   "Pd/Horyzont_00",
+   "Pd/Horyzont_01",
+   "Pd/Horyzont_02",
+   "Pd/Styk",
+   "Pn/Dalej_00",
+   "Pn/Dalej_01",
+   "Pn/Dalej_02",
+   "Pn/Dalej_03",
+   "Pn/Horyzont_00",
+   "Pn/Horyzont_01",
+   "Pn/Horyzont_02",
+   "Pn/Styk"
+  ]
+ }
+}

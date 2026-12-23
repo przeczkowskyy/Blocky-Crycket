@@ -51,7 +51,7 @@ RACE_DATA_LUAU = os.path.join(REPO, "src", "shared", "RaceData.luau")
 #  • WYDATKI — kontenery, które mogą wydawać Złoto gracza (Sygnaly/WydajZloto, Pety "kup");
 #  • PRZYCHODY — kontenery, które mogą DOPISAĆ Złoto (Rybki, D-146) poza walką (Sygnaly/Pety "przychod"; 25.11.2026:
 #    zagroda petów — pety stojące w zagrodzie dają Rybki na sekundę, kwotę liczy serwer petów).
-PAKIETY_BIOMOW = ["LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra"]   # 18.11: Dżungla (trzeci biom); 17.12.2026: Pustynia (swiat/pustynia_pas_gra, za zamkniętą bramą do pytania 244)
+PAKIETY_BIOMOW = ["LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "GoryPasGra"]   # 23.12.2026: Góry (swiat/gory_pas_gra); 18.11: Dżungla (trzeci biom); 17.12.2026: Pustynia (swiat/pustynia_pas_gra, za zamkniętą bramą do pytania 244)
 PAKIETY_WYDATKOW = ["PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria"]   # 11.12.2026: sakwy z biżuterią u maga (D-271, swiat/bizuteria); 18.11: Kowal (D-102); 30.11.2026: bez sklepu trenera (TreningAFK — trening wypadł z gry); 1.12.2026: kuźnia (D-214, swiat/kuznia — wykucie za Rybki); 5.12.2026: płatne rzuty u mistrza gier (D-053, Karol: „jego gry nie powinny być darmowe”)
 PAKIETY_PRZYCHODOW = ["PetyProba", "Kuznia", "Bizuteria"]   # 25.11: zagroda petów (Rybki/s); 15.12.2026: sprzedaż wykutych przedmiotów i biżuterii (D-277, Paweł — swiat/kuznia, swiat/bizuteria; Pety "przychod" po zapisie profilu bez sprzedanych sztuk)
 
@@ -289,7 +289,8 @@ def podstawa():
         "poradnik": {"atrybut_odmowy": "PoradnikOdmowa", "sprzedaz": ["Kuznia", "Bizuteria"]},
         # przychody spoza walki (Sygnaly/Pety "przychod", 25.11.2026 — zagroda petów): kto może dopisać Złoto i
         # największa jedna kwota (naliczanie co kilka sekund — setki, nie tysiące); bez premii i bez licznika walk
-        "przychody": {"zrodla": list(PAKIETY_PRZYCHODOW), "kwota_maks": 100000},
+        # 23.12.2026: 100 000 → 150 000 — 40 najdroższych przedmiotów Gór to 127 600 (swiat/kuznia, sprzedaz.kwotaMaks)
+        "przychody": {"zrodla": list(PAKIETY_PRZYCHODOW), "kwota_maks": 150000},
         # pety w profilu (swiat/pety_proba): kopie każdego peta (kopia = shard peta, D-058), aktywny pet i jego premia
         # do łupu z walk (wartości premii przysyła pakiet petów — tu tylko granice); atrybuty gracza dla klientów
         "pety": {"rodzajow_maks": 100, "kopii_maks": 1000000, "premia_maks": 0.5,

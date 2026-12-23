@@ -4,6 +4,7 @@
     python -B swiat/gory_potwory/render.py robocze [id,id]     # dwa ujęcia każdego modelu → folder tymczasowy
     python -B swiat/gory_potwory/render.py straznik            # plansza: Kamienny Pasterz i skala z kotem oraz Strażnikiem Pustyni
     python -B swiat/gory_potwory/render.py potwory             # plansza: cztery potwory z przodu i z tyłu, niżej jedna skala
+    python -B swiat/gory_potwory/render.py portrety            # portrety do paska walki → swiat/test_walki2/ikony/<id>.png
 
 Silnik renderu jest wspólny z `swiat/pustynia_potwory/render.py` (te same bryły i cieniowanie).
 """
@@ -127,10 +128,27 @@ def orzel():
     print(os.path.join(POD, "orzel.jpg"))
 
 
+def portrety():
+    """Portrety pięciu przeciwników Gór w pasku walki (jak pustynia_potwory/render.py portrety): przezroczyste 512 px,
+    wyższe postacie jako popiersia („gora” = jaka część wysokości od góry), obróbka do 256 px."""
+    gora = {"kamienny_pasterz": 0.42, "yeti_szronobrody": 0.62, "orzel_wichroskrzydly": 0.6}
+    ids = [n for n in NOWE if n != "kopczyk_wichrow"]
+    pr.blender({"modele": {n: model(n) for n in ids}, "ujecia": [
+        {"t": "portret", "ids": [n], "plik": "por_%s.png" % n, "kier": [0.3, 0.45, 1.0], "wym": [512, 512], "maska": True,
+         "margines": 1.06, "gora": gora.get(n)} for n in ids]})
+    sys.path.insert(0, os.path.join(REPO, "swiat", "test_walki2"))
+    import ikony_potworow as ik
+    for n in ids:
+        ik.obrob_jedna(os.path.join(TMP, "por_%s.png" % n), os.path.join(ik.KATALOG, n + ".png"))
+        print("  ikona", n)
+
+
 if __name__ == "__main__":
     tryb = sys.argv[1] if len(sys.argv) > 1 else "robocze"
     if tryb == "straznik":
         straznik()
+    elif tryb == "portrety":
+        portrety()
     elif tryb == "potwory":
         potwory()
     elif tryb == "orzel":

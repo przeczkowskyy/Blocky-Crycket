@@ -36,6 +36,7 @@
 		                                               zwolnij = true: więcej ponowień (D.zapis.proby_wyjscie)
 		5.12.2026 (panel admina, kopie pod kluczem D.zapis.kopie.klucz .. UserId):
 		kopie(userId, gotowe(ok, lista | powod))     — { { czas, profil } } od najnowszej
+		odloz(userId, obecny, gotowe(ok, powod))     — sama kopia obecnego profilu (23.12.2026, skrót testera), rekord bez zmian
 		nowaGra(userId, obecny, gotowe(ok, powod))   — obecny do kopii, rekord bez profilu i sesji (nowy gracz)
 		przywroc(userId, obecny | nil, gotowe(ok, powod)) — najnowsza kopia do rekordu (bez sesji), obecny do kopii
 ]]
@@ -400,9 +401,8 @@ function Z.nowy(D, L, S)
 		end)
 	end
 
-	-- o.nowaGra(userId, obecny, gotowe(ok, powod)) — 1) obecny profil na początek listy kopii, 2) rekord gracza bez
-	-- profilu i bez sesji: następne wczytanie = nowy gracz. Gdy kopia się nie zapisze, rekord zostaje nietknięty.
-	function o.nowaGra(userId: number, obecny, gotowe)
+	-- o.odloz(userId, obecny, gotowe(ok, powod)) — obecny profil na początek listy kopii; rekord gracza bez zmian
+	function o.odloz(userId: number, obecny, gotowe)
 		local c, pc = L.czystyProfil(D, obecny)
 		if c == nil then
 			gotowe(false, "zly_profil_" .. tostring(pc))
@@ -414,7 +414,13 @@ function Z.nowy(D, L, S)
 				return nil, "zly_rekord_kopii"
 			end
 			return zKopia(listaKopii(stary), c, czas), nil
-		end, function(ok: boolean, powod)
+		end, gotowe)
+	end
+
+	-- o.nowaGra(userId, obecny, gotowe(ok, powod)) — 1) obecny profil na początek listy kopii, 2) rekord gracza bez
+	-- profilu i bez sesji: następne wczytanie = nowy gracz. Gdy kopia się nie zapisze, rekord zostaje nietknięty.
+	function o.nowaGra(userId: number, obecny, gotowe)
+		o.odloz(userId, obecny, function(ok: boolean, powod)
 			if not ok then
 				gotowe(false, powod)
 				return

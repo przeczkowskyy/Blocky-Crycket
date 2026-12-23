@@ -13,9 +13,9 @@ Obróbka: przycięcie do treści, kwadrat z marginesem 4 %, 256 × 256, kolor pi
 krawędzi (bez ciemnej obwódki po filtrowaniu tekstury w Roblox).
 
 Wgrywanie: konto osoby zalogowanej w Studio (narzędzie MCP open_cloud_invoke; w repo nie ma klucza Open Cloud) —
-ta sama droga co swiat/miasteczko_bazar/tekstury.py. Studio przyjmuje pliki tylko z zatwierdzonych folderów, więc
-plik idzie na czas wysyłki przez kopię w swiat/postacie/wynik/_ikony_walki (folder wyników postaci), potem kopia
-znika. Numer operacji zapisuje się w JSON PRZED czekaniem na wynik: przerwane wgrywanie przy następnym razie tylko
+ta sama droga co swiat/miasteczko_bazar/tekstury.py. Studio przyjmuje pliki tylko z folderów, które człowiek
+udostępnił (Assistant → Settings → MCP Permissions → Local file access): przed wgrywaniem trzeba udostępnić
+swiat/test_walki2/ikony. Plików nie kopiujemy do innego, udostępnionego folderu. Numer operacji zapisuje się w JSON PRZED czekaniem na wynik: przerwane wgrywanie przy następnym razie tylko
 dopytuje o tę operację, nie wysyła pliku drugi raz. Ikona z numerem obrazu i tym samym sha256 nigdy nie jest
 wgrywana ponownie. Gra należy do innego konta niż obrazy, więc grze nadaje się prawo „Use” (jak w tekstury.py).
 Zgoda: Karol 2026-11-27 („Tak, wgraj” — ikony potworów do portretów walki). Numerów NIE wpisujemy do
@@ -25,7 +25,6 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
 import sys
 import time
 
@@ -36,7 +35,6 @@ JSON = os.path.join(TU, "ikony_potworow.json")
 KATALOG = os.path.join(TU, "ikony")
 LUAU = os.path.join(TU, "zrodla", "IkonyPotworow.luau")
 WYNIK_POSTACI = os.path.join(REPO, "swiat", "postacie", "wynik")
-POCZEKALNIA = os.path.join(WYNIK_POSTACI, "_ikony_walki")
 BOK = 256
 MARGINES = 0.04
 ZGODA = "Karol 2026-11-27: „Tak, wgraj” (ikony potworów z Blendera do portretów walki)"
@@ -55,6 +53,9 @@ POTWORY = [
     # prosto do ikony/<klucz>.png — bez folderu postaci, stąd None
     ("skarabeusz_kulacz", None, "pustynia"), ("piaskowir", None, "pustynia"), ("skorpion_cierniogon", None, "pustynia"),
     ("kamienny_sfinks", None, "pustynia"), ("straznik_klepsydry", None, "pustynia"),
+    # Góry (23.12.2026): portrety robi swiat/gory_potwory/render.py portrety
+    ("baran_dzwonnik", None, "gory"), ("swistak_skalnik", None, "gory"), ("orzel_wichroskrzydly", None, "gory"),
+    ("yeti_szronobrody", None, "gory"), ("kamienny_pasterz", None, "gory"),
 ]
 
 
@@ -124,10 +125,10 @@ def cmd_obrob(a):
         if getattr(a, "biom", None) and biom != a.biom:
             continue
         cel = os.path.join(KATALOG, klucz + ".png")
-        if postac is None:                      # Pustynia: ikonę już obrobił render.py portrety
+        if postac is None:                      # Pustynia i Góry: ikonę już obrobił render.py portrety
             if not os.path.isfile(cel):
-                raise SystemExit("brak ikony: %s (najpierw: python -B swiat/pustynia_potwory/render.py portrety)" % rel(cel))
-            zrodlo = os.path.join(REPO, "swiat", "pustynia_potwory", "render.py")
+                raise SystemExit("brak ikony: %s (najpierw: python -B swiat/%s_potwory/render.py portrety)" % (rel(cel), biom))
+            zrodlo = os.path.join(REPO, "swiat", biom + "_potwory", "render.py")
         else:
             zrodlo = os.path.join(WYNIK_POSTACI, postac, postac + "_ikona.png")
             if not os.path.isfile(zrodlo):
@@ -251,54 +252,42 @@ def cmd_wgraj(a):
                 return RI.ocen_wyslanie(0, None, "", e, True)
 
         nowe = {}
-        try:
-            for klucz in lista:
-                e = d["ikony"][klucz]
-                plik = os.path.join(REPO, e["plik"])
-                op = e.get("operacja") if e.get("operacja_sha256") == sha(plik) else None
-                if not op:
-                    if e.get("operacja_nieznana") == sha(plik):
-                        print("  %s: poprzednie wysłanie skończyło się niewiadomą — sprawdź w Creator Hub, nie wysyłam "
-                              "drugi raz (usuń pole operacja_nieznana, by wymusić)" % klucz)
-                        continue
-                    os.makedirs(POCZEKALNIA, exist_ok=True)
-                    kopia = os.path.join(POCZEKALNIA, klucz + ".png")
-                    shutil.copyfile(plik, kopia)
-                    try:
-                        etap, op, opis = wyslij(klucz, kopia)
-                    finally:
-                        os.remove(kopia)
-                    if etap != "operacja":
-                        print("  %s: NIE WGRANO (%s: %s)" % (klucz, etap, str(opis)[:200]))
-                        if etap == "nieznane":
-                            e["operacja_nieznana"] = sha(plik)
-                            zapisz(d)
-                        if etap == "nie_wyslano":
-                            raise SystemExit("Studio nie przyjęło pliku z folderu wyników postaci — przerywam.")
-                        continue
-                    e.update({"operacja": op, "operacja_sha256": sha(plik), "wgrano": time.strftime("%Y-%m-%d %H:%M")})
-                    zapisz(d)  # numer operacji zapisany, zanim zaczniemy czekać
-                stan = {"asset": ""}
-                koniec = time.time() + 120
-                while time.time() < koniec:
-                    kod, dane, tekst, _ = chmura("GET", "/assets/v1/operations/%s" % op)
-                    stan = RI.wynik_operacji(dane)
-                    if stan["gotowe"] or stan["blad"]:
-                        break
-                    time.sleep(3)
-                if not stan.get("asset"):
-                    print("  %s: operacja %s jeszcze bez numeru zasobu (%s) — powtórz wgraj później" % (klucz, op, stan.get("blad")))
+        for klucz in lista:
+            e = d["ikony"][klucz]
+            plik = os.path.join(REPO, e["plik"])
+            op = e.get("operacja") if e.get("operacja_sha256") == sha(plik) else None
+            if not op:
+                if e.get("operacja_nieznana") == sha(plik):
+                    print("  %s: poprzednie wysłanie skończyło się niewiadomą — sprawdź w Creator Hub, nie wysyłam "
+                          "drugi raz (usuń pole operacja_nieznana, by wymusić)" % klucz)
                     continue
-                e.update({"decal": str(stan["asset"]), "moderacja_decal": stan.get("moderacja") or "?"})
-                zapisz(d)
-                nowe[klucz] = str(stan["asset"])
-                print("  %s: decal %s (%s)" % (klucz, stan["asset"], stan.get("moderacja")))
-        finally:
-            if os.path.isdir(POCZEKALNIA):
-                try:
-                    os.rmdir(POCZEKALNIA)
-                except OSError:
-                    pass
+                etap, op, opis = wyslij(klucz, plik)
+                if etap != "operacja":
+                    print("  %s: NIE WGRANO (%s: %s)" % (klucz, etap, str(opis)[:200]))
+                    if etap == "nieznane":
+                        e["operacja_nieznana"] = sha(plik)
+                        zapisz(d)
+                    if etap == "nie_wyslano":
+                        raise SystemExit("Studio nie przyjęło pliku. Człowiek musi udostępnić folder %s (Assistant → Settings → "
+                                         "MCP Permissions → Local file access) — przerywam." % rel(KATALOG))
+                    continue
+                e.update({"operacja": op, "operacja_sha256": sha(plik), "wgrano": time.strftime("%Y-%m-%d %H:%M")})
+                zapisz(d)  # numer operacji zapisany, zanim zaczniemy czekać
+            stan = {"asset": ""}
+            koniec = time.time() + 120
+            while time.time() < koniec:
+                kod, dane, tekst, _ = chmura("GET", "/assets/v1/operations/%s" % op)
+                stan = RI.wynik_operacji(dane)
+                if stan["gotowe"] or stan["blad"]:
+                    break
+                time.sleep(3)
+            if not stan.get("asset"):
+                print("  %s: operacja %s jeszcze bez numeru zasobu (%s) — powtórz wgraj później" % (klucz, op, stan.get("blad")))
+                continue
+            e.update({"decal": str(stan["asset"]), "moderacja_decal": stan.get("moderacja") or "?"})
+            zapisz(d)
+            nowe[klucz] = str(stan["asset"])
+            print("  %s: decal %s (%s)" % (klucz, stan["asset"], stan.get("moderacja")))
         # numery obrazów (Decal → Image) dla wszystkich z numerem decal, a bez numeru obrazu
         brak = {k: e["decal"] for k, e in d["ikony"].items() if e.get("decal") and not e.get("obraz")}
         if brak:

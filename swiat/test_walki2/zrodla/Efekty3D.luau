@@ -639,15 +639,15 @@ local function lot(fx, czesci: { { BasePart | CFrame } }, od: Vector3, do_: Vect
 			poLocie = nil
 		end
 	end
+	local obrotLotu = CFrame.lookAt(Vector3.zero, if (cel - od).Magnitude > 1e-3 then cel - od else Vector3.zAxis)
 	local function ustaw(u: number)
 		local p = od:Lerp(cel, u) + Vector3.new(0, luk * 4 * u * (1 - u), 0)
 		local kier = p - poprz
-		local cf
+		-- przy samym celu krok lotu bywa zerowy; lookAt na własny punkt dawał NaN i wbita strzała znikała (23.12.2026)
 		if kier.Magnitude > 1e-3 then
-			cf = CFrame.lookAt(p, p + kier)
-		else
-			cf = CFrame.lookAt(p, cel)
+			obrotLotu = CFrame.lookAt(Vector3.zero, kier)
 		end
+		local cf = obrotLotu + p
 		obr += opcje.wirowanie or 0
 		cf *= CFrame.Angles(0, 0, obr)
 		for _, c in czesci do

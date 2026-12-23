@@ -48,7 +48,7 @@ local NIEZNANY_TXT = Color3.fromHex("8FA9C8")
 local NOSZONY_TXT = Color3.fromHex("B5722E")
 local QUICK = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
-local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE", pustynia = "DESERT" }
+local NAZWY_STOPNI = { start = "STARTER", las = "FOREST", bagno = "SWAMP", dzungla = "JUNGLE", pustynia = "DESERT", gory = "PEAKS" }
 local SLOT_NAZWA = { Weapon = "Weapon", OffHand = "Shield", Helmet = "Helmet", Chest = "Chest", Gloves = "Gloves",
 	Belt = "Belt", Boots = "Boots" }
 local KOLEJNOSC_SLOTOW = { Weapon = 1, OffHand = 2, Helmet = 3, Chest = 4, Gloves = 5, Belt = 6, Boots = 7 }
@@ -58,9 +58,10 @@ local KRAINY_PASKA = {
 	{ id = "dzungla", nazwa = "JUNGLE", czesc = "KrainaDzungla" },
 	-- Karol 18.12 (zadanie: Pustynia — zakładka DESERT w Index, wzór Dżungli; piaskowa zakładka IdxKrainaPiaskowa)
 	{ id = "pustynia", nazwa = "DESERT", czesc = "KrainaPustynia" },
+	{ id = "gory", nazwa = "PEAKS", czesc = "KrainaGory" }, -- 23.12.2026 (Góry w grze)
 	{ id = "unique", nazwa = "UNIQUE", czesc = "KrainaUnique" },
 }
-local KROK_KRAIN = 222 -- odstęp zakładek krain w pasku (212 px zakładka + 10, bez nakładania się wybranej o 8 %; pięć zakładek mieści się obok podpowiedzi)
+local KROK_KRAIN = 222 -- odstęp zakładek krain w pasku (212 px zakładka + 10, bez nakładania się wybranej o 8 %)
 -- Karol 18.12 (zadanie: Index na telefonie): okno ma na Galaxy A06 skalę ok. 0,31, więc na telefonie osobny układ —
 -- napisy ≥ 36 px projektu (≥ 11 px ekranu) o stałym rozmiarze, przyciski ≥ 104 px (≥ 32 px): wysokie zakładki
 -- PETS / ITEMS i krain (bez podpowiedzi „Tap a found piece…”), większy pasek FOUND i X, zestawy w jednej kolumnie
@@ -70,7 +71,7 @@ local T = OknoTelefon.nowy()
 local krokKrain = KROK_KRAIN
 
 local zakladka = "pets"
-local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / pustynia / unique)
+local kraina = "las" -- wybrana zakładka krainy w ITEMS (las / bagno / dzungla / pustynia / gory / unique)
 local danePetow: any = nil
 
 ------------------------------------------------------------------ rama okna i nagłówek
@@ -127,7 +128,8 @@ local pasekKrain = new("Frame", { Name = "RealmTabs", BackgroundTransparency = 1
 local podpis = tresc(pasekKrain, "Tap a found piece to try it on your cat", { Name = "Hint", AnchorPoint = Vector2.new(1, 0.5),
 	Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(math.min(480, WW - 2 * M - (#KRAINY_PASKA - 1) * KROK_KRAIN - 212 - 10), 30),
 	TextXAlignment = Enum.TextXAlignment.Right,
-	TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
+	-- 23.12.2026: przy sześciu zakładkach nie ma już na nią miejsca (musi mieć co najmniej 300 px)
+	Visible = WW - 2 * M - (#KRAINY_PASKA - 1) * KROK_KRAIN - 222 >= 300, TextColor3 = Rama.NIEB_TXT, ZIndex = 4 }, 26)
 local przyciskiKrain: { [string]: any } = {}
 for i, k in ipairs(KRAINY_PASKA) do
 	local cz = I[k.czesc]
@@ -803,7 +805,8 @@ local function ukladTelefonu()
 	telUklad = tel
 	T:przywroc()
 	ustawSloty(tel)
-	krokKrain = if tel then 304 else KROK_KRAIN
+	-- 23.12.2026: sześć krain (z Górami) — na telefonie zakładka 246 px z licznikiem pod nazwą (było 294 px, obok siebie)
+	krokKrain = if tel then 254 else KROK_KRAIN
 	PASEK_W, PASEK_H = if tel then 380 else 306, if tel then 70 else 46
 	if not tel then
 		return
@@ -820,14 +823,14 @@ local function ukladTelefonu()
 	T:ustaw(pasek, { Position = P(1510, 143), Size = UDim2.fromOffset(PASEK_W, PASEK_H), SliceScale = PASEK_H / I.Pasek[3] })
 	T:ustaw(wypelnienie, { SliceScale = (PASEK_H - 6) / I.KrainaLas[3] })
 	T:napis(postep, 38, 36, { Size = UDim2.fromScale(0.9, 0.72) })
-	-- zakładki krain: 294 × 104, nazwa i licznik ≥ 36 px; podpowiedź schowana (brak miejsca w pasku)
+	-- zakładki krain: 246 × 104, nazwa nad licznikiem, oba ≥ 36 px; podpowiedź schowana (brak miejsca w pasku)
 	T:ustaw(pasekKrain, { Size = UDim2.fromOffset(WW - 2 * M, 112) })
 	T:ustaw(podpis, { Visible = false })
 	for _, k in ipairs(KRAINY_PASKA) do
 		local pk = przyciskiKrain[k.id]
-		T:ustaw(pk.b, { Size = UDim2.fromOffset(294, 104), SliceScale = 104 / I[k.czesc][3] })
-		T:napis(pk.t, 38, 36, { Position = UDim2.fromScale(0.07, 0.5), Size = UDim2.fromScale(0.52, 0.6) })
-		T:napis(pk.l, 36, 36, { Position = UDim2.fromScale(0.94, 0.52), Size = UDim2.fromScale(0.36, 0.5) })
+		T:ustaw(pk.b, { Size = UDim2.fromOffset(246, 104), SliceScale = 104 / I[k.czesc][3] })
+		T:napis(pk.t, 38, 36, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromScale(0.86, 0.42), TextXAlignment = Enum.TextXAlignment.Center })
+		T:napis(pk.l, 36, 36, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.7), Size = UDim2.fromScale(0.86, 0.4), TextXAlignment = Enum.TextXAlignment.Center })
 	end
 	T:ustaw(lista, { ScrollBarThickness = 14 })
 end

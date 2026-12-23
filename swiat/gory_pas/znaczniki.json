@@ -1,7 +1,7 @@
 {
- "opis": "Znaczniki Gór-pasa (SZKIC 2, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
+ "opis": "Znaczniki Gór-pasa (od 23.12.2026 mapa gry) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
  "kontener": {
-  "nazwa": "Workspace/GoryPasSzkic",
+  "nazwa": "Workspace/GoryPas",
   "wzor": "swiat = (1100 + u; y; -700 + v), bez obrotu",
   "X0": 1100.0,
   "Z0": -700.0,
@@ -117,8 +117,8 @@
     3836.0
    ],
    "otwarcie_v": [
-    -10,
-    10
+    -6.5,
+    6.5
    ],
    "blokuje": false
   },
@@ -143,8 +143,8 @@
     4256.0
    ],
    "otwarcie_v": [
-    -9,
-    8
+    -6,
+    6
    ],
    "blokuje": false
   },
@@ -221,7 +221,7 @@
    0.0,
    -721.0
   ],
-  "grupa": "Workspace/GoryPasSzkic/Punkty/StanowiskoJajka"
+  "grupa": "Workspace/GoryPas/Punkty/StanowiskoJajka"
  },
  "kamien_powrotu": {
   "punkt": [
@@ -234,7 +234,7 @@
    0.0,
    -678.0
   ],
-  "grupa": "Workspace/GoryPasSzkic/Punkty/KamienPowrotu"
+  "grupa": "Workspace/GoryPas/Punkty/KamienPowrotu"
  },
  "miejsca": [
   {
@@ -335,6 +335,28 @@
      -664.0
     ]
    }
+  },
+  {
+   "id": "przedbramie",
+   "u": [
+    4668.0,
+    4700.0
+   ],
+   "v": [
+    -36,
+    36
+   ],
+   "opis": "za Kręgiem Pasterza, przed Bramą Lodowca",
+   "prostokat_swiat": {
+    "x": [
+     5768.0,
+     5800.0
+    ],
+    "z": [
+     -736.0,
+     -664.0
+    ]
+   }
   }
  ],
  "strefy": [
@@ -359,6 +381,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    3840.0,
+    3896.0,
+    -34,
+    34
+   ],
+   "zachowanie": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
    "trasa": [
     [
      3888.0,
@@ -410,6 +441,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      3888.0,
@@ -540,6 +572,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    3904.0,
+    3960.0,
+    -34,
+    34
+   ],
+   "zachowanie": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
    "trasa": [
     [
      3952.0,
@@ -591,6 +632,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      3952.0,
@@ -721,6 +763,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    3968.0,
+    4024.0,
+    -34,
+    34
+   ],
+   "zachowanie": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
    "trasa": [
     [
      4016.0,
@@ -772,6 +823,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4016.0,
@@ -902,6 +954,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4052.0,
+    4108.0,
+    -34,
+    34
+   ],
+   "zachowanie": "biega od nory do nory, staje słupka i gwiżdże",
    "trasa": [
     [
      4100.0,
@@ -953,6 +1014,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4100.0,
@@ -1083,6 +1145,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4116.0,
+    4172.0,
+    -34,
+    34
+   ],
+   "zachowanie": "biega od nory do nory, staje słupka i gwiżdże",
    "trasa": [
     [
      4164.0,
@@ -1134,6 +1205,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4164.0,
@@ -1264,6 +1336,15 @@
    ],
    "r": 24,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4178.0,
+    4234.0,
+    -34,
+    34
+   ],
+   "zachowanie": "biega od nory do nory, staje słupka i gwiżdże",
    "trasa": [
     [
      4224.0,
@@ -1315,6 +1396,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4224.0,
@@ -1427,7 +1509,7 @@
   {
    "id": "wc1",
    "podbiom": "przelecz",
-   "potwor": "Windcairn",
+   "potwor": "Galewing Eagle",
    "klasa": "Mag",
    "poziomy": [
     77,
@@ -1445,6 +1527,15 @@
    ],
    "r": 24,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4263.0,
+    4319.0,
+    -34,
+    34
+   ],
+   "zachowanie": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
    "trasa": [
     [
      4309.0,
@@ -1496,6 +1587,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4309.0,
@@ -1608,7 +1700,7 @@
   {
    "id": "wc2",
    "podbiom": "przelecz",
-   "potwor": "Windcairn",
+   "potwor": "Galewing Eagle",
    "klasa": "Mag",
    "poziomy": [
     79,
@@ -1626,6 +1718,15 @@
    ],
    "r": 26,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4324.0,
+    4380.0,
+    -34,
+    34
+   ],
+   "zachowanie": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
    "trasa": [
     [
      4372.0,
@@ -1677,6 +1778,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4372.0,
@@ -1789,7 +1891,7 @@
   {
    "id": "wc3",
    "podbiom": "przelecz",
-   "potwor": "Windcairn",
+   "potwor": "Galewing Eagle",
    "klasa": "Mag",
    "poziomy": [
     81,
@@ -1807,6 +1909,15 @@
    ],
    "r": 24,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4386.0,
+    4442.0,
+    -34,
+    34
+   ],
+   "zachowanie": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
    "trasa": [
     [
      4432.0,
@@ -1858,6 +1969,7 @@
    "naraz": 4,
    "max": 5,
    "odrodzenie_s": 12,
+   "odrodzenie_stale": false,
    "wezly": [
     [
      4432.0,
@@ -1988,6 +2100,15 @@
    ],
    "r": 28,
    "y": 0,
+   "wariant": null,
+   "grupa": null,
+   "pole": [
+    4486.0,
+    4542.0,
+    -34,
+    34
+   ],
+   "zachowanie": "powoli obchodzi półkę, zostawia ślady w śniegu",
    "trasa": [
     [
      4536.0,
@@ -2039,6 +2160,7 @@
    "naraz": 1,
    "max": 1,
    "odrodzenie_s": 300,
+   "odrodzenie_stale": true,
    "wezly": [
     [
      4536.0,
@@ -2157,7 +2279,15 @@
    0
   ],
   "y": 0.3,
-  "patrzy": "w stronę wejścia (−u)",
+  "yaw_swiat": 1.5708,
+  "patrzy": "w stronę wejścia (−u, czyli −X świata)",
+  "odrodzenie_s": 120,
+  "odrodzenie_stale": true,
+  "ryk": {
+   "klip": "wiwat",
+   "dl_s": 2.5,
+   "zrodlo": "swiat/gory_potwory/klipy/kamienny_pasterz.py: klip „wiwat” (Pasterz nie ma klipu „ryk”)"
+  },
   "arena": {
    "srodek": [
     4640.0,
@@ -2187,9 +2317,10 @@
    "wys": 3.5,
    "dl": 3.0
   },
-  "Windcairn": {
-   "wys": 5.8,
-   "szer": 3.6
+  "Galewing Eagle": {
+   "wys": 6.6,
+   "szer": 8.0,
+   "dl": 5.2
   },
   "Rimebeard Yeti": {
    "wys": 7.7,
@@ -2201,7 +2332,23 @@
   }
  },
  "zasady": {
-  "plac_walki_r": 12,
+  "walke_zaczyna": "gracz: podpowiedź E w promieniu 8 (na telefonie przycisk); potwór nigdy nie atakuje sam",
+  "smycz": 10,
+  "odstep_min": 20,
+  "blokada_domu": 12,
+  "dom_od_wezlow": [
+   9,
+   20
+  ],
+  "skracanie": "czas = baza / (1 + 0,15 × (gracze w strefie − 1)), najmniej 10 s",
+  "skalowanie": "naraz to liczba przy ok. 8 graczach; mniej graczy → mniej (najmniej połowa), więcej → do max",
+  "predkosc": {
+   "Bellhorn Ram": 6,
+   "Cragtooth Marmot": 8,
+   "Galewing Eagle": 7,
+   "Rimebeard Yeti": 4
+  },
+  "plac_walki_r": 6.5,
   "plac_walki_wys_max": 1.6,
   "sciezka_wolna_y": [
    0.6,
@@ -2210,8 +2357,8 @@
   "sznury_nad_szlakiem_min_y": 12.0
  },
  "brama_lodowca": {
-  "grupa_wrot": "Workspace/GoryPasSzkic/BramaLodowca/Wrota",
-  "grupa_palisady": "Workspace/GoryPasSzkic/BramaLodowca/Palisada",
+  "grupa_wrot": "Workspace/GoryPas/BramaLodowca/Wrota",
+  "grupa_palisady": "Workspace/GoryPas/BramaLodowca/Palisada",
   "u": 4694.0,
   "otwarcie_v": [
    -7,
@@ -2334,57 +2481,360 @@
   }
  ],
  "kolejka": {
-  "grupa_wagonika": "Workspace/GoryPasSzkic/Punkty/Kolejka/Lina",
+  "grupa_wagonika": "Workspace/GoryPas/Punkty/Kolejka/Lina",
   "uwaga": "części „Wagonik*” — w grze ruch po stronie klienta wzdłuż liny"
  },
  "niewidzialne_sciany": "Kulisy/Niewidzialne: |v| = 38 od u 3757 do 4725, koniec zapowiedzi Lodowca (u 4725), brzegi szczeliny (u 4451 i 4461, poza mostem) i boki mostu linowego",
  "mgla": {
   "opis": "bez mgły z części; chłodna mgła lokalna u gracza (skrypt klienta jak w poprzednich krainach)",
+  "prostokat_swiat": {
+   "x": [
+    4856.0,
+    5800.0
+   ],
+   "z": [
+    -760.0,
+    -640.0
+   ]
+  },
   "propozycja": {
    "FogColor": "DDEBFA",
    "FogEnd": 550
   }
  },
- "grupy_stale_wczytane": [
-  "BramaLodowca/Luk",
-  "BramaLodowca/Palisada",
-  "BramaLodowca/Wrota",
-  "Punkty/DrzewoDzwonkow",
-  "Punkty/JaskiniaSopli",
-  "Punkty/KamienPowrotu",
-  "Punkty/Kolejka",
-  "Punkty/KrzywyRog",
-  "Punkty/Przybycie",
-  "Punkty/StanowiskoJajka",
-  "Punkty/WielkiDzwon",
-  "Punkty/Wodospad",
-  "Punkty/ZebataSkala"
- ],
- "grupy_niski_detal": [
-  "Kulisy/Lewa/Gran",
-  "Kulisy/Lewa/O_00",
-  "Kulisy/Lewa/O_01",
-  "Kulisy/Lewa/O_02",
-  "Kulisy/Lewa/O_03",
-  "Kulisy/Lewa/O_04",
-  "Kulisy/Lewa/O_05",
-  "Kulisy/Lewa/O_06",
-  "Kulisy/Lewa/O_07",
-  "Kulisy/Lewa/O_08",
-  "Kulisy/Lewa/O_09",
-  "Kulisy/Lewa/O_10",
-  "Kulisy/Lewa/O_11",
-  "Kulisy/Lewa/O_12",
-  "Kulisy/Lewa/O_13",
-  "Kulisy/Lewa/O_14",
-  "Kulisy/Prawa/Barierka",
-  "Kulisy/Prawa/MorzeChmur",
-  "Kulisy/Prawa/Przelecz",
-  "Kulisy/Prawa/SzczytyWChmurach",
-  "Kulisy/Prawa/Urwisko"
+ "grupy_stale_wczytane": {
+  "ModelStreamingMode": "Persistent",
+  "grupy": [
+   "BramaLodowca/Luk",
+   "BramaLodowca/Palisada",
+   "BramaLodowca/Wrota",
+   "Punkty/DrzewoDzwonkow",
+   "Punkty/JaskiniaSopli",
+   "Punkty/KamienPowrotu",
+   "Punkty/Kolejka",
+   "Punkty/KrzywyRog",
+   "Punkty/Przybycie",
+   "Punkty/StanowiskoJajka",
+   "Punkty/WielkiDzwon",
+   "Punkty/Wodospad",
+   "Punkty/ZebataSkala"
+  ],
+  "dlaczego": "punkty orientacyjne widać z daleka; wrota bramy musi znaleźć skrypt gracza"
+ },
+ "grupy_niski_detal": {
+  "LevelOfDetail": "StreamingMesh",
+  "grupy": [
+   "Kulisy/Lewa/Gran",
+   "Kulisy/Lewa/O_00",
+   "Kulisy/Lewa/O_01",
+   "Kulisy/Lewa/O_02",
+   "Kulisy/Lewa/O_03",
+   "Kulisy/Lewa/O_04",
+   "Kulisy/Lewa/O_05",
+   "Kulisy/Lewa/O_06",
+   "Kulisy/Lewa/O_07",
+   "Kulisy/Lewa/O_08",
+   "Kulisy/Lewa/O_09",
+   "Kulisy/Lewa/O_10",
+   "Kulisy/Lewa/O_11",
+   "Kulisy/Lewa/O_12",
+   "Kulisy/Lewa/O_13",
+   "Kulisy/Lewa/O_14",
+   "Kulisy/Prawa/Barierka",
+   "Kulisy/Prawa/MorzeChmur",
+   "Kulisy/Prawa/Przelecz",
+   "Kulisy/Prawa/SzczytyWChmurach",
+   "Kulisy/Prawa/Urwisko"
+  ],
+  "dlaczego": "kulisy widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
+ },
+ "przelot_kamery": {
+  "kiedy": "pierwsze wejście gracza do Gór (D-077); flaga na gracza; przy kolejnych wejściach brak",
+  "czas_s": 13.4,
+  "ryk_od_s": 10.7,
+  "zatrzymanie_od_s": 10.5,
+  "punkty": [
+   {
+    "t": 0.0,
+    "poz": [
+     3766.0,
+     0,
+     27
+    ],
+    "patrz": [
+     3830.0,
+     0,
+     5
+    ],
+    "pokazuje": "start nad plecami gracza, za bramą Pustyni"
+   },
+   {
+    "t": 1.2,
+    "poz": [
+     3812.0,
+     10,
+     29
+    ],
+    "patrz": [
+     3910.0,
+     0,
+     3
+    ],
+    "pokazuje": "Base Camp: gniazdo jajka, stacja kolejki, Furtka Hali"
+   },
+   {
+    "t": 2.7,
+    "poz": [
+     3886.0,
+     -12,
+     27
+    ],
+    "patrz": [
+     4050.0,
+     2,
+     3
+    ],
+    "pokazuje": "Bell Meadows i Drzewo Dzwonków na tle nieba"
+   },
+   {
+    "t": 4.3,
+    "poz": [
+     4060.0,
+     10,
+     27
+    ],
+    "patrz": [
+     4140.0,
+     0,
+     4
+    ],
+    "pokazuje": "potok z kładką i Whistle Burrows z Zębatą Skałą"
+   },
+   {
+    "t": 6.1,
+    "poz": [
+     4230.0,
+     -8,
+     27
+    ],
+    "patrz": [
+     4320.0,
+     0,
+     4
+    ],
+    "pokazuje": "Skalne Wrota i Windy Pass"
+   },
+   {
+    "t": 8.1,
+    "poz": [
+     4420.0,
+     8,
+     24
+    ],
+    "patrz": [
+     4514.0,
+     -6,
+     7
+    ],
+    "pokazuje": "most linowy i Avalanche Ledge z Jaskinią Sopli"
+   },
+   {
+    "t": 9.6,
+    "poz": [
+     4558.0,
+     0,
+     9
+    ],
+    "patrz": [
+     4634.0,
+     0,
+     10
+    ],
+    "pokazuje": "kamera nurkuje pod chorągiewki Bramy Kopczyków"
+   },
+   {
+    "t": 10.5,
+    "poz": [
+     4592.0,
+     0,
+     9
+    ],
+    "patrz": [
+     4634.0,
+     0,
+     9
+    ],
+    "pokazuje": "Stone Shepherd w kadrze, nad nim Krzywy Róg — zatrzymanie"
+   },
+   {
+    "t": 13.4,
+    "poz": [
+     4592.0,
+     0,
+     9
+    ],
+    "patrz": [
+     4634.0,
+     0,
+     9
+    ],
+    "pokazuje": "Strażnik uderza laską i ryczy, potem cięcie do gracza"
+   }
+  ],
+  "potem": "zaciemnienie 0,5 s i powrót kamery za plecy gracza w punkcie przybycia",
+  "ruch": "krzywa Catmull-Rom jak w lesie (swiat/biom_las/pas/sprawdz_plan.krzywa_kamery)",
+  "streaming": "przed startem serwer prosi o wczytanie okolic u = 3930, 4210, 4460, 4634",
+  "punkty_swiat": [
+   {
+    "t": 0.0,
+    "poz": [
+     4866.0,
+     27,
+     -700.0
+    ],
+    "patrz": [
+     4930.0,
+     5,
+     -700.0
+    ]
+   },
+   {
+    "t": 1.2,
+    "poz": [
+     4912.0,
+     29,
+     -690.0
+    ],
+    "patrz": [
+     5010.0,
+     3,
+     -700.0
+    ]
+   },
+   {
+    "t": 2.7,
+    "poz": [
+     4986.0,
+     27,
+     -712.0
+    ],
+    "patrz": [
+     5150.0,
+     3,
+     -698.0
+    ]
+   },
+   {
+    "t": 4.3,
+    "poz": [
+     5160.0,
+     27,
+     -690.0
+    ],
+    "patrz": [
+     5240.0,
+     4,
+     -700.0
+    ]
+   },
+   {
+    "t": 6.1,
+    "poz": [
+     5330.0,
+     27,
+     -708.0
+    ],
+    "patrz": [
+     5420.0,
+     4,
+     -700.0
+    ]
+   },
+   {
+    "t": 8.1,
+    "poz": [
+     5520.0,
+     24,
+     -692.0
+    ],
+    "patrz": [
+     5614.0,
+     7,
+     -706.0
+    ]
+   },
+   {
+    "t": 9.6,
+    "poz": [
+     5658.0,
+     9,
+     -700.0
+    ],
+    "patrz": [
+     5734.0,
+     10,
+     -700.0
+    ]
+   },
+   {
+    "t": 10.5,
+    "poz": [
+     5692.0,
+     9,
+     -700.0
+    ],
+    "patrz": [
+     5734.0,
+     9,
+     -700.0
+    ]
+   },
+   {
+    "t": 13.4,
+    "poz": [
+     5692.0,
+     9,
+     -700.0
+    ],
+    "patrz": [
+     5734.0,
+     9,
+     -700.0
+    ]
+   }
+  ],
+  "uwaga": "w planie poz/patrz = [u, v, wysokość]; w punkty_swiat = [X, Y, Z]; krzywa: sprawdz_plan.krzywa_kamery"
+ },
+ "punkty_e": [
+  {
+   "grupa": "Punkty/KamienPowrotu",
+   "punkt": [
+    3768.0,
+    0.1,
+    22
+   ],
+   "punkt_swiat": [
+    4868.0,
+    0.1,
+    -678.0
+   ]
+  },
+  {
+   "grupa": "Punkty/StanowiskoJajka",
+   "punkt": [
+    3792.0,
+    0.5,
+    -21
+   ],
+   "punkt_swiat": [
+    4892.0,
+    0.5,
+    -721.0
+   ]
+  }
  ],
  "przycinarka_propozycja_wpisu": {
-  "uwaga": "NIE wpisane do swiat/biomy/wymiary_pasa.json (plik wspólny) — propozycja dla właściciela przycinarki; nie próbowano",
+  "uwaga": "wpisane 23.12.2026 do swiat/biomy/wymiary_pasa.json",
   "id": "gory",
   "plan": "swiat/gory_pas/plan_gor.json",
   "czesci": "swiat/gory_pas/czesci.json",

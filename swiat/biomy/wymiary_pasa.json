@@ -53,9 +53,48 @@
       "wejscie_u": 1874,
       "brama_u": 2814,
       "zostaw": [[1874, 1924], [1944, 2020], [2148, 2232], [2360, 2440], [2568, 2702], [2728, 2796], [2802, 2846]],
-      "pomin_grupy": [],
+      "utnij_od_u": 2816.5,
+      "pomin_grupy": ["ZapowiedzPustyni"],
       "strefy": {"z1": ["z1", "z2", "z3"], "g1": ["g1", "g2", "g3"], "o1": ["o1", "o2", "o3"], "t1": ["t1"]},
-      "opis_odcinkow": "Układ Bagna + 940 (swiat/dzungla_pas): Taras Przybycia, strumyk + pierwsza polana Zwijogonów, Mostek nad Kaskadą + pierwszy kwietnik, bambusowa przesieka + pierwszy gaj Kokosów, omszałe schody + Ruiny Pancernika + Brama Posągów, Krąg Stu Lian, koniec przedbramia z bramą do Pustyni i zapowiedzią Pustyni"
+      "opis_odcinkow": "Układ Bagna + 940 (swiat/dzungla_pas): Taras Przybycia, strumyk + pierwsza polana Zwijogonów, Mostek nad Kaskadą + pierwszy kwietnik, bambusowa przesieka + pierwszy gaj Kokosów, omszałe schody + Ruiny Pancernika + Brama Posągów, Krąg Stu Lian, koniec przedbramia z bramą do Pustyni i zapowiedzią Pustyni (od 16.12.2026 zapowiedź odpada — stoi Pustynia)"
+    },
+    {
+      "id": "pustynia",
+      "plan": "swiat/pustynia_pas/plan_pustyni.json",
+      "czesci": "swiat/pustynia_pas/czesci.json",
+      "znaczniki": "swiat/pustynia_pas/znaczniki.json",
+      "wyj": "swiat/pustynia_pas/krotki",
+      "plik_planu": "plan_pustyni.json",
+      "kotwica_u": 2834,
+      "po_biomie": "dzungla",
+      "wejscie_u": 2814,
+      "brama_u": 3754,
+      "zostaw": [[2814, 2865], [2878, 2960], [3084, 3168], [3300, 3380], [3508, 3642], [3668, 3736], [3742, 3786]],
+      "utnij_od_u": 3756,
+      "utnij_plyte": true,
+      "pomin_grupy": ["ZapowiedzGor"],
+      "styl_wlasny": true,
+      "wstegi": ["Trakt", "Trakt obrzeże", "Trakt płyty", "Koleina"],
+      "strefy": {"sr1": ["sr1", "sr2", "sr3"], "sw1": ["sw1", "sw2", "sw3"], "ts1": ["ts1", "ts2", "ts3"], "t1": ["t1"]},
+      "opis_odcinkow": "Układ Dżungli + 940 (swiat/pustynia_pas, Paweł 16.12.2026: „zacznijmy budowę w Studio”): Oaza Przybycia, Kanał Oazy + pierwsza zagroda Rolling Dunes, Solny Bród + pierwsza panew Whirl Flats, Skalny Łuk + pierwszy kojec Cactus Canyon, Schody Świątyni + Sphinx Ruins + Brama Kotów, Hourglass Ring, koniec przedbramia z bramą do Gór i zapowiedzią Gór (od 23.12.2026 zapowiedź odpada — stoją Góry, a płyta kończy się na murze bramy). Styl własny (Candy Sky w projekcie) — bez styl_lowpoly i styl_candy"
+    },
+    {
+      "id": "gory",
+      "plan": "swiat/gory_pas/plan_gor.json",
+      "czesci": "swiat/gory_pas/czesci.json",
+      "znaczniki": "swiat/gory_pas/znaczniki.json",
+      "wyj": "swiat/gory_pas/krotki",
+      "plik_planu": "plan_gor.json",
+      "kotwica_u": 3774,
+      "po_biomie": "pustynia",
+      "wejscie_u": 3754,
+      "brama_u": 4694,
+      "zostaw": [[3754, 3805], [3818, 3900], [4024, 4108], [4240, 4320], [4448, 4582], [4608, 4676], [4682, 4726]],
+      "pomin_grupy": [],
+      "styl_wlasny": true,
+      "wstegi": ["Szlak", "Szlak obrzeże", "Szlak płyty"],
+      "strefy": {"br1": ["br1", "br2", "br3"], "cm1": ["cm1", "cm2", "cm3"], "wc1": ["wc1", "wc2", "wc3"], "ry1": ["ry1"]},
+      "opis_odcinkow": "Układ Pustyni + 940 (swiat/gory_pas, Paweł 23.12.2026: „wprowadźmy góry”): Base Camp, Furtka Hali + pierwsza zagroda Bell Meadows, potok z kładką + pierwsza zagroda Whistle Burrows, Skalne Wrota + pierwsza zagroda Windy Pass, szczelina z mostem + Avalanche Ledge + Brama Kopczyków, Shepherd's Ring, koniec przedbramia z Bramą Lodowca i zapowiedzią Lodowca. Styl własny"
     }
   ]
 }

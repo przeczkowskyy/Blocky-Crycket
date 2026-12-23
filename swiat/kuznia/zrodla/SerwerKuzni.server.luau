@@ -1542,7 +1542,70 @@ local function bronStartera(gracz, st)
 	return { ok = true, przedmiot = widokEgzemplarza(st, e) }
 end
 
-sygnalSklepu.OnInvoke = function(polecenie, gracz)
+-- skrót testera (23.12.2026, swiat/panel_admina „tester_gor”; uprawnienia sprawdza panel): komplet Epic podanej krainy
+-- dla klasy gracza, od razu założony. Slot z przedmiotem tej krainy (albo dalszej) co najmniej Epic zostaje, więc drugie
+-- użycie niczego nie dubluje; poprzednie przedmioty zostają w plecaku. Przedmiot = najwyższy szczebel Epic w puli slotu.
+local RZADKOSC_TESTERA = "epic"
+
+local function nrNaLiscie(lista, v): number
+	return table.find(lista, v) or 0
+end
+
+local function zestawTestera(gracz, st, kraina)
+	if type(kraina) ~= "string" or D.krainy[kraina] == nil then
+		return { ok = false, powod = "zla_kraina" }
+	end
+	if st.zajety then
+		return { ok = false, powod = "zajety" }
+	end
+	local kolejnosc = D.rzadkosci.kolejnosc
+	local klasa = klasaGracza(gracz)
+	local w = L.kopia(st.dane)
+	local losy = {}
+	for i = 1, 6 + 2 * #D.statystyki do
+		losy[i] = 0.5
+	end
+	local ile = 0
+	for _, slot in D.sloty do
+		local e = if w.zalozone[slot] then L.egzemplarz(w, w.zalozone[slot]) else nil
+		local dobry = e ~= nil and D.przedmioty[e.id].klasa == klasa
+			and nrNaLiscie(D.kolejnoscKrain, e.kraina) >= nrNaLiscie(D.kolejnoscKrain, kraina)
+			and nrNaLiscie(kolejnosc, e.rzadkosc) >= nrNaLiscie(kolejnosc, RZADKOSC_TESTERA)
+		local pid = nil
+		if not dobry then
+			for _, grupa in D.stopnieRzadkosci[RZADKOSC_TESTERA] or {} do
+				local szczeble = L.drabina(D, L.pula(D, klasa, slot, kraina), grupa)
+				if #szczeble > 0 then
+					pid = szczeble[#szczeble][1]
+					break
+				end
+			end
+		end
+		if pid then
+			if #w.egzemplarze >= D.egzemplarzeMaks then
+				return { ok = false, powod = "pelno" }
+			end
+			local rz = L.rzutStatystyk(D, pid, RZADKOSC_TESTERA, kraina, losy)
+			local nowy = { uid = "K" .. tostring(w.nastepny), id = pid, rzadkosc = RZADKOSC_TESTERA, kraina = kraina,
+				kiedy = os.time(), statystyki = rz.statystyki, oceny = rz.oceny, dod = rz.dod, bazy = rz.bazy, rozrzut = rz.rozrzut }
+			w.nastepny += 1
+			table.insert(w.egzemplarze, nowy)
+			w.odkryte[pid] = true
+			w.zalozone[slot] = nowy.uid
+			ile += 1
+		end
+	end
+	if ile > 0 then
+		if not zapisz(gracz, st, w) then
+			return { ok = false, powod = "blad" }
+		end
+		publikujMod(gracz)
+		dolicz("LicznikZestawowTestera")
+	end
+	return { ok = true, ile = ile }
+end
+
+sygnalSklepu.OnInvoke = function(polecenie, gracz, arg)
 	if not graczZ(gracz) then
 		return { ok = false, powod = "zly_gracz" }
 	end
@@ -1553,6 +1616,8 @@ sygnalSklepu.OnInvoke = function(polecenie, gracz)
 	local ok, w = pcall(function()
 		if polecenie == "starter" then
 			return bronStartera(gracz, st)
+		elseif polecenie == "zestaw_testera" then
+			return zestawTestera(gracz, st, arg)
 		end
 		return { ok = false, powod = "nieznane_polecenie" }
 	end)

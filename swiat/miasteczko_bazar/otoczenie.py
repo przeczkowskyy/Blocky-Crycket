@@ -70,9 +70,11 @@ KOLUMNY = (
     (278.0, 1710.0, "91C286"),
     (1710.0, 1968.0, "6E7F63"),       # Bagno (dalekie_tlo: dalsza ziemia)
     (1968.0, 2390.0, "57925F"),       # Dżungla
-    (2390.0, 3818.0, "E8CE95"),       # piasek za Dżunglą (jak grupa Koniec) — w stronę przyszłej Pustyni
-    (3818.0, 5450.0, "E8CE95"),
+    (2390.0, 2780.0, "E8CE95"),       # Pustynia (do muru bramy Gór, X 2776)
+    (2780.0, 3818.0, "D3E3F6"),       # Góry (23.12.2026): morze chmur, niżej niż grunt — kraina stoi nad urwiskiem
+    (3818.0, 5450.0, "D3E3F6"),
 )
+X_CHMUR, Y_CHMUR = 2780.0, -7.6       # od tego X płyty są chmurami: wierzch 0,6 pod morzem chmur mapy (CHMURY_Y = −7)
 
 # --- pierścień gór: elipsa wokół całej mapy
 SRODEK = (1850.0, -700.0)
@@ -92,7 +94,8 @@ PALETY = (   # (do X, cokół, góry, las) — odcinki X jak dalekie tło krain
     (1706.0, "5E9E48", ("5E8F6A", "6E8FA0", "5A7F70"), ("2A5A2B", "30642C", "2F5732")),   # miasto i Las
     (1964.0, "667A50", ("6E8070", "7A8A90", "687A6A"), ("34402E", "3A4632", "3E5734")),   # Bagno
     (2386.0, "3F8F45", ("4F8F6A", "5A9A7A", "4A8070"), ("185E2A", "1E4F2C", "1F6A30")),   # Dżungla
-    (1e9, "D9A85E", ("C08A55", "D9A85E", "B5BDA3"), ("F2CC7E", "E8CE95", "E0BE78")),      # piasek / stoliwa (wydmy)
+    (2780.0, "D9A85E", ("C08A55", "D9A85E", "B5BDA3"), ("F2CC7E", "E8CE95", "E0BE78")),   # piasek / stoliwa (wydmy)
+    (1e9, "8E9AD0", ("9AA2D8", "8C97CC", "A9B4E2"), ("DCE8F8", "C9D9F2", "E6EFFB")),      # Góry: szczyty i chmury u ich stóp
 )
 
 # --- czego nie wolno dotknąć (x0, x1, y0, y1, z0, z1): cudze sceny w Studio (odczyt 3.12.2026) + mapy z tłem
@@ -117,6 +120,11 @@ def mgla(kolor, f):
     a = [int(kolor[i:i + 2], 16) for i in (0, 2, 4)]
     b = [int(MGLA[i:i + 2], 16) for i in (0, 2, 4)]
     return "%02X%02X%02X" % tuple(int(round(x + (y - x) * f)) for x, y in zip(a, b))
+
+
+def wierzch(x0):
+    """Wierzch płyty zaczynającej się na x0: grunt krain albo (od Gór) morze chmur."""
+    return Y_CHMUR if x0 >= X_CHMUR - 1e-6 else Y_WIERZCH
 
 
 def paleta(x):
@@ -174,9 +182,9 @@ def buduj():
     with s.cechy(kolizja=False, cien=False):
         with s.grupa("Ziemia"):
             for x0, x1, z0, z1, kol in plyty():
-                s.blok("Daleka ziemia", ((x0 + x1) / 2.0, Y_WIERZCH - GRUBOSC / 2.0, (z0 + z1) / 2.0),
+                s.blok("Daleka ziemia", ((x0 + x1) / 2.0, wierzch(x0) - GRUBOSC / 2.0, (z0 + z1) / 2.0),
                        (x1 - x0, GRUBOSC, z1 - z0), kol)
-            wx0, wx1, wz0, wz1 = (WYCIECIE[0] - SPOD_ZAPAS, WYCIECIE[1] + SPOD_ZAPAS, WYCIECIE[2] - SPOD_ZAPAS,
+            wx0, wx1, wz0, wz1 = (WYCIECIE[0] - SPOD_ZAPAS, WYCIECIE[1], WYCIECIE[2] - SPOD_ZAPAS,
                                   WYCIECIE[3] + SPOD_ZAPAS)
             for j in range(2):
                 x0 = wx0 + (wx1 - wx0) * j / 2.0
@@ -275,8 +283,8 @@ def kontrola(s, gory, raport):
     wx0, wx1, wz0, wz1 = WYCIECIE
     for c in plyty_:
         b = aabb(c)
-        if abs(b[3] - Y_WIERZCH) > 1e-3:
-            bledy.append("płyta ziemi z wierzchem %.2f (ma być %.2f)" % (b[3], Y_WIERZCH))
+        if abs(b[3] - wierzch(b[0])) > 1e-3:
+            bledy.append("płyta ziemi z wierzchem %.2f (ma być %.2f)" % (b[3], wierzch(b[0])))
         if b[0] < wx1 - 0.01 and b[1] > wx0 + 0.01 and b[4] < wz1 - 0.01 and b[5] > wz0 + 0.01:
             bledy.append("płyta ziemi wchodzi w miasteczko albo linię krain: X %.0f…%.0f Z %.0f…%.0f" % (b[0], b[1], b[4], b[5]))
     # płyty pokrywają cały prostokąt ziemi poza wycięciem (bez szpar): suma pól

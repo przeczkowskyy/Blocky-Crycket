@@ -201,6 +201,21 @@ class TestPakietu(unittest.TestCase):
         for p in ('"nowa_gra"', '"przywroc"', '"kopie"', 'WaitForChild("ZapisAdmina")'):  # od wersji z WaitForChild
             self.assertIn(p, stan)
 
+    def test_skrot_testera(self):
+        """23.12.2026: liczby skrótu w ustawieniach, kopia zapisu przed zmianą, sprzęt z kuźni, akcja tylko dla admina."""
+        t = U["tester_gor"]
+        with open(os.path.join(REPO, "swiat", "gory_pas_gra", "generuj_dane.py"), encoding="utf-8") as f:
+            od = int(re.search(r'"br1": \[(\d+)', f.read()).group(1))
+        self.assertEqual(t["poziom"], od, "poziom testera = wejście w Góry")
+        self.assertIn("PokonalStraznikaPustyni", t["straznicy"])
+        self.assertNotIn("PokonalStraznikaGor", t["straznicy"])
+        serwer = czytaj(PAKIET, "zrodla", "SerwerPanelu.server.luau")
+        self.assertRegex(serwer, r"local ZAPISOWE = \{[^}]*tester_gor = true")
+        stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau")
+        i = stan.index("local function tester(")
+        cialo = stan[i:stan.index("local function zapisAdmina(")]
+        self.assertLess(cialo.index("zapis.odloz("), cialo.index("SetAttribute(A.poziom"), "najpierw kopia, potem zmiana")
+
     def test_serwer_decyduje(self):
         serwer = czytaj(PAKIET, "zrodla", "SerwerPanelu.server.luau")
         i = serwer.index("zdalne.OnServerInvoke")

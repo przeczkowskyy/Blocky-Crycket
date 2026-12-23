@@ -61,6 +61,8 @@ with open(os.path.join(TU, "ustawienia.json"), encoding="utf-8") as _f:
     U = json.load(_f)
 KONTENER = U["kontener"]
 ATRYBUTY = {
+    "TesterPoziom": U["tester_gor"]["poziom"], "TesterRybki": U["tester_gor"]["rybki"],
+    "TesterStraznicy": ",".join(U["tester_gor"]["straznicy"]), "TesterKraina": U["tester_gor"]["kraina_sprzetu"],
     "AtrybutPrzymiarki": U["atrybut_przymiarki"], "LimitZapytanS": U["limit_zapytan_s"],
     "LimitZapisuS": U["limit_zapisu_s"], "MaksPrzymiarki": U["maks_przymiarki"],
     "SlowoPotwierdzenia": U["slowo_potwierdzenia"], "WszyscyWStudio": U["wszyscy_w_studio"],

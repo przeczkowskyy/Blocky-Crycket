@@ -10,6 +10,13 @@
  "limit_zapisu_s": 3,
  "maks_przymiarki": 12,
  "slowo_potwierdzenia": "TAK",
+ "tester_gor": {
+  "opis": "Skrót dla testerów (23.12.2026, Góry): po kopii zapisu postać dostaje poziom wejścia w Góry, Rybki na kuźnię, pokonanych Strażników czterech krain i komplet sprzętu Pustyni dla swojej klasy; Szczyty są od razu w teleporcie. Poprzedni zapis wraca przyciskiem „Przywróć”.",
+  "poziom": 65,
+  "rybki": 250000,
+  "straznicy": ["PokonalStraznikaLasu", "PokonalStraznikaBagna", "PokonalStraznikaDzungli", "PokonalStraznikaPustyni"],
+  "kraina_sprzetu": "pustynia"
+ },
  "tekst_wyjscia": "New game ready. Rejoin to start from the beginning.",
  "tekst_wyjscia_studio": "Panel admina: zapis zmieniony. Zatrzymaj grę (Stop) i włącz Play — zaczniesz od nowa."
 }

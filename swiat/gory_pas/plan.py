@@ -18,7 +18,7 @@ U0 = 3754.0                 # brama do Gór na końcu Pustyni (wejście do krain
 BRAMA_U = U0 + 940.0        # brama do Lodowca
 PRZYBYCIE_U = U0 + 20.0
 X0, Z0 = 1100.0, -700.0     # świat Studio = (X0 + u; y; Z0 + v), jak wszystkie pasy
-KONTENER = "Workspace/GoryPasSzkic"   # NIE „GoryPas”: serwer Pustyni otworzy bramę, gdy zobaczy mapę pod docelową nazwą
+KONTENER = "Workspace/GoryPas"   # od 23.12.2026 mapa gry (Paweł: „wprowadźmy góry”); serwer Pustyni otwiera bramę, gdy ta mapa stoi
 
 # strefy: (id, nazwa w grze, nazwa robocza, o_od, o_do, kolor na planszy) — o = u − U0
 STREFY = [
@@ -31,12 +31,12 @@ STREFY = [
     ("brama", "Gate to the Glacier", "Brama Lodowca", 914, 972, "6CCBFF"),
 ]
 PRZEJSCIA = [
-    ("furtka_hali", "Meadow Gate", "Furtka Hali", 70, 82, [-10, 10], False,
+    ("furtka_hali", "Meadow Gate", "Furtka Hali", 70, 82, [-6.5, 6.5], False,
      "murek z kamieni przez pas i dwa słupy z dzwonkami; nad Szlakiem sznur chorągiewek (wyżej niż 12)"),
     ("potok", "Log Bridge", "Potok z kładką z bali", 274, 294, [-36, 36], False,
      "potok w prawdziwym korycie (dno −0,85 z kolizją, lustro −0,30): wypływa spod lewej ściany, spada z urwiska "
      "w morze chmur; wypukła kładka z bali 11 szer. w osi"),
-    ("skalne_wrota", "Stone Jaws", "Skalne Wrota", 486, 502, [-9, 8], False,
+    ("skalne_wrota", "Stone Jaws", "Skalne Wrota", 486, 502, [-6, 6], False,
      "wachlarze pochylonych płyt łupka zwężają pas do ok. 17–20 st, nad Szlakiem zaklinowany głaz (spód 13 st) — wejście na przełęcz"),
     ("szczelina", "Rope Bridge", "Szczelina z mostem linowym", 694, 710, [-5, 5], True,
      "szczelina 10 st w poprzek pasa (dno w chmurach), most linowy 10 szer. w osi; brzegi szczeliny zamknięte "
@@ -44,6 +44,8 @@ PRZEJSCIA = [
     ("brama_kopczykow", "Cairn Gate", "Brama Kopczyków", 810, 826, [-13, 13], False,
      "dwa olbrzymie kopczyki po bokach Szlaku, między nimi sznur chorągiewek — próg areny Strażnika"),
 ]
+# do jakiej wysokości coś może stać w otwarciu przejścia (kładka i most mają poręcze), reszta otwarć jest pusta
+WYS_W_OTWARCIU = {"potok": 4.8, "szczelina": 4.8}
 # zagrody: (id, strefa, potwór, klasa, poziomy, o środka, v środka, półoś u, półoś v)
 ZAGRODY = [
     ("br1", "hala", "Bellhorn Ram", "Wojownik", [65, 67], 114, -11.5, 20, 12.5),
@@ -52,14 +54,32 @@ ZAGRODY = [
     ("cm1", "nory", "Cragtooth Marmot", "Zwiadowca", [71, 73], 326, 11.5, 20, 12.5),
     ("cm2", "nory", "Cragtooth Marmot", "Zwiadowca", [73, 75], 390, -11.5, 20, 12.5),
     ("cm3", "nory", "Cragtooth Marmot", "Zwiadowca", [75, 77], 452, 11.5, 18, 12.5),
-    ("wc1", "przelecz", "Windcairn", "Mag", [77, 79], 537, 11.5, 18, 12.5),
-    ("wc2", "przelecz", "Windcairn", "Mag", [79, 81], 598, -11.5, 20, 12.5),
-    ("wc3", "przelecz", "Windcairn", "Mag", [81, 83], 660, 11.5, 18, 12.5),
+    ("wc1", "przelecz", "Galewing Eagle", "Mag", [77, 79], 537, 11.5, 18, 12.5),
+    ("wc2", "przelecz", "Galewing Eagle", "Mag", [79, 81], 598, -11.5, 20, 12.5),
+    ("wc3", "przelecz", "Galewing Eagle", "Mag", [81, 83], 660, 11.5, 18, 12.5),
     ("ry1", "polka", "Rimebeard Yeti", "Wojownik/Mag (rzadki)", [84, 84], 760, -8, 22, 12),
 ]
 ROZMIARY = {"Bellhorn Ram": {"wys": 5.2, "dl": 8.0}, "Cragtooth Marmot": {"wys": 3.5, "dl": 3.0},
-            "Windcairn": {"wys": 5.8, "szer": 3.6}, "Rimebeard Yeti": {"wys": 7.7, "szer": 10.7},
+            "Galewing Eagle": {"wys": 6.6, "szer": 8.0, "dl": 5.2}, "Rimebeard Yeti": {"wys": 7.7, "szer": 10.7},
             "Stone Shepherd": {"wys": 16.0, "szer": 17.0}}
+PREDKOSC = {"Bellhorn Ram": 6, "Cragtooth Marmot": 8, "Galewing Eagle": 7, "Rimebeard Yeti": 4}
+ZACHOWANIE = {"hala": "skubie trawę po pętli, dzwoni i odwraca się do gracza w promieniu 18",
+              "nory": "biega od nory do nory, staje słupka i gwiżdże",
+              "przelecz": "przelatuje nisko po pętli, ląduje i stroszy skrzydła",
+              "polka": "powoli obchodzi półkę, zostawia ślady w śniegu"}
+# przelot kamery (D-077): ten sam wzór co w Dżungli i Pustyni (13,4 s, zatrzymanie od 10,5 s, ryk 2,0 s od 10,7 s);
+# Kamienny Pasterz ma 16 st, więc na końcu kamera stoi dalej i wyżej. Punkt: (t, o, v, wys., patrz o, v, wys., co widać)
+PRZELOT = [
+    (0.0, 12, 0, 27, 76, 0, 5, "start nad plecami gracza, za bramą Pustyni"),
+    (1.2, 58, 10, 29, 156, 0, 3, "Base Camp: gniazdo jajka, stacja kolejki, Furtka Hali"),
+    (2.7, 132, -12, 27, 296, 2, 3, "Bell Meadows i Drzewo Dzwonków na tle nieba"),
+    (4.3, 306, 10, 27, 386, 0, 4, "potok z kładką i Whistle Burrows z Zębatą Skałą"),
+    (6.1, 476, -8, 27, 566, 0, 4, "Skalne Wrota i Windy Pass"),
+    (8.1, 666, 8, 24, 760, -6, 7, "most linowy i Avalanche Ledge z Jaskinią Sopli"),
+    (9.6, 804, 0, 9, 880, 0, 10, "kamera nurkuje pod chorągiewki Bramy Kopczyków"),
+    (10.5, 838, 0, 9, 880, 0, 9, "Stone Shepherd w kadrze, nad nim Krzywy Róg — zatrzymanie"),
+    (13.4, 838, 0, 9, 880, 0, 9, "Strażnik uderza laską i ryczy, potem cięcie do gracza"),
+]
 STRAZNIK = {"potwor": "Stone Shepherd", "poziom": 85, "o_miejsca": 880, "o_areny": 886, "r": 26}
 # punkty orientacyjne: (id, nazwa, robocza, o, v, wys, opis)
 LANDMARKI = [
@@ -100,17 +120,20 @@ def petla(oc, vc, a, b, n=8):
 def zbuduj():
     przegrody = [{"id": i, "nazwa": n, "nazwa_robocza": r, "u_od": U0 + a, "u_do": U0 + b, "kolor": k,
                   "strefy": [z[0] for z in ZAGRODY if z[1] == i]} for i, n, r, a, b, k in STREFY]
-    przejscia = [{"id": i, "nazwa": n, "nazwa_robocza": r, "u_od": U0 + a, "u_do": U0 + b, "otwarcie": otw, "blokuje": blok, "opis": op}
-                 for i, n, r, a, b, otw, blok, op in PRZEJSCIA]
+    przejscia = [{"id": i, "nazwa": n, "nazwa_robocza": r, "miedzy": [przegrody[k]["id"], przegrody[k + 1]["id"]], "u_od": U0 + a, "u_do": U0 + b, "otwarcie": otw,
+                  "wys_w_otwarciu": WYS_W_OTWARCIU.get(i, 0), "blokuje": blok, "opis": op}
+                 for k, (i, n, r, a, b, otw, blok, op) in enumerate(PRZEJSCIA)]
     strefy = []
     for i, strefa, potwor, klasa, poz, oc, vc, a, b in ZAGRODY:
         strona = -1 if vc < 0 else 1
         strefy.append({"id": i, "podbiom": strefa, "potwor": potwor, "klasa": klasa, "poziomy": poz,
                        "poziomy_status": "robocze 65–85 z planu krainy; gra i tak nadpisuje poziomy swoimi",
-                       "srodek": [U0 + oc, vc], "polosie": [a, b], "r": max(a, b) + 6, "y": 0,
+                       "srodek": [U0 + oc, vc], "polosie": [a, b], "r": max(a, b) + 6, "y": 0, "wariant": None, "grupa": None,
+                       "pole": [U0 + oc - 28, U0 + oc + 28, -34, 34], "zachowanie": ZACHOWANIE[strefa],
                        "trasa": petla(oc, vc, a, b), "liczba_wezlow": 8,
                        "dom": {"opis": "po stronie ściany / urwiska, poza pętlą", "pts": [[U0 + oc - 8, strona * 31.0], [U0 + oc + 10, strona * 31.5]]},
-                       "naraz": 1 if i == "ry1" else 4, "max": 1 if i == "ry1" else 5, "odrodzenie_s": 300 if i == "ry1" else 12})
+                       "naraz": 1 if i == "ry1" else 4, "max": 1 if i == "ry1" else 5, "odrodzenie_s": 300 if i == "ry1" else 12,
+                       "odrodzenie_stale": i == "ry1"})
     return {
         "opis": "Góry („Whipcream Peaks”) jako odcinek wąskiego pasa — SZKIC 2, PROPOZYCJA (21.12.2026), bez budowy w Studio. "
                 "Szkielet wzdłuż pasa = Pustynia + 940; kompozycja własna: lewa strona rośnie tarasami do Krzywego Rogu, "
@@ -133,20 +156,47 @@ def zbuduj():
              "opis": "mur Pustyni za plecami przybywającego — Góry go nie budują"},
             {"id": "brama_lodowca", "nazwa": "Gate to the Glacier", "u": BRAMA_U, "v": 0, "otwarcie": [-7, 7]},
         ],
-        "strefy_spokoju": [{"id": "oboz", "u": [U0 + 2, U0 + 70], "v": [-36, 36], "opis": "cały Obóz pod Przełęczą"}],
+        "strefy_spokoju": [{"id": "oboz", "u": [U0 + 2, U0 + 70], "v": [-36, 36], "opis": "cały Obóz pod Przełęczą"},
+                           {"id": "przedbramie", "u": [U0 + 914, U0 + 946], "v": [-36, 36], "opis": "za Kręgiem Pasterza, przed Bramą Lodowca"}],
         "punkty_orientacyjne": [{"id": i, "nazwa": n, "nazwa_robocza": r, "u": U0 + o, "v": v, "wys": w, "opis": op}
                                 for i, n, r, o, v, w, op in LANDMARKI],
         "strefy": strefy,
         "straznik": {"potwor": "Stone Shepherd", "poziom": STRAZNIK["poziom"], "miejsce": [U0 + STRAZNIK["o_miejsca"], 0], "y": 0.3,
-                     "patrzy": "w stronę wejścia (−u)", "arena": {"srodek": [U0 + STRAZNIK["o_areny"], 0], "r": STRAZNIK["r"],
+                     "yaw_swiat": 1.5708, "patrzy": "w stronę wejścia (−u, czyli −X świata)", "odrodzenie_s": 120, "odrodzenie_stale": True,
+                     "ryk": {"klip": "wiwat", "dl_s": 2.5, "zrodlo": "swiat/gory_potwory/klipy/kamienny_pasterz.py: klip „wiwat” (Pasterz nie ma klipu „ryk”)"}, "arena": {"srodek": [U0 + STRAZNIK["o_areny"], 0], "r": STRAZNIK["r"],
                      "opis": "jasna posadzka (kontrast ze Strażnikiem) z ciemnym obrzeżem z łupka (wierzch 0,3), dwunastoma promieniami i spiralą, krąg dziesięciu menhirów na r 30, "
                              "trzy kamienne owce, Wielki Dzwon na wieży po lewej, nad wszystkim Krzywy Róg"},
                      "otwiera": "brama_lodowca (osobno dla gracza)"},
         "rozmiary": ROZMIARY, "rozmiary_zrodlo": "szkice modeli swiat/gory_potwory (20.12.2026)",
-        "zasady": {"plac_walki_r": 12, "plac_walki_wys_max": 1.6, "sciezka_wolna_y": [0.6, 7.0], "sznury_nad_szlakiem_min_y": 12.0},
+        "przelot_kamery": {
+            "kiedy": "pierwsze wejście gracza do Gór (D-077); flaga na gracza; przy kolejnych wejściach brak",
+            "czas_s": PRZELOT[-1][0], "ryk_od_s": 10.7, "zatrzymanie_od_s": 10.5,
+            "punkty": [{"t": t, "poz": [U0 + o, v, h], "patrz": [U0 + po, pv, ph], "pokazuje": co} for t, o, v, h, po, pv, ph, co in PRZELOT],
+            "potem": "zaciemnienie 0,5 s i powrót kamery za plecy gracza w punkcie przybycia",
+            "ruch": "krzywa Catmull-Rom jak w lesie (swiat/biom_las/pas/sprawdz_plan.krzywa_kamery)",
+            "streaming": "przed startem serwer prosi o wczytanie okolic u = %d, %d, %d, %d" % (U0 + 176, U0 + 456, U0 + 706, U0 + 880)},
+        "punkty_przybycia": [
+            {"id": "miasteczko", "nazwa": "Krzywe Miasteczko", "swiat_xz": [-63.6, -771.5], "opis": "jak w poprzednich krainach", "od_poczatku": True},
+            {"id": "gory", "nazwa": "Góry — Base Camp", "u": PRZYBYCIE_U, "v": 0, "y": 0, "patrz": [U0 + 66, 0], "kamera_opada_z_wys": 60,
+             "od_poczatku": False, "odblokowanie": "po pokonaniu Hourglass Guardiana"},
+            {"id": "gory_arena", "nazwa": "Góry — przed Kręgiem Pasterza (opcja)", "u": U0 + 818, "v": 0, "y": 0, "patrz": [U0 + 880, 0], "kamera_opada_z_wys": 60,
+             "od_poczatku": False, "odblokowanie": "po pierwszym dojściu do Kręgu"},
+            {"id": "lodowiec", "nazwa": "Lodowiec — przybycie", "u": BRAMA_U + 20, "v": 0, "y": 0, "patrz": [BRAMA_U + 66, 0], "kamera_opada_z_wys": 60,
+             "od_poczatku": False, "odblokowanie": "po pokonaniu Stone Shepherda"}],
+        "kolejne_biomy": [{"id": i, "nazwa": n, "u_od": BRAMA_U + 6 + 940 * k, "u_do": BRAMA_U + 946 + 940 * k,
+                           "swiat_x": [X0 + BRAMA_U + 6 + 940 * k, X0 + BRAMA_U + 946 + 940 * k], "przybycie_u": BRAMA_U + 20 + 940 * k,
+                           "status": "rezerwacja miejsca; długość robocza jak las"}
+                          for k, (i, n) in enumerate([("lodowiec", "Lodowiec"), ("wulkan", "Wulkaniczny"), ("krysztal", "Kryształowy")])],
+        "zasady": {"walke_zaczyna": "gracz: podpowiedź E w promieniu 8 (na telefonie przycisk); potwór nigdy nie atakuje sam",
+                   "smycz": 10, "odstep_min": 20, "blokada_domu": 12, "dom_od_wezlow": [9, 20],
+                   "skracanie": "czas = baza / (1 + 0,15 × (gracze w strefie − 1)), najmniej 10 s",
+                   "skalowanie": "naraz to liczba przy ok. 8 graczach; mniej graczy → mniej (najmniej połowa), więcej → do max",
+                   "predkosc": PREDKOSC,
+                   "plac_walki_r": 6.5,   # walka toczy się na arenie (ArenyWalki/Gory), wokół węzła musi być wolno tylko na przejście potwora
+                    "plac_walki_wys_max": 1.6, "sciezka_wolna_y": [0.6, 7.0], "sznury_nad_szlakiem_min_y": 12.0},
         "os_szlaku": [[U0 + o, v] for o, v in OS_SZLAKU],
         "przycinarka_propozycja_wpisu": {
-            "uwaga": "NIE wpisane do swiat/biomy/wymiary_pasa.json (plik wspólny) — propozycja dla właściciela przycinarki; nie próbowano",
+            "uwaga": "wpisane 23.12.2026 do swiat/biomy/wymiary_pasa.json",
             "id": "gory", "plan": "swiat/gory_pas/plan_gor.json", "czesci": "swiat/gory_pas/czesci.json",
             "znaczniki": "swiat/gory_pas/znaczniki.json", "wyj": "swiat/gory_pas/krotki", "plik_planu": "plan_gor.json",
             "kotwica_u": PRZYBYCIE_U, "po_biomie": "pustynia", "wejscie_u": U0, "brama_u": BRAMA_U,

@@ -34,7 +34,7 @@ from swiat.las_potwory_candy import wdroz as W  # noqa: E402
 
 # orzeł (IDS[2]) zastąpił kopczyk wichrów: D-316 i D-317, Paweł 21.12.2026; model kopczyka zostaje w repo jako archiwum
 IDS = ["baran_dzwonnik", "swistak_skalnik", "orzel_wichroskrzydly", "yeti_szronobrody", "kamienny_pasterz"]
-NAZWY_STREF = {"Windcairn": "Galewing Eagle"}                # szkic pasa (swiat/gory_pas) ma jeszcze starą nazwę strefy Windy Pass
+NAZWY_STREF = {}                                            # 23.12.2026: mapa ma już nazwę „Galewing Eagle”
 PRZESUN_X = 600.0                                              # szkic pasa stoi w Studio o tyle dalej (README pasa)
 WYJ = os.path.join(REPO, "swiat", "postacie", "wynik", "gory_potwory")      # folder zatwierdzony w Studio do wgrywania
 STAN, DANE = os.path.join(TU, "zasoby.json"), os.path.join(TU, "dane")
@@ -313,7 +313,7 @@ def strefy_mapy():
 
     def sw(w):
         return [round(w[0] + PRZESUN_X, 2)] + list(w[1:])
-    kto = {"Bellhorn Ram": IDS[0], "Cragtooth Marmot": IDS[1], "Windcairn": IDS[2], "Rimebeard Yeti": IDS[3]}
+    kto = {"Bellhorn Ram": IDS[0], "Cragtooth Marmot": IDS[1], "Galewing Eagle": IDS[2], "Rimebeard Yeti": IDS[3]}
     strefy = []
     for x in z["strefy"]:
         wz = [sw(w) for w in x["wezly_swiat"]]

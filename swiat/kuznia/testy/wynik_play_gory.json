@@ -1,0 +1,449 @@
+{
+ "czekaj": {
+  "ok": true,
+  "zapis": "wyłączony (próba gry)",
+  "zgodnosc": "ok 486",
+  "klasa": "Warrior",
+  "poziom": 1,
+  "walki": 5,
+  "rybki": 0,
+  "scenka": true,
+  "gracz": "gracz",
+  "rf": "RemoteFunction"
+ },
+ "lup": {
+  "walki": 5,
+  "przed": {
+   "s": 0,
+   "p": 0
+  },
+  "po": {
+   "s": 1,
+   "p": 3
+  }
+ },
+ "przygotuj": {
+  "rybki": 30000,
+  "skladniki": {
+   "pekniety_dzwonek": 21,
+   "odlamek_dzwonu": 63
+  },
+  "poziom": 70
+ },
+ "okno": {
+  "ok": true,
+  "kraina": "gory",
+  "podglad": {
+   "slot": "Helmet",
+   "id": "gory_zwykly_baca_helm",
+   "szczebli": 2,
+   "poziom": 43,
+   "ile": 1,
+   "ikona": "rbxassetid://133010936465290",
+   "nazwa": "Highland Herder Feather Hat",
+   "szczebel": 2,
+   "szansaWyzej": 0
+  },
+  "gory": [
+   {
+    "ikona": "rbxassetid://119662265880543",
+    "id": "pekniety_dzwonek",
+    "nazwa": "Cracked Bell",
+    "ile": 21,
+    "pozycja": 1
+   },
+   {
+    "ikona": "rbxassetid://122291773443367",
+    "id": "odlamek_dzwonu",
+    "nazwa": "Bell Shard",
+    "ile": 63,
+    "pozycja": 5
+   }
+  ],
+  "klasa": "Warrior"
+ },
+ "wykuj": {
+  "ok": true,
+  "przedmiot": {
+   "id": "gory_rzadki_ratownik_helm",
+   "kraina": "gory",
+   "rzadkosc": "rare",
+   "poziom": 45
+  },
+  "piasek": [
+   63,
+   59
+  ],
+  "rybki": [
+   30000,
+   29150
+  ]
+ },
+ "legenda": {
+  "ok": true,
+  "przedmiot": {
+   "id": "gory_legenda_pasterz_helm",
+   "uid": "K2",
+   "rzadkosc": "legendary",
+   "kraina": "gory"
+  },
+  "ziarno": 127,
+  "klasa": "wojownik"
+ },
+ "zaloz": {
+  "ok": true,
+  "uid": "K2",
+  "wczytane": [
+   "96551314385588=Success",
+   "39942327122289=Success",
+   "rkles_main.dds=Success"
+  ],
+  "wzory": [
+   "gracz/gory_legenda_pasterz_helm"
+  ],
+  "siatki": [
+   "Helm",
+   "oslona_RightEar_01",
+   "oslona_RightEar_02",
+   "oslona_RightEar_03",
+   "oslona_RightEar_04",
+   "oslona_RightEar_05",
+   "oslona_RightEar_06",
+   "oslona_RightEar_07",
+   "oslona_RightEar_08",
+   "oslona_RightEar_09",
+   "oslona_RightEar_10",
+   "oslona_RightEar_11",
+   "oslona_RightEar_12",
+   "oslona_RightEar_13",
+   "oslona_RightEar_14",
+   "oslona_RightEar_15",
+   "oslona_RightEar_16",
+   "oslona_RightEar_17",
+   "oslona_RightEar_18",
+   "oslona_LeftEar_01",
+   "oslona_LeftEar_02",
+   "oslona_LeftEar_03",
+   "oslona_LeftEar_04",
+   "oslona_LeftEar_05",
+   "oslona_LeftEar_06",
+   "oslona_LeftEar_07",
+   "oslona_LeftEar_08",
+   "oslona_LeftEar_09",
+   "oslona_LeftEar_10",
+   "oslona_LeftEar_11",
+   "oslona_LeftEar_12",
+   "oslona_LeftEar_13",
+   "oslona_LeftEar_14",
+   "oslona_LeftEar_15",
+   "oslona_LeftEar_16",
+   "oslona_LeftEar_17",
+   "oslona_LeftEar_18"
+  ]
+ },
+ "epik": {
+  "ok": true,
+  "przedmiot": {
+   "id": "gory_epik_dzwonnik_helm",
+   "uid": "K3",
+   "rzadkosc": "epic",
+   "kraina": "gory"
+  },
+  "ziarno": 1,
+  "klasa": "wojownik"
+ },
+ "zaloz_epik": {
+  "ok": true,
+  "uid": "K3",
+  "wczytane": [
+   "88586085435362=Success",
+   "07150478821937=Success"
+  ],
+  "wzory": [
+   "gracz/gory_epik_dzwonnik_helm"
+  ],
+  "siatki": [
+   "Helm",
+   "oslona_RightEar_01",
+   "oslona_RightEar_02",
+   "oslona_RightEar_03",
+   "oslona_RightEar_04",
+   "oslona_RightEar_05",
+   "oslona_RightEar_06",
+   "oslona_RightEar_07",
+   "oslona_RightEar_08",
+   "oslona_RightEar_09",
+   "oslona_RightEar_10",
+   "oslona_RightEar_11",
+   "oslona_RightEar_12",
+   "oslona_RightEar_13",
+   "oslona_RightEar_14",
+   "oslona_RightEar_15",
+   "oslona_RightEar_16",
+   "oslona_RightEar_17",
+   "oslona_RightEar_18",
+   "oslona_LeftEar_01",
+   "oslona_LeftEar_02",
+   "oslona_LeftEar_03",
+   "oslona_LeftEar_04",
+   "oslona_LeftEar_05",
+   "oslona_LeftEar_06",
+   "oslona_LeftEar_07",
+   "oslona_LeftEar_08",
+   "oslona_LeftEar_09",
+   "oslona_LeftEar_10",
+   "oslona_LeftEar_11",
+   "oslona_LeftEar_12",
+   "oslona_LeftEar_13",
+   "oslona_LeftEar_14",
+   "oslona_LeftEar_15",
+   "oslona_LeftEar_16",
+   "oslona_LeftEar_17",
+   "oslona_LeftEar_18"
+  ]
+ },
+ "rzadki": {
+  "ok": true,
+  "przedmiot": {
+   "id": "gory_rzadki_ratownik_helm",
+   "uid": "K4",
+   "rzadkosc": "rare",
+   "kraina": "gory"
+  },
+  "ziarno": 5,
+  "klasa": "wojownik"
+ },
+ "zaloz_rzadki": {
+  "ok": true,
+  "uid": "K4",
+  "wczytane": [
+   "23757843590250=Success",
+   "73795864827896=Success"
+  ],
+  "wzory": [
+   "gracz/gory_rzadki_ratownik_helm"
+  ],
+  "siatki": [
+   "Helm",
+   "oslona_RightEar_01",
+   "oslona_RightEar_02",
+   "oslona_RightEar_03",
+   "oslona_RightEar_04",
+   "oslona_RightEar_05",
+   "oslona_RightEar_06",
+   "oslona_RightEar_07",
+   "oslona_RightEar_08",
+   "oslona_RightEar_09",
+   "oslona_RightEar_10",
+   "oslona_RightEar_11",
+   "oslona_RightEar_12",
+   "oslona_RightEar_13",
+   "oslona_RightEar_14",
+   "oslona_RightEar_15",
+   "oslona_RightEar_16",
+   "oslona_RightEar_17",
+   "oslona_RightEar_18",
+   "oslona_LeftEar_01",
+   "oslona_LeftEar_02",
+   "oslona_LeftEar_03",
+   "oslona_LeftEar_04",
+   "oslona_LeftEar_05",
+   "oslona_LeftEar_06",
+   "oslona_LeftEar_07",
+   "oslona_LeftEar_08",
+   "oslona_LeftEar_09",
+   "oslona_LeftEar_10",
+   "oslona_LeftEar_11",
+   "oslona_LeftEar_12",
+   "oslona_LeftEar_13",
+   "oslona_LeftEar_14",
+   "oslona_LeftEar_15",
+   "oslona_LeftEar_16",
+   "oslona_LeftEar_17",
+   "oslona_LeftEar_18"
+  ]
+ },
+ "zwykly": {
+  "ok": true,
+  "przedmiot": {
+   "id": "gory_zwykly_baca_helm",
+   "uid": "K5",
+   "rzadkosc": "common",
+   "kraina": "gory"
+  },
+  "ziarno": 2,
+  "klasa": "wojownik"
+ },
+ "zaloz_zwykly": {
+  "ok": true,
+  "uid": "K5",
+  "wczytane": [
+   "36921537614979=Success",
+   "13582362929990=Success",
+   "72728694201597=Success",
+   "72728694201597=Success"
+  ],
+  "wzory": [
+   "gracz/gory_zwykly_baca_helm"
+  ],
+  "siatki": [
+   "Helm",
+   "Piorko",
+   "oslona_RightEar_01",
+   "oslona_RightEar_02",
+   "oslona_RightEar_03",
+   "oslona_RightEar_04",
+   "oslona_RightEar_05",
+   "oslona_RightEar_06",
+   "oslona_RightEar_07",
+   "oslona_RightEar_08",
+   "oslona_RightEar_09",
+   "oslona_RightEar_10",
+   "oslona_RightEar_11",
+   "oslona_RightEar_12",
+   "oslona_RightEar_13",
+   "oslona_RightEar_14",
+   "oslona_RightEar_15",
+   "oslona_RightEar_16",
+   "oslona_RightEar_17",
+   "oslona_RightEar_18",
+   "oslona_LeftEar_01",
+   "oslona_LeftEar_02",
+   "oslona_LeftEar_03",
+   "oslona_LeftEar_04",
+   "oslona_LeftEar_05",
+   "oslona_LeftEar_06",
+   "oslona_LeftEar_07",
+   "oslona_LeftEar_08",
+   "oslona_LeftEar_09",
+   "oslona_LeftEar_10",
+   "oslona_LeftEar_11",
+   "oslona_LeftEar_12",
+   "oslona_LeftEar_13",
+   "oslona_LeftEar_14",
+   "oslona_LeftEar_15",
+   "oslona_LeftEar_16",
+   "oslona_LeftEar_17",
+   "oslona_LeftEar_18"
+  ]
+ },
+ "zwykly_reszta": {
+  "uids": [
+   "K6",
+   "K7",
+   "K8",
+   "K9"
+  ]
+ },
+ "zaloz_reszta_": {
+  "wszystkie": [
+   "gory_zwykly_baca_helm",
+   "gory_zwykly_narciarz_buty",
+   "gory_zwykly_narciarz_klata",
+   "gory_zwykly_narciarz_pas",
+   "gory_zwykly_narciarz_rekawice"
+  ],
+  "zalozone": [
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "modele": [
+   "gory_zwykly_narciarz_buty",
+   "gory_zwykly_narciarz_klata",
+   "gory_zwykly_narciarz_pas",
+   "gory_zwykly_narciarz_rekawice"
+  ]
+ },
+ "eq": {
+  "ikonaLegendy": "rbxassetid://132483522130411",
+  "ikony": [
+   "pekniety_dzwonek:gracz.PlayerGui.EquipmentPanel.Panel.BackpackGrid.BagSlot01.Icon",
+   "odlamek_dzwonu:gracz.PlayerGui.EquipmentPanel.Panel.BackpackGrid.BagSlot02.Icon"
+  ],
+  "slotHelm": [
+   "Tlo=rbxassetid://140658192828051",
+   "Sylwetka=rbxassetid://134540149286588"
+  ],
+  "otwarte": true
+ },
+ "konsola_bledy": [],
+ "oceny": [
+  [
+   "P01 start",
+   true,
+   "{\"zgodnosc\": \"ok 486\", \"walki\": 5, \"klasa\": \"Warrior\", \"poziom\": 1}"
+  ],
+  [
+   "P02 łup Gór",
+   true,
+   "{\"walki\": 5, \"przed\": {\"s\": 0, \"p\": 0}, \"po\": {\"s\": 1, \"p\": 3}}"
+  ],
+  [
+   "P03 okno",
+   true,
+   "{\"gory\": [{\"ikona\": \"rbxassetid://119662265880543\", \"id\": \"pekniety_dzwonek\", \"nazwa\": \"Cracked Bell\", \"ile\": 21, \"pozycja\": 1}, {\"ikona\": \"rbxassetid://122291773443367\", \"id\": \"odlamek_dzwonu\", \"nazwa\": \"Bell Shard\", \"ile\": 63, \"pozycja\": 5}], \"podglad\": {\"slot\": \"Helmet\", \"id\": \"gory_zwykly_baca_helm\", \"szczebli\": 2, \"poziom\": 43, \"ile\": 1, \"ikona\": \"rbxassetid://133010936465290\", \"nazwa\": \"Highland Herder Feather Hat\", \"szczebel\": 2, \"szansaWyzej\": 0}}"
+  ],
+  [
+   "P04 wykucie z okna",
+   true,
+   "{\"ok\": true, \"przedmiot\": {\"id\": \"gory_rzadki_ratownik_helm\", \"kraina\": \"gory\", \"rzadkosc\": \"rare\", \"poziom\": 45}, \"piasek\": [63, 59], \"rybki\": [30000, 29150]}"
+  ],
+  [
+   "P05 legenda Gór",
+   true,
+   "{\"ok\": true, \"przedmiot\": {\"id\": \"gory_legenda_pasterz_helm\", \"uid\": \"K2\", \"rzadkosc\": \"legendary\", \"kraina\": \"gory\"}, \"ziarno\": 127, \"klasa\": \"wojownik\"}"
+  ],
+  [
+   "P06 legenda na kocie",
+   true,
+   "{\"ok\": true, \"uid\": \"K2\", \"wczytane\": [\"96551314385588=Success\", \"39942327122289=Success\", \"rkles_main.dds=Success\"], \"wzory\": [\"gracz/gory_legenda_pasterz_helm\"], \"siatki\": [\"Helm\", \"oslona_RightEar_01\", \"oslona_RightEar_02\", \"oslona_RightEar_03\", \"oslona_RightEar_04\", \"oslona_RightEar_05\", \"oslona_RightEar_06\", \"oslona_RightEar_07\", \"oslona_RightEar_08\", \"oslona_RightEar_09\", \"oslona_RightEar_10\", \"oslona_RightEar_11\", \"oslona_RightEar_12\", \"oslona_RightEar_13\", \"oslona_RightEar_14\", \"oslona_RightEar_15\", \"oslona_RightEar_16\", \"oslona_RightEar_17\", \"oslona_RightEar_18\", \"oslona_LeftEar_01\", \"oslona_LeftEar_02\", \"oslona_LeftEar_03\", \"oslona_LeftEar_04\", \"oslona_LeftEar_05\", \"oslona_LeftEar_06\", \"oslona_LeftEar_07\", \"oslona_LeftEar_08\", \"oslona_LeftEar_09\", \"oslona_LeftEar_10\", \"oslona_LeftEar_11\", \"oslona_LeftEar_12\", \"oslona_LeftEar_13\", \"oslona_LeftEar_14\", \"oslona_LeftEar_15\", \"oslona_LeftEar_16\", \"oslona_LeftEar_17\", \"oslona_LeftEar_18\"]}"
+  ],
+  [
+   "P05b epik Gór",
+   true,
+   "{\"ok\": true, \"przedmiot\": {\"id\": \"gory_epik_dzwonnik_helm\", \"uid\": \"K3\", \"rzadkosc\": \"epic\", \"kraina\": \"gory\"}, \"ziarno\": 1, \"klasa\": \"wojownik\"}"
+  ],
+  [
+   "P06b epik na kocie",
+   true,
+   "{\"ok\": true, \"uid\": \"K3\", \"wczytane\": [\"88586085435362=Success\", \"07150478821937=Success\"], \"wzory\": [\"gracz/gory_epik_dzwonnik_helm\"], \"siatki\": [\"Helm\", \"oslona_RightEar_01\", \"oslona_RightEar_02\", \"oslona_RightEar_03\", \"oslona_RightEar_04\", \"oslona_RightEar_05\", \"oslona_RightEar_06\", \"oslona_RightEar_07\", \"oslona_RightEar_08\", \"oslona_RightEar_09\", \"oslona_RightEar_10\", \"oslona_RightEar_11\", \"oslona_RightEar_12\", \"oslona_RightEar_13\", \"oslona_RightEar_14\", \"oslona_RightEar_15\", \"oslona_RightEar_16\", \"oslona_RightEar_17\", \"oslona_RightEar_18\", \"oslona_LeftEar_01\", \"oslona_LeftEar_02\", \"oslona_LeftEar_03\", \"oslona_LeftEar_04\", \"oslona_LeftEar_05\", \"oslona_LeftEar_06\", \"oslona_LeftEar_07\", \"oslona_LeftEar_08\", \"oslona_LeftEar_09\", \"oslona_LeftEar_10\", \"oslona_LeftEar_11\", \"oslona_LeftEar_12\", \"oslona_LeftEar_13\", \"oslona_LeftEar_14\", \"oslona_LeftEar_15\", \"oslona_LeftEar_16\", \"oslona_LeftEar_17\", \"oslona_LeftEar_18\"]}"
+  ],
+  [
+   "P05c rzadki Gór",
+   true,
+   "{\"ok\": true, \"przedmiot\": {\"id\": \"gory_rzadki_ratownik_helm\", \"uid\": \"K4\", \"rzadkosc\": \"rare\", \"kraina\": \"gory\"}, \"ziarno\": 5, \"klasa\": \"wojownik\"}"
+  ],
+  [
+   "P06c rzadki na kocie",
+   true,
+   "{\"ok\": true, \"uid\": \"K4\", \"wczytane\": [\"23757843590250=Success\", \"73795864827896=Success\"], \"wzory\": [\"gracz/gory_rzadki_ratownik_helm\"], \"siatki\": [\"Helm\", \"oslona_RightEar_01\", \"oslona_RightEar_02\", \"oslona_RightEar_03\", \"oslona_RightEar_04\", \"oslona_RightEar_05\", \"oslona_RightEar_06\", \"oslona_RightEar_07\", \"oslona_RightEar_08\", \"oslona_RightEar_09\", \"oslona_RightEar_10\", \"oslona_RightEar_11\", \"oslona_RightEar_12\", \"oslona_RightEar_13\", \"oslona_RightEar_14\", \"oslona_RightEar_15\", \"oslona_RightEar_16\", \"oslona_RightEar_17\", \"oslona_RightEar_18\", \"oslona_LeftEar_01\", \"oslona_LeftEar_02\", \"oslona_LeftEar_03\", \"oslona_LeftEar_04\", \"oslona_LeftEar_05\", \"oslona_LeftEar_06\", \"oslona_LeftEar_07\", \"oslona_LeftEar_08\", \"oslona_LeftEar_09\", \"oslona_LeftEar_10\", \"oslona_LeftEar_11\", \"oslona_LeftEar_12\", \"oslona_LeftEar_13\", \"oslona_LeftEar_14\", \"oslona_LeftEar_15\", \"oslona_LeftEar_16\", \"oslona_LeftEar_17\", \"oslona_LeftEar_18\"]}"
+  ],
+  [
+   "P05d zwykły Gór",
+   true,
+   "{\"ok\": true, \"przedmiot\": {\"id\": \"gory_zwykly_baca_helm\", \"uid\": \"K5\", \"rzadkosc\": \"common\", \"kraina\": \"gory\"}, \"ziarno\": 2, \"klasa\": \"wojownik\"}"
+  ],
+  [
+   "P06d zwykły na kocie",
+   true,
+   "{\"ok\": true, \"uid\": \"K5\", \"wczytane\": [\"36921537614979=Success\", \"13582362929990=Success\", \"72728694201597=Success\", \"72728694201597=Success\"], \"wzory\": [\"gracz/gory_zwykly_baca_helm\"], \"siatki\": [\"Helm\", \"Piorko\", \"oslona_RightEar_01\", \"oslona_RightEar_02\", \"oslona_RightEar_03\", \"oslona_RightEar_04\", \"oslona_RightEar_05\", \"oslona_RightEar_06\", \"oslona_RightEar_07\", \"oslona_RightEar_08\", \"oslona_RightEar_09\", \"oslona_RightEar_10\", \"oslona_RightEar_11\", \"oslona_RightEar_12\", \"oslona_RightEar_13\", \"oslona_RightEar_14\", \"oslona_RightEar_15\", \"oslona_RightEar_16\", \"oslona_RightEar_17\", \"oslona_RightEar_18\", \"oslona_LeftEar_01\", \"oslona_LeftEar_02\", \"oslona_LeftEar_03\", \"oslona_LeftEar_04\", \"oslona_LeftEar_05\", \"oslona_LeftEar_06\", \"oslona_LeftEar_07\", \"oslona_LeftEar_08\", \"oslona_LeftEar_09\", \"oslona_LeftEar_10\", \"oslona_LeftEar_11\", \"oslona_LeftEar_12\", \"oslona_LeftEar_13\", \"oslona_LeftEar_14\", \"oslona_LeftEar_15\", \"oslona_LeftEar_16\", \"oslona_LeftEar_17\", \"oslona_LeftEar_18\"]}"
+  ],
+  [
+   "P06e zwykły — cały zestaw na kocie",
+   true,
+   "{\"uids\": [\"K6\", \"K7\", \"K8\", \"K9\"], \"wynik\": {\"wszystkie\": [\"gory_zwykly_baca_helm\", \"gory_zwykly_narciarz_buty\", \"gory_zwykly_narciarz_klata\", \"gory_zwykly_narciarz_pas\", \"gory_zwykly_narciarz_rekawice\"], \"zalozone\": [\"ok\", \"ok\", \"ok\", \"ok\"], \"modele\": [\"gory_zwykly_narciarz_buty\", \"gory_zwykly_narciarz_klata\", \"gory_zwykly_narciarz_pas\", \"gory_zwykly_narciarz_rekawice\"]}}"
+  ],
+  [
+   "P07 EQ i ikony",
+   true,
+   "{\"ikonaLegendy\": \"rbxassetid://132483522130411\", \"ikony\": [\"pekniety_dzwonek:gracz.PlayerGui.EquipmentPanel.Panel.BackpackGrid.BagSlot01.Icon\", \"odlamek_dzwonu:gracz.PlayerGui.EquipmentPanel.Panel.BackpackGrid.BagSlot02.Icon\"], \"slotHelm\": [\"Tlo=rbxassetid://140658192828051\", \"Sylwetka=rbxassetid://134540149286588\"], \"otwarte\": true}"
+  ],
+  [
+   "P08 konsola",
+   true,
+   ""
+  ]
+ ]
+}

@@ -17,7 +17,7 @@ kot gracza podchodzi i go podnosi, idzie do bramy, wbija klucz w kłódkę i prz
 Klucz jest tylko w scenie (sesja 30.11: „klucz nie trafia do gracza”) — do ekwipunku nic nie przybywa.
 Położeń nie ma w kodzie: brama z mapy w Workspace, przedbramie, zapora i prostokąt krainy z modułu DanePasa kontenera
 gry krainy. Bramę otwiera strażnik POPRZEDNIEJ krainy: Strażnik Gaju → brama Bagna (kłódka-żaba), Strażnik Topieli →
-brama Dżungli (kłódka z wężem), Wąż Stu Lian → brama Pustyni (arkusza jeszcze nie ma — kłódka z klocków).
+brama Dżungli (kłódka z wężem), Wąż Stu Lian → brama Pustyni i Strażnik Klepsydry → brama Gór (kłódki z klocków).
 """
 import argparse
 import hashlib
@@ -50,6 +50,13 @@ USTAWIENIA = {
          # arkusza Pustyni nie ma; klucz ma model (klucz_pustynia, 17.12: słońce z klepsydrą), kłódka i łańcuch jeszcze z klocków
          "modele": {"kontener": "KluczeBram", "klucz": "klucz_pustynia", "klodka": "klodka_pustynia",
                     "ogniwo": "ogniwo_pustynia", "skala_klucza": 0.8, "skala_klodki": 1.2, "skala_ogniwa": 1.15}},
+        # 23.12.2026 (Góry w grze): brama na końcu Pustyni. Modeli (klucz-dzwonek, kłódka) jeszcze nie ma —
+        # scenka rysuje je z klocków, jak kłódkę Pustyni; po dodaniu do KluczeBram podmienią się same
+        {"id": "gory", "gra": "PustyniaPasGra", "atrybut": "PokonalStraznikaPustyni", "nazwa": "Peaks Gate",
+         "przelot": "gory", "klucz_tekst": "PEAK KEY!", "akcent": "DING-DONG!", "kolor_akcentu": "9FD4FF",
+         "czastki": "F2F8FF",
+         "modele": {"kontener": "KluczeBram", "klucz": "klucz_gory", "klodka": "klodka_gory",
+                    "ogniwo": "ogniwo_gory", "skala_klucza": 0.8, "skala_klodki": 1.2, "skala_ogniwa": 1.15}},
     ],
     "teksty": {"klucz": "A KEY!", "otwarte": "OPEN!"},
     "dymek": {"obraz": "rbxassetid://105383434661458", "kolor": "E8452C", "proporcje": 1.3154},
@@ -83,6 +90,7 @@ USTAWIENIA = {
         "fanfara": {"id": 9045751375, "glosnosc": 0.5},
         "akcent_bagno": {"id": 93573204965127, "poczatek": 15.042, "koniec": 15.4167, "glosnosc": 0.8, "tempo": 0.7},
         "akcent_dzungla": {"id": 93573204965127, "poczatek": 48.6075, "koniec": 49.7927, "glosnosc": 0.7, "tempo": 1.3},
+        "akcent_gory": {"id": 93573204965127, "poczatek": 21.3673, "koniec": 23.047, "glosnosc": 0.7, "tempo": 0.8},
         "akcent_pustynia": {"id": 93573204965127, "poczatek": 29.676, "koniec": 31.2, "glosnosc": 0.6, "tempo": 1.2},
     },
 }

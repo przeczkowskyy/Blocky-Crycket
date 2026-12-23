@@ -6,7 +6,7 @@
     python -B swiat/gory_pas/generuj.py --wyj X.json # części do innego pliku
     python -B swiat/gory_pas/generuj.py --bez-swiatla --wyj X.json   # kolory projektu (bez dosycenia pod światło gry) — do renderów
 
-Kontener w Studio (kiedyś): Workspace/GoryPasSzkic. Układ pasa jak wszystkie krainy: świat = (1100 + u; y; −700 + v);
+Kontener w Studio (kiedyś): Workspace/GoryPas. Układ pasa jak wszystkie krainy: świat = (1100 + u; y; −700 + v);
 Góry zajmują u 3757…4726 (za bramą do Gór Pustyni-pasa, u 3754) — szkielet Pustyni przesunięty o +940.
 Wynik deterministyczny (ziarno 21).
 
@@ -135,7 +135,7 @@ def znaczniki(s, K, plik, statystyka):
     m = {x["id"]: x for x in P["miejsca"]}
     pr, st_ = m["przybycie"], P["straznik"]
     d = {
-        "opis": "Znaczniki Gór-pasa (SZKIC 2, PROPOZYCJA) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, "
+        "opis": "Znaczniki Gór-pasa (od 23.12.2026 mapa gry) dla następnych etapów: potwory, teleport, przelot, brama do Lodowca, "
                 "mgła, streaming. Generuje swiat/gory_pas/generuj.py z swiat/gory_pas/plan.py. Punkty w UKŁADZIE PASA [u, y, v]; "
                 "pola *_swiat = świat Studio [X, Y, Z]. Szkielet = Pustynia + 940. Potworów nie ma w częściach.",
         "kontener": {"nazwa": KONTENER, "wzor": "swiat = (%g + u; y; %g + v), bez obrotu" % (X0, Z0), "X0": X0, "Z0": Z0, "obrot_y": 0},
@@ -171,9 +171,22 @@ def znaczniki(s, K, plik, statystyka):
         "niewidzialne_sciany": "Kulisy/Niewidzialne: |v| = 38 od u 3757 do 4725, koniec zapowiedzi Lodowca (u 4725), brzegi szczeliny "
                                "(u 4451 i 4461, poza mostem) i boki mostu linowego",
         "mgla": {"opis": "bez mgły z części; chłodna mgła lokalna u gracza (skrypt klienta jak w poprzednich krainach)",
+                 "prostokat_swiat": {"x": [X0 + U0 + 2, X0 + plan_gor.BRAMA_U + 6], "z": [Z0 - 60, Z0 + 60]},
                  "propozycja": {"FogColor": "DDEBFA", "FogEnd": 550}},
-        "grupy_stale_wczytane": sorted({"/".join(g.split("/")[:2]) for g in grupy if g.startswith(("Punkty/", "BramaLodowca/"))}),
-        "grupy_niski_detal": sorted({"/".join(g.split("/")[:3]) for g in grupy if g.startswith(("Kulisy/Lewa/", "Kulisy/Prawa/"))}),
+        "grupy_stale_wczytane": {"ModelStreamingMode": "Persistent",
+                                 "grupy": sorted({"/".join(g.split("/")[:2]) for g in grupy if g.startswith(("Punkty/", "BramaLodowca/"))}),
+                                 "dlaczego": "punkty orientacyjne widać z daleka; wrota bramy musi znaleźć skrypt gracza"},
+        "grupy_niski_detal": {"LevelOfDetail": "StreamingMesh",
+                              "grupy": sorted({"/".join(g.split("/")[:3]) for g in grupy if g.startswith(("Kulisy/Lewa/", "Kulisy/Prawa/"))}),
+                              "dlaczego": "kulisy widać z daleka jako uproszczoną bryłę poza promieniem streamingu"},
+        "przelot_kamery": dict(P["przelot_kamery"], punkty_swiat=[
+            {"t": p["t"], "poz": sw(p["poz"][0], p["poz"][2], p["poz"][1]), "patrz": sw(p["patrz"][0], p["patrz"][2], p["patrz"][1])}
+            for p in P["przelot_kamery"]["punkty"]],
+            uwaga="w planie poz/patrz = [u, v, wysokość]; w punkty_swiat = [X, Y, Z]; krzywa: sprawdz_plan.krzywa_kamery"),
+        "punkty_e": [{"grupa": "Punkty/KamienPowrotu", "punkt": [m["kamien_powrotu"]["u"], 0.1, m["kamien_powrotu"]["v"]],
+                      "punkt_swiat": sw(m["kamien_powrotu"]["u"], 0.1, m["kamien_powrotu"]["v"])},
+                     {"grupa": "Punkty/StanowiskoJajka", "punkt": [m["jajko"]["u"], 0.5, m["jajko"]["v"]],
+                      "punkt_swiat": sw(m["jajko"]["u"], 0.5, m["jajko"]["v"])}],
         "przycinarka_propozycja_wpisu": P["przycinarka_propozycja_wpisu"],
         "statystyka": statystyka,
     }
@@ -217,7 +230,7 @@ def generuj(ziarno=21):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Generator Gór-pasa (Workspace/GoryPasSzkic) — szkic offline")
+    ap = argparse.ArgumentParser(description="Generator Gór-pasa (Workspace/GoryPas) — szkic offline")
     ap.add_argument("--ziarno", type=int, default=21)
     ap.add_argument("--wyj", default=os.path.join(TU, "czesci.json"))
     ap.add_argument("--bez-swiatla", action="store_true", help="zostaw kolory projektu (do renderów w Blenderze); wymaga --wyj")

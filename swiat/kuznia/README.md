@@ -64,7 +64,7 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
     wykucia od ostatniego Legendary albo Unique (zeruje go każde z nich). Wykucie nr i (1 = pierwsze po ostatnim)
     ma Legendary = baza (z premią drzewka) + max(0, i − 60) × 2 pkt % (61. → 4%, 62. → 6% … od 109. Legendary albo
     Unique pewne); punkty idą z Common, potem Rare, potem Epic. Unique zawsze 0,5%, bez litości. Liczy to tylko
-    `L.plan` (rzut serwera); okno pokazuje szanse bez litości, a od D-327 także pasek postępu „GUARANTEED LEGENDARY n / 108”
+    `L.plan` (rzut serwera); okno pokazuje szanse bez litości, a od D-327 także pasek postępu „GUARANTEED LEGENDARY n / 109” (z pełnym heksem LUCKY FORGE 108)
     (`stan` → `litosc = { ile, prog }`). Ochrona Epica nakłada się po litości. Test `test_4k`, symulacja `symulacja_d309.py` (40 000 graczy,
     20.12): do Legendary albo Unique średnio 32,8 wykucia, 90% graczy do 68, najdłużej 86 (dawniej 33,2 / 76 / 342);
     do samego Legendary średnio 39,4, 90% do 72, najdłużej 266 — Unique po drodze zeruje licznik (dawniej 39,9 / 92 / 427).

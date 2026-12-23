@@ -41,6 +41,7 @@ Dane.Krainy = {
 	{ id = "dzungla", nazwa = "JUNGLE", kolor = Color3.fromRGB(255, 160, 70) },
 	-- Karol 17.12 (zadanie: kuźnia Pustyni — D-299): czwarta kraina, przedmioty Lv 31–40
 	{ id = "pustynia", nazwa = "DESERT", kolor = Color3.fromRGB(240, 196, 92) },
+	{ id = "gory", nazwa = "PEAKS", kolor = Color3.fromRGB(110, 190, 255) }, -- 23.12.2026: Góry otwarte (Paweł)
 }
 Dane.KrainaPoId = {} :: { [string]: any }
 Dane.NrKrainy = {} :: { [string]: number }
@@ -78,6 +79,12 @@ Dane.Skladniki = {
 	{ id = "kolec_kwiatogona", nazwa = "Cactus Stinger", kraina = "pustynia", ranga = "zwykly", ikona = "KuzniaSklKolec" },
 	{ id = "was_sfinksa", nazwa = "Sphinx Whisker", kraina = "pustynia", ranga = "rzadki", ikona = "KuzniaSklWas" },
 	{ id = "piasek_klepsydry", nazwa = "Hourglass Sand", kraina = "pustynia", ranga = "straznik", ikona = "KuzniaSklPiasekKlepsydry" },
+	-- Góry (23.12.2026; ikony: swiat/kuznia/ikony_skladnikow_gor.json, wgrane 22.12)
+	{ id = "pekniety_dzwonek", nazwa = "Cracked Bell", kraina = "gory", ranga = "zwykly", ikona = "KuzniaSklDzwonek" },
+	{ id = "krysztalowy_zab", nazwa = "Crystal Tooth", kraina = "gory", ranga = "zwykly", ikona = "KuzniaSklZabKrysztal" },
+	{ id = "oszronione_pioro", nazwa = "Frosted Feather", kraina = "gory", ranga = "zwykly", ikona = "KuzniaSklPioroSzron" },
+	{ id = "kosmyk_yeti", nazwa = "Yeti Tuft", kraina = "gory", ranga = "rzadki", ikona = "KuzniaSklKosmykYeti" },
+	{ id = "odlamek_dzwonu", nazwa = "Bell Shard", kraina = "gory", ranga = "straznik", ikona = "KuzniaSklOdlamekDzwonu" },
 }
 Dane.SkladnikPoId = {} :: { [string]: any }
 local pozycjaWKrainie: { [string]: number } = {}

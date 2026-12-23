@@ -18,7 +18,7 @@
   "niewidzialna_sciana_v": 34.0,
   "zakres_czesci_u": [
    1256.0,
-   1706.0
+   1703.78
   ],
   "zakres_czesci_v": [
    -84.0,
@@ -417,7 +417,7 @@
    "v": 0.0,
    "y": 0,
    "patrz": [
-    1740.0,
+    1720.88,
     0.0
    ],
    "kamera_opada_z_wys": 60,
@@ -1575,7 +1575,6 @@
    "Kulisy/Prawa/O_12",
    "Kulisy/Prawa/O_13",
    "Kulisy/Prawa/O_14",
-   "Kulisy/Prawa/O_15",
    "Tlo/Lewa/O_00",
    "Tlo/Lewa/O_01",
    "Tlo/Lewa/O_02",
@@ -1603,7 +1602,7 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 6260,
+  "czesci": 6053,
   "uwaga": "mapa przycięta przez swiat/biomy/przycinarka.py (D-096) — liczby na odcinek: projekt"
  },
  "wymiary": {
@@ -1647,7 +1646,7 @@
    ]
   ],
   "uwagi": [
-   "dalsze biomy bez map: po 420 st każdy, pierwszy (gory) od u 1680.0",
+   "dalsze biomy bez map: po 420 st każdy, pierwszy (lodowiec) od u 2100.0",
    "sr1: max 5 → 4 (pętla 120.1 st)",
    "sw1: max 5 → 4 (pętla 120.1 st)",
    "przelot: tor 851 → 368 st, lot 10.5 → 7.1 s, całość 10.0 s",

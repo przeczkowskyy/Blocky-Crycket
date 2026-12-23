@@ -196,14 +196,15 @@ def wstega_krotka(c, P):
     return n
 
 
-def utnij_za(d, u_kon, zostaw_grupy=("BramaPustyni",)):
+def utnij_za(d, u_kon, zostaw_grupy=("BramaPustyni", "BramaGor"), plyta=False):
     """Kraina kończy się na u_kon (mur jej bramy): części za nim znikają, długie pasy osiowe są ucinane równo z murem.
-    Zostaje sama brama i płyta z kolizją. (Paweł 16.12.2026: liście i liany Dżungli stały w Oazie Pustyni.)"""
+    Zostaje sama brama i płyta z kolizją (plyta=True: płyta też kończy się na murze — następna kraina ma tam swoją i dwa
+    grunty na jednej wysokości migotałyby; Góry 23.12.2026). (Paweł 16.12.2026: liście i liany Dżungli stały w Oazie Pustyni.)"""
     wyn = dict(d, czesci=[])
     for c in d["czesci"]:
         g = d["grupy"][c[1]].split("/", 2)[-1]
         lo, hi = aabb(c)
-        if c[14] == "Płyta" or g.split("/")[0] in zostaw_grupy or hi[0] - X0 <= u_kon:
+        if (c[14] == "Płyta" and not (plyta and hi[0] - X0 > u_kon)) or g.split("/")[0] in zostaw_grupy or hi[0] - X0 <= u_kon:
             wyn["czesci"].append(c)
         elif hi[0] - lo[0] > 10 and osiowa(c) and lo[0] - X0 < u_kon - 1.0:
             n = list(c)
@@ -597,7 +598,7 @@ def zasady(dane, P, b, uwagi):
     o = P.biomy[b["id"]]
     s = min(o.f, P.h_nowe / P.h_dawne)
     if "plac_walki_r" in z:
-        z["plac_walki_r"] = round(12 * s, 1)
+        z["plac_walki_r"] = round(z["plac_walki_r"] * s, 1)      # 12 w krainach do Pustyni; Góry mniej (walka na arenie)
     if "dom_od_wezlow" in z:
         z["dom_od_wezlow"] = [round(z["dom_od_wezlow"][0] * s, 1), z["dom_od_wezlow"][1]]
     uwagi.append("zasady: plac walki r %.1f, domy %.1f–%s st od węzłów (ściśnięcie %.3f)"
@@ -717,7 +718,7 @@ def wszystko(W=None, styl=True):
         d = _json(b["czesci"])
         zn = _json(b["znaczniki"])
         if b.get("utnij_od_u"):
-            d = utnij_za(d, float(b["utnij_od_u"]))
+            d = utnij_za(d, float(b["utnij_od_u"]), plyta=bool(b.get("utnij_plyte")))
         pl, uw = plan_krotki(plan, P, b, W)
         cz, licz = czesci_krotkie(d, P, b.get("pomin_grupy", []), tuple(b.get("wstegi", ())))
         licz["odsuniete"], licz["usuniete_rzeczy"], licz["usuniete_bryly"] = popraw_rzeczy(cz, pl, P, b)
@@ -818,15 +819,19 @@ def main():
     ap = argparse.ArgumentParser(description="Krótkie mapy biomów z długich projektów (D-096)")
     ap.add_argument("--sprawdz", action="store_true")
     ap.add_argument("--podglad", default="")
+    ap.add_argument("--tylko", default="", help="zapisz (albo sprawdź) pliki tylko tej krainy; reszta jest liczona, ale nietknięta")
     a = ap.parse_args()
     W = _json(PLIK_WYMIAROW)
     P, pliki, raport = wszystko(W)
+    if a.tylko:
+        wyj = {b["id"]: b["wyj"] for b in W["biomy"]}[a.tylko]
+        pliki = {k: t for k, t in pliki.items() if os.path.dirname(os.path.relpath(k, REPO)).replace(os.sep, "/") == wyj}
     if a.sprawdz:
         zle = []
         for sciezka, t in pliki.items():
             try:
                 with open(sciezka, encoding="utf-8", newline="") as f:
-                    if f.read() != t:
+                    if f.read().replace("\r\n", "\n") != t:      # git na Windows zapisuje CRLF — to nie jest zmiana mapy
                         zle.append(os.path.relpath(sciezka, REPO))
             except OSError:
                 zle.append(os.path.relpath(sciezka, REPO))

@@ -11,7 +11,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "6eca8d3f73f5",
+	skrot = "fcc07dc5158b",
 	mapa = {
 		nazwa = "PustyniaPas",
 		zrodlo = "znaczniki",
@@ -21,7 +21,7 @@ return {
 		grupaPalisady = "BramaGor/Palisada",
 		zapowiedz = "ZapowiedzGor",
 	},
-	wejscie = { x1 = 2356, x2 = 2816, z1 = -760, z2 = -640 },
+	wejscie = { x1 = 2356, x2 = 2813.78, z1 = -760, z2 = -640 },
 	przybycie = { punkt = { 2374, 0, -700 }, patrz = { 2400.88, 0, -700 }, wysokosc = 3.2 },
 	przedBrama = { punkt = { 2764, 0, -700 }, patrz = { 2774, 0, -700 } },
 	zaBrama = { punkt = { 2786, 0, -700 }, patrz = { 2814, 0, -700 } },
@@ -39,7 +39,7 @@ return {
 		sciana = { srodek = { 2844, 20, -700 }, rozmiar = { 2, 40, 72 } },
 	},
 	tabliczka = { punkt = { 2792, 0, -700 }, tekst = "PEAKS — COMING SOON", podpis = "the next biome starts here" },
-	ratunek = { x1 = 2354, x2 = 2956, z1 = -900, z2 = -500, yMin = -30 },
+	ratunek = { x1 = 2354, x2 = 2953.78, z1 = -900, z2 = -500, yMin = -30 },
 	mgla = {
 		x1 = 2354,
 		x2 = 2780,

@@ -49,7 +49,7 @@ def czytaj(*czesci):
 # ============================================================================================== 1. dane
 class TestDane(unittest.TestCase):
     def test_1a_cztery_biomy_w_kolejnosci_pasa(self):
-        self.assertEqual([b["id"] for b in D["biomy"]], ["las", "bagno", "dzungla", "pustynia"])  # Karol 18.12: Pustynia
+        self.assertEqual([b["id"] for b in D["biomy"]], ["las", "bagno", "dzungla", "pustynia", "gory"])  # Karol 18.12: Pustynia; 23.12: Góry
         x = [b["prostokat"]["x1"] for b in D["biomy"]]
         self.assertEqual(x, sorted(x))
         for a, b in zip(D["biomy"], D["biomy"][1:]):
@@ -81,7 +81,7 @@ class TestDane(unittest.TestCase):
         self.assertTrue(ok, "zrodla/DaneCutscenki.luau nieaktualny — uruchom dane.py")
         T = DN.tabela_luau(czytaj("swiat", "cutscenka_biomu", "zrodla", "DaneCutscenki.luau"))
         self.assertEqual(T["skrot"], D["skrot"])
-        self.assertEqual(len(T["biomy"]), 4)  # Karol 18.12: + Pustynia
+        self.assertEqual(len(T["biomy"]), 5)  # Karol 18.12: + Pustynia; 23.12: + Góry
         for t, b in zip(T["biomy"], D["biomy"]):
             self.assertEqual(len(t["trasa"]["poz"]), 3 * b["trasa"]["n"])
             self.assertEqual(len(t["trasa"]["patrz"]), 3 * b["trasa"]["n"])

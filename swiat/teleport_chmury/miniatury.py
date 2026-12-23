@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Miniatury krain na makiecie Teleportu w stylu „kreskówka low poly” (D-171, Karol podpisał 28.11.2026).
 
-Las, Bagno, Dżungla i Pustynia (od 18.12.2026): proste bryły (ostrosłupy ze świerków z czterech CornerWedgePart jak w podglądzie Pawła
+Las, Bagno, Dżungla, Pustynia (od 18.12.2026) i Góry (od 23.12.2026): proste bryły (ostrosłupy ze świerków z czterech CornerWedgePart jak w podglądzie Pawła
 tools/studio/las_lowpoly_podglad.luau), czyste kolory, nasze tekstury Lp (las, miasto) i LpB (bagno, dżungla) półprzezroczyste na
 kolorze części oraz ciemny kontur z geometrii — nie Highlight (silnik rysuje naraz najwyżej 31, a gra ma już ponad 30).
 
@@ -471,7 +471,57 @@ def akcent_pustynia(z, g, b, nach):
     p.kula("Kość — główka", 0.9, (2.3, 0.4, 5.25), "FFF6E0", kontur=False)
 
 
-NAKLADKI = {"las": akcent_las, "bagno": akcent_bagno, "dzungla": akcent_dzungla, "pustynia": akcent_pustynia}
+# ---------------------------------------------------------------------------------------------------- gory
+# 23.12.2026 (Góry w grze): miniatura w tym samym stylu co Pustynia — bez tekstur, kolory z mapy Whipcream Peaks (fioletowy
+# granit, bita śmietana na szczytach, zielona hala, lodowy błękit). Wszystko poza drogą (|z| ≥ 4), z dala od figurek.
+def _szczyt_gor(p, x, zz, szer, wys, ry=0, smiet=0.42):
+    p.piramida("Szczyt", szer, wys, (x, 0, zz), "7468C8", ry=ry)
+    w = szer * smiet
+    y = wys * (1 - smiet) + 0.35
+    p.piramida("Szczyt — śmietana", w * 1.12, wys * smiet + 0.2, (x, y, zz), "F7F9FF", ry=ry)
+
+
+def _swierk_gor(p, x, zz, sk=1.0):
+    p.walec("Pień świerka", 1.2 * sk, 0.7 * sk, (x, 0.6 * sk, zz), "8A5A3C", kontur=False)
+    for i, (w, h, y) in enumerate(((3.2, 2.4, 0.9), (2.5, 2.1, 2.3), (1.7, 1.9, 3.6))):
+        p.piramida("Świerk", w * sk, h * sk, (x, y * sk, zz), "2F9E6B" if i % 2 else "38B27A", ry=20 * i)
+    p.piramida("Świerk — śnieg", 0.9 * sk, 0.9 * sk, (x, 4.75 * sk, zz), "F7F9FF", ry=10)
+
+
+def _dzwonnica(p, x, zz):
+    f = _ramka(p.b, x, zz, 0)
+    for sx in (-2.0, 2.0):
+        p.blok("Dzwonnica — słup", (0.8, 6.4, 0.8), (sx, 3.2, 0), "8A5A3C", baza=f)
+    p.blok("Dzwonnica — belka", (5.6, 0.8, 1.0), (0, 6.6, 0), "8A5A3C", baza=f)
+    p.blok("Dzwonnica — śnieg", (5.8, 0.4, 1.3), (0, 7.2, 0), "F7F9FF", baza=f, kontur=False)
+    p.walec("Dzwon", 1.6, 2.2, (0, 4.7, 0), "E9B44C", baza=f)
+    p.kula("Dzwon — czub", 2.0, (0, 5.4, 0), "E9B44C", baza=f)
+    p.walec("Dzwon — obrzeże", 0.5, 2.8, (0, 3.9, 0), "C98B3C", baza=f)
+    p.kula("Dzwon — serce", 0.8, (0, 3.5, 0), "7A4B2A", baza=f, kontur=False)
+
+
+def akcent_gory(z, g, b, nach):
+    p = Pedzel(z, g, b, nach)
+    _szczyt_gor(p, -6.6, -8.0, 9.6, 10.6, 10)
+    _szczyt_gor(p, -12.4, -9.6, 5.0, 6.2, -14)
+    _szczyt_gor(p, 2.6, -9.2, 7.0, 7.4, 28)
+    _dzwonnica(p, 11.0, -7.4)
+    for x, zz, sk in ((-12.2, 6.4, 1.0), (-9.6, 9.4, 0.8), (12.6, 7.6, 1.0), (9.8, 9.8, 0.75), (6.8, -5.6, 0.7), (-1.6, -5.6, 0.6)):
+        _swierk_gor(p, x, zz, sk)
+    # zamarznięty stawek z mostkiem kry, zaspy i granitowe głazy ze śniegiem
+    p.plaski("Brzeg stawku", 8.4, 0.3, (-3.0, 0.15, 7.6), "F7F9FF")
+    p.plaski("Lodowy stawek", 6.6, 0.34, (-3.0, 0.17, 7.6), "8FD8FF")
+    p.plaski("Lodowy stawek — blask", 3.4, 0.36, (-3.6, 0.18, 7.9), "C9EEFF")
+    for x, zz, d in ((3.6, 8.6, 5.6), (13.0, 11.0, 4.4), (-13.0, 11.0, 4.4)):
+        p.kula("Zaspa", d, (x, -d * 0.24, zz), "F1F5FF")
+    for x, zz, r, ry in ((4.0, 5.2, (2.0, 1.5, 1.8), 25), (-6.8, 5.4, (1.6, 1.2, 1.5), -20), (13.0, 4.4, (1.8, 1.3, 1.6), 35)):
+        p.blok("Głaz granitu", r, (x, r[1] / 2 - 0.1, zz), "8B86B5", (0, ry, 0))
+        p.blok("Głaz granitu — śnieg", (r[0] * 0.8, 0.35, r[2] * 0.8), (x, r[1] + 0.02, zz), "F7F9FF", (0, ry, 0), kontur=False)
+    for x, zz, c in ((-9.0, 5.0, "F2C46B"), (8.4, 5.0, "F08ABC"), (0.8, 5.0, "7EC8FF"), (6.4, 11.0, "F2C46B")):
+        p.kula("Dzwonek górski", 0.8, (x, 0.45, zz), c, kontur=False)
+
+
+NAKLADKI = {"las": akcent_las, "bagno": akcent_bagno, "dzungla": akcent_dzungla, "pustynia": akcent_pustynia, "gory": akcent_gory}
 
 # tekstury płytek (grunt, droga, boki podłoża): kod, ściana, studów, przezroczystość
 TEKSTURY_PLYTEK = {

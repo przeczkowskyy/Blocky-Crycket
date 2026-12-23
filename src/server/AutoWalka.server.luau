@@ -43,7 +43,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local WYGRANYCH_DO_AUTO = 0
 local PAKIET = "autowalka"
 -- Karol 18.12 (zadanie: otwarcie Pustyni, D-302): PustyniaPasGra — ten sam kod potworów co trzy krainy wyżej
-local KRAINY = { LasPasGra = true, BagnoPasGra = true, DzunglaPasGra = true, PustyniaPasGra = true, LasPotwory = true }
+local KRAINY = { LasPasGra = true, BagnoPasGra = true, DzunglaPasGra = true, PustyniaPasGra = true, GoryPasGra = true, LasPotwory = true }
 local POWODY_KLIENTA = { gracz = true, brak_celu = true, nowe_gatunki = true, pelny_plecak = true }
 local ODSTEP_PROSB = 0.4
 local BEZ_STANU_S = 15

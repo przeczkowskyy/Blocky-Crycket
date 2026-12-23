@@ -9,6 +9,18 @@
 ]]
 return {
 	{
+		id = "2026-12-23-peaks",
+		tytul = "THE PEAKS",
+		data = "Dec 23",
+		punkty = {
+			"New land behind the Desert gate: the Peaks",
+			"New monsters and the Stone Shepherd",
+			"Peak Egg with five new pets",
+			"New items, jewelry and forge materials",
+			"New level up show, clearer signs and messages",
+		},
+	},
+	{
 		id = "2026-12-20-options",
 		tytul = "OPTIONS & AUTO-SELL",
 		data = "Dec 20",

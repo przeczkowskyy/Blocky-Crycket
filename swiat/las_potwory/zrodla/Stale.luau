@@ -163,6 +163,7 @@ S.PROG_KRAIN = {
 	BagnoPasGra = { poziom = 20, pokonany = "PokonalStraznikaBagna" },
 	DzunglaPasGra = { poziom = 40, pokonany = "PokonalStraznikaDzungli" },
 	PustyniaPasGra = { poziom = 55, pokonany = "PokonalStraznikaPustyni" },
+	GoryPasGra = { poziom = 75, pokonany = "PokonalStraznikaGor" }, -- 23.12.2026: Strażnik LV 85 (ta sama różnica co w Pustyni)
 }
 S.PROG_PODPOWIEDZ = "Reach LV %d"
 S.PROG_KOMUNIKAT = "Reach level %d to fight the Guardian — you are level %d"
