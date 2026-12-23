@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T04:58:57+01:00",
+ "aktualizacja": "2026-12-23T04:59:44+01:00",
  "prace": [
   {
    "id": "efekty-bagno",
    "tytul": "Efekty umiejetnosci Bagna wedlug arkuszy",
    "stan": "w_toku",
-   "etap": "Siedem efektow gotowych, filmy z Play",
+   "etap": "Druga tura filmow: krytyki i uniki",
    "start": "2026-12-23T04:13:12+01:00",
    "koniec_szacowany": "2026-12-23T08:13:12+01:00",
-   "aktualizacja": "2026-12-23T04:55:10+01:00",
+   "aktualizacja": "2026-12-23T04:59:41+01:00",
    "obszary": [
     "model:rechotek",
     "model:bulgotnik",
@@ -39,6 +39,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-bagno",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-23T04:59:44+01:00",
+   "koniec_szacowany": "2026-12-23T05:09:44+01:00",
+   "aktualizacja": "2026-12-23T04:59:44+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
