@@ -87,6 +87,11 @@ KOD = {
                         'return H:JSONEncode({ gotowy = pa:GetAttribute("KlientPaneluGotowy"), '
                         'przycisk = gui ~= nil and gui:FindFirstChild("Otworz") ~= nil })'),
     "pytaj": H + ZD + 'task.wait(0.25) return H:JSONEncode(z:InvokeServer("%s", %s))',
+    # Karol 23.12 (zadanie: regresja): cały katalog przekroczył limit odpowiedzi narzędzia (ok. 100 tys. znaków), więc
+    # wracają tylko pola, których używa próba (ikona = czy jest)
+    "katalog": H + ZD + ('task.wait(0.25) local w = z:InvokeServer("katalog") local l = {} for i, p in w.przedmioty or {} do '
+                         'l[i] = { id = p.id, slot = p.slot, rzadkosc = p.rzadkosc, zrodlo = p.zrodlo, ikona = p.ikona ~= nil and p.ikona ~= "" } end '
+                         'return H:JSONEncode({ ok = w.ok, przedmioty = l })'),
     "hak": H + HK + 'return H:JSONEncode(hk:Invoke("%s", %s))',
     # kot gracza w świecie (lokalny model klienta KotRasySwiatClient)
     "kot": H + ('local p = game:GetService("Players").LocalPlayer local f = workspace:FindFirstChild("KotyRasSwiatLokalne") '
@@ -224,7 +229,7 @@ def main():
             kl = czekaj_na(lambda: (lambda w: w if w.get("gotowy") and w.get("przycisk") else None)(js(KOD["klient"], "Client")),
                            30, 0.5) or {}
             st = pytaj("stan")
-            kat = pytaj("katalog")
+            kat = js(KOD["katalog"], "Client")
             n = len(kat.get("przedmioty") or [])
             sloty = {}
             for p in kat.get("przedmioty") or []:
