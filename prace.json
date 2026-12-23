@@ -2,25 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T09:08:16+01:00",
+ "aktualizacja": "2026-12-23T09:09:56+01:00",
  "prace": [
-  {
-   "id": "efekty-gory",
-   "tytul": "Efekty umiejetnosci Gor: Orzel i Pasterz",
-   "stan": "w_toku",
-   "etap": "Orzel i Pasterz: wdrozenie do Studio i film",
-   "start": "2026-12-23T08:32:14+01:00",
-   "koniec_szacowany": "2026-12-23T11:30:00+01:00",
-   "aktualizacja": "2026-12-23T08:53:53+01:00",
-   "obszary": [
-    "model:orzel_wichroskrzydly",
-    "model:kamienny_pasterz",
-    "swiat/test_walki2/zrodla/ScenkaOrzel.luau",
-    "swiat/test_walki2/zrodla/ScenkaPasterz.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "efekty-gory-1",
    "tytul": "Efekty umiejetnosci Gor: baran, swistak, yeti",
