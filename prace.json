@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T01:09:41+01:00",
+ "aktualizacja": "2026-12-23T01:15:23+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -30,6 +30,24 @@
    "obszary": [
     "swiat/test_walki2/testy/podglad_*.py",
     "swiat/test_walki2/testy/walka_bez_studia.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "szyldy-paski-kody",
+   "tytul": "Szyldy nad domkami, paski zycia i napisy w walce, pasek litosci w kuzni, CODES w sklepie",
+   "stan": "w_toku",
+   "start": "2026-12-23T01:15:23+01:00",
+   "koniec_szacowany": "2026-12-23T04:15:23+01:00",
+   "aktualizacja": "2026-12-23T01:15:23+01:00",
+   "obszary": [
+    "src/client/SklepRobuxClient.client.luau",
+    "src/client/OknoKuzniClient.client.luau",
+    "src/client/SzyldyMiastaClient.client.luau",
+    "swiat/test_walki2/zrodla/CandyWalki.luau",
+    "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
+    "swiat/kuznia"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
