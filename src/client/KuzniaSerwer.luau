@@ -233,7 +233,8 @@ function K.stan(): any
 		stanEq.zmieniono()
 	end
 	return { ok = true, katalog = katalog, skladniki = skladniki, przedmioty = przedmioty, rybki = w.rybki, tokeny = w.tokeny,
-		koszty = w.koszty, zalozone = w.zalozone, szanse = szanseOkna(w.szanse), poziom = w.poziom }
+		koszty = w.koszty, zalozone = w.zalozone, szanse = szanseOkna(w.szanse), poziom = w.poziom,
+		litosc = w.litosc } -- pasek do Legendary (Paweł 23.12.2026)
 end
 
 -- Cena wykucia w Rybkach dla wsadu (Paweł 14.12.2026, playtest #31: „u kowala nie pokazuje rybek […] ile trzeba za
@@ -306,7 +307,7 @@ function K.podglad(rodzaj: string, wsad: { [string]: number }): any
 	end
 	return { ok = true, szanse = szanseOkna(w.szanse), podglad = pg, podglady = lista, kraina = w.kraina,
 		koszt = w.koszt, szansaWyzej = w.szansaWyzej, gwarancja = w.gwarancja,
-		premiaSkladnikow = w.premiaSkladnikow } -- D-323: punkty Legendary za rzadkie składniki i Strażnika
+		premiaSkladnikow = w.premiaSkladnikow, premiaLegendary = w.premiaLegendary } -- D-323: punkty Legendary za rzadkie składniki i Strażnika
 end
 
 function K.wykuj(rodzaj: string, wsad: { [string]: number }): any

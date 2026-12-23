@@ -282,16 +282,45 @@ def premia_skladnikow(D, kraina, wsad):
     return min(suma, P["maks"])
 
 
+def premia_ilosci(D, wsad):
+    """Paweł 23.12.2026: punkty procentowe za każdą sztukę wsadu ponad D.szanse.ilosc.od — {rzadkość: punkty} albo None."""
+    P = D["szanse"].get("ilosc")
+    if P is None or not isinstance(wsad, dict):
+        return None
+    razem = 0
+    for S in D["skladniki"]:
+        n = wsad.get(S["id"])
+        if _liczba(n) and n >= 1:
+            razem = razem + n
+    ponad = razem - P["od"]
+    if ponad <= 0:
+        return None
+    return {r: ponad * v for r, v in P["naSztuke"].items()}
+
+
 def premia_razem(D, premia, kraina, wsad):
-    """Premia z drzewka + premia za składniki: {rzadkość: punkty} albo None, gdy obu brak."""
+    """Premia z drzewka + premia za liczbę i rangę składników: {rzadkość: punkty} albo None, gdy wszystkich brak."""
     pkt = premia_skladnikow(D, kraina, wsad)
-    if pkt <= 0:
+    il = premia_ilosci(D, wsad)
+    if pkt <= 0 and il is None:
         return premia
     w = dict(premia) if isinstance(premia, dict) else {}
-    r = D["szanse"]["skladniki"]["rzadkosc"]
-    p = w.get(r)
-    w[r] = (p if _liczba(p) and p > 0 else 0) + pkt
+
+    def dodaj(r, ile):
+        p = w.get(r)
+        w[r] = (p if _liczba(p) and p > 0 else 0) + ile
+    if pkt > 0:
+        dodaj(D["szanse"]["skladniki"]["rzadkosc"], pkt)
+    for r in D["rzadkosci"]["kolejnosc"]:
+        if il is not None and r in il:
+            dodaj(r, il[r])
     return w
+
+
+def premia_legendary(D, kraina, wsad):
+    """Ile punktów Legendary daje sam wsad (ranga + liczba składników) — napis „LEGENDARY +x%!” w oknie."""
+    il = premia_ilosci(D, wsad)
+    return premia_skladnikow(D, kraina, wsad) + (il.get(D["szanse"]["skladniki"]["rzadkosc"], 0) if il else 0)
 
 
 def szansa_wyzej(D, razem):
@@ -604,7 +633,7 @@ def ocena(D, dane, kraina, wsad, premia=None):
     gw = gwarancja(D, dane)
     w = {"kraina": k, "skladnik": S["id"], "pozycja": S["pozycja"], "razem": razem,
          "szansaWyzej": szansa_wyzej(D, razem), "koszt": D["koszty"]["wykucie"][k],
-         "premiaSkladnikow": premia_skladnikow(D, k, wsad),
+         "premiaSkladnikow": premia_skladnikow(D, k, wsad), "premiaLegendary": premia_legendary(D, k, wsad),
          "szanse": szanse_z_gwarancja(D, szanse_stale(D, premia_razem(D, premia, k, wsad)), gw)}
     if gw is not None:
         w["gwarancja"] = gw

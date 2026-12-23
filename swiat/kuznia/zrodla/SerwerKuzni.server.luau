@@ -567,9 +567,20 @@ local function widok(gracz, st)
 	for k, v in D.krainy do
 		krainy[k] = v.nr
 	end
+	-- Paweł 23.12.2026: okno pokazuje litość z D-309 jako pasek { ile = wykucia bez Legendary, prog = które wykucie jest
+	-- pewne }. Pewne = punkty litości zabrały wszystko niższym rzadkościom (zostaje Legendary i Unique, oba zerują licznik).
+	local litosc = nil
+	local Li = D.ochrona.litosc
+	if Li and Li.naWykucie > 0 then
+		local baza, nizsze = L.szanseStale(D, premiaDrzewka(gracz)), 0
+		for _, r in Li.zabiera do
+			nizsze += baza[r] or 0
+		end
+		litosc = { ile = st.dane.bezLegendy or 0, prog = Li.od + math.ceil(nizsze / Li.naWykucie - 1e-6) }
+	end
 	local G = D.granice
 	return {
-		ok = true, klasa = gracz:GetAttribute(S.atrybutKlasy), klasaKatalogu = klasa,
+		ok = true, litosc = litosc, klasa = gracz:GetAttribute(S.atrybutKlasy), klasaKatalogu = klasa,
 		rybki = liczbaAtrybutu(gracz, S.atrybutZlota, 0), tokeny = tokeny(gracz, st),
 		katalog = katalog, skladniki = skladniki,
 		granice = { min = G.min, max = G.max, sloty = G.sloty, stos = G.stos },
@@ -1059,7 +1070,7 @@ local function prosba(gracz, akcja, a, b, c)
 		local sz = okragle(o.szanse)
 		local w = { ok = true, kraina = o.kraina, koszt = o.koszt, szanse = sz, unique = sz.unique, gwarancja = o.gwarancja,
 			skladnik = o.skladnik, pozycja = o.pozycja, razem = o.razem, szansaWyzej = o.szansaWyzej,
-			premiaSkladnikow = o.premiaSkladnikow } -- D-323: punkty Legendary za rzadkie składniki i Strażnika
+			premiaSkladnikow = o.premiaSkladnikow, premiaLegendary = o.premiaLegendary } -- D-323: punkty Legendary za rzadkie składniki i Strażnika
 		-- D-283: podgląd przedmiotu dla okna (slot opcjonalny; zły slot = bez podglądu, nie odmowa)
 		if napisOk(c, 16) and table.find(D.sloty, c) then
 			local klasa, poziom = klasaGracza(gracz), liczbaAtrybutu(gracz, S.atrybutPoziomu, 1)

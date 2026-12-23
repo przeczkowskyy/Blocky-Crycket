@@ -39,6 +39,7 @@ local STAT_ID: { [string]: string } = { STR = "Strength", CON = "Constitution", 
 local new, Icons = L.new, L.Icons
 local KZ = Kit.Kuznia
 local SRODEK = Vector2.new(0.5, 0.5)
+local KOLEJ_RZ = { common = 1, rare = 2, epic = 3, legendary = 4, unique = 5 }
 local GRANAT = Rama.GRANAT
 local NIEB = Rama.NIEB_TXT
 local BIALY = Color3.new(1, 1, 1)
@@ -285,7 +286,8 @@ function M.zbuduj(ctx: any): any
 			end
 			n += 1
 			local egz = egzemplarzeSztuki(s.id)
-			local b = new("TextButton", { Name = s.id, Text = "", AutoButtonColor = false, BackgroundTransparency = 1, LayoutOrder = idx, ZIndex = 5 }, lista)
+			local b = new("TextButton", { Name = s.id, Text = "", AutoButtonColor = false, BackgroundTransparency = 1,
+				LayoutOrder = (KOLEJ_RZ[s.rzadkosc] or 0) * 1000 + idx, ZIndex = 5 }, lista) -- Paweł 23.12: od Common do Unique
 			local f = L.ramkaPrzedmiotu(b, s.rzadkosc, Color3.new(), Ikony.Przedmioty[s.id], { Size = UDim2.fromScale(1, 1), ZIndex = 5 })
 			-- Karol 18.12 (zadanie: Biżuteria na telefonie): na telefonie napisy kafla stałym rozmiarem (≥ 11 px ekranu)
 			local function naTel(l: TextLabel, px: number, w: number, h: number)

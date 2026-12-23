@@ -95,6 +95,9 @@ function B.zeStanu(w: any): boolean
 	end
 	zapamietajZalozone(w.zalozone)
 	gotowe = true
+	if Stan.ulozBizuterie() then -- Paweł 23.12.2026: od Common do Unique
+		zmiana = true
+	end
 	if zmiana then
 		Stan.zmieniono()
 	end
@@ -141,6 +144,8 @@ local function sprawdz()
 	trwa = false
 	if cofnij then
 		B.odswiez() -- odmowa: EQ wraca do stanu serwera
+	elseif Stan.ulozBizuterie() then -- po zdjęciu albo przełożeniu sztuka wraca na miejsce swojej rzadkości
+		Stan.zmieniono()
 	end
 end
 

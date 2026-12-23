@@ -266,6 +266,11 @@ def podstawa():
     if not (0 <= U["szanse"]["drzewko"]["maks"] <= 100):
         raise BladDanych("szanse.drzewko.maks 0..100")
     # Paweł 22.12.2026 (D-323): premia Legendary za lepsze składniki — punkty ≥ 0 dla każdej rangi, maks 0..100
+    IL = U["szanse"]["ilosc"]   # Paweł 23.12.2026: procenty rosną z liczbą składników
+    if not (IL["od"] >= 0) or not IL["naSztuke"] or any(
+            r not in U["rzadkosci"]["kolejnosc"][1:] or v < 0 or v * (U["granice"]["max"] - IL["od"]) > U["szanse"]["drzewko"]["maks"]
+            for r, v in IL["naSztuke"].items()):
+        raise BladDanych("szanse.ilosc: od ≥ 0, naSztuke ≥ 0 dla rzadkości wyższych od pierwszej, przy pełnym wsadzie najwyżej drzewko.maks")
     SK = U["szanse"]["skladniki"]
     if SK["rzadkosc"] not in U["rzadkosci"]["kolejnosc"][1:] or sorted(SK["naSztuke"]) != ["rzadki", "straznik", "zwykly"] or \
             any(v < 0 for v in SK["naSztuke"].values()) or not (0 <= SK["maks"] <= 100):
@@ -327,6 +332,7 @@ def podstawa():
     }
     D["szanse"] = {"stale": {r: U["szanse"]["stale"][r] for r in R["kolejnosc"]},
                    "drzewko": {k: v for k, v in U["szanse"]["drzewko"].items() if not k.startswith("_")},
+                   "ilosc": {k: v for k, v in U["szanse"]["ilosc"].items() if not k.startswith("_")},
                    "skladniki": {k: v for k, v in U["szanse"]["skladniki"].items() if not k.startswith("_")}}
     D["stopnieRzadkosci"] = {r: [list(g) for g in grupy] for r, grupy in U["szanse"]["stopnie_wg_rzadkosci"].items()
                              if not r.startswith("_")}
@@ -495,7 +501,7 @@ FUNKCJE = {
     "czyste": LK.czyste, "lupSkladnikow": LK.lup_skladnikow, "dodajSkladniki": LK.dodaj_skladniki,
     "tokenyDostepne": LK.tokeny_dostepne, "sprawdzWsad": LK.sprawdz_wsad, "krainaWykucia": LK.kraina_wykucia,
     "najlepszySkladnik": LK.najlepszy_skladnik, "szanseStale": LK.szanse_stale, "szansaWyzej": LK.szansa_wyzej,
-    "premiaSkladnikow": LK.premia_skladnikow, "premiaRazem": LK.premia_razem,   # D-323
+    "premiaSkladnikow": LK.premia_skladnikow, "premiaRazem": LK.premia_razem, "premiaIlosci": LK.premia_ilosci,   # D-323
     "gwarancja": LK.gwarancja,
     "litosc": LK.litosc, "szanseZLitoscia": LK.szanse_z_litoscia,   # Karol 20.12 (zadanie: D-309 litość Legendary)
     "szanseZGwarancja": LK.szanse_z_gwarancja, "losujRzadkosc": LK.losuj_rzadkosc, "pula": LK.pula,
@@ -568,6 +574,8 @@ def przypadki(D):
     for k, w in (("las", {las[0]: 16}), ("las", {las[4]: 4}), ("las", {las[4]: 16}), ("las", {las[3]: 5, las[4]: 3}),
                  ("bagno", {bag[0]: 4, las[4]: 12}), ("bagno", {bag[3]: 16}), (None, {las[4]: 4}), ("las", "x")):
         dodaj("premiaSkladnikow", k, w)
+    for w in ({las[0]: 4}, {las[0]: 5}, {las[0]: 4, bag[4]: 7}, {las[0]: 8, dz[1]: 8}, {}, "x"):   # Paweł 23.12.2026
+        dodaj("premiaIlosci", w)
     for pr, k, w in ((None, "las", {las[0]: 4}), (None, "las", {las[4]: 8}), ({"legendary": 2, "epic": 1}, "las", {las[4]: 16}),
                      ({"legendary": 2}, "las", {las[0]: 4})):
         dodaj("premiaRazem", pr, k, w)

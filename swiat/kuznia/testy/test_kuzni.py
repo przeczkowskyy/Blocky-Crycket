@@ -289,10 +289,14 @@ class TestRegul(unittest.TestCase):
         for w in ({"kula_slime": 4}, {"kiel_wilka": 16}, {"lisc_zwijogona": 4, "serce_gaju": 12}):
             ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=3), None, w)
             self.assertTrue(ok)
-            self.assertEqual(o["szanse"], s)                    # zwykły składnik nie zmienia rzadkości
+            n = sum(w.values()) - 4                             # zwykły składnik: tylko premia za liczbę sztuk (Paweł 23.12)
+            ocz = LK.szanse_stale(D, {"rare": 0.8 * n, "epic": 0.5 * n, "legendary": 0.15 * n} if n else None)
+            for r in K:
+                self.assertAlmostEqual(o["szanse"][r], ocz[r], places=6)
             # Karol 20.12 (zadanie: D-309 litość Legendary): okno (ocena) pokazuje bazę także w środku litości
             ok, o = LK.ocena(D, dict(LK.nowe(D), wykuc=90, bezLegendy=75), None, w)
-            self.assertEqual(o["szanse"], s)
+            for r in K:
+                self.assertAlmostEqual(o["szanse"][r], ocz[r], places=6)
         maks = D["szanse"]["drzewko"]["maks"]
         p = LK.szanse_stale(D, {"legendary": 1.5, "epic": 999, "rare": -5, "x": 4})
         self.assertAlmostEqual(p["legendary"], T["legendary"] + 1.5, places=6)
@@ -313,19 +317,39 @@ class TestRegul(unittest.TestCase):
                 ok, o = LK.ocena(D, dane, None, w, {"legendary": drzewko} if drzewko else None)
                 self.assertTrue(ok, w)
                 self.assertAlmostEqual(o["premiaSkladnikow"], pkt, places=6, msg=w)
-                self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + pkt + drzewko, places=6, msg=w)
-                self.assertAlmostEqual(o["szanse"]["common"], T["common"] - pkt - drzewko, places=6, msg=w)
+                n = sum(w.values()) - 4                          # Paweł 23.12: każda sztuka ponad 4 też podnosi szanse
+                self.assertAlmostEqual(o["premiaLegendary"], pkt + 0.15 * n, places=6, msg=w)
+                self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + pkt + drzewko + 0.15 * n, places=6, msg=w)
+                self.assertAlmostEqual(o["szanse"]["common"], T["common"] - pkt - drzewko - 1.45 * n, places=6, msg=w)
                 self.assertAlmostEqual(o["szanse"]["unique"], T["unique"], places=6)
         w = {"serce_gaju": 16}                                  # litość dokłada się do premii (rzut), okno jej nie pokazuje
         d = LK.dodaj_skladniki(D, dict(LK.nowe(D), wykuc=90, bezLegendy=64), w)
         ok, o = LK.plan(D, d, "wojownik", None, "Weapon", w, {k: 9 for k in D["kolejnoscKrain"]}, 10, {"legendary": 2})
         self.assertTrue(ok, o)
-        self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + 4 + 2 + LK.litosc(D, d), places=6)
+        self.assertAlmostEqual(o["szanse"]["legendary"], T["legendary"] + 4 + 2 + 0.15 * 12 + LK.litosc(D, d), places=6)
         # heks LUCKY FORGE: 5 × 0,4 = +2 punkty, serwer drzewka pisze atrybut czytany przez kuźnię
         drz = czytaj(REPO, "src", "shared", "SkillTreeData.luau")
         self.assertIn('name = "LUCKY FORGE", stat = "ForgeLuck", per = 0.4, max = 5', drz)  # Karol 22.12: nowy zapis węzłów (D-324)
         srv = czytaj(REPO, "src", "server", "SkillTree.server.luau")
         self.assertIn('"%slegendary"' % D["szanse"]["drzewko"]["atrybut"], srv)
+
+    def test_4m_wiecej_skladnikow_wieksze_szanse(self):
+        """Paweł 23.12.2026: każda dołożona sztuka podnosi Rare, Epic i Legendary, a Common spada; Unique stoi; suma 100."""
+        dane = dict(LK.nowe(D), wykuc=3)
+        poprz = None
+        for n in range(4, 17):
+            ok, o = LK.ocena(D, dane, None, {"kula_slime": n}, None)
+            self.assertTrue(ok, n)
+            sz = o["szanse"]
+            self.assertAlmostEqual(sum(sz.values()), 100, places=6)
+            if poprz:
+                for r in ("rare", "epic", "legendary"):
+                    self.assertGreater(sz[r], poprz[r], (n, r))
+                self.assertLess(sz["common"], poprz["common"], n)
+                self.assertAlmostEqual(sz["unique"], poprz["unique"], places=6)
+            poprz = sz
+        T = D["szanse"]["stale"]
+        self.assertAlmostEqual(poprz["legendary"], T["legendary"] + 1.8, places=6)
 
     def test_4b_skladnik_wybiera_przedmiot(self):
         """D-283: najlepszy składnik wskazuje krainę i szczebel puli (Strażnik — najwyższy), więcej sztuk = szansa na
@@ -481,10 +505,12 @@ class TestRegul(unittest.TestCase):
         self.assertTrue(62 <= lu["p90"] <= 74, lu)
         self.assertLessEqual(lu["maks"], 109, lu)
         self.assertTrue(36 <= le["srednia"] <= 44, le)
-        # serwer: okno dostaje szanse z oceny / bez litości, licznik nie wychodzi do klienta
+        # serwer: okno dostaje szanse z oceny / bez litości; licznik i próg wychodzą tylko jako pasek { ile, prog }
+        # (Paweł 23.12.2026, zmienia „licznik ukryty” z D-309) — bez procentów litości
         s = czytaj(ZRODLA, "SerwerKuzni.server.luau")
-        self.assertNotIn("bezLegendy", s)
-        self.assertNotIn("L.litosc", s)
+        self.assertEqual(s.count("bezLegendy"), 1)
+        self.assertIn("litosc = { ile = st.dane.bezLegendy or 0, prog = ", s)
+        self.assertNotIn("L.litosc(", s)
         self.assertNotIn("L.szanseZLitoscia", s)
         f = s[s.index('elseif akcja == "szanse" then'):]
         self.assertIn("L.ocena(D, st.dane", f[:600])

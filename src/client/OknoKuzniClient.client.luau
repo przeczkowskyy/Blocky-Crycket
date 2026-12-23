@@ -7,8 +7,9 @@
 	  najlepszej wykutej rzadkości, niezdobyte jako kontur pod „?”; pod spodem „Found x / y”.
 	- Środek: sylwetka tego, co się kuje, cztery gniazda na składniki (stos do 16 sztuk, razem 4–16), jedna linijka
 	  podpowiedzi (bez podglądu przedmiotu — Karol 16.12 wieczór, D-292: „Absolutnie nie pokazuj Likely itemu. Psujemy
-	  i spoilerujemy output”), STAŁE szanse rzadkości w jednym rzędzie pięciu pigułek (Common … Unique, różowa bez
-	  podpisu), licznik, zielony FORGE z ceną w Rybkach (od 14.12) i niebieski „?” z prawdziwymi szansami.
+	  i spoilerujemy output”), prawdziwe szanse rzadkości w rzędzie pięciu pigułek (Common … Unique, różowa bez
+	  podpisu) — rosną z każdym składnikiem ponad 4 (Paweł 23.12.2026), pod nimi pasek „ile zostało do pewnego
+	  Legendary” bez procentów, licznik, zielony FORGE z ceną w Rybkach (od 14.12) i niebieski „?” z szansami.
 	- Prawy panel LOOT: składniki gracza (pozycja w krainie I–V w kolorze krainy, xN); kliknięcie wrzuca sztukę, kliknięcie
 	  gniazda ją oddaje.
 	- FORGE: okno znika, gra scenka kowala, bęben z rzadkościami, mocniejsza animacja przy Epic i wyżej, karta wyniku.
@@ -22,6 +23,7 @@ local TS = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
 local L = require(script.Parent:WaitForChild("OknaLosowania"))
+local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local Shared = RS:WaitForChild("Shared")
 local Kit = require(Shared:WaitForChild("CandyKit")) :: any
@@ -186,27 +188,54 @@ for i = 1, Dane.SLOTY do
 end
 -- Karol 16.12 wieczór (D-292): bez podglądu „LIKELY: …” i bez nazw przedmiotów — wynik ma być niespodzianką. Zostaje
 -- jedna linijka podpowiedzi (ile składników brakuje / gotowe), a szanse rzadkości stoją w JEDNYM rzędzie pięciu
--- pigułek (Common … Legendary i różowa Unique bez podpisu „UNIQUE”), mniejszą czcionką; licznik sztuk pod nimi.
+-- pigułek (Common … Legendary i różowa Unique bez podpisu „UNIQUE”); pod nimi pasek do Legendary i licznik sztuk.
 -- (Serwer dalej liczy podgląd — okno bierze z niego tylko szanse.)
-local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodpowiedzWsadu", AnchorPoint = SRODEK, Position = Q(945, 636),
+local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodpowiedzWsadu", AnchorPoint = SRODEK, Position = Q(945, 622),
 	Size = rozm(520, 40), TextColor3 = NIEB, ZIndex = 5 }, 34, 3)
 local SZANSA_PX = 34
-local SZANSA_W, SZANSA_H, SZANSA_ODST = 98, 46, 9
+local SZANSA_W, SZANSA_H, SZANSA_ODST = 102, 46, 6
 local szanseLbl: { [string]: TextLabel } = {}
 local pigulkiSzans: { GuiObject } = {} -- Karol 18.12 (zadanie: Kuźnia na telefonie): w kolejności rzadkości
 do
 	local n = #Dane.RzadkosciKuzni
 	for i, rz in ipairs(Dane.RzadkosciKuzni) do
 		local x = 945 + (i - (n + 1) / 2) * (SZANSA_W + SZANSA_ODST)
-		local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, { Name = "Szansa" .. rz.id, AnchorPoint = SRODEK, Position = Q(x, 702),
+		local p = L.pigulkaKolor(stronaKuzni, "", rz.kolor, { Name = "Szansa" .. rz.id, AnchorPoint = SRODEK, Position = Q(x, 674),
 			Size = rozm(SZANSA_W, SZANSA_H), ZIndex = 4 }, SZANSA_PX)
 		local napis = p:FindFirstChild("Napis") :: TextLabel
-		napis.Size = UDim2.fromScale(0.86, 0.8)
+		napis.Size = UDim2.fromScale(0.88, 0.8)
+		new("UIScale", { Name = "Skok" }, p) -- podskok przy wzroście szansy (rysujSzanse)
 		szanseLbl[rz.id] = napis
 		pigulkiSzans[i] = p
 	end
 end
-local licznik = Rama.tresc(stronaKuzni, "", { Name = "Licznik", AnchorPoint = SRODEK, Position = Q(945, 756), Size = rozm(300, 32), TextColor3 = NIEB, ZIndex = 4 }, 28)
+-- Paweł 23.12.2026: litość z D-309 jako pasek „ile zostało do pewnego Legendary”, bez procentów (licznik i próg daje
+-- serwer: „stan”.litosc = { ile, prog }). Każde wykucie bez Legendary dosuwa pasek, a Legendary albo Unique go zeruje.
+local pasekLitosci, pasekNapis: TextLabel
+local ustawPasek: (any) -> ()
+do
+	local PQ = Kit.Questy
+	pasekLitosci = Male.pigulkaCzesc(stronaKuzni, PQ.PasekTor, { Name = "PasekLegendary", AnchorPoint = SRODEK, Position = Q(945, 727),
+		Size = rozm(534, 44), ZIndex = 4, Visible = false })
+	local wyp = Male.pigulkaCzesc(pasekLitosci, PQ.PasekZolty, { Name = "Fill", Size = UDim2.fromScale(0, 1), ZIndex = 5 })
+	pasekNapis = Rama.napis(pasekLitosci, "", { Name = "Napis", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47),
+		Size = UDim2.fromScale(0.92, 0.76), ZIndex = 7 }, 30, 3)
+	ustawPasek = function(li: any)
+		local jest = type(li) == "table" and type(li.ile) == "number" and type(li.prog) == "number" and li.prog > 0
+		pasekLitosci.Visible = jest
+		if not jest then
+			return
+		end
+		local ile = math.clamp(li.ile, 0, li.prog)
+		wyp.Visible = ile > 0
+		-- nie węższe niż wysokość paska (okrągły koniec): 44 / 534
+		wyp.Size = UDim2.fromScale(math.max(ile / li.prog, 44 / 534), 1)
+		pasekNapis.Text = if ile + 1 >= li.prog then "LEGENDARY NEXT!"
+			elseif telUklad then string.format("LEGENDARY %d/%d", ile, li.prog)
+			else string.format("GUARANTEED LEGENDARY  %d / %d", ile, li.prog)
+	end
+end
+local licznik = Rama.tresc(stronaKuzni, "", { Name = "Licznik", AnchorPoint = SRODEK, Position = Q(945, 776), Size = rozm(300, 32), TextColor3 = NIEB, ZIndex = 4 }, 28)
 -- 14.12.2026: guzik szerszy o 50 px w lewo (prawa krawędź bez zmian), żeby obok napisu zmieściła się cena
 local forgeBtn = L.zielonyGuzik(stronaKuzni, "FORGE", { Name = "Forge", AnchorPoint = SRODEK, Position = Q(880, 854), Size = rozm(380, 88), ZIndex = 4 }, 52)
 local forgeLbl = forgeBtn:FindFirstChild("Napis") :: TextLabel
@@ -268,23 +297,40 @@ local function procent(p: number): string
 	if p <= 0 then
 		return "0%" -- D-283: Common przy ochronie pierwszego wykucia (zamiast „0.00%”)
 	end
-	if p < 1 then -- Karol 16.12, noc: „UNIQUE 0.5%” zamiast „0.50%” (krótszy napis — większe litery na telefonie)
-		local t = string.gsub(string.gsub(string.format("%.2f", p), "0+$", ""), "%.$", "")
-		return t .. "%"
+	-- Karol 16.12, noc: bez zer na końcu („0.5%”, nie „0.50%”) — krótszy napis, większe litery na telefonie. Od 10% na
+	-- telefonie i od 40% wszędzie liczby całe; niżej z jedną cyfrą po kropce, żeby było widać wzrost od jednej sztuki
+	if p >= 40 or (telUklad and p >= 10) then
+		return string.format("%.0f%%", p)
 	end
-	return string.format(p >= 10 and "%.0f%%" or "%.1f%%", p)
+	local t = string.format(if p < 1 then "%.2f" else "%.1f", p + 1e-6)
+	return string.gsub(string.gsub(t, "0+$", ""), "%.$", "") .. "%"
 end
 
 -- D-283: stałe szanse (z serwera — odpowiedź „stan” i podgląd; z ochroną pierwszego wykucia i Epica po 10) i podgląd
 local szanseTeraz: { [string]: number } = Dane.szanseStale()
 local podgladNr = 0
-local function pokazSzanse()
-	for _, rz in ipairs(Dane.RzadkosciKuzni) do
-		szanseLbl[rz.id].Text = procent((szanseTeraz[rz.id] or 0) * 100)
+-- Paweł 23.12.2026: „żeby gracz realnie widział wzrost szansy” — szansa wyższa niż bez wsadu świeci na zielono-żółto, a pigułka
+-- podskakuje przy każdym wzroście. Liczby zawsze z odpowiedzi serwera, tymi samymi losuje wykucie.
+local KOLOR_WZROSTU = Color3.fromRGB(214, 255, 120)
+local pokazane: { [string]: number } = {}
+local function rysujSzanse()
+	local baza = if stan and type(stan.szanse) == "table" then stan.szanse else Dane.szanseStale()
+	for i, rz in ipairs(Dane.RzadkosciKuzni) do
+		local v = (szanseTeraz[rz.id] or 0) * 100
+		local wzrost = i > 1 and v > (baza[rz.id] or 0) * 100 + 0.01
+		szanseLbl[rz.id].Text = procent(v)
+		szanseLbl[rz.id].TextColor3 = if wzrost then KOLOR_WZROSTU else Color3.new(1, 1, 1)
+		if wzrost and v > (pokazane[rz.id] or v) + 0.01 then
+			local skok = pigulkiSzans[i]:FindFirstChild("Skok") :: UIScale
+			skok.Scale = 1.16
+			TS:Create(skok, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		end
+		pokazane[rz.id] = v
 	end
 end
 -- jedna linijka pod gniazdami: ile składników brakuje albo „gotowe” — nigdy nazwa ani ikona przedmiotu (D-292)
--- D-323 (Paweł 22.12.2026): rzadkie składniki i składniki Strażnika podnoszą Legendary — linijka mówi, o ile
+-- D-323 (Paweł 22.12.2026): rzadkie składniki i składniki Strażnika podnoszą Legendary; Paweł 23.12: każda sztuka ponad
+-- 4 też — linijka mówi, o ile podnosi Legendary cały wsad
 local function pokazPodglad(_lista: any, sztuk: number, premia: number?)
 	if sztuk <= 0 then
 		podgladLbl.Text, podgladLbl.TextColor3 = "PUT INGREDIENTS IN", NIEB
@@ -293,7 +339,7 @@ local function pokazPodglad(_lista: any, sztuk: number, premia: number?)
 	elseif type(premia) == "number" and premia > 0 then
 		podgladLbl.Text, podgladLbl.TextColor3 = "LEGENDARY +" .. procent(premia) .. "!", Color3.fromRGB(255, 190, 70)
 	else
-		podgladLbl.Text, podgladLbl.TextColor3 = "READY TO FORGE!", ZIELONY_TXT
+		podgladLbl.Text, podgladLbl.TextColor3 = "READY! MORE = BETTER ODDS", ZIELONY_TXT
 	end
 end
 -- pyta serwer o podgląd chwilę po ostatniej zmianie wsadu (limit zapytań kuźni: 1 / 0,25 s)
@@ -304,7 +350,7 @@ local function zamowPodglad(w: { [string]: number }, sztuk: number)
 		-- D-323: bez pełnego wsadu szanse bez premii składników (inaczej zostałyby liczby poprzedniego wsadu)
 		if stan and type(stan.szanse) == "table" and next(stan.szanse) ~= nil then
 			szanseTeraz = stan.szanse
-			pokazSzanse()
+			rysujSzanse()
 		end
 		pokazPodglad(nil, sztuk)
 		return
@@ -320,9 +366,9 @@ local function zamowPodglad(w: { [string]: number }, sztuk: number)
 		if odp and odp.ok then
 			if type(odp.szanse) == "table" then
 				szanseTeraz = odp.szanse
-				pokazSzanse()
+				rysujSzanse()
 			end
-			pokazPodglad(odp.podglady or { odp.podglad }, sztuk, odp.premiaSkladnikow)
+			pokazPodglad(odp.podglady or { odp.podglad }, sztuk, odp.premiaLegendary or odp.premiaSkladnikow)
 		else
 			pokazPodglad(nil, sztuk)
 			if odp and odp.tekst and odp.powod ~= "za_szybko" and odp.powod ~= "zajety" then
@@ -343,7 +389,8 @@ local function rysujSrodek()
 		ui.kafel.Visible = g ~= nil
 		ui.n.Text = g and ("x" .. g.ile) or ""
 	end
-	pokazSzanse()
+	rysujSzanse()
+	ustawPasek(stan and stan.litosc)
 	zamowPodglad(w, sztuk)
 	licznik.Text = string.format("%d / %d  (min %d)", sztuk, Dane.MAX, Dane.MIN)
 	local gotowe = sztuk >= Dane.MIN
@@ -530,14 +577,14 @@ local function pokazSzanse()
 	if not stan then
 		return
 	end
-	local wiersze: { any } = { { tekst = "Rare and Guardian ingredients from the same land raise the LEGENDARY chance", opis = true },
+	local wiersze: { any } = { { tekst = "More ingredients = better odds. Rare and Guardian ones from the same land add even more LEGENDARY", opis = true },
 		{ tekst = "RARITY OF THE ITEM" } } -- D-323 (dawniej „Same odds for every forge”)
 	for _, rz in ipairs(Dane.RzadkosciKuzni) do
 		table.insert(wiersze, { tekst = if rz.id == "Unique" then "UNIQUE — ???" else rz.nazwa, procent = szanseTeraz[rz.id] or 0, kolor = rz.kolor })
 	end
 	table.insert(wiersze, { tekst = "WHICH ITEM" })
 	table.insert(wiersze, { tekst = "Your best ingredient picks the item: loot from farther in a land (and its guardian) gives a better one", opis = true })
-	table.insert(wiersze, { tekst = "Each ingredient over 4 adds a chance for the next, better item", opis = true })
+	table.insert(wiersze, { tekst = "Each ingredient over 4 also adds a chance for the next, better item", opis = true })
 	table.insert(wiersze, { tekst = "Never above your level — then the best item you can wear", opis = true })
 	L.tabelaSzans(scena, nil, "REAL ODDS", wiersze)
 end
@@ -714,7 +761,7 @@ end)
 -- ≥ 36 px projektu (≥ 11 px ekranu), a przyciski ≥ 104 px (≥ 32 px). Rama: zakładki FORGE / UPGRADE jako wysokie
 -- pigułki 212 × 104, X 112 px, większy licznik Rybek z większym „+”, większy komunikat. FORGE: WEAPONS / ARMOR po
 -- 212 × 104 nad katalogiem (katalog niższy, przewija się), większe „Found x / y”; środek ciaśniej w pionie — mniejsza
--- sylwetka, gniazda 104 px, pigułki szans 104 × 54, większy licznik, FORGE i „?” po 104 px wysokości; LOOT: pozycja
+-- sylwetka, gniazda 104 px, pigułki szans 104 × 54, pasek do Legendary 540 × 54, większy licznik, FORGE i „?” po 104 px wysokości; LOOT: pozycja
 -- w krainie i liczba sztuk stałym rozmiarem, większe odstępy rzędów. Strona UPGRADE: układ telefonu OknoUlepszania (ten
 -- sam co UPGRADE biżuterii u maga). Układ wybiera się przy otwarciu okna; na komputerze bez zmian (OknoTelefon
 -- przywraca pierwotne wartości).
@@ -751,22 +798,25 @@ local function ukladTelefonu()
 		TelRama:ustaw(katalog, { Position = Q(207, 360), Size = rozm(428, 476), ScrollBarThickness = 14 })
 		TelRama:napis(znalezione, PX, MIN, { Position = Q(421, 878), Size = rozm(410, 46) })
 		-- środek: sylwetka, rodzaj, gniazda, podpowiedź, szanse, licznik, FORGE i „?”
-		TelRama:ustaw(sylwetka, { Position = Q(945, 330), Size = rozm(170, 170) })
-		TelRama:ustaw(znakSylwetki, { Position = Q(952, 322), Size = rozm(110, 110) })
-		TelRama:napis(rodzajLbl, 40, MIN, { Position = Q(945, 440), Size = rozm(540, 48) })
+		-- (Paweł 23.12: wszystko wyżej i sylwetka mniejsza, żeby zmieścić i szanse, i pasek do Legendary)
+		TelRama:ustaw(sylwetka, { Position = Q(945, 312), Size = rozm(140, 140) })
+		TelRama:ustaw(znakSylwetki, { Position = Q(951, 305), Size = rozm(92, 92) })
+		TelRama:napis(rodzajLbl, 40, MIN, { Position = Q(945, 408), Size = rozm(540, 48) })
 		for i, ui in ipairs(gniazdaUI) do
-			TelRama:ustaw(ui.b, { Position = Q(945 + (i - (Dane.SLOTY + 1) / 2) * 120, 526), Size = rozm(104, 104) })
+			TelRama:ustaw(ui.b, { Position = Q(945 + (i - (Dane.SLOTY + 1) / 2) * 120, 488), Size = rozm(104, 104) })
 			TelRama:napis(ui.n, PX, MIN, { Position = UDim2.fromScale(0.97, 0.84), Size = rozm(84, 42) })
 		end
-		TelRama:napis(podgladLbl, PX, MIN, { Position = Q(945, 606), Size = rozm(540, 46) })
+		TelRama:napis(podgladLbl, PX, MIN, { Position = Q(945, 567), Size = rozm(540, 46) })
 		local n = #pigulkiSzans
 		for i, p in ipairs(pigulkiSzans) do
-			TelRama:ustaw(p, { Position = Q(945 + (i - (n + 1) / 2) * 109, 666), Size = rozm(104, 54) })
+			TelRama:ustaw(p, { Position = Q(945 + (i - (n + 1) / 2) * 109, 622), Size = rozm(104, 54) })
 		end
 		for _, l in pairs(szanseLbl) do
 			TelRama:napis(l, PX, MIN, { Size = rozm(98, 48) })
 		end
-		TelRama:napis(licznik, PX, MIN, { Position = Q(945, 722), Size = rozm(440, 44) })
+		TelRama:ustaw(pasekLitosci, { Position = Q(945, 683), Size = rozm(540, 54) })
+		TelRama:napis(pasekNapis, PX, MIN, { Size = rozm(500, 46) })
+		TelRama:napis(licznik, PX, MIN, { Position = Q(945, 740), Size = rozm(440, 44) })
 		TelRama:ustaw(forgeBtn, { Position = Q(876, 826), Size = rozm(392, 104) })
 		TelRama:ustaw(pytajnik, { Position = Q(1150, 826), Size = rozm(104, 104) })
 		-- LOOT: napisy kafli rysuje rysujListy (telUklad); tu pasek przewijania i odstęp rzędów na większe napisy

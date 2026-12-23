@@ -98,7 +98,7 @@ function dostawca.stan(): any
 	table.sort(lista, function(a, b)
 		local ra, rb = KOLEJ_RZ[a.rzadkosc] or 0, KOLEJ_RZ[b.rzadkosc] or 0
 		if ra ~= rb then
-			return ra > rb
+			return ra < rb -- od Common do Unique (Paweł 23.12.2026)
 		end
 		return tostring(a.nazwa) < tostring(b.nazwa)
 	end)

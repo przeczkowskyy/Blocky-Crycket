@@ -195,6 +195,11 @@
     "_komentarz": "D-283 (Karol 15.12.2026): szanse rzadkości STAŁE — ta sama tabela przy każdym wykuciu, niezależnie od składników (liczby robocze, status propozycja; symulacja w notatce D-283). Unique: stała mała szansa, widoczna w oknie jako procent, przedmiot jako „???”. Ochrona (pierwsze wykucie Rare, Epic po 10 bez Epica) działa jak dotąd.",
     "_D309": "D-309 (Karol 20.12.2026): Legendary 2,5% → 2% (różnica do Common); po pechowej serii rośnie ukryta litość (ochrona.litosc). Okno pokazuje te szanse bazowe — licznika i litości nie widać.",
     "stale": {"common": 64, "rare": 25, "epic": 8.5, "legendary": 2, "unique": 0.5},
+    "ilosc": {
+      "_komentarz": "Paweł 23.12.2026: procenty w kuźni rosną z liczbą składników, żeby gracz naprawdę widział wzrost szansy. Punkty procentowe za każdą sztukę ponad od (dowolny składnik), zabiera je Common; Unique bez zmian. Pełny wsad 16 sztuk: Rare +9,6, Epic +6, Legendary +1,8, Common −17,4. Okno pokazuje dokładnie te szanse, z którymi losuje serwer (bez litości). Suma premii jednej rzadkości najwyżej drzewko.maks. Liczby robocze.",
+      "od": 4,
+      "naSztuke": { "rare": 0.8, "epic": 0.5, "legendary": 0.15 }
+    },
     "skladniki": {
       "_komentarz": "Paweł 22.12.2026 (D-323): lepsze składniki podnoszą szansę na Legendary. Punkty procentowe za sztukę według rangi składnika, tylko składniki z krainy wykucia (tanie składniki Strażnika z wcześniejszej krainy nie liczą się), razem najwyżej maks; dodane punkty zabiera Common. Okno pokazuje szanse z tą premią. Liczby robocze.",
       "rzadkosc": "legendary",

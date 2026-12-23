@@ -420,17 +420,60 @@ function L.premiaSkladnikow(D, kraina, wsad)
 	return math.min(suma, P.maks)
 end
 
--- premia z drzewka + premia za składniki { [rzadkość] = punkty } albo nil, gdy obu brak. Lustro: premia_razem
+-- Paweł 23.12.2026: punkty procentowe za każdą sztukę wsadu ponad D.szanse.ilosc.od { [rzadkość] = punkty } albo nil.
+-- Lustro: premia_ilosci
+function L.premiaIlosci(D, wsad)
+	local P = D.szanse.ilosc
+	if P == nil or type(wsad) ~= "table" then
+		return nil
+	end
+	local razem = 0
+	for i = 1, #D.skladniki do
+		local n = wsad[D.skladniki[i].id]
+		if liczba(n) and n >= 1 then
+			razem = razem + n
+		end
+	end
+	local ponad = razem - P.od
+	if ponad <= 0 then
+		return nil
+	end
+	local w = {}
+	for r, v in pairs(P.naSztuke) do
+		w[r] = ponad * v
+	end
+	return w
+end
+
+-- premia z drzewka + premia za liczbę i rangę składników { [rzadkość] = punkty } albo nil, gdy wszystkich brak.
+-- Lustro: premia_razem
 function L.premiaRazem(D, premia, kraina, wsad)
 	local pkt = L.premiaSkladnikow(D, kraina, wsad)
-	if pkt <= 0 then
+	local il = L.premiaIlosci(D, wsad)
+	if pkt <= 0 and il == nil then
 		return premia
 	end
 	local w = if type(premia) == "table" then kopia(premia) else {}
-	local r = D.szanse.skladniki.rzadkosc
-	local p = w[r]
-	w[r] = (if liczba(p) and p > 0 then p else 0) + pkt
+	local function dodaj(r, ile)
+		local p = w[r]
+		w[r] = (if liczba(p) and p > 0 then p else 0) + ile
+	end
+	if pkt > 0 then
+		dodaj(D.szanse.skladniki.rzadkosc, pkt)
+	end
+	local K = D.rzadkosci.kolejnosc
+	for i = 1, #K do
+		if il ~= nil and il[K[i]] ~= nil then
+			dodaj(K[i], il[K[i]])
+		end
+	end
 	return w
+end
+
+-- ile punktów Legendary daje sam wsad (ranga + liczba składników) — napis „LEGENDARY +x%!” w oknie. Lustro: premia_legendary
+function L.premiaLegendary(D, kraina, wsad)
+	local il = L.premiaIlosci(D, wsad)
+	return L.premiaSkladnikow(D, kraina, wsad) + (if il ~= nil then il[D.szanse.skladniki.rzadkosc] or 0 else 0)
 end
 
 -- szansa (procent) na następny szczebel puli: za każdą sztukę ponad odSztuk + naSztuke, najwyżej maks
@@ -835,7 +878,7 @@ function L.ocena(D, dane, kraina, wsad, premia)
 	local S = L.najlepszySkladnik(D, wsad)
 	local gw = L.gwarancja(D, dane)
 	local w = { kraina = k, skladnik = S.id, pozycja = S.pozycja, razem = razem, szansaWyzej = L.szansaWyzej(D, razem),
-		koszt = D.koszty.wykucie[k], premiaSkladnikow = L.premiaSkladnikow(D, k, wsad),
+		koszt = D.koszty.wykucie[k], premiaSkladnikow = L.premiaSkladnikow(D, k, wsad), premiaLegendary = L.premiaLegendary(D, k, wsad),
 		szanse = L.szanseZGwarancja(D, L.szanseStale(D, L.premiaRazem(D, premia, k, wsad)), gw) }
 	if gw ~= nil then
 		w.gwarancja = gw

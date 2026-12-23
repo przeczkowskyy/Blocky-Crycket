@@ -859,6 +859,47 @@ function Stan.usunBizuterie(uid: string): boolean
 	return false
 end
 
+-- Paweł 23.12.2026: zakładka JEWELRY zawsze ułożona rzadkością od Common do Unique (w rzadkości: naszyjniki, pierścienie,
+-- błyskotki, potem nazwą), bez dziur. Zwraca true, gdy coś się przesunęło.
+local KOLEJ_RZADKOSCI = { common = 1, rare = 2, epic = 3, legendary = 4, unique = 5 }
+local KOLEJ_TYPU = { Amulet = 1, Ring = 2, Trinket = 3 }
+function Stan.ulozBizuterie(): boolean
+	local page = Stan.bag.Jewelry
+	local lista: { any } = {}
+	for _, id in pairs(page) do
+		local d = Stan.definicja(id)
+		table.insert(lista, {
+			id = id,
+			rz = KOLEJ_RZADKOSCI[string.lower(tostring(d and d.rzadkosc or ""))] or 0,
+			typ = KOLEJ_TYPU[d and d.slot or ""] or 9,
+			nazwa = d and d.name or "",
+		})
+	end
+	table.sort(lista, function(a, b)
+		if a.rz ~= b.rz then
+			return a.rz < b.rz
+		elseif a.typ ~= b.typ then
+			return a.typ < b.typ
+		elseif a.nazwa ~= b.nazwa then
+			return a.nazwa < b.nazwa
+		end
+		return a.id < b.id
+	end)
+	local ruch = false
+	for i, e in ipairs(lista) do
+		if page[i] ~= e.id then
+			ruch = true
+		end
+	end
+	if ruch then
+		table.clear(page)
+		for i, e in ipairs(lista) do
+			page[i] = e.id
+		end
+	end
+	return ruch
+end
+
 function Stan.uidyBizuterii(): { string }
 	local w = {}
 	for uid in pairs(bizuteria) do
