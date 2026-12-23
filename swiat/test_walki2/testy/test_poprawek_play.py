@@ -184,8 +184,9 @@ def test_zero(s):
 
 
 def test_efekt(s):
-    # v3: lodowy pocisk SPOWALNIA (lód), uścisk korzeni i ogłuszające uderzenie OGŁUSZAJĄ (pnącza, gwiazdki)
-    oczek = {"lodowy_pocisk": "Krysztal", "uscisk_korzeni": "Pnacze", "ogluszajace_uderzenie": "Gwiazdka"}
+    # v3: lodowy pocisk SPOWALNIA (lód), uścisk korzeni i ogłuszające uderzenie OGŁUSZAJĄ (pnącza, kurczaczki)
+    # Karol 23.12 (zadanie: regresja): wygląd statusu z odtwarzacza (`ozdoby`), nie nazwy części sprzed 22.12
+    oczek = {"lodowy_pocisk": "szron", "uscisk_korzeni": "pnacza_candy", "ogluszajace_uderzenie": "kurczaczki"}
     efekt_um = {"lodowy_pocisk": "spowolnienie", "uscisk_korzeni": "ogluszenie", "ogluszajace_uderzenie": "ogluszenie"}
     znalezione = {}
     for klasa in WZ.KLASY:
@@ -211,16 +212,13 @@ def test_efekt(s):
         if not start(s, klasa, wrog, poziom, ziarno):
             wynik("spowolnienie " + uid, False, "walka nie wystartowała")
             continue
-        przewin(s, z["t"] + 0.05)
+        st = przewin(s, z["t"] + 0.05)
         teksty = [n["tekst"] for n in napisy(s)]
-        czesci = json.loads(s.luau(
-            'local k = workspace.TestWalki2:FindFirstChild("ScenaLokalna") local n = {} '
-            'if k then for _, d in k:GetDescendants() do if d:IsA("BasePart") then n[d.Name] = (n[d.Name] or 0) + 1 end end end '
-            'return game:GetService("HttpService"):JSONEncode(n)'))
+        wg = (st.get("ozdoby") or {}).get("%s:%s" % (z["cel"], efekt_um[uid]))
         napis, inny = ("SLOW!", "STUN!") if efekt_um[uid] == "spowolnienie" else ("STUN!", "SLOW!")
-        ok = napis in teksty and inny not in teksty and czesci.get(oczek[uid], 0) > 0
+        ok = napis in teksty and inny not in teksty and wg == oczek[uid]
         wynik("%s od %s (%s/%s/%d ziarno %d, zd. %d)" % (efekt_um[uid], uid, klasa, wrog, poziom, ziarno, i + 1), ok,
-              "napisy %s; ozdoba %s: %d szt." % (teksty, oczek[uid], czesci.get(oczek[uid], 0)))
+              "napisy %s; wygląd %s (oczekiwany %s)" % (teksty, wg, oczek[uid]))
 
 
 def test_wynik(s, Z):

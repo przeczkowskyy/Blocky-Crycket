@@ -37,7 +37,7 @@ LISTA KONTROLNA (części, --tylko):
   blok       blok każdej klasy i każdego potwora: dymek „BLOCK!” (28.11: bez procentu) i liczba tego, co przeszło;
              Wojownik — iskry przy tarczy, bez łuku parady; pozostali — łuk parady (części „Parada”); zablokowana
              umiejętność bez efektu.
-  wskrzeszenie  gracza, przeciwnika (lustro) i obu: światło (części „Swiatlo”), dymek „REVIVE!”, pasek życia
+  wskrzeszenie  gracza, przeciwnika (lustro) i obu: światło (krąg, iskry i bryły scenki „powrot”), dymek „REVIVE!”, pasek życia
              z 0 do życia z dziennika, pióro legendy szare po użyciu, walka trwa dalej; OstatnieWskrzeszenia = „g/w”.
   pasywki    zapowiedź na starcie (zestaw „pasywki”, każda klasa, poziom 10): karteczki PasywkaGracza z nazwami
              i premiami z danych, OstatniePasywki = sloty + broń; pióro legendy przy zestawie „wskrzeszenie”.
@@ -127,6 +127,14 @@ def czesci_sceny(s, nazwy):
            'if k then for _, d in k:GetDescendants() do if t[d.Name] ~= nil and d:IsA("BasePart") then t[d.Name] += 1 end end end '
            'return game:GetService("HttpService"):JSONEncode(t)' % ", ".join('"%s"' % n for n in nazwy))
     return json.loads(s.luau(kod))
+
+
+def bryly_scenek(s):
+    """Ile widocznych brył biblioteki efektów (ScenkiWalki: „Scenka_<kształt>”) jest teraz w ScenaLokalna."""
+    kod = ('local k = workspace.TestWalki2:FindFirstChild("ScenaLokalna") local n = 0 '
+           'if k then for _, d in k:GetDescendants() do if d:IsA("BasePart") and string.sub(d.Name, 1, 7) == "Scenka_" '
+           'and d.Transparency < 0.95 then n += 1 end end end return tostring(n)')
+    return int((s.luau(kod) or "0").strip() or 0)
 
 
 def tarcza_w_scenie(s):
@@ -339,22 +347,25 @@ def test_mana(s, Z):
 
 
 def test_statusy(s, Z):
-    # (pokaz, efekt, części ozdoby, oczekiwany napis przy nałożeniu (początek), znaczek na ikonie?)
+    # Karol 23.12 (zadanie: regresja): od 22.12 statusy rysuje biblioteka ScenkiWalki (bryły „Scenka_*”), więc zamiast
+    # nazw części (OzdobaNosnik, Gwiazdka…) test sprawdza nazwę wyglądu z odtwarzacza (`ozdoby`) i widoczne bryły.
+    # Potwór może mieć własny wygląd statusu: Muchomornik — grzybek na głowie, Wilk — wieniec cierni.
+    # (pokaz, efekt, dozwolone wyglądy ozdoby, oczekiwany napis przy nałożeniu (początek), znaczek na ikonie?)
     przypadki = [
         # 28.11.2026: napisy po angielsku (InterfejsWalki2 tłumaczy napisy efektów), minus jako „-”
-        ("trucizna_stosy", "trucizna", ["OzdobaNosnik"], "POISON", "stosy"),
-        ("podpalenie_dluzsze", "podpalenie", ["OzdobaNosnik"], "BURN", None),
-        ("krwawienie", "krwawienie", ["OzdobaNosnik"], "BLEED", None),
-        ("spowolnienie", "spowolnienie", ["Krysztal", "LodStopy"], "SLOW", None),
-        ("ogluszenie_gwiazdki", "ogluszenie", ["Gwiazdka"], "STUN", None),
-        ("ogluszenie_miazdzacy", "ogluszenie", ["Gwiazdka"], "STUN", None),
-        ("ogluszenie_pnacza", "ogluszenie", ["Pnacze", "Lisc"], "STUN", None),
-        ("zdarcie", "zdarcie_pancerza", ["Pekniecie"], "ARMOR BREAK", None),
-        ("skupienie", "skupienie", ["BlaskKrag"], "FOCUS", None),
-        ("tarcza_kamienna", "kamienna_skora", ["Kamien", "KamiennaPowloka"], "STONE SKIN -", "procent"),
-        ("tarcza_bariera", "bariera", ["Banka"], "BARRIER -", "procent"),
+        ("trucizna_stosy", "trucizna", ["bable", "muchomor_na_glowie"], "POISON", "stosy"),
+        ("podpalenie_dluzsze", "podpalenie", ["plomyki"], "BURN", None),
+        ("krwawienie", "krwawienie", ["kropelki", "wieniec_cierni"], "BLEED", None),
+        ("spowolnienie", "spowolnienie", ["szron"], "SLOW", None),
+        ("ogluszenie_gwiazdki", "ogluszenie", ["kurczaczki"], "STUN", None),
+        ("ogluszenie_miazdzacy", "ogluszenie", ["kurczaczki"], "STUN", None),
+        ("ogluszenie_pnacza", "ogluszenie", ["pnacza_candy"], "STUN", None),
+        ("zdarcie", "zdarcie_pancerza", ["pekniety", "tarcza_peka"], "ARMOR BREAK", None),
+        ("skupienie", "skupienie", ["celownik"], "FOCUS", None),
+        ("tarcza_kamienna", "kamienna_skora", ["glazy"], "STONE SKIN -", "procent"),
+        ("tarcza_bariera", "bariera", ["kopula"], "BARRIER -", "procent"),
     ]
-    for pokaz, efekt, czesci, napis, znaczek in przypadki:
+    for pokaz, efekt, wyglady, napis, znaczek in przypadki:
         o = Z[pokaz]
         w = dziennik(o)
         d = w["dziennik"]
@@ -367,14 +378,14 @@ def test_statusy(s, Z):
         teksty = napisy(s)
         st = przewin(s, z["t"] + z["trwa"] - 0.02)
         ikony = [e for e in (st.get("efekty") or {}).get(z["cel"], []) if e["id"] == efekt]
-        cz = czesci_sceny(s, czesci)
-        ok = bool(ikony) and ikony[0]["tury"] == max(1, z["tury"]) and any(t.startswith(napis) for t in teksty) and sum(cz.values()) > 0
+        wg, bryl = (st.get("ozdoby") or {}).get("%s:%s" % (z["cel"], efekt)), bryly_scenek(s)
+        ok = bool(ikony) and ikony[0]["tury"] == max(1, z["tury"]) and any(t.startswith(napis) for t in teksty) and wg in wyglady and bryl > 0
         if znaczek == "stosy" and z["stosy"] > 1:
             ok = ok and ikony[0].get("znaczek") == "×%d" % z["stosy"]
         if znaczek == "procent":
             ok = ok and ikony[0].get("znaczek") == "−%d%%" % z["wartosc"]
         zrzut(s, pokaz)
-        opis = "ikona %s, napisy %s, części %s" % (ikony[:1], teksty, cz)
+        opis = "ikona %s, napisy %s, wygląd %s (dozwolone %s), brył %d" % (ikony[:1], teksty, wg, wyglady, bryl)
         # stosy: zrzut przy nałożeniu z największą liczbą stosów (trucizna ×3) — ikona ze znaczkiem „×N”
         if znaczek == "stosy":
             imax = max((i for i, x in enumerate(d) if x["typ"] == "efekt_nalozony" and x["efekt"] == efekt),
@@ -459,13 +470,14 @@ def test_wskrzeszenie(s, Z):
             if st.get(pole) != 0:
                 zle.append("zd. %d: pasek przed wstaniem %s ≠ 0" % (i + 1, st.get(pole)))
             przewin(s, z["t"] + z["trwa"] * 0.5)
-            cz = czesci_sceny(s, ["Swiatlo", "SwiatloKrag"])
+            cz = czesci_sceny(s, ["SwiatloIskry", "SwiatloKrag"])
+            cz["bryly"] = bryly_scenek(s)
             teksty = napisy(s)
             if pierwsze:
                 zrzut(s, pokaz)
                 pierwsze = False
             st = przewin(s, z["t"] + z["trwa"] - 0.02)
-            if st.get(pole) != z["wartosc"] or cz["Swiatlo"] == 0 or "REVIVE!" not in teksty:
+            if st.get(pole) != z["wartosc"] or min(cz.values()) == 0 or "REVIVE!" not in teksty:
                 zle.append("zd. %d: pasek %s (oczek. %d), światło %s, napisy %s" % (i + 1, st.get(pole), z["wartosc"], cz, teksty))
             leg = s.luau('local g = game:GetService("Players").LocalPlayer.PlayerGui.TestWalki2Cutscenka '
                          'local t = g:FindFirstChild("%s", true) local l = t and t:FindFirstChild("Legenda", true) '

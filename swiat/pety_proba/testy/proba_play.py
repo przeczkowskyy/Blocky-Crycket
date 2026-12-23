@@ -1513,13 +1513,17 @@ def main():
                 time.sleep(0.5)
                 k11c = klient('"stan"')
                 zrzut("14c_dochod_poza_gra")
+                # Karol 23.12 (zadanie: regresja): po dłuższej przerwie zamiast napisu „While you were away” przychodzi raport
+                # do okna WELCOME BACK (atrybut RaportZagrody = znacznik|wypłata|przerwa s|…, Paweł 22.12)
+                raport11c = str(atr("RaportZagrody").get("RaportZagrody") or "").split("|")
                 w11c2 = serwer('"offline", nil, { widziany = os.time() - 36000 }') or {}
                 ile11c = int(math.floor((w11c.get("sek") or 0) * stawka11c * O11["ulamek"] + 1e-9))
                 zapisz("P11c", {"stawka_s": stawka11c, "wynik_1h": w11c, "wynik_10h": w11c2, "klient": k11c})
                 punkt("P11c", stawka11c > 0 and 3600 <= (w11c.get("sek") or 0) <= 3602 and w11c.get("ile") == ile11c
-                      and w11c2.get("sek") == O11["maks_h"] * 3600 and "While you were away" in str(k11c.get("komunikat")),
-                      "1 h → +%s Rybek (stawka %.3f/s), 10 h → %s s, napis %r" % (
-                          w11c.get("ile"), stawka11c, w11c2.get("sek"), k11c.get("komunikat")))
+                      and w11c2.get("sek") == O11["maks_h"] * 3600 and ("While you were away" in str(k11c.get("komunikat"))
+                                                                            or (len(raport11c) > 2 and raport11c[1] == str(ile11c))),
+                      "1 h → +%s Rybek (stawka %.3f/s), 10 h → %s s, napis %r, raport %s" % (
+                          w11c.get("ile"), stawka11c, w11c2.get("sek"), k11c.get("komunikat"), raport11c[1:5]))
                 # ================================================================ P12 reset w trakcie wyklucia
                 przed = atr("Gold", "PetyLiczba")
                 serwer('"zwolnij"')

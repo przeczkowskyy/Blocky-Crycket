@@ -477,6 +477,12 @@ local function cudzyDymek(g: Instance)
 	if wysokosc < s.cf.Position.Y + s.npc.czubek * s.skala - 0.5 then
 		return
 	end
+	-- Karol 23.12 (zadanie: regresja): czerwone „!” questów (od 22.12 zawsze na wierzchu) wisi NAD tabliczką i jej nie
+	-- zasłania — bez tego wyjątku karczmarz tracił imię i rolę na całą grę
+	local gora = s.cf.Position.Y + s.npc.czubek * s.skala + T.nad_glowa + T.wys * 1.6
+	if g.Size.Y.Scale > 0 and wysokosc - g.Size.Y.Scale / 2 >= gora then
+		return
+	end
 	-- koniec dymka wykrywa przegląd odległości (zdarzenia zniszczonej instancji przy odroczonych sygnałach nie dochodzą)
 	s.dymki = s.dymki or {}
 	table.insert(s.dymki, g)

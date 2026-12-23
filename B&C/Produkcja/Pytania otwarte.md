@@ -2959,3 +2959,12 @@ Gra: bc
 
 Szczegóły: tabela z liczbami w [[Pety]], sekcja „Drzewko petów”. Każde jajko pęka teraz po 3 kliknięciach (było 5, z drzewkiem do 2).
 **Odpowiedź:**
+
+## 278. Karol, Paweł: pasek do pewnego Legendary w kuźni — pokazywać?
+- Karol 20.12 (D-309): kuźnia pomaga po długim pechu, ale „bez widocznego licznika”.
+- Paweł 23.12 kazał dodać w oknie kuźni pasek „GUARANTEED LEGENDARY 12 / 109”. Jest w Studio, testerzy go jeszcze nie widzą.
+- (a) pasek zostaje; (b) bez paska, pomoc działa po cichu; (c) pasek pokazuje się dopiero od 60. wykucia bez Legendary, gdy szansa naprawdę rośnie — poleca agent.
+Gra: bc
+
+Szczegóły: Legendary wypada średnio co ok. 38 wykuć, a pasek od pierwszego dnia pokazuje „0 / 109”, więc nagroda wygląda na trzy razy dalszą, niż jest. Zdanie agenta (D-114): (c) godzi obie decyzje — zwykły gracz paska nie zobaczy, a pechowiec dostanie powód, żeby kuć dalej. Zmienię zdanie, jeśli testerzy powiedzą, że pasek od początku ich ciągnie. Liczby z modelu w D-309. Agent niczego tu nie zmienił.
+**Odpowiedź:**

@@ -19,6 +19,9 @@ tags: [produkcja, zadania]
 - [x] Drzewko: ścieżki klas do przełączania, trzy zakładki, nowe heksy jajek i petów, trzeci pet w drużynie (D-324) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23
 - [x] Drzewko: 13 nowych heksów na Góry i Lodowiec, w tym sześć super-umiejętności z własnymi scenkami (D-325) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23
 - [ ] Drzewko: ocena nowych heksów jajek i petów w grze (pytanie 277) · Karol · #gra/bc
+- [x] Regresja całej gry po nowym drzewku i zmianach Pawła z 22.12 (27 prób): jeden prawdziwy błąd — karczmarz bez tabliczki z imieniem — naprawiony · agent Karola · #gra/bc · ✅ 2026-12-23
+- [ ] Decyzja o pasku do pewnego Legendary w kuźni (pytanie 278) · Karol, Paweł · #gra/bc
+- [ ] Próby gry: na start zdejmować przepustki konta twórcy (STARTER PACK, VIP, 2X EXP) — dziś przez nie fałszywie oblewają Dżungla J08b, jajka Bagna i Dżungli B08 oraz zapis Z01 i Z04 · agent Karola · #mały #gra/bc
 - [ ] Agent Pawła: wypchnąć na GitHub swoje zmiany w danych i serwerze drzewka (LUCKY FORGE) i nie wgrywać potem starych plików drzewka do Studio — nowy układ je zastępuje, LUCKY FORGE w nim jest (raport w panelu) · Paweł · #wysoki #gra/bc
 - [x] Podświetlanie miejsca dla trzymanego przedmiotu, scena króla tylko raz, raport zbiorów petów po zalogowaniu — w Studio, próby przeszły · agent Pawła · #gra/bc · ✅ 2026-12-22
 - [ ] Opublikować podświetlanie, szybszy zapis sceny króla i raport petów po „tak” Pawła · Paweł · #gra/bc

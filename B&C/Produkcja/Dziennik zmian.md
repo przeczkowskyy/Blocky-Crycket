@@ -6,6 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 02:37 · Claude Code u Karola (regresja całej gry po nowym drzewku)
+- **Co sprawdzone:** 27 prób w Play (00:47–01:58) na wersji z nowym drzewkiem i zmianami agenta Pawła z 22.12. Jego zmian wgranych po północy ta regresja nie obejmuje.
+- **Jeden prawdziwy błąd, naprawiony:** nad karczmarzem zniknęły na stałe imię i rola. Od 22.12 czerwone „!” questów jest zawsze na wierzchu, a skrypt NPC brał je za dymek i chował tabliczkę. Teraz znak wisi nad tabliczką i jej nie chowa (`swiat/npc_gra/zrodla/KlientNpc.client.luau`, wgrane do Studio).
+- **Oblane próby, które nie są błędami gry:**
+  - Dżungla J08b, jajka B08, zapis Z01 i Z04: konto twórcy ma kupione przepustki, więc dostaje więcej doświadczenia, miejsc i Diamentów.
+  - Walka v3 i poprawki: szukały części starych efektów, a statusy rysuje już nowa biblioteka agenta Pawła. Próby poprawione.
+  - Pety P11c: zamiast napisu gracz dostaje okno WELCOME BACK. Próba poprawiona, jeszcze nieuruchomiona.
+  - Kuźnia K08b: okno dostało pasek do pewnego Legendary (polecenie Pawła 23.12). To kłóci się z D-309, więc jest pytanie 278.
+  - Okna, Index: jajko Gór leży pod dolną krawędzią listy i wczytuje się po przewinięciu.
+  - Jajka: te same przestarzałe punkty co 16 i 18.12 (nowe scenki wyklucia).
+- **Próby po poprawkach:** tabliczka karczmarza i pozostałe punkty NPC bez błędów (14 z 14, jeden pominięty), statusy walki 12 z 12, wskrzeszenia 3 z 3, poprawki walki 5 z 5.
+- **Publikacja:** jeszcze nie; testerzy grają w v1980.
+- **Pliki:** `swiat/npc_gra/`, `swiat/test_walki2/testy/`, `swiat/pety_proba/testy/proba_play.py`; [[Pytania otwarte]] (278), [[Zadania]].
+
 ## 2026-12-23 02:34 · Claude Code u Pawła (szyldy, wiadomości, kuźnia, biżuteria, sklep, paski walki — D-327)
 - **Polecenia Pawła (23.12, czat):** świecące szyldy nad domkami, węższe i bardziej kolorowe paski w walce, mniejsza czcionka w walce, litość Karola jako pasek postępu, CODES zamiast „PSSST”, biżuteria ułożona rzadkością, szanse w kuźni rosnące z liczbą składników i UI dla wszystkich surowych wiadomości.
 - **Szyldy:** QUESTS, DICE, ENCHANT, FORGE, PETS, TRAVEL, FOREST, SHOP. Kolorowa pigułka z ikoną, poświata i światło barwiące ścianę.

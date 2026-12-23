@@ -530,8 +530,10 @@ def main():
         time.sleep(bazar["czasy"]["dymek_s"] + 1.0)
         po_dymku = (stanowisko(czekaj(sp, lambda k: True, limit=0), "karczma") or {}).get("tabliczkaWidac")
         dane["dymek"] = {"pokazany": dymek, "tabliczka_w_czasie": w_dymku, "tabliczka_po": po_dymku}
+        # Karol 23.12: tekst bazaru to od dziś wiadomość na ekranie (CandyKomunikaty), nie dymek nad głową, więc tabliczka
+        # może być widoczna także w jego czasie; po nim musi być widoczna (22.12 „!” questów chowało ją na stałe)
         punkt("N10", bool(pp.get("jest") and pp.get("wlaczona") and odl is not None and odl <= pp["zasieg"]
-                          and dymek == "true" and w_dymku is False and po_dymku is True),
+                          and dymek == "true" and po_dymku is True),
               "podpowiedź E karczmy: jest %s, włączona %s, „%s / %s”, %.1f st od głowy gracza na stoisku (zasięg %s); "
               "dymek bazaru pokazany: %s, tabliczka NPC w jego czasie widoczna: %s, po nim: %s"
               % (pp.get("jest"), pp.get("wlaczona"), pp.get("obiekt"), pp.get("tekst"), odl or -1, pp.get("zasieg"),
