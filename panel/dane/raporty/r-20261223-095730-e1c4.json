@@ -1,0 +1,14 @@
+{
+ "id": "r-20261223-095730-e1c4",
+ "tytul": "Wersja 2158 dla testerów: Góry, nowe drzewko, nowe efekty walki",
+ "opis_md": "**Wersja 2158 jest u testerów od 23.12, 9:50** (wcześniej grali w 1980). Kto jest w grze, musi wejść ponownie.\n\n**Nowe**\n- Góry za bramą Pustyni: pięć potworów, Kamienny Pasterz, jajko, przedmioty, teleport.\n- Drzewko ze ścieżkami klas do przełączania i nowymi heksami.\n- Nowe efekty wszystkich 62 umiejętności w walce.\n- Kuźnia: więcej składników to większa szansa na Legendary, widać pasek do pewnej Legendary.\n- Próg poziomu przed Strażnikiem krainy, nowy awans, wiadomości i szyldy.\n\n**Naprawione**\n- Potwory wróciły do Dżungli.\n- Karczmarz znów ma tabliczkę z imieniem.\n\n**Co sprawdzić na telefonie**\n1. Drzewko: czy da się przeczytać heksy, kupić ulepszenie i zmienić ścieżkę.\n2. Walka: czy nowe efekty nie przycinają.\n3. Góry: wejście przez bramę, walka, jajko.\n\n**Czego nie sprawdziliśmy:** prawdziwy telefon i kilku graczy naraz.\n\n**Znane:** w długich walkach kamera czasem zasłania trafioną postać. Animacje i kamerę poprawia Paweł.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-23T09:57:30+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
