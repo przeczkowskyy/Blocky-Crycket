@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T01:51:55+01:00",
+ "aktualizacja": "2026-12-23T01:52:04+01:00",
  "prace": [
   {
    "id": "gory-w-grze",
@@ -51,6 +51,19 @@
    "aktualizacja": "2026-12-23T01:35:39+01:00",
    "obszary": [
     "src/client/KoloOcen.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-podglad",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-23T01:52:04+01:00",
+   "koniec_szacowany": "2026-12-23T02:02:04+01:00",
+   "aktualizacja": "2026-12-23T01:52:04+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
