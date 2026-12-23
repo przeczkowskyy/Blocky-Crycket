@@ -14,7 +14,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone:** 99 testów walki, w Play trafienie, krytyk i unik (trzy klasy), konsola bez błędów. Blok tylko w podglądzie bez gry.
 - **Niesprawdzone:** prawdziwy telefon.
 - **Testerzy** mają poprzednią wersję (2165) do następnej publikacji.
-- **Pliki:** `swiat/test_walki2/zrodla/ScenkaPasterz.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty` (punkty 97–100); [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]]; raport `r-20261223-144205-2ee5`.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaPasterz.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty` (punkty 97–100); [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]]; raport `r-20261223-144205-2ee5` z ruchomą animacją jako pierwszym obrazem (główny panel nie odtwarza filmów z raportów, robi to tylko v2).
 
 ## 2026-12-23 11:26 · Claude Code u Karola (wersja 2165 dla testerów: start od zera po samouczku, nowy wygląd stanów w walce)
 - **Opublikowane 23.12 o 11:23, wersja 2165.** Testerzy mieli wcześniej 2158. Kto jest w grze, musi wejść ponownie.
