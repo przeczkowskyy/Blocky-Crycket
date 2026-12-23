@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T03:37:04+01:00",
+ "aktualizacja": "2026-12-23T03:37:38+01:00",
  "prace": [
   {
    "id": "dzungla-plyta",
@@ -14,6 +14,19 @@
    "obszary": [
     "studio:DzunglaPas",
     "mapa:dzungla_pas"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "proby-koncowe",
+   "tytul": "Krotkie proby po regresji",
+   "stan": "w_toku",
+   "start": "2026-12-23T03:37:38+01:00",
+   "koniec_szacowany": "2026-12-23T04:12:38+01:00",
+   "aktualizacja": "2026-12-23T03:37:38+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
