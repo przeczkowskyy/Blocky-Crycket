@@ -2,8 +2,30 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T05:53:44+01:00",
+ "aktualizacja": "2026-12-23T05:53:49+01:00",
  "prace": [
+  {
+   "id": "efekty-dzungla",
+   "tytul": "Efekty umiejetnosci Dzungli wedlug arkuszy",
+   "stan": "w_toku",
+   "start": "2026-12-23T05:53:49+01:00",
+   "koniec_szacowany": "2026-12-23T08:23:49+01:00",
+   "aktualizacja": "2026-12-23T05:53:49+01:00",
+   "obszary": [
+    "model:zwijogon",
+    "model:gebokwiat",
+    "model:kokosowy_silacz",
+    "model:pancernik_ruin",
+    "model:waz_stu_lian",
+    "swiat/test_walki2/zrodla/ScenkaZwijogon.luau",
+    "swiat/test_walki2/zrodla/ScenkaGebokwiat.luau",
+    "swiat/test_walki2/zrodla/ScenkaKokosowy.luau",
+    "swiat/test_walki2/zrodla/ScenkaPancernik.luau",
+    "swiat/test_walki2/zrodla/ScenkaWaz.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
