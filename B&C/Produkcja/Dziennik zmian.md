@@ -15,7 +15,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
   - napis na końcu: „Now earn your own fish!”.
 - **Zostają:** Diamenty kupione za Robuxy, poziom, przedmioty, pet i umiejętność z samouczka.
 - **Kogo dotyczy:** samouczków zaczętych od tej wersji. Kto był w połowie albo już skończył, niczego nie traci.
-- **Sprawdzone:** cały samouczek w Studio 22/22 (na końcu 0 Rybek, 0 Diamentów, 38 questów bez postępu); testy bez gry: poradnik 23/23, stan gracza 65/65, zapis 36/36.
+- **Sprawdzone:** cały samouczek w Studio 22/22 (na końcu 0 Rybek, 0 Diamentów, 38 questów bez postępu); wyjście w połowie i powrót 14/14; testy bez gry: poradnik 23/23, stan gracza 65/65, zapis 36/36. Skrypt próby odmawia teraz zatrzymania na nieznanym kroku.
 - **Niesprawdzone:** prawdziwy telefon, kilku graczy naraz; Diamenty za Robuxy sprawdzone tylko w teście bez gry.
 - **Pliki:** `swiat/poradnik` (dane, serwer, testy, README), `swiat/stan_gracza` (serwer, test zapisu, README), `src/server/Questy`, `src/server/SklepRobux`, `src/server/Opcje` (pliki Pawła, zmiany oznaczone komentarzem „Karol 23.12.2026”); [[Rejestr decyzji]] D-330, [[Pytania otwarte]] 274, [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[Tablica questów (propozycja)]], [[Zadania]], `DOKUMENTACJA.md`.
 

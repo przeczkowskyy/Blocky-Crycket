@@ -227,6 +227,11 @@ def main():
     bez_zakladania = "--bez-zakladania" in argv  # 22.12.2026: gracz nie zakłada peta — po maks_s robi to serwer
     do_kroku = argv[argv.index("--do") + 1] if "--do" in argv else "gotowe"
     ponownie, samo = "--ponownie" in argv, "--samo" in argv
+    kroki_do = ("krol", "slime", "kowal", "ulepszenie", "bizuteria", "zagroda", "drzewko", "gotowe")
+    if do_kroku not in kroki_do:  # 23.12.2026: nieznany krok szedł do końca poradnika, a P15–P18 oblewały po nim
+        sys.exit("--do %s: próba zatrzymuje się tylko po: %s" % (do_kroku, ", ".join(kroki_do)))
+    if (ponownie or samo) and do_kroku == "gotowe":
+        sys.exit("--ponownie / --samo sprawdzają poradnik w połowie — dodaj --do <krok>, np. --do slime")
     os.makedirs(wyj, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
     from studio_mcp import StudioMCP, StudioError  # noqa: E402
@@ -455,6 +460,7 @@ def main():
             kz, at = js(KOD["kuznia"], "Server"), js(KOD["atrybuty_poradnika"], "Client")
             zapisz("ponownie", {"przed": sv0, "po": sv, "klient": kl, "kuznia_przed": kz0, "kuznia_po": kz, "haczyk": r, "atrybuty": at})
             punkt("P15", bool(sv.get("aktywny")) and sv.get("krok") == sv0.get("krok") and (sv.get("dary") or {}).get("skladniki") is True
+                  and (sv.get("dary") or {}).get("od_zera") is True  # D-330: zerowanie na końcu też po powrocie
                   and bool(kl.get("pasek")) and kl.get("krok") == sv0.get("krok") and kz.get("skladniki") == kz0.get("skladniki")
                   and kz.get("egzemplarze") == kz0.get("egzemplarze") and sv.get("zloto") == sv0.get("zloto"),
                   "krok przed %s, po %s (start %s); linijka „%s” %s; dary %s; składniki przed %s, po %s; Rybki %s → %s"
