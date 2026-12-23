@@ -735,9 +735,13 @@ zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w test
 | Ostrze niebios (Wojownik, cios specjalny), na ekranie SKY BLADE | wręcz | scenka `miecz_z_nieba`: krąg chmur ze złotą dziurą, spada skrzydlaty miecz, potem sześć mniejszych; zdarty pancerz = ozdoba `przeciety_puklerz` |
 | Młot światła (Wojownik, cios specjalny), na ekranie SUN HAMMER | wręcz | scenka `sloneczny_mlot`: młot składa się z cegieł światła i wbija wroga w ziemię, zostaje odcisk młota z wielkim gwoździem; ogłuszenie = ozdoba `mloteczki` (trzy krążące młotki) |
 | Kamienna skóra, na ekranie Stone Skin | na siebie | scenka `kamienna_zbroja`: głazy wyrywają się z ziemi, krążą i zatrzaskują w zbroję na tułowiu i barkach, dookoła wypiętrza się bruk; stan = ozdoba `kamienny_pas` (sześć głazów; gdy ktoś uderzy kota, głaz odbija cios łukami światła) |
-| Uderzenie z góry (Zwiadowca) | skok | wyskok łukiem nad celem, cios z góry, fala na ziemi |
-| Zatruta strzała | pocisk | duża strzała (jasne drzewce, świecący zielony grot z dwóch klinów, czerwone lotki na krzyż) z szeroką zieloną smugą, lot 0,45–0,7 s lekkim łukiem; od etapu 7 grot kończy lot na przedniej powierzchni celu (promień z łuku do piersi przecięty z bryłami celu, koniec liczony ze stycznej łuku) i strzała zostaje wbita 0,75 s (jedzie z celem przy odrzucie, potem gaśnie); słabe zielone światło (zasięg 3, gaśnie przy dolocie). Kamera zza łucznika z drugiej strony niż plan ogólny (`stronaKamery = -1`), w locie przechodzi w skos na obu; w tle tego ujęcia widać zabudowania wioski i ciemne tablice spoza areny (nie las — opis „od strony lasu” był błędny), zielony rozbłysk, bąbelki trucizny |
-| Skupienie | na siebie | złoty rozbłysk, złoty krąg pod stopami i iskry |
+| Uderzenie z góry (Zwiadowca), na ekranie Overhead Smash | skok | od 23.12.2026 scenka `niebieska_kometa` w `ScenkaZwiadowca.luau`: kot spada jako niebieska kometa, wróg stoi w koronie niebieskich bloków, nad nim otwiera się parasol wiatru, w ziemi zostaje wgniecenie |
+| Zatruta strzała (Zwiadowca), na ekranie Poison Arrow | pocisk | scenka `flakon_trucizny`: na strzale leci flakon trucizny (z procy leci sam flakon i koziołkuje), pęka w pierścień mazi, bańka i kałuża; trucizna = ozdoba `termometr`. Zwykły strzał z łuku bez zmian: strzała kończy lot na przedniej powierzchni celu i zostaje wbita 0,75 s |
+| Skupienie (Zwiadowca), na ekranie Focus | na siebie | scenka `zlote_oko`: nad kotem otwiera się złote kocie oko, celownik zaciska się, na ziemi róża wiatrów; stan = ozdoba `jablko` (jabłko ze strzałką na głowie) |
+| Krok cienia (Zwiadowca), na ekranie Shadow Step | skok | scenka `sztylet_cienia`: kot wpada w wir cienia, biegną ślady łapek, za wrogiem otwiera się dziura i wyskakuje z niej wielki sztylet, na ziemi cień kota; zdarty pancerz = ozdoba `przeciete_paski` |
+| Sidła (Zwiadowca), na ekranie Snare Trap | pocisk | scenka `potrzask_i_siec`: potrzask leci na linie, pod wrogiem zatrzaskują się wielkie szczęki, z góry spada sieć, zostaje pętla z kołkami; spowolnienie = ozdoba `kula_u_nogi` |
+| Taniec cieni (Zwiadowca, cios specjalny), na ekranie SHADOW DANCE | skok | scenka `taniec_kotow`: z kałuży cienia wybiegają trzy koty z cienia, obiegają wroga i zamykają go w klatce cięć; krwawienie = ozdoba `karmazynowa_wstazka` |
+| Ulewa strzał (Zwiadowca, cios specjalny), na ekranie ARROW STORM | pocisk | scenka `las_strzal`: wachlarz strzał jak ogon pawia, krąg na niebie i dziesięć strzał wbitych jak las w limonkową kałużę; trucizna = ozdoba `pomidor` (nabity strzałami), spowolnienie = ozdoba `przyszpilony` |
 | Kula ognia (Mag) | pocisk | kula z ogniem i światłem leci z kostura, wybuch, potem ogień na celu (podpalenie) |
 | Lodowy pocisk | pocisk | lodowy kryształ z rdzeniem, lodowy rozprysk; przy spowolnieniu „SPOWOLNIENIE!”, lodowe kryształy przy nogach, szron i lód pod stopami |
 | Bariera | na siebie | niebieska bańka (ForceField) wokół Maga, pulsuje przy pochłanianiu |
@@ -899,6 +903,9 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
 | Stan, który przyjmuje ciosy (bariera, skorupa, pas głazów) | pole `trafiony` w `K.stan` albo metoda `o:trafiony(punkt, kier)`: odtwarzacz woła ją, gdy właściciel dostał cios |
 | Stan przy plecach zamiast na głowie | `plecy = 1.4`–`1.9` w `K.stan`: zawsze po stronie pleców; nad głową bywa pod paskiem życia, z przodu zasłania pyszczek |
 | Stan, który ładnie się kończy (bańka pęka) | metoda `o:koniec()`: odtwarzacz woła ją, gdy stan mija sam, tuż przed usunięciem ozdoby |
+| Woda, błoto, dym, ogon, język | `K.sznur(p, gl, gl2, z, barwy, dl, neon)`: łańcuch zachodzących na siebie elips wzdłuż punktów `{ x, y, grubość }` |
+| Pocisk z przedmiotów | `Efekty.POCISKI.<nazwa> = K.pocisk(function(b) … return function(cf, wiek, u) … end end)`, przód w +X. Nazwa od `strzala…` ma dźwięk łuku, od `kamyk…` dźwięk procy |
+| Jak duży zrobić efekt wokół wroga | `K.cialo(D)`: promień samego ciała, bez maczugi i ogona, najwyżej 3,5 |
 | Własny ruch | `K.ruch(fx, czas, function(b) local rys = K.bryly(b, PRZEDMIOT) … end)` |
 
 **Na co uważać:**
@@ -1019,10 +1026,17 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 
 **Umiejętności Bagna (23.12.2026).** Siedem scenek w pięciu plikach: `ScenkaRechotek`, `ScenkaBulgotnik`, `ScenkaKlodoklap`, `ScenkaRopucha`, `ScenkaTopiel`.
 - Woda, błoto i dym to zachodzące na siebie `elipsa`. Fala błota z klocków `blok` wyglądała jak drewniana brama.
-- Fala błota: funkcja `sznur(punkty, …)` w `ScenkaTopiel.luau` układa elipsy wzdłuż dowolnej krzywej. Przyda się do języka, węża i pnącza.
+- Fala błota: `K.sznur` układa elipsy wzdłuż dowolnej krzywej. Przyda się do języka, węża i pnącza.
 - Chatka: cztery ściany mają zawias przy podłodze, więc po uderzeniu kładą się na zewnątrz, a kot zostaje w pustym środku.
 - Ozdoby na chwilę (kapelusz z lilii, dach chatki) nie są stanem: rysuje je scenka, a znikają po ok. 1,3 s.
 - Szczyty z podglądu: zwykłe trafienie 89–130 brył, krytyk 101–130; trochę więcej tylko, gdy wróg jeszcze płonie po ciosie Maga.
+
+**Umiejętności Zwiadowcy (23.12.2026, `ScenkaZwiadowca.luau`).** Siedem scenek i siedem ozdób stanu, każda umiejętność w osobnej funkcji.
+- Zatruta strzała ma dwie wersje pocisku: łuk (`strzala_flakon`) i proca (`kamyk_flakon`), wybiera je pole `bron.proca` we wpisie.
+- Potrzask i sieć jadą za wrogiem (`D:cfZiemi()` co klatkę), bo cios go odpycha.
+- Sieć jest szyta na miarę w chwili trafienia (`siec(R, H, zwiazana)`), żeby lina była cienka u małego i dużego wroga. Wróg powyżej 11 studów dostaje sieć bez węzła na górze.
+- Cień kota na ziemi: sylwetkę wydłuż ok. 1,7 raza w głąb i odbij `K.lustro`. Obrót o 180° kładzie ją głową do widza.
+- Szczyty (troll): zwykłe trafienie 94–127 brył, krytyk 103–130.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

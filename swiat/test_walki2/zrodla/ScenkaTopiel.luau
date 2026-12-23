@@ -37,17 +37,7 @@ local function zbuduj(K, Scenki, Efekty)
 	local DECHA = { { "blok", 2.3, 0.3, 0.6, 0, 0.14, 0, DESKA }, { "blok", 2.1, 0.3, 0.6, 0.1, -0.16, 0.04, DESKA_C } }
 	local DESKA_P = K.przedmiot("deska", DECHA)
 
-	-- sznur błota: zachodzące na siebie elipsy wzdłuż punktów { x, y, grubość }; gl = głębokość na początku i na końcu
-	local function sznur(p, gl: number, gl2: number, z: number, barwy, dl: number?)
-		local l, n = {}, #p
-		for i, q in p do
-			local a, c = p[math.max(i - 1, 1)], p[math.min(i + 1, n)]
-			local dx, dy = c[1] - a[1], c[2] - a[2]
-			local d = math.sqrt(dx * dx + dy * dy) / (if i == 1 or i == n then 1 else 2)
-			l[i] = { "elipsa", d * (dl or 2.3), q[3], gl + (gl2 - gl) * (i - 1) / (n - 1), q[1], q[2], z, barwy[(i - 1) % #barwy + 1], 0, 0, math.deg(math.atan2(dy, dx)) }
-		end
-		return l
-	end
+	local sznur = K.sznur
 
 	-- 1. zwinięta fala: gruby grzbiet zawija się nad głowę, jasna smuga po wierzchu, śliwkowy cień od środka, z czubka kapie
 	local grzbiet = { { -2.5, 0.8, 3.5 }, { -3, 2.3, 3.1 }, { -2.95, 3.8, 2.8 }, { -2.3, 5.2, 2.5 }, { -1.2, 6.25, 2.3 }, { 0.2, 6.75, 2.1 }, { 1.6, 6.6, 2 }, { 2.75, 5.9, 1.8 }, { 3.35, 4.9, 1.5 } }

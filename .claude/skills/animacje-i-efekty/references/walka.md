@@ -50,7 +50,7 @@ Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swoj
 6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
 
 ## Efekt z arkusza (Acid Splash, 22.12.2026)
-Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: potwór `ScenkaTroll.luau`, `ScenkaRopucha.luau`, `ScenkaTopiel.luau`, gracz `ScenkaWojownik.luau`.
+Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: potwór `ScenkaTroll.luau`, `ScenkaRopucha.luau`, `ScenkaTopiel.luau`, gracz `ScenkaWojownik.luau`, `ScenkaZwiadowca.luau`.
 
 **Składaj z klocków, nie z kodu.** Opisz każdy element arkusza jako `K.przedmiot` (lista brył), porównaj go z arkuszem w `podglad_przedmiotow.py`, a ruch daj gotowymi funkcjami: `K.spada`, `K.krag`, `K.pokaz`, `K.rozrzut`, `K.stan`. Tak powstały Trunk Slam i Root Grip.
 
@@ -102,6 +102,15 @@ Dopisane przy Bagnie (`ScenkaRechotek`, `ScenkaBulgotnik`, `ScenkaKlodoklap`, `S
 38. **Źródło czaru postaw tam, gdzie je widać.** Komin i latarnia nad wysokim potworem chowały się pod paskiem życia, więc stoją przed nim albo nad jego głową.
 39. **Rzecz, która się otwiera, daj na zawiasach** (ściany chatki, szczęki z kłody). Kot zostaje widoczny w środku.
 40. **Stan przy plecach** (`plecy` w `K.stan`), gdy na głowie schowałby się pod paskiem życia.
+
+Dopisane przy Zwiadowcy (`ScenkaZwiadowca`):
+41. **Mierz do ciała wroga, nie do jego szerokości** (`K.cialo`). Troll z maczugą ma 7 studów, a sam tułów 3: pułapka na 7 studów zakrywa pół areny.
+42. **Rzecz, która trzyma wroga (pułapka, sieć), jedzie razem z nim.** Cios go odpycha, a pusta sieć obok wygląda jak błąd.
+43. **Lina i siatka z walców, nie z klocków.** Z klocków wychodzi drewniany namiot. Grubość liny licz na miarę wroga, nie skaluj całej sieci.
+44. **Przedmioty wokół wroga ustaw przed jego brzuchem** (`K.cialo(D) * 0.9 + 0.5` ku widzowi). Bliżej chowają się w środku ciała.
+45. **Zostaw lukę z przodu.** Las strzał i klatka cięć muszą odsłaniać twarz wroga.
+46. **Płaskie rzeczy (pióra, wstążki) obracaj płasko do kamery,** a krąg na niebie pochyl o ok. 20° ku widzowi. Z boku widać tylko kreskę.
+47. **Kilka biegnących postaci wypuszczaj po kolei.** Trzy koty naraz zlewają się w jedną plamę.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

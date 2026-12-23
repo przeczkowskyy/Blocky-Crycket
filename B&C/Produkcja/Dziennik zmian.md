@@ -6,6 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 05:53 · Claude Code u Pawła (siedem umiejętności Zwiadowcy według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy; po krainie umiejętności gracza.
+- **Zwiadowca jest gotowy (7 z 7):**
+  - **Overhead Smash:** kot spada jako niebieska kometa, wróg stoi w koronie niebieskich bloków, na koniec otwiera się parasol wiatru.
+  - **Poison Arrow:** na strzale leci flakon trucizny (z procy koziołkuje sam flakon), pęka w pierścień mazi, bańkę z czaszką i kałużę. Otruty wróg ma termometr.
+  - **Focus:** złote kocie oko, celownik zaciska się na kocie, róża wiatrów na ziemi. Kot nosi na głowie jabłko ze strzałką.
+  - **Shadow Step:** wir cienia, ślady łapek, dziura za wrogiem i wielki sztylet, na ziemi cień kota. Zdarty pancerz to przecięte paski z wiszącą blachą.
+  - **Snare Trap:** potrzask na linie, wielkie szczęki, sieć z góry i pętla z kołkami. Spowolniony wróg ciągnie kulę u nogi.
+  - **Shadow Dance:** trzy koty z cienia obiegają wroga i zamykają go w klatce cięć. Krwawienie to karmazynowa wstążka.
+  - **Arrow Storm:** wachlarz strzał jak pawi ogon, krąg na niebie i las wbitych strzał w limonkowej kałuży. Trucizna to pomidor nabity strzałami.
+- **Przy uniku** każda umiejętność ma własne pudło, np. szczęki zatrzaskują się na pustym miejscu.
+- **Dla pozostałych sesji:** do wspólnych klocków doszły `K.sznur` (woda, błoto, dym, ogon), `K.pocisk` (pocisk z przedmiotów) i `K.cialo` (jak duży zrobić efekt wokół wroga). Wskazówki są w `swiat/test_walki2/README.md` i skillu `animacje-i-efekty`.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i filmy z Play (trafienie, krytyk, unik) bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaZwiadowca.luau`, `ScenkiWalki.luau`, `ScenkaTopiel.luau`, `OdtwarzaczWalki2.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 05:10 · Claude Code u Pawła (siedem umiejętności Bagna według arkuszy — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
 - **Bagno jest gotowe (7 z 7):**

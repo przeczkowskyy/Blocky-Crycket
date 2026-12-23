@@ -2002,7 +2002,7 @@ Choreo.pocisk = function(self, ev)
 		local piers = self:piers(z.cel)
 		local pow = self:powierzchnia(z.cel, start, piers) or piers
 		-- ile przed środkiem pocisku jest jego przód (grot strzały 2,1 studa; Efekty3D liczy z tego koniec lotu)
-		local strzala = nazwa == "strzala" or nazwa == "strzala_zwykla" or nazwa == "strzala_trujaca"
+		local strzala = string.sub(nazwa, 1, 7) == "strzala" -- strzala, strzala_zwykla, strzala_flakon…
 		local przod = c.grot or (if strzala then 2.1 elseif nazwa == "lod" then 0.85 else 0.35)
 		ev.punktTrafienia = pow
 		self:scenka(ev, "wypuszczenie", ev.lot, start)
@@ -2021,7 +2021,7 @@ Choreo.pocisk = function(self, ev)
 		end
 		if strzala then
 			self:dzwiek("strzal", 1.0)
-		elseif nazwa == "kamyk" or nazwa == "kamyk_trujacy" or nazwa == "kamyk_trujacy_candy" then
+		elseif string.sub(nazwa, 1, 5) == "kamyk" then
 			self:dzwiek("strzal", 1.3) -- proca (D-222): ten sam świst, wyżej
 		elseif c.dzwiekWypuszczenia then
 			self:dzwiekZdarzenia(c.dzwiekWypuszczenia, "czar", 1.0) -- własny wygląd aktora: kłąb pyłku, plunięcie jadem

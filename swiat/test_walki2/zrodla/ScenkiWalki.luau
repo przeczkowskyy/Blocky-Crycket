@@ -3789,6 +3789,19 @@ local function dodajKlocki(N)
 		}
 	end
 
+	-- sznur: zachodzące na siebie elipsy wzdłuż punktów { x, y, grubość } — woda, błoto, dym, macka, ogon (z klocków wychodzi
+	-- drewno); gl, gl2 = głębokość na początku i na końcu, dl = jak mocno elipsy na siebie zachodzą (2.3)
+	function N.sznur(p, gl: number, gl2: number, z: number, barwy, dl: number?, neon: boolean?)
+		local l, n = {}, #p
+		for i, q in p do
+			local a, c = p[math.max(i - 1, 1)], p[math.min(i + 1, n)]
+			local dx, dy = c[1] - a[1], c[2] - a[2]
+			local d = math.sqrt(dx * dx + dy * dy) / (if i == 1 or i == n then 1 else 2)
+			l[i] = { "elipsa", d * (dl or 2.3), q[3], gl + (gl2 - gl) * (i - 1) / (n - 1), q[1], q[2], z, barwy[(i - 1) % #barwy + 1], 0, 0, math.deg(math.atan2(dy, dx)), neon = neon }
+		end
+		return l
+	end
+
 	------------------------------------------------------------------ rysowanie
 	-- pionowy układ w punkcie: +X w prawo na ekranie, +Y w górę, +Z ku widzowi
 	local function kuKamerze(p: Vector3): CFrame
@@ -4118,6 +4131,36 @@ local function dodajKlocki(N)
 				end
 			end
 			return s
+		end
+	end
+
+	-- promień samego ciała (bez maczugi i długiego ogona), najwyżej 3,5: olbrzym nie dostaje efektu na pół areny
+	function N.cialo(D): number
+		return math.min(math.min(D.wpis.szerokosc, D.wpis.glebokosc) * 0.5 + 0.4, 3.5)
+	end
+
+	--[[ Pocisk z przedmiotów: Efekty.POCISKI.<nazwa> = K.pocisk(function(b) local rys = K.bryly(b, PRZEDMIOT); return function(cf,
+		wiek, u) … end end). Układ cf: +X do przodu, +Y w górę. Po locie wszystko wraca do puli; co zostaje w celu, rysuje scenka. ]]
+	function N.pocisk(przygotuj)
+		return function(fx, od: Vector3, do_: Vector3, czas: number, opcje)
+			local wziete = {}
+			local rys = przygotuj(function(ks: string, kolor: Color3, mat: Enum.Material?): BasePart
+				local p = wez(fx, ks, kolor, mat)
+				table.insert(wziete, { ks, p })
+				return p
+			end)
+			local wiek = 0
+			opcje.wLocie = function(cf: CFrame, u: number, d: number)
+				wiek += d
+				rys(cf * CFrame.Angles(0, math.pi / 2, 0), wiek, u) -- z układu lotu (przód −Z) na układ przedmiotu (przód +X)
+			end
+			opcje.poLocie = function()
+				for _, q in wziete do
+					oddaj(fx, q[1], q[2])
+				end
+				table.clear(wziete)
+			end
+			return fx.lotPocisku(fx, {}, od, do_, czas, opcje)
 		end
 	end
 

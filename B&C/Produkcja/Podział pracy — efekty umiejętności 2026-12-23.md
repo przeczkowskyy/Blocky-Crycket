@@ -14,8 +14,8 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 | Sesja | Kraina | Potem gracz | Stan |
 |---|---|---|---|
 | 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
-| 2 | Bagno (7) | Zwiadowca (7) | Bagno gotowe 23.12, Zwiadowca w toku (robi go sesja 1, od 05:10) |
-| 3 | Dżungla (7) | Mag (7) | wolna |
+| 2 | Bagno (7) | Zwiadowca (7) | gotowe 23.12 (zrobiła sesja 1) |
+| 3 | Dżungla (7) | Mag (7) | Dżungla w toku (robi ją sesja 1, od 05:53), Mag wolny |
 | 4 | Pustynia (11) | — | wolna |
 | 5 | Góry (11) | — | wolna |
 
@@ -114,13 +114,13 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 ### Zwiadowca (sesja 2)
 | Na ekranie | Wpis | Arkusz | Stan |
 |---|---|---|---|
-| Overhead Smash | `zwiadowca:lesny_troll:10:3:uderzenie_z_gory` | `gracz_overhead_smash` | |
-| Poison Arrow | `zwiadowca:lesny_troll:10:3:zatruta_strzala` | `gracz_poison_arrow` | |
-| Focus | `zwiadowca:lesny_troll:10:3:skupienie` | `gracz_focus` | |
-| Shadow Step | `zwiadowca:lesny_troll:10:4:krok_cienia` | `gracz_shadow_step` | |
-| Snare Trap | `zwiadowca:lesny_troll:10:1:sidla` | `gracz_snare_trap` | |
-| Shadow Dance | `zwiadowca:lesny_troll:10:2:taniec_cieni` | `gracz_shadow_dance` | |
-| Arrow Storm | `zwiadowca:lesny_troll:10:1:ulewa_strzal` | `gracz_arrow_storm` | |
+| Overhead Smash | `zwiadowca:lesny_troll:10:3:uderzenie_z_gory` | `gracz_overhead_smash` | ✅ 23.12 |
+| Poison Arrow | `zwiadowca:lesny_troll:10:3:zatruta_strzala` | `gracz_poison_arrow` | ✅ 23.12 |
+| Focus | `zwiadowca:lesny_troll:10:3:skupienie` | `gracz_focus` | ✅ 23.12 |
+| Shadow Step | `zwiadowca:lesny_troll:10:4:krok_cienia` | `gracz_shadow_step` | ✅ 23.12 |
+| Snare Trap | `zwiadowca:lesny_troll:10:1:sidla` | `gracz_snare_trap` | ✅ 23.12 |
+| Shadow Dance | `zwiadowca:lesny_troll:10:2:taniec_cieni` | `gracz_shadow_dance` | ✅ 23.12 |
+| Arrow Storm | `zwiadowca:lesny_troll:10:1:ulewa_strzal` | `gracz_arrow_storm` | ✅ 23.12 |
 
 ### Mag (sesja 3)
 | Na ekranie | Wpis | Arkusz | Stan |
@@ -152,11 +152,14 @@ Te same co w [[Podział pracy na cztery sesje 2026-12-22]]: kolejka do Play (`te
 - **Barwy:** w grze żółte złoto robi się oliwkowe (bierz `#FF9F26`), niebieski jaśnieje, jasny kamień robi się biały.
 - **Stan przy plecach kota:** pole `plecy` w `K.stan`. Dobre dla ozdób, które nad głową weszłyby pod pasek życia.
 - **Osłona, która ładnie pęka na koniec:** funkcja `koniec` w stanie.
+- **Woda, błoto, dym, ogon, język, wąż:** `K.sznur`, łańcuch elips wzdłuż dowolnej krzywej. Z klocków wychodzi drewno.
+- **Pocisk z własnych przedmiotów:** `K.pocisk`. Wzory: strzała z flakonem i potrzask na linie w `ScenkaZwiadowca.luau`.
+- **Jak duży zrobić efekt wokół wroga:** `K.cialo(D)`, promień samego ciała bez maczugi i ogona.
 - Opis wszystkich: `swiat/test_walki2/README.md`.
 
 ## Do przeniesienia do wspólnych
 Tu sesje dopisują brakujące klocki i znalezione błędy.
-- `sznur` w `ScenkaTopiel.luau`: łańcuch elips wzdłuż dowolnej krzywej. Tak powstają woda, błoto i dym; z klocków wychodzi drewno.
+- Na razie nic nie czeka.
 
 ## Powiązane
 - [[Rejestr decyzji]] (D-326), [[Zadania]], [[Podział pracy na cztery sesje 2026-12-22]]

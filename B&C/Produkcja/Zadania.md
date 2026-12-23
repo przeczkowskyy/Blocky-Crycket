@@ -52,8 +52,10 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena nowych umiejętności Lasu i Wojownika (filmy w raportach `r-20261223-031957-66c3` i `r-20261223-041225-131b`) · Paweł · #gra/bc
   - [x] Umiejętności Bagna (7) według arkuszy: plask, mydlana bańka, ogniki, paszcza z kłody, wąż dymu, chatka z nieba, fala błota — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena nowych umiejętności Bagna (film w raporcie `r-20261223-050852-adbd`) · Paweł · #gra/bc
-  - [ ] Zwiadowca (7) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 1 · #gra/bc
-  - [ ] Dżungla (7), potem Mag (7) według arkuszy · agent Pawła, sesja 3 · #gra/bc
+  - [x] Umiejętności Zwiadowcy (7) według arkuszy: kometa, flakon trucizny, złote oko, sztylet z cienia, potrzask z siecią, trzy koty z cienia, las strzał — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: ocena nowych umiejętności Zwiadowcy (film w raporcie `r-20261223-055323-3e9c`) · Paweł · #gra/bc
+  - [ ] Dżungla (7) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 1 · #gra/bc
+  - [ ] Mag (7) według arkuszy · wolne, bierze pierwsza wolna sesja · #gra/bc
   - [ ] Pustynia (11) według arkuszy · agent Pawła, sesja 4 · #gra/bc
   - [ ] Góry (11) według arkuszy · agent Pawła, sesja 5 · #gra/bc
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
