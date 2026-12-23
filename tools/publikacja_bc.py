@@ -305,6 +305,7 @@ for _, n in { %s } do
 		continue
 	end
 	local skrypty, zeStraznikiem, znaczniki = 0, 0, 0
+	local scenki = {}
 	for _, d in k:GetDescendants() do
 		if d:IsA("LuaSourceContainer") then
 			skrypty += 1
@@ -312,6 +313,9 @@ for _, n in { %s } do
 			for _, wz in wzory do
 				if string.find(s, "\n" .. wz, 1, true) then
 					zeStraznikiem += 1
+					if n == "TestWalki2" and d.Parent.Name == "Moduly" and string.match(d.Name, "^Scenka%%u") then
+						table.insert(scenki, d.Name)
+					end
 					break
 				end
 			end
@@ -330,11 +334,19 @@ for _, n in { %s } do
 		end
 	end
 	table.sort(hz)
-	w[n] = { skrypty = skrypty, zeStraznikiem = zeStraznikiem, zeZnacznikami = znaczniki,
+	w[n] = { skrypty = skrypty, zeStraznikiem = zeStraznikiem, zeZnacznikami = znaczniki, scenkiZeStraznikiem = scenki,
 		publikacja = k:GetAttribute("%s"), haczyki = hz, wydanie = k:GetAttribute("%s") }
 end
 return H:JSONEncode(w)
 ''' % (", ".join(json.dumps(k) for k in kontenery), ATR_PUBLIKACJI, ATR_WYDANIA)
+
+
+def scenki_w_budowie(x):
+    """Scenki umiejętności (TestWalki2/Moduly/Scenka<Nazwa>) wgrane do Studio, ale jeszcze nie w repo: druga osoba je
+    właśnie robi. Zostają ze strażnikiem, a wczytywanie scenek w OdtwarzaczWalki2 (pcall) pomija je poza Studio
+    i umiejętność gra dawny efekt — nie zatrzymują więc wydania. Scenka z repo ze strażnikiem to nadal błąd."""
+    zrodla = os.path.join(REPO, "swiat", "test_walki2", "zrodla")
+    return sorted(n for n in x.get("scenkiZeStraznikiem") or [] if not os.path.exists(os.path.join(zrodla, n + ".luau")))
 
 
 def _studio(sid_arg):
@@ -519,7 +531,13 @@ def buduj(publikacja, studio=None, tylko=""):
             testowe = [h.split("/")[-1] for h in p.get("haczyki_testowe", [])]
             if x.get("brak"):
                 zle.append("%s: brak kontenera" % k)
-            elif publikacja and (x.get("publikacja") is not True or x.get("zeStraznikiem") or x.get("zeZnacznikami")
+            w_budowie = scenki_w_budowie(x) if publikacja else []
+            if w_budowie:
+                print("scenki w budowie (gra je pomija, gra dawny efekt): " + ", ".join(w_budowie))
+            if x.get("brak"):
+                pass
+            elif publikacja and (x.get("publikacja") is not True or x.get("zeStraznikiem", 0) > len(w_budowie)
+                                 or x.get("zeZnacznikami")
                                  or set(testowe) & set(x.get("haczyki") or [])):
                 zle.append("%s: Publikacja=%s, ze strażnikiem %s, ze znacznikami %s, haczyki %s"
                            % (k, x.get("publikacja"), x.get("zeStraznikiem"), x.get("zeZnacznikami"), x.get("haczyki")))
