@@ -2323,7 +2323,8 @@ Gra: bc
   - skupienie: złoty celownik za głową.
 - **Każdy stan ma swoje miejsce na postaci**, więc dwa naraz się nie zlewają.
 - **Zmienia D-326 w jednym punkcie:** osobny stan z arkusza nie zostaje już na postaci. Reszta każdej umiejętności bez zmian.
-- **Jest w Studio, nieopublikowane.** Cofnięcie jednego stanu to usunięcie jednej linijki z tabeli `STANY` w `ScenkaStany.luau`. Czy zostaje, pyta 279 w [[Pytania otwarte]].
+- **Jest w Studio.** Cofnięcie jednego stanu to usunięcie jednej linijki z tabeli `STANY` w `ScenkaStany.luau`. Czy zostaje, pyta 279 w [[Pytania otwarte]].
+- **U testerów od wersji 2165** (23.12, 11:23; publikację zlecił Karol). Status bez zmian: propozycja, pytanie 279 czeka na Pawła.
 
 ### D-330 Po samouczku start od zera: 0 Rybek, 0 Diamentów, żadnego questa do odebrania
 ✅ zatwierdzona · gra / poradnik / ekonomia / questy · 2026-12-23 · źródło: Karol na czacie z agentem 23.12: „Właśnie podoba mi sie to w samouczku że dostaje sie te 715 rybek. Te rzeczy powinny być za darmo. Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami do odchaczenia” · zdecydował: Karol 2026-12-23
@@ -2336,3 +2337,4 @@ Gra: bc
 - **Od kiedy:** samouczki zaczęte od tej wersji. Kto był w połowie wcześniejszego, niczego nie traci.
 - **Rozstrzyga** pytanie 274 wariantem (a); uzupełnia D-292.
 - **Uwaga agenta (D-114):** zgoda. Pierwsze własne wykucie (100 Rybek) wypada po kilku walkach, więc gracz od razu ma po co walczyć. Zmienię zdanie, jeśli testerzy będą odchodzić zaraz po samouczku.
+- **Opublikowane** 23.12.2026 o 11:23 jako wersja 2165 (zgoda: Karol na czacie).

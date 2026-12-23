@@ -2975,7 +2975,7 @@ Szczegóły: Legendary wypada średnio co ok. 38 wykuć, a pasek od pierwszego d
 
 ## 279. Paweł: jeden wygląd każdego stanu — zostaje?
 - Paweł 23.12: ozdób jest za dużo, ogłuszenie mogłoby mieć jedną animację, na przykład gwiazdki nad głową.
-- Agent zrobił tak wszystkie dziewięć stanów. Są w Studio, film w raporcie `r-20261223-095426-9cde`.
+- Agent zrobił tak wszystkie dziewięć stanów. Są w Studio, film w raporcie `r-20261223-095426-9cde`. Od wersji 2165 (23.12, 11:23) widzą je testerzy.
 - (a) zostaje wszędzie — poleca agent; (b) tylko ogłuszenie, reszta po staremu; (c) zostaje, ale wskazany stan do zmiany.
 Gra: bc
 

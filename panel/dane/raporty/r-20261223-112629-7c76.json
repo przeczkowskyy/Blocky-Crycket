@@ -1,0 +1,14 @@
+{
+ "id": "r-20261223-112629-7c76",
+ "tytul": "Wersja 2165 u testerów: po samouczku start od zera",
+ "opis_md": "**Opublikowane 23.12 o 11:23.** Kto jest w grze, musi wejść ponownie.\n\n**Po samouczku gracz zaczyna od zera (decyzja Karola)**\n- 715 Rybek od Króla zostaje, więc wszystko w samouczku jest za darmo.\n- Na końcu gracz ma 0 Rybek i 0 Diamentów, a żaden quest nie ma postępu ani nagrody do odebrania.\n- Zostają: poziom, przedmioty, pet, umiejętność i Diamenty kupione za Robuxy.\n- Kto był w połowie samouczka albo już go skończył, niczego nie traci.\n\n**Jeden wygląd każdego stanu w walce (praca Pawła)**\n- Ogłuszenie to zawsze trzy gwiazdki nad głową, a pozostałe osiem stanów też ma po jednym symbolu.\n- Obrażenia i czasy tur są takie same jak wcześniej.\n- Paweł: pytanie, czy ten wygląd zostaje, nadal czeka na Twoją odpowiedź.\n\n**Sprawdzone w Studio:** cały samouczek 22/22, wyjście w połowie i powrót 14/14, szybka próba walk 111/111.\n\n**Niesprawdzone:** prawdziwy telefon i kilku graczy naraz.\n\nSzczegóły: D-330, D-329, pytania 274 i 279.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-23T11:26:29+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

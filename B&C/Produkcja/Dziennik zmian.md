@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 11:26 · Claude Code u Karola (wersja 2165 dla testerów: start od zera po samouczku, nowy wygląd stanów w walce)
+- **Opublikowane 23.12 o 11:23, wersja 2165.** Testerzy mieli wcześniej 2158. Kto jest w grze, musi wejść ponownie.
+- **Zgoda:** Karol na czacie, „Tak” na pytanie o publikację startu od zera razem z nowym wyglądem stanów od Pawła.
+- **Co doszło od 2158:**
+  - po samouczku 0 Rybek, 0 Diamentów i questy bez postępu (D-330);
+  - jeden stan = jeden wygląd na postaci w walce (D-329). To nadal propozycja, pytanie 279 czeka na Pawła.
+- **Sprawdzone przed wydaniem (w Studio):** cały samouczek 22/22, powrót w połowie 14/14, szybka próba walki 111/111, Studio zgodne z GitHubem.
+- **Niesprawdzone:** prawdziwy telefon i kilku graczy naraz.
+- **Pliki:** [[Zadania]], [[Rejestr decyzji]] (dopiski w D-329 i D-330), [[Pytania otwarte]] 279.
+
 ## 2026-12-23 10:18 · Claude Code u Karola (po samouczku start od zera — D-330; w Studio, nieopublikowane)
 - **Decyzja Karola (23.12, czat):** „Właśnie podoba mi sie to w samouczku że dostaje sie te 715 rybek. Te rzeczy powinny być za darmo. Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami do odchaczenia”. Rozstrzyga pytanie 274.
 - **Zmiana w grze:**
