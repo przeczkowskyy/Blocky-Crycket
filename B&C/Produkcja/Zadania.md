@@ -47,6 +47,12 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena nowego Spore Cloud (film w raporcie `r-20261223-010845-0236`) · Paweł · #gra/bc
   - [x] Obrazki referencyjne wszystkich umiejętności (D-326): 59 nowych arkuszy, komplet 62 w `assets/refs/vfx_umiejetnosci/` · agent Pawła · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: obejrzeć arkusze i napisać, które zmienić (raport `r-20261223-023356-4d5f`) · Paweł · #gra/bc
+  - [x] Trunk Slam Leśnego Trolla i Root Grip Strażnika Gaju według arkuszy (D-326): cały Las gotowy — w Studio, próby w Play przeszły · agent Pawła · #gra/bc · ✅ 2026-12-23
+  - [ ] Umiejętności Wojownika (7) według arkuszy · agent Pawła, sesja 1 · #gra/bc
+  - [ ] Bagno (7), potem Zwiadowca (7) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 2 · #gra/bc
+  - [ ] Dżungla (7), potem Mag (7) według arkuszy · agent Pawła, sesja 3 · #gra/bc
+  - [ ] Pustynia (11) według arkuszy · agent Pawła, sesja 4 · #gra/bc
+  - [ ] Góry (11) według arkuszy · agent Pawła, sesja 5 · #gra/bc
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc

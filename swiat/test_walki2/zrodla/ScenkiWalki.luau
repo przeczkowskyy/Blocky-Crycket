@@ -69,7 +69,7 @@ local function r(a: number, b: number): number
 end
 
 ------------------------------------------------------------------ pula brył
--- kształt: "kula", "blok", "walec", "elipsa" (kula o trzech różnych wymiarach)
+-- kształt: "kula", "blok", "walec", "elipsa" (kula o trzech różnych wymiarach), "klin" (Wedge), "rog" (CornerWedge)
 local function wez(fx, ksztalt: string, kolor: Color3, mat: Enum.Material?): BasePart
 	fx.pulaBryl = fx.pulaBryl or {}
 	local pula = fx.pulaBryl[ksztalt]
@@ -84,6 +84,10 @@ local function wez(fx, ksztalt: string, kolor: Color3, mat: Enum.Material?): Bas
 			p.Shape = Enum.PartType.Ball
 		elseif ksztalt == "walec" then
 			p.Shape = Enum.PartType.Cylinder
+		elseif ksztalt == "klin" then
+			p.Shape = Enum.PartType.Wedge
+		elseif ksztalt == "rog" then
+			p.Shape = Enum.PartType.CornerWedge
 		elseif ksztalt == "elipsa" then
 			fx:nowa("SpecialMesh", { MeshType = Enum.MeshType.Sphere }, p)
 		end
@@ -3642,7 +3646,389 @@ M.narzedzia = {
 	slupy = slupy, snop = snop, promienie = promienie, promienPostaci = promienPostaci, bryzg = bryzg, obloki = obloki, pazury = pazury,
 	iskry = iskry, rdzen = rdzen, przodKamery = przodKamery, nowyStatus = nowyStatus,
 	ruch = ruch, ust = ust, -- ScenkaSlime (22.12.2026)
+	-- arkusze D-326 (23.12.2026)
+	hex = hex, zPalety = zPalety, punktA = punktA, sierp = sierp, srodekZamachu = srodekZamachu, rzuty = rzuty, wyrasta = wyrasta,
+	korona = korona, babelki = babelki, cien = cien, lampka = lampka, liscie = liscie, jezyki = jezyki,
 }
+
+--[[ KLOCKI DO ARKUSZY (23.12.2026, D-326) — wspólne dla plików Scenka<Nazwa>.luau, żeby efekt był opisem kształtów, a nie kodem.
+	Układ przedmiotu: środek w (0, 0, 0), +X w prawo na ekranie, +Y w górę, +Z ku widzowi; wymiary w studach (kot ma ok. 4).
+	Bryła = { kształt,  wymiar X, Y, Z,  miejsce X, Y, Z,  "#barwa",  obrót X, Y, Z w stopniach }, do tego pola: neon = true (barwa
+	taka, jaka ma być NA EKRANIE: przelicza ją naNeon), prz = przezroczystość, rot = CFrame zamiast stopni.
+	Kształty: blok, kula, elipsa, walec (oś wzdłuż X), klin (stok opada ku −Z), rog (kolec z czubkiem nad rogiem podstawy).
+	Podgląd obok arkusza: python -B swiat/test_walki2/testy/podglad_przedmiotow.py Scenka<Nazwa> ]]
+M.PRZEDMIOTY = {}
+local function dodajKlocki(N)
+	local V = Vector3.new
+
+	-- barwa na ekranie → barwa części z materiału Neon (pomiar z nagrań: średnie barwy świecą dużo jaśniej)
+	local NA_EKRANIE, W_CZESCI = { 0, 17, 38, 68, 165, 205, 226, 242, 255 }, { 0, 20, 42, 62, 98, 112, 140, 154, 180 }
+	local function kanal(x: number): number
+		local v = x * 255
+		for i = 2, #NA_EKRANIE do
+			if v <= NA_EKRANIE[i] then
+				local u = (v - NA_EKRANIE[i - 1]) / (NA_EKRANIE[i] - NA_EKRANIE[i - 1])
+				return (W_CZESCI[i - 1] + (W_CZESCI[i] - W_CZESCI[i - 1]) * u) / 255
+			end
+		end
+		return W_CZESCI[#W_CZESCI] / 255
+	end
+	function N.naNeon(kolor: string): Color3
+		local c = hex(kolor)
+		return Color3.new(kanal(c.R), kanal(c.G), kanal(c.B))
+	end
+
+	------------------------------------------------------------------ listy brył
+	local function obrotBryly(q): CFrame?
+		if q.rot then
+			return q.rot
+		elseif q[9] or q[10] or q[11] then
+			return CFrame.Angles(rad(q[9] or 0), rad(q[10] or 0), rad(q[11] or 0))
+		end
+		return nil
+	end
+
+	-- lista brył → gotowy przedmiot; nazwa służy podglądowi obok arkusza
+	function N.przedmiot(nazwa: string, lista)
+		local t = {}
+		for i, q in lista do
+			t[i] = { ks = if q[1] == "kula" and (q[2] ~= q[3] or q[3] ~= q[4]) then "elipsa" else q[1], wym = V(q[2], q[3], q[4]), poz = V(q[5], q[6], q[7]), rot = obrotBryly(q),
+				kolor = if q.neon then N.naNeon(q[8]) else hex(q[8]), mat = if q.neon then NEON else GLADKI, prz = q.prz }
+		end
+		M.PRZEDMIOTY[nazwa] = t
+		return t
+	end
+
+	-- łączy listy w jedną: razem({ lista, x, y, z, obrót X, Y, Z w stopniach, wielkość }, …)
+	function N.razem(...)
+		local w = {}
+		for _, c in { ... } do
+			local cf = CFrame.new(c[2] or 0, c[3] or 0, c[4] or 0) * CFrame.Angles(rad(c[5] or 0), rad(c[6] or 0), rad(c[7] or 0))
+			local sk = c[8] or 1
+			for _, q in c[1] do
+				local x = cf * CFrame.new(q[5] * sk, q[6] * sk, q[7] * sk)
+				local rot = obrotBryly(q)
+				if rot then
+					x *= rot
+				end
+				local p = x.Position
+				table.insert(w, { q[1], q[2] * sk, q[3] * sk, q[4] * sk, p.X, p.Y, p.Z, q[8], rot = CFrame.new(p * -1) * x, neon = q.neon, prz = q.prz })
+			end
+		end
+		return w
+	end
+
+	-- odbicie lewo–prawo (druga szczęka, drugie skrzydło); nie dla kształtu „rog”
+	function N.lustro(lista)
+		local w = {}
+		for i, q in lista do
+			local rot = obrotBryly(q)
+			if rot then
+				local a, c = rot.RightVector, rot.UpVector
+				local e = a:Cross(c)
+				rot = CFrame.fromMatrix(Vector3.zero, V(a.X, a.Y * -1, a.Z * -1), V(c.X * -1, c.Y, c.Z), V(e.X * -1, e.Y, e.Z))
+			end
+			w[i] = { q[1], q[2], q[3], q[4], q[5] * -1, q[6], q[7], q[8], rot = rot, neon = q.neon, prz = q.prz }
+		end
+		return w
+	end
+
+	--[[ Pierścień albo łuk z klocków w płaszczyźnie ekranu. o: R, szer (paska), gr = 0.4, n = 12, od = 0, do_ = 360 w stopniach
+		(0 = prawo, 90 = góra), barwy = { "#…" } po kolei, neon, ostro = true: końce zwężają się (sierp; brzeg zewnętrzny na R), z. ]]
+	function N.luk(o)
+		local l, od, n = {}, o.od or 0, o.n or 12
+		local krok = ((o.do_ or 360) - od) / n
+		for i = 1, n do
+			local kat = od + krok * (i - 0.5)
+			local w = o.szer * (if o.ostro then math.sin(math.pi * (i - 0.5) / n) ^ 0.7 else 1)
+			local R = o.R - (if o.ostro then w / 2 else 0)
+			l[i] = { "blok", w, 2 * (R + w / 2) * math.tan(rad(math.abs(krok) / 2)) * 1.03, o.gr or 0.4, math.cos(rad(kat)) * R, math.sin(rad(kat)) * R, o.z or 0,
+				o.barwy[(i - 1) % #o.barwy + 1], 0, 0, kat, neon = o.neon }
+		end
+		return l
+	end
+
+	-- krążki jeden na drugim, przodem do widza (słoje, moneta, tarcza): kregi = { { promień, "#barwa", neon? }, … } od największego;
+	-- krok = o ile każdy następny jest grubszy (wystaje z obu stron)
+	function N.krazki(kregi, gr: number, krok: number?)
+		local l = {}
+		for i, q in kregi do
+			l[i] = { "walec", gr + (krok or 0.06) * (i - 1), q[1] * 2, q[1] * 2, 0, 0, 0, q[2], 0, 90, 0, neon = q[3] }
+		end
+		return l
+	end
+
+	-- sześciokąt przodem do widza (R = do rogu)
+	function N.heks(R: number, gr: number, barwa: string, neon: boolean?)
+		local l = {}
+		for i = 1, 3 do
+			l[i] = { "blok", R, R * 1.732, gr, 0, 0, 0, barwa, 0, 0, i * 60, neon = neon }
+		end
+		return l
+	end
+
+	-- trójkąt czubkiem w górę, podstawa w y = 0: ząb, kolec, płomień, drzazga (lewa połowa w pierwszej barwie, prawa w drugiej)
+	function N.zab(wys: number, szer: number, gr: number, lewa: string, prawa: string?, neon: boolean?)
+		return {
+			{ "klin", gr, wys, szer / 2, szer / -4, wys / 2, 0, lewa, 0, 90, 0, neon = neon },
+			{ "klin", gr, wys, szer / 2, szer / 4, wys / 2, 0, prawa or lewa, 0, -90, 0, neon = neon },
+		}
+	end
+
+	-- romb pionowy, środek w (0, 0, 0): kryształ, liść, diament; gorny = jaka część wysokości jest nad środkiem (0,5 = równy)
+	function N.romb(wys: number, szer: number, gr: number, lewa: string, prawa: string?, gorny: number?, neon: boolean?)
+		local g = wys * (gorny or 0.5)
+		return N.razem({ N.zab(g, szer, gr, lewa, prawa, neon) }, { N.zab(wys - g, szer, gr, prawa or lewa, lewa, neon), 0, 0, 0, 0, 0, 180 })
+	end
+
+	------------------------------------------------------------------ rysowanie
+	-- pionowy układ w punkcie: +X w prawo na ekranie, +Y w górę, +Z ku widzowi
+	local function kuKamerze(p: Vector3): CFrame
+		return CFrame.lookAt(p, p - przodKamery(p))
+	end
+	N.kuKamerze = kuKamerze
+
+	--[[ Bryły przedmiotu z puli i funkcja, która je ustawia: rysuj(cf, w, sy, maska). w = wielkość (0 chowa), sy = rozciągnięcie
+		w pionie (1 = zwykłe, 0,6 = rozpłaszczony), maska(i) = mnożnik wielkości bryły i (pojawianie się po kawałku).
+		b = funkcja, którą daje K.ruch. ]]
+	function N.bryly(b, przedmiot)
+		local cz = {}
+		for i, q in przedmiot do
+			cz[i] = b(q.ks, q.kolor, q.mat)
+		end
+		return function(cf: CFrame, w: number, sy: number?, maska)
+			local y = sy or 1
+			local x = 1 / math.sqrt(math.max(y, 0.05))
+			for i, q in przedmiot do
+				local wym, poz = q.wym * (if maska then w * maska(i) else w), q.poz * w
+				if y ~= 1 then
+					poz = V(poz.X * x, poz.Y * y, poz.Z * x)
+					if q.ks == "kula" then
+						wym *= 1
+					elseif q.rot then
+						local a, c, e = q.rot.RightVector, q.rot.UpVector, q.rot.LookVector
+						wym = V(wym.X * V(a.X * x, a.Y * y, a.Z * x).Magnitude, wym.Y * V(c.X * x, c.Y * y, c.Z * x).Magnitude, wym.Z * V(e.X * x, e.Y * y, e.Z * x).Magnitude)
+					else
+						wym = V(wym.X * x, wym.Y * y, wym.Z * x)
+					end
+				end
+				local c = cf * CFrame.new(poz)
+				ust(cz[i], wym, if q.rot then c * q.rot else c, q.prz)
+			end
+		end
+	end
+
+	--[[ Jeden przedmiot na scenie: wyrasta, stoi, kurczy się. o: czas; cf = gdzie stoi albo ruch(wiek, u) → CFrame, mnożnik wielkości?,
+		rozciągnięcie?, maska?; w = 1; rosnie = 0.16; znika = 0.2 ]]
+	function N.pokaz(fx, przedmiot, o)
+		return ruch(fx, o.czas, function(b)
+			local rys = N.bryly(b, przedmiot)
+			local rosnie, znika = o.rosnie or 0.16, o.znika or 0.2
+			return function(wiek, u)
+				local cf, m, sy, maska = o.cf, 1, nil, nil
+				if o.ruch then
+					cf, m, sy, maska = o.ruch(wiek, u)
+				end
+				local g = (if rosnie > 0 then sprezyscie(wiek / rosnie) else 1) * (if znika > 0 then 1 - gladko((wiek - (o.czas - znika)) / znika) else 1)
+				rys(cf, (o.w or 1) * g * (m or 1), sy, maska)
+			end
+		end)
+	end
+
+	--[[ Przedmioty w kręgu wokół `srodek` (punkt na ziemi). przedmiot = jeden albo { kilka } branych po kolei. o: ile, R, czas, w = 1;
+		od = 0, do_ = 360: kąty w stopniach, 0 = w prawo na ekranie, 90 = za środkiem, 270 = przed nim (przerwa z przodu: od = -60,
+		do_ = 240); pochyl = stopnie na zewnątrz (ujemne: do środka); wys = nad ziemią; kolejno = ile sekund zajmuje pojawienie się
+		wszystkich; rosnie = 0.17; znika = 0.25; losowo = rozrzut wielkości (0.15); doWidza = przodem do kamery zamiast na zewnątrz;
+		ruch = funkcja(wiek, i, u, kat) → mnożnik promienia, podniesienie, obrót przedmiotu (CFrame albo nil), mnożnik wielkości;
+		przed = mnożnik wielkości tych najbliżej widza (1), żeby nie zasłoniły nóg ]]
+	function N.krag(fx, srodek: Vector3, przedmiot, o)
+		local rozne = if przedmiot[1].ks then { przedmiot } else przedmiot
+		return ruch(fx, o.czas, function(b)
+			local l, od, zakres = {}, o.od or 0, (o.do_ or 360) - (o.od or 0)
+			for i = 1, o.ile do
+				local s = if zakres >= 360 then (i - 1) / o.ile elseif o.ile > 1 then (i - 1) / (o.ile - 1) else 0.5
+				l[i] = { rys = N.bryly(b, rozne[(i - 1) % #rozne + 1]), kat = rad(od + zakres * s), o = (o.kolejno or 0) * (i - 1) / o.ile, w = (o.w or 1) * (1 + r(-1, 1) * (o.losowo or 0)) }
+			end
+			local uklad, rosnie, znika = kuKamerze(srodek), o.rosnie or 0.17, o.znika or 0.25
+			return function(wiek, u)
+				for i, q in l do
+					local t = wiek - q.o
+					local g = (if t <= 0 then 0 elseif rosnie > 0 then sprezyscie(t / rosnie) else 1) * (if znika > 0 then 1 - gladko((wiek - (o.czas - znika)) / znika) else 1)
+					local mR, h, obr, mw = 1, 0, nil, 1
+					if o.ruch then
+						mR, h, obr, mw = o.ruch(math.max(t, 0), i, u, q.kat)
+					end
+					if o.przed then
+						mw = (mw or 1) * (1 - (1 - o.przed) * math.max(0, math.sin(q.kat) * -1))
+					end
+					local R = o.R * (mR or 1)
+					local c = uklad * CFrame.new(math.cos(q.kat) * R, (o.wys or 0) + (h or 0), math.sin(q.kat) * R * -1)
+					if not o.doWidza then
+						c *= CFrame.Angles(0, q.kat + math.pi / 2, 0)
+					end
+					if o.pochyl then
+						c *= CFrame.Angles(rad(o.pochyl), 0, 0)
+					end
+					q.rys(if obr then c * obr else c, q.w * g * (mw or 1))
+				end
+			end
+		end)
+	end
+
+	--[[ Drobiazgi: lecą, koziołkują i odbijają się od ziemi. przedmioty = { kilka } branych po kolei. o: p = skąd; ile; sila = 14 (na boki);
+		gora = 14; czas = 1; podloga = Y ziemi; w = 1; kier = dokąd głównie lecą (bez tego dookoła). Ku kamerze lecą słabiej, żeby
+		nie zasłoniły postaci. ]]
+	function N.rozrzut(fx, przedmioty, o)
+		return ruch(fx, o.czas or 1, function(b)
+			local l, przod, podloga = {}, przodKamery(o.p), o.podloga or o.p.Y - 3
+			for i = 1, o.ile do
+				local kat = (i + r(-0.3, 0.3)) / o.ile * 6.283
+				local v = V(math.cos(kat), 0, math.sin(kat)) * r(0.7, 1.15)
+				if o.kier then
+					v = v * 0.55 + o.kier * r(0.5, 1.1)
+				end
+				v -= przod * math.max(v:Dot(przod), 0) * 0.6
+				l[i] = { rys = N.bryly(b, przedmioty[(i - 1) % #przedmioty + 1]), poz = o.p, v = v * (o.sila or 14) + V(0, (o.gora or 14) * r(0.7, 1.15), 0), o = r(0, 6),
+					kr = r(4, 8) * (if i % 2 == 0 then 1 else -1), w = (o.w or 1) * r(0.85, 1.15) }
+			end
+			return function(wiek, u, d)
+				for _, q in l do
+					q.v += V(0, -40 * d, 0)
+					q.poz += q.v * d
+					if q.poz.Y < podloga + 0.25 and q.v.Y < 0 then
+						q.poz = V(q.poz.X, podloga + 0.25, q.poz.Z)
+						q.v = V(q.v.X * 0.5, q.v.Y * -0.35, q.v.Z * 0.5)
+						q.kr *= 0.5
+					end
+					q.o += q.kr * d
+					q.rys(CFrame.new(q.poz) * CFrame.Angles(q.o, q.o * 0.6, q.o * 0.4), q.w * math.min(1, wiek * 14) * (1 - u ^ 4))
+				end
+			end
+		end)
+	end
+
+	--[[ Wielki przedmiot spada na cel i uderza dokładnie w chwili trafienia. Wołaj w fazie „start” z przed = k.czas. o: cel = gdzie staje
+		jego środek; wys = skąd spada (8); lot = 0.26; stoi = ile stoi po uderzeniu (0.3); znika = 0.2; w = 1; obrot = CFrame przedmiotu
+		(układ ku widzowi), wlot = CFrame na początku lotu; bokiem = o ile w bok zaczyna (+ w prawo); zgniot = 0.35;
+		odskok = true: po uderzeniu nie kurczy się, tylko odlatuje w górę jak stempel ]]
+	function N.spada(fx, przedmiot, o)
+		local lot, stoi, znika = o.lot or 0.26, o.stoi or 0.3, o.znika or 0.2
+		return po(fx, math.max(0, o.przed - lot), function()
+			ruch(fx, lot + stoi + znika, function(b)
+				local rys, baza = N.bryly(b, przedmiot), kuKamerze(o.cel)
+				local obrot = o.obrot or CFrame.new()
+				return function(wiek)
+					local u, t = math.clamp(wiek / lot, 0, 1), math.max(wiek - lot, 0)
+					local sy = if wiek < lot then 1 + 0.16 * u else 1 - (o.zgniot or 0.35) * math.exp(t * -9) * math.cos(t * 24)
+					local z = math.clamp((t - stoi) / znika, 0, 1)
+					local h = (o.wys or 8) * (1 - u * u) + (if o.odskok then 11 * z * z else 0)
+					local cf = baza * CFrame.new((o.bokiem or 0) * (1 - u), h, 0) * (if o.wlot then o.wlot:Lerp(obrot, u * u) else obrot)
+					rys(cf, (o.w or 1) * math.min(1, wiek / 0.07) * (if o.odskok then 1 - math.max(0, z - 0.8) * 5 else 1 - gladko(z)), if o.odskok then sy + 0.25 * z else sy)
+				end
+			end)
+		end)
+	end
+
+	--[[ Wstęga z odcinków wzdłuż krzywej: język, wąż dymu, pnącze, wiatr, szarfa. o: czas; n = 10; tor(s, wiek, u) → punkt, s = 0…1;
+		szer(s, wiek, u) → szerokość (0 chowa odcinek); gr = grubość w studach (bez tego przekrój jest równy szerokości);
+		barwy = { Color3 } po kolei, co = ile odcinków ma jedną barwę (1); neon; ksztalt = "blok" albo "elipsa" ]]
+	function N.wstega(fx, o)
+		return ruch(fx, o.czas, function(b)
+			local n, l = o.n or 10, {}
+			for i = 1, n do
+				l[i] = b(o.ksztalt or "blok", o.barwy[math.floor((i - 1) / (o.co or 1)) % #o.barwy + 1], if o.neon then NEON else GLADKI)
+			end
+			return function(wiek, u)
+				local a = o.tor(0, wiek, u)
+				for i, p in l do
+					local e = o.tor(i / n, wiek, u)
+					local w, dl = o.szer((i - 0.5) / n, wiek, u), (e - a).Magnitude
+					if w < 0.05 or dl < 0.01 then
+						ust(p, Vector3.zero, CFrame.new(a))
+					else
+						local sr, os = (a + e) / 2, (e - a) / dl
+						local bok = (workspace.CurrentCamera.CFrame.Position - sr):Cross(os)
+						bok = if bok.Magnitude > 0.01 then bok.Unit else Vector3.yAxis
+						ust(p, V(dl * 1.12 + w * 0.15, w, o.gr or w), CFrame.fromMatrix(sr, os, bok, os:Cross(bok)))
+					end
+					a = e
+				end
+			end
+		end)
+	end
+
+	------------------------------------------------------------------ cel i stan na głowie
+	-- czubek uszu kota nad ziemią: wpis.wysokosc Maga liczy też kostur; u potworów po prostu wysokość
+	function N.wzrostCelu(D): number
+		local kosc = D.model and D.model:FindFirstChild("Head")
+		if kosc and kosc:IsA("BasePart") then
+			return math.min(D.wpis.wysokosc, kosc.CFrame.Position.Y - D:cfZiemi().Position.Y + 1.5)
+		end
+		return D.wpis.wysokosc
+	end
+
+	--[[ Ozdoba stanu z przedmiotu (siódmy element arkusza): Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, o). Siedzi na głowie, zawsze
+		przodem do widza, przechyla się z głową, kołysze się i podskakuje przy tyknięciu. o: w = 1; gora = 0.62, tyl = 0.2 od środka
+		głowy; x, y, z = przesunięcie na ekranie; pochyl = stopnie w bok; kiwa = 0.06; puls = 0.5 s; prosto = nie przechyla się z głową;
+		ruch = funkcja(wiek, puls, d) → CFrame dodatkowy, mnożnik wielkości, rozciągnięcie, maska;
+		dodatki = funkcja(b, q) → funkcja(baza, wiek, puls, d, wielkość) na własne bryły, b jak w K.bryly;
+		szczyt = jak wysoko sięga nad podstawą (bez tego liczy się z przedmiotu): kamera w zbliżeniu zostawia na to miejsce;
+		odpryski = { przedmioty }, ile = 5: lecą przy nałożeniu i każdym tyknięciu ]]
+	function N.stan(przedmiot, o)
+		return function(fx, aktor)
+			local czas = o.puls or 0.5
+			local s = nowyStatus(fx, aktor, czas)
+			local q = math.clamp(N.wzrostCelu(aktor) / 4.4, 1, 1.9)
+			local function b(ks: string, kolor: Color3, mat: Enum.Material?): BasePart
+				return s:bryla(ks, kolor, mat)
+			end
+			local rys = N.bryly(b, przedmiot)
+			local wlasne = if o.dodatki then o.dodatki(b, q) else nil
+			local kosc = aktor.model and aktor.model:FindFirstChild("Head")
+			local srodek: Vector3? = nil
+			local szczyt = o.szczyt or 0
+			if not o.szczyt then
+				for _, p in przedmiot do
+					szczyt = math.max(szczyt, p.poz.Y + math.min(p.wym.Y, p.wym.X) * 0.5)
+				end
+			end
+			function s:rysuj(cf, d)
+				local jest = kosc and kosc:IsA("BasePart")
+				local stopa = if jest then kosc.CFrame * CFrame.new(0, o.gora or 0.62, o.tyl or 0.2) else cf * CFrame.new(0, self.w.wysokosc * 0.84, 0)
+				local pion = kuKamerze(stopa.Position)
+				local przechyl = 0
+				if jest and not o.prosto then
+					local g = kosc.CFrame.UpVector
+					przechyl = math.clamp(math.atan2(g:Dot(pion.RightVector) * -1, math.max(g.Y, 0.2)), -0.6, 0.6)
+				end
+				local puls = self.pulsy / czas
+				local baza = pion * CFrame.Angles(0, 0, przechyl + rad(o.pochyl or 0) + math.sin(self.wiek * 2.6) * (o.kiwa or 0.06))
+					* CFrame.new((o.x or 0) * q, (o.y or 0) * q + math.abs(math.sin(puls * 6.283)) * 0.3 * puls * q, (o.z or 0) * q)
+				local dod, m, sy, maska = nil, 1, nil, nil
+				if o.ruch then
+					dod, m, sy, maska = o.ruch(self.wiek, puls, d)
+				end
+				if dod then
+					baza *= dod
+				end
+				srodek = baza.Position
+				s.czubek = stopa.Position.Y - cf.Position.Y + ((o.y or 0) + szczyt * (o.w or 1)) * q
+				local g = q * (o.w or 1) * sprezyscie(self.wiek / 0.3)
+				rys(baza, g * (m or 1), sy or 1 - 0.22 * math.sin(puls * 9.4) * puls, maska)
+				if wlasne then
+					wlasne(baza, self.wiek, puls, d, g)
+				end
+			end
+			function s:buch(cf)
+				if o.odpryski then
+					N.rozrzut(fx, o.odpryski, { p = srodek or cf.Position + V(0, N.wzrostCelu(aktor), 0), ile = o.ile or 5, sila = 5, gora = 8, czas = 0.7, podloga = cf.Position.Y, w = q })
+				end
+			end
+			return s
+		end
+	end
+end
+dodajKlocki(M.narzedzia)
 
 function M.zarejestruj(Efekty)
 	for n, f in M.POCISKI do

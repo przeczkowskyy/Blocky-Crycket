@@ -4,6 +4,7 @@
 
     python -B swiat/test_walki2/testy/test_przenikania.py            # ok. 2 min (4 rdzenie)
     python -B swiat/test_walki2/testy/test_przenikania.py -v
+    BC_CZESC=2/4 python -B … Klipy Skret                             # co czwarty aktor od drugiego (tak dzieli to wszystkie.py)
 
 Uwaga Karola z panelu (13.11): broń trzymana w ręku nie może nachodzić na twarz w żadnej animacji ani po wygranej
 walce. Narzędzie: swiat/postacie/przenikanie/ (opis miar i progów w pomiar.py, wyniki w WYNIKI.md).
@@ -73,6 +74,13 @@ def aktorzy_z_bronia():
         if PM.spec_aktora(w["klucz"], d):
             wyn.append(w["klucz"])
     return wyn
+
+
+def moja_czesc():
+    """Aktorzy tej części pomiaru (BC_CZESC=i/n; bez niej wszyscy) — n części razem to zawsze pełna lista."""
+    i, n = (int(x) for x in os.environ.get("BC_CZESC", "1/1").split("/"))
+    assert 1 <= i <= n, "BC_CZESC=%d/%d" % (i, n)
+    return aktorzy_z_bronia()[i - 1::n]
 
 
 class LustroGry(unittest.TestCase):
@@ -200,7 +208,7 @@ class Klipy(unittest.TestCase):
 
     def test_bron_nie_wchodzi_w_glowe_ani_tulow(self):
         bledy, znane = [], []
-        for k in aktorzy_z_bronia():
+        for k in moja_czesc():
             pm, wyniki = zbadaj(k)
             for w in wyniki:
                 for z in pm.strefy:
@@ -222,7 +230,7 @@ class Klipy(unittest.TestCase):
     def test_znane_wpisy_nadal_potrzebne(self):
         # wpis w ZNANE, którego przypadek zniknął, trzeba usunąć (inaczej zasłaniałby przyszły błąd)
         for (k, rodzaj), strefy in ZNANE.items():
-            if k not in A.PO_KLUCZU:
+            if k not in A.PO_KLUCZU or k not in moja_czesc():
                 continue
             pm, wyniki = zbadaj(k)
             for nazwa in strefy:
@@ -237,7 +245,7 @@ class Skret(unittest.TestCase):
         # obrót broni wokół jej długiej osi na klatkę (droga gry: klatka → pół klatki → klatka) ≤ PM.PROG_SKRETU
         # (70°, uzasadnienie w pomiar.py); kostur Maga przed poprawką z 17.11.2026: 84–156° (kryształ „migał”)
         bledy = []
-        for k in aktorzy_z_bronia():
+        for k in moja_czesc():
             pm, _ = zbadaj(k)
             for (bron, klip), (s, f) in sorted(PM.skret_broni(pm).items()):
                 if s > PM.PROG_SKRETU and (k, klip) not in PM.WYJATKI_SKRETU:

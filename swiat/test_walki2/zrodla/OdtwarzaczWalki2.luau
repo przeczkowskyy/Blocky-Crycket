@@ -2888,6 +2888,18 @@ function Sesja:katObjazdu(W: Vector3, znak: number, R: number): number
 	return katMin
 end
 
+--[[ Dojazd do celu (23.12.2026, D-326): przy bossie kot jest w kadrze „boczny” i „krytyk” malutki, więc tuż przed trafieniem
+	kamera podjeżdża do niego (Choreografie: dojazd = 0…1). Nad celem zostaje miejsce na efekt, twarz bossa jest przy brzegu. ]]
+local function dojazdDoCelu(uj, tau: number, xD: number, hD: number, dir: number, poz: Vector3, cel: Vector3, kat: number): (Vector3, Vector3, number)
+	local choreo = uj.ev and uj.ev.choreo
+	local d = hD * 1.5 / math.tan(rad(kat / 2))
+	if choreo and choreo.dojazd and d < poz.Z then
+		local u = choreo.dojazd * gladko((tau - (uj.ev.t + (uj.ev.eHit or 0.5) - 0.5)) / 0.45)
+		return poz:Lerp(Vector3.new(xD + dir * d * 0.14, hD * 1.2, d), u), cel:Lerp(Vector3.new(xD - dir * hD * 0.35, hD * 1.05, 0), u), kat
+	end
+	return poz, cel, kat
+end
+
 function Sesja:ujecieSurowe(uj, tau: number): (Vector3, Vector3, number)
 	local g = self.geo
 	local lt = tau - (self.kam.start or 0)
@@ -2954,7 +2966,7 @@ function Sesja:ujecieSurowe(uj, tau: number): (Vector3, Vector3, number)
 			end
 			d *= 1.07
 		end
-		return Vector3.new(xKam, gora * 0.4 + 1.2, d - 0.8 * k), Vector3.new(xCel, gora * 0.5, 0), 42
+		return dojazdDoCelu(uj, tau, xD, hD, dir, Vector3.new(xKam, gora * 0.4 + 1.2, d - 0.8 * k), Vector3.new(xCel, gora * 0.5, 0), 42)
 	elseif typ == "zaAtakujacym" then
 		local k = gladko(lt / 1.4)
 		return Vector3.new(xA - dir * (2.4 + 0.4 * hA) + dir * 0.6 * k, 0.5 * hA + 0.25 * hD + 1.0, 3.0 + 0.65 * hA + 0.3 * hD + 0.4 * wA - 0.3 * k),
@@ -2999,8 +3011,8 @@ function Sesja:ujecieSurowe(uj, tau: number): (Vector3, Vector3, number)
 			-- kamery): kamera wyżej, ponad lądującym — cel widać zza jego pleców, a cel kadru zostaje
 			yKam = math.max(yKam, math.max(hA, hD) + 1.6)
 		end
-		return Vector3.new(srodek - dir * 0.4 * k, yKam, d),
-			Vector3.new(srodek + dir * 0.04 * (hi - lo) * k, yCel, 0), 52 - (52 - math.clamp(katMin, 40, 52)) * k
+		return dojazdDoCelu(uj, tau, xD, hD, dir, Vector3.new(srodek - dir * 0.4 * k, yKam, d),
+			Vector3.new(srodek + dir * 0.04 * (hi - lo) * k, yCel, 0), 52 - (52 - math.clamp(katMin, 40, 52)) * k)
 	elseif typ == "pocisk" then
 		local ev = uj.ev
 		local s = uj.strona or 1
@@ -3043,7 +3055,15 @@ function Sesja:ujecieSurowe(uj, tau: number): (Vector3, Vector3, number)
 		if hA > DUZY then
 			d = math.max(d, odlDlaGory(hA, 0.48 * hA, 44) / 0.9)
 		end
-		return Vector3.new(xA + f * d * 0.4, 0.6 * hA + 0.8, d * 0.9 - 0.5 * k), Vector3.new(xA + f * 0.4, 0.48 * hA, 0), 44
+		-- ozdoba stanu na głowie (gniazdo, dzwon, kapelusz): kadr idzie w górę, aż jej czubek wyjdzie spod pasków życia
+		-- (kończą się na 1/3 kadru, czyli 0,137 · d nad jego środkiem)
+		local wyzej = 0
+		for _, o in self.fx.ozdoby do
+			if o.czubek and o.aktor == self.aktorzy[A] and not o.zniszczona then
+				wyzej = math.max(wyzej, math.min(o.czubek - 0.48 * hA - 0.137 * d, 0.4 * hA) * gladko((o.wiek or 0) / 0.3))
+			end
+		end
+		return Vector3.new(xA + f * d * 0.4, 0.6 * hA + 0.8 + wyzej, d * 0.9 - 0.5 * k), Vector3.new(xA + f * 0.4, 0.48 * hA + wyzej, 0), 44
 	elseif typ == "pokonany" then
 		-- finał (D1): pokonany z góry 3/4, od strony zwycięzcy i widza — widać koniec upadku (kałuża z oczkami, stos
 		-- głazów, leżący troll albo bohater); kadr z obwiedni leżenia, na początku jeszcze z zapasem na stojącego

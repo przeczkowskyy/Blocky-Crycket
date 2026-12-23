@@ -543,6 +543,8 @@ class Swiat(sl.Swiat):
     def indeksuj(self, obj, k):
         if isinstance(obj, CF):
             return obj.pole(k)
+        if isinstance(obj, Kolor) and k in ("R", "G", "B"):
+            return getattr(obj, k.lower())
         if isinstance(obj, Inst):
             v = obj.get(k)
             return v

@@ -4,6 +4,7 @@
     blender -b --factory-startup --python podglad_blender.py -- <zadanie.json>
 
 zadanie = {"wyj": folder, "modele": {strona: model.json()}, "arena": kraina|null, "srodek": [x, y, z], "probki": n, "klatki": [klatka…]}
+          i dla podglad_przedmiotow.py: "tlo": "RRGGBB" (puste tło zamiast ziemi i nieba), "slonce_od": [x, y, z]
 klatka  = {"plik": "0.jpg", "rozm": [w, h], "granice": null|[x0, y0, x1, y1] w ułamkach kadru (y od góry),
            "kosci": {strona: {kość: 12 liczb CFrame ruchu od pozy zerowej}}, "bryly": [bryła…], "blyski": {strona: ["RRGGBB", przezroczystość]}, "kamera": [12 liczb CFrame, pionowy kąt]}
 bryła   = [kształt, [sx, sy, sz], "RRGGBB", przezroczystość, neon 0/1, 12 liczb CFrame]
@@ -214,7 +215,7 @@ def arena(kraina, srodek):
         bpy.context.scene.collection.objects.link(ob)
 
 
-def swiatlo(sc, niebo):
+def swiatlo(sc, niebo, od=SLONCE):
     """Jedno słońce z gry i światło nieba; tło widzi tylko kamera."""
     for ob in [o for o in bpy.data.objects if o.type == "LIGHT"]:
         bpy.data.objects.remove(ob, do_unlink=True)
@@ -223,7 +224,7 @@ def swiatlo(sc, niebo):
     sw.energy, sw.color, sw.angle = moc, [v / moc for v in SWIATLO["slonce"]], math.radians(14)
     ob = bpy.data.objects.new("_Slonce", sw)
     sc.collection.objects.link(ob)
-    ob.rotation_euler = (-(C3 @ Vector(SLONCE))).to_track_quat("-Z", "Y").to_euler()
+    ob.rotation_euler = (-(C3 @ Vector(od))).to_track_quat("-Z", "Y").to_euler()
     w = sc.world = bpy.data.worlds.new("_Niebo")
     w.use_nodes = True
     nt = w.node_tree
@@ -299,7 +300,8 @@ def main():
     SWIATLO.update(zad.get("swiatlo") or {})
     sc = bp.nowa_scena(30)
     bp.przygotuj_render(sc, zad.get("probki", 6))
-    swiatlo(sc, NIEBO[kr or "las"])
+    tlo = zad.get("tlo")
+    swiatlo(sc, (tlo, tlo) if tlo else NIEBO[kr or "las"], zad.get("slonce_od") or SLONCE)
     mod = {}
     for strona, d in zad["modele"].items():
         d["klipy"] = []
@@ -313,7 +315,7 @@ def main():
     t1 = time.time()
     if kr:
         arena(kr, zad["srodek"])
-    else:
+    elif not tlo:
         bp.podloze(90.0).location = C3 @ Vector(zad["srodek"])
     t2 = time.time()
     r = sc.render

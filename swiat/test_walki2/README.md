@@ -741,8 +741,8 @@ zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w test
 | Kwaśny plusk (Slime), na ekranie Acid Splash | w klipie | od 22.12.2026 scenka `kwasny_plusk` w `ScenkaSlime.luau`: klip z wdechem, spłaszczeniem i wyciągnięciem (0,5 s zamachu), glut z liściem i grzybkiem leci 0,5 s po kości `Kula`, trafienie w ok. 1,0 s tury; korona, kałuża z bąblami, zacieki; zdarty pancerz = ozdoba `tarcza_peka` |
 | Rozszarpanie (Wilk), na ekranie Thorn Maul | wręcz | od 22.12.2026 scenka `cierniowe_pazury` w `ScenkaWilk.luau`: skok z warkoczem pnączy, dwa zamachy łap (0,87 s i ok. 0,2 s później), cierniowe pazury, rozorana ziemia, korona kolców; krwawienie = ozdoba `wieniec_cierni` |
 | Chmura zarodników (Muchomornik), na ekranie Spore Cloud | chmura | od 23.12.2026 scenka `chmura_muchomora` w `ScenkaMuchomor.luau`: kapelusz odskakuje, fala obłoków leci do celu, pęka i zbiera się nad głową w wielki kapelusz; trucizna = ozdoba `muchomor_na_glowie` |
-| Ogłuszające uderzenie (Troll) | wręcz | fala uderzeniowa, często spowolnienie (gwiazdki nad głową, utrata tury) |
-| Uścisk korzeni (Strażnik Gaju) | w klipie | klip modelu: ryk, pięści w ziemię, pięć korzeni z klipu wyrasta pod celem (przesunięte w biegu pod cel) i zaciska się; cel bez odrzutu, uniesiony, póki korzenie trzymają; spowolnienie = pnącza wokół nóg |
+| Ogłuszające uderzenie (Troll), na ekranie Trunk Slam | wręcz | od 23.12.2026 scenka `wielki_pien` w `ScenkaTroll.luau`: łuk z kory, wielki pień stempluje kota z góry, na ziemi zostają słoje w wieńcu z kory; ogłuszenie = ozdoba `gniazdo` (ptasie gniazdo z jajkami) |
+| Uścisk korzeni (Strażnik Gaju) | w klipie | klip modelu: ryk, pięści w ziemię, pięć korzeni z klipu wyrasta pod celem (przesunięte w biegu pod cel) i zaciska się; cel bez odrzutu, uniesiony, póki korzenie trzymają; od 23.12.2026 scenka `korzenie_gaju` w `ScenkaStraznik.luau` dokłada kopce, płyty ziemi, szmaragd nad dłonią i ślad z kwiatkami; ogłuszenie = ozdoba `wianek`; kamera podjeżdża do kota (`dojazd`) |
 
 **Kamera** — ujęcia planowane na zdarzenia (deterministycznie z ziarna, więc ta sama walka ma te same ujęcia):
 plan ogólny (co piąty zwykły cios i na start), z boku 3/4, zza atakującego, zza broniącego, zbliżenie celu, krytyk
@@ -858,26 +858,56 @@ budowie (i `Moduly/Dziennik` z `src/shared/Walka`) — źródło prawdy zostaje 
 Efekty powstają według arkuszy z `assets/refs/vfx_umiejetnosci/` (D-326). Każdy potwór i każda klasa ma własny plik
 `zrodla/Scenka<Nazwa>.luau`, więc kilka sesji pracuje naraz i nikt nie rusza cudzych plików.
 
-**Co jest w pliku** (wzory: `ScenkaMuchomor.luau`, `ScenkaWilk.luau`):
+**Co jest w pliku** (wzory: `ScenkaTroll.luau` i `ScenkaStraznik.luau`; starsze, pisane bez klocków: `ScenkaMuchomor.luau`,
+`ScenkaWilk.luau`):
 - `function M.zarejestruj(Efekty, ScenkiWalki)`: dopisuje scenkę do `ScenkiWalki.SCENKI` i ozdobę stanu do `Efekty.WYGLADY`.
 - `M.WPISY = { <aktor> = { <umiejętność> = { styl = …, scenka = …, stop = …, nazwa = …, wyglady = … } } }`. Aktor to id potwora
   albo klasa (`wojownik`, `zwiadowca`, `mag`).
 
 **Wpis jest pełny i ma pierwszeństwo** przed tabelami w `Choreografie.luau`, także przed tym, co klienci Pustyni i Gór dopisują
 w Play. Nic się nie dziedziczy, więc przepisz też `nazwa` i `wyglady`. Pola czasu (`Ch.POLA_CZASU`) zostają takie jak we wpisie
-ogólnym; różnić się mogą tylko `kamera`, `stronaKamery` i `zamach`. Umiejętność klasy zależna od broni (dziś tylko
+ogólnym; różnić się mogą tylko `kamera`, `stronaKamery` i `zamach`. `dojazd = 0.85` każe kamerze podjechać do kota tuż przed
+trafieniem (dla bossów: bez tego kot i efekt są malutkie). Umiejętność klasy zależna od broni (dziś tylko
 `zatruta_strzala`) potrzebuje pola `bron = { proca = { … } }`.
 
 `OdtwarzaczWalki2` wczytuje te pliki sam. Plik z błędem jest pomijany z ostrzeżeniem w konsoli, a umiejętność gra dawny efekt.
 
+**Kolejność pracy** (jedna umiejętność to zwykle 30–60 minut):
+1. Obejrzyj arkusz i dzisiejszy efekt (podgląd bez Studia). Rozpisz osiem elementów na trzy chwile: przed ciosem, trafienie, ślad i stan.
+2. Opisz elementy jako **przedmioty z klocków** i porównaj je z arkuszem: `podglad_przedmiotow.py`. Dopiero potem układaj ruch.
+3. Ułóż scenkę, sprawdź trafienie, krytyk i unik u wszystkich trzech klas. Potem test scenki i wszystkie testy.
+4. Wgraj do Studio, nagraj film w Play, zatwierdź i wypchnij swoje pliki.
+
+**Klocki** (`local K = ScenkiWalki.narzedzia`; pełny opis przy każdej funkcji w `ScenkiWalki.luau`, część „KLOCKI DO ARKUSZY”):
+
+| Do czego | Funkcje |
+|---|---|
+| Przedmiot z listy brył (środek w zerze, +X w prawo, +Y w górę, +Z ku widzowi) | `K.przedmiot(nazwa, lista)`, `K.razem`, `K.lustro` |
+| Gotowe kształty | `K.luk` (pierścień, sierp), `K.krazki` (słoje, moneta), `K.heks`, `K.zab` (kolec, płomień), `K.romb` (kryształ, liść) |
+| Jeden przedmiot na scenie | `K.pokaz` (wyrasta, stoi, znika), `K.spada` (spada z góry dokładnie w chwili trafienia) |
+| Wiele przedmiotów | `K.krag` (wieniec wokół celu), `K.rozrzut` (drobiazgi, które lecą i się odbijają) |
+| Wstęga (język, wiatr, pnącze, dym) | `K.wstega` |
+| Stan na głowie | `Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, {…})` |
+| Własny ruch | `K.ruch(fx, czas, function(b) local rys = K.bryly(b, PRZEDMIOT) … end)` |
+
+**Na co uważać:**
+- Najwyżej **130 brył naraz** (podgląd wypisuje szczyt). Przy krytyku dochodzi wspólny wybuch (ok. 45 brył): przy `k.krytyk` pomiń
+  jeden wieniec albo pokaż go 0,3 s później.
+- **Unik:** w ciosach wręcz faza `trafienie` się nie odpala. Pudło narysuj w `start`, gdy `k.unik`.
+- `K.przodKamery(p)` wskazuje **od punktu ku widzowi**. Rzeczy przed postacią muszą być niskie, inaczej zasłonią kota (`przed = 0.5` w `K.krag`).
+- Ozdoba na głowie: `gora` ok. 1,2 (nad oczami), `szczyt` = jak wysoko sięga. Kamera w zbliżeniu sama podniesie kadr.
+- Brązy i ciemne barwy wychodzą w grze ciemniej i chłodniej niż na arkuszu, więc bierz o ton jaśniejsze i cieplejsze.
+- Dwie kropki obok siebie wyglądają jak oczy. Cętki dawaj na skos i różnej wielkości.
+
 | Krok | Polecenie |
 |---|---|
+| Przedmioty obok arkusza (ok. 10 s) | `python -B swiat/test_walki2/testy/podglad_przedmiotow.py Scenka<Nazwa> --arkusz <klucz> --wyj <plik.jpg>` |
 | Podgląd bez Studia (ok. 30 s) | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py wojownik:lesny_troll:10:1:ogluszajace_uderzenie:wrog --wyj <plik.jpg>` |
 | Same liczby (czasy, bryły) | to samo z `--licz` |
 | Ziarna z trafieniem, krytykiem, unikiem | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py lesny_troll:10:ogluszajace_uderzenie --ziarna` |
 | Nowy ruch potwora | `python -B swiat/test_walki2/klipy_aktora.py <id>`, potem `testy/test_przenikania.py` |
 | Test jednej scenki | `python -B swiat/test_walki2/testy/test_efektow.py --scenka <nazwa>` |
-| Wszystkie testy walki (ok. 2 min) | `python -B swiat/test_walki2/testy/wszystkie.py` |
+| Wszystkie testy walki (ok. 1 min) | `python -B swiat/test_walki2/testy/wszystkie.py` |
 | Film w Play, w kolejce | `python -B swiat/test_walki2/testy/kolejka_play.py --sesja <nazwa> -- swiat/test_walki2/testy/film_umiejetnosci.py <folder> <wpisy…> --goraco` |
 | Do Studio (tylko Edit) | `python -B swiat/test_walki2/wdroz_umiejetnosc.py Scenka<Nazwa> [--aktor <id>] --wdroz --czekaj 600` |
 
@@ -920,7 +950,8 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 |---|---|---|---|
 | Cierniowy Wilk | `rozszarpanie` | Thorn Maul | `cierniowe_pazury` (`ScenkaWilk.luau`): warkocz pnączy, dwa zestawy pazurów, bruzdy, korona kolców |
 | Muchomornik | `chmura_zarodnikow` | Spore Cloud | `chmura_muchomora` (`ScenkaMuchomor.luau`): fala obłoków z grzybkami, kula-kwiat, wielki kapelusz nad celem, czarcie koło |
-| Leśny Troll | `ogluszajace_uderzenie` | Trunk Slam | `pien`: stempel ze słojami, drzazgi, czerwone grzyby |
+| Leśny Troll | `ogluszajace_uderzenie` | Trunk Slam | `wielki_pien` (`ScenkaTroll.luau`): spadający pień, wieniec z kory, słoje z mchem, gniazdo na głowie |
+| Strażnik Gaju | `uscisk_korzeni` | Root Grip | `korzenie_gaju` (`ScenkaStraznik.luau`): kopce z korzeniem, płyty ziemi, dłoń z korzeni i szmaragd, wianek na głowie |
 | Rechotek | `uderzenie_z_gory` | Belly Flop | `plask`: nadęte wole, plask, korona wody, liście lilii |
 | Bulgotnik | `bariera` | Bubble Shield | `banka`: mydlana bańka z kija (ozdoba `banka_candy`) |
 | Bulgotnik | `chmura_zarodnikow` | Will-o'-Wisps | `ogniki`: trzy duszki z kija |
@@ -1009,6 +1040,7 @@ wczytania zostają piksele. 15 obrazów wgranych 27.11.2026 o 17:10, moderacja �
 | `zrodla/Scenka<Nazwa>.luau`, `scenki.py` | efekty według arkuszy, jeden plik na potwora albo klasę, z własnymi wpisami choreografii; lista plików dla gry i testów |
 | `wdroz_umiejetnosc.py`, `klipy_aktora.py` | wgranie jednej umiejętności do Studio bez ruszania cudzych plików; przeliczenie klipów jednego potwora z dowolnej krainy |
 | `testy/podglad_umiejetnosci.py`, `walka_bez_studia.py`, `podglad_blender.py` | umiejętność w kadrze z gry bez Studia (23.12.2026) |
+| `testy/podglad_przedmiotow.py` | przedmioty z klocków jednej scenki wyrenderowane pod jej arkuszem |
 | `testy/kolejka_play.py`, `testy/wszystkie.py` | próba w Play w kolejce między sesjami; wszystkie testy walki bez Studio, równolegle |
 | `testy/test_efektow.py`, `testy/film_umiejetnosci.py` | prawdziwy kod efektów w interpreterze (koniec efektu, pula, szczyt brył); filmy umiejętności z Play |
 | `zrodla/Efekty3D.luau` | efekty z części i wbudowanych efektów: pociski, rozbłyski, fale, pazury, chmura, korzenie, smugi, ozdoby efektów, łup |

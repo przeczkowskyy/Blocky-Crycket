@@ -21,6 +21,7 @@ Wzory do budowania efektów walki (D-326, Paweł 22.12.2026). Każda umiejętno�
 | 8 | ślad na ziemi | ślad na ziemi |
 
 ## Zasady przy budowaniu
+- **Składaj z gotowych klocków.** Kolejność pracy, lista funkcji i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”.
 - **Kot musi być widoczny.** Puste środki na arkuszach to miejsce na postać. Pierwsza wersja muchomorka miała trzon chmury tam, gdzie stoi kot, i wyglądała jak wybuch atomowy.
 - **Nic się nie powtarza.** Każdy arkusz ma własny kształt i własny stan nad głową. Nie pożyczaj elementów z innego.
 - **Kierunek jest umowny.** W grze pocisk i zamach zawsze idą w stronę celu, nawet gdy na arkuszu jest odwrotnie.

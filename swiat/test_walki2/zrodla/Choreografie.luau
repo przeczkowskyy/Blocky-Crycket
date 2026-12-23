@@ -25,6 +25,7 @@
 	  smuga    kolor smugi za bronią w czasie ciosu;  fala = kolor fali uderzeniowej na ziemi;  pazury = kolor śladów
 	  aura     błysk przy rzuceniu umiejętności na siebie (Efekty3D: Wybuch.<nazwa>)
 	  kamera   ujęcie umiejętności (patrz Kamera w OdtwarzaczWalki2); stronaKamery = -1 → kamera od strony lasu
+	  dojazd   0…1 przy ujęciu „boczny” i przy krytyku: tuż przed trafieniem kamera podjeżdża do celu (cios bossa: kot jest większy)
 	  zamach   (ujęcie boczne) studs ponad głowę atakującego, na które sięga broń w zamachu z wyskokiem — kadr liczony
 	           z tą wysokością (Miażdżący cios)
 	           (np. Zwiadowca przy strzale stoi bokiem, piersią od kamery planu ogólnego)

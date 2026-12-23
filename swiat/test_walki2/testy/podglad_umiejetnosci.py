@@ -136,13 +136,10 @@ def model(aktor):
     return d
 
 
-def blender(w, klatki, a, rozm, probki, granice):
-    """Renderuje klatki → lista plików JPG w folderze tymczasowym."""
+def uruchom_blender(zad):
+    """Blender bez okna (podglad_blender.py) dla jednego zadania; naraz działa jeden na całym komputerze."""
     from swiat.lodowiec_potwory import render as rr
-    tmp = tempfile.mkdtemp(prefix="bc_podglad_")
-    zad = {"wyj": tmp, "probki": probki, "arena": None if a.pusto else a.arena, "srodek": w.start, "modele": {s: model(x) for s, x in w.aktorzy.items()},
-           "klatki": [{"plik": "%04d.jpg" % i, "rozm": rozm, "granice": granice(k), "kosci": k["kosci"], "bryly": k["bryly"], "blyski": k["blyski"], "kamera": k["kamera"]} for i, k in enumerate(klatki)]}
-    pj = os.path.join(tmp, "zadanie.json")
+    pj = os.path.join(zad["wyj"], "zadanie.json")
     json.dump(zad, open(pj, "w", encoding="utf-8"))
     exe = sorted(glob.glob(r"C:\Program Files\Blender Foundation\Blender *\blender.exe"))
     if not exe:
@@ -154,6 +151,14 @@ def blender(w, klatki, a, rozm, probki, granice):
         rr.zwolnij_blender(blok)
     if r.returncode:
         raise SystemExit((r.stdout + r.stderr).decode("utf-8", "replace")[-3000:])
+
+
+def blender(w, klatki, a, rozm, probki, granice):
+    """Renderuje klatki → lista plików JPG w folderze tymczasowym."""
+    tmp = tempfile.mkdtemp(prefix="bc_podglad_")
+    zad = {"wyj": tmp, "probki": probki, "arena": None if a.pusto else a.arena, "srodek": w.start, "modele": {s: model(x) for s, x in w.aktorzy.items()},
+           "klatki": [{"plik": "%04d.jpg" % i, "rozm": rozm, "granice": granice(k), "kosci": k["kosci"], "bryly": k["bryly"], "blyski": k["blyski"], "kamera": k["kamera"]} for i, k in enumerate(klatki)]}
+    uruchom_blender(zad)
     return tmp, [os.path.join(tmp, "%04d.jpg" % i) for i in range(len(klatki))]
 
 
