@@ -2,24 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T09:51:02+01:00",
+ "aktualizacja": "2026-12-23T09:54:58+01:00",
  "prace": [
-  {
-   "id": "jeden-wyglad-stanow",
-   "tytul": "Jeden wyglad kazdego stanu w walce",
-   "stan": "w_toku",
-   "etap": "Wdrozenie do Studio i film ze stanami",
-   "start": "2026-12-23T09:24:12+01:00",
-   "koniec_szacowany": "2026-12-23T11:24:12+01:00",
-   "aktualizacja": "2026-12-23T09:34:46+01:00",
-   "obszary": [
-    "swiat/test_walki2/zrodla/ScenkaStany.luau",
-    "swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau",
-    "swiat/test_walki2/testy/test_odtwarzacza.py"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
