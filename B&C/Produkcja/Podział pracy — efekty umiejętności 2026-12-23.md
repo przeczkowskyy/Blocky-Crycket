@@ -14,7 +14,7 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 | Sesja | Kraina | Potem gracz | Stan |
 |---|---|---|---|
 | 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
-| 2 | Bagno (7) | Zwiadowca (7) | wolna |
+| 2 | Bagno (7) | Zwiadowca (7) | Bagno w toku (robi je sesja 1, od 04:15), Zwiadowca wolny |
 | 3 | Dżungla (7) | Mag (7) | wolna |
 | 4 | Pustynia (11) | — | wolna |
 | 5 | Góry (11) | — | wolna |
