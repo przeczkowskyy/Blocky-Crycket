@@ -2,21 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T10:30:58+01:00",
- "prace": [
-  {
-   "id": "samouczek-proba2",
-   "tytul": "Proba powrotu w polowie samouczka",
-   "stan": "w_toku",
-   "start": "2026-12-23T10:30:58+01:00",
-   "koniec_szacowany": "2026-12-23T10:42:58+01:00",
-   "aktualizacja": "2026-12-23T10:30:58+01:00",
-   "obszary": [
-    "studio:Play",
-    "swiat/poradnik/testy/proba_play.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-23T10:33:48+01:00",
+ "prace": []
 }
