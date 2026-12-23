@@ -2965,7 +2965,7 @@ Szczegóły: tabela z liczbami w [[Pety]], sekcja „Drzewko petów”. Każde j
 
 ## 278. Karol, Paweł: pasek do pewnego Legendary w kuźni — pokazywać?
 - Karol 20.12 (D-309): kuźnia pomaga po długim pechu, ale „bez widocznego licznika”.
-- Paweł 23.12 kazał dodać w oknie kuźni pasek „GUARANTEED LEGENDARY 12 / 109”. Jest w Studio, testerzy go jeszcze nie widzą.
+- Paweł 23.12 kazał dodać w oknie kuźni pasek „GUARANTEED LEGENDARY 12 / 109”. Od wersji 2158 (23.12, 9:50) widzą go testerzy.
 - (a) pasek zostaje; (b) bez paska, pomoc działa po cichu; (c) pasek pokazuje się dopiero od 60. wykucia bez Legendary, gdy szansa naprawdę rośnie — poleca agent.
 Gra: bc
 
