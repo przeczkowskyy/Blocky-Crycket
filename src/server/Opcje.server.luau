@@ -222,6 +222,11 @@ local function kod(gracz: Player, s: Stan, tekst: any): any
 		return { ok = false, powod = "za_szybko", tekst = T.kod_szybko }
 	end
 	s.ostatniKod = t
+	-- Karol 23.12.2026 (zadanie: po samouczku od zera, D-330): koniec poradnika zeruje Rybki i Diamenty, więc kod wpisany
+	-- w jego trakcie przepadłby razem z nagrodą — kod zostaje niezużyty, gracz wpisze go po poradniku
+	if gracz:GetAttribute("PoradnikTrwa") == true then
+		return { ok = false, powod = "poradnik", tekst = "Finish the tutorial first!" }
+	end
 	if not s.wczytane then
 		return { ok = false, powod = "wczytywanie", tekst = T.kod_blad }
 	end

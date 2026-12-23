@@ -7,6 +7,8 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23
+- [ ] Opublikować start od zera po samouczku (D-330) z najbliższą wersją dla testerów; w tej samej wersji pójdzie nowy wygląd stanów w walce (D-329, pytanie 279) · agent Karola · #gra/bc
 - [x] Świecące szyldy nad domkami miasteczka (QUESTS, DICE, ENCHANT, FORGE, PETS, TRAVEL, FOREST, SHOP) — w Studio, sprawdzone w Play · agent Pawła · #gra/bc · ✅ 2026-12-23 ([[Wiadomości i szyldy Candy (propozycja)]])
 - [x] Kuźnia: szanse rosną z liczbą składników, litość jako pasek „GUARANTEED LEGENDARY” (D-327) — w Studio, próba na telefonie 16/16 · agent Pawła · #gra/bc · ✅ 2026-12-23
 - [x] Biżuteria od Common do Unique w plecaku, kolekcji i UPGRADE; zakładka CODES w sklepie zamiast „PSSST” · agent Pawła · #gra/bc · ✅ 2026-12-23

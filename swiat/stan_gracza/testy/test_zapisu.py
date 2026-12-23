@@ -801,6 +801,32 @@ class TestZapisuB3(unittest.TestCase):
         self.assertEqual(s.wywolaj("ZapiszTeraz", g.t)["ok"], False, "gracz wyszedł: brak zapisu z tej sesji")
         self.assertEqual(s.ostrzezenia(), [])
 
+    def test_b13_po_poradniku_od_zera(self):
+        """D-330 (Karol 23.12.2026: „Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów”): zerowanie
+        walut na końcu poradnika; Diamenty kupione za Robuxy zostają, a złe dane niczego nie ruszają."""
+        m = AR.Magazyn()
+        s = Serwer(m)
+        g = s.dolacz()
+        kon = lambda b, kto=None: s.wywolaj("SterowanieSerwera", "po_poradniku", kto or g.t, b)
+        g.ustaw("Gold", 145)
+        g.ustaw("Gems", 710)
+        for zle in (None, {}, {"gemyZostaje": -1}, {"gemyZostaje": "700"}):
+            self.assertEqual(kon(zle)["powod"], "zle_dane", zle)
+        self.assertEqual(kon({"gemyZostaje": 0}, "nie-gracz")["powod"], "zly_gracz")
+        self.assertEqual((s.atr(g, "Gold"), s.atr(g, "Gems")), (145, 710), "odmowa niczego nie zeruje")
+        w = kon({"gemyZostaje": 700})
+        self.assertEqual((w["ok"], w["bylo"], w["gemy"]), (True, {"zloto": 145, "gemy": 710}, 700))
+        self.assertEqual((s.atr(g, "Gold"), s.atr(g, "Gems")), (0, 700), "kupione Diamenty zostają")
+        self.assertEqual(kon({"gemyZostaje": 0})["gemy"], 0)
+        g.ustaw("Gems", 10)
+        kon({"gemyZostaje": 700})
+        self.assertEqual(s.atr(g, "Gems"), 10, "limit nie dodaje Diamentów")
+        kon({"gemyZostaje": 0})
+        s.wyjdz(g)
+        p = m.rekordy[klucz(101)]["profil"]
+        self.assertEqual((p["zloto"], p["gemy"]), (0, 0), "zera są w zapisie")
+        self.assertEqual(s.ostrzezenia(), [])
+
 
 def klucz_kopii(uid):
     return G["kopie"]["klucz"] + str(uid)

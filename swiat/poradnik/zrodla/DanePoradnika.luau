@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 6a17f3182d97).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót b6e136e93da7).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -287,6 +287,13 @@ return {
 		po_kroku = "krol",
 		proby_ulepszenia = 3,
 	},
+	po_poradniku = {
+		polecenie = "po_poradniku",
+		flaga = "od_zera",
+		sklep = "sklep_robux",
+		kupione = "r",
+		dawne = { "g", "s", "v" },
+	},
 	samo = {
 		limit_s = 330,
 		limity = {
@@ -463,7 +470,7 @@ return {
 		},
 		zamknij = "CLOSE",
 		koniec = "TUTORIAL COMPLETE!",
-		koniec_opis = "Now it's up to you.",
+		koniec_opis = "Now earn your own fish!",
 	},
 	okna = {
 		lista = { "OknoKuzni", "OknoEnchantera", "OknoPetow", "SkillTree", "OknoQuestow", "MistrzGier3D" },
@@ -633,13 +640,6 @@ return {
 				},
 			},
 			karczmarz = {
-				{
-					okno = "OknoQuestow",
-					szukaj = {
-						tekst = "CLAIM",
-					},
-					napis = "CLAIM YOUR REWARD!",
-				},
 				{
 					okno = "OknoQuestow",
 					szukaj = {
@@ -2585,5 +2585,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "6a17f3182d97",
+	skrot = "b6e136e93da7",
 }

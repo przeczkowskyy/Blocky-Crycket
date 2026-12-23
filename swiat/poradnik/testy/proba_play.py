@@ -92,6 +92,13 @@ KOD = {
                                 'poziom = u and t[u] or 0, wybrane = l, gemy = gracz:GetAttribute("Gems"), '
                                 'koszt = D.TUTORIAL_COST, wezlow = (function() local n = 0 for _, v in t do if v > 0 then '
                                 'n += 1 end end return n end)(), trwa = gracz:GetAttribute("PoradnikTrwa") })'),
+    # D-330: questy, jak widzi je okno gracza (o_poziom* pokazują poziom gracza, więc osobno)
+    "questy": H + ('local w = game:GetService("ReplicatedStorage").Questy:InvokeServer("stan") '
+                   'local r = { ile = 0, gotowe = 0, odebrane = 0, zPostepem = 0, poziomy = "" } '
+                   'for _, l in { w.dzienne or {}, w.osiagniecia or {} } do for _, q in l do r.ile += 1 '
+                   'if q.odebrane then r.odebrane += 1 elseif q.gotowe then r.gotowe += 1 end '
+                   'if string.sub(q.id, 1, 8) == "o_poziom" then r.poziomy ..= q.postep .. "/" .. q.cel .. " " '
+                   'elseif q.postep > 0 then r.zPostepem += 1 end end end return H:JSONEncode(r)'),
     # D-292: wydatek spoza bieżącego kroku (zaklęcie w kroku kowala) — blokada poradnika ma go odrzucić
     "wydatek_obcy": H + GR + ('local SG = workspace:FindFirstChild("StanGracza") '
                               'local r = SG.Sygnaly.WydajZloto:Invoke(gracz, { ile = 150, zrodlo = "Kuznia", cel = "zaklecie" }) or {} '
@@ -887,7 +894,7 @@ def main():
                          (dg.get("wybrane") or [None])[0], gemy0, dg.get("gemy"), dg.get("koszt"), dg.get("wezlow")))
                 if do_kroku == "drzewko":
                     raise Dosc()
-                # P11 karczmarz: przeniesienie do karczmy, E, strzałka na TRACK (albo CLAIM), rada o questach
+                # P11 karczmarz: przeniesienie do karczmy, E, strzałka na TRACK, rada o questach
                 zamknij_okna("35_drzewko_zamknij")
                 sk, pz = czekaj_skok("karczmarz", 30)
                 kl = klient()
@@ -897,8 +904,7 @@ def main():
                 zrzut("36_karczma_po_przeniesieniu")
                 jak = otworz("OknoQuestow", "tablica")
                 time.sleep(1.0)
-                slad, k = idz_za_strzalka("karczmarz", 60, {"TRACK A QUEST": "37_questy_track", "CLAIM YOUR REWARD!": "37_questy_claim",
-                                                            "OPEN GOALS": "37_questy_goals"})
+                slad, k = idz_za_strzalka("karczmarz", 60, {"TRACK A QUEST": "37_questy_track", "OPEN GOALS": "37_questy_goals"})
                 rada = czekaj_rade("38_rada_questy", 30, ["questy"])
                 sv = serwer()
                 zapisz("karczmarz", {"slad": slad, "serwer": sv, "otwarcie": jak})
@@ -951,6 +957,17 @@ def main():
                 prof = (koniec or {}).get("profil") or {}
                 punkt("P13", bool(koniec) and prof.get("koniec") is True and not (koniec or {}).get("trwa") and bool(dym) and bool(ban),
                       "dymek %s, baner %s, profil %s, PoradnikTrwa %s, wskazówki gry %s" % (bool(dym), bool(ban), prof, (koniec or {}).get("trwa"), wsk))
+                # P13b D-330 (Karol 23.12.2026): po poradniku 0 Rybek, 0 Diamentów i żaden quest nie ma postępu ani nagrody
+                q = js(KOD["questy"], "Client")
+                po = serwer()
+                zer = luau('return tostring(workspace.Poradnik:GetAttribute("OstatnieZerowanie"))', "Server").strip('"')
+                zapisz("po_poradniku", {"questy": q, "serwer": po, "zerowanie": zer})
+                zrzut("45b_po_poradniku")
+                punkt("P13b", po.get("zloto") == 0 and po.get("gemy") == 0 and q.get("ile", 0) > 20 and q.get("gotowe") == 0
+                      and q.get("odebrane") == 0 and q.get("zPostepem") == 0,
+                      "Rybki %s, Diamenty %s (%s); questów %s, do odebrania %s, odebranych %s, z postępem %s (poziom: %s)"
+                      % (po.get("zloto"), po.get("gemy"), zer, q.get("ile"), q.get("gotowe"), q.get("odebrane"), q.get("zPostepem"),
+                         q.get("poziomy")))
                 # P19 król przy gnieździe portalu (D-292): Forest Gem ustawiony atrybutem w próbie (zapis próby, nie prawdziwy)
                 kp_stan = lambda: luau(PK + 'return tostring(P:GetAttribute("KrolPortalu"))', "Client").strip('"')
                 kp_dymek = ('local f = workspace:FindFirstChild("KrolPortaluLokalne") local m = f and f:FindFirstChild("KrolPortalu") '

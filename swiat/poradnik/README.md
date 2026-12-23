@@ -42,6 +42,16 @@ sprzedaż przedmiotów, biżuterii i petów zablokowana, bez kary za przegraną.
 first!” / „You can sell after the tutorial!” — atrybut gracza `PoradnikOdmowa`). Koło ocen: po 3 pudłach krok
 ulepszenia i tak idzie dalej (`rybki.proby_ulepszenia`). Napisy FREE / „IT'S FREE” usunięte.
 
+**Po poradniku od zera (D-330, Karol 23.12.2026):** „Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0
+diamentów i z zerowymi questami do odchaczenia”. Koniec ostatniego kroku woła `SterowanieSerwera "po_poradniku"` stanu
+gracza: Rybki → 0, Diamenty → 0 (także łup ze slime'a, Diamenty za poziom i nagroda z rzutu u mistrza gier).
+- Zostają Diamenty kupione za Robuxy w trakcie poradnika: pole `r` pakietu `sklep_robux` (paczki, STARTER PACK, VIP).
+- Tylko poradniki zaczęte od tej wersji (flaga `od_zera` w darach profilu). Bez zerowania: poradnik w toku ze starszej
+  wersji i „od nowa” w Studio, bo tam gra prawdziwy zapis konta. W próbie ze znacznikiem zerowanie działa.
+- Questy: gdy gracz ma `PoradnikTrwa`, postęp się nie liczy i nagród się nie odbiera (`src/server/Questy`); przypiąć cel
+  wolno. Kod promocyjny w trakcie poradnika jest odrzucany i zostaje niezużyty (`src/server/Opcje`).
+- Wynik widać w atrybucie kontenera `OstatnieZerowanie`; sprawdza to punkt P13b próby Play.
+
 **Start dopiero przy królu (D-292):** na starcie poradnik nie przenosi gracza pod króla (stał w zasięgu scenki bramy,
 więc scenka ruszała sama) — tylko obraca postać przodem do króla (`skok.krol_obrot`, bez zasłony); „!” nad królem,
 linijka celu „TALK TO THE KING”. ~~Plansza petów idzie sama (D-292)~~ — od 17.12.2026 zamiast planszy kursor w oknie
@@ -93,8 +103,8 @@ te dwa węzły. Gracz ukończony / weteran / „pominiety” bez SKILL SLOT I do
 `ServerStorage/SkillTreeSerwer` → `start_umiejetnosci`; zastrzeżenie agenta w D-297).
 
 Druga runda (14.12.2026, po próbie Karola):
-- **karczmarz** — tablica questów Pawła (`OknoQuestow`): strzałka na CLAIM (gdy daily „STUDENT” po drzewku jest gotowy)
-  albo TRACK; koniec, gdy zmieni się lista śledzonych albo odebranych w pakiecie profilu `questy`;
+- **karczmarz** — tablica questów Pawła (`OknoQuestow`): strzałka na TRACK (karta GOALS); od D-330 w poradniku nie ma
+  czego odebrać; koniec, gdy zmieni się lista śledzonych albo odebranych w pakiecie profilu `questy`;
 - **mistrz** — mistrz gier (`MistrzGier3D`): strzałka na ROLL, dozwolony wydatek na rzut (źródło `MistrzGier`; pierwszy
   rzut i tak darmowy z zasad mistrza); koniec = ruch pionka
   (`MistrzPole`, bez liczenia nil → 1 przy pierwszym otwarciu planszy);

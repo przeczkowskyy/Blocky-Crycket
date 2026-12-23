@@ -75,6 +75,8 @@
 		                    blokada na czas poradnika — Rybki tylko na wymienione wydatki (pełna cena), bez sprzedaży
 		                    (przychody ze źródeł D.poradnik.sprzedaz, Pety "sprzedaj") i bez kary za przegraną; odmowa =
 		                    { ok = false, powod = "poradnik" } i atrybut gracza D.poradnik.atrybut_odmowy; nil zdejmuje
+		                  | ("po_poradniku", gracz, { gemyZostaje = n }) — 23.12.2026 (D-330, Karol): koniec poradnika =
+		                    0 Rybek i 0 Diamentów; zostaje najwyżej n Diamentów (kupione za Robuxy)
 		                  | ("nagroda", gracz, lup, zrodlo) — nagroda spoza walki (zrodlo z D.nagrody.zrodla, np. „Questy”):
 		                    bez premii peta i Kowala i bez liczników walk (30.11.2026)
 		ZapisAdmina:Invoke("kopie" | "nowa_gra" | "przywroc", gracz) — 5.12.2026, panel admina (swiat/panel_admina):
@@ -2046,6 +2048,24 @@ local function kopia(t: any): any
 	return w
 end
 
+-- Karol 23.12.2026 (zadanie: po samouczku od zera, D-330): „Po skończeniu tutorialu gracz powinen startować z 0 rybek
+-- i 0 diamentów”. Woła to tylko serwer poradnika, raz, na końcu ostatniego kroku. Diamenty kupione za Robuxy zostają:
+-- b.gemyZostaje podaje poradnik z pakietu sklepu (brak albo zła liczba = nic nie zerujemy).
+local function poPoradniku(gracz: Player, b: any)
+	local n = if type(b) == "table" then b.gemyZostaje else nil
+	if type(n) ~= "number" or n ~= n or n < 0 then
+		return { ok = false, powod = "zle_dane" }
+	end
+	publikuj(gracz, true, 0) -- łup, który jeszcze czeka na pokazanie, też należy do poradnika
+	local bylo = { zloto = liczba(gracz, A.zloto, 0), gemy = liczba(gracz, A.gemy, 0) }
+	local gemy = math.min(bylo.gemy, math.floor(n))
+	gracz:SetAttribute(A.zloto, 0)
+	gracz:SetAttribute(A.gemy, gemy)
+	zbierz(gracz)
+	zapiszWkrotce(gracz)
+	return { ok = true, bylo = bylo, zloto = 0, gemy = gemy }
+end
+
 sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	if polecenie == "zgodnosc" then
 		return zgodnosc()
@@ -2137,6 +2157,11 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 		end
 		blokady[g] = { wolno = wolno }
 		return { ok = true, blokada = true }
+	elseif polecenie == "po_poradniku" then
+		if typeof(a) ~= "Instance" or g ~= a or not graczOk(g) then
+			return { ok = false, powod = "zly_gracz" }
+		end
+		return poPoradniku(g, b)
 	end
 	warn(P .. "SterowanieSerwera: nieznane polecenie " .. tostring(polecenie))
 	return nil

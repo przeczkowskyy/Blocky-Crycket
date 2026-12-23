@@ -21,7 +21,7 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 | 5. Jajko | Strzałka do jajka; wyklucie pierwszego jajka — za darmo | pierwszy pet |
 | 6. Zagroda | Przejście do zagrody; plansza „co dają pety, jak je zakładać i odkładać”, strzałki po oknie petów | gracz przeklikał planszę |
 | 6b. Drzewko | Przycisk SKILLS w HUD; od 17.12 (D-297) SKILL SLOT I, potem pierwsza umiejętność klasy — król daje Diamenty dokładnie na oba zakupy (35) | oba węzły kupione |
-| 6c. Karczmarz | Przejście do karczmy; E przy karczmarzu otwiera tablicę questów, strzałka na CLAIM (daily „STUDENT” jest gotowy po drzewku) albo TRACK | gracz przypiął albo odebrał quest |
+| 6c. Karczmarz | Przejście do karczmy; E przy karczmarzu otwiera tablicę questów, strzałka na TRACK; w samouczku questy się nie liczą, więc nie ma czego odebrać (D-330) | gracz przypiął quest |
 | 6d. Mistrz gier | Ta sama karczma, kilka kroków dalej; E przy mistrzu gier, strzałka na ROLL — jeden rzut za darmo | pionek się ruszył |
 | 7. Koniec | Król żegna się w karczmie i znika — „sobie musimy radzić sami” | — |
 
@@ -43,12 +43,20 @@ tags: [gra, poradnik, onboarding, game-design, bc]
 - **Do wydania (D-280, Karol 15.12):** kto dostaje poradnik — gracz bez wpisu poradnika w profilu i bez postępu (poziom 1, zero wygranych); wpis „ukończony” albo „pominięty” w profilu (pakiet `poradnik` stanu gracza) i poradnik nie wraca. Ponowne wejście w połowie wraca do bieżącego kroku z profilu (dary nie drugi raz). ~~Przycisk **SKIP TUTORIAL**~~ (był tylko w wersji 1365 — od D-282 poradnik jest obowiązkowy; gracze, którzy wtedy pominęli, zostają z ukończonym poradnikiem). Znacznik próby gry dalej wyłącza poradnik (wyjątek `PoradnikWProbie` tylko w próbach, zakazany w wydaniu). Kuźnia przez wydawalny sygnał `Workspace/Kuznia/Sygnaly/Poradnik` („stan”, „dar” — tylko gracz z aktywnym poradnikiem, raz na sesję, tylko pierwsza kraina) zamiast haczyków testowych; pierwszą broń zakłada sama kuźnia, dla wszystkich graczy.
 
 ## Stan implementacji
+### Po samouczku od zera (23.12.2026, D-330)
+Karol: „Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami do odchaczenia”.
+- [x] 715 Rybek od króla zostaje; gracz wydaje je w krokach samouczka.
+- [x] Koniec samouczka zeruje Rybki i Diamenty, razem z łupem ze slime'a i nagrodą z pierwszego rzutu u mistrza gier. Diamenty kupione za Robuxy zostają.
+- [x] W samouczku questy się nie liczą i nie da się odebrać nagrody. Gracz tylko przypina pierwszy cel.
+- [x] Napis na końcu: „TUTORIAL COMPLETE! Now earn your own fish!”.
+- [x] Dotyczy samouczków zaczętych od tej wersji. Kto był w połowie, niczego nie traci.
+
 ### Pet zakładany przez gracza, życie bez skoku (22.12.2026, uwagi Karola)
 - [x] Pet z jajka w samouczku nie zakłada się sam: kursor pokazuje przeciąganie, aż gracz go założy (najwyżej 45 s, potem zakłada go serwer).
 - [x] Premia początkującego nie obejmuje życia, więc nie spada ono po pierwszej broni (było 3804 → 2023).
 - [x] Cały samouczek od zera w Play: 21/21.
 - [x] Trzy nieudane próby ulepszenia zawsze przepuszczają gracza dalej (wcześniej powtórzone, takie same pudło się nie liczyło).
-- [ ] Rybki na start: pytanie 274.
+- [x] Rybki na start: zostaje 715 od króla (D-330, Karol 23.12).
 
 ### Strzałki przyklejone do celu (20.12.2026, uwaga testerów)
 Karol przekazał uwagę testerów: „W tutorialu strzałki nad przyciskami nie nadążają za graczem.”

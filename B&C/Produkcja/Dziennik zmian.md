@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 10:18 · Claude Code u Karola (po samouczku start od zera — D-330; w Studio, nieopublikowane)
+- **Decyzja Karola (23.12, czat):** „Właśnie podoba mi sie to w samouczku że dostaje sie te 715 rybek. Te rzeczy powinny być za darmo. Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami do odchaczenia”. Rozstrzyga pytanie 274.
+- **Zmiana w grze:**
+  - koniec samouczka zeruje Rybki i Diamenty, także nagrodę z pierwszego rzutu u mistrza gier;
+  - w samouczku questy się nie liczą i nie da się odebrać nagrody; gracz tylko przypina pierwszy cel;
+  - kod promocyjny wpisany w samouczku jest odrzucany i zostaje do użycia później;
+  - napis na końcu: „Now earn your own fish!”.
+- **Zostają:** Diamenty kupione za Robuxy, poziom, przedmioty, pet i umiejętność z samouczka.
+- **Kogo dotyczy:** samouczków zaczętych od tej wersji. Kto był w połowie albo już skończył, niczego nie traci.
+- **Sprawdzone:** cały samouczek w Studio 22/22 (na końcu 0 Rybek, 0 Diamentów, 38 questów bez postępu); testy bez gry: poradnik 23/23, stan gracza 65/65, zapis 36/36.
+- **Niesprawdzone:** prawdziwy telefon, kilku graczy naraz; Diamenty za Robuxy sprawdzone tylko w teście bez gry.
+- **Pliki:** `swiat/poradnik` (dane, serwer, testy, README), `swiat/stan_gracza` (serwer, test zapisu, README), `src/server/Questy`, `src/server/SklepRobux`, `src/server/Opcje` (pliki Pawła, zmiany oznaczone komentarzem „Karol 23.12.2026”); [[Rejestr decyzji]] D-330, [[Pytania otwarte]] 274, [[Poradnik v2 — przebieg Karola z 14.12 (propozycja)]], [[Tablica questów (propozycja)]], [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-23 10:05 · Claude Code u Karola (wersja 2158 dla testerów: Góry, nowe drzewko, nowe efekty walki)
 - **Opublikowane 23.12 o 9:50, wersja 2158.** Testerzy grali wcześniej w 1980. Kto jest w grze, musi wejść ponownie.
 - **Zgoda:** Karol 23.12 na czacie: „Tak. Paweł poprawi sobie tylko animacje nasze bo on sie tym zajmowal”. Pytanie dotyczyło zgody Pawła na publikację Gór (D-328), więc zgodę Pawła przekazał Karol.

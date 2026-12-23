@@ -2933,7 +2933,8 @@ Rozstrzyga: D-320
 Gra: bc
 
 Szczegóły: ceny kroków: wykucie 100, trzy próby ulepszenia 45, zaklęcie 150, sakwa 120, jajko 300 (`swiat/poradnik/dane.py`, `rybki.na_start`). W samouczku nie da się tych Rybek wydać na nic innego ani niczego sprzedać. Zdanie agenta (D-114): (b) dalej uczy płacenia, a znika to, co przeszkadza, czyli duża suma od razu na starcie. (c) jest najprostsze, ale gracz pierwszy raz płaci dopiero po samouczku, bez podpowiedzi. Nic nie zmieniono w grze.
-**Odpowiedź:**
+**Odpowiedź:** Karol 2026-12-23 (na czacie z agentem): „Właśnie podoba mi sie to w samouczku że dostaje sie te 715 rybek. Te rzeczy powinny być za darmo. Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami do odchaczenia” — wariant (a) i start od zera po samouczku.
+Rozstrzyga: D-330
 
 ## 275. Karol, Paweł: mocne heksy dopiero po wymaksowaniu sąsiadów?
 - Pomysł Karola z 21.12: „można odblokować niektóre rzeczy dopiero po wymaksowaniu paru pól”.

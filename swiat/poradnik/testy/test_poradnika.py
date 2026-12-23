@@ -433,6 +433,28 @@ class TestStykow(unittest.TestCase):
         tekst = json.dumps(D["teksty"]) + json.dumps(D["okna"])
         self.assertNotIn("FREE", tekst.upper().replace("FREEZ", ""))
 
+    def test_4a3_po_poradniku_od_zera(self):
+        # D-330 (Karol 23.12.2026): po poradniku 0 Rybek, 0 Diamentów i żadnego questa do odebrania
+        Z = D["po_poradniku"]
+        serw = bez_komentarzy(czytaj(ZR, SERWER))
+        self.assertIn('polecenie == "%s"' % Z["polecenie"], czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau"))
+        koniec = serw[serw.index("if w.st.koniec then"):]
+        self.assertLess(koniec.index("wyzerujWaluty(gracz, w)"), koniec.index("gracz:SetAttribute(A.trwa, false)"),
+                        "zerowanie przed końcem poradnika")
+        # tylko nowy gracz: poradnik w toku ze starszej wersji i prawdziwy zapis konta w Studio bez zerowania
+        self.assertIn("if wpis == nil and (not odZera or", serw)
+        # Diamenty za Robuxy: ten sam pakiet i pole co w sklepie, doliczane przy każdym z trzech źródeł
+        sk = czytaj(REPO, "src", "server", "SklepRobux.server.luau")
+        self.assertIn('local PAKIET = "%s"' % Z["sklep"], sk)
+        self.assertIn("pakiet.%s = (tonumber(pakiet.%s) or 0) + ile" % (Z["kupione"], Z["kupione"]), sk)
+        self.assertEqual(sk.count("doliczKupione(") - 1, sk.count("dodajGemy(") - 1, "każde dane Diamenty są policzone")
+        # questy: w poradniku bez postępu i bez odbierania, więc wskazówka nie prowadzi na CLAIM
+        q = czytaj(REPO, "src", "server", "Questy.server.luau")
+        self.assertIn('gracz:GetAttribute("%s") == true' % D["atrybuty"]["trwa"], q)
+        self.assertIn("or wPoradniku(gracz) then", q)
+        self.assertIn("elseif wPoradniku(gracz) then", q)
+        self.assertNotIn("CLAIM", [r["szukaj"].get("tekst") for r in D["okna"]["wskazowki"]["karczmarz"]])
+
     def test_4b_atrybuty_kontenerow_i_sygnaly(self):
         kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "SerwerKuzni.server.luau")
         biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "SerwerBizuterii.server.luau")

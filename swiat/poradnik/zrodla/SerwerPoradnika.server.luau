@@ -595,6 +595,35 @@ local function darRybek(gracz, w)
 	end
 end
 
+-- Karol 23.12.2026 (zadanie: po samouczku od zera, D-330): „Po skończeniu tutorialu gracz powinen startować z 0 rybek
+-- i 0 diamentów”. Stan gracza zeruje to, co zostało z daru króla, ze slime'a i z rzutu u mistrza gier. Diamenty kupione za
+-- Robuxy w trakcie poradnika zostają (pakiet sklepu). Tylko poradnik z flagą w darach — stawia ją aktywuj (nowy gracz).
+local function wyzerujWaluty(gracz, w)
+	local Z = D.po_poradniku
+	if not w.st.dary[Z.flaga] then
+		return "bez_flagi"
+	end
+	local sklep = wolaj(sygnal(SG.kontener, SG.dane), "czytaj", gracz, Z.sklep)
+	local zostaje = 0
+	if type(sklep) == "table" then
+		if type(sklep[Z.kupione]) == "number" then
+			zostaje = math.max(0, sklep[Z.kupione])
+		else
+			for _, pole in Z.dawne do
+				if sklep[pole] ~= nil then
+					zostaje = 1e12 -- zakupy sprzed licznika: nie wiadomo ile, więc Diamentów nie ruszamy
+				end
+			end
+		end
+	end
+	local r = wolaj(sygnal(SG.kontener, SG.sterowanie), Z.polecenie, gracz, { gemyZostaje = zostaje })
+	if type(r) ~= "table" or r.ok ~= true then
+		warn(P .. "zerowanie walut po poradniku nie wyszło: " .. tostring(type(r) == "table" and r.powod or r))
+		return "blad"
+	end
+	return string.format("Rybki %d, Diamenty %d -> %d", r.bylo.zloto, r.bylo.gemy, r.gemy)
+end
+
 -- wejście w krok: blokada wydatków, dar, przygotowanie, wartość „przed” dla warunków rosnie / zmiana
 local function wejscie(gracz, w)
 	local krok = w.st.krok
@@ -653,6 +682,7 @@ local function ustawKrok(gracz, w, nowy)
 	end
 	if w.st.koniec then
 		w.aktywny = false
+		kontener:SetAttribute("OstatnieZerowanie", wyzerujWaluty(gracz, w)) -- przed PoradnikTrwa = false (questy)
 		zdejmijBlokade(gracz) -- koniec poradnika: sprzedaż i wydatki wolne
 		gracz:SetAttribute(A.trwa, false)
 		zdarzenia:FireClient(gracz, "koniec", { pominiety = false })
@@ -854,6 +884,12 @@ local function aktywuj(gracz, wymus)
 	end
 	if gracz.Parent ~= Players then
 		return
+	end
+	-- D-330: poradnik zaczęty w tej wersji kończy się z 0 Rybek i 0 Diamentów. Bez flagi: poradnik w toku ze starszej
+	-- wersji i „od nowa” w Studio, bo tam gra prawdziwy zapis konta (chyba że trwa próba ze znacznikiem — nic nie zapisuje)
+	local probaDo = kSG and kSG:GetAttribute(SG.proba_do)
+	if wpis == nil and (not odZera or (type(probaDo) == "number" and os.time() < probaDo)) then
+		st.dary[D.po_poradniku.flaga] = true
 	end
 	local w = { st = st, aktywny = true, odNowa = odZera, ostatnie = 0, skoki = {}, skokTrwa = false, wejscie = true }
 	stany[gracz] = w

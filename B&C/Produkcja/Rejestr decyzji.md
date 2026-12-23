@@ -2324,3 +2324,15 @@ Gra: bc
 - **Każdy stan ma swoje miejsce na postaci**, więc dwa naraz się nie zlewają.
 - **Zmienia D-326 w jednym punkcie:** osobny stan z arkusza nie zostaje już na postaci. Reszta każdej umiejętności bez zmian.
 - **Jest w Studio, nieopublikowane.** Cofnięcie jednego stanu to usunięcie jednej linijki z tabeli `STANY` w `ScenkaStany.luau`. Czy zostaje, pyta 279 w [[Pytania otwarte]].
+
+### D-330 Po samouczku start od zera: 0 Rybek, 0 Diamentów, żadnego questa do odebrania
+✅ zatwierdzona · gra / poradnik / ekonomia / questy · 2026-12-23 · źródło: Karol na czacie z agentem 23.12: „Właśnie podoba mi sie to w samouczku że dostaje sie te 715 rybek. Te rzeczy powinny być za darmo. Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami do odchaczenia” · zdecydował: Karol 2026-12-23
+Gra: bc
+- **715 Rybek od Króla zostaje.** Gracz płaci nimi w krokach samouczka, więc z własnych nie wydaje nic.
+- **Koniec samouczka zeruje Rybki i Diamenty**, razem z łupem ze slime'a, Diamentami za poziom i nagrodą z pierwszego rzutu u mistrza gier.
+- **Questy w samouczku się nie liczą.** Gracz przypina pierwszy cel, a po samouczku wszystkie zaczynają od zera.
+- **Zostają:** poziom, przedmioty, pet i umiejętność z samouczka.
+- **Wyjątek dodany przez agenta:** Diamenty kupione w samouczku za Robuxy nie znikają.
+- **Od kiedy:** samouczki zaczęte od tej wersji. Kto był w połowie wcześniejszego, niczego nie traci.
+- **Rozstrzyga** pytanie 274 wariantem (a); uzupełnia D-292.
+- **Uwaga agenta (D-114):** zgoda. Pierwsze własne wykucie (100 Rybek) wypada po kilku walkach, więc gracz od razu ma po co walczyć. Zmienię zdanie, jeśli testerzy będą odchodzić zaraz po samouczku.

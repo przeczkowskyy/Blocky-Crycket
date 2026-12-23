@@ -132,7 +132,7 @@ local DZIENNE: { any } = { -- Def bez nagroda/waluta (dopisuje przygotuj)
 	{ id = "d_straznik", nazwa = "GUARDIAN HUNT", opis = "Defeat a land guardian", licznik = "straznicy", cel = 1 },
 }
 local OSIAGNIECIA: { any } = {
-	{ id = "o_kucie1", nazwa = "FIRST FORGE", opis = "Forge your first item", licznik = "wykucia", cel = 1 },
+	{ id = "o_kucie1", nazwa = "FIRST FORGE", opis = "Forge an item", licznik = "wykucia", cel = 1 },
 	{ id = "o_pet", nazwa = "BEST FRIEND", opis = "Equip a pet", licznik = "pet_zalozony", cel = 1 },
 	{ id = "o_sprzedaz", nazwa = "MERCHANT", opis = "Sell an item", licznik = "sprzedaz", cel = 1 },
 	{ id = "o_zaklecie", nazwa = "SPELLBOUND", opis = "Enchant an item at the mage", licznik = "zaklecia", cel = 1 },
@@ -288,8 +288,14 @@ local function widok(gracz: Player, s: Stan)
 	return w
 end
 
+-- Karol 23.12.2026 (zadanie: po samouczku od zera, D-330): „z zerowymi questami do odhaczenia” — w trakcie poradnika
+-- (atrybut serwera poradnika) postęp się nie liczy i nagród się nie odbiera; przypiąć quest (TRACK) wolno
+local function wPoradniku(gracz: Player): boolean
+	return gracz:GetAttribute("PoradnikTrwa") == true
+end
+
 local function dodaj(gracz: Player, nazwa: string, ile: number)
-	if ile <= 0 or not gracz.Parent then
+	if ile <= 0 or not gracz.Parent or wPoradniku(gracz) then
 		return
 	end
 	local s = stan(gracz)
@@ -532,6 +538,8 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, id: any)
 	elseif akcja == "odbierz" then
 		if not s.wczytane then
 			tekst = "Loading your progress - try again in a moment"
+		elseif wPoradniku(gracz) then
+			tekst = "Finish the tutorial first!" -- D-330: nagroda z poradnika i tak zniknęłaby na jego końcu
 		elseif s.odebrane[d.id] then
 			tekst = "Already claimed"
 		elseif licznik(gracz, s, d) < d.cel then

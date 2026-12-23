@@ -166,6 +166,12 @@ USTAWIENIA = {
     # proby_ulepszenia: po tylu pudłach koła krok ulepszenia i tak idzie dalej (Rybki na następne kroki zostają)
     "rybki": {"na_start": {"kowal": 100, "ulepszenie": 45, "mag": 150, "bizuteria": 120, "jajko": 300, "mistrz": 0},
               "po_kroku": "krol", "proby_ulepszenia": 3},
+    # D-330 (Karol 23.12.2026: „Po skończeniu tutorialu gracz powinen startować z 0 rybek i 0 diamentów i z zerowymi questami
+    # do odchaczenia”): koniec poradnika zeruje Rybki i Diamenty (stan gracza, polecenie „polecenie”). Zostają Diamenty
+    # za Robuxy: pole `kupione` pakietu sklepu (src/server/SklepRobux). „flaga” w darach profilu mają tylko poradniki
+    # zaczęte od tej wersji — kto był w połowie wcześniejszego, niczego nie traci
+    "po_poradniku": {"polecenie": "po_poradniku", "flaga": "od_zera", "sklep": "sklep_robux", "kupione": "r",
+                     "dawne": ["g", "s", "v"]},
     # D-282 (Karol 15.12.2026: „Poradnik jest obowiązowy, nie da się go pominąć. Gracz swoje pierwsze przedmioty, misje
     # i pety właśnie na nim zdobywa.”) — ciche zabezpieczenie (uwaga agenta w D-282): krok, który przez limit_s sekund
     # czasu w grze się nie kończy (limity: osobno dla kroków dłuższych), kończy serwer — gracz dostaje to, co dałby krok
@@ -258,7 +264,8 @@ USTAWIENIA = {
         },
         # bez SKIP TUTORIAL (D-282, Karol 15.12: poradnik obowiązkowy — przycisk i okno potwierdzenia usunięte)
         "zamknij": "CLOSE", "koniec": "TUTORIAL COMPLETE!",
-        "koniec_opis": "Now it's up to you.",
+        # D-330 (Karol 23.12.2026): po poradniku 0 Rybek i 0 Diamentów — baner mówi, co dalej
+        "koniec_opis": "Now earn your own fish!",
     },
     # okna Pawła — TYLKO odczyt (nazwy instancji i napisy z jego plików src/client, src/gui). Wskazówki w oknach:
     # dla każdego kroku lista reguł, pierwsza pasująca wygrywa. Reguła: okno (ScreenGui; "" = żadne okno otwarte),
@@ -314,9 +321,9 @@ USTAWIENIA = {
             ],
             # tablica questów (OknoQuestowClient Pawła): po drzewku daily „STUDENT” bywa gotowy — wtedy najpierw CLAIM
             # (16.12, D-292: okno questów nie ma już pigułki TRACKED n/3 — reguła UNTRACK przy 3/3 usunięta; nowy gracz
-            # i tak nie ma trzech przypiętych questów)
+            # i tak nie ma trzech przypiętych questów). D-330 (Karol 23.12.2026): w poradniku questy się nie liczą i nagród
+            # się nie odbiera, więc reguła CLAIM wypadła — zostaje przypięcie celu
             "karczmarz": [
-                {"okno": "OknoQuestow", "szukaj": {"tekst": "CLAIM"}, "napis": "CLAIM YOUR REWARD!"},
                 {"okno": "OknoQuestow", "szukaj": {"tekst": "TRACK"}, "napis": "TRACK A QUEST"},
                 {"okno": "OknoQuestow", "szukaj": {"nazwa": "TabGoals"}, "napis": "OPEN GOALS"},  # D-292: daily bez TRACK
             ],

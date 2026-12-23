@@ -187,6 +187,12 @@ local function zapiszTerazCicho(gracz: Player)
 	end
 end
 
+-- Karol 23.12.2026 (zadanie: po samouczku od zera, D-330): pole r pakietu = wszystkie Diamenty dane za Robuxy (paczki,
+-- STARTER PACK, VIP). Czyta je serwer poradnika: koniec samouczka zeruje Diamenty, ale kupione zostają.
+local function doliczKupione(pakiet: any, ile: number)
+	pakiet.r = (tonumber(pakiet.r) or 0) + ile
+end
+
 local function dodajGemy(gracz: Player, ile: number)
 	local gemy = gracz:GetAttribute("Gems")
 	gracz:SetAttribute("Gems", (if type(gemy) == "number" then gemy else 0) + ile)
@@ -384,6 +390,7 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 			local doBoostu = nil
 			if type(p.gemy) == "number" then
 				nowyPakiet.g = (tonumber(pakiet.g) or 0) + p.gemy
+				doliczKupione(nowyPakiet, p.gemy)
 			end
 			if type(p.boostS) == "number" then
 				wczytajBoost(gracz, pakiet) -- reszta z profilu, jeśli pętla jeszcze jej nie wczytała
@@ -491,6 +498,9 @@ local function korzysciStartera(gracz: Player): any
 	if s.b ~= bylo.b or dodacGemy then
 		local nowy = table.clone(pakiet)
 		nowy.s = s
+		if dodacGemy then
+			doliczKupione(nowy, STARTER.gemy)
+		end
 		if not zapiszPakiet(gracz, nowy) then
 			return nil -- broń (jeśli dana) ma uid STARTER: następna próba znajdzie ją i postawi flagę
 		end
@@ -521,6 +531,7 @@ local function korzysciVip(gracz: Player): number?
 	end
 	local nowy = table.clone(pakiet)
 	nowy.v = dzis
+	doliczKupione(nowy, VIP.gemyDziennie)
 	if not zapiszPakiet(gracz, nowy) then
 		return nil
 	end
