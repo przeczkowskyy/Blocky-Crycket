@@ -1,0 +1,21 @@
+{
+ "id": "r-20261223-015525-2755",
+ "tytul": "Okno koła ulepszania: cała rama i więcej miejsca",
+ "opis_md": "**Okno koła ulepszania poprawione** (zrzut Pawła 23.12). Jest w Studio, **nieopublikowane**.\n\n- **Popsuta rama i końce pigułki:** to błąd skryptu ciemnych obrysów z 21.12. Jest w opublikowanej wersji 1980, a naprawiony został 22.12 po jej publikacji. Wystarczy następna aktualizacja.\n- **Tytuł** mieści się w żółtej pigułce razem z ikoną.\n- **Dół:** okienko jest wyższe, wskazówka nie wchodzi na statystykę, Rybki są w pigułce, AUTO i STOP mają równą wysokość i szerokość.\n- **Napis spod okna** („GRADE SS AFTER…”) jest teraz całkiem zakryty.\n- **Telefon:** AUTO i STOP obok siebie, wskazówka nie wychodzi poza okno.\n- **Bez zmian:** losowanie, koszty i czas animacji.\n\nSprawdzone w podglądzie w Edit (komputer i symulator Galaxy A06). **Niesprawdzone:** Play nad prawdziwym oknem i prawdziwy telefon. Ikona w tytule na zrzutach to rybka zastępcza.\n\nZrzuty: przed (odtworzona wersja 1980), po na komputerze, po na telefonie.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-23T01:55:25+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/KoloOcen.luau",
+   "etykieta": "Kod okna koła"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

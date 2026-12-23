@@ -6,6 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 01:56 · Claude Code u Pawła (okno koła ulepszania)
+- **Polecenie Pawła (23.12, czat, zrzut „UPGRADING CON”):** poprawić okienko koła ulepszania przed najbliższą aktualizacją.
+- **Popsuta rama i końce pigułki statystyki:** skrypt obrysów z 21.12 dawał `UICorner` na obraz 9-slice, a ten zaokrągla każdy kawałek osobno. Błąd jest w opublikowanej wersji 1980 (22.12, 16:20), poprawka `0f26b9fc` powstała po niej (17:52). Odtworzone w Studio: ze starym skryptem dziury są, z obecnym ich nie ma. Rozmiary obrazów i `CandyKit` są dobre.
+- **Układ na komputerze:** okienko 832 × 984 (było 890). Wskazówka ma miejsce na cały obrót między GOAL a statystyką. Rybki i numer rolki leżą w pigułce statystyki. Dolne pigułki mają jedną wysokość i 20 px odstępu, AUTO i STOP także tę samą szerokość.
+- **Tytuł:** ikona i napis razem na środku żółtej pigułki.
+- **Napis spod okna** („GRADE SS AFTER …”) zakrywa wyższe okienko; tło pod nim jest trochę ciemniejsze.
+- **Telefon:** AUTO i STOP obok siebie (270 × 84), wskazówka nie wychodzi poza okienko, liczba tej samej wielkości co nazwa statystyki.
+- **Drobne:** pigułki z kawałków (`CandyMale`), więc obrysy ani 9-slice ich nie popsują; liczby przez `Liczby.skrot` (D-252); pigułka statystyki rośnie w miejscu, a nie wjeżdża przez AUTO i STOP.
+- **Bez zmian:** losowanie, koszty, czas animacji.
+- **Sprawdzone:** podgląd w Edit na komputerze i w symulatorze Galaxy A06 — zwykły rzut i AUTO, trafienie; pudło i seria AUTO tylko na komputerze. Napisy na telefonie od 14 px, STOP 41 px.
+- **Niesprawdzone:** Play nad prawdziwym oknem (trwała regresja Karola na Play) i prawdziwy telefon.
+- **W grze:** jest w Studio, **nieopublikowane**. Raport `r-20261223-015525-2755`.
+- **Pliki:** `src/client/KoloOcen.luau`; [[Zadania]].
+
 ## 2026-12-23 01:08 · Claude Code u Pawła (Spore Cloud Muchomornika — D-326)
 - **Decyzja Pawła (22.12, czat):** każda umiejętność przeciwników i gracza dostaje najpierw arkusz w stylu Acid Splash, a potem nowy ruch i efekt według niego. Zaczynamy od Muchomornika: „Ten arkusz mi pasuje”.
 - **Co się zmieniło:** Muchomornik wali laską w ziemię, a kapelusz odskakuje mu jak pokrywka. Bucha fala fioletowych obłoków, pęka przy kocie i zbiera się nad nim w wielki kapelusz. Zostaje czarcie koło i krzywy grzybek trucizny na głowie. Kamera stoi z boku. Opis: [[Walka v2 — silnik, klasy i umiejętności]].

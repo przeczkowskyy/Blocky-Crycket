@@ -7,6 +7,8 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] Okno koła ulepszania („UPGRADING CON”, zrzut Pawła 23.12): cała rama i pigułki, tytuł w pigułce, więcej miejsca na dole, równe AUTO i STOP — w Studio, sprawdzone w podglądzie Edit na komputerze i symulatorze telefonu · agent Pawła · #gra/bc · ✅ 2026-12-23
+- [ ] Okno koła ulepszania: próba w Play nad prawdziwym oknem UPGRADE (`ui_okna_telefon.py --okienka --tylko Kolo_trafienie,Kolo_pudlo_auto`, też z `--bez-telefonu`) i publikacja z najbliższą aktualizacją · agent Pawła · #gra/bc
 - [x] Drzewko: ścieżki klas do przełączania, trzy zakładki, nowe heksy jajek i petów, trzeci pet w drużynie (D-324) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23
 - [x] Drzewko: 13 nowych heksów na Góry i Lodowiec, w tym sześć super-umiejętności z własnymi scenkami (D-325) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23
 - [ ] Drzewko: ocena nowych heksów jajek i petów w grze (pytanie 277) · Karol · #gra/bc
