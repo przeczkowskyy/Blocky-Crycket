@@ -31,9 +31,9 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sklep:** zakładka CODES w nagłówku pod handlarzem.
 - **Walka:** pasek życia ma 60 jednostek wysokości zamiast 72, a kolor zajmuje 80% zamiast 62%. Nazwa i liczba życia są mniejsze i mieszczą się w pasku. Utracone życie to przygaszona zieleń albo burgund zamiast czerni.
 - **Bez zmian:** obrażenia, czas tur, ceny, próg litości.
-- **Sprawdzone:** testy kuźni 27/27, testy walki, testy stanu, potworów, pasów, petów, bramy, sekretu, kowala i bazaru. W Play wiadomości 12/12 na komputerze i telefonie, kuźnia 16/16 na telefonie, dymek AUTO na telefonie.
+- **Sprawdzone:** testy kuźni 27/27, testy walki, testy stanu, potworów, pasów, petów, bramy, sekretu, kowala i bazaru. W Play wiadomości 12/12 na komputerze i telefonie, kuźnia 16/16 na telefonie, dymek AUTO na komputerze i telefonie.
 - **Znane błędy testów, nie z tej zmiany:** nieaktualne dane pasów Lasu, Bagna i Dżungli po zmianach map innych sesji, trzy testy bazaru i cztery testy petów.
-- **Niesprawdzone:** prawdziwy telefon i dymek AUTO na komputerze (próba czeka na wolne Studio).
+- **Niesprawdzone:** prawdziwy telefon.
 - **W grze:** jest w Studio, **nieopublikowane**. Do Roblox nic nie wgrywano. Raport `r-20261223-023415-32e2`.
 - **Pliki:** `src/client/CandyKomunikaty.luau`, `SzyldyMiastaClient.client.luau`, `OknoKuzniClient`, `SklepRobuxClient`, `AutoWalkaClient`, `QuestyClient`, `SkillTreeClient`, `EkwipunekStan`; `src/server/MistrzGier`; `swiat/kuznia/`, `swiat/test_walki2/zrodla/InterfejsWalki2.luau`, klienci pakietów w `swiat/`; próby `tools/studio/proba_komunikatow.py`, `proba_szyldow_i_bizuterii.py`, `proba_szczescia_kuzni.py`; notatki [[Wiadomości i szyldy Candy (propozycja)]], [[Rejestr decyzji]], [[Zadania]].
 
