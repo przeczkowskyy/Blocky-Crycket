@@ -16,8 +16,8 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 | 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
 | 2 | Bagno (7) | Zwiadowca (7) | gotowe 23.12 (zrobiła sesja 1) |
 | 3 | Dżungla (7) | Mag (7) | gotowe 23.12 (zrobiła sesja 1) |
-| 4 | Pustynia (11) | — | w toku (robi ją sesja 1, od 07:31) |
-| 5 | Góry (11) | — | wolna |
+| 4 | Pustynia (11) | — | gotowe 23.12 (zrobiła sesja 1) |
+| 5 | Góry (11) | — | w toku od 08:30: orzeł i pasterz (sesja 5), baran, świstak i yeti (sesja 1) |
 
 **Najlepiej dwie sesje naraz, najwyżej trzy.** Studio i kolejka do Play są jedne, a komputer liczy też podglądy. Sesja, która skończy, bierze następny wolny wiersz.
 
@@ -73,17 +73,17 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 ### Pustynia (poziom 56)
 | Na ekranie | Wpis | Arkusz | Stan |
 |---|---|---|---|
-| Rolling Boulder | `wojownik:skarabeusz_kulacz:56:1:miazdzacy_cios:wrog` | `pustynia_rolling_boulder` | |
-| Beetle Shell | `wojownik:skarabeusz_kulacz:56:1:kamienna_skora:wrog` | `pustynia_beetle_shell` | |
-| Molten Glass | `wojownik:piaskowir:56:1:kula_ognia:wrog` | `pustynia_molten_glass` | |
-| Sand Wall | `wojownik:piaskowir:56:1:bariera:wrog` | `pustynia_sand_wall` | |
-| Cactus Sting | `wojownik:skorpion_cierniogon:56:1:zatruta_strzala:wrog` | `pustynia_cactus_sting` | |
-| Claw Slam | `wojownik:skorpion_cierniogon:56:5:ogluszajace_uderzenie:wrog` | `pustynia_claw_slam` | |
-| Stone Pounce | `wojownik:kamienny_sfinks:56:1:uderzenie_z_gory:wrog` | `pustynia_stone_pounce` | |
-| Crystal Gaze | `wojownik:kamienny_sfinks:56:1:skupienie:wrog` | `pustynia_crystal_gaze` | |
-| Sand Quake | `wojownik:straznik_klepsydry:56:2:miazdzacy_cios:wrog` | `pustynia_sand_quake` | |
-| Sun Beam | `wojownik:straznik_klepsydry:56:3:kula_ognia:wrog` | `pustynia_sun_beam` | |
-| Sands of Time | `wojownik:straznik_klepsydry:56:1:kamienna_skora:wrog` | `pustynia_sands_of_time` | |
+| Rolling Boulder | `wojownik:skarabeusz_kulacz:56:1:miazdzacy_cios:wrog` | `pustynia_rolling_boulder` | ✅ 23.12 |
+| Beetle Shell | `wojownik:skarabeusz_kulacz:56:1:kamienna_skora:wrog` | `pustynia_beetle_shell` | ✅ 23.12 |
+| Molten Glass | `wojownik:piaskowir:56:1:kula_ognia:wrog` | `pustynia_molten_glass` | ✅ 23.12 |
+| Sand Wall | `wojownik:piaskowir:56:1:bariera:wrog` | `pustynia_sand_wall` | ✅ 23.12 |
+| Cactus Sting | `wojownik:skorpion_cierniogon:56:1:zatruta_strzala:wrog` | `pustynia_cactus_sting` | ✅ 23.12 |
+| Claw Slam | `wojownik:skorpion_cierniogon:56:5:ogluszajace_uderzenie:wrog` | `pustynia_claw_slam` | ✅ 23.12 |
+| Stone Pounce | `wojownik:kamienny_sfinks:56:1:uderzenie_z_gory:wrog` | `pustynia_stone_pounce` | ✅ 23.12 |
+| Crystal Gaze | `wojownik:kamienny_sfinks:56:1:skupienie:wrog` | `pustynia_crystal_gaze` | ✅ 23.12 |
+| Sand Quake | `wojownik:straznik_klepsydry:56:2:miazdzacy_cios:wrog` | `pustynia_sand_quake` | ✅ 23.12 |
+| Sun Beam | `wojownik:straznik_klepsydry:56:3:kula_ognia:wrog` | `pustynia_sun_beam` | ✅ 23.12 |
+| Sands of Time | `wojownik:straznik_klepsydry:56:1:kamienna_skora:wrog` | `pustynia_sands_of_time` | ✅ 23.12 |
 
 ### Góry (poziom 78)
 | Na ekranie | Wpis | Arkusz | Stan |

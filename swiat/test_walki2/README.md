@@ -999,8 +999,17 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 | Pancernik Ruin | `kamienna_skora` | Ancient Shell | `skorupa_swiatyni` (`ScenkaPancernik.luau`): pięć kamiennych obręczy zasuwa się nad pancernikiem, zamek z turkusowym błyskiem, pas ośmiu tarcz, który odbija ciosy |
 | Wąż Stu Lian | `zatruta_strzala` | Venom Spit | `jad_z_klow` (`ScenkaWaz.luau`): kwiat z kłami, dwie skręcone strugi, zacieki jak lukier, pętle jak mostki, zwiędły kwiat przy kocie |
 | Wąż Stu Lian | `rozszarpanie` | Bite | `kly_i_sprezyna` (`ScenkaWaz.luau`): fala segmentów, luźna sprężyna wokół kota, wielkie kły z góry, pętla z dwoma kłami na głowie |
-| Skarabeusz | `kamienna_skora` | Beetle Shell | `pokrywy`: pokrywy skrzydeł zatrzaskują się za plecami |
-| Strażnik Klepsydry | `kamienna_skora` | Sands of Time | `klepsydra`: zegar na ziemi i klepsydra (ozdoba `zegar_candy`) |
+| Skarabeusz | `miazdzacy_cios` | Rolling Boulder | `zlota_kula` (`ScenkaSkarabeusz.luau`): złota kula toczy się i rozwija chodnik, wbija kota; spłaszczony hełm |
+| Skarabeusz | `kamienna_skora` | Beetle Shell | `pokrywy_skrzydel` (`ScenkaSkarabeusz.luau`): pokrywy skrzydeł zamykają się nad skarabeuszem, potem egipska kolia |
+| Piaskowir | `kula_ognia` | Molten Glass | `zastygle_szklo` (`ScenkaPiaskowir.luau`): kropla szkła zastyga w sześć zawiniętych wstęg i pęka; szklany płomyk |
+| Piaskowir | `bariera` | Sand Wall | `zamek_z_piasku` (`ScenkaPiaskowir.luau`): zamek z wieżami i chorągiewkami, krążące blanki gną się od ciosów |
+| Skorpion Cierniogon | `zatruta_strzala` | Cactus Sting | `kaktusowy_ogrodek` (`ScenkaSkorpion.luau`): kolec z kwiatem, ogródek kaktusów wokół kota, doniczka na głowie |
+| Skorpion Cierniogon | `ogluszajace_uderzenie` | Claw Slam | `wielkie_kleszcze` (`ScenkaSkorpion.luau`): dwa kleszcze spod ziemi klaszczą, nad głową gonią się małe szczypce |
+| Kamienny Sfinks | `uderzenie_z_gory` | Stone Pounce | `lapa_z_nieba` (`ScenkaSfinks.luau`): wielka lwia łapa z nieba, na kocie zostaje nakrycie faraona |
+| Kamienny Sfinks | `skupienie` | Crystal Gaze | `amulet_oko` (`ScenkaSfinks.luau`): kryształki składają się w złote oko, trzy pasy światła, złota luneta |
+| Strażnik Klepsydry | `miazdzacy_cios` | Sand Quake | `obeliski` (`ScenkaKlepsydra.luau`): podważone płyty, kamienne progi i cztery obeliski; napierśnik w kopczyku piasku |
+| Strażnik Klepsydry | `kula_ognia` | Sun Beam | `tarcza_slonca` (`ScenkaKlepsydra.luau`): słońce między rogami, słup światła z obręczami; lupa z płomykiem |
+| Strażnik Klepsydry | `kamienna_skora` | Sands of Time | `wielka_klepsydra` (`ScenkaKlepsydra.luau`): klepsydra się przekręca, sześć strug piasku, pierścień godzin tyka |
 
 Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` stoją w `SCENKI_AKTORA`. `wlasnyLot = true` znaczy,
 że scenka sama rysuje lot chmury.
@@ -1061,6 +1070,15 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - W teście bez Studia nie ma `math.random` ani `Vector3:Lerp`: bierz `K.r(a, b)` i `a + (b - a) * x`.
 - Test scenek bierze teraz trzy rozmiary postaci (mały, średni, olbrzym), a `math.clamp` z odwróconymi granicami jest w nim błędem jak w Roblox. Wcześniej taka pomyłka przeszła testy i przy trollu nie było pół Chain Lightning. Granice zależne od `k.s` licz dla 0,8 i 1,5.
 - Szczyty (troll): zwykłe trafienie 101–130 brył, krytyk do 130; więcej tylko ze stanami z poprzednich tur.
+
+**Umiejętności Pustyni (23.12.2026).** Jedenaście scenek w pięciu plikach: `ScenkaSkarabeusz`, `ScenkaPiaskowir`, `ScenkaSkorpion`, `ScenkaSfinks`, `ScenkaKlepsydra`.
+- **Barwy:** światło tej areny mocno podnosi zieleń. Piaskowiec z arkusza wychodził prawie biały, a złoto oliwkowe. Dlatego palety w plikach są bardziej pomarańczowe niż arkusze (złoto `#FFA03C`, piaskowiec `#DC8A5C`, piasek `#FF9426`). Pomiar w skillu, punkt 75.
+- Scenka „na siebie” kończy `start` równo z `k.czas`, bo zaraz potem rusza `aura` i klocki obu faz by się dodały.
+- Kurtyny piasku (Sands of Time) to kliny z jaśniejszymi smugami, które się zsuwają. Rzędy elipsoid wyglądały jak ziarna kawy.
+- Słup światła (Sun Beam) liczy się co klatkę od korony do kota, bo Strażnik w tym czasie opuszcza głowę.
+- Nakrycie faraona (Stone Pounce) zostaje na głowie, choć ta umiejętność nie ma stanu: śledzi część `Head` kota.
+- Skarabeusz i sfinks są szerocy, więc umiejętności na siebie kręci kamera od przodu (`odPrzodu`).
+- Szczyty: zwykłe trafienie 59–102 brył, `aura` 78–107, krytyk do 130.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

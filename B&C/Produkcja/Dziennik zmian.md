@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 08:37 · Claude Code u Pawła (jedenaście umiejętności Pustyni według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
+- **Pustynia jest gotowa (11 z 11):**
+  - **Rolling Boulder:** złota kula skarabeusza toczy się, rozwija chodnik i wbija wroga. Zdarta zbroja to spłaszczony hełm.
+  - **Beetle Shell:** pokrywy skrzydeł zamykają się nad skarabeuszem. Potem nosi egipską kolię.
+  - **Molten Glass:** kropla płynnego szkła zastyga w sześć zawiniętych wstęg i pęka. Podpalenie to szklany płomyk.
+  - **Sand Wall:** z piasku wstaje zamek z wieżami i chorągiewkami. Potem krążą blanki, które po ciosie się wgniatają.
+  - **Cactus Sting:** kolec z kwiatem, a wokół kota wyrasta ogródek kaktusów. Trucizna to doniczka z kaktusem na głowie.
+  - **Claw Slam:** spod ziemi wyskakują dwa wielkie kleszcze i klaszczą. Ogłuszenie to małe szczypce, które się gonią.
+  - **Stone Pounce:** z nieba spada wielka lwia łapa. Na kocie zostaje na chwilę nakrycie faraona.
+  - **Crystal Gaze:** kryształki składają się w złote oko, z którego biją trzy pasy światła. Skupienie to złota luneta.
+  - **Sand Quake:** do kota biegną podważone płyty, wyrastają kamienne progi i cztery obeliski. Zdarta zbroja to napierśnik w kopczyku piasku.
+  - **Sun Beam:** między złotymi rogami zapala się słońce i strzela słupem światła z obręczami. Podpalenie to wielka lupa z płomykiem.
+  - **Sands of Time:** klepsydra przekręca się, wokół olbrzyma leje się sześć strug piasku. Potem krąży pierścień z godzinami i tyka.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i 33 ujęcia z Play (trafienie, krytyk, unik, cios kończący), bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaSkarabeusz.luau`, `ScenkaPiaskowir.luau`, `ScenkaSkorpion.luau`, `ScenkaSfinks.luau`, `ScenkaKlepsydra.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 07:31 · Claude Code u Pawła (siedem umiejętności Maga według arkuszy — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, najpierw krainy, potem gracz.
 - **Mag jest gotowy (7 z 7), a z nim cały gracz (21 z 21):**

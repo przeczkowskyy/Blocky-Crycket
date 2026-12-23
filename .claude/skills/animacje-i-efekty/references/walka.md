@@ -132,6 +132,19 @@ Dopisane przy Magu (`ScenkaMag`):
 62. **Jasna plama na kuli** to elipsa szersza w głąb (Z), inaczej z boku jej nie widać.
 63. **Piorun:** trzy grube odcinki, każdy zaczyna się z boku poprzedniego, na końcu trójkąt; trzy warstwy (ciemny brzeg, barwa, biały środek).
 64. **Rzecz trzymaną przy broni pokazuj do `k.czas + 0.05`.** Pocisk rośnie od zera i bez tego przez chwilę nie ma nic.
+65. **Fiolet bez świecenia dawaj jako brudny róż.** Światło walki zabiera czerwień i zieleń: `#63308F` wychodzi na ekranie granatowe, a śliwkową barwę z arkusza daje dopiero `#94608E`.
+
+Dopisane przy Pustyni (`ScenkaKlepsydra`, `ScenkaSfinks`):
+66. **Umiejętność „na siebie”: `start` kończy się równo z `k.czas`.** Zaraz potem rusza `aura` i klocki obu faz się dodają.
+67. **Schodkowy pierścień jest najwyższy w środku.** Najwyższy na zewnątrz wygląda jak skrzynka.
+68. **Sypki piasek:** kliny i wąski pas, po nich zsuwają się jaśniejsze smugi, na dole kopczyk. Rząd elipsoid wygląda jak ziarna kawy, a stojące elipsoidy jak słupki.
+69. **Słup światła:** trzy belki (biała, żółta, pomarańczowa) liczone co klatkę od broni do celu, po nich suną obręcze. Czoło zetnij jak kryształ, zaokrąglone ma złą sylwetkę.
+70. **Złote krążki przy trafieniu wyglądają jak monety.** Dawaj tępe promienie.
+71. **Zbroja jako stan:** otwory na ręce płaskie. Wystające walce robią z niej czajnik.
+72. **Pas światła krótki i szeroki,** żeby szeroki koniec mieścił się w kadrze. Długi wygląda jak kreska.
+73. **Pamiątka na głowie bez stanu:** `K.pokaz` z `ruch`, który śledzi część `Head` celu (wzór: nakrycie faraona w `ScenkaSfinks`).
+74. **Szeroki potwór i przedmiot przed jego piersią:** kamera od przodu (`odPrzodu` 45–50).
+75. **Barwy na Pustyni:** arena podnosi zieleń o 30–40 (na 255), a niebieski o 20–50. Beż robi się biały, żółte złoto oliwkowe. Odejmij zieleń i niebieski: złoto `#FFA03C`, piaskowiec `#DC8A5C`, piasek `#FF9426`. W nowej krainie najpierw nagraj jedną umiejętność i zmierz barwy z filmu.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

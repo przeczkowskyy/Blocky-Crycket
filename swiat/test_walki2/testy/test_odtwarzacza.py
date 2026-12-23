@@ -738,7 +738,7 @@ class Pokrycie(unittest.TestCase):
             _CH.get(tabela).set("nowy_potwor", None)
 
     def test_wpisy_scenek(self):
-        """Wpisy z plików Scenka<Nazwa>.luau (M.WPISY): znany aktor z tą umiejętnością, czas jak we wpisie ogólnym (wolno zmienić
+        """Wpisy z plików Scenka<Nazwa>.luau (M.WPISY): znany aktor z tą umiejętnością, czas jak we wpisie ogólnym ze zmianami krainy (wolno zmienić
         tylko kadr), nazwa na ekranie jak dotąd, a scenka, pocisk, wybuch i ozdoba statusu istnieją."""
         kto = {w["klucz"]: {u for u in w["umiejetnosci"] if u in S.UMIEJETNOSCI} for w in A.AKTORZY_GRY}
         krain = krainy_z_play()
@@ -748,7 +748,8 @@ class Pokrycie(unittest.TestCase):
         for klucz, um in WPISY.items():
             for uid, pelny in um.items():
                 self.assertIn(uid, kto.get(klucz, ()), "%s nie ma umiejętności %s" % (klucz, uid))
-                og = CH["UMIEJETNOSCI"][uid]
+                # w Górach klient krainy zmienia też styl i prędkość wpisu ogólnego (walka.py) — czas ma zostać taki jak w grze
+                og = {**CH["UMIEJETNOSCI"][uid], **krain.get(klucz, {}).get(uid, {})}
                 bronie = {b: w[uid] for b, w in CH["UMIEJETNOSCI_BRONI"].items() if uid in w} if klucz in ("mag", "wojownik", "zwiadowca") else {}
                 self.assertEqual(set(pelny.get("bron", {})), set(bronie), "%s/%s: pole bron ma mieć wpis dla broni z UMIEJETNOSCI_BRONI" % (klucz, uid))
                 stara = CH["SCENKI_AKTORA"].get(klucz, {}).get(uid, {}).get("nazwa") or CH["UMIEJETNOSCI_AKTORA"].get(klucz, {}).get(uid, {}).get("nazwa") \
