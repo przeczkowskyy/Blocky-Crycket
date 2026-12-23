@@ -1739,6 +1739,10 @@ local function otworz(zrodlo: string): (boolean, string?)
 			-- D-287 (Karol 16.12.2026, pytanie 222): gracz ma już gem z Lasu — napis prowadzi do gniazda w miasteczku
 			local zGemem = gracz:GetAttribute(PO.atrybut_gemu) == true and type(PO.teksty.zablokowany_gem) == "string"
 			komunikatPortalu(if zGemem then PO.teksty.zablokowany_gem else PO.teksty.zablokowany)
+		elseif powod == "makieta_niegotowa" then -- Paweł 23.12.2026: dawniej cisza
+			komunikatPortalu("The travel map is still loading. Try again in a moment.")
+		elseif powod == "postac_zajeta" or powod == "kamera_zajeta" then
+			komunikatPortalu("You can't travel right now. Try again in a moment.")
 		end
 		return false, powod
 	end

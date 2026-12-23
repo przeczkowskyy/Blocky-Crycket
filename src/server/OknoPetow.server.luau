@@ -250,14 +250,14 @@ end
 local function stan(gracz: Player, tekst: string?): any
 	local D, L, h = karol()
 	if not (D and L and h) then
-		return { ok = false, tekst = "Pets are not available (pet server missing)" }
+		return { ok = false, tekst = "Your pets are loading. Try again in a moment." }
 	end
 	local okS, w = pcall(function()
 		return h:Invoke("stan", gracz)
 	end)
 	local st = if okS and type(w) == "table" then w.pety else nil
 	if type(st) ~= "table" or not st.ok then
-		return { ok = false, tekst = "Pets are not available (player state missing)" }
+		return { ok = false, tekst = "Your pets are loading. Try again in a moment." }
 	end
 	wczytajDruzyne(gracz, h)
 	local wiez = zDrzewka(gracz, "ST_PetBond")

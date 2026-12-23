@@ -120,7 +120,22 @@ local function ikonaKlucza(rodzic)
 	return ikona
 end
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client)
+local function kom()
+	local ps = gracz:FindFirstChild("PlayerScripts")
+	local f = ps and ps:FindFirstChild("Client")
+	local m = f and f:FindFirstChild("CandyKomunikaty")
+	local ok, w = pcall(require, m)
+	return if ok and type(w) == "table" then w else nil
+end
+
 local function pokazKlucz()
+	local kc = kom()
+	if kc then
+		kc.baner(D.teksty.klucz_tytul, D.teksty.klucz_opis .. " " .. D.teksty.klucz_podpowiedz, { czas = 4.6 })
+		kontener:SetAttribute("PokazanoKlucz", os.clock())
+		return
+	end
 	local pg = gracz:FindFirstChildOfClass("PlayerGui") or gracz:WaitForChild("PlayerGui", 5)
 	if not pg then
 		return
@@ -348,6 +363,11 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, arg)
 	elseif rodzaj == "odmowa" then
 		stan.czeka = false
 		kontener:SetAttribute("OdmowaSerwera", tostring(arg))
+		local kc = kom() -- Paweł 23.12.2026: dawniej odmowa bramy trafiała tylko do atrybutu
+		local tekst = if arg == "brak_klucza" then "You need the key from the King" elseif arg == "za_daleko" then "Come closer to the gate" else nil
+		if kc and tekst then
+			kc.pokaz(tekst, { rodzaj = "klodka", klucz = "brama" })
+		end
 		if stan.prompt then
 			stan.prompt.Enabled = true
 		end

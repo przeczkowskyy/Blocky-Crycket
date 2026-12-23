@@ -69,6 +69,8 @@ KOD = {
               'if g then for _, d in g:GetDescendants() do if d:IsA("GuiObject") and string.sub(d.Name, 1, 6) == "Karta_" then '
               'local c = d:FindFirstChild("Price", true) w.karty[string.sub(d.Name, 7)] = c and c.Text or "?" end end '
               'local ps = g:FindFirstChild("Pssst", true) local t = ps and ps:FindFirstChildWhichIsA("TextLabel", true) '
+              # 23.12.2026: przy zamkniętym sklepie podziękowanie pokazuje pigułka CandyKomunikaty
+              'local kk = g.Parent:FindFirstChild("Komunikaty") kk = kk and kk:FindFirstChild("Komunikat") if kk then t = kk.Tekst end '
               'w.handlarz = t and t.Text local pan = g:FindFirstChildWhichIsA("GuiObject") w.otwarte = g.Enabled end return H:JSONEncode(w)'),
     "paragon": (GR + 'local f = game.ServerStorage.SklepRobux.ProbaParagonu '
                 'return tostring(f:Invoke({ PlayerId = %s, ProductId = %d, PurchaseId = "%s", CurrencySpent = 199 }))'),
@@ -90,7 +92,7 @@ KOD = {
     "przycisk": (H + LP + 'local g = lp.PlayerGui:FindFirstChild("AutoWalka") local p = g and g:FindFirstChild("Przycisk", true) '
                  'local t = p and p:FindFirstChild("Tekst", true) local k = p and p:FindFirstChild("Klodka") '
                  'local w = { widac = g ~= nil and g.Enabled, napis = t and t.Text, klodka = k and k.Visible } '
-                 'local d = g and g:FindFirstChild("Dymek", true) if d then w.dymek = d.Visible and d.Text or false end '
+                 'local d = g and g:FindFirstChild("Dymek", true) if d then w.dymek = d.Visible and d.Tekst.Text or false end '
                  'if p then local a, s = p.AbsolutePosition, p.AbsoluteSize w.srodek = { math.floor(a.X + s.X / 2), math.floor(a.Y + s.Y / 2) } end '
                  'return H:JSONEncode(w)'),
     "obok": (H + GR + KP + 'local hrp = g.Character.HumanoidRootPart local naj, d = nil, 1e9 '

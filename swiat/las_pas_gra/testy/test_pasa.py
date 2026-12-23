@@ -731,7 +731,8 @@ class TestStyku(unittest.TestCase):
         for _, _, sciezka, _ in ZB.SKRYPTY:
             plan.update(sciezka.split("/"))
         inne = {"PlayerGui", "PlayerScripts", "PlayerModule", "HumanoidRootPart", "Moduly", "OdtwarzaczWalki2",
-                "SterowanieKlienta", "Baner"}   # Baner: element własnego ekranu KlientPasa
+                "SterowanieKlienta", "Baner",   # Baner: element własnego ekranu KlientPasa
+                "Client", "CandyKomunikaty"}   # Paweł 23.12.2026: wspólne wiadomości Candy z src/client
         for nazwa, tekst in (("SerwerPasa", SERWER), ("KlientPasa", KLIENT), ("MglaPasa", MGLA)):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
             with self.subTest(plik=nazwa):

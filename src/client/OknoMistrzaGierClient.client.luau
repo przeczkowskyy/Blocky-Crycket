@@ -133,7 +133,7 @@ local function odswiez()
 		rysuj()
 		rysujCene()
 		if not w.stanGracza then
-			komunikat("Rewards need the player state (Karol) — board works")
+			komunikat("Rewards are not available right now")
 		end
 	end
 end
@@ -212,7 +212,7 @@ local function rzuc()
 		pokazNagrode(w.nagroda, nil, w.typ)
 	end
 	if not w.wyplacono and w.nagroda > 0 then
-		komunikat("Reward not paid — player state (Karol) not running")
+		komunikat("Your reward did not arrive. Please rejoin.")
 	end
 	stan = w
 	rysuj()

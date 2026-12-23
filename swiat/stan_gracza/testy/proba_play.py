@@ -105,8 +105,10 @@ KOD = {
     "gracz_ustaw": GR + 'gracz:SetAttribute("%s", %s) return "ok"',
     "komunikat_stanu": ('local H = game:GetService("HttpService") local s = workspace:FindFirstChild("StanGracza") '
                         'local pg = game:GetService("Players").LocalPlayer.PlayerGui local g = pg:FindFirstChild("StanGraczaKomunikat") '
-                        'local l = g and g:FindFirstChild("Tekst") return H:JSONEncode({ widac = g ~= nil and g.Enabled, '
-                        'tekst = l and l.Text or false, ostatni = s and s:GetAttribute("KlientOstatniKomunikat") or false })'),
+                        # 23.12.2026: wspólna pigułka CandyKomunikaty (PlayerGui.Komunikaty/Komunikat/Tekst)
+                        'local kk = pg:FindFirstChild("Komunikaty") kk = kk and kk:FindFirstChild("Komunikat") '
+                        'local l = kk and kk:FindFirstChild("Tekst") or g and g:FindFirstChild("Tekst") '
+                        'return H:JSONEncode({ widac = kk ~= nil or (g ~= nil and g.Enabled), tekst = l and l.Text or false, ostatni = s and s:GetAttribute("KlientOstatniKomunikat") or false })'),
     "zero_komunikatu_stanu": ('local s = workspace:FindFirstChild("StanGracza") if s then s:SetAttribute("KlientOstatniKomunikat", nil) end '
                               'return "ok"'),
     "plus": 'game:GetService("ReplicatedStorage"):WaitForChild("AddStatPoint"):FireServer("%s") return "ok"',
@@ -142,7 +144,8 @@ KOD = {
                         'naEkranie = naEkranie, kotwica = J(kot and kot.Position or false), tekst = pp and pp.ActionText or "" })'),
     "zero_odmowy": KP + 'k:SetAttribute("OstatniaOdmowa", nil) k:SetAttribute("KlientOstatniKomunikat", nil) return "ok"',
     "komunikat": KP + ('local pg = game:GetService("Players").LocalPlayer.PlayerGui local g = pg:FindFirstChild("LasPotworyKomunikat") '
-                       'return H:JSONEncode({ dymek = g ~= nil and g:GetAttribute("Tekst") or false, '
+                       'local kk = pg:FindFirstChild("Komunikaty") kk = kk and kk:FindFirstChild("Komunikat") '  # 23.12: CandyKomunikaty
+                       'return H:JSONEncode({ dymek = kk ~= nil and kk.Tekst.Text or (g ~= nil and g:GetAttribute("Tekst") or false), '
                        'ostatni = k:GetAttribute("KlientOstatniKomunikat") or false, odmowa = k:GetAttribute("OstatniaOdmowa") or false, '
                        'ogolny = pg:FindFirstChild("TestWalki2Komunikat") ~= nil })'),
     "kotwica_stara": KP + 'k:SetAttribute("TestKotwicaStara", %s) return "ok"',

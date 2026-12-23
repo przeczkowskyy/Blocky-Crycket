@@ -51,6 +51,7 @@ local TEKSTY_ODMOWY = {
 	zajety = "busy, try again",
 	poradnik = "after the tutorial", -- D-292
 	nie_na_sprzedaz = "not for sale",
+	za_szybko = "too fast, try again",
 }
 
 local M = {}
@@ -419,7 +420,7 @@ function M.nowy(o: { [string]: any })
 				table.insert(sprzedane, id)
 				Stan.usunKowala(id)
 			else
-				local k = TEKSTY_ODMOWY[tostring(r.powod)] or tostring(r.powod)
+				local k = TEKSTY_ODMOWY[tostring(r.powod)] or "try again" -- nigdy sam kod odmowy (Paweł 23.12.2026)
 				odmowy[k] = (odmowy[k] or 0) + 1
 			end
 		end
@@ -444,7 +445,7 @@ function M.nowy(o: { [string]: any })
 					end
 				end
 				for _, powod in pairs(if type(w.odmowy) == "table" then w.odmowy else {}) do
-					local k = TEKSTY_ODMOWY[tostring(powod)] or tostring(powod)
+					local k = TEKSTY_ODMOWY[tostring(powod)] or "try again"
 					odmowy[k] = (odmowy[k] or 0) + 1
 				end
 				if not w.ok and #uidy > 0 and next(w.odmowy or {}) == nil then

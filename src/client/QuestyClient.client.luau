@@ -199,12 +199,29 @@ hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 	ustaw(false)
 end)
 
+-- Paweł 23.12.2026: ukończony quest od razu mówi o sobie (dawniej tylko „!” na zakładce szuflady). Tylko quest, który
+-- gracz widział wcześniej jako nieukończony — gotowy od wczoraj nie wyskakuje przy wejściu do gry ani po przypięciu.
+local wToku: { [string]: boolean } = {}
+local function glosGotowe()
+	for _, q in ipairs(questy) do
+		local k = tostring(q.nazwa) .. "|" .. tostring(q.cel)
+		if not (q.gotowe or q.postep >= q.cel) then
+			wToku[k] = true
+		elseif wToku[k] then
+			wToku[k] = nil
+			local Kom = require(script.Parent:WaitForChild("CandyKomunikaty")) :: any
+			Kom.pokaz("QUEST DONE! " .. tostring(q.nazwa), { rodzaj = "nagroda", czas = 4.5, klucz = "quest" .. k })
+		end
+	end
+end
+
 local api = Instance.new("BindableFunction")
 api.Name = "QuestyPanel"
 api.OnInvoke = function(polecenie: any, a: any)
 	if polecenie == "ustaw" and type(a) == "table" then
 		questy = a
 		rysuj()
+		glosGotowe()
 	elseif polecenie == "otworz" or polecenie == "zamknij" then
 		otwarta = polecenie == "otworz"
 		ustaw(true)

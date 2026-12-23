@@ -23,8 +23,8 @@ Warunki (tryb Edit): zbudowane Workspace/Kuznia, StanGracza, KowalProba, LasPasG
   K07 zakładanie: bez wymogu poziomu (D-255); K07c walka z bronią z kuźni (D-269: mnożnik i rozrzut); po awansie "zaloz" → wpis Modyfikatory źródła „kuznia” = egzemplarz minus
       przedmiot kowala w slocie, złożenie modyfikatorów walki zmienione o ten wpis; "zdejmij" → wpis znika
   K08 haczyk „wykuj z ziarnem” (Bagno, hełm) → egzemplarz
-  K08b ukryta litość (D-309, Karol 20.12): licznik bezLegendy w profilu rośnie o 1 przy wykuciu poniżej Legendary
-      (zeruje go Legendary albo Unique); okno („stan”) dostaje Legendary 2% i nie dostaje licznika
+  K08b litość (D-309, Karol 20.12): licznik bezLegendy w profilu rośnie o 1 przy wykuciu poniżej Legendary
+      (zeruje go Legendary albo Unique); od 23.12 (Paweł) okno dostaje go jako pasek postępu, a Legendary = szansa z danych
   K09 konsola bez błędów skryptów kuźni, stanu i kowala
 Wynik: testy/wynik_play.json.
 """
@@ -38,7 +38,8 @@ import time
 # Karol 17.12 (zadanie 122, D-235): kuźnia bez wymogu tokenu krainy — przy tokenNaWykucie = 0 próba nie sprawdza
 # odmowy „brak_tokenu” (K05), a wykucie nie zabiera tokenu (K06)
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ustawienia.json"), encoding="utf-8") as _f:
-    TOKEN_NA_WYKUCIE = json.load(_f)["granice"]["tokenNaWykucie"]
+    _U = json.load(_f)
+    TOKEN_NA_WYKUCIE, LEGENDARY_BAZA = _U["granice"]["tokenNaWykucie"], _U["szanse"]["stale"]["legendary"]
 
 sys.dont_write_bytecode = True
 TESTY = os.path.dirname(os.path.abspath(__file__))
@@ -352,8 +353,8 @@ def main():
             li = pz.get("litosc") or {}
             rz8 = (zr.get("przedmiot") or {}).get("rzadkosc")
             oczek_li = 0 if rz8 in ("legendary", "unique") else (li.get("przed") or 0) + 1
-            ocen("K08b ukryta litość (D-309)", isinstance(li.get("przed"), int) and li.get("po") == oczek_li
-                 and abs((sz.get("legendary") or 0) - 2) < 1e-6 and sn.get("licznikWOknie") is False,
+            ocen("K08b litość (D-309) z paskiem w oknie", isinstance(li.get("przed"), int) and li.get("po") == oczek_li
+                 and abs((sz.get("legendary") or 0) - LEGENDARY_BAZA) < 1e-6 and sn.get("licznikWOknie") is True,
                  json.dumps({"licznik": li, "rzadkosc": rz8, "legendaryWOknie": sz.get("legendary"),
                              "licznikWOknie": sn.get("licznikWOknie")}, ensure_ascii=False))
         finally:

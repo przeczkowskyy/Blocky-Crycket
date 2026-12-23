@@ -1113,6 +1113,13 @@ local function completeHold()
 	task.delay(1.2, function()
 		if hold == h then
 			hold = nil
+			-- Paweł 23.12.2026: dawniej heks tylko się cofał, bez słowa
+			local ok, Kom = pcall(function()
+				return require(script.Parent:WaitForChild("CandyKomunikaty", 2)) :: any
+			end)
+			if ok and Kom then
+				Kom.pokaz(if gems() < h.cost then "You need more Diamonds" else "This hex did not open. Try again.", { rodzaj = if gems() < h.cost then "diamenty" else "uwaga", klucz = "drzewko" })
+			end
 			h.liquid:Destroy()
 			if h.rec.fill then
 				h.rec.fill.Visible = true

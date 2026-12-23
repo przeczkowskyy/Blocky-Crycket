@@ -159,8 +159,33 @@ do
 	w.PaddingRight = UDim.new(0, 18)
 	w.Parent = pasekKom
 end
-local numerKom = 0
-local function komunikat(tekst: string, kol: Color3?, czas: number?)
+local numerKom, komDo = 0, 0
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom: () -> any
+do
+	local modul: any = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
+local function komunikat(tekst: string, kol: Color3?, czas: number?, rodzaj: string?)
+	local kc = kom()
+	if kc then
+		pasekKom.Text, komDo = tekst, os.clock() + (czas or 3) -- do prób (haczyk „stan”); sam pasek zostaje schowany
+		kc.pokaz(tekst, { rodzaj = rodzaj or "pet", czas = czas or 3 })
+		return
+	end
 	numerKom += 1
 	local moj = numerKom
 	pasekKom.Text = tekst
@@ -1499,7 +1524,7 @@ local function podepnijStanGracza()
 		end
 		if #czesci > 0 then
 			local r = p and L.rzadkosc(D, p.rzadkosc)
-			komunikat(table.concat(czesci, ", ") .. " " .. T.od_peta .. ": " .. nazwa, if r then kolor(r.kolor) else nil, 3.5)
+			komunikat(table.concat(czesci, ", ") .. " " .. T.od_peta .. ": " .. nazwa, if r then kolor(r.kolor) else nil, 3.5, "ryby")
 		end
 	end)
 end
@@ -1529,7 +1554,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, a: any, b: any, c: any)
 		wyklucie(a)
 	elseif polecenie == "odmowa" then
 		if type(a) == "string" then
-			komunikat(a, kolor("FFB0A0"), 3.5)
+			komunikat(a, kolor("FFB0A0"), 3.5, "uwaga")
 		end
 	elseif polecenie == "lista" then
 		if type(a) == "table" then
@@ -1557,7 +1582,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, a: any, b: any, c: any)
 		end
 	elseif polecenie == "offline" then -- D-286: Rybki z zagrody za czas poza grą (liczy serwer przy wejściu)
 		if type(a) == "number" and a > 0 and c ~= true then -- c = true: szczegóły pokazuje okno raportu (22.12)
-			komunikat(string.format(T.offline, skrotLiczby(a)), kolor("FFD54A"), 6)
+			komunikat(string.format(T.offline, skrotLiczby(a)), kolor("FFD54A"), 6, "ryby")
 		end
 	elseif polecenie == "polaczony" then -- D-286: łączenie w gwiazdki (okno Pets); c = gotowy napis serwera
 		if type(c) == "string" then
@@ -1773,8 +1798,8 @@ sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 				end
 				return ile
 			end)(),
-			wiersze = wierszeZagrody and wierszeZagrody.wiersze and #wierszeZagrody.wiersze, komunikat = pasekKom.Visible
-				and pasekKom.Text or nil,
+			wiersze = wierszeZagrody and wierszeZagrody.wiersze and #wierszeZagrody.wiersze, komunikat = (pasekKom.Visible
+				or os.clock() < komDo) and pasekKom.Text or nil,
 			zagroda = wierszeZagrody and wierszeZagrody.zagroda, plusow = plusow, ostatniPlus = ostatniPlus,
 			wierszZagrodyWOknie = przewijane:FindFirstChild("Zagroda") ~= nil, miejscNaMapie = #D.polozenia.miejsca_petow,
 			wybieg = Wybieg.czynny, petyWybiegu = Wybieg.pozycje(),

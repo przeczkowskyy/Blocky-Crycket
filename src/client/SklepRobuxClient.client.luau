@@ -2,7 +2,7 @@
 --[[
 	SklepRobuxClient — okno sklepu za Robuxy w stylu Candy Sky według przyjętej makiety 11 (D-260, Paweł 8.12):
 	BUNDLES, GAME PASSES i DIAMONDS na jednym ekranie, karty z ikoną, opisem i zielonym guzikiem ceny, naklejki,
-	licznik Diamentów z „+”, zakapturzony handlarz zagląda zza górnej krawędzi okna nad „PSSST... WANNA BUY?”.
+	licznik Diamentów z „+”, zakapturzony handlarz zagląda zza górnej krawędzi okna nad zakładką CODES.
 
 	- Okno buduje ten skrypt z części wygenerowanych według makiety (Shared.CandyKit.Okna, rama: CandyRama);
 	  ScreenGui „SklepRobux” z src/gui/SklepRobux.model.json jest pustą powłoką.
@@ -12,8 +12,9 @@
 	  przyznaje tylko serwer; handlarz odpowiada napisem (dziękuje po zakupie: SklepRobuxZdarzenie „przyznano”).
 	  Cena na guziku z Roblox (GetProductInfoAsync — ceny regionalne), zapas: `cena` z danych. Kupiony karnet: „OWNED”.
 	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Shop”.
-	- Paweł 20.12 (D-312): guzik CODES na dolnej ramie okna i karta z polem na kod (serwer: src/server/Opcje, lista
-	  kodów na razie pusta).
+	- Paweł 20.12 (D-312): guzik CODES i karta z polem na kod (serwer: src/server/Opcje, lista kodów na razie pusta).
+	  Paweł 23.12.2026: „zakładka kody zamiast napisu pssst” — CODES stoi pod handlarzem w nagłówku (dawniej na dolnej
+	  ramie), a plakietka handlarza pokazuje się w tym miejscu tylko wtedy, gdy handlarz odpowiada (powiedz).
 	- Karol 19.12 (zadanie: D-306): sekcja BUNDLES (STARTER PACK, 2X EXP 30 MIN), karnety VIP i 2X EXP; pozycje zdjęte
 	  ze sprzedaży w Roblox nie pokazują się; opisy bez Diamentów, gdy serwer ustawi DiamentyZakazane; nad paskiem EXP
 	  w HUD plakietka „2X EXP mm:ss” trwającego boostu i krótkie komunikaty (STARTER PACK, VIP, boost).
@@ -41,14 +42,15 @@ local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local r = Rama.zbuduj(gui, { tytul = "SHOP" })
 local panel, P = r.panel, r.P
 
------------------------------------------------------------- nagłówek: handlarz, „PSSST...”, licznik Diamentów
+------------------------------------------------------------ nagłówek: handlarz, jego odpowiedzi, licznik Diamentów
 -- handlarz stoi ZA płytą okna (ZIndex 0): spod górnej krawędzi wystaje tylko kaptur ze ślepiami
 local hw = 176
 local handlarz = new("ImageLabel", { Name = "Handlarz", BackgroundTransparency = 1, Image = S.Handlarz[1], AnchorPoint = Vector2.new(0.5, 1),
 	Position = P(292, 112), Size = UDim2.fromOffset(hw, hw * S.Handlarz[3] / S.Handlarz[2]), ZIndex = 0 }, panel)
 local pssst = plytka(panel, S.Pssst, { Name = "Pssst", AnchorPoint = Vector2.new(0.5, 0.5), Position = P(297, 143),
-	Size = UDim2.fromOffset(326, 52), ZIndex = 6 }, nil, 52 / S.Pssst[3])
-local pssstTekst = napis(pssst, "PSSST... WANNA BUY?", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromOffset(326, 52), ZIndex = 6, Visible = false }, nil, 52 / S.Pssst[3])
+local codesBtn: GuiObject? = nil -- zakładka CODES (niżej): stoi tu, gdy handlarz milczy
+local pssstTekst = napis(pssst, "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 	Size = UDim2.fromScale(0.88, 0.62), TextColor3 = ZOLTY, ZIndex = 7 }, 28, 3)
 
 local licznik = new("ImageLabel", { Name = "Gems", BackgroundTransparency = 1, Image = S.Licznik[1], AnchorPoint = Vector2.new(0.5, 0.5),
@@ -73,6 +75,10 @@ local function powiedz(s: string)
 	napisId += 1
 	local moj = napisId
 	pssstTekst.Text = s
+	pssst.Visible = true
+	if codesBtn then
+		codesBtn.Visible = false
+	end
 	local sc = pssst:FindFirstChildOfClass("UIScale") or new("UIScale", {}, pssst)
 	sc.Scale = 0.85
 	TS:Create(sc, POP, { Scale = 1 }):Play()
@@ -81,7 +87,10 @@ local function powiedz(s: string)
 	TS:Create(hs, POP, { Scale = 1 }):Play()
 	task.delay(2.4, function()
 		if moj == napisId then
-			pssstTekst.Text = "PSSST... WANNA BUY?"
+			pssst.Visible = false
+			if codesBtn then
+				codesBtn.Visible = true
+			end
 		end
 	end)
 end
@@ -121,13 +130,13 @@ end
 ------------------------------------------------------------ HUD: plakietka boostu 2X EXP i krótkie komunikaty (D-306)
 -- Karol 19.12 (zadanie: D-306 — 2X EXP 30 MIN): nad paskiem doświadczenia (HUD/XPPanel — skaluje się razem z nim,
 -- na telefonie też) plakietka „2X EXP mm:ss”, póki trwa boost (atrybut gracza BoostXPDo = koniec w czasie serwera,
--- workspace:GetServerTimeNow()); nad nią przez kilka sekund komunikat (STARTER PACK, VIP, boost). Napisy ≥ 12 px
+-- workspace:GetServerTimeNow()); wiadomości (STARTER PACK, VIP, boost) pokazuje CandyKomunikaty. Napisy ≥ 12 px
 -- (UITextSizeConstraint.MinTextSize). Czas liczy serwer — plakietka tylko go pokazuje.
 local ATR_BOOST: string = Dane.BOOST_ATRYBUT or "BoostXPDo"
+local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local MIN_PX_HUD = 12
-local plakietka: Frame? = nil
+local plakietka: GuiObject? = nil
 local plakietkaTekst: TextLabel? = nil
-local komunikatHud: TextLabel? = nil
 
 local function napisHud(rodzic: Instance, nazwa: string, wlasciwosci: { [string]: any }): TextLabel
 	local t = Instance.new("TextLabel")
@@ -146,7 +155,7 @@ local function napisHud(rodzic: Instance, nazwa: string, wlasciwosci: { [string]
 end
 
 local function zbudujHud(): boolean
-	if plakietka and plakietka.Parent and komunikatHud and komunikatHud.Parent then
+	if plakietka and plakietka.Parent then
 		return true
 	end
 	local hud = player:WaitForChild("PlayerGui"):FindFirstChild("HUD")
@@ -154,20 +163,14 @@ local function zbudujHud(): boolean
 	if not xp or not xp:IsA("GuiObject") then
 		return false
 	end
-	local f = new("Frame", { Name = "BoostXP", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(0.98, 0, 0, -4),
-		Size = UDim2.fromScale(0.36, 0.8), BackgroundColor3 = Color3.fromHex("8A3FD1"), BorderSizePixel = 0, Visible = false,
-		ZIndex = 8 }, xp)
-	new("UISizeConstraint", { MinSize = Vector2.new(96, 24) }, f)
-	new("UICorner", { CornerRadius = UDim.new(0.35, 0) }, f)
-	new("UIStroke", { Color = Rama.GRANAT, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
-	new("UIGradient", { Color = ColorSequence.new(Color3.fromHex("B66BFF"), Color3.fromHex("7A2FC4")), Rotation = 90 }, f)
+	local f = Male.pigulka(xp, "Biala", { Name = "BoostXP", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(0.98, 0, 0, -4),
+		Size = UDim2.fromScale(0.36, 0.9), ImageColor3 = Color3.fromHex("A65BF0"), Visible = false, ZIndex = 8 })
+	new("UISizeConstraint", { MinSize = Vector2.new(96, 26) }, f)
 	new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = Icons.ShopIconExp30 or "", ScaleType = Enum.ScaleType.Fit,
 		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -6, 0.5, 0), Size = UDim2.fromScale(1.3, 1.3), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 9 }, f)
 	plakietkaTekst = napisHud(f, "Czas", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0),
 		Size = UDim2.new(0.68, 0, 0.78, 0), TextXAlignment = Enum.TextXAlignment.Right, Text = "2X EXP", ZIndex = 9 })
-	komunikatHud = napisHud(xp, "KomunikatSklepu", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, -0.85, -10),
-		Size = UDim2.new(1.1, 0, 0.9, 0), TextColor3 = ZOLTY, Visible = false, ZIndex = 8, Text = "" })
 	plakietka = f
 	return true
 end
@@ -198,24 +201,15 @@ task.spawn(function()
 	end
 end)
 
-local komunikatId = 0
-local function komunikat(s: string)
+-- Paweł 23.12.2026: podziękowania i wiadomości sklepu wspólną pigułką Candy (CandyKomunikaty), także gdy okno sklepu jest
+-- zamknięte; w otwartym oknie odpowiada też handlarz
+local Kom = require(script.Parent:WaitForChild("CandyKomunikaty")) :: any
+local function komunikat(s: string, rodzaj: string?)
 	if r.otwarte() then
 		powiedz(s)
-	end
-	if not zbudujHud() or not komunikatHud then
 		return
 	end
-	komunikatId += 1
-	local moj = komunikatId
-	local k = komunikatHud :: TextLabel
-	k.Text = s
-	k.Visible = true
-	task.delay(5, function()
-		if moj == komunikatId then
-			k.Visible = false
-		end
-	end)
+	Kom.pokaz(s, { rodzaj = rodzaj or "nagroda", czas = 5, klucz = "sklep" })
 end
 
 -- cena z Roblox (ceny regionalne) i stan kupionego karnetu na guzikach kart
@@ -322,9 +316,9 @@ task.spawn(function()
 			if p and type(p.boostS) == "number" then
 				komunikat("THANK YOU! +" .. tostring(math.floor((tonumber(ile) or p.boostS) / 60)) .. " MIN OF 2X EXP")
 			elseif p and p.rodzaj == "produkt" and type(ile) == "number" then
-				powiedz("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS")
+				komunikat("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS", "diamenty")
 			elseif p then
-				powiedz("THANK YOU! " .. p.nazwa .. " IS YOURS")
+				komunikat("THANK YOU! " .. p.nazwa .. " IS YOURS")
 			end
 			if p then
 				odswiezGuzik(p.id)
@@ -601,13 +595,12 @@ plus.Activated:Connect(function()
 end)
 
 ------------------------------------------------------------ CODES (D-312, Paweł 20.12.2026)
--- Miejsce na kody (np. z Discorda) według makiety 47: różowy guzik CODES na dolnej ramie okna otwiera kartę z polem
+-- Miejsce na kody (np. z Discorda) według makiety 47: różowa zakładka CODES pod handlarzem (Paweł 23.12.2026) otwiera kartę z polem
 -- na kod i guzikiem REDEEM. Kod sprawdza i nagradza tylko serwer (ReplicatedStorage/Opcje „kod”, src/server/Opcje);
 -- lista kodów jest dziś pusta, więc każdy kod kończy się napisem „Invalid code”. Jedna droga wysyłki (guzik i Enter),
 -- bez drugiego żądania, dopóki pierwsze trwa.
 do
 	local OpcjeDane = require(Shared:WaitForChild("OpcjeDane")) :: any
-	local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 	local ROZ = Color3.fromHex("F0569E")
 	local SR = Vector2.new(0.5, 0.5)
 	local function ikonaOpcji(rodzic: Instance, nazwa: string, props: { [string]: any }): ImageLabel
@@ -624,11 +617,12 @@ do
 		return t
 	end
 
-	local guzik = Male.pigulka(panel, "Biala", { Name = "CodesButton", AnchorPoint = SR, Position = P(1500, 987), Size = UDim2.fromOffset(300, 70),
+	local guzik = Male.pigulka(panel, "Biala", { Name = "CodesButton", AnchorPoint = SR, Position = P(297, 143), Size = UDim2.fromOffset(300, 70),
 		ImageColor3 = ROZ, ZIndex = 9 }, "ImageButton")
 	local guzikIkona = ikonaOpcji(guzik, "Bilet", { Name = "Icon", AnchorPoint = SR, Position = UDim2.new(0, 52, 0.5, -2), Size = UDim2.fromOffset(64, 64), ZIndex = 11 })
 	local guzikNapis = staly(napis(guzik, "CODES", { Name = "Label", AnchorPoint = SR, Position = UDim2.new(0.5, 30, 0.46, 0), Size = UDim2.new(1, -110, 1, -10), ZIndex = 11 }, 40, 3), 40)
 	Rama.sprezyna(guzik)
+	codesBtn = guzik
 
 	local zaslona = new("TextButton", { Name = "CodesBackdrop", Position = P(W[1] - 26, W[2] - 26), Size = UDim2.fromOffset(W[3] - W[1] + 52, W[4] - W[2] + 52),
 		BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5, Text = "", AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 20, Visible = false }, panel)
@@ -716,7 +710,7 @@ do
 		end
 		local tel = CandyOkno.telefon()
 		guzik.Size = if tel then UDim2.fromOffset(400, 104) else UDim2.fromOffset(300, 70)
-		guzik.Position = if tel then P(1440, 975) else P(1500, 987)
+		guzik.Position = if tel then P(330, 143) else P(297, 143)
 		guzikIkona.Size = if tel then UDim2.fromOffset(92, 92) else UDim2.fromOffset(64, 64)
 		guzikIkona.Position = UDim2.new(0, if tel then 70 else 52, 0.5, -2)
 		guzikNapis.TextSize = if tel then 52 else 40

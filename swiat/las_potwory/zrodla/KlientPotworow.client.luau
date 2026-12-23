@@ -189,8 +189,32 @@ local function rog(o: GuiObject, ulamek: number)
 	return nowy("UICorner", { CornerRadius = UDim.new(ulamek, 0) }, o)
 end
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom: () -> any
+do
+	local modul: any = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 -- baner na środku u góry ekranu (po Strażniku; także jedyny dymek przy złym lesie)
 local function pokazBaner(tytul: string, podpis: string?, sekundy: number)
+	local kc = kom()
+	if kc then
+		kc.baner(tytul, podpis, { czas = sekundy })
+		return
+	end
 	local playerGui = gracz:FindFirstChildOfClass("PlayerGui")
 	if not playerGui then
 		return
@@ -224,7 +248,13 @@ local function pokazBaner(tytul: string, podpis: string?, sekundy: number)
 end
 
 -- M6 (17.11.2026): krótki dymek, gdy walka się nie zaczęła (zamiast ciszy); jeden naraz, znika po Stale.KOMUNIKAT_S
-local function pokazKomunikat(tekst: string)
+local function pokazKomunikat(tekst: string, rodzaj: string?)
+	local kc = kom()
+	if kc then
+		kc.pokaz(tekst, { rodzaj = rodzaj or "uwaga", czas = Stale.KOMUNIKAT_S, klucz = "potwory" })
+		kontener:SetAttribute("KlientOstatniKomunikat", tekst) -- lokalnie, do testów
+		return
+	end
 	local playerGui = gracz:FindFirstChildOfClass("PlayerGui")
 	if not playerGui then
 		return
@@ -279,7 +309,7 @@ local stanBiomu = kontener:GetAttribute("StanBiomu")
 if ZLE_STANY_BIOMU[stanBiomu] then
 	-- serwer nie wystawił potworów: jeden dymek i nic więcej (rozdz. 1.3)
 	kontener:SetAttribute("KlientTryb", "brak_biomu")
-	pokazBaner("Monster Forest: no forest at this location (see Output)", nil, 8)
+	pokazBaner("The monsters are not here yet", "Please rejoin the game", 8)
 	local h = sygnaly:WaitForChild("SterowanieKlienta", 5)
 	if h and h:IsA("BindableFunction") then
 		h.OnInvoke = function(polecenie: string)
@@ -1205,7 +1235,7 @@ local function zacznijWalke(id: string, auto: boolean?): boolean
 	local celu = folderStanu:FindFirstChild(id)
 	local prog = if celu and celu:GetAttribute("Straznik") == true then Stale.brakPoziomu(gracz) else nil
 	if prog then
-		pokazKomunikat(string.format(Stale.PROG_KOMUNIKAT, prog, gracz:GetAttribute("Level") or 1))
+		pokazKomunikat(string.format(Stale.PROG_KOMUNIKAT, prog, gracz:GetAttribute("Level") or 1), "klodka")
 		return false
 	end
 	local zostalo = Odtwarzacz.wolnaZa()
@@ -1257,8 +1287,12 @@ game:GetService("UserInputService").InputBegan:Connect(function(wejscie: InputOb
 		return
 	end
 	local p = hrp.Position
+	local zajetyObok = false -- Paweł 23.12.2026: potwór walczący z innym graczem — dawniej E milczało
 	for _, cfg in folderStanu:GetChildren() do
 		local poz = cfg:GetAttribute("Pozycja")
+		if typeof(poz) == "Vector3" and cfg:GetAttribute("Stan") == "zajety" and Vector2.new(poz.X - p.X, poz.Z - p.Z).Magnitude <= Stale.ZASIEG_E + 6 then
+			zajetyObok = true
+		end
 		if typeof(poz) == "Vector3" and cfg:GetAttribute("Stan") ~= "zajety" and not ukryte[cfg.Name]
 			and math.abs(poz.Y - p.Y) <= Stale.MAKS_ROZNICA_WYSOKOSCI then
 			local g = gatunek(cfg:GetAttribute("Gatunek"))
@@ -1268,6 +1302,9 @@ game:GetService("UserInputService").InputBegan:Connect(function(wejscie: InputOb
 				return
 			end
 		end
+	end
+	if zajetyObok then
+		pokazKomunikat(Stale.KOMUNIKATY_ODMOWY.zly_wybor)
 	end
 end)
 

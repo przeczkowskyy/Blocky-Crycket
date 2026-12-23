@@ -721,8 +721,10 @@ def main():
             pasa("przenies", None, "za_brama")
             time.sleep(1.0)
             p10 = poz()
-            kom = js('local e = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("LasPasGraEkran") '
-                     'local l = e and e:FindFirstChild("Komunikat") return H:JSONEncode({ widoczny = l and l.Visible, tekst = l and l.Text })', "Client")
+            # Paweł 23.12.2026: komunikat pokazuje wspólny moduł CandyKomunikaty (PlayerGui.Komunikaty)
+            kom = js('local pg = game:GetService("Players").LocalPlayer.PlayerGui local e = pg:FindFirstChild("LasPasGraEkran") '
+                     'local kk = pg:FindFirstChild("Komunikaty") kk = kk and kk:FindFirstChild("Komunikat") '
+                     'local l = e and e:FindFirstChild("Komunikat") return H:JSONEncode({ widoczny = kk ~= nil or (l and l.Visible), tekst = l and l.Text })', "Client")
             zrzut("14_komunikat_brama")
             wrota_k = js('local m = workspace:FindFirstChild("LasPas") local w = m and m:FindFirstChild("BramaBagna") w = w and w:FindFirstChild("Wrota") '
                          'local n, kol = 0, 0 if w then for _, d in w:GetDescendants() do if d:IsA("BasePart") then n += 1 if d.CanCollide then kol += 1 end end end end '
@@ -772,7 +774,8 @@ def main():
                                 'local t0 = os.clock() while os.clock() - t0 < 10 do local n = 0 '
                                 'local b1 = g:FindFirstChild("LasPasGraBaner") if b1 then n += 1 wid.potworow = true '
                                 'local p = b1:FindFirstChild("Podpis", true) if p then podpisy[p.Text] = true end end '
-                                'local e = g:FindFirstChild("LasPasGraEkran") if e and e:FindFirstChild("Baner") then n += 1 wid.pasa = true end '
+                                'local e = g:FindFirstChild("LasPasGraEkran") local kb = g:FindFirstChild("Komunikaty") '
+                                'if (e and e:FindFirstChild("Baner")) or (kb and kb:FindFirstChild("Baner")) then n += 1 wid.pasa = true end '
                                 'maks = math.max(maks, n) task.wait(0.25) end '
                                 'local l = {} for k2 in podpisy do table.insert(l, k2) end '
                                 'return H:JSONEncode({ potworow = wid.potworow == true, pasa = wid.pasa == true, maksNaraz = maks, podpisy = l, '

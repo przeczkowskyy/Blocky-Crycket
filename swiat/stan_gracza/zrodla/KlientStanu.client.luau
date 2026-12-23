@@ -189,9 +189,35 @@ local function ileRybek(n: number): string
 	local slowo = if n == 1 then f[1] elseif d >= 2 and d <= 4 and not (s >= 12 and s <= 14) then f[2] else f[3]
 	return string.format("%d %s", n, slowo)
 end
+local czekajacyRodzaj = "uwaga"
 local ostatniKomunikat: ScreenGui? = nil
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom: () -> any
+do
+	local modul: any = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 local function pokazKomunikat(tekst: string)
+	local k = kom()
+	if k then
+		k.pokaz(tekst, { rodzaj = czekajacyRodzaj, czas = K.czas_s, klucz = "stan_gracza" })
+		kontener:SetAttribute("KlientOstatniKomunikat", tekst)
+		return
+	end
 	if ostatniKomunikat then
 		ostatniKomunikat.Enabled = false -- nowszy zastępuje (stary i tak zniknie po swoim czasie)
 	end
@@ -240,7 +266,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any)
 	if polecenie ~= "brak_punktow" then
 		return
 	end
-	czekajacyKomunikat = D.punkty.komunikat_brak
+	czekajacyKomunikat, czekajacyRodzaj = D.punkty.komunikat_brak, "uwaga"
 	pokazCzekajacy()
 end)
 
@@ -249,7 +275,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, n: any)
 	if polecenie ~= "gemy_straznika" or type(n) ~= "number" then
 		return
 	end
-	czekajacyKomunikat = string.format(D.gemy.komunikat_straznika, math.floor(n))
+	czekajacyKomunikat, czekajacyRodzaj = string.format(D.gemy.komunikat_straznika, math.floor(n)), "diamenty"
 	pokazCzekajacy()
 end)
 
@@ -259,7 +285,7 @@ zdarzenia.OnClientEvent:Connect(function(polecenie: any, tekst: any)
 	if polecenie ~= "zapis" or type(tekst) ~= "string" or #tekst > 200 then
 		return
 	end
-	czekajacyKomunikat = tekst
+	czekajacyKomunikat, czekajacyRodzaj = tekst, "zapis"
 	pokazCzekajacy()
 end)
 

@@ -50,7 +50,7 @@ local TUSZ = Color3.fromHex("17121F")
 local KREM = Color3.fromHex("FFF3D1")
 local ZOLTY = Color3.fromHex("FFD23F")
 local CZARNY = Color3.new(0, 0, 0)
-local KOMIKS = Enum.Font.Bangers
+local KOMIKS = Enum.Font.LuckiestGuy -- Paweł 23.12.2026: ta sama czcionka co reszta gry (dawniej Bangers)
 
 local biomWedlugId = {}
 for _, b in D.biomy do

@@ -542,7 +542,7 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, id: any)
 				zapisz(gracz, s) -- odebrane od razu w profilu (wyjście zaraz po odbiorze nie zwróci nagrody)
 			else
 				s.odebrane[d.id] = nil
-				tekst = "Rewards need the player state (Karol) - try later"
+				tekst = "Your reward is not ready. Try again in a moment."
 			end
 		end
 	else

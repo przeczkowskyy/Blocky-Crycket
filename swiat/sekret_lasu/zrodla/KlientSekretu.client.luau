@@ -98,8 +98,32 @@ end
 local plakietkaTekst = napis(plakietka, "", TUSZ, false)
 plakietkaTekst.Size = UDim2.fromScale(1, 1)
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom
+do
+	local modul = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 local licznikPlakietki = 0
 local function pokazKomunikat(tekst, sekundy)
+	local kc = kom()
+	if kc then
+		kc.pokaz(tostring(tekst), { czas = sekundy or 3, klucz = "sekret" })
+		return
+	end
 	licznikPlakietki += 1
 	local moj = licznikPlakietki
 	plakietkaTekst.Text = tostring(tekst)
@@ -176,6 +200,10 @@ local licznikKarty = 0
 local function zamknijKarte()
 	licznikKarty += 1
 	karta.Visible = false
+	local kc = kom()
+	if kc then
+		kc.zamknijKarte()
+	end
 end
 karta.Activated:Connect(zamknijKarte)
 
@@ -193,6 +221,11 @@ local function pokazNagrode(n)
 	kartaNazwa.Text = tostring(n.nazwa or "") .. (if plus > 0 then " +" .. plus else "")
 	kartaRzadkosc.Text = (NAZWY_RZADKOSCI[n.rzadkosc] or "Rare") .. " " .. tostring(n.typ or "")
 	kartaRzadkosc.TextColor3 = kolor
+	local kc = kom()
+	if kc then
+		kc.karta({ tytul = D.teksty.nagroda_tytul, nazwa = kartaNazwa.Text, ikona = ikona.Image, rzadkosc = n.rzadkosc, podpis = kartaRzadkosc.Text })
+		return
+	end
 	skalaKarty.Scale = 0.6
 	karta.Visible = true
 	TweenService:Create(skalaKarty, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()

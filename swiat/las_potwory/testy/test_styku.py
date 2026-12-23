@@ -71,6 +71,8 @@ class TestSciezek(unittest.TestCase):
         inne |= {"Sprawdz"}
         # 17.12.2026: opcjonalny moduł kontenera — ma go tylko Pustynia (swiat/pustynia_pas_gra/zbuduj.py SKRYPTY)
         inne |= {"PrzygotowanieAktorow"}
+        # Paweł 23.12.2026: wspólne wiadomości Candy z src/client (moduł opcjonalny, bez niego zostaje własny napis)
+        inne |= {"PlayerScripts", "Client", "CandyKomunikaty"}
         for nazwa, tekst in (("serwer", SERWER), ("klient", KLIENT)):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
             with self.subTest(plik=nazwa):

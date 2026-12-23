@@ -109,6 +109,25 @@ local function kotwica(id: string): (BasePart?, Vector3)
 	return czesc, nad - czesc.Position
 end
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom: () -> any
+do
+	local modul: any = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 local function pokazDymek(id: string, tekst: string)
 	local czesc, przesuniecie = kotwica(id)
 	if not czesc then
@@ -117,6 +136,18 @@ local function pokazDymek(id: string, tekst: string)
 	local stary = dymki[id]
 	if stary and stary.gui then
 		stary.gui:Destroy()
+	end
+	local kc = kom()
+	if kc then
+		kc.pokaz(tekst, { rodzaj = "klodka", czas = D.czasy.dymek_s, klucz = "bazar" })
+		local w = { tekst = tekst, od = os.clock() }
+		dymki[id] = w
+		task.delay(D.czasy.dymek_s, function()
+			if dymki[id] == w then
+				dymki[id] = nil
+			end
+		end)
+		return
 	end
 	local b = Instance.new("BillboardGui")
 	b.Name = PREFIKS_DYMKU .. id

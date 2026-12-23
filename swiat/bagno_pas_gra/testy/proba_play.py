@@ -158,7 +158,8 @@ KOD = {
     "przestaw": HRP + 'local p = Vector3.new(%f, %f, %f) hrp.Parent:PivotTo(CFrame.lookAt(p, p + Vector3.new(%f, 0, 0))) '
                       'hrp.AssemblyLinearVelocity = Vector3.zero return "ok"',
     "komunikat": KB + ('local pg = game:GetService("Players").LocalPlayer.PlayerGui local e = pg:FindFirstChild("BagnoPasGraEkran") '
-                       'local l = e and e:FindFirstChild("Komunikat") return H:JSONEncode({ widoczny = l ~= nil and l.Visible, '
+                       'local kk = pg:FindFirstChild("Komunikaty") kk = kk and kk:FindFirstChild("Komunikat") '  # 23.12: CandyKomunikaty
+                       'local l = e and e:FindFirstChild("Komunikat") return H:JSONEncode({ widoczny = kk ~= nil or (l ~= nil and l.Visible), '
                        'tekst = l and l.Text or "" })'),
     "wrota": ('local m = workspace:FindFirstChild("BagnoPas") local w = m and m:FindFirstChild("BramaDzungli") '
               'w = w and w:FindFirstChild("Wrota") local k = workspace:FindFirstChild("BagnoPasGra") '

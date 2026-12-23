@@ -612,6 +612,8 @@ class TestStyku(unittest.TestCase):
             plan.update(sciezka.split("/"))
         for _, _, sciezka, _ in ZB.SKRYPTY:
             plan.update(sciezka.split("/"))
+        # Paweł 23.12.2026: wspólne wiadomości Candy z src/client (moduł opcjonalny, bez niego zostaje własny napis)
+        plan |= {"PlayerScripts", "Client", "CandyKomunikaty"}
         for nazwa, tekst in (("SerwerBazaru", SERWER), ("KlientBazaru", KLIENT)):
             uzyte = napisy(tekst, r":WaitForChild") | napisy(tekst, r":FindFirstChild")
             with self.subTest(plik=nazwa):

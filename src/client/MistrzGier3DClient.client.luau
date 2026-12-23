@@ -1771,7 +1771,7 @@ local function rzuc()
 			task.wait(0.35)
 		end
 		if not w.wyplacono and w.nagroda > 0 then
-			komunikat("Reward not paid — player state (Karol) not running")
+			komunikat("Your reward did not arrive. Please rejoin.")
 		end
 		stan = w
 		rysuj()

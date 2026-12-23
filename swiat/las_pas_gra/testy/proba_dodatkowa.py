@@ -714,14 +714,14 @@ return game:GetService("HttpService"):JSONEncode({ xMin = xMin, koniec = { hrp.P
                     if wygrana:
                         break
                 time.sleep(2.0)
-                baner = js('local e = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("LasPasGraEkran") '
+                baner = js('local e = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("Komunikaty") '
                            'local b = e and e:FindFirstChild("Baner") return H:JSONEncode({ jest = b ~= nil, '
-                           'tekst = b and b:FindFirstChild("Tytul") and b.Tytul.Text })', "Client")
+                           'tekst = b and b:FindFirstChild("Tytul", true) and b:FindFirstChild("Tytul", true).Text })', "Client")
                 if not baner["jest"]:
                     time.sleep(2.0)
-                    baner = js('local e = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("LasPasGraEkran") '
+                    baner = js('local e = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("Komunikaty") '
                                'local b = e and e:FindFirstChild("Baner") return H:JSONEncode({ jest = b ~= nil, '
-                               'tekst = b and b:FindFirstChild("Tytul") and b.Tytul.Text })', "Client")
+                               'tekst = b and b:FindFirstChild("Tytul", true) and b:FindFirstChild("Tytul", true).Text })', "Client")
                 # przejście przez otwartą bramę piechotą i tabliczka
                 przestaw(X(2016), 3.5, -700, (1, 0))
                 time.sleep(1.5)

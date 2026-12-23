@@ -60,9 +60,34 @@ RunService.Heartbeat:Connect(function(dt)
 end)
 
 ------------------------------------------------------------------ napis o łupie (także bez okna)
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom
+do
+	local modul = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 local napis = nil
 local nrNapisu = 0
 local function pokazNapis(tekst)
+	local kc = kom()
+	if kc then
+		kc.pokaz(tekst, { rodzaj = "przedmiot", czas = 4 })
+		kontener:SetAttribute("OstatniNapis", tekst)
+		return
+	end
 	if not napis then
 		local g = Instance.new("ScreenGui")
 		g.Name = "KowalProbaKomunikat"

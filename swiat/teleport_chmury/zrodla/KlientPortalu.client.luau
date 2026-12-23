@@ -111,8 +111,33 @@ tekstDymku.Position = UDim2.fromOffset(14, 7)
 local skalaDymku = Instance.new("UIScale")
 skalaDymku.Parent = dymek
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom: () -> any
+do
+	local modul: any = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 local nrDymku = 0
 local function komunikat(tekst: string)
+	local kc = kom()
+	if kc then
+		kc.pokaz(tekst, { rodzaj = "klodka", czas = PO.komunikat_s, klucz = "portal" })
+		kontener:SetAttribute("OstatniKomunikat", tekst)
+		return
+	end
 	nrDymku += 1
 	local moj = nrDymku
 	tekstDymku.Text = tekst
@@ -153,6 +178,11 @@ skalaBanera.Parent = baner
 
 local nrBanera = 0
 local function pokazBaner(t1: string, t2: string?, kolor: Color3?)
+	local kc = kom()
+	if kc then
+		kc.baner(t1, t2, { rodzaj = if kolor then "pet" else "nagroda", czas = PO.baner_s }) -- gem Lasu: zielona tablica
+		return
+	end
 	nrBanera += 1
 	local moj = nrBanera
 	tytul.Text = t1

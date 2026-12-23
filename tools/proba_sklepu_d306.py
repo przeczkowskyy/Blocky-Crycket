@@ -103,6 +103,8 @@ KOD = {
               'w.opisy[string.sub(d.Name, 7)] = o and o.Text elseif d:IsA("GuiObject") and string.sub(d.Name, 1, 7) == "Sekcja_" then '
               'table.insert(w.sekcje, string.sub(d.Name, 8)) end end '
               'local ps = g:FindFirstChild("Pssst", true) local t = ps and ps:FindFirstChildWhichIsA("TextLabel", true) '
+              # 23.12.2026: przy zamkniętym sklepie podziękowanie pokazuje pigułka CandyKomunikaty
+              'local kk = g.Parent:FindFirstChild("Komunikaty") kk = kk and kk:FindFirstChild("Komunikat") if kk then t = kk.Tekst end '
               'w.handlarz = t and t.Text w.otwarte = g.Enabled end return H:JSONEncode(w)'),
     "kup": H + 'local w = game.ReplicatedStorage.SklepRobuxZdalna:InvokeServer("kup", %s) return H:JSONEncode(w)',
 }

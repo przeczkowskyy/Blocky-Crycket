@@ -159,17 +159,17 @@ end
 local function rzut(gracz: Player, platny: boolean)
 	local s = stan(gracz)
 	if not przyMistrzu(gracz) then
-		return { ok = false, tekst = "Podejdź do mistrza gier" }
+		return { ok = false, tekst = "Come closer to the Game Master" }
 	end
 	local darmowy = os.clock() >= s.nastepnyDarmowy
 	local zaplacono = 0
 	if not darmowy then
 		if not platny then
-			return { ok = false, tekst = "Darmowy rzut jeszcze się ładuje" }
+			return { ok = false, tekst = "Your free roll is not ready yet" }
 		end
 		local wyd = sygnal("WydajZloto")
 		if not wyd then
-			return { ok = false, tekst = "Płatne rzuty działają ze stanem gracza (Karol)" }
+			return { ok = false, tekst = "Paid rolls are not available right now" }
 		end
 		local c = cena(s, gracz:GetAttribute("MistrzPlansza") or 1)
 		local okW, w = pcall(function()
@@ -178,11 +178,12 @@ local function rzut(gracz: Player, platny: boolean)
 		if not okW or type(w) ~= "table" or not w.ok then
 			local powod = if okW and type(w) == "table" then tostring(w.powod) else "blad"
 			if powod == "za_malo" then
-				return { ok = false, tekst = string.format("Brakuje %d Rybek", (w :: any).brakuje or c) }
+				return { ok = false, tekst = string.format("You need %d more fish", (w :: any).brakuje or c) }
 			elseif powod == "zle_zrodlo" then
-				return { ok = false, tekst = "Płatne rzuty czekają na podpięcie u Karola (źródło MistrzGier)" }
+				return { ok = false, tekst = "Paid rolls are not available right now" }
 			end
-			return { ok = false, tekst = "Nie udało się zapłacić (" .. powod .. ")" }
+			warn("[MistrzGier] zapłata odrzucona: " .. powod)
+			return { ok = false, tekst = "The payment did not go through. Try again." }
 		end
 		zaplacono = c
 		s.platnych += 1
@@ -243,7 +244,7 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, arg: any)
 	local s = stan(gracz)
 	local t = os.clock()
 	if t - s.ostatnie < LIMIT then
-		return { ok = false, tekst = "Za szybko" }
+		return { ok = false, tekst = "One moment..." }
 	end
 	s.ostatnie = t
 	if akcja == "stan" then
@@ -254,9 +255,9 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, arg: any)
 			return w
 		end
 		warn("[MistrzGier] " .. tostring(w))
-		return { ok = false, tekst = "Błąd planszy" }
+		return { ok = false, tekst = "Something went wrong. Try again." }
 	end
-	return { ok = false, tekst = "?" }
+	return { ok = false, tekst = "Something went wrong. Try again." }
 end
 
 Players.PlayerRemoving:Connect(function(g)

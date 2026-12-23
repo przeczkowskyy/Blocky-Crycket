@@ -88,8 +88,33 @@ nowy("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10
 	PaddingBottom = UDim.new(0, 4) }, napisKomunikatu)
 ekran.Parent = gracz:WaitForChild("PlayerGui")
 
+-- Paweł 23.12.2026: krótkie wiadomości mają jeden wygląd w całej grze (moduł CandyKomunikaty Pawła, PlayerScripts/Client);
+-- bez niego zostaje dawny napis tego pakietu
+local kom: () -> any
+do
+	local modul: any = nil
+	kom = function()
+		if modul == nil then
+			local ps = gracz:FindFirstChild("PlayerScripts")
+			local f = ps and ps:FindFirstChild("Client")
+			local m = f and f:FindFirstChild("CandyKomunikaty")
+			if m then
+				local ok, w = pcall(require, m)
+				modul = if ok and type(w) == "table" then w else false
+			end
+		end
+		return modul or nil
+	end
+end
+
 local wersjaKomunikatu = 0
 local function pokazKomunikat(tekst: string, sekundy: number)
+	local kc = kom()
+	if kc then
+		napisKomunikatu.Text = tekst -- do prób; napis zostaje schowany
+		kc.pokaz(tekst, { rodzaj = "klodka", czas = sekundy, klucz = "pas" })
+		return
+	end
 	wersjaKomunikatu += 1
 	local moja = wersjaKomunikatu
 	napisKomunikatu.Text = tekst
@@ -102,6 +127,11 @@ local function pokazKomunikat(tekst: string, sekundy: number)
 end
 
 local function pokazBaner(tytul: string, podpis: string, sekundy: number)
+	local kc = kom()
+	if kc then
+		kc.baner(tytul, podpis, { rodzaj = "pet", czas = sekundy }) -- zielona tablica: droga otwarta
+		return
+	end
 	local stary = ekran:FindFirstChild("Baner")
 	if stary then
 		stary:Destroy()
