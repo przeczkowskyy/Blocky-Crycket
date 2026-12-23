@@ -749,15 +749,15 @@ def main():
             walki = {}
             for strefa in ("sr1", "sw1", "ts1", "t1"):
                 walki[strefa] = walka(strefa, "01_walka_skarabeusz" if strefa == "sr1" else None)
-            efekty = kont(KONT, ["OstatnieEfektyPustyni", "OstatniaZiemiaPustyni"], "Client")
-            zapisz("P04", {"walki": walki, "efekty": efekty})
+            # 23.12.2026: efekty gatunków to teraz scenki Pawła (swiat/test_walki2/zrodla/Scenka*.luau, D-326), a nie moduł
+            # EfektyPustyni z atrybutem OstatnieEfektyPustyni — sprawdzają je próby w swiat/test_walki2/testy
+            zapisz("P04", {"walki": walki})
             for strefa, w in walki.items():
                 ow = str((w.get("po") or {}).get("SerwerOstatniaWalka") or "")
                 licz = ((w.get("po") or {}).get("SerwerLicznikWalk") or 0) > ((w.get("przed") or {}).get("SerwerLicznikWalk") or 0)
                 aktor = any(str(n).startswith(GATUNKI[strefa]) for n in w.get("scena") or [])
                 punkt("P04_" + strefa, licz and aktor,
                       "%s: %s | aktorzy w scenie %s" % (GATUNKI[strefa], ow, w.get("scena")))
-            punkt("P04_efekty", bool(efekty.get("OstatnieEfektyPustyni")), "EfektyPustyni: %s" % str(efekty)[:200])
 
             # ================================================================ P05 łup z danych gracza
             ustaw(KONT, "TestBohater", "nil")

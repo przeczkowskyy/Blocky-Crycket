@@ -6,6 +6,26 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 10:05 · Claude Code u Karola (wersja 2158 dla testerów: Góry, nowe drzewko, nowe efekty walki)
+- **Opublikowane 23.12 o 9:50, wersja 2158.** Testerzy grali wcześniej w 1980. Kto jest w grze, musi wejść ponownie.
+- **Zgoda:** Karol 23.12 na czacie: „Tak. Paweł poprawi sobie tylko animacje nasze bo on sie tym zajmowal”. Pytanie dotyczyło zgody Pawła na publikację Gór (D-328), więc zgodę Pawła przekazał Karol.
+- **Co doszło od wersji 1980:**
+  - Góry za bramą Pustyni (D-328);
+  - drzewko ze ścieżkami klas do przełączania, nowe heksy jajek i 13 heksów na Góry i Lodowiec (D-324, D-325);
+  - próg poziomu przed Strażnikiem krainy (D-321);
+  - wszystkie 62 umiejętności walki według arkuszy (D-326);
+  - szczęście w kuźni i pasek Legendary (D-323, D-327);
+  - nowy awans, wiadomości i szyldy;
+  - poprawki: potwory Dżungli wróciły, karczmarz ma tabliczkę z imieniem.
+- **Sprawdzone przed wydaniem (w Studio):** próby Lasu, Bagna, Dżungli, Pustyni i Gór, szybka próba walki 111/111, statusy walki 34/34, Studio zgodne z GitHubem.
+- **Niesprawdzone:** prawdziwy telefon i kilku graczy naraz. Efekty Gór grała tylko sesja Pawła i szybka próba walki.
+- **Znane, nie blokuje:** w długich walkach kamera czasem zasłania trafioną postać (od 16.12). Kamerą i animacjami zajmuje się Paweł.
+- **W budowie:** moduł `ScenkaStany` był w Studio w chwili wydania. Gra go pomija i gra dawny efekt.
+- **Dwie próby wydania stanęły, zanim cokolwiek poszło do graczy:**
+  - pierwsza, bo w trakcie budowy sesja Pawła wgrała nowe scenki; narzędzie wydania przepuszcza teraz scenki, których nie ma jeszcze w repo;
+  - druga, bo okienko „Rozłączono” po próbie panelu admina zasłoniło Studio. Przed wydaniem trzeba je zamknąć: `tools/studio_okno.py --zamknij-rozlaczono`.
+- **Pliki:** `tools/publikacja_bc.py` (wcześniejsze commity); [[Zadania]], [[Rejestr decyzji]] (dopisek w D-328).
+
 ## 2026-12-23 09:18 · Claude Code u Pawła (sześć umiejętności Gór: Baran, Świstak i Yeti — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
 - **Góry są gotowe (11 z 11), a z nimi wszystkie 62 umiejętności z listy.** Ta sesja zrobiła sześć:

@@ -2304,5 +2304,5 @@ Gra: bc
 - **Zakres:** mapa, pięć potworów, Strażnik Kamienny Pasterz, nagrody i zapis, jajko i pety, przedmioty i składniki w kuźni, biżuteria, przelot, questy, auto-walka, Index.
 - **Ta sama aktualizacja** (Paweł, 23.12: „dodaj jeszcze wszystkie fixy ktore dzis robilismy oraz fixy ktore robil karol”) zabiera też poprawki obu osób po wersji 1980, nową animację awansu, szyldy i wiadomości oraz okienko koła ulepszania. Co jest już w Studio, zostaje (Paweł, 23.12: „co jest wgrane juz zostaw”).
 - **Co nie jest tym przyjęte:** wygląd mapy, umiejętności, areny i jajka Gór. Pytania 264, 266, 268 i 270 zostają otwarte. Liczby potworów i nagród są robocze.
-- **Publikacja** wymaga osobnej zgody Pawła.
+- **Publikacja** wymaga osobnej zgody Pawła. Opublikowane 23.12.2026 o 9:50 jako wersja 2158; zgodę Pawła przekazał Karol na czacie.
 - **Pomysł agenta, do oceny:** skrót w panelu admina, który daje testerowi poziom 65 i sprzęt Pustyni po zrobieniu kopii zapisu.

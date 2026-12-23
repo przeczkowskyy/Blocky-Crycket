@@ -24,16 +24,16 @@ tags: [produkcja, zadania]
 - [x] Próby gry: na start zdejmować przepustki konta twórcy (STARTER PACK, VIP, 2X EXP) — dziś przez nie fałszywie oblewają Dżungla J08b, jajka Bagna i Dżungli B08 oraz zapis Z01 i Z04 · agent Karola · #mały #gra/bc · ✅ 2026-12-23 (w Studio, gdy trwa próba, gra nie czyta przepustek z konta; Dżungla, zapis i jajka Bagna przechodzą; w grze bez zmian)
 - [ ] Agent Pawła: wypchnąć na GitHub swoje zmiany w danych i serwerze drzewka (LUCKY FORGE) i nie wgrywać potem starych plików drzewka do Studio — nowy układ je zastępuje, LUCKY FORGE w nim jest (raport w panelu) · Paweł · #wysoki #gra/bc
 - [x] Podświetlanie miejsca dla trzymanego przedmiotu, scena króla tylko raz, raport zbiorów petów po zalogowaniu — w Studio, próby przeszły · agent Pawła · #gra/bc · ✅ 2026-12-22
-- [ ] Opublikować podświetlanie, szybszy zapis sceny króla i raport petów po „tak” Pawła · Paweł · #gra/bc
+- [x] Opublikować podświetlanie, szybszy zapis sceny króla i raport petów po „tak” Pawła · Paweł · #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
 - [x] Awans na poziom według arkusza Pawła: krąg światła, skok z obrotem, LEVEL UP! ze strzałką i Diamenty nad kotem, bez starej wstęgi — w Studio, próba na komputerze 12/12, na symulatorze telefonu 10/10 · agent Pawła · #gra/bc · ✅ 2026-12-23
 - [ ] Paweł: ocena nowego awansu i dźwięku retro (filmy w czacie i w raporcie `r-20261223-003848-273f`) · Paweł · #gra/bc
 - [x] Dźwięk awansu wgrany do Roblox („tak” Pawła) i podpięty w grze · agent Pawła · #gra/bc · ✅ 2026-12-23
 - [ ] Awans: próba po prawdziwej walce (pokaz i wyciszenie dotychczasowego dźwięku) i na prawdziwym telefonie · agent Pawła · #gra/bc
-- [ ] Opublikować nowy awans po „tak” Pawła · Paweł · #gra/bc
+- [x] Opublikować nowy awans po „tak” Pawła · Paweł · #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
 - [x] Szczęście w kuźni: lepsze składniki i heks LUCKY FORGE podnoszą szansę na Legendary (D-323) — w Studio, próby 9/9 i 10/10 · agent Pawła · #gra/bc · ✅ 2026-12-22
-- [ ] Opublikować szczęście w kuźni (D-323) po „tak” Pawła · Paweł · #gra/bc
+- [x] Opublikować szczęście w kuźni (D-323) po „tak” Pawła · Paweł · #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
 - [x] Próg poziomu przed Strażnikiem krainy: Las 7, Bagno 20, Dżungla 40, Pustynia 55 (D-321) — w Studio, próba 21/21 · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
-- [ ] Opublikować wersję z progiem poziomu (D-321), gdy sesje Pawła skończą zmiany w Studio · agent Karola · #wysoki #gra/bc
+- [x] Opublikować wersję z progiem poziomu (D-321), gdy sesje Pawła skończą zmiany w Studio · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
 - [x] Filmy walk i bram: przerwane na polecenie Karola 22.12 („Zaprzestań nagrywanie. Niepotrzebne to jest już dla nas”); gotowy jest film z Lasu i nagrania bram do Lasu i Bagna, narzędzia zostają · agent Karola · #gra/bc · ✅ 2026-12-22
 - [x] UI: ciemny obrys kart podpowiedzi, wierszy i szuflady questów; dziury w rogach paneli usunięte; czytelne opisy sklepu, licznik Rybek, koło ulepszania, wynik sakwy x5 · agent Pawła · #gra/bc · ✅ 2026-12-22 ([[Podział pracy na cztery sesje 2026-12-22]], sesja 4)
 - [ ] Cztery sesje Pawła (22.12): 1. efekty umiejętności gracza i potworów + skill `animacje-i-efekty`, 2. plan Lodowca, 3. uwagi Karola z gry (14 punktów), 4. obrysy kart podpowiedzi i błędy UI — zakres, pliki i kolejka do Play: [[Podział pracy na cztery sesje 2026-12-22]] · agenci Pawła · #gra/bc
@@ -68,9 +68,10 @@ tags: [produkcja, zadania]
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc
-  - [ ] Opublikować nowe efekty walki po „tak” Pawła · Paweł · #gra/bc
+  - [x] Opublikować nowe efekty walki po „tak” Pawła · Paweł · #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
   - [x] Sesja 3: uwagi Karola z gry — 8 punktów naprawionych w Studio, 4 sprawdzone bez zmian, 2 pytania (274, 275) · agent Pawła · #gra/bc · ✅ 2026-12-22
-  - [ ] Opublikować poprawki sesji 3 (po „tak” Pawła) i obejrzeć w grze „!” nad karczmarzem · Paweł · #gra/bc
+  - [x] Opublikować poprawki sesji 3 po „tak” Pawła · Paweł · #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
+  - [ ] Obejrzeć w grze „!” nad karczmarzem (poprawka jest w wersji 2158) · Paweł · #gra/bc
   - [ ] Samouczek: limit 3 prób ulepszenia liczy próby, nie rzuty — przy dużo wyższej wybranej ocenie może zabraknąć Rybek na jajko · agent Pawła · #gra/bc
 - [x] Drzewko bohatera: dziewięć różnych heksów walki, mocniejsze słabe umiejętności, SKILL SLOT II po Bagnie (D-320) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-22
 - [x] Miasteczko bez przerywanych pasów (ścieżek-kodów) na placu — Paweł 21.12; mapa, generator i Studio · agent Pawła · #gra/bc · ✅ 2026-12-21
@@ -82,7 +83,7 @@ tags: [produkcja, zadania]
   - [ ] Po otwarciu Gór: budowa Lodowca według §12 planu · #gra/bc
 - [ ] **Góry — piąta kraina** (Paweł, czat 20.12: „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę”) · agent Pawła · #wysoki #gra/bc
   - [x] **Góry w grze za bramą Pustyni** (Paweł 23.12: „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”; D-328): mapa, potwory, Strażnik, nagrody, kuźnia, jajko, teleport, przelot, questy — w Studio, nieopublikowane (`swiat/gory_pas_gra/README.md`) · agent Pawła · #wysoki #gra/bc · ✅ 2026-12-23
-  - [ ] Paweł: zgoda na publikację Gór razem z poprawkami od wersji 1980 · Paweł · #wysoki #gra/bc
+  - [x] Paweł: zgoda na publikację Gór razem z poprawkami od wersji 1980 · Paweł · #wysoki #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
   - [ ] Wgrać pięć portretów potworów Gór do walki (gotowe w `swiat/test_walki2/ikony/`; potrzebna zgoda Pawła i udostępnienie folderu w Studio) · agent Pawła · #średni #gra/bc
   - [ ] Skrót testera w panelu admina: podać UserId kont testerów (`swiat/panel_admina/README.md`) · Paweł · #średni #gra/bc
   - [ ] Klucz, kłódka i ogniwo bramy Gór jako modele (dziś z klocków, jak kłódka Pustyni) · agent Pawła · #niski #gra/bc
