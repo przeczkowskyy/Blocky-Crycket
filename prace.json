@@ -2,21 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T02:36:56+01:00",
- "prace": [
-  {
-   "id": "npc-tabliczka",
-   "tytul": "Tabliczka karczmarza",
-   "stan": "w_toku",
-   "start": "2026-12-23T02:15:38+01:00",
-   "koniec_szacowany": "2026-12-23T02:30:38+01:00",
-   "aktualizacja": "2026-12-23T02:15:38+01:00",
-   "obszary": [
-    "studio:NpcGra",
-    "swiat/npc_gra"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-23T02:37:11+01:00",
+ "prace": []
 }
