@@ -84,13 +84,14 @@ local napis = nowy("TextLabel", { Name = "Tekst", AnchorPoint = Vector2.new(0.5,
 	TextColor3 = Color3.new(1, 1, 1), ZIndex = 3 }, pigulka)
 nowy("UIStroke", { Color = Color3.new(0, 0, 0), Thickness = 1.5 }, napis)
 
-local dymek = nowy("TextLabel", { Name = "Dymek", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0.035, 0),
-	Size = UDim2.fromOffset(300, 64), BackgroundColor3 = Color3.new(1, 1, 1), Font = FONT, TextScaled = true,
-	TextColor3 = GRANAT, TextWrapped = true, Visible = false, ZIndex = 5, Text = "" }, gui)
-nowy("UICorner", { CornerRadius = UDim.new(0, 14) }, dymek)
-nowy("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 6),
-	PaddingBottom = UDim.new(0, 6) }, dymek)
-nowy("UIStroke", { Color = GRANAT, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, dymek)
+-- Paweł 23.12.2026: dymek w stylu Candy (granatowa pigułka, tekst w dziecku „Tekst”) zamiast białego prostokąta
+local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
+local dymek = Male.pigulka(gui, "Granatowa", { Name = "Dymek", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0.035, 0),
+	Size = UDim2.fromOffset(330, 60), Visible = false, ZIndex = 5 })
+local dymekTekst = nowy("TextLabel", { Name = "Tekst", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+	Size = UDim2.new(1, -40, 0.74, 0), FontFace = Male.LG, TextScaled = true, TextWrapped = true, TextColor3 = Color3.new(1, 1, 1), Text = "", ZIndex = 7 }, dymek)
+nowy("UITextSizeConstraint", { MaxTextSize = 24, MinTextSize = 12 }, dymekTekst)
+nowy("UIStroke", { Color = Male.INK, Thickness = 2, LineJoinMode = Enum.LineJoinMode.Round }, dymekTekst)
 
 -- rozmiar z wysokości ekranu: telefon ≥ 64 px (palec), duży ekran najwyżej 112 px.
 -- Miejsce: poza walką u góry po prawej (pod paskiem Roblox). W walce — D-292 (Karol 16.12.2026: „przycisk AUTO walki
@@ -163,7 +164,7 @@ local dymekId = 0
 local function pokazDymek(tekst: string)
 	dymekId += 1
 	local moj = dymekId
-	dymek.Text = tekst
+	dymekTekst.Text = tekst
 	dymek.Visible = true
 	task.delay(DYMEK_S, function()
 		if moj == dymekId then
@@ -393,6 +394,8 @@ przycisk.Activated:Connect(function()
 			kupPrzepustke()
 		elseif type(w) == "table" and w.ok == true then
 			podpowiedzPoStarcie()
+		else
+			pokazDymek("AUTO is not ready. Try again!") -- każda inna odmowa albo brak odpowiedzi serwera (dawniej cisza)
 		end
 	end)
 end)

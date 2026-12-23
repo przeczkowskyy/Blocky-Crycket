@@ -57,13 +57,15 @@ dopisać go w `sety_pustynia_sklep.py` (opis „JAK DOPISAĆ KOLEJNY SET PUSTYNI
     plus D-323: składnik Strażnika +0,25, rzadki +0,1 punktu Legendary za sztukę (tylko z krainy wykucia, najwyżej +4;
     `L.premiaSkladnikow`). Drzewko gracza też je podnosi: atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty
     procentowe, najwyżej `szanse.drzewko.maks` = 10 na rzadkość, zabierane z Common). Pisze go heks
-    LUCKY FORGE (`ForgeLuck`, +0,4 za poziom, 5 poziomów). Ochrona bez zmian: pierwsze wykucie Rare, Epic najpóźniej po 10 bez Epica.
+    LUCKY FORGE (`ForgeLuck`, +0,4 za poziom, 5 poziomów). Od D-327 (Paweł 23.12.2026) liczy się też liczba sztuk:
+    `szanse.ilosc` — każda sztuka ponad 4 dodaje Rare +0,8, Epic +0,5 i Legendary +0,15 punktu (`L.premiaIlosci`),
+    więc pełne 16 sztuk to +9,6 / +6 / +1,8; zabiera to Common, Unique bez zmian. Ochrona bez zmian: pierwsze wykucie Rare, Epic najpóźniej po 10 bez Epica.
   - *Ukryta litość na Legendary (D-309, Karol 20.12.2026)* — `ochrona.litosc`: licznik `bezLegendy` w profilu liczy
     wykucia od ostatniego Legendary albo Unique (zeruje go każde z nich). Wykucie nr i (1 = pierwsze po ostatnim)
     ma Legendary = baza (z premią drzewka) + max(0, i − 60) × 2 pkt % (61. → 4%, 62. → 6% … od 109. Legendary albo
     Unique pewne); punkty idą z Common, potem Rare, potem Epic. Unique zawsze 0,5%, bez litości. Liczy to tylko
-    `L.plan` (rzut serwera); okno (`stan`, `szanse`) pokazuje szanse bazowe — licznika ani paska nie ma (wariant bez
-    licznika). Ochrona Epica nakłada się po litości. Test `test_4k`, symulacja `symulacja_d309.py` (40 000 graczy,
+    `L.plan` (rzut serwera); okno pokazuje szanse bez litości, a od D-327 także pasek postępu „GUARANTEED LEGENDARY n / 108”
+    (`stan` → `litosc = { ile, prog }`). Ochrona Epica nakłada się po litości. Test `test_4k`, symulacja `symulacja_d309.py` (40 000 graczy,
     20.12): do Legendary albo Unique średnio 32,8 wykucia, 90% graczy do 68, najdłużej 86 (dawniej 33,2 / 76 / 342);
     do samego Legendary średnio 39,4, 90% do 72, najdłużej 266 — Unique po drodze zeruje licznik (dawniej 39,9 / 92 / 427).
   - *Przedmiot* — składnik ma `pozycja` 1–5 w swojej krainie (trzy zwykłe gatunki w kolejności stref, rzadki potwór,

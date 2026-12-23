@@ -1003,7 +1003,8 @@ local WYS_TABLICZKI = 0.2 -- ułamek wysokości kadru
 -- 14.12.2026 (Paweł, playtest #22: „plakietki LV / BOSS zasłaniają litery GOBLIN WARRIOR, GROVE GUARDIAN”): nazwa
 -- zeszła niżej (y 24 → 32, wysokość 64 → 58, dół 90 — tor paska od 100), pigułki wyżej (yPig −34 → −44, dół 22), między
 -- nimi 10 jednostek odstępu; pigułki wystają teraz 44 z 216 jednostek nad tabliczkę (0,041 kadru)
-local NAGLOWEK = { x = 222, xMaks = 764, y = 32, h = 58, yPig = -44, pigH = 66, odstep = 10, szerLv = 150, szerRangi = 150 }
+-- Paweł 23.12.2026: nazwa mniejsza (58 → 52), razem z mniejszą liczbą życia
+local NAGLOWEK = { x = 222, xMaks = 764, y = 36, h = 52, yPig = -44, pigH = 66, odstep = 10, szerLv = 150, szerRangi = 150 }
 
 -- prostokąt w pikselach karty (od zewnętrznej krawędzi) → Position, Size w ułamkach tabliczki
 local function prostokat(lewa: boolean, x: number, y: number, w: number, h: number): (UDim2, UDim2)
@@ -1073,13 +1074,22 @@ function Interfejs:_zbudujTabliczke(strona: string)
 	}, 2.5)
 	-- tor paska życia z zestawu (granatowa pigułka z obrysem); wypełnienie natywne: duch (jasnożółty, gaśnie z
 	-- opóźnieniem), wypełnienie z gradientem, połysk; liczba „781 / 781” na środku
-	local ppas, rpas = R(222, 100, 542, 72)
+	-- Paweł 23.12.2026: „zwęź paski w walkach, żeby mniej czarnego było, więcej koloru” i „mniejsza czcionka, lekko
+	-- wychodzi” — tor 72 → 60 jednostek, kolor 62% → 80% jego wysokości (sam kolor o 3 jednostki wyższy niż dotąd),
+	-- wąskie końce, a liczba mieści się w kolorze (dawniej wystawała nad niego)
+	local ppas, rpas = R(222, 104, 542, 60)
 	local pasek = C.plyta(t, "Tor", { Name = "Pasek", Position = ppas, Size = rpas, ZIndex = 11 })
 	self.utworzono += 1
 	local wnetrze = self:_nowy("Frame", {
 		Name = "Wnetrze", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
-		Size = UDim2.new(1 - 0.24 * 72 / 542, 0, 0.62, 0), ZIndex = 12,
+		Size = UDim2.new(1 - 0.2 * 60 / 542, 0, 0.8, 0), ZIndex = 12,
 	}, pasek)
+	-- Paweł 23.12.2026: utracone życie w przygaszonym kolorze paska zamiast prawie czarnego toru
+	local puste = self:_nowy("Frame", {
+		Name = "Puste", BackgroundColor3 = Color3.fromHex(if lewa then "#3B7A4C" else "#8A3A52"), BorderSizePixel = 0,
+		Size = UDim2.fromScale(1, 1), ZIndex = 12,
+	}, wnetrze)
+	self:_rog(puste, 0.5)
 	local duch = self:_nowy("Frame", {
 		Name = "Duch", BackgroundColor3 = Color3.fromHex("#FFE9A6"), BorderSizePixel = 0, AnchorPoint = Vector2.new(ax, 0),
 		Position = UDim2.fromScale(ax, 0), Size = UDim2.fromScale(1, 1), ZIndex = 12,
@@ -1107,7 +1117,7 @@ function Interfejs:_zbudujTabliczke(strona: string)
 	}, wnetrze)
 	self:_rog(blaskZycia, 0.5)
 	local liczba = self:_tekst(pasek, {
-		Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.8, 0.68),
+		Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.68),
 		Font = NAGLOWKI, TextColor3 = K.bialy, Text = "", ZIndex = 16,
 	}, 2.5)
 	--[[ Pasek many (v3, D-089): wartości WYŁĄCZNIE z dziennika (mana_gracz / mana_wrog po zdarzeniu). Kreska progu =

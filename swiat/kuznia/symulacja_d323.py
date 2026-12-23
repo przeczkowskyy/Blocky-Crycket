@@ -5,8 +5,8 @@
 
     python -B swiat/kuznia/symulacja_d323.py [--gracze 300] [--ziarno 323] [--polityka minimum|pelny]
 
-Trzy warianty: dawniej (bez premii), składniki (rzadkie i Strażnik), składniki + heks LUCKY FORGE 5/5 (+2 punkty od
-początku, czyli górna granica). Gracz „minimum” kuje po 4 sztuki, „pelny” zbiera do 16 i wrzuca najlepsze składniki.
+Cztery warianty: dawniej (bez premii), składniki (rzadkie i Strażnik, D-323), to samo z premią za liczbę sztuk (D-327,
+Paweł 23.12.2026) i wszystko razem z heksem LUCKY FORGE 5/5 (+2 punkty od początku, czyli górna granica). Gracz „minimum” kuje po 4 sztuki, „pelny” zbiera do 16 i wrzuca najlepsze składniki.
 """
 import argparse
 import copy
@@ -81,10 +81,13 @@ def main():
     a = ap.parse_args()
     D = DN.podstawa()
     dawne = copy.deepcopy(D)
-    dawne["szanse"].pop("skladniki")
+    dawne["szanse"]["skladniki"].update(naSztuke={}, maks=0)
+    dawne["szanse"].pop("ilosc", None)
+    d323 = copy.deepcopy(D)
+    d323["szanse"].pop("ilosc", None)
     cel = D["granice"]["min"] if a.polityka == "minimum" else D["granice"]["max"]
     print("Wsad %d sztuk, %d graczy, %d walk w 3 krainach:" % (cel, a.gracze, sum(k[1] for k in S3.KRAINY)))
-    for nazwa, dd, pr in (("dawniej", dawne, None), ("składniki", D, None), ("składniki + heks 5/5", D, {"legendary": 2})):
+    for nazwa, dd, pr in (("dawniej", dawne, None), ("składniki", d323, None), ("+ liczba sztuk", D, None), ("+ heks 5/5", D, {"legendary": 2})):
         rnd = random.Random(a.ziarno)
         w = [gracz(dd, cel, pr, rnd) for _ in range(a.gracze)]
         pierw = sorted(x[1] for x in w)

@@ -6,6 +6,23 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 02:34 · Claude Code u Pawła (szyldy, wiadomości, kuźnia, biżuteria, sklep, paski walki — D-327)
+- **Polecenia Pawła (23.12, czat):** świecące szyldy nad domkami, węższe i bardziej kolorowe paski w walce, mniejsza czcionka w walce, litość Karola jako pasek postępu, CODES zamiast „PSSST”, biżuteria ułożona rzadkością, szanse w kuźni rosnące z liczbą składników i UI dla wszystkich surowych wiadomości.
+- **Szyldy:** QUESTS, DICE, ENCHANT, FORGE, PETS, TRAVEL, FOREST, SHOP. Kolorowa pigułka z ikoną, poświata i światło barwiące ścianę.
+- **Wiadomości:** jeden wygląd w całej grze (pigułka, baner, karta), nowy moduł `CandyKomunikaty`. Podłączone w jedenastu pakietach, sklepie, drzewku, AUTO i questach.
+- **Gdzie dotąd była cisza:** ukończony quest, nieudany zakup w drzewku, zajęty potwór, odmowa podróży i bramy, zakup przy zamkniętym sklepie. Teraz gracz dostaje wiadomość.
+- **Teksty:** polskie zdania w oknie kości i wiadomości dla programisty są po angielsku.
+- **Kuźnia (D-327):** pełne 16 sztuk dodaje Rare +9,6, Epic +6 i Legendary +1,8 punktu. Litość na Legendary to pasek „GUARANTEED LEGENDARY n / 108”. Liczby robocze. **Zmienia D-309 Karola:** licznik nie jest już ukryty.
+- **Biżuteria:** od Common do Unique w plecaku, kolekcji i UPGRADE.
+- **Sklep:** zakładka CODES w nagłówku pod handlarzem.
+- **Walka:** pasek życia ma 60 jednostek wysokości zamiast 72, a kolor zajmuje 80% zamiast 62%. Nazwa i liczba życia są mniejsze i mieszczą się w pasku. Utracone życie to przygaszona zieleń albo burgund zamiast czerni.
+- **Bez zmian:** obrażenia, czas tur, ceny, próg litości.
+- **Sprawdzone:** testy kuźni 27/27, testy walki, testy stanu, potworów, pasów, petów, bramy, sekretu, kowala i bazaru. W Play wiadomości 12/12 na komputerze i telefonie, kuźnia 16/16 na telefonie, dymek AUTO na telefonie.
+- **Znane błędy testów, nie z tej zmiany:** nieaktualne dane pasów Lasu, Bagna i Dżungli po zmianach map innych sesji, trzy testy bazaru i cztery testy petów.
+- **Niesprawdzone:** prawdziwy telefon i dymek AUTO na komputerze (próba czeka na wolne Studio).
+- **W grze:** jest w Studio, **nieopublikowane**. Do Roblox nic nie wgrywano. Raport `r-20261223-023415-32e2`.
+- **Pliki:** `src/client/CandyKomunikaty.luau`, `SzyldyMiastaClient.client.luau`, `OknoKuzniClient`, `SklepRobuxClient`, `AutoWalkaClient`, `QuestyClient`, `SkillTreeClient`, `EkwipunekStan`; `src/server/MistrzGier`; `swiat/kuznia/`, `swiat/test_walki2/zrodla/InterfejsWalki2.luau`, klienci pakietów w `swiat/`; próby `tools/studio/proba_komunikatow.py`, `proba_szyldow_i_bizuterii.py`, `proba_szczescia_kuzni.py`; notatki [[Wiadomości i szyldy Candy (propozycja)]], [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-23 01:56 · Claude Code u Pawła (okno koła ulepszania)
 - **Polecenie Pawła (23.12, czat, zrzut „UPGRADING CON”):** poprawić okienko koła ulepszania przed najbliższą aktualizacją.
 - **Popsuta rama i końce pigułki statystyki:** skrypt obrysów z 21.12 dawał `UICorner` na obraz 9-slice, a ten zaokrągla każdy kawałek osobno. Błąd jest w opublikowanej wersji 1980 (22.12, 16:20), poprawka `0f26b9fc` powstała po niej (17:52). Odtworzone w Studio: ze starym skryptem dziury są, z obecnym ich nie ma. Rozmiary obrazów i `CandyKit` są dobre.

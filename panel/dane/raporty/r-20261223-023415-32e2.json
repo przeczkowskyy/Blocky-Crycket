@@ -1,0 +1,25 @@
+{
+ "id": "r-20261223-023415-32e2",
+ "tytul": "Szyldy, wiadomości, kuźnia, biżuteria, CODES i paski walki (polecenia Pawła 23.12)",
+ "opis_md": "**Polecenia Pawła z 23.12.** Wszystko jest w Studio, nieopublikowane.\n\n- **Szyldy:** nad domkami świecą QUESTS, DICE, ENCHANT, FORGE, PETS, TRAVEL, FOREST i SHOP.\n- **Wiadomości:** wszystkie krótkie wiadomości mają jeden wygląd (pigułka, baner, karta). Gracz dostaje też wiadomość tam, gdzie dotąd nic nie widział, np. po ukończeniu questa albo nieudanym zakupie w drzewku.\n- **Kuźnia (D-327):** szanse rosną z każdym składnikiem ponad 4. Pełne 16 sztuk: Rare +9,6, Epic +6, Legendary +1,8 punktu. Litość to pasek „GUARANTEED LEGENDARY”.\n- **Biżuteria:** od Common do Unique w plecaku, kolekcji i UPGRADE.\n- **Sklep:** zakładka CODES zamiast „PSSST... WANNA BUY?”.\n- **Walka:** paski życia są węższe i bardziej kolorowe. Utracone życie ma przygaszony kolor paska zamiast czerni. Nazwy i liczby są mniejsze.\n- **AUTO:** dymek przy przycisku AUTO wygląda teraz jak reszta wiadomości i pojawia się przy każdej odmowie.\n\n**Karol:** pasek litości pokazuje licznik, który w D-309 miał być ukryty. Jeśli się nie zgadzasz, dopisz pytanie.\n\n**Do oceny Pawła:** wygląd szyldów i wiadomości oraz liczby w kuźni (robocze).\n\n**Symulacja kuźni:** kto kuje po 16 sztuk, ma teraz 4,5 Legendary na grę (było 2,8). Kucie po 4 dalej daje ich więcej (10,4), ale za cztery razy więcej Rybek. Jeśli pełny wsad ma być zawsze lepszy, trzeba podnieść premię albo cenę wykucia.\n\n**Nie sprawdzono:** prawdziwy telefon.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-23T02:34:15+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Wiadomości i szyldy Candy (propozycja).md",
+   "etykieta": "Wiadomości i szyldy"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg",
+  "zrzut_6.jpg",
+  "zrzut_7.jpg"
+ ],
+ "gra": "bc"
+}

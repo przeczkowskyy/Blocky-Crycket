@@ -7,6 +7,13 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] Świecące szyldy nad domkami miasteczka (QUESTS, DICE, ENCHANT, FORGE, PETS, TRAVEL, FOREST, SHOP) — w Studio, sprawdzone w Play · agent Pawła · #gra/bc · ✅ 2026-12-23 ([[Wiadomości i szyldy Candy (propozycja)]])
+- [x] Kuźnia: szanse rosną z liczbą składników, litość jako pasek „GUARANTEED LEGENDARY” (D-327) — w Studio, próba na telefonie 16/16 · agent Pawła · #gra/bc · ✅ 2026-12-23
+- [x] Biżuteria od Common do Unique w plecaku, kolekcji i UPGRADE; zakładka CODES w sklepie zamiast „PSSST” · agent Pawła · #gra/bc · ✅ 2026-12-23
+- [x] Krótkie wiadomości całej gry w jednym stylu Candy, polskie i techniczne teksty na angielskie · agent Pawła · #gra/bc · ✅ 2026-12-23 ([[Wiadomości i szyldy Candy (propozycja)]])
+- [x] Walka: węższe paski życia z mniejszą ilością czerni, mniejsza czcionka · agent Pawła · #gra/bc · ✅ 2026-12-23
+- [ ] Paweł: ocena szyldów, wiadomości, pasków walki i kuźni (zrzuty w raporcie w panelu) · Paweł · #gra/bc
+- [ ] Tabliczki w świecie („LOCKED”, „SWAMP — COMING SOON”, ranking), nazwa krainy przy każdym wejściu i ekran po śmierci w stylu Candy — jeśli Paweł chce · Paweł · #gra/bc
 - [x] Okno koła ulepszania („UPGRADING CON”, zrzut Pawła 23.12): cała rama i pigułki, tytuł w pigułce, więcej miejsca na dole, równe AUTO i STOP — w Studio, sprawdzone w podglądzie Edit na komputerze i symulatorze telefonu · agent Pawła · #gra/bc · ✅ 2026-12-23
 - [ ] Okno koła ulepszania: próba w Play nad prawdziwym oknem UPGRADE (`ui_okna_telefon.py --okienka --tylko Kolo_trafienie,Kolo_pudlo_auto`, też z `--bez-telefonu`) i publikacja z najbliższą aktualizacją · agent Pawła · #gra/bc
 - [x] Drzewko: ścieżki klas do przełączania, trzy zakładki, nowe heksy jajek i petów, trzeci pet w drużynie (D-324) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23

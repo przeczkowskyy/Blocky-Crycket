@@ -79,7 +79,7 @@ KOD = {
                  'local t = p and p:FindFirstChild("Tekst", true) local k = p and p:FindFirstChild("Klodka") '
                  'local w = { jest = g ~= nil, widac = g ~= nil and g.Enabled, napis = t and t.Text, klodka = k and k.Visible, wWalce = wWalce, '
                  'kraina = lp:GetAttribute("AutoKraina_LasPasGra") } '
-                 'local d = g and g:FindFirstChild("Dymek", true) if d then w.dymek = d.Visible and d.Text or false end '
+                 'local d = g and g:FindFirstChild("Dymek", true) if d then w.dymek = d.Visible and d.Tekst.Text or false end '
                  'if p then local a, s = p.AbsolutePosition, p.AbsoluteSize w.srodek = { math.floor(a.X + s.X / 2), math.floor(a.Y + s.Y / 2) } '
                  'w.bok = s.X end return H:JSONEncode(w)'),
     "zdalna": H + 'local w = game.ReplicatedStorage.AutoWalkaZdalna:InvokeServer("%s", %s) return H:JSONEncode(w)',
@@ -419,6 +419,8 @@ def main():
             time.sleep(0.5)
             print("bohater:", luau(KOD["bohater"] % "10", "Client"), flush=True)
             p4 = czekaj(lambda: (lambda p: p if p.get("widac") else None)(przycisk()), 15, 0.5) or przycisk()
+            time.sleep(1.2)  # 23.12.2026: przycisk po wejściu do krainy odsuwa się jeszcze od zębatki opcji
+            p4 = przycisk()
             if p4.get("srodek"):
                 klik(p4["srodek"])
             p4b = czekaj(lambda: (lambda p: p if p.get("dymek") else None)(przycisk()), 4, 0.25) or przycisk()

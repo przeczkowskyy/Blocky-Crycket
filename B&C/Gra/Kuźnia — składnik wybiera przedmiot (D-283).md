@@ -32,6 +32,8 @@ tags: [gra, przedmioty, kuznia, balans]
 | Legendary | 2,5 % |
 | Unique | 0,5 % |
 
+> **Od 23.12.2026 (D-327, Paweł):** szansa rośnie też z liczbą sztuk. Każda sztuka ponad 4 dodaje Rare +0,8, Epic +0,5 i Legendary +0,15 punktu, więc pełne 16 sztuk to Rare +9,6, Epic +6, Legendary +1,8. Zabiera to Common, Unique bez zmian. Litość z D-309 widać w oknie jako pasek „GUARANTEED LEGENDARY n / 108”. Liczby robocze.
+
 **Drzewko gracza — od D-323 pisze go heks LUCKY FORGE (Legendary).** Atrybut gracza `DrzewkoKuzni_<rzadkość>` (punkty procentowe, najwyżej 10 na rzadkość) dodaje do szansy tej rzadkości i zabiera z Common.
 
 ### Przykład: broń Wojownika z Lasu
@@ -64,6 +66,11 @@ Pod gniazdami: ikona i napis **„LIKELY: <przedmiot>”** (gdy szczebel ma kilk
 - Pigułki szans w jednym wierszu. Pięć pigułek (Common, Rare, Epic, Legendary i różowa Unique) stoi rzędem na środku pod napisem. Same procenty, bez podpisu „UNIQUE”, napis 34 px projektu w pigułce 98 × 46. Licznik „n / 16 (min 4)” jest pod pigułkami.
 - Strona UPGRADE nie mruga. Lista przedmiotów, wiersze statystyk i kafel na postumencie przerysowują się tylko wtedy, gdy coś się w nich zmieniło. „Wyskok” kafla gra tylko przy innym przedmiocie. Wcześniej przy każdym odświeżeniu, np. po przejściu z FORGE na UPGRADE, wszystko budowało się od nowa i kafel wyskakiwał ze skali 0,6.
 - Próba Play 16.12 nie zrobiła zrzutu okna. Świeży gracz próby stoi na ekranie wyboru klasy i rasy, który kończy dopiero przycisk PLAY, a pod nim okna się nie otwierają. Stan okna sprawdziła próba: 5 pigułek w jednym rzędzie, bez „UNIQUE” i bez „LIKELY”.
+
+**Poprawki 23.12 (D-327, agent Pawła; w Studio, nieopublikowane):**
+- Pięć pigułek z procentami rośnie przy dokładaniu składników. Podwyższone liczby są żółto-zielone, pigułka podskakuje. Napis nad nimi: „PUT INGREDIENTS IN” → „READY! MORE = BETTER ODDS” → „LEGENDARY +1.8%!”.
+- Pod procentami pasek postępu do pewnego Legendary, bez procentów. Licznik sztuk zszedł pod pasek.
+- Próba w Play: `tools/studio/proba_szczescia_kuzni.py`.
 
 ## Symulacja
 Narzędzie: `swiat/kuznia/symulacja_d283.py` (plansza: `swiat/kuznia/plansza_d283.py`, raport w panelu). Założenia: 3 krainy × 250 walk, łup 85 % zwykłe / 12 % rzadkie / 3 % Strażnik, poziom gracza Las 1→10, Bagno 10→25, Dżungla 26→45, 2000 przejść na wariant. Gracz kuje, gdy ma 4 sztuki i token; Rybki pominięte (to osobna optymalizacja D-280).

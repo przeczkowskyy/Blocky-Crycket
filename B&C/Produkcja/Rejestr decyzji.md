@@ -2284,3 +2284,15 @@ Gra: bc
 - **Podział:** kilka sesji naraz, jedna kraina na sesję, potem w tych samych sesjach umiejętności gracza. Na końcu tak samo animacje kota.
 - **Zostaje jak dotąd:** obrażenia, skutki i długość tur.
 - **Co nie jest tym przyjęte:** wygląd gotowych efektów w grze. Każdy ocenia Paweł.
+
+### D-327 Kuźnia: szansa rośnie z liczbą składników, litość Karola widać jako pasek postępu
+✅ zatwierdzona · gra / kuźnia / balans / UI · 2026-12-23 · źródło: Paweł na czacie z agentem 23.12: „zwiekszanie procentow, w forgu zaleznie od ilosci danych przxedmiotow zeby gracz relanie widzial wzrost szasny” oraz „ukrycie procentow z pity karola na przedmiot ifnormacja pasek postepu gdzie jak osiagnie” · zdecydował: Paweł 2026-12-23
+Gra: bc
+- **Więcej składników = większa szansa.** Od czwartej sztuki każda następna dodaje do Rare, Epic i Legendary. Pełne 16 sztuk: Rare +9,6, Epic +6, Legendary +1,8 punktu procentowego. Punkty zabiera Common, Unique bez zmian.
+- **Okno pokazuje prawdziwe szanse serwera.** Przy dokładaniu składników procenty rosną, a pigułka podskakuje i jaśnieje.
+- **Litość na Legendary (D-309)** jest teraz widoczna jako pasek „GUARANTEED LEGENDARY n / 108”, bez procentów. Zasada i liczby Karola bez zmian.
+- **Zmienia D-309 w jednym punkcie:** licznik nie jest już ukryty. To była decyzja Karola („bez widocznego licznika”), więc warto, żeby o tym wiedział. Sprzeciw: nowa pozycja w [[Pytania otwarte]].
+- **Uzupełnia D-323:** premia za składniki Strażnika i heks LUCKY FORGE dodają się do premii za liczbę sztuk.
+- **Liczby są robocze**, dobrał je agent (`swiat/kuznia/ustawienia.json`, pole `szanse.ilosc`).
+- **Symulacja** (150 graczy, 3 krainy, 750 walk, bez heksu): kto kuje po 16 sztuk, ma 4,5 Legendary na grę (przed zmianą 2,8), pierwszą po ok. 115 walkach (było 208). Narzędzie: `swiat/kuznia/symulacja_d323.py`.
+- **Uwaga agenta (D-114):** kucie po 4 sztuki dalej daje więcej Legendary (10,4 na grę), ale przy 411 wykuciach zamiast 102, czyli za cztery razy więcej Rybek. Jeśli pełny wsad ma być zawsze lepszy, trzeba podnieść premię albo cenę wykucia (pytanie 233).
