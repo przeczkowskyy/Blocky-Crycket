@@ -93,7 +93,22 @@ local function sprawdzJeden(gracz: Player, numer: number)
 	end
 end
 
+-- Karol 23.12.2026 (zadanie: regresja): konto twórcy ma wszystkie karnety, więc próby gry dostawały 2X EXP, VIP
+-- i STARTER PACK, a sprawdzają zwykłego gracza. W Studio, gdy trwa próba (znacznik z tools/zapis_prob.py), karnetów
+-- z konta nie sprawdzamy; haczyk ProbaPrzepustki i atrybuty ustawione przez próbę działają jak dotąd. W grze bez zmian.
+local function probaGry(): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	local k = workspace:FindFirstChild("StanGracza")
+	local d = k and k:GetAttribute("ZapisProbaDo")
+	return type(d) == "number" and d > os.time()
+end
+
 local function sprawdz(gracz: Player)
+	if probaGry() then
+		return
+	end
 	for numer in PRZEPUSTKI do
 		task.spawn(sprawdzJeden, gracz, numer)
 	end

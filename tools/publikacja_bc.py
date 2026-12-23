@@ -399,8 +399,10 @@ def stan(studio=None, tylko=""):
     s, sid, miejsce = _studio(studio)
     try:
         w = json.loads(_wykonaj(s, sid, miejsce, _luau_stanu([k for p in P for k in p["kontenery"]])))
+        zle_plyty = plyty_krain(s, sid, miejsce)
     finally:
         s.__exit__(None, None, None)
+    print("płyty krain: " + ("zgodne z danymi potworów" if not zle_plyty else "NIEZGODNE: " + "; ".join(zle_plyty)))
     for p in P:
         for k in p["kontenery"]:
             x = w.get(k, {})
@@ -412,6 +414,40 @@ def stan(studio=None, tylko=""):
                      x.get("zeZnacznikami", 0), ", ".join(x.get("haczyki") or []) or "-",
                      ("  Wydanie=" + x["wydanie"]) if x.get("wydanie") else ""))
     return w
+
+
+def _plyty_z_danych():
+    """[(plik, biom, ścieżka, [x, y, z, sx, sy, sz])] z DanePotworow*.luau krain (te z `plyta = false` pomija)."""
+    import glob
+    w = []
+    for f in sorted(glob.glob(os.path.join(REPO, "swiat", "*_pas_gra", "zrodla", "DanePotworow*.luau"))):
+        t = open(f, encoding="utf-8").read()
+        n = re.search(r'biom = \{\s*nazwa = "(\w+)"', t)
+        m = re.search(r'plyta = \{ sciezka = "([^"]+)", pozycja = \{ ([^}]+) \}, rozmiar = \{ ([^}]+) \}', t)
+        if n and m:
+            liczby = [float(x) for x in (m.group(2) + "," + m.group(3)).split(",") if x.strip()]
+            w.append((os.path.basename(f), n.group(1), m.group(1), liczby))
+    return w
+
+
+def plyty_krain(s, sid, miejsce):
+    """Serwer krainy nie stawia potworów, gdy płyta gruntu w Studio różni się od danych o ponad 0,5 (StanBiomu
+    „zle_polozenie”). Mapa zmienia się w Studio osobno od danych — 23.12.2026 Dżungla została tak bez potworów."""
+    zle = []
+    for plik, biom, sciezka, dane_plyty in _plyty_z_danych():
+        r = _wykonaj(s, sid, miejsce, (
+            'local o = workspace:FindFirstChild("%s") for _, x in string.split("%s", "/") do o = o and o:FindFirstChild(x) end '
+            'if not o then return "BRAK" end local p, r = o.Position, o.Size '
+            'return string.format("%%.3f,%%.3f,%%.3f,%%.3f,%%.3f,%%.3f", p.X, p.Y, p.Z, r.X, r.Y, r.Z)')
+            % (biom, sciezka)).strip()
+        try:
+            w_studio = [float(x) for x in r.split(",")]
+        except ValueError:
+            zle.append("%s: %s w Studio: %s" % (biom, sciezka, r[:80]))
+            continue
+        if len(w_studio) != 6 or any(abs(a - b) > 0.5 for a, b in zip(w_studio, dane_plyty)):
+            zle.append("%s: płyta w Studio %s, dane %s (%s)" % (biom, w_studio, dane_plyty, plik))
+    return zle
 
 
 def _tryb_edit(studio):
@@ -428,6 +464,17 @@ def buduj(publikacja, studio=None, tylko=""):
     """--wydanie / --proby: wszystkie pakiety po kolei; przy pierwszym błędzie stop."""
     P = _pakiety(tylko)
     _tryb_edit(studio)
+    if publikacja:
+        s, sid, miejsce = _studio(studio)
+        try:
+            zle_plyty = plyty_krain(s, sid, miejsce)
+        finally:
+            s.__exit__(None, None, None)
+        if zle_plyty:
+            print("STOP: w tych krainach nie byłoby potworów — popraw mapę w Studio albo dane:")
+            for x in zle_plyty:
+                print("    " + x)
+            return 1
     klucz = "wydanie" if publikacja else "proby"
     t0 = time.time()
     for p in P:

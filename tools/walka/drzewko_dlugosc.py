@@ -6,7 +6,8 @@ nie za malo”).
 
 Wezly, ceny i warunki czyta z src/shared/SkillTreeData.luau (prawdziwy modul w luau_mini). Czas i liczba walk krain 1-4:
 model z 19.12.2026 (B&C/Gra/Tempo gry po x10), typowy gracz; krainy 5-6 (Gory, Lodowiec) sa przyjete jak Pustynia.
-Diamenty za walke: przeciwnicy.py krain (10% szansy, rzadki potwor zawsze); Gory 10 / 20, Lodowiec 12 / 24 (zalozenie).
+Diamenty za walke: przeciwnicy.py krain (10% szansy, rzadki potwor zawsze), od 23.12 takze Gory 10 / 20; Lodowiec
+12 / 24 to zalozenie.
 Dwa sposoby kupowania. „Od najtanszego”: najpierw kazda nowa rzecz (umiejetnosc, slot, sciezka, tempo), potem najtanszy
 poziom z calosci. „Do celu”: nowe rzeczy, potem droga do super-umiejetnosci (mistrzostwo i moc koncowa sciezki), potem to
 samo na drugiej sciezce i TWO PATHS, a dopiero na koncu najtanszy poziom z reszty.

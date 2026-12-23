@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 03:54 · Claude Code u Karola (Dżungla bez potworów po dodaniu Gór, naprawione; cztery krainy sprawdzone)
+- **Dla Pawła i jego agenta:** po zmianie z D-328 w Dżungli nie pojawiał się żaden potwór. Testerzy jeszcze tego nie widzą, bo ta wersja nie jest opublikowana.
+- **Przyczyna:** dane Dżungli przeszły na skróconą mapę, a grunt w Studio został o 1,1 studa dalej. Serwer krainy nie stawia potworów, gdy różnica przekracza 0,5.
+- **Naprawa:** grunt Dżungli w Studio (`DzunglaPas/Teren/Grunt/Płyta`) ma teraz położenie i rozmiar z danych Pawła. Przy bramie Pustyni nie ma dziury.
+- **Zabezpieczenie:** `tools/publikacja_bc.py --wydanie` porównuje teraz grunt Lasu, Bagna i Dżungli z danymi potworów i przerywa wydanie, gdy coś się nie zgadza. `--stan` tylko to wypisuje.
+- **Próby bez przepustek:** konto twórcy ma kupione przepustki i psuło wyniki. W Studio, gdy trwa próba, gra ich nie czyta (`src/server/Przepustki.server.luau`). Dla graczy nic się nie zmienia.
+- **Sprawdzone w Play (03:16–03:54):** Dżungla, Bagno, Pustynia i Góry bez błędów, razem ze Strażnikami, bramami i jajkami. Po przepustkach także zapis i jajka Bagna.
+- **Trzy przestarzałe punkty prób poprawione:** baner po Strażniku w Bagnie i Dżungli (nowy wygląd z D-327) oraz brama za Pustynią (stoją tam już Góry, nie tabliczka „wkrótce”).
+- **Drzewko a Góry:** nagrody Gór (10 i 20 Diamentów) są takie, jak przyjęto w wyliczeniach drzewka. Ceny bez zmian.
+- **Kalkulator z 17.11** (`tools/walka/progresja.py`) ma zamrożony układ drzewka z tamtego dnia. Testy 15 z 15.
+- **Publikacja:** nadal nie; testerzy grają w v1980.
+- **Pliki:** `src/server/Przepustki.server.luau`, `tools/publikacja_bc.py`, `tools/walka/`, próby w `swiat/bagno_pas_gra/`, `swiat/dzungla_pas_gra/`, `swiat/pustynia_pas_gra/`; [[Zadania]].
+
 ## 2026-12-23 02:52 · Claude Code u Pawła (Góry w grze — D-328)
 - **Polecenie Pawła (23.12, czat):** „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”.
 - **Góry są piątą krainą w Studio, nieopublikowane.** Wejście przez bramę na końcu Pustyni po pokonaniu Strażnika Klepsydry; kto pokonał go wcześniej, ma Góry od razu, także w teleporcie. Poziomy 65–85.

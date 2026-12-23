@@ -21,16 +21,15 @@ biomu (zastepczo). Tempo (minuty walki do poziomu) to ta sama krzywa co w tempo.
 import argparse
 import contextlib
 import copy
+import json
 import math
 import os
-import re
 import statistics
 import sys
 import time
 from multiprocessing import Pool
 
 TU = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(TU))
 sys.path.insert(0, TU)
 import balans  # noqa: E402
 import silnik  # noqa: E402
@@ -46,7 +45,7 @@ ZWYKLE = ["lesny_slime", "cierniowy_wilk", "muchomornik"]
 FIZYCZNE = ["lesny_slime", "cierniowy_wilk"]          # zwykle potwory bijace fizycznie (Pancerz dziala)
 MIEDZY = {p: m for p, _, _, m, _ in tempo.PRZEGRODY}  # sekundy miedzy walkami (dojscie + odrodzenie potwora)
 ODRODZENIE_GRACZA = 15.0
-SKILL_TREE = os.path.join(REPO, "src", "shared", "SkillTreeData.luau")
+DRZEWKO_1711 = os.path.join(TU, "drzewko_1711.json")  # układ, na którym policzono BALANS_1711.md
 
 pp, proc, liczba = balans.pp, balans.proc, balans.liczba
 
@@ -317,35 +316,12 @@ def trenowany(klasa, L, W, tarcza=True, mnoznik_zr=1.0):
 
 
 # ------------------------------------------------------------------------------------------------ drzewka (czesc 2, 4)
-def wezly_drzewka(sciezka=SKILL_TREE):
-    """Wezly drzewek z src/shared/SkillTreeData.luau (tylko odczyt): lista {zakladka, galaz, nazwa, stat, per, max,
-    glebokosc, koszt}. Koszt i glebokosc jak w SkillTreeData.cost: (10 + 5 x glebokosc) x kolejny poziom."""
+def wezly_drzewka(sciezka=DRZEWKO_1711):
+    """Wezly drzewek z 17.11.2026: lista {zakladka, galaz, nazwa, stat, per, max, glebokosc, koszt}; koszt wezla =
+    (10 + 5 x glebokosc) x kolejny poziom. To zamrozony uklad raportu BALANS_1711 — gra ma od 30.11 heksy, bez zakladki
+    Fortress i z innymi cenami; dzisiejsze drzewko licza drzewko_dlugosc.py i drzewko_sila.py."""
     with open(sciezka, encoding="utf-8") as f:
-        tekst = f.read()
-    if "return (10 + 5 * node.depth) * nextLevel" not in tekst:
-        raise ValueError("SkillTreeData.cost ma inny wzor niz (10 + 5 * depth) * nextLevel — zaktualizuj kalkulator")
-    root = int(re.search(r"ROOT_COST = (\d+)", tekst).group(1))
-    blok = re.search(r"local SLOTS = \{(.*?)\n\}", tekst, re.S).group(1)
-    sloty = [(float(m.group(1)), int(m.group(2))) for m in re.finditer(r"\{ ([\d.]+), -?[\d.]+, (\d+) \}", blok)]
-    wezly, zakladka, galaz, i = [], None, None, 0
-    for linia in tekst.splitlines():
-        mz = re.match(r'\s*id = "(\w+)",\s*$', linia)
-        mg = re.match(r'\s*id = "(\w+)", title = ', linia)
-        mw = re.match(r'\s*\{ "\w+", "([^"]+)", "(\w+)", (\d+), (\d+)', linia)
-        if mz:
-            zakladka = mz.group(1)
-            wezly.append({"zakladka": zakladka, "galaz": "", "nazwa": "ROOT", "stat": "", "per": 0, "max": 1,
-                          "glebokosc": 0, "koszt": [root]})
-        elif mg:
-            galaz, i = mg.group(1), 0
-        elif mw and zakladka:
-            d = int(math.floor(sloty[i][0]))
-            mx = int(mw.group(4))
-            wezly.append({"zakladka": zakladka, "galaz": galaz, "nazwa": mw.group(1), "stat": mw.group(2),
-                          "per": int(mw.group(3)), "max": mx, "glebokosc": d, "nr": i + 1, "rodzic": sloty[i][1],
-                          "koszt": [(10 + 5 * d) * n for n in range(1, mx + 1)]})
-            i += 1
-    return wezly
+        return json.load(f)["wezly"]
 
 
 def koszt_slotow(wezly):
@@ -537,7 +513,7 @@ def czesc_2(T, w):
     co = ZALOZENIA["poziom_budynku_co"]
     zl_h = {L: 60 * T.na_minute(L, "zloto") for L in range(1, 121)}
     baza = ZALOZENIA["baza_kopalni"] * zl_h[L0]
-    w.append("Premie z drzewka w dzisiejszych danych (`src/shared/SkillTreeData.luau`, pełne poziomy): Twierdza → "
+    w.append("Premie z drzewka w danych z 17.11.2026 (`tools/walka/drzewko_1711.json`, pełne poziomy): Twierdza → "
              "Income: kopalnia (MINING) +%s, wszystkie surowce (BIG CARTS) +%s, premia czasowa (RUSH HOUR) +%s; "
              "gracz → Income: Złoto (GOLD I i II) +%s, Złoto offline +%s." % (
                  proc(100 * m["kopalnia"]), proc(100 * m["wszystkie_surowce"]), proc(100 * m["na_czas"]),
@@ -764,7 +740,7 @@ def czesc_4(T, w):
     w.append("")
     wezly = wezly_drzewka()
     kz = koszty_zakladek(wezly)
-    w.append("Koszt drzewek w dzisiejszych danych (`src/shared/SkillTreeData.luau`: korzeń %d, poziom węzła = "
+    w.append("Koszt drzewek w danych z 17.11.2026 (`tools/walka/drzewko_1711.json`: korzeń %d, poziom węzła = "
              "(10 + 5 × głębokość) × numer poziomu): **Player %s, Fortress %s, Pets %s, razem %s Gemów**." % (
                  wezly[0]["koszt"][0], liczba(kz["Player"], 0), liczba(kz["Fortress"], 0), liczba(kz["Pets"], 0),
                  liczba(sum(kz.values()), 0)))

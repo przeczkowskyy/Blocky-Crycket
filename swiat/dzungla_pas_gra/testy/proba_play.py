@@ -274,7 +274,7 @@ KOD = {
     "sledz_banery": (KB + 'local pg = game:GetService("Players").LocalPlayer.PlayerGui k:SetAttribute("ProbaBanery", "") '
                      'pg.DescendantAdded:Connect(function(d) if d:IsA("TextLabel") and not d:FindFirstAncestor("BramaDymek") then task.wait(0.1) '
                      'local t = d.Text if string.find(t, "DEFEATED!", 1, true) or string.find(t, "OPEN!", 1, true) then '
-                     'local p = d.Parent and d.Parent:FindFirstChild("Podpis") '
+                     'local b = d:FindFirstAncestor("Baner") or d.Parent local p = b and b:FindFirstChild("Podpis", true) '
                      'k:SetAttribute("ProbaBanery", (k:GetAttribute("ProbaBanery") or "") .. t .. " / " .. (p and p.Text or "") .. "|") '
                      'end end end) return "ok"'),
     "atmosfera": ('local H = game:GetService("HttpService") local a = game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere") '

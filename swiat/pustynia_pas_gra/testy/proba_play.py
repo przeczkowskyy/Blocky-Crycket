@@ -798,7 +798,9 @@ def main():
             zapisz("P06", {"przegrana": (w_prz.get("po") or {}).get("SerwerOstatniaWalka"), "po_przegranej": po_prz,
                            "proby": proby, "banery": banery, "gory": gory})
             punkt("P06", po_prz is not True and wygrana and "HOURGLASS GUARDIAN DEFEATED!" in (banery.get("ProbaBanery") or "")
-                  and "straznik_klepsydry" in str(banery.get("OstatniaPorazkaPustyni")) and gory.get("zaBrama") is True,
+                  and "straznik_klepsydry" in str(banery.get("OstatniaPorazkaPustyni"))
+                  # 23.12.2026: za bramą stoją Góry (D-328) — tabliczka „wkrótce” (ZaBrama) jest tylko bez następnej krainy
+                  and gory.get("zaBrama") is not gory.get("nastepny"),
                   "przegrana → %s, próby %s, banery %s, brama Szczytów %s" % (po_prz, proby, banery, gory))
 
             p07_p09()

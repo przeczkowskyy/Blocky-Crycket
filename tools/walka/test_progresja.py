@@ -3,7 +3,7 @@
 
     python -B -m unittest tools/walka/test_progresja.py -v
 
-Pilnuja: odczytu drzewek z src/shared/SkillTreeData.luau (wzor ceny), zgodnosci krzywej tempa z tempo.py, wlasnosci
+Pilnuja: zamrozonego ukladu drzewek z 17.11 (tools/walka/drzewko_1711.json, wzor ceny), zgodnosci krzywej tempa z tempo.py, wlasnosci
 proponowanego wzoru treningu (malejacy zysk, jedna mini-gra nigdy nie daje wiecej punktow niz szesc), wariantow zasad
 z pytania 40 (jedna szansa unik/blok, nizszy limit uniku — i ze po wyjsciu silnik jest jak przedtem), potworow
 biomu (mnoznik ciosu i zycia) i rachunkow geometrycznych (Shard Ewolucji).
@@ -40,7 +40,7 @@ class TestDrzewka(unittest.TestCase):
                 continue
             self.assertGreaterEqual(w["glebokosc"], 1)
             self.assertLessEqual(w["glebokosc"], 5)
-            # SkillTreeData.cost: (10 + 5 * glebokosc) * kolejny poziom
+            # cena w ukladzie z 17.11: (10 + 5 * glebokosc) * kolejny poziom
             self.assertEqual(w["koszt"], [(10 + 5 * w["glebokosc"]) * n for n in range(1, w["max"] + 1)])
         kz = P.koszty_zakladek(wezly)
         self.assertEqual(sum(kz.values()), sum(sum(w["koszt"]) for w in wezly))
