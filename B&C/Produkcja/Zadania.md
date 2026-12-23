@@ -64,7 +64,10 @@ tags: [produkcja, zadania]
   - [x] Umiejętności Gór, pozostałe 6 z 11 według arkuszy: wielkie rogi, złoty dzwon, pięć kilofów, gwizdek, bryła lodu, wielka śnieżka — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena nowych umiejętności Gór (filmy w raporcie `r-20261223-091752-7cc6`) · Paweł · #gra/bc
   - [ ] Po wydaniu z nowymi umiejętnościami: usunąć dawne scenki z `ScenkiWalki.luau`. Dziś są wersją zapasową (gra używa ich, gdy nowej scenki nie ma w wydaniu), a plik ma 182 z 200 tys. dozwolonych znaków · agent Pawła · #niski #gra/bc
-  - [ ] Animacje kota tym samym sposobem: arkusz referencyjny, potem nowy ruch (Paweł 22.12, czat: „tak samo potem zrobimy z animacjami kotka”) · czeka na start od Pawła · #gra/bc
+  - [x] Jeden stan = jeden wygląd na postaci (D-329): dziewięć wspólnych ozdób zamiast ok. 70, ogłuszenie to gwiazdki nad głową — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: ocena wspólnych wyglądów stanów (film w raporcie `r-20261223-095426-9cde`, pytanie 279) · Paweł · #gra/bc
+  - [ ] Po decyzji w pytaniu 279: usunąć nieużywane osobne ozdoby stanów z plików `Scenka<Nazwa>` · agent Pawła · #niski #gra/bc
+  - [ ] Animacje kota tym samym sposobem: arkusz referencyjny, potem nowy ruch (Paweł 22.12, czat: „tak samo potem zrobimy z animacjami kotka”) · **na razie nie** (Paweł 23.12, czat, na pytanie o próbny arkusz) · #gra/bc
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc
   - [ ] Paweł: ocena efektów pozostałych umiejętności, pasywek i potworów (filmy w czacie i w raporcie) · Paweł · #gra/bc

@@ -1575,6 +1575,11 @@ end
 -- Choreografie.WYGLAD_OD_UMIEJETNOSCI. aktor = klucz aktora, który nałożył efekt: jego własny wpis umiejętności
 -- (Choreografie.UMIEJETNOSCI_AKTORA, pole `wyglady`) ma pierwszeństwo — „zzz” po pyłku Gębokwiata zamiast lodu.
 function Sesja.wygladEfektu(id: string, umiejetnosc: string?, aktor: string?): string
+	-- jeden stan = jeden wygląd (ScenkaStany, Paweł 23.12.2026); bez tego pliku zostają osobne wyglądy umiejętności
+	local wspolny = Efekty3D.STANY and Efekty3D.STANY[id]
+	if wspolny then
+		return wspolny
+	end
 	local ch = Ch.EFEKTY[id] or Ch.EFEKT_ZASTEPCZY
 	-- najpierw pliki scenek, potem SCENKI_AKTORA (Strażnik Klepsydry: jego wpis powstaje dopiero w Play) i własny wpis umiejętności
 	for _, tabela in { Ch.WPISY_SCENEK, Ch.SCENKI_AKTORA or {}, Ch.UMIEJETNOSCI_AKTORA or {} } do

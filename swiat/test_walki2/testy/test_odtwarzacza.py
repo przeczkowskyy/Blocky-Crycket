@@ -660,7 +660,7 @@ class Pokrycie(unittest.TestCase):
     def test_wlasny_wyglad_umiejetnosci_aktora_kod(self):
         """PRAWDZIWY kod Sesja:wpisChoreo i Sesja.wygladEfektu z odtwarzacza wykonany interpreterem: aktor Dżungli dostaje
         własny wpis, a KAŻDY inny aktor (bohaterowie, Slime, Grzybek, Strażnik Gaju) dokładnie wpis ogólny i dawną ozdobę statusu."""
-        kod = ('local Ch = wymagaj("Choreografie")\nlocal Dane = { umiejetnosci = {} }\nlocal Sesja = {}\n'
+        kod = ('local Ch = wymagaj("Choreografie")\nlocal Dane = { umiejetnosci = {} }\nlocal Efekty3D = {}\nlocal Sesja = {}\n'
                + "Sesja.wpisyZeScenka = {}\n" + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja.zeScenka(")) + "\n"
                + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja:wpisChoreo(")) + "\n"
                + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja.wygladEfektu(")) + "\nreturn Sesja\n")
@@ -736,6 +736,26 @@ class Pokrycie(unittest.TestCase):
         self.assertEqual(wyglad("trucizna", "kula_ognia", "nowy_potwor"), "y")
         for tabela in ("UMIEJETNOSCI_AKTORA", "WPISY_SCENEK"):
             _CH.get(tabela).set("nowy_potwor", None)
+
+    def test_jeden_stan_jeden_wyglad(self):
+        """Paweł 23.12.2026: każdy stan wygląda tak samo, bez względu na umiejętność (ScenkaStany.STANY). Tabela obejmuje
+        wszystkie stany, każdy ma inny, zarejestrowany wygląd, a prawdziwy Sesja.wygladEfektu bierze go przed wszystkim innym."""
+        t = SC.zrodlo("ScenkaStany")
+        stany = dict(re.findall(r'^\t(\w+) = "(\w+)",$', t[t.index("M.STANY = {"):t.index("\n}", t.index("M.STANY = {"))], re.M))
+        self.assertEqual(set(stany), set(CH["EFEKTY"]))
+        self.assertEqual(len(set(stany.values())), len(stany))
+        for w in stany.values():
+            self.assertIn("Efekty.WYGLADY.%s = " % w, t)
+        self.assertIn("Efekty.STANY = M.STANY", t)
+        _I.laduj("WycinekStanow", 'local Ch = wymagaj("Choreografie")\nlocal Efekty3D = { STANY = wymagaj("StanyTestu") }\nlocal Sesja = {}\n'
+                 + bez_rzutowan(self._funkcja_odtwarzacza("function Sesja.wygladEfektu(")) + "\nreturn Sesja\n")
+        _I.laduj("StanyTestu", "return { " + ", ".join('%s = "%s"' % x for x in stany.items()) + " }")
+        wyglad = _I.wymagaj("WycinekStanow").get("wygladEfektu")
+        for aktor in A.AKTORZY:
+            for uid in aktor["umiejetnosci"]:
+                for e in S.UMIEJETNOSCI.get(uid, {}).get("efekty", []):
+                    self.assertEqual(_I.wywolaj(wyglad, [e["efekt"], uid, aktor["klucz"]])[0], stany[e["efekt"]], "%s/%s" % (aktor["klucz"], uid))
+        self.assertEqual(_I.wywolaj(wyglad, ["nieznany_stan", "", None])[0], CH["EFEKT_ZASTEPCZY"]["wyglad"])
 
     def test_wpisy_scenek(self):
         """Wpisy z plików Scenka<Nazwa>.luau (M.WPISY): znany aktor z tą umiejętnością, czas jak we wpisie ogólnym ze zmianami krainy (wolno zmienić
